@@ -1,4 +1,5 @@
 import { browserPerformance } from "../browser-performance";
+import { clipSlide, zenScroll } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -18,7 +19,7 @@ export const zen: AppGuide = {
   choice: "A free, open-source browser that works like Arc",
   reason:
     "Zen puts each project’s tabs in its own space and lets you keep work and personal sign-ins apart.",
-  slides: [],
+  slides: [clipSlide(zenScroll)],
   headline: "Can I organize tabs the way I did in Arc?",
   body: "**Each project can have its own space.** Zen puts tabs down the side, with folders for the pages you pin. You can keep a work project separate from your weekend plans without opening another window.",
   result:

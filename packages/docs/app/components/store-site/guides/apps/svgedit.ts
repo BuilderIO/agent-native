@@ -1,3 +1,4 @@
+import { clipSlide, svgeditCampground } from "../clips";
 import { illustratorPerformance } from "../illustrator-performance";
 import type { AppGuide } from "../types";
 
@@ -26,6 +27,7 @@ export const svgedit: AppGuide = {
       width: 2560,
       height: 1600,
     },
+    clipSlide(svgeditCampground),
   ],
   verdict: {
     intro:

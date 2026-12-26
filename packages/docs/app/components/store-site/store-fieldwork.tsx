@@ -16,7 +16,6 @@ export type Trial = {
   unranked?: boolean;
   /** On an additional trial: its tasks count, and an app that skipped them isn’t graded. */
   graded?: boolean;
-  /** Explicit test machine family, used when a page combines separate tests across platforms. */
   platform?: "mac" | "linux";
   apart?: boolean;
   scope?: string;
@@ -474,11 +473,12 @@ export function separateTests(trial: Trial, extras: Trial[]) {
       ),
     ),
   ];
-  if (!mainApps.length || !extraApps.length) return null;
+  const first = mainApps.at(0);
+  if (!first || !extraApps.length) return null;
   const sharedApps = mainApps.filter((name) =>
     graded.some((t) => t.runs.some((r) => r.app === name)),
   );
-  const shared = sharedApps[0];
+  const shared = sharedApps.at(0);
   const other = mainApps.find((name) => !sharedApps.includes(name));
   const count = 1 + graded.length;
   const countWord = count === 2 ? "two" : count === 3 ? "three" : String(count);
@@ -503,8 +503,8 @@ export function separateTests(trial: Trial, extras: Trial[]) {
     detail = `${joinNames(extraApps)} ${verb} timed separately from ${joinNames(mainApps)}.`;
   }
   return {
-    shared: shared ?? mainApps[0] ?? "",
-    other: other ?? mainApps[0] ?? "",
+    shared: shared ?? first,
+    other: other ?? first,
     extra: joinNames(extraApps),
     sentence: `Speed grades here come from ${countWord} separate tests, so they can’t all be compared with each other. ${detail}`,
   };
