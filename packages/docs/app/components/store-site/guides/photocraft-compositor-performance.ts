@@ -1,6 +1,5 @@
 import type { Trial } from "../store-fieldwork";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
   "**Compositor was faster on all three jobs on a Mac**, with the clearest gap when exporting a full-size PNG (about 1.6 seconds against 3.3 in PhotoCraft). Opening the 604 MB PSD was closer (about 2.6 seconds against 3.1), and writing the layered PSD was closer still (about 3.9 seconds against 4.2).\n\nPhotoCraft scored 74.66, landing just under a B (75), so don’t read too much into the letter gap. Both editors kept every pixel intact in the PNG, the PSD preview and all three raster layers. These were simple image layers, so the test says nothing about keeping text, masks or effects editable. We haven’t timed Photoshop yet; in rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started.";
 
@@ -72,5 +71,7 @@ export const photocraftCompositorPerformance = {
   method,
   scope:
     "Median times for three jobs with one 604 MB three-layer PSD, three rounds each · December 26, 2026",
+  limits:
+    "We tested one three-layer file on a Mac. We timed the web edition of PhotoCraft and the Mac app for Compositor. Photoshop wasn’t in this test.",
   evidence: "How we timed it, and every run",
 };
