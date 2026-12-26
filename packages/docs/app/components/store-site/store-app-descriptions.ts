@@ -11,7 +11,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   photocraft: [
     "PhotoCraft is a free, open-source photo editor for retouching portraits, combining photos and designing graphics. Its layers keep photos, text and artwork separate, so you can change one part of a composition without rebuilding the rest.",
-    "Give a portrait a softer look, bring detail back into a landscape or create a series of posters with the same artwork and different headlines. PhotoCraft gives you control over everything from the color of the whole image to the edge of a single mask.",
+    "If you make posters, reuse the artwork and change just the headline. For portraits and landscapes, adjust color across the whole image or paint a mask to soften skin or bring out shadow detail.",
     "PhotoCraft is in early alpha. Save often and keep your original PSDs, because some files look different in PhotoCraft than in Photoshop.",
   ],
   figcraft: [
