@@ -14,12 +14,6 @@ export const reviewCardCredits: Partial<
     note: "No AI model used.",
   },
   "/store-preview/apps/open-webui.webp": { note: "Example answer." },
-  "/store-preview/guides/dbeaver/query-dbeaver.webp": {
-    credits: [works.airlines],
-  },
-  "/store-preview/guides/finder/rustyfiles-dual.webp": {
-    credits: [{ text: "NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI" }],
-  },
   "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp":
     { note: "Shown with our Focus Blocks mod." },
   "/store-preview/guides/premiere-pro/main-shotcut.webp": {

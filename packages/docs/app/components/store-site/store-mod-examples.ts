@@ -26,7 +26,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "In the clip, Harbor Market shows up twice for 42.50 on the same day. That could be a repeat or two real visits, so check your receipts or bank statement before you delete one. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
   },
-            "code-server-modern-workbench": {
+  "code-server-modern-workbench": {
     intro:
       "Select some code and press Cmd+K, or Ctrl+K on Windows and Linux, to ask an agent about it without leaving the editor.",
     heading: "Use another Cmd+K shortcut on selected code", // i18n-ignore: English exercise, gated by modExample.
@@ -148,14 +148,14 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Longer translations of “Continue to payment” can crowd the Back button. Press Escape to dismiss the temporary copy, then try stacking the buttons in the original layout.",
   },
-    "figcraft-swatch-pinning": {
+  "figcraft-swatch-pinning": {
     intro:
       "Pin the colors you keep reaching for, and they lead the color picker’s swatch grid in every file you open.",
     heading: "Move your main color to the front", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Your pins read teal, indigo, red, but indigo 6366F1 is now the main brand color. Shift+click its pin and the order becomes indigo, teal, red. A plain click would only apply it. The grid holds 24 pins, so pinning a 25th drops the last one.",
   },
-      "lightcraft-blink-compare": {
+  "lightcraft-blink-compare": {
     intro:
       "Blink compare alternates your Select and Candidate in one pane at the same pan and zoom, so small differences catch your eye.",
     heading: "Judge focus at 100% while the shots alternate", // i18n-ignore: English exercise, gated by modExample.
@@ -190,7 +190,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "The list shows six of the 24 regions, and Next takes you through the rest. Click “Light halo · 1140 px”, pick the paintbrush, third from the top on the left, and the − button beside Size. Paint along that edge, then check whether the region is still listed. If you trim too much, switch to + and paint it back.",
   },
-        "svgedit-merge-shades": {
+  "svgedit-merge-shades": {
     intro:
       "Group nearly identical solid fills in an SVG and choose which groups should share a color.",
     heading: "Preserve a button’s hover color", // i18n-ignore: English exercise, gated by modExample.
@@ -239,7 +239,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     sample:
       "Studio\tDrawing\tPottery\tPrinting\nNorth\t12\t8\t6\nSouth\t7\t\t9",
   },
-      "zed-compare-syntax": {
+  "zed-compare-syntax": {
     intro:
       "Syntax comparison highlights code changes inside a file that’s been reformatted.",
     heading: "Spot a change to free shipping", // i18n-ignore: English exercise, gated by modExample.
