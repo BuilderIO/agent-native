@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "2f4c2b85c416",
-      "t": "Una biblioteca de Lightroom guarda años de valoraciones, álbumes y ediciones junto con las fotos. **¿Cuánto de ese trabajo puedes llevarte si te cambias gratis a darktable o LightCraft?**"
+      "h": "16fecde18edb",
+      "t": "LightCraft coloca la tira de fotos y los controles deslizantes de edición donde los espera quien usa Lightroom. **Antes de cambiarte, comprueba qué ocurre con tus valoraciones, álbumes y ediciones.**"
     },
     "alt:lightroom:overview": {
-      "h": "0ebe828818fc",
-      "t": "En un ordenador, darktable lleva años de trabajo constante y te da más control, mientras que LightCraft se ve y funciona más como Lightroom. Ninguna te sigue a un móvil ni comparte álbumes en línea como hace Lightroom. RawTherapee va aparte: un revelador RAW gratuito que abre carpetas sin biblioteca. Prueba una en una sesión que ya hayas terminado, y compara los tonos de piel y los cielos brillantes con tus fotos acabadas antes de mover el resto."
+      "h": "479afb379438",
+      "t": "Darktable ofrece controles detallados, mientras que RawTherapee abre carpetas sin crear una biblioteca. Ninguno de estos editores te acompaña en el móvil ni comparte álbumes en línea como Lightroom."
     },
     "alt:lightroom:orig.intro": {
       "h": "b56bbe0796ee",
@@ -15,6 +15,18 @@
     "alt:lightroom:orig.slides[0].alt": {
       "h": "86a8ed973d5f",
       "t": "Un brezal morado y brumoso al amanecer en Lightroom con controles deslizantes de luz y color a la derecha"
+    },
+    "alt:lightroom:orig.slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:lightroom:orig.slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "Agencia Espacial Europea, NASA y J. Hester (Universidad Estatal de Arizona)"
+    },
+    "alt:lightroom:orig.slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA y Albert Zijlstra"
     },
     "alt:lightroom:orig.slides[1].alt": {
       "h": "727fb8fd4e74",
@@ -132,9 +144,33 @@
       "h": "a48c16d13627",
       "t": "La foto del brezal en darktable con una superposición amarilla sobre el cielo y un panel de máscaras a la derecha"
     },
+    "alt:lightroom:app:darktable.slides[1].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:lightroom:app:darktable.slides[1].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "Agencia Espacial Europea, NASA y J. Hester (Universidad Estatal de Arizona)"
+    },
+    "alt:lightroom:app:darktable.slides[1].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA y Albert Zijlstra"
+    },
     "alt:lightroom:app:darktable.slides[2].alt": {
       "h": "475309da4d64",
       "t": "Siete fotos en la cuadrícula de darktable con valoraciones de estrellas bajo cada una"
+    },
+    "alt:lightroom:app:darktable.slides[2].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:lightroom:app:darktable.slides[2].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "Agencia Espacial Europea, NASA y J. Hester (Universidad Estatal de Arizona)"
+    },
+    "alt:lightroom:app:darktable.slides[2].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA y Albert Zijlstra"
     },
     "alt:lightroom:app:darktable.rev.intro": {
       "h": "b4cbd5b9401d",
@@ -237,12 +273,24 @@
       "t": "El manual de darktable sobre usar varios ordenadores"
     },
     "alt:lightroom:app:lightcraft.intro": {
-      "h": "bb8fd6b3a13c",
-      "t": "LightCraft es un editor y organizador de fotos gratuito. Hemos pausado Get porque las exportaciones RAW grandes hacen fallar la edición web. En la versión 0.23.0, las cinco fotos individuales de hasta 42 megapíxeles exportaron a tamaño completo, pero las cuatro de 45 a 60 megapíxeles fallaron al exportar. Nuestras ediciones sobrevivieron. La app para Mac abrió nuestros archivos RAW de Canon."
+      "h": "7911defbd54e",
+      "t": "**Hemos pausado Get porque la versión web de LightCraft se cerró al exportar archivos RAW grandes, aunque nuestras ediciones se conservaron.** La app para Mac abrió nuestros archivos RAW de Canon."
     },
     "alt:lightroom:app:lightcraft.slides[0].alt": {
       "h": "939bdff5231e",
       "t": "El mismo brezal brumoso en LightCraft con controles deslizantes de luz y color a la derecha"
+    },
+    "alt:lightroom:app:lightcraft.slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:lightroom:app:lightcraft.slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "Agencia Espacial Europea, NASA y J. Hester (Universidad Estatal de Arizona)"
+    },
+    "alt:lightroom:app:lightcraft.slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA y Albert Zijlstra"
     },
     "alt:lightroom:app:lightcraft.slides[1].alt": {
       "h": "74cc23636793",
@@ -313,8 +361,8 @@
       "t": "¿LightCraft funciona con mi cámara?"
     },
     "alt:lightroom:app:lightcraft.rev.qa[0].a": {
-      "h": "0d52166ac91c",
-      "t": "**Prueba los archivos RAW de tu cámara antes de mover una sesión.** LightCraft para Mac abrió nuestros archivos de Canon. En la edición web (0.23.0), cinco fotos de hasta 42 megapíxeles exportaron individualmente, pero las cuatro de 45 a 60 megapíxeles hicieron fallar la app. Incluso a 42 megapíxeles, seis de ocho lotes que contenían esa foto fallaron. LightCraft enumera solo soporte de vista previa para archivos Nikon High Efficiency, archivos sin comprimir de algunos modelos Nikon y archivos comprimidos de Olympus y OM System."
+      "h": "137213383afd",
+      "t": "**Prueba los archivos RAW de tu cámara antes de trasladar una sesión.** LightCraft para Mac abrió nuestros archivos de Canon.\n\nEn la versión web 0.23.0, las cinco fotos de hasta 42 megapíxeles se exportaron individualmente a tamaño completo, pero cada una de las cuatro de entre 45 y 60 megapíxeles hizo que la app se cerrara. Incluso con 42 megapíxeles, se cerraron seis de los ocho lotes que incluían esa foto.\n\nLightCraft solo indica compatibilidad con vistas previas para archivos Nikon High Efficiency, archivos sin comprimir de algunos modelos Nikon y archivos comprimidos de Olympus y OM System."
     },
     "alt:lightroom:app:lightcraft.rev.qa[0].sources[0]": {
       "h": "5b00265a51e3",
@@ -528,249 +576,137 @@
       "h": "c85389da36bd",
       "t": "La imagen de comparación muestra la app para Mac de LightCraft."
     },
-    "orig:lightroom:plans": {
-      "h": "451ef1dad60b",
-      "t": "El plan anual en EE. UU. de Adobe cuesta **$11.99 al mes** e incluye Lightroom, Lightroom Classic y 1 TB de almacenamiento en línea. La app para móvil es gratis para descargar, con mejoras de pago. Precios comprobados en diciembre de 2026."
-    },
-    "orig:lightroom:guideLink": {
-      "h": "ee8612879576",
-      "t": "Comparar alternativas gratuitas a Lightroom"
-    },
-    "orig:lightroom:win.alt": {
-      "h": "86a8ed973d5f",
-      "t": "Un brezal morado y brumoso al amanecer en Lightroom con controles deslizantes de luz y color a la derecha"
-    },
-    "orig:lightroom:slides[0].alt": {
-      "h": "86a8ed973d5f",
-      "t": "Un brezal morado y brumoso al amanecer en Lightroom con controles deslizantes de luz y color a la derecha"
-    },
-    "orig:lightroom:slides[1].alt": {
-      "h": "727fb8fd4e74",
-      "t": "Dos fotos del amanecer de un brezal lado a lado en Lightroom"
-    },
-    "orig:lightroom:slides[2].alt": {
-      "h": "c90402500d4a",
-      "t": "La foto del brezal en Lightroom con una superposición roja sobre el cielo y una lista de máscaras"
-    },
-    "orig:lightroom:slides[3].alt": {
-      "h": "be6a8b6f0a13",
-      "t": "Una cuadrícula de retratos de estudio en Lightroom junto a los controles de selección asistida"
-    },
-    "orig:lightroom:slides[4].alt": {
-      "h": "b702e4a10ff2",
-      "t": "La misma foto de una concha abierta en Lightroom en un escritorio, una tableta y un móvil"
-    },
-    "orig:lightroom:ch[0].fit": {
-      "h": "e6437b3ed5f9",
-      "t": "para organizar una colección grande de fotos"
-    },
-    "orig:lightroom:perf.summary": {
-      "h": "440e001a6a71",
-      "t": "darktable iluminó 20 fotos sin procesar en aproximadamente un segundo y medio, un segundo más rápido que Lightroom Classic. Exportarlas como JPEG a tamaño completo llevó unos 16 segundos en darktable y unos ocho en Lightroom Classic. RawTherapee quedó muy atrás en ambas, con unos dieciséis segundos y medio y poco más de un minuto. Lightroom Classic tardó unos cinco segundos y medio en mostrar las fotos nuevas. RawTherapee y darktable tardaron medio segundo o menos. RawTherapee solo abre la carpeta, mientras que darktable y Lightroom Classic añaden las fotos a su biblioteca. Para una exportación grande, Lightroom Classic ahorra más tiempo."
-    },
-    "orig:lightroom:perf.scope": {
-      "h": "88906e3a4010",
-      "t": "Tiempos medianos para tres trabajos con 20 fotos sin procesar, cinco rondas cada uno, 24 y 25 de diciembre de 2026"
-    },
-    "orig:lightroom:perf.method": {
-      "h": "0a4bb5899821",
-      "t": "Cronometramos darktable 5.8.0 y Lightroom Classic 16.1 el 25 de diciembre de 2026, y RawTherapee 5.13 el 24 de diciembre de 2026, en tres Mac mini del mismo modelo (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). En una comprobación estándar de velocidad, los tres Mac estaban dentro del 4% el uno del otro. Cada app recibió las mismas 20 fotos sin procesar de cámaras Canon, Sony, Nikon y Fujifilm, hizo cada trabajo cinco veces, y cuenta el tiempo del medio. Los JPEG se guardaron con calidad 90 en sRGB. El reloj se detiene cuando la imagen ha dejado de cambiar o el último archivo está completo. Cada app obtiene una décima de segundo por trabajo sin deducción. Un lector separado comprobó las imágenes sin ver los tiempos."
-    },
-    "orig:lightroom:perf.limits": {
-      "h": "abfc6cdcf2bc",
-      "t": "Mostrar fotos nuevas va hasta que las 20 miniaturas están terminadas. RawTherapee solo abre la carpeta. darktable y Lightroom Classic añaden las fotos a su biblioteca. El tiempo de Lightroom Classic empieza cuando nuestro temporizador le entrega la carpeta, porque no abre la carpeta por sí solo. Esa entrega cuenta en su tiempo. El de RawTherapee empieza con un clic en su carpeta, y el de darktable con «add to library...». La entrega llevó 0.05 segundos. Sin ella, la puntuación de Lightroom Classic es 32.3, sigue siendo una D. Iluminar significa pegar +1.00 en las 20 fotos, hasta que cada miniatura muestre su versión nueva. darktable muestra las fotos más brillantes como 1.70, porque da 0.70 a cada foto sin procesar por sí solo. Vaciamos las miniaturas guardadas de RawTherapee antes de cada ronda. Lightroom Classic y darktable empezaron cada ronda con una biblioteca vacía. Desactivamos los consejos en Lightroom Classic y darktable, que en caso contrario aparecen mientras el puntero descansa sobre un botón. Elegimos ocho fotos en fila en darktable en lugar de sus cinco habituales, para que las 20 estuvieran en pantalla. Las escalas de calidad JPEG de las apps difieren, así que la calidad 90 no es exactamente el mismo ajuste en las tres. Si alguno de los Mac fuera un 5% más rápido o más lento, todas las letras se mantendrían igual. El temporizador se fijó para detenerse si otra app tomaba el control, pero no registramos si algo cubrió brevemente la ventana. Los ajustes de importación de Lightroom Classic se comprobaron en la práctica, no de nuevo en cada ronda."
-    },
-    "orig:lightroom:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "Cómo lo cronometramos, y cada ejecución"
-    },
-    "orig:lightroom:st:lightcraft-darken-the-sky.heading": {
-      "h": "a319afab01c1",
-      "t": "¿Puedes oscurecer el cielo sin tocar las flores?"
-    },
-    "orig:lightroom:st:lightcraft-darken-the-sky.body": {
-      "h": "70aeb19b08d2",
-      "t": "**Un degradado deja que el ajuste se desvanezca sobre las flores.** La superposición roja en LightCraft para Mac muestra dónde se oscurecerá el cielo."
-    },
-    "orig:lightroom:st:lightcraft-darken-the-sky.img[0].alt": {
-      "h": "76a8fb44a96a",
-      "t": "La foto del brezal en LightCraft con una superposición roja sobre el cielo y un panel de herramientas de máscara"
-    },
-    "orig:lightroom:st:lightcraft-darken-the-sky.credit[0]": {
-      "h": "a27a4e22587f",
-      "t": "indygnome"
-    },
-    "orig:lightroom:st:lightcraft-darken-the-sky.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "orig:lightroom:st:lightcraft-darken-the-sky.credit[2]": {
-      "h": "9228def1f653",
-      "t": "CC BY 2.0"
-    },
-    "orig:lightroom:st:lightcraft-darken-the-sky.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "orig:lightroom:st:lightcraft-darken-the-sky.credit[4]": {
-      "h": "94d6a11f3fd4",
-      "t": "European Space Agency, NASA, y J. Hester (Arizona State University)"
-    },
-    "orig:lightroom:st:lightcraft-darken-the-sky.credit[5]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "orig:lightroom:st:lightcraft-darken-the-sky.credit[6]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
-    "orig:lightroom:st:lightcraft-darken-the-sky.credit[7]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "orig:lightroom:st:lightcraft-darken-the-sky.credit[8]": {
-      "h": "8addad66a108",
-      "t": "ESA/NASA & Albert Zijlstra"
-    },
-    "orig:lightroom:st:lightcraft-darken-the-sky.credit[9]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "orig:lightroom:st:lightcraft-darken-the-sky.credit[10]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
     "cmp:lightroom:gridIntro": {
-      "h": "2583657b1540",
-      "t": "Las tres cubren los trabajos diarios en un ordenador: valoraciones, álbumes, comparar tomas, máscaras dibujadas a mano y copiar ediciones por una sesión. **Lightroom va por delante cuando editas en un móvil, compartes álbumes en línea o quieres que distinga el pelo o la piel de una persona.** LightCraft y darktable funcionan sin cuenta y ambas en Linux. darktable lleva más tiempo y cuesta más aprenderlo. La nota de Funciones de LightCraft cubre su app de escritorio. Comprobamos solo algunas funciones en la edición web. Get está pausado porque las exportaciones RAW grandes hicieron fallar esa edición. RawTherapee no está en esta tabla porque aún no lo hemos comparado función a función."
+      "h": "913b84207b1f",
+      "t": "Lightroom, LightCraft y darktable cubren las tareas del día a día en un ordenador: valoraciones, álbumes, comparación de fotos, máscaras dibujadas a mano y copia de ajustes entre fotos de una sesión. **Lightroom destaca cuando editas en el móvil, compartes álbumes en línea o quieres que seleccione el pelo o la piel de una persona.** LightCraft y darktable funcionan sin cuenta y ambos están disponibles para Linux. darktable lleva más tiempo en el mercado y cuesta más aprender a usarlo. La nota de Funciones de LightCraft corresponde a su aplicación de escritorio. Solo comprobamos algunas funciones en la versión web. La opción Get está en pausa porque las exportaciones de archivos RAW grandes provocaron cierres en esa versión. RawTherapee va bien para revelar una carpeta de fotos sin catálogo."
     },
     "cmp:lightroom:takeaway": {
       "h": "5d99a9c5319c",
       "t": "**Sí, para ordenar y editar en un ordenador.** darktable trae años de desarrollo constante y controles profundos, y LightCraft se siente familiar al instante. Ambas cuestan nada y conservan tus fotos contigo. Empieza con una copia de una sesión que ya hayas terminado, guarda una copia de seguridad, y deja tu biblioteca vieja donde está hasta confiar en los resultados. Prueba una exportación a tamaño completo antes de cambiarte a LightCraft. La edición web falló en 6 de 8 exportaciones por lotes que incluían una foto RAW de 42 megapíxeles y cada vez que exportamos una foto RAW única de 45 megapíxeles o más.\n\n**Quédate en Lightroom si tus fotos necesitan seguirte.** Ninguna app gratuita tiene app para móvil ni álbumes compartidos alojados. Quédate también si dependes de selecciones de personas con un clic, o tienes años de ediciones que deben seguir viéndose igual.\n\n**Compara el color antes de cancelar.** Los mismos ajustes pueden verse distintos en cada app, y LightCraft sigue siendo software alfa. Edita esa sesión en la app que más te guste, y luego decide."
     },
     "cmp:lightroom:method": {
-      "h": "de8af6f09730",
-      "t": "La mayor parte de la lista de funciones viene de lo que publican los creadores: la documentación propia de LightCraft para LightCraft, y las páginas de ayuda, páginas de producto y ficha en la Mac App Store de Adobe para Lightroom. No hemos probado la mayoría de esas filas. Probamos cuatro filas nosotros mismos en Lightroom y LightCraft: ajustar luz y color; ajustar una zona con un degradado; valoraciones con estrellas y marcas; y comparar dos fotos lado a lado. Para el balance de blancos y la exportación, las respuestas de Lightroom vienen de nuestras propias imágenes de sus ajustes, tomadas el 22 de diciembre de 2026. La puntuación es la parte de la lista que una app cubre, con el soporte parcial contando como medio. Una A es 90 o más, una B es 75 o más, una C es 50 o más, y cualquier cosa menor es una D.\n\nUsamos Lightroom 10.1 y LightCraft 0.23.0 para Mac en diciembre de 2026. En ambas abrimos las mismas fotos RAW de Canon, comparamos dos lado a lado, fijamos los mismos controles de luz y color, y oscurecimos un cielo con un degradado. Esas son nuestras imágenes en esta página. Las otras dos imágenes de Lightroom son de Adobe. Comprobamos valoraciones y marcas por separado, usando LightCraft 0.22.0 para Mac. Los degradados cubren áreas ligeramente distintas, así que no los uses para juzgar el color. También probamos LightCraft para la web. Probamos la versión 0.22.0 con dos de sus fotos de demostración. En una foto de lago, iluminamos el cielo con un degradado recto y usamos los botones Cielo y Tema. En una foto de la aurora boreal, movimos el control de ruido. El 24 de diciembre de 2026 también la ejecutamos con fotos RAW en Chrome nueve veces: cinco veces con 20 fotos, una con 12 y tres veces con una sola. Un script cargó los archivos. La app falló cada vez, al importar o cuando cambiamos la exposición. En una ejecución más, importamos, iluminamos y exportamos cinco JPEG. También probamos una foto RAW cada vez dentro de Agent-Native Desktop 0.2.2068: una de Nikon dos veces, y una de Sony y una de Canon una vez cada una. LightCraft falló las cuatro veces, en cuanto movimos el control de Exposición. Más tarde ese día, probamos la edición web de la versión 0.23.0 dentro de Agent-Native Desktop 0.2.2099, con una foto RAW cada vez de nueve cámaras. Subimos la exposición un paso y exportamos a tamaño completo. Las cinco fotos de 24 a 42 megapíxeles exportaron. Las cuatro de 45 a 60 megapíxeles hicieron fallar LightCraft durante la exportación. En nuestra prueba, LightCraft 0.23.0 exportó lotes de 12 y 20 fotos RAW de hasta 30 megapíxeles. Los lotes con una foto de 42 megapíxeles fallaron en 6 de 8 intentos, y una foto única de 45 megapíxeles o más falló siempre.\n\nLas pruebas de color que mencionamos son de dos fotógrafos, PHLEARN y Manuel Rossi. Usaron versiones anteriores de LightCraft, y no las hemos repetido.\n\nContamos los meses con una versión con fecha en el último año. Una app con menos de seis meses completos de historial de versiones también necesita dos actualizaciones públicas tras su primera versión, separadas por al menos dos semanas.\n\nLo que decimos de las funciones de darktable viene del manual de sus creadores, leído el 24 de diciembre de 2026. Abrimos la versión 5.8.0 en Linux para nuestras imágenes de ella, con las mismas fotos. También probamos 20 fotos RAW en esa versión, cinco cada una de cámaras Canon, Nikon, Sony y Fujifilm. Fijamos la exposición en +0.5, exportamos JPEG a tamaño completo, y comprobamos tras un reinicio que el ajuste seguía ahí. Hicimos cuatro a mano y usamos un script para el resto. Las 20 se abrieron, conservaron el ajuste y exportaron. Comparamos los JPEG con las vistas previas que las cámaras guardan en los archivos. Las 20 eran fotos de paisaje, así que no comprobamos las de retrato. No hemos probado sus demás funciones. También comprobamos su descarga para Mac, versión 5.8.0, y no encontramos firma de desarrollador.\n\nLas fuentes de opiniones de usuarios de cada app se enumeran con sus informes. La nota es la parte que son positivos, con los informes mixtos contando como medio, y una app necesita al menos 40 informes en total para obtener una. Dejamos fuera las reseñas de la app para iPhone e iPad de Lightroom, los rastreadores de errores, y la comunidad que gestiona el propio proyecto LightCraft."
+      "h": "d4cf1e28efc8",
+      "t": "La mayor parte de la lista de funciones procede de lo que publican sus creadores: la documentación de LightCraft y las páginas de ayuda, de producto y de la Mac App Store de Adobe para Lightroom. Revisamos el código fuente y los controles de RawTherapee, y usamos la aplicación para abrir, aclarar y exportar 20 fotos RAW. No hemos probado la mayoría de las demás filas. Probamos por nuestra cuenta cuatro filas en Lightroom y LightCraft: ajustar la luz y el color; ajustar una zona con un degradado; las valoraciones con estrellas y las marcas; y comparar dos fotos en paralelo. En cuanto al balance de blancos y la exportación, las respuestas de Lightroom se basan en nuestras propias fotos de sus ajustes, tomadas el 22 de diciembre de 2026. La nota es el porcentaje de funciones de la lista que cubre una aplicación; la compatibilidad parcial cuenta como la mitad. A corresponde a 90 o más, B a 75 o más, C a 50 o más y todo lo inferior recibe una D.\n\nEn diciembre de 2026 usamos Lightroom 10.1 y LightCraft 0.23.0 para Mac. En ambas aplicaciones abrimos las mismas fotos RAW de Canon, comparamos dos en paralelo, ajustamos los mismos controles de luz y color y oscurecimos un cielo con un degradado. Las imágenes de esta página son nuestras. Las otras dos imágenes de Lightroom son de Adobe. Comprobamos las valoraciones y las marcas por separado, con LightCraft 0.22.0 para Mac. Los degradados abarcan zonas ligeramente distintas, así que no los uses para comparar el color. También probamos LightCraft para la web. Probamos la versión 0.22.0 con dos de sus fotos de muestra. En una foto de un lago, aclaramos el cielo con un degradado lineal y usamos los botones Sky y Subject. En una foto de la aurora boreal, movimos el control de ruido. El 24 de diciembre de 2026 también la probamos con fotos RAW en Chrome nueve veces: cinco veces con 20 fotos, una vez con 12 y tres veces con una sola. Un script cargó los archivos. La aplicación se cerró inesperadamente en todos los intentos, durante la importación o al cambiar la exposición. En otra prueba, importamos, aclaramos y exportamos cinco JPEG. También probamos una foto RAW cada vez dentro de Agent-Native Desktop 0.2.2068: dos veces una de Nikon, y una vez una de Sony y otra de Canon. LightCraft se cerró inesperadamente las cuatro veces, en cuanto movimos el control Exposure. Más tarde ese día, probamos la versión web 0.23.0 dentro de Agent-Native Desktop 0.2.2099, con una foto RAW cada vez de nueve cámaras. Subimos la exposición un paso y exportamos a tamaño completo. Se exportaron las cinco fotos de entre 24 y 42 megapíxeles. LightCraft se cerró inesperadamente durante la exportación de las cuatro de entre 45 y 60 megapíxeles. En nuestra prueba, LightCraft 0.23.0 exportó lotes de 12 y 20 fotos RAW de hasta 30 megapíxeles. Los lotes con una foto de 42 megapíxeles provocaron cierres en 6 de 8 intentos, y una sola foto de 45 megapíxeles o más se cerró inesperadamente en todos los intentos.\n\nLas pruebas de color que mencionamos son de dos fotógrafos, PHLEARN y Manuel Rossi. Usaron versiones anteriores de LightCraft y no las hemos repetido.\n\nContamos los meses con una versión publicada y fechada durante el último año. Una aplicación con menos de seis meses completos de historial de versiones también necesita dos actualizaciones públicas después de su primera versión, separadas por al menos dos semanas.\n\nLo que decimos sobre las funciones de darktable procede del manual de sus creadores, consultado el 24 de diciembre de 2026. Abrimos la versión 5.8.0 en Linux para hacer nuestras fotos de la aplicación, con las mismas imágenes. También probamos 20 fotos RAW en esa versión, cinco de cada una de estas marcas de cámara: Canon, Nikon, Sony y Fujifilm. Ajustamos la exposición a +0.5, exportamos JPEG a tamaño completo y, tras reiniciar la aplicación, comprobamos que el ajuste seguía ahí. Cuatro fotos las procesamos a mano y usamos un script para las demás. Las 20 se abrieron, conservaron el ajuste y se exportaron. Comparamos los JPEG con las vistas previas que las cámaras guardan en los archivos. Las 20 eran fotos apaisadas, así que no comprobamos las verticales. No hemos probado las demás funciones. También revisamos su descarga para Mac, versión 5.8.0, y no encontramos la firma del desarrollador.\n\nLas fuentes de las opiniones de los usuarios de cada aplicación aparecen junto con sus informes. La nota es el porcentaje de opiniones positivas; las opiniones mixtas cuentan como la mitad. Para obtener una nota, la aplicación necesita al menos 10 opiniones en total. Excluimos las reseñas de la aplicación de Lightroom para iPhone y iPad, los sistemas de seguimiento de errores y la comunidad gestionada por el propio proyecto LightCraft."
     },
     "cmp:lightroom:row:open-raw-photos.note": {
-      "h": "4393bc4e5155",
-      "t": "En la edición web de LightCraft, versión 0.23.0, las cinco fotos individuales de hasta 42 megapíxeles exportaron a tamaño completo. Las exportaciones por lotes con una foto RAW de 42 megapíxeles fallaron en 6 de 8 intentos, y cada exportación de una foto RAW única de 45 megapíxeles o más falló. Las ediciones siguieron ahí al reabrir. La app para Mac de LightCraft, versión 0.23.0, abrió nuestras fotos RAW de Canon. Sus creadores dicen que LightCraft maneja la mayoría de archivos Canon, Nikon, Sony, Fujifilm y Panasonic; los archivos comprimidos de Olympus y OM System, los archivos High Efficiency de Nikon y los archivos sin comprimir de unas pocas Nikon se abren solo como la vista previa JPEG guardada dentro, así que no puedes editar el RAW completo. Sus creadores dicen que darktable admite la mayoría de cámaras modernas, y las 20 fotos RAW probadas en él se abrieron, de cámaras Canon, Nikon, Sony y Fujifilm. Comprueba la tuya en la lista de los creadores antes de mover una sesión."
+      "h": "cc70ca2eb0c4",
+      "t": "En la versión web de LightCraft, versión 0.23.0, se exportaron a tamaño completo las cinco fotos individuales de hasta 42 megapíxeles. Las exportaciones por lotes con una foto RAW de 42 megapíxeles provocaron cierres en 6 de 8 intentos, y todas las exportaciones de una sola foto RAW de 45 megapíxeles o más se cerraron inesperadamente. Los cambios seguían ahí al volver a abrir la aplicación. La aplicación de escritorio de LightCraft, versión 0.23.0, abrió nuestras fotos RAW de Canon. Sus creadores dicen que LightCraft es compatible con la mayoría de los archivos de Canon, Nikon, Sony, Fujifilm y Panasonic; los archivos comprimidos de Olympus y OM System, los archivos High Efficiency de Nikon y los archivos sin comprimir de algunos modelos Nikon solo se abren como la vista previa JPEG guardada dentro del archivo, así que no puedes editar el RAW completo. Los creadores de darktable dicen que es compatible con la mayoría de las cámaras modernas, y se abrieron las 20 fotos RAW que probamos, de cámaras Canon, Nikon, Sony y Fujifilm. Comprueba si la tuya aparece en la lista de sus creadores antes de trasladar una sesión. RawTherapee abrió los 20 archivos RAW de nuestra prueba de exportación."
     },
     "cmp:lightroom:row:import-photos.note": {
-      "h": "515198f7ef50",
-      "t": "Las tres apps de escritorio pueden traer una sesión desde una carpeta o tarjeta. LightCraft y darktable también pueden catalogar archivos donde están en disco. No lo hemos comprobado en la edición web de LightCraft."
+      "h": "901249e02965",
+      "t": "Lightroom, LightCraft y darktable pueden importar una sesión desde una carpeta o una tarjeta. LightCraft y darktable también pueden catalogar archivos en la ubicación que ocupan en el disco. No lo hemos comprobado en la versión web de LightCraft. RawTherapee abrió nuestra carpeta sin añadir las fotos a una biblioteca."
     },
     "cmp:lightroom:row:light-and-color.note": {
-      "h": "20ac63bcbf2e",
-      "t": "En Lightroom y LightCraft, puedes cambiar exposición, contraste, luces, sombras y saturación para toda la foto. Fijamos exposición, luces, sombras y viveza en ambas apps para Mac. En la edición web de LightCraft, versión 0.23.0, subimos la exposición de nueve fotos RAW, una a una. En darktable, exposición, contraste y saturación están en módulos separados."
+      "h": "1afb64906e8c",
+      "t": "En Lightroom y LightCraft puedes ajustar la exposición, el contraste, las luces, las sombras y la saturación de toda la foto. En ambas aplicaciones para Mac ajustamos la exposición, las luces, las sombras y la intensidad. En la versión web de LightCraft, versión 0.23.0, subimos la exposición de nueve fotos RAW, una cada vez. En darktable, la exposición, el contraste y la saturación están en módulos separados. En RawTherapee aclaramos toda la sesión un paso."
     },
     "cmp:lightroom:row:white-balance.note": {
-      "h": "512410f100c6",
-      "t": "En Lightroom y LightCraft, puedes cambiar la temperatura y el tinte, o elegir un punto neutro con el cuentagotas. El control Temp se probó en la edición web 0.22.0, no en la 0.23.0. darktable tiene controles para ambos, más ajustes preestablecidos."
+      "h": "8c7aa05846d7",
+      "t": "En Lightroom y LightCraft puedes cambiar la temperatura y el matiz, o elegir un punto neutro con el cuentagotas. Probamos el control Temp en la versión web 0.22.0, no en la 0.23.0. darktable tiene controles deslizantes para ambos ajustes, además de ajustes preestablecidos. RawTherapee tiene controles de temperatura y matiz, y un selector de punto."
     },
     "cmp:lightroom:row:hand-drawn-masks.note": {
-      "h": "872347f4c4c1",
-      "t": "Adobe Lightroom y LightCraft tienen pincel, un degradado recto para cielos y uno redondo para caras o luz. Un degradado recto se probó en ambas apps para Mac y en la edición web de LightCraft. darktable tiene pincel, círculos, elipses, formas libres y degradados."
+      "h": "ebee771f00df",
+      "t": "Adobe Lightroom y LightCraft tienen un pincel, un degradado lineal para los cielos y otro circular para las caras o la luz. Probamos un degradado lineal en ambas aplicaciones para Mac y en la versión web de LightCraft. darktable tiene pincel, círculos, elipses, formas libres y degradados. En RawTherapee, coloca un punto de control y ajusta la luz dentro de él."
     },
     "cmp:lightroom:row:straighten.note": {
-      "h": "f8509cc78228",
-      "t": "Adobe Lightroom y LightCraft tienen recorte y controles para paredes inclinadas. Sus creadores dicen que el enderezado automático de LightCraft puede fallar en edificios reales, así que puede que necesites los controles. darktable puede encontrar por sí solo líneas verticales y horizontales convergentes y enderezarlas, o tú dibujas las líneas y fijas los controles a mano."
+      "h": "bc5c7e6a8c6f",
+      "t": "Adobe Lightroom y LightCraft tienen herramientas de recorte y controles deslizantes para enderezar paredes inclinadas. Los creadores de LightCraft dicen que su enderezado automático puede fallar con edificios reales, así que quizá tengas que usar los controles deslizantes. darktable puede detectar por sí solo líneas verticales y horizontales convergentes y enderezarlas, o puedes dibujar las líneas y ajustar los controles deslizantes a mano. RawTherapee tiene controles de recorte y corrección de perspectiva con líneas guía."
     },
     "cmp:lightroom:row:bring-lightroom-presets.note": {
-      "h": "fbadccc30279",
-      "t": "Sus creadores dicen que su app de escritorio los importa, pero no puede leer los archivos de perfil de color propios de Adobe en LightCraft. Comprueba unos pocos antes de depender de ellos. darktable no importa los archivos preestablecidos de Lightroom como preestablecidos. Puede leer algunas ediciones, como exposición y recorte, desde el pequeño archivo de ajustes (XMP) que Lightroom guarda junto a una foto. Sus creadores advierten de que el resultado no coincidirá exactamente."
+      "h": "39e8b7da93a1",
+      "t": "Los creadores de LightCraft dicen que su aplicación de escritorio los importa, pero no puede leer los archivos de perfil de color propios de Adobe. Comprueba unos cuantos antes de confiar en ellos. darktable no importa archivos de ajustes preestablecidos de Lightroom como ajustes preestablecidos. Puede leer algunos cambios, como la exposición y el recorte, del pequeño archivo de ajustes (XMP) que Lightroom guarda junto a la foto. Sus creadores advierten que el resultado no será exactamente igual. RawTherapee carga sus propios perfiles PP3. No encontramos una forma de cargar ajustes preestablecidos de Lightroom."
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "a0174d1eb777",
-      "t": "En Lightroom y LightCraft, puedes guardar una foto editada como JPEG y elegir su tamaño y calidad. La edición web de LightCraft, versión 0.23.0, exportó cinco fotos RAW de hasta 42 megapíxeles a tamaño completo, una a una; las exportaciones por lotes que incluían una foto RAW de 42 megapíxeles fallaron en 6 de 8 intentos, y cada exportación de una foto RAW única de 45 megapíxeles o más falló. darktable también te deja elegir el tamaño y la calidad."
+      "h": "856ca541801e",
+      "t": "En Lightroom y LightCraft puedes guardar una foto editada como JPEG y elegir su tamaño y calidad. La versión web de LightCraft, versión 0.23.0, exportó cinco fotos RAW de hasta 42 megapíxeles a tamaño completo, una cada vez; las exportaciones por lotes que incluían una foto RAW de 42 megapíxeles provocaron cierres en 6 de 8 intentos, y todas las exportaciones de una sola foto RAW de 45 megapíxeles o más se cerraron inesperadamente. darktable también permite elegir el tamaño y la calidad. RawTherapee exportó nuestras 20 fotos como JPEG a tamaño completo."
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
-      "h": "9f0b4588a233",
-      "t": "Valora tus favoritas y rechaza los fallos en cualquiera de las tres. Algunas teclas de atajo difieren entre Lightroom y LightCraft para Mac. darktable da a cada foto de cero a cinco estrellas y una marca de rechazo, y puedes filtrar la biblioteca por valoración."
+      "h": "db9e923e187e",
+      "t": "Valora tus fotos favoritas y marca las que no te gusten en Lightroom, LightCraft y darktable. Algunas teclas de acceso rápido son distintas entre Lightroom y LightCraft para Mac. darktable permite asignar de cero a cinco estrellas y marcar una foto como rechazada, además de filtrar la biblioteca por valoración. RawTherapee tiene valoraciones con estrellas y etiquetas de color, pero no una marca independiente de selección."
     },
     "cmp:lightroom:row:compare-two-photos.note": {
-      "h": "3c778bb20328",
-      "t": "Lightroom y LightCraft para Mac pueden ampliar dos fotos juntas para comparar el foco. En darktable, el manual dice que todas las fotos en vista amplían y se mueven juntas."
+      "h": "6c1a50d2bd15",
+      "t": "Lightroom y LightCraft para Mac pueden ampliar dos fotos a la vez para comparar el enfoque. Según el manual de darktable, todas las fotos visibles se amplían y se desplazan juntas. La vista dividida de RawTherapee compara una foto antes y después de editarla. No encontramos una vista enlazada para dos fotos distintas."
     },
     "cmp:lightroom:row:copy-edits.note": {
-      "h": "9478a4336207",
-      "t": "Arregla una foto, y luego pega sus ajustes en el resto. darktable copia todo el historial de edición desde una foto y lo pega en cada foto que selecciones, o solo en los pasos que elijas."
+      "h": "99720ee078a1",
+      "t": "Corrige una foto y luego copia sus ajustes al resto. darktable copia todo el historial de edición de una foto y lo pega en todas las fotos que selecciones, o solo los pasos que elijas. En RawTherapee pegamos un ajuste de exposición en 20 fotos."
     },
     "cmp:lightroom:row:albums.note": {
-      "h": "716f3ef700d4",
-      "t": "Adobe Lightroom y LightCraft pueden llenar un álbum por ti desde reglas como una valoración o una cámara. darktable llama a esto colecciones: un conjunto de filtros sobre carpeta, valoración, etiquetas y cámara que se mantiene lleno cuando cambian esos detalles, y también puedes adjuntar etiquetas a mano."
+      "h": "5c89a8cc8bce",
+      "t": "Adobe Lightroom y LightCraft pueden completar un álbum automáticamente según criterios como la valoración o la cámara. darktable las llama colecciones: conjuntos de filtros por carpeta, valoración, etiquetas y cámara que se actualizan cuando cambian esos datos. También puedes añadir etiquetas a mano. RawTherapee permite explorar carpetas y no tiene un catálogo de álbumes."
     },
     "cmp:lightroom:row:find-by-date-or-keyword.note": {
-      "h": "fa8758455802",
-      "t": "Las tres apps de escritorio pueden reducir la biblioteca a una fecha o una palabra clave. Lightroom y darktable también dejan filtrar por modelo de cámara. La biblioteca de escritorio de LightCraft tiene vistas de Palabras clave y Por fecha. No lo hemos comprobado en su edición web."
+      "h": "3fb839036c2e",
+      "t": "Lightroom, LightCraft y darktable pueden filtrar la biblioteca por fecha o palabra clave. Lightroom y darktable también permiten filtrar por modelo de cámara. La biblioteca de escritorio de LightCraft tiene vistas Keywords y By Date. No lo hemos comprobado en su versión web. RawTherapee puede ordenar una carpeta por fecha, pero no tiene búsqueda de palabras clave en toda la biblioteca."
     },
     "cmp:lightroom:row:clean-up-noise.note": {
-      "h": "3740c5c4cf68",
-      "t": "La app de escritorio de LightCraft tiene una limpieza con un interruptor para archivos RAW de la mayoría de cámaras, pero no para archivos Fujifilm X-Trans ni JPEG. No usa un modelo de IA salvo que añadas uno. Lightroom y LightCraft también tienen controles de ruido que fijas tú. darktable limpia el ruido automáticamente con ajustes hechos para más de 300 modelos de cámara, y puedes ajustarlos. También tiene una limpieza con IA, que activas y descargas primero."
+      "h": "f8319b64b1fd",
+      "t": "La aplicación de escritorio de LightCraft tiene una limpieza con un solo control para archivos RAW de la mayoría de las cámaras, pero no para archivos Fujifilm X-Trans ni JPEG. No usa un modelo de IA a menos que añadas uno. Lightroom y LightCraft también tienen controles de ruido que ajustas a mano. darktable reduce el ruido automáticamente con ajustes creados para más de 300 modelos de cámara, que puedes modificar. También tiene una limpieza con IA, que primero debes activar y descargar. RawTherapee tiene controles separados para el grano y las motas de color."
     },
     "cmp:lightroom:row:remove-objects.note": {
-      "h": "bf58595ecc3a",
-      "t": "LightCraft rellena el hueco desde partes cercanas de la foto, lo que encaja con polvo y marcas pequeñas. Lightroom también puede crear detalle nuevo para rellenar un hueco mayor. El módulo de retoque de darktable clona o cura sobre un punto desde otra parte de la foto, así que una eliminación grande aún necesita una zona limpia desde la que copiar."
+      "h": "9752c09159b2",
+      "t": "LightCraft rellena la zona con partes cercanas de la foto, una opción adecuada para el polvo y las marcas pequeñas. Lightroom también puede crear detalles nuevos para rellenar huecos más grandes. El módulo de retoque de darktable clona o corrige una zona usando otra parte de la foto, así que para eliminar algo grande aún necesitas una zona limpia de la que copiar. En RawTherapee, arrastra desde una imperfección hasta una zona limpia para taparla."
     },
     "cmp:lightroom:row:select-sky-or-subject.note": {
-      "h": "0263a35be526",
-      "t": "Para la mayoría de fotos, los botones Cielo y Tema de LightCraft siguen reglas sencillas en lugar de usar un modelo de IA. En una foto de lago en la edición web, su selección de cielo incluyó también las montañas. Su app de escritorio también puede seleccionar lo que pulsas o describes, pero tienes que obtener y configurar tú primero un modelo de IA grande. darktable tiene una máscara de objeto con IA de pulsar para seleccionar: pulsa el cielo o el tema y el modelo lo delimita. No hay botones de Cielo o Tema con un clic, y las funciones de IA están desactivadas hasta que las activas y descargas un modelo."
+      "h": "4166de996cf9",
+      "t": "En la mayoría de las fotos, los botones Sky y Subject de LightCraft siguen reglas sencillas en lugar de usar un modelo de IA. En una foto de un lago, la selección del cielo de la versión web también incluyó las montañas. Su aplicación de escritorio también puede seleccionar lo que señales o describas, pero primero tienes que conseguir y configurar por tu cuenta un modelo de IA grande. darktable tiene una máscara de objeto con IA que se selecciona al hacer clic: pulsa el cielo o el sujeto y el modelo lo delimita. No tiene botones Sky o Subject de un solo clic, y las funciones de IA están desactivadas hasta que las activas y descargas un modelo. En RawTherapee, colocas el ajuste a mano. No encontramos un selector de cielo o sujeto de un solo clic."
     },
     "cmp:lightroom:row:select-parts-of-a-person.note": {
-      "h": "5488e733d107",
-      "t": "Lightroom encuentra a cada persona y te deja elegir qué ajustar. En LightCraft, pintarías esa parte a mano. darktable no distingue pelo, piel ni dientes por ti. Pulsas esa parte con su herramienta de objeto con IA, a veces más de una vez, o la pintas a mano. Primero activas las funciones de IA."
+      "h": "20e8a1275621",
+      "t": "Lightroom detecta a cada persona y te permite elegir qué quieres ajustar. En LightCraft, tendrías que pintar esa zona a mano. darktable no selecciona el pelo, la piel ni los dientes por ti. Haz clic en esa zona con su herramienta de objetos con IA, a veces más de una vez, o píntala a mano. Primero tienes que activar las funciones de IA. RawTherapee tiene controles locales, pero no selecciona automáticamente los rasgos faciales individuales."
     },
     "cmp:lightroom:row:merge-photos.note": {
-      "h": "0e635b02e014",
-      "t": "LightCraft hace ambos, pero sus creadores enumeran huecos en la fusión HDR. Su limpieza de ruido con un interruptor no funcionará en la foto fusionada, así que limpia el grano con los controles normales. Si tus JPEG no registran sus tiempos de exposición, los fusiona sin deshacer los cambios de brillo que hizo tu cámara. darktable puede fusionar fotos RAW en horquilla en una foto HDR. Para panoramas necesitas una app separada."
+      "h": "a6cce87151d9",
+      "t": "LightCraft hace ambas cosas, pero sus creadores indican que la fusión HDR tiene algunas limitaciones. La limpieza de ruido con un solo control no funciona en la foto fusionada, así que reduce el grano con los controles normales. Si tus JPEG no guardan los tiempos de exposición, los fusiona sin deshacer los cambios de brillo que hizo la cámara. darktable puede fusionar fotos RAW con distintas exposiciones en una sola foto HDR. Para hacer panorámicas, necesitas otra aplicación. RawTherapee puede revelar una imagen HDR guardada como DNG, pero no fusiona las fotos originales."
     },
     "cmp:lightroom:row:help-picking-the-best.note": {
-      "h": "952db0836765",
-      "t": "Adobe Lightroom y LightCraft pueden agrupar tomas similares y detectar las borrosas. LightCraft no puede decir cuándo alguien tiene los ojos cerrados. El modo de selección de darktable muestra las tomas lado a lado a tamaño completo para que juzgues el foco tú mismo. No tiene ninguna elección automática de borrosas ni de ojos cerrados."
+      "h": "9c4a2271b094",
+      "t": "Adobe Lightroom y LightCraft pueden agrupar fotos parecidas y detectar las que están desenfocadas. LightCraft no detecta cuándo alguien tiene los ojos cerrados. El modo de selección de darktable muestra fotos en paralelo a tamaño completo para que puedas valorar el enfoque por tu cuenta. No detecta automáticamente las fotos borrosas ni los ojos cerrados. La herramienta Inspector de RawTherapee te permite valorar la nitidez por tu cuenta. No selecciona la mejor toma."
     },
     "cmp:lightroom:row:find-people.note": {
-      "h": "d7274e91f9cb",
-      "t": "La app de escritorio de LightCraft necesita descargas extra antes de poder encontrar caras y sugerir nombres. darktable no encuentra caras por sí solo. Un script que incluyen sus creadores puede etiquetar caras con nombres de personas, pero solo después de instalar software extra de reconocimiento facial y configurar fotos de ejemplo de cada persona."
+      "h": "68c2963b0a32",
+      "t": "La aplicación de escritorio de LightCraft necesita descargas adicionales para detectar caras y sugerir nombres. darktable no detecta caras por sí solo. Un script incluido por sus creadores puede etiquetar las caras con nombres, pero solo después de instalar software adicional de reconocimiento facial y configurar fotos de muestra de cada persona. RawTherapee no agrupa fotos por cara."
     },
     "cmp:lightroom:row:move-a-classic-catalog.note": {
-      "h": "24dc6f85ed97",
-      "t": "Ninguna de las tres trae todo. Lightroom deja atrás colecciones inteligentes, estructura de carpetas e historial de edición. La app de escritorio de LightCraft convierte las colecciones inteligentes en álbumes normales, y las fotos editadas pueden verse distintas. darktable no lee un archivo de catálogo Classic. Si Lightroom guardó un pequeño archivo de ajustes (XMP) junto a cada foto, darktable lee de él las etiquetas, valoraciones, etiquetas de color y algunas ediciones. Sus creadores advierten de que el aspecto diferirá."
+      "h": "dfd30ecfa0d8",
+      "t": "Ninguna de estas aplicaciones lo conserva todo. Lightroom deja atrás las colecciones inteligentes, la estructura de carpetas y el historial de edición. La aplicación de escritorio de LightCraft convierte las colecciones inteligentes en álbumes normales, y las fotos editadas pueden verse distintas. darktable no lee archivos de catálogo de Classic. Si Lightroom guardó un pequeño archivo de ajustes (XMP) junto a cada foto, darktable lee de ahí las etiquetas, las valoraciones, las etiquetas de color y algunos ajustes. Sus creadores advierten que el aspecto cambiará. RawTherapee trabaja con las carpetas de fotos originales. No encontramos ningún importador de catálogos de Lightroom."
     },
     "cmp:lightroom:row:print-photos.note": {
-      "h": "40c800d0c74f",
-      "t": "Lightroom Classic, incluido cuando compras a Adobe, imprime directamente. La app de escritorio de LightCraft dispone la página y guarda un PDF para que lo imprimas. darktable imprime desde su vista de impresión, con perfiles de impresora donde el sistema los ofrece. No encontramos ningún modo de hoja de contactos en su manual."
+      "h": "30b981af327d",
+      "t": "Lightroom Classic, incluido al comprar a Adobe, imprime directamente. La aplicación de escritorio de LightCraft prepara la página y guarda un PDF para que lo imprimas. darktable imprime desde su vista de impresión, con perfiles de impresora cuando el sistema los ofrece. No encontramos un modo de hoja de contactos en su manual. Con RawTherapee, exporta las fotos e imprímelas desde otra aplicación."
     },
     "cmp:lightroom:row:enlarge-with-ai.note": {
-      "h": "09ff651de469",
-      "t": "La Superresolución de Lightroom duplica el ancho y el alto de una foto. LightCraft no tiene equivalente. darktable puede ampliar una foto dos o cuatro veces con IA y la guarda como un archivo TIFF nuevo. Primero activas sus funciones de IA y descargas un modelo."
+      "h": "b9d089e3c0e0",
+      "t": "Super Resolution de Lightroom duplica el ancho y el alto de una foto. LightCraft no tiene una función equivalente. darktable puede ampliar una foto dos o cuatro veces con IA y guardarla como un archivo TIFF nuevo. Primero debes activar sus funciones de IA y descargar un modelo. RawTherapee puede cambiar el tamaño de una foto, pero no tiene una opción de ampliación con IA."
     },
     "cmp:lightroom:row:shoot-while-connected.note": {
-      "h": "2a2e378320cf",
-      "t": "Lightroom puede guardar cada toma directamente en tu ordenador mientras la haces. Con LightCraft, importas la tarjeta después. darktable puede hacer lo mismo por un cable USB: su vista de conexión captura imágenes directamente en darktable desde una cámara conectada."
+      "h": "8a87c840f3bf",
+      "t": "Lightroom puede guardar cada foto directamente en el ordenador mientras disparas. Con LightCraft, importas la tarjeta después. darktable puede hacer lo mismo con un cable USB: su vista de disparo conectado captura las imágenes directamente en darktable desde una cámara conectada. No encontramos controles de captura de cámara en RawTherapee. Abre la carpeta después de transferir las fotos."
     },
     "cmp:lightroom:row:edit-video.note": {
-      "h": "1030e99cc3c1",
-      "t": "LightCraft puede enumerar tus clips pero no puede reproducirlos ni editarlos. darktable es para fotos: su lista de tipos de archivo importables no tiene formatos de vídeo, así que recorta y colorea clips de vídeo en otro sitio."
+      "h": "ca9862d7e4f9",
+      "t": "LightCraft puede mostrar tus vídeos, pero no reproducirlos ni editarlos. darktable es para fotos: su lista de tipos de archivo importables no incluye formatos de vídeo, así que recorta y ajusta el color de los vídeos en otra aplicación. RawTherapee revela imágenes fijas y no tiene una línea de tiempo de vídeo."
     },
     "cmp:lightroom:row:use-without-an-account.note": {
-      "h": "f25cc155831b",
-      "t": "Lightroom necesita un plan de Adobe tras la semana gratuita. LightCraft nunca te pide iniciar sesión. darktable tampoco: guarda una base de datos de biblioteca en tu propio ordenador, y lo descargas gratis desde el sitio de sus creadores."
+      "h": "8d75d0661436",
+      "t": "Lightroom requiere un plan de Adobe después de la semana gratuita. LightCraft nunca te pide que inicies sesión. darktable tampoco: guarda una base de datos de la biblioteca en tu propio ordenador y puedes descargarlo gratis desde la web de sus creadores. RawTherapee trabaja con archivos locales sin iniciar sesión."
     },
     "cmp:lightroom:row:linux.note": {
-      "h": "4ad9dcd1f47f",
-      "t": "Adobe Lightroom y LightCraft funcionan en Mac y Windows. LightCraft tiene una versión para Linux. darktable también funciona en Linux, como AppImage o desde tu gestor de paquetes, junto a sus descargas para Mac y Windows."
+      "h": "7cce1ac93d75",
+      "t": "Adobe Lightroom y LightCraft están disponibles para Mac y Windows. LightCraft tiene una versión para Linux. darktable también funciona en Linux, como AppImage o desde el gestor de paquetes, además de ofrecer descargas para Mac y Windows. RawTherapee funciona en Linux, Mac y Windows."
     },
     "cmp:lightroom:row:share-web-galleries.note": {
-      "h": "be7e69985716",
-      "t": "Lightroom puede dar a amigos o clientes un enlace a un álbum. Con LightCraft, exportas las fotos y las compartes de otra forma. darktable puede exportar fotos acabadas a un álbum web propio, así que pones la carpeta del álbum en tu propio espacio web y envías a la gente esa dirección. No te da un enlace ya hecho como hace Lightroom."
+      "h": "ab653ffbddb9",
+      "t": "Lightroom puede compartir con tus amigos o clientes un enlace a un álbum. Con LightCraft, exportas las fotos y las compartes de otra manera. darktable puede exportar fotos terminadas a un álbum web propio, así que colocas la carpeta del álbum en tu propio espacio web y envías a la gente esa dirección. No te da un enlace listo para compartir como Lightroom. RawTherapee deja la publicación en línea en manos de otras aplicaciones."
     },
     "cmp:lightroom:row:cloud-sync.note": {
-      "h": "d256de501337",
-      "t": "Lightroom guarda los originales en línea y los muestra en cada dispositivo. LightCraft guarda su biblioteca en un ordenador, así que necesitas tu propia copia de seguridad. darktable es igual: sus creadores dicen que no tiene ninguna forma integrada de compartir su biblioteca entre ordenadores, así que sincronizas los archivos de fotos y edición con un servicio propio, como Syncthing o Dropbox."
+      "h": "67c6b65ee657",
+      "t": "Lightroom guarda los originales en línea y los muestra en todos tus dispositivos. LightCraft guarda su biblioteca en un solo ordenador, así que necesitas hacer tus propias copias de seguridad. darktable funciona igual: sus creadores dicen que no tiene una forma integrada de compartir la biblioteca entre ordenadores, así que sincronizas los archivos de fotos y ediciones con un servicio propio, como Syncthing o Dropbox. RawTherapee puede guardar los ajustes junto a cada foto, pero tienes que sincronizar esos archivos por tu cuenta."
     },
     "cmp:lightroom:row:edit-on-a-phone.note": {
-      "h": "a79c07433d46",
-      "t": "Lightroom tiene apps para iPhone, iPad y Android. LightCraft es para ordenadores. darktable también es para ordenadores, con descargas para Mac, Windows y Linux y sin app para móvil."
+      "h": "06e4933e7c8c",
+      "t": "Lightroom tiene aplicaciones para iPhone, iPad y Android. LightCraft es para ordenadores. darktable también es para ordenadores, con descargas para Mac, Windows y Linux, y no tiene aplicación para móvil. RawTherapee es un editor de escritorio."
     },
     "cmp:lightroom:fb[0].love": {
       "h": "9505939502a2",
@@ -821,24 +757,28 @@
       "t": "Hacker News, 2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "440e001a6a71",
-      "t": "darktable iluminó 20 fotos sin procesar en aproximadamente un segundo y medio, un segundo más rápido que Lightroom Classic. Exportarlas como JPEG a tamaño completo llevó unos 16 segundos en darktable y unos ocho en Lightroom Classic. RawTherapee quedó muy atrás en ambas, con unos dieciséis segundos y medio y poco más de un minuto. Lightroom Classic tardó unos cinco segundos y medio en mostrar las fotos nuevas. RawTherapee y darktable tardaron medio segundo o menos. RawTherapee solo abre la carpeta, mientras que darktable y Lightroom Classic añaden las fotos a su biblioteca. Para una exportación grande, Lightroom Classic ahorra más tiempo."
+      "h": "63b2390185d8",
+      "t": "**Lightroom Classic fue la opción que más tiempo ahorró al entregar las fotos.** Exportar la sesión como JPEG a tamaño completo tardó unos ocho segundos en Lightroom Classic, el doble en darktable y más de un minuto en RawTherapee.\n\nLightCraft tardó unos seis minutos y medio, incluso con nuestra solución para el fallo de exportación. La versión de sus creadores no incluye esa solución.\n\nPara ordenar las fotos, darktable y RawTherapee las mostraron casi al instante, aunque RawTherapee solo abrió la carpeta. LightCraft mostró el primer conjunto completo de miniaturas antes que Lightroom Classic, y darktable fue la más rápida al aclarar el lote."
     },
     "cmp:lightroom:trial.method": {
-      "h": "d97483c6bfcc",
-      "t": "Cronometramos darktable 5.8.0 y Lightroom Classic 16.1 el 25 de diciembre de 2026, y RawTherapee 5.13 el 24 de diciembre de 2026, en tres Mac mini del mismo modelo (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). En una comprobación estándar de velocidad, los tres Mac estaban dentro del 4% el uno del otro. Cada app recibió las mismas 20 fotos sin procesar de cámaras Canon, Sony, Nikon y Fujifilm, hizo cada trabajo cinco veces, y cuenta el tiempo del medio. Los JPEG se guardaron con calidad 90 en sRGB. El reloj se detiene cuando la imagen ha dejado de cambiar o el último archivo está completo. Cada app obtiene una décima de segundo por trabajo sin deducción. Un lector separado comprobó las imágenes sin ver los tiempos. Mostrar fotos nuevas va hasta que las 20 miniaturas están terminadas. RawTherapee solo abre la carpeta. darktable y Lightroom Classic añaden las fotos a su biblioteca. El tiempo de Lightroom Classic empieza cuando nuestro temporizador le entrega la carpeta, porque no abre la carpeta por sí solo. Esa entrega cuenta en su tiempo. El de RawTherapee empieza con un clic en su carpeta, y el de darktable con «add to library...». La entrega llevó 0.05 segundos. Sin ella, la puntuación de Lightroom Classic es 32.3, sigue siendo una D. Iluminar significa pegar +1.00 en las 20 fotos, hasta que cada miniatura muestre su versión nueva. darktable muestra las fotos más brillantes como 1.70, porque da 0.70 a cada foto sin procesar por sí solo. Vaciamos las miniaturas guardadas de RawTherapee antes de cada ronda. Lightroom Classic y darktable empezaron cada ronda con una biblioteca vacía. Desactivamos los consejos en Lightroom Classic y darktable, que en caso contrario aparecen mientras el puntero descansa sobre un botón. Elegimos ocho fotos en fila en darktable en lugar de sus cinco habituales, para que las 20 estuvieran en pantalla. Las escalas de calidad JPEG de las apps difieren, así que la calidad 90 no es exactamente el mismo ajuste en las tres. Si alguno de los Mac fuera un 5% más rápido o más lento, todas las letras se mantendrían igual. El temporizador se fijó para detenerse si otra app tomaba el control, pero no registramos si algo cubrió brevemente la ventana. Los ajustes de importación de Lightroom Classic se comprobaron en la práctica, no de nuevo en cada ronda."
+      "h": "e6dcb463e38b",
+      "t": "Medimos darktable 5.8.0 y Lightroom Classic 16.1 el 25 de diciembre de 2026, y RawTherapee 5.13 el 24 de diciembre de 2026, en tres Mac mini del mismo modelo (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). Medimos nuestra propia versión web de LightCraft 0.23.0 de Agent-Native (publicada en Agent-Native Desktop 0.2.2233), que incluye nuestro parche para el fallo al exportar archivos RAW grandes; la versión oficial de LightCraft no incluye esa solución y Get sigue en pausa en esta página. La ejecutamos en Google Chrome 159.0.8154.113 el 26 de diciembre de 2026, en un cuarto Mac mini del mismo modelo. En una comprobación de velocidad estándar en los cuatro Mac, la velocidad del procesador se mantuvo dentro del 0.6% (0.05% en un núcleo, 0.59% en varios núcleos) y las escrituras en disco dentro del 8.0%, por debajo de nuestros límites del 5% para el procesador y del 25% para el disco. Medimos RawTherapee con una versión anterior de nuestro temporizador, siguiendo las mismas reglas. Cada app recibió las mismas 20 fotos RAW de cámaras Canon, Sony, Nikon y Fujifilm. Contamos el tiempo intermedio. Las cuatro apps realizaron cada tarea cinco veces. Guardamos los JPEG con calidad 90 en sRGB. El cronómetro se detiene cuando la imagen deja de cambiar o se completa el último archivo. Cada app dispone de una décima de segundo por tarea sin penalización. Otra persona revisó las imágenes sin ver los tiempos. La visualización de fotos nuevas se mide hasta que terminan de cargarse las 20 miniaturas. RawTherapee solo abre la carpeta. darktable y Lightroom Classic añaden las fotos a su biblioteca. El tiempo de Lightroom Classic empieza cuando nuestro temporizador le entrega la carpeta, porque no la abre por sí sola. Esa entrega cuenta en su tiempo. El de RawTherapee empieza al hacer clic en su carpeta, y el de darktable, al hacer clic en “add to library...”. La entrega tardó 0.05 segundos. Sin ella, la nota de Lightroom Classic sería 32.3, todavía una D. Para medir cuánto tarda en aclarar, pegamos +1.00 en las 20 fotos y esperamos a que todas las miniaturas muestren la nueva versión. darktable muestra las fotos más claras con un valor de 1.70, porque aplica 0.70 a todas las fotos RAW automáticamente. Vaciamos las miniaturas guardadas de RawTherapee antes de cada ronda. Lightroom Classic y darktable empezaron cada ronda con la biblioteca vacía. LightCraft se ejecutó en Google Chrome 159.0.8154.113 como versión web, con la biblioteca vacía y en Square Grid, ordenada por nombre de archivo. Aplicamos una exposición de +1.00 a una foto y la copiamos a las 20. Exportó JPEG sRGB a tamaño completo con calidad 90 y sin enfoque. Desactivamos los mensajes emergentes de ayuda en Lightroom Classic y darktable, que aparecen cuando el puntero se queda sobre un botón. En darktable seleccionamos ocho fotos seguidas en vez de las cinco habituales, para que las 20 estuvieran en pantalla. Las escalas de calidad JPEG de las apps son distintas, así que calidad 90 no corresponde exactamente a la misma configuración en las cuatro. Si alguno de los Mac fuera un 5% más rápido o más lento, todas las letras seguirían siendo las mismas. Configuramos el temporizador para que se detuviera si otra app tomaba el control, pero no registramos si algo cubrió brevemente la ventana. Comprobamos en la práctica los ajustes de importación de Lightroom Classic, pero no los volvimos a comprobar en cada ronda."
     },
     "cmp:lightroom:trial.urn": {
-      "h": "55317472a616",
-      "t": "Esta nota de velocidad es para Lightroom Classic, que cronometramos junto a darktable y RawTherapee. Cuenta para la puntuación general de Lightroom. LightCraft no estuvo en esa prueba."
+      "h": "9d9ca3d9a36d",
+      "t": "Esta nota de velocidad corresponde a Lightroom Classic, que medimos junto a darktable y RawTherapee. Cuenta para la nota general de Lightroom."
     },
     "cmp:lightroom:trial.gn[Lightroom Classic]": {
-      "h": "a3c791fab722",
-      "t": "darktable obtuvo una C, y Lightroom Classic y RawTherapee una D. darktable fue la más rápida iluminando las fotos, y Lightroom Classic exportándolas. Lightroom Classic tardó mucho más que las demás en mostrar una carpeta nueva, y RawTherapee tardó mucho más en iluminar y exportar las fotos. Cronometramos Lightroom Classic, la app de escritorio cubierta por el mismo plan de Adobe. La app más nueva de Lightroom no se cronometró, porque abre la biblioteca propia de la cuenta con sesión iniciada. La nota de velocidad de Lightroom Classic cuenta para la puntuación general de Lightroom."
+      "h": "8fa580e62da1",
+      "t": "darktable obtuvo una C, y Lightroom Classic, RawTherapee y LightCraft, una D. darktable fue la más rápida al aclarar las fotos, y Lightroom Classic, al exportarlas. Lightroom Classic tardó más en mostrar una carpeta nueva, RawTherapee tardó más en aclarar las fotos y LightCraft tardó mucho más que las demás en exportarlas. Medimos Lightroom Classic, la app de escritorio incluida en el mismo plan de Adobe. No medimos la app Lightroom más reciente, porque abre la biblioteca de la cuenta que ha iniciado sesión. La nota de velocidad de Lightroom Classic cuenta para la nota general de Lightroom."
     },
     "cmp:lightroom:trial.gn[darktable]": {
       "h": "070c95e42937",
       "t": "darktable iluminó las 20 fotos sin procesar más rápido, pero necesitó aproximadamente el doble que Lightroom Classic para exportarlas."
+    },
+    "cmp:lightroom:trial.gn[LightCraft]": {
+      "h": "4cd65ec2768d",
+      "t": "LightCraft mostró las fotos nuevas más rápido que Lightroom Classic y las aclaró más rápido que RawTherapee, pero exportar 20 JPEG a tamaño completo en Google Chrome 159.0.8154.113 tardó unos seis minutos y medio. Medimos nuestra propia versión web de LightCraft 0.23.0 de Agent-Native (publicada en Agent-Native Desktop 0.2.2233), que incluye nuestro parche para el fallo al exportar archivos RAW grandes; la versión oficial de LightCraft no incluye esa solución y Get sigue en pausa en esta página."
     },
     "cmp:lightroom:qa[0][0]": {
       "h": "a6a781d50690",
@@ -928,14 +868,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:alternatives/lightroom:LightCraft:Performance.s": {
-      "h": "f6ed21f6ebfd",
-      "t": "En Chrome, su edición web 0.23.0 de LightCraft se detuvo al exportar un lote de 20 fotos sin procesar y otra vez con 12. No pudimos puntuar su velocidad."
-    },
-    "gr:alternatives/lightroom:LightCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
-    },
     "gr:alternatives/lightroom:darktable:Compatibility.s": {
       "h": "1735f9dae127",
       "t": "No hemos comprobado si darktable mantiene los ajustes editables cuando las fotos vuelven a abrirse en otra app."
@@ -945,8 +877,8 @@
       "t": "No probado"
     },
     "gr:alternatives/lightroom:darktable:User feedback.s": {
-      "h": "300994fc0454",
-      "t": "No hemos verificado las 40 opiniones de primera mano necesarias para puntuar las opiniones de usuarios sobre darktable."
+      "h": "b528c9d4ff94",
+      "t": "No hemos verificado las 10 opiniones de primera mano necesarias para calificar las opiniones de los usuarios de darktable."
     },
     "gr:alternatives/lightroom:darktable:User feedback.st": {
       "h": "a1854e1350e4",

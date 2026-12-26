@@ -1,0 +1,880 @@
+{
+  "units": {
+    "alt:vs-code:lead": {
+      "h": "3aa24b53755b",
+      "t": "VS Code ya es gratis. La decisión es si quiere conservar su diseño habitual o cambiar a otra forma de revisar los cambios."
+    },
+    "alt:vs-code:overview": {
+      "h": "27fa375708e3",
+      "t": "**VS Code (OSS) conserva el diseño habitual** dentro de Agent-Native y puede alojarlo usted mismo para acceder al mismo espacio de trabajo desde otro dispositivo. **Zed deja más espacio de la ventana para el código.** **Cursor da prioridad al agente** y le permite pasar al código."
+    },
+    "alt:vs-code:orig.intro": {
+      "h": "8d5fe7e1fdf9",
+      "t": "**El editor gratuito de Microsoft** tiene un catálogo que incluye herramientas de la propia Microsoft, como Pylance para Python."
+    },
+    "alt:vs-code:orig.slides[0].alt": {
+      "h": "ee82e6b3f903",
+      "t": "VS Code con un proyecto abierto."
+    },
+    "alt:vs-code:orig.slides[1].alt": {
+      "h": "25eaa6739bf3",
+      "t": "Revisión de cambios en VS Code."
+    },
+    "alt:vs-code:orig.slides[2].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "Depuración en VS Code."
+    },
+    "alt:vs-code:orig.slides[3].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "Terminal en VS Code."
+    },
+    "alt:vs-code:orig.rev.intro": {
+      "h": "a09232df47db",
+      "t": "**Puede ampliar el editor con extensiones** cuando las necesite."
+    },
+    "alt:vs-code:orig.rev.good[0]": {
+      "h": "80054216bd68",
+      "t": "**Puede añadir compatibilidad con un lenguaje cuando le haga falta.** Un desarrollador comenta que, para empezar con la mayoría de los lenguajes, bastó con instalar una extensión."
+    },
+    "alt:vs-code:orig.rev.good[1]": {
+      "h": "bc7ec59725d0",
+      "t": "**Puede dejar el proyecto en un servidor.** La extensión Remote SSH de Microsoft le permite abrir los archivos y ejecutar comandos allí desde el editor de su portátil."
+    },
+    "alt:vs-code:orig.rev.good[2]": {
+      "h": "81c766ed3075",
+      "t": "**Los notebooks encajan junto al código.** La extensión Jupyter de Microsoft le permite ejecutar un notebook en la misma ventana que el proyecto. Un usuario de PyCharm sigue abriendo VS Code para trabajar con notebooks."
+    },
+    "alt:vs-code:orig.rev.bad[0]": {
+      "h": "2935e1e00016",
+      "t": "**Puede ir lento.** Hay quienes comentan que se ralentiza al escribir. El comando Extension Bisect de Microsoft puede ayudarle a comprobar si la causa es una extensión."
+    },
+    "alt:vs-code:orig.rev.bad[1]": {
+      "h": "97263ff28e3b",
+      "t": "**Debe confiar en las extensiones.** Un desarrollador limita cuántas instala por el acceso que tienen al ordenador."
+    },
+    "alt:vs-code:orig.rev.q[0].text": {
+      "h": "f47b8eaf31c9",
+      "t": "Usar VSCode por SSH es bastante genial, la verdad. Lo uso con mi servidor todo el tiempo."
+    },
+    "alt:vs-code:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:vs-code:orig.rev.q[1].text": {
+      "h": "b35a666564d4",
+      "t": "Uso PyCharm para archivos .py, que todavía falla un poco con los notebooks, pero para los notebooks siempre uso VSC."
+    },
+    "alt:vs-code:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:vs-code:orig.rev.q[2].text": {
+      "h": "2ec9f19fc437",
+      "t": "… a veces, cuando ralentiza mi sistema, me saca de quicio."
+    },
+    "alt:vs-code:orig.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:vs-code:orig.rev.link": {
+      "h": "09a2fc5549ff",
+      "t": "Visite VS Code"
+    },
+    "alt:vs-code:orig.rev.qa[0].q": {
+      "h": "1811ca48bae4",
+      "t": "¿No es VS Code de código abierto ya?"
+    },
+    "alt:vs-code:orig.rev.qa[0].a": {
+      "h": "fa7d9353fe83",
+      "t": "En gran parte. El núcleo sí lo es, pero la aplicación que descarga de Microsoft añade componentes propietarios. Algunas de sus extensiones más conocidas, como Pylance, tampoco son de código abierto."
+    },
+    "alt:vs-code:orig.rev.qa[0].sources[0]": {
+      "h": "be5caa1c91fa",
+      "t": "Microsoft sobre lo que añade la aplicación"
+    },
+    "alt:vs-code:orig.rev.qa[0].sources[1]": {
+      "h": "bbef22147d2e",
+      "t": "Microsoft sobre Pylance"
+    },
+    "alt:vs-code:orig.rev.qa[1].q": {
+      "h": "e2c8b065ab9d",
+      "t": "¿Por qué VS Code se ha vuelto lento de repente?"
+    },
+    "alt:vs-code:orig.rev.qa[1].a": {
+      "h": "440ee02222cc",
+      "t": "Revise primero las extensiones. Ejecute “Help: Start Extension Bisect” desde la Command Palette. Desactiva la mitad cada vez y le pregunta si el problema sigue presente, hasta encontrar la culpable."
+    },
+    "alt:vs-code:orig.rev.qa[1].sources[0]": {
+      "h": "04fd36c7872a",
+      "t": "VS Code sobre cómo encontrar una extensión problemática"
+    },
+    "alt:vs-code:orig.rev.qa[2].q": {
+      "h": "20f29f229ae4",
+      "t": "¿Puedo quitar Copilot?"
+    },
+    "alt:vs-code:orig.rev.qa[2].a": {
+      "h": "703356fd6f35",
+      "t": "Sí. Active el ajuste llamado chat.disableAIFeatures. Oculta el chat y las sugerencias, y desactiva la extensión Copilot."
+    },
+    "alt:vs-code:orig.rev.qa[2].sources[0]": {
+      "h": "52c2ac611c6a",
+      "t": "VS Code sobre cómo desactivar la IA"
+    },
+    "alt:vs-code:app:code-server.intro": {
+      "h": "be6d2394010e",
+      "t": "VS Code (OSS) conserva el diseño habitual del editor, pero usa Open VSX para las extensiones. Allí no encontramos Pylance."
+    },
+    "alt:vs-code:app:code-server.rev.intro": {
+      "h": "ea194d37962a",
+      "t": "**Reconocerá el diseño, los menús y los ajustes.** Agent-Native ejecuta code-server en su ordenador. También puede alojarlo usted mismo para acceder al mismo espacio de trabajo desde otro dispositivo."
+    },
+    "alt:vs-code:app:code-server.rev.good[0]": {
+      "h": "7091ea269cad",
+      "t": "**Puede trabajar desde una tableta si aloja code-server usted mismo.** Un desarrollador usó un iPad y un teclado durante un largo trayecto en autobús."
+    },
+    "alt:vs-code:app:code-server.rev.good[1]": {
+      "h": "430216922f83",
+      "t": "**Puede modificar la aplicación a su gusto.** Los mods pueden ir más allá de las extensiones. Por ejemplo, uno mueve los archivos abiertos a una barra lateral con búsqueda."
+    },
+    "alt:vs-code:app:code-server.rev.good[2]": {
+      "h": "9f186b7bfeb2",
+      "t": "**Puede usar sus propios atajos.** La guía de Coder explica cómo copiar los ajustes y los atajos de teclado de VS Code."
+    },
+    "alt:vs-code:app:code-server.rev.bad[0]": {
+      "h": "c0bf775158c0",
+      "t": "**El acceso remoto requiere configuración.** Si aloja code-server usted mismo, debe mantener ese ordenador encendido y controlar quién puede conectarse."
+    },
+    "alt:vs-code:app:code-server.rev.bad[1]": {
+      "h": "e3833415a4be",
+      "t": "**Revise primero las extensiones.** Encontramos Python y Jupyter en Open VSX, pero faltaban Pylance, Live Share y las herramientas de Microsoft para C# y C++."
+    },
+    "alt:vs-code:app:code-server.rev.bad[2]": {
+      "h": "24cdcf774c58",
+      "t": "**Los iPad pueden dar problemas.** Safari puede pausar la pestaña al cambiar de aplicación y, entonces, pierde la conexión."
+    },
+    "alt:vs-code:app:code-server.rev.q[0].text": {
+      "h": "74e1e14ee97f",
+      "t": "Si traslada el ordenador a la nube y no necesita hacer tareas con gráficos exigentes, resulta muy fácil usar a diario una tableta poco potente."
+    },
+    "alt:vs-code:app:code-server.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:vs-code:app:code-server.rev.q[1].text": {
+      "h": "8bcdfe04abc5",
+      "t": "Lo uso mucho en mi tableta Boox con un teclado bluetooth y funciona muy bien."
+    },
+    "alt:vs-code:app:code-server.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:vs-code:app:code-server.rev.q[2].text": {
+      "h": "ad1c001b96d5",
+      "t": "Así que, al cambiar del editor a una página web, a menudo se suspende el editor. Al volver, tiene que actualizarse y pierde la conexión SSH, el depurador o cualquier otra cosa que estuviera ejecutando."
+    },
+    "alt:vs-code:app:code-server.rev.q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:vs-code:app:code-server.rev.qa[0].q": {
+      "h": "336b5c37842a",
+      "t": "¿De verdad puedo programar con esto en un iPad?"
+    },
+    "alt:vs-code:app:code-server.rev.qa[0].a": {
+      "h": "6c463bc1e95e",
+      "t": "Sí, si aloja code-server en otro ordenador y se conecta desde el navegador del iPad. Un usuario de iPad recuperó Cmd+N al añadirlo a la pantalla de inicio, pero el teclado dejó de responder al cambiar a Safari y volver."
+    },
+    "alt:vs-code:app:code-server.rev.qa[0].sources[0]": {
+      "h": "c9dc80d337b4",
+      "t": "Guía de code-server para iPad"
+    },
+    "alt:vs-code:app:code-server.rev.qa[0].sources[1]": {
+      "h": "bcdba04d5928",
+      "t": "Experiencia de un usuario de iPad"
+    },
+    "alt:vs-code:app:code-server.rev.qa[1].q": {
+      "h": "a40ae14d1613",
+      "t": "¿Cómo protejo un servidor que alojo yo mismo?"
+    },
+    "alt:vs-code:app:code-server.rev.qa[1].a": {
+      "h": "9c180315297b",
+      "t": "Cualquiera que inicie sesión puede ejecutar comandos en el equipo anfitrión. La guía de configuración recomienda mantener el servidor privado y conectarse por SSH, o usar HTTPS con una contraseña."
+    },
+    "alt:vs-code:app:code-server.rev.qa[1].sources[0]": {
+      "h": "0ddaa0a6a17b",
+      "t": "Guía de configuración de code-server"
+    },
+    "alt:vs-code:app:code-server.rev.qa[2].q": {
+      "h": "ec258554e3b0",
+      "t": "¿Qué pasa si mi extensión no está en el catálogo?"
+    },
+    "alt:vs-code:app:code-server.rev.qa[2].a": {
+      "h": "569612fc6ec6",
+      "t": "Compruebe si su editor ofrece un archivo .vsix para otros editores. Las preguntas frecuentes de code-server explican cómo instalarlo manualmente. Para Pylance, necesitará otra herramienta de Python."
+    },
+    "alt:vs-code:app:code-server.rev.qa[2].sources[0]": {
+      "h": "9b1e9a7645af",
+      "t": "Preguntas frecuentes de code-server"
+    },
+    "alt:vs-code:app:code-server.rev.qa[3].q": {
+      "h": "b411b0635a4b",
+      "t": "¿En qué se diferencia de VSCodium?"
+    },
+    "alt:vs-code:app:code-server.rev.qa[3].a": {
+      "h": "53059bfc8fa9",
+      "t": "La versión de VS Code (OSS) en Apps & Mods se abre dentro de Agent-Native. VSCodium se abre en su propia ventana. Ambas se basan en el núcleo abierto de VS Code."
+    },
+    "alt:vs-code:app:code-server.rev.qa[3].sources[0]": {
+      "h": "56d02bcd0129",
+      "t": "VSCodium"
+    },
+    "alt:vs-code:app:code-server.rev.qa[3].sources[1]": {
+      "h": "2de29ca47aa0",
+      "t": "code-server en GitHub"
+    },
+    "alt:vs-code:app:zed.intro": {
+      "h": "3fa826c6a5c1",
+      "t": "Zed muestra los cambios de varios archivos en una sola vista desplazable para que pueda revisarlos juntos."
+    },
+    "alt:vs-code:app:zed.slides[0].alt": {
+      "h": "62042fd90867",
+      "t": "Zed abierto en el proyecto de planificación, con el código de round-robin.ts en el centro y los archivos del proyecto a la derecha"
+    },
+    "alt:vs-code:app:zed.slides[1].alt": {
+      "h": "947f92e90511",
+      "t": "Un archivo TypeScript sobre un puerto abierto en Zed, con los archivos del proyecto a la derecha. Se escribe una frase corta al final de la segunda línea y luego se deshace."
+    },
+    "alt:vs-code:app:zed.slides[1].clip.alt": {
+      "h": "947f92e90511",
+      "t": "Un archivo TypeScript sobre un puerto abierto en Zed, con los archivos del proyecto a la derecha. Se escribe una frase corta al final de la segunda línea y luego se deshace."
+    },
+    "alt:vs-code:app:zed.slides[2].alt": {
+      "h": "99a6a61d621d",
+      "t": "Revisión de cambios en Zed."
+    },
+    "alt:vs-code:app:zed.slides[3].alt": {
+      "h": "afc464271c87",
+      "t": "Terminal en Zed."
+    },
+    "alt:vs-code:app:zed.slides[4].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "Un conflicto de fusión en Zed."
+    },
+    "alt:vs-code:app:zed.rev.good[0]": {
+      "h": "7d97d6da6575",
+      "t": "**La gente destaca lo rápido que va.** Una persona que se cambió cuenta que no se ralentiza ni consume toda su memoria."
+    },
+    "alt:vs-code:app:zed.rev.good[1]": {
+      "h": "f65777570084",
+      "t": "**Puede editar los resultados de búsqueda directamente.** La guía de Zed sobre multibúferes explica cómo buscar en un proyecto y corregir coincidencias en una sola vista con desplazamiento, sin abrir cada archivo."
+    },
+    "alt:vs-code:app:zed.rev.good[2]": {
+      "h": "fb018416040a",
+      "t": "**No hace falta una extensión para colaborar.** La guía de colaboración de Zed explica cómo compartir un proyecto, editar los mismos archivos y hablar con un compañero mientras trabajan."
+    },
+    "alt:vs-code:app:zed.rev.bad[0]": {
+      "h": "6e72c4ae33dc",
+      "t": "**Las extensiones de VS Code no se trasladan.** Las extensiones propias de Zed no pueden añadir un panel personalizado, así que algunas no se pueden recrear en absoluto."
+    },
+    "alt:vs-code:app:zed.rev.bad[1]": {
+      "h": "621d48399c34",
+      "t": "**Pruebe con su propio proyecto antes de cambiarse.** Un desarrollador de Python volvía una y otra vez a PyCharm. Otra persona vio que VS Code gestionaba mejor un proyecto grande de TypeScript."
+    },
+    "alt:vs-code:app:zed.rev.bad[2]": {
+      "h": "44e0981501c8",
+      "t": "**Ejecutar una celda no es lo mismo que editar un notebook.** La documentación de Zed explica cómo ejecutar secciones de un archivo normal. La extensión Jupyter de Microsoft ofrece a VS Code un editor de notebooks específico."
+    },
+    "alt:vs-code:app:zed.rev.q[0].text": {
+      "h": "043c1b6fb147",
+      "t": "Me cambié a Zed hace unos tres meses y, la verdad, me encanta. Simplemente funciona, no se ralentiza y no consume toda mi RAM."
+    },
+    "alt:vs-code:app:zed.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:vs-code:app:zed.rev.q[1].text": {
+      "h": "fb432c0bdf93",
+      "t": "El resultado multibúfer está muy bien para buscar y reemplazar de forma «práctica»."
+    },
+    "alt:vs-code:app:zed.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:vs-code:app:zed.rev.q[2].text": {
+      "h": "e4a2089dd39b",
+      "t": "Me gusta mucho Zed y quiero usarlo, pero vuelvo a VSCode cuando necesito avanzar con mi código en vez de trastear con el editor."
+    },
+    "alt:vs-code:app:zed.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:vs-code:app:zed.rev.qa[0].q": {
+      "h": "069c22013189",
+      "t": "¿Zed importará mi configuración de VS Code?"
+    },
+    "alt:vs-code:app:zed.rev.qa[0].a": {
+      "h": "2231270aec0b",
+      "t": "Gran parte de ella. Al configurarlo, ofrece importar cosas como la fuente, el tamaño de las pestañas y las preferencias de formato. Las extensiones y los atajos personalizados no se trasladan."
+    },
+    "alt:vs-code:app:zed.rev.qa[0].sources[0]": {
+      "h": "832db87c9575",
+      "t": "Zed sobre cambiar desde VS Code"
+    },
+    "alt:vs-code:app:zed.rev.qa[1].q": {
+      "h": "643614495980",
+      "t": "¿Zed está listo para Python?"
+    },
+    "alt:vs-code:app:zed.rev.qa[1].a": {
+      "h": "48f777d16d0b",
+      "t": "La guía de Python de Zed explica la comprobación de errores, el formato y la depuración. Pruebe el entorno virtual de su proyecto y ejecute sus pruebas antes de cambiarse."
+    },
+    "alt:vs-code:app:zed.rev.qa[1].sources[0]": {
+      "h": "37e25a587ac7",
+      "t": "Guía de Python de Zed"
+    },
+    "alt:vs-code:app:zed.rev.qa[2].q": {
+      "h": "42d3374e0e9c",
+      "t": "¿Puedo usar Zed sin la IA?"
+    },
+    "alt:vs-code:app:zed.rev.qa[2].a": {
+      "h": "2640399e0437",
+      "t": "Sí. Un ajuste oculta todas las funciones de IA y no necesita una cuenta para editar código."
+    },
+    "alt:vs-code:app:zed.rev.qa[2].sources[0]": {
+      "h": "6cc939507190",
+      "t": "Guía de IA de Zed"
+    },
+    "alt:vs-code:app:zed.rev.qa[2].sources[1]": {
+      "h": "4b5d94b1a40b",
+      "t": "Zed sobre iniciar sesión"
+    },
+    "alt:vs-code:app:cursor.intro": {
+      "h": "2390cdd1e893",
+      "t": "**Cursor le permite alternar entre escribir código y gestionar agentes.** Su editor nació a partir de VS Code, así que la disposición le resultará familiar. No hemos probado Cursor con una sesión iniciada, por lo que esta sección se basa en la documentación de sus creadores y en opiniones de usuarios."
+    },
+    "alt:vs-code:app:cursor.slides[0].alt": {
+      "h": "22c6bc7eccec",
+      "t": "Cursor con una lista de agentes, un chat y los archivos modificados."
+    },
+    "alt:vs-code:app:cursor.slides[1].alt": {
+      "h": "a79ec9e507c6",
+      "t": "Un archivo de código abierto en Cursor."
+    },
+    "alt:vs-code:app:cursor.slides[2].alt": {
+      "h": "55b2fc7d50cb",
+      "t": "Revisión de los cambios de un agente en Cursor."
+    },
+    "alt:vs-code:app:cursor.rev.intro": {
+      "h": "3052338f3de6",
+      "t": "**Las sugerencias de Tab de Cursor son lo más difícil de sustituir.** La factura puede superar la cuota mensual."
+    },
+    "alt:vs-code:app:cursor.rev.good[0]": {
+      "h": "3dc624770b68",
+      "t": "**Tab adivina lo que va a escribir.** Una persona cuenta que completa nombres en varios archivos y añade importaciones de Python con solo pulsar Tab. A algunas personas que probaron dejarlo les hizo falta esa función."
+    },
+    "alt:vs-code:app:cursor.rev.good[1]": {
+      "h": "522c9fdaad1f",
+      "t": "**Puede deshacer una edición de IA que no le convenza.** La documentación de Cursor dice que guarda un punto antes de cada cambio importante, para que pueda volver a ese punto y pedirlo de nuevo."
+    },
+    "alt:vs-code:app:cursor.rev.good[2]": {
+      "h": "21729826cdef",
+      "t": "**Puede importar su configuración de VS Code.** Un clic importa los ajustes, los atajos y las extensiones, y sustituye la configuración actual. Algunas extensiones de Microsoft no están disponibles."
+    },
+    "alt:vs-code:app:cursor.rev.bad[0]": {
+      "h": "c94f30607456",
+      "t": "**La cuota mensual puede ser solo una parte del coste.** En los nuevos planes individuales, usar modelos de terceros en el agente de Cursor cuesta más y requiere Premium ($30 al mes) o un plan superior."
+    },
+    "alt:vs-code:app:cursor.rev.bad[1]": {
+      "h": "d90c219bca80",
+      "t": "**Los proyectos grandes pueden complicar el trabajo del agente.** Algunas personas crean funciones completas con él. Otras se pasan el tiempo corrigiendo sus resultados."
+    },
+    "alt:vs-code:app:cursor.rev.bad[2]": {
+      "h": "f3e6cdef15f2",
+      "t": "**La ventana de agentes requiere un periodo de adaptación.** Un desarrollador se planteó dejar Cursor cuando cambió la disposición de VS Code. El editor sigue disponible junto a la ventana de agentes."
+    },
+    "alt:vs-code:app:cursor.rev.q[0].text": {
+      "h": "90c96d883652",
+      "t": "Probé Zed durante unos días y me encantó, pero tuve que volver a Cursor porque me he vuelto dependiente de Cursor Tab."
+    },
+    "alt:vs-code:app:cursor.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:vs-code:app:cursor.rev.q[1].text": {
+      "h": "4c1d975ab2a2",
+      "t": "… sobre todo, el autocompletado en línea parece leerme la mente y hace que el trabajo sea MUCHO más rápido."
+    },
+    "alt:vs-code:app:cursor.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:vs-code:app:cursor.rev.q[2].text": {
+      "h": "a30910358c0b",
+      "t": "Llevo un año usando Cursor y me cuesta conseguir que el agente haga cambios competentes en una base de código de tamaño mediano."
+    },
+    "alt:vs-code:app:cursor.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:vs-code:app:cursor.rev.qa[0].q": {
+      "h": "56a190088fdd",
+      "t": "¿Qué cambió cuando Cursor pasó a llamarse Grok Build?"
+    },
+    "alt:vs-code:app:cursor.rev.qa[0].a": {
+      "h": "196aee62c1d8",
+      "t": "**Según sus creadores, no mucho.** SpaceX compró Cursor en agosto de 2026 y pasó a llamarse Grok Build el 30 de noviembre. Sus creadores dicen que la aplicación principal sigue funcionando igual. Aquí lo llamamos Cursor porque es el nombre que conoce la mayoría."
+    },
+    "alt:vs-code:app:cursor.rev.qa[0].sources[0]": {
+      "h": "9b74160c4e98",
+      "t": "Anuncio de sus creadores"
+    },
+    "alt:vs-code:app:cursor.rev.qa[1].q": {
+      "h": "6e46ff664d84",
+      "t": "¿Cuánto cuesta realmente Cursor?"
+    },
+    "alt:vs-code:app:cursor.rev.qa[1].a": {
+      "h": "42b54f895fe7",
+      "t": "**Cuesta más que el precio del plan si quiere usar modelos de otras empresas.** En los nuevos planes individuales, Free y Plus solo permiten usar en el agente de Cursor los modelos propios de Grok Build. Claude, GPT y otros modelos de terceros están disponibles a partir del plan Premium de $30 al mes y consumen crédito prepago según las tarifas de API del proveedor. Los planes antiguos de Cursor mantienen sus condiciones."
+    },
+    "alt:vs-code:app:cursor.rev.qa[1].sources[0]": {
+      "h": "2591c0761872",
+      "t": "Modelos y precios de Cursor"
+    },
+    "alt:vs-code:app:cursor.rev.qa[1].sources[1]": {
+      "h": "390a185e83bb",
+      "t": "Precios de Grok Build"
+    },
+    "alt:vs-code:app:cursor.rev.qa[2].q": {
+      "h": "cbb7310f28e4",
+      "t": "¿Qué tal se complementan el editor y los agentes?"
+    },
+    "alt:vs-code:app:cursor.rev.qa[2].a": {
+      "h": "03654dffb992",
+      "t": "**Bien, si le parece bien usar dos ventanas.** Cursor tiene una ventana de agentes independiente. Un desarrollador la mantiene abierta junto al editor en el mismo proyecto y alterna entre ambas. Si suele escribir el código usted mismo, el editor sigue pareciéndose mucho a VS Code."
+    },
+    "alt:vs-code:app:cursor.rev.qa[2].sources[0]": {
+      "h": "615477fbd00c",
+      "t": "Ventana de agentes de Cursor"
+    },
+    "alt:vs-code:app:cursor.rev.qa[2].sources[1]": {
+      "h": "c5ca2c254bba",
+      "t": "Usar ambas ventanas"
+    },
+    "alt:vs-code:app:cursor.rev.qa[2].sources[2]": {
+      "h": "8dea8fb98e17",
+      "t": "Echa de menos la disposición de VS Code"
+    },
+    "alt:vs-code:out:cursor.action": {
+      "h": "664c7467ca0c",
+      "t": "Visitar Cursor"
+    },
+    "alt:vs-code:compat.heading": {
+      "h": "68eaa9faabdd",
+      "t": "¿Puedo importar mi configuración de VS Code?"
+    },
+    "alt:vs-code:compat.body": {
+      "h": "7af93199bf9e",
+      "t": "**Compruebe que están disponibles las extensiones que más necesita antes de cambiarse.** La falta de unas pocas herramientas puede importar más que una disposición familiar."
+    },
+    "alt:vs-code:compat.evidence": {
+      "h": "10edbe83cfcf",
+      "t": "Guía de code-server"
+    },
+    "alt:vs-code:compat.table.takeaway": {
+      "h": "48d36841c7eb",
+      "t": "Copia la configuración y luego comprueba tus extensiones en el nuevo mercado."
+    },
+    "alt:vs-code:compat.table.caption": {
+      "h": "1fa9fb3cf5fc",
+      "t": "Pylance, Live Share y las herramientas de C# y C++ de Microsoft no estaban disponibles en Open VSX cuando lo comprobamos."
+    },
+    "alt:vs-code:compat.table.col[0]": {
+      "h": "48a16bc542dd",
+      "t": "Ajustes y atajos"
+    },
+    "alt:vs-code:compat.table.col[1]": {
+      "h": "fe3436af86b4",
+      "t": "Extensiones"
+    },
+    "alt:vs-code:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué puedes esperar"
+    },
+    "alt:vs-code:compat.table.row[0].c[0]": {
+      "h": "499be10c56c5",
+      "t": "Se puede copiar"
+    },
+    "alt:vs-code:compat.table.row[0].c[1]": {
+      "h": "2ec2930c02c8",
+      "t": "De Open VSX"
+    },
+    "alt:vs-code:compat.table.row[0].c[2]": {
+      "h": "b67de603aea3",
+      "t": "La guía de Coder explica cómo copiar tus ajustes y atajos de teclado de VS Code. Python y Jupyter están en Open VSX."
+    },
+    "alt:vs-code:compat.table.row[1].c[0]": {
+      "h": "9d1eca48679d",
+      "t": "Importa lo básico"
+    },
+    "alt:vs-code:compat.table.row[1].c[1]": {
+      "h": "6db60ea6e1ba",
+      "t": "No se transfieren"
+    },
+    "alt:vs-code:compat.table.row[1].c[2]": {
+      "h": "997bacfcba82",
+      "t": "Zed importa el tipo de letra, el tamaño de las pestañas y las preferencias de formato durante la configuración. Las extensiones y los atajos personalizados no se transfieren."
+    },
+    "alt:vs-code:compat.table.row[2].c[0]": {
+      "h": "ea19ed8c6033",
+      "t": "Importa desde VS Code con un clic"
+    },
+    "alt:vs-code:compat.table.row[2].c[1]": {
+      "h": "97d1d0686737",
+      "t": "Desde Open VSX, aunque faltan algunas herramientas de Microsoft"
+    },
+    "alt:vs-code:compat.table.row[2].c[2]": {
+      "h": "45f92c2741fe",
+      "t": "Cursor importa los ajustes, atajos y extensiones de VS Code con un clic y sustituye la configuración actual. Algunas extensiones de Microsoft no están disponibles."
+    },
+    "cmp:vs-code:gridIntro": {
+      "h": "7fb68cf9f830",
+      "t": "**Zed ofrece la mayoría de las funciones de VS Code sin usar su código.** Renuncias a las extensiones de VS Code, a la vista en paralelo de los conflictos de combinación y al trabajo en un navegador. Además, los cuadernos tienen funciones limitadas. A cambio, Zed edita mejor muchos archivos a la vez. **VS Code (OSS) comparte el núcleo de código abierto de VS Code.** Get instala code-server 4.150.0 dentro de Agent-Native. La colaboración en tiempo real, los contenedores de desarrollo y los atajos requieren más configuración. **Cursor ofrece la mayoría de esas mismas funciones.** La gestión de conflictos, la colaboración en tiempo real, el reenvío de puertos y el trabajo en un navegador solo están parcialmente disponibles, y su código es cerrado."
+    },
+    "cmp:vs-code:takeaway": {
+      "h": "c261e3a3faa7",
+      "t": "Si VS Code te parece lento o recargado, **prueba Zed primero**. Sus usuarios destacan su velocidad y su modo Vim, y mantiene las funciones principales. Si te gusta VS Code y quieres una versión que puedas abrir y modificar, **elige VS Code (OSS)**. Con archivos muy grandes tardó entre 1.8 y 4.3 veces más que VS Code.\n\nMantén VS Code instalado durante las primeras semanas. Algunas personas que han probado Zed siguen **volviendo a VS Code por sus extensiones**.\n\nQuédate como estás si dependes de Pylance o de las herramientas remotas de Microsoft. Si dependes de los cuadernos de Jupyter, mantén VS Code instalado."
+    },
+    "cmp:vs-code:method": {
+      "h": "2ac6a5dfebe8",
+      "t": "Para VS Code (OSS), comparamos la versión de Agent-Native, que ejecuta code-server 4.150.0. Retiramos las notas de Funciones y General de VS Code (OSS) porque no pudimos verificar suficientes funciones en la versión que instala Get. Las funciones marcadas como desconocidas pueden estar disponibles.\n\nLas funciones se basan en la documentación, el código fuente y las páginas de extensiones de cada proyecto. Comparamos los cuatro editores con las mismas 28 funciones, incluidas las que la gente menciona en sus comentarios. Un editor recibe un punto completo por cada función disponible y medio punto si la compatibilidad es parcial. Las funciones añadidas por una extensión gratuita cuentan como completas. No hemos probado Cursor con una sesión iniciada, así que su columna se basa en la documentación, las condiciones del servicio y las páginas de extensiones.\n\nHicimos las capturas de VS Code y Zed. La captura de VS Code (OSS) procede de la ficha del mod Vertical Tabs. Para VS Code (OSS), consultamos las fichas de extensiones en Open VSX.\n\nDesarrollo registra los meses con un lanzamiento público fechado entre diciembre de 2025 y noviembre de 2026. Los gráficos muestran cambios en el código, que no se puntúan.\n\nLas opiniones de los usuarios proceden de publicaciones y comentarios públicos en los que describen su propia experiencia. Las opiniones positivas cuentan como completas y las mixtas, como medio punto. Un editor necesita al menos 10 opiniones en total para recibir una nota.\n\nClaude preparó el borrador de esta guía, GPT lo editó y Gemini y Muse ayudaron a ordenar las opiniones de los usuarios. Anthropic, OpenAI, Google y Meta, las empresas que los desarrollan, crean agentes de programación que compiten con GitHub Copilot, uno de los agentes de programación disponibles en VS Code."
+    },
+    "cmp:vs-code:row:git.note": {
+      "h": "51b9ee65652c",
+      "t": "Puedes revisar los cambios y confirmar sin salir de VS Code, VS Code (OSS), Zed o Cursor."
+    },
+    "cmp:vs-code:row:terminal.note": {
+      "h": "bb68e07536e7",
+      "t": "Los cuatro tienen uno. En VS Code (OSS), los comandos se ejecutan en el equipo que aloja el editor."
+    },
+    "cmp:vs-code:row:debugging.note": {
+      "h": "fa37430017f9",
+      "t": "VS Code, Zed y Cursor tienen depuradores. Open VSX incluye el depurador de Python,. En VS Code (OSS), la depuración funciona igual, con depuradores de lenguaje instalados como extensiones."
+    },
+    "cmp:vs-code:row:vscode-extensions.note": {
+      "h": "bc883ba2e196",
+      "t": "VS Code (OSS) las ejecuta, pero las obtiene de un catálogo abierto llamado Open VSX en lugar del de Microsoft. Allí están la mayoría de las más populares. Zed no puede ejecutarlas. Cursor también usa Open VSX y sustituye algunas extensiones de Microsoft por las suyas."
+    },
+    "cmp:vs-code:row:ai.note": {
+      "h": "3d60bd33d491",
+      "t": "VS Code incluye Copilot. Zed y Cursor tienen sus propios agentes. VS Code (OSS) no incluye Copilot. Microsoft no publica como código abierto los servicios de backend de Copilot, y la versión OSS no permite iniciar sesión en Microsoft para usarlos."
+    },
+    "cmp:vs-code:row:predictions.note": {
+      "h": "47b725dcec29",
+      "t": "En VS Code, Copilot sugiere la siguiente edición. En Zed puedes elegir el proveedor. Cursor Tab también lo hace, incluso entre archivos. VS Code (OSS) no incluye Copilot, así que no ofrece sugerencias de edición propias."
+    },
+    "cmp:vs-code:row:tests.note": {
+      "h": "84914aacfa3c",
+      "t": "VS Code muestra las pruebas y sus resultados en una barra lateral. En Zed, puedes iniciar una prueba junto a su código. VS Code (OSS) ejecuta y depura las pruebas del mismo modo. En Cursor, la extensión gratuita DotRush muestra las pruebas y sus resultados para C#."
+    },
+    "cmp:vs-code:row:review-ai.note": {
+      "h": "0c86fd132b5e",
+      "t": "VS Code, Zed y Cursor te permiten conservar un cambio de un agente y descartar el resto. En VS Code (OSS), puedes revisar los cambios con una extensión de agente, como Claude Code o Codex."
+    },
+    "cmp:vs-code:row:multi-file.note": {
+      "h": "61ac61b32059",
+      "t": "Zed te permite editar varios archivos en una misma vista, incluidos los resultados de búsqueda. VS Code y VS Code (OSS) te permiten editar juntos los archivos modificados, pero en ninguno puedes editar directamente los resultados de búsqueda. La vista de diferencias de Cursor te permite editar los cambios mientras los revisas."
+    },
+    "cmp:vs-code:row:refactoring.note": {
+      "h": "b93d878f1183",
+      "t": "VS Code, VS Code (OSS) y Zed pueden cambiar el nombre de un símbolo en todo el proyecto o convertir un bloque de código en una función. Las opciones dependen del lenguaje. En Cursor, la extensión gratuita de Java de Red Hat añade esta función para Java."
+    },
+    "cmp:vs-code:row:compare.note": {
+      "h": "69881622e74c",
+      "t": "VS Code, VS Code (OSS) y Zed te permiten seleccionar dos archivos para ver las diferencias. En Cursor, la extensión gratuita Partial Diff ofrece esta función."
+    },
+    "cmp:vs-code:row:extensions.note": {
+      "h": "decfbe0317ea",
+      "t": "VS Code tiene, con diferencia, el catálogo más grande. VS Code (OSS) usa uno más pequeño llamado Open VSX, al igual que Cursor. Zed tiene su propio catálogo."
+    },
+    "cmp:vs-code:row:panels.note": {
+      "h": "d005645f757f",
+      "t": "Las extensiones de VS Code, VS Code (OSS) y Cursor pueden añadir un panel, como un explorador de bases de datos o una vista previa en tiempo real. Las extensiones de Zed no pueden añadir paneles."
+    },
+    "cmp:vs-code:row:shortcuts.note": {
+      "h": "0b23b099bbb5",
+      "t": "Puedes cambiar los atajos en VS Code, VS Code (OSS), Zed y Cursor. Si alojas code-server por tu cuenta, es posible que el navegador intercepte algunos atajos. Si lo instalas como aplicación web en Chrome, vuelven a funcionar."
+    },
+    "cmp:vs-code:row:models.note": {
+      "h": "36b976cb053f",
+      "t": "VS Code y Zed te permiten cambiar de modelo. Para las sugerencias en VS Code (OSS), la extensión gratuita Twinny es compatible con Mistral, DeepSeek y OpenRouter. Cursor también permite cambiar de modelo, pero para usar en su agente modelos de otras empresas necesitas un plan mensual de $30 o más en los nuevos planes individuales, además del uso. Los proveedores pueden cobrar por el uso."
+    },
+    "cmp:vs-code:row:agents.note": {
+      "h": "6989b0de4338",
+      "t": "VS Code, Zed y Cursor son compatibles con Claude Code y Codex. Open VSX incluye ambas extensiones,. VS Code (OSS) las instala desde Open VSX en lugar del Marketplace de Microsoft."
+    },
+    "cmp:vs-code:row:parallel.note": {
+      "h": "767026dcd7b4",
+      "t": "VS Code, Zed y Cursor pueden ejecutar más de un agente a la vez. En VS Code (OSS), los agentes se obtienen mediante extensiones, así que puedes ejecutar varios de ellos."
+    },
+    "cmp:vs-code:row:merge.note": {
+      "h": "ba1e31910706",
+      "t": "VS Code y VS Code (OSS) muestran las dos versiones encima del resultado. Zed marca el conflicto en el archivo y te permite elegir cualquiera de las dos versiones o ambas. En Cursor, puedes pedirle al agente que resuelva los conflictos."
+    },
+    "cmp:vs-code:row:notebooks.note": {
+      "h": "2a1142ad1eae",
+      "t": "VS Code abre cuadernos de Jupyter con una extensión gratuita. VS Code (OSS) incluye un editor para archivos de cuadernos de Jupyter. No hemos comprobado si puede ejecutar las celdas. Zed puede ejecutar celdas en un archivo normal, pero no tiene un editor completo para cuadernos. Cursor ejecuta las celdas de cuadernos con la extensión gratuita de Jupyter."
+    },
+    "cmp:vs-code:row:web-requests.note": {
+      "h": "57b4d94b7f2f",
+      "t": "VS Code tiene la extensión gratuita httpYac. Open VSX también la incluye,, y funciona igual en VS Code (OSS). La extensión HTTP Kulala de Zed necesita una herramienta aparte. Cursor puede usar httpYac desde Open VSX."
+    },
+    "cmp:vs-code:row:containers.note": {
+      "h": "7cad32c94b3c",
+      "t": "VS Code puede abrir un proyecto dentro de su propio contenedor. Zed también, pero la función aún está en desarrollo y, si cambias los ajustes del contenedor, tienes que reiniciarlo manualmente. La extensión de Microsoft para esto no está en el catálogo de VS Code (OSS), así que tendrías que configurar primero el contenedor y ejecutar el editor dentro de él. Cursor puede volver a abrir un proyecto en su contenedor."
+    },
+    "cmp:vs-code:row:ports.note": {
+      "h": "7aa845425bb6",
+      "t": "Puedes abrir un sitio que se ejecuta en otro equipo desde VS Code, VS Code (OSS) o Zed. En Zed tienes que indicar los puertos en los ajustes antes de conectarte. Cursor reenvía puertos desde sus agentes en la nube, que requieren un plan de pago."
+    },
+    "cmp:vs-code:row:remote.note": {
+      "h": "5cb6d92a2480",
+      "t": "Zed abre proyectos de otro equipo desde la aplicación de escritorio. VS Code (OSS) se ejecuta en ese equipo y te conectas con un navegador. Cursor se conecta por SSH desde la aplicación de escritorio."
+    },
+    "cmp:vs-code:row:collab.note": {
+      "h": "c146350c93c7",
+      "t": "Zed incluye colaboración en tiempo real. En VS Code, los colaboradores usan la extensión gratuita Live Share de Microsoft. La guía de Coder para VS Code (OSS) explica cómo configurar code-server para CodeTogether. Las sesiones gratuitas duran hasta una hora. Cursor puede usar Open Collaboration Tools, cuyo servidor público está pensado para pruebas y proyectos de código abierto."
+    },
+    "cmp:vs-code:row:vim.note": {
+      "h": "0c08a4954d4d",
+      "t": "Zed incluye el modo Vim. VS Code tiene una extensión gratuita. Open VSX incluye Vim,, y VS Code (OSS) la instala desde Open VSX, al igual que Cursor."
+    },
+    "cmp:vs-code:row:local-models.note": {
+      "h": "0eaadfc80b69",
+      "t": "VS Code, VS Code (OSS) y Zed pueden usar un modelo que se ejecute en tu propio equipo mediante una herramienta como Ollama. En VS Code (OSS), el modelo se ejecuta en el equipo que lo aloja y una extensión gratuita llamada Cline se encarga de conectarlo. Cline también funciona en Cursor."
+    },
+    "cmp:vs-code:row:ai-off.note": {
+      "h": "1c532545612f",
+      "t": "VS Code y Zed tienen un ajuste para ocultar las herramientas de IA integradas. VS Code (OSS) no incluye Copilot, así que no hay herramientas de IA integradas que ocultar; puedes desactivar la vista de chat en los ajustes. En Cursor, puedes desactivar las sugerencias de Tab."
+    },
+    "cmp:vs-code:row:browser.note": {
+      "h": "9bdc16054579",
+      "t": "Puedes alojar code-server por tu cuenta para usar VS Code (OSS) en un navegador. El editor web de Microsoft permite hacer ediciones sencillas sin un túnel. Para usar un terminal y un depurador, conéctate a un equipo que tenga VS Code abierto y permanezca encendido. Zed solo está disponible como aplicación de escritorio. El sitio web de Cursor ejecuta agentes en la nube desde un navegador con un plan de pago."
+    },
+    "cmp:vs-code:row:open-source.note": {
+      "h": "277da88adf25",
+      "t": "El núcleo de VS Code es de código abierto. La aplicación que descargas de Microsoft añade componentes propietarios. Las condiciones de Cursor no permiten acceder a su código fuente."
+    },
+    "cmp:vs-code:fb[0].love": {
+      "h": "a6154856265f",
+      "t": "**Las extensiones**, el asistente de IA integrado y el trabajo por SSH en otro equipo."
+    },
+    "cmp:vs-code:fb[0].miss": {
+      "h": "bfaea2fa7fc9",
+      "t": "**Un editor que consume pocos recursos.** A algunas personas también les parecen lentas o poco fiables sus funciones de IA."
+    },
+    "cmp:vs-code:fb[0].q[0].text": {
+      "h": "f47b8eaf31c9",
+      "t": "La verdad, trabajar con VSCode por SSH está muy bien. Lo uso todo el tiempo con mi servidor."
+    },
+    "cmp:vs-code:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:vs-code:fb[0].q[1].text": {
+      "h": "b1bbafe1efe6",
+      "t": "Pude empezar a trabajar enseguida con la mayoría de los lenguajes al instalar una extensión"
+    },
+    "cmp:vs-code:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:vs-code:fb[0].q[2].text": {
+      "h": "c26c9dbdb732",
+      "t": "aun así, vscode está muy lejos de ser tan ágil como (n)vim."
+    },
+    "cmp:vs-code:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:vs-code:fb[1].love": {
+      "h": "7bb3725216f0",
+      "t": "**Programar desde una tableta o cualquier navegador**, con el trabajo real ejecutándose en otro equipo."
+    },
+    "cmp:vs-code:fb[1].miss": {
+      "h": "b844107d58af",
+      "t": "**El catálogo completo de extensiones de VS Code.** Algunas personas también pierden atajos por culpa del navegador o se desconectan cuando usan una tableta."
+    },
+    "cmp:vs-code:fb[1].q[0].text": {
+      "h": "93a3d369af09",
+      "t": "hace que usar a diario una tableta poco potente sea muy fácil."
+    },
+    "cmp:vs-code:fb[1].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:vs-code:fb[1].q[1].text": {
+      "h": "fa19111c657b",
+      "t": "me da un IDE completo de verdad en el navegador."
+    },
+    "cmp:vs-code:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:vs-code:fb[1].q[2].text": {
+      "h": "30787c34c8c4",
+      "t": "Safari para iOS suspende con bastante agresividad las pestañas en segundo plano."
+    },
+    "cmp:vs-code:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:vs-code:fb[2].love": {
+      "h": "d91d2d248ab7",
+      "t": "**La velocidad** y el modo Vim, junto con su chat de IA integrado y las funciones de edición."
+    },
+    "cmp:vs-code:fb[2].miss": {
+      "h": "1f459a1fe7bc",
+      "t": "**Las extensiones de VS Code y su mayor compatibilidad con distintos lenguajes**, además de formas más sencillas de revisar los cambios. Las opiniones sobre su agente de IA son variadas."
+    },
+    "cmp:vs-code:fb[2].q[0].text": {
+      "h": "97bf9c94b3a3",
+      "t": "Simplemente funciona, no va lento y no consume toda mi RAM."
+    },
+    "cmp:vs-code:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:vs-code:fb[2].q[1].text": {
+      "h": "31a1326b385f",
+      "t": "Es muy rápido, intuitivo y de código abierto."
+    },
+    "cmp:vs-code:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:vs-code:fb[2].q[2].text": {
+      "h": "c34c15680ed4",
+      "t": "Me encantaría portarlo a Zed, pero no puedo porque es una extensión de visualización con una vista web personalizada."
+    },
+    "cmp:vs-code:fb[2].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:vs-code:trial.summary": {
+      "h": "18995b96abce",
+      "t": "VS Code terminó antes la acción «Replace All» en archivos grandes. Zed ahorró varios segundos al ordenar más de un millón de líneas y también fue más rápido al editar varias partes a la vez. VS Code (OSS) dentro de Agent-Native tardó más en las tres pruebas."
+    },
+    "cmp:vs-code:trial.method": {
+      "h": "d2f2bfdb1b07",
+      "t": "24 de diciembre de 2026 · VS Code (OSS) se ejecutó dentro de Agent-Native, donde se instala desde Store, no como una aplicación de escritorio independiente. Usamos archivos de texto ficticios de unos 47 y 95 MB. Los resultados no describen el uso diario con archivos pequeños. No medimos el tiempo de inicio de las apps, de apertura de archivos, de escritura, de las extensiones ni de proyectos con muchos archivos. Hicimos estas pruebas en un Mac mini con M4, 16 GB y macOS 26.6.2. VS Code 1.151.1, Zed 1.33.0 y VS Code (OSS), que es code-server 4.150.0 dentro de Agent-Native 0.2.2050. En todos cerramos sesión, usamos perfiles nuevos, no añadimos extensiones y desactivamos la IA y las actualizaciones. Hicimos cinco rondas, alternando cuál iba primero. Cada prueba empieza con la primera pulsación y termina cuando el archivo final está guardado en el disco. Un script pulsó las teclas. Esta prueba sustituye las notas anteriores de VS Code y Zed del 23 de diciembre. VS Code (OSS) abre y guarda archivos mediante un pequeño servidor local, mientras que los otros dos trabajan directamente con el archivo. Sus tiempos incluyen ese proceso y el trabajo propio de Agent-Native. VS Code (OSS) ejecuta code-server 4.150.0, que no es la misma versión que VS Code 1.151.1. Las ventanas de las apps tenían el mismo tamaño, pero el área de texto no. Dentro de Agent-Native era mucho más estrecha. No medimos si eso cambia los tiempos. Aumentamos el límite para archivos grandes en ambos VS Code y configuramos los mismos atajos en los tres editores para las tareas. Antes de las tareas de cada app, hicimos clic una vez en el texto. Sin ese clic, VS Code (OSS) no recuperaba el teclado después de cambiar de app. La puntuación admite 0.1 segundos por tarea por encima del mejor tiempo, así que las diferencias mínimas no cuentan. Si admitiéramos 0.1 segundos por cada pulsación, VS Code obtendría 50.0 (C), VS Code (OSS) 19.2 (D) y Zed 92.7 (A). El orden sería el mismo."
+    },
+    "cmp:vs-code:qa[0][0]": {
+      "h": "1811ca48bae4",
+      "t": "¿VS Code ya es de código abierto?"
+    },
+    "cmp:vs-code:qa[0][1]": {
+      "h": "af3d7992d297",
+      "t": "En su mayor parte. El núcleo sí lo es, pero la aplicación que descargas de Microsoft añade componentes propietarios. VS Code (OSS) se basa en el núcleo abierto. La versión de Apps & Mods usa code-server y se abre dentro de Agent-Native. Si prefieres una aplicación de escritorio, prueba VSCodium, una versión independiente basada en el mismo núcleo abierto."
+    },
+    "cmp:vs-code:qa[0][2]": {
+      "h": "56d02bcd0129",
+      "t": "VSCodium"
+    },
+    "cmp:vs-code:qa[1][0]": {
+      "h": "06d2bc82cfbb",
+      "t": "¿Puedo conservar mis extensiones de VS Code?"
+    },
+    "cmp:vs-code:qa[1][1]": {
+      "h": "ba4f97bc604b",
+      "t": "VS Code (OSS) usa Open VSX, donde aparecen Python y Jupyter. Que una extensión aparezca en la lista no significa que funcione en ese editor. Faltan Pylance, C/C++, C#, Live Share y las herramientas remotas de Microsoft. Zed tiene su propio sistema de extensiones."
+    },
+    "cmp:vs-code:qa[1][2]": {
+      "h": "345b68c043cd",
+      "t": "Extensiones de VS Code (OSS)"
+    },
+    "cmp:vs-code:qa[2][0]": {
+      "h": "ffda4d535734",
+      "t": "¿VS Code (OSS) recibe las actualizaciones de VS Code?"
+    },
+    "cmp:vs-code:qa[2][1]": {
+      "h": "6325b878253c",
+      "t": "Sí. Se basa en el código de VS Code y las nuevas versiones suelen llegar en unos días, aunque a veces se omiten algunas."
+    },
+    "cmp:vs-code:qa[2][2]": {
+      "h": "c60144938e8e",
+      "t": "Versiones de VS Code (OSS)"
+    },
+    "cmp:vs-code:qa[3][0]": {
+      "h": "edf27fbd6f98",
+      "t": "¿Puedo programar desde un iPad?"
+    },
+    "cmp:vs-code:qa[3][1]": {
+      "h": "116e0b002091",
+      "t": "Sí, con VS Code (OSS). Ejecútalo en un ordenador o servidor que controles y ábrelo en el navegador de la tableta. Usa un teclado físico."
+    },
+    "cmp:vs-code:qa[3][2]": {
+      "h": "bb89f4114315",
+      "t": "Usar VS Code (OSS) en un iPad"
+    },
+    "cmp:vs-code:qa[4][0]": {
+      "h": "b58a9b86a854",
+      "t": "¿Puede un compañero unirse a mi sesión?"
+    },
+    "cmp:vs-code:qa[4][1]": {
+      "h": "606e5678b1c9",
+      "t": "En Zed, sí, y viene integrado. No pudimos verificar la colaboración en directo en VS Code. La guía de Coder explica cómo configurar CodeTogether en code-server. Las sesiones gratuitas duran hasta una hora."
+    },
+    "cmp:vs-code:qa[4][2]": {
+      "h": "c243f4e31c79",
+      "t": "Colaboración en Zed"
+    },
+    "gr:alternatives/vs-code:Cursor:Compatibility.s": {
+      "h": "96f33e0ca916",
+      "t": "Al abrir Cursor sin una cuenta, solo vimos la pantalla de inicio de sesión. No pudimos comprobar si guardaba nuestra edición en los 10 proyectos."
+    },
+    "gr:alternatives/vs-code:Cursor:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "No probado"
+    },
+    "gr:alternatives/vs-code:Cursor:Development.s": {
+      "h": "baf003860a22",
+      "t": "Verificamos las versiones de escritorio durante siete meses, incluida la actualización de enero con subagentes, pero no pudimos confirmar los otros cinco meses."
+    },
+    "gr:alternatives/vs-code:Cursor:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Sin registro público"
+    },
+    "gr:alternatives/vs-code:Cursor:Performance.s": {
+      "h": "99703a5e9b19",
+      "t": "Cursor ahora se llama Grok Build y pide iniciar sesión antes de poder usarlo, así que no pudimos medirlo."
+    },
+    "gr:alternatives/vs-code:Cursor:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "No probado"
+    },
+    "gr:alternatives/vs-code:VS Code (OSS):Features.s": {
+      "h": "585f6e7e2cf3",
+      "t": "No pudimos confirmar si la versión que instala Get incluye Copilot o es compatible con los cuadernos, la depuración y las pruebas."
+    },
+    "gr:alternatives/vs-code:VS Code (OSS):Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "Aún no se puede probar"
+    },
+    "gr:alternatives/vs-code:VS Code (OSS):Overall.s": {
+      "h": "60e1b15656e9",
+      "t": "No hemos podido puntuar sus funciones y no calculamos una nota General basándonos solo en el desarrollo."
+    },
+    "gr:alternatives/vs-code:VS Code (OSS):Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "Aún no se puede probar"
+    },
+    "gr:alternatives/vs-code:Visual Studio Code:Compatibility.s": {
+      "h": "aa5e2824ccb1",
+      "t": "Estos editores trabajan directamente con tus archivos de código fuente. No hemos puntuado lo bien que se trasladan los proyectos y la configuración. La compatibilidad con extensiones se incluye en Funciones."
+    },
+    "gr:alternatives/vs-code:Visual Studio Code:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Sin nota"
+    }
+  }
+}
