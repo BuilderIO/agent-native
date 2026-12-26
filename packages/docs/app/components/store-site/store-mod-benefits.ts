@@ -222,6 +222,30 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Visit two tabs in one Ghostty window, then press Command-B to switch to the previous tab and press Command-B again to switch back.",
   },
+  "vectorcraft-compare-gaps": {
+    intro:
+      "Compare gaps finds the odd space in a selected row or column. It marks that one gap on the canvas with its size beside the typical size.",
+    points: [
+      "Needs three or more selected shapes, so there are at least two gaps to compare.",
+      "A gap counts as uneven only when it differs from the typical gap by more than 0.5 document units.",
+      "When several gaps differ, only the one that differs most is banded, and the status bar counts how many differ.",
+      "It changes nothing in the document or the selection. Press Escape, change the selection, or edit the document to clear the mark.",
+    ],
+    howTo:
+      "Select three or more shapes in a row or column, then choose Object → Align → Compare Gaps.",
+  },
+  "vectorcraft-flag-fractional-edges": {
+    intro:
+      "Flag fractional edges checks whether shape edges land on whole output pixels at the saved export scale. It outlines the shapes that do not, so you can fix them before exporting.",
+    points: [
+      "An edge counts as fractional only when it is more than 0.01 output pixels off a whole pixel, measured from its artboard corner at the saved export scale (1x when none is saved).",
+      "With nothing selected it checks visible objects, up to 10000. At most 500 are outlined and 12 get labels on the canvas.",
+      "The status bar counts every flagged object and hovering it lists them all, even when the canvas marks are capped.",
+      "It moves and snaps nothing. Press Escape, change the selection, or edit the document to clear the marks.",
+    ],
+    howTo:
+      "Choose File → Export → Flag Fractional Edges, with a selection to limit the check or with nothing selected to check the whole drawing.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
