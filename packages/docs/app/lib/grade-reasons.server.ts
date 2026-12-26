@@ -350,8 +350,7 @@ export const gradeReasons: Partial<
     },
     "T3 Code": {
       Compatibility: {
-        sentence:
-          "We couldn’t test whether T3 Code kept our edits because it wasn’t installed on our test Mac.",
+        sentence: "We haven’t tested whether T3 Code keeps edits.",
         status: "Not tested",
       },
       Performance: {
@@ -615,7 +614,7 @@ export const gradeReasons: Partial<
     muCommander: {
       Compatibility: {
         sentence:
-          "All ten of our test copies stopped partway in muCommander. We don't know whether the app or our test Mac caused it, so we haven't graded it.",
+          "All ten file copies we tried in muCommander stopped partway. We don’t know why, so we haven’t graded it.",
         status: "Not tested",
       },
       "User feedback": {
@@ -915,11 +914,6 @@ export const gradeReasons: Partial<
           "LightCraft’s documentation says it reads some of Lightroom’s edits but saves its own in a different format. We haven’t tested its files in Lightroom.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "In Chrome, LightCraft’s web edition (0.23.0) stopped while exporting a batch of 20 raw photos and again with 12. We couldn’t grade its speed.",
-        status: "Not graded",
-      },
     },
     darktable: {
       Compatibility: {
@@ -981,8 +975,7 @@ export const gradeReasons: Partial<
     },
     Lucidchart: {
       Compatibility: {
-        sentence:
-          "We haven’t tested this, because we don’t have a separate Lucidchart test account.",
+        sentence: "We haven’t tested this. It needs a Lucidchart account.",
         status: "Not tested",
       },
       Development: {
@@ -1124,8 +1117,7 @@ export const gradeReasons: Partial<
     },
     Miro: {
       Compatibility: {
-        sentence:
-          "We haven’t tested this, because our test account could only join an existing Miro team.",
+        sentence: "We haven’t tested this. It needs a Miro account.",
         status: "Not tested",
       },
       Performance: {
@@ -1471,7 +1463,7 @@ export const gradeReasons: Partial<
     "Substance 3D Designer": {
       Performance: {
         sentence:
-          "We haven’t timed Substance 3D Designer, because we don’t have a second signed-in copy for a fair test.",
+          "We haven’t timed Substance 3D Designer. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
         status: "Not tested",
       },
     },
@@ -1760,8 +1752,7 @@ export const gradeReasons: Partial<
     },
     iTerm2: {
       Compatibility: {
-        sentence:
-          "We couldn’t use iTerm2’s menus on our test Mac to check all 18 colors in each theme.",
+        sentence: "We haven’t checked all 18 colors of each theme in iTerm2.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2116,8 +2107,7 @@ export const gradeReasons: Partial<
     },
     Miro: {
       Compatibility: {
-        sentence:
-          "We haven’t tested this, because our test account could only join an existing Miro team.",
+        sentence: "We haven’t tested this. It needs a Miro account.",
         status: "Not tested",
       },
       Performance: {
@@ -2347,11 +2337,6 @@ export const gradeReasons: Partial<
           "LightCraft’s documentation says it reads some of Lightroom’s edits but saves its own in a different format. We haven’t tested its files in Lightroom.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "In Chrome, LightCraft’s web edition (0.23.0) stopped while exporting a batch of 20 raw photos and again with 12. We couldn’t grade its speed.",
-        status: "Not graded",
-      },
     },
   },
   "reviews/mail": {
@@ -2472,7 +2457,7 @@ export const gradeReasons: Partial<
     "Substance 3D Designer": {
       Performance: {
         sentence:
-          "We haven’t timed Substance 3D Designer, because we don’t have a second signed-in copy for a fair test.",
+          "We haven’t timed Substance 3D Designer. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
         status: "Not tested",
       },
     },
@@ -2516,8 +2501,7 @@ export const gradeReasons: Partial<
   "reviews/mermaid": {
     Lucidchart: {
       Compatibility: {
-        sentence:
-          "We haven’t tested this, because we don’t have a separate Lucidchart test account.",
+        sentence: "We haven’t tested this. It needs a Lucidchart account.",
         status: "Not tested",
       },
       Development: {
@@ -3014,8 +2998,7 @@ export const gradeReasons: Partial<
     },
     "T3 Code": {
       Compatibility: {
-        sentence:
-          "We couldn’t test whether T3 Code kept our edits because it wasn’t installed on our test Mac.",
+        sentence: "We haven’t tested whether T3 Code keeps edits.",
         status: "Not tested",
       },
       Performance: {

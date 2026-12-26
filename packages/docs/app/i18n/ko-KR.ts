@@ -4386,7 +4386,7 @@ const koKR = {
     lightroomClassicTimed:
       "같은 Adobe 요금제에 포함된 데스크톱 앱인 Lightroom Classic의 속도를 측정했습니다. 새로운 Lightroom 앱은 로그인한 계정의 라이브러리를 열기 때문에 측정하지 않았습니다. Lightroom Classic의 속도 등급은 Lightroom의 종합 점수에 반영됩니다.",
     lightroomClassicGrade:
-      "darktable은 C, Lightroom Classic과 RawTherapee는 D를 받았습니다. 사진을 밝게 하는 작업은 darktable이, 내보내기는 Lightroom Classic이 가장 빨랐습니다. 새 폴더를 표시하는 데는 Lightroom Classic이 다른 두 앱보다 훨씬 오래 걸렸고, 사진을 밝게 하고 내보내는 데는 RawTherapee가 훨씬 오래 걸렸습니다.",
+      "darktable은 C, Lightroom Classic, RawTherapee, LightCraft는 D를 받았습니다. 사진을 밝게 하는 작업은 darktable이, 내보내기는 Lightroom Classic이 가장 빨랐습니다. 새 폴더를 표시하는 데는 Lightroom Classic이, 사진을 밝게 하는 데는 RawTherapee가 가장 오래 걸렸고, 내보내는 데는 LightCraft가 압도적으로 오래 걸렸습니다.",
     designAppsTimed:
       "FigCraft와 OpenPencil의 속도 등급은 레이어가 9,704개인 큰 디자인 하나로 이 두 앱만 비교한 결과입니다. 작은 파일에서는 차이가 훨씬 작게 느껴질 수 있습니다. FigCraft는 임대한 Mac에 둔 사본을 브라우저에서 실행했으므로, 측정 시간에 웹 앱을 불러오는 시간은 포함되지 않습니다. Figma와 Agent-Native Design은 이 테스트에 포함되지 않았습니다.",
     whiteboardAppsTimed:

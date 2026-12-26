@@ -541,14 +541,20 @@
       "GenOffice Docs": 6,
       "LibreOffice Writer": 2
     },
-    "counts": {
-      "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself."
-    },
     "note": "Graded on 12 Word documents published on GOV.UK. We checked the layout in each editor and reopened the edited copies in Word 16.118 on a Mac.",
     "notes": {
       "WordCraft": "Five documents looked right in WordCraft 0.21.0’s web edition on a Mac. Four of those also came back right in Word. Nine copies looked right back in Word overall.",
       "GenOffice Docs": "Seven documents looked right in GenOffice Docs 0.15.259 on a Mac. Six also came back right in Word. Its command-line tool missed the edit in a text box in the seventh.",
       "LibreOffice Writer": "Three edited copies came back right in Word. Two of those also looked right when we opened the originals in Writer 26.8.4 on a Mac. In the third, two checklist items moved from page 10 to page 9. A script made the edits without opening Writer’s window."
+    },
+    "separate": {
+      "ONLYOFFICE Document Editor": {
+        "method": "return",
+        "passed": 9,
+        "total": 12,
+        "label": "Edited documents that came back right in Word",
+        "detail": "In 9 of 12 GOV.UK documents, the edit survived and the layout looked right when we reopened the file in Word 16.118. A script made one small edit in ONLYOFFICE 10.0.0 on a Mac. We couldn’t check how the originals looked in ONLYOFFICE. The PDF test was separate."
+      }
     }
   },
   "google-docs": {

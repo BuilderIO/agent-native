@@ -4496,7 +4496,7 @@ const deDE = {
     lightroomClassicTimed:
       "Wir haben die Geschwindigkeit von Lightroom Classic gemessen, der Desktop-App aus demselben Adobe-Abo. Die neuere Lightroom-App haben wir nicht gemessen, weil sie die eigene Bibliothek des angemeldeten Kontos öffnet. Die Bewertung für die Geschwindigkeit von Lightroom Classic zählt zur Gesamtwertung von Lightroom.",
     lightroomClassicGrade:
-      "darktable hat ein C erhalten, Lightroom Classic und RawTherapee ein D. Beim Aufhellen der Fotos war darktable am schnellsten, beim Exportieren Lightroom Classic. Lightroom Classic brauchte viel länger als die anderen, um einen neuen Ordner anzuzeigen, und RawTherapee brauchte viel länger, um die Fotos aufzuhellen und zu exportieren.",
+      "darktable hat ein C erhalten, Lightroom Classic, RawTherapee und LightCraft ein D. Beim Aufhellen der Fotos war darktable am schnellsten, beim Exportieren Lightroom Classic. Lightroom Classic brauchte am längsten, um einen neuen Ordner anzuzeigen, RawTherapee am längsten zum Aufhellen der Fotos und LightCraft mit großem Abstand am längsten zum Exportieren.",
     designAppsTimed:
       "Unsere Bewertungen für die Geschwindigkeit von FigCraft und OpenPencil vergleichen nur diese beiden Apps, mit einem großen Design aus 9.704 Ebenen. Bei einer kleinen Datei kann der Unterschied viel geringer wirken. FigCraft lief im Browser von einer Kopie auf einem gemieteten Mac, deshalb enthalten die Zeiten nicht das Laden der Web-App. Figma und Agent-Native Design waren nicht Teil dieses Tests.",
     whiteboardAppsTimed:

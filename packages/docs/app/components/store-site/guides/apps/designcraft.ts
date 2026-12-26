@@ -11,7 +11,7 @@ export const designcraft: AppGuide = {
   description:
     "DesignCraft is free for page layout. Its command-line tool opened our InDesign files, but a leaflet lost three headings without its original fonts.",
   intro:
-    "Can you update an old InDesign flyer without paying for another year? DesignCraft opens .indd files for free, but you’ll need to check what happened to the type.",
+    "InDesign users will recognize the text frames and paragraph styles. The real work starts when you bring an old layout over and need to check that every line still fits.",
   edition:
     "December 2026 · We tried the 0.22.0 web edition that Get installs and DesignCraft’s 0.23.0 command-line tool.",
   choice:
@@ -98,7 +98,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**DesignCraft makes it easy to rearrange an illustrated article.** Move the picture on this magazine page and the columns of text wrap around it. You can try the picture on either side without breaking the article into pieces.",
+            "**DesignCraft makes it easy to rearrange an illustrated article.** The columns wrap around the painting as it moves from one side of this page to the other.",
           ],
         },
         {
@@ -200,6 +200,12 @@ export const designcraft: AppGuide = {
       "DesignCraft’s PDF/X-4 check can flag RGB colors in a layout or a placed PDF. One user reported gray or brown bands in blue gradients with PDF/X-1a. Ask your printer for a proof.",
   },
   questions: [
+    [
+      "Can I automate a page layout?",
+      "With DesignCraft’s separate command-line app, an AI assistant can use MCP to lay out text frames, apply styles and place pictures. We checked the code without running the server.",
+      "MCP server code",
+      "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/mcp/src/lib.rs",
+    ],
     [
       "Is DesignCraft really free?",
       "Yes. It's open source, with no subscription, no license server and no usage tracking.",

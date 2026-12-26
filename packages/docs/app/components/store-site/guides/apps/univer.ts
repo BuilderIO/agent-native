@@ -18,7 +18,7 @@ export const univer: AppGuide = {
     "Univer Sheets puts a working spreadsheet inside your own web app, free for commercial use. Excel files, charts, PivotTables and live editing are commercial features.",
   verdict: {
     intro:
-      "**Univer Sheets is for building a spreadsheet into your own app.** The free tools can cover an order form or a price list. Excel file support is a paid feature, and commercial plans start at $99 a month.",
+      "**Choose Univer Sheets to build an Excel-style price list or order form into your app.** The free tools cover formulas and filters, but Excel files require a commercial plan starting at $99 a month.",
     good: [
       "**It works inside your own page.** Developers can embed a spreadsheet in a web page and choose where to save the data.",
       "**The core is free, even in a product you sell.** That covers formulas, sorting, filtering, comments and color rules.",
@@ -39,7 +39,7 @@ export const univer: AppGuide = {
   snag: "Charts, live editing and Excel files are part of Univer’s paid version.",
   comparison: "Features",
   tradeoff:
-    "The free version of Univer Sheets covers **formulas, sorting, filtering, comments and color rules**. Excel files, charts and live editing are in the commercial version. That’s a fair split if you’re building a product. It’s a poor one if you only want a spreadsheet, because LibreOffice Calc, GenOffice Sheets and GridCraft open Excel files for free.",
+    "The free version of Univer Sheets covers **formulas, sorting, filtering, comments and color rules**. Excel files, charts and live editing are in the commercial version.\n\nDevelopers can write plugins for Univer, but it can’t run Excel macros. If you just need to open Excel files for free, try LibreOffice Calc, GenOffice Sheets or GridCraft.",
   stories: [
     {
       kind: "story",
@@ -218,7 +218,7 @@ export const univer: AppGuide = {
     },
   },
   takeaway:
-    "**Choose Univer Sheets if you’re building an app and people need to work with rows and numbers in it.** A quote form, a price list or an order sheet are good fits. Budget for the commercial version if they’ll expect charts or Excel files.\n\n**Stay with Excel if you just need a spreadsheet.** Univer lists opening and saving Excel files as paid features. If you want to stop paying for Excel, start with our guide to Excel alternatives instead.",
+    "**Choose Univer Sheets if you’re building an app and people need to work with rows and numbers in it.** A quote form, a price list or an order sheet are good fits.\n\nBudget for the commercial version if they’ll expect charts or Excel files.\n\n**Stay with Excel if you just need a spreadsheet.** Univer lists opening and saving Excel files as paid features.\n\nIf you want to stop paying for Excel, start with our guide to Excel alternatives instead.",
   feedback: "We don’t count bug reports here.",
   method: [
     [

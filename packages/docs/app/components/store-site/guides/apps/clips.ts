@@ -92,6 +92,18 @@ export const clips: AppGuide = {
     ["We didn’t test audio, uploads or Loom links."],
   ],
   original: "loom",
+  reports: [
+    {
+      name: "Agent-Native Clips",
+      quotes: [
+        {
+          text: "On clips.agent-native.com, playback fails for every clip in my workspace, which uses bring-your-own S3 storage (workspace S3_* keys).",
+          source: "GitHub issue, September 26, 2026",
+          href: "https://github.com/BuilderIO/agent-native/issues/6031",
+        },
+      ],
+    },
+  ],
   notes: {
     length:
       "Loom’s free plan allows 25 videos of up to five minutes each. Clips lets you record for longer, and we found no 25-video limit with connected storage. We haven’t tried a long recording.",

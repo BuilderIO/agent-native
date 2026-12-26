@@ -576,6 +576,8 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["vs-code", "VS Code (OSS)", 10, 10, false],
     ["cursor", "VS Code (OSS)", 10, 10, false],
     ["claude-code", "OpenCode", 10, 10, false],
+    // oracle-change: ONLYOFFICE has a return-only grade on the Word guide.
+    ["word", "ONLYOFFICE Document Editor", 9, 12, false],
   ] as const) {
     const guide = alternatives.find((g) => g.slug === slug);
     assert(guide);

@@ -73,11 +73,13 @@ export function fileGrade(
   )?.separate?.[app];
   if (separate) {
     const { method, ...sample } = separate;
-    if (method !== "open" && method !== "save") return undefined;
+    if (method !== "open" && method !== "save" && method !== "return")
+      return undefined;
     return {
       ...sample,
       separate: true,
       openingOnly: method === "open",
+      ...(method === "return" && { returnOnly: true }),
       note:
         sample.detail +
         " This separate test doesn’t count toward Overall or the rankings.",

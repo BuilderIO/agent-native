@@ -1,3 +1,4 @@
+import { auditionQuote } from "../review-quotes";
 import { auditionPerformance } from "../audition-performance";
 import { audacityNoiseReduction, clipSlide } from "../clips";
 import type { AppGuide } from "../types";
@@ -287,11 +288,19 @@ export const audacity: AppGuide = {
   reports: [
     {
       name: "Adobe Audition",
+      quotes: [auditionQuote],
       love: "**One editor still turns to Audition to repair damaged recordings.**",
       miss: "**A former beta tester questioned the subscription.** They were still using CS6 in 2022.",
     },
     {
       name: "Audacity",
+      quotes: [
+        {
+          text: "Then I used Audacity to turn the terrible recording into a passable sound effect for the video games I was making.",
+          source: "Hacker News, November 27, 2024",
+          href: "https://news.ycombinator.com/item?id=42260335",
+        },
+      ],
       love: "**People love how quickly they can make a cut.** One person uses Audacity for simple edits after exporting from a bigger program. Another prefers it to REAPER for voice clips.",
       miss: "**They miss being able to count on it.** Some report lost recordings, and version 4 has put off some people who were happy with version 3. Others have long found Audacity awkward to use.",
     },

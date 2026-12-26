@@ -6,9 +6,9 @@ import { works } from "../works";
 export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
   credits: [{ text: "Scribus picture: version 1.6.3, not the newest." }],
-  lead: "**Scribus is the safer free choice for new print work, while DesignCraft is the free alternative whose command-line tool opened .indd files.** Neither can replace InDesign if a client expects an editable InDesign file back.",
+  lead: "DesignCraft feels closest to InDesign when you lay out text and pictures. **Choose Scribus for new print work, and keep InDesign if a client expects an editable .indd file back.**",
   overview:
-    "**Scribus** has more than twenty years of print work behind it, and its makers recommend its stable version for production. **DesignCraft** follows InDesign more closely and makes ebooks, but its makers still call it pre-alpha. Neither saves .indd files, and both struggle with InDesign layouts you bring over.",
+    "Scribus’s makers recommend the stable edition for production, while DesignCraft’s still call it pre-alpha. Only DesignCraft’s command-line tool opened our .indd files, and some text went missing.",
   original: {
     intro:
       "The professional standard for books, magazines, catalogs and anything else with many pages going to print.",
@@ -169,7 +169,7 @@ export const indesignAlternatives: AlternativesGuide = {
     },
     designcraft: {
       intro:
-        "A free page layout app for Mac, Windows, Linux and the browser that follows InDesign closely.",
+        "DesignCraft uses familiar text frames and paragraph styles. Its separate command-line app lets an AI assistant lay out pages through MCP.",
       slides: [
         clipSlide({
           src: "/store-preview/guides/indesign/designcraft-sun-clip.mp4?v=b4ad0f01fe",
@@ -189,7 +189,7 @@ export const indesignAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "DesignCraft feels closest to InDesign. Its 0.23.0 command-line tool was the only free option here that opened .indd files. Get installs the 0.22.0 web edition, where we haven’t tried .indd files.",
+          "DesignCraft’s 0.23.0 command-line tool opened our .indd files. Get installs the 0.22.0 web edition, where we haven’t tried .indd files.",
         good: [
           "**Old .indd files can be rescued without renewing Adobe.** Its command-line tool opened all four InDesign layouts we tried, though all four lost some text.",
           "**Text flows between frames.** In the web edition, adding a line in one frame pushes its last line into the next, much as in InDesign.",

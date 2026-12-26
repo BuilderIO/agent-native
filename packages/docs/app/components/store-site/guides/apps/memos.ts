@@ -18,7 +18,7 @@ export const memos: AppGuide = {
   originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
   verdict: {
     intro:
-      "**Memos works best as a running notebook for one person.** A recipe, a shopping list and a photo can share one note. You decide where those notes live, but who runs the server matters. Its operator can read even the notes you mark private.",
+      "**Memos puts your notes in a searchable stream instead of Apple Notes folders.** It works best as a personal notebook on a server you trust, because the operator can read even notes marked private.",
     good: [
       "**Keep a recipe and its shopping list together.** A note can hold a checklist, a table and pictures.",
       "**Narrow a search with tags.** Add #dinner to a recipe, then search within that tag for an ingredient.",
@@ -32,13 +32,13 @@ export const memos: AppGuide = {
     ],
   },
   headline: "How does Memos feel next to Apple Notes?",
-  body: "**A note can turn up in several places without making copies.** Tag a recipe #dinner and #vegetarian and you’ll find it under either heading. Apple Notes has tags too, plus folders for the recipes you want to keep together.",
+  body: "**A recipe tagged #dinner and #vegetarian appears under both headings.** Apple Notes has tags too, plus folders for recipes you want to keep together.",
   result:
     "In Memos the tags sit in the sidebar, alongside a single stream of notes.",
   snag: "If you use folders to separate work from home, think about how you’d find those notes by tag instead.",
   comparison: "Features",
   tradeoff:
-    "**A photo of a page is easy to keep in Memos.** We found no scanner in its guide. The guide describes drawing in a separate sketch or on a picture, which we haven’t tried. Apple Notes lets you scan paper and write directly in a note.",
+    "**You can keep a photo of a page in Memos.** We found no scanner in its guide.\n\nThe guide describes drawing in a separate sketch or on a picture, which we haven’t tried.\n\nApple Notes lets you scan paper and write directly in a note.",
   compatibility: {
     heading: "Can I bring my Apple Notes into Memos?",
     table: {
@@ -63,7 +63,7 @@ export const memos: AppGuide = {
         },
       ],
     },
-    body: "**The Agent-Native version needs no setup**, but it keeps your notes on one Mac. Its export button may not work there. Even if a message says the export started, look for the ZIP file in your downloads before you rely on it. You can also use Copy Content for a note’s text, but save photos and other files separately.",
+    body: "**The Agent-Native version needs no setup**, but it keeps your notes on one Mac. Its export button may not work there.\n\nEven if a message says the export started, look for the ZIP file in your downloads before you rely on it. You can also use Copy Content for a note’s text, but save photos and other files separately.",
     evidence: {
       label: "What Memos can import and export",
       href: "https://usememos.com/docs/usage/export-import",

@@ -1,6 +1,6 @@
 # MaterialCraft and Material Maker speed test
 
-December 26, 2026. We timed Material Maker 1.8 (native Linux build using Vulkan on an NVIDIA L4 GPU) and MaterialCraft web 0.5.0 (served locally in Chrome for Testing 159.0.8154.112 with hardware OpenGL via `--use-angle=gl` on the same NVIDIA L4) on the same Ubuntu 24.04 Linux machine (16 virtual CPUs, 64 GB of memory, NVIDIA L4 GPU). We haven’t timed Substance 3D Designer because we don’t have a second signed-in copy.
+December 26, 2026. We timed Material Maker 1.8 (native Linux build using Vulkan on an NVIDIA L4 GPU) and MaterialCraft web 0.5.0 (served locally in Chrome for Testing 159.0.8154.112 with hardware OpenGL via `--use-angle=gl` on the same NVIDIA L4) on the same Ubuntu 24.04 Linux machine (16 virtual CPUs, 64 GB of memory, NVIDIA L4 GPU). Substance 3D Designer needs an Adobe sign-in, so it wasn’t in this Linux test.
 
 Both apps ran the same self-made graph built from two 4096x4096 8-bit PNG bitmaps (`a-color.png`, `a-grain.png`) through Levels/Tones and a Multiply blend to produce three 4096x4096 maps: `BaseColour = Levels(a-color, 0.1..0.9) * Levels(a-grain, 0.3..1.0)`, `Height = Levels(a-grain, 0.2..0.8)`, and `Roughness = Levels(a-grain, 0.9..0.4)`.
 

@@ -8,6 +8,8 @@ export const svgedit: AppGuide = {
   name: "SVG-Edit",
   path: "/apps/reviews/svgedit/",
   title: "SVG-Edit review: A quick, free fix for SVG files in 2027",
+  intro:
+    "If you use Illustrator to fix the occasional website icon, you’ll recognize the selection tools and color palette. SVG-Edit also lets you edit the markup a developer will use.",
   description:
     "SVG-Edit is a small, free SVG editor in your browser for quick repairs to an icon or logo. New artwork, .ai files and print are where bigger editors differ.",
   edition: "Tested December 2026 · SVG-Edit 7.5.0",
@@ -43,7 +45,7 @@ export const svgedit: AppGuide = {
     ],
   },
   headline: "How does SVG-Edit feel next to Illustrator?",
-  body: "**Recoloring an icon is straightforward.** The settings follow the selected shape, with a strip of colors along the bottom. Some buttons are hard to decipher until you try them.",
+  body: "**The color strip makes a quick change easy.** The settings follow the selected shape, though some of the icons take getting used to.",
   result:
     "Select a shape and pick a new color, and the rest of the icon stays as it was.",
   snag: "SVG-Edit can’t open .ai files. Ask for an SVG copy if someone sends you an Illustrator drawing.",
@@ -140,7 +142,7 @@ export const svgedit: AppGuide = {
       kind: "images",
       id: "recolor-icon",
       heading: "Can SVG-Edit recolor an icon?",
-      body: "**Yes, and it’s the best reason to use it.** Click a part, then click a color along the bottom. For one icon, that’s quicker than installing Illustrator or learning VectorCraft. Use Open for your file, not Import.",
+      body: "**Yes, and it’s a good choice for one quick color change.** Open the SVG directly rather than importing it, then select the shape and pick a color from the strip.",
       images: [
         {
           label: "SVG-Edit",
@@ -155,7 +157,7 @@ export const svgedit: AppGuide = {
       kind: "images",
       id: "edit-code",
       heading: "Can you edit the SVG code in SVG-Edit?",
-      body: "**Yes, and it’s handy when a brand color has to be exact.** Paste in the color code and choose Apply Changes to see it. You’ll need to recognize the right line in the code, so pick from the color strip if close is good enough. The view returns to 100% afterward, so use Fit to see the whole icon again.",
+      body: "**Yes, you can give a developer an SVG with the exact brand color.** Edit the fill value in the source and apply it to see the result.\n\nThe editor returns to 100% zoom afterwards. Use Fit to see the whole icon again.",
       images: [
         {
           label: "SVG-Edit",
