@@ -694,7 +694,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   vectorcraft: {
     alternative: "Adobe Illustrator",
     overview:
-      "VectorCraft is a free, open-source alternative to Adobe Illustrator for drawing logos, icons, lettering and artwork that stays sharp at any size. Build each drawing from editable lines and shapes instead of individual pixels.",
+      "VectorCraft is a free, open-source drawing app for designers making logos, icons and lettering. Its editable curves stay sharp at any size, but check layered Illustrator files before handing them back.",
     features: [
       "Draw logos, icons and lettering from editable shapes",
       "Edit lines and shapes after you draw them",
