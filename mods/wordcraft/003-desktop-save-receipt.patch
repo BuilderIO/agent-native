@@ -1,0 +1,332 @@
+diff --git a/apps/wordcraft-web/src/desktop_save.rs b/apps/wordcraft-web/src/desktop_save.rs
+new file mode 100644
+index 0000000..ed44e70
+--- /dev/null
++++ b/apps/wordcraft-web/src/desktop_save.rs
+@@ -0,0 +1,95 @@
++//! Desktop reports the terminal result for one specific blob, even when two documents
++//! use the same suggested name. WordApp already serializes browser saves.
++use craft::host::{PickId, Picked};
++
++#[derive(Default)]
++pub(crate) struct DesktopSave {
++    #[cfg(target_arch = "wasm32")]
++    pub ready: bool,
++    ticket: Option<PickId>,
++    url: Option<String>,
++    answer: Option<Picked>,
++}
++
++impl DesktopSave {
++    pub fn start(&mut self, ticket: PickId, url: String) {
++        // A previous ticket can have expired or its document can have been discarded.
++        self.clear();
++        self.ticket = Some(ticket);
++        self.url = Some(url);
++    }
++
++    pub fn finish(&mut self, url: &str, state: &str, name: Option<String>) -> bool {
++        if self.url.as_deref() != Some(url) {
++            return false;
++        }
++        let answer = match state {
++            "completed" => match name.filter(|s| !s.trim().is_empty() && !s.contains(['/', '\\']) && s != "." && s != "..") {
++                Some(name) => Picked::Saved { path: name.into(), file_type: None },
++                None => Picked::Failed("Missing saved file name".into()),
++            },
++            "cancelled" => Picked::Cancelled,
++            "interrupted" => Picked::Failed("The file could not be written".into()),
++            _ => return false,
++        };
++        self.url = None;
++        self.answer = Some(answer);
++        true
++    }
++
++    pub fn take(&mut self, ticket: PickId) -> Option<Picked> {
++        if self.ticket != Some(ticket) {
++            return None;
++        }
++        self.answer.take()
++    }
++
++    pub fn forget(&mut self, ticket: PickId) {
++        if self.ticket == Some(ticket) {
++            self.clear();
++        }
++    }
++
++    fn clear(&mut self) {
++        self.url = None;
++        self.ticket = None;
++        self.answer = None;
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn only_the_matching_completed_download_names_the_document() {
++        let mut save = DesktopSave::default();
++        save.start(PickId(1), "blob:old".into());
++        assert!(save.take(PickId(1)).is_none());
++        save.start(PickId(2), "blob:new".into());
++        assert!(!save.finish("blob:old", "completed", Some("Old.docx".into())));
++        assert!(!save.finish("blob:new", "pending", None));
++        assert!(save.finish("blob:new", "completed", Some("Chosen.docx".into())));
++        assert!(!save.finish("blob:new", "cancelled", None));
++        assert!(save.take(PickId(1)).is_none());
++        let answer = save.take(PickId(2)).unwrap();
++        assert!(answer.records_file());
++        assert_eq!(answer.first_path().unwrap(), std::path::Path::new("Chosen.docx"));
++        assert!(save.take(PickId(2)).is_none());
++    }
++
++    #[test]
++    fn never_confirm_a_cancelled_failed_or_discarded_save() {
++        let mut save = DesktopSave::default();
++        for status in ["cancelled", "interrupted", "completed"] {
++            save.start(PickId(1), "blob:a".into());
++            assert!(save.finish("blob:a", status, None));
++            let answer = save.take(PickId(1)).unwrap();
++            assert_eq!(matches!(answer, Picked::Cancelled), status == "cancelled");
++            assert!(!answer.records_file());
++        }
++        save.start(PickId(2), "blob:b".into());
++        save.forget(PickId(2));
++        assert!(!save.finish("blob:b", "completed", Some("Gone.docx".into())));
++    }
++}
+diff --git a/apps/wordcraft-web/src/host.rs b/apps/wordcraft-web/src/host.rs
+index f783063..5d45d07 100644
+--- a/apps/wordcraft-web/src/host.rs
++++ b/apps/wordcraft-web/src/host.rs
+@@ -37,6 +37,7 @@ use std::rc::Rc;
+ use std::sync::Arc;
+ use std::sync::Mutex;
+ 
++use crate::desktop_save::DesktopSave;
+ use craft::host::{FileError, Files, PendingPick, PickId, PickRequest, Picked, WriteIntent};
+ use craft::platform::browser_files::BrowserFiles;
+ use craft::platform::open::{DroppedFile, IntakeSender};
+@@ -140,12 +141,42 @@ pub struct HostedFiles {
+     inner: Arc<BrowserFiles>,
+     /// Save answers by the id the inner files issued for them.
+     answers: Mutex<HashMap<u64, Picked>>,
++    desktop: Option<Arc<Mutex<DesktopSave>>>,
+ }
+ 
+ impl HostedFiles {
+     /// Hosted files over the browser's.
+     pub fn new(inner: Arc<BrowserFiles>) -> Self {
+-        Self { inner, answers: Mutex::new(HashMap::new()) }
++        Self { inner, answers: Mutex::new(HashMap::new()), desktop: None }
++    }
++
++    /// A Desktop save is pending until the native sheet and the actual file write finish.
++    pub fn desktop(inner: Arc<BrowserFiles>, ctx: egui::Context) -> Self {
++        use wasm_bindgen::JsCast;
++        let mut files = Self::new(inner);
++        let state = Arc::new(Mutex::new(DesktopSave::default()));
++        let pending = state.clone();
++        let listener = wasm_bindgen::closure::Closure::<dyn Fn(web_sys::CustomEvent)>::new(move |event: web_sys::CustomEvent| {
++            let detail = event.detail();
++            let field = |key: &str| js_sys::Reflect::get(&detail, &key.into()).ok()?.as_string();
++            let (Some(url), Some(status)) = (field("url"), field("state")) else { return };
++            let name = field("name");
++            let mut save = pending.lock().unwrap_or_else(|e| e.into_inner());
++            if !save.finish(&url, &status, name) {
++                return;
++            }
++            drop(save);
++            event.prevent_default();
++            ctx.request_repaint();
++        });
++        let installed = web_sys::window()
++            .is_some_and(|window| window.add_event_listener_with_callback("agentNative.download", listener.as_ref().unchecked_ref()).is_ok());
++        if installed {
++            listener.forget();
++            state.lock().unwrap_or_else(|e| e.into_inner()).ready = true;
++        }
++        files.desktop = Some(state);
++        files
+     }
+ }
+ 
+@@ -158,10 +189,23 @@ impl Files for HostedFiles {
+         if let Some(answer) = self.answers.lock().unwrap_or_else(|e| e.into_inner()).remove(&id.0) {
+             return Some(answer);
+         }
++        if let Some(desktop) = &self.desktop {
++            let mut save = desktop.lock().unwrap_or_else(|e| e.into_inner());
++            if let Some(answer) = save.take(id) {
++                return Some(answer);
++            }
++        }
+         self.inner.take_answer(id)
+     }
+ 
++    fn take_handles(&self, id: PickId) -> Option<Vec<craft::host::FileHandle>> {
++        self.inner.take_handles(id)
++    }
++
+     fn forget(&self, id: PickId) {
++        if let Some(desktop) = &self.desktop {
++            desktop.lock().unwrap_or_else(|e| e.into_inner()).forget(id);
++        }
+         if self.answers.lock().unwrap_or_else(|e| e.into_inner()).remove(&id.0).is_none() {
+             self.inner.forget(id);
+         }
+@@ -185,6 +229,15 @@ impl Files for HostedFiles {
+ 
+     fn save(&self, request: PickRequest, bytes: Vec<u8>) -> PickId {
+         let name = request.file_name.clone().unwrap_or_else(|| DEFAULT_NAME.to_string());
++        // BrowserFiles owns the ID space. A folder request yields an ID without opening a picker.
++        let id = self.inner.pick(PickRequest::folder("hosted-save"));
++        self.inner.forget(id);
++        if let Some(desktop) = &self.desktop {
++            if let Err(error) = download(desktop, id, &name, &bytes) {
++                self.answers.lock().unwrap_or_else(|e| e.into_inner()).insert(id.0, Picked::Failed(error));
++            }
++            return id;
++        }
+         let sent = BRIDGE.with(|b| match b.borrow().as_ref() {
+             Some(bridge) => bridge.post_save(&name, &bytes, request.save_as),
+             None => Err("no host page".to_string()),
+@@ -197,10 +250,6 @@ impl Files for HostedFiles {
+             Ok(()) => Picked::Downloaded(name),
+             Err(error) => Picked::Failed(error),
+         };
+-        // The inner files own the id space: a Folder pick is answered `Unavailable` at once, so it
+-        // opens no picker and only yields an id, which is released and reused for this answer.
+-        let id = self.inner.pick(PickRequest::folder("hosted-save"));
+-        self.inner.forget(id);
+         self.answers.lock().unwrap_or_else(|e| e.into_inner()).insert(id.0, answer);
+         id
+     }
+@@ -214,3 +263,34 @@ impl Files for HostedFiles {
+         true
+     }
+ }
++
++fn download(desktop: &Mutex<DesktopSave>, id: PickId, name: &str, bytes: &[u8]) -> Result<(), String> {
++    use wasm_bindgen::JsCast;
++    let window = web_sys::window().ok_or("No window")?;
++    let document = window.document().ok_or("No document")?;
++    let anchor = document.create_element("a").ok().and_then(|a| a.dyn_into::<web_sys::HtmlAnchorElement>().ok()).ok_or("No download link")?;
++    let mut pending = desktop.lock().unwrap_or_else(|e| e.into_inner());
++    if !pending.ready {
++        return Err("No Desktop save listener".into());
++    }
++    let contents = js_sys::Array::of1(&js_sys::Uint8Array::from(bytes));
++    let blob = web_sys::Blob::new_with_u8_array_sequence(&contents).map_err(|_| "Could not prepare download")?;
++    let url = web_sys::Url::create_object_url_with_blob(&blob).map_err(|_| "Could not create download link")?;
++    anchor.set_href(&url);
++    anchor.set_download(name);
++    // Desktop stages the bytes before it opens the sheet. Release the blob even if
++    // the editor discards the ticket or Desktop never returns a result.
++    let object = url.clone();
++    let revoke = wasm_bindgen::closure::Closure::once(move || {
++        let _ = web_sys::Url::revoke_object_url(&object);
++    });
++    if window.set_timeout_with_callback_and_timeout_and_arguments_0(revoke.as_ref().unchecked_ref(), 60_000).is_err() {
++        let _ = web_sys::Url::revoke_object_url(&url);
++        return Err("Could not schedule download cleanup".into());
++    }
++    revoke.forget();
++    pending.start(id, url);
++    drop(pending);
++    anchor.click();
++    Ok(())
++}
+diff --git a/apps/wordcraft-web/src/main.rs b/apps/wordcraft-web/src/main.rs
+index 7a5cc73..47eb441 100644
+--- a/apps/wordcraft-web/src/main.rs
++++ b/apps/wordcraft-web/src/main.rs
+@@ -21,6 +21,8 @@ mod prefs;
+ 
+ #[cfg(target_arch = "wasm32")]
+ mod api;
++#[cfg(any(target_arch = "wasm32", test))]
++mod desktop_save;
+ #[cfg(target_arch = "wasm32")]
+ mod host;
+ #[cfg(any(target_arch = "wasm32", test))]
+diff --git a/apps/wordcraft-web/src/web.rs b/apps/wordcraft-web/src/web.rs
+index e7a3f04..1fd094b 100644
+--- a/apps/wordcraft-web/src/web.rs
++++ b/apps/wordcraft-web/src/web.rs
+@@ -99,8 +99,13 @@ pub fn start() {
+                     {
+                         log::error!("no unsaved-changes guard: {e}");
+                     }
+-                    let files: Arc<dyn Files> =
+-                        if app_bridge.is_some() { Arc::new(crate::host::HostedFiles::new(browser.clone())) } else { browser.clone() };
++                    let files: Arc<dyn Files> = if app_bridge.is_some() {
++                        Arc::new(crate::host::HostedFiles::new(browser.clone()))
++                    } else if web_sys::window().and_then(|w| w.location().hostname().ok()).is_some_and(|host| host.ends_with(".artcraft.invalid")) {
++                        Arc::new(crate::host::HostedFiles::desktop(browser.clone(), ctx.clone()))
++                    } else {
++                        browser.clone()
++                    };
+ 
+                     let host = Arc::new(
+                         Host::builder(wordcraft_ui_egui::APP)
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index 716e75c..f424fbc 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -431,10 +431,7 @@ impl WordApp {
+             // PLAN: assumed `self.host.files()` is the app's `craft::host::Files`.
+             let request = PickRequest::save("document").file_name(name.clone()).save_as(marked_saved && new_file);
+             let ticket = self.host.files().save(request, bytes);
+-            if marked_saved {
+-                self.session.dirty = false;
+-                // PLAN(shell-w8): `settle_saves` sets `session.path` when the answer's `records_file()` is true (S-L159).
+-            }
++            // Only settle_saves may clear dirty after a matching, successful write.
+             let origin = if as_copy && origin != crate::SaveOrigin::PrintPdf { crate::SaveOrigin::Export } else { origin };
+             // The browser's picker writes the file later (#1315): until it says how that went
+             // (`settle_saves` reads the ticket), the document's save isn't confirmed.
+diff --git a/crates/ui-egui/src/file_dialogs/tests.rs b/crates/ui-egui/src/file_dialogs/tests.rs
+index f14c50d..fcd9799 100644
+--- a/crates/ui-egui/src/file_dialogs/tests.rs
++++ b/crates/ui-egui/src/file_dialogs/tests.rs
+@@ -1480,6 +1480,26 @@ fn web_export_and_print_pdf_and_save_as_dialogs_save_through_browser_files() {
+     assert!(!a.session.dirty, "Save As marks the document saved once settled");
+ }
+ 
++#[test]
++fn desktop_receipt_confirms_the_chosen_name_only_after_publish() {
++    let (_inner, files, mut app) = held_browser("Draft");
++    app.session.dirty = true;
++    let ticket = PickId(app.run("file.save", json!({})).unwrap()["pendingSave"].as_u64().unwrap());
++    app.settle_saves();
++    assert!(app.session.dirty && app.document_unsaved());
++    files.answer_browser(ticket, Picked::Saved { path: "Chosen.docx".into(), file_type: None }).unwrap();
++    app.settle_saves();
++    assert!(!app.session.dirty && !app.document_unsaved());
++    assert_eq!(app.title_stem(), "Chosen");
++
++    app.session.dirty = true;
++    let next = PickId(app.run("file.save", json!({})).unwrap()["pendingSave"].as_u64().unwrap());
++    files.answer_browser(next, Picked::Cancelled);
++    app.settle_saves();
++    assert!(app.session.dirty && app.document_unsaved());
++    assert_eq!(app.title_stem(), "Chosen");
++}
++
+ #[test]
+ fn web_one_open_save_rule_timeout_and_encryption_guard() {
+     // 1. While a browser save is open, a second Save / Save As / Copy / Export starts nothing,
+@@ -1977,7 +1997,7 @@ fn web_inactive_document_failed_save_restores_its_own_stamps_and_dirty() {
+     let core_before = a.session.doc.core.clone();
+ 
+     let pending = PickId(a.run("file.saveAs", json!({"path": "Doc1.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
+-    assert!(!a.session.dirty, "optimistically cleared while save is in flight");
++    assert!(a.session.dirty, "keep the document edited until the save is confirmed");
+     assert_ne!(a.session.doc.core.revision, core_before.revision, "save stamped revision");
+ 
+     // Switch to a second document so Doc 1 becomes inactive while its save settles.
