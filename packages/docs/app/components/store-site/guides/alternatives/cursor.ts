@@ -29,7 +29,7 @@ export const cursorAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**Cursor’s Tab suggestions are the hardest thing to replace, and the main drawback is a bill that can grow past the monthly fee.**",
+        "**Cursor’s Tab suggestions are the hardest thing to replace**, and the main drawback is a bill that can grow past the monthly fee.",
       good: [
         "**Tab guesses where you’re going.** One user describes it filling in names across files and adding Python imports with a tap of Tab. Some people who tried leaving missed it.",
         "**You can take back a bad AI edit.** Cursor’s documentation says it saves a point before each big change, so you can return to it and ask again.",
@@ -107,7 +107,7 @@ export const cursorAlternatives: AlternativesGuide = {
         "**VS Code (OSS) shares Cursor’s VS Code roots.** In the Agent-Native version, mods let you change the layout or move your tabs to the side.",
       review: {
         intro:
-          "**VS Code (OSS) is the easiest move for your hands and your extensions, but plan to add your own AI tools rather than expect Cursor’s.**",
+          "**VS Code (OSS) is the easiest move for your hands and your extensions**, but plan to add your own AI tools rather than expect Cursor’s.",
         good: [
           "**The extension catalog is familiar.** Cursor and code-server both use Open VSX, so look for your extensions there first. Check that they work in VS Code (OSS) before you switch.",
           "**You can bring your own AI account for suggestions** through the free Twinny extension.",
@@ -196,7 +196,7 @@ export const cursorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Zed is the better pick if you already pay for Claude Code or Codex and want a fast editor around it, but if you rely on Cursor’s Tab, you may miss it.**",
+          "**Zed is the better pick if you already pay for Claude Code or Codex and want a fast editor around it**, but if you rely on Cursor’s Tab, you may miss it.",
         good: [
           "**People praise how fast it feels.** One person who switched says it doesn’t lag or eat all their memory.",
           "**Your favorite agent can move in.** Zed’s documentation says Claude Code, Codex and even Cursor’s own agent run in its panel, and you sign in to each with your own account.",

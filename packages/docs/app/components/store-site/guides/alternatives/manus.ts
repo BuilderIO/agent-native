@@ -34,7 +34,7 @@ export const manusAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**Manus is the easiest of the three for research that ends in slides or a website, but its credits can run out faster than you expect.**",
+        "**Manus is the easiest of the three for research that ends in slides or a website**, but its credits can run out faster than you expect.",
       good: [
         "**You can edit the numbers behind a chart.** Manus says the PowerPoint mode it introduced in beta keeps chart data in the slide deck.",
         "**You can step in when it gets stuck.** Manus says you can take over its browser if a site asks for a code or a human check.",
@@ -102,7 +102,7 @@ export const manusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Hermes Agent covers more of Manus’s jobs than OpenClaw does, with schedules and chat apps included, but you supply the machine and the model.**",
+          "**Hermes Agent covers more of Manus’s jobs than OpenClaw does, with schedules and chat apps included**, but you supply the machine and the model.",
         good: [
           "**You can run a model on your own computer.** Its makers say Hermes Agent can run open models entirely on your machine, with no account to open and no key to pay for. You can also switch to a hosted provider whenever you want.",
           "**You can ask from chat apps, on a schedule.** Its makers say you can chat with Hermes Agent from Telegram, Discord, Slack, WhatsApp, Signal or email, and schedule tasks to run automatically and deliver results back to those chats.",

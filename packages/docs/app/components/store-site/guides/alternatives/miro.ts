@@ -44,7 +44,7 @@ export const miroAlternatives: AlternativesGuide = {
       "Miro is a shared whiteboard with nearly everything a workshop needs, from sticky notes to votes.",
     slides: [],
     review: {
-      intro: "**The team can keep the plan beside the ideas that led to it.**",
+      intro: "The team can **keep the plan beside the ideas** that led to it.",
       good: [
         "**You can plan the next step in the meeting.** Miro lists task boards alongside its drawing tools. A remote team can collect suggestions on sticky notes and assign the work on the same board.",
         "**You rarely start from a blank page.** Miro lists more than 7,000 templates, so there’s probably a board for the meeting you’re about to run.",

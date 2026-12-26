@@ -34,7 +34,7 @@ export const datagripAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**DataGrip is the strongest of the three for people who write SQL all day, and more app than you need for an occasional lookup.**",
+        "**DataGrip is the strongest of the three for people who write SQL all day**, and more app than you need for an occasional lookup.",
       good: [
         "**It suggests columns as you type.** Start a condition and DataGrip offers matching names from your tables. JetBrains says it can also fill in a join when a foreign key connects the tables.",
         "**You can check a rename before you make it.** JetBrains’ guide shows how to review the places that use a column name and leave individual references alone.",
@@ -135,7 +135,7 @@ export const datagripAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**DBeaver Community is the broadest free choice here if you work with many kinds of database, as long as you can live with a busy window.**",
+          "**DBeaver Community is the broadest free choice here** if you work with many kinds of database, as long as you can live with a busy window.",
         good: [
           "**You can work across files with SQL.** One DBeaver user describes connecting to DuckDB to join CSV and Excel files as if they were tables.",
           "**A diagram helps you find the right tables.** Follow the links from bookings to tickets before you write a join. You can see which columns connect them.",
@@ -239,7 +239,7 @@ export const datagripAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**DbGate is the pick if you need MongoDB for free at work, but comparisons, charts and its AI assistant cost extra.**",
+          "**DbGate is the pick if you need MongoDB for free at work**, but comparisons, charts and its AI assistant cost extra.",
         good: [
           "**MongoDB is free.** DbGate lists MongoDB, DuckDB and Firebird among the databases its free edition supports, where DBeaver keeps MongoDB for paid editions.",
           "**You can check a change before it runs.** Held edits sit in a change list, and DbGate previews the SQL script before you save.",

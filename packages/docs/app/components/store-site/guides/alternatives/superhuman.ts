@@ -16,7 +16,7 @@ export const superhumanAlternatives: AlternativesGuide = {
     slides: [],
     review: {
       intro:
-        "**Superhuman is built for people who want to clear their mail from the keyboard, and its price is what drives some of them away.**",
+        "**Superhuman is built for people who want to clear their mail from the keyboard**, and its price is what drives some of them away.",
       good: [
         "**You rarely need the mouse.** Almost everything has a key. One person says doing “absolutely everything” that way makes a huge difference.",
         "**You can deal with mail in batches.** Split it into groups, and send a message away until the day you need it.",
@@ -75,7 +75,7 @@ export const superhumanAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Thunderbird can recreate Superhuman’s splits with filters and saved searches, but not its keyboard-first routine.**",
+          "**Thunderbird can recreate Superhuman’s splits with filters and saved searches**, but not its keyboard-first routine.",
         good: [
           "**No monthly bill for the app.** It is open source and free, for Gmail and Microsoft 365 accounts alike. Your mailbox bill, if you have one, stays whatever it is now.",
           "**Several accounts in one list.** Unified Folders brings accounts together, and saved search folders split the mail back into groups such as one sender or one project.",
@@ -127,7 +127,7 @@ export const superhumanAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**This covers the newer web app, separate from the older open-source version: an early alpha to try beside Superhuman, not yet a replacement.**",
+          "This covers the newer web app, separate from the older open-source version: **an early alpha to try beside Superhuman, not yet a replacement**.",
         good: [
           "**You can try it beside Superhuman.** Both work with Gmail accounts, so you don’t have to choose on day one.",
           "**You can work from the keyboard.** Move through conversations with the keyboard and see the thread as you reply.",

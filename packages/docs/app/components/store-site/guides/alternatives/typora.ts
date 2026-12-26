@@ -30,7 +30,7 @@ export const typoraAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**Typora is still the most polished single-page Markdown editor here for $14.99 once, though it leaves out multi-chapter book export and built-in citations.**",
+        "**Typora is still the most polished single-page Markdown editor here for $14.99 once**, though it leaves out multi-chapter book export and built-in citations.",
       good: [
         "**You can see the page as you write.** Pictures, checklists and formatted text sit together on one clean page, and Typora’s guide shows how to type straight into table cells.",
         "**You can rearrange a table without retyping it.** Typora’s table guide shows how to drag columns into a new order.",
