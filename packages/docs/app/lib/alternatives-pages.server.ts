@@ -199,7 +199,16 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
         "",
       );
     lines.push(...separate);
-    const missing = missingTimings(names, trial);
+    const timedInGradedExtras = new Set(
+      alternatives.flatMap((guide) =>
+        (guideData(guide.slug)?.additionalTrials ?? [])
+          .filter((t) => t.graded)
+          .flatMap((t) => t.runs.map((r) => r.app)),
+      ),
+    );
+    const missing = missingTimings(names, trial).filter(
+      (name) => !timedInGradedExtras.has(name),
+    );
     if (missing.length)
       lines.push("", "No timing available for " + missing.join(", ") + ".");
     methods.push(

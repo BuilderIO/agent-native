@@ -581,6 +581,8 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["word", "ONLYOFFICE Document Editor", 9, 12, false],
     ["amplitude", "PostHog", 10, 10, true],
     ["chatgpt", "Open WebUI", 10, 10, true],
+    ["sibelius", "MuseScore Studio", 8, 12, true],
+    ["warp", "iTerm2", 20, 20, false],
   ] as const) {
     const guide = alternatives.find((g) => g.slug === slug);
     assert(guide);
@@ -605,6 +607,13 @@ it("shows separate file grades without changing Overall or file-only rankings", 
       total: 0,
       note: expect.stringContaining("0 of 10 projects"),
     });
+  const scores = fileGrade("sibelius", "MuseScore Studio");
+  assert(scores);
+  expect(fileSample(scores)).toBe("8 of 12 · opening MusicXML files only");
+  expect(scores.note).toContain("Karen Desmond, CC BY 3.0 US");
+  const themes = fileGrade("warp", "iTerm2");
+  assert(themes);
+  expect(fileSample(themes)).toBe("20 of 20 themes, saved colors only");
   const chats = fileGrade("chatgpt", "Open WebUI");
   assert(chats);
   expect(fileSample(chats)).toBe("10 of 10 chats, JSON import only");
