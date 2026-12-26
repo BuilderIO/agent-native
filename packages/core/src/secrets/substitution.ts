@@ -238,7 +238,7 @@ const DEFAULT_PROVIDER_ORIGINS: Partial<Record<string, readonly string[]>> = {
   GONG_ACCESS_KEY: ["https://api.gong.io"],
   GONG_ACCESS_SECRET: ["https://api.gong.io"],
   SENTRY_AUTH_TOKEN: ["https://sentry.io"],
-  TWITTER_BEARER_TOKEN: ["https://api.twitterapi.io"],
+  XDATAAPI_API_KEY: ["https://api.xdataapi.io"],
 };
 
 export function registeredUrlAllowlist(name: string): string[] | null {

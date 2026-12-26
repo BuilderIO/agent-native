@@ -4742,13 +4742,13 @@ describe("provider API runtime", () => {
     expect(globalThis.fetch).not.toHaveBeenCalled();
   });
 
-  it("exposes the TwitterAPI.io catalog entry and sends its API key in X-API-Key to api.twitterapi.io", async () => {
-    resolveCredential.mockResolvedValue("twitterapi-io-key-example");
+  // oracle-change: the Twitter/X provider moved from TwitterAPI.io, which stopped its API, to xdataapi.io, with a new key name and paths
+  it("exposes the xdataapi.io catalog entry and sends its API key in X-API-Key to api.xdataapi.io", async () => {
+    resolveCredential.mockResolvedValue("xdataapi-key-example");
     createSsrfSafeDispatcher.mockResolvedValue({ dispatch: vi.fn() });
     const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(
       Response.json({
-        status: "success",
-        data: { id: "1", userName: "builderio" },
+        data: { id: "1", handle: "builderio" },
       }),
     );
     const runtime = createProviderApiRuntime({
@@ -4761,40 +4761,38 @@ describe("provider API runtime", () => {
 
     expect(catalogEntry).toMatchObject({
       id: "twitter",
-      label: "Twitter/X via TwitterAPI.io",
-      defaultBaseUrl: "https://api.twitterapi.io",
+      label: "Twitter/X via xdataapi.io",
+      defaultBaseUrl: "https://api.xdataapi.io",
       auth: "api-key-header:X-API-Key",
-      credentialKeys: ["TWITTER_BEARER_TOKEN"],
-      docsUrls: ["https://docs.twitterapi.io/"],
+      credentialKeys: ["XDATAAPI_API_KEY"],
+      docsUrls: ["https://xdataapi.io/docs"],
       templateUses: ["analytics"],
       examples: [
         {
           label: "Look up a user",
           method: "GET",
-          path: "/twitter/user/info",
-          query: { userName: "<username>" },
+          path: "/v1/users/<username>",
         },
       ],
     });
     expect(getProviderApiConfig("twitter").auth).toEqual({
       type: "api-key-header",
-      key: "TWITTER_BEARER_TOKEN",
+      key: "XDATAAPI_API_KEY",
       header: "X-API-Key",
     });
 
     await runtime.executeRequest({
       provider: "twitter",
-      path: "/twitter/user/info",
-      query: { userName: "builderio" },
+      path: "/v1/users/builderio",
     });
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
-      "https://api.twitterapi.io/twitter/user/info?userName=builderio",
+      "https://api.xdataapi.io/v1/users/builderio",
     );
     const headers = fetchMock.mock.calls[0]?.[1]?.headers;
     expect(headers).toMatchObject({
-      "X-API-Key": "twitterapi-io-key-example",
+      "X-API-Key": "xdataapi-key-example",
     });
     expect(headers).not.toHaveProperty("Authorization");
   });

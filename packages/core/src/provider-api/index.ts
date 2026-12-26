@@ -1895,22 +1895,21 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
   },
   twitter: {
     id: "twitter",
-    label: "Twitter/X via TwitterAPI.io",
-    defaultBaseUrl: "https://api.twitterapi.io",
+    label: "Twitter/X via xdataapi.io",
+    defaultBaseUrl: "https://api.xdataapi.io",
     auth: {
       type: "api-key-header",
-      key: "TWITTER_BEARER_TOKEN",
+      key: "XDATAAPI_API_KEY",
       header: "X-API-Key",
     },
-    credentialKeys: ["TWITTER_BEARER_TOKEN"],
-    docsUrls: ["https://docs.twitterapi.io/"],
+    credentialKeys: ["XDATAAPI_API_KEY"],
+    docsUrls: ["https://xdataapi.io/docs"],
     templateUses: ["analytics"],
     examples: [
       {
         label: "Look up a user",
         method: "GET",
-        path: "/twitter/user/info",
-        query: { userName: "<username>" },
+        path: "/v1/users/<username>",
       },
     ],
   },

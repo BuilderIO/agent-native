@@ -849,32 +849,32 @@ export const dataSources: DataSource[] = [
     id: "twitter",
     name: "X / Twitter",
     description:
-      "Views, likes, reposts and replies for chosen accounts' posts, through TwitterAPI.io",
+      "Views, likes, reposts and replies for chosen accounts' posts, through xdataapi.io",
     category: "communication",
     icon: IconBrandX,
-    envKeys: ["TWITTER_BEARER_TOKEN"],
-    docsUrl: "https://docs.twitterapi.io/",
+    envKeys: ["XDATAAPI_API_KEY"],
+    docsUrl: "https://xdataapi.io/docs",
     walkthroughSteps: [
       {
-        title: "Get a TwitterAPI.io API key",
+        title: "Get an xdataapi.io API key",
         description:
-          "Collection reads public X posts through TwitterAPI.io, a third-party X data service, not X's own API. Sign in to the TwitterAPI.io dashboard, add credits, and copy your API key. No X account has to sign in.",
-        url: "https://twitterapi.io/dashboard",
-        linkText: "TwitterAPI.io dashboard",
+          "Collection reads public X posts through xdataapi.io, a third-party X data service, not X's own API. Sign in to the xdataapi.io dashboard and copy your API key; a new account starts with free credits, and more are bought there. No X account has to sign in.",
+        url: "https://xdataapi.io/dashboard",
+        linkText: "xdataapi.io dashboard",
       },
       {
         title: "Know what it costs",
         description:
-          "TwitterAPI.io charges $0.15 per 1,000 posts it returns, with at least one post's worth on every request. The Content dashboard stops its own reads before $25 in each UTC calendar month, but that cap covers only this workspace's Content collection; anything else using the same key spends from the same TwitterAPI.io credits.",
-        url: "https://twitterapi.io/pricing",
-        linkText: "TwitterAPI.io pricing",
+          "xdataapi.io takes one credit for each post or account it returns, and none for an empty answer or a failed request. The Content dashboard estimates its own reads at $0.15 per 1,000 posts and $0.18 per 1,000 account lookups, with at least one post's worth on every request, and stops before $25 of that estimate in each UTC calendar month; the xdataapi.io dashboard shows the credits left. The cap covers only this workspace's Content collection; anything else using the same key spends from the same xdataapi.io credits.",
+        url: "https://xdataapi.io/#pricing",
+        linkText: "xdataapi.io pricing",
       },
       {
         title: "Enter your API key",
         description:
-          "Paste the TwitterAPI.io API key. Testing the connection asks TwitterAPI.io for your account's remaining credits, which returns no posts. Then ask the agent to turn on X collection for the Content dashboard and name the accounts to follow. It takes an organization owner or admin.",
-        inputKey: "TWITTER_BEARER_TOKEN",
-        inputLabel: "TwitterAPI.io API key",
+          "Paste the xdataapi.io API key. Testing the connection asks xdataapi.io for your account's remaining credits, which returns no posts. Then ask the agent to turn on X collection for the Content dashboard and name the accounts to follow. It takes an organization owner or admin.",
+        inputKey: "XDATAAPI_API_KEY",
+        inputLabel: "xdataapi.io API key",
         inputPlaceholder: "Enter API key",
         inputType: "password",
       },
