@@ -7,6 +7,7 @@ import { afterEach, assert, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { benchmarkRows, guideScores } from "../../lib/store-report.server";
+import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
 import {
@@ -230,6 +231,20 @@ it("says when a grade leans on one source", () => {
     "Without the 18 reports from Cameraderie, darktable would score 51.2 (C) from 41 reports.",
   );
 });
+
+it.each(["word", "google-docs"])(
+  "names the counted GenOffice Docs reports on the %s page",
+  (slug) => {
+    const row = guideScores(
+      alternatives.find((guide) => guide.slug === slug) ?? assert.fail(slug),
+    ).rows.find(({ app }) => app === "GenOffice Docs");
+    assert(row);
+    expect(row.feedback).toBeNull();
+    expect(guideData(slug)?.method).toContain(
+      `We found ${row.reports} firsthand reports about GenOffice Docs.`,
+    );
+  },
+);
 
 it("counts the reports of an app that has no feedback text of its own", () => {
   const row = benchmarkRows().find(({ app }) => app === "LibreCAD");

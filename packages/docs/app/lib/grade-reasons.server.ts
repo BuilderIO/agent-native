@@ -957,11 +957,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t timed these editors against Google Docs.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions about GenOffice Docs needed to grade user feedback.",
-        status: "Too few reports",
-      },
     },
     "Google Docs": {
       Compatibility: {
@@ -2319,11 +2314,6 @@ export const gradeReasons: Partial<
         sentence:
           "We left GenOffice Docs out of the speed test because we couldn’t reliably time any of the three jobs in practice.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions about GenOffice Docs needed to grade user feedback.",
-        status: "Too few reports",
       },
     },
     "LibreOffice Writer": {},
