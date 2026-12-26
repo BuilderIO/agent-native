@@ -285,19 +285,23 @@ it.each(reviews)(
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
     // oracle-change: Both template results and short Development records count. Only PhotoCraft has a feedback grade.
-    const [features = null, , , , feedback = null] = values;
+    // oracle-change: Compositor includes its Pixelmator speed grade. PhotoCraft was not timed.
+    const [features = null, , performance = null, , feedback = null] = values;
     assert(features !== null);
     expect(feedback !== null).toBe(photo);
     expect(overall).toBeCloseTo(
       (features * 40 +
         ((photo ? 16 : 10) / 19) * 2000 +
         1000 +
+        (performance ?? 0) * 20 +
         (feedback ?? 0) * 10) /
-        (photo ? 80 : 70),
+        (photo ? 80 : 90),
     );
-    // oracle-change: No photo editor has a speed grade, so neither review shows a time.
-    expect(values[2]).toBeNull();
-    expect(md).not.toContain("- Performance · ");
+    expect(performance === null).toBe(photo);
+    expect(md?.includes("- Performance · ")).toBe(!photo);
+    expect(
+      html.includes('href="/apps/alternatives/pixelmator/#performance"'),
+    ).toBe(!photo);
     // oracle-change: The page gives the full release date and says how short the record is.
     expect(
       html.includes(

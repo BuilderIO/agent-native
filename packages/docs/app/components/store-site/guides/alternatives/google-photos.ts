@@ -286,12 +286,12 @@ export const googlePhotosAlternatives: AlternativesGuide = {
             a: "We haven’t tried phone backup in the Agent-Native version. It runs on one computer and isn’t set up to accept connections from your phone.",
             sources: [
               [
-                "Immich in Apps & Mods",
-                "https://www.agent-native.com/apps/store/immich/",
+                "Network settings for the bundled server",
+                "https://github.com/BuilderIO/agent-native-desktop/blob/6a3da671917451a01d24a8990c904030bb3c219a/apps/desktop/src/electron/ImmichRuntime.ts#L19-L96",
               ],
               [
-                "Immich on phone backup",
-                "https://docs.immich.app/features/mobile-backup",
+                "Immich’s phone backup code",
+                "https://github.com/immich-app/immich/blob/v4.0.1/mobile/lib/providers/backup/backup.provider.dart#L259-L301",
               ],
             ],
           },

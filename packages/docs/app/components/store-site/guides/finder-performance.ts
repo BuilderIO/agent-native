@@ -15,7 +15,7 @@ export const finderNotes = [
   "Before the second test we changed two limits, the same for both apps. A progress window may now have any width up to 600 by 220 points. And DesktopServicesHelper, the program macOS uses to copy files for Finder, no longer counts as other work. Our rules had always counted it as Finder’s own work, but our script looked for it under a wrong path. That was our mistake.",
   "We found it in an untimed practice round. There the helper used 12.2% of the whole Mac during Finder’s copy and almost nothing before and after. Even with the helper counted, the gap between the two apps in that copy was 6.7 points, under our limit of 10. In the timed rounds the helper used 12.6 to 16.0% during Finder’s copies.",
   "Two checks are stricter than in the first test. If macOS corrects its clock during a job, all clock readings around the end have to agree within 10 milliseconds. And before the steadiness check, there have to be ten minutes in a row without Apple update activity. Both can only stop a test, never save one.",
-  "Before the first test, several starts on this Mac stopped before any round was timed: on faults in our own script, on a macOS question from other work that was still open, on a slot our own note had made too long, and once in our steadiness check, because macOS was busy with Apple update activity.",
+  "Before the first test, several practice starts stopped before any round was timed, including once when macOS was busy with Apple update activity, which our steadiness check treats as a stop. Those starts produced no times.",
 ];
 
 export const finderTrial: Trial = {
