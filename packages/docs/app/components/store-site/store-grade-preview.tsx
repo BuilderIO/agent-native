@@ -147,18 +147,24 @@ export function GradeLink({
   useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => {
     const popover = box.current;
-    if (!open || !popover) return;
+    const card = popover?.firstElementChild;
+    if (!open || !popover || !(card instanceof HTMLElement)) return;
     const place = () => {
       const from = anchor.current?.getBoundingClientRect();
       if (!from) return;
-      const above = from.top - popover.offsetHeight;
       const edge = document.documentElement.clientWidth - 16;
-      const fits = {
-        top: above > 72,
-        bottom: from.bottom + popover.offsetHeight < innerHeight,
-      };
-      const up = side === "top" ? fits.top : !fits.bottom && fits.top;
-      popover.style.top = (up ? above : from.bottom) + "px";
+      // The panel’s full height, even while it is cut to the room it has.
+      const height =
+        popover.offsetHeight + card.scrollHeight - card.clientHeight;
+      const room = { top: from.top - 72, bottom: innerHeight - from.bottom };
+      const other = side === "top" ? "bottom" : "top";
+      const at =
+        height < room[side] || room[side] >= room[other] ? side : other;
+      const frame = popover.offsetHeight - card.offsetHeight;
+      card.style.maxHeight = room[at] - frame + "px";
+      popover.style.top =
+        (at === "top" ? from.top - Math.min(height, room.top) : from.bottom) +
+        "px";
       popover.style.left =
         Math.max(16, Math.min(from.left - 16, edge - popover.offsetWidth)) +
         "px";
@@ -193,9 +199,11 @@ export function GradeLink({
     timer.current = setTimeout(() => setOpen(next), 120);
     if (next) pendingHover = timer.current;
   };
-  // Tab or a tap wins over a hover that hasn't opened its panel yet.
+  // Tab or a tap wins over a hover that hasn't opened its panel yet, and over
+  // this panel's own closing.
   const show = () => {
     clearTimeout(pendingHover);
+    clearTimeout(timer.current);
     setOpen(true);
   };
   // Scrolling can slide a grade under a resting mouse. That enters it without
@@ -210,6 +218,9 @@ export function GradeLink({
       className="contents"
       onPointerMove={mouse(true)}
       onPointerLeave={mouse(false)}
+      onBlur={({ currentTarget, relatedTarget }) => {
+        if (!currentTarget.contains(relatedTarget)) later(false);
+      }}
     >
       <a
         ref={anchor}
@@ -223,9 +234,6 @@ export function GradeLink({
         onFocus={(event) => {
           if (!touch.current && event.currentTarget.matches(":focus-visible"))
             show();
-        }}
-        onBlur={({ relatedTarget }) => {
-          if (!box.current?.contains(relatedTarget)) later(false);
         }}
         onClick={(event) => {
           clearTimeout(timer.current);
@@ -245,7 +253,7 @@ export function GradeLink({
         popover="manual"
         className="inset-auto m-0 w-[min(364px,calc(100vw-32px))] overflow-visible border-0 bg-transparent p-0 py-2 text-start"
       >
-        <div className="rounded-lg border border-border bg-popover p-4 text-base font-normal leading-normal whitespace-normal text-popover-foreground shadow-xl">
+        <div className="overflow-y-auto overscroll-contain rounded-lg border border-border bg-popover p-4 text-base font-normal leading-normal whitespace-normal text-popover-foreground shadow-xl">
           {panel}
           <a
             href={href}

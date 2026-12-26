@@ -396,6 +396,69 @@ it("keeps the open grade panel when the page scrolls under a resting mouse", () 
   expect(open()).toEqual(["false", "true"]);
 });
 
+it("holds a long grade panel to the side with more room", () => {
+  Object.assign(HTMLElement.prototype, {
+    showPopover: vi.fn(),
+    hidePopover: vi.fn(),
+  });
+  const height = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get");
+  const from = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect");
+  onTestFinished(() => void vi.restoreAllMocks());
+  render(
+    <GradeLink name="App" label="Features" href="#matrix" go="See" panel="Why">
+      C
+    </GradeLink>,
+  );
+  const link = screen.getByRole("link", { name: /Features/ });
+  const panel = document.querySelector<HTMLElement>("[popover]");
+  assert(panel);
+  const place = (panelHeight: number, top: number) => {
+    height.mockReturnValue(panelHeight);
+    from.mockReturnValue(new DOMRect(0, top, 20, 20));
+    fireEvent.pointerDown(link, { pointerType: "touch" });
+    fireEvent.click(link);
+    const card = panel.firstElementChild;
+    assert(card instanceof HTMLElement);
+    const at = [panel.style.top, card.style.maxHeight];
+    fireEvent.keyDown(document, { key: "Escape" });
+    return at;
+  };
+  // The window is 768 pixels high, and 72 at its top belong to the page's bar.
+  expect(innerHeight).toBe(768);
+  expect(place(200, 300)).toEqual(["100px", "228px"]);
+  expect(place(200, 150)).toEqual(["170px", "598px"]);
+  expect(place(600, 300)).toEqual(["320px", "448px"]);
+  expect(place(600, 500)).toEqual(["72px", "428px"]);
+});
+
+it("keeps a grade panel open when the focus comes straight back", () => {
+  vi.useFakeTimers();
+  onTestFinished(() => void vi.useRealTimers());
+  Object.assign(HTMLElement.prototype, {
+    showPopover: vi.fn(),
+    hidePopover: vi.fn(),
+  });
+  render(
+    <GradeLink name="App" label="Features" href="#matrix" go="See" panel="Why">
+      C
+    </GradeLink>,
+  );
+  const link = screen.getByRole("link", { name: /Features/ });
+  const wait = () => act(() => void vi.advanceTimersByTime(500));
+  const open = () => link.getAttribute("aria-expanded");
+  act(() => link.focus());
+  expect(open()).toBe("true");
+  act(() => {
+    link.blur();
+    link.focus();
+  });
+  wait();
+  expect(open()).toBe("true");
+  act(() => link.blur());
+  wait();
+  expect(open()).toBe("false");
+});
+
 it.each([
   [1, [1]],
   [2, [1, 1]],
