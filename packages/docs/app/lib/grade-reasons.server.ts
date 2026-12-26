@@ -343,6 +343,13 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
+    Gemini: {
+      Development: {
+        sentence:
+          "We couldn’t confirm which months Google released Gemini updates to everyone.",
+        status: "No public record",
+      },
+    },
     Jan: {
       Compatibility: {
         sentence:
@@ -987,7 +994,7 @@ export const gradeReasons: Partial<
     Immich: {
       Compatibility: {
         sentence:
-          "We haven't tested moving photos from Google Photos to Immich.",
+          "We couldn’t set up an isolated Immich library for the Google Photos import test.",
         status: "Not tested",
       },
       Performance: {
@@ -999,7 +1006,7 @@ export const gradeReasons: Partial<
     "Ente Photos": {
       Compatibility: {
         sentence:
-          "We didn’t test moving photos from Google Photos to Ente Photos.",
+          "We saw thumbnails in Ente Photos, but the test library was removed before we could check each full-size picture.",
         status: "Not tested",
       },
       Performance: {
@@ -1060,8 +1067,7 @@ export const gradeReasons: Partial<
   "alternatives/indesign": {
     DesignCraft: {
       Compatibility: {
-        sentence:
-          "16 layouts had clear results.",
+        sentence: "16 layouts had clear results.",
         status: "Not graded",
       },
     },
@@ -1243,7 +1249,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "The Manus update list leaves out the years, so we couldn’t tell which releases fell in the past 12 months.",
+          "Homebrew lists new Manus versions from May 2026, but we couldn’t verify the five months before that.",
         status: "No public record",
       },
       Performance: {
@@ -1363,7 +1369,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We verified updates every month from April through November 2026, including nested frames in September, but couldn’t check the preceding four months.",
+          "We found Miro updates in ten months but couldn’t confirm whether any came out in January or March 2026.",
         status: "No public record",
       },
       Features: {
@@ -1603,8 +1609,7 @@ export const gradeReasons: Partial<
   "alternatives/pitch": {
     DeckCraft: {
       Compatibility: {
-        sentence:
-          "19 files had clear results.",
+        sentence: "19 files had clear results.",
         status: "Not graded",
       },
       "User feedback": {
@@ -1666,8 +1671,7 @@ export const gradeReasons: Partial<
   "alternatives/powerpoint": {
     DeckCraft: {
       Compatibility: {
-        sentence:
-          "19 files had clear results.",
+        sentence: "19 files had clear results.",
         status: "Not graded",
       },
       Performance: {
@@ -1842,7 +1846,7 @@ export const gradeReasons: Partial<
     ArmorPaint: {
       Compatibility: {
         sentence:
-          "We didn't try opening Substance 3D Painter projects in ArmorPaint.",
+          "We didn’t have a copy of ArmorPaint available to try opening a Painter project.",
         status: "Not tested",
       },
       Performance: {
@@ -1867,7 +1871,7 @@ export const gradeReasons: Partial<
     TextureCraft: {
       Compatibility: {
         sentence:
-          "Its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app.",
+          "TextureCraft lists no support for Painter projects, and we couldn’t get a project we had permission to test.",
         status: "Not tested",
       },
       Performance: {
@@ -2483,8 +2487,7 @@ export const gradeReasons: Partial<
   "reviews/deckcraft": {
     DeckCraft: {
       Compatibility: {
-        sentence:
-          "19 files had clear results.",
+        sentence: "19 files had clear results.",
         status: "Not graded",
       },
       Performance: {
@@ -2514,8 +2517,7 @@ export const gradeReasons: Partial<
   "reviews/designcraft": {
     DesignCraft: {
       Compatibility: {
-        sentence:
-          "16 layouts had clear results.",
+        sentence: "16 layouts had clear results.",
         status: "Not graded",
       },
     },
@@ -2597,7 +2599,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We verified updates every month from April through November 2026, including nested frames in September, but couldn’t check the preceding four months.",
+          "We found Miro updates in ten months but couldn’t confirm whether any came out in January or March 2026.",
         status: "No public record",
       },
       Features: {
@@ -2802,7 +2804,7 @@ export const gradeReasons: Partial<
     Immich: {
       Compatibility: {
         sentence:
-          "We haven't tested moving photos from Google Photos to Immich.",
+          "We couldn’t set up an isolated Immich library for the Google Photos import test.",
         status: "Not tested",
       },
       Performance: {
@@ -3208,7 +3210,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "The Manus update list leaves out the years, so we couldn’t tell which releases fell in the past 12 months.",
+          "Homebrew lists new Manus versions from May 2026, but we couldn’t verify the five months before that.",
         status: "No public record",
       },
       Performance: {
@@ -3621,7 +3623,7 @@ export const gradeReasons: Partial<
     TextureCraft: {
       Compatibility: {
         sentence:
-          "Its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app.",
+          "TextureCraft lists no support for Painter projects, and we couldn’t get a project we had permission to test.",
         status: "Not tested",
       },
       Performance: {

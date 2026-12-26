@@ -26,8 +26,8 @@ export const relatedFeatures: Record<
       gimpSource + "app/core/gimpdrawablefilter.c",
     ],
     history: [
-      "partial",
-      "GIMP’s Undo History lets you step back and forward through edits in the current session.",
+      "verified",
+      "In GIMP, we chose Edit > Undo History, clicked an earlier step to go back, then clicked the last step to see the finished edit again.",
       gimpSource + "app/widgets/gimpundoeditor.c#L416-L465",
     ],
     divider: [

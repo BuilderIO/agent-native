@@ -4,7 +4,7 @@ import type { GuideData } from "./types";
 export const amplitude: GuideData = {
   slug: "amplitude",
   gridIntro:
-    "Umami’s features come from its documentation and have no test grade.",
+    "Umami’s free self-hosted edition includes funnels, retention reports and session replays.",
   grid: {
     apps: ["Amplitude", "PostHog", "Umami"],
     rows: [
@@ -67,11 +67,11 @@ export const amplitude: GuideData = {
         id: "export-data",
         name: "Export chart data",
         values: ["verified", "verified", "partial"],
-        note: "Amplitude and PostHog export a chart’s numbers as a CSV file. Umami Cloud exports a site’s raw data as CSV, not the numbers behind one chart.",
+        note: "Amplitude and PostHog export a chart’s numbers as a CSV file. Umami lets you download a breakdown report or an expanded metrics table as a CSV.",
         sources: [
           "https://amplitude.com/docs/analytics/charts/review-chart-data",
           "https://posthog.com/docs/getting-started/data-import-export",
-          "https://docs.umami.is/docs/cloud/export-data",
+          "https://github.com/umami-software/umami/blob/v3.5.1/src/components/metrics/MetricsExpandedTable.tsx#L27-L69",
         ],
       },
       {

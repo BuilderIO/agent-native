@@ -144,8 +144,7 @@ it("finds the four public Agent-Native apps in Store search", () => {
 
 it.each([
   ["mail", "mail-priority-inbox"],
-  // oracle-change: Conflict Preview has a new picture under a new file name.
-  ["calendar", "calendar-conflict-preview-2"],
+  ["calendar", "calendar-conflict-preview"],
 ])(
   "opens %s in Desktop without sending visitors to a different template",
   (slug, mod) => {
@@ -156,11 +155,8 @@ it.each([
         <AppDetail app={result.app} />
       </MemoryRouter>,
     );
-    expect(
-      container.querySelector(
-        `#mods img[src*="/store-preview/mods/${mod}.webp"]`,
-      ),
-    ).not.toBeNull();
+    // oracle-change: A compact row shows the mod's icon, so look for the listing itself.
+    expect(container.querySelector(`#mods #mod-${mod}`)).not.toBeNull();
     // oracle-change: The desktop deep link lives inside the setup dialog.
     expect(container.querySelector('a[href^="agentnative-app:"]')).toBeNull();
     // oracle-change: The primary Store action names the app used to get the listing.

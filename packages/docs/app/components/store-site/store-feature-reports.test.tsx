@@ -727,7 +727,7 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
   const { featureReport } = await import("./store-photo-report-data");
   const rows = featureReport("photoshop")?.rows;
   ok(rows);
-  // oracle-change: Masks and curves were checked in the Mac app. The other two rows cite PhotoCraft’s guide.
+  // oracle-change: GIMP on Linux was checked on all seven editing and PSD rows. PhotoCraft cites its guide for history and filters.
   for (const [id, source] of [
     [
       "masks",
@@ -738,7 +738,7 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
     const row = rows.find((item) => item.id === id);
     ok(row);
     expect(row.values[0]).toBe("verified");
-    expect(row.tested).toEqual([0]);
+    expect(row.tested).toEqual([0, 3]);
     expect(row.sources[0]?.endsWith(source)).toBe(true);
   }
   for (const [id, source] of [
@@ -754,13 +754,14 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
     const row = rows.find((item) => item.id === id);
     ok(row);
     expect(row.values[0]).toBe("verified");
-    expect(row.tested).toEqual([]);
+    expect(row.tested).toEqual([3]);
+    expect(row.values[3]).toBe("verified");
     expect(row.sources[0]).toMatch(source);
   }
   // oracle-change: The city name was changed in the Mac app and edited again in Photoshop.
   const handoff = rows.find((item) => item.id === "psd-handoff");
   ok(handoff);
-  expect(handoff.tested).toEqual([0, 1]);
+  expect(handoff.tested).toEqual([0, 1, 3]);
   // oracle-change: GIMP exports masks but the edited text reopened as pixels.
   expect(handoff.values).toEqual(["partial", "verified", "partial", "partial"]);
   expect(handoff.sources[3]).toContain("plug-ins/file-psd/psd-export.c");

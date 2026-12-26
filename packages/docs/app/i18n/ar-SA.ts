@@ -1221,7 +1221,7 @@ const arSA = {
     media: "الصوت والفيديو",
     popularMods: "تعديلات شائعة",
     searchMods: "البحث عن تعديلات",
-    viewMod: "عرض التعديل",
+    viewDetails: "عرض",
     linuxOnly: "Linux فقط",
     overview: "نظرة عامة",
     sort: "ترتيب حسب",
