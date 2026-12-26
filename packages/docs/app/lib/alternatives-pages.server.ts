@@ -754,7 +754,7 @@ export function buildAlternativesPages(
                 ...featureReportMarkdown(slug, grid),
                 ...(tracker && names.includes(tracker.app)
                   ? [
-                      "### Additional features",
+                      `### Additional ${tracker.app} features`,
                       "",
                       ...tracker.rows.map(
                         (r) =>
