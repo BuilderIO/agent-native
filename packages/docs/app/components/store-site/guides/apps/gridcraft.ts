@@ -13,13 +13,13 @@ export const gridcraft: AppGuide = {
   edition:
     "Reviewed December 2026 · GridCraft 0.20.0 · Compared with Microsoft Excel for Mac",
   intro:
-    "GridCraft gives you a familiar spreadsheet for free. If you send workbooks back to people who use Excel, what will they see when they open your copy?",
+    "GridCraft is a free spreadsheet editor with familiar Excel controls. If you share a sales report, **the totals and formatting need to survive the trip back to Excel**.",
   choice: "A free, open-source alternative to Excel",
   reason:
     "GridCraft keeps Excel’s layout and saves Excel files, so there’s little to relearn. It’s a young app that can’t run Excel macros, refresh Power Query or let two people edit at once.",
   verdict: {
     intro:
-      "**GridCraft is a free spreadsheet editor for people who manage their own budgets, sales lists and reports.** It feels familiar if you know Excel, but keep Excel for shared workbooks, macros and automatic data imports.",
+      "GridCraft is a free spreadsheet editor with familiar Excel controls. If you share a sales report, **the totals and formatting need to survive the trip back to Excel**.",
     good: [
       "**You can start working right away.** The tabs, the Name Box and the formula bar are in their Excel places, so most of what you know still applies.",
       "**You can summarize sales by region and month.** A PivotTable in GridCraft’s Mac app matched Excel’s totals. The documentation also lists Flash Fill to finish a column for you, and Goal Seek to work backward from an answer.",
@@ -357,7 +357,7 @@ export const gridcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Choose GridCraft for a spreadsheet you manage yourself.** Try a copy of your largest workbook and check the figures and layout back in Excel.\n\n**Keep Excel for shared reports** if colleagues refresh queries, run macros or edit the same file together. LibreOffice Calc supports some Excel macros, but GridCraft’s layout is closer to Excel’s.",
+    "**Choose GridCraft for a spreadsheet you manage yourself.** Try a copy of your largest workbook and check the figures and layout back in Excel.\n\n**Keep Excel for shared reports** if colleagues refresh data with Power Query, run macros or edit the same file together. LibreOffice Calc supports some Excel macros, but GridCraft’s layout is closer to Excel’s.",
   feedback:
     "GridCraft’s user feedback sources are listed with its reports. Bug reports and its makers’ own Reddit community don’t count, because each leans one way.",
   method: [

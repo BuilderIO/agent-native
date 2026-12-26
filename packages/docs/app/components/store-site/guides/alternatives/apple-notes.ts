@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const appleNotesAlternatives: AlternativesGuide = {
   slug: "apple-notes",
-  lead: "**Memos suits short notes you organize with tags**, while AFFiNE turns a page into a whiteboard for planning a project. Keep Apple Notes if you scan receipts, write by hand or share family lists.",
+  lead: "Your Apple Notes may hold years of scans, sketches and shared lists. **What can you take with you** if you move to a free notebook you control?",
   overview:
     "Memos gives you a stream of quick notes on a computer you control. AFFiNE lets you turn a page into a whiteboard. **Apple Notes is the one that scans paper and shares lists with family**, and it saves notes as Markdown only one at a time, so moving a big collection takes a while.",
   original: {

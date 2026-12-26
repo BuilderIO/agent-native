@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const notionAlternatives: AlternativesGuide = {
   slug: "notion",
-  lead: "Try AppFlowy for a personal project with tables, boards and deadlines, or AFFiNE for notes and sketches on one page. **AppFlowy and AFFiNE both let you start without an account**, but keep Notion for shared work that needs to move back intact.",
+  lead: "A Notion workspace can hold years of project notes alongside tomorrow’s deadlines. **How much of it can you bring with you** if you move to an app on your own computer?",
   overview:
     "AppFlowy and AFFiNE both let you start without an account and keep work on your own computer, but they divide Notion’s jobs differently. AppFlowy has tables, boards and calendars of its own; AFFiNE puts a whiteboard on the same page as the writing. In our tests, **neither brought Notion pages over and back without damage**. AppFlowy’s guide uses its cloud to import a whole workspace. Before you move a shared project, check who can edit it and what happens to the dates and layout.",
   original: {

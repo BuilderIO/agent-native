@@ -499,7 +499,7 @@ const enUS = {
           "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, and Git. Private pull requests don’t open from their address. Compare the branches on your Mac instead.",
         task: "Find your way through a large pull request",
         workflow:
-          "Choose Pull Request Map: Open Comparison in the Command Palette and paste the address of a public pull request. Press Control-Command-M to see the map. Click a tile to open its diff, then press Option-Command-R to mark the file reviewed.",
+          "Choose Pull Request Map: Open Comparison in the Command Palette and paste the address of a public pull request. Choose Pull Request Map: Toggle Map from the palette. Click a tile to open its diff, then press Option-Command-R to mark the file reviewed.",
         alt: "A map of the 192 changed files in a VS Code pull request, grouped by folder. The name throwIfCanceled is chosen and the files that use it stay bright. One of them opens as a diff, then the map returns.",
       },
       "vscode-peel-stack": {
@@ -517,7 +517,7 @@ const enUS = {
           "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.",
         task: "Follow an import between open files",
         workflow:
-          "Press Control-Command-M. Follow a line to the imported file and edit it on its card. Press the same shortcut to return to tabs.",
+          "Choose View → Appearance → Toggle Canvas. Follow a line to the imported file and edit it on its card. Choose Toggle Canvas again to return to tabs.",
         alt: "In VS Code, three lighthouse posters and three code files sit on one canvas. Lines join index.html to the two files it loads. The view zooms in on the Heceta Head poster and back out.",
       },
       "openpencil-spacing-guides": {
@@ -1061,7 +1061,7 @@ const enUS = {
       "figcraft-export-presets":
         "Add 1x, 2x and 3x PNG exports to a layer or frame together.",
       "figcraft-merge-shades":
-        "Turn six nearly identical grays into one consistent fill across the selection.",
+        "Merge similar fill colors across a selection while keeping intentional differences.",
       "figcraft-stress-test-text":
         "Stretch labels by 35% to see which buttons break when the design gets translated.",
       "figcraft-swatch-pinning":

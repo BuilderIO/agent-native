@@ -19,7 +19,7 @@ export const memos: AppGuide = {
   originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
   verdict: {
     intro:
-      "**Memos is a free notebook for people who save lots of short notes and find them by tag or search.** Choose it for personal lists and ideas, and keep Apple Notes if your family needs to tick off items together.",
+      "Memos collects short notes and checklists in a searchable feed. Running it yourself puts you in charge of **keeping your notes available and backed up**.",
     good: [
       "**Keep a recipe and its shopping list together.** A note can hold a checklist, a table and pictures.",
       "**Narrow a search with tags.** Add #dinner to a recipe, then search within that tag for an ingredient.",
@@ -72,7 +72,7 @@ export const memos: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to Memos if you write many short notes, want them on your own machine and don’t mind looking after it.** Stay with Apple Notes if you share lists with family, scan paper, write by hand or want notes on an iPhone with nothing to set up.",
+    "**Switch to Memos if you want to organize short notes by tag on a computer you maintain yourself.** Stay with Apple Notes if you share lists with family, scan paper, write by hand or want notes on an iPhone with nothing to set up.",
   feedback:
     "Memos’ public list of bug reports is never scored, because people go there when something breaks.",
   original: "apple-notes",

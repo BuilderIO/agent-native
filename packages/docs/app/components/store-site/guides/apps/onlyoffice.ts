@@ -18,7 +18,7 @@ export const onlyoffice: AppGuide = {
     "ONLYOFFICE works in Word’s own format, and 18 of the 22 published Word files we converted with its command-line tool kept their page count. ONLYOFFICE says you can edit together through its cloud, another service or your own server.",
   verdict: {
     intro:
-      "**ONLYOFFICE is a free word processor for people who edit Word files offline and send them back.** Its ribbon feels familiar, but check comments and picture captions before sharing your copy.",
+      "ONLYOFFICE is a free office suite that opens Word files offline. When two reviewers mark up a draft, **each comment needs to stay with the right passage**.",
     good: [
       "**Most documents kept their page count** when we compared PDFs from ONLYOFFICE’s command-line tool with the publishers’ Word PDFs. Lines can still move between pages.",
       "**It’s calm to work in.** Each style shows as a sample of itself, and comments and headings open from a narrow strip on the left.",
@@ -93,7 +93,7 @@ export const onlyoffice: AppGuide = {
     },
   },
   takeaway:
-    "**Choose ONLYOFFICE for everyday Word files** if you want to work offline for free. Try a document with comments and pictures.\n\nOpen the saved copy in Word and check that the comments still point to the right passages and the captions read correctly.\n\n**Stay with Word for desktop mail merge or VBA macros**, or if your team already shares documents through OneDrive or SharePoint. **Try LibreOffice Writer for a thesis** if you want a built-in bibliography.",
+    "**Choose ONLYOFFICE for everyday Word files** if you want to work offline for free. The ribbon will feel familiar if you use Word.\n\nTry a document with comments and pictures. Open the saved copy in Word and check that the comments still point to the right passages and the captions read correctly.\n\n**Stay with Word for desktop mail merge or VBA macros**, or if your team already shares documents through OneDrive or SharePoint. **Try LibreOffice Writer for a thesis** if you want a built-in bibliography.",
   feedback:
     "Each app’s user feedback sources are listed with its reports. For ONLYOFFICE Document Editor, we left out reviews of the phone and tablet apps.",
   original: "word",
