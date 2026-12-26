@@ -1,0 +1,448 @@
+{
+  "units": {
+    "rev:helio:title": {
+      "h": "14cd706263d4",
+      "t": "Helio 리뷰: 2027년에 음악을 쓸 수 있는 무료 앱"
+    },
+    "rev:helio:desc": {
+      "h": "2bed4b41d73a",
+      "t": "Helio는 하나의 노트 그리드에서 멜로디와 코드를 작성할 수 있는 무료 앱입니다. 보컬이나 기타 녹음과 믹싱은 다른 앱에서 해야 합니다."
+    },
+    "rev:helio:edition": {
+      "h": "97d95cf1cd1b",
+      "t": "2026년 12월 테스트 · Mac용 Helio 3.18"
+    },
+    "rev:helio:v.intro": {
+      "h": "a5281615efce",
+      "t": "Helio는 스튜디오보다 작곡가의 노트에 가깝습니다. 곡을 쓰면서 각 파트가 어떻게 어우러지는지 볼 수 있습니다. 보컬이나 기타를 녹음하고 곡과 믹싱하려면 다른 앱을 사용하세요."
+    },
+    "rev:helio:v.good[0]": {
+      "h": "6f358b664f83",
+      "t": "**조성을 유지하는 데 도움이 됩니다.** 음계를 지정하면 해당 음의 행이 밝게 표시되어, 잘못된 음을 소리로 듣기 전에 알아챌 수 있습니다. Helio의 코드 메뉴에는 음계에 맞는 코드도 먼저 표시됩니다."
+    },
+    "rev:helio:v.good[1]": {
+      "h": "18440011e32e",
+      "t": "**휴대폰으로 곡의 초안을 만들 수 있습니다.** Helio는 모바일과 데스크톱 버전이 있습니다. 휴대폰에서 곡을 시작했다면 파일을 직접 컴퓨터로 옮겨야 합니다."
+    },
+    "rev:helio:v.good[2]": {
+      "h": "0c5b0a3b9072",
+      "t": "**마음이 바뀌어도 괜찮습니다.** Helio는 저장한 버전을 프로젝트 안에 보관하므로, 과감한 마무리를 시도해도 어제 버전으로 돌아갈 수 있습니다."
+    },
+    "rev:helio:v.bad[0]": {
+      "h": "84185d9a68b4",
+      "t": "**별도의 녹음 앱이 필요합니다.** Helio는 MIDI 키보드의 음을 입력받지만, 보컬이나 기타를 함께 녹음할 수는 없습니다."
+    },
+    "rev:helio:v.bad[1]": {
+      "h": "896a00cdd861",
+      "t": "**기본 아르페지오 패턴은 없습니다.** Helio의 Arpeggiate 메뉴는 비어 있습니다. 선택한 음으로 패턴을 만들거나 Apps & Mods에서 모드를 추가해 다섯 가지 패턴을 사용할 수 있습니다."
+    },
+    "rev:helio:v.bad[2]": {
+      "h": "3e16f0cbfdec",
+      "t": "**사용하기 전에 악기를 확인하세요.** 한 음악가는 Vital 신스의 VST 버전이 Helio를 충돌시켰다고 제보했습니다."
+    },
+    "rev:helio:choice": {
+      "h": "ca2a16317713",
+      "t": "멜로디와 코드를 쓰기 좋은 무료의 조용한 앱"
+    },
+    "rev:helio:reason": {
+      "h": "cabb79d3a9ba",
+      "t": "Helio에서는 멜로디와 베이스를 같은 그리드에서 볼 수 있고, 음계에 속하는 음은 밝게 표시됩니다. 보컬과 기타 녹음은 다른 앱에서 해야 합니다."
+    },
+    "rev:helio:win.alt": {
+      "h": "4581436f383a",
+      "t": "Helio의 예시 곡. 큰 노트 그리드에 네 가지 색상의 파트가 있고 각 구간 위에 음계가 표시되어 있습니다"
+    },
+    "rev:helio:slides[0].alt": {
+      "h": "b3583e79aa76",
+      "t": "Helio 노트 편집기에서 서로 다른 색으로 표시된 네 파트. 위쪽에는 A Dorian과 A Ionian이 표시되어 있습니다"
+    },
+    "rev:helio:headline": {
+      "h": "6420aaab0e8c",
+      "t": "Helio로 Ableton Live를 대체할 수 있나요?"
+    },
+    "rev:helio:body": {
+      "h": "89b687b839c9",
+      "t": "**Helio에서는 멜로디가 베이스와 어떻게 어우러지는지 볼 수 있습니다.** 같은 그리드에서 각 파트가 서로 다른 색으로 표시됩니다. 오디오 녹음, 트랙 믹싱, 무대에서 클립 실행을 하려면 다른 앱을 사용하세요."
+    },
+    "rev:helio:result": {
+      "h": "ed1492b27786",
+      "t": "멜로디를 MIDI로 내보내 다른 앱에서 마무리하세요. Mac에서 내보낸 16개 음으로 된 멜로디를 확인했을 때 모든 음높이와 시작 시간, 길이가 작성한 내용과 일치했습니다. 각 음의 MIDI 벨로시티는 96에서 95로 낮아졌습니다. 다른 앱에서는 파일을 열어 보지 않았습니다."
+    },
+    "rev:helio:snag": {
+      "h": "31d6569f8216",
+      "t": "같은 음도 편집기마다 이름이 다를 수 있습니다. Helio에서는 MIDI 음표 72를 C5라고 부르므로, 조옮김하기 전에 MIDI 번호를 비교하세요."
+    },
+    "rev:helio:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:helio:tradeoff": {
+      "h": "2c07ec762484",
+      "t": "**Helio에서는 작업 중인 구간을 반복 재생할 수 있습니다.** Live에서는 재생하면서 서로 다른 클립 그룹을 실행할 수 있습니다. 책상에서 새로운 마무리를 시도한다면 Helio의 버전 기록으로 이전 버전도 보관할 수 있습니다."
+    },
+    "rev:helio:takeaway": {
+      "h": "58c3911ca4d4",
+      "t": "**멜로디와 코드 중심으로 곡을 쓰고 조용히 다듬을 공간을 원한다면**, Linux를 사용하거나 익숙하지 않은 음계를 알아보고 싶다면 Helio를 선택하세요. 무료이므로 Ableton Live와 함께 써도 비용이 들지 않습니다. **오디오 녹음, 라이브 공연, 믹싱에는 Ableton Live를 계속 사용하세요.** 비용을 들이지 않고 비트와 기본 사운드를 원한다면 openDAW가 더 나은 무료 선택입니다."
+    },
+    "rev:helio:perf": {
+      "h": "8882351fc835",
+      "t": "Helio는 24,000개 음표로 된 MIDI 곡을 0.2초 만에 가져왔습니다. openDAW는 노트 편집기를 여는 시간까지 포함해 3.7초가 걸렸습니다. 24,000개 음표를 모두 선택해 반음 올리는 데 Helio는 0.3초, openDAW는 8.2초가 걸렸습니다. 같은 SoundFont를 사용해 125초 길이의 곡을 16비트, 48 kHz 스테레오 WAV로 내보내는 데 Helio는 0.6초, openDAW는 26.8초가 걸렸습니다. 그래픽 카드가 없는 Linux에서 테스트했습니다. 로그인된 Ableton Live 사본이 없어 이번 테스트에는 포함하지 않았습니다."
+    },
+    "rev:helio:method[0][0]": {
+      "h": "8e84ecfc1894",
+      "t": "Ableton Live는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 항목에서는 만점으로 계산합니다."
+    },
+    "rev:helio:method[1][0]": {
+      "h": "0b23ec5b15ad",
+      "t": "변경 내역에 있는 버전의 출시일을 확인할 수 없어 Helio에는 개발 등급을 매기지 않았습니다."
+    },
+    "rev:helio:cred[0].text": {
+      "h": "693cd19b74b9",
+      "t": "Ableton과 Live는 Ableton AG의 상표이며, Ableton AG는 이 가이드와 관련이 없습니다."
+    },
+    "rev:helio:compat.heading": {
+      "h": "1150f2badf0f",
+      "t": "Ableton Live 곡을 Helio에서 열 수 있나요?"
+    },
+    "rev:helio:compat.evidence": {
+      "h": "45f2c238c406",
+      "t": "Mac용 Helio의 MIDI 내보내기 확인 방법"
+    },
+    "rev:helio:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져올 항목"
+    },
+    "rev:helio:compat.table.takeaway": {
+      "h": "af7e70ec756d",
+      "t": "음표는 MIDI로 옮기고, 녹음된 모든 항목은 Live Set에 보관하세요."
+    },
+    "rev:helio:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:helio:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 동작"
+    },
+    "rev:helio:compat.table.row[0].c[0]": {
+      "h": "2bc8e8952d2f",
+      "t": "Live에서 만든 파일로는 테스트하지 않음"
+    },
+    "rev:helio:compat.table.row[0].c[1]": {
+      "h": "56afd6cf1d66",
+      "t": "Helio는 MIDI 파일을 여므로 Live에서 클립을 MIDI로 내보내세요."
+    },
+    "rev:helio:compat.table.row[1].c[0]": {
+      "h": "ac55aeba9dea",
+      "t": "코드에 .als 로더가 없음"
+    },
+    "rev:helio:compat.table.row[1].c[1]": {
+      "h": "074255e980a5",
+      "t": "Helio 3.18의 소스 코드를 확인했습니다. 열기 대화상자에서 .helio와 MIDI 파일을 선택할 수 있고, 코드에는 Live Set 로더가 없습니다. Mac에서 Helio 3.18을 빌드했지만 테스트에 사용할 검증된 빈 Live Set이 없었습니다. 녹음, 악기, 효과는 Live Set에 보관하세요."
+    },
+    "rev:helio:compat.table.row[2].c[0]": {
+      "h": "4351aedb968f",
+      "t": "음높이는 유지되고 벨로시티는 달라짐"
+    },
+    "rev:helio:compat.table.row[2].c[1]": {
+      "h": "c069ef97fcbf",
+      "t": "Mac에서 짧은 멜로디를 내보냈을 때 음높이와 타이밍은 그대로 유지됐습니다. 각 음의 벨로시티는 96에서 95로 바뀌었습니다."
+    },
+    "rev:helio:story:scales.heading": {
+      "h": "be31add4f4cd",
+      "t": "잘 모르는 음계로 곡을 쓰는 데 Helio가 도움이 되나요?"
+    },
+    "rev:helio:story:scales.body": {
+      "h": "9127a871475c",
+      "t": "**네. Helio는 음계에 속하는 행을 밝게 표시해 줍니다.** 덕분에 음계에 맞지 않는 음을 쉽게 찾을 수 있습니다. 곡 중간에 음계를 바꾸면 밝게 표시되는 행도 바뀝니다. Custom scale 모드를 추가하면 직접 편집할 수 있는 Studio Blues 음계를 사용할 수 있습니다. 음계를 바꾼 뒤에는 구간을 다시 들어 보세요. 일부 음이 바뀔 수 있습니다."
+    },
+    "rev:helio:story:scales.img[0].alt": {
+      "h": "05c970186158",
+      "t": "Helio에서 각기 다른 행이 강조 표시된 A Dorian 구간과 A Ionian 구간"
+    },
+    "rev:helio:story:scales.img[1].alt": {
+      "h": "8c44f1b72488",
+      "t": "첫 구간을 Studio Blues라는 음계로 바꾼 Helio 예시 곡. 일부 음이 이동했습니다"
+    },
+    "rev:helio:story:arpeggios.heading": {
+      "h": "51263509dbe7",
+      "t": "Helio에서 코드를 아르페지오로 바꿀 수 있나요?"
+    },
+    "rev:helio:story:arpeggios.body": {
+      "h": "1c08b8f96c1b",
+      "t": "**네. 하지만 Ableton Live가 시작하기 더 쉽습니다.** Live에는 아르페지에이터가 기본으로 포함되어 있습니다. Helio에서는 먼저 패턴이 필요합니다. 직접 입력한 음으로 만들거나, 여기에서 다섯 가지 중 고를 수 있는 Arpeggio patterns 모드를 추가하면 됩니다. 코드에는 음이 세 개 이상 있어야 하며, 실행 취소로 원래 코드로 되돌릴 수 있습니다."
+    },
+    "rev:helio:story:arpeggios.img[0].alt": {
+      "h": "976852e40adb",
+      "t": "Helio 메뉴에 표시된 다섯 가지 아르페지오 패턴. Alberti부터 Up and down까지 있으며, 옆에는 패턴 하나로 만든 음이 보입니다"
+    },
+    "rev:helio:story:saving.heading": {
+      "h": "0392d9aa4921",
+      "t": "Helio에서 작업물을 안전하게 보관할 수 있나요?"
+    },
+    "rev:helio:story:saving.body": {
+      "h": "8c815059da28",
+      "t": "**Mac에서 Helio를 종료했다가 다시 열어도 편집한 멜로디가 그대로 있었습니다.** 프로젝트 안에 버전을 저장할 수도 있어, 새로운 아이디어를 시도해도 이전 버전을 잃거나 복사본이 가득한 폴더를 만들 필요가 없습니다. 프로젝트는 다른 곳에도 백업해 두세요."
+    },
+    "rev:helio:story:saving.img[0].alt": {
+      "h": "787e7380f3fc",
+      "t": "Helio에서 가장 높은 음을 올려 선택한 16개 음으로 된 멜로디"
+    },
+    "rev:helio:qa[0][0]": {
+      "h": "bab29552cb68",
+      "t": "Helio는 정말 무료인가요?"
+    },
+    "rev:helio:qa[0][1]": {
+      "h": "429bd3aa309f",
+      "t": "네. Helio는 무료 오픈 소스입니다. Ableton Live Intro는 보통 $99이며 최대 16개 트랙을 사용할 수 있습니다."
+    },
+    "rev:helio:qa[0][2]": {
+      "h": "616de3ffaca3",
+      "t": "Ableton 가격"
+    },
+    "rev:helio:qa[1][0]": {
+      "h": "8aa132aab986",
+      "t": "Helio에서 VST 플러그인을 사용할 수 있나요?"
+    },
+    "rev:helio:qa[1][1]": {
+      "h": "561781eec8f3",
+      "t": "컴퓨터에서는 가능합니다. 전체 곡을 옮기기 전에 자주 사용하는 악기를 먼저 테스트하세요. 한 음악가는 Vital의 VST 버전이 Helio를 충돌시켰다고 제보했습니다."
+    },
+    "rev:helio:qa[1][2]": {
+      "h": "1c97ac5be326",
+      "t": "Helio 플러그인 제보"
+    },
+    "rev:helio:qa[2][0]": {
+      "h": "0c81a7e3e0ab",
+      "t": "Helio에서 완성된 곡을 내보낼 수 있나요?"
+    },
+    "rev:helio:qa[2][1]": {
+      "h": "38bfe965bca7",
+      "t": "네. WAV, FLAC, OGG 또는 다른 곳에서 마무리할 경우 MIDI로 내보낼 수 있습니다. Helio에서 직접 오디오를 내보내 보지는 않았으므로, 공유하기 전에 파일 전체를 들어 보세요."
+    },
+    "rev:helio:qa[2][2]": {
+      "h": "1bd41fef4564",
+      "t": "코드에 표시된 Helio의 내보내기 메뉴"
+    },
+    "rev:helio:qa[3][0]": {
+      "h": "1f151e00dcdc",
+      "t": "Helio로 휴대폰에서 음악을 쓸 수 있나요?"
+    },
+    "rev:helio:qa[3][1]": {
+      "h": "7c20df0ccaad",
+      "t": "네. Helio는 iPhone, iPad, Android용 버전이 있습니다. 기기를 바꿀 때는 파일을 직접 옮겨야 합니다."
+    },
+    "rev:helio:qa[3][2]": {
+      "h": "1565c5abb206",
+      "t": "Helio 다운로드"
+    },
+    "rev:helio:qa[4][0]": {
+      "h": "3324c99147c2",
+      "t": "Helio에서 MIDI 키보드를 사용할 수 있나요?"
+    },
+    "rev:helio:qa[4][1]": {
+      "h": "06c04a50ef89",
+      "t": "네. Helio 가이드에서는 오디오 설정에서 키보드를 선택한 다음 F12를 눌러 녹음하라고 안내합니다. 이렇게 하면 연주한 음이 녹음됩니다. 키보드 자체의 소리를 담으려면 오디오 녹음기를 사용하세요."
+    },
+    "rev:helio:qa[4][2]": {
+      "h": "9aa5024fdad1",
+      "t": "Helio 가이드"
+    },
+    "rev:helio:rep:fb[0].love": {
+      "h": "49bca77b56cc",
+      "t": "**한 그룹은 곡을 쓰는 방식을 바꿨습니다.** Session View에서 아이디어를 시험해 보고, 곡의 순서는 믹스다운 때 정합니다."
+    },
+    "rev:helio:rep:fb[0].miss": {
+      "h": "98e3f98ff03b",
+      "t": "**무대에서는 안정성이 중요합니다.** 한 음악가는 거의 매 세션마다 충돌이 발생한다고 전했습니다. 다른 음악가는 Linux에서 Live를 실행하는 데 어려움을 겪었습니다."
+    },
+    "rev:helio:rep:fb[0].q[0].text": {
+      "h": "228922e2b354",
+      "t": "Ableton을 정말 좋아하고 많이 쓰지만, 거의 매 세션마다 충돌해서 정말 답답합니다"
+    },
+    "rev:helio:rep:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:helio:rep:fb[0].q[1].text": {
+      "h": "13f1b7027d87",
+      "t": "취미로 음악을 만들고 있는데 Ableton Live가 Linux와 잘 맞지 않습니다"
+    },
+    "rev:helio:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:helio:rep:fb[1].love": {
+      "h": "a996785ba9cc",
+      "t": "**코드 제안 기능이 돋보입니다.** 한 음악가는 코드를 제안하는 휠 기능을 특히 좋게 평가했습니다. 다른 음악가는 인터페이스가 부드럽게 반응하는 점을 마음에 들어 했습니다."
+    },
+    "rev:helio:rep:fb[1].miss": {
+      "h": "887bab38d5fd",
+      "t": "**음 이름은 익숙해지는 데 시간이 걸릴 수 있습니다.** 한 음악가는 Helio에 D-sharp로 표시되는 음을 E-flat으로 보고 싶어 했습니다."
+    },
+    "rev:helio:rep:fb[1].q[0].text": {
+      "h": "8b5367b83f20",
+      "t": "이 앱의 UI가 정말 마음에 들었습니다. 아주 부드럽게 작동하고 멋져 보여요"
+    },
+    "rev:helio:rep:fb[1].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:helio:rep:fb[1].q[1].text": {
+      "h": "79e8ac2974ea",
+      "t": "Vital을 Helio에서 작동시키려고 하는데, 앱에서 플러그인의 VST 버전을 실행하면 앱이 충돌하는 것 같습니다"
+    },
+    "rev:helio:rep:fb[1].q[1].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
+    },
+    "rev:helio:note:loops": {
+      "h": "39098eb5be96",
+      "t": "Helio에서는 작업하는 동안 곡의 한 부분을 반복 재생할 수 있습니다."
+    },
+    "rev:helio:note:microphone": {
+      "h": "9f814f216123",
+      "t": "Helio에서는 녹음이 아니라 음을 다룹니다."
+    },
+    "rev:helio:note:midi-keyboard": {
+      "h": "a9754f49044b",
+      "t": "Helio에서 녹음하려면 F12를 누르세요."
+    },
+    "rev:helio:note:warping": {
+      "h": "aedbe4474f7e",
+      "t": "Ableton Live에서는 이를 워핑이라고 합니다. Helio에는 늘릴 녹음이 없습니다."
+    },
+    "rev:helio:note:takes": {
+      "h": "67b0f4bdb7f3",
+      "t": "Ableton Live에서는 각 테이크의 가장 좋은 부분을 모아 하나의 연주를 만들 수 있습니다."
+    },
+    "rev:helio:note:controller": {
+      "h": "3af45e88ab29",
+      "t": "Helio에서 노브를 돌려 설정을 제어할 수 있는지는 확인하지 못했습니다."
+    },
+    "rev:helio:note:notes": {
+      "h": "68ebaa038f34",
+      "t": "Helio에서는 그리드의 파트 뒤에 음계에 속하는 음이 강조 표시됩니다."
+    },
+    "rev:helio:note:automation": {
+      "h": "b7b4bea91409",
+      "t": "Helio에서는 곡선을 직접 그리세요."
+    },
+    "rev:helio:note:mix-export": {
+      "h": "2dafa79324d3",
+      "t": "Helio는 WAV, FLAC 및 OGG로 저장합니다."
+    },
+    "rev:helio:note:vst": {
+      "h": "8738ce78d493",
+      "t": "Helio에서는 컴퓨터에서 VST 플러그인을 사용할 수 있습니다. 한 음악가는 Vital 신스 사용 중 충돌이 발생했다고 전했습니다."
+    },
+    "rev:helio:note:linux": {
+      "h": "a893818a7f76",
+      "t": "Helio에는 Linux 버전이 있습니다. Ableton은 Mac 및 Windows용 Live를 제공합니다."
+    },
+    "rev:helio:note:phone": {
+      "h": "5a21ccf5965f",
+      "t": "Helio는 iPhone, iPad 및 Android 버전이 있습니다. Agent-Native 버전은 Mac용입니다."
+    },
+    "rev:helio:note:arpeggios": {
+      "h": "0cb0483f09eb",
+      "t": "Helio용 Arpeggio patterns 모드는 비어 있는 도구에 패턴 다섯 가지를 추가합니다."
+    },
+    "orig:ableton-live:plans": {
+      "h": "409e6b7bd083",
+      "t": "Ableton Live 12 Intro는 일반적으로 $99에 한 번 구매할 수 있으며 최대 16개 트랙을 지원합니다. 2026년 12월 확인 당시 Ableton은 한시 가격 $79를 표시했습니다. Standard와 Suite도 제공됩니다."
+    },
+    "orig:ableton-live:guideLink": {
+      "h": "504640f4c1a1",
+      "t": "Ableton Live 대안 전체 보기"
+    },
+    "orig:ableton-live:slides[0].alt": {
+      "h": "67ecce9ea9c8",
+      "t": "Ableton Live 12의 Session View. 색상 클립 그리드 아래에 장치 체인이 표시되어 있습니다"
+    },
+    "orig:ableton-live:slides[0].caption": {
+      "h": "693cd19b74b9",
+      "t": "Ableton과 Live는 Ableton AG의 상표이며, Ableton AG는 이 가이드와 관련이 없습니다."
+    },
+    "orig:ableton-live:perf.summary": {
+      "h": "8882351fc835",
+      "t": "24,000개 음으로 이루어진 MIDI 곡을 가져오는 데 Helio는 0.2초, openDAW는 3.7초가 걸렸습니다. openDAW의 시간에는 음 편집기를 여는 과정도 포함됩니다. 24,000개 음을 모두 선택해 반음 올리는 데 Helio는 0.3초, openDAW는 8.2초가 걸렸습니다. 같은 SoundFont를 사용해 125초 곡을 16비트, 48 kHz 스테레오 WAV로 내보내는 데 Helio는 0.6초, openDAW는 26.8초가 걸렸습니다. 그래픽 카드가 없는 Linux에서 테스트했습니다. 로그인된 사본이 없어 Ableton Live는 이 테스트에 포함하지 않았습니다."
+    },
+    "orig:ableton-live:perf.scope": {
+      "h": "5c83404ed437",
+      "t": "세 가지 MIDI 및 WAV 작업을 각각 세 차례 수행한 중간값 · 2026년 12월 26일"
+    },
+    "orig:ableton-live:perf.method": {
+      "h": "73aac1b1351c",
+      "t": "2026년 12월 26일, 같은 Ubuntu 24.04 Linux 컴퓨터(코어 8개, 메모리 32 GB, 그래픽 카드 없음)에서 Helio 3.18(공식 GitHub 3.18 릴리스의 Linux 데스크톱 버전)과 openDAW Studio(Chrome for Testing 159.0.8154.112에서 웹 릴리스 fd15acfc-48b9-4f13-b96c-326309ab7083)의 시간을 측정했습니다. Helio는 로컬 48 kHz 더미 JACK 서버를 통해 오디오를 렌더링했습니다. 두 앱 모두 직접 만든 동일한 CC0 Format 0 MIDI 파일(음 24,000개를 12음 코드 2,000개로 구성, 120 BPM, 길이 125초)과 직접 만든 동일한 CC0 사인파 SoundFont 3 KB 파일을 사용했습니다. 측정 시작 전에 각 앱의 내장 SoundFont 플레이어에 SoundFont를 불러왔습니다. 각 앱에서 세 작업을 각각 세 차례씩 번갈아 실행했고, 한 번에 앱 하나만 새 프로필로 열었습니다. 가운데 시간을 기록했습니다. 각 앱은 작업당 0.1초 이내면 감점 없이 처리하며, 적어도 한 앱에서 1초 이상 걸린 작업만 점수에 반영합니다. 가져오기는 MIDI 파일을 확인한 시점부터 피아노 롤의 변화가 2초간 멈출 때까지 측정했습니다. openDAW에서는 타임라인으로 가져오는 데 걸리는 시간과 영역 헤더를 두 번 클릭해 음 편집기를 여는 뒤 기다리는 시간이 포함됩니다. 트랜스포즈는 두 앱 모두 Ctrl+A와 Up 화살표를 누른 뒤 피아노 롤의 변화가 2초간 멈출 때까지 측정했습니다. 내보내기는 파일 대화상자 이동 시간을 제외하고 오디오 합성과 24 MB WAV 파일을 디스크에 쓰는 시간을 측정했습니다. Helio에서는 Render를 클릭한 시점부터 WAV 파일의 변경이 멈출 때까지, openDAW에서는 Export를 클릭한 시점부터 Save 버튼이 나타날 때까지와 저장 창에서 Return을 누른 시점부터 WAV 파일의 변경이 멈출 때까지 측정했습니다."
+    },
+    "orig:ableton-live:perf.limits": {
+      "h": "a7f61670edb9",
+      "t": "그래픽 카드가 없는 Linux에서 테스트했습니다. Helio는 데스크톱 운영체제에서 기본적으로 소프트웨어 렌더링을 사용하며, openDAW의 타임라인, 피아노 롤, MIDI 편집 및 오프라인 WAV 믹스다운은 WebGL2가 아닌 2D 캔버스와 CPU 오디오를 사용합니다. 로그인된 사본이 없어 Ableton Live는 시간을 측정하지 않았습니다. 매 회차가 끝날 때마다 내보낸 WAV(16비트, 48 kHz 스테레오 PCM, 길이 125초)와 확인용 MIDI 파일을 검증해 음 24,000개가 타이밍을 유지한 채 반음 올라갔는지 확인했습니다. 조밀한 코드 1,999개와 12음 주파수 스펙트럼을 모두 확인한 결과 두 앱 모두 음을 누락하지 않았습니다. Helio의 기본 SoundFont 게인은 openDAW보다 출력이 컸습니다(RMS -6.67 dBFS, 피크 샘플의 5.97% 클리핑, openDAW는 RMS -9.04 dBFS, 0.35% 클리핑). 독립적인 AI 판독기가 시간을 보지 않은 채 무작위로 선택한 마지막 화면 24개를 평가해 18개 체크포인트를 모두 통과했습니다. 판독기는 openDAW 피아노 롤에 음역의 일부만 화면에 표시되며, 음 높이 입력 상자만으로는 변경 여부를 입증할 수 없다고 지적했습니다(내보낸 MIDI 확인 파일로 검증). 두 번째 독립 AI 에이전트가 원본 회차 파일로 점수와 하나씩 제외한 범위를 다시 계산했습니다. 어느 회차 하나를 제외해도 Helio는 A(100~100), openDAW는 D(4.5~4.8)였고, 세 작업 모두 Helio가 더 빨랐습니다. 이 테스트는 가상 악보 하나로 수행한 MIDI 및 SoundFont 작업 세 가지만 다룹니다. 라이브 녹음, 오디오 워핑, VST 플러그인, 멀티트랙 믹싱은 시간을 측정하지 않았습니다."
+    },
+    "orig:ableton-live:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 전체 실행 결과"
+    },
+    "orig:ableton-live:st:helio-arpeggios.heading": {
+      "h": "426e359e7a27",
+      "t": "누르고 있는 코드를 단음 패턴으로 바꿀 수 있나요?"
+    },
+    "orig:ableton-live:st:helio-arpeggios.body": {
+      "h": "fd961ce53eb8",
+      "t": "Live에는 아르페지에이터가 포함되어 있습니다. **Helio에서는 먼저 패턴이 필요합니다.** 선택한 음으로 패턴을 만들거나 Arpeggio patterns 모드로 다섯 가지 패턴을 추가할 수 있습니다. 음이 세 개 이상인 코드에 적용해 보세요. 실행 취소하면 코드가 복원됩니다."
+    },
+    "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
+      "h": "976852e40adb",
+      "t": "Helio 메뉴의 아르페지오 패턴 다섯 가지. Alberti부터 Up and down까지, 그중 하나로 만든 음 옆에 표시"
+    },
+    "hl:helio[0].text": {
+      "h": "285936d831de",
+      "t": "말하자면, 지금까지 가장 마음에 드는 기능은 코드 제안 휠입니다(이 인터페이스에 이름이 있는지는 모르겠네요)."
+    },
+    "hl:helio[0].source": {
+      "h": "449545b8d69d",
+      "t": "Hacker News, 2017"
+    },
+    "hl:helio[1].text": {
+      "h": "40fb4d6ae3b2",
+      "t": "이 앱의 UI가 정말 마음에 들었습니다. 아주 부드럽게 작동하고 멋져 보여요."
+    },
+    "hl:helio[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "hl:helio[2].text": {
+      "h": "cebc42bc5828",
+      "t": "이런 독특한 기능이 다 있는데도 Eb 같은 음은 없습니다. D#만 있어요."
+    },
+    "hl:helio[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:helio[3].text": {
+      "h": "8fd8a95db4bf",
+      "t": "기능이 꽤 다양하고 완성도도 높아 보이지만, Android 버전은 사용하기 조금 불편했습니다."
+    },
+    "hl:helio[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "gr:reviews/helio:Ableton Live:Performance.s": {
+      "h": "b89f13cf6a1a",
+      "t": "로그인된 사본이 없어 Ableton Live는 시간을 측정하지 않았습니다."
+    },
+    "gr:reviews/helio:Ableton Live:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:reviews/helio:Helio:Compatibility.s": {
+      "h": "b10a6386f2d7",
+      "t": "Helio에서 테스트할 수 있는 검증된 빈 Live Set이나 Live에서 내보낸 MIDI 파일이 없었습니다."
+    },
+    "gr:reviews/helio:Helio:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    }
+  }
+}

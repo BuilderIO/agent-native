@@ -1,0 +1,376 @@
+{
+  "units": {
+    "rev:hyperframes:title": {
+      "h": "01174ae71f25",
+      "t": "Análise do HyperFrames: ele pode substituir o After Effects em 2027?"
+    },
+    "rev:hyperframes:desc": {
+      "h": "cc94f5c54688",
+      "t": "O HyperFrames transforma uma página da web em um vídeo pronto, então o mesmo modelo animado pode ser renderizado de novo com palavras ou números diferentes. Continue usando o After Effects para composição e projetos .aep."
+    },
+    "rev:hyperframes:edition": {
+      "h": "f26c72b56df8",
+      "t": "Dezembro de 2026 · Com base na documentação do HyperFrames, no código-fonte e em exportações curtas em MP4"
+    },
+    "rev:hyperframes:v.intro": {
+      "h": "64c5e3c3f990",
+      "t": "O HyperFrames trata o vídeo como uma página da web em movimento. Você cria a página ou descreve o que quer e deixa um agente de IA criá-la. Então, o HyperFrames transforma tudo em um filme pronto. Se você já criou um site, vai achar isso natural. Se passou anos arrastando camadas, vai parecer que está começando do zero."
+    },
+    "rev:hyperframes:v.good[0]": {
+      "h": "6bb52864095d",
+      "t": "**Reutilize um gráfico toda semana.** O guia do HyperFrames explica como passar novos valores para um modelo. Você pode mudar os números e manter a animação."
+    },
+    "rev:hyperframes:v.good[1]": {
+      "h": "009e3c4b2cfa",
+      "t": "**Um agente pode adiantar bastante o trabalho de uma vez.** Uma pessoa deixou o agente explorar o próprio aplicativo e pediu um vídeo de demonstração. Ainda precisou de bastante acabamento, mas a primeira tentativa já mostrou que era possível fazer o vídeo."
+    },
+    "rev:hyperframes:v.good[2]": {
+      "h": "1e11ae746719",
+      "t": "**Você pode trabalhar no seu próprio computador.** A HeyGen diz que sua ferramenta de linha de comando de código aberto e o editor do navegador que ela abre são gratuitos e não exigem login. Você precisará de uma conta para o HyperFrames Studio, tanto no site da HeyGen quanto no aplicativo baixado. Também precisará de uma conta para usar as vozes e os avatares da HeyGen."
+    },
+    "rev:hyperframes:v.bad[0]": {
+      "h": "4eb10cb7c946",
+      "t": "**Talvez você ainda queira um editor completo.** Não há ferramenta de tela verde para trabalhos de composição."
+    },
+    "rev:hyperframes:v.bad[1]": {
+      "h": "4030c70ccc52",
+      "t": "**Algumas edições exigem código.** Se você quiser trazer expressões do After Effects, como wiggle, terá que reescrevê-las em JavaScript."
+    },
+    "rev:hyperframes:v.bad[2]": {
+      "h": "d57ea1a4f4ae",
+      "t": "**Aparar clipes manualmente pode ser trabalhoso.** Uma pessoa que editou um vídeo inteiro achou a linha do tempo extremamente lenta em um computador Linux potente."
+    },
+    "rev:hyperframes:choice": {
+      "h": "1b147e594793",
+      "t": "Uma ferramenta de vídeo gratuita e de código aberto para quem prefere mudar um número a mover um quadro-chave"
+    },
+    "rev:hyperframes:reason": {
+      "h": "0d2144d6aa2f",
+      "t": "O HyperFrames serve para vídeos que você vai criar de novo. Um único modelo pode gerar uma nova versão sempre que as palavras ou os números mudarem."
+    },
+    "rev:hyperframes:headline": {
+      "h": "7690197683cb",
+      "t": "O HyperFrames pode substituir o After Effects?"
+    },
+    "rev:hyperframes:body": {
+      "h": "562eed5ffed4",
+      "t": "**O HyperFrames é ideal para vídeos que você cria repetidamente.** O guia mostra como selecionar um título e mudar o tamanho ou a fonte na tela, mas o projeto de verdade é a página da web por trás dele. Se você conhece HTML, isso dá liberdade. Se não conhece, um agente de IA pode fazer as alterações, e o HyperFrames também foi desenvolvido para isso. Os trabalhos de composição continuam no After Effects."
+    },
+    "rev:hyperframes:result": {
+      "h": "6caf85ed1a7c",
+      "t": "**Planeje exportar pela linha de comando.** Foi assim que geramos arquivos MP4 nos nossos testes. No editor instalado com Get, as duas exportações em MP4 falharam em um Mac porque a versão 0.10.42 não encontrou o Chrome nem conseguiu baixar uma cópia própria."
+    },
+    "rev:hyperframes:snag": {
+      "h": "02f1e55de487",
+      "t": "Para exportar pela linha de comando, o HyperFrames lista o FFmpeg e um navegador como requisitos."
+    },
+    "rev:hyperframes:comparison": {
+      "h": "5697d03daef4",
+      "t": "Recursos"
+    },
+    "rev:hyperframes:tradeoff": {
+      "h": "88566dfa7ff6",
+      "t": "O HyperFrames anima elementos gráficos da web, incluindo cenas 3D. **Não tem ferramenta de recorte para tela verde, não oferece suporte a expressões do After Effects e não abre arquivos .aep**. Encontramos ferramentas para mãos e rostos, mas nenhum rastreador de movimento geral. Para trabalhos de composição, não é a ferramenta certa."
+    },
+    "rev:hyperframes:takeaway": {
+      "h": "af93647aa25a",
+      "t": "**Escolha o HyperFrames se você cria o mesmo vídeo várias vezes com palavras ou números diferentes, ou se já trabalha com um agente de programação.** Ele é ideal para gráficos semanais, atualizações de produtos e introduções personalizadas. Continue usando o After Effects para peças únicas que você ajusta manualmente e com cuidado, e para qualquer trabalho com tela verde ou composição real."
+    },
+    "rev:hyperframes:feedback": {
+      "h": "f511cfc824df",
+      "t": "Um desenvolvedor conseguiu um primeiro corte de um vídeo de demonstração usando um agente de IA. Outro usuário achou a edição de vídeos no Linux extremamente lenta."
+    },
+    "rev:hyperframes:method[0][0]": {
+      "h": "b9f27fe36549",
+      "t": "O After Effects é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+    },
+    "rev:hyperframes:method[1][0]": {
+      "h": "146079b8109c",
+      "t": "Comparamos os recursos do HyperFrames com a documentação e o código-fonte. Renderizamos vídeos MP4 curtos com a ferramenta de linha de comando e tentamos exportar para MP4 duas vezes no editor instalado com Get, versão 0.10.42, em um Mac. Para verificar projetos do After Effects, analisamos os 762 arquivos instalados da versão 0.10.42 no Ubuntu 24.04.5 (x86_64) e não encontramos importador de .aep. Também confirmamos que o FFmpeg não tem leitor de .aep e abrimos o editor Studio, cuja importação em Assets aceita apenas vídeo, imagem, áudio e fontes. Isso cobre a versão de linha de comando e o editor Studio que ela abre, mas não o aplicativo de desktop separado. O HyperFrames pode reproduzir animações Lottie exportadas do After Effects, que são arquivos separados."
+    },
+    "rev:hyperframes:compat.heading": {
+      "h": "7fb692c301b4",
+      "t": "O HyperFrames pode abrir projetos do After Effects?"
+    },
+    "rev:hyperframes:compat.body": {
+      "h": "cbc424515d70",
+      "t": "**Para permitir que um cliente altere a animação, envie o projeto da web junto com o vídeo.**"
+    },
+    "rev:hyperframes:compat.evidence": {
+      "h": "311465a43222",
+      "t": "Veja como um projeto do HyperFrames é montado"
+    },
+    "rev:hyperframes:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "O que você precisa"
+    },
+    "rev:hyperframes:compat.table.takeaway": {
+      "h": "4c9050bdb76a",
+      "t": "Renderize as cenas que precisa manter e teste um MP4 curto antes de se comprometer com um projeto mais longo."
+    },
+    "rev:hyperframes:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:hyperframes:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "rev:hyperframes:compat.table.row[0].c[0]": {
+      "h": "a022ebaf779e",
+      "t": "Não abre"
+    },
+    "rev:hyperframes:compat.table.row[0].c[1]": {
+      "h": "1566a384337e",
+      "t": "O HyperFrames 0.10.42, tanto na versão de linha de comando quanto no editor Studio que ela abre, não consegue abrir projetos do After Effects. No Ubuntu 24.04.5, analisamos os 762 arquivos instalados e não encontramos importador de .aep. O FFmpeg não tem leitor de .aep, e a importação em Assets do Studio aceita apenas vídeo, imagem, áudio e fontes. Renderize no After Effects o que quiser manter e coloque no HyperFrames como vídeo, ou recrie a animação como uma página."
+    },
+    "rev:hyperframes:compat.table.row[1].c[0]": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "rev:hyperframes:compat.table.row[1].c[1]": {
+      "h": "a790dcdc51c6",
+      "t": "Uma exportação do Bodymovin é um arquivo separado. Não testamos essa opção."
+    },
+    "rev:hyperframes:compat.table.row[2].c[0]": {
+      "h": "93cae3201cfe",
+      "t": "Funciona; exportação no editor falhou"
+    },
+    "rev:hyperframes:compat.table.row[2].c[1]": {
+      "h": "2a4f82cdfd49",
+      "t": "Você precisará do FFmpeg e de um navegador. As duas exportações em MP4 falharam em um Mac no editor instalado com Get, versão 0.10.42."
+    },
+    "rev:hyperframes:story:new-numbers.heading": {
+      "h": "f969d68c0c49",
+      "t": "É possível criar o mesmo vídeo de novo com números diferentes?"
+    },
+    "rev:hyperframes:story:new-numbers.b[0].t[0]": {
+      "h": "39f806350309",
+      "t": "Sim, se você criar o gráfico como um modelo que usa os números de dados. Insira os números do próximo ano e os números, as barras e o ano serão atualizados. **O layout permanece igual**, então você não precisa recriar o gráfico. Um vídeo comum não é atualizado dessa forma."
+    },
+    "rev:hyperframes:story:new-numbers.b[1].img[0].alt": {
+      "h": "d2245d07ee33",
+      "t": "Gráfico de barras intitulado Passageiros das balsas de Harbor no HyperFrames, subindo de 310 em janeiro para 780 em junho de 2025"
+    },
+    "rev:hyperframes:story:new-numbers.b[1].img[1].alt": {
+      "h": "38d07b539b6f",
+      "t": "O mesmo gráfico de barras com os números de 2026, indo de 520 em janeiro a 870 em junho"
+    },
+    "rev:hyperframes:story:new-numbers.b[2].t[0]": {
+      "h": "d9ea51097aea",
+      "t": "Isso funciona bem para um relatório semanal de vendas ou uma introdução criada para cada pessoa de uma lista. Se você só precisa do vídeo uma vez, criar um modelo dá trabalho extra."
+    },
+    "rev:hyperframes:story:new-numbers.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "Fonte: "
+    },
+    "rev:hyperframes:story:new-numbers.credit[1]": {
+      "h": "33835d31b546",
+      "t": "como um projeto do HyperFrames é montado"
+    },
+    "rev:hyperframes:story:new-numbers.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:hyperframes:story:without-code.heading": {
+      "h": "4850acdd2127",
+      "t": "É possível mudar um título sem mexer no código?"
+    },
+    "rev:hyperframes:story:without-code.b[0].t[0]": {
+      "h": "a04bd627cdad",
+      "t": "Sim, para mudanças simples. **Clique no título na prévia e as configurações serão abertas à direita.** Você encontrará ali o texto, além da fonte, do tamanho, da espessura e do espaçamento."
+    },
+    "rev:hyperframes:story:without-code.b[1].img[0].alt": {
+      "h": "303164d7c7c8",
+      "t": "Título Passageiros das balsas de Harbor selecionado na prévia do HyperFrames, com texto, fonte, tamanho e espessura no painel à direita"
+    },
+    "rev:hyperframes:story:without-code.b[2].t[0]": {
+      "h": "27635213470d",
+      "t": "Para mudar o movimento dos elementos, talvez ainda seja necessário abrir o código."
+    },
+    "rev:hyperframes:story:without-code.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "Fonte: "
+    },
+    "rev:hyperframes:story:without-code.credit[1]": {
+      "h": "ceccb346cad0",
+      "t": "edição na tela do HyperFrames"
+    },
+    "rev:hyperframes:story:without-code.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:hyperframes:qa[0][0]": {
+      "h": "f18a2193b73a",
+      "t": "O HyperFrames é gratuito?"
+    },
+    "rev:hyperframes:qa[0][1]": {
+      "h": "649723b6e1c4",
+      "t": "**A parte que cria vídeos no seu próprio computador é gratuita.** É um software de código aberto sob a licença Apache."
+    },
+    "rev:hyperframes:qa[0][2]": {
+      "h": "ddf36ab40d73",
+      "t": "Planos do HyperFrames"
+    },
+    "rev:hyperframes:qa[1][0]": {
+      "h": "748a297e5b04",
+      "t": "Preciso saber programar para usar o HyperFrames?"
+    },
+    "rev:hyperframes:qa[1][1]": {
+      "h": "d592fee0e236",
+      "t": "**Não, mas ajuda.** Você pode descrever um vídeo para um agente de IA e receber um projeto funcional. Saber ler a página e mudar uma palavra por conta própria evita muitas idas e vindas."
+    },
+    "rev:hyperframes:qa[1][2]": {
+      "h": "f9b90d6c8ff2",
+      "t": "Primeiros passos com o HyperFrames"
+    },
+    "rev:hyperframes:qa[2][0]": {
+      "h": "a24e752808b5",
+      "t": "Posso usar o HyperFrames sem fazer login?"
+    },
+    "rev:hyperframes:qa[2][1]": {
+      "h": "a01b1736827d",
+      "t": "**Sim, com a ferramenta de linha de comando.** Ela cria vídeos no seu próprio computador e abre um editor local, sem exigir uma conta. O aplicativo Studio pede uma conta gratuita da HeyGen."
+    },
+    "rev:hyperframes:qa[2][2]": {
+      "h": "61bd0f0c2372",
+      "t": "Formas de usar o HyperFrames"
+    },
+    "rev:hyperframes:qa[3][0]": {
+      "h": "532bef66d62b",
+      "t": "O HyperFrames pode exportar um título com transparência?"
+    },
+    "rev:hyperframes:qa[3][1]": {
+      "h": "cb10ef84fe7a",
+      "t": "**O guia de renderização do HyperFrames lista MOV e WebM para vídeos com transparência.** Deixe o fundo vazio e escolha MOV se for usar o vídeo no Premiere Pro, Final Cut Pro ou DaVinci Resolve. Um MP4 preenche o fundo."
+    },
+    "rev:hyperframes:qa[3][2]": {
+      "h": "33d427a3b2a4",
+      "t": "Formatos de exportação do HyperFrames"
+    },
+    "rev:hyperframes:qa[4][0]": {
+      "h": "6ab12536bfbf",
+      "t": "O que preciso antes de fazer a primeira exportação?"
+    },
+    "rev:hyperframes:qa[4][1]": {
+      "h": "b1111bcf9c60",
+      "t": "**O HyperFrames lista FFmpeg e um navegador como requisitos.** Experimente um clipe curto antes de começar um projeto mais longo."
+    },
+    "rev:hyperframes:qa[4][2]": {
+      "h": "1424141e62d1",
+      "t": "Requisitos do HyperFrames"
+    },
+    "rev:hyperframes:qa[5][0]": {
+      "h": "237eb3694cac",
+      "t": "Posso obter os tempos dos capítulos para a descrição do vídeo?"
+    },
+    "rev:hyperframes:qa[5][1]": {
+      "h": "1cbd9974644a",
+      "t": "**Sim, com o mod Copy chapters para HyperFrames.** Ele fornece uma lista de títulos e tempos que você pode colar abaixo do vídeo."
+    },
+    "rev:hyperframes:qa[5][2]": {
+      "h": "1eda23bbf34b",
+      "t": "Mods para HyperFrames"
+    },
+    "rev:hyperframes:note:open-aep": {
+      "h": "75cdd775f811",
+      "t": "O HyperFrames não abre um .aep. Primeiro, renderize no After Effects os trechos de que precisa ou refaça a animação como uma página da web."
+    },
+    "rev:hyperframes:note:tracking": {
+      "h": "18298470822b",
+      "t": "O HyperFrames consegue acompanhar uma mão e encontrar um rosto. Não encontramos um rastreador de movimento geral."
+    },
+    "rev:hyperframes:note:titles": {
+      "h": "48a24dd37731",
+      "t": "O HyperFrames anima texto em uma página da web com um script."
+    },
+    "rev:hyperframes:note:easing": {
+      "h": "4679335249ef",
+      "t": "Use predefinições de suavização ou a curva de velocidade no editor, ou defina o tempo no código."
+    },
+    "rev:hyperframes:note:cameras": {
+      "h": "23bf6fd713bc",
+      "t": "O HyperFrames usa Three.js para movimentos de câmera."
+    },
+    "rev:hyperframes:note:mp4": {
+      "h": "909545cca98d",
+      "t": "O HyperFrames criou arquivos MP4 pela linha de comando. No editor, instalado com Get, as duas exportações em MP4 falharam em um Mac porque a versão 0.10.42 não conseguiu encontrar o Chrome nem baixar uma cópia própria."
+    },
+    "rev:hyperframes:note:presets": {
+      "h": "213417d0e1a0",
+      "t": "O HyperFrames tem títulos, transições e efeitos prontos. Ele não consegue carregar predefinições .ffx do After Effects."
+    },
+    "rev:hyperframes:note:plug-ins": {
+      "h": "c719a9b63eed",
+      "t": "O HyperFrames não executa plug-ins do After Effects. Renderize o trecho no After Effects e importe-o como vídeo."
+    },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "O After Effects está incluído em uma assinatura da Adobe, sozinho ou com os outros aplicativos da Adobe. Não é possível comprá-lo de forma avulsa. A página de planos da própria Adobe mostra o preço atual."
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "Veja todas as alternativas ao After Effects"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "Um filme sobre o norte da Noruega aberto no After Effects, com os controles de efeitos à esquerda, o título sobre um rio nevado e as camadas na parte inferior"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "Um gráfico de horas de luz do dia no After Effects, com o Graph Editor aberto abaixo"
+    },
+    "hl:hyperframes[0].text": {
+      "h": "a9f0580528c3",
+      "t": "Depois disso, ainda precisava de muitos retoques, mas o começo já era os 80% de que eu precisava para sentir que isso era possível."
+    },
+    "hl:hyperframes[0].source": {
+      "h": "ecacd9ea577e",
+      "t": "Hacker News, 2026, sobre um vídeo para o próprio aplicativo"
+    },
+    "hl:hyperframes[1].text": {
+      "h": "48c85652167a",
+      "t": "…editar na linha do tempo é dolorosamente lento, e ainda assim é útil para pequenas edições, como você sabe."
+    },
+    "hl:hyperframes[1].source": {
+      "h": "c96148755742",
+      "t": "GitHub, 2026, sobre Linux"
+    },
+    "gr:reviews/hyperframes:Adobe After Effects:Development.s": {
+      "h": "6fd4aec0e81c",
+      "t": "A lista pública de recursos da Adobe registra atualizações do After Effects em janeiro, abril, junho e setembro de 2026, mas foi alterada pela última vez em setembro, então não podemos contabilizar o ano todo."
+    },
+    "gr:reviews/hyperframes:Adobe After Effects:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Sem registro público"
+    },
+    "gr:reviews/hyperframes:Adobe After Effects:Performance.s": {
+      "h": "4f6025597c52",
+      "t": "Não cronometramos, porque não temos um projeto que os dois aplicativos consigam abrir."
+    },
+    "gr:reviews/hyperframes:Adobe After Effects:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:reviews/hyperframes:HyperFrames:Compatibility.s": {
+      "h": "812d8622d20c",
+      "t": "Não tínhamos o complemento pago Bodymovin para exportar animações do After Effects e testá-las no HyperFrames."
+    },
+    "gr:reviews/hyperframes:HyperFrames:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "Ainda não é possível testar"
+    },
+    "gr:reviews/hyperframes:HyperFrames:Performance.s": {
+      "h": "4f6025597c52",
+      "t": "Não cronometramos, porque não temos um projeto que os dois aplicativos consigam abrir."
+    },
+    "gr:reviews/hyperframes:HyperFrames:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    }
+  }
+}

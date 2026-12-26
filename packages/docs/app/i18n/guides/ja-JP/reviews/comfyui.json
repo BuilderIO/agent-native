@@ -1,0 +1,424 @@
+{
+  "units": {
+    "rev:comfyui:title": {
+      "h": "c9663aed10f9",
+      "t": "ComfyUIレビュー：2027年、Midjourneyから乗り換える価値はある？"
+    },
+    "rev:comfyui:desc": {
+      "h": "2826c3fec3ce",
+      "t": "ComfyUIなら、画像を作る手順を保存して無料で再利用できます。Midjourneyなら文章を入力するだけで始められますが、手間をかけて設定する価値はあるでしょうか？"
+    },
+    "rev:comfyui:edition": {
+      "h": "43de31fa6245",
+      "t": "2026年12月確認 · ComfyUI 0.49.0 のドキュメント"
+    },
+    "rev:comfyui:v.intro": {
+      "h": "2e49671b7c74",
+      "t": "ComfyUIは、最初のアイデアから完成した画像まで、すべての工程を自分で決めたい人向けです。**自分のパソコンで無料で使えますが、手順は自分で組み立てます。**シーンを説明して結果を見るだけなら、Midjourneyのほうが手軽です。"
+    },
+    "rev:comfyui:v.good[0]": {
+      "h": "4b194688b196",
+      "t": "**自分のスタイルを取り入れられます。**あるユーザーは、自分の絵で学習させたモデルを使って漫画を作りました。"
+    },
+    "rev:comfyui:v.good[1]": {
+      "h": "5acfdad29fc4",
+      "t": "**ひとつのレシピをまとめて使えます。**ショップに必要なサイズを設定し、商品写真ごとに同じ手順を使えます。スクリプトで処理を順番に進めることもできます。"
+    },
+    "rev:comfyui:v.good[2]": {
+      "h": "b9bd00e6abe5",
+      "t": "**画像を手順書として使えます。**レシピを埋め込んだPNGを送れば、同僚がその手順を開けます。設定を見られたくない場合は、送る画像から削除してください。"
+    },
+    "rev:comfyui:v.good[3]": {
+      "h": "8d9223be2bea",
+      "t": "**オフラインで作業できます。**スタジオを出る前に、必要なモデルなどのファイルをダウンロードしておきましょう。接続できない電車の中でも編集を続けられます。"
+    },
+    "rev:comfyui:v.bad[0]": {
+      "h": "2c26b68f5eeb",
+      "t": "**まず覚えることがたくさんあります。**すぐ使えるテンプレートでも、手元にないモデルが必要な場合があります。ダウンロード容量は数GBになることもあります。"
+    },
+    "rev:comfyui:v.bad[1]": {
+      "h": "444751b020f2",
+      "t": "**できることはパソコンの性能次第です。**あるユーザーは、動画を読み込んだだけでグラフィックスメモリが足りなくなりました。プロジェクト全体を任せる前に、短い動画で試してみてください。"
+    },
+    "rev:comfyui:v.bad[2]": {
+      "h": "7ee4dc3f3868",
+      "t": "**クラウドの利用には追加料金がかかります。**パソコンで処理できない作業は、Comfy Cloudに料金を払って実行できます。Midjourneyのサブスクリプション料金と比べてみましょう。"
+    },
+    "rev:comfyui:v.bad[3]": {
+      "h": "780a77471f28",
+      "t": "**アップデートで作業が中断することがあります。**Windowsユーザーから、ComfyUIのアップデートに関する問題が報告されています。明日が締め切りなら、アップデートは来週にしましょう。"
+    },
+    "rev:comfyui:choice": {
+      "h": "e0f3c0cf64d0",
+      "t": "自分のパソコンで動く、無料のオープンソース画像作成ツール"
+    },
+    "rev:comfyui:reason": {
+      "h": "b20976d8dff9",
+      "t": "毎週、新しい商品写真がショップに届くなら、一度編集方法を設定してレシピを保存しておく価値があります。"
+    },
+    "rev:comfyui:win.alt": {
+      "h": "681f53b233c3",
+      "t": "小さくした蝶の写真と並べたComfyUIのサイズ変更手順"
+    },
+    "rev:comfyui:slides[0].alt": {
+      "h": "681f53b233c3",
+      "t": "小さくした蝶の写真と並べたComfyUIのサイズ変更手順"
+    },
+    "rev:comfyui:slides[0].caption": {
+      "h": "d72a97fc6381",
+      "t": "AIモデルは使用していません。"
+    },
+    "rev:comfyui:headline": {
+      "h": "6c20ad522ba6",
+      "t": "ComfyUIの使い心地はMidjourneyとどう違う？"
+    },
+    "rev:comfyui:body": {
+      "h": "1e75794de829",
+      "t": "Midjourneyでは文章を入力して始めます。ComfyUIは作業台のようなものです。作業はそれぞれのボックスに分かれ、線でつながって結果が次へ渡されます。**まずはテンプレートから始めましょう。**最初に文章を変え、次に線をたどって、画像のサイズやスタイルがどこで決まるか確認します。"
+    },
+    "rev:comfyui:result": {
+      "h": "2a67f1241d3a",
+      "t": "レシピが埋め込まれたComfyUIのPNGがあれば、続きから作業できます。画像をキャンバスにドラッグすると手順が戻り、編集できる状態になります。"
+    },
+    "rev:comfyui:snag": {
+      "h": "5e5df5a49d59",
+      "t": "Agent-Native版のサンプルは、モデルなしで使えます。文章から画像を作るには、モデルファイルを用意する必要があります。"
+    },
+    "rev:comfyui:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:comfyui:tradeoff": {
+      "h": "f0648792b525",
+      "t": "Midjourneyなら、少しの言葉から始めて、画像を評価しながらスタイルを調整できます。ComfyUIでは、漫画を描く、写真を拡大する、動画を作るなど、目的に合ったモデルを選べます。"
+    },
+    "rev:comfyui:takeaway": {
+      "h": "38619bad49b0",
+      "t": "**同じ作業を何度もするならComfyUIを選びましょう。**商品写真ひとつを好みの仕上がりに設定し、次の写真でも試してみてください。手順を再利用できれば、覚えるためにかけた時間が役立ち始めます。\n\n**モデル選びより、午後いっぱい本の表紙を試して楽しみたいならMidjourneyを使い続けましょう。**Midjourney Basicは月額$10です。解約する前に、自分のパソコンでComfyUIを使って、気に入る表紙を作れるか試してみてください。"
+    },
+    "rev:comfyui:feedback": {
+      "h": "cc2c8a9399ec",
+      "t": "レシピを保存して、次に使うときに手順をひとつ変えられる点が好評です。難しいのは、ボックスのつなぎ方を覚えることと、自分のパソコンで動くモデルを見つけることです。"
+    },
+    "rev:comfyui:perf": {
+      "h": "fd81fc7d1269",
+      "t": "InvokeAIは同じモデルで最初の画像を95秒で作成し、ComfyUIより約13秒早くできました。このMacでは、どちらも画像1枚に少なくとも1分かかりました。さらに4枚作るのに、InvokeAIでは約6分半、ComfyUIでは約6分45秒かかりました。どちらも既存の画像の変更には約1分かかりました。評価は同じMacで使ったこの2つのアプリだけを比較しています。各アプリに直接リクエストを送ったため、操作への応答速度は測定していません。"
+    },
+    "rev:comfyui:method[0][0]": {
+      "h": "664ec112f2a0",
+      "t": "Midjourneyが対応するパソコンを確認できませんでした。"
+    },
+    "rev:comfyui:method[1][0]": {
+      "h": "b546599e090a",
+      "t": "両方のアプリのドキュメントを確認し、実際に使った人の体験談も読みました。Getでインストールされるのは、変更を加えたComfyUI 0.49.0のコピーで、こちらではテストしていません。"
+    },
+    "rev:comfyui:method[2][0]": {
+      "h": "3e69455ed116",
+      "t": "Midjourneyのプランは購入しておらず、どちらのアプリがプロンプトや参照画像にどれだけ忠実かもテストしていません。"
+    },
+    "rev:comfyui:cred[0].text": {
+      "h": "e4b2c0b53a94",
+      "t": "ComfyUIの画像：AIモデルは使用していません。"
+    },
+    "rev:comfyui:cred[1].text": {
+      "h": "40214e142360",
+      "t": "Midjourneyの画像：旧バージョンで作成。"
+    },
+    "rev:comfyui:compat.heading": {
+      "h": "3e65077d8f98",
+      "t": "Midjourneyの画像をComfyUIで使えますか？"
+    },
+    "rev:comfyui:compat.body": {
+      "h": "e614bec6cb67",
+      "t": "後から作業を再開する可能性があるなら、PNGだけでなく**元の写真とモデルファイルも保存してください**。"
+    },
+    "rev:comfyui:compat.evidence": {
+      "h": "b1764008c2b5",
+      "t": "ComfyUIでワークフローを保存する方法"
+    },
+    "rev:comfyui:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "用意するもの"
+    },
+    "rev:comfyui:compat.table.takeaway": {
+      "h": "23d22eb97984",
+      "t": "Midjourneyからダウンロードした完成画像はComfyUIで編集できますが、手順を自分で組み立て、使うAIモデルも用意する必要があります。"
+    },
+    "rev:comfyui:compat.table.caption": {
+      "h": "2f968d44cf79",
+      "t": "ComfyUI 0.49.0のドキュメントに基づいています。Midjourneyのプランは購入しておらず、Agent-Native版の変更済みコピーもテストしていません。"
+    },
+    "rev:comfyui:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:comfyui:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "できること"
+    },
+    "rev:comfyui:compat.table.row[0].c[0]": {
+      "h": "86c160bdf4fb",
+      "t": "完成画像のみ"
+    },
+    "rev:comfyui:compat.table.row[0].c[1]": {
+      "h": "f8910fc6d5de",
+      "t": "Midjourneyからダウンロードした画像を使って新しい編集を始められますが、再度開けるComfyUIワークフローは含まれていません。"
+    },
+    "rev:comfyui:compat.table.row[1].c[0]": {
+      "h": "d168ccf21c47",
+      "t": "ドキュメントで確認、未テスト"
+    },
+    "rev:comfyui:compat.table.row[1].c[1]": {
+      "h": "68c678714451",
+      "t": "ワークフローPNGをキャンバスにドラッグすると手順が復元されます。元の写真、モデル、追加機能が手元にあることが条件です。"
+    },
+    "rev:comfyui:compat.table.row[2].c[0]": {
+      "h": "87ab7dffe537",
+      "t": "同梱されていません"
+    },
+    "rev:comfyui:compat.table.row[2].c[1]": {
+      "h": "398787a03716",
+      "t": "Agent-Nativeのサンプルではモデルを使いません。文章から画像を生成するには、モデルファイルを別途用意する必要があります。"
+    },
+    "rev:comfyui:story:boxes.heading": {
+      "h": "33d5a3fb43ea",
+      "t": "各ボックスでは何をするの？"
+    },
+    "rev:comfyui:story:boxes.b[0].t[0]": {
+      "h": "33281d0c8920",
+      "t": "左から右へ見ていきます。最初のボックスで蝶の写真を開きます。次の「Upscale Image」というボックスで新しいサイズを設定し、3つ目で結果を表示します。**中央のボックスで幅か高さを変え、Runを押すと画像を作り直せます。**"
+    },
+    "rev:comfyui:story:boxes.b[1].img[0].alt": {
+      "h": "055b97a5afbb",
+      "t": "ComfyUIで蝶の写真を開き、サイズを変更して結果を表示する、3つの接続されたボックス"
+    },
+    "rev:comfyui:story:boxes.b[1].img[0].detail": {
+      "h": "4c80b519de97",
+      "t": "0.49.0"
+    },
+    "rev:comfyui:story:boxes.b[2].t[0]": {
+      "h": "8252bb1bcfca",
+      "t": "この簡単な例は写真のサイズを変えるだけなので、AIモデルは必要ありません。文章から画像を作るには、ボックスとモデルファイルがさらに必要です。"
+    },
+    "rev:comfyui:story:recipe-in-picture.heading": {
+      "h": "b9ef5dbc79eb",
+      "t": "前回の続きから画像を編集できますか？"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
+      "h": "e0c109425100",
+      "t": "PNGにレシピが残っていればできます。**元のファイルも保存してください。**レシピがComfyUIに開かせる写真を指定していても、その写真と、レシピで使うモデルや追加機能が必要です。"
+    },
+    "rev:comfyui:story:many-pictures.heading": {
+      "h": "08ecbefa2d55",
+      "t": "フォルダ内の写真すべてに同じ編集を適用できますか？"
+    },
+    "rev:comfyui:story:many-pictures.b[0].t[0]": {
+      "h": "55f6189648b4",
+      "t": "できます。スクリプトで同じ手順を写真ごとに順番に実行できます。**投稿する前に結果を確認してください。**靴をきれいに見せる正方形の切り抜きでは、ハンドバッグの持ち手が切れてしまうことがあります。"
+    },
+    "rev:comfyui:story:one-area.heading": {
+      "h": "16053d6d4ad9",
+      "t": "画像の一部分だけ変更できますか？"
+    },
+    "rev:comfyui:story:one-area.b[0].t[0]": {
+      "h": "3c6efaf68182",
+      "t": "コートの色を変えたいとします。**マスクエディターでコートを塗りつぶして**範囲を指定します。マスクによってComfyUIに作業範囲を伝えられます。色を変えるには、別の手順も必要です。"
+    },
+    "rev:comfyui:qa[0][0]": {
+      "h": "303b751dadc9",
+      "t": "ComfyUIは本当に無料ですか？"
+    },
+    "rev:comfyui:qa[0][1]": {
+      "h": "bc4690ecbd7c",
+      "t": "はい、自分のパソコンで使うなら無料です。Comfy Cloudのパソコンを使いたい場合は、別途料金がかかります。"
+    },
+    "rev:comfyui:qa[0][2]": {
+      "h": "ed9c9e88c8b4",
+      "t": "ComfyUIの料金"
+    },
+    "rev:comfyui:qa[1][0]": {
+      "h": "6bd2f366ba1a",
+      "t": "自分のMacで動きますか？"
+    },
+    "rev:comfyui:qa[1][1]": {
+      "h": "1c884de63456",
+      "t": "はい。Appleチップ搭載のMacであれば使えます。ComfyUI Desktopには最低8 GBのメモリが必要です。ComfyUIは16 GBを推奨しており、さらに多くのメモリが必要なモデルもあります。"
+    },
+    "rev:comfyui:qa[1][2]": {
+      "h": "05c577e08e31",
+      "t": "ComfyUI Desktopの動作要件"
+    },
+    "rev:comfyui:qa[2][0]": {
+      "h": "4dac99745696",
+      "t": "ノードをつなぐキャンバスを使わないといけませんか？"
+    },
+    "rev:comfyui:qa[2][1]": {
+      "h": "436ae82d8128",
+      "t": "すべての作業で必要なわけではありません。App Modeを使うと、完成したワークフローをフォームにできます。ノードを自分でつながなくても、テキストを変更できます。"
+    },
+    "rev:comfyui:qa[2][2]": {
+      "h": "d54081f1225f",
+      "t": "App Mode"
+    },
+    "rev:comfyui:qa[3][0]": {
+      "h": "1e736a5be3d0",
+      "t": "ComfyUIでクライアントの画像を自分のコンピューターに保存できますか？"
+    },
+    "rev:comfyui:qa[3][1]": {
+      "h": "203b3aec151c",
+      "t": "はい。ローカルモデルならオフラインで作業できます。クラウドモデルを選ぶと、作業内容はサーバーに送信されます。"
+    },
+    "rev:comfyui:qa[3][2]": {
+      "h": "5c1a48900cec",
+      "t": "ComfyUIをオフラインで使う方法"
+    },
+    "orig:midjourney:plans": {
+      "h": "668ed49c7626",
+      "t": "MidjourneyのBasicプランは月額$10、年払いなら$96です。"
+    },
+    "orig:midjourney:guideLink": {
+      "h": "5f2883569e1d",
+      "t": "無料のMidjourney代替サービスと比較"
+    },
+    "orig:midjourney:win.alt": {
+      "h": "af96648210ff",
+      "t": "ガラスのドームと空中庭園がある川沿いの町を描いたMidjourneyの完成画像"
+    },
+    "orig:midjourney:slides[0].alt": {
+      "h": "af96648210ff",
+      "t": "ガラスのドームと空中庭園がある川沿いの町を描いたMidjourneyの完成画像"
+    },
+    "orig:midjourney:slides[1].alt": {
+      "h": "451d1f1fb3a1",
+      "t": "夕暮れの森の丘に建つ城を描いたMidjourneyの完成画像"
+    },
+    "orig:midjourney:slides[1].caption": {
+      "h": "537b4c6184e4",
+      "t": "旧バージョンで作成。"
+    },
+    "orig:midjourney:slides[1].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "Chikorita"
+    },
+    "orig:midjourney:slides[2].alt": {
+      "h": "7beeb6c870b6",
+      "t": "雪の中のふわふわした白い子グマを描いたMidjourneyの完成画像"
+    },
+    "orig:midjourney:slides[2].caption": {
+      "h": "537b4c6184e4",
+      "t": "旧バージョンで作成。"
+    },
+    "orig:midjourney:slides[2].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "Chikorita"
+    },
+    "orig:midjourney:perf.summary": {
+      "h": "fd81fc7d1269",
+      "t": "InvokeAIは最初の画像を95秒で生成し、同じモデルを使ったComfyUIより約13秒早くできました。このMacでは、どちらも1枚の生成に少なくとも1分かかりました。さらに4枚生成するのに、InvokeAIは約6分半、ComfyUIは約6分45秒かかりました。既存の画像を変更する時間は、どちらも約1分でした。評価は同じMacで使ったこの2つのアプリだけを比較したものです。各アプリに直接リクエストを送ったため、操作への反応速度は測定していません。"
+    },
+    "orig:midjourney:perf.scope": {
+      "h": "694dea681fb9",
+      "t": "3種類の作業を各3回行ったときの中央値 · 2026年12月25日"
+    },
+    "orig:midjourney:perf.method": {
+      "h": "edd2e84c3fe2",
+      "t": "2026年12月25日、同じMac mini（M4、10コア、メモリ16 GB、macOS 26.6.2）でInvokeAI 7.0.1とComfyUIの時間を測りました。ComfyUIは、開発元が公開している2026年12月16日時点のコードを使いました。このコードのバージョン表記は0.49.0です。Getボタンでインストールされる改変版ではありません。どちらも同じモデルファイル（Juggernaut XL v9）、同じプロンプト、1024 x 1024のサイズ、各新規画像につき20ステップを使用しました。画像の変更にはどちらも12ステップを使いました。各アプリで各作業を3回ずつ、交互に行い、中央の時間を採用しました。各作業の時間のばらつきは、どのアプリでも2%以内でした。減点なしで、各アプリには作業ごとに0.1秒を加算しています。"
+    },
+    "orig:midjourney:perf.limits": {
+      "h": "a6b22cd56b5d",
+      "t": "最初の画像は、リクエストを送ってから完成画像がディスクに保存されるまでを測定し、モデルの読み込み時間も含めています。アプリを開く時間は測定していません。「さらに4枚」は、新しい画像を続けて4枚生成し、最後のファイルが完成するまでの時間です。「画像の変更」は、指定した画像の新しいバージョンを1枚生成し、ファイルが完成するまでの時間です。画像の変更には、どちらも同じ入力画像を使いました。2つのアプリが生成した画像は設定が同じでも一致しません。見た目の良し悪しは評価していません。InvokeAIは作業中に小さなプレビューを常に表示するため、ComfyUIでも同じ種類のプレビューを有効にしました。起動する前に毎回モデルファイル全体を1度読み込み、もう一方のアプリが先に使ったことで有利にならないようにしました。画像ごとに新しいシードを使い、前の画像を再利用できないようにしました。プロンプトは同じにし、過去のステップを再利用する各アプリ独自の機能は有効のままにしました。ComfyUIのログには、すでに読み込んだプロンプトを再利用したことが記録されています。InvokeAIの記録からは、再利用したかどうか分かりません。テスト中、InvokeAIのウィンドウは開いたままで、ComfyUIはウィンドウなしで実行しました。その影響の大きさは測定していません。それ以外の設定は、各アプリの初期設定のままにしました。InvokeAIはアカウントを使わず、シングルユーザーモードで実行しました。"
+    },
+    "orig:midjourney:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "測定方法とすべての実行結果"
+    },
+    "hl:comfyui[0].text": {
+      "h": "f872d1a0c12f",
+      "t": "…使い方に慣れれば、なかなか良いインターフェースだと思います。迷ったら、まずワークフローをコピーして貼り付けてみてください。"
+    },
+    "hl:comfyui[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:comfyui[1].text": {
+      "h": "de0458251f0c",
+      "t": "最近ComfyUIを使っていたら、ドキュメントにノード設定のスクリーンショットをドラッグして読み込むよう書いてありました。信じられませんでしたが、ちゃんと動きました。"
+    },
+    "hl:comfyui[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "hl:comfyui[2].text": {
+      "h": "2dda1759d981",
+      "t": "ComfyUIでFlux2をローカル実行するのが気に入っています。"
+    },
+    "hl:comfyui[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:comfyui[3].text": {
+      "h": "e4091a16e312",
+      "t": "ComfyUIで初期設定のz-imageワークフローを使ったところ、画像1枚の生成に399秒かかりました。その間、コンピューターがフリーズし、AirPodsの音声も途切れました。"
+    },
+    "hl:comfyui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "hl:comfyui[4].text": {
+      "h": "947b8a139375",
+      "t": "不満を言うと、普通のサイズの画面とトラックパッドでComfyUIを使うのは、とにかくとても難しいです。"
+    },
+    "hl:comfyui[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "gr:reviews/comfyui:ComfyUI:Compatibility.s": {
+      "h": "ddde4f8d3b4a",
+      "t": "完成したMidjourneyの画像にはComfyUIのワークフローが含まれません。プロンプトや参照画像をどの程度引き継げるかはテストしていません。"
+    },
+    "gr:reviews/comfyui:ComfyUI:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/comfyui:Midjourney:Features.s": {
+      "h": "6a993cac6cf6",
+      "t": "比較するMidjourneyの14機能のうち5つを確認できなかったため、機能の評価はありません。"
+    },
+    "gr:reviews/comfyui:Midjourney:Features.st": {
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "gr:reviews/comfyui:Midjourney:Overall.s": {
+      "h": "6a993cac6cf6",
+      "t": "比較するMidjourneyの14機能のうち5つを確認できなかったため、機能の評価はありません。"
+    },
+    "gr:reviews/comfyui:Midjourney:Overall.st": {
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "gr:reviews/comfyui:Midjourney:Compatibility.s": {
+      "h": "ddde4f8d3b4a",
+      "t": "完成したMidjourneyの画像にはComfyUIのワークフローが含まれません。プロンプトや参照画像をどの程度引き継げるかはテストしていません。"
+    },
+    "gr:reviews/comfyui:Midjourney:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/comfyui:Midjourney:Development.s": {
+      "h": "d12144062f3d",
+      "t": "Midjourneyアプリの更新履歴を、日付入りの完全な記録として確認できませんでした。"
+    },
+    "gr:reviews/comfyui:Midjourney:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:reviews/comfyui:Midjourney:Performance.s": {
+      "h": "db9b34e49aca",
+      "t": "Midjourneyは自社サーバーで画像を生成し、ComfyUIは通常コンピューター上で動作するため、生成時間を比べても、主にマシンの違いを比べることになります。"
+    },
+    "gr:reviews/comfyui:Midjourney:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "現時点ではテストできません"
+    }
+  }
+}

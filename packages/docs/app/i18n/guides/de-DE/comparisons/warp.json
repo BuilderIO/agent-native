@@ -372,102 +372,6 @@
       "h": "c4f6f318ecd8",
       "t": "iTerm2-Bild: braucht Shell-Integration."
     },
-    "orig:warp:plans": {
-      "h": "3780f1b84c94",
-      "t": "Das Terminal von Warp ist kostenlos. Der Build-Tarif, mit enthaltener KI-Nutzung, kostet $20 pro Monat oder $18 pro Monat bei jährlicher Zahlung. Geprüft im Dezember 2026."
-    },
-    "orig:warp:guideLink": {
-      "h": "6cf963135322",
-      "t": "Warp-Alternativen ansehen"
-    },
-    "orig:warp:slides[0].alt": {
-      "h": "d71ec782ea31",
-      "t": "Warp hebt den Befehl cat bakery-notes.txt und seine Ausgabe neben dem geöffneten Blockmenü hervor"
-    },
-    "orig:warp:slides[1].alt": {
-      "h": "b90a070ba56b",
-      "t": "Ein Find-Befehl umbricht in Warps Textfeld unter den bakery notes auf eine zweite Zeile"
-    },
-    "orig:warp:ch[0].fit": {
-      "h": "aedd196adac1",
-      "t": "für Menschen, die im Terminal auf Mac oder Linux leben"
-    },
-    "orig:warp:ch[1].fit": {
-      "h": "c4117b38f8ed",
-      "t": "für ein Terminal über Mac, Linux und Windows hinweg"
-    },
-    "orig:warp:perf.summary": {
-      "h": "d49a2e431c64",
-      "t": "Ghostty arbeitete sich in etwa einer Minute durch ein riesiges Serverlog. Warp brauchte über sechs Minuten. Ghostty beendete auch die farbige Ausgabe und den japanischen Text früher, alles im Vollbildmodus ohne Scrollback."
-    },
-    "orig:warp:perf.scope": {
-      "h": "7e2b39bc003a",
-      "t": "Drei Jobs, je drei Runden auf einem gemieteten Mac mini."
-    },
-    "orig:warp:perf.method": {
-      "h": "8b296f1c4bdd",
-      "t": "23. Dezember 2026 · Wir maßen, wie lange jedes Terminal brauchte, um sich durch drei riesige Textströme zu arbeiten: ein Serverlog mit etwa 403 Millionen Zeilen (31.8 GB), farbige Testausgabe (6.8 GB) und eine japanische Produktliste (12.9 GB). Beide liefen im Vollbildmodus, wo das Terminal frühere Zeilen nicht behält, um zurückzuscrollen. Warp zeigt Ausgabe normalerweise in Blöcken, und das haben wir nicht gemessen. Wir haben kurze Ausgaben, Tippen, Scrollen oder Starten nicht gemessen. Wir haben diese Tests auf einem gemieteten Mac ausgeführt, nicht auf einem unserer eigenen: ein Mac mini mit M4, 16 GB, macOS 26.6.2. Warp 0.2026.12.16.08.18.00 und Ghostty 1.4.0, abgemeldet. Drei Runden, abwechselnd zuerst. Jede Zeit läuft vom ersten gesendeten Text bis zur Antwort des Terminals nach der letzten Zeile, was kein fertiges Bild auf dem Bildschirm verspricht. Beide Apps hatten denselben Textbereich, 128 Spalten mal 47 Zeilen. Dafür haben wir Warps Tab-Seitenleiste versteckt und seine Fenstergröße eingestellt; sein Fenster war 63 Pixel höher. Eine Runde wurde für beide Apps verworfen und wiederholt, weil macOS während der Runde Aktivität in seinen Mitteilungen aufzeichnete. Übung wurde nach einem Fehler in unserer Methode wiederholt."
-    },
-    "orig:warp:perf.limits": {
-      "h": "bb2f3b0a872b",
-      "t": "macOS zeichnete während der dritten gezählten Runde Aktualisierungsaktivität auf. Unsere Aufzeichnungen zeigen nicht, während welchen Jobs. Warp öffnete standardmäßig mit einem zweiten, untätigen Tab. Wir haben die Prozessor-Nutzung dieses Tabs nicht separat gemessen. Eine frühere Serie von drei Runden wurde verworfen, bevor jemand ihre Zeiten las, weil zwei macOS-Mitteilungen eine Ecke von Warps Textbereich überlagerten."
-    },
-    "orig:warp:perf.evidence": {
-      "h": "951bf020461f",
-      "t": "Alle Terminalzeiten ansehen"
-    },
-    "orig:warp:perf.short[d13fe89e6130]": {
-      "h": "5d6f6973ac58",
-      "t": "Serverlog"
-    },
-    "orig:warp:perf.short[5fa9be506336]": {
-      "h": "36554d621d22",
-      "t": "Farbige Testausgabe"
-    },
-    "orig:warp:perf.short[332169e4a632]": {
-      "h": "a11eea1593a6",
-      "t": "Japanischer Text"
-    },
-    "orig:warp:st:ghostty-output.heading": {
-      "h": "d3a151668403",
-      "t": "Kann ein Teammitglied das Ergebnis lesen, ohne den Befehl auszuführen?"
-    },
-    "orig:warp:st:ghostty-output.body": {
-      "h": "ab456702eb7a",
-      "t": "**Warp kann einen Befehl und seine Ausgabe auf eine Seite bringen, die jeder mit dem Link lesen kann.** Prüfen Sie die Ausgabe zuerst auf private Details. In Ghostty lässt die Shell-Integration Sie die Ausgabe eines Befehls auswählen und kopieren, um sie selbst zu senden."
-    },
-    "orig:warp:st:ghostty-output.img[0].alt": {
-      "h": "55c06dc392eb",
-      "t": "Die Ausgabe eines Git-Logs in Ghostty, mit grünen und roten Markierungen neben jeder geänderten Datei und der Eingabeaufforderung unten"
-    },
-    "orig:warp:st:ghostty-output.credit[0]": {
-      "h": "949b2bad4e06",
-      "t": "Quellen: "
-    },
-    "orig:warp:st:ghostty-output.credit[1]": {
-      "h": "243c86238fe1",
-      "t": "Ausgabe in Ghostty auswählen"
-    },
-    "orig:warp:st:ghostty-output.credit[2]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "orig:warp:st:ghostty-output.credit[3]": {
-      "h": "e97b7d3d6d64",
-      "t": "Mit Farben kopieren in Ghostty"
-    },
-    "orig:warp:st:ghostty-output.credit[4]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "orig:warp:st:ghostty-output.credit[5]": {
-      "h": "de18a6c007bd",
-      "t": "Einen Block aus Warp teilen"
-    },
-    "orig:warp:st:ghostty-output.credit[6]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
     "cmp:warp:gridIntro": {
       "h": "0113090845d9",
       "t": "**Ein sichtbarer Link zu Ihrer Ausgabe ist der Verlust, den keine Alternative abdeckt.** Ghostty kann Ausgabe in eine Datei speichern. iTerm2 lässt Sie die Ausgabe eines Befehls auswählen oder einen Link senden, der eine andere Person einlädt, den Befehl auszuführen. Ghostty und iTerm2 geben nicht jedem Befehl Warps Block und Textfeld. Wenn Sie meist kurze Befehle ausführen, bemerken Sie es vielleicht nicht. Wenn Sie Ihren Tag damit verbringen, Ergebnisse an andere Menschen weiterzugeben, werden Sie es bemerken."
@@ -477,16 +381,16 @@
       "t": "**Wechseln Sie zu Ghostty**, wenn Sie Warps KI ausgeschaltet haben, ein ruhiges Terminal ohne Konto möchten oder bereits einen Coding-Agenten wie Claude Code darin betreiben. Ghostty läuft auch auf Linux.\n\n**Wechseln Sie zu iTerm2**, wenn Sie auf einem Mac sind und anklickbare Einstellungen, Befehlsverlauf mit Vorschlägen beim Tippen und optionale KI mit Ihrem eigenen Schlüssel möchten.\n\n**Bleiben Sie bei Warp**, wenn Sie Blöcke jeden Tag nutzen, die Ausgabe selbst mit einem Team teilen, lange Befehle in seinem Textfeld schreiben oder auf Windows arbeiten."
     },
     "cmp:warp:method": {
-      "h": "d4d2fb07faba",
-      "t": "Versionen. Ghostty 1.4.0 auf einem M2 Pro Mac und Warp Stable, Dezember 2026. Funktionen und Preise stammen von den eigenen Seiten jedes Produkts, gelesen am 22. Dezember 2026. Wir haben Ghostty selbst genutzt und alle drei Terminals auf einem gemieteten Mac zeitlich gemessen. Was wir über Warps Funktionen sagen, stammt von seinem Hersteller und seinen Nutzern.\n\nFunktionspunktzahl. Ein Punkt für unterstützt, ein halber für teilweise oder einen funktionierenden Mod, keiner für fehlend, über 13 Zeilen. Warp erreicht 12.5. Ghostty erreicht 8.5. iTerm2 erreicht 8. iTerm2 wurde am 24. Dezember 2026 aus der Dokumentation und dem Code seines Herstellers hinzugefügt.\n\nKompatibilität. Es gibt keine Projektdatei zum Austauschen. Wir haben nicht bewertet, wie gut Themes, Tastenkürzel und Einstellungen herüberkommen.\n\nNutzer-Feedback. Die Quellen jeder App sind mit ihren Berichten aufgeführt. Wir haben die 40 aus erster Hand stammenden Meinungen, die für die Bewertung des Nutzer-Feedbacks für iTerm2 nötig sind, noch nicht überprüft. Ein positiver Bericht ist einen Punkt wert und ein gemischter einen halben.\n\nEntwicklung. Die Anzahl der Monate mit einer datierten öffentlichen Veröffentlichung, von den letzten 12 vollen Monaten, oder jedem vollen Monat seit der ersten Veröffentlichung, wenn das kürzer ist. Warp hatte Veröffentlichungen in 12 von 12 Monaten. Ghostty hatte sie in 2, März und Oktober 2026. iTerm2 hatte datierte stabile Builds in 7 der letzten 12 vollen Monate: Februar, März, April, Juni, September, Oktober und November 2026. Ghosttys öffentlicher Code änderte sich jeden Monat von Juni durch November 2026.\n\nBilder. Wir haben beide Warp-Bilder selbst auf einem gemieteten Mac aufgenommen, während wir abgemeldet waren. Die Bilder von Ghostty sind unsere, und das Repository darin ist Git, GPL Version 2. Wir haben beide iTerm2-Bilder selbst auf einem gemieteten Mac in Version 3.7.10 aufgenommen. Das Shop-Projekt darin und sein Autor sind erfunden.\n\nClaude entwarf diesen Leitfaden, GPT bearbeitete ihn, und Gemini- und Muse-Modelle halfen, die Nutzerbewertungen zu sortieren. Ihre Hersteller, Anthropic, OpenAI, Google und Meta, stellen alle Coding-Agenten her, die mit dem in Warp konkurrieren."
+      "h": "faf291f7590e",
+      "t": "Versionen. Ghostty 1.4.0 auf einem Mac mit M2 Pro und Warp Stable, Dezember 2026. Funktionen und Preise stammen von den jeweiligen Produktseiten, die wir am 22. Dezember 2026 gelesen haben. Ghostty haben wir selbst verwendet und alle drei Terminals auf einem gemieteten Mac zeitlich gemessen. Unsere Angaben zu den Funktionen von Warp stammen vom Hersteller und von Nutzern.\n\nFunktionsbewertung. Ein Punkt für unterstützt, ein halber für teilweise unterstützt oder ein funktionierendes Mod, null für nicht vorhanden, in 13 Kategorien. Warp erreicht 12.5 Punkte. Ghostty erreicht 8.5 Punkte. iTerm2 erreicht 8 Punkte. iTerm2 haben wir am 24. Dezember 2026 anhand der Dokumentation und des Codes des Herstellers ergänzt.\n\nKompatibilität. Ghostty 1.4.0 lud auf einem M4 Mac mit macOS 27.2 alle 20 von 20 veröffentlichten Farbdesigns mit den richtigen Farben. Wir änderten den Hintergrund und luden jedes Design neu. Die Textfarbe und alle 16 Terminalfarben blieben gleich. Wir prüften die Einstellungen von Ghostty mit dem Befehl show-config. Tastenkürzel oder Einstellungen von Warp haben wir nicht übertragen.\n\nNutzer-Feedback. Die Quellen zu jeder App sind bei den jeweiligen Berichten aufgeführt. Für eine Bewertung des Feedbacks sind 10 Erfahrungsberichte aus erster Hand nötig. Ein positiver Bericht zählt einen Punkt, ein gemischter einen halben.\n\nEntwicklung. Die Anzahl der Monate mit einer datierten öffentlichen Veröffentlichung in den letzten 12 vollen Monaten oder in jedem vollen Monat seit der ersten Veröffentlichung, falls dieser Zeitraum kürzer ist. Warp hatte in 12 von 12 Monaten Veröffentlichungen. Ghostty hatte sie in 2 Monaten, März und Oktober 2026. iTerm2 hatte in 7 der letzten 12 vollen Monate datierte stabile Builds: Februar, März, April, Juni, September, Oktober und November 2026. Der öffentliche Code von Ghostty änderte sich jeden Monat von Juni bis November 2026.\n\nBilder. Beide Warp-Bilder haben wir selbst auf einem gemieteten Mac aufgenommen, während wir abgemeldet waren. Die Ghostty-Bilder stammen von uns, und das darin gezeigte Repository ist Git, GPL Version 2. Beide iTerm2-Bilder haben wir selbst auf einem gemieteten Mac mit Version 3.7.10 aufgenommen. Das darin gezeigte Shop-Projekt und sein Autor sind erfunden.\n\nClaude hat diesen Leitfaden entworfen, GPT hat ihn bearbeitet und Modelle von Gemini und Muse haben beim Sortieren der Nutzerbewertungen geholfen. Ihre Hersteller Anthropic, OpenAI, Google und Meta entwickeln alle Programmieragenten, die mit dem in Warp enthaltenen Agenten konkurrieren."
     },
     "cmp:warp:row:edit-commands.note": {
       "h": "e3899d208056",
       "t": "In Ghostty bewegt ein einfacher Klick den Cursor von selbst in Fish 4.1 oder später und Nushell 0.111 oder später. In anderen Shells hängt es von Ghosttys Shell-Integration ab. In iTerm2 gibt Ihnen Auto Composer ein Mac-Textfeld zum Bearbeiten des Befehls, aber es erfordert Shell-Integration. Sonst ist das Bearbeiten Ihre Shells, und Sie können Option-Klick einschalten, um den Cursor zu bewegen."
     },
     "cmp:warp:row:suggestions.note": {
-      "h": "3b3bbf544223",
-      "t": "Warp schlägt Befehle vor und vervollständigt sie beim Tippen. In Ghostty kann eine Shell wie Fish dies tun. Wir haben nicht bestätigt, ob Ghostty es selbst tut. iTerm2 kann Befehle aus Ihrem Verlauf vorschlagen, aber erst, sobald Sie seine Shell-Integration installieren."
+      "h": "74ca4a3427f3",
+      "t": "Warp schlägt Befehle vor und vervollständigt sie während der Eingabe. Ghostty selbst kann das nicht; eine Shell wie Fish kann in beiden Terminals Befehle vorschlagen. iTerm2 kann Befehle aus Ihrem Verlauf vorschlagen, aber erst, nachdem Sie die Shell-Integration installiert haben."
     },
     "cmp:warp:row:command-blocks.note": {
       "h": "b4109cbdb0ed",
@@ -709,16 +613,16 @@
       "t": "Nicht bewertet"
     },
     "gr:alternatives/warp:iTerm2:Compatibility.s": {
-      "h": "aaa748f6636f",
-      "t": "Alle drei führen dieselben Shell-Befehle aus. Wir haben nicht bewertet, wie gut Themes, Tastenkürzel und Einstellungen herüberkommen."
+      "h": "cad5148becbd",
+      "t": "Auf unserem Test-Mac konnten wir die Menüs von iTerm2 nicht verwenden, um alle 18 Farben in jedem Design zu prüfen."
     },
     "gr:alternatives/warp:iTerm2:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
     },
     "gr:alternatives/warp:iTerm2:User feedback.s": {
-      "h": "a7453eaca0b9",
-      "t": "Wir haben die 40 aus erster Hand stammenden Meinungen, die für die Bewertung des Nutzer-Feedbacks für iTerm2 nötig sind, noch nicht überprüft."
+      "h": "a41389d46c4b",
+      "t": "Wir haben die 10 Erfahrungsberichte aus erster Hand, die für eine Bewertung des Nutzer-Feedbacks zu iTerm2 nötig sind, nicht überprüft."
     },
     "gr:alternatives/warp:iTerm2:User feedback.st": {
       "h": "a1854e1350e4",

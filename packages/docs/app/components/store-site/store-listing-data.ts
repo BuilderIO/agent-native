@@ -66,7 +66,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   immich: {
     alternative: "Google Photos",
     overview:
-      "Browse a private library of photos and videos on Linux x64. Immich keeps the library on this computer.",
+      "Organize photos and videos on one Linux computer with Docker and a 64-bit Intel or AMD processor. Choose the full server version for phone backups.",
     features: [
       "Browse photos on a timeline",
       "Group photos into albums",

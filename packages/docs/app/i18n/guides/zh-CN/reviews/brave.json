@@ -1,0 +1,540 @@
+{
+  "units": {
+    "rev:brave:title": {
+      "h": "96d3bf12df9d",
+      "t": "Brave Browser 评测（2027）：值得从 Chrome 切换吗？"
+    },
+    "rev:brave:desc": {
+      "h": "c4864ca7decb",
+      "t": "如果您是 Chrome 用户，想要内置广告拦截并继续使用 Chrome Web Store，Brave 很适合您。如果您依赖 Google 在设备间同步数据，可以继续使用 Chrome。"
+    },
+    "rev:brave:edition": {
+      "h": "1798002edeb1",
+      "t": "2026年12月 · Mac 版 Brave 1.101.67 · 依据官方文档，并参考我们对 1.101.68 进行的速度测试"
+    },
+    "rev:brave:intro": {
+      "h": "fe6ba23a0b63",
+      "t": "Brave 为 Chrome 用户提供内置广告拦截功能。不过，若要通过 Brave Sync 与手机共享标签页和密码，您需要在两台设备上都安装 Brave。"
+    },
+    "rev:brave:v.intro": {
+      "h": "bf7441191557",
+      "t": "**如果您想少看些广告，也喜欢 Chrome 的使用方式，Brave 值得一试。**将它设为默认浏览器前，先在电脑上打开一个网页，看看能否在手机上接着浏览。仅登录 Google 还不够。"
+    },
+    "rev:brave:v.good[0]": {
+      "h": "383dc2b79a25",
+      "t": "**广告拦截开箱即用。**Shields 无需设置即可拦截第三方广告和跟踪器。"
+    },
+    "rev:brave:v.good[1]": {
+      "h": "efb7b182cb0e",
+      "t": "**您仍然可以使用完整的 uBlock Origin。**Chrome 已无法运行它，而 Brave 在扩展程序设置中保留了自己的版本，可与 Chrome Web Store 中的扩展搭配使用，提供更精细的控制。"
+    },
+    "rev:brave:v.good[2]": {
+      "h": "cb266c26f7c8",
+      "t": "**您可以导入书签。**Brave 的文档介绍了如何从 Chrome 导入书签。检查常用网站时，可以先保留两个浏览器。"
+    },
+    "rev:brave:v.good[3]": {
+      "h": "1a8ddc064137",
+      "t": "**无需账号，手机也能跟上。**在手机上安装 Brave，再用私人代码关联设备。Brave 表示，这样可以同步书签、密码和打开的标签页。"
+    },
+    "rev:brave:v.bad[0]": {
+      "h": "32f3f07b899d",
+      "t": "**起始页上仍可能出现广告。**有人表示这正是他们离开的原因。加密货币钱包和奖励计划默认关闭，只有您主动开启才会启用。"
+    },
+    "rev:brave:v.bad[1]": {
+      "h": "42646f2b0a0e",
+      "t": "**有些网站会要求额外验证。**一位用户表示，以前能直接打开的网站现在会要求他们证明自己不是机器人。"
+    },
+    "rev:brave:v.bad[2]": {
+      "h": "0e63101752b2",
+      "t": "**您的 Google Account 无法让两个浏览器保持同步。**将 Brave 设为主浏览器前，请确认您能登录工作中使用的网站。"
+    },
+    "rev:brave:v.bad[3]": {
+      "h": "c0305b399838",
+      "t": "**标签页组的用途有限。**您可以为标签页组命名，并将它们放在顶部或侧边。如果您想为每个项目单独划分空间，可以看看 Zen。"
+    },
+    "rev:brave:choice": {
+      "h": "e08cc72466cb",
+      "t": "一款免费的开源浏览器，使用方式类似 Chrome，并内置广告拦截功能"
+    },
+    "rev:brave:reason": {
+      "h": "28d579500d3f",
+      "t": "Brave 默认拦截第三方广告，也支持 Chrome 扩展程序。"
+    },
+    "rev:brave:slides[0].alt": {
+      "h": "77c9ffa1c576",
+      "t": "Brave 中一页虚构的 Harbor 野餐笔记。页面向下滚动，掠过彩色卡片后停顿片刻，再滚回顶部。"
+    },
+    "rev:brave:slides[0].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "Brave 中一页虚构的 Harbor 野餐笔记。页面向下滚动，掠过彩色卡片后停顿片刻，再滚回顶部。"
+    },
+    "rev:brave:headline": {
+      "h": "7a46078a3a15",
+      "t": "从 Chrome 可以保留哪些内容？"
+    },
+    "rev:brave:body": {
+      "h": "d3e35f5ecd0b",
+      "t": "**您的标签页组在 Brave 中看起来可以和 Chrome 差不多。**和 Chrome 一样，您可以为标签页组命名、将标签页移到侧边栏，或并排显示两个页面。"
+    },
+    "rev:brave:result": {
+      "h": "d9b705a72b16",
+      "t": "Brave 表示，您可以从 Chrome Web Store 安装扩展程序。迁移整个配置前，先试试您常用的扩展。"
+    },
+    "rev:brave:snag": {
+      "h": "2297df2ec097",
+      "t": "Brave 不会通过您的 Google Account 同步密码或标签页。它使用自己的同步服务。"
+    },
+    "rev:brave:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:brave:tradeoff": {
+      "h": "1ac0cd87e221",
+      "t": "**最大的区别在于安装广告拦截器之前会发生什么。**Chrome 会过滤最具侵扰性的广告。Shields 默认拦截第三方广告和跟踪器。"
+    },
+    "rev:brave:takeaway": {
+      "h": "0741099b928b",
+      "t": "**如果您喜欢 Chrome 的布局并想少看些广告，可以试试 Brave。**在确认能登录常用网站和工作网站之前，先保留 Chrome。如果公司管理着您的 Chrome，或者您希望手机和电脑继续通过 Google 共享标签页，可以继续使用 Chrome。\n\n如果您想为每个项目单独划分空间，并且能使用 Firefox 附加组件，可以试试 Zen。"
+    },
+    "rev:brave:feedback": {
+      "h": "2f465d2421f3",
+      "t": "这篇评测将 Brave 与 Google Chrome 进行比较。Arc 指南使用的是另一套检查清单。"
+    },
+    "rev:brave:perf": {
+      "h": "0392e07bbe1e",
+      "t": "Zen 绘制缩略图页面的速度是 Chrome 和 Brave 的三倍多。它也最先完成了长篇手册和大表格的测试。尽管评分等级不同，Chrome 和 Brave 在这三项测试中的表现都很接近。"
+    },
+    "rev:brave:method[0][0]": {
+      "h": "0d2d29699dbc",
+      "t": "最后更新于2026年12月。我们根据浏览器文档和发行说明，对比了 Mac 版 Brave 1.101.67 和 Google Chrome 159.0.8154.113。\n\n关于导入书签、同步设备和拦截广告的说明来自 Brave。我们没有使用 Netflix 账号验证播放情况。"
+    },
+    "rev:brave:method[1][0]": {
+      "h": "36e091155fba",
+      "t": "本页的用户评价由 Gemini 模型协助整理。该模型的开发者 Google 也开发了 Google Chrome。"
+    },
+    "rev:brave:method[2][0]": {
+      "h": "c6255beb4b62",
+      "t": "Google Chrome 是 Google LLC 的商标。本评测未经 Google 认可，也与 Google 没有任何关联。"
+    },
+    "rev:brave:cred[0].text": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "rev:brave:cred[1].text": {
+      "h": "2a3cf956b3d0",
+      "t": "Brave 的 Shields 面板显示拦截数为 0，因为这是我们自己的测试页面。"
+    },
+    "rev:brave:compat.heading": {
+      "h": "778f0f17cfb3",
+      "t": "从 Chrome 迁移"
+    },
+    "rev:brave:compat.body": {
+      "h": "c331f34fd633",
+      "t": "**在 Brave 中打开已保存的网站并确认可以登录之前，请保留 Chrome。**"
+    },
+    "rev:brave:compat.evidence": {
+      "h": "a732a82b4c33",
+      "t": "Google 关于导出密码的操作说明"
+    },
+    "rev:brave:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "迁移内容"
+    },
+    "rev:brave:compat.table.takeaway": {
+      "h": "69253ca8f5ac",
+      "t": "您的 Google Account 不会将密码和标签页带到 Brave，因此切换前请做好准备。"
+    },
+    "rev:brave:compat.table.caption": {
+      "h": "4c935c30d17a",
+      "t": "依据 Brave 1.101.67 和 Google Chrome 文档；我们没有尝试迁移 Chrome 配置文件。"
+    },
+    "rev:brave:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:brave:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:brave:compat.table.row[0].c[0]": {
+      "h": "8c53bee43430",
+      "t": "文档说明支持导入"
+    },
+    "rev:brave:compat.table.row[0].c[1]": {
+      "h": "5c693c8c0f11",
+      "t": "Brave 的文档称可以导入 Chrome 书签；我们没有测试导入过程。"
+    },
+    "rev:brave:compat.table.row[1].c[0]": {
+      "h": "d168ccf21c47",
+      "t": "文档有说明，未测试"
+    },
+    "rev:brave:compat.table.row[1].c[1]": {
+      "h": "360acbc2d208",
+      "t": "Brave 表示，您可以从 Chrome Web Store 安装扩展程序。它还提供自己的 uBlock Origin 版本。"
+    },
+    "rev:brave:compat.table.row[2].c[0]": {
+      "h": "ff52fa105c22",
+      "t": "从 Chrome 导出"
+    },
+    "rev:brave:compat.table.row[2].c[1]": {
+      "h": "4794c96a9eac",
+      "t": "Google 的指南介绍了如何从 Chrome 导出密码。任何打开该文件的人都能读取其中的密码，因此用完后请删除文件。"
+    },
+    "rev:brave:compat.table.row[3].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "不支持"
+    },
+    "rev:brave:compat.table.row[3].c[1]": {
+      "h": "9713d7b8a4ad",
+      "t": "Brave 使用自己的私人同步代码，而非 Google；要共享标签页和密码，请在手机上安装 Brave。"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.heading": {
+      "h": "e0ad109b6952",
+      "t": "我可以把 Chrome 中的所有内容都带过来吗？"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
+      "h": "f62a7c101105",
+      "t": "不能全部带过来。Brave 的文档介绍了如何导入书签，以及如何从 Chrome Web Store 安装扩展程序。\n\n**您的 Google Account 无法让两个浏览器保持同步**。要与手机共享标签页和密码，请在手机上安装 Brave，再用私人同步代码关联设备。"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
+      "h": "68785a721717",
+      "t": "试用期间可以继续使用 Chrome。先从几个每天常用的网站开始，确认可以登录，并检查密码管理器是否正常工作。"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.heading": {
+      "h": "f7aab2348dd4",
+      "t": "它能否无需设置就拦截广告？"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
+      "h": "24ab24cb1846",
+      "t": "**无需额外安装任何东西。**Shields 默认拦截第三方广告和跟踪器。点击地址栏中的狮子图标，即可查看它在当前页面拦截了哪些内容。\n\nBrave 自带的起始页上仍可能出现广告。"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].alt": {
+      "h": "24924880501c",
+      "t": "Brave 打开 Shields 面板并覆盖在本地 Larkhollow Journal 页面上，显示 Shields 已启用，拦截的跟踪器、广告等数量为 0"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].detail": {
+      "h": "106bd5433860",
+      "t": "Shields 已启用"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].alt": {
+      "h": "46833aaba8a3",
+      "t": "Brave 打开 Shields 高级选项并覆盖在本地 Larkhollow Journal 页面上，显示跟踪器和广告、HTTPS 升级、脚本、指纹识别及第三方 Cookie 的控制选项"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].detail": {
+      "h": "9443ff69463e",
+      "t": "高级选项"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].t[0]": {
+      "h": "88d8b3b41d9a",
+      "t": "如果页面无法正常使用，请针对该网站关闭 Shields 后再试。高级选项可以让您一次调整一项设置，例如脚本或第三方 Cookie。\n\n如果您需要更多控制，Brave 还提供自己的 uBlock Origin 版本，Chrome 已无法运行该扩展。"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
+      "h": "4fd522c2f398",
+      "t": "一位 Brave 用户发现，浏览网页时遇到的中断变多了。他写道："
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[1]": {
+      "h": "7e6d88d73c57",
+      "t": "“以前不会向我显示验证码和 Cloudflare 防护页面的许多网站，现在开始频繁弹出这些内容。”"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.heading": {
+      "h": "6715b3dc8346",
+      "t": "我必须使用加密货币功能吗？"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[0].t[0]": {
+      "h": "f4b6861fbb1d",
+      "t": "不会。Brave 表示，钱包和奖励计划会保持关闭，直到您主动开启。"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[0]": {
+      "h": "cb34d10fc239",
+      "t": "一位用户说，关闭不需要的附加功能只花了"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[1]": {
+      "h": "394f2c2d4b54",
+      "t": "“大概 20 秒”"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[2].t[0]": {
+      "h": "45fe48114449",
+      "t": "**浏览器本身仍可能显示广告。**一位用户因为起始页上的广告离开了 Brave。"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.heading": {
+      "h": "a54e54b30dc7",
+      "t": "可以把标签页放到侧边吗？"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[0].t[0]": {
+      "h": "4ab7198c895a",
+      "t": "**您可以试试侧边栏，不必永久放弃顶部标签栏。**Brave 支持切换回来。Chrome 也提供这两种布局，所以仅凭垂直标签页，不太值得更换浏览器。"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[1].img[0].alt": {
+      "h": "8fd3b09a2b2a",
+      "t": "Brave 左侧边栏中显示五个标签页，页面是虚构的 Larkhollow Journal，配有湖泊、山峰和海岸灯塔的照片"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[0]": {
+      "h": "f22fb44b5cc8",
+      "t": "如果您想为每个项目分别设置一组标签页，请参阅"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[1]": {
+      "h": "f4eb42636513",
+      "t": "Zen 评测"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:brave:qa[0][0]": {
+      "h": "c79ac0535f03",
+      "t": "Brave 会通过 Google 同步吗？"
+    },
+    "rev:brave:qa[0][1]": {
+      "h": "cfd7c3f61cde",
+      "t": "不会。Brave 使用自己的同步功能来同步书签、密码和打开的标签页，通过私密代码关联设备，而不是使用 Google 账号。"
+    },
+    "rev:brave:qa[0][2]": {
+      "h": "be1c23558fab",
+      "t": "Brave Sync 的工作方式"
+    },
+    "rev:brave:qa[1][0]": {
+      "h": "231bac2adf15",
+      "t": "如何迁移 Chrome 中保存的密码？"
+    },
+    "rev:brave:qa[1][1]": {
+      "h": "06bf2ae5f64a",
+      "t": "在 Chrome 的密码管理器中将已保存的密码导出为纯文本文件，再导入 Brave，然后立即删除该文件，因为任何人打开它都能看到所有密码。"
+    },
+    "rev:brave:qa[1][2]": {
+      "h": "a732a82b4c33",
+      "t": "Google 导出密码的步骤"
+    },
+    "rev:brave:qa[2][0]": {
+      "h": "a42981acb529",
+      "t": "Brave 会屏蔽哪些广告？"
+    },
+    "rev:brave:qa[2][1]": {
+      "h": "2e78c8c32aab",
+      "t": "Shields 默认会屏蔽第三方广告和跟踪器。并非所有广告都会消失：一位用户因为起始页上的广告离开了 Brave。"
+    },
+    "rev:brave:qa[2][2]": {
+      "h": "a9fd1524e655",
+      "t": "Brave Shields 的工作方式"
+    },
+    "rev:brave:qa[3][0]": {
+      "h": "10ec572c9bbc",
+      "t": "我的 Chrome 扩展程序能用吗？"
+    },
+    "rev:brave:qa[3][1]": {
+      "h": "04c2f6bb8118",
+      "t": "**据 Brave 介绍，您可以从 Chrome 网上应用店安装扩展程序。**我们没有测试具体的扩展程序。请确认您工作中使用的扩展程序是否可用，尤其是密码管理器。"
+    },
+    "rev:brave:qa[3][2]": {
+      "h": "148dd6e284c7",
+      "t": "Brave 与 Chrome 的对比"
+    },
+    "rev:brave:qa[4][0]": {
+      "h": "dd6cda23fa25",
+      "t": "Netflix 能用吗？"
+    },
+    "rev:brave:qa[4][1]": {
+      "h": "f13d4ea3627c",
+      "t": "Brave 会提示安装 Widevine，这是受保护视频所需的附加组件。我们没有使用 Netflix 账号测试播放。"
+    },
+    "rev:brave:qa[4][2]": {
+      "h": "49309385a3e5",
+      "t": "Brave 关于安装 Widevine 的说明"
+    },
+    "rev:brave:rep:fb[0].love": {
+      "h": "9e6e50514c6f",
+      "t": "**他们几乎不用费心操心这件事。**"
+    },
+    "rev:brave:rep:fb[0].miss": {
+      "h": "b948cf04d165",
+      "t": "**广告和打扰更少。**一位用户因为启动画面上的广告离开了。另一位用户遇到更多验证，确认自己是真人。"
+    },
+    "rev:brave:rep:fb[0].q[0].text": {
+      "h": "897ae0565cdf",
+      "t": "用 Brave 之后我一条广告都没看到。它内置了广告屏蔽功能，根本不用操心。"
+    },
+    "rev:brave:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:brave:rep:fb[0].q[1].text": {
+      "h": "899461998427",
+      "t": "许多以前不会显示验证码和 Cloudflare 防护页面的网站，现在开始频繁弹出这些内容。"
+    },
+    "rev:brave:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:brave:rep:fb[0].q[2].text": {
+      "h": "ddc98a9e3d26",
+      "t": "他们开始在启动画面里塞广告之后"
+    },
+    "rev:brave:rep:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:brave:rep:fb[1].love": {
+      "h": "0cb195343ca9",
+      "t": "**用户喜欢网站能正常使用。**一位用户为了密码同步而继续使用。"
+    },
+    "rev:brave:rep:fb[1].miss": {
+      "h": "af47186501af",
+      "t": "**他们喜欢广告拦截功能，以及对电脑资源占用更少。**"
+    },
+    "rev:brave:rep:fb[1].q[0].text": {
+      "h": "a49e9fcc2187",
+      "t": "现在我继续用它，是因为我的密码会通过 Google 账号保持同步"
+    },
+    "rev:brave:rep:fb[1].q[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News，2019"
+    },
+    "rev:brave:rep:fb[1].q[1].text": {
+      "h": "0c1e4e62baac",
+      "t": "会让我的 Mac 热得厉害"
+    },
+    "rev:brave:rep:fb[1].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "rev:brave:rep:fb[1].q[2].text": {
+      "h": "4cba74d31537",
+      "t": "从 chrome 换到了 edge，这样我还能继续用 ublock origin"
+    },
+    "rev:brave:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:brave:note:chrome-web-store-extensions": {
+      "h": "544ec56dffdd",
+      "t": "Brave 支持从 Chrome 网上应用店安装扩展程序。"
+    },
+    "rev:brave:note:google-account-passwords-bookmarks-and-tabs": {
+      "h": "d36aeeda95f6",
+      "t": "Brave 通过私密代码关联设备。"
+    },
+    "rev:brave:note:ads-blocked-from-the-start": {
+      "h": "200e22f4ef7d",
+      "t": "Chrome 只屏蔽非常扰人的广告。Brave 会屏蔽第三方广告。"
+    },
+    "rev:brave:note:the-original-ublock-origin": {
+      "h": "2d07649b41e2",
+      "t": "Brave 会提供该扩展程序的自有版本。"
+    },
+    "rev:brave:note:built-in-ai-assistant": {
+      "h": "423e0a91bd33",
+      "t": "Chrome 有 Gemini。Brave 有 Leo。"
+    },
+    "rev:brave:note:netflix-and-other-protected-video": {
+      "h": "7e1040821a9f",
+      "t": "会提示安装 Widevine，以播放 Netflix 等受保护视频（有相关说明；未使用 Netflix 账号测试）。"
+    },
+    "rev:brave:note:sync-between-computers": {
+      "h": "65b6ed1294a4",
+      "t": "Chrome 使用 Google 账号。Brave 使用私密同步代码。"
+    },
+    "rev:brave:note:vertical-tabs": {
+      "h": "780e98056b77",
+      "t": "两款浏览器都提供标签页侧边栏。"
+    },
+    "rev:brave:note:two-pages-side-by-side": {
+      "h": "4c87ebba7fe6",
+      "t": "两款浏览器都支持分屏视图。"
+    },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "Google Chrome 在电脑和手机上免费。部分 Gemini 功能需要付费的 Google AI 方案。信息核对于 2026 年 12 月。"
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "Google Chrome 的最佳替代品"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome 顶部显示五个标签页，其中三个归在蓝色的 Winter trip 标签组中，页面是一篇虚构的 Larkhollow Journal 文章，配有海岸灯塔照片"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "0392e07bbe1e",
+      "t": "Zen 绘制一页缩略图的速度是 Chrome 和 Brave 的三倍多。它也最先完成了长篇手册和大型表格。尽管三款浏览器的评分不同，Chrome 和 Brave 在这三项测试中的表现都很接近。"
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "7e2b39bc003a",
+      "t": "三项任务，每项在一台租用的 Mac mini 上测试三轮。"
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1accdc762480",
+      "t": "2026 年 12 月 23 日 · 我们在租用的 Mac 上进行这些测试，而不是自己的设备：一台搭载 M4、16 GB 内存和 macOS 26.6.2 的 Mac mini。Chrome 159.0.8154.113、Brave 1.101.68 和 Zen 1.27.1b 使用新建的未登录配置文件，打开存储在这台 Mac 上的自有测试页面。每款浏览器都使用一个普通标签页。Zen 的窗口比另外两款小，但我们测试的部分在三款浏览器中大小相同且完全可见。每项任务开始前和结束后，我们都检查了测量区域是否被遮挡。Zen 会自动为存储在 Mac 上的页面启用开发者模式。测试页面使用时，我们关闭了该模式。测试期间，macOS 通知可能显示在屏幕上，但不在任何一款浏览器窗口内。由于当时有软件更新程序在运行，我们重做了一轮。我们用同样的方法检查了三款浏览器是否有更新程序在运行。对于 Chrome 和 Brave，我们还检查了更新程序自己的日志是否发生变化。Zen 没有进行这项额外检查。我们对这些浏览器计时两次。只采用第二次运行的结果，因为第一次运行时，Zen 在小窗口中打开了页面，而且有提示遮住了部分页面。"
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "计时不包括启动浏览器、加载网站或切换标签页。一轮测试在 Chrome 之后停止，因为当时有软件更新程序在运行。我们不计入那轮的时间，并重做了整轮测试。"
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "查看所有浏览器计时结果"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "打开手册"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "搜索和排序"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "绘制缩略图"
+    },
+    "hl:brave[0].text": {
+      "h": "b24d82db8f8d",
+      "t": "运行速度快，也省电。自从使用 Brave 以来，我没看到过任何广告。"
+    },
+    "hl:brave[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "hl:brave[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "据我所知，Brave 是唯一仍支持 UBlock Origin 使用 Manifest V2 的 Chromium 内核浏览器，这对我的使用场景至关重要。"
+    },
+    "hl:brave[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:brave[2].text": {
+      "h": "899461998427",
+      "t": "以前不会弹出验证码和 Cloudflare 防护页面的许多网站，现在开始频繁弹出这些页面。"
+    },
+    "hl:brave[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "hl:brave[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "Brave 开始在启动画面塞广告后，我就不再用了。"
+    },
+    "hl:brave[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "gr:reviews/brave:Brave:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "我们尚未测试书签、密码、扩展程序和设置能否在这些浏览器之间顺利迁移。"
+    },
+    "gr:reviews/brave:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未测试"
+    },
+    "gr:reviews/brave:Google Chrome:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "我们尚未测试书签、密码、扩展程序和设置能否在这些浏览器之间顺利迁移。"
+    },
+    "gr:reviews/brave:Google Chrome:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未测试"
+    }
+  }
+}

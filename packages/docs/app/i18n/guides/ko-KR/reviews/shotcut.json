@@ -1,0 +1,660 @@
+{
+  "units": {
+    "rev:shotcut:title": {
+      "h": "08130b5eef15",
+      "t": "Shotcut 리뷰: 2027년에 Premiere Pro를 대신할 만한 무료 프로그램일까요?"
+    },
+    "rev:shotcut:desc": {
+      "h": "259eb7171a8b",
+      "t": "직접 튜토리얼, 토킹헤드 영상, 가족 영상을 만드는 분에게 Shotcut이 잘 맞습니다. 다른 사람이 Premiere Pro 프로젝트를 보내거나 여러 대의 카메라를 사용한다면 Premiere Pro를 계속 사용하세요."
+    },
+    "rev:shotcut:edition": {
+      "h": "0ba18a4c5696",
+      "t": "2026년 12월 · Mac, Windows, Linux용 Shotcut 26.11.15"
+    },
+    "rev:shotcut:intro": {
+      "h": "10fba487eb4c",
+      "t": "모든 영상에 Premiere Pro가 필요한 건 아닙니다. 주로 한 사람이 말하는 영상이나 화면 녹화, 가족 여행 영상이라면 Shotcut만으로도 충분할 수 있습니다. 프로젝트가 커지는 날, 어떤 기능이 아쉬울지가 관건입니다."
+    },
+    "rev:shotcut:v.intro": {
+      "h": "4658c1dd21b8",
+      "t": "직접 마무리할 튜토리얼, 인터뷰, 가족 영상을 만든다면 Shotcut이 잘 맞습니다. 다른 편집 프로그램을 쓰는 사람과 편집 가능한 프로젝트를 공유하기는 더 어렵습니다."
+    },
+    "rev:shotcut:v.good[0]": {
+      "h": "665d6c037cfc",
+      "t": "**클립을 열고 바로 편집을 시작할 수 있습니다.** Shotcut의 기능 목록에 따르면 가져오기 단계 없이 편집할 수 있고, 한 타임라인에서 크기와 프레임 속도가 다른 영상도 함께 사용할 수 있습니다."
+    },
+    "rev:shotcut:v.good[1]": {
+      "h": "df33d7e6b156",
+      "t": "**자막 기능이 포함되어 있습니다.** 제작사에 따르면 음성 파일을 다운로드하면 Shotcut이 컴퓨터에서 영상을 듣고 자막을 작성할 수 있습니다. 문구를 수정한 뒤 영상에 자막을 입히거나 별도 파일로 저장할 수 있습니다."
+    },
+    "rev:shotcut:v.good[2]": {
+      "h": "c8303e876b0a",
+      "t": "**소리 균형을 맞추는 데 도움이 됩니다.** Shotcut 제작사에 따르면 2026년 말에 추가된 두 도구가 일부 작업을 대신합니다. 하나는 위쪽 트랙의 소리가 커질 때 음악 볼륨을 낮춥니다. 예를 들어 누군가 말할 때 작동합니다. 다른 하나는 각 트랙의 적정 레벨을 제안하며, 어떤 제안을 적용할지는 직접 선택합니다."
+    },
+    "rev:shotcut:v.bad[0]": {
+      "h": "c10ac176a6be",
+      "t": "**Premiere Pro 프로젝트는 열리지 않습니다.** Premiere에서 편집 가능한 타임라인을 가져오는 방법도 찾지 못했습니다. 옮기기 전에 Premiere에서 시작한 작업을 마무리하세요."
+    },
+    "rev:shotcut:v.bad[1]": {
+      "h": "8ac96f2c0fe0",
+      "t": "**종료하기 전에 프로젝트를 닫으세요.** Mac 두 대에서 테스트한 결과, 작업을 저장한 뒤에도 프로젝트를 연 채 종료하면 Shotcut 26.11.15가 14번 모두 충돌했고, 먼저 프로젝트를 닫았을 때는 11번 모두 충돌하지 않았습니다. 다른 사용자들의 평가는 엇갈립니다. 한 리뷰어는 자주 멈추고 충돌했다고 했고, 다른 리뷰어는 초당 60프레임의 1080p 영상 편집이 안정적이었다고 했습니다. 자주 저장하세요."
+    },
+    "rev:shotcut:v.bad[2]": {
+      "h": "b431415ff505",
+      "t": "**첫날에는 사용법이 헷갈릴 수 있습니다.** 텍스트, 크기, 위치, 색상이 모두 필터라서 원하는 항목을 찾아야 합니다. 한 리뷰어는 당장 하려는 작업에 맞는 튜토리얼을 찾아보라고 권했습니다. 바로 쓸 수 있는 제목 템플릿도 많지 않습니다. Shotcut에 작은 라이브러리가 추가되기 전인 2024년에는 Final Cut Pro를 쓰던 한 사용자가 다른 곳에서 제목을 만들고 있었습니다."
+    },
+    "rev:shotcut:choice": {
+      "h": "c4e2582b56eb",
+      "t": "간단한 영상에 적합한 무료 오픈소스 Premiere Pro 대안"
+    },
+    "rev:shotcut:reason": {
+      "h": "7c4714ca791b",
+      "t": "Shotcut은 구독 없이 자르기, 제목, 자막, 색상 조정 기능을 제공합니다. 직접 영상을 마무리하고 다른 편집자와 프로젝트를 주고받지 않는 분에게 잘 맞습니다."
+    },
+    "rev:shotcut:win.alt": {
+      "h": "63db6670c378",
+      "t": "Shotcut에서 여행 영상을 열어 둔 화면. 왼쪽에는 대비 필터가 있고, 미리보기에는 눈 덮인 피오르와 Arctic Norway라는 제목이 보이며, 타임라인에는 제목, 영상, 음악이 놓여 있습니다."
+    },
+    "rev:shotcut:slides[0].alt": {
+      "h": "13a1e61f106b",
+      "t": "Shotcut에서 가상의 페리 조사 영상의 한 지점을 미리보기 화면에서 추적하는 모습."
+    },
+    "rev:shotcut:slides[0].clip.alt": {
+      "h": "13a1e61f106b",
+      "t": "Shotcut에서 가상의 페리 조사 영상의 한 지점을 미리보기 화면에서 추적하는 모습."
+    },
+    "rev:shotcut:slides[1].alt": {
+      "h": "e263fb3247cb",
+      "t": "Shotcut에서 가상의 페리 영상을 15초 세로 영상으로 내보내는 모습."
+    },
+    "rev:shotcut:slides[1].clip.alt": {
+      "h": "e263fb3247cb",
+      "t": "Shotcut에서 가상의 페리 영상을 15초 세로 영상으로 내보내는 모습."
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "97c5723802de",
+      "t": "얼어붙은 폭포 옆에 Shotcut의 색상 도구가 열린 화면"
+    },
+    "rev:shotcut:slides[2].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:headline": {
+      "h": "b04ac5300da7",
+      "t": "Premiere Pro를 쓰다가 Shotcut으로 옮기면 어떤가요?"
+    },
+    "rev:shotcut:body": {
+      "h": "4a88528bd0cf",
+      "t": "**타임라인은 익숙하지만 주변 도구 몇 가지가 아쉽습니다.** Shotcut에는 여러 트랙, 트리밍, 마커와 일반적인 단축키가 있습니다. J, K, L로 재생을 제어하고 I와 O로 클립 구간을 지정할 수도 있습니다. **Shotcut에서는 확대, 색상 보정, 음성 정리까지 모든 작업에 필터를 사용합니다.** 제목은 클립에 필터로 추가하거나 별도의 텍스트 클립으로 만들 수 있으며, 26.8 버전에는 애니메이션 텍스트가 포함된 작은 라이브러리가 추가됐습니다."
+    },
+    "rev:shotcut:result": {
+      "h": "73bc2c98200e",
+      "t": "Premiere Pro에서는 원본 클립과 완성된 편집본을 나란히 볼 수 있습니다. Shotcut에서는 둘 사이를 전환해야 합니다. 작업 공간 배치는 직접 저장할 수 있습니다."
+    },
+    "rev:shotcut:snag": {
+      "h": "ed787b0de54a",
+      "t": "슬립 및 슬라이드 도구는 아직 제작사의 할 일 목록에 있어, 샷을 움직이지 않은 채 재생 구간만 바꾸려면 몇 단계 더 거쳐야 합니다. 클립 사이의 편집점을 드래그하거나 트리밍하면서 간격을 닫는 작업은 할 수 있습니다."
+    },
+    "rev:shotcut:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:shotcut:tradeoff": {
+      "h": "8034ce934543",
+      "t": "**간단한 편집에 필요한 기능은 대부분 갖췄습니다.** 자막, 컬러 휠, 흔들리는 영상 안정화, 애니메이션 확대, 라우드니스 미터가 있습니다. **큰 작업에서는 부족한 점이 드러납니다.** 멀티캠 편집 기능이 없고, 그린 스크린 없이 사람을 배경에서 분리할 수 없습니다. 각 트랙에 볼륨 슬라이더는 있지만, 조정한 움직임을 기록하는 방법은 찾지 못했습니다. 색상 작업에는 컬러 휠과 스코프가 있지만, 커브 기능은 아직 제작사의 할 일 목록에 있습니다."
+    },
+    "rev:shotcut:takeaway": {
+      "h": "a146fe3eee0f",
+      "t": "**영상을 처음부터 끝까지 직접 만든다면 Shotcut을 선택하세요.** 튜토리얼, 토킹헤드 영상, 학교 프로젝트, 가족 영상에 잘 맞습니다. 짧은 영상 하나를 만들어 내보낸 결과를 끝까지 확인한 다음 구독 중인 프로그램을 해지하세요.\n\n**다른 사람이 프로젝트를 보내거나**, 여러 대의 카메라로 촬영하거나, 제목과 그래픽을 After Effects에서 가져온다면 Premiere Pro를 계속 사용하세요. **마그네틱 타임라인**, 멀티캠 기능, 영상 검색 기능을 자주 쓴다면 Final Cut Pro를 계속 사용하세요. 멀티캠 기능이 있는 무료 편집 프로그램을 찾는다면 Kdenlive 설명서에 재생 중 각도를 전환하는 방법이 나와 있지만, 저희는 직접 사용해 보지 않았습니다."
+    },
+    "rev:shotcut:feedback": {
+      "h": "ea11937c59c3",
+      "t": "Shotcut 사용자 피드백은 대부분 Linux 앱 스토어 리뷰와 Hacker News에서 확인했습니다."
+    },
+    "rev:shotcut:method[0][0]": {
+      "h": "f362275f2191",
+      "t": "Premiere Pro는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 점수에서는 만점을 받습니다."
+    },
+    "rev:shotcut:method[1][0]": {
+      "h": "526d41ea926a",
+      "t": "Mac에서 Shotcut 창으로 완성된 프로젝트 세 개를 열고 메뉴, 도구, 필터를 살펴봤습니다. 직접 영화 한 편을 끝까지 편집해 보지는 않았습니다. Linux에서 Shotcut 26.11.15로 파일 일곱 개를 테스트하고, Windows에서 Final Cut Pro 7 XML도 다시 시도했습니다. Open File에서는 해당 파일을 거부했습니다. "
+    },
+    "rev:shotcut:method[1][1]": {
+      "h": "641fff4fb3e5",
+      "t": "Shotcut 코드가 자체 XML 형식만 허용하기 때문입니다"
+    },
+    "rev:shotcut:method[1][2]": {
+      "h": "4496f9c133bd",
+      "t": ". 나머지 내용은 Shotcut의 "
+    },
+    "rev:shotcut:method[1][3]": {
+      "h": "d4e98119529f",
+      "t": "기능 목록"
+    },
+    "rev:shotcut:method[1][4]": {
+      "h": "c2720bc27ac2",
+      "t": ", 설명서와 "
+    },
+    "rev:shotcut:method[1][5]": {
+      "h": "3405b749b256",
+      "t": "로드맵"
+    },
+    "rev:shotcut:method[1][6]": {
+      "h": "111310c76948",
+      "t": "에서 가져왔습니다. 자막, 자동 더킹, Audio Mixing Assistant, Reframe, 컷 목록이 포함되지만 직접 실행해 보지는 않았습니다. 클립 하나에 Motion Tracker를 적용했지만, 추적 결과에 텍스트를 연결하지는 않았습니다."
+    },
+    "rev:shotcut:method[2][0]": {
+      "h": "021207e96ebb",
+      "t": "Mac용 Shotcut에서 스코프와 트랙 볼륨 조절 기능을 확인했습니다. 설명서에서 컬러 휠을 확인했습니다."
+    },
+    "rev:shotcut:method[3][0]": {
+      "h": "4c2bb922327b",
+      "t": "2026년 12월, M5 Pro MacBook Pro 한 대에서 Shotcut 26.11.15와 Final Cut Pro 13.0.1의 내보내기 시간을 각각 세 차례 측정했습니다. 테스트 프로젝트는 미리 준비했습니다. 이 프로젝트는 속도 측정용입니다. 앱 간 파일 이동이 얼마나 잘 되는지는 보여주지 않습니다. "
+    },
+    "rev:shotcut:method[3][1]": {
+      "h": "1052a52cad97",
+      "t": "측정 방법 보기"
+    },
+    "rev:shotcut:method[3][2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:shotcut:method[4][0]": {
+      "h": "2a7b3520d615",
+      "t": "다른 사용자의 충돌 보고는 공개 게시물과 리뷰에서 확인했습니다. 그중 한 묶음은 Linux에 관한 내용만 다루므로 Linux에서 문제가 실제보다 더 심해 보일 수 있습니다."
+    },
+    "rev:shotcut:method[5][0]": {
+      "h": "cad3b166b660",
+      "t": "Premiere Pro 27.0.1에서 음성으로 자막을 만들고, 자막 파일을 가져오고 내보냈으며, 컬러 휠을 사용하고 클립 크기에 키프레임을 설정했으며 한 프레임에서 사람을 배경과 분리했습니다. 멀티캠, 트리밍, 중첩, 프록시, 안정화, 라우드니스, 녹음 믹서 도구도 확인했지만 실행하지는 않았습니다. 각 행에는 공개 출처가 연결되어 있으며, 대부분 Adobe 또는 Adobe 소유 Frame.io 자료입니다."
+    },
+    "rev:shotcut:compat.heading": {
+      "h": "2c3e66bee86d",
+      "t": "Premiere Pro 프로젝트를 가져올 수 있나요?"
+    },
+    "rev:shotcut:compat.body": {
+      "h": "8786a2198457",
+      "t": "**모든 파일을 한 폴더에 보관하세요.** Shotcut 프로젝트 파일은 영상 파일을 포함하지 않고 위치만 가리키므로, 프로젝트 파일만 옮기면 영상 파일이 빠집니다."
+    },
+    "rev:shotcut:compat.evidence": {
+      "h": "4c5aaa3915f7",
+      "t": "Shotcut의 영상 엔진이 인식하는 파일 형식"
+    },
+    "rev:shotcut:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져올 항목"
+    },
+    "rev:shotcut:compat.table.takeaway": {
+      "h": "78c62b0a1408",
+      "t": "Premiere를 떠나기 전에 각 프로젝트를 고화질 영상으로 내보내고 원본 영상과 함께 보관하세요."
+    },
+    "rev:shotcut:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:shotcut:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 상황"
+    },
+    "rev:shotcut:compat.table.row[0].c[0]": {
+      "h": "4beec00edd4a",
+      "t": "Linux에서는 지원하지 않음"
+    },
+    "rev:shotcut:compat.table.row[0].c[1]": {
+      "h": "c9ea24c6f744",
+      "t": "Shotcut 코드에는 해당 파일을 가져오는 기능이 없으며, 시도한 공개 샘플 프로젝트도 열리지 않았습니다."
+    },
+    "rev:shotcut:compat.table.row[1].c[0]": {
+      "h": "e348a0880736",
+      "t": "편집 가능한 프로젝트로 열린 파일 없음"
+    },
+    "rev:shotcut:compat.table.row[1].c[1]": {
+      "h": "00fe568f0220",
+      "t": "Linux의 Shotcut 26.11.15에서 각 형식의 파일 하나씩 열어 보았지만 편집 가능한 프로젝트로 열린 파일은 없었습니다. Shotcut 제작사는 EDL과 OpenTimelineIO 가져오기를 향후 작업으로 안내합니다. 당장은 영상 파일과 완성본만 가져올 수 있다고 생각하세요."
+    },
+    "rev:shotcut:compat.table.row[2].c[0]": {
+      "h": "9f47a18ae11e",
+      "t": "제작사가 안내한 제한 사항"
+    },
+    "rev:shotcut:compat.table.row[2].c[1]": {
+      "h": "743746c0d4ab",
+      "t": "Shotcut 제작사에 따르면 Premiere에서 읽을 수 있지만 제한이 있습니다. 비디오 트랙 하나만 포함되며, 보통 제목, 효과, 색상, 속도 변경은 빠집니다. Premiere에서 직접 시험해 보지는 않았으니 기준 영상과 비교해 확인하세요."
+    },
+    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.heading": {
+      "h": "cfe0fc974870",
+      "t": "Shotcut으로 긴 프로젝트를 맡겨도 괜찮을까요?"
+    },
+    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[0].t[0]": {
+      "h": "2fbcb500b628",
+      "t": "**먼저 짧은 프로젝트로 시험해 보세요.** Shotcut에서 영화를 한 편 끝까지 직접 편집해 보지는 않았습니다. 한 리뷰어는 텍스트나 효과가 있는 클립을 재생할 때 끊겼다고 했습니다."
+    },
+    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[1].t[0]": {
+      "h": "cfc8c26f01f4",
+      "t": "공개된 Shotcut 코드를 보면 작업 중 복구용 사본을 저장하고, 충돌 후 프로젝트를 다시 열 때 이를 제공합니다. 하루에 한 번쯤 이전 사본도 보관합니다. **단, 저장할 때만 사본이 만들어집니다.** 설정에서 Backup을 Hourly로 바꾸고 자주 저장하면 최근 상태로 돌아갈 수 있습니다."
+    },
+    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[2].t[0]": {
+      "h": "da72c9a8d1b0",
+      "t": "**종료하기 전에 프로젝트를 닫으세요.** 프로젝트를 연 채 종료할 때마다 Shotcut이 충돌했습니다. 저장된 작업은 그대로였고, 프로젝트를 먼저 닫으면 충돌하지 않았습니다."
+    },
+    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[3].t[0]": {
+      "h": "7a6c2f1bb315",
+      "t": "프로젝트와 영상 파일을 별도 사본으로 보관하세요. 충돌 후 Shotcut이 긴 편집 작업을 복구할 수 있는지는 테스트하지 않았습니다."
+    },
+    "rev:shotcut:story:sound.heading": {
+      "h": "b1e3c282c9d2",
+      "t": "Shotcut에서 음악 소리가 목소리를 덮지 않게 할 수 있나요?"
+    },
+    "rev:shotcut:story:sound.b[0].t[0]": {
+      "h": "321206e1c66b",
+      "t": "제작진에 따르면 가능합니다. 목소리를 음악보다 위쪽 트랙에 놓은 다음 음악 트랙의 자동 덕킹을 켜세요. Shotcut은 위쪽 트랙의 소리가 커지면 음악 소리를 낮추고, 이후 다시 올려 줍니다. 잡음이 많은 클립은 해당 트랙에 두지 마세요. 음악 소리도 함께 낮아질 수 있습니다. 적절한 음량이 확실하지 않다면 Audio Mixing Assistant에서 각 트랙의 용도를 지정하고 권장 변경 사항을 확인할 수 있습니다. 두 기능 모두 직접 사용해 보지는 않았습니다."
+    },
+    "rev:shotcut:story:sound.b[1].img[0].alt": {
+      "h": "9f6597e076d9",
+      "t": "오디오 레이아웃을 연 Shotcut"
+    },
+    "rev:shotcut:story:sound.b[1].img[0].detail": {
+      "h": "e76eefec39e5",
+      "t": "각 트랙에 볼륨 슬라이더가 있고 오른쪽에는 피크 미터가 있습니다"
+    },
+    "rev:shotcut:story:sound.b[1].img[1].alt": {
+      "h": "0ce9358f78a0",
+      "t": "트랙 믹서와 음악 덕킹 조절 기능을 연 Premiere Pro"
+    },
+    "rev:shotcut:story:sound.b[1].img[1].detail": {
+      "h": "2b3a31b51cd8",
+      "t": "오른쪽에 덕킹 기능이 있는 트랙 믹서"
+    },
+    "rev:shotcut:story:sound.b[2].t[0]": {
+      "h": "f2a6cb9f442d",
+      "t": "**믹스를 직접 조절할 수 있습니다.** 마음에 들지 않는 제안은 Shotcut이 변경하기 전에 선택 해제하세요."
+    },
+    "rev:shotcut:story:sound.b[3].t[0]": {
+      "h": "5f98a04474ff",
+      "t": "**Premiere Pro에서 더 세밀하게 조절할 수 있습니다.** Adobe는 재생 중 페이더 조작을 녹음하는 기능을 안내하지만, Shotcut에서는 그런 방법을 찾지 못했습니다. 녹음 파일을 세밀하게 보정하려면 Shotcut 제작진은 무료 오디오 편집기 Audacity를 사용하라고 안내합니다."
+    },
+    "rev:shotcut:story:sound.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:story:sound.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:sound.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:shotcut:story:sound.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:sound.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:sound.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:sound.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:shotcut:story:vertical.heading": {
+      "h": "bcf23f08bd5a",
+      "t": "Shotcut에서 와이드 영상을 TikTok이나 Reels용으로 바꿀 수 있나요?"
+    },
+    "rev:shotcut:story:vertical.b[0].t[0]": {
+      "h": "6590b0b88f59",
+      "t": "네, "
+    },
+    "rev:shotcut:story:vertical.b[0].t[1]": {
+      "h": "4b05fa608f77",
+      "t": "공식 문서"
+    },
+    "rev:shotcut:story:vertical.b[0].t[2]": {
+      "h": "599b239b4afc",
+      "t": "에 따르면 가능합니다. 영상 전체에 세로 프레임 하나를 적용하면 됩니다. 내보낼 때 Reframe을 선택하고 9:16 비율을 고른 다음, 남길 부분에 맞춰 프레임을 옮기세요. 영상이 재생되는 동안 프레임을 이동할 수도 있습니다."
+    },
+    "rev:shotcut:story:vertical.b[1].t[0]": {
+      "h": "7d2815d80fa6",
+      "t": "**기존 가로 버전은 그대로 유지됩니다.** Reframe을 끄면 가로 버전도 내보낼 수 있습니다."
+    },
+    "rev:shotcut:story:vertical.b[2].t[0]": {
+      "h": "ecadf7f96492",
+      "t": "**Shotcut이 직접 피사체를 찾아 주지는 않습니다.** 각 장면을 직접 확인하거나, 추적한 대상을 따라 프레임이 움직이도록 설정하세요. 프레임 크기는 영상 전체에서 동일하게 유지됩니다. Shotcut 안내에 따르면 Linear 10-bit GPU/CPU 모드에서는 Reframe을 사용할 수 없습니다. 세로 버전만 필요하다면 처음부터 세로 프로젝트로 시작하세요."
+    },
+    "rev:shotcut:story:vertical.b[3].img[0].alt": {
+      "h": "adc9f8c7b5fb",
+      "t": "Shotcut에서 오로라를 세로 영상으로 편집한 화면. 위쪽에서 본 오로라의 모습이라는 문구가 있습니다"
+    },
+    "rev:shotcut:story:vertical.b[3].img[0].detail": {
+      "h": "0d676b1c21f4",
+      "t": "세로 프로젝트에서 화면을 채우도록 확대한 가로 클립"
+    },
+    "rev:shotcut:story:vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "rev:shotcut:story:vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "rev:shotcut:story:vertical.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:vertical.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:vertical.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:vertical.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:shotcut:story:tracking.heading": {
+      "h": "2afd50132dc8",
+      "t": "Shotcut에서 글자가 움직이는 대상을 따라가게 할 수 있나요?"
+    },
+    "rev:shotcut:story:tracking.b[0].t[0]": {
+      "h": "6590b0b88f59",
+      "t": "네, "
+    },
+    "rev:shotcut:story:tracking.b[0].t[1]": {
+      "h": "4b05fa608f77",
+      "t": "공식 문서"
+    },
+    "rev:shotcut:story:tracking.b[0].t[2]": {
+      "h": "2d0ac58d6c14",
+      "t": "에 따르면 가능합니다. 따라가려는 대상 주위에 상자를 그린 다음 Shotcut이 클립을 분석하도록 하세요. 안내에 따르면 이 움직임을 텍스트 필터에 적용해 글자가 대상과 함께 움직이게 할 수 있습니다. 한 클립에서 Motion Tracker를 실행해 보았지만, 이 단계는 직접 시도하지 않았습니다. 같은 움직임을 마스크나 위에 얹은 이미지에도 적용할 수 있습니다."
+    },
+    "rev:shotcut:story:tracking.b[1].img[0].alt": {
+      "h": "cd38245cf916",
+      "t": "눈 덮인 개울 옆 빨간 오두막 위에 초록색 상자가 표시된 Shotcut Motion Tracker"
+    },
+    "rev:shotcut:story:tracking.b[1].img[0].detail": {
+      "h": "814eec7ed5f4",
+      "t": "초록색 상자가 오두막을 따라가고 있습니다"
+    },
+    "rev:shotcut:story:tracking.b[2].t[0]": {
+      "h": "016d2d3f9404",
+      "t": "**한 번만 추적하면 됩니다.** 여러 요소에서 같은 움직임을 사용할 수 있어 이름과 화살표가 같은 사람을 따라가게 할 수 있습니다."
+    },
+    "rev:shotcut:story:tracking.b[3].t[0]": {
+      "h": "77b045b025d9",
+      "t": "**세부 조정은 마지막에 하세요.** 움직임을 직접 조정한 뒤 트랙을 다시 불러오면 조정 내용이 사라집니다."
+    },
+    "rev:shotcut:story:tracking.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:story:tracking.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:tracking.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:shotcut:story:tracking.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:tracking.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:tracking.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:tracking.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:shotcut:story:multicam.heading": {
+      "h": "256bc4d52a45",
+      "t": "두 대의 카메라로 촬영한 인터뷰를 Shotcut에서 편집할 수 있나요?"
+    },
+    "rev:shotcut:story:multicam.b[0].t[0]": {
+      "h": "75d0e9ec7c6a",
+      "t": "Premiere Pro와 같은 방식으로는 어렵습니다. Shotcut 기능 목록에는 소리를 기준으로 클립을 정렬하는 기능이 안내되어 있습니다. 멀티캠 전환 기능은 찾지 못해 별도의 트랙에서 직접 앵글을 바꿔야 합니다. 짧은 인터뷰라면 괜찮습니다. 매주 여러 대의 카메라로 촬영한다면 Premiere Pro를 계속 사용하세요. Kdenlive 설명서에는 재생 중 앵글을 전환하는 기능이 안내되어 있지만, 직접 사용해 보지는 않았습니다."
+    },
+    "rev:shotcut:qa[0][0]": {
+      "h": "36710c02810f",
+      "t": "Shotcut에서 자막을 자동으로 만들 수 있나요?"
+    },
+    "rev:shotcut:qa[0][1]": {
+      "h": "0f3f21136b9b",
+      "t": "공식 문서에 따르면 가능합니다. 타임라인에서 Subtitles를 열고 Speech to Text를 선택하세요. 2025년 7월부터 음성 모델은 별도로 다운로드해야 합니다. Speech to Text 대화상자에서 다운로드할 수 있습니다. 내보내기 전에 문구와 타이밍을 확인하세요. 이미 만든 자막 파일을 가져올 수도 있습니다."
+    },
+    "rev:shotcut:qa[0][2]": {
+      "h": "c119e77abbfc",
+      "t": "Shotcut 음성 모델 다운로드"
+    },
+    "rev:shotcut:qa[1][0]": {
+      "h": "18fb1c770ef3",
+      "t": "Shotcut은 유료 작업에도 정말 무료인가요?"
+    },
+    "rev:shotcut:qa[1][1]": {
+      "h": "1b2bd4ea0d8f",
+      "t": "네. Shotcut은 오픈 소스이며 제작진은 상업적 작업을 포함한 모든 용도로 사용할 수 있다고 안내합니다. 활성화하거나 구독을 확인하기 위해 인터넷에 연결할 필요도 없습니다. Premiere Pro는 미국에서 연간 요금제로 월 $22.99입니다."
+    },
+    "rev:shotcut:qa[1][2]": {
+      "h": "6b611943bdc2",
+      "t": "비용과 개인정보 보호에 관한 Shotcut의 답변"
+    },
+    "rev:shotcut:qa[2][0]": {
+      "h": "4654f12b1f00",
+      "t": "Shotcut을 사용하려면 어떤 컴퓨터가 필요한가요?"
+    },
+    "rev:shotcut:qa[2][1]": {
+      "h": "c6397af6c8bb",
+      "t": "Shotcut은 Windows 10 또는 11, macOS 12 이상, 최신 Linux 버전 대부분에서 실행됩니다. 제작진이 안내하는 HD 영상의 최소 사양은 메모리 8 GB와 프로세서 코어 4개이며, 4K 영상은 메모리 16 GB와 코어 8개입니다. Mac에서 macOS 11만 사용할 수 있다면 버전 24.11.17을 받으세요."
+    },
+    "rev:shotcut:qa[2][2]": {
+      "h": "80b6866caafe",
+      "t": "Shotcut 시스템 요구 사항"
+    },
+    "rev:shotcut:qa[3][0]": {
+      "h": "d3f99a8bb822",
+      "t": "Shotcut과 Kdenlive 중 무엇을 선택해야 하나요?"
+    },
+    "rev:shotcut:qa[3][1]": {
+      "h": "dee9c0d2d792",
+      "t": "영상이 짧고 단순하다면 Shotcut부터 사용해 보세요. 여러 대의 카메라로 촬영한다면 Kdenlive 설명서에 재생 중 앵글을 전환하는 기능이 안내되어 있지만, 직접 사용해 보지는 않았습니다. 편집기 간에 타임라인을 옮긴다면 모든 장면, 제목, 색상을 확인하세요. Premiere에서 내보낸 타임라인 12개는 Kdenlive에서 간단히 편집한 뒤 온전히 유지된 것이 하나도 없었습니다. FilmCraft 명령줄 도구로 Kdenlive에서 내보낸 OpenTimelineIO 파일 하나를 열었을 때는 제목이 비어 있었고 색상 조정도 빠져 있었습니다. 두 편집기를 모두 사용해 본 한 사용자는 Shotcut이 더 단순하고 Kdenlive의 기능이 더 다양하다고 평가하며, 둘 다 사용해 보라고 권합니다."
+    },
+    "rev:shotcut:qa[3][2]": {
+      "h": "cdc0bed39dda",
+      "t": "Premiere Pro, Kdenlive, Shotcut을 사용해 본 사람"
+    },
+    "rev:shotcut:qa[4][0]": {
+      "h": "bc682c11b79e",
+      "t": "Final Cut Pro를 Shotcut으로 바꾸는 게 좋을까요?"
+    },
+    "rev:shotcut:qa[4][1]": {
+      "h": "913ca73ffb12",
+      "t": "간단한 영상 작업에는 적합하고, Windows와 Linux에서도 실행됩니다. 자석식 타임라인, 멀티캠, 영상에 무엇이 담겼는지 검색하는 기능, 그린 스크린 없이 사람을 배경에서 분리하는 기능은 사용할 수 없습니다. Final Cut Pro는 와이드 화면을 휴대폰용으로 자동 리프레임할 수도 있습니다. Mac에서 5분짜리 영상을 내보내는 데 Shotcut은 186초, Final Cut Pro는 43초가 걸렸습니다. Linux에서 Shotcut으로 시험한 FCPXML 파일 하나는 편집 프로젝트로 열리지 않았으므로 원본 프로젝트를 보관하세요."
+    },
+    "rev:shotcut:qa[4][2]": {
+      "h": "c22c6c95fb7f",
+      "t": "Shotcut에 포함된 기능"
+    },
+    "rev:shotcut:qa[5][0]": {
+      "h": "c5e44f354d35",
+      "t": "Shotcut을 설치해도 안전한가요?"
+    },
+    "rev:shotcut:qa[5][1]": {
+      "h": "a4275257ddad",
+      "t": "shotcut.org에서 다운로드하고 최신 버전을 사용하세요. 버전 26.9에서는 Shotcut이 파일을 다운로드하는 방식의 보안 문제가 수정되었으며, 제작자는 모두에게 업그레이드를 권장합니다. 또한 Shotcut은 개인정보를 수집하거나 사용 방식을 추적하지 않는다고 밝혔습니다. Microsoft Store 버전에는 Microsoft의 개인정보 보호 약관이 적용됩니다."
+    },
+    "rev:shotcut:qa[5][2]": {
+      "h": "1b661dd1d6e4",
+      "t": "버전 26.9 보안 안내"
+    },
+    "rev:shotcut:note:prproj": {
+      "h": "f61c766c83b6",
+      "t": "Linux에서 시험한 Premiere Pro 프로젝트 3개는 모두 Shotcut에서 열리지 않았습니다. Shotcut 코드에는 해당 프로젝트를 가져오는 기능이 없습니다."
+    },
+    "rev:shotcut:note:exchange": {
+      "h": "a0ecbaa034b5",
+      "t": "Shotcut은 기본적인 컷 목록을 EDL로 내보낼 수 있습니다. Linux에서 시험한 EDL, OpenTimelineIO, XML 파일 2개는 편집 프로젝트로 열리지 않았습니다."
+    },
+    "rev:shotcut:note:captions": {
+      "h": "a4c048fdac23",
+      "t": "Premiere Pro는 음성을 텍스트로 변환했지만 일부 수정이 필요했습니다. Shotcut 릴리스 노트에는 앱에서 음성 모델을 다운로드하는 방법이 나와 있습니다. Shotcut의 음성 변환은 시험하지 않았습니다."
+    },
+    "rev:shotcut:note:steady": {
+      "h": "a7edede7119b",
+      "t": "Shotcut에는 흔들림 보정 필터가 있습니다. 흔들리는 영상으로는 시험하지 않았습니다."
+    },
+    "rev:shotcut:note:cutout": {
+      "h": "fa3b3f963914",
+      "t": "Premiere Pro는 한 프레임에서 사람의 윤곽을 표시했습니다. 추적 기능은 시험하지 않았습니다. Shotcut에는 자동 배경 분리 필터가 없는 것으로 확인했습니다."
+    },
+    "rev:shotcut:note:mixer": {
+      "h": "d4d80402b286",
+      "t": "Shotcut에서는 트랙마다 볼륨 슬라이더를 사용할 수 있습니다. 가이드에는 볼륨 변화를 지점별로 설정하는 방법이 나와 있습니다. 페이더 움직임을 녹음하는 방법은 찾지 못했습니다."
+    },
+    "rev:shotcut:note:loudness": {
+      "h": "d790066d64f9",
+      "t": "Shotcut에는 오디오 음량 스코프가 있습니다. Premiere Pro에서 음량 조절 기능은 확인했지만 믹스의 음량은 측정하지 않았습니다."
+    },
+    "rev:shotcut:note:srt": {
+      "h": "80936101dc2d",
+      "t": "Premiere Pro에서 SRT 파일을 가져오고 내보냈습니다. Shotcut 문서에는 SRT 지원이 명시되어 있습니다."
+    },
+    "orig:premiere-pro:plans": {
+      "h": "f4c5c7565026",
+      "t": "Premiere Pro는 미국에서 연간 약정으로 매월 결제하면 월 $22.99입니다. 2026년 12월 확인."
+    },
+    "orig:premiere-pro:guideLink": {
+      "h": "ed6a983614e9",
+      "t": "2027년 최고의 무료 Premiere Pro 대안"
+    },
+    "orig:premiere-pro:slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "북극 노르웨이 여행 영상이 열린 Premiere Pro"
+    },
+    "orig:premiere-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "얼어붙은 폭포 옆에 색상 도구가 열린 Premiere Pro"
+    },
+    "orig:premiere-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "Tears of Steel 장면에 자막이 표시된 Premiere Pro"
+    },
+    "orig:premiere-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "orig:premiere-pro:slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "오디오 믹서가 열린 Premiere Pro"
+    },
+    "orig:premiere-pro:ch[0].fit": {
+      "h": "fb2893e3e94f",
+      "t": "Linux에서 전체 편집기를 찾는 경우"
+    },
+    "orig:premiere-pro:ch[1].fit": {
+      "h": "766c3c92273a",
+      "t": "화질 저하 없이 긴 녹화 영상을 다듬는 경우"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.heading": {
+      "h": "228118e75f65",
+      "t": "제목과 피사체가 모두 휴대폰 화면에 들어갈까요?"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.body": {
+      "h": "7ae689a3aab7",
+      "t": "**와이드 화면을 세로 프레임에 채우면 너비의 약 3분의 2가 잘립니다.** Mac용 FilmCraft에서는 세로 작업 공간에서 제목이 계속 화면에 들어오는지 확인할 수 있습니다. 제작자는 자동 리프레임이 대략적인 기능이라고 안내하므로, 전체 영상에서 피사체가 계속 화면에 보이는지 확인하세요."
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "세 줄 제목이 있는 FilmCraft의 세로형 오로라 영상"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "hl:shotcut[0].text": {
+      "h": "977b5d63b7e2",
+      "t": "완벽하게 안정적이었을 뿐 아니라 1080p60fps에서 편집 경험도 훌륭했습니다."
+    },
+    "hl:shotcut[0].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 앱 스토어, 2026년 4월"
+    },
+    "hl:shotcut[1].text": {
+      "h": "8141cd6a6215",
+      "t": "텍스트나 효과가 적용된 클립을 재생하면 화면이 흐려지고 오디오가 왜곡되며 끊겨서 재생하기가 힘듭니다."
+    },
+    "hl:shotcut[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 앱 스토어, 2026년 4월"
+    },
+    "hl:shotcut[2].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut은 제 2014년형 Macbook Pro에서 잘 작동했습니다"
+    },
+    "hl:shotcut[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022년"
+    },
+    "hl:shotcut[3].text": {
+      "h": "2db9ffb04aa8",
+      "t": "자주 멈추고 충돌합니다!"
+    },
+    "hl:shotcut[3].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux 앱 스토어, 2026년 5월"
+    },
+    "gr:reviews/shotcut:Premiere Pro:Development.s": {
+      "h": "0de17dbb2dc9",
+      "t": "Adobe의 공개 개발자 노트에는 새 Premiere 버전이 출시일 없이 나와 있어 월간 업데이트 횟수를 셀 수 없습니다."
+    },
+    "gr:reviews/shotcut:Premiere Pro:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개된 기록 없음"
+    },
+    "gr:reviews/shotcut:Premiere Pro:Performance.s": {
+      "h": "097bb4efb9ff",
+      "t": "Premiere Pro의 공정한 속도 테스트를 완료하지 못했습니다."
+    },
+    "gr:reviews/shotcut:Premiere Pro:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/shotcut:Shotcut:Performance.s": {
+      "h": "cb8df975949b",
+      "t": "[CapCut 비교](/apps/alternatives/capcut/#performance)에서 Shotcut의 속도를 평가했습니다."
+    },
+    "gr:reviews/shotcut:Shotcut:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "평가하지 않음"
+    }
+  }
+}
