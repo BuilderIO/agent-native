@@ -442,7 +442,7 @@ it("grades MailCraft and Thunderbird from one mailbox, and not Outlook", () => {
 it("grades MarkText and Zettlr on the Typora guide, leaving Typora ungraded", () => {
   const data = storeFieldwork("en-US", "typora");
   assert.isDefined(data?.grid);
-  assert.isDefined(data?.trial);
+  assert.isDefined(data.trial);
   const ratios = speedRatios(data.grid.apps, data.trial);
   const byApp = Object.fromEntries(
     data.grid.apps.map((app, i) => [app, ratios.at(i) ?? null]),

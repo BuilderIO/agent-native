@@ -122,7 +122,9 @@ it("shows MarkText and Zettlr D grades on both reviews and the Typora guide", ()
     expect(report.score.performance).not.toBeNull();
     expect(letter(report.score.performance)).toBe("D");
     expect(report.score.performanceNote).toContain("Linux");
-    expect(report.score.performanceNote).toContain("Typora wasn't in this test");
+    expect(report.score.performanceNote).toContain(
+      "Typora wasn't in this test",
+    );
     expect(report.originalScores.performance).toBeNull();
     expect(report.trials[0]?.runs.map(({ app }) => app)).toEqual([name]);
     expect(report.trials[0]?.scope).toContain("Linux");
@@ -136,7 +138,5 @@ it("shows MarkText and Zettlr D grades on both reviews and the Typora guide", ()
   expect(letter(byApp.MarkText ?? null)).toBe("D");
   expect(letter(byApp.Zettlr ?? null)).toBe("D");
   expect(scores.originalScores.performance).toBeNull();
-  expect(scores.order).toEqual(
-    scores.rows.map((row) => row.id),
-  );
+  expect(scores.order).toEqual(scores.rows.map((row) => row.id));
 });

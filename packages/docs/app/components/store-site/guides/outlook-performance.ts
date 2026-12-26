@@ -1,6 +1,5 @@
 import type { Trial } from "../store-fieldwork";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
   "**MailCraft’s desktop app was quicker at all three jobs in a folder of 100,000 messages.** Sorting by sender took half a second, compared with about 2.6 seconds in Thunderbird. Finding one sender’s mail took 0.3 seconds, compared with about 2.7.\n\nThunderbird showed its first results after a little over a second, but its list kept changing. Our times run until it stops.\n\nThe gap may be smaller in an ordinary mailbox. We didn’t time Outlook.";
 const method =
