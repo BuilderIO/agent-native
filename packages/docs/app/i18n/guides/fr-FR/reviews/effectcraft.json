@@ -53,8 +53,8 @@
       "t": "EffectCraft vous propose des calques, des images clés et un Éditeur de graphiques, gratuitement. Découvrez comment il gère les titres et les exports avec transparence."
     },
     "rev:effectcraft:v.intro": {
-      "h": "73a08fdcdb9e",
-      "t": "EffectCraft est une application gratuite pour créer des titres animés et des animations graphiques, avec une interface proche d’After Effects. Choisissez-la pour vos propres vidéos, mais gardez After Effects pour les projets clients, car EffectCraft est encore en version alpha et les projets ne sont pas transférés sans risque."
+      "h": "95617b53eadc",
+      "t": "EffectCraft est une application gratuite pour créer des **titres animés et des animations graphiques**, avec une interface proche d’After Effects. Choisissez-la pour vos propres vidéos, mais gardez After Effects pour les projets clients, car EffectCraft est encore en version alpha et les projets ne sont pas transférables sans risque."
     },
     "rev:effectcraft:v.good[0]": {
       "h": "5692c3223b81",
@@ -284,38 +284,6 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:effectcraft:story:title-over-video.heading": {
-      "h": "138f393e6ce2",
-      "t": "Peut-on placer un titre sur sa propre vidéo ?"
-    },
-    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**Oui.** Placez le titre au-dessus de votre clip dans la timeline : il s’affichera par-dessus la vidéo."
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "Un titre blanc sur un port dessiné au coucher du soleil dans EffectCraft, avec le calque du titre au-dessus de harbor.mp4 dans la timeline"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "46322817538f",
-      "t": "Vous voulez plutôt ajouter le titre dans un autre éditeur vidéo ? Enregistrez-le en ProRes 4444 pour conserver un arrière-plan transparent."
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "56f1af5dc663",
-      "t": "Cela a fonctionné avec l’outil en ligne de commande d’EffectCraft. Nous ne l’avons pas essayé dans la version installée par Get."
-    },
-    "rev:effectcraft:story:title-over-video.credit[0]": {
-      "h": "c707ee4ecc24",
-      "t": "Source : "
-    },
-    "rev:effectcraft:story:title-over-video.credit[1]": {
-      "h": "09f982d71046",
-      "t": "ce qu’EffectCraft prend en charge"
-    },
-    "rev:effectcraft:story:title-over-video.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
     "rev:effectcraft:story:three-d.heading": {
       "h": "c6e60245bb69",
       "t": "Peut-on créer une scène 3D dans EffectCraft ?"
@@ -347,6 +315,38 @@
     "rev:effectcraft:story:three-d.clip.alt": {
       "h": "66b20a9d0c49",
       "t": "Exemple 3D Showcase d’EffectCraft, avec la caméra, les lumières et les cartes répertoriées dans la timeline. Le titre, Classic 3D, est incliné de quinze degrés autour de son axe X, puis revient à sa position initiale."
+    },
+    "rev:effectcraft:story:title-over-video.heading": {
+      "h": "138f393e6ce2",
+      "t": "Peut-on placer un titre sur sa propre vidéo ?"
+    },
+    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
+      "h": "dc61d210b76f",
+      "t": "**Oui.** Placez le titre au-dessus de votre clip dans la timeline : il s’affichera par-dessus la vidéo."
+    },
+    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
+      "h": "9c31b50df739",
+      "t": "Un titre blanc sur un port dessiné au coucher du soleil dans EffectCraft, avec le calque du titre au-dessus de harbor.mp4 dans la timeline"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "46322817538f",
+      "t": "Vous voulez plutôt ajouter le titre dans un autre éditeur vidéo ? Enregistrez-le en ProRes 4444 pour conserver un arrière-plan transparent."
+    },
+    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
+      "h": "56f1af5dc663",
+      "t": "Cela a fonctionné avec l’outil en ligne de commande d’EffectCraft. Nous ne l’avons pas essayé dans la version installée par Get."
+    },
+    "rev:effectcraft:story:title-over-video.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "Source : "
+    },
+    "rev:effectcraft:story:title-over-video.credit[1]": {
+      "h": "09f982d71046",
+      "t": "ce qu’EffectCraft prend en charge"
+    },
+    "rev:effectcraft:story:title-over-video.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "rev:effectcraft:qa[0][0]": {
       "h": "fa94a144e1ea",

@@ -149,8 +149,8 @@
       "t": "Claude Code 설정을 OpenCode에서도 사용할 수 있나요?"
     },
     "rev:opencode:compat.body": {
-      "h": "69c8ae47bf23",
-      "t": "OpenCode가 실제 프로젝트를 변경하도록 하기 전에 파일 수정과 명령에 대한 권한 규칙을 각각 설정하세요. 마지막으로 일치하는 규칙이 적용됩니다."
+      "h": "1a502c6231f7",
+      "t": "OpenCode가 실제 프로젝트를 변경하게 하기 전에 **파일 편집과 명령에 대해 별도의 권한 규칙을 설정하세요**. 마지막으로 일치하는 규칙이 적용됩니다."
     },
     "rev:opencode:compat.evidence": {
       "h": "4ea8976cfe6f",
@@ -341,24 +341,28 @@
       "t": "변경 사항을 확인한 뒤 적용할 수 있나요?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "05d6fb26b1c1",
-      "t": "네, 두 데스크톱 앱은 이 점에서 비슷합니다. 두 개발사 모두 앱에서 채팅 옆에 변경된 파일을 보여 주고, 코드 줄에 댓글을 달아 에이전트에게 수정을 요청할 수 있으며, 브라우저도 포함한다고 설명합니다.\n\n**두 앱 모두 실행 취소 기능에 한계가 있으므로** 큰 작업을 시작하기 전에 변경 내용을 커밋하세요."
+      "h": "873a628b153c",
+      "t": "네, 이 점에서는 두 데스크톱 앱이 비슷합니다. 두 개발사 모두 앱에서 변경된 파일을 채팅 옆에 표시하고, 에이전트가 수정할 수 있도록 특정 줄에 댓글을 달 수 있으며, 브라우저도 포함한다고 설명합니다."
     },
-    "rev:opencode:story:review.b[1].img[0].alt": {
+    "rev:opencode:story:review.b[1].t[0]": {
+      "h": "29c7e58ef013",
+      "t": "**두 앱 모두 실행 취소에 제한이 있으므로** 큰 작업을 시작하기 전에 변경 사항을 커밋하세요."
+    },
+    "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
-      "t": "OpenCode 터미널 앱에서 파일 변경 사항을 보여 주는 화면. 삭제된 줄은 빨간색, 추가된 줄은 초록색으로 표시되고 아래에 테스트 5개 통과가 표시됨"
+      "t": "OpenCode 터미널 앱에서 파일을 변경한 모습. 삭제된 줄은 빨간색, 추가된 줄은 초록색으로 표시되고 아래에 통과한 테스트 5개가 나와 있습니다"
     },
-    "rev:opencode:story:review.b[1].img[1].alt": {
+    "rev:opencode:story:review.b[2].img[1].alt": {
       "h": "8704cfe5a79a",
-      "t": "Claude Code 데스크톱 앱에서 파일별 변경 사항을 보여 주는 화면. 삭제된 줄은 빨간색, 추가된 줄은 초록색으로 표시됨"
-    },
-    "rev:opencode:story:review.b[2].t[0]": {
-      "h": "51e4a0f44d74",
-      "t": "**변경 사항을 한 줄씩 확인할 수 있습니다.** OpenCode는 터미널에서 수정 내용 아래에 테스트 결과를 표시합니다. Claude Code 데스크톱 앱은 수정 내용을 파일별로 묶어 보여 줍니다."
+      "t": "Claude Code 데스크톱 앱에서 파일별로 변경 사항을 보여주는 모습. 삭제된 줄은 빨간색, 추가된 줄은 초록색으로 표시됩니다"
     },
     "rev:opencode:story:review.b[3].t[0]": {
+      "h": "51e4a0f44d74",
+      "t": "**변경 사항을 한 줄씩 확인할 수 있습니다.** OpenCode는 터미널에서 편집 내용 아래에 테스트 결과를 표시합니다. Claude Code는 데스크톱 앱에서 편집 내용을 파일별로 묶어 보여줍니다."
+    },
+    "rev:opencode:story:review.b[4].t[0]": {
       "h": "548c8b5b75ec",
-      "t": "**실행 취소 기능이 어디까지 적용되는지 확인하세요.** OpenCode는 Git이 필요하며, 무시된 파일과 2 MB가 넘는 새 파일은 제외한다고 안내합니다. Anthropic은 Claude Code가 셸 명령으로만 변경된 파일과 헬퍼 에이전트가 수정한 대부분의 내용을 놓친다고 안내합니다."
+      "t": "**실행 취소에 어떤 변경 사항이 포함되는지 확인하세요.** OpenCode는 Git이 필요하며, 무시된 파일과 2 MB가 넘는 새 파일은 제외한다고 안내합니다. Anthropic에 따르면 Claude Code는 셸 명령으로만 변경된 파일과 보조 에이전트가 수행한 대부분의 편집을 포함하지 않습니다."
     },
     "rev:opencode:story:review.credit[0]": {
       "h": "949b2bad4e06",
@@ -579,38 +583,6 @@
     "orig:claude-code:st:opencode-review.credit[12]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "hl:opencode[0].text": {
-      "h": "7e4c9a4bf4d4",
-      "t": "llama.cpp에서 실행되는 로컬 Qwen 3.6 또는 GLM 4.7 모델과 함께 opencode를 사용하고 있는데, 다양한 코딩과 코드 분석 작업에 매우 만족하고 있습니다."
-    },
-    "hl:opencode[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:opencode[1].text": {
-      "h": "2a32ed584c4b",
-      "t": "OpenCode 무료 모델만 사용하고, OpenAi나 Anthropic에서 가끔 20$ 구독을 합니다. 그걸로 완성되어 작동하는 제품을 만들 수 있습니다."
-    },
-    "hl:opencode[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:opencode[2].text": {
-      "h": "19cd7d8ea04b",
-      "t": "API를 사용할 때 OpenCode를 쓰곤 했는데, 해결되지 않은 문제가 너무 많고 우회해야 하는 이상한 문제도 너무 많아서 지쳐 Oh my Pi로 바꿨습니다."
-    },
-    "hl:opencode[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:opencode[3].text": {
-      "h": "2618a4cab086",
-      "t": "지난번 OpenCode를 써 봤을 때는 작은 VPS에서 실행했는데, 시작하자마자 OpenCode가 RAM을 2GB 넘게 사용하려고 하자 응답이 멈췄습니다."
-    },
-    "hl:opencode[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/opencode:Claude Code:Compatibility.s": {
       "h": "5883fa868369",

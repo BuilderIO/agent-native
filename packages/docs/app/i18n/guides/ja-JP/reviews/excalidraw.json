@@ -4,10 +4,6 @@
       "h": "85173fa2ace4",
       "t": "Excalidraw レビュー 2027: Miro の代わりになる？"
     },
-    "rev:excalidraw:desc": {
-      "h": "a956f520950e",
-      "t": "Excalidraw は手描き風の無料ホワイトボードです。簡単なフローチャートを、移動できるボックスに変換できます。Miro には有料プランで使える、ワークショップ向けの投票機能やタイマーがあります。"
-    },
     "rev:excalidraw:edition": {
       "h": "d90c24e07460",
       "t": "2026年12月23日 · 無料の Excalidraw ウェブエディター"
@@ -16,9 +12,53 @@
       "h": "32f5c95f5fcb",
       "t": "Excalidraw は、簡単な Mermaid フローチャートを、チームで並べ替えられるボックスと矢印に変換します。みんなで計画を考えるときに便利です。Miro には、その計画をタスクボードにするためのツールがより多くそろっています。"
     },
+    "rev:excalidraw:choice": {
+      "h": "98354e5b0874",
+      "t": "手描き風の無料オープンソース Miro 代替ツール"
+    },
+    "rev:excalidraw:reason": {
+      "h": "42ad6e98fb04",
+      "t": "**手早くスケッチするなら Excalidraw を選びましょう。** ワークショップの進行や、その後の作業管理には Miro のほうが多くのツールを備えています。"
+    },
+    "rev:excalidraw:headline": {
+      "h": "a78c6de1b911",
+      "t": "Miro と比べて Excalidraw の使い心地は？"
+    },
+    "rev:excalidraw:body": {
+      "h": "99a3dc0fdcce",
+      "t": "**Excalidrawは、編集する図形を選ぶまでキャンバスがすっきりしています。** Miroにはボードのツールとして表やドキュメントがありますが、Excalidrawでは会議の後にタスクを別の場所で管理する必要があります。"
+    },
+    "rev:excalidraw:result": {
+      "h": "4e8a669e6d99",
+      "t": "検索を使えば、図全体を確認しなくても、修正したい手順を見つけられます。"
+    },
+    "rev:excalidraw:snag": {
+      "h": "078cf795ea92",
+      "t": "矢印が別のボックスに接続されるというユーザーの報告があります。Excalidraw のツールヒントでは、Ctrl キーを押しながら操作すると接続を防げると案内しています。"
+    },
+    "rev:excalidraw:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:excalidraw:tradeoff": {
+      "h": "2897316d78dc",
+      "t": "Excalidrawの図形ライブラリを使えば、スケッチをすぐに始められます。**Miroにはテンプレート、タスクボード、スライドもあり、**チームでより多くのプロジェクト作業を同じボード上で進められます。"
+    },
+    "rev:excalidraw:takeaway": {
+      "h": "a002795b5d5c",
+      "t": "**少人数で計画を考えるなら Excalidraw を選びましょう。** 計画の変更に合わせて手順を移動できます。Excalidraw の無料プランにはリアルタイム共同編集が記載されています。**投票やタイマーを使うワークショップには Miro を使い続けましょう。** タスクやドキュメントが並ぶボードをチームで繰り返し使う場合にも向いています。"
+    },
+    "rev:excalidraw:feedback": {
+      "h": "cc2e19c7e31c",
+      "t": "無料のExcalidrawウェブエディターを、サインインせずに使いました。共有セッションとオフライン作業については、Excalidrawのドキュメントとコードを確認しました。"
+    },
+    "rev:excalidraw:desc": {
+      "h": "a956f520950e",
+      "t": "Excalidraw は手描き風の無料ホワイトボードです。簡単なフローチャートを、移動できるボックスに変換できます。Miro には有料プランで使える、ワークショップ向けの投票機能やタイマーがあります。"
+    },
     "rev:excalidraw:v.intro": {
-      "h": "62e70318ca50",
-      "t": "ゲストはリンクから参加でき、アカウントの設定も不要なので、Excalidraw はすぐに使い始められます。会議後も複数のボードを使い続ける必要があるかどうかが、選ぶ際の大きなポイントです。"
+      "h": "39ed63fedec6",
+      "t": "**ゲストと手早くスケッチするなら、Excalidrawがおすすめです。** ゲストはアカウントなしでリンクから参加できます。複数のボードを定期的に見返すなら、Miroのほうが見つけやすくなります。"
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -52,14 +92,6 @@
       "h": "f77129582b7c",
       "t": "**Miro の元データは残しておく。** ボードを引き続き編集する必要がある場合は Miro に残し、次のスケッチを Excalidraw で始めましょう。"
     },
-    "rev:excalidraw:choice": {
-      "h": "98354e5b0874",
-      "t": "手描き風の無料オープンソース Miro 代替ツール"
-    },
-    "rev:excalidraw:reason": {
-      "h": "42ad6e98fb04",
-      "t": "**手早くスケッチするなら Excalidraw を選びましょう。** ワークショップの進行や、その後の作業管理には Miro のほうが多くのツールを備えています。"
-    },
     "rev:excalidraw:slides[0].alt": {
       "h": "67bcebf83586",
       "t": "Excalidraw に入力した Mermaid テキストが、イベント計画用のフローチャートになります。「会場を予約する」ボックスを移動し、「会場を確保する」に名前を変更しても、矢印は接続されたままです。"
@@ -76,41 +108,17 @@
       "h": "9eff4aec2802",
       "t": "Excalidraw で角丸ボックスを2つ選択した状態。青い線の色見本をクリックすると両方の輪郭が青になり、黒をクリックすると元に戻ります。"
     },
-    "rev:excalidraw:headline": {
-      "h": "a78c6de1b911",
-      "t": "Miro と比べて Excalidraw の使い心地は？"
-    },
-    "rev:excalidraw:body": {
-      "h": "18ded1414056",
-      "t": "**Excalidraw では、図形を選んで編集するまでキャンバスがすっきりしています。** Miro には、ボードツールとして表やドキュメントがあります。Excalidraw を使う場合、会議後のタスク管理には別の場所が必要です。"
-    },
-    "rev:excalidraw:result": {
-      "h": "4e8a669e6d99",
-      "t": "検索を使えば、図全体を確認しなくても、修正したい手順を見つけられます。"
-    },
-    "rev:excalidraw:snag": {
-      "h": "078cf795ea92",
-      "t": "矢印が別のボックスに接続されるというユーザーの報告があります。Excalidraw のツールヒントでは、Ctrl キーを押しながら操作すると接続を防げると案内しています。"
-    },
-    "rev:excalidraw:comparison": {
-      "h": "5697d03daef4",
-      "t": "機能"
-    },
-    "rev:excalidraw:tradeoff": {
-      "h": "4de1c9898436",
-      "t": "Excalidraw の図形ライブラリを使えば、スケッチをすぐに始められます。Miro にはテンプレート、タスクボード、スライドもあり、同じボードでプロジェクトのより多くの作業を進められます。"
-    },
-    "rev:excalidraw:takeaway": {
-      "h": "a002795b5d5c",
-      "t": "**少人数で計画を考えるなら Excalidraw を選びましょう。** 計画の変更に合わせて手順を移動できます。Excalidraw の無料プランにはリアルタイム共同編集が記載されています。**投票やタイマーを使うワークショップには Miro を使い続けましょう。** タスクやドキュメントが並ぶボードをチームで繰り返し使う場合にも向いています。"
-    },
-    "rev:excalidraw:feedback": {
-      "h": "6b7f06763ea5",
-      "t": "サインインせずに、無料の Excalidraw ウェブエディターを使いました。共有セッションとオフライン作業については、Excalidraw のドキュメントとコードを確認しました。Miro に関する説明は、同社のページと利用者の声に基づいています。料金は各社のプランを参照しています。Excalidraw のユーザー評価の多くは、プログラマーが集まる Hacker News から集めました。"
-    },
     "rev:excalidraw:method[0][0]": {
+      "h": "06d76198e07f",
+      "t": "Miroについての説明は、Miroの公式ページと利用者の声に基づいています。料金は各社のプランを参照しています。"
+    },
+    "rev:excalidraw:method[1][0]": {
+      "h": "3002e55bf0c8",
+      "t": "Excalidrawへのユーザー評価の多くは、プログラマーが集まるHacker Newsから集めています。"
+    },
+    "rev:excalidraw:method[2][0]": {
       "h": "7953db50480d",
-      "t": "Miro は12か月のうち少なくとも11か月で更新されていました。Homebrew には、2026年3月1日にバージョン 0.11.134 が記録されています。1月は確認できませんでしたが、いずれにしても評価は A です。"
+      "t": "Miroは、12か月のうち少なくとも11か月で更新がありました。Homebrewには、2026年3月1日時点でバージョン0.11.134と記録されています。1月は確認できませんでしたが、いずれにしても評価はAです。"
     },
     "rev:excalidraw:compat.heading": {
       "h": "874b2fe02e1e",
@@ -165,16 +173,20 @@
       "t": "チーム会議に無料版で十分ですか？"
     },
     "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
-      "h": "42868be907c0",
-      "t": "**ゲストと手早くスケッチするなら Excalidraw のほうが簡単です。** ゲストはアカウントなしで、リンクから参加して描画できます。同僚とリアルタイムでスケッチしたというユーザーの声もあります。ゲストが後から同じ描画を編集できるかは確認していません。Miro では Starter 以上のプランでゲストが編集できます。有料プランのワークショップ向けツールを使えば、時間管理や投票の集計を手作業で行わずに済みます。"
+      "h": "83b9128f09bd",
+      "t": "**ゲストと手早くスケッチするなら、Excalidrawのほうが簡単です。** ゲストはアカウントなしでリンクから参加して描けます。"
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "0b37c3a8a024",
-      "t": "Excalidraw のドキュメントには、共有セッションのエンドツーエンド暗号化について記載されています。共有セッションは実行せず、ドキュメントとコードを確認しました。"
+      "h": "04731179376e",
+      "t": "ゲストが後から同じ図を編集できるかどうかは確認していません。MiroではStarter以上のプランでゲストの編集が可能と案内されています。また、有料のワークショップ機能を使えば、時間の管理や手作業での投票集計が不要になります。"
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
+      "h": "0b37c3a8a024",
+      "t": "Excalidrawは、共有セッションでのエンドツーエンド暗号化について説明しています。共有セッションは実施せず、ドキュメントとコードを確認しました。"
+    },
+    "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",
-      "t": "クライアントが見るだけなら、Excalidraw の読み取り専用リンクを使えます。リアルタイムの閲覧専用リンクには Plus が必要です。"
+      "t": "見るだけのクライアントには、Excalidrawの読み取り専用リンクを使えます。リアルタイムの閲覧専用リンクにはPlusが必要です。"
     },
     "rev:excalidraw:story:typed-flowchart.heading": {
       "h": "d44bdf74fa2a",
@@ -213,12 +225,12 @@
       "t": "スケッチをクライアントに送っても伝わりますか？"
     },
     "rev:excalidraw:story:customer-ready.b[0].t[0]": {
-      "h": "2e75b79e7256",
-      "t": "**デザインが固まる前に、スケッチを見せると役立つフィードバックをもらえます。** Excalidraw のユーザーは、その見た目によって「デザインがラフで、完成見本ではないと伝わる」と話しています。最終版を渡すときは、線をまっすぐにして標準的なフォントを選べます。"
+      "h": "69be926c74ea",
+      "t": "**スケッチがあると、未完成のデザインにも意見を出しやすくなります。** Excalidrawの利用者の一人は、その見た目について「デザインがラフで、設計図ではないことが伝わる」と述べています。"
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "7ad3df5d564a",
-      "t": "ラベル内の1語だけを太字にはできません。期限を目立たせたい場合は、専用のボックスを作りましょう。"
+      "h": "610cc4a49669",
+      "t": "最終版を引き渡す前に、線をまっすぐにしたり、標準的なフォントを選んだりできます。ラベル内の単語だけを太字にはできないため、期限を目立たせたい場合は専用の枠に入れましょう。"
     },
     "rev:excalidraw:story:customer-ready.credit[0]": {
       "h": "949b2bad4e06",
@@ -232,13 +244,25 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
+    "rev:excalidraw:story:arrows-stay-attached.heading": {
+      "h": "f9ed45c5650c",
+      "t": "フローチャートの並べ替えは簡単ですか？"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
+      "h": "aa62c1d75920",
+      "t": "**矢印をつなぎ直さずに、フローチャートのステップを移動できます。** チームで関連するタスクもボード上で管理するなら、Miroのほうが適しています。"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "31aef7811ff5",
+      "t": "Excalidraw のローンチ計画。Build ボックスを右に動かして元に戻しても、矢印はつながったままです。"
+    },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
       "t": "描画をまとめて管理するなら、どちらがよいですか？"
     },
     "rev:excalidraw:story:many-drawings.b[0].t[0]": {
-      "h": "24f2f8736b9b",
-      "t": "**毎週同じボードを使うなら Miro のほうが便利です。** 無料プランでは、3つのボードを編集できる状態で保存できます。無料の Excalidraw ではブラウザーに描画を1つだけ保存できるため、次の描画を始める前にプロジェクトごとにファイルを保存してください。オンラインフォルダーには Plus が必要です。"
+      "h": "26e6e85131f8",
+      "t": "**Miroの無料プランでは3つのボードを編集でき、毎週見返しやすくなります。** Excalidrawの無料版では、ブラウザーに1つの図だけが保存されるため、プロジェクトごとにファイルを保存するか、Plusでオンラインフォルダを使いましょう。"
     },
     "rev:excalidraw:story:many-drawings.credit[0]": {
       "h": "949b2bad4e06",
@@ -259,18 +283,6 @@
     "rev:excalidraw:story:many-drawings.credit[4]": {
       "h": "cdb4ee2aea69",
       "t": "。"
-    },
-    "rev:excalidraw:story:arrows-stay-attached.heading": {
-      "h": "f9ed45c5650c",
-      "t": "フローチャートの並べ替えは簡単ですか？"
-    },
-    "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "e1a77a12f101",
-      "t": "**各ボックスをつなぎ直さなくても、フローチャートを並べ替えられます。** このローンチ計画では、ビルドの工程を移動すると矢印も一緒に動きます。チームで発生したタスクもボード上で管理するなら、Miro のほうが向いています。"
-    },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw のローンチ計画。Build ボックスを右に動かして元に戻しても、矢印はつながったままです。"
     },
     "rev:excalidraw:qa[0][0]": {
       "h": "c0908439652a",
@@ -461,8 +473,8 @@
       "t": "Excalidraw は MIT ライセンスを採用しています。"
     },
     "orig:miro:plans": {
-      "h": "9ef800c17d05",
-      "t": "Miro の無料プランでは3つのボードを編集できます。Miro の有料 Starter プランには投票機能とタイマーがあります。"
+      "h": "c16180f45e9a",
+      "t": "Miroの無料プランでは、**3つのボードを編集できます**。有料のStarterプランでは、投票とタイマーが追加されます。"
     },
     "orig:miro:guideLink": {
       "h": "f9f8298ab311",
@@ -480,46 +492,6 @@
       "h": "955d4c03e755",
       "t": "すでに Figma を使っているチームなら"
     },
-    "hl:excalidraw[0].text": {
-      "h": "06b62cede5f7",
-      "t": "仲間とリアルタイムで、ざっくりしたスケッチを描けます…"
-    },
-    "hl:excalidraw[0].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News、2023年"
-    },
-    "hl:excalidraw[1].text": {
-      "h": "f9f1c28a823a",
-      "t": "ログイン不要なので、リモートの採用面接でよく使っています。"
-    },
-    "hl:excalidraw[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News、2023年"
-    },
-    "hl:excalidraw[2].text": {
-      "h": "e94cda7603ba",
-      "t": "draw.io などほど高機能ではありませんが、内容に集中して、書式をあまり考えずに図を描きたいときは、少数のツールと初期設定の色がちょうどいいです。"
-    },
-    "hl:excalidraw[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News、2024年"
-    },
-    "hl:excalidraw[3].text": {
-      "h": "9e1a29021a2f",
-      "t": "しばらく Excalidraw を使っていましたが、手描き風の見た目に新鮮味がなくなると、かなり基本的な描画ソフトだと感じます。"
-    },
-    "hl:excalidraw[3].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News、2024年"
-    },
-    "hl:excalidraw[4].text": {
-      "h": "9eb09db14953",
-      "t": "Excalidraw で複数のシーンをもっと簡単に管理できたらよかったです。"
-    },
-    "hl:excalidraw[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
-    },
     "gr:reviews/excalidraw:Excalidraw:Development.s": {
       "h": "f82d7b4ce3c8",
       "t": "日付のあるリリース情報として確認できたのは、Excalidraw の描画ライブラリと有料サービスに関するものだけで、無料のウェブアプリについては日付のある記録がありませんでした。"
@@ -529,8 +501,8 @@
       "t": "日付のあるリリース情報なし"
     },
     "gr:reviews/excalidraw:Miro:Compatibility.s": {
-      "h": "9a81b4536024",
-      "t": "テスト用アカウントでは既存の Miro チームにしか参加できなかったため、テストしていません。"
+      "h": "2eb83ebf38e7",
+      "t": "これはテストしていません。利用にはMiroアカウントが必要です。"
     },
     "gr:reviews/excalidraw:Miro:Compatibility.st": {
       "h": "51e3a01219f2",

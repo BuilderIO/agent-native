@@ -41,8 +41,8 @@
       "t": "機能"
     },
     "rev:zen:tradeoff": {
-      "h": "fb6ffdb132fb",
-      "t": "Zen はスペース、フォルダ、分割表示、リンクのプレビューに対応しています。Chrome 拡張機能の代わりに Firefox アドオンが必要です。また、今回レビューした Mac と Windows 版では、保護された動画を再生できないと Zen は説明しています。"
+      "h": "e59f22f33f32",
+      "t": "Zen はスペース、フォルダ、分割表示、リンクのプレビューに対応しています。**Chrome 拡張機能の代わりに Firefox アドオンが必要です**。また、レビューした Mac 版と Windows 版では、保護された動画を再生できないと Zen は説明しています。"
     },
     "rev:zen:takeaway": {
       "h": "a60bfe6e17f6",
@@ -101,8 +101,8 @@
       "t": "Zen で Harbor Home の架空のページを表示した画面。左側のサイドバーにタブが並び、ページが番号付きのメモを通りながら下へスクロールし、いったん止まってから上に戻ります。"
     },
     "rev:zen:perf": {
-      "h": "0392e07bbe1e",
-      "t": "Zen は、Chrome と Brave の3倍以上の速さでサムネイルページを描画しました。長いマニュアルと大きな表の表示も最初に完了しました。評価は異なりますが、Chrome と Brave の結果は3項目すべてでほぼ同じでした。"
+      "h": "cbd5d6405dc1",
+      "t": "**Zen は Chrome や Brave の3倍以上の速さでサムネイルのページを描画しました**。長いマニュアルと大きな表の処理も最初に完了しました。成績には差がありましたが、Chrome と Brave は3項目すべてでほぼ同じ結果でした。"
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -252,6 +252,18 @@
       "h": "cdb4ee2aea69",
       "t": "。"
     },
+    "rev:zen:story:can-it-play-netflix.heading": {
+      "h": "6a4166be7a9f",
+      "t": "Netflix を再生できますか？"
+    },
+    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
+      "h": "d86e815c6a65",
+      "t": "**Mac または Windows で Netflix を見るには、別のブラウザも用意してください。** Zen の FAQ によると、レビューしたバージョンでは Netflix や Prime Video の保護された動画を再生できません。リリースノートには、プレビュー版で修正したと記載されています。"
+    },
+    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
+      "h": "8886424618c6",
+      "t": "試していません。"
+    },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "リンクをスペースごとに開けますか？"
@@ -269,8 +281,12 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "daa02ea3dcca",
-      "t": "ウェブアドレスの一部と、一致するリンクを開くスペースを指定します。例では Zen 1.28b を使用しています。\n\n1.27.1b では確認していません。"
+      "h": "b06dad3d38d0",
+      "t": "ウェブアドレスの一部と、一致するリンクを開くスペースを選びます。例では Zen 1.28b を使用しています。"
+    },
+    "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
+      "h": "f83a3f7a4d77",
+      "t": "1.27.1b では確認していません。"
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -303,14 +319,6 @@
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
       "t": "Glance"
-    },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "Netflix を再生できますか？"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "101a8f0e9563",
-      "t": "**Mac または Windows で Netflix を見る場合は、もう1つブラウザーを残しておきましょう。** Zen の FAQ によると、レビュー対象のリリースでは Netflix や Prime Video の保護された動画を再生できません。リリースノートには、プレビュー版での修正について記載されています。\n\nこちらでは試していません。"
     },
     "rev:zen:qa[0][0]": {
       "h": "795aa8d4bf97",
@@ -497,8 +505,8 @@
       "t": "Arc の開発元による、スペースとパスワードのインポート用アプリ"
     },
     "orig:arc:perf.summary": {
-      "h": "0392e07bbe1e",
-      "t": "Zen はサムネイルのページを、Chrome や Brave の3分の1未満の時間で描画しました。長いマニュアルと大きな表の処理も最初に終えました。評価は異なるものの、Chrome と Brave は3つのテストすべてでほぼ同じ結果でした。"
+      "h": "cbd5d6405dc1",
+      "t": "**Zen は Chrome や Brave の3倍以上の速さでサムネイルのページを描画しました**。長いマニュアルと大きな表の処理も最初に完了しました。成績には差がありましたが、Chrome と Brave は3項目すべてでほぼ同じ結果でした。"
     },
     "orig:arc:perf.scope": {
       "h": "57778abae4c2",
@@ -527,46 +535,6 @@
     "orig:arc:perf.short[0ef479e0d8e9]": {
       "h": "cfcfb09e5a4e",
       "t": "サムネイルを描画"
-    },
-    "hl:zen[0].text": {
-      "h": "8d4bd6b2db00",
-      "t": "Firefox ベースではありますが、ほぼそのまま置き換えられるブラウザとして、とてもおすすめできます。"
-    },
-    "hl:zen[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
-    },
-    "hl:zen[1].text": {
-      "h": "ebf48108fc57",
-      "t": "Zen はこれまで使った中で断然お気に入りのブラウザです。1994年に Netscape を使い始めて以来、ずっとウェブを利用しています。"
-    },
-    "hl:zen[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
-    },
-    "hl:zen[2].text": {
-      "h": "b80b16b55b99",
-      "t": "…Zen に乗り換えました。必要な機能はほぼそろっていて、それ以来ずっと使っています。"
-    },
-    "hl:zen[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
-    },
-    "hl:zen[3].text": {
-      "h": "9dec1045ba05",
-      "t": "Zen は本当に気に入って使いたいのですが、ときどき RAM を使い切ってしまいます。"
-    },
-    "hl:zen[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
-    },
-    "hl:zen[4].text": {
-      "h": "c9f837c67544",
-      "t": "代わりのブラウザとして Zen を試していますが、足りない機能がたくさんあります。"
-    },
-    "hl:zen[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
     },
     "gr:reviews/zen:Arc:Compatibility.s": {
       "h": "f20d76e81929",

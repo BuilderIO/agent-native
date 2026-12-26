@@ -4,10 +4,6 @@
       "h": "df17417f613c",
       "t": "Avis sur AppFlowy : peut-on utiliser Notion sans le cloud ?"
     },
-    "rev:appflowy:desc": {
-      "h": "22dc58eb7f39",
-      "t": "AppFlowy convient aux personnes qui aiment le fonctionnement de Notion, mais veulent garder leurs notes sur leur propre ordinateur. Gardez Notion si d’autres personnes dépendent de votre espace de travail."
-    },
     "rev:appflowy:edition": {
       "h": "04ec6a7399fe",
       "t": "Testé en décembre 2026 · AppFlowy 0.15.3 sur Mac, sans compte (fonctionne aussi sur Windows, Linux, iPhone, iPad, Android et dans un navigateur)"
@@ -16,46 +12,6 @@
       "h": "9ddec777a807",
       "t": "AppFlowy vous permet de garder un projet sur votre ordinateur et de retrouver les mêmes tâches sur un tableau ou un calendrier. Quelle partie d’un espace de travail Notion pouvez-vous emporter avec vous ?"
     },
-    "rev:appflowy:v.intro": {
-      "h": "376269a408b0",
-      "t": "**Choisissez AppFlowy pour un projet personnel que vous pouvez commencer hors ligne.** Gardez une copie dans Notion au cas où vous voudriez y revenir. Les dates ont été décalées dans nos imports de tableurs locaux, et aucune des 12 pages que nous avons renvoyées dans Notion ne s’y affichait correctement, même si toutes les modifications ont été conservées."
-    },
-    "rev:appflowy:v.good[0]": {
-      "h": "b5c413de5de2",
-      "t": "**Vous pouvez commencer sans créer de compte.** AppFlowy s’ouvre sur une page où vous pouvez combiner texte, images, listes de tâches et tableaux. Utilisé ainsi, il est gratuit et continue de fonctionner hors ligne."
-    },
-    "rev:appflowy:v.good[1]": {
-      "h": "36e725eb7e96",
-      "t": "**Une même liste peut être un tableau, un kanban et un calendrier.** Ajoutez un kanban ou un calendrier à un tableau : les mêmes lignes s’affichent, ce qui vous évite de tenir plusieurs listes à jour. Le guide d’AppFlowy indique que les tableaux peuvent aussi être reliés entre eux et utiliser des formules. Nous n’avons testé ni l’une ni l’autre de ces fonctions."
-    },
-    "rev:appflowy:v.good[2]": {
-      "h": "1a00e46ac5a8",
-      "t": "**AppFlowy reconnaît autre chose que du texte.** À l’importation de fichiers CSV, il repère les montants, les cases à cocher et les liens web, et transforme les mots répétés en étiquettes colorées. Les formules, elles, sont importées comme de simples résultats, que vous devrez recréer."
-    },
-    "rev:appflowy:v.good[3]": {
-      "h": "7e3575132196",
-      "t": "**Vous pouvez récupérer vos contenus.** Enregistrez une page au format PDF, page web ou Markdown, et un tableau au format CSV. Le mod Export Markdown, dans Apps & Mods, enregistre plusieurs pages dans un dossier à la fois. Gardez des copies séparées des pièces jointes, discussions et bases de données."
-    },
-    "rev:appflowy:v.bad[0]": {
-      "h": "0d2d1f41a930",
-      "t": "**Testez un petit projet avant de changer d’outil.** Sur un Mac réglé sur l’heure du Pacifique des États-Unis, toutes les dates de nos fichiers CSV importés ont été décalées d’un jour en arrière. Les images stockées à côté des pages Markdown ne se sont pas chargées avant que nous indiquions le chemin d’accès complet de chaque fichier."
-    },
-    "rev:appflowy:v.bad[1]": {
-      "h": "1c2ad43d3088",
-      "t": "**Vérifiez chaque page si vous revenez à Notion.** AppFlowy exporte les fichiers Markdown avec presque aucune ligne vide. L’importation de son fichier ZIP dans Notion a laissé les titres sous le titre principal, et les citations et tableaux sous forme de texte brut avec des marqueurs comme ##, > et |, même si nos modifications ont été conservées sur les 12 pages."
-    },
-    "rev:appflowy:v.bad[2]": {
-      "h": "2aafd90388e2",
-      "t": "**Une équipe paie plus cher qu’avec Notion Plus.** AppFlowy affiche Pro à $12 par personne et par mois avec une facturation annuelle. Notion Plus coûte $10 dans les mêmes conditions. Le cloud d’AppFlowy exige Pro pour ajouter des membres ou utiliser une vue chronologique."
-    },
-    "rev:appflowy:v.bad[3]": {
-      "h": "f39bc7426e4e",
-      "t": "**Vous avez besoin d’une deuxième copie de vos contenus importants.** En juin 2026, une personne utilisant Linux a indiqué qu’AppFlowy était « complètement inutilisable » après une mise à jour, et que la réinstallation n’avait rien résolu. Exportez toute page que vous ne pourriez pas remplacer."
-    },
-    "rev:appflowy:v.bad[4]": {
-      "h": "16cb2514abf2",
-      "t": "**Vous devrez peut-être scinder les pages longues.** AppFlowy a refusé un guide Markdown de 1.4 MB avec le message « This request isn’t valid. » Il a accepté le même guide en trois parties."
-    },
     "rev:appflowy:choice": {
       "h": "a7a733769c64",
       "t": "Un espace de travail gratuit et open source, proche de Notion"
@@ -63,26 +19,6 @@
     "rev:appflowy:reason": {
       "h": "93b032afae56",
       "t": "AppFlowy convient aux personnes qui aiment le fonctionnement de Notion, mais veulent garder leurs notes sur leur propre ordinateur. **Ses tableaux deviennent des kanbans et des calendriers, comme dans Notion.**"
-    },
-    "rev:appflowy:win.alt": {
-      "h": "6d5ed1a7534c",
-      "t": "AppFlowy avec huit estampes d’Hokusai dans un tableau, et des étiquettes colorées pour la pièce et le statut"
-    },
-    "rev:appflowy:slides[0].alt": {
-      "h": "7b7a1f54bc94",
-      "t": "AppFlowy avec une partie de La Grande Vague de Kanagawa d’Hokusai, une liste de tâches et un tableau d’estampes sur une même page"
-    },
-    "rev:appflowy:slides[1].alt": {
-      "h": "6b7fd5c528f1",
-      "t": "Fenêtre d’importation d’AppFlowy avec deux choix : Text & Markdown et CSV"
-    },
-    "rev:appflowy:slides[2].alt": {
-      "h": "6e6ad6bb7bc1",
-      "t": "Liste de tâches fictive de Harbor Crew dans AppFlowy. « Check bikes on MV Alder » est cochée, puis décochée."
-    },
-    "rev:appflowy:slides[2].clip.alt": {
-      "h": "6e6ad6bb7bc1",
-      "t": "Liste de tâches fictive de Harbor Crew dans AppFlowy. « Check bikes on MV Alder » est cochée, puis décochée."
     },
     "rev:appflowy:headline": {
       "h": "5722dbf77b2b",
@@ -105,34 +41,102 @@
       "t": "Fonctionnalités"
     },
     "rev:appflowy:tradeoff": {
-      "h": "7f50af6e58eb",
-      "t": "**Décidez qui doit avoir accès avant de migrer.** L’offre gratuite de Notion vous permet d’inviter jusqu’à dix personnes. L’offre cloud gratuite d’AppFlowy est réservée à une personne. Son serveur gratuit distinct accepte jusqu’à trois invités, mais ne fonctionne pas avec les applications de bureau ou mobiles."
+      "h": "f8e80b7611b2",
+      "t": "**Décidez qui doit avoir accès avant de migrer vos données.** L’offre gratuite de Notion vous permet d’inviter jusqu’à dix personnes en tant qu’invités.\n\nL’offre cloud gratuite d’AppFlowy est réservée à une seule personne.\n\nSon serveur gratuit distinct accepte jusqu’à trois invités, mais ne fonctionne pas avec les applications de bureau ou mobiles."
     },
     "rev:appflowy:takeaway": {
-      "h": "c4b822d29d7c",
-      "t": "**Choisissez AppFlowy si vous travaillez principalement seul et voulez garder vos pages, tableaux et calendriers sur votre ordinateur.** Essayez d’abord un projet et vérifiez ses dates et ses images. Restez sur Notion si votre équipe utilise déjà des bases de données partagées et définit les autorisations page par page."
+      "h": "5476fc703176",
+      "t": "**Choisissez AppFlowy si vous travaillez surtout seul et souhaitez garder vos pages, tableaux et calendriers sur votre ordinateur.** Essayez d’abord avec un projet et vérifiez ses dates et ses images.\n\nRestez sur Notion si votre équipe partage déjà des bases de données et définit les autorisations page par page."
+    },
+    "rev:appflowy:desc": {
+      "h": "22dc58eb7f39",
+      "t": "AppFlowy convient aux personnes qui aiment le fonctionnement de Notion, mais veulent garder leurs notes sur leur propre ordinateur. Gardez Notion si d’autres personnes dépendent de votre espace de travail."
+    },
+    "rev:appflowy:v.intro": {
+      "h": "33915446c7b5",
+      "t": "**AppFlowy est un espace de travail gratuit pour les personnes qui souhaitent utiliser des pages, tableaux et calendriers similaires à ceux de Notion sur leur ordinateur.** Vous pouvez commencer hors ligne sans compte, mais la migration d’un projet existant peut décaler les échéances et altérer la mise en forme."
+    },
+    "rev:appflowy:v.good[0]": {
+      "h": "b5c413de5de2",
+      "t": "**Vous pouvez commencer sans créer de compte.** AppFlowy s’ouvre sur une page où vous pouvez combiner texte, images, listes de tâches et tableaux. Utilisé ainsi, il est gratuit et continue de fonctionner hors ligne."
+    },
+    "rev:appflowy:v.good[1]": {
+      "h": "6cd44ab01e5a",
+      "t": "**Une même liste peut s’afficher sous forme de tableau, de tableau kanban ou de calendrier.** Toute modification d’une tâche apparaît dans les trois vues."
+    },
+    "rev:appflowy:v.good[2]": {
+      "h": "1a00e46ac5a8",
+      "t": "**AppFlowy reconnaît autre chose que du texte.** À l’importation de fichiers CSV, il repère les montants, les cases à cocher et les liens web, et transforme les mots répétés en étiquettes colorées. Les formules, elles, sont importées comme de simples résultats, que vous devrez recréer."
+    },
+    "rev:appflowy:v.good[3]": {
+      "h": "d0b445995692",
+      "t": "**Vous pouvez enregistrer des pages au format PDF, HTML ou Markdown et des tableaux au format CSV.** Le mod Export Markdown enregistre un dossier de pages à la fois, mais conservez des copies séparées des pièces jointes, des discussions et des bases de données."
+    },
+    "rev:appflowy:v.bad[0]": {
+      "h": "0d2d1f41a930",
+      "t": "**Testez un petit projet avant de changer d’outil.** Sur un Mac réglé sur l’heure du Pacifique des États-Unis, toutes les dates de nos fichiers CSV importés ont été décalées d’un jour en arrière. Les images stockées à côté des pages Markdown ne se sont pas chargées avant que nous indiquions le chemin d’accès complet de chaque fichier."
+    },
+    "rev:appflowy:v.bad[1]": {
+      "h": "9406a98e4733",
+      "t": "**Vérifiez la mise en forme si vous revenez à Notion.** Nos modifications ont été conservées, mais les titres, citations et tableaux sont devenus du texte brut avec des marques de mise en forme visibles."
+    },
+    "rev:appflowy:v.bad[2]": {
+      "h": "2aafd90388e2",
+      "t": "**Une équipe paie plus cher qu’avec Notion Plus.** AppFlowy affiche Pro à $12 par personne et par mois avec une facturation annuelle. Notion Plus coûte $10 dans les mêmes conditions. Le cloud d’AppFlowy exige Pro pour ajouter des membres ou utiliser une vue chronologique."
+    },
+    "rev:appflowy:v.bad[3]": {
+      "h": "f39bc7426e4e",
+      "t": "**Vous avez besoin d’une deuxième copie de vos contenus importants.** En juin 2026, une personne utilisant Linux a indiqué qu’AppFlowy était « complètement inutilisable » après une mise à jour, et que la réinstallation n’avait rien résolu. Exportez toute page que vous ne pourriez pas remplacer."
+    },
+    "rev:appflowy:v.bad[4]": {
+      "h": "16cb2514abf2",
+      "t": "**Vous devrez peut-être scinder les pages longues.** AppFlowy a refusé un guide Markdown de 1.4 MB avec le message « This request isn’t valid. » Il a accepté le même guide en trois parties."
+    },
+    "rev:appflowy:win.alt": {
+      "h": "6d5ed1a7534c",
+      "t": "AppFlowy avec huit estampes d’Hokusai dans un tableau, et des étiquettes colorées pour la pièce et le statut"
+    },
+    "rev:appflowy:slides[0].alt": {
+      "h": "7b7a1f54bc94",
+      "t": "AppFlowy avec une partie de La Grande Vague de Kanagawa d’Hokusai, une liste de tâches et un tableau d’estampes sur une même page"
+    },
+    "rev:appflowy:slides[1].alt": {
+      "h": "6b7fd5c528f1",
+      "t": "Fenêtre d’importation d’AppFlowy avec deux choix : Text & Markdown et CSV"
+    },
+    "rev:appflowy:slides[2].alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "Liste de tâches fictive de Harbor Crew dans AppFlowy. « Check bikes on MV Alder » est cochée, puis décochée."
+    },
+    "rev:appflowy:slides[2].clip.alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "Liste de tâches fictive de Harbor Crew dans AppFlowy. « Check bikes on MV Alder » est cochée, puis décochée."
     },
     "rev:appflowy:perf": {
-      "h": "ea077cb28210",
-      "t": "AppFlowy a ouvert une page d’environ 90 000 mots en à peu près un tiers de seconde. AFFiNE a mis presque six secondes. L’importation et l’ouverture d’une page aussi longue ont pris 1,5 seconde à AppFlowy et 7,4 secondes à AFFiNE. AFFiNE était plus rapide pour aller à la fin d’une page : 0,6 seconde contre 1,3. Nous avons choisi des pages très longues pour que les écarts soient assez grands pour être mesurés. Notion ne faisait pas partie de ce test, donc ces durées ne montrent pas comment il se compare."
+      "h": "51f63282ac1b",
+      "t": "**AppFlowy a ouvert une page d’environ 90,000 mots en à peu près un tiers de seconde.** AFFiNE a mis près de six secondes. L’importation puis l’ouverture d’une page de cette longueur ont pris 1.5 seconde dans AppFlowy et 7.4 dans AFFiNE. AFFiNE a été plus rapide pour aller à la fin d’une page, en 0.6 seconde contre 1.3. Nous avons choisi des pages très longues pour que les écarts soient assez importants à mesurer. Notion n’a pas été inclus dans ce test, ces temps ne permettent donc pas de le comparer."
     },
     "rev:appflowy:method[0][0]": {
-      "h": "efbea5169149",
-      "t": "La note de développement de Notion est passée de A à B après vérification de la liste complète des versions, qui ne contenait aucune entrée pour juin ou novembre."
+      "h": "850ed7693d39",
+      "t": "AppFlowy a ajouté les formules dans la version 0.14.5 en septembre 2026. Ses exports Markdown comportaient presque aucun saut de ligne, et aucune de nos 12 pages ne s’affichait correctement une fois réimportée dans Notion."
     },
     "rev:appflowy:method[1][0]": {
-      "h": "6a72cd715337",
-      "t": "Pour vérifier les fonctionnalités, nous avons utilisé AppFlowy 0.15.3 sur Mac en décembre 2026, sans compte. Nous avons importé deux pages Markdown et trois fichiers CSV créés au format de Notion. Nous avons créé un tableau et un calendrier, puis exporté des pages et des tableaux. Pour cette vérification, nous ne nous sommes connectés ni à Notion ni au cloud d’AppFlowy. Pour les fonctionnalités de Notion et les imports cloud, le partage, les tableaux reliés et les formules d’AppFlowy, nous avons consulté les guides, les pages tarifaires et les notes de version des éditeurs. Le 25 décembre 2026, AppFlowy 0.15.3 et 0.16.0 ont tous deux refusé le fichier Markdown de 1.4 MB sur Mac, sans session ouverte. Les deux versions ont accepté le fichier scindé en trois."
+      "h": "efbea5169149",
+      "t": "La note de Notion pour le Développement est passée de A à B après vérification de la liste complète des versions, où nous n’avons trouvé aucune entrée pour juin ni pour novembre."
     },
     "rev:appflowy:method[2][0]": {
-      "h": "7df4036ac844",
-      "t": "Pour la note de compatibilité, nous avons sélectionné ensemble dix pages Markdown à partir d’un export public de Notion du manuel des employés de Blendle. Nous avons utilisé Text & Markdown dans AppFlowy 0.15.3 sur un Mac hors ligne. Nous avons vérifié chaque titre et comparé le début et la fin de chaque page au texte d’origine. Nous n’avons importé ni ZIP ni espace de travail complet. Les titres comprenaient des identifiants de fichier. Nous n’avons pas évalué la mise en page, les liens, les images ni les bases de données."
-    },
-    "rev:appflowy:method[2][1]": {
-      "h": "ffc7a75d7d91",
-      "t": "Pour le test distinct de réimportation, nous avons utilisé 12 pages créées dans Notion et exportées en Markdown. Nous avons arrêté notre choix sur les 12 avant que les deux évaluateurs voient une seule page d’AppFlowy. Nous les avons ouvertes dans AppFlowy 0.15.3. Onze ont été testées sur un Mac loué, sans compte et avec l’accès Internet de l’application bloqué. La première a été testée sur notre propre Mac, qui était connecté, et nous n’avons pas vérifié si AppFlowy s’était connecté à Internet ou si une session était ouverte. Sur chaque page principale, nous avons modifié une courte expression, exporté la page en Markdown, puis l’avons réimportée dans Notion. Nous avons fourni à Notion le fichier ZIP exactement tel qu’AppFlowy l’avait enregistré. Nous n’avons pas essayé de le décompresser pour importer le fichier Markdown seul. Le navigateur utilisé pour Notion avait un trousseau de clés de substitution au lieu du gestionnaire de mots de passe du Mac. Une page contient une base de données, que nous avons importée en CSV et évaluée uniquement dans AppFlowy. Une autre comporte deux sous-pages, et nous n’avons évalué que sa page principale. Nous avons importé ces éléments plus tard que prévu ; nous n’avons donc pas pénalisé AppFlowy parce qu’ils apparaissaient comme des pages séparées. Aucune des 12 pages ne contenait d’image. Une page était considérée comme réussie si elle s’affichait correctement dans AppFlowy puis dans Notion, avec notre modification. Un titre apparaissant deux fois ou récupérant du texte supplémentaire du nom du fichier ne suffisait pas à faire échouer une page. Les évaluateurs étaient deux modèles d’IA différents. Ils ont examiné des images de chaque page, que nous gardons privées."
+      "h": "6a72cd715337",
+      "t": "Pour vérifier les fonctionnalités, nous avons utilisé AppFlowy 0.15.3 sur un Mac en décembre 2026, sans compte. Nous avons importé deux pages Markdown et trois fichiers CSV créés au format de Notion. Nous avons créé un tableau kanban et un calendrier, puis exporté des pages et des tableaux. Pour cette vérification, nous ne nous sommes connectés ni à Notion ni au cloud d’AppFlowy. Pour les fonctionnalités de Notion et les imports cloud, le partage, les tableaux liés et les formules d’AppFlowy, nous avons consulté les guides des éditeurs, les pages de tarification et les notes de version. Le 25 décembre 2026, AppFlowy 0.15.3 et 0.16.0 ont tous deux refusé le fichier Markdown de 1.4 MB sur un Mac, sans connexion à un compte. Les deux versions ont accepté le fichier une fois divisé en trois."
     },
     "rev:appflowy:method[3][0]": {
+      "h": "7df4036ac844",
+      "t": "Pour la note de Compatibilité, nous avons sélectionné ensemble dix pages Markdown provenant d’un export Notion public du manuel des employés de Blendle. Nous avons utilisé Text & Markdown dans AppFlowy 0.15.3 sur un Mac hors ligne. Nous avons vérifié chaque titre et comparé le début et la fin de chaque page au texte d’origine. Nous n’avons importé ni fichier ZIP ni espace de travail entier. Les titres comprenaient des identifiants de fichier. Nous n’avons pas évalué la mise en page, les liens, les images ni les bases de données."
+    },
+    "rev:appflowy:method[4][0]": {
+      "h": "5319b0d46613",
+      "t": "Pour le test de retour séparé, nous avons utilisé 12 pages créées dans Notion et exportées au format Markdown. Nous avons choisi les 12 avant que les deux juges ne voient la moindre page d’AppFlowy. Nous les avons ouvertes dans AppFlowy 0.15.3. Onze ont fonctionné sur un Mac sans compte et avec l’accès Internet de l’application bloqué. La première a été ouverte sur un autre Mac, connecté à Internet. Nous n’avons pas noté si AppFlowy s’était connecté à Internet ni si une session était ouverte. Sur chaque page principale, nous avons modifié une courte expression, exporté la page au format Markdown, puis l’avons réimportée dans Notion. Nous avons fourni à Notion le fichier ZIP exactement comme AppFlowy l’avait enregistré. Nous n’avons pas essayé de le décompresser pour importer le fichier Markdown seul. Pour utiliser Notion, le navigateur s’appuyait sur un trousseau de clés de substitution plutôt que sur le gestionnaire de mots de passe du Mac. Une page contient une base de données, que nous avons importée au format CSV et évaluée uniquement dans AppFlowy. Une autre comporte deux sous-pages, et nous n’avons évalué que sa page principale. Nous avons importé ces éléments plus tard que prévu ; nous n’avons donc pas reproché à AppFlowy de les avoir affichés comme des pages distinctes. Aucune des 12 pages ne contenait d’image. Une page était considérée comme réussie si elle s’affichait correctement dans AppFlowy puis dans Notion, avec notre modification. Un titre affiché deux fois ou complété par du texte tiré du nom du fichier ne suffisait pas, à lui seul, à faire échouer une page. Les juges étaient deux modèles d’IA différents. Ils ont examiné des images de chaque page, que nous gardons privées."
+    },
+    "rev:appflowy:method[5][0]": {
       "h": "81c263c9cc3b",
       "t": "Images : sans compte, AppFlowy importe les fichiers texte, Markdown et CSV."
     },
@@ -201,12 +205,12 @@
       "t": "Le guide d’AppFlowy décrit un import cloud distinct ; nous ne l’avons pas testé."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
-      "h": "3e7918036157",
-      "t": "Mes dates et mes images seront-elles conservées lors de la migration vers AppFlowy ?"
+      "h": "6cfe0445cb29",
+      "t": "Mes dates et mes images seront-elles conservées ?"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "d642ed80b9ce",
-      "t": "**Déplacer un projet avec des échéances ou des photos demande de la prudence.** Vérifiez les dates par rapport à votre calendrier d’origine. Chaque date CSV importée sur un Mac réglé sur l’heure du Pacifique aux États-Unis a été avancée d’un jour. Le 4 mars est devenu le 3 mars, et la date était toujours incorrecte après la réexportation du tableau. Les images enregistrées à côté des pages Markdown ne se chargeaient pas tant que nous n’avions pas indiqué le chemin complet de chaque fichier. Si vous suivez des dates d’échéance ou conservez des notes riches en images, essayez avec quelques pages avant de déplacer le reste."
+      "h": "2ddb61812fa2",
+      "t": "**Vérifiez les échéances par rapport au calendrier d’origine.** Sur un Mac réglé sur l’heure du Pacifique des États-Unis, chaque date CSV importée a été décalée d’un jour plus tôt, et réexporter le tableau n’a pas corrigé le problème.\n\n**Conservez les images d’origine.** AppFlowy ne trouvait pas les fichiers placés à côté de nos pages Markdown tant que nous ne fournissions pas leur chemin complet."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -221,8 +225,8 @@
       "t": "Peut-on récupérer ses contenus depuis AppFlowy ?"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "88ea2c598add",
-      "t": "**Oui, mais prévoyez de remettre en forme les pages dans Notion.** Les 12 pages ont conservé nos modifications lorsque nous avons importé les fichiers ZIP Markdown dans Notion, mais aucune ne s’affichait correctement. Notion affichait des marqueurs de mise en forme comme ## à la place des sous-titres. Nous n’avons pas essayé d’importer séparément les fichiers décompressés.\n\nPour obtenir une copie facile à lire, enregistrez une page au format PDF ou HTML. Les exports Markdown placent les images dans un dossier associé. Les tableaux s’enregistrent au format PDF ou CSV. Le mod Export Markdown enregistre tout un espace de travail sous forme de dossiers imbriqués, mais ignore les pièces jointes, les discussions et les bases de données."
+      "h": "9113ddc5edb6",
+      "t": "**Oui, mais prévoyez de remettre en forme les pages dans Notion.** Toutes les modifications figuraient dans nos fichiers ZIP Markdown, mais Notion affichait des marques comme ## au lieu de sous-titres.\n\nNous n’avons pas essayé d’importer séparément les fichiers décompressés. Pour conserver une copie facile à lire, enregistrez une page au format PDF ou HTML et un tableau au format PDF ou CSV.\n\nLes exports Markdown placent les images dans un dossier associé. Le mod Export Markdown enregistre un espace de travail sous forme de dossiers imbriqués, mais ignore les pièces jointes, les discussions et les bases de données."
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",
@@ -237,8 +241,8 @@
       "t": "AppFlowy convient-il pour planifier un projet ?"
     },
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.body": {
-      "h": "f737de6a0a6e",
-      "t": "**Il est pratique pour suivre à la fois l’avancement et les échéances.** Le tableau regroupe les tâches par statut, tandis que le calendrier indique leurs dates d’échéance. Les deux vues utilisent la même ligne, vous n’avez donc besoin de la mettre à jour qu’une seule fois. Nous avons pu utiliser les deux sans compte. La chronologie est une vue distincte qui nécessite l’offre Pro dans le cloud d’AppFlowy."
+      "h": "590dcaf96e6b",
+      "t": "**C’est pratique pour suivre ensemble l’avancement et les échéances.** Le tableau kanban regroupe les tâches par statut, tandis que le calendrier indique leurs dates d’échéance.\n\nLes deux vues utilisent la même ligne, vous n’avez donc à la mettre à jour qu’une seule fois.\n\nNous avons pu utiliser les deux sans compte. La chronologie est une vue distincte qui nécessite Pro dans le cloud d’AppFlowy."
     },
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.img[0].alt": {
       "h": "32cda113d190",
@@ -253,8 +257,8 @@
       "t": "AppFlowy est-il vraiment gratuit ?"
     },
     "rev:appflowy:qa[0][1]": {
-      "h": "07e9ba73ca9f",
-      "t": "Oui. Vous pouvez travailler sans compte sur votre propre ordinateur. AppFlowy propose une offre cloud gratuite pour une personne. Pour ajouter des membres ou publier des pages dans le cloud, vous devez passer à Pro, à $12 par personne et par mois avec une facturation annuelle."
+      "h": "214a664f3e4c",
+      "t": "**Oui, pour travailler localement et utiliser un espace cloud pour une seule personne.** Pour ajouter des membres ou publier des pages dans le cloud d’AppFlowy, il faut souscrire à Pro à $12 par personne et par mois avec une facturation annuelle."
     },
     "rev:appflowy:qa[0][2]": {
       "h": "cca18ddc1253",
@@ -301,8 +305,8 @@
       "t": "AppFlowy propose-t-il des formules et des tableaux liés ?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "c2d2a6e58d27",
-      "t": "Les deux fonctionnalités sont documentées (les formules ont été ajoutées dans la version 0.14.5 en septembre 2026), mais nous n’avons testé ni l’une ni l’autre."
+      "h": "4ee18ef91983",
+      "t": "AppFlowy répertorie les formules et les tableaux liés. Nous n’avons essayé ni les unes ni les autres."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",
@@ -365,8 +369,8 @@
       "t": "Les deux conservent sept jours de données dans leurs offres cloud gratuites."
     },
     "orig:notion:plans": {
-      "h": "055a1fc953d2",
-      "t": "Notion propose une offre gratuite. Avec la facturation annuelle, Plus coûte $10 par personne et par mois, et Business coûte $20. Vérifié en décembre 2026."
+      "h": "a069b9de89f0",
+      "t": "**Notion propose une offre gratuite.** Avec une facturation annuelle, Plus coûte $10 par personne et par mois, et Business coûte $20. Vérifié en décembre 2026."
     },
     "orig:notion:guideLink": {
       "h": "d03699d14626",
@@ -385,32 +389,32 @@
       "t": "pour des notes liées dans des fichiers Markdown, si le code source ouvert ne vous importe pas"
     },
     "orig:notion:perf.summary": {
-      "h": "ea077cb28210",
-      "t": "AppFlowy a ouvert une page d’environ 90 000 mots en à peu près un tiers de seconde. AFFiNE a mis presque six secondes. L’importation et l’ouverture d’une page aussi longue ont pris 1,5 seconde à AppFlowy et 7,4 secondes à AFFiNE. AFFiNE était plus rapide pour aller à la fin d’une page : 0,6 seconde contre 1,3. Nous avons choisi des pages très longues pour que les écarts soient assez grands pour être mesurés. Notion ne faisait pas partie de ce test, donc ces durées ne montrent pas comment il se compare."
+      "h": "51f63282ac1b",
+      "t": "**AppFlowy a ouvert une page d’environ 90,000 mots en à peu près un tiers de seconde.** AFFiNE a mis près de six secondes. L’importation puis l’ouverture d’une page de cette longueur ont pris 1.5 seconde dans AppFlowy et 7.4 dans AFFiNE. AFFiNE a été plus rapide pour aller à la fin d’une page, en 0.6 seconde contre 1.3. Nous avons choisi des pages très longues pour que les écarts soient assez importants à mesurer. Notion n’a pas été inclus dans ce test, ces temps ne permettent donc pas de le comparer."
     },
     "orig:notion:perf.scope": {
       "h": "08331165f49d",
       "t": "Durées médianes pour trois tâches sur des pages très longues, cinq essais chacune · 26 décembre 2026"
     },
     "orig:notion:perf.method": {
-      "h": "444309de089f",
-      "t": "Nous avons chronométré AppFlowy 0.15.3 et AFFiNE 0.27.4 le 26 décembre 2026, sur le même Mac mini loué (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2). Les deux applications ont utilisé les mêmes trois fichiers Markdown fictifs, chacun d’environ 90 000 mots et 475 Ko. Nous ne nous sommes connectés à aucun des deux outils. Chaque application a effectué chaque tâche cinq fois ; elles ont alterné pour commencer, et nous avons retenu la durée du milieu. Chaque essai a commencé à partir d’une nouvelle copie du même espace de travail préparé. Chaque application obtient un dixième de seconde par tâche, sans pénalité."
+      "h": "22df519074b5",
+      "t": "Nous avons chronométré AppFlowy 0.15.3 et AFFiNE 0.27.4 le 26 décembre 2026, sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2). Les deux applications ont utilisé les mêmes trois fichiers Markdown fictifs, d’environ 90,000 mots et 475 KB chacun. Nous ne nous sommes connectés à aucune des deux applications. Chaque application a effectué chaque tâche cinq fois, les applications ont alterné pour commencer, et nous avons retenu le temps médian. Chaque série est partie d’une nouvelle copie du même espace de travail préparé. Chaque application reçoit un dixième de seconde par tâche sans pénalité."
     },
     "orig:notion:perf.limits": {
-      "h": "e6f94b8a2a76",
-      "t": "Chaque tâche se termine lorsque le résultat est affiché et que la page reste immobile pendant les 0,2 seconde suivantes, qui ne sont pas comptées. Aucune des deux applications n’ouvre automatiquement une page importée ; l’importation comporte donc deux étapes : de la confirmation du fichier jusqu’à ce que la page puisse être ouverte, puis du clic jusqu’à l’affichage de la page. Le temps pris par notre script entre les deux n’est pas compté. Dans AppFlowy, la première étape se termine lorsque la fenêtre d’importation se ferme. Le message “Import completed” reste affiché environ deux secondes et demie de plus. Si nous les avions comptées aussi, les deux lettres seraient restées les mêmes. Pour aller à la fin, il suffit d’appuyer une fois sur la touche Fin. C’est la seule tâche remportée par AFFiNE, et elle empêche AppFlowy d’obtenir un A. Nous avons également chronométré la recherche d’un mot dans une page longue. Les durées médianes étaient de 0,78 seconde dans AppFlowy et juste en dessous d’une seconde dans AFFiNE. Une tâche n’est comptabilisée que si au moins une application prend une seconde ; nous l’avons donc écartée. En l’incluant, les deux lettres seraient restées les mêmes. Lors d’une vérification unique hors de ce test, AFFiNE a ouvert une page d’environ 10 000 mots en environ 0,4 seconde ; les notes du quotidien pourraient donc sembler beaucoup plus proches. Les deux applications ont fonctionné sans Internet, derrière un proxy local qui refusait toutes les connexions. Pour AppFlowy, nous avons aussi utilisé le blocage réseau intégré au Mac. AFFiNE a planté à chaque fermeture dans cette configuration hors ligne. Cela s’est produit après le chronométrage, et le travail enregistré que nous avons vérifié était intact. Nous ignorons si cela se produit avec une connexion normale. AppFlowy s’est fermé normalement. Nous avons vérifié chaque image finale avant de consulter les durées, et nous n’avons écarté aucun essai."
+      "h": "3a0ff1750d9b",
+      "t": "Chaque tâche se termine quand le résultat apparaît à l’écran et que la page reste immobile pendant les 0.2 secondes suivantes, qui ne sont pas comptées. Aucune des deux applications n’ouvre automatiquement une page importée ; l’importation se fait donc en deux étapes : de la confirmation du fichier jusqu’à ce que vous puissiez ouvrir la page, puis du clic jusqu’à l’affichage de la page. Le temps que notre script prend entre les deux n’est pas compté. Dans AppFlowy, la première étape se termine à la fermeture de la fenêtre d’importation. Le message “Import completed” reste affiché environ deux secondes et demie de plus. Si nous les avions comptées aussi, les deux notes seraient restées identiques. Pour aller à la fin, il suffit d’appuyer une fois sur la touche End. C’est la seule tâche remportée par AFFiNE, et elle empêche AppFlowy d’obtenir un A. Nous avons également chronométré la recherche d’un mot dans une page longue. Les temps médians étaient de 0.78 seconde dans AppFlowy et d’un peu moins d’une seconde dans AFFiNE. Une tâche n’est prise en compte que si au moins une application prend une seconde ; nous l’avons donc exclue. En l’incluant, les deux notes seraient restées identiques. Lors d’une vérification unique en dehors de ce test, AFFiNE a ouvert une page d’environ 10,000 mots en 0.4 seconde ; les notes du quotidien peuvent donc sembler beaucoup plus proches. Les deux applications ont fonctionné sans Internet, derrière un proxy local qui refusait toutes les connexions. Pour AppFlowy, nous avons également utilisé le blocage réseau intégré au Mac. AFFiNE a planté chaque fois que nous l’avons quitté dans cette configuration hors ligne. Cela s’est produit après la mesure des temps. Quand nous avons rouvert une page après l’un de ces plantages, son premier titre et sa dernière ligne étaient toujours présents. Nous ne savons pas si cela se produit avec une connexion normale. AppFlowy s’est fermé normalement."
     },
     "orig:notion:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Comment nous avons chronométré, et chaque essai"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.heading": {
-      "h": "bcad3e365409",
-      "t": "Les échéances et les images ont-elles été conservées ?"
+      "h": "e53346a53763",
+      "t": "Qu’advient-il des dates et des images ?"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.body": {
-      "h": "dfd40015a3b3",
-      "t": "**Vérifiez une ligne datée et une page avec image avant de déplacer le reste.** Avec la structure de fichiers de Notion et le fuseau horaire du Pacifique aux États-Unis, un prêt daté du 4 mars a été importé dans AppFlowy comme étant daté du 3 mars, et la date est restée avancée d’un jour à l’exportation. Les fichiers image à proximité restaient bloqués sur “Loading image…” jusqu’à ce que nous indiquions leurs chemins complets."
+      "h": "bc6021549218",
+      "t": "**Vérifiez une échéance avant de déplacer votre calendrier.** À l’heure du Pacifique des États-Unis, AppFlowy a interprété un prêt daté du 4 mars comme datant du 3 mars et a conservé cette date à l’exportation.\n\n**Conservez les fichiers image.** Les images placées à côté des pages Markdown sont restées bloquées sur “Loading image…” jusqu’à ce que nous fournissions leur chemin complet."
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -445,8 +449,8 @@
       "t": "Non testé"
     },
     "gr:reviews/appflowy:Notion:Performance.s": {
-      "h": "18ebfc4a2429",
-      "t": "Nous avons chronométré AppFlowy et AFFiNE hors ligne et sans compte. Notion nécessite un compte et n’a donc pas été inclus dans ce test."
+      "h": "4775826c9995",
+      "t": "Nous avons essayé de chronométrer Notion et AFFiNE. Avec une page de 90,000 mots, trop peu de tâches prenaient assez de temps pour permettre une comparaison. Avec 180,000 mots de lignes sans mise en forme, AFFiNE n’a pas terminé l’ouverture de la page en environ cinq minutes, lors de chacune des deux tentatives."
     },
     "gr:reviews/appflowy:Notion:Performance.st": {
       "h": "51e3a01219f2",

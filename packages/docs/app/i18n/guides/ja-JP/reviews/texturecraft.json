@@ -4,17 +4,57 @@
       "h": "145ab31f4747",
       "t": "TextureCraft レビュー：3Dモデルをペイントできる無料アプリ、Substance 3D Painterと比較"
     },
+    "rev:texturecraft:edition": {
+      "h": "72f2560678de",
+      "t": "2026年12月に確認"
+    },
+    "rev:texturecraft:choice": {
+      "h": "40c954afcaeb",
+      "t": "無料で使えるオープンソースのSubstance 3D Painter代替アプリ"
+    },
+    "rev:texturecraft:reason": {
+      "h": "ec53f7a9a47a",
+      "t": "TextureCraftでは、新しい小物をペイントするためのツールが見慣れた場所にあります。**元のPainterレイヤーが必要なプロジェクトはPainterで開きましょう。**"
+    },
+    "rev:texturecraft:headline": {
+      "h": "f276cd696e68",
+      "t": "TextureCraftの使い心地は？"
+    },
+    "rev:texturecraft:body": {
+      "h": "997a3eb8de80",
+      "t": "**Painterを使ったことがあれば、レイヤー一覧やモデルの横に表示される平面テクスチャに見覚えがあるでしょう。** モデルにマテリアルをドロップすると塗りつぶしレイヤーが作成され、マスクを使えばカメラ本体の革の部分だけに適用できます。"
+    },
+    "rev:texturecraft:result": {
+      "h": "1dff230559a0",
+      "t": "OBJ、FBX、glTF、USD ファイルをインポートできます。Mac で新しいプロジェクトを始めたところ、直接開けなかった OBJ を使えました。"
+    },
+    "rev:texturecraft:snag": {
+      "h": "227a9bbe7693",
+      "t": "デスクトップブラウザではペンの筆圧が使えず、マテリアル作成用の別アプリ MaterialCraft からリンクしたマテリアルも調整できません。"
+    },
+    "rev:texturecraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:texturecraft:tradeoff": {
+      "h": "2b5400329cd4",
+      "t": "**スタジオで SPP プロジェクトや Designer の調整可能な SBSAR マテリアルを共有しているなら、Painter を使い続けましょう。** TextureCraft は独自のプロジェクト形式を使います。\n\nPainter は OpenColorIO のカラー設定にも対応しています。TextureCraft では設定が表示されますが、無効になっています。"
+    },
+    "rev:texturecraft:takeaway": {
+      "h": "2c43c8084e7f",
+      "t": "**新しい小物で TextureCraft を試してみましょう**。マテリアルのペイントやマスクを無料で使えます。普段使うサイズのモデルを使い、保存したプロジェクトを開き直して、使用するアプリで書き出し結果を確認してください。\n\n**チームで SPP ファイルをやり取りしたり、SBSAR マテリアルを調整したり、OpenColorIO を使ったりするなら、Painter を使い続けましょう。** 書き出した画像をまとめても、こうした編集機能は使えません。"
+    },
+    "rev:texturecraft:feedback": {
+      "h": "be52d520875c",
+      "t": "Painter と TextureCraft の同じ16機能を確認しました。"
+    },
     "rev:texturecraft:desc": {
       "h": "309897ed5dec",
       "t": "TextureCraftは、3Dモデルをペイントできる無料のオープンソースアプリです。Painterと同じように、左にマテリアル、中央にモデル、右にレイヤーが表示されます。SPPファイルを読み込めないため、共有されたPainterプロジェクトはPainterで開く必要があります。"
     },
-    "rev:texturecraft:edition": {
-      "h": "d1b9db91e3b0",
-      "t": "2026年12月 · Linux、Mac、コマンドライン版のTextureCraft 0.7.4、Mac版0.7.3"
-    },
     "rev:texturecraft:v.intro": {
-      "h": "6e451e0effff",
-      "t": "**やり直しがきく新しい小物から始めましょう。** Getを選ぶと、まだアルファ版の無料Web版TextureCraftがインストールされます。チームメンバーから修正用のSPPファイルが送られてきた場合は、TextureCraftでは読み込めないためPainterが必要です。"
+      "h": "c17e8f6e74b7",
+      "t": "**TextureCraft は、新しい3Dモデルにマテリアルをペイントして重ねられる無料アプリです。** まだアルファ版なので、やり直せる小物で試し、元の SPP レイヤーが必要なプロジェクトでは Painter を使い続けましょう。"
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
@@ -25,12 +65,12 @@
       "t": "**ブラシを使わずに仕上げられます。** TextureCraftのコマンドラインツールでマテリアル、塗りつぶし、マスクを組み合わせ、カメラに革のストラップ、ガラスのレンズ、使い込まれた金属の縁を加えました。"
     },
     "rev:texturecraft:v.good[2]": {
-      "h": "a8aa3a91be4c",
-      "t": "**インストール前に試せます。** TextureCraftはブラウザーで動作し、Windows、Mac、Linux向けの無料アプリもあります。"
+      "h": "692ef45ae19b",
+      "t": "**まずブラウザで試してみましょう。** Get でインストールされるのはウェブ版です。別途提供されているデスクトップアプリも無料です。"
     },
     "rev:texturecraft:v.bad[0]": {
-      "h": "2a80d448a673",
-      "t": "**まずは自分のパソコンでアプリを試しましょう。** Windows 11のユーザー1人から、バージョン0.7.0から0.7.2では起動時に終了するとの報告がありました。バージョン0.7.3では、クラッシュの原因と疑われたメモリチェックが無効になりました。"
+      "h": "3e9409e72336",
+      "t": "**お使いの PC で起動するか確認しましょう。** Windows ユーザーから、以前のリリースで起動時にクラッシュするという報告がありました。開発元は原因と疑われたメモリチェックを無効にしました。"
     },
     "rev:texturecraft:v.bad[1]": {
       "h": "735a67947730",
@@ -39,14 +79,6 @@
     "rev:texturecraft:v.bad[2]": {
       "h": "55d2a9881297",
       "t": "**独自のプロジェクトファイル形式は変更される可能性があります。** TextureCraftの開発者はアルファ版と説明しており、形式もまだ確定していません。プロジェクトを保存するとともに、完成したテクスチャも書き出してください。"
-    },
-    "rev:texturecraft:choice": {
-      "h": "40c954afcaeb",
-      "t": "無料で使えるオープンソースのSubstance 3D Painter代替アプリ"
-    },
-    "rev:texturecraft:reason": {
-      "h": "ec53f7a9a47a",
-      "t": "TextureCraftでは、新しい小物をペイントするためのツールが見慣れた場所にあります。**元のPainterレイヤーが必要なプロジェクトはPainterで開きましょう。**"
     },
     "rev:texturecraft:win.alt": {
       "h": "5c4487945461",
@@ -72,77 +104,85 @@
       "h": "f601e8827112",
       "t": "TextureCraftのベイクモードでグレー表示されたカメラ。左にベイクするマップの一覧があります"
     },
-    "rev:texturecraft:headline": {
-      "h": "f276cd696e68",
-      "t": "TextureCraftの使い心地は？"
-    },
-    "rev:texturecraft:body": {
-      "h": "0cca67d1730d",
-      "t": "**レイヤースタックから見てみましょう。** TextureCraftではPainterと同じように、モデルの横に平面テクスチャを表示できます。TextureCraftのガイドによると、マテリアルをモデルにドロップすると塗りつぶしレイヤーが作られます。マスクを追加すれば、カメラ本体の革のように、マテリアルを一部分だけに適用できます。"
-    },
-    "rev:texturecraft:result": {
-      "h": "5ecb1dd0d1cd",
-      "t": "MacでOBJが開けない場合は、「File > New Project」を選び、そこでモデルを指定してください。この方法で、TextureCraft 0.7.3から直接開けなかったモデルを開けました。ファイルガイドにはFBX、glTF、USDにも対応するとあります。"
-    },
-    "rev:texturecraft:snag": {
-      "h": "3c51f98b8f38",
-      "t": "TextureCraftのガイドによると、デスクトップブラウザーではペンの筆圧に対応しておらず、別アプリのMaterialCraftからリンクしたマテリアルも調整できません。MaterialCraftはマテリアルを作成するアプリです。"
-    },
-    "rev:texturecraft:comparison": {
-      "h": "5697d03daef4",
-      "t": "機能"
-    },
-    "rev:texturecraft:tradeoff": {
-      "h": "aba43ca50d52",
-      "t": "**違いが出るのは、スタジオで共有するファイルへの対応です。** Adobeは、SPPプロジェクト、Designerの調整可能なSBSARマテリアル、OpenColorIOのカラー設定に対応すると説明しています。TextureCraftのガイドには独自のプロジェクト形式が記載され、OpenColorIOは無効の状態で表示されています。"
-    },
-    "rev:texturecraft:takeaway": {
-      "h": "74469e1ba2be",
-      "t": "無料でマテリアルをペイントしたりマスクしたりしたいなら、**新しい小物でTextureCraftを試してみましょう。** いつも作業するサイズのモデルから始めます。プロジェクトを保存して開き直し、使う予定のアプリで書き出し結果を確認してください。\n\nチームでSPPファイルをやり取りする場合、SBSARマテリアルを調整する場合、またはOpenColorIOを使う場合は、**Painterを使い続けましょう。** 書き出した画像をまとめても、これらの編集機能は使えません。"
-    },
-    "rev:texturecraft:feedback": {
-      "h": "1dc806c8d527",
-      "t": "PainterとTextureCraftで同じ16項目を確認しました。TextureCraft 0.7.4のコマンドラインツールを使い、レイヤーとマスク、エッジの摩耗、ベイク、レンダリングを確認した後、完成したカメラをMacで開きました。また、Mac版TextureCraft 0.7.3でテクスチャをペイントして書き出しました。それ以外の項目は、開発者のドキュメント、リリースノート、公開コードを確認しました。Painterの機能はAdobeのドキュメントを参照しました。\n\n完全対応は1点、部分対応は0.5点です。不明な項目は未対応として数えた場合と、その項目を除外した場合の両方で集計します。不明な項目が5項目に1項目以下で、どちらも同じ評価になる場合に限り、低い方のスコアを表示します。SPPファイルの比較基準にはPainterを使いました。LinuxでTextureCraft 0.7.3のコマンドラインツールを使い、公開されている12件のプロジェクトを開けるか確認しました。12件すべて読み込みに失敗しました。このテストはWeb版では繰り返していません。LinuxのNVIDIA L4グラフィックスカードを搭載した環境で、TextureCraft 0.7.4とMaterial Maker 1.8の所要時間を計測しました。2つ目のログイン済みコピーを利用できないため、Substance 3D Painterは計測していません。\n\nバグ報告は問題の例として紹介しており、ユーザーからの評価には加算していません。"
-    },
     "rev:texturecraft:perf": {
-      "h": "f90dfa737707",
-      "t": "LinuxのNVIDIA L4グラフィックスカード搭載環境では、3つの作業すべてでTextureCraftの方が速く完了しました。65,536三角形のスカルプトメッシュを開いて2Kでペイントできるようにするまで、TextureCraftは2.6秒、Material Makerは8.5秒でした。4096ピクセル、64レイ、GPUによるアンビエントオクルージョンマップを8-bit PNGにベイクするまで、TextureCraftは5.7秒、Material Makerは24.9秒でした。4096ピクセルの8-bit Unreal Engine PBRマップを3枚書き出すまで、TextureCraftは2.1秒、Material Makerは6.4秒でした。Linuxのテストマシンでは、ArmorPaintが4Kテストのシェーディングマップを真っ黒に保存したため、速度を比較できませんでした。2つ目のログイン済みコピーを利用できないため、Substance 3D Painterは計測していません。"
+      "h": "be6f7b96f4ea",
+      "t": "ArmorPaint が**全体で最速**でした。彫刻モデルを1.7秒で開き、4Kシェーディングマップを2.6秒でベイクしました。TextureCraft は4Kゲーム用テクスチャ3枚の書き出しが最速で、2.1秒でした（ArmorPaint は2.6秒、Material Maker は6.4秒）。ベイクは TextureCraft が5.7秒、Material Maker が25秒でした。\n\nArmorPaint が加わる前は TextureCraft が A 評価でした。各作業で最速のアプリと比較してスコアを付けているためです。Substance 3D Painter は Adobe へのサインインが必要なため、計測していません。"
     },
     "rev:texturecraft:method[0][0]": {
-      "h": "a96c44f58e56",
-      "t": "TextureCraftのファイルとペイントツール"
-    },
-    "rev:texturecraft:method[0][1]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "rev:texturecraft:method[0][2]": {
-      "h": "8844d422da79",
-      "t": "Macでの使用メモ"
+      "h": "243ac3c9dad7",
+      "t": "TextureCraft 0.7.4 のコマンドラインツールでレイヤーとマスク、エッジの摩耗、ベイク、レンダリングを行い、完成したカメラモデルを Mac で開きました。また、Mac の TextureCraft 0.7.3 でテクスチャをペイントして書き出しました。"
     },
     "rev:texturecraft:method[1][0]": {
-      "h": "08a3b064d07d",
-      "t": "Windowsの起動に関する報告"
+      "h": "d1ff3c8f1c49",
+      "t": "その他の項目は、開発元のドキュメント、リリースノート、公開コードを確認しました。Painter の機能は Adobe のドキュメントを参照しました。"
     },
-    "rev:texturecraft:method[1][1]": {
+    "rev:texturecraft:method[2][0]": {
+      "h": "bac15365b421",
+      "t": "Mac の TextureCraft 0.7.3 で OBJ の回避策を確認しました。リリースノートには、Mac と Linux での筆圧対応の追加と、Windows 11 の 0.7.0 から 0.7.2 で報告された起動時の問題を受けたメモリチェックの削除も記載されています。"
+    },
+    "rev:texturecraft:method[3][0]": {
+      "h": "de84388b8ce4",
+      "t": "TextureCraft は Windows、Mac、Linux 向けのデスクトップアプリを提供しています。Get でインストールされるのは 0.7.3 のウェブ版です。"
+    },
+    "rev:texturecraft:method[4][0]": {
+      "h": "4bf5e47f4a84",
+      "t": "完全対応は1点、部分対応は0.5点です。"
+    },
+    "rev:texturecraft:method[5][0]": {
+      "h": "bfa52d29b6c8",
+      "t": "不明な項目を未対応として計算した場合と、それらの項目を除外して計算した場合を確認します。両方で評価の文字が同じで、不明な項目が全体の5分の1以下の場合のみ、低い方のスコアを表示します。"
+    },
+    "rev:texturecraft:method[6][0]": {
+      "h": "e72f22d66856",
+      "t": "SPP ファイルの基準には Painter を使います。TextureCraft 0.7.3 のコマンドラインツールで、公開されているプロジェクト12件を Linux 上で開けるかテストしました。"
+    },
+    "rev:texturecraft:method[7][0]": {
+      "h": "a8350b2e33b7",
+      "t": "12件すべて開けませんでした。このテストはウェブ版では繰り返していません。"
+    },
+    "rev:texturecraft:method[8][0]": {
+      "h": "dd15fbbd1041",
+      "t": "Linux で NVIDIA L4 グラフィックカードを使い、TextureCraft 0.7.4、ArmorPaint 1.1、Material Maker 1.8 を計測しました。Substance 3D Painter は Adobe へのサインインが必要なため、この Linux テストには含めていません。"
+    },
+    "rev:texturecraft:method[9][0]": {
+      "h": "c14723ffe982",
+      "t": "バグ報告は問題の例として紹介しており、ユーザー評価の採点には含めていません。"
+    },
+    "rev:texturecraft:method[10][0]": {
+      "h": "a96c44f58e56",
+      "t": "TextureCraft のファイル機能とペイント機能"
+    },
+    "rev:texturecraft:method[10][1]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:texturecraft:method[1][2]": {
+    "rev:texturecraft:method[10][2]": {
+      "h": "8844d422da79",
+      "t": "Mac での確認メモ"
+    },
+    "rev:texturecraft:method[11][0]": {
+      "h": "08a3b064d07d",
+      "t": "Windows の起動に関する報告"
+    },
+    "rev:texturecraft:method[11][1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:texturecraft:method[11][2]": {
       "h": "19ddcb305953",
       "t": "メモリチェックの変更"
     },
-    "rev:texturecraft:method[2][0]": {
+    "rev:texturecraft:method[12][0]": {
       "h": "696150ce3978",
-      "t": "Steam版Painter"
+      "t": "Steam の Painter"
     },
-    "rev:texturecraft:method[2][1]": {
+    "rev:texturecraft:method[12][1]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:texturecraft:method[2][2]": {
+    "rev:texturecraft:method[12][2]": {
       "h": "06bd8b8a2706",
-      "t": "Designerのマテリアルパラメーター"
+      "t": "Designer のマテリアルパラメーター"
     },
     "rev:texturecraft:compat.heading": {
       "h": "5a27550d98da",
@@ -185,24 +225,24 @@
       "t": "開発者によると、1つの塗りつぶしレイヤー"
     },
     "rev:texturecraft:compat.table.row[1].c[1]": {
-      "h": "6290139c2b09",
-      "t": "開発者によると、マップのフォルダを1つの塗りつぶしレイヤーとして読み込めます。その上にペイントすると、個別のマスクとレイヤーは失われます。Painterから書き出したデータでは試していません。"
+      "h": "ccba5f67cbfa",
+      "t": "TextureCraft によると、マップのフォルダを読み込むと、個別のマスクやレイヤーを含まない1つの塗りつぶしレイヤーになります。Painter からの書き出しでは試していません。"
     },
     "rev:texturecraft:compat.table.row[2].c[0]": {
       "h": "a8d1bd49f3ba",
       "t": "New Projectから開けます"
     },
     "rev:texturecraft:compat.table.row[2].c[1]": {
-      "h": "829b9ee70771",
-      "t": "MacのTextureCraft 0.7.3では、OBJを直接開けませんでした。「File > New Project」からは開けました。"
+      "h": "a43c300a578f",
+      "t": "OBJ を直接開けなかったときは、「File > New Project」から読み込めました。"
     },
     "rev:texturecraft:story:wear-and-scratches.heading": {
-      "h": "83529832441b",
-      "t": "摩耗や傷は自動でエッジを見つけますか？"
+      "h": "448612f0d0e3",
+      "t": "ペイントした縁に使い込んだような仕上げを加えられますか？"
     },
     "rev:texturecraft:story:wear-and-scratches.body": {
-      "h": "53454ab7b619",
-      "t": "**はい。エッジを1つずつなぞらなくても、摩耗した塗装の下から金属を見せられます。** 塗装レイヤーの上にある金属レイヤーに黒いマスクを付け、エッジ摩耗ジェネレーターを追加します。カメラモデルでは、TextureCraftのコマンドラインツールによって、レンズの縁にニッケルが現れました。\n\n最初にモデルをベイクする必要があります。モデルを変更した場合は、マスクを調整する前にベイク結果を確認してください。TextureCraftのガイドによると、更新が必要なマップには時計のマークが付きます。AdobeのMetal Edge Wearツールも、ベイク済みマップを使ってエッジを見つけます。"
+      "h": "96a84942cd76",
+      "t": "**エッジ摩耗ジェネレーターを使えば、縁を1つずつなぞらなくても、塗装の下の金属を見せられます。** カメラモデルでは、TextureCraft のコマンドラインツールを使い、レンズの縁にニッケルを露出させました。\n\nまずモデルをベイクし、モデルを変更したら再度ベイクを確認してください。TextureCraft のガイドによると、更新が必要なマップには時計のマークが表示されます。\n\nAdobe の Metal Edge Wear ツールも、ベイクしたマップを使って縁を検出します。"
     },
     "rev:texturecraft:story:wear-and-scratches.img[0].alt": {
       "h": "eade9216d864",
@@ -217,8 +257,8 @@
       "t": "モデルに直接ペイントできますか？"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "554d0c7e4aa7",
-      "t": "**マークを置くのに便利ですが、頼りにする前に自分のペンで試してください。** 平面テクスチャにペイントすると、線がモデルのどこに描かれるか確認できます。Mac版TextureCraft 0.7.3で平面テクスチャに描いたチェックマークは、書き出したカラーとラフネスの両方のマップに表示されました。ガイドによると、モデルに直接ペイントすることもでき、線は継ぎ目をまたいで背面には回りません。\n\n**ペンへの対応はPainterより新しい機能です。** TextureCraftのリリースノートによると、MacとLinuxでは0.7.3で筆圧に対応しましたが、ガイドではデスクトップブラウザーは非対応とされています。あるユーザーは、ペンで硬さを変えずにブラシサイズを変えるのが難しいと述べています。Adobeのドキュメントでは、Painterはサイズと流量の筆圧に対応しています。どちらのアプリでもタブレットは試していません。"
+      "h": "04056cad839c",
+      "t": "**マークを配置するのに便利ですが、頼りにする前にお手持ちのペンで試してください。** 平面テクスチャにペイントすると、モデルのどこに線が付くか確認できます。\n\nMac では、平面テクスチャに描いたチェックマークが、書き出したカラーとラフネスの両方のマップに表示されました。ガイドによると、モデルに直接ペイントすることもでき、線は継ぎ目をまたいで裏側には回りません。\n\n**ペン対応は Painter より新しい機能です。** TextureCraft のリリースノートには Mac と Linux で筆圧に対応したとありますが、ガイドではデスクトップブラウザで筆圧は使えないと説明しています。\n\nペンで硬さを変えずにブラシサイズを調整するのは難しいという声が1件あります。Adobe のドキュメントでは、Painter のサイズと流量に筆圧を設定できます。\n\nどちらのアプリでもタブレットは試していません。"
     },
     "rev:texturecraft:story:painting-by-hand.img[0].alt": {
       "h": "cf92c8009750",
@@ -229,12 +269,12 @@
       "t": "Substance 3D Painterで描いた、緑色の塗装機に散らばる色"
     },
     "rev:texturecraft:story:game-textures.heading": {
-      "h": "0798c81c0e5b",
-      "t": "ゲームでテクスチャを使えますか？"
+      "h": "41bedfd6f5cf",
+      "t": "ゲーム用テクスチャに必要なメモリ量を見積もれますか？"
     },
     "rev:texturecraft:story:game-textures.body": {
-      "h": "cf89a6a7edf5",
-      "t": "**使えるはずですが、残りをテクスチャリングする前に小物1つで確認しましょう。** TextureCraftにはUnreal、Unity、Godot、Roblox向けの書き出しプリセットがあります。PainterはUnreal、Unity、Robloxに対応しています。どちらも、スタジオごとに異なるマップのパッキングに合わせたカスタムテンプレートを作れます。ゲームエンジンで書き出しを試したことはありません。\n\n**サイズにも気を配りましょう。** 無料のBudget maps ModはTextureCraftプロジェクト内のテクスチャを合計し、必要なメモリ量を推定します。下の例では、幅と高さを半分にすると推定値は4分の1になります。"
+      "h": "08ae41dad600",
+      "t": "**無料の Budget maps Mod を使うと、プロジェクト内のテクスチャに必要なメモリ量を見積もれます。** ここで幅と高さを半分にすると、見積もりは9.33 MBから2.33 MBになります。\n\nTextureCraft には Unreal、Unity、Godot、Roblox 用の書き出しプリセットがあります。Adobe の Painter の対応先は Unreal、Unity、Roblox です。\n\nどちらも、スタジオ独自のマップ配置に対応するカスタムテンプレートを作成できると説明しています。ゲームエンジンでの書き出しは試していません。"
     },
     "rev:texturecraft:story:game-textures.img[0].alt": {
       "h": "10cdc99166a1",
@@ -261,8 +301,8 @@
       "t": "TextureCraft がクラッシュしたら、作業内容は失われますか？"
     },
     "rev:texturecraft:qa[1][1]": {
-      "h": "2ddfc75d94bd",
-      "t": "**作業中はコピーを保存してください。** Agent-Native は Web 版の 0.7.3 をインストールします。0.7.4 のリリースノートには、復旧用コピーを選べると記載されています。復旧機能は試していません。"
+      "h": "b849d06157ae",
+      "t": "**作業中はコピーを保存してください。** 0.7.4 のリリースノートにある復元方法は、Get でインストールされる版より新しいもので、こちらではテストしていません。"
     },
     "rev:texturecraft:qa[1][2]": {
       "h": "66c7115e5999",
@@ -273,8 +313,8 @@
       "t": "TextureCraft で SBSAR マテリアルを使えますか？"
     },
     "rev:texturecraft:qa[2][1]": {
-      "h": "ceaf42a084f1",
-      "t": "**調整可能な SBSAR ファイルを使う場合は、Painter を残してください。** TextureCraft には SBSAR インポーターの記載がありません。マテリアルを画像として書き出すと、スライダーの設定は引き継がれません。TextureCraft のガイドによると、別アプリの MaterialCraft で作成したマテリアルは、両方のアプリをインストールすればデスクトップ版で調整機能を維持できます。"
+      "h": "21b99970d6bf",
+      "t": "**調整可能な SBSAR ファイルが必要なら、Painter を使い続けましょう。** TextureCraft の対応形式一覧に SBSAR インポーターはありません。マテリアルを画像として書き出すと、スライダー設定は引き継がれません。デスクトップでは MaterialCraft をインストールすれば、そこで作ったマテリアルの調整機能を保てます。"
     },
     "rev:texturecraft:qa[2][2]": {
       "h": "597551e7dbe3",
@@ -285,8 +325,8 @@
       "t": "Claude などの AI エージェントにテクスチャ作成を任せられますか？"
     },
     "rev:texturecraft:qa[3][1]": {
-      "h": "eb9c76f4314e",
-      "t": "**TextureCraft のガイドによると、エージェントはマップのベイク、レイヤーの追加、ペイント、書き出しができます。** ここでは TextureCraft のコマンドラインツールでカメラにテクスチャを付けました。エージェントには依頼していません。Adobe は Painter の Python スクリプトについて説明しています。"
+      "h": "7a1b0a6b4ad4",
+      "t": "**エージェントを使うと、マップのベイク、レイヤーの追加、ペイント、書き出しができます。** エージェントを使わずに、TextureCraft のコマンドラインツールでカメラにテクスチャを設定しました。Adobe のドキュメントによると、Painter は Python スクリプトに対応しています。"
     },
     "rev:texturecraft:qa[3][2]": {
       "h": "ad745ab45ae5",
@@ -324,6 +364,14 @@
       "h": "f299d3f19df5",
       "t": "GitHub、2026年、ブラシサイズの変更について"
     },
+    "rev:texturecraft:rep:fb[1].q[0].text": {
+      "h": "7f88a0703c18",
+      "t": "16GB だと VRAM が簡単に足りなくなり、Substance Painter で複数の4Kテクスチャセットを扱うと大幅に遅くなることがあります。"
+    },
+    "rev:texturecraft:rep:fb[1].q[0].source": {
+      "h": "99221d419390",
+      "t": "Hacker News、2022年9月21日"
+    },
     "rev:texturecraft:note:painter-projects": {
       "h": "d1b838a2e1d6",
       "t": "TextureCraft のバージョン 0.6.1 のロードマップには、Painter の .spp ファイルを読み込む機能はないと記載されています。"
@@ -333,8 +381,8 @@
       "t": "TextureCraft には OpenColorIO の設定が表示されますが、使用できません。"
     },
     "rev:texturecraft:note:pen-pressure": {
-      "h": "052116163013",
-      "t": "Adobe はブラシサイズと流量に対する筆圧対応を説明しています。TextureCraft のガイドによると、デスクトップブラウザーでは筆圧に対応していません。Mac と Linux のアプリでは 0.7.3 で対応しました。ペンでは試していません。"
+      "h": "5845091fe02b",
+      "t": "Adobe のドキュメントでは、ブラシサイズと流量に筆圧を設定できます。TextureCraft はデスクトップブラウザで筆圧を使えません。Mac と Linux のアプリでは 0.7.3 で対応しました。ペンは試していません。"
     },
     "rev:texturecraft:note:alembic-models": {
       "h": "3b125d0159bb",
@@ -361,8 +409,8 @@
       "t": "Painter と TextureCraft では、UV タイルごとに解像度を設定できます。"
     },
     "rev:texturecraft:note:auto-unwrap": {
-      "h": "dd028d03c1e7",
-      "t": "TextureCraft のガイドによると、モデルにレイアウトがない場合は平面レイアウトを作成します。Adobe も自動アンラップに対応していると説明しています。"
+      "h": "9380e2179ee3",
+      "t": "モデルに展開図がない場合、TextureCraft は平面レイアウトを作成します。Adobe のドキュメントにも自動展開機能が記載されています。"
     },
     "rev:texturecraft:note:path-tracing": {
       "h": "28f42a67b5f6",
@@ -389,8 +437,8 @@
       "t": "Painter と TextureCraft では、平面レイアウトを回転、パン、ズームできます。"
     },
     "orig:substance-3d-painter:plans": {
-      "h": "54b62df936bd",
-      "t": "Adobe では Painter を Substance 3D Collection に含めて月額 $59.99 で販売しています。Steam では Designer と Painter を含む Indie プランが月額 $24.99 です。または 2026 バージョンを $199.99 で買い切りでき、アップデートは 2027年3月まで提供されます。2026年12月確認。"
+      "h": "59000196b8ee",
+      "t": "Adobe は Substance 3D Collection の一部として Painter を月額 $59.99 で販売しています。\n\nSteam では Designer と Painter を含む Indie プランが月額 $24.99 です。または、**2026年版を $199.99 で買い切り**にできます。アップデートは2027年3月までです。2026年12月に確認。"
     },
     "orig:substance-3d-painter:guideLink": {
       "h": "947f38614ceb",
@@ -401,20 +449,20 @@
       "t": "Substance 3D Painter の画面。色の瓶が並ぶ緑色のペイント機械の左にマテリアル、右にレイヤーが表示されています"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "f90dfa737707",
-      "t": "Linux と NVIDIA L4 グラフィックカードで行った3つの作業すべてで、TextureCraft のほうが高速でした。65,536個の三角形で構成されたスカルプトメッシュを開いて2Kでペイントするのに、TextureCraft は2.6秒、Material Maker は8.5秒かかりました。4096ピクセル、64レイのGPUアンビエントオクルージョンマップを8-bit PNGにベイクするのに、TextureCraft は5.7秒、Material Maker は24.9秒かかりました。4096ピクセルの8-bit Unreal Engine PBRマップを3枚エクスポートするのに、TextureCraft は2.1秒、Material Maker は6.4秒かかりました。Linuxのテスト機では、ArmorPaint が4Kテストのシェーディングマップを真っ黒な状態で保存したため、速度を比較できませんでした。ログイン済みの2つ目のコピーがないため、Substance 3D Painter の計測は行っていません。"
+      "h": "be6f7b96f4ea",
+      "t": "ArmorPaint が**全体で最速**でした。彫刻モデルを1.7秒で開き、4Kシェーディングマップを2.6秒でベイクしました。TextureCraft は4Kゲーム用テクスチャ3枚の書き出しが最速で、2.1秒でした（ArmorPaint は2.6秒、Material Maker は6.4秒）。ベイクは TextureCraft が5.7秒、Material Maker が25秒でした。\n\nArmorPaint が加わる前は TextureCraft が A 評価でした。各作業で最速のアプリと比較してスコアを付けているためです。Substance 3D Painter は Adobe へのサインインが必要なため、計測していません。"
     },
     "orig:substance-3d-painter:perf.scope": {
-      "h": "3fdc7b168284",
-      "t": "Linux（NVIDIA L4）での 3D メッシュ、4K GPU ベイク、4K PBR 書き出しの各作業について、5回計測した中央値 · 2026年12月26日"
+      "h": "8b2c72547a14",
+      "t": "Linux（NVIDIA L4）での3Dメッシュ、4K GPU ベイク、4K PBR 書き出しの3作業の中央値。TextureCraft と Material Maker は5回、ArmorPaint は3回計測 · 2026年12月26日"
     },
     "orig:substance-3d-painter:perf.method": {
-      "h": "c40530e3e900",
-      "t": "2026年12月26日、同じ Ubuntu 24.04 Linux マシン（仮想 CPU 16個、メモリ 62 GB、VRAM 23 GB の NVIDIA L4 GPU、1920x1080 Xorg ディスプレイ）で、TextureCraft 0.7.4 と Material Maker 1.8 を計測しました。どちらも NVIDIA L4 で Vulkan を使うネイティブ Linux ビルドで、ブラウザーは使用していません。両アプリで、深い溝とくぼみがあり、単一タイルの UV が全面に展開された、自作の 65,536 三角形スカルプト球体を使いました。各アプリで3つの作業を交互の順序で5回ずつ実行し、毎回アプリを1つだけ新規プロセスで起動しました。Vulkan シェーダーキャッシュは温まった状態にし、中央値を採用しました。作業ごとに0.1秒までは減点せず、少なくとも一方のアプリで1秒以上かかった作業のみを集計します。メッシュを開く時間は、2048 ピクセルのペイントビューにスカルプトモデルが描画され、表示が落ち着くまでを計測します。TextureCraft は新規起動から OBJ を直接開き、起動時間も含めます。Material Maker は 2048x2048 の「New paint project」ダイアログで2回待つ時間を含めます。ベイクは 4096x4096 でテクセルあたり Vulkan GPU レイを64本使い、レイの距離を 3.555 ワールド単位（メッシュのバウンディングボックスの対角線全体）に設定し、ノイズ除去とアンチエイリアスは使いません。8-bit 4096x4096 PNG がディスク上に保存されたことを確認して終了します。TextureCraft の時間には、シェーディングされた3Dビューでのベイクと 8-bit PNG の書き出しを含みます。書き出しでは 4096x4096 の 8-bit sRGB Unreal Engine PBR PNG を3枚（Base Color または Albedo、Normal、そしてベイク済みの 4K アンビエントオクルージョンを Red、中程度のラフネスを Green、Metallic 0 を Blue に入れた ORM マップ）作成し、ディスク上のファイルの更新が止まるまで計測します。"
+      "h": "03d4ab3b56e6",
+      "t": "2026年12月26日に、TextureCraft 0.7.4 と Material Maker 1.8 は交互に各5回、ArmorPaint 1.1 は3回計測しました。ArmorPaint は、同じ種類の2台目の Linux マシンで別途計測しました。事前にそのマシンで Material Maker を計測し、以前の中央値と比較したところ、8.46 対 8.51 秒、25.05 対 24.94 秒、6.40 対 6.40 秒で、いずれも差は0.7%以内でした。3つとも Ubuntu 24.04 Linux 上で Vulkan を使い、NVIDIA L4 GPU（仮想 CPU 16個、メモリ62 GB、VRAM 23 GB、ドライバー 595.112.07、1920x1080 の Xorg ディスプレイ）でネイティブ実行しました。ブラウザは使わず、毎回新しいプロセスで1つのアプリだけを起動し、Vulkan シェーダーキャッシュを温めた状態で、深い溝とくぼみがある自作の65,536三角形の彫刻球体と、単一タイル全体を使う UV を使用しました。ArmorPaint 1.1 は公開ソースの tag 26.11 から独自に Release ビルドし、Vulkan レイトレーシングを有効にしました。コードは変更していません。各アプリの中央値を使い、各作業の差が0.1秒未満の場合は減点せず、少なくとも1つのアプリで1秒以上かかった作業のみを対象にしました。メッシュを開く計測は、2048ピクセルのペイントビューに彫刻モデルが表示されて静止するまでです。ArmorPaint と TextureCraft は起動時間を含め、新規起動から OBJ を直接開きます。Material Maker では 2048x2048 の「New paint project」ダイアログで2回待つ時間を加えました。モデルが表示されて静止し、ペイントできる状態になった時点で計測を終了します。TextureCraft ではシェーダーに関するメッセージが消えるまで待ちました。追加で3回開いて確認したところ、その時点までにはすでにメッセージが消えていました。ベイクは 4096x4096 でテクセルごとに Vulkan GPU レイを64本使い、ノイズ除去とアンチエイリアスをオフにしました。ディスク上に 4096x4096 の8ビット PNG があることを確認した時点で計測を終了しました（TextureCraft と Material Maker のレイ距離は3.555ワールド単位。ArmorPaint はスライダーが小数第2位までのため、Radius 0.36 で3.6ワールド単位）。ArmorPaint の Bake Mesh Maps プラグインでは、毎回 Bake をクリックする前に出力フォルダを選び、4K PNG がディスクに保存され、ダイアログが待機状態に戻るまで待ちました。TextureCraft のベイク時間には、3Dビューでのベイクと8ビット PNG の書き出しが含まれます。書き出しでは、4096x4096、8ビット、sRGB の Unreal Engine PBR PNG を3枚作成しました（Base Color または Albedo、Normal、ベイク済み4Kアンビエントオクルージョンを Red、ラフネスを Green、Metallic を0として Blue に入れた ORM マップ）。ディスク上でファイルの変更が止まるまで計測しました。"
     },
     "orig:substance-3d-painter:perf.limits": {
-      "h": "8b3994f42708",
-      "t": "Linux で NVIDIA L4 グラフィックカードを使ってテストしました。macOS と Windows ではテストしていません。2つ目のサインイン済みコピーがないため、Substance 3D Painter の時間は計測していません。公開ソースのタグ 26.11（コミット 4ee0896ae5956deac93aa6d83cb805dee9454953）から、Vulkan レイトレーシングを有効にして ArmorPaint 1.1 を自分たちでビルドしました。Linux のテストマシンでは、ArmorPaint は 4K テストのシェーディングマップを真っ黒に保存しました（64 レイの場合も、デフォルトの 1,024 レイの場合も）。そのため、速度を比較できませんでした。Material Maker 1.8 のペイントビューポートは、デフォルトで 2048 ピクセルまでに制限されています（4096 ピクセルのペイントプロジェクトでは黒いシルエットが描画されました）。そのため、両方のアプリでメッシュを開き、2048 ピクセルでペイントしました。Material Maker 1.8 のペイントプロジェクト書き出しでは、プロジェクトの解像度にかかわらず、常に 128x128 PNG が出力されます（ペイント書き出しスクリプトにある上流のバグです）。そこで Material Maker では、焼き込み済みの 4K アンビエントオクルージョン PNG に接続したマテリアルエディターから、同じ 4096x4096、8-bit の Unreal Engine 5 PBR マップを3枚書き出しました。5回のラウンドすべてで、計測した直後に Material Maker でもう1回書き出しが始まるようにしました。計測対象にしたのは最初の書き出しだけです。各ラウンドの終了画像には最初の書き出しの完了メッセージが写っています。2回目の書き出しを行わない練習でも時間は同じでした（6.41 秒と 6.40 秒）。そのジョブに2倍の時間がかかったとしても、Material Maker の評価は D のままです。2つのアンビエントオクルージョンマップは、アプリごとに計算方法と保存方法が異なるため、明るさが違って見えます。TextureCraft はレイが当たった回数をそのまま数え、リニアの 8-bit グレースケール PNG として保存します（平均 208.22、標準偏差 47.88）。一方、Material Maker は面の角度に応じてヒットを重み付けし、より明るい 8-bit sRGB PNG として保存します（平均 229.95、標準偏差 24.81）。残る焼き込み設定の違いは、エッジの拡張（TextureCraft は 32 ピクセル、Material Maker は 1,024 ピクセル。ただし、メッシュが UV 全体を覆っているため、空の余白はありません）と、自己交差のバイアス（TextureCraft は内部オフセット、Material Maker は 0.005）です。時間を確認する前に、計測対象となった終了画像50枚とマップのサムネイルをすべて自分たちで確認しました。その後、独立した確認者が結果を伏せた状態で判定し、50枚中40枚を正しく判定しました（TextureCraft は25枚すべて、Material Maker は25枚中15枚）。Material Maker の書き出し終了画像5枚は、2回目の書き出しの進捗表示がウィンドウに重なっていたため判定に失敗しました。また、Material Maker の焼き込み終了画像5枚には、完了メッセージを表示せずに焼き込みウィンドウが閉じる点が指摘されました。別のエージェントがすべてのスコアを独立して再計算し、不一致はありませんでした。Material Maker でラウンド5の開始を1回無効にしました。起動ウィンドウが20秒以内に表示されず、焼き込みを完了する前だったためです。その場で問題なく再実行しました。6つのアプリとジョブの測定値はいずれも、5回のラウンドでばらつきが14.5%以内でした。どのラウンドを1回除いても、TextureCraft は A（100 から 100）、Material Maker は D（29.2 から 29.3）です。画像を基準に時間を計測した各アプリの2つのジョブを200ミリ秒ずらすと、Material Maker は28.3から30.4の範囲になりますが、それでも D です。3つのジョブすべてで TextureCraft が最速でした。このテストで扱ったのは、65,536三角形の単一タイルメッシュ1つと、アンビエントオクルージョンの焼き込み1回です。複数 UDIM の小道具、曲率や厚みの焼き込み、多数のレイヤーを使った場合は、結果が異なる可能性があります。"
+      "h": "5bc59371e43e",
+      "t": "NVIDIA L4 グラフィックカードを使って Linux でテストしました。macOS と Windows ではテストしていません。Substance 3D Painter は Adobe へのサインインが必要なため、この Linux テストには含めていません。ArmorPaint 1.1 は公開ソースの tag 26.11 から独自に Linux ビルドし、コードは変更せず、同じ種類の2台目のマシンで別途計測しました（他の2アプリは5回、ArmorPaint は3回）。ArmorPaint の Bake Mesh Maps プラグインでは、GPU ベイクに必要な出力フォルダを Bake の前に選びます。Radius スライダーは小数第2位までのため、3.555ではなく3.6ワールド単位になります。Material Maker 1.8 のペイントビューは、初期設定で2048ピクセルが上限です（4096ピクセルのペイントプロジェクトでは黒いシルエットが表示されました）。そのため、3つのアプリすべてで2048ピクセルのペイント用にメッシュを開きました。Material Maker 1.8 のペイントプロジェクト書き出しは、プロジェクト解像度にかかわらず常に 128x128 PNG を出力します（ペイント書き出しスクリプトのバグ）。そのため、ベイク済み4Kアンビエントオクルージョン PNG を接続したマテリアルエディターから、同じ 4096x4096、8ビットの Unreal Engine 5 PBR マップ3枚を書き出しました。5回すべてで、計測対象の書き出し直後に Material Maker で2回目の書き出しが始まりました。計測したのは1回目だけです。2回目の書き出しに倍の時間がかかったとしても、Material Maker の評価は D のままです。アンビエントオクルージョンマップの明るさは、アプリごとの計算と保存方法の違いで少し異なります（ArmorPaint 平均 202.8、TextureCraft 平均 208.2、Material Maker 平均 230.0）。各アプリでマップの縁の余白や、表面からのレイのオフセット方法も異なります。このテストは65,536三角形、単一タイルのメッシュ1つと、アンビエントオクルージョンのベイク1つを対象としています。複数 UDIM の小物、曲率や厚みのベイク、レイヤーを大量に重ねた場合は、結果が異なる可能性があります。"
     },
     "orig:substance-3d-painter:perf.evidence": {
       "h": "807d499e54d6",
@@ -437,8 +485,8 @@
       "t": "Budget maps Mod"
     },
     "gr:reviews/texturecraft:Substance 3D Painter:Performance.s": {
-      "h": "749f25053ed1",
-      "t": "公平なテストに必要な2つ目のサインイン済みコピーがないため、Substance 3D Painter は計測していません。"
+      "h": "bcda0781e9ec",
+      "t": "Substance 3D Painter は計測していません。Adobe へのサインインが必要なため、Linux テストには含めていません。"
     },
     "gr:reviews/texturecraft:Substance 3D Painter:Performance.st": {
       "h": "51e3a01219f2",

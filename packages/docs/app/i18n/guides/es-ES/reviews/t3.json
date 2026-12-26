@@ -4,57 +4,21 @@
       "h": "4f80f0266eed",
       "t": "Análisis de T3 Code en 2027: ¿puede sustituir a Conductor?"
     },
-    "rev:t3:desc": {
-      "h": "17ab78345e18",
-      "t": "T3 Code es una bandeja de entrada gratuita y de código abierto para tus agentes de programación en Mac, Windows y Linux, con apps para iPhone y Android. No tiene versión alojada, así que los agentes se detienen cuando se apaga tu ordenador."
-    },
     "rev:t3:edition": {
       "h": "0302aa551754",
       "t": "Revisado en diciembre de 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows y Linux"
     },
     "rev:t3:intro": {
-      "h": "df7bf7a2fc70",
-      "t": "T3 Code reúne en una sola bandeja de entrada los agentes de programación que necesitan tu atención, aunque estés consultándolos desde el móvil."
-    },
-    "rev:t3:v.intro": {
-      "h": "9432a1fe34da",
-      "t": "**T3 Code es una buena opción si lleva varios proyectos de programación a la vez y quiere saber en cuál necesita responder.** Las conversaciones activas pasan a segundo plano y vuelven cuando el agente termina o tiene una pregunta. Si va a cambiarse desde Conductor, compruebe dónde editará los archivos cada agente. \n\nT3 Code empieza en su proyecto actual, a menos que elija una copia aparte."
-    },
-    "rev:t3:v.good[0]": {
-      "h": "669900c62486",
-      "t": "**Puedes cambiar de agente a mitad de una tarea.** La documentación de T3 Code dice que puedes empezar con Claude Code y pasar la conversación a Codex. Los chats largos se acortan y los archivos adjuntos no se conservan, así que vuelve a enviar los que necesite el siguiente agente."
-    },
-    "rev:t3:v.good[1]": {
-      "h": "8523dd5fa03c",
-      "t": "**Puede responder a un agente desde el móvil.** Hay versiones para Mac, Windows y Linux, y apps para iPhone y Android. Desde el móvil puede iniciar una tarea, leer los cambios y aprobar el siguiente paso del agente. \n\nConductor necesita un Mac y su app para el móvil solo está disponible para iPhone."
-    },
-    "rev:t3:v.good[2]": {
-      "h": "5382a51c7520",
-      "t": "**La app de escritorio es gratuita y de código abierto.** Las suscripciones a agentes se pagan por separado. T3 Connect le permite conectarse gratis a un máximo de tres ordenadores. \n\nPara usar más, pague T3 Chat o configure la conexión usted mismo."
-    },
-    "rev:t3:v.bad[0]": {
-      "h": "8a7aa078e3ae",
-      "t": "**Tus agentes se detienen cuando se apaga el ordenador.** T3 Code no tiene versión alojada, así que para trabajar durante la noche tienes que dejar un equipo encendido. Conductor Cloud sigue funcionando aunque cierres el portátil, pero necesita un plan de pago."
-    },
-    "rev:t3:v.bad[1]": {
-      "h": "62b7d9d91af6",
-      "t": "**Sigue en fase beta.** Una persona dejó de usarlo tras una breve prueba porque tenía “demasiados errores”. Otra, que venía de Conductor, sigue abriendo otro editor “solo para ir a las definiciones”."
-    },
-    "rev:t3:v.bad[2]": {
-      "h": "8608f8e63cf2",
-      "t": "**De forma predeterminada, dos agentes pueden editar los mismos archivos.** Elige New worktree para que una tarea tenga su propia copia del proyecto. Elige Supervised si quieres que el agente te pregunte antes de hacer cambios."
+      "h": "2e7abc3da21b",
+      "t": "T3 Code es una bandeja de entrada gratuita y de código abierto para agentes de programación en Mac, Windows y Linux, con aplicaciones para el móvil. Está pensada para quienes gestionan varias tareas con agentes y quieren tener arriba la que necesita una respuesta. No tiene versión alojada, así que los agentes se detienen cuando se apaga el ordenador, a diferencia de Conductor Cloud."
     },
     "rev:t3:choice": {
-      "h": "377b48ec9199",
-      "t": "Una alternativa gratuita y de código abierto a Conductor para Mac, Windows y Linux"
+      "h": "1bacb52c602f",
+      "t": "Una alternativa gratuita y de código abierto a Conductor"
     },
     "rev:t3:reason": {
       "h": "2a7e1fa2f515",
       "t": "T3 Code te permite cambiar de agente a mitad de una tarea y continuar desde el móvil. **Funciona en Mac, Windows y Linux, con apps para iPhone y Android.**"
-    },
-    "rev:t3:win.alt": {
-      "h": "621d21b9375e",
-      "t": "T3 Code con una lista de conversaciones a la izquierda y una solicitud en curso con Claude, Codex, Muse y Gemini"
     },
     "rev:t3:headline": {
       "h": "7b1b8e52b301",
@@ -69,8 +33,8 @@
       "t": "Si sueles tener varios agentes en marcha, la lista de T3 Code te evita tener que consultar cada uno. Lo que necesite tu atención aparece arriba."
     },
     "rev:t3:snag": {
-      "h": "d9b40e783581",
-      "t": "¿No encuentras los botones de confirmación y solicitud de incorporación? En Settings, abre Appearance y luego Thread details, y activa Git actions."
+      "h": "ee1c39665ce0",
+      "t": "Si no ves los botones de confirmación y solicitud de extracción, puedes activarlos en Settings."
     },
     "rev:t3:comparison": {
       "h": "534db43a5b9c",
@@ -81,20 +45,56 @@
       "t": "Con ambas apps puedes ejecutar varios agentes a la vez, revisar sus cambios e incorporar una solicitud de incorporación. **Lo que pierdes es Conductor Cloud.** Para cerrar el portátil mientras se ejecuta una tarea, tendrás que usar T3 Code en otro ordenador o servidor que permanezca encendido."
     },
     "rev:t3:takeaway": {
-      "h": "693c2e947538",
-      "t": "**Cámbiese a T3 Code si trabaja con Windows o Linux**, tiene un móvil Android o quiere una app de código abierto que pueda modificar.  **Quédese con Conductor si quiere que los agentes trabajen en la nube** sin tener que ocuparse de un ordenador, o prefiere tener a mano los últimos pasos antes de combinar los cambios. \n\nAmbas apps son gratuitas en su propio ordenador, así que puede probar T3 Code durante una semana antes de decidirse. Agent-Native Desktop, que desarrollamos nosotros, está basado en T3 Code."
+      "h": "c511634880e0",
+      "t": "**Cámbiate a T3 Code si trabajas en Windows o Linux**, tienes un teléfono Android o quieres una aplicación de código abierto que puedas modificar.\n\n**Quédate con Conductor si quieres que los agentes trabajen en la nube** sin tener que ocuparte de un ordenador, o prefieres que te indiquen los últimos pasos antes de fusionar.\n\nAmbas aplicaciones son gratuitas en tu propio ordenador, así que puedes probar T3 Code durante una semana antes de decidirte.\n\nAgent-Native Desktop, que desarrollamos, está basado en T3 Code."
     },
     "rev:t3:activity": {
       "h": "f49a95f4f536",
       "t": "**T3 Code publicó una actualización cada mes completo entre abril y noviembre de 2026.** Salió por primera vez en marzo. Conductor publicó actualizaciones en los doce meses que revisamos."
+    },
+    "rev:t3:desc": {
+      "h": "c4ed7ec60673",
+      "t": "T3 Code reúne tus agentes de programación en una sola bandeja de entrada. Puedes seguir su trabajo desde el móvil, pero el ordenador tiene que permanecer encendido."
+    },
+    "rev:t3:v.intro": {
+      "h": "b1ccfc51af1e",
+      "t": "**T3 Code te viene bien si gestionas varias tareas de programación y quieres saber cuál necesita una respuesta.** Una conversación activa desaparece de la vista y vuelve cuando el agente termina o tiene una pregunta. Si vienes de Conductor, comprueba dónde editará los archivos cada agente.\n\nT3 Code empieza en tu proyecto actual, salvo que elijas una copia aparte."
+    },
+    "rev:t3:v.good[0]": {
+      "h": "669900c62486",
+      "t": "**Puedes cambiar de agente a mitad de una tarea.** La documentación de T3 Code dice que puedes empezar con Claude Code y pasar la conversación a Codex. Los chats largos se acortan y los archivos adjuntos no se conservan, así que vuelve a enviar los que necesite el siguiente agente."
+    },
+    "rev:t3:v.good[1]": {
+      "h": "834059bf8d71",
+      "t": "**Puedes responder a un agente desde el móvil.** En iPhone o Android, puedes iniciar una tarea, leer los cambios y aprobar el siguiente paso del agente.\n\nConductor requiere un Mac y su aplicación para el móvil solo está disponible para iPhone."
+    },
+    "rev:t3:v.good[2]": {
+      "h": "b01cd19ac5f2",
+      "t": "**La aplicación de escritorio es gratuita y de código abierto.** Las suscripciones a agentes se pagan por separado. T3 Connect te permite acceder gratis a un máximo de tres ordenadores.\n\nPara acceder a más, paga T3 Chat o configura la conexión por tu cuenta."
+    },
+    "rev:t3:v.bad[0]": {
+      "h": "8a7aa078e3ae",
+      "t": "**Tus agentes se detienen cuando se apaga el ordenador.** T3 Code no tiene versión alojada, así que para trabajar durante la noche tienes que dejar un equipo encendido. Conductor Cloud sigue funcionando aunque cierres el portátil, pero necesita un plan de pago."
+    },
+    "rev:t3:v.bad[1]": {
+      "h": "62b7d9d91af6",
+      "t": "**Sigue en fase beta.** Una persona dejó de usarlo tras una breve prueba porque tenía “demasiados errores”. Otra, que venía de Conductor, sigue abriendo otro editor “solo para ir a las definiciones”."
+    },
+    "rev:t3:v.bad[2]": {
+      "h": "8608f8e63cf2",
+      "t": "**De forma predeterminada, dos agentes pueden editar los mismos archivos.** Elige New worktree para que una tarea tenga su propia copia del proyecto. Elige Supervised si quieres que el agente te pregunte antes de hacer cambios."
+    },
+    "rev:t3:win.alt": {
+      "h": "621d21b9375e",
+      "t": "T3 Code con una lista de conversaciones a la izquierda y una solicitud en curso con Claude, Codex, Muse y Gemini"
     },
     "rev:t3:method[0][0]": {
       "h": "dcf4754a71c4",
       "t": "Conductor obtiene la mitad de los puntos por las tareas en la nube, que requieren como mínimo un plan Pro."
     },
     "rev:t3:method[1][0]": {
-      "h": "9d8f22e22d61",
-      "t": "Comparamos T3 Code 0.1.17 (Beta) con Conductor 0.107.2 en diciembre de 2026. Lo que contamos sobre ambas apps procede de la documentación de sus creadores y de personas que las utilizan. \n\nPara esta reseña, solo abrimos T3 Code para hacer la captura de su cuadro de mensaje. Una prueba automatizada aparte sobre cómo se recupera de una edición fallida está en nuestra página sobre el método y no se tiene en cuenta aquí. \n\nNo usamos una cuenta de Conductor."
+      "h": "edddb471fac2",
+      "t": "En diciembre de 2026 comparamos T3 Code 0.1.17 (Beta) con Conductor 0.107.2. Lo que contamos sobre ambas aplicaciones se basa en la documentación de sus creadores y en las opiniones de quienes las usan.\n\nPara esta reseña, solo abrimos T3 Code para mostrar su cuadro de mensaje. En nuestra página sobre el método puedes consultar una prueba independiente con un script para comprobar cómo se recupera de una edición fallida. Esa prueba no se incluye aquí.\n\nNo usamos una cuenta de Conductor."
     },
     "rev:t3:method[2][0]": {
       "h": "96369fcfc48f",
@@ -165,16 +165,20 @@
       "t": "¿Puede T3 Code dar a cada tarea su propia copia del proyecto?"
     },
     "rev:t3:story:copies.b[0].t[0]": {
-      "h": "2fefcbe64977",
-      "t": "Sí, pero tiene que pedirlo. Conductor crea automáticamente una copia para cada tarea. \n\n**T3 Code empieza en la copia que ya tiene**, así que dos agentes podrían acabar modificando los mismos archivos. Elija New worktree debajo del cuadro de mensaje antes de enviar la segunda tarea, o establézcalo como opción predeterminada del proyecto."
+      "h": "f492cad74386",
+      "t": "Sí, pero tienes que pedirlo. Conductor crea automáticamente una copia para cada tarea."
     },
-    "rev:t3:story:copies.b[1].img[0].alt": {
+    "rev:t3:story:copies.b[1].t[0]": {
+      "h": "a14b874a6dee",
+      "t": "**T3 Code empieza en la copia que ya tienes**, así que dos agentes podrían modificar los mismos archivos. Antes de enviar la segunda tarea, elige New worktree debajo del cuadro de mensaje o configúralo como opción predeterminada para el proyecto."
+    },
+    "rev:t3:story:copies.b[2].img[0].alt": {
       "h": "bae63eefa147",
-      "t": "El cuadro de mensaje de T3 Code, con Current checkout a la izquierda debajo y la rama y Full access a la derecha"
+      "t": "El cuadro de mensaje de T3 Code, con Current checkout a la izquierda, debajo, y la rama y Full access a la derecha"
     },
-    "rev:t3:story:copies.b[2].t[0]": {
+    "rev:t3:story:copies.b[3].t[0]": {
       "h": "609e667eaa69",
-      "t": "Las copias terminadas permanecen en tu disco salvo que actives la limpieza. Después, T3 Code puede eliminarlas tras incorporar los cambios o cuando haya pasado el número de días que elijas."
+      "t": "Las copias terminadas permanecen en tu disco salvo que actives la limpieza. Entonces, T3 Code puede eliminarlas después de una fusión o cuando transcurran los días que elijas."
     },
     "rev:t3:story:copies.credit[0]": {
       "h": "949b2bad4e06",
@@ -233,20 +237,24 @@
       "t": "¿Puedes continuar desde el móvil con T3 Code?"
     },
     "rev:t3:story:phone.b[0].t[0]": {
-      "h": "55ac8a296264",
-      "t": "Sí, siempre que el ordenador siga encendido. **El móvil funciona como mando a distancia.** Puede iniciar una tarea, leer los cambios y aprobar el siguiente paso del agente cuando esté fuera, pero el trabajo se realiza en el ordenador. \n\nA diferencia de la app para el móvil de Conductor, está disponible tanto para Android como para iPhone."
+      "h": "28eabcf4b28e",
+      "t": "Sí, siempre que el ordenador permanezca encendido. **El móvil funciona como mando a distancia.** Puedes iniciar una tarea, leer los cambios y aprobar el siguiente paso del agente cuando estés fuera, pero el trabajo se realiza en tu ordenador."
     },
-    "rev:t3:story:phone.b[1].img[0].alt": {
+    "rev:t3:story:phone.b[1].t[0]": {
+      "h": "a50cbb23cf82",
+      "t": "A diferencia de la aplicación para el móvil de Conductor, está disponible tanto para Android como para iPhone."
+    },
+    "rev:t3:story:phone.b[2].img[0].alt": {
       "h": "180a86b41af2",
       "t": "T3 Code en un ordenador y un iPhone, donde un agente pide permiso para ejecutar un comando"
     },
-    "rev:t3:story:phone.b[2].t[0]": {
-      "h": "76d5d83ca640",
-      "t": "Para configurarlo, activa T3 Connect en «Compartir y acceso» en tu ordenador e inicia sesión con la misma cuenta en tu teléfono o iPad. Puedes conectarte gratis a un máximo de tres ordenadores, y tu teléfono no cuenta para ese límite."
-    },
     "rev:t3:story:phone.b[3].t[0]": {
+      "h": "832616dcd9f1",
+      "t": "T3 Connect vincula el móvil con el ordenador cuando inicias sesión con la misma cuenta en ambos. Puedes acceder gratis a un máximo de tres ordenadores, y el móvil no cuenta para ese límite."
+    },
+    "rev:t3:story:phone.b[4].t[0]": {
       "h": "1d6787a68b54",
-      "t": "Deja el ordenador encendido. La guía de T3 Code indica que cerrar la última ventana de escritorio también termina la conexión, a menos que hayas configurado el servicio en segundo plano."
+      "t": "Deja el ordenador encendido. La guía de T3 Code indica que cerrar la última ventana de escritorio también termina la conexión, salvo que hayas configurado el servicio en segundo plano."
     },
     "rev:t3:story:phone.credit[0]": {
       "h": "949b2bad4e06",
@@ -281,20 +289,24 @@
       "t": "¿Puede T3 Code llevar una tarea hasta la fusión?"
     },
     "rev:t3:story:finish.b[0].t[0]": {
-      "h": "874aa058ab78",
-      "t": "Sí. Puede comentar las líneas modificadas, enviar los comentarios al agente y luego abrir y combinar la solicitud de cambios sin salir de T3 Code. \n\n**Conductor facilita ver qué queda por hacer.** Su pestaña Checks reúne en una lista las pruebas fallidas, los comentarios pendientes y sus propias tareas. T3 Code también muestra las comprobaciones y los comentarios, pero no encontramos una lista única como esa."
+      "h": "955b13288932",
+      "t": "Sí. Puedes comentar las líneas modificadas, enviar los comentarios al agente y luego abrir y fusionar la solicitud de extracción sin salir de T3 Code."
     },
-    "rev:t3:story:finish.b[1].img[0].alt": {
-      "h": "9bc9d5d0ab68",
-      "t": "Una solicitud completada en T3 Code y un panel con los botones de confirmación activados y 71 líneas añadidas"
+    "rev:t3:story:finish.b[1].t[0]": {
+      "h": "f917098b8b31",
+      "t": "**Conductor facilita ver lo que queda por hacer.** Su pestaña Checks reúne en una lista las pruebas fallidas, los comentarios sin resolver y tus propias tareas pendientes. T3 Code también muestra las pruebas y los comentarios, pero no encontramos una lista única como esa."
     },
     "rev:t3:story:finish.b[2].img[0].alt": {
-      "h": "1bc6a44ea5d9",
-      "t": "Conductor con espacios de trabajo a la izquierda, un chat en el centro y archivos modificados bajo un botón verde «Merge» a la derecha"
+      "h": "9bc9d5d0ab68",
+      "t": "Una solicitud terminada en T3 Code y un panel con los botones de confirmación activados y 71 líneas añadidas"
     },
-    "rev:t3:story:finish.b[3].t[0]": {
+    "rev:t3:story:finish.b[3].img[0].alt": {
+      "h": "1bc6a44ea5d9",
+      "t": "Conductor, con los espacios de trabajo a la izquierda, un chat en el centro y los archivos modificados bajo el botón verde Merge a la derecha"
+    },
+    "rev:t3:story:finish.b[4].t[0]": {
       "h": "7d870f13adfe",
-      "t": "Si tu equipo no usa GitHub, la documentación de T3 Code también menciona GitLab, Bitbucket y Azure DevOps. Conductor admite otros proveedores de Git en tu Mac, pero Conductor Cloud requiere GitHub."
+      "t": "Si tu equipo no usa GitHub, la documentación de T3 Code también menciona GitLab, Bitbucket y Azure DevOps. Conductor admite otros servicios Git en tu Mac, pero Conductor Cloud requiere GitHub."
     },
     "rev:t3:story:finish.credit[0]": {
       "h": "949b2bad4e06",
@@ -365,8 +377,8 @@
       "t": "¿Va a cerrar Conductor?"
     },
     "rev:t3:qa[1][1]": {
-      "h": "fead740274aa",
-      "t": "**No.** En noviembre de 2026 anunció que se unía a Meta y que cerraría su servicio en la nube. El 13 de noviembre anunció que “Conductor isn’t shutting down”. \n\nUna página antigua de su sitio todavía dice que el servicio en la nube cerrará."
+      "h": "b68f6cad68cd",
+      "t": "**No.** En noviembre de 2026 anunció que se uniría a Meta y que cerraría su servicio en la nube. El 13 de noviembre anunció que “Conductor isn’t shutting down”.\n\nUna página antigua de su sitio todavía dice que cerrará el servicio en la nube."
     },
     "rev:t3:qa[1][2]": {
       "h": "47c53690c5c3",
@@ -389,8 +401,8 @@
       "t": "¿T3 Code me preguntará antes de hacer cambios?"
     },
     "rev:t3:qa[3][1]": {
-      "h": "b12886f88482",
-      "t": "**Compruebe el ajuste debajo del cuadro de mensaje.** La opción predeterminada de T3 Code es Full access, que permite a los agentes editar archivos y ejecutar comandos sin preguntar. Elija Supervised para que el agente pida permiso antes de editar archivos o ejecutar comandos. \n\nEl proyecto o su empresa pueden cambiar qué ajustes se aplican."
+      "h": "aaa686c44e79",
+      "t": "**Comprueba el ajuste debajo del cuadro de mensaje.** De forma predeterminada, T3 Code usa Full access, que permite a los agentes editar archivos y ejecutar comandos sin pedir permiso. Elige Supervised para que el agente pida permiso antes de editar archivos o ejecutar comandos.\n\nEl proyecto o tu empresa pueden cambiar los ajustes aplicables."
     },
     "rev:t3:qa[3][2]": {
       "h": "bce916778ee6",
@@ -469,14 +481,6 @@
       "t": "No pudimos medir el tiempo de Conductor 0.107.2 porque la primera pantalla solo nos permitía continuar registrándonos, así que no pudimos abrir un proyecto sin una cuenta."
     },
     "gr:reviews/t3:Conductor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
-    "gr:reviews/t3:T3 Code:Compatibility.s": {
-      "h": "1a3fc2ba303a",
-      "t": "No pudimos comprobar si T3 Code conservaba nuestros cambios porque no estaba instalado en el Mac de prueba."
-    },
-    "gr:reviews/t3:T3 Code:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
     },

@@ -4,49 +4,85 @@
       "h": "b3dbda7cd380",
       "t": "PhotoCraft 리뷰 2027: Photoshop을 대체할 수 있을까요?"
     },
-    "rev:photocraft:desc": {
-      "h": "08f769c42f0a",
-      "t": "PhotoCraft는 Photoshop의 레이아웃, 단축키, PSD 작업 방식을 무료 초기 알파 편집기에 담았습니다. Photoshop 플러그인, Generative Fill, 한 번의 클릭으로 깔끔하게 누끼를 따는 기능은 없습니다."
-    },
     "rev:photocraft:edition": {
       "h": "cb4708307641",
       "t": "2026년 12월 테스트 · PhotoCraft 0.24.6 (웹 및 Mac) · 초기 알파"
     },
     "rev:photocraft:intro": {
-      "h": "409dea1e3f80",
-      "t": "PhotoCraft는 무료 편집기에서 Photoshop의 패널과 단축키를 재현합니다. 초기 알파인 만큼 플러그인, 누끼 따기, 하드 브러시 곡선, 복잡한 PSD 레이어에는 제약이 있습니다."
-    },
-    "rev:photocraft:v.intro": {
-      "h": "13acb7c5bf7b",
-      "t": "Photoshop 사용자라면 패널과 단축키가 익숙하게 느껴질 거예요. **PhotoCraft는 일상적인 편집을 대부분 지원하지만, Photoshop 플러그인과 Generative Fill은 없습니다.** 개발사는 초기 알파 버전이라고 안내합니다. Get을 선택하면 웹 버전이 설치됩니다. 여기 나온 편집 예시 대부분은 Mac 앱을 사용했습니다."
-    },
-    "rev:photocraft:v.good[0]": {
-      "h": "0e051d7a384b",
-      "t": "**동료가 Photoshop에서 포스터 문구를 계속 편집할 수 있습니다.** PhotoCraft Mac 앱에서 바꾼 도시 이름은 PSD에서도 편집 가능한 상태로 유지됐습니다. Photoshop에서는 작은 샘플 파일 26개도 모두 다시 열렸고, 저희가 한 편집은 빈 레이어를 추가한 것뿐이었습니다. 비교할 수 있었던 22개 중 17개는 두 앱에서 모두 제대로 보였고 빈 레이어도 유지됐습니다. 마스크, 패턴 채우기, Hue/Saturation 레이어, 대지, 32비트 색상, 혼합 모드가 적용된 클리핑 레이어는 확인해 보세요. PhotoCraft에서 다르게 보일 수 있습니다."
-    },
-    "rev:photocraft:v.good[1]": {
-      "h": "f433f6b7ffbe",
-      "t": "**무료이고 계정도 필요하지 않습니다.** 1년 약정 기준으로 미국에서 Photoshop은 월 $22.99이며, Lightroom이 포함된 요금제는 월 $19.99입니다. PhotoCraft는 오픈 소스이며 Mac, Windows, Linux 버전이 있습니다. 문서에 따르면 오프라인에서도 작동합니다."
-    },
-    "rev:photocraft:v.bad[0]": {
-      "h": "6397ab0ed431",
-      "t": "**여전히 앱이 충돌하거나 느려질 수 있습니다.** 작업 중 앱이 종료됐다는 보고가 있습니다. Windows에서 0.24.6 버전으로 레이어를 병합하다가 종료됐다는 사례도 있습니다. 자주 저장하고 원본 파일을 보관하세요. 느리게 느껴진다면 그래픽 카드를 사용 중인지, 메모리가 충분한지 확인해 보세요."
-    },
-    "rev:photocraft:v.bad[1]": {
-      "h": "b1eda40c2869",
-      "t": "**누끼를 따거나 큰 영역을 지우려면 손이 많이 갑니다.** PhotoCraft Mac 앱에서 올빼미 주변 배경을 한 번 클릭으로 지웠지만 대부분 남아 있었고, Photoshop에서는 깔끔하게 지워졌습니다. 버스를 지운 자리에는 거친 흔적이 남아 Clone Stamp로 다시 손봐야 합니다. 부드러운 배경에 있는 작은 별은 깔끔하게 지워졌습니다."
-    },
-    "rev:photocraft:v.bad[2]": {
-      "h": "41170a37e23e",
-      "t": "**작고 딱딱한 브러시로 빠르게 그린 선은 울퉁불퉁해질 수 있습니다.** Photoshop에서는 매끄러웠던 빠른 마우스 선이 PhotoCraft Mac 앱에서는 짧고 곧은 조각들로 나왔습니다. 크고 부드러운 브러시는 괜찮았습니다. 펜은 테스트하지 않았으니 그림을 직업으로 그린다면 먼저 직접 써 보세요."
+      "h": "e30d424c97e7",
+      "t": "PhotoCraft는 레이어가 있는 사진과 그래픽을 편집할 수 있는 무료 편집기입니다. 공유하기 전에 PSD를 확인할 시간이 있는 개인 프로젝트에 잘 맞습니다."
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
       "t": "무료 오픈 소스 Photoshop 대안"
     },
     "rev:photocraft:reason": {
-      "h": "c3a867c4834a",
-      "t": "하루 종일 Photoshop을 쓴다면 PhotoCraft도 익숙하게 느껴질 거예요. 도구, 키보드 단축키, 레이어 조작 기능이 상당 부분 비슷합니다. 가장 큰 차이는 Photoshop 플러그인을 사용할 수 없다는 점입니다."
+      "h": "21ce79b67493",
+      "t": "PhotoCraft는 익숙한 Photoshop 단축키와 레이어 컨트롤을 그대로 제공하지만, Photoshop 플러그인은 실행되지 않습니다."
+    },
+    "rev:photocraft:headline": {
+      "h": "7cb207ee3157",
+      "t": "Photoshop 사용 경험을 얼마나 그대로 활용할 수 있나요?"
+    },
+    "rev:photocraft:body": {
+      "h": "b4d2eadf1fc1",
+      "t": "**브러시와 이동 도구 단축키가 Photoshop과 같고, 각 레이어 옆에 마스크가 있습니다.** 기본 조작을 다시 익히지 않아도 바로 편집을 시작할 수 있습니다."
+    },
+    "rev:photocraft:result": {
+      "h": "12e0f4f0ae9c",
+      "t": "Get을 선택하면 웹 앱이 설치됩니다. 여기서 Photoshop 템플릿을 확인했습니다. 포스터, 브러시, 마스크와 오려낸 이미지에는 Mac 앱을 사용했습니다."
+    },
+    "rev:photocraft:snag": {
+      "h": "2833b129968a",
+      "t": "프로젝트를 다시 열고 같은 마스크에 다시 그릴 수 있었습니다. 마스크를 꺼도 프로젝트를 다시 열기 전까지는 활성화된 것처럼 보였지만, 내보낸 결과는 정확했습니다."
+    },
+    "rev:photocraft:proof": {
+      "h": "e2f90bee2916",
+      "t": "저장된 PhotoCraft 마스크에 그리기"
+    },
+    "rev:photocraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:photocraft:tradeoff": {
+      "h": "d63f18993049",
+      "t": "곡선, 마스크와 블렌드 모드로 일상적인 색상 작업을 할 수 있습니다. **일괄 보정 작업을 옮기기는 더 어렵습니다.** Photoshop 플러그인을 불러올 수 없고, 지원하지 않는 명령에서 액션이 중단될 수 있습니다."
+    },
+    "rev:photocraft:takeaway": {
+      "h": "786c1d2d26c5",
+      "t": "**개인 프로젝트용이나 두 번째 PSD 편집기로 PhotoCraft를 사용해 보세요.** 아직 초기 알파 버전이므로 자주 저장하고 원본을 보관하며 공유하기 전에 결과를 확인하세요.\n\n**플러그인, 깔끔한 오려내기, Generative Fill 또는 뒤틀린 Smart Object 작업에는 Photoshop을 계속 사용하세요.** 뒤틀린 Smart Object에서 사진을 바꿨을 때 새 사진이 평면으로 나타났습니다."
+    },
+    "rev:photocraft:activity": {
+      "h": "fe7af1f4f9a4",
+      "t": "활동 차트에는 자동화된 코드 변경도 포함되어 있습니다. **새 기능이 몇 개 출시되었는지는 알 수 없습니다.**"
+    },
+    "rev:photocraft:desc": {
+      "h": "08f769c42f0a",
+      "t": "PhotoCraft는 Photoshop의 레이아웃, 단축키, PSD 작업 방식을 무료 초기 알파 편집기에 담았습니다. Photoshop 플러그인, Generative Fill, 한 번의 클릭으로 깔끔하게 누끼를 따는 기능은 없습니다."
+    },
+    "rev:photocraft:v.intro": {
+      "h": "2dca632caa1d",
+      "t": "PhotoCraft는 사진을 보정하고 레이어로 사진과 텍스트를 합칠 수 있는 무료 편집기입니다. Photoshop 플러그인과 Generative Fill 없이 작업할 수 있다면 **개인 프로젝트에 잘 맞습니다.**"
+    },
+    "rev:photocraft:v.good[0]": {
+      "h": "a7d9f876dda5",
+      "t": "**팀원이 Photoshop에서 간단한 텍스트를 계속 편집할 수 있습니다.** 포스터에서 바꾼 도시 이름은 PSD를 다시 보냈을 때도 편집 가능한 상태였습니다."
+    },
+    "rev:photocraft:v.good[1]": {
+      "h": "0578f57ea4c4",
+      "t": "**PhotoCraft는 계정 없이 사용할 수 있는 무료 오픈 소스 앱입니다.** 제작사는 Mac, Windows, Linux 버전을 제공하며 오프라인에서도 작업할 수 있다고 안내합니다."
+    },
+    "rev:photocraft:v.bad[0]": {
+      "h": "0a15607b97bf",
+      "t": "**자주 저장하고 원본을 보관하세요.** 레이어 병합 중을 비롯해 편집 중 앱이 충돌하거나 메뉴와 조정 기능이 느려진다는 보고가 있습니다."
+    },
+    "rev:photocraft:v.bad[1]": {
+      "h": "88bfb781e9a4",
+      "t": "**오려내기와 큰 영역 제거에는 직접 손봐야 합니다.** 작은 별은 깔끔하게 사라졌지만, 버스를 제거한 자리에는 Clone Stamp로 보정해야 하는 거친 흔적이 남았습니다."
+    },
+    "rev:photocraft:v.bad[2]": {
+      "h": "e21eb41baf04",
+      "t": "**빠르게 그린 곡선은 울퉁불퉁해 보일 수 있습니다.** 작은 하드 브러시로 그렸을 때 Photoshop은 매끄러운 선을 그렸지만 PhotoCraft에는 모서리가 남았습니다. 큰 소프트 브러시는 문제없었습니다."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -92,119 +128,91 @@
       "h": "f06e94cf71f2",
       "t": "Photoshop에서 부드러운 물결 위에 매끄럽게 그린 고리들"
     },
-    "rev:photocraft:headline": {
-      "h": "7cb207ee3157",
-      "t": "Photoshop 사용 경험을 얼마나 그대로 활용할 수 있나요?"
-    },
-    "rev:photocraft:body": {
-      "h": "b4d2eadf1fc1",
-      "t": "**브러시와 이동 도구 단축키가 Photoshop과 같고, 각 레이어 옆에 마스크가 있습니다.** 기본 조작을 다시 익히지 않아도 바로 편집을 시작할 수 있습니다."
-    },
-    "rev:photocraft:result": {
-      "h": "7d424380ffae",
-      "t": "Mac 앱에서 PhotoCraft 프로젝트를 닫은 뒤에도 마스크를 계속 편집할 수 있습니다. 오늘 머리카락을 너무 많이 지웠더라도 처음부터 다시 시작하지 않고 내일 다시 그려 넣으면 됩니다."
-    },
-    "rev:photocraft:snag": {
-      "h": "0fb62d1553e0",
-      "t": "화면에 보이는 이미지가 편집 내용을 바로 반영하지 않을 수 있습니다. Mac 앱에서 마스크를 껐는데도 켜진 것처럼 보였지만 내보낸 이미지는 제대로 나왔습니다. 프로젝트를 다시 열면 화면도 올바르게 표시됩니다."
-    },
-    "rev:photocraft:proof": {
-      "h": "e2f90bee2916",
-      "t": "저장된 PhotoCraft 마스크에 그리기"
-    },
-    "rev:photocraft:comparison": {
-      "h": "5697d03daef4",
-      "t": "기능"
-    },
-    "rev:photocraft:tradeoff": {
-      "h": "2f9f63703fac",
-      "t": "곡선, 마스크, 혼합 모드는 일상적인 색상 편집을 대부분 지원합니다. **여러 이미지를 한꺼번에 보정하는 작업은 옮기기 어렵습니다.** Photoshop 플러그인은 불러올 수 없고, PhotoCraft가 지원하지 않는 명령이 포함된 액션은 중간에 멈출 수 있습니다."
-    },
-    "rev:photocraft:takeaway": {
-      "h": "a5c0b2b9b1cd",
-      "t": "**개인 사진을 편집하고 초기 알파의 제약을 감수할 수 있다면 전환해 보세요.** 충돌이 계속 보고되고 있으니 자주 저장하세요. PhotoCraft를 PSD용 보조 편집기로 쓸 수도 있습니다. 원본을 보관하고 먼저 각 앱에서 결과가 어떻게 보이는지 확인하세요.\n\n**플러그인, 깔끔한 누끼, Generative Fill, 왜곡된 Smart Object에 의존한다면 Photoshop을 계속 사용하세요.** PhotoCraft Mac 앱에서 왜곡된 Smart Object의 이미지를 교체했을 때 새 이미지는 평평하게 나왔습니다. 무료 편집기를 쓰더라도 작업을 직접 다시 해야 한다면 금세 부담이 커집니다."
-    },
-    "rev:photocraft:activity": {
-      "h": "f5077761216e",
-      "t": "활동 차트에는 자동화된 코드 변경도 포함됩니다. 새 기능이 몇 개 출시됐는지는 알 수 없습니다."
+    "rev:photocraft:perf": {
+      "h": "82bfc4e4e2fe",
+      "t": "**Mac에서 세 작업 모두 Compositor가 더 빨랐습니다.** 전체 크기 PNG 내보내기에서 차이가 가장 컸습니다. PhotoCraft의 약 3.3초에 비해 Compositor는 약 1.6초였습니다. 604 MB PSD 열기는 차이가 더 작았고(약 3.1초와 2.6초), 레이어가 있는 PSD 저장은 차이가 더 작았습니다(약 4.2초와 3.9초).\n\nPhotoCraft는 74.66점을 받아 B 등급(75점)에 조금 못 미쳤습니다. 점수 차이가 작으니 등급 차이에 큰 의미를 두지 마세요. Compositor에서는 타이머가 이미지가 준비됐다고 기록할 때 열기 대화상자의 희미한 흔적이 아직 사라지는 중이었습니다. 따라서 열기 시간은 실제보다 최대 약 53 ms 짧게 측정됐을 수 있고, 그러면 PhotoCraft의 등급은 B가 될 수 있습니다. 두 편집기 모두 PNG, PSD 미리보기와 세 개의 래스터 레이어에서 모든 픽셀을 그대로 유지했습니다. 단순한 이미지 레이어로 진행한 테스트라 텍스트, 마스크 또는 효과의 편집 가능 여부는 확인하지 않았습니다. Photoshop은 아직 시간을 재지 않았습니다. 예행 테스트에서는 Photoshop 창이 앞에 있는지 확인할 수 없어 시간 측정을 시작하지 못했습니다."
     },
     "rev:photocraft:method[0][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop은 자체 파일 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 등급에서는 만점을 받습니다."
+      "h": "36e156d1f184",
+      "t": "미국 연간 요금제 기준으로 Photoshop은 단독 사용 시 월 $22.99, Lightroom과 함께 사용 시 월 $19.99입니다. PhotoCraft가 느리다면 그래픽 카드와 메모리 설정을 확인해 보세요."
     },
     "rev:photocraft:method[1][0]": {
-      "h": "930322083d34",
-      "t": "두 디자인 사이트에서 받은 무료 Photoshop 템플릿을 PhotoCraft 웹 버전 0.24.6 및 Compositor 1.9.5에서 사용했습니다. 각 템플릿이 앱과 Photoshop에서 어떻게 보이는지 비교했습니다. 그런 다음 앱에서 한 번 편집하고 PSD로 저장한 뒤, Photoshop에서 열어 같은 편집을 Photoshop에서 했을 때와 비교했습니다. 스크립트로 편집 내용이 들어갔는지 확인했습니다. AI 평가자 두 명에게 어느 앱에서 만든 이미지인지 알려주지 않고 비교하게 했습니다. 의견이 다르면 세 번째 평가자가 결정했습니다. 템플릿 20개를 사용할 계획이었지만 테스트에 적합한 템플릿은 19개였습니다. 다운로드 하나가 평소 제한인 100 MB를 넘었습니다. 다른 파일들이 제외된 뒤 제한을 250 MB로 높여 해당 파일도 포함했습니다. PhotoCraft에서 제대로 표시되지 않은 템플릿의 주요 문제는 파일을 열었을 때 텍스처, 광택 또는 음영이 빠졌거나 더 평평하게 보인 점입니다(3개). 세 파일 모두 저장한 사본은 Photoshop에서 제대로 보였습니다."
+      "h": "1c48a9b2eb7d",
+      "t": "Photoshop은 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 점수에서는 만점을 받는 것으로 계산합니다."
     },
     "rev:photocraft:method[2][0]": {
-      "h": "a500be5de97d",
-      "t": "작은 샘플 파일 26개도 시험했습니다. 등급에는 반영하지 않았습니다. 스크립트로 Mac 앱에서 26개를 모두 열고 저장한 뒤, Photoshop에서 사본을 다시 열었습니다. 비교할 수 있었던 파일 22개 중 17개가 통과했습니다. 32비트 파일 세 개와 같은 크기로 비교할 수 없었던 대지 하나는 제외했습니다. 통과하려면 PhotoCraft에서 제대로 보여야 하고, 편집 내용이 들어간 저장 사본을 Photoshop에서 열었을 때도 제대로 보여야 합니다. 편집은 빈 레이어를 추가한 것뿐이므로 마스크, 텍스트, 필터 변경은 테스트하지 않았습니다. "
-    },
-    "rev:photocraft:method[2][1]": {
-      "h": "71ed0d84539a",
-      "t": "전체 결과 26개"
+      "h": "930322083d34",
+      "t": "PhotoCraft 웹 버전 0.24.6과 Compositor 1.9.5에서 두 디자인 사이트의 무료 Photoshop 템플릿을 사용했습니다. 각 템플릿이 앱과 Photoshop에서 어떻게 보이는지 비교했습니다. 그런 다음 앱에서 한 번 편집하고 PSD를 저장한 뒤, Photoshop에서 열어 같은 편집을 Photoshop에서 직접 한 결과와 비교했습니다. 스크립트로 각 편집 내용이 반영됐는지 확인했습니다. AI 검토자 두 명이 어떤 앱으로 만든 이미지인지 모르는 상태에서 이미지를 비교했습니다. 의견이 다르면 세 번째 검토자가 결정했습니다. 템플릿 20개를 사용할 계획이었지만 테스트 조건에 맞는 것은 19개뿐이었습니다. 한 파일은 일반적인 100 MB 제한보다 컸습니다. 다른 템플릿이 제외된 뒤 이 파일을 포함하려고 제한을 250 MB로 높였습니다. PhotoCraft에서 제대로 열리지 않은 템플릿의 주요 문제: 파일을 열었을 때 텍스처, 광택 또는 음영이 빠지거나 밋밋하게 보임(3개). 세 파일 모두 저장한 사본은 Photoshop에서 정상적으로 보였습니다."
     },
     "rev:photocraft:method[3][0]": {
-      "h": "be1ef7a44426",
-      "t": "Get을 선택하면 Agent-Native가 패키징한 웹 버전이 설치됩니다. Photoshop 템플릿은 웹 버전에서 열고, 작은 샘플 파일과 포스터는 PhotoCraft Mac 앱에서 열었습니다. RAW 사진 한 장은 웹 버전에서 현상했고, 열 장은 Mac 앱의 명령줄 도구로 현상했습니다. 색상 확인을 위해 두 Mac 앱에서 레이어가 있는 Hubble 사진의 Hue/Saturation 레이어 하나를 끄고 두 이미지를 비교했습니다. 기능 표에는 테스트 결과와 개발사 문서 링크가 있습니다."
+      "h": "a500be5de97d",
+      "t": "등급에 반영하지 않는 작은 샘플 파일 26개도 시험했습니다. 스크립트로 Mac 앱에서 26개를 모두 열고 저장한 다음, 사본을 Photoshop에서 다시 열었습니다. 비교할 수 있었던 22개 중 17개가 통과했습니다. 32비트 파일 세 개와 같은 크기로 비교할 수 없었던 아트보드는 제외했습니다. 통과하려면 파일이 PhotoCraft에서 제대로 보이고, 편집 내용이 적용된 저장 사본이 Photoshop에서도 열려 계속 정상적으로 보여야 합니다. 편집은 빈 레이어를 추가하는 것뿐이어서 마스크, 텍스트 또는 필터 변경은 테스트하지 않았습니다. "
+    },
+    "rev:photocraft:method[3][1]": {
+      "h": "71ed0d84539a",
+      "t": "전체 26개 결과"
     },
     "rev:photocraft:method[4][0]": {
-      "h": "ebe6f4c9cad8",
-      "t": "브러시 선, 누끼 따기, 개체 지우기, Smart Object 교체에는 Mac 앱을 사용했습니다. 누끼 따기, 개체 지우기, 교체는 기본 설정으로 진행했습니다. "
-    },
-    "rev:photocraft:method[4][1]": {
-      "h": "4aa70c3663f9",
-      "t": "단계 및 결과"
+      "h": "be1ef7a44426",
+      "t": "Get을 선택하면 Agent-Native가 패키징한 웹 버전이 설치됩니다. Photoshop 템플릿은 웹 버전에서, 작은 샘플 파일과 포스터는 PhotoCraft Mac 앱에서 열었습니다. RAW 사진 한 장은 웹 버전에서 현상했고, 열 장은 Mac 앱의 명령줄 도구로 현상했습니다. 색상 확인을 위해 두 Mac 앱에서 레이어가 있는 Hubble 사진의 Hue/Saturation 레이어 하나를 끄고 두 이미지를 비교했습니다. 기능 표에는 테스트와 제작사 문서 링크가 있습니다."
     },
     "rev:photocraft:method[5][0]": {
-      "h": "f8b74d54423d",
-      "t": "누끼 따기, 개체 지우기, Smart Object 교체, 브러시 선, Generative Fill은 기능 등급에 반영하지 않습니다. 이 기능들에 의존한다면 직접 고려해 보세요."
+      "h": "ebe6f4c9cad8",
+      "t": "브러시 선, 오려내기, 개체 제거와 Smart Object 교체에는 Mac 앱을 사용했습니다. 오려내기, 개체 제거와 교체는 기본 설정으로 진행했습니다. "
+    },
+    "rev:photocraft:method[5][1]": {
+      "h": "4aa70c3663f9",
+      "t": "절차와 결과"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "42b2b046748a",
-      "t": "충돌 및 속도 저하 보고는 GitHub에 있습니다: "
+      "h": "f8b74d54423d",
+      "t": "오려내기, 개체 제거, Smart Object 교체, 브러시 선과 Generative Fill은 기능 등급에 반영하지 않습니다. 이 기능이 중요하다면 직접 평가해 보세요."
     },
-    "rev:photocraft:method[6][1]": {
+    "rev:photocraft:method[7][0]": {
+      "h": "42b2b046748a",
+      "t": "충돌과 속도 저하 보고는 GitHub에 있습니다: "
+    },
+    "rev:photocraft:method[7][1]": {
       "h": "1dc86319e0cb",
       "t": "Windows에서 레이어 병합"
     },
-    "rev:photocraft:method[6][2]": {
+    "rev:photocraft:method[7][2]": {
       "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:photocraft:method[6][3]": {
-      "h": "df60acd8c857",
-      "t": "선택된 두 텍스트 필드 중 하나 클릭"
-    },
-    "rev:photocraft:method[6][4]": {
-      "h": "6201111b83a0",
       "t": " 및 "
     },
-    "rev:photocraft:method[6][5]": {
+    "rev:photocraft:method[7][3]": {
+      "h": "df60acd8c857",
+      "t": "선택된 텍스트 필드 두 개 중 하나 클릭"
+    },
+    "rev:photocraft:method[7][4]": {
+      "h": "6201111b83a0",
+      "t": " 그리고 "
+    },
+    "rev:photocraft:method[7][5]": {
       "h": "a596e69b571a",
-      "t": "0.24.6 버전의 느린 메뉴와 레벨 조정"
+      "t": "버전 0.24.6에서 메뉴와 레벨 조정이 느림"
     },
-    "rev:photocraft:method[6][6]": {
+    "rev:photocraft:method[7][6]": {
       "h": "06171afe85d5",
-      "t": "입니다. 저희가 직접 재현하지는 못했습니다."
+      "t": "입니다. 직접 재현하지는 못했습니다."
     },
-    "rev:photocraft:method[7][0]": {
+    "rev:photocraft:method[8][0]": {
       "h": "44d93ce0c6cd",
-      "t": "앱을 사용할 수 있게 된 뒤 첫 달부터 지난 12개월 전체를 살펴보고, 날짜가 표시된 릴리스가 있었던 달을 셉니다. PhotoCraft는 아직 한 달뿐이며 2026년 11월입니다. 출시 후 6개월 미만인 앱은 최초 출시 이후 공개 업데이트가 두 번 이상 있어야 하며, 업데이트 간격은 최소 2주여야 합니다. "
+      "t": "최근 12개월 전체 기간을 기준으로 날짜가 표시된 릴리스가 있었던 달을 셉니다. 앱을 사용할 수 있게 된 첫 달 전체부터 계산합니다. PhotoCraft는 지금까지 한 달, 2026년 11월에만 릴리스가 있었습니다. 릴리스 기간이 6개월 미만인 앱은 첫 출시 이후 최소 2주 간격으로 공개 업데이트를 두 번 이상 제공해야 합니다. "
     },
-    "rev:photocraft:method[7][1]": {
+    "rev:photocraft:method[8][1]": {
       "h": "91cba5ac5c49",
       "t": "PhotoCraft 릴리스"
     },
-    "rev:photocraft:method[8][0]": {
-      "h": "69db6b40e753",
-      "t": "PhotoCraft의 호환성 등급은 공개 템플릿 19개를 기준으로 합니다."
-    },
     "rev:photocraft:method[9][0]": {
-      "h": "14199c9f22e4",
-      "t": "이미지: 빠르게 그린 고리에서는 딱딱한 브러시로 모서리가 생겼고, 부드러운 브러시에서는 선이 매끄러웠습니다. 한 번 클릭하자 올빼미 주변 배경이 대부분 남았습니다. 사각형을 그리면 나아졌지만 가장자리는 여전히 다듬어야 했습니다. Photoshop에서는 작은 딱딱한 브러시로 빠르게 그려도 고리가 매끄러웠습니다."
+      "h": "69db6b40e753",
+      "t": "PhotoCraft의 호환성 등급은 공개된 템플릿 19개를 기준으로 합니다."
     },
     "rev:photocraft:method[10][0]": {
+      "h": "14199c9f22e4",
+      "t": "사진: 빠르게 그린 고리에는 하드 브러시로 그렸을 때 모서리가 남았지만, 소프트 브러시로 그리면 선이 매끄러웠습니다. 한 번 클릭했을 때 올빼미 주변 배경 대부분이 남았습니다. 상자를 그리면 도움이 됐지만 가장자리는 여전히 정리해야 했습니다. Photoshop에서는 작은 하드 브러시로 빠르게 그려도 고리가 매끄럽게 유지됐습니다."
+    },
+    "rev:photocraft:method[11][0]": {
       "h": "959e3228a011",
       "t": "Photoshop 이미지: 이 파일에서 제목은 이미지이므로 문구를 바꾸려면 글자를 교체해야 합니다."
     },
@@ -217,8 +225,8 @@
       "t": "기존 PSD 파일도 똑같이 보일까요?"
     },
     "rev:photocraft:compat.body": {
-      "h": "c8c46c8bca0b",
-      "t": "항상 그렇지는 않습니다. 작은 샘플 파일에서는 텍스트, Levels, Curves가 PhotoCraft Mac 앱에서 제대로 보였습니다. 패턴 채우기, Hue/Saturation 레이어, 마스크, 혼합 모드와 클리핑을 함께 적용한 레이어, 32비트 파일, 대지를 확인해 보세요. 전환하기 전에 직접 사용하는 파일 몇 개를 열어 보세요."
+      "h": "8ffc532706db",
+      "t": "**작은 Mac 샘플에서는 텍스트, Levels와 Curves가 정상적으로 보였습니다.** 전환하기 전에 마스크, 패턴 채우기, Hue/Saturation 레이어, 블렌드 모드를 사용한 클리핑, 32비트 파일과 아트보드를 확인하세요."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -229,8 +237,8 @@
       "t": "브러시 선이 매끄럽게 그려지나요?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "556d914d9ee4",
-      "t": "크고 부드러운 브러시는 Photoshop처럼 매끄럽습니다. **작고 딱딱한 브러시로 빠르게 그린 곡선은 짧고 곧은 조각처럼 나올 수 있습니다.** Photoshop에서는 곡선이 매끄럽게 유지됩니다. 손으로 잉크 작업이나 레터링을 할 때 특히 중요합니다. 저희는 마우스만 사용했으니 전환하기 전에 직접 쓰는 펜으로 시험해 보세요."
+      "h": "75717288d7a7",
+      "t": "**큰 소프트 브러시로는 선이 매끄럽게 그려졌지만, 작은 하드 브러시로 빠르게 그린 곡선은 각지게 나왔습니다.** 손으로 선을 그리거나 글씨를 쓴다면 먼저 펜으로 시험해 보세요. 저희는 마우스만 사용했습니다."
     },
     "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
       "h": "a3deba6c417a",
@@ -257,40 +265,44 @@
       "t": "배경을 얼마나 깔끔하게 제거할 수 있나요?"
     },
     "rev:photocraft:story:cutouts.b[0].t[0]": {
-      "h": "15d54a67872b",
-      "t": "가장 아쉬운 기능입니다. Photoshop에서는 한 번 클릭하면 올빼미를 배경에서 분리하면서 가느다란 깃털도 살릴 수 있습니다. **PhotoCraft의 Mac 앱에서는 배경이 많이 남았습니다.** 올빼미 주변에 상자를 그리면 도움이 되지만, 얼굴 주변의 섬세한 깃털이 잘리고 머리 뒤와 귀 사이에 남은 부분도 직접 지워야 합니다. 머리카락이나 털, 깃털을 다룰 때는 마스크를 손으로 칠해야 한다고 생각하세요. 주로 배경 제거 작업이 필요하고 최신 Mac을 사용한다면 무료인 "
+      "h": "40949e8e2bd4",
+      "t": "**머리카락, 털과 깃털 주변은 직접 칠해 정리해야 합니다.** Photoshop은 한 번 클릭으로 가느다란 깃털을 살렸지만 PhotoCraft에서는 배경 대부분이 붙어 남았습니다."
     },
-    "rev:photocraft:story:cutouts.b[0].t[1]": {
+    "rev:photocraft:story:cutouts.b[1].t[0]": {
+      "h": "5619d43b1b90",
+      "t": "올빼미 주위에 상자를 그리면 도움이 됐지만 얼굴 쪽 깃털이 잘리고 머리 뒤와 귀 사이에 배경이 남았습니다. 최근 Mac에서는 같은 올빼미 뒤의 배경을 거의 모두 제거한 무료 편집기 "
+    },
+    "rev:photocraft:story:cutouts.b[1].t[1]": {
       "h": "2348fb633b0b",
       "t": "Compositor"
     },
-    "rev:photocraft:story:cutouts.b[0].t[2]": {
-      "h": "6cf9d90c6866",
-      "t": "도 사용해 보세요. 같은 올빼미 사진에서 배경이 거의 모두 제거됐습니다."
+    "rev:photocraft:story:cutouts.b[1].t[2]": {
+      "h": "3d8feb6f02ef",
+      "t": "를 사용해 보세요."
     },
-    "rev:photocraft:story:cutouts.b[1].img[0].alt": {
+    "rev:photocraft:story:cutouts.b[2].img[0].alt": {
       "h": "16c3c03b2ac5",
-      "t": "Photoshop에서 깔끔하게 배경을 제거한 올빼미. 속성 패널에 레이어 마스크가 표시되어 있음"
+      "t": "Photoshop에서 깔끔하게 오려낸 올빼미. Properties 패널에 레이어 마스크가 표시되어 있습니다"
     },
-    "rev:photocraft:story:cutouts.b[1].img[0].detail": {
+    "rev:photocraft:story:cutouts.b[2].img[0].detail": {
       "h": "26613805c34c",
       "t": "한 번 클릭"
     },
-    "rev:photocraft:story:cutouts.b[1].img[1].alt": {
+    "rev:photocraft:story:cutouts.b[2].img[1].alt": {
       "h": "1f98bc2940c9",
-      "t": "PhotoCraft에서 한 번 클릭한 뒤의 같은 올빼미. 배경 대부분이 남아 있음"
+      "t": "PhotoCraft에서 한 번 클릭한 뒤의 같은 올빼미. 배경 대부분이 그대로 붙어 있습니다"
     },
-    "rev:photocraft:story:cutouts.b[1].img[1].detail": {
+    "rev:photocraft:story:cutouts.b[2].img[1].detail": {
       "h": "26613805c34c",
       "t": "한 번 클릭"
     },
-    "rev:photocraft:story:cutouts.b[1].img[2].alt": {
+    "rev:photocraft:story:cutouts.b[2].img[2].alt": {
       "h": "69afae2c877d",
-      "t": "PhotoCraft에서 올빼미 주변에 상자를 그린 뒤의 모습. 머리 뒤와 귀 사이에 배경이 남아 있음"
+      "t": "주변에 상자를 그린 뒤의 PhotoCraft 속 올빼미. 머리 뒤와 귀 사이에 배경이 남아 있습니다"
     },
-    "rev:photocraft:story:cutouts.b[1].img[2].detail": {
+    "rev:photocraft:story:cutouts.b[2].img[2].detail": {
       "h": "498b3f19aa47",
-      "t": "상자를 그린 뒤"
+      "t": "상자 사용"
     },
     "rev:photocraft:story:cutouts.credit[0]": {
       "h": "a27a4e22587f",
@@ -309,8 +321,8 @@
       "t": "사진에서 사물을 제거할 수 있나요?"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
-      "h": "4f5ed579cfbb",
-      "t": "작은 사물은 가능합니다. **큰 사물은 손으로 마무리해야 한다고 생각하세요.** Photoshop은 빈 공간을 자연스러운 땅으로 채웠지만, PhotoCraft에서는 윤곽이 보이고 질감이 반복됐습니다."
+      "h": "81108904207a",
+      "t": "**작은 얼룩은 쉽게 지울 수 있지만 큰 개체는 눈에 띄는 흔적을 남길 수 있습니다.** Photoshop은 빈 부분을 자연스러운 바닥으로 채웠지만 PhotoCraft는 같은 텍스처를 반복했습니다."
     },
     "rev:photocraft:story:removing-objects.b[1].img[0].alt": {
       "h": "21786ee1ce0e",
@@ -372,9 +384,105 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
+    "rev:photocraft:qa[0][0]": {
+      "h": "9b6dd554e18a",
+      "t": "개발자가 개별 레이어를 자동으로 내보낼 수 있나요?"
+    },
+    "rev:photocraft:qa[0][1]": {
+      "h": "bd36fdaa581b",
+      "t": "PhotoCraft의 별도 명령줄 앱에는 AI 어시스턴트가 문서를 살펴보고 레이어를 내보낼 수 있게 하는 MCP 서버가 있습니다. 서버를 실행하지 않고 코드를 확인했습니다."
+    },
+    "rev:photocraft:qa[0][2]": {
+      "h": "9554575bfbf8",
+      "t": "MCP 서버 코드"
+    },
+    "rev:photocraft:qa[1][0]": {
+      "h": "c7027f0d1464",
+      "t": "PhotoCraft 파일을 Photoshop을 사용하는 사람에게 보낼 수 있나요?"
+    },
+    "rev:photocraft:qa[1][1]": {
+      "h": "53ac1d9740de",
+      "t": "**PSD와 참고 이미지를 함께 보내세요.** PSD에서는 동료가 레이어를 편집할 수 있고, PNG를 함께 보내면 제목이 밀리거나 색상이 달라졌는지 확인할 수 있습니다."
+    },
+    "rev:photocraft:qa[1][2]": {
+      "h": "77223535879a",
+      "t": "여행 포스터 보기"
+    },
+    "rev:photocraft:qa[2][0]": {
+      "h": "572f883c0dd3",
+      "t": "Photoshop 플러그인을 계속 사용할 수 있나요?"
+    },
+    "rev:photocraft:qa[2][1]": {
+      "h": "d869bab0790a",
+      "t": "**PhotoCraft에서는 Photoshop 플러그인이 실행되지 않습니다.** 보정이나 일괄 내보내기에 플러그인을 사용한다면 전환하기 전에 PhotoCraft에 같은 기능이 있는지 확인하세요."
+    },
+    "rev:photocraft:qa[2][2]": {
+      "h": "48909e38b5f7",
+      "t": "도구 비교하기"
+    },
+    "rev:photocraft:qa[3][0]": {
+      "h": "938db79a3fac",
+      "t": "프로젝트를 다시 연 뒤 마스크를 수정할 수 있나요?"
+    },
+    "rev:photocraft:qa[3][1]": {
+      "h": "7f4341883f46",
+      "t": "**네, Mac에서 저장한 프로젝트를 다시 열고 같은 마스크에 다시 그릴 수 있었습니다.** 캔버스가 최신 상태로 보이지 않으면 프로젝트를 다시 여세요."
+    },
+    "rev:photocraft:qa[3][2]": {
+      "h": "617f846ce27b",
+      "t": "편집기 비교 내용 보기"
+    },
+    "rev:photocraft:qa[4][0]": {
+      "h": "40c4166c32a2",
+      "t": "PhotoCraft에서 배경을 지울 수 있나요?"
+    },
+    "rev:photocraft:qa[4][1]": {
+      "h": "3885535f91ff",
+      "t": "PhotoCraft Mac 앱에서 한 번 클릭했더니 올빼미 주변의 배경이 많이 남았습니다. 상자를 그리니 나아졌지만, 가장자리는 여전히 다듬어야 했습니다."
+    },
+    "rev:photocraft:qa[4][2]": {
+      "h": "df6c6447ef65",
+      "t": "누끼 결과 비교"
+    },
+    "rev:photocraft:qa[5][0]": {
+      "h": "0d1739c18369",
+      "t": "Smart Object 안의 이미지를 바꿀 수 있나요?"
+    },
+    "rev:photocraft:qa[5][1]": {
+      "h": "31e08ac87a7e",
+      "t": "**네, Mac에서 한 번 바꾸자 포스터에 있는 두 복사본이 모두 업데이트됐고 마스크와 흐림 효과도 유지됐습니다.** 물결치는 깃발처럼 변형된 이미지는 Photoshop에서 작업하세요. PhotoCraft는 경고 없이 교체 이미지를 평면화할 수 있습니다."
+    },
+    "rev:photocraft:qa[5][2]": {
+      "h": "565c47e8d8d9",
+      "t": "기능 비교 보기"
+    },
+    "rev:photocraft:rep:fb[0].love": {
+      "h": "e4076cf15fc9",
+      "t": "전문 작업용 도구입니다. 여러 사용자가 Photoshop을 GIMP보다 훨씬 높게 평가합니다. 한 사용자는 **생성형 채우기**를 “벽에 벽돌을 한 줄 더 추가하는 것 같은 반복 작업”에 유용하다고 합니다."
+    },
+    "rev:photocraft:rep:fb[0].miss": {
+      "h": "7bdcaeb02fb3",
+      "t": "**더 단순한 인터페이스**와 저렴한 가격입니다. 한 사용자는 “메뉴 안에 메뉴가 있고, 대화상자 안에 또 대화상자가 있다”고 설명합니다. 또 다른 사용자는 “Photoshop, Illustrator, Acrobat에 매달 $90를 내는 데 정말 지쳤다”고 합니다."
+    },
+    "rev:photocraft:rep:fb[0].q[0].text": {
+      "h": "291278d3ba50",
+      "t": "제가 써 본 바로는 Photoshop의 AI 기능이 가장 뛰어나고, 온갖 보정 작업에 늘 유용합니다."
+    },
+    "rev:photocraft:rep:fb[0].q[0].source": {
+      "h": "eaaca2e33368",
+      "t": "Hacker News, 2025년 4월 11일"
+    },
+    "rev:photocraft:rep:fb[0].q[1].text": {
+      "h": "39d01edee049",
+      "t": "생성형 AI 기능을 써 보려고 Photoshop을 다시 잠깐 사용했는데, 느리고 불안정했으며 여러 번 충돌했습니다."
+    },
+    "rev:photocraft:rep:fb[0].q[1].source": {
+      "h": "b7e4ca5a40d2",
+      "t": "Hacker News, 2024년 7월 8일"
+    },
     "rev:photocraft:st:color-adjustments.heading": {
-      "h": "a45b7d1e2535",
-      "t": "색상 조정"
+      "h": "7c3dcc86c51e",
+      "t": "색상 조정 결과가 Photoshop에서도 똑같이 보이나요?"
     },
     "rev:photocraft:st:color-adjustments.body": {
       "h": "4f677ffdb0cf",
@@ -421,12 +529,12 @@
       "t": "팀원이 Photoshop에서 PSD 파일을 이어서 작업할 수 있나요?"
     },
     "rev:photocraft:st:template-test.result": {
-      "h": "c425c380964a",
-      "t": "간단한 텍스트라면 가능합니다. Mac용 PhotoCraft에서 단어를 바꾸면 Photoshop에서도 글꼴, 크기, 자간을 유지한 채 편집할 수 있습니다. 확인한 포스터에서는 Photoshop에서 같은 부분을 수정했을 때보다 아주 조금 왼쪽에 놓였습니다."
+      "h": "5cfb0b8ab461",
+      "t": "**간단한 텍스트라면 그렇습니다.** 포스터에서 바꾼 단어는 Photoshop에서도 같은 글꼴, 크기, 자간으로 편집 가능한 상태로 유지됐지만, 위치가 약간 왼쪽으로 치우쳤습니다."
     },
     "rev:photocraft:st:template-test.advice": {
-      "h": "ffbfcaa13447",
-      "t": "여행 포스터에서는 알아차리기 어렵지만 명함에서는 보일 수 있습니다. Photoshop에서 글자를 편집하면 제자리에 맞춰집니다. 인쇄 작업이라면 최종 레이아웃을 출력할 앱에서 확인하세요."
+      "h": "3b48be5bc4d8",
+      "t": "포스터에서는 알아보기 힘든 위치 차이도 명함에서는 눈에 띌 수 있습니다. Photoshop에서 글자를 편집해 제자리에 맞췄으니, 최종 레이아웃은 인쇄에 사용할 앱에서 확인하세요."
     },
     "rev:photocraft:st:template-test.evidence": {
       "h": "4c067a4c65ac",
@@ -459,6 +567,26 @@
     "orig:photoshop:ch[1].fit": {
       "h": "71358098e51e",
       "t": "드로잉과 디지털 페인팅용"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "82bfc4e4e2fe",
+      "t": "**Mac에서 Compositor는 세 가지 작업 모두 더 빨랐습니다.** 전체 크기 PNG를 내보낼 때 차이가 가장 컸습니다. PhotoCraft의 약 3.3초에 비해 약 1.6초였습니다. 604 MB PSD를 여는 시간은 차이가 더 작았고(약 2.6초 대 3.1초), 레이어가 있는 PSD를 저장할 때는 차이가 더 작았습니다(약 3.9초 대 4.2초).\n\nPhotoCraft는 74.66점을 받아 B 바로 아래(75점)에 해당했습니다. 그러니 등급 차이를 크게 해석하지 마세요. Compositor에서는 타이머가 이미지를 준비된 것으로 기록했을 때 열기 대화상자의 희미한 흔적이 아직 사라지는 중이었습니다. 열기 시간은 최대 약 53 ms 짧게 측정됐을 수 있으며, 그랬다면 PhotoCraft 등급은 B였을 수 있습니다. 두 편집기 모두 PNG, PSD 미리보기, 세 래스터 레이어의 픽셀을 하나도 손상시키지 않았습니다. 단순한 이미지 레이어로 테스트했으므로 텍스트, 마스크, 효과를 편집 가능한 상태로 유지하는지는 알 수 없습니다. Photoshop은 아직 측정하지 않았습니다. 예행 연습 중 Photoshop 창이 앞에 있는지 확인할 수 없어, 실제 측정은 시작하지 못했습니다."
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "548f7bbb1897",
+      "t": "604 MB 3레이어 PSD 한 개로 작업 세 가지를 각각 세 차례 진행한 중앙값 · 2026년 12월 26일"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "2ce38c780ded",
+      "t": "2026년 12월 26일, 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2, 디스플레이 1920 × 1080)에서 Compositor 1.9.5 (빌드 91)를 Mac 앱으로, PhotoCraft 0.24.6을 웹 앱으로 Google Chrome 159.0.8154.113에서 실행했습니다. 두 앱은 같은 Mac에서 번갈아 실행하지 않고 별도 세션으로 오프라인 실행했습니다. 이 페이지의 일부 기능 확인에 사용한 Compositor 2.1.1은 아직 측정하지 않았습니다. 연습 후 각 앱에서 압축되지 않은 합성 8192 × 6144 RGB PSD(604 MB)를 세 차례 측정했습니다. 파일에는 불투명한 8비트 래스터 레이어 세 개가 있었고, 각 작업의 가운데 시간이 결과에 반영됐습니다. PhotoCraft의 각 측정 전에 Folder 창을 같은 시작 상태로 맞췄습니다. 파일 열기는 파일 선택 창에서 파일을 확인한 순간부터 마지막으로 캔버스가 다시 그려지고 가운데 레이어를 클릭해 편집기가 반응하는지 확인할 때까지 측정했습니다. PhotoCraft의 메모리 확인 창을 처리하는 시간도 포함했습니다. Compositor에서는 타이머가 이미지를 준비된 것으로 기록했을 때 열기 대화상자의 희미한 흔적이 아직 사라지는 중이었습니다. 열기 시간은 최대 약 53 ms 짧게 측정됐을 수 있으며, 그랬다면 PhotoCraft 등급은 B였을 수 있습니다. PNG 내보내기와 레이어가 있는 PSD 저장은 명령을 내린 순간부터 마지막 파일 변경까지 측정했으며, 경로 입력과 5초 안정성 확인은 제외했습니다. 시간 결과를 확인하기 전에 완성된 이미지를 모두 직접 살펴봤고, PNG, PSD 미리보기, 세 레이어의 모든 픽셀을 확인했습니다. Photoshop은 아직 측정하지 않았습니다. 예행 연습 중 Photoshop 창이 앞에 있는지 확인할 수 없어, 실제 측정은 시작하지 못했습니다."
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "98038099b289",
+      "t": "Mac에서 3레이어 파일 하나를 테스트했습니다. PhotoCraft의 웹 버전과 Compositor의 Mac 앱을 측정했습니다. Photoshop은 이 테스트에 포함되지 않았습니다."
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방식과 전체 실행 결과"
     },
     "orig:photoshop:st:color-adjustments.heading": {
       "h": "f2a2fbd8c342",
@@ -608,35 +736,11 @@
       "h": "005e74d618b4",
       "t": "PhotoCraft에서 버스를 거칠고 반복적인 바위 무늬로 덮은 모습"
     },
-    "hl:photocraft[0].text": {
-      "h": "0e6a6dd56e5a",
-      "t": "…PhotoCraft를 다운로드한 뒤로는 다른 앱을 찾지 않았어요. 무료이고 익숙하며, 필요한 기능을 모두 갖췄어요."
-    },
-    "hl:photocraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:photocraft[1].text": {
-      "h": "3736f65a8ee1",
-      "t": "PhotoCraft에서 색상 범위를 기준으로 선택해 일부를 제거하고 투명도를 위한 알파 채널을 만들려고 했어요. 너무 답답해서 결국 Gimp를 다시 설치했어요."
-    },
-    "hl:photocraft[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
     "gr:reviews/photocraft:Adobe Photoshop:Performance.s": {
-      "h": "2decb259da6c",
-      "t": "아직 이 앱들의 속도 측정을 마치지 못했습니다."
+      "h": "d0cc62867682",
+      "t": "Photoshop은 아직 측정하지 않았습니다. 예행 연습 중 Photoshop 창이 앞에 있는지 확인할 수 없어, 실제 측정은 시작하지 못했습니다."
     },
     "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
-    "gr:reviews/photocraft:PhotoCraft:Performance.s": {
-      "h": "2decb259da6c",
-      "t": "아직 이 앱들의 속도 측정을 마치지 못했습니다."
-    },
-    "gr:reviews/photocraft:PhotoCraft:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     }

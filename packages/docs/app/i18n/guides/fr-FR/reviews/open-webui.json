@@ -121,8 +121,8 @@
       "t": "Peut-on transférer son historique ChatGPT vers Open WebUI ?"
     },
     "rev:open-webui:compat.body": {
-      "h": "3acb5702a539",
-      "t": "Enregistrez séparément les images et les fichiers joints dans les deux sens. Une autre installation d’Open WebUI peut lire un export d’Open WebUI."
+      "h": "63b3ad24c3fe",
+      "t": "**Enregistrez les images et les fichiers joints séparément** dans les deux sens ; une autre copie d’Open WebUI peut lire un export d’Open WebUI."
     },
     "rev:open-webui:compat.evidence": {
       "h": "18a753992f16",

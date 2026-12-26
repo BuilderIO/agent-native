@@ -149,8 +149,8 @@
       "t": "Funktioniert Ihre Claude-Code-Einrichtung in OpenCode?"
     },
     "rev:opencode:compat.body": {
-      "h": "69c8ae47bf23",
-      "t": "Legen Sie getrennte Berechtigungsregeln für Dateiänderungen und Befehle fest, bevor Sie OpenCode ein echtes Projekt ändern lassen. Es gilt die letzte zutreffende Regel."
+      "h": "1a502c6231f7",
+      "t": "Bevor Sie OpenCode ein echtes Projekt ändern lassen, **legen Sie separate Berechtigungsregeln für Dateiänderungen und Befehle fest**. Die letzte passende Regel gilt."
     },
     "rev:opencode:compat.evidence": {
       "h": "4ea8976cfe6f",
@@ -341,24 +341,28 @@
       "t": "Können Sie Änderungen prüfen, bevor Sie sie übernehmen?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "05d6fb26b1c1",
-      "t": "Ja, und die beiden Desktop-Apps ähneln sich in diesem Punkt. Laut den Anbietern zeigen beide Apps geänderte Dateien neben dem Chat an, lassen Sie eine Zeile kommentieren, damit der Agent sie korrigiert, und enthalten einen Browser.\n\n**Die Rückgängig-Funktion hat in beiden Apps Lücken**, speichern Sie Ihre Arbeit also vor einem umfangreichen Auftrag mit einem Commit."
+      "h": "873a628b153c",
+      "t": "Ja, und die beiden Desktop-Apps ähneln sich in diesem Punkt. Beide Hersteller sagen, dass ihre Apps geänderte Dateien neben dem Chat anzeigen, Kommentare zu einzelnen Zeilen ermöglichen, damit der Agent sie korrigiert, und einen Browser enthalten."
     },
-    "rev:opencode:story:review.b[1].img[0].alt": {
+    "rev:opencode:story:review.b[1].t[0]": {
+      "h": "29c7e58ef013",
+      "t": "**Die Rückgängig-Funktion hat in beiden Apps Lücken**, daher sollten Sie Ihre Arbeit vor einem größeren Auftrag committen."
+    },
+    "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
-      "t": "Dateiänderungen in der Terminal-App von OpenCode: entfernte Zeilen rot, hinzugefügte Zeilen grün und darunter fünf bestandene Tests"
+      "t": "Dateiänderungen in der Terminal-App von OpenCode, entfernte Zeilen rot, hinzugefügte Zeilen grün und darunter fünf bestandene Tests"
     },
-    "rev:opencode:story:review.b[1].img[1].alt": {
+    "rev:opencode:story:review.b[2].img[1].alt": {
       "h": "8704cfe5a79a",
-      "t": "Die Desktop-App von Claude Code zeigt Dateiänderungen einzeln an, mit entfernten Zeilen in Rot und hinzugefügten Zeilen in Grün"
-    },
-    "rev:opencode:story:review.b[2].t[0]": {
-      "h": "51e4a0f44d74",
-      "t": "**Sie können die Änderungen Zeile für Zeile lesen.** OpenCode zeigt die Testergebnisse im Terminal unter der Bearbeitung an. Claude Code gruppiert die Bearbeitungen in der Desktop-App nach Dateien."
+      "t": "Änderungen in der Desktop-App von Claude Code nach Dateien aufgelistet, entfernte Zeilen rot und hinzugefügte Zeilen grün"
     },
     "rev:opencode:story:review.b[3].t[0]": {
+      "h": "51e4a0f44d74",
+      "t": "**Sie können die Änderungen Zeile für Zeile lesen.** OpenCode zeigt Testergebnisse im Terminal unter der Änderung an. Claude Code gruppiert die Änderungen in seiner Desktop-App nach Datei."
+    },
+    "rev:opencode:story:review.b[4].t[0]": {
       "h": "548c8b5b75ec",
-      "t": "**Prüfen Sie, welche Änderungen rückgängig gemacht werden können.** OpenCode gibt an, dass Git erforderlich ist und ignorierte Dateien sowie neue Dateien mit mehr als 2 MB übersprungen werden. Anthropic zufolge erfasst Claude Code keine Dateien, die ausschließlich durch Shell-Befehle geändert wurden, und die meisten Änderungen durch Hilfsagenten."
+      "t": "**Prüfen Sie, was die Rückgängig-Funktion abdeckt.** OpenCode sagt, dass Git erforderlich ist und ignorierte Dateien sowie neue Dateien über 2 MB übersprungen werden. Anthropic sagt, dass Claude Code Dateien übersieht, die nur durch Shell-Befehle geändert wurden, sowie die meisten Änderungen von Hilfsagenten."
     },
     "rev:opencode:story:review.credit[0]": {
       "h": "949b2bad4e06",

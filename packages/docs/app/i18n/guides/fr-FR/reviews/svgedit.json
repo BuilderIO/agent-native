@@ -4,45 +4,81 @@
       "h": "75f2f75ddeea",
       "t": "Avis sur SVG-Edit : une solution rapide et gratuite pour corriger des fichiers SVG en 2027"
     },
-    "rev:svgedit:desc": {
-      "h": "48099a51f9c7",
-      "t": "SVG-Edit est un petit éditeur SVG gratuit qui fonctionne dans votre navigateur. Il permet de corriger rapidement une icône ou un logo. Pour créer de nouvelles illustrations, ouvrir des fichiers .ai ou préparer des documents pour l’impression, les éditeurs plus complets font la différence."
-    },
     "rev:svgedit:edition": {
       "h": "cf5a3925a492",
       "t": "Testé en décembre 2026 · SVG-Edit 7.5.0"
     },
-    "rev:svgedit:v.intro": {
-      "h": "a8745ea22528",
-      "t": "SVG-Edit est un éditeur gratuit qui fonctionne dans votre navigateur et permet de modifier des fichiers SVG, souvent utilisés pour les icônes et les logos de sites web. **Il est conçu pour de petites retouches** : une couleur incorrecte, une courbe irrégulière, une faute de frappe. Vous le prendrez vite en main, mais vous en atteindrez aussi vite les limites."
-    },
-    "rev:svgedit:v.good[0]": {
-      "h": "1653cc53bd26",
-      "t": "**Vous pouvez corriger une seule couleur.** Ouvrez un SVG avec Open pour recolorer une forme sans modifier les autres."
-    },
-    "rev:svgedit:v.good[1]": {
-      "h": "659da72be815",
-      "t": "**Le code est accessible en un clic.** Cliquez sur SVG en haut, modifiez un nombre ou une couleur, choisissez Apply Changes et vérifiez le résultat. Si un développeur vous a donné le code exact d’une couleur de marque, vous pouvez le coller directement."
-    },
-    "rev:svgedit:v.bad[0]": {
-      "h": "6211c9c84b63",
-      "t": "**Ce n’est pas le bon outil pour créer un logo.** Vous ne pouvez pas découper une forme dans une autre, transformer une image en formes ni conserver plusieurs plans de travail dans un fichier. Ses PDF contiennent aussi une image aplatie du dessin : pour l’impression, utilisez Illustrator ou VectorCraft."
-    },
-    "rev:svgedit:v.bad[1]": {
-      "h": "de85362d5082",
-      "t": "**Exportez d’abord une copie SVG depuis Illustrator.** SVG-Edit ne peut pas ouvrir les fichiers .ai. Vérifiez les couleurs et les ombres lorsque vous rouvrez la copie modifiée dans Illustrator. Seuls 13 de nos 20 dessins étaient corrects."
-    },
-    "rev:svgedit:v.bad[2]": {
-      "h": "eb9ec9bea851",
-      "t": "**On ne sait pas qui s’en occupera ensuite.** En décembre 2026, le responsable du projet a annoncé qu’il se retirait et souhaitait passer le relais. Pour une retouche rapide, cela ne change pas grand-chose. C’est plus important si vous intégrez l’outil à votre site web ou à votre activité."
+    "rev:svgedit:intro": {
+      "h": "b8f28bd4d923",
+      "t": "Si vous utilisez Illustrator pour corriger de temps en temps une icône de site web, vous reconnaîtrez les outils de sélection et la palette de couleurs. SVG-Edit vous permet aussi de modifier le code que le développeur utilisera."
     },
     "rev:svgedit:choice": {
-      "h": "66997c5ce0c7",
-      "t": "Un petit éditeur SVG gratuit qui fonctionne dans votre navigateur"
+      "h": "200eb27d1fd8",
+      "t": "Un éditeur SVG gratuit pour modifier rapidement des icônes et des logos"
     },
     "rev:svgedit:reason": {
       "h": "ea71dd3c9855",
       "t": "Ouvrez une icône dans votre navigateur et corrigez une couleur. Rien à installer et aucun compte à créer."
+    },
+    "rev:svgedit:headline": {
+      "h": "8ff587759236",
+      "t": "Que vaut SVG-Edit face à Illustrator ?"
+    },
+    "rev:svgedit:body": {
+      "h": "522ebe0583b3",
+      "t": "**Les utilisateurs d’Illustrator reconnaîtront les outils de sélection et la bande de couleurs.** Les commandes changent selon la forme sélectionnée, même si certaines icônes demandent un temps d’adaptation."
+    },
+    "rev:svgedit:result": {
+      "h": "8e958769a046",
+      "t": "Sélectionnez une forme et choisissez une nouvelle couleur : le reste de l’icône reste inchangé."
+    },
+    "rev:svgedit:snag": {
+      "h": "1c38ad26bc5f",
+      "t": "SVG-Edit ne peut pas ouvrir les fichiers .ai. Demandez une copie SVG si quelqu’un vous envoie un dessin Illustrator."
+    },
+    "rev:svgedit:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:svgedit:tradeoff": {
+      "h": "76c244ec1b00",
+      "t": "SVG-Edit gère les formes, les courbes, le texte, les calques et les dégradés. **Il ne permet pas de découper une forme dans une autre**, de vectoriser une image ni de travailler sur plusieurs plans de travail. Pour créer un nouveau logo, utilisez VectorCraft ou Illustrator."
+    },
+    "rev:svgedit:takeaway": {
+      "h": "6d31f0c4ceca",
+      "t": "**Utilisez SVG-Edit pour des retouches occasionnelles, mais évitez d’en dépendre à long terme pendant que son responsable cherche un repreneur.** Choisissez VectorCraft pour une nouvelle création ou Illustrator pour les fichiers clients et l’impression."
+    },
+    "rev:svgedit:feedback": {
+      "h": "be12ddf9acb9",
+      "t": "La plupart des avis que nous avons trouvés sur SVG-Edit concernent d’anciennes versions. Certains le trouvent pratique pour des dessins occasionnels. D’autres le trouvent peu commode, et une personne regrettait l’absence d’outils pour combiner des formes."
+    },
+    "rev:svgedit:desc": {
+      "h": "0dfc6bc923bd",
+      "t": "SVG-Edit permet de modifier rapidement une icône ou un logo. Découvrez ses limites pour les illustrations originales, les fichiers Illustrator et l’impression."
+    },
+    "rev:svgedit:v.intro": {
+      "h": "abb1b9a662b4",
+      "t": "SVG-Edit est un éditeur gratuit dans le navigateur pour retoucher des icônes, des logos et des schémas. **Utilisez-le pour changer une couleur, ajuster une courbe ou corriger une faute**, et choisissez une application de dessin plus complète pour créer un logo de zéro."
+    },
+    "rev:svgedit:v.good[0]": {
+      "h": "bacccf70c78d",
+      "t": "**Recolorer une seule forme.** Ouvrez directement le SVG pour modifier une partie sans toucher au reste."
+    },
+    "rev:svgedit:v.good[1]": {
+      "h": "5fc3af7a96ef",
+      "t": "**Vous pouvez modifier le code.** Collez dans le SVG le code couleur exact de la marque fourni par un développeur, puis appliquez la modification pour voir le résultat."
+    },
+    "rev:svgedit:v.bad[0]": {
+      "h": "02bde6cd1e30",
+      "t": "**Créer de nouvelles illustrations est plus difficile.** Vous ne pouvez pas découper des formes les unes dans les autres, vectoriser automatiquement une photo ni conserver plusieurs plans de travail dans un même fichier."
+    },
+    "rev:svgedit:v.bad[1]": {
+      "h": "c904f00ed11c",
+      "t": "**Exportez d’abord une copie SVG depuis Illustrator.** SVG-Edit ne peut pas ouvrir les fichiers .ai, et les couleurs et les ombrages peuvent changer lorsque vous rouvrez le SVG."
+    },
+    "rev:svgedit:v.bad[2]": {
+      "h": "50f19244eae4",
+      "t": "**La prise en charge à long terme est incertaine.** Le responsable a annoncé en décembre 2026 qu’il cherchait quelqu’un pour reprendre le projet. Réfléchissez donc bien avant de l’intégrer à votre activité."
     },
     "rev:svgedit:win.alt": {
       "h": "52351815a487",
@@ -60,41 +96,9 @@
       "h": "15e8e93dc7b7",
       "t": "Un dessin fictif de camping au format SVG dans SVG-Edit 7.5.0. La grande tente verte est sélectionnée et se déplace vers la droite, en direction du lac, puis revient à sa place."
     },
-    "rev:svgedit:headline": {
-      "h": "8ff587759236",
-      "t": "Que vaut SVG-Edit face à Illustrator ?"
-    },
-    "rev:svgedit:body": {
-      "h": "9db112eba0f3",
-      "t": "**Recolorer une icône est simple.** Les réglages s’adaptent à la forme sélectionnée et une rangée de couleurs se trouve en bas. Certains boutons sont difficiles à comprendre avant de les essayer."
-    },
-    "rev:svgedit:result": {
-      "h": "8e958769a046",
-      "t": "Sélectionnez une forme et choisissez une nouvelle couleur : le reste de l’icône reste inchangé."
-    },
-    "rev:svgedit:snag": {
-      "h": "1c38ad26bc5f",
-      "t": "SVG-Edit ne peut pas ouvrir les fichiers .ai. Demandez une copie SVG si quelqu’un vous envoie un dessin Illustrator."
-    },
-    "rev:svgedit:comparison": {
-      "h": "5697d03daef4",
-      "t": "Fonctionnalités"
-    },
-    "rev:svgedit:tradeoff": {
-      "h": "df37185d8d1c",
-      "t": "SVG-Edit gère les formes, les courbes, le texte, les calques et les dégradés. Il ne permet pas de découper une forme dans une autre, de vectoriser une image ni de travailler sur plusieurs plans de travail. Pour créer un logo, utilisez VectorCraft ou Illustrator."
-    },
-    "rev:svgedit:takeaway": {
-      "h": "001d44433fc4",
-      "t": "**Utilisez SVG-Edit pour une retouche ponctuelle : une couleur, une courbe ou un mot dans une icône.** Le responsable du projet se retire et cherche quelqu’un pour prendre le relais. Ne bâtissez donc pas votre activité dessus. Choisissez VectorCraft pour les nouvelles créations que vous continuerez à modifier, et gardez Illustrator pour les fichiers clients et l’impression."
-    },
-    "rev:svgedit:feedback": {
-      "h": "be12ddf9acb9",
-      "t": "La plupart des avis que nous avons trouvés sur SVG-Edit concernent d’anciennes versions. Certains le trouvent pratique pour des dessins occasionnels. D’autres le trouvent peu commode, et une personne regrettait l’absence d’outils pour combiner des formes."
-    },
     "rev:svgedit:perf": {
-      "h": "611cc2a25e85",
-      "t": "Notre carte de 35 MB s’est ouverte en environ 3.5 secondes dans Illustrator et VectorCraft, et en 4.6 secondes dans SVG-Edit. Dans les trois outils, son enregistrement au format SVG a pris moins de 2.5 secondes. VectorCraft était le plus rapide, avec 1.7 seconde. Il s’agit d’une carte particulièrement détaillée. Un logo simple peut donner une autre impression. Nous avons utilisé les versions web de VectorCraft et SVG-Edit."
+      "h": "5451df834ad6",
+      "t": "Illustrator et VectorCraft ont ouvert notre carte détaillée en environ 3.5 secondes, soit près d’une seconde avant SVG-Edit. Sur un logo simple, la différence sera peut-être moins perceptible.\n\n**L’enregistrement d’un SVG a été rapide dans les trois applications.** VectorCraft a terminé en premier, et même l’application la plus lente a mis moins de 2.5 secondes."
     },
     "rev:svgedit:method[0][0]": {
       "h": "4b9fcecc5b6f",
@@ -109,8 +113,8 @@
       "t": "SVG-Edit peut-il ouvrir un fichier Illustrator ?"
     },
     "rev:svgedit:compat.body": {
-      "h": "898a5698a370",
-      "t": "Pour l’impression, commencez avec un autre outil."
+      "h": "8472478d89f8",
+      "t": "**Pour l’impression, utilisez Illustrator ou VectorCraft**, car le PDF de SVG-Edit contient une image aplatie."
     },
     "rev:svgedit:compat.evidence": {
       "h": "f38c1e3ba983",
@@ -161,16 +165,16 @@
       "t": "13 sur 20 réussis"
     },
     "rev:svgedit:compat.table.row[3].c[1]": {
-      "h": "52fb58abae1e",
-      "t": "Vérifiez d’abord les couleurs et les ombres. Elles étaient incorrectes dans la plupart des dessins qui ont échoué. Un dessin avait déjà échoué avant notre modification."
+      "h": "66d21ccaca1e",
+      "t": "La plupart des problèmes concernaient les couleurs ou les ombrages. Un dessin semblait déjà incorrect avant même que nous le modifiions."
     },
     "rev:svgedit:story:recolor-icon.heading": {
       "h": "9470431e392e",
       "t": "SVG-Edit peut-il recolorer une icône ?"
     },
     "rev:svgedit:story:recolor-icon.body": {
-      "h": "3d63a0847d9f",
-      "t": "**Oui, et c’est la meilleure raison de l’utiliser.** Cliquez sur un élément, puis sur une couleur en bas. Pour une seule icône, c’est plus rapide que d’installer Illustrator ou d’apprendre à utiliser VectorCraft. Utilisez Open pour ouvrir votre fichier, pas Import."
+      "h": "9cb9b05df034",
+      "t": "**Oui, et c’est un bon choix pour changer rapidement une couleur.** Ouvrez directement le SVG au lieu de l’importer, puis sélectionnez la forme et choisissez une couleur dans la bande."
     },
     "rev:svgedit:story:recolor-icon.img[0].alt": {
       "h": "1d9b62f3b503",
@@ -181,8 +185,8 @@
       "t": "Peut-on modifier le code SVG dans SVG-Edit ?"
     },
     "rev:svgedit:story:edit-code.body": {
-      "h": "74d560dc575b",
-      "t": "**Oui, c’est pratique lorsqu’une couleur de marque doit être exacte.** Collez le code couleur et choisissez Apply Changes pour voir le résultat. Vous devez repérer la bonne ligne dans le code. Si une couleur approchante suffit, choisissez-la dans la rangée de couleurs. La vue revient ensuite à 100 % : choisissez Fit pour revoir l’icône entière."
+      "h": "017f9394280e",
+      "t": "**Oui, vous pouvez fournir à un développeur un SVG avec le code couleur exact de la marque.** Modifiez la valeur de remplissage dans le code source, puis appliquez la modification pour voir le résultat.\n\nL’éditeur revient ensuite à un zoom de 100%. Utilisez Fit pour revoir l’icône entière."
     },
     "rev:svgedit:story:edit-code.img[0].alt": {
       "h": "e6e525c0309b",
@@ -205,8 +209,8 @@
       "t": "Mon texte aura-t-il le même rendu dans SVG-Edit ?"
     },
     "rev:svgedit:qa[1][1]": {
-      "h": "a417c1b4efa4",
-      "t": "Cela dépend de la police. Si elle n’est pas disponible, une autre s’affichera. Pour un logo, convertissez les lettres en tracés dans Illustrator avant d’enregistrer le SVG. Vous ne pourrez plus les retaper : gardez une copie avec le texte modifiable."
+      "h": "1718e54923b0",
+      "t": "Une police manquante modifie l’apparence du texte. Convertir le lettrage du logo en tracés dans Illustrator préserve les formes, mais gardez une copie avec le texte modifiable pour pouvoir encore le retoucher."
     },
     "rev:svgedit:qa[1][2]": {
       "h": "426874587a52",
@@ -229,8 +233,8 @@
       "t": "SVG-Edit est-il assez complet pour créer un logo ?"
     },
     "rev:svgedit:qa[3][1]": {
-      "h": "1cdb9260e916",
-      "t": "Non, pas pour partir de zéro. Vous ne pouvez pas découper une forme dans une autre, ce qui devient tôt ou tard nécessaire pour la plupart des logos. SVG-Edit convient mieux pour retoucher un logo existant. VectorCraft est également gratuit et propose les outils nécessaires."
+      "h": "0e885f2d8dd8",
+      "t": "**Commencez dans VectorCraft pour les logos qui nécessitent de découper une forme dans une autre.** Il est aussi gratuit, et SVG-Edit ne propose pas cet outil."
     },
     "rev:svgedit:qa[3][2]": {
       "h": "fe58869ef74f",
@@ -301,8 +305,8 @@
       "t": "Comparer toutes les alternatives gratuites à Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "611cc2a25e85",
-      "t": "Notre carte de 35 MB s’est ouverte en environ 3.5 secondes dans Illustrator et VectorCraft, et en 4.6 secondes dans SVG-Edit. L’enregistrement au format SVG a pris moins de 2.5 secondes dans les trois applications, VectorCraft étant le plus rapide avec 1.7 seconde. Il s’agit d’une carte particulièrement détaillée. Un logo simple peut donner un résultat différent. Nous avons utilisé les versions web de VectorCraft et SVG-Edit."
+      "h": "5451df834ad6",
+      "t": "Illustrator et VectorCraft ont ouvert notre carte détaillée en environ 3.5 secondes, soit près d’une seconde avant SVG-Edit. Sur un logo simple, la différence sera peut-être moins perceptible.\n\n**L’enregistrement d’un SVG a été rapide dans les trois applications.** VectorCraft a terminé en premier, et même l’application la plus lente a mis moins de 2.5 secondes."
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -313,8 +317,8 @@
       "t": "Le 24 décembre 2026, nous avons chronométré VectorCraft 0.25.3 (version web) et SVG-Edit 7.5.0 sur un Mac mini avec puce M4, 10 cœurs et 16 GB, sous macOS 26.6.2 et Chrome 159. Les deux applications tournaient dans Chrome depuis un petit serveur sur le même Mac, à tour de rôle. Le 25 décembre, nous avons chronométré Adobe Illustrator 31.0.1 sur un autre Mac mini du même modèle et avec le même macOS. Chaque application a effectué chaque tâche cinq fois ; nous avons retenu le temps médian. Nous avons chronométré trois tâches distinctes sur une carte de 35 MB, chacune sur une nouvelle copie : l’ouvrir, colorier une île en noir et enregistrer la carte au format SVG. Nous avons toujours cliqué sur les commandes visibles et n’avons pas chronométré le lancement des applications. La carte est une image générée d’îles, de 8,100 × 5,400, composée de 19,529 formes irrégulières de 112 points chacune et de quatre repères carrés dans les coins. Elle est bien plus détaillée qu’un logo ou une icône classique. Pour l’ouverture, le chronométrage commence au premier clic dans le menu et s’arrête quand la carte est ajustée à la fenêtre, qu’une forme est sélectionnée et que la sélection est effacée. Nous avons ouvert la carte de test, puis une autre carte. Seule la dernière ouverture de la carte de test a été comptée. Pour le changement de couleur, le chronométrage commence quand nous faisons glisser une sélection autour de l’île et s’arrête après le changement de sa couleur de remplissage, la désélection, la sélection d’une forme modifiée et l’effacement de la sélection. Pour l’enregistrement, le chronométrage commence au premier clic sur le menu d’enregistrement et s’arrête après les options, au dernier changement apporté au fichier. Les deux secondes d’attente pour vérifier que l’enregistrement est terminé et la réouverture du fichier pour vérifier les modifications ne sont pas comptées. La copie enregistrée conserve les couleurs d’origine. Nous avons aussi regroupé une île sur la carte. Cela a pris moins d’une seconde dans les trois applications, donc ce n’est pas compté. Dans SVG-Edit, l’ouverture comprend deux clics pour ajuster le dessin à la fenêtre. VectorCraft l’ajuste automatiquement. Nous accordons tous les points aux applications dont le temps est à un dixième de seconde ou moins du meilleur temps, en ne comptant que l’attente supplémentaire au-delà de cette marge."
     },
     "orig:illustrator:perf.limits": {
-      "h": "dfef344e1bd0",
-      "t": "En retirant le même essai pour les trois applications, SVG-Edit obtient entre 73.4 et 81.1. En retirant un seul essai de VectorCraft, le premier, le troisième ou le quatrième, chaque fois séparément, SVG-Edit obtient entre 73.2 et 73.6, soit un C. Retirer un essai ne change jamais le B d’Illustrator (77.0 à 85.4). Avec 5% de points en moins ou en plus parce qu’Illustrator tournait sur un autre Mac, Illustrator obtient entre 81.0 et 87.0, VectorCraft entre 99.1 et 100 et SVG-Edit entre 79.2 et 81.1. Aucune note ne change. Les trois applications continuaient d’utiliser le processeur entre les étapes, même après l’affichage du résultat. Nous avons arrêté le chronométrage de chaque étape dès que son résultat apparaissait. Sur un essai complet, cette activité en arrière-plan a utilisé environ 28 à 30 secondes de temps processeur dans Illustrator, 23 à 25 dans VectorCraft et 10 à 11 dans SVG-Edit. Nous accordons une marge d’un dixième de seconde à chaque tâche. Si nous avions compté chaque clic séparément, les trois applications auraient obtenu un A. VectorCraft a ouvert la carte en environ 2.1 secondes lors de deux essais et en 3.5 secondes lors des trois autres. Nous ne savons pas pourquoi. Sans compter le temps pris par nos propres vérifications, Illustrator obtient 85.5, VectorCraft 99.6 et SVG-Edit 80.5, avec les mêmes notes. Une autre personne a vérifié les images sans voir les temps. En se basant sur ses images plutôt que sur la fin du chronométrage, aucune note ne change (Illustrator 82.0 à 84.1, SVG-Edit 78.7 à 84.0, VectorCraft 100). Nous avons vérifié à nouveau la fenêtre Open de macOS pendant une étape de l’ouverture, car notre chronomètre n’avait observé que sa rangée de boutons. Une autre personne a confirmé que le changement faisait partie de la tâche. Dans certaines étapes d’Illustrator, la dernière image différait encore d’un ou deux niveaux de luminosité sur 255, ce qui reste dans la marge de notre chronomètre. Si chaque étape dont la dernière image n’était pas confirmée comme stabilisée avait pris 57 millisecondes de plus dans les trois applications, Illustrator et SVG-Edit garderaient leur B. Si cela n’avait concerné que certaines applications, Illustrator obtiendrait entre 78.4 et 93.4 et SVG-Edit entre 77.1 et 90.7. L’une ou l’autre pourrait donc atteindre un A, sans jamais descendre en dessous d’un B."
+      "h": "9d237e659277",
+      "t": "Illustrator a été utilisé sur un autre Mac du même modèle. Les trois applications ont continué à utiliser le processeur entre les étapes, une fois le résultat affiché. Nous avons arrêté de chronométrer chaque étape dès que son résultat est apparu. Sur une série complète, cette activité en arrière-plan a utilisé environ 28 à 30 secondes de temps processeur dans Illustrator, 23 à 25 dans VectorCraft et 10 à 11 dans SVG-Edit. Nous accordons à chaque tâche une marge d’un dixième de seconde. Si nous comptions chaque clic séparément, les trois obtiendraient un A. VectorCraft a ouvert la carte en environ 2.1 secondes lors de deux séries et en 3.5 secondes lors des trois autres. Nous ne savons pas pourquoi. Nous n’avons pas pu prouver que chaque étape avait fini de se mettre à jour à l’écran. Avec 57 millisecondes supplémentaires pour ces étapes dans certaines applications seulement, Illustrator ou SVG-Edit pourrait obtenir un A, et aucun des deux ne descendrait en dessous d’un B."
     },
     "orig:illustrator:perf.evidence": {
       "h": "807d499e54d6",

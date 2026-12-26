@@ -53,8 +53,8 @@
       "t": "FilmCraft ist ein kostenloses Videoschnittprogramm mit einer Timeline im Stil von Premiere. Hier erfahren Sie, wie es mit bestehenden Schnittprojekten, SRT-Untertiteln und 4K-Exporten umgeht."
     },
     "rev:filmcraft:v.intro": {
-      "h": "a44b7c76f65f",
-      "t": "FilmCraft ist ein kostenloser Videoschnitt-Editor für alle, die sich mit Premiere Pro bereits auskennen. Verwenden Sie es für neue Videos, die Sie selbst fertigstellen, nicht für Premiere-Projekte, an denen Sie weiterarbeiten müssen, denn diese kann FilmCraft nicht öffnen."
+      "h": "5d47fa652516",
+      "t": "FilmCraft ist ein kostenloser Videoeditor für alle, die sich bereits mit Premiere Pro auskennen. Entscheide dich dafür, wenn du **neue Videos selbst fertigstellen möchtest**, aber nicht für Premiere-Projekte, an denen du noch arbeiten musst, denn diese lassen sich nicht öffnen."
     },
     "rev:filmcraft:v.good[0]": {
       "h": "6daaae64db10",
@@ -565,8 +565,8 @@
       "t": "Passen Titel und Motiv beide auf einen Smartphonebildschirm?"
     },
     "orig:premiere-pro:st:filmcraft-vertical.body": {
-      "h": "7ae689a3aab7",
-      "t": "**Wenn Sie ein Querformat in ein Hochformat füllen, werden etwa zwei Drittel der Bildbreite abgeschnitten.** In FilmCraft für Mac zeigt der Arbeitsbereich Vertical, ob der Titel weiterhin passt. Laut den Entwicklern ist die automatische Anpassung des Bildausschnitts nur ungefähr. Prüfen Sie deshalb, ob das Motiv durchgehend im Bild bleibt."
+      "h": "91355b06c92b",
+      "t": "**Wenn du einen Hochkant-Frame mit einer Weitwinkelaufnahme füllst, wird etwa zwei Drittel der Bildbreite abgeschnitten.** Im Arbeitsbereich „Vertical“ von FilmCraft siehst du, ob der Titel noch ins Bild passt. Laut den Entwicklern ist die automatische Neuausrichtung nur ungefähr, prüfe also, ob das Motiv durchgehend im Bild bleibt."
     },
     "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
       "h": "f67b3716fdb5",

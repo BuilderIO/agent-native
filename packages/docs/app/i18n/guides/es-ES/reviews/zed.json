@@ -89,8 +89,8 @@
       "t": "Zed abierto en el proyecto de planificación, con el código de round-robin.ts en el centro y los archivos del proyecto a la derecha"
     },
     "rev:zed:perf": {
-      "h": "18995b96abce",
-      "t": "VS Code terminó antes la función Replace All en archivos grandes. Zed ahorró varios segundos al ordenar más de un millón de líneas y también fue más rápido al editar varias a la vez. VS Code (OSS) dentro de Agent-Native tardó más en las tres pruebas."
+      "h": "32cbd392755e",
+      "t": "**VS Code terminó antes la opción Replace All en archivos grandes.** Zed ahorró varios segundos al ordenar más de un millón de líneas y también fue más rápido al editar varios archivos a la vez. VS Code (OSS) dentro de Agent-Native fue el más lento en las tres pruebas."
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -157,20 +157,28 @@
       "t": "¿Puede Zed usar la IA que ya pagas?"
     },
     "rev:zed:story:agents.b[0].t[0]": {
-      "h": "d4b590327f8f",
-      "t": "La guía de Zed incluye Claude, Codex, Copilot y OpenCode como agentes que puede conectar sin pagar una tarifa de conexión adicional a Zed. El proveedor se encarga del inicio de sesión y la facturación.\n\n**Compruebe que su plan cubra el agente que quiere usar.**"
+      "h": "75759b04644d",
+      "t": "La guía de Zed menciona Claude, Codex, Copilot y OpenCode como agentes que puedes conectar sin pagar una tarifa de conexión adicional a Zed. Tu proveedor se encarga del inicio de sesión y la facturación."
     },
-    "rev:zed:story:agents.b[1].img[0].alt": {
+    "rev:zed:story:agents.b[1].t[0]": {
+      "h": "b953e8721acf",
+      "t": "**Comprueba que tu plan cubre el agente que quieres usar.**"
+    },
+    "rev:zed:story:agents.b[2].img[0].alt": {
       "h": "7723e22d9236",
-      "t": "Zed con una lista de conversaciones de IA agrupadas por proyecto, una de ellas trabajando en un plan"
+      "t": "Zed con una lista de conversaciones de IA agrupadas por proyecto y una de ellas trabajando en un plan"
     },
-    "rev:zed:story:agents.b[1].img[1].alt": {
+    "rev:zed:story:agents.b[2].img[1].alt": {
       "h": "3d1278b62e7d",
       "t": "Cursor con una lista de agentes a la izquierda, un resumen del trabajo terminado y los archivos modificados a la derecha"
     },
-    "rev:zed:story:agents.b[2].t[0]": {
-      "h": "5f6c9bb1982b",
-      "t": "Todavía no cancele nada. **Puede que un agente no se comporte igual en Zed que en su propia app.** Una persona usó Codex en Zed, pero prefirió Claude en su propia app.\n\nNo hemos conectado estos agentes por nuestra cuenta, así que pruebe primero con las tareas que suele hacer."
+    "rev:zed:story:agents.b[3].t[0]": {
+      "h": "817a2b793105",
+      "t": "No canceles nada todavía. **Puede que un agente no se comporte en Zed igual que en su propia app.** Una persona usó Codex en Zed, pero prefirió Claude en su propia app."
+    },
+    "rev:zed:story:agents.b[4].t[0]": {
+      "h": "98eac967a745",
+      "t": "No hemos conectado estos agentes por nuestra cuenta, así que prueba primero con las tareas que sueles hacer."
     },
     "rev:zed:story:agents.credit[0]": {
       "h": "949b2bad4e06",
@@ -225,8 +233,12 @@
       "t": "VS Code muestra las líneas anteriores de un archivo a la izquierda y las nuevas a la derecha, con las adiciones en verde"
     },
     "rev:zed:story:changes.b[2].t[0]": {
-      "h": "c0a5c2ba6888",
-      "t": "Esa única página puede resultar agotadora cuando un agente cambia muchos archivos. A un desarrollador le costó trabajar así, y otra persona a la que le gusta Zed sigue prefiriendo VS Code para revisar los cambios de la IA.\n\n**Si esto ocupa la mayor parte de su jornada, pruebe un cambio grande en ambos antes de cambiarse.**"
+      "h": "7f98924835e5",
+      "t": "Esa única página puede resultar agotadora cuando un agente modifica muchos archivos. A un desarrollador le resultó difícil de manejar y otra persona, a quien le gusta Zed, sigue prefiriendo VS Code para revisar los cambios de IA."
+    },
+    "rev:zed:story:changes.b[3].t[0]": {
+      "h": "55180eaca210",
+      "t": "**Si eso ocupa la mayor parte de tu jornada, prueba un cambio grande en ambos antes de cambiarte.**"
     },
     "rev:zed:story:changes.credit[0]": {
       "h": "949b2bad4e06",
@@ -309,8 +321,12 @@
       "t": "El editor de fusión de VS Code muestra el mismo conflicto, con las versiones entrante y actual en paralelo sobre el resultado"
     },
     "rev:zed:story:conflicts.b[2].t[0]": {
-      "h": "742b466fabd6",
-      "t": "**VS Code es mejor cuando la solución necesita partes de cada versión.** Muestra ambas versiones una encima de la otra y un resultado aparte, para que pueda ver qué está combinando. En Zed tiene que editar esa mezcla a mano en el archivo.\n\nSi su equipo suele modificar el mismo código, es una buena razón para mantener VS Code instalado."
+      "h": "9209e671c2c9",
+      "t": "**VS Code es mejor cuando la respuesta requiere combinar partes de cada versión.** Muestra ambas encima de un resultado aparte, para que puedas ver qué estás combinando. En Zed tienes que editar esa combinación a mano en el archivo."
+    },
+    "rev:zed:story:conflicts.b[3].t[0]": {
+      "h": "1e0c5aa0ca20",
+      "t": "Si tu equipo suele modificar el mismo código, es una buena razón para mantener VS Code instalado."
     },
     "rev:zed:story:conflicts.credit[0]": {
       "h": "949b2bad4e06",
@@ -337,16 +353,20 @@
       "t": "¿El depurador de Zed es lo bastante bueno para dejar VS Code?"
     },
     "rev:zed:story:debugging.b[0].t[0]": {
-      "h": "0d6d5d89a5fc",
-      "t": "**Para un proyecto pequeño de TypeScript, Zed cubrió lo básico.** Puede detenerse en una línea, recorrer el código paso a paso, revisar las variables y probar una expresión. La principal diferencia con VS Code es la ubicación de las herramientas.\n\nZed las mantiene en un solo panel debajo del código, mientras que VS Code coloca la pila de llamadas y los puntos de interrupción a la izquierda."
+      "h": "a0ccc9c98528",
+      "t": "**Para un proyecto pequeño de TypeScript, Zed cubrió lo básico.** Puedes detenerte en una línea, recorrer el código paso a paso, revisar las variables y probar una expresión. La principal diferencia con VS Code es dónde se encuentran las cosas."
     },
-    "rev:zed:story:debugging.b[1].img[0].alt": {
+    "rev:zed:story:debugging.b[1].t[0]": {
+      "h": "97ff97c9128c",
+      "t": "Zed las reúne en un panel debajo del código, mientras que VS Code coloca la pila de llamadas y los puntos de interrupción en el lateral izquierdo."
+    },
+    "rev:zed:story:debugging.b[2].img[0].alt": {
       "h": "7e0db0e1f796",
-      "t": "Zed está detenido en la línea 16 de un script, con los marcos del depurador, la consola y el terminal en una fila debajo del código"
+      "t": "Zed se detuvo en la línea 16 de un script, con los marcos del depurador, la consola y el terminal en una fila debajo del código"
     },
-    "rev:zed:story:debugging.b[2].t[0]": {
+    "rev:zed:story:debugging.b[3].t[0]": {
       "h": "ab366366823a",
-      "t": "Su lenguaje importa más que la disposición. Compruebe que Zed tenga un depurador para el suyo y pruébelo en su propio proyecto."
+      "t": "El lenguaje que uses importa más que la distribución. Comprueba que Zed tenga un depurador para el tuyo y pruébalo en tu propio proyecto."
     },
     "rev:zed:story:debugging.credit[0]": {
       "h": "c707ee4ecc24",
@@ -677,8 +697,8 @@
       "t": "para una app de escritorio basada en el mismo núcleo de código abierto"
     },
     "orig:vs-code:perf.summary": {
-      "h": "18995b96abce",
-      "t": "VS Code terminó antes Reemplazar todo en archivos grandes. Zed ahorró varios segundos al ordenar más de un millón de líneas y también fue más rápido al editar a la vez. VS Code (OSS) dentro de Agent-Native tardó más en las tres tareas."
+      "h": "32cbd392755e",
+      "t": "**VS Code terminó antes la opción Replace All en archivos grandes.** Zed ahorró varios segundos al ordenar más de un millón de líneas y también fue más rápido al editar varios archivos a la vez. VS Code (OSS) dentro de Agent-Native fue el más lento en las tres pruebas."
     },
     "orig:vs-code:perf.scope": {
       "h": "fce4f140907e",

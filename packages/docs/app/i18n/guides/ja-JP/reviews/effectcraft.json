@@ -53,8 +53,8 @@
       "t": "EffectCraftは、レイヤー、キーフレーム、グラフエディターを無料で使えます。タイトルの作成と透明背景での書き出しを試した結果をご紹介します。"
     },
     "rev:effectcraft:v.intro": {
-      "h": "73a08fdcdb9e",
-      "t": "EffectCraftは、After Effectsによく似た画面構成の、アニメーションタイトルやモーショングラフィックス向け無料アプリです。自分の動画に使うなら候補になりますが、EffectCraftはまだアルファ版で、プロジェクトを安全にやり取りできないため、クライアント向けの仕事にはAfter Effectsを使い続けましょう。"
+      "h": "95617b53eadc",
+      "t": "EffectCraft は、After Effects によく似たレイアウトの、**アニメーションタイトルやモーショングラフィックス**を作成できる無料アプリです。自分の動画には EffectCraft を使い、クライアントの仕事には After Effects を使い続けましょう。EffectCraft はまだアルファ版で、プロジェクトを安全に戻せないためです。"
     },
     "rev:effectcraft:v.good[0]": {
       "h": "5692c3223b81",
@@ -284,38 +284,6 @@
       "h": "cdb4ee2aea69",
       "t": "。"
     },
-    "rev:effectcraft:story:title-over-video.heading": {
-      "h": "138f393e6ce2",
-      "t": "自分の動画にタイトルを重ねられますか？"
-    },
-    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**はい。** タイムラインでタイトルをクリップの上に置くと、動画の上に表示されます。"
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "EffectCraftで夕日の港のイラストに白いタイトルを重ねた画面。タイムラインではタイトルのレイヤーがharbor.mp4の上にあります"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "46322817538f",
-      "t": "別の動画編集アプリでタイトルを追加したいですか？ 背景の透明度を保てるProRes 4444で保存してください。"
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "56f1af5dc663",
-      "t": "EffectCraftのコマンドラインツールでは動作しました。Getでインストールされるエディションではまだ試していません。"
-    },
-    "rev:effectcraft:story:title-over-video.credit[0]": {
-      "h": "c707ee4ecc24",
-      "t": "出典："
-    },
-    "rev:effectcraft:story:title-over-video.credit[1]": {
-      "h": "09f982d71046",
-      "t": "EffectCraftの対応機能"
-    },
-    "rev:effectcraft:story:title-over-video.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
-    },
     "rev:effectcraft:story:three-d.heading": {
       "h": "c6e60245bb69",
       "t": "EffectCraftで3Dシーンを作れますか？"
@@ -347,6 +315,38 @@
     "rev:effectcraft:story:three-d.clip.alt": {
       "h": "66b20a9d0c49",
       "t": "タイムラインにカメラ、ライト、カードが表示された EffectCraft の 3D Showcase サンプル。Classic 3D と表示されたタイトルが、X 軸を中心に 15 度傾いて戻ります。"
+    },
+    "rev:effectcraft:story:title-over-video.heading": {
+      "h": "138f393e6ce2",
+      "t": "自分の動画にタイトルを重ねられますか？"
+    },
+    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
+      "h": "dc61d210b76f",
+      "t": "**はい。** タイムラインでタイトルをクリップの上に置くと、動画の上に表示されます。"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
+      "h": "9c31b50df739",
+      "t": "EffectCraftで夕日の港のイラストに白いタイトルを重ねた画面。タイムラインではタイトルのレイヤーがharbor.mp4の上にあります"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "46322817538f",
+      "t": "別の動画編集アプリでタイトルを追加したいですか？ 背景の透明度を保てるProRes 4444で保存してください。"
+    },
+    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
+      "h": "56f1af5dc663",
+      "t": "EffectCraftのコマンドラインツールでは動作しました。Getでインストールされるエディションではまだ試していません。"
+    },
+    "rev:effectcraft:story:title-over-video.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "出典："
+    },
+    "rev:effectcraft:story:title-over-video.credit[1]": {
+      "h": "09f982d71046",
+      "t": "EffectCraftの対応機能"
+    },
+    "rev:effectcraft:story:title-over-video.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     },
     "rev:effectcraft:qa[0][0]": {
       "h": "fa94a144e1ea",
@@ -468,22 +468,6 @@
       "h": "8e04af012eb0",
       "t": "After Effects の日照時間のグラフ。下部に Graph Editor が開いています。"
     },
-    "hl:effectcraft[0].text": {
-      "h": "c4a16d672246",
-      "t": "新しいバージョンの After Effects を実行できない古い macOS を使っている私たちにとって、EffectCraft は大きな変化をもたらしました。"
-    },
-    "hl:effectcraft[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
-    },
-    "hl:effectcraft[1].text": {
-      "h": "f97aabf4c088",
-      "t": "GPU でレンダリングすると、フレームを描画するたびに VRAM の使用量が増え、解放されません。"
-    },
-    "hl:effectcraft[1].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
-    },
     "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
       "h": "6fd4aec0e81c",
       "t": "Adobe の公開機能一覧には、After Effects の 2026 年 1 月、4 月、6 月、9 月のアップデートが記載されています。ただし、最終更新は 9 月のため、1 年分すべてを集計することはできません。"
@@ -493,16 +477,16 @@
       "t": "公開記録なし"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects と EffectCraft では、209 レイヤーの同じプロジェクトを、確認した 8 フレームすべてで異なる結果にレンダリングしました。そのため、速度を比較しても公平ではありません。"
+      "h": "2653c63cc1bc",
+      "t": "確認した8つのフレームすべてで、After Effects と EffectCraft は69レイヤーのテストプロジェクトを同じように描画しました。計測はまだ終わっていないため、速度の評価はありません。"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "t": "比較なし"
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects と EffectCraft では、209 レイヤーの同じプロジェクトを、確認した 8 フレームすべてで異なる結果にレンダリングしました。そのため、速度を比較しても公平ではありません。"
+      "h": "2653c63cc1bc",
+      "t": "確認した8つのフレームすべてで、After Effects と EffectCraft は69レイヤーのテストプロジェクトを同じように描画しました。計測はまだ終わっていないため、速度の評価はありません。"
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.st": {
       "h": "18e7c18acb71",

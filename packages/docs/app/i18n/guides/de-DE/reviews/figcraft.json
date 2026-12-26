@@ -41,8 +41,8 @@
       "t": "Funktionen"
     },
     "rev:figcraft:tradeoff": {
-      "h": "bf4cbe0c1450",
-      "t": "**FigCraft bietet Zeichenwerkzeuge, Komponenten und Layoutfunktionen, aber nicht alle Werkzeuge des Dev-Modus.** Der KI-Assistent benötigt die Desktop-App und ist daher in der Agent-Native-Webversion nicht verfügbar."
+      "h": "8cff731f677a",
+      "t": "**FigCraft deckt Zeichnungen, Komponenten und Layout ab.** Wählen Sie Figma für die Zusammenarbeit in Echtzeit und ein umfangreicheres Set an Entwickler-Tools."
     },
     "rev:figcraft:takeaway": {
       "h": "5dc0a15e6557",
@@ -77,20 +77,20 @@
       "t": "**Beim Export einer Figma-Datei können Teile des Designs verloren gehen.** Symbole können verschwinden. FigCraft zufolge fehlen beim Figma-Export außerdem Kommentare, Maße, Entwicklernnotizen und Musterfüllungen."
     },
     "rev:figcraft:v.bad[1]": {
-      "h": "07bea257504e",
-      "t": "**Sie müssen sich abwechseln.** Die Version, die Sie über Get installieren, kann keine Live-Sitzung hosten und keine Verbindung zu einem externen Teamserver herstellen."
+      "h": "33953078468c",
+      "t": "**Planen Sie, sich beim Bearbeiten abzuwechseln.** Hier können Sie eine gemeinsame Arbeitsfläche nicht gleichzeitig bearbeiten. Vereinbaren Sie daher, wer die aktuelle Version hat."
     },
     "rev:figcraft:v.bad[2]": {
       "h": "e0aa99369b10",
       "t": "**Figma-Plugins funktionieren nicht.** Prüfen Sie vor dem Wechsel, wie Sie die Aufgaben erledigen, für die Sie sie nutzen."
     },
     "rev:figcraft:slides[0].alt": {
-      "h": "7a6a036a9def",
-      "t": "Ein Rechteck in FigCraft wechselt zwischen scharfen und abgerundeten Ecken, wenn Sie den Eckenradius ändern."
+      "h": "02ce8ded400f",
+      "t": "Eine Reiseseite in FigCraft mit einer Titelkarte und sechs Reisekarten. Die Seite wird schmaler, die Karten ordnen sich in weniger Spalten an, dann wird die Seite wieder breiter."
     },
     "rev:figcraft:slides[0].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "Ein Rechteck in FigCraft wechselt zwischen scharfen und abgerundeten Ecken, wenn Sie den Eckenradius ändern."
+      "h": "02ce8ded400f",
+      "t": "Eine Reiseseite in FigCraft mit einer Titelkarte und sechs Reisekarten. Die Seite wird schmaler, die Karten ordnen sich in weniger Spalten an, dann wird die Seite wieder breiter."
     },
     "rev:figcraft:slides[1].alt": {
       "h": "9e1dd906a2f0",
@@ -108,9 +108,17 @@
       "h": "d2cd4e4e2472",
       "t": "Der Bildschirm „Pot of House Filter“ in FigCrafts Prototyp-Player"
     },
+    "rev:figcraft:slides[4].alt": {
+      "h": "7a6a036a9def",
+      "t": "Ein Rechteck in FigCraft wechselt von scharfen zu abgerundeten Ecken und wieder zurück, während sich der Eckenradius ändert."
+    },
+    "rev:figcraft:slides[4].clip.alt": {
+      "h": "7a6a036a9def",
+      "t": "Ein Rechteck in FigCraft wechselt von scharfen zu abgerundeten Ecken und wieder zurück, während sich der Eckenradius ändert."
+    },
     "rev:figcraft:perf": {
-      "h": "0a64fb53a228",
-      "t": "Wenn Sie den ganzen Tag zwischen großen Dateien wechseln, sparen Sie mit FigCraft beim Öffnen am meisten Zeit. Unser Design wurde in FigCraft in etwa 1.5 Sekunden und in OpenPencil in 12.6 Sekunden geöffnet.\n\nAuch die Seite wurde mit FigCraft schneller kopiert, der Unterschied beim PNG-Export war jedoch geringer. Figma und Agent-Native Design waren nicht Teil dieses Tests."
+      "h": "366dd32ef431",
+      "t": "Wenn Sie den ganzen Tag zwischen großen Dateien wechseln, **sparen Sie mit FigCraft beim Öffnen am meisten Zeit**. Unser Design wurde in FigCraft in etwa 1.5 Sekunden und in OpenPencil in 12.6 Sekunden geöffnet.\n\nFigCraft kopierte auch die Seite schneller, aber bei einem PNG-Export war der Unterschied geringer. Figma und Agent-Native Design waren nicht Teil dieses Tests."
     },
     "rev:figcraft:method[0][0]": {
       "h": "30bef1721906",
@@ -153,8 +161,8 @@
       "t": "Figma's MCP-Anleitung"
     },
     "rev:figcraft:method[6][4]": {
-      "h": "57271db69bb6",
-      "t": " geprüft. Wir haben keinen der beiden Server gestartet."
+      "h": "08fd29026448",
+      "t": ". Wir haben keinen der beiden Server gestartet. FigCrafts Kommandozeilen-App führt den lokalen Server zusammen mit der Desktop-App oder ohne Fenster aus. Das ist unabhängig von den Installationen über Get in der Web-App."
     },
     "rev:figcraft:method[7][0]": {
       "h": "0c60f3900f65",
@@ -269,8 +277,8 @@
       "t": "**Ändern Sie eine Schaltfläche, werden ihre verknüpften Kopien in der gesamten Datei aktualisiert.** Wir haben die Hauptschaltfläche von Weiß auf Orange geändert, und alle vier Produktkarten übernahmen die neue Farbe."
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
-      "h": "00fcf6a96946",
-      "t": "**Für eine Schaltfläche, die in mehreren Dateien verwendet wird, sollten Sie die Team-Bibliotheken von Figma nutzen.** FigCraft kann eine Bibliothek über einen Server teilen, aber die Webversion von Agent-Native blockiert diese Verbindung und konnte keine lokale Bibliotheksdatei hinzufügen."
+      "h": "661f6548211e",
+      "t": "**Für eine Schaltfläche, die in mehreren Dateien verwendet wird, wählen Sie die Team-Bibliotheken von Figma.** Hier werden verknüpfte Kopien innerhalb eines Designs aktualisiert, aber Sie können die Änderung nicht für andere Dateien veröffentlichen."
     },
     "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
       "h": "e6c6596ce800",
@@ -305,8 +313,8 @@
       "t": "**Beide unterstützen MCP, wodurch ein KI-Coding-Assistent ein Design lesen kann.** Über Code Connect kann Figma Designs mit Komponenten in Ihrer Codebasis verknüpfen."
     },
     "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "07dbcdc2bd43",
-      "t": "Die Kommandozeilen-App von FigCraft führt einen lokalen MCP-Server aus, der Ebenen untersuchen und Screenshots aufnehmen kann. Sie funktioniert mit der Desktop-App oder ohne geöffnetes Fenster und ist unabhängig von den Installationen über Get in der Webversion."
+      "h": "3293d4be8042",
+      "t": "Für die Prüfung von Ebenen und das Erstellen von Screenshots braucht FigCraft eine separate MCP-Einrichtung."
     },
     "rev:figcraft:story:developer-handoff.b[4].img[0].alt": {
       "h": "d633249deb5b",
@@ -425,12 +433,12 @@
       "t": "Figma-Plugins laufen nicht in FigCraft. FigCraft hat ein eigenes, kleines Plugin-System."
     },
     "rev:figcraft:note:libraries": {
-      "h": "c46a0e9ed928",
-      "t": "Die Agent-Native-Version kann keine Verbindung zu einem Team-Server herstellen. Sie können sich daher nicht auf sie für eine gemeinsame Bibliothek verlassen."
+      "h": "339cedc2f9b9",
+      "t": "FigCraft unterstützt Bibliotheken über einen Team-Server. Die über Get installierte Version blockiert diese Verbindung, und wir konnten keine lokale Bibliotheksdatei einbinden."
     },
     "rev:figcraft:note:live-editing": {
-      "h": "b6a7a4b1fc0f",
-      "t": "Laut FigCraft kann die Webversion keine Sitzung hosten."
+      "h": "fd0c1661bce8",
+      "t": "Laut FigCraft kann die Web-App keine Live-Sitzung hosten. Die über Get installierte Version blockiert außerdem Verbindungen zu externen Team-Servern."
     },
     "rev:figcraft:note:version-history": {
       "h": "7245e190c35c",
@@ -517,8 +525,8 @@
       "t": "für Teams, die einen Open-Source-Designserver und Prototypen möchten"
     },
     "orig:figma:perf.summary": {
-      "h": "0a64fb53a228",
-      "t": "Wenn Sie den ganzen Tag zwischen großen Dateien wechseln, sparen Sie mit FigCraft beim Öffnen am meisten Zeit. Unser Design wurde in FigCraft in etwa 1.5 Sekunden und in OpenPencil in 12.6 Sekunden geöffnet.\n\nAuch die Seite wurde mit FigCraft schneller kopiert, der Unterschied beim PNG-Export war jedoch geringer. Figma und Agent-Native Design waren nicht Teil dieses Tests."
+      "h": "366dd32ef431",
+      "t": "Wenn Sie den ganzen Tag zwischen großen Dateien wechseln, **sparen Sie mit FigCraft beim Öffnen am meisten Zeit**. Unser Design wurde in FigCraft in etwa 1.5 Sekunden und in OpenPencil in 12.6 Sekunden geöffnet.\n\nFigCraft kopierte auch die Seite schneller, aber bei einem PNG-Export war der Unterschied geringer. Figma und Agent-Native Design waren nicht Teil dieses Tests."
     },
     "orig:figma:perf.scope": {
       "h": "4caf44f3fb55",
@@ -545,8 +553,8 @@
       "t": "Nicht getestet"
     },
     "gr:reviews/figcraft:Agent-Native Design:Performance.s": {
-      "h": "d35216f65392",
-      "t": "Wir haben Agent-Native Design noch nicht gemessen. Wir prüfen noch, ob es dieselben drei Aufgaben wie FigCraft und OpenPencil ausführen kann."
+      "h": "aa305bf95450",
+      "t": "Bei lokalem Betrieb hat Agent-Native Design unser großes Design geöffnet und dupliziert. Für den PNG-Export ist jedoch eine zusätzliche Browser-Komponente erforderlich, die in unserer Einrichtung nicht enthalten war. Um es mit FigCraft und OpenPencil zu vergleichen, müssen wir alle drei Aufgaben ausführen. Daher haben wir die Zeit nicht gemessen."
     },
     "gr:reviews/figcraft:Agent-Native Design:Performance.st": {
       "h": "51e3a01219f2",

@@ -41,8 +41,8 @@
       "t": "기능"
     },
     "rev:zen:tradeoff": {
-      "h": "fb6ffdb132fb",
-      "t": "Zen은 스페이스, 폴더, 분할 보기, 링크 미리 보기를 제공합니다. Chrome 확장 프로그램 대신 Firefox 부가 기능을 사용해야 하며, Zen에 따르면 리뷰한 Mac 및 Windows 버전에서는 보호된 동영상을 재생할 수 없습니다."
+      "h": "e59f22f33f32",
+      "t": "Zen은 스페이스, 폴더, 분할 보기, 링크 미리보기를 지원합니다. **Chrome 확장 프로그램 대신 Firefox 부가 기능을 설치해야 합니다.** 또한 검토한 Mac 및 Windows 버전에서는 보호된 동영상이 재생되지 않는다고 Zen이 안내합니다."
     },
     "rev:zen:takeaway": {
       "h": "a60bfe6e17f6",
@@ -101,8 +101,8 @@
       "t": "왼쪽 사이드바에 탭이 표시된 Zen의 가상 Harbor Home 페이지입니다. 페이지가 아래로 스크롤되며 번호가 매겨진 메모를 보여준 뒤 잠시 멈추고 맨 위로 돌아옵니다."
     },
     "rev:zen:perf": {
-      "h": "0392e07bbe1e",
-      "t": "Zen은 썸네일 페이지를 Chrome과 Brave보다 세 배 넘게 빠르게 그렸습니다. 긴 매뉴얼과 큰 표도 가장 먼저 표시했습니다. 등급은 서로 달랐지만 Chrome과 Brave의 세 가지 테스트 결과는 비슷했습니다."
+      "h": "cbd5d6405dc1",
+      "t": "**Zen은 Chrome과 Brave보다 3배 넘게 빠르게 썸네일 페이지를 그렸습니다.** 긴 설명서와 큰 표도 가장 먼저 표시했습니다. 등급은 달랐지만 세 항목 모두 Chrome과 Brave의 결과는 비슷했습니다."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -252,6 +252,18 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
+    "rev:zen:story:can-it-play-netflix.heading": {
+      "h": "6a4166be7a9f",
+      "t": "Netflix를 재생할 수 있나요?"
+    },
+    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
+      "h": "d86e815c6a65",
+      "t": "**Mac 또는 Windows에서 Netflix를 보려면 브라우저를 하나 더 사용하세요.** Zen FAQ에 따르면 검토한 버전에서는 Netflix나 Prime Video의 보호된 동영상을 재생할 수 없습니다. 릴리스 노트에는 미리 보기 버전에서 이 문제가 해결됐다고 나와 있습니다."
+    },
+    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
+      "h": "8886424618c6",
+      "t": "사용해 보지 않았습니다."
+    },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "링크를 원하는 스페이스에서 열 수 있나요?"
@@ -269,8 +281,12 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "daa02ea3dcca",
-      "t": "웹 주소의 일부와 일치하는 링크를 열 스페이스를 선택합니다. 예시에는 Zen 1.28b가 표시되어 있습니다.\n\nZen 1.27.1b에서는 확인하지 않았습니다."
+      "h": "b06dad3d38d0",
+      "t": "웹 주소의 일부와 일치하는 링크를 열 공간을 선택합니다. 예시는 Zen 1.28b입니다."
+    },
+    "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
+      "h": "f83a3f7a4d77",
+      "t": "1.27.1b에서는 확인하지 않았습니다."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -303,14 +319,6 @@
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
       "t": "Glance"
-    },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "Netflix를 재생할 수 있나요?"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "101a8f0e9563",
-      "t": "**Mac이나 Windows에서 Netflix를 보려면 브라우저를 하나 더 두세요.** Zen FAQ에 따르면 리뷰한 버전에서는 Netflix나 Prime Video의 보호된 동영상을 재생할 수 없습니다. 릴리스 노트에는 미리 보기 버전에서 이 문제를 해결했다고 나와 있습니다.\n\n직접 시험해 보지는 않았습니다."
     },
     "rev:zen:qa[0][0]": {
       "h": "795aa8d4bf97",
@@ -497,8 +505,8 @@
       "t": "Arc 제작사가 만든 도구로 스페이스와 비밀번호 가져오기 지원"
     },
     "orig:arc:perf.summary": {
-      "h": "0392e07bbe1e",
-      "t": "Zen은 Chrome과 Brave보다 3배 이상 빠르게 썸네일 페이지를 그렸어요. 긴 매뉴얼과 대용량 표도 가장 먼저 처리했어요. Chrome과 Brave는 등급은 달랐지만 세 가지 작업 모두에서 비슷한 결과를 보였어요."
+      "h": "cbd5d6405dc1",
+      "t": "**Zen은 Chrome과 Brave보다 3배 넘게 빠르게 썸네일 페이지를 그렸습니다.** 긴 설명서와 큰 표도 가장 먼저 표시했습니다. 등급은 달랐지만 세 항목 모두 Chrome과 Brave의 결과는 비슷했습니다."
     },
     "orig:arc:perf.scope": {
       "h": "57778abae4c2",
@@ -527,46 +535,6 @@
     "orig:arc:perf.short[0ef479e0d8e9]": {
       "h": "cfcfb09e5a4e",
       "t": "썸네일 그리기"
-    },
-    "hl:zen[0].text": {
-      "h": "8d4bd6b2db00",
-      "t": "Firefox 기반이지만 Arc를 거의 그대로 대체할 수 있어 적극 추천합니다."
-    },
-    "hl:zen[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[1].text": {
-      "h": "ebf48108fc57",
-      "t": "Zen은 제가 써 본 브라우저 중 단연 가장 마음에 듭니다. 1994년 Netscape 시절부터 웹을 사용해 왔어요."
-    },
-    "hl:zen[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[2].text": {
-      "h": "b80b16b55b99",
-      "t": "…Zen으로 바꿨는데 제가 필요로 하는 기능은 거의 다 갖춰져 있어서 다시 돌아갈 생각이 없습니다."
-    },
-    "hl:zen[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[3].text": {
-      "h": "9dec1045ba05",
-      "t": "Zen이 정말 마음에 들었으면 좋겠는데, 가끔 RAM을 전부 잡아먹어요."
-    },
-    "hl:zen[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[4].text": {
-      "h": "c9f837c67544",
-      "t": "대안으로 Zen 브라우저를 써 보려 했지만 기능이 많이 빠져 있었습니다."
-    },
-    "hl:zen[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/zen:Arc:Compatibility.s": {
       "h": "f20d76e81929",

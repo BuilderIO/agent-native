@@ -4,49 +4,9 @@
       "h": "4fdb620b6f38",
       "t": "SoundCraft im Test: Kann es Audition 2027 ersetzen?"
     },
-    "rev:soundcraft:desc": {
-      "h": "028c6a363336",
-      "t": "SoundCraft ist ein kostenloses Open-Source-Mischstudio, um aus sauberen Stimmen und Musik eine fertige Sendung zu machen. Bei verrauschten Aufnahmen und gemeinsamen Teamsitzungen hat Audition die Nase vorn."
-    },
     "rev:soundcraft:edition": {
       "h": "4a8868dc1fba",
       "t": "Dezember 2026 · SoundCraft 0.21.0 · Get installiert die Webversion"
-    },
-    "rev:soundcraft:v.intro": {
-      "h": "c0e0c7b19325",
-      "t": "SoundCraft eignet sich zum Mischen von Stimmen und Musik nach der Aufnahme. Wenn Sie Pro Tools kennen, werden Sie sich wahrscheinlich sofort zurechtfinden. Von Audacity kommend müssen Sie mit einer Eingewöhnungszeit rechnen."
-    },
-    "rev:soundcraft:v.good[0]": {
-      "h": "f6e58e06ff98",
-      "t": "**Sie bekommen kostenlos ein komplettes Mischpult.** Jede Stimme kann ihren eigenen EQ, De-Esser und Kompressor haben. Stimmen können sich einen Hall teilen, damit sie klingen, als wären sie im selben Raum."
-    },
-    "rev:soundcraft:v.good[1]": {
-      "h": "92ec5e7504cc",
-      "t": "**Auch nach dem Abmischen bleibt alles flexibel.** Sie können Stimme und Musik auch als separate Dateien exportieren, sodass später jemand ein Lied austauschen kann. Die mit dem Mac-Befehlszeilentool exportierten Spuren entsprachen dem Mix vor der Anhebung der Lautheit. Schalten Sie in der App den Maximizer (die Lautheitsregelung) aus, schalten Sie jeweils eine Spur solo und exportieren Sie für jede denselben Zeitabschnitt."
-    },
-    "rev:soundcraft:v.good[2]": {
-      "h": "c9d69c9974ae",
-      "t": "**Die mühsamen Aufgaben können Sie einem KI-Agenten überlassen.** SoundCraft lässt sich mit dem Agenten steuern, den Sie bereits verwenden. Auf GitHub berichtet ein Linux-Toningenieur, dass das in der Praxis bemerkenswert reibungslos funktioniert."
-    },
-    "rev:soundcraft:v.bad[0]": {
-      "h": "8814c6677536",
-      "t": "**Prüfen Sie, ob lange Aufnahmen vollständig sind.** Auf einem Mac gingen in SoundCraft 0.21.0 bei einer fast zweistündigen Aufnahme mit 44.1 kHz in einer 48-kHz-Sitzung unbemerkt die letzten 22 Minuten verloren. Wählen Sie beim Erstellen der Sitzung die Abtastrate der Aufnahme, häufig 44.1 kHz."
-    },
-    "rev:soundcraft:v.bad[1]": {
-      "h": "1424cd928e2d",
-      "t": "**Beginnen Sie vor einem langen Export eine neue Sitzung.** Ein Export einer 30-minütigen Aufnahme brach in einer Browsersitzung, die wir bereits für andere Aufgaben genutzt hatten, mit „audio I/O failed: out of memory“ ab. In einer neuen Sitzung und bei fünf weiteren zeitlich gemessenen Exporten funktionierte es. Die Ursache ist uns nicht bekannt."
-    },
-    "rev:soundcraft:v.bad[2]": {
-      "h": "918bb98e7c96",
-      "t": "**Prüfen Sie den Pegel einer Monostimme.** Unter Linux wandelte Bounce Mix Monoaufnahmen in Stereo um, wobei jede Seite 3 dB leiser war. Wenn Sie die Clips ohne Mischpulteffekte möchten, verwenden Sie stattdessen Export Clips as Files."
-    },
-    "rev:soundcraft:v.bad[3]": {
-      "h": "08ed4c6b2cc2",
-      "t": "**Für die Rauschbereinigung brauchen Sie eine zweite App.** Ein Noise Gate kann die Pausen zwischen Wörtern leiser machen, aber nichts hier erkennt einen Lüfter oder ein Brummen und entfernt es. Bereinigen Sie die Stimme in Audacity und importieren Sie sie anschließend als WAV."
-    },
-    "rev:soundcraft:v.bad[4]": {
-      "h": "318c5cb8b289",
-      "t": "**Sie müssen sich vieles selbst erschließen.** Auf GitHub fand ein Neuling, der Audacity kannte, im Oktober 2026 keine Hilfedateien und die Menüs verwirrend. Die Entwickler bezeichnen das Programm als Pre-Alpha. Bewahren Sie daher Ihre Originalaufnahmen auf."
     },
     "rev:soundcraft:choice": {
       "h": "4adbf35d70bf",
@@ -55,6 +15,74 @@
     "rev:soundcraft:reason": {
       "h": "5f00ed191ff3",
       "t": "SoundCraft ist für den letzten Schliff gedacht: Stimmen ausbalancieren, Musik darunter ausblenden und die gesamte Sendung auf die richtige Lautheit bringen."
+    },
+    "rev:soundcraft:headline": {
+      "h": "ce5a104482fe",
+      "t": "Fühlt sich SoundCraft nach Audition vertraut an?"
+    },
+    "rev:soundcraft:body": {
+      "h": "d7c74617145c",
+      "t": "**Wenn Sie Pro Tools genutzt haben, ja.** SoundCraft ist genauso aufgebaut: mit einer Zeitleiste zum Anordnen und einem separaten Mixer zum Abstimmen.\n\nWenn Sie von Audacity kommen, müssen Sie sich erst einarbeiten. Die Oberfläche wirkt einschüchternd, bis Sie sehen, dass jede Stimme und jedes Musikstück denselben Streifen mit denselben wenigen Bedienelementen hat."
+    },
+    "rev:soundcraft:result": {
+      "h": "2ab7be503dc0",
+      "t": "Mit dem Maximizer können Sie eine leise Folge auf eine festgelegte Lautstärke anheben. Das ist für die meisten Podcasts der letzte Schritt.\n\nSoundCraft zeigt die Lautstärke erst nach dem Export an. Prüfen Sie sie dort und passen Sie sie bei Bedarf noch einmal an."
+    },
+    "rev:soundcraft:snag": {
+      "h": "ba1a336365e5",
+      "t": "**Stimmen Sie die Sitzung auf die Abtastrate Ihrer Aufnahme ab**, sonst kann das Ende einer langen Aufnahme fehlen. Prüfen Sie die Länge, bevor Sie mit dem Bearbeiten beginnen."
+    },
+    "rev:soundcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:soundcraft:tradeoff": {
+      "h": "5df3ab981b80",
+      "t": "SoundCraft eignet sich besser zum Mischen als zum Reparieren.\n\n**Es hat einen De-Esser und ein Noise Gate, aber keine Funktion, die einen Ventilator oder ein Brummen erkennt und entfernt.** Die Agent-Native-Version kann auch nicht über ein Mikrofon aufnehmen. Nehmen Sie daher an anderer Stelle auf und bereinigen Sie die Aufnahme dort."
+    },
+    "rev:soundcraft:takeaway": {
+      "h": "2934548b9793",
+      "t": "**Wählen Sie SoundCraft, wenn Ihre Stimmen bereits sauber aufgenommen sind und Sie den Mix ohne monatliche Kosten genau steuern möchten.** Bewahren Sie die Originalaufnahmen auf, denn die Entwickler bezeichnen das Programm weiterhin als Pre-Alpha.\n\nBleiben Sie bei Audition, wenn Sie verrauschte Aufnahmen retten oder Sitzungen an ein Team weitergeben, das Adobe-Apps nutzt."
+    },
+    "rev:soundcraft:desc": {
+      "h": "028c6a363336",
+      "t": "SoundCraft ist ein kostenloses Open-Source-Mischstudio, um aus sauberen Stimmen und Musik eine fertige Sendung zu machen. Bei verrauschten Aufnahmen und gemeinsamen Teamsitzungen hat Audition die Nase vorn."
+    },
+    "rev:soundcraft:v.intro": {
+      "h": "1b09b9cd6395",
+      "t": "SoundCraft ist ein kostenloses Mischstudio für Podcasts, Erzählformate und Musik. Wählen Sie es, wenn **Ihre Aufnahmen bereits sauber sind** und Sie einen vollwertigen Mixer ohne Abonnement möchten, denn verrauschte Aufnahmen kann es nicht retten."
+    },
+    "rev:soundcraft:v.good[0]": {
+      "h": "f6e58e06ff98",
+      "t": "**Sie bekommen kostenlos ein komplettes Mischpult.** Jede Stimme kann ihren eigenen EQ, De-Esser und Kompressor haben. Stimmen können sich einen Hall teilen, damit sie klingen, als wären sie im selben Raum."
+    },
+    "rev:soundcraft:v.good[1]": {
+      "h": "83f5fa8bf449",
+      "t": "**Auch nach dem Mischen ist nichts festgelegt.** Sie können Stimme und Musik auch als separate Dateien exportieren, damit später jemand ein Lied austauschen kann. Schalten Sie dafür den Maximizer (die Lautstärkeregelung) aus, schalten Sie jeweils eine Spur solo und exportieren Sie für jede denselben Zeitabschnitt."
+    },
+    "rev:soundcraft:v.good[2]": {
+      "h": "90c4ade72054",
+      "t": "**Die mühsamen Aufgaben können Sie einem KI-Agenten überlassen.** SoundCraft lässt sich mit dem Agenten steuern, den Sie bereits nutzen. Ein Toningenieur sagt, das funktioniere bei echter Arbeit erstaunlich reibungslos."
+    },
+    "rev:soundcraft:v.bad[0]": {
+      "h": "9f5727059f93",
+      "t": "**Prüfen Sie, ob lange Aufnahmen vollständig sind.** Wenn die Abtastrate der Sitzung nicht mit der der Aufnahme übereinstimmt, kann SoundCraft das Ende ohne Warnung abschneiden. Wählen Sie beim Erstellen der Sitzung die Abtastrate der Aufnahme, oft 44.1 kHz."
+    },
+    "rev:soundcraft:v.bad[1]": {
+      "h": "121be2b124fc",
+      "t": "**Starten Sie vor einem langen Export eine neue Sitzung.** Bei einem unserer langen Exporte ging in einer Sitzung, die wir bereits für andere Arbeiten genutzt hatten, der Speicher aus. In einer neuen Sitzung lief der Export durch."
+    },
+    "rev:soundcraft:v.bad[2]": {
+      "h": "0889f3629b2b",
+      "t": "**Prüfen Sie den Pegel einer Mono-Stimme.** Bounce Mix hat unsere Mono-Aufnahmen in Stereo umgewandelt und beide Seiten leiser gemacht. Wenn Sie die Clips ohne Mixer-Effekte möchten, verwenden Sie stattdessen Export Clips as Files."
+    },
+    "rev:soundcraft:v.bad[3]": {
+      "h": "08ed4c6b2cc2",
+      "t": "**Für die Rauschbereinigung brauchen Sie eine zweite App.** Ein Noise Gate kann die Pausen zwischen Wörtern leiser machen, aber nichts hier erkennt einen Lüfter oder ein Brummen und entfernt es. Bereinigen Sie die Stimme in Audacity und importieren Sie sie anschließend als WAV."
+    },
+    "rev:soundcraft:v.bad[4]": {
+      "h": "4d2a1517e5b4",
+      "t": "**Sie müssen sich selbst zurechtfinden.** Ein Neuling, der Audacity kannte, fand keine Hilfedateien und war von den Menüs verwirrt. Die Entwickler bezeichnen das Programm als Pre-Alpha. Bewahren Sie deshalb Ihre Originalaufnahmen auf."
     },
     "rev:soundcraft:win.alt": {
       "h": "0b3415852dd3",
@@ -76,53 +104,53 @@
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
-    "rev:soundcraft:headline": {
-      "h": "1613af309c65",
-      "t": "Kann SoundCraft Audition ersetzen?"
-    },
-    "rev:soundcraft:body": {
-      "h": "06053cf38d31",
-      "t": "**SoundCraft eignet sich zum Abmischen eines Podcasts mit Musik, sofern Sie Ihre Arbeit überprüfen.** Der Aufbau erinnert an Pro Tools: eine Timeline zum Anordnen und ein separates Mischpult zum Ausbalancieren. Zunächst wirkt alles einschüchternd. Doch jede Stimme und jedes Musikstück hat denselben Streifen mit denselben wenigen Reglern."
-    },
-    "rev:soundcraft:result": {
-      "h": "4dbab06d711f",
-      "t": "Mit dem Maximizer können Sie eine leise Folge auf eine festgelegte Lautheit anheben. Auf einem Mac hob er eine Folge von −21.5 auf −16 LUFS an. SoundCraft zeigt die Lautheit nach dem Export an. Prüfen Sie sie dort und passen Sie sie bei Bedarf erneut an."
-    },
-    "rev:soundcraft:snag": {
-      "h": "0a740376df8c",
-      "t": "Stimmen Sie die Sitzung auf die Abtastrate Ihrer Aufnahme ab. Auf einem Mac gingen bei einer 115-minütigen Aufnahme mit 44.1 kHz in einer 48-kHz-Sitzung etwa 22 Minuten verloren. In einer Sitzung mit 44.1 kHz blieb die Aufnahme vollständig. Prüfen Sie vor dem Bearbeiten die Länge."
-    },
-    "rev:soundcraft:comparison": {
-      "h": "5697d03daef4",
-      "t": "Funktionen"
-    },
-    "rev:soundcraft:tradeoff": {
-      "h": "95c6cc78cd33",
-      "t": "SoundCraft kann besser mischen als Störgeräusche beheben. **Es hat einen De-Esser und ein Noise Gate, aber nichts, das einen Lüfter oder ein Brummen erkennt und entfernt.** Die Agent-Native-Version kann außerdem nicht über ein Mikrofon aufnehmen. Nehmen Sie daher anderswo auf und bereinigen Sie die Aufnahme dort."
-    },
-    "rev:soundcraft:takeaway": {
-      "h": "fa16e34bb2e5",
-      "t": "**Wählen Sie SoundCraft, wenn Ihre Stimmen bereits sauber sind und Sie den Mix ohne monatliche Kosten genau steuern möchten.** Bewahren Sie die Originalaufnahmen auf, denn die Entwickler bezeichnen das Programm weiterhin als Pre-Alpha. Bleiben Sie bei Audition, wenn Sie verrauschte Aufnahmen bereinigen oder Sitzungen an ein Team weitergeben, das Adobe-Apps verwendet."
-    },
     "rev:soundcraft:perf": {
-      "h": "d405afa48f46",
-      "t": "Beim Begrenzen und Exportieren einer halbstündigen Aufnahme dauert es in SoundCraft länger: etwa 49 Sekunden, gegenüber jeweils etwa sieben Sekunden in Audition und Audacity. Das Öffnen der halbstündigen Aufnahme dauerte in Audition etwa 2.5 Sekunden, in SoundCraft 2.8 und in Audacity 3.2. Das Mischen von 12 zweiminütigen Spuren dauerte in Audacity etwa 2.8 Sekunden, in Audition 3.2 und in SoundCraft 4.7."
+      "h": "66a9a48f2774",
+      "t": "**Bei Audition und Audacity müssen Sie weniger warten, bis eine lange Aufnahme exportiert ist.** Das Abmildern der Spitzen in einer halbstündigen Aufnahme und das Speichern dauerten bei beiden etwa sieben Sekunden, bei SoundCraft etwa 49 Sekunden. Diese Pause fällt bei jedem erneuten Export an.\n\nDas Öffnen einer langen Aufnahme und das Mischen eines Dutzends kurzer Spuren dauerten bei allen drei Programmen nur wenige Sekunden. Diese Aufgaben geben also nicht den Ausschlag. Nur diese Aufgaben haben wir gemessen."
     },
     "rev:soundcraft:method[0][0]": {
       "h": "e4a17394e0c9",
       "t": "Die 20 Aufnahmen sind fünfsekündige Ausschnitte aus einer öffentlichen Sammlung für die Forschung zur Geräuscherkennung. Alle 20 Aufnahmen, die wir in der Webversion bearbeitet haben, ließen sich in Audition mit den erhaltenen Änderungen öffnen."
     },
     "rev:soundcraft:method[1][0]": {
-      "h": "69485c46265b",
-      "t": "Auf einem Mac mischten wir sechs Clips mit der Stimme eines Sprechers und drei Musikstücke. Die separaten Dateien für Stimme und Musik erstellten wir mit dem Befehlszeilentool von SoundCraft. Unter Linux testeten wir Bounce Mix mit 20 Mono-Feldaufnahmen."
+      "h": "c1968d36ea26",
+      "t": "Auf einem Mac haben wir sechs Clips mit der Stimme einer Sprecherin und drei Musikstücke gemischt. Die separaten Sprach- und Musikdateien haben wir mit dem Befehlszeilen-Tool von SoundCraft erstellt. Sie entsprachen dem Mix vor der Anhebung der Lautstärke."
     },
     "rev:soundcraft:method[2][0]": {
-      "h": "fdcf98a7e84f",
-      "t": "In der Webversion von SoundCraft (0.21.0) machten wir jeweils eine Sekunde von 20 kurzen Monoaufnahmen um 3 dB leiser. Wir verwendeten Export Clips as Files und öffneten die WAV-Kopien in Audition. Den Klang haben wir nicht nach Gehör beurteilt."
+      "h": "46be9d89b39b",
+      "t": "Der Maximizer hob die Lautstärke dieses Mixes von −21.5 auf −16 LUFS an. Da noch ein Clip ausgewählt war, exportierte der Mac nur diesen Clip."
     },
     "rev:soundcraft:method[3][0]": {
-      "h": "14c4bdad07f2",
-      "t": "In Audition selbst nahmen wir dieselbe Änderung an denselben 20 Aufnahmen vor: eine Sekunde um 3 dB absenken, als WAV speichern, schließen und erneut öffnen. Alle 20 behielten die Änderung um 3 dB bei, und außerhalb der bearbeiteten Sekunde änderte sich nichts. Getestet wurde nur eine Art der Bearbeitung kurzer Monoaufnahmen. Daraus lassen sich keine Aussagen zu Mehrspurprojekten, Effekten, Stereo oder langen Dateien ableiten. KI-Modelle bewerteten Bilder der Wellenform, nicht den Klang, und niemand hörte sich die Dateien an. Eine Datei bestand den Test mit zwei von drei Stimmen."
+      "h": "c51abb52e28e",
+      "t": "Die Aufnahme, bei der das Ende fehlte, war 115 Minuten lang und hatte eine Abtastrate von 44.1 kHz. In einer 48 kHz-Sitzung auf einem Mac ließ SoundCraft 0.21.0 sowohl in der App als auch im Befehlszeilen-Tool etwa 22 Minuten weg."
+    },
+    "rev:soundcraft:method[4][0]": {
+      "h": "0c00f238fc75",
+      "t": "Ein Export einer 30-minütigen Aufnahme brach in einer Browser-Sitzung, die wir bereits für andere Arbeiten genutzt hatten, mit „audio I/O failed: out of memory“ ab. In einer neuen Sitzung und bei fünf weiteren zeitlich gemessenen Exporten funktionierte es. Die Ursache kennen wir nicht."
+    },
+    "rev:soundcraft:method[5][0]": {
+      "h": "c6bb1fe7b589",
+      "t": "Unter Linux haben wir Bounce Mix mit 20 Mono-Feldaufnahmen getestet. Beide Seiten waren danach jeweils 3 dB leiser."
+    },
+    "rev:soundcraft:method[6][0]": {
+      "h": "75563a28c986",
+      "t": "In der Webversion von SoundCraft (0.21.0) haben wir bei 20 kurzen Mono-Aufnahmen jeweils eine Sekunde um 3 dB leiser gemacht. Wir haben Export Clips as Files verwendet und die WAV-Kopien in Audition geöffnet."
+    },
+    "rev:soundcraft:method[7][0]": {
+      "h": "211bd09bb43d",
+      "t": "Wir haben den Klang nicht nach Gehör beurteilt."
+    },
+    "rev:soundcraft:method[8][0]": {
+      "h": "f37e5c8a13b5",
+      "t": "In Audition haben wir dieselbe Änderung an denselben 20 Aufnahmen vorgenommen: eine Sekunde um 3 dB leiser gestellt, als WAV gespeichert, geschlossen und erneut geöffnet. Alle 20 behielten die Änderung um 3 dB bei. Außerhalb der bearbeiteten Sekunde hatte sich nichts geändert."
+    },
+    "rev:soundcraft:method[9][0]": {
+      "h": "f6331a7600aa",
+      "t": "Das ist eine einzelne Art der Bearbeitung an kurzen Mono-Aufnahmen. Daraus lässt sich nichts über Mehrspurprojekte, Effekte, Stereo oder lange Dateien ableiten. KI-Modelle haben Bilder der Wellenform beurteilt, nicht den Klang, und niemand hat sich die Dateien angehört."
+    },
+    "rev:soundcraft:method[10][0]": {
+      "h": "ce1ab733cb63",
+      "t": "Eine Datei bestand mit zwei von drei Stimmen."
     },
     "rev:soundcraft:cred[0].text": {
       "h": "cba01306d651",
@@ -193,8 +221,8 @@
       "t": "Kann SoundCraft Musik unter einer Stimme ausblenden?"
     },
     "rev:soundcraft:story:music-under-voice.body": {
-      "h": "a91ac472a310",
-      "t": "**Ja, und Sie sehen alle Fades der Sendung gleichzeitig.** Die Lautstärke der Musik wird als Linie dargestellt. Wenn Sie einen Punkt darauf verschieben, ändert sich der Fade. **Heben Sie vor dem Export der gesamten Sendung die Auswahl auf.** Wenn auf dem Mac noch ein Clip ausgewählt ist, exportiert SoundCraft nur diesen Clip."
+      "h": "e6e74ffbe69e",
+      "t": "**Ja, und Sie können alle Überblendungen in der Sendung auf einmal sehen.** Die Lautstärke der Musik wird als Linie dargestellt. Wenn Sie einen Punkt darauf verschieben, verändert sich die Überblendung.\n\n**Heben Sie die Auswahl auf, bevor Sie die ganze Sendung exportieren.** Ist noch ein Clip ausgewählt, exportiert SoundCraft nur diesen Clip."
     },
     "rev:soundcraft:story:music-under-voice.img[0].alt": {
       "h": "2cbea8efae76",
@@ -217,8 +245,8 @@
       "t": "Kann SoundCraft einen Podcast auf die richtige Lautheit bringen?"
     },
     "rev:soundcraft:story:podcast-loudness.body": {
-      "h": "641565ed7992",
-      "t": "**Ja, aber Sie müssen selbst nachprüfen.** Legen Sie den Maximizer auf die Masterspur und senken Sie seinen Schwellenwert, um die Folge lauter zu machen. SoundCraft zeigt die Lautheit nach dem Export an. Prüfen Sie den fertigen Mix und passen Sie ihn bei Bedarf erneut an."
+      "h": "5fcdfbb6bd67",
+      "t": "**Ja, aber Sie müssen das Ergebnis selbst prüfen.** Fügen Sie den Maximizer zur Master-Spur hinzu und senken Sie seinen Schwellenwert, um die Folge lauter zu machen.\n\nSoundCraft zeigt die Lautstärke erst nach dem Export an. Prüfen Sie also den fertigen Mix und passen Sie ihn bei Bedarf erneut an."
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
       "h": "2618d6e9b2c5",
@@ -241,8 +269,8 @@
       "t": "Kommt SoundCraft mit langen Aufnahmen zurecht?"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "770f424d8c13",
-      "t": "**Ja, wenn die Sitzung dieselbe Abtastrate wie die Aufnahme hat.** Andernfalls kann das Ende ohne Warnung fehlen. Auf einem Mac gingen in einer Sitzung mit 48 kHz bei einer fast zwei Stunden langen Aufnahme mit 44,1 kHz die letzten 22 Minuten verloren, sowohl in der App als auch im Kommandozeilen-Tool. In einer Sitzung mit 44,1 kHz blieb die Aufnahme vollständig erhalten. Prüfen Sie die Abtastrate, bevor Sie ein langes Interview importieren, und kontrollieren Sie anschließend die Länge."
+      "h": "b07c0b1e778e",
+      "t": "**Ja, wenn die Abtastrate der Sitzung mit der der Aufnahme übereinstimmt.** Andernfalls kann das Ende ohne Warnung fehlen.\n\nBei unserer fast zweistündigen Aufnahme fehlten in einer Sitzung mit anderer Abtastrate die letzten 22 Minuten. Bei übereinstimmenden Abtastraten wurde die gesamte Aufnahme geladen.\n\nPrüfen Sie die Abtastrate, bevor Sie ein langes Interview importieren, und kontrollieren Sie anschließend die Länge."
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",
@@ -269,8 +297,8 @@
       "t": "Kann SoundCraft meinen Podcast aufnehmen?"
     },
     "rev:soundcraft:qa[1][1]": {
-      "h": "5035ec2cb73b",
-      "t": "**Die Agent-Native-Version kann kein Mikrofon verwenden.** Die Desktop-Version von der eigenen Website kann das. Oder nehmen Sie mit Audacity auf, das ebenfalls kostenlos ist, und importieren Sie die Datei anschließend."
+      "h": "23a12a53d5d4",
+      "t": "**Die Agent-Native-Version kann kein Mikrofon verwenden.** Die Desktop-Version von der eigenen Website kann es.\n\nSie können auch in Audacity aufnehmen, das ebenfalls kostenlos ist, und die Datei anschließend übertragen."
     },
     "rev:soundcraft:qa[1][2]": {
       "h": "67c2b372a461",
@@ -281,8 +309,8 @@
       "t": "Kann SoundCraft meine Plug-ins ausführen?"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "9680586322ea",
-      "t": "**Plug-ins sind in der Agent-Native-Version nicht verifiziert.** Auf dem Test-Mac waren keine VST3- oder CLAP-Plug-ins installiert, daher ist nicht bekannt, ob sie geladen werden. Die Desktop-App dokumentiert die Unterstützung für VST3, CLAP und Audio Units. Testen Sie Wiedergabe und einen kurzen Export, bevor Sie sich auf ein Plug-in verlassen."
+      "h": "c2d2dff4e801",
+      "t": "**Laut der Dokumentation sollte die Desktop-App von der eigenen Website VST3, CLAP und Audio Units unterstützen.** In der Agent-Native-Version haben wir keine davon ausprobiert.\n\nPrüfen Sie die Wiedergabe und einen kurzen Export, bevor Sie sich auf ein Plug-in verlassen."
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
@@ -305,8 +333,8 @@
       "t": "Kann ich mit SoundCraft auch Musik machen?"
     },
     "rev:soundcraft:qa[4][1]": {
-      "h": "8c8aa332a5bf",
-      "t": "**Ja.** Die App enthält zwei Synthesizer und einen Sampler. Der Mod „Strum chords“ lässt steif klingende Akkorde so klingen, als wären sie von Hand gespielt. „Select“ wechselt bei jeder zweiten Note den Anschlag, damit Sie den Klang weicher gestalten können."
+      "h": "702222e5b861",
+      "t": "**Ja.** Zwei Synthesizer und ein Sampler sind enthalten.\n\nDer Strum chords Mod lässt steif klingende Akkorde so klingen, als wären sie von Hand gespielt. Select wechselt bei jeder zweiten Note den Anschlag, damit Sie den Klang weicher gestalten können."
     },
     "rev:soundcraft:qa[4][2]": {
       "h": "375e5c73ef13",
@@ -325,8 +353,8 @@
       "t": "Bewegen Sie in SoundCraft den Fader während der Wiedergabe der Sendung, um Lautstärkeänderungen aufzunehmen."
     },
     "rev:soundcraft:note:wav-mix": {
-      "h": "49855760f303",
-      "t": "Unter Linux machte „Bounce Mix“ in SoundCraft aus Mono-Aufnahmen Stereo-Dateien, wobei beide Kanäle 3 dB leiser waren."
+      "h": "4ca2bea9f1d7",
+      "t": "SoundCrafts Bounce Mix hat Mono-Aufnahmen in Stereo umgewandelt. Beide Seiten waren danach jeweils 3 dB leiser."
     },
     "rev:soundcraft:note:mp3": {
       "h": "e9d4cb20b624",
@@ -373,20 +401,20 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "d405afa48f46",
-      "t": "Wenn Sie in SoundCraft eine halbstündige Aufnahme begrenzen und exportieren, müssen Sie mit einer längeren Wartezeit rechnen: etwa 49 Sekunden, gegenüber etwa sieben Sekunden bei Audition und Audacity. Das Öffnen der halbstündigen Aufnahme dauerte in Audition etwa 2,5 Sekunden, in SoundCraft 2,8 und in Audacity 3,2 Sekunden. Das Mischen von 12 zweiminütigen Spuren dauerte in Audacity etwa 2,8 Sekunden, in Audition 3,2 und in SoundCraft 4,7 Sekunden."
+      "h": "66a9a48f2774",
+      "t": "**Bei Audition und Audacity müssen Sie weniger warten, bis eine lange Aufnahme exportiert ist.** Das Abmildern der Spitzen in einer halbstündigen Aufnahme und das Speichern dauerten bei beiden etwa sieben Sekunden, bei SoundCraft etwa 49 Sekunden. Diese Pause fällt bei jedem erneuten Export an.\n\nDas Öffnen einer langen Aufnahme und das Mischen eines Dutzends kurzer Spuren dauerten bei allen drei Programmen nur wenige Sekunden. Diese Aufgaben geben also nicht den Ausschlag. Nur diese Aufgaben haben wir gemessen."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
       "t": "Medianzeiten für drei Aufgaben mit einer halbstündigen Aufnahme und zwölf kurzen Spuren, jeweils fünf Durchläufe · 25.–26. Dezember 2026"
     },
     "orig:audition:perf.method": {
-      "h": "8a33e6697b18",
-      "t": "Wir haben die Apps auf drei Mac minis desselben Modells gemessen (M4, 16 GB Arbeitsspeicher, macOS 26.6.2): Adobe Audition 27.0.1, Audacity 4.0.2 und SoundCraft 0.21.0 in Chrome, jeweils eine App pro Gerät. Jede App führte jede Aufgabe fünfmal aus; gewertet wurde die mittlere Zeit. Die Hauptauswertung verwendet bei allen drei Apps das Ende, das der Timer selbst erfasst: Er stoppt, wenn sich das Bild nicht mehr verändert oder die Datei fertig ist. Pro Aufgabe werden jeder App 0,1 Sekunden ohne Abzug gutgeschrieben. Eine Aufgabe wird nur gewertet, wenn mindestens eine App eine Sekunde oder länger brauchte. Eine separate Person prüfte die Bilder, ohne die Zeiten zu kennen, und bestätigte, wann unser Timer stoppte. Wir addieren die Wartezeiten der App. Beim Öffnen beginnt die Messung mit dem ersten Klick auf das Menü File und endet, wenn die gesamte Wellenform angezeigt wird; dabei werden zwei Klicks gewertet. Beim Begrenzen beginnt sie mit der Auswahl der gesamten Aufnahme, läuft über den Limiter und die Exportfenster und endet, wenn die neue WAV-Datei vollständig geschrieben ist. Beim Mischen beginnt sie mit dem ersten Klick auf das Menü File und endet, wenn die neue Datei vollständig geschrieben ist. Das Importieren und Ausrichten der Spuren wird nicht mitgezählt, ebenso wenig die Zeit fürs Tippen oder Bewegen des Zeigers. Die Aufnahme ist eine 30 Minuten lange Stereo-WAV-Datei mit 518 MB, 48 kHz und 24 Bit. Für den Mix werden 12 Stereo-WAV-Dateien mit je 35 MB verwendet."
+      "h": "5d050d6866f1",
+      "t": "Wir haben die Apps auf drei Mac minis desselben Modells gemessen (M4, 16 GB Arbeitsspeicher, macOS 26.6.2): Adobe Audition 27.0.1, Audacity 4.0.2 und SoundCraft 0.21.0 in Chrome, jeweils eine App pro Gerät. Jede App führte jede Aufgabe fünfmal aus. Gewertet wurde die mittlere Zeit. Für alle drei Apps verwendet die Hauptgrafik das Ende, das der Timer selbst ermittelt: Die Messung endet, wenn sich das Bild nicht mehr verändert oder die Datei vollständig geschrieben ist. Pro Aufgabe erhält jede App eine Zehntelsekunde ohne Abzug. Eine Aufgabe zählt nur, wenn mindestens eine App dafür eine Sekunde oder länger brauchte. Wir addieren die Wartezeiten der App. Beim Öffnen läuft die Messung vom ersten Klick auf das Menü File bis zur vollständigen Anzeige der Wellenform und umfasst zwei Klicks. Beim Begrenzen läuft sie von der Auswahl der gesamten Aufnahme über den Limiter und die Exportfenster bis zum vollständigen Schreiben der neuen WAV-Datei. Beim Mischen läuft sie vom ersten Klick auf das Menü File bis zum vollständigen Schreiben der neuen Datei. Das Importieren und Ausrichten der Spuren wird nicht mitgezählt, ebenso wenig die Zeit zum Tippen oder Bewegen des Zeigers. Die Aufnahme ist eine Stereo-WAV-Datei mit einer Länge von 30 Minuten, 518 MB, 48 kHz und 24 Bit. Der Mix besteht aus 12 Stereo-WAV-Dateien mit jeweils 35 MB."
     },
     "orig:audition:perf.limits": {
-      "h": "0a6ec6e6be20",
-      "t": "Die Hauptauswertung verwendet bei allen drei Apps das Ende, das der Timer selbst erfasst. Eine zweite Auswertung mit nachweislich verwendeten Ausnahmen für die macOS-Dialogfenster „Öffnen“ und „Sichern“ ergibt dieselben Buchstaben und dieselbe schnellste App für jede Aufgabe (Audition 97.7, A; Audacity 94.1, A; SoundCraft 43.3, D). Bei Audacity ließ sich die Ausnahme für die Schritte Begrenzen und Mischen nicht prüfen; dort wird das Timer-Ende verwendet. Audition und Audacity liegen beim Begrenzen weniger als 0.03 Sekunden auseinander (6.93 gegenüber 6.95 Sekunden), daher benennen wir dort keine schnellere App. Wäre ein Gerät um 5 % schneller oder langsamer, läge Audacitys Wert zwischen 87.2 (B) und 95.9 (A), während Audition bei A (92.1 bis 100) und SoundCraft bei D (39.2 bis 47.4) bliebe. Wenn ein beliebiger Durchlauf ausgelassen wird, bleiben alle drei Buchstaben unverändert. In Audition beantwortete unser Skript während der Durchläufe die kurzen Prüfungen auf dem Bildschirm, ohne Bilder zu öffnen. Danach verglichen wir die Bilder aller Durchläufe anhand der Pixelanzahl mit den Übungsdurchläufen. Eine unabhängige Person prüfte außerdem die fertigen Aufgabenbilder und Speicherschritte aus allen fünf Durchläufen; es gab keine Fehler. Audition brauchte in Durchlauf 5 zum Öffnen 5.38 Sekunden und zum Mischen 6.51 Sekunden, sowie in Durchlauf 1 zum Begrenzen 8.96 Sekunden; gewertet wird die mittlere Zeit. Der Limiter war in allen drei Apps zuvor auf −6 dB eingestellt. SoundCraft importierte die Aufnahme in eine leere Sitzung; Audition und Audacity öffneten sie direkt. Vor der Bewertung werden SoundCraft für die Aufgabe Begrenzen und für das Mischen jeweils 0.11 Sekunden hinzugerechnet. Das Fortschrittszeichen verschwindet kurz bevor das Speicherfenster erscheint; unser Timer beobachtet dieses Zeichen. Das haben wir vor dem ersten Übungsdurchlauf festgelegt. Die Tabelle zeigt die gemessenen Zeiten. SoundCrafts D ist größtenteils auf die Aufgabe Begrenzen zurückzuführen. Ohne diese Aufgabe würde die App 75.5 Punkte und damit ein B erhalten. Ein Audacity-Durchlauf wurde vor den gewerteten Durchläufen verworfen: Unsere eigene Prüfung des Ausgabeordners stoppte ihn, bevor die Eingabe begann. Bei Audition und SoundCraft wurde kein Durchlauf verworfen, und keine der drei Apps stürzte während eines gewerteten Durchlaufs ab."
+      "h": "721341ea8c79",
+      "t": "Beim Begrenzen liegen Audition und Audacity nur 0.03 Sekunden auseinander (6.93 gegenüber 6.95 Sekunden). Daher nennen wir hier keine App als schneller. Wäre ein Gerät 5 % schneller oder langsamer, läge Audacitys Wert zwischen 87.2 (B) und 95.9 (A). Audition bliebe bei A (92.1 bis 100) und SoundCraft bei D (39.2 bis 47.4). In allen drei Apps war der Limiter vorher auf −6 dB eingestellt. SoundCraft importierte die Aufnahme in eine leere Sitzung. Audition und Audacity öffneten sie direkt. Vor der Bewertung rechnen wir bei SoundCraft für die Aufgaben Begrenzen und Mischen jeweils 0.11 Sekunden hinzu. Das Fortschrittszeichen verschwindet kurz vor dem Erscheinen des Speicherfensters, und unser Timer misst dieses Zeichen. Die Tabelle zeigt die gemessenen Zeiten. SoundCrafts D geht hauptsächlich auf die Aufgabe Begrenzen zurück. Ohne diese Aufgabe käme es auf 75.5, also auf B."
     },
     "orig:audition:perf.evidence": {
       "h": "807d499e54d6",

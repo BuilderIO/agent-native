@@ -4,10 +4,6 @@
       "h": "c9403486a40c",
       "t": "OpenPencil 리뷰 2027: Figma를 대체할 수 있을까요?"
     },
-    "rev:openpencil:desc": {
-      "h": "c17bf64a2726",
-      "t": "OpenPencil은 Mac, Windows, Linux 및 브라우저에서 로컬 Figma(.fig) 파일을 무료로 열고 저장할 수 있습니다. 클릭 가능한 여러 화면 프로토타입, Figma 플러그인, 팀 공유 라이브러리는 지원하지 않습니다."
-    },
     "rev:openpencil:edition": {
       "h": "c4815e2d0f82",
       "t": "2026년 12월 · OpenPencil 0.18.0 데스크톱 앱에서 파일을 확인했습니다. Get을 선택하면 Agent-Native 안에 웹 버전이 설치됩니다."
@@ -15,38 +11,6 @@
     "rev:openpencil:intro": {
       "h": "8b033493b835",
       "t": "Figma를 사용해 봤다면 왼쪽의 레이어와 오른쪽의 선택 항목 설정이 익숙하실 거예요. 계정 없이 로컬 .fig 파일을 편집할 수 있지만, 수정본을 보내기 전에 Figma에서 결과를 확인하세요."
-    },
-    "rev:openpencil:v.intro": {
-      "h": "bf24575fffbc",
-      "t": "OpenPencil은 Mac, Windows, Linux 및 브라우저에서 사용할 수 있는 무료 디자인 앱입니다. **다른 사람이 보낸 디자인을 확인하거나 조금 수정하고 내보낼 때 유용합니다.** 흐름을 발표하거나 디자인 시스템을 구축할 때는 한계가 느껴집니다."
-    },
-    "rev:openpencil:v.good[0]": {
-      "h": "2e74626fb2d1",
-      "t": "**변환 과정이 필요하지 않습니다.** OpenPencil은 Figma 형식으로 바로 작업합니다. 원본과 수정본을 따로 보관하려면 Save As를 사용하세요."
-    },
-    "rev:openpencil:v.good[1]": {
-      "h": "3962e0080901",
-      "t": "**오프라인으로 작업할 수 있습니다.** 로그인하지 않아도 로컬 디자인을 편집할 수 있습니다."
-    },
-    "rev:openpencil:v.good[2]": {
-      "h": "94a7ca1bbdb9",
-      "t": "**AI는 선택 사항입니다.** OpenPencil 가이드에 따르면 유료 AI 키를 직접 사용하거나 데스크톱 앱에서 ChatGPT 요금제를 사용할 수 있습니다. 두 방법은 직접 사용해 보지 않았으며, AI 채팅을 꺼둘 수도 있습니다."
-    },
-    "rev:openpencil:v.bad[0]": {
-      "h": "eefa05c197f1",
-      "t": "**고객이 여러 화면으로 된 흐름을 클릭하며 살펴볼 수는 없습니다.** 화면 간 프로토타입 링크는 아직 지원하지 않습니다. 메뉴나 스위치 같은 단일 컴포넌트는 미리보기에서 반응하고 슬라이드는 발표할 수 있지만, 둘 다 Figma나 FigCraft처럼 클릭 가능한 프로토타입을 대신하지는 못합니다."
-    },
-    "rev:openpencil:v.bad[1]": {
-      "h": "ed1b2b55ca51",
-      "t": "**최종 승인 전에 Figma에서 디자인을 확인하세요.** 확인할 수 있었던 파일 11개는 모두 OpenPencil에서 다르게 보였습니다. 수정한 부분을 제외하면, 반환된 사본 20개 중 19개는 Figma에서 원본과 일치했습니다."
-    },
-    "rev:openpencil:v.bad[2]": {
-      "h": "4f602d07b041",
-      "t": "**이미지가 누락될 수 있습니다.** 한 디자인에서 OpenPencil은 이미지 두 개를 회색 상자로 표시하고 Figma 로고를 누락했습니다. 다른 파일에서는 자전거를 탄 사람 다섯 명을 검은 실루엣으로 표시했지만, FigCraft에서는 색이 있는 셔츠가 보였습니다."
-    },
-    "rev:openpencil:v.bad[3]": {
-      "h": "f528596f722c",
-      "t": "**디자인 시스템을 구축하려면 추가 작업이 필요합니다.** 디자인 전체에서 텍스트를 찾아 바꾸거나 새 텍스트 및 색상 스타일을 만들 수 없습니다. Figma 공유 라이브러리에도 연결되지 않습니다."
     },
     "rev:openpencil:choice": {
       "h": "476a80ef216b",
@@ -56,25 +20,13 @@
       "h": "345214d188ce",
       "t": "OpenPencil은 Figma 파일 사본을 편집할 때 유용합니다. 클릭 가능한 프로토타입과 팀 공유 라이브러리는 Figma에서 계속 사용하세요."
     },
-    "rev:openpencil:slides[0].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기 버튼을 누르면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 Undo를 선택하면 주황색이 다시 표시됩니다."
-    },
-    "rev:openpencil:slides[0].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기 버튼을 누르면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 Undo를 선택하면 주황색이 다시 표시됩니다."
-    },
-    "rev:openpencil:slides[1].alt": {
-      "h": "465b3d864ef8",
-      "t": "캔버스에 전시 프로그램, 포스터, 티켓 디자인이 나란히 있는 OpenPencil 화면입니다. 모두 호쿠사이의 후지산 판화를 보여 줍니다. 왼쪽에는 페이지와 레이어가, 오른쪽에는 디자인 설정이 있습니다."
-    },
     "rev:openpencil:headline": {
       "h": "c0a022bbf5d6",
       "t": "Figma에서 전환하면 무엇이 달라지나요?"
     },
     "rev:openpencil:body": {
-      "h": "dbdec9bd46d3",
-      "t": "**기존 디자인을 편집하는 일은 디자인 시스템을 처음부터 만드는 것보다 쉽습니다.** 파일에 있는 기존 스타일은 계속 작동하고 변수로 색상과 크기를 지정할 수 있지만, 아직 새 텍스트나 색상 스타일을 만들 수는 없습니다."
+      "h": "053838e24f42",
+      "t": "**왼쪽의 레이어와 오른쪽의 선택 설정은 익숙하게 느껴질 거예요.** 기존 스타일을 재사용하고 색상과 크기의 변수를 설정할 수 있지만, 새 텍스트 스타일이나 색상 스타일은 만들 수 없어요."
     },
     "rev:openpencil:result": {
       "h": "bbba2aaca188",
@@ -93,16 +45,64 @@
       "t": "자동 레이아웃, 컴포넌트, 변수는 문서에 안내되어 있지만 **화면 간 프로토타입 링크는 아직 지원하지 않습니다.** Agent-Native 버전에는 라이브 룸과 호스팅 라이브러리도 없습니다."
     },
     "rev:openpencil:takeaway": {
-      "h": "d97a37dc8957",
-      "t": "**주로 디자인을 검토하거나 조금 수정하고 이미지를 내보낸다면 OpenPencil로 전환해 보세요.** 계정 없이 로컬 Figma 파일에서 작업할 수 있습니다. **프로토타입을 발표하거나 플러그인을 이용하거나 팀 라이브러리를 공유한다면 Figma를 계속 사용하세요.**"
+      "h": "2114e5e4727b",
+      "t": "**계정 없이 로컬 Figma 파일을 간단히 수정하고 내보내려면 OpenPencil을 선택하세요.** 프로토타입, 플러그인, 공유 라이브러리를 사용하려면 Figma를 계속 이용하세요."
     },
     "rev:openpencil:feedback": {
       "h": "8d80afced0d4",
       "t": "한 사용자는 Figma 대신 OpenPencil을 사용합니다. 다른 사용자는 스케치할 때 느리다고 했습니다."
     },
+    "rev:openpencil:desc": {
+      "h": "5f707b0a6ba1",
+      "t": "OpenPencil에서는 로컬 Figma 파일을 무료로 편집할 수 있어요. 디자인을 수정할 때 어떻게 작동하는지, 프로토타입, 플러그인, 팀 라이브러리가 없으면 어떤 점이 아쉬운지 알아보세요."
+    },
+    "rev:openpencil:v.intro": {
+      "h": "2cd18e4ba8e3",
+      "t": "**누군가 확인하거나 조금 수정하거나 내보내 달라며 Figma 파일을 보내면 OpenPencil이 유용해요.** 사용자 흐름을 발표하거나 디자인 시스템을 만들 때는 한계를 느낄 수 있어요."
+    },
+    "rev:openpencil:v.good[0]": {
+      "h": "0d04df1d7c84",
+      "t": "**변환할 필요가 없어요.** Save As를 사용해 수정 내용을 별도의 Figma 파일로 저장하세요."
+    },
+    "rev:openpencil:v.good[1]": {
+      "h": "3962e0080901",
+      "t": "**오프라인으로 작업할 수 있습니다.** 로그인하지 않아도 로컬 디자인을 편집할 수 있습니다."
+    },
+    "rev:openpencil:v.good[2]": {
+      "h": "f02c1a7063d4",
+      "t": "**AI는 선택 사항이에요.** OpenPencil에는 유료 서비스 키와 ChatGPT 데스크톱 연결 옵션이 있지만, 어느 쪽도 사용해 보지는 않았어요."
+    },
+    "rev:openpencil:v.bad[0]": {
+      "h": "de9dfadb5c0e",
+      "t": "**고객이 흐름을 직접 클릭해 볼 수는 없어요.** 미리 보기에서는 토글과 메뉴가 반응하고 슬라이드를 발표할 수도 있지만, 전체 화면을 연결하려면 Figma나 FigCraft를 사용하세요."
+    },
+    "rev:openpencil:v.bad[1]": {
+      "h": "f0fe77ad58ae",
+      "t": "**최종 확인 전에 Figma에서 디자인을 점검하세요.** OpenPencil에서 다르게 보였던 파일이 Figma에서는 제대로 보이는 경우가 많았어요."
+    },
+    "rev:openpencil:v.bad[2]": {
+      "h": "d64ee0e8e0ae",
+      "t": "**이미지가 사라지거나 색이 빠질 수 있어요.** 한 디자인에서는 회색 상자 두 개와 Figma 로고가 사라졌고, 다른 디자인에서는 FigCraft에서 색깔 있는 셔츠를 입고 있던 자전거 타는 사람 다섯 명이 검은 실루엣으로 보였어요."
+    },
+    "rev:openpencil:v.bad[3]": {
+      "h": "643f6375dcd1",
+      "t": "**디자인 시스템을 만들려면 추가 작업이 필요해요.** 디자인 전체의 텍스트를 바꾸거나 새 텍스트 스타일과 색상 스타일을 만들 수 없고, Figma 라이브러리에 연결할 수도 없어요."
+    },
+    "rev:openpencil:slides[0].alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기 버튼을 누르면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 Undo를 선택하면 주황색이 다시 표시됩니다."
+    },
+    "rev:openpencil:slides[0].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기 버튼을 누르면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 Undo를 선택하면 주황색이 다시 표시됩니다."
+    },
+    "rev:openpencil:slides[1].alt": {
+      "h": "128fbccdb97e",
+      "t": "캔버스에 전시 프로그램, 포스터, 티켓 디자인 세 개를 나란히 배치한 OpenPencil 화면. 모두 호쿠사이의 후지산 판화를 보여 줍니다. 선택 사항인 Export sets 모드는 오른쪽에 PNG 1×, 2×, 3× 및 SVG 버튼을 추가합니다."
+    },
     "rev:openpencil:perf": {
-      "h": "7b69ff45fc48",
-      "t": "FigCraft는 대형 디자인을 약 1.5초 만에 열었고, OpenPencil은 약 12.6초가 걸렸습니다. 페이지의 모든 항목을 복사하는 데 FigCraft는 0.6초, OpenPencil은 4.5초가 걸렸습니다. 프레임 하나를 큰 PNG로 내보내는 데는 각각 1.2초와 2초가 걸렸습니다. 큰 파일을 열 때 차이가 가장 잘 느껴집니다. 레이어가 9,704개인 디자인 하나로 측정했으므로 작은 파일에서는 속도 차이가 훨씬 적을 수 있습니다. FigCraft는 대여한 Mac에 복사해 브라우저에서 실행했기 때문에 웹 앱 로딩 시간은 측정에 포함되지 않았습니다. Figma와 Agent-Native Design은 이번 테스트에 포함하지 않았습니다."
+      "h": "366dd32ef431",
+      "t": "하루 종일 큰 파일을 번갈아 작업한다면 **파일을 열 때 FigCraft가 시간을 가장 많이 아껴 줘요**. 저희 디자인은 FigCraft에서 약 1.5초, OpenPencil에서 12.6초 만에 열렸어요.\n\nFigCraft는 페이지 복사도 더 빨랐지만, PNG 내보내기에서는 차이가 더 작았어요. 이 테스트에는 Figma와 Agent-Native Design이 포함되지 않았어요."
     },
     "rev:openpencil:method[0][0]": {
       "h": "30bef1721906",
@@ -141,8 +141,8 @@
       "t": "Figma의 MCP 가이드"
     },
     "rev:openpencil:method[5][4]": {
-      "h": "57271db69bb6",
-      "t": "를 읽었습니다. 두 서버 모두 실행하지 않았습니다."
+      "h": "ba60e179e74d",
+      "t": ". OpenPencil의 로컬 서버를 사용하려면 데스크톱 앱이나 개발 환경 설정이 필요해요. 웹 버전에서 Get으로 설치한 앱에서는 실행되지 않아요. 두 서버 모두 실행해 보지는 않았어요."
     },
     "rev:openpencil:method[6][0]": {
       "h": "35d0bddfe9ac",
@@ -165,8 +165,8 @@
       "t": "팀원이 Figma에서 파일을 이어서 작업할 수 있나요?"
     },
     "rev:openpencil:compat.body": {
-      "h": "a442126490af",
-      "t": "OpenPencil 가이드에는 복잡한 디자인에서 편집하지 않은 색상, 텍스트, 컴포넌트 일부가 바뀔 수 있다고 안내되어 있습니다."
+      "h": "931185351562",
+      "t": "OpenPencil 가이드에 따르면 복잡한 디자인에서는 수정하지 않았더라도 **색상, 텍스트, 구성 요소의 일부가 바뀔 수 있어요**."
     },
     "rev:openpencil:compat.evidence": {
       "h": "e818ccb1977c",
@@ -213,16 +213,16 @@
       "t": "Figma 플러그인을 설치할 수 없습니다. 코드를 작성할 수 있다면 간단한 Figma 스크립트를 실행할 수 있습니다."
     },
     "rev:openpencil:story:edit-a-figma-file.heading": {
-      "h": "5fdba259f9a0",
-      "t": "OpenPencil로 Figma 파일을 수정할 수 있나요?"
+      "h": "e4ba303ef0d7",
+      "t": "Figma 파일에서 텍스트를 바꿀 수 있나요?"
     },
     "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
-      "h": "af701430878b",
-      "t": "**간단한 문구를 바꾸려면 OpenPencil을 사용하기 좋습니다.** 계정 없이 로컬 .fig 파일을 편집하고 사본을 저장할 수 있습니다. Figma에서 확인한 결과, 사본 20개 중 19개가 수정한 부분을 제외하고 원본과 일치했습니다."
+      "h": "c8f12ccc67ee",
+      "t": "**OpenPencil은 간단한 문구 수정에 잘 맞아요.** 수정한 파일을 Figma에서 열었을 때도 바뀐 제목을 모두 계속 편집할 수 있었어요."
     },
     "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
-      "h": "ef4aa2ac0ccc",
-      "t": "확인할 수 있었던 디자인 11개는 모두 OpenPencil에서 다르게 보였으므로 최종 레이아웃은 Figma에서 확인하세요. 이 IT-Wallet 파일에서는 Mac 앱이 대체되거나 없는 글꼴 5개를 표시했습니다. 이로 인해 줄바꿈 위치가 달라질 수 있습니다."
+      "h": "4b6ad681cc43",
+      "t": "파일이 OpenPencil에서 다르게 보일 수 있으니 Figma에서 최종 레이아웃을 확인하세요. 이 IT-Wallet 디자인에서는 OpenPencil이 누락되거나 대체된 글꼴 다섯 개를 표시했고, 그 때문에 줄바꿈이 달라질 수 있었어요."
     },
     "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
       "h": "8def77b8f98f",
@@ -249,12 +249,12 @@
       "t": "OpenPencil에서 디자인 시스템을 운영할 수 있나요?"
     },
     "rev:openpencil:story:design-system.b[0].t[0]": {
-      "h": "ee2a9c921a31",
-      "t": "**팀 라이브러리를 관리하는 것보다 컴포넌트를 재사용하는 편이 쉽습니다.** 이 IT-Wallet 헤더에서 Mac 앱은 Color, Navigation, User Status 옵션을 보여 줍니다. OpenPencil은 이 파일에서 누락되었거나 대체된 글꼴도 5개 표시했습니다."
+      "h": "ba8b28f8c8f9",
+      "t": "**구성 요소를 재사용하는 일은 팀 라이브러리를 운영하는 것보다 쉬워요.** IT-Wallet 헤더에는 Color, Navigation, User Status 옵션이 있지만, 앞서 언급한 다섯 가지 글꼴 경고는 그대로 적용돼요."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "586f309cd278",
-      "t": "OpenPencil 가이드에 따르면 기존 스타일은 계속 사용할 수 있지만, 새 텍스트 스타일이나 색상 스타일은 만들 수 없습니다. 한 라이브러리에서 변경한 내용이 모든 파일에 반영되어야 한다면 Figma를 계속 사용하세요. OpenPencil은 Figma의 공유 라이브러리에 연결할 수 없습니다."
+      "h": "8549fe492fd1",
+      "t": "OpenPencil에서는 스타일을 재사용할 수 있지만 새 텍스트 스타일이나 색상 스타일은 만들 수 없다고 안내해요. 여러 파일에 변경 사항을 적용하려면 Figma를 계속 사용하세요. OpenPencil은 Figma의 공유 라이브러리에 연결할 수 없어요."
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -277,12 +277,12 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:spacing.heading": {
-      "h": "4a1e67c71dbc",
-      "t": "Figma를 사용한다면 자동 레이아웃이 얼마나 익숙한가요?"
+      "h": "d3aaf5cc0b3a",
+      "t": "간격 설정은 어디에 있나요?"
     },
     "rev:openpencil:story:spacing.b[0].t[0]": {
-      "h": "87853bd70e98",
-      "t": "**Figma에서는 간격 조절 기능을 더 쉽게 찾을 수 있습니다.** 두 앱 모두 이 기능을 제공하지만, Figma는 Gap과 Padding이라고 표시하고 OpenPencil은 아이콘을 사용합니다. 항목 사이의 간격과 가장자리 주변의 여백이 어떻게 다른지 배우는 중이라면 이 차이가 중요합니다."
+      "h": "51666d4582eb",
+      "t": "**Figma에서는 항목 사이 간격과 항목 주변 여백을 글자로 표시해요.** OpenPencil에서는 둘 다 아이콘으로 표시해서 익숙해지는 동안 작업 속도가 느려질 수 있어요."
     },
     "rev:openpencil:story:spacing.b[1].t[0]": {
       "h": "70d960d28e9b",
@@ -321,16 +321,16 @@
       "t": "**두 앱 모두 개발자가 글꼴 설정을 확인할 수 있습니다.** 양쪽 모두 같은 40픽셀 제목, 48픽셀 줄 높이, 진회색을 보여 줍니다."
     },
     "rev:openpencil:story:developer-handoff.b[1].t[0]": {
-      "h": "987e57eb8bd1",
-      "t": "Figma는 CSS를 보여 주지만, 여기서는 마지막 줄이 잘려 있습니다. OpenPencil 웹 버전은 Design JSX를 보여 줍니다."
+      "h": "0c86bb622012",
+      "t": "Figma에서는 CSS를 보여 주지만, 여기서는 마지막 줄이 잘려 있어요. OpenPencil에서는 Design JSX를 보여 줘요."
     },
     "rev:openpencil:story:developer-handoff.b[2].t[0]": {
       "h": "46c4c16e81c9",
       "t": "레이아웃 전체의 치수를 확인하려면 Figma의 검사 화면이 더 완성도 높습니다. 전체 Dev Mode를 사용하려면 Dev 또는 Full 좌석이 필요합니다. OpenPencil은 HTML, React, Vue 내보내기를 안내하지만, 해당 코드를 다시 사용해 보지는 않았습니다."
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "7336298e2ce6",
-      "t": "**AI 코딩 도우미를 사용한다면 에디션이 중요합니다.** Figma의 MCP 서버는 디자인을 AI 코딩 도우미에 전달할 수 있습니다. OpenPencil의 로컬 MCP 서버는 데스크톱 앱이나 개발 환경이 필요하며, 웹 버전 Get 설치에서는 실행되지 않습니다."
+      "h": "08ffd4965008",
+      "t": "**OpenPencil에서 MCP를 사용하려면 별도로 설정해야 해요.** Figma와 OpenPencil 모두 디자인을 AI 코딩 도우미에 전달할 수 있는 MCP 서버를 제공해요."
     },
     "rev:openpencil:story:developer-handoff.b[4].img[0].alt": {
       "h": "4eeb5eebb8db",
@@ -361,8 +361,8 @@
       "t": "OpenPencil이라는 앱이 두 개 있나요?"
     },
     "rev:openpencil:qa[0][1]": {
-      "h": "96b4034b0404",
-      "t": "**네, 서로 관련이 없는 앱입니다.** 여기서 소개하는 앱은 openpencil.dev에 있으며 Figma 파일을 지원합니다. 다른 앱은 자체 파일 형식을 사용하므로 다운로드하기 전에 주소를 확인하세요."
+      "h": "e1fe2369925b",
+      "t": "**네, openpencil.dev의 편집기는 Figma 파일과 호환돼요.** 이름만 같은 다른 앱은 자체 형식을 사용하니, 다운로드하기 전에 주소를 확인하세요."
     },
     "rev:openpencil:qa[0][2]": {
       "h": "4c0dd0b5c56c",
@@ -421,8 +421,8 @@
       "t": "유료 작업에 OpenPencil을 무료로 사용할 수 있나요?"
     },
     "rev:openpencil:qa[5][1]": {
-      "h": "f857f6666aab",
-      "t": "**네.** 이 앱은 상업적 사용을 허용하는 라이선스의 오픈 소스이며, 파일 개수 제한도 없습니다. 선택형 클라우드 요금제를 이용하면 저장 공간, 추가 편집자, AI 크레딧을 사용할 수 있습니다."
+      "h": "dc43b4f5ac19",
+      "t": "**네, 오픈소스 라이선스에 따라 파일 수 제한 없이 유료 작업에 사용할 수 있어요.** 선택 가능한 클라우드 요금제에는 저장 공간, 편집기, AI 크레딧이 추가돼요."
     },
     "rev:openpencil:qa[5][2]": {
       "h": "ec1b5048a618",
@@ -553,16 +553,16 @@
       "t": "오픈 소스 디자인 서버와 프로토타입을 원하는 팀에 적합"
     },
     "orig:figma:perf.summary": {
-      "h": "7b69ff45fc48",
-      "t": "FigCraft는 대형 디자인을 약 1.5초 만에 열었고, OpenPencil은 약 12.6초가 걸렸습니다. 페이지의 모든 항목을 복사하는 데는 FigCraft가 0.6초, OpenPencil이 4.5초 걸렸고, 프레임 하나를 큰 PNG로 내보내는 데는 각각 1.2초와 2초가 걸렸습니다. 큰 파일을 열 때 차이가 가장 잘 느껴집니다. 레이어 9,704개가 있는 디자인 하나로 테스트했으므로 작은 파일에서는 속도 차이가 훨씬 적을 수 있습니다. FigCraft는 대여한 Mac에서 복사본을 이용해 브라우저로 실행했기 때문에, 측정 시간에는 웹 앱 로딩이 포함되지 않았습니다. 이 테스트에는 Figma와 Agent-Native Design이 포함되지 않았습니다."
+      "h": "366dd32ef431",
+      "t": "하루 종일 큰 파일을 번갈아 작업한다면 **파일을 열 때 FigCraft가 시간을 가장 많이 아껴 줘요**. 저희 디자인은 FigCraft에서 약 1.5초, OpenPencil에서 12.6초 만에 열렸어요.\n\nFigCraft는 페이지 복사도 더 빨랐지만, PNG 내보내기에서는 차이가 더 작았어요. 이 테스트에는 Figma와 Agent-Native Design이 포함되지 않았어요."
     },
     "orig:figma:perf.scope": {
       "h": "4caf44f3fb55",
       "t": "디자인 하나에서 세 가지 작업을 수행한 시간의 중앙값 · 2026년 12월 25일"
     },
     "orig:figma:perf.method": {
-      "h": "8deb3152cb41",
-      "t": "2026년 12월 25일, 인터넷 연결을 끊고 동일한 Mac mini(M4, 코어 10개, 메모리 16 GB, macOS 26.6.2)에서 OpenPencil 0.18.0(Mac 앱)과 FigCraft 0.20.0(Chrome 159)을 측정했습니다. 두 앱에서 레이어 9,704개와 이미지 36개가 포함된 동일한 공개 디자인을 열었습니다. 각 앱에서 모든 작업을 세 번씩 수행했습니다. OpenPencil의 열기 시간은 편차가 커서 두 앱 모두 디자인을 두 번 더 열었습니다. 가운데 값을 기준으로 삼았습니다. 감점 없이 각 앱은 작업마다 0.1초를 받습니다."
+      "h": "c44c71bc7fdc",
+      "t": "인터넷 연결을 끊고 2026년 12월 25일에 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 OpenPencil 0.18.0(Mac 앱)과 FigCraft 0.20.0(Chrome 159)을 측정했어요. 이 디자인 하나는 레이어 9,704개와 이미지 36개로 구성되어 있어 작은 파일에서는 차이가 더 적게 느껴질 수 있어요. FigCraft는 로컬 복사본으로 실행했으므로 웹 앱을 불러오는 시간은 측정에 포함되지 않았어요. 각 앱에서 작업을 세 번씩 수행했어요. OpenPencil의 열기 시간은 편차가 커서 두 앱 모두 디자인을 두 번 더 열었어요. 가운데 값을 기록했어요. 각 작업에 대해 앱마다 0.1초씩 점수를 주고 감점은 적용하지 않았어요."
     },
     "orig:figma:perf.limits": {
       "h": "3a7538203c91",
@@ -571,22 +571,6 @@
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
       "t": "측정 방법과 전체 측정 결과"
-    },
-    "hl:openpencil[0].text": {
-      "h": "3af85a2bb102",
-      "t": "OpenPencil을 Figma 대체 앱으로 사용해 왔는데, 제 용도에는 잘 맞습니다."
-    },
-    "hl:openpencil[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:openpencil[1].text": {
-      "h": "de4f162dc075",
-      "t": "openpencil을 써봤는데, 많이 버벅이고 제가 생각한 용도에는 전반적으로 거슬립니다."
-    },
-    "hl:openpencil[1].source": {
-      "h": "2cbd504c585d",
-      "t": "Open Source Design 포럼, 2026"
     },
     "gr:reviews/openpencil:Figma:Performance.s": {
       "h": "98bfb9f72a50",
@@ -605,8 +589,8 @@
       "t": "후기 부족"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
-      "h": "42aeeae76c56",
-      "t": "Agent-Native Design의 프로덕션 버전에는 호스팅 데이터베이스와 로그인 설정이 필요해, FigCraft와 OpenPencil처럼 로컬에서 실행해 시간을 측정할 수 없었습니다."
+      "h": "aa305bf95450",
+      "t": "로컬에서 실행한 Agent-Native Design은 큰 디자인을 열고 복제할 수 있었지만, PNG로 내보내려면 저희 설정에 없던 브라우저 구성 요소가 추가로 필요해요. FigCraft와 OpenPencil을 비교하려면 세 가지 작업을 모두 측정해야 하므로, 이 앱의 시간은 측정하지 않았어요."
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.st": {
       "h": "51e3a01219f2",

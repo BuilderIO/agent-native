@@ -4,21 +4,61 @@
       "h": "08130b5eef15",
       "t": "Shotcut im Test: Ist es 2027 eine gute kostenlose Alternative zu Premiere Pro?"
     },
-    "rev:shotcut:desc": {
-      "h": "259eb7171a8b",
-      "t": "Shotcut eignet sich für alle, die eigene Tutorials, Talking-Head-Videos und Familienfilme erstellen. Bleiben Sie bei Premiere Pro, wenn andere Ihnen Projekte dafür schicken oder Sie mit mehreren Kameras arbeiten."
-    },
     "rev:shotcut:edition": {
       "h": "0ba18a4c5696",
       "t": "Dezember 2026 · Shotcut 26.11.15 für Mac, Windows und Linux"
     },
     "rev:shotcut:intro": {
-      "h": "10fba487eb4c",
-      "t": "Nicht jedes Video braucht Premiere Pro. Wenn Ihre Videos meist eine Person beim Sprechen, eine Bildschirmaufnahme oder einen Familienausflug zeigen, reicht Shotcut vielleicht als Schnittprogramm. Entscheidend ist, wie sehr Ihnen die fehlenden Funktionen fehlen, wenn ein Projekt umfangreicher wird."
+      "h": "439ccbfbfc24",
+      "t": "Nicht jedes Video muss mit Premiere Pro geschnitten werden. Wenn Sie meistens eine Person beim Sprechen, eine Bildschirmaufnahme oder einen Familienausflug filmen, ist Shotcut vielleicht der einzige Editor, den Sie brauchen."
+    },
+    "rev:shotcut:choice": {
+      "h": "c4e2582b56eb",
+      "t": "Eine kostenlose Open-Source-Alternative zu Premiere Pro für einfache Videos"
+    },
+    "rev:shotcut:reason": {
+      "h": "7c4714ca791b",
+      "t": "Shotcut bietet Schneiden, Titel, Untertitel und Farbkorrektur ohne Abo. Es eignet sich für alle, die ihre Videos selbst fertigstellen und Projekte nicht mit anderen schneiden."
+    },
+    "rev:shotcut:headline": {
+      "h": "b04ac5300da7",
+      "t": "Wie fühlt sich Shotcut nach Premiere Pro an?"
+    },
+    "rev:shotcut:body": {
+      "h": "226438a402f3",
+      "t": "**Die Zeitleiste wird Ihnen vertraut vorkommen, aber bei den Werkzeugen drumherum werden Ihnen einige fehlen.** Shotcut bietet gestapelte Spuren, Trimmen, Markierungen und viele der üblichen Tasten, darunter J, K und L zum Abspielen sowie I und O zum Markieren eines Clips.\n\n**Shotcut nutzt Filter für alles, vom Heranzoomen über Farbkorrektur bis zur Bereinigung einer Stimme.** Ein Titel kann ein Filter auf einem Clip oder ein eigener Textclip sein. Außerdem gibt es eine kleine Bibliothek mit animiertem Text."
+    },
+    "rev:shotcut:result": {
+      "h": "0c201ef4cb13",
+      "t": "Premiere Pro kann den Originalclip und den fertigen Schnitt nebeneinander anzeigen. In Shotcut müssen Sie zwischen beiden wechseln.\n\nSie können Ihr eigenes Arbeitsbereich-Layout speichern."
+    },
+    "rev:shotcut:snag": {
+      "h": "ed787b0de54a",
+      "t": "Slip- und Slide-Werkzeuge stehen noch auf der Aufgabenliste der Entwickler. Deshalb sind zusätzliche Schritte nötig, wenn Sie ändern möchten, welcher Teil einer Aufnahme abgespielt wird, ohne sie zu verschieben. Sie können weiterhin einen Schnitt zwischen zwei Clips ziehen und beim Trimmen die Lücke schließen."
+    },
+    "rev:shotcut:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:shotcut:tradeoff": {
+      "h": "51b64a75c359",
+      "t": "**Auf dem Papier deckt Shotcut die meisten einfachen Schnittaufgaben ab:** Untertitel, Farbräder, Bildstabilisierung, animierte Zooms und Lautstärkemesser.\n\n**Bei größeren Projekten zeigen sich die Lücken.** Es gibt keinen Multicam-Schnitt, und Personen lassen sich ohne Greenscreen nicht freistellen.\n\nJede Spur hat einen Lautstärkeregler, aber wir haben keine Möglichkeit gefunden, die damit vorgenommenen Änderungen aufzuzeichnen. Für die Farbkorrektur gibt es Farbräder und Scopes, aber Kurven stehen noch auf der Aufgabenliste der Entwickler."
+    },
+    "rev:shotcut:takeaway": {
+      "h": "9a216f0dac5c",
+      "t": "**Wählen Sie Shotcut, wenn Sie Ihre Videos von Anfang bis Ende selbst erstellen.** Es eignet sich gut für Tutorials, Videos mit sprechenden Personen, Schulprojekte und Familienfilme.\n\nErstellen Sie ein kurzes Video damit, sehen Sie sich den gesamten Export an und kündigen Sie erst danach etwas.\n\n**Bleiben Sie bei Premiere Pro, wenn andere Ihnen Projekte schicken**, wenn Sie mit mehreren Kameras filmen oder wenn Ihre Titel und Grafiken aus After Effects stammen.\n\n**Bleiben Sie bei Final Cut Pro, wenn Sie auf dessen magnetische Zeitleiste**, Multicam-Funktion oder Videosuche angewiesen sind. Wenn Sie einen kostenlosen Editor mit Multicam suchen, beschreibt das Handbuch von Kdenlive, wie man während der Wiedergabe zwischen Blickwinkeln wechselt. Wir haben es jedoch nicht ausprobiert."
+    },
+    "rev:shotcut:feedback": {
+      "h": "ea11937c59c3",
+      "t": "Die meisten Nutzer-Feedbacks zu Shotcut stammen aus Bewertungen in Linux-App-Stores und von Hacker News."
+    },
+    "rev:shotcut:desc": {
+      "h": "259eb7171a8b",
+      "t": "Shotcut eignet sich für alle, die eigene Tutorials, Talking-Head-Videos und Familienfilme erstellen. Bleiben Sie bei Premiere Pro, wenn andere Ihnen Projekte dafür schicken oder Sie mit mehreren Kameras arbeiten."
     },
     "rev:shotcut:v.intro": {
-      "h": "4658c1dd21b8",
-      "t": "Shotcut eignet sich für Tutorials, Interviews und Familienfilme, die Sie selbst fertigstellen. Ein bearbeitbares Projekt mit jemandem zu teilen, der ein anderes Schnittprogramm nutzt, ist schwieriger."
+      "h": "0ec9893c4088",
+      "t": "Shotcut ist ein kostenloser Editor für **Tutorials, Videos mit sprechenden Personen und Familienfilme, die Sie selbst fertigstellen**. Behalten Sie Premiere Pro, wenn andere Ihnen Projekte schicken oder Sie mit mehreren Kameras filmen."
     },
     "rev:shotcut:v.good[0]": {
       "h": "665d6c037cfc",
@@ -29,28 +69,20 @@
       "t": "**Untertitel sind dabei.** Laut den Entwicklern kann Shotcut Ihr Video anhören und Untertitel auf Ihrem eigenen Computer erstellen, sobald Sie eine Sprachdatei heruntergeladen haben. Sie können den Text korrigieren und dann ins Bild einbrennen oder als separate Datei speichern."
     },
     "rev:shotcut:v.good[2]": {
-      "h": "c8303e876b0a",
-      "t": "**Das Programm hilft Ihnen, den Ton auszubalancieren.** Zwei Ende 2026 hinzugefügte Werkzeuge übernehmen einen Teil der Arbeit, so die Entwickler von Shotcut. Das eine senkt die Musiklautstärke, wenn die darüberliegenden Spuren laut werden, etwa wenn jemand spricht. Das andere schlägt Pegel für jede Spur vor. Sie entscheiden, welche Vorschläge Sie übernehmen."
+      "h": "1021a3696da8",
+      "t": "**Es hilft Ihnen, den Ton auszubalancieren.** Die Entwickler von Shotcut beschreiben zwei Werkzeuge, die Ihnen einen Teil der Arbeit abnehmen. Das eine senkt die Musiklautstärke, wenn die darüberliegenden Spuren laut werden. Das andere schlägt für jede Spur einen Pegel vor, den Sie übernehmen oder ignorieren können."
     },
     "rev:shotcut:v.bad[0]": {
       "h": "c10ac176a6be",
       "t": "**Ihre Premiere-Pro-Projekte lassen sich nicht öffnen.** Wir haben auch keine Möglichkeit gefunden, eine bearbeitbare Zeitleiste aus Premiere zu importieren. Schließen Sie die Arbeit, die Sie in Premiere begonnen haben, ab, bevor Sie wechseln."
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "8ac96f2c0fe0",
-      "t": "**Schließen Sie Ihr Projekt, bevor Sie das Programm beenden.** In unseren Tests auf zwei Macs stürzte Shotcut 26.11.15 jedes der 14 Male ab, wenn wir es mit geöffnetem Projekt beendeten, obwohl unsere Arbeit gespeichert war. In 11 Versuchen stürzte es nie ab, wenn wir zuerst das Projekt schlossen. Die Berichte anderer Nutzer fallen unterschiedlich aus: Eine Person berichtete von häufigem Einfrieren und Abstürzen, eine andere von einem stabilen Schnitt mit 1080p und 60 Bildern pro Sekunde. Speichern Sie regelmäßig."
+      "h": "0b54754b98c7",
+      "t": "**Schließen Sie Ihr Projekt, bevor Sie das Programm beenden.** Shotcut stürzte jedes Mal ab, wenn wir es mit geöffnetem Projekt beendeten, obwohl unsere Arbeit gespeichert war. Wenn wir das Projekt vorher schlossen, stürzte es nie ab. Die Berichte anderer Nutzer sind unterschiedlich und reichen von häufigen Abstürzen bis zu einwandfreier Stabilität. Speichern Sie daher regelmäßig."
     },
     "rev:shotcut:v.bad[2]": {
-      "h": "b431415ff505",
-      "t": "**Der erste Tag kann verwirrend sein.** Text, Größe, Position und Farbe sind allesamt Filter. Sie müssen also wissen, wonach Sie suchen. Eine Person empfahl, nach einem Tutorial für die jeweilige Aufgabe zu suchen. Auch die Auswahl fertiger Titel ist überschaubar. 2024, bevor Shotcut seine kleine Bibliothek ergänzte, erstellte jemand, der von Final Cut Pro kam, die Titel anderswo."
-    },
-    "rev:shotcut:choice": {
-      "h": "c4e2582b56eb",
-      "t": "Eine kostenlose Open-Source-Alternative zu Premiere Pro für einfache Videos"
-    },
-    "rev:shotcut:reason": {
-      "h": "7c4714ca791b",
-      "t": "Shotcut bietet Schneiden, Titel, Untertitel und Farbkorrektur ohne Abo. Es eignet sich für alle, die ihre Videos selbst fertigstellen und Projekte nicht mit anderen schneiden."
+      "h": "2b4b56e0d496",
+      "t": "**Der erste Tag kann verwirrend sein.** Text, Größe, Position und Farbe sind allesamt Filter. Sie müssen also wissen, wonach Sie suchen. Eine Person, die das Programm bewertet hat, empfahl, für die jeweilige Aufgabe nach einem Tutorial zu suchen. Auch die Bibliothek mit fertigen Titeln ist klein."
     },
     "rev:shotcut:win.alt": {
       "h": "63db6670c378",
@@ -79,38 +111,6 @@
     "rev:shotcut:slides[2].credit.text": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
-    },
-    "rev:shotcut:headline": {
-      "h": "b04ac5300da7",
-      "t": "Wie fühlt sich Shotcut nach Premiere Pro an?"
-    },
-    "rev:shotcut:body": {
-      "h": "4a88528bd0cf",
-      "t": "**Die Zeitleiste wird Ihnen vertraut sein, aber einige Werkzeuge drumherum werden Ihnen fehlen.** Shotcut bietet übereinanderliegende Spuren, Trimmen, Markierungen und viele gängige Tastenkürzel, darunter J, K und L zum Abspielen sowie I und O zum Markieren eines Clips. **In Shotcut werden Filter für alles verwendet, vom Heranzoomen bis zur Farbkorrektur und zur Bereinigung einer Stimme.** Ein Titel kann als Filter auf einem Clip liegen oder ein eigener Textclip sein. Version 26.8 ergänzte eine kleine Bibliothek mit animiertem Text."
-    },
-    "rev:shotcut:result": {
-      "h": "73bc2c98200e",
-      "t": "Premiere Pro kann den Originalclip und den fertigen Schnitt nebeneinander anzeigen. In Shotcut müssen Sie zwischen beiden wechseln. Sie können Ihr eigenes Arbeitsbereich-Layout speichern."
-    },
-    "rev:shotcut:snag": {
-      "h": "ed787b0de54a",
-      "t": "Slip- und Slide-Werkzeuge stehen noch auf der Aufgabenliste der Entwickler. Deshalb sind zusätzliche Schritte nötig, wenn Sie ändern möchten, welcher Teil einer Aufnahme abgespielt wird, ohne sie zu verschieben. Sie können weiterhin einen Schnitt zwischen zwei Clips ziehen und beim Trimmen die Lücke schließen."
-    },
-    "rev:shotcut:comparison": {
-      "h": "5697d03daef4",
-      "t": "Funktionen"
-    },
-    "rev:shotcut:tradeoff": {
-      "h": "8034ce934543",
-      "t": "**Auf dem Papier deckt Shotcut die meisten Anforderungen an einen einfachen Schnitt ab:** Untertitel, Farbräder, Stabilisierung verwackelter Aufnahmen, animierte Zooms und Lautheitsanzeigen. **Bei größeren Projekten zeigen sich die Lücken.** Multicam-Schnitt gibt es nicht, und eine Person lässt sich ohne Greenscreen nicht freistellen. Jede Spur hat einen Lautstärkeregler, aber wir haben keine Möglichkeit gefunden, die damit vorgenommenen Änderungen aufzuzeichnen. Für die Farbkorrektur gibt es Farbräder und Scopes, aber Kurven stehen noch auf der Aufgabenliste der Entwickler."
-    },
-    "rev:shotcut:takeaway": {
-      "h": "a146fe3eee0f",
-      "t": "**Wählen Sie Shotcut, wenn Sie Ihre Videos von Anfang bis Ende selbst erstellen.** Es eignet sich gut für Tutorials, Talking-Head-Videos, Schulprojekte und Familienfilme. Erstellen Sie damit ein kurzes Video und sehen Sie sich den vollständigen Export an, bevor Sie etwas kündigen.\n\n**Bleiben Sie bei Premiere Pro, wenn andere Ihnen Projekte schicken**, wenn Sie mit mehreren Kameras filmen oder wenn Ihre Titel und Grafiken aus After Effects kommen. **Bleiben Sie bei Final Cut Pro, wenn Sie auf die magnetische Zeitleiste**, die Multicam-Funktion oder die Suche nach Videomaterial angewiesen sind. Wenn Sie ein kostenloses Schnittprogramm mit Multicam suchen, beschreibt das Handbuch von Kdenlive, wie Sie während der Wiedergabe zwischen Kamerawinkeln wechseln. Wir haben es jedoch nicht ausprobiert."
-    },
-    "rev:shotcut:feedback": {
-      "h": "ea11937c59c3",
-      "t": "Die meisten Nutzer-Feedbacks zu Shotcut stammen aus Bewertungen in Linux-App-Stores und von Hacker News."
     },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
@@ -145,28 +145,40 @@
       "t": ". Dazu gehören Untertitel, automatisches Absenken der Musiklautstärke, der Audio Mixing Assistant, Reframe und die Schnittliste. Nichts davon haben wir selbst ausgeführt. Motion Tracker haben wir auf einem Clip ausprobiert, aber keinen Text daran angeheftet."
     },
     "rev:shotcut:method[2][0]": {
-      "h": "021207e96ebb",
-      "t": "Die Scopes und Lautstärkeregler für Spuren haben wir in Shotcut auf einem Mac gesehen. Die Farbräder haben wir in der Dokumentation überprüft."
+      "h": "00a4cfb6d8ee",
+      "t": "Auf zwei Macs stürzte Shotcut 26.11.15 bei allen 14 Beendigungsversuchen mit geöffnetem Projekt ab. Bei 11 Versuchen stürzte es nie ab, wenn wir zuerst das Projekt schlossen."
     },
     "rev:shotcut:method[3][0]": {
+      "h": "8e452fd88f67",
+      "t": "Der Export eines fünfminütigen Films dauerte auf einem Mac mit Shotcut 186 Sekunden und mit Final Cut Pro 43 Sekunden."
+    },
+    "rev:shotcut:method[4][0]": {
+      "h": "021207e96ebb",
+      "t": "Wir haben die Scopes und Lautstärkeregler der Spuren in Shotcut auf einem Mac gesehen. Die Farbräder haben wir in der Dokumentation überprüft."
+    },
+    "rev:shotcut:method[5][0]": {
       "h": "4c2bb922327b",
-      "t": "Im Dezember 2026 haben wir Exporte in Shotcut 26.11.15 und Final Cut Pro 13.0.1 auf einem MacBook Pro mit M5 Pro gestoppt, jeweils in drei Durchläufen. Die Testprojekte hatten wir zuvor vorbereitet. Diese Projekte dienen nur dem Geschwindigkeitstest. Sie sagen nichts darüber aus, wie gut Dateien zwischen Apps übertragen werden. "
+      "t": "Wir haben im Dezember 2026 auf einem MacBook Pro mit M5 Pro drei Exportrunden in Shotcut 26.11.15 und Final Cut Pro 13.0.1 gemessen. Die Testprojekte hatten wir vorher vorbereitet. Diese Projekte dienen nur zum Vergleich der Geschwindigkeit. Sie sagen nichts darüber aus, wie gut sich Dateien zwischen Apps übertragen lassen. "
     },
-    "rev:shotcut:method[3][1]": {
+    "rev:shotcut:method[5][1]": {
       "h": "1052a52cad97",
-      "t": "So haben wir die Zeit gemessen"
+      "t": "So haben wir die Zeiten gemessen"
     },
-    "rev:shotcut:method[3][2]": {
+    "rev:shotcut:method[5][2]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:shotcut:method[4][0]": {
+    "rev:shotcut:method[6][0]": {
       "h": "2a7b3520d615",
-      "t": "Absturzberichte anderer Nutzer stammen aus öffentlichen Beiträgen und Rezensionen. Eine Gruppe davon bezieht sich nur auf Linux, daher könnte Linux schlechter abschneiden, als es tatsächlich ist."
+      "t": "Die Absturzberichte anderer Nutzer stammen aus öffentlichen Beiträgen und Bewertungen. Eine Gruppe davon betrifft ausschließlich Linux, deshalb könnte Linux schlechter abschneiden, als es tatsächlich ist."
     },
-    "rev:shotcut:method[5][0]": {
-      "h": "cad3b166b660",
-      "t": "In Premiere Pro 27.0.1 haben wir aus Sprache Untertitel erstellt, eine Untertiteldatei importiert und exportiert, die Farbräder verwendet, einen Keyframe für die Größe eines Clips gesetzt und eine Person in einem Einzelbild freigestellt. Die Multicam-, Trimm-, Verschachtelungs-, Proxy-, Stabilisierungs-, Lautheits- und Aufnahmemixer-Werkzeuge haben wir gefunden, aber nicht ausgeführt. Jede Zeile verlinkt auf eine öffentliche Quelle, meist von Adobe oder Frame.io, das Adobe gehört."
+    "rev:shotcut:method[7][0]": {
+      "h": "f5f2ee11f499",
+      "t": "In Premiere Pro 27.0.1 haben wir aus Sprache Untertitel erstellt, eine Untertiteldatei importiert und exportiert, die Farbräder verwendet, einen Keyframe für die Größe eines Clips gesetzt und eine Person in einem Einzelbild freigestellt. Wir haben die Multicam-, Trimm-, Verschachtelungs-, Proxy-, Stabilisierungs-, Lautstärke- und Aufnahmemixer-Werkzeuge gefunden, aber nicht ausgeführt."
+    },
+    "rev:shotcut:method[8][0]": {
+      "h": "6deb5600c304",
+      "t": "Jede Zeile verlinkt zu einer öffentlichen Quelle, meist von Adobe oder Frame.io, das Adobe gehört."
     },
     "rev:shotcut:compat.heading": {
       "h": "2c3e66bee86d",
@@ -209,8 +221,8 @@
       "t": "Keines ließ sich als Schnittprojekt öffnen"
     },
     "rev:shotcut:compat.table.row[1].c[1]": {
-      "h": "00fe568f0220",
-      "t": "Shotcut 26.11.15 unter Linux öffnete keines davon als Schnittprojekt, als wir jeweils eines ausprobierten. Der Entwickler von Shotcut führt den Import von EDL und OpenTimelineIO als geplante Arbeit auf. Bringen Sie vorerst nur Ihr Videomaterial und fertige Videos mit."
+      "h": "f5106b84b9f2",
+      "t": "Shotcut hat keines davon beim Öffnen als Schnittprojekt geladen, als wir jeweils ein Beispiel ausprobiert haben. Die Entwickler von Shotcut führen den Import von EDL und OpenTimelineIO als geplante Arbeit auf. Planen Sie vorerst damit, nur Ihr Videomaterial und fertige Videos zu übernehmen."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
       "h": "9f47a18ae11e",
@@ -220,57 +232,49 @@
       "h": "743746c0d4ab",
       "t": "Laut den Entwicklern von Shotcut kann Premiere die Datei mit Einschränkungen lesen. Sie umfasst eine Videospur und lässt Titel, Effekte, Farb- und Geschwindigkeitsänderungen meist weg. Wir haben sie nicht in Premiere getestet. Vergleichen Sie das Ergebnis daher mit einem Referenzvideo."
     },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.heading": {
-      "h": "cfe0fc974870",
-      "t": "Können Sie Shotcut ein langes Projekt anvertrauen?"
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[0].t[0]": {
-      "h": "2fbcb500b628",
-      "t": "**Probieren Sie zuerst ein kurzes Projekt aus.** Wir haben keinen ganzen Film von Hand in Shotcut geschnitten. Eine Person berichtete von Rucklern bei der Wiedergabe eines Clips mit Text oder Effekt."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[1].t[0]": {
-      "h": "cfc8c26f01f4",
-      "t": "Der öffentliche Code von Shotcut zeigt, dass während der Arbeit eine Wiederherstellungskopie angelegt und angeboten wird, wenn Sie ein Projekt nach einem Absturz erneut öffnen. Außerdem wird etwa einmal täglich eine ältere Kopie gespeichert, **aber nur, wenn Sie speichern.** Stellen Sie in den Einstellungen „Backup“ auf „Hourly“ und speichern Sie regelmäßig, damit Sie eine aktuelle Version zur Wiederherstellung haben."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[2].t[0]": {
-      "h": "da72c9a8d1b0",
-      "t": "**Schließen Sie Ihr Projekt, bevor Sie das Programm beenden.** Shotcut stürzte jedes Mal ab, wenn wir es mit geöffnetem Projekt beendeten. Unsere gespeicherte Arbeit war intakt, und das Programm stürzte nicht ab, wenn wir zuerst das Projekt schlossen."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[3].t[0]": {
-      "h": "7a6c2f1bb315",
-      "t": "Bewahren Sie eine separate Kopie Ihres Projekts und des Videomaterials auf. Wir haben nicht getestet, ob Shotcut einen langen Schnitt nach einem Absturz wiederherstellen kann."
-    },
     "rev:shotcut:story:sound.heading": {
       "h": "b1e3c282c9d2",
       "t": "Kann Shotcut verhindern, dass die Musik die Stimme übertönt?"
     },
     "rev:shotcut:story:sound.b[0].t[0]": {
-      "h": "321206e1c66b",
-      "t": "Laut den Entwicklern ja. Legen Sie die Stimme auf eine Spur über der Musik und schalten Sie dann das automatische Ducking für die Musikspur ein. Shotcut senkt die Musik ab, wenn die darüberliegenden Spuren laut werden, und hebt sie danach wieder an. Legen Sie keine lauten Clips auf diese Spuren, sonst wird auch dadurch die Musik leiser. Wenn Sie sich bei den Pegeln unsicher sind, fragt der Audio Mixing Assistant, wofür die einzelnen Spuren gedacht sind, und listet die vorgeschlagenen Änderungen auf. Wir haben beides nicht ausprobiert."
+      "h": "da9576ba6bf3",
+      "t": "Laut den Entwicklern ja. Legen Sie die Stimme auf eine Spur über der Musik und aktivieren Sie dann die automatische Absenkung für die Musikspur."
     },
-    "rev:shotcut:story:sound.b[1].img[0].alt": {
-      "h": "9f6597e076d9",
-      "t": "Shotcut mit geöffneter Audio-Ansicht"
-    },
-    "rev:shotcut:story:sound.b[1].img[0].detail": {
-      "h": "e76eefec39e5",
-      "t": "ein Lautstärkeregler auf jeder Spur, rechts daneben eine Spitzenpegelanzeige"
-    },
-    "rev:shotcut:story:sound.b[1].img[1].alt": {
-      "h": "0ce9358f78a0",
-      "t": "Premiere Pro mit geöffnetem Spur-Mixer und Ducking-Reglern für die Musik"
-    },
-    "rev:shotcut:story:sound.b[1].img[1].detail": {
-      "h": "2b3a31b51cd8",
-      "t": "Spur-Mixer mit Ducking auf der rechten Seite"
+    "rev:shotcut:story:sound.b[1].t[0]": {
+      "h": "c6f2bf394839",
+      "t": "Shotcut senkt die Musiklautstärke, wenn die darüberliegenden Spuren laut werden, und hebt sie danach wieder an. Legen Sie keine lauten Clips auf diese Spuren, sonst wird auch die Musik leiser."
     },
     "rev:shotcut:story:sound.b[2].t[0]": {
-      "h": "f2a6cb9f442d",
-      "t": "**Sie behalten die Kontrolle über den Mix.** Entfernen Sie das Häkchen bei jedem Vorschlag, der Ihnen nicht gefällt, bevor Shotcut etwas ändert."
+      "h": "932ff6cc4848",
+      "t": "Wenn Sie sich bei den Pegeln unsicher sind, fragt der Audio Mixing Assistant, wofür die einzelnen Spuren gedacht sind, und listet die vorgeschlagenen Änderungen auf. Wir haben keines der beiden Werkzeuge ausprobiert."
     },
-    "rev:shotcut:story:sound.b[3].t[0]": {
-      "h": "5f98a04474ff",
-      "t": "**Premiere Pro bietet Ihnen weiterhin mehr Kontrolle.** Adobe beschreibt, wie Sie während der Wiedergabe Fader-Bewegungen aufzeichnen. In Shotcut haben wir keine Möglichkeit dafür gefunden. Für detaillierte Reparaturen an einer Aufnahme verweisen die Shotcut-Entwickler auf Audacity, einen kostenlosen Audio-Editor."
+    "rev:shotcut:story:sound.b[3].img[0].alt": {
+      "h": "9f6597e076d9",
+      "t": "Shotcut mit geöffnetem Audio-Layout"
+    },
+    "rev:shotcut:story:sound.b[3].img[0].detail": {
+      "h": "e76eefec39e5",
+      "t": "ein Lautstärkeregler auf jeder Spur, rechts daneben ein Spitzenpegelmesser"
+    },
+    "rev:shotcut:story:sound.b[3].img[1].alt": {
+      "h": "0ce9358f78a0",
+      "t": "Premiere Pro mit geöffnetem Spurenmixer und Absenkungsreglern für die Musik"
+    },
+    "rev:shotcut:story:sound.b[3].img[1].detail": {
+      "h": "2b3a31b51cd8",
+      "t": "Spurenmixer, mit Absenkung auf der rechten Seite"
+    },
+    "rev:shotcut:story:sound.b[4].t[0]": {
+      "h": "f2a6cb9f442d",
+      "t": "**Sie behalten die Kontrolle über den Mix.** Entfernen Sie das Häkchen bei jedem Vorschlag, der Ihnen nicht gefällt, bevor Shotcut Änderungen vornimmt."
+    },
+    "rev:shotcut:story:sound.b[5].t[0]": {
+      "h": "c91c8ef3c864",
+      "t": "**Premiere Pro bietet Ihnen weiterhin mehr Kontrolle.** Adobe beschreibt, wie man Faderbewegungen während der Wiedergabe aufzeichnet. In Shotcut haben wir keine Möglichkeit gefunden, das zu tun."
+    },
+    "rev:shotcut:story:sound.b[6].t[0]": {
+      "h": "6afa7496c136",
+      "t": "Für detaillierte Reparaturen an einer Aufnahme verweisen die Entwickler von Shotcut auf Audacity, einen kostenlosen Audioeditor."
     },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
@@ -300,6 +304,38 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
+    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.heading": {
+      "h": "cfe0fc974870",
+      "t": "Können Sie Shotcut ein langes Projekt anvertrauen?"
+    },
+    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[0].t[0]": {
+      "h": "19284a21da7f",
+      "t": "**Probieren Sie zuerst ein kurzes Projekt aus.** Wir haben in Shotcut keinen ganzen Film von Hand geschnitten."
+    },
+    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[1].t[0]": {
+      "h": "4d859c873854",
+      "t": "Eine Person, die das Programm bewertet hat, berichtete von Rucklern bei der Wiedergabe eines Clips mit Text oder Effekt."
+    },
+    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[2].t[0]": {
+      "h": "e5057647773f",
+      "t": "Der öffentlich einsehbare Code von Shotcut zeigt, dass während der Arbeit eine Wiederherstellungskopie gespeichert wird, die beim erneuten Öffnen eines Projekts nach einem Absturz angeboten wird. Etwa einmal täglich wird außerdem eine ältere Kopie gespeichert, **aber nur, wenn Sie speichern.**"
+    },
+    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[3].t[0]": {
+      "h": "55c79396c586",
+      "t": "Ändern Sie in den Einstellungen die Sicherung auf Hourly und speichern Sie regelmäßig, damit Sie eine aktuelle Version zur Wiederherstellung haben."
+    },
+    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[4].t[0]": {
+      "h": "7d46fcdde177",
+      "t": "**Schließen Sie Ihr Projekt, bevor Sie das Programm beenden.** Shotcut stürzte jedes Mal ab, wenn wir es mit geöffnetem Projekt beendeten."
+    },
+    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[5].t[0]": {
+      "h": "b81d88db3ddf",
+      "t": "Unsere gespeicherte Arbeit war vollständig erhalten, und das Programm stürzte nicht ab, wenn wir zuerst das Projekt schlossen."
+    },
+    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[6].t[0]": {
+      "h": "7a6c2f1bb315",
+      "t": "Bewahren Sie eine separate Kopie Ihres Projekts und des Videomaterials auf. Wir haben nicht getestet, ob Shotcut nach einem Absturz einen langen Schnitt wiederherstellen kann."
+    },
     "rev:shotcut:story:vertical.heading": {
       "h": "bcf23f08bd5a",
       "t": "Kann Shotcut ein Breitbildvideo in ein Format für TikTok oder Reels umwandeln?"
@@ -321,16 +357,24 @@
       "t": "**Ihre Breitbildversion bleibt unverändert.** Schalten Sie Reframe aus, um auch diese Version zu exportieren."
     },
     "rev:shotcut:story:vertical.b[2].t[0]": {
-      "h": "ecadf7f96492",
-      "t": "**Shotcut findet das Motiv nicht für Sie.** Prüfen Sie jede Einstellung selbst oder lassen Sie den Rahmen einem Objekt folgen, das Sie getrackt haben. Der Rahmen behält über das gesamte Video dieselbe Größe. Laut Shotcut-Anleitung ist Reframe im Linear-10-Bit-GPU/CPU-Modus nicht verfügbar. Wenn Sie nur eine vertikale Version brauchen, beginnen Sie stattdessen mit einem vertikalen Projekt."
+      "h": "ccb7fa4d21f5",
+      "t": "**Shotcut findet das Motiv nicht für Sie.** Prüfen Sie jede Aufnahme selbst oder lassen Sie den Bildausschnitt einem Objekt folgen, das Sie verfolgt haben."
     },
-    "rev:shotcut:story:vertical.b[3].img[0].alt": {
+    "rev:shotcut:story:vertical.b[3].t[0]": {
+      "h": "0a68704fb969",
+      "t": "Der Bildausschnitt behält über das gesamte Video dieselbe Größe. Laut Shotcut-Anleitung ist Reframe im Linear 10-bit GPU/CPU-Modus nicht verfügbar."
+    },
+    "rev:shotcut:story:vertical.b[4].t[0]": {
+      "h": "17cd50281a4e",
+      "t": "Wenn Sie nur eine Hochformatversion brauchen, beginnen Sie stattdessen mit einem Hochformatprojekt."
+    },
+    "rev:shotcut:story:vertical.b[5].img[0].alt": {
       "h": "adc9f8c7b5fb",
-      "t": "Ein Hochkantvideo eines Polarlichts in Shotcut mit dem Text So sieht ein Polarlicht von oben aus"
+      "t": "Ein Hochformatvideo eines Polarlichts in Shotcut mit dem Text This is what aurora looks like from above"
     },
-    "rev:shotcut:story:vertical.b[3].img[0].detail": {
+    "rev:shotcut:story:vertical.b[5].img[0].detail": {
       "h": "0d676b1c21f4",
-      "t": "ein vertikales Projekt mit einem vergrößerten Breitbildclip, der das Bild ausfüllt"
+      "t": "ein Hochformatprojekt, in dem ein breiter Clip vergrößert wurde, bis er es ausfüllt"
     },
     "rev:shotcut:story:vertical.credit[0]": {
       "h": "8c91b740e64f",
@@ -360,6 +404,22 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
+    "rev:shotcut:story:multicam.heading": {
+      "h": "256bc4d52a45",
+      "t": "Kann Shotcut ein Interview bearbeiten, das mit zwei Kameras gefilmt wurde?"
+    },
+    "rev:shotcut:story:multicam.b[0].t[0]": {
+      "h": "fabbd3fef8b3",
+      "t": "Nicht so, wie Premiere Pro es macht. In der Funktionsliste von Shotcut wird beschrieben, wie Clips anhand des Tons ausgerichtet werden."
+    },
+    "rev:shotcut:story:multicam.b[1].t[0]": {
+      "h": "e2e11a2ac0d1",
+      "t": "Wir haben keinen Multicam-Umschalter gefunden. **Sie schneiden also von Hand zwischen den Blickwinkeln** auf separaten Spuren. Für ein kurzes Interview reicht das aus."
+    },
+    "rev:shotcut:story:multicam.b[2].t[0]": {
+      "h": "002e78f5e4e2",
+      "t": "Wenn Sie jede Woche mit mehreren Kameras filmen, bleiben Sie bei Premiere Pro. Das Handbuch von Kdenlive beschreibt, wie man während der Wiedergabe zwischen Blickwinkeln wechselt. Wir haben es jedoch nicht ausprobiert."
+    },
     "rev:shotcut:story:tracking.heading": {
       "h": "2afd50132dc8",
       "t": "Kann Text in Shotcut einem bewegten Objekt folgen?"
@@ -373,24 +433,28 @@
       "t": "der Dokumentation"
     },
     "rev:shotcut:story:tracking.b[0].t[2]": {
-      "h": "2d0ac58d6c14",
-      "t": ". Zeichnen Sie einen Rahmen um das Objekt, dem Sie folgen möchten, und lassen Sie Shotcut den Clip analysieren. Laut Anleitung können Sie diese Bewegung in einen Textfilter laden, damit sich der Text mit dem Objekt bewegt. Wir haben Motion Tracker auf einem Clip ausgeführt, diesen Schritt aber nicht ausprobiert. Dieselbe Bewegung kann auch eine Maske oder ein darübergelegtes Bild steuern."
+      "h": "06b3acb4309a",
+      "t": ". Zeichnen Sie einen Rahmen um das Objekt, dem Sie folgen möchten, lassen Sie Shotcut den Clip analysieren und laden Sie diese Bewegung dann in einen Textfilter."
     },
-    "rev:shotcut:story:tracking.b[1].img[0].alt": {
+    "rev:shotcut:story:tracking.b[1].t[0]": {
+      "h": "d66004a37977",
+      "t": "Dieselbe Bewegung kann auch eine Maske oder ein darübergelegtes Bild steuern. Wir haben einen Clip verfolgt, aber nicht ausprobiert, Text daran zu befestigen."
+    },
+    "rev:shotcut:story:tracking.b[2].img[0].alt": {
       "h": "cd38245cf916",
-      "t": "Shotcuts Motion Tracker mit einem grünen Rahmen um eine rote Hütte neben einem verschneiten Bach"
+      "t": "Shotcuts Motion Tracker mit einem grünen Rahmen über einer roten Hütte neben einem verschneiten Bach"
     },
-    "rev:shotcut:story:tracking.b[1].img[0].detail": {
+    "rev:shotcut:story:tracking.b[2].img[0].detail": {
       "h": "814eec7ed5f4",
       "t": "der grüne Rahmen folgt der Hütte"
     },
-    "rev:shotcut:story:tracking.b[2].t[0]": {
-      "h": "016d2d3f9404",
-      "t": "**Sie müssen nur einmal tracken.** Mehrere Elemente können dieselbe Bewegung verwenden, sodass Name und Pfeil derselben Person folgen können."
-    },
     "rev:shotcut:story:tracking.b[3].t[0]": {
+      "h": "016d2d3f9404",
+      "t": "**Sie müssen nur einmal verfolgen.** Mehrere Elemente können dieselbe Bewegung nutzen, sodass ein Name und ein Pfeil derselben Person folgen können."
+    },
+    "rev:shotcut:story:tracking.b[4].t[0]": {
       "h": "77b045b025d9",
-      "t": "**Nehmen Sie kleine Korrekturen zum Schluss vor.** Wenn Sie die Bewegung von Hand anpassen und anschließend den Track erneut laden, gehen Ihre Anpassungen verloren."
+      "t": "**Nehmen Sie kleine Korrekturen zum Schluss vor.** Wenn Sie die Bewegung von Hand anpassen und danach die Spur erneut laden, gehen Ihre Anpassungen verloren."
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",
@@ -420,21 +484,13 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
-    "rev:shotcut:story:multicam.heading": {
-      "h": "256bc4d52a45",
-      "t": "Kann Shotcut ein Interview bearbeiten, das mit zwei Kameras gefilmt wurde?"
-    },
-    "rev:shotcut:story:multicam.b[0].t[0]": {
-      "h": "75d0e9ec7c6a",
-      "t": "Nicht so wie Premiere Pro. In der Funktionsliste von Shotcut wird beschrieben, wie Clips anhand des Tons ausgerichtet werden. Einen Multicam-Umschalter haben wir nicht gefunden. Sie schneiden also von Hand auf separaten Spuren zwischen den Blickwinkeln um. Für ein kurzes Interview reicht das aus. Wenn Sie jede Woche mit mehreren Kameras filmen, bleiben Sie bei Premiere Pro. Im Handbuch von Kdenlive wird beschrieben, wie Sie während der Wiedergabe zwischen Blickwinkeln wechseln. Wir haben es aber nicht ausprobiert."
-    },
     "rev:shotcut:qa[0][0]": {
       "h": "36710c02810f",
       "t": "Kann Shotcut Untertitel automatisch erstellen?"
     },
     "rev:shotcut:qa[0][1]": {
-      "h": "0f3f21136b9b",
-      "t": "Laut Dokumentation ja. Öffnen Sie Subtitles auf der Timeline und wählen Sie Speech to Text. Seit Juli 2025 muss das Sprachmodell separat heruntergeladen werden. Sie können es im Dialog Speech to Text herunterladen. Prüfen Sie Text und Timing vor dem Export. Sie können auch eine bereits vorhandene Untertiteldatei importieren."
+      "h": "5cab9777f370",
+      "t": "Laut Dokumentation ja. Öffnen Sie Subtitles auf der Zeitleiste und wählen Sie Speech to Text.\n\nDas Sprachmodell muss separat heruntergeladen werden. Sie können es im selben Fenster laden.\n\nPrüfen Sie Text und Timing vor dem Export. Sie können auch eine bereits vorhandene Untertiteldatei importieren."
     },
     "rev:shotcut:qa[0][2]": {
       "h": "c119e77abbfc",
@@ -445,8 +501,8 @@
       "t": "Ist Shotcut wirklich kostenlos, auch für bezahlte Aufträge?"
     },
     "rev:shotcut:qa[1][1]": {
-      "h": "1b2bd4ea0d8f",
-      "t": "Ja. Shotcut ist Open Source und laut den Entwicklern für jeden Zweck nutzbar, auch für kommerzielle Arbeit. Zur Aktivierung oder Überprüfung eines Abonnements muss das Programm nicht online gehen. Premiere Pro kostet in den USA bei einem Jahresabo $22.99 pro Monat."
+      "h": "8e9fa27b4f01",
+      "t": "Ja. Shotcut ist Open Source, und laut den Entwicklern dürfen Sie es für jeden Zweck nutzen, auch für kommerzielle Arbeiten.\n\nFür die Aktivierung oder Prüfung eines Abonnements muss es keine Internetverbindung herstellen. Premiere Pro kostet in den USA im Jahresabo $22.99 pro Monat."
     },
     "rev:shotcut:qa[1][2]": {
       "h": "6b611943bdc2",
@@ -457,8 +513,8 @@
       "t": "Welche Systemanforderungen hat Shotcut?"
     },
     "rev:shotcut:qa[2][1]": {
-      "h": "c6397af6c8bb",
-      "t": "Shotcut läuft unter Windows 10 oder 11, macOS 12 oder neuer und den meisten aktuellen Linux-Versionen. Laut den Entwicklern sind für HD-Video mindestens 8 GB Arbeitsspeicher und vier Prozessorkerne nötig, für 4K mindestens 16 GB und acht Kerne. Wenn auf Ihrem Mac nur macOS 11 läuft, laden Sie stattdessen Version 24.11.17 herunter."
+      "h": "81d72ea23260",
+      "t": "Shotcut läuft unter Windows 10 oder 11, macOS 12 oder neuer und den meisten aktuellen Linux-Versionen. Die Entwickler nennen 8 GB Arbeitsspeicher und vier Prozessorkerne als Mindestanforderung für HD-Videos und 16 GB sowie acht Kerne für 4K.\n\nWenn Ihr Mac bei macOS 11 stehen geblieben ist, laden Sie stattdessen Version 24.11.17 herunter."
     },
     "rev:shotcut:qa[2][2]": {
       "h": "80b6866caafe",
@@ -469,8 +525,8 @@
       "t": "Sollte ich Shotcut oder Kdenlive wählen?"
     },
     "rev:shotcut:qa[3][1]": {
-      "h": "dee9c0d2d792",
-      "t": "Beginnen Sie mit Shotcut, wenn Ihre Videos kurz und einfach sind. Wenn Sie mit mehreren Kameras filmen, wird im Handbuch von Kdenlive beschrieben, wie Sie während der Wiedergabe zwischen Blickwinkeln wechseln. Wir haben es aber nicht ausprobiert. Wenn Sie Timelines zwischen Editoren verschieben, prüfen Sie jede Einstellung, jeden Titel und jede Farbe. Keine der 12 Timelines, die wir aus Premiere exportiert haben, blieb nach einer kleinen Bearbeitung in Kdenlive intakt. Als FilmCrafts Kommandozeilenwerkzeug einen OpenTimelineIO-Export aus Kdenlive öffnete, waren die Titel leer und die Farbkorrekturen fehlten. Eine Person, die beide Programme verwendet hat, findet Shotcut einfacher und Kdenlive besser ausgestattet und empfiehlt, beide auszuprobieren."
+      "h": "4e89c6dd3fb3",
+      "t": "Beginnen Sie mit Shotcut, wenn Ihre Videos kurz und einfach sind. Wenn Sie mit mehreren Kameras filmen, beschreibt das Handbuch von Kdenlive, wie man während der Wiedergabe zwischen Blickwinkeln wechselt. Wir haben es jedoch nicht ausprobiert.\n\nKdenlive kann Zeitleisten auch mit anderen Editoren austauschen, aber keine unserer Zeitleisten kam intakt zurück. Eine Person, die beide Programme verwendet hat, findet Shotcut einfacher und Kdenlive besser ausgestattet und empfiehlt, beide auszuprobieren."
     },
     "rev:shotcut:qa[3][2]": {
       "h": "cdc0bed39dda",
@@ -481,8 +537,8 @@
       "t": "Ist Shotcut ein guter Ersatz für Final Cut Pro?"
     },
     "rev:shotcut:qa[4][1]": {
-      "h": "913ca73ffb12",
-      "t": "Für einfache Videos ja, und es läuft auch unter Windows und Linux. Dafür verlieren Sie die magnetische Timeline, Multicam, die Suche in Ihrem Material nach Bildinhalten und das Freistellen einer Person ohne Greenscreen. Final Cut Pro kann eine Weitwinkelaufnahme außerdem selbstständig für ein Smartphone neu ausrichten. Der Export eines fünfminütigen Films dauerte auf einem Mac in Shotcut 186 Sekunden und in Final Cut Pro 43 Sekunden. Die einzige FCPXML-Datei, die wir unter Linux mit Shotcut ausprobiert haben, ließ sich nicht als Schnitt öffnen. Bewahren Sie daher das Originalprojekt auf."
+      "h": "533d54ccf952",
+      "t": "Für einfache Videos ja, und es läuft auch unter Windows und Linux. Sie würden die magnetische Zeitleiste, Multicam, die Suche nach Inhalten in Ihrem Videomaterial und das Freistellen von Personen ohne Greenscreen verlieren.\n\nFinal Cut Pro kann außerdem selbstständig einen breiten Ausschnitt für ein Smartphone neu formatieren. Auf unserem Mac dauerten Exporte mit Shotcut etwa viermal so lange.\n\nDie eine Final Cut Pro XML-Datei, die wir ausprobiert haben, ließ sich nicht als Schnittprojekt öffnen. Bewahren Sie daher das Originalprojekt auf."
     },
     "rev:shotcut:qa[4][2]": {
       "h": "c22c6c95fb7f",
@@ -493,8 +549,8 @@
       "t": "Ist die Installation von Shotcut sicher?"
     },
     "rev:shotcut:qa[5][1]": {
-      "h": "a4275257ddad",
-      "t": "Laden Sie Shotcut von shotcut.org herunter und halten Sie es aktuell. Version 26.9 behob Sicherheitsprobleme beim Herunterladen von Dateien durch Shotcut. Die Entwickler empfehlen allen, ein Update durchzuführen. Sie geben außerdem an, dass Shotcut keine personenbezogenen Daten erfasst und Ihre Nutzung nicht nachverfolgt. Für die Version aus dem Microsoft Store gelten die Datenschutzbestimmungen von Microsoft."
+      "h": "fa662556e8e2",
+      "t": "Laden Sie Shotcut von shotcut.org herunter und halten Sie es auf dem neuesten Stand. Version 26.9 behob Sicherheitsprobleme beim Herunterladen von Dateien durch Shotcut. Die Entwickler empfehlen allen ein Upgrade.\n\nLaut den Entwicklern sammelt Shotcut auch keine persönlichen Daten und verfolgt nicht, wie Sie es nutzen. Für die Version aus dem Microsoft Store gelten die Datenschutzbestimmungen von Microsoft."
     },
     "rev:shotcut:qa[5][2]": {
       "h": "1b661dd1d6e4",
@@ -568,6 +624,14 @@
       "h": "3326713c8e62",
       "t": "Premiere Pro mit geöffnetem Audiomixer"
     },
+    "orig:premiere-pro:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
     "orig:premiere-pro:ch[0].fit": {
       "h": "fb2893e3e94f",
       "t": "für einen vollwertigen Editor unter Linux"
@@ -581,8 +645,8 @@
       "t": "Passen Titel und Motiv beide auf einen Smartphone-Bildschirm?"
     },
     "orig:premiere-pro:st:filmcraft-vertical.body": {
-      "h": "7ae689a3aab7",
-      "t": "**Wer ein Querformatvideo in einen vertikalen Rahmen füllt, schneidet etwa zwei Drittel der Bildbreite ab.** In FilmCraft für Mac zeigt der Arbeitsbereich „Vertical“, ob der Titel noch passt. Die Entwickler nennen die automatische Neuausrichtung näherungsweise, prüfen Sie daher, ob das Motiv durchgehend im Bild bleibt."
+      "h": "91355b06c92b",
+      "t": "**Wenn Sie einen breiten Ausschnitt in einen Hochformatrahmen einpassen, werden etwa zwei Drittel der Bildbreite abgeschnitten.** In FilmCraft zeigt der Arbeitsbereich Vertical, ob der Titel noch hineinpasst. Die Entwickler bezeichnen das automatische Reframing als Näherung. Prüfen Sie deshalb, ob das Motiv während des gesamten Videos im Bild bleibt."
     },
     "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
       "h": "f67b3716fdb5",
@@ -641,8 +705,8 @@
       "t": "Kein öffentlicher Nachweis"
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.s": {
-      "h": "097bb4efb9ff",
-      "t": "Wir konnten keinen fairen Geschwindigkeitstest von Premiere Pro abschließen."
+      "h": "3c9499cd5b83",
+      "t": "Wir haben in Premiere Pro nur zwei kleine Schritte gemessen, und eine Bewertung braucht drei gemeinsame Aufgaben."
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.st": {
       "h": "51e3a01219f2",

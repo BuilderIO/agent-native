@@ -240,18 +240,6 @@
       "h": "43c3ebaaa627",
       "t": "Un budget des Nations Unies de 44 pages est passé à 53 pages lorsque l’outil en ligne de commande de WordCraft sur Mac a créé le PDF. Vérifiez les références aux numéros de page."
     },
-    "rev:wordcraft:story:word-files.heading": {
-      "h": "a38c24ae6639",
-      "t": "WordCraft peut-il ouvrir des fichiers Word sans modifier la mise en page ?"
-    },
-    "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "bb279ba821c1",
-      "t": "**Ouvrez la copie enregistrée dans Word avant de l’envoyer.** Lors de notre vérification dans l’éditeur web, la plupart des fichiers s’affichaient correctement une fois rouverts dans Word, mais seule une minorité s’affichait correctement dans les deux applications."
-    },
-    "rev:wordcraft:story:word-files.b[1].t[0]": {
-      "h": "f35a2e762da1",
-      "t": "Vérifiez en particulier l’ombrage des tableaux et les sauts de page. Lors de la création de PDF avec les outils en ligne de commande, de longs tableaux ont fait passer un budget de 44 à 53 pages dans WordCraft, tandis qu’ONLYOFFICE l’a conservé à 44 pages."
-    },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
       "t": "WordCraft peut-il gérer les commentaires et le suivi des modifications ?"
@@ -275,6 +263,18 @@
     "rev:wordcraft:story:reviewing.credit[2]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:wordcraft:story:word-files.heading": {
+      "h": "4d8568c4146f",
+      "t": "La mise en page de mon document Word restera-t-elle intacte ?"
+    },
+    "rev:wordcraft:story:word-files.b[0].t[0]": {
+      "h": "b374623ef0e2",
+      "t": "**Ouvrez la copie enregistrée dans Word avant de l’envoyer.** La plupart des fichiers que nous avons modifiés dans la version web s’affichaient correctement de nouveau dans Word, mais seule une minorité s’affichait correctement dans les deux applications."
+    },
+    "rev:wordcraft:story:word-files.b[1].t[0]": {
+      "h": "f35a2e762da1",
+      "t": "Vérifiez en particulier l’ombrage des tableaux et les sauts de page. Lors de la création de PDF avec les outils en ligne de commande, de longs tableaux ont fait passer un budget de 44 à 53 pages dans WordCraft, tandis qu’ONLYOFFICE l’a conservé à 44 pages."
     },
     "rev:wordcraft:story:pictures-and-tables.heading": {
       "h": "a1e4868c95a7",
@@ -593,8 +593,8 @@
       "t": "Lors de notre test, l’application Mac de WordCraft a exporté un court document en PDF. Dans la version web, l’exportation en PDF n’a rien donné, même si l’enregistrement au format .docx a fonctionné."
     },
     "orig:word:plans": {
-      "h": "20e10c7368c2",
-      "t": "Microsoft 365 Personnel comprend Word pour ordinateur et coûte $9.99 par mois ou $99.99 par an pour une personne aux États-Unis. Word pour le Web est gratuit avec un compte Microsoft."
+      "h": "5a5d338cf0bc",
+      "t": "Microsoft 365 Personal inclut la version de bureau de Word et coûte $9.99 par mois ou $99.99 par an pour une personne aux États-Unis. **Word pour le web est gratuit avec un compte Microsoft.**"
     },
     "orig:word:guideLink": {
       "h": "a150695a46d6",
@@ -657,8 +657,8 @@
       "t": "Vos fichiers Word auront-ils la même apparence ?"
     },
     "orig:word:st:word-file-layout.body": {
-      "h": "7b6054fa911a",
-      "t": "**Vérifiez où les pages se coupent.** Nous avons comparé des PDF créés à partir des mêmes documents dans chaque éditeur avec les originaux Word. WordCraft a le plus souvent conservé les mots près de leur emplacement d’origine. Dans un document, LibreOffice Writer a déplacé la première ligne sur la page précédente. Certains PDF de GenOffice Docs ont perdu leur en-tête ; vérifiez donc la première page d’une lettre.\n\n**Une copie modifiée peut avoir une apparence différente lorsqu’elle est rouverte dans Word.** Dans un document modifié et enregistré avec LibreOffice Writer, les notes de bas de page commençaient à 8 au lieu de 1. Dans les fichiers enregistrés avec ONLYOFFICE, les commentaires masqués perdaient parfois leurs liens avec la page et les mots se retrouvaient collés dans les légendes des images. Conservez votre original si vous devez échanger des modifications."
+      "h": "48004e70d1fd",
+      "t": "**Vérifiez où les pages se coupent.** WordCraft a le plus souvent conservé les mots près de leur position d’origine dans les PDF que nous avons comparés avec Word.\n\nLibreOffice Writer a déplacé une première ligne sur la page précédente dans un document. Certains PDF de GenOffice Docs ont perdu leur en-tête, vérifiez donc aussi la première page.\n\n**Conservez l’original lorsque vous échangez des modifications.** Dans un document enregistré par Writer, les notes de bas de page commençaient à 8 au lieu de 1.\n\nDans certains fichiers ONLYOFFICE, les commentaires masqués ont perdu leurs liens avec la page et les mots se sont collés dans les légendes des images."
     },
     "orig:word:st:word-file-layout.img[0].alt": {
       "h": "e36c846bb8da",
