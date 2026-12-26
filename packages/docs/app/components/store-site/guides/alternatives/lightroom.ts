@@ -337,7 +337,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           "**Everyday adjustments paste across a shoot, and full-size JPEG export works.** In our test, pasting an exposure change onto 20 RAW photos worked, and 20 photos exported as full-size JPEGs.",
         ],
         bad: [
-          "**There is no library, albums or ratings like Lightroom.** Its makers say it lacks digital asset management, where darktable keeps a library database with ratings and collections on your computer.",
+          "**You can give photos star ratings, but RawTherapee doesn’t organize them into a Lightroom-style library or albums.** Its makers say it lacks digital asset management, where darktable keeps a library database with ratings and collections on your computer.",
           "**Printing and uploading are not part of it.** You export a finished photo and print or share it from another app.",
           "**Plan to learn its ways.** Its makers aim it at people who are eager to learn and ready to read the documentation, so expect to spend time learning them before a shoot depends on it.",
         ],
