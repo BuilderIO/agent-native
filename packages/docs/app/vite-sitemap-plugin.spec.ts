@@ -772,7 +772,10 @@ describe("docs agent web generation", () => {
       for (const app of storeApps)
         expect(directory).toContain("](/apps/store/" + app.id + "/)");
       expect(directory).toContain("](/apps/alternatives/figma/)");
-      expect(read("apps/store/univer.md")).toContain("Excel file import");
+      // oracle-change: The About text now states the Excel limit as a sentence.
+      expect(read("apps/store/univer.md")).toContain(
+        "can’t import or export Excel files",
+      );
       expect(read("apps/store/univer.md")).toContain(
         "](/apps/mods/univer-unpivot-columns/)",
       );
