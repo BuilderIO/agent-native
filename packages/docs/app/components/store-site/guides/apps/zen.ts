@@ -27,7 +27,7 @@ export const zen: AppGuide = {
     "**Zen’s import keeps pinned tabs.** We read its code and release notes but didn’t try it ourselves, so save your unpinned links from Arc’s signed-out screen too.",
   snag: "There’s no row of tabs along the top, and no setting to bring it back.",
   notes: {
-    "your-arc-spaces-imported": "Zen documents the import. We didn’t try it.",
+    "your-arc-spaces-imported": "Zen documents the import. We didn’t try it. Arc: this is about leaving Arc, so it doesn’t apply to Arc itself.",
     "a-space-for-each-project":
       "Each Zen space has its own tabs, pins and folders.",
     "different-sign-ins-side-by-side":
@@ -39,7 +39,7 @@ export const zen: AppGuide = {
       "Zen describes sending a site to a chosen space, much like Arc’s Air Traffic Control.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
-      "Protected video didn’t play in the release we reviewed. Zen says 1.28b fixes it; we haven’t tested that. This is unconfirmed for Arc.",
+      "Protected video didn’t play in the release we reviewed. Zen says 1.28b fixes it; we haven’t tested that. Whether Arc played protected video isn’t stated on the pages we could read, and Arc is no longer available to try.",
     "pinned-tabs-that-stay-put": "Zen’s import includes pinned tabs.",
   },
   comparison: "Features",
