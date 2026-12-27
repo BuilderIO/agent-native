@@ -16,7 +16,7 @@ export const librecad: AppGuide = {
     "LibreCAD suits 2D work you can finish on one sheet. You can draft from measurements and send a scaled PDF, but a client who expects an editable AutoCAD drawing back may need to change how you exchange files.",
   verdict: {
     intro:
-      "LibreCAD is a free app for drawing 2D plans to scale. **Will your client get the same sheets back** after you edit a floor plan?",
+      "LibreCAD lets you move a wall, update its dimensions and print a floor plan to scale. **Will the sheets still look right** when your client reopens the drawing?",
     good: [
       "**You can print only what matters.** Hide the furniture while you work on the walls, or keep a whole layer out of the print. Switch it back on and everything returns.",
       "**Keep repeated symbols consistent.** Copies of the same block update together, even after you close and reopen the drawing.",
@@ -47,9 +47,9 @@ export const librecad: AppGuide = {
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
   headline: "How familiar is LibreCAD after AutoCAD?",
-  body: "**You can still draw on layers, snap to endpoints and enter a point relative to the last one with @.** Watch the shortcuts, because “tr” starts a circle and “tm” trims a line.",
+  body: "**Layers and snaps feel familiar, but the shortcuts change.** You can still enter a point relative to the last one with @.",
   result:
-    "For a drawing with lots of layers, the Layer Tree keeps useful controls together. You can hide the furniture with the eye icon, or lock a section to select what’s underneath it.",
+    "Type “tm” to trim a line. The familiar “tr” starts a circle instead.\n\nIn the Layer Tree, hide the furniture to see the floor plan or lock a section to select what’s underneath it.",
   snag: "Snap to both endpoints before adding a dimension. By eye, we got 111 for a section that measured 110 with the endpoints selected.",
   comparison: "Features",
   tradeoff:
@@ -98,7 +98,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "repeated-symbols",
       heading: "Can I change every copy of a symbol at once?",
-      body: "**Yes, provided the copies share a block.** That makes it easy to revise a symbol throughout a plan.\n\nLibreCAD’s manual warns that each insert from the Library Browser creates an independent block. Place subsequent copies from the Block List to keep them linked.",
+      body: "**Change a symbol once and every copy updates**, provided the copies share a block.\n\nEach insert from the Library Browser creates an independent block. Place subsequent copies from the Block List to keep them linked.",
       images: [
         {
           label: "LibreCAD, a shared planting symbol",
@@ -165,7 +165,7 @@ export const librecad: AppGuide = {
     },
   ],
   takeaway:
-    "**We’d use LibreCAD to mark up a DXF floor plan or draw a part for a single sheet.** You can work by coordinates, keep symbols consistent and check a known dimension in the exported PDF. Its Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD if the contract calls for DWG or a set of editable layouts.** Entire sheets can come back empty.\n\nExchange a sample first and keep the originals until the recipient has checked the copy.",
+    "**We’d use LibreCAD to mark up a DXF floor plan or draw a part for a single sheet.** You can work by coordinates, keep symbols consistent and check a known dimension in the exported PDF.\n\nIts Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD if the contract calls for DWG or a set of editable layouts.** Entire sheets can come back empty.\n\nExchange a sample first and keep the originals until the recipient has checked the copy.",
   feedback: "We tested LibreCAD 2.2.1.6 on Linux (Debian 13.7).",
   method: [
     [
@@ -246,7 +246,7 @@ export const librecad: AppGuide = {
     ],
     [
       "What if the right text is in the file but I see diamonds?",
-      "**Check the fonts available on your machine before retyping the labels.** Our electrical diagram showed diamonds in place of Cyrillic letters, but a script found the original strings intact. We didn’t establish the cause.",
+      "**Check your fonts before retyping the labels.** Our electrical diagram showed diamonds in place of Cyrillic letters, but the original text was intact. We couldn’t establish the cause.",
       "Fonts included with LibreCAD",
       "https://docs.librecad.org/en/latest/appx/fonts.html",
     ],
