@@ -385,20 +385,20 @@
       "t": "Die kostenlose TinyPNG-Alternative im Vergleich"
     },
     "orig:tinypng:perf.summary": {
-      "h": "204652e09133",
-      "t": "**MAZANOKE ist für WebP schneller, während Squoosh Browser PNG für große PNGs weit schneller ist.** Squoosh behält jedes Pixel, während MAZANOKE die Farben reduziert und eine Datei mit einem Drittel der Größe speichert.\n\nProbieren Sie Browser PNG aus, wenn OxiPNG bei einem großen Bild hängt (bei uns hing es). Der langsame PNG-Export drückte die Note von MAZANOKE, und TinyPNG wurde nicht zeitlich gemessen, weil es auf seinen eigenen Servern läuft."
+      "h": "e289faadb537",
+      "t": "MAZANOKE speicherte jedes JPEG in etwa 1,1 bis 1,2 Sekunden. Squoosh brauchte 2,7 bis 3,3 Sekunden und TinyPNG 25 bis 30 Sekunden, einschließlich Upload, Serverarbeit und Download. TinyPNG erzeugte die kleinsten Dateien und MAZANOKE die größten."
     },
     "orig:tinypng:perf.scope": {
-      "h": "694dea681fb9",
-      "t": "Medianzeiten für drei Aufgaben mit jeweils drei Durchläufen · 25. Dezember 2026"
+      "h": "d63962c323e7",
+      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "orig:tinypng:perf.method": {
-      "h": "ee2479247349",
-      "t": "Wir haben Squoosh (squoosh.app) und MAZANOKE 1.1.7 am 25. Dez. 2026 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2) in Chrome 159 gemessen. Beide erhielten dasselbe Foto, ein 51-Megapixel-JPEG mit 10 MB, und arbeiteten nach dem Laden ohne Netzwerkverbindung. OxiPNG erstellte bei keinem von zwei Versuchen innerhalb von drei Minuten eine Datei. Deshalb verwendeten wir Browser PNG. Die fertigen PNGs waren in Squoosh 75.1 MB und in MAZANOKE 25.1 MB groß. Ohne PNG bekäme MAZANOKE eine A- und Squoosh eine C-Note. Jede App führte jede Aufgabe dreimal aus; gewertet wurde die mittlere Zeit. Keine Aufgabe wich zwischen den Durchläufen um mehr als 3% ab. Für jede Aufgabe erhält jede App eine Zehntelsekunde ohne Abzug."
+      "h": "8317c71280b5",
+      "t": "Wir haben Chrome 159 auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.3.1 (a) verwendet. Die Verbindung maß etwa 736 Mbps Upload und 829 Mbps Download. Wir haben jede App von der Übergabe eines JPEG bis zum Speichern des fertigen JPEG auf der Festplatte gemessen, jeweils mit den Standardeinstellungen. Jeder Durchgang verwendete einen frischen Ausschnitt desselben Fotos, bei allen drei Apps identisch. Alle 27 Dateien wurden mit den Originalabmessungen geöffnet und waren kleiner als ihre Eingaben. Der Unterschied zwischen TinyPNGs schnellstem und langsamstem Durchlauf beim ersten Bild betrug 25,8 % des Medians. Wir haben alle drei Durchläufe behalten."
     },
     "orig:tinypng:perf.limits": {
-      "h": "def50c244f48",
-      "t": "Jede Aufgabe beginnt mit der Übergabe des Fotos und endet, sobald die fertige Datei auf dem Datenträger liegt. Bei beiden Aufgaben in voller Größe bleibt das Foto bei 8,256 x 6,192 Pixeln. Bei der dritten Aufgabe wird es auf 6,000 x 4,500 Pixel verkleinert. Für beide WebP-Aufgaben gilt Qualität 80. Die beiden PNG-Dateien entstehen nicht auf dieselbe Weise: Squoosh behält jeden Pixel bei, MAZANOKE reduziert die Farben. Wenn Sie nach WebP konvertieren, sind die PNG-Zeiten für Sie unerheblich. Squoosh vergisst die Einstellungen bei jedem neuen Foto, deshalb gehört ihre Auswahl zur gemessenen Zeit. Unser Skript wählte sie aus, sobald das Foto angezeigt wurde. MAZANOKE behält die Einstellungen bei und startet sofort, deshalb stellten wir sie vorher ein. Die eigenen Prüfungen unseres Skripts machten etwa 0.2 Sekunden jeder Squoosh-Zeit aus. Ohne diese Prüfungen blieben beide Noten gleich. Für PNG verwendeten wir Squooshs „Browser PNG“. Qualität 80 bedeutet in den beiden Apps nicht dasselbe. Die WebP-Dateien waren fast gleich groß: 2.9 MB in voller Größe und 1.6 MB bei 6,000 Pixeln. Wir prüften auch, ob die fertigen Bilder ähnlich aussahen. Auf den Screenshots waren die Einstellungen von MAZANOKE nicht zu sehen. Deshalb las unser Skript sie stattdessen vor jeder Aufgabe aus. Wir wählten diese größeren Aufgaben, nachdem bei einer früheren Version die meisten Aufgaben in weniger als einer Sekunde fertig waren. Bei einer nicht zeitlich gemessenen Prüfung wussten wir bereits, dass MAZANOKEs PNG-Export lange dauert. In einem früheren Test hatte Squoosh länger gewartet, als es eine Person müsste. Diese Zeiten verwarfen wir und testeten erneut. Vor unseren Aktionen prüften wir, ob die App im Vordergrund war. Den Bildschirm zeichneten wir jedoch nicht durchgehend auf, deshalb könnte eine kurze Unterbrechung unbemerkt geblieben sein."
+      "h": "ee680e279337",
+      "t": "Die Apps verwenden unterschiedliche Qualitätseinstellungen. Diese Bewertungen umfassen nur die JPEG-Komprimierung. Die lokalen WebP- und PNG-Konvertierungen haben wir separat gemessen."
     },
     "orig:tinypng:perf.evidence": {
       "h": "807d499e54d6",
@@ -529,24 +529,24 @@
       "t": "Hacker News, 2025"
     },
     "cmp:tinypng:trial.summary": {
-      "h": "204652e09133",
-      "t": "**MAZANOKE ist für WebP schneller, während Squoosh Browser PNG für große PNGs weit schneller ist.** Squoosh behält jedes Pixel, während MAZANOKE die Farben reduziert und eine Datei mit einem Drittel der Größe speichert.\n\nProbieren Sie Browser PNG aus, wenn OxiPNG bei einem großen Bild hängt (bei uns hing es). Der langsame PNG-Export drückte die Note von MAZANOKE, und TinyPNG wurde nicht zeitlich gemessen, weil es auf seinen eigenen Servern läuft."
+      "h": "e289faadb537",
+      "t": "MAZANOKE speicherte jedes JPEG in etwa 1,1 bis 1,2 Sekunden. Squoosh brauchte 2,7 bis 3,3 Sekunden und TinyPNG 25 bis 30 Sekunden, einschließlich Upload, Serverarbeit und Download. TinyPNG erzeugte die kleinsten Dateien und MAZANOKE die größten."
     },
     "cmp:tinypng:trial.method": {
-      "h": "bb3cf7e5c4da",
-      "t": "Wir haben Squoosh (squoosh.app) und MAZANOKE 1.1.7 am 25. Dez. 2026 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2) in Chrome 159 gemessen. Beide erhielten dasselbe Foto, ein 51-Megapixel-JPEG mit 10 MB, und funktionierten nach dem Laden ohne Netzwerkverbindung. OxiPNG erstellte bei keinem von zwei Versuchen innerhalb von drei Minuten eine Datei, deshalb verwendeten wir „Browser PNG“. Die fertigen PNGs waren in Squoosh 75.1 MB und in MAZANOKE 25.1 MB groß. Ohne PNG würde MAZANOKE eine A-Note und Squoosh eine C-Note erhalten. Wir haben jeden Auftrag in jeder App dreimal ausgeführt und den mittleren Wert verwendet. Kein Auftrag wich zwischen den Durchläufen um mehr als 3 % ab. Für jeden Auftrag erhält jede App eine Zehntelsekunde ohne Abzug. Die Zeitmessung beginnt mit der Übergabe des Fotos und endet, sobald die fertige Datei auf dem Datenträger liegt. Bei beiden Aufträgen in voller Größe bleibt das Foto bei 8,256 x 6,192 Pixeln. Beim dritten wird es auf 6,000 x 4,500 Pixel verkleinert. Für beide WebP-Aufträge gilt Qualität 80. Die beiden PNG-Dateien entstehen nicht auf dieselbe Weise: Squoosh behält jedes Pixel bei, MAZANOKE reduziert die Farben. Wenn Sie in WebP konvertieren, sind die PNG-Zeiten für Sie nicht relevant. Squoosh vergisst seine Einstellungen bei jedem neuen Foto, deshalb zählt ihre Auswahl zur gemessenen Zeit. Unser Skript nahm die Einstellungen vor, sobald das Foto angezeigt wurde. MAZANOKE behält die Einstellungen bei und startet sofort, daher legten wir sie vorher fest. Die eigenen Prüfungen unseres Skripts nahmen bei jeder Squoosh-Zeit etwa 0.2 Sekunden in Anspruch. Ohne diese Prüfungen blieben beide Noten gleich. Für PNG verwendeten wir Squooshs „Browser PNG“. Qualität 80 bedeutet in den beiden Apps nicht dasselbe. Die WebP-Dateien waren fast gleich groß: 2.9 MB in voller Größe und 1.6 MB bei 6,000 Pixeln. Wir prüften auch, ob die fertigen Bilder ähnlich aussahen. Auf den von uns aufgenommenen Bildern waren MAZANOKEs Einstellungen nicht zu sehen, deshalb las unser Skript sie vor jedem Auftrag aus. Wir wählten diese größeren Aufträge, nachdem die meisten Aufträge in einer früheren Version weniger als eine Sekunde gedauert hatten. Aus nicht zeitlich erfassten Tests wussten wir, dass MAZANOKEs PNG-Export lange dauert. Bei einem früheren Test hatte Squoosh länger gewartet, als es für eine Person nötig gewesen wäre. Diese Zeiten verwarfen wir und testeten erneut. Vor unseren Eingaben prüften wir, ob die App im Vordergrund war. Den Bildschirm zeichneten wir jedoch nicht durchgehend auf, daher könnte eine kurze Unterbrechung unbemerkt geblieben sein."
+      "h": "d6dc471b5b17",
+      "t": "Wir haben Chrome 159 auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.3.1 (a) verwendet. Die Verbindung maß etwa 736 Mbps Upload und 829 Mbps Download. Wir haben jede App von der Übergabe eines JPEG bis zum Speichern des fertigen JPEG auf der Festplatte gemessen, jeweils mit den Standardeinstellungen. Jeder Durchgang verwendete einen frischen Ausschnitt desselben Fotos, bei allen drei Apps identisch. Alle 27 Dateien wurden mit den Originalabmessungen geöffnet und waren kleiner als ihre Eingaben. Der Unterschied zwischen TinyPNGs schnellstem und langsamstem Durchlauf beim ersten Bild betrug 25,8 % des Medians. Wir haben alle drei Durchläufe behalten. Die Apps verwenden unterschiedliche Qualitätseinstellungen. Diese Bewertungen umfassen nur die JPEG-Komprimierung. Die lokalen WebP- und PNG-Konvertierungen haben wir separat gemessen."
     },
     "cmp:tinypng:trial.gn[TinyPNG]": {
-      "h": "c05de2f71181",
-      "t": "TinyPNG verkleinert Bilder auf eigenen Servern. Deshalb haben wir nur Apps gemessen, die auf Ihrem Computer arbeiten."
+      "h": "c19a11ffb40e",
+      "t": "Die Zeit umfasst das Hochladen des Bildes, die Verarbeitung auf TinyPNGs Servern und den Download des Ergebnisses."
     },
     "cmp:tinypng:trial.gn[Squoosh]": {
-      "h": "1d2c8e688e46",
-      "t": "Die PNG-Aufgabe entscheidet diese Note. Ohne sie würde Squoosh ein C erhalten. Diese Note gilt für squoosh.app, nicht für die veränderte Kopie, die Get installiert."
+      "h": "737530b22e27",
+      "t": "Wir haben squoosh.app mit seinen Standard-JPEG-Einstellungen gemessen. Die Get-Schaltfläche installiert eine modifizierte Version."
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
-      "h": "22f0789b797e",
-      "t": "Die PNG-Aufgabe entscheidet diese Note. Ohne sie würde MAZANOKE ein A erhalten."
+      "h": "3f88a7e61788",
+      "t": "MAZANOKE war am schnellsten fertig und erzeugte die größten JPEGs."
     },
     "cmp:tinypng:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -656,14 +656,6 @@
       "h": "5f1009f86533",
       "t": "Keine öffentlichen Informationen"
     },
-    "gr:alternatives/tinypng:TinyPNG:Performance.s": {
-      "h": "cf558b46fd8b",
-      "t": "TinyPNG lädt Bilder zur Komprimierung hoch, während Squoosh und MAZANOKE im Browser arbeiten. Bei einem Vergleich würde daher nur bei einer App die Upload-Zeit mitgerechnet."
-    },
-    "gr:alternatives/tinypng:TinyPNG:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "gr:alternatives/tinypng:MAZANOKE:Compatibility.s": {
       "h": "069b234fa1df",
       "t": "Diese Apps verkleinern nur Bilder. Es gibt nichts, was Sie mitnehmen müssen."
@@ -687,6 +679,26 @@
     "orig:tinypng:win.alt": {
       "h": "ab1e8f57c7d6",
       "t": "TinyPNG zeigt bei einem Bergfoto eine Reduzierung um 77%, von 2 MB auf 519 kB"
+    },
+    "cmp:tinypng:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "cmp:tinypng:add[0].summary": {
+      "h": "204652e09133",
+      "t": "**MAZANOKE ist für WebP schneller, während Squoosh Browser PNG für große PNGs weit schneller ist.** Squoosh behält jedes Pixel, während MAZANOKE die Farben reduziert und eine Datei mit einem Drittel der Größe speichert.\n\nProbieren Sie Browser PNG aus, wenn OxiPNG bei einem großen Bild hängt (bei uns hing es). Der langsame PNG-Export drückte die Note von MAZANOKE, und TinyPNG wurde nicht zeitlich gemessen, weil es auf seinen eigenen Servern läuft."
+    },
+    "cmp:tinypng:add[0].method": {
+      "h": "bb3cf7e5c4da",
+      "t": "Wir haben Squoosh (squoosh.app) und MAZANOKE 1.1.7 am 25. Dez. 2026 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2) in Chrome 159 gemessen. Beide erhielten dasselbe Foto, ein 51-Megapixel-JPEG mit 10 MB, und funktionierten nach dem Laden ohne Netzwerkverbindung. OxiPNG erstellte bei keinem von zwei Versuchen innerhalb von drei Minuten eine Datei, deshalb verwendeten wir „Browser PNG“. Die fertigen PNGs waren in Squoosh 75.1 MB und in MAZANOKE 25.1 MB groß. Ohne PNG würde MAZANOKE eine A-Note und Squoosh eine C-Note erhalten. Wir haben jeden Auftrag in jeder App dreimal ausgeführt und den mittleren Wert verwendet. Kein Auftrag wich zwischen den Durchläufen um mehr als 3 % ab. Für jeden Auftrag erhält jede App eine Zehntelsekunde ohne Abzug. Die Zeitmessung beginnt mit der Übergabe des Fotos und endet, sobald die fertige Datei auf dem Datenträger liegt. Bei beiden Aufträgen in voller Größe bleibt das Foto bei 8,256 x 6,192 Pixeln. Beim dritten wird es auf 6,000 x 4,500 Pixel verkleinert. Für beide WebP-Aufträge gilt Qualität 80. Die beiden PNG-Dateien entstehen nicht auf dieselbe Weise: Squoosh behält jedes Pixel bei, MAZANOKE reduziert die Farben. Wenn Sie in WebP konvertieren, sind die PNG-Zeiten für Sie nicht relevant. Squoosh vergisst seine Einstellungen bei jedem neuen Foto, deshalb zählt ihre Auswahl zur gemessenen Zeit. Unser Skript nahm die Einstellungen vor, sobald das Foto angezeigt wurde. MAZANOKE behält die Einstellungen bei und startet sofort, daher legten wir sie vorher fest. Die eigenen Prüfungen unseres Skripts nahmen bei jeder Squoosh-Zeit etwa 0.2 Sekunden in Anspruch. Ohne diese Prüfungen blieben beide Noten gleich. Für PNG verwendeten wir Squooshs „Browser PNG“. Qualität 80 bedeutet in den beiden Apps nicht dasselbe. Die WebP-Dateien waren fast gleich groß: 2.9 MB in voller Größe und 1.6 MB bei 6,000 Pixeln. Wir prüften auch, ob die fertigen Bilder ähnlich aussahen. Auf den von uns aufgenommenen Bildern waren MAZANOKEs Einstellungen nicht zu sehen, deshalb las unser Skript sie vor jedem Auftrag aus. Wir wählten diese größeren Aufträge, nachdem die meisten Aufträge in einer früheren Version weniger als eine Sekunde gedauert hatten. Aus nicht zeitlich erfassten Tests wussten wir, dass MAZANOKEs PNG-Export lange dauert. Bei einem früheren Test hatte Squoosh länger gewartet, als es für eine Person nötig gewesen wäre. Diese Zeiten verwarfen wir und testeten erneut. Vor unseren Eingaben prüften wir, ob die App im Vordergrund war. Den Bildschirm zeichneten wir jedoch nicht durchgehend auf, daher könnte eine kurze Unterbrechung unbemerkt geblieben sein."
+    },
+    "cmp:tinypng:add[0].gn[Squoosh]": {
+      "h": "1d2c8e688e46",
+      "t": "Die PNG-Aufgabe entscheidet diese Note. Ohne sie würde Squoosh ein C erhalten. Diese Note gilt für squoosh.app, nicht für die veränderte Kopie, die Get installiert."
+    },
+    "cmp:tinypng:add[0].gn[MAZANOKE]": {
+      "h": "22f0789b797e",
+      "t": "Die PNG-Aufgabe entscheidet diese Note. Ohne sie würde MAZANOKE ein A erhalten."
     }
   }
 }

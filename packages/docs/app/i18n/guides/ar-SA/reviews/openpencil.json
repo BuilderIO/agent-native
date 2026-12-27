@@ -272,42 +272,6 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
-    "rev:openpencil:story:spacing.heading": {
-      "h": "d3aaf5cc0b3a",
-      "t": "أين توجد أدوات ضبط التباعد؟"
-    },
-    "rev:openpencil:story:spacing.b[0].t[0]": {
-      "h": "51666d4582eb",
-      "t": "**يسمّي Figma المسافة بين العناصر والهوامش الداخلية حولها.** أما OpenPencil فيستخدم رموزًا لكليهما، ما قد يبطئك أثناء التعلّم."
-    },
-    "rev:openpencil:story:spacing.b[1].t[0]": {
-      "h": "3908ac710daf",
-      "t": "لم نتحقق مما إذا كان تغيير قيم التباعد ينتج التخطيط نفسه في كلا التطبيقين."
-    },
-    "rev:openpencil:story:spacing.b[2].img[0].alt": {
-      "h": "8b1c8c6a051e",
-      "t": "تسمّي لوحة التخطيط التلقائي في Figma الخيارين Gap وPadding. وكلاهما مضبوط على صفر."
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].alt": {
-      "h": "2395c3f46ce4",
-      "t": "يعرض تطبيق OpenPencil على Mac رموزًا بجانب حقول التباعد، وجميعها مضبوطة على صفر."
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].detail": {
-      "h": "8b3795aa2539",
-      "t": "Mac"
-    },
-    "rev:openpencil:story:spacing.credit[0]": {
-      "h": "4d0b5206c28b",
-      "t": "IT-Wallet من Designers Italia"
-    },
-    "rev:openpencil:story:spacing.credit[1]": {
-      "h": "d03502c43d74",
-      "t": "، "
-    },
-    "rev:openpencil:story:spacing.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
     "rev:openpencil:story:developer-handoff.heading": {
       "h": "f1c9ff355b77",
       "t": "ما إعدادات النص التي يمكن للمطوّر قراءتها؟"
@@ -603,6 +567,46 @@
     "rev:openpencil:story:developer-handoff.b[4].t[0]": {
       "h": "08ffd4965008",
       "t": "**يتطلب OpenPencil إعدادًا منفصلًا لـ MCP.** يوفّر كل من Figma وOpenPencil خوادم MCP يمكنها تمرير التصميم إلى مساعد برمجة يعمل بالذكاء الاصطناعي."
+    },
+    "rev:openpencil:story:returned-to-figma.heading": {
+      "h": "b6500210c9e4",
+      "t": "هل يعود الملف المعدل سليما في Figma؟"
+    },
+    "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
+      "h": "c89ef18ca23a",
+      "t": "**غالبا ما تبدو الملفات التي تبدو مختلفة داخل OpenPencil صحيحة مرة أخرى عند العودة إلى Figma.** فتح Figma النسخ المحفوظة الـ20 كلها لدينا مع بقاء عناوينها قابلة للتحرير، وتطابقت 19 منها مع الأصل باستثناء التعديل."
+    },
+    "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
+      "h": "7f076ae13f39",
+      "t": "تعد طريقة عرض OpenPencil نفسها هي نقطة الضعف. وبدت التصميمات الـ11 كلها التي أمكننا الحكم عليها مختلفة عند الفتح، مع مشكلات مثل الصناديق الرمادية والشعار المفقود والدراجين وقد تحولوا إلى ظلال سوداء."
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
+      "h": "454c605c5baa",
+      "t": "صفحة IT-Wallet الأصلية مفتوحة في Figma، مع الرأس الأزرق والعنوان وثلاثة أزرار"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].detail": {
+      "h": "0682c5f2076f",
+      "t": "الأصل"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].alt": {
+      "h": "17a5d0497544",
+      "t": "النسخة المحفوظة من IT-Wallet في OpenPencil أُعيد فتحها في Figma، مع الرأس والعنوان والأزرار وملاحظة المطور نفسها"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].detail": {
+      "h": "b17e613b4ae2",
+      "t": "نسخة أُعيد فتحها في Figma"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "IT-Wallet من Designers Italia"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:openpencil:story:returned-to-figma.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
     }
   }
 }

@@ -217,40 +217,32 @@
       "t": "등급이 JPEG와 함께 가길 원하면 별을 사용하세요. Pick 플래그는 내보낼 때 떨어질 수 있습니다(저희 것은 떨어졌고 별은 남았습니다)."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
-      "h": "6dbc35e35014",
-      "t": "사진 하나에 플래그를 표시하면 두 사진이 모두 선택된 상태로 남을 수 있으므로 내보내기 전에 마음에 드는 사진만 선택하세요. Agent-Native의 선택 기능인 Blink Compare 모드는 같은 확대율로 두 사진을 번갈아 보여 줍니다."
+      "h": "4e5b46eb5a68",
+      "t": "사진 한 장에 플래그를 하면 둘 다 선택된 상태가 될 수 있으므로 내보내기 전에 가장 마음에 드는 사진만 선택하세요. 선택 사항인 "
     },
     "rev:lightcraft:story:compare-shots.b[4].img[0].alt": {
       "h": "5e2a3361dd84",
       "t": "LightCraft에서 나란히 배치한 황야의 일출 사진 두 장과 각 사진 아래의 별점"
     },
-    "rev:lightcraft:story:compare-shots.b[4].img[1].alt": {
-      "h": "5a06ca0d7073",
-      "t": "LightCraft 창을 가득 채운 꽃 사진, 두 가지 버전 중 두 번째 사진을 보여 주는 Blink Compare 모드"
-    },
-    "rev:lightcraft:story:compare-shots.b[4].img[1].detail": {
-      "h": "be84b228bb08",
-      "t": "Blink Compare 모드"
-    },
     "rev:lightcraft:story:compare-shots.credit[0]": {
-      "h": "91ba5444f5a8",
-      "t": "다음 모드로 표시됨: "
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     },
     "rev:lightcraft:story:compare-shots.credit[1]": {
-      "h": "b86bf4d55870",
-      "t": "Blink Compare"
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:lightcraft:story:compare-shots.credit[2]": {
-      "h": "ee51623ea85c",
-      "t": " 모드."
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
     },
     "rev:lightcraft:story:darken-the-sky.heading": {
       "h": "d74ac2afb0f2",
       "t": "LightCraft에서 사진의 일부만 보정할 수 있나요?"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "fa9a10ed399e",
-      "t": "**땅을 어둡게 하지 않고 하늘을 어둡게 할 수 있습니다.** 빨간 오버레이는 그라디언트가 사라지는 위치를 보여 줍니다.\n\nSky와 Subject는 AI 모델 없이 단순한 규칙을 따르므로, 하늘 마스크가 가까운 언덕이나 건물로 새어나올 수 있습니다. 저희 테스트에서는 산의 일부가 포함됐습니다.\n\nLightroom은 한 사람의 머리카락이나 피부를 선택할 수 있습니다. LightCraft에서는 해당 영역을 직접 붓으로 칠해야 하며, 촬영 전체에 적용하려면 시간이 걸립니다."
+      "h": "89c1f64ecd12",
+      "t": "**땅을 어둡게 하지 않고도 하늘을 어둡게 할 수 있습니다.** 빨간 오버레이는 그라데이션이 페이드되는 위치를 보여 주고, 아래 클립은 해안가의 하늘을 어둡게 하는 선형 그라데이션을 보여 줍니다.\n\nSky와 Subject는 AI 모델 없이 간단한 규칙을 따르므로 스카이 마스크가 근처 언덕이나 건물로 번질 수 있습니다(저희의 경우 산 일부가 포함되었습니다).\n\nLightroom은 한 사람의 머리카락이나 피부를 선택할 수 있습니다. LightCraft에서는 손으로 해당 영역을 브러시로 칠해야 하며, 촬영 전체에 걸쳐 시간이 걸립니다."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -723,6 +715,122 @@
     "rev:lightcraft:slides[4].clip.alt": {
       "h": "e0cd53414bd6",
       "t": "내장 샘플 풍경 LC01347을 연 LightCraft. 노출 슬라이더를 0.00에서 +2.34로 드래그하면 이미지가 밝아지고 히스토그램이 오른쪽으로 이동하며, 슬라이더를 두 번 클릭하면 노출이 0.00으로 초기화됩니다."
+    },
+    "rev:lightcraft:story:develop-and-export.heading": {
+      "h": "63901cccd502",
+      "t": "LightCraft에서 RAW 편집과 내보내기 결과는 어떻습니까?"
+    },
+    "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
+      "h": "742ddf27e575",
+      "t": "**같은 RAW 사진에 Lightroom의 슬라이더를 맞춰도 여전히 다른 느낌이 될 수 있습니다.** 황무지의 Canon RAW 사진에 동일한 Exposure, Highlights, Shadows, Vibrance 설정을 적용했을 때 LightCraft for Mac은 Lightroom보다 더 차갑고 평탄한 일출을 만들었습니다."
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
+      "h": "f7b0968eb698",
+      "t": "**큰 RAW 내보내기는 웹 에디션을 충돌시켰습니다.** 최대 42메가픽셀의 단일 사진과 최대 30메가픽셀의 배치는 전체 크기로 나왔지만, 45메가픽셀에서 60메가픽셀 사이의 파일 네 개 모두와 42메가픽셀 사진을 담은 배치 여덟 개 중 여섯 개에서 충돌이 발생했습니다."
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "LightCraft for Mac에서 Exposure 0.5, Highlights -60, Shadows 40, Vibrance 20으로 설정한 일출 때의 안개 낀 보라색 황무지"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW, 같은 슬라이더"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "Adobe Lightroom에서 Exposure +0.50, Highlights -60, Shadows +40, Vibrance +20으로 설정한 같은 안개 낀 보라색 황무지"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW, 같은 슬라이더"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[2]": {
+      "h": "3ea029f10eff",
+      "t": " Agent-Native의 모드는 같은 배율로 두 장면을 전환합니다."
+    },
+    "rev:lightcraft:story:develop-and-export.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "유럽우주국, NASA, J. Hester(애리조나 주립대학교)"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[1]": {
+      "h": "b86bf4d55870",
+      "t": "Blink Compare"
+    },
+    "rev:lightcraft:story:compare-shots.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "유럽우주국, NASA, J. Hester(애리조나 주립대학교)"
+    },
+    "rev:lightcraft:story:compare-shots.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:compare-shots.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:story:compare-shots.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:compare-shots.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.clip.alt": {
+      "h": "bc8fb765869e",
+      "t": "LightCraft의 바닷가 풍경. 흰 등대와 나무집, 바람에 휘어진 나무가 보입니다. 그라데이션이 사진 아래로 이동하며 하늘부터 울타리까지 어둡게 만든 뒤 다시 위로 올라갑니다."
     }
   }
 }

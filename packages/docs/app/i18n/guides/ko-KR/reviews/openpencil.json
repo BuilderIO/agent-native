@@ -272,42 +272,6 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
-    "rev:openpencil:story:spacing.heading": {
-      "h": "d3aaf5cc0b3a",
-      "t": "간격 설정은 어디에 있나요?"
-    },
-    "rev:openpencil:story:spacing.b[0].t[0]": {
-      "h": "51666d4582eb",
-      "t": "**Figma에서는 항목 사이 간격과 항목 주변 여백을 글자로 표시해요.** OpenPencil에서는 둘 다 아이콘으로 표시해서 익숙해지는 동안 작업 속도가 느려질 수 있어요."
-    },
-    "rev:openpencil:story:spacing.b[1].t[0]": {
-      "h": "3908ac710daf",
-      "t": "간격 값을 바꾸면 두 앱에서 같은 레이아웃이 나오는지는 확인하지 않았습니다."
-    },
-    "rev:openpencil:story:spacing.b[2].img[0].alt": {
-      "h": "8b1c8c6a051e",
-      "t": "Figma의 자동 레이아웃 패널에는 Gap과 Padding이 표시되어 있습니다. 둘 다 0으로 설정되어 있습니다."
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].alt": {
-      "h": "2395c3f46ce4",
-      "t": "OpenPencil Mac 앱에서 간격 입력란 옆에 아이콘이 표시되어 있으며, 모두 0으로 설정되어 있습니다."
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].detail": {
-      "h": "8b3795aa2539",
-      "t": "Mac"
-    },
-    "rev:openpencil:story:spacing.credit[0]": {
-      "h": "4d0b5206c28b",
-      "t": "Designers Italia의 IT-Wallet"
-    },
-    "rev:openpencil:story:spacing.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:openpencil:story:spacing.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
     "rev:openpencil:story:developer-handoff.heading": {
       "h": "f1c9ff355b77",
       "t": "개발자가 어떤 글꼴 설정을 확인할 수 있나요?"
@@ -603,6 +567,46 @@
     "rev:openpencil:story:developer-handoff.b[4].t[0]": {
       "h": "08ffd4965008",
       "t": "**OpenPencil에서 MCP를 사용하려면 별도로 설정해야 해요.** Figma와 OpenPencil 모두 디자인을 AI 코딩 도우미에 전달할 수 있는 MCP 서버를 제공해요."
+    },
+    "rev:openpencil:story:returned-to-figma.heading": {
+      "h": "b6500210c9e4",
+      "t": "편집한 파일이 Figma로 온전하게 돌아옵니까?"
+    },
+    "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
+      "h": "c89ef18ca23a",
+      "t": "**OpenPencil 안에서 다르게 보이는 파일이 Figma로 돌아오면 종종 원래대로 올바르게 보입니다.** Figma는 저희가 저장한 복사본 20개 모두를 제목을 여전히 편집할 수 있게 열었으며, 19개는 편집 내용을 제외하고 원본과 일치했습니다."
+    },
+    "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
+      "h": "7f076ae13f39",
+      "t": "OpenPencil 자체 뷰가 약한 부분입니다. 저희가 판단할 수 있는 디자인 11개 모두 열었을 때 다르게 보였으며, 회색 상자, 누락된 로고, 검은 실루엣으로 바뀐 사이클 선수 같은 문제가 있었습니다."
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
+      "h": "454c605c5baa",
+      "t": "파란 헤더, 제목, 버튼 세 개가 있는 Figma에서 열린 원본 IT-Wallet 페이지"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].detail": {
+      "h": "0682c5f2076f",
+      "t": "원본"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].alt": {
+      "h": "17a5d0497544",
+      "t": "같은 헤더, 제목, 버튼, 개발자 메모가 있는, Figma에서 다시 열린 OpenPencil이 저장한 IT-Wallet 복사본"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].detail": {
+      "h": "b17e613b4ae2",
+      "t": "Figma에서 다시 연 복사본"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "Designers Italia의 IT-Wallet"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openpencil:story:returned-to-figma.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
     }
   }
 }

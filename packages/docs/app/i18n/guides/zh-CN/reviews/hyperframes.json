@@ -368,14 +368,6 @@
       "h": "8e04af012eb0",
       "t": "After Effects 中的日照时长图表，下方打开了图表编辑器"
     },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "我们没有进行计时，因为没有一个项目能同时在这两个应用中打开。"
-    },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:reviews/hyperframes:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
       "t": "我们没有付费版 Bodymovin 插件，无法从 After Effects 导出动画并在 HyperFrames 中测试。"
@@ -383,14 +375,6 @@
     "gr:reviews/hyperframes:HyperFrames:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "我们没有进行计时，因为没有一个项目能同时在这两个应用中打开。"
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
     },
     "rev:hyperframes:note:keyframes": {
       "h": "061fa94db4cd",
@@ -411,6 +395,30 @@
     "hl:hyperframes[1].source": {
       "h": "c96148755742",
       "t": "GitHub，2026，关于 Linux"
+    },
+    "rev:hyperframes:perf": {
+      "h": "050b70189613",
+      "t": "在 Linux 上使用 NVIDIA L4 进行的另一次渲染测试中，EffectCraft 每段视频用 4.6 到 6.8 秒完成。HyperFrames 用了 8 到 9.6 秒。每款应用都使用各自的默认质量，所以文件大小差异很大。带图片的那段视频在 EffectCraft 中为 9.2 MB，在 HyperFrames 中为 3.4 MB。"
+    },
+    "rev:hyperframes:perfText.summary": {
+      "h": "050b70189613",
+      "t": "在 Linux 上使用 NVIDIA L4 进行的另一次渲染测试中，EffectCraft 每段视频用 4.6 到 6.8 秒完成。HyperFrames 用了 8 到 9.6 秒。每款应用都使用各自的默认质量，所以文件大小差异很大。带图片的那段视频在 EffectCraft 中为 9.2 MB，在 HyperFrames 中为 3.4 MB。"
+    },
+    "rev:hyperframes:perfText.scope": {
+      "h": "8fec63f40577",
+      "t": "每项任务三轮的中位数 · Linux · 2026年12月27日"
+    },
+    "rev:hyperframes:perfText.method": {
+      "h": "50b4e7b474b3",
+      "t": "我们在每个应用中构建了相同的三个十秒无声场景。我们从启动进程计时，直到最后一次写入 H.264 文件为止。我们交替决定哪个应用先运行，从 EffectCraft 开始。全部 18 段视频都包含 250 帧，分辨率为 1920 × 1080，每秒 25 帧。EffectCraft 为文字选择处理器，为其他两项任务选择显卡。"
+    },
+    "rev:hyperframes:perfText.limits": {
+      "h": "f930884a7127",
+      "t": "这些评分只涵盖渲染。EffectCraft 与 After Effects 对比的评分来自另一次 Mac 测试。"
+    },
+    "rev:hyperframes:perfText.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次运行的结果"
     }
   }
 }

@@ -217,40 +217,32 @@
       "t": "استخدم النجوم إذا أردت أن يسافر تقييم مع JPEG. قد تُسقط علامة Pick عند التصدير (أُسقطت معنا، بينما بقيت النجوم)."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
-      "h": "6dbc35e35014",
-      "t": "قد يؤدي وضع علامة على صورة إلى بقاء الصورتين محددتين، لذا حدّد صورتك المفضلة وحدها قبل التصدير. يبدّل تعديل Blink Compare الاختياري في Agent-Native بين لقطتين بمستوى التكبير نفسه."
+      "h": "4e5b46eb5a68",
+      "t": "قد يترك وضع علامة على صورة واحدة كلتيهما محددتين، لذا حدد صورتك المفضلة فقط قبل التصدير. ويقوم "
     },
     "rev:lightcraft:story:compare-shots.b[4].img[0].alt": {
       "h": "5e2a3361dd84",
       "t": "صورتان للشروق على سفح مغطى بالأعشاب جنبًا إلى جنب في LightCraft، مع نجوم أسفل كل منهما"
     },
-    "rev:lightcraft:story:compare-shots.b[4].img[1].alt": {
-      "h": "5a06ca0d7073",
-      "t": "صورة زهرة تملأ نافذة LightCraft بينما يعرض تعديل Blink Compare النسخة الثانية من نسختين"
-    },
-    "rev:lightcraft:story:compare-shots.b[4].img[1].detail": {
-      "h": "be84b228bb08",
-      "t": "تعديل Blink Compare"
-    },
     "rev:lightcraft:story:compare-shots.credit[0]": {
-      "h": "91ba5444f5a8",
-      "t": "معروضة باستخدام إضافة "
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     },
     "rev:lightcraft:story:compare-shots.credit[1]": {
-      "h": "b86bf4d55870",
-      "t": "Blink Compare"
+      "h": "d03502c43d74",
+      "t": "، "
     },
     "rev:lightcraft:story:compare-shots.credit[2]": {
-      "h": "ee51623ea85c",
-      "t": " ."
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
     },
     "rev:lightcraft:story:darken-the-sky.heading": {
       "h": "d74ac2afb0f2",
       "t": "هل يمكنك تعديل جزء واحد من الصورة في LightCraft؟"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "fa9a10ed399e",
-      "t": "**يمكنك تعتيم السماء دون تعتيم الأرض.** يُظهر التراكب الأحمر أين يبهت التدرج.\n\nتتبع Sky و Subject قواعد بسيطة دون نموذج ذكاء اصطناعي، لذا قد يفيض قناع السماء في التلال أو المباني القريبة (أخذ قناعنا جزءًا من الجبال).\n\nيستطيع Lightroom اختيار شعر شخص أو بشرته. في LightCraft سترسم فوق تلك المناطق يدويًا، وهو ما يستغرق وقتًا عبر جلسة تصوير كاملة."
+      "h": "89c1f64ecd12",
+      "t": "**يمكنك تعتيم السماء دون تعتيم الأرض.** يُظهر التراكب الأحمر موضع تلاشي التدرج، ويُظهر المقطع أدناه تدرجا خطيا يعتّم سماء ساحلية.\n\nتتبع السماء والموضوع قواعد بسيطة دون نموذج ذكاء اصطناعي، لذا يمكن لقناع السماء أن يمتد إلى التلال أو المباني المجاورة (امتد قناعنا ليشمل جزءا من الجبال).\n\nيمكن لـ Lightroom تحديد شعر شخص واحد أو بشرته. وفي LightCraft سترسم بالفرشاة فوق تلك المناطق يدويا، وهو ما يستغرق وقتا عبر جلسة تصوير كاملة."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -723,6 +715,122 @@
     "rev:lightcraft:slides[4].clip.alt": {
       "h": "e0cd53414bd6",
       "t": "LightCraft مع مشهد LC01347 العيني المدمج مفتوحا. سحب منزلق التعريض من 0.00 إلى +2.34 يضيء الصورة ويزيح الرسم البياني لليمين، ثم النقر المزدوج على المنزلق يعيد التعريض إلى 0.00."
+    },
+    "rev:lightcraft:story:develop-and-export.heading": {
+      "h": "63901cccd502",
+      "t": "كيف تظهر تعديلات RAW وعمليات التصدير في LightCraft؟"
+    },
+    "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
+      "h": "742ddf27e575",
+      "t": "**يمكن أن يؤدي مطابقة أشرطة Lightroom على الصورة RAW نفسها إلى مظهر مختلف رغم ذلك.** فبإعدادات Exposure وHighlights وShadows وVibrance متماثلة على لقطة Canon RAW للمستنقع، أنتج LightCraft for Mac شروق شمس أبرد وأكثر تسطيحا من Lightroom."
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
+      "h": "f7b0968eb698",
+      "t": "**تعطلت عمليات تصدير RAW الكبيرة في نسخة الويب.** أخرجت الصور المنفردة حتى 42 ميغابكسل والدفعات حتى 30 ميغابكسل بالحجم الكامل، لكن الملفات الأربعة كلها من 45 إلى 60 ميغابكسل و6 من 8 دفعات بصورة 42 ميغابكسل تعطلت."
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "مستنقع أرجواني ضبابي عند شروق الشمس في LightCraft for Mac مع Exposure عند 0.5 وHighlights عند -60 وShadows عند 40 وVibrance عند 20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW، أشرطة التمرير نفسها"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "المستنقع الأرجواني الضبابي نفسه في Adobe Lightroom مع Exposure عند +0.50 وHighlights عند -60 وShadows عند +40 وVibrance عند +20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW، أشرطة التمرير نفسها"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[2]": {
+      "h": "3ea029f10eff",
+      "t": " الاختياري في Agent-Native بالتبديل بين لقطتين عند مستوى التكبير نفسه."
+    },
+    "rev:lightcraft:story:develop-and-export.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "وكالة الفضاء الأوروبية، وNASA، وJ. Hester (جامعة ولاية أريزونا)"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[5]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[9]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[1]": {
+      "h": "b86bf4d55870",
+      "t": "Blink Compare"
+    },
+    "rev:lightcraft:story:compare-shots.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "وكالة الفضاء الأوروبية، وNASA، وJ. Hester (جامعة ولاية أريزونا)"
+    },
+    "rev:lightcraft:story:compare-shots.credit[5]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:lightcraft:story:compare-shots.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:story:compare-shots.credit[9]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:lightcraft:story:compare-shots.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.clip.alt": {
+      "h": "bc8fb765869e",
+      "t": "منارة بيضاء وبيت خشبي وشجرة تجرفها الرياح قرب البحر في LightCraft. تدرج ينزلق لأسفل الصورة ويغمّقها من السماء إلى السياج، ثم يصعد عودة."
     }
   }
 }

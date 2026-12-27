@@ -272,42 +272,6 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
-    "rev:openpencil:story:spacing.heading": {
-      "h": "d3aaf5cc0b3a",
-      "t": "Wo finde ich die Abstandsoptionen?"
-    },
-    "rev:openpencil:story:spacing.b[0].t[0]": {
-      "h": "51666d4582eb",
-      "t": "**Figma beschriftet den Abstand zwischen Elementen und den Innenabstand.** OpenPencil verwendet für beides Symbole. Während der Eingewöhnung kann Sie das ausbremsen."
-    },
-    "rev:openpencil:story:spacing.b[1].t[0]": {
-      "h": "3908ac710daf",
-      "t": "Wir haben nicht geprüft, ob das Ändern von Abständen in beiden Apps dasselbe Layout ergibt."
-    },
-    "rev:openpencil:story:spacing.b[2].img[0].alt": {
-      "h": "8b1c8c6a051e",
-      "t": "Figeas Auto-Layout-Bereich zeigt die Bezeichnungen Gap und Padding. Beide Werte sind auf null gesetzt."
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].alt": {
-      "h": "2395c3f46ce4",
-      "t": "Die Mac-App von OpenPencil zeigt Symbole neben den Abstandsfeldern. Alle Werte sind auf null gesetzt."
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].detail": {
-      "h": "8b3795aa2539",
-      "t": "Mac"
-    },
-    "rev:openpencil:story:spacing.credit[0]": {
-      "h": "4d0b5206c28b",
-      "t": "IT-Wallet von Designers Italia"
-    },
-    "rev:openpencil:story:spacing.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:openpencil:story:spacing.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
     "rev:openpencil:story:developer-handoff.heading": {
       "h": "f1c9ff355b77",
       "t": "Welche Typografie-Einstellungen kann ein Entwickler ablesen?"
@@ -603,6 +567,46 @@
     "rev:openpencil:story:developer-handoff.b[4].t[0]": {
       "h": "08ffd4965008",
       "t": "**Für MCP ist bei OpenPencil eine separate Einrichtung nötig.** Figma und OpenPencil bieten beide MCP-Server, die ein Design an einen KI-Codierassistenten übergeben können."
+    },
+    "rev:openpencil:story:returned-to-figma.heading": {
+      "h": "b6500210c9e4",
+      "t": "Kommt eine bearbeitete Datei in Figma intakt zurück?"
+    },
+    "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
+      "h": "c89ef18ca23a",
+      "t": "**Dateien, die in OpenPencil anders aussehen, sehen in Figma oft wieder richtig aus.** Figma öffnete alle 20 unserer gespeicherten Kopien mit weiterhin bearbeitbaren Überschriften, und 19 stimmten abgesehen von der Bearbeitung mit dem Original überein."
+    },
+    "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
+      "h": "7f076ae13f39",
+      "t": "Die eigene Ansicht von OpenPencil ist die Schwachstelle. Alle 11 Designs, die wir beurteilen konnten, sahen beim Öffnen anders aus, mit Problemen wie grauen Kästen, einem fehlenden Logo und Radfahrern, die zu schwarzen Silhouetten wurden."
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
+      "h": "454c605c5baa",
+      "t": "Die originale IT-Wallet-Seite in Figma geöffnet, mit dem blauen Kopfbereich, der Überschrift und drei Schaltflächen"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].detail": {
+      "h": "0682c5f2076f",
+      "t": "Original"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].alt": {
+      "h": "17a5d0497544",
+      "t": "OpenPencils gespeicherte Kopie von IT-Wallet, erneut geöffnet in Figma, mit demselben Kopfbereich, derselben Überschrift, denselben Schaltflächen und derselben Entwicklernotiz"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].detail": {
+      "h": "b17e613b4ae2",
+      "t": "Kopie erneut geöffnet in Figma"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "IT-Wallet von Designers Italia"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openpencil:story:returned-to-figma.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
     }
   }
 }
