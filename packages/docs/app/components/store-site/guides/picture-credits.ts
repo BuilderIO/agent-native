@@ -159,6 +159,27 @@ credit(
   "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
 );
 credit(
+  works.desertBus,
+  "/store-preview/guides/comfyui/comfyui-masked-before.webp",
+);
+credit(
+  [
+    works.desertBus,
+    {
+      text: "Bus repainted with local ComfyUI SD 1.5 inpainting on an M4 Mac",
+      href: "https://www.comfy.org/",
+    },
+  ],
+  "/store-preview/guides/comfyui/comfyui-masked-after.webp",
+);
+credit(
+  {
+    text: "ComfyUI inpainting workflow run locally on an M4 Mac",
+    href: "https://www.comfy.org/",
+  },
+  "/store-preview/guides/comfyui/comfyui-ui-workflow.webp",
+);
+credit(
   { text: "Conductor", href: "https://www.conductor.build/" },
   "/store-preview/guides/conductor/conductor-workspace.webp",
 );

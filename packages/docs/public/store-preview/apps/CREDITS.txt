@@ -2486,6 +2486,12 @@ Local captures of ComfyUI 0.49.0 running small sample workflows without a model:
 Photo of a butterfly by Wilfredo Rodríguez (Wilfredor), CC0. Preview resized and cropped.
 https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg
 
+ComfyUI masked bus edit (comfyui-masked-before.webp, comfyui-masked-after.webp and comfyui-ui-workflow.webp)
+Genuine local ComfyUI inpainting on an Apple M4 Mac with the SD 1.5 inpainting checkpoint (sd-v1-5-inpainting.ckpt), seed 122527, 24 steps, cfg 7.0, euler sampler, denoise 0.85, run in 21.1 seconds. The prompt asked for bright teal paint; the model rendered an intact rust-red bus instead, with some window glass reading teal. Sky, mountain and desert outside the painted mask stayed unchanged. The workflow picture is the live ComfyUI canvas with all eight boxes wired, from Load Checkpoint and Load Image through VAE Encode for Inpainting, KSampler and VAE Decode to Save Image.
+Photo of an abandoned bus in the desert by Pablo Garcia Saldana, CC0.
+https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
 Pictures of Ghostty in the Ghostty review, taken by us on Dec 25, 2026
   /store-preview/guides/warp/ghostty-config-lookup.webp, ghostty-quick-terminal.webp
   Ghostty 1.4.0 (MIT, https://github.com/ghostty-org/ghostty). Made-up config and project files.
