@@ -68,13 +68,13 @@ integrations:
         - name: Codex
           src: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fe4eb6789d3b740ccae5009325f2eeba7
       body: Copy a ready prompt with the prototype's files and design tokens, or let your coding agent open designs through Design's MCP server.
-    - title: Connect anything through MCP
+    - title: Connect more tools through MCP
       logos:
         - name: Notion
         - name: Linear
         - name: Granola
       more: true
-      body: Connect the tools your team uses through MCP, or add any MCP server by its URL.
+      body: Connect the tools your team uses through MCP, or add a compatible remote MCP server by its URL.
 other_uses:
   heading: Other things you can make in Agent-Native Design
   cards:
@@ -95,4 +95,4 @@ faqs:
     - q: Is the prototype production code?
       a: No. The prototype is a starting point, and app logic, integrations, testing and deployment still need building. Export HTML or a ZIP of the files, or use **Copy agent prompt** to give a coding agent the files, design tokens and a ready prompt. Claude Code and Codex can also [open designs through Design's MCP server](https://www.agent-native.com/docs/template-design-integrations/).
     - q: How is Design different from asking a chatbot for a UI?
-      a: "In Design, the agent builds the prototype on a canvas where you click through it, compare directions and edit it, and your team's comments go straight to the agent. With a chatbot, the result stays in the conversation. That makes Design an [agentic app](https://www.agent-native.com/docs/what-is-agent-native/): the brains of an agent, the intuitiveness of an app."
+      a: "Design is an [agentic app](https://www.agent-native.com/docs/what-is-agent-native/), so the agent builds the prototype on a canvas where you click through it, compare directions and edit it, and your team's comments go straight to the agent. With a chatbot, the result stays in the conversation."

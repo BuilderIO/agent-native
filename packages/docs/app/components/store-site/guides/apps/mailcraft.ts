@@ -102,6 +102,24 @@ export const mailcraft: AppGuide = {
   feedback:
     "We used MailCraft’s documentation, release notes and list of known gaps, along with reports from people who use it. In the Agent-Native version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account.\n\nApart from its speed, which we timed on Linux, our information about the desktop app comes from MailCraft’s documentation. We used Microsoft pages recorded by December 21, 2026, for Outlook. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. Reports in MailCraft’s own problem tracker don’t count toward a grade, because people go there when something breaks. MailCraft’s makers are independent of us, but we made the two mods for it. The GitHub issue quotes shown here are not included in the user-report count.",
   original: "outlook",
+  notes: {
+    "all-inboxes": "New Outlook for Windows gained this in late 2026. In MailCraft it’s called All Inboxes.",
+    focused: "Outlook calls this Focused Inbox. We couldn’t confirm which accounts have it. MailCraft can show Gmail’s own groups, such as Promotions, but only for Gmail accounts. You can sort mail yourself with filters you set.",
+    invites: "MailCraft sends invitations and tracks replies with Microsoft 365 work accounts. Exchange servers are a preview, invitations from Outlook.com accounts may not arrive, and it won’t email them from a calendar kept on your computer.",
+    rules: "In MailCraft, a Microsoft account’s rules stay on Microsoft’s server when it can run them. Others run on your computer, so leave the app open.",
+    snooze: "On a Mac, Outlook can bring a message back to the inbox at a time you choose. MailCraft has no snooze button yet, though you can set a reminder on a message.",
+    "send-later": "Outlook for Mac calls this Schedule Send. MailCraft keeps the message on your computer until it’s due. If the app is closed then, the message goes out late, the next time you open MailCraft.",
+    "other-mail": "MailCraft works with Gmail, Yahoo and other mail that uses IMAP, a common standard for mail apps. Drafts you write there stay on that computer, so you won’t find them on your phone.",
+    "google-calendar": "Outlook for Mac syncs Google calendars. On Windows, Google’s sync tool requires a Workspace account. MailCraft can only show one from a web link, so you can’t change it there.",
+    shared: "Outlook for Mac lets you open a shared mailbox if you have permission. In MailCraft you need a work or school account for this. It works with Microsoft 365, not with an Exchange server yet.",
+    rooms: "Outlook’s Room Finder uses your organization’s room lists. MailCraft can show when people are free, but not rooms.",
+    encrypted: "Outlook for Mac supports S/MIME with a certificate. MailCraft’s desktop app can sign and encrypt mail, but you can’t open or save the files attached to an encrypted message yet.",
+    pst: "Outlook for Mac offers an import command for Windows .pst archives. MailCraft’s desktop app imports the file but can’t save one. The Agent-Native version can’t import it.",
+    m365: "MailCraft’s desktop app can connect to it, though your company may need to approve that first. The Agent-Native version can’t.",
+    "outlook-com": "MailCraft can receive this mail. For many newer accounts Microsoft has switched off sending from other apps, so messages wait in the Outbox. Meeting invitations and replies you send may not arrive.",
+    phone: "MailCraft has an Android app for Microsoft accounts only, and nothing for iPhone. Keep phone alerts set up in another app too.",
+    linux: "On Linux, use Outlook in a browser. The unofficial Linux app wraps the web version. MailCraft has its own Linux app.",
+  },
   questions: [
     [
       "Is MailCraft really free?",

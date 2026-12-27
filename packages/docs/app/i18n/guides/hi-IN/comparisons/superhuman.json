@@ -13,8 +13,8 @@
       "t": "Superhuman Gmail और Microsoft 365 के लिए एक प्रीमियम मेल ऐप है, जिसे कीबोर्ड से चलाने के लिए डिज़ाइन किया गया है।"
     },
     "alt:superhuman:orig.rev.intro": {
-      "h": "7e34b0250314",
-      "t": "**Superhuman उन लोगों के लिए बना है जो अपना मेल कीबोर्ड से साफ़ करना चाहते हैं, और इसकी कीमत ही कुछ लोगों को दूर भगाती है।**"
+      "h": "105024bfa0fc",
+      "t": "**Superhuman उन लोगों के लिए बनाया गया है जो कीबोर्ड से अपना मेल साफ़ करना चाहते हैं**, और इसकी कीमत के कारण कुछ लोग इसे छोड़ देते हैं।"
     },
     "alt:superhuman:orig.rev.good[0]": {
       "h": "27fd5a408b65",
@@ -93,8 +93,8 @@
       "t": "Thunderbird की Filter Rules विंडो, ऑर्डरों के बारे में संदेशों को एक फ़ोल्डर में ले जाने और उन्हें टैग करने के लिए सेट"
     },
     "alt:superhuman:app:thunderbird.rev.intro": {
-      "h": "3592e2069060",
-      "t": "**Thunderbird फ़िल्टर और सहेजी गई खोजों से Superhuman के बँटवारे फिर से बना सकता है, लेकिन उसकी कीबोर्ड-प्रथम दिनचर्या नहीं।**"
+      "h": "9a3223202e86",
+      "t": "**फ़िल्टर और सेव की गई खोजों से Thunderbird में Superhuman जैसे अलग-अलग मेल व्यू बनाए जा सकते हैं**, लेकिन कीबोर्ड को प्राथमिकता देने वाला इसका तरीका नहीं।"
     },
     "alt:superhuman:app:thunderbird.rev.good[0]": {
       "h": "7b287587ee2a",
@@ -165,8 +165,8 @@
       "t": "हमारे Unanswered questions मॉड के साथ दिखाया गया है।"
     },
     "alt:superhuman:app:mail.rev.intro": {
-      "h": "ee6361c225a5",
-      "t": "**यह नया वेब ऐप है, पुराने ओपन-सोर्स वर्शन से अलग। इसे Superhuman के साथ आज़माने के लिए शुरुआती अल्फ़ा मानें, अभी इसका विकल्प नहीं।**"
+      "h": "15a77e4ffec6",
+      "t": "यह नया वेब ऐप है, पुराने ओपन-सोर्स वर्शन से अलग: **Superhuman के साथ आज़माने के लिए शुरुआती अल्फ़ा, अभी इसका विकल्प नहीं**।"
     },
     "alt:superhuman:app:mail.rev.good[0]": {
       "h": "87e25ea5e175",
@@ -219,6 +219,26 @@
     "alt:superhuman:cred[0].text": {
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail की तस्वीरें: हमारे Priority Inbox और Unanswered questions मॉड के साथ दिखाई गई हैं।"
+    },
+    "orig:superhuman:plans": {
+      "h": "67c6243162de",
+      "t": "Superhuman Mail का कोई मुफ़्त प्लान नहीं है। Starter की कीमत $30 प्रति व्यक्ति प्रति माह है, या सालाना बिलिंग पर $25 प्रति माह। Business की कीमत $40 है, या सालाना बिलिंग पर $33 प्रति माह। इसमें अपने आप ड्राफ़्ट बनाने और अपने मेल के बारे में सवाल पूछने की सुविधा भी मिलती है। अमेरिका की कीमतें, दिसंबर 2026 में जाँची गईं।"
+    },
+    "orig:superhuman:guideLink": {
+      "h": "0328d2c06969",
+      "t": "Superhuman के मुफ़्त विकल्प देखें"
+    },
+    "orig:superhuman:ifLink": {
+      "h": "3f5d8ef625c5",
+      "t": "Superhuman की वेबसाइट देखें"
+    },
+    "orig:superhuman:ch[0].fit": {
+      "h": "8c4d212958f7",
+      "t": "AI पर आधारित इनबॉक्स के लिए"
+    },
+    "orig:superhuman:ch[1].fit": {
+      "h": "4cd3b22c46fe",
+      "t": "Mac के लिए बना तेज़ Gmail ऐप"
     },
     "cmp:superhuman:takeaway": {
       "h": "189a023a2816",
@@ -457,14 +477,6 @@
       "t": "हमने इन ऐप्स का समय मापकर परीक्षण नहीं किया है। Superhuman के लिए पेड प्लान चाहिए।"
     },
     "gr:alternatives/superhuman:Superhuman:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "परीक्षण नहीं किया गया"
-    },
-    "gr:alternatives/superhuman:Thunderbird:Performance.s": {
-      "h": "a4ec961004e9",
-      "t": "हमने Thunderbird की तुलना Superhuman से समय मापकर नहीं की है। Superhuman के लिए पेड प्लान चाहिए।"
-    },
-    "gr:alternatives/superhuman:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "परीक्षण नहीं किया गया"
     },

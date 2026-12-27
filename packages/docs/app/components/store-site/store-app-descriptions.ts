@@ -21,13 +21,14 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   hyperframes: [
     "HyperFrames is a free, open-source tool that turns web pages into videos. You combine footage, sound and captions with graphics built in HTML, CSS and JavaScript, or ask an AI agent to make the changes.",
-    "It’s at its best with **a video you make again and again**. Build a weekly sales chart once, put in the new figures and render it again. The numbers and bars change while the layout stays put.",
-    "Plan to export from the command line, which needs FFmpeg and a browser. The editor here can fail to export MP4 files. HyperFrames can’t open After Effects projects.",
+    "It’s at its best with **a video you make again and again**. Build a weekly sales chart once, swap in new figures and render again while the layout stays put.",
+    "Plan to export from the command line (which needs FFmpeg and a browser), because the editor here can fail to export MP4 files. HyperFrames can’t open After Effects projects.",
   ],
   t3: [
     "T3 Code keeps your coding agent’s conversation beside the project files and Git changes. You can follow a change as the agent works and check how the result compares with your request.",
-    "Try describing a bug and asking the agent to trace the behavior through the project. Read the relevant files alongside its explanation, then ask for a fix and review the changes before you commit. **You can also answer an agent from your phone.**",
-    "T3 Code is still a beta. The desktop app is free, but agent subscriptions are separate. There’s no hosted version, so agents stop when your computer does. Two agents can edit the same files by default. To keep them apart, give a job its own copy of the project.",
+    "Describe a bug, trace it through the project files beside the agent’s explanation, then review its fix before you commit. **You can also answer an agent from your phone.**",
+    "T3 Code is still in beta, and while the desktop app is free, agent subscriptions are separate. There’s no hosted version, so agents stop when your computer does.",
+    "Two agents can edit the same files by default. To keep them apart, give each job its own copy of the project.",
   ],
   appflowy: [
     "AppFlowy gives you **project pages, boards and calendars on your own computer**. You can start offline without an account or a server.",
@@ -35,8 +36,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Check dates after a CSV import because they can shift a day early on a Mac set to US Pacific time. Forms and timelines need an account, and timelines in AppFlowy’s cloud also need Pro.",
   ],
   opencode: [
-    "OpenCode is a coding agent that lets you bring your own AI provider. Point it at a folder, describe the change you want and follow the work in a session you can return to later. **Different helpers can run different models, including a model on your own computer or free models to start.**",
-    "Before you give it a job, check your project instructions. If a folder has both CLAUDE.md and AGENTS.md, OpenCode gives AGENTS.md priority. When permission rules overlap, the last match wins. Set separate rules for file edits and shell commands if you want to approve both.",
+    "OpenCode is a coding agent that lets you point a folder at your own AI provider and follow the work in resumable sessions. **Different helpers can run different models, including a local model or free models to start.**",
+    "Before starting a job, check your project instructions: if a folder has both CLAUDE.md and AGENTS.md, OpenCode uses AGENTS.md first. Overlapping permission rules follow the last match, so set separate rules for file edits and shell commands if you want to approve both.",
     "Start with a small change, especially if you use a local model. Some developers say those can stall halfway through a job.",
   ],
   drawdb: [
@@ -47,7 +48,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   zen: [
     "Zen is a free browser built on Firefox that keeps each project’s tabs in its own workspace. **Put a reference beside your draft in Split View, with up to four pages in one window**, or open a link in Glance for a quick look without losing your place.",
     "Zen offers to install the full uBlock Origin during setup, preselected when available. Each workspace can have its own container, so work and personal sign-ins stay apart while the spaces share your history and extensions.",
-    "Zen uses Firefox add-ons instead of Chrome extensions. There’s no Zen phone app, but Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account. Streaming sites had trouble in the version we reviewed. Newer versions have a fix, which we haven’t tested.",
+    "Zen uses Firefox add-ons instead of Chrome extensions. There’s no Zen phone app, though Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account.",
+    "Protected streaming sites can have trouble playing video in Zen.",
   ],
   dbeaver: [
     "DBeaver Community is a free, open-source SQL editor for **working with several databases in one window**. You can browse tables, run queries and move data between PostgreSQL, MySQL, SQLite and other databases.",
@@ -56,46 +58,48 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   audacity: [
     "Audacity is a free, open-source audio editor for **cleaning up and cutting speech**. It suits podcasts, voice-overs and interviews with one or two voices.",
-    "Say an interview has a fan humming behind it. Pick a few seconds of the fan on its own and noise reduction uses them to clean the rest. Then cut the rambling answers, dip the music under the introduction and export an MP3.",
-    "The version here requires a Mac with Apple silicon, and outside plug-ins and cloud sharing are off. If you want to record with a microphone, use the download from Audacity’s site, because we haven’t confirmed recording here. Keep a backup of older projects, since Audacity 3 can’t open them once version 4 has converted them.",
+    "Say an interview has a fan humming behind it: sample a few seconds of the fan for noise reduction, then cut the rambling answers and dip the music under the introduction. When it sounds right, export an MP3.",
+    "This edition requires an Apple silicon Mac, keeps outside plug-ins and cloud sharing off, and hasn’t been confirmed for microphone recording (use the download from Audacity’s site if you record live). Keep a backup of older projects, since Audacity 3 can’t open them once converted.",
   ],
   clips: [
-    "Agent-Native Clips is a free, open-source screen recorder for walkthroughs, demos and feedback. Record your screen, stop and send a link. **Teammates can watch when it suits them.**",
-    "Say a customer can’t find a setting. Record yourself opening it, trim the slow start and send the page. They can react or leave a comment at the exact moment they got lost.",
-    "Clips is in beta, and you connect storage for your videos yourself. New recordings are public by default, so change that setting before you share anything private. On Linux, Clips can’t capture the computer’s own sound.",
+    "Agent-Native Clips is a free, open-source screen recorder for walkthroughs, demos and feedback. Record your screen, send a link, and **teammates can watch when it suits them**.",
+    "If a customer can’t find a setting, record yourself opening it, trim the slow start and send the page. They can react or comment at the exact moment they got lost.",
+    "Clips is in beta, you connect your own video storage, and new recordings are public by default so change that setting before sharing anything private. On Linux, Clips can’t capture the computer’s own sound.",
   ],
   effectcraft: [
     "EffectCraft is a free, open-source app for motion graphics and visual effects. Stack video, artwork and type in layers, then **use keyframes to decide when each one moves**.",
     "Try an opening title for your channel. Slide the name in, let the logo follow half a second later and use the Graph Editor to ease both to a gentle stop.",
-    "EffectCraft is an alpha, and its makers don’t recommend it for client work yet. H.264 export can fail, so choose ProRes if that happens. After Effects plug-ins and .ffx presets won’t run.",
+    "EffectCraft is in alpha and isn’t recommended for client work yet, and After Effects plug-ins and .ffx presets won’t run. If H.264 export fails, choose ProRes instead.",
   ],
   filmcraft: [
     "FilmCraft is a free, open-source video editor with your source clip, your cut and the timeline all in view. If you’ve used Premiere Pro, **the layout and trim tools should look familiar**.",
-    "Start with an interview. Cut the pauses, cover the joins with supporting footage and lay music underneath. Then import an SRT file for the captions.",
+    "Start with an interview, cut the pauses and cover the joins with supporting footage and music. Then import an SRT file for the captions.",
     "FilmCraft is an alpha, so try a short video and keep copies before you take on paid work. It can’t open Premiere Pro projects, and a 4K export can stop partway, so leave time to try again.",
   ],
   helio: [
     "Helio is a free, open-source app for writing melodies and chords. Every part shares one note grid, so **you can see how the tune moves against the bass**.",
-    "Pick a scale and its rows light up, which makes a wrong note easy to spot. Sketch a verse, save that version, then try a bolder ending. You can always go back to the first one.",
+    "Pick a scale and its rows light up, making a wrong note easy to spot. Sketch a verse, save that version, then try a bolder ending knowing you can always return to the first.",
     "Helio works with notes, so you’ll need another app to record a voice or guitar and mix the song. The version here requires a Mac with Apple silicon.",
   ],
   musescore: [
     "MuseScore Studio is free, open-source software for writing sheet music, from a song for one instrument to a full orchestral score. You can hear each note as you enter it, so a wrong pitch stands out early.",
     "Say you’re arranging a piece for a school orchestra. Write the full score and **every player gets a linked part in its own tab**, ready to check and print or save as a PDF.",
-    "Look over page turns and expression marks before you print, especially in a score you’ve imported. MuseScore Studio can’t open Sibelius files directly, so export those as MusicXML first. The version here requires a Mac with Apple silicon.",
+    "Look over page turns and expression marks before printing an imported score, and export Sibelius files as MusicXML first because MuseScore Studio can’t open them directly. This edition requires a Mac with Apple silicon.",
   ],
   opendaw: [
     "openDAW is a free, open-source music studio with its own drums, synths and effects. **Build a beat, write a melody in the piano roll and arrange the parts into a song.**",
     "Try two bass lines against the same drum pattern. Keep each idea as a clip, launch them in groups and decide which one belongs in the chorus.",
-    "This first build is for developers who already have Node.js and a nightly Rust toolchain set up. It blocks microphones and MIDI keyboards, so use the openDAW website to record. VST plug-ins won’t load. Projects here are separate from the website, so save a project bundle to keep your own copy.",
+    "This first build is for developers who already have Node.js and a nightly Rust toolchain set up. It blocks microphones and MIDI keyboards, so use the openDAW website to record.",
+    "VST plug-ins won’t load. Projects here are separate from the website, so save a project bundle to keep your own copy.",
   ],
   soundcraft: [
     "SoundCraft is a free, open-source mixing studio for podcasts, spoken shows and music. Each voice and instrument gets its own track and its own strip in the mixer.",
     "Bring in two clean voice recordings and a theme tune. **Balance the voices, draw the music down whenever someone speaks** and use the maximizer to make a quiet episode louder.",
-    "SoundCraft’s makers still call it pre-alpha. It can’t record from a microphone here, so record in another app first. Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before you export the whole show.",
+    "SoundCraft is still in pre-alpha. It can’t record from a microphone here, so record in another app first.",
+    "Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before exporting the whole show.",
   ],
   pireel: [
-    "Pireel is an open-source video editor for trimming clips and adding captions on your Mac. The transcript, preview and timeline sit together, so you can see where each caption lands.",
+    "Pireel is an open-source video editor for **trimming clips and adding captions on your Mac**. The transcript, preview and timeline sit together, so you can see where each caption lands.",
     "Say you’ve filmed a short product tip. Drop in the clips, cut the fumbled start, type the captions and export an MP4 to post.",
     "You type captions by hand, and only on the first video clip. This build has no hosted AI or automatic transcription.",
   ],
@@ -147,7 +151,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   opendesign: [
     "OpenDesign lets you review a prototype and **pin comments to individual parts of the screen**. It runs on your computer.",
-    "On a checkout page, pin a question about shipping costs to the order total. Mark the payment button with a suggestion for a clearer label. You can inspect the page code alongside the design.",
+    "On a checkout page, pin a question about shipping costs to the order total or mark the payment button with a clearer label. You can inspect the page code alongside the design.",
   ],
   jspaint: [
     "JS Paint brings **the toolbox and color palette of classic Microsoft Paint** to your browser. It’s handy for a quick sketch, a small image edit or a piece of pixel art.",
@@ -240,10 +244,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   brave: [
     "Brave is a free browser built on the same engine as Chrome. **Its Shields block third-party ads and trackers from the first page**, and it installs extensions from the Chrome Web Store, including the full uBlock Origin in its own settings.",
     "If your Chrome extensions and bookmarks matter most, import your bookmarks, keep Chrome installed for now, and check that your passwords and everyday sites work in Brave before you make it your default.",
-    "Brave does not sync through your Google Account. To keep bookmarks, passwords and open tabs matching on your phone, install Brave there too and link the devices with a private code. Brave also sells optional extras such as a VPN and Brave Origin.",
+    "Brave does not sync through your Google Account, so link your phone and computer with Brave’s own private code instead. Optional extras such as a VPN and Brave Origin cost extra.",
   ],
   "code-server": [
-    "code-server is the open-source core of VS Code, run in a browser on a computer you host. You can change the editor itself, adapt it and **share one setup across devices**.",
+    "VS Code (OSS) is the open-source editor behind Visual Studio Code, hosted in a browser through code-server. You can adapt the editor itself and **share one setup across devices**.",
     "Host it on a machine that stays on, then open your project from another laptop or an iPad with a keyboard and keep editing the same folders and Git repositories.",
     "If you host it yourself, you look after the server: keep the password on and use SSH or an encrypted web address from outside your home. Its extensions come from Open VSX instead of Microsoft’s Marketplace, and some popular ones are missing there, including Pylance and Live Share, so check yours first.",
   ],
@@ -255,12 +259,14 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   posthog: [
     "PostHog brings product analytics together in one place: dashboards and funnels built from your events, session recordings, and errors grouped into issues your team can assign. Most of PostHog is MIT licensed, so you can also self-host it when data must stay on your servers.",
     "When signups dip, **follow the funnel into a session recording to see where people struggle**, then turn an error into an issue and assign it to an engineer. You can start on the free allowance without a card.",
-    "It is a lot to learn if you only need a visitor count. Hosting your own copy makes you the administrator, with some enterprise features missing and no paid support for your own copy. Moving from Amplitude takes more than a free account: importing history needs a paid plan, and saved charts and dashboards need rebuilding.",
+    "It is a lot to learn if you only need a visitor count. Hosting your own copy makes you the administrator, with some enterprise features missing and no paid support.",
+    "Moving from Amplitude takes more than a free account: importing history needs a paid plan, and saved charts and dashboards need rebuilding.",
   ],
   rustyfiles: [
     "RustyFiles is a free, open-source file manager for Mac with two panes side by side. Keep your photo folder beside the project folder, sort with both in view, and **browse inside a ZIP without unpacking the whole archive first**.",
     "It is fast at zipping big folders of ordinary files, and everyday jobs like renaming many files show every new name before anything changes. Finder color tags show in its sidebar.",
-    "The Mac version is still in beta. Use another tool when a ZIP has to keep linked files or programs working, because ZIPs RustyFiles creates can leave those behind. The version here requires Apple silicon and macOS 26 or later. Nearby sharing and automatic organization are off.",
+    "RustyFiles is still in beta. Use another tool when a ZIP must keep linked files or programs working, because ZIPs it creates can leave those behind.",
+    "This edition requires an Apple silicon Mac running macOS 26 or later. Nearby sharing and automatic organization are off.",
   ],
   syncthing: [
     "Syncthing is a free, open-source way to keep folders in step across your own computers. Your files travel directly between your devices, **with no account, no central server and no storage plan**.",
@@ -273,9 +279,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Zed uses its own extension catalog, and documented options do not include custom panels such as a database browser. There is no full notebook editor: you run code cells in an ordinary file, and merge-conflict tools are basic.",
   ],
   codeedit: [
-    "CodeEdit is a free, open-source code editor written for macOS. It brings syntax highlighting, code completion, project-wide find and replace, snippets, a terminal, task running, debugging and Git tools together in a native Mac app. You can also extend it with extensions.",
+    "CodeEdit is a free, open-source code editor built natively for macOS. It brings completion, project-wide find and replace, a terminal, debugging, Git tools and extensions into one Mac app.",
     "Open a project and work through a change with completion and find and replace across the folder, **run tasks and debug from the same window**, and review your Git changes beside the code.",
-    "CodeEdit is still in development, and its makers say it is not yet recommended for production use. It runs only on a Mac. The version here needs Apple silicon, and other copies of CodeEdit can share its recent projects and some macOS preferences.",
+    "CodeEdit is still in development and is not yet recommended for production use. It runs only on an Apple silicon Mac, and other copies of CodeEdit can share its recent projects and some macOS preferences.",
   ],
   lapce: [
     "Lapce is a free, open-source code editor written in Rust, for Windows, Linux and macOS. It has built-in language server support for completion, diagnostics and code actions, a terminal inside the workspace, and optional Vim-style modal editing.",
@@ -284,11 +290,11 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   calendar: [
     "Agent-Native Calendar works with the Google Calendar you already have, so you can plan your week without moving to a new calendar. Let guests pick a slot from your bookable hours, and **see how your meetings fit together**.",
-    "It is a free alpha, so keep Google Calendar handy for repeating events, whose files are rejected. If other people depend on your bookings, Google Calendar’s booking page is the safer start.",
+    "It is a free alpha. Calendar files with repeating events are rejected on import, so keep Google Calendar handy for recurring meetings and for bookings other people depend on.",
   ],
   mail: [
     "Agent-Native Mail works with the Gmail account you already have, so you keep your address while you read in a quieter list. **Conversations that need attention come to the front**, and you can work through them from the keyboard with replies beside their history.",
-    "You connect one Gmail account, which means giving this app access to that mail.",
+    "Agent-Native Mail is still in alpha, so keep Gmail on your phone and check there first if a message seems missing. You connect one Gmail account, which gives this app access to that mail.",
   ],
   mailcraft: [
     "MailCraft brings the classic Outlook layout to Apps and Mods: mail, appointments, contacts and tasks in one window with sample messages already loaded. Browse the folder list and reading pane, open your calendar, and **see how a busy inbox looks before you commit to anything**.",
@@ -296,11 +302,12 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   "open-webui": [
     "Open WebUI is a chat workspace where you choose the model behind your answers. **Run a model on your own computer**, or connect a provider you already use, and switch models mid-chat without starting a new thread.",
-    "The app is free, but you supply the models and look after the setup, and groups over 50 people in 30 days must keep its name and logo without permission or a license. If you use a remote model, your messages go to that provider.",
+    "The app is free, but you supply the models and look after the setup, and if you use a remote model your messages go to that provider. Groups of more than 50 people in any 30 days must keep Open WebUI’s name and logo unless they get written permission or a license.",
   ],
   openclaw: [
     "OpenClaw is a free, open-source assistant that runs on your computer. Chat with it from the Control UI, watch tool runs as they work, and **manage local sessions without sending your setup to a hosted service**.",
-    "The version here turns messaging channels and scheduled jobs off, so recurring work waits for OpenClaw’s own download. You also choose the model and pay any usage charges yourself.",
+    "The version here turns messaging channels and scheduled jobs off, so recurring work waits for OpenClaw’s own download.",
+    "You choose the model and pay any usage charges yourself. If you use a hosted model, your messages go to that provider.",
   ],
   stackedit: [
     "StackEdit is a free, open-source Markdown editor that runs in your browser, with nothing to install. Write a post, README or set of notes on the left **while the finished page builds beside it and scrolls along as you type**.",
@@ -311,16 +318,16 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Your tasks stay in this browser on one computer, with no account or phone sync. Use the full version from the maker if you add tasks from several devices.",
   ],
   plannotator: [
-    "Plannotator helps you review a plan before the work begins. Open a proposal, revise the wording in a Markdown editor, and attach questions to the passages that need a decision, so reviewers argue about the exact lines instead of talking past each other.",
-    "It works on one local plan at a time. Mark the passages that need a decision as you read, then revise the wording with every question still attached to its place in the text.",
+    "Plannotator helps you **review a plan before the work begins**. Open a proposal, revise the wording in a Markdown editor and attach questions to the exact passages that need a decision.",
+    "It works on one local plan at a time.",
   ],
   "chrome-devtools": [
-    "Chrome DevTools in Agent-Native opens Chromium’s inspection tools in their own session, beside your everyday browsing. Inspect elements and their computed styles, read console messages and network requests, and check how a page lays out at preset widths.",
-    "Your personal browser profile stays separate, so inspecting a local page never touches your signed-in browsing.",
+    "Chrome DevTools opens **Chromium’s inspection tools in their own session**, separate from your everyday browser. Inspect elements and computed styles, read console messages and watch network requests.",
+    "Open a local page at phone width to check a layout issue without touching your signed-in browser profile.",
   ],
   "actual-budget": [
-    "Actual Budget is a monthly budget that stays on your computer. Plan the month with envelopes, import an existing YNAB budget or start fresh, schedule bills and regular payments, and see where the money went in reports.",
-    "You can use it here without an account. Bank connections and sync are off.",
+    "Actual Budget is a **monthly budget that stays on your computer**. Plan each month with envelopes, import an existing YNAB budget or start fresh, and see where the money went in reports.",
+    "Set up envelopes for rent, groceries and scheduled bills, then check your spending at the end of the month. You can use it here without an account, with bank connections and sync turned off.",
   ],
   marimo: [
     "marimo is a free, open-source alternative to Hex for writing Python in a browser notebook.",

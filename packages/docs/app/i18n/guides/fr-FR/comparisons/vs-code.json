@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "3aa24b53755b",
-      "t": "VS Code est déjà gratuit. Le choix consiste à garder son interface familière ou à passer à une autre façon d’examiner les modifications."
+      "h": "3ecb7a746ac7",
+      "t": "VS Code est déjà gratuit, un nouvel éditeur doit donc vous donner une autre raison de changer. **Vous renonceriez à une disposition que vos mains connaissent déjà.**"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -521,8 +521,8 @@
       "t": "Ne sont pas transférés"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "997bacfcba82",
-      "t": "Lors de la configuration, Zed importe la police, la taille des onglets et les choix de formatage. Les extensions et les raccourcis personnalisés ne sont pas transférés."
+      "h": "9bef0fa1485d",
+      "t": "Zed importe les polices, la taille des onglets et les préférences de formatage lors de la configuration. **Les extensions et les raccourcis personnalisés ne sont pas transférés**."
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",
@@ -536,9 +536,173 @@
       "h": "45f92c2741fe",
       "t": "Cursor importe les paramètres, les raccourcis et les extensions de VS Code en un clic, en remplaçant votre configuration actuelle. Certaines extensions Microsoft ne sont pas disponibles."
     },
+    "orig:vs-code:plans": {
+      "h": "d45c80cb7e3c",
+      "t": "VS Code est gratuit sur Windows, macOS et Linux. Les forfaits IA sont facultatifs. Vérifié en décembre 2026."
+    },
+    "orig:vs-code:guideLink": {
+      "h": "8803f0296a79",
+      "t": "Comparer les alternatives à VS Code"
+    },
+    "orig:vs-code:win.alt": {
+      "h": "4636ba8401b4",
+      "t": "VS Code avec le projet de planification à gauche et round-robin.ts ouvert à droite"
+    },
+    "orig:vs-code:slides[0].alt": {
+      "h": "d6b336ff9a6d",
+      "t": "Le projet de planification et round-robin.ts dans VS Code"
+    },
+    "orig:vs-code:slides[1].alt": {
+      "h": "ee82e6b3f903",
+      "t": "VS Code avec un projet ouvert."
+    },
+    "orig:vs-code:slides[2].alt": {
+      "h": "25eaa6739bf3",
+      "t": "Vérification des modifications dans VS Code."
+    },
+    "orig:vs-code:slides[3].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "Débogage dans VS Code."
+    },
+    "orig:vs-code:slides[4].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "Terminal dans VS Code."
+    },
+    "orig:vs-code:ch[0].fit": {
+      "h": "e6b79f77c32e",
+      "t": "pour une application de bureau issue du même cœur ouvert"
+    },
+    "orig:vs-code:perf.summary": {
+      "h": "32cbd392755e",
+      "t": "**VS Code a terminé le remplacement de toutes les occurrences en premier sur les gros fichiers.** Zed a gagné plusieurs secondes lors du tri de plus d’un million de lignes et a aussi été le plus rapide pour les modifications simultanées. VS Code (OSS) dans Agent-Native a pris le plus de temps pour les trois tâches."
+    },
+    "orig:vs-code:perf.scope": {
+      "h": "fce4f140907e",
+      "t": "Trois tâches, cinq essais chacune sur un Mac mini."
+    },
+    "orig:vs-code:perf.method": {
+      "h": "94c50d7966e5",
+      "t": "24 décembre 2026 · VS Code (OSS) s’exécutait dans Agent-Native, où le Store l’installe, et non comme application de bureau autonome. Nous avons utilisé des fichiers texte fictifs d’environ 47 et 95 MB. Ces résultats ne décrivent pas l’utilisation quotidienne de petits fichiers. Nous n’avons pas chronométré le lancement des applications, l’ouverture des fichiers, la saisie, les extensions ni les projets contenant de nombreux fichiers. Nous avons effectué ces tests sur un Mac mini avec M4, 16 GB et macOS 26.6.2. VS Code 1.151.1, Zed 1.33.0 et VS Code (OSS), c’est-à-dire code-server 4.150.0 dans Agent-Native 0.2.2050. Toutes les applications étaient déconnectées, avec de nouveaux profils, sans extensions ajoutées, et avec l’IA et les mises à jour désactivées. Cinq essais, en alternant l’ordre de passage. Chaque mesure va de la première pression de touche jusqu’à l’enregistrement du fichier terminé sur le disque. Un script a simulé les pressions de touches. Ce test remplace nos notes précédentes pour VS Code et Zed, publiées le 23 décembre."
+    },
+    "orig:vs-code:perf.limits": {
+      "h": "29591fd50d52",
+      "t": "VS Code (OSS) ouvre et enregistre les fichiers par l’intermédiaire d’un petit serveur local, tandis que les deux autres modifient directement le fichier. Ses temps incluent cette opération et le travail propre à Agent-Native. VS Code (OSS) utilise code-server 4.150.0, qui n’est pas la même version que VS Code 1.151.1. Les fenêtres des applications avaient la même taille, mais pas la zone de texte. Dans Agent-Native, elle était beaucoup plus étroite. Nous n’avons pas mesuré l’effet de cette différence sur les temps. Nous avons relevé la limite de taille des fichiers dans les deux versions de VS Code et attribué aux trois éditeurs les mêmes raccourcis pour les tâches. Avant les tâches de chaque application, nous avons cliqué une fois dans le texte. Sans ce clic, VS Code (OSS) ne récupérait pas le clavier après le changement d’application. Le score tolère 0.1 seconde de plus que le meilleur temps pour chaque tâche, afin que les écarts minimes ne comptent pas. Avec une tolérance de 0.1 seconde par pression de touche, VS Code obtiendrait 50.0 (C), VS Code (OSS) 19.2 (D) et Zed 92.7 (A). Le classement resterait le même."
+    },
+    "orig:vs-code:perf.evidence": {
+      "h": "1bd4226a7b7c",
+      "t": "Comment nous évaluons la vitesse"
+    },
+    "orig:vs-code:perf.short[54d47d9b2667]": {
+      "h": "da4f722d21e0",
+      "t": "Remplacer 390,000"
+    },
+    "orig:vs-code:perf.short[76036c8668a5]": {
+      "h": "4bdcf89c2ce9",
+      "t": "Trier 1,560,000 lignes"
+    },
+    "orig:vs-code:perf.short[f8d493ccfbbd]": {
+      "h": "bee0189d2a53",
+      "t": "Modifier 10,000 éléments à la fois"
+    },
+    "orig:vs-code:st:merge-conflicts.heading": {
+      "h": "94af3bc5522a",
+      "t": "Que se passe-t-il lorsque deux personnes modifient la même ligne ?"
+    },
+    "orig:vs-code:st:merge-conflicts.body": {
+      "h": "ff09717c860e",
+      "t": "**VS Code vous aide davantage à résoudre un conflit complexe.** Il affiche les deux versions côte à côte, avec le résultat en dessous, pour que vous puissiez choisir un passage dans chacune. Zed signale le conflit dans le fichier et propose trois boutons : conserver l’une des versions, l’autre ou les deux. C’est plus rapide lorsqu’une version est clairement la bonne."
+    },
+    "orig:vs-code:st:merge-conflicts.img[0].alt": {
+      "h": "59aeeb5bc39a",
+      "t": "Éditeur de fusion dans VS Code."
+    },
+    "orig:vs-code:st:merge-conflicts.img[1].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "Conflit de fusion dans Zed."
+    },
+    "orig:vs-code:st:git.heading": {
+      "h": "e0697363c901",
+      "t": "Pouvez-vous vérifier vos modifications avant de les valider ?"
+    },
+    "orig:vs-code:st:git.body": {
+      "h": "45b04a8d5b80",
+      "t": "Oui, dans les deux. La différence se remarque lorsque vous avez modifié plusieurs fichiers. VS Code peut aussi afficher plusieurs fichiers modifiés à la fois, mais ici, un seul fichier est ouvert, avec les anciennes lignes à gauche et les nouvelles à droite. **Zed affiche tous les fichiers modifiés sur une seule page**, pour passer du README directement au code en faisant défiler."
+    },
+    "orig:vs-code:st:git.img[0].alt": {
+      "h": "25eaa6739bf3",
+      "t": "Vérification des modifications dans VS Code."
+    },
+    "orig:vs-code:st:git.img[1].alt": {
+      "h": "99a6a61d621d",
+      "t": "Vérification des modifications dans Zed."
+    },
+    "orig:vs-code:st:debugging.heading": {
+      "h": "03bf5dc8e81c",
+      "t": "Pouvez-vous interrompre votre code et examiner son fonctionnement ?"
+    },
+    "orig:vs-code:st:debugging.body": {
+      "h": "07a0a74277d0",
+      "t": "Oui. Nous avons arrêté le même script à la même ligne dans les deux éditeurs. **Zed garde le débogueur dans un panneau sous votre code.** VS Code le répartit : la pile d’appels et les points d’arrêt à gauche, et la console en dessous."
+    },
+    "orig:vs-code:st:debugging.img[0].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "Débogage dans VS Code."
+    },
+    "orig:vs-code:st:debugging.img[1].alt": {
+      "h": "6fc8a8e8a25e",
+      "t": "Débogage dans Zed."
+    },
+    "orig:vs-code:st:terminal.heading": {
+      "h": "a4347af58198",
+      "t": "Pouvez-vous exécuter des commandes sans quitter l’éditeur ?"
+    },
+    "orig:vs-code:st:terminal.body": {
+      "h": "89a632eaf973",
+      "t": "Oui. Les deux ouvrent un terminal sous votre code. Nous avons exécuté un petit script dans chacun, et le résultat s’affiche juste sous le fichier que vous modifiez."
+    },
+    "orig:vs-code:st:terminal.img[0].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "Terminal dans VS Code."
+    },
+    "orig:vs-code:st:terminal.img[1].alt": {
+      "h": "afc464271c87",
+      "t": "Terminal dans Zed."
+    },
+    "orig:vs-code:st:finding-files.heading": {
+      "h": "2f543d5bb0ba",
+      "t": "Pouvez-vous trouver un fichier avec quelques lettres de son nom ?"
+    },
+    "orig:vs-code:st:finding-files.body": {
+      "h": "d7d98fb301ae",
+      "t": "Saisissez quelques lettres de son nom dans l’un ou l’autre. **Zed ratisse plus large.** Pour « slot », VS Code a affiché cinq fichiers. La liste de Zed était plus longue et comprenait des correspondances moins précises, comme time.ts. Le fichier recherché, slots.ts, était en première position dans VS Code et en deuxième dans Zed, sous le fichier déjà ouvert."
+    },
+    "orig:vs-code:st:finding-files.img[0].alt": {
+      "h": "ac7950a437db",
+      "t": "Recherche d’un fichier dans VS Code."
+    },
+    "orig:vs-code:st:finding-files.img[1].alt": {
+      "h": "ad0e9fa4baf5",
+      "t": "Recherche d’un fichier dans Zed."
+    },
+    "orig:vs-code:st:side-by-side-files.heading": {
+      "h": "8b867c62cd70",
+      "t": "Pouvez-vous garder deux fichiers ouverts côte à côte ?"
+    },
+    "orig:vs-code:st:side-by-side-files.body": {
+      "h": "9a7cdf1bb6f4",
+      "t": "Oui. Divisez la fenêtre et chaque côté aura ses propres onglets. Vous pouvez ainsi lire les règles d’un côté tout en modifiant le code qui les utilise de l’autre."
+    },
+    "orig:vs-code:st:side-by-side-files.img[0].alt": {
+      "h": "2e98c7f3eaa7",
+      "t": "Panneaux divisés dans VS Code."
+    },
+    "orig:vs-code:st:side-by-side-files.img[1].alt": {
+      "h": "7472926a12a1",
+      "t": "Panneaux divisés dans Zed."
+    },
     "cmp:vs-code:gridIntro": {
-      "h": "7fb68cf9f830",
-      "t": "**Zed offre la plupart des fonctionnalités de VS Code sans reprendre son code.** Vous perdez les extensions de VS Code, l’affichage côte à côte des conflits de fusion et le travail dans un navigateur. La prise en charge des notebooks est limitée. En contrepartie, Zed est plus efficace pour modifier plusieurs fichiers à la fois. **VS Code (OSS) partage le cœur open source de VS Code.** Get installe code-server 4.150.0 dans Agent-Native. La collaboration en direct, les conteneurs de développement et les raccourcis demandent simplement plus de configuration. **Cursor couvre la plupart des mêmes points.** La gestion des conflits de fusion, la collaboration en direct, la redirection de ports et le travail dans un navigateur ne sont que partiellement pris en charge, et son code est fermé."
+      "h": "9990a312e28a",
+      "t": "**Zed offre la plupart des fonctions de VS Code sans reprendre son code.** Vous perdez les extensions de VS Code, l’affichage côte à côte des conflits de fusion et le travail dans un navigateur. La prise en charge des notebooks est limitée.\n\nEn contrepartie, il est plus performant pour modifier de nombreux fichiers à la fois. **VS Code (OSS) partage le cœur open source de VS Code.**\n\nLa collaboration en direct, les conteneurs de développement et les raccourcis demandent simplement plus de configuration. **Cursor couvre la plupart des mêmes fonctions.** La gestion des conflits de fusion, la collaboration en direct, la redirection de ports et le travail dans un navigateur ne sont que partiellement pris en charge, et son code est fermé."
     },
     "cmp:vs-code:takeaway": {
       "h": "c261e3a3faa7",

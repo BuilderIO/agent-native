@@ -9,8 +9,8 @@
       "t": "Testé en décembre 2026 · Compositor 2.1.1, avec quelques vérifications sur la version 1.9.5 · Apple silicon, macOS 26 ou version ultérieure"
     },
     "rev:compositor:intro": {
-      "h": "5b02c3e6fe2c",
-      "t": "Si vous connaissez Photoshop, vous reconnaîtrez les outils à gauche et les calques à droite. Compositor laisse plus de place à l’image."
+      "h": "bf8609b03ee3",
+      "t": "Compositor combine des photos, du texte et des effets sur Mac. Une affiche prête à imprimer aujourd’hui pourrait encore nécessiter **une autre série de retouches dans Photoshop** le mois prochain."
     },
     "rev:compositor:choice": {
       "h": "8b24839d118a",
@@ -57,8 +57,8 @@
       "t": "Compositor convient aux personnes qui ont un Mac récent, recherchent un éditeur photo simple et partagent surtout des images terminées. Gardez Photoshop si vous échangez des fichiers PSD avec calques."
     },
     "rev:compositor:v.intro": {
-      "h": "edb7f99ddeb2",
-      "t": "**Compositor convient bien aux affiches et aux couvertures que vous continuerez à modifier sur un Mac récent.** Si vous devez rendre les calques à une personne qui utilise Photoshop, certains ne seront plus modifiables."
+      "h": "bf8609b03ee3",
+      "t": "Compositor combine des photos, du texte et des effets sur Mac. Une affiche prête à imprimer aujourd’hui pourrait encore nécessiter **une autre série de retouches dans Photoshop** le mois prochain."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -99,6 +99,10 @@
     "rev:compositor:slides[1].alt": {
       "h": "ec5903d2b3a0",
       "t": "Compositor avec le soleil déplacé à gauche, derrière le littoral de la Riviera"
+    },
+    "rev:compositor:perf": {
+      "h": "82bfc4e4e2fe",
+      "t": "**Compositor a été plus rapide sur les trois tâches sur Mac**, avec l’écart le plus net lors de l’exportation d’un PNG en pleine résolution (environ 1.6 seconde contre 3.3 dans PhotoCraft). L’ouverture du PSD de 604 MB était plus serrée (environ 2.6 secondes contre 3.1), et l’enregistrement du PSD avec ses calques l’était encore davantage (environ 3.9 secondes contre 4.2).\n\nPhotoCraft a obtenu 74.66, juste en dessous d’un B (75). Ne vous fiez donc pas trop à l’écart entre les notes. Dans Compositor, une légère trace de la boîte de dialogue d’ouverture était encore en train de s’estomper lorsque notre chronomètre a considéré l’image comme prête. Le temps d’ouverture pourrait être jusqu’à environ 53 ms trop court, et PhotoCraft pourrait alors obtenir un B. Les deux éditeurs ont conservé chaque pixel du PNG, de l’aperçu PSD et des trois calques matriciels. Il s’agissait de simples calques d’image : ce test ne permet donc pas de savoir si le texte, les masques ou les effets restent modifiables. Nous n’avons pas encore chronométré Photoshop ; pendant les essais, nous n’avons pas pu confirmer que sa fenêtre était au premier plan, donc les sessions chronométrées n’ont pas commencé."
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
@@ -165,8 +169,8 @@
       "t": "10 sur 19 réussis"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "041b72942535",
-      "t": "Dix des 19 modèles avaient le bon rendu dans Compositor 1.9.5 puis dans Photoshop, avec notre retouche intacte. Sept avaient perdu de la texture ou de l’ombrage, et deux avaient changé de couleur."
+      "h": "c39c9b59f32e",
+      "t": "Dix modèles sur 19 semblaient corrects dans Compositor 1.9.5 et dans Photoshop après réouverture, notre modification étant intacte. **Sept ont perdu leur texture ou leurs ombres** et deux ont changé de couleur."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
@@ -181,8 +185,8 @@
       "t": "9 sur 10 avaient le bon rendu"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "f7b45dae8268",
-      "t": "Après l’ajout d’un calque vide dans la version 2.1.1, neuf des dix copies avaient toujours le bon rendu dans Photoshop. Cinq de ces neuf fichiers étaient plus difficiles à modifier. Sur une autre affiche, la version 1.9.5 a transformé le texte en pixels."
+      "h": "cf83db56caa8",
+      "t": "Après avoir ajouté un calque vide dans 2.1.1, neuf copies sur dix semblaient toujours correctes dans Photoshop. Cinq de ces neuf copies étaient plus difficiles à modifier. Sur une autre affiche, la version 1.9.5 **a converti le texte en pixels**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
@@ -288,6 +292,54 @@
       "h": "a534ea626cee",
       "t": "Le bus remplacé par le sol désertique dans Compositor, avec une colline coupée net et une tache pâle dans le ciel"
     },
+    "rev:compositor:qa[0][0]": {
+      "h": "78393e6132a2",
+      "t": "Quel format utiliser pour un design que je vais modifier ?"
+    },
+    "rev:compositor:qa[0][1]": {
+      "h": "cbf507f38e33",
+      "t": "**Gardez le projet Compositor.** Un export PSD peut transformer un titre en image. Un graphiste qui travaille dans Photoshop devra peut-être le composer à nouveau."
+    },
+    "rev:compositor:qa[0][2]": {
+      "h": "d5da11772fce",
+      "t": "Comparer le lettrage"
+    },
+    "rev:compositor:qa[1][0]": {
+      "h": "220b89ba2dc6",
+      "t": "Pourquoi les couleurs ont-elles changé à l’importation d’un PSD ?"
+    },
+    "rev:compositor:qa[1][1]": {
+      "h": "97d3bdf0797d",
+      "t": "**Un calque de réglage peut se comporter différemment dans un autre éditeur.** Notre image de Hubble a conservé tous ses calques, mais les couleurs ont changé dès que nous l’avons ouverte. Comparez votre design à un export de référence depuis Photoshop."
+    },
+    "rev:compositor:qa[1][2]": {
+      "h": "9c93f552decf",
+      "t": "Comparer les couleurs"
+    },
+    "rev:compositor:qa[2][0]": {
+      "h": "50e2260fe6b1",
+      "t": "Compositor peut-il ouvrir un fichier Photoshop sur Mac ?"
+    },
+    "rev:compositor:qa[2][1]": {
+      "h": "d5875a5dcf6b",
+      "t": "**Utilisez Import pour un PSD.** Compositor a importé les cinq calques de l’affiche de voyage d’origine, mais les designs plus complexes ont perdu des calques de réglage et des objets dynamiques modifiables."
+    },
+    "rev:compositor:qa[2][2]": {
+      "h": "842b1fbc9649",
+      "t": "Voir l’affiche importée"
+    },
+    "rev:compositor:qa[3][0]": {
+      "h": "7a9ddb92784c",
+      "t": "Ai-je besoin d’un nouveau Mac pour Compositor ?"
+    },
+    "rev:compositor:qa[3][1]": {
+      "h": "bb6c24924b7d",
+      "t": "**Vous avez besoin d’une puce Apple et de macOS 26 ou ultérieur.** Les Mac Intel ne sont donc pas compatibles, même si une ancienne version de Photoshop fonctionne encore sur le vôtre."
+    },
+    "rev:compositor:qa[3][2]": {
+      "h": "0dafc069d962",
+      "t": "Consulter la configuration requise"
+    },
     "rev:compositor:rep:fb[0].love": {
       "h": "e4076cf15fc9",
       "t": "Des outils pour un travail professionnel. Plusieurs personnes préfèrent nettement Photoshop à GIMP. L’une d’elles apprécie le **remplissage génératif** pour « des tâches courantes, comme ajouter une rangée de briques à un mur »."
@@ -337,8 +389,8 @@
       "t": "Comparer les calques de texte et les exports"
     },
     "orig:photoshop:plans": {
-      "h": "f62b7c325b25",
-      "t": "L’offre Photographie d’Adobe comprend Photoshop et Lightroom pour $19.99 par mois avec un forfait annuel aux États-Unis, facturé mensuellement. Si vous gardez ce forfait pour Lightroom, changer d’éditeur ne vous fera rien économiser. Prix vérifiés en décembre 2026."
+      "h": "203c94b75c74",
+      "t": "Le forfait Photographie d’Adobe comprend Photoshop et Lightroom pour **$19.99 par mois** aux États-Unis, avec facturation mensuelle et engagement annuel.\n\nSi vous gardez ce forfait pour Lightroom, changer d’éditeur photo ne vous fera rien économiser. Prix vérifiés en décembre 2026."
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",
@@ -363,6 +415,26 @@
     "orig:photoshop:ch[1].fit": {
       "h": "71358098e51e",
       "t": "pour dessiner et peindre en numérique"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "82bfc4e4e2fe",
+      "t": "**Compositor a été plus rapide sur les trois tâches sur Mac**, avec l’écart le plus net lors de l’exportation d’un PNG en pleine résolution (environ 1.6 seconde contre 3.3 dans PhotoCraft). L’ouverture du PSD de 604 MB était plus serrée (environ 2.6 secondes contre 3.1), et l’enregistrement du PSD avec ses calques l’était encore davantage (environ 3.9 secondes contre 4.2).\n\nPhotoCraft a obtenu 74.66, juste en dessous d’un B (75). Ne vous fiez donc pas trop à l’écart entre les notes. Dans Compositor, une légère trace de la boîte de dialogue d’ouverture était encore en train de s’estomper lorsque notre chronomètre a considéré l’image comme prête. Le temps d’ouverture pourrait être jusqu’à environ 53 ms trop court, et PhotoCraft pourrait alors obtenir un B. Les deux éditeurs ont conservé chaque pixel du PNG, de l’aperçu PSD et des trois calques matriciels. Il s’agissait de simples calques d’image : ce test ne permet donc pas de savoir si le texte, les masques ou les effets restent modifiables. Nous n’avons pas encore chronométré Photoshop ; pendant les essais, nous n’avons pas pu confirmer que sa fenêtre était au premier plan, donc les sessions chronométrées n’ont pas commencé."
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "548f7bbb1897",
+      "t": "Temps médians pour trois tâches avec un PSD de 604 MB à trois calques, trois essais par tâche · 26 décembre 2026"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "2ce38c780ded",
+      "t": "Le 26 décembre 2026, nous avons testé Compositor 1.9.5 (build 91) comme application Mac et PhotoCraft 0.24.6 sur le Web dans Google Chrome 159.0.8154.113, sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2, écran 1920 × 1080). Les deux applications ont fonctionné hors ligne dans des sessions distinctes sur le même Mac, sans alterner. Nous n’avons pas chronométré Compositor 2.1.1, la version utilisée pour certaines vérifications de fonctionnalités sur cette page. Après les essais, chaque application a effectué trois sessions chronométrées sur un PSD synthétique non compressé de 8192 × 6144 en RVB (604 MB), avec trois calques matriciels opaques de 8 bits. Nous avons retenu le temps médian pour chaque tâche. Avant chaque session PhotoCraft, nous avons remis la fenêtre Folder dans le même état initial. Pour l’ouverture, le chronomètre démarrait après confirmation du fichier dans le sélecteur et s’arrêtait après le dernier rafraîchissement visible du canevas et un clic sur le calque du milieu pour vérifier que l’éditeur répondait. Le temps incluait la demande de confirmation de mémoire de PhotoCraft. Dans Compositor, une légère trace de la boîte de dialogue d’ouverture était encore en train de s’estomper lorsque notre chronomètre a considéré l’image comme prête. Le temps d’ouverture pourrait être jusqu’à environ 53 ms trop court, et PhotoCraft pourrait alors obtenir un B. Pour l’export PNG et l’enregistrement du PSD avec ses calques, le chronomètre démarrait après la commande et s’arrêtait après la dernière modification du fichier. La saisie du chemin et la vérification de stabilité de cinq secondes étaient exclues. Nous avons examiné nous-mêmes chaque image terminée avant de consulter les temps et vérifié chaque pixel du PNG, de l’aperçu PSD et des trois calques. Nous n’avons pas encore chronométré Photoshop. Pendant les essais, nous n’avons pas pu confirmer que sa fenêtre était au premier plan, donc les sessions chronométrées n’ont pas commencé."
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "98038099b289",
+      "t": "Nous avons testé un fichier à trois calques sur Mac. Nous avons chronométré l’édition Web de PhotoCraft et l’application Mac de Compositor. Photoshop ne faisait pas partie du test."
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Comment nous avons chronométré les tâches et chaque essai"
     },
     "orig:photoshop:st:color-adjustments.heading": {
       "h": "f2a2fbd8c342",
@@ -512,25 +584,9 @@
       "h": "005e74d618b4",
       "t": "Le bus recouvert de roches grossières aux motifs répétés dans PhotoCraft"
     },
-    "hl:compositor[0].text": {
-      "h": "624937724c76",
-      "t": "Dans un exemple remarquable de la puissance du développement open source moderne, j’ai demandé l’ajout de calques de filtre (comme les calques de réglage, mais pour le flou et la netteté) et la fonctionnalité a été ajoutée à l’application en moins d’un jour."
-    },
-    "hl:compositor[0].source": {
-      "h": "703348293bad",
-      "t": "ProVideo Coalition, 2026"
-    },
-    "hl:compositor[1].text": {
-      "h": "9671133bbd36",
-      "t": "Il semble que le développeur ait décidé de ne pas prendre en charge Sequoia OS 15.x. Compositor ne fonctionne donc pas sur mon iMac M1 pour le moment, bien qu’il s’agisse d’un binaire universel."
-    },
-    "hl:compositor[1].source": {
-      "h": "91939820d0f7",
-      "t": "OSXDaily, 2026"
-    },
     "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
-      "h": "2decb259da6c",
-      "t": "Nous n’avons pas encore terminé le chronométrage de ces applications."
+      "h": "d0cc62867682",
+      "t": "Nous n’avons pas encore chronométré Photoshop. Pendant les essais, nous n’avons pas pu confirmer que sa fenêtre était au premier plan, donc les sessions chronométrées n’ont pas commencé."
     },
     "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",

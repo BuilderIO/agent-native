@@ -37,8 +37,8 @@
       "t": "Fonctionnalités : VS Code (OSS) peut-il remplacer VS Code ?"
     },
     "rev:code-server:tradeoff": {
-      "h": "41059ce24e43",
-      "t": "**Commencez par les extensions que vous utilisez tous les jours.** Si vous travaillez dans un conteneur, vous devrez le configurer vous-même et y exécuter code-server.\n\nMicrosoft’s Dev Containers n’était pas répertoriée sur Open VSX. Si vous souhaitez simplement modifier du code de temps en temps dans un navigateur, Microsoft propose aussi une version web."
+      "h": "2e21fb1e0069",
+      "t": "**Commencez par les extensions que vous utilisez tous les jours.** Si vous travaillez dans un conteneur, vous devrez le configurer vous-même et exécuter code-server à l’intérieur.\n\nOpen VSX ne répertoriait pas l’extension Dev Containers de Microsoft. Si vous voulez simplement modifier du code dans un navigateur de temps en temps, Microsoft propose aussi une version web. Open VSX ne propose pas certaines extensions populaires de Microsoft, notamment Pylance et Live Share. Vérifiez donc d’abord si les vôtres sont disponibles."
     },
     "rev:code-server:takeaway": {
       "h": "6637d5c39cb8",
@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) ouvre vos projets existants dans Agent-Native, mais son catalogue d’extensions ne contient pas certains des outils les plus populaires de Microsoft."
     },
     "rev:code-server:v.intro": {
-      "h": "63644eccec01",
-      "t": "**Votre code se déplace facilement. Vos outils peuvent être plus difficiles à remplacer.** Les deux éditeurs ouvrent les mêmes dossiers et dépôts Git.\n\nVS Code (OSS) vous permet de modifier la disposition avec des mods, mais ses extensions viennent d’Open VSX plutôt que du Marketplace de Microsoft."
+      "h": "f600cf9e2f69",
+      "t": "VS Code (OSS) est l’éditeur open source qui se trouve derrière VS Code. Il offre le même éditeur, vos projets et vos dépôts Git. **Vos extensions et votre configuration y trouveront-elles leurs marques ?**"
     },
     "rev:code-server:v.good[0]": {
       "h": "826225407806",
@@ -819,54 +819,6 @@
     "orig:vs-code:st:side-by-side-files.img[1].alt": {
       "h": "7472926a12a1",
       "t": "Panneaux divisés dans Zed."
-    },
-    "hl:code-server[0].text": {
-      "h": "74e1e14ee97f",
-      "t": "Si vous déportez votre ordinateur dans le cloud et n’avez pas besoin d’effectuer des tâches graphiques exigeantes, vous pouvez facilement utiliser au quotidien une tablette peu puissante."
-    },
-    "hl:code-server[0].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:code-server[1].text": {
-      "h": "8bcdfe04abc5",
-      "t": "Je l’utilise souvent sur ma tablette Boox avec un clavier bluetooth et ça marche très bien."
-    },
-    "hl:code-server[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:code-server[2].text": {
-      "h": "5358fe361f64",
-      "t": "… c’est pratiquement la même expérience, peu importe d’où je me connecte."
-    },
-    "hl:code-server[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:code-server[3].text": {
-      "h": "e8821cd1cc16",
-      "t": "J’ai eu trop de problèmes avec code-server, vscodium et autres outils du genre pour utiliser des extensions propriétaires, malheureusement. Mon ordinateur de développement est dans le cloud, alors je dépends de l’extension Remote Dev."
-    },
-    "hl:code-server[3].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:code-server[4].text": {
-      "h": "ad1c001b96d5",
-      "t": "Quand vous passez de l’éditeur à une page Web, il est souvent suspendu. Il doit alors s’actualiser quand vous y revenez, et vous perdez la connexion ssh, le débogueur ou tout autre processus en cours."
-    },
-    "hl:code-server[4].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:code-server[5].text": {
-      "h": "04214d8b0bad",
-      "t": "Utiliser code-server dans Safari sur iPad signifie que Cmd+N, etc. ne fonctionnera pas et que l’interface de Safari prendra une place précieuse à l’écran."
-    },
-    "hl:code-server[5].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
     },
     "gr:reviews/code-server:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",

@@ -6,7 +6,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
   slug: "apple-notes",
   lead: "Your Apple Notes may hold years of scans, sketches and shared lists. **What can you take with you** if you move to a free notebook you control?",
   overview:
-    "Memos gives you a stream of quick notes on a computer you control. AFFiNE lets you turn a page into a whiteboard. **Apple Notes is the one that scans paper and shares lists with family**, and it saves notes as Markdown only one at a time, so moving a big collection takes a while.",
+    "Memos keeps quick notes in a tagged feed on a computer you control, while AFFiNE pairs every page with a whiteboard. **Apple Notes still leads on paper scanning and family lists**, and exports Markdown only one note at a time.",
   original: {
     intro:
       "Apple Notes comes with your Apple devices. On an iPhone, **you can scan receipts straight into a note**.",
@@ -55,7 +55,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I try another app and still come back?",
-          a: "**Keep the originals while you try another app.** Apple Notes on a Mac can import a folder of Markdown files and keep its subfolders. Check that all your notes arrived before deleting any copies.",
+          a: "**Keep the originals while you try another app.** Apple Notes on a Mac can import a folder of Markdown files with its subfolders, so check that everything arrived before deleting copies.",
           sources: [
             [
               "Apple’s guide",
@@ -109,7 +109,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
           },
           {
             q: "Can my family share a list in AFFiNE?",
-            a: "Yes, once you’ve turned on AFFiNE’s cloud. Three people can share a workspace for free. Everyone will need an account. If they all use Apple devices, an Apple Notes invite is less fuss.",
+            a: "**Yes, once you turn on AFFiNE’s cloud**, where three people can share a workspace for free. Everyone needs an account, so an Apple Notes invite is less fuss if they all use Apple devices.",
             sources: [["AFFiNE’s pricing", "https://affine.pro/pricing"]],
           },
           {
@@ -218,7 +218,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
     heading: "Can you bring your Apple Notes with you?",
     table: {
       takeaway:
-        "Export a few notes first, and keep the originals in Apple Notes until the copies check out.",
+        "Export a few notes first, and **keep the originals in Apple Notes until the copies check out**.",
       columns: [
         "Notes (Markdown export)",
         "Back to Apple Notes",
@@ -230,7 +230,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "One note at a time" },
             { status: "missing", text: "0 of 20 notes passed" },
-            "None of the 20 notes we tested passed. To pass, a note had to look right in AFFiNE, keep a small edit and look right back in Apple Notes. For one note, **AFFiNE created no document at all**.",
+            "None of the 20 notes we tested came through intact, and **for one note AFFiNE created no document at all**.",
           ],
         },
         {
@@ -238,7 +238,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "No direct import found" },
             { status: "unknown", text: "Not tried" },
-            "Memos expects a ZIP file made by Memos. For a few Apple Notes, choose Edit > Copy as Markdown on a Mac and paste the text into a new memo. We haven’t tried this. Keep your own copies of attachments.",
+            "Memos expects its own ZIP backup, so for a few notes try Edit > Copy as Markdown on a Mac and paste into a new memo (untested). **Keep separate copies of your attachments.**",
           ],
         },
       ],

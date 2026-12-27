@@ -222,6 +222,8 @@ export const appflowy: AppGuide = {
     },
   ],
   notes: {
+    "format-pages":
+      "Both support headings, lists, checkboxes and pictures. The Notion pages we used included all four.",
     "page-access":
       "In AppFlowy’s cloud, sharing pages with other people needs Pro. Its free server allows it for up to three guests.",
     "own-server":

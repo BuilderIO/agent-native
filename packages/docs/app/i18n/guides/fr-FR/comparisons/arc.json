@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "589bc693873f",
-      "t": "Arc n’ouvre plus les sites web sur Mac ou PC Windows, mais vous avez peut-être encore des années d’onglets sur votre ordinateur. **Zen** ou **Brave** peuvent-ils vous permettre de retrouver vos habitudes ?"
+      "h": "54dd603d7d6f",
+      "t": "Arc n’ouvre plus les sites web sur Mac ou PC Windows, mais vous avez peut-être des années d’onglets sur votre ordinateur. **Zen ou Brave peuvent-ils vous permettre de retrouver vos habitudes ?**"
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -25,8 +25,8 @@
       "t": "La bibliothèque d’Arc avec Téléchargements sélectionné et Easels, Spaces et Boosts dans la barre latérale"
     },
     "alt:arc:orig.rev.intro": {
-      "h": "312e80f30f1d",
-      "t": "**La barre latérale d’Arc, qui rangeait les onglets toute seule, et ses espaces manquent aux utilisateurs. Les applications étant arrêtées, il faut maintenant récupérer vos onglets.**"
+      "h": "a4b9cf39f32e",
+      "t": "**Ce qui manque aux utilisateurs, c’est la barre latérale d’Arc qui se range toute seule et ses espaces**. Maintenant que les applications ont été arrêtées, il faut récupérer vos onglets."
     },
     "alt:arc:orig.rev.good[0]": {
       "h": "a01cc2e870cd",
@@ -165,8 +165,8 @@
       "t": "Une page d’accueil Harbor fictive dans Zen, avec les onglets dans une barre latérale à gauche. La page défile vers le bas parmi des notes numérotées, s’arrête, puis revient en haut."
     },
     "alt:arc:app:zen.rev.intro": {
-      "h": "293d103534f6",
-      "t": "**Zen est ce qui se rapproche le plus d’Arc parmi les navigateurs encore installables, à condition de pouvoir vous passer de vos extensions Chrome.**"
+      "h": "2c4b17eac71a",
+      "t": "**Zen est ce qui se rapproche le plus d’Arc parmi les navigateurs que vous pouvez encore installer**, à condition de pouvoir vous passer de vos extensions Chrome."
     },
     "alt:arc:app:zen.rev.good[0]": {
       "h": "124cbbeef774",
@@ -293,8 +293,8 @@
       "t": "Brave avec les options avancées de Shields ouvertes par-dessus la page locale de Larkhollow Journal, affichant les réglages des traqueurs et publicités, des mises à niveau HTTPS, des scripts, de l’empreinte numérique et des cookies tiers"
     },
     "alt:arc:app:brave.rev.intro": {
-      "h": "26f7996529f2",
-      "t": "**Brave est un meilleur choix si vous ne pouvez pas vous passer d’une extension Chrome ou si vous voulez le même navigateur sur votre téléphone, mais vous devrez recréer vos espaces manuellement.**"
+      "h": "0354630ad93c",
+      "t": "**Brave est le meilleur choix si vous ne pouvez pas vous passer d’une extension Chrome ou si vous voulez utiliser le même navigateur sur votre téléphone**, mais vous devrez recréer vos espaces à la main."
     },
     "alt:arc:app:brave.rev.good[0]": {
       "h": "2c049c22e41d",
@@ -421,8 +421,8 @@
       "t": "Mentionné dans son code d’importation, non testé"
     },
     "alt:arc:compat.table.row[0].c[2]": {
-      "h": "6aa11924c0fd",
-      "t": "Les notes de version et le code de Zen décrivent l’importation des espaces, onglets épinglés, dossiers et noms d’onglets. Les onglets non épinglés sont ignorés ; la liste de liens d’Arc permet de les retrouver."
+      "h": "f7f7cf79cc65",
+      "t": "Les notes de version et le code de Zen décrivent l’importation des espaces, des onglets épinglés, des dossiers et des noms d’onglets. **Les onglets non épinglés sont ignorés** ; la liste de liens d’Arc les répertorie."
     },
     "alt:arc:compat.table.row[1].c[0]": {
       "h": "a945af4a0097",
@@ -443,6 +443,58 @@
     "alt:arc:cred[1].text": {
       "h": "2a3cf956b3d0",
       "t": "Le panneau Shields de Brave indique 0 élément bloqué, car il s’agit de notre propre page de test."
+    },
+    "orig:arc:plans": {
+      "h": "6e8f8ca7b2cd",
+      "t": "Arc était gratuit. The Browser Company indique avoir arrêté le développement de la version pour Mac et Windows le 22 décembre 2026."
+    },
+    "orig:arc:guideLink": {
+      "h": "4fca86b0a46e",
+      "t": "Les meilleures alternatives à Arc"
+    },
+    "orig:arc:win.alt": {
+      "h": "e56aea1988b0",
+      "t": "La bibliothèque d’Arc avec Téléchargements sélectionné et Easels, Spaces et Boosts dans la barre latérale"
+    },
+    "orig:arc:slides[0].alt": {
+      "h": "e56aea1988b0",
+      "t": "La bibliothèque d’Arc avec Téléchargements sélectionné et Easels, Spaces et Boosts dans la barre latérale"
+    },
+    "orig:arc:ch[0].fit": {
+      "h": "5528e7cc7757",
+      "t": "du créateur d’Arc, pour importer les espaces et les mots de passe"
+    },
+    "orig:arc:perf.summary": {
+      "h": "cbd5d6405dc1",
+      "t": "**Zen a affiché une page de miniatures plus de trois fois plus vite** que Chrome et Brave. Il a aussi terminé en premier le long manuel et le grand tableau. Chrome et Brave étaient proches sur les trois tâches, malgré leurs notes différentes."
+    },
+    "orig:arc:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "Trois tâches, trois essais chacune sur un même Mac mini."
+    },
+    "orig:arc:perf.method": {
+      "h": "1bd078dc1e7d",
+      "t": "23 décembre 2026 · Nous avons effectué ces tests sur un Mac mini avec M4, 16 GB et macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 et Zen 1.27.1b ont ouvert nos propres pages de test, stockées sur ce Mac, dans de nouveaux profils sans session ouverte. Chaque navigateur utilisait un onglet standard. La fenêtre de Zen était plus petite que celles des deux autres navigateurs, mais la zone testée avait la même taille et était entièrement visible dans les trois. Juste avant et après chaque tâche, nous avons vérifié que rien ne masquait la partie de la fenêtre mesurée. Zen active de lui-même un mode développeur pour les pages stockées sur le Mac. Nous l’avons désactivé pour notre page de test. Une notification de macOS était probablement affichée pendant les tests. Elle se trouvait en dehors des fenêtres des trois navigateurs. Nous avons répété un essai parce qu’un outil de mise à jour logicielle était en cours d’exécution. Nous avons vérifié de la même façon si des outils de mise à jour étaient en cours d’exécution sur les trois navigateurs. Pour Chrome et Brave, nous avons aussi vérifié si le journal de l’outil de mise à jour avait changé. Nous n’avons pas effectué cette deuxième vérification pour Zen. Nous avons chronométré ces navigateurs deux fois. Nous ne retenons que le deuxième essai, car lors du premier, Zen a ouvert les pages dans de petites fenêtres et une astuce en masquait une partie."
+    },
+    "orig:arc:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "Les durées ne comprennent pas le lancement d’un navigateur, le chargement de sites web ni le passage d’un onglet à l’autre. Un essai s’est arrêté après Chrome parce qu’un outil de mise à jour logicielle était en cours d’exécution. Nous ne comptons pas sa durée et avons répété l’essai complet."
+    },
+    "orig:arc:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "Voir tous les temps mesurés sur les navigateurs"
+    },
+    "orig:arc:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "Ouvrir un manuel"
+    },
+    "orig:arc:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "Rechercher et trier"
+    },
+    "orig:arc:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "Dessiner des miniatures"
     },
     "cmp:arc:gridIntro": {
       "h": "014e91e6ce88",

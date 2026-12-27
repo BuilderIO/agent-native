@@ -14,7 +14,7 @@ export const wordAlternatives: AlternativesGuide = {
   slug: "word",
   lead: "A colleague asks you to check a clause on page 12 of a contract. If you open it in a free alternative to Word, **will page 12 still mean the same thing to both of you**?",
   overview:
-    "LibreOffice Writer lets you manage a long report from its sidebar, while WordCraft puts familiar tabs and styles within reach. ONLYOFFICE lets a team work on one shared copy online. GenOffice Docs can show an AI assistant’s edits as tracked changes, according to its makers. All four are free on Mac, Windows and Linux. **Check tracked changes, footnotes and page breaks in the editor your readers use.**",
+    "**Check tracked changes, footnotes and page breaks in the editor your readers use.** All four alternatives are free on Mac, Windows and Linux.\n\nWordCraft has familiar tabs, while LibreOffice Writer lets you manage a long report from its sidebar. ONLYOFFICE lets a team edit one copy online. GenOffice says its assistant can show edits as tracked changes.",
   original: {
     intro:
       "Microsoft Word combines **page layout, tracked changes and live editing in one document**.",
@@ -132,7 +132,7 @@ export const wordAlternatives: AlternativesGuide = {
           "WordCraft feels familiar for revising a draft, from margin comments to the References tab. If you need PDF export, the desktop app worked for us and the version Get installs didn’t.",
         good: [
           "**The layout often stays close.** Of the four editors, WordCraft most often kept words near their original positions in exported PDFs.",
-          "**Review marks stay visible.** WordCraft shows each reviewer’s edits in a different color, with comments alongside the text. We also found tracked changes inside the files its command-line tool saved.",
+          "**Each reviewer’s changes have their own color.** Comments sit beside the text. Files saved with WordCraft’s command-line tool still contained the tracked changes, though we didn’t open those copies in Word.",
           "**You can build a bibliography.** WordCraft’s documentation lists citation styles including APA and MLA. It also describes how to use a Zotero library.",
         ],
         bad: [
@@ -231,7 +231,7 @@ export const wordAlternatives: AlternativesGuide = {
           "LibreOffice Writer looks like the Word you may remember from years ago. It’s plain, sturdy and free.",
         good: [
           "**It holds up over hundreds of pages.** One person wrote a whole dissertation in it, and another calls writing a novel there a pleasure. Change one heading style and every chapter follows.",
-          "**Some Word macros can run.** LibreOffice’s help says you may need to edit them first. WordCraft and ONLYOFFICE can’t run Word macros.",
+          "**Some Word macros can run in Writer.** You may need to edit them first. WordCraft and ONLYOFFICE can’t run Word macros.",
           "**You can write without signing in.** Open a file on your computer and start editing. You don’t need a cloud account.",
         ],
         bad: [
@@ -336,7 +336,7 @@ export const wordAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Check captions and comments.** In some documents saved from ONLYOFFICE, words ran together in picture captions and some hidden comments lost their links to the page.",
-          "**Mail merge needs an online document.** ONLYOFFICE’s help says you can’t merge a list of names into a letter stored on your computer. Macros written for Word also need rewriting.",
+          "**Mail merge needs an online document.** You can’t merge a list of names into a letter stored on your computer. Macros written for Word also need rewriting.",
           "**One team lost days of work.** They moved off it after bugs in how it tracked changes to a file. Keep a backup before you combine several drafts.",
         ],
         quotes: [
@@ -418,7 +418,7 @@ export const wordAlternatives: AlternativesGuide = {
         intro:
           "GenOffice Docs is a word processor with an assistant sitting beside the page. Its makers say you can ask it to rewrite a section, or close the panel and type as you would in Word.",
         good: [
-          "**You stay in charge of the AI.** Its makers say that with Track Changes on, the AI’s edits arrive as tracked changes, so you accept the good ones and throw out the rest.",
+          "**You can review an AI rewrite before accepting it.** GenOffice says that with Track Changes on, the assistant marks its edits so you can accept or reject each one.",
           "**You pick whose AI it is.** Its makers say you can sign in with Genspark, add your own API key for OpenAI, Claude or Gemini, or use a model running on your own computer.",
           "**You can work offline.** GenOffice’s makers say you can close the assistant and edit files on your computer without an account. An online assistant needs access to the text it works on.",
         ],

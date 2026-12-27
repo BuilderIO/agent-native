@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "660792e3217e",
-      "t": "Le plan gratuit d'Amplitude couvre deux fois plus d'événements que celui **de PostHog**, et Umami ne coûte rien quand vous l'exécutez vous-même. Quand les inscriptions baissent, lequel vous aide à savoir si un bogue s'est mis en travers ?"
+      "h": "cc6a070dcde5",
+      "t": "L’offre gratuite d’Amplitude couvre deux fois plus d’événements que celle de PostHog, et Umami ne coûte rien si vous l’hébergez vous-même. Quand les inscriptions baissent, **lequel vous aide à savoir si un bug en est la cause ?**"
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
@@ -13,8 +13,8 @@
       "t": "Amplitude est un service d'analyse de produit pour les équipes qui veulent savoir ce que font les gens avant de s'inscrire, rester ou partir."
     },
     "alt:amplitude:orig.rev.intro": {
-      "h": "4a17b3998433",
-      "t": "**Amplitude convient aux équipes où les chefs de produit et les marketeurs font l'essentiel des recherches, mais le plafond de graphiques du plan gratuit peut mordre avant que vous n'ayez épuisé vos événements.**"
+      "h": "8836905e2cf1",
+      "t": "**Amplitude convient aux équipes où les chefs de produit et les spécialistes marketing font l’essentiel des recherches**, mais la limite de graphiques de l’offre gratuite peut vous gêner avant d’atteindre la limite d’événements."
     },
     "alt:amplitude:orig.rev.good[0]": {
       "h": "f0050e327a68",
@@ -121,8 +121,8 @@
       "t": "Données d'exemple."
     },
     "alt:amplitude:app:posthog.rev.intro": {
-      "h": "ab5902887d50",
-      "t": "**PostHog est le plus proche pour la plupart des équipes qui quittent Amplitude, surtout si des ingénieurs l'exploiteront, mais ses menus et sa facturation exigent plus de soin.**"
+      "h": "d5de2cd781f9",
+      "t": "**PostHog est l’option qui se rapproche le plus d’Amplitude pour la plupart des équipes qui le quittent, surtout si des ingénieurs vont le gérer**, mais ses menus et sa facturation demandent plus d’attention."
     },
     "alt:amplitude:app:posthog.rev.good[0]": {
       "h": "14feaba0c2f5",
@@ -245,8 +245,8 @@
       "t": "Données d'exemple."
     },
     "alt:amplitude:app:umami.rev.intro": {
-      "h": "84d0f6ac034b",
-      "t": "**Umami convient à un site qui veut des entonnoirs et des enregistrements sur son propre serveur sans facture d'événements, mais ses rapports de rétention et de parcours sont basiques à côté de ceux d'Amplitude.**"
+      "h": "58bebc307e78",
+      "t": "**Umami convient aux sites qui veulent des entonnoirs et des enregistrements sur leur propre serveur sans frais liés aux événements**, mais ses rapports de rétention et de parcours sont basiques par rapport à ceux d’Amplitude."
     },
     "alt:amplitude:app:umami.rev.good[0]": {
       "h": "58b4b6d6fe6b",
@@ -365,8 +365,8 @@
       "t": "Refaites-les"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "d11076a50ac9",
-      "t": "Le guide de PostHog couvre l'import d'événements. Il vous faut un plan payant PostHog pour l'exécuter, même si l'import lui-même est gratuit. Les cohortes doivent aussi être refaites."
+      "h": "1631ceee8a5b",
+      "t": "Le guide de PostHog explique l’importation des événements. Vous devez disposer d’une offre PostHog payante pour l’effectuer, même si l’importation elle-même est gratuite. **Les cohortes doivent aussi être recréées.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",
@@ -377,12 +377,44 @@
       "t": "Recréez-les"
     },
     "alt:amplitude:compat.table.row[1].c[2]": {
-      "h": "459da7df2838",
-      "t": "Umami ne peut pas importer les anciens événements d’Amplitude. Configurez le suivi dans Umami et recréez-y vos entonnoirs. Gardez Amplitude pour consulter vos anciens rapports."
+      "h": "283a2053b7c3",
+      "t": "Umami **ne peut pas importer les anciens événements d’Amplitude**. Configurez le suivi dans Umami et recréez-y vos entonnoirs. Conservez Amplitude pour consulter vos rapports antérieurs."
     },
     "alt:amplitude:cred[0].text": {
       "h": "0d29ce9f9480",
       "t": "Images PostHog : la version auto-hébergée, pas PostHog Cloud."
+    },
+    "orig:amplitude:plans": {
+      "h": "bd48281ab276",
+      "t": "Amplitude est **gratuit jusqu’à 2 millions d’événements par mois**, avec 10 000 enregistrements de session, 10 graphiques enregistrés et un nombre illimité de membres d’équipe. L’offre Plus nécessite une carte bancaire et conserve les 2 premiers millions d’événements gratuits. Pour 5 millions d’événements par mois, le coût est de $281 par mois, ou de $225 par mois avec un paiement annuel. Les offres Growth et Enterprise sont proposées sur devis. Prix vérifiés en décembre 2026."
+    },
+    "orig:amplitude:guideLink": {
+      "h": "3e003fd8af8d",
+      "t": "Comparer les alternatives à Amplitude"
+    },
+    "orig:amplitude:ch[0].fit": {
+      "h": "6b54e26bb213",
+      "t": "pour un autre outil hébergé axé sur les questions produit"
+    },
+    "orig:amplitude:ch[1].fit": {
+      "h": "bd31ca516bb2",
+      "t": "pour des statistiques de site web sur votre propre serveur"
+    },
+    "orig:amplitude:ch[2].fit": {
+      "h": "648138eddaba",
+      "t": "pour des statistiques simples de site web sans cookies"
+    },
+    "orig:amplitude:st:posthog-funnels.heading": {
+      "h": "ce050cf9e470",
+      "t": "Pourquoi une conversion peut-elle disparaître d’un entonnoir ?"
+    },
+    "orig:amplitude:st:posthog-funnels.body": {
+      "h": "f29ab7a11f59",
+      "t": "Imaginons qu’une personne s’inscrive vendredi et passe à l’offre supérieure samedi. **Un entonnoir PostHog qui se termine vendredi ne prend pas en compte cette évolution.** Étendez la période jusqu’au samedi avant de comparer les totaux à ceux de votre graphique Amplitude."
+    },
+    "orig:amplitude:st:posthog-funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "t": "Illustration par Amplitude d’un entonnoir de conversion, de la page de bienvenue au passage à l’offre supérieure."
     },
     "cmp:amplitude:gridIntro": {
       "h": "2176e0aaf616",

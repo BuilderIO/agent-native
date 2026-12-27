@@ -9,8 +9,8 @@
       "t": "Testé en décembre 2026 · AppFlowy 0.15.3 sur Mac, sans compte (fonctionne aussi sur Windows, Linux, iPhone, iPad, Android et dans un navigateur)"
     },
     "rev:appflowy:intro": {
-      "h": "9ddec777a807",
-      "t": "AppFlowy vous permet de garder un projet sur votre ordinateur et de retrouver les mêmes tâches sur un tableau ou un calendrier. Quelle partie d’un espace de travail Notion pouvez-vous emporter avec vous ?"
+      "h": "dc7fd1deb54f",
+      "t": "AppFlowy réunit notes, tableaux et calendriers dans un espace de travail gratuit. Pour un projet déjà en cours dans Notion, **un décalage d’un seul jour dans une échéance peut compter**."
     },
     "rev:appflowy:choice": {
       "h": "a7a733769c64",
@@ -45,16 +45,16 @@
       "t": "**Décidez qui doit avoir accès avant de migrer vos données.** L’offre gratuite de Notion vous permet d’inviter jusqu’à dix personnes en tant qu’invités.\n\nL’offre cloud gratuite d’AppFlowy est réservée à une seule personne.\n\nSon serveur gratuit distinct accepte jusqu’à trois invités, mais ne fonctionne pas avec les applications de bureau ou mobiles."
     },
     "rev:appflowy:takeaway": {
-      "h": "5476fc703176",
-      "t": "**Choisissez AppFlowy si vous travaillez surtout seul et souhaitez garder vos pages, tableaux et calendriers sur votre ordinateur.** Essayez d’abord avec un projet et vérifiez ses dates et ses images.\n\nRestez sur Notion si votre équipe partage déjà des bases de données et définit les autorisations page par page."
+      "h": "c50b563ab81d",
+      "t": "**Choisissez AppFlowy si vous travaillez principalement seul et souhaitez garder vos pages, tableaux et calendriers sur votre propre ordinateur.** Vous pouvez commencer hors ligne sans compte.\n\nVérifiez d’abord les dates et les images dans un projet. Sur un Mac réglé sur l’heure du Pacifique (États-Unis), les dates de nos fichiers CSV étaient décalées d’un jour plus tôt, et les pages ont perdu leur mise en forme lors du retour vers Notion.\n\nGardez Notion si votre équipe utilise déjà des bases de données partagées et définit les autorisations page par page."
     },
     "rev:appflowy:desc": {
       "h": "22dc58eb7f39",
       "t": "AppFlowy convient aux personnes qui aiment le fonctionnement de Notion, mais veulent garder leurs notes sur leur propre ordinateur. Gardez Notion si d’autres personnes dépendent de votre espace de travail."
     },
     "rev:appflowy:v.intro": {
-      "h": "33915446c7b5",
-      "t": "**AppFlowy est un espace de travail gratuit pour les personnes qui souhaitent utiliser des pages, tableaux et calendriers similaires à ceux de Notion sur leur ordinateur.** Vous pouvez commencer hors ligne sans compte, mais la migration d’un projet existant peut décaler les échéances et altérer la mise en forme."
+      "h": "dc7fd1deb54f",
+      "t": "AppFlowy réunit notes, tableaux et calendriers dans un espace de travail gratuit. Pour un projet déjà en cours dans Notion, **un décalage d’un seul jour dans une échéance peut compter**."
     },
     "rev:appflowy:v.good[0]": {
       "h": "b5c413de5de2",
@@ -177,16 +177,16 @@
       "t": "S’ouvre ; images manquantes"
     },
     "rev:appflowy:compat.table.row[0].c[1]": {
-      "h": "97c9466de7ee",
-      "t": "Indiquez le chemin d’accès complet de chaque image. Nos images locales sont restées sur « Loading image… » jusqu’à ce que nous le fassions."
+      "h": "fd252403a4a9",
+      "t": "**Indiquez le chemin d’accès complet de chaque image**. Nos images locales sont restées sur « Loading image… » jusqu’à ce que nous le fassions."
     },
     "rev:appflowy:compat.table.row[1].c[0]": {
       "h": "763601539b0d",
       "t": "Importé ; dates décalées"
     },
     "rev:appflowy:compat.table.row[1].c[1]": {
-      "h": "9cb375eef2d9",
-      "t": "Vérifiez les échéances. Sur un Mac réglé sur l’heure du Pacifique des États-Unis, le 4 mars est devenu le 3 mars. Les formules sont importées sous forme de résultats : vous devrez donc les recréer."
+      "h": "c2d94c5bed41",
+      "t": "Vérifiez les dates limites. Sur un Mac réglé sur l’heure du Pacifique (États-Unis), **le 4 mars est devenu le 3 mars**. Les formules arrivent sous forme de résultats, vous devrez donc les recréer."
     },
     "rev:appflowy:compat.table.row[2].c[0]": {
       "h": "b5a84181bc9d",
@@ -423,22 +423,6 @@
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[1].alt": {
       "h": "3646844d6885",
       "t": "AppFlowy avec une page importée qui affiche “Loading image…” à l’emplacement où devrait se trouver une estampe"
-    },
-    "hl:appflowy[0].text": {
-      "h": "51e35c7e288b",
-      "t": "Pratique pour faire des plans, des listes de tâches, organiser des projets, etc."
-    },
-    "hl:appflowy[0].source": {
-      "h": "9ba3cbbb17ad",
-      "t": "Boutique d’applications Linux, 2024"
-    },
-    "hl:appflowy[1].text": {
-      "h": "da065c900e6a",
-      "t": "Ça fonctionnait bien auparavant, mais la dernière mise à jour a complètement cassé l’application sur mon système. La purge suivie d’une réinstallation n’a pas résolu le problème."
-    },
-    "hl:appflowy[1].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Boutique d’applications Linux, 2026"
     },
     "gr:reviews/appflowy:Notion:Compatibility.s": {
       "h": "4dece492197c",

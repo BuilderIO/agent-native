@@ -1,20 +1,20 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "2a096fd63156",
-      "t": "**tldraw et Excalidraw vous permettent tous deux de commencer à dessiner gratuitement dans un navigateur.** Le choix dépend de la façon dont vous organisez vos dessins et de ce que vous souhaitez modifier par la suite."
+      "h": "025064249516",
+      "t": "Un simple croquis peut devenir un projet composé de plusieurs pages de dessins et de notes. Si vous quittez tldraw, **pouvez-vous garder les dessins ensemble tout en continuant à les modifier ?**"
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",
       "t": "Gardez plusieurs pages dans un même dessin tldraw ou transformez un organigramme saisi au clavier en blocs déplaçables dans Excalidraw. AFFiNE regroupe vos dessins et vos notes dans un même document."
     },
     "alt:tldraw:orig.intro": {
-      "h": "66e776ba53bc",
-      "t": "tldraw est un tableau blanc gratuit qui vous permet de conserver plusieurs pages dans un seul dessin."
+      "h": "50f6878bda0a",
+      "t": "tldraw est un tableau blanc gratuit qui vous permet de **garder plusieurs pages dans un même dessin**."
     },
     "alt:tldraw:orig.rev.intro": {
-      "h": "a4ed91fafa46",
-      "t": "**Vous pouvez commencer à dessiner avant de vous connecter.**"
+      "h": "835201cfcd0e",
+      "t": "Vous pouvez **commencer à dessiner avant de vous connecter**."
     },
     "alt:tldraw:orig.rev.good[0]": {
       "h": "4b89ddd2d39c",
@@ -117,8 +117,8 @@
       "t": "tldraw sur son application de bureau"
     },
     "alt:tldraw:app:excalidraw.intro": {
-      "h": "26353f952ea0",
-      "t": "Excalidraw est un tableau blanc gratuit pour dessiner ensemble, sans compte. Gardez vos tableaux existants dans tldraw, car Excalidraw ne peut pas ouvrir ses fichiers."
+      "h": "2046a2ea3447",
+      "t": "Excalidraw est un tableau blanc gratuit pour **dessiner ensemble sans compte**. Gardez vos tableaux existants dans tldraw, car Excalidraw ne peut pas ouvrir ses fichiers."
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -241,8 +241,8 @@
       "t": "Page du projet Excalidraw"
     },
     "alt:tldraw:app:affine.intro": {
-      "h": "a2b4e8d5928c",
-      "t": "AFFiNE vous permet de réunir gratuitement notes et croquis. Passez d’une page à un tableau blanc dans un même document."
+      "h": "e153fab74eff",
+      "t": "AFFiNE vous permet de **garder gratuitement vos notes et vos croquis ensemble**. Passez du mode page au mode tableau blanc dans un même document."
     },
     "alt:tldraw:app:affine.slides[0].alt": {
       "h": "ac91f1570ec6",
@@ -349,8 +349,8 @@
       "t": "Formes perdues"
     },
     "alt:tldraw:compat.table.row[0].c[1]": {
-      "h": "e4096ea31480",
-      "t": "Toutes les 20 cartes que nous avons collées à partir de tldraw sont arrivées uniquement sous forme de texte brut. Vous devrez redessiner les cases et les flèches dans Excalidraw."
+      "h": "6cd521271077",
+      "t": "Les 20 tableaux que nous avons copiés depuis tldraw **sont arrivés sous forme de texte brut uniquement**. Vous devrez redessiner les cases et les flèches dans Excalidraw."
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
       "h": "44c23fb4e5a7",
@@ -359,6 +359,46 @@
     "alt:tldraw:compat.table.row[1].c[1]": {
       "h": "75d4ca238237",
       "t": "La liste d’importation d’AFFiNE propose Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx et Snapshot, mais ne mentionne pas tldraw. Nous avons essayé d’importer un fichier de tableau .tldr avec l’option Markdown dans un espace de travail local, mais l’importation a échoué avec le message “No file selected” et aucun nouveau document n’a été créé."
+    },
+    "orig:tldraw:plans": {
+      "h": "50dac0b4cb0e",
+      "t": "tldraw indique que ses tableaux blancs web et de bureau sont **gratuits**. Le compte gratuit ajoute les commentaires et une liste des tableaux enregistrés. Les développeurs qui utilisent la boîte à outils dans un produit en ligne ont besoin d’une licence. Vérifié en décembre 2026."
+    },
+    "orig:tldraw:guideLink": {
+      "h": "c5fb3f25f142",
+      "t": "Comparer les alternatives à tldraw"
+    },
+    "orig:tldraw:perf.summary": {
+      "h": "fa984f3323bc",
+      "t": "**La vitesse ne devrait probablement pas déterminer l’éditeur que vous préférez.** Excalidraw a ouvert les grands plans de salle un peu plus vite, tandis que tldraw a déplacé les sièges et annulé leur déplacement plus rapidement. Les deux ont obtenu un A."
+    },
+    "orig:tldraw:perf.scope": {
+      "h": "9f0bf58f3fda",
+      "t": "Médiane du temps total pour huit plans sur trois séries · 26 décembre 2026"
+    },
+    "orig:tldraw:perf.method": {
+      "h": "e60d07e3bf4a",
+      "t": "Nous avons intégré tldraw 5.7.0 et Excalidraw 0.18.1 à deux pages de test locales distinctes. Nous avons exécuté les deux hors ligne dans Chrome 159.0.8154.113 en mode headless, sur le même Mac mini (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2). Chaque série comprenait huit plans de salle différents, avec 3,240 sièges chacun. Le plus grand écart concernait le déplacement des sièges, environ 72 millisecondes par plan en moyenne. Avant le test, nous avions convenu de considérer comme équivalents les écarts allant jusqu’à 100 millisecondes par action, soit 800 millisecondes pour huit actions. Pour chaque tâche, nous avons additionné les huit temps d’attente et retenu le total médian sur trois séries."
+    },
+    "orig:tldraw:perf.limits": {
+      "h": "25733268b72f",
+      "t": "Nous avons démarré le chronomètre à l’ouverture du plan, au début du déplacement des sièges sélectionnés ou à l’appui sur Undo. Nous l’avons arrêté quand tout le plan était en place et que la page répondait de nouveau. Nous avons inclus tout blocage de plus d’une seconde survenu dans les deux secondes suivantes. Un second lecteur IA a vérifié les 144 images finales sans voir les noms des applications ni les temps et n’a relevé aucune erreur. Ces résultats ne vous indiquent pas la vitesse de chargement des sites, ni ce que l’on ressent en dessinant à la main ou en travaillant ensemble."
+    },
+    "orig:tldraw:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Comment nous avons chronométré les tests et chaque résultat"
+    },
+    "orig:tldraw:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "Ouvrir les plans"
+    },
+    "orig:tldraw:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "Déplacer les sièges"
+    },
+    "orig:tldraw:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "Annuler les déplacements"
     },
     "cmp:tldraw:gridIntro": {
       "h": "06d71da8d8c9",

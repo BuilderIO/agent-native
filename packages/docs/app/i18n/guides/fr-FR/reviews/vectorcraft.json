@@ -9,8 +9,8 @@
       "t": "Testé en décembre 2026 · VectorCraft 0.25.3, édition web Get installs"
     },
     "rev:vectorcraft:intro": {
-      "h": "2495508e6024",
-      "t": "Les utilisateurs d’Illustrator reconnaîtront les outils, les panneaux et les commandes Pathfinder. Le plus difficile est d’envoyer à quelqu’un un dessin qu’il pourra encore modifier dans Illustrator."
+      "h": "9f1c120b98c4",
+      "t": "VectorCraft est une application de dessin gratuite pour créer des logos, des icônes et des lettrages. **Quelle partie du dessin reste modifiable** quand un client l’ouvre dans Illustrator ?"
     },
     "rev:vectorcraft:choice": {
       "h": "78f6cbfc41f2",
@@ -57,8 +57,8 @@
       "t": "VectorCraft est une application de dessin gratuite et open source. Elle reprend la disposition, les outils et les raccourcis d’Illustrator pour créer des logos, des icônes, des affiches et des cartes. Ses créateurs indiquent qu’elle ouvre de nombreux fichiers .ai, mais que les calques et les effets dynamiques risquent de ne pas être conservés lors de l’enregistrement au format .ai."
     },
     "rev:vectorcraft:v.intro": {
-      "h": "d499204175ba",
-      "t": "VectorCraft est une application de dessin gratuite pour créer des logos, des icônes, des affiches et des cartes. **Choisissez-la si vous pouvez livrer un PDF ou un SVG** et gardez Illustrator si un client attend des fichiers .ai modifiables."
+      "h": "9f1c120b98c4",
+      "t": "VectorCraft est une application de dessin gratuite pour créer des logos, des icônes et des lettrages. **Quelle partie du dessin reste modifiable** quand un client l’ouvre dans Illustrator ?"
     },
     "rev:vectorcraft:v.good[0]": {
       "h": "f6049793ac99",
@@ -161,16 +161,16 @@
       "t": "Les calques et effets peuvent changer"
     },
     "rev:vectorcraft:compat.table.row[1].c[1]": {
-      "h": "d1d1ad133a1b",
-      "t": "Les créateurs de VectorCraft préviennent que les calques et les effets dynamiques peuvent changer lors de l’enregistrement au format .ai."
+      "h": "c8ecbabbd259",
+      "t": "Les créateurs de VectorCraft préviennent que **les calques et les effets en direct peuvent changer** lorsque vous enregistrez au format .ai."
     },
     "rev:vectorcraft:compat.table.row[2].c[0]": {
       "h": "1a2ddaaf5ce7",
       "t": "11 fichiers sur 20 ont réussi notre test"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "5f8b0d8c03c8",
-      "t": "Vérifiez s’il y a des encadrés roses derrière le texte et de fines lignes sur les zones pleines des cartes. C’étaient les problèmes les plus fréquents parmi les huit dessins qui ont échoué. Nous n’avons pas pu évaluer l’un des 20 dessins."
+      "h": "8f6fb113e737",
+      "t": "Vérifiez s’il y a des **carrés roses derrière le texte** et de fines lignes qui traversent les aplats sur les cartes. C’étaient les problèmes les plus fréquents parmi les huit dessins présentant des erreurs. Nous n’avons pas pu évaluer l’un des 20."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
@@ -375,30 +375,6 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 affichant le papillon vectorisé avec une forme brune sur l’aile supérieure"
-    },
-    "hl:vectorcraft[0].text": {
-      "h": "bae440e98ad3",
-      "t": "J’ai passé plus de dix ans à chercher une alternative à Illustrator. Les automatismes et certains workflows ont fini par l’emporter. VectorCraft s’en rapproche énormément."
-    },
-    "hl:vectorcraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:vectorcraft[1].text": {
-      "h": "50597c75d37c",
-      "t": "Depuis que j’ai essayé VectorCraft, j’ai beaucoup de mal à imaginer utiliser Inkscape à nouveau."
-    },
-    "hl:vectorcraft[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:vectorcraft[2].text": {
-      "h": "6d5ec5c868f2",
-      "t": "La gestion des polices variables est vraiment mauvaise. Il n’y a actuellement aucun curseur de réglage."
-    },
-    "hl:vectorcraft[2].source": {
-      "h": "0e606e5ba20f",
-      "t": "Signs101, 2026"
     }
   }
 }
