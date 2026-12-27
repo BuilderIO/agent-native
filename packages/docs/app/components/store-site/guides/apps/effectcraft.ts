@@ -289,7 +289,7 @@ export const effectcraft: AppGuide = {
   studies: {},
   verdict: {
     intro:
-      "EffectCraft lets you animate titles and graphics for free, with layers and a Graph Editor where After Effects taught you to look. Before you cancel a subscription, look at **what happens to your old projects, and to a video that’s due tomorrow**.",
+      "A client wants one word changed in a title you animated last year. If you’ve moved to EffectCraft by then, **what happens to that old project, and to a video that’s due tomorrow?**",
     good: [
       "**You can shape the movement of a title.** Easy Ease and a Graph Editor let you adjust how a layer speeds up and slows down.",
       "**You can use it where After Effects isn’t an option.** It opens in a browser and runs on Linux, though one person on Linux had to wait for every drag. Another turned to it because their version of macOS is too old for the latest After Effects.",
