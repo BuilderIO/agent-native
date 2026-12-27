@@ -1213,7 +1213,7 @@ export const gradeReasons: Partial<
     PhotoCraft: {
       Performance: {
         sentence:
-          "PhotoCraft’s web edition couldn’t open the PSD we used to time Pixelmator Pro, so we couldn’t time the same jobs. It reported “PSD import needs an estimated 2835595296 bytes of pixel memory; limit is 2147483648 bytes”.",
+          "On December 24, PhotoCraft’s web edition couldn’t open the PSD we used to time Pixelmator Pro, so we couldn’t time the same jobs. It reported “PSD import needs an estimated 2835595296 bytes of pixel memory; limit is 2147483648 bytes”.",
         status: "Not tested",
       },
     },
