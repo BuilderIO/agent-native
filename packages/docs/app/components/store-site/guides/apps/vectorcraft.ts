@@ -37,14 +37,14 @@ export const vectorcraft: AppGuide = {
     intro:
       "After you build a logo or poster here, **how much of the drawing stays editable** when a client opens it in Illustrator, and is an alpha steady enough for paid work?",
     good: [
-      "**Try a copy of your .ai file first.** VectorCraft says it opens many Illustrator files, though we haven’t tested that.",
+      "**Native .ai import is built in.** VectorCraft says it opens many Illustrator files, though we haven’t tested that.",
       "**You can trace a photo into editable shapes.** Its makers also list gradient mesh and multiple artboards.",
       "**You can clear a busy drawing out of your way.** Switch off a layer to hide a whole scene, or a group to hide a single object.",
     ],
     bad: [
-      "**Keep the original Illustrator file.** The makers warn that brushes and effects can turn into plain shapes on import and that a saved .ai can lose layers and effects.",
-      "**Back up your work and test your tablet first.** People report crashes, missed clicks and strokes that ignore pen pressure.",
-      "**Watch for alpha rough edges in text and exports.** Users report missing variable-font sliders, pasted Illustrator text splitting into lines, uneven strokes in PDFs and pink boxes behind missing fonts in SVGs.",
+      "**Brushes, layers and effects can flatten or drop.** The makers warn that brushes and effects can turn into plain shapes on import, and saving back to .ai can lose layers and effects.",
+      "**Crashes and tablet bugs are reported.** Users report crashes, missed clicks and strokes that ignore pen pressure.",
+      "**Text and exports still show alpha bugs.** Users report missing variable-font sliders, pasted Illustrator text splitting into lines, uneven strokes in PDFs and pink boxes behind missing fonts in SVGs.",
     ],
   },
   headline: "How does VectorCraft feel next to Illustrator?",
@@ -93,7 +93,7 @@ export const vectorcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep the original if you need to adjust brushes or effects later.",
+        "**Brushes and effects can flatten into plain shapes**, and only 11 of 20 exported SVGs came back intact in Illustrator.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -114,19 +114,19 @@ export const vectorcraft: AppGuide = {
           app: "Exported SVG edited in VectorCraft, reopened in Illustrator",
           cells: [
             { status: "partial", text: "11 of 20 passed" },
-            "Check for **pink boxes behind text** and fine lines across solid areas on maps, the two most common problems.",
+            "**Pink boxes behind text** and fine lines across solid areas on maps were the two most common problems in the eight drawings that failed.",
           ],
         },
       ],
     },
-    body: "**Check the saved file in Illustrator before you promise it to anyone.**",
+    body: "**Layers and live effects can change when saved back as .ai**, and 8 of 20 exported SVGs failed back in Illustrator (one was unclear).",
     evidence: {
       label: "What VectorCraft reads and writes",
       href: "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",
     },
   },
   takeaway:
-    "**Pick VectorCraft for your own logos, icons and posters if you can deliver a PDF or SVG.** Its tools and shortcuts feel close to Illustrator, and it matched Illustrator’s opening speed on a large map while saving SVGs faster.\n\n**Keep Illustrator for editable .ai files, variable-font controls or daily tablet work.** VectorCraft is still an alpha, so keep backups and inspect every exported PDF or SVG before delivery.\n\nIf you want a mature free SVG editor with multipage support, Inkscape is another option.",
+    "**Pick VectorCraft for your own logos, icons and posters if you can deliver a PDF or SVG.** Its tools and shortcuts feel close to Illustrator, and it matched Illustrator’s opening speed on a large map while saving SVGs faster.\n\n**Keep Illustrator for editable .ai files, variable-font controls or daily tablet work.** VectorCraft is still an alpha with reported crashes, uneven PDF strokes and SVG font bugs.\n\nIf you want a mature free SVG editor with multipage support, Inkscape is another option.",
   feedback:
     "Early users like how close VectorCraft feels to Illustrator. On its public bug list, people report crashes and pen strokes that don’t register.",
   method: [
@@ -195,12 +195,12 @@ export const vectorcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Try your tablet before moving a lettering or illustration job.** People on VectorCraft’s bug tracker report missed clicks and lines that ignore pressure, though one Linux user says an update fixed theirs.",
+            "**Drawing tablets have open bug reports.** People on VectorCraft’s bug tracker report missed clicks and lines that ignore pressure, though one Linux user says an update fixed theirs.",
           ],
         },
         {
           text: [
-            "We haven’t tested a tablet ourselves. Users also report remapping layer-stacking shortcuts on Mac and control points locking up after envelope distortion, so test your daily shortcuts on a small drawing first.",
+            "We haven’t tested a tablet ourselves. Users also report remapping layer-stacking shortcuts on Mac and control points locking up after envelope distortion.",
           ],
         },
       ],
@@ -227,7 +227,7 @@ export const vectorcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**VectorCraft covers print essentials on paper, but test type and PDFs before promising a job.** It supports PDF/X export, reusable text styles and Separations Preview, where we viewed cyan ink on its own without printing.",
+            "**VectorCraft lists print essentials, though type and PDF bugs remain.** It supports PDF/X export, reusable text styles and Separations Preview, where we viewed cyan ink on its own without printing.",
           ],
         },
         {
@@ -257,19 +257,19 @@ export const vectorcraft: AppGuide = {
     ],
     [
       "Can VectorCraft open my .ai files?",
-      "**Many .ai files open, but keep your originals.** Some brushes and effects turn into plain shapes.",
+      "**Many .ai files open, say its makers**, though some brushes and effects turn into plain shapes.",
       "VectorCraft's supported formats",
       "https://github.com/storytold/vectorcraft#readme",
     ],
     [
       "Can I send a VectorCraft file to someone with Illustrator?",
-      "**Send a PDF for viewing or printing**, or check an SVG in Illustrator before sending it for edits. VectorCraft also saves .ai files, but layers and effects can go missing.",
+      "**PDF works for viewing or printing**, while 11 of 20 exported SVGs came back intact in Illustrator. VectorCraft also saves .ai files, though layers and effects can go missing.",
       "What VectorCraft still lacks",
       "https://github.com/storytold/vectorcraft/blob/main/docs/gaps.md",
     ],
     [
       "Is VectorCraft ready for paid work?",
-      "**Start with a simple job you can deliver as an SVG, PNG or PDF.** VectorCraft is still in alpha, so keep backups and check the final file.",
+      "**It fits simple SVG, PNG or PDF jobs**, though it’s still an alpha with reported crashes and uneven PDF strokes.",
       "VectorCraft's current status",
       "https://github.com/storytold/vectorcraft#status",
     ],
