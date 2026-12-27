@@ -120,11 +120,23 @@ export const stackedit: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              label: "StackEdit",
+              src: "/store-preview/apps/stackedit-clip.webp",
+              alt: "StackEdit with the Markdown table source on the left and the formatted Route notes table on the right, under the same Packing order heading",
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
+        {
           text: [
             "**Pictures stored beside a Markdown file don’t come along**, so check a page with pictures before you share it.",
           ],
         },
       ],
+      credit: ["StackEdit (Apache-2.0). Editor example with our fictional notes."],
     },
     {
       kind: "story",
@@ -377,3 +389,4 @@ export const stackedit: AppGuide = {
     },
   },
 };
+
