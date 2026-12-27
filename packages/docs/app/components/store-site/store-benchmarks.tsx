@@ -23,7 +23,7 @@ const copy = {
   pageTitle: benchmarkIndex.title,
   pick: "Our pick for editing Photoshop files",
   pickReason:
-    "PhotoCraft kept the text on our poster editable when we sent it back to Photoshop. Fine cutouts needed extra work.",
+    "The poster text stayed editable in Photoshop after a round trip through PhotoCraft. Fine edges on cutouts still needed work.",
   defaultScore: "Overall with default weights",
   readReview: "Read review",
   intro:

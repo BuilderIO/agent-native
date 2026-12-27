@@ -503,7 +503,7 @@ const article = {
   exampleScope:
     "Compare the color of the dust clouds in this separate example, a layered photo of the Omega Nebula.",
   gradeLabel:
-    "PhotoCraft passed 17 of the 22 files we could compare. Compositor passed nine. " +
+    "PhotoCraft passed 17 of the 22 files eligible for comparison. Compositor passed nine. " +
     compositorPsdDetail +
     " " +
     psdNote,
@@ -512,10 +512,10 @@ const article = {
     psdNote +
     " One Hue/Saturation adjustment turned pink and green areas gray, even though most exports looked identical or nearly so.",
   soloHandoff:
-    "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. Adding an empty layer tells us nothing about whether edits to masks, text or filters survive.",
+    "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. The only edit was an empty layer, so these results don’t cover changes to masks, text or filters.",
   handoff: "How the two Mac apps compare",
   existing:
-    "All 26 files saved in PhotoCraft reopened in Photoshop after we added an empty layer. Patterns and Hue/Saturation adjustments could change color visibly.",
+    "All 26 files saved in PhotoCraft reopened in Photoshop. The only edit was an empty layer. Patterns and Hue/Saturation adjustments could still shift colors.",
   breakdown: "How closely did PhotoCraft match Photoshop?",
   // i18n-ignore: English editorial edition only.
   uncounted: "These results don’t cover 32-bit images or artboards.",
@@ -543,9 +543,9 @@ const article = {
   photoshopMisses:
     "In PhotoCraft, about one pixel in ten exceeded the limit on patterns and Hue/Saturation. The other three misses involved masks, clipping and blending.",
   omegaResult:
-    "In the separate Omega Nebula example, we hid the adjustment on the red exposure in Photoshop and PhotoCraft on Mac. The exports differed by no more than six levels per color channel.",
+    "With the red exposure adjustment hidden, the Omega Nebula exports from Photoshop and PhotoCraft on Mac differed by at most six levels per color channel.",
   thresholdKey:
-    "The number under Pass or Fail is the largest difference we found, in the app or in Photoshop after saving. These samples are separate from the artwork above.",
+    "The number under Pass or Fail shows the larger color difference, either in the app or back in Photoshop after saving. These samples are separate from the artwork above.",
   psdMethod:
     "We compared the red, green and blue values of every pixel on a scale of 0 to 255. The percentages below show how much of PhotoCraft’s export differed by more than eight levels in any channel.",
   compositorCopies:
