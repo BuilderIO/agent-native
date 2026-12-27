@@ -49,16 +49,16 @@ export const wisprFlowAlternatives: AlternativesGuide = {
       slides: [],
       review: {
         intro:
-          "**Hex removed our filler words when dictating on Linux, but got the name wrong every time.** With synthetic speech through a virtual microphone, Hex pasted at the cursor in a blank document and an unsent message draft, kept the correction and the $1,240 invoice, and brought a 26-second passage through complete. Its cleanup is on by default, and output can also run through steps you choose.",
+          "**Hex removed our filler words when dictating on Linux, but got the name wrong every time.** With synthetic speech through a virtual microphone, Hex pasted at the cursor in a blank document and an unsent message draft, transcribed the spoken correction word for word rather than applying it, and kept the $1,240 invoice, and brought a 26-second passage through complete. Its cleanup is on by default, and output can also run through steps you choose.",
         good: [
           "**It pasted at your cursor in both targets.** In our Linux test, text landed in a blank document and an unsent message draft, in one paste when you release the shortcut, and your clipboard kept its earlier contents afterwards.",
-          "**It removed the filler words.** \"Um\" and \"you know\" did not reach the document, the spoken correction stayed as spoken, and \"one thousand two hundred forty dollars\" became $1,240.",
+          "**It removed the filler words.** \"Um\" and \"you know\" did not reach the document, the spoken correction was transcribed word for word, not applied, and \"one thousand two hundred forty dollars\" became $1,240.",
           "**Offline held, and re-paste works.** With the network cut, the same passage came out word for word the same on Linux. Ctrl+Alt+V pasted the last dictation again, one copy per press.",
         ],
         bad: [
           "**It got the name wrong every time.** Our synthetic voice says Priya as pree-ya, and Hex wrote variants of \"Prior\" in every try. Adding Priya Nair to its vocabulary list did not change the retest. Some words also got odd capitals.",
           "**A spoken new paragraph stays words.** \"New paragraph\" was typed out instead of starting a new paragraph.",
-          "**The first run downloads 731 MB without asking.** Hex downloaded Parakeet Unified English on first start, about 12 seconds on a fast connection that day, 734 MB with its detection and cleanup files.",
+          "**The first run downloads 731 MB without asking.** Hex downloaded Parakeet Unified English on first start, 734 MB with its detection and cleanup files.",
           "**There is no phone app, and Linux calls itself beta.** Hex is for Mac, Windows and Linux desktop, and its command line calls the Linux version \"Linux beta\".",
         ],
         questions: [
