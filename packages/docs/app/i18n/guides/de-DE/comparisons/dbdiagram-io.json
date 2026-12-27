@@ -389,8 +389,8 @@
       "t": "Alternativen zu dbdiagram.io im Vergleich"
     },
     "orig:dbdiagram-io:perf.summary": {
-      "h": "f659e7eab512",
-      "t": "Bei einem großen Diagramm, das du oft wieder aufrufst, **hat uns drawDB nach dem erneuten Öffnen oder dem Umordnen von Tabellen schneller wieder arbeiten lassen.** ChartDB war nur beim Importieren der SQL-Datei schneller.\n\nIn drawDB erscheint das Diagramm schnell, dann friert die Seite eine Weile ein. Unsere Zeiten enthalten diese Wartezeit.\n\nKleinere Diagramme können sich anders verhalten. Wir haben dbdiagram.io separat gegen drawDB mit 1.600 Tabellen getestet."
+      "h": "9ef495e661ae",
+      "t": "Bei einem großen Diagramm, das du oft wieder aufrufst, **hat uns drawDB nach dem erneuten Öffnen oder dem Umordnen von Tabellen schneller wieder arbeiten lassen.** ChartDB war nur beim Importieren der SQL-Datei schneller.\n\nIn drawDB erscheint das Diagramm schnell, dann friert die Seite eine Weile ein. Unsere Zeiten enthalten diese Wartezeit.\n\nKleinere Diagramme können sich anders verhalten."
     },
     "orig:dbdiagram-io:perf.scope": {
       "h": "aecd04a902a6",
@@ -585,8 +585,8 @@
       "t": "Medianzeit, bis die Seite wieder einsatzbereit war, drei Durchgänge jeweils · 26. Dezember 2026"
     },
     "cmp:dbdiagram-io:trial.summary": {
-      "h": "f659e7eab512",
-      "t": "Bei einem großen Diagramm, das du oft wieder aufrufst, **hat uns drawDB nach dem erneuten Öffnen oder dem Umordnen von Tabellen schneller wieder arbeiten lassen.** ChartDB war nur beim Importieren der SQL-Datei schneller.\n\nIn drawDB erscheint das Diagramm schnell, dann friert die Seite eine Weile ein. Unsere Zeiten enthalten diese Wartezeit.\n\nKleinere Diagramme können sich anders verhalten. Wir haben dbdiagram.io separat gegen drawDB mit 1.600 Tabellen getestet."
+      "h": "9ef495e661ae",
+      "t": "Bei einem großen Diagramm, das du oft wieder aufrufst, **hat uns drawDB nach dem erneuten Öffnen oder dem Umordnen von Tabellen schneller wieder arbeiten lassen.** ChartDB war nur beim Importieren der SQL-Datei schneller.\n\nIn drawDB erscheint das Diagramm schnell, dann friert die Seite eine Weile ein. Unsere Zeiten enthalten diese Wartezeit.\n\nKleinere Diagramme können sich anders verhalten."
     },
     "cmp:dbdiagram-io:trial.method": {
       "h": "7d9516fbe264",
@@ -684,29 +684,13 @@
       "h": "1f6d9d62d313",
       "t": "dbdiagram.io zeigt ein Datenbankschema als Code neben den verknüpften Tabellen, die es beschreibt"
     },
-    "cmp:dbdiagram-io:add[0].scope": {
-      "h": "81c16c8e14b9",
-      "t": "1.600 Tabellen · Drei Runden auf einem Mac · 27. Dezember 2026"
+    "gr:alternatives/dbdiagram-io:dbdiagram.io:Performance.s": {
+      "h": "33f6d0997cc6",
+      "t": "Wir messen die Zeiten für dbdiagram.io erneut. Beim ersten Test stoppten wir die Uhr, bevor die Seite benutzbar war."
     },
-    "cmp:dbdiagram-io:add[0].summary": {
-      "h": "8b4f57808c18",
-      "t": "dbdiagram.io hat die SQL-Datei in 1,5 Sekunden importiert, verglichen mit 4,7 Sekunden bei drawDB. drawDB war schneller beim Löschen einer Tabelle und beim erneuten Öffnen des Diagramms."
-    },
-    "cmp:dbdiagram-io:add[0].method": {
-      "h": "b0edd7be6f40",
-      "t": "Auf einem M4 Mac haben wir abwechselnd die Reihenfolge geändert, welche App zuerst startete, und die mittlere der drei Zeiten genommen. Wir haben den Import gemessen, bis alle 1.600 Tabellen erschienen, und das Löschen, bis noch 1.599 übrig waren. In dbdiagram.io haben wir gewartet, bis sich die Seitenleiste aktualisiert hatte. Um das Projekt erneut zu öffnen, haben wir jeden Editor in einem frischen Browser gestartet. Wir haben dbdiagram.io online und abgemeldet verwendet, daher haben wir das gespeicherte Diagramm wieder eingefügt. Die lokale Kopie von drawDB hat ihr gespeichertes Diagramm automatisch wiederhergestellt. Das Umbenennen dauerte in beiden Apps deutlich unter einer Sekunde, daher zählte es nicht."
-    },
-    "cmp:dbdiagram-io:add[0].gn[dbdiagram.io]": {
-      "h": "5df9b9f6d86d",
-      "t": "Wir haben dbdiagram.io online und abgemeldet getestet. Wir haben das gespeicherte Diagramm wieder eingefügt, während drawDB lokal lief und es automatisch wiederhergestellt hat."
-    },
-    "cmp:dbdiagram-io:add[0].gn[drawDB]": {
-      "h": "e7e76734d663",
-      "t": "Diese Note vergleicht drawDB mit dbdiagram.io bei 1.600 Tabellen. dbdiagram.io lief online, daher musste das gespeicherte Diagramm wieder eingefügt werden, während drawDB lokal lief und es automatisch wiederherstellte."
-    },
-    "cmp:dbdiagram-io:speed[drawDB]": {
-      "h": "e7e76734d663",
-      "t": "Diese Note vergleicht drawDB mit dbdiagram.io bei 1.600 Tabellen. dbdiagram.io lief online, daher musste das gespeicherte Diagramm wieder eingefügt werden, während drawDB lokal lief und es automatisch wiederherstellte."
+    "gr:alternatives/dbdiagram-io:dbdiagram.io:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     }
   }
 }
