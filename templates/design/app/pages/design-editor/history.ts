@@ -244,7 +244,7 @@ export function limitFileCreationHistory(stack: FileCreationHistoryEntry[]) {
   let nextBatch: string | undefined;
   let batchEnd = stack.length;
   for (let index = stack.length - 1; index >= 0; index--) {
-    const entry = stack[index];
+    const entry = stack.at(index);
     if (!entry) continue;
     const batch = entry.historyBatchId;
     if (!batch || batch !== nextBatch) {
