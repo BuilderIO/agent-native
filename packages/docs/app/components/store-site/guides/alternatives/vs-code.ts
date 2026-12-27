@@ -415,7 +415,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
       caption:
         "Pylance, Live Share and Microsoft’s C# and C++ tools were missing from Open VSX when we checked.",
     },
-    body: "**A few missing tools matter more than a familiar layout.**
+    body: "**A few missing tools matter more than a familiar layout.**",
     evidence: {
       label: "code-server guide",
       href: "https://coder.com/docs/code-server/guide",
