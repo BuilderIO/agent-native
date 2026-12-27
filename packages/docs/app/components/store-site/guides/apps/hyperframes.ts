@@ -213,6 +213,7 @@ export const hyperframes: AppGuide = {
     ],
   },
   notes: {
+    keyframes: "Both can keyframe position, scale, rotation and opacity.",
     "open-aep":
       "HyperFrames can’t open an .aep. Render the shots you need in After Effects first, or rebuild the animation as a web page.",
     tracking:

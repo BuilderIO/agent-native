@@ -68,13 +68,13 @@ integrations:
         - name: Codex
           src: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fe4eb6789d3b740ccae5009325f2eeba7
       body: Copy a ready prompt with the prototype's files and design tokens, or let your coding agent open designs through Design's MCP server.
-    - title: Connect anything through MCP
+    - title: Connect more tools through MCP
       logos:
         - name: Notion
         - name: Linear
         - name: Granola
       more: true
-      body: Connect the tools your team uses through MCP, or add any MCP server by its URL.
+      body: Connect the tools your team uses through MCP, or add a compatible remote MCP server by its URL.
 other_uses:
   heading: Other things you can make in Agent-Native Design
   cards:

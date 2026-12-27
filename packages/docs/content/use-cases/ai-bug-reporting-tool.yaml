@@ -75,13 +75,13 @@ integrations:
         - name: GitHub
         - name: Jira
       body: With the Clips Slack app, public recordings play right in Slack. With the extension installed, their links also preview in GitHub issues and Jira tickets.
-    - title: Connect anything through MCP
+    - title: Connect more tools through MCP
       logos:
         - name: Sentry
         - name: Linear
         - name: FullStory
       more: true
-      body: Connect the tools your team uses through MCP, or add any MCP server by its URL.
+      body: Connect the tools your team uses through MCP, or add a compatible remote MCP server by its URL.
 other_uses:
   heading: Other things you can do with Agent-Native Clips
   cards:

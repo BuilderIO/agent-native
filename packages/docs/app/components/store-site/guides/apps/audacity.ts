@@ -230,6 +230,11 @@ export const audacity: AppGuide = {
     },
   ],
   notes: {
+    "cut-clips": "You can cut, trim and move parts of a recording in both.",
+    fades:
+      "Both fade a clip in and out and crossfade two clips where they meet.",
+    loudness:
+      "Audition matches loudness across several clips at once. Audacity sets the audio you select to one loudness target, so you match clips one at a time.",
     "noise-reduction":
       "Both learn the noise from a quiet moment, then take it out of the rest.",
     "spectral-selection":
