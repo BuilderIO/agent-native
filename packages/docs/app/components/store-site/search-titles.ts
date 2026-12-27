@@ -75,12 +75,12 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/reviews/freecad/":
     "FreeCAD review: Can it replace SOLIDWORKS in 2027?",
   "/apps/reviews/graphviz/":
-    "Graphviz Online review: Can it replace OmniGraffle in 2027?",
+    "Graphviz Online review 2027: A free OmniGraffle alternative for network diagrams",
   "/apps/reviews/librecad/": "LibreCAD review 2027: Can it replace AutoCAD?",
   "/apps/reviews/materialcraft/":
     "MaterialCraft review 2027: A free Substance 3D Designer alternative",
   "/apps/reviews/mermaid/":
-    "Mermaid Live Editor review: Can it replace Lucidchart in 2027?",
+    "Mermaid Live Editor review 2027: A free Lucidchart alternative for diagrams you type",
   "/apps/reviews/notecraft/": "NoteCraft review 2027: Can it replace OneNote?",
   "/apps/reviews/posthog/": "PostHog review: Can it replace Amplitude in 2027?",
   "/apps/reviews/qcad/": "QCAD Community review 2027: Can it replace AutoCAD?",

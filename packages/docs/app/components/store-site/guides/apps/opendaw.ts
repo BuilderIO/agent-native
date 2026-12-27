@@ -12,7 +12,8 @@ export const opendaw: AppGuide = {
   description:
     "openDAW is a free browser music studio with built-in instruments and clip launching, without VST plug-in support or multi-take vocal comping.",
   edition: "Agent-Native version · openDAW Studio, build 8984bf5",
-  choice: "A free music studio for building beats and arranging tracks",
+  choice:
+    "A free Ableton Live alternative for building beats and arranging tracks",
   reason:
     "openDAW lets you build beats and full arrangements with its own instruments, for free. It can’t load the VST plug-ins you already own.",
   slides: [],
