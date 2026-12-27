@@ -22,6 +22,11 @@ export const soundcraft: AppGuide = {
     alt: "SoundCraft with six tracks of drums, bass, keys, pads, lead and arp on the timeline",
   },
   slides: [
+    {
+      src: "/store-preview/guides/audition/soundcraft-main.webp",
+      alt: "A narrated episode in SoundCraft, with voice clips on one track and volume lines dipping under them on two music tracks",
+      credit: works.macleod,
+    },
     clipSlide(soundcraftZoom),
     {
       src: "/store-preview/guides/audition/soundcraft-mixer.webp",

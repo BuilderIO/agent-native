@@ -39,6 +39,7 @@ export const musescore: AppGuide = {
       "**Sketching can feel rigid.** One musician found it hard to jot down an idea while keeping the right number of beats in every bar.",
     ],
   },
+  hideOriginalGallery: true,
   headline: "What is MuseScore Studio like if you know Sibelius?",
   body: "**The keyboard shortcuts take some relearning.** Press 4 for a quarter note, as you do in Sibelius, and MuseScore Studio gives you an eighth. The quarter note is on 5. You can reassign the keys if that drives you mad.",
   result:
