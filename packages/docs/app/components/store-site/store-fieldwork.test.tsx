@@ -1703,3 +1703,21 @@ it.each([
     expect(row.performanceHref).toContain("#performance");
   },
 );
+
+it("grades only the three apps that completed the dictation test", () => {
+  const trial = storeFieldwork("en-US", "wispr-flow")?.trial;
+  assert(trial?.apart);
+  expect(trial.runs.map((run) => run.app)).toEqual([
+    "Handy",
+    "Hex",
+    "OpenWhispr",
+  ]);
+  const scores = speedScores(
+    ["Handy", "Hex", "OpenWhispr", "Wispr Flow"],
+    trial,
+  );
+  expect(scores[0]?.score).toBe(100);
+  expect(scores[1]?.score).toBeCloseTo(46.64, 2);
+  expect(scores[2]?.score).toBeCloseTo(24.56, 2);
+  expect(scores[3]).toBeNull();
+});
