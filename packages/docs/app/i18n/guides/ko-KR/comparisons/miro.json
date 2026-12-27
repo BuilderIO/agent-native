@@ -664,14 +664,6 @@
       "h": "8263cdc5af0b",
       "t": "저희 tldraw 대안 가이드"
     },
-    "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "Miro는 보드를 온라인에 저장하므로, Miro의 서버와 사용자 연결 상태가 측정 시간에 포함됩니다."
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "gr:alternatives/miro:Miro:Compatibility.s": {
       "h": "2eb83ebf38e7",
       "t": "이 항목은 테스트하지 않았습니다. Miro 계정이 필요합니다."
@@ -703,6 +695,10 @@
     "cmp:miro:qa[7][2]": {
       "h": "6731602c2a75",
       "t": "Miro 요금제의 모든 것"
+    },
+    "cmp:miro:speed[Mermaid Live Editor]": {
+      "h": "031146cff2c6",
+      "t": "Linux에서 Graphviz Online과 Mermaid Live Editor를 측정했습니다. Miro는 이 테스트에 포함되지 않았습니다."
     }
   }
 }

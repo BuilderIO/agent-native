@@ -992,14 +992,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.s": {
-      "h": "b233c296bfc6",
-      "t": "テーブルの追加には、テキストの編集、図形の描画、またはデータベースモデルの変更が必要です。そのため、アプリの用途は同じではありません。"
-    },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
     "gr:alternatives/lucidchart:drawDB:User feedback.s": {
       "h": "e32377c60c4a",
       "t": "drawDB のユーザー評価を採点するために必要な、実際の意見10件をまだ確認できていません。"
@@ -1035,6 +1027,10 @@
     "cmp:lucidchart:add[0].gn[Mermaid Live Editor]": {
       "h": "5017ddac59b2",
       "t": "この評価は、もう一方のエディターだけを対象にした別の Linux テストに基づいています。draw.io、Excalidraw、tldraw との結果は統合していません。"
+    },
+    "cmp:lucidchart:speed[Mermaid Live Editor]": {
+      "h": "a328ba94802d",
+      "t": "LinuxでGraphviz OnlineとMermaid Live Editorの時間を計測しました。Lucidchartはこのテストには含まれていませんでした。"
     }
   }
 }

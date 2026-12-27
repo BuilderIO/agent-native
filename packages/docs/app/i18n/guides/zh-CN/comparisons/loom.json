@@ -480,14 +480,6 @@
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
     },
-    "gr:alternatives/loom:Loom:Performance.s": {
-      "h": "3f06c685f7e4",
-      "t": "我们没有用这些本地视频对 Loom 计时。"
-    },
-    "gr:alternatives/loom:Loom:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
     "alt:loom:app:clips.rev.q[0].text": {
       "h": "758b2e9efca5",
       "t": "在 clips.agent-native.com 上，我工作区中的所有片段都无法播放。该工作区使用自带的 S3 存储（workspace S3_* keys）。"
@@ -561,8 +553,8 @@
       "t": "我们在配备 16 GB 内存并运行 macOS 26.3.1 的 M4 Mac 上，使用了每秒 30 帧的合成 720p 视频。Clips 在 Chrome 159 中运行，其服务器和存储均位于同一台 Mac 上。普通导出使用 Cap 0.7.1 内置的命令行（Maximum 档位）和 Clips 中的 Export MP4。两者的计时都到新文件生成完毕为止。导入的计时到第一帧出现为止。第三项任务中，我们剪掉了前五秒，导出了其余 15 秒。我们在两款应用中都使用了一条静音音轨，因为 Clips 无法裁剪没有音轨的视频。我们已报告了这个缺陷。导出占三项任务中的两项。即使把第三项换成别的任务并给满分，Clips 最高也只能得 49.8 分，仍然是 D 级。我们在练习后交替了运行顺序，并取中间值。Cap 的第一次导出较慢。我们保留了每款应用的全部四次导出，包括 Cap 时间相差 74% 的那些次，以及其他每项任务的全部三轮运行结果。"
     },
     "cmp:loom:trial.gn[Loom]": {
-      "h": "3f06c685f7e4",
-      "t": "我们没有用这些本地视频对 Loom 计时。"
+      "h": "ab3cf1d9fa56",
+      "t": "Clips 是我们的产品。它的服务器运行在测试 Mac 上，因此没有互联网等待。托管版 Clips 的耗时会更长。Loom 使用其在线服务，其启动时间包括倒计时。"
     },
     "cmp:loom:trial.gn[Cap]": {
       "h": "e08b3e35c279",
@@ -591,6 +583,30 @@
     "alt:loom:app:cap.slides[1].alt": {
       "h": "e5c357645983",
       "t": "Linux 上的 Cap 导出窗口，其中显示一个彩色测试图案，并已为文件导出选择了 MP4、1080p、30 FPS 和 Maximum quality"
+    },
+    "orig:loom:win.alt": {
+      "h": "b2382efec80b",
+      "t": "Loom 在 Juniper Pass 高程图录像开始七秒后暂停"
+    },
+    "cmp:loom:add[1].scope": {
+      "h": "1724fe1437d6",
+      "t": "浏览器录制 · 在一台 Mac 上进行三轮测试 · 2026年12月27日"
+    },
+    "cmp:loom:add[1].summary": {
+      "h": "43128df847fb",
+      "t": "Clips 在 3.4 秒内开始录制，Loom 用了 5.0 秒。停止录制后，Clips 回放录像用了 2.1 秒，Loom 用了 5.4 秒。"
+    },
+    "cmp:loom:add[1].method": {
+      "h": "a6d480f7b663",
+      "t": "我们在运行 macOS 26.6.2、配有 16 GB 内存的 M4 Mac 上的 Chrome 159 中录制了同一份动画样本报告，未使用摄像头或麦克风。我们从点击 Share 到录制开始、从点击 Stop 到第一帧动态画面出现、以及从在新标签页中重新打开到开始播放分别计时。我们轮流让两款应用先行。三次运行中取中间值计入。耗时波动小于 13%。在 Loom 的自动试用期间，我们仅使用了免费计划的功能。"
+    },
+    "cmp:loom:add[1].gn[Loom]": {
+      "h": "ab3cf1d9fa56",
+      "t": "Clips 是我们的产品。它的服务器运行在测试 Mac 上，因此没有互联网等待。托管版 Clips 的耗时会更长。Loom 使用其在线服务，其启动时间包括倒计时。"
+    },
+    "cmp:loom:add[1].gn[Agent-Native Clips]": {
+      "h": "3e548686dd9d",
+      "t": "主表采用针对 Cap 的单独视频编辑测试结果。"
     }
   }
 }

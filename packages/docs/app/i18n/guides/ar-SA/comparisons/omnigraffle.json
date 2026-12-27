@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "كل ما في OmniGraffle Standard وPro"
     },
-    "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "ينشئ Graphviz Online المخططات من النصوص، بينما تضع المحررات المرئية الأشكال، لذا يتطلب تغيير تسمية طريقة عمل مختلفة."
-    },
-    "gr:alternatives/omnigraffle:Graphviz Online:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "لا يمكن اختباره بعد"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
       "h": "e78565bbc1b0",
       "t": "وجدنا 3 تقارير مباشرة حول Graphviz Online. وتحتاج الدرجة إلى 10."
@@ -783,6 +775,10 @@
     "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
       "h": "5017ddac59b2",
       "t": "تأتي هذه الدرجة من اختبار منفصل على Linux مقابل المحرر الآخر فقط. لا تُدمج مع draw.io أو Excalidraw أو tldraw."
+    },
+    "cmp:omnigraffle:speed[Graphviz Online]": {
+      "h": "b26494ebe49e",
+      "t": "قِسنا Graphviz Online مقابل Mermaid Live Editor على Linux. لم يكن OmniGraffle ضمن هذا الاختبار."
     }
   }
 }

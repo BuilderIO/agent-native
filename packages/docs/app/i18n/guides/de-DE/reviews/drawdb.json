@@ -109,8 +109,8 @@
       "t": "Exportdialog von drawDB für ein erfundenes Hafenschema."
     },
     "rev:drawdb:perf": {
-      "h": "1a57a9a85278",
-      "t": "Bei einem großen Diagramm, das Sie oft erneut aufsuchen, **brachte drawDB uns schneller zurück zur Arbeit, nachdem wir es erneut geöffnet oder Tabellen neu angeordnet hatten.** ChartDB war nur schneller, nachdem die SQL-Datei importiert war.\n\nIn drawDB erscheint das Diagramm schnell, dann friert die Seite eine Weile ein. Unsere Zeiten enthalten diese Wartezeit.\n\nKleinere Diagramme können sich anders verhalten. dbdiagram.io maßen wir nicht."
+      "h": "f659e7eab512",
+      "t": "Bei einem großen Diagramm, das du oft wieder aufrufst, **hat uns drawDB nach dem erneuten Öffnen oder dem Umordnen von Tabellen schneller wieder arbeiten lassen.** ChartDB war nur beim Importieren der SQL-Datei schneller.\n\nIn drawDB erscheint das Diagramm schnell, dann friert die Seite eine Weile ein. Unsere Zeiten enthalten diese Wartezeit.\n\nKleinere Diagramme können sich anders verhalten. Wir haben dbdiagram.io separat gegen drawDB mit 1.600 Tabellen getestet."
     },
     "rev:drawdb:method[0][0]": {
       "h": "7b8fafd1174b",
@@ -467,14 +467,6 @@
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
       "h": "df51fd741ffd",
       "t": "Unsere kleine erfundene Tabelle „books“ in der drawDB-Version, die Get installiert. Die Einstellungen für die Spalte „note“ sind geöffnet, das Feld Default ist leer."
-    },
-    "gr:reviews/drawdb:dbdiagram.io:Performance.s": {
-      "h": "069845512edb",
-      "t": "dbdiagram.io läuft auf der Website seines Entwicklers. drawDB und ChartDB haben wir dagegen von Kopien auf einem Mac ohne Internetverbindung gemessen. Eine Zeitangabe für dbdiagram.io würde auch dessen Server und die Verbindung einbeziehen."
-    },
-    "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     },
     "gr:reviews/drawdb:dbdiagram.io:User feedback.s": {
       "h": "e9d0108681fc",

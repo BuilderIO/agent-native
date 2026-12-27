@@ -751,6 +751,10 @@
     "alt:photoshop:app:gimp.slides[0].alt": {
       "h": "b370fe21389b",
       "t": "GIMP mit einem synthetischen Saturn-Poster auf der Zeichenfläche, Saturn und seine Ringe über lilafarbenen Bergen und zehn benannten Ebenen, darunter Saturn, Eisringe und Dämmerungshimmel, im Ebenenbereich auf der rechten Seite"
+    },
+    "alt:photoshop:app:gimp.slides[1].alt": {
+      "h": "af63a172b226",
+      "t": "GIMP mit geöffnetem Dialog für Farbton-Sättigung in geteilter Vorschau über dem Saturn-Poster, links eine violette Farbtonverschiebung gegenüber den Originalfarben rechts, mit ausgewählter Saturn-Ebene im Ebenenbereich"
     }
   }
 }

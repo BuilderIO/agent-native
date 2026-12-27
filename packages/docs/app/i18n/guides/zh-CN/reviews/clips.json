@@ -356,14 +356,6 @@
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
     },
-    "gr:reviews/clips:Loom:Performance.s": {
-      "h": "3f06c685f7e4",
-      "t": "我们没有用这些本地视频对 Loom 计时。"
-    },
-    "gr:reviews/clips:Loom:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
     "rev:clips:note:trim": {
       "h": "6503883fbe13",
       "t": "Loom 需要 Business 套餐。Clips 可以免费在时间轴上修剪视频。"

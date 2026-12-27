@@ -392,14 +392,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/immich:Google Photos:Performance.s": {
-      "h": "7965026c5cf9",
-      "t": "Google Photos conserve votre bibliothèque sur les serveurs de Google, donc nos temps mesureraient en partie ces serveurs et votre connexion. Nous n’avions pas non plus de bibliothèque de photos correspondante dedans."
-    },
-    "gr:reviews/immich:Google Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "rev:immich:note:automatic-phone-backup": {
       "h": "6b1dcade3a9b",
       "t": "Les deux applications peuvent sauvegarder automatiquement vos photos sur iPhone et Android. Immich vous permet aussi de choisir des albums. Vous avez besoin de la version complète d’Immich, car votre téléphone ne peut pas se connecter à la copie disponible ici."
@@ -513,8 +505,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "0cbd18b2c1ab",
-      "t": "Avec 3,900 photos déjà dans la bibliothèque, **Immich a pris 25 secondes pour ajouter 300 photos supplémentaires et afficher chaque aperçu**. Ente Photos a pris 1 minute et 53 secondes. Le téléchargement du même album a pris 0.95 seconde dans Immich et 13.75 secondes dans Ente.\n\nLa première connexion dans un nouveau navigateur a pris 0.55 seconde dans Immich et 5.73 secondes dans Ente. Dans la pratique, les deux applications rechargeaient une bibliothèque déjà ouverte en moins d'une seconde, nous avons donc remplacé cette tâche quotidienne par la première connexion."
+      "h": "d5e337c6c39b",
+      "t": "Google Photos a envoyé 24 photos environ 1.5 secondes plus tôt. Immich a téléchargé l’album en 1.5 secondes, contre 8.8 secondes pour Google Photos. La création d’un album a pris environ trois secondes dans les deux cas."
     },
     "rev:immich:slides[3].alt": {
       "h": "eff54c48bc1d",

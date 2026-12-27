@@ -827,6 +827,26 @@
     "alt:google-sheets:cred[1].text": {
       "h": "ebe1e68e44c5",
       "t": "Bild der Pivottabelle in LibreOffice Calc: die Pivottabelle unserer Test-Arbeitsmappe in Calc, Dezember 2026, zugeschnitten auf das Calc-Fenster aus einem größeren Screenshot."
+    },
+    "cmp:google-sheets:add[1].scope": {
+      "h": "ffbc84a1a7a4",
+      "t": "Drei zeitlich gemessene Runden mit fünf Aufgaben auf 25.000 Zeilen · Linux · 27. Dezember 2026"
+    },
+    "cmp:google-sheets:add[1].summary": {
+      "h": "98d8c151316c",
+      "t": "**LibreOffice Calc war unter Linux bei jeder Aufgabe schneller als Univer Sheets.** Das Einfügen von 25.000 Zeilen dauerte in Calc etwa 0,6 Sekunden gegenüber 2 Sekunden in Univer Sheets, Ausfüllen und Neuberechnen dauerte in Univer Sheets über eine Sekunde und war in Calc fast augenblicklich, und Sortieren und Filtern waren in beiden in einer Fünftelsekunde oder weniger fertig."
+    },
+    "cmp:google-sheets:add[1].method": {
+      "h": "41f9178d156d",
+      "t": "Am 27. Dezember 2026 haben wir Univer Sheets 1.7.0 (die kostenlose Edition, lokal ausgeliefert) und LibreOffice Calc 24.2.7.2 auf demselben Linux-Computer (16 Kerne) gemessen, jeweils eine App nach der anderen in einem sichtbaren Fenster, wobei wir abwechselnd die Reihenfolge geändert haben, welche App zuerst startete. Beim Einfügen kamen dieselben 25.000 Textzeilen in ein leeres Blatt. Beim Ausfüllen wurde =D2*E2*$H$1 von Zeile 2 bis Zeile 25.001 kopiert. Beim Neuberechnen haben wir H1 von 2 auf 3 geändert und auf drei verkettete Formelspalten in allen Zeilen gewartet. Beim Sortieren wurde die Tabelle nach Menge aufsteigend sortiert. Beim Filtern blieben nur Zeilen mit West (6.445 von 25.000). Für Ausfüllen und Neuberechnen waren die letzten Zeilen auf dem Bildschirm, als die Aufgabe begann, daher zeigt das Ende die fertiggestellte letzte Zeile. Eine ffmpeg-Bildschirmaufnahme mit 30 Frames pro Sekunde deckte beide Apps ab. Die Uhr startete bei dem Frame, in dem der Zeiger seine Warteposition in der unteren rechten Ecke verließ, abgelesen aus der Aufnahme selbst. Sie lief vom Einfügen, Tastenschlag oder letzten Klick, bis der Zellenbereich erstmals seinem endgültigen Bild entsprach und bis zum Ende der Aufnahme unverändert blieb, mindestens 2 Sekunden später (Symbolleisten, Formelleiste und Statusleiste zählen nicht). Wir haben die Toleranz für die Übereinstimmung unterhalb der Änderung durch eine getippte Ziffer festgelegt, nachdem wir geprüft hatten, dass eine einzelne Ziffer in beiden Apps registriert wird und ein stehendes Bild gar nichts registriert. Die Zeiten sind auf etwa 33 ms genau, ein Frame. Das Fenster für den Textimport von Calc wurde angeklickt, sobald es erschien, wobei seine Tab-Einstellungen unverändert blieben. Jede App erhält ein Zehntel Sekunde pro Aufgabe ohne Abzug, und eine Aufgabe zählt nur, wenn der Median mindestens einer App eine Sekunde oder mehr betrug, sodass Sortieren und Filtern, beide unter einer Sekunde, nicht zur Bewertung zählen. Wir haben Einfügen, Ausfüllen und Neuberechnen ausgewählt, weil wir die Zeiten von Univer Sheets dafür aus dem Test vom 26. Dezember oben kannten. Eine frühere Analyse derselben Aufnahmen startete die Uhr etwa eine Sekunde zu früh, ausgelöst durch ein schwaches Flackern in den ersten Frames, was jeder Aufgabe in beiden Apps etwa eine Sekunde hinzufügte. Die Zeiten hier wurden korrigiert, indem der Startframe in den Aufnahmen erneut abgelesen wurde; nichts wurde neu gemessen. Ein noch früherer Versuch am selben Tag wurde vor diesen Runden verworfen, weil sein Screenshot-Timer veraltete Frames wiederverwendete, daher werden seine Zeiten nirgendwo gezählt. Wir haben jedes Ergebnis mit getrennt ermittelten Werten geprüft, einschließlich der letzten Zeile, und die Endbilder blind abgelesen, bevor wir sie decodiert haben. Alle drei Runden zählten bei jeder Aufgabe. Keine wurde verworfen."
+    },
+    "cmp:google-sheets:add[1].gn[Univer Sheets]": {
+      "h": "6173d0810b84",
+      "t": "Diese Linux-Bewertung steht neben der Bewertung vom 26. Dezember gegen GridCraft. Beide Tests verwendeten dieselben 25.000 Zeilen, und die drei gemeinsamen Aufgaben wurden ausgewählt, weil wir die Zeiten von Univer Sheets dafür aus jenem früheren Test kannten."
+    },
+    "cmp:google-sheets:add[1].gn[LibreOffice Calc]": {
+      "h": "d63d3652a64d",
+      "t": "LibreOffice Calc behält die Geschwindigkeitsbewertung, die es im Mac-Test auf dieser Seite erhalten hat. In diesem Linux-Test war es bei jeder Aufgabe zuerst fertig."
     }
   }
 }
