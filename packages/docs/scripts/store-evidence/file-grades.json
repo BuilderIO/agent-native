@@ -7,7 +7,7 @@
     },
     "note": "Checked on copies of 10 folders with tags, comments, links, a Finder alias and an app bundle.",
     "notes": {
-      "RustyFiles": "RustyFiles copies match Finder’s. Contents, names, dates, permissions, tags, comments, links and app bundles all matched in 10 folders."
+      "RustyFiles": "In all 10 folders we copied, RustyFiles matched Finder on contents, names, dates, permissions, tags, comments, link and alias targets, and app bundles."
     }
   },
   "warp": {
@@ -18,7 +18,7 @@
     },
     "note": "Graded on 20 small, published color themes. We checked the color settings, not how they looked on screen.",
     "notes": {
-      "Ghostty": "Your themes survive a settings change in Ghostty. All 20 themes kept their text color and all 16 terminal colors after a new background color was saved and settings were reloaded. We didn’t test importing Warp settings."
+      "Ghostty": "All 20 themes we tried kept their text color and all 16 terminal colors in Ghostty’s saved settings after changing the background color and reloading. We didn’t test importing Warp settings."
     },
     "separate": {
       "iTerm2": {
@@ -27,7 +27,7 @@
         "passed": 20,
         "total": 20,
         "label": "Themes that kept all 18 colors",
-        "detail": "Your themes survive a background change in iTerm2. Both copies of all 20 themes kept their background, text and terminal colors in the saved settings. We didn’t test how they looked on screen or transfer from Warp."
+        "detail": "All 20 theme pairs we imported into iTerm2 kept their background, text and 16 terminal colors in the saved settings. We didn’t test how they looked on screen or transfer from Warp."
       }
     }
   },
@@ -107,7 +107,7 @@
       "drawDB": 16
     },
     "notes": {
-      "drawDB": "Only 2 of 16 published designs came back complete after a column rename, and only 1 of 20 of our own designs did. Five of our designs didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. Files we made ourselves don’t earn a letter. In a matched opening-only test on the same 10 published designs, 7 opened in drawDB with every table in the diagram. One design lost a table in both editors, and two were refused at import in drawDB. ChartDB opened 4 of the same 10."
+      "drawDB": "Only 2 of 16 published designs came back complete after a column rename (and 1 of 20 of our own designs, which don’t earn a letter, with most failing to open, failing to reopen, or losing empty-text defaults). In a matched opening-only check on 10 published designs, 7 opened in drawDB with every table, 1 lost a table in both editors, and 2 were refused at import (ChartDB opened 4 of the same 10)."
     },
     "separate": {
       "ChartDB": {
@@ -115,7 +115,7 @@
         "passed": 4,
         "total": 10,
         "label": "DBML designs that opened with every table",
-        "detail": "4 of 10 published DBML designs opened with every table in ChartDB, opening only. The rest lost a table, were refused for an invalid relationship, or failed validation. drawDB opened 7 of the same 10."
+        "detail": "4 of 10 published DBML designs opened with every table in ChartDB, opening only. One lost a table, two were refused for an invalid relationship and three failed validation. drawDB opened 7 of the same 10."
       }
     }
   },
@@ -128,7 +128,7 @@
       "DBeaver": 10
     },
     "notes": {
-      "DbGate": "All 10 published SQL files opened complete in DbGate, including the longest at 445 lines. We didn’t connect to a database or run the SQL.",
+      "DbGate": "All 10 published SQL files opened in DbGate, and the longest kept all 445 lines (only the opening lines were checked on the rest). We didn’t connect to a database or run the SQL.",
       "DBeaver": "DBeaver opened all 10 published SQL files. We didn’t connect to a database or run the SQL."
     }
   },
@@ -141,7 +141,7 @@
       "DBeaver": 10
     },
     "notes": {
-      "DbGate": "All 10 published SQL files opened complete in DbGate, including the longest at 445 lines. We didn’t connect to a database or run the SQL.",
+      "DbGate": "All 10 published SQL files opened in DbGate, and the longest kept all 445 lines (only the opening lines were checked on the rest). We didn’t connect to a database or run the SQL.",
       "DBeaver": "DBeaver opened all 10 published SQL files. We didn’t connect to a database or run the SQL."
     }
   },
@@ -268,7 +268,7 @@
     },
     "notes": {
       "PdfCraft": "10 of 23 documents passed with PdfCraft. 16 files had clear results. All 23 kept both page changes. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell. Three were already PDFs, and we saved the other 20 as PDFs from their published presentations. All 23 were published by other people.",
-      "ONLYOFFICE Document Editor": "21 of 23 PDFs passed. All 23 kept both edits. In each app, the saved pages matched the originals apart from the edits. We used Acrobat Pro as the reference for the originals. Before editing, ONLYOFFICE showed a smaller dropdown arrow on Form I-9 and split a thick table divider into two lines on a slide. Reader also showed the smaller arrow on the original form. We reopened the saved copies in Reader only."
+      "ONLYOFFICE Document Editor": "21 of 23 PDFs passed (all 23 kept both edits, checked in Acrobat Reader rather than Pro). Before editing, ONLYOFFICE showed a smaller dropdown arrow on Form I-9 and split a thick table divider into two lines on one slide."
     }
   },
   "tldraw": {
@@ -297,7 +297,7 @@
       "DeckCraft": 19
     },
     "notes": {
-      "DeckCraft": "12 of 19 PowerPoint files passed with DeckCraft’s web edition. Tested on 19 published decks. We don’t show 11 of them, because the rights to some of their pictures are unclear. Other people published the files."
+      "DeckCraft": "12 of 19 published PowerPoint decks passed in DeckCraft’s web edition (11 of the 19 aren’t shown publicly because picture rights are unclear)."
     },
     "separate": {
       "Google Slides": {
@@ -323,7 +323,7 @@
       "DeckCraft": 19
     },
     "notes": {
-      "DeckCraft": "12 of 19 PowerPoint files passed with DeckCraft’s web edition. Tested on 19 published decks. We don’t show 11 of them, because the rights to some of their pictures are unclear. Other people published the files."
+      "DeckCraft": "12 of 19 published PowerPoint decks passed in DeckCraft’s web edition (11 of the 19 aren’t shown publicly because picture rights are unclear)."
     }
   },
   "omnigraffle": {
@@ -556,7 +556,7 @@
     },
     "note": "We checked the page content in nine .one sections and one .onepkg notebook package from published test collections. We used NoteCraft 0.0.44 and AFFiNE 0.27.4 on Linux. We didn’t send copies back to OneNote.",
     "notes": {
-      "AFFiNE": "AFFiNE can reject a OneNote section as malformed and find no documents in a notebook package; a handwritten page can come through empty. Text can survive while ink is lost, and some text can appear clipped.",
+      "AFFiNE": "AFFiNE rejected one section as malformed, found no documents in the notebook package, and imported a handwritten page empty. Two other files kept text while losing ink, and one showed clipped text.",
       "NoteCraft": "The file grade comes from its command-line importer’s extracted text, not from opening files in the app."
     }
   },
@@ -904,14 +904,14 @@
         "passed": 9,
         "total": 10,
         "label": "Projects that kept the edit with no other byte changes",
-        "detail": "Your edits stay yours in Zed. Nine of 10 projects came back exactly after a one-word edit. One gained a final newline in package.json. The other 64 files were unchanged."
+        "detail": "After a one-word edit in 10 npm projects, 9 came back byte for byte in Zed and one gained a final newline in package.json. The other 64 files were unchanged."
       },
       "VS Code (OSS)": {
         "method": "save",
         "passed": 10,
         "total": 10,
         "label": "Projects that kept the edit with no other byte changes",
-        "detail": "Your edits stay yours in VS Code (OSS). All 10 projects came back exactly after a one-word edit, and the other 64 files were unchanged."
+        "detail": "After a one-word edit in the same 10 npm projects, all 10 came back byte for byte in VS Code (OSS), and the other 64 files were unchanged."
       }
     }
   }
