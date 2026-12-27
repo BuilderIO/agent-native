@@ -11,3 +11,14 @@ These are additions to the source totals in [feedback-counts.json](feedback-coun
 ## NoteCraft, Agent-Native Mail and Agent-Native Calendar
 
 We found no firsthand report with a verdict for any of the three. One Bluesky writer said they were trying a OneNote alternative and gave no opinion of it.
+
+## MAZANOKE
+
+- Positive · [Hacker News, October 24, 2025](https://news.ycombinator.com/item?id=45697982). Uses it to convert images and says it works great.
+- Positive · [Lemmy, November 30, 2025](https://lemmy.ml/comment/22512687). Made smaller files than imgcompress with the same settings. The same writer called it their go-to in April 2025 and asked for saved defaults.
+- Positive · [Lemmy, April 4, 2025](https://lemmy.world/comment/16242761). Resized a large photo quickly.
+- Positive · [Lemmy, March 28, 2025](https://lemmy.world/comment/16075247). Easy and fast.
+- Mixed · [Lemmy, June 2025](https://programming.dev/comment/17437755). Slow on a phone, though the writer also praised the design.
+- Mixed · [Lemmy, April 5, 2025](https://lemmy.ca/comment/15688151). Useful for resizing on a phone, but lacked a way to pick several files.
+- Negative · [Lemmy, June 2025](https://kbin.melroy.org/m/selfhosted@lemmy.world/t/979154/-/comment/7925016). Downloads came out as JPEG whatever format they chose.
+- Positive · [XDA Developers, August 1, 2025](https://www.xda-developers.com/self-hosted-tool-optimizing-images/). Adjusts image size well and quickly.
