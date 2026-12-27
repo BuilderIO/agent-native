@@ -300,7 +300,9 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
       );
       const shown = review ? reviewReport(review).score : row;
       // oracle-change: A review can show a grade from the paired CapCut test that the overview leaves out.
-      const paired = ["filmcraft", "kdenlive", "shotcut"].includes(row.id);
+      const paired = ["concat", "filmcraft", "kdenlive", "shotcut"].includes(
+        row.id,
+      );
       expect(shown.performance !== null && row.performance === null).toBe(
         paired,
       );
@@ -330,6 +332,11 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
               measured: undefined,
             }
           : score;
+      // oracle-change: The Concat review says which comparison its letter comes from.
+      if (row.id === "concat") {
+        delete (expected as Record<string, unknown>).performanceHref;
+        delete (expected as Record<string, unknown>).performanceNote;
+      }
       for (const key of [
         "performanceHref",
         "performanceNote",
