@@ -566,8 +566,7 @@ it("gives a file count without a letter no weight", () => {
   assert.isDefined(guide);
   const item = guideScores(guide).rows.find(({ id }) => id === "onlyoffice");
   assert.isDefined(item);
-  // oracle-change: guideScore looks up the app by name. ONLYOFFICE now has
-  // a real 21/23 grade, so keep the count-only example outside that catalog.
+  // oracle-change: Use an uncatalogued name to avoid the real ONLYOFFICE grade.
   const ungraded = {
     ...item,
     app: "Sample PDF editor",
