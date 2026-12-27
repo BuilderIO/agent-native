@@ -1069,8 +1069,8 @@
       "t": "단어 116,000개짜리 Word 파일 편집하고 다운로드하기"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "34c3ff405765",
-      "t": "**단어를 3,599번 바꾸는 데 WordCraft는 반 초, Google Docs는 15초가 걸렸습니다.** 되돌리는 데는 WordCraft가 0.36초, Google Docs가 21초가 걸렸습니다. Word 파일을 다운로드하는 데는 0.69초와 1.13초로 더 가까웠습니다."
+      "h": "5964590384e1",
+      "t": "**단어를 3,599번 바꾸는 데 WordCraft는 반 초, Google Docs는 15초가 걸렸습니다.** 되돌리는 데는 WordCraft가 0.36초, Google Docs가 21초가 걸렸습니다. Word 파일을 다운로드하는 데는 0.69초와 1.13초로 더 가까웠습니다. 붙여넣기 시간도 잴 계획이었지만, 웹의 WordCraft 0.21.0에서는 Command-V로 붙여넣었을 때 두 번 모두 페이지가 빈 상태로 남았습니다."
     },
     "cmp:google-docs:trial.method": {
       "h": "bafe624143de",
