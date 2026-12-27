@@ -61,7 +61,7 @@ it.each([
     const opening = html.split("<table")[0];
     expect(opening).toContain(`href="${next.src}" aria-hidden="false"`);
     if ("caption" in next && next.caption)
-      assert(opening?.includes(next.caption), next.caption);
+      assert(opening.includes(next.caption), next.caption);
     const section = html.split(`id="option-${id}"`)[1]?.split("</section>")[0];
     assert(section);
     expect(section.match(/<figure[^>]*>.*?<a href="([^"]+)"/s)?.[1]).toBe(
