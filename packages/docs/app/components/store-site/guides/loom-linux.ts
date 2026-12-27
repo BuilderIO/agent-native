@@ -32,6 +32,7 @@ export const linuxTrial = {
         },
         {
           task: "Jump to eight positions",
+          actions: 8,
           ms: [4692, 4699, 5626],
           rounds: [1, 2, 3],
         },
@@ -52,6 +53,7 @@ export const linuxTrial = {
         },
         {
           task: "Jump to eight positions",
+          actions: 8,
           ms: [4841, 6097, 5900],
           rounds: [1, 2, 3],
         },

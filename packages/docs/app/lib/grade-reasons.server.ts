@@ -339,11 +339,6 @@ export const gradeReasons: Partial<
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We timed Agent-Native Calendar and Thunderbird locally. We haven’t finished a separate test with Google Calendar.",
-        status: "Not tested",
-      },
     },
     Thunderbird: {},
   },
@@ -971,11 +966,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence:
-          "We timed Agent-Native Calendar and Thunderbird locally. We haven’t finished a separate test with Google Calendar.",
-        status: "Not tested",
       },
     },
   },

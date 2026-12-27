@@ -345,13 +345,14 @@ it("keeps Figma viewing separate from the three editing grades", () => {
   const guide = alternatives.find((page) => page.slug === "figma");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(57.52854, 4);
+  // oracle-change: Allow 100 ms for each repeated action in the measured total.
+  expect(originalScores.performance).toBeCloseTo(74.89027, 4);
   const viewing = fieldwork?.additionalTrials?.at(0);
   assert(viewing?.apart);
   const [figma, figcraft] = speedRatios(["Figma", "FigCraft"], viewing);
   assert(figma && figcraft);
-  expect(100 / figma).toBeCloseTo(57.52854, 4);
-  expect(100 / figcraft).toBeCloseTo(94.25794, 4);
+  expect(100 / figma).toBeCloseTo(74.89027, 4);
+  expect(100 / figcraft).toBeCloseTo(100, 4);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("figcraft")).toBe(100);
   expect(speed("openpencil")).toBeCloseTo(24.139, 3);
@@ -982,7 +983,8 @@ it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
   expect(originalScores.performance).toBeNull();
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("invokeai")).toBeCloseTo(99.87, 2);
-  expect(speed("comfyui")).toBeCloseTo(94.476, 2);
+  // oracle-change: Allow 100 ms for each repeated action in the measured total.
+  expect(speed("comfyui")).toBeCloseTo(94.5, 2);
   // oracle-change: The takeaway still gives the one-minute minimum for both apps on comparable hardware.
   expect(fieldwork?.trial?.summary).toContain(
     "at least a minute per picture in either app on a 16 GB Mac",
@@ -1216,8 +1218,9 @@ it("grades local terminal jobs in the guide and T3 Code review", () => {
   const { rows, originalScores } = guideScores(guide);
   expect(originalScores.performance).toBeNull();
   expect(rows.find((row) => row.app === "T3 Code")?.performance).toBe(100);
+  // oracle-change: Allow 100 ms for each repeated action in the measured total.
   expect(rows.find((row) => row.app === "Emdash")?.performance).toBeCloseTo(
-    69.73,
+    70.93,
     2,
   );
   expect(reviewReport(review).score.performance).toBe(100);
@@ -1825,14 +1828,15 @@ it("grades local calendars separately from Google Calendar and Thunderbird mail"
   const review = reviews.find((item) => item.id === "calendar");
   assert(guide && review);
   const { originalScores, rows } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  // oracle-change: Separate Google trial and 100 ms per individual calendar action.
+  expect(originalScores.performance).toBeCloseTo(55.39, 2);
   expect(
     rows.find((row) => row.app === "Agent-Native Calendar")?.performance,
-  ).toBeCloseTo(97.79, 2);
+  ).toBeCloseTo(100, 2);
   expect(
     rows.find((row) => row.app === "Thunderbird")?.performance,
-  ).toBeCloseTo(18.76, 2);
-  expect(reviewReport(review).score.performance).toBeCloseTo(97.79, 2);
+  ).toBeCloseTo(19.46, 2);
+  expect(reviewReport(review).score.performance).toBeCloseTo(100, 2);
 });
 
 it("scores only Sibelius First in the separate Mac trial", () => {
