@@ -80,6 +80,7 @@ const work: Partial<Record<string, string>> = {
   "google-docs": "Documents",
   "google-photos": "Albums",
   "google-sheets": "Spreadsheets",
+  granola: "Meeting notes",
   lightroom: "Photo edits",
   loom: "Recordings",
   lucidchart: "Diagrams",

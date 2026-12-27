@@ -780,6 +780,75 @@ export const gradeReasons: Partial<
       },
     },
   },
+  "alternatives/granola": {
+    Granola: {
+      Performance: {
+        sentence:
+          "We didn’t time Granola because we don’t have an account to test with.",
+        status: "Can't test yet",
+      },
+      "User feedback": {
+        sentence: "We haven’t counted firsthand opinions about Granola yet.",
+        status: "Too few reports",
+      },
+      Development: {
+        sentence:
+          "Granola’s updates page announces new features, not every release of the app, so we can’t count its months.",
+        status: "No dated releases",
+      },
+    },
+    Meetily: {
+      Compatibility: {
+        sentence:
+          "Meetily has no way to bring in old Granola notes that we could find.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence:
+          "We only checked what each app wrote. The apps used different AI models, so their times wouldn’t compare the apps themselves.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We found fewer than 10 firsthand opinions about Meetily, too few for a grade.",
+        status: "Too few reports",
+      },
+    },
+    Anarlog: {
+      Compatibility: {
+        sentence:
+          "We haven’t tried moving a Granola library, because that needs a Granola account with real meetings in it.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence:
+          "We only checked what each app wrote. The apps used different AI models, so their times wouldn’t compare the apps themselves.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We found fewer than 10 firsthand opinions about Anarlog, too few for a grade.",
+        status: "Too few reports",
+      },
+    },
+    Yogurt: {
+      Compatibility: {
+        sentence:
+          "We haven’t tried moving a Granola library, because that needs a Granola account with real meetings in it.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence:
+          "We only checked what each app wrote. The apps used different AI models, so their times wouldn’t compare the apps themselves.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We found fewer than 10 firsthand opinions about Yogurt, too few for a grade.",
+        status: "Too few reports",
+      },
+    },
+  },
   "alternatives/illustrator": {
     "SVG-Edit": {
       "User feedback": {

@@ -180,6 +180,7 @@ const groups = {
     "google-docs",
     "google-sheets",
     "loom",
+    "granola",
     "notion",
     "onenote",
     "outlook",
