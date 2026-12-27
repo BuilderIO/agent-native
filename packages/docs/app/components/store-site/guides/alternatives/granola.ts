@@ -9,7 +9,7 @@ export const granolaAlternatives: AlternativesGuide = {
   slug: "granola",
   lead: "Halfway through a call, Jon moves his deadline and Maya hands a job to Sam. **Which free app still gets everyone’s to-do list right?**",
   overview:
-    "Try Meetily first. **Its first summary had every job and final deadline right each time we gave it our made-up call**, though it also added details nobody said.\n\nYogurt has the highest grade because it offers more features. The grades don’t count how well each app followed our call. Stay with Granola if you take notes on your phone.",
+    "Try Meetily first. **Its first summary had every job and final deadline right each time we gave it our made-up call**, though it also added details nobody said. All three apps first heard our Jon as “John”, and we didn’t count that as a mistake.\n\nYogurt has the highest grade because it offers more features. The grades don’t count how well each app followed our call. Stay with Granola if you take notes on your phone.",
   original: {
     intro:
       "Granola turns a call and your own rough notes into a tidy summary, **without a bot joining the meeting**.",
@@ -63,7 +63,7 @@ export const granolaAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/granola/yogurt-next-steps.webp",
           alt: "Close-up of Yogurt’s summary. Next steps: John tests the booking form by Friday, January 15, Sam sends the photo licenses by Tuesday, January 12, and Priya writes the launch email by Thursday, January 14",
           caption:
-            "Yogurt gave each task an owner and a date after our first call on Linux, though its next two summaries had mistakes. All three apps first heard our Jon as “John”, which we didn’t count against them.",
+            "Yogurt gave each task an owner and a date after our first call on Linux. Its next two summaries had mistakes.",
           width: 1040,
           height: 602,
         },
@@ -184,7 +184,7 @@ export const granolaAlternatives: AlternativesGuide = {
           "**It saves the most file types.** Export to PDF, text, Markdown or Org, with your notes, the summary, the transcript or all three.",
         ],
         bad: [
-          "**Two of its three transcripts got a deadline wrong.** The first caught both changes of plan but misheard Priya’s name. The other two turned January 15 into January 5, and their summaries repeated the mistake. You can correct the transcript before you ask for a new summary.",
+          "**Two of its three transcripts got a deadline wrong.** They turned January 15 into January 5, and the summaries repeated the mistake. You can correct the transcript before you ask for a new summary.",
           "**The summary depends on the model you set up.** With Llama 3.2, the one its guide suggests, none of our three summaries was ready to send.",
           "**The free setup can come back empty.** Qwen 3.5 4B in Ollama gave us no summary in three tries, because the text was cut off at Ollama’s standard length limit. Raising the OLLAMA_CONTEXT_LENGTH setting to 16384 gave us one all three times. Each had the right person on every job and a few made-up details.",
           "**Free private summaries take some setup.** You install a second program, such as Ollama, or use your own AI account. Hosted AI needs Pro at $14 a month.",

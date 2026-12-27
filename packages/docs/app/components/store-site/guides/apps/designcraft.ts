@@ -37,15 +37,7 @@ export const designcraft: AppGuide = {
     ],
   },
   hideOriginalGallery: true,
-  slides: [
-    clipSlide(designcraftMagazine),
-    {
-      src: "/store-preview/guides/designcraft/coastal-light.png",
-      width: 1440,
-      height: 900,
-      alt: "A Coastal light magazine page in DesignCraft with a lighthouse photo, outlined text frames across the columns and the Paragraph Styles panel on the right",
-    },
-  ],
+  slides: [clipSlide(designcraftMagazine)],
   headline: "How does DesignCraft feel next to InDesign?",
   body: "If you use InDesign, **the text frames and paragraph styles will feel familiar**. Draw a frame for each column and apply a style to keep the type consistent across the spread.",
   result:

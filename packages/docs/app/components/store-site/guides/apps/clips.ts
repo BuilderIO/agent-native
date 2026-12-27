@@ -1,8 +1,6 @@
-import { videoPerformance } from "../loom-video";
 import type { AppGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const clips: AppGuide = {
-  performance: videoPerformance.summary,
   id: "clips",
   name: "Agent-Native Clips",
   path: "/apps/reviews/clips/",

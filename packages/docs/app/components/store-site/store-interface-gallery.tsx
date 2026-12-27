@@ -100,7 +100,6 @@ export function InterfaceGallery({
   slides: {
     src: string;
     alt: string;
-    lead?: boolean;
     caption?: string | undefined;
     source?: string | undefined;
     credit?: Credit | Credit[] | undefined;
@@ -117,7 +116,7 @@ export function InterfaceGallery({
     const path = (src: string) => src.split(/[?#]/)[0];
     const picture = shownAbove && path(shownAbove.poster ?? shownAbove.src);
     const movie = shownAbove && path(shownAbove.src);
-    if (largeThumbs && !slides.at(0)?.lead) {
+    if (largeThumbs) {
       const moving = slides.findIndex(
         ({ src, clip }) =>
           clip && path(src) !== picture && path(clip.src) !== movie,

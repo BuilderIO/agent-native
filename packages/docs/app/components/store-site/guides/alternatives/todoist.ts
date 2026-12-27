@@ -88,7 +88,6 @@ export const todoistAlternatives: AlternativesGuide = {
         "Super Productivity is a free task list with **a timer on every task and a plan for each day**.",
       slides: [
         {
-          lead: true,
           src: "/store-preview/guides/super-productivity/super-productivity-timer.png",
           alt: "Super Productivity's Today screen in the web app: the timer is running on Sketch the garden layout, showing 1m spent against its 30m estimate, and Working today reads 1m in the header",
           caption:

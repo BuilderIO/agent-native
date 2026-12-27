@@ -212,19 +212,3 @@ it("keeps all three browsers in the speed comparison on both guides and reviews"
     ]);
   }
 });
-
-it("grades local video editing on the Mac and keeps Linux downloads separate", () => {
-  const guide = alternatives.find((page) => page.slug === "loom");
-  const review = reviewFor("clips");
-  assert(guide && review);
-  const comparison = guideScores(guide);
-  expect(comparison.originalScores.performance).toBeNull();
-  expect(comparison.rows.find((row) => row.app === "Cap")?.performance).toBe(
-    100,
-  );
-  expect(reviewReport(review).score.performance).toBeCloseTo(25.48958, 4);
-  const linux = storeFieldwork("en-US", "loom")?.additionalTrials?.[0];
-  expect(linux?.platform).toBe("linux");
-  expect(linux?.graded).toBeFalsy();
-  expect(linux?.method).toContain("stored original unchanged");
-});

@@ -739,6 +739,11 @@ export const gradeReasons: Partial<
   },
   "alternatives/loom": {
     "Agent-Native Clips": {
+      Performance: {
+        sentence:
+          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for all three apps.",
+        status: "Can't test yet",
+      },
       "User feedback": {
         sentence: enUS.feedback.designSearch,
         status: "Too few reports",
@@ -751,7 +756,15 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence: "We didn’t time Loom with these local videos.",
+        sentence:
+          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for all three apps.",
+        status: "Can't test yet",
+      },
+    },
+    Cap: {
+      Performance: {
+        sentence:
+          "Cap records on your computer, Loom stores videos on its servers, and Clips uses storage you connect yourself, so the wait would measure the connection and storage, not the app.",
         status: "Can't test yet",
       },
     },
@@ -1415,6 +1428,11 @@ export const gradeReasons: Partial<
   },
   "reviews/clips": {
     "Agent-Native Clips": {
+      Performance: {
+        sentence:
+          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for Loom and Agent-Native Clips.",
+        status: "Can't test yet",
+      },
       "User feedback": {
         sentence: enUS.feedback.designSearch,
         status: "Too few reports",
@@ -1427,7 +1445,15 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence: "We didn’t time Loom with these local videos.",
+        sentence:
+          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for Loom and Agent-Native Clips.",
+        status: "Can't test yet",
+      },
+    },
+    Cap: {
+      Performance: {
+        sentence:
+          "Cap records on your computer, Loom stores videos on its servers, and Clips uses storage you connect yourself, so the wait would measure the connection and storage, not the app.",
         status: "Can't test yet",
       },
     },
