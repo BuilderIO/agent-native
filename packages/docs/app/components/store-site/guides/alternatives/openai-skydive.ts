@@ -1,11 +1,8 @@
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
-// DRAFT (Dec 26, 2026, owner E): not registered in guides/groups yet, so the
-// page stays unpublished. Tested parts are empty on purpose: the shared
-// rental test in sprint/skydive-1226/TESTS.md has not run. Good and bad
-// points below come from the makers' own pages, read Dec 26, 2026, and say
-// so. Pictures come from the rental runs. No grades, no quotes, no clips.
+// Draft: not registered yet, so the page isn't published.
+// Tested parts are empty. No grades, no quotes, no clips.
 export const openaiSkydiveAlternatives: AlternativesGuide = {
   slug: "openai-skydive",
   lead: "**Thinking of leaving Skydive because the weekly hours run out, or your plan does not include it?** Skydive works by voice inside ChatGPT on Mac and Windows. The free options here mostly ask you to bring your own model, or run one on your own computer.",
@@ -19,23 +16,28 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
         "OpenAI says Skydive **starts the first step while you are still talking**, and you can change direction mid-task by voice, text or mouse.",
       good: [
         "**OpenAI says it never saves your screen or microphone audio.** Images, video and mic audio are not retained; OpenAI may keep a transcript, a text summary of the screen and a record of its actions if a safety check flags a concern.",
-        "**Your mouse always wins.** OpenAI says moving the mouse takes control back at any time, and it pauses for your review before actions like sending a message or permanently deleting files.",
+        "**OpenAI says your mouse always wins.** OpenAI says moving the mouse takes control back at any time, and it pauses for your review before actions like sending a message or permanently deleting files.",
         "**OpenAI’s own speed test is quick.** OpenAI measured 17 times faster responses at Default and 26 times at Fastest than its existing computer use, and about 2 minutes per desktop task against 11 minutes before.",
       ],
       bad: [
-        "**It needs a high ChatGPT plan.** At launch it is for Pro users outside the EEA, UK and Switzerland and Business Premium users globally, and the hours above come out of your ChatGPT and Codex allowance. December 2026 write-ups put Pro at $100 to $500 a month.",
+        "**It needs a high ChatGPT plan.** At launch it is for Pro users outside the EEA, UK and Switzerland and Business Premium users globally, and the hours above come out of your ChatGPT and Codex allowance. OpenAI’s pricing page lists Pro from $100 a month, in three tiers at $100, $200 and $500 (checked Dec 26, 2026).",
         "**Fastest burns the week fast.** Pro 500 gets about 2.7 hours a week at Fastest speed, against 25 at Default.",
-        "**Recent systems only.** December 2026 write-ups say the Mac version needs macOS 26 or later. OpenAI’s announcement lists Mac and Windows, with Windows added on Dec 18, 2026, and no Linux version.",
+        "**Recent systems only.** CreatorManch’s December 2026 write-up says the Mac version needs macOS 26 or later. OpenAI’s announcement lists Mac and Windows, with Windows added on Dec 18, 2026, and no Linux version.",
       ],
       questions: [
         {
           q: "Who can use Skydive, and what does it cost?",
-          a: "OpenAI rolled it out to Pro users outside the EEA, UK and Switzerland and to Business Premium users globally. Skydive has no separate price: it draws from your ChatGPT and Codex usage limits, about 5 hours a week on Pro 100, 10 on Pro 200, and 25 on Pro 500 at Default speed. December 2026 write-ups put Pro at $100, $200 and $500 a month, with a one-hour-a-week Plus trial until Jan 2, 2027.",
+          a: "OpenAI rolled it out to Pro users outside the EEA, UK and Switzerland and to Business Premium users globally. Skydive has no separate price: it draws from your ChatGPT and Codex usage limits, about 5 hours a week on Pro 100, 10 on Pro 200, and 25 on Pro 500 at Default speed. OpenAI’s pricing page lists the three Pro tiers at $100, $200 and $500 a month (checked Dec 26, 2026). Toolfolio reported a one-hour-a-week Plus trial until Jan 2, 2027. CreatorManch says the Mac version needs macOS 26 or later.",
           sources: [
             ["OpenAI, Meet Skydive", "https://openai.com/index/meet-skydive/"],
+            ["OpenAI pricing", "https://chatgpt.com/pricing"],
             [
               "Toolfolio on Skydive pricing",
               "https://toolfolio.com/articles/what-is-openai-skydive-how-chatgpts-desktop-computer-use-agent-works-on-mac-and-windows-pricing-holiday-promo-and-skydive-vs-claude",
+            ],
+            [
+              "CreatorManch on Skydive for Mac",
+              "https://creatormanch.com/blog/what-is-openai-skydive-chatgpt-controls-your-mac-by-voice",
             ],
           ],
         },
@@ -66,7 +68,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
         intro:
           "Freefall’s maker says it **starts acting while you are still talking**, judged step by step by a fast local decision model, so the big model only plans.",
         good: [
-          "**One app, many models.** The maker lists OpenAI, Anthropic, Gemini, OpenRouter and local servers including Ollama, LM Studio and vLLM, plus a ChatGPT-plan route with no API key.",
+          "**Freefall works with many models.** The maker lists OpenAI, Anthropic, Gemini, OpenRouter and local servers including Ollama, LM Studio and vLLM, plus a ChatGPT-plan route with no API key.",
           "**You can try it with no key and no network.** The maker’s Demo mode is scripted, runs offline and never clicks; it runs in dry-run and Guide modes only.",
           "**Private mode narrows the capture.** The maker says only the app you pick is captured and read, anything outside its windows is masked, and password field values are never read in either mode. There is no telemetry.",
         ],
@@ -155,7 +157,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
         bad: [
           "**There is no voice app here.** DeskDive is the hands layer: you still need a connected agent app for conversation, and any voice would come through that agent, not DeskDive itself.",
           "**It is a developer tool.** Setup means registering DeskDive with an agent CLI or wiring MCP by config, not opening an app and talking.",
-          "**The maker’s speed and safety claims are untested here.** Its demo page reports instant stop and local Confirm gates; our shared spreadsheet test has not run yet.",
+          "**The maker’s speed and safety claims are its own.** Its demo page reports instant stop and local Confirm gates.",
         ],
         questions: [
           {
@@ -194,9 +196,9 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           "**Profiles match your machine.** Setup checks your hardware and downloads a model profile after you approve: tiny for a CPU with 8 GB RAM, balanced at 16 GB, max for larger machines, with LM Studio and MLX variants on Apple silicon.",
         ],
         bad: [
-          "**You install and feed Ollama first.** Setup needs Ollama 0.12.11 or newer, then downloads the profile’s models. First-time model downloads need the network. Record exactly where each download comes from on the rental.",
+          "**You install and feed Ollama first.** Setup needs Ollama 0.12.11 or newer, then downloads the profile’s models. First-time model downloads need the network.",
           "**Linux is X11 only in this release.** The maker says Wayland has input and capture limits, so Linux runs need an X11 session.",
-          "**Local models are the ceiling.** Action choices come from the local decision model in your profile, so results depend on the hardware profile you pick. Our shared test has not run yet.",
+          "**Local models are the ceiling.** Action choices come from the local decision model in your profile, so results depend on the hardware profile you pick.",
         ],
         questions: [
           {
