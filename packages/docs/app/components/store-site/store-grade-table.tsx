@@ -476,7 +476,7 @@ function Row({
             sample && item.fileResult?.openingOnly && !dash && value != null ? (
               <span className="flex flex-col items-start gap-1">
                 {mark}
-                <span className="max-w-36 whitespace-normal text-xs leading-4 text-[var(--b-text-secondary)]">
+                <span className="max-w-24 sm:max-w-36 whitespace-normal text-xs leading-4 text-[var(--b-text-secondary)]">
                   {sample}
                 </span>
               </span>
