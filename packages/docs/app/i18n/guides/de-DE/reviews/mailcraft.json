@@ -181,8 +181,8 @@
       "t": "**Verwende ein Microsoft 365-Arbeitskonto für Einladungen und Teams-Links.** Laut MailCraft kann seine Desktop-App prüfen, wann Kollegen frei sind, und ihre Antworten verfolgen."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "4a10c9aca173",
-      "t": "Laut MailCraft fragt die App, bevor sie Aktualisierungen oder Absagen sendet. Wir haben selbst noch keine Einladungen gesendet."
+      "h": "3ab64d87151d",
+      "t": "Wir konnten die Besprechungsdetails ausfüllen und Teilnehmende hinzufügen, ohne uns anzumelden. Wir haben den Entwurf geschlossen, ohne ihn zu senden. MailCraft gibt an, dass vor dem Senden von Aktualisierungen oder Absagen um Bestätigung gebeten wird."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -357,8 +357,8 @@
       "t": "Nicht getestet"
     },
     "rev:mailcraft:story:meetings.b[2].img[0].alt": {
-      "h": "574a3d03d394",
-      "t": "Eine Woche mit erfundenen Besprechungen im Kalender von MailCraft"
+      "h": "fd16b6a5104e",
+      "t": "Das Fenster „Neue Besprechung“ von MailCraft mit zwei erforderlichen Teilnehmenden und einer halbstündigen Posterbesprechung in Studio B"
     },
     "rev:mailcraft:note:all-inboxes": {
       "h": "5c43be41027f",
@@ -459,6 +459,10 @@
     "rev:mailcraft:compat.table.row[4].c[1]": {
       "h": "b89df61c4ee6",
       "t": "Outlook.com ruft E-Mails und Kalender ab, aber viele neuere Konten können keine E-Mails senden und Einladungen kommen möglicherweise nie an. Gmail ruft E-Mails ab, aber keine Kontakte, und kann Einladungen nicht per E-Mail versenden. Den Kalender können Sie über einen Weblink ansehen, aber nicht ändern. Entwürfe bleiben auf diesem Computer."
+    },
+    "rev:mailcraft:story:meetings.b[2].img[0].detail": {
+      "h": "0b20c69fc7ee",
+      "t": "Lokaler Kalender"
     }
   }
 }

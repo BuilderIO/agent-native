@@ -181,8 +181,8 @@
       "t": "**請使用 Microsoft 365 工作帳號來處理邀請和 Teams 連結。** MailCraft 表示，其桌面應用程式可以確認同事何時有空，並追蹤他們的回覆。"
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "4a10c9aca173",
-      "t": "MailCraft 表示，它會在傳送更新或取消通知之前先徵求您的同意。我們自己尚未寄送過邀請。"
+      "h": "3ab64d87151d",
+      "t": "我們不需登入也能填寫會議詳細資訊並加入參加者。我們關閉了草稿，沒有將它寄出。MailCraft 表示，寄出更新或取消通知前會先詢問。"
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -357,8 +357,8 @@
       "t": "尚未測試"
     },
     "rev:mailcraft:story:meetings.b[2].img[0].alt": {
-      "h": "574a3d03d394",
-      "t": "在 MailCraft 行事曆中編造一週的會議"
+      "h": "fd16b6a5104e",
+      "t": "MailCraft 的新增會議視窗，顯示兩位必填參加者，以及在 B 工作室舉行的半小時海報審查會議"
     },
     "rev:mailcraft:note:all-inboxes": {
       "h": "5c43be41027f",
@@ -459,6 +459,10 @@
     "rev:mailcraft:compat.table.row[4].c[1]": {
       "h": "b89df61c4ee6",
       "t": "Outlook.com 可以匯入郵件和行事曆，但許多較新的帳戶無法寄信，邀請也可能完全收不到。Gmail 可以匯入郵件，但不含聯絡人，也無法透過電子郵件寄送邀請；行事曆可以透過網頁連結查看，但無法修改。草稿只會保存在那台電腦上。"
+    },
+    "rev:mailcraft:story:meetings.b[2].img[0].detail": {
+      "h": "0b20c69fc7ee",
+      "t": "本機行事曆"
     }
   }
 }

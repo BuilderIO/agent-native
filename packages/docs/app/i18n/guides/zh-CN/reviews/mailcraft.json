@@ -181,8 +181,8 @@
       "t": "**用 Microsoft 365 工作账号来发送邀请和 Teams 链接。** MailCraft 说明，它的桌面应用可以查看同事何时有空，并跟踪他们的回复。"
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "4a10c9aca173",
-      "t": "MailCraft 说明，它在发送更新或取消通知前会先征求你的确认。我们还没有亲自发送过邀请。"
+      "h": "3ab64d87151d",
+      "t": "无需登录即可填写会议详情并添加参会者。我们关闭了草稿，没有发送。MailCraft 表示，它会在发送更新或取消通知前先征求确认。"
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -357,8 +357,8 @@
       "t": "尚未测试"
     },
     "rev:mailcraft:story:meetings.b[2].img[0].alt": {
-      "h": "574a3d03d394",
-      "t": "MailCraft 日历中一周的虚构会议"
+      "h": "fd16b6a5104e",
+      "t": "MailCraft 的新建会议窗口，包含两名必填参会者和在 Studio B 举行的半小时海报评审"
     },
     "rev:mailcraft:note:all-inboxes": {
       "h": "5c43be41027f",
@@ -459,6 +459,10 @@
     "rev:mailcraft:compat.table.row[4].c[1]": {
       "h": "b89df61c4ee6",
       "t": "Outlook.com 可以收取邮件和日历内容，但许多较新的账户无法发信，邀请也可能始终收不到。Gmail 可以收取邮件，但不包含联系人，也无法通过邮件发送邀请；日历可以通过网页链接查看，但无法修改。草稿保存在那台电脑上。"
+    },
+    "rev:mailcraft:story:meetings.b[2].img[0].detail": {
+      "h": "0b20c69fc7ee",
+      "t": "本地日历"
     }
   }
 }

@@ -181,8 +181,8 @@
       "t": "**Usa una cuenta laboral de Microsoft 365 para las invitaciones y los enlaces de Teams.** MailCraft dice que su app de escritorio puede comprobar cuándo están libres tus compañeros y hacer seguimiento de sus respuestas."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "4a10c9aca173",
-      "t": "MailCraft dice que pregunta antes de enviar actualizaciones o cancelaciones. No hemos enviado invitaciones por nuestra cuenta."
+      "h": "3ab64d87151d",
+      "t": "Pudimos completar los detalles de la reunión y añadir asistentes sin iniciar sesión. Cerramos el borrador sin enviarlo. MailCraft dice que pregunta antes de enviar actualizaciones o cancelaciones."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -357,8 +357,8 @@
       "t": "No probado"
     },
     "rev:mailcraft:story:meetings.b[2].img[0].alt": {
-      "h": "574a3d03d394",
-      "t": "Una semana de reuniones inventadas en el calendario de MailCraft"
+      "h": "fd16b6a5104e",
+      "t": "Ventana de nueva reunión de MailCraft con dos asistentes obligatorios y una revisión del cartel de media hora en el Studio B"
     },
     "rev:mailcraft:note:all-inboxes": {
       "h": "5c43be41027f",
@@ -459,6 +459,10 @@
     "rev:mailcraft:compat.table.row[4].c[1]": {
       "h": "b89df61c4ee6",
       "t": "Outlook.com recibe correos y eventos del calendario, pero muchas cuentas nuevas no pueden enviar mensajes y puede que las invitaciones nunca lleguen. Gmail recibe correos, pero no contactos ni invitaciones por correo. Puedes consultar su calendario mediante un enlace web, pero no modificarlo. Los borradores se guardan solo en ese ordenador."
+    },
+    "rev:mailcraft:story:meetings.b[2].img[0].detail": {
+      "h": "0b20c69fc7ee",
+      "t": "Calendario local"
     }
   }
 }
