@@ -871,6 +871,22 @@
     "cmp:cursor:trial.gn[Cursor]": {
       "h": "094c211b181d",
       "t": "Cursor a mis 2.5 secondes pour trier 800,000 lignes et enregistrer. Zed a mis 0.2. VS Code a été à peu près aussi lent que Cursor sur les trois tâches impliquant de gros fichiers."
+    },
+    "cmp:cursor:add[0].scope": {
+      "h": "bbf1007bf70c",
+      "t": "Cinq tours sur un seul Mac · 27 décembre 2026"
+    },
+    "cmp:cursor:add[0].metric": {
+      "h": "063ed07d8416",
+      "t": "Cursor et code-server autonome"
+    },
+    "cmp:cursor:add[0].summary": {
+      "h": "8df52c0f08a6",
+      "t": "**Cursor a terminé les trois modifications importantes plus tôt.** Transformer un fichier entier en majuscules a pris environ deux fois moins de temps dans Cursor. Cette comparaison utilise code-server autonome. La note de VS Code (OSS) dans le tableau concerne la version intégrée à Agent-Native."
+    },
+    "cmp:cursor:add[0].method": {
+      "h": "cb8df01baf99",
+      "t": "Cursor s'est exécuté sous la forme de l'application de bureau Grok Build 3.36.4 déconnectée sur un Mac M4 avec macOS 26.6.2. Nous avons exécuté code-server 4.150.0 (Code 1.150.0) directement sur le Mac avec Chrome fonctionnant sans fenêtre visible. Les deux ont démarré avec des profils neufs. Une extension a chronométré chaque commande jusqu'à l'enregistrement du fichier. Nous avions sélectionné le texte au préalable et avons vérifié chaque fichier enregistré ensuite. Nous avons ajouté deux tours parce que les temps en majuscules de Cursor variaient de plus de 15%."
     }
   }
 }

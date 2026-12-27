@@ -85,16 +85,16 @@
       "t": "**Deja un terminal abierto mientras trabajas con un agente.** Necesitarás Node.js para esa configuración. Agent-Native te permite editar en local sin el panel del agente."
     },
     "rev:openslide:method[0][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPoint es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la nota máxima."
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:openslide:method[1][0]": {
       "h": "89b8ea548bc2",
       "t": "El 23 de diciembre de 2026 probamos macros, cambiar una fuente e imprimir folletos en PowerPoint para Mac 16.118. El 24 de diciembre añadimos una imagen y un gráfico. La comparación de Google con PowerPoint confirma que se puede editar una presentación en equipo en SharePoint o OneDrive. No lo probamos por nuestra cuenta."
     },
     "rev:openslide:method[2][0]": {
-      "h": "8baa1ddd35dc",
-      "t": "No encontramos ninguna forma de importar archivos de PowerPoint en Open Slide, por lo que le dimos un cero en Compatibilidad y una D en general. En la dirección contraria, exportamos tres diapositivas de texto de la versión de Agent-Native de Open Slide 2.6.0 en Chrome y comprobamos el orden del texto y los saltos de línea en PowerPoint para Mac 16.118. No probamos la exportación solo de imágenes. Por separado, una presentación de seis diapositivas de Open Slide core 2.6.0 y CLI 2.0.1 se abrió en PowerPoint para Mac 16.118 sin ningún aviso de reparación. No comprobamos Windows, ni las animaciones ni el vídeo."
+      "h": "1bb809cb436c",
+      "t": "No encontramos ninguna forma de importar archivos de PowerPoint en Open Slide, por lo que le dimos un cero en Compatibilidad y una C en general. En la dirección contraria, exportamos tres diapositivas de texto de la versión de Agent-Native de Open Slide 2.6.0 en Chrome y comprobamos el orden del texto y los saltos de línea en PowerPoint para Mac 16.118. No probamos la exportación solo de imágenes. Por separado, una presentación de seis diapositivas de Open Slide core 2.6.0 y CLI 2.0.1 se abrió en PowerPoint para Mac 16.118 sin ningún aviso de reparación. No comprobamos Windows, ni las animaciones ni el vídeo."
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",

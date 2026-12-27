@@ -369,8 +369,8 @@
       "t": "**如果您是教师、为学校或社区团体编曲，或者需要编写超过八行谱表的作品并且不想付费，可以选择 MuseScore Studio。**从头开始创作新作品是最简单的入门方式。\n\n**如果您愿意将音乐作为文本输入，而且最看重印刷乐谱效果，可以搭配 Frescobaldi 使用 LilyPond。**它更适合创作新乐谱，而不是处理旧乐谱，因为我们导入的大多数乐谱都需要修复。\n\n**如果出版商、抄谱员或乐团需要 Sibelius 文件，或者您的分谱已经进入排练，请继续使用 Sibelius。**两款免费应用都无法打开 Sibelius 文件。\n\n在仍有付费版本时，请继续保留 Sibelius，并及时将旧乐谱导出为 MusicXML。如果您的版本支持，也请保存 PDF。"
     },
     "cmp:sibelius:method": {
-      "h": "3550a3e872b9",
-      "t": "Sibelius 是它自己格式的参照，所以我们没有单独测试它。它在“总体”一项中算满分。\n\nSibelius、MuseScore Studio 和 LilyPond 是按照各自能做什么、人们怎么评价、价格如何，以及两个免费选项的开发活跃度来比较的。LilyPond 和 Frescobaldi 共用一行，所以只要其中一个有发布，那个月就算数。\n\n功能分数来自使用 MuseScore Studio、它的源码和两个制作方的帮助页面。除下面所述的 MusicXML 测试外，LilyPond 和 Frescobaldi 的分数是从它们的手册、指南和源码里读出来的。\n\n配图方面，我们在 Linux 的 Frescobaldi 里打开了一首巴赫众赞歌和一首肖邦前奏曲。其他行我们还没有亲自试过，所以没有给它们标为已测试。我们在 Frescobaldi 的功能列表，以及我们查过的 LilyPond 和 Frescobaldi 手册和代码里，没有找到对位检查。\n\n我们不计 Sibelius 的 iPhone 和 iPad 应用在 App Store 上的评论。只针对 musescore.com 这个独立网站的投诉，不算到 MuseScore Studio 头上。\n\n在命令行检查中，MuseScore Studio 重新打开它自己的短小 MusicXML 乐谱时，保留了移调后的音符。\n\n我们把 20 份 MusicXML 乐谱送进了 Linux 上 Debian 的 LilyPond 2.24.4 软件包，不是最新版，还有它的转换器 musicxml2ly。这些乐谱是公布的 OpenScore Lieder 文件（GitHub 上 CC0），是用 MuseScore 写的；由 MuseScore Studio 4.7.8 导出为 MusicXML，不是 Sibelius 导出的。\n\nFrescobaldi 用同一个 musicxml2ly 工具导入 MusicXML。我们用脚本把小节、声部、音符、调号、拍号、文字和力度与每个 MusicXML 文件做了比较，然后看了每份给出页面的乐谱的至多八页。\n\n一份完全正确。十五份有错误，四份没有给出任何页面，因为转换器停住了，或者写出了 LilyPond 读不了的文本。\n\n三份乐谱里，“cresc.”或“ritard.”一类的词后面跟着的虚线被印成了装饰音。这测的是把乐谱导进来，不是 LilyPond 里写出的乐谱。\n\n我们用另一批乐谱单独测试了 MuseScore Studio。在 Linux 的 MuseScore Studio 4.7.8 里，Sibelius 7.5.1 以 MusicXML 导出的 12 份中世纪乐谱中，有 8 份保留了声部、小节、音符和歌词。一份乐谱丢了两条歌词。\n\nMuseScore 的转换器在另外三份乐谱上停住了。当我们让它忽略乐谱警告时，它在三份里都改变了一些音符的时值，其中一份还丢了 24 条歌词。\n\n我们没有检查排版、播放，也没有检查把修改发回 Sibelius（我们的环境里 Sibelius 试用版没有激活）。Measuring Polyphony，由 Karen Desmond 编辑和编码，CC BY 3.0 US。\n\n我们把导入的乐谱重新读取为 MusicXML 来比较。只要写出的节奏不变，小的取整差异算作一致。"
+      "h": "759de4f71211",
+      "t": "Sibelius 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\nSibelius、MuseScore Studio 和 LilyPond 是按照各自能做什么、人们怎么评价、价格如何，以及两个免费选项的开发活跃度来比较的。LilyPond 和 Frescobaldi 共用一行，所以只要其中一个有发布，那个月就算数。\n\n功能分数来自使用 MuseScore Studio、它的源码和两个制作方的帮助页面。除下面所述的 MusicXML 测试外，LilyPond 和 Frescobaldi 的分数是从它们的手册、指南和源码里读出来的。\n\n配图方面，我们在 Linux 的 Frescobaldi 里打开了一首巴赫众赞歌和一首肖邦前奏曲。其他行我们还没有亲自试过，所以没有给它们标为已测试。我们在 Frescobaldi 的功能列表，以及我们查过的 LilyPond 和 Frescobaldi 手册和代码里，没有找到对位检查。\n\n我们不计 Sibelius 的 iPhone 和 iPad 应用在 App Store 上的评论。只针对 musescore.com 这个独立网站的投诉，不算到 MuseScore Studio 头上。\n\n在命令行检查中，MuseScore Studio 重新打开它自己的短小 MusicXML 乐谱时，保留了移调后的音符。\n\n我们把 20 份 MusicXML 乐谱送进了 Linux 上 Debian 的 LilyPond 2.24.4 软件包，不是最新版，还有它的转换器 musicxml2ly。这些乐谱是公布的 OpenScore Lieder 文件（GitHub 上 CC0），是用 MuseScore 写的；由 MuseScore Studio 4.7.8 导出为 MusicXML，不是 Sibelius 导出的。\n\nFrescobaldi 用同一个 musicxml2ly 工具导入 MusicXML。我们用脚本把小节、声部、音符、调号、拍号、文字和力度与每个 MusicXML 文件做了比较，然后看了每份给出页面的乐谱的至多八页。\n\n一份完全正确。十五份有错误，四份没有给出任何页面，因为转换器停住了，或者写出了 LilyPond 读不了的文本。\n\n三份乐谱里，“cresc.”或“ritard.”一类的词后面跟着的虚线被印成了装饰音。这测的是把乐谱导进来，不是 LilyPond 里写出的乐谱。\n\n我们用另一批乐谱单独测试了 MuseScore Studio。在 Linux 的 MuseScore Studio 4.7.8 里，Sibelius 7.5.1 以 MusicXML 导出的 12 份中世纪乐谱中，有 8 份保留了声部、小节、音符和歌词。一份乐谱丢了两条歌词。\n\nMuseScore 的转换器在另外三份乐谱上停住了。当我们让它忽略乐谱警告时，它在三份里都改变了一些音符的时值，其中一份还丢了 24 条歌词。\n\n我们没有检查排版、播放，也没有检查把修改发回 Sibelius（我们的环境里 Sibelius 试用版没有激活）。Measuring Polyphony，由 Karen Desmond 编辑和编码，CC BY 3.0 US。\n\n我们把导入的乐谱重新读取为 MusicXML 来比较。只要写出的节奏不变，小的取整差异算作一致。"
     },
     "cmp:sibelius:row:midi-entry.note": {
       "h": "9dd4c72900dc",
@@ -641,8 +641,8 @@
       "t": "在 Mac 上编辑一份 1,920 小节的乐谱"
     },
     "cmp:sibelius:add[0].summary": {
-      "h": "61b748941340",
-      "t": "MuseScore Studio 打开这份乐谱用了 1.94 秒, Sibelius First 用了 10.01 秒。Sibelius First 转调它用了 2.52 秒, MuseScore Studio 用了 25.92 秒。在这次测试中, Sibelius First 得了 C 级, MuseScore Studio 得了 D 级。"
+      "h": "7db1ff5aca62",
+      "t": "MuseScore Studio 打开这份乐谱用了 1.94 秒, Sibelius First 用了 10.01 秒。Sibelius First 转调它用了 2.52 秒, MuseScore Studio 用了 25.92 秒。"
     },
     "cmp:sibelius:add[0].method": {
       "h": "21a437174394",

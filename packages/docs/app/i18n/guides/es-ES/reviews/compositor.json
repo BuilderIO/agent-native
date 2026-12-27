@@ -105,8 +105,8 @@
       "t": "**Compositor exportó un PNG a tamaño completo en aproximadamente la mitad del tiempo** que tardó PhotoCraft en el mismo Mac. Compositor también abrió y guardó un PSD con capas más rápido, por menos de medio segundo por tarea."
     },
     "rev:compositor:method[0][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop es la referencia para su propio formato, así que no lo probamos por separado. En General, obtiene la puntuación máxima."
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:compositor:method[1][0]": {
       "h": "642d5e7ac61a",

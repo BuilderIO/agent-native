@@ -871,6 +871,22 @@
     "cmp:cursor:trial.gn[Cursor]": {
       "h": "094c211b181d",
       "t": "Cursor は800,000行をソートして保存するのに2.5秒かかりました。Zed は0.2秒でした。VS Code は3つの大規模ファイルの作業すべてで、Cursor とほぼ同じくらい遅かったです。"
+    },
+    "cmp:cursor:add[0].scope": {
+      "h": "bbf1007bf70c",
+      "t": "1台のMacで5ラウンド · 2026年12月27日"
+    },
+    "cmp:cursor:add[0].metric": {
+      "h": "063ed07d8416",
+      "t": "Cursorとスタンドアロンのcode-server"
+    },
+    "cmp:cursor:add[0].summary": {
+      "h": "8df52c0f08a6",
+      "t": "**Cursorは3つの大きな編集をすべて早く終えた。** ファイル全体を大文字に変換する作業は、Cursorでは約半分の時間で済んだ。この比較ではスタンドアロンのcode-serverを使用している。表内のVS Code (OSS)の評価は、Agent-Native内のバージョンに対するものである。"
+    },
+    "cmp:cursor:add[0].method": {
+      "h": "cb8df01baf99",
+      "t": "Cursorは、macOS 26.6.2を搭載したM4 Mac上で、サインアウトしたGrok Build 3.36.4デスクトップアプリとして動作した。code-server 4.150.0 (Code 1.150.0)は、表示ウィンドウなしで実行中のChromeを使用し、Mac上で直接実行した。どちらも新しいプロファイルから開始した。拡張機能が、各コマンドからファイル保存までの時間を計測した。テキストは事前に選択し、保存された各ファイルは事後に確認した。Cursorの大文字変換の時間には15%以上のばらつきがあったため、2ラウンド追加した。"
     }
   }
 }

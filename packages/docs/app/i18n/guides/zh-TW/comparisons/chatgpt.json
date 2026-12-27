@@ -753,8 +753,8 @@
       "t": "這個評級涵蓋與Open WebUI比較的草稿編輯。與Jan進行的已儲存聊天測試使用的是不同的Mac和不同的任務。"
     },
     "cmp:chatgpt:add[0].gn[Open WebUI]": {
-      "h": "e3790be7770a",
-      "t": "Open WebUI在主表中的評級來自與Jan進行的已儲存聊天測試。"
+      "h": "5ec5824b87f1",
+      "t": "此評分針對與 ChatGPT 比較的草稿編輯。與 Jan 的已儲存對話測試使用了不同的 Mac 和不同的工作。"
     },
     "cmp:chatgpt:add[1].scope": {
       "h": "5c96f4389fa9",
@@ -773,8 +773,12 @@
       "t": "我們將未登入的網站與在同一台 Mac 上運行的 Open WebUI 進行對照測試。此項測量的是編輯草稿，而非回答到達的速度。"
     },
     "cmp:chatgpt:add[1].gn[Open WebUI]": {
-      "h": "f8d7268e8d24",
-      "t": "主表格使用 Open WebUI 針對 Jan 的獨立測試結果。"
+      "h": "3f5382cf6fac",
+      "t": "主表採用 Open WebUI 與 ChatGPT 的獨立測試。"
+    },
+    "cmp:chatgpt:speed[Open WebUI]": {
+      "h": "5ec5824b87f1",
+      "t": "此評分針對與 ChatGPT 比較的草稿編輯。與 Jan 的已儲存對話測試使用了不同的 Mac 和不同的工作。"
     }
   }
 }

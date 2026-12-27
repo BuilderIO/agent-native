@@ -101,8 +101,8 @@
       "t": "**FigCraft 在大型设计上明显感觉更快**，尤其是在打开重文件或一次复制几十个对象时。OpenPencil 打开时更慢，而 Agent-Native Design（我们开发的）在复制时停顿最久。\n\n**三款应用导出大型 PNG 时都感觉很快**，彼此差距很小。Agent-Native Design 在绘制时即保存更改，而 FigCraft 和 OpenPencil 则在你操作时才保存。"
     },
     "rev:openpencil:method[0][0]": {
-      "h": "30bef1721906",
-      "t": "Figma 是其自身格式的参照，因此我们没有单独测试。它在总体评分中按满分计算。"
+      "h": "b075618d4baa",
+      "t": "Figma 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:openpencil:method[1][0]": {
       "h": "dbf546845db8",

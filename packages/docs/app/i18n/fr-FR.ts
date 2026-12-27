@@ -1701,6 +1701,12 @@ const frFR = {
       "Nous avons trouvé deux témoignages directs récents, trop peu pour attribuer une note.",
     mobileReports:
       "Sur ces {{total}} avis, {{mobile}} concernent l’application pour iPhone et iPad.",
+    newerOnComputer:
+      "Les avis sur iPhone et iPad sont les plus anciens. Les plus récents portent surtout sur l’utilisation sur ordinateur ou sur le Web.",
+    macLaunch:
+      "Les deux avis négatifs viennent de personnes dont le Mac n’a pas pu l’ouvrir (macOS Sequoia).",
+    alternativeToSince2023:
+      "Ses avis sur AlternativeTo datent de 2023 ou après.",
     noneFound:
       "Nous n’avons trouvé aucun avis de première main pour attribuer une note.",
     designSearch:
@@ -4699,9 +4705,9 @@ const frFR = {
     notYetGraded: "Pas encore noté",
     noLongerAvailable: "Plus disponible",
     doesNotApply: "Sans objet",
-    reference: "Application de référence",
-    referenceNote:
-      "L’application d’origine sert de référence pour la compatibilité. Elle obtient donc tous les points de cette rubrique dans la note globale. Faute de test distinct, cette rubrique ne compte pas dans le pourcentage testé.",
+    native: "Format natif",
+    nativeNote:
+      "C’est le format propre à {{app}} : il n’y a donc rien à noter.",
     borderline: "limite",
     borderlineNote:
       "{{column}} ({{app}}): Cette note est limite. Le score va de {{low}} à {{high}} avec une série exclue.",

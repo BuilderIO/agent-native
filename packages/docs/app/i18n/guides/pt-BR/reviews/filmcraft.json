@@ -621,8 +621,8 @@
       "t": "No Premiere Pro 27.0.1, testamos legendas, arquivos SRT, controles de cor, quadros-chave, uma máscara em um quadro e a importação para a linha do tempo. Conferimos os outros controles nos menus e na documentação."
     },
     "rev:filmcraft:method[19][0]": {
-      "h": "f362275f2191",
-      "t": "O Premiere Pro é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "64da1e50a5d2",
+      "t": "O Premiere Pro é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     }
   }
 }

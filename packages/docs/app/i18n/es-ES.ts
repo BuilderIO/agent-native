@@ -1678,6 +1678,12 @@ const esES = {
       "Encontramos dos testimonios recientes de primera mano, insuficientes para dar una nota.",
     mobileReports:
       "De los {{total}} testimonios, {{mobile}} son sobre la aplicación para iPhone y iPad.",
+    newerOnComputer:
+      "Los informes sobre iPhone y iPad son los más antiguos. Los más recientes tratan sobre todo del uso en un ordenador o en la web.",
+    macLaunch:
+      "Los dos informes negativos son de personas cuyo Mac no pudo abrirla (macOS Sequoia).",
+    alternativeToSince2023:
+      "Sus informes de AlternativeTo son de 2023 en adelante.",
     noneFound: "No encontramos testimonios de primera mano para dar una nota.",
     designSearch:
       "No encontramos testimonios recientes de primera mano de personas ajenas al equipo de Agent-Native.",
@@ -4661,9 +4667,9 @@ const esES = {
     notYetGraded: "Aún sin nota",
     noLongerAvailable: "Ya no está disponible",
     doesNotApply: "No se aplica",
-    reference: "App de referencia",
-    referenceNote:
-      "La aplicación original es la referencia de compatibilidad y recibe todos los puntos de esta categoría en la nota general. Como no evaluamos su compatibilidad por separado, esta categoría no cuenta para el porcentaje evaluado.",
+    native: "Formato nativo",
+    nativeNote:
+      "Es el formato propio de {{app}}, así que no hay nada que evaluar.",
     borderline: "en el límite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está en el límite. La puntuación va de {{low}} a {{high}} con una ronda omitida.",

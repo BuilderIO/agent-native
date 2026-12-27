@@ -101,8 +101,8 @@
       "t": "Nossas notas sobre a janela do apresentador, impressão de apostila, opções de PDF e substituição de fontes referem-se ao app para Mac. Tentamos cada ação de colar uma vez no DeckCraft 0.20.0 na web, usando uma página web para preencher a área de transferência no Chromium headless em um Mac. Não testamos a colagem no app para Mac. Os menus somente em inglês referem-se ao DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
-      "h": "1f178504ca86",
-      "t": "O PowerPoint é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "8abc2355bd0b",
+      "t": "O PowerPoint é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:deckcraft:method[2][0]": {
       "h": "89b8ea548bc2",

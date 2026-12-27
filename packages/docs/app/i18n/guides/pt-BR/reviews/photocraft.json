@@ -121,8 +121,8 @@
       "t": "Em um plano anual nos EUA, o Photoshop custa $22.99 por mês sozinho ou $19.99 por mês com o Lightroom."
     },
     "rev:photocraft:method[1][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "O Photoshop é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a nota máxima em Geral."
+      "h": "3cbe3aa032c0",
+      "t": "O Photoshop é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:photocraft:method[2][0]": {
       "h": "930322083d34",

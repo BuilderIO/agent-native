@@ -145,8 +145,8 @@
       "t": "A maioria mostra uma única peça, e oito têm menos de 20 formas. Eles não mostram como um app lida com um conjunto completo de folhas de construção."
     },
     "rev:cadcraft:method[10][0]": {
-      "h": "2897d3d2e509",
-      "t": "O AutoCAD é a referência para seu próprio formato, então não o testamos separadamente. Ele recebe nota máxima em Geral."
+      "h": "d9e977e6fe57",
+      "t": "O AutoCAD é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:cadcraft:method[11][0]": {
       "h": "b05f22977fb7",

@@ -121,8 +121,8 @@
       "t": "Avec une formule annuelle US, Photoshop coûte $22.99 par mois seul ou $19.99 par mois avec Lightroom."
     },
     "rev:photocraft:method[1][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop sert de référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:photocraft:method[2][0]": {
       "h": "930322083d34",

@@ -12,7 +12,7 @@ export const figmaTrial: Trial = {
     extra: "Figma",
     other: "OpenPencil",
     sentence:
-      "Figma’s speed grade covers viewing in its signed-out online preview, including the network wait. FigCraft ran locally and keeps its grade from the separate editing test with OpenPencil and Agent-Native Design.",
+      "Figma’s and FigCraft’s speed grades cover viewing the same file, with Figma in its signed-out online preview, including the network wait. OpenPencil and Agent-Native Design were graded in a separate editing test.",
   },
   fullGroup: true,
   translatedNotes: ["speed.designAppsTimed"],
@@ -107,7 +107,8 @@ export const figmaViewingTrial: Trial = {
   gradeNotes: {
     Figma:
       "We timed viewing the same 59-page file in Figma’s signed-out online preview and in FigCraft on the test Mac. Figma’s opening time includes the network. Its signed-in editing times aren’t part of this grade.",
-    FigCraft: "FigCraft keeps its grade from the separate editing test.",
+    FigCraft:
+      "FigCraft’s grade covers viewing the same file as Figma, not editing. OpenPencil and Agent-Native Design were graded on editing.",
   },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/figcraft-openpencil/viewing.md",

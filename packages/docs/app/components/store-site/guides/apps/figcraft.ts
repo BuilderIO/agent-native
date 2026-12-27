@@ -137,7 +137,7 @@ export const figcraft: AppGuide = {
     "One user said FigCraft had replaced Figma for most of their work after a couple of months.",
   method: [
     [
-      "Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Figma is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We changed a heading in each design FigCraft’s 0.20.0 web edition could import. Figma opened every returned copy without repair, with the heading in place.",

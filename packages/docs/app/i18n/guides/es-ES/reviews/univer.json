@@ -93,8 +93,8 @@
       "t": "XLOOKUP y FILTER funcionaron, y cambiar una cantidad actualizó el total. El presupuesto muestra un depósito del 30% y el ejemplo de ventas muestra 22,574 en total y 9,698 en el Sur."
     },
     "rev:univer:method[2][0]": {
-      "h": "aa002ef2757e",
-      "t": "Excel es la referencia de su propio formato, así que no lo probamos por separado. En General recibe la puntuación máxima."
+      "h": "00cc0b0646ca",
+      "t": "Excel es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:univer:method[3][0]": {
       "h": "9e68834c0bef",

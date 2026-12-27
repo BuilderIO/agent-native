@@ -112,7 +112,7 @@ export const drawdb: AppGuide = {
       "We couldn’t verify whether dbdiagram.io can run on your own server, so we gave no point for that. Its Features grade is a C either way.",
     ],
     [
-      "dbdiagram.io is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "dbdiagram.io is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We used a script to turn 20 database designs from our own apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. In one design, a key made of three columns came back written on each column instead of on one line. dbdiagram.io still showed the same three key columns. We report the count without a letter because these files came from our script.",

@@ -220,7 +220,7 @@ export const solidcraft: AppGuide = {
       "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app.",
     ],
     [
-      "SOLIDWORKS gets full marks for its own format in the Overall grade. We didn’t test it separately.",
+      "SLDPRT is SOLIDWORKS’s own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "Each app’s user feedback sources are listed with its reports. SolidCraft’s bug tracker doesn’t count.",

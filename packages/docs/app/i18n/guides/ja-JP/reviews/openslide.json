@@ -85,16 +85,16 @@
       "t": "**エージェントを使う間はターミナルを開いたままにします。** この設定には Node.js が必要です。Agent-Native ならエージェントパネルを使わずにローカルで編集できます。"
     },
     "rev:openslide:method[0][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPointは自社形式の基準となるため、個別にはテストしていません。総合評価では満点として扱っています。"
+      "h": "8abc2355bd0b",
+      "t": "PowerPointは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
     },
     "rev:openslide:method[1][0]": {
       "h": "89b8ea548bc2",
       "t": "2026年12月23日に、PowerPoint for Mac 16.118でマクロ、フォント変更、配布資料の印刷を試しました。12月24日には、画像とグラフを追加しました。GoogleのPowerPointとの比較情報によると、SharePointまたはOneDrive上で複数人が一緒にプレゼンを編集できます。こちらでは実際に試していません。"
     },
     "rev:openslide:method[2][0]": {
-      "h": "8baa1ddd35dc",
-      "t": "PowerPoint ファイルを Open Slide にインポートする方法が見つからなかったため、互換性は 0 点とし、総合評価は D としました。逆方向については、Chrome で Agent-Native バージョンの Open Slide 2.6.0 からテキストのスライド 3 枚をエクスポートし、PowerPoint for Mac 16.118 でテキストの順序と改行を確認しました。画像のみのエクスポートはテストしていません。別途、Open Slide core 2.6.0 と CLI 2.0.1 で作成したスライド 6 枚のデッキが、修復プロンプトなしで PowerPoint for Mac 16.118 で開きました。Windows、アニメーション、動画は確認していません。"
+      "h": "1bb809cb436c",
+      "t": "PowerPoint ファイルを Open Slide にインポートする方法が見つからなかったため、互換性は 0 点とし、総合評価は C としました。逆方向については、Chrome で Agent-Native バージョンの Open Slide 2.6.0 からテキストのスライド 3 枚をエクスポートし、PowerPoint for Mac 16.118 でテキストの順序と改行を確認しました。画像のみのエクスポートはテストしていません。別途、Open Slide core 2.6.0 と CLI 2.0.1 で作成したスライド 6 枚のデッキが、修復プロンプトなしで PowerPoint for Mac 16.118 で開きました。Windows、アニメーション、動画は確認していません。"
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",

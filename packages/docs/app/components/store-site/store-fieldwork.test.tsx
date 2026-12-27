@@ -385,7 +385,8 @@ it("grades the three web editors together on the picture board", () => {
   ).toContain("560 pictures");
 });
 
-it.each(["miro", "lucidchart", "omnigraffle"])(
+// oracle-change: OmniGraffle now grades Excalidraw from the Mac test with both.
+it.each(["miro", "lucidchart"])(
   "keeps Excalidraw’s seating-chart speed on the %s guide",
   (slug) => {
     const guide = alternatives.find((page) => page.slug === slug);
@@ -444,27 +445,22 @@ it("uses all five and seven PDF rounds and retains the separate seating chart gr
   expect(old?.gradeNotes?.["draw.io"]).toContain("Without round one");
 });
 
-// oracle-change: The 1,600-table test adds dbdiagram.io and leaves the 2,000-table grades intact.
-it("keeps the saved diagram test separate from the ChartDB comparison", () => {
+// oracle-change: Both clocks in the 1,600-table test stopped before the page was usable.
+it("uses only the completed 2,000-table comparison for database diagrams", () => {
   const guide = alternatives.find((page) => page.slug === "dbdiagram-io");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(40.2091, 4);
-  const saved = fieldwork?.additionalTrials?.find((t) => t.apart);
-  assert(saved);
-  expect(speedScores(["dbdiagram.io", "drawDB"], saved)[1]?.score).toBeCloseTo(
-    70.1221,
-    4,
-  );
+  expect(originalScores.performance).toBeNull();
+  expect(fieldwork?.additionalTrials ?? []).toHaveLength(0);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   const summary = fieldwork?.trial?.summary;
-  expect(speed("drawdb")).toBeCloseTo(68.2928, 2);
+  expect(speed("drawdb")).toBeCloseTo(68.29, 2);
   expect(speed("chartdb")).toBeCloseTo(55.6566, 2);
   expect(summary).toContain(
     "ChartDB was quicker only after importing the SQL file",
   );
   expect(summary).toContain("Smaller diagrams may behave differently.");
-  expect(summary).toContain("We tested dbdiagram.io separately");
+  expect(summary).not.toContain("1,600");
 });
 
 // oracle-change: The Mac trial now grades Outlook and Thunderbird separately from MailCraft on Linux.
@@ -669,7 +665,8 @@ it("keeps Helio and openDAW MIDI grades separate from Live audio grades", () => 
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("Helio")).toBeCloseTo(100, 2);
-  expect(speed("openDAW")).toBeCloseTo(4.76, 2);
+  // oracle-change: openDAW takes its grade from the test with Ableton Live, the page’s own product.
+  expect(speed("openDAW")).toBeCloseTo(19.42, 2);
   expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
     3, 3,
   ]);
@@ -1242,6 +1239,18 @@ it("grades local terminal jobs in the guide and T3 Code review", () => {
 });
 
 // oracle-change: Zed completed the December 27 jobs, including the new duplicate removal test.
+it("scores standalone code-server separately from the embedded editor", () => {
+  const extra = storeFieldwork("en-US", "cursor")?.additionalTrials?.find(
+    (t) => t.apart,
+  );
+  assert(extra);
+  expect(
+    speedScores(["Cursor", "code-server"], extra).map((result) =>
+      result?.score.toFixed(2),
+    ),
+  ).toEqual(["100.00", "71.26"]);
+});
+
 it("grades the same three editors on both guides and keeps the original OSS result", () => {
   for (const slug of ["cursor", "vs-code"]) {
     const guide = alternatives.find((g) => g.slug === slug);
@@ -1549,8 +1558,8 @@ it("keeps the old database timings out of the archive and the guide", () => {
   assert.isDefined(data?.grid);
   // oracle-change: The guide has a new test of drawDB and ChartDB.
   expect(data.trial).toEqual(guideData("dbdiagram-io")?.trial);
-  // oracle-change: Only the new 1,600-table trial supplements the 2,000-table test.
-  expect(data.additionalTrials).toHaveLength(1);
+  // oracle-change: The withdrawn 1,600-table timings must stay out of the guide.
+  expect(data.additionalTrials).toBeUndefined();
   expect(data.additionalTrials).toEqual(
     guideData("dbdiagram-io")?.additionalTrials,
   );
@@ -1636,9 +1645,10 @@ it("grades GIMP on the Photoshop page using three Linux jobs", () => {
     [9444.14, 10925.34],
     [8929.38, 19123.57],
   ]);
+  // oracle-change: The Linux rounds stay on record. The table takes GIMP’s grade from the test with Photoshop.
   expect(rows.find((row) => row.app === "GIMP")?.performance).toBeCloseTo(
-    100.0,
-    3,
+    55.22,
+    2,
   );
   expect(fieldwork?.trial?.unranked).not.toBe(true);
 });
@@ -1668,13 +1678,15 @@ it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs"
     100.0,
     2,
   );
+  // oracle-change: PhotoCraft’s grade comes from the test with Photoshop.
   expect(rows.find((row) => row.app === "PhotoCraft")?.performance).toBeCloseTo(
-    74.66,
+    54.88,
     2,
   );
 });
 
-it("grades Photoshop in its own Mac test and keeps the GIMP and PhotoCraft grades", () => {
+// oracle-change: The table takes GIMP’s and PhotoCraft’s grades from the test with Photoshop.
+it("grades Photoshop, GIMP and PhotoCraft from their Mac test", () => {
   const guide = alternatives.find((page) => page.slug === "photoshop");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
@@ -1694,8 +1706,8 @@ it("grades Photoshop in its own Mac test and keeps the GIMP and PhotoCraft grade
   }
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("GIMP")).toBeCloseTo(100, 2);
-  expect(speed("PhotoCraft")).toBeCloseTo(74.66, 2);
+  expect(speed("GIMP")).toBeCloseTo(55.22, 2);
+  expect(speed("PhotoCraft")).toBeCloseTo(54.88, 2);
 });
 
 it("keeps launch and the excluded saves separate from the three-editor study", () => {
@@ -1818,14 +1830,17 @@ it.each([
   },
 );
 
-it("grades only the three apps that completed the dictation test", () => {
+// oracle-change: Wispr Flow completed all three recordings in a later session on the same Mac.
+it("grades four dictation apps including the later Wispr Flow session", () => {
   const trial = storeFieldwork("en-US", "wispr-flow")?.trial;
   assert(trial?.apart);
   expect(trial.runs.map((run) => run.app)).toEqual([
     "Handy",
     "Hex",
     "OpenWhispr",
+    "Wispr Flow",
   ]);
+  expect(trial.ownSession).toEqual(["Wispr Flow"]);
   const scores = speedScores(
     ["Handy", "Hex", "OpenWhispr", "Wispr Flow"],
     trial,
@@ -1833,7 +1848,7 @@ it("grades only the three apps that completed the dictation test", () => {
   expect(scores[0]?.score).toBe(100);
   expect(scores[1]?.score).toBeCloseTo(46.64, 2);
   expect(scores[2]?.score).toBeCloseTo(24.56, 2);
-  expect(scores[3]).toBeNull();
+  expect(scores[3]?.score).toBeCloseTo(57.31, 2);
 });
 
 // oracle-change: Superhuman now has its own paired trial. Gmail and Mail retain the Gmail retest.

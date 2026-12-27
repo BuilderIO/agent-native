@@ -101,8 +101,8 @@
       "t": "Layout, Wiedergabe und das Zurücksenden von Änderungen an Sibelius haben wir nicht geprüft."
     },
     "rev:musescore:method[3][0]": {
-      "h": "86d10a2b192c",
-      "t": "Sibelius ist der Maßstab für sein eigenes Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "53a9224f4e8f",
+      "t": "Sibelius ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:musescore:cred[0].text": {
       "h": "bdb8d51d21c7",

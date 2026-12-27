@@ -188,7 +188,7 @@ export const qcad: AppGuide = {
       "QCAD Community added an empty page tab to 14 of the 18 copies it saved and unused line types to 17. All 12 drawings that looked right in both apps had both changes.",
     ],
     [
-      "AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "AutoCAD is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "The Features grade compares QCAD Community with AutoCAD’s professional tools and gives every row equal weight. Five rows get half a point because QCAD sells those features in Professional: DWG files, copies along a path, dimension styles, sheet viewports and linked drawings.",

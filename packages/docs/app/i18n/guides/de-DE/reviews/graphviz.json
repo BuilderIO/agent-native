@@ -141,8 +141,8 @@
       "t": "Die Quellen für Nutzer-Feedback zu jeder App sind zusammen mit den jeweiligen Berichten aufgeführt."
     },
     "rev:graphviz:method[1][0]": {
-      "h": "846af92c55e6",
-      "t": "OmniGraffle dient als Referenz für sein eigenes Format, daher haben wir es nicht separat getestet. Bei „Gesamt“ erhält es die volle Punktzahl."
+      "h": "c1c50eeefd0e",
+      "t": "OmniGraffle ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:graphviz:method[2][0]": {
       "h": "ca04be4e0439",

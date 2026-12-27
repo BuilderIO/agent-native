@@ -105,8 +105,8 @@
       "t": "**在同一台 Mac 上，Compositor 导出全尺寸 PNG 的用时约为 PhotoCraft 的一半**。Compositor 打开和保存分层 PSD 也更快，每项任务快不到半秒。"
     },
     "rev:compositor:method[0][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop 是其自身格式的参考标准，因此我们没有单独测试它。在“总体”评分中，它按满分计算。"
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:compositor:method[1][0]": {
       "h": "642d5e7ac61a",

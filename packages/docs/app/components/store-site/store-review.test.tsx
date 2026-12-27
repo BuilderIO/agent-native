@@ -30,7 +30,8 @@ import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
 import { decodeHtml } from "./store-test-pages";
 
-it("counts all three reports in Compositor’s feedback grade", () => {
+// oracle-change: Two more comments report that Compositor wouldn’t open, so five reports count.
+it("counts all five reports in Compositor’s feedback grade", () => {
   const report = loader({
     params: { slug: "compositor" },
     request: new Request(
@@ -38,8 +39,8 @@ it("counts all three reports in Compositor’s feedback grade", () => {
     ),
   });
   assert("score" in report);
-  expect(report.score.feedbackCount).toBe(3);
-  expect(guideScore(report.score).values[4]).toBeCloseTo((100 * 2.5) / 3);
+  expect(report.score.feedbackCount).toBe(5);
+  expect(guideScore(report.score).values[4]).toBeCloseTo((100 * 2.5) / 5);
 });
 
 it.each(reviews)(

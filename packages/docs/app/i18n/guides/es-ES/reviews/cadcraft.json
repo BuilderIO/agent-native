@@ -145,8 +145,8 @@
       "t": "La mayoría muestra una sola pieza y ocho tienen menos de 20 formas. No muestran cómo gestiona una aplicación un conjunto completo de planos de construcción."
     },
     "rev:cadcraft:method[10][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la máxima puntuación."
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:cadcraft:method[11][0]": {
       "h": "b05f22977fb7",

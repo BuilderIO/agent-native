@@ -109,8 +109,8 @@
       "t": "drawDB 中虚构港口架构的导出对话框。"
     },
     "rev:drawdb:perf": {
-      "h": "f659e7eab512",
-      "t": "对于你经常重新查看的大型图表，**drawDB 能让我们在重新打开图表或重新排列表之后更快地投入工作。** ChartDB 只在导入 SQL 文件后更快。\n\n在 drawDB 中，图表显示得很快，但随后页面会冻结一会儿。我们的计时包含这段等待时间。\n\n较小的图表表现可能不同。我们另外用 1,600 张表单独测试了 dbdiagram.io 与 drawDB。"
+      "h": "9ef495e661ae",
+      "t": "对于你经常重新查看的大型图表，**drawDB 能让我们在重新打开图表或重新排列表之后更快地投入工作。** ChartDB 只在导入 SQL 文件后更快。\n\n在 drawDB 中，图表显示得很快，但随后页面会冻结一会儿。我们的计时包含这段等待时间。\n\n较小的图表表现可能不同。"
     },
     "rev:drawdb:method[0][0]": {
       "h": "7b8fafd1174b",
@@ -129,8 +129,8 @@
       "t": "我们无法确认 dbdiagram.io 是否能在您自己的服务器上运行，因此这项没有得分。无论如何，它的功能评分都是 C。"
     },
     "rev:drawdb:method[4][0]": {
-      "h": "d2b94b2babcd",
-      "t": "dbdiagram.io 是其自身格式的参考标准，因此我们没有单独测试。在总体评分中，它按满分计算。"
+      "h": "26db9a1188f3",
+      "t": "dbdiagram.io 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:drawdb:method[5][0]": {
       "h": "a6fef926528c",
@@ -579,6 +579,14 @@
     "rev:drawdb:note:no-account": {
       "h": "6a95c0482f3f",
       "t": "一位 dbdiagram.io 用户反馈，导出时需要登录。drawDB 无需账号即可保存 PNG。"
+    },
+    "gr:reviews/drawdb:dbdiagram.io:Performance.s": {
+      "h": "33f6d0997cc6",
+      "t": "我们正在重新测量 dbdiagram.io 的速度。第一次测试时，页面还不能使用，计时就已停止。"
+    },
+    "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未评分"
     }
   }
 }

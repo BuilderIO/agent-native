@@ -101,8 +101,8 @@
       "t": "**FigCraft fühlte sich bei einem großen Design deutlich schneller an**, besonders beim Öffnen einer schweren Datei oder beim gleichzeitigen Duplizieren von Dutzenden Objekten. OpenPencil brauchte länger zum Öffnen, und Agent-Native Design (das wir herstellen) pausierte beim Duplizieren am längsten.\n\n**Der Export eines großen PNG fühlte sich in allen drei schnell an**, mit wenig Unterschied zwischen ihnen. Agent-Native Design speichert Änderungen während des Zeichnens, während FigCraft und OpenPencil speichern, wenn Sie es tun."
     },
     "rev:openpencil:method[0][0]": {
-      "h": "30bef1721906",
-      "t": "Figma ist der Maßstab für das eigene Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "b075618d4baa",
+      "t": "Figma ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:openpencil:method[1][0]": {
       "h": "dbf546845db8",

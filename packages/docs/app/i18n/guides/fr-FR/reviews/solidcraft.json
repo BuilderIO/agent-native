@@ -97,8 +97,8 @@
       "t": "Nous avons enregistré la vue en coupe dans SolidCraft 0.62.0. L’image de l’export de maillage montre les options de la version 0.69.1. Les deux images proviennent de l’application web."
     },
     "rev:solidcraft:method[3][0]": {
-      "h": "992d40bf72fb",
-      "t": "SOLIDWORKS obtient la note maximale pour son propre format dans la note globale. Nous ne l’avons pas testé séparément."
+      "h": "9576d3bcdc23",
+      "t": "SLDPRT est le format propre à SOLIDWORKS : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:solidcraft:method[4][0]": {
       "h": "43fcab7af548",

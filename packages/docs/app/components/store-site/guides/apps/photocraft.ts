@@ -84,7 +84,7 @@ export const photocraft: AppGuide = {
       "On a yearly US plan, Photoshop costs $22.99 a month on its own or $19.99 a month with Lightroom.",
     ],
     [
-      "Photoshop is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Photoshop is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We planned to use 20 templates, but only 19 qualified for the test. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop.",

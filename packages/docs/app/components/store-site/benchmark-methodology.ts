@@ -90,13 +90,13 @@ export const methodSections: MethodSection[] = [
       {
         topic: "The original app",
         explanation:
-          "On its own page, the original app is the reference, free or paid. Without a measured result it counts as 100 toward Overall, with no letter or credit toward the percentage tested. Alternatives never get that credit.",
+          "On its own page, the original app is the reference, free or paid. When its files are its own and we haven’t graded them, Compatibility says Native, with no letter or number. Overall leaves it out, and the other grades share its weight. Alternatives are never Native.",
         sources: [],
       },
       {
         topic: "Exceptions",
         explanation:
-          "Arc gets no credit because it shut down on December 22, 2026. There’s nothing to bring over for TinyPNG, so Compatibility doesn’t apply.",
+          "Arc has no Overall because it shut down on December 22, 2026. There’s nothing to bring over for TinyPNG, so Compatibility doesn’t apply.",
         sources: [],
       },
       {

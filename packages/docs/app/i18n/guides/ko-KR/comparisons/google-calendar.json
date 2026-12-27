@@ -547,6 +547,14 @@
     "cmp:google-calendar:add[0].scope": {
       "h": "77bb340d2881",
       "t": "작업당 세 라운드 · 2026년 12월 27일"
+    },
+    "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
+      "h": "9dac0b175802",
+      "t": "이 등급은 같은 Mac에서 Agent-Native Calendar의 로컬 사본과 온라인 Google Calendar를 비교한 것입니다. 호스팅 버전은 포함하지 않습니다."
+    },
+    "cmp:google-calendar:speed[Agent-Native Calendar]": {
+      "h": "9dac0b175802",
+      "t": "이 등급은 같은 Mac에서 Agent-Native Calendar의 로컬 사본과 온라인 Google Calendar를 비교한 것입니다. 호스팅 버전은 포함하지 않습니다."
     }
   }
 }

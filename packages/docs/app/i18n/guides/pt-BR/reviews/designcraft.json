@@ -105,8 +105,8 @@
       "t": "Usamos o DesignCraft 0.22.0 para a web, a versão disponível aqui. Conferimos importação .indd e PDF/X com a ferramenta de linha de comando separada 0.23.0. Todos os quatro arquivos .indd abriram ali, mas cada um perdeu texto: sem as fontes originais, o texto não coube mais em 24 lugares em um folheto, e mesmo com as fontes e imagens originais, três quadros cortaram texto em um livreto de 28 páginas."
     },
     "rev:designcraft:method[1][0]": {
-      "h": "9a54990ef9e8",
-      "t": "O InDesign é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "efc4a616a151",
+      "t": "O InDesign é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:designcraft:method[2][0]": {
       "h": "c77a78296f3b",

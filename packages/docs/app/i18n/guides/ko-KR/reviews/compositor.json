@@ -105,8 +105,8 @@
       "t": "**Compositor는 같은 Mac에서 PhotoCraft가 걸린 시간의 약 절반 만에 전체 크기 PNG를 내보냈습니다.** Compositor는 layered PSD를 열고 저장하는 속도도 더 빨랐습니다. 작업당 차이로는 반 초 미만입니다."
     },
     "rev:compositor:method[0][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop은 자체 파일 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 등급은 만점으로 계산했습니다."
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:compositor:method[1][0]": {
       "h": "642d5e7ac61a",

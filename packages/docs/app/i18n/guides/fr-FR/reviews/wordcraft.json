@@ -137,8 +137,8 @@
       "t": "La note de WordCraft pour les Fonctionnalités est passée de B à C, car l’exportation PDF et la comparaison de deux brouillons sont désormais considérées comme partiellement disponibles. L’exportation PDF a fonctionné sur un document court dans l’application Mac, mais la version web ne nous a fourni aucun fichier. La comparaison de deux brouillons nécessite l’application de bureau WordCraft."
     },
     "rev:wordcraft:method[1][0]": {
-      "h": "c7ab263b670f",
-      "t": "Word sert de référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans la catégorie Global."
+      "h": "240adf17ba04",
+      "t": "Word sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:wordcraft:method[2][0]": {
       "h": "3a4b3f76cbc0",

@@ -578,12 +578,12 @@
       "t": "Délai entre l'arrêt de la dictée et l'affichage du texte"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "fc48a34a1427",
-      "t": "Handy a affiché le texte final en moins de 0.4 seconde après l'arrêt de l'enregistrement. Ces notes ne mesurent que la vitesse. Dans les trois tests du jardin, OpenWhispr a écrit « overlooking theoking the water » au lieu de « overlooking the water ». Nous n'avons pas pu nous connecter à Wispr Flow, donc aucune durée ni aucune note ne figure ici pour lui."
+      "h": "3db39b0f8b11",
+      "t": "Handy a affiché le texte final en moins de 0.4 seconde après l'arrêt de l'enregistrement. Wispr Flow a mis environ une demi-seconde pour la phrase courte et juste moins d'une seconde pour chaque passage plus long. La note de vitesse couvre uniquement l'attente du texte terminé après le relâchement du raccourci, sur trois enregistrements de longueurs différentes. Dans les trois tests du jardin, OpenWhispr a écrit “overlooking theoking the water” au lieu de “overlooking the water”. Handy, Hex et Wispr Flow ont obtenu les mots corrects dans les neuf essais chacun. OpenWhispr l'a fait dans quatre essais sur neuf."
     },
     "cmp:wispr-flow:trial.method": {
-      "h": "211ef8dfb718",
-      "t": "Nous avons fait passer les trois mêmes enregistrements synthétiques en anglais par un microphone virtuel sur un Mac à 48 kHz. Handy 0.10.3 et Hex 3.9.1 ont utilisé Parakeet Unified English. OpenWhispr 1.12.8 a utilisé Ribbon 1 avec le nettoyage désactivé. Nous avons lancé le chronomètre lorsque nous avons relâché la touche d'arrêt et nous nous sommes arrêtés à la première image à l'écran montrant le texte final dans un champ de texte vide. Nous avons aussi vérifié l'image précédente. Chaque application est passée en premier une fois. Nous avons retenu le temps médian des trois essais par enregistrement. Les enregistrements ont duré 2.822, 64.364 et 66.365 secondes. Le temps d'enregistrement n'est pas inclus."
+      "h": "2f7d6b75c00a",
+      "t": "Nous avons lu les mêmes trois enregistrements anglais synthétiques via un microphone virtuel sur un seul Mac à 48 kHz. Handy 0.10.3 et Hex 3.9.1 utilisaient Parakeet Unified English. OpenWhispr 1.12.8 utilisait Ribbon 1 avec le nettoyage désactivé. Nous avons démarré le chronomètre lorsque nous avons relâché la touche d'arrêt et nous nous sommes arrêtés à la première image d'écran affichant le texte final dans un champ de texte vide. Nous avons également vérifié l'image précédente. Handy, Hex et OpenWhispr sont chacun passés en premier une fois. Nous avons testé Wispr Flow 1.6.1959 plus tard sur le même Mac mini M4 avec les mêmes enregistrements. Le Mac était en ligne tout du long. Nous avons ignoré la ponctuation, la capitalisation, les espacements et les nombres écrits en chiffres lors de la vérification des mots. Nous avons utilisé la valeur médiane des trois temps par enregistrement. Les enregistrements duraient 2.822, 64.364 et 66.365 secondes. Le temps d'enregistrement est exclu."
     }
   }
 }

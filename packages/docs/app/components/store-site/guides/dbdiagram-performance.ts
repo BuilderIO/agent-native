@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "For a large diagram you revisit often, **drawDB got us back to work sooner after reopening it or rearranging tables.** ChartDB was quicker only after importing the SQL file.\n\nIn drawDB the diagram shows up fast, then the page freezes for a while. Our times include that wait.\n\nSmaller diagrams may behave differently. We tested dbdiagram.io separately against drawDB with 1,600 tables.";
+  "For a large diagram you revisit often, **drawDB got us back to work sooner after reopening it or rearranging tables.** ChartDB was quicker only after importing the SQL file.\n\nIn drawDB the diagram shows up fast, then the page freezes for a while. Our times include that wait.\n\nSmaller diagrams may behave differently.";
 const method =
   "We ran the public versions of drawDB 1.9.0 and ChartDB 1.21.0 locally from source. Get installs a slightly different version of drawDB. ChartDB’s website asks you to sign in during longer sessions. We disconnected the Mac from the internet and gave both apps the same made-up database of 2,000 tables, 7,999 columns and 1,999 links. We used Chrome 159 without a visible window on one Mac mini (M4, 10 cores, 16 GB of memory, macOS 27.0.1) on December 26, 2026. We used the middle of three times for each job and allowed a tenth of a second per job before deducting points.";
 const limits =
@@ -72,59 +72,4 @@ export const dbdiagramPerformance = {
   limits,
   scope,
   evidence: "How we timed it, and every run",
-};
-
-export const savedDiagramTrial: Trial = {
-  apart: true,
-  graded: true,
-  fullGroup: true,
-  platform: "mac",
-  scope: "1,600 tables · Three rounds on one Mac · December 27, 2026",
-  summary:
-    "dbdiagram.io imported the SQL file in 1.5 seconds, compared with 4.7 seconds for drawDB. drawDB was quicker to delete a table and reopen the diagram.",
-  method:
-    "We alternated which app went first on an M4 Mac and took the middle of three times. We timed import until all 1,600 tables appeared and deletion until 1,599 remained. In dbdiagram.io we waited for the sidebar to update. To reopen the project, we started each editor in a fresh browser. We used dbdiagram.io online and signed out, so we pasted the saved diagram back in. The local copy of drawDB restored its saved diagram automatically. Renaming took well under a second in both apps, so it didn’t count.",
-  gradeNotes: {
-    "dbdiagram.io":
-      "We tested dbdiagram.io online and signed out. We pasted the saved diagram back in, while drawDB ran locally and restored it automatically.",
-    drawDB:
-      "The main table uses drawDB’s separate test against ChartDB with 2,000 tables.",
-  },
-  source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/drawdb-chartdb/saved-diagram.md",
-  images: [],
-  runs: [
-    {
-      app: "dbdiagram.io",
-      tasks: [
-        {
-          task: "Import 1,600 tables from SQL",
-          ms: [1499, 1504, 1533],
-          rounds: [1, 2, 3],
-        },
-        { task: "Delete one table", ms: [3660, 3791, 3777], rounds: [1, 2, 3] },
-        {
-          task: "Open a saved diagram",
-          ms: [2811, 2830, 3176],
-          rounds: [1, 2, 3],
-        },
-      ],
-    },
-    {
-      app: "drawDB",
-      tasks: [
-        {
-          task: "Import 1,600 tables from SQL",
-          ms: [4592, 4652, 4655],
-          rounds: [1, 2, 3],
-        },
-        { task: "Delete one table", ms: [325, 317, 327], rounds: [1, 2, 3] },
-        {
-          task: "Open a saved diagram",
-          ms: [1535, 1529, 1537],
-          rounds: [1, 2, 3],
-        },
-      ],
-    },
-  ],
 };

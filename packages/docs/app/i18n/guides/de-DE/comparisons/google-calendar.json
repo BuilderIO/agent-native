@@ -547,6 +547,14 @@
     "cmp:google-calendar:add[0].scope": {
       "h": "77bb340d2881",
       "t": "Drei Runden pro Durchgang · 27. Dezember 2026"
+    },
+    "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
+      "h": "9dac0b175802",
+      "t": "Diese Note vergleicht eine lokale Kopie von Agent-Native Calendar mit Google Calendar online auf demselben Mac. Sie gilt nicht für die gehostete Version."
+    },
+    "cmp:google-calendar:speed[Agent-Native Calendar]": {
+      "h": "9dac0b175802",
+      "t": "Diese Note vergleicht eine lokale Kopie von Agent-Native Calendar mit Google Calendar online auf demselben Mac. Sie gilt nicht für die gehostete Version."
     }
   }
 }

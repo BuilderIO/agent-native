@@ -243,7 +243,7 @@ export const univer: AppGuide = {
       "XLOOKUP and FILTER worked, and changing a quantity updated the total. The quote shows a 30% deposit and the sales example shows 22,574 overall and 9,698 in the South.",
     ],
     [
-      "Excel is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Excel is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "Homebrew lists a new version of Excel for Mac in each of the 12 months we checked.",

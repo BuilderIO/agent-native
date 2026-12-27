@@ -109,8 +109,8 @@
       "t": "Boîte de dialogue d’exportation de drawDB pour un schéma portuaire fictif."
     },
     "rev:drawdb:perf": {
-      "h": "f659e7eab512",
-      "t": "Pour un grand diagramme que vous revisitez souvent, **drawDB nous a remis au travail plus tôt après la réouverture du diagramme ou la réorganisation des tables.** ChartDB n’a été plus rapide qu’après l’importation du fichier SQL.\n\nDans drawDB, le diagramme s’affiche vite, puis la page se fige un moment. Nos temps incluent cette attente.\n\nLes diagrammes plus petits peuvent se comporter différemment. Nous avons testé dbdiagram.io séparément face à drawDB avec 1,600 tables."
+      "h": "9ef495e661ae",
+      "t": "Pour un grand diagramme que vous revisitez souvent, **drawDB nous a remis au travail plus tôt après la réouverture du diagramme ou la réorganisation des tables.** ChartDB n’a été plus rapide qu’après l’importation du fichier SQL.\n\nDans drawDB, le diagramme s’affiche vite, puis la page se fige un moment. Nos temps incluent cette attente.\n\nLes diagrammes plus petits peuvent se comporter différemment."
     },
     "rev:drawdb:method[0][0]": {
       "h": "7b8fafd1174b",
@@ -129,8 +129,8 @@
       "t": "Nous n’avons pas pu vérifier si dbdiagram.io peut fonctionner sur votre propre serveur, donc nous ne lui avons attribué aucun point sur ce critère. Sa note en Fonctionnalités reste C dans les deux cas."
     },
     "rev:drawdb:method[4][0]": {
-      "h": "d2b94b2babcd",
-      "t": "dbdiagram.io sert de référence pour son propre format, donc nous ne l’avons pas testé séparément. Il obtient la note maximale en Global."
+      "h": "26db9a1188f3",
+      "t": "dbdiagram.io sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:drawdb:method[5][0]": {
       "h": "a6fef926528c",
@@ -579,6 +579,14 @@
     "rev:drawdb:note:no-account": {
       "h": "6a95c0482f3f",
       "t": "Un utilisateur de dbdiagram.io indique qu’il faut se connecter pour exporter. drawDB a enregistré un PNG sans compte."
+    },
+    "gr:reviews/drawdb:dbdiagram.io:Performance.s": {
+      "h": "33f6d0997cc6",
+      "t": "Nous chronométrons à nouveau dbdiagram.io. Lors de notre premier test, nous avons arrêté le chronomètre avant de pouvoir utiliser la page."
+    },
+    "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "Non noté"
     }
   }
 }

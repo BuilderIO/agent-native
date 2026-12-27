@@ -22,7 +22,7 @@ import {
   reviewOriginal,
   reviews,
 } from "./guides";
-import { comparedFiles, standardFor } from "./guides/formats";
+import { comparedFiles, nativeFor } from "./guides/formats";
 import { alternatives } from "./store-alternatives-data";
 import { options, priceGrade, prices } from "./store-comparison-sources";
 import { EvenIcon } from "./store-even-icon";
@@ -53,7 +53,6 @@ import {
   type RankingRows,
   rankApps,
   rankingNote,
-  referenceNote,
   unrankedNote,
   waitingFor,
   weightsText,
@@ -457,9 +456,11 @@ it("counts the twelve verified Office release months on guides and their reviews
       expect(product.overall?.toFixed(6) ?? null).toBe(
         withheld ? null : (sum / weight).toFixed(6),
       );
-      // oracle-change: The reference’s 100 counts toward Overall, but not as tested.
-      const assumed = product.cells.at(1)?.standard ? 20 : 0;
-      expect(withheld || product.measured === weight - assumed).toBe(true);
+      // oracle-change: Steve decided on December 27, 2026 that an original’s own format says Native, with no grade, and isn’t part of Overall.
+      const applies = product.cells.at(1)?.native ? 80 : 100;
+      expect(withheld || product.measured === (weight * 100) / applies).toBe(
+        true,
+      );
       // oracle-change: The original’s own file format isn’t enough without a Features grade.
       expect(
         originalValues({ ...originalScores, features: null }).overall,
@@ -748,7 +749,8 @@ it("shows the original’s speed beside an untimed alternative", () => {
       feedback: 60,
       development: 100,
       compares: true,
-      standard: "Its own format.",
+      // oracle-change: Steve decided on December 27, 2026 that the original’s own format says Native.
+      native: "Its own format.",
     },
     "reports",
   );
@@ -841,147 +843,159 @@ it("shows the original’s speed beside an untimed alternative", () => {
   expect(headers(web)).toContain("Overall");
 });
 
-it("shows A for the reference format without counting it as tested", async () => {
-  const scores = {
-    features: 80,
-    performance: 90,
-    feedback: 60,
-    development: 100,
-    compares: true,
-  };
-  // oracle-change: The original gets a score “so far” too, by the same rule.
-  expect(originalValues(scores)).toMatchObject({
-    // oracle-change: Performance and user feedback count now.
-    overall: expect.closeTo((80 * 40 + 90 * 20 + 100 * 10 + 60 * 10) / 80),
-    measured: 80,
-    pending: { waiting: ["Compatibility"] },
-  });
-  const standard = standardFor("photoshop", "Adobe Photoshop");
-  // oracle-change: The reason says the original’s Compatibility counts as 100 and that we didn’t test compatibility separately.
-  expect(standard).toBe(
-    "PSD is Photoshop’s own format, so we count its Compatibility as 100. We didn’t test compatibility separately.",
+// oracle-change: Steve decided on December 27, 2026 that an original’s own format says Native, with no grade, and isn’t part of Overall.
+const nativeScores = {
+  features: 80,
+  performance: 90,
+  feedback: 60,
+  development: 100,
+  compares: true,
+  native: nativeFor("solidworks", "SOLIDWORKS"),
+};
+
+it("shares Native’s weight among all the other grades", () => {
+  expect(nativeScores.native).toBe(
+    "SLDPRT is SOLIDWORKS’s own format, so there’s nothing to grade.",
   );
-  // It counts as 100, and the other grades are still needed for a letter.
-  const own = originalValues({ ...scores, standard });
-  expect(own.overall).toBeCloseTo(32 + 20 + 18 + 10 + 6);
+  const own = originalValues(nativeScores);
+  expect(own.overall).toBeCloseTo(
+    (80 * 40 + 90 * 20 + 100 * 10 + 60 * 10) / 80,
+  );
+  expect(own.measured).toBe(100);
   expect(own.pending).toBeUndefined();
-  // oracle-change: The assumed 100 isn’t a test result, so it isn’t part of the percentage tested.
-  expect(own.measured).toBe(80);
-  // A measured result takes its place, a zero included.
+  expect(own.cells.at(1)).toMatchObject({ value: null });
+  expect(own.cells.at(1)?.reason).toBeUndefined();
+  const lines = gradesMarkdown(own, Array(6).fill(true));
+  expect(lines[0]).toBe("- Overall · B · 82.5/100");
+  expect(lines).toContain("- Compatibility · Native. " + nativeScores.native);
+});
+
+it("still counts a missing performance grade beside Native", () => {
+  const own = originalValues({ ...nativeScores, performance: null });
+  expect(own.overall).toBeCloseTo((80 * 40 + 100 * 10 + 60 * 10) / 60);
+  expect(own.measured).toBe(75);
+  expect(own.pending?.waiting).toEqual(["Performance"]);
+  const lines = gradesMarkdown(own, Array(6).fill(true));
+  expect(lines[0]).toContain("75% tested. Performance isn’t graded.");
+  expect(lines[0]).not.toContain("Compatibility");
+  expect(originalValues({ ...nativeScores, features: null })).toMatchObject({
+    overall: null,
+    measured: undefined,
+  });
+});
+
+it("keeps an original’s measured file result", () => {
   for (const [passed, overall] of [
     [0, 66],
     [20, 86],
   ] as const) {
-    const measured = originalValues({
-      ...scores,
-      standard,
+    const own = originalValues({
+      ...nativeScores,
       compatibility: { passed, total: 20, label: "Files" },
     });
-    expect(measured.overall).toBeCloseTo(overall);
-    expect(measured.measured).toBe(100);
-    expect(measured.cells.at(1)?.standard).toBeUndefined();
+    expect(own.overall).toBeCloseTo(overall);
+    expect(own.measured).toBe(100);
+    expect(own.cells.at(1)?.value).toBe(passed * 5);
+    expect(own.cells.at(1)?.native).toBeUndefined();
   }
-  // Without a Features grade, the reference alone doesn’t make a score.
-  expect(originalValues({ ...scores, standard, features: null })).toMatchObject(
-    { overall: null, measured: undefined },
-  );
-  // oracle-change: Features and Compatibility suffice when Development is excluded.
-  expect(
-    originalValues({ ...scores, standard, development: null }).pending,
-  ).toBeUndefined();
-  expect(
-    originalValues({ ...scores, compares: false, development: null }),
-    // oracle-change: Where Compatibility doesn’t apply, its weight isn’t part of what we could test.
-  ).toMatchObject({
-    overall: expect.closeTo((80 * 40 + 90 * 20 + 60 * 10) / 70),
-    measured: 87.5,
-    pending: undefined,
-  });
-  const lines = gradesMarkdown(own, Array(6).fill(true));
-  expect(lines).toContain("- Compatibility · A · Reference app. " + standard);
-  expect(lines[0]).toBe("- Overall · B · 86/100 · 80% tested");
+});
 
+it("leaves a page where Compatibility doesn’t apply as it was", () => {
+  const own = originalValues({ ...nativeScores, compares: false });
+  expect(own.cells.at(1)).toMatchObject({ applies: false, value: null });
+  expect(own.cells.at(1)?.native).toBeUndefined();
+  expect(gradeText(own.cells.at(1) ?? { value: null })).toBe("Doesn’t apply");
+});
+
+it("never says Native for a product that shut down", () => {
+  expect(nativeFor("arc", "Arc")).toBeUndefined();
+  const gone = originalValues({ ...nativeScores, discontinued: true });
+  expect(gone.overall).toBeNull();
+  expect(gone.pending).toBeUndefined();
+  expect(gone.cells.at(1)?.native).toBeUndefined();
+});
+
+it("shows Native in gray, with its reason for screen readers too", async () => {
   const product = originalGrades(
-    "Photoshop",
-    "Photoshop",
+    "SOLIDWORKS",
+    "SOLIDWORKS",
     "",
-    { ...scores, standard },
+    nativeScores,
     "reports",
   );
-  // oracle-change: The column needs a graded alternative, so PhotoCraft joins the table.
   const products = [
     product,
     appGrades(app, "PhotoCraft", full, undefined, "reports"),
   ];
+  const column = gradeColumns.indexOf("Compatibility");
   const view = render(
     <GradeTable
       products={products}
       panels={(item) => gradePanels({ product: item, products })}
     />,
   );
-  const cell = cells(view, "Photoshop").at(
-    gradeColumns.indexOf("Compatibility"),
+  const cell = cells(view, "SOLIDWORKS").at(column);
+  expect(cell).toContain("Native. " + nativeScores.native);
+  expect(cell).not.toMatch(/\d+\/100|Not yet graded/);
+  const mark = view.getAllByText("Native", { exact: false }).at(0);
+  expect(mark?.closest("span")?.className).toContain("--b-text-secondary");
+  const overall = gradePanels({ product, products })[0]?.panel;
+  cleanup();
+  const panel = render(<>{overall}</>).container.textContent;
+  expect(panel).toContain("CompatibilityNative");
+  expect(panel).not.toContain("so the score can still change");
+  cleanup();
+  const preview = render(
+    <PreviewGrades product={product} products={products} />,
   );
-  // oracle-change: The reference A carries no measured number.
-  expect(cell).toContain("AReference app");
-  // oracle-change: Its panel says where the 100 comes from. The format is under the table.
-  expect(cell).toContain(
-    "PSD is Photoshop’s own format, so we count its Compatibility as 100. We didn’t test compatibility separately.",
-  );
-  expect(cells(view, "Photoshop").at(0)).toContain("80% tested");
+  expect(preview.container.textContent).toContain("Native");
   cleanup();
   // The guides’ table has no other panels, and still gives the reason.
   const guide = render(<GradeTable products={products} />);
-  expect(
-    cells(guide, "Photoshop").at(gradeColumns.indexOf("Compatibility")),
-  ).toContain(standard);
-  // “About these grades” says what the dash means, in every language and in Markdown.
-  const about = () => document.querySelector("details")?.textContent;
-  expect(about()).toContain(referenceNote);
-  expect(gradeNotesMarkdown(gradeCoverage(products))).toContain(referenceNote);
-  const other = products.slice(1);
-  expect(gradeNotesMarkdown(gradeCoverage(other))).not.toContain(referenceNote);
+  expect(cells(guide, "SOLIDWORKS").at(column)).toContain(nativeScores.native);
   cleanup();
   const french = render(<GradeTable products={products} />, "fr-FR");
-  expect(
-    await french.findByText(
-      /sert de référence pour la compatibilité.*ne compte pas dans le pourcentage testé/,
-    ),
-  ).toBe(document.querySelector("details p"));
+  expect(await french.findAllByText(/Format natif/)).not.toHaveLength(0);
+  expect(french.container.textContent).toContain(
+    "C’est le format propre à SOLIDWORKS",
+  );
+  expect(french.container.textContent).not.toContain(nativeScores.native);
+  expect(cells(french, "SOLIDWORKS").at(column)).toContain(
+    "SOLIDWORKS Compatibilité",
+  );
 });
 
 // oracle-change: Since December 26, free originals and originals with shared export formats qualify too.
-it("credits only the original row, including when the app is an alternative elsewhere", () => {
+it("says Native only on the original row, including when the app is an alternative elsewhere", () => {
   for (const guide of alternatives) {
     const { originalScores, rows } = guideScores(guide);
     for (const row of rows)
-      expect(appValues(guideScore(row)).cells.at(1)?.standard).toBeUndefined();
+      // oracle-change: Steve decided on December 27, 2026 that only an original’s own format says Native.
+      expect(appValues(guideScore(row)).cells.at(1)?.native).toBeUndefined();
     const cell = originalValues(originalScores).cells.at(1);
-    // oracle-change: Arc shut down before the migration check and gets no reference credit.
-    const reference =
-      // oracle-change: Skydive has no grades, including reference credit.
-      // oracle-change: Wispr Flow also has no reference credit.
+    // oracle-change: Arc shut down before the migration check and isn’t Native.
+    const native =
+      // oracle-change: Skydive has no grades, so it isn’t Native either.
+      // oracle-change: Wispr Flow isn’t Native.
       guide.slug !== "wispr-flow" &&
       guide.slug !== "openai-skydive" &&
       guide.slug !== "arc" &&
       guide.slug !== "tinypng" &&
       !cell?.fileResult;
-    const notice = expect.stringContaining(
-      "We didn’t test compatibility separately.",
-    );
-    expect(cell?.standard).toEqual(reference ? notice : undefined);
-    expect(!reference || cell?.value === 100).toBe(true);
+    const nativeReason = expect.stringContaining("nothing to grade.");
+    expect(cell?.native).toEqual(native ? nativeReason : undefined);
+    expect(!native || cell?.value === null).toBe(true);
   }
-  expect(standardFor("arc", "Arc")).toBeUndefined();
-  expect(standardFor("miro", "Miro")).toContain("Boards are Miro’s own");
-  expect(standardFor("tldraw", "tldraw")).toContain(".tldr");
+  expect(nativeFor("arc", "Arc")).toBeUndefined();
+  expect(nativeFor("miro", "Miro")).toContain("Boards are Miro’s own");
+  expect(nativeFor("tldraw", "tldraw")).toContain(".tldr");
   expect(comparedFiles.audition).toEqual({ format: "WAV", own: false });
-  expect(standardFor("after-effects", "Adobe After Effects")).toContain(
+  expect(nativeFor("after-effects", "Adobe After Effects")).toContain(
     "After Effects’ own format",
   );
-  // oracle-change: The same new ending, with Acrobat’s own reason.
-  expect(standardFor("acrobat", "Adobe Acrobat")).toMatch(
-    /^Adobe created PDF, .* We didn’t test compatibility separately\.$/,
+  // oracle-change: Steve decided on December 27, 2026 there’s nothing to grade, so Acrobat’s reason says that.
+  expect(nativeFor("acrobat", "Adobe Acrobat")).toBe(
+    "Adobe created PDF, so there’s nothing to grade.",
   );
 });
 
@@ -1036,8 +1050,9 @@ it("shares the weight of a missing grade among the grades an app has", () => {
   ).toContain(
     "/100 · 70% tested. Performance and user feedback aren’t graded. This score is a weighted average of its other grades.",
   );
+  // oracle-change: Steve decided on December 27, 2026 that the original says Native and gets no 100.
   expect(weightsText()).toMatch(
-    /^Features count for 40%, compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app needs a features grade to get a score\. Missing grades share their weight among the available grades\. The original app gets 100 for Compatibility on its own page when there’s no measured result\. That credit doesn’t count toward the percentage tested\. Ranked apps never get this credit\./,
+    /^Features count for 40%, compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app needs a features grade to get a score\. Missing grades share their weight among the available grades\. On its own page, the original app says Native for Compatibility when its files are its own and we haven’t graded them\. Overall then leaves Compatibility out\./,
   );
 });
 
@@ -1281,7 +1296,8 @@ it("explains every missing guide and review grade and clears the reason when a g
       ]) {
         for (const cell of [overallValue(product), ...product.cells]) {
           // oracle-change: Sources that disagree no longer withhold a letter, so no cell shows a count for it.
-          const needsReason = cell.value == null;
+          // oracle-change: Steve decided on December 27, 2026 that Native isn’t a missing grade, so it has no reason for one.
+          const needsReason = cell.value == null && !cell.native;
           expect(cell.reason !== undefined).toBe(needsReason);
           expect(Boolean(cell.reason?.status)).toBe(needsReason);
           expect(
@@ -1391,7 +1407,8 @@ it("shows Compatibility when only the original has a grade in it", () => {
     feedback: 60,
     development: 100,
     compares: true,
-    standard: "It made the format.",
+    // oracle-change: Steve decided on December 27, 2026 that the original’s own format says Native.
+    native: "It made the format.",
   });
   const app = graded({ slug: "miro" });
   const note = (from: typeof original) => gradeCoverage([from, app]).note;
@@ -1689,7 +1706,8 @@ it("grades an original from at least 10 results and shows its evidence once", ()
     originalScores,
     "reports",
   );
-  expect(product.cells.at(1)?.standard).toBeUndefined();
+  // oracle-change: Steve decided on December 27, 2026 that a measured result keeps its grade.
+  expect(product.cells.at(1)?.native).toBeUndefined();
   // oracle-change: Audition’s verified commercial release brings Overall to A.
   expect(gradesMarkdown(product, [true, false, true])).toEqual([
     "- Overall · A · 96.5/100",
@@ -1712,7 +1730,8 @@ it("grades an original from at least 10 results and shows its evidence once", ()
       ...originalScores,
       compatibility: { ...result, passed, total },
     }).cells.at(1)?.value;
-  expect(score(9, 9)).toBe(100); // Below the floor the original remains the reference.
+  // oracle-change: Steve decided on December 27, 2026 that below the floor the original is Native, not 100.
+  expect(score(9, 9)).toBeNull();
   expect(score(0, 10)).toBe(0);
   expect(score(10, 10)).toBe(100);
   expect(score(15, 20)).toBe(75);
@@ -1957,31 +1976,33 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 });
 
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
+  // oracle-change: A test with the page’s own product now grades the apps in it, and each note says so.
   const expectedBySlug: Record<string, string> = {
+    // oracle-change: Standalone code-server now has a separate result on Cursor.
+    cursor:
+      "The table compares Cursor with VS Code and Zed. The separate code-server result covers the standalone editor. VS Code (OSS) in the table runs inside Agent-Native.",
     // oracle-change: The OSS edition retains its separate December 24 test.
     "vs-code":
       "We graded VS Code, Cursor and Zed together on December 27. Only VS Code (OSS) keeps its grade from December 24, when we used different files and jobs.",
     "ableton-live":
-      "We timed Ableton Live against openDAW on a Mac with 16 audio tracks. openDAW keeps its grade from the MIDI test against Helio on Linux.",
-    // oracle-change: drawDB keeps its ChartDB grade and has a separate test with dbdiagram.io.
-    "dbdiagram-io":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. drawDB appears in both tests; its grade comes from the one with ChartDB.",
+      "Ableton Live’s and openDAW’s speed grades compare them on a Mac with 16 audio tracks. Helio’s grade compares it with openDAW on MIDI jobs on Linux.",
     dropbox:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Nextcloud was tested on Linux, Syncthing, Dropbox and Google Drive on a Mac. Syncthing ran in both, and its grade comes from the Mac.",
 
     // oracle-change: Open WebUI keeps the Jan result across both separate composer tests.
     // oracle-change: The Figma viewing result is distinct from the three editing grades.
     figma:
-      "Figma’s speed grade covers viewing in its signed-out online preview, including the network wait. FigCraft ran locally and keeps its grade from the separate editing test with OpenPencil and Agent-Native Design.",
+      "Figma’s and FigCraft’s speed grades cover viewing the same file, with Figma in its signed-out online preview, including the network wait. OpenPencil and Agent-Native Design were graded in a separate editing test.",
     chatgpt:
-      "Speed grades here come from three separate tests, so they can’t all be compared with each other. Open WebUI appears in more than one test; its grade comes from the one with Jan.",
+      "Speed grades here come from three separate tests, so they can’t all be compared with each other. Open WebUI appears in more than one test; its grade comes from the one with ChatGPT.",
     // oracle-change: The two new Mac tests keep the Linux photo and Cap editing grades separate.
     // oracle-change: The Google Calendar comparison now includes a second trial.
     "google-calendar":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Agent-Native Calendar appears in both tests; its grade comes from the one with Thunderbird.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Agent-Native Calendar appears in both tests; its grade comes from the one with Google Calendar.",
     "google-photos":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Ente Photos was tested on Linux, Google Photos and Immich on a Mac. Immich ran in both, and its grade comes from the Mac.",
-    loom: "Speed grades here come from three separate tests, so they can’t all be compared with each other. Agent-Native Clips appears in more than one test; its grade comes from the one with Cap.",
+    // oracle-change: Cap and Loom now have a separate recording comparison.
+    loom: "Loom’s table grade covers recording against Clips. Cap recorded locally, while Loom uploaded the video. Their head-to-head results appear separately.",
     amplitude:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Umami was tested on Linux, Amplitude and PostHog on a Mac. PostHog ran in both, and its grade comes from the Mac.",
     "after-effects":
@@ -2006,7 +2027,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Outlook and Thunderbird have grades from the Mac comparison. MailCraft’s grade comes from a separate Linux comparison with Thunderbird.",
     // oracle-change: OneNote was timed against NoteCraft on December 27, apart from the AFFiNE test.
     onenote:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. NoteCraft appears in both tests; its grade comes from the one with AFFiNE.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. NoteCraft appears in both tests; its grade comes from the one with Microsoft OneNote.",
     // oracle-change: Vikunja now uses the network trial against Todoist.
     todoist:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",
@@ -2029,7 +2050,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. DataGrip appears in both tests; its grade comes from the one with DBeaver.",
     // oracle-change: Photoshop now has a speed grade from its own Mac test with GIMP and PhotoCraft.
     photoshop:
-      "Photoshop’s speed grade comes from a separate Mac test, where GIMP and PhotoCraft each got a C. GIMP’s grade here comes from a Linux test, and PhotoCraft’s from the Mac test against Compositor.",
+      "Photoshop, GIMP and PhotoCraft’s speed grades compare the three on the same Mac. Compositor’s grade only compares it with PhotoCraft, so don’t set it beside theirs.",
   };
   const actualBySlug: Record<string, string> = {};
   for (const guide of alternatives) {
@@ -2038,6 +2059,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     const note = separateTests(
       fieldwork.trial,
       fieldwork.additionalTrials ?? [],
+      fieldwork.trial.timedAs?.[guide.name] ?? guide.name,
     )?.sentence;
     if (!note) continue;
     actualBySlug[guide.slug] = note;

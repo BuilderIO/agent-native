@@ -1636,6 +1636,11 @@ const enUS = {
     twoRecent: "We found two recent firsthand reports, too few for a grade.",
     mobileReports:
       "{{mobile}} of these {{total}} reports are about the iPhone and iPad app.",
+    newerOnComputer:
+      "The iPhone and iPad reports are the earlier ones. The newer ones are mostly about using it on a computer or the web.",
+    macLaunch:
+      "Both negative reports are from people whose Mac couldn’t open it (macOS Sequoia).",
+    alternativeToSince2023: "Its AlternativeTo reports are from 2023 on.",
     noneFound: "We found no firsthand reports to grade.",
     designSearch:
       "We found no recent firsthand reports from people outside the Agent-Native team.",
@@ -4584,9 +4589,8 @@ const enUS = {
     notYetGraded: "Not yet graded",
     noLongerAvailable: "No longer available",
     doesNotApply: "Doesn’t apply",
-    reference: "Reference app",
-    referenceNote:
-      "The original app sets the standard for compatibility, so it gets full credit in Overall. We didn’t test it separately, so it doesn’t count toward the percentage tested.",
+    native: "Native",
+    nativeNote: "This is {{app}}’s own format, so there’s nothing to grade.",
     borderline: "borderline",
     borderlineNote:
       "{{column}} ({{app}}): This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",

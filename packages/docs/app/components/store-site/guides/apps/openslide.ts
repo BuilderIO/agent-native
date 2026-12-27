@@ -76,13 +76,13 @@ export const openslide: AppGuide = {
     "Open Slide’s grades cover features, compatibility and development. The features grade gives partial credit for tasks that have limits or need a mod. The mods for skipping slides and printing handouts work in the Agent-Native version. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried importing one PowerPoint file in the Agent-Native version. We also pinned a comment to our own sample slide in a local build of the Agent-Native version. The other details about that version come from its source code. We checked the other features against the makers’ documentation and Open Slide’s code. Claude Code followed the slide-writing guide installed by Open Slide 2.6.0 with CLI 2.0.1. We inspected the exported PowerPoint file separately from the three-slide test. We didn’t use the built-in agent panel. For Development, we count how many of the last 12 full months had a dated release, starting with the first full month after launch for newer apps. Quotes come from Open Slide’s public issue list, where people go when something breaks, and don’t affect a grade.",
   method: [
     [
-      "PowerPoint is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "PowerPoint is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. Google’s comparison with PowerPoint confirms that people can edit a deck together on SharePoint or OneDrive. We didn’t try that ourselves.",
     ],
     [
-      "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a D overall. In the other direction, we exported three text slides from the Agent-Native version of Open Slide 2.6.0 in Chrome and checked text order and line breaks in PowerPoint for Mac 16.118. We didn’t test image-only export. Separately, a six-slide deck from Open Slide core 2.6.0 and CLI 2.0.1 opened in PowerPoint for Mac 16.118 without a repair prompt. We didn’t check Windows, animations or video.",
+      "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a C overall. In the other direction, we exported three text slides from the Agent-Native version of Open Slide 2.6.0 in Chrome and checked text order and line breaks in PowerPoint for Mac 16.118. We didn’t test image-only export. Separately, a six-slide deck from Open Slide core 2.6.0 and CLI 2.0.1 opened in PowerPoint for Mac 16.118 without a repair prompt. We didn’t check Windows, animations or video.",
     ],
     [
       "Homebrew lists a new version of PowerPoint for Mac in each of the 12 months we checked.",

@@ -134,7 +134,7 @@ export const openpencil: AppGuide = {
     "One person uses OpenPencil in place of Figma. Another found it slow for sketching.",
   method: [
     [
-      "Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Figma is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "Get installs the web app. We tried 21 designs in OpenPencil 0.18.0’s desktop app and saved 20 copies on the Mac. One design timed out on Linux, and we didn’t count its repeat.",

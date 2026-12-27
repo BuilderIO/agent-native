@@ -85,8 +85,8 @@
       "t": "在 EffectCraft 中開啟一部關於北極挪威的影片，左側為發光效果設定，雪河上方顯示標題，底部則是圖層列"
     },
     "rev:effectcraft:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "After Effects 是自家格式的參照標準，因此我們沒有另外測試。整體評分中，After Effects 視為滿分。"
+      "h": "9312a55f2b27",
+      "t": "After Effects 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:effectcraft:method[1][0]": {
       "h": "cb37f0c55a31",

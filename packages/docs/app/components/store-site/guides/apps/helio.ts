@@ -90,7 +90,7 @@ export const helio: AppGuide = {
     "**Choose Helio if you think in melodies and chords and want somewhere quiet to work them out**, if you use Linux, or if you’re curious about scales you’ve never played in. You’ll need another app to record vocals or guitar and mix the song.\n\nIt’s free, so it costs nothing to use it beside Ableton Live.\n\n**Stay with Ableton Live for audio recording, live performance or mixing.** If you want beats and built-in sounds without paying, openDAW is the better free choice.",
   method: [
     [
-      "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Ableton Live is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "Helio has no Development grade, because we couldn’t verify release dates for the versions on its change list.",

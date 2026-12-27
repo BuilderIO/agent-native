@@ -97,8 +97,8 @@
       "t": "Guardamos la vista de sección en SolidCraft 0.62.0. La imagen de exportación de malla muestra las opciones de 0.69.1. Ambas imágenes son de la aplicación web."
     },
     "rev:solidcraft:method[3][0]": {
-      "h": "992d40bf72fb",
-      "t": "SOLIDWORKS obtiene la nota máxima por su formato propio en la nota general. No lo probamos por separado."
+      "h": "9576d3bcdc23",
+      "t": "SLDPRT es el formato propio de SOLIDWORKS, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:solidcraft:method[4][0]": {
       "h": "43fcab7af548",

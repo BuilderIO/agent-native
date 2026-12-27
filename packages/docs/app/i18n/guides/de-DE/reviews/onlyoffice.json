@@ -121,8 +121,8 @@
       "t": "In einem separaten Satz gespeicherter Dokumente verloren einige ausgeblendete Kommentare ihre Verknüpfung zur Seite."
     },
     "rev:onlyoffice:method[5][0]": {
-      "h": "c7ab263b670f",
-      "t": "Word ist der Maßstab für das eigene Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "240adf17ba04",
+      "t": "Word ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:onlyoffice:method[6][0]": {
       "h": "a17698e92bf3",

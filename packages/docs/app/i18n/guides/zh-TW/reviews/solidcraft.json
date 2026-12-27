@@ -97,8 +97,8 @@
       "t": "我們在 SolidCraft 0.62.0 中儲存了剖面視圖。網格匯出圖片顯示的是 0.69.1 中的選項。兩張圖片都來自網頁版應用程式。"
     },
     "rev:solidcraft:method[3][0]": {
-      "h": "992d40bf72fb",
-      "t": "SOLIDWORKS 在「整體」評分中，其原生格式獲得滿分。我們沒有另外測試這項目。"
+      "h": "9576d3bcdc23",
+      "t": "SLDPRT 是 SOLIDWORKS 自己的格式，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:solidcraft:method[4][0]": {
       "h": "43fcab7af548",

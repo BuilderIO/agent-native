@@ -85,16 +85,16 @@
       "t": "**Lassen Sie ein Terminal geöffnet, während Sie mit einem Agent arbeiten.** Für diese Einrichtung benötigen Sie Node.js. Mit Agent-Native können Sie lokal ohne Agent-Bereich bearbeiten."
     },
     "rev:openslide:method[0][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPoint ist der Maßstab für das eigene Dateiformat. Deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:openslide:method[1][0]": {
       "h": "89b8ea548bc2",
       "t": "Am 23. Dezember 2026 haben wir Makros, das Ändern einer Schriftart und das Drucken von Handouts in PowerPoint für Mac 16.118 ausprobiert. Am 24. Dezember haben wir dort ein Bild und ein Diagramm hinzugefügt. Googles Vergleich mit PowerPoint bestätigt, dass mehrere Personen eine Präsentation gemeinsam auf SharePoint oder OneDrive bearbeiten können. Wir haben das nicht selbst ausprobiert."
     },
     "rev:openslide:method[2][0]": {
-      "h": "8baa1ddd35dc",
-      "t": "Wir fanden keine Möglichkeit, PowerPoint-Dateien in Open Slide zu importieren, daher gaben wir null Punkte für Kompatibilität und insgesamt eine D. In die andere Richtung exportierten wir drei Textfolien aus der Agent-Native-Version von Open Slide 2.6.0 in Chrome und prüften Textreihenfolge und Zeilenumbrüche in PowerPoint für Mac 16.118. Den Export reiner Bilder testeten wir nicht. Separat öffnete sich eine Präsentation mit sechs Folien aus Open Slide Core 2.6.0 und CLI 2.0.1 in PowerPoint für Mac 16.118 ohne Reparaturhinweis. Windows, Animationen und Video prüften wir nicht."
+      "h": "1bb809cb436c",
+      "t": "Wir fanden keine Möglichkeit, PowerPoint-Dateien in Open Slide zu importieren, daher gaben wir null Punkte für Kompatibilität und insgesamt eine C. In die andere Richtung exportierten wir drei Textfolien aus der Agent-Native-Version von Open Slide 2.6.0 in Chrome und prüften Textreihenfolge und Zeilenumbrüche in PowerPoint für Mac 16.118. Den Export reiner Bilder testeten wir nicht. Separat öffnete sich eine Präsentation mit sechs Folien aus Open Slide Core 2.6.0 und CLI 2.0.1 in PowerPoint für Mac 16.118 ohne Reparaturhinweis. Windows, Animationen und Video prüften wir nicht."
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",

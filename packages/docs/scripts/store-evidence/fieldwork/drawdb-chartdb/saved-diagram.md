@@ -1,6 +1,8 @@
-# Reopening a diagram with 1,600 tables
+# Reopening a diagram with 1,600 tables (not used)
 
-On December 27, 2026 we ran three rounds on an M4 Mac, alternating the first app. Times are milliseconds in round order. The middle time counts for each job.
+We excluded every time and grade from this test. Both clocks stopped before the pages were ready to use. In dbdiagram.io, the sidebar listed all the tables while the diagram was still being drawn.
+
+On December 27, 2026 we ran three rounds on an M4 Mac, alternating the first app. Times are milliseconds in round order. We originally used the middle time for each job.
 
 | Job                          | dbdiagram.io     | drawDB           |
 | ---------------------------- | ---------------- | ---------------- |

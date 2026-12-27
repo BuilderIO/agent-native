@@ -193,7 +193,7 @@ export const hyperframes: AppGuide = {
   studies: {},
   method: [
     [
-      "After Effects is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "After Effects is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We checked HyperFrames features against its documentation and source code. We rendered short MP4s with its command-line tool and tried MP4 export twice in the editor Get installs, version 0.10.42, on a Mac. Both tries failed because it couldn’t find Chrome or download its own copy.",

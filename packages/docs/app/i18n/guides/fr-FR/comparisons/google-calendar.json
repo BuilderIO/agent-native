@@ -547,6 +547,14 @@
     "cmp:google-calendar:add[0].scope": {
       "h": "77bb340d2881",
       "t": "Trois séries par tâche · 27 décembre 2026"
+    },
+    "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
+      "h": "9dac0b175802",
+      "t": "Cette note compare une copie locale d’Agent-Native Calendar à Google Calendar en ligne, sur le même Mac. Elle ne porte pas sur la version hébergée."
+    },
+    "cmp:google-calendar:speed[Agent-Native Calendar]": {
+      "h": "9dac0b175802",
+      "t": "Cette note compare une copie locale d’Agent-Native Calendar à Google Calendar en ligne, sur le même Mac. Elle ne porte pas sur la version hébergée."
     }
   }
 }

@@ -109,8 +109,8 @@
       "t": "Janela de exportação do drawDB para um esquema fictício de porto."
     },
     "rev:drawdb:perf": {
-      "h": "f659e7eab512",
-      "t": "Para um diagrama grande que você revisita com frequência, **o drawDB nos fez voltar ao trabalho mais rápido depois de reabri-lo ou reorganizar as tabelas.** O ChartDB foi mais rápido apenas ao importar o arquivo SQL.\n\nNo drawDB o diagrama aparece rápido, e então a página congela por um tempo. Nossos tempos incluem essa espera.\n\nDiagramas menores podem se comportar de forma diferente. Testamos o dbdiagram.io separadamente contra o drawDB com 1,600 tabelas."
+      "h": "9ef495e661ae",
+      "t": "Para um diagrama grande que você revisita com frequência, **o drawDB nos fez voltar ao trabalho mais rápido depois de reabri-lo ou reorganizar as tabelas.** O ChartDB foi mais rápido apenas ao importar o arquivo SQL.\n\nNo drawDB o diagrama aparece rápido, e então a página congela por um tempo. Nossos tempos incluem essa espera.\n\nDiagramas menores podem se comportar de forma diferente."
     },
     "rev:drawdb:method[0][0]": {
       "h": "7b8fafd1174b",
@@ -129,8 +129,8 @@
       "t": "Não conseguimos verificar se dbdiagram.io pode ser executado no seu próprio servidor, então não demos ponto por isso. A nota de Recursos continua C de qualquer forma."
     },
     "rev:drawdb:method[4][0]": {
-      "h": "d2b94b2babcd",
-      "t": "O dbdiagram.io é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "26db9a1188f3",
+      "t": "O dbdiagram.io é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:drawdb:method[5][0]": {
       "h": "a6fef926528c",
@@ -579,6 +579,14 @@
     "rev:drawdb:note:no-account": {
       "h": "6a95c0482f3f",
       "t": "Uma pessoa usuária do dbdiagram.io relata que precisou fazer login para exportar. O drawDB salvou um PNG sem conta."
+    },
+    "gr:reviews/drawdb:dbdiagram.io:Performance.s": {
+      "h": "33f6d0997cc6",
+      "t": "Estamos medindo novamente os tempos do dbdiagram.io. No primeiro teste, paramos o cronômetro antes de a página estar pronta para uso."
+    },
+    "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "Não avaliado"
     }
   }
 }

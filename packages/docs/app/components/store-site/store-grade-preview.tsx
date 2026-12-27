@@ -22,7 +22,7 @@ import {
 } from "./store-development-chart";
 import { matchedTasks, type Trial } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
-import { Grade, referenceApp } from "./store-grade";
+import { Grade, Native } from "./store-grade";
 import {
   columnTextKeys,
   gradeTextCopy,
@@ -591,7 +591,7 @@ type Graded = GradeValue & {
   sample?: string | undefined;
   label: string;
   value: number | null;
-  standard?: string | undefined;
+  native?: string | undefined;
 };
 
 function OverallPanel({
@@ -640,7 +640,7 @@ function OverallPanel({
               {
                 label,
                 value,
-                standard,
+                native,
                 reason,
                 sample,
                 count,
@@ -660,7 +660,16 @@ function OverallPanel({
                     })}
                 </td>
                 <td className="py-1 ps-3 text-end">
-                  {value === null ? (
+                  {native ? (
+                    <Native
+                      label={textCopy?.native}
+                      note={
+                        english
+                          ? native
+                          : t("grades.nativeNote", { app: product.name })
+                      }
+                    />
+                  ) : value === null ? (
                     gradeText(
                       {
                         value,
@@ -670,11 +679,7 @@ function OverallPanel({
                       textCopy,
                     )
                   ) : (
-                    <Grade
-                      value={value}
-                      field={label}
-                      reference={standard && referenceApp}
-                    />
+                    <Grade value={value} field={label} />
                   )}
                   {label === "User feedback" && count != null && (
                     <span className="block text-xs">
@@ -739,7 +744,7 @@ export function gradePanels({
             value: cell.value ?? null,
             hiddenPerformance: cell.hiddenPerformance,
             reason: cell.reason,
-            standard: cell.standard,
+            native: cell.native,
             range: cell.range,
             note: cell.value == null ? undefined : cell.note,
             tally: fileTally(cell),
@@ -763,28 +768,28 @@ export function gradePanels({
     ),
     Compatibility: (
       <p className={line}>
-        {compatibility?.instead
-          ? compatibility.instead + "."
-          : compatibility?.separate
-            ? compatibility.note
-            : compatibility?.total
-              ? [
-                  (
-                    (compatibility.openingOnly
-                      ? "{{passed}} of {{total}} files, opening only."
-                      : fileTests[row?.slug ?? ""]) ??
-                    compatibility.label + ": {{passed}} of {{total}}."
-                  )
-                    .replace("{{passed}}", String(compatibility.passed))
-                    .replace("{{total}}", String(compatibility.total)),
-                  tested && copy.tested.replace("{{format}}", tested),
-                  compatibility.detail,
-                  "A grade needs 10 files with clear results. Small samples are less certain.",
-                ]
-                  .filter(Boolean)
-                  .join(" ")
-              : files?.standard
-                ? files.standard
+        {files?.native
+          ? files.native
+          : compatibility?.instead
+            ? compatibility.instead + "."
+            : compatibility?.separate
+              ? compatibility.note
+              : compatibility?.total
+                ? [
+                    (
+                      (compatibility.openingOnly
+                        ? "{{passed}} of {{total}} files, opening only."
+                        : fileTests[row?.slug ?? ""]) ??
+                      compatibility.label + ": {{passed}} of {{total}}."
+                    )
+                      .replace("{{passed}}", String(compatibility.passed))
+                      .replace("{{total}}", String(compatibility.total)),
+                    tested && copy.tested.replace("{{format}}", tested),
+                    compatibility.detail,
+                    "A grade needs 10 files with clear results. Small samples are less certain.",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")
                 : (files?.note ??
                   compatibility?.note ??
                   about(product.id ? copy.noFiles : copy.untested, product))}
@@ -805,7 +810,7 @@ export function gradePanels({
       label: gradeColumns.at(0) ?? "",
       value: product.overall,
       reason: product.overallReason,
-      standard: undefined,
+      native: undefined,
       range: undefined,
       note: undefined,
       count: undefined,
@@ -819,7 +824,7 @@ export function gradePanels({
       ({
         label,
         value,
-        standard,
+        native,
         range,
         note,
         count,
@@ -837,7 +842,7 @@ export function gradePanels({
         return {
           label,
           value,
-          standard,
+          native,
           range,
           note,
           count,
@@ -881,8 +886,8 @@ export function gradePanels({
 export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
   const t = useT();
   const { shown } = gradeCoverage(props.products);
-  const graded = gradePanels(props).filter(({ label, value, count }) =>
-    value === null
+  const graded = gradePanels(props).filter(({ label, value, count, native }) =>
+    value === null && !native
       ? (label === "User feedback" && count != null) ||
         (props.product.ungraded && label === "Overall")
       : shown[gradeColumns.findIndex((grade) => grade === label)],
@@ -902,7 +907,7 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
           ({
             label,
             value,
-            standard,
+            native,
             reason,
             sample,
             count,
@@ -923,16 +928,14 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
                 {label}
               </span>
               <span className="mt-0.5 flex min-h-7 items-center">
-                {value === null ? (
+                {native ? (
+                  <Native note={native} />
+                ) : value === null ? (
                   <span className={"text-xs " + muted}>
                     {gradeText({ value, reason })}
                   </span>
                 ) : (
-                  <Grade
-                    value={value}
-                    field={label}
-                    reference={standard && referenceApp}
-                  />
+                  <Grade value={value} field={label} />
                 )}
               </span>
               {label === "User feedback" && count != null ? (
