@@ -48,7 +48,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "**Univer can put an editable price list beside a quote on your website.** In our furniture example the items total $3,140, with a 30% deposit of $942.",
+            "**Univer can put an editable price list beside a quote on your website.** Show customers the deposit alongside the total, like $942 down on a $3,140 order.",
           ],
         },
         {
@@ -64,7 +64,7 @@ export const univer: AppGuide = {
         },
         {
           text: [
-            "A developer still needs to add storage. The Send quote button belongs to our example page, and we didn’t try sending anything.",
+            "Your developer supplies storage and the Send quote button. We didn’t try sending a quote.",
           ],
         },
         {
@@ -137,7 +137,7 @@ export const univer: AppGuide = {
         },
         {
           text: [
-            "In a separate check, XLOOKUP and FILTER worked, and changing a quantity updated the total. Check Univer’s list if you depend on a particular Excel function.",
+            "You can look up a price with XLOOKUP or narrow a list with FILTER. Check Univer’s list before relying on a particular Excel function.",
           ],
         },
       ],
@@ -157,7 +157,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "**Color bars make large orders stand out.** The same sheet shows 22,574 in sales overall and 9,698 in the South.",
+            "**Color bars make large orders stand out.** Compare a region’s sales with the overall total without switching sheets.",
           ],
         },
         {
@@ -173,7 +173,7 @@ export const univer: AppGuide = {
         },
         {
           text: [
-            "A region filter narrows the list to the orders behind the figures. Here, just three sales in the West remain in view.",
+            "Filter by region to see which orders make up its total. Choosing West leaves just the three matching sales in view.",
           ],
         },
         {
@@ -238,6 +238,9 @@ export const univer: AppGuide = {
   method: [
     [
       "The phone report concerns Univer 1.0.4. The embedded page looks different from the version offered in Apps & Mods. All nine formulas in the separate check gave the expected results.",
+    ],
+    [
+      "XLOOKUP and FILTER worked, and changing a quantity updated the total. The quote shows a 30% deposit and the sales example shows 22,574 overall and 9,698 in the South.",
     ],
     [
       "Excel is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",

@@ -68,7 +68,7 @@ export const dbeaver: AppGuide = {
           app: "Saved SQL files",
           cells: [
             { status: "verified", text: "10 of 10 opened" },
-            "DBeaver opened all ten files in editor tabs. We didn’t connect to a database or run the SQL.",
+            "DBeaver opened all ten files. We didn’t connect to a database or run the SQL.",
           ],
         },
         {

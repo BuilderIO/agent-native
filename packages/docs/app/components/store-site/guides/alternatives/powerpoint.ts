@@ -135,7 +135,7 @@ export const powerpointAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**The show itself is the weak spot.** People have reported video that won’t start, a space bar that stops moving the slides on, and private notes visible in a shared screen. Rehearse on the computer you’ll present from.",
-          "**Check headings and symbols before presenting.** In DeckCraft’s web editor, some text wrapped onto an extra line and some symbols appeared as empty boxes.",
+          "**Check headings and symbols before presenting.** Some text wrapped onto an extra line and some symbols showed as empty boxes in the web editor, so rehearse on the presenting computer.",
         ],
         quotes: [
           {
@@ -300,7 +300,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     "google-slides": {
       intro:
-        "**Google Slides lets a team edit one presentation in a browser.** It opened every PowerPoint file we tried, but we didn’t check the layout or send edits back.",
+        "**Google Slides lets a team edit one presentation in a browser.** It opened every PowerPoint file we tried, but layout and round-trip edits are unchecked, so don’t rely on it for a faithful transfer.",
       review: {
         intro:
           "Choose Slides if you want to review a deck together instead of passing copies around.",
@@ -363,7 +363,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "12 of 19 passed" },
             { status: "partial", text: "Opens, with losses" },
-            "In DeckCraft’s web editor, 12 of 19 decks looked right on the slides we checked. Back in PowerPoint, all 19 kept our edit and 18 looked right. Old .ppt files **lose animations, sound and video** in DeckCraft.",
+            "**Most decks come back changed somewhere.** In DeckCraft, 12 of 19 looked right. Back in PowerPoint, every file kept your edit and 18 looked right, so check the copy before sending. Old .ppt files **lose animations, sound and video** in DeckCraft.",
           ],
         },
         {
@@ -386,7 +386,7 @@ export const powerpointAlternatives: AlternativesGuide = {
       caption:
         "DeckCraft’s web edition cannot use your computer’s fonts. In a separate check of 26 decks, speaker notes matched in all 26 and words in 25.",
     },
-    body: "**Open the deck and check line breaks and symbols before presenting.** DeckCraft opened our files, but some slides looked different, and Open Slide can’t import a PowerPoint deck.\n\nGoogle Slides opened every file in a separate set. We checked only that we could reach the last slide, so the grade says nothing about layout or how edits look back in PowerPoint.",
+    body: "**Check DeckCraft’s saved copy in PowerPoint before presenting.** Some slides looked different after opening, and Open Slide can’t import a PowerPoint deck at all.\n\n**Google Slides opened every file, but layout was not graded.** Only reaching the last slide was checked, so the grade says nothing about how slides look or how edits come back in PowerPoint.",
     evidence: {
       label: "DeckCraft’s documentation",
       href: "https://github.com/storytold/deckcraft#readme",
