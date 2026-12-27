@@ -13,11 +13,10 @@ export const vectorcraft: AppGuide = {
     "VectorCraft is a free drawing app for logos, icons and lettering. **How much of the drawing stays editable** when a client opens it in Illustrator?",
   description:
     "VectorCraft is a free, open-source drawing app with Illustrator’s layout, tools and shortcuts for logos, icons, posters and maps. Its makers say it opens many .ai files, but layers and live effects may not survive saving back to .ai.",
-  edition:
-    "Tested December 2026 · VectorCraft 0.25.3, the web edition Get installs",
+  edition: "Reviewed December 2026 · Alpha",
   choice: "A free, open-source alternative to Illustrator",
   reason:
-    "VectorCraft puts the tools, panels and shortcuts where an Illustrator user expects them, and its makers say it opens many .ai files.",
+    "VectorCraft puts the tools, panels and shortcuts where an Illustrator user expects them, and it opens many .ai files.",
   window: {
     src: "/store-preview/guides/illustrator/vectorcraft-sail-clip.webp",
     alt: "A sailboat drawing in VectorCraft, with anchor points on the green sail and panels on the right",
@@ -55,13 +54,13 @@ export const vectorcraft: AppGuide = {
   comparison: "Features",
   notes: {
     "open-ai-files":
-      "VectorCraft’s makers say it opens many .ai files. Some brushes and effects become plain shapes.",
+      "VectorCraft opens many .ai files. Some brushes and effects become plain shapes.",
     "save-an-ai-file-someone-else-can-edit":
-      "VectorCraft’s makers warn that layers and live effects can change when you save as .ai.",
+      "Layers and live effects can change when you save as .ai.",
     "combine-and-cut-shapes":
       "Use Pathfinder to join shapes or cut one out of another.",
     "several-artboards-in-one-file":
-      "VectorCraft’s makers list support for several artboards in one document.",
+      "You can keep several artboards in one document.",
     "turn-a-picture-into-vector-shapes":
       "Use Image Trace, then choose Expand to edit individual shapes.",
     "text-styles-you-can-reuse":
@@ -81,7 +80,7 @@ export const vectorcraft: AppGuide = {
     gradients: "VectorCraft offers linear and radial gradients.",
   },
   tradeoff:
-    "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has **no review links for clients** and can't draw from a written description.",
+    "**You can draw a whole set of logos in one file** with multiple artboards, gradient mesh and image tracing. VectorCraft has no client review links and can’t draw from a written description.",
   performance: illustratorPerformance.summary,
   compatibility: {
     heading: "Will your Illustrator files open in VectorCraft?",
@@ -95,14 +94,14 @@ export const vectorcraft: AppGuide = {
           app: "Illustrator file (.ai)",
           cells: [
             { status: "partial", text: "Opens many, say its makers" },
-            "VectorCraft’s makers say it opens .ai files, but some brushes and effects turn into plain shapes.",
+            "VectorCraft opens .ai files, but some brushes and effects turn into plain shapes.",
           ],
         },
         {
           app: "VectorCraft file saved back as .ai",
           cells: [
             { status: "partial", text: "Layers/effects may change" },
-            "VectorCraft’s makers warn that **layers and live effects can change** when you save as .ai.",
+            "**Layers and live effects can change** when you save as .ai.",
           ],
         },
         {
@@ -148,7 +147,7 @@ export const vectorcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**VectorCraft is the better choice for building a new logo from shapes.** The pieces stay separate until you use Pathfinder to join them or cut one from another, a step SVG-Edit can’t do.",
+            "**You can build a logo from simple shapes and still adjust the pieces.** The pieces stay separate until you use Pathfinder to join them or cut one from another, a step SVG-Edit can’t do.",
           ],
         },
         {
@@ -205,37 +204,37 @@ export const vectorcraft: AppGuide = {
   questions: [
     [
       "Can a developer automate a drawing?",
-      "VectorCraft’s separate command-line app includes an MCP server so an AI assistant can draw and inspect artwork. We checked the code without running the server.",
+      "**An AI assistant can draw and inspect artwork** through the MCP server in VectorCraft’s separate command-line app. We checked the code without running the server.",
       "MCP server code",
       "https://github.com/storytold/vectorcraft/blob/c390b247d77ec5ee50ac5e2bde6acb41c7fa8b9d/crates/mcp/src/lib.rs",
     ],
     [
       "Can VectorCraft open my .ai files?",
-      "VectorCraft’s makers list .ai support. Some brushes and effects turn into plain shapes, so keep your originals.",
+      "**Many .ai files open, but keep your originals.** Some brushes and effects turn into plain shapes.",
       "VectorCraft's supported formats",
       "https://github.com/storytold/vectorcraft#readme",
     ],
     [
       "Can I send a VectorCraft file to someone with Illustrator?",
-      "Send a PDF for viewing or printing, or check an SVG in Illustrator before sending it for edits. VectorCraft also saves .ai files, but layers and effects can go missing.",
+      "**Send a PDF for viewing or printing**, or check an SVG in Illustrator before sending it for edits. VectorCraft also saves .ai files, but layers and effects can go missing.",
       "What VectorCraft still lacks",
       "https://github.com/storytold/vectorcraft/blob/main/docs/gaps.md",
     ],
     [
       "Is VectorCraft ready for paid work?",
-      "For simple jobs where you deliver an SVG, PNG or PDF, it can be. Its makers still call it an early version, so keep backups and check the final file.",
+      "**Start with a simple job you can deliver as an SVG, PNG or PDF.** VectorCraft is still in alpha, so keep backups and check the final file.",
       "VectorCraft's current status",
       "https://github.com/storytold/vectorcraft#status",
     ],
     [
       "Does it work on an iPad?",
-      "Unlike Illustrator, VectorCraft has no iPad app. It runs on desktop computers and in a desktop browser.",
+      "**VectorCraft has no iPad app.** It runs on desktop computers and in a desktop browser.",
       "Where VectorCraft runs",
       "https://github.com/storytold/vectorcraft#readme",
     ],
     [
       "What about Inkscape?",
-      "It's a well-known free choice with a long history and its own way of doing things. This guide covers apps you can get and change in Apps & Mods.",
+      "**Inkscape is another free choice for SVG drawings.** It also supports multipage layouts.",
       "Inkscape",
       "https://inkscape.org/",
     ],
