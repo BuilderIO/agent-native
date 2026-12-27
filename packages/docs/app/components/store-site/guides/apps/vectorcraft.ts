@@ -113,8 +113,8 @@ export const vectorcraft: AppGuide = {
         {
           app: "Exported SVG edited in VectorCraft, reopened in Illustrator",
           cells: [
-            { status: "partial", text: "11 of 20 passed in our test" },
-            "Check for **pink boxes behind text** and fine lines across solid areas on maps. Those were the most common problems in the eight drawings that failed. We couldn’t judge one of the 20.",
+            { status: "partial", text: "11 of 20 passed" },
+            "Check for **pink boxes behind text** and fine lines across solid areas on maps, the two most common problems.",
           ],
         },
       ],
@@ -134,7 +134,7 @@ export const vectorcraft: AppGuide = {
       "Illustrator is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We tried Image Trace with 16 colors and Expand on a 2,000-pixel-wide butterfly image in VectorCraft 0.25.3 for the web. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. Our information about .ai support comes from the makers’ documentation. We haven’t tested gradient mesh or several artboards in one file.",
+      "We tried Image Trace with 16 colors and Expand on a 2,000-pixel-wide butterfly image in VectorCraft 0.25.3 for the web. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. Our information about .ai support comes from the makers’ documentation, and we read the MCP server source without running it. We haven’t tested gradient mesh or several artboards in one file.",
     ],
     [
       "VectorCraft’s user feedback grade comes from 46 reports. Of those, 37 are YouTube comments, and 20 of the comments are under a single video.",
@@ -209,7 +209,7 @@ export const vectorcraft: AppGuide = {
       kind: "images",
       id: "trace-a-photo",
       heading: "Is image tracing good enough to use?",
-      body: "**Tracing works better for stylized artwork than a faithful copy.** The orange on our butterfly turned brown and fine details looked speckled.\n\nExpand lets you recolor individual shapes, but that’s slow on a busy photo. VectorCraft recommends starting with an image no wider than 1,500 pixels.",
+      body: "**Tracing works better for stylized artwork than a faithful copy.** Colors can shift and fine details can look speckled, as on this butterfly where orange turned brown.\n\nExpand lets you recolor individual shapes, but that’s slow on a busy photo. VectorCraft recommends starting with an image no wider than 1,500 pixels.",
       images: [
         {
           label: "After Image Trace",
@@ -232,7 +232,7 @@ export const vectorcraft: AppGuide = {
         },
         {
           text: [
-            "Users report missing variable-font sliders, styled Illustrator text splitting into separate lines on paste, and uneven stroke transitions carrying into exported PDFs. In our SVG round-trip test, missing fonts also produced pink boxes behind text.",
+            "Users report missing variable-font sliders, styled Illustrator text splitting into separate lines on paste, and uneven stroke transitions carrying into exported PDFs. Missing fonts in an imported SVG can also leave pink boxes behind text.",
           ],
         },
         {
@@ -242,7 +242,7 @@ export const vectorcraft: AppGuide = {
               text: "MCP server",
               href: "https://github.com/storytold/vectorcraft/blob/c390b247d77ec5ee50ac5e2bde6acb41c7fa8b9d/crates/mcp/src/lib.rs",
             },
-            " for drawing and inspecting artwork. We checked that code without running the server.",
+            " for drawing and inspecting artwork. We haven’t run the server ourselves.",
           ],
         },
       ],
@@ -251,7 +251,7 @@ export const vectorcraft: AppGuide = {
   questions: [
     [
       "Can a developer automate a drawing?",
-      "**An AI assistant can draw and inspect artwork** through the MCP server in VectorCraft’s separate command-line app. We checked the code without running the server.",
+      "**An AI assistant can draw and inspect artwork** through the MCP server in VectorCraft’s separate command-line app. We haven’t run the server ourselves.",
       "MCP server code",
       "https://github.com/storytold/vectorcraft/blob/c390b247d77ec5ee50ac5e2bde6acb41c7fa8b9d/crates/mcp/src/lib.rs",
     ],
