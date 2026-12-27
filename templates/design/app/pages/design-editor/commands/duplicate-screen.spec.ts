@@ -875,6 +875,107 @@ describe("runDuplicateScreen", () => {
     );
   });
 
+  it("loads a selected frame before duplicating its content", async () => {
+    const args = duplicateArgs();
+    const [source] = args.files;
+    args.fileMetadata = [
+      ...args.files,
+      { id: "other", filename: "index-copy.html" },
+    ];
+    args.files = [];
+    args.loadSource = vi.fn().mockResolvedValue(source);
+
+    const copy = runDuplicateScreen(args, "source", { mode: "cmd-d" });
+    // oracle-change: reserve against unloaded names before the read settles.
+    expect(
+      args.pendingDuplicateGeometriesRef.current.has("index-copy-2.html"),
+    ).toBe(true);
+    await copy;
+
+    // oracle-change: a selected frame still loading must produce a real copy.
+    expect(args.createFileAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        duplicateSourceFileId: "source",
+        content: "<main></main>",
+      }),
+    );
+  });
+
+  it("releases reservations quietly when the design closes", async () => {
+    const args = duplicateArgs();
+    const controller = new AbortController();
+    args.fileMetadata = args.files;
+    args.files = [];
+    args.sourceSignal = controller.signal;
+    args.loadSource = vi.fn().mockRejectedValue(new Error("Loader closed"));
+
+    const copy = runDuplicateScreen(args, "source");
+    controller.abort();
+    await copy;
+
+    // oracle-change: a retired editor must not notify the next design.
+    expect(toast.error).not.toHaveBeenCalled();
+    expect(args.pendingDuplicateGeometriesRef.current.size).toBe(0);
+    expect(args.pendingDuplicateFilenamesRef.current.size).toBe(0);
+    expect(args.duplicateInFlightRef.current.size).toBe(0);
+  });
+
+  it("keeps a placed copy if the editor fails to display it", async () => {
+    const args = duplicateArgsWithOccupiedFrame({
+      x: 700,
+      y: 0,
+      width: 640,
+      height: 480,
+    });
+    const request = {
+      historyBatchId: "display",
+      duplicateStackSourceIds: ["source", "occupied"],
+    };
+    vi.mocked(args.focusCreatedScreen).mockImplementationOnce(() => {
+      throw new Error("Display failed");
+    });
+    args.createFileAsync = vi
+      .fn()
+      .mockResolvedValueOnce({ id: "first" })
+      .mockResolvedValueOnce({ id: "second" });
+
+    const copy = await runDuplicateScreen(args, "source", request);
+    await runDuplicateScreen(args, "occupied", request);
+
+    // oracle-change: a saved copy survives and a sibling cannot mask the error.
+    expect(copy).toBe("first");
+    expect(toast.success).not.toHaveBeenCalled();
+    expect(args.deleteFileAsync).not.toHaveBeenCalled();
+    expect(args.queryClient.invalidateQueries).toHaveBeenCalled();
+  });
+
+  it("groups only confirmed missing copies in the batch notification", async () => {
+    const args = duplicateArgsWithOccupiedFrame({
+      x: 700,
+      y: 0,
+      width: 640,
+      height: 480,
+    });
+    const request = {
+      mode: "cmd-d" as const,
+      historyBatchId: "refused",
+      duplicateStackSourceIds: ["source", "occupied"],
+    };
+    const refused = Object.assign(new Error("Conflict"), { status: 409 });
+    vi.mocked(args.createFileAsync).mockRejectedValue(refused);
+    toast.error.mockReturnValueOnce("notice");
+    await runDuplicateScreen(args, "source", request);
+    await runDuplicateScreen(args, "occupied", request);
+
+    // oracle-change: a second refusal updates the first notice with both names.
+    expect(toast.error).toHaveBeenLastCalledWith(
+      "designEditor.toasts.screenDuplicateError (2/2)",
+      { id: "notice", description: "index-copy.html, occupied-copy.html" },
+    );
+    expect(args.focusCreatedScreen).not.toHaveBeenCalled();
+    expect(toast.success).not.toHaveBeenCalled();
+  });
+
   it("cleans up a partial create so the same duplicate can be retried", async () => {
     let activeFilename: string | undefined;
     let sequence = 0;
@@ -902,7 +1003,12 @@ describe("runDuplicateScreen", () => {
         updateDesignAsync as DuplicateScreenArgs["updateDesignAsync"],
     });
 
-    runDuplicateScreen(args, "source");
+    // A single keyboard duplicate also has a batch id. Keep its specific error.
+    void runDuplicateScreen(args, "source", {
+      mode: "cmd-d",
+      historyBatchId: "single",
+      duplicateStackSourceIds: ["source"],
+    });
     await vi.waitFor(() => expect(deleteFileAsync).toHaveBeenCalledTimes(1));
     expect(args.focusCreatedScreen).not.toHaveBeenCalled();
 
@@ -2375,7 +2481,11 @@ describe("runDuplicateScreen", () => {
       ],
     });
 
-    await runDuplicateScreen(args, "source");
+    await runDuplicateScreen(args, "source", {
+      mode: "cmd-d",
+      historyBatchId: "uncertain",
+      duplicateStackSourceIds: ["source", "neighbor"],
+    });
     expect(toast.error).toHaveBeenCalledWith("Failed to fetch");
     expect(args.duplicateRecoveryRef.current.size).toBe(0);
     expect(args.pendingDuplicateFilenamesRef.current.size).toBe(0);

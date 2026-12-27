@@ -47,7 +47,7 @@ import type { DesignFile } from "./types";
 export { normalizedDesignFileType };
 
 export function nextDuplicatedFilename(
-  files: DesignFile[],
+  files: readonly Pick<DesignFile, "filename">[],
   filename: string,
 ): string {
   const dotIndex = filename.lastIndexOf(".");
