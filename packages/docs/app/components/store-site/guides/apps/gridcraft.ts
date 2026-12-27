@@ -22,13 +22,13 @@ export const gridcraft: AppGuide = {
       "When a colleague opens your sales report in Excel, **will the totals and formatting still match**?",
     good: [
       "**You can start working right away.** The tabs, the Name Box and the formula bar are in their Excel places, so most of what you know still applies.",
-      "**Summarize sales by region and month.** Our PivotTable on Mac matched Excel’s totals.",
+      "**Summarize sales by region and month.** A PivotTable can show how much each region sold without a separate formula for every month.",
       "**Open Excel files without converting them.** When you save here, look in Downloads for a new XLSX copy.",
       "**It costs nothing and runs on Windows, Mac and Linux.** There’s a browser version too, and you can add mods, such as one that highlights what changed between two sheets.",
     ],
     bad: [
       "**Deleting filtered rows can destroy data.** GridCraft’s makers say the hidden rows go too. Don’t delete rows while a filter is on.",
-      "**Check the saved copy in Excel.** Most workbooks changed appearance or lost an edit, and one person couldn’t save a CSV file even with Save As.",
+      "**Check the saved copy in Excel.** Most workbooks changed appearance even though the edit survived. One user also couldn’t save a CSV file, even with Save As.",
       "**Keep team workbooks in Excel.** GridCraft can’t run Excel macros, refresh Power Query or let two people type in one file.",
     ],
   },
@@ -49,7 +49,7 @@ export const gridcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**XLOOKUP found the same price as Excel** on a short price list in GridCraft for Mac.",
+            "**XLOOKUP found the same price in both apps** on a short price list.",
           ],
         },
         {
@@ -130,7 +130,7 @@ export const gridcraft: AppGuide = {
         },
         {
           text: [
-            "For automated edits, GridCraft’s command-line tool kept the macros in six workbooks but refused a protected sheet. We didn’t check whether they still ran in Excel or whether GridCraft’s desktop app preserved them.",
+            "If you automate edits to .xlsm files, check that your macros still run in Excel. We haven’t verified that they run after saving or that the desktop app preserves them.",
           ],
         },
       ],
@@ -142,7 +142,7 @@ export const gridcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, but check how GridCraft groups dates.** Our sales totals on Mac matched Excel’s once we grouped the dates by hand.",
+            "**Yes, but you may need to group dates by hand.** Our monthly sales totals matched Excel’s once we did.",
           ],
         },
         {
@@ -200,7 +200,7 @@ export const gridcraft: AppGuide = {
         },
         {
           text: [
-            "**Check the totals and formatting back in Excel.** Our PivotTable from GridCraft for Mac kept the figures but lost its dollar signs.",
+            "**Check the totals and formatting back in Excel.** The totals were right, but the dollar signs were gone.",
           ],
         },
         {
@@ -309,14 +309,14 @@ export const gridcraft: AppGuide = {
           app: "XLSX workbook in and saved copy out",
           cells: [
             { status: "partial", text: "6 of 20 intact" },
-            "Only six workbooks kept the edit and looked right in both apps. A PivotTable saved separately on Mac kept its totals in Excel but lost its dollar signs.",
+            "All 20 workbooks kept our edit. Eleven looked right back in Excel, but **only six looked right in both apps**.",
           ],
         },
         {
           app: "Excel macros in an edited file",
           cells: [
             { status: "partial", text: "Depends on the file format" },
-            "Saving one calculator here as .xlsx **lost its macros**. All six .xlsm files edited with the separate command-line tool kept theirs.",
+            "Saving our calculator as .xlsx **removed its macros**. Keep the original .xlsm file even if you only change one cell.",
           ],
         },
         {
@@ -335,7 +335,7 @@ export const gridcraft: AppGuide = {
         },
       ],
     },
-    body: "**Check pictures and filters in Excel before sending the file.** One person saw a repair prompt for a workbook with pictures.\n\nGridCraft says saving drops slicers and timelines. Excel also refused some files saved by an early command-line release in a separate study.",
+    body: "**Check pictures and filters in Excel before sending the file.** One person saw a repair prompt for a workbook with pictures. GridCraft says saving drops slicers and timelines.",
     evidence: {
       label: "How we checked the workbooks",
       href: "#scoring",
@@ -347,10 +347,10 @@ export const gridcraft: AppGuide = {
     "GridCraft’s user feedback sources are listed with its reports. Bug reports and its makers’ own Reddit community don’t count, because each leans one way.",
   method: [
     [
-      "In the web edition, six of 20 workbooks kept our edit and looked right in both apps. Our Mac PivotTable used 180 sales and matched Excel’s total of $147,567.",
+      "We edited and saved 20 workbooks in GridCraft’s web editor. All 20 kept our edit, 11 looked right back in Excel and six looked right in both apps. In a separate check on a Mac, we grouped 180 sales by month manually. The PivotTable matched Excel’s total of $147,567. When reopened in Excel, it kept the figures but lost the dollar signs.",
     ],
     [
-      "The command-line tool kept the macros in six editable .xlsm files and refused the seventh because its sheet was protected. The web editor saved one calculator as .xlsx without its macros.",
+      "GridCraft’s command-line tool kept the macros in six editable .xlsm files and refused the seventh because its sheet was protected. We didn’t check whether the macros ran in Excel or whether GridCraft’s desktop app preserved them. The web editor saved one calculator as .xlsx without its macros.",
     ],
     [
       "The size reports describe a 74 MB file rejected because one sheet exceeded 512 MB unpacked, a 100 MB file that opened and a sheet with 8.4 million filled cells that opened. The PivotTable picture, date-field report and filtered-row report concern GridCraft 0.20.0. The picture shows the web editor. We checked the totals in the Mac app.",
@@ -405,15 +405,15 @@ export const gridcraft: AppGuide = {
     "several-people-editing-at-once":
       "Excel shows everyone’s changes as they type. In GridCraft, one person works on the file at a time.",
     pivottables:
-      "Our PivotTable in GridCraft’s Mac app matched Excel’s totals. When we opened the saved copy in Excel, the numbers were right but the dollar signs were gone.",
+      "You can group sales by month in both apps. In GridCraft, check that the dates are grouped before you use the totals.",
     "charts-that-follow-your-data":
       "Both make ordinary charts. GridCraft lists no option to add error bars or set the ends of an axis.",
     "opens-and-saves-excel-files":
-      "GridCraft opens and saves XLSX files. Our PivotTable from GridCraft’s Mac app opened in Excel with the right totals but lost its dollar signs.",
+      "GridCraft opens and saves XLSX files. Check currency formatting in Excel before you send a report. Our PivotTable lost its dollar signs even though the totals stayed the same.",
     "sorting-and-filtering":
       "Both apps sort and filter rows. Clear the filter before deleting rows in GridCraft. Its makers say the hidden rows get deleted too.",
     "cell-formulas":
-      "Both apps calculate everyday formulas. XLOOKUP found the same price in GridCraft’s Mac app and Excel.",
+      "Both apps calculate everyday formulas. XLOOKUP returned the same price in both.",
   },
   questions: [
     [
