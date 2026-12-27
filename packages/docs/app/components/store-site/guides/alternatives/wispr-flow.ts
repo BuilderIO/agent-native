@@ -95,7 +95,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           },
           {
             q: "Does Handy work offline?",
-            a: "**Yes.** Its maker says Handy works completely offline, without sending information to the cloud.",
+            a: "**Yes.** Its maker says Handy works completely offline, without sending information to the cloud. On a rented Mac on December 26, 2026, Handy's command-line tool transcribed a made-up recording offline with Whisper Small and returned the same words as Hex on the same script, with numbers and dates reformatted. We haven't tested its window, microphone or shortcut.",
             sources: [["Handy on GitHub", "https://github.com/cjpais/Handy"]],
           },
         ],
