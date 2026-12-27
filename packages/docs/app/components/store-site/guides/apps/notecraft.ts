@@ -1,4 +1,5 @@
 import { clipSlide, notecraftChecklist } from "../clips";
+import { onenotePerformance } from "../onenote-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -58,6 +59,7 @@ export const notecraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**A shared folder works if you take turns.** NoteCraft’s desktop app can’t combine simultaneous edits.\n\n**Stay with OneNote if you share a notebook through OneDrive or write on an iPad.** NoteCraft has no iPhone or iPad app.",
+  performance: onenotePerformance.summary,
   compatibility: {
     heading: "Can NoteCraft open my OneNote notebooks?",
     table: {

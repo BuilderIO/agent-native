@@ -74,8 +74,8 @@
       "t": "Yogurt 對自編通話的摘要。接下來步驟寫著給 John 的預訂表截止 January 15、給 Sam 的照片授權截止 January 12、給 Priya 的上線寄信截止 January 14"
     },
     "alt:granola:app:yogurt.slides[0].caption": {
-      "h": "a4559fa47700",
-      "t": "三份摘要中的第一份。它的所有接下來步驟都正確。"
+      "h": "d629115d89ab",
+      "t": "取自 Linux 上三通即時通話中的第一通。它的後續步驟全部正確。"
     },
     "alt:granola:app:yogurt.slides[1].alt": {
       "h": "a84d7c760ce6",
@@ -90,8 +90,8 @@
       "t": "錄音中的 Yogurt 會議，我的筆記下打了「ask Priya about the old logo」這條筆記"
     },
     "alt:granola:app:yogurt.rev.intro": {
-      "h": "8b59ef16ac8c",
-      "t": "Yogurt 在三場即時通話中都跟隨了兩次計畫變動，但**只有第一份摘要每個名字和日期都正確**。第二份把 Jon 稱為「Client」，並弄丟了寄信的截止日期。第三份把上線日放錯星期。"
+      "h": "626de31c07af",
+      "t": "Yogurt 在 Linux 上的三通即時通話中都有跟上兩次計畫變動，但 **只有第一份摘要把每個名字和日期都寫對**。第二份把 Jon 稱為「Client」，還漏掉了電子郵件的截止日期。第三份則把發表日寫成了錯誤的星期。"
     },
     "alt:granola:app:yogurt.rev.good[0]": {
       "h": "5deb1d660d08",
@@ -106,16 +106,16 @@
       "t": "**它也會找到你自己的筆記。** 搜尋我們只打過的一個字，就帶出三場會議。"
     },
     "alt:granola:app:yogurt.rev.bad[0]": {
-      "h": "9355c3cb659d",
-      "t": "**請核對名字和日期。** Yogurt 在三場即時通話中都跟隨了兩次計畫變動，但只有第一份摘要每個名字和日期都正確。第二份把 Jon 稱為「Client」，並弄丟了寄信的截止日期。第三份把上線日放錯星期。"
+      "h": "669c16e98ac0",
+      "t": "**檢查名字和日期。** Yogurt 在 Linux 上的三通即時通話中都有跟上兩次計畫變動，但只有第一份摘要把每個名字和日期都寫對。第二份把 Jon 稱為「Client」，還漏掉了電子郵件的截止日期。第三份則把發表日寫成了錯誤的星期。"
     },
     "alt:granola:app:yogurt.rev.bad[1]": {
       "h": "1629933f0367",
       "t": "**它非常新。** 這個專案在 November 2026 公開，更新頻繁，所以重要筆記請留副本。"
     },
     "alt:granola:app:yogurt.rev.bad[2]": {
-      "h": "360e3771ec66",
-      "t": "**較小的電腦可能表現更差。** 在配 16 GB 記憶體、Yogurt 挑了較小模型的 Mac 上，同一錄音的三份摘要都把 Sam 的工作給了 Maya。第三份還列了 Sam。"
+      "h": "6a952fe11bba",
+      "t": "**確認每項工作的負責人。** 在一次獨立測試中，我們在 Mac 上上傳了同一通通話的一份錄音，並請它產生三份摘要。逐字稿寫的是 Maya 把工作交給 Sam，每份摘要都有提到 Sam。不過在後續步驟中，仍有兩次把工作寫成屬於 Maya，還有一次寫成由兩人共同負責。"
     },
     "alt:granola:app:yogurt.rev.bad[3]": {
       "h": "6e9e5f6925c9",
@@ -162,8 +162,8 @@
       "t": "我需要什麼電腦？"
     },
     "alt:granola:app:yogurt.rev.qa[1].a": {
-      "h": "c60f6606c35d",
-      "t": "**至少 8 GB 記憶體**，16 GB 以上能有更好的摘要。它可在 Apple silicon Mac、Windows 10 或更新版本，以及 Ubuntu 22.04 或更新版本上執行。"
+      "h": "e81622d06261",
+      "t": "**至少需要 8 GB 記憶體。** Yogurt 表示，16 GB 或以上通常能讓它執行更大的模型，寫出更好的筆記。\n\n搭載 Apple 晶片的 Mac、Windows 10 或更新版本，以及 Ubuntu 22.04 或更新版本都能執行。"
     },
     "alt:granola:app:yogurt.rev.qa[1].sources[0]": {
       "h": "cc1fbc1f1c4c",
@@ -286,8 +286,8 @@
       "t": "**不需要帳號或第二個程式。** Meetily 自帶執行摘要模型的方法，也能用 Ollama、Claude 等等。"
     },
     "alt:granola:app:meetily.rev.good[1]": {
-      "h": "10bf5b7633f9",
-      "t": "**計畫改變時它跟得住。** 我們每次給它自編通話時，它的第一次摘要都把每一項工作和最終截止日期記對了，四次都一樣。它在旁邊列出的通話時間可能會指向較舊的日期。"
+      "h": "088f1868f6f6",
+      "t": "**計畫有變動時，它也跟得上。** 它的第一份摘要在 Linux 上的三通即時通話和一份上傳到 Mac 的錄音中，都把每一項工作和最終截止日期寫對了。它列在旁邊的通話時間可能會指向舊的日期。"
     },
     "alt:granola:app:meetily.rev.bad[0]": {
       "h": "01fec6bafec2",
@@ -302,8 +302,8 @@
       "t": "**第二份摘要可能比第一份差。** 我們要求的那份取代了我們的編輯，並把 Priya 的截止日期從 Thursday 移到 Tuesday。"
     },
     "alt:granola:app:meetily.rev.bad[3]": {
-      "h": "48ba39988ede",
-      "t": "**它會加進沒人說過的東西。** 那四份摘要每一份都加了。兩份說網站被交給另一個團隊，而實際上是 Maya 在換團隊。"
+      "h": "edbd94cb2192",
+      "t": "**它會加入沒人說過的內容。** 那四份摘要每一份都有這種情況。在 Mac 上，表格正確地把照片授權交給了 Sam，但決策部分卻寫 Sam 是接替 Jon 的人。實際上是 Maya。那份摘要和一份來自 Linux 的摘要也都把網站交給了另一個團隊，但明明只有 Maya 要調動。"
     },
     "alt:granola:app:meetily.rev.q[0].text": {
       "h": "f129442552ad",
@@ -434,12 +434,12 @@
       "t": "**三個免費應用程式都能在你自己的電腦上寫摘要**，這是 Granola 做不到的。如果你用手機做筆記，或想讓摘要圍繞你打的內容，Granola 仍領先。"
     },
     "cmp:granola:takeaway": {
-      "h": "3028352af060",
-      "t": "**如果你主要需要知道誰在什麼時候做什麼，從 Meetily 開始。** 它的第一次摘要每次都把每一項工作和截止日期記對了，而且不需要帳號或第二個程式。它也加了沒人說過的細節，所以寄出前請通讀一遍。\n\n**如果你想看到誰說了什麼，就選 Yogurt**，上傳舊錄音，或帶入你的 Granola 歷史。它等級最高，因為它提供的功能更多。等級不計算每個應用程式跟隨我們通話的好壞，所以請對照逐字稿核對名字和日期。\n\n**如果你已在執行自己的 AI，並想自己修正逐字稿，就選 Anarlog。**\n\n**如果你用手機做筆記**或與團隊分享，就繼續用 Granola。這三個都沒有同樣容易安裝的手機應用程式。"
+      "h": "1fd9d49b364e",
+      "t": "**如果你主要想知道誰要在期限前做什麼，就從 Meetily 開始。** 它的第一份摘要每次都把每一項工作和截止日期寫對，而且不需要帳號，也不用再安裝第二個程式。它也會加入沒人說過的細節，所以寄出前一定要仔細讀過一遍。\n\n**如果你想知道誰說了什麼，或想上傳舊錄音、匯入你的 Granola 歷史紀錄，就選 Yogurt。** 它的評級最高，因為它提供的功能最多。評級並沒有計算每款應用程式跟上我們通話內容的程度，所以請對照逐字稿，核對名字、日期和每項工作的負責人。\n\n**如果你已經有自己在跑的 AI，並想自己修正逐字稿，就選 Anarlog。**\n\n**如果你是用手機做筆記，或需要與團隊分享筆記，就留在 Granola 吧。** 這三款都沒有同樣好安裝的手機應用程式。"
     },
     "cmp:granola:method": {
-      "h": "a914b3722dff",
-      "t": "我們自編了一段 Maya 和 Jon 兩人的簡短專案通話，用電腦語音播放。Jon 移動截止日期，Maya 把一項工作交給 Sam，所以應用程式必須跟隨兩次變動。\n\n在 Linux 上，Meetily 0.5.1、Anarlog 2.0.22 和 Yogurt 0.3.126 在斷網下各把通話即時錄了三次。我們執行了 Yogurt 的官方 Linux AppImage。Meetily 用 Qwen 3.5 4B 寫摘要，Yogurt 用 GPT-OSS 20B。Anarlog 我們用 Whisper Small 做逐字稿，並在 Ollama 試了兩個摘要模型，Llama 3.2 和 Qwen 3.5 4B。Qwen 需要較長的文字上限，而且那次嘗試前我們已修正了它三份逐字稿中的一份。\n\n在 Mac 上，Meetily 和 Yogurt 各把同一通話的上傳錄音變成筆記，用不同的語音。Yogurt 用 Gemma 4 E4B 把它的檔案摘要了三次。那是一個檔案，不是即時通話，所以別把那些結果讀成排名。\n\nMeetily 的 Linux 套件與我們機器上的另一個程式衝突，所以我們手動解包了它。\n\n我們在 December 26, 2026 閱讀了製作方文件、公開程式碼和價格。我們沒有用過 Granola 帳號，也沒有把這通通話播給它，所以關於 Granola 的一切都來自它自己的頁面。\n\n引述來自 GitHub 上的支援請求，那裡的人多半寫的是問題。我們不把它們算作評論。"
+      "h": "5aa4596b20d8",
+      "t": "我們自行編寫了一通由 Maya 和 Jon 兩人進行的簡短專案通話，並用電腦語音播放出來。Jon 會更動截止日期，Maya 會把一項工作交給 Sam，所以應用程式必須跟上兩個變動。\n\n在 Linux 上，Meetily 0.5.1、Anarlog 2.0.22 和 Yogurt 0.3.126 都在沒有網路的情況下，即時錄製了這通通話三次。我們執行的是官方推出的 Yogurt Linux AppImage。Meetily 用 Qwen 3.5 4B 撰寫摘要，Yogurt 則用 GPT-OSS 20B。至於 Anarlog，我們用 Whisper Small 產生逐字稿，並在 Ollama 中嘗試了兩個模型來寫摘要：Llama 3.2 和 Qwen 3.5 4B。Qwen 需要較長的文字上限，而且在那次嘗試之前，我們已經修正了它三份逐字稿中的一份。\n\n在 Mac 上，Meetily 和 Yogurt 各自把同一通通話的上傳錄音轉成筆記，並使用了不同的語音。Yogurt 以 Gemma 4 E4B 對同一個檔案總結了三次，Meetily 則以 Qwen 3.5 4B 對它的檔案總結了一次。那些都是上傳檔案，不是即時通話，所以不要把結果解讀成排名，也不要與 Linux 的結果比較。Anarlog 的命令列匯入失敗了，所以我們沒有來自 Mac 的 Anarlog 筆記。\n\nMeetily 的 Linux 封裝在我們的電腦上與另一個程式衝突了，所以我們手動解壓。\n\n我們在 2026 年 12 月 26 日查閱了各廠商的文件、公開程式碼和價格。我們沒有使用 Granola 帳號，也沒有把這通通話拿去給它處理，所以有關 Granola 的所有資訊都來自它自己的頁面。\n\n這些引言來自 GitHub 上的支援請求，當中大多是使用者在反映問題。我們不把這些引言算作評論。"
     },
     "cmp:granola:row:no-bot.note": {
       "h": "a270646782dc",
@@ -478,8 +478,8 @@
       "t": "Granola 從不儲存聲音。三個免費應用程式一開始都把它留在你的電腦上。你可以在 Yogurt 中關閉，或選 Anarlog 保留多久。"
     },
     "cmp:granola:row:import-audio.note": {
-      "h": "5ca6b236f9ad",
-      "t": "Yogurt 接受 MP3、M4A 和 WAV 檔案。Anarlog 還接受另外幾種和現成的逐字稿。Meetily 的匯入還在 beta。在 Mac 上，Meetily 和 Yogurt 各把一小段 WAV 在不存取麥克風的情況下變成逐字稿。我們還沒有測試 Anarlog 的匯入。"
+      "h": "02167e05e68d",
+      "t": "Yogurt 支援 MP3、M4A 和 WAV 檔案。Anarlog 也支援另外幾種檔案格式和既有的逐字稿。Meetily 的匯入功能還在 beta 階段。在 Mac 上，Meetily 和 Yogurt 都能在不使用麥克風的情況下，把一段短的 WAV 檔轉成逐字稿。在我們的 Mac 測試中，即使 Anarlog 應用程式是開著的，它的命令列工具仍無法匯入 WAV 檔。我們還沒有試過從應用程式視窗匯入。"
     },
     "cmp:granola:row:import-granola.note": {
       "h": "7bca75866415",
