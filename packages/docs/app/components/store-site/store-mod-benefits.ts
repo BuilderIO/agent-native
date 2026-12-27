@@ -2142,7 +2142,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "You select a difference to reveal it in Finder and inspect it in place.",
     ],
     howTo:
-      "Enable the mod, open Compare folders from the menu bar while the Store copy is active, and choose or drop two folders. Select a difference to reveal it in Finder.",
+      "Enable the mod, open Compare folders from the menu bar while the Store copy is active, and choose or drop two folders.",
   },
   inbox: {
     intro:
