@@ -150,13 +150,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
     calendar: {
       intro:
         "Agent-Native Calendar is a free calendar made to work with your Google Calendar. It’s an alpha, which means an early version.",
-      slides: [
-        {
-          src: "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp",
-          alt: "A working week in Agent-Native Calendar with three suggested focus blocks listed along the bottom",
-          caption: "Shown with our Focus Blocks mod.",
-        },
-      ],
+      slides: [],
       review: {
         intro:
           "We make Agent-Native Calendar, and this covers its **newer web app, separate from the open-source version**.",
