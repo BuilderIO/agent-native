@@ -2012,9 +2012,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     chatgpt:
       "Speed grades here come from three separate tests, so they can’t all be compared with each other. Open WebUI appears in more than one test; its grade comes from the one with ChatGPT.",
     // oracle-change: The two new Mac tests keep the Linux photo and Cap editing grades separate.
-    // oracle-change: The Google Calendar comparison now includes a second trial.
+    // oracle-change: Google Calendar and Thunderbird now share a direct calendar test.
     "google-calendar":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Agent-Native Calendar appears in both tests; its grade comes from the one with Google Calendar.",
+      "Google Calendar and Thunderbird are graded against each other. Agent-Native Calendar’s grade compares its local edition with Google Calendar.",
     "google-photos":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Ente Photos was tested on Linux, Google Photos and Immich on a Mac. Immich ran in both, and its grade comes from the Mac.",
     // oracle-change: Cap and Loom now have a separate recording comparison.
@@ -2112,6 +2112,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     }
   }
   expect(actualReviews).toEqual({
+    // oracle-change: Google Calendar now takes its grade from the Thunderbird comparison.
+    calendar:
+      "Agent-Native Calendar and Google Calendar were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: The new Mac Outlook trial is separate from MailCraft’s Linux trial.
     mailcraft:
       "MailCraft and Microsoft Outlook were timed in separate tests, so their speed grades can’t be compared directly.",

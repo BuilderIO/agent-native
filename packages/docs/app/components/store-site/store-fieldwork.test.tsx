@@ -1878,14 +1878,14 @@ it("grades local calendars separately from Google Calendar and Thunderbird mail"
   const review = reviews.find((item) => item.id === "calendar");
   assert(guide && review);
   const { originalScores, rows } = guideScores(guide);
-  // oracle-change: Separate Google trial and 100 ms per individual calendar action.
-  expect(originalScores.performance).toBeCloseTo(55.39, 2);
+  // oracle-change: The direct calendar comparison uses one launch and two five-action jobs.
+  expect(originalScores.performance).toBeCloseTo(80.67, 2);
   expect(
     rows.find((row) => row.app === "Agent-Native Calendar")?.performance,
   ).toBeCloseTo(100, 2);
   expect(
     rows.find((row) => row.app === "Thunderbird")?.performance,
-  ).toBeCloseTo(19.46, 2);
+  ).toBeCloseTo(100, 2);
   expect(reviewReport(review).score.performance).toBeCloseTo(100, 2);
 });
 

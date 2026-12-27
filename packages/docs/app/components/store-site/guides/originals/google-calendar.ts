@@ -1,16 +1,9 @@
-import { calendarSummary, calendarTrial } from "../calendar-performance";
+import { calendarPair } from "../calendar-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleCalendar: OriginalGuide = {
-  performance: {
-    summary: calendarSummary,
-    scope: "Three rounds per job · One Mac · December 27, 2026",
-    method: calendarTrial.method,
-    limits:
-      "These results cover the local edition of Agent-Native Calendar and Thunderbird’s calendar. They don’t measure Google Calendar, hosted Agent-Native Calendar or email.",
-    evidence: "See all three rounds and how we timed them",
-  },
+  performance: calendarPair,
   slug: "google-calendar",
   name: "Google Calendar",
   icon: "/store-preview/brands/google-calendar.png",
