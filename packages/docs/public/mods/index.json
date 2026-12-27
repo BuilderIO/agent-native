@@ -290,7 +290,7 @@
       "recipe": [
         {
           "file": "001-web-save-and-export.patch",
-          "digest": "29d3f24aef0784be64c6a7b8e95a19d080d09652db633bd8819dec4f76a569a2"
+          "digest": "6809e9e9db9b413fb5b467d9ab82ade27b324b5e80a33c6fc9237b45d798b065"
         }
       ]
     },
