@@ -27,7 +27,7 @@ export const squoosh: AppGuide = {
       "**AVIF can fail on some phones.** One Android user reported a memory error, so keep the original and try another format if that happens.",
     ],
   },
-  edition: "December 2026 · Squoosh web app",
+  edition: "Reviewed December 2026",
   choice: "A free, open-source alternative to TinyPNG",
   reason:
     "Squoosh shows what you lose before you save, and your picture stays on your computer. One picture at a time is the price of that control.",
@@ -39,7 +39,7 @@ export const squoosh: AppGuide = {
   snag: "Squoosh opens one picture at a time, so a folder of fifty means fifty rounds of the same clicks.",
   comparison: "Features",
   tradeoff:
-    "Squoosh gives you control over quality, dimensions and format. **TinyPNG can also remove backgrounds and compress pictures as you add them to WordPress.**",
+    "**Squoosh lets you choose the trade-off between size and detail.** You can change the quality, dimensions and format while you compare both pictures.\n\nTinyPNG can also remove backgrounds and compress pictures as you add them to WordPress.",
   performance: tinypngPerformance.summary,
   compatibility: {
     heading: "Can Squoosh open iPhone photos and other formats?",
@@ -168,7 +168,7 @@ export const squoosh: AppGuide = {
   questions: [
     [
       "Is Squoosh really free?",
-      "Yes. The web app is free, the code is open source and you don’t need an account.",
+      "**Squoosh is free without an account.** Its code is open source.",
       "Squoosh's license",
       "https://github.com/GoogleChromeLabs/squoosh/blob/dev/LICENSE",
     ],
@@ -180,19 +180,19 @@ export const squoosh: AppGuide = {
     ],
     [
       "Can I use Squoosh without internet?",
-      "Yes, once you've used it online in that browser. You can also install it from your browser so it opens in its own window.",
+      "**Open Squoosh online once** in the browser you’ll use offline. You can also install it from your browser so it opens in its own window.",
       "How Squoosh saves itself for later",
       "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/sw/index.ts",
     ],
     [
       "Is Squoosh still being updated?",
-      "Squoosh’s main code last changed in August 2024. If you need a particular format, check that it works in your browser before you switch.",
+      "Squoosh’s main code **last changed in August 2024**. If you need a particular format, check that it works in your browser before you switch.",
       "Squoosh’s last change in our check",
       "https://github.com/GoogleChromeLabs/squoosh/commit/e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
     ],
     [
       "Should I save my picture as WebP or AVIF?",
-      "Compare WebP on one side with AVIF on the other. Check fine detail before choosing the smaller file.",
+      "**Compare WebP and AVIF side by side.** Check fine detail before choosing the smaller file.",
       "Squoosh’s web editor",
       "https://squoosh.app/editor",
     ],
