@@ -719,11 +719,6 @@ export const gradeReasons: Partial<
       },
     },
     Immich: {
-      Compatibility: {
-        sentence:
-          "We couldn’t set up an isolated Immich library for the Google Photos import test.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "In a practice run with 300 photos, Immich and Ente both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
@@ -2070,11 +2065,6 @@ export const gradeReasons: Partial<
       },
     },
     Immich: {
-      Compatibility: {
-        sentence:
-          "We couldn’t set up an isolated Immich library for the Google Photos import test.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "In a practice run with 300 photos, Immich and Ente both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
