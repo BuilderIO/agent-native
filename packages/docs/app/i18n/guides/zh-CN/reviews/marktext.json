@@ -85,8 +85,8 @@
       "t": "**检查粘贴和导出的内容。** 我们粘贴到表格中的两行制表符分隔文本被放进了一个单元格。我们在 Linux 上保存的一个网页中，有个图片链接指向了自己的电脑。"
     },
     "rev:marktext:win.alt": {
-      "h": "163160b985a6",
-      "t": "MarkText 打开了文件夹搜索。它在侧边列出四个文件中包含单词 light 的匹配项，旁边是打开的页面"
+      "h": "47c83d55badd",
+      "t": "MarkText 使用深色主题，三个文件在标签页中打开，Passage report 页面旁边是它的目录"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",
@@ -495,6 +495,10 @@
     "rev:marktext:story:tables-in-marktext.clip.alt": {
       "h": "3bad7739529e",
       "t": "在MarkText中，右侧边缘的手柄将Menu cards移动到Poster run上方并再移回，Bluefin Cafe和120份打印件跟随该行。"
+    },
+    "rev:marktext:story:folders-in-marktext.img[0].alt": {
+      "h": "29263ef0b13e",
+      "t": "MarkText 打开了文件夹搜索。它在侧边列出四个文件中包含单词 light 的匹配项，旁边是打开的页面 Beacon log"
     }
   }
 }
