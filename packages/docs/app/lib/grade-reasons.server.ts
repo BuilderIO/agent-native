@@ -712,7 +712,7 @@ export const gradeReasons: Partial<
     "ONLYOFFICE Document Editor": {
       Compatibility: {
         sentence:
-          "We didn’t verify the original layout in ONLYOFFICE’s window on the same 12 documents.",
+          "ONLYOFFICE asked for Keychain access before showing the first of the 12 Word documents. We stopped without granting access, so we couldn’t check how the layouts looked in the editor.",
         status: "Not graded",
       },
     },
