@@ -529,8 +529,8 @@
       "t": "PdfCraft und ONLYOFFICE ermöglichen es, einen Entwurf mit Anmerkungen zu versehen. Eine mit dem Befehlszeilentool von PdfCraft hinzugefügte Notiz und Hervorhebung waren in einem anderen PDF-Reader sichtbar. In ONLYOFFICE können Sie Textstellen kommentieren und in Diskussionen darauf antworten. Die Textstelle bleibt hervorgehoben."
     },
     "cmp:acrobat:row:organize-pages.note": {
-      "h": "3c35765ad536",
-      "t": "In PdfCraft wird Ihre Datei erst geändert, wenn Sie speichern. In ONLYOFFICE können Sie Seiten einfügen, drehen und löschen sowie ihre Reihenfolge ändern, indem Sie Miniaturen ziehen."
+      "h": "aba614401bf7",
+      "t": "In PdfCraft ändert sich in Ihrer Datei nichts, bis Sie speichern. In zwei separaten Tests in Google Chrome mit PdfCraft web 0.23.2 wurde das Speichern der Seiten 100-300 eines PDF mit 600 Seiten beim ersten Test 90 Sekunden lang und beim zweiten 300 Sekunden lang beobachtet, ohne dass jeweils eine Datei oder eine Fehlermeldung entstand. Ein früherer Test speicherte 56 von 600 Seiten als neues PDF. ONLYOFFICE lässt Sie Seiten einfügen, drehen und löschen und ihre Reihenfolge ändern, indem Sie Miniaturansichten ziehen."
     },
     "cmp:acrobat:row:combine-pdfs.note": {
       "h": "b2b1d4ee351a",

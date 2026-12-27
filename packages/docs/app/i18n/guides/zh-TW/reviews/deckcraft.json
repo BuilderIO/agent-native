@@ -472,14 +472,6 @@
       "h": "f83d298e6751",
       "t": "未評分"
     },
-    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.s": {
-      "h": "1f2aaa9cc3aa",
-      "t": "我們尚未評估 PowerPoint 的速度。試用時，三項工作中有兩項太快，無法可靠地計時。"
-    },
-    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評分"
-    },
     "rev:deckcraft:note:pictures-and-charts": {
       "h": "0cacb717c7c9",
       "t": "兩者都能加入圖片和圖表。在 Mac 版 PowerPoint 中，修改數字後圖表會更新。DeckCraft 只支援部分底層資料編輯功能。"

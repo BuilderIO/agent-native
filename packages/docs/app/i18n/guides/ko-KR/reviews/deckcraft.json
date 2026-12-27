@@ -472,14 +472,6 @@
       "h": "f83d298e6751",
       "t": "등급 미산정"
     },
-    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.s": {
-      "h": "1f2aaa9cc3aa",
-      "t": "PowerPoint의 속도 등급은 산정하지 않았습니다. 시험 실행에서 세 작업 중 두 작업은 안정적으로 시간을 측정하기에 너무 빨랐습니다."
-    },
-    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 미산정"
-    },
     "rev:deckcraft:note:pictures-and-charts": {
       "h": "0cacb717c7c9",
       "t": "두 앱 모두 이미지와 차트를 추가할 수 있습니다. Mac용 PowerPoint에서는 숫자를 바꾸자 차트가 업데이트됐습니다. DeckCraft는 차트의 원본 데이터 편집을 일부만 지원합니다."

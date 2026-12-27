@@ -409,8 +409,8 @@
       "t": "Agent-Native Mail con una lista sintética de conversaciones y el botón Add Split a la izquierda y un hilo abierto a la derecha, con el mod opcional Split Reading Pane"
     },
     "rev:mail:perf": {
-      "h": "f5b6b65e62cc",
-      "t": "Gmail mostró las primeras diez filas de la bandeja de entrada en 1.08 segundos. Agent-Native Mail tardó 17.92 segundos. Mail fue más rápida en mostrar un resultado de búsqueda y abrir una conversación de 44 mensajes."
+      "h": "bbb771f17ecd",
+      "t": "Después de corregir Agent-Native Mail y volver a probarlo el 27 de diciembre, las primeras diez filas de la bandeja de entrada aparecieron en 1.52 segundos, frente a los 17.92 segundos anteriores. Gmail tardó 1.04 segundos. Mail abrió la conversación de 44 mensajes en 2.00 segundos y Gmail en 2.15."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

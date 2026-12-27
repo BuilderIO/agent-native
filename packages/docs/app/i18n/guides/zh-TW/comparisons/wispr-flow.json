@@ -568,6 +568,22 @@
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
       "h": "00f7e70704ae",
       "t": "**匯出的字幕可能只涵蓋部分音訊。** 當我們用 Ribbon 匯入一段 10.7 秒的片段時，OpenWhispr 1.12.8 匯出一個單一 SRT 字幕，只涵蓋前三秒。"
+    },
+    "cmp:wispr-flow:trial.scope": {
+      "h": "d02537193391",
+      "t": "三段錄音，每段三輪 · Mac · 2026年12月27日"
+    },
+    "cmp:wispr-flow:trial.metric": {
+      "h": "73d4229541c4",
+      "t": "從停止口述到看見文字的時間"
+    },
+    "cmp:wispr-flow:trial.summary": {
+      "h": "fc48a34a1427",
+      "t": "Handy 在我們停止錄音後不到 0.4 秒就顯示最終文字。這些評級只衡量速度。在三個花園測試中，OpenWhispr 都寫成「overlooking theoking the water」，而不是「overlooking the water」。我們無法登入 Wispr Flow，所以它這裡沒有時間或評級。"
+    },
+    "cmp:wispr-flow:trial.method": {
+      "h": "211ef8dfb718",
+      "t": "我們在同一台 Mac 上以 48 kHz 透過虛擬麥克風播放相同的三段合成英語錄音。Handy 0.10.3 與 Hex 3.9.1 使用 Parakeet Unified English。OpenWhispr 1.12.8 使用 Ribbon 1，清理關閉。我們在放開停止鍵時開始計時，並在畫面第一幀顯示空白文字欄位中的最終文字時停止。我們也檢查了前一幀。每個應用程式都各先測一次。我們每段錄音取三次時間的中間值。三段錄音長度分別為 2.822、64.364 和 66.365 秒。錄音時間不計入。"
     }
   }
 }

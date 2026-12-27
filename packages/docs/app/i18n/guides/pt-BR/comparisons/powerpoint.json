@@ -772,37 +772,53 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
-      "h": "1f2aaa9cc3aa",
-      "t": "Não demos nota para a velocidade do PowerPoint. Em um teste preliminar, dois dos três trabalhos foram rápidos demais para medir com precisão."
-    },
-    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Não avaliada"
-    },
     "cmp:powerpoint:speed[DeckCraft]": {
-      "h": "284ae50d4fd7",
-      "t": "Esta letra de velocidade cobre a edição web do DeckCraft contra Pitch e Open Slide (não PowerPoint, e não DeckCraft para Mac). O D do DeckCraft está perto de um C. Se nosso cronômetro tivesse parado 57 ms cedo demais na abertura e em cada mudança de imagem no Open Slide, mas não no DeckCraft, o DeckCraft receberia um C."
+      "h": "1b265848939d",
+      "t": "Esta nota de velocidade cobre a edição web do DeckCraft, a que o Agent-Native instala, contra Pitch e Open Slide. No nosso teste separado contra o PowerPoint, o app para Mac do DeckCraft recebeu um B. O D do DeckCraft está perto de um C. Se nosso cronômetro tivesse parado 57 ms cedo demais na abertura e em cada troca de imagem no Open Slide, mas não no DeckCraft, o DeckCraft receberia um C."
     },
     "cmp:powerpoint:speed[Open Slide]": {
       "h": "ee0be74a2a30",
       "t": "Esta letra de velocidade vem da comparação do Open Slide com Pitch e DeckCraft, não com o PowerPoint. Perto de um C em uma contagem mais rigorosa."
     },
     "cmp:powerpoint:trial.scope": {
-      "h": "f3a525350424",
-      "t": "Três rodadas para abrir e cinco para cada exportação · Mac · 27 de dezembro de 2026"
+      "h": "e19b1e3b3fb1",
+      "t": "Três rodadas para salvar e cinco para abrir e duplicar · Mac · 27 de dezembro de 2026"
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "9e1c262ba2cb",
-      "t": "O Google Slides fez o PDF em 19 segundos. O DeckCraft levou mais de três minutos, mas salvou um arquivo do PowerPoint em 0.18 segundos contra 6.11 segundos do Google."
+      "h": "2c152ec6a536",
+      "t": "**O DeckCraft duplicou 31 slides em 0.57 segundos e o PowerPoint levou 1.74.** O PowerPoint salvou o arquivo em 0.65 segundos contra 1.31 do DeckCraft. Abrir levou cerca de três segundos nos dois."
     },
     "cmp:powerpoint:trial.method": {
-      "h": "f4e7b6fa4283",
-      "t": "Abrimos cópias novas da mesma apresentação do PowerPoint de 465 slides no Chrome 159 em um único Mac. O Google Slides rodou online e o DeckCraft web 0.20.0 rodou localmente. O Google converteu o arquivo antes de cronometrar e perdeu 310 números de slide. O DeckCraft substituiu fontes. Paramos quando o último slide e seu logo apareceram, com sua miniatura selecionada. Nas exportações, cronometramos até o download ser concluído. Tentamos de novo um PDF provisório do Google na rodada um. Todas as 20 exportações concluídas tiveram 465 páginas ou slides e bateram com o texto que cada app tinha importado. Alternamos qual app ia primeiro, começando pelo Google. Rodamos três rodadas e adicionamos duas para as duas exportações porque os tempos variaram mais de 15%. O download do PowerPoint do Google incluiu a espera da rede e variou de 5.1 a 9.1 segundos. A amplitude dividida pela mediana foi de 65.4% nesse download, 23.3% no PDF do Google e 15.2% no arquivo do PowerPoint do DeckCraft."
+      "h": "f38f6bb75cf7",
+      "t": "27 de dezembro de 2026 · Usamos o PowerPoint para Mac 16.118 e o app para Mac do DeckCraft 0.20.0 em um Mac com M4 Max. Os dois abriram cópias novas da mesma apresentação de 66 MB com 31 slides, e alternamos qual app ia primeiro. Usamos o tempo do meio para cada tarefa.\n\nA abertura terminava quando o primeiro slide e a lista de slides estavam totalmente desenhados. Lemos isso nas gravações de tela salvas, porque o aviso de atualização do DeckCraft e uma dica de boas-vindas do PowerPoint às vezes mudavam a tela depois. Na rodada 11, o aviso chegou junto com o slide pronto, então o tempo do DeckCraft inclui isso. A duplicação começava com Command-D no PowerPoint e um clique em Duplicate Selected Slides no DeckCraft, e terminava quando a lista de slides parava de mudar. Para salvar, mudamos uma palavra em toda a apresentação, apertamos Command-S e esperamos o arquivo pronto.\n\nOutro trabalho estava rodando neste Mac. Planejamos contar uma rodada só se o processador estivesse pelo menos metade livre antes de cada tarefa. Descartamos as rodadas 8 e 9 por esse motivo, e a rodada 6 ficou incompleta. Rodamos cinco rodadas para abrir e duplicar porque os tempos variaram mais de 15%. Mantivemos a rodada 13 para duplicar mesmo com o Mac mais ocupado que nosso limite antes da vez do DeckCraft. Sem ela, as duas notas continuam as mesmas. Também tentamos substituir uma palavra em toda a apresentação, mas os dois apps terminaram em menos de 0.4 segundos, rápido demais para dar nota."
     },
     "cmp:powerpoint:trial.gn[Google Slides]": {
       "h": "2ba6c04f4a8d",
       "t": "Cronometramos abrir e exportar um deck de 465 slides contra o DeckCraft em um único Mac. O Google Slides rodou online e o DeckCraft rodou localmente. O PowerPoint ficou fora deste teste."
+    },
+    "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
+      "h": "4718d879e4be",
+      "t": "Cronometramos o PowerPoint para Mac contra o DeckCraft para Mac ao abrir, duplicar e salvar uma apresentação de 31 slides."
+    },
+    "cmp:powerpoint:trial.gn[DeckCraft]": {
+      "h": "ec81eab1dd48",
+      "t": "Cronometramos o app para Mac do DeckCraft contra o PowerPoint para Mac. O Agent-Native instala a edição web."
+    },
+    "cmp:powerpoint:add[0].metric": {
+      "h": "db9cc2ae2182",
+      "t": "Abrir e exportar uma apresentação de 465 slides"
+    },
+    "cmp:powerpoint:add[0].scope": {
+      "h": "f3a525350424",
+      "t": "Três rodadas para abrir e cinco para cada exportação · Mac · 27 de dezembro de 2026"
+    },
+    "cmp:powerpoint:add[0].summary": {
+      "h": "9e1c262ba2cb",
+      "t": "O Google Slides fez o PDF em 19 segundos. O DeckCraft levou mais de três minutos, mas salvou um arquivo do PowerPoint em 0.18 segundos contra 6.11 segundos do Google."
+    },
+    "cmp:powerpoint:add[0].method": {
+      "h": "f4e7b6fa4283",
+      "t": "Abrimos cópias novas da mesma apresentação do PowerPoint de 465 slides no Chrome 159 em um único Mac. O Google Slides rodou online e o DeckCraft web 0.20.0 rodou localmente. O Google converteu o arquivo antes de cronometrar e perdeu 310 números de slide. O DeckCraft substituiu fontes. Paramos quando o último slide e seu logo apareceram, com sua miniatura selecionada. Nas exportações, cronometramos até o download ser concluído. Tentamos de novo um PDF provisório do Google na rodada um. Todas as 20 exportações concluídas tiveram 465 páginas ou slides e bateram com o texto que cada app tinha importado. Alternamos qual app ia primeiro, começando pelo Google. Rodamos três rodadas e adicionamos duas para as duas exportações porque os tempos variaram mais de 15%. O download do PowerPoint do Google incluiu a espera da rede e variou de 5.1 a 9.1 segundos. A amplitude dividida pela mediana foi de 65.4% nesse download, 23.3% no PDF do Google e 15.2% no arquivo do PowerPoint do DeckCraft."
     }
   }
 }
