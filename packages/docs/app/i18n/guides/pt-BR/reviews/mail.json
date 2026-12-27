@@ -401,12 +401,12 @@
       "t": "Como organizo os e-mails recebidos em abas?"
     },
     "rev:mail:story:splits-and-rules.body": {
-      "h": "0bf6eee7f6c0",
-      "t": "**Escolha Add Split para dar a uma pessoa ou a um tópico sua própria guia de caixa de entrada.** Você também pode descrever uma regra em palavras simples para rotular, arquivar, destacar com estrela ou enviar para a lixeira as mensagens recebidas.\n\nO painel de leitura à direita é separado. Ele vem do mod opcional Split Reading Pane. O Gmail inclui um painel de leitura nas configurações da caixa de entrada."
+      "h": "ff8b08c7f5bf",
+      "t": "**Escolha Adicionar divisão para dar a uma pessoa ou tema sua própria aba de caixa de entrada.** Você também pode descrever uma regra em palavras simples para rotular, arquivar, marcar com estrela ou excluir mensagens recebidas.\n\nLer uma mensagem ao lado da sua caixa de entrada é um recurso separado. O mod opcional Split Reading Pane adiciona isso ao Mail. O Gmail inclui um painel de leitura nas configurações de Caixa de entrada."
     },
     "rev:mail:story:splits-and-rules.img[0].alt": {
-      "h": "2e090d63323f",
-      "t": "Agent-Native Mail com uma lista sintética de conversas e o botão Add Split à esquerda e uma conversa aberta à direita, usando o mod opcional Split Reading Pane"
+      "h": "c5ab48c4299e",
+      "t": "O formulário New Split Inbox no Agent-Native Mail, com Studio reviews como nome da aba e “Studio review” como filtro de assunto"
     },
     "rev:mail:perf": {
       "h": "bbb771f17ecd",

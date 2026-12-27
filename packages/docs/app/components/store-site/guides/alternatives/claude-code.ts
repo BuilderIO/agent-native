@@ -242,7 +242,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           "**Familiar controls carry over in part.** It reads AGENTS.md project instructions, lets you choose approval and sandbox settings, and lists skills, helper agents, connected tools, hooks and plugins in its terminal.",
         ],
         bad: [
-          "**There is no undo for file edits.** Pressing Esc twice steps back in the chat, but it does not put files back. With a small local model in our test, earlier tries failed and one broke the code before the tests passed, so keep your work in Git and read each change before you accept it.",
+          "**There is no undo for file edits.** Pressing Esc twice steps back in the chat, but it does not put files back. Keep your work in Git and review each change. A small local model broke the code on one attempt before a later edit passed the tests.",
           "**Providers you add must connect in OpenAI’s own format.** Codex builds in OpenAI, Amazon Bedrock, Google Cloud Vertex AI and local Ollama or LM Studio. A provider you add yourself has to connect that way; the older chat format no longer works.",
           "**CLAUDE.md is not read by default.** Codex reads AGENTS.md. You can add CLAUDE.md as a fallback filename in its settings, but its makers do not do that for you.",
         ],

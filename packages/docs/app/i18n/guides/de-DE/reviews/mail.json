@@ -401,12 +401,12 @@
       "t": "Wie sortiere ich eingehende Mails in Tabs?"
     },
     "rev:mail:story:splits-and-rules.body": {
-      "h": "0bf6eee7f6c0",
-      "t": "**Wähle Add Split, um einer Person oder einem Thema einen eigenen Posteingangs-Tab zu geben.** Du kannst eine Regel auch in einfachen Worten beschreiben, damit eingehende Nachrichten gelabelt, archiviert, mit einem Stern versehen oder in den Papierkorb verschoben werden.\n\nDas Lesefenster auf der rechten Seite ist separat. Es stammt von der optionalen Mod Split Reading Pane. Gmail enthält ein Lesefenster in seinen Posteingangseinstellungen."
+      "h": "ff8b08c7f5bf",
+      "t": "**Wähle „Add Split“, um einer Person oder einem Thema einen eigenen Posteingang-Tab zu geben.** Du kannst eine Regel auch in einfachen Worten beschreiben, um eingehende Nachrichten zu etikettieren, zu archivieren, mit einem Stern zu versehen oder zu löschen.\n\nDas Lesen einer Nachricht neben dem Posteingang ist eine separate Funktion. Die optionale Split Reading Pane Mod fügt sie Mail hinzu. Gmail enthält einen Lesebereich in seinen Posteingang-Einstellungen."
     },
     "rev:mail:story:splits-and-rules.img[0].alt": {
-      "h": "2e090d63323f",
-      "t": "Agent-Native Mail mit einer synthetischen Konversationsliste und der Add Split-Schaltfläche links und einem geöffneten Thread rechts, mit dem optionalen Split Reading Pane-Mod"
+      "h": "c5ab48c4299e",
+      "t": "Das Formular “New Split Inbox” in Agent-Native Mail, mit “Studio reviews” als Tabname und “Studio review” als Betreff-Filter"
     },
     "rev:mail:perf": {
       "h": "bbb771f17ecd",

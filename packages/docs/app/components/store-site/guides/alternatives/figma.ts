@@ -135,10 +135,10 @@ export const figmaAlternatives: AlternativesGuide = {
         intro:
           "**A solo project can stay on your computer.** For shared components, FigCraft needs a server that the version Get installs can’t reach.",
         good: [
-          "**Hand a developer the design and its CSS.** We linked screens into a prototype and could read a button’s size, color and CSS in FigCraft.",
+          "**Developers can inspect a button’s size, color and CSS in FigCraft.** You can also link screens into a clickable prototype.",
           "To let an AI assistant **inspect layers locally**, use the MCP server in FigCraft’s separate command-line app.",
           "**Try a new layout without losing the old one.** You can name and keep earlier versions in the same file.",
-          "**Reuse the same button across screens.** When we changed the main button’s color, all four linked copies changed with it.",
+          "**Change a button’s color in one place.** All four linked copies picked up the new color.",
         ],
         bad: [
           "**A client sees a simpler prototype.** The exported web page leaves out scrolling and overlays.",

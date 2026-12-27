@@ -39,7 +39,12 @@ export const choiceDetails = ({
   free,
   tested,
 }: OutsideChoice) =>
-  [compared, free, tested === false && `We haven’t tested ${name}.`]
+  [
+    compared,
+    free,
+    tested === false &&
+      `Details about ${name} come from published sources only.`,
+  ]
     .filter(Boolean)
     .join(" ");
 
