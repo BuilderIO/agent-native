@@ -141,12 +141,12 @@
       "t": "**O Open Slide não consegue importar uma apresentação do PowerPoint.** Arrastar um arquivo para dentro apenas baixa uma cópia e não adiciona nenhum slide, então planeje reconstruir os slides existentes."
     },
     "rev:openslide:compat.table.row[1].c[0]": {
-      "h": "4bcb4c0bc1a4",
-      "t": "Verificamos apenas texto"
+      "h": "530d8345da7d",
+      "t": "A tabela vira várias caixas"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "6fe02545807c",
-      "t": "**Caixas de texto simples permaneceram editáveis, mas slides complexos não foram testados.** Todas as nove caixas de texto em três slides permaneceram editáveis no PowerPoint, o que diz pouco sobre layouts complexos, tabelas ou animações."
+      "h": "d654d5b27967",
+      "t": "**Texto e formas continuaram editáveis, mas a tabela e o gráfico não.** Nossa apresentação de seis slides abriu no PowerPoint para Mac 16.118 sem aviso de reparo e com as anotações do orador. A tabela chegou como caixas e linhas separadas, o gráfico como imagem, e a fonte dos títulos, que o Mac não tinha, apareceu como uma simples. Não testamos animações."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",

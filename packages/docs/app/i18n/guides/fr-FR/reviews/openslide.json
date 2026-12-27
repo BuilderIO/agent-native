@@ -141,12 +141,12 @@
       "t": "**Open Slide ne peut pas importer un diaporama PowerPoint.** Le glisser-déposer d'un fichier ne fait que télécharger une copie sans ajouter de diapositives, alors prévoyez de reconstruire les diapositives existantes."
     },
     "rev:openslide:compat.table.row[1].c[0]": {
-      "h": "4bcb4c0bc1a4",
-      "t": "Seul le texte a été vérifié"
+      "h": "530d8345da7d",
+      "t": "Le tableau devient des blocs"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "6fe02545807c",
-      "t": "**Les zones de texte simples sont restées modifiables, mais les diapositives complexes n’ont pas été testées.** Les neuf zones de texte réparties sur trois diapositives sont restées modifiables dans PowerPoint, ce qui nous dit peu de chose sur les mises en page complexes, les tableaux ou les animations."
+      "h": "d654d5b27967",
+      "t": "**Le texte et les formes restent modifiables, pas le tableau ni le graphique.** Notre présentation de six diapositives s’est ouverte dans PowerPoint pour Mac 16.118 sans demande de réparation, avec les notes du présentateur. Le tableau est arrivé en blocs et traits séparés, le graphique en image, et la police des titres, absente du Mac, a été remplacée par une police simple. Les animations n’ont pas été testées."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",

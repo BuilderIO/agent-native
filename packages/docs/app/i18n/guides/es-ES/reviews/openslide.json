@@ -141,12 +141,12 @@
       "t": "**Open Slide no puede importar una presentación de PowerPoint.** Arrastrar una solo descarga una copia y no añade ninguna diapositiva, así que planifica reconstruir las diapositivas existentes."
     },
     "rev:openslide:compat.table.row[1].c[0]": {
-      "h": "4bcb4c0bc1a4",
-      "t": "Solo se comprobó el texto"
+      "h": "530d8345da7d",
+      "t": "La tabla se divide en cuadros"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "6fe02545807c",
-      "t": "**Los cuadros de texto sencillos se mantuvieron editables, pero las diapositivas complejas no se han probado.** Los nueve cuadros de texto en tres diapositivas se mantuvieron editables en PowerPoint, lo que nos dice poco sobre diseños complejos, tablas o animaciones."
+      "h": "d654d5b27967",
+      "t": "**El texto y las formas siguieron editables, pero la tabla y el gráfico no.** Nuestra presentación de seis diapositivas se abrió en PowerPoint para Mac 16.118 sin aviso de reparación y con las notas del orador. La tabla llegó como cuadros y líneas sueltos, el gráfico como imagen, y la fuente de los títulos, que no estaba en el Mac, se vio como una sencilla. No probamos las animaciones."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",

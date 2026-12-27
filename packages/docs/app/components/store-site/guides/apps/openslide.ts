@@ -58,8 +58,8 @@ export const openslide: AppGuide = {
         {
           app: "Editable PowerPoint export",
           cells: [
-            { status: "unknown", text: "Text only checked" },
-            "**Simple text boxes stayed editable, but complex slides are untested.** All nine text boxes across three slides stayed editable in PowerPoint, which tells us little about complex layouts, tables or animations.",
+            { status: "partial", text: "Table splits into boxes" },
+            "**Text and shapes stayed editable, but the table and chart didn’t.** Our six-slide deck opened in PowerPoint for Mac 16.118 without a repair warning, with its speaker notes. The table arrived as separate boxes and lines, the chart as a picture, and a heading font the Mac didn’t have showed as a plain one. We didn’t test animations.",
           ],
         },
       ],
