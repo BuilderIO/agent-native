@@ -29,6 +29,8 @@ const koKR = {
     trials: {
       granola:
         "Meetily, Anarlog, Yogurt는 내 컴퓨터에서 통화를 요약할 수 있습니다. 먼저 짧은 연습 통화를 녹음한 다음 이름과 날짜를 확인하세요.",
+      "wispr-flow":
+        "군더더기 단어를 제거하고 이름을 가르치고 싶다면 Hex부터 시도해 보세요. Linux 테스트에서는 커서 위치에 붙여넣었고 오프라인에서도 작동했습니다. Handy와 OpenWhispr의 Linux 음성 입력 테스트는 아직 진행되지 않았으니 전환 전에 각 앱에서 같은 문장을 말해 보세요.",
       "openai-skydive":
         "Freefall, Opensky, DeskDive, LocalDive는 선택한 모델로 로컬에서 실행됩니다. Linux 테스트에서는 어느 것도 테스트 셀을 변경하지 못했습니다. 맡기기 전에 작은 작업을 직접 실행해 보세요.",
       tldraw:

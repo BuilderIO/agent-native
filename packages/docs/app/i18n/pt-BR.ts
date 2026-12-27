@@ -29,6 +29,8 @@ const ptBR = {
     trials: {
       granola:
         "O Meetily, o Anarlog e o Yogurt podem resumir chamadas no seu próprio computador. Grave primeiro uma chamada curta de teste e confira os nomes e as datas.",
+      "wispr-flow":
+        "Teste primeiro o Hex se você quer remover vícios de linguagem e ensinar seus nomes; no nosso teste no Linux, ele colou no cursor e funcionou offline. Nossos testes de ditado no Linux do Handy e do OpenWhispr ainda não aconteceram, então fale a mesma frase em cada app antes de mudar.",
       "openai-skydive":
         "Freefall, Opensky, DeskDive e LocalDive rodam localmente com os modelos que você escolher. Nos testes no Linux, nenhum alterou nossa célula de teste, então execute uma tarefa pequena por conta própria antes de confiar neles.",
       tldraw:
