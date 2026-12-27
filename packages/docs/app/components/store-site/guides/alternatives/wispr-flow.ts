@@ -42,6 +42,32 @@ export const wisprFlowAlternatives: AlternativesGuide = {
       ],
     },
   },
+  outside: [
+    {
+      id: "hex",
+      name: "Hex",
+      icon: "hex.svg",
+      href: "https://github.com/anomalyco/hex",
+      action: "Visit Hex",
+      ungraded: true,
+    },
+    {
+      id: "handy",
+      name: "Handy",
+      icon: "handy.png",
+      href: "https://github.com/cjpais/Handy",
+      action: "Visit Handy",
+      ungraded: true,
+    },
+    {
+      id: "openwhispr",
+      name: "OpenWhispr",
+      icon: "openwhispr.svg",
+      href: "https://github.com/OpenWhispr/openwhispr",
+      action: "Visit OpenWhispr",
+      ungraded: true,
+    },
+  ],
   apps: {
     hex: {
       intro:

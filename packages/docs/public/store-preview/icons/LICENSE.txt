@@ -233,3 +233,14 @@ https://github.com/lymvista/DeskDive/blob/629a2292328dca6d7052e32d193662d581e40d
 localdive.png
 Apache-2.0. Identifies LocalDive in our comparison.
 https://github.com/EschatiaLabs/localdive/blob/cbc2d696a7ad99f3d3e57b7aecab61d6def90f85/docs/brand/png/localdive-appicon-1024.png
+hex.svg
+Copyright (c) 2026 Anomaly Co and the Hex contributors
+https://github.com/anomalyco/hex/blob/dev/site/public/favicon.svg
+
+handy.png
+Copyright (c) 2026 cjpais and the Handy contributors
+https://github.com/cjpais/Handy/blob/main/src-tauri/icons/icon.png
+
+openwhispr.svg
+Copyright (c) 2026 OpenWhispr and the OpenWhispr contributors
+https://github.com/OpenWhispr/openwhispr/blob/main/src/assets/logo.svg

@@ -299,6 +299,11 @@
     "note": "Open-source spreadsheet editor. No subscription required for local use.",
     "url": "https://github.com/storytold/gridcraft"
   },
+  "Handy": {
+    "label": "Free",
+    "note": "The MIT-licensed dictation app is free and works completely offline. Checked December 2026.",
+    "url": "https://github.com/cjpais/Handy"
+  },
   "Helio": {
     "label": "Free",
     "note": "The GPL-licensed desktop music sequencer is free.",
@@ -308,6 +313,11 @@
     "label": "Free",
     "note": "Hermes Agent itself is free and open source. A hosted model or the optional Nous Portal subscription may cost extra.",
     "url": "https://hermesagent.com/"
+  },
+  "Hex": {
+    "label": "Free",
+    "note": "The MIT-licensed dictation app is free. Its first run downloads a speech model. Checked December 2026.",
+    "url": "https://github.com/anomalyco/hex"
   },
   "HyperFrames": {
     "label": "Free",
@@ -764,6 +774,11 @@
     "note": "Free and open source, with the full LibreOffice suite included.",
     "url": "https://www.libreoffice.org/download/download-libreoffice/"
   },
+  "OpenWhispr": {
+    "label": "Free",
+    "note": "The MIT-licensed app is free for local models. Cloud providers charge for their own minutes. Checked December 2026.",
+    "url": "https://github.com/OpenWhispr/openwhispr"
+  },
   "ONLYOFFICE Document Editor": {
     "label": "Free",
     "note": "The desktop editors are free and open source. Hosting live editing on your own server may cost extra.",
@@ -828,5 +843,10 @@
     "label": "Free",
     "note": "Yogurt is free and open source under the MIT license.",
     "url": "https://github.com/FrigadeHQ/yogurt"
+  },
+  "Wispr Flow": {
+    "label": "$15/mo",
+    "note": "Free includes a weekly dictation allowance. Pro is $15 a month, or $12 a month billed yearly. Checked December 26, 2026.",
+    "url": "https://wisprflow.ai/pricing"
   }
 }
