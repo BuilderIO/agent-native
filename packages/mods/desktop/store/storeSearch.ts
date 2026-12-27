@@ -79,6 +79,8 @@ interface Listing {
 // A full sentence can miss every strict result because of one extra word. Look for
 // evidence in a single listed mod, never across all the capabilities of its host.
 const hosts = new Set([...profiles.keys()].map((key) => key.split(":")[0]));
+// Hex also describes a color notation. Keep it as a search term, not a host constraint.
+hosts.delete("hex");
 const directions = new Set([
   "export",
   "import",
@@ -199,7 +201,20 @@ export function createStoreSearch<T>(
     add(title, 3);
     for (const token of vector.keys())
       frequency.set(token, (frequency.get(token) ?? 0) + 1);
-    return { item, title, compact, modCompacts, fields, aliases, vector, mods };
+    const dictation = profiles
+      .get(modFor ?? id ?? "")
+      ?.includes("speech to text");
+    return {
+      item,
+      title,
+      compact,
+      modCompacts,
+      fields,
+      aliases,
+      vector,
+      mods,
+      dictation,
+    };
   });
   const idf = new Map(
     [...frequency].map(([token, count]) => [
@@ -232,6 +247,8 @@ export function createStoreSearch<T>(
     for (let size = 2; size <= 3; size++)
       for (let start = 0; start + size <= spoken.length; start++)
         runs.add(spoken.slice(start, start + size).join(""));
+    // "to" is a stop word in the index, but the direction matters for speech.
+    const readAloud = /\btext to speech\b/.test(phrase);
     const hits = [];
     for (const {
       item,
@@ -243,7 +260,9 @@ export function createStoreSearch<T>(
       terms,
       mods,
       norm,
+      dictation,
     } of indexed) {
+      if (readAloud && dictation) continue;
       const boost =
         title === phrase
           ? 10

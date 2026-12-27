@@ -24,7 +24,6 @@ interface LocalWebModListing {
   readonly summary: string;
 }
 
-// Keep these tools out of Store search until the Hex host is listed.
 export const hexToolListings = [
   {
     appId: "hex",
@@ -64,6 +63,7 @@ export const handyToolListings = [
 ] as const;
 
 export const nativeToolListings = [
+  ...hexToolListings,
   {
     appId: "bruno",
     id: "check-import",
