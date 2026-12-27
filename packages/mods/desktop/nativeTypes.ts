@@ -14,6 +14,7 @@ export type NativeExternalAppId =
   | "handy"
   | "hex"
   | "meetily"
+  | "openwhispr"
   | "audacity"
   | "mixxx";
 

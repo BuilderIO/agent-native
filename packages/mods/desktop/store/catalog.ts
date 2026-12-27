@@ -256,6 +256,12 @@ const curatedExtraApps = (t3Id: string, t3Name: string) =>
       "Transcribe a meeting recording and request a local summary on an Apple silicon Mac.",
     ],
     [
+      "openwhispr",
+      "OpenWhispr",
+      "Audio",
+      "Dictate or transcribe audio files locally on an Apple silicon Mac.",
+    ],
+    [
       "helio",
       "Helio",
       "Audio",

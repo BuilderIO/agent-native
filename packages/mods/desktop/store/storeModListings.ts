@@ -81,9 +81,29 @@ export const meetilyToolListings = [
   },
 ] as const;
 
+export const openWhisprToolListings = [
+  {
+    appId: "openwhispr",
+    id: "transcript-corrections",
+    name: msg("Fix transcript terms"),
+    summary: msg(
+      "Correct repeated names and phrases in a TXT transcript and save a new copy.",
+    ),
+  },
+  {
+    appId: "openwhispr",
+    id: "caption-check",
+    name: msg("Check captions"),
+    summary: msg(
+      "Check captions and save WebVTT. SRT times can be inaccurate. The tool preserves them.",
+    ),
+  },
+] as const;
+
 export const nativeToolListings = [
   ...hexToolListings,
   ...meetilyToolListings,
+  ...openWhisprToolListings,
   {
     appId: "bruno",
     id: "check-import",

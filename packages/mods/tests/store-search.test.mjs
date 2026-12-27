@@ -58,3 +58,22 @@ test("Meetily's copy tools match the requested meeting task", () => {
   );
   assert.equal(match("offline dictation")[0]?.id, "hex");
 });
+
+test("OpenWhispr and its file tools match distinct searches", () => {
+  const match = createStoreSearch(
+    [
+      { id: "openwhispr", name: "OpenWhispr", text: "Audio" },
+      { modFor: "openwhispr", name: "Fix transcript terms", text: "Names" },
+      { modFor: "openwhispr", name: "Check captions", text: "Subtitles" },
+      { id: "meetily", name: "Meetily Community", text: "Audio" },
+    ],
+    (item) => item,
+  );
+  assert.equal(match("open whispr")[0]?.id, "openwhispr");
+  assert.equal(
+    match("replace repeated names")[0]?.name,
+    "Fix transcript terms",
+  );
+  assert.equal(match("caption reading speed")[0]?.name, "Check captions");
+  assert.equal(match("meeting transcription")[0]?.id, "meetily");
+});
