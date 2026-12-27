@@ -1472,8 +1472,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Compare one auto-layout frame at phone**, tablet and desktop widths side by side, before a button wraps or stacks badly.",
     points: [
-      "You see one auto-layout frame at phone (390 px), tablet (768 px) and desktop (1280 px) widths side by side, using your current text, fonts and layout rules.",
-      "You can see exactly where the layout wraps or stacks badly at each width before you ship it.",
+      "You see one auto-layout frame at phone (390 px), tablet (768 px) and desktop (1280 px) widths side by side, using your current text, fonts and layout rules, so wraps and bad stacking at each width show up before you ship.",
       "The preview leaves the file, exports and undo history unchanged, and you scroll across to see all three on a smaller screen.",
       "It needs one selected auto-layout frame; press Escape to return to editing.",
     ],
@@ -1565,8 +1564,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Set a file-size ceiling** and Squoosh lowers quality until the export fits.",
     points: [
-      "Squoosh picks the highest quality that still fits your limit, for MozJPEG, lossy WebP or AVIF below quality 100.",
-      "You set the limit in whole KB from 1 KB, where 1 KB is 1,000 bytes, and each side keeps its own target.",
+      "Squoosh lowers quality until your image fits, so you get the best version that fits instead of guessing at the slider.",
+      "This works for MozJPEG, lossy WebP and AVIF below quality 100, you set the limit in whole KB from 1 KB (1 KB is 1,000 bytes), and each side keeps its own target.",
       "If even the lowest quality exceeds the limit, you keep your current settings and can resize the image and try again.",
     ],
     howTo:
@@ -1578,6 +1577,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "You start from a named recipe instead of setting format and quality by hand.",
       "Web hero means AVIF at quality 48, Avatar means WebP at 80, Social JPG means MozJPEG at 82 and Retina WebP means WebP at 90, while Tiny PNG uses OxiPNG with palette quantization on.",
+      "When you change settings so they no longer match a recipe, the menu shows Custom.",
       "You can fine-tune Quality on one side after picking a recipe, and recipes change the encoder and palette only, so your Resize settings and the picture's dimensions stay as they are.",
     ],
     howTo:
@@ -1588,7 +1588,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "On an Apple silicon Mac, at an empty Ghostty Tag prompt, **tag your signed-in agent to explain a terminal error** and place one suggested command at the prompt. Nothing runs until you press Return to run it.",
     points: [
       "You can press Command-R to ask for a different command, or edit the suggestion in place before running anything.",
-      "Requests use at most the last 200 screen rows and the last four exchanges in the same shell, agents get at most one project text file up to 8 KiB, must return one command up to 1,000 bytes, and cannot open files directly.",
+      "It reads at most the last 200 screen rows and the last four exchanges in the same shell, and the agent can read at most one project text file (up to 8 KiB) but cannot open files directly, so it comes back with one command of at most 1,000 bytes.",
+      "Return is ignored for the first half second, so the confirming press cannot run the suggestion by accident.",
       "Check every suggested command first, since terminal text can mislead and one command can still damage files.",
     ],
     howTo:
@@ -1596,9 +1597,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "ghostty-toggle-tabs": {
     intro:
-      "With Agent-Native open, **Command-B jumps Ghostty back to your previous tab in the same window**, and again to return.",
+      "**Command-B jumps Ghostty back to your previous tab in the same window**, and again to return.",
     points: [
-      "Works while a command or log stream is running in either tab.",
+      "You can switch back and forth while a command or log stream is running in either tab.",
       "Command-9 still selects the rightmost tab, and Control-Tab still moves one tab.",
       "Needs macOS Accessibility permission on macOS with Ghostty 1.4.0 or later.",
       "It watches only the Ghostty process and reads no scrollback, clipboard, or tab titles.",
@@ -1610,7 +1611,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Compare gaps finds the odd space in a selected row or column**. It marks that one gap on the canvas with its size beside the typical size.",
     points: [
-      "You select three or more shapes in a row or column and see the one uneven gap marked on the canvas, with its size beside the typical gap size.",
+      "If every gap matches, the status bar says the gaps are even, so you know the row or column is clean without measuring it yourself.",
       "You can fix just that gap, knowing the status bar also counts how many gaps differ when several do.",
       "A gap counts as uneven only when it differs from the typical gap by more than 0.5 document units, and only the gap that differs most is marked.",
       "Nothing in the document or selection changes; press Escape, change the selection or edit the document to clear the mark.",
@@ -1622,7 +1623,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Flag fractional edges checks whether shape edges land on whole output pixels at the saved export scale**. It outlines the shapes that do not, so you can fix them before exporting.",
     points: [
-      "You run the check at your saved export scale and see outlines on every shape whose edges fall between whole output pixels, so you can fix them before exporting.",
+      "Each flagged shape is outlined with its fractional edges marked and a label such as \"left, top 0.5 px\" naming which edges fall between whole output pixels.",
       "The status bar counts every flagged object and hovering it lists them all, even when the canvas marks are capped at 500 outlined and 12 labelled shapes.",
       "An edge counts as fractional only when it is more than 0.01 output pixels off a whole pixel from its artboard corner, the check covers visible objects up to 10000 (or your selection), and it uses 1x when no export scale is saved.",
       "Nothing is moved or snapped; press Escape, change the selection or edit the document to clear the marks.",
@@ -1771,6 +1772,17 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     ],
     howTo:
       "Add speaker notes to your slides, then choose Present → Speaker teleprompter from the arrow beside Present.",
+  },
+  "hyperframes-copy-chapters": {
+    intro:
+      "**Copy chapter titles and timestamps for your video description** from the markers Studio already has, after checking the list.",
+    points: [
+      "Only the first chapter in each whole second survives, so chapters from fast cuts within the same second collapse into a single line.",
+      "If clipboard access is unavailable, you select and copy the lines manually instead.",
+      "You can reopen the list after moving a cut to see its new time.",
+    ],
+    howTo:
+      "Right-click the timeline ruler or the scrubber below the video and choose Copy chapters. Check the list, then choose Copy and paste it into your video description.",
   },
   "hyperframes-zoom-clicks": {
     intro:
@@ -2119,10 +2131,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   inbox: {
     intro:
-      "Inbox sits above Pinned and Recents and gathers questions, approvals and plan reviews waiting across projects. Each waiting chat appears once, and answering it in its own chat returns it to its usual place.",
+      "Inbox sits above Pinned and Recents and gathers **questions, approvals and plan reviews waiting across projects**. Each waiting chat appears once, and answering it in its own chat returns it to its usual place.",
     points: [
-      "You open a row to answer or review the request in its original chat, and nothing is approved for you.",
-      "Settled chats stay out even if a request is still pending, each waiting chat appears once, and Inbox disappears when nothing is waiting.",
+      "You open a row to answer or review the request in its original chat, and nothing is approved for you, and hovering a row title shows the full request.",
+      "Settled chats stay out even if a request is still pending, and Inbox disappears when nothing is waiting.",
       "Clear from Inbox hides only that request, and Show brings cleared requests back.",
     ],
     howTo:
