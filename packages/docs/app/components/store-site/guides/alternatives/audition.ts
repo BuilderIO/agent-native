@@ -126,6 +126,13 @@ export const auditionAlternatives: AlternativesGuide = {
             url: "https://news.ycombinator.com/item?id=49549562",
             kind: "good",
           },
+          {
+            text: "I am extremely disappointed with Audacity 4.0 and have decided to stop using this version because its numerous problems make even basic audio editing unnecessarily difficult.",
+            emphasis: "decided to stop using this version",
+            source: "Audacity Forum, 2026",
+            url: "https://forum.audacityteam.org/t/audacity-4-0-is-unusable-for-serious-audio-editing-multiple-critical-usability-problems/154788/1",
+            kind: "bad",
+          },
         ],
         questions: [
           {

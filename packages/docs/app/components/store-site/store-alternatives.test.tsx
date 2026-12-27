@@ -1433,6 +1433,9 @@ it("keeps every Photoshop app and overall score when localized speed notes are u
     </AgentNativeI18nProvider>,
   );
   expect(html).toContain('id="score-gimp"');
+  const gimp = html.split('id="score-gimp"').at(1)?.split("</tr>").at(0);
+  expect(gimp).toContain("開く操作のみ");
+  expect(gimp).not.toContain("opening files only");
   expect(html).not.toContain('href="#option-gimp"');
   for (const original of en.scores) {
     const row = scores.find((item) => item.id === original.id);

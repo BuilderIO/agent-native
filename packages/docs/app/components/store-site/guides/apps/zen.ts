@@ -27,7 +27,8 @@ export const zen: AppGuide = {
     "**Zen’s import keeps pinned tabs.** We read its code and release notes but didn’t try it ourselves, so save your unpinned links from Arc’s signed-out screen too.",
   snag: "There’s no row of tabs along the top, and no setting to bring it back.",
   notes: {
-    "your-arc-spaces-imported": "Zen documents the import. We didn’t try it. Arc: this is about leaving Arc, so it doesn’t apply to Arc itself.",
+    "your-arc-spaces-imported":
+      "Zen documents the import. We didn’t try it. Arc: this is about leaving Arc, so it doesn’t apply to Arc itself.",
     "a-space-for-each-project":
       "Each Zen space has its own tabs, pins and folders.",
     "different-sign-ins-side-by-side":
