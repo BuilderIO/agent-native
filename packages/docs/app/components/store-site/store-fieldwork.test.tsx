@@ -1142,13 +1142,13 @@ it("keeps the 300-task network grades separate from the 3,000-task local test", 
   }
 });
 
-// oracle-change: The December 26 HTML export test gives the OneNote alternatives three shared jobs.
-it("grades only NoteCraft and AFFiNE on the OneNote guide and NoteCraft review", () => {
+// oracle-change: OneNote was timed against NoteCraft on December 27. The December 26 test keeps grading the alternatives.
+it("grades OneNote against NoteCraft without changing the NoteCraft and AFFiNE grades", () => {
   const guide = alternatives.find((page) => page.slug === "onenote");
   const review = reviews.find((item) => item.id === "notecraft");
   assert(guide && review);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  expect(originalScores.performance).toBeCloseTo(12.99, 1);
   expect(rows.find((row) => row.id === "notecraft")?.performance).toBe(100);
   expect(rows.find((row) => row.id === "affine")?.performance).toBeCloseTo(
     10.699,

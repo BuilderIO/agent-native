@@ -1992,6 +1992,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Sibelius First now has a separate Mac test.
     sibelius:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Sibelius First was tested on a Mac, MuseScore Studio and LilyPond and Frescobaldi on Linux. MuseScore Studio ran in both, and its grade comes from Linux.",
+    // oracle-change: OneNote was timed against NoteCraft on December 27, apart from the AFFiNE test.
+    onenote:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. NoteCraft appears in both tests; its grade comes from the one with AFFiNE.",
     // oracle-change: Vikunja now uses the network trial against Todoist.
     todoist:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",
