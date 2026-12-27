@@ -1,6 +1,5 @@
 import type { Trial } from "../store-fieldwork";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const signupSpeed =
   "**Umami showed the page counts sooner, but we waited about 91 seconds for its signup funnel.** PostHog reopened the same funnel in 1.2 seconds. That matters if you regularly check where people leave during signup.\n\nPostHog reused a saved result. Umami calculated the funnel again. We timed self-hosted versions with 78,750 made-up page views. We couldn’t time Amplitude because we didn’t have access to an account.";
 
