@@ -244,6 +244,12 @@ const curatedExtraApps = (t3Id: string, t3Name: string) =>
       "Write sheet music, arrange full scores and audition parts on an Apple silicon Mac.",
     ],
     [
+      "anarlog",
+      "Anarlog",
+      "Audio",
+      "Transcribe recordings with Apple Speech and summarize meetings with Apple Intelligence on macOS 26 or later.",
+    ],
+    [
       "hex",
       "Hex",
       "Audio",
