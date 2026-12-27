@@ -70,11 +70,13 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           "**Freefall works with many models.** The maker lists OpenAI, Anthropic, Gemini, OpenRouter and local servers including Ollama, LM Studio and vLLM, plus a ChatGPT-plan route with no API key.",
           "**You can try it with no key and no network.** The maker’s Demo mode is scripted, runs offline and never clicks; it runs in dry-run and Guide modes only.",
           "**Private mode narrows the capture.** The maker says only the app you pick is captured and read, anything outside its windows is masked, and password field values are never read in either mode. There is no telemetry.",
+          "**On Linux, the consent screen works as the maker describes.** In our Dec 26, 2026 test on a rented Linux machine, Freefall named the hosted service it would send to and sent nothing when we refused. With a local model it reported that nothing leaves the computer, and our network check agreed. Voice was not tested there: the Linux client has no voice input.",
         ],
         bad: [
           "**Mac means Apple silicon.** The maker says macOS 14 or later on Apple silicon, and Intel Macs are not supported. Windows and Linux builds are previews, and the Windows installer is not signed yet.",
           "**Real work needs a model you pay for or run yourself.** Apart from Demo and a local model, you paste an API key for the provider you choose, and your screen frames and held-shortcut voice go to that provider.",
           "**Permissions attach to Freefall itself.** The maker warns that permissions granted to Terminal or your editor do nothing for the app, and rebuilds can silently break them.",
+          "**On Linux, our local-model edit never landed.** Typed into LibreOffice Calc with a local vision model on Dec 26, 2026, Freefall refused its first command because Linux background mode acts on elements only and offers no drive mode, so Friday croissants stayed 24. It also read back 18 (muffins) when asked for Friday croissants, and synthetic mouse moves and Escape keys did not stop its run, although a stop signal did. That is the Linux preview build with a local model, typed by command line, not the Mac app with a hosted model.",
         ],
         questions: [
           {
@@ -117,14 +119,15 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
         intro:
           "Opensky’s maker says **voice works as soon as you install it on Mac and Windows**, with speech turned into text on your computer by default.",
         good: [
-          "**A private mode with no account and no key.** The maker says setup downloads a vision model once (1.9 GB), then works with the internet disconnected. Nothing else to install.",
+          "**A private mode with no account and no key, on Mac and Windows.** The maker says setup downloads a vision model once (1.9 GB), then works with the internet disconnected. Nothing else to install. On Linux the app does not offer that download and sends you to a local server instead.",
           "**You choose who hears you.** Settings shows who receives your voice before you speak: on-device transcription by default on Mac and Windows, or a live conversation with the AI you chose.",
-          "**Some commands need no AI at all.** The maker lists built-in commands such as label and open that run on your computer, and they work before any model is set up.",
+          "**Some commands need no AI at all.** The maker lists built-in commands such as label and open that run on your computer, and they work before any model is set up. We saw the label command work offline on Linux on Dec 26, 2026.",
         ],
         bad: [
           "**Local means a big download and slower answers.** The 1.9 GB model is a one-time download from Hugging Face, and the maker says the private AI on Windows runs on the processor, so it needs more time than on a Mac.",
           "**Linux voice is a setup job.** On Linux you add Whisper yourself or let a speech-aware AI hear you, and desktop tools differ by Linux setup (X11, GNOME Wayland, Hyprland and others).",
           "**Updates are large.** The maker says Opensky downloads new versions of about 130 to 190 MB in the background once a day and installs them when you quit.",
+          "**On Linux, every model-driven step failed in our test.** With Opensky’s suggested local Qwen3-VL 2B model and Whisper voice on Dec 26, 2026, Opensky heard the spoken lines and showed Thinking, but its model replies either broke the local server call or came back unusable, and no spreadsheet cell ever changed. The built-in label command above did work. ChatGPT sign-in and API-key routes were not tested, and Mac and Windows were not tested.",
         ],
         questions: [
           {
@@ -159,24 +162,24 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
     },
     deskdive: {
       intro:
-        "DeskDive is a free, open-source desktop-control tool for Linux, Mac and Windows. It gives a coding agent you already use, or a local Ollama model, eyes and hands on your desktop over MCP. It has no voice window of its own.",
+        "DeskDive is a free, open-source desktop-control tool for Linux, Mac and Windows. It gives a coding agent you already use, or a local Ollama model, eyes and hands on your desktop over MCP. Its own voice path needs a cloud key, so the local route is text only.",
       review: {
         intro:
           "DeskDive’s maker sells **control staying with you**: moving your mouse or pressing a key pauses automation, and risky actions wait at a local Confirm dialog.",
         good: [
           "**It plugs into agents you may already have.** The maker lists Claude Code, Codex, OpenCode, Cursor, Antigravity and GitHub Copilot CLI over MCP, or a local Ollama brain on your own computer.",
           "**Cloud spending can be capped to zero.** The maker’s docs describe blocking metered cloud calls entirely and keeping the decision steps local, so a local run sends nothing off the machine on loopback.",
-          "**Guide mode only points.** The maker says Guide mode highlights targets on screen without clicking unless you switch modes, and the floating HUD is hidden from screenshots.",
+          "**Guide mode only points.** The maker says Guide mode highlights targets on screen without clicking unless you switch modes, and the floating HUD is hidden from screenshots. We saw the highlight half work on Linux on Dec 26, 2026: DeskDive labelled the Friday croissants cell on screen with no click and no cell change.",
         ],
         bad: [
           "**There is no voice app here.** DeskDive is the hands layer: you still need a connected agent app for conversation, and any voice would come through that agent, not DeskDive itself.",
           "**It is a developer tool.** Setup means registering DeskDive with an agent CLI or wiring MCP by config, not opening an app and talking.",
-          "**The maker’s speed and safety claims are its own.** Its demo page reports instant stop and local Confirm gates.",
+          "**On our local Linux test, no edit ever happened.** With DeskDive’s local Ollama brain on Dec 26, 2026, no model turn completed on that machine, so every typed step stopped before acting and the sheet never changed. Voice was not tested: the binary’s voice path needs a cloud key, which this test does not use. Cloud providers and signed-in coding agents were not tested either.",
         ],
         questions: [
           {
             q: "What do I still need besides DeskDive?",
-            a: "An agent to drive it: one of the coding agents the maker lists (Claude Code, Codex, OpenCode, Cursor, Antigravity or GitHub Copilot CLI) connected over MCP, an installed agent CLI DeskDive launches, or a local Ollama model on loopback. Without one of those, DeskDive alone does not converse.",
+            a: "An agent to drive it: one of the coding agents the maker lists (Claude Code, Codex, OpenCode, Cursor, Antigravity or GitHub Copilot CLI) connected over MCP, an installed agent CLI DeskDive launches, or a local Ollama model on loopback. Without one of those, DeskDive alone does not converse. DeskDive’s own voice path needs a cloud key, so it stays untested on the local route.",
             sources: [
               ["DeskDive README", "https://github.com/lymvista/DeskDive"],
             ],
@@ -212,7 +215,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
         bad: [
           "**You install and feed Ollama first.** Setup needs Ollama 0.12.11 or newer, then downloads the profile’s models. First-time model downloads need the network.",
           "**Linux is X11 only in this release.** The maker says Wayland has input and capture limits, so Linux runs need an X11 session.",
-          "**Local models are the ceiling.** Action choices come from the local decision model in your profile, so results depend on the hardware profile you pick.",
+          "**Local models are the ceiling.** Action choices come from the local decision model in your profile, so results depend on the hardware profile you pick. On Dec 26, 2026, with the smallest (tiny) profile on a rented Linux machine, typed requests grounded to the wrong cells (a unit-price cell instead of the quantity) and reported work done with no value changed. Mouse moves and Escape did not stop its typed run. Voice was not tested because the speech models were not downloaded. The next profile up (balanced) is untested.",
         ],
         questions: [
           {
