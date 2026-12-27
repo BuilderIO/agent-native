@@ -65,12 +65,12 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "excalidraw-dark": {
-    src: "/store-preview/mods/excalidraw-dark.mp4?v=87fb791157",
+    src: "/store-preview/mods/excalidraw-dark.mp4?v=e3842c5716",
     width: 1280,
     height: 800,
     alone: {
-      poster: "/store-preview/mods/excalidraw-dark-result.webp?v=f55d5250fe",
-      alt: "An Excalidraw board for a lighthouse coast trip switches from dark to light and back. In dark mode the canvas is true black, and the photo of Point Montara keeps its colors in both.",
+      poster: "/store-preview/mods/excalidraw-dark-result.webp?v=806dbb8d59",
+      alt: "An Excalidraw board for a lighthouse coast trip in light mode. A smooth wipe reveals Fixed Dark Mode on a true-black canvas while the photo of Point Montara keeps its natural colors.",
     },
   },
   "excalidraw-highlight-words": {
@@ -114,13 +114,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "figcraft-simulate-colorblindness": {
-    src: "/store-preview/mods/figcraft-simulate-colorblindness.mp4?v=a3ab796ee7",
+    src: "/store-preview/mods/figcraft-simulate-colorblindness.mp4?v=f31af9b3d7",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-simulate-colorblindness-result.webp?v=087620944b",
-      alt: "FigCraft with a travel page called Where to next? and deuteranopia simulated. The red button and the red flowers look olive, and the pink desert sky looks yellow and gray.",
+        "/store-preview/mods/figcraft-simulate-colorblindness-result.webp?v=85f7d5270d",
+      alt: "FigCraft with a travel page called Where to next?. A smooth wipe reveals deuteranopia color vision simulation: the red button and red flowers look olive, and the pink desert sky looks yellow and gray.",
     },
   },
   "figcraft-stress-test-text": {
@@ -144,13 +144,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "openpencil-simulate-colorblindness": {
-    src: "/store-preview/mods/openpencil-simulate-colorblindness.mp4?v=9dfb98deae",
+    src: "/store-preview/mods/openpencil-simulate-colorblindness.mp4?v=c0b030bab1",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/openpencil-simulate-colorblindness-result.webp?v=ba519e1a6b",
-      alt: "In OpenPencil, choosing Deuteranopia under View > Color vision turns a poster's red poppies and green leaves olive and brown. Choosing Normal brings the colors back.",
+        "/store-preview/mods/openpencil-simulate-colorblindness-result.webp?v=202b2b0815",
+      alt: "In OpenPencil, a smooth wipe compares a wildflower poster in normal color against deuteranopia simulation, turning the red poppies and green leaves olive and brown.",
     },
   },
   "openpencil-preview-breakpoints": {
@@ -288,23 +288,23 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "vectorcraft-flag-fractional-edges": {
-    src: "/store-preview/mods/vectorcraft-flag-fractional-edges.mp4?v=2a36c2e92b",
+    src: "/store-preview/mods/vectorcraft-flag-fractional-edges.mp4?v=5f6615f2fb",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/vectorcraft-flag-fractional-edges-result.webp?v=8a8398ffce",
-      alt: "A sheet of 18 app icons in VectorCraft. Flag Fractional Edges in the Export menu outlines three of them and says which edges sit half a pixel off. Then the marks clear.",
+        "/store-preview/mods/vectorcraft-flag-fractional-edges-result.webp?v=f1862cd102",
+      alt: "A sheet of 18 app icons in VectorCraft. A smooth wipe reveals Flag Fractional Edges outlining three icons and labeling which edges sit half a pixel off.",
     },
   },
   "squoosh-choose-background": {
-    src: "/store-preview/mods/squoosh-choose-background.mp4?v=c9ea03110c",
+    src: "/store-preview/mods/squoosh-choose-background.mp4?v=a2c46a7538",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/squoosh-choose-background-result.webp?v=4e677be96b",
-      alt: "A made-up harbor-logo.png image with a transparent top band in Squoosh, rendered black on the MozJPEG side. Turning Background on with #88C8F9 fills the transparent top with light blue and brings the output from 3.56 kB to 3.45 kB, then turning Background off restores the start.",
+        "/store-preview/mods/squoosh-choose-background-result.webp?v=e65e6999a1",
+      alt: "A made-up harbor-logo.png image with a transparent top band in Squoosh, rendered black on the MozJPEG side. A smooth wipe reveals Background enabled with #88C8F9, filling the transparent top with light blue and bringing the output from 3.56 kB to 3.45 kB.",
     },
   },
   "squoosh-presets": {

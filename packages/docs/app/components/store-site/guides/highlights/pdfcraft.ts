@@ -9,5 +9,6 @@ export const pdfcraftHighlights: ReviewQuote[] = [
     text: "PdfCraft works well enough for me that I cancelled my subscription",
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=50065902",
+    emphasis: "works well enough for me",
   },
 ];

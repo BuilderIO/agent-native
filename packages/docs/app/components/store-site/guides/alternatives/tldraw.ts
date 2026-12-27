@@ -17,7 +17,7 @@ export const tldrawAlternatives: AlternativesGuide = {
           app: "Excalidraw",
           cells: [
             { status: "missing", text: "Shapes lost" },
-            "All 20 boards we pasted from tldraw arrived as plain text only. You’ll need to redraw the boxes and arrows in Excalidraw.",
+            "All 20 boards we pasted from tldraw **arrived as plain text only**. You’ll need to redraw the boxes and arrows in Excalidraw.",
           ],
         },
         {
@@ -54,24 +54,28 @@ export const tldrawAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
+          emphasis: "casual and approachable for these kinds of sketches",
           text: "It has a nice nearly-hand-drawn feel that's casual and approachable for these kinds of sketches.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=47303365",
         },
         {
           kind: "good",
+          emphasis: "happy user of tldraw",
           text: "I've been a happy user of tldraw as a whiteboard for ages.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=48941150",
         },
         {
           kind: "bad",
+          emphasis: "lost all the files from browser storage",
           text: "I just signed up to the tldraw cloud and lost all the files from browser storage :'(",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45300211",
         },
         {
           kind: "bad",
+          emphasis: "had to go through my web history",
           text: "I love tldraw, but I'll admit that more than once I’ve had to go through my web history to find a project I forgot to bookmark",
           source: "Hacker News, 2024",
           url: "https://news.ycombinator.com/item?id=42484402",
@@ -136,18 +140,21 @@ export const tldrawAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
+            emphasis: "helps me to express the idea of informality",
             text: "The draft style of Excalidraw helps me to express the idea of informality…",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=40848312",
           },
           {
             kind: "good",
+            emphasis: "it's private and loads instantly",
             text: "…the sketchy look makes it clear designs are rough and not blueprints, it's private and loads instantly.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47571719",
           },
           {
             kind: "good",
+            emphasis: "my drawing was still there",
             text: "I closed a tab and reopened it and my drawing was still there, presumably from localStorage.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47571904",
@@ -160,6 +167,7 @@ export const tldrawAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
+            emphasis: "really a very basic drawing program",
             text: "Yeah I used Excalidraw for a while, but once the novelty of the sketchy look wears off it's really a very basic drawing program.",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=40804699",

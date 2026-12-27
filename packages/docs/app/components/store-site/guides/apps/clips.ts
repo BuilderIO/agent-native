@@ -60,7 +60,7 @@ export const clips: AppGuide = {
           app: "Public Loom video (no MP4)",
           cells: [
             { status: "partial", text: "Embeds only (documented)" },
-            "Plays the video from Loom instead of copying it, so you can’t edit it in Clips.",
+            "Plays the video from Loom instead of copying it, so **you can’t edit it in Clips**.",
           ],
         },
         {
@@ -110,6 +110,7 @@ export const clips: AppGuide = {
       quotes: [
         {
           text: "On clips.agent-native.com, playback fails for every clip in my workspace, which uses bring-your-own S3 storage (workspace S3_* keys).",
+          emphasis: "playback fails for every clip",
           source: "GitHub issue, September 26, 2026",
           href: "https://github.com/BuilderIO/agent-native/issues/6031",
         },

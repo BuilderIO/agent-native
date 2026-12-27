@@ -207,7 +207,7 @@ export const univer: AppGuide = {
           app: "Excel workbook (.xlsx), free version",
           cells: [
             { status: "missing", text: "Paid feature" },
-            "Univer lists Excel import and export as commercial features, from $99 a month. We haven’t tried the commercial version.",
+            "Univer lists **Excel import and export as commercial features**, from $99 a month. We haven’t tried the commercial version.",
           ],
         },
         {
@@ -221,7 +221,7 @@ export const univer: AppGuide = {
           app: "Sheet data in your own web app",
           cells: [
             { status: "partial", text: "You add the storage" },
-            "Univer Sheets doesn’t store anything until a developer adds that. Decide where changes are saved before customers use it.",
+            "Univer Sheets doesn’t store anything until a developer adds that. **Decide where changes are saved** before customers use it.",
           ],
         },
       ],
@@ -315,6 +315,7 @@ export const univer: AppGuide = {
           text: "My experience with it has been that it’s very powerful, but quite difficult to use due to the boilerplate involved, the lacking documentation, and the fact that it seems to be developed mainly for the Chinese market.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=42099219",
+          emphasis: "very powerful, but quite difficult to use",
         },
       ],
     },

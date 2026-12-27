@@ -57,18 +57,21 @@ export const wordAlternatives: AlternativesGuide = {
           text: "You can see every change that your co-editors make as they make it. You can work on one file on two different devices at the same time. That is the kind of sync that I’d like.",
           source: "Hacker News, 2022",
           url: "https://news.ycombinator.com/item?id=34074135",
+          emphasis: "see every change that your co-editors make",
         },
         {
           kind: "bad",
           text: "For example, try moving an image in the word doc. I have been using MS word my entire life it seems, still don't know what the rules are lol.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=48717420",
+          emphasis: "still don't know what the rules are",
         },
         {
           kind: "bad",
           text: "…MS Office started to become worse, not better, in its user interface, so LibreOffice Writer became better than MS Word for what I need…",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50829104",
+          emphasis: "LibreOffice Writer became better than MS Word",
         },
       ],
       questions: [
@@ -143,18 +146,21 @@ export const wordAlternatives: AlternativesGuide = {
             text: "hasn't crashed on me and has 90% of the features already there.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50046901",
+            emphasis: "hasn't crashed on me",
           },
           {
             kind: "bad",
             text: "…changing a text to a headline made it just crash on my M4 MacBook…",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50050813",
+            emphasis: "made it just crash",
           },
           {
             kind: "bad",
-            text: 'Wordcraft failed to detect spacing after paragraphs and I could not use "Remove spacing after paragraph", whereas it worked in Word.',
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50487056",
+            text: "I can't input Vietnamese via ibus-unikey, m17n",
+            source: "Linux app store reviews, 2026",
+            url: "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.wordcraft#686923",
+            emphasis: "I can't input Vietnamese",
           },
         ],
         questions: [
@@ -239,30 +245,37 @@ export const wordAlternatives: AlternativesGuide = {
             text: "Writing a novel in Writer is a pleasure.",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=46216919",
+            emphasis: "Writing a novel in Writer is a pleasure",
           },
           {
             kind: "good",
             text: "…I wrote my whole dissertation in LibreOffice Writer without any issues.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=48342551",
+            emphasis:
+              "whole dissertation in LibreOffice Writer without any issues",
           },
           {
             kind: "good",
             text: "I can use it and exchange documents with people using Word without problem in the enormous majority of the cases.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50047499",
+            emphasis:
+              "exchange documents with people using Word without problem",
           },
           {
             kind: "bad",
             text: "…when existing documents showed up visually misaligned, they had to switch back.",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=43493180",
+            emphasis: "visually misaligned, they had to switch back",
           },
           {
             kind: "bad",
             text: "…LibreOffice Writer is clunky and Word is not much better…",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=40773748",
+            emphasis: "LibreOffice Writer is clunky",
           },
         ],
         questions: [
@@ -332,24 +345,28 @@ export const wordAlternatives: AlternativesGuide = {
             text: "I consider onlyoffice to be better at editing word docs than word.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50531462",
+            emphasis: "better at editing word docs than word",
           },
           {
             kind: "good",
             text: "I have used OnlyOffice for my collaborative writing needs the last year, and it has been great.",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=42838725",
+            emphasis: "it has been great",
           },
           {
             kind: "bad",
             text: "OnlyOffice basically has no character styles that work properly.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=48344413",
+            emphasis: "no character styles that work properly",
           },
           {
             kind: "bad",
             text: "We migrated off it a couple of years ago after losing several days of work due to severe (and, as it turned out, widely known) bugs in how it handled changes/document version tracking.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47632492",
+            emphasis: "losing several days of work",
           },
         ],
         questions: [
@@ -416,6 +433,7 @@ export const wordAlternatives: AlternativesGuide = {
             text: "MathType equations appear blank when I open Word documents in GenOffice, although they display correctly in Microsoft Word.",
             source: "GitHub, 2026",
             url: "https://github.com/genspark-ai/genoffice/issues/2316",
+            emphasis: "MathType equations appear blank",
           },
         ],
         questions: [
@@ -467,7 +485,7 @@ export const wordAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "3 of 12" },
             { status: "partial", text: "15 of 22" },
-            "Most documents looked different in Word. In one, the footnotes started at 8 instead of 1.",
+            "Most documents looked different in Word. In one, the **footnotes started at 8 instead of 1**.",
           ],
         },
         {
@@ -475,7 +493,7 @@ export const wordAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "9 of 12" },
             { status: "partial", text: "18 of 22" },
-            "In some other files saved from its desktop window, hidden comments lost their links to the page and words ran together in picture captions.",
+            "In some other files saved from its desktop window, **hidden comments lost their links to the page** and words ran together in picture captions.",
           ],
         },
         {
@@ -483,7 +501,7 @@ export const wordAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "11 of 12" },
             { status: "partial", text: "18 of 21" },
-            "In a separate document with tracking on, a new edit was saved as ordinary text. Several United Nations PDFs lost their letterhead.",
+            "In a separate document with tracking on, **a new edit was saved as ordinary text**. Several United Nations PDFs lost their letterhead.",
           ],
         },
       ],

@@ -53,6 +53,7 @@ export const excelAlternatives: AlternativesGuide = {
           text: "A workbook that runs perfectly on Windows will open on Mac and just do nothing, with no error.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=47322931",
+          emphasis: "just do nothing, with no error",
         },
       ],
       link: [
@@ -102,12 +103,14 @@ export const excelAlternatives: AlternativesGuide = {
             text: "For my use case, mainly science stuff, works like a charm. I find Calc better because I could never get used to the ribbon, and it's also way faster.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50490446",
+            emphasis: "works like a charm",
           },
           {
             kind: "bad",
             text: "Calc is a poor man's version of Excel: I've found it slow with many rows of data and crash-prone (Office is surprisingly solid).",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=44257684",
+            emphasis: "slow with many rows of data and crash-prone",
           },
         ],
         questions: [
@@ -189,27 +192,31 @@ export const excelAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            text: "I used gridcraft and it worked incredibly well for my needs.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50662657",
+            text: "Very fast app, much better than LibreOffice",
+            source: "Linux app store reviews, 2026",
+            url: "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.gridcraft#684907",
+            emphasis: "Very fast app",
           },
           {
             kind: "bad",
             text: "i can't save the file, i've tried save as then save it to my Desktop and still doesn't work at all",
             source: "GitHub, 2026, about a CSV file",
             url: "https://github.com/storytold/gridcraft/issues/5331",
+            emphasis: "i can't save the file",
           },
           {
             kind: "bad",
-            text: "… I have almost 2000 fonts on my system but GridCraft can't list them. I see only a few default fonts in font picker.",
-            source: "GitHub, 2026",
-            url: "https://github.com/storytold/gridcraft/issues/5077",
+            text: "Ubuntu 26.04. App opens to a black screen then ... nothing.",
+            source: "Linux app store reviews, 2026",
+            url: "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.gridcraft#684100",
+            emphasis: "opens to a black screen",
           },
           {
             kind: "bad",
             text: "I always use spreadsheets in Italian and unfortunately I don't like it here as my knowledge of formulas in English is 0 …",
             source: "GitHub, 2026",
             url: "https://github.com/storytold/gridcraft/issues/4927",
+            emphasis: "unfortunately I don't like it here",
           },
         ],
         questions: [
@@ -295,12 +302,14 @@ export const excelAlternatives: AlternativesGuide = {
             text: "Excel still can’t open tab-delimited or UTF-8 CSV files in one go, but GenOffice detects the format automatically and opens them cleanly on the first try. That’s a big plus for me.",
             source: "note.com, 2026, translated from Japanese",
             url: "https://note.com/lumidina/n/n18faec84fa4b",
+            emphasis: "detects the format automatically",
           },
           {
             kind: "bad",
             text: "The bar chart, though, honestly came out wrong. The frame carried over, but in my file the chart was squashed down to a tiny size.",
             source: "note.com, 2026, translated from Japanese",
             url: "https://note.com/sugurukun_ai/n/n1b2f87036e92",
+            emphasis: "the chart was squashed down",
           },
         ],
         questions: [
@@ -371,6 +380,7 @@ export const excelAlternatives: AlternativesGuide = {
             text: "My experience with it has been that it's very powerful, but quite difficult to use due to the boilerplate involved, the lacking documentation, and the fact that it seems to be developed mainly for the Chinese market.",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=42099219",
+            emphasis: "very powerful, but quite difficult to use",
           },
         ],
         questions: [

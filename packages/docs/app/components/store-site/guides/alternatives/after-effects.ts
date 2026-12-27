@@ -45,12 +45,14 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       quotes: [
         {
           text: "Replacing After Effects, no one has ever accomplished, even remotely close.",
+          emphasis: "no one has ever accomplished, even remotely close",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=47485960",
           kind: "good",
         },
         {
           text: "But the simplicity of After Effects is really nice and it has like every plugin in existence.",
+          emphasis: "the simplicity of After Effects is really nice",
           source: "Hacker News, 2024",
           url: "https://news.ycombinator.com/item?id=39825939",
           kind: "good",
@@ -118,26 +120,29 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         quotes: [
           {
             text: "I am really liking EffectCraft! It works great for me.",
-            source: "GitHub, 2026 (not included in the count)",
+            emphasis: "I am really liking EffectCraft",
+            source: "GitHub, 2026",
             url: "https://github.com/storytold/effectcraft/issues/1845",
             kind: "good",
           },
           {
             text: "EffectCraft has been a game changer for those of us working on older macOS versions who can't run newer versions of After Effects.",
-            source: "GitHub, 2026 (not included in the count)",
+            emphasis: "has been a game changer",
+            source: "GitHub, 2026",
             url: "https://github.com/storytold/effectcraft/issues/1542",
             kind: "good",
           },
           {
             text: "When rendering with the GPU, VRAM use climbs with every frame rendered and is not released.",
-            source: "GitHub, 2026 (not included in the count)",
+            emphasis: "VRAM use climbs with every frame rendered",
+            source: "GitHub, 2026",
             url: "https://github.com/storytold/effectcraft/issues/879",
             kind: "bad",
           },
           {
             text: "In windows it performs just like AE or even better it's fast and snappy but in linux oh lord there is always a delay when draging around…",
-            source:
-              "GitHub, 2026, from someone who finds it snappy on Windows (not included in the count)",
+            emphasis: "there is always a delay",
+            source: "GitHub, 2026, from someone who finds it snappy on Windows",
             url: "https://github.com/storytold/effectcraft/issues/3378",
             kind: "bad",
           },
@@ -189,13 +194,15 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         quotes: [
           {
             text: "It needed a lot of polishing after that, but the start was the 80% I needed to make this feel possible.",
+            emphasis: "the start was the 80% I needed",
             source: "Hacker News, 2026, on a video for their own app",
             url: "https://news.ycombinator.com/item?id=50121790",
             kind: "good",
           },
           {
             text: "…editing in timeline is painfully slow - and it is still useful for small edits as you know.",
-            source: "GitHub, 2026, on Linux (not included in the count)",
+            emphasis: "editing in timeline is painfully slow",
+            source: "GitHub, 2026, on Linux",
             url: "https://github.com/heygen-com/hyperframes/issues/6927",
             kind: "bad",
           },
@@ -237,7 +244,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           app: "EffectCraft",
           cells: [
             { status: "partial", text: "13 of 16 matched on opening" },
-            "Projects open, but some differ from the original. In projects with video, we had to choose the missing clips again. After saving, some had lost video layers and the rest showed color bars in After Effects. If that happens, try putting the clips in the same folder as the project.",
+            "Projects open, but some differ from the original. In projects with video, we had to choose the missing clips again. After saving, **some had lost video layers** and the rest showed color bars in After Effects. If that happens, try putting the clips in the same folder as the project.",
           ],
         },
         {

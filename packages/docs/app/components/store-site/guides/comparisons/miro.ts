@@ -242,6 +242,7 @@ export const miro: GuideData = {
       miss: "**Finding things again on a big board can be hard.** One person disliked the pricing, one waited 15 seconds for a blank board and two felt Miro had too many features.",
       quotes: [
         {
+          emphasis: "a swiss-army knife type tool",
           text: "It was basically a swiss-army knife type tool which could be applied in so many situations.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49644282",
@@ -252,6 +253,7 @@ export const miro: GuideData = {
           href: "https://news.ycombinator.com/item?id=34761577",
         },
         {
+          emphasis: "_awful_ on an unreliable internet connection",
           text: "I use Miro at work and it is _awful_ on an unreliable internet connection, like on trains in the UK.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=41133845",
@@ -264,21 +266,25 @@ export const miro: GuideData = {
       miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
       quotes: [
         {
+          emphasis: "No login required",
           text: "No login required, so I've used it a lot for remote job interviews.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=38002948",
         },
         {
+          emphasis: "satisfied with good-enough design",
           text: "In excalidraw I can be satisfied with good-enough design.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45613203",
         },
         {
+          emphasis: "hard to manage different drawings",
           text: "I use excalidraw a lot and it's hard to manage different drawings.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47576371",
         },
         {
+          emphasis: "looks very unprofessional",
           text: "It also looks very unprofessional so if you ever have to write customer-facing diagrams, you have tool fragmentation.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47577014",

@@ -230,11 +230,13 @@ export const omnigraffle: GuideData = {
       miss: "**Sharing with people who don’t have a Mac.** The price and paid upgrades come up too.",
       quotes: [
         {
+          emphasis: "the only tool that I miss",
           text: "Legitimately, the only tool that I miss from OSX is OmniGraffle for making diagrams.",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=26493855",
         },
         {
+          emphasis: "it's my favorite ever",
           text: "When I need to hand-layout a diagram it's my favorite ever",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=30596419",
@@ -245,6 +247,7 @@ export const omnigraffle: GuideData = {
           href: "https://news.ycombinator.com/item?id=22747306",
         },
         {
+          emphasis: "spend more time fighting it",
           text: "I've fallen out of love with OmniGraffle because I spend more time fighting it then I do working with it.",
           source: "Hacker News, 2020",
           href: "https://news.ycombinator.com/item?id=22262912",
@@ -257,21 +260,25 @@ export const omnigraffle: GuideData = {
       miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
       quotes: [
         {
+          emphasis: "No login required",
           text: "No login required, so I've used it a lot for remote job interviews.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=38002948",
         },
         {
+          emphasis: "satisfied with good-enough design",
           text: "In excalidraw I can be satisfied with good-enough design.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45613203",
         },
         {
+          emphasis: "hard to manage different drawings",
           text: "I use excalidraw a lot and it's hard to manage different drawings.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47576371",
         },
         {
+          emphasis: "looks very unprofessional",
           text: "It also looks very unprofessional so if you ever have to write customer-facing diagrams, you have tool fragmentation.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47577014",
@@ -284,11 +291,13 @@ export const omnigraffle: GuideData = {
       miss: "**A friendlier way to edit.** One person wanted to drag things into place. One person reported in 2022 that a large diagram failed in the web editor.",
       quotes: [
         {
+          emphasis: "always found it great",
           text: "For those working with DOT I've always found it great to be able to copy-paste it right onto a webpage and see the results.",
           source: "Hacker News, 2020",
           href: "https://news.ycombinator.com/item?id=23476991",
         },
         {
+          emphasis: "sketch out graphs quickly",
           text: "Also I use this tool to sketch out graphs quickly",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=31240755",

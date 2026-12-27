@@ -87,12 +87,14 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
+            emphasis: "much easier and enjoyable to use",
             text: "Surprisingly I found it much easier and enjoyable to use.",
             source: "Hacker News, 2023",
             url: "https://news.ycombinator.com/item?id=36614669",
             kind: "good",
           },
           {
+            emphasis: "free and fabulous",
             text: "It's free and fabulous.",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=44663316",
@@ -157,6 +159,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
+            emphasis: "fail at higher scales",
             text: "…some library noises fail at higher scales",
             source: "GitHub, 2026, on version 0.5",
             url: "https://github.com/storytold/materialcraft/issues/548",
@@ -217,7 +220,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Native SBS" },
             { status: "verified", text: "Nothing to convert" },
-            "SBSAR files carry sliders into other apps, not the building steps. Ask for the SBS project when the build itself must change.",
+            "SBSAR files carry sliders into other apps, not the building steps. **Ask for the SBS project** when the build itself must change.",
           ],
         },
         {
@@ -225,7 +228,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "12 of 12 opened" },
             { status: "partial", text: "7 of 12 kept our change" },
-            "MaterialCraft’s web edition opened all 12 projects. Seven copies reopened in Designer without repair and kept our change. Both AI readers agreed that four of those seven looked right. The other five projects, all metals built from the same blocks, lost our change and the connections between blocks. MaterialCraft’s makers don’t promise every change will transfer.",
+            "MaterialCraft’s web edition opened all 12 projects. Seven copies reopened in Designer without repair and kept our change. Both AI readers agreed that four of those seven looked right. The other five projects, all metals built from the same blocks, **lost our change** and the connections between blocks. MaterialCraft’s makers don’t promise every change will transfer.",
           ],
         },
         {

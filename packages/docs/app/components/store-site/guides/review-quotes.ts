@@ -26,6 +26,7 @@ export const photoshopReports = {
 
 export const auditionQuote = {
   text: "Audition suits me way better than audacity but I don't do anything remotely intensive enough with sound to warrant a hundreds-of-dollars a year subscription.",
+  emphasis: "Audition suits me way better than audacity",
   source: "Hacker News, December 18, 2023",
   href: "https://news.ycombinator.com/item?id=38689897",
 };

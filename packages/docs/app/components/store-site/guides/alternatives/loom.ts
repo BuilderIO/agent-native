@@ -25,14 +25,16 @@ export const loomAlternatives: AlternativesGuide = {
         {
           kind: "good",
           text: "I cannot count the number of meetings I’ve been able to skip because I could just send a video out for comments.",
+          emphasis: "meetings I’ve been able to skip",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=37858318",
         },
         {
           kind: "good",
-          text: "With Loom it’s all one click and it’s ready to share the instant you hit the Stop button.",
-          source: "Hacker News, 2023",
-          url: "https://news.ycombinator.com/item?id=37858250",
+          text: "The beauty of Loom is that once you have it installed, either Desktop or Chrome, its one button - record a video, auto-generates the link, and you can immediately send off.",
+          emphasis: "you can immediately send off",
+          source: "Hacker News, 2025",
+          url: "https://news.ycombinator.com/item?id=46332712",
         },
       ],
       questions: [
@@ -198,7 +200,7 @@ export const loomAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "Not tested" },
             "Storage you connect",
-            "Clips says it copies a public Loom video when Loom offers the MP4. If Loom doesn’t offer the file, the video keeps playing from Loom and can’t be edited in Clips. Loom’s free Starter plan includes no downloads.",
+            "Clips says it copies a public Loom video when Loom offers the MP4. If Loom doesn’t offer the file, the video keeps playing from Loom and **can’t be edited in Clips**. Loom’s free Starter plan includes no downloads.",
           ],
         },
       ],

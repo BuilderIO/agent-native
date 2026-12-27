@@ -45,30 +45,35 @@ export const tableplusAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
+          emphasis: "Beats typing SQL for simple stuff",
           text: "I absolutely love them for the fast editing as well as quick and dirty filters. Beats typing SQL for simple stuff.",
           source: "Hacker News, 2022",
           url: "https://news.ycombinator.com/item?id=31254574",
         },
         {
           kind: "good",
+          emphasis: "a real-time dashboard in about an hour",
           text: "I had a real-time dashboard in about an hour once I figured out all the job info I wanted to capture.",
           source: "Hacker News, 2024",
           url: "https://news.ycombinator.com/item?id=42324003",
         },
         {
           kind: "good",
+          emphasis: "a nice iOS app",
           text: "…even has a nice iOS app for on the run queries.",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=37498138",
         },
         {
           kind: "bad",
+          emphasis: "which is a little sneaky",
           text: "Seems it auto updated itself out of a supported version which is a little sneaky.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50804746",
         },
         {
           kind: "bad",
+          emphasis: "is not ideal",
           text: "I've been using TablePlus for a while but writing queries in there, without keyboard shortcuts etc that I'm used to, is not ideal.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=44073190",
@@ -156,6 +161,7 @@ export const tableplusAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
+            emphasis: "every feature you can think of",
             text: "It has every feature you can think of, and pretty well organized to.",
             source: "Hacker News, 2023",
             url: "https://news.ycombinator.com/item?id=37248932",
@@ -168,12 +174,14 @@ export const tableplusAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
+            emphasis: "it's quite annoying",
             text: "…simply getting to the data makes me drill 3-4 levels deep in a tree and it's quite annoying…",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=39664635",
           },
           {
             kind: "bad",
+            emphasis: "tired of giving 50% of my machine's resources",
             text: "I used DBeaver for a few years until I got tired of giving 50% of my machine's resources to it, then switched to TablePlus and have been quite happy.",
             source: "Hacker News, 2021",
             url: "https://news.ycombinator.com/item?id=26903597",
@@ -312,7 +320,7 @@ export const tableplusAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "Not checked here" },
             { status: "unknown", text: "Not checked here" },
-            "We didn’t check whether DbGate can bring over either one, so allow time to set them up again.",
+            "We didn’t check whether DbGate can bring over either one, so **allow time to set them up again**.",
           ],
         },
       ],

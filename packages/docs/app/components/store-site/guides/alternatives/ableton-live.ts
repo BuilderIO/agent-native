@@ -42,13 +42,15 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       ],
       quotes: [
         {
-          text: "I think what makes Ableton Live so valuable to me, is that there is no tinker.",
-          source: "Hacker News, 2024, after coming back from Bitwig",
-          url: "https://news.ycombinator.com/item?id=38894859",
+          text: "I recently bought an Akai MPK Mini IV and that's how I got into Ableton, which I really enjoy for its simplicity.",
+          emphasis: "really enjoy for its simplicity",
+          source: "HomeRecording, 2026",
+          url: "https://homerecording.com/bbs/threads/studio-instruments-collection-and-ableton.431439/#post-4988249",
           kind: "good",
         },
         {
           text: "I love Ableton and use it a ton, but man does it crash almost every session for me.",
+          emphasis: "man does it crash almost every session",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=35538063",
           kind: "bad",
@@ -115,6 +117,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         quotes: [
           {
             text: "The interface looks excellent, and I'm particularly impressed by the instruments, especially the physical modelling synthesis.",
+            emphasis: "The interface looks excellent",
             source: "GitHub, 2026",
             url: "https://github.com/andremichelle/openDAW/issues/589",
             kind: "good",
@@ -127,6 +130,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           },
           {
             text: "Since it's a global page, there's a lot of visual clutter to sort through once you have 20 modulators.",
+            emphasis: "a lot of visual clutter to sort through",
             source:
               "GitHub, 2026, from a contributor, on its page of automatic controls",
             url: "https://github.com/andremichelle/openDAW/issues/604",
@@ -185,24 +189,28 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         quotes: [
           {
             text: "Been enjoying Helio sequencer a lot, and love it for sketching ideas on the go.",
+            emphasis: "love it for sketching ideas on the go",
             source: "GitHub, 2025",
             url: "https://github.com/helio-fm/helio-sequencer/issues/342",
             kind: "good",
           },
           {
-            text: "Now Helio is my most booted up music software!",
-            source: "GitHub, 2023",
-            url: "https://github.com/helio-fm/helio-sequencer/issues/290",
+            text: "I really liked the UI of this app. It feels very smooth and looks amazing.",
+            emphasis: "feels very smooth and looks amazing",
+            source: "Hacker News, 2021",
+            url: "https://news.ycombinator.com/item?id=28384515",
             kind: "good",
           },
           {
             text: "Thank you for Helio, it really is wonderful and in a class of its own.",
+            emphasis: "it really is wonderful",
             source: "GitHub, 2026",
             url: "https://github.com/helio-fm/helio-sequencer/issues/394",
             kind: "good",
           },
           {
             text: "This is a neat tool for playing around with scales and tunings, but it seems like absolute hell to try and write music this way.",
+            emphasis: "absolute hell to try and write music",
             source:
               "Hacker News, 2024, from someone who missed written notation",
             url: "https://news.ycombinator.com/item?id=38946459",
@@ -210,6 +218,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           },
           {
             text: "I'm trying to get Vital to work with Helio, but this seems to crash the application when I try to run the VST version of the plugin from the app",
+            emphasis: "this seems to crash the application",
             source: "GitHub, 2025",
             url: "https://github.com/helio-fm/helio-sequencer/issues/352",
             kind: "bad",
@@ -250,7 +259,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Can’t open .als" },
             { status: "verified", text: "Audio clips go on its timeline" },
-            "Export each track you want to keep from Live as audio. You can trim and move it in openDAW, but not change its notes.",
+            "Export each track you want to keep from Live as audio. You can trim and move it in openDAW, but **not change its notes**.",
           ],
         },
         {

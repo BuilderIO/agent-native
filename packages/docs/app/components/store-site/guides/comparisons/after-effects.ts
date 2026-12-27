@@ -170,16 +170,19 @@ export const afterEffects: GuideData = {
       quotes: [
         {
           text: "Replacing After Effects, no one has ever accomplished, even remotely close.",
+          emphasis: "no one has ever accomplished, even remotely close",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47485960",
         },
         {
           text: "The ecosystem around AE (plugins/tutorials/templates) is way too large and useful to disregard.",
+          emphasis: "way too large and useful to disregard",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=41766680",
         },
         {
           text: "still reach for AE for motion graphics and some video things. Even though After Effects is super slow and doesn’t seem to get much faster with newer CPUs/GPUs, there’s nothing else that comes close.",
+          emphasis: "nothing else that comes close",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=26753919",
         },
@@ -191,6 +194,7 @@ export const afterEffects: GuideData = {
       quotes: [
         {
           text: "my first wiggle expression broke the sun rays layer. EffectCraft flagged it right away, but I had to rewrite it with plain math.",
+          emphasis: "broke the sun rays layer",
           source: "Hashnode, 2026",
           href: "https://rainytech.hashnode.dev/effectcraft-review-tutorial-free-after-effects-alternative-tested-on-gta-6",
         },
@@ -202,6 +206,7 @@ export const afterEffects: GuideData = {
       quotes: [
         {
           text: "It needed a lot of polishing after that, but the start was the 80% I needed to make this feel possible.",
+          emphasis: "the start was the 80% I needed",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50121790",
         },

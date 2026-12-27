@@ -42,12 +42,14 @@ export const appleNotesAlternatives: AlternativesGuide = {
           text: "I love Apple Notes for being easy and “just works” within the Apple Ecosystem. Easy to share with family, notes updated across devices, etc.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=44187587",
+          emphasis: "Easy to share with family",
         },
         {
           kind: "bad",
           text: "I use it for sharing things like shopping lists with my wife. If I edit something while she's also editing, it gets mangled.",
           source: "Hacker News, 2024",
           url: "https://news.ycombinator.com/item?id=41690522",
+          emphasis: "it gets mangled",
         },
       ],
       questions: [
@@ -155,24 +157,28 @@ export const appleNotesAlternatives: AlternativesGuide = {
             text: "It's the first note taking app I've went all in on that seems to make time a first-class feature.",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=43434536",
+            emphasis: "make time a first-class feature",
           },
           {
             kind: "good",
             text: "memos is FOSS, and I run it on my machine, without the need to trust you.",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=40926553",
+            emphasis: "without the need to trust you",
           },
           {
             kind: "bad",
             text: "Recently discovered that other users on my memos instance can't edit notes I've shared to them. They can't even mark checkmarks in lists.",
             source: "GitHub, 2026",
             url: "https://github.com/usememos/memos/issues/5994",
+            emphasis: "can't even mark checkmarks in lists",
           },
           {
             kind: "bad",
             text: "This makes it very hard to find my notes.",
             source: "GitHub, 2026",
             url: "https://github.com/usememos/memos/issues/6408",
+            emphasis: "very hard to find my notes",
           },
         ],
         questions: [
@@ -224,7 +230,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "One note at a time" },
             { status: "missing", text: "0 of 20 notes passed" },
-            "None of the 20 notes we tested passed. To pass, a note had to look right in AFFiNE, keep a small edit and look right back in Apple Notes. For one note, AFFiNE created no document at all.",
+            "None of the 20 notes we tested passed. To pass, a note had to look right in AFFiNE, keep a small edit and look right back in Apple Notes. For one note, **AFFiNE created no document at all**.",
           ],
         },
         {
