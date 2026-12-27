@@ -17,6 +17,10 @@ inputs:
     description: Node version to install.
     required: false
     default: "22"
+  docs-build:
+    description: Use the production docs Node version and restore its generated images.
+    required: false
+    default: "false"
   install:
     description: >-
       `full` runs `pnpm install --frozen-lockfile`. `no-scripts` adds
@@ -68,7 +72,18 @@ runs:
 
     - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
       with:
-        node-version: ${{ inputs.node-version }}
+        # The image generator keys entries on the exact Node version.
+        node-version: ${{ inputs.docs-build != 'true' && inputs.node-version || '' }}
+        node-version-file: ${{ inputs.docs-build == 'true' && '.nvmrc' || '' }}
+
+    - name: Restore docs images
+      if: inputs.docs-build == 'true'
+      continue-on-error: true
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: packages/docs/.generated/image-cache
+        key: docs-images-v1-latest
+        restore-keys: docs-images-v1-
 
     - name: Restore dist + tsBuildInfo cache
       if: inputs.restore-dist-cache == 'true'

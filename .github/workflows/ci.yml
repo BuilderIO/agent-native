@@ -16,6 +16,9 @@ permissions:
 # A stalled cache segment otherwise blocks a lane for the action's 10 min default; a miss falls back to a fresh install.
 env:
   SEGMENT_DOWNLOAD_TIMEOUT_MINS: "1"
+  # Bound stalled transfers in both the initial fetch and lazy blob downloads.
+  GIT_HTTP_LOW_SPEED_LIMIT: "1024"
+  GIT_HTTP_LOW_SPEED_TIME: "90"
 
 jobs:
   change-scope:
@@ -81,8 +84,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 1
-          filter: blob:none
+          # Diffs still see every tracked path. Materialize only classifier inputs.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: &scope-files |
+            /*
+            !/*/
+            /.github/actions/
+            /.github/workflows/
+            /docker/ci-slides-authoring/
+            /scripts/
+            /verification/
+            **/package.json
+            **/e2e/
+            /templates/design/
 
       - uses: ./.github/actions/fetch-pr-history
 
@@ -130,10 +144,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 1
-          filter: blob:none
-
-      - uses: ./.github/actions/fetch-pr-history
+          sparse-checkout-cone-mode: false
+          sparse-checkout: *scope-files
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -161,10 +173,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 1
-          filter: blob:none
-
-      - uses: ./.github/actions/fetch-pr-history
+          # Targeted planning compares the merge commit to its first parent.
+          fetch-depth: 2
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -1350,6 +1360,10 @@ jobs:
     if: needs.change-scope.outputs.docs_only == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -1360,9 +1374,12 @@ jobs:
           restore-dist-cache: "true"
 
       - name: Run docs package tests
-        run: pnpm --filter @agent-native/docs test
+        env:
+          VITEST_CONCURRENCY: "100%"
+        run: pnpm --filter @agent-native/docs test --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
       - name: Typecheck docs package
+        if: matrix.shard == 1
         run: pnpm --filter @agent-native/docs typecheck
 
   content-parity:
@@ -2223,6 +2240,7 @@ jobs:
 
       - uses: ./.github/actions/setup-pnpm
         with:
+          docs-build: ${{ matrix.shard == 1 && (needs.change-scope.outputs.full == 'true' || needs.change-scope.outputs.docs_changed == 'true') && 'true' || 'false' }}
           restore-dist-cache: "true"
 
       - name: Generate isolated build auth secret
@@ -2254,6 +2272,7 @@ jobs:
 
       - uses: ./.github/actions/setup-pnpm
         with:
+          docs-build: "true"
           restore-dist-cache: "true"
 
       - name: Generate isolated build auth secret

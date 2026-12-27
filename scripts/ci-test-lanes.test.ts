@@ -172,7 +172,7 @@ void test("includes disk-referenced CLI tests for Core source and launcher chang
   assert.equal(requiresFullCoreFastTests(["packages/core/package.json"]), true);
 });
 
-void test("installs the workspace for Core lanes and keeps package-only lanes filtered", () => {
+test("runs each Core file once and keeps the unsharded mail suite on its own lane", () => {
   const specs = [
     "src/vite/client.spec.ts",
     "src/mcp/directory-template-profiles.spec.ts",
@@ -190,14 +190,12 @@ void test("installs the workspace for Core lanes and keeps package-only lanes fi
     lanes.flatMap((lane) => lane.coreFiles ?? []).sort(),
     [...specs].sort(),
   );
-  for (const lane of lanes) {
-    if (lane.coreShard) {
-      assert.equal(lane.installFilter, "", lane.coreFiles?.join(", "));
-    } else {
-      assert.deepEqual(lane.packages, ["mail"]);
-      assert.equal(lane.installFilter, "{.} mail...");
-    }
-  }
+  // oracle-change: the workflow installs the workspace on every lane since #11188.
+  assertFullCoverage(lanes, [{ name: "mail" }], true);
+  assert.deepEqual(
+    lanes.filter((lane) => !lane.coreShard).map((lane) => lane.packages),
+    [["mail"]],
+  );
 });
 
 test("runs the catalog contract specs for any workspace source change", (t) => {
@@ -348,7 +346,6 @@ test("refuses lanes that skip or repeat a core shard", () => {
   const lane = (coreShard: string, packages: string[] = []) => ({
     lane: "lane",
     filters: "",
-    installFilter: "",
     packages,
     packageShards: [],
     files: 1,
@@ -574,7 +571,6 @@ test("refuses lanes that skip, repeat, or also run a sharded package whole", () 
   ) => ({
     lane: "lane",
     filters: "",
-    installFilter: "",
     packages,
     packageShards,
     files: 1,
@@ -784,6 +780,35 @@ test("a shardable package with timed files gets explicit per-shard file lists", 
     items.reduce((sum, item) => sum + item.files, 0),
     210,
   );
+});
+
+test("packs short timed tests without paying for a runner per file", () => {
+  const tests = Array.from({ length: 48 }, (_, index) => ({
+    file: `file-${index}.spec.ts`,
+    weight: 2,
+  }));
+  const pkg = {
+    name: "docs",
+    dir: "packages/docs",
+    files: 96,
+    startup: 10,
+    shardable: true,
+    tests,
+  };
+  const lanes = partitionTargetedWeighted([pkg], 48, 1, "changed", [
+    "core.spec.ts",
+  ]);
+  assertFullCoverage(lanes, [pkg], true);
+  assert.deepEqual(
+    lanes
+      .flatMap((lane) =>
+        lane.packageShards.flatMap((shard) => shard.tests ?? []),
+      )
+      .sort(),
+    tests.map(({ file }) => `packages/docs/${file}`).sort(),
+  );
+  assert.ok(lanes.length < 10);
+  assert.equal(lanes.find((lane) => lane.coreShard)?.packageShards.length, 0);
 });
 
 test("records each package's wall/sum ratio next to its file timings", () => {

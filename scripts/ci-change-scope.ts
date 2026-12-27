@@ -1838,7 +1838,7 @@ function designCanvasE2eSourcePaths(repositoryRoot: string): string[] {
     const root = join(repositoryRoot, rootPath);
     if (existsSync(root)) visit(root);
   }
-  return paths.sort();
+  return paths;
 }
 
 function designCanvasE2ePathsFromGit(repositoryRoot: string): string[] {
@@ -1951,15 +1951,19 @@ export function designCanvasE2eSpecsForPaths(
     }
     return [...new Set([...directSpecs, ...specs])].sort();
   };
-  let uncertainDependency = false;
+  const serverLibOnly = changedHelpers.every(isDesignServerLibPath);
 
   try {
     for (const sourcePath of sourcePaths) {
       const modules = moduleSpecifiersInE2eSource(
         readFileSync(join(repositoryRoot, sourcePath), "utf8"),
       );
-      if (sourcePath.startsWith(`${DESIGN_CANVAS_E2E_ROOT}/`)) {
-        uncertainDependency ||= modules.uncertain;
+      if (
+        !serverLibOnly &&
+        modules.uncertain &&
+        sourcePath.startsWith(`${DESIGN_CANVAS_E2E_ROOT}/`)
+      ) {
+        return allEligibleSpecs();
       }
       for (const specifier of modules.specifiers) {
         for (const importedPath of relativeE2eImportTargets(
@@ -1980,9 +1984,6 @@ export function designCanvasE2eSpecsForPaths(
   }
 
   const selectedSpecs = new Set(directSpecs);
-  if (uncertainDependency && !changedHelpers.every(isDesignServerLibPath)) {
-    return allEligibleSpecs();
-  }
 
   for (const helperPath of changedHelpers) {
     const visited = new Set<string>([helperPath]);
