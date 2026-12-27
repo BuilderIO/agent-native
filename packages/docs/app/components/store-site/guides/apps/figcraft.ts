@@ -132,7 +132,8 @@ export const figcraft: AppGuide = {
   },
   takeaway:
     "**Switch to FigCraft if you design on your own and you’re starting something new.** A portfolio, a side project or an app idea is a great place to begin.\n\n**Stay with Figma if you rely on plugins**, your team shares a library, or a client expects a Figma file at the end.",
-  feedback: "One reviewer kept finding tools where Figma keeps them.",
+  feedback:
+    "One user said FigCraft had replaced Figma for most of their work after a couple of months.",
   method: [
     [
       "Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",

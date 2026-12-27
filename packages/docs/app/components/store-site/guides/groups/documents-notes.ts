@@ -8,7 +8,6 @@ import { pitchAlternatives } from "../alternatives/pitch";
 import { powerpointAlternatives } from "../alternatives/powerpoint";
 import { todoistAlternatives } from "../alternatives/todoist";
 import { typoraAlternatives } from "../alternatives/typora";
-import { wisprFlowAlternatives } from "../alternatives/wispr-flow";
 import { wordAlternatives } from "../alternatives/word";
 import { appflowy } from "../apps/appflowy";
 import { deckcraft } from "../apps/deckcraft";
@@ -34,7 +33,6 @@ import { pitch as pitchData } from "../comparisons/pitch";
 import { powerpoint as powerpointData } from "../comparisons/powerpoint";
 import { todoist as todoistData } from "../comparisons/todoist";
 import { typora as typoraData } from "../comparisons/typora";
-import { wisprFlow as wisprFlowData } from "../comparisons/wispr-flow";
 import { word as wordData } from "../comparisons/word";
 import { acrobat } from "../originals/acrobat";
 import { amplitude } from "../originals/amplitude";
@@ -46,7 +44,6 @@ import { pitch } from "../originals/pitch";
 import { powerpoint } from "../originals/powerpoint";
 import { todoist } from "../originals/todoist";
 import { typora } from "../originals/typora";
-import { wisprFlow } from "../originals/wispr-flow";
 import { word } from "../originals/word";
 import type { GuideGroup } from "../types";
 
@@ -62,7 +59,6 @@ export const documentsNotes: GuideGroup = {
     powerpoint,
     todoist,
     typora,
-    wisprFlow,
     word,
   ],
   reviews: [
@@ -92,7 +88,6 @@ export const documentsNotes: GuideGroup = {
     powerpointAlternatives,
     todoistAlternatives,
     typoraAlternatives,
-    wisprFlowAlternatives,
     wordAlternatives,
   ],
   comparisons: [
@@ -106,7 +101,6 @@ export const documentsNotes: GuideGroup = {
     powerpointData,
     todoistData,
     typoraData,
-    wisprFlowData,
     wordData,
   ],
 };

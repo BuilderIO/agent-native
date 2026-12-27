@@ -220,7 +220,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "PdfCraft skips pages with links, comments or form fields, as well as pages it can’t display.",
     ],
     howTo:
-      "Choose Edit → Pages → Find duplicate pages. Check each match before deleting and deselect any repeats you want to keep.",
+      "Choose Edit → Pages → Find duplicate pages. Done leaves the copies selected, so before deleting, Command-click any you want to keep (Ctrl-click on Windows).",
   },
   "photocraft-layer-names": {
     intro:
