@@ -1444,14 +1444,14 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-simulate-colorblindness": {
     intro:
-      "**Preview your design as it appears with different color vision**, so color-only distinctions become visible before you ship.",
+      "Use four color vision simulations to **spot colors that may be hard to tell apart**.",
     points: [
-      "You preview your design under Protanopia, Deuteranopia, Tritanopia or Achromatopsia, so red and green lines that merge into similar olive and brown shades stand out before you ship.",
-      "You can switch between vision types and choose Normal to bring the colors back.",
-      "The preview changes only how the canvas looks, so fills, strokes, swatches and exports stay untouched.",
+      "Choose Protanopia, Deuteranopia, Tritanopia or Achromatopsia.",
+      "The preview applies only to the current document while it’s open.",
+      "Only the canvas view changes. Fills, strokes, swatches and exports keep their original colors.",
     ],
     howTo:
-      "Choose View → Color vision and pick a vision type. Choose Normal to restore the original view.",
+      "Choose View → Color vision and pick a simulation. Choose Normal to restore the original view.",
   },
   "openpencil-spacing-guides": {
     intro:
