@@ -1601,10 +1601,10 @@ for (const { slug, names, sources } of [
       for (const name of names) {
         expect(html).toContain('id="option-' + name.toLowerCase() + '"');
         const id = name.toLowerCase();
-        expect(html.includes("/apps/store/" + id + "/")).toBe(id === "hex");
-        expect(html.includes("/download/#store=app/" + id + '"')).toBe(
-          id === "hex",
-        );
+        // oracle-change: Desktop 0.2.2305 makes OpenWhispr available through Get.
+        const listed = id === "hex" || id === "openwhispr";
+        expect(html.includes("/apps/store/" + id + "/")).toBe(listed);
+        expect(html.includes("/download/#store=app/" + id + '"')).toBe(listed);
 
         expect(html).not.toContain('id="score-' + name.toLowerCase() + '"');
       }

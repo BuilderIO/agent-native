@@ -642,6 +642,15 @@ const messages = {
       },
     },
     listing: {
+      openwhispr: {
+        overview:
+          "你可以直接在撰寫文字的 App 裡聽寫，也可以將錄音轉成文字。選用本機語音辨識模型，音訊就不會離開電腦。你也可以連接雲端服務。\n\n在搭載 Apple 晶片的 Mac 上，按一下「Get」即可安裝 OpenWhispr。影片展示的是 Linux 版。\n\n我們用 Ribbon 將一段 10.7 秒的錄音轉成文字，匯出的 SRT 字幕只涵蓋前 3 秒。",
+        features: {
+          "0": "聽寫筆記",
+          "1": "匯入音訊檔案",
+          "2": "匯出文字和 SRT 字幕",
+        },
+      },
       meetily: {
         overview:
           "Meetily Community 需要 Apple silicon Mac。當你點擊 Get 時，Desktop 會在從 Zackriya Solutions 下載應用程式 (48.1 MB) 以及從 Hugging Face 下載五個模型檔案 (總計 3.41 GB) 之前先徵求確認。Parakeet 轉錄錄音，Qwen 在你的 Mac 上產生摘要。\n\n對於存放在 Downloads 或 Desktop 中的錄音，請先開啟 Meetily。在 Agent-Native 中選擇「Copy recording to Meetily」，然後將副本匯入 Meetily。\n\n分享筆記前，請對照文字記錄核對姓名和截止日期。圖片展示的是 Linux 版本。",
@@ -1234,6 +1243,7 @@ const messages = {
     scrollMod: "讓捲軸更容易拖曳。",
     craftTagline: "{{product}} 的開放原始碼替代方案",
     summaries: {
+      openwhispr: "在電腦上聽寫或將錄音轉成文字。",
       meetily: "將會議錄音轉換為文字記錄和摘要。",
       hex: "使用 Hex 將語音離線轉換為文字。",
       opendesign: "在原型的特定部分標註意見。",

@@ -1,6 +1,7 @@
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
   hexDictation,
+  openWhisprDictation,
   appflowyCrew,
   dbeaverFerries,
   actualBudgetRegister,
@@ -53,6 +54,7 @@ export type AppClip = StoreClip & { poster: string; alt: string };
 
 const clips: Record<string, AppClip> = {
   hex: hexDictation,
+  openwhispr: openWhisprDictation,
   appflowy: appflowyCrew,
   dbeaver: dbeaverFerries,
   codeedit: {
