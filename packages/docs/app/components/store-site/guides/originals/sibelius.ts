@@ -26,7 +26,7 @@ export const sibelius: OriginalGuide = {
       kind: "images",
       id: "musescore-opening-an-imported-score",
       heading: "What needs checking before printing a part?",
-      body: "**Zoom in on the words and dynamics.** Slurs and dynamics survived a MusicXML import into MuseScore Studio, but the word “sempre” landed on top of “pp”. That score came from an earlier version of MuseScore. We haven’t tried one from Sibelius.",
+      body: "**Imported words and dynamics can overlap.** In this MusicXML import into MuseScore Studio, slurs and dynamics carried over, but “sempre” landed on top of “pp” (the file came from an earlier MuseScore version; we haven’t tried a Sibelius export here).",
       images: [
         {
           label: "MuseScore Studio, page one",
