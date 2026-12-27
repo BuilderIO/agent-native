@@ -362,7 +362,7 @@ export const cursor: GuideData = {
         id: "own-keys",
         name: "Use your own AI account",
         values: ["verified", "verified", "verified"],
-        note: "For suggestions in Cursor and VS Code (OSS), the free Twinny extension (4.3.28) accepts Mistral, DeepSeek or OpenRouter keys. On new individual plans, using your key in Cursor’s own chat requires Premium. Zed accepts keys for suggestions too. The provider may charge for use.",
+        note: "For suggestions in Cursor and VS Code (OSS), the free Twinny extension accepts Mistral, DeepSeek or OpenRouter keys. On new individual plans, using your key in Cursor’s own chat requires Premium. Zed accepts keys for suggestions too. The provider may charge for use.",
         sources: [
           "https://docs.grok.com/build/agents-window/help/models-and-usage/api-keys",
           "https://docs.twinny.dev/providers/hosted-apis/",
