@@ -49,10 +49,14 @@ it("groups public listings by product and keeps their canonical paths", () => {
     expect(products).toEqual(expect.arrayContaining(product ? [product] : []));
     expect(products.length > 0).toBe(!!product);
   }
-  // oracle-change: One guide covers both directions of the diagram comparison.
-  // oracle-change: Include comparisons whose apps are all outside the Store.
-  // oracle-change: Wispr Flow adds a second comparison with no Store listing.
-  expect(alternatives).toHaveLength(58);
+  // oracle-change: Granola, Skydive and Wispr Flow have no Store listings.
+  expect(alternatives).toHaveLength(59);
+  expect(
+    alternatives
+      .filter(({ cover }) => "href" in cover)
+      .map(({ slug }) => slug)
+      .sort(),
+  ).toEqual(["granola", "openai-skydive", "wispr-flow"]);
   expect(
     alternatives.find((g) => g.slug === "google-docs")?.apps.map((a) => a.id),
   ).toEqual(["wordcraft"]);
