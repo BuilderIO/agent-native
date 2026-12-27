@@ -20,6 +20,7 @@ export const brave: AppGuide = {
   reason:
     "Brave says it blocks third-party ads from the start, and it takes Chrome extensions.",
   slides: [clipSlide(braveScroll)],
+  hideOriginalGallery: true,
   headline: "What can I keep from Chrome?",
   body: "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side.",
   result:

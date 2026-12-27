@@ -32,6 +32,7 @@ export const syncthing: AppGuide = {
       alt: "Ignore Patterns for the Earth from Above folder, with /Archive and *.tmp on separate lines",
     },
   ],
+  hideOriginalGallery: true,
   headline: "How do I share a folder?",
   body: "**Start with the two computers you want to connect.** Add each computer’s device ID on the other, share a folder from one, then accept it on the other and choose where to save it.\n\nDropbox is simpler when a file has to reach a client. On a Mac, you can copy a link from Finder, and the client can open it in a browser.",
   result:

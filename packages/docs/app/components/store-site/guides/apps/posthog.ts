@@ -28,6 +28,7 @@ export const posthog: AppGuide = {
       "**Moving your history takes more than a free account.** PostHog requires a paid plan to import Amplitude events, even though the import itself is free. You’ll need to rebuild saved charts and dashboards.",
     ],
   },
+  hideOriginalGallery: true,
   headline: "Will PostHog feel like home after Amplitude?",
   body: "**The charts will look familiar to Amplitude users.** The harder part is finding them among PostHog’s tools for recordings, errors and feature flags.",
   result:

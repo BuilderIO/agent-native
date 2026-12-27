@@ -47,6 +47,7 @@ export const opencode: AppGuide = {
     },
   ],
   originalLead: "/store-preview/guides/claude-code/claude-code-editor.webp",
+  hideOriginalGallery: true,
   headline: "How does OpenCode look next to Claude Code?",
   body: "**OpenCode’s desktop app puts the files it changed beside the test results.** Claude Code can work inside VS Code, where a new test appears beside the original function.",
   result:

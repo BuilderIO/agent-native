@@ -22,3 +22,17 @@ We found no firsthand report with a verdict for any of the three. One Bluesky wr
 - Mixed · [Lemmy, April 5, 2025](https://lemmy.ca/comment/15688151). Useful for resizing on a phone, but lacked a way to pick several files.
 - Negative · [Lemmy, June 2025](https://kbin.melroy.org/m/selfhosted@lemmy.world/t/979154/-/comment/7925016). Downloads came out as JPEG whatever format they chose.
 - Positive · [XDA Developers, August 1, 2025](https://www.xda-developers.com/self-hosted-tool-optimizing-images/). Adjusts image size well and quickly.
+
+## Graphviz Online
+
+- Positive · [Bluesky, May 17, 2024](https://bsky.app/profile/kdmsnr.com/post/3ksospzmags2c). Handy for pasting in diagram code written by ChatGPT.
+- Positive · [Bluesky, January 2, 2026](https://bsky.app/profile/zyntaks.ca/post/3mbft7vpvu22w). Uses it often for small diagrams.
+- Positive · [Tim Plante, December 10, 2024](https://blog.uvm.edu/tbplante/2024/12/10/using-stata-and-graphwiz-to-make-social-network-graphs-and-hierarchical-graphs/). Made a figure without installing Graphviz.
+
+## Compositor
+
+We found no new reports. The count stays at 3.
+
+## GenOffice Sheets
+
+- Mixed · [note, August 6, 2026](https://note.com/sugurukun_ai/n/n1b2f87036e92). Formulas survived opening an Excel file, but its bar chart shrank to a speck.

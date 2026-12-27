@@ -238,12 +238,12 @@ export const substance3dPainter: GuideData = {
       {
         id: "studio-color",
         name: "Studio color settings",
-        values: ["verified", "missing", "unknown", "missing"],
-        note: "TextureCraft shows the OpenColorIO setting but doesn’t let you use it. ArmorPaint can load a color lookup table, but we couldn’t verify support for OpenColorIO settings. No OpenColorIO settings were found in Material Maker on Mac.",
+        values: ["verified", "missing", "missing", "missing"],
+        note: "TextureCraft shows the OpenColorIO setting but doesn’t let you use it. ArmorPaint can apply a .cube lookup table to the preview, but it can’t load a studio’s OpenColorIO configuration. No OpenColorIO settings were found in Material Maker on Mac.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/features/color-management/color-management-with-opencolorio",
           "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/features.md#files-and-texture-sets",
-          "https://github.com/armory3d/armory/blob/4ee0896ae5956deac93aa6d83cb805dee9454953/paint/sources/io/import_lut.c#L38-L71",
+          "https://github.com/armory3d/armory/issues/206#issuecomment-4495368652",
           "",
         ],
         tested: [3],

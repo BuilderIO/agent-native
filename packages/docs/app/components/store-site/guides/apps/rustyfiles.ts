@@ -44,6 +44,7 @@ export const rustyfiles: AppGuide = {
       alt: "RustyFiles, what takes up the most space",
     },
   ],
+  hideOriginalGallery: true,
   headline: "Does it feel at home on a Mac?",
   body: "**Two panes keep both folders in view** while you sort files. Tabs let you keep other folders open too.",
   result: "Finder’s color tags showed up in the RustyFiles sidebar.",
