@@ -287,7 +287,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
+          "We haven’t timed Cursor since it became Grok Build.",
         status: "Not tested",
       },
     },
@@ -1410,7 +1410,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
+          "We haven’t timed Cursor since it became Grok Build.",
         status: "Not tested",
       },
     },
@@ -1612,7 +1612,7 @@ export const gradeReasons: Partial<
     Cursor: {
       Performance: {
         sentence:
-          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
+          "We haven’t timed Cursor since it became Grok Build.",
         status: "Not tested",
       },
     },
@@ -2519,7 +2519,7 @@ export const gradeReasons: Partial<
     Cursor: {
       Performance: {
         sentence:
-          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
+          "We haven’t timed Cursor since it became Grok Build.",
         status: "Not tested",
       },
     },

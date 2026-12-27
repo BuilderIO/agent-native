@@ -312,7 +312,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "The PSD counts cover Photoshop templates. We haven’t tested editing a PSD in Pixelmator Pro or sending one back to Photoshop.",
+        "The PSD counts cover Photoshop templates. Pixelmator Pro kept the text, mask and Curves adjustment separate when we opened one poster. We didn’t edit it or send it back to Photoshop.",
     },
     body: "**Keep Pixelmator Pro around for old .pxd projects**, since neither free app opens them. Read Compositor’s import list before opening a PSD, because Smart Objects become ordinary pictures and lose their link to the originals.",
     evidence: {

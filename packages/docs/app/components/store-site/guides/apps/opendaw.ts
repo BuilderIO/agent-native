@@ -34,7 +34,7 @@ export const opendaw: AppGuide = {
   headline: "How does openDAW work next to Ableton Live?",
   body: "**If you launch clips in Ableton Live, openDAW will feel familiar.** As in Session View, you start groups of clips together, so you can try two bass lines against the same drums before you choose one for the chorus.",
   result:
-    "**When the song is done, you can export the mix as audio.** Keep the openDAW project too, because that’s where you can still change the notes and tempo.",
+    "**When the song is done, you can export the mix as audio.** Note and tempo edits stay inside the openDAW project itself.",
   snag: "**Your VST instruments won’t appear in openDAW.** It uses WebCLAP plug-ins, a newer kind made for browsers.",
   comparison: "Features",
   tradeoff:
@@ -46,7 +46,7 @@ export const opendaw: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep your Ableton Live Set and move parts over as MIDI and aligned audio tracks.",
+        "**openDAW can’t open Ableton Live Sets (.als).** Move parts over as MIDI for editable notes and aligned audio tracks for finished sounds.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -172,7 +172,7 @@ export const opendaw: AppGuide = {
         },
         {
           text: [
-            "We haven’t checked whether a bundle opens with its sounds on another Mac, so save a finished audio mix too.",
+            "We haven’t checked whether a bundle opens with its sounds on another computer.",
           ],
         },
       ],

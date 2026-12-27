@@ -50,7 +50,7 @@ export const superProductivity: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Try one project first. Check recurring dates and set up reminders again before you stop using Todoist.",
+        "Sections, reminders, attached files, finished tasks and subtask labels stay behind on import, and Todoist CSV files can’t be read.",
       columns: ["Result", "What to expect"],
       rows: [
         {

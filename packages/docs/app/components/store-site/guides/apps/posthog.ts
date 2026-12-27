@@ -14,6 +14,13 @@ export const posthog: AppGuide = {
   choice: "A mostly open source Amplitude alternative for engineering teams",
   reason:
     "PostHog is an analytics service for engineering teams: charts, session recordings, error tracking and feature flags in one place. It suits teams whose engineers investigate problems in their signup flow, because a funnel step links straight to the recording of someone who left. Moving from Amplitude means rebuilding your saved charts and dashboards.",
+  window: {
+    src: "/store-preview/apps/posthog.webp",
+    width: 1644,
+    height: 1164,
+    alt: "PostHog’s HogFlix documentation dashboard with active viewers, viewing trends and a free-trial funnel (example data)",
+    caption: "PostHog’s documentation dashboard (example data).",
+  },
   slides: [
     {
       src: "/store-preview/guides/posthog/dashboard-posthog.webp?v=8ba03473d9ed",
@@ -222,7 +229,7 @@ export const posthog: AppGuide = {
     "feature-flags":
       "Amplitude and PostHog include feature flags on their free plans.",
     "replay-masking":
-      "**Form fields are masked by default; other page text can show.** Both PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.",
+      "Both PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.",
     "behavioral-cohorts":
       "Amplitude leaves saved behavioral cohorts out of its free plan. Plus includes 20.",
     "error-tracking":

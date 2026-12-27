@@ -956,6 +956,10 @@
       "h": "0a671a6c3c2e",
       "t": "Premiere Pro의 속도 등급은 FilmCraft, Kdenlive, Shotcut과 함께한 별도 테스트에서 나왔습니다. Premiere Pro의 ‘Progress Dashboard’ 아이콘은 프로젝트가 열리고 약 5초 뒤에 한 번 더 바뀝니다. 이 두 번째 변화는 시간에 넣지 않았습니다. 넣으면 Premiere Pro의 등급은 D(38.1)입니다."
     },
+    "cmp:premiere-pro:speed[filmcraft:Premiere Pro]": {
+      "h": "6cb86d5e0bc7",
+      "t": "Premiere Pro의 속도 등급은 FilmCraft, Kdenlive, Shotcut과 함께한 별도 테스트에서 나왔습니다. 그 테스트에서 FilmCraft는 A를 받았습니다. Premiere Pro의 ‘Progress Dashboard’ 아이콘은 프로젝트가 열리고 약 5초 뒤에 한 번 더 바뀝니다. 이 두 번째 변화는 시간에 넣지 않았습니다. 넣으면 Premiere Pro의 등급은 D(38.1)입니다."
+    },
     "cmp:premiere-pro:trial.summary": {
       "h": "9812225ab8f5",
       "t": "2026년 12월 27일에 같은 Mac에서 같은 클립으로 네 편집기의 시간을 쟀습니다. 시간을 보지 않은 AI 모델이 각 단계가 어디서 끝났는지 확인했습니다. Premiere Pro의 네 번째 라운드는 시간을 재는 마지막 단계가 끝난 뒤 멈췄고, 그 시간은 그대로 사용했습니다. Premiere Pro는 다섯 라운드, 나머지 세 편집기는 각각 세 라운드를 진행했습니다. 등급에는 중간 시간을 씁니다. Premiere Pro가 프로젝트를 여는 데 두 라운드에서는 약 1.5초, 나머지 세 라운드에서는 약 6초가 걸렸습니다. 처음 세 라운드만 계산하면 C(62.0)를 받습니다. Premiere Pro의 ‘Progress Dashboard’ 아이콘은 프로젝트가 열리고 약 5초 뒤에 한 번 더 바뀝니다. 이 두 번째 변화는 시간에 넣지 않았습니다. 넣으면 Premiere Pro의 등급은 D(38.1)입니다. Kdenlive의 열기 시간과 가져오기 시간에는 모두 불러온 뒤 사라지는 Kdenlive 자체의 작은 메시지가 포함됩니다. 이를 빼면 Kdenlive의 등급은 D(30.1)입니다."

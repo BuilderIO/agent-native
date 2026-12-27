@@ -1,4 +1,4 @@
-import { clipSlide, zenScroll } from "../clips";
+import { clipSlide } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { libraryOfCongress, works } from "../works";
 
@@ -95,6 +95,7 @@ export const arcAlternatives: AlternativesGuide = {
   },
   apps: {
     zen: {
+      keepsWindow: true,
       intro:
         "An open-source browser built on Firefox with **a sidebar, spaces and link previews** that Arc users will recognize.",
       good: "**Your projects can keep their spaces.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. Zen says you can give each space its own sign-ins and open a link over the page you’re reading.",
@@ -107,7 +108,6 @@ export const arcAlternatives: AlternativesGuide = {
           height: 1360,
           credit: [works.blueMarble, works.earthrise],
         },
-        clipSlide(zenScroll),
       ],
       review: {
         intro:

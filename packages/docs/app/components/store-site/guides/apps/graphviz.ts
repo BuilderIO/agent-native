@@ -34,7 +34,7 @@ export const graphviz: AppGuide = {
       "**You can’t drag a label out of the way.** Graphviz documents a way to pin shapes in some layouts, but you have to type their coordinates.",
       "**Flowcharts can be hard to follow.** Lines can cross a heading or take a long detour, and you can’t drag them clear.",
       "**Save a PNG or SVG before you go offline**, because the editor wouldn’t reload without a connection. There’s no PDF option, and you’ll need the DOT text for later edits.",
-      "**Try part of a large map first.** One person reported in 2022 that a large diagram failed in the web editor.",
+      "**Very large maps can fail in the browser.** One person reported in 2022 that a large diagram failed in the web editor.",
     ],
   },
   window: {
@@ -178,7 +178,7 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "Try a few layouts before you move on. You can switch between them without editing the list.",
+            "You can switch between layouts from the Engine menu without editing the DOT list.",
           ],
         },
         {
@@ -246,18 +246,8 @@ export const graphviz: AppGuide = {
             "**Choose OmniGraffle if you need rulers, guides and a drawing scale.** Graphviz Online won’t let you drag shapes into place, though Graphviz documents how to pin them with coordinates in some layouts.",
           ],
         },
-        {
-          images: [
-            {
-              label: "OmniGraffle, maker’s sample",
-              src: "/store-preview/guides/graphviz-review/inspector-omnigraffle.webp",
-              alt: "OmniGraffle’s own picture of its side panel, with units, scale, grid and automatic layout settings beside a logo",
-              width: 1156,
-              height: 720,
-            },
-          ],
-        },
       ],
+      clip: graphvizLayout,
       credit: [
         "Source: ",
         {

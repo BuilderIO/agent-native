@@ -294,7 +294,7 @@ export const claudeCode: GuideData = {
     ],
     [
       "Does my code stay on my computer?",
-      "**OpenCode lets you run a model locally.** If you use a hosted model, the provider receives the code you send it. Check any connected tools separately before you use private code.",
+      "**OpenCode lets you run a model locally.** If you use a hosted model, the provider receives the code you send it.",
       "OpenCode’s providers",
       "https://opencode.ai/docs/providers/",
     ],
@@ -318,13 +318,13 @@ export const claudeCode: GuideData = {
     ],
     [
       "Can you keep your project setup?",
-      "**OpenCode normally finds skills in your .claude folder.** **Check permissions separately.** OpenCode says the last matching rule wins. If you connect through Claude Agent, you’ll also need to account for the settings and skills that mode skips.",
+      "**OpenCode normally finds skills in your .claude folder.** **Permissions are separate.** OpenCode says the last matching rule wins. If you connect through Claude Agent, you’ll also need to account for the settings and skills that mode skips.",
       "OpenCode’s permissions",
       "https://opencode.ai/docs/permissions/",
     ],
   ],
   takeaway:
-    "**Switch to OpenCode** if you want to use different model providers or run a model locally. Try a free model on a public project and check its edits before you move over.\n\n**Switch to Codex CLI** if you want OpenAI’s models in the terminal, a model on your own computer through Ollama or LM Studio, or a session on Codex Cloud. OpenAI’s models need a ChatGPT plan or API credit; a local model needs neither. Keep your work in Git, because Codex CLI has no undo for file edits.\n\n**Stay with Claude Code** if you rely on your Claude settings and hooks or want Anthropic to run scheduled jobs while your laptop is closed.",
+    "**Switch to OpenCode** if you want to use different model providers or run a model locally, including a free model on a public project. \n\n**Switch to Codex CLI** if you want OpenAI’s models in the terminal, a model on your own computer through Ollama or LM Studio, or a session on Codex Cloud. OpenAI’s models need a ChatGPT plan or API credit; a local model needs neither. **Codex CLI has no undo for file edits, so Git is your way back.**\n\n**Stay with Claude Code** if you rely on your Claude settings and hooks or want Anthropic to run scheduled jobs while your laptop is closed.",
   method:
     "We checked Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 in December 2026. We used the makers’ documentation and public code for features, and the makers’ price lists for costs. The grades don’t measure which app writes better code.\n\nWe timed three scripted jobs in the terminal with no AI model running for all three apps.\n\nEach feature earns one point for full support and half a point for partial support. OpenCode gets half credit for scheduled jobs while your computer is off because you have to keep another machine running. Codex CLI gets half credit for the same row because cloud sessions exist but the CLI has no scheduled-job command.\n\nUser feedback. Each app’s sources are listed with its reports. A positive report is worth one point and a mixed one half.\n\nClaude Code and OpenCode each had a dated, numbered release in each month from December 2025 through November 2026. Codex CLI also had a stable release in each of those months, from rust-v0.65.0 on December 4, 2025 to rust-v0.170.0 on November 18, 2026.\n\nThe screenshots of Claude Code and OpenCode come from their makers and show different projects. Some show earlier models. We took both of Codex CLI’s pictures on December 24, 2026, with version 0.180.0 and the qwen3:8b model on the same Mac, without signing in. A file in the project told the model how to do each job. Earlier tries at the test failed. In one, the model changed the shop’s code and still said that all tests passed.\n\nAnthropic makes Claude Code and the Claude model that drafted this guide. OpenAI’s GPT edited it. Google’s Gemini and Meta’s Muse helped sort user reports. OpenAI, Google and Meta also make coding tools.",
 };

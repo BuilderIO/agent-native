@@ -302,16 +302,18 @@ it("offers no way to get a held app or its mods", () => {
   for (const app of held.filter(({ id }) => !isListed(id)))
     expect(featuredMods.filter((mod) => mod.app === app.id)).toEqual([]);
   expect(isListed("lightcraft")).toBe(true);
-  // oracle-change: NoteCraft can be installed again. Its mods wait for a test.
   expect(storeDestination({ type: "app", id: "notecraft" })).toBeTruthy();
-  const waiting = mods.filter((mod) => mod.app === "notecraft");
-  expect(waiting.map((mod) => mod.id)).toEqual([
+  for (const id of [
+    "excalidraw-run-diagram",
     "notecraft-show-backlinks",
     "notecraft-find-broken-links",
-  ]);
-  expect(waiting.filter(isReleasedMod)).toEqual([]);
-  expect(waiting.filter(installCommand)).toEqual([]);
-  expect(offersMods("notecraft")).toBe(false);
+  ]) {
+    const mod = mods.find((m) => m.id === id);
+    if (!mod) throw new Error(id);
+    expect(isReleasedMod(mod)).toBe(true);
+    expect(installCommand(mod)).toContain(id);
+  }
+  expect(offersMods("notecraft")).toBe(true);
   expect(offersMods("figcraft")).toBe(true);
 });
 
