@@ -29,8 +29,8 @@
       "t": "**Es gibt eine Offline-Option.** tldraw sagt, seine kostenlose Desktop-App funktioniert mit Dateien auf Ihrem Computer ohne Konto."
     },
     "alt:tldraw:orig.rev.bad[0]": {
-      "h": "7542278f803d",
-      "t": "**Speichern Sie Ihre Zeichnung, bevor Sie sich registrieren.** Ein Nutzer berichtete, die Dateien im Browser-Speicher verloren zu haben, als er sich beim Cloud-Dienst von tldraw anmeldete."
+      "h": "3b79214ff58e",
+      "t": "**Im Browser gespeicherte Zeichnungen können bei der Anmeldung verschwinden.** Ein Nutzer meldete, die Dateien im Browser-Speicher verloren zu haben, als er sich beim Cloud-Dienst von tldraw anmeldete."
     },
     "alt:tldraw:orig.rev.bad[1]": {
       "h": "e1fdcdef8923",
@@ -221,8 +221,8 @@
       "t": "Kann ich eine PNG-Datei weiter bearbeiten, die ich aus Excalidraw sende?"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "b5ce5e600892",
-      "t": "Das PNG-Menü bietet „Zeichnungsdaten einschließen“. Wir haben nicht geprüft, ob sich die PNG-Datei zur Bearbeitung wieder öffnen lässt. Behalten Sie auch Ihre Zeichnungsdatei."
+      "h": "655fda9cebb8",
+      "t": "Das PNG-Menü bietet „Include drawing data“ an. Wir prüften nicht, ob das exportierte PNG sich zum Bearbeiten wieder öffnen lässt."
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
@@ -357,8 +357,8 @@
       "t": "tldraw-Dateien lassen sich nicht öffnen"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "fa896e54f4c8",
-      "t": "Das Importmenü von AFFiNE **führt tldraw nicht auf**, und der Import einer .tldr-Datei erstellt kein Dokument."
+      "h": "a90d9dc71baf",
+      "t": "Das Import-Menü von AFFiNE **führt tldraw nicht auf**, und eine .tldr-Datei an seinen Markdown-Importer zu füttern erstellte kein Dokument."
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",

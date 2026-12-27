@@ -85,8 +85,8 @@
       "t": "**如果你熟悉 Painter，這些概念可以直接沿用。**你使用圖層和遮罩，產生器可以沿模型邊緣加入磨損。"
     },
     "alt:substance-3d-painter:app:texturecraft.bad": {
-      "h": "d2d7dcdd66b3",
-      "t": "**它是早期版本。**製作者稱它為 alpha，並說專案格式可能改變。請另外備份你的完成紋理。"
+      "h": "c5d0bdc3f79a",
+      "t": "**這是早期版本。** 其開發團隊將它稱為 alpha 版本，並表示專案格式可能改變，因此已儲存的專案不保證能保持可讀。"
     },
     "alt:substance-3d-painter:app:texturecraft.slides[0].alt": {
       "h": "41cca8e36994",
@@ -117,8 +117,8 @@
       "t": "**如果 OBJ 檔案無法直接開啟，請嘗試「檔案 > 新增專案」。** 直接開啟模型失敗時，這個方法奏效了。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
-      "h": "a9855e976d14",
-      "t": "**大型檔案需要預留空間。**有位使用者回報，包含四張大型貼圖磚塊和幾個圖層的 TextureCraft 專案，大小超過 1 GB。"
+      "h": "3f9400890478",
+      "t": "**專案檔案可能會超過 1 GB。** 一位使用者回報，一個包含四個大型紋理磚塊和少許圖層的 TextureCraft 專案超過了 1 GB。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.q[0].text": {
       "h": "f413b47801d5",
@@ -317,8 +317,8 @@
       "t": "我可以繼續處理我的 Painter 專案嗎？"
     },
     "alt:substance-3d-painter:compat.body": {
-      "h": "1c92a9ebdb54",
-      "t": "用 TextureCraft **邊做邊匯出紋理**，並在它的格式仍可能改變時，另外備份完成作品。保留 SPP 和一份 Painter 副本。"
+      "h": "db862d159d3f",
+      "t": "**TextureCraft 自己的專案格式尚未定案。** 其開發團隊將它稱為 alpha 版本，這些替代品沒有一個能開啟 SPP 專案。"
     },
     "alt:substance-3d-painter:compat.evidence": {
       "h": "4ff818425c5c",
@@ -441,8 +441,8 @@
       "t": "**TextureCraft 列出了繪畫者日常的大多數工具。**ArmorPaint 具備基礎功能，從遮罩到烘焙和遊戲匯出都有。Material Maker 讓你在同一應用程式中建立重複圖案並用它繪畫。"
     },
     "cmp:substance-3d-painter:takeaway": {
-      "h": "692fc5480a5d",
-      "t": "**如果你要和團隊分享專案，或還有舊專案要完成，請繼續使用 Substance 3D Painter。**這些替代方案都無法開啟我們的 SPP 專案。\n\n**如果你想在新道具上使用熟悉的圖層和遮罩，可以試試 TextureCraft**，前提是你能接受早期版本。請保留工作副本，因為它的檔案格式可能還會變更。\n\n**如果你比較想一次付費購買已超過 1.0 版的 App，可以看看 ArmorPaint**；或者，如果你喜歡製作材質、偶爾才繪圖，可以**選擇 Material Maker**。"
+      "h": "d368c6e7f45c",
+      "t": "**若你與團隊共用專案**，或有舊專案需要完成，請繼續使用 Substance 3D Painter。這些替代品沒有一個能開啟我們的 SPP 專案。\n\n**若能在早期版本下作業，可試用 TextureCraft 處理新道具的熟悉圖層和遮罩。** 其專案格式仍處於 alpha 階段，可能會改變。\n\n**若你寧願一次付費購買已超過 1.0 版的應用程式，可查看 ArmorPaint**，或 **若你喜歡建立材質且僅偶爾繪製，可選擇 Material Maker**。"
     },
     "cmp:substance-3d-painter:method": {
       "h": "a5c11e40902c",
@@ -533,8 +533,8 @@
       "t": "TextureCraft 支援筆壓嗎？"
     },
     "cmp:substance-3d-painter:qa[0][1]": {
-      "h": "bb3bf5da295e",
-      "t": "**依 TextureCraft 的更新說明和使用指南，筆壓支援 Mac 和 Linux 桌面 App，不支援桌面瀏覽器。**我們尚未測試手寫筆；如果筆壓功能很重要，請先測試你的裝置。"
+      "h": "d62009d8fb8c",
+      "t": "**在 Mac 和 Linux 桌面應用程式上，不是在桌面瀏覽器中**，這是根據 TextureCraft 的發行說明和指南。我們尚未測試手寫板。"
     },
     "cmp:substance-3d-painter:qa[0][2]": {
       "h": "24da7b2577c3",
@@ -569,8 +569,8 @@
       "t": "如何把畫好的模型傳給沒有 TextureCraft 的人？"
     },
     "cmp:substance-3d-painter:qa[3][1]": {
-      "h": "b21a2e16e646",
-      "t": "**匯出 GLB 檔案**，它會將模型和貼圖放在一起，再用對方會使用的檢視器檢查。"
+      "h": "7b778a201f10",
+      "t": "**匯出 GLB 檔案**，它會將模型和紋理一併打包。"
     },
     "cmp:substance-3d-painter:qa[3][2]": {
       "h": "51e4acb14b28",
@@ -593,8 +593,8 @@
       "t": "它在我的遊戲中看起來會正確嗎？"
     },
     "cmp:substance-3d-painter:qa[5][1]": {
-      "h": "9c6768149b9c",
-      "t": "**先檢查貼圖設定，再判斷是不是繪製出了問題。**遊戲引擎會將光澤和金屬度放在不同的色彩通道，選錯一項設定就可能讓整個道具變成鉻金屬。\n\nTextureCraft 和 Material Maker 都列出 Unreal、Unity 和 Godot 的匯出功能；ArmorPaint 則列出 Unreal 和 Unity。繼續製作其他貼圖前，先在你的遊戲引擎中查看結果。"
+      "h": "61c737b90ccf",
+      "t": "**匯出預設值與各引擎的通道打包方式對應。** 各引擎將光澤和金屬打包進不同的色彩通道，因此選錯預設值可能會讓道具變成鍍鉻效果。\n\nTextureCraft 和 Material Maker 列出了適用於 Unreal、Unity 和 Godot 的匯出，ArmorPaint 則列出適用於 Unreal 和 Unity，不過我們沒有在遊戲引擎內測試它們。"
     },
     "cmp:substance-3d-painter:qa[5][2]": {
       "h": "65ef2dabf683",

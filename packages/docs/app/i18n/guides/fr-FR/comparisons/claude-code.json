@@ -397,8 +397,8 @@
       "t": "pour travailler dans le terminal avec les modèles de Google"
     },
     "orig:claude-code:perf.summary": {
-      "h": "c56e173c146f",
-      "t": "Claude Code et Codex CLI ont semblé à égalité pour lire des projets entiers, et tous deux y étaient plus rapides qu’OpenCode. Les recherches étaient proches entre les trois. Les réponses scriptées excluent le temps de réflexion d’un vrai modèle."
+      "h": "d04d0e92fcee",
+      "t": "Claude Code et Codex CLI ont semblé équivalents pour lire et modifier de nombreux fichiers, et tous deux ont été plus rapides qu'OpenCode sur ce point. Les recherches étaient proches dans les trois. Les réponses scriptées excluent le temps de réflexion d'un vrai modèle."
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -613,8 +613,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "751bf1269150",
-      "t": "**Claude Code et Codex CLI ont semblé à égalité pour lire des projets entiers, et tous deux y étaient plus rapides qu’OpenCode.** Les recherches étaient proches entre les trois. Les réponses scriptées excluent le temps de réflexion d’un vrai modèle."
+      "h": "a81873676f01",
+      "t": "**Claude Code et Codex CLI ont semblé équivalents pour lire et modifier de nombreux fichiers, et tous deux ont été plus rapides qu'OpenCode sur ce point.** Les recherches étaient proches dans les trois. Les réponses scriptées excluent le temps de réflexion d'un vrai modèle."
     },
     "cmp:claude-code:trial.method": {
       "h": "2f46078e5005",

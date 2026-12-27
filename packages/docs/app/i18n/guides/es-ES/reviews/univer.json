@@ -113,8 +113,8 @@
       "t": "¿Puede Univer Sheets abrir un libro de Excel?"
     },
     "rev:univer:compat.body": {
-      "h": "58f5f6e08d16",
-      "t": "**Para trabajar con un libro completo sin pagar, puedes usar LibreOffice Calc** y revisar la copia en Excel antes de enviarla."
+      "h": "070a786391f3",
+      "t": "**LibreOffice Calc abre libros completos de Excel gratis.**"
     },
     "rev:univer:compat.evidence": {
       "h": "540a951cf8e7",
@@ -149,8 +149,8 @@
       "t": "Pegar celdas sin comprobar"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "9ac7839cbac3",
-      "t": "**Comprueba las celdas pegadas con el original.** No hemos probado a mover una lista de esta forma."
+      "h": "c089192987fa",
+      "t": "No hemos probado mover una lista de esta forma."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
@@ -241,8 +241,8 @@
       "t": "Recuento de aves por lugar y estación en nuestra página de prueba de Univer Sheets, con =SUM(B2:E2) en la columna Annual"
     },
     "rev:univer:story:formulas.b[2].t[0]": {
-      "h": "ad5bd88ab542",
-      "t": "Puedes buscar un precio con XLOOKUP o reducir una lista con FILTER. Consulta la lista de funciones de Univer antes de depender de una función concreta de Excel."
+      "h": "e6794e19877b",
+      "t": "Puedes buscar un precio con XLOOKUP o reducir una lista con FILTER. Univer enumera las funciones de Excel que admite."
     },
     "rev:univer:story:formulas.credit[0]": {
       "h": "c707ee4ecc24",
@@ -321,8 +321,8 @@
       "t": "¿Funciona Univer Sheets en un teléfono?"
     },
     "rev:univer:qa[3][1]": {
-      "h": "0f026392e192",
-      "t": "**Pruebe los controles del teléfono antes de depender de ellos.** No los hemos probado, y un usuario informó de que faltaba el menú Copy, Cut and Paste en un navegador con tamaño de pantalla de teléfono."
+      "h": "dab6022186fb",
+      "t": "**El menú de edición puede desaparecer en una pantalla pequeña.** Un usuario informó de la ausencia del menú Copiar, Cortar y Pegar en un navegador del tamaño de un teléfono, algo que no hemos probado nosotros mismos."
     },
     "rev:univer:qa[3][2]": {
       "h": "23d5d98d4bac",
@@ -385,8 +385,8 @@
       "t": "Ambas aplicaciones incluyen opciones para ordenar y filtrar. En Univer Sheets, al ordenar una lista de 24 ventas, cada fila se mantuvo unida, y al eliminar las filas filtradas, las ocultas quedaron intactas."
     },
     "rev:univer:note:cell-formulas": {
-      "h": "1c5c9b303ab9",
-      "t": "Las nueve fórmulas probadas en Univer Sheets dieron los resultados correctos. Consulte la lista de funciones compatibles antes de trasladar un libro."
+      "h": "b0b022182eb6",
+      "t": "Nueve fórmulas dieron las respuestas correctas en Univer Sheets."
     },
     "orig:excel:plans": {
       "h": "20a08142575a",

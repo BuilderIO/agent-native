@@ -38,7 +38,7 @@ export const notion: OriginalGuide = {
       kind: "images",
       id: "appflowy-moving-dates-and-pictures-to-appflowy",
       heading: "What happens to dates and pictures?",
-      body: "**Check a deadline before moving your calendar.** In US Pacific time, AppFlowy read a March 4 loan as March 3 and kept that date when we exported it.\n\n**Keep the picture files.** Images stored beside Markdown pages stayed on “Loading image…” until we supplied their full paths.",
+      body: "**AppFlowy read a March 4 loan as March 3 on US Pacific time, and kept that date on export.**\n\n**Pictures beside Markdown pages stayed on “Loading image…” until full file paths were supplied.**",
       images: [
         {
           label: "AppFlowy, dates a day early",

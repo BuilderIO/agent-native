@@ -45,8 +45,8 @@
       "t": "Zen couvre les espaces, les dossiers, la vue partagée et les aperçus de liens. **Vous aurez besoin d'extensions Firefox à la place des extensions Chrome.** La vidéo protégée ne se lisait pas dans la version que nous avons testée, même si Zen affirme qu'une version ultérieure la corrige. Nous n'avons pas testé ce correctif."
     },
     "rev:zen:takeaway": {
-      "h": "329a124f7b5e",
-      "t": "**Essayez Zen si vous voulez retrouver la barre latérale d'Arc.** Commencez par un projet et vérifiez les sites et les connexions dont vous avez besoin.\n\nSi vous regardez des vidéos protégées, vérifiez d'abord vos services après la mise à jour. Nous n'avons pas testé le correctif décrit par Zen. Gardez un second navigateur si vous avez besoin d'une extension Chrome sans équivalent Firefox.\n\nSi vous voulez le même navigateur sur votre téléphone et votre ordinateur, essayez plutôt Brave."
+      "h": "354aeb0e47d1",
+      "t": "**Essayez Zen si vous voulez retrouver la barre latérale d'Arc.**\n\nLa vidéo protégée ne fonctionnait pas sur Mac ni sur Windows dans la version que nous avons examinée ; Zen indique qu'une version ultérieure corrige le problème, sans que nous ayons testé ce correctif. Gardez un deuxième navigateur si vous avez besoin d'une extension Chrome sans équivalent Firefox.\n\nSi vous voulez le même navigateur sur votre téléphone et votre ordinateur, essayez plutôt Brave."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -77,8 +77,8 @@
       "t": "**Vous pouvez commencer avec un bloqueur de publicités.** Zen propose d’installer la version complète d’uBlock Origin pendant la configuration. L’option est présélectionnée lorsqu’elle est disponible, et vous pouvez la refuser."
     },
     "rev:zen:v.bad[0]": {
-      "h": "9735b057bcd1",
-      "t": "**Vérifiez le streaming après la mise à jour.** Netflix, Disney+, Prime Video et le lecteur web de Spotify ne se lisaient pas sur Mac ni sur Windows dans la version que nous avons testée. Zen affirme qu'une version ultérieure corrige la vidéo protégée. Nous n'avons pas testé ce correctif."
+      "h": "c499812f97bc",
+      "t": "**La vidéo protégée ne fonctionnait pas dans la version que nous avons examinée.** Netflix, Disney+, Prime Video et le lecteur web de Spotify ont échoué sur Mac et Windows. Zen indique qu'une version ultérieure corrige la vidéo protégée, sans que nous ayons testé ce correctif."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -261,8 +261,8 @@
       "t": "**Netflix ne se lisait pas sur Mac ni sur Windows dans la version que nous avons testée.** Zen affirme qu'une version ultérieure corrige la vidéo protégée, et nous n'avons pas testé ce correctif."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "ba213f0a83e2",
-      "t": "Vérifiez vos sites de streaming après la mise à jour."
+      "h": "808574d30b4a",
+      "t": "Le correctif n'a pas été testé, donc la vidéo protégée peut encore échouer."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -325,8 +325,8 @@
       "t": "Comment récupérer les onglets que je n’avais pas épinglés dans Arc ?"
     },
     "rev:zen:qa[0][1]": {
-      "h": "4df55a0af800",
-      "t": "**Ouvrez Arc et exportez la liste des liens depuis l’écran où vous n’êtes pas connecté.** Gardez cette liste à portée de main pendant que vous vérifiez vos nouveaux espaces.\n\nLes mots de passe ne sont pas inclus. Vérifiez aussi que vous pouvez vous connecter aux sites dont vous avez besoin."
+      "h": "8c24b924a532",
+      "t": "**Ouvrez Arc et exportez la liste de liens depuis l'écran de déconnexion.** Gardez la liste pendant que vous vérifiez vos nouveaux espaces.\n\nElle ne contient pas les mots de passe, et les connexions ne suivent pas la liste."
     },
     "rev:zen:qa[0][2]": {
       "h": "cd8666522215",
@@ -361,8 +361,8 @@
       "t": "Puis-je utiliser mes extensions Chrome ?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "c2d450f4531e",
-      "t": "**Non, Zen utilise les modules complémentaires de Firefox.** Vérifiez votre gestionnaire de mots de passe et toutes les extensions dont vous avez besoin au travail avant de changer de navigateur."
+      "h": "0f5a8b10e3c5",
+      "t": "**Non, Zen utilise les extensions Firefox.** Les extensions Chrome ne sont pas reprises, y compris les gestionnaires de mots de passe."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",

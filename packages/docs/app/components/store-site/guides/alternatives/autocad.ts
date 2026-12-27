@@ -121,7 +121,7 @@ export const autocadAlternatives: AlternativesGuide = {
         bad: [
           "**The version you get here needs DXF for AutoCAD drawings.** It can’t open DWGs and has no autosave, so closing the tab can lose unsaved work.",
           "**Linked drawings need the desktop app.** The web app rejected a DWG attachment and opened a linked DXF in a separate tab instead of showing it in the plan.",
-          "**Keep a copy of your plot settings.** CADCraft says it can’t read AutoCAD’s binary CTB or STB files, which control how lines look on paper.",
+          "**AutoCAD plot styles don’t carry over.** CADCraft can’t read binary CTB or STB files, which control how lines look on paper.",
         ],
         quotes: [
           {

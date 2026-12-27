@@ -69,8 +69,8 @@
       "t": "Werden meine Bilder mit TinyPNG schlechter aussehen?"
     },
     "alt:tinypng:orig.rev.qa[1].a": {
-      "h": "95bdbe5395d5",
-      "t": "**Behalten Sie das Original und prüfen Sie scharfe Kanten und starke Kontraste.** TinyPNG bezeichnet die Änderung als nahezu unsichtbar, verlorene Details lassen sich jedoch nicht wiederherstellen."
+      "h": "b70415a58dc1",
+      "t": "**Die Komprimierung ist verlustbehaftet, verlorene Details kommen nicht zurück.** TinyPNG nennt die Veränderung nahezu unsichtbar, aber scharfe Kanten und starker Kontrast können weicher werden."
     },
     "alt:tinypng:orig.rev.qa[1].sources[0]": {
       "h": "fa012ca06731",
@@ -117,8 +117,8 @@
       "t": "**Fotos verlassen Ihr Gerät nie.** Alles läuft lokal im Browser, ohne Konto. Nach dem Laden funktioniert das Tool offline und öffnet iPhone-HEIC-Dateien direkt."
     },
     "alt:tinypng:app:mazanoke.rev.good[2]": {
-      "h": "9f505f3965e4",
-      "t": "**Die Fotos wurden kleiner, aber einige Symbole größer.** Vergleichen Sie die Größen in der Liste, bevor Sie die Dateien herunterladen."
+      "h": "b5d439735b13",
+      "t": "**Fotos wurden kleiner, aber kleine indizierte PNG-Icons wuchsen.** MAZANOKE zeigt die alte und neue Größe neben jeder Datei in der Liste."
     },
     "alt:tinypng:app:mazanoke.rev.bad[0]": {
       "h": "606c401c0844",
@@ -141,8 +141,8 @@
       "t": "Wie viel kleiner werden Bilder mit MAZANOKE?"
     },
     "alt:tinypng:app:mazanoke.rev.qa[0].a": {
-      "h": "a4b6bca7a63c",
-      "t": "**Fotos wurden bei 80 % Qualität kleiner, kleine PNG-Symbole dagegen größer.** Prüfen Sie Symbole einzeln, bevor Sie die Originale ersetzen."
+      "h": "f82ef2294c0b",
+      "t": "**Unsere Fotos schrumpften bei 80 % Qualität, während kleine indizierte PNG-Icons größer als die Originale herauskamen.** MAZANOKE zeigt die neue Größe und prozentuale Veränderung jeder Datei neben ihrer Download-Schaltfläche."
     },
     "alt:tinypng:app:mazanoke.rev.qa[0].sources[0]": {
       "h": "d91bb6d2b3f5",
@@ -329,12 +329,12 @@
       "t": "Warum HEIC von Ihrem Browser abhängt"
     },
     "alt:tinypng:compat.table.takeaway": {
-      "h": "8030106c3da8",
-      "t": "**Behalten Sie in jedem Fall das originale SVG** für Logos."
+      "h": "671976e17cc9",
+      "t": "**Keine der beiden Apps speichert ein SVG als skalierbaren Vektor zurück.** Beide verwandeln SVG-Logos in Pixelbilder."
     },
     "alt:tinypng:compat.table.caption": {
-      "h": "692e27c6129e",
-      "t": "Die HEIC-Unterstützung in Squoosh hängt von Ihrem Browser ab. Bei den Standardeinstellungen von MAZANOKE schrumpften Fotos, während kleine indizierte PNG-Symbole wuchsen, prüfen Sie also die Dateigrößen, bevor Sie Originale ersetzen."
+      "h": "6dfe6947a26d",
+      "t": "HEIC-Unterstützung in Squoosh hängt von Ihrem Browser ab. Bei den Standardeinstellungen von MAZANOKE schrumpften unsere Fotos, während kleine indizierte PNG-Icons größer als die Originale herauskamen."
     },
     "alt:tinypng:compat.table.col[0]": {
       "h": "bb9738102ce4",
@@ -421,8 +421,8 @@
       "t": "TinyPNG und Squoosh erledigen das ohne Einstellungen. MAZANOKE verkleinert auch JPGs und kann andere Bilder in JPGs umwandeln."
     },
     "cmp:tinypng:row:shrink-pngs-and-keep-the-transparent-background.note": {
-      "h": "33e188978a72",
-      "t": "TinyPNG reduziert für Sie die Anzahl der Farben. Aktivieren Sie in Squoosh „Reduce palette“, um dasselbe zu erreichen, oder lassen Sie die Option deaktiviert, damit alle Farben erhalten bleiben. Die PNG-Option von MAZANOKE erhält die Transparenz, reduziert aber die Anzahl der Farben. Prüfen Sie weiche Kanten in Originalgröße."
+      "h": "0e61a431d134",
+      "t": "TinyPNG reduziert die Anzahl der Farben für Sie. Aktivieren Sie in Squoosh Reduce palette, um dasselbe zu tun, oder lassen Sie es deaktiviert, um jede Farbe zu behalten. Die PNG-Auswahl von MAZANOKE behält Transparenz und reduziert dabei die Anzahl der Farben, was weiche Kanten beeinflussen kann."
     },
     "cmp:tinypng:row:choose-the-quality-and-watch-it-change.note": {
       "h": "b093cf1f81ec",

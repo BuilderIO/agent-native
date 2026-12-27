@@ -113,8 +113,8 @@
       "t": "Dans le spectrogramme d’Audacity, vous pouvez sélectionner un bip séparément de la voix, comme dans Audition. **Audacity 4 permet de sélectionner plusieurs extraits et de les déplacer, couper ou étirer ensemble**, ce qui est pratique pour organiser une émission entière."
     },
     "alt:audition:app:audacity.bad": {
-      "h": "9de3abb367e4",
-      "t": "**La refonte d’Audacity a laissé certains outils de côté.** Les macros de traitement par lots, le panneau de mixage et les pistes MIDI manquent dans Audacity 4. Vérifiez donc vos routines hebdomadaires de traitement de dossiers avant la mise à niveau. La version Agent-Native ne prend pas non plus en charge les plug-ins externes."
+      "h": "a900b35bf5fd",
+      "t": "**La refonte d’Audacity a laissé certains outils en arrière.** Les macros par lots, le panneau de mixage et les pistes MIDI manquent dans Audacity 4, et la version Agent-Native exclut les plugins externes."
     },
     "alt:audition:app:audacity.slides[0].alt": {
       "h": "8b090cb3aba5",
@@ -157,8 +157,8 @@
       "t": "**Les micros multicanaux peuvent être limités.** Une personne équipée d’un microphone à 8 canaux ne pouvait sélectionner qu’un ou deux canaux dans la version 4."
     },
     "alt:audition:app:audacity.rev.bad[2]": {
-      "h": "2a976081f07d",
-      "t": "**Les plaintes concernant la stabilité reviennent souvent.** Des utilisateurs signalent des plantages et des pertes de travail. Enregistrez donc des copies de sauvegarde pour les longs enregistrements."
+      "h": "ba11c0bbe5ad",
+      "t": "**La stabilité revient sans cesse dans les plaintes.** Les utilisateurs signalent des plantages et du travail perdu, et Audacity 4 n’a pas encore de récupération automatique après plantage."
     },
     "alt:audition:app:audacity.rev.q[0].text": {
       "h": "fabc83c8c527",
@@ -245,8 +245,8 @@
       "t": "Zoom avant pour montrer un enregistrement de tonalité fictif de six secondes dans SoundCraft."
     },
     "alt:audition:app:soundcraft.rev.intro": {
-      "h": "a9694af72133",
-      "t": "**SoundCraft est une console de mixage multipiste gratuite** pour les émissions et les morceaux dont les enregistrements sont déjà propres. Enregistrez et nettoyez vos pistes ailleurs, et gardez les originaux, car ses créateurs parlent encore d’une version pré-alpha."
+      "h": "c686b025292e",
+      "t": "**SoundCraft est un mixeur multipiste gratuit** pour des spectacles et des chansons dont les enregistrements sont déjà propres. Ses éditeurs le qualifient encore de pré-alpha, et l’enregistrement ou le nettoyage du bruit relève d’une autre application."
     },
     "alt:audition:app:soundcraft.rev.good[0]": {
       "h": "e55d4b4678cf",
@@ -265,8 +265,8 @@
       "t": "**Enregistrez d’abord ailleurs.** La version que vous installez avec Get ne peut pas utiliser de microphone. La version de bureau disponible sur le site de SoundCraft le peut."
     },
     "alt:audition:app:soundcraft.rev.bad[1]": {
-      "h": "90826c92524f",
-      "t": "**La fin d’un long enregistrement peut disparaître sans avertissement.** Cela nous est arrivé lorsque l’enregistrement et la session utilisaient des fréquences d’échantillonnage différentes. Réglez-les de la même façon et vérifiez la durée après l’importation."
+      "h": "976179bd919e",
+      "t": "**Les longs enregistrements peuvent perdre leur fin silencieusement.** Le nôtre a perdu ses 22 dernières minutes lorsque l’enregistrement et la session utilisaient des taux d’échantillonnage différents ; régler la session sur le taux de l’enregistrement a conservé le fichier complet."
     },
     "alt:audition:app:soundcraft.rev.bad[2]": {
       "h": "d80f69f8d7b2",
@@ -337,8 +337,8 @@
       "t": "Exporter depuis Audition"
     },
     "alt:audition:compat.table.takeaway": {
-      "h": "2d3ca1c11cec",
-      "t": "Exportez un fichier WAV pour chaque piste et **vérifiez le minutage par rapport à un mixage de référence**."
+      "h": "f63455b79f36",
+      "t": "**Les sessions multipistes ne se transfèrent pas directement.** Exportez un WAV pour chaque piste depuis le même point de départ ; nous n’avons pas essayé d’importer une session Audition dans l’une ou l’autre application."
     },
     "alt:audition:compat.table.caption": {
       "h": "64be95f2af6b",
@@ -377,8 +377,8 @@
       "t": "Non testé"
     },
     "alt:audition:compat.table.row[1].c[2]": {
-      "h": "1b1d61505c2f",
-      "t": "Les courtes modifications WAV mono sont revenues intactes, même si SoundCraft enregistre les fichiers 16-bit en 24-bit, si bien que les copies sont plus grosses. Vérifiez la longueur des longs enregistrements : le nôtre **a perdu ses 22 dernières minutes à l'import** lorsque les fréquences d'échantillonnage ne correspondaient pas."
+      "h": "a67a58621dab",
+      "t": "Les retouches WAV mono courtes sont revenues intactes, même si SoundCraft enregistre les fichiers 16-bit en 24-bit, donc les copies sont plus grosses. Notre enregistrement de près de deux heures a **perdu ses 22 dernières minutes à l’import**, sans avertissement, lorsque les taux d’échantillonnage ne correspondaient pas."
     },
     "alt:audition:cred[0].text": {
       "h": "ccb21f20e016",
@@ -413,8 +413,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "c162f16bf8b6",
-      "t": "**Audition et Audacity vous font attendre moins lorsqu'un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d'une demi-heure ne prend que quelques secondes dans l'un comme dans l'autre, contre près d'une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de pistes courtes sont assez rapides dans les trois pour ne pas décider. Les autres tâches d'édition et les effets n'ont pas été chronométrés."
+      "h": "cdf73527ec31",
+      "t": "**Audition et Audacity vous font moins attendre lorsqu’un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d’une demi-heure ne prenait que quelques secondes dans l’un ou l’autre, contre près d’une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de pistes courtes était assez rapide dans les trois pour ne pas décider. Les autres tâches d’édition et les effets n’ont pas été chronométrés."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -569,8 +569,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:audition:trial.summary": {
-      "h": "c162f16bf8b6",
-      "t": "**Audition et Audacity vous font attendre moins lorsqu'un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d'une demi-heure ne prend que quelques secondes dans l'un comme dans l'autre, contre près d'une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de pistes courtes sont assez rapides dans les trois pour ne pas décider. Les autres tâches d'édition et les effets n'ont pas été chronométrés."
+      "h": "cdf73527ec31",
+      "t": "**Audition et Audacity vous font moins attendre lorsqu’un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d’une demi-heure ne prenait que quelques secondes dans l’un ou l’autre, contre près d’une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de pistes courtes était assez rapide dans les trois pour ne pas décider. Les autres tâches d’édition et les effets n’ont pas été chronométrés."
     },
     "cmp:audition:trial.method": {
       "h": "93a0c54b5a04",
@@ -635,14 +635,6 @@
     "cmp:audition:qa[4][2]": {
       "h": "6790adaa0263",
       "t": "Exporter depuis Audacity"
-    },
-    "gr:alternatives/audition:Adobe Audition:Development.s": {
-      "h": "34df1488d852",
-      "t": "Nous n’avons pas pu ouvrir les notes de version d’Adobe et n’avons trouvé aucune autre liste indiquant la date de chaque mise à jour d’Adobe Audition."
-    },
-    "gr:alternatives/audition:Adobe Audition:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucune source publique"
     },
     "cmp:audition:gridIntro": {
       "h": "e1ece926be71",

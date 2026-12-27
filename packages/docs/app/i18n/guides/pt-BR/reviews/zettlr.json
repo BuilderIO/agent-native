@@ -249,8 +249,8 @@
       "t": "O Zettlr consegue transformar capítulos em um só documento?"
     },
     "rev:zettlr:story:chapters-in-zettlr.body": {
-      "h": "5afecb1bb77f",
-      "t": "**Capítulos em arquivos separados viram um livro só.** Escolha os arquivos e sua ordem em um projeto.\n\nVocê pode deixar de fora notas e rascunhos anteriores mesmo que estejam na mesma pasta. Se você renomear um capítulo ou acrescentar um, atualize a lista você mesmo.\n\nNão exportamos um livro pronto dele, então experimente um capítulo na janela de exportação antes de depender disso. Usuários do Typora pediram uma forma de combinar arquivos, e o pedido continua aberto."
+      "h": "b9343b28fcd9",
+      "t": "**Capítulos em arquivos separados viram um único livro.** Escolha os arquivos e sua ordem em um projeto.\n\nVocê pode deixar de fora notas e rascunhos anteriores mesmo que estejam na mesma pasta. Se você renomear um capítulo ou adicionar um, atualize a lista você mesmo.\n\nNão exportamos um livro concluído a partir dele. Usuários do Typora pediram uma forma de combinar arquivos, e o pedido continua aberto."
     },
     "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
       "h": "6b5b7b1870dd",

@@ -45,8 +45,8 @@
       "t": "**您可以在一個檔案中繪製一整套標誌**，並使用多個畫板、漸層網格和影像描圖。VectorCraft 沒有客戶審閱連結，也無法根據文字描述繪圖。"
     },
     "rev:vectorcraft:takeaway": {
-      "h": "7dc56ad27839",
-      "t": "**如果您能交付 PDF 或 SVG，且要製作自己的標誌、圖示和海報，請選擇 VectorCraft。**它的工具和快捷鍵用起來很像 Illustrator；開啟大型地圖的速度與 Illustrator 相當，儲存 SVG 的速度則更快。\n\n**若您需要可編輯的 .ai 檔案、可變字體控制項，或每天使用平板工作，請繼續使用 Illustrator。**VectorCraft 仍處於 alpha 階段，請保留備份，並在交付前檢查每個匯出的 PDF 或 SVG。\n\n如果您想找支援多頁面的成熟免費 SVG 編輯器，也可以考慮 Inkscape。"
+      "h": "8ab22fa40e68",
+      "t": "**如果你能交付 PDF 或 SVG，可以選 VectorCraft 來製作自己的標誌、圖示和海報。** 它的工具和快捷鍵用起來接近 Illustrator，而且開啟大型地圖的速度與 Illustrator 不相上下，儲存 SVG 也更快。\n\n**若需要可編輯的 .ai 檔案、可變字體控制，或每天使用平板工作，就應該保留 Illustrator。** VectorCraft 仍是 alpha 版本，已有當機、PDF 筆觸不均和 SVG 字體錯誤等回報。\n\n如果你想要一款成熟的免費 SVG 編輯器，而且支援多頁，Inkscape 是另一個選擇。"
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",
@@ -61,8 +61,8 @@
       "t": "在這裡製作標誌或海報後，客戶用 Illustrator 開啟時，**有多少圖稿仍可編輯**？alpha 版夠穩定，能用於付費工作嗎？"
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "f6049793ac99",
-      "t": "**請先試著開啟 .ai 檔案的副本。**VectorCraft 表示可開啟許多 Illustrator 檔案，但我們尚未測試。"
+      "h": "09d09dacb4b1",
+      "t": "**原生 .ai 匯入功能已經內建。** VectorCraft 表示它能開啟許多 Illustrator 檔案，不過我們尚未測試。"
     },
     "rev:vectorcraft:v.good[1]": {
       "h": "e15b7c78f04a",
@@ -73,12 +73,12 @@
       "t": "**可以把雜亂的圖面先收起來。**關閉圖層即可隱藏整個場景，或關閉群組來隱藏單一物件。"
     },
     "rev:vectorcraft:v.bad[0]": {
-      "h": "372a65c455bf",
-      "t": "**請保留原始 Illustrator 檔案。**開發者提醒，筆刷和效果匯入時可能會變成一般形狀，而儲存成 .ai 時可能遺失圖層和效果。"
+      "h": "3a40fbe5219f",
+      "t": "**筆刷、圖層和效果可能會被平面化或捨棄。** 製作者警告，筆刷和效果匯入時可能變成普通形狀，存回 .ai 時也可能遺失圖層和效果。"
     },
     "rev:vectorcraft:v.bad[1]": {
-      "h": "12e23b8a62e5",
-      "t": "**請先備份作品並測試繪圖板。**有人反映應用程式會當機、點擊沒有反應，以及筆畫不受筆壓控制。"
+      "h": "87814d0cc911",
+      "t": "**已有當機和平板錯誤的回報。** 使用者回報會當機、點擊無反應，而且筆觸會忽略筆壓。"
     },
     "rev:vectorcraft:win.alt": {
       "h": "67b4a64c74ed",
@@ -101,8 +101,8 @@
       "t": "VectorCraft 貢獻者"
     },
     "rev:vectorcraft:perf": {
-      "h": "d16caa7e82ba",
-      "t": "**Illustrator 和 VectorCraft 開啟一張詳細地圖的速度大致相同**，SVG-Edit 落後約一秒。簡單的標誌幾乎看不出差距。\n\n**三款存為 SVG 都感覺很快**，VectorCraft 略為領先。"
+      "h": "79c1b093e979",
+      "t": "**Illustrator 和 VectorCraft 開啟詳細地圖的速度大致相同**，SVG-Edit 慢了大約一秒。若只是簡單標誌，你可能比較不容易注意到差異。\n\n**將檔案存為 SVG 時，三款應用程式都感覺很快**，VectorCraft 稍微領先一點。"
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "4b9fcecc5b6f",
@@ -125,8 +125,8 @@
       "t": "您的 Illustrator 檔案能在 VectorCraft 中開啟嗎？"
     },
     "rev:vectorcraft:compat.body": {
-      "h": "6573bb407bdf",
-      "t": "**答應交付前，請先在 Illustrator 中檢查存好的檔案。**"
+      "h": "27e0beba83f9",
+      "t": "**圖層和即時效果存回 .ai 時可能改變**，而且匯出的 20 個 SVG 中有 8 個在 Illustrator 中恢復失敗（有一個情況不明）。"
     },
     "rev:vectorcraft:compat.evidence": {
       "h": "5475403f046b",
@@ -137,8 +137,8 @@
       "t": "您提供的檔案"
     },
     "rev:vectorcraft:compat.table.takeaway": {
-      "h": "333df97e63a6",
-      "t": "如果之後還需要調整筆刷或效果，請保留原始檔案。"
+      "h": "3c0a4ef2a5d8",
+      "t": "**筆刷和效果可能被平面化成普通形狀**，而且匯出的 20 個 SVG 中只有 11 個在 Illustrator 中完整返回。"
     },
     "rev:vectorcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "20 個檔案中有 11 個通過"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "c323d4dc3797",
-      "t": "請查核地圖上最常見的兩個問題：**文字背後的粉紅方塊**，以及純色區域上的細線。"
+      "h": "978d0d672b61",
+      "t": "**文字後面的粉紅色方塊**，以及地圖純色區域上的細線，是那八張失敗圖稿中最常見的兩個問題。"
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
@@ -193,12 +193,12 @@
       "t": "您的繪圖筆能正常使用嗎？"
     },
     "rev:vectorcraft:story:pen-tablet.b[0].t[0]": {
-      "h": "d470c1e07b02",
-      "t": "**轉移字樣或插畫工作前，請先測試繪圖板。**VectorCraft 的錯誤追蹤頁面有人反映點擊沒有反應、線條不受筆壓控制；不過有位 Linux 使用者表示更新後問題已解決。"
+      "h": "69ec2f3b77bc",
+      "t": "**繪圖平板仍有未處理的錯誤回報。** VectorCraft 錯誤追蹤器上的人回報點擊漏接、線條忽略筆壓，不過一名 Linux 使用者表示，更新已修復他的問題。"
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
-      "h": "f1192d094d41",
-      "t": "我們沒有親自測試平板。使用者也回報，在 Mac 上需要重新指定圖層堆疊快捷鍵，以及信封變形後控制點會卡住，因此請先用小型繪圖測試您每天使用的快捷鍵。"
+      "h": "61b67bb4bca0",
+      "t": "我們自己尚未測試過平板。使用者也回報，在 Mac 上重新對應圖層堆疊快捷鍵，以及在信封變形後控制點卡住的問題。"
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
       "h": "3012de4c1e01",
@@ -229,8 +229,8 @@
       "t": "VectorCraft 能開啟我的 .ai 檔案嗎？"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "c18bd8eecb07",
-      "t": "**許多 .ai 檔案都能開啟，但請保留原始檔。**部分筆刷和特效會變成一般形狀。"
+      "h": "18ff91e99fdf",
+      "t": "**製作者表示，它能開啟許多 .ai 檔案**，不過有些筆刷和效果會變成普通形狀。"
     },
     "rev:vectorcraft:qa[1][2]": {
       "h": "8e7a3e1e28ab",
@@ -241,8 +241,8 @@
       "t": "我可以把 VectorCraft 檔案交給使用 Illustrator 的人嗎？"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "c225350aa71a",
-      "t": "**傳送 PDF 供檢視或列印**，或在交付修改前先用 Illustrator 檢查 SVG。VectorCraft 也能儲存 .ai 檔案，但圖層和特效可能會遺失。"
+      "h": "b2b3787d1aa5",
+      "t": "**PDF 可以用於檢視或列印**，而匯出的 20 個 SVG 中有 11 個在 Illustrator 中完整返回。VectorCraft 也能儲存 .ai 檔案，不過圖層和效果可能會遺失。"
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -253,8 +253,8 @@
       "t": "VectorCraft 適合用於收費工作嗎？"
     },
     "rev:vectorcraft:qa[3][1]": {
-      "h": "e752b62efc43",
-      "t": "**先從能以 SVG、PNG 或 PDF 交付的簡單工作開始。**VectorCraft 仍處於 alpha 階段，請保留備份並檢查最終檔案。"
+      "h": "e2a50d9df213",
+      "t": "**它適合簡單的 SVG、PNG 或 PDF 工作**，不過仍是 alpha 版本，已有當機和 PDF 筆觸不均的回報。"
     },
     "rev:vectorcraft:qa[3][2]": {
       "h": "14eb0adda435",
@@ -377,8 +377,8 @@
       "t": "VectorCraft 0.25.3 顯示描圖後的蝴蝶，上方翅膀有一塊棕色區域"
     },
     "rev:vectorcraft:v.bad[2]": {
-      "h": "60c6c45a7dea",
-      "t": "**請留意 alpha 版在文字和匯出方面仍有一些問題。**使用者回報缺少可變字體滑桿、貼上的 Illustrator 文字會拆成多行、PDF 中的筆畫不均勻，以及 SVG 中缺少字體時文字後方會出現粉紅色方塊。"
+      "h": "b6d828fb678d",
+      "t": "**文字與匯出功能仍有 alpha 版本的問題。** 使用者回報缺少可變字體滑桿、從 Illustrator 貼上的文字會斷成多行、PDF 筆觸不均，以及 SVG 中缺少字體處會出現粉紅色方塊。"
     },
     "rev:vectorcraft:story:logo.b[3].t[0]": {
       "h": "89c5d3a22e64",
@@ -389,8 +389,8 @@
       "t": "它處理字體排版、印刷檔案和自動化的表現如何？"
     },
     "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
-      "h": "a83ec4f5efc1",
-      "t": "**VectorCraft 在紙上看來涵蓋了印刷所需的基本功能，但在承接工作前，請先測試字體和 PDF。**它支援 PDF/X 匯出、可重複使用的文字樣式，以及「Separations Preview」分色預覽；我們曾在其中單獨檢視青色油墨，沒有實際列印。"
+      "h": "1e75e3e6c465",
+      "t": "**VectorCraft 列出了印刷必備功能，但文字和 PDF 問題仍存在。** 它支援 PDF/X 匯出、可重複使用的文字樣式和 Separations Preview，我們在那裡單獨查看了青色油墨，沒有實際列印。"
     },
     "rev:vectorcraft:story:print-and-type.b[1].t[0]": {
       "h": "a7c02290009b",

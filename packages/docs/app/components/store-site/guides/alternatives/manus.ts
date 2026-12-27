@@ -41,9 +41,9 @@ export const manusAlternatives: AlternativesGuide = {
         "**A small charity built its own website.** Someone who helps the charity says the site it made with Manus saves time on day-to-day work.",
       ],
       bad: [
-        "**Try a small job first.** One person found that even simple tasks took too long and used too many credits.",
-        "**Check the references.** One person said Manus got some sources right, but others looked made up.",
-        "**Keep your own copies.** When Manus split from Meta in 2026, it told some users to back up their work and restore it to keep it.",
+        "**Even small jobs can burn credits slowly.** One person found that simple tasks took too long and used too many credits.",
+        "**Some cited sources can look made up.** One person said Manus got some references right, while others appeared invented.",
+        "**Hosted work isn’t permanent.** When Manus split from Meta in 2026, it told some users to back up their work and restore it to keep it.",
       ],
       quotes: [
         {
@@ -72,7 +72,7 @@ export const manusAlternatives: AlternativesGuide = {
         },
         {
           q: "Can you edit slides made by Manus in PowerPoint?",
-          a: "**Manus says yes, in its PowerPoint mode.** Decks made that way keep the data behind charts, so changing a number in PowerPoint updates the chart. Manus introduced this mode in beta, so check the deck before you present.",
+          a: "**Manus says yes, in its PowerPoint mode.** Decks made that way keep the data behind charts so edits update the chart, though Manus introduced this mode in beta.",
           sources: [
             [
               "Manus on PowerPoint files",
@@ -184,8 +184,8 @@ export const manusAlternatives: AlternativesGuide = {
           "**Small chores can cost very little.** One person spent about $10 setting theirs up. It now runs their to-do lists and teaches them Chinese words for about 25 cents a week, on a low-cost model.",
         ],
         bad: [
-          "**Model bills can add up quickly.** One person’s first try with a top model cost about $500. Set a spending limit first.",
-          "**Check its permissions before you start.** OpenClaw says even “Ask me” lets it change files in its working folder.",
+          "**Model bills can add up quickly.** One person’s first day with a top hosted model cost about $500.",
+          "**“Ask me” still allows working-folder edits.** OpenClaw documents that even in “Ask me” mode, it can modify files inside its working folder.",
           "**Big jobs can fall apart.** One person who gave up says it struggled with real work and needed too much tinkering; another says it got muddled about its own scheduled tasks.",
         ],
         quotes: [
@@ -238,7 +238,7 @@ export const manusAlternatives: AlternativesGuide = {
           },
           {
             q: "Will OpenClaw run on a model on your own computer?",
-            a: "**Yes, but a small model can let you down.** You need 8 GB of memory for the smallest one it suggests, and more for better ones. A model that answers a quick question can still fail a real task, so try one of your own chores before you rely on it.",
+            a: "**Yes, though small models can fail real tasks.** OpenClaw says the smallest model it suggests needs 8 GB of memory, and stronger ones need more.",
             sources: [
               [
                 "OpenClaw on local models",
@@ -248,7 +248,7 @@ export const manusAlternatives: AlternativesGuide = {
           },
           {
             q: "Can an update break your setup?",
-            a: "**It can, so make a backup first.** OpenClaw has a command for that. If the new version won’t start, it puts the old one back by itself, but that doesn’t undo changes the update already made to your data.",
+            a: "**Yes, and automatic rollback doesn’t undo data changes.** OpenClaw includes a backup command and restores the old version if a new one won’t start, but data changes stay.",
             sources: [
               [
                 "OpenClaw on updating",
@@ -264,7 +264,7 @@ export const manusAlternatives: AlternativesGuide = {
     heading: "Can you bring your setup and slides with you?",
     table: {
       takeaway:
-        "Keep your own copies, and **put self-run assistants on a machine that stays on**.",
+        "Files don’t sync between cloud and local assistants, and **self-run assistants only work on a schedule while their machine stays on**.",
       columns: [
         "OpenClaw setup",
         "Runs while your laptop is closed",
@@ -291,7 +291,7 @@ export const manusAlternatives: AlternativesGuide = {
       caption:
         "These assistants work on tasks, so there’s no shared project file to edit and send back.",
     },
-    body: "**Start with a small job on a cheap or local model** and check the provider’s bill before you schedule anything.",
+    body: "**Only files and open-format skills carry over; schedules and connected accounts have to be rebuilt.** On hosted models, recurring runs add to your provider bill, while a local model avoids per-request fees.",
     evidence: {
       label: "Hermes Agent on importing other agents",
       href: "https://github.com/NousResearch/hermes-agent/blob/ce69b19d5a112c46094d329e214268646cb4cf3d/apps/docs/content/en/user-guide/import-from-other-agents.md",

@@ -1,4 +1,4 @@
-import { clipSlide, photocraftBrightness, photocraftBrushClip } from "../clips";
+import { clipSlide, photocraftBrightness } from "../clips";
 import { photocraftCompositorPerformance } from "../photocraft-compositor-performance";
 import { photoshopReports } from "../review-quotes";
 import type { AppGuide } from "../types";
@@ -38,18 +38,7 @@ export const photocraft: AppGuide = {
     height: 1250,
     alt: "The Bug Nebula in PhotoCraft with the red adjustment hidden",
   },
-  slides: [
-    clipSlide(photocraftBrightness),
-    {
-      src: "/store-preview/guides/photocraft/photocraft-brush.webp",
-      alt: "Loops with visible corners above a smooth wave in PhotoCraft",
-    },
-    {
-      src: "/store-preview/guides/photocraft/photocraft-cutout.webp",
-      alt: "An owl with much of its background still visible in PhotoCraft",
-    },
-    clipSlide(photocraftBrushClip),
-  ],
+  slides: [clipSlide(photocraftBrightness)],
   pairs: {
     windows: [
       {
@@ -67,16 +56,18 @@ export const photocraft: AppGuide = {
     ],
     slides: [
       {
-        src: "/store-preview/guides/photocraft/photocraft-brush.webp",
+        src: "/store-preview/guides/photocraft/photocraft-cutout.webp",
         width: 2000,
         height: 1250,
-        alt: "Loops with visible corners above a smooth wave in PhotoCraft",
+        alt: "PhotoCraft kept much of the background around the owl after one click",
+        credit: works.owl,
       },
       {
-        src: "/store-preview/guides/photocraft/photoshop-brush.webp",
+        src: "/store-preview/guides/photocraft/photoshop-cutout.webp",
         width: 2000,
         height: 1250,
-        alt: "Smooth loops above a soft wave in Photoshop",
+        alt: "Photoshop removed the background around the owl in one click",
+        credit: works.owl,
       },
     ],
   },
@@ -181,32 +172,6 @@ export const photocraft: AppGuide = {
             "**Big soft brushes gave us smooth strokes, but quick curves with a small hard brush came out angular.** We used a mouse only.",
           ],
         },
-        {
-          images: [
-            {
-              label: "Photoshop",
-              src: "/store-preview/guides/photocraft/photoshop-brush.webp",
-              alt: "A smooth stroke with three loops above a soft wave in Photoshop",
-              width: 2000,
-              height: 1250,
-            },
-            {
-              label: "PhotoCraft",
-              src: "/store-preview/guides/photocraft/photocraft-brush.webp",
-              alt: "The same loops with visible corners above an equally soft wave in PhotoCraft",
-              width: 2000,
-              height: 1250,
-            },
-            {
-              label: "PhotoCraft",
-              detail: "up close",
-              src: "/store-preview/guides/photocraft/photocraft-brush-close.webp",
-              alt: "A close view of the PhotoCraft loops, made of short straight segments",
-              width: 1280,
-              height: 800,
-            },
-          ],
-        },
       ],
       credit: [
         "A mouse or pen that sends more positions may draw smoother curves.",
@@ -234,22 +199,6 @@ export const photocraft: AppGuide = {
         },
         {
           images: [
-            {
-              label: "Photoshop",
-              detail: "one click",
-              src: "/store-preview/guides/photocraft/photoshop-cutout.webp",
-              alt: "An owl cut out cleanly in Photoshop, with its layer mask showing in the Properties panel",
-              width: 2000,
-              height: 1250,
-            },
-            {
-              label: "PhotoCraft",
-              detail: "one click",
-              src: "/store-preview/guides/photocraft/photocraft-cutout.webp",
-              alt: "The same owl in PhotoCraft after one click, with most of the background still attached",
-              width: 2000,
-              height: 1250,
-            },
             {
               label: "PhotoCraft",
               detail: "with a box",

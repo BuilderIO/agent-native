@@ -269,8 +269,8 @@
       "t": "**如果你想为 Gmail 账号使用一款免费的桌面应用，可以先试试 Thunderbird。**它支持离线使用，还能汇总多个账号。\n\n**如果你想用不同的网页界面查看同一个收件箱，可以试试 Agent-Native Mail。**如果你常用 Gmail 手机应用，可以继续使用 Gmail。"
     },
     "cmp:gmail:method": {
-      "h": "4dc4b2464539",
-      "t": "我们去掉了 Gmail 的 Development 评级，因为博客文章、移动更新和有限推送并不能构成完整的网页发布记录。\n\nGmail 的答案来自 Google 的帮助页面。本页涵盖的是较新的 Agent-Native Mail 网页应用。我们使用了它在 Apps & Mods 中的介绍和已发布的 mod 图片。任何我们无法确认的内容都标记为未知。我们制作了 Agent-Native Mail。\n\nThunderbird 的答案来自其公开代码和发布日期。图片方面，我们在 Linux 上用虚构邮件和事件打开了 Thunderbird 153.9，即其长期发布版。我们没有连接账户，也没有测试它的功能。\n\n这里兼容性指的是打开已保存的邮件文件 (.eml 和 .mbox)。三款应用都能处理你的 Gmail 邮箱，所以只有当你把邮件存成文件时它才重要。\n\n一个 Gemini 模型协助整理了本页的用户评论。它的制作者 Google 也制作 Gmail。\n\nGmail 是 Google LLC 的商标。本指南不以任何方式获得 Google 的背书或与其关联。"
+      "h": "d48df25fa9e4",
+      "t": "我们确认 Gmail 网页版在五个月有更新。Google 的公告没有说明每次推送何时全部完成。\n\nGmail 的答案来自 Google 的帮助页面。本页涵盖的是较新的 Agent-Native Mail 网页应用。我们使用了它在 Apps & Mods 中的上架说明和已发布的模组图片。任何我们无法确认的内容都标记为 unknown。我们是 Agent-Native Mail 的制作者。\n\nThunderbird 的答案来自其公开代码和发布日期。图片方面，我们在 Linux 上打开了其长期支持版本 Thunderbird 153.9，并放入虚构的邮件和事件。我们没有连接账户，也没有测试其功能。\n\n这里的兼容性是指打开已保存的邮件文件（.eml 和 .mbox）。三款应用都可以与你的 Gmail 邮箱配合工作，因此这项只有在你以文件形式保存邮件时才重要。\n\n一个 Gemini 模型协助整理了本页的用户评价。它的制作者 Google 同时也是 Gmail 的制作者。\n\nGmail 是 Google LLC 的商标。本指南与 Google 没有任何背书或隶属关系。"
     },
     "cmp:gmail:row:accounts.note": {
       "h": "a4ba24ad75c3",
@@ -465,8 +465,8 @@
       "t": "未测试"
     },
     "gr:alternatives/gmail:Gmail:Development.s": {
-      "h": "2cb908aa5fc8",
-      "t": "移动端更新和逐步发布的公告，凑不出 Gmail 网页版完整的发布记录。"
+      "h": "312d8727c8da",
+      "t": "我们确认 Gmail 网页版在五个月有更新。Google 的公告没有说明每次推送何时全部完成。"
     },
     "gr:alternatives/gmail:Gmail:Development.st": {
       "h": "5f1009f86533",
@@ -489,8 +489,8 @@
       "t": "报告太少"
     },
     "alt:gmail:app:mail.rev.bad[1]": {
-      "h": "9ef6f9cfcc00",
-      "t": "**它可能无法取代你手机上的 Gmail 应用。**我们还没有确认它是否有手机应用、离线邮件功能，或在同一个列表中管理多个账号的功能。"
+      "h": "c7ae89c45b55",
+      "t": "**你需要联网。** Agent-Native Mail 没有离线模式，也没有自己的手机应用。"
     },
     "cmp:gmail:speed[Thunderbird]": {
       "h": "e9a55cb8c91f",

@@ -7,7 +7,7 @@
     },
     "alt:granola:overview": {
       "h": "c84353044b5e",
-      "t": "Meetily부터 시도해 보세요. **저희가 만든 통화를 줄 때마다 첫 요약이 모든 일과 최종 마감 기한을 올바르게 파악했습니다**. 다만 아무도 말하지 않은 세부 사항도 더했습니다.\n\nYogurt는 더 많은 기능을 제공하기 때문에 가장 높은 등급을 받았습니다. 등급은 각 앱이 저희 통화를 얼마나 잘 따랐는지를 세지 않으므로 각 앱의 섹션도 읽어 보세요. 휴대폰에서 메모를 한다면 Granola에 계속 머무르세요."
+      "t": "먼저 Meetily를 사용해 보세요. **가상으로 만든 통화를 넣을 때마다 첫 요약에서 모든 업무와 최종 마감 기한을 정확히 파악했지만**, 아무도 말하지 않은 세부 내용도 덧붙였습니다.\n\nYogurt는 더 많은 기능을 제공하기 때문에 가장 높은 등급을 받았습니다. 등급에는 각 앱이 회의 내용을 얼마나 정확하게 파악했는지가 반영되지 않으므로 각 앱의 섹션도 함께 읽어 보세요. 휴대폰으로 메모한다면 Granola를 계속 사용하세요."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -78,16 +78,16 @@
       "t": "Linux에서 진행한 실시간 통화 세 번 중 첫 번째 통화입니다. 다음 단계는 모두 정확합니다."
     },
     "alt:granola:app:yogurt.slides[1].alt": {
-      "h": "a84d7c760ce6",
-      "t": "한 화자의 줄은 오른쪽에, 다른 화자의 줄은 왼쪽의 Them 아래에 있는 만든 통화의 Yogurt 녹취록입니다"
+      "h": "f0f3a25f1ea7",
+      "t": "Yogurt 요약의 클로즈업. 다음 단계: John은 1월 15일 금요일까지 예약 양식을 테스트하고, Sam은 1월 12일 화요일까지 사진 라이선스를 보내며, Priya는 1월 14일 목요일까지 출시 이메일을 작성합니다"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "fa51e181af47",
-      "t": "본인의 줄은 오른쪽에 있습니다. 상대는 Them입니다."
+      "h": "a94b817e4ef8",
+      "t": "Yogurt는 Linux에서 첫 통화를 마친 뒤 각 작업에 담당자와 날짜를 지정했습니다. 이후 두 번의 요약에는 오류가 있었습니다."
     },
     "alt:granola:app:yogurt.slides[2].alt": {
-      "h": "4494dbf9daac",
-      "t": "녹음 중 기록 중인 Yogurt 미팅으로 My notes 아래에 \"ask Priya about the old logo\"라고 입력한 메모가 있습니다"
+      "h": "a84d7c760ce6",
+      "t": "한 화자의 줄은 오른쪽에, 다른 화자의 줄은 왼쪽의 Them 아래에 있는 만든 통화의 Yogurt 녹취록입니다"
     },
     "alt:granola:app:yogurt.rev.intro": {
       "h": "626de31c07af",
@@ -127,7 +127,7 @@
     },
     "alt:granola:app:yogurt.rev.bad[5]": {
       "h": "b07568be962e",
-      "t": "**첫 실행은 대용량 다운로드입니다.** 메모리 16 GB Mac에서는 Yogurt 0.3.126이 첫 설정 질문에 답하기 전에 모델 6.8 GB를 다운로드했습니다. 기본 영어 설정의 메모리 48 GB Apple silicon Mac에서는 모델 업그레이드를 포함해 설정 코드 기준 약 21 GB로 추정합니다. 메모리 60 GB Linux 컴퓨터에서는 모델이 처음에 저장 공간 19 GB를 차지했다가 그후 14 GB가 됐습니다."
+      "t": "**첫 실행 시 대용량 다운로드가 필요합니다.** 메모리 16 GB Mac에서 Yogurt 0.3.126은 첫 설정 질문에 답하기도 전에 모델 6.8 GB를 다운로드했습니다. 기본 영어 설정의 메모리 48 GB Apple silicon Mac에서는 설정 코드를 기준으로 모델 업그레이드를 포함해 약 21 GB로 추정합니다. 메모리 60 GB Linux 컴퓨터에서는 모델이 처음에 디스크 저장 공간 19 GB를 차지했고, 이후에는 14 GB를 차지했습니다."
     },
     "alt:granola:app:yogurt.rev.q[0].text": {
       "h": "f06763b9ea18",
@@ -676,6 +676,14 @@
     "gr:alternatives/granola:Yogurt:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "보고가 너무 적음"
+    },
+    "alt:granola:app:yogurt.slides[2].caption": {
+      "h": "fa51e181af47",
+      "t": "본인의 줄은 오른쪽에 있습니다. 상대는 Them입니다."
+    },
+    "alt:granola:app:yogurt.slides[3].alt": {
+      "h": "4494dbf9daac",
+      "t": "녹음 중 기록 중인 Yogurt 미팅으로 My notes 아래에 \"ask Priya about the old logo\"라고 입력한 메모가 있습니다"
     }
   }
 }

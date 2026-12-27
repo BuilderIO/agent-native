@@ -45,12 +45,12 @@
       "t": "功能"
     },
     "rev:compositor:tradeoff": {
-      "h": "27d77016764d",
-      "t": "**修改時請保留原始專案。** Compositor 可讓您編輯文字、圖層、遮色片和色彩調整，但 Photoshop 副本會將文字轉成像素，並移除「曲線」等調整圖層。"
+      "h": "7219ca0633f1",
+      "t": "**這個專案保留的可編輯圖層比 PSD 更多。** Compositor 讓你可以編輯文字、圖層、遮罩和色彩調整，但 Photoshop 的副本會把文字轉成像素，並捨棄 Curves 這類調整圖層。"
     },
     "rev:compositor:takeaway": {
-      "h": "1ccac4b0730f",
-      "t": "如果你使用配備 Apple 晶片、搭載 macOS 26 或更新版本的 Mac，**可以選擇 Compositor 製作自己的 Mac 圖像**。每次製作 podcast 封面或巡演海報時，都能重複使用同一個 .comp 專案，並匯出新的 PNG。\n\n**每個客戶的 PSD 都要先檢查，再寄回去。** Compositor 匯出 PSD 時會把文字轉成像素、捨棄調整圖層並平面化智慧型物件；匯入時，色彩或文字也可能改變。\n\n**如果你經常交換分層 PSD**，或是仰賴動作、UXP 面板，或使用較舊的 Mac，請繼續使用 Photoshop。如果你需要 Windows、Linux 或瀏覽器版編輯器，可以試試 PhotoCraft。"
+      "h": "7e782bdd8bb4",
+      "t": "**選 Compositor 來製作自己的 Mac 圖形**，如果你有 Apple silicon，而且是 macOS 26 或以上版本。你可以用同一個 .comp 專案，重複為每張播客封面或巡演海報匯出新的 PNG。\n\n**客戶端可能遺失可編輯圖層。** Compositor 在匯出 PSD 時會把文字轉成像素、捨棄調整圖層並將智慧物件平面化，匯入時顏色或字體也可能改變。\n\n**如果你需要交換分層 PSD，就應該保留 Photoshop**，或者你依賴動作、UXP 面板或舊款 Mac 時也是如此。若你需要 Windows、Linux 或瀏覽器編輯器，可以試試 PhotoCraft。"
     },
     "rev:compositor:desc": {
       "h": "4d008dba801d",
@@ -73,12 +73,12 @@
       "t": "**它移除的背景比 PhotoCraft 多。**Photoshop 仍保留了貓頭鷹更多細緻蓬鬆的羽毛。"
     },
     "rev:compositor:v.bad[0]": {
-      "h": "a8958bdf870b",
-      "t": "**請同時查核匯出的圖片和畫布。** 綠色陰影變黃了，一個城市名稱在兩個地方都遺失了最後一個字母。"
+      "h": "3cae72f0a8bf",
+      "t": "**顏色可能出現偏移，字母也可能消失。** 我們的 Hubble 照片中，綠色陰影變成了黃色，而一個城市名稱在畫面上和匯出的圖片中都少了最後一個字母。"
     },
     "rev:compositor:v.bad[1]": {
-      "h": "7bfa3e358531",
-      "t": "**請保留專案以便修改。**把我們的海報以 PSD 傳回時，文字變成了像素；智慧型物件中的重複標誌也得手動替換。"
+      "h": "d13ab6d0535e",
+      "t": "**PSD 可能遺失可編輯文字。** 把我們的海報以 PSD 寄回時，文字被轉成了像素，智慧物件中重複使用的標誌也需要手動更換。"
     },
     "rev:compositor:v.bad[2]": {
       "h": "d5f911130579",
@@ -101,8 +101,8 @@
       "t": "Compositor 中的太陽已移到 Riviera 海岸線後方左側"
     },
     "rev:compositor:perf": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor 匯出一張全尺寸 PNG 的時間約為 PhotoCraft 在同一台 Mac 上的一半。** 開啟和儲存圖層 PSD 時，兩者差距每邊都不到半秒。"
+      "h": "562314cf48bf",
+      "t": "**Compositor 在同一台 Mac 上匯出全尺寸 PNG 的時間，相當於 PhotoCraft 的一半左右。** Compositor 在開啟和儲存分層 PSD 時也更快，每項工作快了不到半秒。"
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
@@ -133,8 +133,8 @@
       "t": "與 Photoshop 分享檔案"
     },
     "rev:compositor:compat.body": {
-      "h": "f4cf095d9264",
-      "t": "**即使沒有警告，也請檢查色彩和文字。**Compositor 列出了大多數匯入問題，但一個結合剪裁和混合模式的檔案在沒有警告的情況下改變了。\n\n如果客戶只需要完成的設計，請傳送 PNG。"
+      "h": "9b3208c0a55e",
+      "t": "**匯入時可能在沒有警告的情況下改變內容。** Compositor 列出了大多數問題，但當結合剪裁與混合模式的檔案發生變化時，卻沒有給出警告。"
     },
     "rev:compositor:compat.evidence": {
       "h": "c7db2f782044",
@@ -145,8 +145,8 @@
       "t": "使用方式"
     },
     "rev:compositor:compat.table.takeaway": {
-      "h": "43af229d7ceb",
-      "t": "保留 Compositor 原生專案以便修改，完成的圖像則匯出為 PNG；匯入或傳回 Photoshop 的每個 PSD 都請仔細檢查。"
+      "h": "edc759a9b4ab",
+      "t": "**PSD 看起來可能正確，卻仍會遺失可編輯圖層。** Compositor 自家的專案格式能保留文字的可編輯性。"
     },
     "rev:compositor:compat.table.caption": {
       "h": "0a0bf2aa3b9c",
@@ -165,16 +165,16 @@
       "t": "19 個中有 10 個通過"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "1bc9faf5a370",
-      "t": "**送回 Photoshop 之前，請查核材質和陰影。** 七個範本遺失了材質或陰影，兩個改變了顏色。"
+      "h": "5cc0634f7def",
+      "t": "**七個範本遺失了紋理或陰影**，而且兩個範本改變了顏色。在 19 個範本中，有 10 個在兩個應用程式中的外觀和我們的編輯都保留了下來。"
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
       "t": "22 個中有 10 個看起來正確"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
-      "h": "734af7edea46",
-      "t": "**請先檢查色彩調整。** Compositor 略過了「亮度／對比」、「曝光」、「反相」和「臨界值」圖層，而「曲線」也沒有明顯效果。"
+      "h": "d2be943d7419",
+      "t": "**有些調整沒有生效。** Compositor 略過了 Brightness/Contrast、Exposure、Invert 和 Threshold 圖層，而且 Curves 幾乎沒有帶來任何可見差異。"
     },
     "rev:compositor:compat.table.row[2].c[0]": {
       "h": "d3405af2f065",
@@ -197,8 +197,8 @@
       "t": "嘗試的 10 個檔案全都無法開啟"
     },
     "rev:compositor:compat.table.row[4].c[1]": {
-      "h": "99037ace405a",
-      "t": "**先從 Pixelmator Pro 匯出 PNG 或 PSD。** Compositor 不支援 PXD 檔案。"
+      "h": "a9997fbb5ce1",
+      "t": "**Compositor 無法開啟 PXD 檔案。** Pixelmator Pro 可以改為匯出 PNG 或 PSD。"
     },
     "rev:compositor:story:daily-editing.heading": {
       "h": "28dffc89b9c5",
@@ -221,8 +221,8 @@
       "t": "去背效果如何？"
     },
     "rev:compositor:story:cutouts.b[0].t[0]": {
-      "h": "b2b92bb959e6",
-      "t": "**列印去背圖前，請檢查邊緣。**Compositor 幾乎移除了所有背景，但在貓頭鷹耳羽之間留下了一塊背景，臉部周圍也有鋸齒狀邊緣。"
+      "h": "19296a05b1a4",
+      "t": "**我們的去背圖邊緣粗糙。** Compositor 去除了幾乎所有背景，但貓頭鷹耳部羽毛之間留了一塊，臉部周圍也留下鋸齒狀邊緣。"
     },
     "rev:compositor:story:cutouts.b[1].t[0]": {
       "h": "2f1edff9af18",
@@ -437,20 +437,20 @@
       "t": "Photoshop 的色彩移轉後還會保留嗎？"
     },
     "rev:compositor:st:color-adjustments.body": {
-      "h": "5a69e83ae9b2",
-      "t": "**請在原本處理色彩的軟體中完成色彩調整。**我們的星雲照片匯入後保留了全部 12 個圖層，但綠色陰影變成芥末黃，匯出的圖片裡也沒有藍色。\n\nCompositor 提醒我們，調整效果可能會不同。若是用於版面設計，請等色彩調整完成後，再匯入扁平化副本。"
+      "h": "bef1be746956",
+      "t": "**12 個圖層全部保留下來了，但顏色改變了。** 在我們的星雲照片中，綠色陰影變成芥末黃，匯出的檔案裡也沒有藍色。\n\nCompositor 有警告我們，調整後的顏色可能看起來不一樣。"
     },
     "rev:compositor:st:template-test.heading": {
       "h": "a8665f6b4955",
       "t": "文字能完整顯示嗎？"
     },
     "rev:compositor:st:template-test.result": {
-      "h": "68f727507c79",
-      "t": "**發佈前請檢查每一行的最後一個字母。**即使已安裝字型，Compositor 在畫面和匯出檔中都把 NICE 顯示成 NIC、把 LYON 顯示成 LYO。\n\nPhotoshop 和 PhotoCraft 都能完整顯示這兩個字。若海報有很多文字，請先試試 PhotoCraft。"
+      "h": "bfedb0dcad0f",
+      "t": "**我們的城市名稱少了最後一個字母。** 即使字體已經安裝，Compositor 在畫面上和匯出結果中仍把 NICE 顯示為 NIC、把 LYON 顯示為 LYO。\n\nPhotoshop 和 PhotoCraft 則把兩個字都完整顯示出來。"
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "17d840f49763",
-      "t": "請為字體多留一點空間。加寬我們的文字方塊後，最後一個字母恢復了，但我們必須再次將單字置中。"
+      "h": "3fe96e08a4bf",
+      "t": "把我們的文字框加寬後，最後一個字母恢復了，但我們必須重新將這個字置中。"
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",

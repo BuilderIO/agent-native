@@ -13,8 +13,8 @@
       "t": "Eine kostenlose Alternative zu Microsoft Word"
     },
     "rev:wordcraft:reason": {
-      "h": "a74ffdd2399b",
-      "t": "WordCraft bietet die Registerkarten, Formatvorlagen und Korrekturwerkzeuge von Word in einer kostenlosen App. **Es eignet sich für Personen, die allein schreiben und vor dem Teilen eines fertigen Entwurfs die Seitenumbrüche prüfen können.**"
+      "h": "9b60b8cb38a2",
+      "t": "WordCraft bringt Words Registerkarten, Stile und Überprüfungswerkzeuge in eine kostenlose App. **Es eignet sich für allein schreibende Nutzer, die keine exakten Seitenumbrüche brauchen.**"
     },
     "rev:wordcraft:headline": {
       "h": "6bbd98744e2b",
@@ -41,8 +41,8 @@
       "t": "**Mit der Desktop-App von WordCraft können Sie Änderungen offline prüfen.** Laut WordCraft benötigen Sie die App auch, um Entwürfe zu vergleichen, wenn jemand vergessen hat, Änderungen nachzuverfolgen.\n\nBehalten Sie Word für Automatisierungen. Laut WordCraft bleiben Word-Makros erhalten, ausgeführt werden aber nur die eigenen Makros."
     },
     "rev:wordcraft:takeaway": {
-      "h": "578587c8710f",
-      "t": "**Wählen Sie WordCraft für das Schreiben allein**, wenn Ihnen das Layout von Word gefällt und Sie eine kostenlose Desktop-App möchten, auch unter Linux. Probieren Sie eine Kopie eines Ihnen vertrauten Dokuments aus und prüfen Sie die Seiten, auf die sich Ihre Leser beziehen werden.\n\n**Bleiben Sie bei Word, wenn genaue Seitenverweise oder Word-Makros wichtig sind.** Wenn mehrere Personen täglich am selben Entwurf schreiben, **macht Google Docs das einfacher**, als Kopien hin und her zu schicken."
+      "h": "68afb040964b",
+      "t": "**Wähle WordCraft zum Alleinschreiben,** wenn dir Words Layout gefällt und du eine kostenlose Desktop-App willst, auch unter Linux.\n\n**Behalte Word für präzise Seitenverweise oder Word-Makros.** Wenn mehrere Personen jeden Tag am selben Entwurf schreiben, **macht Google Docs das einfacher,** als Kopien herumzureichen."
     },
     "rev:wordcraft:feedback": {
       "h": "6afcbc811e4f",
@@ -77,8 +77,8 @@
       "t": "**Das Programm ist für eine Person gedacht, die jeweils allein schreibt.** Behalten Sie Word, wenn Sie gemeinsam an Dokumenten arbeiten oder Word-Makros ausführen müssen."
     },
     "rev:wordcraft:v.bad[2]": {
-      "h": "79d0f51c49ac",
-      "t": "**Prüfen Sie vor dem Drucken die Seitenverweise.** Lange Tabellen verlängerten einen Haushaltsplan um mehrere Seiten. Suchen Sie also nach dem Tabellentitel, wenn ein Kollege Sie auf Seite 12 verweist."
+      "h": "234b618dbc1b",
+      "t": "**Seitenzahlen können von Word abweichen.** Lange Tabellen dehnten ein Budget um mehrere Seiten."
     },
     "rev:wordcraft:win.alt": {
       "h": "334940d2daa0",
@@ -181,8 +181,8 @@
       "t": "Was übernimmt WordCraft beim Speichern einer Word-Datei?"
     },
     "rev:wordcraft:compat.body": {
-      "h": "213130b983c7",
-      "t": "**Prüfen Sie die Schriftarten nach dem Ändern eines Themas.** WordCraft ersetzte Themaschriftarten durch feste, sodass die alte Schriftart möglicherweise bestehen bleibt."
+      "h": "6479ddb72f04",
+      "t": "**Das Ändern des Designs kann die alte Typografie an Ort und Stelle lassen.** WordCraft ersetzte Designschriften durch feste Schriften."
     },
     "rev:wordcraft:compat.evidence": {
       "h": "dcc34b85bee8",
@@ -193,8 +193,8 @@
       "t": "Ihre Aufgabe"
     },
     "rev:wordcraft:compat.table.takeaway": {
-      "h": "6c804b53a764",
-      "t": "Prüfen Sie die Seitenumbrüche, bevor Sie ein Dokument drucken oder teilen."
+      "h": "3bcbd40fb330",
+      "t": "Seitenumbrüche können sich verschieben, selbst wenn die Seitenzahl gleich bleibt."
     },
     "rev:wordcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -225,8 +225,8 @@
       "t": "Aus 44 Seiten wurden 53"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "91c563ba4ebd",
-      "t": "**Lange Tabellen können Text auf spätere Seiten schieben.** Prüfen Sie Seitenverweise im PDF, bevor Sie es teilen."
+      "h": "f15b18d669ce",
+      "t": "**Lange Tabellen können Text auf spätere Seiten schieben.** Ein Budget mit 44 Seiten wuchs in WordCrafts PDF auf 53 Seiten an."
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
@@ -253,16 +253,16 @@
       "t": "**Suchen Sie eine Tabelle über ihren Titel, wenn eine Kollegin oder ein Kollege Sie auf eine Seite verweist.** Auch wenn die Seitenzahl stimmt, kann eine Tabelle auf die nächste Seite rutschen."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
-      "h": "8a3e20665a64",
-      "t": "Ein Bericht kann in Word richtig aussehen zurückkommen, selbst wenn er in WordCraft anders über Seiten bricht. Wenn Sie eine PDF senden, prüfen Sie, wo lange Tabellen beginnen und enden."
+      "h": "af90dcdd77aa",
+      "t": "Ein Bericht kann zurück in Word richtig aussehen, selbst wenn er sich in WordCraft anders über Seiten bricht."
     },
     "rev:wordcraft:story:pictures-and-tables.heading": {
       "h": "a1e4868c95a7",
       "t": "Kann WordCraft Bilder und Tabellen layouten?"
     },
     "rev:wordcraft:story:pictures-and-tables.body": {
-      "h": "9c25e0775fc1",
-      "t": "**Testen Sie eine Seite mit Ihrer kompliziertesten Tabelle.** Sie können Zellen verbinden, Zeilen sortieren und Überschriften wiederholen. Nutzer berichteten jedoch von Schwierigkeiten mit Spaltenbreiten und Tabellenformaten.\n\nEin breites Foto kann über zwei Textspalten stehen. WordCraft bietet laut Anbieter Textumfluss um Bilder, kann ein Word-Diagramm aber nur anzeigen und nicht bearbeiten.\n\nWenn Sie Broschüren oder Formulare erstellen, bauen Sie eine häufig genutzte Seite neu auf, bevor Sie wechseln."
+      "h": "1f06334a4031",
+      "t": "Du kannst Zellen zusammenführen, Zeilen sortieren und Überschriften wiederholen. Nutzer meldeten **verschobene Spaltenbreiten und Schwierigkeiten beim Ändern von Tabellenstilen**.\n\nEin breites Foto kann über zwei Textspalten sitzen. WordCraft führt Textumbruch um Bilder auf, kann ein Word-Diagramm aber nur anzeigen, nicht bearbeiten."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
       "h": "d429b1d7cb0b",
@@ -297,8 +297,8 @@
       "t": "Eignet sich WordCraft für eine Abschlussarbeit oder einen langen Bericht?"
     },
     "rev:wordcraft:story:long-documents.body": {
-      "h": "f7e40ac888b4",
-      "t": "**Testen Sie Ihr längstes Kapitel, bevor Sie eine Abschlussarbeit übertragen.** WordCraft erstellt aus Überschriften ein Inhaltsverzeichnis, nummeriert Fußnoten und Bildunterschriften und fügt Gleichungen ein.\n\nPrüfen Sie zuerst Ihren Literaturmanager. WordCraft bietet laut Anbieter Zotero-Unterstützung sowie Zitate in APA, MLA, Chicago und IEEE, unterstützt aber weder EndNote noch Mendeley.\n\nNehmen Sie Ihre Abbildungen in den Kapiteltest auf. Eine Person konnte ein Buch voller Illustrationen nicht öffnen."
+      "h": "1e010be3858d",
+      "t": "WordCraft **erstellt aus Überschriften eine Inhaltsliste**, nummeriert Fußnoten und Bildunterschriften und setzt Gleichungen.\n\nWordCraft führt Zotero-Unterstützung und APA-, MLA-, Chicago- und IEEE-Zitate auf, unterstützt aber weder EndNote noch Mendeley.\n\nEin Nutzer konnte ein Buch voller Illustrationen nicht öffnen."
     },
     "rev:wordcraft:story:long-documents.img[0].alt": {
       "h": "d981cd7d2dcb",
@@ -341,8 +341,8 @@
       "t": "Ist WordCraft sicher für wichtige Dokumente?"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "447f3b1769a3",
-      "t": "**Bewahren Sie von wichtigen Arbeiten eine separate Kopie auf.** Laut WordCraft speichert die Desktop-App Wiederherstellungskopien, außer bei passwortgeschützten Dateien. Wir haben die Wiederherstellung in der hier installierbaren Version nicht geprüft."
+      "h": "290e6fb8ca88",
+      "t": "WordCraft sagt, seine Desktop-App **speichert Wiederherstellungskopien außer für passwortgeschützte Dateien**. Wir haben die Wiederherstellung in der hier installierten Version nicht geprüft."
     },
     "rev:wordcraft:qa[1][2]": {
       "h": "c4666edef3b8",
@@ -353,8 +353,8 @@
       "t": "Kann ich unter Linux kopieren und einfügen?"
     },
     "rev:wordcraft:qa[2][1]": {
-      "h": "19db7d11f340",
-      "t": "**Testen Sie Kopieren und Einfügen, bevor Sie wechseln.** Ein Nutzer berichtete von Problemen mit der Zwischenablage bei der Linux-Flatpak-Version unter Wayland. Testen Sie, ob Sie Text zwischen Ihrem Browser und WordCraft verschieben können."
+      "h": "76265577a04e",
+      "t": "Ein Nutzer meldete **Schwierigkeiten beim Kopieren und Einfügen** mit dem Linux-Flatpak unter Wayland."
     },
     "rev:wordcraft:qa[2][2]": {
       "h": "036651a3fb60",
@@ -377,8 +377,8 @@
       "t": "Prüft WordCraft die Rechtschreibung in meiner Sprache?"
     },
     "rev:wordcraft:qa[4][1]": {
-      "h": "aebe080653b1",
-      "t": "**Die englische Rechtschreibprüfung ist integriert.** WordCraft führt Wörterbücher und Sprachpakete für weitere Sprachen auf.\n\nPrüfen Sie auch Seitenumbrüche in arabischen und chinesischen Dokumenten. In unseren Beispielen konnten wir die ursprünglichen Schriftarten nicht nachbilden."
+      "h": "b5c4db4be772",
+      "t": "**Die englische Rechtschreibung ist eingebaut.** WordCraft führt Wörterbücher und Sprachpakete für andere Sprachen auf.\n\nUnsere arabischen und chinesischen Dokumente gewannen je eine Seite, als wir die ursprünglichen Schriften nicht übereinstimmen konnten."
     },
     "rev:wordcraft:qa[4][2]": {
       "h": "64c4134575a4",

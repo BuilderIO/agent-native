@@ -37,12 +37,12 @@
       "t": "Fonctionnalités"
     },
     "rev:librecad:tradeoff": {
-      "h": "4279a3e47888",
-      "t": "**LibreCAD était plus pratique pour nous quand nous pouvions terminer le travail sur une seule feuille.** Nous avons modifié des blocs, accroché des cotes aux extrémités et rempli des anneaux sans recouvrir leurs trous.\n\nNos copies enregistrées ont perdu les mises en page papier, et LibreCAD ne permet pas de placer plusieurs vues à l’échelle sur une feuille. Beaucoup des fonctions manquantes sont des outils d’AutoCAD pour le travail en 3D, les fichiers liés et les projets comportant plusieurs feuilles.\n\nPour un plan d’étage ou une pièce plane, examinez d’abord les calques, les blocs, les accrochages et le DXF."
+      "h": "34bb1ef1a2e7",
+      "t": "**LibreCAD a mieux fonctionné lorsque nous pouvions terminer le travail sur une seule feuille.** Nous avons modifié des blocs, accroché des cotes aux extrémités et rempli des anneaux sans couvrir leurs trous.\n\nNos copies enregistrées ont perdu les mises en page papier, et LibreCAD n'a aucun outil pour placer plusieurs vues mises à l'échelle sur une feuille. Bon nombre des lignes manquantes sont les outils d'AutoCAD pour le travail 3D, les fichiers liés et les projets avec de nombreuses feuilles."
     },
     "rev:librecad:takeaway": {
-      "h": "64580ea712e4",
-      "t": "**Nous utiliserions LibreCAD pour annoter un plan d’étage au format DXF ou dessiner une pièce sur une seule feuille.** Vous pouvez travailler avec des coordonnées, garder des symboles cohérents et vérifier une dimension connue dans le PDF exporté.\n\nSa note en Fonctionnalités est faible, car nous la comparons aux outils professionnels d’AutoCAD, notamment la modélisation 3D et les jeux de feuilles. Si vous avez seulement besoin de dessins 2D simples, vous pouvez vous passer de beaucoup d’entre eux.\n\n**Nous garderions AutoCAD si le contrat exige des fichiers DWG ou un ensemble de présentations modifiables.** Des feuilles entières peuvent être vides à l’ouverture.\n\nFaites d’abord un essai avec un échantillon et gardez les originaux jusqu’à ce que le destinataire ait vérifié la copie."
+      "h": "c1e5a02a2e58",
+      "t": "**Nous utiliserions LibreCAD pour annoter un plan d'étage DXF ou dessiner une pièce pour une seule feuille.** Vous pouvez travailler par coordonnées, garder des symboles cohérents et exporter un PDF à l'échelle.\n\nSa note Fonctionnalités est basse car nous le comparons aux outils professionnels d'AutoCAD, y compris la modélisation 3D et les jeux de feuilles. Si vous n'avez besoin que de dessins 2D simples, vous pouvez vous passer de beaucoup d'entre eux.\n\n**Nous garderions AutoCAD si le contrat exige un DWG ou un jeu de mises en page modifiables.** Des feuilles entières peuvent revenir vides."
     },
     "rev:librecad:feedback": {
       "h": "2df6a12d2e1d",
@@ -69,12 +69,12 @@
       "t": "**Exportez un plan à l'échelle.** Notre PDF au 1:50 a conservé l'envergure mesurée au millimètre près."
     },
     "rev:librecad:v.bad[0]": {
-      "h": "cb9b1607c06c",
-      "t": "**Demandez un DXF et vérifiez ce qui vous est renvoyé.** Aucun DWG ne s’est ouvert, et même des DXF qui semblaient corrects dans AutoCAD sont revenus modifiés."
+      "h": "e01d8837a937",
+      "t": "**Aucun de nos DWG ne s'est ouvert.** Même des DXF qui semblaient corrects dans AutoCAD sont revenus avec des modifications."
     },
     "rev:librecad:v.bad[1]": {
-      "h": "c8c512087f33",
-      "t": "**Conservez vos feuilles d’origine.** Un plan a résisté à l’enregistrement dans LibreCAD, mais une présentation vide a remplacé les deux feuilles nommées."
+      "h": "8a0643c4b74c",
+      "t": "**Les deux feuilles nommées ont disparu.** LibreCAD a conservé le plan d'étage mais a remplacé les feuilles par une seule mise en page vide."
     },
     "rev:librecad:v.bad[2]": {
       "h": "983603229ee1",
@@ -197,8 +197,8 @@
       "t": "Ouverture et retour de dessins AutoCAD"
     },
     "rev:librecad:compat.body": {
-      "h": "5ca1b66e7257",
-      "t": "**Comparez les cotes et le texte avec le PDF.** LibreCAD nous a avertis d'une prise en charge DWG incomplète."
+      "h": "828c9d87f6c9",
+      "t": "**LibreCAD nous a avertis que la prise en charge DWG est incomplète.** Nos copies DXF pouvaient aussi perdre des onglets de feuille ou changer d'unités."
     },
     "rev:librecad:compat.evidence": {
       "h": "51d83cbdef06",
@@ -209,8 +209,8 @@
       "t": "Test"
     },
     "rev:librecad:compat.table.takeaway": {
-      "h": "11c43ae1f8a1",
-      "t": "Demandez un DXF, envoyez un PDF de référence avec vos modifications et demandez au destinataire de vérifier une copie retournée avant de vous engager sur un projet."
+      "h": "376aaf14cb8e",
+      "t": "**Un DXF peut revenir avec des unités différentes** même lorsque le dessin semble correct dans AutoCAD."
     },
     "rev:librecad:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -225,24 +225,24 @@
       "t": "0 sur 5 ouverts"
     },
     "rev:librecad:compat.table.row[0].c[1]": {
-      "h": "ddbc988d1e81",
-      "t": "**Demandez du DXF même pour les dessins plus anciens.** Aucun de nos fichiers R14 ne s'est ouvert."
+      "h": "3c5779aa4e98",
+      "t": "**Aucun de nos cinq DWG ne s'est ouvert** dans l'importateur de base de LibreCAD, y compris les deux dessins R14 plus anciens."
     },
     "rev:librecad:compat.table.row[1].c[0]": {
       "h": "734233f14d7d",
       "t": "0 copie exacte sur 20"
     },
     "rev:librecad:compat.table.row[1].c[1]": {
-      "h": "1fea730c1c1b",
-      "t": "**Vérifiez les unités et les onglets de pages avant d'envoyer un DXF.** Trois dessins corrects ont changé d'unités, quatre copies ont perdu leurs onglets et AutoCAD n'a pas pu ouvrir une copie."
+      "h": "e7aa02d1fc73",
+      "t": "**Trois dessins qui semblaient corrects ont changé d'unités**, et quatre copies ont perdu des onglets de page. Les 18 copies ont toutes gagné des types de ligne inutilisés, et AutoCAD n'a pas pu en ouvrir une."
     },
     "rev:librecad:compat.table.row[2].c[0]": {
       "h": "1a838798cc2c",
       "t": "Les feuilles peuvent être perdues"
     },
     "rev:librecad:compat.table.row[2].c[1]": {
-      "h": "7007bafa5a97",
-      "t": "**Enregistrez un PDF de chaque feuille.** Notre plan d'étage a survécu, mais une seule mise en page vide a remplacé les deux feuilles nommées."
+      "h": "8a0643c4b74c",
+      "t": "**Les deux feuilles nommées ont disparu.** LibreCAD a conservé le plan d'étage mais a remplacé les feuilles par une seule mise en page vide."
     },
     "rev:librecad:story:repeated-symbols.heading": {
       "h": "0c0c68b21a88",
@@ -265,8 +265,8 @@
       "t": "Une pièce conserve-t-elle sa forme si je l’étire ?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "6e8a8e66305a",
-      "t": "**Vérifiez la forme même quand la cote semble correcte.** Incluez les points de cote quand vous étirez une pièce.\n\nLes épaules carrées de notre pièce sont devenues des pentes alors que la cote se mettait à jour. Nous n'avons pas pu confirmer que les cotes suivent automatiquement les modifications."
+      "h": "0678d51837ea",
+      "t": "**L'étirement a déformé notre pièce même si la cote s'est mise à jour.** Avec les points de cote inclus, la mesure est passée de 37 à 47, mais des épaulements droits sont devenus des pentes.\n\nNous n'avons pas pu confirmer si les cotes suivent les modifications automatiquement."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -281,8 +281,8 @@
       "t": "Puis-je exporter un plan d’étage à l’échelle ?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "e2f8c9a82e62",
-      "t": "**Oui, pour une seule feuille.** Vérifiez d'abord les unités du dessin, car une confusion entre mètres et millimètres peut sembler convaincante dans l'aperçu.\n\nNous n'avons vérifié l'échelle que dans le PDF. Pour une copie papier, imprimez à taille réelle et vérifiez une longueur connue avec une règle."
+      "h": "87a44735e33c",
+      "t": "**Oui, pour une seule feuille.** Avec les bonnes unités de dessin, notre PDF 1:50 correspondait à la longueur attendue au millimètre près.\n\nUne confusion entre mètres et millimètres peut quand même sembler convaincante dans l'aperçu. Nous n'avons mesuré que le PDF, pas une impression papier."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -297,8 +297,8 @@
       "t": "Les étiquettes d’un plan de découpe resteront-elles lisibles ?"
     },
     "rev:librecad:story:part-labels.body": {
-      "h": "0ff0202eac18",
-      "t": "**Demandez un PDF de référence** pour distinguer un problème d’affichage d’un numéro de pièce erroné. Nous avons vu des instructions de police dans les étiquettes d’un plan de découpe et des losanges à la place de certaines lettres cyrilliques."
+      "h": "3b57690084eb",
+      "t": "**Une étiquette peut sembler fausse même si le texte est intact.** Nous avons vu des instructions de police dans les étiquettes d'un plan de découpe et des losanges à la place de certaines lettres cyrilliques."
     },
     "rev:librecad:story:part-labels.img[0].alt": {
       "h": "d47b4c71d6a2",
@@ -321,8 +321,8 @@
       "t": "Quelles versions DWG posent problème à LibreCAD ?"
     },
     "rev:librecad:qa[0][1]": {
-      "h": "442217c902df",
-      "t": "**R14, 2007, 2013 et 2018.** LibreCAD décrit la prise en charge de DWG comme basique : demandez donc une copie DXF."
+      "h": "365228ef12ec",
+      "t": "**R14, 2007, 2013 et 2018.** LibreCAD décrit la prise en charge DWG comme de base."
     },
     "rev:librecad:qa[0][2]": {
       "h": "ef32298e7428",
@@ -369,8 +369,8 @@
       "t": "Que faire si le texte est bien dans le fichier, mais que je vois des losanges ?"
     },
     "rev:librecad:qa[4][1]": {
-      "h": "fd15dfe6be57",
-      "t": "**Vérifiez vos polices avant de retaper les libellés.** Dans notre schéma électrique, des losanges remplaçaient les lettres cyrilliques, mais le texte d’origine était intact. Nous n’avons pas pu en déterminer la cause."
+      "h": "c5722af5915b",
+      "t": "**Notre schéma électrique a conservé son texte** même si certaines lettres cyrilliques apparaissaient sous forme de losanges. Nous n'avons pas pu en établir la cause."
     },
     "rev:librecad:qa[4][2]": {
       "h": "35207cdba655",
@@ -441,8 +441,8 @@
       "t": "Hacker News, 2021"
     },
     "rev:librecad:note:dwg-files": {
-      "h": "1231b7212de5",
-      "t": "L'importateur DWG de base de LibreCAD n'a pu ouvrir aucun de nos cinq fichiers. Demandez plutôt du DXF."
+      "h": "44f2872441a7",
+      "t": "L'importateur DWG de base de LibreCAD n'a ouvert aucun de nos cinq fichiers DWG."
     },
     "rev:librecad:note:hatches": {
       "h": "075bc4a0f37e",

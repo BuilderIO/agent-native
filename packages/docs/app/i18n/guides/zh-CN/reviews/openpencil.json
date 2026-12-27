@@ -45,8 +45,8 @@
       "t": "**无法将屏幕连接成原型。**您可以在这里使用自动布局、组件和变量，但无法使用实时协作空间和托管库。"
     },
     "rev:openpencil:takeaway": {
-      "h": "30ec72cf568c",
-      "t": "**选择 OpenPencil 来编辑本地 Figma 文件并导出，无需账号**。发送回 Figma 前，请检查其中的文案。\n\n原型、插件和共享库继续使用 Figma。"
+      "h": "7c3fdfde82ec",
+      "t": "**无需账户，从本地 Figma 文件做小改动和导出，选 OpenPencil**，不过复杂设计仍可能移位。\n\n原型、插件和共享库保留 Figma。"
     },
     "rev:openpencil:feedback": {
       "h": "8d80afced0d4",
@@ -77,8 +77,8 @@
       "t": "**客户无法点击浏览整个流程。**预览中可以响应开关和菜单，也可以展示幻灯片；但要链接整个屏幕，请使用 Figma 或 FigCraft。"
     },
     "rev:openpencil:v.bad[1]": {
-      "h": "f0fe77ad58ae",
-      "t": "**定稿前请在 Figma 中检查设计。**有些文件在 OpenPencil 中看起来不一样，但回到 Figma 后又显示正常。"
+      "h": "edc560eeea5c",
+      "t": "**即便保存文件没问题，OpenPencil 自己的视图也可能看起来不对。** 我们能判断的全部 11 个文件在 OpenPencil 里看起来都不同，而返回的 20 份副本中有 19 份在 Figma 中一致。"
     },
     "rev:openpencil:v.bad[2]": {
       "h": "fc3eb113b37c",
@@ -173,8 +173,8 @@
       "t": "你需要做的"
     },
     "rev:openpencil:compat.table.takeaway": {
-      "h": "8bbbd44a8061",
-      "t": "使用 Save As，并在把复杂的 .fig 文件发给队友前，先在 Figma 中检查。"
+      "h": "fd66507ffbee",
+      "t": "**返回的 20 份副本中有 19 份在 Figma 中一致**，尽管我们能判断的每个设计在 OpenPencil 自身中看起来都不同。"
     },
     "rev:openpencil:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,8 +189,8 @@
       "t": "20 份中有 19 份在 Figma 中一致"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "c2e47da98fd2",
-      "t": "Figma 干净地重新打开了全部 20 份副本，其中**19 份在修改之外完全一致**。文件在 OpenPencil 内部常常看起来不同，而大型设计在 Linux 上可能会超时。"
+      "h": "53dcbc3360cf",
+      "t": "Figma 干净地重新打开了全部 20 份副本，**其中 19 份除编辑外一致**。我们能在打开时判断的每个设计在 OpenPencil 自身中看起来都不同，有一个在 Linux 上超时了。"
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -213,12 +213,12 @@
       "t": "可以更改 Figma 文件中的文本吗？"
     },
     "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
-      "h": "f4ac1bb4b1d8",
-      "t": "**OpenPencil 很适合快速修改文字。**文件返回 Figma 后，文字修改仍可编辑。"
+      "h": "5d3aa07b6f4c",
+      "t": "**OpenPencil 很适合快速修改文案。** 我们把副本传回 Figma 后，每个修改过的标题都仍然可以编辑。"
     },
     "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
-      "h": "4d1493af8f17",
-      "t": "请在 Figma 中检查最终布局，因为文件在 OpenPencil 中可能看起来不同。缺失或被替换的字体（下图中有五个）会改变换行位置。"
+      "h": "789857b12bcc",
+      "t": "同一文件在 OpenPencil 里看起来可能和在 Figma 里不一样，缺失或被替换的字体还会导致换行位置变化。"
     },
     "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
       "h": "8def77b8f98f",
@@ -473,8 +473,8 @@
       "t": "OpenPencil 可直接处理本地 Figma 文件。使用 Save As 保留原文件。"
     },
     "rev:openpencil:note:save-figma": {
-      "h": "8addeb8e626b",
-      "t": "发送复杂设计前，请先在 Figma 中检查。"
+      "h": "c144b637cab1",
+      "t": "在复杂的设计中，颜色、文本和组件的部分内容可能会发生变化。"
     },
     "rev:openpencil:note:components": {
       "h": "7ed32cc3e590",

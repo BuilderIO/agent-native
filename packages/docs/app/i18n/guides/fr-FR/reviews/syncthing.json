@@ -349,8 +349,8 @@
       "t": "Est-ce compatible avec un téléphone ?"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "6d46e850fdad",
-      "t": "**Syncthing répertorie des applications communautaires pour Android et iPhone.** Elles n’ont pas été testées ici ; essayez donc de synchroniser un dossier sur votre téléphone avant de changer."
+      "h": "279cde65ed54",
+      "t": "**Syncthing répertorie des applications communautaires pour Android et iPhone, non testées ici.** La synchronisation sur téléphone n'a pas été essayée, donc ces applications peuvent ne pas se comporter comme les versions de bureau."
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",

@@ -13,8 +13,8 @@
       "t": "Una alternativa gratuita a Adobe Audition para grabaciones de voz"
     },
     "rev:audacity:reason": {
-      "h": "640a19c01bab",
-      "t": "Audacity permite grabar, reducir el ruido constante y exportar MP3 gratis. Guarde una copia de seguridad de cualquier proyecto de Audacity 3 antes de abrirlo en la versión 4."
+      "h": "08e58e9932a6",
+      "t": "Audacity gestiona la grabación, la limpieza del ruido constante y la exportación de MP3 gratis. Abrir un proyecto de Audacity 3 en la versión 4 lo convierte a un formato que la versión 3 no puede leer."
     },
     "rev:audacity:headline": {
       "h": "f39783fc2043",
@@ -41,8 +41,8 @@
       "t": "**Audacity cubre la limpieza y el corte que necesita la mayoría del trabajo de voz.** Audition sigue siendo el mejor lugar para un lote grande o una mezcla complicada. Puede ejecutar el mismo conjunto de efectos sobre una carpeta de archivos, y Audacity 4 todavía no tiene macros."
     },
     "rev:audacity:takeaway": {
-      "h": "b353ab98aaf4",
-      "t": "**Elige Audacity si grabas a personas hablando y quieres dejar de pagar por Audition.** Limpia y monta un episodio real en él antes de cancelar.\n\n**Quédate con Audition si procesas archivos por carpeta**, montas programas largos a partir de muchas pistas en un mezclador completo o intercambias sesiones con otras personas que lo usan.\n\n**¿Ya estás contento en Audacity 3? No hay prisa.** La versión 4.1 está en camino y trae de vuelta las macros, aunque tendrás que reconstruir las tuyas."
+      "h": "838cc056b329",
+      "t": "**Elige Audacity si grabas a personas hablando y quieres dejar de pagar por Audition.**\n\n**Quédate con Audition si procesas archivos por carpetas**, montas programas largos con muchas pistas en una mezcladora completa o intercambias sesiones con otras personas que lo usan.\n\n**¿Ya estás contento en Audacity 3? No hay prisa.** La versión 4.1 está en camino y recupera las macros, aunque tendrás que reconstruir las tuyas."
     },
     "rev:audacity:desc": {
       "h": "b4d2ab3e24c3",
@@ -73,8 +73,8 @@
       "t": "**No hay ventana de mezcla.** Cada pista tiene su propio volumen y efectos. Es suficiente para una entrevista, pero Audition es mejor para un programa con veinte pistas."
     },
     "rev:audacity:v.bad[2]": {
-      "h": "f04caf53c482",
-      "t": "**Los usuarios siguen informando de cierres inesperados y pérdida de trabajo.** Audacity guarda mientras graba, pero todavía no puede recuperar por sí solo un proyecto tras un cierre inesperado. Exporte un WAV de todo lo que no pueda volver a grabar."
+      "h": "d741e5c33f6d",
+      "t": "**La gente sigue informando de cierres y trabajo perdido.** Audacity guarda mientras grabas, pero la recuperación automática tras un cierre todavía no está en la versión 4.0."
     },
     "rev:audacity:win.alt": {
       "h": "8b090cb3aba5",
@@ -85,8 +85,8 @@
       "t": "Un episodio narrado en Audacity 4, con una pista de color para el narrador, el tema, la música de fondo y la música de cierre"
     },
     "rev:audacity:perf": {
-      "h": "c162f16bf8b6",
-      "t": "**Audition y Audacity te hacen esperar menos cuando una grabación larga está lista para exportar.** Limitar y guardar una grabación de media hora lleva solo unos segundos en cualquiera de las dos, frente a casi un minuto en SoundCraft, una pausa que notarás cada vez que repitas una exportación.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas es lo bastante rápido en las tres como para que no decida la elección. No se cronometraron otros trabajos de edición ni efectos."
+      "h": "cdf73527ec31",
+      "t": "**Audition y Audacity te hacen esperar menos cuando una grabación larga está lista para exportar.** Limitar y guardar una grabación de media hora llevó solo unos segundos en cualquiera de los dos, frente a casi un minuto en SoundCraft, una pausa que notarás cada vez que repitas una exportación.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas fue lo bastante rápido en los tres para que no decida la elección. Otras tareas de edición y efectos no se cronometraron."
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -137,8 +137,8 @@
       "t": "Qué conserva"
     },
     "rev:audacity:compat.table.takeaway": {
-      "h": "53dd0efa6501",
-      "t": "Guarde la sesión original de Audition para futuras ediciones, porque los cortes y efectos no se podrán seguir editando en Audacity."
+      "h": "84e55644796e",
+      "t": "**Los cortes y efectos de Audition no permanecen editables en Audacity.** Mover un proyecto implica exportar cada pista como audio, mientras que los archivos WAV editados volvieron intactos en Audition."
     },
     "rev:audacity:compat.table.caption": {
       "h": "49a374fbc8c6",
@@ -253,8 +253,8 @@
       "t": "¿Puede Audacity suavizar las eses estridentes?"
     },
     "rev:audacity:story:sibilance.body": {
-      "h": "7df46f7e0b9b",
-      "t": "**Sí, con el mod Tame sibilance de Apps & Mods.** Algunas voces y micrófonos hacen que cada S suene como un siseo.\n\nEl mod baja solo las frecuencias agudas ásperas cuando se disparan y deja intacto el resto de la voz.\n\n**Empieza con la intensidad máxima, como se muestra aquí, así que baje Reduction antes de aplicarlo** y escuche el resultado. El mod funciona en la versión de Audacity de Agent-Native, que requiere un Mac con Apple silicon y solo abre archivos dentro de su propia carpeta.\n\nAudition incluye un eliminador de eses de serie."
+      "h": "4676454d2783",
+      "t": "**Sí, con el mod Tame sibilance de Apps & Mods.** Algunas voces y micrófonos hacen que cada S silbe.\n\nEl mod baja solo las frecuencias altas y ásperas cuando se disparan, y deja intacto el resto de la voz.\n\n**Empieza con toda su fuerza, como se muestra aquí, así que baja Reduction antes de aplicarlo.** El mod funciona en la versión Agent-Native de Audacity, que requiere un Mac con chip Apple silicon y solo abre archivos dentro de su propia carpeta.\n\nAudition incluye un reducidor de sibilancias de serie."
     },
     "rev:audacity:story:sibilance.img[0].alt": {
       "h": "dcc78f07e86d",
@@ -277,8 +277,8 @@
       "t": "¿Audacity mantendrá a salvo mi grabación?"
     },
     "rev:audacity:qa[1][1]": {
-      "h": "ca5275160ba1",
-      "t": "**En general, sí, pero no confíes solo en ella.** Actualiza primero a 4.0.2, porque recuperó el guardado automático mientras grabas.\n\nLa recuperación automática tras un fallo solo está disponible por ahora en la versión de prueba 4.1. Todavía hay usuarios que informan de fallos y pérdida de trabajo, así que guarda en cuanto termines y luego exporta un WAV de cualquier cosa que no puedas volver a grabar y reprodúcelo para comprobarlo."
+      "h": "82b3fdd3791a",
+      "t": "**El guardado automático ha vuelto, pero la recuperación tras fallos no.** La versión 4.0.2 restableció el guardado automático mientras grabas.\n\nLa recuperación automática tras un fallo solo está por ahora en la versión de prueba de la 4.1, y los usuarios siguen informando de cierres y trabajo perdido en la 4.0."
     },
     "rev:audacity:qa[1][2]": {
       "h": "f0eed38ad345",
@@ -444,14 +444,6 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
-    "gr:reviews/audacity:Adobe Audition:Development.s": {
-      "h": "34df1488d852",
-      "t": "No pudimos abrir las notas de la versión de Adobe y no encontramos otra lista con la fecha de cada actualización de Adobe Audition."
-    },
-    "gr:reviews/audacity:Adobe Audition:Development.st": {
-      "h": "5f1009f86533",
-      "t": "No hay información pública"
-    },
     "rev:audacity:note:cut-clips": {
       "h": "578a71944aa8",
       "t": "En ambas puedes cortar, recortar y mover partes de una grabación."
@@ -509,8 +501,8 @@
       "t": "Audacity"
     },
     "rev:audacity:story:bleep-word.b[2].t[0]": {
-      "h": "db54e7cf0ff2",
-      "t": "Con el volumen que usamos (0.8), el tono fue más alto que el habla a su alrededor, así que **elige una amplitud menor y escúchalo de nuevo** antes de publicar. Deshacer devuelve la palabra."
+      "h": "354e9734b423",
+      "t": "**Con una amplitud de 0.8, el pitido salió más alto que la voz que lo rodeaba**, así que bajar la amplitud lo acerca al nivel de la voz. Deshacer recupera la palabra."
     },
     "hl:audacity[0].text": {
       "h": "fabc83c8c527",

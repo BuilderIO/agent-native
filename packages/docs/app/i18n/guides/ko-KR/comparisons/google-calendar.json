@@ -481,8 +481,8 @@
       "t": "등급 미산정"
     },
     "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "Google의 공지로는 확인한 각 달에 어떤 업데이트가 웹용 Calendar에 적용됐는지 알 수 없습니다."
+      "h": "293c25568143",
+      "t": "웹에서 Google Calendar 업데이트가 일곱 달 동안 있었던 것을 확인했습니다. Google 발표는 모든 출시가 끝난 시점을 알려 주지 않습니다."
     },
     "gr:alternatives/google-calendar:Google Calendar:Development.st": {
       "h": "5f1009f86533",
@@ -515,6 +515,14 @@
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "Agent-Native Calendar 화면은 저희의 선택적 Focus Blocks 모드와 함께 표시되며, 기본 내장 기능은 아닙니다."
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "b1905f1a3ccb",
+      "t": "Conflict Preview 모드는 Design Critique를 예산 회의와 겹치지 않게 옮길 첫 번째 시간으로 오후 1시를 강조합니다. 두 번째 시간은 오후 2시입니다."
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "83af58472a77",
+      "t": "모드 Conflict Preview를 사용한 화면입니다."
     }
   }
 }

@@ -45,12 +45,12 @@
       "t": "Recursos"
     },
     "rev:compositor:tradeoff": {
-      "h": "27d77016764d",
-      "t": "**Mantenha o projeto original para fazer revisões.** O Compositor permite editar texto, camadas, máscaras e ajustes de cor, mas uma cópia do Photoshop transforma o texto em pixels e remove camadas de ajuste, como Curves."
+      "h": "7219ca0633f1",
+      "t": "**O projeto mantém mais camadas editáveis do que o PSD.** O Compositor permite editar texto, camadas, máscaras e ajustes de cor, mas uma cópia no Photoshop transforma texto em pixels e descarta camadas de ajuste como Curvas."
     },
     "rev:compositor:takeaway": {
-      "h": "1ccac4b0730f",
-      "t": "**Escolha o Compositor para criar suas próprias artes no Mac** se você tiver um Mac com chip da Apple e macOS 26 ou posterior. Reutilize o mesmo projeto .comp para cada capa de podcast ou pôster de turnê e exporte um novo PNG.\n\n**Confira cada PSD de cliente antes de devolvê-lo.** Ao exportar PSD, o Compositor transforma o texto em pixels, descarta as camadas de ajuste e achata os Smart Objects. As cores ou letras também podem mudar na importação.\n\n**Continue com o Photoshop se você troca arquivos PSD em camadas** ou depende de ações, painéis UXP ou de um Mac antigo. Se precisar de um editor para Windows, Linux ou navegador, experimente o PhotoCraft."
+      "h": "7e782bdd8bb4",
+      "t": "**Escolha o Compositor para criar seus próprios gráficos no Mac** se você tiver Apple silicon e macOS 26 ou posterior. Reutilize o mesmo projeto .comp para cada capa de podcast ou cartaz de turnê e exporte um novo PNG.\n\n**Os clientes podem perder camadas editáveis.** O Compositor transforma texto em pixels na exportação para PSD, descarta camadas de ajuste e achata Objetos Inteligentes, e cores ou letras podem mudar na importação.\n\n**Mantenha o Photoshop se você troca PSDs em camadas** ou depende de ações, painéis UXP ou de um Mac mais antigo. Se você precisar de Windows, Linux ou de um editor no navegador, experimente o PhotoCraft."
     },
     "rev:compositor:desc": {
       "h": "4d008dba801d",
@@ -73,12 +73,12 @@
       "t": "**Ele removeu mais fundo do que o PhotoCraft.** O Photoshop ainda preservou mais das penas finas da coruja."
     },
     "rev:compositor:v.bad[0]": {
-      "h": "a8958bdf870b",
-      "t": "**Confira a imagem exportada e também a tela.** Sombras verdes viraram amarelas e um nome de cidade perdeu sua última letra nos dois lugares."
+      "h": "3cae72f0a8bf",
+      "t": "**As cores podem mudar e as letras podem desaparecer.** Sombras verdes ficaram amarelas na nossa foto do Hubble, e o nome de uma cidade perdeu a última letra tanto na tela quanto na imagem exportada."
     },
     "rev:compositor:v.bad[1]": {
-      "h": "7bfa3e358531",
-      "t": "**Guarde o projeto para fazer revisões.** Ao enviar nosso cartaz de volta como PSD, o texto virou pixels, e um logotipo repetido em um Objeto Inteligente precisa ser substituído manualmente."
+      "h": "d13ab6d0535e",
+      "t": "**Um PSD pode perder texto editável.** Enviar nosso cartaz de volta como PSD transformou o texto em pixels, e um logo repetido em um Objeto Inteligente precisa ser substituído manualmente."
     },
     "rev:compositor:v.bad[2]": {
       "h": "d5f911130579",
@@ -101,8 +101,8 @@
       "t": "Compositor com o sol movido para a esquerda, atrás do litoral da Riviera"
     },
     "rev:compositor:perf": {
-      "h": "0e1ad4bacdb3",
-      "t": "**O Compositor exportou um PNG em tamanho real em cerca de metade do tempo** que o PhotoCraft levou no mesmo Mac. Para abrir e salvar um PSD em camadas, a diferença foi de menos de meio segundo para os dois lados."
+      "h": "562314cf48bf",
+      "t": "**O Compositor exportou um PNG em tamanho real em cerca de metade do tempo** que o PhotoCraft levou no mesmo Mac. O Compositor também abriu e salvou um PSD em camadas mais rápido, por menos de meio segundo por tarefa."
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
@@ -133,8 +133,8 @@
       "t": "Compartilhamento de arquivos com o Photoshop"
     },
     "rev:compositor:compat.body": {
-      "h": "f4cf095d9264",
-      "t": "**Confira as cores e o texto mesmo quando não houver aviso.** O Compositor listou a maioria dos problemas de importação, mas um arquivo que combinava recorte e modos de mesclagem mudou sem aviso.\n\nPara clientes que precisam apenas do design finalizado, envie um PNG."
+      "h": "9b3208c0a55e",
+      "t": "**Uma importação pode mudar sem aviso.** O Compositor listou a maioria dos problemas, mas não deu nenhum aviso quando um arquivo que combina clipping e modos de mesclagem mudou."
     },
     "rev:compositor:compat.evidence": {
       "h": "c7db2f782044",
@@ -145,8 +145,8 @@
       "t": "O que você vai precisar"
     },
     "rev:compositor:compat.table.takeaway": {
-      "h": "43af229d7ceb",
-      "t": "Mantenha um projeto nativo do Compositor para fazer alterações, envie PNGs dos gráficos prontos e confira cada PSD que importar ou enviar de volta ao Photoshop."
+      "h": "edc759a9b4ab",
+      "t": "**Um PSD pode parecer certo e ainda assim perder camadas editáveis.** O formato de projeto próprio do Compositor mantém o texto editável."
     },
     "rev:compositor:compat.table.caption": {
       "h": "0a0bf2aa3b9c",
@@ -165,16 +165,16 @@
       "t": "10 de 19 foram aprovados"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "1bc9faf5a370",
-      "t": "**Confira a textura e o sombreamento** antes de enviar um desenho de volta ao Photoshop. Sete modelos perderam textura ou sombreamento e dois mudaram de cor."
+      "h": "5cc0634f7def",
+      "t": "**Sete modelos perderam textura ou sombreamento** e dois mudaram de cor. Dez de 19 mantiveram a aparência e nossa edição nos dois apps."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
       "t": "10 de 22 ficaram corretos"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
-      "h": "734af7edea46",
-      "t": "**Confira primeiro os ajustes de cor.** O Compositor ignorou as camadas Brightness/Contrast, Exposure, Invert e Threshold, e Curves não fez nenhuma diferença visível."
+      "h": "d2be943d7419",
+      "t": "**Alguns ajustes não tiveram efeito.** O Compositor ignorou camadas de Brilho/Contraste, Exposição, Inverter e Limite, e Curvas não fez nenhuma diferença visível."
     },
     "rev:compositor:compat.table.row[2].c[0]": {
       "h": "d3405af2f065",
@@ -197,8 +197,8 @@
       "t": "Recusou os 10 arquivos testados"
     },
     "rev:compositor:compat.table.row[4].c[1]": {
-      "h": "99037ace405a",
-      "t": "**Exporte primeiro um PNG ou PSD** do Pixelmator Pro. O Compositor não suporta arquivos PXD."
+      "h": "a9997fbb5ce1",
+      "t": "**O Compositor não consegue abrir arquivos PXD.** O Pixelmator Pro pode exportar um PNG ou PSD."
     },
     "rev:compositor:story:daily-editing.heading": {
       "h": "28dffc89b9c5",
@@ -221,8 +221,8 @@
       "t": "Os recortes ficam bem-feitos?"
     },
     "rev:compositor:story:cutouts.b[0].t[0]": {
-      "h": "b2b92bb959e6",
-      "t": "**Confira as bordas antes de imprimir um recorte.** O Compositor removeu quase todo o fundo, mas deixou uma mancha entre as penas da orelha da coruja e uma borda irregular ao redor do rosto."
+      "h": "19296a05b1a4",
+      "t": "**Nosso recorte ficou com bordas ásperas.** O Compositor removeu quase todo o fundo, mas deixou uma mancha entre as penas da orelha da coruja e uma borda serrilhada ao redor do rosto."
     },
     "rev:compositor:story:cutouts.b[1].t[0]": {
       "h": "2f1edff9af18",
@@ -437,20 +437,20 @@
       "t": "As cores do Photoshop vão se manter na transferência?"
     },
     "rev:compositor:st:color-adjustments.body": {
-      "h": "5a69e83ae9b2",
-      "t": "**Faça os ajustes de cor no editor em que começou.** Todas as 12 camadas da nossa foto da nebulosa foram importadas, mas as sombras verdes ficaram amarelo-mostarda e a exportação não tinha azul.\n\nO Compositor nos avisou que os ajustes poderiam parecer diferentes. Para trabalhar no layout, importe uma cópia sem camadas depois que as cores estiverem prontas."
+      "h": "bef1be746956",
+      "t": "**Todas as 12 camadas sobreviveram, mas as cores mudaram.** Na nossa foto de nebulosa, sombras verdes ficaram amarelo mostarda e a exportação não continha azul.\n\nO Compositor nos avisou que os ajustes podiam parecer diferentes."
     },
     "rev:compositor:st:template-test.heading": {
       "h": "a8665f6b4955",
       "t": "As letras vão aparecer corretamente?"
     },
     "rev:compositor:st:template-test.result": {
-      "h": "68f727507c79",
-      "t": "**Confira a última letra de cada linha antes de publicar.** O Compositor mostrou NICE como NIC e LYON como LYO, na tela e na exportação, mesmo com a fonte instalada.\n\nO Photoshop e o PhotoCraft mostraram as duas palavras completas. Para cartazes com bastante texto, experimente primeiro o PhotoCraft."
+      "h": "bfedb0dcad0f",
+      "t": "**Os nomes das nossas cidades perderam a última letra.** O Compositor mostrou NICE como NIC e LYON como LYO na tela e na exportação, mesmo com a fonte instalada.\n\nO Photoshop e o PhotoCraft mostraram as duas palavras por completo."
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "17d840f49763",
-      "t": "Deixe espaço extra para a rotulagem. Alargar nossa caixa de texto restaurou a última letra, mas tivemos que centralizar a palavra de novo."
+      "h": "3fe96e08a4bf",
+      "t": "Alargar nossa caixa de texto restaurou a última letra, mas tivemos que centralizar a palavra novamente."
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",

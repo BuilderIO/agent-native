@@ -42,7 +42,7 @@
     },
     "rev:mailcraft:takeaway": {
       "h": "6bcb7557fd6b",
-      "t": "**如果你想念经典 Outlook，或者想要一款 Linux 桌面邮件应用，可以试试 MailCraft。** 在 Mac 上，Get 会构建 Mac 版；在把浏览器邮箱复制到其中之前，请先保存已打开的草稿。在 MailCraft 的桌面应用中，先从一个账户开始，并给自己发一封邮件。\n\n如果你使用 Microsoft 365，也请回复一个会议邀请。在确认你的账户可用期间，请保留 Outlook。\n\n**如果你依赖 Quick Steps，或者你的雇主不会批准另一款邮件应用，请继续使用 Outlook。**"
+      "t": "**如果你怀念经典版 Outlook，或者想在 Linux 上使用桌面邮件应用，可以试试 MailCraft。** 在 Mac 上，Get 会构建 Mac 版；将浏览器邮箱复制到 Mac 版之前，请先保存打开的草稿。在 MailCraft 桌面应用中，先添加一个账户并给自己发送一封邮件。\n\n如果你使用 Microsoft 365，也请回复一封会议邀请。在确认账户正常工作之前，请保留 Outlook。\n\n**如果你依赖 Quick Steps，或者你的雇主不会批准使用其他邮件应用，请继续使用 Outlook。**"
     },
     "rev:mailcraft:feedback": {
       "h": "17f979e51df5",

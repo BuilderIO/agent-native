@@ -45,12 +45,12 @@
       "t": "功能"
     },
     "rev:compositor:tradeoff": {
-      "h": "27d77016764d",
-      "t": "**修改时请保留原始项目。** Compositor 支持编辑文字、图层、蒙版和颜色调整，但 Photoshop 副本会将文字栅格化，并丢弃曲线等调整图层。"
+      "h": "7219ca0633f1",
+      "t": "**项目里可编辑的图层比 PSD 更多。** Compositor 可以编辑文字、图层、蒙版和颜色调整，但 Photoshop 副本会把文字转为像素，并丢弃 Curves 这类调整图层。"
     },
     "rev:compositor:takeaway": {
-      "h": "1ccac4b0730f",
-      "t": "如果您使用搭载 Apple 芯片且运行 macOS 26 或更高版本的 Mac，可以**选择 Compositor 来制作自己的 Mac 图形**。每次制作播客封面或巡演海报时，都可以重复使用同一个 .comp 项目，并导出新的 PNG。\n\n**发回前请检查每个客户的 PSD 文件。** Compositor 导出 PSD 时会将文字转为像素、丢弃调整图层并扁平化智能对象；导入时颜色或文字也可能发生变化。\n\n**如果您需要交换分层 PSD 文件**，或依赖动作、UXP 面板，或使用较旧的 Mac，请继续使用 Photoshop。如果您需要 Windows、Linux 或浏览器版编辑器，可以试试 PhotoCraft。"
+      "h": "7e782bdd8bb4",
+      "t": "**如果你有 Apple silicon 和 macOS 26 或更新系统，可以选 Compositor 来制作自己的 Mac 图形**。可用同一个 .comp 项目反复导出新的 PNG，分别用作播客封面或巡演海报。\n\n**客户可能会丢失可编辑图层。** Compositor 导出 PSD 时会把文字转为像素、丢弃调整图层并拼合 Smart Objects，导入时颜色或字形也可能偏移。\n\n**如果你经常交换分层 PSD，就保留 Photoshop**，或者你依赖动作、UXP 面板、旧款 Mac 的话也是如此。若需要 Windows、Linux 或浏览器编辑器，可以试试 PhotoCraft。"
     },
     "rev:compositor:desc": {
       "h": "4d008dba801d",
@@ -73,12 +73,12 @@
       "t": "**它去除的背景比 PhotoCraft 更多。**Photoshop 仍保留了猫头鹰更多纤细蓬松的羽毛。"
     },
     "rev:compositor:v.bad[0]": {
-      "h": "a8958bdf870b",
-      "t": "**请同时核对导出的图片和画布。** 绿色阴影变成了黄色，一处城市名称在两个地方都丢了最后一个字母。"
+      "h": "3cae72f0a8bf",
+      "t": "**颜色可能偏移，字母可能消失。** 我们的 Hubble 照片里，绿色阴影变成了黄色，一个城市名在屏幕上和导出图片中都少了最后一个字母。"
     },
     "rev:compositor:v.bad[1]": {
-      "h": "7bfa3e358531",
-      "t": "**请保留项目以便修改。**把我们的海报导出为 PSD 后，文字变成了像素；智能对象中的重复标志也需要手动替换。"
+      "h": "d13ab6d0535e",
+      "t": "**PSD 可能会丢失可编辑文字。** 把海报以 PSD 发回时，文字被转成了像素，Smart Object 里重复的标志也需要手动替换。"
     },
     "rev:compositor:v.bad[2]": {
       "h": "d5f911130579",
@@ -101,8 +101,8 @@
       "t": "Compositor 中太阳已移到左侧、位于 Riviera 海岸线后方的画面"
     },
     "rev:compositor:perf": {
-      "h": "0e1ad4bacdb3",
-      "t": "**在同一台 Mac 上，Compositor 导出全尺寸 PNG 的时间约为 PhotoCraft 的一半。** 对于打开和保存分层 PSD，两者相差不到半秒。"
+      "h": "562314cf48bf",
+      "t": "**在同一台 Mac 上，Compositor 导出全尺寸 PNG 的用时约为 PhotoCraft 的一半**。Compositor 打开和保存分层 PSD 也更快，每项任务快不到半秒。"
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
@@ -133,8 +133,8 @@
       "t": "与 Photoshop 共享文件"
     },
     "rev:compositor:compat.body": {
-      "h": "f4cf095d9264",
-      "t": "**即使没有看到警告，也请检查颜色和文字。**Compositor 列出了大多数导入问题，但有一个同时使用剪贴和混合模式的文件发生了变化，却没有任何警告。\n\n如果客户只需要最终设计，请发送 PNG。"
+      "h": "9b3208c0a55e",
+      "t": "**导入可能在无提示的情况下发生变化。** Compositor 列出了大多数问题，但文件同时使用剪切和混合模式时发生变化，却没有任何警告。"
     },
     "rev:compositor:compat.evidence": {
       "h": "c7db2f782044",
@@ -145,8 +145,8 @@
       "t": "您需要准备什么"
     },
     "rev:compositor:compat.table.takeaway": {
-      "h": "43af229d7ceb",
-      "t": "修改时保留 Compositor 原生项目，成品图形发送 PNG，并仔细检查每个导入或发回 Photoshop 的 PSD。"
+      "h": "edc759a9b4ab",
+      "t": "**PSD 看起来没问题，却可能丢掉可编辑图层。** Compositor 自己的项目格式能让文字保持可编辑。"
     },
     "rev:compositor:compat.table.caption": {
       "h": "0a0bf2aa3b9c",
@@ -165,16 +165,16 @@
       "t": "19 个中有 10 个通过"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "1bc9faf5a370",
-      "t": "**把设计传回 Photoshop 前，请核对纹理和着色。** 七个模板丢失了纹理或着色，两个改了颜色。"
+      "h": "5cc0634f7def",
+      "t": "**7 个模板丢失了纹理或明暗**，2 个变了颜色。19 个中有 10 个在两个应用中的外观和我们的编辑都保持一致。"
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
       "t": "22 个中有 10 个显示正常"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
-      "h": "734af7edea46",
-      "t": "**请先检查颜色调整。** Compositor 跳过了亮度/对比度、曝光度、反相和阈值图层，曲线也没有带来可见变化。"
+      "h": "d2be943d7419",
+      "t": "**有些调整没有效果。** Compositor 跳过了 Brightness/Contrast、Exposure、Invert 和 Threshold 图层，Curves 也没有带来可见差别。"
     },
     "rev:compositor:compat.table.row[2].c[0]": {
       "h": "d3405af2f065",
@@ -197,8 +197,8 @@
       "t": "尝试的 10 个文件全部无法打开"
     },
     "rev:compositor:compat.table.row[4].c[1]": {
-      "h": "99037ace405a",
-      "t": "**请先从 Pixelmator Pro 导出 PNG 或 PSD。** Compositor 不支持 PXD 文件。"
+      "h": "a9997fbb5ce1",
+      "t": "**Compositor 打不开 PXD 文件。** Pixelmator Pro 可以改导出 PNG 或 PSD。"
     },
     "rev:compositor:story:daily-editing.heading": {
       "h": "28dffc89b9c5",
@@ -221,8 +221,8 @@
       "t": "抠图效果怎么样？"
     },
     "rev:compositor:story:cutouts.b[0].t[0]": {
-      "h": "b2b92bb959e6",
-      "t": "**打印抠图前，请检查边缘。**Compositor 几乎去掉了所有背景，但猫头鹰耳羽之间还留着一块背景，脸部周围也有锯齿状边缘。"
+      "h": "19296a05b1a4",
+      "t": "**我们的抠图边缘很粗糙。** Compositor 去掉了几乎全部背景，但在猫头鹰耳羽之间留下了一块残留，脸周围也有一圈锯齿状边缘。"
     },
     "rev:compositor:story:cutouts.b[1].t[0]": {
       "h": "2f1edff9af18",
@@ -437,20 +437,20 @@
       "t": "Photoshop 中的颜色导入后还会保留吗？"
     },
     "rev:compositor:st:color-adjustments.body": {
-      "h": "5a69e83ae9b2",
-      "t": "**请在最初处理颜色的地方完成调色。**我们的星云照片导入后保留了全部 12 个图层，但绿色阴影变成了芥末黄，导出的图片中也没有蓝色。\n\nCompositor 提醒我们，调整效果可能会有所不同。用于排版时，请先在颜色确定后导入一份扁平化副本。"
+      "h": "bef1be746956",
+      "t": "**12 个图层全都保留下来了，但颜色变了。** 我们的星云照片里，绿色阴影变成了芥末黄，导出文件里没有蓝色。\n\nCompositor 提前提醒过我们，调整效果可能看起来不同。"
     },
     "rev:compositor:st:template-test.heading": {
       "h": "a8665f6b4955",
       "t": "文字会完整显示吗？"
     },
     "rev:compositor:st:template-test.result": {
-      "h": "68f727507c79",
-      "t": "**发布前请检查每一行的最后一个字母。**即使已安装字体，Compositor 在屏幕上和导出的图片中都把 NICE 显示成 NIC，把 LYON 显示成 LYO。\n\nPhotoshop 和 PhotoCraft 都完整显示了这两个词。文字较多的海报可以先试试 PhotoCraft。"
+      "h": "bfedb0dcad0f",
+      "t": "**我们的城市名丢了最后一个字母。** 即使字体已经安装，Compositor 在屏幕上和导出文件中都把 NICE 显示为 NIC、把 LYON 显示为 LYO。\n\nPhotoshop 和 PhotoCraft 都完整显示了这两个词。"
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "17d840f49763",
-      "t": "请为文字留出额外空间。加宽我们的文本框恢复了最后一个字母，但我们不得不重新把单词居中。"
+      "h": "3fe96e08a4bf",
+      "t": "把文本框加宽后，最后一个字母恢复了，但我们得重新把单词居中。"
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",

@@ -45,8 +45,8 @@
       "t": "**In ComfyUI wählen Sie das Modell** passend zur Aufgabe, egal ob Sie einen Comic zeichnen, ein Foto vergrößern oder ein Video erstellen. In Midjourney können Sie mit wenigen Worten loslegen und den Stil durch das Bewerten von Bildern steuern."
     },
     "rev:comfyui:takeaway": {
-      "h": "f2e253cd7e65",
-      "t": "**Wähle ComfyUI, wenn du dieselben Bearbeitungen auf einen ganzen Katalog anwendest** oder Kundenfotos auf deinem Computer bleiben sollen. Richte probeweise ein Produktfoto ein und wende die Schritte auf ein weiteres an.\n\n**Bleib bei Midjourney, wenn du lieber Ideen anhand eines Prompts erkundest, statt Modelle auszuwählen.** Prüfe vor der Kündigung des Basic-Tarifs für $10 pro Monat, ob dein Computer die Bilder erstellen kann, die du brauchst.\n\nWenn du lokal mit einem einfacheren Formular und einem geführten Startmodell Bilder erstellen möchtest, ist InvokeAI eine weitere kostenlose Option."
+      "h": "6f20fcc29a38",
+      "t": "**Wähle ComfyUI, wenn du dieselben Bearbeitungen über einen Katalog hinweg wiederholst** oder Kundenbilder auf deinem Computer behalten musst. Gespeicherte Workflows lassen dich dieselben Schritte für jede Aufnahme wiederverwenden.\n\n**Behalte Midjourney, wenn du lieber Ideen aus einem Prompt erkundest, als Modelle zu wählen.** Lokale Erstellung braucht Apple Silicon und genug Speicher (16 GB auf einem Mac empfohlen) statt Midjourneys Basic-Plan für $10 monatlich.\n\nWenn du lokale Erstellung mit einem einfacheren Formular und einem geführten Startmodell willst, ist InvokeAI eine weitere kostenlose Option."
     },
     "rev:comfyui:feedback": {
       "h": "cc2c8a9399ec",
@@ -81,8 +81,8 @@
       "t": "**Auch Vorlagen müssen eingerichtet werden.** Fehlt ein Modell, müssen Sie möglicherweise mehrere Gigabyte herunterladen."
     },
     "rev:comfyui:v.bad[1]": {
-      "h": "df554d885aed",
-      "t": "**Testen Sie einen kurzen Clip, bevor Sie ein Videoprojekt planen.** Ein Nutzer konnte wegen zu wenig Grafikspeicher schon beim Laden eines Videos nicht weitermachen."
+      "h": "d756bc87f239",
+      "t": "**Videoerstellung verlangt viel Grafikspeicher.** Ein Nutzer lief schon beim Laden eines Videos der Grafikspeicher aus, und ein anderer brauchte über eine Stunde für neun Sekunden auf einem 64 GB MacBook Pro."
     },
     "rev:comfyui:v.bad[2]": {
       "h": "3958e9d000aa",
@@ -341,8 +341,8 @@
       "t": "Nicht getestet"
     },
     "gr:reviews/comfyui:Midjourney:Development.s": {
-      "h": "d12144062f3d",
-      "t": "Wir konnten keine vollständige, datierte Übersicht der Updates für die Midjourney-App finden."
+      "h": "d82008e7ce86",
+      "t": "Wir bestätigten Änderungen an Midjourney im Web im April, Juni und Juli. Wir konnten die anderen neun Monate nicht überprüfen."
     },
     "gr:reviews/comfyui:Midjourney:Development.st": {
       "h": "5f1009f86533",
@@ -373,8 +373,8 @@
       "t": "Bewahre das Originalfoto, die Modelle und Erweiterungen zusammen mit der PNG-Datei auf, denn der Workflow gibt ComfyUI nur an, welche Dateien verwendet werden sollen. Entferne die Metadaten aus geteilten Kopien, wenn deine Prompts und Einstellungen privat bleiben sollen."
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "34fd907e8ed9",
-      "t": "Prüfen Sie die Ergebnisse, bevor Sie sie veröffentlichen, denn ein quadratischer Zuschnitt, der zu Schuhen passt, kann die Griffe einer Handtasche abschneiden. Auf einem 16-GB-Mac kann das Erzeugen von vier Bildern hintereinander über sechs Minuten dauern. Planen Sie also nach der Geschwindigkeit Ihrer Hardware."
+      "h": "6960686d4291",
+      "t": "Ein quadratischer Zuschnitt, der zu Schuhen passt, kann die Griffe einer Handtasche abschneiden. Auf einem 16 GB Mac kann die Erstellung von vier Bildern hintereinander über sechs Minuten dauern."
     },
     "rev:comfyui:story:one-area.b[1].t[0]": {
       "h": "77485442d6f3",
@@ -401,8 +401,8 @@
       "t": "Darf ich mit ComfyUI erstellte Bilder verkaufen?"
     },
     "rev:comfyui:qa[4][1]": {
-      "h": "cb25c0045806",
-      "t": "**ComfyUI selbst ist Open Source, entscheidend ist also die Lizenz des Modells.** Einige offene Modelle schränken die kommerzielle Nutzung ein. Prüfe daher die Bedingungen für jedes Modell, das du herunterlädst. Lies bei Midjourney die aktuellen Nutzungsbedingungen, bevor du etwas verkaufst."
+      "h": "9935db80380f",
+      "t": "**ComfyUI selbst ist Open Source, also entscheidet die Lizenz des Modells.** Manche offenen Modelle schränken die kommerzielle Nutzung ein, und Midjourney legt seine kommerziellen Regeln in seinen Nutzungsbedingungen fest."
     },
     "rev:comfyui:qa[4][2]": {
       "h": "ffbc3679a780",
@@ -477,20 +477,20 @@
       "t": "Wenn die Modelle auf deinen Computer heruntergeladen sind, funktioniert ComfyUI offline. Midjourney erstellt Bilder auf den eigenen Servern und benötigt eine Internetverbindung."
     },
     "hl:comfyui[0].text": {
-      "h": "f872d1a0c12f",
-      "t": "…ich fand es eine nette Oberfläche, sobald man sich daran gewöhnt hat. Kopieren/Einfügen Sie einen Workflow zum Einstieg, wenn Sie verloren sind."
+      "h": "de0458251f0c",
+      "t": "Ich benutzte kürzlich ComfyUI, und die Dokumentation sagte mir, ich solle einen Screenshot einer Knotenkonfiguration ziehen, um sie zu laden. Ich war ungläubig, aber es funktionierte."
     },
     "hl:comfyui[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:comfyui[1].text": {
-      "h": "de0458251f0c",
-      "t": "Ich nutzte kürzlich ComfyUI und die Dokumentation sagte mir, ich solle einen Screenshot einer Knotenkonfiguration ziehen, um ihn zu laden. Ich war ungläubig, aber es funktionierte."
-    },
-    "hl:comfyui[1].source": {
       "h": "1a76160646cb",
       "t": "Hacker News, 2024"
+    },
+    "hl:comfyui[1].text": {
+      "h": "f872d1a0c12f",
+      "t": "… Ich fand es eine nette Oberfläche, sobald man sich daran gewöhnt hat. Kopieren Sie einen Workflow zum Einstieg, wenn Sie verloren sind."
+    },
+    "hl:comfyui[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     },
     "hl:comfyui[2].text": {
       "h": "2dda1759d981",

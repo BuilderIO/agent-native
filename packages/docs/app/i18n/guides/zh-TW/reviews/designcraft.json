@@ -81,8 +81,8 @@
       "t": "**交接給 InDesign 不可靠。**16 個版面中只有 5 個能完整回到 InDesign。"
     },
     "rev:designcraft:v.bad[2]": {
-      "h": "9c6795c24aef",
-      "t": "**列印前請檢查漸層。**有位使用者發現，PDF/X-1a 檔案中的藍色漸層出現灰色或棕色條紋。"
+      "h": "e1a97b05c534",
+      "t": "**PDF/X-1a 中的藍色漸層可能出現色帶。** 一名使用者回報，匯出為 PDF/X-1a 的藍色漸層出現了灰色或棕色色帶。"
     },
     "rev:designcraft:win.alt": {
       "h": "5438e662bd48",
@@ -129,8 +129,8 @@
       "t": "您提供的檔案"
     },
     "rev:designcraft:compat.table.takeaway": {
-      "h": "1429931733b3",
-      "t": "要交付可編輯的檔案，請一併寄送範例和 PDF，讓同事清楚看到每頁應該呈現的樣子。"
+      "h": "e4614c12c0bf",
+      "t": "**16 個 IDML 版面中，只有 5 個回到 InDesign 時相符**，而九個含有連結圖片的版面沒有一個通過。"
     },
     "rev:designcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "連結框架可以省去在頁面間剪下和貼上段落的麻煩。我們在頂端加了一行文字後，多出的文字就直接流入下一個框架。"
     },
     "rev:designcraft:story:missing-text.b[2].t[0]": {
-      "h": "6fdd14104389",
-      "t": "文章在最後一個框架的末尾仍可能放不下。大幅修改後請檢查最後一句，尤其是頁數固定時。"
+      "h": "dbd69370202f",
+      "t": "當頁數固定時，文章仍可能在最後一個文字框末尾放不下，導致結尾被截斷。"
     },
     "rev:designcraft:story:missing-text.clip.alt": {
       "h": "045617fba3c2",
@@ -181,16 +181,16 @@
       "t": "我可以重複使用舊的 InDesign 版面嗎？"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "c557f8e3788c",
-      "t": "**請預期需要修復遺失的文字。** DesignCraft 的獨立匯入工具可以開啟 .indd 檔案，但我們嘗試的每一個都遺失了文字。"
+      "h": "e6396b78187c",
+      "t": "**匯入的 .indd 檔案遺失了文字。** DesignCraft 專用的匯入工具開啟了我們試過的四個檔案，但每一個都遺失了文字。"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "bca7b9802a8e",
-      "t": "缺失的字型會造成文字大範圍溢位，即使安裝了原始字型和圖片，文字框仍可能截斷文字。"
+      "h": "a367b6a2c21f",
+      "t": "缺少字體可能造成大範圍文字溢出，即使原始字體和圖片都已安裝，文字框仍可能截斷文字。"
     },
     "rev:designcraft:story:open-indd.b[2].t[0]": {
-      "h": "fc7d9cac4066",
-      "t": "在無法使用 InDesign 前，請先儲存 PDF，方便您逐頁檢查。尾註也請另外備份，DesignCraft 會直接略過而不提醒您。"
+      "h": "9d65bd36ba64",
+      "t": "DesignCraft 也會在沒有警告的情況下捨棄尾註，而且無法儲存回 .indd。"
     },
     "rev:designcraft:story:open-indd.b[3].t[0]": {
       "h": "0e238a86cb4d",
@@ -217,8 +217,8 @@
       "t": "如果要重複使用標誌或頁碼，可以將它放在母版頁。移動一次後，所有使用該版面的頁面都會跟著更新。"
     },
     "rev:designcraft:story:styles.b[4].t[0]": {
-      "h": "5d6eed8693ea",
-      "t": "變更樣式後，請檢查版面契合度。較大的標題可能會讓圖片或開頭段落的空間變少。"
+      "h": "042e18c28564",
+      "t": "較大的標題樣式可能把文字推出文字框，或讓圖片旁邊留下較少的空間。"
     },
     "rev:designcraft:story:data-merge.heading": {
       "h": "8c3287592cb2",
@@ -229,20 +229,20 @@
       "t": "**製作個人化信件或邀請函時，請繼續使用 InDesign。**我們無法在 DesignCraft 的 Data Merge 中選取地址清單，因此無法產生個別版本。"
     },
     "rev:designcraft:story:data-merge.b[1].t[0]": {
-      "h": "dac0d03a4abe",
-      "t": "如果您有獨立的桌面應用程式，請先試著匯入幾筆地址。它列出 CSV 匯入功能，但我們尚未確認能否完成整批郵件製作。"
+      "h": "699983f561d9",
+      "t": "DesignCraft 專用的桌面應用程式列出了 CSV 匯入功能，不過我們尚未驗證它能否完成寄送作業。"
     },
     "rev:designcraft:story:print-pdf.heading": {
       "h": "2304fc9fe75e",
       "t": "DesignCraft 可以製作送印用的 PDF 嗎？"
     },
     "rev:designcraft:story:print-pdf.b[0].t[0]": {
-      "h": "227567725e3c",
-      "t": "**可以，但請先詢問印刷廠接受哪種 PDF 標準。**即使使用 Commercial Printing 預設值，您仍需要自行選擇 PDF/X-1a 或 PDF/X-4。"
+      "h": "33eab6c21876",
+      "t": "**可以，不過你得自己選擇 PDF/X-1a 或 PDF/X-4。** Commercial Printing 預設值不會自動挑選 PDF/X 標準。"
     },
     "rev:designcraft:story:print-pdf.b[1].t[0]": {
-      "h": "ee9528a05f19",
-      "t": "置入的 PDF 或使用 RGB 色彩的版面，可能無法通過 PDF/X-4 檢查。如果使用 PDF/X-1a，請先印製校樣，尤其是天空等平滑漸層。"
+      "h": "46d16c132f37",
+      "t": "版面中置入的 PDF 或 RGB 色彩可能無法通過 PDF/X-4 檢查。PDF/X-1a 會自動轉換 RGB，不過有人回報藍色漸層出現了灰色或棕色色帶。"
     },
     "rev:designcraft:qa[0][0]": {
       "h": "64a65ac7793f",
@@ -273,8 +273,8 @@
       "t": "DesignCraft 適合付費印刷工作嗎？"
     },
     "rev:designcraft:qa[2][1]": {
-      "h": "1ccf1496d62a",
-      "t": "**DesignCraft 目前仍處於 pre-alpha 階段。**請先用小型專案試做，並在承接整批印刷前檢查印刷校樣。"
+      "h": "50d02b6d8402",
+      "t": "**DesignCraft 仍處於 pre-alpha 階段。** 16 次 IDML 交付中只有 5 次完整返回，RGB 色彩可能無法通過 PDF/X-4 檢查，而且 PDF/X-1a 有已回報的漸層色帶問題。"
     },
     "rev:designcraft:qa[2][2]": {
       "h": "f7b8528380d0",
@@ -285,8 +285,8 @@
       "t": "取消 InDesign 後，我可以在 DesignCraft 中開啟舊版面嗎？"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "4d2203cd20fd",
-      "t": "**取消前請先儲存 PDF 副本**，以便檢查是否有文字遺失或換行改變。獨立匯入工具可在未安裝 InDesign 的情況下讀取 .indd 檔案，但我們尚未嘗試在此處提供的應用程式中開啟這些檔案。"
+      "h": "9059bda8f7ab",
+      "t": "**我們匯入的每一個 .indd 檔案都遺失了文字**，而且 DesignCraft 會在沒有警告的情況下捨棄尾註。它專用的匯入工具不需要安裝 InDesign 就能讀取 .indd，不過我們還沒有在這裡提供的版本中試過匯入 .indd。"
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -309,8 +309,8 @@
       "t": "DesignCraft 能可靠地儲存我的工作嗎？"
     },
     "rev:designcraft:qa[5][1]": {
-      "h": "9c895db1d697",
-      "t": "**請手動儲存，並在投入長期專案前重新開啟副本。**這裡提供的應用程式會遺失尚未儲存的修改，也有使用者回報，長文件雖然能開啟，卻無法儲存。"
+      "h": "02940ffc857e",
+      "t": "**在這裡提供的應用程式中，未儲存的編輯會遺失**，而且一名使用者回報，一份很長的文件雖然能開啟，卻無法儲存。"
     },
     "rev:designcraft:qa[5][2]": {
       "h": "039cf9db6f6d",
@@ -413,8 +413,8 @@
       "t": "兩款應用程式都能一次預覽一種油墨，包括特別色。"
     },
     "rev:designcraft:note:epub-books": {
-      "h": "8c3ae2c1a4f1",
-      "t": "兩款應用程式都能匯出 EPUB。在 DesignCraft 中，我們將標題標記為 h1、啟用 Split Document，並依匯出標籤拆分後，兩個章節都出現在目錄中。DesignCraft 會將固定版面頁面轉成圖片，因此請另外檢查閱讀順序。"
+      "h": "71465deef666",
+      "t": "兩個應用程式都能匯出 EPUB。在 DesignCraft 中，我們將標題標記為 h1、啟用 Split Document，並依匯出標籤分割後，兩個章節都出現在目錄中。在 DesignCraft 中，固定頁面匯出的是圖片，而不是可編輯的即時文字。"
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
       "h": "047787fbad0d",
@@ -429,16 +429,16 @@
       "t": "DesignCraft 支援自有的指令碼和 AI 助理。InDesign 外掛和指令碼無法在其中執行。"
     },
     "rev:designcraft:note:open-and-save-idml": {
-      "h": "03837a09836c",
-      "t": "兩款應用程式都能透過 IDML 交換版面。請另外備份尾註，因為 DesignCraft 匯入時會略過它們。"
+      "h": "8e38faccae10",
+      "t": "兩個應用程式都透過 IDML 交換版面，不過 DesignCraft 匯入時會在沒有警告的情況下捨棄尾註。"
     },
     "rev:designcraft:note:text-that-flows-from-frame-to-frame": {
       "h": "f57cbb111a2b",
       "t": "兩款應用程式都會將文字帶到相連的版面框中。在 DesignCraft 中手動連接，避免多出頁面。"
     },
     "rev:designcraft:note:pdf-x-files-for-printers": {
-      "h": "e70ca7f9bdbe",
-      "t": "DesignCraft 可以標示 PDF/X-4 檔案中的 RGB 色彩。下整批訂單前，請先檢查列印樣張上的漸層。"
+      "h": "8e73f9c8eaba",
+      "t": "DesignCraft 可以在 PDF/X-4 檔案中標示出 RGB 色彩，而且有人回報使用 PDF/X-1a 時，藍色漸層出現色帶。"
     },
     "orig:indesign:plans": {
       "h": "bc85f6774933",

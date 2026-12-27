@@ -238,7 +238,7 @@
     },
     "alt:chatgpt:app:jan.rev.good[0]": {
       "h": "ab8dd2a8d6a2",
-      "t": "**열리고 작동해요.** 자체 2.8 GB 모델이 다운로드되고 서버, 계정, 키 없이 답이 와요."
+      "t": "**열면 바로 작동합니다.** Jan의 자체 2.8 GB 모델이 다운로드되며, 서버나 계정, 키 없이도 답변을 받을 수 있습니다."
     },
     "alt:chatgpt:app:jan.rev.good[1]": {
       "h": "40b3d71a9e44",
@@ -277,8 +277,8 @@
       "t": "Jan이 웹을 검색해 줄 수 있나요?"
     },
     "alt:chatgpt:app:jan.rev.qa[1].a": {
-      "h": "e9cf50cbafa9",
-      "t": "**시작 모델로는 신뢰성 있게는 아니에요.** Jan 가이드는 내장 웹 검색이 기본으로 켜져 있고 키 필요 없는 무료 서비스를 쓰며 도구를 쓸 수 있는 모델과 함께라고 해요. 16 GB Mac에서는 시작 모델이 답하는 대신 공간이 부족했어요. 그럴 때는 채팅 도구 모음에서 검색을 끄고 사실을 직접 확인하세요."
+      "h": "f2175d3828cb",
+      "t": "**스타터 모델로는 안정적이지 않습니다.** Jan 가이드에 따르면 내장 웹 검색이 기본으로 켜져 있고 키가 필요 없는 무료 서비스를 사용하며, 도구를 사용할 수 있는 모델을 사용합니다. 16 GB Mac에서는 스타터 모델이 답변하는 대신 공간이 부족했고, 채팅 도구 모음에서 검색을 끄면 그 문제를 해결할 수 있습니다."
     },
     "alt:chatgpt:app:jan.rev.qa[1].sources[0]": {
       "h": "ac32132d9752",
@@ -469,8 +469,8 @@
       "t": "음성, 채팅 사이 메모리, 예약 프롬프트, 가족이나 팀 채팅을 포함해 직접 운영하는 서버에서 ChatGPT 일상 도구 대부분을 원한다면 **Open WebUI로 전환하세요**. \n\n실행할 서버 없이 자기 컴퓨터 모델로 채팅할 앱을 다운로드하고 싶다면 **Jan으로 전환하세요**. 자체 모델 채팅은 컴퓨터에 남지만 그 모델은 작으니 주는 사실을 확인하세요.\n\n쓸 준비가 된 모델을 원하거나 이미지 만들기, 실시간 영상, 휴대폰 앱에 의존한다면 **ChatGPT에 머무세요**.\n\n내장 도구에는 ChatGPT를 쓰고 컴퓨터에 둘 채팅에는 로컬 모델로 Open WebUI나 Jan을 실행할 수도 있어요."
     },
     "cmp:chatgpt:method": {
-      "h": "d87cb461c72f",
-      "t": "OpenAI, Open WebUI, Jan, Google의 문서에서 기능과 제한 사항을 확인했습니다. 기능 표에는 Open WebUI 전체 버전과 Jan 안정 버전 데스크톱 앱이 포함됩니다. 또한 메모리 16 GB가 있는 Mac mini에서 자체 모델을 사용해 Jan 0.8.8을 직접 써 봤습니다.\n\n사용자 피드백. 각 앱의 보고서와 함께 출처를 표시했습니다. 긍정적인 보고서는 1점, 긍정과 부정이 섞인 보고서는 0.5점으로 계산했습니다.\n\n개발은 날짜가 명시된 앱 릴리스가 있었던 개월 수를 계산합니다. Google이 Gemini 업데이트를 모든 사용자에게 배포한 달은 확인할 수 없었습니다.\n\n이미지. ChatGPT 이미지는 OpenAI App Store 페이지에 있는 OpenAI 제공 이미지입니다. Jan 이미지는 모두 직접 촬영했습니다.\n\nOpenAI는 ChatGPT와 이 가이드를 편집한 GPT 모델을 만듭니다. Anthropic의 Claude가 초안을 작성했고, 경쟁 관계에 있는 Google의 Gemini와 Meta의 Muse가 사용자 보고서를 분류하는 데 도움을 주었습니다."
+      "h": "4259e516f203",
+      "t": "OpenAI, Open WebUI, Jan과 Google의 문서로 기능과 제한을 확인했습니다. 기능 표는 Open WebUI 정식 버전과 안정적인 Jan 데스크톱 앱을 다룹니다. 또한 16 GB 메모리의 Mac mini에서 자체 모델로 Jan 0.8.8을 시도했습니다.\n\n사용자 피드백. 각 앱의 출처는 보고서와 함께 명시됩니다. 긍정적인 보고서는 1점, 혼합 보고서는 0.5점입니다.\n\n개발은 날짜가 있는 앱 릴리스가 있는 달을 셉니다. Google 릴리스 노트와 Workspace 발표는 12개월 모두 Gemini 웹 앱 업데이트를 보여 줍니다.\n\n사진. ChatGPT 사진은 OpenAI 자체의 것으로, App Store 페이지에서 가져왔습니다. Jan 사진 두 장은 저희 것입니다.\n\nOpenAI는 ChatGPT와 이 가이드를 편집한 GPT 모델을 만듭니다. Anthropic의 Claude가 초안을 작성했고, 경쟁하는 다른 어시스턴트 두 개, Google의 Gemini와 Meta의 Muse가 사용자 보고서를 분류하는 데 도움을 줬습니다."
     },
     "cmp:chatgpt:row:web-search.note": {
       "h": "e8807c43fc7b",
@@ -715,14 +715,6 @@
     "gr:alternatives/chatgpt:Gemini:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
-    },
-    "gr:alternatives/chatgpt:Gemini:Development.s": {
-      "h": "81694126b5e3",
-      "t": "Google이 Gemini 업데이트를 모든 사용자에게 배포한 달은 확인할 수 없었습니다."
-    },
-    "gr:alternatives/chatgpt:Gemini:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
     },
     "gr:alternatives/chatgpt:Gemini:Performance.s": {
       "h": "c8f8fea7ec23",

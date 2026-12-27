@@ -45,8 +45,8 @@
       "t": "**La mayor diferencia está en lo que ocurre antes de instalar un bloqueador de anuncios.** Chrome solo filtra los anuncios más intrusivos, mientras que Brave afirma que Shields bloquea por defecto los anuncios y rastreadores de terceros."
     },
     "rev:brave:takeaway": {
-      "h": "a095106f0021",
-      "t": "**Pruebe Brave si le gusta el diseño de Chrome y quiere ver menos anuncios.** Mantenga Chrome instalado mientras comprueba sus inicios de sesión y los sitios que usa en el trabajo.\n\nSiga con Chrome si su empresa lo gestiona o si quiere seguir compartiendo pestañas entre el teléfono y el ordenador a través de Google.\n\nPruebe Zen si quiere un espacio distinto para cada proyecto y puede usar complementos de Firefox."
+      "h": "b0eff4959ca5",
+      "t": "**Prueba Brave si te gusta el diseño de Chrome y quieres menos anuncios.** Las contraseñas no pasan de Chrome a Brave, así que quédate con Chrome para iniciar sesión al principio.\n\nQuédate con Chrome si tu empresa lo gestiona o si quieres que tu móvil y tu ordenador sigan compartiendo pestañas mediante Google.\n\nPrueba Zen si quieres un espacio separado para cada proyecto y puedes usar complementos de Firefox."
     },
     "rev:brave:feedback": {
       "h": "2f465d2421f3",
@@ -149,8 +149,8 @@
       "t": "Qué puedes conservar"
     },
     "rev:brave:compat.table.takeaway": {
-      "h": "69253ca8f5ac",
-      "t": "Tu cuenta de Google no trasladará tus contraseñas ni tus pestañas a Brave, así que tenlo en cuenta antes de cambiarte."
+      "h": "710aa442d03f",
+      "t": "Tu cuenta de Google no llevará tus contraseñas y pestañas a Brave."
     },
     "rev:brave:compat.table.caption": {
       "h": "7490d038f7ea",
@@ -353,8 +353,8 @@
       "t": "¿Funcionarán mis extensiones de Chrome?"
     },
     "rev:brave:qa[3][1]": {
-      "h": "e19eb8d22830",
-      "t": "**Brave afirma que puedes instalar extensiones desde Chrome Web Store.** No probamos extensiones concretas. Comprueba las que usas para trabajar, especialmente tu gestor de contraseñas."
+      "h": "9c7d4963e9d7",
+      "t": "**Brave instala extensiones desde la Chrome Web Store.** Las extensiones individuales no se probaron, así que un gestor de contraseñas puede no funcionar ahí."
     },
     "rev:brave:qa[3][2]": {
       "h": "148dd6e284c7",
