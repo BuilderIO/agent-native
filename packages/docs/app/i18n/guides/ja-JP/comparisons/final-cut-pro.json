@@ -537,8 +537,8 @@
       "t": "予想される動作"
     },
     "alt:final-cut-pro:compat.table.row[0].c[0]": {
-      "h": "8707cb6b5755",
-      "t": "確認できた方法はありません"
+      "h": "d6dfb15a5464",
+      "t": "ライブラリの読み込みは記載なし"
     },
     "alt:final-cut-pro:compat.table.row[0].c[1]": {
       "h": "0da8e948bcc3",
@@ -549,8 +549,8 @@
       "t": "FCPXML プロジェクトは開けませんでした。持ち込めるのは元の素材か、完成したムービーです。"
     },
     "alt:final-cut-pro:compat.table.row[1].c[0]": {
-      "h": "8707cb6b5755",
-      "t": "確認できた方法はありません"
+      "h": "d6dfb15a5464",
+      "t": "ライブラリの読み込みは記載なし"
     },
     "alt:final-cut-pro:compat.table.row[1].c[1]": {
       "h": "a8ccec394fd6",

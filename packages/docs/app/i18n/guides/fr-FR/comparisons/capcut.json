@@ -609,8 +609,8 @@
       "t": "Kdenlive ne peut pas importer les projets CapCut comme des timelines ; un montage inachevé doit être reconstruit depuis les clips sources."
     },
     "alt:capcut:compat.table.row[2].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "Aucune importation documentée"
+      "h": "492f6c0d727a",
+      "t": "Aucun import CapCut indiqué"
     },
     "alt:capcut:compat.table.row[2].c[1]": {
       "h": "b2f63c7d230f",

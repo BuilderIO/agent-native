@@ -477,8 +477,8 @@
       "t": "Kein Speichern als Figma-Datei"
     },
     "alt:figma:compat.table.row[2].c[1]": {
-      "h": "7fe07e5c9efd",
-      "t": "Screen-Links, ungetestet"
+      "h": "fced4aeeb424",
+      "t": "Bildschirmverknüpfungen funktionieren nicht"
     },
     "alt:figma:compat.table.row[2].c[2]": {
       "h": "ad99e2d3039d",

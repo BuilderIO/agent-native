@@ -338,9 +338,13 @@ export const datagripAlternatives: AlternativesGuide = {
         {
           app: "DbGate",
           cells: [
-            { status: "unknown", text: "SQL files open; connections unknown" },
+            {
+              status: "partial",
+              text: "SQL files open; no connection import",
+              source: "https://github.com/dbgate/dbgate",
+            },
             { status: "missing", text: "Compare is Premium" },
-            "We haven’t checked whether DbGate can import DataGrip connections. Have your server addresses, user names and passwords handy.",
+            "DbGate lists no DataGrip import. Have your server addresses, user names and passwords handy.",
           ],
         },
       ],

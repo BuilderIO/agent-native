@@ -425,16 +425,16 @@
       "t": "Para conexões, importe a pasta do projeto do DataGrip e **forneça senhas e chaves SSH separadamente**. Gerar um script para igualar esquemas ou comparar tabelas inteiras exige Enterprise ou Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "8c3e12edb678",
-      "t": "Arquivos SQL abrem; conexões desconhecidas"
+      "h": "f02a9ee342da",
+      "t": "Abre arquivos SQL; não importa conexões"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
       "t": "Comparação é Premium"
     },
     "alt:datagrip:compat.table.row[2].c[2]": {
-      "h": "ab3c65b66ab1",
-      "t": "Não verificamos se o DbGate pode importar conexões do DataGrip. Tenha à mão seus endereços de servidor, nomes de usuário e senhas."
+      "h": "96f91651caaa",
+      "t": "O DbGate não lista importação do DataGrip. Tenha à mão os endereços dos servidores, usuários e senhas."
     },
     "orig:datagrip:plans": {
       "h": "cab65bc1a2f0",

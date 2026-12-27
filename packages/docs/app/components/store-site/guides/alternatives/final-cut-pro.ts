@@ -423,7 +423,12 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           app: "FilmCraft",
           cells: [
-            { status: "unknown", text: "We found no documented way" },
+            {
+              status: "missing",
+              text: "No library import listed",
+              source:
+                "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md#interchange",
+            },
             { status: "partial", text: "Versions 1.9 to 1.11 listed" },
             "Apple exports 1.13 to 1.15, so the documented versions don’t overlap. **Titles, separate audio, multicam and synced clips are skipped** on import.",
           ],

@@ -257,8 +257,8 @@
       "t": "知っておきたいこと"
     },
     "alt:loom:compat.table.row[0].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "02a7fbc9742c",
+      "t": "Cap Pro にインポーターあり"
     },
     "alt:loom:compat.table.row[0].c[1]": {
       "h": "599dc5ec71ca",
@@ -269,8 +269,8 @@
       "t": "Cap では Cap Pro の Loom インポーターを使って、動画を1本ずつ、またはまとめて移行できます。各インポートが完了したことを確認するまで、Loom に動画を残しておくよう案内しています。**無料プランは個人利用のみです。**"
     },
     "alt:loom:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "1a3a3e687e3c",
+      "t": "MP4 がある公開動画"
     },
     "alt:loom:compat.table.row[1].c[1]": {
       "h": "d281daf6999a",

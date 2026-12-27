@@ -257,8 +257,8 @@
       "t": "예상되는 사항"
     },
     "alt:loom:compat.table.row[0].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "02a7fbc9742c",
+      "t": "Cap Pro에 가져오기 도구"
     },
     "alt:loom:compat.table.row[0].c[1]": {
       "h": "599dc5ec71ca",
@@ -269,8 +269,8 @@
       "t": "Cap에는 Cap Pro의 Loom 가져오기 기능이 있습니다. 영상 하나를 가져오거나 대량으로 이전할 수 있으며, 가져오기가 완료됐는지 하나씩 확인할 때까지 Loom에 보관하라고 안내합니다. **무료 플랜은 개인 용도로만 사용할 수 있습니다.**"
     },
     "alt:loom:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "1a3a3e687e3c",
+      "t": "MP4가 있는 공개 동영상"
     },
     "alt:loom:compat.table.row[1].c[1]": {
       "h": "d281daf6999a",

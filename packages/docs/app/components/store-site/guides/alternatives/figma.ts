@@ -365,7 +365,12 @@ export const figmaAlternatives: AlternativesGuide = {
           app: "Agent-Native Design",
           cells: [
             { status: "missing", text: "No Figma file save" },
-            { status: "unknown", text: "Screen links, untested" },
+            {
+              status: "missing",
+              text: "Screen links don’t play",
+              source:
+                "https://github.com/BuilderIO/agent-native/blob/main/packages/core/src/ingestion/figma-node-to-html.ts",
+            },
             "When you bring the SVG into Figma, **text can change width** because letter spacing is lost. When importing from Figma, Agent-Native Design approximates some effects.",
           ],
         },

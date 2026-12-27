@@ -549,8 +549,8 @@
       "t": "Les Smart Collections deviennent des albums ordinaires. Les exports RAW individuels ont fonctionné jusqu’à 42 MP, mais **les photos de 45 à 60 MP et les lots contenant une photo de 42 MP ont fait planter l’application web sans avertissement**."
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "fadeeb627d97",
-      "t": "Aucune importation de catalogue confirmée"
+      "h": "60d8b1ef6970",
+      "t": "Aucun import de catalogue indiqué"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",

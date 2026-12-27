@@ -393,12 +393,12 @@
       "t": "預期會有什麼結果"
     },
     "alt:arc:compat.table.row[0].c[0]": {
-      "h": "a40124bd38c9",
-      "t": "Zen 有相關說明，尚未實測"
+      "h": "47645f0e523f",
+      "t": "Zen 列出了此匯入功能"
     },
     "alt:arc:compat.table.row[0].c[1]": {
-      "h": "7f7e83305f1b",
-      "t": "匯入程式碼中有列出，尚未實測"
+      "h": "8f64302e6e24",
+      "t": "見於 Zen 的匯入程式碼"
     },
     "alt:arc:compat.table.row[0].c[2]": {
       "h": "f7f7cf79cc65",
@@ -409,8 +409,8 @@
       "t": "不會匯入工作區"
     },
     "alt:arc:compat.table.row[1].c[1]": {
-      "h": "bc1c29a467ae",
-      "t": "尚未確認"
+      "h": "142581f8e8ee",
+      "t": "程式碼中沒有 Arc 匯入"
     },
     "alt:arc:compat.table.row[1].c[2]": {
       "h": "169962a28a3f",

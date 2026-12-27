@@ -314,16 +314,29 @@ export const tableplusAlternatives: AlternativesGuide = {
           app: "DBeaver Community",
           cells: [
             { status: "missing", text: "No TablePlus import listed" },
-            { status: "unknown", text: "Not checked here" },
+            {
+              status: "missing",
+              text: "No TablePlus query import listed",
+              source:
+                "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
+            },
             "Set connections up again, or import the details from a CSV.",
           ],
         },
         {
           app: "DbGate Community",
           cells: [
-            { status: "unknown", text: "Not checked here" },
-            { status: "unknown", text: "Not checked here" },
-            "We didn’t check whether DbGate can bring over either one, so **allow time to set them up again**.",
+            {
+              status: "missing",
+              text: "No TablePlus import listed",
+              source: "https://github.com/dbgate/dbgate",
+            },
+            {
+              status: "missing",
+              text: "No TablePlus import listed",
+              source: "https://github.com/dbgate/dbgate",
+            },
+            "DbGate lists no TablePlus import, so **allow time to set up both again**.",
           ],
         },
       ],

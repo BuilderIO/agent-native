@@ -477,8 +477,8 @@
       "t": "Aucun enregistrement de fichier Figma"
     },
     "alt:figma:compat.table.row[2].c[1]": {
-      "h": "7fe07e5c9efd",
-      "t": "Liens d'écran, non testé"
+      "h": "fced4aeeb424",
+      "t": "Les liens entre écrans ne fonctionnent pas"
     },
     "alt:figma:compat.table.row[2].c[2]": {
       "h": "ad99e2d3039d",

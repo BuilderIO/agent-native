@@ -461,8 +461,8 @@
       "t": "沒有找到方法"
     },
     "alt:powerpoint:compat.table.row[1].c[1]": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "1a481abafebe",
+      "t": "不支援匯入 PowerPoint"
     },
     "alt:powerpoint:compat.table.row[1].c[2]": {
       "h": "5f62b32e42ed",
@@ -473,8 +473,8 @@
       "t": "11 個檔案中有 11 個成功開啟"
     },
     "alt:powerpoint:compat.table.row[2].c[1]": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "cdc09e2489fe",
+      "t": "Google 列出了 .ppt"
     },
     "alt:powerpoint:compat.table.row[2].c[2]": {
       "h": "77b48ddd3b4d",

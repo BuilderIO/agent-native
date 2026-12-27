@@ -393,12 +393,12 @@
       "t": "À quoi s’attendre"
     },
     "alt:arc:compat.table.row[0].c[0]": {
-      "h": "a40124bd38c9",
-      "t": "Indiqué par Zen, non testé"
+      "h": "47645f0e523f",
+      "t": "Zen annonce cet import"
     },
     "alt:arc:compat.table.row[0].c[1]": {
-      "h": "7f7e83305f1b",
-      "t": "Mentionné dans son code d’importation, non testé"
+      "h": "8f64302e6e24",
+      "t": "Dans le code d’import de Zen"
     },
     "alt:arc:compat.table.row[0].c[2]": {
       "h": "f7f7cf79cc65",
@@ -409,8 +409,8 @@
       "t": "Les espaces ne sont pas importés"
     },
     "alt:arc:compat.table.row[1].c[1]": {
-      "h": "bc1c29a467ae",
-      "t": "Non confirmé"
+      "h": "142581f8e8ee",
+      "t": "Aucun import d’Arc dans son code"
     },
     "alt:arc:compat.table.row[1].c[2]": {
       "h": "169962a28a3f",

@@ -393,12 +393,12 @@
       "t": "Was Sie erwartet"
     },
     "alt:arc:compat.table.row[0].c[0]": {
-      "h": "a40124bd38c9",
-      "t": "Laut Zen beschrieben, nicht ausprobiert"
+      "h": "47645f0e523f",
+      "t": "Zen führt den Import auf"
     },
     "alt:arc:compat.table.row[0].c[1]": {
-      "h": "7f7e83305f1b",
-      "t": "Im Importcode aufgeführt, nicht ausprobiert"
+      "h": "8f64302e6e24",
+      "t": "Im Importcode von Zen"
     },
     "alt:arc:compat.table.row[0].c[2]": {
       "h": "f7f7cf79cc65",
@@ -409,8 +409,8 @@
       "t": "Arbeitsbereiche werden nicht importiert"
     },
     "alt:arc:compat.table.row[1].c[1]": {
-      "h": "bc1c29a467ae",
-      "t": "Nicht bestätigt"
+      "h": "142581f8e8ee",
+      "t": "Kein Arc-Import im Code"
     },
     "alt:arc:compat.table.row[1].c[2]": {
       "h": "169962a28a3f",

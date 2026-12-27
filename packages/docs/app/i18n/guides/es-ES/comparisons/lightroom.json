@@ -549,8 +549,8 @@
       "t": "Las colecciones inteligentes se convierten en álbumes normales. Las exportaciones RAW individuales funcionaron hasta 42 MP, pero **las fotos de 45 a 60 MP y los lotes con una foto de 42 MP bloquearon** la aplicación web sin aviso."
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "fadeeb627d97",
-      "t": "No se ha confirmado la importación de catálogos"
+      "h": "60d8b1ef6970",
+      "t": "No se indica importación de catálogos"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",

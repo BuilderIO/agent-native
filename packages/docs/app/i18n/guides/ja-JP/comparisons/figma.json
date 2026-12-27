@@ -477,8 +477,8 @@
       "t": "Figma ファイルの保存なし"
     },
     "alt:figma:compat.table.row[2].c[1]": {
-      "h": "7fe07e5c9efd",
-      "t": "画面リンク、未テスト"
+      "h": "fced4aeeb424",
+      "t": "画面リンクは動作しません"
     },
     "alt:figma:compat.table.row[2].c[2]": {
       "h": "ad99e2d3039d",
