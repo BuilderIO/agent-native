@@ -662,7 +662,8 @@ it("keeps Helio and openDAW MIDI grades separate from Live audio grades", () => 
   const audio = fieldwork?.additionalTrials?.[0];
   assert(audio?.apart);
   expect(speedScores(["Ableton Live", "openDAW"], audio)[1]?.score).toBeCloseTo(
-    37.9187,
+    // oracle-change: T1–T3 imports end on the first frame with all 16 tracks in place.
+    19.4161,
     4,
   );
   const speed = (app: string) =>
