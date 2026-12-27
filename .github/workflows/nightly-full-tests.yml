@@ -219,6 +219,9 @@ jobs:
 
       - uses: ./.github/actions/setup-pnpm
 
+      # Warming the default branch cache lets new PRs reuse the binary.
+      - uses: ./.github/actions/setup-fast-guards
+
       # Root-level suites that the lane shards above do not cover.
       - name: Run root fast-test guards
         run: node scripts/agent-friction-report.mjs --self-test && pnpm test:core-package-reachability && pnpm test:toolkit-must-not-import-core

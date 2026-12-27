@@ -1,0 +1,20 @@
+name: Set up fast guards
+description: Restore or compile fast-guards and verify the binary against the parity suite.
+runs:
+  using: composite
+  steps:
+    - name: Restore fast-guards Rust binary cache
+      id: cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: tools/fast-guards/target/release/fast-guards
+        key: fast-guards-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/fast-guards/Cargo.toml', 'tools/fast-guards/Cargo.lock', 'tools/fast-guards/src/**', 'tools/fast-guards/build.rs', '.cargo/**', 'rust-toolchain*') }}
+
+    - name: Build fast-guards Rust binary
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: cargo build --release --locked --manifest-path tools/fast-guards/Cargo.toml
+
+    - name: Test fast-guards parity
+      shell: bash
+      run: node --import tsx --test scripts/fast-guards.test.ts
