@@ -211,7 +211,7 @@ export function AppDetail({ app }: { app: App }) {
             <InterfaceGallery
               key={app.id}
               hero
-              side
+              side={slides.length > 1}
               slides={slides.map(
                 ({ src, alt, clip, width, height }, index) => ({
                   src,
