@@ -248,7 +248,7 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
   expect(alternatives.map(({ slug }) => slug).sort()).toEqual(
     // oracle-change: Switching advice for unpublished drafts must not register routes.
     Object.keys(en.alternatives.trials)
-      .filter((slug) => !["granola", "wispr-flow"].includes(slug))
+      .filter((slug) => slug !== "granola")
       .sort(),
   );
   const pages = buildAlternativesPages(undefined);
