@@ -62,7 +62,7 @@ export const soundcraft: AppGuide = {
           app: "SoundCraft edits out to Audition (WAV)",
           cells: [
             { status: "verified", text: "20 of 20 intact" },
-            "The edits were intact when Audition opened all 20 short mono WAV files. SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger.",
+            "Short mono WAV edits came back intact in Audition. SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger.",
           ],
         },
         {
@@ -73,10 +73,10 @@ export const soundcraft: AppGuide = {
           ],
         },
         {
-          app: "Long recording, 44.1 kHz source into a 48 kHz session",
+          app: "Long recording (mismatched sample rate)",
           cells: [
-            { status: "partial", text: "Last ~22 min cut on the Mac" },
-            "The same 115-minute recording kept its full length in a 44.1 kHz session, so **match the session to the recording**.",
+            { status: "partial", text: "Ending can be cut off" },
+            "A mismatched session rate can cut off the end silently. **Match the session to the recording’s sample rate** to keep the full length.",
           ],
         },
       ],
@@ -155,7 +155,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "long-recording",
       heading: "Can SoundCraft handle a long recording?",
-      body: "**Yes, if the session matches the recording’s sample rate.** If it doesn’t, the end can go missing without a warning.\n\nOur recording of nearly two hours lost its last 22 minutes in a session set to a different rate. With the rates matched, all of it came in, so check the rate before you import a long interview and the length afterwards.",
+      body: "**Yes, if the session matches the recording’s sample rate.** When the rates don’t match, the ending can vanish without warning, as in the 48 kHz session below.\n\nSet the session to your recording’s rate before importing a long interview, and check the length afterwards.",
       images: [
         {
           label: "48 kHz session",
@@ -179,7 +179,7 @@ export const soundcraft: AppGuide = {
       "**You can hand the tedious parts to an AI agent.** SoundCraft can be controlled by the agent you already use. One audio engineer says this runs remarkably smoothly in real work.",
     ],
     bad: [
-      "**Check that long recordings are all there.** If the session’s sample rate doesn’t match the recording’s, SoundCraft can cut off the end without a warning. Choose the recording’s rate, often 44.1 kHz, when you create the session.",
+      "**Check that long recordings are all there.** If the session’s sample rate doesn’t match the recording’s, SoundCraft can cut off the end without warning (ours lost 22 minutes). Set the session to the recording’s rate, often 44.1 kHz, before importing.",
       "**Start a fresh session before a long export.** One of our long exports ran out of memory in a session we’d already used for other work. It went through in a fresh one.",
       "**Check the level of a mono voice.** Bounce Mix turned our mono recordings into stereo and made each side quieter. If you want the clips without mixer effects, use Export Clips as Files instead.",
       "**You’ll need a second app for rescue work.** A noise gate can hush the gaps between words, but nothing here learns a fan or a hum and takes it out. Clean the voice in Audacity, then bring it over as WAV.",
