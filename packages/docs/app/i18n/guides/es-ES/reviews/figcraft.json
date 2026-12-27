@@ -9,8 +9,8 @@
       "t": "Probado en diciembre de 2026 · edición web de FigCraft 0.20.0 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "55ed79ec3338",
-      "t": "FigCraft te permite diseñar sitios web y crear prototipos de apps sin conexión y gratis. Funciona mejor para proyectos en solitario en los que nadie necesita un archivo de Figma editable."
+      "h": "0057b32632cc",
+      "t": "FigCraft te permite diseñar sitios web y crear prototipos interactivos sin conexión y gratis. El reto surge cuando un equipo necesita **que el mismo botón se mantenga sincronizado en todos los archivos**."
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -45,8 +45,8 @@
       "t": "**FigCraft cubre dibujo, componentes y diseño.** Elija Figma para trabajar en equipo en tiempo real y disponer de más herramientas para desarrolladores."
     },
     "rev:figcraft:takeaway": {
-      "h": "5dc0a15e6557",
-      "t": "**Cámbiese a FigCraft si diseña por su cuenta y va a empezar algo nuevo.** Un portafolio, un proyecto personal o una idea de aplicación son buenos puntos de partida.\n\n**Siga con Figma si depende de plugins, su equipo comparte una biblioteca o un cliente espera recibir un archivo de Figma al final.**"
+      "h": "a760501e9a9b",
+      "t": "**Cámbiate a FigCraft si diseñas por tu cuenta y vas a empezar algo nuevo.** Un portafolio, un proyecto personal o una idea para una app son un buen punto de partida.\n\n**Quédate con Figma si dependes de los plugins**, tu equipo comparte una biblioteca o un cliente espera recibir un archivo de Figma al final."
     },
     "rev:figcraft:feedback": {
       "h": "6371f99bd47f",
@@ -57,8 +57,8 @@
       "t": "FigCraft es una aplicación de diseño gratuita y de código abierto que funciona sin conexión. Incluye herramientas de dibujo, prototipos y entrega a desarrolladores, pero al importar un archivo de Figma se pueden perder notas y rellenos de patrón."
     },
     "rev:figcraft:v.intro": {
-      "h": "e05f89020051",
-      "t": "FigCraft es una app gratuita para diseñar sitios web y crear prototipos interactivos sin conexión. **Es más adecuada para diseñadores que trabajan en solitario que para equipos** que necesitan editar juntos o compartir componentes entre archivos."
+      "h": "0057b32632cc",
+      "t": "FigCraft te permite diseñar sitios web y crear prototipos interactivos sin conexión y gratis. El reto surge cuando un equipo necesita **que el mismo botón se mantenga sincronizado en todos los archivos**."
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
@@ -485,8 +485,8 @@
       "t": "Ambos permiten dibujar rectángulos, elipses, líneas y formas personalizadas."
     },
     "orig:figma:plans": {
-      "h": "dcdc412d4f4c",
-      "t": "El plan gratis de Figma incluye borradores ilimitados y una cantidad diaria de créditos de IA. Una licencia de diseño Full del plan Professional cuesta **$16 al mes con facturación anual o $20 mes a mes**. Las licencias Developer cuestan $12 o $15, y las Collab, $3 o $5. Las licencias Full cuestan $55 en Organization y $90 en Enterprise, ambos con facturación anual. Quienes solo ven y comentan no pagan. Comprobado en diciembre de 2026."
+      "h": "efd13c80f800",
+      "t": "Puedes **ver y comentar gratis**. El plan gratuito de Figma también incluye borradores ilimitados y una cantidad diaria de créditos de IA.\n\nEn Professional, una licencia Full cuesta $16 al mes con facturación anual o $20 mes a mes. Una licencia Dev cuesta $12 al mes con facturación anual o $15 mes a mes, y una licencia Collab cuesta $3 o $5 en las mismas condiciones.\n\nUna licencia Full cuesta $55 al mes en Organization o $90 en Enterprise, ambos con facturación anual. Precios consultados en diciembre de 2026."
     },
     "orig:figma:guideLink": {
       "h": "691a7b678b43",

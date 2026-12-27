@@ -9,8 +9,8 @@
       "t": "Getestet im Dezember 2026 · AppFlowy 0.15.3 auf einem Mac, ohne Konto (läuft auch auf Windows, Linux, iPhone, iPad, Android und im Browser)"
     },
     "rev:appflowy:intro": {
-      "h": "9ddec777a807",
-      "t": "Mit AppFlowy können Sie ein Projekt auf Ihrem Computer speichern und dieselben Aufgaben auf einer Pinnwand oder in einem Kalender sehen. Wie viel von einem Notion-Workspace können Sie mitnehmen?"
+      "h": "dc7fd1deb54f",
+      "t": "AppFlowy vereint Notizen, Boards und Kalender in einem kostenlosen Workspace. Bei einem Projekt, das bereits in Notion läuft, **ist selbst eine Verschiebung einer Frist um einen Tag wichtig**."
     },
     "rev:appflowy:choice": {
       "h": "a7a733769c64",
@@ -45,16 +45,16 @@
       "t": "**Legen Sie vor dem Umzug fest, wer Zugriff benötigt.** Im kostenlosen Notion-Tarif können Sie bis zu zehn Gäste einladen.\n\nDer kostenlose Cloud-Tarif von AppFlowy ist für eine Person gedacht.\n\nDer separate kostenlose Server erlaubt bis zu drei Gäste, funktioniert aber nicht mit den Desktop- oder Mobil-Apps."
     },
     "rev:appflowy:takeaway": {
-      "h": "5476fc703176",
-      "t": "**Wählen Sie AppFlowy, wenn Sie meist allein arbeiten und Ihre Seiten, Boards und Kalender auf Ihrem eigenen Computer behalten möchten.** Probieren Sie es zuerst mit einem Projekt aus und prüfen Sie die Termine und Bilder.\n\nBleiben Sie bei Notion, wenn Ihr Team bereits Datenbanken gemeinsam nutzt und Berechtigungen für einzelne Seiten festlegt."
+      "h": "c50b563ab81d",
+      "t": "**Wählen Sie AppFlowy, wenn Sie überwiegend allein arbeiten und Ihre Seiten, Boards und Kalender auf Ihrem eigenen Computer behalten möchten.** Sie können ohne Konto offline loslegen.\n\nPrüfen Sie zuerst die Datumsangaben und Bilder in einem Projekt. Auf einem Mac mit US-Pacific-Zeitzone wurden unsere CSV-Daten um einen Tag vorverlegt, und beim Rückimport nach Notion ging die Formatierung von Seiten verloren.\n\nBleiben Sie bei Notion, wenn Ihr Team bereits Datenbanken gemeinsam nutzt und Berechtigungen für einzelne Seiten festlegt."
     },
     "rev:appflowy:desc": {
       "h": "22dc58eb7f39",
       "t": "AppFlowy ist passend, wenn Ihnen die Arbeitsweise von Notion gefällt, Sie Ihre Notizen aber auf dem eigenen Computer speichern möchten. Bleiben Sie bei Notion, wenn andere auf Ihren Workspace angewiesen sind."
     },
     "rev:appflowy:v.intro": {
-      "h": "33915446c7b5",
-      "t": "**AppFlowy ist ein kostenloser Arbeitsbereich für alle, die Notion-ähnliche Seiten, Boards und Kalender auf dem eigenen Computer nutzen möchten.** Sie können ohne Konto offline loslegen, aber beim Umzug eines bestehenden Projekts können sich Termine verschieben und Formatierungen verloren gehen."
+      "h": "dc7fd1deb54f",
+      "t": "AppFlowy vereint Notizen, Boards und Kalender in einem kostenlosen Workspace. Bei einem Projekt, das bereits in Notion läuft, **ist selbst eine Verschiebung einer Frist um einen Tag wichtig**."
     },
     "rev:appflowy:v.good[0]": {
       "h": "b5c413de5de2",
@@ -423,22 +423,6 @@
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[1].alt": {
       "h": "3646844d6885",
       "t": "AppFlowy mit einer importierten Seite, auf der anstelle eines Drucks „Loading image…“ steht"
-    },
-    "hl:appflowy[0].text": {
-      "h": "51e35c7e288b",
-      "t": "Gut geeignet, um Pläne und To-do-Listen zu erstellen, Projekte zu organisieren und vieles mehr."
-    },
-    "hl:appflowy[0].source": {
-      "h": "9ba3cbbb17ad",
-      "t": "Linux-App-Store, 2024"
-    },
-    "hl:appflowy[1].text": {
-      "h": "da065c900e6a",
-      "t": "Früher funktionierte es gut, aber nach dem letzten Update war es auf meinem System komplett kaputt. Auch ein vollständiges Entfernen und eine Neuinstallation haben das Problem nicht behoben."
-    },
-    "hl:appflowy[1].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Linux-App-Store, 2026"
     },
     "gr:reviews/appflowy:Notion:Compatibility.s": {
       "h": "4dece492197c",

@@ -49,8 +49,8 @@
       "t": "SoundCraft ist ein kostenloses Open-Source-Mischstudio, um aus sauberen Stimmen und Musik eine fertige Sendung zu machen. Bei verrauschten Aufnahmen und gemeinsamen Teamsitzungen hat Audition die Nase vorn."
     },
     "rev:soundcraft:v.intro": {
-      "h": "1b09b9cd6395",
-      "t": "SoundCraft ist ein kostenloses Mischstudio für Podcasts, Erzählformate und Musik. Wählen Sie es, wenn **Ihre Aufnahmen bereits sauber sind** und Sie einen vollwertigen Mixer ohne Abonnement möchten, denn verrauschte Aufnahmen kann es nicht retten."
+      "h": "ebb2484eca82",
+      "t": "SoundCraft ist ein kostenloses Studio zum Mischen von Stimmen und Musik, mit einem Regler für jede Spur. Audition kann auch eine schlechte Aufnahme reparieren. Ob sich das Abo kündigen lässt, hängt also davon ab, **wie sauber Ihre Aufnahmen vor dem Abmischen sind**."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",

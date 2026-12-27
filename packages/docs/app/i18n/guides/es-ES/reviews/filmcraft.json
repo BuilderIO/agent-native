@@ -53,8 +53,8 @@
       "t": "FilmCraft es un editor de vídeo gratuito con una línea de tiempo al estilo de Premiere. Descubra cómo gestiona ediciones existentes, subtítulos SRT y exportaciones en 4K."
     },
     "rev:filmcraft:v.intro": {
-      "h": "5d47fa652516",
-      "t": "FilmCraft es un editor de vídeo gratuito para quienes ya saben manejar Premiere Pro. Elígelo para **vídeos nuevos que terminarás por tu cuenta**, no para proyectos de Premiere en los que aún tengas que trabajar, porque no puede abrirlos."
+      "h": "1502d51156d3",
+      "t": "FilmCraft incorpora a un editor gratuito los paneles y las herramientas de ajuste que reconocerá de Premiere Pro. Aprender a usarlo es fácil, pero **¿qué pasa con los proyectos de edición que ya ha empezado?**"
     },
     "rev:filmcraft:v.good[0]": {
       "h": "6daaae64db10",
@@ -584,25 +584,9 @@
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
     },
-    "hl:filmcraft[0].text": {
-      "h": "59e0fe01512f",
-      "t": "Llevo un tiempo usando FilmCraft para editar vídeos y no he tenido ningún problema."
-    },
-    "hl:filmcraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:filmcraft[1].text": {
-      "h": "f9af7c0eca67",
-      "t": "Por mucho que lo intenté, no conseguí que FilmCraft volviera a vincular los medios, aunque el cuadro de diálogo «Relink» tenía un aspecto muy familiar."
-    },
-    "hl:filmcraft[1].source": {
-      "h": "703348293bad",
-      "t": "ProVideo Coalition, 2026"
-    },
     "gr:reviews/filmcraft:FilmCraft:Performance.s": {
-      "h": "782e86679fa1",
-      "t": "No pudimos completar una prueba de velocidad justa de Premiere Pro y FilmCraft. Solo cronometramos dos tareas pequeñas, y para poner una nota hacen falta tres tareas comunes."
+      "h": "76f45682a1f9",
+      "t": "Evaluamos la velocidad de FilmCraft en nuestra [comparativa con CapCut](/apps/alternatives/capcut/#performance)."
     },
     "gr:reviews/filmcraft:FilmCraft:Performance.st": {
       "h": "f83d298e6751",
@@ -617,12 +601,12 @@
       "t": "Sin registro público"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "782e86679fa1",
-      "t": "No pudimos completar una prueba de velocidad justa de Premiere Pro y FilmCraft. Solo cronometramos dos tareas pequeñas, y para poner una nota hacen falta tres tareas comunes."
+      "h": "3c9499cd5b83",
+      "t": "Solo medimos dos tareas breves en Premiere Pro, y la nota requiere tres tareas comunes."
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin calificación"
+      "h": "51e3a01219f2",
+      "t": "No probado"
     }
   }
 }

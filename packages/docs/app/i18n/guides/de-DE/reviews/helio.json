@@ -41,16 +41,16 @@
       "t": "**Helio kann eine Passage wiederholen, während Sie daran arbeiten.** In Live können Sie beim Spielen verschiedene Clip-Gruppen starten.\n\nWenn Sie am Schreibtisch ein neues Ende ausprobieren, können Sie mit dem Versionsverlauf von Helio auch das alte behalten."
     },
     "rev:helio:takeaway": {
-      "h": "ba8398bee3e3",
-      "t": "**Wählen Sie Helio, wenn Sie in Melodien und Akkorden denken und einen ruhigen Ort suchen, um sie auszuarbeiten**, wenn Sie Linux verwenden oder neugierig auf Tonleitern sind, die Sie noch nie gespielt haben. Die App ist kostenlos. Sie können sie also ohne Kosten neben Ableton Live verwenden.\n\n**Bleiben Sie bei Ableton Live, wenn Sie Audio aufnehmen, live spielen oder mischen möchten.** Wenn Sie Beats und integrierte Sounds ohne Kosten möchten, ist openDAW die bessere kostenlose Wahl."
+      "h": "077e7589e80a",
+      "t": "**Wählen Sie Helio, wenn Sie in Melodien und Akkorden denken und einen ruhigen Ort suchen, um sie auszuarbeiten**, wenn Sie Linux nutzen oder neugierig auf Tonleitern sind, in denen Sie noch nie gespielt haben. Zum Aufnehmen von Gesang oder Gitarre und zum Abmischen des Songs brauchen Sie eine weitere App.\n\nDie App ist kostenlos, Sie können sie also ohne Kosten neben Ableton Live nutzen.\n\n**Bleiben Sie bei Ableton Live, wenn Sie Audio aufnehmen, live spielen oder abmischen möchten.** Wenn Sie Beats und integrierte Sounds kostenlos nutzen möchten, ist openDAW die bessere Wahl."
     },
     "rev:helio:desc": {
       "h": "2bed4b41d73a",
       "t": "Helio ist eine kostenlose App, mit der Sie Melodien und Akkorde auf einem gemeinsamen Notenraster schreiben können. Stimmen oder Gitarre aufnehmen und abmischen müssen Sie in einer anderen App."
     },
     "rev:helio:v.intro": {
-      "h": "7b65e3406fae",
-      "t": "Helio ist eine kostenlose App zum Schreiben von Melodien und Akkorden, bei der alle Teile auf einem Raster liegen. **Sie ist eine gute Wahl, wenn Sie zuerst die Melodie ausarbeiten** oder Hilfe dabei möchten, in einer Tonleiter zu bleiben, die Sie nicht kennen.\n\nHelio ist eher ein Notizbuch für Komponisten als ein Studio. Zum Aufnehmen von Gesang oder Gitarre und zum Mischen des Songs brauchen Sie eine andere App."
+      "h": "7c1b26934dd9",
+      "t": "Helio ist eine kostenlose App zum Schreiben von Melodien und Akkorden, bei der alle Parts auf einem Raster liegen. Sie kann deutlich weniger als Ableton Live. **Hilft Ihnen das dabei, den Song fertigzustellen, oder bleiben Sie damit auf halbem Weg stecken?**"
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -403,38 +403,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Fünf Arpeggio-Patterns in einem Helio-Menü, von Alberti bis Up and down, daneben die Noten, die eines davon erzeugt hat"
-    },
-    "hl:helio[0].text": {
-      "h": "285936d831de",
-      "t": "Ich muss sagen, bisher gefällt mir das Akkordvorschlagsrad am besten (keine Ahnung, ob diese Oberfläche einen Namen hat)."
-    },
-    "hl:helio[0].source": {
-      "h": "449545b8d69d",
-      "t": "Hacker News, 2017"
-    },
-    "hl:helio[1].text": {
-      "h": "40fb4d6ae3b2",
-      "t": "Die Benutzeroberfläche dieser App hat mir sehr gut gefallen. Sie wirkt sehr flüssig und sieht fantastisch aus."
-    },
-    "hl:helio[1].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
-    },
-    "hl:helio[2].text": {
-      "h": "cebc42bc5828",
-      "t": "Trotz all dieser esoterischen Funktionen gibt es zum Beispiel kein Es. Es gibt nur Dis."
-    },
-    "hl:helio[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:helio[3].text": {
-      "h": "8fd8a95db4bf",
-      "t": "Obwohl die Android-Version ziemlich leistungsfähig und ausgereift wirkt, war sie etwas umständlich zu bedienen."
-    },
-    "hl:helio[3].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
     },
     "gr:reviews/helio:Ableton Live:Performance.s": {
       "h": "b89f13cf6a1a",

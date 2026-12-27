@@ -41,8 +41,8 @@
       "t": "PdfCraft permite leer, comentar y reorganizar páginas, **pero no puede añadir una marca de tiempo de firma de confianza** como Acrobat ni escanear directamente desde un escáner de papel sin una app aparte."
     },
     "rev:pdfcraft:takeaway": {
-      "h": "efd0765907d1",
-      "t": "**Elija PdfCraft para leer, comentar y organizar páginas.** Compruebe una copia guardada y pruebe a imprimir antes de que necesite copias en papel.\n\n**Conserve Acrobat para las marcas de tiempo de confianza.** Adobe explica cómo añadir una, pero revise las condiciones de cancelación antes de suscribirse.\n\n**Use otra herramienta para ocultar información confidencial.** Un recuadro negro en la página puede tapar una palabra que sigue estando en el archivo."
+      "h": "d467a0732346",
+      "t": "**Elija PdfCraft para leer, rellenar formularios sencillos y organizar páginas.** Puede combinar archivos, reordenar páginas y añadir comentarios.\n\nAl cambiar una palabra, la maquetación puede desplazarse. Revise la copia guardada y pruebe a imprimir antes de necesitar copias en papel.\n\n**Conserve Acrobat para las marcas de tiempo fiables.** Adobe explica cómo añadir una, pero revise las condiciones de cancelación antes de suscribirse.\n\n**Use otra herramienta para ocultar información sensible.** Un recuadro negro en la página puede ocultar una palabra que aún sigue en el archivo."
     },
     "rev:pdfcraft:activity": {
       "h": "d394e115e481",
@@ -53,8 +53,8 @@
       "t": "PdfCraft es un editor de PDF gratuito para combinar archivos, reorganizar páginas y rellenar formularios. En nuestra prueba, cambiar una palabra desplazó el diseño y, al ocultar texto, este siguió ahí."
     },
     "rev:pdfcraft:v.intro": {
-      "h": "3d1a0c0af966",
-      "t": "**PdfCraft es un editor de PDF gratuito para quienes combinan documentos, rellenan formularios y reorganizan páginas.** Es menos fiable para modificar texto y no confiaríamos en él para eliminar información confidencial."
+      "h": "5977d1e925ac",
+      "t": "PdfCraft es un editor gratuito para combinar PDF y rellenar formularios. Si oculta un nombre con un recuadro negro, **¿puede alguien seguir encontrándolo en el archivo**?"
     },
     "rev:pdfcraft:v.good[0]": {
       "h": "7df1cbe888ac",

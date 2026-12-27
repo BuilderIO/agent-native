@@ -9,8 +9,8 @@
       "t": "Getestet im Dezember 2026 · GridCraft 0.20.0 · Verglichen mit Microsoft Excel für Mac"
     },
     "rev:gridcraft:intro": {
-      "h": "de23c16e1501",
-      "t": "GridCraft bietet Ihnen kostenlos eine vertraute Tabellenkalkulation. Wenn Sie Arbeitsmappen an Personen schicken, die Excel verwenden: Was sehen sie, wenn sie Ihre Datei öffnen?"
+      "h": "c4303861e0e4",
+      "t": "GridCraft ist ein kostenloser Tabellenkalkulationseditor mit vertrauten Excel-Steuerelementen. Wenn Sie einen Verkaufsbericht teilen, **müssen Summen und Formatierung beim Zurückwechseln zu Excel erhalten bleiben**."
     },
     "rev:gridcraft:launch": {
       "h": "f6562fb2c2d0",
@@ -49,8 +49,8 @@
       "t": "**GridCraft bietet Formeln, Filter, Diagramme und PivotTables für Arbeitsmappen, die Sie selbst verwalten.** Behalten Sie Excel, wenn Sie Power Query nutzen, um jede Woche Daten zu aktualisieren, gemeinsam mit Kollegen live zu bearbeiten oder Excel-Makros auszuführen."
     },
     "rev:gridcraft:takeaway": {
-      "h": "f0aa5e258a80",
-      "t": "**Wählen Sie GridCraft für eine Tabellenkalkulation, die Sie selbst verwalten.** Testen Sie eine Kopie Ihrer größten Arbeitsmappe und prüfen Sie Zahlen und Layout anschließend wieder in Excel.\n\n**Behalten Sie Excel für gemeinsam genutzte Berichte**, wenn Kollegen Abfragen aktualisieren, Makros ausführen oder dieselbe Datei gemeinsam bearbeiten. LibreOffice Calc unterstützt einige Excel-Makros, aber das Layout von GridCraft ähnelt dem von Excel stärker."
+      "h": "7e37ce624e12",
+      "t": "**Wählen Sie GridCraft für eine Tabelle, die Sie selbst verwalten.** Testen Sie eine Kopie Ihrer größten Arbeitsmappe und prüfen Sie Zahlen und Layout anschließend wieder in Excel.\n\n**Behalten Sie Excel für gemeinsam genutzte Berichte** wenn Kolleginnen und Kollegen Daten mit Power Query aktualisieren, Makros ausführen oder gemeinsam dieselbe Datei bearbeiten. LibreOffice Calc unterstützt einige Excel-Makros, aber das Layout von GridCraft ähnelt dem von Excel stärker."
     },
     "rev:gridcraft:feedback": {
       "h": "cf585d6ccc5b",
@@ -65,8 +65,8 @@
       "t": "GridCraft ist eine kostenlose Open-Source-Tabellenkalkulation mit dem Layout von Excel und Unterstützung für XLSX-Dateien. Bei Makros, Power Query und gemeinsam genutzten Arbeitsmappen gibt es Unterschiede zu Excel."
     },
     "rev:gridcraft:v.intro": {
-      "h": "fe8a28568b43",
-      "t": "**GridCraft ist ein kostenloser Tabellenkalkulationseditor für alle, die ihre Budgets, Verkaufslisten und Berichte selbst verwalten.** Wenn Sie Excel kennen, kommt Ihnen die Bedienung vertraut vor. Behalten Sie Excel jedoch für gemeinsam genutzte Arbeitsmappen, Makros und automatische Datenimporte."
+      "h": "c4303861e0e4",
+      "t": "GridCraft ist ein kostenloser Tabellenkalkulationseditor mit vertrauten Excel-Steuerelementen. Wenn Sie einen Verkaufsbericht teilen, **müssen Summen und Formatierung beim Zurückwechseln zu Excel erhalten bleiben**."
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",
@@ -755,30 +755,6 @@
     "orig:excel:st:pivottable-totals.img[1].alt": {
       "h": "645992b16433",
       "t": "Dieselbe PivotTable in GridCrafts Webversion, mit derselben Gesamtsumme von $147,567"
-    },
-    "hl:gridcraft[0].text": {
-      "h": "783e323325be",
-      "t": "Sehr schnelle App, viel besser als LibreOffice"
-    },
-    "hl:gridcraft[0].source": {
-      "h": "3b4cf2f27654",
-      "t": "Bewertungen im Linux-App-Store, 2026"
-    },
-    "hl:gridcraft[1].text": {
-      "h": "c603babde309",
-      "t": "Ubuntu 26.04. Die App öffnet sich mit einem schwarzen Bildschirm und dann ... passiert nichts."
-    },
-    "hl:gridcraft[1].source": {
-      "h": "3b4cf2f27654",
-      "t": "Bewertungen im Linux-App-Store, 2026"
-    },
-    "hl:gridcraft[2].text": {
-      "h": "ba6509e88d7f",
-      "t": "Mir ist eine leichte Verzögerung beim Navigieren in größeren Tabellen aufgefallen, besonders beim Auswählen von Zellen."
-    },
-    "hl:gridcraft[2].source": {
-      "h": "2c40a23d08c2",
-      "t": "MakeUseOf, 2026"
     }
   }
 }

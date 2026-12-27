@@ -307,8 +307,7 @@ export const zettlr: AppGuide = {
       "Typora counts the words in a document. Its guide doesn’t mention a daily total, and its code isn’t public, so we can’t rule it out.",
     "export-word":
       "Typora needs a free helper called Pandoc. Zettlr has it built in.",
-    slides:
-      "Zettlr slides open in a browser. Typora needs Pandoc for this.",
+    slides: "Zettlr slides open in a browser. Typora needs Pandoc for this.",
     "format-in-place":
       "Both format your writing as you type. Zettlr left some symbols visible and showed some tables as plain text on Linux.",
     tables: "",

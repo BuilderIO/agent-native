@@ -45,16 +45,16 @@
       "t": "**Probieren Sie MailCraft aus, wenn Sie das klassische Outlook vermissen oder eine Desktop-Mail-App unter Linux möchten.** Beginnen Sie in der Desktop-App von MailCraft mit einem Konto und senden Sie sich selbst eine Nachricht.\n\nWenn Sie Microsoft 365 nutzen, beantworten Sie auch eine Besprechungseinladung. Lassen Sie Outlook installiert, solange Sie prüfen, ob Ihr Konto funktioniert.\n\n**Bleiben Sie bei Outlook, wenn Sie auf Quick Steps angewiesen sind oder Ihr Arbeitgeber keine andere Mail-App genehmigt.**"
     },
     "rev:mailcraft:feedback": {
-      "h": "d96ce0ba86ec",
-      "t": "Wir haben die Dokumentation, Versionshinweise und Liste bekannter Lücken von MailCraft sowie Berichte von Nutzern herangezogen. In der Agent-Native-Version 0.17.1 haben wir den .pst-Importbefehl ausgewählt. MailCraft meldete, dass der Browser die Datei nicht importieren konnte. Wir haben keine Datei ausgewählt und kein Konto verbunden.\n\nUnsere Informationen zur Desktop-App stammen aus der Dokumentation von MailCraft. Für Outlook haben wir Microsoft-Seiten verwendet, die bis zum 21. Dezember 2026 dokumentiert waren. Für Outlook für Mac 16.118 haben wir die englischen Menübefehle und Kontooptionen in den App-Dateien geprüft. Wir haben kein Postfach verbunden, keine Nachrichten gesendet und keine Räume gebucht. Berichte im eigenen Problem-Tracker von MailCraft fließen nicht in die Bewertung ein, da sich Nutzer dort melden, wenn etwas nicht funktioniert. Die Entwickler von MailCraft sind unabhängig von uns, aber wir haben die beiden Mods dafür erstellt. Die hier gezeigten Zitate aus GitHub-Issues sind nicht in der Zahl der Nutzerberichte enthalten."
+      "h": "8e7de82b07d4",
+      "t": "Wir haben die Dokumentation, Versionshinweise und Liste bekannter Lücken von MailCraft sowie Berichte von Nutzerinnen und Nutzern herangezogen. In der Agent-Native-Version 0.17.1 haben wir den Befehl zum Importieren von .pst-Dateien ausgewählt. MailCraft gab an, dass der Browser die Datei nicht importieren konnte. Wir haben keine Datei ausgewählt und kein Konto verbunden.\n\nAbgesehen von der Geschwindigkeit, die wir unter Linux gemessen haben, stammen unsere Informationen zur Desktop-App aus der Dokumentation von MailCraft. Für Outlook haben wir Microsoft-Seiten verwendet, die bis zum 21. Dezember 2026 dokumentiert waren. Für Outlook für Mac 16.118 haben wir die englischen Menübefehle und Kontooptionen in den App-Dateien geprüft. Wir haben kein Postfach verbunden, keine Nachrichten gesendet und keine Räume gebucht. Berichte im eigenen Problem-Tracker von MailCraft fließen nicht in die Bewertung ein, weil sich Nutzerinnen und Nutzer dort melden, wenn etwas nicht funktioniert. Die Entwickler von MailCraft arbeiten unabhängig von uns, aber wir haben die beiden Mods dafür erstellt. Die hier gezeigten Zitate aus GitHub-Issues sind nicht in der Anzahl der Nutzerberichte enthalten."
     },
     "rev:mailcraft:desc": {
       "h": "0f149eabaa79",
       "t": "MailCraft ist eine kostenlose Mail- und Kalender-App im Stil des klassischen Outlook. Die Desktop-App kann .pst-Dateien importieren, aber nicht wieder exportieren."
     },
     "rev:mailcraft:v.intro": {
-      "h": "f8e66ed28006",
-      "t": "**MailCraft sieht aus und funktioniert wie das klassische Outlook, und ist kostenlos.** Die Version, die über Get installiert wird, öffnet Beispiel-E-Mails und .eml- oder .mbox-Dateien, die auf diesem Computer gespeichert sind. Sie kann sich aber nicht mit einem aktiven Posteingang verbinden und keine E-Mails senden.\n\nFür Ihr eigenes Konto unterstützt die Desktop-App von MailCraft Outlook-Archive und Microsoft 365-Arbeitskonten."
+      "h": "e023942baf54",
+      "t": "MailCraft bringt die Ordner, den Lesebereich und das Menüband des klassischen Outlook kostenlos zurück. Es gibt zwei Versionen, und **die von Ihnen gewählte Version entscheidet, ob Sie Ihren echten Posteingang öffnen können**."
     },
     "rev:mailcraft:v.good[0]": {
       "h": "a6a3aae34b46",
@@ -69,16 +69,20 @@
       "t": "**Mit der Desktop-App können Sie Besprechungen planen.** Für ein Microsoft 365-Arbeitskonto können Sie laut MailCraft die freien Zeiten von Kollegen prüfen, sie einladen, einen Teams-Link hinzufügen, Antworten verfolgen und eine andere Zeit vorschlagen. Einen Raum können Sie jedoch nicht buchen. Testen Sie daher zuerst eine Einladung."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "1dfdcb75a09d",
-      "t": "**Ihr Arbeitskonto kann MailCraft blockieren.** Möglicherweise muss Ihr Arbeitgeber externe Apps erst freigeben. Die Entwickler von MailCraft warnen außerdem, dass manche Outlook.com-Konten zwar E-Mails empfangen, aber keine senden können. Testen Sie daher vor dem Wechsel, ob Sie sich selbst eine Nachricht senden können."
+      "h": "e329d9657eb8",
+      "t": "**Es gibt zwei Versionen.** Die Version, die Sie über Get installieren, öffnet Beispiel-E-Mails sowie auf diesem Computer gespeicherte .eml- oder .mbox-Dateien, kann sich aber nicht mit einem echten Posteingang verbinden oder E-Mails senden. Die Desktop-App unterstützt Outlook-Archive und Microsoft 365-Arbeitskonten."
     },
     "rev:mailcraft:v.bad[1]": {
-      "h": "7cc11fada08f",
-      "t": "**Die meisten E-Mails müssen Sie selbst sortieren.** Outlooks Focused Inbox, Quick Steps und Snooze fehlen. In der Desktop-App behalten Gmail-Konten ihre Gmail-Kategorien; für andere Konten müssen Sie eigene Regeln erstellen."
+      "h": "1dfdcb75a09d",
+      "t": "**Ihr Arbeitskonto kann MailCraft blockieren.** Möglicherweise muss Ihr Arbeitgeber externe Apps erst zulassen. Die Entwickler von MailCraft warnen außerdem, dass manche Outlook.com-Konten zwar E-Mails empfangen, aber keine senden können. Testen Sie deshalb vor dem Wechsel, ob Sie sich selbst eine Nachricht senden können."
     },
     "rev:mailcraft:v.bad[2]": {
+      "h": "7cc11fada08f",
+      "t": "**Die meisten E-Mails sortieren Sie selbst.** Outlooks „Focused Inbox“, „Quick Steps“ und „Snooze“ fehlen. In der Desktop-App behalten Gmail-Konten ihre Gmail-Kategorien; Regeln für andere Konten müssen Sie selbst erstellen."
+    },
+    "rev:mailcraft:v.bad[3]": {
       "h": "6dcceca50508",
-      "t": "**Wenn die App geschlossen ist, bleibt es ruhig.** Erinnerungen und Hinweise auf neue E-Mails erscheinen nur, solange MailCraft läuft (eine Einstellung kann die App im Hintergrund geöffnet halten). Geplante E-Mails werden verspätet versendet, wenn die App nicht läuft. Eine iPhone-App gibt es nicht; unter Android werden nur Microsoft-Konten unterstützt."
+      "t": "**Bei geschlossener App bleibt es ruhig.** Erinnerungen und Hinweise auf neue E-Mails erscheinen nur, solange MailCraft läuft. Eine Einstellung kann dafür sorgen, dass die App im Hintergrund weiterläuft. Geplante E-Mails werden verspätet gesendet, wenn MailCraft nicht läuft. Eine iPhone-App gibt es nicht; auf Android werden nur Microsoft-Konten unterstützt."
     },
     "rev:mailcraft:win.alt": {
       "h": "7edbb342872e",
@@ -103,6 +107,10 @@
     "rev:mailcraft:slides[1].clip.caption": {
       "h": "6af48e7875d6",
       "t": "Der integrierte Demo-Posteingang, kein echter Posteingang."
+    },
+    "rev:mailcraft:perf": {
+      "h": "37bb48823a12",
+      "t": "**MailCrafts Desktop-App war bei allen drei Aufgaben in einem Ordner mit 100,000 Nachrichten schneller.** Das Sortieren nach Absender dauerte eine halbe Sekunde, Thunderbird brauchte etwa 2.6 Sekunden. Das Suchen nach E-Mails eines Absenders dauerte 0.3 Sekunden, Thunderbird brauchte etwa 2.7.\n\nThunderbird zeigte seine ersten Ergebnisse nach etwas mehr als einer Sekunde an, aber die Liste änderte sich weiter. Unsere Zeitmessung lief, bis sie sich nicht mehr änderte.\n\nIn einem normalen Postfach könnte der Unterschied kleiner sein. Outlook haben wir nicht gemessen."
     },
     "rev:mailcraft:compat.heading": {
       "h": "00a72c0ebb89",
@@ -332,6 +340,26 @@
       "h": "1c1c61bbc167",
       "t": "für den Umzug der E-Mails eines kleinen Unternehmens weg von Microsoft"
     },
+    "orig:outlook:perf.summary": {
+      "h": "37bb48823a12",
+      "t": "**MailCrafts Desktop-App war bei allen drei Aufgaben in einem Ordner mit 100,000 Nachrichten schneller.** Das Sortieren nach Absender dauerte eine halbe Sekunde, Thunderbird brauchte etwa 2.6 Sekunden. Das Suchen nach E-Mails eines Absenders dauerte 0.3 Sekunden, Thunderbird brauchte etwa 2.7.\n\nThunderbird zeigte seine ersten Ergebnisse nach etwas mehr als einer Sekunde an, aber die Liste änderte sich weiter. Unsere Zeitmessung lief, bis sie sich nicht mehr änderte.\n\nIn einem normalen Postfach könnte der Unterschied kleiner sein. Outlook haben wir nicht gemessen."
+    },
+    "orig:outlook:perf.scope": {
+      "h": "6c442352092a",
+      "t": "Medianzeit, bis sich die Nachrichtenliste nicht mehr ändert, je drei Durchläufe · 26. Dezember 2026"
+    },
+    "orig:outlook:perf.method": {
+      "h": "6e45700557e9",
+      "t": "Am 26. Dezember 2026 haben wir MailCraft 0.19.0 und Thunderbird 162.0 auf demselben virtuellen Linux-Computer ausgeführt (8 Prozessorkerne, Ubuntu 24.04, kein physischer Bildschirm). Beide hatten dieselben 100,000 erfundenen Nachrichten, ohne Konto oder Mailserver. Gemessen haben wir MailCrafts Desktop-App, nicht die Webversion, die Get installiert. Jede App führte jede Aufgabe dreimal abwechselnd aus; gewertet wurde der mittlere Messwert. Für jede Aufgabe erhält eine App ein Zehntel einer Sekunde Zeit, ohne Punkte zu verlieren."
+    },
+    "orig:outlook:perf.limits": {
+      "h": "05f6cf6861a4",
+      "t": "MailCraft hat die Nachrichten selbst importiert. Für Thunderbird haben wir die Maildatei in einen lokalen Ordner eines leeren Feed-Eintrags gelegt. Die vollständige Suche erfasst solche Ordner nicht, deshalb haben wir den „Quick Filter“ verwendet, der den geöffneten Ordner durchsucht. Jeder Durchlauf wurde ab dem letzten Klick oder Einfügen gemessen, bis sich die Nachrichtenliste nicht mehr änderte. Diese Regel haben wir ergänzt, nachdem wir bereits einen Messwert für Thunderbird gesehen hatten. Wenn man nur bis zum ersten Erscheinen des Ergebnisses misst, bleiben die Buchstaben gleich. Gemessen haben wir anhand von Bildern im Abstand von 0.05 Sekunden. MailCrafts 0.05 Sekunden zum Öffnen des Ordners bedeuten daher nur, dass die App beim nächsten Bild bereit war. Wir haben keine der beiden Apps auf einem Mac oder Windows-Computer, mit einem echten Konto oder während des Herunterladens von E-Mails getestet."
+    },
+    "orig:outlook:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, mit allen Durchläufen"
+    },
     "gr:reviews/mailcraft:MailCraft:Compatibility.s": {
       "h": "fe143b860de8",
       "t": "Wir haben das nicht getestet, da uns keine 10 Outlook-Entwürfe anderer Personen vorliegen, die wir verwenden dürfen."
@@ -339,14 +367,6 @@
     "gr:reviews/mailcraft:MailCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
-    },
-    "gr:reviews/mailcraft:MailCraft:Performance.s": {
-      "h": "deeb0c1836c4",
-      "t": "Wir haben diese Apps nicht zeitlich gemessen. Der Hersteller von MailCraft sagt, dass seine Mac-App noch nicht mit einem Apple-Zertifikat signiert ist. Deshalb haben wir sie für einen Geschwindigkeitstest nicht installiert."
-    },
-    "gr:reviews/mailcraft:MailCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     },
     "gr:reviews/mailcraft:MailCraft:User feedback.s": {
       "h": "35611fa40088",
@@ -365,16 +385,12 @@
       "t": "Noch nicht testbar"
     },
     "gr:reviews/mailcraft:Microsoft Outlook:Performance.s": {
-      "h": "deeb0c1836c4",
-      "t": "Wir haben diese Apps nicht zeitlich gemessen. Der Hersteller von MailCraft sagt, dass seine Mac-App noch nicht mit einem Apple-Zertifikat signiert ist. Deshalb haben wir sie für einen Geschwindigkeitstest nicht installiert."
+      "h": "ada522ea7df9",
+      "t": "Outlook haben wir nicht gemessen. Bei unserem E-Mail-Test verwendeten wir erfundene Nachrichten ohne Konto."
     },
     "gr:reviews/mailcraft:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
-    },
-    "rev:mailcraft:perf": {
-      "h": "37bb48823a12",
-      "t": "**Bei allen drei Aufgaben in einem Ordner mit 100.000 Nachrichten war die Desktop-App von MailCraft schneller.** Das Sortieren nach Absender dauerte eine halbe Sekunde, bei Thunderbird rund 2,6 Sekunden. Die Nachrichten eines Absenders fand MailCraft in 0,3 Sekunden, Thunderbird in rund 2,7.\n\nThunderbird zeigte nach gut einer Sekunde die ersten Treffer, doch die Liste änderte sich noch. Wir maßen, bis sie stabil blieb.\n\nBei einem üblichen Postfach kann der Unterschied kleiner ausfallen. Outlook haben wir nicht gemessen."
     }
   }
 }

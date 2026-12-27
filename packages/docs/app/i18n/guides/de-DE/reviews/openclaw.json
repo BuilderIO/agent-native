@@ -57,8 +57,8 @@
       "t": "OpenClaw führt einen KI-Assistenten auf einem Computer aus, den Sie verwalten. Welche Edition Sie wählen, entscheidet darüber, ob er nach einem Zeitplan arbeiten kann."
     },
     "rev:openclaw:v.intro": {
-      "h": "02a9f51f7f72",
-      "t": "**Für regelmäßig wiederkehrende Aufgaben empfiehlt sich der Download direkt von OpenClaw.** In der Version von Agent-Native sind Zeitpläne und Chat-Apps deaktiviert.\n\nBei beiden Versionen wählen Sie das Modell aus, zahlen gegebenenfalls Nutzungsgebühren und entscheiden, worauf der Assistent zugreifen kann. Manus übernimmt die Bedienung des Computers für Sie."
+      "h": "c224a34279e5",
+      "t": "OpenClaw ist ein kostenloser Assistent, der mit einem Modell deiner Wahl auf deinem eigenen Computer läuft. Wenn du jeden Morgen einen fertigen Bericht vorfinden möchtest, überlege, **was passiert, während dein Laptop im Ruhezustand ist**."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -73,16 +73,20 @@
       "t": "**Sie können den Speicher lesen und bearbeiten.** OpenClaw speichert Notizen in Dateien, die Sie kontrollieren. So können Sie Änderungen in der Versionsverwaltung nachverfolgen."
     },
     "rev:openclaw:v.bad[0]": {
-      "h": "ce18ab5235ce",
-      "t": "**„Ask me“ erlaubt weiterhin Änderungen im Arbeitsordner.** Dateien dort können geändert werden. Für geplante Aufgaben sind separate Berechtigungsprüfungen erforderlich."
+      "h": "2ada48748ff8",
+      "t": "**Die hier vorgestellte Version ist eingeschränkt.** In der Agent-Native-Version sind Zeitpläne und Chat-Apps deaktiviert. Gebühren für die Modellnutzung zahlst du selbst, und du entscheidest, worauf der Assistent zugreifen darf."
     },
     "rev:openclaw:v.bad[1]": {
-      "h": "f2c369c8f737",
-      "t": "**Sie kümmern sich um den Computer und die Updates.** Für geplante Aufgaben muss ein Computer eingeschaltet bleiben. Ein Nutzer, der aufgegeben hat, berichtete: „nach jedem Update ging etwas kaputt.“"
+      "h": "ce18ab5235ce",
+      "t": "**„Frag mich“ erlaubt trotzdem Änderungen im Arbeitsordner.** Der Assistent kann dort Dateien ändern. Für geplante Aufgaben sind separate Berechtigungsprüfungen erforderlich."
     },
     "rev:openclaw:v.bad[2]": {
+      "h": "f2c369c8f737",
+      "t": "**Du kümmerst dich um den Computer und die Updates.** Für geplante Aufgaben muss der Computer eingeschaltet bleiben. Ein Nutzer, der aufgegeben hat, berichtete: „Bei jedem Update ging etwas kaputt.“"
+    },
+    "rev:openclaw:v.bad[3]": {
       "h": "eca4f1ad92ce",
-      "t": "**Den letzten Schliff geben Sie selbst.** Manus bietet Editoren für Folien und Websites direkt auf dem Bildschirm. In der Dokumentation von OpenClaw haben wir keinen vergleichbaren visuellen Editor gefunden."
+      "t": "**Den letzten Feinschliff übernimmst du selbst.** Manus bietet Editoren für Folien und Websites direkt auf dem Bildschirm. In der Dokumentation von OpenClaw haben wir keinen vergleichbaren visuellen Editor gefunden."
     },
     "rev:openclaw:win.alt": {
       "h": "a14abee8aca8",
@@ -439,38 +443,6 @@
     "orig:manus:st:openclaw-skills.credit[4]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "hl:openclaw[0].text": {
-      "h": "925ec93ae9ad",
-      "t": "Es hat für alle in unserer WhatsApp-Gruppe einen Tagesplan gepostet und die ganze „Kleinarbeit“ erledigt, die ich als Person, die den „Freundesgruppen“-Trip bucht, hasse."
-    },
-    "hl:openclaw[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:openclaw[1].text": {
-      "h": "2ea6dfc9f9f5",
-      "t": "Im Wesentlichen ist es einfach mein alltägliches LLM, auf das ich über WhatsApp zugreife. Aber statt dass der Speicher bei einem bestimmten Anbieter eingeschlossen ist, liegt er in einer Versionsverwaltung, die ich lesen und bearbeiten kann."
-    },
-    "hl:openclaw[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:openclaw[2].text": {
-      "h": "a91a7a94e5c6",
-      "t": "Ich habe OpenClaw einmal für eine maßgeschneiderte Marktforschungsaufgabe verwendet. Es hat einwandfrei funktioniert."
-    },
-    "hl:openclaw[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:openclaw[3].text": {
-      "h": "e619becf9268",
-      "t": "Tja, ich möchte es immer noch nutzen, aber am ersten Tag, als ich OpenClaw + Opus ausprobiert habe, hat es mich ungefähr $500 gekostet ..."
-    },
-    "hl:openclaw[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/openclaw:Manus:Compatibility.s": {
       "h": "81cd52d8fc8c",

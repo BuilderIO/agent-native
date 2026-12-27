@@ -41,8 +41,8 @@
       "t": "**Incluye estilos, índices, notas al pie, cambios controlados y herramientas para PDF.** Necesitarás plugins para revisar la gramática y gestionar citas, como Zotero o Mendeley para las referencias.\n\nLa ayuda de IA requiere una cuenta propia o un modelo local. El dictado no funciona en la versión de escritorio y el historial de versiones solo está disponible para archivos en línea."
     },
     "rev:onlyoffice:takeaway": {
-      "h": "ffd9605fdc40",
-      "t": "**Elige ONLYOFFICE para trabajar con archivos de Word a diario** si quieres trabajar sin conexión y gratis. Prueba con un documento que tenga comentarios e imágenes.\n\nAbre la copia guardada en Word y comprueba que los comentarios sigan señalando los pasajes correctos y que los pies de foto se lean bien.\n\n**Quédate con Word si necesitas combinar correspondencia o usar macros de VBA en el escritorio**, o si tu equipo ya comparte documentos a través de OneDrive o SharePoint. **Prueba LibreOffice Writer para una tesis** si quieres una bibliografía integrada."
+      "h": "b5e15d9098ad",
+      "t": "**Elige ONLYOFFICE para trabajar con documentos de Word a diario** si quieres trabajar sin conexión y gratis. La cinta de opciones te resultará familiar si usas Word.\n\nPrueba un documento con comentarios e imágenes. Abre la copia guardada en Word y comprueba que los comentarios siguen asociados a los pasajes correctos y que los pies de foto se leen bien.\n\n**Sigue usando Word para combinar correspondencia o macros de VBA en el ordenador**, o si tu equipo ya comparte documentos a través de OneDrive o SharePoint. **Prueba LibreOffice Writer para una tesis** si quieres una bibliografía integrada."
     },
     "rev:onlyoffice:feedback": {
       "h": "4e62e613721e",
@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE te permite editar archivos de Word sin conexión y gratis. Comprobamos qué pasó con los saltos de página, los comentarios y el control de cambios al guardar una copia para alguien que usa Word."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "c4c291841bcc",
-      "t": "**ONLYOFFICE es un procesador de textos gratuito para quienes editan archivos de Word sin conexión y luego los envían.** Su cinta resulta familiar, pero comprueba los comentarios y los pies de foto antes de compartir la copia."
+      "h": "3d3fe077377b",
+      "t": "ONLYOFFICE es una suite ofimática gratuita que abre documentos de Word sin conexión. Cuando 2 revisores comentan un borrador, **cada comentario debe seguir asociado al pasaje correcto**."
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "f2e042499aa8",

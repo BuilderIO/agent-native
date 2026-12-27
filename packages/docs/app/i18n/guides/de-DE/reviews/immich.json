@@ -9,8 +9,8 @@
       "t": "Dezember 2026 · Immich 4.0.1 · Vollversion, laut den Anleitungen"
     },
     "rev:immich:intro": {
-      "h": "90300c23c642",
-      "t": "Wenn Sie Google Photos nutzen, kommen Ihnen die Timeline und Alben vertraut vor. Bei der Vollversion von Immich braucht Ihre Familie außerdem jemanden, der den Server betreibt."
+      "h": "cff2bc48af16",
+      "t": "Mit Immich können Sie die Fotos Ihrer Familie auf Ihren eigenen Laufwerken speichern. Wenn die ganze Familie die App nutzt, übernehmen Sie auch **die Aufgabe, die Backups für alle am Laufen zu halten**."
     },
     "rev:immich:choice": {
       "h": "4d72c5faaeaa",
@@ -45,8 +45,8 @@
       "t": "Die Anleitungen von Immich behandeln die Telefonsicherung, die Suche nach Beschreibungen, Gesichtsgruppen und geteilte Alben. **Mit Google Photos können Sie außerdem Objekte entfernen und auf unterstützten Smartphones Fragen zu Bildern stellen.**"
     },
     "rev:immich:takeaway": {
-      "h": "5565b4929517",
-      "t": "**Wählen Sie Immich, wenn Sie eine große Bibliothek, einen Computer zum Hosten und einen Backup-Plan haben.** Behalten Sie Google Photos, wenn Sie sich diese Arbeit ersparen möchten, oder nutzen Sie beide Dienste ein paar Monate lang, bevor Sie sich entscheiden."
+      "h": "a91f5dbcf15d",
+      "t": "**Wählen Sie Immich, wenn Sie Ihre Bibliothek selbst hosten und sichern können.** Für Backups vom Smartphone und die Gesichtssuche richten Sie den vollständigen Server ein.\n\nMit der hier verfügbaren Version können Sie die Fotos auf einem Linux-Computer durchsuchen. Behalten Sie Google Photos, wenn Sie die Serverwartung lieber jemand anderem überlassen möchten, oder nutzen Sie beide Dienste einige Monate lang, bevor Sie sich entscheiden."
     },
     "rev:immich:feedback": {
       "h": "97d0ad13ef5e",
@@ -57,8 +57,8 @@
       "t": "Die Vollversion von Immich sichert Fotos vom Smartphone auf einem Server, den Sie selbst betreiben. Außerdem können Sie sie nach Gesichtern oder Beschreibungen finden."
     },
     "rev:immich:v.intro": {
-      "h": "719e2ef4b6f9",
-      "t": "Mit Immich können Familien Fotos auf selbst verwaltetem Speicher organisieren. **Wählen Sie die Vollversion für Telefonsicherungen und die Gesichtssuche** oder die Agent-Native-Version, um Fotos auf einem Linux-Computer anzusehen."
+      "h": "cff2bc48af16",
+      "t": "Mit Immich können Sie die Fotos Ihrer Familie auf Ihren eigenen Laufwerken speichern. Wenn die ganze Familie die App nutzt, übernehmen Sie auch **die Aufgabe, die Backups für alle am Laufen zu halten**."
     },
     "rev:immich:v.good[0]": {
       "h": "0047c644a081",
@@ -349,8 +349,8 @@
       "t": "Hacker News, 2026"
     },
     "orig:google-photos:plans": {
-      "h": "7339c4a85fec",
-      "t": "Google bietet Ihnen 15 GB kostenlos, gemeinsam für Gmail und Drive. In den USA kosten 100 GB $1.99 pro Monat und 5 TB $19.99. Stand: Dezember 2026."
+      "h": "611a4c5f65d0",
+      "t": "Google bietet **15 GB kostenlos**, gemeinsam nutzbar mit Gmail und Drive.\n\nIn den USA kosten 100 GB $1.99 pro Monat und 5 TB $19.99. Stand: Dezember 2026."
     },
     "orig:google-photos:guideLink": {
       "h": "28c8b507fe05",
@@ -383,46 +383,6 @@
     "orig:google-photos:st:immich-share-an-album.credit[0]": {
       "h": "9412e72e0be9",
       "t": "Immich"
-    },
-    "hl:immich[0].text": {
-      "h": "5032ee64c954",
-      "t": "Es ist ein großartiges Gefühl, meine Fotos auf meinem NAS zu sichern und mich nicht mit meinen 15GB kostenlosem Speicherplatz herumschlagen oder Google für mehr Speicher bezahlen zu müssen."
-    },
-    "hl:immich[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:immich[1].text": {
-      "h": "4d21181f5ade",
-      "t": "Eines der coolsten Dinge, die ich bei Immich entdeckt habe: Man kann einen Albumlink mit einer Gruppe von Freunden teilen, und alle können Fotos in dieses Album hoch- und herunterladen, ohne ein Konto zu erstellen."
-    },
-    "hl:immich[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:immich[2].text": {
-      "h": "4ec8e24315bc",
-      "t": "Als ich zu Immich wechselte, waren die mobilen Apps noch etwas holprig. In letzter Zeit wurden sie aber verbessert und sind jetzt großartig."
-    },
-    "hl:immich[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:immich[3].text": {
-      "h": "bf7dbceaf35f",
-      "t": "Ja, das Teilen ist eines der großen Probleme bei Immich. Entweder müssen Sie Ihre gesamte Instanz öffentlich zugänglich machen, damit Freigabelinks erreichbar sind (und es gibt keine Möglichkeit, Benutzerkonten mit 2FA zu schützen), oder Benutzerkonten für die Personen erstellen, mit denen Sie teilen möchten …"
-    },
-    "hl:immich[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:immich[4].text": {
-      "h": "90791c865f94",
-      "t": "Synology Photos schloss die erste Synchronisierung in wenigen Stunden ab, während Immich mehrere Tage brauchte."
-    },
-    "hl:immich[4].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
     },
     "gr:reviews/immich:Google Photos:Compatibility.s": {
       "h": "8b14a03eeb66",
@@ -457,16 +417,16 @@
       "t": "Nicht getestet"
     },
     "gr:reviews/immich:Immich:Performance.s": {
-      "h": "32ffbabfc537",
-      "t": "In unserem Test lud Immich alle 520 Fotos hoch. Im Album wurden jedoch Fehler angezeigt, bis wir es neu geladen hatten, nachdem Immich die Vorschaubilder erstellt hatte. Die Upload-Geschwindigkeiten konnten wir nicht vergleichen, weil der selbst gehostete Ente-Server nicht die gesamte Auswahl annahm."
+      "h": "d3cc1a521557",
+      "t": "Bei einem Testlauf mit 300 Fotos luden Immich und Ente die Bibliothek jeweils in weniger als einer Sekunde erneut. Das ging für einen fairen Vergleich in unserem Test zu schnell. Daher hatten wir nur zwei der drei nötigen Aufgaben für eine Leistungsbewertung."
     },
     "gr:reviews/immich:Immich:Performance.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
     },
     "gr:reviews/immich:Ente Photos:Performance.s": {
-      "h": "932f2fd1ce72",
-      "t": "In einem Test ohne Zeitmessung nahm ein selbst gehosteter Ente-Server mit dem standardmäßigen Ratenlimit 400 von 520 Fotos in einem Durchgang an. Die übrigen 120 lehnte er wegen zu vieler Anfragen ab. Der Code der Web-App markiert diese Uploads als fehlgeschlagen und versucht sie nur auf Anfrage erneut. Die Upload-Geschwindigkeiten mit Immich konnten wir nicht vergleichen."
+      "h": "2e58365efe0c",
+      "t": "Ein selbst gehosteter Ente-Server mit dem standardmäßigen Ratenlimit nahm in einem Durchgang nur 400 von 520 Fotos an. Deshalb testeten wir mit 300 Fotos. In dieser Größe luden Ente und Immich die Bibliothek jeweils in weniger als einer Sekunde erneut. Das ging für einen fairen Vergleich in unserem Test zu schnell. Daher hatten wir nur zwei der drei nötigen Aufgaben für eine Leistungsbewertung."
     },
     "gr:reviews/immich:Ente Photos:Performance.st": {
       "h": "f83d298e6751",

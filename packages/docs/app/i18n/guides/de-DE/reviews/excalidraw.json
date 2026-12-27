@@ -45,8 +45,8 @@
       "t": "Die Formbibliotheken von Excalidraw bieten Ihnen einen Ausgangspunkt für eine Skizze. **Miro bietet mehr Vorlagen, Aufgaben-Boards und Präsentationsfolien**, sodass ein Team mehr vom Projekt auf demselben Board bearbeiten kann."
     },
     "rev:excalidraw:takeaway": {
-      "h": "a002795b5d5c",
-      "t": "**Wählen Sie Excalidraw, um mit einer kleinen Gruppe einen Plan zu erarbeiten.** Wenn sich der Plan ändert, können Sie die Schritte verschieben. Excalidraw führt Live-Zusammenarbeit im kostenlosen Tarif auf. **Behalten Sie Miro für Workshops mit Abstimmungen und Timer**, oder wenn das Team zu einem Board mit vielen Aufgaben und Dokumenten zurückkehren muss."
+      "h": "eacbddc0112a",
+      "t": "**Wählen Sie Excalidraw, um gemeinsam mit einer kleinen Gruppe einen Plan auszuarbeiten.** Gäste können über einen Link ohne Konto an einer kostenlosen Sitzung teilnehmen.\n\nSie können die Schritte verschieben, wenn sich der Plan ändert. **Behalten Sie Miro für Workshops mit Abstimmungen und Timer** oder wenn das Team zu einem Board mit vielen Aufgaben und Dokumenten zurückkehren muss."
     },
     "rev:excalidraw:feedback": {
       "h": "cc2e19c7e31c",
@@ -57,8 +57,8 @@
       "t": "Excalidraw ist ein kostenloses Whiteboard mit handgezeichnetem Look. Es verwandelt ein kurzes Flussdiagramm in verschiebbare Kästchen. Miro bietet in kostenpflichtigen Tarifen Abstimmungen und einen Timer für Workshops."
     },
     "rev:excalidraw:v.intro": {
-      "h": "39ed63fedec6",
-      "t": "**Wählen Sie Excalidraw für schnelle Skizzen mit Gästen.** Sie können per Link ohne Konto teilnehmen. Wenn Sie regelmäßig zu mehreren Boards zurückkehren, lassen sie sich mit Miro leichter wiederfinden."
+      "h": "3c1cd64b4a5e",
+      "t": "Excalidraw ist ein gemeinsames Whiteboard für schnelle Skizzen. Ein Team braucht **einen einfachen Zugang für die heutigen Gäste** und die Möglichkeit, nächste Woche wieder dieselbe Zeichnung zu öffnen."
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -249,8 +249,8 @@
       "t": "Wie einfach lässt sich ein Flussdiagramm neu anordnen?"
     },
     "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "89d6934ddbe9",
-      "t": "**In diesem Einführungsplan können Sie den Bauschritt verschieben, ohne die Pfeile neu verbinden zu müssen.** Miro passt besser, wenn das Team auch die daraus entstehenden Aufgaben auf dem Board verfolgen möchte."
+      "h": "aa62c1d75920",
+      "t": "**Verschieben Sie einen Schritt im Flussdiagramm, ohne die Pfeile neu zu verbinden.** Miro eignet sich besser, wenn das Team auch die daraus entstehenden Aufgaben auf dem Board nachverfolgen muss."
     },
     "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
       "h": "31aef7811ff5",
@@ -473,8 +473,8 @@
       "t": "Excalidraw verwendet die MIT-Lizenz."
     },
     "orig:miro:plans": {
-      "h": "9ef800c17d05",
-      "t": "Mit Miros kostenlosem Tarif können Sie drei Boards bearbeiten. Miro führt Abstimmungen und einen Timer in seinem kostenpflichtigen Starter-Tarif auf."
+      "h": "c16180f45e9a",
+      "t": "Mit dem kostenlosen Tarif von Miro können Sie **drei Boards bearbeiten**. Der kostenpflichtige Starter-Tarif bietet zusätzlich Abstimmungen und einen Timer."
     },
     "orig:miro:guideLink": {
       "h": "f9f8298ab311",
@@ -491,46 +491,6 @@
     "orig:miro:ch[2].fit": {
       "h": "955d4c03e755",
       "t": "für Teams, die bereits mit Figma arbeiten"
-    },
-    "hl:excalidraw[0].text": {
-      "h": "06b62cede5f7",
-      "t": "Ich kann mit meinen Kolleginnen und Kollegen in Echtzeit schnelle Skizzen machen …"
-    },
-    "hl:excalidraw[0].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:excalidraw[1].text": {
-      "h": "f9f1c28a823a",
-      "t": "Keine Anmeldung erforderlich, deshalb habe ich es oft für Bewerbungsgespräche aus der Ferne genutzt."
-    },
-    "hl:excalidraw[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:excalidraw[2].text": {
-      "h": "e94cda7603ba",
-      "t": "Es ist nicht so leistungsstark wie draw.io oder Ähnliches, aber die kleine Auswahl an Werkzeugen und die Standardfarben passen perfekt für mich, wenn ich ein Diagramm skizzieren möchte, ohne mir zu viele Gedanken über das Format statt über den Inhalt machen zu müssen."
-    },
-    "hl:excalidraw[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:excalidraw[3].text": {
-      "h": "9e1a29021a2f",
-      "t": "Ja, ich habe eine Weile Excalidraw verwendet, aber wenn der Reiz der skizzenhaften Optik nachlässt, ist es doch ein sehr einfaches Zeichenprogramm."
-    },
-    "hl:excalidraw[3].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:excalidraw[4].text": {
-      "h": "9eb09db14953",
-      "t": "Es wäre toll gewesen, wenn Excalidraw die Verwaltung mehrerer Szenen einfacher gemacht hätte."
-    },
-    "hl:excalidraw[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/excalidraw:Excalidraw:Development.s": {
       "h": "f82d7b4ce3c8",

@@ -37,12 +37,12 @@
       "t": "Funktionen"
     },
     "rev:materialcraft:tradeoff": {
-      "h": "c5253ad03b3f",
-      "t": "**MaterialCraft bietet die grundlegenden Werkzeuge und eine große Bibliothek mit fertigen Bausteinen.** Bei der Weiterverwendung liegt Designer weiterhin vorn. SBSAR-Dateien übernehmen Ihre Schieberegler in andere Apps. Außerdem bietet Designer mehr Möglichkeiten für Schriftarten."
+      "h": "c47391888c15",
+      "t": "**Wählen Sie Designer, wenn Sie ein Material in einer anderen App anpassen müssen.** Die SBSAR-Dateien enthalten Ihre Regler.\n\nMaterialCraft deckt die Grundlagen mit einer großen Bibliothek fertiger Bauteile ab. Designer bietet Ihnen mehr Freiheit bei Schriftarten."
     },
     "rev:materialcraft:takeaway": {
-      "h": "4fc183fc71ed",
-      "t": "**Wählen Sie MaterialCraft, wenn Sie fertige Bilder für Ihr Spiel oder Ihre Szene benötigen.** Wenn Sie Designer bereits verwenden, versuchen Sie zuerst, Kopien Ihrer wichtigsten Projekte zu öffnen und wieder zurückzuübertragen.\n\n**Bleiben Sie bei Designer, wenn Kundinnen und Kunden die von Ihnen verkauften Materialien anpassen müssen.** Auch bei knappem Zeitplan ist Designer die sicherere Wahl, da sich ein fehlgeschlagener Render nicht immer durch Vereinfachen oder Verkleinern eines Musters beheben lässt."
+      "h": "65e2ce228af0",
+      "t": "**Wählen Sie MaterialCraft, wenn Ihr Spiel oder Ihre Szene fertige Bilder benötigt.** Wenn Sie Designer bereits nutzen, versuchen Sie zunächst, Kopien Ihrer wichtigsten Projekte zu öffnen und wieder zurückzuspeichern.\n\n**Bleiben Sie bei Designer, wenn Kunden anpassbare SBSAR-Dateien benötigen.** Auch bei knappem Zeitplan ist das die sicherere Wahl, denn ein Muster zu vereinfachen oder seine Größe zu verringern behebt einen fehlgeschlagenen Render-Vorgang nicht immer."
     },
     "rev:materialcraft:feedback": {
       "h": "20894346976c",
@@ -53,8 +53,8 @@
       "t": "MaterialCraft erstellt wiederholbare 3D-Materialien aus Blöcken, die Sie mit Schiebereglern anpassen können, und rendert die fertigen Bilder. Erfahren Sie, was sich nicht an eine andere App weitergeben lässt."
     },
     "rev:materialcraft:v.intro": {
-      "h": "97bd96e87a78",
-      "t": "**Mit MaterialCraft können Spieleentwickler eine Oberfläche einmal erstellen und sie mit Schiebereglern variieren.** Es eignet sich gut, wenn Sie fertige Texturbilder benötigen. Behalten Sie Designer aber bei, wenn Ihr Team anpassbare SBSAR-Dateien braucht."
+      "h": "d4a7882485b2",
+      "t": "Spielekünstler können in MaterialCraft eine Oberfläche erstellen und sie mit Reglern variieren. **Kann ein Teammitglied das Finish noch anpassen**, wenn es nicht mehr in Ihren Händen ist?"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -369,16 +369,16 @@
       "t": "Verteilen und wiederholen Sie Formen nach Regeln."
     },
     "rev:materialcraft:note:frames-and-comments": {
-      "h": "0a4a0ccb0905",
-      "t": "Kennzeichnen Sie Teile eines großen Projekts. Die Anleitung von MaterialCraft beschreibt Frames und Kommentare."
+      "h": "f4e31956c276",
+      "t": "Verwenden Sie Rahmen und Kommentare, um Teile eines großen Projekts zu kennzeichnen."
     },
     "rev:materialcraft:note:navigation-pins": {
       "h": "6b1eff67c9e4",
       "t": "Springen Sie zwischen markierten Stellen hin und her."
     },
     "orig:substance-3d-designer:plans": {
-      "h": "8c4e2d30e16c",
-      "t": "Adobe verkauft Designer in der Substance 3D Collection für $59.99 pro Monat. Bei Steam kostet der Indie-Tarif mit Designer und Painter $24.99 pro Monat. Alternativ können Sie die Version 2026 einmalig für $199.99 kaufen, mit Updates bis März 2027. Stand: Dezember 2026."
+      "h": "00dea5c5e94c",
+      "t": "Adobe verkauft Designer in der Substance 3D Collection für $59.99 pro Monat.\n\nAuf Steam kostet der Indie-Tarif mit Designer und Painter $24.99 pro Monat. Alternativ können Sie **die Version von 2026 für $199.99 direkt kaufen** und bis März 2027 Updates erhalten. Stand: Dezember 2026."
     },
     "orig:substance-3d-designer:guideLink": {
       "h": "2a1c9e1c98de",

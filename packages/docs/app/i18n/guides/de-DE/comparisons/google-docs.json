@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "910c51e6fde2",
-      "t": "**Behalten Sie Google Docs, wenn Sie Entwürfe gemeinsam bearbeiten und über einen Link teilen möchten.** ONLYOFFICE kann das mit einem verbundenen Dienst. LibreOffice Writer und WordCraft geben Ihnen mehr Kontrolle über die Druckseite, wenn Sie allein arbeiten."
+      "h": "8e7336e4a8bd",
+      "t": "Ein Bericht kann als gemeinsamer Entwurf beginnen und als sorgfältig gestaltetes PDF enden. Mit welchen kostenlosen Editoren können Sie **gemeinsam schreiben und trotzdem die gedruckte Seite im Griff behalten**?"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -644,13 +644,81 @@
       "h": "86ea9fa7d2af",
       "t": "Google-Docs-Bild: Nur manche kostenpflichtigen Pläne haben die Videoanrufe."
     },
+    "orig:google-docs:plans": {
+      "h": "16f582beadb4",
+      "t": "**Google Docs ist mit einem Google-Konto kostenlos.** Für einige Funktionen, darunter Gemini, ist ein kostenpflichtiger Tarif nötig. Dieser umfasst auch andere Arbeits-Apps von Google. Geprüft im Dezember 2026."
+    },
+    "orig:google-docs:guideLink": {
+      "h": "5841f64642e9",
+      "t": "Kostenlose Alternativen zu Google Docs im Vergleich"
+    },
+    "orig:google-docs:win.alt": {
+      "h": "3d60dfe020c5",
+      "t": "Eine Google-Docs-Seite neben der Auswahl zwischen Seiten und seitenlosem Layout"
+    },
+    "orig:google-docs:slides[0].alt": {
+      "h": "3d60dfe020c5",
+      "t": "Eine Google-Docs-Seite neben der Auswahl zwischen Seiten und seitenlosem Layout"
+    },
+    "orig:google-docs:slides[1].alt": {
+      "h": "cc76423e072f",
+      "t": "Zwei benannte Cursor in einem Google-Docs-Dokument während eines Videoanrufs"
+    },
+    "orig:google-docs:slides[1].caption": {
+      "h": "58defe1e306a",
+      "t": "Videoanrufe gibt es nur in einigen kostenpflichtigen Tarifen."
+    },
+    "orig:google-docs:slides[2].alt": {
+      "h": "8618ccfafa38",
+      "t": "Ein Kommentar in Google Docs, der einem Teammitglied zugewiesen ist"
+    },
+    "orig:google-docs:slides[3].alt": {
+      "h": "efeb18158eec",
+      "t": "Frühere Versionen eines Google-Docs-Dokuments, nach Autor aufgelistet"
+    },
+    "orig:google-docs:slides[4].alt": {
+      "h": "02283cac0eb0",
+      "t": "Das Freigabefenster in Google Docs mit den Rollen Betrachter, Kommentator und Bearbeiter"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.heading": {
+      "h": "2e24c67d12dd",
+      "t": "Ist WordCraft für eine Abschlussarbeit geeignet?"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.body": {
+      "h": "1593308e674f",
+      "t": "**Prüfen Sie zuerst Ihren Literaturverwaltungsmanager.** WordCraft gibt an, Zotero zu unterstützen, schließt EndNote und Mendeley jedoch aus.\n\nSie können aus Überschriften ein Inhaltsverzeichnis erstellen und Fußnoten nummerieren. Testen Sie ein Kapitel mit eingefügten Bildern, denn eine Person berichtete, dass sich ein Buch mit zu vielen Abbildungen nicht öffnen ließ."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
+      "h": "d981cd7d2dcb",
+      "t": "Die erste Seite eines Berichts in WordCraft mit einem großen Foto und drei wichtigen Kennzahlen."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
+      "h": "d90bd13847fb",
+      "t": "Eine kurze wissenschaftliche Arbeit in WordCraft mit zwei Gleichungen und einer Tabelle."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
+      "h": "2916797175d1",
+      "t": ". Siehe den "
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
+      "h": "51e1e20a39d7",
+      "t": "Bericht über das Buch mit Abbildungen"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "cmp:google-docs:gridIntro": {
       "h": "6407bf2f7938",
       "t": "Für gemeinsame Entwürfe **benötigt ONLYOFFICE einen verbundenen Dienst, um die Bearbeitung in Echtzeit zu ermöglichen**. In WordCraft bearbeiten Prüfende abwechselnd Kopien."
     },
     "cmp:google-docs:takeaway": {
-      "h": "30e0d6344036",
-      "t": "**Bleiben Sie für die tägliche Zusammenarbeit bei Google Docs.** Probieren Sie ONLYOFFICE aus, wenn Ihr Team es mit einem gemeinsamen Dienst verbinden kann.\n\nFür die Arbeit allein eignet sich Writer für umfangreiche Berichte und WordCraft für Seiten im Word-Stil. GenOffice Docs bietet einen KI-Assistenten. Prüfen Sie jedoch, ob die Prüfenden Ihre Änderungen sehen können."
+      "h": "cc7e845f6c69",
+      "t": "**Bleiben Sie für die tägliche Zusammenarbeit bei Google Docs.** Probieren Sie ONLYOFFICE aus, wenn Ihr Team es mit einem gemeinsam genutzten Dienst verbinden kann.\n\nWenn Sie mehr Kontrolle über die gedruckte Seite möchten, probieren Sie LibreOffice Writer für lange Berichte oder WordCraft für vertraute Word-Werkzeuge. GenOffice Docs bietet einen KI-Assistenten, aber prüfen Sie, ob die Prüfer Ihre Änderungen sehen können."
     },
     "cmp:google-docs:method": {
       "h": "f127fa925495",

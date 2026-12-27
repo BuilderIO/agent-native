@@ -9,8 +9,8 @@
       "t": "Analizado en diciembre de 2026 · GridCraft 0.20.0 · Comparado con Microsoft Excel para Mac"
     },
     "rev:gridcraft:intro": {
-      "h": "de23c16e1501",
-      "t": "GridCraft te ofrece gratis una hoja de cálculo familiar. Si envías libros a personas que usan Excel, ¿qué verán al abrir tu copia?"
+      "h": "c4303861e0e4",
+      "t": "GridCraft es un editor de hojas de cálculo gratuito con controles similares a los de Excel. Si comparte un informe de ventas, **los totales y el formato deben conservarse al volver a abrirlo en Excel**."
     },
     "rev:gridcraft:launch": {
       "h": "f6562fb2c2d0",
@@ -49,8 +49,8 @@
       "t": "**GridCraft incluye fórmulas, filtros, gráficos y tablas dinámicas para que gestione sus propios libros.** Mantenga Excel si usa Power Query para actualizar datos cada semana, edita en tiempo real con sus compañeros o ejecuta macros de Excel."
     },
     "rev:gridcraft:takeaway": {
-      "h": "f0aa5e258a80",
-      "t": "**Elija GridCraft para gestionar sus propias hojas de cálculo.** Pruebe una copia de su libro más grande y compruebe las cifras y el diseño en Excel.\n\n**Mantenga Excel para los informes compartidos** si sus compañeros actualizan consultas, ejecutan macros o editan el mismo archivo a la vez. LibreOffice Calc admite algunas macros de Excel, pero el diseño de GridCraft se parece más al de Excel."
+      "h": "7e37ce624e12",
+      "t": "**Elija GridCraft para las hojas de cálculo que gestione por su cuenta.** Pruebe con una copia de su libro más grande y compruebe las cifras y el diseño al volver a abrirlo en Excel.\n\n**Siga usando Excel para los informes compartidos** si sus compañeros actualizan los datos con Power Query, ejecutan macros o editan el mismo archivo a la vez. LibreOffice Calc admite algunas macros de Excel, pero el diseño de GridCraft se parece más al de Excel."
     },
     "rev:gridcraft:feedback": {
       "h": "cf585d6ccc5b",
@@ -65,8 +65,8 @@
       "t": "GridCraft es una hoja de cálculo gratuita y de código abierto, con el diseño de Excel y archivos XLSX. Las macros, Power Query y los libros compartidos son las diferencias con Excel."
     },
     "rev:gridcraft:v.intro": {
-      "h": "fe8a28568b43",
-      "t": "**GridCraft es un editor de hojas de cálculo gratuito para quienes gestionan sus propios presupuestos, listas de ventas e informes.** Si conoce Excel, le resultará familiar, pero mantenga Excel para los libros compartidos, las macros y las importaciones automáticas de datos."
+      "h": "c4303861e0e4",
+      "t": "GridCraft es un editor de hojas de cálculo gratuito con controles similares a los de Excel. Si comparte un informe de ventas, **los totales y el formato deben conservarse al volver a abrirlo en Excel**."
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",
@@ -755,30 +755,6 @@
     "orig:excel:st:pivottable-totals.img[1].alt": {
       "h": "645992b16433",
       "t": "La misma tabla dinámica en la versión web de GridCraft, con el mismo total general de $147,567"
-    },
-    "hl:gridcraft[0].text": {
-      "h": "783e323325be",
-      "t": "Aplicación muy rápida, mucho mejor que LibreOffice"
-    },
-    "hl:gridcraft[0].source": {
-      "h": "3b4cf2f27654",
-      "t": "Opiniones en la tienda de aplicaciones de Linux, 2026"
-    },
-    "hl:gridcraft[1].text": {
-      "h": "c603babde309",
-      "t": "Ubuntu 26.04. La aplicación se abre con una pantalla negra y luego... nada."
-    },
-    "hl:gridcraft[1].source": {
-      "h": "3b4cf2f27654",
-      "t": "Opiniones en la tienda de aplicaciones de Linux, 2026"
-    },
-    "hl:gridcraft[2].text": {
-      "h": "ba6509e88d7f",
-      "t": "Sí noté algo de retraso al moverme por hojas de cálculo grandes, sobre todo al seleccionar celdas."
-    },
-    "hl:gridcraft[2].source": {
-      "h": "2c40a23d08c2",
-      "t": "MakeUseOf, 2026"
     }
   }
 }

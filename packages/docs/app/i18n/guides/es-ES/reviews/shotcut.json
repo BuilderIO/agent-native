@@ -45,8 +45,8 @@
       "t": "**Sobre el papel, Shotcut cubre casi todo lo necesario para una edición sencilla:** subtítulos, ruedas de color, estabilización de tomas movidas, zooms animados y medidores de sonoridad.\n\n**Sus carencias se notan en trabajos más grandes.** No permite editar con varias cámaras ni recortar a una persona sin una pantalla verde.\n\nCada pista tiene un control deslizante de volumen, pero no encontramos forma de grabar los movimientos que hace con él. Para el color, hay ruedas y monitores de señal, pero las curvas siguen pendientes en la lista de tareas de sus creadores."
     },
     "rev:shotcut:takeaway": {
-      "h": "9a216f0dac5c",
-      "t": "**Elija Shotcut si crea sus propios vídeos de principio a fin.** Es una buena opción para tutoriales, vídeos de personas hablando, proyectos escolares y películas familiares.\n\nHaga un vídeo corto, vea la exportación completa y solo entonces cancele cualquier suscripción.\n\n**Quédese con Premiere Pro si otras personas le envían proyectos**, si graba con varias cámaras o si sus títulos y gráficos vienen de After Effects.\n\n**Quédese con Final Cut Pro si depende de su línea de tiempo magnética**, de su edición multicámara o de la búsqueda en sus grabaciones. Si quiere un editor gratuito con edición multicámara, el manual de Kdenlive explica cómo cambiar de ángulo durante la reproducción, aunque no lo hemos probado."
+      "h": "43fe32e8e27f",
+      "t": "**Elija Shotcut si crea sus propios vídeos de principio a fin.** Es una buena opción para tutoriales, vídeos de personas hablando a cámara, proyectos escolares y vídeos familiares.\n\nCree un vídeo corto, vea la exportación completa y solo entonces cancele lo que tenga contratado.\n\n**Siga con Premiere Pro si otras personas le envían proyectos**, si graba con varias cámaras o si sus títulos y gráficos vienen de After Effects. Shotcut no puede abrir proyectos de Premiere.\n\n**Siga con Final Cut Pro si depende de su línea de tiempo magnética**, de la función multicámara o de la búsqueda de clips. Si quiere un editor gratuito con función multicámara, el manual de Kdenlive explica cómo cambiar de ángulo durante la reproducción, pero no lo hemos probado."
     },
     "rev:shotcut:feedback": {
       "h": "ea11937c59c3",
@@ -57,8 +57,8 @@
       "t": "Shotcut es ideal para quienes hacen sus propios tutoriales, vídeos de gente hablando y películas familiares. Siga con Premiere Pro si otras personas le envían sus proyectos o si usa varias cámaras."
     },
     "rev:shotcut:v.intro": {
-      "h": "0ec9893c4088",
-      "t": "Shotcut es un editor gratuito para **tutoriales, vídeos de personas hablando y películas familiares que terminará usted mismo**. Quédese con Premiere Pro si otras personas le envían proyectos o graba con varias cámaras."
+      "h": "219b75a6d891",
+      "t": "Shotcut es un editor de vídeo gratuito que no incluye algunas de las funciones por las que paga en Premiere Pro. **¿Echaría alguna de menos?** Lo descubrirá con un proyecto largo, una segunda cámara o un título que siga a alguien."
     },
     "rev:shotcut:v.good[0]": {
       "h": "665d6c037cfc",
@@ -663,38 +663,6 @@
     "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
-    },
-    "hl:shotcut[0].text": {
-      "h": "977b5d63b7e2",
-      "t": "No solo fue completamente estable, sino que también ofreció una experiencia de edición excelente a 1080p60fps."
-    },
-    "hl:shotcut[0].source": {
-      "h": "1ec0851f71cc",
-      "t": "Tienda de aplicaciones de Linux, abril de 2026"
-    },
-    "hl:shotcut[1].text": {
-      "h": "8141cd6a6215",
-      "t": "Cuando intentas reproducir un clip con texto o un efecto, la imagen se vuelve borrosa, el audio se distorsiona y la reproducción da tirones, por lo que resulta difícil verla."
-    },
-    "hl:shotcut[1].source": {
-      "h": "1ec0851f71cc",
-      "t": "Tienda de aplicaciones de Linux, abril de 2026"
-    },
-    "hl:shotcut[2].text": {
-      "h": "934da52ea031",
-      "t": "Shotcut funcionó bien en mi Macbook Pro de 2014"
-    },
-    "hl:shotcut[2].source": {
-      "h": "a19bd6d1c9ee",
-      "t": "Hacker News, 2022"
-    },
-    "hl:shotcut[3].text": {
-      "h": "2db9ffb04aa8",
-      "t": "¡Se congela y se cierra con frecuencia!"
-    },
-    "hl:shotcut[3].source": {
-      "h": "7d4eb243f324",
-      "t": "Tienda de aplicaciones de Linux, mayo de 2026"
     },
     "gr:reviews/shotcut:Premiere Pro:Development.s": {
       "h": "0de17dbb2dc9",

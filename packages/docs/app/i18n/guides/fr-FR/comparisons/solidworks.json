@@ -2,15 +2,15 @@
   "units": {
     "alt:solidworks:lead": {
       "h": "a467593a1dcc",
-      "t": "SolidCraft et FreeCAD permettent de concevoir des pièces gratuitement. **Lequel convient à votre atelier** pour modifier un assemblage SOLIDWORKS, imprimer un prototype ou usiner la pièce finale ?"
+      "t": "SolidCraft et FreeCAD vous permettent tous deux de concevoir gratuitement des pièces. **Lequel convient à votre atelier** si vous devez modifier un assemblage SOLIDWORKS, imprimer un prototype ou usiner la pièce finale ?"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
       "t": "Une copie STEP conserve la forme, mais pas l’historique de conception. SolidCraft convient aux pièces que vous comptez imprimer, tandis que FreeCAD va plus loin avec les plans d’atelier et l’usinage."
     },
     "alt:solidworks:orig.intro": {
-      "h": "efe5090f8e90",
-      "t": "SOLIDWORKS Design Standard relie les pièces aux assemblages et aux dessins utilisés en atelier."
+      "h": "6370285ff658",
+      "t": "SOLIDWORKS Design Standard **relie les pièces aux assemblages** et aux plans utilisés en atelier."
     },
     "alt:solidworks:orig.slides[0].alt": {
       "h": "ac0833fe0ed3",
@@ -25,8 +25,8 @@
       "t": "Nécessite l’offre Premium."
     },
     "alt:solidworks:orig.rev.intro": {
-      "h": "6c728802533a",
-      "t": "SOLIDWORKS conserve l’arbre d’esquisses d’une pièce et les contraintes d’assemblage pour les fournisseurs équipés d’une version commerciale compatible, mais sa licence pour ordinateur Windows uniquement est coûteuse."
+      "h": "c015e3c2cde0",
+      "t": "SOLIDWORKS **conserve l’arbre d’esquisse d’une pièce et les contraintes d’assemblage** pour les fournisseurs qui utilisent une version commerciale compatible, mais sa licence pour ordinateur de bureau, réservée à Windows, est chère."
     },
     "alt:solidworks:orig.rev.good[0]": {
       "h": "c460173903f7",
@@ -61,20 +61,20 @@
       "t": "Hacker News, 2026"
     },
     "alt:solidworks:orig.rev.q[1].text": {
-      "h": "2c0d2f03aa57",
-      "t": "J’ai utilisé FreeCad et solidworks pour des projets de loisir. Avec Solidworks, il vous faudra peut-être seulement un quart du temps pour produire des pièces d’une complexité similaire."
+      "h": "e844461cbb16",
+      "t": "SolidWorks peut être très pratique si vous devez déplier des formes pour les découper avec une CNC."
     },
     "alt:solidworks:orig.rev.q[1].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
+      "h": "eb1185922011",
+      "t": "Graphic Design Forum, 14 mars 2026"
     },
     "alt:solidworks:orig.rev.q[2].text": {
-      "h": "a94a23fbd538",
-      "t": "C’est vraiment agaçant quand Solidworks plante et me fait perdre mon travail, ou quand je dois jongler avec les versions de fichiers avec mes collègues."
+      "h": "81aeaa222978",
+      "t": "Solidworks est un système de CAO extrêmement difficile à apprendre."
     },
     "alt:solidworks:orig.rev.q[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
+      "h": "dc4a84613fd5",
+      "t": "Family Woodworking, 13 mars 2026"
     },
     "alt:solidworks:orig.rev.link": {
       "h": "2862330ad1ac",
@@ -105,8 +105,8 @@
       "t": "Offres SOLIDWORKS"
     },
     "alt:solidworks:app:solidcraft.intro": {
-      "h": "2ac0e3ca637e",
-      "t": "SolidCraft est un outil de modélisation gratuit et open source, avec une chronologie des modifications que vous pouvez consulter dans un navigateur."
+      "h": "d65e11ae0ab5",
+      "t": "SolidCraft est un modeleur gratuit et open source avec **un historique des modifications que vous pouvez parcourir** dans un navigateur."
     },
     "alt:solidworks:app:solidcraft.slides[0].alt": {
       "h": "bc379eb6efb9",
@@ -161,12 +161,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:solidworks:app:solidcraft.rev.q[1].text": {
-      "h": "55f15056e6ba",
-      "t": "SolidCraft m’a vraiment sauvé la mise pour mon usage, qui consiste surtout à imprimer en 3D des solutions aux problèmes de la maison."
+      "h": "4afb8e3a20a1",
+      "t": "Modifier des fichiers stl n’est pas facile dans la plupart des logiciels de CAO, mais les options de conversion de solidcraft sont les premières qui rendent cette tâche assez facile."
     },
     "alt:solidworks:app:solidcraft.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "82ba6e847eec",
+      "t": "Family Woodworking, 29 novembre 2026"
     },
     "alt:solidworks:app:solidcraft.rev.q[2].text": {
       "h": "65f706c1050f",
@@ -201,8 +201,8 @@
       "t": "Options d’impression de SolidCraft"
     },
     "alt:solidworks:app:freecad.intro": {
-      "h": "702afa585e8c",
-      "t": "FreeCAD est une application de bureau gratuite et open source qui permet de passer d’une esquisse à un parcours d’outil CNC."
+      "h": "6e3feb1b32f2",
+      "t": "FreeCAD est une application de bureau gratuite et open source qui permet de passer **de l’esquisse à la trajectoire d’outil CNC**."
     },
     "alt:solidworks:app:freecad.slides[0].alt": {
       "h": "8d13b0673c98",
@@ -369,8 +369,8 @@
       "t": "Chronologie propre, imports rigides"
     },
     "alt:solidworks:compat.table.row[1].c[2]": {
-      "h": "6f4f03e971eb",
-      "t": "Son guide des fichiers ne répertorie aucun lecteur natif SOLIDWORKS. Les assemblages importés sont rigides jusqu’à ce que vous les déverrouilliez et ajoutiez des articulations."
+      "h": "592e3384d0ea",
+      "t": "Son guide des formats de fichier ne répertorie aucun lecteur natif SOLIDWORKS. **Les assemblages importés sont rigides au départ** ; vous devez les déverrouiller et ajouter des articulations."
     },
     "alt:solidworks:compat.table.row[2].c[0]": {
       "h": "1a93d356aa60",
@@ -381,8 +381,8 @@
       "t": "17 fichiers sur 20 validés"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "d7777ff00e4c",
-      "t": "Après qu’un script a enregistré puis rouvert 20 fichiers dans six formats avec FreeCAD sous Linux, 17 ont passé les vérifications géométriques. Les deux fichiers IGES se sont ouverts sous forme de surfaces, que nous n’avons donc pas pu modifier comme des pièces solides."
+      "h": "ff2ab8e5e6c9",
+      "t": "Après qu’un script a enregistré puis rouvert 20 fichiers dans six formats avec FreeCAD sous Linux, **17 ont passé les vérifications géométriques**. Les deux fichiers IGES se sont ouverts sous forme de surfaces ; nous n’avons donc pas pu les modifier comme des pièces solides."
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",
@@ -395,6 +395,94 @@
     "alt:solidworks:cred[2].text": {
       "h": "bb0bb6d998f9",
       "t": "Illustration de FreeCAD : utilise l’extension SheetMetal gratuite."
+    },
+    "orig:solidworks:plans": {
+      "h": "544ff8d54128",
+      "t": "**SOLIDWORKS Commercial commence à $2,820 par an** pour un utilisateur aux États-Unis avec Design Standard, hors taxes locales.\n\nProfessional ajoute le rendu photoréaliste pour $3,456 par an. Premium ajoute le routage de câbles pour $4,716 par an.\n\nPour les projets personnels, SOLIDWORKS for Makers coûte $48 par an. SOLIDWORKS Commercial ne peut pas ouvrir les fichiers natifs de Makers.\n\nPrix vérifiés en décembre 2026."
+    },
+    "orig:solidworks:guideLink": {
+      "h": "41705c39216b",
+      "t": "Voir les alternatives gratuites à SOLIDWORKS"
+    },
+    "orig:solidworks:slides[0].alt": {
+      "h": "ac0833fe0ed3",
+      "t": "Un panneau de commande de machine dans SOLIDWORKS, avec ses petites fixations sélectionnées en bleu"
+    },
+    "orig:solidworks:slides[1].alt": {
+      "h": "2c4408c6be0e",
+      "t": "Des câbles acheminés dans un boîtier électronique transparent dans SOLIDWORKS"
+    },
+    "orig:solidworks:slides[1].caption": {
+      "h": "fbb2498de6a7",
+      "t": "Nécessite l’offre Premium."
+    },
+    "orig:solidworks:perf.summary": {
+      "h": "0aa6b1dbffed",
+      "t": "**SolidCraft nous a semblé rapide par rapport à FreeCAD**, surtout à l’ouverture de notre grand modèle. Nous avons pu voir le modèle entier en environ une seconde dans SolidCraft, contre huit secondes dans FreeCAD.\n\nSolidCraft a aussi exporté le modèle environ deux fois plus vite. FreeCAD l’a redimensionné une demi-seconde plus vite, mais a planté une fois pendant cette tâche.\n\nNous avons testé un grand modèle sur un Mac. Nous n’avons pas chronométré SOLIDWORKS, qui fonctionne sous Windows."
+    },
+    "orig:solidworks:perf.scope": {
+      "h": "a691251ea6ff",
+      "t": "Temps médians pour trois tâches avec un modèle de 4,000 pièces, trois essais par tâche · 25 décembre 2026"
+    },
+    "orig:solidworks:perf.method": {
+      "h": "9a01649e6e0b",
+      "t": "Le 25 décembre 2026, nous avons chronométré FreeCAD 26.3.0 et l’application Mac SolidCraft 0.71.0 sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2), avec le même fichier. Chaque application a effectué chaque tâche trois fois ; nous avons retenu le temps intermédiaire. Le chronomètre s’arrête quand l’image ne change plus ou que le fichier est complet. Chaque application bénéficie d’un dixième de seconde par tâche sans pénalité. Une personne a évalué les images d’entraînement sans voir les temps. Après chaque export, nous avons rouvert le fichier et vérifié les 4,000 pièces. Le modèle est un fichier STEP de 32.6 MB avec 4,000 plaques percées identiques, créé par notre propre script. Pour l’ouverture, le chronomètre démarre au dernier clic dans la fenêtre d’importation et s’arrête quand le modèle entier est affiché. Pour le redimensionnement, il additionne les attentes après chaque clic ou touche : jusqu’à l’affichage de l’aperçu agrandi, puis après OK. Dans FreeCAD, il comprend aussi l’attente des champs de mise à l’échelle après confirmation de l’origine. Pour l’export, il démarre au clic sur Save et s’arrête quand le fichier est entièrement écrit. FreeCAD a terminé le redimensionnement environ une demi-seconde plus tôt. L’export a pris 0.7 seconde dans SolidCraft et 1.4 seconde dans FreeCAD. Nous n’avons pas chronométré SOLIDWORKS."
+    },
+    "orig:solidworks:perf.limits": {
+      "h": "549e344e3655",
+      "t": "FreeCAD a planté une fois au cours de quatre essais chronométrés, pendant la deuxième étape du redimensionnement. Nous ne savons pas ce qui a provoqué le plantage. Notre script de test a peut-être joué un rôle. Nous avons écarté cet essai et refait le tour ; seul le nouvel essai compte. Lors d’un essai antérieur non chronométré, FreeCAD a aussi planté quand nous avons cliqué sur OK pour redimensionner un modèle. Lors d’autres essais non chronométrés, macOS a indiqué « FreeCAD a quitté inopinément » après que nous l’avons fermé normalement. Quand nous avions d’abord exporté un fichier, celui-ci était déjà complet. SolidCraft avait effectué une partie de l’export avant le démarrage du chronomètre, pendant que sa fenêtre d’export était ouverte. En ajoutant ce travail pour les deux applications, les notes et l’application la plus rapide pour chaque tâche restent les mêmes (FreeCAD 45.6, SolidCraft 97.5). Si on l’ajoute à une seule des deux applications, FreeCAD obtient entre 40.8 et 47.4, soit toujours un D. Pour deux étapes de l’entraînement de FreeCAD, la personne chargée de l’évaluation a vu l’image terminée avant l’arrêt de notre chronomètre : 0.46 seconde à l’ouverture et 0.16 seconde au redimensionnement. En déduisant ces temps, FreeCAD obtient 43.3 et SolidCraft 96.4. Aucune note alphabétique ne change. SolidCraft continuait d’utiliser environ 14% d’un cœur de processeur pendant l’attente dans sa fenêtre Open. Avant tout essai pris en compte, nous avons relevé la limite de ce type d’activité en arrière-plan pour les deux applications. La position du modèle agrandi diffère : FreeCAD le redimensionne autour de l’origine, SolidCraft autour du centre du modèle. La taille est identique. Nous avons interrompu ou écarté douze autres essais avant la notation, aucun à cause d’un défaut de l’une ou l’autre application."
+    },
+    "orig:solidworks:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Comment nous avons chronométré, et tous les essais"
+    },
+    "orig:solidworks:st:resize-a-part.heading": {
+      "h": "fdd8c7bf05ff",
+      "t": "Pouvez-vous redimensionner une pièce à partir d’une seule dimension sans redessiner les trous ?"
+    },
+    "orig:solidworks:st:resize-a-part.body": {
+      "h": "56e8f549eab2",
+      "t": "Dans FreeCAD sous Linux, oui, une fois l’épaisseur liée à une cellule de feuille de calcul. **À 14, 16 et 22 mm, la poche de notre support et ses deux trous filetés sont restés en place**, mais vous devez toujours modifier la référence de cellule pour chaque taille. Le guide de modélisation de SolidCraft décrit la mise à jour des fonctions dépendantes à partir d’une dimension d’esquisse ; nous ne l’avons pas testée sur cette pièce."
+    },
+    "orig:solidworks:st:resize-a-part.img[0].alt": {
+      "h": "6467d3256200",
+      "t": "L’esquisse de FreeCAD montre en rouge la largeur et la profondeur de la plaque"
+    },
+    "orig:solidworks:st:resize-a-part.img[1].alt": {
+      "h": "d127ddca0c68",
+      "t": "Le support à côté de la feuille de calcul FreeCAD, avec la cellule 22 mm sélectionnée"
+    },
+    "orig:solidworks:st:resize-a-part.img[2].alt": {
+      "h": "c49a0feb9c31",
+      "t": "Vue rapprochée du filetage hélicoïdal à l’intérieur de l’alésage dans FreeCAD"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
+      "h": "63fed8b55d21",
+      "t": "Que faut-il vérifier avant d’envoyer un plan à l’atelier ?"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.body": {
+      "h": "87841f775c1f",
+      "t": "Le plan FreeCAD a conservé les quatre vues et les six cotes dans le PDF. **Vérifiez les valeurs d’exemple de matériau et de tolérance dans le cartouche** avant l’envoi. Il nous restait à ajouter les indications de perçage et la profondeur de la poche. Sur un support distinct, nous avons vérifié le chevauchement de deux pièces. Le croissant bleu indique l’endroit où elles entreraient en collision dans cette position. Nous n’avons pas testé toute l’amplitude de mouvement."
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
+      "h": "26d391c79fd1",
+      "t": "Une feuille A3 dans FreeCAD montrant quatre vues du support et six cotes"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[1].alt": {
+      "h": "85074ccb3de7",
+      "t": "Un croissant bleu à côté du trou central met en évidence la matière commune dans FreeCAD"
+    },
+    "orig:solidworks:st:milling-simulation.heading": {
+      "h": "4121ea486599",
+      "t": "Pouvez-vous vérifier ce qu’une fraise CNC laisse avant de couper le métal ?"
+    },
+    "orig:solidworks:st:milling-simulation.body": {
+      "h": "4be7ffc76f85",
+      "t": "**La fraise virtuelle a laissé deux petits morceaux dans les coins.** FreeCAD nous a permis de les repérer avant de couper le métal. Le programme GRBL couvrait la poche et le bord extérieur, tandis que les trous filetés restaient à faire lors d’une autre opération. FreeCAD a signalé que la machine était absente. Nous n’avons pas vérifié les paramètres de coupe ni exécuté le programme sur une fraiseuse. SolidCraft prévoit l’usinage dans sa feuille de route."
+    },
+    "orig:solidworks:st:milling-simulation.img[0].alt": {
+      "h": "b0f73bb1ab83",
+      "t": "La simulation FreeCAD, avec l’outil soulevé au-dessus de la poche et de fines bandes dans les coins"
     },
     "cmp:solidworks:gridIntro": {
       "h": "6f286b1123b2",
@@ -501,20 +589,20 @@
       "t": "Hacker News, 2026"
     },
     "cmp:solidworks:fb[0].q[1].text": {
-      "h": "2c0d2f03aa57",
-      "t": "J’ai utilisé FreeCad et solidworks pour des projets personnels. Avec Solidworks, il faut peut-être seulement un quart du temps pour produire des pièces d’une complexité similaire."
+      "h": "e844461cbb16",
+      "t": "SolidWorks peut être très pratique si vous devez déplier des formes pour les découper avec une CNC."
     },
     "cmp:solidworks:fb[0].q[1].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
+      "h": "eb1185922011",
+      "t": "Graphic Design Forum, 14 mars 2026"
     },
     "cmp:solidworks:fb[0].q[2].text": {
-      "h": "a94a23fbd538",
-      "t": "C’est vraiment agaçant quand Solidworks plante et me fait perdre mon travail, ou quand je dois m’occuper du versionnage des fichiers avec mes collègues."
+      "h": "81aeaa222978",
+      "t": "Solidworks est un système de CAO extrêmement difficile à apprendre."
     },
     "cmp:solidworks:fb[0].q[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
+      "h": "dc4a84613fd5",
+      "t": "Family Woodworking, 13 mars 2026"
     },
     "cmp:solidworks:fb[1].love": {
       "h": "449d767da81c",
@@ -533,12 +621,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:solidworks:fb[1].q[1].text": {
-      "h": "55f15056e6ba",
-      "t": "SolidCraft a été une bénédiction pour mon usage, surtout pour créer des solutions imprimées en 3D aux problèmes rencontrés à la maison."
+      "h": "4afb8e3a20a1",
+      "t": "Modifier des fichiers stl n’est pas facile dans la plupart des logiciels de CAO, mais les options de conversion de solidcraft sont les premières qui rendent cette tâche assez facile."
     },
     "cmp:solidworks:fb[1].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "82ba6e847eec",
+      "t": "Family Woodworking, 29 novembre 2026"
     },
     "cmp:solidworks:fb[1].q[2].text": {
       "h": "65f706c1050f",
@@ -589,8 +677,8 @@
       "t": "Hacker News, 2025, à propos de la version 1.0"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "1871b17d10b2",
-      "t": "**SolidCraft a fait gagner le plus de temps à l’ouverture d’un grand modèle.** Le modèle entier s’est affiché en environ une seconde, contre huit secondes dans FreeCAD.\n\nSolidCraft a aussi exporté plus vite, tandis que FreeCAD a fini le redimensionnement plus tôt, mais a planté une fois pendant cette opération.\n\nAccordez plus d’importance à la vitesse d’ouverture si vous recevez souvent de grands modèles de fournisseurs. Nous avons chronométré un seul grand modèle ; ne partez donc pas du principe que vous gagnerez autant de temps avec une simple équerre."
+      "h": "0aa6b1dbffed",
+      "t": "**SolidCraft nous a semblé rapide par rapport à FreeCAD**, surtout à l’ouverture de notre grand modèle. Nous avons pu voir le modèle entier en environ une seconde dans SolidCraft, contre huit secondes dans FreeCAD.\n\nSolidCraft a aussi exporté le modèle environ deux fois plus vite. FreeCAD l’a redimensionné une demi-seconde plus vite, mais a planté une fois pendant cette tâche.\n\nNous avons testé un grand modèle sur un Mac. Nous n’avons pas chronométré SOLIDWORKS, qui fonctionne sous Windows."
     },
     "cmp:solidworks:trial.method": {
       "h": "94da5623872d",
@@ -600,13 +688,13 @@
       "h": "9026c8614ae5",
       "t": "SOLIDWORKS ne fonctionne que sous Windows. Nous ne pouvons donc pas le chronométrer sur le même Mac que FreeCAD et SolidCraft."
     },
-    "cmp:solidworks:trial.gn[SolidCraft]": {
+    "cmp:solidworks:trial.dn[SolidCraft]": {
       "h": "5472ff3f4917",
-      "t": "Nous avons chronométré SolidCraft 0.71.0 sur un Mac. La plupart des autres vérifications de cette page s’appuient sur sa documentation 0.69.1."
+      "t": "Nous avons chronométré SolidCraft 0.71.0 sur un Mac. La plupart des autres vérifications de cette page proviennent de sa documentation 0.69.1."
     },
-    "cmp:solidworks:trial.gn[FreeCAD]": {
+    "cmp:solidworks:trial.dn[FreeCAD]": {
       "h": "c050f1eca372",
-      "t": "Nous avons chronométré FreeCAD 26.3.0 sur un Mac. Pour la plupart des autres vérifications de cette page, nous avons utilisé la version 26.3.0 sous Linux."
+      "t": "Nous avons chronométré FreeCAD 26.3.0 sur un Mac. La plupart des autres vérifications de cette page ont été effectuées avec la version 26.3.0 sous Linux."
     },
     "cmp:solidworks:qa[0][0]": {
       "h": "d2de72eaa270",
@@ -677,8 +765,8 @@
       "t": "Test impossible pour le moment"
     },
     "gr:alternatives/solidworks:SOLIDWORKS:Development.s": {
-      "h": "c94f4e22f19e",
-      "t": "Nous n’avons pas pu ouvrir le calendrier des Service Packs de SOLIDWORKS et n’avons trouvé aucune autre liste complète de leurs dates de sortie."
+      "h": "a14ce57ca7fb",
+      "t": "Nous avons trouvé des mises à jour SOLIDWORKS datées pour cinq des douze mois jusqu’à novembre 2026 : février, avril, juillet, septembre et novembre. Nous n’avons pas pu confirmer les sept autres mois ; il n’y a donc pas de note."
     },
     "gr:alternatives/solidworks:SOLIDWORKS:Development.st": {
       "h": "5f1009f86533",
