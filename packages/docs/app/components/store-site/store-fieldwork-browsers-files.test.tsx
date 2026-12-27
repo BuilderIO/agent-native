@@ -227,8 +227,17 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   const recordings =
     storeFieldwork("en-US", "loom")?.additionalTrials?.filter((t) => t.apart) ??
     [];
-  expect(recordings).toHaveLength(2);
-  const [recording, local] = recordings;
+  // oracle-change: Cap and Loom now have their own recording comparison.
+  expect(recordings).toHaveLength(3);
+  const [recording, cap, local] = recordings;
+  assert.isDefined(cap);
+  expect(cap.runs.map((run) => run.tasks.map((task) => task.actions))).toEqual([
+    [1, 2, 2],
+    [1, 2, 2],
+  ]);
+  expect(
+    speedScores(["Cap", "Loom"], cap).map((result) => result?.score.toFixed(2)),
+  ).toEqual(["100.00", "20.94"]);
   assert.isDefined(recording);
   assert.isDefined(local);
   const apps = ["Loom", "Agent-Native Clips"];

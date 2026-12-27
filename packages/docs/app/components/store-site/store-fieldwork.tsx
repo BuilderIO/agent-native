@@ -72,8 +72,8 @@ export type Trial = {
        * number, and a new round keeps its own. A speed grade needs all of them.
        */
       rounds?: number[];
-      /** How many repeated actions each time adds up. One unless the job repeats. */
-      actions?: 1 | 4 | 5 | 7 | 8 | 10 | 20 | 24;
+      /** Number of timed actions in the job. Defaults to one. */
+      actions?: 1 | 2 | 4 | 5 | 7 | 8 | 10 | 20 | 24;
       /** A wait our timer misses in every round. It counts in the grade, and the page shows the measured times. */
       addedMs?: number;
     }[];

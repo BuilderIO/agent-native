@@ -1978,7 +1978,8 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: The two new Mac tests keep the Linux photo and Cap editing grades separate.
     "google-photos":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Ente Photos was tested on Linux, Google Photos and Immich on a Mac. Immich ran in both, and its grade comes from the Mac.",
-    loom: "Speed grades here come from three separate tests, so they can’t all be compared with each other. Agent-Native Clips appears in more than one test; its grade comes from the one with Cap.",
+    // oracle-change: Cap and Loom now have a separate recording comparison.
+    loom: "Loom’s table grade covers recording against Clips. Cap recorded locally, while Loom uploaded the video. Their head-to-head results appear separately.",
     amplitude:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Umami was tested on Linux, Amplitude and PostHog on a Mac. PostHog ran in both, and its grade comes from the Mac.",
     "after-effects":
