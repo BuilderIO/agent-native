@@ -12,7 +12,7 @@ export const svgedit: AppGuide = {
     "SVG-Edit lets you change an icon in your browser or edit its code directly. Even a small repair can mean **preserving every curve and shadow** around the part you change.",
   description:
     "SVG-Edit makes quick work of changing an icon or logo. See where it falls short for original illustrations, Illustrator files and print.",
-  edition: "Tested December 2026 · SVG-Edit 7.5.0",
+  edition: "Reviewed December 2026",
   choice: "A free SVG editor for quick changes to icons and logos",
   reason:
     "Open an icon in your browser and put a wrong color right. There’s nothing to install and no account to make.",
@@ -77,7 +77,7 @@ export const svgedit: AppGuide = {
     gradients: "SVG-Edit offers linear and radial gradients.",
   },
   tradeoff:
-    "SVG-Edit covers shapes, curves, text, layers and gradients. **It can't cut one shape out of another**, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator.",
+    "**SVG-Edit handles small repairs** to shapes, curves, text, layers and gradients. Use VectorCraft or Illustrator if you need to cut one shape out of another, trace a picture or work on several artboards.",
   performance: illustratorPerformance.summary,
   compatibility: {
     heading: "Can SVG-Edit open an Illustrator file?",
@@ -124,15 +124,15 @@ export const svgedit: AppGuide = {
     },
   },
   takeaway:
-    "**Use SVG-Edit for occasional repairs, and avoid depending on it long term while the maintainer looks for a successor.** Choose VectorCraft for new artwork or Illustrator for client files and print.",
+    "**Use SVG-Edit for occasional repairs.** The maintainer is looking for a successor, so avoid depending on it long term.\n\nChoose VectorCraft for new artwork or Illustrator for client files and print.",
   feedback:
-    "Most of the opinions we found on SVG-Edit are about older versions. People call it handy for the occasional drawing. Some find it awkward to use, and one missed tools for combining shapes.",
+    "Most comments cover older versions, which people found handy for occasional drawings. Some found the controls awkward, and one missed tools for combining shapes.",
   method: [
     [
       "Illustrator is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "For the file test, Illustrator exported 21 published drawings as SVG. We opened each SVG in SVG-Edit, checked that it looked right, changed one part, saved it, and checked whether it reopened in Illustrator without a repair prompt, with the edit in place, and looking right. One drawing had already failed, so we didn’t open it in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. We left one drawing out because it is also part of another drawing in the set, leaving 20.",
+      "We used SVG-Edit 7.5.0. Illustrator exported 21 published drawings as SVG. We opened each SVG in SVG-Edit, checked that it looked right, changed one part, saved it, and checked whether it reopened in Illustrator without a repair prompt, with the edit in place, and looking right. One drawing had already failed, so we didn’t open it in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. We left one drawing out because it is also part of another drawing in the set, leaving 20.",
     ],
   ],
   original: "illustrator",
@@ -172,19 +172,19 @@ export const svgedit: AppGuide = {
   questions: [
     [
       "How do I edit one label when SVG-Edit selects the whole drawing?",
-      "Right-click the group and choose Ungroup Elements. Then double-click the label to edit it.",
+      "Right-click the group and choose **Ungroup Elements**. Then double-click the label to edit it.",
       "SVG-Edit’s tool and menu names",
       "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
     ],
     [
       "Will my text look the same in SVG-Edit?",
-      "A missing font changes how the text looks. Outlining logo lettering in Illustrator preserves the shapes, but keep a copy with live text so you can still edit it.",
+      "**A missing font changes how the text looks.** Outlining logo lettering in Illustrator preserves the shapes, but keep a copy with live text so you can still edit it.",
       "Adobe on outlining text",
       "https://helpx.adobe.com/illustrator/desktop/design-with-text/edit-format-text/convert-type-to-outlines-and-set-anti-aliasing.html",
     ],
     [
       "Can SVG-Edit make a PDF for a printer?",
-      "SVG-Edit puts a flat picture of your drawing inside the PDF, so edges can go soft when it’s enlarged. Ask your printer whether that works, or make the PDF in VectorCraft or Illustrator.",
+      "SVG-Edit puts **a flat picture of your drawing** inside the PDF, so edges can go soft when it’s enlarged. Ask your printer whether that works, or make the PDF in VectorCraft or Illustrator.",
       "SVG-Edit’s PDF code",
       "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/packages/svgcanvas/core/svg-exec.js",
     ],
