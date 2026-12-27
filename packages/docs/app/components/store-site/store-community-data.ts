@@ -208,7 +208,6 @@ export function feedbackFinding(
 ):
   | "twoRecent"
   | "threeRecent"
-  | "fiveRecent"
   | "noneFound"
   | "graphvizSearch"
   | "designSearch"
@@ -222,7 +221,6 @@ export function feedbackFinding(
   )
     return "twoRecent";
   if (total === 3 && name === "Compositor") return "threeRecent";
-  if (total === 5 && name === "MAZANOKE") return "fiveRecent";
   if (total === 0 && name === "MaterialCraft") return "noneFound";
   if (total === 0 && name === "Graphviz Online") return "graphvizSearch";
   if (

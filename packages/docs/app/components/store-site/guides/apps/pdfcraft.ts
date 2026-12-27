@@ -19,7 +19,7 @@ export const pdfcraft: AppGuide = {
     "PdfCraft is a free PDF editor for combining files, rearranging pages and filling forms. Changing one word shifted the layout in our test, and hidden text survived redaction.",
   edition:
     "Tested December 2026 · PdfCraft 0.23.2 for Mac, its command-line tool and its web edition",
-  choice: "A free PDF editor that feels like Acrobat",
+  choice: "A free Adobe Acrobat alternative for editing PDFs",
   reason:
     "PdfCraft lets you combine PDFs and rearrange pages for free. Check the result carefully if you change text or remove private details.",
   window: {

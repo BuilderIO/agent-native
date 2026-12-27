@@ -12,8 +12,7 @@ export const openslide: AppGuide = {
   description:
     "Open Slide builds new widescreen decks either by hand in Agent-Native or via Claude Code and Codex in a terminal, without importing existing PowerPoint (.pptx) files.",
   edition: "Reviewed December 2026",
-  choice:
-    "A free slide maker with manual editing in Agent-Native and AI drafting in the terminal",
+  choice: "A free Microsoft PowerPoint alternative for new presentations",
   reason:
     "**Start a widescreen talk from scratch.** Edit by hand in Agent-Native or draft slides with Claude Code or Codex in a terminal.",
   slides: [],
