@@ -168,6 +168,18 @@ export const openaiSkydive: GuideData = {
       "OpenAI, Meet Skydive",
       "https://openai.com/index/meet-skydive/",
     ],
+    [
+      "Can I use the free options without an account or a paid key?",
+      "**Yes, on the local route we tested.** None of the four needed an account, a paid key or a real microphone in our Dec 26, 2026 Linux tests; you bring your own local model, and its time and quality decide what happens next.",
+      "Freefall on GitHub",
+      "https://github.com/walidboulanouar/freefall",
+    ],
+    [
+      "Which computers do they run on?",
+      "**Our tests ran on Linux; the makers list other platforms too.** DeskDive’s maker offers downloads for macOS, Windows and Linux. Check your app’s page for the build and requirements before you download one.",
+      "DeskDive on GitHub",
+      "https://github.com/lymvista/DeskDive",
+    ],
   ],
   takeaway:
     "None of the four free options changed our test cell on Linux with a local model. **We have not run Skydive itself, so nothing here proves it succeeds at this task. If you want a free local setup, expect to bring your own model time and check its first edit yourself.**",
