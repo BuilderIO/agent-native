@@ -192,7 +192,7 @@ const omegaNebula: FileView = {
   source: "https://esahubble.org/projects/fits_liberator/m17data/",
   sourceLabel: "Download the Hubble project",
   result:
-    "Hiding the adjustment on the red exposure turned the warm dust clouds blue in both editors. The two exports differed by no more than six levels per color channel.",
+    "Hiding the adjustment on the red exposure turned the warm dust clouds blue in both editors.",
   credit: works.omegaNebula,
   images: [
     { label: "Original", src: "/store-preview/samples/psd/m17-embedded.webp" },
