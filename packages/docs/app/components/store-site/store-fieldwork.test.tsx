@@ -1558,8 +1558,8 @@ it("keeps the old database timings out of the archive and the guide", () => {
   assert.isDefined(data?.grid);
   // oracle-change: The guide has a new test of drawDB and ChartDB.
   expect(data.trial).toEqual(guideData("dbdiagram-io")?.trial);
-  // oracle-change: Only the new 1,600-table trial supplements the 2,000-table test.
-  expect(data.additionalTrials).toHaveLength(1);
+  // oracle-change: The withdrawn 1,600-table timings must stay out of the guide.
+  expect(data.additionalTrials).toBeUndefined();
   expect(data.additionalTrials).toEqual(
     guideData("dbdiagram-io")?.additionalTrials,
   );
