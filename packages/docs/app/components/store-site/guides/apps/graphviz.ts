@@ -13,11 +13,12 @@ export const graphviz: AppGuide = {
   id: "graphviz",
   name: "Graphviz Online",
   path: "/apps/reviews/graphviz/",
-  title: "Graphviz Online review: Can it replace OmniGraffle?",
+  title:
+    "Graphviz Online review 2027: A free OmniGraffle alternative for network diagrams",
   description:
     "Graphviz Online is a free page that arranges a map of connections from a typed list. Floor plans, wireframes and hand-placed labels are where OmniGraffle differs.",
   edition: "December 2026 · Graphviz Online in a browser",
-  choice: "A free, open-source page that arranges a map of connections for you",
+  choice: "A free OmniGraffle alternative for network diagrams",
   reason:
     "Type the connections as a list and the layout is drawn for you. Moving a label or routing a line by hand is where the typed list stops helping.",
   verdict: {

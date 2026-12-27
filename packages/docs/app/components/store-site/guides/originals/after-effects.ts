@@ -1,3 +1,4 @@
+import { afterEffectsPerformance } from "../after-effects-performance";
 import type { OriginalGuide } from "../types";
 import { works } from "../works";
 
@@ -9,6 +10,7 @@ export const afterEffects: OriginalGuide = {
   plans:
     "After Effects comes with an Adobe subscription, on its own or with the rest of Adobe’s apps. You can’t buy it outright. Adobe’s own plans page has the current price.",
   guideLink: "See every After Effects alternative",
+  performance: afterEffectsPerformance,
   studies: [],
   slides: [
     {

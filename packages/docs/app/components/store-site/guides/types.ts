@@ -227,6 +227,7 @@ export type AppGuide = {
   clip?: StudyClip;
   /** `src` of the original’s close-up to show first. */
   originalLead?: string;
+  hideOriginalGallery?: boolean;
   /** Matched pictures made for this review: the app’s, then the original’s. */
   pairs?: {
     windows: [app: GuideWindow, original: GuideWindow];

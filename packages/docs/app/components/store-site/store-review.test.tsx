@@ -523,3 +523,32 @@ it("says what the original costs once, above the review's price cards", () => {
   expect(markdown.split(plans)).toHaveLength(2);
   expect(markdown).toContain(`## What does it cost?\n\n${plans}\n\n`);
 });
+
+it("shows only the app gallery without a second column when hideOriginalGallery is set", () => {
+  const siteUrl = "https://www.agent-native.com";
+  const found = reviews.find((entry) => entry.id === "mailcraft");
+  assert.isDefined(found);
+  const report = loader({
+    params: { slug: "mailcraft" },
+    request: new Request(siteUrl + found.path),
+  });
+  assert("score" in report);
+  const { questions, ...props } = report;
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[found.path]}>
+        <StoreReview
+          {...props}
+          {...(questions && { questions })}
+          review={{ ...report.review, hideOriginalGallery: true }}
+        />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const section = html.split('id="interface"')[1]?.split("</section>")[0];
+  assert.isDefined(section);
+  expect(section).toContain("MailCraft");
+  expect(section).not.toContain("Microsoft Outlook</h3>");
+  expect(section).not.toContain("notesui-outlook.webp");
+  expect(section).not.toContain("md:grid-cols-2");
+});
