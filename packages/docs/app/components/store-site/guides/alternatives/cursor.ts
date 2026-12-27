@@ -32,7 +32,7 @@ export const cursorAlternatives: AlternativesGuide = {
         "**Cursor’s Tab suggestions are the hardest thing to replace**, and the main drawback is a bill that can grow past the monthly fee.",
       good: [
         "**Tab guesses where you’re going.** One user describes it filling in names across files and adding Python imports with a tap of Tab. Some people who tried leaving missed it.",
-        "**You can take back a bad AI edit.** Cursor’s documentation says it saves a point before each big change, so you can return to it and ask again.",
+        "**You can take back a bad AI edit.** Cursor says it saves a point before each big change, so you can return to it and ask again.",
         "**You can import your VS Code setup.** One click brings over settings, shortcuts and extensions, replacing your current setup. Some Microsoft extensions aren’t available.",
       ],
       bad: [
@@ -67,7 +67,7 @@ export const cursorAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "What changed when Cursor became Grok Build?",
-          a: "**Not much, according to its makers.** The core app works as it did before the rename. We call it Cursor here because that’s the name most people know.",
+          a: "**Not much, Cursor’s makers say.** The core app works as it did before the rename. We call it Cursor here because that’s the name most people know.",
           sources: [
             [
               "The makers’ announcement",
@@ -88,7 +88,7 @@ export const cursorAlternatives: AlternativesGuide = {
         },
         {
           q: "How well do the editor and the agents fit together?",
-          a: "**Well, if you’re happy with two windows.** Cursor’s guide describes a separate agents window, and one developer keeps it open beside the editor on the same project, switching between the two. If you mostly write the code yourself, the editor still looks a lot like VS Code.",
+          a: "**Well, if you’re happy with two windows.** Cursor has a separate agents window, and one developer keeps it open beside the editor on the same project, switching between the two. If you mostly write the code yourself, the editor still looks a lot like VS Code.",
           sources: [
             ["Cursor’s agents window", "https://cursor.com/blog/cursor-3"],
             [
@@ -161,7 +161,7 @@ export const cursorAlternatives: AlternativesGuide = {
           },
           {
             q: "Is hosting it yourself worth the effort?",
-            a: "**It is if you want to code from a tablet or any browser while the work runs on another machine.** The catch is security, because anyone who signs in can run commands on the host. The setup guide recommends keeping the server private and connecting over SSH, or using HTTPS with a password.",
+            a: "**It is if you want to code from a tablet or any browser while the work runs on another machine.** The catch is security, because anyone who signs in can run commands on the host. Keep the server private and connect over SSH, or use HTTPS with a password.",
             sources: [
               [
                 "code-server’s setup guide",
@@ -205,12 +205,12 @@ export const cursorAlternatives: AlternativesGuide = {
           "**Zed is the better pick if you already pay for Claude Code or Codex and want a fast editor around it**, but if you rely on Cursor’s Tab, you may miss it.",
         good: [
           "**People praise how fast it feels.** One person who switched says it doesn’t lag or eat all their memory.",
-          "**Your favorite agent can move in.** Zed’s documentation says Claude Code, Codex and even Cursor’s own agent run in its panel, and you sign in to each with your own account.",
+          "**Your favorite agent can move in.** Zed says Claude Code, Codex and even Cursor’s own agent run in its panel, and you sign in to each with your own account.",
           "**You can use it without any AI.** One setting hides all of it, and what’s left is a tidy code editor.",
         ],
         bad: [
           "**Cursor Tab stays in Cursor.** Zed suggests edits too, but one developer went back to Cursor for the way Tab picks up a change across files.",
-          "**Zed doesn’t supply a cloud machine.** Its guide describes running agents on your computer or one you connect to. Cursor’s cloud agents keep working after you close your laptop. On new individual plans, they start at $30 a month with Premium.",
+          "**Zed doesn’t supply a cloud machine.** Zed says you can run agents on your computer or one you connect to. Cursor’s cloud agents keep working after you close your laptop. On new individual plans, they start at $30 a month with Premium.",
           "**Extensions that add a panel have no place in Zed.** Its own extensions can’t add one, so a database browser or live preview won’t come across.",
         ],
         quotes: [
@@ -231,6 +231,7 @@ export const cursorAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: 'I switched from VSCode to Zed and clicked the "disable AI" button so gd fast. Bliss.',
+            emphasis: "so gd fast. Bliss.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=46499642",
           },
@@ -273,7 +274,7 @@ export const cursorAlternatives: AlternativesGuide = {
     heading: "Can you bring your setup and extensions with you?",
     table: {
       takeaway:
-        "Check extensions in Open VSX first, and keep the old editor until your tools match.",
+        "**Check extensions in Open VSX first,** and keep the old editor until your tools match.",
       columns: ["Settings and shortcuts", "Extensions", "What to expect"],
       rows: [
         {

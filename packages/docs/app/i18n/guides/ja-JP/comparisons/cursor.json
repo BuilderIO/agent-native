@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "251a3dc2d2e2",
-      "t": "Cursor を離れたら、コーディングエージェントと毎日使うショートカットを保持できますか？Grok Build と呼ばれるようになった Cursor を、無料でオープンソースのエディター2つ、**VS Code (OSS)** と **Zed** と比較しました。"
+      "h": "914d43079785",
+      "t": "Cursorを離れても、**コーディングエージェントと毎日使うショートカットをそのまま使えるでしょうか？** Cursor（現在の名称は Grok Build）と、無料のオープンソースエディターである VS Code (OSS) と Zed を比較しました。"
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",
@@ -25,8 +25,8 @@
       "t": "Cursor でエージェントの変更をレビューしています。"
     },
     "alt:cursor:orig.rev.intro": {
-      "h": "f30dd5de8c56",
-      "t": "**Cursor の Tab 提案は置き換えるのが最も難しいもので、主な欠点は月額料金を超えて増える可能性がある請求です。**"
+      "h": "93d260338750",
+      "t": "**Cursor の Tab 補完は、ほかのツールで置き換えるのが最も難しい機能です。** 主なデメリットは、月額料金を超える請求が発生する可能性があることです。"
     },
     "alt:cursor:orig.rev.good[0]": {
       "h": "3dc624770b68",
@@ -133,8 +133,8 @@
       "t": "**VS Code (OSS) は Cursor の VS Code のルーツを共有します。** Agent-Native 版では、mod でレイアウトを変えたりタブを横に移動したりできます。"
     },
     "alt:cursor:app:code-server.rev.intro": {
-      "h": "ce37e8bac4f4",
-      "t": "**VS Code (OSS) は手と拡張機能にとって最も簡単な移動ですが、Cursor のものを期待するより、自分の AI ツールを追加する計画を立ててください。**"
+      "h": "de35fd2ec8f1",
+      "t": "**操作感と拡張機能をそのまま引き継ぎやすいのは VS Code (OSS) です。** Cursor の AI 機能を期待するのではなく、自分で AI ツールを追加することを考えておきましょう。"
     },
     "alt:cursor:app:code-server.rev.good[0]": {
       "h": "05a5d296bcb5",
@@ -253,8 +253,8 @@
       "t": "Zed でのマージ競合。"
     },
     "alt:cursor:app:zed.rev.intro": {
-      "h": "e2059b005806",
-      "t": "**すでに Claude Code や Codex に料金を払っており、その周りに速いエディターが欲しい場合は Zed がより良い選択ですが、Cursor の Tab に頼っている場合は恋しくなる場合があります。**"
+      "h": "09f24306159d",
+      "t": "**すでに Claude Code や Codex に料金を払っていて、それを使う高速なエディターが欲しいなら、Zed がおすすめです。** Cursor の Tab 補完をよく使う場合は、物足りなく感じるかもしれません。"
     },
     "alt:cursor:app:zed.rev.good[0]": {
       "h": "7d97d6da6575",
@@ -401,12 +401,100 @@
       "t": "VS Code 拡張機能は動作しません"
     },
     "alt:cursor:compat.table.row[1].c[2]": {
-      "h": "361ae7465fb0",
-      "t": "Zed のカタログは独自であり、拡張機能はカスタムパネルを追加できないため、一部の VS Code 拡張機能はそれ向けにまったく再構築できません。"
+      "h": "73285fd54fb9",
+      "t": "Zed のカタログは独自のもので、拡張機能からカスタムパネルを追加できません。そのため、**一部の VS Code 拡張機能は Zed では再現できません**。"
+    },
+    "orig:cursor:plans": {
+      "h": "40f902672f8b",
+      "t": "Cursor には利用制限付きの無料プランがあります。新しい個人向けプランでは、クラウドエージェントは Premium で月額 $30 から利用できます。Cursor のエージェントでサードパーティ製モデルを使う場合は、追加料金がかかります。2026年12月時点で確認。"
+    },
+    "orig:cursor:guideLink": {
+      "h": "eb9c4c28917c",
+      "t": "Cursor の代替アプリを比較"
+    },
+    "orig:cursor:slides[0].alt": {
+      "h": "22c6bc7eccec",
+      "t": "エージェントの一覧、チャット、変更されたファイルが表示された Cursor。"
+    },
+    "orig:cursor:slides[1].alt": {
+      "h": "a79ec9e507c6",
+      "t": "Cursor で開いたコードファイル。"
+    },
+    "orig:cursor:slides[2].alt": {
+      "h": "55b2fc7d50cb",
+      "t": "Cursor でエージェントの変更内容を確認している画面。"
+    },
+    "orig:cursor:ch[0].fit": {
+      "h": "57478d024f27",
+      "t": "エージェントを主に使いたい場合、デスクトップアプリでもターミナルでも"
+    },
+    "orig:cursor:st:agents.heading": {
+      "h": "279b44d2ab4b",
+      "t": "エージェント"
+    },
+    "orig:cursor:st:agents.body": {
+      "h": "5f1ef74ed1e7",
+      "t": "Cursor では、エージェント、チャット、変更内容を1つのウィンドウで確認できます。Zed では、エージェントとコードを並べて表示できます。"
+    },
+    "orig:cursor:st:agents.img[0].alt": {
+      "h": "da49ed6e773f",
+      "t": "Cursor のエージェント。"
+    },
+    "orig:cursor:st:agents.img[1].alt": {
+      "h": "62009340a0ed",
+      "t": "Zed のエージェント。"
+    },
+    "orig:cursor:st:agents.credit[0]": {
+      "h": "2c014f8f8986",
+      "t": "Cursor"
+    },
+    "orig:cursor:st:agents.credit[1]": {
+      "h": "a90e4dc68558",
+      "t": "Zed"
+    },
+    "orig:cursor:st:reviewing-changes.heading": {
+      "h": "5c07a12954c0",
+      "t": "変更内容の確認"
+    },
+    "orig:cursor:st:reviewing-changes.body": {
+      "h": "62ba3e02fb96",
+      "t": "Cursor では、変更内容がコミットボタンの下に表示されます。Zed では、README と TypeScript ファイルの変更が、1つのスクロール画面にまとめて表示されます。"
+    },
+    "orig:cursor:st:reviewing-changes.img[0].alt": {
+      "h": "6e38d4647aec",
+      "t": "Cursor で変更内容を確認している画面。"
+    },
+    "orig:cursor:st:reviewing-changes.img[1].alt": {
+      "h": "99a6a61d621d",
+      "t": "Zed で変更内容を確認している画面。"
+    },
+    "orig:cursor:st:reviewing-changes.credit[0]": {
+      "h": "2c014f8f8986",
+      "t": "Cursor"
+    },
+    "orig:cursor:st:writing-code.heading": {
+      "h": "b11d78ed4924",
+      "t": "コードを書く"
+    },
+    "orig:cursor:st:writing-code.body": {
+      "h": "a08e3e5c9c48",
+      "t": "Cursor のエディターは VS Code によく似ていて、周囲の表示が少なめです。"
+    },
+    "orig:cursor:st:writing-code.img[0].alt": {
+      "h": "736fa70a0be3",
+      "t": "Cursor のコードファイル。"
+    },
+    "orig:cursor:st:writing-code.img[1].alt": {
+      "h": "de2f5eb929c4",
+      "t": "Zed のコードファイル。"
+    },
+    "orig:cursor:st:writing-code.credit[0]": {
+      "h": "2c014f8f8986",
+      "t": "Cursor"
     },
     "cmp:cursor:gridIntro": {
-      "h": "44c80848e80e",
-      "t": "**Cursor ではページの一部をクリックし、そのエージェントに変更するよう求められます。** その Tab 提案が、ある人々が使い続ける理由です。**Zed ではエージェントを選べます**が、ノートブックやテストには弱めです。VS Code (OSS) については、Get が Agent-Native 内に code-server 4.150.0 をインストールします。それに Copilot が含まれるか確認できませんでした。"
+      "h": "01baed81e8a9",
+      "t": "**Cursor では、ページの一部をクリックして、エージェントに変更を依頼できます。** Tab 補完があるため、使い続ける人もいます。\n\n**Zed ではエージェントを選べます**が、ノートブックやテストの機能は少なめです。VS Code (OSS) に Copilot が含まれているかどうかは確認できませんでした。"
     },
     "cmp:cursor:takeaway": {
       "h": "4369f4935b2e",

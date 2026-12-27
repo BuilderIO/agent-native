@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "1bfdeca4eef2",
-      "t": "**يناسب GridCraft وLibreOffice Calc جداول البيانات التي تحتفظ بها على جهازك.** استخدم Google Sheets إذا كنت بحاجة إلى ميزانيات مشتركة أو تحديثات مباشرة من ملفات أخرى أو إلى إمكانية تراجع الفريق عن التغييرات."
+      "h": "bf543fae3f5d",
+      "t": "يتشارك فريقك ميزانية تستمد الأسعار من جدول بيانات آخر. إذا نقلتها من Google Sheets، **فهل ستظل الأرقام تتحدّث للجميع**؟"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -173,12 +173,12 @@
       "t": "**لا يوجد سجل إصدارات يمكنك الرجوع إليه.** احفظ نسخة قبل إجراء تغييرات كبيرة لتتمكن من استعادة ما سبق."
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "استخدمت gridcraft وكان مناسبًا لاحتياجاتي بشكل مذهل."
+      "h": "783e323325be",
+      "t": "تطبيق سريع جدًا، أفضل بكثير من LibreOffice"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News، 2026"
+      "h": "3b4cf2f27654",
+      "t": "مراجعات متجر تطبيقات Linux، 2026"
     },
     "alt:google-sheets:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -461,8 +461,8 @@
       "t": "لا يتوفر التحرير المباشر"
     },
     "alt:google-sheets:compat.table.row[0].c[2]": {
-      "h": "918faa1453a9",
-      "t": "أعِد كتابة الصيغ التي يجب أن تتحدث تلقائيًا. احتفظت QUERY وARRAYFORMULA وSPLIT بالنتائج القديمة بعد تغيير قيمة. أعطت FILTER بشرطين إجماليًا خاطئًا دون تنبيه. وأصدرت SORT خطأ عند الفرز من الأعلى إلى الأدنى."
+      "h": "f6b2ad3fe9ac",
+      "t": "أعِد كتابة الصيغ التي يجب أن تتحدّث. احتفظت QUERY وARRAYFORMULA وSPLIT بالنتائج القديمة بعد تغيير إحدى القيم. وقد أعطت FILTER بشرطين **إجماليًا خاطئًا دون أي تحذير**. وأظهرت SORT خطأً عند الترتيب من الأعلى إلى الأدنى."
     },
     "alt:google-sheets:compat.table.row[1].c[0]": {
       "h": "f743ef6fa94d",
@@ -485,8 +485,8 @@
       "t": "ملف مشترك، مع حفظ التغييرات"
     },
     "alt:google-sheets:compat.table.row[2].c[2]": {
-      "h": "d65294150c3f",
-      "t": "في Google Sheets، نزّل جدول البيانات بصيغة Microsoft Excel، ثم افتح ملف .xlsx في Calc. تظل المشاركة وسجل الإصدارات وApps Script مرتبطة بالنسخة الأصلية في Google، لذا تحقّق من الإجماليات ومن نسخة محفوظة."
+      "h": "843c443beda2",
+      "t": "في Google Sheets، نزّل جدول البيانات بصيغة Microsoft Excel، ثم افتح ملف .xlsx في Calc. **تظل المشاركة وسجل الإصدارات وApps Script مرتبطة بملف Google الأصلي**، لذا تحقّق من الإجماليات ومن نسخة محفوظة."
     },
     "alt:google-sheets:cred[0].text": {
       "h": "cc5f9137f98e",
@@ -496,13 +496,49 @@
       "h": "ca0584aff9a2",
       "t": "قالب Excel: Microsoft"
     },
+    "orig:google-sheets:plans": {
+      "h": "23ff96ea8310",
+      "t": "**لا تدفع مقابل Google Sheets في المنزل**."
+    },
+    "orig:google-sheets:guideLink": {
+      "h": "d828e1b292c5",
+      "t": "قارن بدائل Google Sheets"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.heading": {
+      "h": "80d3ab605b17",
+      "t": "هل يمكنني الوثوق بنتيجة البحث عن السعر؟"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.body": {
+      "h": "2bd1d5bb057b",
+      "t": "**أظهر GridCraft وExcel السعر نفسه باستخدام XLOOKUP في قائمة صغيرة.** قارنا تطبيقات Mac، لذا تحقّق من بعض الأسعار في الملف الذي نزّلته قبل استخدامه للطلبات."
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[0].alt": {
+      "h": "c5526e476491",
+      "t": "صيغة XLOOKUP في GridCraft للعثور على سعر ذراع شاشة في قائمة قصيرة"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[1].alt": {
+      "h": "6f2d0662ca73",
+      "t": "صيغة XLOOKUP نفسها في Microsoft Excel، مع النتيجة نفسها"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "المصدر: "
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[1]": {
+      "h": "1172f0e1e957",
+      "t": "قائمة الدوال في GridCraft"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "cmp:google-sheets:gridIntro": {
       "h": "2cca75cea4c7",
       "t": "تدعم التطبيقات الأربعة الصيغ والترتيب والتصفية. إذا كنت تعمل مع آخرين، **يعرض Google Sheets التغييرات أثناء الكتابة.** يجمع LibreOffice Calc التعديلات عند حفظ ملف مشترك."
     },
     "cmp:google-sheets:takeaway": {
-      "h": "2cbbe36a334f",
-      "t": "جرّب GridCraft أو Calc إذا كنت تدير الملف وحدك. **استخدم Sheets للروابط المشتركة والأذونات وسجل الإصدارات.**"
+      "h": "0d5c5f7fccd2",
+      "t": "جرّب GridCraft أو LibreOffice Calc لجدول بيانات تديره على جهازك. **استخدم Google Sheets للروابط المشتركة والأذونات وسجل الإصدارات.**\n\nاحتفظ بميزانية مشتركة في Sheets إذا كانت تعتمد على IMPORTRANGE لتحديث الأسعار أو الإجماليات من ملف آخر."
     },
     "cmp:google-sheets:method": {
       "h": "31dbfa37df12",
@@ -597,12 +633,12 @@
       "t": "**ميزات Excel غير المتوفرة حتى الآن** وخطوط لا تظهر في القائمة. ويقول بعضهم إن الملفات الكبيرة تتأخر أو تجمّد النافذة. وفقد أحد الأشخاص عمله."
     },
     "cmp:google-sheets:fb[1].q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "استخدمت GridCraft وكان مناسبًا لاحتياجاتي بشكل رائع."
+      "h": "783e323325be",
+      "t": "تطبيق سريع جدًا، أفضل بكثير من LibreOffice"
     },
     "cmp:google-sheets:fb[1].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News، 2026"
+      "h": "3b4cf2f27654",
+      "t": "مراجعات متجر تطبيقات Linux، 2026"
     },
     "cmp:google-sheets:fb[2].love": {
       "h": "885598f6cf7b",

@@ -26,9 +26,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   t3: [
     "T3 Code keeps your coding agent’s conversation beside the project files and Git changes. You can follow a change as the agent works and check how the result compares with your request.",
-    "Describe a bug, trace it through the project files beside the agent’s explanation, then review its fix before you commit. **You can also answer an agent from your phone.**",
-    "T3 Code is still in beta, and while the desktop app is free, agent subscriptions are separate. There’s no hosted version, so agents stop when your computer does.",
-    "Two agents can edit the same files by default. To keep them apart, give each job its own copy of the project.",
+    "Describe a bug and trace it through the project files beside the agent’s explanation. Review its fix before you commit, or **answer an agent from your phone**.",
+    "T3 Code is still in beta. The desktop app is free, while agent subscriptions are separate.",
+    "There’s no hosted version, so agents stop when your computer does. Two agents can edit the same files by default, so give each job its own copy of the project.",
   ],
   appflowy: [
     "AppFlowy gives you **project pages, boards and calendars on your own computer**. You can start offline without an account or a server.",
@@ -36,8 +36,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Check dates after a CSV import because they can shift a day early on a Mac set to US Pacific time. Forms and timelines need an account, and timelines in AppFlowy’s cloud also need Pro.",
   ],
   opencode: [
-    "OpenCode is a coding agent that lets you point a folder at your own AI provider and follow the work in resumable sessions. **Different helpers can run different models, including a local model or free models to start.**",
-    "Before starting a job, check your project instructions: if a folder has both CLAUDE.md and AGENTS.md, OpenCode uses AGENTS.md first. Overlapping permission rules follow the last match, so set separate rules for file edits and shell commands if you want to approve both.",
+    "OpenCode is a coding agent that lets you bring your own AI provider. Point it at a folder and follow the work in resumable sessions, where **different helpers can run local, free or hosted models**.",
+    "Check your project instructions before starting a job. If a folder has both CLAUDE.md and AGENTS.md, OpenCode uses AGENTS.md first.",
+    "When permission rules overlap, the last match wins. Set separate rules for file edits and shell commands if you want to approve both.",
     "Start with a small change, especially if you use a local model. Some developers say those can stall halfway through a job.",
   ],
   drawdb: [
@@ -49,7 +50,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Zen is a free browser built on Firefox that keeps each project’s tabs in its own workspace. **Put a reference beside your draft in Split View, with up to four pages in one window**, or open a link in Glance for a quick look without losing your place.",
     "Zen offers to install the full uBlock Origin during setup, preselected when available. Each workspace can have its own container, so work and personal sign-ins stay apart while the spaces share your history and extensions.",
     "Zen uses Firefox add-ons instead of Chrome extensions. There’s no Zen phone app, though Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account.",
-    "Protected streaming sites can have trouble playing video in Zen.",
+    "Protected streaming sites had trouble playing video in Zen. Newer versions include a fix, which we haven’t tested.",
   ],
   dbeaver: [
     "DBeaver Community is a free, open-source SQL editor for **working with several databases in one window**. You can browse tables, run queries and move data between PostgreSQL, MySQL, SQLite and other databases.",
@@ -64,12 +65,14 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   clips: [
     "Agent-Native Clips is a free, open-source screen recorder for walkthroughs, demos and feedback. Record your screen, send a link, and **teammates can watch when it suits them**.",
     "If a customer can’t find a setting, record yourself opening it, trim the slow start and send the page. They can react or comment at the exact moment they got lost.",
-    "Clips is in beta, you connect your own video storage, and new recordings are public by default so change that setting before sharing anything private. On Linux, Clips can’t capture the computer’s own sound.",
+    "Clips is in beta, and you connect your own video storage. New recordings are public by default, so change that setting before sharing anything private.",
+    "On Linux, Clips can’t capture the computer’s own sound.",
   ],
   effectcraft: [
     "EffectCraft is a free, open-source app for motion graphics and visual effects. Stack video, artwork and type in layers, then **use keyframes to decide when each one moves**.",
     "Try an opening title for your channel. Slide the name in, let the logo follow half a second later and use the Graph Editor to ease both to a gentle stop.",
-    "EffectCraft is in alpha and isn’t recommended for client work yet, and After Effects plug-ins and .ffx presets won’t run. If H.264 export fails, choose ProRes instead.",
+    "EffectCraft is in alpha and isn’t recommended for client work yet. After Effects plug-ins and .ffx presets won’t run.",
+    "H.264 export can fail. Choose ProRes if that happens.",
   ],
   filmcraft: [
     "FilmCraft is a free, open-source video editor with your source clip, your cut and the timeline all in view. If you’ve used Premiere Pro, **the layout and trim tools should look familiar**.",

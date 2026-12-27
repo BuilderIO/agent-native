@@ -7,7 +7,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
   slug: "pixelmator",
   lead: "A free editor might cover your next poster or photo retouch. **What happens to the projects you’ve already saved in Pixelmator Pro?**",
   overview:
-    "Neither alternative opened our Pixelmator Pro files. Keep the originals and check the text and colors in any Photoshop copies you make.",
+    "Compositor keeps the simple Mac feel for touch-ups and posters, while PhotoCraft brings Photoshop-style panels to Mac, Windows and Linux.",
   original: {
     intro:
       "Pixelmator Pro combines photo editing, cutouts and poster design in a **simple Mac workspace**.",
@@ -48,9 +48,10 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       },
     ],
     review: {
-      intro: "",
+      intro:
+        "**Pixelmator Pro blends photo editing, cutouts and poster templates** in one Mac app you can buy once or rent through Apple Creator Studio.",
       good: [
-        "**The subscription app handled fine detail well.** It kept most of the owl’s feathers, and it came closest to removing a bus cleanly, though it left a second pile of rocks.",
+        "**Cutouts and cleanup hold up well.** The subscription app kept most of an owl’s fine feathers and came closest to removing a bus cleanly, though it left a second pile of rocks.",
         "**Start with a poster or social media template.** Selecting a title brings up its font, size and spacing.",
         "**Enlarge a photo before printing.** In the subscription app, Super Resolution tripled the width and height of a small photo, sharpening branches but smoothing the rock.",
         "**You can still pay once.** The $49.99 Mac app has no monthly fee, so you can keep editing without a subscription.",
@@ -125,7 +126,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "If you liked Pixelmator Pro because it left you alone with the picture, Compositor is the closer feel.",
+          "**If you liked Pixelmator Pro because it left you alone with the picture, Compositor is the closer feel.**",
         good: [
           "**There's little to learn.** The options above the canvas change with the tool, so you aren't digging through panels.",
           "Use Warp to **bend a layer for free**.",
@@ -196,7 +197,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
     },
     photocraft: {
       intro:
-        "**PhotoCraft’s Photoshop-style panels suit layered work**. Developers can inspect documents over MCP using its separate command-line app.",
+        "**PhotoCraft’s Photoshop-style panels suit layered work.** Developers can inspect documents over MCP using its separate command-line app.",
       unique:
         "In **PhotoCraft’s Mac app**, we changed the city name on a poster and saved a PSD. The text was still editable in Photoshop.",
       good: "PhotoCraft can edit in CMYK for print and run recorded steps over a folder of images. It also has a pen tool for logos and **runs on older Intel Macs**.",
@@ -212,7 +213,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "PhotoCraft’s panels will look familiar if you use Photoshop. We checked poster edits and cutouts on the Mac, while Get installs the web app.",
+          "**PhotoCraft’s panels will look familiar if you use Photoshop.** Poster edits and cutouts were checked in the Mac app, while Get installs the web edition.",
         good: [
           "**You can send editable type back to Photoshop.** We changed a city name in PhotoCraft and could still edit it in the PSD in Photoshop.",
           "You can **edit in CMYK for print** and record steps to run on a folder. Some Photoshop actions won’t load fully.",
@@ -238,6 +239,13 @@ export const pixelmatorAlternatives: AlternativesGuide = {
             emphasis: "it does everything I need",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50709710",
+          },
+          {
+            kind: "bad",
+            text: "PhotoCraft is very unstable and closes unexpectedly while I work. It happens most often when I select two layers and merge them.",
+            emphasis: "closes unexpectedly while I work",
+            source: "GitHub, 2026",
+            url: "https://github.com/storytold/photocraft/issues/24150",
           },
         ],
         questions: [
@@ -291,7 +299,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "0 of 10 opened" },
             { status: "partial", text: "10 of 19 passed in 1.9.5" },
-            "Compositor 2.1.1 couldn’t read any of the 10 PXD files. All ten PSDs that passed in 1.9.5 **came back less editable**. We haven’t repeated that test in 2.1.1.",
+            "**Compositor couldn’t open any of the 10 PXD files.** Export a PSD copy from Pixelmator Pro instead, though all ten PSDs that passed in 1.9.5 came back less editable (untested in 2.1.1).",
           ],
         },
         {
@@ -299,14 +307,14 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "0 of 10 opened" },
             { status: "partial", text: "16 of 19 passed (web edition)" },
-            "PhotoCraft couldn’t read any of our 10 PXD files. We checked the PSD templates separately from the poster we edited on the Mac.",
+            "**PhotoCraft couldn’t open any of the 10 PXD files.** Move work through a PSD copy, and check layered templates before relying on them.",
           ],
         },
       ],
       caption:
         "PSD counts are from our Photoshop template test. Pixelmator Pro opened our seven-layer poster with text, mask and Curves separate; we did not edit it or save a copy to try in Photoshop.",
     },
-    body: "Read Compositor’s import list before you open a PSD. It tells you what will change or be left out. In our template its Smart Objects became ordinary pictures, so you can move them but lose the link to the originals.",
+    body: "**Keep Pixelmator Pro around for old .pxd projects**, since neither free app opens them. Read Compositor’s import list before opening a PSD, because Smart Objects become ordinary pictures and lose their link to the originals.",
     evidence: {
       label: "Our poster in Pixelmator Pro",
       href: "https://www.agent-native.com/store-preview/guides/pixelmator/layers-pixelmator-5.webp",

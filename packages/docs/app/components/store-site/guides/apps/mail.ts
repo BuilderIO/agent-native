@@ -37,8 +37,6 @@ export const mail: AppGuide = {
       caption: "Shown with our Unanswered questions mod.",
     },
   ],
-  originalLead:
-    "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
   headline: "What does Agent-Native Mail look like?",
   body: "**It will feel like a quieter Gmail: one line per conversation, in the account you already have.** The optional Priority Inbox mod is designed to group messages by importance.\n\nIf you’d prefer to read a message alongside the list, Gmail already has that option.",
   result:
@@ -135,7 +133,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "missed-questions",
       heading: "Can it catch a question I forgot to answer?",
-      body: "**The Unanswered questions mod is designed to spot gaps in a draft.** Imagine someone asks how much a job will cost, when it will be ready and who signs off.\n\nYou give a price and a date.\n\nThe missing answer is a name.\n\nOur published example shows the mod pointing out an unanswered question. We haven’t tested it on real mail, so compare an important reply with the original before you send it.",
+      body: "**The Unanswered questions mod is designed to spot gaps in a draft.** Imagine someone asks how much a job will cost, when it will be ready and who signs off.\n\nYou give a price and a date, and the missing answer is a name. Our published example shows the mod pointing out that unanswered question.\n\nWe haven’t tested it on real mail, so compare an important reply with the original before you send it.",
       images: [
         {
           label: "Agent-Native Mail with the Unanswered questions mod",
@@ -150,7 +148,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "reading-pane",
       heading: "Can I read mail beside the list?",
-      body: "**Yes, and Gmail can already do it.** Turn on the reading pane in Gmail’s Inbox settings if that’s all you need.\n\nIn our published example, the optional Split Reading Pane mod keeps Agent-Native Mail’s inbox on the left and opens a conversation on the right. The sender and subject take up two short lines in the list.\n\nWe haven’t tried the mod.",
+      body: "**Yes, and Gmail can already do it.** Turn on the reading pane in Gmail’s Inbox settings if that’s all you need.\n\nThe optional Split Reading Pane mod keeps the inbox on the left and opens a conversation on the right. The sender and subject take up two short lines in the list, and we haven’t tried the mod.",
       images: [
         {
           label: "Agent-Native Mail with the Split Reading Pane mod",

@@ -1,20 +1,20 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "d752135c8237",
-      "t": "**Visioへの有料エクスポート**が必要な場合や、作り直す余裕のない図がある場合は Lucidchart を使い続けましょう。新しい作業には、描き方に合った無料エディターを選びましょう。"
+      "h": "dded5a4af20e",
+      "t": "チームのスケッチが、クライアントがVisioで編集したい図になることがあります。描き直さずに**無料エディターでどこまでできる**でしょうか？"
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",
       "t": "グループでのスケッチには Excalidraw が向いています。コードで管理できるテキストから図を作るなら Mermaid Live Editor が便利です。データベースのテーブルには drawDB、クライアントに送る正式な図には draw.io を選びましょう。"
     },
     "alt:lucidchart:orig.intro": {
-      "h": "fbc0c9dfda71",
-      "t": "Lucidchart は、ほぼあらゆる種類の洗練された図を作成できる、チーム向けの Web アプリです。"
+      "h": "79cd20d336ea",
+      "t": "Lucidchartなら、ブラウザー上で**正式な図形とリアルタイム編集**をチームで利用できます。Visio形式で書き出すには有料プランが必要です。"
     },
     "alt:lucidchart:orig.rev.intro": {
-      "h": "33b8950fdd71",
-      "t": "Lucidchart は、正式なアイコンセットやチームでのリアルタイム編集に対応した、洗練された万能ツールです。ただし、ここで紹介する情報はすべて Lucid の公式ページとユーザーの声に基づいています。"
+      "h": "208d8f497f95",
+      "t": "Lucidchartは、**正式なアイコンパックとチームでのリアルタイム編集**を備えた、洗練された万能ツールです。ただし、ここで紹介する情報はすべてLucidの公式ページとユーザーの声に基づいています。"
     },
     "alt:lucidchart:orig.rev.good[0]": {
       "h": "40a8d8e1bcbf",
@@ -113,8 +113,8 @@
       "t": "Lucidchart の使い方ガイド"
     },
     "alt:lucidchart:app:excalidraw.intro": {
-      "h": "6308c2b6548a",
-      "t": "Excalidraw は、プロセスを一緒にスケッチできる無料のブラウザホワイトボードです。"
+      "h": "d194db1d7614",
+      "t": "Excalidrawは、**一緒にプロセスをスケッチする**のに使える無料のブラウザー対応ホワイトボードです。"
     },
     "alt:lucidchart:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -169,12 +169,12 @@
       "t": "Hacker News、2026年"
     },
     "alt:lucidchart:app:excalidraw.rev.q[1].text": {
-      "h": "bca7e4bb8847",
-      "t": "Excalidraw なら、十分に満足できるデザインに仕上げられます。"
+      "h": "17507e468d6e",
+      "t": "私はデジタルボードをよく使い分けますが、Excalidrawは手早く使える定番ツールです。"
     },
     "alt:lucidchart:app:excalidraw.rev.q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News、2025年"
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk、2025年"
     },
     "alt:lucidchart:app:excalidraw.rev.q[2].text": {
       "h": "8e545af6db08",
@@ -233,8 +233,8 @@
       "t": "Excalidraw のプラン"
     },
     "alt:lucidchart:app:mermaid.intro": {
-      "h": "d34fa0a3dae2",
-      "t": "Mermaid Live Editor は、頻繁に更新する図に向いています。テキストを編集すると、無料エディターが図の配置を自動で整えます。"
+      "h": "0a3dd2e030ff",
+      "t": "Mermaid Live Editorは、**頻繁に更新する図**に向いています。テキストを編集すると、無料エディターが図を自動で配置し直します。"
     },
     "alt:lucidchart:app:mermaid.slides[0].alt": {
       "h": "004050f73a27",
@@ -345,8 +345,8 @@
       "t": "Lucid のプラン"
     },
     "alt:lucidchart:app:drawdb.intro": {
-      "h": "d53ce33f24c1",
-      "t": "データベースのテーブルを配置し、SQL を無料で生成するなら drawDB を選びましょう。"
+      "h": "d9a8f882cd51",
+      "t": "データベースのテーブルを**配置してSQLを生成する**なら、drawDBを無料で使えます。"
     },
     "alt:lucidchart:app:drawdb.slides[0].alt": {
       "h": "7011cd84bfa8",
@@ -457,8 +457,8 @@
       "t": "drawDB の料金とよくある質問"
     },
     "alt:lucidchart:app:drawio.intro": {
-      "h": "6b60041bebba",
-      "t": "正式な図を作るなら、draw.io の無料テンプレートと図形ライブラリを使いましょう。Lucidchart から作業を移す場合は、VSDX 形式のコピーを試してください。"
+      "h": "3d2c3b1f8440",
+      "t": "draw.ioには、正式な図の作成に使える**無料のテンプレートと図形ライブラリ**があります。Lucidchartから作業を移す場合は、VSDX形式のコピーを試してみてください。"
     },
     "alt:lucidchart:app:drawio.rev.intro": {
       "h": "7a4f955f77ac",
@@ -597,8 +597,8 @@
       "t": "SQL ファイルを読み込めます"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "a2b2b2887828",
-      "t": "Lucidchart の SQL エクスポートにはリレーションが含まれないため、テーブルをつなぎ直せるよう図を残しておいてください。公開されているサンプルデータベースの SQL ファイル10件のうち5件を、それぞれに合ったデータベースの種類を選んで開きました（開く操作のみ）。残りの5件は構文エラーで止まり、多くの場合 CREATE TABLE 以降の文が原因でした。Lucidchart で作成された SQL エクスポートは検証していません。ビューが抜けていないかも確認してください。PostgreSQL ファイルのビューは、インポート後に含まれていませんでした。"
+      "h": "478385f6bc91",
+      "t": "Lucidchartの**SQL書き出しではリレーションシップが省かれる**ため、テーブルを再接続できるよう図を残しておきましょう。公開されているサンプルデータベース用SQLファイル10件をここで開き、各ファイルに合ったデータベースの種類を選びました（開く操作のみ）。残りの5件は構文エラーで止まり、多くはCREATE TABLE以降の文が原因でした。Lucidchartで作成したSQL書き出しはテストしていません。ビューが抜けていないかも確認してください。PostgreSQLのファイルでは、インポート後にビューが1つ欠けていました。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -609,16 +609,64 @@
       "t": "未確認"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "84f2c1cc5113",
-      "t": "10個のVSDXファイルはすべて開けましたが、draw.ioでは2つのファイルでまっすぐなアポストロフィがプライム記号に変わりました。別のテストでは、古いVDXファイル10個のうち0個しか開けませんでした。コピー＆ペーストとJSONはテストしていません。"
+      "h": "b07513f8abfc",
+      "t": "VSDXファイルは10件すべて開けましたが、draw.ioでは2件のまっすぐなアポストロフィがプライム記号に変わりました。別のテストでは、**古いVDXファイルは10件中0件しか開けませんでした**。コピー＆ペーストとJSONはテストしていません。"
+    },
+    "orig:lucidchart:plans": {
+      "h": "6983b5378e41",
+      "t": "Lucidchartの無料プランでは、**3つの図を編集できます**。"
+    },
+    "orig:lucidchart:guideLink": {
+      "h": "41918947e2aa",
+      "t": "Lucidchartの代替ツールを見る"
+    },
+    "orig:lucidchart:ch[0].fit": {
+      "h": "2323f7304df6",
+      "t": "毎日Visioファイルをやり取りするオフィス向け"
+    },
+    "orig:lucidchart:ch[1].fit": {
+      "h": "da34e12f32ef",
+      "t": "Macで正確な図を作成する方向け"
+    },
+    "orig:lucidchart:perf.summary": {
+      "h": "d4f91266d8ec",
+      "t": "3つの作業すべてでExcalidrawのほうが速く操作できました。大きな座席表を並べ替えたときは、**取り消し操作が最も大きな差になりました**。図1枚あたりの所要時間は、Excalidrawが約0.17秒、draw.ioが約0.37秒でした。"
+    },
+    "orig:lucidchart:perf.scope": {
+      "h": "289b1890d2c8",
+      "t": "座席表8枚を3ラウンド測定した合計時間の中央値 · 2026年12月26日"
+    },
+    "orig:lucidchart:perf.method": {
+      "h": "0614264b7f17",
+      "t": "2026年12月26日、テスト用ページ内でdraw.ioのWebエディター全体（33.0.9）とExcalidraw（0.18.1）のローカルコピーをオフラインで実行しました。テストには、CPUコア10個、メモリ16 GB、macOS 26.6.2を搭載したM4 Mac mini 1台で、ヘッドレスChrome 159.0.8154.113を使用しました。各エディターを先に実行する順番は交互にしました。各時間は、座席表8枚を対象にした3ラウンドの合計時間の中央値です。座席表1枚あたりの差が最大100 msの場合は同等とし、取り消し操作の時間だけdraw.ioの評価を下げました。"
+    },
+    "orig:lucidchart:perf.limits": {
+      "h": "3671d4a8d5a1",
+      "t": "座席数3,240の図では、Excalidrawのほうが図を約31 ms早く開き、すべての座席を約49 ms早く移動しました。1ラウンド目では、Excalidrawの取り消し操作2回にそれぞれ約0.4秒かかりました。この2回も集計に含めています。完成した図が表示され、ページが再び操作に反応するまでの時間を各操作で計測しました。ドラッグの計測前に座席を選択しました。図を開く時間には、編集済みのdraw.ioの図を離れるかどうかChromeが確認する時間も含まれます。確認には自動で応答しました。別途確認したところ、プロンプト1回あたり約11 msかかりましたが、評価には影響しませんでした。このテストにLucidchartは含まれていません。ホスト型サービス、draw.ioのデスクトップアプリ、テキストやコネクタを含む図での結果は対象外です。"
+    },
+    "orig:lucidchart:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "orig:lucidchart:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "図を開く"
+    },
+    "orig:lucidchart:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "座席を移動する"
+    },
+    "orig:lucidchart:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "移動を取り消す"
     },
     "cmp:lucidchart:gridIntro": {
       "h": "cc82b211b3bf",
       "t": "**図を戻す方法も確認してください。** Lucidchart では、有料プランで Visio にエクスポートできます。draw.io でこのエクスポートを使うには、Atlassian 版が必要です。"
     },
     "cmp:lucidchart:takeaway": {
-      "h": "ab992391d735",
-      "t": "図を会話から作り始め、仕上がりより速さを重視するなら Excalidraw に乗り換えましょう。\n\n図をドキュメントやコードに入れて頻繁に変更するなら Mermaid Live Editor に乗り換えましょう。\n\n主にデータベースを設計するなら drawDB に乗り換えましょう。\n\nテンプレートを使って正式な図を作るなら draw.io を選びましょう。共有する前に、インポートしたラベルを確認してください。\n\n**チームで正式な図のライブラリを共有している場合**、クラウド機能やビジネス向けアイコンが必要な場合、または Visio ファイルをやり取りする場合は、Lucidchart を使い続けましょう。"
+      "h": "9308646866c9",
+      "t": "図を会話から作り始めることが多く、見た目より速さを重視するなら、Excalidrawに乗り換えましょう。\n\n図をドキュメントやコードに入れて頻繁に変更するなら、Mermaid Live Editorに乗り換えましょう。\n\nデータベースの設計が中心なら、drawDBに乗り換えましょう。\n\nテンプレートを使って正式な図を作るなら、draw.ioを選びましょう。共有する前に、インポートしたラベルを確認してください。\n\n**チームで正式な図のライブラリを共有している場合**や、Lucidchartのクラウド機能やビジネス用アイコンが必要な場合、またはVisioファイルをやり取りする場合は、Lucidchartを使い続けましょう。Visio形式での書き出しには有料プランが必要です。\n\n作り直す余裕がない場合は、元のファイルを残しておきましょう。"
     },
     "cmp:lucidchart:method": {
       "h": "d1eb98808e65",

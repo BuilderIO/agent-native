@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "09a3f2815317",
-      "t": "MaterialCraft と Material Maker では、接続したブロックを使ってサーフェスを作成できます。チームメイトが Painter でサーフェスを調整する必要がある場合は、SBSAR 書き出し用に **Designer を使い続けてください**。"
+      "h": "bf119828b137",
+      "t": "Designerでマテリアルを作成したところ、チームメイトからPainterで仕上げを変更したいと言われました。乗り換え先では、テクスチャだけでなく、**スライダーの設定も引き継げる**必要があります。"
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",
       "t": "Material Maker は2018年から公開版がリリースされています。MaterialCraft は Designer に似た見た目ですが、初回リリースは2026年11月で、細かいマテリアルの中にはエラーで処理が止まるものがあります。"
     },
     "alt:substance-3d-designer:orig.intro": {
-      "h": "3f54e85912a9",
-      "t": "Adobe の、石畳から織物まで、調整し続けられるマテリアルを作るアプリです。"
+      "h": "46a684c1e51b",
+      "t": "Adobeのアプリです。石畳から布地まで、**後から調整できるマテリアルを作成できます**。"
     },
     "alt:substance-3d-designer:orig.good": {
       "h": "c051409a66a4",
@@ -25,8 +25,8 @@
       "t": "Substance 3D Designer の石マテリアル。接続ブロック、シリンダー上、平坦画像として表示されています"
     },
     "alt:substance-3d-designer:orig.rev.intro": {
-      "h": "ba5d3f7dd956",
-      "t": "Substance 3D Designer ではレンガ壁を決して描きません。ブロックをつなぎます。1つがレンガのパターンを作り、1つが縁を欠けさせ、1つが汚れを加えます。序盤のブロックを変えると、それ以降のすべてが従います。うまくいくときは満足感があり、線の網が大きくなると呆然とします。"
+      "h": "38f168d1059c",
+      "t": "Substance 3D Designerでは、レンガの壁に直接ペイントすることはありません。ブロックをつなぎ合わせます。1つ目のブロックでレンガ模様を作り、次のブロックで端を欠けさせ、さらに次のブロックで汚れを加えます。**最初のほうにあるブロックを変えると、その後の処理にもすべて反映されます。**うまくいけば気持ちよく作業できますが、線が増えてくると仕組みが分かりにくくなります。"
     },
     "alt:substance-3d-designer:orig.rev.good[0]": {
       "h": "3eeadb1421af",
@@ -77,8 +77,8 @@
       "t": "Steam 上の Designer"
     },
     "alt:substance-3d-designer:app:material-maker.intro": {
-      "h": "cd8822db5597",
-      "t": "ブロックをつないでマテリアルを作り、作業しながらモデル上で見られる無料アプリです。"
+      "h": "978ce023317e",
+      "t": "ブロックをつなぎ合わせてマテリアルを作り、**作業しながらモデル上で確認できる**無料アプリです。"
     },
     "alt:substance-3d-designer:app:material-maker.good": {
       "h": "e84691fd8151",
@@ -153,8 +153,8 @@
       "t": "エクスポートに関する Material Maker"
     },
     "alt:substance-3d-designer:app:materialcraft.intro": {
-      "h": "42a4e2173e58",
-      "t": "MaterialCraft は、慣れた操作感とアレンジできるパターンライブラリを求める Designer ユーザーに向いています。"
+      "h": "83ca0bc67a7a",
+      "t": "MaterialCraftは、**おなじみの操作と、アレンジできるパターンライブラリを使いたい**Designerユーザーに向いています。"
     },
     "alt:substance-3d-designer:app:materialcraft.good": {
       "h": "4771daa8c692",
@@ -285,8 +285,8 @@
       "t": "変換不要"
     },
     "alt:substance-3d-designer:compat.table.row[0].c[2]": {
-      "h": "9627774c54d7",
-      "t": "SBSAR ファイルは作る手順ではなくスライダーを他のアプリへ運びます。作り方自体を変える必要がある場合は SBS プロジェクトを頼んでください。"
+      "h": "34b00d7a975e",
+      "t": "SBSARファイルで他のアプリに引き継げるのはスライダーで、作成手順は含まれません。作成内容自体を変更する必要がある場合は、**SBSプロジェクトを共有してもらいましょう**。"
     },
     "alt:substance-3d-designer:compat.table.row[1].c[0]": {
       "h": "286245e9e117",
@@ -297,8 +297,8 @@
       "t": "私たちの変更を保ったのは12件のうち7件"
     },
     "alt:substance-3d-designer:compat.table.row[1].c[2]": {
-      "h": "2e18d0d30d6e",
-      "t": "MaterialCraft のウェブ版はプロジェクト12件すべてを開きました。コピー7件は修復なしで Designer に開き直し、私たちの変更を保ちました。両方の AI 読み手は、その7件のうち4件が正しく見えると同意しました。他の5件のプロジェクトはすべて同じブロックから作られた金属で、私たちの変更とブロック間の接続を失いました。MaterialCraft の作成者は、すべての変更が移ることを約束していません。"
+      "h": "74272f81b8c1",
+      "t": "MaterialCraftのウェブ版では12件すべてのプロジェクトを開けました。うち7件はDesignerで修復せずに開き直せて、こちらの変更も保持されていました。AIによる判定では、その7件のうち4件は見た目も問題ありませんでした。残りの5件はすべて同じブロックを使って作成した金属マテリアルで、**こちらの変更とブロック間の接続が失われました**。MaterialCraftの開発元は、すべての変更が引き継がれるとは保証していません。"
     },
     "alt:substance-3d-designer:compat.table.row[2].c[0]": {
       "h": "6a3d19ed8004",
@@ -312,13 +312,45 @@
       "h": "9f0a4cdbec86",
       "t": "そのコードは独自のプロジェクト型2つのみを読み込みます。そこではマテリアルを再構築してください。Unity、Unreal、Godot 向けエクスポートがマニュアルに挙げられています。"
     },
+    "orig:substance-3d-designer:plans": {
+      "h": "00dea5c5e94c",
+      "t": "Adobeでは、Substance 3D Collectionに含まれるDesignerを月額$59.99で提供しています。\n\nSteamでは、DesignerとPainterが使えるIndieプランが月額$24.99です。または、**2026年版を$199.99で買い切り**できます。アップデートは2027年3月までです。2026年12月に確認。"
+    },
+    "orig:substance-3d-designer:guideLink": {
+      "h": "2a1c9e1c98de",
+      "t": "Substance 3D Designerの代替アプリをすべて見る"
+    },
+    "orig:substance-3d-designer:slides[0].alt": {
+      "h": "60277c905aa5",
+      "t": "Substance 3D Designerで作成した石のマテリアル。つながったブロック、円柱に適用した状態、平面画像を表示"
+    },
+    "orig:substance-3d-designer:perf.summary": {
+      "h": "7fcaee5a7976",
+      "t": "**Material Makerでは、テクスチャを少しずつ調整しやすくなっています**。Levelsの調整にかかった時間は、Material Makerでは1秒未満、MaterialCraftでは約9秒でした。\n\nMaterial Makerはプロジェクトを開くのも、テクスチャを書き出すのも早く済みました。1つのマテリアルで計測しました。DesignerはAdobeへのサインインが必要だったため、比較には含めていません。"
+    },
+    "orig:substance-3d-designer:perf.scope": {
+      "h": "f30e6dc7a6d3",
+      "t": "Linux（NVIDIA L4）で4096ピクセルのマテリアル作成タスクを3種類実行したときの中央値。各5回 · 2026年12月26日"
+    },
+    "orig:substance-3d-designer:perf.method": {
+      "h": "743ebf1d62cc",
+      "t": "2026年12月26日、同じUbuntu 24.04のLinuxマシン（仮想CPU 16個、メモリ64 GB、NVIDIA L4 GPU）で計測しました。Material Maker 1.8（NVIDIA L4でVulkanを使うネイティブLinux版）と、MaterialCraft web 0.5.0（Chrome for Testing 159.0.8154.112、同じNVIDIA L4で--use-angle=glによるハードウェアOpenGLを使用）を比較しました。両アプリで、4096x4096の8-bit PNGビットマップ2枚をLevels/TonesとMultiplyブレンドにつなぎ、BaseColour、Height、Roughnessマップを作る同一の自作グラフを使いました。MaterialCraftはWebAssemblyでCPU 1スレッドを使ってチャンネルあたり16-bitで内部計算し、非圧縮のZIPファイル1つに8-bit Raw PNGを書き出します。Material Makerは既定でGPU上にチャンネルあたり16-bit浮動小数点（rgba16f）でノードグラフを描画し、8-bit PNGファイル3つを個別に書き出します。各アプリで3つすべてのタスクを交互の順番で5回ずつ実行し、毎回一方のアプリだけを新しいプロセスで起動しました。計測には中央の値を使っています。各アプリは、タスク1回につき0.1秒を減点なしで得点します。少なくとも一方のアプリで1秒以上かかったタスクだけを集計します。プロジェクトを開く時間は、プロジェクトファイルの選択を確定してから512ピクセルのプレビュー描画が終わり、2秒間変化しなくなるまでです。Levelsの値を変更する時間は、2048ピクセルのプレビューでカラー入力のRed出力最大値を0.90から0.00に変更し、色が変わったプレビューが表示されて2秒間変化しなくなるまでです。書き出し時間は、新しいセッションで前回の書き出しがない状態からExport/Openをクリックし、出力ファイルが2秒間変化しなくなるまでです。"
+    },
+    "orig:substance-3d-designer:perf.limits": {
+      "h": "5a687b45c0fb",
+      "t": "このテストはNVIDIA L4グラフィックカードを搭載したLinuxで実施しました。macOSやWindowsでは実施していません。Substance 3D DesignerはAdobeへのサインインが必要なため、このLinuxでのテストには含めていません。今回はビットマップを使ったLevelsとMultiplyのグラフ1つをテストしました。プロシージャルノイズ、FX-Maps、複数のグラフを使う大規模なプロジェクトでは、結果が異なる可能性があります。"
+    },
+    "orig:substance-3d-designer:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
     "cmp:substance-3d-designer:gridIntro": {
       "h": "e80f6daaaa05",
       "t": "MaterialCraft には日常的に使うツールのほとんどと、大規模なライブラリがそろっています。**Designer の SBSAR ファイルなら、スライダーをほかのアプリに引き継げます。** Material Maker にも制作ツールの多くがそろっていますが、対応するプロジェクト形式に SBS は含まれていません。"
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "9b1a37dc4600",
-      "t": "ほかの人がマテリアルを調整する場合や、Designer のライブラリを活用している場合は、Substance 3D Designer を使い続けましょう。\n\nゲームや自分の 3D 制作向けにマテリアルを作り、Designer のプロジェクトを引き継ぐ必要がない場合は、Material Maker を検討しましょう。Unity、Unreal、Godot 向けに書き出せます。まずは小さなプロジェクトで試してください。Linux では一度クラッシュしましたが、再試行すると動作しました。Blender 書き出しの画像は開けました。\n\n**Designer に似たレイアウトで、マテリアルを一から作りたい**場合や、完成画像だけが必要な場合は、MaterialCraft を試してみましょう。"
+      "h": "2b8af604ba3b",
+      "t": "他の人がマテリアルを調整する場合や、ライブラリを活用している場合は、Substance 3D Designerを使い続けましょう。SBSARファイルを書き出せば、チームメイトがPainterでマテリアルを調整できます。\n\nゲームや自分の3D作品向けにマテリアルを作り、引き継ぎたいDesignerのプロジェクトがない場合は、Material Makerを検討してみてください。Unity、Unreal、Godot向けに書き出せます。まずは小さなプロジェクトで試しましょう。Linuxでは、Material Makerが一度クラッシュしましたが、再試行すると動きました。Blender向けに書き出した画像は開けました。\n\n**Designerに似たレイアウトで、一からマテリアルを作りたい**場合や、完成した画像だけ必要な場合は、MaterialCraftを試してみてください。"
     },
     "cmp:substance-3d-designer:method": {
       "h": "07f0f9681e6f",
@@ -433,12 +465,12 @@
       "t": "Substance 3D Designer の時間は測っていません。Adobe サインインが必要なため、Linux テストには含めていません。"
     },
     "cmp:substance-3d-designer:trial.gn[MaterialCraft]": {
-      "h": "823d82707388",
-      "t": "MaterialCraft Web 0.5.0 を Linux、NVIDIA L4、Chrome for Testing 159.0.8154.112（--use-angle=gl）で計測しました。チャンネルあたり16ビットで1つの CPU スレッド上でマテリアルを計算し、ZIP ファイル1つに書き出します。"
+      "h": "7e1cc76330b6",
+      "t": "MaterialCraftのウェブアプリを、NVIDIA L4搭載のLinuxで計測しました。マテリアルはCPU 1スレッドでチャンネルあたり16-bitで計算し、ZIPファイル1つに書き出します。"
     },
     "cmp:substance-3d-designer:trial.gn[Material Maker]": {
-      "h": "c62bb44a73c7",
-      "t": "Material Maker 1.8 を Linux 上でネイティブに実行し、NVIDIA L4 で Vulkan を使って計測しました。既定では GPU 上でグラフを16-bit浮動小数点（rgba16f）でレンダリングし、PNG ファイル3つに分けて書き出します。"
+      "h": "69ded5c75ecc",
+      "t": "Material MakerをNVIDIA L4でVulkanを使ってLinux上でネイティブ実行し、計測しました。既定ではGPU上に16-bit浮動小数点（rgba16f）でグラフを描画し、PNGファイル3つを個別に書き出します。"
     },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",
