@@ -24,7 +24,7 @@ export const brave: AppGuide = {
   headline: "What can I keep from Chrome?",
   body: "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side.",
   result:
-    "Brave says you can install extensions from the Chrome Web Store. Try the ones you rely on before you move your whole setup.",
+    "Brave says you can install extensions from the Chrome Web Store.",
   snag: "Brave won’t sync your passwords or tabs through your Google Account. It uses its own sync service.",
   notes: {
     translate: "Chrome and Brave translate a whole page without an add-on.",
@@ -373,7 +373,7 @@ export const brave: AppGuide = {
     bad: [
       "**You may still see ads on the start page.** One person says that’s why they left. Its crypto wallet and rewards program stay off unless you turn them on.",
       "**Some sites ask for extra checks.** One user says sites that used to open straight away now ask them to prove they’re human.",
-      "**Your Google Account won’t keep the two browsers in sync.** Make sure you can sign in to your work sites before you make Brave your main browser.",
+      "**Your Google Account won’t keep the two browsers in sync.** Passwords and tabs don’t move through it.",
       "**Tab groups only go so far.** You get named tab groups, along the top or down the side. If you want a separate place for each project, look at Zen.",
     ],
   },

@@ -1,5 +1,4 @@
 import { browserPerformance } from "../browser-performance";
-import { clipSlide, zenScroll } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -19,7 +18,21 @@ export const zen: AppGuide = {
   choice: "A free Arc browser alternative with vertical tabs",
   reason:
     "Zen puts each project’s tabs in its own space and, Zen says, lets you keep work and personal sign-ins apart with separate containers.",
-  slides: [clipSlide(zenScroll)],
+  window: {
+    src: "/store-preview/apps/zen.webp",
+    width: 2176,
+    height: 1360,
+    alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
+  },
+  slides: [
+    {
+      src: "/store-preview/apps/zen.webp",
+      alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
+      width: 2176,
+      height: 1360,
+      credit: [works.blueMarble, works.earthrise],
+    },
+  ],
   hideOriginalGallery: true,
   headline: "Can I organize tabs the way I did in Arc?",
   body: "**Each project can have its own space.** Zen puts tabs down the side, with folders for the pages you pin. You can keep a work project separate from your weekend plans without opening another window.",
