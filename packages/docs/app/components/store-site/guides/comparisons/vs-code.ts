@@ -367,16 +367,19 @@ export const vsCode: GuideData = {
       quotes: [
         {
           text: "VSCode over SSH kinda rocks honestly. I use it with my server all the time.",
+          emphasis: "VSCode over SSH kinda rocks honestly",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46431829",
         },
         {
           text: "I could instantly get set up with most languages by installing an extension",
+          emphasis: "instantly get set up with most languages",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40034438",
         },
         {
           text: "still vscode is very far from being as snappy as (n)vim.",
+          emphasis: "very far from being as snappy as (n)vim",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=39127285",
         },
@@ -389,16 +392,19 @@ export const vsCode: GuideData = {
       quotes: [
         {
           text: "it makes daily driving an underpowered tablet very easy.",
+          emphasis: "makes daily driving an underpowered tablet very easy",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=41366672",
         },
         {
           text: "gives me a whole proper IDE in the browser.",
+          emphasis: "a whole proper IDE in the browser",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=37278264",
         },
         {
           text: "iOS Safari aggressively suspends tabs in the background.",
+          emphasis: "iOS Safari aggressively suspends tabs",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=36533442",
         },
@@ -411,16 +417,19 @@ export const vsCode: GuideData = {
       quotes: [
         {
           text: "It just works, it doesn’t lag, and it doesn’t eat all my RAM.",
+          emphasis: "It just works, it doesn’t lag",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47952818",
         },
         {
           text: "It is super fast, intuitive to use and open source.",
+          emphasis: "super fast, intuitive to use and open source",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50381494",
         },
         {
           text: "I would love to port it to Zed, but I can't because it's a visualization extension with a custom webview.",
+          emphasis: "but I can't because it's a visualization extension",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=46506897",
         },

@@ -222,21 +222,25 @@ export const claudeCode: GuideData = {
       quotes: [
         {
           text: "it catches more than human reviewers have in my experience",
+          emphasis: "catches more than human reviewers",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50130765",
         },
         {
           text: "adapts to my own quirks, habits, flaws, terminology",
+          emphasis: "adapts to my own quirks, habits, flaws, terminology",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50787342",
         },
         {
           text: "starts breaking rules",
+          emphasis: "starts breaking rules",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50890052",
         },
         {
           text: "cost me $150",
+          emphasis: "cost me $150",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50793941",
         },
@@ -249,16 +253,19 @@ export const claudeCode: GuideData = {
       quotes: [
         {
           text: "I use only OpenCode free models and occasional 20$ sub from OpenAi or Anthropic.",
+          emphasis: "I use only OpenCode free models",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50016853",
         },
         {
           text: "seems reliable",
+          emphasis: "seems reliable",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48647680",
         },
         {
           text: "pushes CPU usage to very high",
+          emphasis: "pushes CPU usage to very high",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49808112",
         },

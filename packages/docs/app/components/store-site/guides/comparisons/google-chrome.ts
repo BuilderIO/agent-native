@@ -217,16 +217,19 @@ export const googleChrome: GuideData = {
       quotes: [
         {
           text: "Nowadays I stay because I keep my passwords synced over my Google Account",
+          emphasis: "I keep my passwords synced over my Google Account",
           source: "Hacker News, 2019",
           href: "https://news.ycombinator.com/item?id=20049042",
         },
         {
           text: "would heat up my Mac a lot",
+          emphasis: "would heat up my Mac a lot",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=31541688",
         },
         {
           text: "switched from chrome to edge so I can continue using ublock origin",
+          emphasis: "switched from chrome to edge",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48472663",
         },
@@ -239,16 +242,20 @@ export const googleChrome: GuideData = {
       quotes: [
         {
           text: "I’ve seen zero ads since using Brave. it’s baked in you don’t even think about it",
+          emphasis: "I’ve seen zero ads since using Brave",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43262727",
         },
         {
           text: "happy using brave after disabling most of their own features",
+          emphasis:
+            "happy using brave after disabling most of their own features",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45374768",
         },
         {
           text: "crypto/wallets/coins/ads",
+          emphasis: "crypto/wallets/coins/ads",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=31843333",
         },
@@ -261,11 +268,13 @@ export const googleChrome: GuideData = {
       quotes: [
         {
           text: "a breath of fresh air",
+          emphasis: "a breath of fresh air",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=46530737",
         },
         {
           text: "I really want to like zen but every so often it eats all my RAM",
+          emphasis: "every so often it eats all my RAM",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48558610",
         },
