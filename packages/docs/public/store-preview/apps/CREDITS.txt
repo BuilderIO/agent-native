@@ -3316,3 +3316,9 @@ guides/calendar/studio-week.webp
 guides/calendar/studio-booking.webp
   Our screenshots of Agent-Native Calendar running locally in Chrome on macOS, source 7a64c42d6757. Cropped to the seven-day grid and guest details form.
   We imported a studio schedule we wrote for the week of January 7–13, 2029. The guest form shows a separate selection before submission.
+
+guides/indesign/magazine-spread.webp
+  Our Architecture Quarterly spread in Adobe InDesign 2027 (22.0.1.10) on macOS, with the headline frame selected.
+  Catedral da Sé em São Paulo by Wilfredo Rodríguez, CC0 1.0.
+  https://commons.wikimedia.org/wiki/File:Catedral_da_S%C3%A9_em_S%C3%A3o_Paulo.jpg
+  https://creativecommons.org/publicdomain/zero/1.0/
