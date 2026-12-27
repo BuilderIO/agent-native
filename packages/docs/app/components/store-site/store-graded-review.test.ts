@@ -133,9 +133,10 @@ it("shows the Mac grades on the Typora guide and Zettlr review, and the Linux gr
   expect(letter(zettlrReport.score.performance)).toBe("A");
   expect(zettlrReport.score.performanceNote).toContain("Mac");
   expect(letter(zettlrReport.originalScores.performance)).toBe("D");
-  expect(
-    zettlrReport.trials[0]?.runs.map(({ app }) => app).sort(),
-  ).toEqual(["Typora", "Zettlr"]);
+  expect(zettlrReport.trials[0]?.runs.map(({ app }) => app).sort()).toEqual([
+    "Typora",
+    "Zettlr",
+  ]);
   const guide = alternatives.find(({ slug }) => slug === "typora");
   assert(guide);
   const scores = guideScores(guide);
