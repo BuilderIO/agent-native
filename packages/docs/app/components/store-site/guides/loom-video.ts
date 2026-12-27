@@ -96,7 +96,7 @@ export const recordingTrial: Trial = {
       "The main table uses the separate video editing test against Cap.",
   },
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/recording.md",
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/recording.md#both-services-online-december-27-2026",
   images: [],
   runs: [
     {
@@ -161,7 +161,7 @@ export const localRecordingTrial: Trial = {
       "The main table uses the separate video editing test against Cap.",
   },
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/recording.md",
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/recording.md#local-clips-and-online-loom-december-27-2026",
   images: [],
   runs: [
     {
