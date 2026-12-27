@@ -1,6 +1,7 @@
 // @effect-diagnostics nodeBuiltinImport:off -- Reject relocated libraries before spawning the signed desktop app.
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
+
 import { musicManifest } from "./AudacityMixxxProfile.ts";
 
 export const ANARLOG_NATIVE_MANIFEST = musicManifest({

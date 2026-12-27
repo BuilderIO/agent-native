@@ -10,6 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+
 import { ANARLOG_NATIVE_MANIFEST as app } from "../desktop/AnarlogSupport.ts";
 
 async function fixture(t) {
