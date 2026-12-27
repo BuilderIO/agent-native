@@ -399,7 +399,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
     };
 }
 
-// These comparisons and the ranking still use the two-editor seating charts.
 function seatingChartSpeed(original?: string) {
   const names = seatingChartTrial.runs.map((run) => run.app);
   const result = speedScores(names, seatingChartTrial)[
