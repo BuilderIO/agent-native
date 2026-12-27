@@ -20,7 +20,7 @@ export const lucidchartTrial: Trial = {
   gradeNotes: {
     "draw.io": note,
     Lucidchart:
-      "We timed Lucidchart against draw.io in Chrome. The draw.io grade in the table comes from a separate test against Excalidraw.",
+      "Lucidchart wasn’t in this test. Its grade and draw.io’s in the table come from our December 27 test.",
   },
   translatedNotes: ["speed.drawioTimed"],
   scope,
@@ -79,21 +79,20 @@ export const lucidchartTrial: Trial = {
   ],
 };
 
-export const lucidchartPerformance = {
-  summary,
-  method,
-  limits,
-  scope,
-  shortLabels: {
-    "Open eight seating charts with 3,240 seats each": "Open charts",
-    "Move all 3,240 seats on each chart": "Move seats",
-    "Undo the move on each chart": "Undo moves",
-  },
-  evidence: "How we timed it, and every run",
-};
-
 const macSummary =
   "Lucidchart exported a PDF faster. draw.io opened and imported the diagram faster. In this test Lucidchart earned a D and draw.io a C. The December 26 seating chart test used different jobs.";
+const macMethod =
+  "We used the same made-up diagram with 80 shapes and 79 connectors in Chrome on one M4 Mac. Both apps ran online and the times include the connection. We didn’t record how busy the Mac was with other programs during this test. Importing a .drawio file favors draw.io because it’s the app’s own format. We used its standard file input with the browser’s newer picker disabled. For Lucidchart we added the wait for import to the wait from clicking Open document until the diagram appeared, excluding the gap before that click. The free plan made our original diagram view-only after we had more than three documents.";
+const macLimits =
+  "We timed draw.io imports again after the original clock stopped before the drawing settled. We repeated one missed PDF menu click. The free plan’s limit prevented two more Lucidchart PDF runs, so it has five. We kept all seven draw.io PDF rounds, which took either 3 to 4 seconds or 9 to 11 seconds. We couldn’t establish why. At 74.86, draw.io was 0.14 points below a B. Leaving out one round at a time gave 71.9 to 83.3 for draw.io and 20.0 to 22.6 for Lucidchart, always a D.";
+const macScope = "December 27, 2026 · Mac";
+export const lucidchartPerformance = {
+  summary: macSummary,
+  method: macMethod,
+  limits: macLimits,
+  scope: macScope,
+  evidence: "How we timed it, and every run",
+};
 export const lucidchartMacTrial: Trial = {
   summary: macSummary,
   extendedTasks: ["Export a PDF"],
@@ -108,9 +107,8 @@ export const lucidchartMacTrial: Trial = {
   fullGroup: true,
   platform: "mac",
   metric: "Opening, importing and exporting a diagram on a Mac",
-  scope: "December 27, 2026 · Mac",
-  method:
-    "We used the same made-up diagram with 80 shapes and 79 connectors in Chrome on one M4 Mac. Both apps ran online and the times include the connection. We didn’t record how busy the Mac was with other programs during this test. Importing a .drawio file favors draw.io because it’s the app’s own format. We used its standard file input with the browser’s newer picker disabled. For Lucidchart we added the wait for import to the wait from clicking Open document until the diagram appeared, excluding the gap before that click. The free plan made our original diagram view-only after we had more than three documents. We timed draw.io imports again after the original clock stopped before the drawing settled. We repeated one missed PDF menu click. The free plan’s limit prevented two more Lucidchart PDF runs, so it has five. We kept all seven draw.io PDF rounds, which took either 3 to 4 seconds or 9 to 11 seconds. We couldn’t establish why. At 74.86, draw.io was 0.14 points below a B. Leaving out one round at a time gave 71.9 to 83.3 for draw.io and 20.0 to 22.6 for Lucidchart, always a D.",
+  scope: macScope,
+  method: macMethod + " " + macLimits,
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/lucidchart-mac/README.md",
   images: [],

@@ -8,11 +8,11 @@ We used the same made-up diagram with 80 shapes and 79 connectors in Chrome on o
 
 Milliseconds in round order
 
-- Lucidchart — Open the diagram · 2259, 2196, 2190
-- Lucidchart — Import a .drawio file · 7806, 6904, 7406
-- Lucidchart — Export a PDF · 3391, 2600, 3630, 3701, 4426
-- draw.io — Open the diagram · 349, 355, 354
-- draw.io — Import a .drawio file · 313, 328, 86
-- draw.io — Export a PDF · 10560, 8891, 11130, 3332, 3325, 4142, 10769
+- Lucidchart, Open the diagram: 2259, 2196, 2190
+- Lucidchart, Import a .drawio file: 7806, 6904, 7406
+- Lucidchart, Export a PDF: 3391, 2600, 3630, 3701, 4426
+- draw.io, Open the diagram: 349, 355, 354
+- draw.io, Import a .drawio file: 313, 328, 86
+- draw.io, Export a PDF: 10560, 8891, 11130, 3332, 3325, 4142, 10769
 
 The first three rounds gave Lucidchart 22.59 and draw.io 69.15. With all rounds, the scores were 22.59 and 74.86. Omitting each round in turn gave draw.io 83.29, 80.01, 82.40, 71.87, 71.87, 72.66 and 83.03. The first draw.io import timer stopped early at 43, 47 and 43 ms. We excluded those values.
