@@ -23,6 +23,13 @@ export const kdenlive: AppGuide = {
   },
   slides: [
     {
+      src: "/store-preview/guides/premiere-pro/audio-kdenlive.webp",
+      alt: "Kdenlive with its audio mixer open",
+      credit: [works.fjords, works.macleod],
+      width: 3200,
+      height: 2000,
+    },
+    {
       src: "/store-preview/guides/kdenlive/main-kdenlive.webp",
       alt: "A travel film open in Kdenlive, with its clips at the top left, a snowy fjord in the preview, and titles, footage and music on the timeline",
       credit: works.fjords,
@@ -31,13 +38,6 @@ export const kdenlive: AppGuide = {
     },
     clipSlide(kdenliveCaptions),
     clipSlide(kdenlivePlay),
-    {
-      src: "/store-preview/guides/premiere-pro/audio-kdenlive.webp",
-      alt: "Kdenlive with its audio mixer open",
-      credit: [works.fjords, works.macleod],
-      width: 3200,
-      height: 2000,
-    },
   ],
   verdict: {
     intro:

@@ -31,6 +31,12 @@ export const immich: AppGuide = {
       "**Editing is limited to cropping, rotating and flipping in the web editor.** Google Photos also adjusts light and color.",
     ],
   },
+  window: {
+    src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
+    width: 2880,
+    height: 1800,
+    alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
+  },
   slides: [
     {
       src: "/store-preview/apps/immich.webp?v=fa76fa589052",
