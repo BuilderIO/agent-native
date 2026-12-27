@@ -1,4 +1,5 @@
 import { afterEffectsTrial } from "../after-effects-performance";
+import { renderTrial } from "../after-effects-render";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -7,6 +8,7 @@ export const afterEffects: GuideData = {
   trial: afterEffectsTrial,
   gridIntro:
     "**All three can handle an animated title.** The gaps open up on effects shots, where HyperFrames has no green-screen keyer or general motion tracker.\n\nEffectCraft lists most of the same tools as After Effects, but it can’t load the plug-ins or .ffx presets your older projects may use.",
+  additionalTrials: [renderTrial],
   grid: {
     apps: ["Adobe After Effects", "EffectCraft", "HyperFrames"],
     rows: [

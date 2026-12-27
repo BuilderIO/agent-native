@@ -1,7 +1,9 @@
+import { chatPerformance } from "../chatgpt-chat";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const openWebui: AppGuide = {
+  performance: chatPerformance.summary,
   id: "open-webui",
   name: "Open WebUI",
   path: "/apps/reviews/open-webui/",

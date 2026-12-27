@@ -10,15 +10,15 @@ const limits =
 
 export const tinypngTrial: Trial = {
   fullGroup: true,
+  graded: true,
+  apart: true,
+  platform: "mac",
   gradeNotes: {
-    TinyPNG:
-      "TinyPNG shrinks pictures on its own servers, so we only timed apps that work on your own computer.",
     Squoosh:
       "The PNG job decides this grade. Without it, Squoosh would get a C. This grade is for squoosh.app, not the modified copy that Get installs.",
     MAZANOKE:
       "The PNG job decides this grade. Without it, MAZANOKE would get an A.",
   },
-  translatedNotes: ["speed.imageShrinkersTimed"],
   summary,
   method: method + " " + limits,
   source:
@@ -66,12 +66,4 @@ export const tinypngTrial: Trial = {
       ],
     },
   ],
-};
-
-export const tinypngPerformance = {
-  summary,
-  method,
-  limits,
-  scope: "Median times for three jobs, three rounds each · December 25, 2026",
-  evidence: "How we timed it, and every run",
 };

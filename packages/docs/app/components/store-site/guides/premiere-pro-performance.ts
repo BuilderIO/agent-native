@@ -35,7 +35,7 @@ const jobs = (
   { task: "Export 1 minute of 1080p video", ms: save, rounds },
 ];
 
-export const premiereProTrial: Trial = {
+export const premiereProTrial = {
   fullGroup: true,
   ownSession: ["Premiere Pro"],
   gradeNotes: {
@@ -43,9 +43,6 @@ export const premiereProTrial: Trial = {
     Kdenlive: kdenliveNote,
     FilmCraft: filmcraftNote,
   },
-  originalReviewNote:
-    "Premiere Pro’s speed grade comes from a separate test with FilmCraft, Kdenlive and Shotcut.",
-  originalReviewExtra: { filmcraft: "In that test, FilmCraft got an A." },
   scope:
     "Premiere Pro ran five rounds and the other three editors ran three each. The grade uses the middle time.",
   summary:
@@ -111,4 +108,4 @@ export const premiereProTrial: Trial = {
     },
   ],
   images: [],
-};
+} satisfies Trial;
