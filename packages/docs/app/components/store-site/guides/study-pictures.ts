@@ -154,7 +154,10 @@ export function reviewMedia(review: AppGuide) {
   const below = app.filter(
     (slide) => file(slide.src) !== file(clip?.poster ?? first?.src ?? ""),
   );
+  if (first) remember(clip?.poster ?? first.src);
+  if (second) remember(second.src);
   return {
+    used,
     windows,
     clip,
     app: below,

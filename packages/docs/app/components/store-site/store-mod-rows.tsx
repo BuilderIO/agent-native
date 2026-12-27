@@ -255,11 +255,23 @@ export function AppModList({
   list,
   summaries,
   few,
+  compact = [],
 }: {
+  compact?: readonly Mod[];
   list: readonly Mod[];
   summaries?: ModSummaries | undefined;
   few?: ReactNode;
 }) {
+  if (compact.length) {
+    const available = modsInOrder(list.filter((mod) => !compact.includes(mod)));
+    return (
+      <ModCards
+        large={available.slice(0, largeModCount)}
+        small={[...available.slice(largeModCount), ...compact]}
+        summaries={summaries}
+      />
+    );
+  }
   if (list.length <= largeModCount)
     return few ?? <ModCards large={list} summaries={summaries} />;
   const ranked = modsInOrder(list);

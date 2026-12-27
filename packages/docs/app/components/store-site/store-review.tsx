@@ -399,7 +399,7 @@ export function StoreReview({
               )
             }
           />
-          <ReviewMods appId={app.id} name={review.name} />
+          <ReviewMods appId={app.id} name={review.name} used={pictures.used} />
           <Recommendation heading={words.verdict} text={review.takeaway} />
           <ComparisonQuestions slug={review.id} items={localizedQuestions} />
 

@@ -279,7 +279,15 @@ export function InterfaceGallery({
             ))}
           {(credits.length > 0 || note) && (
             <span className={"mt-1 block " + creditText}>
-              {note && t(note) + " "}
+              {note && (
+                <span
+                  className={
+                    note === "store.modDetail.spedUp" ? "sr-only" : undefined
+                  }
+                >
+                  {t(note) + " "}
+                </span>
+              )}
               <CreditLine credits={credits} />
             </span>
           )}

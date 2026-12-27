@@ -295,7 +295,7 @@ it("plays Darkroom in the main image slot and keeps its poster link separate fro
   );
 });
 
-it("says under the Tag your agent clip that it is sped up", () => {
+it("keeps the Tag your agent speed disclosure in collapsed credits", () => {
   const { container } = render(
     <SnackbarProvider>
       <MemoryRouter>
@@ -304,9 +304,8 @@ it("says under the Tag your agent clip that it is sped up", () => {
     </SnackbarProvider>,
   );
   const note = screen.getByText("Typing and waiting are sped up.");
-  expect(note.parentElement?.querySelector("video")).toBe(
-    container.querySelector("article video"),
-  );
+  expect(note.closest("details:not([open])")).not.toBeNull();
+  expect(container.querySelector("article video")).not.toBeNull();
 });
 
 const galleries = mods.flatMap((mod) => {
