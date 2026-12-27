@@ -86,11 +86,11 @@ export const notionAlternatives: AlternativesGuide = {
       intro:
         "AppFlowy is a free workspace with **pages, tables, boards and calendars that can stay on your own computer**.",
       slides: [
-        clipSlide(appflowyCrew),
         {
           src: "/store-preview/guides/notion/plan-appflowy.webp",
           alt: "AppFlowy with part of Hokusai’s Great Wave, a checklist and a table of prints on one page",
         },
+        clipSlide(appflowyCrew),
         {
           src: "/store-preview/guides/notion/grid-appflowy.webp",
           alt: "AppFlowy with eight Hokusai prints in a table, with colored tags for room and status",
