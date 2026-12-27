@@ -370,7 +370,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if (slug === "google-docs" && name === "WordCraft")
     return {
       source: "word",
-      note: "WordCraft got its speed letter in our test with Microsoft Word. Google Docs wasn’t in that test.",
+      note: "This speed letter comes from our test with Microsoft Word, alongside LibreOffice Writer and ONLYOFFICE. In our separate test against Google Docs, WordCraft earned an A.",
     };
   if (slug === "google-docs" && name === "LibreOffice Writer")
     return {

@@ -1,8 +1,10 @@
+import { googleDocsTrial } from "../google-docs-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleDocs: GuideData = {
   slug: "google-docs",
+  trial: googleDocsTrial,
   grid: {
     apps: [
       "Google Docs",

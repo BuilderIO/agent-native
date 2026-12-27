@@ -400,11 +400,6 @@ export const gradeReasons: Partial<
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We couldn’t find a fair way to time these apps against each other. Google Docs works with Google’s servers, so our times would partly measure the internet connection.",
-        status: "Can't test yet",
-      },
     },
     "LibreOffice Writer": {},
     "ONLYOFFICE Document Editor": {},

@@ -505,12 +505,19 @@ it("separates the CSV save from database query speed", () => {
 });
 
 // oracle-change: The checked Google Sheets guide leaves out the old cell-selection timings.
-// oracle-change: The Word guide has its own speed test now, so only Google Docs goes without timings.
-it("publishes no WordCraft timings on the Google Docs guide", () => {
-  const data = storeFieldwork("en-US", "google-docs");
-  assert.isDefined(data?.grid);
-  expect(data.trial).toBeUndefined();
-  expect(data.additionalTrials).toBeUndefined();
+// oracle-change: Google Docs and WordCraft completed three jobs on the same Word file.
+it("grades Google Docs against WordCraft and keeps WordCraft’s Word test grade", () => {
+  const guide = alternatives.find((page) => page.slug === "google-docs");
+  assert(guide);
+  const { rows, originalScores, fieldwork } = guideScores(guide);
+  const scores = speedScores(["Google Docs", "WordCraft"], fieldwork?.trial);
+  expect(scores[0]?.score).toBeCloseTo(8.65, 2);
+  expect(scores[1]?.score).toBe(100);
+  expect(originalScores.performance).toBe(scores[0]?.score);
+  expect(rows.find((row) => row.app === "WordCraft")?.performance).toBeCloseTo(
+    82.63,
+    2,
+  );
 });
 
 // oracle-change: The long document has separate grades and leaves all four illustrated Word scores intact.
