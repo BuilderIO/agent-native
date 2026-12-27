@@ -4414,7 +4414,7 @@ const koKR = {
     lightroomClassicGrade:
       "darktable은 C, Lightroom Classic, RawTherapee, LightCraft는 D를 받았습니다. 사진을 밝게 하는 작업은 darktable이, 내보내기는 Lightroom Classic이 가장 빨랐습니다. 새 폴더를 표시하는 데는 Lightroom Classic이, 사진을 밝게 하는 데는 RawTherapee가 가장 오래 걸렸고, 내보내는 데는 LightCraft가 압도적으로 오래 걸렸습니다.",
     designAppsTimed:
-      "FigCraft와 OpenPencil의 속도 등급은 레이어가 9,704개인 큰 디자인 하나로 이 두 앱만 비교한 결과입니다. 작은 파일에서는 차이가 훨씬 작게 느껴질 수 있습니다. FigCraft는 Mac에 둔 사본을 브라우저에서 실행했으므로, 측정 시간에 웹 앱을 불러오는 시간은 포함되지 않습니다. Figma와 Agent-Native Design은 이 테스트에 포함되지 않았습니다.",
+      "레이어 9,704개로 구성된 디자인 하나로 FigCraft, OpenPencil, 자체 개발한 Agent-Native Design의 작업 시간을 측정했습니다. 파일이 작으면 차이가 줄어들 수 있습니다. 두 웹 앱은 로컬에서 실행했고 앱 자체의 로딩 시간은 제외했습니다. Figma는 측정하지 않았습니다.",
     taskAppsTimed:
       "같은 Mac의 Chrome에서 작업 3,000개로 Super Productivity와 Vikunja의 처리 시간을 측정했습니다. Todoist는 프로젝트당 미완료 작업을 300개로 제한합니다.",
     whiteboardAppsTimed:

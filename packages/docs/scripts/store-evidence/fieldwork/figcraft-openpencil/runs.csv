@@ -1,23 +1,28 @@
 app,task,round,ms
-FigCraft,"Open a design with 9,704 layers",1,1457.7
-FigCraft,"Open a design with 9,704 layers",2,1475.4
-FigCraft,"Open a design with 9,704 layers",3,1474.2
-FigCraft,"Open a design with 9,704 layers",4,1477.5
-FigCraft,"Open a design with 9,704 layers",5,1473.7
-FigCraft,"Duplicate the whole page, 9,704 layers",1,485.3
-FigCraft,"Duplicate the whole page, 9,704 layers",2,579.7
-FigCraft,"Duplicate the whole page, 9,704 layers",3,579.4
-FigCraft,"Export one frame as a PNG, 2,592 x 3,486 pixels",1,1188.9
-FigCraft,"Export one frame as a PNG, 2,592 x 3,486 pixels",2,1201
-FigCraft,"Export one frame as a PNG, 2,592 x 3,486 pixels",3,1195.9
-OpenPencil,"Open a design with 9,704 layers",1,15754.5
-OpenPencil,"Open a design with 9,704 layers",2,12396.4
-OpenPencil,"Open a design with 9,704 layers",3,12652.6
-OpenPencil,"Open a design with 9,704 layers",4,12449.6
-OpenPencil,"Open a design with 9,704 layers",5,12556.5
-OpenPencil,"Duplicate the whole page, 9,704 layers",1,4648.8
-OpenPencil,"Duplicate the whole page, 9,704 layers",2,4467.6
-OpenPencil,"Duplicate the whole page, 9,704 layers",3,4470.4
-OpenPencil,"Export one frame as a PNG, 2,592 x 3,486 pixels",1,2041.4
-OpenPencil,"Export one frame as a PNG, 2,592 x 3,486 pixels",2,2047.1
-OpenPencil,"Export one frame as a PNG, 2,592 x 3,486 pixels",3,2049.5
+FigCraft,"Open a design with 9,704 layers",1,1599.2
+FigCraft,"Open a design with 9,704 layers",2,1581.8
+FigCraft,"Open a design with 9,704 layers",3,1614.2
+FigCraft,Duplicate 70 objects,1,570.1
+FigCraft,Duplicate 70 objects,2,552.9
+FigCraft,Duplicate 70 objects,3,570.6
+FigCraft,"Export one frame as a PNG, 2,592 x 3,486 pixels",1,1289.3
+FigCraft,"Export one frame as a PNG, 2,592 x 3,486 pixels",2,1367.8
+FigCraft,"Export one frame as a PNG, 2,592 x 3,486 pixels",3,1297.7
+OpenPencil,"Open a design with 9,704 layers",1,12869.7
+OpenPencil,"Open a design with 9,704 layers",2,12615.9
+OpenPencil,"Open a design with 9,704 layers",3,12695.6
+OpenPencil,Duplicate 70 objects,1,4699.5
+OpenPencil,Duplicate 70 objects,2,4461.9
+OpenPencil,Duplicate 70 objects,3,4458.4
+OpenPencil,"Export one frame as a PNG, 2,592 x 3,486 pixels",1,1997.5
+OpenPencil,"Export one frame as a PNG, 2,592 x 3,486 pixels",2,1997.5
+OpenPencil,"Export one frame as a PNG, 2,592 x 3,486 pixels",3,1974
+Agent-Native Design,"Open a design with 9,704 layers",1,8609.2
+Agent-Native Design,"Open a design with 9,704 layers",2,8480.3
+Agent-Native Design,"Open a design with 9,704 layers",3,8652.6
+Agent-Native Design,Duplicate 70 objects,1,21262.7
+Agent-Native Design,Duplicate 70 objects,2,22279.5
+Agent-Native Design,Duplicate 70 objects,3,21810.5
+Agent-Native Design,"Export one frame as a PNG, 2,592 x 3,486 pixels",1,1791.2
+Agent-Native Design,"Export one frame as a PNG, 2,592 x 3,486 pixels",2,1761.2
+Agent-Native Design,"Export one frame as a PNG, 2,592 x 3,486 pixels",3,1804

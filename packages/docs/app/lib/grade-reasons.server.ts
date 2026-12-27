@@ -455,11 +455,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/figma": {
     "Agent-Native Design": {
-      Performance: {
-        sentence:
-          "Agent-Native Design exported our test picture, but when it duplicated 70 objects, some copies weren't saved (58 of 70 in our first try, 57 in our second). That left only two jobs to compare, and a speed grade needs three.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence: enUS.feedback.designSearch,
         status: "Too few reports",
@@ -468,7 +463,7 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
+          "We timed FigCraft, OpenPencil and Agent-Native Design without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
         status: "Not tested",
       },
     },
@@ -1874,15 +1869,8 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
+          "We timed FigCraft, OpenPencil and Agent-Native Design without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
         status: "Not tested",
-      },
-    },
-    "Agent-Native Design": {
-      Performance: {
-        sentence:
-          "Agent-Native Design exported our test picture, but when it duplicated 70 objects, some copies weren't saved (58 of 70 in our first try, 57 in our second). That left only two jobs to compare, and a speed grade needs three.",
-        status: "Not graded",
       },
     },
   },
@@ -2389,15 +2377,8 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
+          "We timed FigCraft, OpenPencil and Agent-Native Design without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
         status: "Not tested",
-      },
-    },
-    "Agent-Native Design": {
-      Performance: {
-        sentence:
-          "Agent-Native Design exported our test picture, but when it duplicated 70 objects, some copies weren't saved (58 of 70 in our first try, 57 in our second). That left only two jobs to compare, and a speed grade needs three.",
-        status: "Not graded",
       },
     },
   },
