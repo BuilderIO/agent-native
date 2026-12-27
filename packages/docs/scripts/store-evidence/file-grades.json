@@ -802,7 +802,7 @@
     },
     "note": "We checked opening only on Linux. The two apps used different sets of published files.",
     "notes": {
-      "Agent-Native Calendar": "We checked 12 distinct ICS files using the reader behind the Import command. Four came from Mozilla and eight from the icalendar library. All 21 event entries kept their titles. Three other files were exact duplicates, so we counted each just once. This check didn’t cover saving events to an account.",
+      "Agent-Native Calendar": "12 distinct ICS files imported through the Import reader; all 21 events kept their titles. Saving events to an account wasn’t tested.",
       "Thunderbird": "Thunderbird 153.9.0esr showed the expected titles and dates for 13 event entries in four ICS files in its import preview. It also showed the event and status in 11 invitation emails, including cancellations and changes to recurring events. All 15 files came from Mozilla’s published tests. We didn’t add events or reply."
     },
     "totals": {
