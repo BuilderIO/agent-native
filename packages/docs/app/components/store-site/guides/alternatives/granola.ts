@@ -103,7 +103,8 @@ export const granolaAlternatives: AlternativesGuide = {
           "**Check who owns each job.** In a separate test, we uploaded one recording of the call on a Mac and asked for three summaries. The transcript had Maya’s job going to Sam, and every summary mentioned Sam. Next steps still gave the job to Maya twice, and to both of them once.",
           "**Your own notes may stay separate.** The reminder we typed was saved every time, but no first summary mentioned it. It appeared once we asked for a new one.",
           "**We found no way to correct the transcript.** You can’t fix a misheard word or put a name on Them. Adding Jon to the guest list did put his name in the next summary.",
-          "**It needs room.** Yogurt picks models to suit your computer. They took up 6.8 GB on a Mac with 16 GB of memory. On a Linux computer with 60 GB they needed 19 GB at first, then 14 GB.",
+          "**It needs room.** Yogurt picks models to suit your computer. In our tests, they took up 6.8 GB on a Mac with 16 GB of memory. On a Linux computer with 60 GB of memory they needed 19 GB at first, then 14 GB.",
+          "**Setup can be a big download.** Yogurt can download models automatically during setup. Based on version 0.3.126’s setup code, we estimate that the default English setup on an Apple silicon Mac with 48 GB of memory could download about 21 GB, including a larger model upgrade. We haven’t measured that.",
         ],
         questions: [
           {
