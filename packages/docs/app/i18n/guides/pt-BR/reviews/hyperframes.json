@@ -368,14 +368,6 @@
       "h": "8e04af012eb0",
       "t": "Um gráfico de horas de luz do dia no After Effects, com o Graph Editor aberto abaixo"
     },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "Não cronometramos, porque não temos um projeto que os dois aplicativos consigam abrir."
-    },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "gr:reviews/hyperframes:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
       "t": "Não tínhamos o complemento pago Bodymovin para exportar animações do After Effects e testá-las no HyperFrames."
@@ -383,14 +375,6 @@
     "gr:reviews/hyperframes:HyperFrames:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Ainda não é possível testar"
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "Não cronometramos, porque não temos um projeto que os dois aplicativos consigam abrir."
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
     },
     "rev:hyperframes:note:keyframes": {
       "h": "061fa94db4cd",
@@ -411,6 +395,30 @@
     "hl:hyperframes[1].source": {
       "h": "c96148755742",
       "t": "GitHub, 2026, no Linux"
+    },
+    "rev:hyperframes:perf": {
+      "h": "050b70189613",
+      "t": "Em um teste de renderização separado no Linux com uma NVIDIA L4, o EffectCraft terminou cada vídeo em 4.6 a 6.8 segundos. O HyperFrames levou de 8 a 9.6 segundos. Cada app usou a própria qualidade padrão, então os tamanhos de arquivo diferiram muito. O vídeo com imagens ocupou 9.2 MB no EffectCraft e 3.4 MB no HyperFrames."
+    },
+    "rev:hyperframes:perfText.summary": {
+      "h": "050b70189613",
+      "t": "Em um teste de renderização separado no Linux com uma NVIDIA L4, o EffectCraft terminou cada vídeo em 4.6 a 6.8 segundos. O HyperFrames levou de 8 a 9.6 segundos. Cada app usou a própria qualidade padrão, então os tamanhos de arquivo diferiram muito. O vídeo com imagens ocupou 9.2 MB no EffectCraft e 3.4 MB no HyperFrames."
+    },
+    "rev:hyperframes:perfText.scope": {
+      "h": "8fec63f40577",
+      "t": "Mediana de três rodadas por tarefa · Linux · 27 de dezembro de 2026"
+    },
+    "rev:hyperframes:perfText.method": {
+      "h": "50b4e7b474b3",
+      "t": "Criamos as mesmas três cenas silenciosas de dez segundos em cada app. Cronometramos cada renderização desde o início do processo até a última gravação no arquivo H.264. Alternamos qual app começava primeiro, começando pelo EffectCraft. Todos os 18 vídeos contiveram 250 quadros a 1920 × 1080 e 25 quadros por segundo. O EffectCraft escolheu o processador para o texto e a placa gráfica para as outras duas tarefas."
+    },
+    "rev:hyperframes:perfText.limits": {
+      "h": "f930884a7127",
+      "t": "Estas notas cobrem apenas a renderização. A nota do EffectCraft em relação ao After Effects vem do teste separado no Mac."
+    },
+    "rev:hyperframes:perfText.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como cronometramos e todos os resultados"
     }
   }
 }

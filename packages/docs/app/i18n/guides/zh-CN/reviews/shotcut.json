@@ -217,44 +217,16 @@
       "t": "Premiere 应该能读取，但有限制。它只涵盖一条视频轨道，而且**通常会省略标题、特效、颜色和速度变化**。我们没有在 Premiere 中试过。"
     },
     "rev:shotcut:story:sound.heading": {
-      "h": "b1e3c282c9d2",
-      "t": "Shotcut 能避免音乐声盖过人声吗？"
+      "h": "d93f9b830cfd",
+      "t": "在 Shotcut 中如何平衡音乐与对白？"
     },
     "rev:shotcut:story:sound.b[0].t[0]": {
-      "h": "00233e088f25",
-      "t": "**可以，使用自动闪避功能即可。**把人声放在音乐上方的轨道，然后在音乐轨道上启用该功能。"
+      "h": "7e7099199809",
+      "t": "**每个轨道都有音量滑杆，你可以逐点设置音量变化。**我们没有发现播放时录制推子动作的方法，而 Premiere Pro 可以做到。"
     },
     "rev:shotcut:story:sound.b[1].t[0]": {
-      "h": "c6f2bf394839",
-      "t": "上方轨道声音变大时，Shotcut 会降低音乐音量，之后再调回来。请勿把嘈杂片段放在这些轨道上，否则它们也会让音乐音量降低。"
-    },
-    "rev:shotcut:story:sound.b[2].t[0]": {
-      "h": "095242c3fdaa",
-      "t": "如果您不确定音量设置，Audio Mixing Assistant 会询问每条音轨的用途，并列出建议的调整，您可以取消勾选不喜欢的调整。我们没有试过这两个工具。"
-    },
-    "rev:shotcut:story:sound.b[3].img[0].alt": {
-      "h": "9f6597e076d9",
-      "t": "Shotcut，音频布局已打开"
-    },
-    "rev:shotcut:story:sound.b[3].img[0].detail": {
-      "h": "e76eefec39e5",
-      "t": "每条轨道上都有音量滑块，右侧有峰值表"
-    },
-    "rev:shotcut:story:sound.b[3].img[1].alt": {
-      "h": "0ce9358f78a0",
-      "t": "Premiere Pro，轨道混音器已打开，并显示音乐的闪避控制"
-    },
-    "rev:shotcut:story:sound.b[3].img[1].detail": {
-      "h": "2b3a31b51cd8",
-      "t": "轨道混音器，右侧为闪避控制"
-    },
-    "rev:shotcut:story:sound.b[4].t[0]": {
-      "h": "60ec424a6af4",
-      "t": "**Premiere Pro 仍然提供更多控制。**您可以在播放时录制推子操作；我们没有在 Shotcut 中找到实现这一点的方法。"
-    },
-    "rev:shotcut:story:sound.b[5].t[0]": {
-      "h": "6afa7496c136",
-      "t": "如果要细致修复录音，Shotcut 的开发者建议使用 Audacity，这是一款免费的音频编辑器。"
+      "h": "aa5fbf3005b0",
+      "t": "自动闪避（Automatic ducking）可以在它上方轨道变响时压低音乐，音频混音助手（Audio Mixing Assistant）会建议电平。我们两者都没有试过，至于精细修复，Shotcut 的作者建议使用免费声音编辑器 Audacity。"
     },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
@@ -284,57 +256,17 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.heading": {
-      "h": "cfe0fc974870",
-      "t": "您可以放心用 Shotcut 剪长项目吗？"
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[0].t[0]": {
-      "h": "2e5af58b088d",
-      "t": "**我们无法担保。** 我们没有在 Shotcut 里手工剪完整部影片，一位评测者报告，播放带文字或特效的片段时会出现卡顿。"
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[1].t[0]": {
-      "h": "c46b45152b08",
-      "t": "**在设置里把备份改成每小时。** 默认情况下，Shotcut 只在你保存时每天保留约一次旧副本。"
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[2].t[0]": {
-      "h": "8d5bfe49bc94",
-      "t": "它还会在您工作时保存一份恢复副本。项目崩溃后重新打开时，它会提供这份副本。我们没有测试它能否恢复较长的剪辑项目。"
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[3].t[0]": {
-      "h": "9c5693267867",
-      "t": "**退出前请关闭项目**，因为在项目打开时退出，Shotcut 每次都崩溃。我们保存的工作完好无损。"
-    },
     "rev:shotcut:story:vertical.heading": {
-      "h": "bcf23f08bd5a",
-      "t": "Shotcut 能把宽屏视频改成适合 TikTok 或 Reels 的竖屏视频吗？"
+      "h": "042781ff62a6",
+      "t": "Shotcut 能为 TikTok 或 Reels 制作竖屏视频吗？"
     },
     "rev:shotcut:story:vertical.b[0].t[0]": {
-      "h": "37348bd046ec",
-      "t": "**可以，把一个竖屏画框移到横屏视频上即可。** "
-    },
-    "rev:shotcut:story:vertical.b[0].t[1]": {
-      "h": "87533a1d8bc0",
-      "t": "导出时选择 Reframe"
-    },
-    "rev:shotcut:story:vertical.b[0].t[2]": {
-      "h": "895da3c2e1ce",
-      "t": "，选取 9:16 画幅，并将其放在您想保留的画面区域上。"
+      "h": "2b33b087c958",
+      "t": "**可以。在竖屏项目中，你把每个广角镜头放大到填满画面。**Shotcut 不会替你找主体，所以每个镜头都得由你自己摆放。"
     },
     "rev:shotcut:story:vertical.b[1].t[0]": {
-      "h": "5e13d532adc4",
-      "t": "您也可以在影片播放时移动画框。我们自己还没试过 Reframe。"
-    },
-    "rev:shotcut:story:vertical.b[2].t[0]": {
-      "h": "7d2815d80fa6",
-      "t": "**您的横屏版本会保持原样。**关闭 Reframe 后，您也可以导出横屏版本。"
-    },
-    "rev:shotcut:story:vertical.b[3].t[0]": {
-      "h": "9d26bcea6e15",
-      "t": "**Shotcut 不会为你找到主体。** 你需要自己放置画框，或者让它跟随你已跟踪的对象。画框在整个视频中保持同一尺寸。"
-    },
-    "rev:shotcut:story:vertical.b[4].t[0]": {
-      "h": "6a4d987dd21e",
-      "t": "Linear 10-bit GPU/CPU 模式下无法使用 Reframe。如果您只需要竖屏版本，可以直接创建竖屏项目。"
+      "h": "ea6253596a99",
+      "t": "若想保留一次广角剪辑并在导出时裁剪，"
     },
     "rev:shotcut:story:vertical.credit[0]": {
       "h": "8c91b740e64f",
@@ -364,53 +296,21 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
-    "rev:shotcut:story:multicam.heading": {
-      "h": "256bc4d52a45",
-      "t": "Shotcut 能剪辑用两台摄像机拍摄的采访吗？"
-    },
-    "rev:shotcut:story:multicam.b[0].t[0]": {
-      "h": "0349a47946e3",
-      "t": "**可以，但需要您手动切换。**Shotcut 可以根据声音对齐两个片段。"
-    },
-    "rev:shotcut:story:multicam.b[1].t[0]": {
-      "h": "7104e790c301",
-      "t": "我们没找到多机位切换器，因此您需要在不同轨道上剪切切换各个角度。用于短采访的话，这样也够用。"
-    },
-    "rev:shotcut:story:multicam.b[2].t[0]": {
-      "h": "e1fa55c0e564",
-      "t": "**如果您每周都用多台摄像机拍摄，请继续使用 Premiere Pro。**Kdenlive 是一款可以在播放时切换角度的免费编辑器，但我们还没试过这项功能。"
-    },
     "rev:shotcut:story:tracking.heading": {
-      "h": "2afd50132dc8",
-      "t": "Shotcut 中的文字能跟随移动的对象吗？"
+      "h": "e7f06b937e1a",
+      "t": "Shotcut 能跟踪移动的主体吗？"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "8f9e7b96855d",
-      "t": "**可以，先追踪它应该跟随的对象即可。** "
+      "h": "846b935b158c",
+      "t": "**可以。我们画了一个框把它框住后，运动跟踪器（Motion Tracker）就跟住了片段中的红色小屋。** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
-      "h": "15223dedaeeb",
-      "t": "在对象周围画一个框"
+      "h": "a03a7b49345b",
+      "t": "Shotcut 的运动跟踪器指南"
     },
     "rev:shotcut:story:tracking.b[0].t[2]": {
-      "h": "f8c850410f97",
-      "t": "，让 Shotcut 分析片段，然后将该运动加载到文字滤镜中。"
-    },
-    "rev:shotcut:story:tracking.b[1].t[0]": {
-      "h": "f81f9152c5f2",
-      "t": "你只需跟踪一次：相同的运动也能引导遮罩或你叠放的图片。我们尚未尝试附加文字。"
-    },
-    "rev:shotcut:story:tracking.b[2].img[0].alt": {
-      "h": "cd38245cf916",
-      "t": "Shotcut 的 Motion Tracker，绿色框框住了雪溪旁的一间红色小屋"
-    },
-    "rev:shotcut:story:tracking.b[2].img[0].detail": {
-      "h": "814eec7ed5f4",
-      "t": "绿色框正在跟随小屋"
-    },
-    "rev:shotcut:story:tracking.b[3].t[0]": {
-      "h": "77b045b025d9",
-      "t": "**把小调整留到最后。**如果您手动调整运动后又重新加载跟踪数据，之前的调整就会丢失。"
+      "h": "a58e32c020bf",
+      "t": " 展示了文字、蒙版或图片如何跟随同样的运动。我们还没有尝试把文字附加上去。"
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",
@@ -628,14 +528,6 @@
       "h": "f83d298e6751",
       "t": "未评分"
     },
-    "rev:shotcut:story:vertical.b[5].img[0].alt": {
-      "h": "adc9f8c7b5fb",
-      "t": "Shotcut 中一段竖屏极光视频，配有文字 This is what aurora looks like from above"
-    },
-    "rev:shotcut:story:vertical.b[5].img[0].detail": {
-      "h": "0d676b1c21f4",
-      "t": "一个竖屏项目，宽画面片段放大后铺满画面"
-    },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Shotcut 导出的 15 秒竖屏虚构渡轮片段。"
@@ -691,6 +583,114 @@
     "rev:shotcut:slides[1].credit[1]": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:timeline-and-filters.heading": {
+      "h": "b3294bf28e9b",
+      "t": "Shotcut 中多轨道剪辑如何进行？"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
+      "h": "8d9ab6e9814b",
+      "t": "**标题、叠化、色彩和音乐都能放在一条时间线上，但导出很慢。**在同一台 Mac 上，一部五分钟影片的导出耗时约为 Final Cut Pro 的四倍。"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
+      "h": "c2a9603cd6d0",
+      "t": "硬件编解码在你开启之前是关闭的。我们还没有手动剪完一部完整的影片，一位评审报告称，播放带文字或效果的片段时会有卡顿。"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
+      "h": "a39803040115",
+      "t": "**项目打开时退出，Shotcut 在全部 14 次尝试中都崩溃了。**先关闭项目在全部 11 次尝试中都避免了崩溃，我们保存的工作完好无损。"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
+      "h": "347cb643c17c",
+      "t": "除非你把 Backup 改为 Hourly，否则旧副本大约每天只保留一份。Shotcut 还会在崩溃后提供一份恢复副本，不过我们还没有在长剪辑上测试过。"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[4].t[0]": {
+      "h": "93ff046ed8e2",
+      "t": "**没有多机位切换器。**Shotcut 可以按声音对齐两台摄像机，但你得在各轨道上手动在机位之间切镜。"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[0].detail": {
+      "h": "ef3b3c1f02fc",
+      "t": "带视频示波器的色彩工作区"
+    },
+    "rev:shotcut:story:tracking.b[2].t[0]": {
+      "h": "cc6c15785bfb",
+      "t": "再次加载轨道会抹除你手动做的调整。"
+    },
+    "rev:shotcut:story:sound.b[2].img[0].detail": {
+      "h": "5386f6cc5bc6",
+      "t": "增益/音量滤镜为 -6.0 dB，带峰值表"
+    },
+    "rev:shotcut:story:vertical.b[1].t[2]": {
+      "h": "65e72108e219",
+      "t": " 会把一个高大的裁剪框滑过成品视频。它全程保持一种尺寸，在 Linear 10-bit GPU/CPU 模式下不可用，我们还没有试过。"
+    },
+    "rev:shotcut:perf": {
+      "h": "9812225ab8f5",
+      "t": "2026 年 12 月 27 日，我们在同一台 Mac 上用相同的片段为四款编辑器计时。没有看到任何时间的 AI 模型检查了每一步在哪里结束。Premiere Pro 的第四轮在最后一个计时步骤之后停止，我们保留了这一轮的时间。Premiere Pro 跑了五轮，另外三款编辑器各跑三轮。评级采用中间时间。Premiere Pro 打开项目时，有两轮用了约 1.5 秒，另外三轮用了约 6 秒。如果只算前三轮，它的评级是 C（62.0）。项目打开约五秒后，Premiere Pro 的“Progress Dashboard”图标会再变化一次。我们没有计入这第二次变化。如果计入，Premiere Pro 会得 D（38.1）。Kdenlive 的打开和导入时间包括它自己的小提示，这些提示在全部加载完成后才消失。去掉这些提示，Kdenlive 会得 D（30.1）。"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[0].alt": {
+      "h": "97c5723802de",
+      "t": "Shotcut 的调色工具旁边是一个结冰的瀑布"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[5]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:shotcut:story:tracking.b[1].img[0].alt": {
+      "h": "cd38245cf916",
+      "t": "Shotcut 的 Motion Tracker，绿色框框住了雪溪旁的一间红色小屋"
+    },
+    "rev:shotcut:story:tracking.b[1].img[0].detail": {
+      "h": "814eec7ed5f4",
+      "t": "绿色框正在跟随小屋"
+    },
+    "rev:shotcut:story:sound.b[2].img[0].alt": {
+      "h": "9f6597e076d9",
+      "t": "Shotcut 打开了音频布局"
+    },
+    "rev:shotcut:story:sound.b[2].img[1].alt": {
+      "h": "0ce9358f78a0",
+      "t": "Premiere Pro，轨道混音器已打开，并显示音乐的闪避控制"
+    },
+    "rev:shotcut:story:sound.b[2].img[1].detail": {
+      "h": "2b3a31b51cd8",
+      "t": "轨道混音器，右侧为闪避控制"
+    },
+    "rev:shotcut:story:vertical.b[1].t[1]": {
+      "h": "a955f76c37cf",
+      "t": "Shotcut 的 Reframe 滤镜"
+    },
+    "rev:shotcut:story:vertical.b[2].img[0].alt": {
+      "h": "adc9f8c7b5fb",
+      "t": "Shotcut 中一段竖屏极光视频，配有文字 This is what aurora looks like from above"
+    },
+    "rev:shotcut:story:vertical.b[2].img[0].detail": {
+      "h": "0d676b1c21f4",
+      "t": "一个竖屏项目，宽画面片段放大后铺满画面"
     }
   }
 }

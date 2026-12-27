@@ -13,88 +13,88 @@
       "t": "一款免費的 Gmail 電子郵件用戶端"
     },
     "rev:mail:reason": {
-      "h": "c1e2446faa55",
-      "t": "我們製作 Agent-Native Mail，這是一個免費收件匣，可以把多個 Gmail 帳戶整合在一起。你可以用鍵盤在對話之間移動，但需要連接網際網路。"
+      "h": "d41da20391a9",
+      "t": "我們製作了 Agent-Native Mail，這是一個免費收件匣，可以把多個 Gmail 帳號合併成一個鍵盤優先、可以一次搜尋的清單。**請在旁邊保留 Gmail，用於手機提醒和離線郵件。**"
     },
     "rev:mail:headline": {
       "h": "aaec1702d1d7",
       "t": "Agent-Native Mail 看起來如何？"
     },
     "rev:mail:body": {
-      "h": "a63ca0f726a8",
-      "t": "**它就像更清爽的 Gmail：在您現有的帳戶中，每個對話串顯示一行。** 選用的 Priority Inbox 模組旨在依重要性整理郵件。\n\n如果您想在清單旁閱讀郵件，Gmail 本身就有這項功能。"
+      "h": "bf8fe65d3bb0",
+      "t": "**感覺就像一個更安靜的 Gmail：每段對話只佔一行，沿用你現有的 Gmail 標籤，還有你用 Add Split 建立的自訂分頁。**\n\n起始畫面中的 High、Medium 和 Low 分組來自選用的 Priority Inbox mod，浮動的回覆框則來自 Docked Compose。"
     },
     "rev:mail:result": {
-      "h": "b5a77cc73b6b",
-      "t": "連結 Google 帳戶後，應用程式就能存取您的郵件。如果這是公司或學校的帳戶，請先確認是否允許外部應用程式讀取郵件。"
+      "h": "a4b2bc9a882e",
+      "t": "**日常分流操作都可以留在鍵盤上。** 用 j 和 k 移動，按 E 表示完成，或按 H 設定提醒，並用 ⌘K 開啟 Mail Commands，不必開啟 Gmail 隱藏的快捷鍵設定。"
     },
     "rev:mail:snag": {
-      "h": "4b071382206b",
-      "t": "Agent-Native Mail 仍處於 alpha 階段。如果有郵件似乎不見了，請先在手機上的 Gmail 查看。"
+      "h": "4630d3346fb7",
+      "t": "**Agent-Native Mail 目前仍是 alpha，運作需要即時連線。** 手機提醒和離線郵件仍由 Gmail 提供，雇主或學校也可能封鎖外部應用程式。"
     },
     "rev:mail:comparison": {
       "h": "5697d03daef4",
       "t": "功能"
     },
     "rev:mail:tradeoff": {
-      "h": "49e41d051cf2",
-      "t": "**Agent-Native Mail 可以把多個 Gmail 帳戶整合到你電腦上的一個收件匣裡。** 搜尋一次就能橫跨所有帳戶。在電腦版 Gmail 中，你得切換帳戶。它的手機應用程式有 All inboxes 檢視。"
+      "h": "66cc84487fe6",
+      "t": "**Agent-Native Mail 把多個 Gmail 帳號匯入電腦上的一個收件匣，並能一次查詢搜尋全部帳號。** 在電腦版 Gmail 裡，你要一個帳號一個帳號切換，而 Gmail 的手機應用程式本身就有「All inboxes」檢視。\n\n**你會失去 Chrome 和 Gmail 手機應用程式的離線模式。** 兩個應用程式開啟的是同一個 Gmail 信箱，所以你不用搬家換信箱地址，也能試用 Agent-Native Mail。"
     },
     "rev:mail:takeaway": {
-      "h": "70c8d1ed38d4",
-      "t": "**若你想一次搜尋多個 Gmail 帳戶，試試 Agent-Native Mail**，並且不用離開對話清單就能回覆。\n\n**若你需要它的手機應用程式或在 Chrome 中離線使用，就繼續用 Gmail。** 如果你只是想讓收件匣安靜一點，先試試關閉 Gmail 的額外分頁標籤。"
+      "h": "05b06e55c195",
+      "t": "**如果你在電腦上同時應付多個 Gmail 帳號，可以試試 Agent-Native Mail**，一次搜尋全部帳號，用鍵盤分流，還能自訂收件匣分區，不必離開你的 Gmail 地址。\n\n**如果你依賴 Chrome 離線存取，或需要手機和桌機共用一個應用程式，請繼續用 Gmail。** 如果你只想讓單一收件匣少一點雜亂，先關掉 Gmail 的 Promotions 和 Social 分頁。"
     },
     "rev:mail:feedback": {
-      "h": "8c1d7f61a975",
-      "t": "Builder.io 製作 Agent-Native Mail，並營運這個網站。\n\n圖片顯示 Split Reading Pane 和 Priority Inbox 這兩個模組如何改變收件匣。我們還沒有試過這些模組。我們用同一套規則評級自己的應用程式，就像評級其他應用程式一樣。Gmail 的功能說明來自 Google 的說明頁面。Unanswered questions 模組的特寫是從我們自己的圖片裁切出來的，裡面顯示的郵件是虛構的。"
+      "h": "6f3e43c5b72b",
+      "t": "Builder.io 製作了 Agent-Native Mail，也營運這個網站。我們用與其他應用程式相同的規則評比自己製作的應用程式。\n\nAgent-Native Mail 的說明來自它的 Apps & Mods 清單、開源範本程式碼，以及我們公布的合成郵件截圖。我們尚未測試正式的 Gmail 帳號，也未測試畫面中的模組（Priority Inbox、Docked Compose、Unanswered questions 和 Split Reading Pane）。Gmail 的功能說明來自 Google 的說明頁面。"
     },
     "rev:mail:desc": {
-      "h": "e387b69b7230",
-      "t": "Agent-Native Mail 為您現有的 Gmail 帳戶提供更簡潔的收件匣，還能用鍵盤瀏覽對話串。看看它和 Gmail 相比，能做什麼、不能做什麼。"
+      "h": "6c6045fda8c9",
+      "t": "Agent-Native Mail 把多個 Gmail 帳號匯入一個鍵盤優先的收件匣，一次查詢就能搜尋全部帳號。看看它與 Gmail 並排時能處理什麼。"
     },
     "rev:mail:v.intro": {
-      "h": "16dd7b213ed6",
-      "t": "**較為安靜的郵件清單能否處理您的信件，還是您仍需要把 Gmail 放在一旁備用？**我們是針對您現有的 Gmail 帳號打造這款早期版收件匣。"
+      "h": "b2299bd97106",
+      "t": "Gmail 在電腦上把多個帳號分散在不同分頁，也預設關閉許多快捷鍵。**一個鍵盤優先的收件匣能一次處理多個 Gmail 帳號嗎，還是你最後仍要靠旁邊的 Gmail？**"
     },
     "rev:mail:v.good[0]": {
-      "h": "b9e5fbe29f28",
-      "t": "**您可以繼續使用原本的地址。** 我們的 Mail 頁面表示，您可以使用現有的 Gmail 帳戶。"
+      "h": "d01a08b8a55b",
+      "t": "**一次搜尋多個 Gmail 帳號。** 一個收件匣把已連線的 Gmail 帳號匯在一起，一次查詢就能涵蓋全部，不必像電腦版 Gmail 那樣切換分頁。"
     },
     "rev:mail:v.good[1]": {
-      "h": "0d2fbfad038b",
-      "t": "**您可以全程使用鍵盤操作。**使用 j 與 k 或方向鍵在對話之間移動，並在回覆時同時檢視整串討論。"
+      "h": "eaa71d40f8fc",
+      "t": "**用鍵盤處理郵件。** 用 j 和 k 或方向鍵逐段瀏覽對話，按一下就標示完成或延後，並直接在對話旁邊回覆。"
     },
     "rev:mail:v.bad[0]": {
-      "h": "c7ae89c45b55",
-      "t": "**你需要連線。** Agent-Native Mail 沒有自己的離線模式或手機應用程式。"
+      "h": "e78c140d0cc4",
+      "t": "**僅限 Gmail 帳號。** 它無法連接 Outlook、iCloud 或 Yahoo 郵件。"
     },
     "rev:mail:v.bad[1]": {
-      "h": "3002039e8972",
-      "t": "**中斷連結不會刪除已儲存的內容。** 在 Google 帳戶中移除它的存取權後，它就無法再讀取您的郵件。"
+      "h": "58f3b802a4c2",
+      "t": "**沒有離線模式，也沒有手機應用程式。** 你需要網際網路連線，而且還是會在手機上保留 Gmail，用於行動郵件和提醒。"
     },
     "rev:mail:v.bad[2]": {
-      "h": "a3daeebce549",
-      "t": "**已儲存的郵件會保留，直到您提出要求。** 隱私權政策表示，您必須提出要求，才能刪除已儲存的內容。"
+      "h": "9f45ebce5dc9",
+      "t": "**中斷連線只能停止新的存取，停不掉已儲存的資料。** 在你的 Google Account 撤銷存取權後，它就無法讀取郵件，但要刪除已經儲存的資料，必須聯絡我們。"
     },
     "rev:mail:win.alt": {
-      "h": "474389cc801d",
-      "t": "Agent-Native Mail 搭配 Priority Inbox 模組，顯示 All、Important、Other 和 Studio 分頁，以及分為 High、Medium 和 Low 的虛構郵件"
+      "h": "4d47e2284a8e",
+      "t": "Agent-Native Mail 使用選用的 Priority Inbox mod，上方有 All、Important、Other 和 Studio 分頁，下方是分成 High、Medium 和 Low 的合成訊息"
     },
     "rev:mail:slides[0].alt": {
-      "h": "c81159ba8829",
-      "t": "Agent-Native Mail 中的一封回覆，旁邊的清單顯示三個問題中有一個尚未回答"
+      "h": "dc801212e924",
+      "t": "Agent-Native Mail 的單行收件匣清單，有 All、Important 和 Add Split 分頁，還有一個停靠式回覆草稿，在合成郵件上顯示 Send、Send later 和 Remind me"
     },
     "rev:mail:slides[0].caption": {
-      "h": "2c4be0a54110",
-      "t": "搭配我們的 Unanswered questions 模組展示。"
+      "h": "342da78b4b1e",
+      "t": "畫面中使用的是我們的 Docked Compose mod。"
     },
     "rev:mail:method[0][0]": {
       "h": "312d8727c8da",
       "t": "我們確認 Gmail 網頁版在五個月有更新。Google 的公告沒有告訴我們每次推送何時完成。"
     },
     "rev:mail:method[1][0]": {
-      "h": "eb8d6e4784bf",
-      "t": "我們參考了它在 Apps & Mods 中的上架資訊，以及已發布的模組圖片。我們沒有試用這些模組。"
+      "h": "81cdaad0e44d",
+      "t": "我們使用它在 Apps & Mods 的清單、開源範本程式碼，以及我們公布的合成郵件截圖。我們尚未測試正式的 Gmail 帳號或畫面中的模組。"
     },
     "rev:mail:method[2][0]": {
       "h": "a24f4c84bbc4",
@@ -113,8 +113,8 @@
       "t": "Agent-Native Mail 能搭配 Outlook 或多個帳戶使用嗎？"
     },
     "rev:mail:compat.body": {
-      "h": "b7cb0b96583a",
-      "t": "**如果帳戶屬於公司或學校，請先確認是否允許外部應用程式讀取。** Gmail 手機應用程式已能一起顯示多個帳戶；Thunderbird 則能在電腦上把所有帳戶的郵件集中到同一個收件匣。"
+      "h": "ec96cc250fae",
+      "t": "**雇主或學校可能不允許在它的 Google 帳號上使用外部應用程式。** Gmail 的手機應用程式本身就能把多個帳號一起顯示，Thunderbird 也能在一個桌面收件匣中合併 Gmail、Outlook 和 Yahoo。"
     },
     "rev:mail:compat.evidence": {
       "h": "1390b993510e",
@@ -157,48 +157,16 @@
       "t": "有文件記錄"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "39e268f4ab7b",
-      "t": "**可以一起查看來自多個 Gmail 帳戶的訊息。** Mail 專案有文件說明這項功能。我們還沒有用真實帳戶測試過。"
-    },
-    "rev:mail:story:less-noise.heading": {
-      "h": "63aa672585a3",
-      "t": "如何最快讓收件匣變清爽？"
-    },
-    "rev:mail:story:less-noise.body": {
-      "h": "a2ad77cb67de",
-      "t": "**先找出您能明確指出的雜亂來源。** 如果是電子報或社群更新，可以試試 Gmail 的 Promotions 和 Social 分頁，或篩選特定寄件者。\n\n如果問題在於找出哪些郵件需要優先回覆，Agent-Native Mail 會顯示 Important 和 Other 等分頁。\n\n選用的 Priority Inbox 模組會新增 High、Medium 和 Low 分組。我們尚未測試它整理真實郵件的效果。"
-    },
-    "rev:mail:story:missed-questions.heading": {
-      "h": "cb90bddd868c",
-      "t": "它能找出我忘了回答的問題嗎？"
-    },
-    "rev:mail:story:missed-questions.body": {
-      "h": "00194a38c1e4",
-      "t": "**Unanswered questions 模組旨在找出草稿中的遺漏之處。**想像一下，對方詢問某項工作要多少錢、何時能完成，以及由誰簽核。\n\n您回覆了價格與日期，卻漏掉了人名。我們公開的範例展示了該模組如何指出這個尚未回答的問題。\n\n我們尚未在真實郵件上測試過此功能，因此在寄出重要回覆前，請先與原信對照確認。"
-    },
-    "rev:mail:story:missed-questions.img[0].alt": {
-      "h": "c81159ba8829",
-      "t": "Agent-Native Mail 中的一封回覆，旁邊的清單顯示三個問題中有一個尚未回答"
-    },
-    "rev:mail:story:reading-pane.heading": {
-      "h": "3b48eae8ac92",
-      "t": "我可以在清單旁閱讀郵件嗎？"
-    },
-    "rev:mail:story:reading-pane.body": {
-      "h": "8c5436908ee9",
-      "t": "**可以，而且 Gmail 本身就已經做得到。**如果您只需要這項功能，只要在 Gmail 的「收件匣」設定中開啟讀取窗格即可。\n\n選用的 Split Reading Pane 模組會將收件匣保留在左側，並在右側開啟對話。寄件者與主旨會在清單中佔用兩行簡短的空間，我們尚未實際試用該模組。"
-    },
-    "rev:mail:story:reading-pane.img[0].alt": {
-      "h": "9d304311e419",
-      "t": "Agent-Native Mail 左側顯示寄件者和主旨清單，右側開啟一個對話串"
+      "h": "e528170bbace",
+      "t": "**一起檢視並搜尋來自多個 Gmail 帳號的訊息。** 這記錄在 Mail 專案和範本程式碼中；我們尚未以正式帳號測試。"
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",
       "t": "我的 Gmail 篩選器還能用嗎？"
     },
     "rev:mail:qa[0][1]": {
-      "h": "c777777b1d37",
-      "t": "**應該可以。** 這些篩選器是在 Gmail 中設定的，Google 會用它們整理新郵件。我們的隱私權政策指出，Mail 應用程式可以變更 Gmail 設定，包括篩選器。\n\n我們尚未測試篩選器是否能正常運作，因此連接後請檢查您的篩選器。"
+      "h": "8e1f5ba7895f",
+      "t": "**應該可以。** 它們是在 Gmail 中設定的，Google 用它們來分類新郵件。我們的隱私權政策說明，我們的 Mail 應用程式可以變更 Gmail 設定，包括篩選器。\n\n我們尚未用它測試篩選器。"
     },
     "rev:mail:qa[0][2]": {
       "h": "8ef1387ccb17",
@@ -209,8 +177,8 @@
       "t": "Agent-Native Mail 能讀取和保留哪些內容？"
     },
     "rev:mail:qa[1][1]": {
-      "h": "74d812b1a918",
-      "t": "**我們的隱私權政策指出，Mail 應用程式可以讀取您的郵件和附件、寄出您撰寫的郵件，以及變更標籤和 Gmail 設定（例如篩選器）。** 政策未說明適用於哪個版本；您的資訊不會被出售、用於廣告或用來訓練通用 AI 模型，Mail 也會查詢您的聯絡人。\n\nGoogle 資料可能會與協助營運服務的公司分享，刪除的資訊也可能在備份中保留一段時間，因此請勿連接含有不宜分享郵件的帳戶。"
+      "h": "cd26036de0f7",
+      "t": "**我們的隱私權政策說明，我們的 Mail 應用程式可以讀取你的訊息和附件、寄出你寫的郵件，並變更標籤以及 Gmail 設定（例如篩選器）。** 它沒有寫明指的是哪個版本；這些資料不會被出售、不會用於廣告，也不會用於訓練一般 AI 模型，而且 Mail 也會查尋你的聯絡人。\n\nGoogle 資料可能會與協助營運這項服務的公司分享，已刪除的資訊也可能在備份中保留一段時間。"
     },
     "rev:mail:qa[1][2]": {
       "h": "3b497187f026",
@@ -257,8 +225,8 @@
       "t": "這篇評測涵蓋哪個版本？"
     },
     "rev:mail:qa[5][1]": {
-      "h": "31d07cecf832",
-      "t": "**較新的版本，可在網頁或 Agent-Native 桌面應用程式中開啟。**它與開源版本分開。"
+      "h": "7f0a7a566370",
+      "t": "**是較新的版本，可在網頁或 Agent-Native 桌面應用程式中開啟。**它與開源範本分開。"
     },
     "rev:mail:qa[5][2]": {
       "h": "31cdd64dcf8c",
@@ -377,8 +345,8 @@
       "t": "Gmail 的手機應用程式有「所有收件匣」檢視模式，在電腦上則需要切換帳號。Agent-Native Mail 則將多個 Gmail 帳號整合在同一個收件匣中。"
     },
     "rev:mail:note:search-mail": {
-      "h": "677e2af11289",
-      "t": "Gmail 可依寄件者、主旨列與信件內文字詞搜尋。Agent-Native Mail 則能以單一查詢同時搜尋所有已連線的收件匣。"
+      "h": "26badea885a8",
+      "t": "Gmail 會依寄件者、主旨行和訊息內文中的詞彙搜尋。Agent-Native Mail 用 Gmail 搜尋語法，一次查詢就能跨所有已連線收件匣搜尋，也能篩選到單一帳號或儲存搜尋。"
     },
     "rev:mail:note:attach-files": {
       "h": "2bc6ccb827be",
@@ -431,6 +399,42 @@
     "rev:mail:note:address": {
       "h": "a75adc9fb25f",
       "t": "我們的 Mail 頁面說明您可以繼續使用原有的 Gmail 帳號。"
+    },
+    "rev:mail:v.good[2]": {
+      "h": "5bd685717423",
+      "t": "**建立你自己的收件匣分區和規則。** 保留你的 Gmail 標籤，用 Add Split 新增自訂分頁，並用淺白的語言寫規則，讓新進郵件自動加上標籤、封存、加星號或丟到垃圾桶。"
+    },
+    "rev:mail:story:multi-account-search.heading": {
+      "h": "087204d8109b",
+      "t": "我能一次搜尋多個 Gmail 帳號嗎？"
+    },
+    "rev:mail:story:multi-account-search.body": {
+      "h": "30c025822e73",
+      "t": "**可以。多帳號搜尋是 Gmail 網頁版沒有給你的主要工作流程。** 連接一個以上的 Gmail 帳號後，一個收件匣會把各帳號的對話一起顯示，不必再切換分頁。\n\n一次搜尋會用你在 Gmail 中已經熟悉的搜尋詞彙（例如 from: 和 is:unread），涵蓋每一個已連線的帳號。Mail 專案有文件記錄這項功能，我們尚未以正式帳號測試。"
+    },
+    "rev:mail:story:keyboard-triage.heading": {
+      "h": "302182cab6d9",
+      "t": "閱覽、回覆和清除對話如何操作？"
+    },
+    "rev:mail:story:keyboard-triage.body": {
+      "h": "579fd02ee538",
+      "t": "**你不用伸手去碰滑鼠，就能閱覽、回覆、延後和封存。** 你的回覆就在訊息紀錄正下方，E 會把對話標示完成，H 會設定提醒。\n\n這封虛構對話中用來標記遺漏問題的清單，來自選用的 Unanswered questions mod。我們尚未以真實郵件測試它。"
+    },
+    "rev:mail:story:keyboard-triage.img[0].alt": {
+      "h": "53c5a711be7d",
+      "t": "在 Agent-Native Mail 中開啟的一封合成對話，有回覆草稿、Send later 和 Remind me 控制項，底部有鍵盤提示，還有選用的 Unanswered questions mod 標記了一個遺漏的問題"
+    },
+    "rev:mail:story:splits-and-rules.heading": {
+      "h": "84c61d355432",
+      "t": "我能拆分收件匣、自動分類，或在清單旁邊閱覽嗎？"
+    },
+    "rev:mail:story:splits-and-rules.body": {
+      "h": "23a4fb4471a5",
+      "t": "**你可以建立自己的收件匣分頁，並用淺白的話描述分類規則。** Add Split 會為某個主題或某個人建立一個分頁，規則能讓新進郵件加上標籤、封存、加星號或丟到垃圾桶。\n\nGmail 在它的「Inbox」設定中本身就有閱覽窗格。Agent-Native Mail 則透過這裡顯示的選用 Split Reading Pane mod 新增一個，我們尚未試過。"
+    },
+    "rev:mail:story:splits-and-rules.img[0].alt": {
+      "h": "2e090d63323f",
+      "t": "Agent-Native Mail 左側有合成對話清單和 Add Split 按鈕，右側開啟了一段對話，使用的是選用的 Split Reading Pane mod"
     }
   }
 }

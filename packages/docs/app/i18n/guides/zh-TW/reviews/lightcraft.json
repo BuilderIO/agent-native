@@ -217,40 +217,32 @@
       "t": "若你希望評分隨 JPEG 一起傳遞，請使用星級。匯出時可能會捨棄「精選」標記（星級保留了下來，「精選」標記被捨棄了）。"
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
-      "h": "6dbc35e35014",
-      "t": "標記一張照片後，兩張照片可能仍維持選取狀態，因此匯出前請只選取您最喜歡的那張。Agent-Native 的選用 Blink Compare 模組會以相同縮放比例切換顯示兩張照片。"
+      "h": "4e5b46eb5a68",
+      "t": "標記一張照片可能會讓兩張都維持選取狀態，所以匯出前請只選取你最喜歡的那一張。選用的 "
     },
     "rev:lightcraft:story:compare-shots.b[4].img[0].alt": {
       "h": "5e2a3361dd84",
       "t": "LightCraft 中並排顯示的兩張荒原日出照片，每張下方都有星級評分"
     },
-    "rev:lightcraft:story:compare-shots.b[4].img[1].alt": {
-      "h": "5a06ca0d7073",
-      "t": "一張花朵照片填滿 LightCraft 視窗，Blink Compare 模組顯示兩個版本中的第二張"
-    },
-    "rev:lightcraft:story:compare-shots.b[4].img[1].detail": {
-      "h": "be84b228bb08",
-      "t": "Blink Compare 模組"
-    },
     "rev:lightcraft:story:compare-shots.credit[0]": {
-      "h": "91ba5444f5a8",
-      "t": "此處搭配我們的 "
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     },
     "rev:lightcraft:story:compare-shots.credit[1]": {
-      "h": "b86bf4d55870",
-      "t": "Blink Compare"
+      "h": "d03502c43d74",
+      "t": "、"
     },
     "rev:lightcraft:story:compare-shots.credit[2]": {
-      "h": "ee51623ea85c",
-      "t": " 模組顯示。"
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
     },
     "rev:lightcraft:story:darken-the-sky.heading": {
       "h": "d74ac2afb0f2",
       "t": "可以在 LightCraft 中修整照片的局部嗎？"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "fa9a10ed399e",
-      "t": "**你可以把天空調暗，而不會把地面也調暗。** 紅色覆蓋層顯示漸層消失的位置。\n\nSky 和 Subject 遵循簡單規則，沒有使用 AI 模型，因此天空遮罩可能溢出到附近的山丘或建築（我們的測試把一部分山景包進去了）。\n\nLightroom 可以選取某個人的頭髮或皮膚。在 LightCraft 中，你得手動在那些區域上塗抹，整批拍攝處理下來會花很多時間。"
+      "h": "89c1f64ecd12",
+      "t": "**你可以把天空變暗，同時不把地面變暗。** 紅色覆蓋層顯示漸層淡出的位置，下方的短片則顯示一條線性漸層如何把海岸的天空變暗。\n\nSky 和 Subject 遵循簡單的規則，不用 AI 模型，所以天空遮罩可能會溢到附近的山丘或建築物上（我們的版本涵蓋了部分山區）。\n\nLightroom 可以選取一個人的頭髮或皮膚。在 LightCraft 裡，你得自己用筆刷塗抹那些區域，這在整個拍攝過程中會花不少時間。"
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -723,6 +715,122 @@
     "rev:lightcraft:slides[4].clip.alt": {
       "h": "e0cd53414bd6",
       "t": "LightCraft 開啟內建的 LC01347 範例風景。將 Exposure 滑桿從 0.00 拖到 +2.34，影像變亮，直方圖向右移；接著連按兩下滑桿，Exposure 重置為 0.00。"
+    },
+    "rev:lightcraft:story:develop-and-export.heading": {
+      "h": "63901cccd502",
+      "t": "LightCraft 中的 RAW 編輯和匯出結果如何？"
+    },
+    "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
+      "h": "742ddf27e575",
+      "t": "**在同一張 RAW 照片上套用與 Lightroom 相同的滑桿，結果仍可能看起來不一樣。** 在一張 Canon RAW 拍攝的石南灌木叢照片上，Exposure、Highlights、Shadows 和 Vibrance 設定完全相同，但 LightCraft for Mac 產生的日出比 Lightroom 更冷、更平坦。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
+      "h": "f7b0968eb698",
+      "t": "**大型 RAW 匯出讓網頁版當機。** 單張最高到 42 百萬畫素、批次最高到 30 百萬畫素的照片都能以全尺寸匯出，但 45 到 60 百萬畫素的四個檔案全部當機，八個批次中有六個含有 42 百萬畫素照片的批次也當機了。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "在 LightCraft for Mac 中，一片日出時霧濛濛的紫色石南灌木叢，Exposure 為 0.5，Highlights 為 -60，Shadows 為 40，Vibrance 為 20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW，相同的滑桿"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "在 Adobe Lightroom 中，同樣那片日出時霧濛濛的紫色石南灌木叢，Exposure 為 +0.50，Highlights 為 -60，Shadows 為 +40，Vibrance 為 +20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW，相同的滑桿"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[2]": {
+      "h": "3ea029f10eff",
+      "t": " 模組會在 Agent-Native 中以相同縮放切換兩張照片。"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency、NASA 和 J. Hester（Arizona State University）"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[5]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA 和 Albert Zijlstra"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[9]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[1]": {
+      "h": "b86bf4d55870",
+      "t": "Blink Compare"
+    },
+    "rev:lightcraft:story:compare-shots.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency、NASA 和 J. Hester（Arizona State University）"
+    },
+    "rev:lightcraft:story:compare-shots.credit[5]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:lightcraft:story:compare-shots.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA 和 Albert Zijlstra"
+    },
+    "rev:lightcraft:story:compare-shots.credit[9]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:lightcraft:story:compare-shots.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.clip.alt": {
+      "h": "bc8fb765869e",
+      "t": "LightCraft 中海邊的一座白燈塔、一間木屋和一棵迎風的樹。漸層在照片上由上往下移動，把畫面從天空到圍欄變暗，然後再往上移回來。"
     }
   }
 }

@@ -572,14 +572,6 @@
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
     },
-    "gr:alternatives/after-effects:HyperFrames:Performance.s": {
-      "h": "de69814f1c83",
-      "t": "No hemos medido el tiempo porque no tenemos un proyecto que puedan abrir todas las aplicaciones."
-    },
-    "gr:alternatives/after-effects:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "cmp:after-effects:gridIntro": {
       "h": "3631a5766bc2",
       "t": "**Los tres pueden crear un título animado.** Las diferencias aparecen en los planos con efectos, donde HyperFrames no tiene incrustación de fondo verde ni un rastreador de movimiento general.\n\nEffectCraft incluye en su lista casi las mismas herramientas que After Effects, pero no puede cargar los complementos ni los ajustes preestablecidos .ffx que quizá usen tus proyectos antiguos."
@@ -647,6 +639,30 @@
     "alt:after-effects:app:effectcraft.slides[0].caption": {
       "h": "af17052bd769",
       "t": "El gráfico de velocidad abierto bajo la línea de tiempo."
+    },
+    "cmp:after-effects:trial.gn[HyperFrames]": {
+      "h": "68a6b232ced3",
+      "t": "Cronometramos el renderizado frente a EffectCraft en Linux. After Effects no formó parte de esa prueba."
+    },
+    "cmp:after-effects:add[0].scope": {
+      "h": "8fec63f40577",
+      "t": "Mediana de tres rondas por tarea · Linux · 27 de diciembre de 2026"
+    },
+    "cmp:after-effects:add[0].summary": {
+      "h": "050b70189613",
+      "t": "En una prueba de renderizado independiente en Linux con una NVIDIA L4, EffectCraft terminó cada vídeo en 4.6 a 6.8 segundos. HyperFrames tardó de 8 a 9.6 segundos. Cada app usó su calidad predeterminada, así que los tamaños de archivo difirieron mucho. El vídeo con imágenes ocupó 9.2 MB en EffectCraft y 3.4 MB en HyperFrames."
+    },
+    "cmp:after-effects:add[0].method": {
+      "h": "e01628a632c6",
+      "t": "Creamos las mismas tres escenas silenciosas de diez segundos en cada app. Cronometramos cada renderizado desde que empezaba el proceso hasta la última escritura en el archivo H.264. Alternamos qué app se ejecutaba primero, empezando por EffectCraft. Los 18 vídeos contenían 250 fotogramas a 1920 × 1080 y 25 fotogramas por segundo. EffectCraft eligió el procesador para el texto y la tarjeta gráfica para los otros dos trabajos. Estas calificaciones cubren solo el renderizado. La calificación de EffectCraft frente a After Effects procede de la prueba independiente en Mac."
+    },
+    "cmp:after-effects:add[0].gn[HyperFrames]": {
+      "h": "e4088674f7ad",
+      "t": "Cronometramos solo el renderizado, frente a EffectCraft en Linux con una NVIDIA L4. Las apps usaron ajustes de calidad distintos."
+    },
+    "cmp:after-effects:add[0].gn[EffectCraft]": {
+      "h": "8f130b80446b",
+      "t": "Esta calificación de renderizado es independiente de la prueba en Mac frente a After Effects."
     }
   }
 }

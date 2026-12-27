@@ -217,44 +217,16 @@
       "t": "Premiere debería poder leerlo, con limitaciones. Abarca una pista de vídeo y **normalmente deja fuera títulos, efectos, color y cambios de velocidad**. No hemos probado ninguno en Premiere."
     },
     "rev:shotcut:story:sound.heading": {
-      "h": "b1e3c282c9d2",
-      "t": "¿Puede Shotcut evitar que la música tape la voz?"
+      "h": "d93f9b830cfd",
+      "t": "¿Cómo equilibras música y diálogo en Shotcut?"
     },
     "rev:shotcut:story:sound.b[0].t[0]": {
-      "h": "00233e088f25",
-      "t": "**Sí, con atenuación automática.** Ponga la voz en una pista por encima de la música y active la función en la pista de música."
+      "h": "7e7099199809",
+      "t": "**Cada pista tiene un control deslizante de volumen, y puedes fijar cambios de volumen punto por punto.** No encontramos forma de grabar movimientos del fader durante la reproducción, algo que Premiere Pro sí puede hacer."
     },
     "rev:shotcut:story:sound.b[1].t[0]": {
-      "h": "c6f2bf394839",
-      "t": "Shotcut baja el volumen de la música cuando las pistas de arriba suenan alto y luego lo vuelve a subir. Mantenga los clips ruidosos fuera de esas pistas o también bajarán la música."
-    },
-    "rev:shotcut:story:sound.b[2].t[0]": {
-      "h": "095242c3fdaa",
-      "t": "Si no tiene claro qué niveles usar, Audio Mixing Assistant le pregunta para qué sirve cada pista y enumera los cambios que propone. Puede desmarcar los que no le convenzan. No hemos probado ninguna de las dos herramientas."
-    },
-    "rev:shotcut:story:sound.b[3].img[0].alt": {
-      "h": "9f6597e076d9",
-      "t": "Shotcut con el diseño de audio abierto"
-    },
-    "rev:shotcut:story:sound.b[3].img[0].detail": {
-      "h": "e76eefec39e5",
-      "t": "un control deslizante de volumen en cada pista, con un medidor de picos a la derecha"
-    },
-    "rev:shotcut:story:sound.b[3].img[1].alt": {
-      "h": "0ce9358f78a0",
-      "t": "Premiere Pro con el mezclador de pistas abierto y controles de atenuación para la música"
-    },
-    "rev:shotcut:story:sound.b[3].img[1].detail": {
-      "h": "2b3a31b51cd8",
-      "t": "mezclador de pistas, con la atenuación a la derecha"
-    },
-    "rev:shotcut:story:sound.b[4].t[0]": {
-      "h": "60ec424a6af4",
-      "t": "**Premiere Pro sigue ofreciendo más control.** Allí puede grabar los movimientos de los deslizadores durante la reproducción, y no encontramos cómo hacerlo en Shotcut."
-    },
-    "rev:shotcut:story:sound.b[5].t[0]": {
-      "h": "6afa7496c136",
-      "t": "Para reparar una grabación en detalle, los propios creadores de Shotcut le recomiendan Audacity, un editor de sonido gratuito."
+      "h": "aa5fbf3005b0",
+      "t": "La reducción automática puede bajar la música siempre que una pista superior se vuelva alta, y un Audio Mixing Assistant sugiere niveles. No hemos probado ninguna de las dos, y para reparaciones detalladas los creadores de Shotcut te derivan a Audacity, un editor de sonido gratuito."
     },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
@@ -284,57 +256,17 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.heading": {
-      "h": "cfe0fc974870",
-      "t": "¿Puede confiar en Shotcut para un proyecto largo?"
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[0].t[0]": {
-      "h": "2e5af58b088d",
-      "t": "**No podemos dar fe de uno.** No hemos editado una película completa a mano en Shotcut, y un crítico informó de tirones al reproducir un clip con texto o un efecto."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[1].t[0]": {
-      "h": "c46b45152b08",
-      "t": "**Cambia Backup a Hourly en los ajustes.** Por defecto, Shotcut solo conserva una copia antigua aproximadamente una vez al día, y solo cuando guardas."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[2].t[0]": {
-      "h": "8d5bfe49bc94",
-      "t": "También guarda una copia de recuperación mientras trabaja y la ofrece al volver a abrir un proyecto tras un fallo. No probamos si podía recuperar una edición larga."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[3].t[0]": {
-      "h": "9c5693267867",
-      "t": "**Cierra tu proyecto antes de salir**, porque Shotcut se cerró cada vez que salimos con uno abierto. Nuestro trabajo guardado estaba intacto."
-    },
     "rev:shotcut:story:vertical.heading": {
-      "h": "bcf23f08bd5a",
-      "t": "¿Puede Shotcut convertir un vídeo apaisado en uno para TikTok o Reels?"
+      "h": "042781ff62a6",
+      "t": "¿Puede Shotcut crear un vídeo vertical para TikTok o Reels?"
     },
     "rev:shotcut:story:vertical.b[0].t[0]": {
-      "h": "37348bd046ec",
-      "t": "**Sí, deslizando un encuadre vertical sobre el vídeo apaisado.** "
-    },
-    "rev:shotcut:story:vertical.b[0].t[1]": {
-      "h": "87533a1d8bc0",
-      "t": "Elija Reframe al exportar"
-    },
-    "rev:shotcut:story:vertical.b[0].t[2]": {
-      "h": "895da3c2e1ce",
-      "t": ", seleccione el formato 9:16 y colóquelo sobre la parte que quiera conservar."
+      "h": "2b33b087c958",
+      "t": "**Sí. En un proyecto vertical, amplías cada toma panorámica hasta que llena el encuadre.** Shotcut no encontrará el sujeto por ti, así que colocas cada toma tú mismo."
     },
     "rev:shotcut:story:vertical.b[1].t[0]": {
-      "h": "5e13d532adc4",
-      "t": "También puede mover el encuadre mientras se reproduce el vídeo. No hemos probado Reframe personalmente."
-    },
-    "rev:shotcut:story:vertical.b[2].t[0]": {
-      "h": "7d2815d80fa6",
-      "t": "**La versión apaisada se conserva tal como estaba.** Desactive Reframe y también podrá exportarla."
-    },
-    "rev:shotcut:story:vertical.b[3].t[0]": {
-      "h": "9d26bcea6e15",
-      "t": "**Shotcut no encontrará el sujeto por ti.** Colocas el encuadre tú mismo, o haces que siga algo que hayas rastreado. El encuadre mantiene un tamaño para todo el vídeo."
-    },
-    "rev:shotcut:story:vertical.b[4].t[0]": {
-      "h": "6a4d987dd21e",
-      "t": "Reframe no está disponible en el modo Linear 10-bit GPU/CPU. Si solo necesita una versión vertical, empiece con un proyecto vertical."
+      "h": "ea6253596a99",
+      "t": "Para mantener un montaje panorámico y recortar al exportar, "
     },
     "rev:shotcut:story:vertical.credit[0]": {
       "h": "8c91b740e64f",
@@ -364,53 +296,21 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
-    "rev:shotcut:story:multicam.heading": {
-      "h": "256bc4d52a45",
-      "t": "¿Puede Shotcut editar una entrevista grabada con dos cámaras?"
-    },
-    "rev:shotcut:story:multicam.b[0].t[0]": {
-      "h": "0349a47946e3",
-      "t": "**Sí, pero tendrá que alternar manualmente.** Shotcut puede sincronizar los dos clips por el sonido."
-    },
-    "rev:shotcut:story:multicam.b[1].t[0]": {
-      "h": "7104e790c301",
-      "t": "No encontramos un selector de multicámara, así que tendrá que cortar entre ángulos en pistas separadas. Es suficiente para una entrevista corta."
-    },
-    "rev:shotcut:story:multicam.b[2].t[0]": {
-      "h": "e1fa55c0e564",
-      "t": "**Si graba con varias cámaras todas las semanas, siga con Premiere Pro.** Kdenlive es un editor gratuito que permite cambiar de ángulo durante la reproducción, pero no lo hemos probado."
-    },
     "rev:shotcut:story:tracking.heading": {
-      "h": "2afd50132dc8",
-      "t": "¿Puede el texto seguir algo que se mueve en Shotcut?"
+      "h": "e7f06b937e1a",
+      "t": "¿Puede Shotcut seguir a un sujeto en movimiento?"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "8f9e7b96855d",
-      "t": "**Sí, una vez que haya rastreado el elemento que debe seguir.** "
+      "h": "846b935b158c",
+      "t": "**Sí. Motion Tracker siguió una cabaña roja en nuestro clip una vez que dibujamos un recuadro a su alrededor.** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
-      "h": "15223dedaeeb",
-      "t": "Dibuje un recuadro a su alrededor"
+      "h": "a03a7b49345b",
+      "t": "Guía de Motion Tracker de Shotcut"
     },
     "rev:shotcut:story:tracking.b[0].t[2]": {
-      "h": "f8c850410f97",
-      "t": ", deje que Shotcut analice el clip y cargue ese movimiento en un filtro de texto."
-    },
-    "rev:shotcut:story:tracking.b[1].t[0]": {
-      "h": "f81f9152c5f2",
-      "t": "Solo rastreas una vez: el mismo movimiento también puede guiar una máscara o una imagen que hayas colocado encima. No hemos probado a adjuntar texto."
-    },
-    "rev:shotcut:story:tracking.b[2].img[0].alt": {
-      "h": "cd38245cf916",
-      "t": "El rastreador de movimiento de Shotcut, con un recuadro verde sobre una cabaña roja junto a un arroyo nevado"
-    },
-    "rev:shotcut:story:tracking.b[2].img[0].detail": {
-      "h": "814eec7ed5f4",
-      "t": "el recuadro verde sigue la cabaña"
-    },
-    "rev:shotcut:story:tracking.b[3].t[0]": {
-      "h": "77b045b025d9",
-      "t": "**Deje los pequeños ajustes para el final.** Si ajusta el movimiento a mano y luego vuelve a cargar el seguimiento, perderá esos ajustes."
+      "h": "a58e32c020bf",
+      "t": " muestra cómo un texto, una máscara o una imagen pueden seguir el mismo movimiento. No hemos probado a adjuntar texto."
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",
@@ -628,14 +528,6 @@
       "h": "f83d298e6751",
       "t": "Sin nota"
     },
-    "rev:shotcut:story:vertical.b[5].img[0].alt": {
-      "h": "adc9f8c7b5fb",
-      "t": "Un vídeo vertical de una aurora en Shotcut, con las palabras This is what aurora looks like from above"
-    },
-    "rev:shotcut:story:vertical.b[5].img[0].detail": {
-      "h": "0d676b1c21f4",
-      "t": "un proyecto vertical, con un clip apaisado ampliado para llenar el encuadre"
-    },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Exportación vertical de quince segundos en Shotcut de un clip inventado de un ferry."
@@ -691,6 +583,114 @@
     "rev:shotcut:slides[1].credit[1]": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:timeline-and-filters.heading": {
+      "h": "b3294bf28e9b",
+      "t": "¿Cómo funciona un montaje con varias pistas en Shotcut?"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
+      "h": "8d9ab6e9814b",
+      "t": "**Los títulos, las disoluciones, el color y la música caben en una sola línea de tiempo, pero las exportaciones son lentas.** Una película de cinco minutos tardó unas cuatro veces más en exportarse que en Final Cut Pro en el mismo Mac."
+    },
+    "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
+      "h": "c2a9603cd6d0",
+      "t": "La codificación y decodificación por hardware están desactivadas hasta que las activas. No hemos editado una película completa a mano, y un revisor informó de tirones al reproducir un clip con texto o un efecto."
+    },
+    "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
+      "h": "a39803040115",
+      "t": "**Salir con un proyecto abierto hizo fallar Shotcut las 14 veces.** Cerrar primero el proyecto lo evitó en los 11 intentos, y nuestro trabajo guardado estaba intacto."
+    },
+    "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
+      "h": "347cb643c17c",
+      "t": "Las copias más antiguas se conservan solo aproximadamente una vez al día, a menos que cambies Backup a Hourly. Shotcut también ofrece una copia de recuperación tras un fallo, aunque no la hemos probado en un montaje largo."
+    },
+    "rev:shotcut:story:timeline-and-filters.b[4].t[0]": {
+      "h": "93ff046ed8e2",
+      "t": "**No hay mezclador multicámara.** Shotcut puede alinear dos cámaras por su sonido, pero cortas entre ángulos a mano en pistas separadas."
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[0].detail": {
+      "h": "ef3b3c1f02fc",
+      "t": "Espacio de trabajo de color con medidores de vídeo"
+    },
+    "rev:shotcut:story:tracking.b[2].t[0]": {
+      "h": "cc6c15785bfb",
+      "t": "Cargar la pista de nuevo borra cualquier ajuste que hayas hecho a mano."
+    },
+    "rev:shotcut:story:sound.b[2].img[0].detail": {
+      "h": "5386f6cc5bc6",
+      "t": "Filtro Gain / Volume en -6.0 dB y medidor de picos"
+    },
+    "rev:shotcut:story:vertical.b[1].t[2]": {
+      "h": "65e72108e219",
+      "t": " desliza un recorte vertical sobre el vídeo terminado. Mantiene un tamaño en todo momento y no está disponible en el modo Linear 10-bit GPU/CPU, y no lo hemos probado."
+    },
+    "rev:shotcut:perf": {
+      "h": "9812225ab8f5",
+      "t": "Medimos los cuatro editores en el mismo Mac y con los mismos clips el 27 de diciembre de 2026. Modelos de IA que no vieron los tiempos comprobaron dónde terminaba cada paso. La cuarta ronda de Premiere Pro se detuvo después del último paso cronometrado y conservamos sus tiempos. Premiere Pro hizo cinco rondas y los otros tres editores, tres cada uno. La nota usa el tiempo mediano. Premiere Pro abrió el proyecto en unos 1.5 segundos en dos rondas y en unos 6 segundos en las otras tres. Solo con sus tres primeras rondas, obtendría una C (62.0). El icono «Progress Dashboard» de Premiere Pro cambia por segunda vez unos cinco segundos después de abrirse el proyecto. No contamos ese segundo cambio. Con él, Premiere Pro obtendría D (38.1). Los tiempos de Kdenlive para abrir e importar incluyen pequeños mensajes propios que desaparecen cuando todo está cargado. Sin ellos, Kdenlive obtendría D (30.1)."
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[0].alt": {
+      "h": "97c5723802de",
+      "t": "Shotcut con sus herramientas de color junto a una cascada helada"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:shotcut:story:tracking.b[1].img[0].alt": {
+      "h": "cd38245cf916",
+      "t": "El rastreador de movimiento de Shotcut, con un recuadro verde sobre una cabaña roja junto a un arroyo nevado"
+    },
+    "rev:shotcut:story:tracking.b[1].img[0].detail": {
+      "h": "814eec7ed5f4",
+      "t": "el recuadro verde sigue la cabaña"
+    },
+    "rev:shotcut:story:sound.b[2].img[0].alt": {
+      "h": "9f6597e076d9",
+      "t": "Shotcut con el diseño de audio abierto"
+    },
+    "rev:shotcut:story:sound.b[2].img[1].alt": {
+      "h": "0ce9358f78a0",
+      "t": "Premiere Pro con el mezclador de pistas abierto y controles de atenuación para la música"
+    },
+    "rev:shotcut:story:sound.b[2].img[1].detail": {
+      "h": "2b3a31b51cd8",
+      "t": "mezclador de pistas, con la atenuación a la derecha"
+    },
+    "rev:shotcut:story:vertical.b[1].t[1]": {
+      "h": "a955f76c37cf",
+      "t": "El filtro Reframe de Shotcut"
+    },
+    "rev:shotcut:story:vertical.b[2].img[0].alt": {
+      "h": "adc9f8c7b5fb",
+      "t": "Un vídeo vertical de una aurora en Shotcut, con las palabras This is what aurora looks like from above"
+    },
+    "rev:shotcut:story:vertical.b[2].img[0].detail": {
+      "h": "0d676b1c21f4",
+      "t": "un proyecto vertical, con un clip apaisado ampliado para llenar el encuadre"
     }
   }
 }
