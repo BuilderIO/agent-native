@@ -3232,6 +3232,7 @@ Self-hosted Vikunja v2.9.1 (AGPL-3.0) sharing panel stills, captured by us on De
   /store-preview/guides/vikunja/sharing-project-vikunja.webp, sharing-permissions-vikunja.webp
 Super Productivity 20.4.0WB web app on Linux, Dec 27, 2026. Native crop of the top of the Today screen showing the running timer (1m spent against a 30m estimate; Working today 1m). Made-up garden tasks; Focus mode and Schedule are not shown.
   /store-preview/guides/super-productivity/super-productivity-timer.png
+  /store-preview/guides/super-productivity/super-productivity-timer-close.png — tight native crop (760 × 320, right portion) of the same verified timer.png capture: running pill, Working today 1m and the 1m/30m task row, so the figures stay readable on phones. No scaling or retouching beyond the crop; full-width timer.png remains in use on the Super Productivity review.
 
 Clip on the Chrome DevTools app page, recorded by us on Dec 27, 2026. The poster is the clip's first frame.
   /store-preview/apps/chrome-devtools-clip.mp4, chrome-devtools-clip.webp, chrome-devtools-clip-960.webp, chrome-devtools-clip-640.webp

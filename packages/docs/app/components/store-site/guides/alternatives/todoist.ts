@@ -88,11 +88,9 @@ export const todoistAlternatives: AlternativesGuide = {
         "Super Productivity is a free task list with **a timer on every task and a plan for each day**.",
       slides: [
         {
-          src: "/store-preview/guides/super-productivity/super-productivity-timer.png",
-          alt: "Super Productivity's Today screen in the web app: the timer is running on Sketch the garden layout, showing 1m spent against its 30m estimate, and Working today reads 1m in the header",
-          caption:
-            "Sketch the garden layout has taken 1 minute so far, against a 30-minute estimate.",
-          width: 1280,
+          src: "/store-preview/guides/super-productivity/super-productivity-timer-close.png",
+          alt: "Super Productivity web app, tight crop: the running timer pill for Sketch the garden layout with its pause button, Working today at 1m, and the task row showing 1m spent against its 30m estimate",
+          width: 760,
           height: 320,
         },
         clipSlide(superProductivityTasks),
@@ -183,20 +181,20 @@ export const todoistAlternatives: AlternativesGuide = {
         "Vikunja is a free task app for **shared projects you can run on your own server**.",
       slides: [
         {
-          src: "/store-preview/guides/vikunja/sharing-permissions-vikunja.webp",
-          alt: "Vikunja's link-share form with the Permission menu open on Read only, with Read & write and Admin also offered, and an empty optional password field",
+          src: "/store-preview/guides/todoist/timeline-vikunja.webp",
+          alt: "Vikunja with ten exhibition tasks as bars on a timeline from December 21 to 30",
         },
         {
           src: "/store-preview/guides/todoist/board-vikunja.webp",
           alt: "Vikunja with the exhibition tasks as cards on a board",
         },
         {
-          src: "/store-preview/guides/todoist/list-vikunja.webp",
-          alt: "Vikunja with the exhibition tasks as a list",
+          src: "/store-preview/guides/vikunja/sharing-permissions-vikunja.webp",
+          alt: "Vikunja's link-share form with the Permission menu open on Read only, with Read & write and Admin also offered, and an empty optional password field",
         },
         {
-          src: "/store-preview/guides/todoist/timeline-vikunja.webp",
-          alt: "Vikunja with ten exhibition tasks as bars on a timeline from December 21 to 30",
+          src: "/store-preview/guides/todoist/list-vikunja.webp",
+          alt: "Vikunja with the exhibition tasks as a list",
         },
         {
           src: "/store-preview/guides/todoist/table-vikunja.webp",
