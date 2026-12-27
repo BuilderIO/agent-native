@@ -41,8 +41,8 @@
       "t": "تسرد وثائق EffectCraft التتبّع، ومفتاح اللون، وكاميرات 3D، والتعبيرات، ومئات المؤثرات.\n\n**لكنّه لا يستطيع تشغيل الإضافات أو الإعدادات المسبقة بامتداد .ffx التي جمعتها.** إذا كان أسلوبك المميز يعتمد على أحدها، فستحتاج إلى إعادة إنشائه يدويًا."
     },
     "rev:effectcraft:takeaway": {
-      "h": "8029402fc4dd",
-      "t": "**اختر EffectCraft إذا كنت تصنع رسومات لقناتك أو شركتك وكان الاشتراك هو ما يزعجك.** ابقَ على After Effects إذا كان العملاء يرسلون إليك مشاريعهم، أو كانت إضافة مدفوعة جزءًا من أسلوبك، أو كان التأخير في التسليم سيكلّفك خسارة العميل.\n\nيصف مطوّرو EffectCraft تطبيقهم بأنه إصدار ألفا، ولا يوصون به بعد لأعمال العملاء."
+      "h": "45c5a176c837",
+      "t": "**اختر EffectCraft إذا كنت تصمّم رسومات لقناتك أو شركتك، وكانت تكلفة الاشتراك هي ما يزعجك.** استمر في استخدام After Effects إذا كان العملاء يرسلون إليك مشاريعهم، أو إذا كان أحد المكوّنات الإضافية المدفوعة جزءًا من أسلوبك، أو إذا كان التأخر في التسليم سيكلّفك خسارة العميل.\n\nلا تنتقل المشاريع إلى After Effects بأمان. يصف مطوّرو EffectCraft تطبيقهم بأنه إصدار ألفا، ولا يوصون باستخدامه لأعمال العملاء حتى الآن."
     },
     "rev:effectcraft:feedback": {
       "h": "1ea277c3805d",
@@ -53,8 +53,8 @@
       "t": "يقدّم لك EffectCraft الطبقات والإطارات المفتاحية ومحرر الرسوم البيانية مجانًا. تعرّف على طريقة تعامله مع العناوين والتصدير بخلفية شفافة."
     },
     "rev:effectcraft:v.intro": {
-      "h": "73a08fdcdb9e",
-      "t": "EffectCraft تطبيق مجاني للعناوين المتحركة ورسومات الحركة، وتصميمه يشبه After Effects إلى حد كبير. اختره لفيديوهاتك الخاصة، واحتفظ بـ After Effects لأعمال العملاء، لأن EffectCraft ما زال إصدار ألفا ولا تنتقل المشاريع منه بأمان."
+      "h": "4c9a6aba1158",
+      "t": "EffectCraft تطبيق مجاني للعناوين المتحركة ورسوم الحركة، وواجهته تشبه After Effects إلى حد كبير. قبل إلغاء اشتراكك من أجله، اطّلع على **ما سيحدث لمشاريعك القديمة، ولمقطع فيديو موعد تسليمه غدًا**."
     },
     "rev:effectcraft:v.good[0]": {
       "h": "5692c3223b81",
@@ -193,16 +193,16 @@
       "t": "0 من أصل 20 سليمة"
     },
     "rev:effectcraft:compat.table.row[1].c[1]": {
-      "h": "7a8c413bb470",
-      "t": "تظل مقاطع الفيديو مفقودة حتى تختار كل مقطع مرة أخرى. وبعد أن فعلنا ذلك وحفظنا، فقدت 8 مشاريع من أصل 20 طبقات الفيديو."
+      "h": "5a9a8f499c03",
+      "t": "تظل مقاطع الفيديو مفقودة إلى أن تختار كل مقطع من جديد. بعد أن فعلنا ذلك وحفظنا، **فقدت 8 من أصل 20 مشروعًا طبقات الفيديو**."
     },
     "rev:effectcraft:compat.table.row[2].c[0]": {
       "h": "4313794497c3",
       "t": "لم يعرض أي مشروع من أصل 12 الفيديو"
     },
     "rev:effectcraft:compat.table.row[2].c[1]": {
-      "h": "69ed72561b00",
-      "t": "في المشاريع الـ12 التي احتفظت بطبقات الفيديو، عرض After Effects أشرطة الألوان بدلًا من الفيديو."
+      "h": "aeff5fdca0ec",
+      "t": "في المشاريع الـ12 التي احتفظت بطبقات الفيديو، عرض After Effects **أشرطة ألوان بدلًا من الفيديو**."
     },
     "rev:effectcraft:compat.table.row[3].c[0]": {
       "h": "75ec63744b00",
@@ -284,38 +284,6 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:effectcraft:story:title-over-video.heading": {
-      "h": "138f393e6ce2",
-      "t": "هل يمكنك وضع عنوان فوق الفيديو الخاص بك؟"
-    },
-    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**نعم.** ضع العنوان فوق المقطع في المخطط الزمني، وسيظهر فوق الفيديو."
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "عنوان أبيض فوق ميناء مرسوم عند غروب الشمس في EffectCraft، وتظهر طبقة العنوان فوق harbor.mp4 في المخطط الزمني"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "46322817538f",
-      "t": "هل تريد إضافة العنوان في محرر فيديو آخر؟ احفظه بصيغة ProRes 4444، فهي تحافظ على شفافية الخلفية."
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "56f1af5dc663",
-      "t": "نجح ذلك باستخدام أداة سطر الأوامر في EffectCraft. لم نجرّبه في الإصدار الذي يثبّته Get."
-    },
-    "rev:effectcraft:story:title-over-video.credit[0]": {
-      "h": "c707ee4ecc24",
-      "t": "المصدر: "
-    },
-    "rev:effectcraft:story:title-over-video.credit[1]": {
-      "h": "09f982d71046",
-      "t": "ما يدعمه EffectCraft"
-    },
-    "rev:effectcraft:story:title-over-video.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
     "rev:effectcraft:story:three-d.heading": {
       "h": "c6e60245bb69",
       "t": "هل يمكنك إنشاء مشهد 3D في EffectCraft؟"
@@ -347,6 +315,38 @@
     "rev:effectcraft:story:three-d.clip.alt": {
       "h": "66b20a9d0c49",
       "t": "مشهد 3D Showcase النموذجي في EffectCraft، مع عرض الكاميرا والأضواء والبطاقات في المخطط الزمني. يميل العنوان الذي يقرأ Classic 3D بمقدار خمس عشرة درجة حول المحور X ثم يعود إلى موضعه."
+    },
+    "rev:effectcraft:story:title-over-video.heading": {
+      "h": "138f393e6ce2",
+      "t": "هل يمكنك وضع عنوان فوق الفيديو الخاص بك؟"
+    },
+    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
+      "h": "dc61d210b76f",
+      "t": "**نعم.** ضع العنوان فوق المقطع في المخطط الزمني، وسيظهر فوق الفيديو."
+    },
+    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
+      "h": "9c31b50df739",
+      "t": "عنوان أبيض فوق ميناء مرسوم عند غروب الشمس في EffectCraft، وتظهر طبقة العنوان فوق harbor.mp4 في المخطط الزمني"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "46322817538f",
+      "t": "هل تريد إضافة العنوان في محرر فيديو آخر؟ احفظه بصيغة ProRes 4444، فهي تحافظ على شفافية الخلفية."
+    },
+    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
+      "h": "56f1af5dc663",
+      "t": "نجح ذلك باستخدام أداة سطر الأوامر في EffectCraft. لم نجرّبه في الإصدار الذي يثبّته Get."
+    },
+    "rev:effectcraft:story:title-over-video.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "المصدر: "
+    },
+    "rev:effectcraft:story:title-over-video.credit[1]": {
+      "h": "09f982d71046",
+      "t": "ما يدعمه EffectCraft"
+    },
+    "rev:effectcraft:story:title-over-video.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "rev:effectcraft:qa[0][0]": {
       "h": "fa94a144e1ea",
@@ -468,22 +468,6 @@
       "h": "8e04af012eb0",
       "t": "مخطط لساعات ضوء النهار في After Effects مع فتح محرر الرسم البياني أسفله"
     },
-    "hl:effectcraft[0].text": {
-      "h": "c4a16d672246",
-      "t": "كان EffectCraft نقلة نوعية لنا نحن الذين نعمل على إصدارات أقدم من macOS ولا نستطيع تشغيل الإصدارات الأحدث من After Effects."
-    },
-    "hl:effectcraft[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub، 2026"
-    },
-    "hl:effectcraft[1].text": {
-      "h": "f97aabf4c088",
-      "t": "عند التصيير باستخدام GPU، يزداد استخدام VRAM مع كل إطار يتم تصييره ولا يتم تحريرها."
-    },
-    "hl:effectcraft[1].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub، 2026"
-    },
     "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
       "h": "6fd4aec0e81c",
       "t": "تؤرخ قائمة ميزات Adobe العامة تحديثات After Effects في يناير وأبريل ويونيو وسبتمبر 2026، لكن آخر تعديل لها كان في سبتمبر، لذلك لا يمكننا احتساب السنة كاملة."
@@ -493,16 +477,16 @@
       "t": "لا يوجد سجل عام"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "صيّر After Effects وEffectCraft المشروع نفسه، المكوّن من 209 طبقات، بشكل مختلف في الإطارات الثمانية التي فحصناها، لذلك لن تكون مقارنة السرعة عادلة."
+      "h": "2653c63cc1bc",
+      "t": "عرض After Effects وEffectCraft مشروعنا التجريبي المكوّن من 69 طبقة بالطريقة نفسها في الإطارات الثمانية التي فحصناها. لم ننتهِ من قياس الوقت بعد، لذا لا توجد درجة للسرعة حتى الآن."
     },
     "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "t": "لم تُجرَ مقارنة"
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "صيّر After Effects وEffectCraft المشروع نفسه، المكوّن من 209 طبقات، بشكل مختلف في الإطارات الثمانية التي فحصناها، لذلك لن تكون مقارنة السرعة عادلة."
+      "h": "2653c63cc1bc",
+      "t": "عرض After Effects وEffectCraft مشروعنا التجريبي المكوّن من 69 طبقة بالطريقة نفسها في الإطارات الثمانية التي فحصناها. لم ننتهِ من قياس الوقت بعد، لذا لا توجد درجة للسرعة حتى الآن."
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.st": {
       "h": "18e7c18acb71",
