@@ -117,8 +117,8 @@
       "t": "FigCraft 中的矩形隨著圓角半徑調整，從直角變成圓角，再變回直角。"
     },
     "rev:figcraft:perf": {
-      "h": "366dd32ef431",
-      "t": "如果您整天都在不同大型檔案間切換，**FigCraft 開啟檔案時最省時間**。我們的設計在 FigCraft 中約 1.5 秒開啟，在 OpenPencil 中則為 12.6 秒。\n\nFigCraft 複製頁面的速度也較快，但匯出 PNG 時差距較小。這次測試沒有納入 Figma 和 Agent-Native Design。"
+      "h": "6799b1c35d63",
+      "t": "**FigCraft 在三項作業中都是最快的。** 在 FigCraft 中開啟設計花了 1.6 秒，Agent-Native Design 花了 8.6 秒，OpenPencil 花了 12.7 秒。\n\n複製 70 個物件在 FigCraft 中花了 0.6 秒，在 OpenPencil 中花了 4.5 秒，在我們製作的 Agent-Native Design 中花了 21.8 秒。匯出 PNG 的差距較小，介於 1.3 秒到 2 秒之間。\n\nDesign 在畫完副本時就已經儲存了全部 70 個副本。之後手動儲存還需要額外 7.5 秒（FigCraft）和 14.2 秒（OpenPencil），這裡包含我們在儲存視窗中的選擇。"
     },
     "rev:figcraft:method[0][0]": {
       "h": "30bef1721906",
@@ -541,20 +541,12 @@
       "t": "計時方式和每次測試結果"
     },
     "gr:reviews/figcraft:Figma:Performance.s": {
-      "h": "98bfb9f72a50",
-      "t": "我們離線測試 FigCraft 和 OpenPencil。Figma 會在線上儲存檔案，因此測得時間會包含伺服器和網路連線的影響。"
+      "h": "75492a9ac3b9",
+      "t": "我們在沒有網際網路連線的情況下計時測量了 FigCraft、OpenPencil 和 Agent-Native Design。Figma 將檔案儲存在線上，因此其時間會包含其伺服器和你的連線時間。"
     },
     "gr:reviews/figcraft:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
-    },
-    "gr:reviews/figcraft:Agent-Native Design:Performance.s": {
-      "h": "14c0a670aa49",
-      "t": "Agent-Native Design 成功匯出了我們的測試圖片，但在複製 70 個物件時，部分複本未能儲存（第一次嘗試儲存了 70 個中的 58 個，第二次為 57 個）。這導致只有兩項作業可供比較，而速度評等需要三項。"
-    },
-    "gr:reviews/figcraft:Agent-Native Design:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評等"
     },
     "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
       "h": "e7bd1411c2fd",

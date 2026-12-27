@@ -38,7 +38,7 @@ const deDE = {
       "google-docs":
         "Prüfe eine Kopie in WordCraft mit aktivierter Änderungsverfolgung. Wenn ihr gleichzeitig am Dokument arbeitet, teste diese Funktion vor dem Wechsel.",
       outlook:
-        "MailCraft öffnet ein lokales Beispielpostfach. Probiere das Lesen und Sortieren ohne echtes Konto aus.",
+        'MailCraft bringt E-Mails, Termine, Kontakte und Aufgaben in ein Fenster. Die Browser-Edition öffnet ein Offline-Beispielpostfach, damit Sie das Layout erkunden können, ohne Ihr Konto zu verbinden. Auf einem Mac baut "Get" die Mac-Edition.',
       figma:
         "Öffne eine Figma-Datei in OpenPencil. Verbinde in FigCraft zwei Ansichten zu einem klickbaren Prototyp, bevor du eine gemeinsame Bibliothek überträgst.",
       "google-photos":
@@ -927,7 +927,7 @@ const deDE = {
       "notecraft-find-broken-links":
         "Finde Links zu fehlenden Seiten in dem Teil deines Notizbuchs, den du gerade durchsuchst.",
       "mailcraft-split-inbox":
-        "Probiere die Tabs Direct und Lists im Beispiel-Posteingang von MailCraft aus. Du kannst gespeicherte .eml- und .mbox-Dateien importieren, hier aber kein Live-Postfach verbinden.",
+        'Probieren Sie die Tabs "Direct" und "Lists" im Beispielpostfach von MailCraft aus. Auf einem Mac beenden Sie MailCraft, bevor Sie diesen Mod hinzufügen; er baut die App neu. Sie können in der Browser-Edition gespeicherte .eml- und .mbox-Dateien importieren, aber Sie können hier kein Live-Postfach verbinden.',
       "mailcraft-check-audience":
         "Hebe bei Allen antworten seit der letzten Antwort hinzugefügte Empfänger samt Prüfungen auf externe und ähnliche Adressen hervor.",
       "figcraft-explode-layers":
@@ -1403,7 +1403,7 @@ const deDE = {
       notecraft:
         "Schreibe und skizziere Notizen. Deine Seiten bleiben in der App.",
       mailcraft:
-        "Probiere Beispiel-Mails aus oder importiere gespeicherte .eml- und .mbox-Dateien.",
+        'Probieren Sie Beispiel-E-Mails oder importieren Sie gespeicherte .eml- und .mbox-Dateien. Auf einem Mac baut "Get" die Mac-Edition.',
       artcraft: "Erstelle Bilder und Videos mit KI.",
       anicraft: "Animiere 2D-Vektorgrafiken.",
       fontcraft: "Vergleiche und ordne Schriften.",
@@ -4536,7 +4536,7 @@ const deDE = {
     databaseAppsTimed:
       "Unsere Bewertungen für die Geschwindigkeit von drawDB und ChartDB vergleichen nur diese beiden Apps, mit einer erfundenen Datenbank aus 2.000 Tabellen. Beide liefen im Browser von Kopien auf einem Mac. dbdiagram.io war nicht Teil dieses Tests.",
     mailAppsTimed:
-      "Unsere Bewertungen für die Geschwindigkeit von MailCraft und Thunderbird vergleichen nur diese beiden Apps, unter Linux und mit 100.000 erfundenen Nachrichten. Wir haben die Desktop-App von MailCraft gemessen, nicht die Web-Version, die Sie hier installieren. Outlook war nicht Teil dieses Tests.",
+      "Unsere Geschwindigkeitsnoten für MailCraft und Thunderbird vergleichen nur diese beiden Apps, unter Linux, mit 100,000 erfundenen Nachrichten. Wir haben die Desktop-App von MailCraft unter Linux gestoppt. Outlook war bei diesem Test nicht dabei.",
     noteAppsTimed:
       "Unsere Bewertungen für die Geschwindigkeit von AppFlowy und AFFiNE vergleichen nur diese beiden Apps, mit langen erfundenen Dokumenten auf demselben Mac. Notion war nicht Teil dieses Tests.",
   },

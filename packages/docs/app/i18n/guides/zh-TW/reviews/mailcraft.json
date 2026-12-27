@@ -13,24 +13,24 @@
       "t": "免費的 Microsoft Outlook 替代方案，適合電子郵件與日曆"
     },
     "rev:mailcraft:reason": {
-      "h": "b4cb95f04064",
-      "t": "**在「應用程式與模組」中試用傳統 Outlook 版面。**若要開啟 .pst 檔案或連接 Microsoft 365 工作帳戶，請下載 MailCraft 桌面應用程式，並確認您可以登入和寄送郵件。"
+      "h": "cd30eca1adc9",
+      "t": "**在 Apps & Mods 中試用經典的 Outlook 版面配置。** 在 Mac 上，Get 會建立 Mac 版，你可以選擇由它複製你的瀏覽器信箱。如要連接 Microsoft 365 工作帳號，請下載 MailCraft 的桌面應用程式，並自行檢查登入和寄信功能；我們尚未在 Mac 版中測試真實帳號。"
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
       "t": "MailCraft 用起來像 Outlook 嗎？"
     },
     "rev:mailcraft:body": {
-      "h": "a7fd006a645a",
-      "t": "**MailCraft 的開發者展示了熟悉的畫面，適合用過傳統 Outlook 的人。**Agent-Native 版本會以這種版面開啟示範信箱，讓您試用看看。\n\n儲存為 .eml 或 .mbox 檔案的郵件也能在其中開啟。"
+      "h": "9364ac94bfb8",
+      "t": "**MailCraft 的開發者呈現了任何使用過經典 Outlook 的人都能立即上手的熟悉畫面。** 瀏覽器版會以該版面配置開啟範例信箱，讓你可以試用其排列方式。\n\n以 .eml 或 .mbox 檔案儲存的郵件也能在其中開啟。在 Mac 上，原本的使用者會保留瀏覽器郵件，並在 Desktop 中選擇 **Get MailCraft for Mac**。在你選擇 **Bring my mail** 將信箱複製過去之前，請先儲存已開啟的草稿並結束 Mac 版（每個信箱 32 MB）。"
     },
     "rev:mailcraft:result": {
       "h": "554ea232c79c",
       "t": "**MailCraft 免費使用，您可以保留原本的電子郵件地址和服務商。**MailCraft for Business 提供組織用的付費部署與支援；您原本支付的任何信箱費用仍會照常收取。"
     },
     "rev:mailcraft:snag": {
-      "h": "5fc73cb9046b",
-      "t": "透過 Get 安裝的版本只能開啟範例郵件，以及 .eml 或 .mbox 檔案。若要即時使用自己的帳戶，請下載桌面版應用程式。"
+      "h": "576da1dbd71d",
+      "t": "在 Mac 上，Get 會建立 Mac 版；我們尚未在其中測試真實帳號。在其他地方，Get 會安裝瀏覽器版，該版本只能開啟範例郵件以及 .eml 或 .mbox 檔案。"
     },
     "rev:mailcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,20 +41,20 @@
       "t": "**MailCraft 的桌面版應用程式最適合在 Linux 上管理多個收件匣。**開發者表示，它提供整合清單、規則和 Outlook 封存匯入功能。\n\n轉移工作帳戶前，請先確認兩件事。MailCraft 無法開啟或儲存加密郵件中的附件，也無法預訂會議室。"
     },
     "rev:mailcraft:takeaway": {
-      "h": "baa8258b07c6",
-      "t": "**如果您懷念傳統版 Outlook，或想在 Linux 上使用桌面郵件應用程式，可以試試 MailCraft。**先在 MailCraft 的桌面版應用程式中加入一個帳戶，再寄一封郵件給自己。\n\n如果您使用 Microsoft 365，也請回覆一封會議邀請。確認帳戶可以正常使用前，請保留 Outlook。\n\n**如果您仰賴 Quick Steps，或雇主不允許使用其他郵件應用程式，請繼續使用 Outlook。**"
+      "h": "6bcb7557fd6b",
+      "t": "**如果你懷念經典 Outlook，或想要在 Linux 上使用桌面郵件應用程式，可以試試 MailCraft。** 在 Mac 上，Get 會建立 Mac 版；在將瀏覽器信箱複製到其中之前，請先儲存已開啟的草稿。在 MailCraft 的桌面應用程式中，請先從一個帳號開始，並寄一封郵件給你自己。\n\n如果你使用 Microsoft 365，也請回覆一份會議邀請。在檢查你的帳號是否正常運作期間，請保留 Outlook 的安裝。\n\n**如果你依賴 Quick Steps，或你的雇主不會核准另一款郵件應用程式，請繼續使用 Outlook。**"
     },
     "rev:mailcraft:feedback": {
-      "h": "8e7de82b07d4",
-      "t": "我們參考了 MailCraft 的說明文件、發行說明和已知限制清單，以及使用者的回報。在 Agent-Native 0.17.1 版中，我們選擇了 .pst 匯入指令。MailCraft 表示，瀏覽器無法匯入該檔案。我們沒有選取檔案或連結帳戶。\n\n除了我們在 Linux 上計時的速度外，桌面應用程式的相關資訊都來自 MailCraft 的說明文件。Outlook 的資訊則參考了截至 2026 年 12 月 21 日記錄的 Microsoft 網頁。對於 Outlook for Mac 16.118，我們查看了應用程式檔案中的英文選單指令和帳戶選項。我們沒有連結信箱、傳送郵件或預約會議室。MailCraft 自家問題追蹤器中的回報不列入評分，因為使用者通常會在遇到問題時到那裡回報。MailCraft 的開發者與我們無關，但我們為它製作了這兩個模組。此處顯示的 GitHub issue 引文不列入使用者回報數。"
+      "h": "17f979e51df5",
+      "t": "我們參考了 MailCraft 的文件、發行說明和已知問題清單，以及使用者的回報。在瀏覽器版 0.17.1 中，我們選擇了 .pst 匯入指令。MailCraft 表示瀏覽器無法匯入該檔案。我們沒有選擇檔案，也沒有連接任何帳號。\n\n除了我們在 Linux 上計時測量的速度之外，我們關於桌面應用程式的資訊來自 MailCraft 的文件。關於 Outlook，我們使用截至 2026 年 12 月 21 日記錄的 Microsoft 頁面。關於 Outlook for Mac 16.118，我們檢查了應用程式檔案中的英文選單指令和帳號選項。我們沒有連接信箱、寄送郵件或預訂會議室。MailCraft 自家問題追蹤系統中的回報不計入等級，因為人們通常是在發生問題時才到那裡回報。MailCraft 的開發者與我們無關，但我們為它製作了兩個模組。這裡顯示的 GitHub issue 引言不計入使用者回報數量。"
     },
     "rev:mailcraft:desc": {
       "h": "0f149eabaa79",
       "t": "MailCraft 是免費的郵件和行事曆應用程式，外觀類似傳統版 Outlook。桌面版應用程式可以匯入 .pst 檔案，但無法將檔案匯出儲存。"
     },
     "rev:mailcraft:v.intro": {
-      "h": "5e230f026091",
-      "t": "**目前有兩個版本，您選擇的版本將決定能否開啟您的真實收件匣。**透過 Get 安裝的版本僅能開啟範例郵件以及已儲存的 .eml 與 .mbox 檔案；桌面版應用程式則能連線至您的帳號。"
+      "h": "f456aca784b0",
+      "t": "**MailCraft 免費重現了經典的 Outlook 版面配置。** 更重要的問題是，它能否處理你自己的郵件和工作帳號。"
     },
     "rev:mailcraft:v.good[0]": {
       "h": "8e7b1da014df",
@@ -69,8 +69,8 @@
       "t": "**桌面應用程式可以協助您安排會議。**使用 Microsoft 365 公司帳戶時，您可以查看同事的空閒時間、邀請他們、加入 Teams 連結、追蹤回覆並建議其他時間，但無法預訂會議室，建議先測試一封邀請。"
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "e329d9657eb8",
-      "t": "**它有兩個版本。**透過 Get 安裝的版本可開啟範例郵件，以及儲存在這台電腦上的 .eml 或 .mbox 檔案，但無法連線到正在使用的收件匣或寄送郵件。桌面應用程式則支援 Outlook 封存檔和 Microsoft 365 公司帳戶。"
+      "h": "68caf366adbf",
+      "t": "**在 Mac 上，Get 會建立原生版；在其他地方，它是瀏覽器版。** 瀏覽器版會開啟範例郵件，以及儲存在這台電腦上的 .eml 或 .mbox 檔案，但無法連接即時收件匣或寄送郵件。我們尚未在 Mac 版中測試真實帳號，解除安裝 Mac 版會刪除它儲存在你 Mac 上的郵件。"
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "1dfdcb75a09d",
@@ -133,8 +133,8 @@
       "t": "僅限本機檔案"
     },
     "rev:mailcraft:compat.table.row[0].c[1]": {
-      "h": "bfb84d73dc97",
-      "t": "Agent-Native 版本可以開啟儲存在這台電腦上的 .eml 和 .mbox 郵件檔。它**無法連線到正在使用的收件匣、寄送或接收郵件**，也無法開啟 .pst 檔；這些都需要桌面應用程式。"
+      "h": "c39aa5f75bf8",
+      "t": "瀏覽器版可以開啟儲存在這台電腦上的 .eml 和 .mbox 郵件檔案。它**無法連接即時收件匣、寄送或接收郵件**，也無法開啟 .pst 檔案；這些功能需要使用桌面應用程式。"
     },
     "rev:mailcraft:compat.table.row[1].c[0]": {
       "h": "050c33dcf070",
@@ -429,12 +429,12 @@
       "t": "Outlook for Mac 可透過憑證支援 S/MIME。MailCraft 桌面版可以簽署和加密郵件，但目前還無法開啟或儲存加密郵件中的附件。"
     },
     "rev:mailcraft:note:pst": {
-      "h": "fd18eb3ce22f",
-      "t": "Outlook for Mac 提供匯入 Windows .pst 封存檔的指令。MailCraft 桌面版可以匯入檔案，但無法儲存 .pst 檔案。Agent-Native 版本無法匯入。"
+      "h": "8c32a0e6e498",
+      "t": "Outlook for Mac 提供匯入 Windows .pst 封存檔案的指令。MailCraft 的桌面應用程式可以匯入該檔案，但無法儲存 .pst 檔案。瀏覽器版無法匯入。"
     },
     "rev:mailcraft:note:m365": {
-      "h": "2498b3e33ec8",
-      "t": "MailCraft 桌面版可以連線到該服務，但您的公司可能需要先核准。Agent-Native 版本無法連線。"
+      "h": "3ced2d55aa3e",
+      "t": "MailCraft 的桌面應用程式可以連接 Microsoft 365，但你的公司可能需要先核准。瀏覽器版無法連接。"
     },
     "rev:mailcraft:note:outlook-com": {
       "h": "aca136cb2fb1",

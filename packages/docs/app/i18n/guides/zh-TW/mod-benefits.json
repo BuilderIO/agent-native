@@ -3121,8 +3121,8 @@
       "t": "開啟筆記本搜尋，選擇檢查範圍，再選擇 Find broken links。"
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "85504a9566ce",
-      "t": "在 MailCraft 範例收件匣中，你可以將私人郵件與電子報分開閱讀。你可以匯入已儲存的 .eml 和 .mbox 檔案，但無法在此連線即時收件匣。"
+      "h": "567b9abcb70c",
+      "t": "在瀏覽器版的範例收件匣中，**你可以將個人郵件與電子報分開閱讀**。在 Mac 上，新增這個模組之前請先結束 MailCraft；它會重新建立應用程式。每次重新開啟 MailCraft 時，請在排序選單中開啟 Split inbox。"
     },
     "mod:mailcraft-split-inbox:points.0": {
       "h": "15eb36bb5962",
@@ -3137,8 +3137,8 @@
       "t": "按 Esc 即可在不移動郵件的情況下重新一起檢視所有範例郵件。"
     },
     "mod:mailcraft-split-inbox:howTo": {
-      "h": "8f7fe447b8d9",
-      "t": "在範例收件匣中開啟 By Date 選單，選擇 Split inbox。在郵件上方切換 Direct 和 Lists。"
+      "h": "841b8ec010a7",
+      "t": "在範例收件匣中，開啟 By Date 選單並選擇 Split inbox。在郵件上方切換 Direct 和 Lists。在 Mac 上，請先結束 MailCraft，因為新增模組會重新建立它；新增模組或更新後，macOS 可能會再次要求使用已儲存郵件密碼的權限。"
     },
     "mod:mailcraft-check-audience:intro": {
       "h": "496ee8015078",
@@ -3157,8 +3157,8 @@
       "t": "關閉此列或按 Esc，即可關閉檢查並返回一般撰寫列。"
     },
     "mod:mailcraft-check-audience:howTo": {
-      "h": "9f67796a02be",
-      "t": "在 Reply All 草稿中，寄出前點選撰寫列中的 Check audience。"
+      "h": "1b183b63daf5",
+      "t": "在全部回覆草稿中，寄送前請點按撰寫列中的 Check audience。在 Mac 上，新增這個模組之前請先結束 MailCraft；它會重新建立應用程式，兩個模組可以一起運作。"
     },
     "mod:vectorcraft-compare-gaps:intro": {
       "h": "258b1e05c8d4",

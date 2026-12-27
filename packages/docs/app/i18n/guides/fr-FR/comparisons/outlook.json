@@ -145,8 +145,8 @@
       "t": "Configuration du compte Thunderbird pour Microsoft 365"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "c8276d2c6df9",
-      "t": "MailCraft est une application de messagerie et de calendrier gratuite et open source. Vous pouvez découvrir son interface classique d’Outlook dans Apps & Mods.\n\nPour connecter votre propre boîte mail, téléchargez l’application de bureau depuis MailCraft."
+      "h": "d6cc6cbf9cca",
+      "t": "MailCraft est une application gratuite et open source de messagerie et de calendrier. Vous pouvez explorer sa mise en page classique façon Outlook dans Apps & Mods. Sur un Mac, Get installe l'édition Mac.\n\nPour connecter votre propre boîte aux lettres, téléchargez l'application de bureau depuis MailCraft et vérifiez-la vous-même ; nous n'avons pas testé de vrai compte dans l'édition Mac."
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
@@ -289,8 +289,8 @@
       "t": "Conservez le fichier .pst d’origine jusqu’à ce que la copie soit vérifiée et **testez l’envoi de messages avant de compter sur un compte professionnel**."
     },
     "alt:outlook:compat.table.caption": {
-      "h": "3d56ce53e34a",
-      "t": "Nous n’avons pas essayé l’importation .pst de bureau de MailCraft. La version Agent-Native ouvre un exemple de boîte de réception ; l'importation de votre propre .pst nécessite l'application de bureau."
+      "h": "0522e5c60099",
+      "t": "Nous n'avons pas essayé l'importation .pst de bureau de MailCraft. L'édition navigateur ouvre une boîte de réception d'exemple ; pour importer votre propre fichier .pst, il faut l'application de bureau."
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -401,8 +401,8 @@
       "t": "Sur Mac, Outlook peut remettre un message dans la boîte de réception au moment de votre choix. MailCraft n’a pas encore de bouton de rappel, mais vous pouvez définir un rappel pour un message. Nous n’avons trouvé aucune fonction de rappel de message dans Thunderbird. Vous pouvez l’archiver ou le laisser comme non lu."
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "85ea2e968b11",
-      "t": "Dans Outlook pour Mac, cette fonction s’appelle Schedule Send. MailCraft conserve le message sur votre ordinateur jusqu’à l’heure prévue. Si l’application est fermée à ce moment-là, le message est envoyé en retard, à la prochaine ouverture de MailCraft. Send Later de Thunderbird enregistre un message pour l’envoyer plus tard au lieu de l’envoyer immédiatement. Nous n’avons trouvé aucune option permettant de choisir une heure dans l’application intégrée."
+      "h": "8b78d209106a",
+      "t": "Outlook pour Mac appelle cette fonction Schedule Send. MailCraft conserve le message sur votre ordinateur jusqu'à l'heure prévue. Si l'application est alors fermée, le message partira en retard, à la prochaine ouverture de MailCraft. La fonction Send Later de Thunderbird enregistre un message pour l'envoyer plus tard au lieu de l'envoyer immédiatement. Nous n'avons trouvé aucune option permettant de choisir l'horaire dans l'édition navigateur ici."
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",
@@ -425,12 +425,12 @@
       "t": "Outlook pour Mac prend en charge S/MIME avec un certificat. L’application de bureau MailCraft peut signer et chiffrer les messages, mais vous ne pouvez pas encore ouvrir ni enregistrer les fichiers joints à un message chiffré. Thunderbird peut signer et chiffrer les messages. Vous devez d’abord configurer votre propre clé ou certificat."
     },
     "cmp:outlook:row:pst.note": {
-      "h": "105adee04cda",
-      "t": "Outlook pour Mac propose une commande d’importation des archives .pst de Windows. L’application de bureau MailCraft importe le fichier, mais ne peut pas en enregistrer. La version Agent-Native ne peut pas l’importer. Thunderbird importe les fichiers via Outlook, sur le même ordinateur Windows. Un fichier .pst seul ne suffit pas."
+      "h": "dfa910bc614e",
+      "t": "Outlook pour Mac propose une commande d'importation pour les archives .pst Windows. L'application de bureau de MailCraft importe le fichier, mais ne peut pas en enregistrer. L'édition navigateur ici ne peut pas l'importer. Thunderbird importe via Outlook lui-même, sur le même ordinateur Windows. Un fichier .pst seul ne suffit pas."
     },
     "cmp:outlook:row:m365.note": {
-      "h": "86cff8cd373b",
-      "t": "L'application de bureau de MailCraft peut s'y connecter, même si votre entreprise devra peut-être l'approuver au préalable. La version Agent-Native ne le peut pas. Vous pouvez créer un compte Microsoft 365 dans Thunderbird. Nous n’avons pas confirmé que l’envoi fonctionne, alors vérifiez-le avant de vous en servir pour votre travail."
+      "h": "0a52dcf350be",
+      "t": "L'application de bureau de MailCraft peut s'y connecter, même si votre entreprise doit probablement l'approuver au préalable. L'édition navigateur ici ne le peut pas. Vous pouvez configurer un compte Microsoft 365 dans Thunderbird. Nous n'avons pas confirmé que l'envoi fonctionne, alors vérifiez ce point avant de vous y fier pour votre travail."
     },
     "cmp:outlook:row:outlook-com.note": {
       "h": "dbd2374a1458",
@@ -561,8 +561,8 @@
       "t": "La version Agent-Native de MailCraft fonctionne-t-elle avec ma messagerie ?"
     },
     "cmp:outlook:qa[3][1]": {
-      "h": "2825e4b222b2",
-      "t": "**Elle ouvre des exemples de messages et peut lire ceux que vous avez enregistrés sur cet ordinateur.** Vous pouvez importer des fichiers .eml ou .mbox locaux pour les lire ici. Elle ne peut pas se connecter à une boîte de réception active, envoyer ou recevoir des messages, ni ouvrir des fichiers .pst. Pour un compte actif, téléchargez gratuitement l’application de bureau MailCraft."
+      "h": "4108cf6a0478",
+      "t": "**Elle ouvre des courriels d'exemple et peut lire les courriels enregistrés sur cet ordinateur.** Vous pouvez importer des fichiers .eml ou .mbox locaux pour les lire ici. Elle ne peut ni se connecter à une boîte de réception active, ni envoyer ou recevoir de courriels, ni ouvrir de fichiers .pst. Sur un Mac, Get installe plutôt l'édition Mac ; nous n'y avons pas testé de vrai compte, alors pour un compte réel, vérifiez vous-même l'application de bureau gratuite."
     },
     "cmp:outlook:qa[3][2]": {
       "h": "b41f2610de6c",

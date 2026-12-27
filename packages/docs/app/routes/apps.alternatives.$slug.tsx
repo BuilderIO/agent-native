@@ -131,8 +131,16 @@ export async function loader({
     }
   }
   const trial = report?.fieldwork?.trial;
+  const localTrial = localizedFieldwork?.trial;
   const hidePairedSpeed =
-    locale !== "en-US" && Boolean(trial?.pairedGradeNotice);
+    locale !== "en-US" &&
+    Boolean(trial?.pairedGradeNotice) &&
+    (!localTrial?.pairedGradeNotice ||
+      localTrial.pairedGradeNotice === trial?.pairedGradeNotice ||
+      Object.entries(trial?.gradeNotes ?? {}).some(([name, source]) => {
+        const note = localTrial.gradeNotes?.[name];
+        return source && (!note || note === source);
+      }));
   const translatedNotes = new Set<string>();
   function visibleSpeed<
     T extends
@@ -146,7 +154,7 @@ export async function loader({
     const note = localizedFieldwork?.trial?.gradeNotes?.[name];
     if (!hidePairedSpeed && source && row.performanceNote === source) {
       if (note && note !== source) {
-        translatedNotes.add(name + ": " + note);
+        if (!trial.pairedGradeNotice) translatedNotes.add(name + ": " + note);
         return localizedSpeed(row, false, note);
       }
       if (trial.translatedNotes?.length) {

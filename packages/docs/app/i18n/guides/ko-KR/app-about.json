@@ -701,8 +701,8 @@
       "t": "앱에서 프레젠테이션을 진행하세요"
     },
     "app:mailcraft:overview": {
-      "h": "cae0aead943b",
-      "t": "MailCraft를 열면 예시 메일, 일정, 연락처, 작업이 표시되며 .eml 또는 .mbox 파일로 저장한 메일을 가져올 수 있습니다. 이 버전은 Gmail 또는 Outlook 계정에 실시간으로 연결할 수 없습니다. MailCraft의 별도 데스크톱 앱에서는 가능합니다."
+      "h": "d90354d17ad5",
+      "t": "Mac에서는 Get이 컴퓨터에 MailCraft의 Mac edition을 빌드합니다. 다른 환경에서는 Get이 샘플 메일, 약속, 연락처, 작업과 가져올 수 있는 .eml 또는 .mbox 파일로 저장된 메일과 함께 browser edition을 엽니다. browser edition은 실시간 Gmail 또는 Outlook 계정에 연결할 수 없습니다."
     },
     "app:mailcraft:features.0": {
       "h": "e509163a580c",

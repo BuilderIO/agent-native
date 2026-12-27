@@ -1,10 +1,11 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { assert, expect, it } from "vitest";
+import { assert, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
+import * as bundles from "../../lib/guides-i18n.server";
 import { localizedSpeed } from "../../lib/store-report.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import {
@@ -830,7 +831,13 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
       html.match(/<thead>[\s\S]*?<\/thead>/)?.at(0) ?? "",
     ).replace(/<[^>]+>/g, " ");
     expect(headers).toContain(messages.col.features);
-    return { html, markdown, headers, performance: messages.col.performance };
+    return {
+      page,
+      html,
+      markdown,
+      headers,
+      performance: messages.col.performance,
+    };
   };
   const hub = await loader({
     params: {},
@@ -868,16 +875,71 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
     );
   }
   for (const locale of DOCS_LOCALES.filter((code) => code !== "en-US")) {
-    const { html, markdown, headers, performance } = await renderGuide(locale);
-    expect(headers).not.toContain(performance);
+    // oracle-change: Current paired translations show every letter with the shared explanation.
+    const { page, html, markdown, headers, performance } =
+      await renderGuide(locale);
+    expect(headers).toContain(performance);
+    const notice = page.fieldwork?.trial?.pairedGradeNotice;
+    assert(notice);
+    expect(decodeHtml(html).split(notice)).toHaveLength(2);
+    expect(notice).toContain("FilmCraft");
+    expect(notice).toContain("Get");
+    expect(page.translatedSpeedNotes).toEqual([]);
+    expect(page.originalScores?.performance).toBeCloseTo(57.65, 2);
+    expect(page.scores?.map((row) => row.performance)).toHaveLength(4);
+    for (const row of page.scores ?? [])
+      expect(row.performance).toBeTypeOf("number");
     expect(markdown).not.toContain("## Grades");
     expect(markdown).not.toContain(performance + " ·");
-    for (const text of [html, markdown])
-      expect(text).not.toMatch(
-        /#performance|id="performance"|We timed opening|4\.94 s|43\.23|Performance · A/,
-      );
+    // oracle-change: The translated test now provides a destination for each grade link.
+    expect(html).toContain('href="#performance"');
+    expect(html).toContain('id="performance"');
+    expect(markdown).not.toMatch(/#performance|id="performance"/);
+    expect(markdown).not.toMatch(
+      /We timed opening|4\.94 s|43\.23|Performance · A/,
+    );
+    expect(html).toContain("4.94 s");
+    expect(html).not.toMatch(/We timed opening|43\.23|Performance · A/);
   }
 });
+
+it.each(["missing notice", "stale notice", "stale note"])(
+  "hides the whole paired speed test with a %s",
+  async (problem) => {
+    const locale = "ja-JP";
+    const source = bundles.loadGuideI18n(locale, "comparison", "capcut");
+    assert(source);
+    const bundle = { ...source };
+    const key =
+      problem === "stale note"
+        ? "cmp:capcut:trial.gn[FilmCraft]"
+        : "cmp:capcut:trial.pgn";
+    assert(bundle[key]);
+    if (problem === "missing notice") delete bundle[key];
+    else bundle[key] = { ...bundle[key], h: "stale" };
+    const spy = vi.spyOn(bundles, "loadGuideI18n").mockReturnValueOnce(bundle);
+    try {
+      const path = sitePathForLocale("/apps/alternatives/capcut/", locale);
+      const page = await loader({
+        params: { slug: "capcut", locale },
+        request: new Request(siteUrl + path),
+      });
+      if (!("title" in page)) throw new Error(path);
+      expect(page.stage2).toBeTruthy();
+      expect(page.fieldwork?.trial).toBeUndefined();
+      expect(page.originalScores?.performance).toBeNull();
+      expect(page.scores?.map((row) => row.performance)).toEqual([
+        null,
+        null,
+        null,
+        null,
+      ]);
+      expect(page.translatedSpeedNotes).toEqual([]);
+    } finally {
+      spy.mockRestore();
+    }
+  },
+);
 
 it("keeps English editorial perspectives out of localized comparison guides", () => {
   const pages = buildAlternativesPages(undefined);
@@ -1401,7 +1463,13 @@ it.each([
           typeof note === "string" &&
           page.translatedSpeedNotes.some((text) => text.includes(note)) &&
           decodeHtml(html).includes(note);
-        expect(row.performance === null || translated).toBe(true);
+        // oracle-change: Paired trials explain all rows together, including rows without an individual note.
+        const paired = page.fieldwork?.trial?.pairedGradeNotice;
+        expect(
+          row.performance === null ||
+            translated ||
+            Boolean(paired && decodeHtml(html).includes(paired)),
+        ).toBe(true);
         const headers = html.match(/<thead>[\s\S]*?<\/thead>/)?.[0] ?? "";
         const column = [
           ...headers.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g),

@@ -145,8 +145,8 @@
       "t": "Einrichtung eines Microsoft 365 Kontos in Thunderbird"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "c8276d2c6df9",
-      "t": "MailCraft ist eine kostenlose Open-Source-App für E-Mail und Kalender. In Apps & Mods können Sie das klassische Outlook-Layout ausprobieren.\n\nUm Ihr eigenes Postfach zu verbinden, laden Sie die Desktop-App von MailCraft herunter."
+      "h": "d6cc6cbf9cca",
+      "t": "MailCraft ist eine kostenlose Open-Source-App für E-Mail und Kalender. Sie können sich das klassische Outlook-Layout unter \"Apps und Mods\" ansehen. Auf einem Mac baut \"Get\" die Mac-Edition.\n\nUm Ihr eigenes Postfach zu verbinden, laden Sie die Desktop-App von MailCraft herunter und überprüfen Sie sie selbst; ein echtes Konto haben wir in der Mac-Edition nicht getestet."
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
@@ -289,8 +289,8 @@
       "t": "Bewahren Sie die Original-.pst-Datei auf, bis Sie die Kopie geprüft haben, und **testen Sie den E-Mail-Versand, bevor Sie sich auf ein Arbeitskonto verlassen**."
     },
     "alt:outlook:compat.table.caption": {
-      "h": "3d56ce53e34a",
-      "t": "Wir haben den .pst-Import der MailCraft Desktop-App nicht ausprobiert. Die Agent-Native-Version öffnet einen Beispielposteingang; für den Import Ihrer eigenen .pst benötigen Sie die Desktop-App."
+      "h": "0522e5c60099",
+      "t": "Wir haben den .pst-Import der Desktop-Version von MailCraft nicht ausprobiert. Die Browser-Edition öffnet ein Beispielpostfach; für den Import Ihrer eigenen .pst-Datei benötigen Sie die Desktop-App."
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -401,8 +401,8 @@
       "t": "Auf dem Mac kann Outlook eine Nachricht zu einem von Ihnen gewählten Zeitpunkt zurück in den Posteingang legen. MailCraft hat noch keine Schlummerfunktion, aber Sie können eine Erinnerung für eine Nachricht festlegen. In Thunderbird haben wir keine Schlummerfunktion für Nachrichten gefunden. Sie können sie archivieren oder als ungelesen markieren."
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "85ea2e968b11",
-      "t": "In Outlook for Mac heißt diese Funktion Schedule Send. MailCraft speichert die Nachricht bis zum geplanten Zeitpunkt auf Ihrem Computer. Ist die App dann geschlossen, wird die Nachricht erst gesendet, wenn Sie MailCraft das nächste Mal öffnen. Thunderbird speichert mit Send Later eine Nachricht zum späteren Senden, statt sie sofort zu senden. In der integrierten App haben wir keine Möglichkeit gefunden, eine Uhrzeit auszuwählen."
+      "h": "8b78d209106a",
+      "t": "Outlook für Mac nennt dies \"Schedule Send\" (später senden). MailCraft behält die Nachricht auf Ihrem Computer, bis sie fällig ist. Ist die App dann geschlossen, geht die Nachricht erst beim nächsten Öffnen von MailCraft los, also verspätet. Thunderbirds \"Send Later\" speichert eine Nachricht, um sie später zu senden, statt sie jetzt zu verschicken. In der Browser-Edition hier haben wir keine Option gefunden, eine Uhrzeit auszuwählen."
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",
@@ -425,12 +425,12 @@
       "t": "Outlook for Mac unterstützt S/MIME mit einem Zertifikat. Die Desktop-App von MailCraft kann E-Mails signieren und verschlüsseln, aber Dateien in verschlüsselten Nachrichten lassen sich noch nicht öffnen oder speichern. Thunderbird kann E-Mails signieren und verschlüsseln. Dazu müssen Sie zuerst Ihren eigenen Schlüssel oder Ihr eigenes Zertifikat einrichten."
     },
     "cmp:outlook:row:pst.note": {
-      "h": "105adee04cda",
-      "t": "Outlook for Mac bietet einen Importbefehl für Windows-.pst-Archive. Die Desktop-App von MailCraft importiert die Datei, kann aber keine .pst-Datei speichern. Die Agent-Native-Version kann sie nicht importieren. Thunderbird importiert über Outlook selbst auf demselben Windows-Computer. Eine .pst-Datei allein reicht nicht aus."
+      "h": "dfa910bc614e",
+      "t": "Outlook für Mac bietet einen Importbefehl für Windows-.pst-Archive. Die Desktop-App von MailCraft importiert die Datei, kann aber keine speichern. Die Browser-Edition hier kann sie nicht importieren. Thunderbird importiert über Outlook selbst, auf demselben Windows-Computer. Eine .pst-Datei allein reicht nicht."
     },
     "cmp:outlook:row:m365.note": {
-      "h": "86cff8cd373b",
-      "t": "Die Desktop-App von MailCraft kann sich damit verbinden, auch wenn Ihr Unternehmen dies möglicherweise zuerst genehmigen muss. Die Agent-Native-Version kann das nicht. Sie können ein Microsoft 365 Konto in Thunderbird einrichten. Wir haben nicht bestätigt, dass das Senden funktioniert, prüfen Sie dies also, bevor Sie sich für die Arbeit darauf verlassen."
+      "h": "0a52dcf350be",
+      "t": "Die Desktop-App von MailCraft kann sich damit verbinden, allerdings muss Ihr Unternehmen dies möglicherweise zuerst genehmigen. Die Browser-Edition hier kann das nicht. Sie können ein Microsoft 365-Konto in Thunderbird einrichten. Dass das Senden funktioniert, haben wir nicht bestätigt - prüfen Sie das also, bevor Sie sich bei der Arbeit darauf verlassen."
     },
     "cmp:outlook:row:outlook-com.note": {
       "h": "dbd2374a1458",
@@ -561,8 +561,8 @@
       "t": "Funktioniert die Agent-Native-Version von MailCraft mit meiner E-Mail?"
     },
     "cmp:outlook:qa[3][1]": {
-      "h": "2825e4b222b2",
-      "t": "**Sie öffnet Beispiel-E-Mails und kann auf diesem Computer gespeicherte E-Mails lesen.** Sie können lokale .eml- oder .mbox-Dateien importieren und hier lesen. Sie kann keine Verbindung zu einem aktiven Postfach herstellen, keine E-Mails senden oder empfangen und keine .pst-Dateien öffnen. Für ein aktives Konto laden Sie die kostenlose MailCraft-Desktop-App herunter."
+      "h": "4108cf6a0478",
+      "t": "**Sie öffnet Beispiel-E-Mails und kann auf diesem Computer gespeicherte E-Mails lesen.** Sie können lokale .eml- oder .mbox-Dateien importieren, um sie hier zu lesen. Sie kann sich nicht mit einem Live-Postfach verbinden, keine E-Mails senden oder empfangen und keine .pst-Dateien öffnen. Auf einem Mac baut \"Get\" stattdessen die Mac-Edition; ein echtes Konto haben wir darin nicht getestet - prüfen Sie für ein Live-Konto also selbst die kostenlose Desktop-App."
     },
     "cmp:outlook:qa[3][2]": {
       "h": "b41f2610de6c",

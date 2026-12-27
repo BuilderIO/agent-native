@@ -3121,8 +3121,8 @@
       "t": "ノートブック検索を開き、チェックする範囲を選んでFind broken linksを選択します。"
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "85504a9566ce",
-      "t": "MailCraft のサンプル受信トレイでは、個人宛てのメッセージをニュースレターと分けて読めます。保存済みの .eml および .mbox ファイルはインポートできますが、ここでライブの受信トレイを接続することはできません。"
+      "h": "567b9abcb70c",
+      "t": "browser editionのサンプル受信トレイでは、**個人のメッセージをニュースレターとは別に読むことができます**。Macでは、このmodを追加する前にMailCraftを終了してください。アプリが再構築されます。MailCraftを開くたびに、並び替えメニューでSplit inboxをオンにしてください。"
     },
     "mod:mailcraft-split-inbox:points.0": {
       "h": "15eb36bb5962",
@@ -3137,8 +3137,8 @@
       "t": "Esc を押すと、サンプルメッセージを移動せずにすべてまとめて再表示できます。"
     },
     "mod:mailcraft-split-inbox:howTo": {
-      "h": "8f7fe447b8d9",
-      "t": "サンプル受信トレイで By Date メニューを開き、Split inbox を選択します。メッセージの上部で Direct と Lists を切り替えます。"
+      "h": "841b8ec010a7",
+      "t": "サンプル受信トレイで、By Dateメニューを開いてSplit inboxを選択してください。メッセージの上でDirectとListsを切り替えてください。Macでは、まずMailCraftを終了してください。modを追加するとアプリが再構築されるためです。modや更新の後、保存されたメールのパスワードの使用をmacOSが再び求める場合があります。"
     },
     "mod:mailcraft-check-audience:intro": {
       "h": "496ee8015078",
@@ -3157,8 +3157,8 @@
       "t": "帯を閉じるかEscを押すとチェックが終了し、通常の作成バーに戻ります。"
     },
     "mod:mailcraft-check-audience:howTo": {
-      "h": "9f67796a02be",
-      "t": "全員に返信する下書きで、送信前に作成バーのCheck audienceをクリックします。"
+      "h": "1b183b63daf5",
+      "t": "Reply Allの下書きでは、送信前に作成バーのCheck audienceをクリックしてください。Macでは、このmodを追加する前にMailCraftを終了してください。アプリが再構築されます。両方のmodを一緒に使うことができます。"
     },
     "mod:vectorcraft-compare-gaps:intro": {
       "h": "258b1e05c8d4",

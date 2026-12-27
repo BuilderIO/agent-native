@@ -306,8 +306,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Agent-Native Mail is still in alpha, so keep Gmail on your phone and check there first if a message seems missing. You connect one Gmail account, which gives this app access to that mail.",
   ],
   mailcraft: [
-    "MailCraft brings the classic Outlook layout to Apps and Mods: mail, appointments, contacts and tasks in one window with sample messages already loaded. Browse the folder list and reading pane, open your calendar, and **see how a busy inbox looks before you commit to anything**.",
-    "You can import mail you saved as .eml or .mbox files and read it on your computer, but this version can’t connect to a live Gmail or Outlook account or send mail. For that, get MailCraft’s separate free desktop app for Windows, Mac or Linux from its maker.",
+    "MailCraft brings the classic Outlook layout to Apps and Mods: mail, appointments, contacts and tasks in one window. Browse the folder list and reading pane, open your calendar, and **see how a busy inbox looks before you commit to anything**.",
+    "On a Mac, Get builds the Mac edition on your computer. Allow about 2 GB of downloads, 11 GB of free disk space and up to 40 minutes for the first build.",
+    "The makers describe account connections for Microsoft 365, Outlook.com and IMAP, and we haven’t tested a real account in the Mac edition. On other systems, Get opens the browser edition, which reads sample mail and saved .eml or .mbox files but can’t connect to a live inbox.",
   ],
   "open-webui": [
     "Choose the model behind every answer, and **switch models mid-chat without starting a new thread**. You supply the local models or provider keys, and any remote model receives the messages you send it.",

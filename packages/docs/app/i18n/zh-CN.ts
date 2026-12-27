@@ -38,7 +38,7 @@ const zhCN = {
       "google-docs":
         "在 WordCraft 中打开副本，使用修订功能审阅文档。如果团队需要实时协作编辑，请先验证这项功能再迁移。",
       outlook:
-        "MailCraft 会打开离线示例收件箱。无需真实账号即可试读和整理邮件。",
+        "MailCraft 把邮件、日历约会、联系人和任务放在一个窗口中。浏览器版会打开一个离线示例收件箱，方便你在不连接账户的情况下探索布局。在 Mac 上，Get 会构建 Mac 版。",
       figma:
         "用 OpenPencil 打开现有的 Figma 文件。迁移共享组件库前，先在 FigCraft 中连接两个界面，制作可点击的原型。",
       "google-photos": "在 Linux x64 上创建相册，检查时间线和收藏夹。",
@@ -847,7 +847,7 @@ const zhCN = {
       "notecraft-find-broken-links":
         "在笔记本的当前搜索范围内，找出指向缺失页面的链接。",
       "mailcraft-split-inbox":
-        "在 MailCraft 示例收件箱中体验 Direct 和 Lists 标签页。你可以导入已保存的 .eml 和 .mbox 文件，但无法在此连接实时收件箱。",
+        "在 MailCraft 的示例收件箱中试试 Direct 和 Lists 标签页。在 Mac 上，添加此模组前请退出 MailCraft；添加模组会重建应用。你可以在浏览器版中导入已保存的 .eml 和 .mbox 文件，但无法在这里连接实时收件箱。",
       "mailcraft-check-audience":
         "在全部回复时高亮显示自上次回复以来新增的收件人，并同时呈现外部和仿冒地址检查结果。",
       "figcraft-explode-layers":
@@ -1246,7 +1246,8 @@ const zhCN = {
       materialcraft: "用模块为 3D 模型制作可重复拼接的纹理。",
       solidcraft: "根据标注尺寸的草图设计 3D 打印零件。",
       notecraft: "记笔记，画草图。页面会保留在应用内。",
-      mailcraft: "试用示例邮件，或导入已保存的 .eml 和 .mbox 文件。",
+      mailcraft:
+        "试试示例邮件，或者导入已保存的 .eml 和 .mbox 文件。在 Mac 上，Get 会构建 Mac 版。",
       artcraft: "用 AI 生成图片和视频。",
       anicraft: "制作二维矢量动画。",
       fontcraft: "比较和管理字体。",
@@ -4231,7 +4232,7 @@ const zhCN = {
     databaseAppsTimed:
       "drawDB 和 ChartDB 的速度评分只比较这两款应用，测试用的是一个虚构的、有 2,000 张表的数据库。两者都在浏览器中运行，使用的是一台 Mac 上的副本。dbdiagram.io 没有参加这项测试。",
     mailAppsTimed:
-      "MailCraft 和 Thunderbird 的速度评分仅比较这两款应用，测试在 Linux 上进行，使用了 100,000 封虚构邮件。我们测试的是 MailCraft 的桌面应用，而不是从这里安装的网页版。Outlook 未参与该测试。",
+      "我们对 MailCraft 和 Thunderbird 的速度评级只比较这两款应用，在 Linux 上用 100,000 封虚构邮件进行测试。我们在 Linux 上为 MailCraft 桌面应用计时。Outlook 不在这次测试中。",
     noteAppsTimed:
       "AppFlowy 和 AFFiNE 的速度评分只比较这两款应用，测试时在同一台 Mac 上使用虚构的长文档。Notion 没有参加这项测试。",
   },

@@ -369,20 +369,20 @@
       "t": "Comparer les alternatives à tldraw"
     },
     "orig:tldraw:perf.summary": {
-      "h": "fa984f3323bc",
-      "t": "**La vitesse ne devrait probablement pas déterminer l’éditeur que vous préférez.** Excalidraw a ouvert les grands plans de salle un peu plus vite, tandis que tldraw a déplacé les sièges et annulé leur déplacement plus rapidement. Les deux ont obtenu un A."
+      "h": "919e9cc05505",
+      "t": "**tldraw et Excalidraw ont toutes deux semblé rapides.** Aucune n'a pris plus d'un tiers de seconde pour une tâche. Restaurer 560 images supprimées a pris 0,31 seconde dans tldraw et 0,08 dans Excalidraw. Cet écart seul a relégué tldraw un cran derrière. AFFiNE a mis 3,5 secondes à restaurer les images, 7 secondes à les déplacer et 12,1 secondes à les regrouper."
     },
     "orig:tldraw:perf.scope": {
-      "h": "9f0bf58f3fda",
-      "t": "Médiane du temps total pour huit plans sur trois séries · 26 décembre 2026"
+      "h": "d647cce2abdc",
+      "t": "Médiane de trois séries · 26 décembre 2026"
     },
     "orig:tldraw:perf.method": {
-      "h": "e60d07e3bf4a",
-      "t": "Nous avons intégré tldraw 5.7.0 et Excalidraw 0.18.1 à deux pages de test locales distinctes. Nous avons exécuté les deux hors ligne dans Chrome 159.0.8154.113 en mode headless, sur le même Mac mini (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2). Chaque série comprenait huit plans de salle différents, avec 3,240 sièges chacun. Le plus grand écart concernait le déplacement des sièges, environ 72 millisecondes par plan en moyenne. Avant le test, nous avions convenu de considérer comme équivalents les écarts allant jusqu’à 100 millisecondes par action, soit 800 millisecondes pour huit actions. Pour chaque tâche, nous avons additionné les huit temps d’attente et retenu le total médian sur trois séries."
+      "h": "52fbec5c8f89",
+      "t": "Nous avons ouvert les applications web publiques dans Chrome 159.0.8154.113 sur un Mac (Apple M4, 16 Go, macOS 27.2.1). Nous sommes restés déconnectés et avons passé chaque onglet hors ligne après le chargement. Nous avons disposé les mêmes 560 petites images sur un tableau dans chaque éditeur, en utilisant Edgeless dans AFFiNE. Nous avons retenu le temps médian de trois séries, en faisant tourner l'application qui commençait."
     },
     "orig:tldraw:perf.limits": {
-      "h": "25733268b72f",
-      "t": "Nous avons démarré le chronomètre à l’ouverture du plan, au début du déplacement des sièges sélectionnés ou à l’appui sur Undo. Nous l’avons arrêté quand tout le plan était en place et que la page répondait de nouveau. Nous avons inclus tout blocage de plus d’une seconde survenu dans les deux secondes suivantes. Un second lecteur IA a vérifié les 144 images finales sans voir les noms des applications ni les temps et n’a relevé aucune erreur. Ces résultats ne vous indiquent pas la vitesse de chargement des sites, ni ce que l’on ressent en dessinant à la main ou en travaillant ensemble."
+      "h": "af0b41ea4009",
+      "t": "Nous avons chronométré chaque raccourci ou glisser jusqu'à ce que tout le tableau affiche le résultat et réponde à nouveau. Nous avons vérifié chaque image à son motif de couleurs. Nous avons accordé la pleine note aux applications ayant terminé dans un délai de 0,10 seconde par rapport à la plus rapide pour chaque tâche. Sur des tableaux plus petits, les trois peuvent sembler équivalentes. Nous n'avons pas chronométré le chargement des sites, le dessin à main levée ni le travail collaboratif."
     },
     "orig:tldraw:perf.evidence": {
       "h": "807d499e54d6",
@@ -589,24 +589,24 @@
       "t": "Hacker News, 2026"
     },
     "cmp:tldraw:trial.scope": {
-      "h": "9f0bf58f3fda",
-      "t": "Médiane du temps total pour huit graphiques sur trois séries · 26 décembre 2026"
+      "h": "d647cce2abdc",
+      "t": "Médiane de trois séries · 26 décembre 2026"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "fa984f3323bc",
-      "t": "**La vitesse ne devrait probablement pas déterminer l’éditeur que vous préférez.** Excalidraw a ouvert les grands plans de salle un peu plus vite, tandis que tldraw a déplacé les places et annulé le déplacement plus rapidement. Les deux ont obtenu un A."
+      "h": "919e9cc05505",
+      "t": "**tldraw et Excalidraw ont toutes deux semblé rapides.** Aucune n'a pris plus d'un tiers de seconde pour une tâche. Restaurer 560 images supprimées a pris 0,31 seconde dans tldraw et 0,08 dans Excalidraw. Cet écart seul a relégué tldraw un cran derrière. AFFiNE a mis 3,5 secondes à restaurer les images, 7 secondes à les déplacer et 12,1 secondes à les regrouper."
     },
     "cmp:tldraw:trial.method": {
-      "h": "31eaef9c5223",
-      "t": "Nous avons intégré tldraw 5.7.0 et Excalidraw 0.18.1 à des pages de test locales distinctes. Nous avons lancé les deux hors ligne dans Chrome sans interface graphique 159.0.8154.113, sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2). Chaque série comprenait huit plans de salle différents, avec 3,240 places chacun. L’écart le plus important concernait le déplacement des places, environ 72 millisecondes par plan en moyenne. Avant les tests, nous avions convenu de considérer comme équivalents les temps allant jusqu’à 100 millisecondes par action, soit 800 millisecondes sur huit actions. Pour chaque tâche, nous avons additionné les huit temps d’attente et retenu le total médian des trois séries. Nous avons démarré le chronomètre à l’ouverture du plan, au début du déplacement des places sélectionnées ou à l’appui sur Annuler. Nous l’avons arrêté quand tout le plan était en place et que la page répondait de nouveau. Nous avons inclus tout blocage de plus d’une seconde ayant commencé dans les deux secondes suivantes. Une deuxième personne chargée de l’analyse par IA a vérifié les 144 images finales sans voir les noms des applications ni les temps, et n’a trouvé aucune erreur. Ces résultats ne vous indiquent pas la vitesse de chargement des sites, ni ce que l’on ressent en dessinant à la main ou en travaillant ensemble."
+      "h": "3db64b5809f0",
+      "t": "Nous avons ouvert les applications web publiques dans Chrome 159.0.8154.113 sur un Mac (Apple M4, 16 Go, macOS 27.2.1). Nous sommes restés déconnectés et avons passé chaque onglet hors ligne après le chargement. Nous avons disposé les mêmes 560 petites images sur un tableau dans chaque éditeur, en utilisant Edgeless dans AFFiNE. Nous avons retenu le temps médian de trois séries, en faisant tourner l'application qui commençait. Nous avons chronométré chaque raccourci ou glisser jusqu'à ce que tout le tableau affiche le résultat et réponde à nouveau. Nous avons vérifié chaque image à son motif de couleurs. Nous avons accordé la pleine note aux applications ayant terminé dans un délai de 0,10 seconde par rapport à la plus rapide pour chaque tâche. Sur des tableaux plus petits, les trois peuvent sembler équivalentes. Nous n'avons pas chronométré le chargement des sites, le dessin à main levée ni le travail collaboratif."
     },
     "cmp:tldraw:trial.gn[tldraw]": {
-      "h": "0de84cabd37e",
-      "t": "Ces notes comparent uniquement les deux éditeurs exécutés dans nos propres pages de test. AFFiNE n’a pas été inclus dans ce test."
+      "h": "7ba1c703a94c",
+      "t": "Cette note provient d'un tableau de 560 images dans les applications web, hors ligne après le chargement."
     },
     "cmp:tldraw:trial.gn[Excalidraw]": {
-      "h": "0de84cabd37e",
-      "t": "Ces notes comparent uniquement les deux éditeurs exécutés dans nos propres pages de test. AFFiNE n’a pas été inclus dans ce test."
+      "h": "1fa614ade781",
+      "t": "Cette note provient d'un tableau de 560 images dans les applications web, hors ligne après le chargement. Le classement utilise notre test du plan de salle."
     },
     "cmp:tldraw:qa[0][0]": {
       "h": "50ba8c8cc116",
@@ -696,14 +696,6 @@
       "h": "5f1009f86533",
       "t": "Aucun enregistrement public"
     },
-    "gr:alternatives/tldraw:AFFiNE:Performance.s": {
-      "h": "e12a24e15c53",
-      "t": "Nous avons testé deux éditeurs de dessin intégrés à nos propres pages web. Nous n’avons pas exécuté l’espace de travail AFFiNE dans ces pages."
-    },
-    "gr:alternatives/tldraw:AFFiNE:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "alt:tldraw:orig.slides[0].alt": {
       "h": "5a64374f2537",
       "t": "Un tableau blanc tldraw intitulé When a flight runs late, avec les couloirs Operations, Crew et Passengers, des cases d’organigramme reliées, une palette de styles à droite et des outils de dessin en bas"
@@ -723,6 +715,22 @@
     "cmp:tldraw:fb[1].q[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "orig:tldraw:perf.short[112758cfd72b]": {
+      "h": "d1abb4983b9a",
+      "t": "Restaurer les images"
+    },
+    "orig:tldraw:perf.short[e464dca2128f]": {
+      "h": "1b01e2df47cb",
+      "t": "Déplacer les images"
+    },
+    "orig:tldraw:perf.short[d138e6af4b93]": {
+      "h": "b528e6d6f683",
+      "t": "Regrouper les images"
+    },
+    "cmp:tldraw:trial.gn[AFFiNE]": {
+      "h": "7ba1c703a94c",
+      "t": "Cette note provient d'un tableau de 560 images dans les applications web, hors ligne après le chargement."
     }
   }
 }

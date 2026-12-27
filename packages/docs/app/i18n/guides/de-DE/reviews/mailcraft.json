@@ -13,24 +13,24 @@
       "t": "Eine kostenlose Alternative zu Microsoft Outlook für E-Mails und Kalender"
     },
     "rev:mailcraft:reason": {
-      "h": "b4cb95f04064",
-      "t": "**Probiere das klassische Outlook-Layout unter Apps & Mods aus.** Wenn du eine .pst-Datei öffnen oder dein Microsoft 365-Geschäftskonto verbinden möchtest, lade die Desktop-App von MailCraft herunter und prüfe, ob du dich anmelden und E-Mails senden kannst."
+      "h": "cd30eca1adc9",
+      "t": "**Probieren Sie das klassische Outlook-Layout unter \"Apps und Mods\" aus.** Auf einem Mac baut \"Get\" die Mac-Edition, die Ihr Browser-Postfach auf Wunsch kopieren kann. Um ein Microsoft 365-Arbeitskonto zu verbinden, laden Sie die Desktop-App von MailCraft herunter und prüfen Sie Anmeldung und Versand selbst; ein echtes Konto haben wir in der Mac-Edition nicht getestet."
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
       "t": "Fühlt sich MailCraft wie Outlook an?"
     },
     "rev:mailcraft:body": {
-      "h": "a7fd006a645a",
-      "t": "**Die Entwickler von MailCraft zeigen eine vertraute Ansicht für alle, die das klassische Outlook genutzt haben.** Die Agent-Native-Version öffnet ein Beispielpostfach in diesem Layout, damit Sie die Anordnung ausprobieren können.\n\nAuch als .eml- oder .mbox-Dateien gespeicherte E-Mails lassen sich damit öffnen."
+      "h": "9364ac94bfb8",
+      "t": "**Die Entwickler von MailCraft zeigen eine vertraute Ansicht für alle, die das klassische Outlook genutzt haben.** Die Browser-Edition öffnet ein Beispiel-Postfach in diesem Layout, damit Sie die Anordnung ausprobieren können.\n\nAls .eml- oder .mbox-Dateien gespeicherte E-Mails öffnen sich darin ebenfalls. Auf einem Mac behalten bestehende Nutzer ihre Browser-E-Mails und wählen **Get MailCraft for Mac** in Desktop. Speichern Sie offene Entwürfe und beenden Sie die Mac-Edition, bevor Sie **Bring my mail** wählen, um ein Postfach zu kopieren (32 MB pro Postfach)."
     },
     "rev:mailcraft:result": {
       "h": "554ea232c79c",
       "t": "**MailCraft ist kostenlos, und Sie behalten Ihre Adresse und Ihren Anbieter.** MailCraft for Business bietet Organisationen kostenpflichtige Bereitstellung und Support. Gebühren für Ihr Postfach, die Sie bereits zahlen, fallen weiterhin an."
     },
     "rev:mailcraft:snag": {
-      "h": "5fc73cb9046b",
-      "t": "Die Version, die über Get installiert wird, öffnet nur Beispiel-E-Mails und .eml- oder .mbox-Dateien. Um Ihr eigenes Konto live zu nutzen, laden Sie die Desktop-App herunter."
+      "h": "576da1dbd71d",
+      "t": "Auf einem Mac baut \"Get\" die Mac-Edition; echte Konten haben wir darin nicht getestet. Anderswo installiert \"Get\" die Browser-Edition, die nur Beispiel-E-Mails sowie .eml- und .mbox-Dateien öffnet."
     },
     "rev:mailcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,20 +41,20 @@
       "t": "**Die Desktop-App von MailCraft eignet sich besonders gut, um mehrere Posteingänge unter Linux zu verwalten.** Die Entwickler beschreiben eine gemeinsame Liste, Regeln und den Import von Outlook-Archiven.\n\nPrüfen Sie zwei Dinge, bevor Sie ein Arbeitskonto umziehen. MailCraft kann Anhänge aus verschlüsselten Nachrichten weder öffnen noch speichern und keine Besprechungsräume buchen."
     },
     "rev:mailcraft:takeaway": {
-      "h": "baa8258b07c6",
-      "t": "**Probieren Sie MailCraft aus, wenn Sie das klassische Outlook vermissen oder eine Desktop-Mail-App unter Linux möchten.** Beginnen Sie in der Desktop-App von MailCraft mit einem Konto und senden Sie sich selbst eine Nachricht.\n\nWenn Sie Microsoft 365 nutzen, beantworten Sie auch eine Besprechungseinladung. Lassen Sie Outlook installiert, solange Sie prüfen, ob Ihr Konto funktioniert.\n\n**Bleiben Sie bei Outlook, wenn Sie auf Quick Steps angewiesen sind oder Ihr Arbeitgeber keine andere Mail-App genehmigt.**"
+      "h": "6bcb7557fd6b",
+      "t": "**Probieren Sie MailCraft, wenn Sie das klassische Outlook vermissen oder eine Desktop-E-Mail-App für Linux möchten.** Auf einem Mac baut \"Get\" die Mac-Edition; speichern Sie offene Entwürfe, bevor Sie Ihr Browser-Postfach hineinkopieren. Starten Sie in der Desktop-App von MailCraft mit einem Konto und schicken Sie sich selbst eine Nachricht.\n\nWenn Sie Microsoft 365 nutzen, beantworten Sie auch eine Besprechungseinladung. Behalten Sie Outlook installiert, während Sie prüfen, ob Ihr Konto funktioniert.\n\n**Bleiben Sie bei Outlook, wenn Sie auf Quick Steps angewiesen sind oder Ihr Arbeitgeber keine andere E-Mail-App genehmigen wird.**"
     },
     "rev:mailcraft:feedback": {
-      "h": "8e7de82b07d4",
-      "t": "Wir haben die Dokumentation, Versionshinweise und Liste bekannter Lücken von MailCraft sowie Berichte von Nutzerinnen und Nutzern herangezogen. In der Agent-Native-Version 0.17.1 haben wir den Befehl zum Importieren von .pst-Dateien ausgewählt. MailCraft gab an, dass der Browser die Datei nicht importieren konnte. Wir haben keine Datei ausgewählt und kein Konto verbunden.\n\nAbgesehen von der Geschwindigkeit, die wir unter Linux gemessen haben, stammen unsere Informationen zur Desktop-App aus der Dokumentation von MailCraft. Für Outlook haben wir Microsoft-Seiten verwendet, die bis zum 21. Dezember 2026 dokumentiert waren. Für Outlook für Mac 16.118 haben wir die englischen Menübefehle und Kontooptionen in den App-Dateien geprüft. Wir haben kein Postfach verbunden, keine Nachrichten gesendet und keine Räume gebucht. Berichte im eigenen Problem-Tracker von MailCraft fließen nicht in die Bewertung ein, weil sich Nutzerinnen und Nutzer dort melden, wenn etwas nicht funktioniert. Die Entwickler von MailCraft arbeiten unabhängig von uns, aber wir haben die beiden Mods dafür erstellt. Die hier gezeigten Zitate aus GitHub-Issues sind nicht in der Anzahl der Nutzerberichte enthalten."
+      "h": "17f979e51df5",
+      "t": "Wir haben die Dokumentation von MailCraft, die Versionshinweise und die Liste der bekannten Lücken genutzt, zusammen mit Berichten von Nutzerinnen und Nutzern. In der Browser-Edition, 0.17.1, haben wir den .pst-Importbefehl gewählt. MailCraft meldete, der Browser könne die Datei nicht importieren. Wir haben weder eine Datei ausgewählt noch ein Konto verbunden.\n\nAbgesehen von der Geschwindigkeit, die wir unter Linux gestoppt haben, stammen unsere Informationen zur Desktop-App aus der Dokumentation von MailCraft. Für Outlook haben wir Microsoft-Seiten verwendet, die bis zum 21. Dezember 2026 aufgezeichnet wurden. Für Outlook für Mac 16.118 haben wir die englischen Menübefehle und Kontoooptionen in den Dateien der App überprüft. Wir haben kein Postfach verbunden, keine Nachrichten gesendet und keine Räume gebucht. Berichte im eigenen Problem-Tracker von MailCraft fließen nicht in eine Note ein, weil Menschen dort hingehen, wenn etwas kaputtgeht. Die Entwickler von MailCraft sind unabhängig von uns, aber wir haben die beiden Mods dafür erstellt. Die hier gezeigten Zitate aus GitHub-Issues zählen nicht zu den Nutzerberichten."
     },
     "rev:mailcraft:desc": {
       "h": "0f149eabaa79",
       "t": "MailCraft ist eine kostenlose Mail- und Kalender-App im Stil des klassischen Outlook. Die Desktop-App kann .pst-Dateien importieren, aber nicht wieder exportieren."
     },
     "rev:mailcraft:v.intro": {
-      "h": "5e230f026091",
-      "t": "**Es gibt zwei Versionen, und die, die du wählst, entscheidet darüber, ob du deinen echten Posteingang öffnen kannst.** Get installiert diejenige, die Beispiel-Mails sowie gespeicherte .eml- und .mbox-Dateien öffnet; die Desktop-App verbindet sich mit deinem Konto."
+      "h": "f456aca784b0",
+      "t": "**MailCraft bringt das klassische Outlook-Layout zurück, kostenlos.** Die größere Frage ist, ob es Ihre eigenen E-Mails und Ihr Arbeitskonto bewältigen kann."
     },
     "rev:mailcraft:v.good[0]": {
       "h": "8e7b1da014df",
@@ -69,8 +69,8 @@
       "t": "**Die Desktop-App hilft Ihnen, Besprechungen zu planen.** Mit einem Microsoft 365-Arbeitskonto können Sie prüfen, wann Kolleginnen und Kollegen Zeit haben, sie einladen, einen Teams-Link hinzufügen, Antworten verfolgen und eine andere Zeit vorschlagen. Einen Raum können Sie jedoch nicht buchen. Testen Sie daher zuerst eine Einladung."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "e329d9657eb8",
-      "t": "**Es gibt zwei Versionen.** Die Version, die Sie über Get installieren, öffnet Beispiel-E-Mails sowie auf diesem Computer gespeicherte .eml- oder .mbox-Dateien, kann sich aber nicht mit einem echten Posteingang verbinden oder E-Mails senden. Die Desktop-App unterstützt Outlook-Archive und Microsoft 365-Arbeitskonten."
+      "h": "68caf366adbf",
+      "t": "**Auf einem Mac baut \"Get\" eine native Edition; anderswo ist es der Browser.** Die Browser-Edition öffnet Beispiel-E-Mails und auf diesem Computer gespeicherte .eml- oder .mbox-Dateien, kann sich aber nicht mit einem Live-Postfach verbinden und keine E-Mails senden. Echte Konten haben wir in der Mac-Edition nicht getestet, und beim Deinstallieren werden die dort auf Ihrem Mac gespeicherten E-Mails gelöscht."
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "1dfdcb75a09d",
@@ -133,8 +133,8 @@
       "t": "Nur lokale Dateien"
     },
     "rev:mailcraft:compat.table.row[0].c[1]": {
-      "h": "bfb84d73dc97",
-      "t": "Die Agent-Native-Version kann .eml- und .mbox-E-Mail-Dateien öffnen, die auf diesem Computer gespeichert sind. Sie **kann keine Verbindung zu einem aktiven Posteingang herstellen, keine E-Mails senden oder empfangen** und keine .pst-Dateien öffnen. Dafür benötigen Sie die Desktop-App."
+      "h": "c39aa5f75bf8",
+      "t": "Die Browser-Edition kann auf diesem Computer gespeicherte .eml- und .mbox-E-Mail-Dateien öffnen. Sie **kann sich nicht mit einem Live-Postfach verbinden, keine E-Mails senden oder empfangen** und keine .pst-Dateien öffnen; dafür benötigen Sie die Desktop-App."
     },
     "rev:mailcraft:compat.table.row[1].c[0]": {
       "h": "050c33dcf070",
@@ -429,12 +429,12 @@
       "t": "Outlook für Mac unterstützt S/MIME mit einem Zertifikat. Die Desktop-App von MailCraft kann E-Mails signieren und verschlüsseln. Dateien, die an eine verschlüsselte Nachricht angehängt sind, können Sie derzeit jedoch noch nicht öffnen oder speichern."
     },
     "rev:mailcraft:note:pst": {
-      "h": "fd18eb3ce22f",
-      "t": "Outlook für Mac bietet einen Importbefehl für Windows-.pst-Archive. Die Desktop-App von MailCraft importiert die Datei, kann aber keine solche Datei speichern. Die Agent-Native-Version kann sie nicht importieren."
+      "h": "8c32a0e6e498",
+      "t": "Outlook für Mac bietet einen Importbefehl für Windows-.pst-Archive. Die Desktop-App von MailCraft importiert die Datei, kann aber keine speichern. Die Browser-Edition kann sie nicht importieren."
     },
     "rev:mailcraft:note:m365": {
-      "h": "2498b3e33ec8",
-      "t": "Die Desktop-App von MailCraft kann eine Verbindung herstellen, möglicherweise muss Ihr Unternehmen sie vorher genehmigen. Die Agent-Native-Version kann das nicht."
+      "h": "3ced2d55aa3e",
+      "t": "Die Desktop-App von MailCraft kann sich damit verbinden, allerdings muss Ihr Unternehmen dies möglicherweise zuerst genehmigen. Die Browser-Edition kann das nicht."
     },
     "rev:mailcraft:note:outlook-com": {
       "h": "aca136cb2fb1",

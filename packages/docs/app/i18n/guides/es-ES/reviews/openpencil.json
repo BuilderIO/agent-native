@@ -97,8 +97,8 @@
       "t": "Una tarjeta inventada de ferry Weekend en OpenPencil. Al seleccionar la insignia naranja Boarding y hacer clic en el signo más junto a Fill se añade un relleno gris que cubre el naranja. Deshacer en el menú Edición devuelve el naranja."
     },
     "rev:openpencil:perf": {
-      "h": "366dd32ef431",
-      "t": "Si cambias de un archivo grande a otro durante todo el día, **FigCraft es lo que más tiempo te ahorra al abrirlos**. Nuestro diseño se abrió en unos 1.5 segundos en FigCraft y en 12.6 en OpenPencil.\n\nFigCraft también copió la página más rápido, pero la diferencia fue menor al exportar un PNG. Figma y Agent-Native Design no formaron parte de esta prueba."
+      "h": "6799b1c35d63",
+      "t": "**FigCraft fue el más rápido en las tres tareas.** Abrir el diseño tardó 1.6 segundos en FigCraft, 8.6 en Agent-Native Design y 12.7 en OpenPencil.\n\nCopiar 70 objetos tardó 0.6 segundos en FigCraft, 4.5 en OpenPencil y 21.8 en Agent-Native Design, que desarrollamos nosotros. Exportar un PNG estuvo más igualado, entre 1.3 y 2 segundos.\n\nDesign ya había guardado las 70 copias cuando terminó de dibujarlas. Guardar a mano después tardó otros 7.5 segundos en FigCraft y 14.2 en OpenPencil, incluidas nuestras elecciones en la ventana de guardar."
     },
     "rev:openpencil:method[0][0]": {
       "h": "30bef1721906",
@@ -569,20 +569,12 @@
       "t": "Cómo lo medimos y cada ronda"
     },
     "gr:reviews/openpencil:Figma:Performance.s": {
-      "h": "98bfb9f72a50",
-      "t": "Medimos FigCraft y OpenPencil sin conexión a Internet. Figma guarda sus archivos en línea, así que el tiempo incluiría sus servidores y su conexión."
+      "h": "75492a9ac3b9",
+      "t": "Cronometramos FigCraft, OpenPencil y Agent-Native Design sin conexión a internet. Figma guarda sus archivos en línea, así que su tiempo incluiría sus servidores y tu conexión."
     },
     "gr:reviews/openpencil:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
-    },
-    "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
-      "h": "14c0a670aa49",
-      "t": "Agent-Native Design exportó nuestra imagen de prueba, pero al duplicar 70 objetos algunas copias no se guardaron (58 de 70 en nuestro primer intento, 57 en el segundo). Eso dejó solo dos tareas para comparar, y una calificación de velocidad necesita tres."
-    },
-    "gr:reviews/openpencil:Agent-Native Design:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin calificar"
     },
     "rev:openpencil:slides[0].credit.text": {
       "h": "4d0b5206c28b",

@@ -35,7 +35,7 @@ const enUS = {
       "google-docs":
         "Use WordCraft for tracked changes when reviewers take turns. Version 0.21.0 has no live coauthoring, so keep Google Docs if you write together in real time.",
       outlook:
-        "MailCraft brings mail, appointments, contacts and tasks into one window. This edition opens an offline sample inbox, so you can explore the layout without connecting your account.",
+        "MailCraft brings mail, appointments, contacts and tasks into one window. The browser edition opens an offline sample inbox, so you can explore the layout without connecting your account. On a Mac, Get builds the Mac edition.",
       figma:
         "Open an existing Figma file in OpenPencil. Use FigCraft to link two screens into a clickable prototype before moving a shared library.",
       "google-photos":
@@ -924,7 +924,7 @@ const enUS = {
       "notecraft-find-broken-links":
         "Find links to missing pages in the part of your notebook you’re searching.",
       "mailcraft-split-inbox":
-        "Try Direct and Lists tabs in MailCraft’s sample inbox. You can import saved .eml and .mbox files, but you can’t connect a live inbox here.",
+        "Try Direct and Lists tabs in MailCraft’s sample inbox. On a Mac, quit MailCraft before adding this mod; it rebuilds the app. You can import saved .eml and .mbox files in the browser edition, but you can’t connect a live inbox here.",
       "mailcraft-check-audience":
         "Highlight recipients added since the previous reply alongside external and lookalike checks on Reply All.",
       "figcraft-explode-layers":
@@ -1371,7 +1371,8 @@ const enUS = {
       materialcraft: "Build repeating textures for 3D models with blocks.",
       solidcraft: "Design parts for 3D printing from measured sketches.",
       notecraft: "Take notes and sketch. Your pages stay inside the app.",
-      mailcraft: "Try sample mail, or import saved .eml and .mbox files.",
+      mailcraft:
+        "Try sample mail, or import saved .eml and .mbox files. On a Mac, Get builds the Mac edition.",
       artcraft: "Create images and video with AI.",
       anicraft: "Animate 2D vector artwork.",
       fontcraft: "Browse, compare and organize fonts.",
@@ -4445,7 +4446,7 @@ const enUS = {
     databaseAppsTimed:
       "Our speed grades for drawDB and ChartDB compare those two apps only, with one made-up database of 2,000 tables. Both ran in the browser from copies on a Mac. dbdiagram.io wasn’t in that test.",
     mailAppsTimed:
-      "Our speed grades for MailCraft and Thunderbird compare those two apps only, on Linux, with 100,000 made-up messages. We timed MailCraft’s desktop app, not the web edition that Get installs. Outlook wasn’t in that test.",
+      "Our speed grades for MailCraft and Thunderbird compare those two apps only, on Linux, with 100,000 made-up messages. We timed MailCraft’s desktop app on Linux. Outlook wasn’t in that test.",
     noteAppsTimed:
       "Our speed grades for AppFlowy and AFFiNE compare those two apps only, with long made-up documents on the same Mac. Notion wasn’t in that test.",
   },

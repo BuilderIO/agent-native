@@ -3121,8 +3121,8 @@
       "t": "노트북 검색을 열고 확인할 범위를 선택한 다음 Find broken links를 선택하세요."
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "85504a9566ce",
-      "t": "MailCraft 샘플 받은편지함에서는 개인 메시지를 뉴스레터와 분리해 읽을 수 있습니다. 저장된 .eml 및 .mbox 파일을 가져올 수 있지만 여기서는 실시간 받은편지함을 연결할 수 없습니다."
+      "h": "567b9abcb70c",
+      "t": "browser edition의 샘플 받은편지함에서 **개인 메시지를 뉴스레터와 분리해 읽을 수 있습니다.** Mac에서는 이 모드를 추가하기 전에 MailCraft를 종료하세요. 앱이 다시 빌드됩니다. MailCraft를 다시 열 때마다 정렬 메뉴에서 Split inbox를 켜세요."
     },
     "mod:mailcraft-split-inbox:points.0": {
       "h": "15eb36bb5962",
@@ -3137,8 +3137,8 @@
       "t": "Esc를 누르면 이동 없이 모든 샘플 메시지를 다시 함께 볼 수 있습니다."
     },
     "mod:mailcraft-split-inbox:howTo": {
-      "h": "8f7fe447b8d9",
-      "t": "샘플 받은편지함에서 By Date 메뉴를 열고 Split inbox를 선택하세요. 메시지 위에서 Direct와 Lists 사이를 전환할 수 있습니다."
+      "h": "841b8ec010a7",
+      "t": "샘플 받은편지함에서 By Date 메뉴를 열고 Split inbox를 선택하세요. 메시지 위에서 Direct와 Lists를 전환하세요. Mac에서는 먼저 MailCraft를 종료하세요. 모드를 추가하면 앱이 다시 빌드됩니다. 모드나 업데이트 이후 macOS가 저장된 메일 비밀번호 사용 권한을 다시 요청할 수 있습니다."
     },
     "mod:mailcraft-check-audience:intro": {
       "h": "496ee8015078",
@@ -3157,8 +3157,8 @@
       "t": "표시줄을 닫거나 Esc를 눌러 확인을 닫고 기본 작성 도구 모음으로 돌아가세요."
     },
     "mod:mailcraft-check-audience:howTo": {
-      "h": "9f67796a02be",
-      "t": "Reply All 초안에서 보내기 전에 작성 도구 모음의 Check audience를 클릭하세요."
+      "h": "1b183b63daf5",
+      "t": "Reply All 초안에서 보내기 전에 작성 바의 Check audience를 클릭하세요. Mac에서는 이 모드를 추가하기 전에 MailCraft를 종료하세요. 앱이 다시 빌드되며 두 모드를 함께 사용할 수 있습니다."
     },
     "mod:vectorcraft-compare-gaps:intro": {
       "h": "258b1e05c8d4",

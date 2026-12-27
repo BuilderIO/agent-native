@@ -38,7 +38,7 @@ const koKR = {
       "google-docs":
         "WordCraft에서 변경 내용 추적을 켜고 사본을 검토하세요. 팀에서 실시간 공동 편집을 사용한다면 전환 전에 해당 기능을 확인하세요.",
       outlook:
-        "MailCraft는 오프라인 예시 받은편지함을 엽니다. 실제 계정 없이 메일 읽기와 정리를 체험하세요.",
+        "MailCraft는 메일, 약속, 연락처, 작업을 한 창에 모았습니다. browser edition은 오프라인 샘플 받은편지함을 열므로 계정을 연결하지 않고도 레이아웃을 살펴볼 수 있습니다. Mac에서는 Get이 Mac edition을 빌드합니다.",
       figma:
         "기존 Figma 파일을 OpenPencil에서 여세요. 공유 라이브러리를 옮기기 전에 FigCraft에서 화면 두 개를 연결해 클릭할 수 있는 프로토타입을 만드세요.",
       "google-photos":
@@ -912,7 +912,7 @@ const koKR = {
       "notecraft-find-broken-links":
         "노트북의 현재 검색 범위에서 존재하지 않는 페이지로 연결되는 링크를 찾으세요.",
       "mailcraft-split-inbox":
-        "MailCraft 샘플 받은편지함에서 Direct 및 Lists 탭을 사용해 보세요. 저장된 .eml 및 .mbox 파일을 가져올 수 있지만 여기서는 실시간 받은편지함을 연결할 수 없습니다.",
+        "MailCraft의 샘플 받은편지함에서 Direct 및 Lists 탭을 사용해 보세요. Mac에서는 이 모드를 추가하기 전에 MailCraft를 종료하세요. 앱이 다시 빌드됩니다. browser edition에서는 저장된 .eml 및 .mbox 파일을 가져올 수 있지만 여기서 실시간 받은편지함에는 연결할 수 없습니다.",
       "mailcraft-check-audience":
         "전체 회신 시 이전 답장 이후 추가된 수신자를 외부 및 유사 주소 검사와 함께 강조 표시합니다.",
       "figcraft-explode-layers":
@@ -1366,7 +1366,7 @@ const koKR = {
       solidcraft: "치수를 넣은 스케치로 3D 프린팅용 부품을 설계하세요.",
       notecraft: "노트를 쓰고 스케치하세요. 페이지는 앱 안에 남습니다.",
       mailcraft:
-        "예제 메일을 살펴보거나 저장해 둔 .eml 및 .mbox 파일을 가져오세요.",
+        "샘플 메일을 사용해 보거나 저장된 .eml 및 .mbox 파일을 가져오세요. Mac에서는 Get이 Mac edition을 빌드합니다.",
       artcraft: "AI로 이미지와 동영상 생성.",
       anicraft: "2D 벡터 애니메이션 제작.",
       fontcraft: "글꼴 비교 및 관리.",
@@ -4426,7 +4426,7 @@ const koKR = {
     databaseAppsTimed:
       "drawDB와 ChartDB의 속도 등급은 테이블이 2,000개인 가상의 데이터베이스 하나로 이 두 앱만 비교한 결과입니다. 두 앱 모두 Mac에 둔 사본을 브라우저에서 실행했습니다. dbdiagram.io는 이 테스트에 포함되지 않았습니다.",
     mailAppsTimed:
-      "MailCraft와 Thunderbird의 속도 등급은 Linux에서 가상의 메일 100,000통으로 이 두 앱만 비교한 결과입니다. 여기서 설치되는 웹 버전이 아니라 MailCraft 데스크톱 앱을 측정했습니다. Outlook은 이 테스트에 포함되지 않았습니다.",
+      "MailCraft와 Thunderbird에 대한 속도 등급은 Linux에서 가상의 메시지 100,000개로 두 앱만 비교한 것입니다. MailCraft의 데스크톱 앱을 Linux에서 측정했습니다. Outlook은 해당 테스트에 포함되지 않았습니다.",
     noteAppsTimed:
       "AppFlowy와 AFFiNE의 속도 등급은 같은 Mac에서 가상의 긴 문서로 이 두 앱만 비교한 결과입니다. Notion은 이 테스트에 포함되지 않았습니다.",
   },

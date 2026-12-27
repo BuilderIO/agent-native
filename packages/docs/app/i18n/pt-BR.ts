@@ -38,7 +38,7 @@ const ptBR = {
       "google-docs":
         "Revise uma cópia no WordCraft com o controle de alterações. Se a equipe edita em tempo real, teste essa função antes de migrar.",
       outlook:
-        "O MailCraft abre uma caixa de entrada de exemplo offline. Teste a leitura e a organização das mensagens sem usar uma conta real.",
+        "O MailCraft reúne e-mails, compromissos, contatos e tarefas em uma janela. A edição para navegador abre uma caixa de entrada de exemplo offline, para você explorar o layout sem conectar sua conta. Em um Mac, o Get cria a edição para Mac.",
       figma:
         "Abra um arquivo do Figma no OpenPencil. No FigCraft, conecte duas telas em um protótipo clicável antes de migrar uma biblioteca compartilhada.",
       "google-photos":
@@ -925,7 +925,7 @@ const ptBR = {
       "notecraft-find-broken-links":
         "Encontre links para páginas ausentes na parte do caderno em que você está pesquisando.",
       "mailcraft-split-inbox":
-        "Experimente as abas Direct e Lists na caixa de entrada de exemplo do MailCraft. Você pode importar arquivos .eml e .mbox salvos, mas não pode conectar uma caixa de entrada ao vivo aqui.",
+        "Experimente as guias Direct e Lists na caixa de entrada de exemplo do MailCraft. Em um Mac, feche o MailCraft antes de adicionar este mod; ele reconstrói o app. Você pode importar arquivos .eml e .mbox salvos na edição para navegador, mas não consegue conectar uma caixa de entrada ativa aqui.",
       "mailcraft-check-audience":
         "Destaque destinatários adicionados desde a resposta anterior junto com verificações de endereços externos e parecidos em Responder a todos.",
       "figcraft-explode-layers":
@@ -1390,7 +1390,7 @@ const ptBR = {
         "Projete peças para impressão 3D a partir de esboços com medidas.",
       notecraft: "Escreva e desenhe notas. Suas páginas ficam no app.",
       mailcraft:
-        "Experimente com e-mails de exemplo ou importe arquivos .eml e .mbox salvos.",
+        "Experimente e-mails de exemplo ou importe arquivos .eml e .mbox salvos. Em um Mac, o Get cria a edição para Mac.",
       artcraft: "Crie imagens e vídeos com IA.",
       anicraft: "Anime vetores 2D.",
       fontcraft: "Compare e organize fontes.",
@@ -4504,7 +4504,7 @@ const ptBR = {
     databaseAppsTimed:
       "Nossas notas de velocidade do drawDB e do ChartDB comparam apenas esses dois aplicativos, com um único banco de dados inventado de 2.000 tabelas. Os dois rodaram no navegador a partir de cópias em um Mac. O dbdiagram.io não participou desse teste.",
     mailAppsTimed:
-      "Nossas notas de velocidade do MailCraft e do Thunderbird comparam apenas esses dois aplicativos, no Linux, com 100.000 mensagens inventadas. Medimos o aplicativo para computador do MailCraft, não a edição web instalada por aqui. O Outlook não fez parte desse teste.",
+      "Nossas notas de velocidade para o MailCraft e o Thunderbird comparam apenas esses dois apps, no Linux, com 100,000 mensagens inventadas. Cronometramos o app para desktop do MailCraft no Linux. O Outlook não estava nesse teste.",
     noteAppsTimed:
       "Nossas notas de velocidade do AppFlowy e do AFFiNE comparam apenas esses dois aplicativos, com documentos longos inventados no mesmo Mac. O Notion não participou desse teste.",
   },
