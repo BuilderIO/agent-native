@@ -182,13 +182,13 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Keep the text alongside the picture for future edits. A typo can leave the previous diagram on screen, dimmed, so fix the marked line before sharing it.",
   ],
   solidcraft: [
-    "Sketch and **design mechanical parts to 3D print**. Start with a measured drawing and give it thickness to make a solid.",
-    "If a bracket’s mounting holes are too close together, change the spacing in the sketch and the model updates. SolidCraft lists STL and 3MF export, so check the dimensions in your slicer before printing.",
+    "If a bracket’s mounting holes are too close together, **change the spacing without redrawing the part**. Edit the dimensions in the sketch and the model updates.",
+    "SolidCraft lists STL and 3MF as export options. Check that you’ve selected every piece you want to print, then check the dimensions in your slicer.",
     "Keep a copy with Download design in the File menu. In Firefox and Safari, clearing browser data can erase saved designs.",
   ],
   texturecraft: [
-    "**Paint materials directly on 3D models.** Layers and masks let you decide where each surface shows through.",
-    "For a well-used camera, add a metal layer, hide it with a black mask and apply the edge wear generator. Metal peeks through around the lens rim without you tracing every edge by hand.",
+    "A camera can have a leather strap, a glass lens and a painted metal body. Use layers and masks to **control where each material shows through**.",
+    "For a worn finish, bake the model’s maps, hide a metal layer with a black mask and apply the edge wear generator. In our command-line example, metal showed through around the lens rims.",
     "The alpha version available here can’t open Substance 3D Painter’s SPP files. Start with a project you can afford to redo.",
   ],
   jsoncrack: [
@@ -370,7 +370,6 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
   figcraft: [
     "Keep buttons, menus and cards consistent with reusable components.",
     "Draw custom icons and illustrations with vector tools.",
-    "Link screens into a clickable prototype to try out a flow.",
     "Share measurements and code with developers.",
   ],
   audacity: [

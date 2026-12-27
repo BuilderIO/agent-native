@@ -740,10 +740,10 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview:
       "TextureCraft is a free, open-source alternative to Substance 3D Painter for painting directly on 3D models. Make game props, characters and sets look real, from a polished edge to a scuffed panel.",
     features: [
-      "Paint directly on the surface of a 3D model",
-      "Texture game props, characters and digital sets",
-      "Show how light catches polished or scuffed surfaces",
-      "Start from a model and build up its look",
+      "Drop a material on a model to create a fill layer",
+      "Paint on the flat texture and see the stroke on the model",
+      "Adjust roughness to change how a surface catches light",
+      "Export color and roughness maps",
     ],
   },
   materialcraft: {
@@ -763,11 +763,11 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview:
       "SolidCraft is a free, open-source alternative to SOLIDWORKS for designing mechanical parts and objects you plan to build. The model remembers its design steps, so changing a dimension updates every feature that depends on it.",
     features: [
-      "Start from a measured drawing and make it a solid",
-      "Refine the shape of mechanical parts",
-      "Change a dimension and update dependent features",
-      "Design objects you plan to build",
-      "Keep the design steps stored in the model",
+      "Give a flat sketch thickness to make a solid",
+      "Round the corners of a mounting plate",
+      "Keep several sizes of one part in a single design",
+      "Inspect the inside of a part in a section view",
+      "Model the spiral of a screw thread",
     ],
   },
   fontcraft: {
