@@ -57,8 +57,8 @@ describe("/r/<id>.data on Netlify", () => {
     expect(toml).toContain(
       'edge_functions = "templates/clips/netlify/edge-functions"',
     );
-    const sources = [...toml.matchAll(/^from = "([^"]+)"/gm)].map(
-      (match) => match[1] ?? "",
+    const sources = [...toml.matchAll(/^from = "([^"]+)"/gm)].flatMap((match) =>
+      match.slice(1),
     );
     expect(sources.filter((from) => /\*./.test(from))).toEqual([]);
   });
