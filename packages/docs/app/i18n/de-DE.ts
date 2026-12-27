@@ -1571,10 +1571,6 @@ const deDE = {
       "Wir fanden keine Erfahrungsberichte aus erster Hand für eine Bewertung.",
     threeRecent:
       "Wir haben drei aktuelle Erfahrungsberichte gefunden, zu wenige für eine Note.",
-    fiveRecent:
-      "Wir haben fünf aktuelle Erfahrungsberichte gefunden, zu wenige für eine Note.",
-    graphvizSearch:
-      "Wir fanden Berichte über Graphviz, aber keine aktuellen Erfahrungsberichte zu diesem Webeditor.",
     designSearch:
       "Wir fanden keine aktuellen Erfahrungsberichte von Personen außerhalb des Agent-Native-Teams.",
     noReports: "In dieser Stichprobe wurden keine Nutzerberichte gezählt.",
