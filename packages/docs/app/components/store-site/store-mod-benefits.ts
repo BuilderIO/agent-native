@@ -1455,15 +1455,15 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-spacing-guides": {
     intro:
-      "**See the exact pixel gap between neighboring shapes**, with the odd one out flagged before you nudge anything.",
+      "**Spot uneven spacing** in a row of buttons or a column of cards without moving anything.",
     points: [
-      "You select neighboring shapes and read the exact pixel gap between each pair before you move anything.",
-      "Matching gaps show gray labels, and when most gaps match, the one that differs shows in red so you can see which shape is out of place.",
-      "Press Escape or clear the selection to hide the measurements; nothing moves until you move it.",
-      "This works on freely positioned sibling layers in a row or column, or on the layers inside a frame.",
+      "Labels show the gap in pixels between each pair of neighbors.",
+      "If more than half the gaps match, the others turn red. If there’s a tie, all the labels stay gray.",
+      "Use this on layers you position by hand. It doesn’t measure gaps in auto layout.",
+      "Press Escape or clear the selection to hide the measurements.",
     ],
     howTo:
-      "Select the shapes together and choose View → Compare gaps, or press Alt+Shift+R. Press Escape to hide the measurements.",
+      "Select two or more layers with the same parent, or a frame with at least three visible layers. Choose View → Compare gaps or press Alt+Shift+R.",
   },
   "openpencil-stress-test-text": {
     intro:
@@ -2017,16 +2017,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Choose Review → Find repeats. Use Previous and Next to compare matches, then press Esc to return to your original selection.",
   },
   "wordcraft-check-acronyms": {
-    intro:
-      "List short uppercase terms whose first use has no matching spelled-out form in adjacent parentheses. Select a result to **jump to that first use and review it in context**.",
+    intro: "Spot **acronyms you use before spelling them out**.",
     points: [
-      "Recognizes definitions in either order, such as service level agreement (SLA) and SLA (service level agreement).",
-      "Only the first use of each term is listed, and all-caps lines such as headings are skipped.",
-      "Review each suggestion in context, because only a definition in adjacent parentheses counts as spelled out.",
-      "No edits are made, and Escape restores your original selection.",
+      "WordCraft flags the first API even if you explain it later. It recognizes both “application programming interface (API)” and “API (application programming interface)” at first use.",
+      "It checks short uppercase terms in the document body and skips all-caps paragraphs of two or more words. Definitions without parentheses can still trigger a warning.",
     ],
     howTo:
-      "Choose Review → Check acronyms, then select a result or use Previous and Next to highlight its first use. Press Escape to return to your original selection.",
+      "Choose Review → Check acronyms. Select a result to highlight it without changing the text, then press Esc to restore your selection.",
   },
   "filmcraft-copy-chapters": {
     intro:
