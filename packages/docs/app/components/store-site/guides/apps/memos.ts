@@ -19,7 +19,7 @@ export const memos: AppGuide = {
   originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
   verdict: {
     intro:
-      "Memos collects short notes and checklists in a searchable feed. Running it yourself puts you in charge of **keeping your notes available and backed up**.",
+      "Running your own notes feed puts you in charge of **keeping every note available and backed up**. Your Apple Notes archive won’t import automatically either, and shared checklists behave differently.",
     good: [
       "**Keep a recipe and its shopping list together.** A note can hold a checklist, a table and pictures.",
       "**Narrow a search with tags.** Add #dinner to a recipe, then search within that tag for an ingredient.",
