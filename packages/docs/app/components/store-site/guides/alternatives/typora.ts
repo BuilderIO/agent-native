@@ -1,3 +1,4 @@
+import { zettlrSearchClip } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -170,8 +171,9 @@ export const typoraAlternatives: AlternativesGuide = {
         },
       ],
       review: {
+        clip: zettlrSearchClip,
         intro:
-          "Zettlr is **the stronger choice for theses, books and cited work**, though it takes more setup and leaves some Markdown symbols and tables looking like plain text.",
+          "Zettlr is **the stronger choice for theses, books and cited work**, though it takes more setup and leaves some Markdown symbols and tables looking like plain text. Search across all files lists every match in your chapters, and picking a result opens that chapter at the match.",
         good: [
           "**A folder can become a book.** Zettlr says you can keep each chapter in its own file, turn the folder into a project, and save them in order as one finished document.",
           "**You can cite a source as you write.** Zettlr says typing @ and part of a name brings up matching entries from a library you connect from Zotero.",
