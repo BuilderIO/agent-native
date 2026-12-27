@@ -421,7 +421,9 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     "This separate test doesn’t count toward Overall or the rankings.",
   );
   // oracle-change: The December 27 comparison grades all three editors. The December 24 trial still grades the OSS edition.
-  expect(guideText).toContain("VS Code, VS Code (OSS) and Zed on December 24");
+  expect(guideText).toContain(
+    "December 24, 2026 · VS Code (OSS) ran inside Agent-Native",
+  );
   expect(code).toContain(
     'aria-label="Visual Studio Code · Performance · D · 15.5/100"',
   );

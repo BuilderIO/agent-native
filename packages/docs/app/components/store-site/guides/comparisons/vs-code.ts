@@ -437,7 +437,16 @@ export const vsCode: GuideData = {
       ],
     },
   ],
-  trial: cursorTrial,
+  trial: {
+    ...cursorTrial,
+    separateGradeSources: {
+      shared: "VS Code",
+      other: "Cursor",
+      extra: "VS Code (OSS)",
+      sentence:
+        "We graded VS Code, Cursor and Zed together on December 27. Only VS Code (OSS) keeps its grade from December 24, when we used different files and jobs.",
+    },
+  },
   additionalTrials: [
     {
       ...vsCodeTrial,
