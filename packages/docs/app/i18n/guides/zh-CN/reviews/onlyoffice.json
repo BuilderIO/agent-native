@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE 可以免费离线编辑 Word 文件。我们检查了为 Word 用户另存副本时，分页、批注和修订会如何变化。"
     },
     "rev:onlyoffice:v.intro": {
-      "h": "3d3fe077377b",
-      "t": "ONLYOFFICE 是一款免费的办公套件，可以离线打开 Word 文件。两位审阅者批注草稿时，**每条批注都需要对应正确的段落**。"
+      "h": "c662472a7cbf",
+      "t": "两位审阅者在草稿上添加批注时，**每条批注都需要对应到正确的段落**。把文档发回 Word 后会怎样？"
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",
@@ -417,8 +417,8 @@
       "t": "**用户喜欢它处理 Word 文件的效果。**有人在两款应用中编辑简历，没有发现格式差异。"
     },
     "rev:onlyoffice:rep:fb[1].miss": {
-      "h": "d5c649c24b75",
-      "t": "**可靠的修订跟踪很重要。**有人说，他们的团队几年前因为丢失了好几天的工作成果而离开了这款应用。"
+      "h": "46d084d6680a",
+      "t": "**修订跟踪必须可靠。**一位用户说，他们的团队几年前因丢失了几天的工作而离开了。另一位用户注意到打字时有延迟。"
     },
     "rev:onlyoffice:rep:fb[1].q[0].text": {
       "h": "6f61e63a9cee",
@@ -435,6 +435,22 @@
     "rev:onlyoffice:rep:fb[1].q[1].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
+    },
+    "rev:onlyoffice:rep:fb[1].q[2].text": {
+      "h": "f153abc16674",
+      "t": "打字时会有延迟。虽然延迟不算很大，但我平时用的是 ms word，所以感觉特别明显，让我不太想只用 only office。"
+    },
+    "rev:onlyoffice:rep:fb[1].q[2].source": {
+      "h": "82debee20cbd",
+      "t": "ONLYOFFICE 论坛，2026"
+    },
+    "rev:onlyoffice:note:word-files": {
+      "h": "99224435edcc",
+      "t": "两款应用都可以打开、编辑和保存 .docx 文件。"
+    },
+    "rev:onlyoffice:note:print": {
+      "h": "f83e328188d0",
+      "t": "两个应用的打印窗口都可以选择页码范围。我们没有用任何一款应用打印。"
     },
     "rev:onlyoffice:note:mail-merge": {
       "h": "cb7f72d7ba38",

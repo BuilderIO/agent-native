@@ -11,7 +11,7 @@ export const rustyfiles: AppGuide = {
   description:
     "RustyFiles puts two folders side by side on a Mac and lets you browse a ZIP before unpacking it, but a ZIP it creates can leave out linked files.",
   edition: "Tested December 2026 · RustyFiles 1.3.3 · macOS 26 or later",
-  choice: "A free, open-source Finder alternative with two panes",
+  choice: "A free dual-pane file manager to use alongside Finder",
   reason:
     "RustyFiles is a free, open-source file manager for Mac, for sorting files between two folders side by side and looking inside ZIPs without unpacking them first. The Mac version is still in beta, and a ZIP it creates can leave out linked files, so check what arrives before deleting originals.",
   window: {
@@ -44,6 +44,7 @@ export const rustyfiles: AppGuide = {
       alt: "RustyFiles, what takes up the most space",
     },
   ],
+  hideOriginalGallery: true,
   headline: "Does it feel at home on a Mac?",
   body: "**Two panes keep both folders in view** while you sort files. Tabs let you keep other folders open too.",
   result: "Finder’s color tags showed up in the RustyFiles sidebar.",

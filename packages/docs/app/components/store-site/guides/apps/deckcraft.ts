@@ -22,13 +22,13 @@ export const deckcraft: AppGuide = {
     alt: "A travel slideshow in DeckCraft, with slide thumbnails on the left and the title slide open in the middle",
   },
   slides: [
-    clipSlide(deckcraftSorterClip),
     {
       src: "/store-preview/guides/powerpoint/cover-deckcraft.webp",
       alt: "The NASA cover slide in DeckCraft.",
     },
+    clipSlide(deckcraftSorterClip),
   ],
-  originalLead: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
+  originalLead: "/store-preview/guides/powerpoint/cover-powerpoint.webp",
   verdict: {
     intro:
       "Will your PowerPoint deck **keep its custom fonts and animations** when you present it in DeckCraft?",

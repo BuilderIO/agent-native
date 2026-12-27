@@ -46,7 +46,7 @@ export const dbeaver: AppGuide = {
     },
     clipSlide(dbeaverFerries),
   ],
-  originalLead: "/store-preview/guides/dbeaver/query-datagrip.webp",
+  originalLead: "/store-preview/guides/datagrip/diagram-datagrip.webp",
   headline: "Will DBeaver feel familiar?",
   body: "**You can keep your query and its results in view together.** DBeaver gives each its own controls, so the window feels busier than TablePlus.",
   result:

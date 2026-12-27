@@ -15,6 +15,7 @@ export const openslide: AppGuide = {
   choice: "A free Microsoft PowerPoint alternative for new presentations",
   reason:
     "**Start a widescreen talk from scratch.** Edit by hand in Agent-Native or draft slides with Claude Code or Codex in a terminal.",
+  hideOriginalGallery: true,
   slides: [],
   verdict: {
     intro:

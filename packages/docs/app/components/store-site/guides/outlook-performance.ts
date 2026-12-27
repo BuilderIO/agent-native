@@ -9,15 +9,13 @@ const limits =
 const scope =
   "Median time until the message list stops changing, three rounds each · December 26, 2026";
 
-export const mailcraftNote =
-  "We timed MailCraft’s desktop app on Linux, not the web edition that Get installs. Its grade compares it with Thunderbird only, in a folder of 100,000 made-up messages.";
-export const thunderbirdNote =
-  "We timed Thunderbird on Linux against MailCraft only, in a local folder of 100,000 made-up messages. The search was its Quick Filter. Counting only until results first appear, Thunderbird would still get a D.";
+const gradeNote =
+  "We timed MailCraft and Thunderbird on Linux, only against each other, with 100,000 made-up messages in a local folder. We timed MailCraft’s desktop app, not the web edition that Get installs. Thunderbird’s search was its Quick Filter. Counting only until results first appear, Thunderbird would still get a D.";
 
 export const outlookTrial: Trial = {
   fullGroup: true,
   platform: "linux",
-  gradeNotes: { MailCraft: mailcraftNote, Thunderbird: thunderbirdNote },
+  gradeNotes: { MailCraft: gradeNote, Thunderbird: gradeNote },
   translatedNotes: ["speed.mailAppsTimed"],
   scope,
   summary,
