@@ -93,13 +93,13 @@ export const photocraft: AppGuide = {
   body: "**The brush and move shortcuts are the same as Photoshop’s, and each layer sits beside its mask.** You can start editing without relearning the basics.",
   result:
     "You can close a project, come back to it and keep painting on the same mask.",
-  snag: "On the Mac, a mask we turned off still looked active until we reopened the project. The exported picture was right.",
+  snag: "**Reopen the project if a disabled mask still looks active.** That cleared the problem for us on the Mac, and the export was correct.",
   proof: "painting-on-a-saved-photocraft-mask",
   comparison: "Features",
   tradeoff:
     "**Check your retouching actions before switching.** Curves, masks and blend modes cover everyday color work, but Photoshop plug-ins won’t load and an unsupported command can stop an action.",
   takeaway:
-    "**Try PhotoCraft for personal projects or as a second PSD editor.** It’s in early alpha, so save often, keep your originals and check the results before sharing.\n\n**Keep Photoshop for plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** When we swapped a picture in a warped Smart Object, the new picture came out flat.",
+    "**Try PhotoCraft for personal projects or as a second PSD editor.** It’s in early alpha, so save often, keep your originals and check the results before sharing.\n\n**Keep Photoshop for plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** Our replacement picture lost the warp and came out flat.",
   method: [
     [
       "On a yearly US plan, Photoshop costs $22.99 a month on its own or $19.99 a month with Lightroom. If PhotoCraft feels slow, check its graphics card and memory settings.",

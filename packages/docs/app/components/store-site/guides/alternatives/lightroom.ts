@@ -181,7 +181,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "How do I open darktable on a Mac if macOS blocks it?",
-            a: "Its makers say to **open System Settings, go to Privacy and Security, scroll down to Security and allow darktable.** We checked the Mac download of version 5.8.0 on December 24, 2026, and it had no developer signature. Get it only from the makers’ own site.",
+            a: "Its makers say to **open System Settings, go to Privacy and Security, scroll down to Security and allow darktable.** Its Mac download had no developer signature when we checked, so get it only from the makers’ own site.",
             sources: [
               [
                 "darktable’s install page",
@@ -307,7 +307,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         good: [
           "**Go straight to a folder.** There’s no catalog to rebuild, and the software is open source under the GNU General Public License version 3.",
           "**Developing RAW is its whole job.** You get fine control over how a RAW file becomes a photo, with added support for some camera models that would otherwise not open.",
-          "**Apply one correction to a shoot.** We pasted an exposure change across the batch and exported full-size JPEGs.",
+          "**Apply one correction to a shoot.** You can paste an exposure change across a folder of RAW files and export them as full-size JPEGs.",
         ],
         bad: [
           "**RawTherapee doesn’t manage a catalog like Lightroom’s.** You can give photos star ratings, but darktable also keeps a library database with collections on your computer.",
@@ -389,7 +389,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Reads XMP sidecars" },
             { status: "verified", text: "20 of 20 opened" },
-            "All 20 exported at full size. XMP carries ratings, labels, tags, exposure and crop, but **a Classic catalog won’t open**. At +0.5 instead of +0.7, 19 of 20 looked darker than the preview (one much darker) and two looked cooler.",
+            "All 20 exported at full size. XMP carries ratings, labels, tags, exposure and crop, but **a Classic catalog won’t open**. Expect to adjust brightness, as most exported darker than their camera previews.",
           ],
         },
         {
@@ -400,7 +400,7 @@ export const lightroomAlternatives: AlternativesGuide = {
               status: "partial",
               text: "Large RAW exports crashed in the web app",
             },
-            "Smart Collections become ordinary albums. All five single photos up to 42 MP exported at full size. **All four from 45 to 60 MP crashed** the web app, as did 6 of 8 batches containing a 42 MP photo.",
+            "Smart Collections become ordinary albums. Individual RAW exports worked up to 42 MP, but **45 to 60 MP photos and batches containing a 42 MP photo crashed** the web app without warning.",
           ],
         },
         {

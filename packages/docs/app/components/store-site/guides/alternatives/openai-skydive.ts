@@ -157,7 +157,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/openai-skydive/opensky-sheet.webp",
           alt: "LibreOffice Calc with Opensky's Thinking bar at the top and the orders sheet unchanged, Friday Croissants still 24",
           caption:
-            "Taken while Opensky was still working. No cell changed in the end.",
+            "Opensky showed Thinking during our first Linux test. No cell changed in that run.",
           source: "https://github.com/saadkamal/opensky",
           width: 1600,
           height: 1000,
