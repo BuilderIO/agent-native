@@ -109,13 +109,13 @@ export const warpAlternatives: AlternativesGuide = {
       intro:
         "Ghostty is a free, open-source terminal that **opens straight to your shell with no account or AI chrome**.",
       slides: [
-        clipSlide(ghosttySplit),
         {
           src: "/store-preview/guides/warp/ghostty-search.webp",
           alt: "Ghostty with a search box for reftable, one of four matches picked out in orange and the rest in yellow",
           width: 2236,
           height: 1584,
         },
+        clipSlide(ghosttySplit),
         {
           src: "/store-preview/guides/warp/ghostty-palette.webp",
           alt: "Ghostty’s command palette open over a Git log, with split typed and four matching actions",
