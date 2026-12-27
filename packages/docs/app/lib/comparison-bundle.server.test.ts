@@ -40,7 +40,7 @@ it("requires a current local explanation for a grade borrowed from another compa
   assert(source);
   const key = "cmp:miro:speed[Excalidraw]";
   const note = comparisonBundleInput(slug).speedNotes.Excalidraw;
-  assert(note);
+  assert(typeof note === "string" && note.length > 0);
   const translated = "Der Test verglich Excalidraw mit tldraw.";
   async function read(h: string) {
     const spy = vi.spyOn(bundles, "loadGuideI18n").mockReturnValueOnce({
@@ -68,4 +68,28 @@ it("requires a current local explanation for a grade borrowed from another compa
   const hidden = await read("stale");
   expect(hidden.row.performance).toBeNull();
   expect(hidden.notes).not.toContain("Excalidraw: " + translated);
+});
+
+it("shares one translated explanation between the apps it covers", async () => {
+  const page = await loader({
+    params: { slug: "photoshop", locale: "de-DE" },
+    request: new Request(
+      "https://www.agent-native.com/de-de/apps/alternatives/photoshop/",
+    ),
+  });
+  assert("title" in page);
+  const shared = page.scores?.filter(
+    (row) => row.id === "photocraft" || row.id === "compositor",
+  );
+  assert(shared?.length === 2);
+  const notes = shared.map((row) =>
+    "performanceNote" in row ? row.performanceNote : undefined,
+  );
+  const note = notes[0];
+  assert(typeof note === "string" && note.length > 0);
+  expect(notes[1]).toBe(note);
+  const lines = page.translatedSpeedNotes.filter((line) => line.includes(note));
+  expect(lines).toHaveLength(1);
+  expect(lines[0]).toContain("PhotoCraft");
+  expect(lines[0]).toContain("Compositor");
 });
