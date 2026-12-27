@@ -907,17 +907,13 @@ it("switches AppFlowy screenshots and full-size links together, with no words th
   const button = view.getByRole("button", { name: next.alt });
   const gallery = button.closest("figure");
   if (!gallery) throw Error("Missing screenshot gallery");
-  // oracle-change: The clip already opens the page, so the gallery starts with a still.
-  const movie = view.getByRole("button", { name: clip.alt });
-  expect(movie.getAttribute("aria-pressed")).toBe("false");
-  expect(
-    view.getByRole("button", { name: first.alt }).getAttribute("aria-pressed"),
-  ).toBe("true");
-  fireEvent.click(movie);
-  expect(
-    view.getByRole("button", { name: clip.alt }).getAttribute("aria-pressed"),
-  ).toBe("true");
-  fireEvent.click(view.getByRole("button", { name: first.alt }));
+  // oracle-change: The clip already plays at the top of the page, so the gallery opens on the first still.
+  const opening = view.getByRole("button", { name: first.alt });
+  expect(opening.getAttribute("aria-pressed")).toBe("true");
+  const playing = view.getByRole("button", { name: clip.alt });
+  fireEvent.click(playing);
+  expect(playing.getAttribute("aria-pressed")).toBe("true");
+  fireEvent.click(opening);
   expect(gallery.querySelector("a")?.getAttribute("href")).toBe(first.src);
   expect(gallery.querySelector("a img")?.getAttribute("alt")).toBe(first.alt);
   fireEvent.click(button);

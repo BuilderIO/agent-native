@@ -170,6 +170,7 @@ it("explains the untimed app and links to the original test in each language", a
     const rendered = await loadLocalizedReview(segment, "hyperframes");
     assert(rendered);
     expect(rendered.score.performance).toBeCloseTo(60.08, 2);
+    assert("performanceNote" in rendered.score);
     expect(rendered.score.performanceNote).toBeTruthy();
   }
 });
