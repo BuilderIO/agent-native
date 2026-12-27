@@ -2,17 +2,15 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "If you switch between large files all day, **FigCraft saves the most time when you open them**. Our design opened in about 1.5 seconds in FigCraft and 12.6 in OpenPencil.\n\nFigCraft also copied the page faster, but the gap was smaller for a PNG export. Figma and Agent-Native Design weren’t in this test.";
+  "**FigCraft was quickest on all three jobs.** Opening the design took 1.6 seconds in FigCraft, 8.6 in Agent-Native Design and 12.7 in OpenPencil.\n\nCopying 70 objects took 0.6 seconds in FigCraft, 4.5 in OpenPencil and 21.8 in Agent-Native Design, which we make. Exporting a PNG was closer, from 1.3 to 2 seconds.\n\nDesign had already saved all 70 copies when it finished drawing them. Saving by hand afterwards took another 7.5 seconds in FigCraft and 14.2 in OpenPencil, including our choices in the save window.";
 const method =
-  "We timed OpenPencil 0.18.0 (its Mac app) and FigCraft 0.20.0 (in Chrome 159) on Dec 25, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2), without an internet connection. This was one design with 9,704 layers and 36 pictures, so small files may feel closer. FigCraft ran from a local copy, so its times don’t include loading the web app. Each app did every job three times. OpenPencil’s times for opening were far apart, so both apps opened the design twice more. The middle time counts. Each app gets a tenth of a second per job without a deduction.";
-const limits =
-  "Opening runs from handing over the file (19.6 MB, 36 pictures) until the page is completely drawn. Duplicating runs from Cmd+D until both copies are drawn and nothing in the window changes any more. Exporting is two waits added up: from Export until the app’s export window is there, and from the save click until the file is written. OpenPencil’s first opening took 15.8 seconds, the four after it 12.4 to 12.7. OpenPencil replaced five fonts that weren’t on the Mac. FigCraft approximated some vector line styles and image filters. Five of the design’s 75 objects are hidden. OpenPencil duplicates them too, FigCraft leaves them out. FigCraft would also have skipped 23 locked objects, so we unlocked them first, outside the timed part. A separate reader compared pictures of the whole page and of five frames from both apps, without knowing any times. Nothing was missing, as far as the pictures show. We time from pictures of the window. FigCraft’s pictures came up to 0.9 seconds apart while it opened the file, so it may have been finished a little earlier than its time says. Counted at the earliest possible moment, both letters stay the same. Whichever single round we leave out, FigCraft is faster in all three jobs and both letters stay the same. We checked that the app was in front before our actions, but didn’t record the screen throughout, so a brief interruption could have gone unnoticed.";
+  "On Dec 26, 2026, we ran FigCraft 0.20.0 and Agent-Native Design (a1d352b14d74) locally in Chrome 159 and OpenPencil 0.18.0 as a Mac app. All three ran offline on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). We added the browser component Design needs for PNG export separately. The times don’t include loading the web app.\n\nThis was one design with 9,704 layers and 36 pictures. Small files may feel much closer. We used the middle of three times for each job and allowed a tenth of a second per job. Figma wasn’t in this test.\n\nOpening ran from handing over the file until all 70 visible objects could be seen. We included the wait for Fit in Design, closing the import report in FigCraft and hiding the panels in OpenPencil. Pictures of FigCraft came up to 0.84 seconds apart during opening. Counting the earliest possible finish left all three grades unchanged.\n\nFor copying, we removed five hidden objects and unlocked the rest first. We timed Cmd+D until the copies were drawn and usable, then checked the saved files. Design moved the view, leaving some copies off screen. When we reopened the board at 2% zoom, some objects looked blank until we selected all 140. In two earlier local tests, Design build 7b3da0bac267 saved only 58 and 57 of 70 copies. The new build saved all 70 every time.\n\nFor export, we added the wait for the export window and the wait for the finished PNG. OpenPencil reported five missing or substituted font faces. FigCraft approximated some line styles and filters and didn’t draw two small glows outside the exported frame.";
 
 export const figmaTrial: Trial = {
   fullGroup: true,
   translatedNotes: ["speed.designAppsTimed"],
   summary,
-  method: method + " " + limits,
+  method,
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/figcraft-openpencil/README.md",
   images: [],
@@ -22,17 +20,17 @@ export const figmaTrial: Trial = {
       tasks: [
         {
           task: "Open a design with 9,704 layers",
-          ms: [1457.7, 1475.4, 1474.2, 1477.5, 1473.7],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [1599.2, 1581.8, 1614.2],
+          rounds: [1, 2, 3],
         },
         {
-          task: "Duplicate the whole page, 9,704 layers",
-          ms: [485.3, 579.7, 579.4],
+          task: "Duplicate 70 objects",
+          ms: [570.1, 552.9, 570.6],
           rounds: [1, 2, 3],
         },
         {
           task: "Export one frame as a PNG, 2,592 x 3,486 pixels",
-          ms: [1188.9, 1201, 1195.9],
+          ms: [1289.3, 1367.8, 1297.7],
           rounds: [1, 2, 3],
         },
       ],
@@ -42,17 +40,37 @@ export const figmaTrial: Trial = {
       tasks: [
         {
           task: "Open a design with 9,704 layers",
-          ms: [15754.5, 12396.4, 12652.6, 12449.6, 12556.5],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [12869.7, 12615.9, 12695.6],
+          rounds: [1, 2, 3],
         },
         {
-          task: "Duplicate the whole page, 9,704 layers",
-          ms: [4648.8, 4467.6, 4470.4],
+          task: "Duplicate 70 objects",
+          ms: [4699.5, 4461.9, 4458.4],
           rounds: [1, 2, 3],
         },
         {
           task: "Export one frame as a PNG, 2,592 x 3,486 pixels",
-          ms: [2041.4, 2047.1, 2049.5],
+          ms: [1997.5, 1997.5, 1974],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "Agent-Native Design",
+      tasks: [
+        {
+          task: "Open a design with 9,704 layers",
+          ms: [8609.2, 8480.3, 8652.6],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Duplicate 70 objects",
+          ms: [21262.7, 22279.5, 21810.5],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Export one frame as a PNG, 2,592 x 3,486 pixels",
+          ms: [1791.2, 1761.2, 1804],
           rounds: [1, 2, 3],
         },
       ],
@@ -63,7 +81,6 @@ export const figmaTrial: Trial = {
 export const figmaPerformance = {
   summary,
   method,
-  limits,
-  scope: "Median times for three jobs on one design · December 25, 2026",
+  scope: "Median times for three jobs on one design · December 26, 2026",
   evidence: "How we timed it, and every run",
 };

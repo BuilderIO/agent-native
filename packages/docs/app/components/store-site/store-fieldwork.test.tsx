@@ -318,7 +318,6 @@ it.each([
     expect(run.tasks.map(({ ms }) => ms.length)).toEqual([6, 6]);
 });
 
-// oracle-change: FigCraft and OpenPencil were timed on December 25. Figma wasn’t in that test, so it stays untimed.
 it("scores Firefox on Linux and keeps the original Mac browser grades", () => {
   const guide = alternatives.find((page) => page.slug === "google-chrome");
   const brave = reviews.find((item) => item.id === "brave");
@@ -339,15 +338,16 @@ it("scores Firefox on Linux and keeps the original Mac browser grades", () => {
   ]);
 });
 
-it("grades FigCraft and OpenPencil from one design, and not Figma", () => {
+// oracle-change: The December 26 three-app fieldwork replaces the December 25 pair. Figma remains untested.
+it("grades FigCraft, OpenPencil and Agent-Native Design on the same design and leaves Figma untimed", () => {
   const guide = alternatives.find((page) => page.slug === "figma");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
   expect(originalScores.performance).toBeNull();
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("figcraft")).toBe(100);
-  expect(speed("openpencil")).toBeCloseTo(22.933, 3);
-  expect(speed("design")).toBeNull();
+  expect(speed("openpencil")).toBeCloseTo(24.139, 3);
+  expect(speed("design")).toBeCloseTo(16.788, 3);
   const summary = fieldwork?.trial?.summary;
   // oracle-change: The sample and loading conditions now appear in the method.
   expect(fieldwork?.trial?.method).toContain(
@@ -356,9 +356,8 @@ it("grades FigCraft and OpenPencil from one design, and not Figma", () => {
   expect(fieldwork?.trial?.method).toContain(
     "don’t include loading the web app",
   );
-  expect(summary).toContain(
-    "Figma and Agent-Native Design weren’t in this test.",
-  );
+  expect(fieldwork?.trial?.method).toContain("Figma wasn’t in this test.");
+  expect(summary).toContain("Agent-Native Design, which we make");
 });
 
 // oracle-change: All three public web editors completed the same picture board.
