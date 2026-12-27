@@ -13,8 +13,8 @@
       "t": "Superhuman は Gmail と Microsoft 365 向けのプレミアムメールアプリで、キーボードで操作できるように設計されています。"
     },
     "alt:superhuman:orig.rev.intro": {
-      "h": "7e34b0250314",
-      "t": "**Superhuman は、キーボードでメールを片付けたい人のために作られていますが、その価格が理由で離れる人もいます。**"
+      "h": "105024bfa0fc",
+      "t": "**Superhuman はキーボードだけでメールを整理したい人向けに作られています**。一方で、料金が理由で利用をやめる人もいます。"
     },
     "alt:superhuman:orig.rev.good[0]": {
       "h": "27fd5a408b65",
@@ -93,8 +93,8 @@
       "t": "注文に関するメッセージをフォルダーに移動してタグを付けるよう設定された、Thunderbird のフィルター規則ウィンドウ"
     },
     "alt:superhuman:app:thunderbird.rev.intro": {
-      "h": "3592e2069060",
-      "t": "**Thunderbird はフィルターと保存された検索で Superhuman の分割を再現できますが、キーボード中心の流れは再現できません。**"
+      "h": "9a3223202e86",
+      "t": "**Thunderbird はフィルターと保存した検索で Superhuman のメール分割表示を再現できます**が、キーボード中心の操作には対応していません。"
     },
     "alt:superhuman:app:thunderbird.rev.good[0]": {
       "h": "7b287587ee2a",
@@ -165,8 +165,8 @@
       "t": "Unanswered questions Mod を適用した画面です。"
     },
     "alt:superhuman:app:mail.rev.intro": {
-      "h": "ee6361c225a5",
-      "t": "**ここで紹介するのは、以前のオープンソース版とは別の新しいウェブアプリです。Superhuman と併用して試せる初期アルファ版で、まだ置き換えには使えません。**"
+      "h": "15a77e4ffec6",
+      "t": "これは以前のオープンソース版とは別の、新しい Web アプリについての説明です。**Superhuman と併用して試せる初期アルファ版で、まだ乗り換え先にはなりません**。"
     },
     "alt:superhuman:app:mail.rev.good[0]": {
       "h": "87e25ea5e175",
@@ -219,6 +219,26 @@
     "alt:superhuman:cred[0].text": {
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail の画像: Priority Inbox と Unanswered questions の Mod を適用した画面です。"
+    },
+    "orig:superhuman:plans": {
+      "h": "67c6243162de",
+      "t": "Superhuman Mail に無料プランはありません。Starter は1人あたり月額 $30、年払いの場合は月額 $25 です。Business は月額 $40、年払いの場合は月額 $33 で、自動下書き作成とメールに関する質問機能が追加されます。米国価格、2026年12月確認。"
+    },
+    "orig:superhuman:guideLink": {
+      "h": "0328d2c06969",
+      "t": "無料の Superhuman 代替アプリを見る"
+    },
+    "orig:superhuman:ifLink": {
+      "h": "3f5d8ef625c5",
+      "t": "Superhuman の公式サイトを見る"
+    },
+    "orig:superhuman:ch[0].fit": {
+      "h": "8c4d212958f7",
+      "t": "AI を中心に据えた受信トレイを使いたい方に"
+    },
+    "orig:superhuman:ch[1].fit": {
+      "h": "4cd3b22c46fe",
+      "t": "Mac 向けの高速な Gmail アプリを使いたい方に"
     },
     "cmp:superhuman:takeaway": {
       "h": "189a023a2816",
@@ -457,14 +477,6 @@
       "t": "これらのアプリの所要時間は計測していません。Superhuman の利用には有料プランが必要です。"
     },
     "gr:alternatives/superhuman:Superhuman:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
-    "gr:alternatives/superhuman:Thunderbird:Performance.s": {
-      "h": "a4ec961004e9",
-      "t": "Superhuman は有料プランが必要なため、Thunderbird との所要時間の比較は行っていません。"
-    },
-    "gr:alternatives/superhuman:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
     },

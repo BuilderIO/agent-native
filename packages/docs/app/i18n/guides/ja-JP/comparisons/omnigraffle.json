@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "e0bc194462e5",
-      "t": "**正確な配置やレイヤーが必要な縮尺付きの図面には、OmniGraffle を使い続けましょう。** 共有スケッチには Excalidraw、テキストの接続リストからネットワーク図を自動配置するには Graphviz Online が向いています。"
+      "h": "d589a9fd45c7",
+      "t": "ネットワーク図も間取り図も、線と図形から始まります。OmniGraffle の代替アプリに何を求めるかは、**それぞれの線の位置を誰が決めるか**によって変わります。"
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",
       "t": "Excalidraw ではゲストがアカウントなしで描画できますが、OmniGraffle ファイルは開けません。Graphviz Online は DOT テキストを読み込みますが、OmniGraffle には DOT 書き出し機能が見つかりませんでした。"
     },
     "alt:omnigraffle:orig.intro": {
-      "h": "873d4e65b098",
-      "t": "OmniGraffle は、Mac、iPhone、iPad で図、ワイヤーフレーム、設計図を正確に描けるアプリです。"
+      "h": "c8408187efcf",
+      "t": "OmniGraffle は、**正確な配置が必要な図や設計図**に適しています。Apple 製デバイスでのみ動作します。"
     },
     "alt:omnigraffle:orig.slides[0].alt": {
       "h": "0e1eff41ca3c",
@@ -25,8 +25,8 @@
       "t": "ロゴの横に、単位、縮尺、グリッド、自動レイアウトの設定を表示した OmniGraffle のサイドパネル"
     },
     "alt:omnigraffle:orig.rev.intro": {
-      "h": "c74c00d05186",
-      "t": "OmniGraffle は、正確さ、縮尺、仕上がりを重視する Mac ユーザー向けです。ここで紹介する機能の情報は Omni のページやユーザーの声に基づいており、DOT の読み込みだけは独自に確認しました。"
+      "h": "6eeacff3c37f",
+      "t": "**精度、縮尺、仕上がり**を重視する Mac ユーザーには OmniGraffle が向いています。ただし、ここで紹介する機能の情報源は Omni のページとユーザーで、DOT のインポート確認は独自に行っています。"
     },
     "alt:omnigraffle:orig.rev.good[0]": {
       "h": "b79fe07790ec",
@@ -133,8 +133,8 @@
       "t": "Omni の返金ポリシー"
     },
     "alt:omnigraffle:app:excalidraw.intro": {
-      "h": "24ce551b48f8",
-      "t": "Excalidraw は、同僚とスケッチを共有できる無料のホワイトボードです。アカウントを作成しなくても、ブラウザーから参加できます。"
+      "h": "d24b6ffe02d2",
+      "t": "Excalidraw は、同僚とスケッチを共有できる無料のホワイトボードです。同僚は**アカウントを作成せずにブラウザーから参加できます**。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -181,12 +181,12 @@
       "t": "Hacker News、2024年"
     },
     "alt:omnigraffle:app:excalidraw.rev.q[1].text": {
-      "h": "ff4f76df0892",
-      "t": "自分にとっては、ほぼ理想的です。"
+      "h": "17507e468d6e",
+      "t": "私はいろいろなデジタルボードを使い分けていますが、さっと使うときは Excalidraw を選ぶことがよくあります。"
     },
     "alt:omnigraffle:app:excalidraw.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk、2025年"
     },
     "alt:omnigraffle:app:excalidraw.rev.q[2].text": {
       "h": "9e1a29021a2f",
@@ -249,8 +249,8 @@
       "t": "Excalidraw の料金プラン"
     },
     "alt:omnigraffle:app:graphviz.intro": {
-      "h": "4f5e425064a2",
-      "t": "Graphviz Online は、接続の一覧からネットワーク図を無料で自動配置します。テキストで表せる図、特にすでにスプレッドシートがある場合に向いています。"
+      "h": "9496652514fc",
+      "t": "Graphviz Online は、接続の一覧から**無料でネットワーク図を自動配置**します。テキストで説明できる図に向いており、スプレッドシートがあれば特に便利です。"
     },
     "alt:omnigraffle:app:graphviz.slides[0].alt": {
       "h": "a8b942d410af",
@@ -401,8 +401,8 @@
       "t": "SVG は1枚の画像として開きました"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
-      "h": "3443119ecade",
-      "t": "個別に編集したい図形は、描き直す必要があります。"
+      "h": "3eebd3a6af4f",
+      "t": "個別に編集したい図形は、**描き直す必要があります**。"
     },
     "alt:omnigraffle:compat.table.row[1].c[0]": {
       "h": "d9b725c7982c",
@@ -416,13 +416,49 @@
       "h": "6de4e544c153",
       "t": "Graphviz Online ではボックスをドラッグできません。DOT テキストを変更するか、別のレイアウトを試してください。OmniGraffle では DOT に部分対応と記載されていますが、アカウントなしで試したファイルは開けませんでした。"
     },
+    "orig:omnigraffle:plans": {
+      "h": "ba3c0e34b721",
+      "t": "**OmniGraffle for Mac は買い切りで購入できます**。Standard は $149.99、Pro は $249.99 です。アップグレードには割引があります。\n\niPhone と iPad のアプリは別売りで、買い切り価格は $59.99 または $119.99 です。年間 $129.99 のサブスクリプションには、Mac、iPhone、iPad 向けの Pro が含まれます。\n\n14日間の無料トライアルがあります。2026年12月確認。"
+    },
+    "orig:omnigraffle:guideLink": {
+      "h": "094f20970b23",
+      "t": "OmniGraffle の代替アプリを見る"
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "1c7a8f8c8453",
+      "t": "大きな工程図を色分けして表示した、開発元による OmniGraffle の画面"
+    },
+    "orig:omnigraffle:slides[0].alt": {
+      "h": "0e1eff41ca3c",
+      "t": "OmniGraffle で作成した大きな色分け工程図。端にはルーラーが表示されています"
+    },
+    "orig:omnigraffle:slides[1].alt": {
+      "h": "38f74afdc9c7",
+      "t": "OmniGraffle で描いた3つのスマートフォン画面。左側にはキャンバスとレイヤーの一覧があります"
+    },
+    "orig:omnigraffle:slides[2].alt": {
+      "h": "45d744b69ca9",
+      "t": "ロゴの横に表示された OmniGraffle のサイドパネル。単位、縮尺、グリッド、自動レイアウトの設定があります"
+    },
+    "orig:omnigraffle:ch[0].fit": {
+      "h": "22cdd368ddb1",
+      "t": "どのコンピューターでも使える、定型図形を備えた無料アプリをお探しなら"
+    },
+    "orig:omnigraffle:ch[1].fit": {
+      "h": "e9268445620c",
+      "t": "チーム全体で編集する定型図を作成するなら"
+    },
+    "orig:omnigraffle:ch[2].fit": {
+      "h": "6f24b2e49e8a",
+      "t": "ワイヤーフレームやアプリのデザインを作成するなら"
+    },
     "cmp:omnigraffle:gridIntro": {
       "h": "4c1aca148f1b",
       "t": "**縮尺どおりの図を描くなら OmniGraffle を使い続けてください。** Excalidraw ではスケッチを手作業で並べ替えられます。Graphviz Online ではレイアウトを自動で調整します。"
     },
     "cmp:omnigraffle:takeaway": {
-      "h": "a6ef466e60ae",
-      "t": "OmniGraffle を手早いフローチャートや大まかなワイヤーフレームに使っている場合、または同僚全員が Mac を使っているわけではない場合は、Excalidraw に切り替えましょう。\n\nシステム、路線、家系図など、主に接続関係を図にしていて、テキスト入力が苦にならない場合は Graphviz Online に切り替えましょう。\n\n**縮尺どおりの図を描く場合や、線のつなぎ方を細かく調整したい場合は OmniGraffle を使い続けましょう。** その用途では、このページで紹介したツールに同等のものはありません。"
+      "h": "530efaaf6cf2",
+      "t": "簡単なフローチャートやラフなワイヤーフレームを作るために OmniGraffle を使っている場合や、同僚全員が Mac を使っているわけではない場合は、Excalidraw に切り替えましょう。\n\nシステム、ルート、家系図など、主に接続関係を図にしていて、入力作業が苦にならない場合は、Graphviz Online に切り替えましょう。\n\n縮尺に合わせて描いたり、レイヤーをまたいで正確に配置したりする必要があるなら、**OmniGraffle を使い続けましょう**。その用途でこのページに並ぶアプリに匹敵するものはありません。"
     },
     "cmp:omnigraffle:method": {
       "h": "d7df39fd7b30",

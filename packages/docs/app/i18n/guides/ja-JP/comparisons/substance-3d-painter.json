@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "d558cd823de8",
-      "t": "**使い慣れたレイヤーやマスクを使って、新しいモデルにペイントするならTextureCraftを試してみてください。** 既存の作品を修正するにはPainterを使い続けましょう。今回試した代替アプリでは、どれもSPPプロジェクトを開けませんでした。"
+      "h": "38c1a784c02d",
+      "t": "新しい小道具を塗装してみるのも、Painter の代替アプリを試す方法のひとつです。**レイヤーやマスクをそのまま保った状態で、古いプロジェクトを引き継ぐこともできますか**"
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",
       "t": "TextureCraftのプロジェクト形式は変更される可能性があるため、完成した画像も書き出しておきましょう。ArmorPaintはアプリの購入価格が$19です。自分でマテリアルを作りたいアーティストにはMaterial Makerが向いています。"
     },
     "alt:substance-3d-painter:orig.intro": {
-      "h": "e7fbac1fa690",
-      "t": "Adobe の、3D モデルにマテリアルを描くアプリで、ゲームや映画で広く使われています。"
+      "h": "ed8d317a5631",
+      "t": "**3Dモデルにマテリアルを塗る**Adobeのアプリで、ゲームや映画制作で広く使われています。"
     },
     "alt:substance-3d-painter:orig.good": {
       "h": "40bf606d14ab",
@@ -25,8 +25,8 @@
       "t": "Substance 3D Painter の絵の具瓶付き緑の塗装機。左にマテリアル、右にレイヤーがあります"
     },
     "alt:substance-3d-painter:orig.rev.intro": {
-      "h": "65f07bda3151",
-      "t": "Substance 3D Painter ではモデルを回して、それに直接描けます。ロボットに錆びた金属を落とすと、錆は自動で縁を見つけます。Photoshop とよく似た方法でレイヤーを重ねられますが、それぞれが光沢、粗さ、隆起も持てます。Steam での一回払い購入は Painter 2026 をカバーします。"
+      "h": "17fb066d68fa",
+      "t": "Substance 3D Painterでは、モデルを回転させながら**直接ペイントできます**。ロボットに錆びた金属を適用すると、錆が自動的にエッジに沿って付きます。Photoshopと同じようにレイヤーを重ねられ、各レイヤーに光沢、ざらつき、凹凸を加えることもできます。Steamの買い切り版には Painter 2026 が含まれます。"
     },
     "alt:substance-3d-painter:orig.rev.good[0]": {
       "h": "6c2e4679d53f",
@@ -77,8 +77,8 @@
       "t": "Steam 上の Painter"
     },
     "alt:substance-3d-painter:app:texturecraft.intro": {
-      "h": "c400e66a7198",
-      "t": "縁で使い古されるレイヤー、マスク、マテリアルを備えた、3D モデルを描く無料アプリです。"
+      "h": "7bea475f0161",
+      "t": "レイヤー、マスク、**エッジが摩耗したマテリアル**を使って3Dモデルにペイントできる無料アプリです。"
     },
     "alt:substance-3d-painter:app:texturecraft.good": {
       "h": "a9b16049c901",
@@ -153,8 +153,8 @@
       "t": "TextureCraft のドキュメント"
     },
     "alt:substance-3d-painter:app:armorpaint.intro": {
-      "h": "bd7802a88770",
-      "t": "ArmorPaintならモデルに直接ペイントできます。価格は1回限りで$19です。自分でビルドすれば無料で使えます。"
+      "h": "90da9c65c490",
+      "t": "ArmorPaintなら、**一度 $19 を支払ってモデルに直接ペイントできます**。自分でビルドすれば無料です。"
     },
     "alt:substance-3d-painter:app:armorpaint.good": {
       "h": "ddab9fff66f6",
@@ -225,8 +225,8 @@
       "t": "ArmorPaint のダウンロードページ"
     },
     "alt:substance-3d-painter:app:material-maker.intro": {
-      "h": "34b4953e10c1",
-      "t": "接続ブロックからマテリアルを作る無料アプリで、それをモデルに描くこともできます。"
+      "h": "964c143d1b2a",
+      "t": "**つながったブロックからマテリアルを作成**し、モデルにペイントすることもできる無料アプリです。"
     },
     "alt:substance-3d-painter:app:material-maker.good": {
       "h": "86e51679bba2",
@@ -361,8 +361,8 @@
       "t": "フィルレイヤー取り込みは未試行"
     },
     "alt:substance-3d-painter:compat.table.row[1].c[2]": {
-      "h": "57fbfb6e2c04",
-      "t": "作成者によれば、テクスチャマップのフォルダは1つのフィルレイヤーとして取り込まれ、元のレイヤーとマスクは置いていかれます。これを Painter エクスポートで試していません。"
+      "h": "7c1d32e98486",
+      "t": "開発元によると、テクスチャマップのフォルダは1つの塗りつぶしレイヤーとして読み込まれ、**元のレイヤーやマスクは引き継がれません**。Painterから書き出したデータでは試していません。"
     },
     "alt:substance-3d-painter:compat.table.row[2].c[0]": {
       "h": "4562eafefbaf",
@@ -388,17 +388,65 @@
       "h": "886f57b700e0",
       "t": "そのコードは独自のプロジェクト型2つのみを読み込むため、Painter プロジェクトは自形式でモデルから再び始まります。"
     },
+    "orig:substance-3d-painter:plans": {
+      "h": "59000196b8ee",
+      "t": "AdobeはSubstance 3D Collectionの一部として、Painterを月額 $59.99 で販売しています。\n\nSteamでは、DesignerとPainterが含まれるIndieプランは月額 $24.99 です。また、**2026年版を $199.99 で買い切ることもでき**、2027年3月までアップデートが提供されます。2026年12月に確認。"
+    },
+    "orig:substance-3d-painter:guideLink": {
+      "h": "947f38614ceb",
+      "t": "Substance 3D Painterの代替アプリをすべて見る"
+    },
+    "orig:substance-3d-painter:slides[0].alt": {
+      "h": "8bfe4d6e26df",
+      "t": "Substance 3D Painterの、色の瓶が並ぶ緑色の塗装マシン。左側にマテリアル、右側にレイヤーが表示されています"
+    },
+    "orig:substance-3d-painter:perf.summary": {
+      "h": "be6f7b96f4ea",
+      "t": "ArmorPaintが**総合で最速**でした。彫刻モデルの読み込みは1.7秒、4Kシェーディングマップのベイクは2.6秒でした。4Kのゲーム用テクスチャ3枚の書き出しはTextureCraftが最速で、2.1秒でした（ArmorPaintは2.6秒、Material Makerは6.4秒）。ベイクはTextureCraftで5.7秒、Material Makerで25秒でした。\n\nArmorPaintを加える前はTextureCraftがA評価でした。スコアは各作業で最速のアプリと比較して決まるためです。Substance 3D PainterはAdobeへのサインインが必要なので、計測していません。"
+    },
+    "orig:substance-3d-painter:perf.scope": {
+      "h": "8b2c72547a14",
+      "t": "Linux（NVIDIA L4）での3Dメッシュ読み込み、4K GPUベイク、4K PBR書き出しの中央値。TextureCraftとMaterial Makerは5回、ArmorPaintは3回計測 · 2026年12月26日"
+    },
+    "orig:substance-3d-painter:perf.method": {
+      "h": "03d4ab3b56e6",
+      "t": "2026年12月26日にTextureCraft 0.7.4とMaterial Maker 1.8を交互に5回ずつ、ArmorPaint 1.1を3回計測しました。ArmorPaintは同じ種類の2台目のLinuxマシンで別途計測し、そのマシンでMaterial Makerを計測して以前の中央値と比較しました（8.46 vs 8.51 s、25.05 vs 24.94 s、6.40 vs 6.40 s。いずれも差は0.7%以内）。3つともUbuntu 24.04 Linux上でVulkanを使い、NVIDIA L4 GPU（仮想CPU 16基、メモリ62 GB、VRAM 23 GB、ドライバー595.112.07、1920x1080のXorgディスプレイ、ブラウザー未使用）でネイティブ実行しました。毎回1つのアプリだけを新しいプロセスで起動し、Vulkanシェーダーキャッシュを温めた状態で、深い溝やくぼみがあり、UVが1タイルに収まる自作の65,536三角形の彫刻球を使いました。ArmorPaint 1.1は、公開ソースのタグ26.11から自分たちで作成したReleaseビルドで、Vulkanレイトレーシングを有効にし、コードは変更していません。各アプリの中央値を採用し、作業ごとの時間は0.1秒単位で減点なしとしました。少なくとも1つのアプリで1秒以上かかった作業のみを評価対象にしています。メッシュの読み込みは、2048ピクセルのペイントビューポートに彫刻モデルが表示され、操作できる状態になるまで計測しました。ArmorPaintとTextureCraftは新規起動からOBJを直接開き、起動時間も含めています。Material Makerでは、2048x2048の「New paint project」ダイアログで発生する2回の待ち時間も含めました。モデルが表示され、静止し、ペイントできる状態になった時点で読み込み完了としました。TextureCraftではシェーダーのメッセージが消えるまで待ちました。追加で3回確認した読み込みでも、その時点までには消えていました。ベイクは4096x4096で1テクセルあたり64本のVulkan GPUレイを使用し、ノイズ除去とアンチエイリアスを無効にして計測しました。ディスク上の8-bit 4096x4096 PNGを確認した時点で完了としました（レイの距離はTextureCraftとMaterial Makerで3.555ワールド単位、ArmorPaintではスライダーが小数点以下2桁までのため、Radius 0.36で3.6）。ArmorPaintの「Bake Mesh Maps」プラグインでは、各回とも「Bake」をクリックする前に出力フォルダを選び、4K PNGがディスクに保存され、ダイアログが待機状態に戻るまで計測しました。TextureCraftのベイク時間には、3Dビューでのベイクと8-bit PNGの書き出しが含まれます。書き出しでは、4096x4096、8-bit、sRGBのUnreal Engine PBR PNGを3枚（Base ColorまたはAlbedo、Normal、そしてベイク済み4KアンビエントオクルージョンをRed、roughnessをGreen、Metallicを0にしたBlueに格納したORMマップ）出力し、ディスク上のファイルの更新が止まるまで計測しました。"
+    },
+    "orig:substance-3d-painter:perf.limits": {
+      "h": "5bc59371e43e",
+      "t": "LinuxのNVIDIA L4グラフィックカードでテストしました。macOSやWindowsではテストしていません。Substance 3D PainterはAdobeへのサインインが必要なため、このLinuxテストには含めていません。ArmorPaint 1.1は公開ソースのタグ26.11から自分たちでLinux向けにビルドし、コードは変更せず、同じ種類の2台目のマシンで別途計測しました（他の2アプリは5回、ArmorPaintは3回）。ArmorPaintの「Bake Mesh Maps」プラグインでGPUベイクするには、「Bake」を押す前に出力フォルダを選ぶ必要があります。また、Radiusスライダーは小数点以下2桁までです（3.555ではなく3.6ワールド単位）。Material Maker 1.8のペイントビューポートは、デフォルトで2048ピクセルが上限です（4096ピクセルのペイントプロジェクトでは黒いシルエットが表示されました）。そのため、3アプリとも2048ピクセルでペイントする設定でメッシュを開きました。Material Maker 1.8のペイントプロジェクト書き出しでは、プロジェクト解像度にかかわらず常に128x128のPNGが出力されます（ペイント書き出しスクリプトの不具合）。そこでMaterial Makerでは、ベイク済み4KアンビエントオクルージョンPNGに接続したマテリアルエディターから、同じ4096x4096、8-bitのUnreal Engine 5 PBRマップ3枚を書き出しました。5回の計測すべてで、計測対象の書き出し直後にMaterial Makerで2回目の書き出しが始まりました。計測したのは最初の書き出しだけです。2回目が倍の時間かかったとしても、Material Makerの評価はDのままです。アンビエントオクルージョンマップの明るさにはわずかな違いがあります。アプリごとに計算や保存の方法が異なり（ArmorPaintの平均値202.8、TextureCraftは208.2、Material Makerは230.0）、マップの端の埋め方や、表面からレイをずらす方法も異なるためです。このテストでは、65,536三角形でUVが1タイルに収まるメッシュ1つと、アンビエントオクルージョンのベイク1回を使用しました。複数UDIMの小道具、曲率や厚みのベイク、大量のレイヤーを使う場合は結果が異なることがあります。"
+    },
+    "orig:substance-3d-painter:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.heading": {
+      "h": "6e599e62a901",
+      "t": "テクスチャを小さくすると、メモリ使用量はどれくらい減りますか？"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.body": {
+      "h": "e510d976fc7b",
+      "t": "このTextureCraftの例では、縦横のサイズを半分にすると、**推定値は4分の1になり、75%減ります**。Budget maps Modが推定するのはテクスチャのメモリ使用量で、シーン全体ではありません。ゲームエンジンでの書き出しは確認していません。"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.img[0].alt": {
+      "h": "10cdc99166a1",
+      "t": "TextureCraftのBudget mapsウィンドウ。フル解像度では9.33 MB、半分の解像度では2.33 MBと表示されています"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.credit[0]": {
+      "h": "82c8403c4507",
+      "t": "Budget maps Mod"
+    },
     "cmp:substance-3d-painter:gridIntro": {
       "h": "844dbea665ec",
       "t": "**TextureCraft はペインターの日常ツールの多くを挙げています。** ArmorPaint はマスクからベーキング、ゲームエクスポートまで基本を備えます。Material Maker では、反復パターンを作って同じアプリでそれで描けます。"
     },
     "cmp:substance-3d-painter:takeaway": {
-      "h": "189fe6823565",
-      "t": "**チームでプロジェクトを共有している場合や、古いプロジェクトを仕上げる必要がある場合は、Substance 3D Painterを使い続けましょう。**\n\n初期バージョンでも問題なければ、自分用の新しい小物制作にTextureCraftを試してみてください。ファイル形式がまだ変更される可能性があるため、作品のコピーを残しておきましょう。\n\nバージョン1.0を超えたアプリに一度だけ少額を払うほうがよければ、ArmorPaintを検討してみてください。Linuxでエッジの摩耗を表現するには、ベイクしたマップをマスクとして使いました。\n\nマテリアル作りを楽しみ、ペイントはたまにしかしないなら、Material Makerを検討してみてください。"
+      "h": "f97acb6d64eb",
+      "t": "**チームでプロジェクトを共有している場合や、古いプロジェクトを仕上げる必要がある場合は、Substance 3D Painterを使い続けましょう**。今回の代替アプリでは、どれもSPPプロジェクトを開けませんでした。\n\n新しい小道具で慣れたレイヤーやマスクを使いたい場合は、初期バージョンでもよければTextureCraftを試してみてください。ファイル形式は今後変わる可能性があるため、作業のコピーを保存しておきましょう。\n\nバージョン1.0を超えたアプリを一度だけ支払って使いたい場合は、ArmorPaintを検討してください。Linuxでエッジの摩耗を表現する際は、ベイクしたマップをマスクとして使いました。\n\nマテリアル作りを楽しみ、ペイントはたまにしかしない場合は、Material Makerを検討してください。"
     },
     "cmp:substance-3d-painter:method": {
-      "h": "e0688afad137",
-      "t": "Macでさらに4つのツールを確認し、マップのベイクやエッジの摩耗表現も試した結果、Material Makerの機能評価をDにしました。\n\nSubstance 3D Painterの機能情報はAdobeのドキュメントを参照しました。SPPファイルの基準アプリはPainterです。\n\n公開されている同じ12件のプロジェクトを、Linux上でTextureCraft 0.7.3のコマンドラインツール、ソースからビルドしたArmorPaintのtag 26.11、Material Maker 1.8で試しました。どれも開けませんでした。\n\nTextureCraftのWeb版ではSPPファイルを試していません。GetでインストールされるのはTextureCraftのWeb版（0.7.3）です。\n\nTextureCraft 0.7.4のコマンドラインツールでカメラモデルを読み込み、ベイクし、マスクとエッジの摩耗表現を使って革、金属、ガラスを追加してレンダリングしました。これで16項目のうち4項目、レイヤーとマスク、エッジの摩耗を表現できるマテリアル、モデルからのマップのベイク、リアルなプレビューを確認しました。残りの12項目は開発元のドキュメントとソースコードを参照しました。完成したカメラはMacアプリでも開きました。OBJファイルを開く回避策には、Mac上のTextureCraft 0.7.3を使いました。\n\nArmorPaintは2026年に1.0に到達しました。LinuxでソースコードからArmorPaint 1.1をビルドし、レイヤー、マスク、ベイク、書き出し、テクスチャタイルを試しました。$19のアプリは購入していません。\n\nLinuxとMacでMaterial Maker 1.8を確認しました。Linuxではマスク、フラットなレイアウトの一部への塗りつぶし、画像をサーフェスに合わせて変形する機能を試しました。Macではベイク、エッジの摩耗、スタジオの色設定、リアルなプレビューを確認しました。「Load」ウィンドウとプロジェクト読み込み機能が受け付けるのは.ptexファイルと.mmppファイルのみです。各項目には試した内容を記載し、その他の情報は各アプリのマニュアルとソースコードから確認しました。\n\n機能スコアは、未確認項目を除外した場合と未対応として数えた場合の2通りで計算します。評価の文字が一致した場合は、低いほうのスコアを採用します。評価の文字が異なる場合、または機能の5分の1を超えて未確認の場合は、評価を付けません。機能評価の対象は16種類のツールです。完全対応は1点、部分対応は0.5点とし、すべてのツールを同じ比重で扱います。Substance 3D Painterではモデルに直接ペイントする機能を試せなかったため、機能表から除外しました。Linux上で同じ65,536三角形のメッシュと4Kの処理を使い、NVIDIA L4 GPUでTextureCraft 0.7.4とMaterial Maker 1.8の時間を計測しました。Substance 3D PainterはAdobeへのサインインが必要なため、このLinuxテストには含めていません。自分でLinux向けにビルドしたArmorPaint 1.1（tag 26.11）の計測はまだ続いています。カメラはPoly HavenのRajil Jose MacatangayによるCamera 01です。最終更新は2026年12月です。"
+      "h": "170d30f14b1b",
+      "t": "Macでマップのベイクやエッジの摩耗を含む4つのツールを追加確認した結果、Material Makerの「機能」はD評価にしました。\n\nSubstance 3D Painterの機能はAdobeのドキュメントをもとにしました。SPPファイルの比較基準にはPainterを使用しています。\n\n公開されている同じ12個のプロジェクトを、Linux上でTextureCraft 0.7.3のコマンドラインツール、タグ26.11からソースビルドしたArmorPaint、Material Maker 1.8で試しました。どれも開けませんでした。\n\nTextureCraftのウェブ版ではSPPファイルをテストしていません。「Get」でTextureCraftのウェブ版（0.7.3）がインストールされます。\n\nTextureCraft 0.7.4のコマンドラインツールを使い、カメラモデルを読み込み、ベイクし、マスクとエッジの摩耗を加えながら革、金属、ガラスを適用してレンダリングしました。これで16項目のうち4項目、レイヤーとマスク、エッジが摩耗するマテリアル、モデルからのマップベイク、リアルなプレビューを確認できました。残り12項目は開発元のドキュメントとソースコードを参照しています。完成したカメラはMacアプリでも開きました。OBJの回避策にはMac版TextureCraft 0.7.3を使いました。\n\nArmorPaintは2026年に1.0に到達しました。Linux上でソースコードからArmorPaint 1.1をビルドし、レイヤー、マスク、ベイク、書き出し、テクスチャタイルを試しました。$19のアプリは購入していません。\n\nLinuxとMacでMaterial Maker 1.8を確認しました。Linuxではマスク、平面レイアウトの一部への塗りつぶし、画像を曲面に合わせる操作を試しました。Macではベイク、エッジの摩耗、スタジオの色設定、リアルなプレビューを確認しました。「Load」ウィンドウとプロジェクトリーダーが受け付けるのは .ptex と .mmpp ファイルのみです。各項目には試した内容を記載し、それ以外は各アプリのマニュアルとソースコードを参照しています。\n\n機能スコアは、まず不明な項目を除外し、次に未対応として数える方法で2回計算します。評価文字が一致した場合は、低い方のスコアを採用します。評価文字が異なる場合、または機能の5分の1を超える項目が不明な場合は、評価を付けません。機能評価は16項目を対象とし、完全対応は1点、部分対応は0.5点、各項目の重みは同じです。Substance 3D Painterで直接ペイントする機能は試せなかったため、機能表から除外しました。NVIDIA L4 GPUを搭載したLinux上で、同じ65,536三角形のメッシュと4Kの作業を使い、TextureCraft 0.7.4とMaterial Maker 1.8を5回、タグ26.11から自分たちでLinux向けにソースビルドしたArmorPaint 1.1を3回計測しました（同じ種類の2台目のLinuxマシンで計測し、Material Makerで差が0.7%以内であることを確認）。Substance 3D PainterはAdobeへのサインインが必要なため、このLinuxテストには含めていません。カメラはPoly HavenのRajil Jose MacatangayによるCamera 01です。最終更新：2026年12月。"
     },
     "cmp:substance-3d-painter:row:painter-projects.note": {
       "h": "c961f374982e",
@@ -469,28 +517,28 @@
       "t": "バージョン0.7.0から0.7.2が自分の PC で起動時に閉じたと語る人がいます。バージョン0.7.3では、それらのクラッシュの原因と疑われたメモリチェックを無効にしました。"
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "1ec690ec0c94",
-      "t": "TextureCraftのデスクトップアプリは、**テクスチャへのシャドウのベイクを最も短時間で完了しました**。Material Makerでは約25秒かかる処理が約6秒で終わりました。モデルを何度も修正する場合、この差を実感できます。\n\nTextureCraftはモデルの読み込みとゲーム用テクスチャの書き出しもより早く完了しました。ArmorPaintはまだ計測中です。PainterはAdobeへのサインインが必要なため、計測していません。"
+      "h": "be6f7b96f4ea",
+      "t": "ArmorPaintが**総合で最速**でした。彫刻モデルの読み込みは1.7秒、4Kシェーディングマップのベイクは2.6秒でした。4Kのゲーム用テクスチャ3枚の書き出しはTextureCraftが最速で、2.1秒でした（ArmorPaintは2.6秒、Material Makerは6.4秒）。ベイクはTextureCraftで5.7秒、Material Makerで25秒でした。\n\nArmorPaintを加える前はTextureCraftがA評価でした。スコアは各作業で最速のアプリと比較して決まるためです。Substance 3D PainterはAdobeへのサインインが必要なので、計測していません。"
     },
     "cmp:substance-3d-painter:trial.method": {
-      "h": "d6c7e0611d3a",
-      "t": "2026年12月26日、同じUbuntu 24.04のLinuxマシン（仮想CPU 16個、メモリ62 GB、VRAM 23 GBのNVIDIA L4 GPU、1920x1080のXorgディスプレイ）で、TextureCraft 0.7.4とMaterial Maker 1.8を計測しました。どちらもブラウザーを使わないLinuxネイティブ版で、NVIDIA L4上のVulkanを使用しました。両アプリで使ったのは、自作の65,536三角形の彫刻済み球体です。深い溝とくぼみがあり、UVは1タイル全体に展開しています。各アプリで3種類の処理を交互の順番で5回ずつ実行しました。毎回一方のアプリだけを新しいプロセスで起動し、Vulkanシェーダーキャッシュは温まった状態にしました。計測結果には中央値を使っています。各処理は0.1秒までは減点せず、少なくとも一方のアプリで1秒以上かかった場合にのみ計測対象としました。メッシュの読み込み時間は、2048ピクセルのペイントビューに彫刻モデルが表示され、画面が落ち着くまでを計測しています。TextureCraftは新規起動からOBJを直接開き、起動時間も含めました。Material Makerでは、New paint projectダイアログで2048x2048を選ぶ際の2回の待ち時間を加えています。ベイクでは4096x4096の解像度でテクセルあたり64本のVulkan GPUレイを飛ばし、レイの距離を3.555ワールド単位（メッシュ全体のバウンディングボックスの対角線）に設定しました。ノイズ除去とアンチエイリアスは使っていません。ディスク上に8-bitの4096x4096 PNGが作成され、内容を確認できた時点で計測を終了しました。TextureCraftの時間には、シェーディング済みの3Dビューへのベイクと8-bit PNGの書き出しも含まれます。書き出しでは、4096x4096の8-bit sRGB Unreal Engine PBR PNGを3枚作成します。内訳はBase ColorまたはAlbedo、Normal、ORMマップです。ORMマップでは、ベイクした4KアンビエントオクルージョンをRed、中程度の粗さをGreen、Metallicを0としてBlueに設定しました。ディスク上でファイルの変化が止まるまで計測しています。LinuxとNVIDIA L4グラフィックスカードでテストし、macOSやWindowsでは試していません。Substance 3D PainterはAdobeへのサインインが必要なため、このLinuxテストには含めていません。ArmorPaint 1.1はtag 26.11の公開ソースから自分でビルドし、Vulkanレイトレーシングを有効にしました。Bakeを押す前に出力フォルダを選んだ場合は、正しい4Kシェーディングマップが保存されました。後から選んだ場合は黒いファイルが保存されました。速度の計測はまだ続いています。Material Maker 1.8のペイントビューは、標準では2048ピクセルまでです（4096ピクセルのペイントプロジェクトでは黒いシルエットが表示されました）。そのため、どちらのアプリでも2048ピクセルのペイント用にメッシュを開きました。Material Maker 1.8のペイントプロジェクトの書き出しでは、プロジェクトの解像度に関係なく常に128x128のPNGが出力されます（ペイントの書き出しスクリプトの不具合です）。そのためMaterial Makerでは、ベイクした4KアンビエントオクルージョンPNGを接続したマテリアルエディターから、同じ3種類の4096x4096、8-bit、Unreal Engine 5 PBRマップを書き出しました。5回すべての計測で、時間を計った書き出しの直後に、Material Makerでもう一度書き出しが始まりました。計測には最初の書き出しのみを使いました。この書き出しに2倍の時間がかかった場合でも、Material Makerの評価はDのままです。アンビエントオクルージョンマップの明るさが異なるのは、アプリごとに計算方法と保存方法が違うためです。TextureCraftはレイのヒット数をそのまま数え、線形の8-bitグレースケールPNGとして保存します。Material Makerはサーフェスの角度でヒット数に重みを付け、より明るい8-bit sRGB PNGとして保存します。マップの端のパディング幅も異なります。TextureCraftは32ピクセル、Material Makerは1,024ピクセルです（メッシュはUVの正方形全体を覆っています）。サーフェスからのレイのオフセット方法も異なります（TextureCraft独自のオフセットと、Material Makerの0.005）。このテストの対象は、65,536三角形で1タイルのメッシュ1つと、アンビエントオクルージョンのベイク1回です。複数UDIMの小物、曲率や厚みのベイク、大量のレイヤーを使った場合は、結果が異なる可能性があります。"
+      "h": "c9c19e2ac5b5",
+      "t": "2026年12月26日にTextureCraft 0.7.4とMaterial Maker 1.8を交互に5回ずつ、ArmorPaint 1.1を3回計測しました。ArmorPaintは同じ種類の2台目のLinuxマシンで別途計測し、そのマシンでMaterial Makerを計測して以前の中央値と比較しました（8.46 vs 8.51 s、25.05 vs 24.94 s、6.40 vs 6.40 s。いずれも差は0.7%以内）。3つともUbuntu 24.04 Linux上でVulkanを使い、NVIDIA L4 GPU（仮想CPU 16基、メモリ62 GB、VRAM 23 GB、ドライバー595.112.07、1920x1080のXorgディスプレイ、ブラウザー未使用）でネイティブ実行しました。毎回1つのアプリだけを新しいプロセスで起動し、Vulkanシェーダーキャッシュを温めた状態で、深い溝やくぼみがあり、UVが1タイルに収まる自作の65,536三角形の彫刻球を使いました。ArmorPaint 1.1は、公開ソースのタグ26.11から自分たちで作成したReleaseビルドで、Vulkanレイトレーシングを有効にし、コードは変更していません。各アプリの中央値を採用し、作業ごとの時間は0.1秒単位で減点なしとしました。少なくとも1つのアプリで1秒以上かかった作業のみを評価対象にしています。メッシュの読み込みは、2048ピクセルのペイントビューポートに彫刻モデルが表示され、操作できる状態になるまで計測しました。ArmorPaintとTextureCraftは新規起動からOBJを直接開き、起動時間も含めています。Material Makerでは、2048x2048の「New paint project」ダイアログで発生する2回の待ち時間も含めました。モデルが表示され、静止し、ペイントできる状態になった時点で読み込み完了としました。TextureCraftではシェーダーのメッセージが消えるまで待ちました。追加で3回確認した読み込みでも、その時点までには消えていました。ベイクは4096x4096で1テクセルあたり64本のVulkan GPUレイを使用し、ノイズ除去とアンチエイリアスを無効にして計測しました。ディスク上の8-bit 4096x4096 PNGを確認した時点で完了としました（レイの距離はTextureCraftとMaterial Makerで3.555ワールド単位、ArmorPaintではスライダーが小数点以下2桁までのため、Radius 0.36で3.6）。ArmorPaintの「Bake Mesh Maps」プラグインでは、各回とも「Bake」をクリックする前に出力フォルダを選び、4K PNGがディスクに保存され、ダイアログが待機状態に戻るまで計測しました。TextureCraftのベイク時間には、3Dビューでのベイクと8-bit PNGの書き出しが含まれます。書き出しでは、4096x4096、8-bit、sRGBのUnreal Engine PBR PNGを3枚（Base ColorまたはAlbedo、Normal、そしてベイク済み4KアンビエントオクルージョンをRed、roughnessをGreen、Metallicを0にしたBlueに格納したORMマップ）出力し、ディスク上のファイルの更新が止まるまで計測しました。LinuxのNVIDIA L4グラフィックカードでテストしました。macOSやWindowsではテストしていません。Substance 3D PainterはAdobeへのサインインが必要なため、このLinuxテストには含めていません。ArmorPaint 1.1は公開ソースのタグ26.11から自分たちでLinux向けにビルドし、コードは変更せず、同じ種類の2台目のマシンで別途計測しました（他の2アプリは5回、ArmorPaintは3回）。ArmorPaintの「Bake Mesh Maps」プラグインでGPUベイクするには、「Bake」を押す前に出力フォルダを選ぶ必要があります。また、Radiusスライダーは小数点以下2桁までです（3.555ではなく3.6ワールド単位）。Material Maker 1.8のペイントビューポートは、デフォルトで2048ピクセルが上限です（4096ピクセルのペイントプロジェクトでは黒いシルエットが表示されました）。そのため、3アプリとも2048ピクセルでペイントする設定でメッシュを開きました。Material Maker 1.8のペイントプロジェクト書き出しでは、プロジェクト解像度にかかわらず常に128x128のPNGが出力されます（ペイント書き出しスクリプトの不具合）。そこでMaterial Makerでは、ベイク済み4KアンビエントオクルージョンPNGに接続したマテリアルエディターから、同じ4096x4096、8-bitのUnreal Engine 5 PBRマップ3枚を書き出しました。5回の計測すべてで、計測対象の書き出し直後にMaterial Makerで2回目の書き出しが始まりました。計測したのは最初の書き出しだけです。2回目が倍の時間かかったとしても、Material Makerの評価はDのままです。アンビエントオクルージョンマップの明るさにはわずかな違いがあります。アプリごとに計算や保存の方法が異なり（ArmorPaintの平均値202.8、TextureCraftは208.2、Material Makerは230.0）、マップの端の埋め方や、表面からレイをずらす方法も異なるためです。このテストでは、65,536三角形でUVが1タイルに収まるメッシュ1つと、アンビエントオクルージョンのベイク1回を使用しました。複数UDIMの小道具、曲率や厚みのベイク、大量のレイヤーを使う場合は結果が異なることがあります。"
     },
     "cmp:substance-3d-painter:trial.gn[Substance 3D Painter]": {
       "h": "bcda0781e9ec",
       "t": "Substance 3D Painterはまだ計測していません。Adobeへのサインインが必要なため、Linuxテストには含めていません。"
     },
     "cmp:substance-3d-painter:trial.gn[ArmorPaint]": {
-      "h": "cdbfe651af52",
-      "t": "ArmorPaint 1.1は、tag 26.11の公開ソースから自分でビルドし、まだ計測を続けています。Bakeを押す前に出力フォルダを選んだ場合は、正しい4Kシェーディングマップが保存されました。後から選んだ場合は黒いファイルが保存されました。"
+      "h": "094fa801eac8",
+      "t": "公開ソースからArmorPaintを自分たちでビルドし、コードを変更せず、同じ種類の2台目のLinuxマシン（NVIDIA L4 Vulkan）で3回ネイティブ計測しました（Material Makerで差が0.7%以内であることを確認）。読み込みにはアプリの起動時間も含みます。GPUベイクでは、「Bake」をクリックする前に出力フォルダを選び、Radiusを0.36（3.6ワールド単位）に設定しました。"
     },
     "cmp:substance-3d-painter:trial.gn[TextureCraft]": {
-      "h": "010d05125311",
-      "t": "Linux上でVulkanを使い、NVIDIA L4でTextureCraft 0.7.4をネイティブ実行して計測しました。読み込みにはアプリの起動時間が含まれます。ベイクには8-bitの4096ピクセルのアンビエントオクルージョンPNGの書き出しも含まれます。"
+      "h": "984b7bd182b7",
+      "t": "Linux上でVulkanを使い、NVIDIA L4でTextureCraftをネイティブ計測しました。読み込みにはアプリの起動時間も含みます。ベイクには8-bit 4096ピクセルのアンビエントオクルージョンPNGの書き出しも含みます。"
     },
     "cmp:substance-3d-painter:trial.gn[Material Maker]": {
-      "h": "d70879ec5900",
-      "t": "Linux上でVulkanを使い、NVIDIA L4でMaterial Maker 1.8をネイティブ実行して計測しました。ペイントプロジェクトの書き出しは128x128に固定されるため、ベイク済みの4Kアンビエントオクルージョンマップを接続したマテリアルエディターから、4KのUnreal用マップ3枚を書き出しました。"
+      "h": "4364204ee8a3",
+      "t": "Linux上でVulkanを使い、NVIDIA L4でMaterial Makerをネイティブ計測しました。ペイントプロジェクトの書き出しは128x128に固定されているため、4Kの3マップUnreal書き出しには、ベイク済み4Kアンビエントオクルージョンマップに接続したマテリアルエディターを使いました。"
     },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
@@ -575,14 +623,6 @@
     "cmp:substance-3d-painter:qa[6][2]": {
       "h": "06b335fd52c4",
       "t": "Mod を閲覧"
-    },
-    "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.s": {
-      "h": "d8225ba3388c",
-      "t": "ArmorPaintはまだ計測中です。Linux版をビルドして試したところ、Bakeを押す前に出力フォルダを選ぶと正しい4Kシェーディングマップが保存され、後から選ぶと黒いファイルが保存されました。"
-    },
-    "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
     },
     "gr:alternatives/substance-3d-painter:Substance 3D Painter:Performance.s": {
       "h": "bcda0781e9ec",

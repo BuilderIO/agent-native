@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "3aa24b53755b",
-      "t": "VS Code はもともと無料です。使い慣れたレイアウトをそのまま使うか、変更を確認する方法を変えるかを選べます。"
+      "h": "3ecb7a746ac7",
+      "t": "VS Code はすでに無料なので、別のエディターに乗り換えるなら、ほかの部分でその価値を感じられる必要があります。**使い慣れたレイアウトを手放すことになります。**"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -521,8 +521,8 @@
       "t": "引き継がれないもの"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "997bacfcba82",
-      "t": "Zed はセットアップ時にフォント、タブ幅、書式設定をインポートします。拡張機能とカスタマイズしたショートカットは引き継がれません。"
+      "h": "9bef0fa1485d",
+      "t": "Zed ではセットアップ時にフォント、タブ幅、書式設定を取り込めます。**拡張機能とカスタマイズしたショートカットは引き継がれません。**"
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",
@@ -536,9 +536,173 @@
       "h": "45f92c2741fe",
       "t": "Cursor は VS Code の設定、ショートカット、拡張機能をワンクリックでインポートし、現在の設定を置き換えます。一部の Microsoft 製拡張機能は利用できません。"
     },
+    "orig:vs-code:plans": {
+      "h": "d45c80cb7e3c",
+      "t": "VS Code は Windows、macOS、Linux で無料です。AI プランは任意です。2026年12月に確認。"
+    },
+    "orig:vs-code:guideLink": {
+      "h": "8803f0296a79",
+      "t": "VS Code の代替アプリを比較"
+    },
+    "orig:vs-code:win.alt": {
+      "h": "4636ba8401b4",
+      "t": "左にスケジューリングのプロジェクト、右に round-robin.ts を開いた VS Code"
+    },
+    "orig:vs-code:slides[0].alt": {
+      "h": "d6b336ff9a6d",
+      "t": "VS Code で開いたスケジューリングのプロジェクトと round-robin.ts"
+    },
+    "orig:vs-code:slides[1].alt": {
+      "h": "ee82e6b3f903",
+      "t": "プロジェクトを開いた VS Code。"
+    },
+    "orig:vs-code:slides[2].alt": {
+      "h": "25eaa6739bf3",
+      "t": "VS Code で変更を確認。"
+    },
+    "orig:vs-code:slides[3].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "VS Code でデバッグ。"
+    },
+    "orig:vs-code:slides[4].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "VS Code のターミナル。"
+    },
+    "orig:vs-code:ch[0].fit": {
+      "h": "e6b79f77c32e",
+      "t": "同じオープンコアから作られたデスクトップアプリとして"
+    },
+    "orig:vs-code:perf.summary": {
+      "h": "32cbd392755e",
+      "t": "**大きなファイルでは、すべて置換の処理時間が VS Code のほうが短くなりました。** 100万行を超えるファイルの並べ替えでは Zed が数秒短縮し、同時編集でも最速でした。Agent-Native 内の VS Code (OSS) は、3つすべての処理で最も時間がかかりました。"
+    },
+    "orig:vs-code:perf.scope": {
+      "h": "fce4f140907e",
+      "t": "1台の Mac mini で3種類の処理を各5回実行。"
+    },
+    "orig:vs-code:perf.method": {
+      "h": "94c50d7966e5",
+      "t": "2026年12月24日 · VS Code (OSS) は独立したデスクトップアプリではなく、Store からインストールできる Agent-Native 内で実行しました。約47 MB と 95 MB の架空のテキストファイルを使用しました。結果は、日常的に扱う小さなファイルの処理を示すものではありません。アプリの起動、ファイルを開く操作、入力、拡張機能、多数のファイルを含むプロジェクトの処理時間は計測していません。テスト環境は M4、16 GB メモリ、macOS 26.6.2 搭載の Mac mini です。使用したバージョンは VS Code 1.151.1、Zed 1.33.0、Agent-Native 0.2.2050 内の VS Code (OSS)（code-server 4.150.0）です。すべてサインアウトし、新しいプロファイルを使い、追加の拡張機能は入れず、AI とアップデートをオフにしました。順番を入れ替えながら各5回実行しました。各回の計測は、最初のキー入力から処理済みのファイルがディスクに保存されるまでです。キー入力にはスクリプトを使いました。このテストにより、12月23日の VS Code と Zed の以前の評価を更新しました。"
+    },
+    "orig:vs-code:perf.limits": {
+      "h": "29591fd50d52",
+      "t": "VS Code (OSS) は小さなローカルサーバー経由でファイルを開いて保存しますが、ほかの2つはファイルを直接操作します。VS Code (OSS) の時間には、その処理と Agent-Native 自体の処理も含まれます。VS Code (OSS) が実行する code-server 4.150.0 は、VS Code 1.151.1 と同じバージョンではありません。アプリのウィンドウサイズは同じでしたが、テキスト領域の広さは異なり、Agent-Native 内ではかなり狭くなっていました。これが処理時間に影響するかは計測していません。大きなファイルを扱えるよう、両方の VS Code で上限を引き上げ、3つのエディターすべてで同じショートカットを使いました。各アプリの処理を始める前に、テキストを一度クリックしました。クリックしないと、アプリを切り替えたあとに VS Code (OSS) がキーボード入力を受け付けませんでした。スコアでは最速の処理時間に対して各処理で0.1秒の差を許容し、ごく小さな差は点数に反映しません。キー入力1回ごとに0.1秒を許容した場合も、VS Code は 50.0 (C)、VS Code (OSS) は 19.2 (D)、Zed は 92.7 (A) となり、順位は変わりません。"
+    },
+    "orig:vs-code:perf.evidence": {
+      "h": "1bd4226a7b7c",
+      "t": "速度の評価方法"
+    },
+    "orig:vs-code:perf.short[54d47d9b2667]": {
+      "h": "da4f722d21e0",
+      "t": "390,000件を置換"
+    },
+    "orig:vs-code:perf.short[76036c8668a5]": {
+      "h": "4bdcf89c2ce9",
+      "t": "1,560,000行を並べ替え"
+    },
+    "orig:vs-code:perf.short[f8d493ccfbbd]": {
+      "h": "bee0189d2a53",
+      "t": "10,000件を一度に変更"
+    },
+    "orig:vs-code:st:merge-conflicts.heading": {
+      "h": "94af3bc5522a",
+      "t": "2人が同じ行を変更するとどうなりますか？"
+    },
+    "orig:vs-code:st:merge-conflicts.body": {
+      "h": "ff09717c860e",
+      "t": "**VS Code は複雑な競合の解決をより細かくサポートします。** 2つのバージョンを左右に並べ、下に結果を表示するので、それぞれから必要な部分を選べます。Zed はファイル内で競合箇所を示し、「片方を採用」「もう片方を採用」「両方を採用」の3つのボタンを表示します。どちらが正しいか明らかな場合は、こちらのほうが手早く解決できます。"
+    },
+    "orig:vs-code:st:merge-conflicts.img[0].alt": {
+      "h": "59aeeb5bc39a",
+      "t": "VS Code のマージエディター。"
+    },
+    "orig:vs-code:st:merge-conflicts.img[1].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "Zed のマージ競合。"
+    },
+    "orig:vs-code:st:git.heading": {
+      "h": "e0697363c901",
+      "t": "コミットする前に変更を確認できますか？"
+    },
+    "orig:vs-code:st:git.body": {
+      "h": "45b04a8d5b80",
+      "t": "はい、どちらでもできます。違いが出るのは、複数のファイルを変更したときです。VS Code でも複数の変更ファイルをまとめて表示できますが、ここでは1つのファイルを開き、左に変更前の行、右に変更後の行を表示しています。**Zed では変更したすべてのファイルが1ページにまとまります。** README からコードまでスクロールして確認できます。"
+    },
+    "orig:vs-code:st:git.img[0].alt": {
+      "h": "25eaa6739bf3",
+      "t": "VS Code で変更を確認。"
+    },
+    "orig:vs-code:st:git.img[1].alt": {
+      "h": "99a6a61d621d",
+      "t": "Zed で変更を確認。"
+    },
+    "orig:vs-code:st:debugging.heading": {
+      "h": "03bf5dc8e81c",
+      "t": "コードを一時停止して、周りを確認できますか？"
+    },
+    "orig:vs-code:st:debugging.body": {
+      "h": "07a0a74277d0",
+      "t": "はい。同じスクリプトを、両方のエディターで同じ行で停止しました。**Zed ではデバッガーがコードの下の1つのパネルにまとまります。** VS Code では画面が分かれ、左側にコールスタックとブレークポイント、下部にコンソールが表示されます。"
+    },
+    "orig:vs-code:st:debugging.img[0].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "VS Code でデバッグ。"
+    },
+    "orig:vs-code:st:debugging.img[1].alt": {
+      "h": "6fc8a8e8a25e",
+      "t": "Zed でデバッグ。"
+    },
+    "orig:vs-code:st:terminal.heading": {
+      "h": "a4347af58198",
+      "t": "エディターを離れずにコマンドを実行できますか？"
+    },
+    "orig:vs-code:st:terminal.body": {
+      "h": "89a632eaf973",
+      "t": "はい。どちらもコードの下にターミナルを開けます。両方で小さなスクリプトを実行し、編集中のファイルのすぐ下に結果を表示しました。"
+    },
+    "orig:vs-code:st:terminal.img[0].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "VS Code のターミナル。"
+    },
+    "orig:vs-code:st:terminal.img[1].alt": {
+      "h": "afc464271c87",
+      "t": "Zed のターミナル。"
+    },
+    "orig:vs-code:st:finding-files.heading": {
+      "h": "2f543d5bb0ba",
+      "t": "ファイル名の一部からファイルを探せますか？"
+    },
+    "orig:vs-code:st:finding-files.body": {
+      "h": "d7d98fb301ae",
+      "t": "どちらでもファイル名の一部を入力して探せます。**Zed は幅広く候補を表示します。** 「slot」と入力すると、VS Code には5つのファイルが表示されました。Zed の候補はより多く、time.ts のように一致の度合いが低いファイルも含まれていました。探していた slots.ts は、VS Code では一番上、Zed ではすでに開いていたファイルの下の2番目に表示されました。"
+    },
+    "orig:vs-code:st:finding-files.img[0].alt": {
+      "h": "ac7950a437db",
+      "t": "VS Code でファイルを検索。"
+    },
+    "orig:vs-code:st:finding-files.img[1].alt": {
+      "h": "ad0e9fa4baf5",
+      "t": "Zed でファイルを検索。"
+    },
+    "orig:vs-code:st:side-by-side-files.heading": {
+      "h": "8b867c62cd70",
+      "t": "2つのファイルを並べて開けますか？"
+    },
+    "orig:vs-code:st:side-by-side-files.body": {
+      "h": "9a7cdf1bb6f4",
+      "t": "はい。ウィンドウを分割すると、左右それぞれに独立したタブが表示されます。一方でルールを読みながら、もう一方でそのルールを使うコードを変更できます。"
+    },
+    "orig:vs-code:st:side-by-side-files.img[0].alt": {
+      "h": "2e98c7f3eaa7",
+      "t": "VS Code の分割ペイン。"
+    },
+    "orig:vs-code:st:side-by-side-files.img[1].alt": {
+      "h": "7472926a12a1",
+      "t": "Zed の分割ペイン。"
+    },
     "cmp:vs-code:gridIntro": {
-      "h": "7fb68cf9f830",
-      "t": "**Zed はコードを流用せずに、VS Code の機能の大半を備えています。** 使えなくなるのは、VS Code の拡張機能、マージの競合を並べて表示する機能、ブラウザーでの作業です。ノートブック機能にも制限があります。その代わり、複数のファイルをまとめて編集するのが得意です。**VS Code (OSS) は、VS Code と同じオープンソースのコアを共有しています。** Get を使うと、Agent-Native 内に code-server 4.150.0 がインストールされます。ライブコラボレーション、開発コンテナー、ショートカットの設定には少し手間がかかります。**Cursor はほぼ同じ機能を備えています。** マージの競合、ライブコラボレーション、ポート転送、ブラウザーでの作業には一部制限があり、コードは非公開です。"
+      "h": "9990a312e28a",
+      "t": "**Zed は VS Code のコードを使わずに、その機能の大部分を備えています。** 使えなくなるのは、VS Code の拡張機能、マージ競合の左右比較表示、ブラウザーでの作業です。ノートブックの機能にも制限があります。\n\nその代わり、複数ファイルの同時編集が得意です。**VS Code (OSS) は VS Code のオープンソースコアを共有しています。**\n\nライブコラボレーション、開発コンテナー、ショートカットの利用には追加の設定が必要です。**Cursor も同じ項目の大部分に対応しています。** マージ競合、ライブコラボレーション、ポートフォワーディング、ブラウザーでの作業には一部制限があり、コードは非公開です。"
     },
     "cmp:vs-code:takeaway": {
       "h": "c261e3a3faa7",
