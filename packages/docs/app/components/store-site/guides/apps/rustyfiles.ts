@@ -347,7 +347,7 @@ export const rustyfiles: AppGuide = {
   ],
   verdict: {
     intro:
-      "RustyFiles is a free file manager with two panes side by side. **Can it make sorting a big photo shoot, and peeking inside a ZIP, easier than juggling Finder windows?**",
+      "**Can RustyFiles make sorting a big photo shoot, and peeking inside a ZIP, easier than juggling Finder windows?**",
     good: [
       "**You can see both ends of a move.** Turn on the second pane, then drag a file across or send it from the menu. If you copy the wrong thing, Undo takes it back.\n\nIn Finder you’d line up two windows.",
       "**You can look around a ZIP before you unpack it.** Double-click and browse the files inside. That’s handy when you’re trying to find which download has the photo you need.",
