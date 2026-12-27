@@ -145,8 +145,8 @@ export const calendarPairNote =
   "Google Calendar and Thunderbird are graded against each other. Agent-Native Calendar’s grade compares its local edition with Google Calendar.";
 
 export const calendarPair = {
-  summary:
-    "**Both calendars opened equally quickly.** Thunderbird switched months and found events in less than half the time Google Calendar needed.", // i18n-ignore: Translated by the guide catalog under orig:google-calendar:perf.summary.
+  summary: // i18n-ignore: Translated under orig:google-calendar:perf.summary.
+    "**Both calendars opened equally quickly.** Thunderbird switched months and found events in less than half the time Google Calendar needed.",
   scope:
     "One Mac · December 27, 2026 · Five launches, three rounds of month changes and five rounds of searches",
   method:
