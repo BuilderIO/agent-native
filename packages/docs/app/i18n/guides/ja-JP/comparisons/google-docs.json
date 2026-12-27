@@ -1069,8 +1069,8 @@
       "t": "116,000語の Word ファイルの編集とダウンロード"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "34c3ff405765",
-      "t": "**単語を3,599回置き換えるのに、WordCraftは0.5秒、Google Docsは15秒かかりました。** 元に戻す操作は WordCraft が0.36秒、Google Docs が21秒でした。Word ファイルのダウンロードは0.69秒と1.13秒で、もっと接近していました。"
+      "h": "5964590384e1",
+      "t": "**単語を3,599回置き換えるのに、WordCraftは0.5秒、Google Docsは15秒かかりました。** 元に戻す操作は WordCraft が0.36秒、Google Docs が21秒でした。Word ファイルのダウンロードは0.69秒と1.13秒で、もっと接近していました。 貼り付けの時間も計る予定でしたが、Web版の WordCraft 0.21.0 では、Command-V で貼り付けても2回の試行とも画面のページは空白のままでした。"
     },
     "cmp:google-docs:trial.method": {
       "h": "bafe624143de",

@@ -1069,8 +1069,8 @@
       "t": "Editar y descargar un archivo de Word de 116,000 palabras"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "34c3ff405765",
-      "t": "**Reemplazar una palabra 3,599 veces le llevó a WordCraft medio segundo y a Google Docs 15 segundos.** Deshacerlo llevó 0.36 segundos en WordCraft y 21 en Google Docs. Descargar un archivo de Word estuvo más parejo, con 0.69 y 1.13 segundos."
+      "h": "5964590384e1",
+      "t": "**Reemplazar una palabra 3,599 veces le llevó a WordCraft medio segundo y a Google Docs 15 segundos.** Deshacerlo llevó 0.36 segundos en WordCraft y 21 en Google Docs. Descargar un archivo de Word estuvo más parejo, con 0.69 y 1.13 segundos. También teníamos previsto cronometrar el pegado, pero en WordCraft 0.21.0 en la web, pegar con Command-V dejó la página en blanco en nuestros dos intentos."
     },
     "cmp:google-docs:trial.method": {
       "h": "bafe624143de",
