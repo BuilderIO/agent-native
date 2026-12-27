@@ -1279,6 +1279,11 @@ export const gradeReasons: Partial<
           "We found posts about changes to TinyPNG but no complete dated release history for the web compressor.",
         status: "No public record",
       },
+      Performance: {
+        sentence:
+          "We timed TinyPNG compressing JPEGs at three sizes. That’s one job, and a speed grade needs three different jobs.",
+        status: "Not graded",
+      },
     },
     MAZANOKE: {
       Compatibility: {
@@ -2242,6 +2247,11 @@ export const gradeReasons: Partial<
         sentence:
           "We found posts about changes to TinyPNG but no complete dated release history for the web compressor.",
         status: "No public record",
+      },
+      Performance: {
+        sentence:
+          "We timed TinyPNG compressing JPEGs at three sizes. That’s one job, and a speed grade needs three different jobs.",
+        status: "Not graded",
       },
     },
   },
