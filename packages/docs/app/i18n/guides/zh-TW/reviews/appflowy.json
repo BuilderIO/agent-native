@@ -336,6 +336,10 @@
       "h": "c129f189b2ed",
       "t": "Hacker News，2025"
     },
+    "rev:appflowy:note:format-pages": {
+      "h": "9972eb490b37",
+      "t": "兩者都支援標題、清單、核取方塊和圖片。我們使用的 Notion 頁面包含這四種內容。"
+    },
     "rev:appflowy:note:page-access": {
       "h": "69718f994458",
       "t": "在 AppFlowy 雲端分享頁面給他人需要 Pro。免費伺服器最多可讓三位訪客使用。"

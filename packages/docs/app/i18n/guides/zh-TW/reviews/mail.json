@@ -61,8 +61,8 @@
       "t": "**您可以繼續使用原本的地址。** 我們的 Mail 頁面表示，您可以使用現有的 Gmail 帳戶。"
     },
     "rev:mail:v.good[1]": {
-      "h": "70738c709809",
-      "t": "**您可以用鍵盤操作。** 我們的上架資訊表示，您可以用鍵盤瀏覽對話串，並在回覆時查看整個討論串。"
+      "h": "0d2fbfad038b",
+      "t": "**您可以使用鍵盤操作。** 按 j 和 k 或方向鍵瀏覽對話，並在回覆時查看整個對話串。"
     },
     "rev:mail:v.bad[0]": {
       "h": "9ef6f9cfcc00",
@@ -177,8 +177,8 @@
       "t": "它能找出我忘了回答的問題嗎？"
     },
     "rev:mail:story:missed-questions.body": {
-      "h": "e8e74f89ad62",
-      "t": "**Unanswered questions 模組旨在找出草稿中漏答的問題。** 假設有人詢問工作費用、何時能完成，以及由誰核准。\n\n您提供了價格和日期。\n\n漏掉的是人名。\n\n我們發布的範例顯示，模組會指出尚未回答的問題。我們沒有用真實郵件測試，因此寄出前，請對照原始郵件檢查重要回覆。"
+      "h": "00194a38c1e4",
+      "t": "**「Unanswered questions」模組是用來找出草稿中遺漏的內容。** 假設有人詢問工作費用、何時能完成，以及由誰核准。\n\n您提供了價格和日期，卻漏了回答負責人姓名。我們公開的範例顯示，模組會指出這個尚未回答的問題。\n\n我們尚未在真實郵件中測試過，因此寄出重要回覆前，請對照原始內容檢查。"
     },
     "rev:mail:story:missed-questions.img[0].alt": {
       "h": "c81159ba8829",
@@ -189,8 +189,8 @@
       "t": "我可以在清單旁閱讀郵件嗎？"
     },
     "rev:mail:story:reading-pane.body": {
-      "h": "b4a4c3eda658",
-      "t": "**可以，而且 Gmail 本身就有這項功能。** 如果您只需要閱讀窗格，請在 Gmail 收件匣設定中開啟它。\n\n在我們發布的範例中，選用的 Split Reading Pane 模組會讓 Agent-Native Mail 的收件匣顯示在左側，並在右側開啟對話。清單中的寄件者和主旨會以兩行簡短文字顯示。\n\n我們尚未試用這個模組。"
+      "h": "8c5436908ee9",
+      "t": "**可以，而且 Gmail 已經支援這項功能。** 如果您只需要這個功能，可以在 Gmail 的收件匣設定中開啟閱讀窗格。\n\n選用的「Split Reading Pane」模組會將收件匣留在左側，並在右側開啟對話。清單中的寄件者和主旨各占一行短文字；我們尚未試用這個模組。"
     },
     "rev:mail:story:reading-pane.img[0].alt": {
       "h": "9d304311e419",
@@ -267,6 +267,66 @@
     "rev:mail:qa[5][2]": {
       "h": "31cdd64dcf8c",
       "t": "Agent-Native Mail"
+    },
+    "rev:mail:note:accounts": {
+      "h": "ad54038895af",
+      "t": "Gmail 手機應用程式有「所有收件匣」檢視。在電腦上，您需要在帳戶之間切換。Agent-Native Mail 可將多個 Gmail 帳戶合併到同一個收件匣。"
+    },
+    "rev:mail:note:search-mail": {
+      "h": "677e2af11289",
+      "t": "Gmail 可依寄件者、主旨和郵件內容中的文字搜尋。Agent-Native Mail 則能用一次搜尋查詢，搜尋所有已連結的收件匣。"
+    },
+    "rev:mail:note:attach-files": {
+      "h": "2bc6ccb827be",
+      "t": "在 Gmail 中，撰寫郵件時可以附加檔案，也可以下載收到的附件。Agent-Native Mail 可在撰寫郵件時附加檔案，也能讓您下載收到的附件。"
+    },
+    "rev:mail:note:reading-pane": {
+      "h": "cc1ff97677bf",
+      "t": "在 Gmail 中，請到收件匣設定開啟閱讀窗格。Agent-Native Mail 則有「Split Reading Pane」模組。公開圖片展示了這項功能，但我們尚未試用。"
+    },
+    "rev:mail:note:labels": {
+      "h": "03feababa831",
+      "t": "Agent-Native Mail 會保留您的 Gmail 標籤，也會新增自己的標籤，每個標籤都有專屬分頁。"
+    },
+    "rev:mail:note:tabs": {
+      "h": "62cacb019630",
+      "t": "Gmail 有「促銷內容」和「社交網路」等預設分頁。Agent-Native Mail 則有「Add Split」按鈕，可讓您建立自己的分頁。"
+    },
+    "rev:mail:note:rules": {
+      "h": "230751cb3f23",
+      "t": "Gmail 使用篩選器。Agent-Native Mail 可依照您用一般文字描述的規則整理郵件，包括加上標籤和封存。"
+    },
+    "rev:mail:note:snooze": {
+      "h": "7417d234352a",
+      "t": "Agent-Native Mail 可將郵件延後到您指定的時間再顯示。"
+    },
+    "rev:mail:note:send-later": {
+      "h": "650cd0bac26f",
+      "t": "Agent-Native Mail 可在您指定的時間稍後寄出郵件。"
+    },
+    "rev:mail:note:offline": {
+      "h": "98d101b7bd26",
+      "t": "在 Chrome 中開啟離線功能後，Gmail 就能離線使用。Agent-Native Mail 需要網路連線。我們沒有找到它的離線模式。"
+    },
+    "rev:mail:note:summaries": {
+      "h": "09e19c9fac61",
+      "t": "開啟智慧功能後，Gmail 可免費用支援的語言摘要長篇對話。Agent-Native Mail 則會在您提出要求時摘要對話。"
+    },
+    "rev:mail:note:shortcuts": {
+      "h": "8fffca16a122",
+      "t": "Gmail 的許多快捷鍵預設為關閉，您需要在「Settings」中開啟。在 Agent-Native Mail 中，按 j 和 k 或方向鍵即可瀏覽對話。"
+    },
+    "rev:mail:note:share": {
+      "h": "a87fbf608af3",
+      "t": "Agent-Native Mail 可複製對話連結。"
+    },
+    "rev:mail:note:phone": {
+      "h": "bd929d5aea4f",
+      "t": "Gmail 有 Android 和 iPhone 專用應用程式。Agent-Native Mail 沒有自己的手機應用程式。"
+    },
+    "rev:mail:note:address": {
+      "h": "a75adc9fb25f",
+      "t": "我們的 Mail 頁面表示，您可以繼續使用自己的 Gmail 帳戶。"
     },
     "orig:gmail:plans": {
       "h": "d1ad841e7c71",

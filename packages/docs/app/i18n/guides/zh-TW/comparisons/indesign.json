@@ -233,8 +233,8 @@
       "t": "DesignCraft 0.22.0 顯示兩欄田野筆記版面，頁面旁開著段落樣式面板"
     },
     "alt:indesign:app:designcraft.rev.intro": {
-      "h": "b13bb5510caf",
-      "t": "如果您習慣使用 InDesign，就會認得文字框和段落樣式。按下 Get 會安裝網頁版應用程式；我們試過 IDML，但尚未測試 .indd 檔案。"
+      "h": "7fb1b2c82f2d",
+      "t": "如果您熟悉 InDesign，會認得文字框和段落樣式。在此提供的版本中，我們試用了 IDML，但尚未開啟 .indd 檔案。"
     },
     "alt:indesign:app:designcraft.rev.good[0]": {
       "h": "2402d472be1e",
@@ -273,16 +273,16 @@
       "t": "插入圖片和文字時，應用程式會開始凍結，移動方塊根本不可能。"
     },
     "alt:indesign:app:designcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub，2026（不計入數目）"
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     },
     "alt:indesign:app:designcraft.rev.q[2].text": {
       "h": "193eb2a031c2",
       "t": "我的筆記型電腦跑 Debian 13，字型管理員仍用 FontBase。在 Craft Design 裡我看不到任何已安裝字型，但在 Vector 和 Photo 裡看得到。"
     },
     "alt:indesign:app:designcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub，2026（不計入數目）"
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     },
     "alt:indesign:app:designcraft.rev.qa[0].q": {
       "h": "e08619b02065",
@@ -393,8 +393,8 @@
       "t": "只有它自己的 .sla 格式"
     },
     "alt:indesign:compat.table.row[1].c[3]": {
-      "h": "7cbf25292700",
-      "t": "20 個 IDML 版面中，有 15 個使用錯誤字型，即使那些字型已安裝；4 個圖形變紅，1 個開啟後一片空白。總共有 19 個需要修復或是空白。"
+      "h": "c076e9cc18f1",
+      "t": "20 個 IDML 版面中，**19 個需要修復或開啟後是空白的**。其中 15 個即使已安裝正確字型，仍使用了錯誤字型；4 個形狀變成紅色，另有 1 個開啟後是空白的。"
     },
     "alt:indesign:cred[0].text": {
       "h": "43bb5e77333d",

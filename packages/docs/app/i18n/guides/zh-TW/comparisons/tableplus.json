@@ -37,12 +37,12 @@
       "t": "**TablePlus 最適合快速編輯和查看即時圖表，介面也最整潔**，不過免費版最多只能開兩個分頁、兩個視窗，並使用兩個進階篩選器。"
     },
     "alt:tableplus:orig.rev.good[0]": {
-      "h": "06305fb34570",
-      "t": "**小修不用任何 SQL。**在表格中改儲存格，TablePlus 會把它標示出來直到你提交。它的指南也說明如何先檢查 SQL。"
+      "h": "6b97054346f7",
+      "t": "**小幅修改不需要寫任何 SQL。**在表格中修改儲存格後，TablePlus 會在你提交前將它反白標示；TablePlus 也表示，你可以先檢查 SQL。"
     },
     "alt:tableplus:orig.rev.good[1]": {
-      "h": "e1540e223360",
-      "t": "**你可以把結果變成圖表。**在 Mac 上，TablePlus 能直接在應用程式中把查詢結果畫成圖，它的指南也說明如何把圖表和表格放在即時儀表板上。"
+      "h": "a52b3a4f7260",
+      "t": "**查詢結果可以轉成圖表。**在 Mac 上，TablePlus 可以直接在 App 中將查詢結果繪製成圖表；TablePlus 也表示，你可以在即時儀表板中合併圖表和表格。"
     },
     "alt:tableplus:orig.rev.good[2]": {
       "h": "57bf3b329b58",
@@ -153,24 +153,32 @@
       "t": "DBeaver Community 是免費的開放原始碼選擇，適合**一起開啟相關查詢和資料表**。如果資料表清單看起來太擁擠，DBeaver 建議使用 Simple view。"
     },
     "alt:tableplus:app:dbeaver.slides[0].alt": {
-      "h": "2f3552a6d774",
-      "t": "DBeaver 中同樣的航空營收查詢及其結果。"
+      "h": "303db7330aa7",
+      "t": "DBeaver 中的虛構渡輪資料表。查詢會保留 bikes_left 欄中數值為 3 或以上的資料列。另一個查詢會顯示所有渡輪。"
+    },
+    "alt:tableplus:app:dbeaver.slides[0].clip.alt": {
+      "h": "303db7330aa7",
+      "t": "DBeaver 中的虛構渡輪資料表。查詢會保留 bikes_left 欄中數值為 3 或以上的資料列。另一個查詢會顯示所有渡輪。"
     },
     "alt:tableplus:app:dbeaver.slides[1].alt": {
-      "h": "9fcdf009850a",
-      "t": "DBeaver 中以圖表畫出的航空資料庫。"
+      "h": "2f3552a6d774",
+      "t": "DBeaver 中相同的航空公司營收查詢及其結果。"
     },
     "alt:tableplus:app:dbeaver.slides[2].alt": {
-      "h": "7fef52dee7ce",
-      "t": "DBeaver 表格編輯器中標示出來的已變更航班狀態。"
+      "h": "9fcdf009850a",
+      "t": "在 DBeaver 中以圖表呈現的航空公司資料庫。"
     },
     "alt:tableplus:app:dbeaver.slides[3].alt": {
-      "h": "b2f6be2e463d",
-      "t": "DBeaver 中顯示待處理變更的 SQL 視窗。"
+      "h": "7fef52dee7ce",
+      "t": "在 DBeaver 的表格編輯器中反白標示的航班狀態變更。"
     },
     "alt:tableplus:app:dbeaver.slides[4].alt": {
+      "h": "b2f6be2e463d",
+      "t": "DBeaver 中顯示待處理變更 SQL 的視窗。"
+    },
+    "alt:tableplus:app:dbeaver.slides[5].alt": {
       "h": "92b9c0aebd29",
-      "t": "DBeaver 中以樹狀呈現並帶有成本的查詢計畫。"
+      "t": "DBeaver 中以樹狀結構顯示的查詢計畫，每個步驟都列有成本。"
     },
     "alt:tableplus:app:dbeaver.rev.intro": {
       "h": "efed7f401978",
@@ -181,16 +189,16 @@
       "t": "**你可以讓相關工作保持開啟。**把聯結兩側的表格留在各自的分頁，同時在第三個分頁檢查結果。"
     },
     "alt:tableplus:app:dbeaver.rev.good[1]": {
-      "h": "2d786002a3f5",
-      "t": "**你可以逐步追蹤 PostgreSQL 查詢。**DBeaver 把計畫顯示為樹狀，每一步旁邊都有估計成本。它的指南把 SQL Server 計畫列為付費功能。"
+      "h": "ef851d607954",
+      "t": "**你可以逐步檢視 PostgreSQL 查詢。**DBeaver 會以樹狀結構顯示計畫，並在每個步驟旁標出預估成本；不過，檢視 SQL Server 計畫需要付費版。"
     },
     "alt:tableplus:app:dbeaver.rev.good[2]": {
-      "h": "2860d69acf15",
-      "t": "**你仍然能檢查你的編輯。**與 TablePlus 一樣，已變更的儲存格會保持標示。DBeaver 會讓你在存檔前讀 SQL。"
+      "h": "a37dce83d11d",
+      "t": "**你仍然可以檢查自己的修改。**和 TablePlus 一樣，修改過的儲存格會維持反白標示，DBeaver 也讓你在儲存前查看 SQL。"
     },
     "alt:tableplus:app:dbeaver.rev.bad[0]": {
-      "h": "04be33289753",
-      "t": "**要導覽的東西更多了。**你可能得展開樹狀的好幾個分支才能找到一張表。DBeaver 的指南建議用簡單檢視，取得較短的清單。"
+      "h": "bc4817c7ba7b",
+      "t": "**需要瀏覽的項目比較多。**你可能得展開樹狀結構中的好幾個分支才能找到資料表，不過 DBeaver 建議使用 Simple view，縮短清單。"
     },
     "alt:tableplus:app:dbeaver.rev.bad[1]": {
       "h": "ec0f9ec68fd9",
@@ -253,8 +261,8 @@
       "t": "你能讓 DBeaver 比較不雜亂嗎？"
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].a": {
-      "h": "2e7fc03b82f9",
-      "t": "**可以，不過畫面不會像 TablePlus 那麼簡潔。**DBeaver 的指南建議使用 Simple view，縮短每個連線的資料庫樹狀清單。您也可以個別隱藏工具列按鈕。"
+      "h": "86cf8bb35d2d",
+      "t": "**可以，不過介面不會像 TablePlus 那麼精簡。** DBeaver 建議使用 Simple view 來縮短資料庫樹狀清單，您也可以個別隱藏工具列按鈕。"
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].sources[0]": {
       "h": "4bb9047b0474",
@@ -297,8 +305,8 @@
       "t": "**如果您需要在工作時免費使用 MongoDB 或 Redis，DbGate Community 是合適的選擇**；不過結果圖表和資料庫比較功能需要額外付費，也沒有即時儀表板。"
     },
     "alt:tableplus:app:dbgate.rev.good[0]": {
-      "h": "4533683e4d91",
-      "t": "**MongoDB 和 Redis 是免費的。**DbGate 在支援資料庫中列出 MongoDB、Redis、Firebird 和 DuckDB，沒有 Premium 標記，所以 MongoDB 和 Redis 在這裡是免費的，而 DBeaver 把它們留給付費版。"
+      "h": "637bbfcb9987",
+      "t": "**MongoDB 和 Redis 都能免費使用。** DbGate 免費版包含 MongoDB、Redis、Firebird 和 DuckDB；DBeaver 則將 MongoDB 和 Redis 保留給付費方案。"
     },
     "alt:tableplus:app:dbgate.rev.good[1]": {
       "h": "2d0791877216",
@@ -325,8 +333,8 @@
       "t": "免費 DbGate 省略了什麼？"
     },
     "alt:tableplus:app:dbgate.rev.qa[0].a": {
-      "h": "a9a31c626367",
-      "t": "**圖表、即時儀表板和資料庫比對。**DbGate Community 採用 GPL-3.0，製作者表示任何用途都免費，但結果圖表、資料庫比對和 AI 助理需要 Premium，而且 DbGate 沒有即時儀表板。TablePlus 在圖表上仍保持領先。"
+      "h": "fe1ef235f9c4",
+      "t": "**圖表、即時儀表板和資料庫比較。** DbGate Community 採用 GPL-3.0 授權，可免費用於任何用途；但結果圖表、資料庫比較和 AI 助理需要 Premium，且沒有即時儀表板。"
     },
     "alt:tableplus:app:dbgate.rev.qa[0].sources[0]": {
       "h": "449f726d13cd",
@@ -385,8 +393,8 @@
       "t": "DBeaver 關於匯入連線的說明"
     },
     "alt:tableplus:compat.table.takeaway": {
-      "h": "ccbe76fe5840",
-      "t": "請準備重新設定你的連線。你的資料留在資料庫裡。"
+      "h": "262579d43320",
+      "t": "**請預留時間重新設定連線。** 您的資料仍會留在資料庫中。"
     },
     "alt:tableplus:compat.table.caption": {
       "h": "1b622a545e60",
@@ -661,12 +669,12 @@
       "t": "**如果您需要即時儀表板，就繼續使用 TablePlus。**兩款免費替代方案都能預覽編輯內容，但圖表功能需要付費。"
     },
     "cmp:tableplus:takeaway": {
-      "h": "b2de72038036",
-      "t": "如果免費版 TablePlus 的兩個分頁已不敷使用，DBeaver Community 和 DbGate Community 都能讓您免費同時開啟兩個資料表和一個查詢。若需要更多進階功能，請改用 DBeaver。\n\n**如果您想在一個應用程式中使用 MongoDB、Redis 和免費圖表，而且不需要 iPhone 應用程式或即時儀表板，請改用 DbGate。**\n\n如果您已付費且用得順手，或正在使用它的 iPhone 應用程式或仰賴它的儀表板，就繼續使用 TablePlus。"
+      "h": "bfae99b378ea",
+      "t": "**如果免費版 TablePlus 的兩個分頁已不敷使用，**而且您想要最完整的功能，包括 PostgreSQL 視覺化查詢計畫，請改用 DBeaver。\n\n**如果您想在同一個應用程式中使用 MongoDB、Redis 和免費圖表，**而且不需要 iPhone App 或即時儀表板，請改用 DbGate。\n\n**如果您已經付費，而且用得順手，**或是會使用它的 iPhone App 或仰賴即時儀表板，就繼續使用 TablePlus。"
     },
     "cmp:tableplus:method": {
-      "h": "4a2958369d36",
-      "t": "DBeaver Community 中，DBeaver 付費版才有的每個功能各得半分。"
+      "h": "89f6bc1702d4",
+      "t": "DBeaver 的每項付費版專屬功能，會讓 DBeaver Community 得半分。尚未測試的功能、價格、授權和支援的資料庫資訊，均取自各應用程式的說明文件、價格頁面和公開原始碼（包括 DbGate 7.4.0）。"
     },
     "cmp:tableplus:row:browse-tables.note": {
       "h": "8d953380e58f",
@@ -921,8 +929,8 @@
       "t": "哪些人適合繼續使用 TablePlus？"
     },
     "cmp:tableplus:qa[5][1]": {
-      "h": "d3bd15e67032",
-      "t": "**如果您已經付費，而且用得順手，就繼續使用。**一次購買的桌面版授權不會到期。如果您仰賴即時看板，也可以繼續使用。如果您捨不得的是 iPhone app，TablePro 有免費版。若您覺得兩個分頁就夠用，免費版也能讓您一直免費使用。"
+      "h": "e089f085acef",
+      "t": "**如果您已經付費，而且用得順手，**或是仰賴即時儀表板，就繼續使用。桌面版一次性授權不會到期，而且兩個分頁可以一直免費使用。\n\n如果您會想念的是 iPhone App，TablePro 也有免費版本。"
     },
     "cmp:tableplus:qa[5][2]": {
       "h": "c8fb24b166c3",

@@ -177,16 +177,16 @@
       "t": "WordCraft 適合需要編號圖表、註腳和參考書目的報告。Get 會安裝網頁版編輯器，我們能儲存 Word 檔案，卻無法匯出 PDF。"
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
-      "h": "cd1e2a6a2817",
-      "t": "**不用付費就得到 Word 的頁面工具。**它的文件列出編號說明、圖清單和可從任意數字重啟的條款。那正是人們離開 Docs 去追求的收尾工作類型。"
+      "h": "1658fbc91e03",
+      "t": "**您可以自動為圖表和條款編號。** WordCraft 可依照已編號的圖說建立圖表目錄，也能從您指定的數字重新開始條款編號。"
     },
     "alt:google-docs:app:wordcraft.rev.good[1]": {
       "h": "385760a20dd7",
       "t": "**你可以自己審閱草稿。**WordCraft 以不同顏色顯示追蹤編輯，並把留言放在邊距。每輪編輯存一份獨立副本。"
     },
     "alt:google-docs:app:wordcraft.rev.good[2]": {
-      "h": "ee40d36bf1ba",
-      "t": "**你可以建立參考書目。**WordCraft 的文件列出含 APA 和 MLA 的引用樣式。它也說明如何使用 Zotero 函式庫。"
+      "h": "f583e7567ff5",
+      "t": "**您可以使用 Zotero 資料庫建立參考書目。** WordCraft 列出 APA 和 MLA 等引用格式。"
     },
     "alt:google-docs:app:wordcraft.rev.bad[0]": {
       "h": "ea06453819b3",
@@ -601,8 +601,8 @@
       "t": "逐一接受或拒絕"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "c702ae7f19ae",
-      "t": "網頁版將一份短文件儲存為 .docx，但**我們嘗試將同一份文件匯出為 PDF 時，沒有任何反應**。"
+      "h": "d24b92a753da",
+      "t": "在網頁編輯器中儲存了簡短文件為 .docx，但**匯出 PDF 時沒有產生檔案**。"
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",

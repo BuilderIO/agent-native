@@ -472,6 +472,58 @@
       "h": "8bdfbd742036",
       "t": "GitHub，2026"
     },
+    "rev:pdfcraft:note:fill-forms": {
+      "h": "cefc18710e6f",
+      "t": "PdfCraft 的命令列工具保留了三種常見格式的表單答案。它只部分支援某些政府使用的較舊表單格式。在 Acrobat Pro 中，儲存並重新開啟後，同一份表單中的文字、核取方塊和清單選項仍可編輯。"
+    },
+    "rev:pdfcraft:note:edit-text": {
+      "h": "820f24996fe9",
+      "t": "PdfCraft 的命令列工具替換了一個字，但其中一頁的項目符號和縮排跑掉了。它拒絕編輯已簽署的檔案。開發者提醒，文字編輯功能有限。在 Acrobat Pro 中，修改一個字後重新開啟，換行位置仍維持不變。我們沒有測試欄、表格或掃描檔。"
+    },
+    "rev:pdfcraft:note:review-comments": {
+      "h": "f47430769771",
+      "t": "使用 PdfCraft 的命令列工具新增的註解和螢光標記，也能在另一款 PDF 閱讀器中看到。"
+    },
+    "rev:pdfcraft:note:organize-pages": {
+      "h": "8ad6486fb29b",
+      "t": "PdfCraft 會在儲存時套用頁面變更。網頁編輯器會下載一份副本。命令列工具會覆寫原始檔案，除非您指定新的檔名。"
+    },
+    "rev:pdfcraft:note:combine-pdfs": {
+      "h": "97c840dbaa9b",
+      "t": "PdfCraft 的命令列工具會為每個檔案建立自己的書籤，並保留原有書籤。"
+    },
+    "rev:pdfcraft:note:searchable-scans": {
+      "h": "c0e24fc720f8",
+      "t": "PdfCraft 可讀取您電腦中的單一 PDF，或多個選取的 PDF。"
+    },
+    "rev:pdfcraft:note:word-export": {
+      "h": "36e3bcd04b5a",
+      "t": "從 PdfCraft 匯出後，請預期需要在 Word 中調整版面。在 Acrobat Pro 中，我們匯出一份簡單的兩頁文件，文字仍可編輯，換行和編號清單也都保留下來。粗體標題移到了頁首，並加上自動頁碼。文件中沒有欄、表格、圖片或掃描內容。"
+    },
+    "rev:pdfcraft:note:direct-scanning": {
+      "h": "f1eb4e54e686",
+      "t": "請先在其他應用程式中掃描，再用 PdfCraft 開啟 PDF。"
+    },
+    "rev:pdfcraft:note:ocr-corrections": {
+      "h": "a3ed9990147e",
+      "t": "Acrobat 會標示它無法確定的文字。PdfCraft 只有在您安裝免費的文字辨識工具 Tesseract 後，才會標示這些文字。"
+    },
+    "rev:pdfcraft:note:compare-versions": {
+      "h": "d1f6fc1f0d19",
+      "t": "PdfCraft 會並排顯示兩個版本，但會把圖片、註解和格式變更合併顯示。"
+    },
+    "rev:pdfcraft:note:accented-text-recognition": {
+      "h": "4faefec9e133",
+      "t": "PdfCraft 內建的閱讀器會漏掉重音符號，因此請檢查 José 這類姓名。安裝免費的文字辨識工具 Tesseract 後，即可支援更多語言。"
+    },
+    "rev:pdfcraft:note:permanent-redaction": {
+      "h": "b3387ae161b3",
+      "t": "請避免用 PdfCraft 處理掃描檔、照片和敏感資訊。畫面上看不見的字雖然消失了，但 Mac 應用程式也刪除了文字後方的照片。命令列工具則將文字留在隱藏的圖片描述中。Acrobat 會保留照片。開啟清理功能後，隱藏文字會被移除，但大多數頁面會變成無法選取文字的圖片。關閉清理功能時，隱藏文字仍會保留。"
+    },
+    "rev:pdfcraft:note:trusted-timestamps": {
+      "h": "a7d10919ffe7",
+      "t": "PdfCraft 無法要求時間戳記伺服器驗證您的簽署時間。"
+    },
     "rev:pdfcraft:note:sign-documents": {
       "h": "3ab84350d519",
       "t": "PdfCraft 支援在 Mac 上透過命令列使用輸入文字和憑證簽名。開發者也列出手繪簽名功能。"

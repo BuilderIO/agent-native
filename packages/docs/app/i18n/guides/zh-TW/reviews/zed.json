@@ -644,6 +644,10 @@
       "h": "66b741d391db",
       "t": "兩個編輯器都能透過 Ollama 之類的工具，使用在您自己電腦上執行的模型。"
     },
+    "rev:zed:note:open-source": {
+      "h": "384c4e9dd500",
+      "t": "Zed 完全開源。VS Code 的核心是開源的，但從 Microsoft 下載的應用程式還加入了專有部分。"
+    },
     "rev:zed:note:ai-off": {
       "h": "a76b6c3cf849",
       "t": "在任一編輯器中，只要調整一項設定，就能隱藏內建 AI 工具。"

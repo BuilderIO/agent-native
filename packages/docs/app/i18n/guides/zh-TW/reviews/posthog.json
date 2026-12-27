@@ -356,6 +356,42 @@
       "h": "6c28bd25fb65",
       "t": "Hacker News，2023"
     },
+    "rev:posthog:note:event-charts": {
+      "h": "367b8654bfad",
+      "t": "Amplitude 和 PostHog 都能繪製事件發生頻率的時間趨勢圖，並依屬性分類。Amplitude 免費方案最多可儲存十張圖表。"
+    },
+    "rev:posthog:note:dashboards": {
+      "h": "2fb1bca3bbfa",
+      "t": "Amplitude 和 PostHog 都能將多張圖表放在同一頁，供您與團隊成員分享。在 Amplitude 中，沒有帳戶的人若要使用公開連結，必須訂閱 Startups、Growth 或 Enterprise 方案。"
+    },
+    "rev:posthog:note:conversion-funnels": {
+      "h": "381f1548a3c7",
+      "t": "比較比例前，請先確認步驟順序和時間範圍一致。"
+    },
+    "rev:posthog:note:retention-windows": {
+      "h": "a282f23f707f",
+      "t": "Amplitude 和 PostHog 都有留存率圖表。"
+    },
+    "rev:posthog:note:export-data": {
+      "h": "9ccff5256072",
+      "t": "Amplitude 和 PostHog 都能將圖表數據匯出為 CSV 檔案。"
+    },
+    "rev:posthog:note:user-paths": {
+      "h": "b648f4f336ae",
+      "t": "Amplitude 將這項功能稱為 Journeys。PostHog 免費方案提供基本路徑分析。進階路徑功能，例如合併相似頁面，需要付費方案。"
+    },
+    "rev:posthog:note:session-replay": {
+      "h": "896ce8b91572",
+      "t": "如果您尚未開啟錄影，這裡的應用程式都無法重播之前的造訪記錄。"
+    },
+    "rev:posthog:note:feature-flags": {
+      "h": "e748f6df5688",
+      "t": "Amplitude 和 PostHog 的免費方案都包含功能旗標。"
+    },
+    "rev:posthog:note:replay-masking": {
+      "h": "7f5511f36779",
+      "t": "記錄表單前，請分開檢查文字和表單欄位。PostHog 和 Amplitude 預設都會遮蔽使用者在表單中輸入的內容，但頁面上的其他文字仍可能顯示。"
+    },
     "rev:posthog:note:behavioral-cohorts": {
       "h": "6037a0223dde",
       "t": "Amplitude 的免費方案不包含已儲存的行為分析客群。Plus 方案包含 20 個。"
@@ -363,6 +399,10 @@
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",
       "t": "Amplitude 會在錄影中顯示錯誤，也能將錯誤製作成圖表。PostHog 還會將錯誤整理成問題，供您指派和解決。"
+    },
+    "rev:posthog:note:user-activity": {
+      "h": "065220b7dd90",
+      "t": "兩者都會開啟個別使用者的資料並列出他們的事件。Amplitude 會依工作階段分組，並按時間由新到舊排列。PostHog 也能搜尋和篩選事件。"
     },
     "rev:posthog:note:source-code": {
       "h": "47cc073dbfe0",

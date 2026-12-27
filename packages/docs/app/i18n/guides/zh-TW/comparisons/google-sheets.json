@@ -145,24 +145,24 @@
       "t": "GridCraft 網頁版中的樞紐分析表，顯示四個地區的虛構銷售資料。將 Month 從 Rows 移到 Columns，長清單就會變成每個月份各佔一欄的小表格，接著再把 Month 移回原處。"
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "b98c614d3fcc",
-      "t": "銷售清單或預算表可以做成獨立檔案。使用前，請檢查依賴 Google 公式計算的總數是否正確。"
+      "h": "24baa51ef261",
+      "t": "**請檢查依賴 Google 公式的計算結果。** 以下公式測試結果適用於 GridCraft 命令列工具，以及以 Google Sheets 下載檔建立的活頁簿。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
       "t": "**檔案由您自行保管。**它們是存在自己電腦上的一般 Excel 檔案，您可以複製、備份，或用 Excel 開啟，不必受帳戶限制。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[1]": {
-      "h": "0a300a07e9bd",
-      "t": "**簡單公式可能仍能正常運作。**我們以 Google Sheets 下載的檔案為範本測試，GridCraft 的命令列工具能正確重新計算 SUM 和只有一個條件的 FILTER。"
+      "h": "252b7c8c8083",
+      "t": "**簡單的總和仍能正確更新。** SUM 和只有一個條件的 FILTER 都能正確重新計算。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[2]": {
       "h": "21cc5baf8390",
       "t": "**您可以依地區或月份彙整銷售額。**GridCraft 獨立版 Mac 應用程式的樞紐分析表總數與 Excel 相同。"
     },
     "alt:google-sheets:app:gridcraft.rev.bad[0]": {
-      "h": "b76951fc07dc",
-      "t": "**總數看起來正確，結果仍可能有誤。**GridCraft 的命令列工具沒有警告就沿用舊的 QUERY 結果，並且算錯了含兩個條件的 FILTER 總數。"
+      "h": "97d2c6da0916",
+      "t": "**總和看起來正確，結果仍可能有誤。** QUERY 沒有提示就保留了舊結果，而有兩個條件的 FILTER 算出了錯誤的總和。"
     },
     "alt:google-sheets:app:gridcraft.rev.bad[1]": {
       "h": "12fe87781ebc",
@@ -193,8 +193,8 @@
       "t": "Google 公式還會更新嗎？"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "58cb0ad10281",
-      "t": "**需要持續更新的公式請改寫。**GridCraft 的命令列工具在數值變更後仍沿用舊的 QUERY 結果，而 GridCraft 表示 IMPORTRANGE 也會有相同情況。\n\n**FILTER 和 SORT 也請檢查。**使用兩個條件篩選時，總數算錯；由高到低排序時則出現錯誤。"
+      "h": "a112ae112214",
+      "t": "**需要即時更新的公式請改寫。** GridCraft 命令列工具在數值變更後仍保留 QUERY 的舊結果。GridCraft 提醒，IMPORTRANGE 也可能有相同問題。\n\n也請檢查 FILTER 和 SORT。使用兩個條件篩選時，總和有誤；由高到低排序則出現錯誤。"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",

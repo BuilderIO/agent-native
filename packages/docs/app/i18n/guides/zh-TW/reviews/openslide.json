@@ -328,6 +328,22 @@
       "h": "059b5760536b",
       "t": "GitHub，2026，談轉場和動畫"
     },
+    "rev:openslide:note:pictures-and-charts": {
+      "h": "01968992bd0f",
+      "t": "在 Mac 版 PowerPoint 中，我們加入了一張圖片和一個數字變更時會更新的圖表。Open Slide 的終端機版本可以加入圖片，但 Agent-Native 版本已關閉圖片插入功能。圖表需要撰寫程式碼。"
+    },
+    "rev:openslide:note:themes": {
+      "h": "3adbf43a992f",
+      "t": "PowerPoint 的佈景主題和投影片母片可設定色彩、字型和版面配置。在 Open Slide 的終端機版本中，代理程式可以將指定佈景主題的字型和色彩套用到整份簡報。"
+    },
+    "rev:openslide:note:shapes": {
+      "h": "3d23ccaa31f6",
+      "t": "PowerPoint 可讓您在圖案內輸入文字，並控制圖案的對齊方式和順序。Open Slide 可對齊並堆疊矩形、圓角矩形、橢圓形和線條。我們無法確認是否能在圖案內輸入文字。"
+    },
+    "rev:openslide:note:tables": {
+      "h": "612bb79aef77",
+      "t": "PowerPoint 可插入可編輯的表格。Open Slide 沒有新增表格的按鈕，但您或程式設計代理程式可以在投影片程式碼中撰寫表格。"
+    },
     "rev:openslide:note:editable-pptx-files": {
       "h": "6b558a6914f2",
       "t": "我們在 Open Slide 的程式碼中沒有找到 PowerPoint 匯入功能，不過版本資訊提到可以匯出可編輯的 PowerPoint 檔案。"

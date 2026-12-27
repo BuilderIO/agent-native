@@ -13,8 +13,8 @@
       "t": "Loom 可以錄製螢幕和攝影機，**儲存影片並提供分享連結**。"
     },
     "alt:loom:orig.rev.intro": {
-      "h": "431e5deacf97",
-      "t": "Loom 能讓您透過螢幕錄影向他人說明變更。他們可以在方便的時候觀看，並在想留言的確切時間點留下評論。"
+      "h": "b56c02939a35",
+      "t": "Loom 讓您透過螢幕向別人說明變更。**停止錄製時傳送連結**，對方就能在想留言的確切時間點加上評論。"
     },
     "alt:loom:orig.rev.good[0]": {
       "h": "4a708fb22bf9",
@@ -85,16 +85,16 @@
       "t": "Cap 編輯器畫面，正在錄製某個市集的網頁；左側是工具，右側是樣式設定，下方是時間軸"
     },
     "alt:loom:app:cap.rev.intro": {
-      "h": "634275d9b14d",
-      "t": "Cap 讓您每次錄影時都能選擇模式。Studio Mode 會將影片留在電腦上，直到您匯出或分享；Instant Mode 則會在錄影時同步上傳，因此錄完就能分享連結。"
+      "h": "f375e5824223",
+      "t": "**Cap 會在每次錄製時讓您選擇模式。** Studio Mode 會將影片留在您的電腦上，直到您匯出或分享；Instant Mode 則會邊錄邊上傳，停止時就能取得連結。"
     },
     "alt:loom:app:cap.rev.good[0]": {
       "h": "e3effcfd2595",
       "t": "**免費修剪和整理影片。**免費的 Studio 編輯器包含修剪、分割、模糊遮罩和清除填充詞功能。Cap 表示，本機錄影沒有時間限制。"
     },
     "alt:loom:app:cap.rev.good[1]": {
-      "h": "07e7e0ef6c07",
-      "t": "**大多數電腦都能使用。**有 Mac、Windows 和 Linux 應用程式，也有可從瀏覽器錄影的 Chrome 擴充功能。我們沒有找到可下載的手機應用程式。"
+      "h": "332674822363",
+      "t": "**可在 Mac、Windows、Linux 和 Chrome 上執行。** 我們沒有找到可下載的手機 App。"
     },
     "alt:loom:app:cap.rev.good[2]": {
       "h": "c5b2dd05111a",
@@ -169,8 +169,8 @@
       "t": "Agent-Native Clips 編輯器畫面，時間軸上錄影開頭和結尾部分呈灰色"
     },
     "alt:loom:app:clips.rev.intro": {
-      "h": "c37770e99dd7",
-      "t": "Clips 的用法和 Loom 很像，每段錄影都有自己的頁面，方便觀看和留言。不同之處在於，您需要自行連接儲存空間，因此文件中沒有 25 部影片的上限。"
+      "h": "3b8214dea57b",
+      "t": "**Clips 的使用方式和 Loom 很像**，每段錄影都有自己的頁面，方便大家觀看和留言。您可以連接自己的儲存空間，因此沒有固定的 25 部影片上限。"
     },
     "alt:loom:app:clips.rev.good[0]": {
       "h": "61734300559b",
@@ -188,37 +188,65 @@
       "h": "abfbc5aa4445",
       "t": "**新錄影預設為公開。**任何知道連結的人都能觀看，除非您或管理員變更設定，寄出連結前請先確認。"
     },
+    "alt:loom:app:clips.rev.q[0].text": {
+      "h": "758b2e9efca5",
+      "t": "在 clips.agent-native.com 上，我工作區中的每段影片都無法播放。該工作區使用自備的 S3 儲存空間（工作區 S3_* 金鑰）。"
+    },
+    "alt:loom:app:clips.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
     "alt:loom:app:clips.rev.qa[0].q": {
-      "h": "3db9fc98c1c3",
-      "t": "如何確認自己是否有 Loom 影片的副本？"
+      "h": "67fee0f73d21",
+      "t": "Clips 的剪輯和密碼功能免費嗎？誰看得到新的錄影？"
     },
     "alt:loom:app:clips.rev.qa[0].a": {
-      "h": "5648d83a2b74",
-      "t": "**如果 Clips 編輯器沒有顯示，影片仍會從 Loom 播放。**遇到這種情況，請保留 Loom 裡的原始影片。\n\n我們尚未自行測試匯入。"
+      "h": "699b994f165f",
+      "t": "**開放原始碼中內建剪輯和分享密碼功能，沒有付費方案。** 新錄影預設為公開，複製連結後即可使用，除非您或管理員變更預設設定。"
     },
     "alt:loom:app:clips.rev.qa[0].sources[0]": {
-      "h": "e78fa5ed74e6",
-      "t": "Clips 如何從 Loom 匯入影片"
+      "h": "be754e07453d",
+      "t": "Clips 的剪輯操作"
     },
     "alt:loom:app:clips.rev.qa[0].sources[1]": {
-      "h": "fdd9502d1e3b",
-      "t": "Clips 文件"
+      "h": "ad5a81bebe42",
+      "t": "Clips 的密碼處理方式"
+    },
+    "alt:loom:app:clips.rev.qa[0].sources[2]": {
+      "h": "8d1c7f370388",
+      "t": "Clips 預設的錄影可見度"
     },
     "alt:loom:app:clips.rev.qa[1].q": {
-      "h": "7669e292fa9a",
-      "t": "可以在自己的伺服器上執行 Clips 嗎？"
+      "h": "3db9fc98c1c3",
+      "t": "如何確認自己有 Loom 影片的副本？"
     },
     "alt:loom:app:clips.rev.qa[1].a": {
-      "h": "0f14d0388d8f",
-      "t": "**可以。**Clips 是開放原始碼。\n\n您需要一台伺服器來執行它，並準備儲存錄影的空間。"
+      "h": "5648d83a2b74",
+      "t": "**如果 Clips 編輯器沒有顯示，影片仍會從 Loom 播放。** 這種情況下請保留 Loom 中的原始影片。\n\n我們自己尚未測試匯入功能。"
     },
     "alt:loom:app:clips.rev.qa[1].sources[0]": {
-      "h": "ede4619d81d0",
-      "t": "Agent-Native 的授權條款"
+      "h": "e78fa5ed74e6",
+      "t": "Clips 如何從 Loom 匯入"
     },
     "alt:loom:app:clips.rev.qa[1].sources[1]": {
       "h": "fdd9502d1e3b",
       "t": "Clips 文件"
+    },
+    "alt:loom:app:clips.rev.qa[2].q": {
+      "h": "7669e292fa9a",
+      "t": "可以在自己的伺服器上執行 Clips 嗎？"
+    },
+    "alt:loom:app:clips.rev.qa[2].a": {
+      "h": "0f14d0388d8f",
+      "t": "**可以。** Clips 是開放原始碼。\n\n您需要一台執行 Clips 的伺服器，以及一個存放錄影的地方。"
+    },
+    "alt:loom:app:clips.rev.qa[2].sources[0]": {
+      "h": "ede4619d81d0",
+      "t": "Agent-Native 的授權條款"
+    },
+    "alt:loom:app:clips.rev.qa[2].sources[1]": {
+      "h": "fdd9502d1e3b",
+      "t": "Clips 說明文件"
     },
     "alt:loom:out:cap.action": {
       "h": "413271925b5c",
@@ -237,8 +265,8 @@
       "t": "Cap 的 Loom 搬遷指南"
     },
     "alt:loom:compat.table.takeaway": {
-      "h": "d28d208bb376",
-      "t": "確認副本無誤前，請保留 Loom 中的原始影片。"
+      "h": "768d47253ae0",
+      "t": "**確認副本無誤之前，請保留 Loom 中的原始影片**。"
     },
     "alt:loom:compat.table.caption": {
       "h": "428a621674e1",
@@ -265,8 +293,8 @@
       "t": "您的電腦或 Cap Cloud"
     },
     "alt:loom:compat.table.row[0].c[2]": {
-      "h": "3958dfab8972",
-      "t": "Cap 在 Cap Pro 中提供 Loom 匯入功能，可匯入單支影片或大量遷移影片，並建議您確認每次匯入完成後再停用 Loom。免費方案僅供個人使用。"
+      "h": "6a5a7091b28a",
+      "t": "Cap Pro 提供 Loom 匯入工具，可匯入單支影片或進行大量移轉；Cap 也建議您在確認每次匯入完成前保留 Loom。**免費方案僅供個人使用。**"
     },
     "alt:loom:compat.table.row[1].c[0]": {
       "h": "51e3a01219f2",
@@ -300,9 +328,13 @@
       "h": "1955102a41cf",
       "t": "適合製作課程和教學影片"
     },
+    "cmp:loom:gridIntro": {
+      "h": "547584a3fe39",
+      "t": "**Loom 將儲存空間、手機錄影和逐字稿整合在一起。** Agent-Native Clips 和 Cap 都提供免費的時間軸剪輯功能；不過 Clips 需要您連接自己的儲存空間，而 Cap 的免費方案僅供個人使用。\n\n如果您用手機錄影，請繼續使用 Loom。這兩個免費選項都沒有可下載的手機螢幕錄影工具。"
+    },
     "cmp:loom:takeaway": {
-      "h": "d0ccbb5c6060",
-      "t": "如果您想在自己的電腦上錄影和剪輯，可以試試 Cap。如果 Loom 的 25 部影片上限已不敷使用，或您不想付費剪輯，可以試試 Agent-Native Clips；但它目前仍處於 beta，儲存空間需要自行連接。\n\n**如果您用手機錄影，或希望由 Loom 管理影片，請繼續使用 Loom。**\n\nCap 免費方案僅供個人使用，因此工作錄影需要符合其付費桌面版授權或 Cap Pro 的規定。"
+      "h": "b458d1b696ca",
+      "t": "**如果您想在自己的電腦上錄影和編輯，可以試試 Cap。** 免費方案僅供個人使用，工作錄影需要付費的桌面版授權或 Cap Pro。\n\n**如果您遇到 Loom 的 25 部影片上限，或不想付費使用剪輯功能，可以試試 Agent-Native Clips。** 它目前仍處於 Beta 版，而且需要您自行連接儲存空間。\n\n**如果您用手機錄影，或希望由 Loom 管理影片，請繼續使用 Loom。**"
     },
     "cmp:loom:method": {
       "h": "0907d0ff20fa",
@@ -463,6 +495,18 @@
     "cmp:loom:qa[5][2]": {
       "h": "edbd686195c8",
       "t": "Clips 在手機上的錄影選項"
+    },
+    "cmp:loom:link[0]": {
+      "h": "5bc89c00fc65",
+      "t": "Clips 程式碼中的剪輯操作"
+    },
+    "cmp:loom:link[1]": {
+      "h": "82987e692502",
+      "t": "Clips 的分享密碼處理方式"
+    },
+    "cmp:loom:link[2]": {
+      "h": "8d1c7f370388",
+      "t": "Clips 預設的錄影可見度"
     },
     "gr:alternatives/loom:Agent-Native Clips:Performance.s": {
       "h": "d23e26e34b9e",

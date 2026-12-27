@@ -21,12 +21,12 @@
       "t": "哪些地方會讓您想起 Premiere Pro？"
     },
     "rev:filmcraft:body": {
-      "h": "b678ac2e781e",
-      "t": "**基本的剪輯習慣可以沿用。**來源片段和剪輯內容會像在 Premiere 裡一樣並排顯示在時間軸上方，Q 和 W 等修剪快捷鍵也相同。"
+      "h": "6b7903f64d6c",
+      "t": "**基本剪輯習慣都能沿用。**來源片段和您的編輯內容會並排顯示在時間軸上方，和 Premiere 一樣；修剪片段時用的 Q 和 W 等快捷鍵也相同。片段的效果設定會在來源旁的分頁中開啟，如圖所示。\n\n**找鏡頭不必等太久。**在 Mac App 中，於 HD 剪輯裡跳到另一個時間點不到十分之一秒。我們尚未測量網頁版 Get 安裝項目的速度。"
     },
     "rev:filmcraft:result": {
-      "h": "777f5e57e55e",
-      "t": "**請預留時間重試 4K 匯出。** 使用 4K 片段時，FilmCraft 當掉了兩次：一次是在時間軸上跳轉時，另一次是在匯出快完成時，結果沒有產生檔案。\n\n再試一次都成功了，但別在期限快到時才開始唯一一次匯出。"
+      "h": "81ee074ff09e",
+      "t": "**請預留時間重試 4K 匯出。**使用 4K 片段時，FilmCraft 停止運作兩次：一次是在時間軸上跳轉時，另一次是在匯出結束時，結果沒有產生檔案。重試後都成功了，但別在期限將至時才開始唯一一次匯出。"
     },
     "rev:filmcraft:snag": {
       "h": "b08cdd5f8b4e",
@@ -81,26 +81,34 @@
       "t": "FilmCraft 剪輯工作區，時間軸上顯示 Arctic Norway 旅行影片"
     },
     "rev:filmcraft:slides[0].alt": {
-      "h": "07e19a6aa281",
-      "t": "FilmCraft 色彩控制項正在調整一段虛構的渡輪影片。"
+      "h": "5177af3cbfb4",
+      "t": "FilmCraft 顯示片段的動態設定，旁邊是 Arctic Norway 旅遊影片，下方為影片素材和時間軸"
     },
-    "rev:filmcraft:slides[0].clip.alt": {
-      "h": "07e19a6aa281",
-      "t": "FilmCraft 色彩控制項正在調整一段虛構的渡輪影片。"
-    },
-    "rev:filmcraft:slides[1].alt": {
-      "h": "3e57a138fa6b",
-      "t": "FilmCraft 色彩工具旁是一座結冰的瀑布"
-    },
-    "rev:filmcraft:slides[1].credit.text": {
+    "rev:filmcraft:slides[0].credit.text": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
     },
+    "rev:filmcraft:slides[1].alt": {
+      "h": "fcaa9982435d",
+      "t": "FilmCraft 的 Color Grading 工作區正在調整 Dawn.mp4 山景片段的 Basic Correction Temperature (-55.2)，旁邊顯示即時 RGB Parade 示波器。"
+    },
+    "rev:filmcraft:slides[1].clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "FilmCraft 的 Color Grading 工作區正在調整 Dawn.mp4 山景片段的 Basic Correction Temperature (-55.2)，旁邊顯示即時 RGB Parade 示波器。"
+    },
     "rev:filmcraft:slides[2].alt": {
-      "h": "85349a30a4f4",
-      "t": "FilmCraft 為 Tears of Steel 的場景加上字幕"
+      "h": "3e57a138fa6b",
+      "t": "FilmCraft 的色彩工具旁顯示一座結冰的瀑布"
     },
     "rev:filmcraft:slides[2].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:slides[3].alt": {
+      "h": "85349a30a4f4",
+      "t": "FilmCraft 在《Tears of Steel》的場景上加入字幕"
+    },
+    "rev:filmcraft:slides[3].credit.text": {
       "h": "1e549c5316aa",
       "t": "(CC) Blender Foundation"
     },
@@ -181,8 +189,8 @@
       "t": "我可以把 Premiere Pro 專案帶過來嗎？"
     },
     "rev:filmcraft:compat.body": {
-      "h": "b31e474d7b62",
-      "t": "**請確認每個替換鏡頭的起始位置。**FilmCraft 的 From Bin 指令可能會從片段開頭開始，而不是從剪輯點開始。設定好位置後，Match Frame 就能正確對齊。\n\n**請在原始素材旁另存一份參考影片。**FilmCraft 將剪輯內容儲存為 Final Cut Pro 7 XML 或 AAF 並重新開啟時，有一個標題消失了。\n\nXML 保留了剪輯點、交叉淡化、速度變更、縮放、音樂音量和基本色彩調整。AAF 還會遺失速度變更、縮放和色彩調整。\n\n**如果你從 Kdenlive 轉過來，請檢查標題、轉場和色彩。**在我們試過的那部影片中，素材和音樂都有匯入，但標題不見了，三個轉場也變成了交叉淡化。\n\nKdenlive 原本就沒有匯出色彩調整。"
+      "h": "7cf3ca97cf05",
+      "t": "**請檢查每個替換鏡頭的起始位置。**FilmCraft 的 From Bin 指令可能會讓片段從開頭開始，而不是從剪輯點開始。設定好位置後，Match Frame 就能正確對齊。\n\n**請將參考影片和原始素材一起儲存。**FilmCraft 將剪輯另存為 Final Cut Pro 7 XML 或 AAF 再重新開啟時，有一個標題消失了。XML 保留了剪接、溶接、變速、縮放、音樂音量和基本色彩調整。AAF 也遺失了變速、縮放和色彩調整。\n\n**如果您是從 Kdenlive 轉換，請檢查標題、轉場和色彩。**在我們測試的那部影片中，素材和音樂都有匯入，但標題不見了，三個轉場也變成了交叉淡化。Kdenlive 原本就沒有匯出色彩調整。"
     },
     "rev:filmcraft:compat.evidence": {
       "h": "f45c18b9eaf6",
@@ -281,8 +289,8 @@
       "t": "FilmCraft 能為訪談加上字幕嗎？"
     },
     "rev:filmcraft:story:captions.body": {
-      "h": "5224c3f5b3a8",
-      "t": "**可以，但需要您提供文字。** 您可以自行輸入，或匯入 SRT 檔案。\n\nPremiere Pro 可以轉錄訪談內容，長篇訪談能省下不少打字時間。我們仍然需要修正部分文字。\n\n您的修正內容和時間資訊會一併保留在獨立的 SRT 檔案中。\n\n**變更格式後請檢查字幕設定。** 設定可能會重設為 None，即使預覽畫面仍顯示文字。"
+      "h": "2fe205651f49",
+      "t": "**可以，但文字需要由您提供。**您可以輸入文字或匯入 SRT 檔案，也可以將修改內容和時間另存為新的檔案。\n\nPremiere Pro 可以轉錄訪談內容，長篇訪談能省下不少打字時間。我們仍然需要修正一些文字。\n\n**更換格式後請檢查字幕設定。**設定可能會重設為 None，即使預覽中仍看得到字幕。"
     },
     "rev:filmcraft:story:captions.img[0].alt": {
       "h": "c206ff8cb947",

@@ -476,6 +476,50 @@
       "h": "058c7e8ff5dd",
       "t": "OpenCode 獨立伺服器"
     },
+    "rev:opencode:note:project-instructions": {
+      "h": "8c425f26d863",
+      "t": "Claude Code 會讀取 CLAUDE.md；如果專案中沒有 CLAUDE.md，則會讀取 AGENTS.md。OpenCode 會讀取這兩種檔案；如果資料夾同時有兩者，則會使用 AGENTS.md。"
+    },
+    "rev:opencode:note:permissions": {
+      "h": "2f7da3397026",
+      "t": "規則的套用方式不同。在 OpenCode 中，最後一條符合條件的規則會生效。"
+    },
+    "rev:opencode:note:undo": {
+      "h": "5f8aea7b6fce",
+      "t": "Claude Code 無法復原只被 shell 指令修改的檔案，也無法復原多數由輔助代理程式所做的修改。OpenCode 需要 Git 專案，且會略過被忽略的檔案和超過 2 MB 的新檔案。"
+    },
+    "rev:opencode:note:model-choice": {
+      "h": "7746b746b247",
+      "t": "Claude Code 可透過閘道連接其他模型，但 Anthropic 不支援這種用法。OpenCode 支援 200 多家服務商，也支援在您自己的電腦上執行的模型。"
+    },
+    "rev:opencode:note:skills": {
+      "h": "e637acdc4dac",
+      "t": "OpenCode 也會在您的 .claude 資料夾中尋找技能。"
+    },
+    "rev:opencode:note:helper-agents": {
+      "h": "85051ed77b21",
+      "t": "OpenCode 可為每個輔助代理程式指定不同的模型。"
+    },
+    "rev:opencode:note:scripts-plugins": {
+      "h": "10a313d5b5af",
+      "t": "Claude Code 會透過 hooks 執行您的指令碼。OpenCode 則使用 plugins。"
+    },
+    "rev:opencode:note:scheduled-cloud": {
+      "h": "20dfbd405c75",
+      "t": "雲端排程工作會在您的電腦關機時，於 Anthropic 的基礎架構上執行。桌面排程和 /loop 需要您的電腦保持運作。Anthropic 將雲端工作稱為研究預覽版。在 OpenCode 中，如果您另外設定並維護一台持續運作的 OpenCode 伺服器，排程工作就能在您的電腦關機時執行。"
+    },
+    "rev:opencode:note:phone": {
+      "h": "9a00f7dbbb26",
+      "t": "Claude Code 可透過 Claude 手機應用程式使用。OpenCode 有自己的 iPhone 和 Android 應用程式。"
+    },
+    "rev:opencode:note:mcp": {
+      "h": "df041dece89a",
+      "t": "兩者都能連接 MCP 伺服器，讓代理程式使用額外工具。"
+    },
+    "rev:opencode:note:desktop-app": {
+      "h": "f75e4c2bf7f0",
+      "t": "兩者都有桌面應用程式，讓您也能在終端機以外的地方工作。"
+    },
     "orig:claude-code:plans": {
       "h": "97cec41bb633",
       "t": "Claude Code 隨附於 Claude Pro，每月 $20 或每年 $200；$100 和 $200 方案也包含在內。API 帳戶依使用量付費。資料查核時間：2026 年 12 月。"

@@ -404,6 +404,10 @@
       "h": "d5c038e7fce2",
       "t": "EffectCraft 模組"
     },
+    "rev:effectcraft:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "兩者都能設定位置、縮放、旋轉和不透明度的關鍵影格。"
+    },
     "rev:effectcraft:note:open-aep": {
       "h": "cf5c279164f6",
       "t": "EffectCraft 可讀取 .aep 和 .aepx 專案，並在開啟前標示無法處理的內容。"
