@@ -51,4 +51,4 @@ Median seconds over three rounds, with and without background work between click
 | PhotoCraft 0.24.6 (local) | Timed actions             | 3.137 |    3.280 |       4.354 |
 | PhotoCraft 0.24.6 (local) | Including background work | 3.137 |    3.280 |       6.525 |
 
-Counting that work changes the winner for both saves and all three letters. We left this test ungraded. The December 25 test used a different picture and included resizing. It did not record work between clicks. Adding 1.3 seconds to Pixelmator Pro’s 2.73-second PNG export in that test would leave both grades and Compositor’s lead on PNG unchanged. We cannot infer the earlier delay from the later test.
+Counting that work changes the winner for both saves and all three letters. We left this test ungraded. The December 25 test used a different picture and included resizing. It did not record work between clicks. We cannot infer the earlier delay from the later test.
