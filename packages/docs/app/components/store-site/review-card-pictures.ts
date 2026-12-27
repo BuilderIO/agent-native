@@ -15,12 +15,6 @@ export const reviewCardPictures: Partial<Record<string, CardPicture>> = {
     width: 2880,
     height: 1800,
   },
-  immich: {
-    src: "/store-preview/apps/immich.webp?v=fa76fa589052",
-    width: 2880,
-    height: 1800,
-    alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
-  },
   "open-webui": {
     src: "/store-preview/apps/open-webui.webp",
     width: 2176,

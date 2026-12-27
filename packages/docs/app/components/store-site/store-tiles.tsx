@@ -201,7 +201,7 @@ export function FeatureCard({
       width={dimensions?.width}
       height={dimensions?.height}
       alt={imageAlt}
-      className={`absolute inset-0 size-full rounded-[inherit] ${tall ? "object-cover object-top" : "object-contain"}`}
+      className={`absolute inset-0 size-full rounded-[inherit] ${tall ? "object-cover object-top" : "object-contain object-top"}`}
     />
   );
   const headingBlock = (
@@ -234,24 +234,26 @@ export function FeatureCard({
     </>
   );
   // Every picture spans the card from its top edge. Tall ones lose their bottom
-  // edge, and beside a wide one the text takes the spare height, so the cards
-  // in a row match. The hero's text is beside its picture, on one surface.
+  // edge, and wide ones leave a little space below, so pictures, names and
+  // text line up across a row. The hero's text is beside its picture, on one surface.
   const content = (
     <div className={hero ? "store-hero store-poster" : "flex h-full flex-col"}>
       {image && (
         <div
-          className={`relative grid shrink-0 overflow-hidden ${hero ? "store-hero-picture" : "rounded-t-2xl"} items-start ${video ? "pointer-events-none" : ""}`}
-          style={{ aspectRatio: Math.max(ratio, frameRatio) }}
+          className={`relative grid shrink-0 overflow-hidden ${hero ? "store-hero-picture" : "rounded-t-2xl bg-[var(--b-bg-raised)] shadow-[inset_1px_0_var(--b-border-subtle),inset_-1px_0_var(--b-border-subtle)]"} items-start ${video ? "pointer-events-none" : ""}`}
+          style={{
+            aspectRatio: hero ? Math.max(ratio, frameRatio) : frameRatio,
+          }}
         >
           {clip}
           {still}
         </div>
       )}
       <div
-        className={`flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : `store-poster ${image ? "rounded-b-2xl border-t-0!" : "rounded-2xl"} p-5 pt-6 @min-[480px]:flex-row @min-[480px]:items-center @min-[480px]:gap-4`}`}
+        className={`flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : `store-poster ${image ? "rounded-b-2xl border-t-0!" : "rounded-2xl"} p-5 pt-6 @min-[480px]:flex-row @min-[480px]:gap-4`}`}
       >
         <div
-          className={`flex min-w-0 items-center gap-3 self-stretch ${hero ? "store-hero-heading" : "@min-[480px]:flex-1"}`}
+          className={`flex min-w-0 gap-3 self-stretch ${hero ? "store-hero-heading items-center" : "items-start @min-[480px]:flex-1"}`}
         >
           {icon}
           <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
