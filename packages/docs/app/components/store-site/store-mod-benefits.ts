@@ -1484,7 +1484,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Spread your open tabs across a zoomable canvas where each card is a real editor**. Follow an import line to the file it loads and edit it there.",
     points: [
-      "Unsaved changes and undo history stay with each file when you move between the canvas and tabs.",
+      "Unsaved changes and undo history stay with each file when you move between the canvas and tabs, and the canvas stays quick with a handful of files rather than a large set.",
       "You can open a definition from Explorer or Go to Definition straight onto the canvas beside its caller.",
       "Double-click a card to zoom in, and its label to return to tabs with that editor selected.",
     ],
@@ -1508,7 +1508,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "Selected code attaches to chat without leaving the editor.",
       "Turning the look off in Settings restores the standard look and settings without a rebuild.",
-      "Before Start Over or an edit to an earlier message sends files back, you see which files would change and which also hold changes the agent did not make.",
+      "Before Start Over or an edit to an earlier message sends files back, you see which files would change and which also hold changes the agent did not make, and unsaved text in another window cannot be checked, so save it first.",
+      "The compact look applies in dark themes, and in light themes you get the standard look and shortcuts instead.",
     ],
     howTo:
       "Press Command-I to open chat and Command-L to attach selected code. Press Command-E to switch to the Agents window, and use Agents Window in the title bar to go back.",
@@ -1520,7 +1521,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Moved runs fold into a row in both files that says where the code went and how many lines it holds, so you can jump between the two ends.",
       "Lines that were also edited stay visible in both files for you to read.",
       "Pressing the shortcut again brings every line back.",
-      "Only unchanged runs of at least ten code lines fold, comparisons over 200,000 lines or 12 million characters are too large to check, and copied, reindented or line-ending-changed code is not shown as moved.",
+      "Only long unchanged runs fold (ten lines of code, or five when a whole file moved), copied or reindented code does not, comparisons over 200,000 lines or 12 million characters are too large to check, and review comments on folded lines stay hidden until you show the lines again.",
     ],
     howTo:
       "Open changes from several files in one diff and press Option-F7, or use the arrows button in the editor title bar. Click a file name on a folded row to jump to the other end.",
@@ -1529,10 +1530,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**See every file changed in a pull request as a tile**, grouped by folder, with bigger changes in bigger tiles. Click a tile to open its diff.",
     points: [
-      "Clicking a name highlights the files that use it on added lines.",
-      "You can mark files reviewed and step to the next unreviewed one without returning to the map each time.",
-      "Clicking a tile opens that file's diff, so a fix you save there edits the real file in your checkout.",
-      "An LCOV coverage report can color lines by whether a test ran them.",
+      "Clicking a name highlights the files that use it on added lines, although comments and unrelated names spelled the same way match too because the check reads text only.",
+      "You can mark files reviewed and step to the next unreviewed one without returning to the map each time, and you save a note before switching files or the draft is lost.",
+      "Clicking a tile opens that file's diff, and when the newer side is checked out with no uncommitted changes, a fix you save there edits the real file in your checkout.",
+      "An LCOV coverage report from one test on the newer commit can color lines by whether a test ran them.",
     ],
     howTo:
       "Choose Pull Request Map: Open Comparison in the Command Palette, paste a public pull request address or enter revisions such as main...HEAD, then open the comparison. With Canvas off, choose Pull Request Map: Toggle Map from the palette. Press Option-Command-R to mark a file reviewed.",
@@ -1543,7 +1544,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "A pulled-out layer still shows lines that a later pull request replaced.",
       "Point at a changed line to see which layer changed it last.",
-      "Notes and edits stay in a review copy inside the editor, tied to the same commits in the same order.",
+      "Notes and edits stay in a review copy inside the editor, tied to the same commits in the same order, and saving never changes your checkout or posts to GitHub.",
+      "If a GitHub download times out, you can reopen the last complete stack, with a notice telling you when the changes may be out of date.",
     ],
     howTo:
       "Choose Git: Peel the Stack in the Command Palette and enter a public pull request from the stack, revisions such as main..HEAD, or an ordered branch list. Press Enter for the combined diff, then pull a number right and drag up or down to move through the layers.",
@@ -1984,8 +1986,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "When you combine drafts, **find paragraphs that appear more than once**.",
     points: [
-      "The side panel selects the first repeated paragraph.",
-      "You can jump to the matching copy and read it in context before deciding what to remove.",
+      "The list groups paragraphs that match in the document body, including tables, and it ignores extra whitespace while skipping empty paragraphs and embedded objects.",
+      "You select a copy to highlight it and jump to the matching copies, so you can read each one in context before deciding what to remove.",
+      "No edits are made, and you run the check again after editing.",
     ],
     howTo:
       "Choose Review → Find repeats. Select Next to see the other copy, then press Escape to close the panel.",
