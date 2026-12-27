@@ -37,12 +37,12 @@
       "t": "Fonctionnalités"
     },
     "rev:materialcraft:tradeoff": {
-      "h": "c5253ad03b3f",
-      "t": "**MaterialCraft propose les outils de base et une grande bibliothèque d’éléments prêts à l’emploi.** Designer garde l’avantage pour la suite : ses fichiers SBSAR transmettent vos curseurs aux autres applications. Elle offre aussi davantage de possibilités avec les polices."
+      "h": "c47391888c15",
+      "t": "**Choisissez Designer si vous devez ajuster un matériau dans une autre application.** Ses fichiers SBSAR conservent vos réglages de curseurs.\n\nMaterialCraft couvre les besoins de base avec une grande bibliothèque d’éléments prêts à l’emploi. Designer vous offre plus de liberté avec les polices."
     },
     "rev:materialcraft:takeaway": {
-      "h": "4fc183fc71ed",
-      "t": "**Choisissez MaterialCraft si votre jeu ou votre scène a besoin d’images prêtes à l’emploi.** Si vous utilisez déjà Designer, essayez d’abord d’ouvrir vos projets les plus importants, puis de les renvoyer.\n\n**Restez sur Designer si vos clients doivent pouvoir modifier les matériaux que vous vendez.** C’est aussi plus sûr quand les délais sont serrés, car simplifier un motif ou réduire sa taille ne suffit pas toujours à corriger un échec de rendu."
+      "h": "65e2ce228af0",
+      "t": "**Choisissez MaterialCraft si votre jeu ou votre scène a besoin d’images finalisées.** Si vous utilisez déjà Designer, essayez d’abord d’ouvrir puis de réimporter des copies de vos projets les plus importants.\n\n**Restez sur Designer si vos clients ont besoin de fichiers SBSAR modifiables.** C’est aussi plus sûr quand le délai est serré, car simplifier un motif ou réduire sa taille ne suffit pas toujours à corriger un échec du rendu."
     },
     "rev:materialcraft:feedback": {
       "h": "20894346976c",
@@ -53,8 +53,8 @@
       "t": "MaterialCraft crée des matériaux 3D répétitifs à partir de blocs que vous pouvez régler avec des curseurs, puis génère les images finales. Découvrez ce qu’elle ne peut pas transmettre à une autre application."
     },
     "rev:materialcraft:v.intro": {
-      "h": "97bd96e87a78",
-      "t": "**MaterialCraft permet aux artistes de jeux vidéo de créer une surface une fois, puis de la modifier avec des curseurs.** C’est un bon choix si vous avez besoin d’images de texture prêtes à l’emploi, mais gardez Designer si votre équipe a besoin de fichiers SBSAR modifiables."
+      "h": "d4a7882485b2",
+      "t": "Les artistes de jeux vidéo peuvent créer une surface dans MaterialCraft et la modifier avec des curseurs. **Un collègue pourra-t-il encore ajuster le rendu** une fois le travail entre ses mains ?"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -189,8 +189,8 @@
       "t": "Impossible à ouvrir"
     },
     "rev:materialcraft:compat.table.row[1].c[1]": {
-      "h": "b2d325c53565",
-      "t": "MaterialCraft ne peut pas ouvrir un fichier SBSAR ni en créer un pour Painter ou pour le plug-in Substance d’un moteur de jeu. Si vous n’avez qu’un fichier SBSAR publié, demandez le projet SBS pour pouvoir modifier les blocs."
+      "h": "42c47c0c8e02",
+      "t": "MaterialCraft ne peut pas ouvrir un fichier SBSAR ni en créer un pour Painter ou le plug-in Substance d’un moteur de jeu. Si vous n’avez qu’un SBSAR publié, **demandez le projet SBS** pour pouvoir modifier les blocs."
     },
     "rev:materialcraft:story:ready-made-parts.heading": {
       "h": "27338a62a6c7",
@@ -369,16 +369,16 @@
       "t": "Dispersez et répétez des formes selon des règles."
     },
     "rev:materialcraft:note:frames-and-comments": {
-      "h": "0a4a0ccb0905",
-      "t": "Étiquetez des parties d’un grand projet. Le guide de MaterialCraft décrit les cadres et les commentaires."
+      "h": "f4e31956c276",
+      "t": "Utilisez des cadres et des commentaires pour identifier les parties d’un grand projet."
     },
     "rev:materialcraft:note:navigation-pins": {
       "h": "6b1eff67c9e4",
       "t": "Passez d’un emplacement marqué à un autre."
     },
     "orig:substance-3d-designer:plans": {
-      "h": "8c4e2d30e16c",
-      "t": "Adobe vend Designer dans la collection Substance 3D au prix de $59.99 par mois. Sur Steam, l’offre Indie avec Designer et Painter coûte $24.99 par mois, ou vous pouvez acheter la version 2026 en une seule fois pour $199.99, avec des mises à jour jusqu’en mars 2027. Vérifié en décembre 2026."
+      "h": "00dea5c5e94c",
+      "t": "Adobe propose Designer dans la Collection Substance 3D à $59.99 par mois.\n\nSur Steam, l’offre Indie avec Designer et Painter coûte $24.99 par mois, ou vous pouvez **acheter définitivement la version 2026 pour $199.99**, avec des mises à jour jusqu’en mars 2027. Vérifié en décembre 2026."
     },
     "orig:substance-3d-designer:guideLink": {
       "h": "2a1c9e1c98de",

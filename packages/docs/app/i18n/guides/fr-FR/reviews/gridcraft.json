@@ -9,8 +9,8 @@
       "t": "Évaluation en décembre 2026 · GridCraft 0.20.0 · Comparaison avec Microsoft Excel pour Mac"
     },
     "rev:gridcraft:intro": {
-      "h": "de23c16e1501",
-      "t": "GridCraft vous offre gratuitement un tableur familier. Si vous renvoyez des classeurs à des personnes qui utilisent Excel, que verront-elles en ouvrant votre copie ?"
+      "h": "c4303861e0e4",
+      "t": "GridCraft est un éditeur de tableur gratuit avec des commandes familières d’Excel. Si vous partagez un rapport de ventes, **les totaux et la mise en forme doivent rester intacts lorsque le fichier est rouvert dans Excel**."
     },
     "rev:gridcraft:launch": {
       "h": "f6562fb2c2d0",
@@ -49,8 +49,8 @@
       "t": "**GridCraft prend en charge les formules, les filtres, les graphiques et les tableaux croisés dynamiques pour gérer vous-même un classeur.** Gardez Excel si vous utilisez Power Query pour actualiser des données chaque semaine, travailler en direct avec vos collègues ou exécuter des macros Excel."
     },
     "rev:gridcraft:takeaway": {
-      "h": "f0aa5e258a80",
-      "t": "**Choisissez GridCraft pour gérer vous-même un tableur.** Essayez une copie de votre plus grand classeur, puis vérifiez les chiffres et la mise en page dans Excel.\n\n**Gardez Excel pour les rapports partagés** si vos collègues actualisent des requêtes, exécutent des macros ou modifient le même fichier ensemble. LibreOffice Calc prend en charge certaines macros Excel, mais la mise en page de GridCraft est plus proche de celle d’Excel."
+      "h": "7e37ce624e12",
+      "t": "**Choisissez GridCraft pour un tableur que vous gérez vous-même.** Essayez une copie de votre classeur le plus volumineux et vérifiez les chiffres et la mise en page dans Excel.\n\n**Gardez Excel pour les rapports partagés** si vos collègues actualisent les données avec Power Query, utilisent des macros ou modifient le même fichier ensemble. LibreOffice Calc prend en charge certaines macros Excel, mais la mise en page de GridCraft est plus proche de celle d’Excel."
     },
     "rev:gridcraft:feedback": {
       "h": "cf585d6ccc5b",
@@ -65,8 +65,8 @@
       "t": "GridCraft est un tableur gratuit et open source qui reprend la présentation d’Excel et prend en charge les fichiers XLSX. Les macros, Power Query et les classeurs partagés sont des domaines où Excel se distingue."
     },
     "rev:gridcraft:v.intro": {
-      "h": "fe8a28568b43",
-      "t": "**GridCraft est un tableur gratuit pour les personnes qui gèrent leurs propres budgets, listes de ventes et rapports.** Son interface est familière si vous connaissez Excel, mais gardez Excel pour les classeurs partagés, les macros et les importations automatiques de données."
+      "h": "c4303861e0e4",
+      "t": "GridCraft est un éditeur de tableur gratuit avec des commandes familières d’Excel. Si vous partagez un rapport de ventes, **les totaux et la mise en forme doivent rester intacts lorsque le fichier est rouvert dans Excel**."
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",
@@ -185,16 +185,16 @@
       "t": "Dépend du format de fichier"
     },
     "rev:gridcraft:compat.table.row[1].c[1]": {
-      "h": "7ad4d1dcff91",
-      "t": "Gardez Excel pour exécuter les macros. La copie .xlsx créée par la version web a perdu les macros d’une calculatrice. L’outil en ligne de commande les a conservées dans les six fichiers .xlsm que nous avons pu modifier."
+      "h": "61c8d3df13fd",
+      "t": "Gardez Excel pour exécuter les macros. La copie .xlsx d’une calculatrice dans l’édition web **a perdu ses macros**. L’outil en ligne de commande les a conservées dans les six fichiers .xlsm que nous avons pu modifier."
     },
     "rev:gridcraft:compat.table.row[2].c[0]": {
       "h": "578e75647774",
       "t": "S’ouvre ; protection perdue à l’enregistrement"
     },
     "rev:gridcraft:compat.table.row[2].c[1]": {
-      "h": "a888061a0258",
-      "t": "Selon la documentation de GridCraft, un classeur s’ouvre avec son mot de passe, mais la copie enregistrée perd cette protection. Ajoutez de nouveau le mot de passe dans Excel avant de partager des informations privées."
+      "h": "08249f980c77",
+      "t": "La documentation de GridCraft indique qu’un classeur s’ouvre avec son mot de passe, mais **la copie enregistrée perd cette protection**. Ajoutez de nouveau le mot de passe dans Excel avant de partager des informations privées."
     },
     "rev:gridcraft:compat.table.row[3].c[0]": {
       "h": "e51bc6bfa42d",
@@ -755,30 +755,6 @@
     "orig:excel:st:pivottable-totals.img[1].alt": {
       "h": "645992b16433",
       "t": "Le même tableau croisé dynamique dans la version web de GridCraft, avec le même total général de $147,567"
-    },
-    "hl:gridcraft[0].text": {
-      "h": "783e323325be",
-      "t": "Application très rapide, bien meilleure que LibreOffice"
-    },
-    "hl:gridcraft[0].source": {
-      "h": "3b4cf2f27654",
-      "t": "Avis sur la boutique d’applications Linux, 2026"
-    },
-    "hl:gridcraft[1].text": {
-      "h": "c603babde309",
-      "t": "Ubuntu 26.04. L’application s’ouvre sur un écran noir puis… plus rien."
-    },
-    "hl:gridcraft[1].source": {
-      "h": "3b4cf2f27654",
-      "t": "Avis sur la boutique d’applications Linux, 2026"
-    },
-    "hl:gridcraft[2].text": {
-      "h": "ba6509e88d7f",
-      "t": "J’ai remarqué un léger ralentissement lors de la navigation dans les feuilles de calcul volumineuses, surtout quand je sélectionnais des cellules."
-    },
-    "hl:gridcraft[2].source": {
-      "h": "2c40a23d08c2",
-      "t": "MakeUseOf, 2026"
     }
   }
 }

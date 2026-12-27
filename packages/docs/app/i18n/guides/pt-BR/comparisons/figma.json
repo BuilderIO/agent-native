@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:figma:lead": {
-      "h": "650ef04882bd",
-      "t": "**Escolha o FigCraft para criar protótipos offline** ou o OpenPencil para editar um arquivo local do Figma. Continue com o Figma se sua equipe edita em conjunto ou compartilha uma biblioteca de componentes."
+      "h": "8f04c37cc49b",
+      "t": "Os botões, layouts e protótipos da sua equipe estão todos no Figma. Se você trocar para uma ferramenta de design gratuita, **quanto desse trabalho vem com você?**"
     },
     "alt:figma:overview": {
-      "h": "55fcfd64efb0",
-      "t": "Se você precisa de uma página web funcional, o Agent-Native Design pode criar uma a partir de uma descrição, segundo a documentação. Não testamos isso para este guia."
+      "h": "3b33c0812f29",
+      "t": "O FigCraft e o OpenPencil permitem começar a partir de um arquivo do Figma. Já o Agent-Native Design começa com uma descrição da página que você quer construir."
     },
     "alt:figma:orig.intro": {
       "h": "7e776e904cc3",

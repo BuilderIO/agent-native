@@ -57,8 +57,8 @@
       "t": "OpenClaw exécute un assistant IA sur un ordinateur que vous gérez. L’édition choisie détermine s’il peut travailler selon un horaire."
     },
     "rev:openclaw:v.intro": {
-      "h": "02a9f51f7f72",
-      "t": "**Pour les tâches récurrentes, choisissez le téléchargement proposé par OpenClaw.** L’édition disponible dans Agent-Native désactive les tâches planifiées et les applications de chat.\n\nAvec l’une ou l’autre édition, vous choisissez le modèle, payez les frais d’utilisation éventuels et décidez à quoi l’assistant peut accéder. Manus s’occupe de l’ordinateur à votre place."
+      "h": "c224a34279e5",
+      "t": "OpenClaw est un assistant gratuit qui fonctionne sur votre propre ordinateur, avec le modèle de votre choix. Si vous souhaitez qu’un rapport vous attende chaque matin, pensez à **ce qui se passe lorsque votre ordinateur portable est en veille**."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -73,16 +73,20 @@
       "t": "**Vous pouvez lire et modifier sa mémoire.** OpenClaw conserve des notes dans des fichiers que vous contrôlez, ce qui vous permet de suivre les changements avec un système de contrôle de version."
     },
     "rev:openclaw:v.bad[0]": {
-      "h": "ce18ab5235ce",
-      "t": "**« Ask me » autorise quand même les modifications dans le dossier de travail.** L’application peut y modifier des fichiers, et les tâches planifiées nécessitent des vérifications d’autorisation distinctes."
+      "h": "2ada48748ff8",
+      "t": "**L’édition présentée ici est limitée.** L’édition d’Agent-Native désactive les tâches planifiées et les applications de chat. Vous payez les frais d’utilisation du modèle et décidez de ce à quoi l’assistant peut accéder."
     },
     "rev:openclaw:v.bad[1]": {
-      "h": "f2c369c8f737",
-      "t": "**Vous gérez l’ordinateur et les mises à jour.** Les tâches planifiées nécessitent un ordinateur qui reste allumé. Une personne qui a renoncé a signalé : « à chaque mise à jour, quelque chose ne fonctionnait plus »."
+      "h": "ce18ab5235ce",
+      "t": "**« Ask me » permet toujours de modifier les fichiers du dossier de travail.** L’assistant peut y modifier des fichiers, et les tâches planifiées nécessitent des vérifications d’autorisation distinctes."
     },
     "rev:openclaw:v.bad[2]": {
+      "h": "f2c369c8f737",
+      "t": "**Vous gérez l’ordinateur et les mises à jour.** Les tâches planifiées nécessitent un ordinateur qui reste allumé. Un utilisateur qui a abandonné a signalé : « à chaque mise à jour, quelque chose ne fonctionnait plus »."
+    },
+    "rev:openclaw:v.bad[3]": {
       "h": "eca4f1ad92ce",
-      "t": "**Vous faites vous-même les retouches finales.** Manus propose des éditeurs intégrés pour les présentations et les sites web. Nous n’avons trouvé aucun éditeur visuel équivalent dans la documentation d’OpenClaw."
+      "t": "**Vous faites vous-même les finitions.** Manus comprend des éditeurs de diapositives et de sites web à l’écran, tandis que nous n’avons trouvé aucun éditeur visuel équivalent dans la documentation d’OpenClaw."
     },
     "rev:openclaw:win.alt": {
       "h": "a14abee8aca8",
@@ -153,8 +157,8 @@
       "t": "À reconstruire"
     },
     "rev:openclaw:compat.table.row[2].c[1]": {
-      "h": "8de8d1964c77",
-      "t": "Reconnectez les comptes et reconfigurez les horaires. La version Agent-Native désactive les horaires et les applications de chat."
+      "h": "0aa5fa2dbb79",
+      "t": "**Reconnectez vos comptes et configurez à nouveau vos programmations** ; la version d’Agent-Native désactive les programmations et les applications de chat."
     },
     "rev:openclaw:story:research.heading": {
       "h": "6ff2876045f4",
@@ -439,38 +443,6 @@
     "orig:manus:st:openclaw-skills.credit[4]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "hl:openclaw[0].text": {
-      "h": "925ec93ae9ad",
-      "t": "Il a publié un itinéraire quotidien pour tout le monde dans notre groupe WhatsApp et s’est occupé de toutes les « corvées » que je déteste faire en tant que personne qui organise le voyage entre amis."
-    },
-    "hl:openclaw[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:openclaw[1].text": {
-      "h": "2ea6dfc9f9f5",
-      "t": "C’est surtout mon LLM principal au quotidien, auquel j’accède via WhatsApp. Mais au lieu que la mémoire soit enfermée chez un fournisseur en particulier, elle est stockée dans un système de contrôle de version que je peux lire et modifier."
-    },
-    "hl:openclaw[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:openclaw[2].text": {
-      "h": "a91a7a94e5c6",
-      "t": "J’ai utilisé OpenClaw une fois pour une étude de marché sur mesure. Il a parfaitement fonctionné."
-    },
-    "hl:openclaw[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:openclaw[3].text": {
-      "h": "e619becf9268",
-      "t": "bon, je veux quand même l’utiliser, mais le premier jour où j’ai essayé openclaw + opus, ça m’a coûté environ $500..."
-    },
-    "hl:openclaw[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/openclaw:Manus:Compatibility.s": {
       "h": "81cd52d8fc8c",

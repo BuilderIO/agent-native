@@ -57,8 +57,8 @@
       "t": "Open WebUI exécute des modèles d’IA locaux ou hébergés dans une interface de chat gratuite que vous contrôlez. Vous renoncez à la recherche intégrée, aux outils d’image et à l’hébergement de ChatGPT au profit du choix du modèle et de l’utilisation hors ligne."
     },
     "rev:open-webui:v.intro": {
-      "h": "6cd35f7be30b",
-      "t": "Avec Open WebUI, vous choisissez le modèle utilisé pour vos conversations. **L’application est gratuite, mais vous fournissez les modèles et vous vous occupez de la configuration**, au lieu de compter sur OpenAI pour tout faire fonctionner."
+      "h": "4eaa6123e8ff",
+      "t": "Open WebUI est une application de chat gratuite qui vous permet de choisir le modèle utilisé pour vos réponses, au lieu de confier toute l’exécution à OpenAI. Vous gardez ainsi le contrôle de **l’ordinateur sur lequel il s’exécute, du modèle que vous choisissez et des frais éventuels**."
     },
     "rev:open-webui:v.good[0]": {
       "h": "103eeb2ef811",
@@ -157,8 +157,8 @@
       "t": "Exportation impossible"
     },
     "rev:open-webui:compat.table.row[1].c[1]": {
-      "h": "da7271c27ced",
-      "t": "Les titulaires d’un compte ChatGPT Business ou Enterprise ne peuvent pas exporter leurs propres discussions."
+      "h": "7ed0d7aa906d",
+      "t": "Les comptes ChatGPT Business et Enterprise **ne peuvent pas exporter leurs propres conversations**."
     },
     "rev:open-webui:compat.table.row[2].c[0]": {
       "h": "b7d31ce7540c",
@@ -335,38 +335,6 @@
     "orig:chatgpt:ch[0].fit": {
       "h": "a416696adc3d",
       "t": "La configuration par défaut d’Open WebUI vous demande de créer un compte administrateur. Nous n’en avons pas créé, donc nous n’avons pas pu tester l’importation de nos 10 conversations d’exemple."
-    },
-    "hl:open-webui[0].text": {
-      "h": "331ddcf0de52",
-      "t": "J’utilise Open WebUI depuis quelque temps et je suis bluffé : c’est une meilleure interface pour ChatGPT que ChatGPT lui-même !"
-    },
-    "hl:open-webui[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:open-webui[1].text": {
-      "h": "355a5a8b7469",
-      "t": "L’ensemble des fonctionnalités est excellent, la prise en charge des MCP est bonne et l’application est facile à installer et à maintenir."
-    },
-    "hl:open-webui[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:open-webui[2].text": {
-      "h": "2f84ae791bb7",
-      "t": "Mon ado ne s’intéresse pas vraiment à l’IA, mais quand la curiosité lui prend, il a son propre compte à utiliser sur notre réseau domestique."
-    },
-    "hl:open-webui[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:open-webui[3].text": {
-      "h": "5e23505469ea",
-      "t": "J’utilise beaucoup Open WebUI, mais il lui manque quelques éléments (interface utilisateur, images Docker volumineuses), et son orientation commerciale ne m’incite pas à contribuer."
-    },
-    "hl:open-webui[3].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
     },
     "gr:reviews/open-webui:ChatGPT:Compatibility.s": {
       "h": "a3121b18696f",

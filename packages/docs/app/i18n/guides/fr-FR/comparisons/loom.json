@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "abdb34019384",
-      "t": "**Gardez Loom si vous enregistrez sur votre téléphone ou si vous voulez que vos vidéos soient stockées pour vous.** Si vous avez atteint sa limite de 25 vidéos ou ne voulez pas payer pour les raccourcir, Cap enregistre et modifie les vidéos sur votre propre ordinateur, et Agent-Native Clips vous donne des liens de partage avec un espace de stockage que vous connectez."
+      "h": "5ed0bb5f4289",
+      "t": "L’offre gratuite de Loom est limitée à 25 vidéos, et même un simple découpage nécessite une offre payante. Cap et notre propre application, Agent-Native Clips, permettent de découper gratuitement. En changeant d’outil, vous changez **l’endroit où vos vidéos sont stockées, les personnes qui peuvent les ouvrir et ce que vous pouvez enregistrer pour le travail sans payer**."
     },
     "alt:loom:overview": {
       "h": "e20ccfd55e33",
@@ -45,12 +45,12 @@
       "t": "Hacker News, 2023"
     },
     "alt:loom:orig.rev.q[1].text": {
-      "h": "f373aeed4e26",
-      "t": "Avec Loom, un seul clic suffit et la vidéo est prête à être partagée dès que vous appuyez sur le bouton Stop."
+      "h": "e2cacca9a439",
+      "t": "L’avantage de Loom, c’est qu’une fois installé, sur ordinateur ou dans Chrome, il suffit d’un clic sur le bouton pour enregistrer une vidéo et générer automatiquement un lien que vous pouvez envoyer immédiatement."
     },
     "alt:loom:orig.rev.q[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     },
     "alt:loom:orig.rev.qa[0].q": {
       "h": "d1e914e536c8",
@@ -277,12 +277,32 @@
       "t": "Stockage que vous connectez"
     },
     "alt:loom:compat.table.row[1].c[2]": {
-      "h": "9c34a9d4a7d5",
-      "t": "Clips indique qu’il copie une vidéo Loom publique lorsque Loom propose le fichier MP4. Si Loom ne propose pas le fichier, la vidéo continue d’être lue depuis Loom et ne peut pas être modifiée dans Clips. L’offre gratuite Starter de Loom ne comprend pas de téléchargements."
+      "h": "7ca3ef3538d1",
+      "t": "Clips indique qu’il copie une vidéo Loom publique lorsque Loom propose le fichier MP4. Si Loom ne propose pas le fichier, la vidéo continue d’être lue depuis Loom et **ne peut pas être modifiée dans Clips**. L’offre gratuite Starter de Loom ne permet aucun téléchargement."
+    },
+    "orig:loom:plans": {
+      "h": "4b93d7ac02b7",
+      "t": "L’offre Loom Starter est gratuite pour 25 vidéos par personne, avec des enregistrements d’écran de cinq minutes maximum. Business coûte $18 par personne et par mois et ajoute les vidéos illimitées, le découpage, les mots de passe et les téléchargements. Business + AI coûte $24 et ajoute les résumés, les chapitres et le nettoyage automatique. Un paiement annuel permet d’économiser jusqu’à 17%. Prix aux États-Unis, vérifiés en décembre 2026."
+    },
+    "orig:loom:guideLink": {
+      "h": "ba09cd9b605e",
+      "t": "Voir les alternatives gratuites à Loom"
+    },
+    "orig:loom:ifLink": {
+      "h": "5b26399dcf23",
+      "t": "Voir Loom sur son site"
+    },
+    "orig:loom:ch[0].fit": {
+      "h": "ad810de857d2",
+      "t": "pour les longs enregistrements et les diffusions en direct enregistrés sur votre propre ordinateur"
+    },
+    "orig:loom:ch[1].fit": {
+      "h": "1955102a41cf",
+      "t": "pour créer des leçons et des tutoriels"
     },
     "cmp:loom:takeaway": {
-      "h": "85f080c09948",
-      "t": "Essayez Cap si vous voulez un enregistreur natif avec un éditeur local complet, ou Agent-Native Clips si vous voulez connecter votre propre stockage. **Gardez Loom si vous enregistrez sur votre téléphone ou si vous voulez que Loom s’occupe de vos vidéos.**\n\nL’offre gratuite de Cap est réservée à un usage personnel. Pour les enregistrements professionnels, il faut donc sa licence payante pour ordinateur ou Cap Pro."
+      "h": "d0ccbb5c6060",
+      "t": "Essayez Cap si vous souhaitez enregistrer et modifier des vidéos sur votre propre ordinateur. Essayez Agent-Native Clips si vous avez atteint la limite de 25 vidéos de Loom ou ne souhaitez pas payer pour les découper, même si l’application est en version bêta et que vous devez connecter vous-même le stockage.\n\n**Gardez Loom si vous enregistrez sur votre téléphone ou souhaitez que Loom gère vos vidéos.**\n\nL’offre gratuite de Cap est réservée à un usage personnel. Les enregistrements professionnels nécessitent donc sa licence de bureau payante ou Cap Pro."
     },
     "cmp:loom:method": {
       "h": "0907d0ff20fa",

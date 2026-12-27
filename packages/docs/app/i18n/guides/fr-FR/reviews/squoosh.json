@@ -9,8 +9,8 @@
       "t": "Décembre 2026 · application web Squoosh"
     },
     "rev:squoosh:intro": {
-      "h": "2d6cdc5c3569",
-      "t": "Comme TinyPNG, Squoosh vous permet de déposer une image dans un navigateur. La différence, c’est que vous pouvez voir à quoi ressemblera le fichier réduit avant de l’enregistrer."
+      "h": "ed720687c3e6",
+      "t": "Squoosh compresse les images dans votre navigateur et affiche l’original à côté du résultat. **Jusqu’à quel point pouvez-vous réduire une photo** avant que les détails fins commencent à disparaître ?"
     },
     "rev:squoosh:choice": {
       "h": "f772448a6e07",
@@ -57,8 +57,8 @@
       "t": "Squoosh vous permet de réduire la taille d’une photo dans votre navigateur et de voir les détails perdus avant de l’enregistrer. TinyPNG prend en charge jusqu’à 20 images par session gratuite."
     },
     "rev:squoosh:v.intro": {
-      "h": "3b535ef128bc",
-      "t": "Squoosh est un outil gratuit dans le navigateur pour réduire la taille des images de sites web. **Choisissez-le si vous voulez examiner une photo de près**, ou utilisez TinyPNG pour compresser un catalogue sans choisir les réglages de chaque image."
+      "h": "ed720687c3e6",
+      "t": "Squoosh compresse les images dans votre navigateur et affiche l’original à côté du résultat. **Jusqu’à quel point pouvez-vous réduire une photo** avant que les détails fins commencent à disparaître ?"
     },
     "rev:squoosh:v.good[0]": {
       "h": "dbc449ba50f8",
@@ -137,8 +137,8 @@
       "t": "Dépend du navigateur"
     },
     "rev:squoosh:compat.table.row[0].c[1]": {
-      "h": "5a3bbfacadcc",
-      "t": "Squoosh s’appuie sur votre navigateur pour ouvrir les photos HEIC. Si une photo ne s’ouvre pas dans Chrome, essayez Safari avant de la convertir en JPEG."
+      "h": "ed3be893fd1f",
+      "t": "Squoosh s’appuie sur votre navigateur pour ouvrir les photos HEIC. Si une photo ne s’ouvre pas dans Chrome, **essayez Safari avant de la convertir en JPEG**."
     },
     "rev:squoosh:compat.table.row[1].c[0]": {
       "h": "7ccad76b0c81",
@@ -153,8 +153,8 @@
       "t": "OxiPNG/WebP conservent la transparence"
     },
     "rev:squoosh:compat.table.row[2].c[1]": {
-      "h": "521d4932a230",
-      "t": "Le JPEG ne peut pas conserver un fond transparent. Si Reduce palette est activé, vérifiez les contours et les couleurs avant l’enregistrement."
+      "h": "f88e31f0e954",
+      "t": "**Le JPEG ne peut pas conserver un arrière-plan transparent**. Si Reduce palette est activé, vérifiez les contours et les couleurs avant d’enregistrer."
     },
     "rev:squoosh:story:quality.heading": {
       "h": "1e5ec8d296b9",
@@ -361,8 +361,8 @@
       "t": "Hacker News, 2025"
     },
     "orig:tinypng:plans": {
-      "h": "93148311a36b",
-      "t": "Le site gratuit de TinyPNG accepte jusqu’à 20 images par session, avec une limite de 5 MB par image, et propose trois conversions de format. Web Pro coûte $3.25 par mois et Web Ultra $12.42 par mois, avec un paiement annuel dans les deux cas. Vérifié en décembre 2026."
+      "h": "cb1cef0f6381",
+      "t": "Le site gratuit de TinyPNG accepte **jusqu’à 20 images par session, jusqu’à 5 MB chacune**, et propose trois conversions de format.\n\nWeb Pro coûte $3.25 par mois et Web Ultra $12.42 par mois, avec paiement annuel pour les deux. Vérifié en décembre 2026."
     },
     "orig:tinypng:guideLink": {
       "h": "3b3fe13070f7",
@@ -387,30 +387,6 @@
     "orig:tinypng:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Comment nous avons chronométré les tâches et tous les essais"
-    },
-    "hl:squoosh[0].text": {
-      "h": "347604a87c15",
-      "t": "Le réglage par défaut, MozJPEG à 75% de qualité, a réduit la taille de l’image de plus de moitié, à 2.24MB, sans perte de qualité apparente, même avec un zoom élevé."
-    },
-    "hl:squoosh[0].source": {
-      "h": "26b65dbf458d",
-      "t": "Hacker News, 2019"
-    },
-    "hl:squoosh[1].text": {
-      "h": "e8c69a5f97e5",
-      "t": "J’adore squoosh ! C’est l’une des rares PWA que j’ai installées et que j’utilise vraiment régulièrement."
-    },
-    "hl:squoosh[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:squoosh[2].text": {
-      "h": "bd565eac4631",
-      "t": "Depuis leur départ de Google, le projet CLI a été abandonné et on a l’impression que l’application web l’a été aussi."
-    },
-    "hl:squoosh[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
     },
     "gr:reviews/squoosh:Squoosh:Compatibility.s": {
       "h": "069b234fa1df",

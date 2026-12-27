@@ -53,8 +53,8 @@
       "t": "HyperFrames transforme une page web en vidéo terminée. Vous pouvez ainsi réutiliser le même modèle animé avec de nouveaux textes ou chiffres. Gardez After Effects pour le compositing et les projets .aep."
     },
     "rev:hyperframes:v.intro": {
-      "h": "9e49e4c11a63",
-      "t": "HyperFrames transforme des pages web en vidéos prêtes à l’emploi. **Choisissez-le si vous réalisez souvent le même type de vidéo**, comme un graphique hebdomadaire ou une intro personnalisée, et souhaitez en créer une nouvelle version en changeant simplement le texte ou les chiffres.\n\nVous écrivez la page ou la décrivez à un agent IA. Si vous façonnez chaque plan à la main sur une timeline, ou si vous travaillez sur fond vert, restez sur After Effects."
+      "h": "d21e6627f65a",
+      "t": "HyperFrames crée des vidéos à partir de pages web plutôt qu’avec des calques et des images clés. Le graphique de la semaine prochaine pourrait se mettre à jour rapidement en changeant les chiffres, mais **quelle part de l’édition manuelle seriez-vous prêt à abandonner pour y parvenir ?**"
     },
     "rev:hyperframes:v.good[0]": {
       "h": "6bb52864095d",
@@ -145,8 +145,8 @@
       "t": "Fonctionne ; l’export depuis l’éditeur a échoué"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
-      "h": "c57328db7d8b",
-      "t": "Vous aurez besoin de FFmpeg et d’un navigateur. L’export a échoué sur un Mac dans l’éditeur installé avec Get."
+      "h": "f708756ecf8e",
+      "t": "Vous aurez besoin de FFmpeg et d’un navigateur. **L’export a échoué sur un Mac** dans l’éditeur que vous installez avec « Get »."
     },
     "rev:hyperframes:story:your-footage.heading": {
       "h": "0eda39791898",
@@ -367,22 +367,6 @@
     "orig:after-effects:slides[1].alt": {
       "h": "8e04af012eb0",
       "t": "Un graphique des heures de clarté dans After Effects, avec l’Éditeur de graphiques ouvert en dessous"
-    },
-    "hl:hyperframes[0].text": {
-      "h": "a9f0580528c3",
-      "t": "Il a fallu beaucoup de retouches ensuite, mais le début représentait les 80 % dont j’avais besoin pour croire que c’était possible."
-    },
-    "hl:hyperframes[0].source": {
-      "h": "ecacd9ea577e",
-      "t": "Hacker News, 2026, à propos d’une vidéo pour leur propre application"
-    },
-    "hl:hyperframes[1].text": {
-      "h": "48c85652167a",
-      "t": "… le montage sur la timeline est terriblement lent, mais reste pratique pour les petites retouches, comme vous le savez."
-    },
-    "hl:hyperframes[1].source": {
-      "h": "c96148755742",
-      "t": "GitHub, 2026, à propos de Linux"
     },
     "gr:reviews/hyperframes:Adobe After Effects:Development.s": {
       "h": "6fd4aec0e81c",

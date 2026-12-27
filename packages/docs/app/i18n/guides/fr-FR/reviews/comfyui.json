@@ -9,8 +9,8 @@
       "t": "Vérifié en décembre 2026 · Documentation de ComfyUI 0.49.0"
     },
     "rev:comfyui:intro": {
-      "h": "084504de9be9",
-      "t": "Un prompt fonctionne toujours, mais ComfyUI vous fait passer par des étapes que Midjourney prend normalement en charge. Cette configuration supplémentaire est utile quand vous voulez répéter une retouche."
+      "h": "6306bc11b61e",
+      "t": "ComfyUI vous permet de relier les étapes qui transforment un prompt en image. Le vrai test arrive après la première photo de produit, lorsque vous devez appliquer **la même retouche à tout un catalogue**."
     },
     "rev:comfyui:choice": {
       "h": "e0f3c0cf64d0",
@@ -57,8 +57,8 @@
       "t": "ComfyUI vous permet d’enregistrer les étapes de création d’une image et de les réutiliser gratuitement. Cela vaut-il la peine de prendre le temps de tout configurer, alors que vous pouvez commencer par une phrase dans Midjourney ?"
     },
     "rev:comfyui:v.intro": {
-      "h": "ce7e36a014cd",
-      "t": "ComfyUI est un outil gratuit de génération et de retouche d’images, avec des étapes que vous pouvez enregistrer et réutiliser. **Il convient aux personnes qui répètent des retouches sur une série**, tandis que Midjourney est plus simple pour essayer rapidement une idée."
+      "h": "6306bc11b61e",
+      "t": "ComfyUI vous permet de relier les étapes qui transforment un prompt en image. Le vrai test arrive après la première photo de produit, lorsque vous devez appliquer **la même retouche à tout un catalogue**."
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",
@@ -165,8 +165,8 @@
       "t": "Image finale uniquement"
     },
     "rev:comfyui:compat.table.row[0].c[1]": {
-      "h": "f8910fc6d5de",
-      "t": "Vous pouvez commencer une nouvelle retouche à partir d’une image téléchargée depuis Midjourney, mais elle ne contient aucun workflow ComfyUI à rouvrir."
+      "h": "b1f76a2dfc20",
+      "t": "Vous pouvez commencer une nouvelle édition à partir d’un téléchargement Midjourney, mais il ne contient **aucun workflow ComfyUI à rouvrir**."
     },
     "rev:comfyui:compat.table.row[1].c[0]": {
       "h": "d168ccf21c47",
@@ -335,46 +335,6 @@
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Comment nous avons chronométré les tâches et chaque essai"
-    },
-    "hl:comfyui[0].text": {
-      "h": "f872d1a0c12f",
-      "t": "…J’ai trouvé l’interface agréable une fois qu’on s’y est habitué. Pour commencer, copiez-collez un workflow si vous êtes perdu."
-    },
-    "hl:comfyui[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:comfyui[1].text": {
-      "h": "de0458251f0c",
-      "t": "J’utilisais ComfyUI récemment et la documentation me disait de faire glisser une capture d’écran de la configuration d’un nœud pour la charger. J’étais incrédule, mais ça a marché."
-    },
-    "hl:comfyui[1].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:comfyui[2].text": {
-      "h": "2dda1759d981",
-      "t": "J’adore utiliser Flux2 en local avec ComfyUI."
-    },
-    "hl:comfyui[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:comfyui[3].text": {
-      "h": "e4091a16e312",
-      "t": "Dans ComfyUI, avec le workflow z-image par défaut, générer une seule image m’a pris 399 secondes. Pendant ce temps, l’ordinateur s’est figé et mes AirPods n’avaient plus de son."
-    },
-    "hl:comfyui[3].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:comfyui[4].text": {
-      "h": "947b8a139375",
-      "t": "Ce qui me déplaît, c’est que ComfyUI est vraiment très difficile à utiliser sur un écran de taille standard avec un trackpad."
-    },
-    "hl:comfyui[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/comfyui:ComfyUI:Compatibility.s": {
       "h": "ddde4f8d3b4a",

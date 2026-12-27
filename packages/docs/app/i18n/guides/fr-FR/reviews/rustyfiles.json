@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:rustyfiles:tradeoff": {
-      "h": "af7f4eaca33b",
-      "t": "**RustyFiles vous évite une étape quand vous cherchez un fichier dans un ZIP.** Finder décompresse toute l’archive à l’ouverture. RustyFiles vous permet de la parcourir d’abord.\n\nSon code public montre aussi qu’il peut ouvrir les dossiers intelligents existants."
+      "h": "9f4fd96a2d03",
+      "t": "**RustyFiles vous fait gagner une étape quand vous cherchez un fichier dans un ZIP.** Finder décompresse toute l’archive à l’ouverture. RustyFiles vous permet d’abord d’en parcourir le contenu.\n\nSon code public montre aussi qu’il peut ouvrir des dossiers intelligents existants. Sa version pour Mac est encore en bêta, et un ZIP qu’il crée peut omettre des fichiers liés. Vérifiez donc ce qu’il contient avant de supprimer les originaux."
     },
     "rev:rustyfiles:takeaway": {
       "h": "abd9fffba4cd",
@@ -49,8 +49,8 @@
       "t": "RustyFiles affiche deux dossiers côte à côte sur Mac et permet de parcourir un ZIP avant de le décompresser, mais un ZIP qu’il crée peut omettre des fichiers liés."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "0dcc080ef759",
-      "t": "**RustyFiles mérite sa place à côté de Finder si vous triez souvent des photos.** Gardez toute la séance dans un panneau et vos sélections dans l’autre. Nous l’utiliserions pour parcourir le contenu d’un ZIP, mais choisirions un autre outil pour en créer un si son contenu comprend des fichiers liés."
+      "h": "3959266e1752",
+      "t": "RustyFiles est un gestionnaire de fichiers gratuit avec deux volets côte à côte. **Peut-il simplifier le tri des photos d’une grande séance et l’exploration d’un ZIP, sans avoir à jongler entre les fenêtres Finder ?**"
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",

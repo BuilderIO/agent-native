@@ -240,6 +240,34 @@
       "h": "851a3db30e64",
       "t": "Illustration d’Agent-Native Calendar : affichée avec notre mod Focus Blocks."
     },
+    "orig:google-calendar:plans": {
+      "h": "15b4aa275724",
+      "t": "Google Calendar est gratuit avec un compte Google et comprend une page de réservation vérifiée par rapport à un seul calendrier. Google Workspace Business Starter a la même limite, et les forfaits Frontline et Essentials ne comprennent aucune page de réservation. La vérification de plusieurs calendriers, l’envoi de rappels et l’encaissement des paiements sont inclus avec Business Standard, à $14 par personne et par mois avec facturation annuelle, ou $16.80 avec facturation mensuelle. Google One Premium et Google AI Pro incluent les deux premières fonctionnalités, mais pas les paiements. Prix aux États-Unis, vérifiés en décembre 2026."
+    },
+    "orig:google-calendar:guideLink": {
+      "h": "d640bd05ac45",
+      "t": "Découvrez des alternatives gratuites à Google Calendar"
+    },
+    "orig:google-calendar:slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "Illustration de Google montrant comment définir les horaires de réservation dans Google Calendar"
+    },
+    "orig:google-calendar:slides[1].alt": {
+      "h": "a8932c400b60",
+      "t": "Illustration de Google montrant comment partager une page de réservation Google Calendar"
+    },
+    "orig:google-calendar:ch[0].fit": {
+      "h": "d411e8f5b507",
+      "t": "pour un calendrier chiffré"
+    },
+    "orig:google-calendar:ch[1].fit": {
+      "h": "81ab162b772b",
+      "t": "pour des pages de réservation avec paiement"
+    },
+    "orig:google-calendar:ch[2].fit": {
+      "h": "951e121b603f",
+      "t": "pour réunir les calendriers Google, Outlook et iCloud"
+    },
     "cmp:google-calendar:takeaway": {
       "h": "cf761b92ade0",
       "t": "**Essayez d’abord Thunderbird** si vous voulez une application de calendrier gratuite sur ordinateur pour consulter vos événements Google. Essayez Agent-Native Calendar si ses mods vous intéressent et que vous avez un compte Google qui ne contient rien d’important. Gardez Google Calendar si des clients prennent rendez-vous avec vous, si vous facturez vos rendez-vous ou si vous planifiez depuis votre téléphone."

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "910c51e6fde2",
-      "t": "**Gardez Google Docs si vous comptez partager un lien et modifier un brouillon à plusieurs.** ONLYOFFICE le permet avec un service connecté, tandis que LibreOffice Writer et WordCraft offrent plus de contrôle sur la mise en page aux personnes qui écrivent seules."
+      "h": "8e7336e4a8bd",
+      "t": "Un rapport peut commencer comme un brouillon partagé et se terminer sous la forme d’un PDF soigneusement mis en page. Quels éditeurs gratuits vous permettent de **rédiger à plusieurs tout en gardant le contrôle sur la page imprimée** ?"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -217,12 +217,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "t": "Wordcraft n’a pas détecté l’espacement après les paragraphes et je n’ai pas pu utiliser « Remove spacing after paragraph », alors que ça fonctionnait dans Word."
+      "h": "2664d17eb383",
+      "t": "Je n’arrive pas à saisir du vietnamien avec ibus-unikey, m17n"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Avis sur les applications Linux, 2026"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
@@ -601,8 +601,8 @@
       "t": "Acceptez ou rejetez chacun"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "398178f3c167",
-      "t": "L’édition web a enregistré un court document au format .docx mais n’a rien fait lorsque nous avons essayé d’exporter le même document en PDF."
+      "h": "c702ae7f19ae",
+      "t": "La version web a enregistré un court document au format .docx, mais **n’a rien fait lorsque nous avons essayé d’exporter ce même document en PDF**."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -637,20 +637,88 @@
       "t": "Peut manquer de nouvelles modifications"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "3cba3ea36612",
-      "t": "Vous pouvez accepter ou rejeter les changements suivis. L’outil en ligne de commande a enregistré une nouvelle modification comme du texte ordinaire même avec le suivi activé."
+      "h": "2ca779749f7e",
+      "t": "Vous pouvez accepter ou refuser les modifications suivies. L’outil en ligne de commande **a enregistré une nouvelle modification comme du texte ordinaire, même avec le suivi activé**."
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
       "t": "Image Google Docs : seuls certains plans payants ont les appels vidéo."
+    },
+    "orig:google-docs:plans": {
+      "h": "16f582beadb4",
+      "t": "**Google Docs est gratuit avec un compte Google.** Certaines fonctionnalités, dont Gemini, nécessitent un abonnement payant, qui donne aussi accès aux autres applications de travail de Google. Vérifié en décembre 2026."
+    },
+    "orig:google-docs:guideLink": {
+      "h": "5841f64642e9",
+      "t": "Comparer des alternatives gratuites à Google Docs"
+    },
+    "orig:google-docs:win.alt": {
+      "h": "3d60dfe020c5",
+      "t": "Une page Google Docs avec le choix entre Pages et Sans pages"
+    },
+    "orig:google-docs:slides[0].alt": {
+      "h": "3d60dfe020c5",
+      "t": "Une page Google Docs avec le choix entre Pages et Sans pages"
+    },
+    "orig:google-docs:slides[1].alt": {
+      "h": "cc76423e072f",
+      "t": "Deux curseurs nommés dans un même document Google Docs pendant un appel vidéo"
+    },
+    "orig:google-docs:slides[1].caption": {
+      "h": "58defe1e306a",
+      "t": "Les appels vidéo sont disponibles uniquement avec certains forfaits payants."
+    },
+    "orig:google-docs:slides[2].alt": {
+      "h": "8618ccfafa38",
+      "t": "Un commentaire dans Google Docs attribué à un membre de l’équipe"
+    },
+    "orig:google-docs:slides[3].alt": {
+      "h": "efeb18158eec",
+      "t": "Les versions précédentes d’un document Google Docs, avec leurs auteurs"
+    },
+    "orig:google-docs:slides[4].alt": {
+      "h": "02283cac0eb0",
+      "t": "La fenêtre de partage dans Google Docs avec les rôles lecteur, commentateur et éditeur"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.heading": {
+      "h": "2e24c67d12dd",
+      "t": "WordCraft convient-il à une thèse ?"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.body": {
+      "h": "1593308e674f",
+      "t": "**Vérifiez d’abord votre gestionnaire de références.** WordCraft indique prendre en charge Zotero, mais pas EndNote ni Mendeley.\n\nVous pouvez créer une table des matières à partir des titres et numéroter les notes de bas de page. Essayez avec un chapitre contenant déjà les images, car un lecteur a signalé qu’un livre avec trop d’illustrations ne s’ouvrait pas."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
+      "h": "d981cd7d2dcb",
+      "t": "La première page d’un rapport dans WordCraft, avec une grande photo et trois chiffres clés."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
+      "h": "d90bd13847fb",
+      "t": "Un court article scientifique dans WordCraft avec deux équations et un tableau."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
+      "h": "2916797175d1",
+      "t": ". Consultez le "
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
+      "h": "51e1e20a39d7",
+      "t": "rapport sur le livre avec illustrations"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "cmp:google-docs:gridIntro": {
       "h": "6407bf2f7938",
       "t": "Pour un brouillon partagé, **ONLYOFFICE a besoin d’un service connecté pour permettre la modification en direct**. Dans WordCraft, les personnes qui relisent modifient les copies à tour de rôle."
     },
     "cmp:google-docs:takeaway": {
-      "h": "30e0d6344036",
-      "t": "**Gardez Google Docs pour collaborer au quotidien.** Essayez ONLYOFFICE si votre équipe peut le connecter à un service partagé.\n\nPour travailler seul, choisissez Writer pour les rapports longs ou WordCraft pour des pages au style de Word. GenOffice Docs ajoute un assistant IA, mais vérifiez que les personnes qui relisent peuvent voir vos modifications."
+      "h": "cc7e845f6c69",
+      "t": "**Gardez Google Docs pour la collaboration au quotidien.** Essayez ONLYOFFICE si votre équipe peut le connecter à un service partagé.\n\nPour mieux contrôler la page imprimée, essayez LibreOffice Writer pour les longs rapports ou WordCraft pour retrouver des outils Word familiers. GenOffice Docs ajoute un assistant IA, mais vérifiez que les personnes chargées de la révision peuvent voir vos modifications."
     },
     "cmp:google-docs:method": {
       "h": "f127fa925495",

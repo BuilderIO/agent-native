@@ -9,8 +9,8 @@
       "t": "Vérifié en décembre 2026 · Ghostty 1.4.0 · Mac et Linux"
     },
     "rev:ghostty:intro": {
-      "h": "9b40fcd663db",
-      "t": "Ghostty met les onglets, les volets partagés et la recherche à portée de main dès que vous ouvrez un terminal. En contrepartie, vous perdez l’aide de Warp : pas d’encadrés autour des commandes, pas de liens à partager et des réglages à modifier en éditant un fichier texte."
+      "h": "ecb16f7c4561",
+      "t": "Ghostty est un terminal gratuit qui s’ouvre directement dans votre shell, avec des onglets, des volets et une fonction de recherche. Il vous laisse gérer le reste. **Selon l’aide que Warp vous apporte aujourd’hui, cela peut vous sembler apaisant ou dépouillé.**"
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -41,8 +41,8 @@
       "t": "Fonctionnalités : Ghostty peut-il remplacer Warp ?"
     },
     "rev:ghostty:tradeoff": {
-      "h": "db1809ab45b4",
-      "t": "Ghostty couvre les tâches courantes dans un terminal, avec des onglets, des volets, une recherche et des thèmes. **En contrepartie, vous perdez l’aide à la rédaction des commandes.** Dans Ghostty, vous pouvez cliquer pour vous déplacer dans une commande si votre shell le permet. Pour le reste, c’est au shell de s’en charger.\n\nSur Mac, un mod peut écrire une commande à partir d’une description, mais vous devez compiler Ghostty vous-même pour l’utiliser."
+      "h": "e3f8bea796f9",
+      "t": "Ghostty couvre les usages courants d’un terminal, avec des onglets, des volets, une fonction de recherche et des thèmes. **Vous perdez l’aide pour rédiger la commande.** Dans Ghostty, vous pouvez cliquer pour déplacer le curseur dans une commande si votre shell le permet. Pour le reste, c’est le shell qui s’en charge.\n\nSur Mac, un mod peut rédiger une commande à partir d’une description, mais vous devez compiler Ghostty vous-même pour l’utiliser. Les commandes ne sont pas encadrées et vous ne pouvez pas partager de liens vers elles."
     },
     "rev:ghostty:takeaway": {
       "h": "a0dd0d6e168b",
@@ -531,46 +531,6 @@
     "orig:warp:st:ghostty-output.credit[6]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "hl:ghostty[0].text": {
-      "h": "03ae59fca62f",
-      "t": "Je passe la majeure partie de mes journées dans des terminaux, et Ghostty me semble tout simplement rapide, épuré et discret, dans le bon sens du terme."
-    },
-    "hl:ghostty[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:ghostty[1].text": {
-      "h": "e8c0856de87e",
-      "t": "Je viens de vérifier : le fichier de configuration de mon terminal, que j’utilise tous les jours, fait 3 lignes."
-    },
-    "hl:ghostty[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:ghostty[2].text": {
-      "h": "57d6ee6172fb",
-      "t": "Je pense que je vais abandonner Ghostty, car il plante trop souvent sous Linux"
-    },
-    "hl:ghostty[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:ghostty[3].text": {
-      "h": "d0b4082617e1",
-      "t": "J’ai dû abandonner Ghostty à cause de son problème de fuite de mémoire."
-    },
-    "hl:ghostty[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:ghostty[4].text": {
-      "h": "af608a4c0a1e",
-      "t": "Le raccourci global pour ouvrir rapidement la fenêtre cesse soudainement de fonctionner et ne remarche que si je sélectionne Ghostty. (Sur Mac)"
-    },
-    "hl:ghostty[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/ghostty:Ghostty:Compatibility.s": {
       "h": "841e5105af22",

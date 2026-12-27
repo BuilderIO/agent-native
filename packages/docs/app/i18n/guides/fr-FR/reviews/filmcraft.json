@@ -53,8 +53,8 @@
       "t": "FilmCraft est un éditeur vidéo gratuit avec une timeline inspirée de Premiere. Découvrez comment il gère les montages existants, les sous-titres SRT et les exports 4K."
     },
     "rev:filmcraft:v.intro": {
-      "h": "5d47fa652516",
-      "t": "FilmCraft est un éditeur vidéo gratuit pour les personnes qui connaissent déjà bien Premiere Pro. Choisissez-le pour **vos nouvelles vidéos que vous terminerez vous-même**, pas pour les projets Premiere que vous devez encore retravailler, car il ne peut pas les ouvrir."
+      "h": "1502d51156d3",
+      "t": "FilmCraft rassemble dans un éditeur gratuit des panneaux et des outils de découpe que vous connaissez dans Premiere Pro. Le plus simple, c’est de s’y retrouver, mais **que deviennent les montages que vous avez déjà commencés ?**"
     },
     "rev:filmcraft:v.good[0]": {
       "h": "6daaae64db10",
@@ -221,8 +221,8 @@
       "t": "0 sur 12 intacts"
     },
     "rev:filmcraft:compat.table.row[1].c[1]": {
-      "h": "fba833d7a5bc",
-      "t": "Les 12 timelines se sont ouvertes, mais FilmCraft n’a pas pu relier les séquences. Ces timelines sont les nôtres et ne comptent donc pas dans la note."
+      "h": "af936c8f22f1",
+      "t": "Les 12 timelines se sont ouvertes, mais FilmCraft **n’a pas pu associer les rushes**. Les timelines sont de notre création, elles ne comptent donc pas dans la note."
     },
     "rev:filmcraft:compat.table.row[2].c[0]": {
       "h": "2b4c8c6d38db",
@@ -584,25 +584,9 @@
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
     },
-    "hl:filmcraft[0].text": {
-      "h": "59e0fe01512f",
-      "t": "J’utilise filmcraft pour le montage vidéo et je n’ai rencontré aucun problème."
-    },
-    "hl:filmcraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:filmcraft[1].text": {
-      "h": "f9af7c0eca67",
-      "t": "J’ai beau avoir essayé, je n’ai pas réussi à faire relier les médias par FilmCraft, malgré une boîte de dialogue Relink d’apparence très familière."
-    },
-    "hl:filmcraft[1].source": {
-      "h": "703348293bad",
-      "t": "ProVideo Coalition, 2026"
-    },
     "gr:reviews/filmcraft:FilmCraft:Performance.s": {
-      "h": "782e86679fa1",
-      "t": "Nous n’avons pas pu réaliser un test de vitesse équitable entre Premiere Pro et FilmCraft. Nous n’avons chronométré que deux petites étapes, et une note exige trois tâches communes."
+      "h": "76f45682a1f9",
+      "t": "Nous avons évalué la rapidité de FilmCraft dans notre [comparatif avec CapCut](/apps/alternatives/capcut/#performance)."
     },
     "gr:reviews/filmcraft:FilmCraft:Performance.st": {
       "h": "f83d298e6751",
@@ -617,12 +601,12 @@
       "t": "Aucune donnée publique"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "782e86679fa1",
-      "t": "Nous n’avons pas pu réaliser un test de vitesse équitable entre Premiere Pro et FilmCraft. Nous n’avons chronométré que deux petites étapes, et une note exige trois tâches communes."
+      "h": "3c9499cd5b83",
+      "t": "Nous n’avons chronométré que deux petites étapes dans Premiere Pro, et une note nécessite trois tâches communes."
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
+      "h": "51e3a01219f2",
+      "t": "Non testé"
     }
   }
 }

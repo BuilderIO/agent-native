@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:figma:lead": {
-      "h": "650ef04882bd",
-      "t": "**離線製作原型，選 FigCraft**；若要編輯本機 Figma 檔案，選 OpenPencil。如果團隊會一起編輯或共用元件庫，請繼續使用 Figma。"
+      "h": "8f04c37cc49b",
+      "t": "你們團隊的按鈕、版面和原型全都在 Figma 裡。如果改用免費設計工具，**這些心血能帶走多少？**"
     },
     "alt:figma:overview": {
-      "h": "55fcfd64efb0",
-      "t": "如果您需要可運作的網頁，根據文件，Agent-Native Design 可以將描述轉成網頁。我們沒有為這份指南測試這項功能。"
+      "h": "3b33c0812f29",
+      "t": "FigCraft 和 OpenPencil 可以直接從 Figma 檔案開始。Agent-Native Design 則是從你想建立的頁面描述開始。"
     },
     "alt:figma:orig.intro": {
       "h": "7e776e904cc3",
