@@ -25,7 +25,7 @@ export const openpencil: AppGuide = {
     good: [
       "**No conversion is needed.** Use Save As to keep your edits in a separate Figma file.",
       "**You can work offline.** Local designs can be edited without signing in.",
-      "**AI is optional.** OpenPencil lists paid service keys and a desktop connection to ChatGPT, neither of which we tried.",
+      "**AI is optional.** You can use a paid service key or connect the desktop app to ChatGPT. We haven’t tried either.",
     ],
     bad: [
       "**Clients can’t click through a flow.** Switches and menus can respond in a preview and you can present slides, but use Figma or FigCraft to link whole screens.",
@@ -34,8 +34,7 @@ export const openpencil: AppGuide = {
       "**Building a design system takes extra work.** You can’t replace text across a design, create new text and color styles or connect to Figma’s libraries.",
     ],
   },
-  edition:
-    "December 2026 · File checks in OpenPencil 0.18.0’s desktop app. Get installs a web edition inside Agent-Native.",
+  edition: "Reviewed December 2026",
   choice:
     "A free, open-source Figma alternative for reviewing and editing Figma files",
   reason:
@@ -52,11 +51,11 @@ export const openpencil: AppGuide = {
   headline: "What changes when you switch from Figma?",
   body: "**The layers on the left and selection settings on the right will look familiar.** You can reuse existing styles and set variables for colors and sizes, but you can’t create new text or color styles.",
   result:
-    "OpenPencil’s documentation lists code export for HTML, React and Vue.",
+    "Select a heading to see its size, line height and color. OpenPencil shows Design JSX where Figma shows CSS.",
   snag: "There’s no full inspect view like Figma’s Dev Mode.",
   comparison: "Features",
   tradeoff:
-    "Auto layout, components and variables are documented, **but screen-to-screen prototype links aren’t supported yet.** The Agent-Native version also leaves out live rooms and hosted libraries.",
+    "**You can’t link screens into a prototype.** You can use auto layout, components and variables here, but live rooms and hosted libraries are unavailable.",
   notes: {
     prototypes:
       "OpenPencil can’t link one screen to another yet, though a single component, such as a switch, can respond.",
@@ -77,8 +76,7 @@ export const openpencil: AppGuide = {
       "Figma keeps your files on its servers, and you can save copies. OpenPencil keeps ordinary files on your computer.",
     "open-figma":
       "OpenPencil works directly with local Figma files. Use Save As to keep the original.",
-    "save-figma":
-      "OpenPencil’s guide recommends checking complex designs in Figma before you send them back.",
+    "save-figma": "Check complex designs in Figma before you send them back.",
     components:
       "Change the main button and every copy follows, in Figma and in OpenPencil.",
     "auto-layout": "Both can resize and space a design as its contents change.",
@@ -98,26 +96,26 @@ export const openpencil: AppGuide = {
           app: "Local Figma files (.fig, Mac app)",
           cells: [
             { status: "partial", text: "19 of 20 matched in Figma" },
-            "Figma opened all 20 copies from OpenPencil 0.18.0 on the Mac, and 19 matched apart from our edit. All 11 designs we could judge on opening looked different in OpenPencil, and another design timed out in the Linux app.",
+            "Figma opened all 20 copies from OpenPencil on the Mac, and 19 matched apart from our edit. All 11 designs we could judge on opening looked different in OpenPencil, and another design timed out in the Linux app.",
           ],
         },
         {
           app: "Styles & Figma team libraries",
           cells: [
             { status: "partial", text: "Styles stay, libraries don’t connect" },
-            "OpenPencil’s guide says existing styles still work, but you can’t create new text or color styles. For updates across a team, stay with Figma because OpenPencil **can’t connect to Figma’s shared libraries**.",
+            "Existing styles still work, but you can’t create new text or color styles. For updates across a team, stay with Figma because OpenPencil **can’t connect to Figma’s shared libraries**.",
           ],
         },
         {
           app: "Figma plugins",
           cells: [
             { status: "missing", text: "Not supported" },
-            "**You can’t install Figma’s plugins**; someone who codes can run small Figma scripts instead.",
+            "**You can’t install Figma’s plugins.** Someone who codes can run small Figma scripts instead.",
           ],
         },
       ],
     },
-    body: "OpenPencil’s guide warns that **colors, text and parts of components can change** in complex designs even if you didn’t edit them.",
+    body: "**Colors, text and parts of components can change** in complex designs even if you didn’t edit them.",
     evidence: {
       label: "OpenPencil’s note on Figma files",
       href: op + "reference/file-format",
@@ -132,7 +130,7 @@ export const openpencil: AppGuide = {
       "Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We tried 21 designs in OpenPencil 0.18.0’s desktop app and saved 20 copies on the Mac. One design timed out on Linux, and we didn’t count its repeat.",
+      "Get installs the web app. We tried 21 designs in OpenPencil 0.18.0’s desktop app and saved 20 copies on the Mac. One design timed out on Linux, and we didn’t count its repeat.",
     ],
     [
       "Figma opened all 20 copies without repair and kept each edited heading exact, in place and editable. Apart from that edit, 19 of the 20 views matched the original in Figma.",
@@ -212,7 +210,7 @@ export const openpencil: AppGuide = {
         },
         {
           text: [
-            "OpenPencil says you can reuse styles but can’t create new text or color styles. Stay with Figma to publish a change across files because OpenPencil can’t connect to Figma’s shared libraries.",
+            "You can reuse styles but can’t create new text or color styles. Stay with Figma to publish a change across files because OpenPencil can’t connect to Figma’s shared libraries.",
           ],
         },
         {
@@ -284,7 +282,7 @@ export const openpencil: AppGuide = {
         },
         {
           text: [
-            "For measurements across a layout, Figma has a fuller inspect view, and full Dev Mode requires a Dev or Full seat. OpenPencil documents HTML, React and Vue export, but we haven’t tried reusing that code.",
+            "For measurements across a layout, Figma has a fuller inspect view, and full Dev Mode requires a Dev or Full seat. OpenPencil offers HTML, React and Vue export, but we haven’t tried reusing that code.",
           ],
         },
         {
@@ -343,7 +341,7 @@ export const openpencil: AppGuide = {
     ],
     [
       "What can I export from OpenPencil?",
-      "**PNG, JPG, WebP, SVG, PDF and PowerPoint**, according to its documentation.",
+      "You can export **PNG, JPG, WebP, SVG, PDF and PowerPoint**.",
       "OpenPencil’s Figma features",
       op + "reference/figma-compatibility",
     ],
@@ -361,7 +359,7 @@ export const openpencil: AppGuide = {
     ],
     [
       "Can someone edit a file with me?",
-      "**The Agent-Native edition leaves live rooms out.** In the original app, OpenPencil says anyone with the link can edit without an account while someone with the file stays online.",
+      "**Live rooms aren’t available here.** In OpenPencil’s own app, anyone with the link can edit without an account while someone with the file stays online.",
       "OpenPencil on working together",
       op + "user-guide/collaboration",
     ],
