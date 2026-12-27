@@ -469,10 +469,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     [photo, "Adobe Photoshop"],
   ]) {
     expect(html).toContain('id="option-original"');
-    // oracle-change: The VS Code guide now has a Performance column for all three editors. Photoshop still has none.
-    expect(html?.includes(original + " · Performance")).toBe(
-      original === "Visual Studio Code",
-    );
+    // oracle-change: Photoshop now has a speed grade from its Mac test with GIMP and PhotoCraft, like VS Code.
+    expect(html).toContain(original + " · Performance");
     // oracle-change: Photoshop has a feedback letter now, like VS Code.
     expect(html).toContain(original + " User feedback ");
     expect(html).toContain(original + " · User feedback · ");
