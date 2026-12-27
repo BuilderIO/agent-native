@@ -138,8 +138,8 @@
       "t": "**Un nuevo párrafo hablado se queda en palabras.** \"New paragraph\" se escribió en lugar de empezar un nuevo párrafo."
     },
     "alt:wispr-flow:app:hex.rev.bad[2]": {
-      "h": "96a3c6d60ea0",
-      "t": "**La primera vez que abres Hex, se descargan automáticamente más de 730 MB de modelos de limpieza de voz y texto.**"
+      "h": "a7c8e4f0db64",
+      "t": "**En nuestro Mac, Hex descargó automáticamente unos 733 MB de archivos de modelos de voz la primera vez que lo abrimos.**"
     },
     "alt:wispr-flow:app:hex.rev.bad[3]": {
       "h": "d9cbac461c9b",
@@ -382,8 +382,8 @@
       "t": "te conviene si quieres dictado sin conexión que pegue en tu cursor con las muletillas eliminadas; comprueba los nombres que escribe, incluso los que añadiste a su vocabulario"
     },
     "orig:wispr-flow:ch[0].free": {
-      "h": "2c3d57d5721c",
-      "t": "Gratuito y de código abierto (MIT). Hex descarga automáticamente modelos de limpieza de voz y texto al abrirlo por primera vez."
+      "h": "a18d22d76d2b",
+      "t": "Gratuito y de código abierto (MIT). Hex descarga los modelos de voz automáticamente al abrirlo por primera vez."
     },
     "orig:wispr-flow:ch[0].src": {
       "h": "426df2a93f3e",

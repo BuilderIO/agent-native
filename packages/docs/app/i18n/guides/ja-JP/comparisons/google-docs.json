@@ -1037,12 +1037,12 @@
       "t": "Google Docs に含まれるもの"
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "543232642982",
-      "t": "3つの作業のどれも実際に安定して時間を計れなかったため、GenOffice Docsは速度テストから除外しました。"
+      "h": "a1726b606be0",
+      "t": "当社のタイミングツールは、図解された Word テストの 3 件のジョブで GenOffice Docs をサポートしていませんでした。[2,400 ページのドキュメントでの別のテスト](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md)では、GenOffice Docs は D、LibreOffice Writer は A でした。"
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "f83d298e6751",
+      "t": "評価なし"
     },
     "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
       "h": "81dca15370a6",

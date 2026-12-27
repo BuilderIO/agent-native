@@ -644,7 +644,7 @@ const zhCN = {
     listing: {
       hex: {
         overview:
-          "在运行 macOS 15 或更高版本的 Apple silicon Mac 上口述消息或草稿。\n\n第一次打开 Hex 时，它会自动下载超过 730 MB 的语音和文本清理模型。49.8 MB 的应用是单独的。模型准备好后，您可以离线口述。\n\n演示展示了 Linux 上的 Hex。",
+          "在运行 macOS 15 或更高版本的 Apple silicon Mac 上口述消息或草稿。\n\n在我们的 Mac 上，Hex 第一次打开时自动下载了约 733 MB 的语音模型文件。49.8 MB 的应用本身是分开的。模型就绪后，你可以离线口述。\n\n演示展示了 Linux 上的 Hex。",
         features: {
           "0": "将口述文本粘贴到光标处",
           "1": "删除填充词",
