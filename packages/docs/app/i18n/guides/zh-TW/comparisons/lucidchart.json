@@ -1,44 +1,44 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "d752135c8237",
-      "t": "**若您需要付費匯出 Visio 檔案**，或有些圖表不容許重做，請繼續使用 Lucidchart。新專案可選擇符合您繪圖方式的免費編輯器。"
+      "h": "3d48a82eea24",
+      "t": "客戶想繼續編輯你用 Lucidchart 製作的圖表。**你可以把它移到免費的編輯器嗎**，而不必從頭重畫？"
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",
       "t": "適合團隊草圖；Mermaid Live Editor 則能把可在程式碼中追蹤的文字轉成圖表。資料庫表格可用 drawDB，正式圖表若要傳給客戶，則可用 draw.io。"
     },
     "alt:lucidchart:orig.intro": {
-      "h": "fbc0c9dfda71",
-      "t": "Lucidchart 是一款網頁應用程式，適合團隊製作各類精緻圖表。"
+      "h": "79cd20d336ea",
+      "t": "Lucidchart 讓團隊能在瀏覽器中使用**正式圖形並即時協作編輯**。若要匯出 Visio 檔案，您需要付費方案。"
     },
     "alt:lucidchart:orig.rev.intro": {
-      "h": "33b8950fdd71",
-      "t": "Lucidchart 是這些工具中功能全面又精緻的一款，提供正式的圖示套件和團隊即時協作。不過，我們提到的相關資訊都來自 Lucid 自家頁面和使用者。"
+      "h": "208d8f497f95",
+      "t": "Lucidchart 是這裡功能全面、打磨完善的選擇，提供**正式的圖示套件和團隊即時協作編輯**。不過，我們提到的 Lucidchart 資訊都來自 Lucid 自家頁面和使用者。"
     },
     "alt:lucidchart:orig.rev.good[0]": {
       "h": "40a8d8e1bcbf",
       "t": "**精緻圖示可直接拖曳使用。** Lucidchart 列出流程圖和雲端系統的圖示庫，也有使用者稱讚內建的 AWS 圖示。部分圖示庫需要付費方案。"
     },
     "alt:lucidchart:orig.rev.good[1]": {
-      "h": "d684fa7529a4",
-      "t": "**匯入資料就能產生圖表。** Lucid 的指南指出，即使是免費方案，也能匯入試算表製作組織圖，或讀取資料庫結構並轉成表格。"
+      "h": "392b5e94b650",
+      "t": "**資料可以幫您繪製圖表。**即使使用免費方案，您也能把試算表轉成組織圖，或匯入資料庫結構並轉成資料表。"
     },
     "alt:lucidchart:orig.rev.good[2]": {
-      "h": "bcfaa9a87474",
-      "t": "**團隊可以針對特定步驟留言。** Lucid 的指南介紹了即時編輯功能，以及釘選在圖形上的留言，適合正式審查。"
+      "h": "b6a136ce81da",
+      "t": "**團隊可以針對特定步驟留言。**團隊成員一起編輯時，審閱者可以把留言釘選在需要修改的圖形上。"
     },
     "alt:lucidchart:orig.rev.bad[0]": {
       "h": "22bf4c692b9c",
       "t": "**免費方案最多只能編輯三張圖表**，經常使用就得付費。"
     },
     "alt:lucidchart:orig.rev.bad[1]": {
-      "h": "983ff7e0b82a",
-      "t": "**版本記錄需要額外付費。** Lucid 的方案表顯示，只有 Team 方案以上才提供此功能。"
+      "h": "26d77b19b622",
+      "t": "**版本記錄需要額外付費。**您需要 Team 方案或更高級的方案。"
     },
     "alt:lucidchart:orig.rev.bad[2]": {
-      "h": "739b93e11bab",
-      "t": "**離線工作需要事先準備。** Lucid 表示，請在中斷連線前先開啟圖表，並保持分頁開啟；離線時也無法開啟其他圖表。"
+      "h": "33c3d53fff01",
+      "t": "**離線工作需要事先安排。**請在中斷連線前開啟圖表，並保持分頁開啟。離線時無法開啟其他圖表。"
     },
     "alt:lucidchart:orig.rev.q[0].text": {
       "h": "0d2c2c42fee0",
@@ -113,8 +113,8 @@
       "t": "Lucid 的 Lucidchart 指南"
     },
     "alt:lucidchart:app:excalidraw.intro": {
-      "h": "6308c2b6548a",
-      "t": "Excalidraw 是免費的瀏覽器白板，適合一起繪製流程草圖。"
+      "h": "d194db1d7614",
+      "t": "Excalidraw 是免費的瀏覽器白板，適合**一起草擬流程**。"
     },
     "alt:lucidchart:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -169,12 +169,12 @@
       "t": "Hacker News，2026"
     },
     "alt:lucidchart:app:excalidraw.rev.q[1].text": {
-      "h": "bca7e4bb8847",
-      "t": "用 Excalidraw 時，我覺得設計做到夠用就好。"
+      "h": "17507e468d6e",
+      "t": "我常在不同的數位白板之間切換，Excalidraw 通常是我快速上手的選擇。"
     },
     "alt:lucidchart:app:excalidraw.rev.q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025"
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk，2025"
     },
     "alt:lucidchart:app:excalidraw.rev.q[2].text": {
       "h": "8e545af6db08",
@@ -233,8 +233,8 @@
       "t": "Excalidraw 的方案"
     },
     "alt:lucidchart:app:mermaid.intro": {
-      "h": "d34fa0a3dae2",
-      "t": "Mermaid Live Editor 適合經常更新的圖表。編輯文字後，免費編輯器會自動重新排列圖表。"
+      "h": "0a3dd2e030ff",
+      "t": "Mermaid Live Editor 適合**經常更新的圖表**。編輯文字後，免費編輯器會自動重新排列圖形。"
     },
     "alt:lucidchart:app:mermaid.slides[0].alt": {
       "h": "004050f73a27",
@@ -345,8 +345,8 @@
       "t": "Lucid 的方案"
     },
     "alt:lucidchart:app:drawdb.intro": {
-      "h": "d53ce33f24c1",
-      "t": "選擇 drawDB，免費繪製資料庫資料表並產生 SQL。"
+      "h": "d9a8f882cd51",
+      "t": "如果要**繪製資料庫資料表並產生 SQL**，可以免費使用 drawDB。"
     },
     "alt:lucidchart:app:drawdb.slides[0].alt": {
       "h": "7011cd84bfa8",
@@ -457,8 +457,8 @@
       "t": "drawDB 的價格與常見問題"
     },
     "alt:lucidchart:app:drawio.intro": {
-      "h": "6b60041bebba",
-      "t": "draw.io 提供免費範本和圖形庫，可用來製作正式圖表。若要從 Lucidchart 搬移內容，可以試試 VSDX 副本。"
+      "h": "3d2c3b1f8440",
+      "t": "draw.io 提供**免費範本和圖形庫**，適合製作正式圖表。如果要把 Lucidchart 的作品搬過來，可以試試 VSDX 副本。"
     },
     "alt:lucidchart:app:drawio.rev.intro": {
       "h": "7a4f955f77ac",
@@ -537,8 +537,8 @@
       "t": "Lucidchart 圖表能開啟嗎？"
     },
     "alt:lucidchart:compat.body": {
-      "h": "bfa74c35412d",
-      "t": "**轉換時請預期需要一些後續調整。**使用 draw.io 時，可以試著複製並貼上圖表。若要轉回 Lucidchart，可以匯入 draw.io 檔案，但編輯需要付費方案。若要用 Mermaid 轉回也需要付費方案，而且 Lucidchart 列出的 11 種 Mermaid 類型不包含泳道圖。"
+      "h": "51f47e967583",
+      "t": "**搬移時可能需要重新調整一些內容。**您可以試著把圖表貼到 draw.io，但我們沒有測試這種做法。\n\nLucidchart 可以匯入 draw.io 檔案，但若要編輯這些檔案或匯入 Mermaid 圖表，您需要付費方案。Lucidchart 列出的 11 種 Mermaid 類型中不包含泳道圖。"
     },
     "alt:lucidchart:compat.evidence": {
       "h": "4ef987618562",
@@ -597,8 +597,8 @@
       "t": "可讀取 SQL 檔案"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "a2b2b2887828",
-      "t": "Lucidchart 的 SQL 匯出不包含關聯，因此請保留圖表，以便重新連接資料表。我們在這裡開啟了 10 個公開範例資料庫 SQL 檔案中的 5 個，每個檔案都選擇相符的資料庫類型（僅測試開啟）。另外 5 個檔案因語法錯誤而無法開啟，錯誤通常出現在 CREATE TABLE 以外的陳述式。沒有測試 Lucidchart 製作的 SQL 匯出檔。也請檢查是否有檢視表遺漏。匯入後，有個 PostgreSQL 檔案的檢視表未被載入。"
+      "h": "478385f6bc91",
+      "t": "Lucidchart 的 **SQL 匯出不包含關聯**，因此請保留圖表，以便重新連結資料表。我們使用各檔案對應的資料庫類型開啟 10 個已發布的範例資料庫 SQL 檔案中的 5 個（只測試開啟）。其他 5 個都因語法錯誤而無法開啟，錯誤常出現在 CREATE TABLE 之後的陳述式。我們沒有測試 Lucidchart 產生的 SQL 匯出檔。也請檢查是否有檢視表遺漏。匯入後，有個 PostgreSQL 檔案中的檢視表沒有匯入。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -609,16 +609,64 @@
       "t": "未檢查"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "84f2c1cc5113",
-      "t": "10 個 VSDX 檔案都能開啟，但 draw.io 將其中兩個檔案的直撇號改成了角分符號。另一次測試中，10 個較舊的 VDX 檔案有 0 個能開啟。我們沒有測試複製和貼上或 JSON。"
+      "h": "b07513f8abfc",
+      "t": "10 個 VSDX 檔案都能開啟，但 draw.io 將其中 2 個檔案的直撇號改成了質數符號。另行測試時，**10 個較舊的 VDX 檔案中有 0 個能開啟**。我們沒有測試複製貼上或 JSON。"
+    },
+    "orig:lucidchart:plans": {
+      "h": "6983b5378e41",
+      "t": "Lucidchart 的免費方案允許您**編輯三個圖表**。"
+    },
+    "orig:lucidchart:guideLink": {
+      "h": "41918947e2aa",
+      "t": "查看 Lucidchart 替代方案"
+    },
+    "orig:lucidchart:ch[0].fit": {
+      "h": "2323f7304df6",
+      "t": "適合每天交換 Visio 檔案的辦公室"
+    },
+    "orig:lucidchart:ch[1].fit": {
+      "h": "da34e12f32ef",
+      "t": "適合在 Mac 上精準繪圖"
+    },
+    "orig:lucidchart:perf.summary": {
+      "h": "d4f91266d8ec",
+      "t": "三項工作中，Excalidraw 的速度都比較快。重新排列大型座位圖時，**復原帶來最大的差異**。Excalidraw 每張圖表約需 0.17 秒，draw.io 約需 0.37 秒。"
+    },
+    "orig:lucidchart:perf.scope": {
+      "h": "289b1890d2c8",
+      "t": "三輪測試中，每輪八張座位圖的總時間中位數 · 2026 年 12 月 26 日"
+    },
+    "orig:lucidchart:perf.method": {
+      "h": "0614264b7f17",
+      "t": "2026 年 12 月 26 日，我們在測試頁面中離線執行 draw.io 33.0.9 網頁編輯器和 Excalidraw 0.18.1 的完整本機副本。我們使用一台搭載 10 個 CPU 核心、16 GB 記憶體和 macOS 26.6.2 的 M4 Mac mini，並以無頭模式執行 Chrome 159.0.8154.113。我們交替安排先測試哪個編輯器。每項顯示的時間都是三輪總時間的中位數，每輪包含八張圖表。每張圖表相差不超過 100 ms 的結果視為相同，因此只有「復原」項目讓 draw.io 扣分。"
+    },
+    "orig:lucidchart:perf.limits": {
+      "h": "3671d4a8d5a1",
+      "t": "在一張有 3,240 個座位的圖表上，Excalidraw 開啟圖表快約 31 ms，移動所有座位快約 49 ms。第一輪中，Excalidraw 的兩次復原各花了約 0.4 秒。我們保留了這兩項數據。每項操作都從開始計時，直到圖表完成且頁面再次有回應為止。拖曳計時前，我們先選取座位。開啟圖表時，Chrome 會詢問是否離開已編輯的 draw.io 圖表。我們自動確認；另行檢查發現每次提示約花 11 ms，不影響評分。這次測試未包含 Lucidchart。結果不適用於託管服務、draw.io 桌面應用程式，或包含文字和連接線的圖表。"
+    },
+    "orig:lucidchart:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "orig:lucidchart:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "開啟圖表"
+    },
+    "orig:lucidchart:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "移動座位"
+    },
+    "orig:lucidchart:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "復原移動"
     },
     "cmp:lucidchart:gridIntro": {
       "h": "cc82b211b3bf",
       "t": "**請確認您要如何將圖表傳回去。**Lucidchart 的 Visio 匯出功能需使用付費方案。在 draw.io 中，這項匯出功能需要 Atlassian 版本。"
     },
     "cmp:lucidchart:takeaway": {
-      "h": "ab992391d735",
-      "t": "如果您的圖表從對話開始，而且速度比精緻度重要，請改用 Excalidraw。\n\n如果您的圖表要放進文件或程式碼，且經常變動，請改用 Mermaid Live Editor。\n\n如果您主要設計資料庫，請改用 drawDB。\n\n若要製作以範本為基礎的正式圖表，請選擇 draw.io。分享前請檢查匯入的標籤。\n\n**如果團隊共用正式圖表資料庫**、需要 Lucidchart 的雲端和商業圖示，或經常交換 Visio 檔案，請繼續使用 Lucidchart。"
+      "h": "9308646866c9",
+      "t": "如果您的圖表從討論開始，而且速度比精緻度更重要，請改用 Excalidraw。\n\n如果圖表會放在文件或程式碼中，而且經常變動，請改用 Mermaid Live Editor。\n\n如果您主要設計資料庫，請改用 drawDB。\n\n使用 draw.io 製作以範本為基礎的正式圖表。分享前請檢查匯入的標籤。\n\n**如果團隊共用正式圖表庫**、需要 Lucidchart 的雲端和商業圖示，或經常交換 Visio 檔案，建議繼續使用 Lucidchart。匯出 Visio 檔案需要付費方案。\n\n如果您無法負擔重做的成本，請保留原始檔案。"
     },
     "cmp:lucidchart:method": {
       "h": "d1eb98808e65",

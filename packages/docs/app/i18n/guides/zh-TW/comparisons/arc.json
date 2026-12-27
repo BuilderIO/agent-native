@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "589bc693873f",
-      "t": "Arc 已無法在 Mac 或 Windows 電腦上開啟網站，但你可能還在電腦裡留著好幾年的分頁。**Zen** 或 **Brave** 能讓你找回原本的使用方式嗎？"
+      "h": "54dd603d7d6f",
+      "t": "Arc 已無法在 Mac 或 Windows 電腦上開啟網站，但您電腦裡可能還留著多年累積的分頁。**Zen 或 Brave 能讓您找回原本的使用方式嗎？**"
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -25,8 +25,8 @@
       "t": "Arc 的資料庫，已選取下載項目；側邊欄顯示 Easels、Spaces 和 Boosts"
     },
     "alt:arc:orig.rev.intro": {
-      "h": "312e80f30f1d",
-      "t": "**大家懷念 Arc 會自動整理的側邊欄和空間；應用程式停止運作後，現在最重要的是把分頁匯出來。**"
+      "h": "a4b9cf39f32e",
+      "t": "**大家懷念的是 Arc 會自動整理的側邊欄和空間**。既然這些應用程式已停止運作，現在要做的就是把分頁匯出。"
     },
     "alt:arc:orig.rev.good[0]": {
       "h": "a01cc2e870cd",
@@ -165,8 +165,8 @@
       "t": "Zen 中虛構的 Harbor Home 頁面，分頁位於左側側邊欄。頁面向下捲動，依序經過編號筆記，停頓後再回到頂端。"
     },
     "alt:arc:app:zen.rev.intro": {
-      "h": "293d103534f6",
-      "t": "**只要你能接受沒有 Chrome 擴充功能，Zen 就是目前最接近 Arc、仍可安裝的選擇。**"
+      "h": "2c4b17eac71a",
+      "t": "**Zen 是目前仍可安裝、最接近 Arc 的選擇**，前提是您能接受無法使用 Chrome 擴充功能。"
     },
     "alt:arc:app:zen.rev.good[0]": {
       "h": "124cbbeef774",
@@ -293,8 +293,8 @@
       "t": "Brave 在本機的 Larkhollow Journal 頁面上開啟 Shields 進階選項，顯示追蹤器與廣告、HTTPS 升級、指令碼、指紋識別和第三方 Cookie 的控制項"
     },
     "alt:arc:app:brave.rev.intro": {
-      "h": "26f7996529f2",
-      "t": "**如果你不能放棄某個 Chrome 擴充功能，或想在手機上使用同一款瀏覽器，Brave 會是更好的選擇，但你得手動重新建立工作區。**"
+      "h": "0354630ad93c",
+      "t": "**如果您離不開 Chrome 擴充功能，或想在手機上使用同一款瀏覽器，Brave 會是更好的選擇**，但您得手動重建空間。"
     },
     "alt:arc:app:brave.rev.good[0]": {
       "h": "2c049c22e41d",
@@ -421,8 +421,8 @@
       "t": "匯入程式碼中有列出，尚未實測"
     },
     "alt:arc:compat.table.row[0].c[2]": {
-      "h": "6aa11924c0fd",
-      "t": "Zen 的更新說明和程式碼描述了工作區、釘選分頁、資料夾和分頁名稱的匯入方式。未釘選的分頁會略過，可透過 Arc 的連結清單查看。"
+      "h": "f7f7cf79cc65",
+      "t": "Zen 的版本說明和程式碼提到可匯入空間、釘選分頁、資料夾和分頁名稱。**未釘選的分頁會略過**，Arc 的連結清單則涵蓋了這些分頁。"
     },
     "alt:arc:compat.table.row[1].c[0]": {
       "h": "a945af4a0097",
@@ -443,6 +443,58 @@
     "alt:arc:cred[1].text": {
       "h": "2a3cf956b3d0",
       "t": "Brave 的 Shields 面板顯示封鎖數為 0，因為這是我們自己的測試頁面。"
+    },
+    "orig:arc:plans": {
+      "h": "6e8f8ca7b2cd",
+      "t": "Arc 原本免費。The Browser Company 表示，Arc 已於 December 22, 2026 停止在 Mac 和 Windows 上運作。"
+    },
+    "orig:arc:guideLink": {
+      "h": "4fca86b0a46e",
+      "t": "Arc 的最佳替代品"
+    },
+    "orig:arc:win.alt": {
+      "h": "e56aea1988b0",
+      "t": "Arc 的資料庫畫面，已選取 Downloads，側邊欄中有 Easels、Spaces 和 Boosts"
+    },
+    "orig:arc:slides[0].alt": {
+      "h": "e56aea1988b0",
+      "t": "Arc 的資料庫畫面，已選取 Downloads，側邊欄中有 Easels、Spaces 和 Boosts"
+    },
+    "orig:arc:ch[0].fit": {
+      "h": "5528e7cc7757",
+      "t": "由 Arc 的開發商推出，可用來匯入空間和密碼"
+    },
+    "orig:arc:perf.summary": {
+      "h": "cbd5d6405dc1",
+      "t": "**Zen 產生一頁縮圖的速度，是 Chrome 和 Brave 的三倍多**。完成較長的操作手冊和大型表格時，Zen 也最先完成。雖然三款瀏覽器的評分不同，但在這三項測試中，Chrome 和 Brave 的表現相近。"
+    },
+    "orig:arc:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "一台 Mac mini 上的三項操作，各測三輪。"
+    },
+    "orig:arc:perf.method": {
+      "h": "1bd078dc1e7d",
+      "t": "December 23, 2026 · 我們在搭載 M4、16 GB 記憶體和 macOS 26.6.2 的 Mac mini 上進行這些測試。Chrome 159.0.8154.113、Brave 1.101.68 和 Zen 1.27.1b 都以新的未登入個人檔案，開啟存放在這台 Mac 上的自製測試頁面。每款瀏覽器都只開一個一般分頁。Zen 的視窗比另外兩款小，但測試區域在三款瀏覽器中大小相同，而且都完整可見。每次操作前後，我們都確認測量區域沒有被任何東西遮住。Zen 會自動為存放在 Mac 上的頁面開啟開發者模式，我們在測試頁面上將它關閉。測試時，macOS 通知可能有顯示在螢幕上，但不在任何一款瀏覽器視窗內。有一輪測試時，軟體更新程式正在執行，因此我們重測了一輪。我們以相同方式檢查三款瀏覽器是否有更新程式在執行。對 Chrome 和 Brave，我們也檢查了更新程式本身的記錄是否有變化，但沒有對 Zen 做這項額外檢查。我們對這些瀏覽器計時兩次，只採用第二次的結果，因為第一次測試時，Zen 將頁面開在小視窗中，而且有提示訊息遮住部分頁面。"
+    },
+    "orig:arc:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "這些時間不包括啟動瀏覽器、載入網站或切換分頁。有一輪測試因為 Chrome 正在執行軟體更新程式而中止。我們不計入該輪時間，並重新進行整輪測試。"
+    },
+    "orig:arc:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "查看所有瀏覽器測試時間"
+    },
+    "orig:arc:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "開啟操作手冊"
+    },
+    "orig:arc:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "搜尋並排序"
+    },
+    "orig:arc:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "繪製縮圖"
     },
     "cmp:arc:gridIntro": {
       "h": "014e91e6ce88",

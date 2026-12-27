@@ -13,8 +13,8 @@
       "t": "Superhuman 是專為 Gmail 和 Microsoft 365 打造的進階郵件應用程式，設計上希望你完全用鍵盤操作。"
     },
     "alt:superhuman:orig.rev.intro": {
-      "h": "7e34b0250314",
-      "t": "**Superhuman 是為想從鍵盤清空郵件的人打造的，而它的價格正是讓一些使用者卻步的原因。**"
+      "h": "105024bfa0fc",
+      "t": "**Superhuman 專為想用鍵盤清空信箱的人打造**，價格則讓部分使用者卻步。"
     },
     "alt:superhuman:orig.rev.good[0]": {
       "h": "27fd5a408b65",
@@ -93,8 +93,8 @@
       "t": "Thunderbird 的篩選規則視窗，設定為把訂單相關郵件移到資料夾並加上標籤"
     },
     "alt:superhuman:app:thunderbird.rev.intro": {
-      "h": "3592e2069060",
-      "t": "**Thunderbird 可以用篩選器和已儲存的搜尋重現 Superhuman 的分流方式，但無法重現以鍵盤為核心的作業流程。**"
+      "h": "9a3223202e86",
+      "t": "**Thunderbird 可以透過篩選器和已儲存的搜尋，重現 Superhuman 的分類檢視**，但無法重現以鍵盤操作為主的使用方式。"
     },
     "alt:superhuman:app:thunderbird.rev.good[0]": {
       "h": "7b287587ee2a",
@@ -165,8 +165,8 @@
       "t": "搭配我們的 Unanswered questions 模組展示。"
     },
     "alt:superhuman:app:mail.rev.intro": {
-      "h": "ee6361c225a5",
-      "t": "**這裡介紹的是較新的網頁版應用程式，與較舊的開源版本分開。它目前處於早期 alpha 階段，適合拿來和 Superhuman 一起試用，還不能取代它。**"
+      "h": "15a77e4ffec6",
+      "t": "這裡介紹的是較新的網頁應用程式，與較早的開源版本不同：**目前是早期 alpha 版，適合搭配 Superhuman 試用，還不能取代它**。"
     },
     "alt:superhuman:app:mail.rev.good[0]": {
       "h": "87e25ea5e175",
@@ -219,6 +219,26 @@
     "alt:superhuman:cred[0].text": {
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail 圖片：搭配我們的 Priority Inbox 和 Unanswered questions 模組展示。"
+    },
+    "orig:superhuman:plans": {
+      "h": "67c6243162de",
+      "t": "Superhuman Mail 沒有免費方案。Starter 每人每月 $30，按年計費則每月 $25。Business 每月 $40，按年計費則每月 $33，並提供自動草稿和詢問信件內容的功能。美國價格，資料查閱於 2026 年 12 月。"
+    },
+    "orig:superhuman:guideLink": {
+      "h": "0328d2c06969",
+      "t": "查看 Superhuman 的免費替代選項"
+    },
+    "orig:superhuman:ifLink": {
+      "h": "3f5d8ef625c5",
+      "t": "前往 Superhuman 網站查看"
+    },
+    "orig:superhuman:ch[0].fit": {
+      "h": "8c4d212958f7",
+      "t": "適合以 AI 為核心的收件匣"
+    },
+    "orig:superhuman:ch[1].fit": {
+      "h": "4cd3b22c46fe",
+      "t": "適合在 Mac 上使用的快速 Gmail 應用程式"
     },
     "cmp:superhuman:takeaway": {
       "h": "189a023a2816",
@@ -457,14 +477,6 @@
       "t": "我們沒有測量這些應用程式的速度。Superhuman 需要付費方案。"
     },
     "gr:alternatives/superhuman:Superhuman:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
-    },
-    "gr:alternatives/superhuman:Thunderbird:Performance.s": {
-      "h": "a4ec961004e9",
-      "t": "我們沒有測量 Thunderbird 與 Superhuman 的速度；Superhuman 需要付費方案。"
-    },
-    "gr:alternatives/superhuman:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },

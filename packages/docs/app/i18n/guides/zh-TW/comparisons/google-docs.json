@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "910c51e6fde2",
-      "t": "**如果您需要透過分享連結一起編輯草稿，請繼續使用 Google Docs。** ONLYOFFICE 透過連接服務也能做到，而 LibreOffice Writer 和 WordCraft 則讓個人使用者更能掌控列印版面。"
+      "h": "ba8a96b3d400",
+      "t": "如果團隊不再使用 Google Docs，有哪些免費編輯器能讓你們**一起撰寫，並掌控報告的列印版面**？"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -217,20 +217,20 @@
       "t": "Hacker News, 2026"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "t": "Wordcraft 偵測不到段落後的間距，我無法使用「Remove spacing after paragraph」，而在 Word 中它可用。"
+      "h": "2664d17eb383",
+      "t": "我無法透過 ibus-unikey、m17n 輸入越南文"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Linux 應用程式商店評論，2026"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
       "t": "我寫作時 WordCraft 當機會怎樣？"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "4a726e96c492",
-      "t": "WordCraft 的文件說，桌面應用程式保存復原副本，唯有密碼保護檔案除外。網頁版復原我們尚未檢查。重要草稿請另備份。"
+      "h": "2138a13b8a34",
+      "t": "**重要草稿請另外備份。**WordCraft 桌面版會儲存復原副本，但受密碼保護的檔案除外。我們尚未確認網頁版是否能復原檔案。"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -601,8 +601,8 @@
       "t": "逐一接受或拒絕"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "398178f3c167",
-      "t": "網頁版把一份短文件存為 .docx，但試匯出同份文件到 PDF 時什麼都沒做。"
+      "h": "c702ae7f19ae",
+      "t": "網頁版將一份短文件儲存為 .docx，但**我們嘗試將同一份文件匯出為 PDF 時，沒有任何反應**。"
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -637,20 +637,88 @@
       "t": "可能漏掉新編輯"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "3cba3ea36612",
-      "t": "你可以接受或拒絕修訂追蹤。命令列工具即使開啟追蹤，也把新編輯存成普通文字。"
+      "h": "2ca779749f7e",
+      "t": "你可以接受或拒絕追蹤修訂。即使開啟了追蹤修訂，命令列工具**仍將新的編輯內容儲存為一般文字**。"
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
       "t": "Google Docs 圖片：只有部分付費方案有視訊通話。"
+    },
+    "orig:google-docs:plans": {
+      "h": "16f582beadb4",
+      "t": "**Google Docs 可透過 Google 帳戶免費使用。**部分功能（包括 Gemini）需要付費方案，該方案也涵蓋 Google 的其他工作應用程式。已於 2026 年 12 月確認。"
+    },
+    "orig:google-docs:guideLink": {
+      "h": "5841f64642e9",
+      "t": "比較免費的 Google Docs 替代方案"
+    },
+    "orig:google-docs:win.alt": {
+      "h": "3d60dfe020c5",
+      "t": "Google Docs 頁面旁邊顯示「Pages」和「Pageless」選項"
+    },
+    "orig:google-docs:slides[0].alt": {
+      "h": "3d60dfe020c5",
+      "t": "Google Docs 頁面旁邊顯示「Pages」和「Pageless」選項"
+    },
+    "orig:google-docs:slides[1].alt": {
+      "h": "cc76423e072f",
+      "t": "視訊通話期間，同一份 Google Docs 文件中有兩個具名游標"
+    },
+    "orig:google-docs:slides[1].caption": {
+      "h": "58defe1e306a",
+      "t": "只有部分付費方案提供視訊通話。"
+    },
+    "orig:google-docs:slides[2].alt": {
+      "h": "8618ccfafa38",
+      "t": "Google Docs 中指派給團隊成員的留言"
+    },
+    "orig:google-docs:slides[3].alt": {
+      "h": "efeb18158eec",
+      "t": "Google Docs 文件依作者列出的先前版本"
+    },
+    "orig:google-docs:slides[4].alt": {
+      "h": "02283cac0eb0",
+      "t": "Google Docs 的分享視窗，顯示檢視者、留言者和編輯者角色"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.heading": {
+      "h": "2e24c67d12dd",
+      "t": "WordCraft 能處理論文嗎？"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.body": {
+      "h": "1593308e674f",
+      "t": "**請先確認你的參考文獻管理工具。**WordCraft 列出支援 Zotero，但不支援 EndNote 和 Mendeley。\n\n你可以根據標題建立目錄，並為註腳編號。建議先試試包含圖片的章節，因為有讀者反映，一本含有太多圖表的書無法開啟。"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
+      "h": "d981cd7d2dcb",
+      "t": "WordCraft 中報告的首頁，包含一張寬幅照片和三個關鍵數據。"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
+      "h": "d90bd13847fb",
+      "t": "WordCraft 中的一篇短篇科學論文，包含兩個方程式和一個表格。"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive，Library of Congress"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
+      "h": "2916797175d1",
+      "t": "。請參閱"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
+      "h": "51e1e20a39d7",
+      "t": "關於含有圖表的書籍的報告"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     },
     "cmp:google-docs:gridIntro": {
       "h": "6407bf2f7938",
       "t": "若要共編草稿，**ONLYOFFICE 需要連接服務才能即時編輯**。在 WordCraft 中，審閱者輪流編輯副本。"
     },
     "cmp:google-docs:takeaway": {
-      "h": "30e0d6344036",
-      "t": "**日常協作請繼續使用 Google Docs。** 如果團隊能將 ONLYOFFICE 連接到共用服務，也可以試試看。\n\n個人使用時，長篇報告可選 Writer，熟悉 Word 版面則可選 WordCraft。GenOffice Docs 另外提供 AI 助理，但請確認審閱者看得到您的編輯內容。"
+      "h": "cc7e845f6c69",
+      "t": "**日常協作請繼續使用 Google Docs。**如果團隊能將 ONLYOFFICE 連接到共用服務，不妨試試看。\n\n如果你想更精確地掌控列印版面，長篇報告可以試試 LibreOffice Writer，想使用熟悉的 Word 工具則可以試試 WordCraft。GenOffice Docs 加入了 AI 助理，但請確認審閱者看得到你的編輯內容。"
     },
     "cmp:google-docs:method": {
       "h": "f127fa925495",

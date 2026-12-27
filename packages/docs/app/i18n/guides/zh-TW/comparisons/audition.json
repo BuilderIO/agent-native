@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "e2c059188718",
-      "t": "**Audacity 和 SoundCraft 一起使用，可以免費取代 Adobe Audition 的許多功能**，但兩者單獨都無法涵蓋 Audition 的全部用途。Audacity 可以清理人聲，SoundCraft 則能混音並加入音樂；若要把 Audition 專案移出來，請預先規劃每個音軌各自匯出成 WAV 檔。"
+      "h": "000728fb6c0a",
+      "t": "**可以取消 Audition，還能挽救充滿雜音的錄音嗎？** Audacity 和 SoundCraft 都免費，但舊專案、外掛和批次工作都得另找去處。"
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",
@@ -205,8 +205,8 @@
       "t": "SoundCraft 的每條音軌都能串接多個效果器，並內建壓縮器、限制器、去齒音器和殘響。每次匯出後，它都會顯示節目音量；**軟體樂器也能搭配旁白演奏**。"
     },
     "alt:audition:app:soundcraft.bad": {
-      "h": "4156b16c42cc",
-      "t": "**請先用其他工具錄音。** Get 安裝的版本無法使用麥克風，SoundCraft 也沒有能學習持續嘶聲特徵並將它去除的功能。此外，我們匯出的混音也把單聲道錄音轉成了音量較低的立體聲檔。"
+      "h": "d3eb2849f26b",
+      "t": "**請先用其他工具錄音。** 從 Get 安裝的版本無法使用麥克風，而 SoundCraft 沒有能學習穩定嘶聲並將其移除的功能。它匯出的混音也把我們的單聲道錄音變成了音量較小的立體聲檔案。"
     },
     "alt:audition:app:soundcraft.slides[0].alt": {
       "h": "8880404a6b22",
@@ -261,8 +261,8 @@
       "t": "**AI 代理程式可以操作控制項。**一位音訊工程師表示，在實際工作流程中，它的 MCP 連結運作順暢。"
     },
     "alt:audition:app:soundcraft.rev.bad[0]": {
-      "h": "7f13cb1591ad",
-      "t": "**請先在別處錄音。**透過 Get 安裝的版本無法使用麥克風。從 SoundCraft 官方網站下載的桌面版可以。"
+      "h": "8ada905bdf19",
+      "t": "**請先用其他工具錄音。** 從 Get 安裝的版本無法使用麥克風。SoundCraft 官網提供的桌面版可以。"
     },
     "alt:audition:app:soundcraft.rev.bad[1]": {
       "h": "90826c92524f",
@@ -285,12 +285,12 @@
       "t": "GitHub，2026，分享使用 AI 代理程式的經驗"
     },
     "alt:audition:app:soundcraft.rev.q[1].text": {
-      "h": "0dbe5ec83937",
-      "t": "對我來說，沒有任何地方是直覺的。"
+      "h": "b55feda43c1b",
+      "t": "它有點像 Reaper，但 Soundcraft 的易用性和整合度遠遠不及 Reaper"
     },
     "alt:audition:app:soundcraft.rev.q[1].source": {
-      "h": "013c2e196c1a",
-      "t": "GitHub，2026，來自一位 Audacity 使用者"
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
     },
     "alt:audition:app:soundcraft.rev.q[2].text": {
       "h": "bab96c3d0f25",
@@ -377,16 +377,88 @@
       "t": "尚未測試"
     },
     "alt:audition:compat.table.row[1].c[2]": {
-      "h": "25e8a9d0ec5d",
-      "t": "所有 20 個短單聲道錄音的編輯都完整保留。SoundCraft 會將 16-bit 錄音儲存為 24-bit 檔案，因此檔案較大。請檢查長時間錄音的長度；有一段將近兩小時的錄音，因為取樣率不一致，匯入時少了最後 22 分鐘。"
+      "h": "5e029720ee8a",
+      "t": "所有 20 段短單聲道錄音的編輯內容都完整保留。SoundCraft 會將 16-bit 錄音儲存為 24-bit 檔案，因此副本會比較大。請確認長錄音的長度，因為有一段將近兩小時的錄音在取樣率不符時，**匯入後少了最後 22 分鐘**。"
     },
     "alt:audition:cred[0].text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
+    "orig:audition:plans": {
+      "h": "9153fc28e867",
+      "t": "Audition 隨 Adobe 訂閱方案提供，可單獨訂閱，也可與其他 Adobe 應用程式一起使用。無法一次買斷。最新價格請查看 Adobe 的方案頁面。"
+    },
+    "orig:audition:guideLink": {
+      "h": "6fdfaea49b33",
+      "t": "查看所有 Audition 替代方案"
+    },
+    "orig:audition:slides[0].alt": {
+      "h": "f395cf94894f",
+      "t": "Audition 的 Multitrack 檢視中，一集旁白節目正在播放，旁白片段位於一個軌道，音樂位於另外三個軌道"
+    },
+    "orig:audition:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:slides[1].alt": {
+      "h": "a2ab6a725072",
+      "t": "Audition 顯示語音錄音的頻譜檢視，其中兩條亮色橫條之一已選取"
+    },
+    "orig:audition:slides[2].alt": {
+      "h": "1a4209a4241d",
+      "t": "Audition 播放節目時的混音器畫面，旁白音量表較高，音樂音量較低"
+    },
+    "orig:audition:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:perf.summary": {
+      "h": "66a9a48f2774",
+      "t": "**長錄音準備匯出時，Audition 和 Audacity 等候的時間較短。** 將一段半小時錄音的峰值壓低並儲存，Audition 和 Audacity 都約需七秒，SoundCraft 則約需 49 秒。每次重做匯出時，你都會感受到這段等待。\n\n開啟長錄音並混合十多段短音軌，三款應用程式都只需幾秒，因此這些工作分不出高下。我們只為這些工作計時。"
+    },
+    "orig:audition:perf.scope": {
+      "h": "171f83ad8584",
+      "t": "三項工作所需時間的中位數：一段半小時錄音和十二段短音軌，每項測試五輪 · 2026 年 12 月 25–26 日"
+    },
+    "orig:audition:perf.method": {
+      "h": "5d050d6866f1",
+      "t": "我們在三台同型號 Mac mini（M4、16 GB 記憶體、macOS 26.6.2）上為應用程式計時：Adobe Audition 27.0.1、Audacity 4.0.2，以及 Chrome 中的 SoundCraft 0.21.0，每台機器執行一款應用程式。每款應用程式都將每項工作執行五次，取中間值。主要數據採用三款應用程式相同的計時終點：畫面停止變化或檔案寫入完成時停止。每款應用程式每項工作可獲得 0.1 秒的寬限，不扣分；只有至少一款應用程式需要一秒以上的工作才列入計算。我們加總應用程式的等待時間。開啟工作的計時從第一次點選 File 選單開始，到整個波形顯示並完成兩次點選為止。限制峰值工作的計時從選取整段錄音開始，經過限制器和匯出視窗，到新 WAV 檔案完全寫入為止。混音工作的計時從第一次點選 File 選單開始，到新檔案完全寫入為止。不計入匯入和對齊音軌的時間，也不計入輸入文字或移動指標的時間。錄音是一個 30 分鐘、518 MB、48 kHz、24-bit 的立體聲 WAV 檔案。混音使用 12 個立體聲 WAV 檔案，每個 35 MB。"
+    },
+    "orig:audition:perf.limits": {
+      "h": "721341ea8c79",
+      "t": "Audition 和 Audacity 在限制峰值工作的時間只差 0.03 秒（6.93 秒和 6.95 秒），因此我們不判定哪款較快。若任何一台機器快或慢 5%，Audacity 的分數會落在 87.2（B）到 95.9（A）之間；Audition 仍是 A（92.1 到 100），SoundCraft 仍是 D（39.2 到 47.4）。三款應用程式的限制器都事先設為 −6 dB。SoundCraft 將錄音匯入空白工作階段；Audition 和 Audacity 則直接開啟錄音。評分前，SoundCraft 的限制峰值工作和混音工作各加上 0.11 秒。它的進度標記會在儲存視窗出現前稍早結束，而我們的計時器是根據該標記計時。表格列出實測時間。SoundCraft 的 D 主要來自限制峰值工作。若不計這項工作，它會得到 75.5 分，也就是 B。"
+    },
+    "orig:audition:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.heading": {
+      "h": "af2f04872760",
+      "t": "如何讓音樂音量低於旁白？"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.body": {
+      "h": "fcaee2a2cf0f",
+      "t": "白線標示音樂在旁白期間降低音量的位置。**在 SoundCraft 中移動圓點即可調整淡出。**"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.img[0].alt": {
+      "h": "2cbea8efae76",
+      "t": "SoundCraft 中兩個音樂軌道的音量線在旁白期間降低"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[0]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
     "cmp:audition:takeaway": {
-      "h": "fd647af98835",
-      "t": "**如果您會錄製並清理人聲，請選 Audacity**：Podcast、旁白、講課、訪談都適用。做這類工作時，大多數情況下您不會想念 Audition。\n\n如果錄音已經乾淨，而且您想搭配音樂好好混音，請選 SoundCraft。\n\n如果您的工作是挽救難以處理的錄音、仰賴特定外掛，或需要與使用 Adobe 應用程式的團隊交換專案，請繼續使用 Audition。"
+      "h": "3480e89033a4",
+      "t": "**如果你會錄音並整理人聲，請選 Audacity**：Podcast、旁白、講座、訪談。處理這類工作時，大多數情況下你不會想念 Audition。\n\n如果錄音已經乾淨，而你想搭配音樂好好混音，請選 SoundCraft。\n\n如果你以挽救難處理的錄音為業、仰賴特定外掛，或需要與使用 Adobe 應用程式的團隊交換專案，請繼續使用 Audition。兩款免費應用程式都無法單獨完成 Audition 的全部工作。\n\n若要將專案從 Audition 移出，請準備為每個音軌各匯出一個 WAV 檔案。"
     },
     "cmp:audition:method": {
       "h": "54f2003ca9f5",
@@ -533,8 +605,8 @@
       "t": "我可以使用自己的 VST 外掛程式嗎？"
     },
     "cmp:audition:qa[2][1]": {
-      "h": "d784667c6628",
-      "t": "**從 Audacity 官方網站下載的版本支援 VST3。**Agent-Native 版本的 Audacity 不包含外部外掛程式。\n\nSoundCraft 的文件說明其桌面應用程式支援 VST3。我們尚未在透過 Get 安裝的版本中測試外掛程式。"
+      "h": "54cc81712370",
+      "t": "**從 Audacity 官網下載的版本支援 VST3。** Agent-Native 版本的 Audacity 不包含外部外掛。\n\nSoundCraft 桌面應用程式應該也支援 VST3。我們尚未在任何一種 SoundCraft 版本中測試外掛。"
     },
     "cmp:audition:qa[2][2]": {
       "h": "08f4c670bc1d",

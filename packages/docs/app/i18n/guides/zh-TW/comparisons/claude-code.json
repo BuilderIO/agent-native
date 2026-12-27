@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "9702678d71be",
-      "t": "**OpenCode** 提供免費模型，也能選擇服務商。**Codex CLI** 可搭配支援的 ChatGPT 方案、API 額度或本機模型使用。"
+      "h": "aa2d8d427eca",
+      "t": "Claude Code 會綁定 Anthropic 的模型和訂閱。**有沒有免費的替代方案，讓您自行選擇模型，也能完成相同的編碼工作？**"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",
@@ -357,8 +357,8 @@
       "t": "復原功能需要 Git 專案"
     },
     "alt:claude-code:compat.table.row[0].c[2]": {
-      "h": "bf44c4610e2a",
-      "t": "如果資料夾中同時有兩種檔案，OpenCode 會使用 AGENTS.md；其 Claude Agent 模式不會讀取 Claude Code 指示。復原功能會略過忽略的檔案，以及超過 2 MB 的新檔案。"
+      "h": "9efc7f6faa15",
+      "t": "如果資料夾同時有兩種指令檔，OpenCode 會使用 AGENTS.md；而它的 Claude Agent 模式會略過 Claude Code 指令。復原時會略過忽略的檔案和 **大於 2 MB 的新檔案**。"
     },
     "alt:claude-code:compat.table.row[1].c[0]": {
       "h": "0ef7eb9d4f68",
@@ -376,9 +376,117 @@
       "h": "033f7d52de60",
       "t": "Codex CLI 圖片：之前幾次嘗試都失敗了，還有一次弄壞了程式碼。"
     },
+    "orig:claude-code:plans": {
+      "h": "97cec41bb633",
+      "t": "Claude Code 已包含在 Claude Pro 方案中，月費 $20，年費 $200；也包含在 $100 和 $200 的方案中。API 帳戶依用量付費。資料查核日期：2026 年 12 月。"
+    },
+    "orig:claude-code:guideLink": {
+      "h": "ae756f08eeef",
+      "t": "看看 Claude Code 的替代方案"
+    },
+    "orig:claude-code:slides[0].alt": {
+      "h": "ee6e11ac2cda",
+      "t": "VS Code 中間開著 TypeScript 檔案，右側是 Claude Code 對話，已經寫好一個測試檔案"
+    },
+    "orig:claude-code:slides[1].alt": {
+      "h": "0d598f781cf4",
+      "t": "終端機中的 Claude Code：一個工作階段等待輸入、一個正在執行，另外兩個已完成"
+    },
+    "orig:claude-code:ch[0].fit": {
+      "h": "9d248eeb598a",
+      "t": "適合在終端機中使用 Google 的模型"
+    },
+    "orig:claude-code:perf.summary": {
+      "h": "65570e41819f",
+      "t": "Claude Code 和 Codex CLI 的表現不相上下。讀取 200 個檔案時，兩者都比 OpenCode 快約 19 秒；不過三者的搜尋速度相近。腳本回覆不包含 AI 模型思考所花的時間。"
+    },
+    "orig:claude-code:perf.scope": {
+      "h": "5894715ae997",
+      "t": "三項腳本化終端機工作中，各應用程式自身花費的時間，每項工作執行三輪。未執行任何 AI 模型。"
+    },
+    "orig:claude-code:perf.method": {
+      "h": "b2ccb821d580",
+      "t": "2026 年 12 月 25 日，我們在同一台 Mac mini 上依序於終端機執行 Codex CLI 0.180.0、Claude Code 2.1.355 和 OpenCode 2.6.7。這台 Mac mini 配備 M4 晶片、10 核心和 16 GB 記憶體，執行 macOS 26.6.2。每個應用程式都執行三輪，沒有丟棄任何一輪。每個應用程式完整讀取 VS Code 中的 40 個 TypeScript 檔案，在每個檔案的一行著作權聲明中加入 “and contributors”，並執行 git diff --stat 彙整變更。另有兩項工作：每個應用程式逐一完整讀取另外 200 個 VS Code 檔案，並分成五批、每批 20 個詞組，搜尋 Git 原始碼中的相同 100 個詞組。我們將搜尋結果與預期的 1,066 筆匹配項目核對。這些批次比大多數單次編碼請求都大。每輪都使用全新的設定檔和專案副本。計時從按下 Return 開始，到最後一則回覆結束為止。同一台 Mac 上的伺服器會送出腳本化回覆。我們扣除了各應用程式等待這些回覆的時間。由於每輪都從全新設定檔開始，我們關閉了 Claude Code 自動下載外掛程式清單的功能。若所有應用程式完成某項工作都不到一秒，我們就不計入該工作；若某應用程式的速度與最快者相差不到 0.1 秒，就給予滿分，評分只計入超出這段時間的額外等待。"
+    },
+    "orig:claude-code:perf.limits": {
+      "h": "ad81603d335f",
+      "t": "我們沒有計算啟動應用程式或輸入提示詞的時間。使用真正的 AI 模型時，您也需要等待模型回覆。我們尚未測量在實際編碼工作中能節省多少時間。這項測試無法說明模型回答的速度或品質。我們在另外兩個應用程式之後測試 Codex CLI，並重新計算三者的評分。Claude Code 的分數因此從 100 降到 99。"
+    },
+    "orig:claude-code:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式和每次執行結果"
+    },
+    "orig:claude-code:st:opencode-review.heading": {
+      "h": "a0fb374d4194",
+      "t": "大型編輯中的所有變更都能復原嗎？"
+    },
+    "orig:claude-code:st:opencode-review.body": {
+      "h": "e4e044560c2c",
+      "t": "**開始大型編輯前，先提交變更。** OpenCode 表示復原功能需要 Git，而且會略過忽略的檔案和大於 2 MB 的新檔案。Anthropic 表示，Claude Code 可能無法復原僅由 shell 指令造成的變更，以及輔助代理程式執行的大多數編輯。"
+    },
+    "orig:claude-code:st:opencode-review.img[0].alt": {
+      "h": "814fb8bcc426",
+      "t": "OpenCode 終端機應用程式中的檔案變更，刪除的行以紅色標示、新增的行以綠色標示，下方顯示五項測試通過"
+    },
+    "orig:claude-code:st:opencode-review.img[1].alt": {
+      "h": "8704cfe5a79a",
+      "t": "Claude Code 桌面應用程式逐一列出檔案變更，刪除的行以紅色標示、新增的行以綠色標示"
+    },
+    "orig:claude-code:st:opencode-review.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "orig:claude-code:st:opencode-review.credit[1]": {
+      "h": "028a2feaf329",
+      "t": "OpenCode 桌面應用程式"
+    },
+    "orig:claude-code:st:opencode-review.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:claude-code:st:opencode-review.credit[3]": {
+      "h": "258c6f07722e",
+      "t": "Claude Code 桌面應用程式"
+    },
+    "orig:claude-code:st:opencode-review.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:claude-code:st:opencode-review.credit[5]": {
+      "h": "9b27d0109b7e",
+      "t": "OpenCode 的復原功能運作方式"
+    },
+    "orig:claude-code:st:opencode-review.credit[6]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:claude-code:st:opencode-review.credit[7]": {
+      "h": "b120bbb47af2",
+      "t": "Claude Code 的復原功能運作方式"
+    },
+    "orig:claude-code:st:opencode-review.credit[8]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:claude-code:st:opencode-review.credit[9]": {
+      "h": "bb5da23f0127",
+      "t": "OpenCode 提供的圖片"
+    },
+    "orig:claude-code:st:opencode-review.credit[10]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:claude-code:st:opencode-review.credit[11]": {
+      "h": "12e24fd410f1",
+      "t": "Claude Code 提供的圖片"
+    },
+    "orig:claude-code:st:opencode-review.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
     "cmp:claude-code:gridIntro": {
-      "h": "a482a60503e3",
-      "t": "**三款應用程式都支援專案指示、權限、技能和輔助代理。** Claude Code 和 OpenCode 說明了復原功能的限制，Codex CLI 則沒有復原檔案編輯的功能。OpenCode 支援更多模型服務商。Anthropic 可以在電腦關機時執行 Claude Code 的排程工作，Codex CLI 則可以在 Codex Cloud 開啟工作階段。"
+      "h": "c5268cc69851",
+      "t": "**三款應用程式都支援專案指令、權限、技能和輔助代理程式。** Claude Code 和 OpenCode 說明了各自的復原限制；Codex CLI 則沒有復原檔案編輯的功能。\n\nOpenCode 支援更多模型服務商。Anthropic 可以在您的電腦關機時執行 Claude Code 的排程工作，而 Codex CLI 可以在 Codex Cloud 開啟工作階段。"
     },
     "cmp:claude-code:takeaway": {
       "h": "f455dffd3950",
