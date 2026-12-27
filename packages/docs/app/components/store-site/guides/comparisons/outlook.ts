@@ -132,7 +132,7 @@ export const outlook: GuideData = {
         id: "pst",
         name: "Open old Outlook data files (.pst)",
         values: ["verified", "partial", "partial"],
-        note: "Outlook for Mac offers an import command for Windows .pst archives. MailCraft’s desktop app imports the file but can’t save one. The browser edition here can’t import it. Thunderbird imports through Outlook itself, on the same Windows computer. A .pst file on its own is not enough.",
+        note: "Outlook for Mac offers an import command for Windows .pst archives. In our test, MailCraft 0.19.0’s Mac Import window brought nothing in. Its command-line tool imported the mail. MailCraft can’t save a .pst. The browser edition here can’t import it. Thunderbird imports through Outlook itself, on the same Windows computer. A .pst file on its own is not enough.",
         sources: [
           "#scoring",
           "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/docs/file-format-parity.md?plain=1#L17",
@@ -240,7 +240,7 @@ export const outlook: GuideData = {
     ],
     [
       "Can I bring my old Outlook mail to MailCraft?",
-      "**Yes, in the desktop app.** Its makers say it imports .pst files. We haven’t tried it.",
+      "**Only from the command line in our test.** MailCraft 0.19.0’s Mac Import window brought nothing in. Its command-line tool imported the mail.",
       "What MailCraft can import",
       "https://github.com/UCSLabs/mailcraft",
     ],
@@ -270,7 +270,7 @@ export const outlook: GuideData = {
     ],
   ],
   takeaway:
-    "**Try Thunderbird first** if you want a free mail and calendar app for several accounts.\n\n**Try MailCraft’s desktop app** if you miss classic Outlook or need to open an old .pst file, and keep Outlook while you do.\n\nStay with Outlook if your employer won’t approve another mail app.",
+    "**Try Thunderbird first** if you want a free mail and calendar app for several accounts.\n\n**Try MailCraft’s desktop app** if you miss classic Outlook, and keep Outlook while you do. For an old .pst file, expect to use its command-line tool.\n\nStay with Outlook if your employer won’t approve another mail app.",
   method:
     "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. In the browser edition, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. We relied on documentation and user reports for sign-in, sending mail and arranging meetings. Thunderbird’s answers come from its makers’ code in the current stable release. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features there. We timed the two free apps separately, on Linux. The feature comparison doesn’t cover searching mail or attaching files.",
 };

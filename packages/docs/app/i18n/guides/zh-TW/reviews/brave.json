@@ -109,8 +109,8 @@
       "t": "最後更新於 2026 年 12 月。我們參考瀏覽器的文件和版本資訊，比較了 Mac 版 Brave 1.101.67 和 Google Chrome 159.0.8154.113。"
     },
     "rev:brave:method[1][0]": {
-      "h": "7223d8d261d1",
-      "t": "我們用虛構的 Chrome 資料試過匯入書籤。關於裝置同步和廣告封鎖的回答來自 Brave。我們沒有用 Netflix 帳號驗證播放。"
+      "h": "20276a40de93",
+      "t": "我們用虛構的 Chrome 資料試過匯入書籤。關於裝置同步和廣告封鎖的回答來自 Brave。我們在 Mac 上的 Brave 1.101.68 中播放了一部受保護的測試影片，但沒有試用 Netflix。"
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -365,8 +365,8 @@
       "t": "Netflix 能用嗎？"
     },
     "rev:brave:qa[4][1]": {
-      "h": "eaf0ef88b43f",
-      "t": "**Brave 會要求您安裝 Widevine，才能播放受保護的影片。**我們沒有使用 Netflix 帳戶測試播放功能。"
+      "h": "b283f0e04a0c",
+      "t": "**播放受保護影片請開啟 Widevine。** 開啟後，一部受保護的測試影片在 Mac 上的 Brave 1.101.68 中可以播放。我們沒有試用 Netflix 本身。"
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
@@ -477,8 +477,8 @@
       "t": "Chrome 有 Gemini。Brave 有 Leo。"
     },
     "rev:brave:note:netflix-and-other-protected-video": {
-      "h": "7e1040821a9f",
-      "t": "播放 Netflix 等受保護影片時，系統會提示您安裝 Widevine（有文件說明；未使用 Netflix 帳戶測試）。"
+      "h": "ea14a55d0a8d",
+      "t": "開啟 Widevine 後，一部受保護的測試影片在 Mac 上的 Brave 1.101.68 中可以播放。我們沒有試用 Netflix 本身。"
     },
     "rev:brave:note:sync-between-computers": {
       "h": "65b6ed1294a4",

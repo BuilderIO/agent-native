@@ -43,7 +43,7 @@ export const brave: AppGuide = {
       "Brave supplies its own copy of the extension.",
     "built-in-ai-assistant": "Chrome has Gemini. Brave has Leo.",
     "netflix-and-other-protected-video":
-      "Prompts to install Widevine for protected video such as Netflix (documented; not tested with a Netflix account).",
+      "A protected test video played in Brave 1.101.68 on a Mac after we turned Widevine on. We didn’t try Netflix itself.",
     "sync-between-computers":
       "Chrome uses a Google Account. Brave uses a private sync code.",
     "vertical-tabs": "Both browsers offer a sidebar for tabs.",
@@ -123,7 +123,7 @@ export const brave: AppGuide = {
       "Last updated December 2026. We compared Brave 1.101.67 and Google Chrome 159.0.8154.113 for Mac using the browsers’ documentation and release notes.",
     ],
     [
-      "We tried importing bookmarks from made-up Chrome data. Our answers about syncing devices and blocking ads come from Brave. We didn’t verify playback with a Netflix account.",
+      "We tried importing bookmarks from made-up Chrome data. Our answers about syncing devices and blocking ads come from Brave. We played a protected test video in Brave 1.101.68 on a Mac, but didn’t try Netflix.",
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.",
@@ -318,7 +318,7 @@ export const brave: AppGuide = {
     ],
     [
       "Does Netflix work?",
-      "**Brave asks you to install Widevine for protected video.** We didn’t test playback with a Netflix account.",
+      "**Turn on Widevine for protected video.** After we did, a protected test video played in Brave 1.101.68 on a Mac. We didn’t try Netflix itself.",
       "Brave on how it installs Widevine",
       "https://brave.com/blog/native-arm64-windows-support/",
     ],

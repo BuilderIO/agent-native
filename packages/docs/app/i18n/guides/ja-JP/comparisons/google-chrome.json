@@ -269,8 +269,8 @@
       "t": "**各プロジェクトに独自のタブ一式があります。** 1つのウィンドウに最大4ページを置いたり、場所を失わずにリンクをのぞいたりできます。"
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "06ad211c9a72",
-      "t": "**Zen では Chrome 拡張機能ではなく Firefox アドオンが必要で、スマートフォンアプリもありません。** レビューしたリリースではストリーミングに問題がありました。Mac の Zen 1.28b では、2本の公開 Widevine テスト動画が再生されました。Netflix は試していません。"
+      "h": "4a7092a58bff",
+      "t": "**Zen は Chrome 拡張機能の代わりに Firefox のアドオンが必要で、スマートフォンアプリもありません。** Mac の Zen 1.28b で保護されたテスト動画が再生されました。Netflix は試していません。"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -301,8 +301,8 @@
       "t": "**場所を失わずにリンクを確認できます。** Glance は今いるページの上に開きます。閉じるか、タブとして保持します。最大4ページも並べられます。"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "6ff201f0a3ca",
-      "t": "**レビューしたリリースでは、保護付きの動画や音楽が再生されませんでした。** Mac の Zen 1.28b では、2本の公開 Widevine テスト動画が再生されました。Netflix は試していません。"
+      "h": "cc092ca14b0e",
+      "t": "**Zen で Netflix そのものは試していません。** Mac の 1.28b では保護されたテスト動画が再生されました。Zen は 1.27.1b では保護された動画が再生できないとしていました。"
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -589,8 +589,8 @@
       "t": "Google Chrome：非常に目立つ広告のみです。Firefox：既知のトラッカーは自動的にブロックされますが、広告のブロックにはアドオンが必要です。Zen では利用できる場合、セットアップ中に無料アドオンの uBlock Origin があらかじめ選択されています。選択しないこともできます。"
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "7cd9abbbedb6",
-      "t": "Google は、Chrome が保護付き動画向けに Netflix が使用するコンポーネントである Widevine に対応していると述べています。Brave は、Widevine のインストール前に確認を求めると述べています。Google は、Firefox Browser が Widevine に対応していると一覧に挙げています。Mac の Zen 1.28b では、2本の公開 Widevine テスト動画が再生されました。Netflix は試しておらず、他のブラウザでの再生も確認していません。"
+      "h": "e92e8e3bf971",
+      "t": "Mac の Chrome、Brave 1.101.68、Zen 1.28b で保護されたテスト動画が再生されました。Brave では先に Widevine をオンにする必要がありました。Netflix は試していません。Google は Firefox Browser が Widevine に対応していると掲載していますが、そこでは動画を再生していません。"
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",

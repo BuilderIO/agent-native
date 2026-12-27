@@ -189,8 +189,8 @@
       "t": "**무료 비교는 구조에서 멈춥니다.** Community는 스키마 차이 나열이 가능합니다. 테이블 전체 두 개의 행을 비교하려면 Enterprise나 Ultimate가 필요합니다."
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "80d39491d224",
-      "t": "**이름 변경은 저장한 SQL을 남겨 둡니다.** DataGrip은 이름을 바꾸기 전에 열을 쓰는 쿼리를 나열합니다. DBeaver에서 동등한 목록은 찾지 못했습니다."
+      "h": "dc95d02470b8",
+      "t": "**이름을 바꿔도 저장한 SQL은 그대로입니다.** DataGrip은 이름을 바꾸기 전에 그 열을 쓰는 쿼리를 보여 줍니다. SQLite 테스트에서 DBeaver 26.3.1은 그런 목록을 보여 주지 않았습니다."
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",

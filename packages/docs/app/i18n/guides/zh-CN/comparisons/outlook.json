@@ -5,8 +5,8 @@
       "t": "**考虑弃用 Outlook：Thunderbird 或 MailCraft 能处理您的工作邮件和旧 Outlook 存档吗？** Thunderbird 是一款免费的邮件和日历应用，可同时管理多个账户。MailCraft 重现了经典 Outlook 的文件夹、阅读窗格和功能区。"
     },
     "alt:outlook:overview": {
-      "h": "2dbf0662e33c",
-      "t": "Thunderbird 和 MailCraft 都能在同一款应用中管理邮件和日历，也都不收月费，但两者的出发点截然不同。Thunderbird 可以在同一列表中显示 Gmail、Outlook.com 和 Microsoft 365 工作帐户的邮件，也能显示 Google 日历。\n\nMailCraft 还原了经典 Outlook 的布局，其开发者表示桌面应用可以导入旧的 .pst 存档。"
+      "h": "2087a004f490",
+      "t": "Thunderbird 和 MailCraft 都能在同一款应用中管理邮件和日历，也都不收月费，但两者的出发点截然不同。Thunderbird 可以在同一列表中显示 Gmail、Outlook.com 和 Microsoft 365 工作帐户的邮件，也能显示 Google 日历。\n\nMailCraft 还原了经典 Outlook 的布局，并可通过命令行导入旧的 .pst 存档。"
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -157,8 +157,8 @@
       "t": "MailCraft 导入窗口，旧 Outlook 文件内容去向的选择"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "6df3371c41eb",
-      "t": "要导入自己的 .pst 文件，请使用桌面应用。"
+      "h": "36741f4190dd",
+      "t": "要导入你自己的 .pst 文件，请使用桌面应用的命令行工具。"
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
@@ -185,8 +185,8 @@
       "t": "**如果您怀念经典版 Outlook，可以试试 MailCraft**，关键要看您的工作单位是否允许它登录。"
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "bd0ccdf84c57",
-      "t": "**桌面应用能打开旧 Outlook 档案。** MailCraft 说它能从 .pst 文件导入邮件、联系人、日历条目和任务。"
+      "h": "14e719f90b41",
+      "t": "**它能导入旧的 Outlook 存档。** 它的命令行工具从一个测试 .pst 文件中导入了邮件。Mac 版的导入窗口什么也没导入。"
     },
     "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
@@ -245,8 +245,8 @@
       "t": "MailCraft 是放旧 Outlook 档案的好家吗？"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "3059b7123f8d",
-      "t": "**可能可以，但请把它当作单向迁移。** 开发者表示，桌面应用可以导入 .pst 文件（我们尚未试用），并作为单独副本保存：之后在 Outlook 中的更改不会同步过来，而且 MailCraft 无法另存为 .pst，因此请保留原文件。"
+      "h": "0af5c6114783",
+      "t": "**可以，但请当作单向迁移。** 它的命令行工具会把 .pst 邮件作为单独副本导入（我们测试 0.19.0 时，Mac 版导入窗口什么也没导入）：之后在 Outlook 中的改动不会同步，MailCraft 也无法再存回 .pst，所以请保留原文件。"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -289,8 +289,8 @@
       "t": "**旧的 .pst 存档必须在 Windows 上用 Outlook 本身才能迁移。**"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "0522e5c60099",
-      "t": "我们还没有尝试 MailCraft 桌面版的 .pst 导入。浏览器版会打开一个示例收件箱；要导入你自己的 .pst 文件，需要桌面应用。"
+      "h": "538a287fec54",
+      "t": "在 Mac 上，MailCraft 0.19.0 的命令行工具导入了一个测试 .pst；导入窗口什么也没导入。浏览器版打开的是示例收件箱。"
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -373,8 +373,8 @@
       "t": "计时方法和每次测试结果"
     },
     "cmp:outlook:takeaway": {
-      "h": "5d5b1b66ebed",
-      "t": "如果您想用一款免费应用管理多个帐户的邮件和日历，**可以先试试 Thunderbird**。\n\n如果您怀念经典 Outlook，或需要打开旧的 .pst 文件，**可以试试 MailCraft 桌面应用**，并在试用期间继续保留 Outlook。\n\n如果雇主不允许使用其他邮件应用，请继续使用 Outlook。"
+      "h": "eeff121fd906",
+      "t": "如果您想用一款免费应用管理多个帐户的邮件和日历，**可以先试试 Thunderbird**。\n\n如果您怀念经典 Outlook，**可以试试 MailCraft 桌面应用**，并在试用期间继续保留 Outlook。旧的 .pst 文件要用它的命令行工具处理。\n\n如果雇主不允许使用其他邮件应用，请继续使用 Outlook。"
     },
     "cmp:outlook:method": {
       "h": "b18ffec51245",
@@ -425,8 +425,8 @@
       "t": "Outlook for Mac 支持使用证书进行 S/MIME 加密。MailCraft 桌面应用可以对邮件进行签名和加密，但目前无法打开或保存加密邮件中的附件。Thunderbird 可以对邮件进行签名和加密，但您需要先设置自己的密钥或证书。"
     },
     "cmp:outlook:row:pst.note": {
-      "h": "dfa910bc614e",
-      "t": "Outlook for Mac 为 Windows 的 .pst 存档提供了导入命令。MailCraft 的桌面应用可以导入该文件，但不能保存此类文件。这里的浏览器版无法导入。Thunderbird 通过同一台 Windows 电脑上的 Outlook 本身导入。仅凭一个 .pst 文件是不够的。"
+      "h": "177d6e9597c2",
+      "t": "Outlook for Mac 为 Windows 的 .pst 存档提供了导入命令。我们测试时，MailCraft 0.19.0 的 Mac 版导入窗口什么也没导入。它的命令行工具导入了邮件。MailCraft 无法保存 .pst。这里的浏览器版无法导入。Thunderbird 通过同一台 Windows 电脑上的 Outlook 本身导入。仅凭一个 .pst 文件是不够的。"
     },
     "cmp:outlook:row:m365.note": {
       "h": "0a52dcf350be",
@@ -537,8 +537,8 @@
       "t": "我可以把旧 Outlook 邮件带到 MailCraft 吗？"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "aa0126ba4c28",
-      "t": "**可以，需使用桌面应用。** 开发者表示它可以导入 .pst 文件。我们尚未试用。"
+      "h": "b94c2ec060cb",
+      "t": "**测试中只能通过命令行。** MailCraft 0.19.0 的 Mac 版导入窗口什么也没导入。它的命令行工具导入了邮件。"
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",

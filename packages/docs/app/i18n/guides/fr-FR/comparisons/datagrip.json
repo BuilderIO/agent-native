@@ -189,8 +189,8 @@
       "t": "**Les comparaisons gratuites s'arrêtent à la structure.** La communauté peut répertorier les différences entre les schémas. La comparaison des lignes de deux tableaux entiers prend Enterprise ou Ultimate."
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "80d39491d224",
-      "t": "**Un changement de nom laisse le SQL enregistré derrière.** DataGrip répertorie les requêtes qui utilisent une colonne avant de la renommer. Nous n’avons trouvé aucune liste équivalente dans DBeaver."
+      "h": "dc95d02470b8",
+      "t": "**Un renommage ne met pas à jour le SQL enregistré.** DataGrip liste les requêtes qui utilisent une colonne avant de la renommer. DBeaver 26.3.1 n’a affiché aucune liste de ce type lors de notre test avec SQLite."
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",

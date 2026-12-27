@@ -113,9 +113,10 @@ export const googleChrome: GuideData = {
       },
       {
         id: "netflix-and-other-protected-video",
-        name: "Netflix and other protected video",
+        name: "Protected video (DRM test)",
         values: ["verified", "verified", "verified", "verified"],
-        note: "Google says Chrome supports Widevine, the component Netflix uses for protected video. Brave says it asks before installing Widevine. Google lists Firefox Browser as supporting Widevine. Two public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix or check playback in the other browsers.",
+        note: "A protected test video played in Chrome, Brave 1.101.68 and Zen 1.28b on a Mac. Brave needed Widevine turned on first. We didn’t try Netflix. Google lists Firefox Browser as supporting Widevine; we didn’t play a video in it.",
+        tested: [0, 1, 2],
         sources: [
           "https://developers.google.com/widevine/drm/overview",
           "https://brave.com/blog/native-arm64-windows-support/",

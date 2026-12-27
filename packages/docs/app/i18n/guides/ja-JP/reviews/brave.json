@@ -109,8 +109,8 @@
       "t": "最終更新日 2026年12月。ブラウザのドキュメントとリリースノートを使って、Mac 版 Brave 1.101.67 と Google Chrome 159.0.8154.113 を比較しました。"
     },
     "rev:brave:method[1][0]": {
-      "h": "7223d8d261d1",
-      "t": "ブックマークの読み込みは架空の Chrome データで試しました。端末の同期と広告ブロックについての回答は Brave の情報です。Netflix アカウントでの再生は確認していません。"
+      "h": "20276a40de93",
+      "t": "ブックマークの読み込みは架空の Chrome データで試しました。端末の同期と広告ブロックについての回答は Brave の情報です。Mac の Brave 1.101.68 で保護されたテスト動画を再生しましたが、Netflix は試していません。"
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -365,8 +365,8 @@
       "t": "Netflix は使えますか？"
     },
     "rev:brave:qa[4][1]": {
-      "h": "eaf0ef88b43f",
-      "t": "**保護された動画を再生するには、Widevine のインストールを求められると Brave は説明しています。** Netflix アカウントでの再生は試していません。"
+      "h": "b283f0e04a0c",
+      "t": "**保護された動画には Widevine をオンにします。** オンにしたところ、Mac の Brave 1.101.68 で保護されたテスト動画が再生されました。Netflix そのものは試していません。"
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
@@ -477,8 +477,8 @@
       "t": "Chrome には Gemini、Brave には Leo があります。"
     },
     "rev:brave:note:netflix-and-other-protected-video": {
-      "h": "7e1040821a9f",
-      "t": "Netflix などの保護された動画の再生には Widevine のインストールを求められます（仕様を確認済み。Netflix アカウントでのテストは未実施）。"
+      "h": "ea14a55d0a8d",
+      "t": "Widevine をオンにすると、Mac の Brave 1.101.68 で保護されたテスト動画が再生されました。Netflix そのものは試していません。"
     },
     "rev:brave:note:sync-between-computers": {
       "h": "65b6ed1294a4",

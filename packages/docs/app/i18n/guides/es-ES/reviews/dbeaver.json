@@ -77,8 +77,8 @@
       "t": "**Algunas herramientas conocidas son de pago.** DBeaver incluye los gráficos de resultados de consultas y la compatibilidad con MongoDB en Lite, por $113 al año. Comparar las filas de dos tablas completas requiere Enterprise, por $255 al año, o Ultimate."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "t": "**Cambiar el nombre de una columna requiere más cuidado.** JetBrains muestra cómo DataGrip enumera las consultas afectadas por un cambio de nombre. No encontramos una función equivalente en DBeaver, así que compruebe si el nombre antiguo aparece en su SQL guardado."
+      "h": "e1cfe3cb6af4",
+      "t": "**Cambiar el nombre de una columna exige más cuidado.** JetBrains muestra cómo DataGrip lista las consultas afectadas. DBeaver 26.3.1 no listó las nuestras en una prueba con SQLite, así que busca el nombre antiguo en tu SQL guardado."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -877,12 +877,12 @@
       "t": "Cada función disponible solo en una edición de pago de DBeaver suma medio punto para DBeaver Community."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "No se encontró ninguna lista de consultas afectadas"
+      "h": "237ae23382a2",
+      "t": "No mostró las consultas afectadas"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**Busca el nombre antiguo en tu SQL guardado** por tu cuenta."
+      "h": "d24c4aa963f8",
+      "t": "**Busca tú mismo el nombre antiguo en el SQL guardado.** Cambiamos el nombre de una columna en DBeaver Community 26.3.1 con SQLite y dos scripts guardados y conectados. La vista previa mostró solo la sentencia ALTER TABLE, ningún script marcó el nombre antiguo y el error apareció solo al ejecutar cada consulta."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",

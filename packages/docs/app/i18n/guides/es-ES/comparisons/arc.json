@@ -169,8 +169,8 @@
       "t": "**Tus extensiones de Chrome se quedan atrás.** Muchas tienen una versión para Firefox, pero no todas. Alguien que se cambió y sigue usando Zen dice que a veces las extensiones funcionan peor."
     },
     "alt:arc:app:zen.rev.bad[1]": {
-      "h": "750c8ebd8f80",
-      "t": "**Netflix, Disney+, Prime Video y el reproductor web de Spotify no estaban disponibles en Mac y Windows en Zen 1.27.1b.** Dos vídeos públicos de Widevine se reprodujeron en un Mac en la versión 1.28b, pero no hemos probado esos servicios en esa versión."
+      "h": "cc092ca14b0e",
+      "t": "**No hemos probado Netflix en Zen.** Un vídeo de prueba protegido se reprodujo en la 1.28b en un Mac. Zen dijo que el vídeo protegido no funcionaba en la 1.27.1b."
     },
     "alt:arc:app:zen.rev.bad[2]": {
       "h": "3d515abb0cb3",
@@ -485,8 +485,8 @@
       "t": "**Elige Zen primero** si usabas Arc por sus espacios, pestañas fijadas y vistas previas de enlaces.\n\n**Elige Brave** si dependes de una extensión de Chrome o quieres usar el mismo navegador en el móvil.\n\n**Elige Dia** si quieres importar contraseñas y extensiones desde Arc y prefieres seguir con la misma empresa."
     },
     "cmp:arc:method": {
-      "h": "301ca158d76b",
-      "t": "Última actualización: diciembre de 2026. La tabla de funciones cubre Arc, Zen y Brave. Sus respuestas proceden de los sitios web, la documentación, las notas de versión y el código público de los creadores, y de informes publicados sobre Arc. Probamos Brave 1.101.68 nosotros mismos el 23 de diciembre de 2026 para las pestañas antiguas, las vistas previas de enlaces y la apertura de enlaces en un espacio elegido. Probamos Glance de Zen en Zen 1.27.1b nosotros mismos el 23 de diciembre de 2026: Mayús+clic abrió nuestro enlace de prueba sobre la página. Las reglas de enrutamiento de espacios de Zen proceden de sus notas de versión 1.28b. También comprobamos dos vídeos públicos de Widevine en un Mac en la versión 1.28b, una versión posterior a la compilación 1.27.1b que revisamos. Todo lo que respecta al cierre de Arc procede del sitio de su creador, leído el día en que cerró. No pudimos usar Arc ni probar la importación a Zen, porque Arc ya había cerrado. Dejamos los marcadores y la sincronización entre ordenadores fuera de la tabla de funciones, porque no pudimos comprobarlos en Arc. Lo que Zen importa procede de sus notas de versión y su código fuente. La lista refleja lo que algunos usuarios de Arc desean, como traer los espacios de Arc, así que estas notas difieren de las de nuestra página de Chrome. La comprobación de vídeo cubre solo Mac. El no de Brave para los espacios de Arc procede del código de importación para Mac de la versión 1.101.67. Dos filas dan cero puntos a Arc. No pudimos verificar la reproducción de Netflix, y la importación de espacios desde Arc solo se aplica a los navegadores a los que cambias."
+      "h": "13b1a986b16b",
+      "t": "Última actualización: diciembre de 2026. La tabla de funciones cubre Arc, Zen y Brave. Sus respuestas proceden de los sitios web, la documentación, las notas de versión y el código público de los creadores, y de informes publicados sobre Arc. Probamos Brave 1.101.68 nosotros mismos el 23 de diciembre de 2026 para las pestañas antiguas, las vistas previas de enlaces y la apertura de enlaces en un espacio elegido. Probamos Glance de Zen en Zen 1.27.1b nosotros mismos el 23 de diciembre de 2026: Mayús+clic abrió nuestro enlace de prueba sobre la página. Las reglas de enrutamiento de espacios de Zen proceden de sus notas de versión 1.28b. El 27 de diciembre también reprodujimos vídeos de prueba públicos de Widevine en un Mac en Zen 1.28b, una versión posterior a la 1.27.1b que revisamos, y en Brave 1.101.68. Todo lo que respecta al cierre de Arc procede del sitio de su creador, leído el día en que cerró. No pudimos usar Arc ni probar la importación a Zen, porque Arc ya había cerrado. Dejamos los marcadores y la sincronización entre ordenadores fuera de la tabla de funciones, porque no pudimos comprobarlos en Arc. Lo que Zen importa procede de sus notas de versión y su código fuente. La lista refleja lo que algunos usuarios de Arc desean, como traer los espacios de Arc, así que estas notas difieren de las de nuestra página de Chrome. La comprobación de vídeo cubre solo Mac. El no de Brave para los espacios de Arc procede del código de importación para Mac de la versión 1.101.67. Dos filas dan cero puntos a Arc. No pudimos verificar la reproducción de Netflix, y la importación de espacios desde Arc solo se aplica a los navegadores a los que cambias."
     },
     "cmp:arc:row:a-space-for-each-project.note": {
       "h": "7954db48262c",
@@ -529,8 +529,8 @@
       "t": "Zen: también se llaman Boosts. Brave: con una extensión."
     },
     "cmp:arc:row:netflix-and-other-protected-video.note": {
-      "h": "1edc140b62c9",
-      "t": "Dos vídeos de prueba públicos de Widevine se reprodujeron en Zen 1.28b en un Mac. No probamos Netflix. Brave dice que pregunta antes de instalar Widevine, el componente que Netflix usa para el vídeo protegido. Si Arc reproducía Netflix y otro vídeo protegido no se indica en las páginas que pudimos leer, y Arc ya no está disponible para probarlo."
+      "h": "85b5d3b5660e",
+      "t": "Un vídeo de prueba protegido se reprodujo en Zen 1.28b y en Brave 1.101.68 en un Mac. En Brave hubo que activar antes Widevine. No probamos Netflix. Zen dijo que el vídeo protegido no funcionaba en la 1.27.1b. Arc no se pudo probar: una instalación nueva de Arc 1.178.2 en un Mac solo mostró un mensaje de despedida, sin forma de iniciar sesión."
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
       "h": "d3ef42d8b295",
@@ -809,8 +809,8 @@
       "t": "Zen se desplaza hacia abajo en un artículo sobre árboles urbanos hasta un gráfico de temperaturas y luego vuelve hacia la parte superior."
     },
     "cmp:arc:row:netflix-and-other-protected-video.reasons.why[0]": {
-      "h": "f2c0b5dce793",
-      "t": "No se indica; Arc está descontinuado"
+      "h": "7929e3e4a0a5",
+      "t": "Cerrado; una instalación nueva no deja entrar"
     },
     "cmp:arc:row:your-arc-spaces-imported.reasons.why[0]": {
       "h": "b3a763fd224a",

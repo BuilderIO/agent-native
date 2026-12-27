@@ -120,7 +120,7 @@ export const arcAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Your Chrome extensions stay behind.** Many have a Firefox version, but not all. One person who moved and stayed says the extensions are sometimes worse.",
-          "**Netflix, Disney+, Prime Video and Spotify’s web player were unavailable on Mac and Windows in Zen 1.27.1b.** Two public Widevine videos played on a Mac in 1.28b, but we haven’t tried those services in that version.",
+          "**We haven’t tried Netflix itself in Zen.** A protected test video played in 1.28b on a Mac. Zen said protected video didn’t work in 1.27.1b.",
           "**Interactive sites looked wrong in Zen for one person who went back to Arc, and Zen sometimes uses up memory for another.**",
         ],
         quotes: [
