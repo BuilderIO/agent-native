@@ -318,7 +318,7 @@ export const pdfcraft: AppGuide = {
     "trusted-timestamps":
       "PdfCraft can’t ask a timestamp server to verify when you signed.",
     "sign-documents":
-      "PdfCraft supports typed and certificate signatures from the command line on Mac. Its makers also list drawn signatures. Free Acrobat Reader let us sign a PDF with a certificate while signed out. Reader showed the signature as valid when we reopened the copy on the same Mac. In Acrobat Pro, we stopped at the password step for a new digital ID.",
+      "Adobe says you can fill in and sign PDF forms in Acrobat. PdfCraft supports typed and certificate signatures from the command line on Mac. Its makers also list drawn signatures. Free Acrobat Reader let us sign a PDF with a certificate while signed out. Reader showed the signature as valid when we reopened the copy on the same Mac. In Acrobat Pro, we stopped at the password step for a new digital ID.",
   },
   reports: [
     {

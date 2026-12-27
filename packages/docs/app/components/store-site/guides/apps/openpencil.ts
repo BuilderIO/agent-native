@@ -77,7 +77,7 @@ export const openpencil: AppGuide = {
       "OpenPencil documents code export, but lacks a full inspect view. Figma’s full Dev Mode needs a Dev or Full seat.",
     ai: "Figma’s AI has a credit limit. OpenPencil documents an AI chat, which we haven’t tried.",
     "own-ai":
-      "OpenPencil works with a paid AI account of your own, or your ChatGPT plan in the desktop app. Figma lists AI models and credit limits, but the pages we checked don’t say whether you can connect your own AI account.",
+      "OpenPencil works with a paid AI account of your own, or your ChatGPT plan in the desktop app. You can connect an outside AI agent to edit Figma designs. We couldn’t confirm that you can use your own account with Figma’s built-in AI.",
     "own-files":
       "Figma keeps your files on its servers, and you can save copies. OpenPencil keeps ordinary files on your computer.",
     "open-figma":
