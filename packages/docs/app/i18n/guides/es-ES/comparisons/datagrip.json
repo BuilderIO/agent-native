@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "0e05c9488a24",
-      "t": "Cambiar el nombre de una columna lleva unos segundos. **¿Puede un editor SQL gratuito mostrarte qué consultas podrían fallar** antes de hacer el cambio?"
+      "h": "e547ed50c00f",
+      "t": "Antes de cambiar el nombre de una columna, DataGrip te muestra qué consultas la usan. **¿Una alternativa gratuita señalará las mismas consultas** antes de que hagas el cambio?"
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",
@@ -77,12 +77,12 @@
       "t": "Hacker News, 2025"
     },
     "alt:datagrip:orig.rev.q[2].text": {
-      "h": "7ca20947c3fd",
-      "t": "Sigo queriendo mucho DataGrip, pero es el último de sus IDE que estoy usando, después de ser entusiasta de WebStorm e IntelliJ durante diez años."
+      "h": "0040abf4995d",
+      "t": "Funciona muy bien en Ubuntu y es un placer usarla para todas mis necesidades de SQL."
     },
     "alt:datagrip:orig.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Opiniones en la tienda de aplicaciones de Linux, 2026"
     },
     "alt:datagrip:orig.rev.q[3].text": {
       "h": "db2d0973ea3a",
@@ -421,8 +421,8 @@
       "t": "Estructura enumerada gratis"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "024fd47be0c3",
-      "t": "Importa la carpeta de proyecto de DataGrip (File, luego Import); las contraseñas y claves SSH van aparte. El script coincidente y la comparación de datos de tablas completas necesitan Enterprise o Ultimate."
+      "h": "419bcf5b6747",
+      "t": "Importa la carpeta del proyecto de DataGrip (\"File\" y luego \"Import\"); **las contraseñas y las claves SSH se importan por separado**. Para comparar scripts y datos de tablas completas necesitas Enterprise o Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "8c3e12edb678",

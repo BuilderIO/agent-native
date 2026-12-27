@@ -16,7 +16,7 @@ export const qcad: AppGuide = {
     "QCAD Community suits 2D work you can deliver as a DXF drawing or a scaled PDF. If a client needs an editable DWG or a set of linked sheets, keep AutoCAD for that job.",
   verdict: {
     intro:
-      "QCAD lets you draw precise 2D plans and print them to scale. **Which tools can you keep using for free** when the Professional trial ends?",
+      "The QCAD Professional trial is over, but your drawing is only half finished. **Which tools can you keep using for free?**",
     good: [
       "**Draft from measurements.** Enter lengths and angles directly instead of lining up each corner by eye.",
       "**Keep repeated details consistent.** A single change to a block updates every copy of that block.",

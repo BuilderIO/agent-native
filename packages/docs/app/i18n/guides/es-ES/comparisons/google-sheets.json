@@ -173,12 +173,12 @@
       "t": "**No hay un historial de versiones al que recurrir.** Guarda una copia antes de hacer cambios grandes para poder volver atrás."
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "Usé gridcraft y me funcionó increíblemente bien para lo que necesitaba."
+      "h": "783e323325be",
+      "t": "Una aplicación muy rápida, mucho mejor que LibreOffice"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Opiniones en la tienda de aplicaciones de Linux, 2026"
     },
     "alt:google-sheets:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -225,8 +225,8 @@
       "t": "¿Puede GridCraft ejecutar mis macros de Google Sheets?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
-      "h": "f09520e53663",
-      "t": "No. Las macros de Google Sheets están escritas en Apps Script, que se ejecuta en los servidores de Google. Según su documentación, GridCraft puede grabar y reproducir sus propias macros, así que tendrías que volver a grabarlas."
+      "h": "342781ff02dd",
+      "t": "**Tendrá que volver a grabar las macros.** Google Sheets usa Apps Script, que se ejecuta en los servidores de Google. GridCraft puede grabar y reproducir sus propias macros."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "abd1ee685fdb",
@@ -461,8 +461,8 @@
       "t": "Sin edición en directo"
     },
     "alt:google-sheets:compat.table.row[0].c[2]": {
-      "h": "918faa1453a9",
-      "t": "Vuelva a escribir las fórmulas que deben actualizarse. QUERY, ARRAYFORMULA y SPLIT mantuvieron los resultados anteriores al cambiar un valor. FILTER con dos condiciones dio un total incorrecto sin avisar. SORT devolvió un error al ordenar de mayor a menor."
+      "h": "f6b2ad3fe9ac",
+      "t": "Reescriba las fórmulas que deban actualizarse. QUERY, ARRAYFORMULA y SPLIT conservaron los resultados antiguos después de cambiar un valor. FILTER con dos condiciones **dio un total incorrecto sin avisar**. SORT devolvió un error al ordenar de mayor a menor."
     },
     "alt:google-sheets:compat.table.row[1].c[0]": {
       "h": "f743ef6fa94d",
@@ -485,8 +485,8 @@
       "t": "Archivo compartido, cambios guardados"
     },
     "alt:google-sheets:compat.table.row[2].c[2]": {
-      "h": "d65294150c3f",
-      "t": "En Google Sheets, descarga tu hoja de cálculo como archivo de Microsoft Excel y luego abre el archivo .xlsx en Calc. El uso compartido, el historial de versiones y Apps Script siguen en el original de Google, así que comprueba los totales y guarda una copia."
+      "h": "843c443beda2",
+      "t": "En Google Sheets, descargue la hoja de cálculo como archivo de Microsoft Excel y luego abra el archivo .xlsx en Calc. **El uso compartido, el historial de versiones y Apps Script se mantienen en el original de Google**, así que compruebe los totales y una copia guardada."
     },
     "alt:google-sheets:cred[0].text": {
       "h": "cc5f9137f98e",
@@ -633,12 +633,12 @@
       "t": "**Funciones de Excel que aún no están disponibles** y fuentes que no aparecen en la lista. Algunas personas dicen que los archivos grandes se ralentizan o bloquean la ventana. Una persona perdió su trabajo."
     },
     "cmp:google-sheets:fb[1].q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "Usé gridcraft y me funcionó increíblemente bien para lo que necesitaba."
+      "h": "783e323325be",
+      "t": "Una aplicación muy rápida, mucho mejor que LibreOffice"
     },
     "cmp:google-sheets:fb[1].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Opiniones en la tienda de aplicaciones de Linux, 2026"
     },
     "cmp:google-sheets:fb[2].love": {
       "h": "885598f6cf7b",

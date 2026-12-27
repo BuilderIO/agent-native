@@ -5,8 +5,8 @@
       "t": "Avis sur Squoosh : peut-il remplacer TinyPNG en 2027 ?"
     },
     "rev:squoosh:edition": {
-      "h": "3bcc34a5467d",
-      "t": "Décembre 2026 · application web Squoosh"
+      "h": "72f2560678de",
+      "t": "Évalué en décembre 2026"
     },
     "rev:squoosh:intro": {
       "h": "ed720687c3e6",
@@ -41,8 +41,8 @@
       "t": "Fonctionnalités"
     },
     "rev:squoosh:tradeoff": {
-      "h": "eddbf5c70fe2",
-      "t": "Squoosh vous permet de contrôler la qualité, les dimensions et le format. **TinyPNG peut aussi supprimer les arrière-plans et compresser les images lorsque vous les ajoutez à WordPress.**"
+      "h": "4f8e647d8d98",
+      "t": "**Squoosh vous permet de choisir le compromis entre taille et niveau de détail.** Vous pouvez modifier la qualité, les dimensions et le format tout en comparant les deux images.\n\nTinyPNG peut aussi supprimer les arrière-plans et compresser les images lorsque vous les ajoutez à WordPress."
     },
     "rev:squoosh:takeaway": {
       "h": "41c217d5cdf8",
@@ -245,8 +245,8 @@
       "t": "Squoosh est-il vraiment gratuit ?"
     },
     "rev:squoosh:qa[0][1]": {
-      "h": "e1ecc7b16199",
-      "t": "Oui. L’application web est gratuite, le code est open source et vous n’avez pas besoin de compte."
+      "h": "83e813f13788",
+      "t": "**Squoosh est gratuit et ne nécessite pas de compte.** Son code est open source."
     },
     "rev:squoosh:qa[0][2]": {
       "h": "a4556b38a168",
@@ -269,8 +269,8 @@
       "t": "Puis-je utiliser Squoosh sans Internet ?"
     },
     "rev:squoosh:qa[2][1]": {
-      "h": "9f93403a0fd4",
-      "t": "Oui, après l’avoir utilisé en ligne dans ce navigateur. Vous pouvez aussi l’installer depuis votre navigateur pour l’ouvrir dans sa propre fenêtre."
+      "h": "b775f16cb0df",
+      "t": "**Ouvrez Squoosh en ligne une fois** dans le navigateur que vous utiliserez hors ligne. Vous pouvez aussi l’installer depuis votre navigateur pour l’ouvrir dans sa propre fenêtre."
     },
     "rev:squoosh:qa[2][2]": {
       "h": "578f4c40513c",
@@ -281,8 +281,8 @@
       "t": "Squoosh est-il encore mis à jour ?"
     },
     "rev:squoosh:qa[3][1]": {
-      "h": "1f33ed495043",
-      "t": "Le code principal de Squoosh a été modifié pour la dernière fois en août 2024. Si vous avez besoin d’un format précis, vérifiez qu’il fonctionne dans votre navigateur avant de changer d’outil."
+      "h": "d1734a86cbe3",
+      "t": "Le code principal de Squoosh **a été modifié pour la dernière fois en août 2024**. Si vous avez besoin d’un format particulier, vérifiez qu’il fonctionne dans votre navigateur avant de changer d’outil."
     },
     "rev:squoosh:qa[3][2]": {
       "h": "33bf9b165093",
@@ -293,8 +293,8 @@
       "t": "Dois-je enregistrer mon image au format WebP ou AVIF ?"
     },
     "rev:squoosh:qa[4][1]": {
-      "h": "2c911754f85e",
-      "t": "Comparez WebP d’un côté et AVIF de l’autre. Vérifiez les détails fins avant de choisir le fichier le plus petit."
+      "h": "0057f7c923ec",
+      "t": "**Comparez WebP et AVIF côte à côte.** Vérifiez les détails fins avant de choisir le fichier le plus léger."
     },
     "rev:squoosh:qa[4][2]": {
       "h": "5e5158a9ebb4",
@@ -329,12 +329,12 @@
       "t": "Un utilisateur trouve que **le nombre de réglages peut sembler excessif**."
     },
     "rev:squoosh:rep:fb[1].q[0].text": {
-      "h": "e8c69a5f97e5",
-      "t": "J’adore squoosh ! C’est l’une des rares PWA que j’ai installées et que j’utilise vraiment régulièrement."
+      "h": "dfd90e783304",
+      "t": "squoosh est plutôt pratique si vous voulez gagner encore un peu de place ou comparer différents formats"
     },
     "rev:squoosh:rep:fb[1].q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "851acb668940",
+      "t": "Forum Blocs, 2025"
     },
     "rev:squoosh:rep:fb[1].q[1].text": {
       "h": "47b94da9e95a",

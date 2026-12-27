@@ -16,7 +16,7 @@ export const cadcraft: AppGuide = {
     "CADCraft’s web app is an option for a 2D plan that won’t go back to AutoCAD, if you can get a DXF. **Keep AutoCAD if a client needs an editable drawing back.**",
   verdict: {
     intro:
-      "CADCraft lets you draft a floor plan to scale and print it for free. If a client sends you an AutoCAD drawing, **what survives the trip back?**",
+      "A client sends you an AutoCAD drawing for one small change. **Will they still be able to edit it** when you send it back?",
     good: [
       "**Keep cutouts clear when you hatch a panel.** Our hatch stayed editable when we reopened the DXF and printed in black without filling the holes.",
       "**Walls can line up precisely.** Snap to endpoints, midpoints and line intersections.",

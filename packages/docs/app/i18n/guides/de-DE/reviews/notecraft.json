@@ -5,8 +5,8 @@
       "t": "NoteCraft im Test: Kann es OneNote ersetzen?"
     },
     "rev:notecraft:edition": {
-      "h": "ec8d5f8dc84d",
-      "t": "Getestet im Dezember 2026 · NoteCraft 0.0.42 auf einem Mac (läuft auch unter Windows und Linux, Android-Testversion verfügbar)"
+      "h": "7636bba034b8",
+      "t": "Geprüft im Dezember 2026 · Mac (auch für Windows und Linux verfügbar, mit einer Android-Testversion)"
     },
     "rev:notecraft:intro": {
       "h": "da72f21762ab",
@@ -33,8 +33,8 @@
       "t": "Auf einem Mac trennen farbige Abschnitte die Seiten. Suchergebnisse bleiben neben der geöffneten Seite, damit Sie einem Thema über mehrere Notizbücher hinweg folgen können."
     },
     "rev:notecraft:snag": {
-      "h": "f1ea697d54bb",
-      "t": "Legen Sie eine zweite Kopie an, wenn Sie NoteCraft in Agent-Native verwenden. Das Menü File blieb hängen, der Notizbuch-Export schlug fehl und beim Löschen einer Seite oder eines Abschnitts trat ein Fehler mit dem Papierkorb auf."
+      "h": "cfc2d13a45fa",
+      "t": "Bewahren Sie eine Sicherungskopie außerhalb von Agent-Native auf. Wir konnten ein Notizbuch nicht exportieren, das Menü File fror ein und beim Löschen einer Seite oder eines Abschnitts erschien ein Fehler mit dem Papierkorb. Im neueren Webversion funktionierte das Menü File."
     },
     "rev:notecraft:comparison": {
       "h": "5697d03daef4",
@@ -153,8 +153,8 @@
       "t": "Was Sie übernehmen"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "ef6a825ea637",
-      "t": "Prüfen Sie die Seiten, die Ihnen wichtig sind, besonders Bilder und Handschrift, bevor Sie sich auf ein importiertes Notizbuch verlassen."
+      "h": "084477145b95",
+      "t": "**Prüfen Sie Bilder und Handschrift** auf den Seiten, die Sie brauchen, bevor Sie die Originale wegräumen."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "5 von 5 konvertiert"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "64b7e2105ba7",
-      "t": "Prüfen Sie Bilder und Stiftmarkierungen nach dem Import. Das Mac-Tool meldete in zwei von fünf Notizbüchern fehlende Bilder oder Dateien. Zwei Notizbücher enthielten jeweils über 1,000 Bilder. Wir haben ein Notizbuch in der Mac-App geöffnet. Auf beiden geprüften Seiten saßen die Stiftmarkierungen etwa zwei Zeilen zu hoch."
+      "h": "029708ba6d49",
+      "t": "Prüfen Sie Bilder und Stiftmarkierungen nach dem Import. Das Mac-Tool meldete **fehlende Bilder oder Dateien** in zwei von fünf Notizbüchern. Zwei Notizbücher enthielten jeweils mehr als 1.000 Bilder. Wir haben ein Notizbuch in der Mac-App geöffnet. Auf beiden geprüften Seiten waren die Stiftmarkierungen etwa zwei Zeilen zu hoch."
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -185,16 +185,16 @@
       "t": "Keine gefunden"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
-      "h": "ee18767a89f3",
-      "t": "Wir haben keine Möglichkeit gefunden, ein bearbeitbares Notizbuch zurück an OneNote zu senden. Die Mac-Desktop-App von NoteCraft speichert jede Seite in einem lokalen Ordner."
+      "h": "d408b98b1a86",
+      "t": "Wir haben **keine Möglichkeit gefunden, ein bearbeitbares Notizbuch zurück an OneNote zu senden**. Die Mac-Desktop-App von NoteCraft speichert jede Seite in einem lokalen Ordner."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.heading": {
       "h": "4bff04b83c06",
       "t": "Kann ich einen Plan skizzieren und beschriften?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "2a7d1ff54299",
-      "t": "**Sie können Beschriftungen und Bilder unabhängig voneinander verschieben, wenn sich ein Plan ändert.** Getippte Notizen blieben erhalten, als wir NoteCraft in Agent-Native neu gestartet haben."
+      "h": "0f50fe9e2f0f",
+      "t": "**Sie können eine Beschriftung verschieben, ohne das Bild darunter zu verschieben.** In Agent-Native blieben unsere getippten Notizen auch nach einem Neustart an der Stelle, an der wir sie platziert hatten."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -229,8 +229,8 @@
       "t": "Findet NoteCraft meine Notizen wieder?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "948adebc5666",
-      "t": "**Die Suche fand jede Seite mit dem gesuchten Wort.** Die Ergebnisse bleiben neben der geöffneten Seite sichtbar, sodass Sie mehrere Treffer prüfen können, ohne von vorn zu beginnen.\n\nLaut NoteCraft kann die App nach der Einrichtung auch gedruckte Wörter in lateinischer Schrift innerhalb von Bildern lesen. Wir haben das nicht ausprobiert."
+      "h": "c032821f64e9",
+      "t": "**Die Suche zeigt Ihre Treffer neben der geöffneten Seite an.** Sie können mehrere Seiten prüfen, ohne von vorn anzufangen. Jede Seite mit unserem Suchbegriff erschien in den Ergebnissen.\n\nNach der Einrichtung bietet NoteCraft auch eine Suche nach gedruckten Wörtern in lateinischen Buchstaben innerhalb von Bildern. Wir haben das nicht ausprobiert."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
