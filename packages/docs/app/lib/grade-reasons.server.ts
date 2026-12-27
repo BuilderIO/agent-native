@@ -612,11 +612,6 @@ export const gradeReasons: Partial<
           "We haven’t graded this, because we don’t have 10 OneNote notebooks by other people that we’re allowed to use.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "We didn’t sign in to OneNote, so we had no notebook there to time.",
-        status: "Not tested",
-      },
     },
     NoteCraft: {
       "User feedback": {
@@ -1327,11 +1322,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t graded this, because we don’t have 10 OneNote notebooks by other people that we’re allowed to use.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We didn’t sign in to OneNote, so we had no notebook there to time.",
         status: "Not tested",
       },
     },
