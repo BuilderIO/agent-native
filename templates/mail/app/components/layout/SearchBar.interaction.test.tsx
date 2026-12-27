@@ -172,7 +172,7 @@ describe("SearchBar suggestion selection", () => {
       getQueriesData: mocks.getQueriesData,
       getQueryCache: () => ({
         subscribe: mocks.subscribeToQueryCache,
-        findAll: ({ queryKey }: { queryKey: string[] }) => [
+        findAll: ({ queryKey }: { queryKey: [string, string, string] }) => [
           {
             state: {
               status: mocks.loadedSearches.has(queryKey[2])
