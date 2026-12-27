@@ -520,10 +520,8 @@ export async function install(
     known.repo === "excalidraw/excalidraw" &&
     app.setup.length > 0;
   const prepare = setup && canPrepare;
-  if (prepare && app.setup[0])
-    command(root, app.setup[0], app.setup.slice(1), {
-      env: appEnvironment(app, root) ?? process.env,
-    });
+  if (prepare)
+    preparePackages(app, root, base, appEnvironment(app, root) ?? process.env);
   progress("Installed " + id + " in " + root + ".");
   return {
     ...app,
@@ -635,6 +633,33 @@ function buildCargo(
       return msg.executable;
   }
   throw new Failure(1, "Cargo did not report a " + name + " executable.");
+}
+
+// A package manager can leave node_modules behind even when setup is interrupted.
+// Record success outside the checkout and only reuse it for the same source.
+function preparePackages(
+  app: Installed,
+  cwd: string,
+  commit: string,
+  env: NodeJS.ProcessEnv,
+) {
+  const [program, ...args] = app.setup;
+  if (!program) return;
+  const marker = join(
+    rootOf(app.root).common,
+    "agent-native",
+    "setup",
+    hash(JSON.stringify(["packages", cwd, app.setup])) + ".json",
+  );
+  if (
+    existsSync(marker) &&
+    existsSync(join(cwd, "node_modules")) &&
+    json(marker).commit === commit
+  )
+    return;
+  rmSync(marker, { force: true });
+  command(cwd, program, args, { env });
+  save(marker, { commit });
 }
 
 function runCustomStep(
@@ -780,11 +805,9 @@ export async function openApp(
   } else {
     if (
       !builtinCargo &&
-      (state.published || !managed || runtime || app.communityRepo) &&
-      app.setup[0] &&
-      !existsSync(join(cwd, "node_modules"))
+      (state.published || !managed || runtime || app.communityRepo)
     )
-      command(cwd, app.setup[0], app.setup.slice(1), { env });
+      preparePackages(app, cwd, state.commit, env);
     const cargo = () => buildCargo(app, cwd, { ...env, ...cargoEnv });
     launch = builtinNative
       ? nativeLaunch(app.id, cwd, rootOf(app.root).common, env, state.commit)
@@ -798,10 +821,13 @@ export async function openApp(
   }
   const [executable, ...args] = launch;
   check(executable, "No known launch command");
+  // Desktop owns a process group until it receives the launch result. Keep the
+  // app in that group so even a forced shutdown of the CLI can stop the app.
+  const detached = !foreground && process.env.AN_MOD_SUPERVISED !== "1";
   const child = spawn(executable, args, {
     cwd,
     env,
-    detached: !foreground,
+    detached,
     stdio: foreground ? ["ignore", 2, 2] : "ignore",
     shell: false,
   });
@@ -848,7 +874,23 @@ export async function openApp(
     };
   }
   // Background apps stay open. Allow their package manager to reject startup.
-  await Promise.race([exited, delay(2000, undefined, { ref: false })]);
+  const signals = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
+  const cancelStartup = () => {
+    if (!child.pid) return;
+    try {
+      if (detached && process.platform !== "win32")
+        process.kill(-child.pid, "SIGKILL");
+      else child.kill("SIGKILL");
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ESRCH") throw error;
+    }
+  };
+  for (const signal of signals) process.on(signal, cancelStartup);
+  try {
+    await Promise.race([exited, delay(2000, undefined, { ref: false })]);
+  } finally {
+    for (const signal of signals) process.off(signal, cancelStartup);
+  }
   child.unref();
   const lastOpenedAt = markOpened();
   return {

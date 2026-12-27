@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
@@ -677,4 +677,87 @@ test("dev-only agent-native.json launches via app command, and mod updates to ag
   assert.equal(second.state, "closed");
   assert.notEqual(second.source, first.root);
   assert.equal(readFileSync(join(home, "out"), "utf8"), "v2@" + second.source);
+});
+
+test("retry completes interrupted package setup before launch and reuses only successful setup", (t) => {
+  const { home, env, base, call } = setupFixture(t, {
+    "package.json": JSON.stringify({ scripts: { start: "node app.js" } }),
+    ".gitignore": "node_modules/\n",
+  });
+  const bin = join(home, "bin");
+  mkdirSync(bin);
+  env.PATH = bin + ":" + env.PATH;
+  writeFileSync(
+    join(bin, "npm"),
+    `#!/bin/sh
+set -eu
+echo "$1" >> "$HOME/calls"
+if [ "$1" = install ]; then
+  if [ ! -d node_modules ]; then
+    mkdir node_modules
+    kill -TERM $$
+  fi
+  touch node_modules/ready
+else
+  test -f node_modules/ready
+fi
+`,
+    { mode: 0o755 },
+  );
+  const args = [
+    "app",
+    "example/native-tool@" + base,
+    "--dir",
+    join(home, "apps"),
+    "--yes",
+    "--foreground",
+  ];
+  call(args, 1);
+  assert.equal(call(args).state, "closed");
+  assert.equal(call(args).state, "closed");
+  assert.equal(
+    readFileSync(join(home, "calls"), "utf8"),
+    "install\ninstall\nrun\nrun\n",
+  );
+});
+
+test("cancelling a background launch during startup stops the app", async (t) => {
+  const { home, base, env } = setupFixture(t, {
+    "agent-native.json": JSON.stringify({
+      commands: { launch: ["node", "app.mjs"] },
+    }),
+    "app.mjs": `import { writeFileSync } from "node:fs";
+      process.on("SIGTERM", () => {});
+      writeFileSync(process.env.HOME + "/pid", String(process.pid));
+      setInterval(() => {}, 1000);`,
+  });
+  const child = spawn(
+    process.execPath,
+    [
+      cli,
+      "app",
+      "example/native-tool@" + base,
+      "--dir",
+      join(home, "apps"),
+      "--yes",
+      "--json",
+    ],
+    { cwd: home, env },
+  );
+  const done = new Promise((resolve) => child.once("close", resolve));
+  const pidFile = join(home, "pid");
+  await t.waitFor(() => assert.ok(existsSync(pidFile)), { timeout: 15000 });
+  const pid = Number(readFileSync(pidFile, "utf8"));
+  t.after(() => {
+    try {
+      process.kill(pid, "SIGKILL");
+    } catch (error) {
+      if (error.code !== "ESRCH") throw error;
+    }
+  });
+  child.kill("SIGTERM");
+  assert.notEqual(await done, 0);
+  await t.waitFor(() =>
+    assert.throws(() => process.kill(pid, 0), { code: "ESRCH" }),
+  );
 });
