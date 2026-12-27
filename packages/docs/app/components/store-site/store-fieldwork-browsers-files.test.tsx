@@ -228,3 +228,15 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   expect(linux?.graded).toBeFalsy();
   expect(linux?.method).toContain("stored original unchanged");
 });
+
+it("uses the same hosted inbox for Gmail and Mail and keeps Thunderbird’s separate MailCraft test", () => {
+  const guide = alternatives.find((page) => page.slug === "gmail");
+  const review = reviewFor("mail");
+  assert(guide && review);
+  const comparison = guideScores(guide);
+  expect(comparison.originalScores.performance).toBeCloseTo(87.7591, 4);
+  expect(
+    comparison.rows.find((row) => row.app === "Thunderbird")?.performance,
+  ).toBeCloseTo(12.86843, 4);
+  expect(reviewReport(review).score.performance).toBeCloseTo(40.4141, 4);
+});

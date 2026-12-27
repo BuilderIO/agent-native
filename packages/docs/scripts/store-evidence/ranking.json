@@ -32,6 +32,7 @@
     "mailcraft": "We don’t have an Outlook test mailbox to check edited drafts.",
     "freecad": "We can’t open the edited STEP files in SOLIDWORKS to check them."
   },
+  "closedSource": ["cursor", "gemini", "google-drive", "google-slides"],
   "notRanked": [
     {
       "id": "open-webui",
@@ -45,6 +46,7 @@
     }
   ],
   "speedGrades": [
+    "gmail",
     "loom",
     "chatgpt",
     "amplitude",
