@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "fe81662a6e6b",
-      "t": "After Effects continue de vous facturer entre deux projets. EffectCraft et HyperFrames sont gratuits et fonctionnent de façons complètement différentes. **Vos anciens projets, vos plug-ins et des années d’habitudes** ne vous suivront peut-être pas tous."
+      "h": "09ab72dff92e",
+      "t": "Si vous résiliez After Effects, **pourrez-vous encore ouvrir vos anciens projets et utiliser les plug-ins dont dépend votre travail ?** EffectCraft et HyperFrames sont gratuits, et chacun propose une façon très différente de créer des animations."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -153,8 +153,8 @@
       "t": "**Il fonctionne là où After Effects ne fonctionne pas.** Une personne l’utilise parce que sa version de macOS est trop ancienne pour les versions récentes d’After Effects."
     },
     "alt:after-effects:app:effectcraft.rev.bad[0]": {
-      "h": "0267b9a5b4ad",
-      "t": "**L’export MP4 peut échouer.** Dans la version installée par Get, tous les exports MP4 H.264 que nous avons essayés ont échoué. ProRes a fonctionné, mais il faudrait convertir ce fichier volumineux avant de le publier en ligne."
+      "h": "713a0cbac242",
+      "t": "**L’export MP4 peut échouer.** Dans l’édition que vous installez avec Get, tous les MP4 H.264 que nous avons essayés ont échoué. ProRes a fonctionné, mais vous devrez convertir ce fichier volumineux avant de le publier en ligne."
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
       "h": "dc03f7eb9497",
@@ -249,8 +249,8 @@
       "t": "HyperFrames remplace moins After Effects qu’il ne permet d’automatiser les vidéos que vous créez encore et encore."
     },
     "alt:after-effects:app:hyperframes.rev.good[0]": {
-      "h": "7a7fdd448a14",
-      "t": "**Un graphique hebdomadaire devient un modèle.** La documentation de HyperFrames montre comment attribuer de nouvelles valeurs à un modèle : les chiffres changent, tandis que la mise en page et les animations restent les mêmes."
+      "h": "dc3225ed7029",
+      "t": "**Un graphique hebdomadaire devient un modèle.** Vous renseignez de nouvelles valeurs dans un modèle : les chiffres changent, tandis que la mise en page et l’animation restent les mêmes."
     },
     "alt:after-effects:app:hyperframes.rev.good[1]": {
       "h": "790eadc475c4",
@@ -401,8 +401,8 @@
       "t": "HyperFrames peut suivre une main et repérer un visage, mais ne dispose pas d’un outil de suivi général. EffectCraft peut appliquer le mouvement suivi à un calque."
     },
     "cmp:after-effects:row:keying.note": {
-      "h": "7fdcb3a87b9b",
-      "t": "HyperFrames peut détourer des personnes, mais ne dispose pas de son propre outil d’incrustation couleur. Son guide vous renvoie vers FFmpeg."
+      "h": "499b60a7f6e8",
+      "t": "HyperFrames peut détourer des personnes, mais ne dispose pas de chroma keyer intégré. Vous pouvez utiliser FFmpeg pour cela."
     },
     "cmp:after-effects:row:cameras.note": {
       "h": "365d77633c73",
@@ -413,8 +413,8 @@
       "t": "HyperFrames montre comment révéler un dégradé dans la forme des lettres à l’aide du code. Nous n’avons pas pu confirmer qu’il est possible d’utiliser une autre piste vidéo comme masque."
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "ca55c35ad62b",
-      "t": "EffectCraft propose l’export MP4, mais celui-ci a échoué chez nous dans la version installée par Get. HyperFrames crée des MP4 avec la ligne de commande. Dans l’éditeur installé par Get, l’export a échoué sur Mac, car il n’a pas trouvé Chrome et n’a pas pu le télécharger."
+      "h": "09b7e2e9c575",
+      "t": "EffectCraft mentionne l’export MP4, mais il a échoué chez nous dans l’édition que vous installez avec Get. HyperFrames crée des MP4 depuis la ligne de commande. Dans l’éditeur que vous installez avec Get, l’export a échoué sur un Mac, car il n’a pas pu trouver ni télécharger Chrome."
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",
@@ -513,8 +513,8 @@
       "t": "Puis-je envoyer un projet EffectCraft à quelqu’un qui utilise After Effects ?"
     },
     "cmp:after-effects:qa[1][1]": {
-      "h": "4eac6ca7fd91",
-      "t": "**Vous pouvez enregistrer un fichier .aep, mais vérifiez-le dans After Effects avant de l’envoyer.** Lors de nos essais, la sélection de nouveau des clips manquants a entraîné la perte de calques ou l’apparition de barres de couleur à la place des séquences.\n\nSi vous modifiez seulement un titre, ne touchez pas aux clips manquants. Tous les projets enregistrés de cette façon ont conservé leurs vidéos."
+      "h": "7a97e8ae4ccf",
+      "t": "**Vous pouvez enregistrer un fichier .aep, mais vérifiez-le dans After Effects avant de l’envoyer.** Quand nous avons sélectionné de nouveau les clips manquants, des calques ont disparu ou des barres de couleur ont remplacé les images.\n\nSi vous ne faites que modifier un titre, ne touchez pas aux clips manquants. Tous les projets enregistrés de cette façon ont conservé leurs vidéos."
     },
     "cmp:after-effects:qa[1][2]": {
       "h": "4626a8007a73",
@@ -537,8 +537,8 @@
       "t": "Lequel peut exporter un titre sur fond transparent ?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "4ecf6015c2a1",
-      "t": "**Les trois le permettent.** Dans EffectCraft, masquez les calques d’arrière-plan et exportez en ProRes 4444. Cela a fonctionné avec son outil en ligne de commande sur Mac, mais nous ne l’avons pas essayé dans la version installée par Get.\n\nDans HyperFrames, le guide conseille de laisser l’arrière-plan vide et d’exporter en MOV pour un éditeur vidéo ou en WebM pour une page web.\n\nUtilisez ces formats plutôt que le MP4 H.264 standard si vous avez besoin de transparence."
+      "h": "82352d743c50",
+      "t": "**Les trois le peuvent.** Dans EffectCraft, masquez les calques d’arrière-plan et exportez en ProRes 4444. Cela a fonctionné depuis la ligne de commande sur un Mac, mais nous ne l’avons pas essayé dans l’édition que vous installez avec Get.\n\nDans HyperFrames, laissez l’arrière-plan vide et exportez en MOV pour un logiciel de montage vidéo ou en WebM pour une page web.\n\nUtilisez ces formats au lieu du MP4 H.264 standard si vous avez besoin de transparence."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

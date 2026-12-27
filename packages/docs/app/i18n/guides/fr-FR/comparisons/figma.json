@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:figma:lead": {
-      "h": "1001023c76c6",
-      "t": "Le prototype semble prêt. Puis un collègue demande **un fichier Figma modifiable** et un bouton qui se met à jour sur tous les écrans."
+      "h": "8f04c37cc49b",
+      "t": "Les boutons, mises en page et prototypes de votre équipe sont tous dans Figma. Si vous passez à un outil de conception gratuit, **quelle part de ce travail pourrez-vous emporter ?**"
     },
     "alt:figma:overview": {
-      "h": "d436e3ff24fc",
-      "t": "Agent-Native Design transforme une description en page web fonctionnelle. Nous n’avons pas essayé d’en créer une pour ce guide."
+      "h": "3b33c0812f29",
+      "t": "FigCraft et OpenPencil vous permettent de commencer à partir d’un fichier Figma. Agent-Native Design commence par une description de la page que vous souhaitez créer."
     },
     "alt:figma:orig.intro": {
       "h": "7e776e904cc3",
@@ -207,6 +207,14 @@
     "alt:figma:app:figcraft.rev.q[0].source": {
       "h": "aa65f4bebea4",
       "t": "XDA Developers, 2026"
+    },
+    "alt:figma:app:figcraft.rev.q[1].text": {
+      "h": "e7a1273d7cf8",
+      "t": "…le collage arrive sous forme de formes vectorielles aplaties avec des tracés de détourage. Le texte, les cadres, la mise en page automatique, les styles et les composants sont perdus."
+    },
+    "alt:figma:app:figcraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:figma:app:figcraft.rev.qa[0].q": {
       "h": "eeb584f5c920",
@@ -557,8 +565,8 @@
       "t": "Figma prend l’avantage quand une équipe **partage une bibliothèque ou dépend de plugins**. Les quatre applications prennent en charge les formes, les commentaires et la mise en page automatique, qui redimensionne un design lorsque son contenu change.\n\nPour les prototypes, FigCraft permet de relier des écrans et de parcourir un design. OpenPencil ne permet pas encore de relier des écrans."
     },
     "cmp:figma:takeaway": {
-      "h": "da32fb47d013",
-      "t": "**Essayez FigCraft pour créer des prototypes hors ligne** si vous concevez seul. Utilisez OpenPencil pour modifier un fichier Figma local et vérifiez la copie dans Figma avant de la renvoyer.\n\nRestez sur Figma si votre équipe modifie les fichiers ensemble, partage une bibliothèque de composants, dépend de plugins ou échange chaque jour des fichiers modifiables."
+      "h": "fcc587316a89",
+      "t": "**Essayez FigCraft pour des prototypes hors ligne** si vous concevez seul. Utilisez OpenPencil pour modifier un fichier Figma local et vérifiez le résultat dans Figma avant de le renvoyer.\n\n**Choisissez Agent-Native Design pour créer une page web interactive** si vous souhaitez partir d’une description et n’avez pas besoin de renvoyer un fichier Figma.\n\n**Restez sur Figma si votre équipe travaille à plusieurs**, partage une bibliothèque de composants, dépend de plugins ou échange des fichiers modifiables au quotidien."
     },
     "cmp:figma:method": {
       "h": "7fe2e4acf5ff",
@@ -652,6 +660,10 @@
       "h": "9b8928f4f045",
       "t": "**Une mise en page qu'ils connaissent déjà.** Un critique a sans cesse retrouvé les outils là où Figma les garde."
     },
+    "cmp:figma:fb[1].miss": {
+      "h": "baaf99e12ccd",
+      "t": "**Des calques modifiables lors du collage dans Figma.** Un utilisateur indique que lorsqu’il colle dans Figma un design créé dans FigCraft, le texte et les composants deviennent des formes aplaties."
+    },
     "cmp:figma:fb[1].q[0].text": {
       "h": "66e65187e192",
       "t": "La majeure partie de mon temps passé dans cet outil jusqu'ici a été à chercher mes outils habituels et à les trouver là où Figma les garde."
@@ -659,6 +671,14 @@
     "cmp:figma:fb[1].q[0].source": {
       "h": "aa65f4bebea4",
       "t": "XDA Developers, 2026"
+    },
+    "cmp:figma:fb[1].q[1].text": {
+      "h": "e7a1273d7cf8",
+      "t": "…le collage arrive sous forme de formes vectorielles aplaties avec des tracés de détourage. Le texte, les cadres, la mise en page automatique, les styles et les composants sont perdus."
+    },
+    "cmp:figma:fb[1].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:figma:fb[2].love": {
       "h": "ac4e0e12413c",

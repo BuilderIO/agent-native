@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "8e7336e4a8bd",
-      "t": "Un rapport peut commencer comme un brouillon partagé et se terminer sous la forme d’un PDF soigneusement mis en page. Quels éditeurs gratuits vous permettent de **rédiger à plusieurs tout en gardant le contrôle sur la page imprimée** ?"
+      "h": "ba8a96b3d400",
+      "t": "Si votre équipe quitte Google Docs, quels éditeurs gratuits vous permettent de **rédiger ensemble et de maîtriser le rendu du rapport à l’impression** ?"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -229,8 +229,8 @@
       "t": "Que se passe-t-il si WordCraft plante pendant que j’écris ?"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "4a726e96c492",
-      "t": "La documentation de WordCraft indique que l’application de bureau enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe. Nous n’avons pas vérifié la récupération dans l’édition web. Gardez une sauvegarde séparée des brouillons importants."
+      "h": "2138a13b8a34",
+      "t": "**Conservez une sauvegarde distincte de vos brouillons importants.** L’application de bureau WordCraft enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe. Nous n’avons pas vérifié la récupération dans la version Web."
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",

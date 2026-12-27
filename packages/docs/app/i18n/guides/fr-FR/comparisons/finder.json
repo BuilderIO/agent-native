@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "803675cba590",
-      "t": "Quand vous triez des photos dans Finder, vous passez d’un onglet à l’autre ou alignez deux fenêtres pour voir le contenu de l’autre dossier. RustyFiles et muCommander affichent deux dossiers dans une seule fenêtre. **Lequel facilite le tri entre dossiers sans jongler avec plusieurs fenêtres ?**"
+      "h": "c25f705af3c9",
+      "t": "**Lequel facilite le tri entre dossiers sans avoir à jongler avec plusieurs fenêtres ?** Dans Finder, vous passez d’un onglet à l’autre ou alignez deux fenêtres pour voir l’autre dossier, tandis que RustyFiles et muCommander affichent deux dossiers dans une seule fenêtre."
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
