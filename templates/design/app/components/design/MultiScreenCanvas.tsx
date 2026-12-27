@@ -9264,6 +9264,13 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           if (ev.shiftKey) {
             handleFrameClick(id, ev);
             suppressNextPick.current = true;
+          } else if (targetIds.length > 1 && !ev.metaKey && !ev.ctrlKey) {
+            // The group drag surface covers every member and the gaps. Only
+            // collapse the selection for a click directly over a member.
+            const hit = getFrameEntryAtPoint(
+              getCanvasPointFromCachedRect(ev.clientX, ev.clientY),
+            );
+            if (hit && targetIds.includes(hit.id)) handleFrameClick(hit.id, ev);
           } else if (wasAlreadySelected) {
             drillIntoScreenAtPoint(id, ev.clientX, ev.clientY, "pick", ev);
           }
@@ -9313,6 +9320,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       finishDrag,
       getCanvasPoint,
       getCurrentFrameEntries,
+      getFrameEntryAtPoint,
       getRenderedFrameEntries,
       getSnapCandidateEntries,
       handleFrameClick,
