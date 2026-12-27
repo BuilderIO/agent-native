@@ -91,6 +91,14 @@ it("shows the verified minimum when missing months could change the letter", () 
 
 it("uses a dated update for supported commercial products without changing the month counts", () => {
   for (const name of [
+    "Ableton Live",
+    "Final Cut Pro",
+    "Notion",
+    "Pitch",
+    "Typora",
+    "dbdiagram.io",
+    "OmniGraffle",
+    "Loom",
     "SOLIDWORKS",
     "Sibelius",
     "Google Docs",
@@ -185,9 +193,8 @@ it("grades originals and alternatives by the same rule, under either name", () =
   expect(releaseSummary(required("Photoshop"))).toBe(
     "public releases in 11 of the last 12 months. Adobe calls 27.11 its September release, but it came out on October 5.",
   );
-  expect(releaseSummary(required("Notion"))).toBe(
-    "public releases in 10 of the last 12 months",
-  );
+  // oracle-change: Notion’s December update qualifies without changing the historical count.
+  expect(required("Notion").releases?.released).toBe(10);
 });
 
 it("says when an app with a short record came out", () => {
