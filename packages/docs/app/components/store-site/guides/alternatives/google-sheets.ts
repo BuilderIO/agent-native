@@ -13,6 +13,9 @@ export const googleSheetsAlternatives: AlternativesGuide = {
     {
       text: "Excel template: Microsoft",
     },
+    {
+      text: "LibreOffice Calc pivot picture: our test workbook pivot table in Calc, December 2026, cropped to the Calc window from a larger screenshot.",
+    },
   ],
   lead: "Your team shares a budget that pulls prices from another spreadsheet. If you move it off Google Sheets, **will the numbers still update for everyone**?",
   overview:
@@ -251,12 +254,20 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       },
     },
     libreoffice: {
+      keepsWindow: true,
       intro:
         "LibreOffice Calc is a free spreadsheet app that opens Excel files on your computer.\n\n**Calc’s file and speed grades come from Excel workbooks.** We haven’t tried a Google Sheets download in Calc.",
       slides: [
         {
           src: "/store-preview/guides/excel/dash-libreoffice.webp",
           alt: "A Project Planner file open in LibreOffice Calc",
+        },
+        {
+          src: "/store-preview/guides/excel/calc-pivot.webp",
+          width: 665,
+          height: 581,
+          alt: "LibreOffice Calc pivot table: Sum of Margin by Region for each product in our Margin workbook",
+          caption: "A Calc pivot table: margin by region for each product.",
         },
       ],
       review: {
