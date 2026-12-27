@@ -1482,11 +1482,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-preview-breakpoints": {
     intro:
-      "**Compare one auto-layout frame at phone**, tablet and desktop widths side by side, before a button wraps or stacks badly.",
+      "Compare phone, tablet and desktop layouts side by side to **spot awkward line breaks and clipped buttons**.",
     points: [
-      "You see one auto-layout frame at phone (390 px), tablet (768 px) and desktop (1280 px) widths side by side, using your current text, fonts and layout rules, so wraps and bad stacking at each width show up before you ship.",
-      "The preview leaves the file, exports and undo history unchanged, and you scroll across to see all three on a smaller screen.",
-      "It needs one selected auto-layout frame; press Escape to return to editing.",
+      "Each preview uses your current text, fonts and layout rules at 390, 768 or 1,280 pixels wide.",
+      "On a small screen, scroll sideways to see all three previews.",
+      "Previewing leaves your file, exports and undo history unchanged.",
     ],
     howTo:
       "Select one auto-layout frame and choose View → Preview breakpoints. Press Escape to return to editing.",
