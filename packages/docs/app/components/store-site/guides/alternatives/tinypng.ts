@@ -167,10 +167,10 @@ export const tinypngAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            text: "I love squoosh! It’s been one of the few PWAs I have installed and actually use regularly.",
-            emphasis: "I love squoosh",
-            source: "Hacker News, 2025",
-            url: "https://news.ycombinator.com/item?id=46279333",
+            text: "squoosh is quite good if you want to squeeze out the last bit or compare different formats",
+            emphasis: "squoosh is quite good",
+            source: "Blocs Forum, 2025",
+            url: "https://forum.blocsapp.com/t/reducing-file-size-for-pictures/25695/2",
           },
           {
             kind: "good",
