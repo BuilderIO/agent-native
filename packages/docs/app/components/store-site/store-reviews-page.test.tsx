@@ -78,7 +78,7 @@ it("shows each card's app icon beside its name, with one button", () => {
   );
 });
 
-// oracle-change: Immich's card shows our own picture, so its credit moved to the list under the reviews too.
+// oracle-change: Immich's card plays a clip now, so it has no chosen picture. Its credit is in the list under the reviews.
 it("shows each chosen picture on its own app's card, with its note", () => {
   const { container } = wrap(<StoreReviewsPage />);
   const chosen = Object.entries(reviewCardPictures);
