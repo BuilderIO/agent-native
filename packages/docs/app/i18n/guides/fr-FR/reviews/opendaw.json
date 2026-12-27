@@ -77,8 +77,8 @@
       "t": "**Les gros morceaux peuvent être lents.** Modifier ou exporter un morceau très dense sur le site web a pris assez longtemps pour interrompre notre travail."
     },
     "rev:opendaw:perf": {
-      "h": "29a9d368a242",
-      "t": "**Attendez-vous à des pauses dès qu’une chanson devient grosse.** Dans une chanson très dense sur le site web d’openDAW, déplacer chaque note vers une nouvelle tonalité a pris plusieurs secondes et enregistrer l’audio a pris près d’une demi-minute.\n\nLe graphique la montre à côté de Helio, un éditeur de notes gratuit qui faisait chacune de ces tâches en moins d’une seconde. Les chansons plus petites peuvent sembler plus rapides, mais nous n’en avons pas chronométré.\n\nNous n’avons pas chronométré Ableton Live ni l’édition que vous installez avec Get."
+      "h": "347ff8350ff0",
+      "t": "**Attendez-vous à des pauses dès qu’un morceau devient gros.** Dans un morceau très dense sur le site web d’openDAW, déplacer toutes les notes vers une nouvelle tonalité a pris plusieurs secondes et enregistrer l’audio a pris près d’une demi-minute.\n\nLe graphique le montre à côté de Helio, un éditeur de notes gratuit qui effectuait chacune de ces tâches en moins d’une seconde. Les morceaux plus courts peuvent sembler plus rapides, mais nous n’en avons pas chronométré.\n\nNous avons chronométré le site web face à Ableton Live, séparément, sur un Mac avec 16 pistes audio. La note ici vient du test sous Linux face à Helio."
     },
     "rev:opendaw:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -435,14 +435,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Cinq motifs d’arpège dans un menu Helio, d’Alberti à Up and down, à côté des notes créées par l’un d’eux"
-    },
-    "gr:reviews/opendaw:Ableton Live:Performance.s": {
-      "h": "b89f13cf6a1a",
-      "t": "Nous n’avons pas chronométré Ableton Live, car nous n’avons pas de copie avec une session ouverte."
-    },
-    "gr:reviews/opendaw:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Pas encore testable"
     },
     "rev:opendaw:note:cut-clips": {
       "h": "e45244cdc445",

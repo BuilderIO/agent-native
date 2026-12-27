@@ -85,8 +85,8 @@
       "t": "Quatre parties de couleurs différentes dans l’éditeur de notes de Helio, avec A Dorian et A Ionian indiqués en haut"
     },
     "rev:helio:perf": {
-      "h": "3a2456c3c3cc",
-      "t": "**Helio reste rapide, même avec un morceau très chargé.** L’ouverture des notes, leur transposition vers une nouvelle tonalité et l’enregistrement de l’audio final ont chacun pris moins d’une seconde.\n\nopenDAW nous a fait attendre sur le même morceau. Le déplacement de toutes les notes a pris plusieurs secondes et l’enregistrement de l’audio a pris près d’une demi-minute. Attendez-vous donc à des pauses dans un arrangement chargé. Les morceaux plus petits seront peut-être plus rapides, mais nous n’en avons pas chronométré.\n\nNous avons chronométré le site web d’openDAW, pas l’édition installée par Get. Nous n’avons pas chronométré Ableton Live."
+      "h": "46054e8734b3",
+      "t": "**Helio reste rapide, même avec un morceau très dense.** Ouvrir les notes, les transposer toutes dans une nouvelle tonalité et enregistrer l’audio final ont pris moins d’une seconde à chaque fois.\n\nAvec le même morceau, openDAW nous a fait attendre. La transposition de toutes les notes a pris plusieurs secondes et l’enregistrement de l’audio a pris près d’une demi-minute. Attendez-vous donc à des pauses avec un arrangement chargé. Les morceaux plus courts peuvent sembler plus rapides, mais nous n’en avons pas chronométré.\n\nNous avons chronométré le site web d’openDAW, pas l’édition installée par Get. Nous avons testé Ableton Live séparément sur un Mac avec 16 pistes audio."
     },
     "rev:helio:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -411,14 +411,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Cinq motifs d’arpège dans un menu Helio, d’Alberti à Up and down, à côté des notes produites par l’un d’eux"
-    },
-    "gr:reviews/helio:Ableton Live:Performance.s": {
-      "h": "b89f13cf6a1a",
-      "t": "Nous n’avons pas chronométré Ableton Live, car nous n’avons pas de copie sur laquelle nous sommes connectés."
-    },
-    "gr:reviews/helio:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Test impossible pour le moment"
     },
     "rev:helio:note:cut-clips": {
       "h": "17d64408c1fe",
