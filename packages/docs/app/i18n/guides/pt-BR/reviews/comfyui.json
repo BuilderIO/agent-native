@@ -213,8 +213,8 @@
       "t": "Você pode alterar apenas uma parte da imagem?"
     },
     "rev:comfyui:story:one-area.b[0].t[0]": {
-      "h": "0b96015f95e7",
-      "t": "**Sim, combinando uma máscara ou imagem de referência com o modelo certo.** Uma máscara informa ao ComfyUI onde está um casaco, enquanto outra etapa aplica uma nova cor, e os modelos de controle podem seguir um contorno, uma pose ou uma máscara 3D."
+      "h": "bb38ba640344",
+      "t": "**Pinte uma máscara sobre a parte que você quer substituir.** Na foto abaixo, mascaramos o ônibus enferrujado. O ComfyUI o repintou de vermelho enferrujado e deixou o céu, a montanha e o deserto inalterados."
     },
     "rev:comfyui:qa[0][0]": {
       "h": "303b751dadc9",
@@ -533,8 +533,8 @@
       "t": "Canvas ao vivo do ComfyUI mostrando as oito caixas ligadas do workflow de inpainting mascarado do ônibus, do carregamento da foto e do checkpoint pelo sampler até a prévia do resultado salvo"
     },
     "rev:comfyui:story:one-area.b[3].t[0]": {
-      "h": "8213fcd814eb",
-      "t": "Usuários também carregam arquivos de estilo chamados LoRAs para manter uma aparência consistente em uma história em quadrinhos, ou restaurar fotos antigas de filme antes de terminá-las no Photoshop ou Lightroom. Testamos o inpainting localmente pintando sobre um ônibus em uma foto do deserto e executando o inpainting SD 1.5 no ComfyUI, que repintou o ônibus mascarado como um ônibus íntegro vermelho-ferrugem enquanto o céu, a montanha e o deserto permaneceram inalterados. Não testamos o controle por referência nós mesmos."
+      "h": "6b67c10d7bb6",
+      "t": "O fluxo de trabalho acima usa o preenchimento SD 1.5 no seu próprio computador. Para mais controle sobre a forma de uma substituição, um modelo de controle pode seguir um contorno ou uma pose. Ainda não tentamos essa etapa extra."
     }
   }
 }

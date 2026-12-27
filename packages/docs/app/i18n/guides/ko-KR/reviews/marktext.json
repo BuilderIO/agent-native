@@ -281,8 +281,8 @@
       "t": "Mac에서 MarkText를 열 수 있나요?"
     },
     "rev:marktext:qa[2][1]": {
-      "h": "b5a171192f1e",
-      "t": "MarkText는 Mac 버전을 제공하지만, 다운로드에 서명이 없어 Mac 보안 검사에서 거부됐습니다. Linux에서 테스트했습니다."
+      "h": "fb223d4d8dac",
+      "t": "우리 Mac은 서명되지 않은 다운로드를 차단했습니다. Linux에서 MarkText를 사용하고, 소스에서 빌드한 복사본으로 Mac에서 PDF를 내보낼 수 있었습니다."
     },
     "rev:marktext:qa[2][2]": {
       "h": "5e5e2f6e0e2d",

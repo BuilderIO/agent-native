@@ -973,8 +973,8 @@
       "t": "**播放時錄下混音調整。**混音器可以在播放時錄下推桿的移動，之後也能在時間軸上調整。我們沒有錄製混音。"
     },
     "cmp:final-cut-pro:speed[FilmCraft]": {
-      "h": "2d4f13a445b5",
-      "t": "FilmCraft 的速度評級來自我們與 CapCut 的測試。Final Cut Pro 未包含在該測試中。我們計時的是 FilmCraft 的 Mac 應用程式，而不是 Get 所安裝的網頁版。那個網頁版在我們準備另一項測試時，處理 4K 檔案曾經停止運作兩次。CapCut 從主畫面啟動，必須先建立其編輯器。FilmCraft、Shotcut 與 Kdenlive 則直接以已開啟的空編輯器啟動。"
+      "h": "141cc433d328",
+      "t": "FilmCraft 在我們與 CapCut 的測試中得到了速度字母等級。Final Cut Pro 並未參加那次測試。FilmCraft 的速度等級適用於 Mac 應用程式。「取得」安裝的是網頁版，所以感受可能不同。我們在準備另一項測試時，那個網頁版用 4K 檔案停止運作了兩次。CapCut 從主畫面開始，必須建構其編輯器。FilmCraft、Shotcut 和 Kdenlive 則以已經開啟的空白編輯器開始。"
     },
     "cmp:final-cut-pro:speed[Shotcut]": {
       "h": "513c992f88fc",

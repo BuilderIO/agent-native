@@ -213,8 +213,8 @@
       "t": "Können Sie nur einen Teil eines Bildes ändern?"
     },
     "rev:comfyui:story:one-area.b[0].t[0]": {
-      "h": "0b96015f95e7",
-      "t": "**Ja, mit einer Maske oder einem Referenzbild in Kombination mit dem passenden Modell.** Eine Maske zeigt ComfyUI, wo sich ein Mantel befindet, während ein weiterer Schritt ihm eine neue Farbe gibt. Control-Modelle können einer Kontur, Pose oder 3D-Maske folgen."
+      "h": "bb38ba640344",
+      "t": "**Malen Sie eine Maske über den Teil, den Sie ersetzen möchten.** Im Foto unten haben wir den verrosteten Bus maskiert. ComfyUI malte ihn rostrot neu und ließ Himmel, Berg und Wüste unverändert."
     },
     "rev:comfyui:qa[0][0]": {
       "h": "303b751dadc9",
@@ -533,8 +533,8 @@
       "t": "Live-ComfyUI-Canvas mit allen acht verdrahteten Feldern des Workflows zum Inpainting des maskierten Busses, vom Laden des Fotos und des Checkpoints über den Sampler bis zur Vorschau des gespeicherten Ergebnisses"
     },
     "rev:comfyui:story:one-area.b[3].t[0]": {
-      "h": "8213fcd814eb",
-      "t": "Nutzer laden außerdem Stil-Dateien namens LoRAs, um einen konsistenten Look über einen Comic hinweg zu behalten, oder alte Filmfotos wiederherzustellen, bevor sie sie in Photoshop oder Lightroom fertigstellen. Wir haben Inpainting lokal getestet, indem wir einen Bus in einem Wüstenfoto übermalt und SD 1.5 Inpainting in ComfyUI ausgeführt haben, was den maskierten Bus als intakten rostrot gefärbten Bus neu bemalt hat, während Himmel, Berg und Wüste unverändert blieben. Referenzsteuerung haben wir selbst nicht getestet."
+      "h": "6b67c10d7bb6",
+      "t": "Der obige Workflow verwendet SD 1.5 Inpainting auf Ihrem eigenen Computer. Für mehr Kontrolle über die Form einer Ersetzung kann ein Kontrollmodell einer Umrisslinie oder Pose folgen. Diesen zusätzlichen Schritt haben wir nicht ausprobiert."
     }
   }
 }

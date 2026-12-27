@@ -797,12 +797,12 @@
       "t": "हमने एक ही Mac पर DeckCraft के मुक़ाबले 465-स्लाइड डेक खोलने और एक्सपोर्ट करने का समय मापा। Google Slides ऑनलाइन चला और DeckCraft लोकली चला। PowerPoint इस परीक्षण से बाहर था।"
     },
     "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
-      "h": "4718d879e4be",
-      "t": "हमने PowerPoint for Mac की तुलना DeckCraft for Mac से करके 31-स्लाइड प्रस्तुति को खोलने, डुप्लिकेट करने और सहेजने का समय मापा।"
+      "h": "5b52271252b5",
+      "t": "Mac तुलना में PowerPoint और DeckCraft में 31-slide presentation खोलने, duplicate करने और सहेजने को कवर किया गया है।"
     },
     "cmp:powerpoint:trial.gn[DeckCraft]": {
-      "h": "ec81eab1dd48",
-      "t": "हमने DeckCraft के Mac ऐप की तुलना PowerPoint for Mac से करके समय मापा। Agent-Native वेब संस्करण इंस्टॉल करता है।"
+      "h": "5be663a79a4d",
+      "t": "DeckCraft का ग्रेड PowerPoint for Mac के साथ Mac app पर लागू होता है। Agent-Native web edition इंस्टॉल करता है।"
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",

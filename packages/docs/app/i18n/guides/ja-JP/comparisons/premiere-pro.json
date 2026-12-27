@@ -937,8 +937,8 @@
       "t": "2026年12月27日に、4つのエディターを同じ Mac と同じクリップで計測しました。時間を見ていない AI モデルが、各ステップの終わりの位置を確認しました。Premiere Pro の4ラウンド目は最後の計測ステップの後に止まりましたが、その時間は採用しています。Premiere Pro は5ラウンド、ほかの3つのエディターは各3ラウンドです。評価には中央値の時間を使います。Premiere Pro がプロジェクトを開く時間は、2ラウンドは約1.5秒、残りの3ラウンドは約6秒でした。最初の3ラウンドだけで計算すると、評価はC（62.0）になります。Premiere Pro の「Progress Dashboard」アイコンは、プロジェクトが開いてから約5秒後にもう一度変化します。この2回目の変化は計測に含めていません。含めた場合、Premiere Pro は D（38.1）になります。Kdenlive の開く時間と読み込み時間には、すべての読み込みが終わると消える Kdenlive 自身の小さな表示が含まれます。それを除くと、Kdenlive は D（30.1）になります。 ここでの評価は Premiere Pro を含む4つの編集ソフトのテストに基づきます。FilmCraft、Kdenlive、Shotcut のレビューでは、比較対象が異なる以前の CapCut テストの結果を使っています。"
     },
     "cmp:premiere-pro:trial.gn[FilmCraft]": {
-      "h": "7beb122bac78",
-      "t": "計測したのは FilmCraft の Mac アプリで、Get からインストールされる Web 版ではありません。"
+      "h": "ad9a71298879",
+      "t": "FilmCraftの速度グレードはMacアプリに適用されます。Getでインストールされるのはウェブ版であるため、体感は異なる場合があります。"
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",
@@ -977,8 +977,8 @@
       "t": "Premiere Proの速度評価は、FilmCraft、Kdenlive、Shotcutとの別のテストによるものです。そのテストでは、FilmCraftはAでした。Premiere ProのProgress Dashboardアイコンは、プロジェクトを開いてから約5秒後に2度目に変化します。その2度目の変化は除外しました。それを含めると、Premiere ProはD（38.1）になります。"
     },
     "cmp:premiere-pro:speed[FilmCraft]": {
-      "h": "80bf16a84ca5",
-      "t": "FilmCraftの速度評価文字は、CapCutとのテストで得たものです。そのテストにPremiere Proは含まれていませんでした。計測対象はFilmCraftのMacアプリであり、GetでインストールされるWeb版ではありません。CapCutはホーム画面から起動し、エディターを構築する必要があります。FilmCraft、Shotcut、Kdenliveはいずれも、空のエディターが開いた状態で起動します。"
+      "h": "2c7bfd805ca5",
+      "t": "FilmCraftはCapCutとのテストで速度の文字評価を得ました。そのテストにPremiere Proは含まれていませんでした。FilmCraftの速度グレードはMacアプリに適用されます。Getでインストールされるのはウェブ版であるため、体感は異なる場合があります。CapCutはホーム画面で始まり、エディターを構築する必要があります。FilmCraft、Shotcut、Kdenliveは空のエディターがすでに開かれた状態で始まります。"
     }
   }
 }

@@ -365,8 +365,8 @@
       "t": "如何在 Zettlr 設定專案"
     },
     "rev:stackedit:speed": {
-      "h": "1919390e6960",
-      "t": "我們在 Mac 上測試了 StackEdit 與 Zettlr 的速度。Typora 未參與此項測試。"
+      "h": "431cf2d0bd13",
+      "t": "StackEdit 的速度等級是將它與 Mac 上的 Zettlr 進行比較。Typora 並未參加這次測試。"
     },
     "rev:stackedit:perf": {
       "h": "7a5aadbd63d0",
@@ -377,8 +377,8 @@
       "t": "**Zettlr 在三項編輯操作中皆較快完成。** 貼上文件在 StackEdit 花了 1.53 秒，在 Zettlr 花了 0.23 秒。取代 5,881 處文字在 StackEdit 花了 2.95 秒，在 Zettlr 花了 0.41 秒。復原該變更則分別花了 2.07 秒與 0.36 秒。StackEdit 的時間包含更新文字旁格式化預覽的時間。"
     },
     "rev:stackedit:perfText.scope": {
-      "h": "1919390e6960",
-      "t": "我們在 Mac 上測試了 StackEdit 與 Zettlr 的速度。Typora 未參與此項測試。"
+      "h": "431cf2d0bd13",
+      "t": "StackEdit 的速度等級是將它與 Mac 上的 Zettlr 進行比較。Typora 並未參加這次測試。"
     },
     "rev:stackedit:perfText.method": {
       "h": "31e2169a89e2",

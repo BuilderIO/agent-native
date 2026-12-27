@@ -641,20 +641,20 @@
       "t": "Mac 上 Typora 与 Zettlr"
     },
     "cmp:typora:trial.gn[Typora]": {
-      "h": "1af320193972",
-      "t": "难分高下：在更平稳的一次运行中，Typora 可能得到 C。我们在 Mac 上和 Zettlr 对比计时，各跑六轮。"
+      "h": "cb0d3a1038e2",
+      "t": "在 Mac 上与 Zettlr 的比较中，Typora 接近 C 级。更一致的用时可能会改变这一字母等级。"
     },
     "cmp:typora:trial.gn[Zettlr]": {
-      "h": "a6d9ae4a36b7",
-      "t": "难分高下：在更平稳的一次运行中，Zettlr 可能得到 B。我们在 Mac 上和 Typora 对比计时，各跑六轮。"
+      "h": "0ed45a40187c",
+      "t": "在 Mac 上与 Typora 的比较中，Zettlr 接近 B 级。更一致的用时可能会改变这一字母等级。"
     },
     "cmp:typora:speed[stackedit:StackEdit]": {
-      "h": "1919390e6960",
-      "t": "我们在 Mac 上对比测试了 StackEdit 和 Zettlr 的速度。Typora 未参与此次测试。"
+      "h": "431cf2d0bd13",
+      "t": "StackEdit 的速度评级是在 Mac 上与 Zettlr 比较得出的。Typora 未包含在此次测试中。"
     },
     "cmp:typora:speed[marktext:MarkText]": {
-      "h": "e614adea2cf2",
-      "t": "我们在 Linux 上对 MarkText 与 Zettlr 各计时了三轮。Typora 没有参加此次测试。"
+      "h": "1f2c2dc04e31",
+      "t": "MarkText 的速度评级是在 Linux 上与 Zettlr 比较得出的。Typora 未包含在此次测试中。"
     },
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",

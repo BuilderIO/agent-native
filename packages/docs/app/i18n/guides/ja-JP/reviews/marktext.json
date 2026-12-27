@@ -281,8 +281,8 @@
       "t": "MacでMarkTextを開けますか？"
     },
     "rev:marktext:qa[2][1]": {
-      "h": "b5a171192f1e",
-      "t": "MarkTextにはMac版がありますが、ダウンロードには署名がなく、Macのチェックで拒否されました。テストはLinuxで行いました。"
+      "h": "fb223d4d8dac",
+      "t": "私たちのMacは署名のないダウンロードをブロックしました。LinuxでMarkTextを使用し、ソースからビルドしたコピーでMacからPDFをエクスポートできました。"
     },
     "rev:marktext:qa[2][2]": {
       "h": "5e5e2f6e0e2d",

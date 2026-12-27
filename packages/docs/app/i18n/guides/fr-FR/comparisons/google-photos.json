@@ -773,8 +773,8 @@
       "t": "L’album Landscapes d’Immich avec 13 photos en grille. La première photo, des maisons blanches au-dessus d’une côte verte, s’ouvre en plein écran, puis passe à une vallée au crépuscule et à une lande brumeuse avant de revenir à la grille."
     },
     "cmp:google-photos:trial.gn[Google Photos]": {
-      "h": "eafbe08dfd18",
-      "t": "Nous avons chronométré trois tâches en ligne avec les mêmes photos. Les temps incluent les attentes du serveur et du réseau."
+      "h": "0447b4507ec0",
+      "t": "Le téléversement de photos, la création d'un album et son téléchargement dépendent tous de votre connexion et de la rapidité de réponse de chaque serveur."
     },
     "cmp:google-photos:add[0].method": {
       "h": "58ebc615e2e3",

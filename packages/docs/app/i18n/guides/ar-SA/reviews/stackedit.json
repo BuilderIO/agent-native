@@ -365,8 +365,8 @@
       "t": "كيفية إعداد مشروع في Zettlr"
     },
     "rev:stackedit:speed": {
-      "h": "1919390e6960",
-      "t": "قسنا سرعة StackEdit مقابل Zettlr على جهاز Mac. لم يكن Typora ضمن هذا الاختبار."
+      "h": "431cf2d0bd13",
+      "t": "تقارن درجة سرعة StackEdit بينه وبين Zettlr على Mac. لم يكن Typora في هذا الاختبار."
     },
     "rev:stackedit:perf": {
       "h": "7a5aadbd63d0",
@@ -377,8 +377,8 @@
       "t": "**أنهى Zettlr جميع التعديلات الثلاثة بشكل أسرع.** استغرق لصق المستند 1.53 ثانية في StackEdit و0.23 ثانية في Zettlr. استغرق استبدال كلمة في 5,881 موضعًا 2.95 ثانية في StackEdit و0.41 ثانية في Zettlr. واستغرق التراجع عن ذلك التغيير 2.07 ثانية و0.36 ثانية على التوالي. يشمل وقت StackEdit تحديث المعاينة المنسقة بجانب النص."
     },
     "rev:stackedit:perfText.scope": {
-      "h": "1919390e6960",
-      "t": "قسنا سرعة StackEdit مقابل Zettlr على جهاز Mac. لم يكن Typora ضمن هذا الاختبار."
+      "h": "431cf2d0bd13",
+      "t": "تقارن درجة سرعة StackEdit بينه وبين Zettlr على Mac. لم يكن Typora في هذا الاختبار."
     },
     "rev:stackedit:perfText.method": {
       "h": "31e2169a89e2",

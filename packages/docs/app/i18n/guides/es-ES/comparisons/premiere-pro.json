@@ -937,8 +937,8 @@
       "t": "Medimos los cuatro editores en el mismo Mac y con los mismos clips el 27 de diciembre de 2026. Modelos de IA que no vieron los tiempos comprobaron dónde terminaba cada paso. La cuarta ronda de Premiere Pro se detuvo después del último paso cronometrado y conservamos sus tiempos. Premiere Pro hizo cinco rondas y los otros tres editores, tres cada uno. La nota usa el tiempo mediano. Premiere Pro abrió el proyecto en unos 1.5 segundos en dos rondas y en unos 6 segundos en las otras tres. Solo con sus tres primeras rondas, obtendría una C (62.0). El icono «Progress Dashboard» de Premiere Pro cambia por segunda vez unos cinco segundos después de abrirse el proyecto. No contamos ese segundo cambio. Con él, Premiere Pro obtendría D (38.1). Los tiempos de Kdenlive para abrir e importar incluyen pequeños mensajes propios que desaparecen cuando todo está cargado. Sin ellos, Kdenlive obtendría D (30.1). Estas notas proceden de la prueba de cuatro editores que incluía Premiere Pro. Nuestras reseñas de FilmCraft, Kdenlive y Shotcut usan la prueba anterior de CapCut, que comparaba otro grupo de editores."
     },
     "cmp:premiere-pro:trial.gn[FilmCraft]": {
-      "h": "7beb122bac78",
-      "t": "Cronometramos la aplicación para Mac de FilmCraft, no la edición web que instala Get."
+      "h": "ad9a71298879",
+      "t": "La nota de velocidad de FilmCraft se aplica a la app para Mac. Get instala la edición web, así que puede percibirse de forma diferente."
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",
@@ -977,8 +977,8 @@
       "t": "La nota de velocidad de Premiere Pro procede de una prueba aparte con FilmCraft, Kdenlive y Shotcut. En esa prueba, FilmCraft obtuvo una A. El icono del Progress Dashboard de Premiere Pro cambia una segunda vez unos cinco segundos después de abrirse el proyecto. Dejamos fuera ese segundo cambio. Con él, Premiere Pro obtendría una D (38.1)."
     },
     "cmp:premiere-pro:speed[FilmCraft]": {
-      "h": "80bf16a84ca5",
-      "t": "FilmCraft obtuvo su letra de nota de velocidad en nuestra prueba con CapCut. Premiere Pro no estaba en esa prueba. Cronometramos la aplicación para Mac de FilmCraft, no la edición web que instala Get. CapCut empieza en su pantalla de inicio y tiene que crear su editor. FilmCraft, Shotcut y Kdenlive empiezan con un editor vacío ya abierto."
+      "h": "2c7bfd805ca5",
+      "t": "FilmCraft obtuvo su letra de velocidad en nuestra prueba con CapCut. Premiere Pro no formaba parte de esa prueba. La nota de velocidad de FilmCraft se aplica a la app para Mac. Get instala la edición web, así que puede percibirse de forma diferente. CapCut empieza en su pantalla de inicio y tiene que construir su editor. FilmCraft, Shotcut y Kdenlive empiezan con un editor vacío ya abierto."
     }
   }
 }

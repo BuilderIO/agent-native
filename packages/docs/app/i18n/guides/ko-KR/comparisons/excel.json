@@ -845,8 +845,8 @@
       "t": "2026년 12월 22일 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0, LibreOffice 26.8.3. 통합 문서에는 120,000개의 행과 약 600,000개의 수식이 있습니다. 스크립트로 Mac 앱의 모든 명령을 실행했습니다. 측정 시간에는 명령이 각 앱에 전달되는 시간이 포함되지 않습니다. 가장 빠른 앱과 0.1초 이내로 차이가 나는 앱은 만점을 받습니다. 이 테스트를 마친 뒤 작은 차이에 이 규칙을 적용하기로 했습니다. 이 규칙이 없으면 Excel은 D, LibreOffice Calc는 C를 받게 됩니다. GridCraft는 여전히 D입니다. 각 단계의 전후에 맨 앞에 표시된 앱을 확인했고, 단계가 진행되는 동안에는 확인하지 않았습니다."
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "c9865b807970",
-      "t": "Mac용 GridCraft를 측정했습니다. Get으로 설치되는 버전은 웹 에디션이며, Google Sheets와 비교한 측정은 별도로 진행했습니다."
+      "h": "dd4bae1b4af0",
+      "t": "Excel 비교는 Mac용 GridCraft를 다룹니다. Get은 Google Sheets 비교에서 다룬 웹 에디션을 설치합니다."
     },
     "cmp:excel:add[0].scope": {
       "h": "da91f3222bcc",

@@ -697,8 +697,8 @@
       "t": "Miro 요금제의 모든 것"
     },
     "cmp:miro:speed[Mermaid Live Editor]": {
-      "h": "031146cff2c6",
-      "t": "Linux에서 Graphviz Online과 Mermaid Live Editor를 측정했습니다. Miro는 이 테스트에 포함되지 않았습니다."
+      "h": "1e4a239a59aa",
+      "t": "Linux 결과에서는 Graphviz Online과 Mermaid Live Editor를 비교합니다. Miro는 이 테스트에 포함되지 않았습니다."
     }
   }
 }

@@ -281,8 +281,8 @@
       "t": "我可以在 Mac 上打开 MarkText 吗？"
     },
     "rev:marktext:qa[2][1]": {
-      "h": "b5a171192f1e",
-      "t": "MarkText 提供 Mac 版本，但它的下载未签名，Mac 的检查拒绝了它。我们是在 Linux 上测试的。"
+      "h": "fb223d4d8dac",
+      "t": "我们的 Mac 拦截了未签名的下载。我们可以在 Linux 上使用 MarkText，并在一台 Mac 上用从源码构建的副本导出 PDF。"
     },
     "rev:marktext:qa[2][2]": {
       "h": "5e5e2f6e0e2d",

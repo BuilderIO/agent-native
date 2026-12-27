@@ -329,8 +329,8 @@
       "t": "A edição paga Ultimate. Sibelius é uma marca registrada da Avid, que não tem ligação com este guia."
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5e2dc977e14",
-      "t": "O MuseScore Studio transpôs 240 compassos em 0.33 segundos no Linux, contra 13.47 segundos no Frescobaldi. Medimos o Sibelius First separadamente em um Mac com uma partitura muito mais longa."
+      "h": "dc48d34def3f",
+      "t": "O MuseScore Studio transpos 240 compassos em 0.33 segundos no Linux, contra 13.47 segundos no Frescobaldi. A comparação no Mac com o Sibelius First usa uma partitura muito mais longa, então os tempos não são diretamente comparáveis."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -465,8 +465,8 @@
       "t": "**Elas sentem falta de uma entrada de notas mais fluida.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "d5e2dc977e14",
-      "t": "O MuseScore Studio transpôs 240 compassos em 0.33 segundos no Linux, contra 13.47 segundos no Frescobaldi. Medimos o Sibelius First separadamente em um Mac com uma partitura muito mais longa."
+      "h": "dc48d34def3f",
+      "t": "O MuseScore Studio transpos 240 compassos em 0.33 segundos no Linux, contra 13.47 segundos no Frescobaldi. A comparação no Mac com o Sibelius First usa uma partitura muito mais longa, então os tempos não são diretamente comparáveis."
     },
     "cmp:sibelius:trial.method": {
       "h": "ea528d36eca6",
@@ -629,8 +629,8 @@
       "t": "A partitura para quarteto de cordas com quatro pautas String Quartet in G no MuseScore Studio. A cabeça de reprodução azul varre os compassos e depois retorna ao início."
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "864defdae758",
-      "t": "Medimos o Sibelius First gratuito em um Mac. O MuseScore Studio mantém sua nota do teste separado no Linux."
+      "h": "45ceb3d59c63",
+      "t": "A nota do Sibelius cobre a edição gratuita para Mac, Sibelius First. O MuseScore Studio mantém sua nota a partir do teste separado no Linux."
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

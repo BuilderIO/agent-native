@@ -761,8 +761,8 @@
       "t": "यह ग्रेड सिर्फ़ दूसरे एडिटर के मुकाबले एक अलग Linux टेस्ट से आया है। इसे draw.io, Excalidraw या tldraw के साथ मिलाकर नहीं गिना गया है।"
     },
     "cmp:omnigraffle:speed[Graphviz Online]": {
-      "h": "b26494ebe49e",
-      "t": "हमने Linux पर Graphviz Online के मुकाबले Mermaid Live Editor का समय मापा। OmniGraffle इस परीक्षण में शामिल नहीं था।"
+      "h": "4c8bde0c9645",
+      "t": "Linux परिणामों में Graphviz Online की तुलना Mermaid Live Editor से की गई है। OmniGraffle इस परीक्षण में शामिल नहीं था।"
     },
     "cmp:omnigraffle:add[0].scope": {
       "h": "77bb340d2881",

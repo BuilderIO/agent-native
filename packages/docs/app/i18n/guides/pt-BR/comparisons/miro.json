@@ -697,8 +697,8 @@
       "t": "Tudo nos planos do Miro"
     },
     "cmp:miro:speed[Mermaid Live Editor]": {
-      "h": "031146cff2c6",
-      "t": "Cronometramos o Graphviz Online contra o Mermaid Live Editor no Linux. O Miro não estava neste teste."
+      "h": "1e4a239a59aa",
+      "t": "Os resultados no Linux comparam o Graphviz Online com o Mermaid Live Editor. O Miro não fazia parte deste teste."
     }
   }
 }

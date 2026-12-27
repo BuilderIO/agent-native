@@ -329,8 +329,8 @@
       "t": "إصدار Ultimate المدفوع. Sibelius علامة تجارية لـ Avid، التي لا علاقة لها بهذا الدليل."
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5e2dc977e14",
-      "t": "قام MuseScore Studio بتحويل 240 مقياسًا موسيقيًا في 0.33 ثانية على Linux، مقارنة بـ 13.47 ثانية في Frescobaldi. وقد قمنا بتوقيت Sibelius First بشكل منفصل على جهاز Mac باستخدام مقطوعة أطول بكثير."
+      "h": "dc48d34def3f",
+      "t": "قام MuseScore Studio بتحويل 240 مقطعًا في 0.33 ثانية على Linux، مقارنة بـ 13.47 ثانية في Frescobaldi. تستخدم مقارنة Mac مع Sibelius First نوتة أطول بكثير، لذا لا يمكن مقارنة الأوقات مباشرة."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -465,8 +465,8 @@
       "t": "**يفتقدون إدخال نوتات أسلَس.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "d5e2dc977e14",
-      "t": "قام MuseScore Studio بتحويل 240 مقياسًا موسيقيًا في 0.33 ثانية على Linux، مقارنة بـ 13.47 ثانية في Frescobaldi. وقد قمنا بتوقيت Sibelius First بشكل منفصل على جهاز Mac باستخدام مقطوعة أطول بكثير."
+      "h": "dc48d34def3f",
+      "t": "قام MuseScore Studio بتحويل 240 مقطعًا في 0.33 ثانية على Linux، مقارنة بـ 13.47 ثانية في Frescobaldi. تستخدم مقارنة Mac مع Sibelius First نوتة أطول بكثير، لذا لا يمكن مقارنة الأوقات مباشرة."
     },
     "cmp:sibelius:trial.method": {
       "h": "ea528d36eca6",
@@ -629,8 +629,8 @@
       "t": "درجة String Quartet in G ذات المساطر الأربع في MuseScore Studio. يمر مؤشر التشغيل الأزرق عبر المقاييس، ثم يعود إلى البداية."
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "864defdae758",
-      "t": "قمنا بتوقيت Sibelius First المجاني على جهاز Mac. ويحتفظ MuseScore Studio بدرجته من اختبار Linux المنفصل."
+      "h": "45ceb3d59c63",
+      "t": "تغطي درجة Sibelius إصدار Mac المجاني، Sibelius First. ويحتفظ MuseScore Studio بدرجته من اختبار Linux المنفصل."
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

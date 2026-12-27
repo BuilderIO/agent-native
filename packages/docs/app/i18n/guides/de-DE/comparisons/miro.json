@@ -697,8 +697,8 @@
       "t": "Alles in Miros Tarifen"
     },
     "cmp:miro:speed[Mermaid Live Editor]": {
-      "h": "031146cff2c6",
-      "t": "Wir haben Graphviz Online gegen Mermaid Live Editor unter Linux gemessen. Miro war in diesem Test nicht enthalten."
+      "h": "1e4a239a59aa",
+      "t": "Die Linux-Ergebnisse vergleichen Graphviz Online mit Mermaid Live Editor. Miro war nicht in diesem Test."
     }
   }
 }

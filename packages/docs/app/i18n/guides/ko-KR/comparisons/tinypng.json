@@ -541,8 +541,8 @@
       "t": "TinyPNG의 시간에는 사진을 업로드하고 결과를 다운로드하는 시간이 포함됩니다."
     },
     "cmp:tinypng:trial.gn[Squoosh]": {
-      "h": "625ebde55480",
-      "t": "Squoosh에서 파일을 연 뒤 OxiPNG와 WebP를 선택했습니다. 저희는 squoosh.app을 테스트했습니다. Get은 수정된 버전을 설치합니다."
+      "h": "824f72f05f41",
+      "t": "squoosh.app의 시간에는 파일을 연 뒤 OxiPNG와 WebP를 선택하는 과정이 포함됩니다. Get은 수정된 버전을 설치합니다."
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
       "h": "9a8398a111a7",
