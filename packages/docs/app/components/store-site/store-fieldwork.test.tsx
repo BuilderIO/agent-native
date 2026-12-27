@@ -17,7 +17,7 @@ import {
 import { guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviews } from "./guides";
-import { startScreens } from "./guides/capcut-performance";
+import { concatWindowNote, startScreens } from "./guides/capcut-performance";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
@@ -658,28 +658,32 @@ it.each([
   );
 });
 
-// oracle-change: FilmCraft joined the CapCut test on December 26, with the same four jobs.
-it("grades the four timed apps on CapCut and names the different starting screens", () => {
+// oracle-change: Concat joined the CapCut test on December 26, with the same four jobs.
+it("grades the five timed apps on CapCut and names the different starting screens", () => {
   const guide = alternatives.find((page) => page.slug === "capcut");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
   const trial = fieldwork?.trial;
   assert(trial);
-  expect(originalScores.performance).toBeCloseTo(67.6, 2);
+  expect(originalScores.performance).toBeCloseTo(57.65, 2);
   expect(originalScores.performanceNote).toBe(
-    "CapCut opens projects from its home screen and builds its editor in that time. The other three already had an empty editor open. Without the opening job, CapCut would get a B. CapCut had an A before FilmCraft joined, because the score compares each app with the fastest app in each job.",
+    "CapCut opens projects from its home screen and builds its editor in that time. FilmCraft, Shotcut and Kdenlive already had an empty editor open. Concat also starts on a home screen and builds its editor when a project opens. Without the opening job, CapCut would get a B. CapCut had an A before FilmCraft and Concat joined, because the score compares each app with the fastest app in each job.",
   );
   const timed = rows.filter((row) => row.performance !== null);
   expect(timed.map((row) => row.app).sort()).toEqual([
+    "Concat",
     "FilmCraft",
     "Kdenlive",
     "Shotcut",
   ]);
   const speed = (app: string) => timed.find((row) => row.app === app);
-  expect(speed("FilmCraft")?.performance).toBeCloseTo(92.85, 2);
-  expect(speed("Shotcut")?.performance).toBeCloseTo(28.06, 2);
-  expect(speed("Kdenlive")?.performance).toBeCloseTo(17.57, 2);
-  expect(speed("Shotcut")?.performanceNote).toContain("a C (52.9)");
+  expect(speed("Concat")?.performance).toBeCloseTo(56.16, 2);
+  expect(speed("FilmCraft")?.performance).toBeCloseTo(85.27, 2);
+  expect(speed("Shotcut")?.performance).toBeCloseTo(23.93, 2);
+  expect(speed("Kdenlive")?.performance).toBeCloseTo(14.98, 2);
+  expect(speed("Shotcut")?.performanceNote).toContain(
+    "Shotcut would score 45.1 instead of 23.9, still a D.",
+  );
   expect(originalScores.performanceNote).not.toContain("Opening");
   const view = render(
     <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
@@ -702,7 +706,7 @@ it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut 
   assert(source && source.performance !== null);
   const macApp =
     "We timed FilmCraft’s Mac app, not the web edition that Get installs.";
-  expect(source.performanceNote).toBe(macApp);
+  expect(source.performanceNote).toBe(macApp + concatWindowNote);
   for (const slug of ["premiere-pro", "final-cut-pro"]) {
     const guide = alternatives.find((page) => page.slug === slug);
     assert(guide);
@@ -712,6 +716,7 @@ it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut 
     expect(row?.performance).toBe(source.performance);
     expect(row?.performanceNote).toContain(startScreens);
     expect(row?.performanceNote?.split(macApp)).toHaveLength(2);
+    expect(row?.performanceNote).not.toContain("Concat");
   }
   const review = reviews.find((item) => item.id === "filmcraft");
   assert(review);
@@ -719,6 +724,7 @@ it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut 
   expect(score.performance).toBe(source.performance);
   expect(score.performanceNote).toContain(startScreens);
   expect(score.performanceNote?.split(macApp)).toHaveLength(2);
+  expect(score.performanceNote).not.toContain("Concat");
 });
 
 it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", () => {
@@ -755,7 +761,10 @@ it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", 
     expect(link?.getAttribute("aria-label")).toContain(
       `${review.name} · Performance`,
     );
-    expect(link?.textContent).toContain(source.performance.toFixed(1));
+    // oracle-change: The table writes 15.0 as 15.
+    expect(link?.textContent).toContain(
+      String(Number(source.performance.toFixed(1))),
+    );
   }
 });
 
@@ -1004,8 +1013,29 @@ it("keeps the same two task apps in the comparison and both reviews", () => {
   }
 });
 
+// oracle-change: The December 26 HTML export test gives the OneNote alternatives three shared jobs.
+it("grades only NoteCraft and AFFiNE on the OneNote guide and NoteCraft review", () => {
+  const guide = alternatives.find((page) => page.slug === "onenote");
+  const review = reviews.find((item) => item.id === "notecraft");
+  assert(guide && review);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  expect(rows.find((row) => row.id === "notecraft")?.performance).toBe(100);
+  expect(rows.find((row) => row.id === "affine")?.performance).toBeCloseTo(
+    10.699,
+    3,
+  );
+  const report = reviewReport(review);
+  expect(report.score.performance).toBe(100);
+  expect(report.trials[0]?.runs).toEqual(fieldwork?.trial?.runs);
+  expect(report.trials[0]?.runs.map((run) => run.app)).toEqual([
+    "NoteCraft",
+    "AFFiNE",
+  ]);
+});
+
 // oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD and SOLIDWORKS left this list when their comparisons were timed on December 25, Acrobat and Notion and Substance 3D Painter when their comparisons were timed on December 26.
-it.each(["amplitude", "onenote", "powerpoint"])(
+it.each(["amplitude", "powerpoint"])(
   "publishes no timing or speed grade for %s",
   (slug) => {
     const data = storeFieldwork("en-US", slug);

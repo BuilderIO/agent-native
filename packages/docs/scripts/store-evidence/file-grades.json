@@ -263,13 +263,12 @@
     "label": "PDFs that kept their page changes and looked right in the app and in Acrobat",
     "total": 23,
     "passed": {
-      "PdfCraft": 10
-    },
-    "counts": {
-      "ONLYOFFICE Document Editor": "23 of 23 PDFs kept the first page rotated and the second page removed. Before editing, the sample pages in 21 of 23 originals looked the same in ONLYOFFICE and Acrobat Pro. ONLYOFFICE showed a smaller State dropdown arrow on one form and two thin lines in place of one thick table divider on a slide. We haven’t verified the saved copies in Acrobat, so there’s no Compatibility grade."
+      "PdfCraft": 10,
+      "ONLYOFFICE Document Editor": 21
     },
     "notes": {
-      "PdfCraft": "10 of 23 documents passed with PdfCraft. 16 files had clear results. All 23 kept both page changes. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell. Three were already PDFs, and we saved the other 20 as PDFs from their published presentations. All 23 were published by other people."
+      "PdfCraft": "10 of 23 documents passed with PdfCraft. 16 files had clear results. All 23 kept both page changes. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell. Three were already PDFs, and we saved the other 20 as PDFs from their published presentations. All 23 were published by other people.",
+      "ONLYOFFICE Document Editor": "21 of 23 PDFs passed. All 23 kept both edits. In each app, the saved pages matched the originals apart from the edits. We used Acrobat Pro as the reference for the originals. Before editing, ONLYOFFICE showed a smaller dropdown arrow on Form I-9 and split a thick table divider into two lines on a slide. Reader also showed the smaller arrow on the original form. We reopened the saved copies in Reader only."
     }
   },
   "tldraw": {

@@ -123,7 +123,7 @@ export const wordcraft: AppGuide = {
       "Homebrew lists a new version of Word for Mac in each of the 12 months we checked.",
     ],
     [
-      "We tested Word 16.118 ourselves on December 23, 2026 for citations, its AI writing panel, text columns and find-and-replace. On December 24, we looked for the choice of pages in the print windows of Word, ONLYOFFICE 10.0.0 and GenOffice Docs 0.15.259, without printing. The same day, we tried printing from WordCraft 0.21.0’s web edition in Agent-Native Desktop 0.2.2068 and in Chrome. Desktop Word has no Linux version from Microsoft, so Runs on Linux counts as zero for Word and leaves its Features letter unchanged.",
+      "We tested Word 16.118 ourselves on December 23, 2026 for citations, its AI writing panel, text columns and find-and-replace. On December 24, we looked for the choice of pages in the print windows of Word, ONLYOFFICE 10.0.0 and GenOffice Docs 0.15.259, without printing. In Chrome, WordCraft printed pages 2 and 3 to a PDF. A signed build of Agent-Native opened WordCraft’s PDF in Preview, but we haven’t checked printing selected pages from there. Desktop Word has no Linux version from Microsoft, so Runs on Linux counts as zero for Word and leaves its Features letter unchanged.",
     ],
     [
       "We took 20 Word documents published on GOV.UK, the UK government’s website. An AI agent picked the web pages for 18 of them itself, and a fixed rule picked the other two. Of the 12 that count, the agent picked 11. Both lists of pages were fixed before any app saved a copy. We later replaced three documents that contained email addresses with others from the same page lists that passed our checks. Some apps had already saved copies of those three by then, but we hadn’t opened those three in Word. A script made one small edit in each document and saved it. We used WordCraft 0.21.0’s web edition, which Agent-Native installs. We opened the saved copies in Microsoft Word and compared their pages with the originals. Only 12 of the documents count, because the other eight use fonts that weren’t on both of our test Macs.",
@@ -290,7 +290,7 @@ export const wordcraft: AppGuide = {
   notes: {
     "word-files": "Both can open, edit and save .docx files.",
     print:
-      "In Chrome, WordCraft printed pages 2 and 3 to a PDF. In Agent-Native Desktop, pressing Print did nothing. Word offered a page range, but we didn’t print from it.",
+      "Word lets you choose a page range. In Agent-Native, choose Print in WordCraft, then print from your PDF viewer. For selected pages, use Chrome’s print dialog. We haven’t verified page ranges through Agent-Native.",
     "live-coauthoring":
       "In Word, several people can type in one shared document. In WordCraft, you take turns editing copies.",
     "existing-word-macros":

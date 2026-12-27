@@ -860,7 +860,9 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
   // oracle-change: FilmCraft joined, so the notes say why CapCut has a C and what the message costs Shotcut.
   for (const text of [introduction, en.markdown]) {
     expect(text).toContain("Without the opening job, CapCut would get a B.");
-    expect(text).toContain("Shotcut would get a C (52.9) instead of a D.");
+    expect(text).toContain(
+      "Shotcut would score 45.1 instead of 23.9, still a D.",
+    );
     expect(text).toContain(
       "We timed FilmCraft’s Mac app, not the web edition that Get installs.",
     );

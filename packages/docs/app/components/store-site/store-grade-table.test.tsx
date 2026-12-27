@@ -566,17 +566,25 @@ it("gives a file count without a letter no weight", () => {
   assert.isDefined(guide);
   const item = guideScores(guide).rows.find(({ id }) => id === "onlyoffice");
   assert.isDefined(item);
-  const without = fitScore({ ...item, compatibility: undefined }, defaults);
-  const counted = fitScore(
-    {
-      ...item,
-      compatibility: { passed: 0, total: 0, label: "", note: "23 of 23 PDFs." },
-    },
-    defaults,
-  );
+  // oracle-change: Use an uncatalogued name to avoid the real ONLYOFFICE grade.
+  const ungraded = {
+    ...item,
+    app: "Sample PDF editor",
+    compatibility: { passed: 0, total: 0, label: "", note: "23 of 23 PDFs." },
+  };
+  const without = fitScore({ ...ungraded, compatibility: undefined }, defaults);
+  const counted = fitScore(ungraded, defaults);
   expect(counted.score).not.toBeNull();
   expect(counted.score).toBe(without.score);
-  expect(guideScore(item).score).toBe(without.score);
+  expect(guideScore(ungraded).score).toBe(without.score);
+});
+
+it("counts ONLYOFFICE PDFs against Pro originals with Reader returns", () => {
+  expect(fileGrade("acrobat", "ONLYOFFICE Document Editor")).toMatchObject({
+    passed: 21,
+    total: 23,
+    detail: expect.stringContaining("reopened the saved copies in Reader only"),
+  });
 });
 
 it("shows separate file grades without changing Overall or file-only rankings", () => {
@@ -676,7 +684,7 @@ it("gives the same page data the same Overall in the ranking and on the page", (
       .filter((entry) => entry !== undefined)
       // oracle-change: These pages show a grade from the paired CapCut test that the ranking leaves out.
       .map((entry) =>
-        ["FilmCraft", "Kdenlive", "Shotcut"].includes(row.app)
+        ["Concat", "FilmCraft", "Kdenlive", "Shotcut"].includes(row.app)
           ? { ...entry, performance: null }
           : // oracle-change: The ranking keeps MarkText's Linux grade, which the Typora guide leaves out.
             row.app === "MarkText" && entry.performance === null
