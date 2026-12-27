@@ -133,8 +133,8 @@
       "t": "Ghostty 有个搜 reftable 的搜索框，四个匹配里一个橙色标出，其余黄色。"
     },
     "alt:warp:app:ghostty.slides[1].alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty 列着 harbor 文件和三项通过的检查。窗口分成两半，右边是新提示符。接着右边关了。"
+      "h": "9d542298efef",
+      "t": "Ghostty 显示项目文件列表和三项通过的检查。窗口一分为二，右侧运行 git status，分隔线变宽后恢复，随后右侧窗格关闭。"
     },
     "alt:warp:app:ghostty.slides[2].alt": {
       "h": "655e7d347a56",
@@ -721,8 +721,8 @@
       "t": "Lobsters, 2026"
     },
     "alt:warp:app:ghostty.slides[1].clip.alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty 列着 harbor 文件和三项通过的检查。窗口分成两半，右边是新提示符。接着右边关了。"
+      "h": "9d542298efef",
+      "t": "Ghostty 显示项目文件列表和三项通过的检查。窗口一分为二，右侧运行 git status，分隔线变宽后恢复，随后右侧窗格关闭。"
     }
   }
 }

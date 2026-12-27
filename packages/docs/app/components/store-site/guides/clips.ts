@@ -451,11 +451,11 @@ export const squooshResize: StudyClip = {
 };
 
 export const ghosttySplit: StudyClip = {
-  src: "/store-preview/apps/ghostty-clip.mp4?v=ea5f85a741",
-  poster: "/store-preview/apps/ghostty-clip.webp?v=2e58689265",
+  src: "/store-preview/apps/ghostty-clip.mp4?v=1ce8b9fc19",
+  poster: "/store-preview/apps/ghostty-clip.webp?v=de564eb0fb",
   width: 1280,
   height: 800,
-  alt: "Ghostty with a list of harbor files and three passing checks. The window splits in two, with a fresh prompt on the right. Then the right side closes.",
+  alt: "Ghostty with a list of project files and three passing checks. The window splits in two, git status runs on the right, the divider widens and returns, and then the right pane closes.",
 };
 
 export const musescorePlay: StudyClip = {
@@ -670,21 +670,21 @@ export const helioScale: StudyClip = {
 };
 
 export const shotcutTracking: StudyClip = {
-  src: "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4?v=fac3e84cf4",
+  src: "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4?v=efe295631d",
   poster:
-    "/store-preview/guides/shotcut/shotcut-tracking-clip.webp?v=5676b53345",
+    "/store-preview/guides/shotcut/shotcut-tracking-clip.webp?v=218ef5b96c",
   width: 1280,
   height: 800,
-  alt: "Shotcut tracks a moving red shape against an illustrated mountain landscape.",
+  alt: "Shotcut 26.11.15 with a green Motion Tracker box following a surfer riding a wave rightward across the preview, then stepping back to the start.",
 };
 
 export const shotcutVertical: StudyClip = {
-  src: "/store-preview/guides/shotcut/shotcut-vertical-clip.mp4?v=c61f340ae4",
+  src: "/store-preview/guides/shotcut/shotcut-vertical-clip.mp4?v=761dcd567f",
   poster:
-    "/store-preview/guides/shotcut/shotcut-vertical-clip.webp?v=dff60f8d02",
+    "/store-preview/guides/shotcut/shotcut-vertical-clip.webp?v=28dd48b5aa",
   width: 1280,
   height: 800,
-  alt: "Shotcut plays a vertical video of the northern lights with a title over the sky.",
+  alt: "A vertical 720 by 1280 Shotcut project showing NASA aurora footage with a NORTHERN LIGHTS title. Scrubbing forward moves through the green aurora swirl, then scrubbing back returns to the start.",
 };
 
 export const qcadMove: StudyClip = {
@@ -1075,4 +1075,13 @@ export const effectcraftArctic: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A film about Arctic Norway open in EffectCraft. The words Arctic Norway arrive letter by letter over a snowy river, a smaller line fades in below, and then the playhead returns to the start.",
+};
+
+export const clipsTimedComment: StudyClip = {
+  src: "/store-preview/guides/clips/clips-timed-comment-clip.mp4?v=2440dace2a",
+  poster:
+    "/store-preview/guides/clips/clips-timed-comment-clip.webp?v=75b2f8cc4d",
+  width: 1280,
+  height: 800,
+  alt: "Agent-Native Clips showing an invented Juniper Supply walkthrough paused at the start. Clicking the 0:08 comment timestamp jumps the player straight to Delivery and settings with the comment highlighted on the timeline, then scrubbing back returns to the start.",
 };

@@ -461,8 +461,8 @@
       "t": "**你需要联网。** Agent-Native Mail 没有离线模式，也没有自己的手机应用。"
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "e9a55cb8c91f",
-      "t": "Thunderbird 的速度评级来自我们与 MailCraft 的测试。Gmail 未参加那项测试。在 Linux 上的本地文件夹中计时，其中有100,000封虚构的邮件；Outlook 未计时。计时针对的是 MailCraft 的桌面应用，而不是浏览器版或 Mac 版。Thunderbird 的搜索用的是其“快速筛选”（Quick Filter）。即使只计算到首次结果出现，Thunderbird 的评级仍然是 D。"
+      "h": "b95d8f6c88cf",
+      "t": "Thunderbird 的速度评级来自我们与 MailCraft 的测试。Gmail 没有参加该测试。Linux 对比使用了包含 100,000 封虚构邮件的本地文件夹。计时对象是 MailCraft 的桌面应用，而非浏览器版或 Mac 版。Thunderbird 的搜索使用的是其快速筛选。即使只计时到首次出现结果，Thunderbird 仍会得到 D。"
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

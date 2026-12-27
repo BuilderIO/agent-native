@@ -467,19 +467,33 @@ it("keeps the saved diagram test separate from the ChartDB comparison", () => {
   expect(summary).toContain("We tested dbdiagram.io separately");
 });
 
-// oracle-change: MailCraft and Thunderbird have been timed. Outlook wasn’t in that test, so it stays untimed.
-it("grades MailCraft and Thunderbird from one mailbox, and not Outlook", () => {
+// oracle-change: The Mac trial now grades Outlook and Thunderbird separately from MailCraft on Linux.
+it("keeps Outlook’s Mac mail results separate from MailCraft on Linux", () => {
   const guide = alternatives.find((page) => page.slug === "outlook");
   assert(guide);
   const { originalScores, rows } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  expect(originalScores.performance).toBeCloseTo(74.78, 2);
+  const data = storeFieldwork("en-US", "outlook");
+  assert(data?.trial);
+  for (const run of data.trial.runs)
+    expect(run.tasks.map((t) => t.actions)).toEqual([1, 7, 7]);
+  const [outlook] = speedScores(
+    ["Microsoft Outlook", "Thunderbird"],
+    data.trial,
+  );
+  expect(outlook?.range?.[0]).toBeCloseTo(74.65, 2);
+  expect(outlook?.range?.[1]).toBeCloseTo(75.59, 2);
+  expect(
+    speedScores(["MailCraft", "Thunderbird"], data.additionalTrials?.[0])[1]
+      ?.score,
+  ).toBeCloseTo(12.87, 2);
   const row = (id: string) => rows.find((item) => item.id === id);
   expect(row("mailcraft")?.performance).toBe(100);
   expect(row("mailcraft")?.performanceNote).toContain(
     "not the browser or Mac edition",
   );
   const thunderbird = rows.find((item) => item.app === "Thunderbird");
-  expect(thunderbird?.performance).toBeCloseTo(12.87, 2);
+  expect(thunderbird?.performance).toBeCloseTo(94.72, 2);
 });
 
 // oracle-change: The Mac test grades Typora and Zettlr on the Typora guide and leaves MarkText ungraded. The Linux MarkText and Zettlr test lives under the marktext slug.
@@ -648,7 +662,8 @@ it("keeps Helio and openDAW MIDI grades separate from Live audio grades", () => 
   const audio = fieldwork?.additionalTrials?.[0];
   assert(audio?.apart);
   expect(speedScores(["Ableton Live", "openDAW"], audio)[1]?.score).toBeCloseTo(
-    37.9187,
+    // oracle-change: T1–T3 imports end on the first frame with all 16 tracks in place.
+    19.4161,
     4,
   );
   const speed = (app: string) =>

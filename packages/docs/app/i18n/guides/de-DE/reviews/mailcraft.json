@@ -97,8 +97,8 @@
       "t": "Eine Woche erfundener Besprechungen im Kalender von MailCraft"
     },
     "rev:mailcraft:perf": {
-      "h": "14c460a61ef6",
-      "t": "**Die Desktop-App von MailCraft war bei allen drei Aufgaben in einem Ordner mit 100,000 Nachrichten schneller.** Das Sortieren und Finden von Nachrichten dauerte dort unter einer Sekunde, gegenüber mehreren Sekunden in Thunderbird.\n\nDie Liste von Thunderbird kann sich noch über eine Sekunde lang verändern, nachdem die Ergebnisse erstmals erscheinen. Der Abstand kann in einem gewöhnlichen Postfach kleiner sein. Wir haben Outlook nicht gestoppt."
+      "h": "e1f036f85e93",
+      "t": "**Die Desktop-App von MailCraft war bei allen drei Aufgaben in einem Ordner mit 100,000 Nachrichten schneller.** Sortieren und Finden von E-Mails dauerte dort unter einer Sekunde, gegenüber mehreren Sekunden in Thunderbird.\n\nDie Liste in Thunderbird kann sich noch über eine Sekunde lang verändern, nachdem Ergebnisse erstmals erscheinen. Der Abstand kann in einem gewöhnlichen Postfach kleiner sein. Outlook war an diesem Linux-Vergleich nicht beteiligt."
     },
     "rev:mailcraft:compat.heading": {
       "h": "23b3b2248a3c",
@@ -313,20 +313,20 @@
       "t": "für den Umzug der E-Mails eines kleinen Unternehmens weg von Microsoft"
     },
     "orig:outlook:perf.summary": {
-      "h": "37bb48823a12",
-      "t": "**MailCrafts Desktop-App war bei allen drei Aufgaben in einem Ordner mit 100,000 Nachrichten schneller.** Das Sortieren nach Absender dauerte eine halbe Sekunde, Thunderbird brauchte etwa 2.6 Sekunden. Das Suchen nach E-Mails eines Absenders dauerte 0.3 Sekunden, Thunderbird brauchte etwa 2.7.\n\nThunderbird zeigte seine ersten Ergebnisse nach etwas mehr als einer Sekunde an, aber die Liste änderte sich weiter. Unsere Zeitmessung lief, bis sie sich nicht mehr änderte.\n\nIn einem normalen Postfach könnte der Unterschied kleiner sein. Outlook haben wir nicht gemessen."
+      "h": "91c11f47c8db",
+      "t": "Outlook zeigte den Posteingang nach dem Start früher an. Thunderbird fand Nachrichten schneller und öffnete sieben heruntergeladene Nachrichten in etwa einem Viertel der Zeit, die Outlook brauchte."
     },
     "orig:outlook:perf.scope": {
-      "h": "6c442352092a",
-      "t": "Medianzeit, bis sich die Nachrichtenliste nicht mehr ändert, je drei Durchläufe · 26. Dezember 2026"
+      "h": "d65fa2873ae4",
+      "t": "Mittlere Zeit aus drei Runden pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "orig:outlook:perf.method": {
-      "h": "6e45700557e9",
-      "t": "Am 26. Dezember 2026 haben wir MailCraft 0.19.0 und Thunderbird 162.0 auf demselben virtuellen Linux-Computer ausgeführt (8 Prozessorkerne, Ubuntu 24.04, kein physischer Bildschirm). Beide hatten dieselben 100,000 erfundenen Nachrichten, ohne Konto oder Mailserver. Gemessen haben wir MailCrafts Desktop-App, nicht die Webversion, die Get installiert. Jede App führte jede Aufgabe dreimal abwechselnd aus; gewertet wurde der mittlere Messwert. Für jede Aufgabe erhält eine App ein Zehntel einer Sekunde Zeit, ohne Punkte zu verlieren."
+      "h": "3c349ab9ca09",
+      "t": "Beide Apps verwendeten erfundene E-Mails auf unserem eigenen lokalen Server. Wir starteten jede App nach dem Beenden und stoppten, wenn die Zeilen im Posteingang lesbar waren. Im Archiv suchten wir nach sieben bekannten Nachrichten und öffneten sieben Nachrichten. Wir addierten die Wartezeiten für jede Aufgabe und ließen Pausen zwischen Aktionen aus. Der Schnellfilter von Thunderbird sucht, sobald Text eingeht, also starteten wir seine Stoppuhr, als wir die Suche einfügten. In Outlook drückten wir Return, um jede Suche zu starten."
     },
     "orig:outlook:perf.limits": {
-      "h": "05f6cf6861a4",
-      "t": "MailCraft hat die Nachrichten selbst importiert. Für Thunderbird haben wir die Maildatei in einen lokalen Ordner eines leeren Feed-Eintrags gelegt. Die vollständige Suche erfasst solche Ordner nicht, deshalb haben wir den „Quick Filter“ verwendet, der den geöffneten Ordner durchsucht. Jeder Durchlauf wurde ab dem letzten Klick oder Einfügen gemessen, bis sich die Nachrichtenliste nicht mehr änderte. Diese Regel haben wir ergänzt, nachdem wir bereits einen Messwert für Thunderbird gesehen hatten. Wenn man nur bis zum ersten Erscheinen des Ergebnisses misst, bleiben die Buchstaben gleich. Gemessen haben wir anhand von Bildern im Abstand von 0.05 Sekunden. MailCrafts 0.05 Sekunden zum Öffnen des Ordners bedeuten daher nur, dass die App beim nächsten Bild bereit war. Wir haben keine der beiden Apps auf einem Mac oder Windows-Computer, mit einem echten Konto oder während des Herunterladens von E-Mails getestet."
+      "h": "5d7e0305acb2",
+      "t": "Für Start und Suche verwendeten wir das erste lesbare Bild. Für jede Nachricht maßen wir vom Klick, bis sich der Lesebereich nicht mehr veränderte. Beide Apps hatten den Ordner bereits heruntergeladen. Sie sortierten Nachrichten unterschiedlich, sodass die Nachrichten gleiches Format und gleiche Größe, aber unterschiedlichen Inhalt hatten. Ein entfernter Server könnte die Zeiten verändern. Outlook erreichte 74.78, knapp unter den 75, die für ein B nötig sind. Das Weglassen jeweils einer Runde ergab 74.65 bis 75.59, ein C oder ein B."
     },
     "orig:outlook:perf.evidence": {
       "h": "807d499e54d6",
@@ -347,14 +347,6 @@
     "gr:reviews/mailcraft:Microsoft Outlook:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
-    },
-    "gr:reviews/mailcraft:Microsoft Outlook:Performance.s": {
-      "h": "a2a1a628d6db",
-      "t": "Wir haben Outlook nicht zeitlich getestet. Unser E-Mail-Test lief unter Linux, und Microsoft bietet seine Outlook-Desktop-App für Windows und Mac an."
-    },
-    "gr:reviews/mailcraft:Microsoft Outlook:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     },
     "rev:mailcraft:story:meetings.b[2].img[0].alt": {
       "h": "fd16b6a5104e",

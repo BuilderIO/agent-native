@@ -74,6 +74,11 @@ export const works = {
     href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
     license: cc0,
   },
+  dingleSurfer: {
+    text: "Maoileann",
+    href: "https://commons.wikimedia.org/wiki/File:Surfing-1012624,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
+    license: bySa40,
+  },
   earth: {
     text: "European Space Agency",
     href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
@@ -98,6 +103,11 @@ export const works = {
     license: mit(
       "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/LICENSE",
     ),
+  },
+  goodFortuneCove: {
+    text: "Joe Mabel",
+    href: "https://commons.wikimedia.org/wiki/File:Ocean_waves_at_Good_Fortune_Cove,_Cooks_Chasm_01.mov.webm",
+    license: bySa40,
   },
   hackrpi: {
     text: "HackRPI",

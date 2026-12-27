@@ -217,8 +217,8 @@
       "t": "**Chaque commentaire est lié à un point de la timeline.** Un relecteur peut signaler une erreur sans noter l’heure."
     },
     "rev:clips:story:comments.b[1].t[0]": {
-      "h": "9eddce7efb28",
-      "t": "Des marqueurs sur la timeline indiquent où se trouvent les commentaires, et vous pouvez marquer chacun comme résolu. Nous n’avons pas essayé d’ajouter des commentaires nous-mêmes."
+      "h": "cc00b4ad7d60",
+      "t": "Les marqueurs sur la chronologie indiquent l'emplacement des commentaires, et vous pouvez marquer chacun comme résolu."
     },
     "rev:clips:qa[0][0]": {
       "h": "8e912913775e",
@@ -309,8 +309,8 @@
       "t": "Les Clips peuvent afficher l’image de votre webcam par-dessus l’écran que vous enregistrez."
     },
     "rev:clips:note:comments": {
-      "h": "5c66565ec7dd",
-      "t": "Dans les deux applications, vous pouvez laisser un commentaire à un moment précis de la vidéo. Nous n’avons pas testé les commentaires."
+      "h": "f89db2ed19be",
+      "t": "Dans les deux applications, vous pouvez laisser un commentaire à un moment précis de la vidéo. En cliquant sur l'horodatage d'un commentaire dans Clips, vous accédez directement à cette image."
     },
     "rev:clips:note:viewers": {
       "h": "dbba4829b77d",
@@ -415,6 +415,10 @@
     "rev:clips:perf": {
       "h": "a8e1051996d9",
       "t": "Cap a exporté une vidéo de 20 secondes en 1.55 secondes et Clips a pris 12.93 secondes. Les deux ont créé une nouvelle vidéo. Clips a produit le fichier le plus petit, 6.3 MB contre 18.5 MB. L’importation d’une vidéo de deux minutes a pris un peu moins de dix secondes dans les deux applications."
+    },
+    "rev:clips:story:comments.clip.alt": {
+      "h": "8832efe9f6f5",
+      "t": "Agent-Native Clips affichant une démonstration fictive de Juniper Supply en pause au début. En cliquant sur l'horodatage 0:08 du commentaire, le lecteur passe directement à Delivery and settings, le commentaire étant mis en évidence sur la timeline, puis un retour en arrière ramène au début."
     }
   }
 }

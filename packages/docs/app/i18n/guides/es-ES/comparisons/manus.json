@@ -633,8 +633,8 @@
       "t": "Chat de OpenClaw con una tabla que compara el coste de Victoria y Vancouver y una alerta posterior de que las tarifas han bajado"
     },
     "orig:manus:perf.summary": {
-      "h": "3c9b53a9dfff",
-      "t": "Manus fue más rápido al escribir y OpenClaw cambió de pantalla más rápido. Probamos el cuadro de mensajes y los menús en ambas aplicaciones de escritorio. No medimos la rapidez con la que responde ninguno de los dos asistentes."
+      "h": "890dd7b9a819",
+      "t": "Manus introdujo texto más rápido en el cuadro de mensaje de escritorio. OpenClaw cambió de pantalla más rápido. No medimos la rapidez con la que responde ninguno de los dos asistentes."
     },
     "orig:manus:perf.scope": {
       "h": "bec2f0036a3f",
@@ -657,8 +657,8 @@
       "t": "Tiempo mediano por tarea en un Mac · Cinco rondas de escritura y borrado, tres de cambio · 27 de diciembre de 2026"
     },
     "cmp:manus:trial.summary": {
-      "h": "3c9b53a9dfff",
-      "t": "Manus fue más rápido al escribir y OpenClaw cambió de pantalla más rápido. Probamos el cuadro de mensajes y los menús en ambas aplicaciones de escritorio. No medimos la rapidez con la que responde ninguno de los dos asistentes."
+      "h": "890dd7b9a819",
+      "t": "Manus introdujo texto más rápido en el cuadro de mensaje de escritorio. OpenClaw cambió de pantalla más rápido. No medimos la rapidez con la que responde ninguno de los dos asistentes."
     },
     "cmp:manus:trial.method": {
       "h": "b06aeabb0448",
@@ -669,12 +669,12 @@
       "t": "Comparamos el cuadro de mensajes y los menús de Manus con los de OpenClaw. No cronometramos las respuestas de la IA."
     },
     "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "0ecfbe6244c8",
-      "t": "Esta nota viene de la prueba contra Manus. En una prueba independiente de comandos de terminal, OpenClaw obtuvo una C frente a Hermes Agent."
+      "h": "e22ec41ddf72",
+      "t": "OpenClaw obtuvo una B en controles de escritorio frente a Manus y una C en comandos de terminal frente a Hermes Agent. La tabla muestra la nota de escritorio."
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "6ed31380941c",
-      "t": "Esta nota viene de una prueba independiente contra OpenClaw. No cronometramos a Hermes Agent frente a Manus."
+      "h": "d5dc5b0b8ab8",
+      "t": "Hermes Agent obtuvo su B en comandos de terminal frente a OpenClaw. No cronometramos a Hermes Agent frente a Manus."
     },
     "cmp:manus:add[0].method": {
       "h": "182fb2d385d0",

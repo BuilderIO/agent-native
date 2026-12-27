@@ -673,12 +673,48 @@
       "t": "un projet vertical, avec un clip large agrandi pour le remplir"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
-      "h": "d09c46d31616",
-      "t": "Shotcut 26.11.15 sur macOS montrant une carte-titre étalonnée de bord de mer sur la timeline et un export terminé vérifié dans le panneau Jobs"
+      "h": "74c42656f29b",
+      "t": "Shotcut 26.11.15 sur macOS affichant une carte de titre de côte sur la timeline et un export terminé coché dans le panneau Jobs"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
-      "h": "62ea870beeee",
-      "t": "export terminé dans le panneau Jobs"
+      "h": "e4e678b07706",
+      "t": "Exemple d'export séparé"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "Un projet Shotcut vertical 720 sur 1280 montrant des images d'aurore de la NASA avec un titre NORTHERN LIGHTS. Le défilement vers l'avant traverse le tourbillon vert d'aurore, puis le défilement vers l'arrière revient au début."
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "Un projet Shotcut vertical 720 sur 1280 montrant des images d'aurore de la NASA avec un titre NORTHERN LIGHTS. Le défilement vers l'avant traverse le tourbillon vert d'aurore, puis le défilement vers l'arrière revient au début."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 avec un cadre vert Motion Tracker suivant un surfeur chevauchant une vague vers la droite à travers l'aperçu, puis retour pas à pas au début."
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 avec un cadre vert Motion Tracker suivant un surfeur chevauchant une vague vers la droite à travers l'aperçu, puis retour pas à pas au début."
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[8]": {
+      "h": "d60ddb743af1",
+      "t": "Joe Mabel"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[10]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
     }
   }
 }

@@ -673,8 +673,8 @@
       "t": "Agent default, Read only, Ask me, Auto-review, Full access 선택지가 있는 OpenClaw 권한 메뉴"
     },
     "rev:openclaw:perf": {
-      "h": "3c9b53a9dfff",
-      "t": "Manus는 타이핑 속도가 더 빨랐고, OpenClaw는 화면을 더 빠르게 전환했습니다. 두 데스크톱 앱에서 모두 메시지 입력창과 메뉴를 테스트했습니다. 어느 어시스턴트가 더 빨리 답변하는지는 측정하지 않았습니다."
+      "h": "890dd7b9a819",
+      "t": "Manus는 데스크톱 메시지 상자에서 더 빠르게 텍스트를 입력했습니다. OpenClaw는 화면을 더 빠르게 전환했습니다. 두 어시스턴트 중 어느 쪽이 더 빠르게 답변하는지는 측정하지 않았습니다."
     }
   }
 }

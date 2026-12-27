@@ -26,6 +26,12 @@ Video and pictures from films
   https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm
   https://creativecommons.org/licenses/by-sa/3.0/igo/
   Changes: trimmed, cropped to a vertical picture and titled. Shown inside video editors.
+  "Surfing-1012624, Dingle Peninsula, Co. Kerry, Ireland" by Maoileann, Wikimedia Commons, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Surfing-1012624,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Changes: cropped and rescaled to 1280x720. Shown in Shotcut's Motion Tracker preview (shotcut-tracking-clip.mp4).
+  "How Can I See the Northern Lights? We Asked a NASA Expert" by NASA via Wikimedia Commons, public domain
+  Changes: 52.8-58.8s excerpt, vertical crop. Shown inside Shotcut (shotcut-vertical-clip.mp4).
   Sample videos by Intel IoT DevKit, CC BY 4.0
   https://github.com/intel-iot-devkit/sample-videos
   https://creativecommons.org/licenses/by/4.0/
@@ -2919,7 +2925,7 @@ ghostty-clip.mp4
 ghostty-clip.webp
 ghostty-clip-640.webp
 ghostty-clip-960.webp
-  Recorded in Ghostty 1.4.0 (MIT) running on macOS with invented harbor TypeScript files and check output; trimmed static pauses.
+  Recorded in Ghostty 1.4.0 (MIT) on macOS with invented project files and check output, splitting the terminal, running git status, widening the new pane and closing it; trimmed static pauses.
 
 musescore-clip.mp4
 musescore-clip.webp
@@ -3284,7 +3290,7 @@ guides/photocraft/photocraft-owl-bg-remove.webp
   Recorded in PhotoCraft (MIT or Apache-2.0) web edition. Stepped capture sped up with an added pointer. Photo: Bubo bubo portrait by Andy Parton (indygnome), CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg). The poster is frame 0.
 
 guides/shotcut/export-shotcut.webp
-  Shotcut 26.11.15 (GPL-3.0) on macOS showing a completed export of an invented title card in the Jobs panel.
+  Shotcut 26.11.15 (GPL-3.0) on macOS showing a completed Default-preset export of a coastline title card in the Jobs panel. Footage: "Ocean waves at Good Fortune Cove, Cooks Chasm 01.mov.webm" by Joe Mabel, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Ocean_waves_at_Good_Fortune_Cove,_Cooks_Chasm_01.mov.webm).
 
 guides/designcraft/pdf-before-page.webp
 guides/designcraft/designcraft-import-loss.webp
@@ -3320,3 +3326,9 @@ guides/calendar/studio-week.webp
 guides/calendar/studio-booking.webp
   Our screenshots of Agent-Native Calendar running locally in Chrome on macOS, source 7a64c42d6757. Cropped to the seven-day grid and guest details form.
   We imported a studio schedule we wrote for the week of January 7–13, 2029. The guest form shows a separate selection before submission.
+
+guides/indesign/magazine-spread.webp
+  Our Architecture Quarterly spread in Adobe InDesign 2027 (22.0.1.10) on macOS, with the headline frame selected.
+  Catedral da Sé em São Paulo by Wilfredo Rodríguez, CC0 1.0.
+  https://commons.wikimedia.org/wiki/File:Catedral_da_S%C3%A9_em_S%C3%A3o_Paulo.jpg
+  https://creativecommons.org/publicdomain/zero/1.0/

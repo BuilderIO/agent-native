@@ -25,24 +25,15 @@ function note(text: PictureNote, ...files: string[]) {
 }
 
 credit(
-  [
-    {
-      text: "Open-o-Meter · REMODEL, Danish Design Centre",
-      href: "https://raw.githubusercontent.com/RE-MODEL/Phase-3-Visualising-user-journeys/28d46105aa85227b9598ced6d08ef26e20ea5108/3.2%20Open-o-Meter.indd",
-      license: {
-        name: "CC BY-SA 4.0",
-        href: "https://creativecommons.org/licenses/by-sa/4.0/",
-      },
+  {
+    text: "Cathedral photograph by Wilfredo Rodríguez",
+    href: "https://commons.wikimedia.org/wiki/File:Catedral_da_S%C3%A9_em_S%C3%A3o_Paulo.jpg",
+    license: {
+      name: "CC0 1.0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
     },
-    {
-      text: "Original Open-o-meter · Jérémy Bonvoisin et al.",
-      license: {
-        name: "CC BY 4.0",
-        href: "https://creativecommons.org/licenses/by/4.0/",
-      },
-    },
-  ],
-  "/store-preview/guides/indesign/open-o-meter.png",
+  },
+  "/store-preview/guides/indesign/magazine-spread.webp",
 );
 credit(
   {
@@ -661,6 +652,15 @@ credit(
   "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
 );
 credit(works.airlines, "/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9");
+credit(
+  works.dingleSurfer,
+  "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4",
+  "/store-preview/guides/shotcut/shotcut-tracking-clip.webp",
+);
+credit(
+  works.goodFortuneCove,
+  "/store-preview/guides/shotcut/export-shotcut.webp",
+);
 
 for (const picture of Object.values(publisherScreens))
   if (picture && !pictures.has(picture.src))
@@ -818,6 +818,12 @@ note(
   "/store-preview/mods/openpencil-remap-fonts-result.webp",
   "/store-preview/apps/chrome-devtools-clip.mp4",
   "/store-preview/apps/chrome-devtools-clip.webp",
+  "/store-preview/guides/clips/clips-timed-comment-clip.mp4",
+  "/store-preview/guides/clips/clips-timed-comment-clip.webp",
+  "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4",
+  "/store-preview/guides/shotcut/shotcut-tracking-clip.webp",
+  "/store-preview/guides/shotcut/shotcut-vertical-clip.mp4",
+  "/store-preview/guides/shotcut/shotcut-vertical-clip.webp",
 );
 note(
   "store.exampleAnswer",

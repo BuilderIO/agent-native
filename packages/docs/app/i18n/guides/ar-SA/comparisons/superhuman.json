@@ -537,8 +537,8 @@
       "t": "نقاش مجتمع Superhuman"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "23adb68890fe",
-      "t": "حصل Thunderbird على درجة سرعته في اختبارنا مع MailCraft. لم يكن Superhuman في ذلك الاختبار. قِيس التوقيت على Linux في مجلد محلي يضم 100,000 رسالة وهمية؛ ولم يُقس Outlook. وقِيس تطبيق MailCraft لسطح المكتب، لا نسخة المتصفح أو Mac. وكان بحث Thunderbird هو Quick Filter. وسيحصل Thunderbird مع ذلك على D إذا حُسب حتى النتائج الأولى."
+      "h": "fdde67ce4255",
+      "t": "حصل Thunderbird على درجته في السرعة في اختبارنا مع MailCraft. ولم يكن Superhuman ضمن ذلك الاختبار. واستخدمت مقارنة Linux مجلدًا محليًا يضم 100,000 رسالة وهمية. وتم قياس توقيت تطبيق سطح مكتب MailCraft، لا إصدار المتصفح أو إصدار Mac. وكان بحث Thunderbird هو Quick Filter الخاص به. ومع ذلك سيحصل Thunderbird على درجة D عند القياس حتى أول النتائج."
     },
     "alt:superhuman:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

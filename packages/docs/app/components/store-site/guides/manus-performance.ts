@@ -1,6 +1,6 @@
 import type { Trial } from "../store-fieldwork";
 const manusSummary =
-  "Manus was faster at typing, and OpenClaw switched screens faster. We tested the message box and menus in both desktop apps. We didn’t measure how fast either assistant answers.";
+  "Manus entered text faster in the desktop message box. OpenClaw switched screens faster. We didn’t measure how fast either assistant answers.";
 
 export const manusPerformance = {
   summary: manusSummary,
@@ -22,9 +22,9 @@ export const manusTrial: Trial = {
     Manus:
       "We compared Manus’s message box and menus with OpenClaw’s. We didn’t time AI replies.",
     OpenClaw:
-      "This grade comes from the test against Manus. In a separate test of terminal commands, OpenClaw got a C against Hermes Agent.",
+      "OpenClaw earned a B for desktop controls against Manus and a C for terminal commands against Hermes Agent. The table shows the desktop grade.",
     "Hermes Agent":
-      "This grade comes from a separate test against OpenClaw. We didn’t time Hermes Agent against Manus.",
+      "Hermes Agent earned its B for terminal commands against OpenClaw. We didn’t time Hermes Agent against Manus.",
   },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/manus-openclaw.md",

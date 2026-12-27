@@ -133,8 +133,8 @@
       "t": "Ghostty avec une zone de recherche pour reftable, un des quatre résultats surlignés en orange et les autres en jaune"
     },
     "alt:warp:app:ghostty.slides[1].alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty avec une liste de fichiers harbor et trois contrôles réussis. La fenêtre se divise en deux, avec une nouvelle invite à droite. Puis le côté droit se ferme."
+      "h": "9d542298efef",
+      "t": "Ghostty avec une liste de fichiers de projet et trois vérifications réussies. La fenêtre se divise en deux, git status s'exécute à droite, le séparateur s'élargit puis revient à sa place, puis le panneau de droite se ferme."
     },
     "alt:warp:app:ghostty.slides[2].alt": {
       "h": "655e7d347a56",
@@ -721,8 +721,8 @@
       "t": "Lobsters, 2026"
     },
     "alt:warp:app:ghostty.slides[1].clip.alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty avec une liste de fichiers harbor et trois contrôles réussis. La fenêtre se divise en deux, avec une nouvelle invite à droite. Puis le côté droit se ferme."
+      "h": "9d542298efef",
+      "t": "Ghostty avec une liste de fichiers de projet et trois vérifications réussies. La fenêtre se divise en deux, git status s'exécute à droite, le séparateur s'élargit puis revient à sa place, puis le panneau de droite se ferme."
     }
   }
 }

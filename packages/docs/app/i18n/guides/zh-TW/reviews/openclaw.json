@@ -673,8 +673,8 @@
       "t": "OpenClaw 權限選單，提供 Agent default、Read only、Ask me、Auto-review 和 Full access 選項"
     },
     "rev:openclaw:perf": {
-      "h": "3c9b53a9dfff",
-      "t": "Manus 輸入速度較快，OpenClaw 切換畫面速度較快。我們測試了兩個桌面應用程式中的留言框和選單。我們沒有測量任一助手回覆的速度。"
+      "h": "890dd7b9a819",
+      "t": "Manus 在桌面訊息框中輸入文字的速度較快。OpenClaw 切換畫面的速度較快。我們沒有測量兩款助理回答的速度。"
     }
   }
 }

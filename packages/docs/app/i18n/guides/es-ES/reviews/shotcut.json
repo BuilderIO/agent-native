@@ -673,12 +673,48 @@
       "t": "un proyecto vertical, con un clip panorámico ampliado para rellenarlo"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
-      "h": "d09c46d31616",
-      "t": "Shotcut 26.11.15 en macOS mostrando una tarjeta de título con la costa en color graduado en la línea de tiempo y una exportación completada comprobada en el panel Jobs"
+      "h": "74c42656f29b",
+      "t": "Shotcut 26.11.15 en macOS mostrando una tarjeta de título de costa en la línea de tiempo y una exportación completada marcada en el panel Jobs"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
-      "h": "62ea870beeee",
-      "t": "exportación completada en el panel Jobs"
+      "h": "e4e678b07706",
+      "t": "Ejemplo de exportación independiente"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "Un proyecto vertical de Shotcut de 720 por 1280 que muestra imágenes de la aurora boreal de la NASA con el título NORTHERN LIGHTS. Al desplazarse hacia adelante se atraviesa el remolino verde de la aurora y, al desplazarse de nuevo hacia atrás, se vuelve al inicio."
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "Un proyecto vertical de Shotcut de 720 por 1280 que muestra imágenes de la aurora boreal de la NASA con el título NORTHERN LIGHTS. Al desplazarse hacia adelante se atraviesa el remolino verde de la aurora y, al desplazarse de nuevo hacia atrás, se vuelve al inicio."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 con un recuadro verde de Motion Tracker que sigue a un surfista recorriendo una ola de izquierda a derecha en la vista previa y luego vuelve al inicio."
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 con un recuadro verde de Motion Tracker que sigue a un surfista recorriendo una ola de izquierda a derecha en la vista previa y luego vuelve al inicio."
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[8]": {
+      "h": "d60ddb743af1",
+      "t": "Joe Mabel"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[10]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
     }
   }
 }

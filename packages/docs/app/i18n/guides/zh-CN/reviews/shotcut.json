@@ -673,12 +673,48 @@
       "t": "一个竖屏项目，宽幅片段被放大以填满画面"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
-      "h": "d09c46d31616",
-      "t": "macOS 上运行的 Shotcut 26.11.15，时间线上显示一张已调色的海岸线标题卡，Jobs 面板中显示已检查的已完成导出"
+      "h": "74c42656f29b",
+      "t": "macOS 上的 Shotcut 26.11.15，显示时间线上的海岸线标题卡，以及 Jobs 面板中已勾选完成的导出"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
-      "h": "62ea870beeee",
-      "t": "Jobs 面板中的已完成导出"
+      "h": "e4e678b07706",
+      "t": "单独的导出示例"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "一个垂直 720 比 1280 的 Shotcut 项目，显示 NASA 极光画面，带有 NORTHERN LIGHTS 标题。向前拖动会穿过绿色的极光漩涡，然后向后拖动会回到起点。"
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "一个垂直 720 比 1280 的 Shotcut 项目，显示 NASA 极光画面，带有 NORTHERN LIGHTS 标题。向前拖动会穿过绿色的极光漩涡，然后向后拖动会回到起点。"
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15，一个绿色的 Motion Tracker 方框跟随在预览中向右骑浪冲浪的人，然后逐步退回起点。"
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15，一个绿色的 Motion Tracker 方框跟随在预览中向右骑浪冲浪的人，然后逐步退回起点。"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[8]": {
+      "h": "d60ddb743af1",
+      "t": "Joe Mabel"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[10]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
     }
   }
 }
