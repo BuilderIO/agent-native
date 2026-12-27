@@ -316,7 +316,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           "**The default model cannot use its dictionary.** OpenWhispr's makers say Ribbon 1 can't use your dictionary for dictation, so added words did not change our result. The name Priya came out wrong every try.",
           '**Fillers stay unless you turn cleanup on.** In our test "um" and "you know" stayed, one sentence split in the wrong place, and the space before $1,240 was missing.',
           "**Cloud mode needs an account, and there is no phone app.** Cloud processing only happens with a provider you connect, and OpenWhispr's maker lists the personal cloud API and MCP features as paid. There are no phone apps; OpenWhispr is for Mac, Windows and Linux.",
-          "**Check subtitle timing against the audio.** When we imported a 10.7-second clip with Ribbon, OpenWhispr 1.12.8 exported a single SRT caption covering only the first three seconds.",
+          "**Exported subtitles can cover only part of the audio.** When we imported a 10.7-second clip with Ribbon, OpenWhispr 1.12.8 exported a single SRT caption covering only the first three seconds.",
         ],
         questions: [
           {
