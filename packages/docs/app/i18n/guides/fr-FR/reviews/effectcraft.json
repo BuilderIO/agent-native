@@ -316,18 +316,6 @@
       "h": "9b55abe55f38",
       "t": "**Un titre sur un calque au-dessus de votre clip apparaît sur la vidéo.**"
     },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "Un titre blanc sur un port dessiné au coucher du soleil dans EffectCraft, avec le calque du titre au-dessus de harbor.mp4 dans la timeline"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**Pour ajouter le titre dans un autre éditeur vidéo, enregistrez-le en ProRes 4444**, qui conserve l’arrière-plan transparent."
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ab5ba9efe2f5",
-      "t": "La vidéo en dessous transparaissait à travers une barre translucide dans notre titre. Nous avons exporté depuis la ligne de commande et combiné les clips dans FFmpeg. Nous n'avons pas essayé cela dans l'édition que vous installez avec Get."
-    },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
       "t": "Source : "
@@ -519,6 +507,18 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**Pour ajouter le titre dans un autre éditeur vidéo, enregistrez-le en ProRes 4444**, qui conserve l’arrière-plan transparent."
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "ab5ba9efe2f5",
+      "t": "La vidéo en dessous transparaissait à travers une barre translucide dans notre titre. Nous avons exporté depuis la ligne de commande et combiné les clips dans FFmpeg. Nous n'avons pas essayé cela dans l'édition que vous installez avec Get."
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "Un film sur la Norvège arctique ouvert dans EffectCraft. Les mots Norvège arctique apparaissent lettre par lettre au-dessus d'une rivière enneigée, une ligne plus petite apparaît en fondu en dessous, puis la tête de lecture revient au début."
     }
   }
 }

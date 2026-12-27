@@ -316,18 +316,6 @@
       "h": "9b55abe55f38",
       "t": "**Um título em uma camada acima do seu clipe aparece sobre o vídeo.**"
     },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "Um título branco sobre um porto desenhado ao pôr do sol no EffectCraft, com a camada do título acima de harbor.mp4 na linha do tempo"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**Para adicionar o título em outro editor de vídeo, salve-o como ProRes 4444**, que mantém o fundo transparente."
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ab5ba9efe2f5",
-      "t": "O vídeo por baixo aparecia através de uma barra translúcida no nosso título. Exportamos pela linha de comando e combinamos os clipes no FFmpeg. Não tentamos isso na edição que você instala com Get."
-    },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
       "t": "Fonte: "
@@ -519,6 +507,18 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**Para adicionar o título em outro editor de vídeo, salve-o como ProRes 4444**, que mantém o fundo transparente."
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "ab5ba9efe2f5",
+      "t": "O vídeo por baixo aparecia através de uma barra translúcida no nosso título. Exportamos pela linha de comando e combinamos os clipes no FFmpeg. Não tentamos isso na edição que você instala com Get."
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "Um filme sobre a Noruega Ártica aberto no EffectCraft. As palavras Noruega Ártica surgem letra por letra sobre um rio coberto de neve, uma linha menor aparece abaixo com fade e, em seguida, a linha de reprodução volta ao início."
     }
   }
 }

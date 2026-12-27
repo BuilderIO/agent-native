@@ -121,16 +121,16 @@
       "t": "타임라인 아래에 속도 그래프와 속도 핸들을 열어 둔 EffectCraft의 Signal Sweep 애니메이션"
     },
     "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "03702415ce75",
+      "t": "EffectCraft에 북극 노르웨이에 관한 영상이 열려 있다. 눈 덮인 강 위로 Arctic Norway라는 글자가 한 글자씩 나타나고, 아래에는 더 작은 문장이 서서히 나타나며, 이후 재생 헤드가 처음 위치로 돌아온다."
+    },
+    "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "1a49896fd5d2",
       "t": "EffectCraft에서 자체 인트로 타이틀을 보여 줍니다. 재생 헤드를 앞으로 끌면 글자, 고리, 태그라인이 나타나고, 뒤로 끌면 아직 나타나는 중인 모습이 보입니다."
     },
-    "alt:after-effects:app:effectcraft.slides[2].alt": {
-      "h": "95daf58e058b",
-      "t": "타임라인 아래에 곡선의 속도 핸들이 표시된 EffectCraft 그래프 보기"
-    },
     "alt:after-effects:app:effectcraft.slides[2].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "타임라인 아래에 곡선의 속도 핸들이 표시된 EffectCraft 그래프 보기"
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft에서 자체 인트로 타이틀을 보여 줍니다. 재생 헤드를 앞으로 끌면 글자, 고리, 태그라인이 나타나고, 뒤로 끌면 아직 나타나는 중인 모습이 보입니다."
     },
     "alt:after-effects:app:effectcraft.rev.intro": {
       "h": "eef72816d01b",
@@ -633,8 +633,8 @@
       "t": "이 속도 등급은 After Effects와 EffectCraft만 비교합니다. HyperFrames는 이 테스트에 포함되지 않았습니다."
     },
     "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft에서 자체 인트로 타이틀을 보여 줍니다. 재생 헤드를 앞으로 끌면 글자, 고리, 태그라인이 나타나고, 뒤로 끌면 아직 나타나는 중인 모습이 보입니다."
+      "h": "03702415ce75",
+      "t": "EffectCraft에 북극 노르웨이에 관한 영상이 열려 있다. 눈 덮인 강 위로 Arctic Norway라는 글자가 한 글자씩 나타나고, 아래에는 더 작은 문장이 서서히 나타나며, 이후 재생 헤드가 처음 위치로 돌아온다."
     },
     "alt:after-effects:app:effectcraft.slides[0].caption": {
       "h": "af17052bd769",
@@ -663,6 +663,14 @@
     "cmp:after-effects:add[0].gn[EffectCraft]": {
       "h": "8f130b80446b",
       "t": "이 렌더링 등급은 After Effects를 상대로 한 Mac 테스트와 별개입니다."
+    },
+    "alt:after-effects:app:effectcraft.slides[3].alt": {
+      "h": "95daf58e058b",
+      "t": "타임라인 아래에 곡선의 속도 핸들이 표시된 EffectCraft 그래프 보기"
+    },
+    "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
+      "h": "95daf58e058b",
+      "t": "타임라인 아래에 곡선의 속도 핸들이 표시된 EffectCraft 그래프 보기"
     }
   }
 }

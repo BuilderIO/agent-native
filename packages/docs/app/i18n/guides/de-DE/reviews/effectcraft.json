@@ -316,18 +316,6 @@
       "h": "9b55abe55f38",
       "t": "**Ein Titel auf einer Ebene über deinem Clip erscheint über dem Video.**"
     },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "Ein weißer Titel über einem gezeichneten Hafen bei Sonnenuntergang in EffectCraft. In der Zeitleiste liegt die Ebene des Titels über harbor.mp4"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**Um den Titel in einem anderen Videoschnittprogramm einzufügen, speichern Sie ihn als ProRes 4444.** Dabei bleibt der Hintergrund durchsichtig."
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ab5ba9efe2f5",
-      "t": "Das darunterliegende Video schien in unserem Titel durch einen transluzenten Balken hindurch. Wir haben von der Befehlszeile exportiert und die Clips in FFmpeg kombiniert. In der Edition, die Sie mit „Get“ installieren, haben wir dies nicht ausprobiert."
-    },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
       "t": "Quelle: "
@@ -519,6 +507,18 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**Um den Titel in einem anderen Videoschnittprogramm einzufügen, speichern Sie ihn als ProRes 4444.** Dabei bleibt der Hintergrund durchsichtig."
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "ab5ba9efe2f5",
+      "t": "Das darunterliegende Video schien in unserem Titel durch einen transluzenten Balken hindurch. Wir haben von der Befehlszeile exportiert und die Clips in FFmpeg kombiniert. In der Edition, die Sie mit „Get“ installieren, haben wir dies nicht ausprobiert."
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "Ein Film über das arktische Norwegen ist in EffectCraft geöffnet. Die Worte „Arctic Norway“ erscheinen Buchstabe für Buchstabe über einem verschneiten Fluss, darunter blendet eine kleinere Zeile ein, und dann springt die Abspielposition zurück an den Anfang."
     }
   }
 }

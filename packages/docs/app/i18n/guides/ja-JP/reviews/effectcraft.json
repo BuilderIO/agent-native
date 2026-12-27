@@ -316,18 +316,6 @@
       "h": "9b55abe55f38",
       "t": "**クリップの上のレイヤーにあるタイトルは、動画の上に表示されます。**"
     },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "EffectCraftで夕日の港のイラストに白いタイトルを重ねた画面。タイムラインではタイトルのレイヤーがharbor.mp4の上にあります"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**別の動画編集アプリにタイトルを追加するには、背景の透明を保てるProRes 4444で保存します。**"
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ab5ba9efe2f5",
-      "t": "その下にある映像が、当社のタイトルにある半透明のバーから透けて見えました。コマンドラインからエクスポートし、FFmpeg でクリップを合成しました。Get でインストールするエディションでは、これは試していません。"
-    },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
       "t": "出典："
@@ -519,6 +507,18 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**別の動画編集アプリにタイトルを追加するには、背景の透明を保てるProRes 4444で保存します。**"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "ab5ba9efe2f5",
+      "t": "その下にある映像が、当社のタイトルにある半透明のバーから透けて見えました。コマンドラインからエクスポートし、FFmpeg でクリップを合成しました。Get でインストールするエディションでは、これは試していません。"
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "北極のノルウェーを題材にしたフィルムが EffectCraft で開かれています。雪に覆われた川の上で「Arctic Norway」という文字が一字ずつ現れ、その下に小さな行がフェードインして、最後に再生ヘッドが先頭に戻ります。"
     }
   }
 }

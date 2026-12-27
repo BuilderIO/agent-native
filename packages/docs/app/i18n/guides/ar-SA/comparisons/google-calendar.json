@@ -472,14 +472,6 @@
       "h": "f83d298e6751",
       "t": "لم يُقيّم"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "e88512fa32cb",
-      "t": "قسنا توقيت Agent-Native Calendar وThunderbird محليًا. ولم ننهِ بعد اختبارًا منفصلًا مع Google Calendar."
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
-    },
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "صورة Agent-Native Calendar معروضة مع التعديل الاختياري Focus Blocks الذي أنشأناه، وليست ميزة مدمجة."
@@ -535,6 +527,26 @@
     "cmp:google-calendar:trial.gn[Thunderbird]": {
       "h": "36b8afe0db88",
       "t": "قسنا توقيت تقويم Thunderbird مقابل Agent-Native Calendar. وتأتي نتائج بريده من اختبار مختلف."
+    },
+    "cmp:google-calendar:add[0].metric": {
+      "h": "0a44c4a07b7e",
+      "t": "فتح شهر والتنقل بين الأشهر والبحث عن الأحداث"
+    },
+    "cmp:google-calendar:add[0].summary": {
+      "h": "5e865247e2cc",
+      "t": "**استغرق خمس عمليات بحث 2.5 ثانية في Agent-Native Calendar و7.7 ثانية في Google Calendar.** يعمل Agent-Native Calendar محليا. وتشمل أزمنة Google Calendar زمن الاتصال بالإنترنت."
+    },
+    "cmp:google-calendar:add[0].method": {
+      "h": "fcf1764b3148",
+      "t": "تناوبنا على البدء أولا على جهاز Mac واحد مع تحميل الأحداث الوهمية نفسها وعددها 5,000 مسبقا. فتحنا صفحة جديدة وانتظرنا ظهور الشهر كاملا. وجمعنا أزمنة الانتظار لخمس عمليات تنقل من يونيو إلى أكتوبر 2027، وبشكل منفصل خمس عمليات بحث عن أحداث معروفة. واستبعدنا الفجوات بين الإجراءات. اختبرنا النسخة المحلية من Agent-Native Calendar، لذا لا توضح هذه النتائج سرعة نسخته المستضافة.\n\nلم نقس أزمنة الاستيراد. لم يستورد Google Calendar أي أحداث من ملف واحد يضم 5,000 حدث في محاولتين. أما ملف يضم 1,000 حدث فقد نجح استيراده. وحملنا المجموعة الكاملة في 20 ملفا، يضم كل منها 250 حدثا."
+    },
+    "cmp:google-calendar:add[0].gn[Google Calendar]": {
+      "h": "8a6920d5e61c",
+      "t": "يعمل Google Calendar عبر الإنترنت. وقارناه بنسخة محلية من Agent-Native Calendar على جهاز Mac نفسه."
+    },
+    "cmp:google-calendar:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "ثلاث جولات لكل مهمة · 27 ديسمبر 2026"
     }
   }
 }

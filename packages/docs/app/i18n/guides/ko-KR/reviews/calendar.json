@@ -256,14 +256,6 @@
       "h": "f83d298e6751",
       "t": "등급 미산정"
     },
-    "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "e88512fa32cb",
-      "t": "Agent-Native Calendar와 Thunderbird를 로컬로 테스트했습니다. Google Calendar와의 별도 테스트는 아직 마치지 못했습니다."
-    },
-    "gr:reviews/calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "rev:calendar:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "가져올 항목"

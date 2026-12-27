@@ -1973,6 +1973,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     chatgpt:
       "Speed grades here come from three separate tests, so they can’t all be compared with each other. Open WebUI appears in more than one test; its grade comes from the one with Jan.",
     // oracle-change: The two new Mac tests keep the Linux photo and Cap editing grades separate.
+    // oracle-change: The Google Calendar comparison now includes a second trial.
+    "google-calendar":
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Agent-Native Calendar appears in both tests; its grade comes from the one with Thunderbird.",
     "google-photos":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Ente Photos was tested on Linux, Google Photos and Immich on a Mac. Immich ran in both, and its grade comes from the Mac.",
     loom: "Speed grades here come from three separate tests, so they can’t all be compared with each other. Agent-Native Clips appears in more than one test; its grade comes from the one with Cap.",

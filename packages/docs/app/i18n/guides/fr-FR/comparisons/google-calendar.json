@@ -472,14 +472,6 @@
       "h": "f83d298e6751",
       "t": "Non noté"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "e88512fa32cb",
-      "t": "Nous avons chronométré Agent-Native Calendar et Thunderbird en local. Nous n’avons pas encore terminé un test distinct avec Google Calendar."
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "L'image d'Agent-Native Calendar est affichée avec notre mod optionnel Focus Blocks, et non comme une fonctionnalité intégrée."
@@ -535,6 +527,26 @@
     "cmp:google-calendar:trial.gn[Thunderbird]": {
       "h": "36b8afe0db88",
       "t": "Nous avons chronométré le calendrier de Thunderbird par rapport à Agent-Native Calendar. Ses résultats pour les e-mails proviennent d’un autre test."
+    },
+    "cmp:google-calendar:add[0].metric": {
+      "h": "0a44c4a07b7e",
+      "t": "Ouverture d'un mois, navigation entre les mois et recherche d'événements"
+    },
+    "cmp:google-calendar:add[0].summary": {
+      "h": "5e865247e2cc",
+      "t": "**Cinq recherches ont pris 2,5 secondes dans Agent-Native Calendar et 7,7 secondes dans Google Calendar.** Agent-Native Calendar fonctionnait en local. Les temps de Google Calendar incluent la connexion internet."
+    },
+    "cmp:google-calendar:add[0].method": {
+      "h": "fcf1764b3148",
+      "t": "Nous avons alterné l'ordre de passage sur un même Mac, avec les mêmes 5 000 événements fictifs déjà chargés. Nous avons ouvert une page vierge et attendu l'affichage complet du mois. Nous avons additionné les attentes pour cinq déplacements de juin à octobre 2027 et, séparément, cinq recherches d'événements connus. Nous avons exclu les délais entre les actions. Nous avons testé la version locale d'Agent-Native Calendar, donc ces résultats ne disent rien sur la vitesse de sa version hébergée.\n\nNous n'avons pas chronométré les importations. Google Calendar n'a importé aucun événement depuis un seul fichier de 5 000 événements en deux tentatives. Un fichier de 1 000 événements a fonctionné. Nous avons chargé l'ensemble complet en 20 fichiers de 250 événements chacun."
+    },
+    "cmp:google-calendar:add[0].gn[Google Calendar]": {
+      "h": "8a6920d5e61c",
+      "t": "Google Calendar fonctionnait en ligne. Nous l'avons comparé à une copie locale d'Agent-Native Calendar sur le même Mac."
+    },
+    "cmp:google-calendar:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "Trois séries par tâche · 27 décembre 2026"
     }
   }
 }

@@ -316,18 +316,6 @@
       "h": "9b55abe55f38",
       "t": "**位于片段上方图层上的标题会显示在视频上层。**"
     },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "EffectCraft 中夕阳下的海港绘图上叠加了白色标题，时间轴中的标题图层位于 harbor.mp4 上方"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**要在其他视频编辑器中添加标题，请将其保存为 ProRes 4444**，这样背景会保持透明。"
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ab5ba9efe2f5",
-      "t": "在我们的标题中, 下方的视频透过一条半透明的条显示出来。我们从命令行导出, 并在 FFmpeg 中合并了片段。我们还没有在通过 Get 安装的版本中尝试这项功能。"
-    },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
       "t": "来源："
@@ -519,6 +507,18 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**要在其他视频编辑器中添加标题，请将其保存为 ProRes 4444**，这样背景会保持透明。"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "ab5ba9efe2f5",
+      "t": "在我们的标题中, 下方的视频透过一条半透明的条显示出来。我们从命令行导出, 并在 FFmpeg 中合并了片段。我们还没有在通过 Get 安装的版本中尝试这项功能。"
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "在 EffectCraft 中打开的一部关于北极挪威的影片。词语“北极挪威”在雪中的河流上方逐字出现，随后下方一行较小的文字渐渐显现，接着播放头回到开头。"
     }
   }
 }
