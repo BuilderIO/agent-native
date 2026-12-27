@@ -1207,7 +1207,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t finished timing Photoshop for this comparison yet.",
+          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
         status: "Not tested",
       },
     },
@@ -1837,7 +1837,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t finished timing Photoshop for this comparison yet.",
+          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
         status: "Not tested",
       },
     },
@@ -2555,7 +2555,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t finished timing Photoshop for this comparison yet.",
+          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
         status: "Not tested",
       },
     },
