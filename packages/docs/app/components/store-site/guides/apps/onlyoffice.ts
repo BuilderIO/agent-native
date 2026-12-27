@@ -325,13 +325,19 @@ export const onlyoffice: AppGuide = {
     {
       name: "ONLYOFFICE Document Editor",
       love: "**People like how it handles Word files.** One person edits a résumé in both apps without seeing a difference in formatting.",
-      miss: "**Typing that keeps up.** One person coming from Word noticed a lag while typing.",
+      miss: "**Reliable change tracking matters.** One person says their team left after losing several days of work a few years ago. Another noticed a lag while typing.",
       quotes: [
         {
           text: 'I edit things like "my resume" in both word and onlyoffice and see no formatting differences.',
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50531462",
           emphasis: "see no formatting differences",
+        },
+        {
+          text: "We migrated off it a couple of years ago after losing several days of work",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=47632492",
+          emphasis: "losing several days of work",
         },
         {
           text: "when typing there is a lag, while it is not very huge lag, but coming from using ms word, this is really noticeable and puts me off from using only office.",
