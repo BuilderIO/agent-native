@@ -272,42 +272,6 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
-    "rev:openpencil:story:spacing.heading": {
-      "h": "d3aaf5cc0b3a",
-      "t": "間隔の設定はどこにありますか？"
-    },
-    "rev:openpencil:story:spacing.b[0].t[0]": {
-      "h": "51666d4582eb",
-      "t": "**Figmaでは、アイテム間の間隔と周囲のパディングに名前が付いています。** OpenPencilではどちらもアイコンで表示されるため、操作に慣れるまでは時間がかかることがあります。"
-    },
-    "rev:openpencil:story:spacing.b[1].t[0]": {
-      "h": "3908ac710daf",
-      "t": "間隔の値を変更しても両アプリで同じレイアウトになるかどうかは確認していません。"
-    },
-    "rev:openpencil:story:spacing.b[2].img[0].alt": {
-      "h": "8b1c8c6a051e",
-      "t": "FigmaのオートレイアウトパネルではGapとPaddingと表示されています。どちらもゼロに設定されています。"
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].alt": {
-      "h": "2395c3f46ce4",
-      "t": "OpenPencilのMacアプリでは、間隔の入力欄の横にアイコンが表示され、すべてゼロに設定されています。"
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].detail": {
-      "h": "8b3795aa2539",
-      "t": "Mac"
-    },
-    "rev:openpencil:story:spacing.credit[0]": {
-      "h": "4d0b5206c28b",
-      "t": "Designers ItaliaによるIT-Wallet"
-    },
-    "rev:openpencil:story:spacing.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:openpencil:story:spacing.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
     "rev:openpencil:story:developer-handoff.heading": {
       "h": "f1c9ff355b77",
       "t": "開発者はどんな文字の設定を確認できますか？"
@@ -603,6 +567,46 @@
     "rev:openpencil:story:developer-handoff.b[4].t[0]": {
       "h": "08ffd4965008",
       "t": "**OpenPencilでMCPを使うには、別途セットアップが必要です。** FigmaとOpenPencilにはどちらもMCPサーバーがあり、デザインをAIコーディングアシスタントに渡せます。"
+    },
+    "rev:openpencil:story:returned-to-figma.heading": {
+      "h": "b6500210c9e4",
+      "t": "編集されたファイルはFigmaにそのまま戻ってきますか？"
+    },
+    "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
+      "h": "c89ef18ca23a",
+      "t": "**OpenPencilの中で見た目が異なって見えるファイルも、Figmaに戻すと元のような見た目になることがよくあります。** Figmaは当社の保存したコピー20件すべてを、見出しを編集可能なまま開き、19件は編集箇所を除いて元のものと一致しました。"
+    },
+    "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
+      "h": "7f076ae13f39",
+      "t": "OpenPencil自体のビューが弱点です。判断できたデザイン11件すべてが開くときに異なって見え、灰色のボックス、不足しているロゴ、自転車乗りが黒いシルエットになるといった問題がありました。"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
+      "h": "454c605c5baa",
+      "t": "Figmaで開かれた元のIT-Walletページ。青いヘッダー、見出し、3つのボタンがあります"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].detail": {
+      "h": "0682c5f2076f",
+      "t": "オリジナル"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].alt": {
+      "h": "17a5d0497544",
+      "t": "Figmaで再度開かれた、IT-WalletのOpenPencil保存コピー。同じヘッダー、見出し、ボタン、開発者メモがあります"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].detail": {
+      "h": "b17e613b4ae2",
+      "t": "Figmaで再度開かれたコピー"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "Designers Italia の IT-Wallet"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
     }
   }
 }

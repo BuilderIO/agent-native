@@ -916,18 +916,6 @@
       "h": "90018ef24921",
       "t": "另一位則繼續使用 DaVinci Resolve Studio，因為 FilmCraft 的完成度**還不如**其姊妹應用程式 PhotoCraft。"
     },
-    "cmp:premiere-pro:speed[FilmCraft]": {
-      "h": "80bf16a84ca5",
-      "t": "FilmCraft 的速度評級來自我們與 CapCut 的測試。Premiere Pro 未包含在該測試中。我們計時的是 FilmCraft 的 Mac 應用程式，而不是 Get 所安裝的網頁版。CapCut 從主畫面啟動，必須先建立其編輯器。FilmCraft、Shotcut 與 Kdenlive 則直接以已開啟的空編輯器啟動。"
-    },
-    "cmp:premiere-pro:speed[Kdenlive]": {
-      "h": "1749257d0029",
-      "t": "Kdenlive 的速度評級來自我們與 CapCut 的測試。Premiere Pro 未包含在該測試中。"
-    },
-    "cmp:premiere-pro:speed[Shotcut]": {
-      "h": "50b9061410ab",
-      "t": "Shotcut 的速度評級來自我們與 CapCut 的測試。Premiere Pro 未包含在該測試中。Shotcut 的開啟時間包含其 “Opening” 訊息，該訊息在專案出現後還會停留數秒。若沒有那個訊息，Shotcut 的分數會是 45.1，而不是 23.9，仍然是 D。"
-    },
     "cmp:premiere-pro:trial.scope": {
       "h": "eeb2145dde0d",
       "t": "Premiere Pro 跑了五輪，另外三款編輯器各跑三輪。評級採用中間時間。"
@@ -944,14 +932,6 @@
       "h": "e47f44791987",
       "t": "Kdenlive 的開啟和匯入時間包含它自己的小訊息，這些訊息在全部載入完成後才消失。去掉這些訊息，Kdenlive 會得 D（30.1）。"
     },
-    "cmp:premiere-pro:speed[Premiere Pro]": {
-      "h": "0a671a6c3c2e",
-      "t": "Premiere Pro 的速度評級來自與 FilmCraft、Kdenlive 和 Shotcut 一起進行的另一項測試。專案開啟約五秒後，Premiere Pro 的「Progress Dashboard」圖示會再變化一次。我們沒有計入這第二次變化。如果計入，Premiere Pro 會得 D（38.1）。"
-    },
-    "cmp:premiere-pro:speed[filmcraft:Premiere Pro]": {
-      "h": "6cb86d5e0bc7",
-      "t": "Premiere Pro 的速度評級來自與 FilmCraft、Kdenlive 和 Shotcut 一起進行的另一項測試。在那次測試中，FilmCraft 的評級是 A。專案開啟約五秒後，Premiere Pro 的「Progress Dashboard」圖示會再變化一次。我們沒有計入這第二次變化。如果計入，Premiere Pro 會得 D（38.1）。"
-    },
     "cmp:premiere-pro:trial.summary": {
       "h": "9812225ab8f5",
       "t": "2026 年 12 月 27 日，我們在同一台 Mac 上用相同的片段為四款編輯器計時。沒有看到任何時間的 AI 模型檢查了每一步在哪裡結束。Premiere Pro 的第四輪在最後一個計時步驟之後停止，我們保留了這一輪的時間。Premiere Pro 跑了五輪，另外三款編輯器各跑三輪。評級採用中間時間。Premiere Pro 開啟專案時，有兩輪用了約 1.5 秒，另外三輪用了約 6 秒。如果只算前三輪，它的評級是 C（62.0）。專案開啟約五秒後，Premiere Pro 的「Progress Dashboard」圖示會再變化一次。我們沒有計入這第二次變化。如果計入，Premiere Pro 會得 D（38.1）。Kdenlive 的開啟和匯入時間包含它自己的小訊息，這些訊息在全部載入完成後才消失。去掉這些訊息，Kdenlive 會得 D（30.1）。"
@@ -959,6 +939,26 @@
     "cmp:premiere-pro:trial.gn[FilmCraft]": {
       "h": "7beb122bac78",
       "t": "我們計時的是 FilmCraft 的 Mac 應用程式，而不是 Get 所安裝的網頁版。"
+    },
+    "orig:premiere-pro:perf.summary": {
+      "h": "af5cc4a454eb",
+      "t": "FilmCraft 在四項工作中整體最快完成。我們計時的是它的 Mac 應用程式。Get 安裝的是它的網頁版。"
+    },
+    "orig:premiere-pro:perf.limits": {
+      "h": "b0c8521db851",
+      "t": "我們在每個剪輯軟體中使用相同的片段和專案設定。"
+    },
+    "orig:premiere-pro:perf.scope": {
+      "h": "eeb2145dde0d",
+      "t": "Premiere Pro 跑了五輪，另外三款編輯器各跑三輪。評級採用中間時間。"
+    },
+    "orig:premiere-pro:perf.method": {
+      "h": "f02f551d60e1",
+      "t": "2026 年 12 月 27 日，我們在同一台 Mac 上用相同的片段為四款編輯器計時。沒有看到任何時間的 AI 模型檢查了每一步在哪裡結束。Premiere Pro 的第四輪在最後一個計時步驟之後停止，我們保留了這一輪的時間。Premiere Pro 開啟專案時，有兩輪用了約 1.5 秒，另外三輪用了約 6 秒。如果只算前三輪，它的評級是 C（62.0）。"
+    },
+    "orig:premiere-pro:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
     }
   }
 }

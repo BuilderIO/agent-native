@@ -700,14 +700,6 @@
       "h": "6cd49c0652e4",
       "t": "아직 테스트 못함"
     },
-    "gr:alternatives/chatgpt:Open WebUI:Performance.s": {
-      "h": "89796262c4e4",
-      "t": "ChatGPT의 답변은 OpenAI 서버에서 생성되고, Open WebUI는 연결한 모델이 응답할 때까지 기다립니다. 따라서 응답 시간은 앱이 아니라 해당 모델의 속도를 나타냅니다."
-    },
-    "gr:alternatives/chatgpt:Open WebUI:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트 못함"
-    },
     "gr:alternatives/chatgpt:Gemini:Compatibility.s": {
       "h": "a25e00e4b2bb",
       "t": "이전 채팅 내용이 이어지는지는 확인하지 않았습니다. Gemini를 사용하려면 Google 계정이 필요합니다."
@@ -732,14 +724,6 @@
       "h": "f83d298e6751",
       "t": "등급 없음"
     },
-    "gr:alternatives/chatgpt:Jan:Performance.s": {
-      "h": "e5b8095568df",
-      "t": "ChatGPT는 OpenAI 서버에서, Jan은 로컬 모델을 쓰므로 주로 모델과 하드웨어를 측정하게 될 거예요."
-    },
-    "gr:alternatives/chatgpt:Jan:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "gr:alternatives/chatgpt:Jan:User feedback.s": {
       "h": "cbe8195fa1c4",
       "t": "Jan의 사용자 피드백을 평가하는 데 필요한 직접 확인한 의견 10개를 아직 검증하지 못했습니다."
@@ -747,6 +731,46 @@
     "gr:alternatives/chatgpt:Jan:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "보고서 부족"
+    },
+    "orig:chatgpt:perf.summary": {
+      "h": "8e3ccacf37b7",
+      "t": "속도는 앱을 얼마나 빨리 사용할 수 있는지를 측정합니다. AI 답변이 도착하는 속도는 측정하지 않습니다. 저희는 입력할 수 있도록 앱을 여는 시간, 긴 저장 채팅을 여는 시간, 또 다른 긴 채팅으로 전환하는 시간을 측정했습니다. 같은 합성 대화를 한 Mac에서 사용했고 세 번의 실행 중 중간 시간을 구했습니다. Open WebUI의 로컬 서버는 Chrome을 실행했을 때 이미 실행 중이었습니다. 서버를 시작하는 과정까지 포함하면 중앙값 실행 시간이 5.51초가 되었습니다."
+    },
+    "orig:chatgpt:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "작업당 세 번의 라운드 중앙값 · Mac · 2026년 12월 27일"
+    },
+    "orig:chatgpt:perf.method": {
+      "h": "9b612fa1c468",
+      "t": "macOS 27.2.1을 실행 중인 M4 Mac에서 Open WebUI 0.14.3(Chrome 161 사용)과 데스크톱의 Jan 0.8.8을 번갈아 측정했으며, Open WebUI부터 시작했습니다. 실행 시작부터 입력란이 문자를 받아들일 때까지 시간을 측정했습니다. 2,000개의 채팅이 있는 라이브러리에서 표 300개가 있는 600개 메시지의 채팅을 열고, 이어서 코드 블록 300개와 512행 표가 있는 다른 채팅으로 전환했습니다. 각 채팅은 마지막 줄이 나타날 때 측정을 멈췄습니다."
+    },
+    "orig:chatgpt:perf.limits": {
+      "h": "f48f5925702a",
+      "t": "서버를 중지한 상태에서 Open WebUI를 별도로 실행하면 5.4초에서 6.6초가 걸렸습니다. 이는 등급에 반영되지 않습니다. ChatGPT와 Gemini는 시간을 측정하지 않았습니다."
+    },
+    "cmp:chatgpt:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "작업당 세 번의 라운드 중앙값 · Mac · 2026년 12월 27일"
+    },
+    "cmp:chatgpt:trial.summary": {
+      "h": "8e3ccacf37b7",
+      "t": "속도는 앱을 얼마나 빨리 사용할 수 있는지를 측정합니다. AI 답변이 도착하는 속도는 측정하지 않습니다. 저희는 입력할 수 있도록 앱을 여는 시간, 긴 저장 채팅을 여는 시간, 또 다른 긴 채팅으로 전환하는 시간을 측정했습니다. 같은 합성 대화를 한 Mac에서 사용했고 세 번의 실행 중 중간 시간을 구했습니다. Open WebUI의 로컬 서버는 Chrome을 실행했을 때 이미 실행 중이었습니다. 서버를 시작하는 과정까지 포함하면 중앙값 실행 시간이 5.51초가 되었습니다."
+    },
+    "cmp:chatgpt:trial.method": {
+      "h": "14c63b2449e2",
+      "t": "macOS 27.2.1을 실행 중인 M4 Mac에서 Open WebUI 0.14.3(Chrome 161 사용)과 데스크톱의 Jan 0.8.8을 번갈아 측정했으며, Open WebUI부터 시작했습니다. 실행 시작부터 입력란이 문자를 받아들일 때까지 시간을 측정했습니다. 2,000개의 채팅이 있는 라이브러리에서 표 300개가 있는 600개 메시지의 채팅을 열고, 이어서 코드 블록 300개와 512행 표가 있는 다른 채팅으로 전환했습니다. 각 채팅은 마지막 줄이 나타날 때 측정을 멈췄습니다. 서버를 중지한 상태에서 Open WebUI를 별도로 실행하면 5.4초에서 6.6초가 걸렸습니다. 이는 등급에 반영되지 않습니다. ChatGPT와 Gemini는 시간을 측정하지 않았습니다."
+    },
+    "cmp:chatgpt:trial.gn[Open WebUI]": {
+      "h": "63589b14e41c",
+      "t": "로컬 서버가 이미 실행 중이었습니다. 이 시간은 인터페이스를 측정하며 AI 답변은 측정하지 않습니다."
+    },
+    "cmp:chatgpt:trial.gn[Jan]": {
+      "h": "825570c0d09d",
+      "t": "데스크톱 앱이 시작되고 저장된 채팅을 여는 시간을 측정했습니다. AI 답변은 시간을 측정하지 않았습니다."
+    },
+    "orig:chatgpt:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방식과 모든 실행 결과"
     }
   }
 }

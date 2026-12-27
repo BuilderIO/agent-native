@@ -572,14 +572,6 @@
       "h": "6cd49c0652e4",
       "t": "Pas encore testable"
     },
-    "gr:alternatives/after-effects:HyperFrames:Performance.s": {
-      "h": "de69814f1c83",
-      "t": "Nous n’avons pas chronométré cette opération, car nous n’avons pas de projet que toutes les applications peuvent ouvrir."
-    },
-    "gr:alternatives/after-effects:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "cmp:after-effects:gridIntro": {
       "h": "3631a5766bc2",
       "t": "**Les trois applications peuvent créer un titre animé.** Les différences apparaissent sur les plans avec effets : HyperFrames n’a ni outil d’incrustation sur fond vert ni outil général de suivi de mouvement.\n\nEffectCraft répertorie la plupart des mêmes outils qu’After Effects, mais ne peut pas charger les plug-ins ni les préréglages .ffx que vos anciens projets peuvent utiliser."
@@ -647,6 +639,30 @@
     "alt:after-effects:app:effectcraft.slides[0].caption": {
       "h": "af17052bd769",
       "t": "Le graphique Speed ouvert sous la timeline."
+    },
+    "cmp:after-effects:trial.gn[HyperFrames]": {
+      "h": "68a6b232ced3",
+      "t": "Nous avons chronométré le rendu face à EffectCraft sous Linux. After Effects ne faisait pas partie de ce test."
+    },
+    "cmp:after-effects:add[0].scope": {
+      "h": "8fec63f40577",
+      "t": "Médiane de trois passages par tâche · Linux · 27 décembre 2026"
+    },
+    "cmp:after-effects:add[0].summary": {
+      "h": "050b70189613",
+      "t": "Dans un test de rendu distinct sous Linux avec une NVIDIA L4, EffectCraft a terminé chaque vidéo en 4,6 à 6,8 secondes. HyperFrames a pris 8 à 9,6 secondes. Chaque application utilisait sa propre qualité par défaut, les tailles de fichiers différaient donc fortement. La vidéo avec images pesait 9,2 Mo dans EffectCraft et 3,4 Mo dans HyperFrames."
+    },
+    "cmp:after-effects:add[0].method": {
+      "h": "e01628a632c6",
+      "t": "Nous avons créé les mêmes trois scènes muettes de dix secondes dans chaque application. Nous avons chronométré chaque rendu depuis le démarrage du processus jusqu'à la dernière écriture dans le fichier H.264. Nous avons alterné l'application qui démarrait en premier, en commençant par EffectCraft. Les 18 vidéos contenaient 250 images à 1920 × 1080 et 25 images par seconde. EffectCraft a choisi le processeur pour le texte et la carte graphique pour les deux autres tâches. Ces notes portent uniquement sur le rendu. La note d'EffectCraft face à After Effects provient du test Mac distinct."
+    },
+    "cmp:after-effects:add[0].gn[HyperFrames]": {
+      "h": "e4088674f7ad",
+      "t": "Nous avons chronométré uniquement le rendu, face à EffectCraft sous Linux avec une NVIDIA L4. Les applications utilisaient des réglages de qualité différents."
+    },
+    "cmp:after-effects:add[0].gn[EffectCraft]": {
+      "h": "8f130b80446b",
+      "t": "Cette note de rendu est distincte du test Mac face à After Effects."
     }
   }
 }

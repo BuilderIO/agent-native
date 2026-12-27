@@ -572,14 +572,6 @@
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
     },
-    "gr:alternatives/after-effects:HyperFrames:Performance.s": {
-      "h": "de69814f1c83",
-      "t": "我們尚未計時，因為沒有任何一個專案能讓所有應用程式都開啟。"
-    },
-    "gr:alternatives/after-effects:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
-    },
     "cmp:after-effects:gridIntro": {
       "h": "3631a5766bc2",
       "t": "**三者都能製作動態標題。** 差異出現在特效鏡頭：HyperFrames 沒有綠幕去背工具，也沒有通用的動態追蹤器。\n\nEffectCraft 列出的工具大多和 After Effects 相同，但無法載入舊專案可能用到的外掛或 .ffx 預設。"
@@ -647,6 +639,30 @@
     "alt:after-effects:app:effectcraft.slides[0].caption": {
       "h": "af17052bd769",
       "t": "時間軸下方開啟的速度圖表。"
+    },
+    "cmp:after-effects:trial.gn[HyperFrames]": {
+      "h": "68a6b232ced3",
+      "t": "我們在 Linux 上針對 EffectCraft 計時渲染時間。After Effects 沒有列入那次測試。"
+    },
+    "cmp:after-effects:add[0].scope": {
+      "h": "8fec63f40577",
+      "t": "每項工作三輪的中位數 · Linux · December 27, 2026"
+    },
+    "cmp:after-effects:add[0].summary": {
+      "h": "050b70189613",
+      "t": "在 Linux 上、配備 NVIDIA L4 的一項獨立渲染測試中，EffectCraft 每支影片花了 4.6 至 6.8 秒完成。HyperFrames 花了 8 至 9.6 秒。每個應用程式都使用各自預設的品質，所以檔案大小差很多。有畫面的那支影片在 EffectCraft 中是 9.2 MB，在 HyperFrames 中是 3.4 MB。"
+    },
+    "cmp:after-effects:add[0].method": {
+      "h": "e01628a632c6",
+      "t": "我們在每個應用程式中製作了同樣的三段十秒無聲場景。我們從處理程序啟動開始計時，直到最後一次寫入 H.264 檔案為止。我們交替哪個應用程式先執行，先從 EffectCraft 開始。全部 18 支影片都是 1920 × 1080、每秒 25 個影格，共 250 個影格。EffectCraft 在文字工作上選擇處理器，在其他兩項工作上選擇顯示卡。這些評級僅涵蓋渲染。EffectCraft 對上 After Effects 的評級來自另外那項 Mac 測試。"
+    },
+    "cmp:after-effects:add[0].gn[HyperFrames]": {
+      "h": "e4088674f7ad",
+      "t": "我們只計時渲染，在 Linux 上與 EffectCraft 對比，該機器配備 NVIDIA L4。各應用程式使用的品質設定不同。"
+    },
+    "cmp:after-effects:add[0].gn[EffectCraft]": {
+      "h": "8f130b80446b",
+      "t": "這個渲染評級與在 Mac 上對上 After Effects 的測試是分開的。"
     }
   }
 }

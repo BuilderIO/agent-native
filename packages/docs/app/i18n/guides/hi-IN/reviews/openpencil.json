@@ -272,42 +272,6 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
-    "rev:openpencil:story:spacing.heading": {
-      "h": "d3aaf5cc0b3a",
-      "t": "स्पेसिंग के कंट्रोल कहाँ हैं?"
-    },
-    "rev:openpencil:story:spacing.b[0].t[0]": {
-      "h": "51666d4582eb",
-      "t": "**Figma आइटम के बीच की जगह और उनके चारों ओर की पैडिंग के नाम दिखाता है।** OpenPencil दोनों के लिए आइकन इस्तेमाल करता है, इसलिए सीखते समय काम धीमा हो सकता है।"
-    },
-    "rev:openpencil:story:spacing.b[1].t[0]": {
-      "h": "3908ac710daf",
-      "t": "हमने यह जाँच नहीं की है कि स्पेसिंग मान बदलने से दोनों ऐप में समान लेआउट बनता है या नहीं।"
-    },
-    "rev:openpencil:story:spacing.b[2].img[0].alt": {
-      "h": "8b1c8c6a051e",
-      "t": "Figma के ऑटो लेआउट पैनल में Gap और Padding के नाम दिए गए हैं। दोनों की वैल्यू शून्य है।"
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].alt": {
-      "h": "2395c3f46ce4",
-      "t": "OpenPencil के Mac ऐप में स्पेसिंग फ़ील्ड के बगल में आइकन दिखते हैं। सभी की वैल्यू शून्य है।"
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].detail": {
-      "h": "8b3795aa2539",
-      "t": "Mac"
-    },
-    "rev:openpencil:story:spacing.credit[0]": {
-      "h": "4d0b5206c28b",
-      "t": "Designers Italia का IT-Wallet"
-    },
-    "rev:openpencil:story:spacing.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:openpencil:story:spacing.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
     "rev:openpencil:story:developer-handoff.heading": {
       "h": "f1c9ff355b77",
       "t": "डेवलपर टाइप सेटिंग्स में क्या पढ़ सकता है?"
@@ -603,6 +567,46 @@
     "rev:openpencil:story:developer-handoff.b[4].t[0]": {
       "h": "08ffd4965008",
       "t": "**MCP के लिए OpenPencil को अलग सेटअप चाहिए।** Figma और OpenPencil दोनों MCP सर्वर देते हैं, जो डिज़ाइन को AI कोडिंग असिस्टेंट तक पहुँचा सकते हैं।"
+    },
+    "rev:openpencil:story:returned-to-figma.heading": {
+      "h": "b6500210c9e4",
+      "t": "क्या संपादित फ़ाइल Figma में सही-सलामत वापस आती है?"
+    },
+    "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
+      "h": "c89ef18ca23a",
+      "t": "**OpenPencil के अंदर अलग दिखने वाली फाइलें अक्सर Figma में वापस जाकर फिर सही दिखती हैं।** Figma ने हमारी सेव की गई सभी 20 प्रतियों को उनके शीर्षकों के साथ अभी भी संपादन योग्य खोला, और 19 संपादन को छोड़कर मूल से मेल खाती थीं।"
+    },
+    "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
+      "h": "7f076ae13f39",
+      "t": "OpenPencil का अपना दृश्य कमजोर बिंदु है। जिन 11 डिज़ाइनों को हम आंक सके, वे खुलने पर अलग दिखे, जिनमें ग्रे बॉक्स, गायब लोगो और काले सिल्हूट बन गए साइकिल सवार जैसी समस्याएं थीं।"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
+      "h": "454c605c5baa",
+      "t": "Figma में खुला मूल IT-Wallet पेज, नीले हेडर, शीर्षक और तीन बटनों के साथ"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].detail": {
+      "h": "0682c5f2076f",
+      "t": "मूल"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].alt": {
+      "h": "17a5d0497544",
+      "t": "Figma में फिर से खोली गई IT-Wallet की OpenPencil की सेव की गई प्रति, उसी हेडर, शीर्षक, बटनों और डेवलपर नोट के साथ"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].detail": {
+      "h": "b17e613b4ae2",
+      "t": "Figma में फिर से खोली गई प्रति"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "Designers Italia का IT-Wallet"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openpencil:story:returned-to-figma.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
     }
   }
 }

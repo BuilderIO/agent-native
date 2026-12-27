@@ -497,8 +497,8 @@
       "t": "米国議会図書館、キャロル・M・ハイスミス・アーカイブ"
     },
     "alt:google-chrome:cred[1].text": {
-      "h": "2a3cf956b3d0",
-      "t": "これは自分たちのテストページなので、Brave の Shields パネルにはブロック数が 0 と表示されています。"
+      "h": "6c5b14f942db",
+      "t": "当社の2つのサンプルページでは、BraveのShieldsパネルがHarbor Ferriesでブロックされたアイテムを5個、Larkhollow Journalで0個と表示しています。"
     },
     "orig:google-chrome:plans": {
       "h": "97939fb1a9be",

@@ -1,5 +1,5 @@
 import type { AlternativesGuide } from "../types";
-import { libraryOfCongress, works } from "../works";
+import { libraryOfCongress } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const arcAlternatives: AlternativesGuide = {
@@ -101,11 +101,10 @@ export const arcAlternatives: AlternativesGuide = {
       bad: "**Your Chrome extensions stay behind.** Zen uses Firefox add-ons and has no phone app. Zen says protected video such as Netflix won’t play in the Mac and Windows release we reviewed.",
       slides: [
         {
-          src: "/store-preview/apps/zen.webp",
-          alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
-          width: 2176,
-          height: 1360,
-          credit: [works.blueMarble, works.earthrise],
+          src: "/store-preview/guides/arc/zen-spaces.webp",
+          alt: "Zen’s Manage Spaces screen, showing a Personal space and a Work space with different tabs open in each",
+          width: 1440,
+          height: 900,
         },
       ],
       review: {

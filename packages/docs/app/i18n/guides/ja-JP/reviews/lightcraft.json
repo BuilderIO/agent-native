@@ -217,40 +217,32 @@
       "t": "評価を JPEG とともに運ばせたい場合はスターを使用してください。ピックフラグはエクスポート時に消えることがあります（当社では消え、スターは残りました）。"
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
-      "h": "6dbc35e35014",
-      "t": "写真にフラグを付けると2枚とも選択されたままになることがあるため、書き出す前にお気に入りだけを選びましょう。Agent-NativeのオプションMod、Blink Compareを使うと、2枚の写真を同じ拡大率で切り替えて表示できます。"
+      "h": "4e5b46eb5a68",
+      "t": "写真にフラグを付けると両方が選択されたままになることがあるため、エクスポート前に好きな写真だけを選択してください。オプションの"
     },
     "rev:lightcraft:story:compare-shots.b[4].img[0].alt": {
       "h": "5e2a3361dd84",
       "t": "LightCraftで並べて表示した、ヒースの朝焼け写真2枚。各写真の下に星評価があります"
     },
-    "rev:lightcraft:story:compare-shots.b[4].img[1].alt": {
-      "h": "5a06ca0d7073",
-      "t": "LightCraftのウィンドウいっぱいに表示された花の写真。Blink Compare Modが2枚のうち2枚目を表示しています"
-    },
-    "rev:lightcraft:story:compare-shots.b[4].img[1].detail": {
-      "h": "be84b228bb08",
-      "t": "Blink Compare Mod"
-    },
     "rev:lightcraft:story:compare-shots.credit[0]": {
-      "h": "91ba5444f5a8",
-      "t": "次の Mod を使用しています："
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     },
     "rev:lightcraft:story:compare-shots.credit[1]": {
-      "h": "b86bf4d55870",
-      "t": "Blink Compare"
+      "h": "d03502c43d74",
+      "t": "、"
     },
     "rev:lightcraft:story:compare-shots.credit[2]": {
-      "h": "ee51623ea85c",
-      "t": " Mod。"
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
     },
     "rev:lightcraft:story:darken-the-sky.heading": {
       "h": "d74ac2afb0f2",
       "t": "LightCraft で写真の一部だけを修正できますか？"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "fa9a10ed399e",
-      "t": "**地面を暗くせずに空を暗くできます。** 赤いオーバーレイは、グラデーションが薄れる場所を示します。\n\nSky と Subject は AI モデルなしの単純な規則に従うため、Sky マスクが近くの丘や建物にはみ出すことがあります (私たちの場合、山の一部が入りました)。\n\nLightroom では1人の髪や肌を選択できます。LightCraft ではその部分を手でブラシでなぞる必要があり、撮影全体を通して時間がかかります。"
+      "h": "89c1f64ecd12",
+      "t": "**地面を暗くせずに空を暗くできます。** 赤いオーバーレイはグラデーションがフェードする場所を示し、下のクリップでは線形グラデーションが海岸の空を暗くしています。\n\nSkyとSubjectはAIモデルを使わず単純なルールに従うため、空のマスクが近くの丘や建物に広がることがあります。当社のものでは山の一部も含まれました。\n\nLightroomは1人の髪や肌を選択できます。LightCraftでは、それらの領域を手作業でブラシでなぞる必要があり、撮影全体を通して時間がかかります。"
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -723,6 +715,122 @@
     "rev:lightcraft:slides[4].clip.alt": {
       "h": "e0cd53414bd6",
       "t": "内蔵サンプル風景 LC01347 を開いた LightCraft。Exposure スライダーを 0.00 から +2.34 へドラッグすると画像が明るくなり、ヒストグラムが右へ移動します。その後スライダーをダブルクリックすると Exposure が 0.00 にリセットされます。"
+    },
+    "rev:lightcraft:story:develop-and-export.heading": {
+      "h": "63901cccd502",
+      "t": "LightCraftでは、RAW編集とエクスポートはどのような仕上がりになりますか？"
+    },
+    "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
+      "h": "742ddf27e575",
+      "t": "**同じRAW写真でLightroomのスライダーを合わせても、見た目は変わることがあります。** ヒースのCanon RAW撮影について、Exposure、Highlights、Shadows、Vibranceの設定を同一にした場合、Lightroomに比べてLightCraft for Macではより冷たく平坦な日の出になりました。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
+      "h": "f7b0968eb698",
+      "t": "**大規模なRAWエクスポートでウェブ版がクラッシュしました。** 最大42メガピクセルの単一写真と最大30メガピクセルのバッチはフルサイズで出力されましたが、45メガピクセルから60メガピクセルの4ファイルすべてと、42メガピクセル写真を含む8バッチのうち6つがクラッシュしました。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "LightCraft for Macで日の出の霧に包まれた紫色のヒース。Exposureは0.5、Highlightsは-60、Shadowsは40、Vibranceは20です"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW、同じスライダー"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "Adobe Lightroomで同じ霧に包まれた紫色のヒース。Exposureは+0.50、Highlightsは-60、Shadowsは+40、Vibranceは+20です"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW、同じスライダー"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[2]": {
+      "h": "3ea029f10eff",
+      "t": " モッドは、Agent-Nativeで同じズームのまま2ショット間を切り替えます。"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[5]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[9]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[1]": {
+      "h": "b86bf4d55870",
+      "t": "Blink Compare"
+    },
+    "rev:lightcraft:story:compare-shots.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "rev:lightcraft:story:compare-shots.credit[5]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:lightcraft:story:compare-shots.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:story:compare-shots.credit[9]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:lightcraft:story:compare-shots.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.clip.alt": {
+      "h": "bc8fb765869e",
+      "t": "LightCraft の白い灯台、木造の家、海辺の風に吹かれる木。グラデーションが写真を下へ移動して空からフェンスまで暗くし、次に上へ戻ります。"
     }
   }
 }

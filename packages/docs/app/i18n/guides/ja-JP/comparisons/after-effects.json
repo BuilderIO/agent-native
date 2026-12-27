@@ -572,14 +572,6 @@
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
     },
-    "gr:alternatives/after-effects:HyperFrames:Performance.s": {
-      "h": "de69814f1c83",
-      "t": "すべてのアプリで開ける共通のプロジェクトがないため、時間を計測していません。"
-    },
-    "gr:alternatives/after-effects:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "cmp:after-effects:gridIntro": {
       "h": "3631a5766bc2",
       "t": "**3つともアニメーションタイトルを作れます。** 差が出るのはエフェクトショットです。HyperFrames にはグリーンスクリーンのキーイング機能も、汎用のモーショントラッカーもありません。\n\nEffectCraft には After Effects とほぼ同じツールが揃っていますが、以前のプロジェクトで使っていたプラグインや .ffx プリセットは読み込めません。"
@@ -647,6 +639,30 @@
     "alt:after-effects:app:effectcraft.slides[0].caption": {
       "h": "af17052bd769",
       "t": "タイムラインの下に Speed グラフが開いています。"
+    },
+    "cmp:after-effects:trial.gn[HyperFrames]": {
+      "h": "68a6b232ced3",
+      "t": "LinuxでEffectCraftに対してレンダリングを計測しました。After Effectsはそのテストには含まれていませんでした。"
+    },
+    "cmp:after-effects:add[0].scope": {
+      "h": "8fec63f40577",
+      "t": "作業ごとに3ラウンドの中央値 · Linux · 2026年12月27日"
+    },
+    "cmp:after-effects:add[0].summary": {
+      "h": "050b70189613",
+      "t": "NVIDIA L4を搭載したLinuxでの別なレンダリングテストでは、EffectCraftは各動画を4.6秒から6.8秒で完了しました。HyperFramesは8秒から9.6秒かかりました。各アプリはそれぞれのデフォルト品質を使用したため、ファイルサイズは大きく異なりました。画像付きの動画はEffectCraftで9.2 MB、HyperFramesで3.4 MBでした。"
+    },
+    "cmp:after-effects:add[0].method": {
+      "h": "e01628a632c6",
+      "t": "各アプリで同じ、音声のない10秒間のシーンを3つ作成しました。各レンダリングは、処理を開始してからH.264ファイルへの最後の書き込みまでを計測しました。最初に実行するアプリを交互にし、EffectCraftから始めました。18本すべての動画に、1920 × 1080、25フレーム/秒で250フレームが含まれていました。EffectCraftはテキストにプロセッサを、他の2つの作業にグラフィックスカードを選択しました。これらのグレードはレンダリングのみを対象としています。After Effectsに対するEffectCraftのグレードは、別なMacテストに基づいています。"
+    },
+    "cmp:after-effects:add[0].gn[HyperFrames]": {
+      "h": "e4088674f7ad",
+      "t": "レンダリングのみを、NVIDIA L4を搭載したLinuxでEffectCraftに対して計測しました。各アプリは異なる品質設定を使用しました。"
+    },
+    "cmp:after-effects:add[0].gn[EffectCraft]": {
+      "h": "8f130b80446b",
+      "t": "このレンダリングのグレードは、After Effectsに対するMacテストとは別です。"
     }
   }
 }
