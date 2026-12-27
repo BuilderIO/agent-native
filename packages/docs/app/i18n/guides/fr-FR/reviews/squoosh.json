@@ -177,8 +177,8 @@
       "t": "Un logo restera-t-il transparent ?"
     },
     "rev:squoosh:story:transparent.b[0].t[0]": {
-      "h": "1e0c915610a8",
-      "t": "**Utilisez OxiPNG ou WebP pour conserver un arrière-plan transparent.** Le JPEG ne prend pas en charge la transparence. L’option Reduce palette peut créer des bandes dans les ombres douces ou les dégradés : vérifiez donc les contours à leur taille réelle avant d’enregistrer."
+      "h": "fc0a6fe8a757",
+      "t": "**Utilisez OxiPNG ou WebP pour conserver un arrière-plan transparent.** Le JPEG ne peut pas conserver la transparence, et l’activation de Reduce palette peut créer des bandes dans les ombres douces ou les dégradés : vérifiez donc les contours à leur taille réelle avant d’enregistrer. Notre logo transparent fictif est passé de 46.8 kB à 21.3 kB en OxiPNG et à 18.1 kB en WebP sans perte, avec la même transparence à chaque pixel."
     },
     "rev:squoosh:story:many-images.heading": {
       "h": "7d1b5f3479af",
@@ -440,13 +440,9 @@
       "h": "c19449e16f93",
       "t": "Surveillez aussi l’indication de taille du fichier. Des utilisateurs signalent qu’une qualité réglée sur 100% ou un WebP de haute qualité peut produire un fichier plus volumineux que l’original. Redimensionner d’abord une photo large permet souvent de réduire davantage la taille sans trop la flouter."
     },
-    "rev:squoosh:story:transparent.b[1].t[0]": {
+    "rev:squoosh:story:transparent.b[2].t[0]": {
       "h": "295464ae3dbe",
       "t": "Sur une très grande photo, OxiPNG peut se bloquer. Dans notre test, Browser PNG a terminé en environ deux secondes, mais conserve toutes les couleurs et produit un fichier beaucoup plus volumineux."
-    },
-    "rev:squoosh:story:transparent.b[2].t[0]": {
-      "h": "2f9cd12a12ce",
-      "t": "Si un site exige un JPEG pour un logo transparent, le mod facultatif Choose background d’Agent-Native compose le logo sur une couleur hexadécimale précise avant l’exportation. Si vous avez importé un SVG, gardez-le, car Squoosh enregistre des pixels et non des vecteurs modifiables."
     },
     "rev:squoosh:story:formats-and-limits.heading": {
       "h": "240d49d460e9",
@@ -561,16 +557,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:squoosh:story:transparent.credit[0]": {
-      "h": "91ba5444f5a8",
-      "t": "Illustré avec notre "
-    },
-    "rev:squoosh:story:transparent.b[3].img[0].alt": {
-      "h": "2b5004d340bf",
-      "t": "Un logo fictif de port dans Squoosh avec le mod Choose background : la partie droite de l’aperçu montre le logo sur un fond bleu mat, #88C8F9, avant un enregistrement en JPEG"
-    },
-    "rev:squoosh:story:transparent.b[3].img[0].detail": {
-      "h": "79e8129e3bdf",
-      "t": "avec le mod Choose background"
+      "h": "081e68c08b65",
+      "t": "Images natives : Squoosh non modifié sur Linux, le 27 décembre 2026, avec notre logo transparent fictif. Nous avons décodé les fichiers OxiPNG et WebP exportés et avons constaté la même transparence à chaque pixel que dans l’original. Image du bas présentée avec notre "
     },
     "rev:squoosh:story:transparent.credit[1]": {
       "h": "01e466d1e5d4",
@@ -579,6 +567,34 @@
     "rev:squoosh:story:transparent.credit[2]": {
       "h": "c2fe88b8c93f",
       "t": " mod. Le fond bleu mat est une composition d’aperçu générée par le mod, et non un export de transparence natif de Squoosh."
+    },
+    "rev:squoosh:story:transparent.b[3].t[0]": {
+      "h": "2f9cd12a12ce",
+      "t": "Si un site exige un JPEG pour un logo transparent, le mod facultatif Choose background d’Agent-Native compose le logo sur une couleur hexadécimale précise avant l’exportation. Si vous avez importé un SVG, gardez-le, car Squoosh enregistre des pixels et non des vecteurs modifiables."
+    },
+    "rev:squoosh:story:transparent.b[4].img[0].alt": {
+      "h": "2b5004d340bf",
+      "t": "Un logo fictif de port dans Squoosh avec le mod Choose background : la partie droite de l’aperçu montre le logo sur un fond bleu mat, #88C8F9, avant un enregistrement en JPEG"
+    },
+    "rev:squoosh:story:transparent.b[4].img[0].detail": {
+      "h": "79e8129e3bdf",
+      "t": "avec le mod Choose background"
+    },
+    "rev:squoosh:story:transparent.b[1].img[0].alt": {
+      "h": "8dd06872ba56",
+      "t": "Un logo transparent fictif représentant un coucher de soleil dans Squoosh, sur le fond en damier : à droite, OxiPNG fait 21.3 kB au lieu des 46.8 kB de l’original, transparence conservée"
+    },
+    "rev:squoosh:story:transparent.b[1].img[0].detail": {
+      "h": "b8e61e2d8af1",
+      "t": "OxiPNG, natif"
+    },
+    "rev:squoosh:story:transparent.b[1].img[1].alt": {
+      "h": "d7f8c0c63771",
+      "t": "Le même logo transparent fictif représentant un coucher de soleil dans Squoosh, sur le fond en damier : à droite, le WebP sans perte fait 18.1 kB au lieu des 46.8 kB de l’original, transparence conservée"
+    },
+    "rev:squoosh:story:transparent.b[1].img[1].detail": {
+      "h": "f6c024d29c48",
+      "t": "WebP sans perte, natif"
     }
   }
 }

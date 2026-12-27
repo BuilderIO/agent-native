@@ -5,8 +5,8 @@
       "t": "Vikunja 評測：2027 年適合當作 Todoist 替代品嗎？"
     },
     "rev:vikunja:edition": {
-      "h": "26f0f3043e2c",
-      "t": "2026 年 12 月在 Mac 上使用瀏覽器測試"
+      "h": "795bee6bb713",
+      "t": "2026 年 12 月在 Mac 上使用瀏覽器測試。共用面板是在 Linux 上自行架設的 Vikunja 2.9.1 實例上查看的，使用虛構的本機帳戶；沒有分享任何專案。"
     },
     "rev:vikunja:intro": {
       "h": "5c7458b4abde",
@@ -145,20 +145,20 @@
       "t": "可以在 Vikunja 共用專案嗎？"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "0e7e35a10708",
-      "t": "**可以，但 Todoist 的免費分享功能可能已經足夠。** Todoist 的每個個人專案最多可讓五個人加入，共有五個個人專案，另外還有五個團隊專案。\n\n如果你需要超過這些限制，或想把任務放在自己的伺服器上，Vikunja 就很適合。自行架設時，分享給多少人都免費。我們沒有親自分享過專案。\n\n你可以分享給個人、團隊，或建立不需帳號就能使用的連結。你可以設定每個人只能檢視，或也能新增任務；也可以替連結設定密碼，或刪除連結來結束存取權限。\n\n**如果你打算使用付費代管服務，請先確認方案。** €4 方案只能透過連結分享。\n\n帳號之間的分享方案每月 €10 起，最多可供五人使用。"
+      "h": "06d3cfeaffa7",
+      "t": "**可以，但 Todoist 的免費分享功能可能已經足夠。** Todoist 讓每個個人專案最多加入五人，共有五個個人專案，另外還有五個團隊專案。\n\n當你不再滿足於這些限制，或想把任務放在自己的伺服器上時，Vikunja 就很適合，那裡分享給多少人都不用錢。我們自己還沒有分享過專案。\n\n你可以分享給個人、團隊，或建立不需帳號就能使用的連結。你可以決定每個人只能檢視，或也能新增任務；也可以替連結設定密碼，或刪除連結來結束存取權限。在我們自行架設的 Linux 實例上，面板顯示使用者和團隊清單都是空的，只有一個連結分享按鈕；我們沒有建立任何連結，也沒有分享任何內容。\n\n**如果你打算使用它的付費代管服務，請先確認方案。** €4 方案只能透過連結分享。\n\n帳號之間的分享每月 €10 起，最多可供五人使用。"
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
+      "h": "a2d53a534aab",
+      "t": "自行架設的 Vikunja 2.9.1（Linux），僅查看面板。我們虛構的 Seed swap 專案；沒有分享任何專案。"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
       "h": "90f93832aaad",
       "t": "共用方式"
     },
-    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
+    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
       "h": "9e5ff86cd85c",
       "t": "Todoist 的限制"
-    },
-    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
-      "h": "30564db99b42",
-      "t": "Vikunja 的價格"
     },
     "rev:vikunja:story:timeline-in-vikunja.heading": {
       "h": "19774c0b6c25",
@@ -427,6 +427,18 @@
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
       "t": "我們如何為任務與每輪測試計時"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[3]": {
+      "h": "30564db99b42",
+      "t": "Vikunja 的價格"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
+      "h": "85b25bb9b9ea",
+      "t": "Vikunja 中我們虛構的 Seed swap 專案的 Share this project 面板，使用者和團隊清單都是空的，並有一個「Create a link share」按鈕"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.img[1].alt": {
+      "h": "eb537961d095",
+      "t": "Vikunja 的連結分享表單，Permission 功能表開啟並設為 Read only，另外還提供 Read & write 和 Admin，密碼欄位則是空白且非必填"
     }
   }
 }

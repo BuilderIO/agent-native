@@ -177,8 +177,8 @@
       "t": "標誌能保留透明背景嗎？"
     },
     "rev:squoosh:story:transparent.b[0].t[0]": {
-      "h": "1e0c915610a8",
-      "t": "**需要保留透明背景時，請使用 OxiPNG 或 WebP。**JPEG 無法儲存透明度，而開啟 Reduce palette 可能會讓柔和陰影或漸層出現色帶，因此儲存前請以原始尺寸檢查邊緣。"
+      "h": "fc0a6fe8a757",
+      "t": "**使用 OxiPNG 或 WebP，就能保留透明背景。** JPEG 無法儲存透明度，而開啟 Reduce palette 可能會讓柔和陰影或漸層出現色帶，所以儲存前請以原始尺寸檢查邊緣。我們虛構的透明標誌存成 OxiPNG 時從 46.8 kB 縮小到 21.3 kB，存成無損 WebP 時則是 18.1 kB，每個像素的透明度都與原圖相同。"
     },
     "rev:squoosh:story:many-images.heading": {
       "h": "7d1b5f3479af",
@@ -440,13 +440,9 @@
       "h": "c19449e16f93",
       "t": "也請留意輸出檔案大小。使用者回報，將畫質調到 100% 或使用高畫質 WebP，可能會產生比原始檔更大的檔案；先縮小寬幅照片，通常能減少更多位元組，也較不容易模糊。"
     },
-    "rev:squoosh:story:transparent.b[1].t[0]": {
+    "rev:squoosh:story:transparent.b[2].t[0]": {
       "h": "295464ae3dbe",
       "t": "處理非常大的照片時，OxiPNG 可能會停住。在我們的測試中，改用 Browser PNG 約兩秒就完成，不過它會保留所有色彩，並產生大得多的檔案。"
-    },
-    "rev:squoosh:story:transparent.b[2].t[0]": {
-      "h": "2f9cd12a12ce",
-      "t": "如果網站要求透明標誌使用 JPEG，可在 Agent-Native 使用選用的 Choose background 模組，先將標誌合成到指定的十六進位色碼背景，再匯出。如果您匯入的是 SVG，請保留原始 SVG，因為 Squoosh 儲存的是像素，而不是可編輯的向量圖。"
     },
     "rev:squoosh:story:formats-and-limits.heading": {
       "h": "240d49d460e9",
@@ -561,16 +557,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:squoosh:story:transparent.credit[0]": {
-      "h": "91ba5444f5a8",
-      "t": "此處搭配我們的 "
-    },
-    "rev:squoosh:story:transparent.b[3].img[0].alt": {
-      "h": "2b5004d340bf",
-      "t": "Squoosh 中虛構的港口標誌，搭配 Choose background 模組：預覽右側顯示標誌疊在藍色底板（#88C8F9）上，此為存成 JPEG 前的畫面"
-    },
-    "rev:squoosh:story:transparent.b[3].img[0].detail": {
-      "h": "79e8129e3bdf",
-      "t": "搭配 Choose background 模組"
+      "h": "081e68c08b65",
+      "t": "原生圖片：2026 年 12 月 27 日在 Linux 上使用原版 Squoosh，搭配我們虛構的透明標誌。我們解碼匯出的 OxiPNG 和 WebP 檔案後，發現每個像素的透明度都與原圖相同。下方圖片搭配我們的 "
     },
     "rev:squoosh:story:transparent.credit[1]": {
       "h": "01e466d1e5d4",
@@ -579,6 +567,34 @@
     "rev:squoosh:story:transparent.credit[2]": {
       "h": "c2fe88b8c93f",
       "t": " 模組。藍色底板是模組產生的預覽合成圖，並非 Squoosh 原生的透明背景匯出。"
+    },
+    "rev:squoosh:story:transparent.b[3].t[0]": {
+      "h": "2f9cd12a12ce",
+      "t": "如果網站要求透明標誌使用 JPEG，可在 Agent-Native 使用選用的 Choose background 模組，先將標誌合成到指定的十六進位色碼背景，再匯出。如果您匯入的是 SVG，請保留原始 SVG，因為 Squoosh 儲存的是像素，而不是可編輯的向量圖。"
+    },
+    "rev:squoosh:story:transparent.b[4].img[0].alt": {
+      "h": "2b5004d340bf",
+      "t": "Squoosh 中虛構的港口標誌，搭配 Choose background 模組：預覽右側顯示標誌疊在藍色底板（#88C8F9）上，此為存成 JPEG 前的畫面"
+    },
+    "rev:squoosh:story:transparent.b[4].img[0].detail": {
+      "h": "79e8129e3bdf",
+      "t": "搭配 Choose background 模組"
+    },
+    "rev:squoosh:story:transparent.b[1].img[0].alt": {
+      "h": "8dd06872ba56",
+      "t": "Squoosh 中一張虛構的透明日落標誌，顯示在棋盤格背景上：右側的 OxiPNG 為 21.3 kB，而非原始檔案的 46.8 kB，並完整保留透明度"
+    },
+    "rev:squoosh:story:transparent.b[1].img[0].detail": {
+      "h": "b8e61e2d8af1",
+      "t": "OxiPNG，原生尺寸"
+    },
+    "rev:squoosh:story:transparent.b[1].img[1].alt": {
+      "h": "d7f8c0c63771",
+      "t": "Squoosh 中同一張虛構的透明日落標誌，顯示在棋盤格背景上：右側的無損 WebP 為 18.1 kB，而非原始檔案的 46.8 kB，並完整保留透明度"
+    },
+    "rev:squoosh:story:transparent.b[1].img[1].detail": {
+      "h": "f6c024d29c48",
+      "t": "無損 WebP，原生尺寸"
     }
   }
 }
