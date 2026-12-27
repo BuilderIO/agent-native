@@ -45,21 +45,52 @@ const templates = (app: string): FileCell | undefined => {
 const setups: Partial<Record<string, Setup>> = {
   "claude-code": {
     from: "Claude Code",
-    lead: "**Project instructions, model choices, open worktrees and MCP servers haven’t been tested here.** None of these Claude Code items were verified in OpenCode.",
-    rows: allUntested(
-      ["opencode"],
-      [
-        "Open changes and worktrees",
-        "Instructions in CLAUDE.md",
-        "Models and providers",
-        "MCP servers",
-      ],
-    ),
-    checked: [],
+    lead: "**OpenCode doesn’t pick up Claude Code’s MCP servers.** Project instructions and a Claude plan can carry over, with limits.",
+    rows: [
+      {
+        bring: "Open changes and worktrees",
+        results: {
+          opencode: cell("partial", "A worktree opened on its branch"),
+        },
+      },
+      {
+        bring: "Instructions in CLAUDE.md",
+        results: {
+          opencode: cell("partial", "Read when there’s no AGENTS.md"),
+        },
+      },
+      {
+        bring: "Models and providers",
+        results: {
+          opencode: cell("verified", "Claude plan through Claude Agent"),
+        },
+      },
+      {
+        bring: "MCP servers",
+        results: { opencode: cell("missing", "Add them again") },
+      },
+    ],
+    checked: [
+      {
+        note: [
+          "On December 27, 2026, OpenCode 2.6.7 listed no MCP servers in a test project whose .mcp.json Claude Code picked up. It also opened a git worktree on its branch. We didn’t send a prompt, so we didn’t see it read the changed files or load instructions. Those answers come from OpenCode’s ",
+          {
+            text: "instructions",
+            href: "https://opencode.ai/docs/rules/",
+          },
+          " and ",
+          {
+            text: "Claude Agent",
+            href: "https://opencode.ai/docs/claude-agent/",
+          },
+          " pages. Claude Agent mode doesn’t load CLAUDE.md, skills or MCP servers from Claude Code.",
+        ],
+      },
+    ],
   },
   "vs-code": {
     from: "VS Code",
-    lead: "**Preferences, tasks, shortcuts and extensions haven’t been tested here.** Opening your source files doesn’t show whether the rest of your VS Code setup carries over.",
+    lead: "**Settings, tasks and two extensions carried over to code-server in our test.** It was one small project, so check the extensions you depend on.",
     rows: [
       {
         bring: "Source files on your computer",
@@ -67,15 +98,38 @@ const setups: Partial<Record<string, Setup>> = {
           "code-server": cell("partial", "Open in Restricted Mode"),
         },
       },
-      ...allUntested(
-        ["code-server"],
-        ["Preferences", "Tasks", "Keyboard shortcuts", "Extensions"],
-      ),
+      {
+        bring: "Preferences",
+        results: {
+          "code-server": cell("verified", "Copied settings worked"),
+        },
+      },
+      {
+        bring: "Tasks",
+        results: { "code-server": cell("verified", "Our task ran") },
+      },
+      {
+        bring: "Keyboard shortcuts",
+        results: {
+          "code-server": cell("partial", "Loaded; keypress not confirmed"),
+        },
+      },
+      {
+        bring: "Extensions",
+        results: {
+          "code-server": cell("verified", "2 of 2 copied ones loaded"),
+        },
+      },
     ],
     checked: [
       {
         note: [
-          "The version Get installs opens local source files in Restricted Mode. An extension listed in Open VSX isn’t proof that it works.",
+          "On December 27, 2026, we copied settings, shortcuts and the EditorConfig and Prettier extensions from VS Code 1.151.1 into code-server 4.151.0. The task stayed in its project folder. code-server installs new extensions from Open VSX, not Microsoft’s marketplace.",
+        ],
+      },
+      {
+        note: [
+          "The version Get installs opens local source files in Restricted Mode, which blocks tasks until you trust the folder.",
         ],
       },
     ],
