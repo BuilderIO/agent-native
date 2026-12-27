@@ -20,6 +20,7 @@ import {
 } from "./ci-change-scope.ts";
 import {
   loadTimings,
+  WALL_PREFIX,
   WALL_RATIO_PREFIX,
   type TestTimings,
 } from "./ci-test-timings.ts";
@@ -319,7 +320,7 @@ function wallRatio(dir: string, timings: TestTimings): number {
 
 function fileSeconds(timings: TestTimings): number[] {
   return [...timings]
-    .filter(([name]) => !name.startsWith(WALL_RATIO_PREFIX))
+    .filter(([name]) => !name.includes(":"))
     .map(([, seconds]) => seconds);
 }
 
@@ -340,6 +341,10 @@ function weighPackages(
   timings: TestTimings | null,
 ): WeightedPkg[] {
   return pkgs.map((pkg) => {
+    const wall = timings?.get(WALL_PREFIX + pkg.dir);
+    if (!pkg.shardable && wall !== undefined && wall > 0) {
+      return { ...pkg, files: wall };
+    }
     const tests = weighTests(pkg.dir, listTestFiles(pkg.dir), timings);
     return {
       startup: timings ? PACKAGE_STARTUP_SECONDS : 0,
@@ -402,7 +407,6 @@ export function cliEntryCoreSpecs(paths: readonly string[]): readonly string[] {
 const CATALOG_CONTRACT_CORE_SPECS = [
   "src/action-conformance-inventory.spec.ts",
   "src/mcp/advertised-tool-annotations.spec.ts",
-  "src/mcp/agent-mcp-parity.spec.ts",
   "src/mcp/mcp-read-app-views.spec.ts",
   "src/mcp/instructions-name-advertised-tools.spec.ts",
   "src/mcp/hidden-inline-apps.spec.ts",
@@ -632,10 +636,7 @@ function splitWeight(total: number, index: number, count: number): number {
   const remainder = total % count;
   return Math.floor(total / count) + (index < remainder ? 1 : 0);
 }
-export function packTests(
-  tests: readonly TestFile[],
-  count: number,
-): TestFile[][] {
+function packTests(tests: readonly TestFile[], count: number): TestFile[][] {
   const bins: TestFile[][] = Array.from({ length: count }, () => []);
   const loads = new Array<number>(count).fill(0);
   const ordered = [...tests].sort(
@@ -674,7 +675,7 @@ function shardsOf(
  * Split each shardable package heavier than a fair lane share into Vitest
  * shards, so one large template no longer sets the floor for every lane.
  */
-export function splitLargePackages(
+function splitLargePackages(
   pkgs: readonly WeightedPkg[],
   laneCount: number,
   coreFiles: number,
@@ -769,10 +770,19 @@ export function partitionTargetedWeighted(
   const sorted = splitLargePackages(pkgs, laneCount, coreWeight, minimums).sort(
     (a, b) => b.files - a.files,
   );
-  const coreShardCount =
+  // A handful of catalog suites can outweigh hundreds of ordinary files.
+  // Splitting below the longest indivisible file can't shorten the run.
+  const target = Math.max(
+    3 * PACKAGE_STARTUP_SECONDS,
+    ...(coreTests ?? []).map((test) => test.weight),
+  );
+  const coreShardCount = Math.min(
+    laneCount,
+    coreTests?.length ?? coreFiles,
     coreMode === "changed"
-      ? Math.min(laneCount, coreFiles, Math.max(1, Math.ceil(coreFiles / 20)))
-      : Math.min(laneCount, coreFiles);
+      ? Math.max(Math.ceil(coreFiles / 20), Math.round(coreWeight / target))
+      : coreFiles,
+  );
   // Keep a split suite off busy Core lanes when the runner budget allows it.
   const count = Math.min(
     laneCount,
