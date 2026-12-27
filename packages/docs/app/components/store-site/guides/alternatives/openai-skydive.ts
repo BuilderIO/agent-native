@@ -261,7 +261,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
         bad: [
           "**You install and feed Ollama first.** Setup needs Ollama 0.12.11 or newer, then downloads the profile’s models. First-time model downloads need the network.",
           "**Linux is X11 only in this release.** The maker says Wayland has input and capture limits, so Linux runs need an X11 session.",
-          "**Local models are the ceiling.** Action choices come from the local decision model in your profile, so results depend on the hardware profile you pick. On Dec 26, 2026, with the smallest (tiny) profile on a rented Linux machine, typed requests grounded to the wrong cells (a unit-price cell instead of the quantity) and reported work done with no value changed. Mouse moves and Escape did not stop its typed run. Voice was not tested because the speech models were not downloaded. The next profile up (balanced) is untested.",
+          "**Local models are the ceiling.** Action choices come from the local decision model in your profile, so results depend on the hardware profile you pick. On Dec 26, 2026, typed requests on one made-up spreadsheet on Linux (X11) completed 0 of 6 steps with both the smallest (tiny) profile and the balanced profile the maker recommends, run on an NVIDIA L4 card. It clicked a unit-price cell instead of the quantity, and the saved sheet did not change even on a retry. We could not demonstrate interrupting it, handing control back or undo in those runs, which is not the same as those features missing. These were typed runs with the speech models not downloaded, so they say nothing about voice.",
         ],
         questions: [
           {

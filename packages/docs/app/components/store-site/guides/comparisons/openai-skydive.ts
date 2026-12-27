@@ -45,7 +45,7 @@ export const openaiSkydive: GuideData = {
           "https://github.com/lymvista/DeskDive",
           "https://github.com/EschatiaLabs/localdive",
         ],
-        note: "Our Dec 26, 2026 test asked each free option on Linux to change Friday croissants from 24 to 30. None did. Freefall refused in background mode, Opensky’s local model failed while a built-in label command worked, DeskDive’s local brain never finished a turn (its cell highlight did work, which is guidance, not an edit), and LocalDive’s tiny profile selected wrong cells. Skydive was not run.",
+        note: "Our Dec 26, 2026 test asked each free option on Linux to change Friday croissants from 24 to 30. None did. Freefall refused in background mode, Opensky’s local model failed while a built-in label command worked, DeskDive’s local brain never finished a turn (its cell highlight did work, which is guidance, not an edit), and LocalDive completed 0 of 6 typed steps with both its tiny profile and its recommended balanced profile on an NVIDIA L4, clicking a wrong cell with the saved sheet unchanged even on a retry. Skydive was not run.",
         tested: [1, 2, 3, 4],
       },
       {
@@ -73,7 +73,7 @@ export const openaiSkydive: GuideData = {
           "https://github.com/lymvista/DeskDive",
           "https://github.com/EschatiaLabs/localdive",
         ],
-        note: "Skydive runs inside ChatGPT, so its models are OpenAI’s. Freefall’s local route stayed on loopback in our test. Opensky’s built-in commands ran offline, but its model steps failed. DeskDive’s local brain stayed on loopback without finishing a turn. LocalDive’s tiny profile decided locally and picked wrong cells.",
+        note: "Skydive runs inside ChatGPT, so its models are OpenAI’s. Freefall’s local route stayed on loopback in our test. Opensky’s built-in commands ran offline, but its model steps failed. DeskDive’s local brain stayed on loopback without finishing a turn. LocalDive’s tiny and balanced profiles decided locally and picked wrong cells.",
         tested: [1, 2, 3, 4],
       },
       {
@@ -164,10 +164,10 @@ export const openaiSkydive: GuideData = {
     },
     {
       name: "LocalDive",
-      love: "**Everything decided locally in the tiny profile.** Typed requests were grounded and decided on the rented machine, with no account and no telemetry.",
+      love: "**Everything decided locally in both profiles we ran.** Typed requests were grounded and decided on the rented machine, with no account and no telemetry.",
       miss: "**Wrong cells, reported done.** It selected unit-price cells instead of the quantity and claimed work finished with no value changed.",
       takeaway:
-        "Choose LocalDive only if you want a fully local voice assistant and can check its first click yourself; our tiny-profile test picked wrong cells.",
+        "Choose LocalDive only if you want a fully local voice assistant and can check its first click yourself; both profiles we ran picked wrong cells.",
       quotes: [
         {
           text: "It clicks the right spot and prints done, but the page stays the same.",
@@ -201,7 +201,7 @@ export const openaiSkydive: GuideData = {
   takeaway:
     "None of the four free options changed our test cell on Linux with a local model. **We have not run Skydive itself, so nothing here proves it succeeds at this task. If you want a free local setup, expect to bring your own model time and check its first edit yourself.**",
   method:
-    "On Dec 26, 2026 we tested each free option on a rented Linux machine (some steps were retried after a failure, and the records note each try) with the same made-up Harbor Bakery spreadsheet in LibreOffice Calc, in its key-free local route: Freefall typed with a local vision model, Opensky with its suggested local model and synthetic voice file, DeskDive with a local Ollama brain and typed prompts, and LocalDive typed with its smallest (tiny) profile. All runs used Linux x86_64 builds: Freefall 0.3.2 (Freefall-linux-x86_64.AppImage), Opensky 0.9.18 (Opensky-0.9.18-linux-x64.AppImage, the maker's official Linux AppImage), DeskDive 0.5.2 (deskdive-x86_64-unknown-linux-gnu.tar.gz), and LocalDive 0.3.0 (localdive-0.3.0-py3-none-any.whl, tiny profile). The acting steps ran with the internet off, failed steps stopped and were recorded, and no account, paid key or real microphone was used. Skydive itself was not run: it needs a paid ChatGPT plan, so its rows come from OpenAI’s announcement and pricing page, read Dec 26, 2026.",
+    "On Dec 26, 2026 we tested each free option on a rented Linux machine (some steps were retried after a failure, and the records note each try) with the same made-up Harbor Bakery spreadsheet in LibreOffice Calc, in its key-free local route: Freefall typed with a local vision model, Opensky with its suggested local model and synthetic voice file, DeskDive with a local Ollama brain and typed prompts, and LocalDive typed first with its smallest (tiny) profile and then with its recommended balanced profile on an NVIDIA L4 card (0 of 6 steps both times; wrong unit-price cell clicked, saved sheet unchanged even on a retry). All runs used Linux x86_64 builds: Freefall 0.3.2 (Freefall-linux-x86_64.AppImage), Opensky 0.9.18 (Opensky-0.9.18-linux-x64.AppImage, the maker's official Linux AppImage), DeskDive 0.5.2 (deskdive-x86_64-unknown-linux-gnu.tar.gz), and LocalDive 0.3.0 (localdive-0.3.0-py3-none-any.whl, tiny then balanced profiles). The acting steps ran with the internet off, failed steps stopped and were recorded, and no account, paid key or real microphone was used. Skydive itself was not run: it needs a paid ChatGPT plan, so its rows come from OpenAI’s announcement and pricing page, read Dec 26, 2026. The first round used small local models with no graphics card, which limits what it proves about hosted models or Mac and Windows. LocalDive’s interrupt, handback and undo steps could not be demonstrated in either round, and its typed runs give no voice conclusion.",
   links: [
     { label: "OpenAI announcement", href: skydive },
     { label: "ChatGPT pricing", href: "https://chatgpt.com/pricing" },
