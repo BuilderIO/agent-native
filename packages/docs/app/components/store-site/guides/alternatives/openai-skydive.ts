@@ -82,6 +82,15 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
       review: {
         intro:
           "Freefall’s maker says it **starts acting while you are still talking**, judged step by step by a fast local decision model, so the big model only plans.",
+        quotes: [
+          {
+            kind: "bad",
+            text: "Speech recognition sometimes gets one word of a request wrong.",
+            emphasis: "gets one word of a request wrong",
+            source: "Freefall issue 3443",
+            url: "https://github.com/walidboulanouar/freefall/issues/3443",
+          },
+        ],
         good: [
           "**Freefall works with many models.** The maker lists OpenAI, Anthropic, Gemini, OpenRouter and local servers including Ollama, LM Studio and vLLM, plus a ChatGPT-plan route with no API key.",
           "**You can try it with no key and no network.** The maker’s Demo mode is scripted, runs offline and never clicks; it runs in dry-run and Guide modes only.",
@@ -144,6 +153,15 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
       review: {
         intro:
           "Opensky’s maker says **voice works as soon as you install it on Mac and Windows**, with speech turned into text on your computer by default.",
+        quotes: [
+          {
+            kind: "bad",
+            text: "The Open Sky tutorial panel remains at the bottom of the screen and won’t close, no matter what I click.",
+            emphasis: "won’t close, no matter what I click",
+            source: "Opensky issue 902",
+            url: "https://github.com/saadkamal/opensky/issues/902",
+          },
+        ],
         good: [
           "**A private mode with no account and no key, on Mac and Windows.** The maker says setup downloads a vision model once (1.9 GB), then works with the internet disconnected. Nothing else to install. On Linux the app does not offer that download and sends you to a local server instead.",
           "**You choose who hears you.** Settings shows who receives your voice before you speak: on-device transcription by default on Mac and Windows, or a live conversation with the AI you chose.",
@@ -202,6 +220,15 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
       review: {
         intro:
           "DeskDive’s maker sells **control staying with you**: moving your mouse or pressing a key pauses automation, and risky actions wait at a local Confirm dialog.",
+        quotes: [
+          {
+            kind: "bad",
+            text: "It doesn’t answer/click on Windows—meaning it doesn’t work.",
+            emphasis: "meaning it doesn’t work",
+            source: "DeskDive issue 365",
+            url: "https://github.com/lymvista/DeskDive/issues/365",
+          },
+        ],
         good: [
           "**It plugs into agents you may already have.** The maker lists Claude Code, Codex, OpenCode, Cursor, Antigravity and GitHub Copilot CLI over MCP, or a local Ollama brain on your own computer.",
           "**Cloud spending can be capped to zero.** The maker’s docs describe blocking metered cloud calls entirely and keeping the decision steps local, so a local run sends nothing off the machine on loopback.",
@@ -253,6 +280,15 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
       review: {
         intro:
           "You start it once and speak. LocalDive’s maker says it **keeps listening while it thinks, replies and works**, and speaking over it interrupts.",
+        quotes: [
+          {
+            kind: "bad",
+            text: "It clicks the right spot and prints done, but the page stays the same.",
+            emphasis: "prints done, but the page stays the same",
+            source: "LocalDive issue 444",
+            url: "https://github.com/EschatiaLabs/localdive/issues/444",
+          },
+        ],
         good: [
           "**Local by design.** With local endpoints, screenshots, audio and prompts stay on your computer. The maker says there is no telemetry and no account.",
           "**Built to be interrupted and corrected.** Say “stop” to cancel a task, or give a new instruction during a task and it drops the old one. You can also type instead of speaking.",
