@@ -12,7 +12,7 @@ import { works } from "../works";
 export const auditionAlternatives: AlternativesGuide = {
   slug: "audition",
   credits: [works.macleod],
-  lead: "Audition repairs a bad recording and mixes the whole show in one app. Audacity and SoundCraft are free, but **could you split the job between them without losing something along the way?**",
+  lead: "**Could you cancel Audition and still rescue a noisy recording?** Audacity and SoundCraft are free, but your old sessions, plug-ins and batch jobs would all need a new home.",
   overview:
     "Audacity is the straightforward choice for recording, trimming and removing steady background noise. SoundCraft adds a Pro Tools-style mixer for clean tracks, though its makers still call it pre-alpha. **Keep Audition for hard audio repairs or teams trading Adobe projects.**",
   original: {
