@@ -209,7 +209,7 @@ export const memos: AppGuide = {
           images: [
             {
               label: "Memos",
-              src: "/store-preview/guides/memos/memos-share.webp",
+              src: "/store-preview/guides/memos/memos-share-v2.webp",
               alt: "Memos showing a Share this memo dialog over a fictional Weekend camping pack list checklist, with expiry choices Never, 1 day, 7 days and 30 days and a Create new link button",
               width: 1280,
               height: 800,
