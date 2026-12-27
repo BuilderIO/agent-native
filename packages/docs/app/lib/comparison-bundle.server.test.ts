@@ -162,14 +162,20 @@ it("hides a review speed grade when its comparison note is stale", async () => {
   }
 });
 
-it("explains the untimed app and links to the original test in each language", async () => {
+it("explains the separate Univer grade and links to the original test in each language", async () => {
   for (const locale of DOCS_LOCALES) {
     if (locale === "en-US") continue;
     const segment = locale.toLowerCase();
     const page = await loadLocalizedReview(segment, "univer");
     assert(page && "translatedSpeedNotes" in page);
-    expect(page.score.performance).toBeNull();
-    expect(page.translatedSpeedNotes[0]).toContain(page.review.name + ": ");
+    // oracle-change: Univer now has a Linux grade against GridCraft on its review.
+    expect(page.score.performance).toBeCloseTo(51.682795, 5);
+    expect(page.translatedSpeedNotes).toEqual([]);
+    assert("performanceNote" in page.score);
+    expect(page.score.performanceNote).toBeTruthy();
+    expect(page.score.performanceHref).toBe(
+      "/apps/alternatives/google-sheets/#performance",
+    );
     expect(page.originalSpeedHref).toBe(
       "/" + segment + "/apps/alternatives/excel/#performance",
     );

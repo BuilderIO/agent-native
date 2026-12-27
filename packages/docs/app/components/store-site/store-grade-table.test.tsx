@@ -1964,7 +1964,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: The two new Mac tests keep the Linux photo and Cap editing grades separate.
     "google-photos":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Ente Photos was tested on Linux, Google Photos and Immich on a Mac. Immich ran in both, and its grade comes from the Mac.",
-    loom: "Speed grades here come from two separate tests, so they can’t all be compared with each other. Agent-Native Clips appears in both tests; its grade comes from the one with Cap.",
+    loom: "Speed grades here come from three separate tests, so they can’t all be compared with each other. Agent-Native Clips appears in more than one test; its grade comes from the one with Cap.",
     amplitude:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Umami was tested on Linux, Amplitude and PostHog on a Mac. PostHog ran in both, and its grade comes from the Mac.",
     "after-effects":
@@ -1973,10 +1973,10 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     word: "The table uses the illustrated Word test. We graded GenOffice Docs separately against LibreOffice Writer on a 2,400-page document. Writer keeps its Word test grade here.",
     // oracle-change: The separate PDF jobs have their own grades outside the Acrobat table.
     acrobat:
-      "The table uses the Acrobat test. We show ONLYOFFICE’s speed grade only in the separate test against PdfCraft.",
+      "ONLYOFFICE’s speed grade comes from a separate PDF test against PdfCraft. PdfCraft keeps its grade from the Acrobat test.",
     // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
     excel:
-      "The table compares apps on a Mac. GenOffice Sheets and LibreOffice Calc also have separate Linux grades under Performance. Calc’s grade here comes from the Mac test.",
+      "GenOffice Sheets was timed against GridCraft on a Mac and Univer Sheets against GridCraft on Linux. GridCraft and Calc keep their grades from the Excel test.",
     // oracle-change: Univer was graded against GridCraft on Linux. GridCraft and LibreOffice Calc keep their Excel (Mac) grades, so the note names both Mac tests and the Linux one.
     "google-sheets":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Univer Sheets was tested on Linux, GridCraft and LibreOffice Calc on a Mac. GridCraft ran in both, and its grade comes from the Mac.",

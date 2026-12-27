@@ -145,7 +145,12 @@ it("shows the Mac grades on the Typora guide and Zettlr review, and the Linux gr
   const byApp = Object.fromEntries(
     scores.rows.map((row) => [row.app, row.performance]),
   );
-  expect(letter(byApp.MarkText ?? null)).toBeNull();
+  // oracle-change: the published MarkText review supplies the Linux grade on the Typora guide.
+  expect(letter(byApp.MarkText ?? null)).toBe("D");
+  expect(byApp.MarkText).toBe(marktextReport.score.performance);
+  expect(
+    scores.rows.find((row) => row.app === "MarkText")?.performanceHref,
+  ).toBe("/apps/reviews/marktext/#performance");
   expect(letter(byApp.Zettlr ?? null)).toBe("A");
   expect(letter(scores.originalScores.performance)).toBe("D");
   expect(scores.order).toEqual(scores.rows.map((row) => row.id));

@@ -728,14 +728,6 @@
       "h": "ee8612879576",
       "t": "Kostenlose Lightroom-Alternativen vergleichen"
     },
-    "gr:alternatives/pixelmator:PhotoCraft:Performance.s": {
-      "h": "91092744a816",
-      "t": "Die Web-Edition von PhotoCraft konnte die große PSD in diesem Vergleich nicht öffnen. Wir konnten Pixelmator Pro nicht mit einer kleineren 604-MB-PSD stoppen, weil es auf unserem Test-Mac nach einem kostenpflichtigen Plan fragte. In einem [gesonderten Test mit dieser Datei](/apps/reviews/photocraft/#performance) erhielt PhotoCraft ein C und Compositor ein A."
-    },
-    "gr:alternatives/pixelmator:PhotoCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht benotet"
-    },
     "alt:pixelmator:orig.rev.intro": {
       "h": "edecaeb65dec",
       "t": "**Pixelmator Pro vereint Bildbearbeitung, Freistellen und Postervorlagen** in einer Mac-App, die Sie einmal kaufen oder über Apple Creator Studio abonnieren können."
@@ -755,6 +747,10 @@
     "cmp:pixelmator:fb[2].q[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "cmp:pixelmator:speed[PhotoCraft]": {
+      "h": "d555a19bb504",
+      "t": "Wir haben das Öffnen, den PNG-Export und das Speichern als PSD gegen Compositor auf einem M4 Mac mit einer 604 MB großen PSD mit mehreren Ebenen gemessen. PhotoCraft konnte die größere Datei, die wir für Pixelmator Pro verwendet haben, nicht öffnen, sodass wir sie nicht direkt gegeneinander gemessen haben."
     }
   }
 }

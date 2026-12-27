@@ -39,8 +39,8 @@ it("uses each Excel file result on the guide and the reviews", () => {
   }
   // oracle-change: Univer Sheets can’t open Excel files, so it has a zero and no file count.
   const none = {
-    // oracle-change: Univer has six reports. Its Excel speed is still ungraded.
-    complete: false,
+    // oracle-change: Univer’s Linux test supplies the missing speed grade on Excel and the review.
+    complete: true,
     feedback: 50,
     feedbackCount: 6,
     compatibility: {
@@ -50,6 +50,8 @@ it("uses each Excel file result on the guide and the reviews", () => {
     },
   };
   expect(scores(["univer"])).toMatchObject([none]);
+  expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(51.68, 2);
+  expect(scores(["genoffice"])[0]?.values[2]).toBeCloseTo(21.477, 3);
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
   if (!gridcraft) throw new Error("Missing GridCraft");

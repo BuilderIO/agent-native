@@ -728,14 +728,6 @@
       "h": "ee8612879576",
       "t": "Lightroomの無料代替アプリを比較する"
     },
-    "gr:alternatives/pixelmator:PhotoCraft:Performance.s": {
-      "h": "91092744a816",
-      "t": "PhotoCraft のウェブ版はこの比較の大きな PSD を開けませんでした。テスト Mac で有料プランを求めたため、小さい604 MB PSD で Pixelmator Pro を計測できませんでした。[そのファイルでの別途テスト](/apps/reviews/photocraft/#performance) では PhotoCraft が C を、Compositor が A を獲得しました。"
-    },
-    "gr:alternatives/pixelmator:PhotoCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "評価なし"
-    },
     "alt:pixelmator:orig.rev.intro": {
       "h": "edecaeb65dec",
       "t": "**Pixelmator Pro は写真編集、切り抜き、ポスターのテンプレートを1つのアプリにまとめています**。Mac 用アプリを買い切りで購入するか、Apple Creator Studio で利用できます。"
@@ -755,6 +747,10 @@
     "cmp:pixelmator:fb[2].q[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub、2026"
+    },
+    "cmp:pixelmator:speed[PhotoCraft]": {
+      "h": "d555a19bb504",
+      "t": "604 MB のレイヤー付き PSD を使って、M4 Mac で開くこと、PNG への書き出し、PSD の保存を Compositor と比較して計測しました。PhotoCraft は Pixelmator Pro に使ったより大きなファイルを開けなかったため、直接比較して計測することはしませんでした。"
     }
   }
 }

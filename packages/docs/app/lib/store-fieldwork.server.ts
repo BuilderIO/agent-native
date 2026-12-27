@@ -8,7 +8,10 @@ import { gimpTrial } from "../components/store-site/guides/gimp-performance";
 import { marktextZettlrTrial } from "../components/store-site/guides/marktext-zettlr-performance";
 import { photocraftCompositorTrial } from "../components/store-site/guides/photocraft-compositor-performance";
 import { stackeditZettlrTrial } from "../components/store-site/guides/stackedit-zettlr-performance";
-import { typoraZettlrTrial } from "../components/store-site/guides/typora-zettlr-performance";
+import {
+  typoraFollowUp,
+  typoraZettlrTrial,
+} from "../components/store-site/guides/typora-zettlr-performance";
 import {
   communitySample,
   currentReports,
@@ -8158,6 +8161,7 @@ function allFieldwork(locale: string, slug?: string): Fieldwork | undefined {
       return {
         grid: own.grid,
         trial: typoraZettlrTrial,
+        additionalTrials: [typoraFollowUp],
         feedback: own.feedback.map(ownReports),
       };
     }

@@ -436,14 +436,6 @@
       "h": "6cd49c0652e4",
       "t": "अभी परीक्षण नहीं हो सकता"
     },
-    "gr:alternatives/superhuman:Agent-Native Mail:Performance.s": {
-      "h": "6390bc643520",
-      "t": "हमने इन ऐप्स का समय मापकर परीक्षण नहीं किया है। Superhuman के लिए पेड प्लान चाहिए।"
-    },
-    "gr:alternatives/superhuman:Agent-Native Mail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "परीक्षण नहीं किया गया"
-    },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
       "h": "bbe21f821464",
       "t": "अभी तक कोई सार्वजनिक समीक्षा नहीं है।"
@@ -563,6 +555,10 @@
     "alt:superhuman:cred[1].text": {
       "h": "661dff04b06f",
       "t": "Thunderbird क्लिप: एक बनावटी Orders फोल्डर की हमारी रिकॉर्डिंग - कोई वास्तविक संदेश नहीं।"
+    },
+    "cmp:superhuman:speed[Agent-Native Mail]": {
+      "h": "8577b4ba11c3",
+      "t": "हमने M4 Mac पर Chrome में Gmail के विरुद्ध इनबॉक्स, खोज और 44 संदेशों वाली एक थ्रेड का समय मापा, जिसमें लगभग 200 बातचीत थीं। Superhuman इस परीक्षण में नहीं था।"
     }
   }
 }

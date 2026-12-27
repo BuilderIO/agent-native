@@ -74,10 +74,10 @@ export const loomAlternatives: AlternativesGuide = {
           alt: "Cap’s editor with a recording of a market’s web page, tools on the left, style settings on the right and a timeline below",
         },
         {
-          src: "/store-preview/guides/loom-alternatives/cap-export.webp",
-          width: 1275,
-          height: 825,
-          alt: "Cap’s Export window on Linux with a color test pattern and MP4, 1080p, 30 FPS and Maximum quality selected for a file export",
+          src: "/store-preview/guides/loom-alternatives/cap-harbor-export.webp",
+          width: 1920,
+          height: 957,
+          alt: "Cap’s Export window on Mac shows a Harbor Market recording ready to save as an MP4 at 1080p and 30 frames per second",
         },
       ],
       review: {

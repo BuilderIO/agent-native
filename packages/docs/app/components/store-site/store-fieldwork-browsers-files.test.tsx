@@ -222,15 +222,22 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   const review = reviewFor("clips");
   assert(guide && review);
   const comparison = guideScores(guide);
-  // oracle-change: Loom now has its own recording trial. Cap still sets the editing grades.
-  expect(comparison.originalScores.performance).toBeCloseTo(52.02202, 4);
-  const recording = storeFieldwork("en-US", "loom")?.additionalTrials?.find(
-    (t) => t.apart,
-  );
-  assert(recording);
-  expect(speedScores(["Loom", "Agent-Native Clips"], recording)[1]?.score).toBe(
-    100,
-  );
+  // oracle-change: both services ran online for five rounds. Keep local recording and editing separate.
+  expect(comparison.originalScores.performance).toBeCloseTo(97.54745, 4);
+  const recordings =
+    storeFieldwork("en-US", "loom")?.additionalTrials?.filter((t) => t.apart) ??
+    [];
+  expect(recordings).toHaveLength(2);
+  const [recording, local] = recordings;
+  const apps = ["Loom", "Agent-Native Clips"];
+  const hosted = speedScores(apps, recording);
+  expect(hosted[0]?.score).toBeCloseTo(97.54745, 4);
+  expect(hosted[1]?.score).toBeCloseTo(75.96607, 4);
+  expect(hosted[1]?.range?.[0]).toBeCloseTo(73.59676, 4);
+  expect(hosted[1]?.range?.[1]).toBeCloseTo(77.13678, 4);
+  const localScores = speedScores(apps, local);
+  expect(localScores[0]?.score).toBeCloseTo(52.02202, 4);
+  expect(localScores[1]?.score).toBe(100);
   expect(recording.gradeNotes?.Loom).toContain("Clips is ours");
   expect(comparison.rows.find((row) => row.app === "Cap")?.performance).toBe(
     100,
