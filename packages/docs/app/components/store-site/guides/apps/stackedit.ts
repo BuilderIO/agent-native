@@ -24,7 +24,7 @@ export const stackedit: AppGuide = {
       "**Long files can lose their endings.** Documents are limited to 250,000 characters, so check the last paragraph before you replace the original, and a saved copy won’t bring the missing text back.",
       "**Diagrams, formulas and some links can come out wrong.** Compare each file with the original before you rely on the copy.",
       "**Don’t count on a quick fix.** StackEdit published no releases from December 2025 through November 2026, and users reported lost notes in 2025 and doubled letters with missing spaces in 2026.",
-      "**Check that your backup works.** People have reported Google blocking access to Drive. Try syncing a short note you can afford to lose and check that you can open the copy.",
+      "**Google has blocked some people’s Drive access.** Syncing your notes depends on that access staying open.",
     ],
   },
   edition: "Tested December 2026 on the web, signed out",
@@ -50,7 +50,7 @@ export const stackedit: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Try a copy of one page first, and keep your working copy outside the browser.",
+        "**Long files are cut at 250,000 characters, and pictures stored beside a file don’t come along.**",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -64,7 +64,7 @@ export const stackedit: AppGuide = {
           app: "Long Markdown file in",
           cells: [
             { status: "partial", text: "Cut at 250,000 characters" },
-            "Long files keep only the first 250,000 characters when signed out. **Check the end before replacing the original**.",
+            "Long files keep only the first 250,000 characters when signed out, so the end of a long file is simply not there.",
           ],
         },
         {
@@ -168,7 +168,7 @@ export const stackedit: AppGuide = {
         },
         {
           text: [
-            "Mermaid diagrams can show up as code, as all four did in one of our files. Check the reading view before you share a page, and if you keep pictures next to your writing, Typora suits you better.",
+            "Mermaid diagrams can show up as code, as all four did in one of our files. If pictures next to your writing matter, Typora suits you better.",
           ],
         },
       ],
@@ -219,23 +219,12 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**StackEdit lists both, but check the first copy before relying on sync.** Open Synchronize to see which accounts you can add. We didn’t connect an account or test a transfer.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "StackEdit",
-              src: "/store-preview/guides/stackedit/sync-stackedit.webp",
-              alt: "StackEdit's Synchronize panel beside our fictional rooftop garden notes, offering to add Dropbox, GitHub, GitLab or Google Drive accounts, with no account added",
-              width: 2560,
-              height: 1600,
-            },
+            "**StackEdit lists Google Drive and Dropbox sync, but we didn’t connect an account or test a transfer.**",
           ],
         },
         {
           text: [
-            "The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported that Google blocked Drive access, so open a short note from the destination before moving more work.",
+            "The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported Google blocking their Drive access.",
           ],
         },
       ],
