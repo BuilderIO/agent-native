@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const times =
-  "**TablePlus made browsing a large MySQL result much quicker.** The rows appeared in under a second, while DBeaver took about 21 seconds.\n\nFor large CSV exports the advantage switched to DBeaver, which finished about 22 seconds sooner.";
+  "**TablePlus made browsing a large MySQL result much quicker.** The rows appeared in under a second, while DBeaver took far longer.\n\nFor large CSV exports the advantage switched to DBeaver, which finished sooner.";
 // These go right at the result.
 const tested =
   "We timed four jobs on the same MySQL 8.4.9 database: running a join, loading 50,000 rows, exporting 2,000,000 rows to CSV and listing 5,000 tables. We didn’t time starting the apps, typing queries, editing data or other databases.";
@@ -16,7 +16,7 @@ export const tableplusTrial: Trial = {
   method: "December 24, 2026 · " + tested + " " + method + " " + limits,
   gradeNotes: {
     DBeaver:
-      "DBeaver’s speed grade comes from our PostgreSQL test against DataGrip. The times next to TablePlus are from MySQL.",
+      "DBeaver’s speed grade comes from PostgreSQL, not these MySQL times.",
   },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/tableplus-dbeaver/README.md",
