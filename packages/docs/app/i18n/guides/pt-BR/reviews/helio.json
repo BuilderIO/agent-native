@@ -133,12 +133,12 @@
       "t": "O que esperar"
     },
     "rev:helio:compat.table.row[0].c[0]": {
-      "h": "ffeb54aa6d7e",
-      "t": "Importa MIDI, segundo o código"
+      "h": "ae96c7b35c10",
+      "t": "As 8 notas chegaram"
     },
     "rev:helio:compat.table.row[0].c[1]": {
-      "h": "56afd6cf1d66",
-      "t": "Helio abre arquivos MIDI, então exporte o clipe do Live como MIDI."
+      "h": "cddcf1849ba5",
+      "t": "Exporte o clipe do Live como MIDI. Fizemos isso no Live 12 com uma melodia de 8 notas, e o Helio 3.18 a abriu com as 8 notas."
     },
     "rev:helio:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",

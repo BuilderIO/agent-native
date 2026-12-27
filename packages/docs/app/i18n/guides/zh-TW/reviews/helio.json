@@ -133,12 +133,12 @@
       "t": "預期狀況"
     },
     "rev:helio:compat.table.row[0].c[0]": {
-      "h": "ffeb54aa6d7e",
-      "t": "依其程式碼可匯入 MIDI"
+      "h": "ae96c7b35c10",
+      "t": "8 個音符全部匯入"
     },
     "rev:helio:compat.table.row[0].c[1]": {
-      "h": "56afd6cf1d66",
-      "t": "Helio 可開啟 MIDI 檔案，因此請在 Live 中將片段匯出為 MIDI。"
+      "h": "cddcf1849ba5",
+      "t": "把片段從 Live 匯出為 MIDI。我們在 Live 12 匯出一段 8 個音符的旋律，Helio 3.18 開啟後 8 個音符都在。"
     },
     "rev:helio:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
