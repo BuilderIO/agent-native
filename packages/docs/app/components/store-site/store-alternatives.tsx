@@ -770,9 +770,11 @@ function heroWindows({
     )) {
       const review = reviewFor(app.id);
       const opening = review && openingWindow(review);
-      const copy = words.apps[app.id];
+      const copy = Object.hasOwn(words.apps, app.id)
+        ? words.apps[app.id]
+        : undefined;
       const slides =
-        opening || withoutPictures(app.id) ? undefined : copy.slides;
+        opening || withoutPictures(app.id) ? undefined : copy?.slides;
       const first = slides?.[0];
       if (!opening && !first) continue;
       const clip = loop(app) ?? first?.clip;
@@ -780,9 +782,9 @@ function heroWindows({
         tour.length === 0 &&
         first &&
         !clip &&
-        !copy.review?.clip &&
+        !copy?.review?.clip &&
         !words.heroNote &&
-        !copy.keepsWindow &&
+        !copy?.keepsWindow &&
         words.outside?.some(({ id }) => id === app.id)
           ? slides.find(
               (slide) =>
