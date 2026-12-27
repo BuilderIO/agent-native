@@ -2697,13 +2697,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/stackedit": {
-    StackEdit: {
-      Performance: {
-        sentence:
-          "We haven’t graded StackEdit for speed. In a trial run with nearly the longest text StackEdit accepts, we couldn’t time every job fairly.",
-        status: "Not graded",
-      },
-    },
     Typora: {
       Development: {
         sentence:
