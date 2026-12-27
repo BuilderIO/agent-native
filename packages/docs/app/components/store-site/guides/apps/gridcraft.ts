@@ -376,6 +376,21 @@ export const gridcraft: AppGuide = {
   original: "excel",
   studies: {},
   notes: {
+    "format-cells":
+      "Both let you format numbers, dates and currencies and set cell colors and borders.",
+    "freeze-panes":
+      "Both can keep the header row and first column in view as you scroll.",
+    "several-sheets":
+      "You can add, move and copy sheets in both apps. A formula on one sheet can read values from another.",
+    "conditional-formatting":
+      "Both can change a cell’s color when its value passes a limit you set.",
+    lookups:
+      "Both can find an exact match in another list, such as the price of a product.",
+    "conditional-totals":
+      "Both offer SUMIFS, COUNTIFS and AVERAGEIFS for calculations with several conditions.",
+    dropdowns: "Both can limit entries to a list or a range of numbers.",
+    "named-ranges":
+      "In either app, you can name a range once and use its name in formulas.",
     "excel-macros":
       "GridCraft can’t run Excel macros. Saving our calculator as .xlsx removed them.",
     "importing-and-cleaning-data-on-repeat":

@@ -167,6 +167,18 @@ export const musescore: AppGuide = {
     },
   ],
   notes: {
+    "midi-entry":
+      "MuseScore Studio takes pitches one at a time or as you play. Sibelius calls playing along Flexi-time.",
+    "chords-and-lyrics":
+      "Both attach chord symbols and lyrics to the notes you select, and they stay with those notes.",
+    "playing-marks":
+      "Both add dynamics, slurs and articulations to notes. In Sibelius you can select a note and use text styles, shortcuts or the keypad.",
+    breaks:
+      "Put a break after a rest to keep a page turn out of a difficult passage.",
+    repeats:
+      "Both add repeat bars, first and second endings and rehearsal marks.",
+    transpose:
+      "Sibelius transposes a selection or the whole score, by key or by interval. MuseScore Studio transposes a selection, or the whole score if nothing is selected.",
     musicxml:
       "Sibelius First opens MusicXML. Artist and Ultimate can export it too. Check the notes, spacing and page turns after import.",
     parts:
