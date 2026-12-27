@@ -39,6 +39,7 @@ export const figcraft: AppGuide = {
   choice: "A free, open-source alternative to Figma",
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
+  hideOriginalGallery: true,
   slides: [
     clipSlide(figcraftCards),
     clipSlide(figcraftPrototype),
