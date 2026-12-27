@@ -480,7 +480,7 @@ export const capcutAlternatives: AlternativesGuide = {
         {
           app: "Concat",
           cells: [
-            { status: "partial", text: "Opened our one project" },
+            { status: "partial", text: "Opened all four of our projects" },
             { status: "verified", text: "Imports and retimes" },
             "Choose Open project and select the project folder itself. A simple cut can open with its clips in order. **Effects, filters, transitions, stickers, keyframes and masks are left out**, and we found no way to send the editable timeline back to CapCut.",
           ],
@@ -511,7 +511,7 @@ export const capcutAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Only one project we tried came from CapCut, an 18-second edit. We couldn’t find 10 published projects with their original media, so this import has no grade. We didn’t test encrypted projects.",
+        "Concat kept both cuts in each of our four simple CapCut projects. It warned about missing audio in the three we made without audio tracks. We couldn’t find 10 published projects with their original media, so this import has no grade. We didn’t test encrypted projects.",
     },
     body: "Save your subtitles separately. In CapCut on a computer, choose SRT at export if it’s offered for your automatic captions.\n\nKeep any files you imported, too. **Text overlays and some imported captions can be left out.**\n\nCheck the license before reusing music from CapCut. Keep your original clips and export a reference video, so you can compare the rebuilt edit.",
     evidence: {

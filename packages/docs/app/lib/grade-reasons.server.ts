@@ -13,13 +13,6 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    Helio: {
-      Compatibility: {
-        sentence:
-          "We didn’t have a verified empty Live Set or MIDI exports from Live to test in Helio.",
-        status: "Can't test yet",
-      },
-    },
     openDAW: {
       Development: {
         sentence:
@@ -182,7 +175,7 @@ export const gradeReasons: Partial<
     Concat: {
       Compatibility: {
         sentence:
-          "We tested one project we made in CapCut. A grade needs 10 projects published by others with their original media.",
+          "Concat opened all four simple projects we made in CapCut. A grade needs 10 projects published by others with their original media.",
         status: "Not graded",
       },
       "User feedback": {
@@ -1732,7 +1725,7 @@ export const gradeReasons: Partial<
     Concat: {
       Compatibility: {
         sentence:
-          "We tested one project we made in CapCut. A grade needs 10 projects published by others with their original media.",
+          "Concat opened all four simple projects we made in CapCut. A grade needs 10 projects published by others with their original media.",
         status: "Not graded",
       },
       Performance: {
@@ -1939,13 +1932,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We didn’t time Ableton Live because we don’t have a signed-in copy.",
-        status: "Can't test yet",
-      },
-    },
-    Helio: {
-      Compatibility: {
-        sentence:
-          "We didn’t have a verified empty Live Set or MIDI exports from Live to test in Helio.",
         status: "Can't test yet",
       },
     },
