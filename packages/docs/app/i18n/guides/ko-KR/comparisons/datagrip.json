@@ -57,8 +57,8 @@
       "t": "**유료 업무에는 구독이 필요합니다.** 개인은 첫해에 $109를 냅니다. DBeaver Community는 같은 업무에 무료입니다."
     },
     "alt:datagrip:orig.rev.bad[2]": {
-      "h": "b9d70d6409f5",
-      "t": "**지원은 데이터베이스마다 다릅니다.** JetBrains는 Firebird와 Teradata를 기본 지원 아래에 나열합니다. 어느 쪽이든 DataGrip으로 옮기기 전에 의존하는 SQL 도움을 확인하세요."
+      "h": "b0ad5c89f35c",
+      "t": "**지원 범위는 데이터베이스마다 다르다.** JetBrains는 Firebird와 Teradata를 기본 지원 아래에 열거하므로, 이 데이터베이스들에서는 기본 SQL 도움말에만 의존하게 된다."
     },
     "alt:datagrip:orig.rev.q[0].text": {
       "h": "29c2c6b51325",

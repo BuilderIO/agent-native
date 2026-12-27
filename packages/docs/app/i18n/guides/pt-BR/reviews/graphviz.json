@@ -85,8 +85,8 @@
       "t": "**Salve um PNG ou SVG antes de ficar sem internet**, pois o editor não recarregaria sem conexão. Não há opção de PDF, e você precisará do texto DOT para fazer alterações depois."
     },
     "rev:graphviz:v.bad[3]": {
-      "h": "7363071f9e9d",
-      "t": "**Teste primeiro uma parte de um mapa grande.** Uma pessoa relatou em 2022 que um diagrama grande não abriu no editor web."
+      "h": "7e39f6df81ed",
+      "t": "**Mapas muito grandes podem falhar no navegador.** Uma pessoa relatou em 2022 que um diagrama grande falhou no editor web."
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -225,8 +225,8 @@
       "t": "As mesmas cidades no Graphviz Online, espaçadas para que nenhum círculo encoste em outro"
     },
     "rev:graphviz:story:arrange.b[2].t[0]": {
-      "h": "a943b481d385",
-      "t": "Experimente alguns layouts antes de continuar. Você pode alternar entre eles sem editar a lista."
+      "h": "3fd358830aad",
+      "t": "Você pode alternar entre layouts no menu Engine sem editar a lista DOT."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
       "h": "08d1a4661784",
@@ -275,10 +275,6 @@
     "rev:graphviz:story:exact.b[0].t[0]": {
       "h": "5994d54ef318",
       "t": "**Escolha o OmniGraffle se precisar de réguas, guias e escala de desenho.** O Graphviz Online não permite arrastar as formas para posicioná-las, embora a documentação do Graphviz explique como fixá-las com coordenadas em alguns layouts."
-    },
-    "rev:graphviz:story:exact.b[1].img[0].alt": {
-      "h": "2486a80c1d9f",
-      "t": "Imagem do próprio OmniGraffle mostrando seu painel lateral, com configurações de unidades, escala, grade e layout automático ao lado de um logotipo"
     },
     "rev:graphviz:story:exact.credit[0]": {
       "h": "c707ee4ecc24",
@@ -583,6 +579,10 @@
     "rev:graphviz:slides[3].clip.alt": {
       "h": "193ca7001e06",
       "t": "Rotas aéreas dispostas como uma rede com o mecanismo fdp no Graphviz Online, com o texto DOT à esquerda e o gráfico à direita. Arrastar desloca toda a rede dentro do quadro, depois de volta ao ponto inicial."
+    },
+    "rev:graphviz:story:exact.clip.alt": {
+      "h": "3d344c28721d",
+      "t": "Uma lista inventada de rotas de balsa no Graphviz Online. Escolher circo no menu Engine redesenha o mapa com Harbor no meio e as outras paradas ao redor. O mapa é movido e recolocado, depois o dot traz de volta o primeiro layout."
     }
   }
 }

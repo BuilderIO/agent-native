@@ -213,16 +213,12 @@
       "t": "À quoi ressemblera la finition autour d’un angle ?"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3df4f1f48621",
-      "t": "**L’aperçu 3D permet de juger facilement la brillance le long d’un bord.** Observez la lumière accrocher les coins pendant que le cube tourne, puis comparez le fini avec la vue à plat."
+      "h": "3bacc7aaf39d",
+      "t": "**L’aperçu 3D facilite l’évaluation de la brillance le long d’un bord.** À mesure que le cube tourne, les reflets se déplacent sur les coins et révèlent le degré de brillance de la surface."
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
       "h": "c22e2bbeeb19",
       "t": "La vue plate permet de repérer plus facilement les répétitions de tuiles, tandis que l'aperçu 3D utilise son propre éclairage plutôt que celui de votre scène finale."
-    },
-    "rev:materialcraft:story:check-the-finish.clip.alt": {
-      "h": "73148ce02f05",
-      "t": "Le graphe de nœuds Atomic intégré à MaterialCraft, avec le cube arrondi 3D et l’aperçu 2D ouverts. Faire glisser dans la vue 3D fait tourner le cube ombré ; refaire glisser le rétablit à son angle initial."
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",

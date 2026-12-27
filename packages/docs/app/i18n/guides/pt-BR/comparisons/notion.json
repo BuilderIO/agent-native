@@ -381,8 +381,8 @@
       "t": "O que acontece com as datas e as imagens?"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.body": {
-      "h": "bc6021549218",
-      "t": "**Confira os prazos antes de transferir seu calendário.** No horário do Pacífico dos EUA, o AppFlowy leu um empréstimo de 4 de março como sendo de 3 de março e manteve essa data ao exportá-lo.\n\n**Guarde os arquivos de imagem.** As imagens armazenadas ao lado das páginas Markdown ficaram em “Loading image…” até informarmos os caminhos completos."
+      "h": "c30cb46c5e57",
+      "t": "**O AppFlowy leu um empréstimo de 4 de março como 3 de março no horário do Pacífico dos EUA e manteve essa data na exportação.**\n\n**Imagens ao lado de páginas Markdown permaneceram em “Loading image…” até que caminhos completos de arquivo fossem fornecidos.**"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",

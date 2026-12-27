@@ -189,8 +189,8 @@
       "t": "**Os convidados podem escolher um horário.** Eles escolhem entre os horários disponíveis no Agent-Native Calendar."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "66238042b524",
-      "t": "**Confira antes de aceitar agendamentos pagos.** Não conseguimos confirmar se o Agent-Native Calendar permite receber pagamentos ou fazer perguntas personalizadas aos convidados."
+      "h": "32ac46b937d4",
+      "t": "**Cobrança de pagamentos e perguntas personalizadas não foram confirmadas.** Não conseguimos confirmar se o Agent-Native Calendar permite cobrar pagamentos ou fazer suas próprias perguntas aos convidados."
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",

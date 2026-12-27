@@ -992,14 +992,6 @@
       "h": "c243f4e31c79",
       "t": "Zed에서 협업하기"
     },
-    "gr:alternatives/vs-code:Cursor:Compatibility.s": {
-      "h": "96f33e0ca916",
-      "t": "Cursor를 계정 없이 열었을 때 로그인 화면만 표시됐습니다. 10개 프로젝트에서 편집 내용을 저장하는지 확인할 수 없었습니다."
-    },
-    "gr:alternatives/vs-code:Cursor:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "gr:alternatives/vs-code:Cursor:Development.s": {
       "h": "baf003860a22",
       "t": "서브에이전트가 포함된 1월 업데이트를 비롯해 7개월 동안 데스크톱 릴리스가 있는 것을 확인했지만, 나머지 5개월은 확인하지 못했습니다."

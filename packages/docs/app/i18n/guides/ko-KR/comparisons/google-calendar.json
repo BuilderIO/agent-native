@@ -189,8 +189,8 @@
       "t": "**게스트가 시간을 선택할 수 있습니다.** Agent-Native Calendar에서 예약 가능한 시간 중 선택합니다."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "66238042b524",
-      "t": "**유료 예약을 받기 전에 확인하세요.** Agent-Native Calendar에서 결제를 받거나 방문자에게 직접 질문할 수 있는지는 확인하지 못했습니다."
+      "h": "32ac46b937d4",
+      "t": "**결제 수금과 맞춤 질문은 확인되지 않았다.** Agent-Native Calendar가 결제를 받거나 게스트에게 자체 질문을 할 수 있는지 확인할 수 없었다."
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",

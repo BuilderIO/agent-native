@@ -220,10 +220,6 @@
       "h": "3d77cf52fdb3",
       "t": "**간단한 텍스트 슬라이드는 PowerPoint용으로 편집 가능한 텍스트와 함께 내보내졌지만, 테이블과 애니메이션은 확인하지 않았습니다.**"
     },
-    "rev:openslide:story:share-the-deck.b[2].t[0]": {
-      "h": "57ca394b6d31",
-      "t": "사용자 두 명은 애니메이션이 사라졌다고 했고, 다른 한 명은 표 편집에 어려움을 겪었습니다. 고객이 PPTX에서 이런 요소를 사용해야 한다면 PowerPoint에서 프레젠테이션을 만드세요."
-    },
     "rev:openslide:qa[0][0]": {
       "h": "f3e9b810e3f7",
       "t": "편집 가능한 PowerPoint 슬라이드로 내보낼 수 있나요?"
@@ -443,6 +439,14 @@
     "rev:openslide:note:tables": {
       "h": "612bb79aef77",
       "t": "PowerPoint에서는 편집 가능한 표를 삽입할 수 있습니다. Open Slide에는 표 추가 버튼이 없지만, 직접 또는 코딩 에이전트를 사용해 슬라이드 코드에 표를 작성할 수 있습니다."
+    },
+    "rev:openslide:story:share-the-deck.b[3].t[0]": {
+      "h": "57ca394b6d31",
+      "t": "사용자 두 명은 애니메이션이 사라졌다고 했고, 다른 한 명은 표 편집에 어려움을 겪었습니다. 고객이 PPTX에서 이런 요소를 사용해야 한다면 PowerPoint에서 프레젠테이션을 만드세요."
+    },
+    "rev:openslide:story:share-the-deck.b[2].img[0].alt": {
+      "h": "1b6b90bba488",
+      "t": "Open Slide가 내보낸 덱을 PowerPoint에서 열고 SCIENCE 텍스트 상자를 선택해 편집하는 모습"
     }
   }
 }

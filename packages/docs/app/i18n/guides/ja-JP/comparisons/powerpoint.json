@@ -97,16 +97,16 @@
       "t": "**DeckCraftはPowerPointファイルを開いて保存でき**、タブやサムネイル、発表者ノートもPowerPointユーザーになじみのある配置です。"
     },
     "alt:powerpoint:app:deckcraft.slides[0].alt": {
+      "h": "781b4750a7c8",
+      "t": "DeckCraft の NASA スライドで選択されたテキストボックスです。"
+    },
+    "alt:powerpoint:app:deckcraft.slides[1].alt": {
       "h": "c0a95797c71f",
       "t": "DeckCraft で開いた旅行スライドショー。左にサムネイル、中央にタイトルスライドがあります。"
     },
-    "alt:powerpoint:app:deckcraft.slides[1].alt": {
+    "alt:powerpoint:app:deckcraft.slides[2].alt": {
       "h": "4ffa4094d973",
       "t": "DeckCraft の NASA の表紙スライドです。"
-    },
-    "alt:powerpoint:app:deckcraft.slides[2].alt": {
-      "h": "781b4750a7c8",
-      "t": "DeckCraft の NASA スライドで選択されたテキストボックスです。"
     },
     "alt:powerpoint:app:deckcraft.slides[3].alt": {
       "h": "f443db4604c4",

@@ -461,8 +461,8 @@
       "t": "Für Figma-KI gilt ein Credit-Limit. Laut Dokumentation bietet OpenPencil einen KI-Chat, den wir nicht ausprobiert haben."
     },
     "rev:openpencil:note:own-ai": {
-      "h": "eba281177578",
-      "t": "OpenPencil funktioniert mit einem eigenen bezahlten KI-Konto oder deinem ChatGPT-Tarif in der Desktop-App. Figma nennt KI-Modelle und Credit-Limits, aber auf den von uns geprüften Seiten steht nicht, ob du dein eigenes KI-Konto verbinden kannst."
+      "h": "7ac86d30afe1",
+      "t": "OpenPencil arbeitet mit einem eigenen bezahlten AI-Konto oder Ihrem ChatGPT-Plan in der Desktop-App. Sie können einen externen AI-Agent verbinden, um Figma-Designs zu bearbeiten. Wir konnten nicht bestätigen, dass Sie Ihr eigenes Konto mit der integrierten AI von Figma nutzen können."
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",

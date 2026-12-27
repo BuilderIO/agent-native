@@ -109,12 +109,12 @@
       "t": "DeckCraft es un editor gratuito para presentaciones de PowerPoint existentes. La versión que instala Get **no puede usar las fuentes de tu ordenador**, así que revisa bien las plantillas de empresa."
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
-      "h": "c0a95797c71f",
-      "t": "DeckCraft abierto en una presentación de viaje, con miniaturas a la izquierda y la diapositiva de título en el centro."
-    },
-    "alt:pitch:app:deckcraft.slides[1].alt": {
       "h": "781b4750a7c8",
       "t": "Un cuadro de texto seleccionado en una diapositiva de la NASA en DeckCraft."
+    },
+    "alt:pitch:app:deckcraft.slides[1].alt": {
+      "h": "c0a95797c71f",
+      "t": "DeckCraft abierto en una presentación de viaje, con miniaturas a la izquierda y la diapositiva de título en el centro."
     },
     "alt:pitch:app:deckcraft.rev.good[0]": {
       "h": "22c692b399f9",
@@ -337,8 +337,8 @@
       "t": "¿Tus presentaciones de Pitch se abrirán?"
     },
     "alt:pitch:compat.body": {
-      "h": "0b712c523289",
-      "t": "**Conserva el original en Pitch.** Un plan de pago de Pitch puede exportar un archivo de PowerPoint para DeckCraft, pero no hemos probado esa transferencia.\n\nCuenta con tener que rehacer las animaciones y sustituir los vídeos subidos, que se convierten en imágenes fijas. Open Slide no puede importar la presentación exportada."
+      "h": "d5d592e5bc46",
+      "t": "**Una copia exportada a PowerPoint no está probada.** Un plan de pago de Pitch puede exportar un archivo de PowerPoint para DeckCraft, pero no hemos probado esa transferencia.\n\n**Las animaciones y los vídeos subidos no sobreviven a la exportación.** Los vídeos se convierten en imágenes fijas, y Open Slide no puede importar la presentación exportada."
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",

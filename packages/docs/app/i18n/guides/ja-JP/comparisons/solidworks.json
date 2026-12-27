@@ -109,16 +109,12 @@
       "t": "SolidCraft は無料のオープンソースモデラーで、ブラウザー上で**編集履歴をたどれます**。"
     },
     "alt:solidworks:app:solidcraft.slides[0].alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraftの灰色のプレート。円柱が1つ突き出し、穴が2つ開いています。ドラッグすると、視点が部品の周りを約3分の1周してから、元の位置に戻ります。"
-    },
-    "alt:solidworks:app:solidcraft.slides[0].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraftの灰色のプレート。円柱が1つ突き出し、穴が2つ開いています。ドラッグすると、視点が部品の周りを約3分の1周してから、元の位置に戻ります。"
-    },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
       "h": "5fece645ebce",
       "t": "内部を見せるために切り開かれ、切断面にハッチングが施されたSolidCraftの部品"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].alt": {
+      "h": "bc379eb6efb9",
+      "t": "SolidCraftの灰色のプレート。円柱が1つ突き出し、穴が2つ開いています。ドラッグすると、視点が部品の周りを約3分の1周してから、元の位置に戻ります。"
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "875e54cc893a",
@@ -461,12 +457,12 @@
       "t": "FreeCAD で穴の内側にあるらせん状のねじ山を拡大表示"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
-      "h": "63fed8b55d21",
-      "t": "図面を工場に送る前に、何を確認すべきですか？"
+      "h": "d662a2760e1c",
+      "t": "FreeCAD の製作図にまだ何が必要か？"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "87841f775c1f",
-      "t": "FreeCAD の図面では、PDF に4つのビューと6つの寸法がすべて残っていました。送る前に**タイトル欄のサンプル材料と公差の値を確認してください**。今回の図面には、穴の注記とポケットの深さも必要でした。別のブラケットでは、2つの部品が重なっていないか確認しました。青い三日月形の部分は、その位置で部品同士がぶつかる場所です。全可動範囲はテストしていません。"
+      "h": "176e5059e2c5",
+      "t": "**FreeCAD の図面テンプレートには、表題欄に材質と公差のプレースホルダー値が入っている。** エクスポートした PDF では 4 つのビューと 6 つの寸法は保持されていたが、穴の指示とポケットの深さはまだ必要だった。\n\nFreeCAD は、固定された位置で選択した 2 つの部品が重なる箇所を強調表示することもできる。ここでは青い三日月形で示されている。動作範囲全体にわたる干渉検出はテストしていない。"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
@@ -791,6 +787,14 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
+      "h": "bc379eb6efb9",
+      "t": "SolidCraftの灰色のプレート。円柱が1つ突き出し、穴が2つ開いています。ドラッグすると、視点が部品の周りを約3分の1周してから、元の位置に戻ります。"
+    },
+    "alt:solidworks:app:solidcraft.slides[0].caption": {
+      "h": "05c4669b86cc",
+      "t": "内側を見せるために切り開いたパーツです。"
     }
   }
 }

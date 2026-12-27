@@ -29,8 +29,8 @@
       "t": "如果你使用 InDesign，**文字框架和段落樣式會讓你倍感熟悉**。為每一欄繪製一個框架，並套用一樣式，讓版面兩頁的排版保持一致。"
     },
     "rev:designcraft:result": {
-      "h": "db74585c6fb1",
-      "t": "連結這些框架後，後期的編輯就能流入下一欄。你也可以把圖片移到頁面各處，並觀察文字如何環繞它排版。"
+      "h": "1e8e2ea27b8c",
+      "t": "連結圖框後，後來的修改就會直接流到對頁下一個欄位。"
     },
     "rev:designcraft:snag": {
       "h": "7bf8a991be11",
@@ -85,8 +85,8 @@
       "t": "**PDF/X-1a 中的藍色漸層可能出現色帶。** 一名使用者回報，匯出為 PDF/X-1a 的藍色漸層出現了灰色或棕色色帶。"
     },
     "rev:designcraft:win.alt": {
-      "h": "5438e662bd48",
-      "t": "DesignCraft 中一頁名為 Ripe at last 的雜誌版面，有靜物畫和環繞畫作排列的文字欄"
+      "h": "628393c9275c",
+      "t": "在 DesignCraft 中名為 Notes on the Grid 的雙頁雜誌對頁，包含連結的文字欄、引言區塊，以及右側的 Text Frame 設定"
     },
     "rev:designcraft:slides[0].alt": {
       "h": "7107a9ec2b5b",

@@ -141,8 +141,8 @@
       "t": "**Os menus podem atrapalhar.** Um usuário teve dificuldade para encontrar as ferramentas certas e pediu ao Claude que fizesse mudanças pela conexão MCP do PostHog."
     },
     "alt:amplitude:app:posthog.rev.bad[1]": {
-      "h": "f70b00186a71",
-      "t": "**Um limite pode deixar buracos nos seus gráficos.** O PostHog diz que descarta dados acima do seu limite de gastos depois de um curto período de graça. Confira quanto você coleta antes de defini-lo."
+      "h": "bb856af917c4",
+      "t": "**Um limite pode deixar buracos nos seus gráficos.** O PostHog afirma que descarta dados acima do seu limite de gastos após um curto período de tolerância."
     },
     "alt:amplitude:app:posthog.rev.bad[2]": {
       "h": "d1e8bf8ba0c9",
@@ -473,8 +473,8 @@
       "t": "O Amplitude mostra erros dentro de uma visita gravada e em gráficos. O PostHog tem um rastreador de erros separado, com 100.000 erros por mês gratuitos. O Umami agrupa erros em problemas que você pode marcar como resolvidos ou ignorados, depois que você ativa a coleta de erros."
     },
     "cmp:amplitude:row:replay-masking.note": {
-      "h": "10875c984683",
-      "t": "Confira texto e campos de formulário separadamente antes de gravar um formulário. O Umami mascara todos os campos de formulário por padrão, e seu nível estrito também mascara todo o texto da página."
+      "h": "ea627e1b00cc",
+      "t": "**O Umami mascara todos os campos de formulário por padrão.** Seu nível estrito também mascara todo o texto da página."
     },
     "cmp:amplitude:row:self-hosting.note": {
       "h": "003cc079578a",
@@ -605,8 +605,8 @@
       "t": "O PostHog e o Umami conseguem ocultar informações privadas em gravações?"
     },
     "cmp:amplitude:qa[5][1]": {
-      "h": "539d3d3fa944",
-      "t": "**Sim, os dois conseguem ocultar texto e campos de formulário.** Confira essas configurações antes de ativar a gravação. O Amplitude também tem configurações de privacidade para gravações."
+      "h": "459fd6df2366",
+      "t": "**Sim, ambos podem ocultar texto e campos de formulário.** O Amplitude também tem configurações de privacidade para gravações."
     },
     "cmp:amplitude:qa[5][2]": {
       "h": "accac8226051",

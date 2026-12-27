@@ -133,12 +133,12 @@
       "t": "Excalidraw 是一款免费的白板工具，可与访客一起绘图。访客**无需注册，点击链接即可加入**。"
     },
     "alt:miro:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 里的一份发布计划。Build 方框被拖到右边又拖回来，箭头始终连着它。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中一个共享链接访问流程图。“Has access?” 菱形被向下拖动，与之绑定的三条箭头随之移动，随后撤销回到起点。"
     },
     "alt:miro:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 里的一份发布计划。Build 方框被拖到右边又拖回来，箭头始终连着它。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中一个共享链接访问流程图。“Has access?” 菱形被向下拖动，与之绑定的三条箭头随之移动，随后撤销回到起点。"
     },
     "alt:miro:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -353,16 +353,16 @@
       "t": "换工具后，我还能继续编辑 Miro 白板吗？"
     },
     "alt:miro:compat.body": {
-      "h": "2724d92c9035",
-      "t": "**把做完的白板存一份副本用于分享**，然后在新工具里重新开始现场绘制。"
+      "h": "a84369702ccb",
+      "t": "**整个 Miro 画板不能以可编辑文件的形式转移。** Excalidraw 和 Mermaid Live Editor 都无法导入 Miro 画板，因此新的实时绘图只能在那里从头开始。"
     },
     "alt:miro:compat.evidence": {
       "h": "95d2e04f236c",
       "t": "Excalidraw 关于迁移工具的套餐说明"
     },
     "alt:miro:compat.table.takeaway": {
-      "h": "5c1f59f0a80a",
-      "t": "只要你的团队还在编辑原稿，就把原稿留在 Miro 里。两种替代方案都没有列出导入整个 Miro 白板的方法。"
+      "h": "bd3fce736b47",
+      "t": "**两种替代方案都无法导入完整的 Miro 画板。** 只有 Mermaid 流程图 (.mmd) 可以作为可编辑图表迁移过来。"
     },
     "alt:miro:compat.table.caption": {
       "h": "e180eaf4bf65",

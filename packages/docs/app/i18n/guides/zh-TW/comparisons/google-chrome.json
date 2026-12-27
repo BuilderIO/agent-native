@@ -141,8 +141,8 @@
       "t": "**Brave 有自己的同步功能。**如果你想讓分頁出現在手機上，你的手機也需要安裝 Brave。還有一人回報，看到更多「你是人類嗎」的驗證。"
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "24924880501c",
-      "t": "Brave 在本機 Larkhollow Journal 頁面上方開啟 Shields 面板，顯示 Shields 已啟用，且封鎖了 0 個追蹤器、廣告等項目"
+      "h": "8d8b2c6a7a82",
+      "t": "Brave 開啟了 Shields 面板，顯示在本地排程頁面上方，顯示 Shields 已啟用、攔截了 5 個追蹤器、廣告等更多項目，以及展開的進階選項"
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -284,14 +284,6 @@
       "h": "23a3bd8b5611",
       "t": "NASA/Bill Anders"
     },
-    "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Zen 中一頁虛構的 Harbor Home 頁面，分頁在左側邊欄。頁面向下捲過編號筆記，停住，再回到最上方。"
-    },
-    "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Zen 中一頁虛構的 Harbor Home 頁面，分頁在左側邊欄。頁面向下捲過編號筆記，停住，再回到最上方。"
-    },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
       "t": "**Zen 會將分頁放在側邊欄，並為每個專案提供獨立工作區。** 您可以在工作和生活之間切換，不必在一排小分頁中尋找；但您需要改用常用擴充功能的 Firefox 版本。"
@@ -317,8 +309,8 @@
       "t": "**Zen 沒有手機應用程式。**你可以在手機上用 Firefox，搭配同一個 Mozilla 帳戶。"
     },
     "alt:google-chrome:app:zen.rev.bad[2]": {
-      "h": "89bee1b7cd6e",
-      "t": "**請先試試你日常的網站。**有一人說，互動式網站在 Zen 中看起來不對；另一人說它有時會用掉他的記憶體。"
+      "h": "fe236be93f16",
+      "t": "**互動式網站有一人在 Zen 中看起來錯誤，另一人則發現 Zen 有時會用掉大量記憶體。**"
     },
     "alt:google-chrome:app:zen.rev.q[0].text": {
       "h": "ebf48108fc57",

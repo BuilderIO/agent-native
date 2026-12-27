@@ -29,8 +29,8 @@
       "t": "Si vous utilisez InDesign, **les cadres de texte et les styles de paragraphe vous sembleront familiers**. Dessinez un cadre pour chaque colonne et appliquez un style pour garder une typographie cohérente sur toute la double page."
     },
     "rev:designcraft:result": {
-      "h": "db74585c6fb1",
-      "t": "Reliez les cadres et une modification tardive peut couler dans la colonne suivante. Vous pouvez aussi déplacer une image sur la page et regarder le texte s’adapter autour d’elle."
+      "h": "1e8e2ea27b8c",
+      "t": "Reliez les cadres et une modification tardive se propage directement dans la colonne suivante à travers la double page."
     },
     "rev:designcraft:snag": {
       "h": "7bf8a991be11",
@@ -85,8 +85,8 @@
       "t": "**Les dégradés bleus peuvent présenter des bandes en PDF/X-1a.** Un utilisateur a signalé des bandes grises ou brunes dans des dégradés bleus exportés en PDF/X-1a."
     },
     "rev:designcraft:win.alt": {
-      "h": "5438e662bd48",
-      "t": "Une page de magazine intitulée Ripe at last dans DesignCraft, avec une nature morte peinte et des colonnes de texte disposées autour"
+      "h": "628393c9275c",
+      "t": "Double page d’un magazine intitulée Notes on the Grid dans DesignCraft, avec des colonnes de texte liées, une citation en exergue et les paramètres Text Frame à droite"
     },
     "rev:designcraft:slides[0].alt": {
       "h": "7107a9ec2b5b",

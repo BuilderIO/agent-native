@@ -141,8 +141,8 @@
       "t": "**Die Menüs können im Weg stehen.** Ein Nutzer hatte Schwierigkeiten, die richtigen Werkzeuge zu finden, und bat Claude, Änderungen über die MCP-Verbindung von PostHog zu machen."
     },
     "alt:amplitude:app:posthog.rev.bad[1]": {
-      "h": "f70b00186a71",
-      "t": "**Ein Limit kann Löcher in Ihre Diagramme lassen.** PostHog sagt, es verwirft Daten über Ihrem Ausgabenlimit nach einer kurzen Kulanzfrist. Prüfen Sie, wie viel Sie erfassen, bevor Sie es setzen."
+      "h": "bb856af917c4",
+      "t": "**Ein Limit kann Löcher in deine Diagramme reißen.** PostHog sagt, es verwirft Daten über deinem Ausgabenlimit nach einer kurzen Karenzzeit."
     },
     "alt:amplitude:app:posthog.rev.bad[2]": {
       "h": "d1e8bf8ba0c9",
@@ -473,8 +473,8 @@
       "t": "Amplitude zeigt Fehler in einer aufgezeichneten Sitzung und in Diagrammen. PostHog hat einen separaten Fehlerverfolger, mit 100.000 Fehlern pro Monat kostenlos. Umami gruppiert Fehler zu Problemen, die Sie als erledigt oder ignoriert markieren können, sobald Sie die Fehlererfassung einschalten."
     },
     "cmp:amplitude:row:replay-masking.note": {
-      "h": "10875c984683",
-      "t": "Prüfen Sie Text und Formularfelder getrennt, bevor Sie ein Formular aufzeichnen. Umami maskiert alle Formularfelder standardmäßig, und seine strenge Stufe maskiert auch allen Seitentext."
+      "h": "ea627e1b00cc",
+      "t": "**Umami maskiert standardmäßig alle Formularfelder.** Seine strenge Stufe maskiert auch den gesamten Seitentext."
     },
     "cmp:amplitude:row:self-hosting.note": {
       "h": "003cc079578a",
@@ -605,8 +605,8 @@
       "t": "Können PostHog und Umami private Informationen in Aufzeichnungen verbergen?"
     },
     "cmp:amplitude:qa[5][1]": {
-      "h": "539d3d3fa944",
-      "t": "**Ja, beide können Text und Formularfelder verbergen.** Prüfen Sie diese Einstellungen, bevor Sie die Aufzeichnung einschalten. Amplitude hat auch Datenschutzeinstellungen für Aufzeichnungen."
+      "h": "459fd6df2366",
+      "t": "**Ja, beide können Text und Formularfelder ausblenden.** Amplitude hat auch Datenschutzeinstellungen für Aufzeichnungen."
     },
     "cmp:amplitude:qa[5][2]": {
       "h": "accac8226051",

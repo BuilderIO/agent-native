@@ -81,8 +81,8 @@
       "t": "**Eine Zeichnung an ein AutoCAD-Büro zurückzusenden, ist riskant.** Selbst Zeichnungen, die korrekt aussahen, kamen verändert zurück."
     },
     "rev:cadcraft:win.alt": {
-      "h": "0f927c5b575b",
-      "t": "Unsere Beispielplatte in CADCraft mit ausgewähltem linken Kreis und den Eigenschaften, die einen Radius von 49 und einen Durchmesser von 98 anzeigen"
+      "h": "08b01e2a4e94",
+      "t": "Cyanfarbene diagonale Linien füllen die Jubilee-Rückplatte in CADCraft und lassen die Löcher und Schlitze frei"
     },
     "rev:cadcraft:slides[0].alt": {
       "h": "76be905536fe",
@@ -225,12 +225,8 @@
       "t": "**Sie können wiederkehrende Löcher anordnen, ihren Abstand ändern und das Material um sie herum markieren.** CADCraft unterstützt das Einrasten an Mittelpunkten und Schnittpunkten. In einem rechteckigen oder kreisförmigen Muster können Sie Abstand und Anzahl ändern."
     },
     "rev:cadcraft:story:draft-a-panel.b[1].t[0]": {
-      "h": "7c9d73e397b0",
-      "t": "Unsere Schraffur ließ die Bohrungen frei und blieb nach dem erneuten Öffnen der DXF bearbeitbar. Das Muster wurde in der PDF in Schwarz gedruckt, aber CADCraft kann AutoCADs binäre Plotstile für Linienstärken nicht importieren."
-    },
-    "rev:cadcraft:story:draft-a-panel.b[2].t[0]": {
-      "h": "7340baa51d6b",
-      "t": "Für ein Detail in einem anderen Maßstab lege eine skalierte Ansicht auf das Blatt und lasse das Teil in Originalgröße."
+      "h": "7b30debfcf44",
+      "t": "Die cyanfarbene Schraffur ließ die Löcher frei und blieb bearbeitbar, als wir die DXF erneut öffneten. Sie wurde im monochromen PDF schwarz gedruckt, obwohl CADCraft AutoCADs binäre Plot-Stile für Liniengewichte nicht importieren kann."
     },
     "rev:cadcraft:story:check-a-hole.heading": {
       "h": "e1caf5850297",
@@ -241,12 +237,8 @@
       "t": "**Wählen Sie den Kreis aus, um seinen Durchmesser abzulesen.** Properties zeigt sowohl den Radius als auch den Durchmesser."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a277d78ee4d2",
-      "t": "Das linke Loch misst 98 Zeicheneinheiten. Das bedeutet nur dann 98 mm, wenn die Zeichnung Millimeter verwendet."
-    },
-    "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
-      "h": "7b3962586c36",
-      "t": "Der linke Kreis auf einer Platte mit zwei Lüftungsöffnungen ist in CADCraft ausgewählt. In den Eigenschaften stehen Durchmesser 98.0000 und Radius 49."
+      "h": "a6c2228c0abf",
+      "t": "Auf einer separaten Platte mit zwei Lüftungsschlitzen maß das linke Loch 98 Zeichnungseinheiten. Das bedeutet 98 mm nur, wenn die Zeichnung Millimeter verwendet."
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
@@ -519,6 +511,30 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "Im Abschnitt in LibreCAD steht jetzt 47. Die Schultern sind schräg, wo der Absatz vorher rechtwinklig war"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[3].t[0]": {
+      "h": "7340baa51d6b",
+      "t": "Für ein Detail in einem anderen Maßstab lege eine skalierte Ansicht auf das Blatt und lasse das Teil in Originalgröße."
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[1]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[2].img[0].alt": {
+      "h": "08b01e2a4e94",
+      "t": "Cyanfarbene diagonale Linien füllen die Jubilee-Rückplatte in CADCraft und lassen die Löcher und Schlitze frei"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[0]": {
+      "h": "bf6a4e981522",
+      "t": "Jubilee-Rückplatte von Joshua Vasquez"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[3]": {
+      "h": "75d0c45c6c13",
+      "t": "). Wir haben die Schraffur hinzugefügt."
     }
   }
 }

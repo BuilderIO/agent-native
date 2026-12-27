@@ -96,22 +96,6 @@
       "h": "0d9b4467aa8f",
       "t": "Uma cena inventada de porto aberta no PhotoCraft com uma camada de ajuste de Brilho e Contraste. Arrastar Brilho de 0 para 64 clareia a imagem; depois, arrastá-lo de volta para 0 restaura o estado inicial."
     },
-    "rev:photocraft:slides[1].alt": {
-      "h": "71c70eb396e8",
-      "t": "Traços com cantos visíveis acima de uma onda suave no PhotoCraft"
-    },
-    "rev:photocraft:slides[2].alt": {
-      "h": "06dad348b9e9",
-      "t": "Uma coruja com boa parte do fundo ainda visível no PhotoCraft"
-    },
-    "rev:photocraft:slides[3].alt": {
-      "h": "315eff785501",
-      "t": "Preenchimento de uma forma de folha em um estudo de tinta inventado no PhotoCraft."
-    },
-    "rev:photocraft:slides[3].clip.alt": {
-      "h": "315eff785501",
-      "t": "Preenchimento de uma forma de folha em um estudo de tinta inventado no PhotoCraft."
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "Um cartaz espacial em camadas aberto no PhotoCraft com o painel Camadas visível"
@@ -121,12 +105,12 @@
       "t": "O mesmo cartaz espacial em camadas aberto no Photoshop"
     },
     "rev:photocraft:ps[0].alt": {
-      "h": "71c70eb396e8",
-      "t": "Traços com cantos visíveis acima de uma onda suave no PhotoCraft"
+      "h": "cde75b703f3f",
+      "t": "O PhotoCraft manteve grande parte do fundo ao redor da coruja depois de um clique"
     },
     "rev:photocraft:ps[1].alt": {
-      "h": "f06e94cf71f2",
-      "t": "Traços suaves acima de uma onda suave no Photoshop"
+      "h": "41b5f4c2f84b",
+      "t": "O Photoshop removeu o fundo ao redor da coruja com um clique"
     },
     "rev:photocraft:perf": {
       "h": "562314cf48bf",
@@ -240,22 +224,6 @@
       "h": "9f86671ec5e0",
       "t": "**Pincéis grandes e macios produziram traços suaves, mas curvas rápidas com um pincel pequeno e duro saíram angulosas.** Usamos apenas um mouse."
     },
-    "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
-      "h": "a3deba6c417a",
-      "t": "Um traço suave com três voltas acima de uma onda suave no Photoshop"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[1].alt": {
-      "h": "893b52e96699",
-      "t": "As mesmas voltas com cantos visíveis acima de uma onda igualmente suave no PhotoCraft"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].alt": {
-      "h": "d41af8499c65",
-      "t": "Uma visão aproximada dos traços do PhotoCraft, feitos de pequenos segmentos retos"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].detail": {
-      "h": "949eb4bfafb9",
-      "t": "de perto"
-    },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
       "t": "Um mouse ou uma caneta que envia mais posições pode desenhar curvas mais suaves."
@@ -281,26 +249,10 @@
       "t": ", um editor gratuito que removeu quase todo o fundo atrás da mesma coruja."
     },
     "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "16c3c03b2ac5",
-      "t": "Uma coruja recortada com precisão no Photoshop, com a máscara da camada visível no painel Propriedades"
+      "h": "69afae2c877d",
+      "t": "A coruja no PhotoCraft depois de desenhar uma caixa ao redor dela, com partes do fundo ainda visíveis atrás da cabeça e entre as orelhas"
     },
     "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "26613805c34c",
-      "t": "um clique"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].alt": {
-      "h": "1f98bc2940c9",
-      "t": "A mesma coruja no PhotoCraft após um clique, com a maior parte do fundo ainda junto"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].detail": {
-      "h": "26613805c34c",
-      "t": "um clique"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].alt": {
-      "h": "69afae2c877d",
-      "t": "A coruja no PhotoCraft após desenhar uma caixa ao redor dela, com o fundo ainda atrás da cabeça e entre as orelhas"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].detail": {
       "h": "498b3f19aa47",
       "t": "com uma caixa"
     },
@@ -787,6 +739,14 @@
     "hl:photocraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:photocraft:ps[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:photocraft:ps[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     }
   }
 }

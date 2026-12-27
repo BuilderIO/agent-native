@@ -29,8 +29,8 @@
       "t": "Wenn Sie InDesign verwenden, **werden Ihnen die Textrahmen und Absatzformate vertraut vorkommen**. Zeichnen Sie für jede Spalte einen Rahmen und wenden Sie ein Format an, um die Typografie auf der Doppelseite einheitlich zu halten."
     },
     "rev:designcraft:result": {
-      "h": "db74585c6fb1",
-      "t": "Verknüpfen Sie die Rahmen, und eine späte Bearbeitung kann in die nächste Spalte fließen. Sie können auch ein Bild über die Seite verschieben und beobachten, wie der Text es umfließt."
+      "h": "1e8e2ea27b8c",
+      "t": "Verbinden Sie die Rahmen, und eine späte Bearbeitung fließt direkt in die nächste Spalte der Doppelseite."
     },
     "rev:designcraft:snag": {
       "h": "7bf8a991be11",
@@ -85,8 +85,8 @@
       "t": "**Blaue Farbverläufe können in PDF/X-1a banding-artige Streifen bekommen.** Ein Nutzer berichtete von grauen oder braunen Streifen in blauen Farbverläufen, die nach PDF/X-1a exportiert wurden."
     },
     "rev:designcraft:win.alt": {
-      "h": "5438e662bd48",
-      "t": "Eine Magazinseite namens Ripe at last in DesignCraft mit einem Stillleben und darum herumfließenden Textspalten"
+      "h": "628393c9275c",
+      "t": "Eine zweiseitige Zeitschriften-Doppelseite mit dem Titel Notes on the Grid in DesignCraft, mit verknüpften Textspalten, einem Pull-Quote und den Text Frame-Einstellungen rechts"
     },
     "rev:designcraft:slides[0].alt": {
       "h": "7107a9ec2b5b",

@@ -173,8 +173,8 @@
       "t": "MuseScore Studio에서 다른 앱의 악보를 열 수 있나요?"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "19766866504b",
-      "t": "**네, MusicXML을 통해 가능하지만 겹치는 표시가 나타날 수 있습니다.** 아래의 Beethoven 4중주에서는 슬러와 다이나믹 표시가 넘어왔고, “sempre”는 “pp” 위에 겹쳤습니다.\n\n그 악보는 MuseScore의 이전 버전에서 가져온 것이므로 Sibelius에서 내보낸 파일은 다르게 동작할 수 있습니다. 각 연주자는 여전히 아래의 첼로 파트처럼 자신만의 연결된 파트 탭을 받습니다."
+      "h": "be9be8bf17f1",
+      "t": "**네, MusicXML을 통해 가능하지만 겹친 표시가 나타날 수 있습니다.** 아래 베토벤 현악 4중주에서는 슬러와 셈여림이 넘어왔고, “sempre”는 “pp” 위에 겹쳐 표시되었습니다.\n\n해당 악보는 이전 MuseScore 버전에서 온 것이므로, Sibelius 내보내기는 다르게 동작할 수 있습니다."
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -448,9 +448,21 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
     },
-    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+    "rev:musescore:story:notation-and-parts.img[0].alt": {
       "h": "c2c9d8d327e7",
       "t": "연주자 네 명 각각 탭이 있는 MuseScore Studio의 Grosse Fuge 첼로 파트"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "4b482646aba2",
+      "t": "MuseScore Studio에서 Harbor Prelude Study라는 피아노 악보. 파란 선이 처음 마디들을 따라 이동한 뒤 시작으로 돌아갑니다."
+    },
+    "rev:musescore:story:notation-and-parts.heading": {
+      "h": "1296fa99565c",
+      "t": "MuseScore Studio는 앙상블을 위해 악보를 작성하고 재생하며 파트를 나눌 수 있을까요?"
+    },
+    "rev:musescore:story:notation-and-parts.body": {
+      "h": "6db3af79c34b",
+      "t": "**네, 연결된 파트와 모든 앙상블 규모에서의 실시간 재생이 가능합니다.** 음표 길이는 상단 도구 모음에 셈여림과 아티큘레이션 팔레트와 나란히 표시되며, 아래 피아노 연습곡에서는 재생이 악보를 마디 단위로 따라갑니다.\n\n각 연주자는 연결된 파트 탭도 받으며, 아래 베토벤의 Grosse Fuge 중 첼로 파트처럼 유료 에디션 없이 별도 PDF, 오디오, MusicXML로 내보낼 준비가 되어 있습니다."
     }
   }
 }

@@ -96,22 +96,6 @@
       "h": "0d9b4467aa8f",
       "t": "PhotoCraft 中開啟的虛構港口場景，含有亮度與對比調整圖層。將亮度從 0 拉到 64 會使影像變亮，再拉回 0 就會還原原本的樣子。"
     },
-    "rev:photocraft:slides[1].alt": {
-      "h": "71c70eb396e8",
-      "t": "PhotoCraft 中平滑波浪上方有明顯轉角的迴圈"
-    },
-    "rev:photocraft:slides[2].alt": {
-      "h": "06dad348b9e9",
-      "t": "PhotoCraft 中仍看得到大部分背景的貓頭鷹"
-    },
-    "rev:photocraft:slides[3].alt": {
-      "h": "315eff785501",
-      "t": "在 PhotoCraft 中為虛構墨水習作的葉片形狀填色。"
-    },
-    "rev:photocraft:slides[3].clip.alt": {
-      "h": "315eff785501",
-      "t": "在 PhotoCraft 中為虛構墨水習作的葉片形狀填色。"
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "PhotoCraft 中開啟的分層太空海報，顯示圖層面板"
@@ -121,12 +105,12 @@
       "t": "Photoshop 中開啟的同一張分層太空海報"
     },
     "rev:photocraft:ps[0].alt": {
-      "h": "71c70eb396e8",
-      "t": "PhotoCraft 中平滑波浪上方有明顯轉角的迴圈"
+      "h": "cde75b703f3f",
+      "t": "PhotoCraft 按一下後仍保留了貓頭鷹周圍的大部分背景"
     },
     "rev:photocraft:ps[1].alt": {
-      "h": "f06e94cf71f2",
-      "t": "Photoshop 中柔和波浪上方平滑的迴圈"
+      "h": "41b5f4c2f84b",
+      "t": "Photoshop 按一下就移除了貓頭鷹周圍的背景"
     },
     "rev:photocraft:perf": {
       "h": "562314cf48bf",
@@ -240,22 +224,6 @@
       "h": "9f86671ec5e0",
       "t": "**大幅柔邊筆刷畫出的筆觸流暢順滑，但用小號硬筆刷快速畫曲線時卻顯得稜角分明。** 我們只用滑鼠操作。"
     },
-    "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
-      "h": "a3deba6c417a",
-      "t": "Photoshop 中柔和波浪上方有三個迴圈的平滑筆畫"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[1].alt": {
-      "h": "893b52e96699",
-      "t": "PhotoCraft 中相同的迴圈，柔和波浪上方可見明顯轉角"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].alt": {
-      "h": "d41af8499c65",
-      "t": "由短直線段組成的 PhotoCraft 筆刷筆觸近照"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].detail": {
-      "h": "949eb4bfafb9",
-      "t": "近距離"
-    },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
       "t": "能回報更多位置的滑鼠或筆，可能畫出更平滑的曲線。"
@@ -281,26 +249,10 @@
       "t": "，它是一款免費編輯器，幾乎能完全移除同一隻貓頭鷹後方的背景。"
     },
     "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "16c3c03b2ac5",
-      "t": "在 Photoshop 中乾淨去背的貓頭鷹，圖層遮色片顯示於 Properties 面板"
+      "h": "69afae2c877d",
+      "t": "在 PhotoCraft 中，貓頭鷹周圍畫好選取框後的樣子；頭部後方和兩耳之間仍留有背景"
     },
     "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "26613805c34c",
-      "t": "點一下"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].alt": {
-      "h": "1f98bc2940c9",
-      "t": "在 PhotoCraft 中點一下後的同一隻貓頭鷹，仍有大部分背景黏在周圍"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].detail": {
-      "h": "26613805c34c",
-      "t": "點一下"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].alt": {
-      "h": "69afae2c877d",
-      "t": "在 PhotoCraft 中框選後的貓頭鷹，頭後和耳朵之間仍留下背景"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].detail": {
       "h": "498b3f19aa47",
       "t": "框選"
     },
@@ -787,6 +739,14 @@
     "hl:photocraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:photocraft:ps[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:photocraft:ps[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     }
   }
 }

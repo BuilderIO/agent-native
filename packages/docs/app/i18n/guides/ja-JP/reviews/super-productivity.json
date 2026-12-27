@@ -109,8 +109,8 @@
       "t": "移行する内容"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "1c228903bfd7",
-      "t": "まず1つのプロジェクトで試してください。Todoist の利用をやめる前に、繰り返しの期限を確認し、リマインダーを設定し直しましょう。"
+      "h": "ea7077a3312d",
+      "t": "セクション、リマインダー、添付ファイル、完了したタスク、サブタスクのラベルはインポートされず、Todoist の CSV ファイルも読み込めない。"
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

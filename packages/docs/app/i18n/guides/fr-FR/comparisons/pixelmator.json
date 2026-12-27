@@ -357,8 +357,8 @@
       "t": "**Aucun des deux éditeurs n’a ouvert nos projets Pixelmator.** Une copie PSD peut préserver l’apparence d’un design tout en perdant les calques modifiables."
     },
     "alt:pixelmator:compat.table.caption": {
-      "h": "044cec100012",
-      "t": "Les comptes PSD couvrent les modèles Photoshop. Nous n’avons pas testé la modification d’un PSD dans Pixelmator Pro ni son renvoi vers Photoshop."
+      "h": "cae51daaf30f",
+      "t": "Les comptages PSD couvrent les modèles Photoshop. Pixelmator Pro a conservé le texte, le masque et le réglage Curves séparés quand nous avons ouvert une affiche. Nous ne l’avons ni modifié ni renvoyé à Photoshop."
     },
     "alt:pixelmator:compat.table.col[0]": {
       "h": "9648839c01d7",
@@ -721,8 +721,8 @@
       "t": "Et si je retouche surtout des photos RAW ?"
     },
     "cmp:pixelmator:qa[4][1]": {
-      "h": "1ed390308f75",
-      "t": "**Regardez plutôt l’application Mac de LightCraft.** C’est une application gratuite pour trier et retoucher des photos, tandis que les éditeurs présentés ici sont conçus pour les images uniques.\n\nDans la version web de LightCraft, 6 des 8 lots contenant une photo RAW de 42 mégapixels ont planté, ainsi que tous les exports de 45 mégapixels ou plus."
+      "h": "ba8aaacb1c5c",
+      "t": "**L’app Mac gratuite de LightCraft peut trier et modifier toute une collection de photos.** Les éditeurs présentés ici se concentrent sur une image à la fois.\n\nDans l’app web de LightCraft, 6 lots sur 8 avec une photo RAW de 42 mégapixels ont planté. Les quatre exportations individuelles de 45 à 60 mégapixels ont également planté."
     },
     "cmp:pixelmator:qa[4][2]": {
       "h": "ee8612879576",

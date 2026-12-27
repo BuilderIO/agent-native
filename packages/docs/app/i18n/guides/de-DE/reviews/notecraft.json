@@ -17,8 +17,8 @@
       "t": "Eine kostenlose Open-Source-Alternative zu Microsoft OneNote"
     },
     "rev:notecraft:reason": {
-      "h": "97637a842a15",
-      "t": "**Die eigene Desktop-App von NoteCraft macht aus OneNote-Notizbüchern gewöhnliche Dateien.** Bewahren Sie die Originale auf, besonders wenn Sie handschriftlich schreiben."
+      "h": "b1911b2bb0e4",
+      "t": "**Die eigene Desktop-App von NoteCraft verwandelt OneNote-Notizbücher in normale Dateien.** Stiftstriche können auf importierten Seiten etwa zwei Zeilen zu hoch sitzen."
     },
     "rev:notecraft:headline": {
       "h": "654a223719c2",
@@ -81,8 +81,8 @@
       "t": "**Eine Unterstreichung kann auf den falschen Satz zeigen.** Unterstreichungen und Markierungen können etwa zwei Zeilen über den Wörtern sitzen, die sie markierten."
     },
     "rev:notecraft:v.bad[1]": {
-      "h": "46d22e78f163",
-      "t": "**Legen Sie eine Sicherungskopie an.** Die Entwickler bezeichnen NoteCraft als frühe Version. Ihr Computer kann Sie vor dem Download warnen, weil er nicht mit einem vertrauenswürdigen Zertifikat signiert ist."
+      "h": "d25d35f1768a",
+      "t": "**Die Entwickler von NoteCraft nennen es eine frühe Version.** Ihr Computer warnt Sie möglicherweise vor dem Download, weil er nicht mit einem vertrauenswürdigen Zertifikat signiert ist."
     },
     "rev:notecraft:v.bad[2]": {
       "h": "576f4d50992a",
@@ -129,8 +129,8 @@
       "t": "Kann NoteCraft meine OneNote-Notizbücher öffnen?"
     },
     "rev:notecraft:compat.body": {
-      "h": "aaa9f010a65f",
-      "t": "**Behalten Sie eine Kopie in OneNote**, besonders wenn Sie handschriftlich kommentieren, passwortgeschützte Abschnitte verwenden oder die ursprünglichen Seitendaten benötigen."
+      "h": "09f8e51a60e5",
+      "t": "**Passwortgeschützte Abschnitte und Seitendaten werden beim Import nicht übernommen.**"
     },
     "rev:notecraft:compat.evidence": {
       "h": "9c7185926fd1",

@@ -97,16 +97,16 @@
       "t": "**يفتح DeckCraft ملفات PowerPoint ويحفظها**، مع علامات التبويب والصور المصغّرة وملاحظات المتحدث في أماكنها المتوقعة لمستخدمي PowerPoint."
     },
     "alt:powerpoint:app:deckcraft.slides[0].alt": {
+      "h": "781b4750a7c8",
+      "t": "مربع نص مختار على شريحة NASA في DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[1].alt": {
       "h": "c0a95797c71f",
       "t": "DeckCraft مفتوح على عرض سفر، مع مصغرات على اليسار وشريحة العنوان في الوسط."
     },
-    "alt:powerpoint:app:deckcraft.slides[1].alt": {
+    "alt:powerpoint:app:deckcraft.slides[2].alt": {
       "h": "4ffa4094d973",
       "t": "غلاف NASA في DeckCraft."
-    },
-    "alt:powerpoint:app:deckcraft.slides[2].alt": {
-      "h": "781b4750a7c8",
-      "t": "مربع نص مختار على شريحة NASA في DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.slides[3].alt": {
       "h": "f443db4604c4",

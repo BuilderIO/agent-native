@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:deckcraft:tradeoff": {
-      "h": "d136f5ac6c2d",
-      "t": "**請排練會逐步呈現內容的投影片。**DeckCraft 僅支援部分 PowerPoint 動畫。\n\nDeckCraft 列出一個 MCP 伺服器，可讓程式設計代理編輯投影片。若要使用 PowerPoint 巨集，仍需要 PowerPoint，因為 DeckCraft 無法開啟 .pptm 檔案。"
+      "h": "c2a1af7cec2b",
+      "t": "**DeckCraft 只支援部分 PowerPoint 動畫。**逐步建構的投影片可能會遺失步驟。\n\nDeckCraft 列出一個 MCP server，讓編碼代理可以編輯投影片。若要使用 PowerPoint 巨集，你仍需要 PowerPoint，因為 DeckCraft 無法開啟 .pptm 檔案。"
     },
     "rev:deckcraft:takeaway": {
       "h": "ecb440232039",
@@ -73,12 +73,12 @@
       "t": "**公司字型可能會改變。**您在這裡安裝的版本無法使用電腦上的字型。Mac 版 DeckCraft 可以。"
     },
     "rev:deckcraft:v.bad[1]": {
-      "h": "cdfb3c8c5c5d",
-      "t": "**請為含有內嵌資料的圖表留一份副本。**DeckCraft 自己的測試顯示，編輯圖表可能會移除其 Excel 活頁簿。"
+      "h": "03d9d9b64fe4",
+      "t": "**編輯內嵌資料的圖表可能移除它的 Excel 活頁簿。**DeckCraft 自己的測試發現，編輯圖表後內嵌資料就不見了。"
     },
     "rev:deckcraft:v.bad[2]": {
-      "h": "852166af73e8",
-      "t": "**請連接簡報螢幕後再彩排。**有人回報應用程式當機、影片無法播放，以及講者備註出現在觀眾螢幕上。"
+      "h": "951d4365636e",
+      "t": "**已有當機、無法播放的影片，以及出現在觀眾畫面上的演講者備註等回報。**"
     },
     "rev:deckcraft:v.bad[3]": {
       "h": "252e6cb76583",
@@ -137,8 +137,8 @@
       "t": "你提供的內容"
     },
     "rev:deckcraft:compat.table.takeaway": {
-      "h": "c89931274b3b",
-      "t": "請保留原始檔，直到同事確認仍能編輯圖表資料。"
+      "h": "195ac04782c2",
+      "t": "**編輯圖表可能移除它連結的 Excel 活頁簿。**"
     },
     "rev:deckcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -381,8 +381,8 @@
       "t": "GitHub，2026"
     },
     "rev:deckcraft:note:editable-pptx-files": {
-      "h": "fde81b151fe7",
-      "t": "DeckCraft 可以開啟和儲存 PPTX 檔案。若要把修改後的內容傳回去，請在副本上操作。"
+      "h": "943ecd89c86e",
+      "t": "DeckCraft 能開啟和儲存 PPTX 檔案，但編輯可能會遺失內嵌圖表資料和部分動畫。"
     },
     "rev:deckcraft:note:live-editing": {
       "h": "8bea2a5a4be1",
@@ -417,8 +417,8 @@
       "t": "在 DeckCraft 的投影片上留言。"
     },
     "rev:deckcraft:note:slide-transitions": {
-      "h": "44859928df1a",
-      "t": "**某些效果在 DeckCraft 中看起來不同。**"
+      "h": "66b2b0c29ef1",
+      "t": "部分特效在 DeckCraft 中的外觀不同。"
     },
     "rev:deckcraft:note:font-replacement": {
       "h": "f419f559bfe9",

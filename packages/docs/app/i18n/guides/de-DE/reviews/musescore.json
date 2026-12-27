@@ -173,8 +173,8 @@
       "t": "Kann MuseScore Studio Partituren aus anderen Apps öffnen?"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "19766866504b",
-      "t": "**Ja, über MusicXML, wobei überlappende Zeichen auftreten können.** In dem unten gezeigten Beethoven-Quartett kamen Bögen und Dynamikangaben mit, während „sempre“ auf „pp“ landete.\n\nDiese Partitur stammte aus einer früheren MuseScore-Version, daher kann sich ein Sibelius-Export anders verhalten. Jeder Spieler erhält weiterhin seinen eigenen verknüpften Stimmen-Tab, wie in der unten gezeigten Cellostimme."
+      "h": "be9be8bf17f1",
+      "t": "**Ja, über MusicXML, obwohl überlappende Zeichen erscheinen können.** Im Beethoven-Quartett unten wurden Bögen und Dynamik übernommen, während „sempre“ auf „pp“ landete.\n\nDiese Partitur stammte aus einer früheren Version von MuseScore, sodass ein Sibelius-Export sich anders verhalten kann."
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -448,9 +448,21 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
     },
-    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+    "rev:musescore:story:notation-and-parts.img[0].alt": {
       "h": "c2c9d8d327e7",
       "t": "Die Cellostimme der Großen Fuge in MuseScore Studio, mit einem Tab für jeden der vier Spieler"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "4b482646aba2",
+      "t": "Eine Klavierpartitur mit dem Namen Harbor Prelude Study in MuseScore Studio. Eine blaue Linie bewegt sich durch die ersten Takte während der Wiedergabe und die Wiedergabe kehrt dann zum Anfang zurück."
+    },
+    "rev:musescore:story:notation-and-parts.heading": {
+      "h": "1296fa99565c",
+      "t": "Kann MuseScore Studio schreiben, abspielen und Stimmen für ein Ensemble aufteilen?"
+    },
+    "rev:musescore:story:notation-and-parts.body": {
+      "h": "6db3af79c34b",
+      "t": "**Ja, mit verknüpften Stimmen und Live-Wiedergabe in jeder Ensemble-Größe.** Notenwerte sitzen entlang der oberen Toolbar neben Paletten für Dynamik und Artikulation, und die Wiedergabe folgt der Partitur Takt für Takt in der Klavierstudie unten.\n\nJeder Spieler erhält außerdem einen verknüpften Stimm-Tab, wie in der Violoncello-Stimme von Beethovens Grosse Fuge unten, bereit für den Export als separate PDFs, Audio oder MusicXML ohne kostenpflichtige Edition."
     }
   }
 }

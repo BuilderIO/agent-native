@@ -109,12 +109,12 @@
       "t": "DeckCraft는 기존 PowerPoint 프레젠테이션을 편집할 수 있는 무료 앱입니다. Get으로 설치하는 버전은 **컴퓨터에 있는 글꼴을 사용할 수 없으므로** 회사 템플릿을 꼼꼼히 확인하세요."
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
-      "h": "c0a95797c71f",
-      "t": "왼쪽 썸네일과 가운데 제목 슬라이드가 있는 여행 슬라이드쇼 DeckCraft."
-    },
-    "alt:pitch:app:deckcraft.slides[1].alt": {
       "h": "781b4750a7c8",
       "t": "DeckCraft NASA 슬라이드에서 선택된 텍스트 상자."
+    },
+    "alt:pitch:app:deckcraft.slides[1].alt": {
+      "h": "c0a95797c71f",
+      "t": "왼쪽 썸네일과 가운데 제목 슬라이드가 있는 여행 슬라이드쇼 DeckCraft."
     },
     "alt:pitch:app:deckcraft.rev.good[0]": {
       "h": "22c692b399f9",
@@ -337,8 +337,8 @@
       "t": "Pitch 덱이 열릴까요?"
     },
     "alt:pitch:compat.body": {
-      "h": "0b712c523289",
-      "t": "**원본은 Pitch에 보관하세요.** 유료 Pitch 요금제에서는 PowerPoint 파일을 내보내 DeckCraft에서 사용할 수 있지만, 이 방식으로 옮기는 과정은 테스트하지 않았습니다.\n\n애니메이션을 다시 만들고 업로드한 동영상을 교체해야 합니다. 동영상은 정지 이미지로 바뀝니다. Open Slide에서는 내보낸 프레젠테이션을 가져올 수 없습니다."
+      "h": "d5d592e5bc46",
+      "t": "**내보낸 PowerPoint 복사본은 테스트하지 않았다.** 유료 Pitch 플랜은 DeckCraft용 PowerPoint 파일을 내보낼 수 있지만, 저희는 그 전송을 테스트하지 않았다.\n\n**애니메이션과 업로드한 비디오는 내보내기 후에도 살아남지 못한다.** 비디오는 정지 이미지로 변하고 Open Slide은 내보낸 덱을 가져올 수 없다."
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",

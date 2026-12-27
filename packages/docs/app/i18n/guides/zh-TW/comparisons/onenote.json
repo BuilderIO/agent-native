@@ -169,8 +169,8 @@
       "t": "**在 Agent-Native 中匯出筆記本失敗。** File 選單凍結，我們試了無法匯出筆記本。"
     },
     "alt:onenote:app:notecraft.rev.bad[2]": {
-      "h": "477933db0414",
-      "t": "**保持備份。** NoteCraft 開發者稱它是早期版本。若共用筆記本，輪流編輯，因為 NoteCraft 無法合併變更。"
+      "h": "f2b5bf714a48",
+      "t": "**NoteCraft 的開發商稱其為早期版本。** 兩人共用一個筆記本時必須輪流編輯，因為 NoteCraft 無法合併變更。"
     },
     "alt:onenote:app:notecraft.rev.bad[3]": {
       "h": "bafbc73bf336",
@@ -277,8 +277,8 @@
       "t": "**細節放一起。** 你能把清單和表格放在同一頁。"
     },
     "alt:onenote:app:affine.rev.bad[0]": {
-      "h": "a1f0d30bc849",
-      "t": "**保留原始筆記本。** AFFiNE 桌面應用程式把 OneNote 匯入列為實驗性。先用副本試。"
+      "h": "fe81dd983a8a",
+      "t": "**AFFiNE 中的 OneNote 匯入是實驗性功能。** 我們的匯入拒絕了一個格式錯誤的區段，並遺失了手寫內容。"
     },
     "alt:onenote:app:affine.rev.bad[1]": {
       "h": "6755872dd075",
@@ -385,8 +385,8 @@
       "t": "NoteCraft 可以匯入 OneNote 筆記本，但**搬移時圖片和筆跡可能會改變**。AFFiNE 將 OneNote 匯入功能標示為實驗性。"
     },
     "cmp:onenote:takeaway": {
-      "h": "941c3adefbae",
-      "t": "**如果要開啟舊筆記本，並將頁面存放在方便備份的資料夾中，請選擇 NoteCraft 桌面應用程式。**在確認副本可靠之前，請保留原始檔。\n\n**如果想重新開始，並結合寫作與草圖，請選擇 AFFiNE。**若要共用筆記本，或筆跡必須留在原處，請繼續使用 OneNote。\n\n若筆記本屬於學校或雇主，複製前請先詢問。"
+      "h": "e5317e3a5eb6",
+      "t": "**請選擇 NoteCraft 的桌面應用程式來開啟舊筆記本**，並將頁面存放在你可備份的資料夾中。**若要重新開始，請選擇 AFFiNE**，它混合了寫作與草圖。若需要共用筆記本，或筆跡必須恰好停留在你寫下的位置，請保留 OneNote。\n\n在取得屬於學校或雇主的筆記本副本之前，請先向他們確認。"
     },
     "cmp:onenote:method": {
       "h": "a3db23eff878",
@@ -569,8 +569,8 @@
       "t": "NoteCraft 對重要筆記安全嗎？"
     },
     "cmp:onenote:qa[4][1]": {
-      "h": "cf24f21a08c5",
-      "t": "**請依照 NoteCraft 開發團隊的建議保留備份。**其自家的桌面應用程式會儲存可複製的檔案，但我們無法從 Agent-Native 匯出筆記本。"
+      "h": "70a3cf10ebc6",
+      "t": "**NoteCraft 的開發商建議備份。** 其桌面應用程式會將頁面存入你可自行複製的資料夾；從 Agent-Native 匯出在我們這裡失敗了。"
     },
     "cmp:onenote:qa[4][2]": {
       "h": "6108bf063147",

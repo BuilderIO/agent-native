@@ -81,8 +81,8 @@
       "t": "**AutoCADを使うオフィスに図面を返すのはリスクがあります。**問題なく見えた図面でも、戻ってきたときに変更されていることがありました。"
     },
     "rev:cadcraft:win.alt": {
-      "h": "0f927c5b575b",
-      "t": "CADCraftで左の円を選択したサンプルプレート。プロパティには半径49、直径98と表示されています"
+      "h": "08b01e2a4e94",
+      "t": "CADCraft で Jubilee バックパネルの中をシアンの斜線が満たし、穴とスロットが空いている"
     },
     "rev:cadcraft:slides[0].alt": {
       "h": "76be905536fe",
@@ -225,12 +225,8 @@
       "t": "**穴を繰り返し配置し、間隔を変えたり、周囲の材料を示したりできます。**CADCraftは中心点や交点へのスナップに対応しています。グリッド状または円形の配列で、間隔や個数を変更できます。"
     },
     "rev:cadcraft:story:draft-a-panel.b[1].t[0]": {
-      "h": "7c9d73e397b0",
-      "t": "私たちのハッチは穴を埋めず、DXFを開き直した後も編集可能なままでした。パターンはPDFに黒で印刷されましたが、CADCraftは線の太さ指定のためのAutoCADのバイナリ・プロット・スタイルをインポートできません。"
-    },
-    "rev:cadcraft:story:draft-a-panel.b[2].t[0]": {
-      "h": "7340baa51d6b",
-      "t": "縮尺の異なる詳細を表示したい場合は、シートに縮尺したビューを置き、部品自体は実寸のままにしておいてください。"
+      "h": "7b30debfcf44",
+      "t": "シアンのハッチは穴を空けたままにし、DXF を再び開いても編集可能な状態を保った。モノクロ PDF では黒で印刷されたが、CADCraft は線幅用の AutoCAD バイナリプロットスタイルをインポートできない。"
     },
     "rev:cadcraft:story:check-a-hole.heading": {
       "h": "e1caf5850297",
@@ -241,12 +237,8 @@
       "t": "**直径を読むには円を選択してください。** Propertiesには半径と直径の両方が表示されます。"
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a277d78ee4d2",
-      "t": "左の穴は98描画単位です。これは、図面でミリメートルを使っている場合にのみ98 mmを意味します。"
-    },
-    "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
-      "h": "7b3962586c36",
-      "t": "CADCraftで選択した2つの通気口があるプレートの左の円。プロパティには直径98.0000、半径49と表示されています"
+      "h": "a6c2228c0abf",
+      "t": "別のベント2つ付きプレートでは、左側の穴は98図面単位だった。図面がミリメートルを使っている場合にのみ、それは98 mm を意味する。"
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
@@ -519,6 +511,30 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "LibreCADの部分の寸法は47になりましたが、段差が直角だった箇所の肩が斜めになっています"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[3].t[0]": {
+      "h": "7340baa51d6b",
+      "t": "縮尺の異なる詳細を表示したい場合は、シートに縮尺したビューを置き、部品自体は実寸のままにしておいてください。"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[1]": {
+      "h": "32ebb1abcc1c",
+      "t": "（"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[2].img[0].alt": {
+      "h": "08b01e2a4e94",
+      "t": "CADCraft で Jubilee バックパネルの中をシアンの斜線が満たし、穴とスロットが空いている"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[0]": {
+      "h": "bf6a4e981522",
+      "t": "Joshua Vasquez による Jubilee バックパネル"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[3]": {
+      "h": "75d0c45c6c13",
+      "t": "). ハッチは私たちが加えた。"
     }
   }
 }

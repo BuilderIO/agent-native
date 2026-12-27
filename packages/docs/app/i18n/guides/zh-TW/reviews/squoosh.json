@@ -29,8 +29,8 @@
       "t": "**您可以將照片拖放到任一款應用程式中，但 TinyPNG 會自行選擇設定。**Squoosh 則讓您調整畫質時，比較壓縮後的圖片和原圖。"
     },
     "rev:squoosh:result": {
-      "h": "6f4eacaeedca",
-      "t": "如果照片比頁面所需的尺寸更寬，請先調整大小，再降低畫質。請以使用者實際看到的尺寸檢查細節，也留意輸出檔案大小，因為將畫質調到 100% 可能會讓檔案比原始檔還大。"
+      "h": "f75a80488744",
+      "t": "在降低畫質之前先縮小寬幅照片，通常能減少更多位元組且模糊較少。將畫質調到 100% 反而可能讓檔案比原圖更大。"
     },
     "rev:squoosh:snag": {
       "h": "235c2f0a007e",
@@ -121,8 +121,8 @@
       "t": "您需要準備什麼"
     },
     "rev:squoosh:compat.table.takeaway": {
-      "h": "6984d7ccd61f",
-      "t": "請保留原圖；如果照片無法開啟，請先匯出 JPEG 副本。"
+      "h": "5213e58a46ac",
+      "t": "**HEIC 是否支援取決於你的瀏覽器，而且 SVG 會存成扁平像素檔。**先匯出一份 JPEG 副本，就能繞過 Chrome 對 HEIC 的缺口。"
     },
     "rev:squoosh:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "OxiPNG/WebP 可保留透明背景"
     },
     "rev:squoosh:compat.table.row[2].c[1]": {
-      "h": "f88e31f0e954",
-      "t": "**JPEG 無法保留透明背景**。如果已啟用 Reduce palette，儲存前請檢查邊緣和色彩。"
+      "h": "700b9b86b7f3",
+      "t": "**JPEG 無法保留透明背景。**開啟 Reduce palette 會減少顏色，並可能讓柔和邊緣出現色帶。"
     },
     "rev:squoosh:story:quality.heading": {
       "h": "1e5ec8d296b9",
@@ -177,8 +177,8 @@
       "t": "標誌能保留透明背景嗎？"
     },
     "rev:squoosh:story:transparent.b[0].t[0]": {
-      "h": "fc0a6fe8a757",
-      "t": "**使用 OxiPNG 或 WebP，就能保留透明背景。** JPEG 無法儲存透明度，而開啟 Reduce palette 可能會讓柔和陰影或漸層出現色帶，所以儲存前請以原始尺寸檢查邊緣。我們虛構的透明標誌存成 OxiPNG 時從 46.8 kB 縮小到 21.3 kB，存成無損 WebP 時則是 18.1 kB，每個像素的透明度都與原圖相同。"
+      "h": "97568a4f75c8",
+      "t": "**OxiPNG 和無損 WebP 在每個像素都保留了相同的透明度**（將我們的 46.8 kB 標誌縮小到 21.3 kB 和 18.1 kB）。JPEG 會捨棄透明度，而開啟 Reduce palette 可能讓柔和陰影或漸層出現色帶。"
     },
     "rev:squoosh:story:many-images.heading": {
       "h": "7d1b5f3479af",
@@ -425,8 +425,8 @@
       "t": "Google 是 Google LLC 的商標。本評測未獲 Google 背書，也與 Google 毫無關聯。"
     },
     "rev:squoosh:compat.body": {
-      "h": "697c1db2c301",
-      "t": "**轉換成 AVIF 或 JPEG XL 前，請先保留一份副本。**Squoosh 仍將 JPEG XL 標示為測試版，也有一位 Android 使用者回報切換到 AVIF 時遇到記憶體錯誤。"
+      "h": "02b225b4d8ff",
+      "t": "**Squoosh 中的 AVIF 和 JPEG XL 還有不少粗邊角。**Squoosh 仍將 JPEG XL 標示為 beta，一位 Android 使用者回報，切換到 AVIF 時出現記憶體錯誤。"
     },
     "rev:squoosh:compat.table.row[3].c[0]": {
       "h": "b4a94b7abf29",
@@ -529,8 +529,8 @@
       "t": "TinyPNG 免費網站的上限是 5 MB，而開發者工具可處理最大 500 MB 的檔案（每月免費處理 500 張圖片）。Squoosh 沒有檔案大小上限，但手機匯出大型 AVIF 時可能會遇到記憶體限制。"
     },
     "rev:squoosh:note:convert-to-jpeg-xl": {
-      "h": "7f9a7d047200",
-      "t": "兩者都能轉換成 JPEG XL。Squoosh 仍將 JPEG XL 標示為測試版，因此請保留一份 JPEG，以便在較舊的瀏覽器中使用。"
+      "h": "feb0aea19551",
+      "t": "兩者都能轉成 JPEG XL。Squoosh 仍將 JPEG XL 標示為 beta，舊版瀏覽器可能打不開。"
     },
     "hl:squoosh[0].text": {
       "h": "347604a87c15",
@@ -569,8 +569,8 @@
       "t": " 模組。藍色底板是模組產生的預覽合成圖，並非 Squoosh 原生的透明背景匯出。"
     },
     "rev:squoosh:story:transparent.b[3].t[0]": {
-      "h": "2f9cd12a12ce",
-      "t": "如果網站要求透明標誌使用 JPEG，可在 Agent-Native 使用選用的 Choose background 模組，先將標誌合成到指定的十六進位色碼背景，再匯出。如果您匯入的是 SVG，請保留原始 SVG，因為 Squoosh 儲存的是像素，而不是可編輯的向量圖。"
+      "h": "a2beb1d78c91",
+      "t": "如果網站要求透明標誌使用 JPEG，Agent-Native 中選用的 Choose background 模組會在匯出前將標誌合成到精確的十六進位顏色上。Squoosh 會將匯入的 SVG 存成扁平像素圖，而不是可編輯的向量圖。"
     },
     "rev:squoosh:story:transparent.b[4].img[0].alt": {
       "h": "2b5004d340bf",

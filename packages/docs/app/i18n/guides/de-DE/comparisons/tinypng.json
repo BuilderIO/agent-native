@@ -369,8 +369,8 @@
       "t": "Wird als Pixelbild gespeichert"
     },
     "alt:tinypng:compat.table.row[1].c[2]": {
-      "h": "fd89d34390b7",
-      "t": "Vergleichen Sie das Original im Browser vor dem Herunterladen mit der kleineren Kopie. **HEIC lässt sich in Safari öffnen, nicht in Chrome.**"
+      "h": "81778e77835c",
+      "t": "Die geteilte Vorschau zeigt das Original neben der kleineren Kopie, bevor du herunterlädst. **HEIC öffnet sich in Safari, nicht in Chrome.**"
     },
     "alt:tinypng:cred[0].text": {
       "h": "0eabe156eddc",

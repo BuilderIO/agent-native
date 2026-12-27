@@ -461,8 +461,8 @@
       "t": "FigmaのAIにはクレジットの上限があります。OpenPencilはAIチャットに対応していると説明していますが、まだ試していません。"
     },
     "rev:openpencil:note:own-ai": {
-      "h": "eba281177578",
-      "t": "OpenPencilは自分の有料AIアカウント、またはデスクトップアプリ内のChatGPTプランで利用できます。FigmaはAIモデルとクレジット上限を記載していますが、確認したページには自分のAIアカウントを接続できるかどうかの記載がありませんでした。"
+      "h": "7ac86d30afe1",
+      "t": "OpenPencil は、自分の有料 AI アカウント、またはデスクトップアプリの ChatGPT プランで動作する。外部の AI エージェントを接続し、Figma デザインを編集できる。Figma 標準の AI で自分アカウントを使えるかどうかは確認できなかった。"
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",

@@ -237,8 +237,8 @@
       "t": "In der vollständigen Version können Sie eine Datei anhängen und dazu Fragen stellen oder häufig verwendete Dokumente in einer wiederverwendbaren Sammlung zusammenfassen und darin suchen. In unserem Test erhielt ein Teleskopbild, das über dem Prompt angehängt wurde, eine Galeriebezeichnung und eine Tabelle. Unter Settings ist auch Import Chats aufgeführt, dazu ein Dateimanager für hochgeladene Dateien."
     },
     "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "3c03a36d2380",
-      "t": "**Der Vorteil:** Inline-Zitate führen zurück zur entsprechenden Stelle in der Quelle, damit Sie Antworten überprüfen können."
+      "h": "33b78a977ef8",
+      "t": "**Der Haken:** Bei langen Dateien kann die Suche relevante Passagen übersehen. Um das gesamte Dokument zu senden, müssen Sie Preload files aktivieren. Außerdem muss der vollständige Text in den Speicher des Modells passen."
     },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
@@ -684,17 +684,13 @@
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
     },
-    "rev:open-webui:story:documents.b[4].t[0]": {
-      "h": "33b78a977ef8",
-      "t": "**Der Haken:** Bei langen Dateien kann die Suche relevante Passagen übersehen. Um das gesamte Dokument zu senden, müssen Sie Preload files aktivieren. Außerdem muss der vollständige Text in den Speicher des Modells passen."
+    "rev:open-webui:story:documents.b[2].t[0]": {
+      "h": "3c03a36d2380",
+      "t": "**Der Vorteil:** Inline-Zitate führen zurück zur entsprechenden Stelle in der Quelle, damit Sie Antworten überprüfen können."
     },
-    "rev:open-webui:story:documents.b[2].img[0].alt": {
-      "h": "07b99d73284e",
-      "t": "Open WebUI-Chat mit einem James-Webb-Teleskopbild, das über dem Prompt angehängt ist, und der Antwort des Modells mit der Galeriebezeichnung darunter"
-    },
-    "rev:open-webui:story:documents.b[2].img[0].detail": {
-      "h": "7ad67173c95b",
-      "t": "über dem Prompt"
+    "rev:open-webui:win.alt": {
+      "h": "f12fc7585d69",
+      "t": "Open WebUI mit einem Teleskopbild, das an einen Chat angehängt ist, und der vom Modell vorgeschlagenen Galeriebezeichnung"
     }
   }
 }

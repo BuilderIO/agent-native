@@ -81,8 +81,8 @@
       "t": "**É arriscado enviar um desenho de volta para um escritório que usa AutoCAD.** Mesmo desenhos que pareciam corretos voltaram com alterações."
     },
     "rev:cadcraft:win.alt": {
-      "h": "0f927c5b575b",
-      "t": "Nossa placa de teste no CADCraft, com o círculo à esquerda selecionado e Properties mostrando raio de 49 e diâmetro de 98"
+      "h": "08b01e2a4e94",
+      "t": "Linhas diagonais ciano preenchem o painel traseiro Jubilee no CADCraft, deixando os furos e ranhuras livres"
     },
     "rev:cadcraft:slides[0].alt": {
       "h": "76be905536fe",
@@ -225,12 +225,8 @@
       "t": "**Você pode organizar furos repetidos, alterar o espaçamento e marcar o material ao redor deles.** O CADCraft permite ajustar o encaixe em centros e interseções. Você também pode mudar o espaçamento ou a quantidade em um padrão de grade ou circular."
     },
     "rev:cadcraft:story:draft-a-panel.b[1].t[0]": {
-      "h": "7c9d73e397b0",
-      "t": "Nossa hachura deixou os furos livres e permaneceu editável depois que reabrimos o DXF. O padrão foi impresso em preto no PDF, mas o CADCraft não consegue importar os estilos de plotagem binários do AutoCAD para espessuras de linha."
-    },
-    "rev:cadcraft:story:draft-a-panel.b[2].t[0]": {
-      "h": "7340baa51d6b",
-      "t": "Para um detalhe em outra escala, coloque uma vista escalada na folha e deixe a peça em tamanho real."
+      "h": "7b30debfcf44",
+      "t": "A hachura ciano deixou os furos livres e permaneceu editável quando reabrimos o DXF. Ela foi impressa em preto no PDF monocromático, embora o CADCraft não consiga importar os estilos de plotagem binários do AutoCAD para espessuras de linha."
     },
     "rev:cadcraft:story:check-a-hole.heading": {
       "h": "e1caf5850297",
@@ -241,12 +237,8 @@
       "t": "**Selecione o círculo para ler seu diâmetro.** Propriedades mostra o raio e o diâmetro."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a277d78ee4d2",
-      "t": "O furo esquerdo mede 98 unidades de desenho. Isso significa 98 mm apenas se o desenho usar milímetros."
-    },
-    "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
-      "h": "7b3962586c36",
-      "t": "O círculo à esquerda em uma placa com duas aberturas, selecionado no CADCraft, com Diameter 98.0000 e Radius 49 em Properties"
+      "h": "a6c2228c0abf",
+      "t": "Em uma placa separada com duas aberturas de ventilação, o furo esquerdo mediu 98 unidades de desenho. Isso significa 98 mm apenas se o desenho usar milímetros."
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
@@ -519,6 +511,30 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "Agora, a seção no LibreCAD mostra 47, com ombros inclinados onde antes o degrau era reto"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[3].t[0]": {
+      "h": "7340baa51d6b",
+      "t": "Para um detalhe em outra escala, coloque uma vista escalada na folha e deixe a peça em tamanho real."
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[1]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[2].img[0].alt": {
+      "h": "08b01e2a4e94",
+      "t": "Linhas diagonais ciano preenchem o painel traseiro Jubilee no CADCraft, deixando os furos e ranhuras livres"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[0]": {
+      "h": "bf6a4e981522",
+      "t": "Painel traseiro Jubilee de Joshua Vasquez"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[3]": {
+      "h": "75d0c45c6c13",
+      "t": "). Adicionamos a hachura."
     }
   }
 }

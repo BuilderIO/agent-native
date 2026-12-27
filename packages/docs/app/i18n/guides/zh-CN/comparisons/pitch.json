@@ -109,12 +109,12 @@
       "t": "DeckCraft 是一款可免费使用的编辑器，适合处理现有 PowerPoint 演示文稿。Get 安装的版本**无法使用电脑上的字体**，因此请仔细检查公司模板。"
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
-      "h": "c0a95797c71f",
-      "t": "DeckCraft 打开了一份旅行幻灯片，左侧有缩略图，中间是标题页。"
-    },
-    "alt:pitch:app:deckcraft.slides[1].alt": {
       "h": "781b4750a7c8",
       "t": "DeckCraft 里一张 NASA 幻灯片上选中了一个文本框。"
+    },
+    "alt:pitch:app:deckcraft.slides[1].alt": {
+      "h": "c0a95797c71f",
+      "t": "DeckCraft 打开了一份旅行幻灯片，左侧有缩略图，中间是标题页。"
     },
     "alt:pitch:app:deckcraft.rev.good[0]": {
       "h": "22c692b399f9",
@@ -337,8 +337,8 @@
       "t": "你的 Pitch 演示文稿能打开吗？"
     },
     "alt:pitch:compat.body": {
-      "h": "0b712c523289",
-      "t": "**请在 Pitch 中保留原稿。** 付费版 Pitch 可以导出 PowerPoint 文件供 DeckCraft 使用，但我们没有测试这种转换。\n\n动画需要重新制作，上传的视频也需要替换，因为它们会变成静态图片。Open Slide 无法导入导出的演示文稿。"
+      "h": "d5d592e5bc46",
+      "t": "**导出的 PowerPoint 副本未经测试。** 付费的 Pitch 套餐可以为 DeckCraft 导出 PowerPoint 文件，但我们没有测试这一转移。\n\n**动画和上传的视频在导出后无法保留。** 视频会变成静态图片，Open Slide 也无法导入导出的演示文稿。"
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",

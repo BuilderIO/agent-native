@@ -229,8 +229,8 @@
       "t": "**Las importaciones SQL pueden eliminar vistas sin avisar.** Las tablas pueden llegar mientras que la vista, una consulta guardada, falta (como ocurrió con nuestro archivo PostgreSQL; un usuario de SQLite informó del mismo problema)."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
-      "h": "71411677e724",
-      "t": "Una persona informó de errores de MySQL después de empezar con un archivo DBML. Pruebe el SQL en una base de datos vacía y compruebe los tipos de columna, los valores predeterminados y los índices antes de usarlo con datos reales."
+      "h": "dec27a92c91f",
+      "t": "Una persona informó de errores de MySQL después de empezar con un archivo DBML. Probar el SQL primero en una base de datos vacía los muestra sin tocar datos reales."
     },
     "rev:drawdb:story:sql.credit[0]": {
       "h": "ff360e203514",

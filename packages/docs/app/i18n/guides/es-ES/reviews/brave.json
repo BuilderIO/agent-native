@@ -29,8 +29,8 @@
       "t": "**Los grupos de pestañas de Brave pueden parecerse mucho a los de Chrome.** Al igual que en Chrome, puedes ponerle un nombre a un grupo, mover las pestañas a una barra lateral o colocar dos páginas una junto a la otra."
     },
     "rev:brave:result": {
-      "h": "d9b705a72b16",
-      "t": "Brave afirma que puedes instalar extensiones desde Chrome Web Store. Prueba las que usas habitualmente antes de trasladar toda tu configuración."
+      "h": "5a26d8657cfa",
+      "t": "Brave afirma que puedes instalar extensiones desde Chrome Web Store."
     },
     "rev:brave:snag": {
       "h": "2297df2ec097",
@@ -85,8 +85,8 @@
       "t": "**Algunos sitios pueden pedirte comprobaciones adicionales.** Una persona dice que sitios que antes se abrían directamente ahora le piden que demuestre que es humana."
     },
     "rev:brave:v.bad[2]": {
-      "h": "0e63101752b2",
-      "t": "**Tu cuenta de Google no sincronizará los dos navegadores.** Comprueba que puedes iniciar sesión en los sitios de trabajo antes de usar Brave como navegador principal."
+      "h": "2f36037dbd38",
+      "t": "**Tu cuenta de Google no mantendrá los dos navegadores sincronizados.** Las contraseñas y las pestañas no se mueven a través de ella."
     },
     "rev:brave:v.bad[3]": {
       "h": "c0305b399838",
@@ -225,8 +225,8 @@
       "t": "Puede que sigas viendo anuncios en la página de inicio de Brave."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "24924880501c",
-      "t": "Brave con el panel de Shields abierto sobre la página local de Larkhollow Journal, donde se muestra que Shields está activado y que se han bloqueado 0 rastreadores, anuncios y otros elementos"
+      "h": "8d8b2c6a7a82",
+      "t": "Brave con el panel Shields abierto sobre una página local de horarios, mostrando Shields activo, 5 rastreadores, anuncios y más bloqueados, y las opciones avanzadas expandidas"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",

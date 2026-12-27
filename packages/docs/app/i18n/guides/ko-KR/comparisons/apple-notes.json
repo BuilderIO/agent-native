@@ -65,8 +65,8 @@
       "t": "다른 앱을 시험하고도 돌아올 수 있나요?"
     },
     "alt:apple-notes:orig.rev.qa[0].a": {
-      "h": "4cc563b83bad",
-      "t": "**다른 앱을 사용해 보는 동안 원본을 보관하세요.** Mac의 Apple Notes에서는 하위 폴더를 포함해 Markdown 파일 폴더를 가져올 수 있으므로, 사본을 삭제하기 전에 모두 제대로 들어왔는지 확인하세요."
+      "h": "ccba376d2f5e",
+      "t": "**그렇다. 폴더를 가져오면 하위 폴더도 함께 돌아온다.** Mac의 Apple Notes는 Markdown 파일 폴더를 하위 폴더와 함께 가져오므로, 다른 앱을 시도하는 동안에도 원본은 그대로 남아 있다."
     },
     "alt:apple-notes:orig.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -109,8 +109,8 @@
       "t": "제 Apple Notes를 AFFiNE으로 가져갈 수 있나요?"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "828a8eabd8cb",
-      "t": "**원본은 Apple Notes에 보관하세요.** Mac에서 메모를 하나씩 Markdown으로 저장할 수 있지만, 테스트한 메모 중 양방향으로 온전히 옮겨진 것은 없었습니다.\n\n한 번은 AFFiNE에서 문서가 전혀 만들어지지 않았습니다. 더 많이 옮기기 전에 메모 몇 개로 먼저 시도해 보세요."
+      "h": "f5189992bf28",
+      "t": "**저희 노트 중 어느 것도 양방향으로 온전하게 넘어오지 않았다.** Mac에서는 노트를 하나씩 Markdown으로 저장할 수 있다.\n\n한 경우에는 AFFiNE이 문서를 아예 만들지 않았다."
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -265,8 +265,8 @@
       "t": "Apple Notes를 함께 가져갈 수 있나요?"
     },
     "alt:apple-notes:compat.body": {
-      "h": "fe2038677666",
-      "t": "**원본은 Apple Notes에 두세요.** 나머지를 옮기기 전에 사본 한두 개에서 텍스트, 목록, 그림을 비교하세요."
+      "h": "da89ac314d3c",
+      "t": "**옮긴 복사본에서는 텍스트, 목록, 사진이 손실됐다.** Apple Notes의 원본은 그대로 남아 있다."
     },
     "alt:apple-notes:compat.evidence": {
       "h": "5153565476aa",

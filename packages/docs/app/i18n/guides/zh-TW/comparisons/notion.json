@@ -381,8 +381,8 @@
       "t": "日期和圖片會怎麼處理？"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.body": {
-      "h": "bc6021549218",
-      "t": "**移動行事曆前，先確認截止日期。**在美國太平洋時間下，AppFlowy 把 3 月 4 日的貸款讀成 3 月 3 日，匯出時也保留了這個日期。\n\n**請保留圖片檔案。**存放在 Markdown 頁面旁的圖片一直顯示「Loading image…」，直到我們提供完整路徑才出現。"
+      "h": "c30cb46c5e57",
+      "t": "**AppFlowy 將 3 月 4 日的貸款讀成了美國太平洋時間的 3 月 3 日，並在匯出時保留了該日期。**\n\n**Markdown 頁面旁的圖片在提供完整檔案路徑之前，一直停留在「Loading image…」狀態。**"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",

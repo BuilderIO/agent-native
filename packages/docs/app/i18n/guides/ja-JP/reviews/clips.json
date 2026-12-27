@@ -117,8 +117,8 @@
       "t": "Loom の動画を Agent-Native Clips に移せますか？"
     },
     "rev:clips:compat.body": {
-      "h": "d77a8b4b1544",
-      "t": "Clips が MP4 をストレージにコピーせず、埋め込み表示しかできない場合は、**元の動画を Loom に残してください。**"
+      "h": "600e86d2c324",
+      "t": "**Clips は MP4 をストレージにコピーせずに Loom 動画を埋め込むことができる。**"
     },
     "rev:clips:compat.evidence": {
       "h": "f7f318181c2e",
@@ -129,8 +129,8 @@
       "t": "取り込む内容"
     },
     "rev:clips:compat.table.takeaway": {
-      "h": "8156762732b0",
-      "t": "Loom から取り込んだリンクが、MP4 をストレージにコピーしたものか、プレーヤーを埋め込んだだけかを確認してから、Loom 側の動画を削除してください。"
+      "h": "862c3c7cd180",
+      "t": "**インポートした Loom リンクは MP4 をストレージにコピーせず、プレーヤーだけを埋め込むことがある。**"
     },
     "rev:clips:compat.table.caption": {
       "h": "78a3cd0193e2",
@@ -219,10 +219,6 @@
     "rev:clips:story:comments.b[1].t[0]": {
       "h": "9eddce7efb28",
       "t": "タイムライン上のマーカーでコメントの位置がわかり、それぞれを解決済みにできます。コメントの追加は自分たちでは試していません。"
-    },
-    "rev:clips:story:comments.b[2].img[0].alt": {
-      "h": "45fe5ce1736e",
-      "t": "Agent-Native Clips で再生中のチェックアウト手順動画。動画の下にチャプター一覧、横に 2 件のコメントが表示されています"
     },
     "rev:clips:qa[0][0]": {
       "h": "8e912913775e",

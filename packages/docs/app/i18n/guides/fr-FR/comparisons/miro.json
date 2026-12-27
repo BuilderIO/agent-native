@@ -133,12 +133,12 @@
       "t": "Excalidraw est un tableau blanc gratuit pour dessiner avec des invités. Ils peuvent **rejoindre avec un lien sans créer de compte**."
     },
     "alt:miro:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lancement dans Excalidraw. La boîte Build est déplacée vers la droite puis ramenée, et ses flèches restent attachées."
+      "h": "b73d1aee06a2",
+      "t": "Un organigramme d’accès par lien partagé dans Excalidraw. Le losange Has access? est tiré vers le bas avec ses trois flèches liées qui suivent, puis l’action est annulée pour revenir au point de départ."
     },
     "alt:miro:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lancement dans Excalidraw. La boîte Build est déplacée vers la droite puis ramenée, et ses flèches restent attachées."
+      "h": "b73d1aee06a2",
+      "t": "Un organigramme d’accès par lien partagé dans Excalidraw. Le losange Has access? est tiré vers le bas avec ses trois flèches liées qui suivent, puis l’action est annulée pour revenir au point de départ."
     },
     "alt:miro:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -353,16 +353,16 @@
       "t": "Puis-je continuer à modifier un tableau Miro si je change d'outil ?"
     },
     "alt:miro:compat.body": {
-      "h": "2724d92c9035",
-      "t": "**Enregistrez une copie du tableau terminé pour le partager**, puis recommencez le dessin en direct dans le nouvel outil."
+      "h": "a84369702ccb",
+      "t": "**Les tableaux Miro entiers ne sont pas transférables comme fichiers modifiables.** Ni Excalidraw ni Mermaid Live Editor n’importe un tableau Miro, donc les nouveaux dessins en direct y repartent de zéro."
     },
     "alt:miro:compat.evidence": {
       "h": "95d2e04f236c",
       "t": "Les plans d'Excalidraw pour les outils de migration"
     },
     "alt:miro:compat.table.takeaway": {
-      "h": "5c1f59f0a80a",
-      "t": "Conservez l’original dans Miro tant que votre équipe le modifie encore. Aucune des deux alternatives ne liste de moyen d’importer un tableau Miro entier."
+      "h": "bd3fce736b47",
+      "t": "**Aucune des deux alternatives n’importe un tableau Miro entier.** Seuls les organigrammes Mermaid (.mmd) passent comme diagrammes modifiables."
     },
     "alt:miro:compat.table.caption": {
       "h": "e180eaf4bf65",

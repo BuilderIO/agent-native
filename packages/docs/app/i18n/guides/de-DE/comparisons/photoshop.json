@@ -605,8 +605,8 @@
       "t": "Wie viel Arbeit bleibt nach dem Entfernen eines großen Objekts?"
     },
     "orig:photoshop:st:compositor-removing-objects.body": {
-      "h": "8b5ce7ca9384",
-      "t": "**Sehen Sie sich den Hügel hinter dem Bus an.** Die Wüste in Photoshop wirkt größtenteils glaubwürdig. Compositor schnitt den Hügel scharf ab und verwischte den Himmel. PhotoCraft wiederholte Felsstrukturen und ließ eine Kontur zurück, die noch bereinigt werden muss. Kleine helle Sterne vor einem weichen Hintergrund wurden in allen drei Mac-Apps sauber entfernt."
+      "h": "6b345e7be323",
+      "t": "**Der Hang hinter dem Bus verriet die Bearbeitung** in beiden kostenlosen Apps. Compositor schnitt den Hügel scharf ab und verschmierte den Himmel, während PhotoCraft Felspartien wiederholte und einen Umriss hinterließ.\n\nPhotoshops Wüste sah größtenteils glaubwürdig aus. Alle drei Mac-Apps entfernten kleine helle Sterne vor einem weichen Hintergrund sauber."
     },
     "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
       "h": "04a1b65e6e11",

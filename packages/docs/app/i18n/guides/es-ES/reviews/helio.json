@@ -459,10 +459,6 @@
     "rev:helio:cred[1].text": {
       "h": "0022098b395c",
       "t": "Grabación de pantalla original de Helio 3.18 en Ubuntu 24.04 con un proyecto MIDI inventado de tres pistas llamado Morning Tune."
-    },
-    "rev:helio:story:scales.clip.alt": {
-      "h": "f27ea9599673",
-      "t": "En Morning Tune, elegir C Phrygian cambia las filas resaltadas en el piano roll de Helio. Apply cierra el diálogo y Undo restaura C Ionian."
     }
   }
 }

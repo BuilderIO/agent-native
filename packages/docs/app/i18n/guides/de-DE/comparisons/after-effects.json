@@ -117,16 +117,12 @@
       "t": "**Die Entwickler von EffectCraft bezeichnen die App als Alpha und empfehlen sie noch nicht für bezahlte Kundenprojekte.** Sie kann keine After-Effects-Plug-ins ausführen und keine .ffx-Vorgaben laden. Ein Look, der auf einem kostenpflichtigen Plug-in oder Vorgabenpaket basiert, muss daher neu erstellt werden. Für lange Renderings wird außerdem viel Speicher benötigt."
     },
     "alt:after-effects:app:effectcraft.slides[0].alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft mit eigenem Intro-Titel. Wenn Sie den Abspielkopf nach vorne ziehen, erscheinen die Buchstaben, Ringe und der Slogan. Ziehen Sie ihn zurück, sehen Sie, wie sie weiterhin eingeblendet werden."
-    },
-    "alt:after-effects:app:effectcraft.slides[0].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft mit eigenem Intro-Titel. Wenn Sie den Abspielkopf nach vorne ziehen, erscheinen die Buchstaben, Ringe und der Slogan. Ziehen Sie ihn zurück, sehen Sie, wie sie weiterhin eingeblendet werden."
-    },
-    "alt:after-effects:app:effectcraft.slides[1].alt": {
       "h": "93de3a771f7d",
       "t": "EffectCraft zeigt die Animation Signal Sweep. Unter der Zeitleiste sind das Geschwindigkeitsdiagramm und die Geschwindigkeitsgriffe geöffnet"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft mit eigenem Intro-Titel. Wenn Sie den Abspielkopf nach vorne ziehen, erscheinen die Buchstaben, Ringe und der Slogan. Ziehen Sie ihn zurück, sehen Sie, wie sie weiterhin eingeblendet werden."
     },
     "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "95daf58e058b",
@@ -643,6 +639,14 @@
     "cmp:after-effects:trial.gn[EffectCraft]": {
       "h": "cbd5adbac5c6",
       "t": "Diese Geschwindigkeitsbewertung vergleicht nur After Effects und EffectCraft. HyperFrames war in diesem Test nicht dabei."
+    },
+    "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft mit eigenem Intro-Titel. Wenn Sie den Abspielkopf nach vorne ziehen, erscheinen die Buchstaben, Ringe und der Slogan. Ziehen Sie ihn zurück, sehen Sie, wie sie weiterhin eingeblendet werden."
+    },
+    "alt:after-effects:app:effectcraft.slides[0].caption": {
+      "h": "af17052bd769",
+      "t": "Der Speed-Graph ist unter der Timeline geöffnet."
     }
   }
 }

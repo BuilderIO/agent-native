@@ -605,8 +605,8 @@
       "t": "큰 개체를 지운 뒤 얼마나 손봐야 하나요?"
     },
     "orig:photoshop:st:compositor-removing-objects.body": {
-      "h": "8b5ce7ca9384",
-      "t": "**버스 뒤쪽 언덕을 살펴보세요.** Photoshop의 사막은 대체로 자연스러워 보입니다. Compositor는 언덕을 날카롭게 잘라냈고 하늘을 뭉갰습니다. PhotoCraft는 바위 패턴을 반복하고 정리해야 할 윤곽선을 남겼습니다. 부드러운 배경 위의 작고 밝은 별은 세 Mac 앱 모두 깔끔하게 처리했습니다."
+      "h": "6b345e7be323",
+      "t": "**버스 뒤편 언덕이 두 무료 앱 모두에서 편집 흔적을 드러냈다**. Compositor는 언덕을 날카롭게 잘라내고 하늘을 뭉개 버렸고, PhotoCraft는 바위 조각을 반복해서 붙이고 윤곽선을 남겼다.\n\nPhotoshop의 사막은 대체로 그럴듯해 보였다. 세 Mac 앱 모두 부드러운 배경에서는 작은 밝은 별을 깨끗하게 지웠다."
     },
     "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
       "h": "04a1b65e6e11",

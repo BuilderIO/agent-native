@@ -37,8 +37,8 @@
       "t": "Le plan est pratique pour passer d’une section à l’autre dans un long chapitre. Pour une seule page, vous préférerez peut-être l’affichage plus simple de Typora."
     },
     "rev:zettlr:snag": {
-      "h": "2c1e9bc09201",
-      "t": "Vérifiez une page contenant un tableau complexe avant de déplacer tout un dossier. Zettlr peut conserver le fichier intact tout en le rendant difficile à lire."
+      "h": "4606918779a2",
+      "t": "Zettlr peut laisser intact le fichier d’un tableau compliqué tout en le rendant difficile à lire."
     },
     "rev:zettlr:comparison": {
       "h": "5697d03daef4",
@@ -133,8 +133,8 @@
       "t": "Zettlr peut-il ouvrir mes fichiers Typora ?"
     },
     "rev:zettlr:compat.body": {
-      "h": "c417056ca4d5",
-      "t": "**Vérifiez vos images, tableaux, formules et diagrammes avant de changer d’application.** Sous Linux, Zettlr a affiché certains tableaux en texte brut et, dans un fichier, un diagramme était également absent ou superposé à celui d’à côté.\n\nAucune des deux applications ne synchronise vos fichiers automatiquement. Gardez donc votre dossier dans Dropbox ou iCloud si vous utilisez deux ordinateurs."
+      "h": "4c79e11a358a",
+      "t": "Sur Linux, Zettlr affichait certains tableaux sous forme de texte brut, et dans un fichier, un diagramme était également absent ou dessiné par-dessus son voisin.\n\nAucune des deux applications ne se synchronise seule, alors gardez votre dossier dans Dropbox ou iCloud si vous utilisez deux ordinateurs."
     },
     "rev:zettlr:compat.evidence": {
       "h": "5f308f9e2c37",
@@ -205,8 +205,8 @@
       "t": "Puis-je lier et rechercher mes notes dans Zettlr ?"
     },
     "rev:zettlr:story:notes-in-zettlr.body": {
-      "h": "a51495d2f67c",
-      "t": "**Oui, et cela convient aux notes qui se renvoient les unes aux autres.** Une recherche couvre tout un dossier et affiche les mots autour de chaque résultat.\n\nTypora peut aussi rechercher dans un dossier. Zettlr ajoute des tags, une liste de notes associées et des liens écrits sous la forme [[note name]], avec une carte des liens entre les notes. Vous pouvez également ouvrir un dossier Obsidian.\n\n**Vérifiez les noms liés lors de l’exportation.** Par défaut, Zettlr les supprime complètement. Une phrase qui utilise le nom d’une note peut donc se retrouver avec un trou.\n\n“Unlink internal links” supprime uniquement les crochets. Nous ne l’avons pas essayé.\n\n**Fermez un fichier avant de le modifier ailleurs.** Si vous modifiez un fichier dans un autre programme alors qu’il est ouvert dans Zettlr (Linux), l’ancien texte reste affiché jusqu’à sa réouverture. Une personne indique aussi que Zettlr « plante tout le temps » dans ce cas."
+      "h": "b1a9774812ff",
+      "t": "**Oui, et cela convient aux notes qui se réfèrent les unes aux autres.** Une seule recherche couvre tout un dossier et affiche les mots autour de chaque occurrence.\n\nTypora recherche aussi dans un dossier. Zettlr ajoute des étiquettes, une liste de notes liées et des liens écrits sous la forme [[note name]], avec une carte des connexions entre les notes, et vous pouvez aussi ouvrir un dossier Obsidian.\n\n**L’export supprime les noms de notes liées par défaut.** Une phrase qui utilise le nom d’une note peut se retrouver avec un trou.\n\n« Unlink internal links » ne supprime que les crochets. Nous ne l’avons pas essayé.\n\n**Fermez un fichier avant de le modifier ailleurs.** Modifier un fichier dans un autre programme alors qu’il est ouvert dans Zettlr (Linux) laisse l’ancien texte à l’écran jusqu’à sa réouverture, et une personne affirme que Zettlr « plante toujours » lorsque cela se produit."
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
       "h": "7aa92377f0e7",
@@ -265,8 +265,8 @@
       "t": "Que dois-je configurer avant de commencer un long brouillon ?"
     },
     "rev:zettlr:story:learning-zettlr.body": {
-      "h": "311a1c02edcc",
-      "t": "**Activez d'abord l'enregistrement automatique.** Il est désactivé au départ, et sous Linux, nous avons perdu deux fois une phrase nouvellement écrite en forçant la fermeture de Zettlr.\n\nIl n'a pas planté de lui-même pendant nos tests. Un utilisateur sur Mac a signalé neuf plantages dans les versions 4.7 et 4.8, dont certains dans les 15 minutes suivant l'ouverture de l'application.\n\nLes deux derniers, en octobre 2026, sont survenus pendant l'écriture d'un chapitre comportant environ 300 images. Ce signalement est toujours ouvert.\n\n**Essayez un chapitre dans le format que vous allez soumettre.** Une page web, un document Word ou un PDF simple ne nécessite aucun logiciel supplémentaire.\n\nPour un PDF mis en page comme un article imprimé, il vous faudra généralement un programme gratuit appelé LaTeX."
+      "h": "fcc1e5216650",
+      "t": "**Activez d’abord la sauvegarde automatique.** Elle est désactivée au départ, et deux fois sous Linux, nous avons perdu une nouvelle phrase lorsque nous avons forcé Zettlr à quitter.\n\nIl n’a pas planté de lui-même pendant notre utilisation. Un utilisateur Mac a signalé neuf plantages dans les versions 4.7 et 4.8, dont certains dans les 15 minutes suivant l’ouverture de l’application.\n\nLes deux derniers, en octobre 2026, sont survenus pendant la rédaction d’un chapitre comportant environ 300 images. Ce rapport est toujours ouvert.\n\nUne page web, un document Word ou un PDF simple ne nécessite aucun logiciel supplémentaire.\n\nPour un PDF mis en page comme un article imprimé, vous aurez généralement besoin d’un programme gratuit appelé LaTeX."
     },
     "rev:zettlr:story:learning-zettlr.img[0].alt": {
       "h": "73aebc2b5b4d",

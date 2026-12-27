@@ -605,8 +605,8 @@
       "t": "移除大型物件後還要花多少工夫？"
     },
     "orig:photoshop:st:compositor-removing-objects.body": {
-      "h": "8b5ce7ca9384",
-      "t": "**看看巴士後方的山坡。**Photoshop 中的沙漠大致看起來自然。Compositor 把山坡切得很生硬，天空也變得模糊。PhotoCraft 重複了岩石紋理，還留下需要清理的輪廓。三款 Mac 應用程式都能乾淨地移除柔和背景上的小亮星。"
+      "h": "6b345e7be323",
+      "t": "**公車後方的山坡洩露了編輯痕跡**，在兩款免費應用程式中都看得出來。Compositor 把山坡切得界線分明，還把天空抹糊了；PhotoCraft 則重複出現了岩石斑塊，並留下輪廓。\n\nPhotoshop 處理的沙漠看起來大多可信。三款 Mac 應用程式都能在柔和背景下乾淨移除小型明亮的星點。"
     },
     "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
       "h": "04a1b65e6e11",

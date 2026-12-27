@@ -313,8 +313,8 @@
       "t": "Kann Syncthing Ihre Sicherung ersetzen?"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].a": {
-      "h": "f8223b73e2cc",
-      "t": "**Nein, und ein Fehler kann sich verbreiten: Eine Löschung kann auch auf Ihren anderen Geräten erfolgen.** Eine Wiederherstellung wie bei Dropbox mit 30 Tagen gibt es erst, wenn Sie die Dateiversionierung für jeden Ordner aktivieren. Erstellen Sie zusätzlich ein separates Backup."
+      "h": "4d7d9b0f35d5",
+      "t": "**Nein, eine Löschung kann sich auf deine anderen Geräte ausbreiten.** Syncthing speichert frühere Kopien nur, wenn du die Versionierung für diesen Ordner auf dem empfangenden Gerät aktivierst."
     },
     "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
       "h": "ae2fabfc9216",
@@ -421,16 +421,16 @@
       "t": "Kann ich meine Dateien zu Nextcloud, Syncthing oder Google Drive verschieben?"
     },
     "alt:dropbox:compat.body": {
-      "h": "b9e00950ad01",
-      "t": "**Probieren Sie einen Ordner eine Woche aus, bevor Sie irgendetwas kündigen.** Wenn Sie aus Nextcloud per Link teilen, setzen Sie ein Passwort und ein Enddatum."
+      "h": "ad62a165e2bf",
+      "t": "**Nextcloud lässt dich den Zugriff auf einen geteilten Link begrenzen** mit einem Passwort und einem Ablaufdatum."
     },
     "alt:dropbox:compat.evidence": {
       "h": "78f21850f4d6",
       "t": "Nextcloud zu öffentlichen Link-Freigaben"
     },
     "alt:dropbox:compat.table.takeaway": {
-      "h": "65db4efde8b5",
-      "t": "**Keiner davon ersetzt ein separates Backup.** Richten Sie es also am selben Tag ein, an dem Sie umziehen."
+      "h": "b1ce6add9b7e",
+      "t": "**Das Synchronisieren eines Ordners gibt dir kein separates Backup.** Löschungen können sich auf andere Geräte ausbreiten."
     },
     "alt:dropbox:compat.table.col[0]": {
       "h": "58854684dff0",
@@ -781,8 +781,8 @@
       "t": "Was passiert in Syncthing, wenn ich dieselbe Datei auf zwei Geräten bearbeite?"
     },
     "cmp:dropbox:qa[6][1]": {
-      "h": "6850833b03e4",
-      "t": "Syncthing behält beide Kopien und setzt „sync-conflict“ in einen Dateinamen. Vergleichen Sie die beiden und entscheiden Sie, welche Änderungen behalten werden."
+      "h": "495901feaf7f",
+      "t": "**Syncthing behält beide Kopien** und fügt „sync-conflict“ in einen Dateinamen ein. Es überlässt dir die Entscheidung, welche Änderungen du behältst."
     },
     "cmp:dropbox:qa[6][2]": {
       "h": "116868e8f436",
@@ -793,8 +793,8 @@
       "t": "Wie wechsle ich zu Syncthing?"
     },
     "cmp:dropbox:qa[7][1]": {
-      "h": "9914fdbe6184",
-      "t": "Probieren Sie zuerst einen Ordner aus. Machen Sie ihn offline verfügbar, kopieren Sie ihn aus Ihrem Dropbox-Ordner heraus, teilen Sie diese Kopie mit Syncthing zwischen zwei Computern und nutzen Sie ihn eine Woche, bevor Sie irgendetwas kündigen. Um stattdessen zu Nextcloud zu wechseln, legen Sie eine Kopie in einen Ordner auf Ihrem Server und teilen Sie von dort."
+      "h": "bd7309022de4",
+      "t": "**Stelle den Dropbox-Ordner offline verfügbar**, kopiere ihn dann außerhalb von Dropbox. Teile diese Kopie über Syncthing und nimm sie auf dem anderen Computer an.\n\nLege für Nextcloud eine Kopie in einen Ordner auf deinem Server und teile sie von dort."
     },
     "cmp:dropbox:qa[7][2]": {
       "h": "e660a749f026",

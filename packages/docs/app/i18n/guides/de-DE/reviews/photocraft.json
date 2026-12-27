@@ -96,22 +96,6 @@
       "h": "0d9b4467aa8f",
       "t": "Eine erfundene Hafenszene in PhotoCraft mit einer Einstellungsebene für Helligkeit und Kontrast. Wenn Sie den Wert für Helligkeit von 0 auf 64 ziehen, wird das Bild heller. Ziehen Sie ihn wieder auf 0, erscheint der Ausgangszustand."
     },
-    "rev:photocraft:slides[1].alt": {
-      "h": "71c70eb396e8",
-      "t": "Schleifen mit sichtbaren Ecken über einer glatten Welle in PhotoCraft"
-    },
-    "rev:photocraft:slides[2].alt": {
-      "h": "06dad348b9e9",
-      "t": "Eine Eule, deren Hintergrund in PhotoCraft größtenteils noch sichtbar ist"
-    },
-    "rev:photocraft:slides[3].alt": {
-      "h": "315eff785501",
-      "t": "Eine Blattform in einer erfundenen Tuschezeichnung in PhotoCraft ausfüllen."
-    },
-    "rev:photocraft:slides[3].clip.alt": {
-      "h": "315eff785501",
-      "t": "Eine Blattform in einer erfundenen Tuschezeichnung in PhotoCraft ausfüllen."
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "Ein geschichtetes Weltraumplakat in PhotoCraft mit sichtbarem Ebenenbedienfeld"
@@ -121,12 +105,12 @@
       "t": "Dasselbe geschichtete Weltraumplakat in Photoshop"
     },
     "rev:photocraft:ps[0].alt": {
-      "h": "71c70eb396e8",
-      "t": "Schleifen mit sichtbaren Ecken über einer glatten Welle in PhotoCraft"
+      "h": "cde75b703f3f",
+      "t": "PhotoCraft behielt nach einem Klick viel vom Hintergrund rund um die Eule"
     },
     "rev:photocraft:ps[1].alt": {
-      "h": "f06e94cf71f2",
-      "t": "Glatte Schleifen über einer weichen Welle in Photoshop"
+      "h": "41b5f4c2f84b",
+      "t": "Photoshop entfernte den Hintergrund rund um die Eule mit einem Klick"
     },
     "rev:photocraft:perf": {
       "h": "562314cf48bf",
@@ -240,22 +224,6 @@
       "h": "9f86671ec5e0",
       "t": "**Große weiche Pinsel lieferten glatte Striche, aber schnelle Kurven mit einem kleinen harten Pinsel wurden eckig.** Wir haben nur eine Maus verwendet."
     },
-    "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
-      "h": "a3deba6c417a",
-      "t": "Ein glatter Strich mit drei Schleifen über einer weichen Welle in Photoshop"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[1].alt": {
-      "h": "893b52e96699",
-      "t": "Dieselben Schleifen mit sichtbaren Ecken über einer ebenso weichen Welle in PhotoCraft"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].alt": {
-      "h": "d41af8499c65",
-      "t": "Nahaufnahme der PhotoCraft-Schleifen aus kurzen geraden Segmenten"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].detail": {
-      "h": "949eb4bfafb9",
-      "t": "in Nahaufnahme"
-    },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
       "t": "Eine Maus oder ein Stift, der mehr Positionen übermittelt, kann gleichmäßigere Kurven zeichnen."
@@ -281,26 +249,10 @@
       "t": " ausprobieren, einen kostenlosen Editor, der fast den gesamten Hintergrund hinter derselben Eule entfernte."
     },
     "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "16c3c03b2ac5",
-      "t": "Eine in Photoshop sauber freigestellte Eule, deren Ebenenmaske im Eigenschaftenfenster angezeigt wird"
+      "h": "69afae2c877d",
+      "t": "Die Eule in PhotoCraft, nachdem ein Rahmen um sie gezogen wurde. Hintergrund ist noch hinter dem Kopf und zwischen den Ohren zu sehen."
     },
     "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "26613805c34c",
-      "t": "ein Klick"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].alt": {
-      "h": "1f98bc2940c9",
-      "t": "Dieselbe Eule in PhotoCraft nach einem Klick, mit dem größten Teil des Hintergrunds noch vorhanden"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].detail": {
-      "h": "26613805c34c",
-      "t": "ein Klick"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].alt": {
-      "h": "69afae2c877d",
-      "t": "Die Eule in PhotoCraft nach dem Ziehen eines Rahmens um sie herum, mit Hintergrundresten hinter dem Kopf und zwischen den Ohren"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].detail": {
       "h": "498b3f19aa47",
       "t": "mit einem Rahmen"
     },
@@ -787,6 +739,14 @@
     "hl:photocraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:photocraft:ps[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:photocraft:ps[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     }
   }
 }

@@ -85,8 +85,8 @@
       "t": "**Guarda un PNG o SVG antes de quedarte sin conexión**, porque el editor no se volvería a cargar sin conexión. No hay opción de PDF y necesitarás el texto DOT para editarlo más adelante."
     },
     "rev:graphviz:v.bad[3]": {
-      "h": "7363071f9e9d",
-      "t": "**Prueba primero una parte de un mapa grande.** Una persona comentó en 2022 que un diagrama grande no se abrió en el editor web."
+      "h": "7e39f6df81ed",
+      "t": "**Los mapas muy grandes pueden fallar en el navegador.** Una persona informó en 2022 de que un diagrama grande falló en el editor web."
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -225,8 +225,8 @@
       "t": "Las mismas ciudades en Graphviz Online, separadas para que los círculos no se toquen entre sí"
     },
     "rev:graphviz:story:arrange.b[2].t[0]": {
-      "h": "a943b481d385",
-      "t": "Pruebe varios diseños antes de continuar. Puede cambiar entre ellos sin editar la lista."
+      "h": "3fd358830aad",
+      "t": "Puedes cambiar entre diseños desde el menú Engine sin editar la lista DOT."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
       "h": "08d1a4661784",
@@ -275,10 +275,6 @@
     "rev:graphviz:story:exact.b[0].t[0]": {
       "h": "5994d54ef318",
       "t": "**Elija OmniGraffle si necesita reglas, guías y una escala de dibujo.** Graphviz Online no permite arrastrar las formas para colocarlas, aunque la documentación de Graphviz explica cómo fijarlas con coordenadas en algunos diseños."
-    },
-    "rev:graphviz:story:exact.b[1].img[0].alt": {
-      "h": "2486a80c1d9f",
-      "t": "Una imagen de OmniGraffle de su panel lateral, con las unidades, la escala, la cuadrícula y los ajustes de diseño automático junto a un logotipo"
     },
     "rev:graphviz:story:exact.credit[0]": {
       "h": "c707ee4ecc24",
@@ -583,6 +579,10 @@
     "rev:graphviz:slides[3].clip.alt": {
       "h": "193ca7001e06",
       "t": "Rutas aéreas diseñadas como una red con el motor fdp en Graphviz Online, con el texto DOT a la izquierda y el grafo a la derecha. Arrastrar desplaza toda la red dentro del marco y luego vuelve a donde empezó."
+    },
+    "rev:graphviz:story:exact.clip.alt": {
+      "h": "3d344c28721d",
+      "t": "Una lista inventada de rutas de ferry en Graphviz Online. Elegir circo en el menú Engine vuelve a dibujar el mapa con Harbor en el centro y las demás paradas a su alrededor. El mapa se mueve y se vuelve a colocar, y luego dot devuelve el primer diseño."
     }
   }
 }

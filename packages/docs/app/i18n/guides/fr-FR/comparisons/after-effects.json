@@ -117,16 +117,12 @@
       "t": "**Les créateurs d’EffectCraft le qualifient de version alpha et ne le recommandent pas encore pour les projets clients rémunérés.** L’application ne prend pas en charge les plug-ins After Effects ni les préréglages .ffx : il faut donc recréer les effets conçus avec un plug-in payant ou un pack de préréglages. Les rendus longs demandent aussi beaucoup de mémoire."
     },
     "alt:after-effects:app:effectcraft.slides[0].alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft avec son propre titre d’introduction. En faisant avancer la tête de lecture, les lettres, les anneaux et l’accroche apparaissent. En la ramenant en arrière, on voit qu’ils continuent d’apparaître."
-    },
-    "alt:after-effects:app:effectcraft.slides[0].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft avec son propre titre d’introduction. En faisant avancer la tête de lecture, les lettres, les anneaux et l’accroche apparaissent. En la ramenant en arrière, on voit qu’ils continuent d’apparaître."
-    },
-    "alt:after-effects:app:effectcraft.slides[1].alt": {
       "h": "93de3a771f7d",
       "t": "EffectCraft affichant l’animation Signal Sweep, avec la courbe de vitesse et les poignées de vélocité ouvertes sous la timeline"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft avec son propre titre d’introduction. En faisant avancer la tête de lecture, les lettres, les anneaux et l’accroche apparaissent. En la ramenant en arrière, on voit qu’ils continuent d’apparaître."
     },
     "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "95daf58e058b",
@@ -643,6 +639,14 @@
     "cmp:after-effects:trial.gn[EffectCraft]": {
       "h": "cbd5adbac5c6",
       "t": "Cette note de vitesse compare uniquement After Effects et EffectCraft. HyperFrames ne faisait pas partie de ce test."
+    },
+    "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft avec son propre titre d’introduction. En faisant avancer la tête de lecture, les lettres, les anneaux et l’accroche apparaissent. En la ramenant en arrière, on voit qu’ils continuent d’apparaître."
+    },
+    "alt:after-effects:app:effectcraft.slides[0].caption": {
+      "h": "af17052bd769",
+      "t": "Le graphique Speed ouvert sous la timeline."
     }
   }
 }

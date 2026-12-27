@@ -109,16 +109,12 @@
       "t": "SolidCraft é um modelador gratuito e de código aberto, com **uma linha do tempo das edições que você pode revisitar** no navegador."
     },
     "alt:solidworks:app:solidcraft.slides[0].alt": {
-      "h": "bc379eb6efb9",
-      "t": "Uma placa cinza com um cilindro elevado e dois furos no SolidCraft. Ao arrastar, a vista gira cerca de um terço do caminho ao redor da peça e depois volta à posição inicial."
-    },
-    "alt:solidworks:app:solidcraft.slides[0].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "Uma placa cinza com um cilindro elevado e dois furos no SolidCraft. Ao arrastar, a vista gira cerca de um terço do caminho ao redor da peça e depois volta à posição inicial."
-    },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
       "h": "5fece645ebce",
       "t": "Uma peça no SolidCraft cortada para mostrar o interior, com hachuras nas faces do corte"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].alt": {
+      "h": "bc379eb6efb9",
+      "t": "Uma placa cinza com um cilindro elevado e dois furos no SolidCraft. Ao arrastar, a vista gira cerca de um terço do caminho ao redor da peça e depois volta à posição inicial."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "875e54cc893a",
@@ -461,12 +457,12 @@
       "t": "Detalhe da rosca helicoidal dentro do furo no FreeCAD"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
-      "h": "63fed8b55d21",
-      "t": "O que você deve conferir antes de enviar um desenho para a oficina?"
+      "h": "d662a2760e1c",
+      "t": "Do que um desenho técnico do FreeCAD ainda precisa?"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "87841f775c1f",
-      "t": "Nosso desenho no FreeCAD manteve as quatro vistas e as seis dimensões no PDF. **Confira se o quadro de título tem valores de exemplo para o material e a tolerância** antes de enviar. O nosso ainda precisava das indicações dos furos e da profundidade do rebaixo. Em um suporte separado, verificamos se duas peças se sobrepunham. O crescente azul mostra onde elas colidiriam nessa posição. Não testamos toda a amplitude de movimento."
+      "h": "176e5059e2c5",
+      "t": "**O modelo de desenho do FreeCAD vem com valores provisórios de material e tolerância no bloco de título.** Nosso PDF exportado manteve as quatro vistas e as seis dimensões, mas ainda precisava de indicações de furos e da profundidade do bolso.\n\nO FreeCAD também pode destacar onde duas peças selecionadas se sobrepõem em uma posição fixa, como mostra a meia-lua azul aqui. Não testamos a detecção de colisão em toda a amplitude de movimento."
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
@@ -791,6 +787,14 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Ainda não foi possível testar"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
+      "h": "bc379eb6efb9",
+      "t": "Uma placa cinza com um cilindro elevado e dois furos no SolidCraft. Ao arrastar, a vista gira cerca de um terço do caminho ao redor da peça e depois volta à posição inicial."
+    },
+    "alt:solidworks:app:solidcraft.slides[0].caption": {
+      "h": "05c4669b86cc",
+      "t": "Uma peça cortada aberta para mostrar seu interior."
     }
   }
 }

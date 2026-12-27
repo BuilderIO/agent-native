@@ -81,8 +81,8 @@
       "t": "**Renvoyer un dessin à un bureau AutoCAD comporte des risques.** Même des dessins qui semblaient corrects nous sont revenus avec des modifications."
     },
     "rev:cadcraft:win.alt": {
-      "h": "0f927c5b575b",
-      "t": "Notre plaque test dans CADCraft, avec le cercle de gauche sélectionné et la fenêtre Properties affichant un rayon de 49 et un diamètre de 98"
+      "h": "08b01e2a4e94",
+      "t": "Des lignes diagonales cyan remplissent le panneau arrière Jubilee dans CADCraft, en laissant les trous et les fentes dégagés"
     },
     "rev:cadcraft:slides[0].alt": {
       "h": "76be905536fe",
@@ -225,12 +225,8 @@
       "t": "**Vous pouvez placer des trous répétés, modifier leur espacement et indiquer le matériau autour.** CADCraft permet l’accrochage aux centres et aux intersections. Vous pouvez modifier l’espacement ou le nombre d’éléments dans un motif en grille ou circulaire."
     },
     "rev:cadcraft:story:draft-a-panel.b[1].t[0]": {
-      "h": "7c9d73e397b0",
-      "t": "Notre hachure a laissé les trous libres et est restée modifiable après réouverture du DXF. Le motif s'est imprimé en noir sur le PDF, mais CADCraft ne peut pas importer les styles de tracé binaires d'AutoCAD pour les épaisseurs de ligne."
-    },
-    "rev:cadcraft:story:draft-a-panel.b[2].t[0]": {
-      "h": "7340baa51d6b",
-      "t": "Pour un détail à une autre échelle, placez une vue mise à l'échelle sur la feuille et laissez la pièce en taille réelle."
+      "h": "7b30debfcf44",
+      "t": "Le hachurage cyan a laissé les trous dégagés et est resté modifiable lorsque nous avons rouvert le DXF. Il s’est imprimé en noir dans le PDF monochrome, bien que CADCraft ne puisse pas importer les styles de tracé binaires d’AutoCAD pour les épaisseurs de ligne."
     },
     "rev:cadcraft:story:check-a-hole.heading": {
       "h": "e1caf5850297",
@@ -241,12 +237,8 @@
       "t": "**Sélectionnez le cercle pour lire son diamètre.** Propriétés affiche le rayon et le diamètre."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a277d78ee4d2",
-      "t": "Le trou de gauche mesure 98 unités du dessin. Cela signifie 98 mm uniquement si le dessin utilise des millimètres."
-    },
-    "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
-      "h": "7b3962586c36",
-      "t": "Le cercle de gauche d’une plaque à deux ouvertures est sélectionné dans CADCraft, avec Diameter 98.0000 et Radius 49 dans Properties"
+      "h": "a6c2228c0abf",
+      "t": "Sur une plaque distincte à deux évents, le trou de gauche mesurait 98 unités de dessin. Cela signifie 98 mm seulement si le dessin utilise les millimètres."
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
@@ -519,6 +511,30 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "La section dans LibreCAD affiche maintenant 47, avec des pans inclinés là où le décrochement était auparavant à angle droit"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[3].t[0]": {
+      "h": "7340baa51d6b",
+      "t": "Pour un détail à une autre échelle, placez une vue mise à l'échelle sur la feuille et laissez la pièce en taille réelle."
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[1]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[2].img[0].alt": {
+      "h": "08b01e2a4e94",
+      "t": "Des lignes diagonales cyan remplissent le panneau arrière Jubilee dans CADCraft, en laissant les trous et les fentes dégagés"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[0]": {
+      "h": "bf6a4e981522",
+      "t": "Panneau arrière Jubilee par Joshua Vasquez"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[3]": {
+      "h": "75d0c45c6c13",
+      "t": "). Nous avons ajouté le hachurage."
     }
   }
 }

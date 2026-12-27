@@ -189,8 +189,8 @@
       "t": "**Gäste können eine Zeit auswählen.** Sie wählen aus Ihren buchbaren Zeiten in Agent-Native Calendar."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "66238042b524",
-      "t": "**Prüfen Sie die Funktionen, bevor Sie kostenpflichtige Buchungen anbieten.** Wir konnten nicht bestätigen, ob Sie mit Agent-Native Calendar Zahlungen entgegennehmen oder eigene Fragen an Gäste stellen können."
+      "h": "32ac46b937d4",
+      "t": "**Zahlungseinsammlung und eigene Fragen sind nicht bestätigt.** Wir konnten nicht bestätigen, ob Agent-Native Calendar dich Zahlungen einsammeln oder Gäste eigene Fragen stellen lässt."
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",

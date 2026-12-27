@@ -29,8 +29,8 @@
       "t": "**Vos groupes d’onglets peuvent avoir presque le même aspect dans Brave.** Comme dans Chrome, vous pouvez nommer un groupe, déplacer vos onglets dans une barre latérale ou afficher deux pages côte à côte."
     },
     "rev:brave:result": {
-      "h": "d9b705a72b16",
-      "t": "Brave indique que vous pouvez installer des extensions depuis le Chrome Web Store. Essayez celles dont vous dépendez avant de transférer toute votre configuration."
+      "h": "5a26d8657cfa",
+      "t": "Brave indique que vous pouvez installer des extensions depuis le Chrome Web Store."
     },
     "rev:brave:snag": {
       "h": "2297df2ec097",
@@ -85,8 +85,8 @@
       "t": "**Certains sites demandent des vérifications supplémentaires.** Une personne indique que des sites qui s’ouvraient immédiatement lui demandent maintenant de prouver qu’elle est humaine."
     },
     "rev:brave:v.bad[2]": {
-      "h": "0e63101752b2",
-      "t": "**Votre compte Google ne synchronisera pas les deux navigateurs.** Vérifiez que vous pouvez vous connecter aux sites de votre travail avant de faire de Brave votre navigateur principal."
+      "h": "2f36037dbd38",
+      "t": "**Votre compte Google ne maintiendra pas la synchronisation entre les deux navigateurs.** Les mots de passe et les onglets ne passent pas par lui."
     },
     "rev:brave:v.bad[3]": {
       "h": "c0305b399838",
@@ -225,8 +225,8 @@
       "t": "Vous pouvez tout de même voir des publicités sur la page de démarrage de Brave."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "24924880501c",
-      "t": "Brave avec le panneau Shields ouvert sur la page locale de Larkhollow Journal, indiquant que Shields est activé et que 0 traqueur, publicité et autre élément ont été bloqués"
+      "h": "8d8b2c6a7a82",
+      "t": "Brave avec le panneau Shields ouvert sur une page d’horaire locale, montrant Shields activé, 5 traceurs, des publicités et plus encore bloqués, et les options avancées développées"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",

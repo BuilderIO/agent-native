@@ -96,22 +96,6 @@
       "h": "0d9b4467aa8f",
       "t": "PhotoCraftで開いた架空の港の風景と、明るさ・コントラスト調整レイヤー。明るさを0から64に動かすと画像が明るくなり、0に戻すと元の状態に戻ります。"
     },
-    "rev:photocraft:slides[1].alt": {
-      "h": "71c70eb396e8",
-      "t": "PhotoCraftで、滑らかな波の上に角が見えるループ線"
-    },
-    "rev:photocraft:slides[2].alt": {
-      "h": "06dad348b9e9",
-      "t": "PhotoCraftで、背景の大部分が残っているフクロウ"
-    },
-    "rev:photocraft:slides[3].alt": {
-      "h": "315eff785501",
-      "t": "PhotoCraftで、架空のインク画の葉の形を塗りつぶす。"
-    },
-    "rev:photocraft:slides[3].clip.alt": {
-      "h": "315eff785501",
-      "t": "PhotoCraftで、架空のインク画の葉の形を塗りつぶす。"
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "レイヤーパネルを表示してPhotoCraftで開いた、レイヤー構成の宇宙ポスター"
@@ -121,12 +105,12 @@
       "t": "Photoshopで開いた同じレイヤー構成の宇宙ポスター"
     },
     "rev:photocraft:ps[0].alt": {
-      "h": "71c70eb396e8",
-      "t": "PhotoCraftで、滑らかな波の上に角が見えるループ線"
+      "h": "cde75b703f3f",
+      "t": "PhotoCraft はフクロウの周りの背景を 1 回のクリック後も多く残した"
     },
     "rev:photocraft:ps[1].alt": {
-      "h": "f06e94cf71f2",
-      "t": "Photoshopで、柔らかな波の上にある滑らかなループ線"
+      "h": "41b5f4c2f84b",
+      "t": "Photoshop はフクロウの周りの背景を 1 回のクリックで除去した"
     },
     "rev:photocraft:perf": {
       "h": "562314cf48bf",
@@ -240,22 +224,6 @@
       "h": "9f86671ec5e0",
       "t": "**大きな柔らかいブラシでは滑らかな線が描けましたが、小さな硬いブラシでの素早いカーブは角張りました。** 使ったのはマウスのみです。"
     },
-    "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
-      "h": "a3deba6c417a",
-      "t": "Photoshopで、柔らかな波の上にある3つのループ線を含む滑らかなストローク"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[1].alt": {
-      "h": "893b52e96699",
-      "t": "PhotoCraftで、同じループ線に角が見える、同じく柔らかな波の上の画像"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].alt": {
-      "h": "d41af8499c65",
-      "t": "短い直線でできた PhotoCraft のループを拡大した画像"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].detail": {
-      "h": "949eb4bfafb9",
-      "t": "拡大表示"
-    },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
       "t": "より多くの位置情報を送るマウスやペンを使うと、曲線が滑らかになることがあります。"
@@ -281,26 +249,10 @@
       "t": "を試してみてください。"
     },
     "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "16c3c03b2ac5",
-      "t": "Photoshopでフクロウをきれいに切り抜いた画像。プロパティパネルにレイヤーマスクが表示されています。"
+      "h": "69afae2c877d",
+      "t": "PhotoCraft でフクロウの周囲を四角く囲んだ後の画像。頭の後ろと耳の間に背景が残っています"
     },
     "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "26613805c34c",
-      "t": "1回クリック"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].alt": {
-      "h": "1f98bc2940c9",
-      "t": "PhotoCraftで1回クリックした後の同じフクロウ。背景の大部分が残っています。"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].detail": {
-      "h": "26613805c34c",
-      "t": "1回クリック"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].alt": {
-      "h": "69afae2c877d",
-      "t": "PhotoCraftでフクロウをボックスで囲んだ後の画像。頭の後ろや耳の間に背景が残っています。"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].detail": {
       "h": "498b3f19aa47",
       "t": "ボックスで囲む"
     },
@@ -787,6 +739,14 @@
     "hl:photocraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:photocraft:ps[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:photocraft:ps[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     }
   }
 }

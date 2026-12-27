@@ -97,16 +97,16 @@
       "t": "**DeckCraft abre y guarda archivos de PowerPoint**, con las pestañas, miniaturas y notas del orador donde los usuarios de PowerPoint esperan encontrarlas."
     },
     "alt:powerpoint:app:deckcraft.slides[0].alt": {
+      "h": "781b4750a7c8",
+      "t": "Un cuadro de texto seleccionado en una diapositiva de la NASA en DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[1].alt": {
       "h": "c0a95797c71f",
       "t": "DeckCraft abierto en una presentación de viaje, con miniaturas a la izquierda y la diapositiva de título en el centro."
     },
-    "alt:powerpoint:app:deckcraft.slides[1].alt": {
+    "alt:powerpoint:app:deckcraft.slides[2].alt": {
       "h": "4ffa4094d973",
       "t": "La diapositiva de portada de la NASA en DeckCraft."
-    },
-    "alt:powerpoint:app:deckcraft.slides[2].alt": {
-      "h": "781b4750a7c8",
-      "t": "Un cuadro de texto seleccionado en una diapositiva de la NASA en DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.slides[3].alt": {
       "h": "f443db4604c4",

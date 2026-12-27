@@ -217,8 +217,8 @@
       "t": "Um bloco rosa-choque no MaterialCraft é erro meu?"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].a": {
-      "h": "13cd5daccb81",
-      "t": "**Não, significa que o bloco falhou.** Alguns ruídos atingem um limite interno. Um usuário relatou que o Dirt 4 funcionou em 512 pixels e falhou em 1024. Experimente um tamanho menor ou outro ruído."
+      "h": "a60def8ce0fe",
+      "t": "**Não, significa que o bloco atingiu um limite embutido.** Um usuário relatou que o Dirt 4 funcionou a 512 pixels e falhou a 1024, então reduzir o tamanho ou trocar os ruídos pode evitar o erro."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].sources[0]": {
       "h": "d788b854fea3",

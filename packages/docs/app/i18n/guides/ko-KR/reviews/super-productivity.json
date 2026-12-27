@@ -109,8 +109,8 @@
       "t": "가져오는 항목"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "1c228903bfd7",
-      "t": "먼저 프로젝트 하나만 사용해 보세요. Todoist 사용을 중단하기 전에 반복 날짜를 확인하고 알림을 다시 설정하세요."
+      "h": "ea7077a3312d",
+      "t": "섹션, 리마인더, 첨부 파일, 완료된 작업, 하위 작업 레이블은 가져오기 과정에서 남으며, Todoist CSV 파일은 읽을 수 없습니다."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
