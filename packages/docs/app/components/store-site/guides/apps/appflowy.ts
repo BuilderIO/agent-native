@@ -13,7 +13,7 @@ export const appflowy: AppGuide = {
   intro:
     "AppFlowy brings notes, boards and calendars together in a free workspace. For a project already under way in Notion, **even a one-day shift in a deadline matters**.",
   edition:
-    "Tested December 2026 · AppFlowy 0.15.3 on a Mac, without an account (also runs on Windows, Linux, iPhone, iPad, Android and in a browser)",
+    "Reviewed December 2026 · Mac, without an account (also available on Windows, Linux, iPhone, iPad, Android and the web)",
   choice: "A free, open-source workspace much like Notion",
   reason:
     "AppFlowy suits people who like how Notion works but want their notes on their own computer. **Its tables turn into boards and calendars, as Notion’s do.**",
@@ -41,7 +41,7 @@ export const appflowy: AppGuide = {
     good: [
       "**You can start without signing up.** AppFlowy opens to a page where you can mix text, pictures, checklists and tables. Used this way it’s free, and it keeps working when you’re offline.",
       "**One list can be a table, a board and a calendar.** A change to a task appears in all three views.",
-      "**AppFlowy recognizes more than text.** CSV imports pick out amounts, checkboxes and web links and turn repeated words into colored tags, though formulas arrive as plain results you’ll need to rebuild.",
+      "**A CSV can become a working task list.** AppFlowy recognizes amounts, checkboxes and links and turns repeated words into colored tags. You’ll need to rebuild formulas because only the results carry over.",
       "**You can save pages as PDF, HTML or Markdown and tables as CSV.** The Export Markdown mod saves a folder of pages at once, but keep separate copies of attachments, chats and databases.",
     ],
     bad: [
@@ -59,14 +59,14 @@ export const appflowy: AppGuide = {
   snag: "If you need a timeline or forms, plan on signing in. We couldn’t use either without an account, and in AppFlowy’s cloud a timeline also requires Pro.",
   comparison: "Features",
   tradeoff:
-    "**Decide who needs access before you move.** Notion’s free plan lets you invite up to ten guests.\n\nAppFlowy’s free cloud plan is for one person.\n\nIts separate free server allows up to three guests, but it doesn’t work with the desktop or mobile apps.",
+    "**Decide who needs access before you move.** Notion’s free plan allows ten guests, while AppFlowy’s free cloud plan is for one person.\n\nAppFlowy’s separate free server allows up to three guests, but it doesn’t work with the desktop or mobile apps.",
   performance: notionPerformance.summary,
   compatibility: {
     heading: "Can you bring your Notion pages into AppFlowy?",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Try one small project first. Check deadlines and pictures in AppFlowy, then open an exported page in Notion to see whether the formatting holds.",
+        "**Try one small project first.** Check deadlines and pictures in AppFlowy, then open an exported page in Notion to see whether the formatting holds.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -94,7 +94,7 @@ export const appflowy: AppGuide = {
           app: "Whole Notion workspace",
           cells: [
             { status: "unknown", text: "Cloud import documented" },
-            "AppFlowy’s guide describes a separate cloud import; we didn’t test it.",
+            "You can import a whole workspace through AppFlowy’s cloud. We haven’t tried that option.",
           ],
         },
       ],
@@ -153,7 +153,7 @@ export const appflowy: AppGuide = {
       kind: "images",
       id: "tables-boards-and-calendars-in-appflowy",
       heading: "Is AppFlowy good for planning a project?",
-      body: "**It works well for tracking progress and deadlines together.** The board groups tasks by status, while the calendar shows when they’re due.\n\nBoth views use the same row, so you only have to update it once.\n\nWe could use both without an account. A timeline is a separate view that requires Pro in AppFlowy’s cloud.",
+      body: "**You can see what’s late and what’s still in progress.** Move a task on the board or change its date on the calendar and you’re editing the same row.\n\nBoth views work without an account. A timeline requires Pro in AppFlowy’s cloud.",
       images: [
         {
           label: "AppFlowy board",
@@ -195,7 +195,7 @@ export const appflowy: AppGuide = {
     ],
     [
       "Does AppFlowy have formulas and linked tables?",
-      "AppFlowy lists both formulas and linked tables. We haven’t tried either.",
+      "AppFlowy offers both formulas and linked tables. We haven’t tried either.",
       "AppFlowy 0.14.5, which added formulas",
       "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.14.5",
     ],
