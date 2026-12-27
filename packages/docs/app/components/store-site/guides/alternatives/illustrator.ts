@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
-  lead: "A logo can look perfect on a website even after its lettering has turned into outlines. That matters when a client asks for **one last change in Illustrator**.",
+  lead: "If you switch to a free drawing app, **can a client still edit the lettering** when they open your logo in Illustrator?",
   overview:
     "Ask what the recipient needs before switching. A developer can use SVG code, while a printer may want a PDF with the original fonts and colors.",
   original: {
