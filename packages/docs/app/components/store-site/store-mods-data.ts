@@ -417,13 +417,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "openpencil-merge-shades": {
-    src: "/store-preview/mods/openpencil-merge-shades.mp4?v=0e035aa08b",
+    src: "/store-preview/mods/openpencil-merge-shades.mp4?v=2cd0ac4160",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/openpencil-merge-shades-result.webp?v=d8e89f3d7c",
-      alt: "A Harbor Ferries departures board selected in OpenPencil with six nearly identical grays listed in Selection colors alongside coral, dark ink, and white. A smooth wipe reveals Merge shades unifying all six grays into one 646B73 fill while keeping the coral button and ink untouched.",
+        "/store-preview/mods/openpencil-merge-shades-result.webp?v=f3c56f41af",
+      alt: "Three blue Harbor sample swatches in OpenPencil with an amber accent below them. Selecting all three and choosing Edit and Merge shades unifies their mixed fills to 2563EB at 100%, then Undo restores the original shades.",
     },
   },
   "excalidraw-export-grid": {
