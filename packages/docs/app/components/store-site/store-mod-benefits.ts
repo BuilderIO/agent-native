@@ -704,9 +704,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**See exactly where a row or column of cards stops being even**. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
     points: [
-      "When most gaps are the same size, the odd ones out turn red, so the one wide gap in a row is obvious at a glance.",
-      "Select the frame around the layers and every gap inside it is measured, not just layers picked out one by one.",
-      "If no two gaps match, nothing turns red and every measurement stays neutral.",
+      "When most gaps match, the exceptions turn red.",
+      "Select a whole frame to check the spacing without picking each layer.",
+      "If no size accounts for more than half the gaps, all measurements stay neutral.",
     ],
     howTo:
       "Select sibling layers, or the frame around them, and choose View → Compare gaps (Alt+Shift+R). Press Escape to hide the measurements.",
@@ -731,13 +731,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Opacity and blend modes are preserved, and hidden or locked layers, linked styles, color variables and gradients are skipped.",
     ],
     howTo:
-      "Select the frame you want to clean up and choose Edit → Merge shades. Review the groups before clicking Merge shades: a pale background can turn the same color as the cards on top of it, erasing their edges. Leave a group unchecked to keep it as it is, and Escape cancels.",
+      "Select a frame and choose Edit → Merge shades. Check that cards will still stand out from the background before you apply the change, or press Escape to cancel.",
   },
   "figcraft-simulate-colorblindness": {
     intro:
       "Preview a page the way readers with color vision differences may see it, and **catch anything that makes sense only by color**.",
     points: [
-      "You can preview Protanopia, Deuteranopia, Tritanopia or Achromatopsia, and flip back to Normal for the original colors.",
+      "The four simulations are Protanopia, Deuteranopia, Tritanopia and Achromatopsia.",
       "If two chart lines blend together, give them different patterns or label each line directly.",
       "The simulations approximate full severity, and switching modes never adds an undo step.",
     ],
@@ -749,7 +749,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Pull a frame’s layers apart in space **so you can select the one hidden behind the others**, without changing the document.",
     points: [
       "The picked layer and its children stay on top for a moment, and your layer order stays the same.",
-      "Inspecting layers adds nothing to Undo, and Escape or Close leaves with your selection.",
+      "Press Escape or choose Close to keep your selection. Inspecting layers adds nothing to Undo.",
       "With no selection, it uses the frame at the center of the canvas or the nearest frame.",
     ],
     howTo:
@@ -767,12 +767,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Select a frame with text and choose Text → Stress test text (Alt+Shift+T). Press Escape to remove the copy.",
   },
   "figcraft-swatch-pinning": {
-    intro:
-      "**Keep your brand colors at the front of every color picker, in every file**, instead of hunting them down again.",
+    intro: "**Pin your brand colors** so you can use them across files.",
     points: [
       "Pinned swatches lead the grid with an outline, ahead of the current, page and recent colors.",
-      "Pins stay after you reload and follow you between files.",
-      "You can pin up to 24 colors, with duplicates treated as one color, and Shift+click a pin to move it to the front. Pinning a 25th color drops the last one.",
+      "Your pins survive a reload.",
+      "You can pin up to 24 colors. Duplicates count once, and a 25th color displaces the last pin.",
     ],
     howTo:
       "Right-click a swatch in the Fill color picker and choose Pin swatch. Right-click a pinned swatch to unpin it.",
@@ -919,16 +918,20 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "In the sample inbox, open the By Date menu and choose Split inbox. Switch between Direct and Lists above the messages.",
   },
   "figcraft-original-tabs": {
-    intro: "**Open each design file in its own tab**.",
-    points: ["You can move between open files without reopening any of them."],
-    howTo: "Open a design file; it gets a tab of its own.",
+    intro:
+      "**Switch between designs in separate tabs** while you compare them.",
+    points: [
+      "Each tab shows the file name. You can keep a reference file open while you work on another design.",
+    ],
+    howTo:
+      "Click a tab to switch files or use the + button to start a new design.",
   },
   "figcraft-agent-mentions": {
     intro:
       "Tag Claude or Codex in a design comment and **get an answer without leaving the page**.",
     points: [
-      "Only posting the comment sends anything.",
-      "The reply lands in the same thread, where the context already is, rather than a separate chat.",
+      "The agent gets your request when you post the comment.",
+      "The answer appears in the same comment thread.",
     ],
     howTo:
       "Write @ followed by the agent’s name in a design comment, then post it.",
@@ -1818,8 +1821,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Hover or focus a row for Pin or Unpin beside Settle.",
       "Project folders stay hidden, along with pull request, terminal, issue, draft and subagent badges, so the sidebar shows only your chats.",
     ],
-    howTo:
-      "Hover or focus a sidebar row and use Pin or Unpin beside Settle. Open any row to continue that chat.",
+    howTo: "Open any row to continue that chat.",
   },
   "browser-element-picker": {
     intro:
@@ -1831,6 +1833,16 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     ],
     howTo:
       "Use Select element in the browser toolbar, click the element on the page, then describe the change in the composer. Press Esc to cancel the pick.",
+  },
+  "last-project": {
+    intro:
+      "**Start a new chat in the project you were just using** with ⌘N, instead of choosing a project first.",
+    points: [
+      "In the project you are working in, ⌘N starts the chat there.",
+      "Elsewhere in T3 Code, ⌘N opens the chat in your last project.",
+      "If no project is available yet, you choose one before the chat starts.",
+    ],
+    howTo: "Press ⌘N.",
   },
   "super-productivity-freshstart": {
     intro:

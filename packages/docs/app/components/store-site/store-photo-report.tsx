@@ -243,7 +243,7 @@ export function FeatureReport({
                         (apps.length > 3
                           ? "w-[140px] md:w-[30%]"
                           : apps.length === 3
-                            ? "w-[36%] md:w-[42%]"
+                            ? "w-[clamp(26%,100%_-_252px,36%)] md:w-[42%]"
                             : "w-[44%] md:w-[50%]")
                       }
                     >
@@ -269,7 +269,7 @@ export function FeatureReport({
                           key={name}
                           scope="col"
                           className={
-                            "px-0.5 py-3 text-center align-top text-[11px] font-medium max-[360px]:text-[10px] sm:text-sm [&>*]:max-w-full " +
+                            "px-0.5 py-3 text-center align-top text-[11px] font-medium wrap-anywhere max-sm:tracking-tight max-[360px]:text-[10px] sm:text-sm [&>*]:max-w-full " +
                             // Four or more names only fit beside their icons on a wide screen.
                             (apps.length > 3
                               ? "lg:align-middle lg:text-base [&>a>span]:max-lg:flex-col [&>span]:max-lg:flex-col"

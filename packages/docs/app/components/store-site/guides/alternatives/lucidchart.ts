@@ -464,8 +464,11 @@ export const lucidchartAlternatives: AlternativesGuide = {
           app: "draw.io",
           cells: [
             { status: "partial", text: "8 of 10 VSDX files passed" },
-            { status: "unknown", text: "Not checked" },
-            "All 10 VSDX files opened, but draw.io changed straight apostrophes to prime marks in two. In a separate test, **0 of 10 older VDX files opened**. We didn’t test copying and pasting or JSON.",
+            {
+              status: "partial",
+              text: "Web editor imports SQL but can’t export it",
+            },
+            "All 10 VSDX files opened, but draw.io changed straight apostrophes to prime marks in two. In a separate test, **0 of 10 older VDX files opened**. We didn’t try copying and pasting, importing JSON or moving SQL from Lucidchart into draw.io.",
           ],
         },
       ],
