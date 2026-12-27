@@ -4499,7 +4499,7 @@ const jaJP = {
     levelFullSource: "ソースコード全体",
     levelExtensions: "拡張機能",
     levelSettings: "設定",
-    noImport: "開く操作のみ · インポート不可",
+    noImport: "開く操作のみ · インポートなし",
     overallBreakdown: "{{app}} の総合評価の内訳",
     scoreBreakdown: "{{app}} の現時点のスコアの内訳",
     gradeWeight: "評価の {{n}}%",
@@ -4511,7 +4511,7 @@ const jaJP = {
     doesNotApply: "該当なし",
     reference: "基準となるアプリ",
     referenceNote:
-      "基準となるアプリ（—）：互換性の100点は総合に反映されますが、テスト結果ではないため、テスト済みの割合には含まれません。",
+      "基準アプリ（—）。この加点は総合評価に反映されますが、テスト済みの割合には含まれません。",
     borderline: "ボーダーライン",
     borderlineNote:
       "{{column}}（{{app}}）：このグレードはボーダーラインです。1ラウンドを除くとスコアは {{low}} 〜 {{high}} です。",

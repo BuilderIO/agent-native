@@ -4461,7 +4461,7 @@ const koKR = {
     levelFullSource: "전체 소스",
     levelExtensions: "확장 프로그램",
     levelSettings: "설정",
-    noImport: "열기만 테스트 · 가져오기 미지원",
+    noImport: "열기만 테스트 · 가져오기는 하지 않음",
     overallBreakdown: "{{app}} 종합 등급 산출 방식",
     scoreBreakdown: "{{app}} 현재 점수 산출 방식",
     gradeWeight: "등급의 {{n}}%",
@@ -4473,7 +4473,7 @@ const koKR = {
     doesNotApply: "해당 없음",
     reference: "기준 앱",
     referenceNote:
-      "기준 앱(—): 호환성 점수 100점은 종합에 반영되지만, 테스트 결과가 아니므로 테스트한 비율에는 포함되지 않습니다.",
+      "기준 앱(—). 이 점수는 종합 등급에 반영되지만 테스트한 비율에는 포함되지 않습니다.",
     borderline: "경계선상",
     borderlineNote:
       "{{column}}({{app}}): 이 등급은 경계선상에 있습니다. 한 회차를 제외하면 점수는 {{low}}~{{high}}입니다.",
