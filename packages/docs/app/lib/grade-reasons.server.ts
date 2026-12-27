@@ -479,8 +479,8 @@ export const gradeReasons: Partial<
     "Agent-Native Design": {
       Performance: {
         sentence:
-          "Run locally, Agent-Native Design opened and duplicated our large design, but PNG export needs an extra browser component that wasn’t part of our setup. We need all three jobs to compare it with FigCraft and OpenPencil, so we haven’t timed it.",
-        status: "Not tested",
+          "Agent-Native Design exported our test picture, but when it duplicated 70 objects, some copies weren't saved (58 of 70 in our first try, 57 in our second). That left only two jobs to compare, and a speed grade needs three.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence: enUS.feedback.designSearch,
@@ -1939,8 +1939,8 @@ export const gradeReasons: Partial<
     "Agent-Native Design": {
       Performance: {
         sentence:
-          "Run locally, Agent-Native Design opened and duplicated our large design, but PNG export needs an extra browser component that wasn’t part of our setup. We need all three jobs to compare it with FigCraft and OpenPencil, so we haven’t timed it.",
-        status: "Not tested",
+          "Agent-Native Design exported our test picture, but when it duplicated 70 objects, some copies weren't saved (58 of 70 in our first try, 57 in our second). That left only two jobs to compare, and a speed grade needs three.",
+        status: "Not graded",
       },
     },
   },
@@ -2469,8 +2469,8 @@ export const gradeReasons: Partial<
     "Agent-Native Design": {
       Performance: {
         sentence:
-          "Run locally, Agent-Native Design opened and duplicated our large design, but PNG export needs an extra browser component that wasn’t part of our setup. We need all three jobs to compare it with FigCraft and OpenPencil, so we haven’t timed it.",
-        status: "Not tested",
+          "Agent-Native Design exported our test picture, but when it duplicated 70 objects, some copies weren't saved (58 of 70 in our first try, 57 in our second). That left only two jobs to compare, and a speed grade needs three.",
+        status: "Not graded",
       },
     },
   },
