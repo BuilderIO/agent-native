@@ -919,18 +919,18 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "In the sample inbox, open the By Date menu and choose Split inbox. Switch between Direct and Lists above the messages.",
   },
   "figcraft-original-tabs": {
-    intro:
-      "**Open each design file in its own tab**, so moving between files does not mean reopening them.",
+    intro: "**Open each design file in its own tab**.",
     points: [
-      "You can switch between files without reopening the one you just left.",
+      "Files you were just working in stay open while you move between them, ready to return to.",
     ],
     howTo: "Open a design file; it gets a tab of its own.",
   },
   "figcraft-agent-mentions": {
     intro:
-      "Tag Claude or Codex in a design comment and **get the answer back in the same thread, where the context already is**.",
+      "Tag Claude or Codex in a design comment and **get an answer without leaving the page**.",
     points: [
-      "Only posting the comment sends anything, and the reply lands in the same thread rather than a separate chat.",
+      "Only posting the comment sends anything.",
+      "The reply lands in the same thread, where the context already is, rather than a separate chat.",
     ],
     howTo:
       "Write @ followed by the agent’s name in a design comment, then post it.",
@@ -1038,7 +1038,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "You need macOS window control for it.",
     ],
     howTo:
-      "Turn on Agent Split View, then open it to place Zen beside your Agent-Native chat.",
+      "Choose Agent Split View; Agent-Native opens beside this page.",
   },
   "zen-ask-my-tabs": {
     intro:
@@ -1048,13 +1048,14 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Edit what goes to the assistant before you send it.",
     ],
     howTo:
-      "Choose the pages to ask about, review exactly what will be shared, then send.",
+      "Choose Ask across tabs, pick the pages to ask about, review exactly what will be shared, then send.",
   },
   "zen-link-scrolling": {
     intro:
       "**Scroll two versions of a document together in split view**, so the matching places stay lined up as you read.",
     points: [
       "Both sides move together instead of you scrolling each one back to the same spot.",
+      "Scrolling is proportional, so halfway down a long page moves the other side halfway down its page too.",
     ],
     howTo:
       "Open the two versions in split view with Link scrolling on, then scroll either side.",
@@ -1067,7 +1068,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Narrowing by date range cuts a long history down to the visit you remember.",
     ],
     howTo:
-      "Search your history for one site within a date range from the keyboard.",
+      "Choose Find a past visit, then search your history for one site within a date range from the keyboard.",
   },
   "zen-tab-cleanup": {
     intro:
@@ -1075,6 +1076,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "Duplicates and tabs you have left idle stop crowding the tab bar in a single cleanup.",
       "Closed tabs can be restored later rather than lost.",
+      "Tabs you are using, pinned, playing sound, or holding unsaved work are left alone.",
     ],
     howTo:
       "Run Archive idle tabs to close duplicate and idle tabs in one pass.",
@@ -1086,7 +1088,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "The setting is per site, so one hard-to-read page gets bigger, higher-contrast text without changing every other site.",
     ],
     howTo:
-      "Open the site, save its type size and contrast setting, and the style is kept for that site.",
+      "Choose Site reading styles and save a type size and contrast setting for that site.",
   },
   "appflowy-assistant": {
     intro:
