@@ -161,12 +161,10 @@ export const wordcraft: AppGuide = {
         },
       ],
       credit: [
-        "The comment problem is ",
         {
-          text: "an open report",
+          text: "A reviewer’s report of comments covering the text",
           href: "https://github.com/storytold/wordcraft/issues/11389",
         },
-        ".",
       ],
     },
     {

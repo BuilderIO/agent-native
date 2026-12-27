@@ -1515,10 +1515,6 @@ const koKR = {
     noneFound: "등급을 매길 수 있는 실제 사용 후기를 찾지 못했습니다.",
     threeRecent:
       "최근 직접 사용한 후기가 세 건뿐이라 등급을 매기기에 부족했습니다.",
-    fiveRecent:
-      "최근 직접 사용한 후기가 다섯 건뿐이라 등급을 매기기에 부족했습니다.",
-    graphvizSearch:
-      "Graphviz에 대한 의견은 있었지만 이 웹 편집기를 직접 사용한 최근 후기는 찾지 못했습니다.",
     designSearch:
       "Agent-Native 팀 외부에서 직접 사용한 최근 후기는 찾지 못했습니다.",
     noReports: "이 표본에서 집계된 후기가 없습니다.",

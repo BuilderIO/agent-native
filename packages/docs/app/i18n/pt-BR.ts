@@ -1556,10 +1556,6 @@ const ptBR = {
     noneFound: "Não encontramos relatos em primeira mão para dar uma nota.",
     threeRecent:
       "Encontramos três relatos recentes em primeira mão, insuficientes para dar uma nota.",
-    fiveRecent:
-      "Encontramos cinco relatos recentes em primeira mão, insuficientes para dar uma nota.",
-    graphvizSearch:
-      "Encontramos relatos sobre o Graphviz, mas nenhum relato recente de quem usou este editor na web.",
     designSearch:
       "Não encontramos relatos recentes em primeira mão de pessoas de fora da equipe do Agent-Native.",
     noReports: "Nenhum relato contado nesta amostra.",

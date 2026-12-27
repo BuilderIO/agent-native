@@ -60,17 +60,9 @@ it.each(reviews)(
         );
     };
     checkPictures(app, review.name);
-    // oracle-change: Unmatched originals stay out of the gallery, even when
-    // the header still lets readers switch between the two apps.
-    if (review.hideOriginalGallery) {
-      const headings = [...gallery.querySelectorAll("h3")];
-      expect(headings.length).toBeLessThanOrEqual(1);
-      expect(headings.map((heading) => heading.textContent)).not.toContain(
-        name,
-      );
-    } else {
+    // oracle-change: Unmatched originals stay out of the gallery even when the header has both apps.
+    if (!review.hideOriginalGallery)
       checkPictures(review.pairs ? [review.pairs.slides[1]] : slides, name);
-    }
     // No preview comes up twice.
     const previews = [
       ...gallery.querySelectorAll("button[aria-pressed] img"),
@@ -139,3 +131,15 @@ it("puts a workflow’s text before its pictures, in two columns", () => {
   expect(text.querySelector("img")).toBeNull();
   expect(pictures.querySelector("img")).not.toBeNull();
 });
+
+it.each(reviews.filter((review) => review.hideOriginalGallery))(
+  "omits the original from the $name gallery",
+  (review) => {
+    const gallery = find(show(review), "#interface");
+    const headings = [...gallery.querySelectorAll("h3")];
+    expect(headings.length).toBeLessThanOrEqual(1);
+    expect(headings.map((heading) => heading.textContent)).not.toContain(
+      reviewOriginal(review).name,
+    );
+  },
+);
