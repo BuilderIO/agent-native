@@ -861,12 +861,12 @@
       "t": "아직 시험할 수 없음"
     },
     "cmp:cursor:speed[Zed]": {
-      "h": "9b7b145d06a4",
-      "t": "VS Code (OSS)와 Zed는 VS Code와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Cursor가 포함되지 않았습니다."
+      "h": "97b21173b8e6",
+      "t": "VS Code (OSS)와 Zed의 속도 등급은 VS Code를 기준으로 한 대용량 파일 테스트에서 가져왔습니다. Cursor는 그 테스트에서 시간을 측정하지 않았습니다."
     },
     "cmp:cursor:speed[VS Code (OSS)]": {
-      "h": "9b7b145d06a4",
-      "t": "VS Code (OSS)와 Zed는 VS Code와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Cursor가 포함되지 않았습니다."
+      "h": "97b21173b8e6",
+      "t": "VS Code (OSS)와 Zed의 속도 등급은 VS Code를 기준으로 한 대용량 파일 테스트에서 가져왔습니다. Cursor는 그 테스트에서 시간을 측정하지 않았습니다."
     }
   }
 }

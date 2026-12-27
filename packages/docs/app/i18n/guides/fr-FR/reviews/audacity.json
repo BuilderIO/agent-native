@@ -85,8 +85,8 @@
       "t": "Un épisode narré dans Audacity 4, avec une piste colorée chacune pour le narrateur, le thème, la musique de fond et la musique de clôture"
     },
     "rev:audacity:perf": {
-      "h": "66a9a48f2774",
-      "t": "**Audition et Audacity vous font moins attendre quand un long enregistrement est prêt à être exporté.** Limiter les pics d’un enregistrement d’une demi-heure et l’enregistrer a pris environ sept secondes dans les deux applications, contre environ 49 dans SoundCraft. Vous sentirez cette attente chaque fois que vous referez un export.\n\nL’ouverture d’un long enregistrement et le mixage d’une douzaine de pistes courtes ont pris quelques secondes dans les trois applications, donc ces tâches ne les départageront pas. Ce sont les seules tâches que nous avons chronométrées."
+      "h": "c162f16bf8b6",
+      "t": "**Audition et Audacity vous font attendre moins longtemps quand un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d'une demi-heure ne prend que quelques secondes dans l'un comme dans l'autre, contre près d'une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de courtes pistes sont assez rapides dans les trois pour ne pas décider. D'autres tâches de montage et effets n'ont pas été chronométrés."
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -141,8 +141,8 @@
       "t": "Conservez votre session Audition d’origine pour vos prochaines modifications, car les coupes et les effets ne resteront pas modifiables dans Audacity."
     },
     "rev:audacity:compat.table.caption": {
-      "h": "45d38e91b527",
-      "t": "Les 20 fichiers étaient des enregistrements mono de cinq secondes, modifiés sous Linux. Nous avons vérifié leur apparence dans Audition, pas leur son."
+      "h": "49a374fbc8c6",
+      "t": "Testé sur de courts fichiers WAV mono. Nous avons vérifié l'apparence des formes d'onde dans Audition, pas leur son."
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -165,8 +165,8 @@
       "t": "20 sur 20 validés"
     },
     "rev:audacity:compat.table.row[1].c[1]": {
-      "h": "037a2591e5ca",
-      "t": "Les modifications étaient intactes lorsque Audition a ouvert les 20 courts fichiers WAV mono. Audacity a aussi ajouté un bruit très léger en dehors de la seconde modifiée, trop faible pour être visible dans l’affichage normal d’Audition."
+      "h": "ea7b2842e030",
+      "t": "De courts montages WAV mono sont revenus intacts dans Audition, même si Audacity peut ajouter un très léger bruit hors de la partie modifiée, trop faible pour être visible dans la vue normale d'Audition."
     },
     "rev:audacity:compat.table.row[2].c[0]": {
       "h": "95437deb43c9",
@@ -229,8 +229,8 @@
       "t": "Pouvez-vous supprimer un bip sans couper les mots autour ?"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
-      "h": "26ec906e8db9",
-      "t": "**Vous pouvez sélectionner un son en fonction de sa hauteur et de sa durée**, pour qu’un bip isolé ne vous oblige pas à supprimer tout le passage. Nous avons effectué cette sélection dans Audacity et Audition."
+      "h": "09823281cf50",
+      "t": "**Vous pouvez sélectionner un son par sa hauteur comme par son moment**, pour qu'un bip parasite ne vous coûte pas tout le passage. Audacity et Audition permettent tous deux d'encadrer un ton de cette façon."
     },
     "rev:audacity:story:beep.b[1].img[0].alt": {
       "h": "1fdfc29859d5",
@@ -345,8 +345,8 @@
       "t": "Les deux applications analysent le bruit à partir d’un passage silencieux, puis le retirent du reste."
     },
     "rev:audacity:note:spectral-selection": {
-      "h": "1cbf89127402",
-      "t": "Nous avons sélectionné un bip selon sa durée et sa fréquence dans les deux applications. Nous n’avons pas essayé de le supprimer."
+      "h": "e077ecc753dc",
+      "t": "Les deux applications permettent de sélectionner un bip par le temps et la fréquence ; nous n'avons pas essayé de le supprimer."
     },
     "rev:audacity:note:multitrack": {
       "h": "46915439c07f",

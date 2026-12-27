@@ -20,10 +20,6 @@
       "h": "3693dffc32dd",
       "t": "**Finder hat Tabs, aber keine geteilte Ansicht.** Um zwei unabhängige Ordner nebeneinander zu sehen, reihen Sie zwei Fenster auf. Doppelklicken auf ein ZIP packt es aus."
     },
-    "alt:finder:orig.slides[0].alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Finder in der Listenansicht mit Sample1 und Sample1-Kopie im Run1-Ordner"
-    },
     "alt:finder:orig.rev.intro": {
       "h": "279da0fc6f0c",
       "t": "**Finder ist weiterhin der am besten mit dem Mac verbundene Dateimanager**, aber zum Sortieren zwischen zwei Ordnern müssen Sie mit mehreren Fenstern arbeiten."
@@ -345,8 +341,8 @@
       "t": "für einen kostenpflichtigen Mac-Dateimanager mit zwei Bereichen"
     },
     "orig:finder:perf.summary": {
-      "h": "a4a82cac0ab3",
-      "t": "Wenn Sie häufig große Ordner mit gewöhnlichen Dateien zippen, ist RustyFiles klar die beste Wahl: etwa 3 Sekunden, während Finder und muCommander mehr als 20 brauchten. **Verwenden Sie ein anderes Tool, wenn verknüpfte Dateien oder Programme im ZIP weiterhin funktionieren müssen.** Finder entpackt am schnellsten und liegt beim Kopieren nur wenige Sekunden hinter RustyFiles. muCommander brauchte etwa 24 Sekunden, um den Ordner zu kopieren, Finder dagegen 13. Das Entpacken dauerte etwa doppelt so lang. Wir haben mit einem Ordner mit 86,602 Dateien getestet, dort würden Sie den Unterschied also merken."
+      "h": "bc52b0469833",
+      "t": "**Beim Zippen eines großen Ordners setzt sich RustyFiles ab, und Finder ist beim Entpacken am schnellsten.** Verwenden Sie ein anderes Tool, wenn das ZIP verknüpfte Dateien oder Programme funktionsfähig halten muss. muCommander ist langsamer beim Kopieren und Entpacken. Diese Zeiten gelten für einen sehr großen Ordner, kleinere werden sich näher anfühlen."
     },
     "orig:finder:perf.scope": {
       "h": "ea8021da0b41",
@@ -497,8 +493,8 @@
       "t": "GitHub, 2026, zu Windows 11"
     },
     "cmp:finder:trial.summary": {
-      "h": "a4a82cac0ab3",
-      "t": "Wenn Sie häufig große Ordner mit normalen Dateien zippen, ist RustyFiles die klare Wahl: etwa 3 Sekunden, während Finder und muCommander mehr als 20 Sekunden brauchten. **Verwenden Sie ein anderes Tool, wenn verknüpfte Dateien oder Programme in der ZIP-Datei weiter funktionieren müssen.** Finder entpackt am schnellsten und ist beim Kopieren nur wenige Sekunden langsamer als RustyFiles. muCommander brauchte etwa 24 Sekunden, um den Ordner zu kopieren, Finder dagegen 13. Beim Entpacken brauchte muCommander etwa doppelt so lange. Wir haben mit einem Ordner mit 86,602 Dateien getestet. Bei so vielen Dateien würden Sie den Unterschied merken."
+      "h": "bc52b0469833",
+      "t": "**Beim Zippen eines großen Ordners setzt sich RustyFiles ab, und Finder ist beim Entpacken am schnellsten.** Verwenden Sie ein anderes Tool, wenn das ZIP verknüpfte Dateien oder Programme funktionsfähig halten muss. muCommander ist langsamer beim Kopieren und Entpacken. Diese Zeiten gelten für einen sehr großen Ordner, kleinere werden sich näher anfühlen."
     },
     "cmp:finder:trial.method": {
       "h": "9badfbbaf347",

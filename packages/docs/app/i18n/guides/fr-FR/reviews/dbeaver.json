@@ -101,8 +101,8 @@
       "t": "Une table de ferry fictive dans DBeaver. Une requête ne garde que les lignes où la colonne bikes_left contient 3 ou plus. Une seconde requête affiche tous les ferries."
     },
     "rev:dbeaver:perf": {
-      "h": "6b332f63fff5",
-      "t": "**DataGrip était plus rapide pour parcourir les données, DBeaver pour les exporter.** DataGrip a affiché un grand résultat PostgreSQL environ 19 secondes plus tôt. DBeaver a terminé l’export du grand fichier CSV environ 16 secondes plus tôt."
+      "h": "ae0bf58c1424",
+      "t": "**DataGrip a été plus rapide pour naviguer, DBeaver pour les exports.** DataGrip a affiché un gros résultat PostgreSQL plus tôt. DBeaver a terminé le gros export CSV plus tôt."
     },
     "rev:dbeaver:method[0][0]": {
       "h": "2260fb37924a",
@@ -149,8 +149,8 @@
       "t": "10 sur 10 ouverts"
     },
     "rev:dbeaver:compat.table.row[0].c[1]": {
-      "h": "07f913ad1dcc",
-      "t": "DBeaver a ouvert les dix fichiers dans des onglets de l'éditeur. Nous ne nous sommes pas connectés à une base de données et n'avons pas exécuté le SQL."
+      "h": "9bc41cac1b4a",
+      "t": "DBeaver a ouvert les dix fichiers. Nous ne nous sommes pas connecté à une base de données ni n'avons exécuté le SQL."
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
       "h": "e872bdd3db14",

@@ -168,10 +168,6 @@
       "h": "a2ad77cb67de",
       "t": "**이름을 붙일 수 있는 복잡한 요소부터 정리하세요.** 뉴스레터나 소셜 업데이트가 문제라면 Gmail의 Promotions 및 Social 탭을 사용하거나 특정 발신자를 필터링해 보세요.\n\n먼저 답해야 할 메일을 찾기 어렵다면 Agent-Native Mail에서 Important, Other 같은 탭을 볼 수 있습니다.\n\n선택 사항인 Priority Inbox 모드는 High, Medium, Low 그룹을 추가합니다. 실제 메일을 얼마나 잘 분류하는지는 테스트하지 않았습니다."
     },
-    "rev:mail:story:less-noise.img[0].alt": {
-      "h": "da5e05e1bf92",
-      "t": "Agent-Native Mail의 받은편지함. 가상의 대화가 High, Medium, Low 세 그룹으로 표시되어 있습니다."
-    },
     "rev:mail:story:missed-questions.heading": {
       "h": "cb90bddd868c",
       "t": "답하지 않고 지나친 질문을 찾아낼 수 있나요?"

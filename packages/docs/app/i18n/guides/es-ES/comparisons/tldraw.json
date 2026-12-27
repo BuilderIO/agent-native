@@ -137,8 +137,8 @@
       "t": "Dos cuadros redondeados seleccionados en Excalidraw. Al pulsar la muestra de trazo azul, ambos contornos se vuelven azules; al pulsar negro, vuelven a su color."
     },
     "alt:tldraw:app:excalidraw.rev.good[0]": {
-      "h": "5c243b90f27d",
-      "t": "**Puedes reorganizar un diagrama de flujo sin volver a conectar las flechas.** Cuando movimos el cuadro central de un diagrama de flujo, ambas flechas permanecieron conectadas."
+      "h": "f05d36298e70",
+      "t": "**Puedes reorganizar un diagrama de flujo sin volver a conectar las flechas.** Arrastra una caja a un sitio nuevo y sus flechas conectadas la siguen."
     },
     "alt:tldraw:app:excalidraw.rev.good[1]": {
       "h": "0dba0d971e21",
@@ -157,8 +157,8 @@
       "t": "**Las etiquetas tienen menos opciones de formato.** tldraw permite usar texto en negrita, listas y enlaces dentro de una etiqueta, mientras que Excalidraw no permite poner en negrita una sola palabra."
     },
     "alt:tldraw:app:excalidraw.rev.bad[2]": {
-      "h": "81a02870916b",
-      "t": "**Sigue editando los tableros existentes en tldraw.** Perdimos los cuadros y las flechas cuando pegamos los tableros en Excalidraw."
+      "h": "2973a36b12ab",
+      "t": "**Sigue editando los tableros existentes en tldraw.** Pegar un tablero de tldraw en Excalidraw elimina las cajas y las flechas, dejando solo texto plano."
     },
     "alt:tldraw:app:excalidraw.rev.q[0].text": {
       "h": "17507e468d6e",
@@ -349,16 +349,16 @@
       "t": "Formas perdidas"
     },
     "alt:tldraw:compat.table.row[0].c[1]": {
-      "h": "6cd521271077",
-      "t": "Los 20 tableros que pegamos desde tldraw **llegaron solo como texto sin formato**. Tendrá que volver a dibujar los cuadros y las flechas en Excalidraw."
+      "h": "7fde2178a9a5",
+      "t": "Pegar un tablero de tldraw **trae solo texto plano** (ninguno de nuestros 20 tableros pegados conservó las formas). Tendrás que redibujar las cajas y las flechas en Excalidraw."
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
       "h": "44c23fb4e5a7",
       "t": "No se pueden abrir archivos de tldraw"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "dd38f26627b9",
-      "t": "El menú Import de AFFiNE **no incluye tldraw**, y al intentar importar un archivo .tldr mediante la importación de Markdown, el proceso falló sin crear un documento."
+      "h": "fa896e54f4c8",
+      "t": "El menú Importar de AFFiNE **no enumera tldraw**, e importar un archivo .tldr no crea ningún documento."
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",
@@ -369,8 +369,8 @@
       "t": "Comparar alternativas a tldraw"
     },
     "orig:tldraw:perf.summary": {
-      "h": "919e9cc05505",
-      "t": "**tldraw y Excalidraw se sintieron rápidos.** Ninguno tardó más de un tercio de segundo en ninguna tarea. Restaurar 560 imágenes borradas tardó 0.31 segundos en tldraw y 0.08 en Excalidraw. Solo esa diferencia dejó a tldraw una nota por detrás. AFFiNE tardó 3.5 segundos en restaurar las imágenes, 7 segundos en moverlas y 12.1 segundos en agruparlas."
+      "h": "e82f50511ed2",
+      "t": "**tldraw y Excalidraw resultaron instantáneos**, terminando cada tarea en un tercio de segundo o menos, aunque el deshacer más rápido de Excalidraw lo puso una nota por delante. AFFiNE se quedó notablemente atrás en el mismo tablero, tardando varios segundos por edición."
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -593,8 +593,8 @@
       "t": "Mediana de tres rondas · 26 de diciembre de 2026"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "919e9cc05505",
-      "t": "**tldraw y Excalidraw se sintieron rápidos.** Ninguno tardó más de un tercio de segundo en ninguna tarea. Restaurar 560 imágenes borradas tardó 0.31 segundos en tldraw y 0.08 en Excalidraw. Solo esa diferencia dejó a tldraw una nota por detrás. AFFiNE tardó 3.5 segundos en restaurar las imágenes, 7 segundos en moverlas y 12.1 segundos en agruparlas."
+      "h": "e82f50511ed2",
+      "t": "**tldraw y Excalidraw resultaron instantáneos**, terminando cada tarea en un tercio de segundo o menos, aunque el deshacer más rápido de Excalidraw lo puso una nota por delante. AFFiNE se quedó notablemente atrás en el mismo tablero, tardando varios segundos por edición."
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",

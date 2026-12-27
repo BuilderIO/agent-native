@@ -683,6 +683,15 @@ const koKR = {
       },
     },
     listing: {
+      meetily: {
+        overview:
+          "Meetily Community는 Apple silicon Mac이 필요합니다. Get을 클릭하면 Desktop은 Zackriya Solutions에서 앱(48.1 MB)을 다운로드하고 Hugging Face에서 모델 파일 5개(총 3.41 GB)를 다운로드하기 전에 확인합니다. Parakeet는 녹음을 텍스트로 변환하고 Qwen은 Mac에서 요약을 만듭니다.\n\nDownloads나 Desktop에 있는 녹음은 먼저 Meetily를 열어 주세요. Agent-Native에서 “Copy recording to Meetily”를 선택한 다음, 복사본을 Meetily로 가져오세요.\n\n메모를 공유하기 전에 텍스트와 대조하여 이름과 마감일을 확인하세요. 사진은 Linux 버전을 보여줍니다.",
+        features: {
+          "0": "녹음된 회의를 텍스트로 변환하기",
+          "1": "텍스트 검색하기",
+          "2": "통화를 로컬에서 요약하기",
+        },
+      },
       hex: {
         overview:
           "macOS 15 이상을 실행하는 Apple silicon Mac에서 메시지나 초안을 받아쓰세요.\n\n저희 Mac에서는 Hex를 처음 열었을 때 음성 모델 파일 약 733 MB를 자동으로 다운로드했습니다. 49.8 MB 앱은 별도입니다. 모델이 준비되면 오프라인으로 받아쓸 수 있습니다.\n\n데모에서는 Linux에서 실행되는 Hex를 보여줍니다.",
@@ -1327,6 +1336,7 @@ const koKR = {
     scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
     craftTagline: "{{product}}의 오픈 소스 대안",
     summaries: {
+      meetily: "회의 녹음을 텍스트와 요약으로 변환합니다.",
       hex: "Hex를 사용해 음성을 오프라인 텍스트로 변환하세요.",
       opendesign: "프로토타입의 특정 부분에 의견을 남기세요.",
       pireel: "클립을 다듬고 자막을 넣어 MP4로 내보내세요.",
@@ -4451,7 +4461,7 @@ const koKR = {
     levelFullSource: "전체 소스",
     levelExtensions: "확장 프로그램",
     levelSettings: "설정",
-    noImport: "열기만 테스트 · 가져오기 미지원",
+    noImport: "열기만 테스트 · 가져오기는 하지 않음",
     overallBreakdown: "{{app}} 종합 등급 산출 방식",
     scoreBreakdown: "{{app}} 현재 점수 산출 방식",
     gradeWeight: "등급의 {{n}}%",
@@ -4463,7 +4473,7 @@ const koKR = {
     doesNotApply: "해당 없음",
     reference: "기준 앱",
     referenceNote:
-      "기준 앱(—): 호환성 점수 100점은 종합에 반영되지만, 테스트 결과가 아니므로 테스트한 비율에는 포함되지 않습니다.",
+      "원본 앱이 호환성의 기준이므로 종합 등급을 계산할 때 호환성에 만점을 줍니다. 호환성을 따로 테스트하지 않았으므로 테스트한 비율에는 포함하지 않습니다.",
     borderline: "경계선상",
     borderlineNote:
       "{{column}}({{app}}): 이 등급은 경계선상에 있습니다. 한 회차를 제외하면 점수는 {{low}}~{{high}}입니다.",

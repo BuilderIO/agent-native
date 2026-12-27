@@ -25,8 +25,8 @@
       "t": "¿Qué necesitas para usar Immich?"
     },
     "rev:immich:body": {
-      "h": "088f5ad3e5d0",
-      "t": "**La cronología y los álbumes resultan familiares, pero usted se encarga del servidor.** La versión Agent-Native lo simplifica al limitarle a copias en un solo ordenador Linux."
+      "h": "514ece683d98",
+      "t": "**La línea de tiempo y los álbumes resultan familiares, pero tú ejecutas el servidor.** En el clip, la primera foto de nuestro álbum de prueba Landscapes se abre a pantalla completa y pasa a las dos fotos siguientes antes de cerrarse y volver a la cuadrícula. La versión de Agent-Native simplifica las cosas al limitarte a copias en un solo ordenador Linux."
     },
     "rev:immich:result": {
       "h": "5ac7aac23bbb",
@@ -523,6 +523,18 @@
     "rev:immich:perf": {
       "h": "0cbd18b2c1ab",
       "t": "Con 3,900 fotos ya en la biblioteca, **Immich tardó 25 segundos en añadir 300 más y mostrar todas las vistas previas**. Ente Photos tardó 1 minuto y 53 segundos. Descargar el mismo álbum llevó 0.95 segundos en Immich y 13.75 segundos en Ente.\n\nEl primer inicio de sesión en un navegador nuevo llevó 0.55 segundos en Immich y 5.73 segundos en Ente. En la práctica, ambas aplicaciones recargaron una biblioteca abierta en menos de un segundo, así que sustituimos esa tarea cotidiana por el primer inicio de sesión."
+    },
+    "rev:immich:slides[3].alt": {
+      "h": "eff54c48bc1d",
+      "t": "El álbum Landscapes de Immich con 13 fotos en una cuadrícula. La primera foto, casas blancas sobre una costa verde, se abre a pantalla completa, luego pasa a un valle crepuscular y a un páramo brumoso antes de volver a la cuadrícula."
+    },
+    "rev:immich:slides[3].clip.alt": {
+      "h": "eff54c48bc1d",
+      "t": "El álbum Landscapes de Immich con 13 fotos en una cuadrícula. La primera foto, casas blancas sobre una costa verde, se abre a pantalla completa, luego pasa a un valle crepuscular y a un páramo brumoso antes de volver a la cuadrícula."
+    },
+    "rev:immich:win.alt": {
+      "h": "6824363fc8da",
+      "t": "Un álbum de destacados de viajes en Immich con fotos de faros y desierto agrupadas por día"
     }
   }
 }

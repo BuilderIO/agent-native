@@ -101,8 +101,8 @@
       "t": "DBeaver で作成したフェリーのサンプルテーブル。bikes_left 列が 3 以上の行だけを残すクエリと、すべてのフェリーを表示する2つ目のクエリ。"
     },
     "rev:dbeaver:perf": {
-      "h": "6b332f63fff5",
-      "t": "**閲覧は DataGrip、エクスポートは DBeaver のほうが高速でした。** DataGrip は PostgreSQL の大きな検索結果を約19秒早く表示しました。DBeaver は大きな CSV のエクスポートを約16秒早く完了しました。"
+      "h": "ae0bf58c1424",
+      "t": "**参照では DataGrip が速く、エクスポートでは DBeaver が速かったです。** DataGrip は大きな PostgreSQL 結果をより早く表示しました。DBeaver は大きな CSV エクスポートをより早く終えました。"
     },
     "rev:dbeaver:method[0][0]": {
       "h": "2260fb37924a",
@@ -149,8 +149,8 @@
       "t": "10個中10個を開けました"
     },
     "rev:dbeaver:compat.table.row[0].c[1]": {
-      "h": "07f913ad1dcc",
-      "t": "DBeaverは10個のファイルすべてをエディタタブで開きました。データベースへの接続やSQLの実行は行っていません。"
+      "h": "9bc41cac1b4a",
+      "t": "DBeaver は 10 ファイルすべてを開きました。データベースへの接続や SQL の実行はしていません。"
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
       "h": "e872bdd3db14",

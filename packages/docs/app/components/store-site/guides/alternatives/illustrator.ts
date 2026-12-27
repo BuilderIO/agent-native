@@ -263,14 +263,14 @@ export const illustratorAlternatives: AlternativesGuide = {
         intro:
           "**Keep several logo variations in one file** while you refine the shapes and colors. We used Inkscape on Linux and haven’t tried it on Mac or Windows.",
         good: [
-          "**Join shapes or cut one out of another.** Both gave us a single editable path, and dragging one point reshaped the curve on both sides.",
-          "**Export a single page.** Both pages stayed in our saved file when we reopened it, and we could export the second on its own.",
+          "**Join shapes or cut one out of another.** Union and Difference leave a single editable path whose curves still reshape on both sides when you drag a node.",
+          "**Export a single page.** Multipage SVGs keep every page when reopened, and you can export one page on its own.",
           "**Recolor part of a picture.** Tracing a flat image gave us separate shapes we could recolor one at a time.",
         ],
         bad: [
           "**Keep the original .ai file.** Inkscape can open some Illustrator files but can’t save in that format, so exchange SVG or PDF copies.",
           "**There is no share link for comments.** We found no share or comment command in the menus, so send a PDF for review.",
-          "**Shared text styles take some CSS.** We gave two headings the same CSS class and changed both sizes at once. We found no named styles in the text panel.",
+          "**Shared text styles take some CSS.** Updating several headings together means giving them the same CSS class, since we found no named styles in the text panel.",
         ],
         questions: [
           {
@@ -313,7 +313,7 @@ export const illustratorAlternatives: AlternativesGuide = {
             { status: "partial", text: "Opens .ai (makers)" },
             { status: "partial", text: "Saves .ai, but not reliably" },
             { status: "partial", text: "11 of 20 drawings passed" },
-            "Some **brushes and effects turn into plain shapes**. Eight SVGs failed and one result was unclear.",
+            "Some **brushes and effects turn into plain shapes**. Check exported SVGs for pink boxes behind text and fine lines across maps.",
           ],
         },
         {
@@ -328,13 +328,13 @@ export const illustratorAlternatives: AlternativesGuide = {
         {
           app: "Inkscape",
           cells: [
-            { status: "partial", text: "11 of 12 opened in Inkscape 1.2.2" },
+            { status: "partial", text: "11 of 12 opened" },
             { status: "missing", text: "No .ai in Save As list" },
             {
               status: "partial",
               text: "The SVG kept our edit in Inkscape",
             },
-            "All 11 files with a PDF copy opened, but an older PostScript file didn’t. In a separate check with Inkscape 1.4.3, **only the map with PDF artwork appeared**. We didn’t check the edited SVG back in Illustrator.",
+            "**Needs a PDF copy inside the .ai file**, so older PostScript-only files won’t open. We didn’t check an edited SVG back in Illustrator.",
           ],
         },
       ],

@@ -25,8 +25,8 @@
       "t": "**Les deux panneaux gardent les deux dossiers visibles** pendant que vous triez les fichiers. Les onglets vous permettent aussi de garder d’autres dossiers ouverts."
     },
     "rev:rustyfiles:result": {
-      "h": "c5ee8dac97b5",
-      "t": "Les étiquettes de couleur de Finder apparaissaient dans la barre latérale de RustyFiles."
+      "h": "e15e38baa860",
+      "t": "Les étiquettes de couleur du Finder s'affichent dans RustyFiles."
     },
     "rev:rustyfiles:snag": {
       "h": "40b76d40ebbb",
@@ -129,8 +129,8 @@
       "t": "RustyFiles, ce qui prend le plus de place"
     },
     "rev:rustyfiles:perf": {
-      "h": "a4a82cac0ab3",
-      "t": "Si vous compressez souvent de gros dossiers contenant des fichiers ordinaires, RustyFiles est le meilleur choix : environ 3 secondes, contre plus de 20 pour Finder et muCommander. **Utilisez un autre outil si le ZIP doit conserver les fichiers liés ou permettre aux programmes de fonctionner.** Finder est le plus rapide pour décompresser et n’est qu’à quelques secondes derrière RustyFiles pour la copie. muCommander a mis environ 24 secondes à copier le dossier, contre 13 pour Finder. La décompression lui a pris environ deux fois plus de temps. Nous avons fait le test avec un dossier de 86,602 fichiers : c’est dans ce cas que vous le remarquerez."
+      "h": "bc52b0469833",
+      "t": "**C'est en compressant un gros dossier que RustyFiles se détache, et le Finder est le plus rapide à décompresser.** Utilisez un autre outil si le ZIP doit conserver des fichiers liés ou faire fonctionner des programmes. muCommander est plus lent en copie et en décompression. Ces temps concernent un très gros dossier, les plus petits sembleront donc plus proches."
     },
     "rev:rustyfiles:method[0][0]": {
       "h": "539c116f48a2",
@@ -237,8 +237,8 @@
       "t": "Fichiers liés omis"
     },
     "rev:rustyfiles:compat.table.row[1].c[1]": {
-      "h": "5f67b03c18ce",
-      "t": "RustyFiles a omis un fichier lié sans avertissement, et un programme dans le même ZIP ne fonctionnait plus après la décompression.\n\nLa version installée par Agent-Native utilise le même code pour ignorer les liens."
+      "h": "b9177fb0f2b4",
+      "t": "RustyFiles a omis un fichier lié sans avertissement, et un programme dans le même ZIP ne fonctionnait plus après décompression.\n\nLa version qu'Agent-Native installe fait de même."
     },
     "rev:rustyfiles:compat.table.row[2].c[0]": {
       "h": "5c62db0012fb",
@@ -289,8 +289,8 @@
       "t": "**Oui, pour vérifier le contenu d’un téléchargement volumineux avant de le décompresser.** Double-cliquez sur un ZIP et parcourez son contenu comme s’il s’agissait d’un dossier. Vous pouvez aussi en extraire un seul fichier."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
-      "h": "cdccebc9f35a",
-      "t": "**Utilisez un autre outil pour compresser une application ou un projet de code.** Un ZIP créé avec RustyFiles a omis un fichier lié sans avertissement. Un programme de l’archive ne fonctionnait plus après la décompression."
+      "h": "ff6bf156581a",
+      "t": "**Utilisez un autre outil pour empaqueter une application ou un projet de code.** Un ZIP créé dans RustyFiles peut omettre un fichier lié, sans avertissement. Un programme dans l'archive ne fonctionnait plus après décompression."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
       "h": "04ed03f7103f",

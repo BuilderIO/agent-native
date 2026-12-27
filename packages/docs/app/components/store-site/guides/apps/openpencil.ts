@@ -35,7 +35,7 @@ export const openpencil: AppGuide = {
     bad: [
       "**Clients can’t click through a flow.** Switches and menus can respond in a preview and you can present slides, but use Figma or FigCraft to link whole screens.",
       "**Check the design in Figma before signing off.** Files that looked different in OpenPencil often looked right again in Figma.",
-      "**Pictures can disappear or lose color.** We saw two gray boxes and a missing Figma logo in one design, and five cyclists in black silhouette where FigCraft showed colored shirts in another.",
+      "**Pictures can disappear or lose color.** Imported images can turn into gray boxes, lose embedded logos or flatten into black silhouettes.",
       "**Building a design system takes extra work.** You can’t replace text across a design, create new text and color styles or connect to Figma’s libraries.",
     ],
   },
@@ -99,10 +99,10 @@ export const openpencil: AppGuide = {
       columns: ["Result", "What to expect"],
       rows: [
         {
-          app: "Local Figma files (.fig, Mac app)",
+          app: "Local Figma files (.fig)",
           cells: [
             { status: "partial", text: "19 of 20 matched in Figma" },
-            "Figma opened all 20 copies from the Mac app, and **19 matched apart from our edit**. All 11 designs we could judge on opening looked different in OpenPencil, and another design timed out in the Linux app.",
+            "Figma reopened all 20 copies cleanly, and **19 matched apart from the edit**. Files often look different inside OpenPencil itself, and a large design can time out on Linux.",
           ],
         },
         {
@@ -142,7 +142,7 @@ export const openpencil: AppGuide = {
       "Figma opened all 20 copies without repair and kept each edited heading exact, in place and editable. Apart from that edit, 19 of the 20 views matched the original in Figma.",
     ],
     [
-      "All 11 designs we could judge on opening in OpenPencil looked different, so those and the timeout count as failures. We excluded the other nine because we couldn’t check how they first looked in OpenPencil.",
+      "All 11 designs we could judge on opening in OpenPencil looked different, so those and the timeout count as failures. For example, one design showed two gray boxes and a missing Figma logo, and another turned five colored cyclists into black silhouettes. We excluded the other nine because we couldn’t check how they first looked in OpenPencil.",
     ],
     [
       "We compared the originals and returned copies in Figma in Safari with Figma’s font helper running because desktop sign-in failed. For two designs, the editing and checking Macs had different versions of Avenir and Avenir Next.",
@@ -181,12 +181,12 @@ export const openpencil: AppGuide = {
       blocks: [
         {
           text: [
-            "**OpenPencil works well for quick wording changes.** We could still edit every changed heading when we opened the copies in Figma.",
+            "**OpenPencil works well for quick wording changes.** Text edits stay editable when the file goes back to Figma.",
           ],
         },
         {
           text: [
-            "Check the final layout in Figma because files can look different in OpenPencil. In this IT-Wallet design, OpenPencil flagged five missing or replaced fonts, enough to change line breaks.",
+            "Check the final layout in Figma because files can look different in OpenPencil. Missing or substituted fonts (five in the screen below) can shift line breaks.",
           ],
         },
         {
@@ -243,7 +243,7 @@ export const openpencil: AppGuide = {
         },
         {
           text: [
-            "Both pictures show zero spacing. We haven’t checked whether changing those values produces the same layout.",
+            "We haven’t checked whether changing spacing values produces the same layout in both apps.",
           ],
         },
         {
@@ -271,26 +271,16 @@ export const openpencil: AppGuide = {
     {
       kind: "story",
       id: "developer-handoff",
-      heading: "What can you hand to a developer?",
+      heading: "What type settings can a developer read?",
       blocks: [
         {
           text: [
-            "**A developer can read the type settings in either app.** Both show the same 40-pixel heading, 48-pixel line height and dark gray.",
+            "**A developer can inspect the same type size, line height and color in either app.**",
           ],
         },
         {
           text: [
-            "Figma shows CSS, with the last line cut off here. OpenPencil shows Design JSX.",
-          ],
-        },
-        {
-          text: [
-            "For measurements across a layout, Figma has a fuller inspect view, and full Dev Mode requires a Dev or Full seat. OpenPencil offers HTML, React and Vue export, but we haven’t tried reusing that code.",
-          ],
-        },
-        {
-          text: [
-            "**OpenPencil needs a separate setup for MCP.** Figma and OpenPencil both offer MCP servers that can pass a design to an AI coding assistant.",
+            "Figma shows those values as CSS, while OpenPencil shows Design JSX.",
           ],
         },
         {
@@ -310,6 +300,16 @@ export const openpencil: AppGuide = {
               alt: "OpenPencil’s Design JSX for the same heading shows size 40, line height 48 and color #1A1A1A.",
               detail: "web",
             },
+          ],
+        },
+        {
+          text: [
+            "For measurements across a layout, Figma has a fuller inspect view, and full Dev Mode requires a Dev or Full seat. OpenPencil offers HTML, React and Vue export, but we haven’t tried reusing that code.",
+          ],
+        },
+        {
+          text: [
+            "**OpenPencil needs a separate setup for MCP.** Figma and OpenPencil both offer MCP servers that can pass a design to an AI coding assistant.",
           ],
         },
       ],

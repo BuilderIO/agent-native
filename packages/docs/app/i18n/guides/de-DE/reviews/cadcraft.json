@@ -57,8 +57,8 @@
       "t": "Ein Kunde schickt Ihnen eine AutoCAD-Zeichnung, die Sie geringfügig ändern sollen. **Kann der Kunde sie noch bearbeiten**, wenn Sie sie zurückschicken?"
     },
     "rev:cadcraft:v.good[0]": {
-      "h": "111a755d0b57",
-      "t": "**Lassen Sie Aussparungen frei, wenn Sie eine Platte schraffieren.** Unsere Schraffur blieb nach dem erneuten Öffnen der DXF bearbeitbar und wurde beim Drucken schwarz dargestellt, ohne die Aussparungen auszufüllen."
+      "h": "bb5f7f012c3a",
+      "t": "**Halten Sie Aussparungen frei, wenn Sie ein Paneel schraffieren.** Das Muster auf unserem Paneel druckte in Schwarz und blieb in der gespeicherten DXF bearbeitbar."
     },
     "rev:cadcraft:v.good[1]": {
       "h": "6ba203f1a828",
@@ -101,8 +101,8 @@
       "t": "Drei Kreise auf einem CADCraft-Raster mit geöffneten Werkzeuggruppen, Ebenen und Eigenschaften. Das Menü File öffnet sich, Save As… wird hervorgehoben und das Menü schließt sich. Die Zeichnung ist weiterhin als ungespeichert markiert."
     },
     "rev:cadcraft:perf": {
-      "h": "b3f0aa9540ea",
-      "t": "**CADCraft sparte am meisten Zeit, wenn wir eine ganze Zeichnung verschoben.** Bei einem großen Plan wie unserem mussten wir etwa zwei Sekunden statt elf in AutoCAD warten.\n\nCADCraft zoomte auch schneller heraus und erstellte früher eine PDF. Die Datei wurde ebenfalls etwas schneller geöffnet, aber beide Apps waren so flott, dass Sie den Unterschied kaum bemerken würden."
+      "h": "ef9aeeacbb64",
+      "t": "**Das Verschieben eines ganzen Plans war in CADCraft viel schneller.** Beim Öffnen der Zeichnung bemerkten wir kaum einen Unterschied."
     },
     "rev:cadcraft:method[0][0]": {
       "h": "b749e8e21b9f",
@@ -129,12 +129,12 @@
       "t": "CADCraft fügte 17 Kopien eine leere Ebene hinzu. Bei einer weiteren wurden zwei Linien unter den Bohrhinweisen verkürzt."
     },
     "rev:cadcraft:method[6][0]": {
-      "h": "90722432ed6f",
-      "t": "Die beiden DWGs ließen sich nicht öffnen, und keine der 20 Zeichnungen bestand den Test. AutoCAD konnte eine der von CADCraft gespeicherten Kopien nicht öffnen."
+      "h": "61551503e939",
+      "t": "CADCraft öffnete alle 18 DXFs und keine der DWGs. Keine der 20 bestand."
     },
     "rev:cadcraft:method[7][0]": {
-      "h": "20999707d539",
-      "t": "Bei 14 Zeichnungen sah die Zeichnung selbst in beiden Apps korrekt aus."
+      "h": "1d1ab7465d64",
+      "t": "In 14 sah die Zeichnung selbst in beiden Apps richtig aus. AutoCAD konnte eine der Kopien, die CADCraft speicherte, nicht öffnen."
     },
     "rev:cadcraft:method[8][0]": {
       "h": "17560baecadb",
@@ -197,8 +197,8 @@
       "t": "0 von 20 bestanden"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "dc400c074566",
-      "t": "CADCraft öffnete alle 18 DXFs und keine der beiden DWGs. Vierzehn Zeichnungen sahen in beiden Apps richtig aus. Trotzdem erhielten 17 Kopien eine leere Ebene. In einer Zeichnung waren zwei Linien unter den Bohrhinweisen verkürzt. **AutoCAD konnte eine gespeicherte Kopie nicht öffnen**."
+      "h": "ad6c44ad7425",
+      "t": "**AutoCAD konnte eine gespeicherte Kopie nicht öffnen.** Prüfen Sie auch die Linien um Bohrhinweise, denn zwei kamen in einer Zeichnung verkürzt zurück."
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
@@ -213,8 +213,8 @@
       "t": "Hier keine verknüpfte Zeichnung"
     },
     "rev:cadcraft:compat.table.row[3].c[1]": {
-      "h": "33352d1c6b70",
-      "t": "Die DXF wurde in einem anderen Tab geöffnet, statt im Plan zu erscheinen. Die Desktop-App unterstützt Verknüpfungen, merkt sich aber nach dem Schließen der Datei nicht, welche davon Sie entladen hatten."
+      "h": "6a5d846b330d",
+      "t": "Bitten Sie um einen eigenständigen Plan, denn die verknüpfte DXF öffnete sich in einem separaten Tab. Die Desktop-App unterstützt Links, vergisst aber, welche Sie entladen haben, wenn Sie die Datei schließen."
     },
     "rev:cadcraft:story:draft-a-panel.heading": {
       "h": "1488a5368bdf",
@@ -237,12 +237,12 @@
       "t": "Wie prüfe ich die Größe eines unbeschrifteten Lochs?"
     },
     "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
-      "h": "64fe5aab49d2",
-      "t": "**Wählen Sie den Kreis aus, um seinen Durchmesser abzulesen.** Bei dieser Platte zeigte uns das Eigenschaftenfenster sowohl den Radius als auch den Durchmesser der linken Öffnung."
+      "h": "e6f268ec7c28",
+      "t": "**Wählen Sie den Kreis aus, um seinen Durchmesser abzulesen.** Properties zeigt sowohl den Radius als auch den Durchmesser."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "58b62d826de8",
-      "t": "Die Bohrung ist 98 Zeichnungseinheiten breit. Prüfen Sie vor der Bestellung eines Teils mit einer Bohrung von 98 mm, ob die Zeichnung Millimeter verwendet."
+      "h": "a277d78ee4d2",
+      "t": "Das linke Loch misst 98 Zeicheneinheiten. Das bedeutet nur dann 98 mm, wenn die Zeichnung Millimeter verwendet."
     },
     "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
       "h": "7b3962586c36",

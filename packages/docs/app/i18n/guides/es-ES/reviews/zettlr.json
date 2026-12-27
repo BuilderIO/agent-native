@@ -69,8 +69,8 @@
       "t": "**Los capítulos separados se convierten en un solo documento.** Añádalos a un proyecto, elija el orden y guárdelos todos en un único archivo."
     },
     "rev:zettlr:v.good[2]": {
-      "h": "9f9c087c3f99",
-      "t": "**Al editar los títulos, el resto del texto quedó intacto.** En Linux, los archivos guardados conservaron todas las palabras, aunque en pantalla se vieran distintas."
+      "h": "0820c2a56fd7",
+      "t": "**Nuestras ediciones de encabezados dejaron en paz el resto del texto.** Los archivos guardados conservaron cada palabra, incluso cuando se veían distintos en pantalla (probado en Linux)."
     },
     "rev:zettlr:v.bad[0]": {
       "h": "feda4e11a620",
@@ -93,12 +93,12 @@
       "t": "Zettlr con un capítulo sobre Hokusai abierto, sus archivos a la izquierda y sus títulos a la derecha"
     },
     "rev:zettlr:slides[0].alt": {
-      "h": "a24591b47481",
-      "t": "Búsqueda de Zettlr en notas ficticias sobre ferris, con los resultados en una lista."
+      "h": "82f38e67c792",
+      "t": "Zettlr buscando en unas notas inventadas de Mountain Lakes el término \"mountain\". La lista de resultados muestra coincidencias en varios capítulos, y al elegir una se abre ese capítulo justo en la coincidencia."
     },
     "rev:zettlr:slides[0].clip.alt": {
-      "h": "a24591b47481",
-      "t": "Búsqueda de Zettlr en notas ficticias sobre ferris, con los resultados en una lista."
+      "h": "82f38e67c792",
+      "t": "Zettlr buscando en unas notas inventadas de Mountain Lakes el término \"mountain\". La lista de resultados muestra coincidencias en varios capítulos, y al elegir una se abre ese capítulo justo en la coincidencia."
     },
     "rev:zettlr:slides[1].alt": {
       "h": "7aa92377f0e7",
@@ -249,8 +249,8 @@
       "t": "¿Puede Zettlr convertir los capítulos en un solo documento?"
     },
     "rev:zettlr:story:chapters-in-zettlr.body": {
-      "h": "a98f9e1b7bbd",
-      "t": "**Los capítulos en archivos separados se convierten en un solo libro.** Elija los archivos y su orden en un proyecto.\n\nPuede excluir notas y borradores anteriores aunque estén en la misma carpeta. Si cambia el nombre de un capítulo o añade uno, actualice la lista manualmente.\n\nRevisamos la ventana de exportación en un Mac, pero no exportamos un libro terminado. Los usuarios de Typora han pedido una forma de combinar archivos, y la solicitud sigue abierta."
+      "h": "5afecb1bb77f",
+      "t": "**Los capítulos en archivos separados se convierten en un solo libro.** Elige los archivos y su orden en un proyecto.\n\nPuedes dejar fuera notas y borradores anteriores aunque estén en la misma carpeta. Si renombras un capítulo o añades uno, actualiza tú mismo la lista.\n\nNo hemos exportado un libro terminado desde ahí, así que prueba un capítulo en la ventana de exportación antes de confiar en él. Los usuarios de Typora han pedido una forma de combinar archivos, y la solicitud sigue abierta.\n"
     },
     "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
       "h": "6b5b7b1870dd",
@@ -265,8 +265,8 @@
       "t": "¿Qué debería configurar antes de empezar un borrador largo?"
     },
     "rev:zettlr:story:learning-zettlr.body": {
-      "h": "f5838b2125a9",
-      "t": "**Active primero el guardado automático.** Está desactivado al principio y, en Linux, perdimos una frase nueva en dos ocasiones al forzar el cierre de Zettlr.\n\nDurante nuestra prueba en Linux no se bloqueó por sí solo. Una persona usuaria de Mac informó de nueve bloqueos en las versiones 4.7 y 4.8, algunos en los 15 minutos posteriores a abrir la app.\n\nLos dos últimos, en octubre de 2026, ocurrieron mientras escribía en un capítulo con unas 300 imágenes. El informe sigue abierto.\n\n**Pruebe un capítulo en el formato que vaya a entregar.** Para una página web, un documento de Word o un PDF sencillo no hace falta ningún programa adicional.\n\nPara crear un PDF con el diseño de un artículo impreso, normalmente necesitará un programa gratuito llamado LaTeX."
+      "h": "311a1c02edcc",
+      "t": "**Activa primero el guardado automático.** Viene desactivado y, en dos ocasiones en Linux, perdimos una frase nueva al forzar el cierre de Zettlr.\n\nNo se cerró solo mientras lo usábamos. Un usuario de Mac informó de nueve cierres inesperados en las versiones 4.7 y 4.8, algunos en los 15 minutos posteriores a abrir la app.\n\nLos dos últimos, en octubre de 2026, ocurrieron mientras escribía en un capítulo con unas 300 imágenes. Ese informe sigue abierto.\n\n**Prueba un capítulo en el formato que vayas a entregar.** Una página web, un documento de Word o un PDF sencillo no necesitan software adicional.\n\nPara un PDF con el diseño de un artículo impreso, normalmente necesitarás un programa gratuito llamado LaTeX."
     },
     "rev:zettlr:story:learning-zettlr.img[0].alt": {
       "h": "73aebc2b5b4d",

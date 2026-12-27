@@ -1,3 +1,4 @@
+import { zettlrSearchClip } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -40,7 +41,7 @@ export const typoraAlternatives: AlternativesGuide = {
         "**A folder of chapters stays separate.** Typora searches across a folder, but the request to export all chapters as one document is still open.",
         "**Connecting Zotero takes extra setup.** Typora has no built-in link. A free add-on calls for a separate plugin system and Better BibTeX in Zotero. We haven’t tried it.",
         "**Count the columns before editing a table.** Editing a cell and saving erased text in a row with more cells than headings, while editing the paragraph below left the extra text alone.",
-        "**Replace All can miss some matches.** In a document with 5,149 matches, Typora’s Replace All left 118 unchanged until run a second time. Zettlr changed them all in one go.",
+        "**Replace All can miss some matches.** Typora’s Replace All left 118 unchanged until we ran it a second time. Zettlr changed them all in one go.",
       ],
       quotes: [
         {
@@ -100,7 +101,7 @@ export const typoraAlternatives: AlternativesGuide = {
         intro:
           "**MarkText comes closest to Typora’s live-formatted page for free**, but a table-saving bug on Linux and a possible Mac launch block mean you should work on copies first.",
         good: [
-          "**You can switch to the Markdown source.** Most formatting marks disappear as you type. If a table looks wrong, switch to source view before saving.",
+          "**You can switch to the Markdown source.** Most formatting marks disappear as you type. For a wide table, make your edit in source view (Ctrl+E) first, and work on a copy.",
           "**It helps you concentrate.** Focus mode fades everything but the paragraph you’re on, and Typewriter mode moves that paragraph toward the middle of the screen.",
           "**It’s free, with nothing to unlock.** There’s no trial or license to move between computers, and anyone can read or change its code.",
         ],
@@ -108,7 +109,7 @@ export const typoraAlternatives: AlternativesGuide = {
           "**It can lose table text without warning.** Saving after a title change can erase extra cells in rows wider than their headings for good, and Undo doesn’t bring them back, so work on copies first; editing in source view (Ctrl+E) first kept the text.",
           "**Check a web page before publishing it.** An exported page can link to a picture that exists only on your own computer, so anyone opening it elsewhere would miss the picture.",
           "**A Word file takes extra setup.** MarkText requires a separate free tool called Pandoc, with its menu switched on in settings.",
-          "**Your Mac may block MarkText at first.** A Mac’s command-line check rejected the MarkText download, so we tested MarkText on Linux.",
+          "**Your Mac may block MarkText at first.** The Mac download is unsigned, so macOS may refuse to open it until you allow it.",
         ],
         quotes: [
           {
@@ -154,7 +155,7 @@ export const typoraAlternatives: AlternativesGuide = {
     },
     zettlr: {
       intro:
-        "Zettlr is a free Markdown editor for **writing with sources, footnotes and deadlines**.",
+        "Zettlr is a free Markdown editor for **writing with sources, footnotes and deadlines**. Search across all files lists every match in your chapters, and picking a result opens that chapter at the match.",
       slides: [
         {
           src: "/store-preview/guides/typora/intro-zettlr.webp",
@@ -170,6 +171,7 @@ export const typoraAlternatives: AlternativesGuide = {
         },
       ],
       review: {
+        clip: zettlrSearchClip,
         intro:
           "Zettlr is **the stronger choice for theses, books and cited work**, though it takes more setup and leaves some Markdown symbols and tables looking like plain text.",
         good: [
@@ -262,7 +264,7 @@ export const typoraAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens the folder" },
             { status: "partial", text: "Extra cells at risk" },
-            "Choose File, then Open Folder. Typora’s themes won’t come along. On Linux, formatted view hid extra table cells and **erased them on save; source view kept them intact**.",
+            "Choose File, then Open Folder. Typora’s themes won’t come along. Formatted view hid extra table cells and **erased them on save; source view kept them intact**.",
           ],
         },
         {

@@ -253,8 +253,8 @@
       "t": "Google Takeout 메타데이터 관련 Ente Photos 안내"
     },
     "alt:google-photos:app:immich.intro": {
-      "h": "d60ed0ab77f1",
-      "t": "immich.app의 정식 버전은 **직접 운영하는 서버에서 휴대폰 백업, 얼굴 검색, 공유 앨범을 제공합니다.** Agent-Native 버전은 Docker를 사용하는 Intel 또는 AMD Linux 컴퓨터 한 대에서 작동하며 얼굴 그룹, 지도, 설명으로 검색하는 기능은 없습니다."
+      "h": "87104ae1922e",
+      "t": "immich.app의 정식 버전은 **휴대폰 백업, 얼굴 검색, 내 서버에서의 공유 앨범**을 제공합니다. Agent-Native 에디션은 Docker가 설치된 Intel 또는 AMD Linux 컴퓨터 한 대에서 작동하며 얼굴 그룹, 지도, 설명으로 검색하는 기능은 없습니다. 사진을 직접 찾으려면 둘러보는 수밖에 없습니다. Landscapes 앨범을 열고 사진을 연 다음 앨범을 넘겨 보고 그리드로 돌아옵니다."
     },
     "alt:google-photos:app:immich.slides[0].alt": {
       "h": "1a77d108cf62",
@@ -787,6 +787,10 @@
     "cmp:google-photos:trial.gn[Ente Photos]": {
       "h": "f668a8c46b35",
       "t": "셀프호스팅 웹 앱을 한 대의 Linux 컴퓨터에서 측정했습니다. 새 브라우저에서의 첫 로그인에는 선명한 미리 보기가 준비될 때까지 기다리는 시간이 포함됩니다. Ente는 브라우저에서 사진을 암호화하고 복호화합니다."
+    },
+    "alt:google-photos:app:immich.rev.clip.alt": {
+      "h": "eff54c48bc1d",
+      "t": "사진 13장이 그리드로 표시된 Immich의 Landscapes 앨범. 첫 번째 사진인 녹색 해안 위의 흰 집들을 전체 화면으로 열고, 어스름한 계곡과 안개 낀 황야로 넘어간 뒤 그리드로 돌아옵니다."
     }
   }
 }

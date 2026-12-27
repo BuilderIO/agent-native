@@ -77,3 +77,22 @@ test("OpenWhispr and its file tools match distinct searches", () => {
   assert.equal(match("caption reading speed")[0]?.name, "Check captions");
   assert.equal(match("meeting transcription")[0]?.id, "meetily");
 });
+
+test("Handy matches dictation tools without claiming unrelated tasks", () => {
+  const match = createStoreSearch(
+    [
+      { id: "handy", name: "Handy", text: "Dictate offline" },
+      { modFor: "handy", name: "Spoken formatting", text: "Edit text" },
+      { modFor: "handy", name: "Voice snippets", text: "Save phrases" },
+      { modFor: "figcraft", name: "Merge shades", text: "Combine colors" },
+    ],
+    (item) => item,
+  );
+  assert.equal(match("Handy")[0]?.id, "handy");
+  assert.equal(match("new paragraph")[0]?.name, "Spoken formatting");
+  assert.equal(match("expand phrases")[0]?.name, "Voice snippets");
+  assert.equal(
+    match("a handy tool to combine similar colors")[0]?.name,
+    "Merge shades",
+  );
+});

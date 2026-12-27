@@ -101,24 +101,20 @@
       "t": "Super Productivityは、**すべてのタスクにタイマーがあり、毎日の計画も立てられる**無料のタスクリストです。"
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "2e33db863653",
-      "t": "架空のタスク3件がある Super Productivity の今日のリスト。ポインタが最初のタスクにチェックを付けて完了済みタスクに移動させ、次にチェックを外して Today に戻します。"
-    },
-    "alt:todoist:app:super-productivity.slides[0].clip.alt": {
-      "h": "2e33db863653",
-      "t": "架空のタスク3件がある Super Productivity の今日のリスト。ポインタが最初のタスクにチェックを付けて完了済みタスクに移動させ、次にチェックを外して Today に戻します。"
+      "h": "1363c0a1559b",
+      "t": "ウェブアプリの Super Productivity の今日の画面。「Sketch the garden layout」のタイマーが動いており、見積もり30mに対して1m使ったことが表示され、ヘッダーの Working today は 1m になっています"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Super Productivity の Today ビューにある架空のタスク3件。「Draft field report」の詳細パネルを開き、優先度を High に設定してから None に戻し、パネルを閉じます。"
+      "h": "2e33db863653",
+      "t": "架空のタスク3件がある Super Productivity の今日のリスト。ポインタが最初のタスクにチェックを付けて完了済みタスクに移動させ、次にチェックを外して Today に戻します。"
     },
     "alt:todoist:app:super-productivity.slides[1].clip.alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Super Productivity の Today ビューにある架空のタスク3件。「Draft field report」の詳細パネルを開き、優先度を High に設定してから None に戻し、パネルを閉じます。"
+      "h": "2e33db863653",
+      "t": "架空のタスク3件がある Super Productivity の今日のリスト。ポインタが最初のタスクにチェックを付けて完了済みタスクに移動させ、次にチェックを外して Today に戻します。"
     },
     "alt:todoist:app:super-productivity.slides[2].alt": {
-      "h": "61cafe0a8937",
-      "t": "各タスクにプロジェクトと時間見積もりが付き、その上に1日全体の見積もりがある Super Productivity の今日のタスク"
+      "h": "2efc2f6f80d4",
+      "t": "Super Productivity の Today ビューにある架空のタスク3件。「Draft field report」の詳細パネルを開き、優先度を High に設定してから None に戻し、パネルを閉じます。"
     },
     "alt:todoist:app:super-productivity.slides[3].alt": {
       "h": "16cf894a8e7a",
@@ -213,20 +209,20 @@
       "t": "Vikunjaは、**自分のサーバーで運用できる共有プロジェクト**向けの無料タスクアプリです。"
     },
     "alt:todoist:app:vikunja.slides[0].alt": {
+      "h": "eb537961d095",
+      "t": "Permission メニューを「Read only」で開いた状態の Vikunja のリンク共有フォーム。「Read & write」と「Admin」も選べ、任意のパスワード欄は空になっています"
+    },
+    "alt:todoist:app:vikunja.slides[1].alt": {
       "h": "588e66a7e159",
       "t": "展示タスクがカードとしてボードに並んだ Vikunja"
     },
-    "alt:todoist:app:vikunja.slides[1].alt": {
+    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "e0b62e15486c",
       "t": "展示タスクがリストとして表示された Vikunja"
     },
-    "alt:todoist:app:vikunja.slides[2].alt": {
+    "alt:todoist:app:vikunja.slides[3].alt": {
       "h": "f0ac7fa97c24",
       "t": "12月21日から30日までのタイムラインにバーとして表示された展示タスク10件の Vikunja"
-    },
-    "alt:todoist:app:vikunja.slides[3].alt": {
-      "h": "e01ddd65537d",
-      "t": "表に展示タスクを表示した Vikunja"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -321,8 +317,8 @@
       "t": "Todoist のプロジェクトとタスクを持っていけますか？"
     },
     "alt:todoist:compat.body": {
-      "h": "13b492114729",
-      "t": "**まず1つのプロジェクトを移し、元のものと比べてみましょう。** どちらのアプリも実際のTodoistアカウントではテストしていません。\n\n小規模なCSVテストでは、「毎週金曜日」が期限のタスクから日付と繰り返し設定が警告なしに消えました。"
+      "h": "8eceeada0311",
+      "t": "**まず1つのプロジェクトを移し、元のものと比較してください。** どちらのアプリも実際のTodoistアカウントではテストしていません。\n\nVikunjaへのCSVインポートでは、「毎週金曜日」期限のタスクから、日付と繰り返しの両方を警告なく落とすことがあります。"
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -365,8 +361,8 @@
       "t": "列が結果を決めます"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "81b7699cbc76",
-      "t": "自分のサーバーでは、Todoist の選択肢は初期設定でオフになっています。Vikunja 独自の CSV 列の選択肢を使うと、**タスク名も日付もない状態で取り込まれます**。"
+      "h": "ffc348d2cc49",
+      "t": "ご自身のサーバーではTodoistオプションは初期状態でオフになっています。CSVファイルについては列をご自身で対応付けしてください。そうしないと、**タイトルや日付なしでタスクが届くことがあります**。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -641,8 +637,8 @@
       "t": "Linux app store, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity はプロジェクトを 1.2 秒で開き、Vikunja の 2.8 秒を上回りました。** 再読み込みは Super Productivity が約 2 秒、Vikunja が 2.8 秒でした。プロジェクトを開いた後の8回の検索は、どちらのアプリも合計約 1.8 秒でした。Todoist は1プロジェクトあたりの未完了タスク数が 300 件までに制限されているため、含めることができませんでした。"
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivityは大きなプロジェクトを開き直す処理がVikunjaより明らかに速くなります。** プロジェクトが開いてしまえば、検索はどちらでも同じ速さに感じられます。Todoistはプロジェクトの未完了タスクを300件までに制限しているため、これらの計測には含まれていません。"
     },
     "orig:todoist:perf.scope": {
       "h": "d647cce2abdc",
@@ -673,20 +669,32 @@
       "t": "3ラウンドの中央値 · 2026年12月26日"
     },
     "cmp:todoist:trial.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity はプロジェクトを 1.2 秒で開き、Vikunja の 2.8 秒を上回りました。** 再読み込みは Super Productivity が約 2 秒、Vikunja が 2.8 秒でした。プロジェクトを開いた後の8回の検索は、どちらのアプリも合計約 1.8 秒でした。Todoist は1プロジェクトあたりの未完了タスク数が 300 件までに制限されているため、含めることができませんでした。"
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivityは大きなプロジェクトを開き直す処理がVikunjaより明らかに速くなります。** プロジェクトが開いてしまえば、検索はどちらでも同じ速さに感じられます。Todoistはプロジェクトの未完了タスクを300件までに制限しているため、これらの計測には含まれていません。"
     },
     "cmp:todoist:trial.method": {
       "h": "3b5113428ef2",
       "t": "同じ Mac 上のヘッドレス Chrome で、3,000 件のダミータスクを含むプロジェクトを開いて再読み込みし、そのうち8件を検索しました（Vikunja のサーバーも同じ Mac 上で稼働）。使用したのは Super Productivity 20.3.2 と Vikunja 2.9.1 です。先攻・後攻を入れ替えながら3ラウンド実施しました。各検索は、最後のキー入力から該当タスクが表示されてページが応答するまでを計測しました。8回分の待ち時間を合計し、減点前に1回の検索あたり 0.1 秒の余裕を設けています。Vikunja は1回に 50 件のタスクを表示しました。Super Productivity は 3,000 行すべてを描画しました。表示が変化しなくなった最初の画面を基準にしています。タイトルが読めるようになった時点から計測すると Vikunja は 70 点ではなく 59 点になりますが、評価は同じく C です。これらの時間にはアプリの起動時間は含まれておらず、リモートサーバーの応答時間も反映されていません。"
     },
     "cmp:todoist:trial.gn[Super Productivity]": {
-      "h": "9dfa0ed4353e",
-      "t": "同じ Mac 上のヘッドレス Chrome で、3,000 件のダミータスクを含むプロジェクトを開いて再読み込みし、そのうち8件を検索しました（Vikunja のサーバーも同じ Mac 上で稼働）。"
+      "h": "786372f98d67",
+      "t": "3,000タスクのプロジェクト（開く、再読み込み、検索）で計測し、Vikunjaのサーバーはローカルで動作させました。"
     },
     "cmp:todoist:trial.gn[Vikunja]": {
-      "h": "9dfa0ed4353e",
-      "t": "同じ Mac 上のヘッドレス Chrome で、3,000 件のダミータスクを含むプロジェクトを開いて再読み込みし、そのうち8件を検索しました（Vikunja のサーバーも同じ Mac 上で稼働）。"
+      "h": "786372f98d67",
+      "t": "3,000タスクのプロジェクト（開く、再読み込み、検索）で計測し、Vikunjaのサーバーはローカルで動作させました。"
+    },
+    "alt:todoist:app:super-productivity.slides[2].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Super Productivity の Today ビューにある架空のタスク3件。「Draft field report」の詳細パネルを開き、優先度を High に設定してから None に戻し、パネルを閉じます。"
+    },
+    "alt:todoist:app:vikunja.slides[4].alt": {
+      "h": "e01ddd65537d",
+      "t": "表に展示タスクを表示した Vikunja"
+    },
+    "alt:todoist:app:super-productivity.slides[0].caption": {
+      "h": "4dae5bf2ee75",
+      "t": "Sketch the garden layout はこれまで 1 分かかっており、見積もりは 30 分です。"
     }
   }
 }

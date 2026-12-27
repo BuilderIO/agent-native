@@ -181,12 +181,12 @@
       "t": "OpenClaw 是一款由您自行运行的开源助手，**专为日常小任务和可自行编辑的记忆文件而设计**。"
     },
     "alt:manus:app:openclaw.slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw 左侧显示一段关于逾期发票的聊天，右侧显示包含图表和客户列表的仪表板"
+      "h": "52395d45a112",
+      "t": "OpenClaw 每周望远镜新闻自动化，已设置为每周一早上发送到某个聊天，目前尚无活动"
     },
     "alt:manus:app:openclaw.slides[1].alt": {
-      "h": "90cd7585fb80",
-      "t": "OpenClaw 聊天中有一张比较 Victoria 和 Vancouver 费用的表格，随后发出一条票价下降的提醒"
+      "h": "a14abee8aca8",
+      "t": "OpenClaw 左侧显示一段关于逾期发票的聊天，右侧显示包含图表和客户列表的仪表板"
     },
     "alt:manus:app:openclaw.rev.intro": {
       "h": "c7896c14db36",
@@ -613,12 +613,12 @@
       "t": "目前无法测试"
     },
     "gr:alternatives/manus:OpenClaw:Compatibility.s": {
-      "h": "47af779912ed",
-      "t": "OpenClaw 只能通过正在运行的 gateway 从另一套 OpenClaw 配置导入过往会话，因此这一轮我们无法测试将食谱聊天记录迁移到 OpenClaw。"
+      "h": "eb69c6b95a4d",
+      "t": "OpenClaw 2026.12.21 在三轮运行中，每次都读取了 10 个本地技能文件中的全部 10 个文件里的名称、描述和说明。文件是我们自己写的，所以没有等级。我们没有运行这些技能，也没有从 Manus 迁移聊天记录。"
     },
     "gr:alternatives/manus:OpenClaw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未测试"
+      "h": "f83d298e6751",
+      "t": "未评分"
     },
     "gr:alternatives/manus:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",
@@ -629,12 +629,12 @@
       "t": "目前无法测试"
     },
     "gr:alternatives/manus:Hermes Agent:Compatibility.s": {
-      "h": "1af6adff0803",
-      "t": "Hermes Agent 只能从 Claude Code 或 Codex 导入过往会话，因此我们无法测试将食谱聊天记录迁移到 Hermes Agent。"
+      "h": "b822b288833b",
+      "t": "Hermes Agent 0.23.5 在三轮运行中，每次都读取了 10 个本地技能文件中的全部 10 个文件里的名称、描述和说明。文件是我们自己写的，所以没有等级。我们没有运行这些技能，也没有从 Manus 迁移聊天记录。"
     },
     "gr:alternatives/manus:Hermes Agent:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未测试"
+      "h": "f83d298e6751",
+      "t": "未评分"
     },
     "gr:alternatives/manus:Hermes Agent:Performance.s": {
       "h": "b99d0ea80cb5",
@@ -667,6 +667,10 @@
     "cmp:manus:fb[1].q[4].source": {
       "h": "e0d9042b83aa",
       "t": "Bluesky, March 2026"
+    },
+    "alt:manus:app:openclaw.slides[2].alt": {
+      "h": "90cd7585fb80",
+      "t": "OpenClaw 聊天中有一张比较 Victoria 和 Vancouver 费用的表格，随后发出一条票价下降的提醒"
     }
   }
 }

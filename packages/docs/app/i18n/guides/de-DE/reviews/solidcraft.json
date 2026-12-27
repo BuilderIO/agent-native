@@ -37,8 +37,8 @@
       "t": "Funktionen"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "ab6b518fecb6",
-      "t": "**Bitten Sie vor dem Wechsel um eine STEP-Kopie.** SolidCraft konnte keine unserer SOLIDWORKS-Bauteildateien öffnen. Mit STEP können Sie die Form bearbeiten, verlieren aber die ursprünglichen Skizzen und Verknüpfungen."
+      "h": "6a9e84a5a616",
+      "t": "**Bitten Sie vor dem Wechsel um eine STEP-Kopie.** SolidCraft konnte native SOLIDWORKS-Teiledateien nicht öffnen. Mit STEP können Sie die Form bearbeiten, verlieren aber die ursprünglichen Skizzen und Verknüpfungen."
     },
     "rev:solidcraft:takeaway": {
       "h": "efaf5797362c",
@@ -69,8 +69,8 @@
       "t": "**Nutzer berichten, dass sie Bauteile mit KI erstellen.** Der Desktop-Chat unterstützt Claude Code und Codex."
     },
     "rev:solidcraft:v.bad[0]": {
-      "h": "de24b302cd43",
-      "t": "**Sie benötigen eine STEP-Kopie.** Keines unserer nativen SOLIDWORKS-Teile ließ sich öffnen, und für SolidCraft ist auch keine Möglichkeit zum Öffnen von Baugruppen dokumentiert."
+      "h": "ef66e06c6763",
+      "t": "**Sie brauchen eine STEP-Kopie.** SolidCraft konnte native SOLIDWORKS-Teile nicht öffnen und hat auch keine dokumentierte Unterstützung für native Baugruppen."
     },
     "rev:solidcraft:v.bad[1]": {
       "h": "f866485e25ef",
@@ -81,8 +81,8 @@
       "t": "**Zum Fräsen benötigen Sie ein anderes Werkzeug.** SOLIDWORKS umfasst mit einem Abonnement einfaches Fräsen, während SolidCraft die Fertigung auf seiner Roadmap aufführt."
     },
     "rev:solidcraft:perf": {
-      "h": "0aa6b1dbffed",
-      "t": "**SolidCraft wirkte im Vergleich zu FreeCAD schnell**, besonders beim Öffnen unseres großen Modells. In SolidCraft konnten wir das ganze Modell in etwa einer Sekunde sehen, in FreeCAD dauerte es acht Sekunden.\n\nAuch beim Export war SolidCraft etwa doppelt so schnell. FreeCAD änderte die Größe eine halbe Sekunde schneller, stürzte bei dieser Aufgabe aber einmal ab.\n\nWir haben ein großes Modell auf einem Mac getestet. SOLIDWORKS, das unter Windows läuft, haben wir nicht zeitlich gemessen."
+      "h": "c5a1f6fb5075",
+      "t": "**SolidCraft fühlt sich beim Öffnen und Exportieren einer schweren STEP-Baugruppe viel reaktionsschneller an als FreeCAD.** FreeCAD kann sich beim Skalieren des ganzen Modells etwas schneller anfühlen, aber speichern Sie zuerst, denn bei uns stürzte die App einmal beim Verändern der Größe ab.\n\nSOLIDWORKS wird hier nicht gestoppt, weil es nur unter Windows läuft, und die Geschwindigkeiten können bei anderen Modellen abweichen."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -137,12 +137,12 @@
       "t": "Was Sie erwarten können"
     },
     "rev:solidcraft:compat.table.row[0].c[0]": {
-      "h": "d65401ccdf4c",
-      "t": "Alle 10 getesteten Dateien abgelehnt, nur Öffnen getestet"
+      "h": "603a7f9eceab",
+      "t": "0 von 10 Teilen öffneten sich"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "104f54ce51ae",
-      "t": "SolidCraft hat keines unserer 10 Bauteile (.sldprt) geöffnet. Für Bauteile und Baugruppen (.sldasm) **speichern Sie eine STEP-Kopie**, solange Sie noch SOLIDWORKS verwenden."
+      "h": "d5e0b546d6ec",
+      "t": "Native Teile (.sldprt) öffneten sich nicht (0 von 10), und native Baugruppen (.sldasm) werden nicht unterstützt. **Speichern Sie eine STEP-Kopie**, solange Sie noch SOLIDWORKS haben."
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -165,8 +165,8 @@
       "t": "Wird erneut als Volumenkörper geöffnet"
     },
     "rev:solidcraft:compat.table.row[3].c[1]": {
-      "h": "55e8b55d3d1b",
-      "t": "In Agent-Native speichert ⌘S innerhalb von SolidCraft. Verwenden Sie daher Download design, um eine .sc-Datei auf Ihrem Mac zu speichern. Der Volumenkörper war noch vorhanden, als wir unsere Datei erneut öffneten."
+      "h": "46c631519583",
+      "t": "In Agent-Native speichert ⌘S innerhalb von SolidCraft. Verwenden Sie daher „Download design“, um eine lokale .sc-Kopie zu behalten. Das erneute Öffnen einer heruntergeladenen .sc-Datei behielt den massiven Körper intakt."
     },
     "rev:solidcraft:story:revise-a-part.heading": {
       "h": "7a39147eb2f0",

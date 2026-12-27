@@ -61,8 +61,8 @@
       "t": "**Puede llevarse los subtítulos.** Corrija errores en la lista de subtítulos junto al vídeo y exporte el texto y los tiempos corregidos como un archivo SRT que podrá reutilizar fuera de Concat."
     },
     "rev:concat:v.good[1]": {
-      "h": "c7aa358361a4",
-      "t": "**Puedes terminar un vídeo sin pagar.** No necesitas una cuenta y nuestra exportación no tenía marca de agua (no comprobamos 4K). En CapCut, algunas opciones de subtítulos pueden mostrar un aviso de Pro al exportar."
+      "h": "048476014545",
+      "t": "**Puedes terminar un vídeo sin pagar.** No necesitas una cuenta y nuestra exportación estándar no tenía marca de agua (no hemos comprobado 4K), mientras que algunas opciones de subtítulos de CapCut pueden activar un aviso de Pro al exportar."
     },
     "rev:concat:v.good[2]": {
       "h": "4c3ef6532c0e",
@@ -145,8 +145,8 @@
       "t": "En Linux, una herramienta envió clics del ratón y pulsaciones de teclas a Concat. Movimos un archivo de origen en un proyecto de prueba aparte y volvimos a vincular ambos usos con Locate."
     },
     "rev:concat:method[3][0]": {
-      "h": "23a7bb74b2c5",
-      "t": "Para los 20 archivos públicos, volvimos a abrir las dos ediciones y revisamos las exportaciones en la app. Unos scripts comprobaron fotogramas individuales, la duración de cada exportación y las formas de onda de los cuatro efectos de sonido."
+      "h": "39f0ff1d7366",
+      "t": "Para los 20 archivos públicos (12 vídeos, tres fotos, cuatro archivos de audio y un archivo de subtítulos), volvimos a abrir ambas ediciones e inspeccionamos las exportaciones en la app. Los scripts comprobaron fotogramas concretos, la duración de cada exportación y las formas de onda de los cuatro efectos de sonido."
     },
     "rev:concat:method[4][0]": {
       "h": "db8412b3060d",
@@ -161,8 +161,8 @@
       "t": "En Linux, comparamos los controles de títulos, stickers y máscaras con el código fuente publicado de Concat. Concat confirmó que se podía guardar una plantilla."
     },
     "rev:concat:method[7][0]": {
-      "h": "e81cf97b51ac",
-      "t": "También importamos en Linux un proyecto sin cifrar, con formato de CapCut y creado mediante un script con pycapcut. No lo abrimos en CapCut. Un título editado se conservó al volver a abrirlo en Concat, y no puntuamos el intercambio de archivos MP4."
+      "h": "e94ce92511b4",
+      "t": "También importamos un proyecto sin cifrar en formato CapCut creado por un script con pycapcut en Linux (cinco tomas, dos clips de sonido y seis bloques de texto). Nunca lo abrimos en CapCut. Un título editado en él sobrevivió al volver a abrirlo en Concat, y no puntuamos el intercambio en MP4."
     },
     "rev:concat:method[8][0]": {
       "h": "a0d2347b6305",
@@ -253,8 +253,8 @@
       "t": "Un vídeo terminado puede pasar de una aplicación a otra, pero no encontramos una forma de enviar una línea de tiempo editable de vuelta a CapCut."
     },
     "rev:concat:compat.table.caption": {
-      "h": "62a7fba11ee2",
-      "t": "No puntuamos esta importación porque no encontramos 10 proyectos de CapCut publicados con sus archivos multimedia originales. Solo nuestra edición de 18 segundos procedía de CapCut. No probamos proyectos cifrados o complejos, vídeos verticales de móvil, grabaciones de cámara en 4K ni HDR."
+      "h": "297be37047b5",
+      "t": "Esta importación no tiene nota, porque no pudimos encontrar 10 proyectos de CapCut publicados con sus medios originales. Concat abrió nuestra edición de 18 segundos y los tres proyectos de seis segundos con ambos cortes en su sitio. Mostró un aviso de audio en cada proyecto silencioso. Los clips no tenían pistas de audio. No hemos probado proyectos cifrados o complejos, grabaciones verticales de teléfono, grabaciones de cámara en 4K ni HDR."
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -269,24 +269,24 @@
       "t": "Importación en un solo sentido"
     },
     "rev:concat:compat.table.row[0].c[1]": {
-      "h": "2e7cb355610b",
-      "t": "Nuestro proyecto sencillo se abrió con los tres clips en orden, aunque al borrar el del medio quedó un hueco. En otro proyecto más grande, que nunca habíamos abierto en CapCut, se importaron las cinco tomas, los dos clips de sonido y los seis bloques de texto."
+      "h": "d19c9e057089",
+      "t": "Un corte sencillo de CapCut puede abrirse con sus clips en orden, aunque eliminar un clip del medio dejó un hueco en nuestra línea de tiempo. No hemos probado proyectos de CapCut complejos ni cifrados."
     },
     "rev:concat:compat.table.row[1].c[0]": {
       "h": "01aa68a7f543",
       "t": "20 de 20"
     },
     "rev:concat:compat.table.row[1].c[1]": {
-      "h": "b51cb26431dc",
-      "t": "Los cambios en 12 vídeos, tres fotos, cuatro archivos de audio y un archivo de subtítulos seguían ahí al volver a abrir el proyecto y también en los MP4 exportados. Los vídeos no tenían audio utilizable, así que **comprueba la sincronización con tus propios vídeos**."
+      "h": "cd98950e23d3",
+      "t": "Las ediciones en los 20 archivos de vídeo, foto, audio y subtítulos sobrevivieron al volver a abrirlas y a la exportación a MP4. Los clips de prueba no tenían audio utilizable, así que **comprueba la sincronización con tu propio material**."
     },
     "rev:concat:compat.table.row[2].c[0]": {
       "h": "bffc39ae5c8b",
       "t": "Funcionó una vez"
     },
     "rev:concat:compat.table.row[2].c[1]": {
-      "h": "87287a065ef8",
-      "t": "Un vídeo corto de Concat se abrió en CapCut, y Concat volvió a abrirlo después de que allí lo recortáramos y cambiáramos el volumen. La ventana de exportación de vídeo de Concat no tiene opción para crear un archivo de subtítulos independiente, así que importamos el nuestro en CapCut."
+      "h": "beccbbbf8fe8",
+      "t": "Los MP4 renderizados pueden ir y venir entre Concat y CapCut. La exportación de vídeo no incluye un archivo de subtítulos aparte, así que exporta tu SRT por separado."
     },
     "rev:concat:story:correct-captions.heading": {
       "h": "df5f3fdc3f4f",
@@ -313,8 +313,8 @@
       "t": "¿Qué pasa con la edición cuando cambias la velocidad de un clip?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "bd8ae05d0af2",
-      "t": "**Los subtítulos siguen la voz, pero puede que tengas que cerrar los huecos a mano.** Al acelerar y ralentizar una narración, los subtítulos se desplazaron para seguirla. No hemos comprobado de oído si el tiempo coincide.\n\nEl siguiente clip no se mueve cuando acortas uno. Uno de nuestros clips dejó un hueco vacío detrás, así que tendrías que arrastrar el siguiente hasta su sitio."
+      "h": "85805b9b6d5c",
+      "t": "**Los subtítulos pueden seguir los cambios de velocidad, aunque no hemos comprobado la sincronización de oído.** Cambiar la velocidad de una voz en off desplazó sus subtítulos junto con el audio en nuestra edición.\n\n**Espera cerrar los huecos tú mismo.** Acortar un clip puede dejar un hueco vacío antes del siguiente, así que puede que tengas que arrastrarlo hasta su sitio."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",
@@ -333,8 +333,8 @@
       "t": "¿Puedes hacer un vídeo para TikTok y YouTube?"
     },
     "rev:concat:story:vertical-video.body": {
-      "h": "d9af1f6ad2d4",
-      "t": "**Sí, pero tendrás que reajustar el encuadre toma por toma.** En un vídeo apaisado, los clips verticales aparecen con barras negras a los lados, a menos que los amplíes. También puedes acercar y desplazar la imagen dentro de una toma para mantener al sujeto a la vista.\n\nSolo hemos exportado una versión vertical, creada a partir de fotos animadas. Prueba con una grabación de tu teléfono antes de cambiarte."
+      "h": "544d16d580ce",
+      "t": "**Sí, pero espera tener que reencuadrar toma por toma.** Los clips horizontales y verticales necesitan ampliarse o aplicar zoom y panorámica con fotogramas clave para evitar barras negras y mantener el sujeto a la vista.\n\nNo hemos probado a exportar material real de teléfono ni una versión horizontal, así que prueba una grabación de tu propio teléfono antes de cambiar."
     },
     "rev:concat:story:vertical-video.img[0].alt": {
       "h": "f5648d129376",
@@ -353,8 +353,8 @@
       "t": "¿Puedes poner una imagen sobre el vídeo en Concat?"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "a1f0e1d3d173",
-      "t": "**Sí, para un inserto sencillo.** Una máscara puede recortar una foto a un círculo y colocarla sobre la toma. La nuestra seguía en su sitio después de reabrir el proyecto. No lo hemos probado con un segundo video, como una grabación de webcam.\n\n**No cuentes con que Concat reemplace un fondo irregular.** Despejó la mayor parte de un cielo azul, pero quedaron rastros alrededor de las torres de lanzamiento. No probamos un croma verde real ni su recorte automático de personas."
+      "h": "ac601e3bd43c",
+      "t": "**Sí, para una inserción sencilla en foto.** Nuestra máscara circular se mantuvo en su sitio tras volver a abrirla, aunque no hemos probado a superponer un segundo vídeo como una webcam.\n\n**No cuentes con que Concat limpie un fondo irregular.** La clave de color dejó estrías en los bordes sobre un cielo irregular en nuestra prueba, y no hemos probado una pantalla verde real ni un recorte automático de personas."
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",
@@ -497,12 +497,12 @@
       "t": "CapCut tiene versiones para iPhone y Android. Concat tiene versión para Android, pero ya no se publican versiones para iPhone."
     },
     "rev:concat:note:watermark": {
-      "h": "07231c758841",
-      "t": "CapCut indica que una exportación web gratuita en 4K puede llevar una marca de agua. Al principio, en medio y al final de una película exportada desde Concat en un Mac con la configuración predeterminada no vimos ninguna. No comprobamos si ocurría lo mismo con una exportación en 4K."
+      "h": "6945f63675cd",
+      "t": "CapCut afirma que una exportación web gratuita a 4K puede llevar una marca de agua. Nuestra exportación estándar de Concat no tenía marca de agua, aunque no hemos comprobado 4K."
     },
     "rev:concat:note:exchange": {
-      "h": "d1892e518358",
-      "t": "Concat abrió nuestro sencillo proyecto de CapCut con los tres clips en orden. No encontramos ninguna forma de enviar de vuelta a CapCut una línea de tiempo editable."
+      "h": "29df4b4af11e",
+      "t": "Concat puede abrir un corte sencillo de CapCut con sus clips en orden, pero no encontramos ninguna forma de devolver una línea de tiempo editable a CapCut."
     },
     "rev:concat:note:srt": {
       "h": "2442a43181a3",
@@ -581,8 +581,8 @@
       "t": "No probado"
     },
     "gr:reviews/concat:Concat:Compatibility.s": {
-      "h": "29e951f6f47c",
-      "t": "Probamos un proyecto que hicimos en CapCut. Para poner una nota hacen falta 10 proyectos publicados por otras personas con sus archivos multimedia originales."
+      "h": "775ed42eb7dd",
+      "t": "Concat abrió los cuatro proyectos sencillos que creamos en CapCut. Una nota necesita 10 proyectos publicados por otras personas con sus medios originales."
     },
     "gr:reviews/concat:Concat:Compatibility.st": {
       "h": "f83d298e6751",

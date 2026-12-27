@@ -517,8 +517,8 @@
       "t": "Dropbox: Eine gelöschte Datei wiederherstellen"
     },
     "orig:dropbox:perf.summary": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing übertrug 400 kleine Dateien in etwa 12 Sekunden in den zweiten Ordner, Nextcloud brauchte dafür 44 Sekunden. Das Hinzufügen einer 1 GiB großen Datei dauerte bei Syncthing etwa 16 Sekunden und bei Nextcloud 42 Sekunden.\n\nNur 8 MiB in der Mitte dieser Datei zu ändern, dauerte fast so lange wie die Übertragung der ganzen Datei. Bei Syncthing warteten wir 16 Sekunden, bei Nextcloud 41 Sekunden."
+      "h": "b371377cac72",
+      "t": "Syncthing verschob 400 kleine Dateien in einen zweiten Ordner viel schneller als Nextcloud, und eine 1 GiB-Datei kam in deutlich unter der Hälfte der Zeit an. Ein kleiner Teil dieser Datei zu ändern dauerte in beiden fast so lange wie alles zu senden, sodass kleine Bearbeitungen Ihnen nicht viel Zeit sparen."
     },
     "orig:dropbox:perf.scope": {
       "h": "b2dbdd7905a0",
@@ -689,8 +689,8 @@
       "t": "Medianzeit bis eine vollständige Kopie im zweiten Ordner lag, fünf Durchläufe · 26. Dezember 2026"
     },
     "cmp:dropbox:trial.summary": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing übertrug 400 kleine Dateien in etwa 12 Sekunden in den zweiten Ordner, Nextcloud brauchte dafür 44 Sekunden. Das Hinzufügen einer 1 GiB großen Datei dauerte bei Syncthing etwa 16 Sekunden und bei Nextcloud 42 Sekunden.\n\nNur 8 MiB in der Mitte dieser Datei zu ändern, dauerte fast so lange wie die Übertragung der ganzen Datei. Bei Syncthing warteten wir 16 Sekunden, bei Nextcloud 41 Sekunden."
+      "h": "b371377cac72",
+      "t": "Syncthing verschob 400 kleine Dateien in einen zweiten Ordner viel schneller als Nextcloud, und eine 1 GiB-Datei kam in deutlich unter der Hälfte der Zeit an. Ein kleiner Teil dieser Datei zu ändern dauerte in beiden fast so lange wie alles zu senden, sodass kleine Bearbeitungen Ihnen nicht viel Zeit sparen."
     },
     "cmp:dropbox:trial.method": {
       "h": "f0a38ff4d01b",

@@ -153,8 +153,8 @@
       "t": "19 张中有 12 张在两款应用中看起来正确"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "d5fdd31d9c28",
-      "t": "全部 19 张都保留了编辑，18 张在 PowerPoint 中看起来也正确。评分还计入同一演示文稿中每五张幻灯片在 DeckCraft 网页编辑器中的外观。"
+      "h": "21dafe30a82f",
+      "t": "每个文件都保留了你的修改，其中 18 份在 PowerPoint 中看起来也正确。有些幻灯片在 DeckCraft 里本身可能看起来不同，所以发送前请在两边都检查一遍。"
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",

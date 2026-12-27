@@ -125,12 +125,12 @@
       "t": "Open WebUI ist eine Chat-App, die Sie selbst betreiben, mit einem Modell auf Ihrem Computer oder einem, dessen Betrieb Sie bei einem Anbieter bezahlen."
     },
     "alt:chatgpt:app:open-webui.slides[0].alt": {
-      "h": "78ea72120206",
-      "t": "Ein Chat in Open WebUI mit einer Frage zu Python und einer Antwort mit zwei Codeblöcken, und frühere Chats links aufgelistet"
+      "h": "12c057196ac9",
+      "t": "Ein Open WebUI-Chat in unserem Offline-Test mit einem Bild des James-Webb-Teleskops über der Eingabeaufforderung und darunter die Antwort des Modells mit seiner Galerie-Beschriftung"
     },
     "alt:chatgpt:app:open-webui.slides[0].caption": {
-      "h": "1f38afea4e96",
-      "t": "Eine von uns geschriebene Beispielantwort."
+      "h": "cb33b7966cd3",
+      "t": "Unser Test (Open WebUI 0.14.3, offline): Ein Teleskopbild über der Eingabeaufforderung angehängt, beantwortet mit einer Galerie-Beschriftung."
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
       "h": "a84c6d3eecf5",
@@ -249,12 +249,12 @@
       "t": "**Projekte halten Dateien zusammen.** Jan lässt Sie Dokumente einmal in ein Projekt hochladen, sodass jeder Chat darin nach denselben Dateien fragen kann."
     },
     "alt:chatgpt:app:jan.rev.bad[0]": {
-      "h": "a39a7a75110b",
-      "t": "**Websuche kann dem Startermodell den Platz ausgehen lassen.** Mit eingeschalteter Suche ging Jans eigenem Modell auf einem 16 GB Mac beide Male der Platz aus und es antwortete nie; mit ausgeschalteter Suche funktionierte dieselbe Frage."
+      "h": "ddbd94ddcb09",
+      "t": "**Die Websuche kann dem Starter-Modell den Raum ausgehen lassen.** Auf einem 16 GB Mac verhinderte das Einschalten der Websuche, dass das Starter-Modell von Jan überhaupt antwortete, schalten Sie die Suche also aus, wenn Antworten ausbleiben."
     },
     "alt:chatgpt:app:jan.rev.bad[1]": {
-      "h": "7af1bd7122c4",
-      "t": "**Das Startermodell bekommt Fakten falsch.** Ohne Suche enthielt ein Drei-Tage-Plan für Lissabon den Bahnhof São Bento, der in Porto liegt."
+      "h": "2c9fdba6da22",
+      "t": "**Das Starter-Modell liegt bei Fakten daneben.** Ohne Websuche platzierte es den Bahnhof São Bento von Porto in einer Reiseroute für Lissabon."
     },
     "alt:chatgpt:app:jan.rev.bad[2]": {
       "h": "74d38bdfd857",
@@ -437,8 +437,8 @@
       "t": "Um ChatGPT-Unterhaltungen in Gemini zu importieren, benötigen Sie ein privates Google-Konto und müssen mindestens 18 Jahre alt sein. **Der Import ist derzeit im EWR, in der Schweiz und im Vereinigten Königreich nicht verfügbar**. Fügen Sie Dateien bei neuen Chats separat hinzu."
     },
     "alt:chatgpt:cred[0].text": {
-      "h": "0efdc7dfa3d5",
-      "t": "Open-WebUI-Bild: eine von uns geschriebene Beispielantwort."
+      "h": "108b1ede46fb",
+      "t": "Bild zu Open WebUI: unser Offline-Test von Version 0.14.3; das angehängte Bild sind NASAs Cosmic Cliffs (NASA, ESA, CSA und STScI)."
     },
     "orig:chatgpt:plans": {
       "h": "91a4a5147187",
@@ -466,7 +466,7 @@
     },
     "cmp:chatgpt:takeaway": {
       "h": "958abff86c2b",
-      "t": "**Wechseln Sie zu Open WebUI**, wenn Sie die meisten Alltagswerkzeuge von ChatGPT auf einem Server möchten, den Sie betreiben, einschließlich Stimme, Gedächtnis über Chats hinweg und Prompts nach Zeitplan, oder Chat für eine Familie oder ein Team. \\n\\n**Wechseln Sie zu Jan**, wenn Sie eine App herunterladen und mit einem Modell auf Ihrem eigenen Computer chatten möchten, ohne einen Server zu betreiben. Chats mit seinem eigenen Modell bleiben auf Ihrem Computer, aber dieses Modell ist klein, prüfen Sie also die Fakten, die es Ihnen gibt.\\n\\n**Bleiben Sie bei ChatGPT**, wenn Sie ein einsatzbereites Modell möchten oder auf Bilderstellung, Live-Video oder eine Telefon-App angewiesen sind.\\n\\nSie können ChatGPT auch für eingebaute Werkzeuge verwenden und Open WebUI oder Jan mit einem lokalen Modell für Chats betreiben, die Sie auf Ihrem Computer behalten möchten."
+      "t": "**Wechseln Sie zu Open WebUI**, wenn Sie die meisten Alltagswerkzeuge von ChatGPT auf einem Server möchten, den Sie betreiben, einschließlich Stimme, Gedächtnis über Chats hinweg und Prompts nach Zeitplan, oder Chat für eine Familie oder ein Team. \n\n**Wechseln Sie zu Jan**, wenn Sie eine App herunterladen und mit einem Modell auf Ihrem eigenen Computer chatten möchten, ohne einen Server zu betreiben. Chats mit seinem eigenen Modell bleiben auf Ihrem Computer, aber dieses Modell ist klein, prüfen Sie also die Fakten, die es Ihnen gibt.\n\n**Bleiben Sie bei ChatGPT**, wenn Sie ein einsatzbereites Modell möchten oder auf Bilderstellung, Live-Video oder eine Telefon-App angewiesen sind.\n\nSie können ChatGPT auch für eingebaute Werkzeuge verwenden und Open WebUI oder Jan mit einem lokalen Modell für Chats betreiben, die Sie auf Ihrem Computer behalten möchten."
     },
     "cmp:chatgpt:method": {
       "h": "d87cb461c72f",
@@ -733,12 +733,12 @@
       "t": "Noch nicht testbar"
     },
     "gr:alternatives/chatgpt:Jan:Compatibility.s": {
-      "h": "3068b9975ef3",
-      "t": "Die Entwickler von Jan bieten keine Möglichkeit, frühere Chats zu importieren. Daher konnten wir nicht testen, ob sich Rezept-Chats zu Jan übertragen lassen."
+      "h": "cd7a4fa83da1",
+      "t": "Jan 0.8.8 hat den Text aller 10 Dateien in jedem der drei neuen Projekte auf einem Mac indexiert. Wir haben die Dateien selbst geschrieben, daher gibt es keine Bewertung. Wir haben keine Antworten zu den Dateien getestet und keine früheren Chats aus ChatGPT importiert."
     },
     "gr:alternatives/chatgpt:Jan:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:alternatives/chatgpt:Jan:Performance.s": {
       "h": "e5b8095568df",

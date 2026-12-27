@@ -20,10 +20,6 @@
       "h": "3693dffc32dd",
       "t": "**Finder a des onglets mais pas de vue partagée.** Pour voir deux dossiers sans rapport côte à côte, alignez deux fenêtres. Double-cliquer un ZIP le déballe."
     },
-    "alt:finder:orig.slides[0].alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Finder en vue liste avec Sample1 et Sample1 copy dans le dossier Run1"
-    },
     "alt:finder:orig.rev.intro": {
       "h": "279da0fc6f0c",
       "t": "**Finder reste le gestionnaire de fichiers le mieux intégré à un Mac**, mais pour trier des fichiers entre deux dossiers, il faut jongler avec les fenêtres."
@@ -345,8 +341,8 @@
       "t": "pour un gestionnaire de fichiers Mac payant à deux volets"
     },
     "orig:finder:perf.summary": {
-      "h": "a4a82cac0ab3",
-      "t": "Si vous compressez souvent de grands dossiers contenant des fichiers ordinaires, RustyFiles est le choix évident : environ 3 secondes, contre plus de 20 pour Finder et muCommander. **Utilisez un autre outil si l’archive ZIP doit préserver le fonctionnement des fichiers liés ou des programmes.** Finder est le plus rapide pour la décompression et ne dépasse RustyFiles que de quelques secondes pour la copie. muCommander a mis environ 24 secondes à copier le dossier, contre 13 pour Finder. Il a mis environ deux fois plus de temps à le décompresser. Nous avons testé un dossier de 86,602 fichiers : c’est pour ce type de volume que vous le remarquerez."
+      "h": "bc52b0469833",
+      "t": "**C’est en zippant un gros dossier que RustyFiles se détache, et Finder est le plus rapide pour dézipper.** Utilisez un autre outil si le ZIP doit conserver les fichiers liés ou les programmes fonctionnels. muCommander est plus lent pour copier et dézipper. Ces temps concernent un très gros dossier, donc les plus petits sembleront plus proches."
     },
     "orig:finder:perf.scope": {
       "h": "ea8021da0b41",
@@ -497,8 +493,8 @@
       "t": "GitHub, 2026, sur Windows 11"
     },
     "cmp:finder:trial.summary": {
-      "h": "a4a82cac0ab3",
-      "t": "Si vous créez souvent des archives ZIP de grands dossiers contenant des fichiers ordinaires, RustyFiles est le choix évident : environ 3 secondes, contre plus de 20 pour Finder et muCommander. **Utilisez un autre outil si l’archive ZIP doit préserver le fonctionnement des fichiers liés ou des programmes.** Finder est le plus rapide pour décompresser et ne prend que quelques secondes de plus que RustyFiles pour copier. muCommander a mis environ 24 secondes à copier le dossier, contre 13 pour Finder. Il a mis environ deux fois plus de temps à le décompresser. Nous avons fait le test avec un dossier de 86,602 fichiers, c’est donc avec ce type de dossier que vous remarquerez la différence."
+      "h": "bc52b0469833",
+      "t": "**C’est en zippant un gros dossier que RustyFiles se détache, et Finder est le plus rapide pour dézipper.** Utilisez un autre outil si le ZIP doit conserver les fichiers liés ou les programmes fonctionnels. muCommander est plus lent pour copier et dézipper. Ces temps concernent un très gros dossier, donc les plus petits sembleront plus proches."
     },
     "cmp:finder:trial.method": {
       "h": "9badfbbaf347",

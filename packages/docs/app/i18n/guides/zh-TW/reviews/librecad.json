@@ -21,16 +21,16 @@
       "t": "用過 AutoCAD 之後，LibreCAD 用起來有多熟悉？"
     },
     "rev:librecad:body": {
-      "h": "9358543af2b6",
-      "t": "**圖層和對齊點用起來很熟悉，但快捷鍵不同。** 您仍可輸入相對於上一個點的位置，方式是加上 @。"
+      "h": "974e29901491",
+      "t": "**圖層和捕捉功能感覺很熟悉，但快捷鍵不同了。** 你仍可用 @ 輸入相對於前一個點的位置。若要查看一個細節，Window Zoom 會框住 2,410 mm 的廚房中島，Auto Zoom 則會回到完整平面圖。"
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
       "t": "輸入 “tm” 修剪線段。熟悉的 “tr” 現在會開始畫圓。\n\n在圖層樹中隱藏家具，即可查看平面圖；或鎖定某個區域，再選取它下方的物件。"
     },
     "rev:librecad:snag": {
-      "h": "ef09c4424baa",
-      "t": "新增尺寸前，請先吸附到兩個端點。只用目測時，我們量到一段為 111；選取端點後，測量結果是 110。"
+      "h": "0a31ae605739",
+      "t": "加上尺寸標註之前，請吸附到兩個端點。用眼睛目測放置會讓我們的零件看起來比實際更長。"
     },
     "rev:librecad:comparison": {
       "h": "5697d03daef4",
@@ -65,8 +65,8 @@
       "t": "**讓重複使用的符號保持一致。**同一個區塊的副本會一起更新，即使您關閉並重新開啟圖面也一樣。"
     },
     "rev:librecad:v.good[2]": {
-      "h": "6388893324b8",
-      "t": "**依比例列印平面圖。**在一份以毫米為單位的圖面中，PDF 的 1:50 已知跨度長度與預期相符，誤差在 1 毫米以內。"
+      "h": "61344bbf28bf",
+      "t": "**將平面圖依比例匯出。** 我們的 1:50 PDF 讓量測跨度精確到最接近的毫米。"
     },
     "rev:librecad:v.bad[0]": {
       "h": "cb9b1607c06c",
@@ -85,24 +85,20 @@
       "t": "LibreCAD 中標有房間名稱並附車棚的三房住宅平面圖，圖層樹中反白顯示玻璃窗"
     },
     "rev:librecad:slides[0].alt": {
-      "h": "96644ed64e72",
-      "t": "LibreCAD 中標有房間名稱並附車棚的三房住宅平面圖，圖層樹中反白顯示玻璃窗"
-    },
-    "rev:librecad:slides[0].credit.text": {
-      "h": "7b8bbbfa72ce",
-      "t": "floorplan-suite 貢獻者"
-    },
-    "rev:librecad:slides[1].alt": {
       "h": "bec412a1564f",
       "t": "LibreCAD 以綠色和青色顯示已配置家具的 River House 平面圖，旁邊是圖層樹"
     },
+    "rev:librecad:slides[1].alt": {
+      "h": "96644ed64e72",
+      "t": "LibreCAD 中一棟三臥房住宅，房間有標籤，還有車棚，圖層樹中玻璃已標亮"
+    },
     "rev:librecad:perf": {
-      "h": "cc57d1195ccc",
-      "t": "CADCraft 開啟大型圖面並將其調整至螢幕大小的速度最快。**LibreCAD 移動整張平面圖的速度最快。**\n\n如果您經常重新調整大型圖面的位置，這點就很重要。在 LibreCAD 中移動約需四秒，在 CADCraft 中約需七秒，在 QCAD Community 中則將近兩分鐘。"
+      "h": "136165ff7771",
+      "t": "CADCraft 開啟我們的大型平面圖並使其配合畫面最快。**LibreCAD 移動整張圖面最快**，而 QCAD Community 讓我們等了將近兩分鐘。"
     },
     "rev:librecad:perfText.summary": {
-      "h": "cc57d1195ccc",
-      "t": "CADCraft 開啟大型圖面並將其調整至螢幕大小的速度最快。**LibreCAD 移動整張平面圖的速度最快。**\n\n如果您經常重新調整大型圖面的位置，這點就很重要。在 LibreCAD 中移動約需四秒，在 CADCraft 中約需七秒，在 QCAD Community 中則將近兩分鐘。"
+      "h": "136165ff7771",
+      "t": "CADCraft 開啟我們的大型平面圖並使其配合畫面最快。**LibreCAD 移動整張圖面最快**，而 QCAD Community 讓我們等了將近兩分鐘。"
     },
     "rev:librecad:perfText.scope": {
       "h": "5fb123218d91",
@@ -133,76 +129,76 @@
       "t": "移動全部內容"
     },
     "rev:librecad:method[0][0]": {
+      "h": "2fc3d0cc1432",
+      "t": "一個區段目測為 111，用端點吸附測量為 110。在拉伸檢查中，尺寸從 37 變為 47。"
+    },
+    "rev:librecad:method[1][0]": {
+      "h": "6d68b98e6ea1",
+      "t": "我們強制關閉 LibreCAD 後，自動儲存的檔案裡仍有最後一個我們畫的圓圈。"
+    },
+    "rev:librecad:method[2][0]": {
       "h": "293e3158d67b",
       "t": "指令碼在 CAM/plain SVG 匯出檔中找到幾何圖形，但沒有文字元素。"
     },
-    "rev:librecad:method[1][0]": {
+    "rev:librecad:method[3][0]": {
       "h": "abd46d02fda6",
       "t": "我們用指令碼準備了自己的起始圖面，再使用繪圖工具進行編輯，包括捕捉、圖層、圖塊、剖面線和圓形複製。"
     },
-    "rev:librecad:method[2][0]": {
+    "rev:librecad:method[4][0]": {
       "h": "538dea068d44",
       "t": "AutoCAD 的功能資訊來自 Autodesk 文件。其餘細節來自 LibreCAD 文件和公開原始碼。"
     },
-    "rev:librecad:method[3][0]": {
+    "rev:librecad:method[5][0]": {
       "h": "f83d2124bac5",
       "t": "在第一批 20 張圖面中，我們為每個能開啟的 DXF 加入圖層，接著在各自的新副本中加入註記。全部 18 個可讀取的 DXF 都保留了註記。"
     },
-    "rev:librecad:method[4][0]": {
+    "rev:librecad:method[6][0]": {
       "h": "bb3573df3209",
       "t": "其中四個有文字或配置問題。另外六個檔案包含那棟三房住宅。"
     },
-    "rev:librecad:method[5][0]": {
+    "rev:librecad:method[7][0]": {
       "h": "9f6422b41f2f",
       "t": "我們測試了兩個 R14 圖面，以及各一個來自 2007、2013 和 2018 年的圖面。這五個 DWG 都無法開啟。"
     },
-    "rev:librecad:method[6][0]": {
+    "rev:librecad:method[8][0]": {
       "h": "da68c4d14bdc",
       "t": "每個檔案至少試了兩次。我們在 LibreCAD 中檢查重新開啟的圖面，並使用指令碼檢查註記、物件和配置。"
     },
-    "rev:librecad:method[7][0]": {
+    "rev:librecad:method[9][0]": {
       "h": "733c764c69e2",
       "t": "我們使用 20 張公開圖面測試相容性。圖面必須在 LibreCAD 和 AutoCAD 中看起來都正確。"
     },
-    "rev:librecad:method[8][0]": {
+    "rev:librecad:method[10][0]": {
       "h": "707e3a2f688e",
-      "t": "我們只計入保留編輯內容且沒有其他變動的副本。應用程式新增或移除的未使用項目，例如空圖層或多餘的線型，也算是變動。"
+      "t": "我們只計算能保留編輯內容且沒有其他變更的副本。應用程式新增或移除的未使用項目，例如空圖層或多餘的線型，也算是變更。"
     },
-    "rev:librecad:method[9][0]": {
+    "rev:librecad:method[11][0]": {
       "h": "5d06b52a5dff",
       "t": "LibreCAD 在儲存的全部 18 個副本中都加入了未使用的線型，也無法開啟兩個 DWG，因此 20 個檔案沒有一個通過。AutoCAD 無法開啟 LibreCAD 儲存的其中一個副本。"
     },
-    "rev:librecad:method[10][0]": {
+    "rev:librecad:method[12][0]": {
       "h": "b83b15645637",
       "t": "其中 12 個檔案的圖面在兩個應用程式中看起來都正確。LibreCAD 也更改了這 12 個檔案中三個的單位，並在 18 個副本中遺失了四個頁面標籤。"
     },
-    "rev:librecad:method[11][0]": {
+    "rev:librecad:method[13][0]": {
       "h": "84373b8fd8a6",
       "t": "另外兩個檔案初次顯示時只看到一個角落，因此我們無法判斷整體外觀。"
     },
-    "rev:librecad:method[12][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD 是自家格式的參考標準，因此我們沒有另外測試。它在「整體」項目中計為滿分。"
-    },
-    "rev:librecad:method[13][0]": {
-      "h": "dd6a4beb1130",
-      "t": "在 1:50 比例檢查中，指令碼測得 A3 PDF 上 13.5 m 的跨度為 270.065 mm，預期值為 270 mm。"
-    },
     "rev:librecad:method[14][0]": {
-      "h": "2a09f942a6e1",
-      "t": "「功能」評分將 LibreCAD 與 AutoCAD 的專業工具比較，並為每個項目給予相同權重。這項評分不衡量 LibreCAD 處理簡單 2D 圖面的表現。"
+      "h": "2897d3d2e509",
+      "t": "AutoCAD 是其自有格式的參考標準，因此我們沒有另外測試。整體評分中，AutoCAD 以滿分計算。"
     },
     "rev:librecad:method[15][0]": {
-      "h": "c336dee94253",
-      "t": "此處引用的留言來自 Hacker News。最後更新於 2026 年 12 月。"
+      "h": "de3f6ea5727b",
+      "t": "圖面使用毫米。在 1:50 比例下，腳本測量 A3 PDF 中 13.5 m 的跨度為 270.065 mm，預期值為 270 mm。"
     },
     "rev:librecad:compat.heading": {
       "h": "f1e9c9a94ca1",
       "t": "開啟及送回 AutoCAD 圖面"
     },
     "rev:librecad:compat.body": {
-      "h": "46b667cfc66c",
-      "t": "**將送回的副本與 PDF 比對：**檢查圖紙名稱、單位、尺寸和文字。LibreCAD 提醒我們 DWG 支援不完整。"
+      "h": "5ca1b66e7257",
+      "t": "**請對照 PDF 檢查尺寸和文字。** LibreCAD 提醒我們 DWG 支援不完整。"
     },
     "rev:librecad:compat.evidence": {
       "h": "51d83cbdef06",
@@ -229,24 +225,24 @@
       "t": "5 份中有 0 份開啟"
     },
     "rev:librecad:compat.table.row[0].c[1]": {
-      "h": "db468e62b958",
-      "t": "即使是較舊的圖面，也請對方提供 DXF。我們對五個 DWG 檔各試了至少兩次。**沒有一個能開啟**，包括兩個 R14 檔案。"
+      "h": "ddbc988d1e81",
+      "t": "**即使是較舊的圖面也請索取 DXF。** 我們的兩個 R14 檔案都無法開啟。"
     },
     "rev:librecad:compat.table.row[1].c[0]": {
       "h": "734233f14d7d",
       "t": "20 份中有 0 份完全相同的副本"
     },
     "rev:librecad:compat.table.row[1].c[1]": {
-      "h": "2ff928d4df88",
-      "t": "LibreCAD 開啟了 20 份公開圖面中的 18 份。其餘兩份是 DWG。在其中 12 份圖面中，LibreCAD 和 AutoCAD 顯示的結果都正確，但沒有任何副本只包含我們的變更。LibreCAD 在每個副本中都加入了未使用的線型，並在其中 12 份的 3 份中更改了單位，還在 4 份副本中遺失了頁面標籤。AutoCAD 無法開啟其中一份副本。"
+      "h": "1fea730c1c1b",
+      "t": "**寄出 DXF 前請檢查單位和圖頁分頁。** 三張看起來正確的圖面單位改變了，四份副本遺失了分頁，AutoCAD 也無法開啟一份副本。"
     },
     "rev:librecad:compat.table.row[2].c[0]": {
       "h": "1a838798cc2c",
       "t": "圖紙可能會遺失"
     },
     "rev:librecad:compat.table.row[2].c[1]": {
-      "h": "df04de6d554e",
-      "t": "請將每張圖紙存成 PDF。我們重新開啟圖面時，房屋還在，但**兩張已命名的圖紙都被一個空白版面配置取代了**。"
+      "h": "7007bafa5a97",
+      "t": "**請為每張圖頁儲存一份 PDF。** 我們的平面圖保留了下來，但一個空白版面取代了兩張具名圖頁。"
     },
     "rev:librecad:story:repeated-symbols.heading": {
       "h": "0c0c68b21a88",
@@ -269,8 +265,8 @@
       "t": "拉伸零件時，形狀會保持不變嗎？"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "bfabb3f1f665",
-      "t": "**即使尺寸看起來正確，也請檢查形狀。**拉伸零件時，請一併選取標註點。\n\n尺寸從 37 變成 47，但方形肩部卻變成斜面。我們無法確認尺寸是否會自動跟著編輯變動。"
+      "h": "6e8a8e66305a",
+      "t": "**即使尺寸看起來正確，也要檢查形狀。** 拉伸零件時請包含尺寸點。\n\n我們零件上的方形肩部變成了斜面，儘管尺寸已更新。我們無法確認尺寸是否會自動跟隨編輯。"
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -285,8 +281,8 @@
       "t": "我可以按比例匯出平面圖嗎？"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "2f338c011313",
-      "t": "**可以，適用於單張圖紙。**只要圖面單位正確，匯出的 PDF 比例就準確。\n\n公尺和毫米弄混時，預覽看起來仍可能很合理。若要列印紙本，請以實際尺寸列印，並用尺檢查一段已知長度。\n\n我們只檢查了 PDF。"
+      "h": "e2f8c9a82e62",
+      "t": "**可以，但限單張圖頁。** 請先檢查圖面單位，因為公尺和毫米搞混時，預覽看起來可能很有說服力。\n\n我們只檢查了 PDF 中的比例。紙本列印時，請以實際尺寸列印，並用尺檢查已知長度。"
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -349,8 +345,8 @@
       "t": "填充圓環時，如何讓孔洞保持空白？"
     },
     "rev:librecad:qa[2][1]": {
-      "h": "12118a285af1",
-      "t": "**開始填充前，請先選取兩個圓。**我們嘗試的兩種填充方式，純色和斜線圖樣，在重新開啟後都讓孔洞保持空白。"
+      "h": "ee33bcee9a42",
+      "t": "**開始 Hatch 之前，請同時選取兩個圓圈。** 我們已儲存圖面中的孔位在實心和斜線兩種填充下都保持清晰。"
     },
     "rev:librecad:qa[2][2]": {
       "h": "764ac5975d34",
@@ -361,8 +357,8 @@
       "t": "我可以復原 LibreCAD 中尚未儲存的變更嗎？"
     },
     "rev:librecad:qa[3][1]": {
-      "h": "bfbdba3b0422",
-      "t": "**如果 LibreCAD 意外關閉，請在原始檔案旁找找檔名以 # 開頭的檔案。**開啟該自動儲存檔，再另存新副本。我們強制關閉應用程式後，這個方法找回了最後畫的圓。"
+      "h": "56b95a2e4706",
+      "t": "**在原始檔旁尋找檔名以 # 開頭的檔案。** 開啟該自動儲存檔案，並另存一份新副本。"
     },
     "rev:librecad:qa[3][2]": {
       "h": "88685ae92e90",
@@ -445,8 +441,8 @@
       "t": "Hacker News，2021"
     },
     "rev:librecad:note:dwg-files": {
-      "h": "d02e6f087203",
-      "t": "LibreCAD 有基本的 DWG 匯入功能，但我們測試的五個檔案都無法開啟。每個檔案至少都試了兩次。"
+      "h": "1231b7212de5",
+      "t": "LibreCAD 基本的 DWG 匯入器無法開啟我們的五個檔案中的任何一個。請改索取 DXF。"
     },
     "rev:librecad:note:hatches": {
       "h": "075bc4a0f37e",
@@ -575,6 +571,26 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "LibreCAD 中的區段現在顯示 47；原本方正的階梯處變成了斜肩"
+    },
+    "rev:librecad:slides[2].alt": {
+      "h": "308c89b95d4c",
+      "t": "LibreCAD 的虛構工作室平面圖。Window Zoom 框住廚房中島，顯示其 2410 標註，然後 Auto Zoom 回到完整平面圖。"
+    },
+    "rev:librecad:slides[2].clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "LibreCAD 的虛構工作室平面圖。Window Zoom 框住廚房中島，顯示其 2410 標註，然後 Auto Zoom 回到完整平面圖。"
+    },
+    "rev:librecad:slides[1].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "floorplan-suite contributors"
+    },
+    "rev:librecad:method[16][0]": {
+      "h": "2a09f942a6e1",
+      "t": "「功能」評分將 LibreCAD 與 AutoCAD 的專業工具比較，並為每個項目給予相同權重。這項評分不衡量 LibreCAD 處理簡單 2D 圖面的表現。"
+    },
+    "rev:librecad:method[17][0]": {
+      "h": "c336dee94253",
+      "t": "此處引用的留言來自 Hacker News。最後更新於 2026 年 12 月。"
     }
   }
 }

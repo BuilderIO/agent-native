@@ -29,8 +29,8 @@
       "t": "Google 계정을 연결하면 앱이 캘린더에 접근할 수 있습니다. 직장이나 학교 계정이라면 먼저 담당자에게 문의하세요. 외부 앱을 차단할 수 있고 회의 일정을 누가 볼 수 있는지에 관한 규칙이 있을 수 있습니다."
     },
     "rev:calendar:snag": {
-      "h": "ef15446f1859",
-      "t": "반복 회의가 있는 주에는 Google Calendar를 계속 사용하세요. Agent-Native Calendar는 반복 일정이 포함된 샘플 파일을 모두 거부하고 Google Calendar를 대신 사용하라고 안내했습니다."
+      "h": "a066593aaf8e",
+      "t": "주당 일정에 반복 회의가 들어 있다면 Google Calendar를 가까이 두세요. Agent-Native Calendar는 **반복 이벤트가 있는 캘린더 파일을 거부하고** 대신 Google Calendar로 안내합니다."
     },
     "rev:calendar:comparison": {
       "h": "5697d03daef4",
@@ -81,8 +81,8 @@
       "t": "아래쪽에 추천 집중 시간 블록 세 개가 표시된 Agent-Native Calendar 주간 보기"
     },
     "rev:calendar:method[0][0]": {
-      "h": "813d00745ec4",
-      "t": "Agent-Native Calendar에 대한 설명은 앱 목록, 공개된 이미지, 오픈소스 템플릿 코드에서 확인했습니다. 예외적으로 캘린더 파일 6개를 가져와 테스트했습니다. 반복 일정이 있는 파일 4개는 거부됐고, 반복 일정이 없는 파일 2개는 가져왔습니다. 예약 페이지, 동기화, 외부 피드, 모드는 실제로 테스트하지 않았습니다."
+      "h": "0714a37aa031",
+      "t": "Agent-Native Calendar에 대한 저희 설명은 목록, 공개된 사진, 오픈 소스 템플릿 코드에서 가져왔으며, 그 외에도 캘린더 파일 6개를 시험했습니다(반복 이벤트가 있는 파일 4개는 거부, 없는 파일 2개는 허용). Import 리더를 통해 서로 다른 ICS 파일 12개도 시험했습니다(Mozilla에서 4개, icalendar 라이브러리에서 8개, 정확한 중복 3개는 한 번으로 셈, 이벤트 21개는 제목 유지, 계정에 저장은 시험하지 않음). 예약 페이지, 동기화 복귀, 외부 피드, mod는 실제 환경에서 시험하지 않았습니다."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -139,10 +139,6 @@
     "rev:calendar:story:focus-time.body": {
       "h": "1d88f3465839",
       "t": "**한 시간 반의 빈 시간을 찾는 것보다 그 시간을 비워 두는 게 더 어렵습니다.** 선택 사항인 모드 Focus Blocks는 한 주 일정에서 90분의 빈 시간을 추천하도록 설계되었습니다.\n\n사용해 보거나 Agent-Native Calendar가 초대를 대신 거절할 수 있는지 확인하지 않았습니다. Google의 집중 시간 기능은 요건을 충족하는 직장 및 학교 계정에서 초대를 거절할 수 있습니다."
-    },
-    "rev:calendar:story:focus-time.img[0].alt": {
-      "h": "f00538e19e98",
-      "t": "아래쪽에 추천 집중 시간 블록 세 개가 표시된 Agent-Native Calendar 주간 보기"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -353,16 +349,16 @@
       "t": "샘플 파일 2개 중 2개"
     },
     "rev:calendar:compat.table.row[2].c[1]": {
-      "h": "4ec0cb9a23a9",
-      "t": "테스트에서 일정이 하나인 샘플 파일 2개를 오류 없이 가져왔습니다."
+      "h": "901a18e0e520",
+      "t": "이벤트가 하나인 .ics 파일은 깨끗하게 가져올 수 있습니다."
     },
     "rev:calendar:compat.table.row[3].c[0]": {
       "h": "ec3692fd396c",
       "t": "샘플 파일 4개 중 0개"
     },
     "rev:calendar:compat.table.row[3].c[1]": {
-      "h": "e6a6fe43754d",
-      "t": "Agent-Native Calendar는 **반복 일정이 있는 샘플 파일을 모두 거부**하고, 대신 Google Calendar에서 가져오라고 안내했습니다."
+      "h": "962b3f9e3e5d",
+      "t": "Agent-Native Calendar는 **반복 이벤트가 있는 파일을 거부하고** 대신 Google Calendar에서 가져오도록 안내합니다."
     },
     "rev:calendar:story:shortcuts-and-booking-links.heading": {
       "h": "f68ee15ec914",

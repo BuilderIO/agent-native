@@ -154,6 +154,13 @@ export const manusAlternatives: AlternativesGuide = {
         "OpenClaw is an open-source assistant you run yourself, **built for small recurring chores and your own editable memory files**.",
       slides: [
         {
+          src: "/store-preview/guides/manus/openclaw-schedule.webp",
+          alt: "OpenClaw automation for weekly telescope news, active on a Monday morning schedule to a chat, with no activity yet",
+          source: "https://openclaw.ai/",
+          width: 2880,
+          height: 860,
+        },
+        {
           src: "/store-preview/guides/manus/openclaw-chat.webp",
           alt: "OpenClaw with a chat about overdue invoices on the left and a dashboard with a chart and customer list on the right",
           source: "https://openclaw.ai/",

@@ -85,8 +85,8 @@
       "t": "MuseScore Studio 開啟貝多芬弦樂四重奏作品《大賦格》第一頁"
     },
     "rev:musescore:perf": {
-      "h": "036e81867409",
-      "t": "**編輯時 MuseScore Studio 跟得上你。**它在約一秒內開啟一份 240 小節的總譜，並在約三分之一秒內把整首曲子的調性變更。\n\n圖表將它與 LilyPond 並排，LilyPond 是免費程式，你以文字輸入音樂。LilyPond 在每次變更後都要重算每一頁，所以新調性花超過十秒才出現。\n\n較短的作品可能更快，但我們沒有計時。我們沒有為 Sibelius 計時。"
+      "h": "4868c23f907c",
+      "t": "**MuseScore Studio 能跟上你編輯的速度。** 開啟和移調一首長樂譜都幾乎瞬間完成。\n\n在下方的圖表中，LilyPond（免費的文字型排譜軟體）會在每次更改後重新計算每一頁，讓長樂譜出現明顯停頓。較短的樂曲可能感覺較快，不過我們沒有計時，也沒有計時 Sibelius。"
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -157,8 +157,8 @@
       "t": "12 份樂譜中有 8 份相符"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "6b54b925368a",
-      "t": "有一份少了幾個字，另外**三份只有在忽略警告後才能開啟**，而且有些音符時值也變了。排練前請將音符和歌詞與原檔比對。"
+      "h": "eb846cefbba9",
+      "t": "有些匯入的樂譜可能會遺失歌詞，或**需要忽略樂譜警告**，而這可能會改變音符時值。排練前，請對照原始樂譜檢查音符和歌詞。"
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -173,8 +173,8 @@
       "t": "MuseScore Studio 可以開啟其他應用程式的樂譜嗎？"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "7d154e0b5503",
-      "t": "**可以透過 MusicXML 匯入，但請仔細校對結果。**我們匯入的 Beethoven 四重奏中，圓滑線和力度記號都有保留，但「sempre」卻疊在「pp」上方。\n\n那份樂譜是用較早版本的 MuseScore 製作，因此 Sibelius 匯出的檔案可能會遇到不同問題。\n\n**列印前，請以實際尺寸檢查每位演奏者分譜上的記號。**"
+      "h": "6259554cc8f2",
+      "t": "**可以，透過 MusicXML，但請校對結果。** 下方貝多芬四重奏中，連音線和力度都傳過來了，而「sempre」落在「pp」上方。\n\n那份樂譜來自較早的 MuseScore 版本，所以 Sibelius 的匯出可能表現不同。每位演奏者仍有自己連結的分譜分頁，如下方的大提琴譜；**列印前請以全尺寸檢查每個分譜的標記。**"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -447,6 +447,10 @@
     "hl:musescore[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+      "h": "c2c9d8d327e7",
+      "t": "MuseScore Studio 裡的《Grosse Fuge》大提琴分譜，四位演奏者各有一個分頁"
     }
   }
 }

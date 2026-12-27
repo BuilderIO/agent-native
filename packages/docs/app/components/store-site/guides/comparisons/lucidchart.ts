@@ -1,3 +1,4 @@
+import { graphvizMermaidTrial } from "../graphviz-mermaid-performance";
 import { lucidchartTrial } from "../lucidchart-performance";
 import type { GuideData } from "./types";
 
@@ -5,6 +6,7 @@ import type { GuideData } from "./types";
 export const lucidchart: GuideData = {
   slug: "lucidchart",
   trial: lucidchartTrial,
+  additionalTrials: [graphvizMermaidTrial],
   grid: {
     apps: [
       "Lucidchart",

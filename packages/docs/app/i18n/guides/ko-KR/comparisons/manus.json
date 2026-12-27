@@ -181,12 +181,12 @@
       "t": "OpenClaw는 직접 실행하는 오픈 소스 어시스턴트로, **반복되는 간단한 작업과 직접 편집할 수 있는 메모리 파일에 맞춰 만들어졌습니다**."
     },
     "alt:manus:app:openclaw.slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "왼쪽에는 연체된 청구서에 관한 채팅이 있고 오른쪽에는 차트와 고객 목록이 있는 대시보드가 표시된 OpenClaw"
+      "h": "52395d45a112",
+      "t": "월요일 아침 일정에 따라 채팅으로 전송하도록 활성화되어 있지만 아직 활동이 없는 주간 망원경 뉴스용 OpenClaw 자동화"
     },
     "alt:manus:app:openclaw.slides[1].alt": {
-      "h": "90cd7585fb80",
-      "t": "Victoria와 Vancouver의 비용을 비교하는 표가 있는 OpenClaw 채팅과 이후 운임이 내렸다는 알림"
+      "h": "a14abee8aca8",
+      "t": "왼쪽에는 연체된 청구서에 관한 채팅이 있고 오른쪽에는 차트와 고객 목록이 있는 대시보드가 표시된 OpenClaw"
     },
     "alt:manus:app:openclaw.rev.intro": {
       "h": "c7896c14db36",
@@ -613,12 +613,12 @@
       "t": "아직 테스트할 수 없음"
     },
     "gr:alternatives/manus:OpenClaw:Compatibility.s": {
-      "h": "47af779912ed",
-      "t": "OpenClaw는 실행 중인 게이트웨이를 통해 다른 OpenClaw 설정에서만 이전 세션을 가져옵니다. 그래서 이번에는 레시피 대화를 가져오는 것을 테스트하지 못했습니다."
+      "h": "eb69c6b95a4d",
+      "t": "OpenClaw 2026.12.21은 세 차례 실행마다 로컬 스킬 파일 10개 중 10개에서 이름, 설명, 지침을 읽었습니다. 파일을 직접 만들었으므로 등급은 없습니다. 스킬을 실행하거나 Manus에서 채팅을 옮기지는 않았습니다."
     },
     "gr:alternatives/manus:OpenClaw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     },
     "gr:alternatives/manus:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",
@@ -629,12 +629,12 @@
       "t": "아직 테스트할 수 없음"
     },
     "gr:alternatives/manus:Hermes Agent:Compatibility.s": {
-      "h": "1af6adff0803",
-      "t": "Hermes Agent는 Claude Code 또는 Codex에서만 이전 세션을 가져옵니다. 그래서 레시피 대화를 가져오는 것을 테스트하지 못했습니다."
+      "h": "b822b288833b",
+      "t": "Hermes Agent 0.23.5는 세 차례 실행마다 로컬 스킬 파일 10개 중 10개에서 이름, 설명, 지침을 읽었습니다. 파일을 직접 만들었으므로 등급은 없습니다. 스킬을 실행하거나 Manus에서 채팅을 옮기지는 않았습니다."
     },
     "gr:alternatives/manus:Hermes Agent:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     },
     "gr:alternatives/manus:Hermes Agent:Performance.s": {
       "h": "b99d0ea80cb5",
@@ -667,6 +667,10 @@
     "cmp:manus:fb[1].q[4].source": {
       "h": "e0d9042b83aa",
       "t": "Bluesky, 2026년 3월"
+    },
+    "alt:manus:app:openclaw.slides[2].alt": {
+      "h": "90cd7585fb80",
+      "t": "Victoria와 Vancouver의 비용을 비교하는 표가 있는 OpenClaw 채팅과 이후 운임이 내렸다는 알림"
     }
   }
 }

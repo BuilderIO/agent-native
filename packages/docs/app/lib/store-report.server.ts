@@ -313,7 +313,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if (slug === "cursor" && (name === "Zed" || name === "VS Code (OSS)"))
     return {
       source: "vs-code",
-      note: "VS Code (OSS) and Zed got their speed letters in our test with VS Code. Cursor wasn’t in that test.",
+      note: "Speed grades for VS Code (OSS) and Zed come from our large-file test against VS Code. Cursor wasn’t timed there.",
     };
   if (slug === "google-docs" && name === "WordCraft")
     return {
@@ -335,12 +335,16 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       source: "capcut",
       note: `${name} got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. The letter covers several jobs, and the export times on this page are a separate measurement.`,
     };
-  if (slug === "premiere-pro" && (name === "Kdenlive" || name === "Shotcut"))
+  if (
+    slug === "premiere-pro" &&
+    reviewId &&
+    (name === "Kdenlive" || name === "Shotcut")
+  )
     return {
       source: "capcut",
       note: `${name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
     };
-  if (slug === "premiere-pro" && name === "FilmCraft")
+  if (slug === "premiere-pro" && reviewId && name === "FilmCraft")
     return {
       source: "capcut",
       note: `FilmCraft got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. ${filmcraftNote} ${startScreens}`,
@@ -395,7 +399,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if (slug === "tableplus" && name === "DbGate")
     return {
       source: "datagrip",
-      note: "DbGate got its speed letter in our test with DataGrip. TablePlus wasn’t in that test.",
+      note: "DbGate’s speed letter comes from its test against DataGrip, not TablePlus.",
     };
 }
 
@@ -476,7 +480,11 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         ? [shared.note, sourceNote].filter(Boolean).join(" ")
         : index === original && review && !participants.includes(review.name)
           ? (trial?.untimedReviewNote ?? trial?.gradeNotes?.[timed])
-          : trial?.gradeNotes?.[timed]);
+          : index === original && review && trial?.originalReviewNote
+            ? [trial.originalReviewNote, trial.gradeNotes?.[timed]]
+                .filter(Boolean)
+                .join(" ")
+            : trial?.gradeNotes?.[timed]);
     return {
       ...(result &&
         shared?.note && {

@@ -21,16 +21,16 @@
       "t": "用过 AutoCAD 后，LibreCAD 用起来有多熟悉？"
     },
     "rev:librecad:body": {
-      "h": "9358543af2b6",
-      "t": "**图层和捕捉用起来很熟悉，但快捷键有所不同。**您仍然可以用 @ 输入相对于上一个点的位置。"
+      "h": "974e29901491",
+      "t": "**图层和捕捉用起来很熟悉，但快捷键不一样。** 你仍然可以用 @ 输入相对于上一个点的点。要查看某个细节，Window Zoom 会框住 2,410 mm 的厨房岛，Auto Zoom 则返回完整平面图。"
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
       "t": "输入“tm”可修剪线条。熟悉的“tr”则会开始绘制圆。\n\n在图层树中，隐藏家具即可查看平面图；锁定某个区域即可选择其下方的内容。"
     },
     "rev:librecad:snag": {
-      "h": "ef09c4424baa",
-      "t": "标注尺寸前，先捕捉两个端点。凭目测时，我们得到的尺寸是 111；选中端点后测得的尺寸是 110。"
+      "h": "0a31ae605739",
+      "t": "添加尺寸前请吸附到两个端点。凭目测放置会让我们的零件看起来比实际更长。"
     },
     "rev:librecad:comparison": {
       "h": "5697d03daef4",
@@ -65,8 +65,8 @@
       "t": "**让重复符号保持一致。**同一图块的副本会一起更新，即使关闭并重新打开图纸也一样。"
     },
     "rev:librecad:v.good[2]": {
-      "h": "6388893324b8",
-      "t": "**按比例打印平面图。**在一张单位为毫米的图纸上，1:50 PDF 中已知跨度的长度与预期值相符，误差不超过 1 毫米。"
+      "h": "61344bbf28bf",
+      "t": "**按比例导出图纸。**我们的 1:50 PDF 把测量跨度保持在最近的毫米精度内。"
     },
     "rev:librecad:v.bad[0]": {
       "h": "cb9b1607c06c",
@@ -85,24 +85,20 @@
       "t": "LibreCAD 中一栋带标注房间和车棚的三居室住宅平面图，图层树中高亮显示了玻璃窗"
     },
     "rev:librecad:slides[0].alt": {
-      "h": "96644ed64e72",
-      "t": "LibreCAD 中一栋带标注房间和车棚的三居室住宅平面图，图层树中高亮显示了玻璃窗"
-    },
-    "rev:librecad:slides[0].credit.text": {
-      "h": "7b8bbbfa72ce",
-      "t": "floorplan-suite 贡献者"
-    },
-    "rev:librecad:slides[1].alt": {
       "h": "bec412a1564f",
       "t": "LibreCAD 在图层树旁以绿色和青色显示带家具的 River House 平面图"
     },
+    "rev:librecad:slides[1].alt": {
+      "h": "96644ed64e72",
+      "t": "LibreCAD 里一栋带标注房间和车棚的三居室住宅，Layer Tree 里高亮了玻璃层"
+    },
     "rev:librecad:perf": {
-      "h": "cc57d1195ccc",
-      "t": "CADCraft 打开大型图纸并将其适配到屏幕上最快。**LibreCAD 移动整张平面图最快。**\n\n如果您经常调整大型图纸的位置，这一点很重要。在 LibreCAD 中移动约需四秒，在 CADCraft 中需七秒，在 QCAD Community 中则接近两分钟。"
+      "h": "136165ff7771",
+      "t": "CADCraft 打开我们的大图纸并使其适应屏幕最快。**LibreCAD 移动整张图纸最快**，而 QCAD Community 让我们等了近两分钟。"
     },
     "rev:librecad:perfText.summary": {
-      "h": "cc57d1195ccc",
-      "t": "CADCraft 打开大型图纸并将其适配到屏幕上最快。**LibreCAD 移动整张平面图最快。**\n\n如果您经常调整大型图纸的位置，这一点很重要。在 LibreCAD 中移动约需四秒，在 CADCraft 中需七秒，在 QCAD Community 中则接近两分钟。"
+      "h": "136165ff7771",
+      "t": "CADCraft 打开我们的大图纸并使其适应屏幕最快。**LibreCAD 移动整张图纸最快**，而 QCAD Community 让我们等了近两分钟。"
     },
     "rev:librecad:perfText.scope": {
       "h": "5fb123218d91",
@@ -133,76 +129,76 @@
       "t": "移动全部内容"
     },
     "rev:librecad:method[0][0]": {
+      "h": "2fc3d0cc1432",
+      "t": "一节用目测量为 111，用端点吸附量为 110。在拉伸检查中，尺寸从 37 变为了 47。"
+    },
+    "rev:librecad:method[1][0]": {
+      "h": "6d68b98e6ea1",
+      "t": "强制关闭 LibreCAD 后，自动保存的文件仍包含我们画的最后一个圆。"
+    },
+    "rev:librecad:method[2][0]": {
       "h": "293e3158d67b",
       "t": "脚本在 CAM/plain SVG 导出文件中找到了几何图形，但没有找到文本元素。"
     },
-    "rev:librecad:method[1][0]": {
+    "rev:librecad:method[3][0]": {
       "h": "abd46d02fda6",
       "t": "脚本准备了我们自己的起始图纸。我们使用绘图工具进行编辑，包括捕捉、图层、块、填充和圆形阵列。"
     },
-    "rev:librecad:method[2][0]": {
+    "rev:librecad:method[4][0]": {
       "h": "538dea068d44",
       "t": "AutoCAD 功能信息来自 Autodesk 文档。其余细节来自 LibreCAD 文档和公开源代码。"
     },
-    "rev:librecad:method[3][0]": {
+    "rev:librecad:method[5][0]": {
       "h": "f83d2124bac5",
       "t": "在第一组 20 份图纸中，我们为每个能打开的 DXF 添加了一个图层，然后为每份图纸的新副本添加了一条注释。全部 18 份可读取的 DXF 都保留了注释。"
     },
-    "rev:librecad:method[4][0]": {
+    "rev:librecad:method[6][0]": {
       "h": "bb3573df3209",
       "t": "其中四份存在文字或布局问题。另外六份文件包含这栋三居室住宅的图纸。"
     },
-    "rev:librecad:method[5][0]": {
+    "rev:librecad:method[7][0]": {
       "h": "9f6422b41f2f",
       "t": "我们测试了两份 R14 图纸，以及分别来自 2007、2013 和 2018 年的图纸各一份。五份 DWG 都无法打开。"
     },
-    "rev:librecad:method[6][0]": {
+    "rev:librecad:method[8][0]": {
       "h": "da68c4d14bdc",
       "t": "每份至少测试了两次。我们在 LibreCAD 中检查重新打开的图纸，并用脚本检查注释、对象和布局。"
     },
-    "rev:librecad:method[7][0]": {
+    "rev:librecad:method[9][0]": {
       "h": "733c764c69e2",
       "t": "兼容性测试使用了 20 份公开图纸。图纸必须在 LibreCAD 和 AutoCAD 中看起来都正常。"
     },
-    "rev:librecad:method[8][0]": {
+    "rev:librecad:method[10][0]": {
       "h": "707e3a2f688e",
-      "t": "我们只统计保留了编辑内容且没有其他变化的副本。应用添加或删除的未使用条目，例如空图层或备用线型，也算作变化。"
+      "t": "只有保留了我们的编辑且没有其他更改的副本才计为通过。应用新增或删除的未使用条目也算更改，例如空图层或备用线型。"
     },
-    "rev:librecad:method[9][0]": {
+    "rev:librecad:method[11][0]": {
       "h": "5d06b52a5dff",
       "t": "LibreCAD 在保存的全部 18 份副本中都添加了未使用的线型，而且无法打开两份 DWG，因此 20 份图纸中没有一份通过测试。AutoCAD 无法打开 LibreCAD 保存的其中一份副本。"
     },
-    "rev:librecad:method[10][0]": {
+    "rev:librecad:method[12][0]": {
       "h": "b83b15645637",
       "t": "其中 12 份图纸在两个应用中看起来都正常。LibreCAD 还更改了这 12 份中三份的单位，并丢失了 18 份副本中四份的页面标签。"
     },
-    "rev:librecad:method[11][0]": {
+    "rev:librecad:method[13][0]": {
       "h": "84373b8fd8a6",
       "t": "另外两份图纸的初始视图只显示了一个角落，因此我们无法判断整体效果。"
     },
-    "rev:librecad:method[12][0]": {
+    "rev:librecad:method[14][0]": {
       "h": "2897d3d2e509",
       "t": "AutoCAD 是其自身格式的参照，因此我们没有单独测试。它在总体评分中计为满分。"
     },
-    "rev:librecad:method[13][0]": {
-      "h": "dd6a4beb1130",
-      "t": "在 1:50 比例检查中，脚本测得 A3 PDF 上 13.5 m 的跨度为 270.065 mm，预期值为 270 mm。"
-    },
-    "rev:librecad:method[14][0]": {
-      "h": "2a09f942a6e1",
-      "t": "功能评分将 LibreCAD 与 AutoCAD 的专业工具进行比较，并为每一项赋予相同权重。它不评价 LibreCAD 处理简单 2D 图纸的效果。"
-    },
     "rev:librecad:method[15][0]": {
-      "h": "c336dee94253",
-      "t": "这里引用的评论来自 Hacker News。最后更新于 2026 年 12 月。"
+      "h": "de3f6ea5727b",
+      "t": "图纸使用毫米。在 1:50 比例下，一个脚本测得 A3 PDF 中的 13.5 m 跨度为 270.065 mm，而预期为 270 mm。"
     },
     "rev:librecad:compat.heading": {
       "h": "f1e9c9a94ca1",
       "t": "打开并返回 AutoCAD 图纸"
     },
     "rev:librecad:compat.body": {
-      "h": "46b667cfc66c",
-      "t": "**将返还的副本与 PDF 核对：**图纸名称、单位、尺寸和文字。LibreCAD 提醒我们，DWG 支持不完整。"
+      "h": "5ca1b66e7257",
+      "t": "**请对照 PDF 检查尺寸和文字。**LibreCAD 警告我们，其 DWG 支持不完整。"
     },
     "rev:librecad:compat.evidence": {
       "h": "51d83cbdef06",
@@ -229,24 +225,24 @@
       "t": "5 个文件中有 0 个成功打开"
     },
     "rev:librecad:compat.table.row[0].c[1]": {
-      "h": "db468e62b958",
-      "t": "即使是较旧的图纸，也请对方提供 DXF。我们对五个 DWG 文件分别至少尝试打开两次。**没有一个能打开**，包括两个 R14 文件。"
+      "h": "ddbc988d1e81",
+      "t": "**即便是较旧的图纸也请索要 DXF。**我们的两个 R14 文件都打不开。"
     },
     "rev:librecad:compat.table.row[1].c[0]": {
       "h": "734233f14d7d",
       "t": "20 份中有 0 份完全一致的副本"
     },
     "rev:librecad:compat.table.row[1].c[1]": {
-      "h": "2ff928d4df88",
-      "t": "LibreCAD 打开了 20 份公开图纸中的 18 份。另外两份是 DWG 文件。在其中 12 份图纸中，LibreCAD 和 AutoCAD 中显示的效果都正确，但没有一份副本只包含我们所做的更改。LibreCAD 为每份副本都添加了未使用的线型，改动了其中 12 份里的 3 份的单位，并在 4 份副本中丢失了页面标签。AutoCAD 无法打开其中一份副本。"
+      "h": "1fea730c1c1b",
+      "t": "**发送 DXF 前请检查单位和页面标签。**三张看起来正确的图纸改了单位，四份副本丢失了标签，还有一份副本 AutoCAD 打不开。"
     },
     "rev:librecad:compat.table.row[2].c[0]": {
       "h": "1a838798cc2c",
       "t": "图纸布局可能丢失"
     },
     "rev:librecad:compat.table.row[2].c[1]": {
-      "h": "df04de6d554e",
-      "t": "将每张图纸保存为 PDF。重新打开我们的图纸时，房屋图还在，但**两个命名图纸都被一个空白布局替代了**。"
+      "h": "7007bafa5a97",
+      "t": "**请为每张图幅保存一份 PDF。**我们的平面图保留了下来，但两个命名图幅被一个空白布局取代了。"
     },
     "rev:librecad:story:repeated-symbols.heading": {
       "h": "0c0c68b21a88",
@@ -269,8 +265,8 @@
       "t": "拉伸零件后，形状还能保持吗？"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "bfabb3f1f665",
-      "t": "**即使尺寸看起来正确，也请检查形状。**拉伸零件时，请把尺寸点也包括进去。\n\n尺寸从 37 变成了 47，但方形肩部变成了斜面。我们无法确认尺寸是否会自动跟随编辑更新。"
+      "h": "6e8a8e66305a",
+      "t": "**即便尺寸看起来正确，也要检查形状。**拉伸零件时请包含尺寸定位点。\n\n尽管尺寸更新了，我们零件上的方形肩部却变成了斜面。我们无法确认尺寸是否会自动跟随修改。"
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -285,8 +281,8 @@
       "t": "我能按比例导出平面图吗？"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "2f338c011313",
-      "t": "**可以，适用于单张图纸。**只要图纸单位正确，导出的 PDF 比例就准确。\n\n米和毫米混淆后，预览看起来仍可能很合理。打印纸质副本时，请选择实际大小，并用尺子检查一个已知长度。\n\n我们只检查了 PDF。"
+      "h": "e2f8c9a82e62",
+      "t": "**可以，但仅限单张图幅。**请先检查图纸单位，因为米和毫米混淆后在预览中看起来可能很可信。\n\n我们只在 PDF 中检查了比例。纸质副本请按实际大小打印，并用尺子核对一个已知长度。"
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -349,8 +345,8 @@
       "t": "给圆环填充图案时，如何保留中间的孔？"
     },
     "rev:librecad:qa[2][1]": {
-      "h": "12118a285af1",
-      "t": "**开始填充前，请同时选中两个圆。**我们试过两种填充方式：纯色和斜线图案。重新打开文件后，孔都保持空白。"
+      "h": "ee33bcee9a42",
+      "t": "**开始填充前请选择两个圆。**使用纯色和斜线填充时，我们保存图纸中的孔都保持了清晰。"
     },
     "rev:librecad:qa[2][2]": {
       "h": "764ac5975d34",
@@ -361,8 +357,8 @@
       "t": "我可以恢复 LibreCAD 中未保存的更改吗？"
     },
     "rev:librecad:qa[3][1]": {
-      "h": "bfbdba3b0422",
-      "t": "**如果 LibreCAD 意外关闭，请在原文件旁边查找以 # 开头的文件名。**打开该自动保存文件，并另存为新副本。我们强制关闭应用后，这样找回了最后画的圆。"
+      "h": "56b95a2e4706",
+      "t": "**在原件旁查找以 # 开头的文件名。**打开那个自动保存的文件，另存为新副本。"
     },
     "rev:librecad:qa[3][2]": {
       "h": "88685ae92e90",
@@ -445,8 +441,8 @@
       "t": "Hacker News，2021"
     },
     "rev:librecad:note:dwg-files": {
-      "h": "d02e6f087203",
-      "t": "LibreCAD 有基础的 DWG 导入功能，但我们试过的五个文件都无法打开。每个文件至少试了两次。"
+      "h": "1231b7212de5",
+      "t": "LibreCAD 的基础 DWG 导入器打不开我们五个文件中的任何一个。请改索 DXF。"
     },
     "rev:librecad:note:hatches": {
       "h": "075bc4a0f37e",
@@ -575,6 +571,26 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "LibreCAD 中该部分现在显示为 47，原本方正的台阶两侧变成了斜边"
+    },
+    "rev:librecad:slides[2].alt": {
+      "h": "308c89b95d4c",
+      "t": "一个虚构工作室的 LibreCAD 平面图。Window Zoom 框住厨房岛，显示其 2410 的尺寸，然后 Auto Zoom 返回完整平面图。"
+    },
+    "rev:librecad:slides[2].clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "一个虚构工作室的 LibreCAD 平面图。Window Zoom 框住厨房岛，显示其 2410 的尺寸，然后 Auto Zoom 返回完整平面图。"
+    },
+    "rev:librecad:slides[1].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "floorplan-suite contributors"
+    },
+    "rev:librecad:method[16][0]": {
+      "h": "2a09f942a6e1",
+      "t": "功能评分将 LibreCAD 与 AutoCAD 的专业工具进行比较，并为每一项赋予相同权重。它不评价 LibreCAD 处理简单 2D 图纸的效果。"
+    },
+    "rev:librecad:method[17][0]": {
+      "h": "c336dee94253",
+      "t": "这里引用的评论来自 Hacker News。最后更新于 2026 年 12 月。"
     }
   }
 }

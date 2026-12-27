@@ -33,8 +33,8 @@
       "t": "Sur Mac, des sections colorées séparent les pages. Les résultats de recherche restent à côté de la page ouverte, pour suivre un sujet dans plusieurs blocs-notes."
     },
     "rev:notecraft:snag": {
-      "h": "cfc2d13a45fa",
-      "t": "Gardez une sauvegarde en dehors d’Agent-Native. Nous n’avons pas pu exporter un carnet, le menu File s’est figé et la suppression d’une page ou d’une section a affiché une erreur de corbeille. Le menu File fonctionnait dans la version web plus récente."
+      "h": "a6e530515303",
+      "t": "Gardez une sauvegarde hors d'Agent-Native. L'export d'un carnet a échoué, le menu File s'est figé, et supprimer une page ou une section a déclenché une erreur de corbeille de recyclage. Le menu File fonctionne dans la version web plus récente."
     },
     "rev:notecraft:comparison": {
       "h": "5697d03daef4",
@@ -77,8 +77,8 @@
       "t": "**Vous pouvez lire vos notes sans NoteCraft.** L’application de bureau NoteCraft enregistre chaque page dans un dossier avec son texte et ses images. Pour utiliser un deuxième ordinateur, gardez le bloc-notes dans un dossier synchronisé avec Dropbox ou iCloud."
     },
     "rev:notecraft:v.bad[0]": {
-      "h": "80121b24abb2",
-      "t": "**Un soulignement peut pointer vers la mauvaise phrase.** Sur les pages importées que nous avons vérifiées, les soulignements et les surlignages se trouvaient environ deux lignes au-dessus des mots concernés."
+      "h": "4a635c475a00",
+      "t": "**Un soulignement peut pointer vers la mauvaise phrase.** Les soulignements et surlignages peuvent se trouver environ deux lignes au-dessus des mots marqués."
     },
     "rev:notecraft:v.bad[1]": {
       "h": "46d22e78f163",
@@ -113,8 +113,8 @@
       "t": "Lors d'une vérification distincte sur Mac, deux des cinq blocs-notes de cours contenaient chacun plus de 1 000 images. Nous avons vérifié le placement du stylet sur deux pages d'un bloc-notes."
     },
     "rev:notecraft:method[2][0]": {
-      "h": "55dcd0265d3a",
-      "t": "Le menu File fonctionnait dans la version web 0.0.42. Dans Agent-Native Desktop 0.2.2099, NoteCraft 0.0.34 s'est figé lorsque nous avons ouvert File, et Send Page a renvoyé une erreur d'exportation."
+      "h": "6424c51b4531",
+      "t": "Le menu File s'est figé dans NoteCraft 0.0.34 dans Agent-Native Desktop 0.2.2099, et Send Page a donné une erreur d'export ; il a fonctionné dans la version web 0.0.42."
     },
     "rev:notecraft:method[3][0]": {
       "h": "b8e757bb181c",
@@ -141,8 +141,8 @@
       "t": "Éléments importés"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "295e3cc969c0",
-      "t": "**Le A couvre le texte importé.** Les dix fichiers ont réussi ce contrôle sous Linux. Vérifiez les images et l'écriture manuscrite séparément avant de ranger les originaux."
+      "h": "527bed10e932",
+      "t": "**Le A couvre le texte importé.** Les dix fichiers ont réussi ce contrôle. Vérifiez les images et l'écriture manuscrite séparément avant de ranger les originaux."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -157,8 +157,8 @@
       "t": "5 sur 5 convertis"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "c6b01fd8ac3c",
-      "t": "Lors d'une vérification distincte, l'importateur Mac a signalé des **images ou fichiers manquants** dans deux blocs-notes sur cinq. Sur les deux pages inspectées dans un bloc-notes, les traits de stylet étaient décalés d'environ deux lignes vers le haut."
+      "h": "22cc498983e2",
+      "t": "L'importateur Mac a signalé des **images ou fichiers manquants** dans deux carnets sur cinq, et les marques au stylo peuvent se trouver environ deux lignes trop haut."
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -181,8 +181,8 @@
       "t": "Puis-je placer des notes à côté des images ?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "b720e56801ca",
-      "t": "**Vous pouvez déplacer une étiquette sans déplacer l'image.** Cela laisse de la place pour une légende sous une estampe et un commentaire à côté d'une autre.\n\nDans Agent-Native, nos notes saisies sont restées là où nous les avions placées, même après un redémarrage."
+      "h": "0a380ec20a6b",
+      "t": "**Vous pouvez déplacer une étiquette sans déplacer l'image.** Cela laisse de la place pour une légende sous une impression et un commentaire à côté d'une autre.\n\nLes notes saisies sont restées là où nous les avions placées, même après un redémarrage."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -285,8 +285,8 @@
       "t": "NoteCraft dans Apps & Mods"
     },
     "rev:notecraft:note:open-onenote": {
-      "h": "056f9bf40b5d",
-      "t": "L’outil d’importation Mac de NoteCraft a converti les cinq carnets, mais a signalé des images ou fichiers manquants dans deux d’entre eux. Dans l’application Mac, les traits au stylet apparaissaient environ deux lignes trop haut sur les deux pages que nous avons vérifiées."
+      "h": "7043c60032f3",
+      "t": "L'outil d'import Mac de NoteCraft a converti les cinq carnets, mais a signalé des images ou fichiers manquants dans deux. Les marques au stylo peuvent se trouver environ deux lignes trop haut."
     },
     "rev:notecraft:note:take-out": {
       "h": "858e34721f50",
@@ -365,8 +365,8 @@
       "t": "Homebrew liste une nouvelle version de OneNote pour Mac dans chacun des 12 mois que nous avons vérifiés."
     },
     "rev:notecraft:perf": {
-      "h": "12d35024d955",
-      "t": "**NoteCraft a ouvert la note en environ un quart de seconde. AFFiNE a pris 17.5 secondes.** Les deux applications ont trouvé le mot dans la dernière ligne et exporté chaque mot, y compris les tableaux. Nous n’avons comparé que NoteCraft et AFFiNE sur une seule note inventée d’environ 176,000 mots. Les notes plus courtes peuvent sembler beaucoup plus proches. NoteCraft a enregistré la note entière, mais sa copie en texte brut a omis les 1,332 mots des tableaux. Nous avons chronométré l’export HTML à la place."
+      "h": "a165076dc42c",
+      "t": "**NoteCraft a ouvert la note en environ un quart de seconde. AFFiNE a pris 17.5 secondes.** Une note fictive d'environ 176,000 mots ; des notes plus courtes peuvent sembler nettement plus proches. NoteCraft a enregistré la note entière, mais sa copie en texte brut a omis les 1,332 mots des tableaux, nous avons donc chronométré l'export HTML à la place."
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",

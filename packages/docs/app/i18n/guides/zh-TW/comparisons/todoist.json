@@ -101,24 +101,20 @@
       "t": "Super Productivity 是免費的任務清單，**每個任務都有計時器，也能為每天安排計畫**。"
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "2e33db863653",
-      "t": "Super Productivity 的今日清單，有三項虛構任務。指標勾選第一項任務，讓它移到「已完成任務」，再取消勾選，讓它回到「Today」。"
-    },
-    "alt:todoist:app:super-productivity.slides[0].clip.alt": {
-      "h": "2e33db863653",
-      "t": "Super Productivity 的今日清單，有三項虛構任務。指標勾選第一項任務，讓它移到「已完成任務」，再取消勾選，讓它回到「Today」。"
+      "h": "1363c0a1559b",
+      "t": "Super Productivity 網頁版中的 Today 畫面：計時器正在為「Sketch the garden layout」計時，顯示已花 1m，預估為 30m，而標題列中的 Working today 顯示為 1m"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Super Productivity「Today」視圖中的三項虛構任務。開啟「Draft field report」的詳細資料面板，將優先級設為 High，再設回 None 並關閉面板。"
+      "h": "2e33db863653",
+      "t": "Super Productivity 的今日清單，有三項虛構任務。指標勾選第一項任務，讓它移到「已完成任務」，再取消勾選，讓它回到「Today」。"
     },
     "alt:todoist:app:super-productivity.slides[1].clip.alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Super Productivity「Today」視圖中的三項虛構任務。開啟「Draft field report」的詳細資料面板，將優先級設為 High，再設回 None 並關閉面板。"
+      "h": "2e33db863653",
+      "t": "Super Productivity 的今日清單，有三項虛構任務。指標勾選第一項任務，讓它移到「已完成任務」，再取消勾選，讓它回到「Today」。"
     },
     "alt:todoist:app:super-productivity.slides[2].alt": {
-      "h": "61cafe0a8937",
-      "t": "Super Productivity 的今日任務，每項都有專案和時間估計，上方是整天的估計總時數"
+      "h": "2efc2f6f80d4",
+      "t": "Super Productivity「Today」視圖中的三項虛構任務。開啟「Draft field report」的詳細資料面板，將優先級設為 High，再設回 None 並關閉面板。"
     },
     "alt:todoist:app:super-productivity.slides[3].alt": {
       "h": "16cf894a8e7a",
@@ -213,20 +209,20 @@
       "t": "Vikunja 是免費任務應用程式，適合用來管理**可在自己的伺服器上架設的共用專案**。"
     },
     "alt:todoist:app:vikunja.slides[0].alt": {
+      "h": "eb537961d095",
+      "t": "Vikunja 的連結分享表單，Permission 功能表開啟並設為 Read only，另外還提供 Read & write 和 Admin，密碼欄位則是空白且非必填"
+    },
+    "alt:todoist:app:vikunja.slides[1].alt": {
       "h": "588e66a7e159",
       "t": "Vikunja 以展覽任務作為看板上的卡片"
     },
-    "alt:todoist:app:vikunja.slides[1].alt": {
+    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "e0b62e15486c",
       "t": "Vikunja 以清單呈現展覽任務"
     },
-    "alt:todoist:app:vikunja.slides[2].alt": {
+    "alt:todoist:app:vikunja.slides[3].alt": {
       "h": "f0ac7fa97c24",
       "t": "Vikunja 中十項展覽任務，12 月 21 日到 30 日以時間軸列呈現"
-    },
-    "alt:todoist:app:vikunja.slides[3].alt": {
-      "h": "e01ddd65537d",
-      "t": "Vikunja 以表格呈現展覽任務"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -321,8 +317,8 @@
       "t": "我能帶走我的 Todoist 專案和任務嗎？"
     },
     "alt:todoist:compat.body": {
-      "h": "13b492114729",
-      "t": "**先搬移一個專案，再和原始專案比較。** 兩款應用程式都沒有用真實的 Todoist 帳號測試。\n\n在我們的小型 CSV 測試中，Vikunja 匯入一個到期日為「每週五」的任務時，沒有提示就刪掉了日期和重複設定。"
+      "h": "8eceeada0311",
+      "t": "**先搬移一個專案，並與原始專案比較。** 兩款應用程式都沒有用真實 Todoist 帳號測試。\n\nVikunja 的 CSV 匯入可能無預警同時遺失截止日期與「每週五」這類重複設定。"
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -365,8 +361,8 @@
       "t": "結果由欄位決定"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "81b7699cbc76",
-      "t": "在自己的伺服器上，Todoist 選項預設為關閉。使用 Vikunja 自有的 CSV 欄位選項時，**任務轉入後會沒有標題和日期**。"
+      "h": "ffc348d2cc49",
+      "t": "在你自己的伺服器上，Todoist 選項預設關閉。CSV 檔案要自己對應欄位，或是**工作會無標題且無日期抵達**。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -641,8 +637,8 @@
       "t": "Linux app store, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity 開啟專案花了 1.2 秒，Vikunja 則為 2.8 秒。** 重新載入在 Super Productivity 約花費 2 秒，Vikunja 為 2.8 秒。專案開啟後，八次搜尋在兩款應用程式中總計都大約花了 1.8 秒。Todoist 每個專案限制最多 300 個未完成任務，因此我們無法將其納入測試。"
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity 開啟與重新載入大型專案明顯比 Vikunja 快。** 專案開啟後，兩者搜尋感覺同樣快；Todoist 將專案上限設為 300 個開啟中的工作，所以不在這些計時中。"
     },
     "orig:todoist:perf.scope": {
       "h": "d647cce2abdc",
@@ -673,20 +669,32 @@
       "t": "三輪測試之中位數 · 2026 年 12 月 26 日"
     },
     "cmp:todoist:trial.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity 開啟專案花了 1.2 秒，Vikunja 則為 2.8 秒。** 重新載入在 Super Productivity 約花費 2 秒，Vikunja 為 2.8 秒。專案開啟後，八次搜尋在兩款應用程式中總計都大約花了 1.8 秒。Todoist 每個專案限制最多 300 個未完成任務，因此我們無法將其納入測試。"
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity 開啟與重新載入大型專案明顯比 Vikunja 快。** 專案開啟後，兩者搜尋感覺同樣快；Todoist 將專案上限設為 300 個開啟中的工作，所以不在這些計時中。"
     },
     "cmp:todoist:trial.method": {
       "h": "3b5113428ef2",
       "t": "我們在同一台 Mac 的無頭 Chrome 中開啟並重新載入一個包含 3,000 個虛擬任務的專案，並搜尋其中八個任務，同時 Vikunja 的伺服器也運行於該台 Mac 上。我們使用的是 Super Productivity 20.3.2 與 Vikunja 2.9.1。我們進行了三輪測試，輪流讓其中一款應用程式先執行。每次搜尋皆從最後一次按鍵開始計時，直到正確的任務出現且頁面回應為止。我們將八次等待時間加總，並允許每次搜尋有十分之一秒的緩衝，超過才會扣分。Vikunja 一次顯示 50 個任務，Super Productivity 則繪製了全部 3,000 列。我們採用畫面首次穩定不變的時刻作為標準。若從標題可閱讀的時刻開始計算，Vikunja 會得到 59 分而非 70 分，但評級仍為 C。這些時間不包含啟動應用程式的時間，也無法反映遠端伺服器的回應速度。"
     },
     "cmp:todoist:trial.gn[Super Productivity]": {
-      "h": "9dfa0ed4353e",
-      "t": "我們在同一台 Mac 的無頭 Chrome 中開啟並重新載入一個包含 3,000 個虛擬任務的專案，並搜尋其中八個任務，同時 Vikunja 的伺服器也運行於該台 Mac 上。"
+      "h": "786372f98d67",
+      "t": "在 3,000 個工作的專案上計時（開啟、重新載入與搜尋），Vikunja 伺服器在本機執行。"
     },
     "cmp:todoist:trial.gn[Vikunja]": {
-      "h": "9dfa0ed4353e",
-      "t": "我們在同一台 Mac 的無頭 Chrome 中開啟並重新載入一個包含 3,000 個虛擬任務的專案，並搜尋其中八個任務，同時 Vikunja 的伺服器也運行於該台 Mac 上。"
+      "h": "786372f98d67",
+      "t": "在 3,000 個工作的專案上計時（開啟、重新載入與搜尋），Vikunja 伺服器在本機執行。"
+    },
+    "alt:todoist:app:super-productivity.slides[2].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Super Productivity「Today」視圖中的三項虛構任務。開啟「Draft field report」的詳細資料面板，將優先級設為 High，再設回 None 並關閉面板。"
+    },
+    "alt:todoist:app:vikunja.slides[4].alt": {
+      "h": "e01ddd65537d",
+      "t": "Vikunja 以表格呈現展覽任務"
+    },
+    "alt:todoist:app:super-productivity.slides[0].caption": {
+      "h": "4dae5bf2ee75",
+      "t": "「勾勒花園布局」至今已花費 1 分鐘，而估計時間為 30 分鐘。"
     }
   }
 }

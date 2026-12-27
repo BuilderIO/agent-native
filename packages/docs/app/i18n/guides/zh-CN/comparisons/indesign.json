@@ -345,8 +345,8 @@
       "t": "**请在版式旁边保留一份 InDesign 导出的 PDF**，无论你用哪个应用打开版式。"
     },
     "alt:indesign:compat.table.caption": {
-      "h": "0c86c64aa02f",
-      "t": "我们编辑了 20 个 IDML 版面中的 16 个，再用 DesignCraft 将它们交回 InDesign 后进行评估。对于 Scribus，我们另外选了 20 个文件，只检查了打开时的情况。"
+      "h": "9c3a44249aa8",
+      "t": "DesignCraft 的计数是在 InDesign 中编辑并重新打开的版式；Scribus 只能计数打开，因为它无法保存 IDML。"
     },
     "alt:indesign:compat.table.col[0]": {
       "h": "dd5442e4a641",
@@ -417,8 +417,8 @@
       "t": "InDesign 中一页彩色圆形和方形图形，其中一个方形已选中，右侧显示其设置"
     },
     "orig:indesign:perf.summary": {
-      "h": "4d4e7318c253",
-      "t": "**发送校样时，DesignCraft 最省时间。**导出整本书的新 PDF 大约只需 2.5 秒，而 InDesign 将近需要 15 秒。\n\nDesignCraft 打开 IDML 文件也更快。对于小幅修改，两款应用的差距不大，比如在整本书中替换一个词，两者都只需约一秒。"
+      "h": "0629665e660a",
+      "t": "**DesignCraft 在发送校样时最省时间。** 导出整本书的 PDF 感觉比在 InDesign 里快大约六倍。\n\nDesignCraft 打开长书也明显更快，两款的全书查找替换都很快。"
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",
@@ -437,8 +437,8 @@
       "t": "计时方法和每次运行结果"
     },
     "cmp:indesign:gridIntro": {
-      "h": "3311c2f95e7d",
-      "t": "**长篇书籍、大型表格和团队审阅方面，InDesign 更胜一筹。**两款应用都能完成日常排版工作。\n\n对于 .indd 文件和 PDF/X，我们只检查了 DesignCraft 单独的命令行工具。"
+      "h": "49cd2da6c288",
+      "t": "**长书、大表格和团队审阅方面，InDesign 占优。** 三款都能应付日常排版工作。\n\n对于 DesignCraft，Get 安装的版本没有测试过 .indd 导入和 PDF/X，只有它单独的命令行工具测试过。"
     },
     "cmp:indesign:takeaway": {
       "h": "588421388731",
@@ -545,16 +545,16 @@
       "t": "Hacker News，2026"
     },
     "cmp:indesign:trial.summary": {
-      "h": "4d4e7318c253",
-      "t": "**发送校样时，DesignCraft 最能节省时间。** 我们大约 2.5 秒就能导出整本书的新 PDF，而 InDesign 几乎要 15 秒。\n\nDesignCraft 打开 IDML 文件也更快。对于小幅修正，差距没那么明显，两款应用都只用大约一秒就能替换全书中的一个词。"
+      "h": "0629665e660a",
+      "t": "**DesignCraft 在发送校样时最省时间。** 导出整本书的 PDF 感觉比在 InDesign 里快大约六倍。\n\nDesignCraft 打开长书也明显更快，两款的全书查找替换都很快。"
     },
     "cmp:indesign:trial.method": {
       "h": "84466bd0322f",
       "t": "2026 年 12 月 25 日，我们在同型号的 Mac mini（M4、10 核、16 GB 内存、macOS 26.6.2）上分别为每款应用计时。我们使用了 Adobe InDesign 2027 (22.0.1.10)，以及在 Google Chrome 159 空白配置文件中运行的 DesignCraft 0.22.0。每款应用的每项任务都运行三次，取中间值。等画面停止变化或文件生成完毕时停止计时。每项任务允许每款应用有 0.1 秒的时间，且不扣分；只有至少一款应用耗时达到一秒或更久的任务才计入。书籍是一个 69.8 MB 的 IDML 文件，图片嵌入其中，由一本 28 页的小册子重复四次制成。打开文件的计时从第一次点击 File > Open 开始，到第一页完全显示为止。替换文字的计时从第一次点击 Edit > Find/Change 开始，到应用报告已替换 52 处、窗口关闭且页面停止变化为止。导出的计时从第一次点击 File > Export 开始，到包含替换后文字的整本书 PDF 完全写入为止。应用启动时间不计入。InDesign 还需要额外点击两次，这些时间计入：替换后点击 OK（约 0.24 秒），以及在其 Check Document 窗口中点击 Continue to Export（约 0.9 秒）。不计入这两步时，InDesign 得分为 38.1，仍是 D。两款应用分别在两台 Mac 上运行。将任一应用的用时加快或减慢 5%，都不会改变字母等级。我们检查了每个 PDF：112 页，全部 52 处替换、文字、字体和图片均无误。图片经过压缩，但尺寸没有缩小，PDF 也没有加标签。计时开始前，两款应用都曾打开过一次 28 页的文件。"
     },
     "cmp:indesign:add[0].summary": {
-      "h": "06f3e6df8327",
-      "t": "**在 Linux 上，DesignCraft 处理重复校样也更快**。一本插图书在 DesignCraft 中导出为 PDF 大约需要 2 秒，在 Scribus 中则需要 14 秒。\n\nDesignCraft 打开这本书也更快，全文替换一个词所需的时间约为 Scribus 的一半。"
+      "h": "102b8f3b8bd6",
+      "t": "**DesignCraft 在 Linux 上校样也更快。** 把一本图文并茂的书导出为 PDF，感觉比在 Scribus 里快好几倍。\n\nDesignCraft 打开这本书也更快，全书查找替换大约缩短了一半。"
     },
     "cmp:indesign:add[0].method": {
       "h": "6609e6a2d979",

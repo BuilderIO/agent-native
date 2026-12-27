@@ -7,6 +7,8 @@ export const googleCalendarAlternatives: AlternativesGuide = {
     { text: "Google Calendar picture: needs a paid plan." },
     { text: "Agent-Native Calendar picture: shown with our Focus Blocks mod." },
   ],
+  heroNote:
+    "The Agent-Native Calendar picture is shown with our optional Focus Blocks mod, not a built-in feature.",
   lead: "**Thinking of opening a second calendar app: what would you gain that Google Calendar does not already give you?** Google Calendar lets people book time with you. Thunderbird is a free calendar app that can show your Google events on your computer, and Agent-Native Calendar, which we make, works with those same calendars.",
   overview:
     "Thunderbird is a free desktop calendar that can show your Google events, with no new account. Agent-Native Calendar works with the same calendars and can be changed with mods.\n\nIt’s an alpha, so try it with a Google account that has nothing important in it. There’s less reason to leave Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone.",
@@ -148,13 +150,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
     calendar: {
       intro:
         "Agent-Native Calendar is a free calendar made to work with your Google Calendar. It’s an alpha, which means an early version.",
-      slides: [
-        {
-          src: "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp",
-          alt: "A working week in Agent-Native Calendar with three suggested focus blocks listed along the bottom",
-          caption: "Shown with our Focus Blocks mod.",
-        },
-      ],
+      slides: [],
       review: {
         intro:
           "We make Agent-Native Calendar, and this covers its **newer web app, separate from the open-source version**.",

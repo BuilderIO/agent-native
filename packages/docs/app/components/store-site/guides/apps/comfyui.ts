@@ -22,15 +22,7 @@ export const comfyui: AppGuide = {
     alt: "ComfyUI’s resize step beside the smaller butterfly photo",
   },
   hideOriginalGallery: true,
-  slides: [
-    {
-      src: "/store-preview/apps/comfyui-butterfly-2.webp",
-      alt: "ComfyUI’s resize step beside the smaller butterfly photo",
-      caption: "No AI model used.",
-      width: 2880,
-      height: 1800,
-    },
-  ],
+  slides: [],
   headline: "How does ComfyUI feel next to Midjourney?",
   body: "**Start with a template if you’re used to typing a prompt in Midjourney.** In ComfyUI, each box handles part of the job and the lines show how the result moves from one step to the next.",
   result:
@@ -176,7 +168,18 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, dragging a ComfyUI PNG onto the canvas restores its workflow**, as long as the metadata is still in the file. One user reported loading a full layout simply by dragging a screenshot from the documentation into the editor.",
+            "**Yes, dragging a ComfyUI PNG onto the canvas restores its workflow**, as long as the metadata is still in the file. One user reported loading a full layout simply by dragging a screenshot from the documentation into the editor. We dropped a saved PNG onto a blank canvas and all six boxes came back with their settings, the result boxes empty until Run.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "ComfyUI, restored workflow",
+              src: "/store-preview/apps/comfyui-reopened.webp",
+              width: 2880,
+              height: 1800,
+              alt: "ComfyUI after dropping the saved butterfly PNG: six restored boxes with their settings, and empty result boxes until Run",
+            },
           ],
         },
         {
@@ -186,7 +189,7 @@ export const comfyui: AppGuide = {
         },
         {
           text: [
-            "We haven’t tested reopening a workflow PNG ourselves. You can also export a workflow as JSON to share or track changes.",
+            "You can also export a workflow as JSON to share or track changes.",
           ],
         },
       ],
@@ -203,7 +206,7 @@ export const comfyui: AppGuide = {
         },
         {
           text: [
-            "Check the results before posting them because a square crop that suits shoes might cut the handles off a handbag. On a 16 GB Mac, generating four images in a row took over six and a half minutes in our timing test, so plan around your hardware speed.",
+            "Check the results before posting them because a square crop that suits shoes might cut the handles off a handbag. On a 16 GB Mac, generating four images in a row can take over six minutes, so plan around your hardware speed.",
           ],
         },
       ],

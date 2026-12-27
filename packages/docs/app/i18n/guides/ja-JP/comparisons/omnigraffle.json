@@ -165,8 +165,8 @@
       "t": "**縮尺設定やかっちりした仕上がりには対応していません。** 間取り図向けのルーラーや実寸単位はなく、スケッチ風の見た目は顧客向けの図にはプロらしさが足りないと指摘するユーザーもいます。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "d2afe0b4bc9c",
-      "t": "**既存の OmniGraffle の図は引き継げません。** Excalidraw は OmniGraffle ファイルを開けません。OmniGraffle から書き出した SVG も、編集できない1枚の画像として取り込まれました。"
+      "h": "1dfc25dec9ca",
+      "t": "**既存のOmniGraffle図面は引き継がれません。** ExcalidrawはOmniGraffleファイルを開けず、書き出したSVGは編集できない平らな画像1枚として届きます。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -301,8 +301,8 @@
       "t": "**1つのボックスやラベルだけを少し動かすことはできません。** OmniGraffle と違い、調整するには DOT テキストを入力するか、レイアウトアルゴリズムを切り替える必要があります。"
     },
     "alt:omnigraffle:app:graphviz.rev.bad[1]": {
-      "h": "b3718126708a",
-      "t": "**線をドラッグして移動することはできません。** フローチャートの一部の線は大きく迂回しました。スタイルはテキストで調整でき、別のレイアウトも試せます。"
+      "h": "bce993e2e3c9",
+      "t": "**線を邪魔にならない位置へドラッグすることはできません。** フローチャートでは長い迂回が生じることがあり、調整手段はDOTのスタイル設定かレイアウトの切り替えのみです。"
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
       "h": "42f8c0ba161e",
@@ -377,8 +377,8 @@
       "t": "**図面をまだ変更する必要があるなら、OmniGraffle のファイルを残してください。** 移行後は描き直しが必要です。"
     },
     "alt:omnigraffle:compat.table.caption": {
-      "h": "060a4ccde0f7",
-      "t": "試した OmniGraffle の図は、どちらも Graphviz Online で開けませんでした。OmniGraffle では DOT は読み込み形式としてのみ記載されています。"
+      "h": "a0714afa434c",
+      "t": "Graphviz OnlineはOmniGraffle（.graffle）ファイルを直接開くことはできず、OmniGraffleではDOTがインポート形式としてのみ記載されています。"
     },
     "alt:omnigraffle:compat.table.col[0]": {
       "h": "1620f5db1ff8",
@@ -397,8 +397,8 @@
       "t": "OmniGraffle ファイルを開けない"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "f85d1007ed08",
-      "t": "SVG は1枚の画像として開きました"
+      "h": "26dc4727d649",
+      "t": "SVGは平らな画像1枚として開きます"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",
@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard と Pro の全機能"
     },
-    "gr:alternatives/omnigraffle:Graphviz Online:Development.s": {
-      "h": "2ca086dbfb2c",
-      "t": "Graphviz Online の3月の更新を確認しました。残り11か月についてはウェブエディターの更新を確認できませんでした。"
-    },
-    "gr:alternatives/omnigraffle:Graphviz Online:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開記録なし"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "Graphviz Online はテキストから図をレイアウトしますが、ビジュアルエディターでは図形を配置します。そのため、ラベルを変更する手順も異なります。"
@@ -771,6 +763,26 @@
     "cmp:omnigraffle:speed[Excalidraw]": {
       "h": "9b19e8f36645",
       "t": "Excalidraw の速度評価は、tldraw との座席表テストで得たものです。どちらのエディターも、チャートごとに 3,240 席を含む自社テストページ上でオフラインで実行されました。OmniGraffle はそのテストには含まれていません。"
+    },
+    "cmp:omnigraffle:trial.scope": {
+      "h": "8415a66a196a",
+      "t": "Graphviz Online と Mermaid Live Editor で4つの作業を各3ラウンド実行したときの中央値 · Linux · 2026年12月27日"
+    },
+    "cmp:omnigraffle:trial.summary": {
+      "h": "b20b43994996",
+      "t": "Mermaid Live Editor のほうが、大きなフローチャートを開く、編集する、置き換える作業で速かったです。ノード300個のグラフを開くのにかかった時間は、Mermaid Live Editor が約0.68秒、Graphviz Online が約1.93秒でした。ラベルを1つ変更するのにかかった時間は約0.47秒で、Graphviz Online の約3.21秒より短く、テキスト全体を置き換えるのにかかった時間は約0.18秒で、Graphviz Online の約4.47秒より短かったです。幅1,216ピクセルの PNG を書き出す時間は、どちらも約0.31秒でした。"
+    },
+    "cmp:omnigraffle:trial.method": {
+      "h": "12ef4df101c5",
+      "t": "2026年12月27日に、1台の Linux コンピューター（8コア、メモリ30 GB）で、Graphviz Online と Mermaid Live Editor のローカルコピーを、サインインせずに Chromium 156 でオフラインで実行し、各アプリのターンごとに新しい空のプロファイルを使って計測しました。ノード300個、接続450件のフローチャートを1つ作り、DOT テキストと Mermaid テキストの両方で書きました。開く作業では、図全体が画面に表示されるまでのナビゲーション時間を計測しました。ラベルを変更する作業では、1つのノード名をキーボードで編集してから新しい図が表示されるまでの時間を計測しました。置き換える作業では、同じサイズの2つ目のグラフを貼り付けてから描画されるまでの時間を計測しました。書き出す作業では、ダウンロードをクリックしてから幅1,216ピクセルの PNG ファイルが完成するまでの時間を、両エディターで計測しました。各作業の後に、ノード300個、接続450件、すべてのラベルを確認しました。各アプリには作業ごとに0.1秒の余裕があり、減点はしません。作業は、少なくとも一方のアプリで1秒以上かかった場合にのみ評価に数えます。書き出しは両アプリとも1秒未満だったため、評価には数えません。先に実行するエディターは、3ラウンドにわたって交互に入れ替えました。レイアウトはエディターごとに異なって見えます。Graphviz Online はグラフを背の高い1列として描くため、全体をひと目で読み取るのが難しくなります。これらの評価は、Linux 上のこの2つのエディターだけを比較したものです。ホスト型ページ、Excalidraw、draw.io、tldraw は対象に含めておらず、これらのテスト結果とも統合していません。"
+    },
+    "cmp:omnigraffle:trial.gn[Graphviz Online]": {
+      "h": "5017ddac59b2",
+      "t": "この評価は、もう一方のエディターだけを対象にした別の Linux テストに基づいています。draw.io、Excalidraw、tldraw との結果は統合していません。"
+    },
+    "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
+      "h": "5017ddac59b2",
+      "t": "この評価は、もう一方のエディターだけを対象にした別の Linux テストに基づいています。draw.io、Excalidraw、tldraw との結果は統合していません。"
     }
   }
 }

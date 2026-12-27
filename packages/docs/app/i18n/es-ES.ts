@@ -697,6 +697,15 @@ const esES = {
       },
     },
     listing: {
+      meetily: {
+        overview:
+          "Meetily Community requiere un Apple silicon Mac. Cuando haces clic en Get, Desktop pide confirmación antes de descargar la app (48.1 MB) de Zackriya Solutions y cinco archivos de modelo (3.41 GB en total) de Hugging Face. Parakeet transcribe las grabaciones y Qwen crea resúmenes en tu Mac.\n\nPara una grabación en Downloads o en Desktop, abre primero Meetily. En Agent-Native, elige “Copy recording to Meetily” y luego importa la copia en Meetily.\n\nComprueba los nombres y los plazos en la transcripción antes de compartir tus notas. Las imágenes muestran la edición para Linux.",
+        features: {
+          "0": "Transcribir reuniones grabadas",
+          "1": "Buscar en la transcripción",
+          "2": "Resumir una llamada localmente",
+        },
+      },
       hex: {
         overview:
           "Dicta un mensaje o un borrador en un Mac con Apple silicon que ejecute macOS 15 o posterior.\n\nEn nuestro Mac, Hex descargó automáticamente unos 733 MB de archivos de modelos de voz la primera vez que lo abrimos. La aplicación de 49.8 MB es aparte. Cuando los modelos están listos, puedes dictar sin conexión.\n\nLa demostración muestra Hex en Linux.",
@@ -1352,6 +1361,8 @@ const esES = {
     scrollMod: "Agarra las barras de desplazamiento con facilidad.",
     craftTagline: "Alternativa de código abierto a {{product}}",
     summaries: {
+      meetily:
+        "Convierte una grabación de reunión en una transcripción y un resumen.",
       hex: "Convierte voz a texto sin conexión con Hex.",
       opendesign: "Fija comentarios en partes concretas de un prototipo.",
       pireel: "Recorta clips, añade subtítulos y exporta un MP4.",
@@ -4546,7 +4557,7 @@ const esES = {
     levelFullSource: "Código fuente completo",
     levelExtensions: "Extensiones",
     levelSettings: "Ajustes",
-    noImport: "Solo apertura · Sin importación",
+    noImport: "Solo apertura · sin importación",
     overallBreakdown: "Cómo se calcula la nota general de {{app}}",
     scoreBreakdown: "Cómo se calcula por ahora la puntuación de {{app}}",
     gradeWeight: "{{n}}% de la nota",
@@ -4558,7 +4569,7 @@ const esES = {
     doesNotApply: "No se aplica",
     reference: "App de referencia",
     referenceNote:
-      "App de referencia (—): Sus 100 puntos en Compatibilidad cuentan en General, pero no son el resultado de una prueba y no cuentan en el porcentaje probado.",
+      "La aplicación original es la referencia de compatibilidad y recibe todos los puntos de esta categoría en la nota general. Como no evaluamos su compatibilidad por separado, esta categoría no cuenta para el porcentaje evaluado.",
     borderline: "en el límite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está en el límite. La puntuación va de {{low}} a {{high}} con una ronda omitida.",

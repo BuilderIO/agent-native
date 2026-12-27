@@ -17,18 +17,24 @@ import { StoreReview } from "./store-review";
 const siteUrl = "https://www.agent-native.com";
 const published = [...reviews];
 
-// oracle-change: StackEdit’s workflows now show a clip, and a workflow’s clip
-// is also a close-up. These tests need a review without close-ups to start from.
-function stackeditWithoutClips() {
+// oracle-change: Both story images and clips populate the gallery, so omit both from the empty gallery fixture.
+function stackeditWithoutCloseups() {
   const review = reviewFor("stackedit");
   assert.isDefined(review);
-  const stories = review.stories?.map(({ clip: _, ...story }) => story);
+  const stories = review.stories?.map(({ clip: _, ...story }) =>
+    story.kind === "story"
+      ? {
+          ...story,
+          blocks: story.blocks.filter((block) => !("images" in block)),
+        }
+      : story,
+  );
   return { ...review, ...(stories && { stories }) };
 }
 
 /** Adds a review of an app that isn't in the Store, for one test. */
 function outsideReview(id: string, name: string, extra?: Partial<AppGuide>) {
-  const { features, reports = [], ...shared } = stackeditWithoutClips();
+  const { features, reports = [], ...shared } = stackeditWithoutCloseups();
   assert.isDefined(features);
   const review: AppGuide = {
     ...shared,
@@ -100,7 +106,7 @@ it("sends readers to the website of an app that isn't in the Store", () => {
 });
 
 it("gives the only app with pictures the full width", () => {
-  const app = { ...stackeditWithoutClips(), hideOriginalGallery: false };
+  const app = { ...stackeditWithoutCloseups(), hideOriginalGallery: false };
   const section = (review: AppGuide) =>
     render(review).split('id="interface"').at(1)?.split("</section>").at(0);
   const alone = section({ ...app, slides: [] });

@@ -125,12 +125,12 @@
       "t": "Open WebUI 是你自己运行的聊天应用，模型在你的电脑上，或由你付费让服务商运行。"
     },
     "alt:chatgpt:app:open-webui.slides[0].alt": {
-      "h": "78ea72120206",
-      "t": "Open WebUI 里一段关于 Python 的聊天，回答带两块代码，左侧列着更早的聊天"
+      "h": "12c057196ac9",
+      "t": "我们的离线测试中，一个 Open WebUI 聊天界面，提示词上方附着一张詹姆斯·韦伯望远镜图片，下方是模型的画廊标签回答。"
     },
     "alt:chatgpt:app:open-webui.slides[0].caption": {
-      "h": "1f38afea4e96",
-      "t": "这是我们写的一个示例回答。"
+      "h": "cb33b7966cd3",
+      "t": "我们的测试（Open WebUI 0.14.3，离线）：提示词上方附着一张望远镜图片，以画廊标签作答。"
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
       "h": "a84c6d3eecf5",
@@ -249,12 +249,12 @@
       "t": "**项目把文件放在一起。** Jan 让你往一个项目里上传一次文档，里面每个聊天都能问到同一批文件。"
     },
     "alt:chatgpt:app:jan.rev.bad[0]": {
-      "h": "a39a7a75110b",
-      "t": "**网页搜索可能把入门模型挤爆。** 开着搜索时，Jan 自家模型在 16 GB Mac 上两次都装不下了，从未回答；关掉搜索时，同一问题能答。"
+      "h": "ddbd94ddcb09",
+      "t": "**网页搜索可能把入门模型的空间用光。** 在一台 16 GB 的 Mac 上，开启网页搜索后，Jan 的入门模型根本答不出话，所以回复失败时请关闭搜索。"
     },
     "alt:chatgpt:app:jan.rev.bad[1]": {
-      "h": "7af1bd7122c4",
-      "t": "**入门模型会弄错事实。** 关掉搜索时，一份三天的里斯本计划里包含 São Bento 车站，而它在波尔图。"
+      "h": "2c9fdba6da22",
+      "t": "**入门模型经常答错事实。** 没有网页搜索时，它把波尔图的圣本图车站塞进了里斯本的行程里。"
     },
     "alt:chatgpt:app:jan.rev.bad[2]": {
       "h": "74d38bdfd857",
@@ -437,8 +437,8 @@
       "t": "要将 ChatGPT 对话导入 Gemini，您需要拥有个人 Google 账号且年满 18 岁。**目前，欧洲经济区、瑞士和英国暂不支持导入**。新聊天中的附件需要单独添加。"
     },
     "alt:chatgpt:cred[0].text": {
-      "h": "0efdc7dfa3d5",
-      "t": "Open WebUI 图片：我们写的一个示例回答。"
+      "h": "108b1ede46fb",
+      "t": "Open WebUI 图片：我们对 0.14.3 版的离线测试；附着的图片是 NASA 的 Cosmic Cliffs（NASA、ESA、CSA 和 STScI）。"
     },
     "orig:chatgpt:plans": {
       "h": "91a4a5147187",
@@ -733,12 +733,12 @@
       "t": "目前无法测试"
     },
     "gr:alternatives/chatgpt:Jan:Compatibility.s": {
-      "h": "3068b9975ef3",
-      "t": "Jan 的开发团队没有提供导入旧聊天记录的方式，因此我们无法测试将食谱聊天记录导入 Jan。"
+      "h": "cd7a4fa83da1",
+      "t": "Jan 0.8.8 在 Mac 上为三个新项目中的每个项目索引了全部 10 个文件的文本。这些文件都是我们自己写的，所以没有评分。我们没有测试关于这些文件的问答，也没有测试从 ChatGPT 导入过往聊天记录。"
     },
     "gr:alternatives/chatgpt:Jan:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "f83d298e6751",
+      "t": "未评分"
     },
     "gr:alternatives/chatgpt:Jan:Performance.s": {
       "h": "e5b8095568df",

@@ -14,7 +14,7 @@ import {
   recordedFieldwork,
   storeFieldwork,
 } from "../../lib/store-fieldwork.server";
-import { guideScores } from "../../lib/store-report.server";
+import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviews } from "./guides";
 import { concatWindowNote, startScreens } from "./guides/capcut-performance";
@@ -25,7 +25,9 @@ import {
   gradedTasks,
   matchedTasks,
   speedRatios,
+  speedScores,
   trialNames,
+  withoutQuickTasks,
   type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
@@ -357,7 +359,7 @@ it("grades FigCraft, OpenPencil and Agent-Native Design on the same design and l
     "don’t include loading the web app",
   );
   expect(fieldwork?.trial?.method).toContain("Figma wasn’t in this test.");
-  expect(summary).toContain("Agent-Native Design, which we make");
+  expect(summary).toContain("Agent-Native Design (which we make)");
 });
 
 // oracle-change: All three public web editors completed the same picture board.
@@ -418,7 +420,9 @@ it("grades drawDB and ChartDB from one database, and not dbdiagram.io", () => {
   const summary = fieldwork?.trial?.summary;
   expect(speed("drawdb")).toBeCloseTo(68.2928, 2);
   expect(speed("chartdb")).toBeCloseTo(55.6566, 2);
-  expect(summary).toContain("ChartDB was quicker after importing the SQL file");
+  expect(summary).toContain(
+    "ChartDB was quicker only after importing the SQL file",
+  );
   // oracle-change: The summary was rewritten; it still limits the result to these diagrams and leaves dbdiagram.io out.
   expect(summary).toContain("Smaller diagrams may behave differently.");
   expect(summary).toContain("We didn’t time dbdiagram.io.");
@@ -433,7 +437,7 @@ it("grades MailCraft and Thunderbird from one mailbox, and not Outlook", () => {
   const row = (id: string) => rows.find((item) => item.id === id);
   expect(row("mailcraft")?.performance).toBe(100);
   expect(row("mailcraft")?.performanceNote).toContain(
-    "not the web edition that Get installs",
+    "not the browser or Mac edition",
   );
   const thunderbird = rows.find((item) => item.app === "Thunderbird");
   expect(thunderbird?.performance).toBeCloseTo(12.87, 2);
@@ -716,7 +720,7 @@ it("grades the five timed apps on CapCut and names the different starting screen
   expect(view.getByText(new RegExp(startScreens))).toBeTruthy();
 });
 
-it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut Pro pages", () => {
+it("shares FilmCraft’s CapCut speed grade with the Final Cut Pro page and its review", () => {
   const capcut = alternatives.find((page) => page.slug === "capcut");
   assert(capcut);
   const source = guideScores(capcut).rows.find(
@@ -726,17 +730,23 @@ it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut 
   const macApp =
     "We timed FilmCraft’s Mac app, not the web edition that Get installs.";
   expect(source.performanceNote).toBe(macApp + concatWindowNote);
-  for (const slug of ["premiere-pro", "final-cut-pro"]) {
-    const guide = alternatives.find((page) => page.slug === slug);
-    assert(guide);
-    const row = guideScores(guide).rows.find(
-      (item) => item.app === "FilmCraft",
-    );
-    expect(row?.performance).toBe(source.performance);
-    expect(row?.performanceNote).toContain(startScreens);
-    expect(row?.performanceNote?.split(macApp)).toHaveLength(2);
-    expect(row?.performanceNote).not.toContain("Concat");
-  }
+  const finalCut = alternatives.find((page) => page.slug === "final-cut-pro");
+  assert(finalCut);
+  const shared = guideScores(finalCut).rows.find(
+    (item) => item.app === "FilmCraft",
+  );
+  expect(shared?.performance).toBe(source.performance);
+  expect(shared?.performanceNote).toContain(startScreens);
+  expect(shared?.performanceNote?.split(macApp)).toHaveLength(2);
+  expect(shared?.performanceNote).not.toContain("Concat");
+  // oracle-change: The Premiere Pro comparison now takes every letter from its own speed test.
+  const premiere = alternatives.find((page) => page.slug === "premiere-pro");
+  assert(premiere);
+  const own = guideScores(premiere).rows.find(
+    (item) => item.app === "FilmCraft",
+  );
+  expect(own?.performanceNote).toBe(macApp);
+  expect(own && "performanceHref" in own && own.performanceHref).toBeFalsy();
   const review = reviews.find((item) => item.id === "filmcraft");
   assert(review);
   const { score } = reviewReport(review);
@@ -744,6 +754,9 @@ it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut 
   expect(score.performanceNote).toContain(startScreens);
   expect(score.performanceNote?.split(macApp)).toHaveLength(2);
   expect(score.performanceNote).not.toContain("Concat");
+  expect(reviewReport(review).originalScores.performanceNote).toContain(
+    "Premiere Pro’s speed grade comes from a separate test with FilmCraft, Kdenlive and Shotcut.",
+  );
 });
 
 it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", () => {
@@ -886,12 +899,12 @@ it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
   expect(speed("comfyui")).toBeCloseTo(94.476, 2);
   // oracle-change: The takeaway still gives the one-minute minimum for both apps on comparable hardware.
   expect(fieldwork?.trial?.summary).toContain(
-    "at least a minute per picture in either app on a Mac like ours",
+    "at least a minute per picture in either app on a 16 GB Mac",
   );
   const review = reviews.find((item) => item.id === "comfyui");
   assert(review);
   expect(reviewReport(review).score.performanceNote).toBe(
-    "These grades compare only InvokeAI and ComfyUI using the same model on the same Mac. We used ComfyUI’s public code from Dec 16, 2026. Get installs a modified copy. Midjourney wasn’t timed.",
+    "Grades measure image generation and edits only, comparing InvokeAI and stock ComfyUI (not the modified copy Get installs, and not Midjourney).",
   );
 });
 
@@ -903,7 +916,7 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   const { originalScores, rows, fieldwork } = guideScores(guide);
   expect(originalScores.performance).toBeCloseTo(32.1733, 4);
   expect(originalScores.performanceNote).toContain(
-    "We timed Lightroom Classic, the desktop app covered by the same Adobe plan.",
+    "These results cover Lightroom Classic, the desktop app included in the same Adobe plan.",
   );
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("darktable")).toBeCloseTo(67.8991, 4);
@@ -921,8 +934,11 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   assert(review);
   const report = reviewReport(review);
   expect(report.score.performance).toBeCloseTo(7.3048, 4);
-  // oracle-change: Version numbers move out of visible gradeNotes into method/Show all timings.
+  // oracle-change: Timing details move out of visible gradeNotes into detailNotes/Show all timings.
   expect(report.score.performanceNote).toContain(
+    "LightCraft’s grade comes from a patched build that fixes its large-RAW export crash.",
+  );
+  expect(fieldwork.trial.detailNotes?.LightCraft).toContain(
     "exporting 20 full-size JPEGs in Chrome took about six and a half minutes",
   );
   expect(report.score.performanceNote).not.toContain("159.0.8154.113");
@@ -1136,7 +1152,7 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
   expect(score.performanceHref).toBeUndefined();
   // oracle-change: Version number moves out of visible gradeNotes; method and timedVersions retain 1.9.5 / 2.1.1.
   expect(score.performanceNote).toContain(
-    "We timed Compositor against the web version of PhotoCraft on a Mac.",
+    "These Mac results compare Compositor with PhotoCraft in a browser.",
   );
   expect(score.performanceNote).not.toContain("1.9.5");
 });
@@ -1337,9 +1353,13 @@ it.each([
 ])("leaves old timings out of the %s guide", (slug) => {
   const data = storeFieldwork("en-US", slug);
   assert.isDefined(data?.grid);
-  expect(data.trial).toEqual(guideData(slug)?.trial);
+  // oracle-change: Both diagram editors exported in under a second, so the page omits that task.
+  const guide = guideData(slug);
+  expect(data.trial).toEqual(guide?.trial && withoutQuickTasks(guide.trial));
   expect(data.additionalTrials ?? []).toEqual(
-    guideData(slug)?.additionalTrials ?? [],
+    guide?.additionalTrials?.flatMap(
+      (trial) => withoutQuickTasks(trial) ?? [],
+    ) ?? [],
   );
 });
 
@@ -1533,4 +1553,32 @@ it("grades ArmorPaint, TextureCraft and Material Maker on the Substance 3D Paint
     rows.find((row) => row.app === "Material Maker")?.performance,
   ).toBeCloseTo(19.643, 2);
   expect(originalScores.performance).toBeNull();
+});
+
+it("keeps the separate Linux flowchart grades out of reviews and common rankings", () => {
+  const ranked = benchmarkRows();
+  for (const [slug, id, name] of [
+    ["lucidchart", "mermaid", "Mermaid Live Editor"],
+    ["omnigraffle", "graphviz", "Graphviz Online"],
+  ] as const) {
+    const guide = alternatives.find((g) => g.slug === slug);
+    const review = reviews.find((r) => r.id === id);
+    assert(guide && review);
+    const { rows, fieldwork } = guideScores(guide);
+    const trial =
+      slug === "lucidchart"
+        ? fieldwork?.additionalTrials?.find((t) => t.apart)
+        : fieldwork?.trial;
+    assert(trial?.apart);
+    expect(trial.runs.map((run) => run.tasks.length)).toEqual([3, 3]);
+    const [graphviz, mermaid] = speedScores(
+      ["Graphviz Online", "Mermaid Live Editor"],
+      trial,
+    );
+    expect(graphviz?.score).toBeCloseTo(16.4, 1);
+    expect(mermaid?.score).toBe(100);
+    expect(rows.find((row) => row.app === name)?.performance).toBeNull();
+    expect(reviewReport(review).score.performance).toBeNull();
+    expect(ranked.find((row) => row.id === id)?.performance).toBeNull();
+  }
 });

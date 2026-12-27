@@ -14,6 +14,9 @@ export const tinypngAlternatives: AlternativesGuide = {
     {
       text: "Squoosh butterfly clip: we set the right side to eight colors on purpose.",
     },
+    {
+      text: "Squoosh native transparency pictures: stock Squoosh on Linux, December 27, 2026, with our made-up transparent logo. We decoded the exported OxiPNG and WebP files and found the same transparency at every pixel as the original.",
+    },
   ],
   lead: "Can you replace TinyPNG and still **shrink a whole batch of product photos**, or do you need to adjust quality one picture at a time?",
   overview:
@@ -98,7 +101,7 @@ export const tinypngAlternatives: AlternativesGuide = {
         bad: [
           "**There’s no live preview as you adjust quality.** You see the new file sizes only after the batch runs, so dialing in a tricky photo takes repeat runs.",
           "**Output formats stop at JPG, PNG, WebP and ICO.** It can open AVIF and JPEG XL, but can’t save back to either format.",
-          "**Large PNG exports can take a long time.** For our large photo, WebP took under three seconds while PNG took well over a minute.",
+          "**Large PNG exports can take a long time.** Exporting a very large photo as PNG can take over a minute, while WebP finishes in seconds.",
           "**SVG logos turn into flat PNGs.** Exporting an SVG rasterizes it into pixels, so keep the original SVG whenever a logo needs to scale.",
         ],
         questions: [
@@ -150,6 +153,18 @@ export const tinypngAlternatives: AlternativesGuide = {
         clipSlide(squooshColors),
         clipSlide(squooshQuality),
         clipSlide(squooshResize),
+        {
+          src: "/store-preview/guides/squoosh/squoosh-transparent-oxipng.png",
+          width: 2560,
+          height: 1600,
+          alt: "A made-up transparent sunset logo in Squoosh on the checkerboard: OxiPNG on the right is 21.3 kB instead of the original 46.8 kB, transparency kept",
+        },
+        {
+          src: "/store-preview/guides/squoosh/squoosh-transparent-webp.png",
+          width: 2560,
+          height: 1600,
+          alt: "The same made-up transparent sunset logo in Squoosh on the checkerboard: lossless WebP on the right is 18.1 kB instead of the original 46.8 kB, transparency kept",
+        },
       ],
       review: {
         intro:
@@ -262,7 +277,7 @@ export const tinypngAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "HEIC support in Squoosh depends on your browser. At MAZANOKE’s default 80% quality, five photos shrank by 8% to 62%, while four small symbols grew by 9% to 20% as PNGs with up to 256 colors.",
+        "HEIC support in Squoosh depends on your browser. At MAZANOKE’s default settings, photos shrank while small indexed PNG icons grew, so check file sizes before replacing originals.",
     },
     body: "**Export a JPEG copy first if an iPhone photo won’t open in Squoosh.** Neither app saves an SVG logo back as a drawing.",
     evidence: {

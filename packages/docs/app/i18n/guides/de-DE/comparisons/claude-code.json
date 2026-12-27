@@ -129,8 +129,8 @@
       "t": "Nutzungslimits von Claude"
     },
     "alt:claude-code:app:opencode.intro": {
-      "h": "0b19bd39515a",
-      "t": "**Mit OpenCode können Sie das Modell wechseln, ohne das Projekt zu verlassen.**"
+      "h": "97900d6f6889",
+      "t": "**Mit OpenCode können Sie Modelle wechseln, ohne das Projekt zu verlassen.** Um die wichtigen Projektdateien hinzuzufügen, geben Sie @ in das Nachrichtenfeld ein und wählen aus der sich öffnenden Liste aus. Wenn Sie @src eingeben, werden der src-Ordner und seine TypeScript-Dateien aufgelistet, sodass Sie den richtigen Code in die Anfrage übernehmen können, statt ihn zu beschreiben."
     },
     "alt:claude-code:app:opencode.slides[0].alt": {
       "h": "2b768e9867c7",
@@ -397,8 +397,8 @@
       "t": "für die Arbeit im Terminal mit den Modellen von Google"
     },
     "orig:claude-code:perf.summary": {
-      "h": "65570e41819f",
-      "t": "Claude Code und Codex CLI lagen gleichauf. Beide waren beim Lesen von 200 Dateien etwa 19 Sekunden schneller als OpenCode, bei der Suche lagen alle drei dicht beieinander. Skriptgesteuerte Antworten berücksichtigen nicht die Zeit, die ein KI-Modell zum Nachdenken braucht."
+      "h": "c56e173c146f",
+      "t": "Claude Code und Codex CLI fühlten sich beim Lesen ganzer Projekte gleich schnell an und waren dort beide schneller als OpenCode. Suchen lagen bei allen drei nahe beieinander. Skriptierte Antworten lassen die Denkzeit eines echten Modells aus."
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -613,8 +613,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "0625af1a6a5a",
-      "t": "**Claude Code und Codex CLI lagen gleichauf.** Beide waren beim Lesen von 200 Dateien etwa 19 Sekunden schneller als OpenCode. Bei der Suche lagen alle drei eng beieinander. Bei den skriptgesteuerten Antworten ist die Denkzeit des KI-Modells nicht eingerechnet."
+      "h": "751bf1269150",
+      "t": "**Claude Code und Codex CLI fühlten sich beim Lesen ganzer Projekte gleich schnell an und waren dort beide schneller als OpenCode.** Suchen lagen bei allen drei nahe beieinander. Skriptierte Antworten lassen die Denkzeit eines echten Modells aus."
     },
     "cmp:claude-code:trial.method": {
       "h": "2f46078e5005",
@@ -751,6 +751,10 @@
     "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
+    },
+    "alt:claude-code:app:opencode.rev.clip.alt": {
+      "h": "472092ce1934",
+      "t": "OpenCode-Desktop-App mit einem erfundenen Fährprojekt. Wenn Sie @src in das Nachrichtenfeld eingeben, öffnet sich eine Auswahl, die den src-Ordner und zwei erfundene TypeScript-Dateien auflistet."
     }
   }
 }

@@ -79,8 +79,9 @@ interface Listing {
 // A full sentence can miss every strict result because of one extra word. Look for
 // evidence in a single listed mod, never across all the capabilities of its host.
 const hosts = new Set([...profiles.keys()].map((key) => key.split(":")[0]));
-// Hex also describes a color notation. Keep it as a search term, not a host constraint.
+// “Hex colors” and “a handy tool” can describe tasks in other apps.
 hosts.delete("hex");
+hosts.delete("handy");
 const directions = new Set([
   "export",
   "import",

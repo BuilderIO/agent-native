@@ -465,8 +465,8 @@
       "t": "vom Hersteller von Arc, zum Importieren von Spaces und Passwörtern"
     },
     "orig:arc:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen erstellte eine Seite mit Vorschaubildern mehr als dreimal so schnell** wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle öffnete Zen zuerst. Bei allen drei Aufgaben lagen Chrome und Brave nah beieinander, trotz ihrer unterschiedlichen Bewertungen."
+      "h": "a56643c261a0",
+      "t": "**Zen zeichnete eine Seite mit Miniaturen viel schneller als Chrome oder Brave** und beendete auch das lange Handbuch und die große Tabelle zuerst. Chrome und Brave lagen bei allen drei Aufgaben nahe beieinander."
     },
     "orig:arc:perf.scope": {
       "h": "57778abae4c2",
@@ -645,20 +645,20 @@
       "t": "Hacker News, 2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen erstellte eine Seite mit Vorschaubildern mehr als dreimal so schnell** wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle waren dort zuerst fertig. Chrome und Brave lagen bei allen drei Aufgaben nah beieinander, obwohl sie unterschiedlich bewertet wurden."
+      "h": "a56643c261a0",
+      "t": "**Zen zeichnete eine Seite mit Miniaturen viel schneller als Chrome oder Brave** und beendete auch das lange Handbuch und die große Tabelle zuerst. Chrome und Brave lagen bei allen drei Aufgaben nahe beieinander."
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",
       "t": "23. Dezember 2026 · Wir haben diese Tests auf einem Mac mini mit M4, 16 GB und macOS 26.6.2 durchgeführt. Chrome 159.0.8154.113, Brave 1.101.68 und Zen 1.27.1b öffneten unsere eigenen Testseiten, die auf diesem Mac gespeichert waren, in neuen Profilen ohne Anmeldung. Jeder Browser verwendete einen normalen Tab. Das Fenster von Zen war kleiner als die der anderen beiden Browser, aber der getestete Bereich war in allen drei gleich groß und vollständig sichtbar. Unmittelbar vor und nach jedem Durchlauf prüften wir, dass nichts den Bereich des Fensters verdeckte, den wir gemessen haben. Zen aktiviert für auf dem Mac gespeicherte Seiten automatisch einen Entwicklermodus. Für unsere Testseite haben wir ihn ausgeschaltet. Während des Tests war wahrscheinlich ein macOS-Hinweis auf dem Bildschirm. Er befand sich außerhalb aller drei Browserfenster. Wir haben einen Durchlauf wiederholt, weil ein Software-Updater lief. Wir haben bei allen drei Browsern auf dieselbe Weise geprüft, ob ein Updater lief. Bei Chrome und Brave haben wir außerdem geprüft, ob sich das eigene Protokoll des Updaters geändert hatte. Diese zweite Prüfung konnten wir bei Zen nicht durchführen. Wir haben die Browser zweimal gemessen. Wir verwenden nur den zweiten Durchlauf, weil Zen die Seiten beim ersten Mal in kleinen Fenstern öffnete und ein Tipp einen Teil der Seite verdeckte."
     },
     "cmp:arc:trial.gn[Zen]": {
-      "h": "0ecaab76f49a",
-      "t": "Wir haben Chrome, Brave und Zen miteinander verglichen. Arc war bei diesem Test nicht dabei, daher zeigen die Bewertungen nicht, wie die Browser im Vergleich zu Arc abschneiden."
+      "h": "edd768a3ad5f",
+      "t": "Arc wurde hier nicht zeitlich gemessen, sodass diese Noten nichts darüber aussagen, wie sie mit Arc im Vergleich abschneiden."
     },
     "cmp:arc:trial.gn[Brave]": {
-      "h": "0ecaab76f49a",
-      "t": "Wir haben Chrome, Brave und Zen miteinander verglichen. Arc war bei diesem Test nicht dabei, daher zeigen die Bewertungen nicht, wie die Browser im Vergleich zu Arc abschneiden."
+      "h": "edd768a3ad5f",
+      "t": "Arc wurde hier nicht zeitlich gemessen, sodass diese Noten nichts darüber aussagen, wie sie mit Arc im Vergleich abschneiden."
     },
     "cmp:arc:qa[0][0]": {
       "h": "131ffde6f024",
@@ -677,8 +677,8 @@
       "t": "Werden meine Spaces wirklich übernommen?"
     },
     "cmp:arc:qa[1][1]": {
-      "h": "255d46eb11eb",
-      "t": "Zen gibt an, Spaces aus einer installierten Arc-Version importieren zu können, ebenso angeheftete Tabs, Ordner und umbenannte Tabs. Wir konnten es nicht ausprobieren, weil Arc bereits eingestellt war. **Tabs, die Sie nicht angeheftet hatten, bleiben zurück**. Übernehmen Sie sie daher aus der Linkliste. Ordner mit mehr als fünf Ebenen werden abgeflacht, und Favoriten werden zu Essentials, der Zen-Leiste mit Websites, die oben bleiben.\n\nDer Mac-Import von Brave übernimmt Arc-Spaces nicht. Erstellen Sie daher jede Projektgruppe anhand der Arc-Linkliste als Tabgruppe neu. Planen Sie dafür etwas Zeit ein. Das ist ein guter Zeitpunkt, alte Tabs loszulassen."
+      "h": "087f66457143",
+      "t": "Zen sagt, es könne sie aus einer installierten Kopie von Arc importieren, zusammen mit angehefteten Tabs, Ordnern und umbenannten Tabs. Dieser Import wurde nicht ausprobiert, weil Arc bereits geschlossen war. **Tabs, die Sie nicht angeheftet hatten, bleiben zurück**, holen Sie diese also aus der Liste der Links ab. Ordner mit mehr als fünf Ebenen werden abgeflacht, und Favoriten werden zu Essentials, Zens Zeile mit Websites, die oben bleiben.\n\nDer Mac-Importer von Brave bringt Arc Spaces nicht mit, bauen Sie also jedes Projekt als Tab-Gruppe aus der Liste der Links von Arc neu auf. Legen Sie dafür etwas Zeit beiseite. Es ist ein fairer Moment, alte Tabs loszulassen."
     },
     "cmp:arc:qa[1][2]": {
       "h": "61f1cb5a313e",

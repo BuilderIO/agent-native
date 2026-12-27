@@ -65,16 +65,16 @@
       "t": "**Puedes usarla cuando After Effects no es una opción.** Se abre en un navegador y funciona en Linux, aunque una persona que la usaba en Linux tuvo que esperar cada vez que arrastraba algo. Otra recurrió a ella porque su versión de macOS es demasiado antigua para la última versión de After Effects."
     },
     "rev:effectcraft:v.good[2]": {
-      "h": "3cda1709c38e",
-      "t": "**Un título puede conservar el fondo transparente.** Un título ProRes 4444 que exportamos desde la línea de comandos se mantuvo transparente al superponerlo a otro clip."
+      "h": "76bb61878aec",
+      "t": "**Un título puede conservar su fondo transparente.** Las exportaciones ProRes 4444 desde la línea de comandos pueden mantenerse transparentes sobre otro clip, aunque no lo hemos probado en la edición que instala Get."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "8115433bcee0",
-      "t": "**La exportación a MP4 nos falló.** Todas las exportaciones H.264 que probamos en la edición que instalas con Get fallaron sin generar ningún vídeo. ProRes funcionó, así que tenlo en cuenta."
+      "h": "099b87de96bd",
+      "t": "**La exportación a MP4 falló.** La exportación H.264 falló cada vez que lo intentamos en la edición que instala Get; ProRes funcionó, así que planifica en consecuencia."
     },
     "rev:effectcraft:v.bad[1]": {
-      "h": "82a1866f458b",
-      "t": "**Tu trabajo de After Effects no se transfiere bien.** Después de volver a conectar los vídeos y guardar, nuestros proyectos habían perdido capas o mostraban barras de color en After Effects. EffectCraft tampoco puede ejecutar complementos de After Effects ni cargar ajustes preestablecidos .ffx."
+      "h": "a0649cde7dc2",
+      "t": "**Tu trabajo de After Effects no se traslada limpiamente.** Volver a vincular el material y guardar eliminó capas de vídeo o dejó barras de colores al volver a After Effects en nuestros proyectos, y los plugins de After Effects y los ajustes preestablecidos .ffx no funcionan."
     },
     "rev:effectcraft:v.bad[2]": {
       "h": "cbbe80914aef",
@@ -189,8 +189,8 @@
       "t": "0 de 20 intactos"
     },
     "rev:effectcraft:compat.table.row[1].c[1]": {
-      "h": "5a9a8f499c03",
-      "t": "Los vídeos no aparecen hasta que vuelves a seleccionar cada clip. Después de hacerlo y guardar, **8 de los 20 proyectos habían perdido capas de vídeo**."
+      "h": "023d1263f8f5",
+      "t": "Los clips ausentes deben elegirse de nuevo antes de guardar. **Ocho de nuestros 20 proyectos perdieron capas de vídeo al guardar.**"
     },
     "rev:effectcraft:compat.table.row[2].c[0]": {
       "h": "4313794497c3",
@@ -205,16 +205,16 @@
       "t": "Los vídeos se ven en los 20"
     },
     "rev:effectcraft:compat.table.row[3].c[1]": {
-      "h": "84f949af8c40",
-      "t": "Aunque solo cambiamos un título y un fotograma clave, After Effects seguía mostrando los vídeos. Abra la copia guardada en el ordenador donde After Effects encuentra los clips originales."
+      "h": "ff207f7f90d0",
+      "t": "Una pequeña edición de un título o de un fotograma clave puede conservar el material intacto si omites volver a vincularlo. Abre la copia guardada en el ordenador donde After Effects encuentra los clips originales."
     },
     "rev:effectcraft:story:back-to-after-effects.heading": {
       "h": "e8a107d3c96a",
       "t": "¿Se puede devolver un proyecto a After Effects?"
     },
     "rev:effectcraft:story:back-to-after-effects.b[0].t[0]": {
-      "h": "c52351862752",
-      "t": "**No de forma segura si contiene vídeo.** Después de reconectar los clips ausentes y guardar, ninguno de nuestros proyectos de prueba salió intacto. Algunos perdieron capas de vídeo. El resto mostró barras de color en After Effects donde debía estar el vídeo."
+      "h": "430fc638e5a2",
+      "t": "**No es seguro si contiene vídeo.** Volver a conectar los clips ausentes y guardar eliminó capas de vídeo o dejó que After Effects mostrara barras de colores en nuestros proyectos."
     },
     "rev:effectcraft:story:back-to-after-effects.b[1].t[0]": {
       "h": "ca3f97f08ded",
@@ -417,8 +417,8 @@
       "t": "EffectCraft incluye una herramienta para eliminar fondos verdes."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "464d1d5eba12",
-      "t": "EffectCraft ofrece exportación H.264 MP4, pero los tres intentos que hicimos fallaron en la edición que instalas con Get."
+      "h": "0744239f19e8",
+      "t": "La exportación a MP4 en H.264 falló cada vez que lo intentamos en la edición que instala Get."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -485,8 +485,8 @@
       "t": "Aumento del tamaño de una capa de título inventada Harbor Nights en EffectCraft, de 72px a 92px."
     },
     "rev:effectcraft:perf": {
-      "h": "14f9768ed222",
-      "t": "**Prepárate para una espera larga al renderizar en EffectCraft.** Doce segundos de vídeo en 1080p le llevaron unos 91 segundos, frente a menos de nueve en After Effects.\n\nLas previsualizaciones están más igualadas. Preparar 300 fotogramas para una reproducción fluida llevó unos 13 segundos frente a nueve, y mostrar ocho fotogramas a resolución completa llevó unos tres segundos frente a uno.\n\nCronometramos la edición web de EffectCraft en Chrome con un proyecto formado por rectángulos en movimiento, así que un proyecto con vídeo, texto o efectos puede comportarse de otro modo."
+      "h": "96d503c6ebb0",
+      "t": "**Espera renderizados mucho más lentos en EffectCraft.** El renderizado llevó aproximadamente diez veces más que en After Effects, mientras que generar las vistas previas y avanzar por ellas se mantuvo más igualado.\n\nEstos tiempos usaron una animación solo de formas, así que los proyectos con vídeo, texto o efectos pueden comportarse de forma distinta."
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",

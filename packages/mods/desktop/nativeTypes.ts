@@ -16,6 +16,7 @@ export type NativeExternalAppId =
   | "meetily"
   | "openwhispr"
   | "audacity"
+  | "anarlog"
   | "mixxx";
 
 export interface NativeExternalLaunchOptions {

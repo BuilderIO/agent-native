@@ -92,10 +92,6 @@
       "h": "a14abee8aca8",
       "t": "OpenClaw avec une conversation sur des factures en retard à gauche et un tableau de bord avec un graphique et une liste de clients à droite"
     },
-    "rev:openclaw:slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw avec une conversation sur des factures en retard à gauche et un tableau de bord avec un graphique et une liste de clients à droite"
-    },
     "rev:openclaw:method[0][0]": {
       "h": "468ae623f73c",
       "t": "OpenClaw obtient la moitié des points pour les horaires et les applications de chat, car l’édition que nous proposons désactive ces deux fonctionnalités."
@@ -213,8 +209,8 @@
       "t": "La version complète peut planifier des tâches récurrentes et envoyer les résultats dans une application de chat, tandis que **la version Agent-Native désactive les horaires.** L’offre gratuite de Manus inclut deux tâches planifiées."
     },
     "rev:openclaw:story:schedules.b[1].img[0].alt": {
-      "h": "1c81b2cfd8ba",
-      "t": "Écran d’automatisation Manus avec les options d’horaire, de tâche déclenchée et d’automatisation avancée"
+      "h": "52395d45a112",
+      "t": "Automatisation OpenClaw pour les actualités hebdomadaires sur les télescopes, programmée le lundi matin vers un chat et sans activité pour le moment"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
       "h": "2badb642bff2",
@@ -260,17 +256,13 @@
       "h": "54337547e17a",
       "t": "Avec l’accès complet, l’assistant peut modifier des fichiers et exécuter des commandes sans demander. **Choisissez « Read only » pour limiter les outils de gestion des fichiers à la lecture, sans modification.**"
     },
-    "rev:openclaw:story:permissions.b[1].t[0]": {
+    "rev:openclaw:story:permissions.b[2].t[0]": {
       "h": "015a8f7e7083",
       "t": "**« Ask me » autorise tout de même certaines modifications.** Il peut modifier des fichiers dans le dossier de travail et exécuter les commandes que vous avez déjà autorisées."
     },
-    "rev:openclaw:story:permissions.b[2].t[0]": {
+    "rev:openclaw:story:permissions.b[3].t[0]": {
       "h": "c3438ddd3881",
       "t": "Vérifiez séparément les tâches planifiées. Une personne qui utilise l’application a déclaré que l’assistant avait dépensé un budget marketing en faux abonnés en quelques minutes."
-    },
-    "rev:openclaw:story:permissions.b[3].t[0]": {
-      "h": "714ea77ed8f0",
-      "t": "Nous ne pouvons pas dire quelles autorisations étaient activées."
     },
     "rev:openclaw:story:permissions.credit[0]": {
       "h": "949b2bad4e06",
@@ -313,8 +305,8 @@
       "t": "Un ensemble d’instructions simples est un bon point de départ. Si une étape fait appel à un outil disponible uniquement dans Manus, vous devrez la réécrire."
     },
     "rev:openclaw:story:skills.b[2].img[0].alt": {
-      "h": "e620d33fb7e1",
-      "t": "Page Skills de Manus avec un menu proposant Build with Manus, Upload a skill, Add from official et Import from GitHub"
+      "h": "48fece188d19",
+      "t": "Page Skills d’OpenClaw avec 58 skills installés et des catégories pour les intégrations, l’automatisation et la recherche"
     },
     "rev:openclaw:story:skills.b[3].t[0]": {
       "h": "2958d85eec79",
@@ -461,12 +453,12 @@
       "t": "Pas encore testable"
     },
     "gr:reviews/openclaw:OpenClaw:Compatibility.s": {
-      "h": "47af779912ed",
-      "t": "OpenClaw n’importe les sessions précédentes que depuis une autre installation d’OpenClaw, via sa passerelle en cours d’exécution. Nous n’avons donc pas pu tester le transfert de conversations de recettes lors de cet essai."
+      "h": "eb69c6b95a4d",
+      "t": "OpenClaw 2026.12.21 a lu les noms, descriptions et instructions de 10 fichiers de skills locaux sur 10 lors de chacun des trois passages. Nous avons écrit les fichiers nous-mêmes, il n'y a donc pas de note. Nous n'avons ni exécuté les skills ni transféré de chats depuis Manus."
     },
     "gr:reviews/openclaw:OpenClaw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non noté"
     },
     "gr:reviews/openclaw:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",
@@ -695,6 +687,22 @@
     "hl:openclaw[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:openclaw:story:schedules.b[1].img[1].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Écran d’automatisation de Manus, avec des choix pour une programmation, une tâche déclenchée et une automatisation avancée"
+    },
+    "rev:openclaw:story:permissions.b[4].t[0]": {
+      "h": "714ea77ed8f0",
+      "t": "Nous ne pouvons pas dire quelles autorisations étaient activées."
+    },
+    "rev:openclaw:story:skills.b[2].img[1].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Page Skills de Manus avec un menu proposant Build with Manus, Upload a skill, Add from official et Import from GitHub"
+    },
+    "rev:openclaw:story:permissions.b[1].img[0].alt": {
+      "h": "e66b8c6dd726",
+      "t": "Menu des autorisations OpenClaw avec les choix Agent default, Read only, Ask me, Auto-review et Full access"
     }
   }
 }

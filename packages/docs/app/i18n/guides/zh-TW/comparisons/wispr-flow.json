@@ -442,12 +442,12 @@
       "t": "Wispr Flow 可以自動把你修正的字加進它的字典。Hex 有詞彙清單；把 Priya Nair 加進去沒有改變我們的 Linux 重測，那裡合成語音的發音仍出錯。Handy 有自訂詞彙清單；把 Priya Nair 加進去在我們的 Linux 重測中也沒有修正名字。OpenWhispr 有字典，但製作方表示預設的 Ribbon 1 模型無法用於口述，所以新增的字沒有改變我們的結果。"
     },
     "cmp:wispr-flow:row:translate.note": {
-      "h": "2e683e795f6d",
-      "t": "OpenWhispr 文件記載有翻譯快捷鍵。我們讀到的頁面中，其他三個沒有找到翻譯模式。"
+      "h": "e113eafb39a5",
+      "t": "OpenWhispr 有翻譯快捷鍵。使用 Wispr Flow Pro 時，請在口述後選取文字，並要求 Command Mode 翻譯它。Handy 僅能以相容模型翻譯成英文。Hex 僅在 Mac 的開發版本中保留翻譯功能。"
     },
     "cmp:wispr-flow:row:repaste.note": {
-      "h": "43390ae19af5",
-      "t": "Wispr Flow 的說明頁面沒有說能否再次貼上最後一次口述，我們也沒有驗證。Hex 列出再次貼上最後一次口述的快捷鍵，Ctrl+Alt+V 在我們的 Linux 測試中做到了，每按一次貼一份。我們在 Linux 測試中，在 Handy 0.10.3 或 OpenWhispr 1.12.8 的 Shortcuts 頁面找不到再次貼上最後一次口述的快捷鍵。Handy 的歷史記錄保留最後五次口述附複製按鈕，OpenWhispr 在它的首頁列出過往口述。"
+      "h": "e493b1787337",
+      "t": "Wispr Flow 列出了適用於 Mac 與 Windows 的「貼上上一個逐字稿」快捷鍵。在我們的 Linux 測試中，Ctrl+Alt+V 在 Hex 中每按一次就貼上一份。我們在 Handy 或 OpenWhispr 中找不到對等快捷鍵。在這兩個 App 中，請從歷史記錄複製口述內容，再自行貼上。"
     },
     "cmp:wispr-flow:row:phones.note": {
       "h": "0a8a56590893",

@@ -25,8 +25,8 @@
       "t": "**Stellen Sie sich auf eine andere Arbeitsweise ein.** Alle Teile teilen sich ein großes Notenraster, jedes in einer eigenen Farbe. So sehen Sie, wie sich eine Melodie zum Bass bewegt.\n\nVerwenden Sie eine andere App, um Audio aufzunehmen, Spuren zu mischen oder Clips live zu starten."
     },
     "rev:helio:result": {
-      "h": "4f0e27f93edc",
-      "t": "**Sie können die Melodie hier schreiben und in einer anderen App fertigstellen.** Eine kurze Melodie, die wir als MIDI exportiert haben, behielt ihre Tonhöhen und ihr Timing bei, allerdings klangen die Noten danach minimal leiser.\n\nWir haben die Datei nicht in einer anderen App geöffnet."
+      "h": "ad59943d0e91",
+      "t": "**Sie können die Melodie hier schreiben und in einer anderen App fertigstellen.** Exportierte MIDI-Noten können ihre Tonhöhen und ihr Timing behalten, obwohl unsere etwas leiser herauskamen.\n\nWir haben eine Helio-MIDI-Datei noch nicht in einer anderen App geöffnet."
     },
     "rev:helio:snag": {
       "h": "19984d24c4f7",
@@ -101,8 +101,8 @@
       "t": "In einer 16-Noten-Melodie, die wir auf einem Mac aus Helio exportiert haben, stimmten alle Tonhöhen, Startzeiten und Notenlängen mit unseren Angaben überein. Die MIDI-Anschlagstärke jeder Note sank von 96 auf 95."
     },
     "rev:helio:method[3][0]": {
-      "h": "bcd65419e84b",
-      "t": "Wir haben den Quellcode von Helio 3.18 gelesen: Der Öffnen-Dialog akzeptiert .helio- und MIDI-Dateien. Im Code ist kein Ladeprogramm für ein Live Set zu finden. Wir haben Helio 3.18 auf einem Mac gebaut, hatten aber kein geprüftes leeres Live Set zum Testen."
+      "h": "53704dfd55fb",
+      "t": "In Helio 3.18 auf einem Mac haben wir in Open a project ein leeres Ableton Live 9.1.5 Set ausgewählt. Helio kehrte zu Studio zurück, ohne das Projekt hinzuzufügen. Derselbe Befehl öffnete unsere MIDI-Datei mit zwei Noten. Wir haben keinen Live-Set-Reader im Code von Helio gefunden."
     },
     "rev:helio:cred[0].text": {
       "h": "693cd19b74b9",
@@ -153,16 +153,16 @@
       "t": "Tonhöhen bleiben erhalten, Anschlagstärke ändert sich"
     },
     "rev:helio:compat.table.row[2].c[1]": {
-      "h": "0cb5602974f2",
-      "t": "Bei einer kurzen Melodie blieben Tonhöhen und Timing beim Export erhalten. Jede Note klang danach minimal leiser."
+      "h": "5e66f199e583",
+      "t": "Tonhöhen und Timing blieben in einem kurzen MIDI-Export erhalten, obwohl jede Note etwas leiser herauskam."
     },
     "rev:helio:story:scales.heading": {
       "h": "be31add4f4cd",
       "t": "Kann Helio mir helfen, in einer Tonleiter zu schreiben, die ich nicht kenne?"
     },
     "rev:helio:story:scales.body": {
-      "h": "65f440d2aefe",
-      "t": "**Ja. Helio hebt die Zeilen hervor, die zu Ihrer Tonleiter gehören**, damit Sie leichter erkennen, wenn eine Note nicht passt.\n\nEine Melodie kann zwischendurch die Tonleiter wechseln. Dann ändern sich auch die helleren Zeilen. Der Custom scale-Mod fügt Studio Blues hinzu, eine Tonleiter, die Sie selbst bearbeiten können.\n\nHören Sie sich die Passage nach dem Ändern der Tonleiter noch einmal an, denn einige Noten können sich verschieben."
+      "h": "00b0c4965da2",
+      "t": "**Ja. Helio hebt die Zeilen hervor, die zu Ihrer Tonleiter gehören**, damit Sie leichter erkennen, wenn eine Note nicht passt.\n\nEine Melodie kann zwischendurch die Tonleiter wechseln. Dann ändern sich auch die helleren Zeilen. Der Custom scale-Mod fügt Studio Blues hinzu, eine Tonleiter, die Sie selbst bearbeiten können. Im Clip wechselt Morning Tune von C Ionian zu C Phrygian, wenn C Phrygian gewählt und Apply gedrückt wird, sodass ein anderer Satz von Zeilen aufleuchtet. Mit Undo kommt C Ionian dann zurück. Diese eingebaute Änderung ist getrennt von Studio Blues, der weiterhin daneben steht.\n\nHören Sie sich die Passage nach dem Ändern der Tonleiter noch einmal an, denn einige Noten können sich verschieben."
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -189,12 +189,12 @@
       "t": "Können Sie zu einer früheren Version zurückkehren?"
     },
     "rev:helio:story:saving.body": {
-      "h": "868998ba471f",
-      "t": "**Ja. Sie können Versionen in einem Projekt speichern**, sodass Sie beim Ausprobieren einer neuen Idee weder die alte verlieren noch einen Ordner voller Kopien behalten müssen.\n\nAuch Ihre aktuelle Arbeit bleibt erhalten. Als wir eine Melodie änderten und Helio beendeten, war die Bearbeitung noch da, als wir zurückkamen.\n\nBewahren Sie zusätzlich eine Sicherungskopie des Projekts an einem anderen Ort auf."
+      "h": "a1b62ab8ed5e",
+      "t": "**Ja. Sie können Versionen innerhalb eines Projekts speichern**, sodass das Ausprobieren einer neuen Idee nicht bedeutet, die alte zu verlieren oder einen Ordner voller Kopien zu behalten. Die Seite „Versionen“ führt die Projektänderungen links auf, Spur für Spur, mit einem Revisionsbaum rechts, der bei „Projektstart“ beginnt.\n\nIhre aktuelle Arbeit blieb gespeichert, als wir Helio beendeten und erneut öffneten, aber Sie sollten dennoch ein separates Backup des Projekts behalten."
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "787e7380f3fc",
-      "t": "Eine Melodie mit sechzehn Noten in Helio, bei der die höchste Note angehoben und ausgewählt ist"
+      "h": "c291c2dbc26a",
+      "t": "Die Seite Versions von Helio mit einer Liste Project changes links und einem Revision tree rechts, der Project start zeigt"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",
@@ -420,14 +420,6 @@
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
     },
-    "gr:reviews/helio:Helio:Compatibility.s": {
-      "h": "b10a6386f2d7",
-      "t": "Wir hatten kein geprüftes leeres Live Set und keine MIDI-Exporte aus Live zum Testen in Helio."
-    },
-    "gr:reviews/helio:Helio:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "rev:helio:note:cut-clips": {
       "h": "17d64408c1fe",
       "t": "Mit Ableton Live können Sie Audio in der Zeitleiste teilen, kürzen und verschieben. Helio arbeitet mit Noten, nicht mit Aufnahmen."
@@ -463,6 +455,14 @@
     "hl:helio[3].source": {
       "h": "816df8a68d4a",
       "t": "GitHub, 2025"
+    },
+    "rev:helio:cred[1].text": {
+      "h": "0022098b395c",
+      "t": "Originale Bildschirmaufnahme von Helio 3.18 unter Ubuntu 24.04 mit einem erfundenen dreispurigen MIDI-Projekt namens Morning Tune."
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "f27ea9599673",
+      "t": "In Morning Tune ändern sich durch die Wahl von C Phrygian die hervorgehobenen Zeilen in der Piano-Rolle von Helio. Apply schließt den Dialog und Undo stellt C Ionian wieder her."
     }
   }
 }

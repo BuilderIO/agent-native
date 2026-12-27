@@ -25,8 +25,8 @@
       "t": "**Les utilisateurs de Painter reconnaîtront la pile de calques et la texture à plat à côté du modèle.** Déposez un matériau sur le modèle pour créer un calque de remplissage, puis masquez-le pour ne couvrir que le cuir d’un boîtier d’appareil photo."
     },
     "rev:texturecraft:result": {
-      "h": "1dff230559a0",
-      "t": "Vous pouvez importer des fichiers OBJ, FBX, glTF et USD. Sur notre Mac, la création d’un projet nous a permis d’utiliser un OBJ qui ne s’ouvrait pas directement."
+      "h": "f1908e291071",
+      "t": "Vous pouvez importer des fichiers OBJ, FBX, glTF et USD. Si un OBJ ne s'ouvre pas directement, créez d'abord un nouveau projet et importez-y le maillage."
     },
     "rev:texturecraft:snag": {
       "h": "227a9bbe7693",
@@ -61,8 +61,8 @@
       "t": "**Vous pouvez vérifier votre peinture au fur et à mesure.** Sur Mac, un trait sur la texture à plat apparaît sur le modèle 3D, ce qui vous permet de repérer rapidement une marque mal placée."
     },
     "rev:texturecraft:v.good[1]": {
-      "h": "5aa058b3ad79",
-      "t": "**Vous pouvez créer un rendu sans pinceau.** Les calques et les masques ont donné à notre appareil photo une dragonne en cuir, un objectif en verre et des bords métalliques usés. Nous avons créé ce rendu en ligne de commande."
+      "h": "37232721d4f2",
+      "t": "**Vous pouvez construire une finition sans pinceau.** Empilez des calques de remplissage, des masques et l'usure des arêtes pour combiner cuir, métal et verre sur un même modèle."
     },
     "rev:texturecraft:v.good[2]": {
       "h": "692ef45ae19b",
@@ -105,8 +105,8 @@
       "t": "Appareil photo en gris dans le mode de cuisson de TextureCraft, avec une liste de cartes à cuire à gauche"
     },
     "rev:texturecraft:perf": {
-      "h": "be6f7b96f4ea",
-      "t": "ArmorPaint **a été le plus rapide au total** : ouverture du modèle sculpté en 1.7 seconde et cuisson de sa carte d’ombrage 4K en 2.6 secondes. TextureCraft a exporté le plus vite les trois textures de jeu 4K (2.1 secondes contre 2.6 dans ArmorPaint et 6.4 dans Material Maker), tandis que la cuisson a pris 5.7 secondes dans TextureCraft et 25 dans Material Maker.\n\nTextureCraft avait obtenu un A avant l’ajout d’ArmorPaint, car la note compare chaque application à la plus rapide pour chaque tâche. Nous n’avons pas chronométré Substance 3D Painter, car une connexion Adobe est nécessaire."
+      "h": "dcc713ed1754",
+      "t": "**ArmorPaint semble le plus rapide dans l'ensemble**, surtout à l'ouverture d'un modèle détaillé et à la cuisson d'une carte 4K. TextureCraft exporte les textures de jeu 4K terminées légèrement plus vite, tandis que Material Maker est loin derrière pour la cuisson.\n\nSubstance 3D Painter n'est pas chronométré ici, et la vitesse peut différer sur des projets multi-tuiles plus lourds."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -217,8 +217,8 @@
       "t": "Pas de lecteur SPP"
     },
     "rev:texturecraft:compat.table.row[0].c[1]": {
-      "h": "db9215a095dd",
-      "t": "L’outil en ligne de commande de TextureCraft **a rejeté les 12 projets Painter**. Sa feuille de route indique qu’il ne peut pas lire les fichiers SPP."
+      "h": "76cd9c25ff23",
+      "t": "**Les 12 projets Painter ont tous été rejetés**, et la feuille de route de TextureCraft indique qu'il n'a aucun lecteur SPP."
     },
     "rev:texturecraft:compat.table.row[1].c[0]": {
       "h": "7a312ff52de6",
@@ -233,16 +233,16 @@
       "t": "Fonctionne avec New Project"
     },
     "rev:texturecraft:compat.table.row[2].c[1]": {
-      "h": "a43c300a578f",
-      "t": "Quand un OBJ ne s’ouvrait pas directement, nous avons tout de même pu le charger via File > New Project."
+      "h": "f6287c18273d",
+      "t": "Partez plutôt de Fichier > Nouveau projet, qui a ouvert un OBJ que l'ouverture directe avait rejeté."
     },
     "rev:texturecraft:story:wear-and-scratches.heading": {
       "h": "448612f0d0e3",
       "t": "Puis-je donner un aspect usé aux bords peints ?"
     },
     "rev:texturecraft:story:wear-and-scratches.body": {
-      "h": "abb65a3aa221",
-      "t": "**Le générateur d’usure des bords peut révéler le métal sous la peinture sans que vous ayez à tracer chaque bord.** Sur notre appareil photo, le masque a révélé le nickel autour des bords de l’objectif.\n\nBaissez d’abord le modèle, puis vérifiez de nouveau le rendu si le modèle change. Repérez l’icône d’horloge à côté des cartes à mettre à jour.\n\nL’outil Metal Edge Wear d’Adobe utilise lui aussi des cartes de rendu pour repérer les bords."
+      "h": "b626e4e18214",
+      "t": "**Le générateur d'usure des arêtes peut exposer le métal sous la peinture sans que vous traciez chaque arête.** Ici, il révèle un nickel brillant le long des montures d'objectif une fois les cartes de surface cuites.\n\nCuisez d'abord le modèle et revérifiez la cuisson si le modèle change. Cherchez une horloge à côté des cartes à mettre à jour.\n\nL'outil Metal Edge Wear d'Adobe utilise aussi des cartes cuites pour localiser les arêtes."
     },
     "rev:texturecraft:story:wear-and-scratches.img[0].alt": {
       "h": "eade9216d864",
@@ -257,8 +257,8 @@
       "t": "Puis-je peindre à la main sur le modèle ?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "17ddcbb93752",
-      "t": "**Pratique pour placer des marques, mais essayez votre propre stylet avant de vous y fier.** Vous pouvez peindre sur la texture à plat et voir où le trait apparaît sur le modèle.\n\nSur Mac, une coche peinte sur la texture à plat est apparue dans les cartes de couleur et de rugosité exportées. TextureCraft explique aussi comment peindre directement sur le modèle à travers les coutures, sans marquer l’arrière.\n\n**La prise en charge du stylet est plus récente que dans Painter.** Les notes de version de TextureCraft indiquent que la pression est prise en charge sur Mac et Linux, mais son guide l’exclut des navigateurs de bureau.\n\nUne personne indique qu’il est difficile de modifier la taille du pinceau avec un stylet sans changer aussi sa dureté. Adobe documente la prise en charge de la pression pour la taille et le flux dans Painter.\n\nNous n’avons testé de tablette dans aucune des deux applications."
+      "h": "803b01c35bfa",
+      "t": "**Pratique pour placer des marques, mais essayez votre propre stylet avant de vous y fier.** Vous pouvez peindre sur la texture plane et voir où le trait atterrit sur le modèle.\n\nLes marques peintes sur la texture plane passent dans les cartes de couleur et de rugosité exportées. TextureCraft permet aussi de peindre directement sur le modèle à travers les coutures sans marquer le verso.\n\n**La prise en charge du stylet est plus récente que celle de Painter.** Les notes de version de TextureCraft décrivent une prise en charge de la pression sur Mac et Linux, mais son guide l'exclut dans les navigateurs de bureau.\n\nUne personne dit qu'il est difficile de changer la taille du pinceau au stylet sans changer aussi la dureté. Adobe documente la pression pour la taille et le débit dans Painter.\n\nNous n'avons testé une tablette dans aucune des deux applications."
     },
     "rev:texturecraft:story:painting-by-hand.img[0].alt": {
       "h": "cf92c8009750",

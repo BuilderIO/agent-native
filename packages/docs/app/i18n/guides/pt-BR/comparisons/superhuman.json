@@ -81,8 +81,8 @@
       "t": "Site do Superhuman"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "961811936345",
-      "t": "O Thunderbird é um app de e-mail gratuito para desktop, da Mozilla, que **funciona com Gmail e Microsoft 365 e mantém cópias offline**."
+      "h": "12ef13b151f9",
+      "t": "O Thunderbird é um app de e-mail desktop gratuito da Mozilla que **funciona com Gmail e Microsoft 365 e mantém cópias offline**. No clipe, Order já está no Quick Filter com 24 mensagens inventadas selecionadas, e Tag 1 Important deixa as linhas selecionadas vermelhas manualmente. Remove All Tags então limpa todas as marcas da seleção - uma ajuda para organizar, não uma regra automática."
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -561,8 +561,16 @@
       "t": "Discussão da comunidade do Superhuman"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "a5953d12c308",
-      "t": "O Thunderbird recebeu sua nota de velocidade em nosso teste com o MailCraft. O Superhuman não participou desse teste. Cronometramos o MailCraft e o Thunderbird no Linux, apenas um contra o outro, com 100,000 mensagens inventadas em uma pasta local. Cronometramos o aplicativo desktop do MailCraft, não a edição web que o Get instala. A busca do Thunderbird foi seu Quick Filter. Contando apenas até o momento em que os resultados aparecem pela primeira vez, o Thunderbird ainda receberia um D."
+      "h": "23adb68890fe",
+      "t": "O Thunderbird recebeu sua letra de velocidade no nosso teste com o MailCraft. O Superhuman não estava nesse teste. Cronometrado no Linux em uma pasta local de 100.000 mensagens inventadas; o Outlook não foi cronometrado. Foi cronometrado o app de desktop do MailCraft, não a edição do navegador ou do Mac. A busca do Thunderbird foi seu Filtro Rápido. O Thunderbird ainda receberia um D contando até os primeiros resultados."
+    },
+    "alt:superhuman:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "Thunderbird com uma pasta Orders inventada. Order já está no Quick Filter e 24 mensagens estão selecionadas. Tag 1 Important deixa as linhas selecionadas vermelhas, e então Remove All Tags limpa todas as marcas da seleção e restaura as linhas azuis."
+    },
+    "alt:superhuman:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Clipe do Thunderbird: nossa gravação de uma pasta Orders inventada - sem mensagens reais."
     }
   }
 }

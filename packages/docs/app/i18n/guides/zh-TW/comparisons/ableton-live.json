@@ -353,8 +353,8 @@
       "t": "請保留 Live Set，**直到匯出的音訊和 MIDI 逐小節對齊**。"
     },
     "alt:ableton-live:compat.table.caption": {
-      "h": "86fed132dc10",
-      "t": "我們還沒有測試在任一應用程式中拆解 Live Set。"
+      "h": "d9ea629efe59",
+      "t": "Helio 讓我們選取一個空白的 Live Set，但沒有開啟它。我們尚未測試從 Live 匯出的 MIDI。"
     },
     "alt:ableton-live:compat.table.col[0]": {
       "h": "ef0fe3b2c1c6",
@@ -381,8 +381,8 @@
       "t": "在 Live 中將想保留的每個音軌匯出為音訊。您可以在 openDAW 裡裁剪和移動音訊，但**無法更改音符**。"
     },
     "alt:ableton-live:compat.table.row[1].c[0]": {
-      "h": "ac55aeba9dea",
-      "t": "程式碼中沒有 .als 載入器"
+      "h": "a9a550247530",
+      "t": "無法開啟 .als"
     },
     "alt:ableton-live:compat.table.row[1].c[1]": {
       "h": "35fe5fb1cbc7",
@@ -449,8 +449,8 @@
       "t": "**如果你用內建音色製作節拍和編曲、教音樂，或想在瀏覽器中開啟工作室，請選 openDAW**。\n\n**如果你會先寫旋律，再考慮製作，請選 Helio**。\n\n**如果你會整理人聲錄音片段，或在舞台上使用 VST 樂器，請繼續使用 Ableton Live**。兩款免費應用程式都無法開啟 Live Set。"
     },
     "cmp:ableton-live:method": {
-      "h": "994c51041285",
-      "t": "Ableton Live 是其自身格式的參考標準，因此我們沒有另外測試。在整體評分中，它獲得滿分。\n\nHelio 沒有開發評分，因為我們無法確認其變更清單中各版本的發布日期。\n\n我們閱讀了 Helio 3.18 的程式碼。它可以開啟 .helio 和 MIDI 檔案，但沒有讀取 Live Set 的功能。我們在 Mac 上建置了應用程式，但沒有經過確認的空白 Live Set 可供測試。openDAW 無法開啟 Live Set。\n\n我們比較了 Ableton Live、openDAW 和 Helio 各自能做的事、使用者回饋、價格和開發活躍程度。功能部分則參照原始碼和開發者的說明頁面進行確認。\n\n使用者回饋評分至少需要 10 則親身使用心得。由於問題回報平台上的使用者多半遇到問題，因此我們只引用這些回報，不納入評分。"
+      "h": "a620ae1a4f6e",
+      "t": "Ableton Live 是其自身格式的基準，因此我們未另外測試它。在整體評分中，它以滿分計。\n\nHelio 沒有 Development 評分，因為我們無法核實其變更清單中各版本的發布日期。\n\nHelio 3.18 的程式碼中沒有 Live Set 讀取器。在 Mac 上，從 Live 9.1.5 選取空白 Set 會讓我們回到 Studio，而未開啟專案。同一指令開啟了我們製作的 MIDI 檔案。openDAW 也無法開啟 Live Sets。\n\nAbleton Live、openDAW 與 Helio 依各自能做什麼、使用者對它們的評價、價格，以及開發活躍度進行比較。我們以原始碼與廠商的說明頁面核對功能。\n\n回饋評分需要 10 份第一手報告。錯誤追蹤器會吸引遇到問題的使用者，因此它們會被引用，但永不評分。"
     },
     "cmp:ableton-live:row:microphone.note": {
       "h": "f8671e0fec2c",
@@ -592,21 +592,17 @@
       "h": "b89f13cf6a1a",
       "t": "我們沒有替 Ableton Live 計時，因為沒有已登入的版本可用。"
     },
-    "cmp:ableton-live:trial.gn[Helio]": {
-      "h": "5e97c32044c8",
-      "t": "我們在 Linux 上沒有顯示卡、用同一個 SoundFont 計時了 Helio 和 openDAW Studio。我們其他大部分的 Helio 檢查都是在 Mac 上。開啟音符編輯器算在 openDAW 的第一項工作中。"
-    },
     "cmp:ableton-live:trial.gn[openDAW]": {
-      "h": "5e97c32044c8",
-      "t": "我們在 Linux 上沒有顯示卡、用同一個 SoundFont 計時了 Helio 和 openDAW Studio。我們其他大部分的 Helio 檢查都是在 Mac 上。開啟音符編輯器算在 openDAW 的第一項工作中。"
+      "h": "d2e332b477d8",
+      "t": "開啟音符編輯器計入 openDAW 的第一項工作。"
     },
     "cmp:ableton-live:trial.dn[Helio]": {
-      "h": "e8f1a1898619",
-      "t": "Linux 速度測試和 Mac 功能檢查都使用 Helio 3.18。"
+      "h": "3ce9ad58af9c",
+      "t": "我們在沒有顯示卡的 Linux 上為 Helio 3.18 計時，使用與 openDAW 相同的 SoundFont。我們對 Helio 的其他大多數查核都是在 Mac 上進行的。"
     },
     "cmp:ableton-live:trial.dn[openDAW]": {
-      "h": "91cd97c56211",
-      "t": "我們在 Chrome for Testing 159.0.8154.112 中測試 openDAW Studio。"
+      "h": "544c7b22d1f5",
+      "t": "我們在沒有顯示卡的 Linux 上、Chrome for Testing 159.0.8154.112 中為 openDAW Studio 計時，使用與 Helio 相同的 SoundFont。"
     },
     "cmp:ableton-live:qa[0][0]": {
       "h": "2772f3d4c382",
@@ -676,17 +672,9 @@
       "h": "6cd49c0652e4",
       "t": "尚無法測試"
     },
-    "gr:alternatives/ableton-live:Helio:Compatibility.s": {
-      "h": "b10a6386f2d7",
-      "t": "我們沒有經過確認的空白 Live Set 或 Live 匯出的 MIDI 檔案可供 Helio 測試。"
-    },
-    "gr:alternatives/ableton-live:Helio:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "尚無法測試"
-    },
     "gr:alternatives/ableton-live:openDAW:Development.s": {
-      "h": "63a12c7d2401",
-      "t": "我們在七個月中確認了 openDAW 的更新。其他五個月我們無法驗證公開更新。"
+      "h": "86cc64b91436",
+      "t": "我們確認 openDAW 在九個月內有更新，但無法判斷 12 月、1 月與 2 月的變更是否已送達使用者。"
     },
     "gr:alternatives/ableton-live:openDAW:Development.st": {
       "h": "5f1009f86533",

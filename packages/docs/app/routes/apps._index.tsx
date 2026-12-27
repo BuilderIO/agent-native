@@ -1,12 +1,12 @@
+import { lazy, Suspense } from "react";
 import {
   useSearchParams,
   type ClientLoaderFunctionArgs,
   type LoaderFunctionArgs,
 } from "react-router";
 
-import { StoreApps } from "../components/store-site/store-apps";
+import { StoreApps } from "../components/store-site/store-apps-catalog";
 import { storeHubMeta } from "../components/store-site/store-meta";
-import { StoreModsPage } from "../components/store-site/store-mods-page";
 import { redirectStoreShare } from "../components/store-site/store-share-redirect";
 import {
   STORE_SITE_ENABLED,
@@ -16,14 +16,20 @@ import {
 } from "../components/store-site/store-site-flag";
 import type enUS from "../i18n/en-US";
 import { socialCard } from "../lib/social-card.server";
+import { templatesMeta } from "../lib/templates-meta";
 import type { loader as rootLoader } from "../root";
-import TemplatesPage, {
-  loader as loadTemplates,
-  meta as templatesMeta,
-} from "./templates._index";
+
+const LazyStoreModsPage = lazy(() =>
+  import("../components/store-site/store-mods-page").then((mod) => ({
+    default: mod.StoreModsPage,
+  })),
+);
+const LazyTemplatesPage = lazy(() => import("./templates._index"));
 
 export function loader({ request }: LoaderFunctionArgs) {
-  if (!storeRequestEnabled(request)) return loadTemplates();
+  if (!storeRequestEnabled(request)) {
+    return import("./templates._index").then((mod) => mod.loader());
+  }
   return redirectStoreShare(request) ?? { card: socialCard("/apps/") };
 }
 export function clientLoader({
@@ -56,7 +62,20 @@ export const meta: import("react-router").MetaFunction<
 export default function AppsIndex() {
   const store = useStoreSite();
   const [params] = useSearchParams();
-  if (!store) return <TemplatesPage />;
+  if (!store) {
+    return (
+      <Suspense fallback={null}>
+        <LazyTemplatesPage />
+      </Suspense>
+    );
+  }
   // The Store preview keeps its query, so this tab isn't redirected there.
-  return params.get("tab") === "mods" ? <StoreModsPage /> : <StoreApps />;
+  if (params.get("tab") === "mods") {
+    return (
+      <Suspense fallback={null}>
+        <LazyStoreModsPage />
+      </Suspense>
+    );
+  }
+  return <StoreApps />;
 }

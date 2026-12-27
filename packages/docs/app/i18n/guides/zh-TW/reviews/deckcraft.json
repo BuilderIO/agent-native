@@ -153,8 +153,8 @@
       "t": "19 張中有 12 張在兩款應用程式中看起來正確"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "d5fdd31d9c28",
-      "t": "19 張全部保留了編輯，18 張放回 PowerPoint 後看起來正確。評級也計算同樣的每份簡報五張投影片在 DeckCraft 網頁編輯器中的外觀。"
+      "h": "21dafe30a82f",
+      "t": "每個檔案都保留了你的編輯，而且 19 份中有 18 份在 PowerPoint 中看起來正確。有些投影片在 DeckCraft 本身看起來可能不同，所以寄出前請兩邊都檢查。"
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",

@@ -442,12 +442,12 @@
       "t": "O Wispr Flow pode adicionar palavras que você corrige ao dicionário dele automaticamente. O Hex tem uma lista de vocabulário; adicionar Priya Nair não mudou nosso reteste no Linux, onde a pronúncia da voz sintética ainda saiu errada. O Handy tem uma lista de palavras personalizadas; adicionar Priya Nair também não corrigiu o nome no nosso reteste no Linux. O OpenWhispr tem um dicionário, mas os criadores dele dizem que o modelo padrão Ribbon 1 não pode usá-lo para ditado, então palavras adicionadas não mudaram nosso resultado."
     },
     "cmp:wispr-flow:row:translate.note": {
-      "h": "2e683e795f6d",
-      "t": "O OpenWhispr documenta um atalho de tradução. Não encontramos um modo de tradução para os outros três nas páginas que lemos."
+      "h": "e113eafb39a5",
+      "t": "O OpenWhispr tem um atalho de tradução. Com o Wispr Flow Pro, selecione o texto depois de ditar e peça ao Command Mode para traduzi-lo. O Handy traduz apenas para o inglês com um modelo compatível. O Hex reserva a tradução para compilações de desenvolvimento no Mac."
     },
     "cmp:wispr-flow:row:repaste.note": {
-      "h": "43390ae19af5",
-      "t": "As páginas de ajuda do Wispr Flow não dizem se você pode colar o seu último ditado de novo, e não verificamos isso. O Hex lista um atalho que cola o último ditado de novo, e Ctrl+Alt+V fez isso no nosso teste no Linux, uma cópia por pressão. Não encontramos um atalho para colar o último ditado de novo no Handy 0.10.3 nem na página Shortcuts do OpenWhispr 1.12.8 no nosso teste no Linux. O histórico do Handy guarda os últimos cinco ditados com botões de copiar, e o OpenWhispr lista ditados anteriores na página Home dele."
+      "h": "e493b1787337",
+      "t": "O Wispr Flow lista um atalho Paste last transcript para Mac e Windows. No nosso teste no Linux, Ctrl+Alt+V colou uma cópia por pressionamento no Hex. Não encontramos um atalho equivalente no Handy nem no OpenWhispr. Copie o ditado do histórico e cole você mesmo em qualquer um dos aplicativos."
     },
     "cmp:wispr-flow:row:phones.note": {
       "h": "0a8a56590893",

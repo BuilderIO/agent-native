@@ -261,24 +261,20 @@
       "t": "**OpenPencil 適合快速修改**本機 .fig 檔案中的標題或按鈕。"
     },
     "alt:figma:app:openpencil.slides[0].alt": {
-      "h": "128fbccdb97e",
-      "t": "OpenPencil 畫布上並排顯示三個設計：展覽節目冊、海報和票券，三者都使用葛飾北齋的富士山版畫。右側有選用的 Export sets 模組，提供 PNG 1×、2×、3× 和 SVG 按鈕。"
+      "h": "541823f5d23f",
+      "t": "在 OpenPencil 的 IT-Wallet 設計中，標題下方選取的文字，OpenPencil 警告五種字型無法使用或已被取代"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil 中一張虛構的 Weekend ferry 卡片。橘色的 Boarding 徽章及其標籤被拖到右邊，越過 Book seats 按鈕，再拖回起始位置。"
-    },
-    "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil 中一張虛構的 Weekend ferry 卡片。橘色的 Boarding 徽章及其標籤被拖到右邊，越過 Book seats 按鈕，再拖回起始位置。"
+      "h": "6072f982b94c",
+      "t": "在 OpenPencil 中選取的 IT-Wallet 頁首，附有 Color、Navigation 與 User Status 選項，並警告有五種字型遺失或被取代"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 裡一張自製的週末渡輪卡。選取橘色的登船徽章，點選填滿旁邊的加號，會加上蓋住橘色的灰色填滿。編輯選單裡的復原會把橘色帶回來。"
+      "h": "621c5cce1b39",
+      "t": "OpenPencil 中一張虛構的 Weekend ferry 卡片。橘色的 Boarding 徽章及其標籤被拖到右邊，越過 Book seats 按鈕，再拖回起始位置。"
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 裡一張自製的週末渡輪卡。選取橘色的登船徽章，點選填滿旁邊的加號，會加上蓋住橘色的灰色填滿。編輯選單裡的復原會把橘色帶回來。"
+      "h": "621c5cce1b39",
+      "t": "OpenPencil 中一張虛構的 Weekend ferry 卡片。橘色的 Boarding 徽章及其標籤被拖到右邊，越過 Book seats 按鈕，再拖回起始位置。"
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -305,8 +301,8 @@
       "t": "**交付前先檢查複雜設計。**顏色、文字和部分元件可能會改變。"
     },
     "alt:figma:app:openpencil.rev.bad[2]": {
-      "h": "b56128f186ff",
-      "t": "**匯入後檢查每張圖片。** 我們開啟的一份設計中，OpenPencil 用灰色方塊代替兩張圖片，並略去了 Figma 標誌。"
+      "h": "6a39736829b5",
+      "t": "**匯入後請檢查每張圖片。** 匯入的圖片可能顯示為灰色方塊，內嵌標誌可能消失。"
     },
     "alt:figma:app:openpencil.rev.bad[3]": {
       "h": "89612ca5474d",
@@ -541,16 +537,16 @@
       "t": "適合想使用開源設計伺服器和原型的團隊"
     },
     "orig:figma:perf.summary": {
-      "h": "6799b1c35d63",
-      "t": "**FigCraft 在三項作業中都是最快的。** 在 FigCraft 中開啟設計花了 1.6 秒，Agent-Native Design 花了 8.6 秒，OpenPencil 花了 12.7 秒。\n\n複製 70 個物件在 FigCraft 中花了 0.6 秒，在 OpenPencil 中花了 4.5 秒，在我們製作的 Agent-Native Design 中花了 21.8 秒。匯出 PNG 的差距較小，介於 1.3 秒到 2 秒之間。\n\nDesign 在畫完副本時就已經儲存了全部 70 個副本。之後手動儲存還需要額外 7.5 秒（FigCraft）和 14.2 秒（OpenPencil），這裡包含我們在儲存視窗中的選擇。"
+      "h": "1d3d3bcddf69",
+      "t": "**FigCraft 在大型設計上感覺明顯較快**，尤其在開啟繁重檔案，或一次複製幾十個物件時。OpenPencil 開啟較慢，Agent-Native Design（我們製作）複製時停頓最久。\n\n**三款軟體匯出大型 PNG 都感覺很快**，彼此差距不大。Agent-Native Design 在繪製時就儲存變更，FigCraft 與 OpenPencil 則在你操作時才儲存。"
     },
     "orig:figma:perf.scope": {
       "h": "a79e53c3fd9d",
       "t": "一份設計的三項作業中位數時間 · 2026 年 12 月 26 日"
     },
     "orig:figma:perf.method": {
-      "h": "e28a55358de8",
-      "t": "2026 年 12 月 26 日，我們在本機的 Chrome 159 中執行 FigCraft 0.20.0 和 Agent-Native Design（a1d352b14d74），並以 Mac 應用程式形式執行 OpenPencil 0.18.0。三者都在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上離線執行。我們另外加入了 Design 匯出 PNG 所需的瀏覽器元件。這些時間不包含載入網頁版應用程式的時間。\n\n這是一份含有 9,704 個圖層和 36 張圖片的設計。檔案較小時，感覺可能接近得多。我們在每項作業中採用三個時間的中間值，並給予每項作業十分之一秒的寬限。Figma 沒有參與這次測試。\n\n開啟時間從交出檔案開始計算，直到能看到全部 70 個可見物件為止。我們包含在 Design 中等待 Fit 的時間、在 FigCraft 中關閉匯入報告的時間，以及在 OpenPencil 中隱藏面板的時間。開啟過程中，FigCraft 的圖片出現時間相差最多達到 0.84 秒。以最早可能完成的時間計算，三個等級都不變。\n\n複製時，我們先移除五個隱藏物件，並解除其餘物件的鎖定。我們從執行 Cmd+D 開始計時，直到副本畫好並可使用為止，然後檢查儲存的檔案。Design 移動了視圖，導致部分副本不在畫面外。在以 2% 縮放重新開啟畫板時，部分物件看起來是空白的，直到我們選取全部 140 個物件為止。在兩次較早的本機測試中，Design 版本 7b3da0bac267 只儲存了 70 個副本中的 58 個和 57 個。新版本每次都儲存了全部 70 個副本。\n\n匯出時，我們加入等待匯出視窗的時間和等待完成的 PNG 的時間。OpenPencil 回報有五種字型樣式缺少或被取代。FigCraft 近似處理了部分線條樣式和濾鏡，並且沒有畫出匯出畫框外的兩個小型光暈。"
+      "h": "51328b7c0475",
+      "t": "2026 年 12 月 26 日，我們在 Chrome 159 中本機執行 FigCraft 0.20.0 與 Agent-Native Design（a1d352b14d74），並以 Mac 應用程式執行 OpenPencil 0.18.0。三者都在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上離線執行。我們另外加上 Design 用於 PNG 匯出的瀏覽器元件。時間不包含載入網頁應用程式。\n\n這是一份有 9,704 個圖層與 36 張圖片的設計。小型檔案感覺可能接近得多。我們採用每項工作的三個時間中間值，每項給予零點一秒寬限。Figma 不在此測試中。\n\n開啟從交出檔案計時，直到全部 70 個可見物件可見。我們計入等待 Design 的「適合畫面」、在 FigCraft 中關閉匯入報告，以及在 OpenPencil 中隱藏面板。FigCraft 圖片在開啟期間相隔最高 0.84 秒出現。以最早可能完成時間計算，三者評級不變。\n\n複製方面，我們先移除了五個隱藏物件，並解鎖其餘物件。我們從 Cmd+D 計時，直到副本繪出且可用，再檢查儲存檔案。Design 移動了檢視，將部分副本留在畫面外。我們以 2% 縮放重新開啟看板時，部分物件看起來空白，直到我們選取全部 140 個。在兩次較早的本機測試中，Design 版本 7b3da0bac267 只儲存了 70 個副本中的 58 與 57 個。新版本每次都儲存全部 70 個。Design 繪製完成時就已儲存全部 70 個副本；事後手動儲存，在 FigCraft 花另 7.5 秒，在 OpenPencil 花 14.2 秒，包括我們在儲存視窗中的選擇。\n\n匯出方面，我們計入等待匯出視窗與等待完成 PNG 的時間。OpenPencil 回報五款字型缺失或被替代。FigCraft 近似了部分線條樣式與濾鏡，且沒有繪出匯出圖框外兩個小光暈。"
     },
     "orig:figma:perf.limits": {
       "h": "eef2ac39e4b0",
@@ -569,8 +565,8 @@
       "t": "如果您獨自設計，**可試用 FigCraft 製作離線原型**。若要編輯本機 Figma 檔案，請使用 OpenPencil，並在送回前於 Figma 檢查副本。\n\n如果您想從描述開始製作互動式網頁，且不需要把 Figma 檔案送回，**請選擇 Agent-Native Design**。\n\n如果團隊會一起編輯、共用元件庫、仰賴外掛程式，或每天交換可編輯檔案，**請繼續使用 Figma**。"
     },
     "cmp:figma:method": {
-      "h": "7fe2e4acf5ff",
-      "t": "FigCraft 的功能評分會將桌面助理和連結自己的 AI 帳戶各算一半分數。\n\n我們依照各開發者的說明文件確認格式限制。功能評估依據各專案的說明文件；標明有實際試用的部分，也包含我們的操作體驗。在 FigCraft 0.20.0 網頁版中，我們檢查了 Share、library、Publish 和 Agent 控制項。其他 FigCraft 功能則依據其說明文件評估。OpenPencil 的功能是根據其說明文件和 Agent-Native 版本的設定評分。Get 會安裝 FigCraft 網頁版。若某項功能只能在桌面應用程式中使用，我們會給予部分分數。針對 Agent-Native Design，我們閱讀了說明文件和程式碼，包括可重複使用元件的測試。我們沒有試用它的設計工具。功能評分是應用程式涵蓋清單項目的比例，部分支援算半分。\n\n我們在每個編輯器中試用了相同的 21 個 Figma 設計。檔案測試使用桌面版 OpenPencil 0.18.0 和瀏覽器中的 FigCraft 0.20.0。\n\nGet 會安裝 OpenPencil 網頁應用程式。我們收到的 20 份副本是由它的 Mac 應用程式匯出的。有一個設計在 Linux 桌面應用程式中逾時，我們沒有把重複測試列入計算。FigCraft 匯出了 19 份副本，匯入另外兩個設計時則發生當機。Figma 開啟了所有 39 份匯出的副本，無須修復。在每份副本中，我們修改的標題都與輸入內容完全相同、位置正確，而且仍可編輯。\n\n除了這項修改之外，我們檢查的 Figma 畫面中，有 20 份 OpenPencil 副本的 19 份，以及 19 份 FigCraft 副本的 5 份，與原始檔相符。我們只在另一個編輯器中檢查了 20 份 OpenPencil 副本中的 11 份，以及 19 份 FigCraft 副本中的 6 份，確認它們最初的顯示效果。這些畫面每一份都與原始設計有所不同。只要設計在任一步驟不符合，我們就將該設計計為一次未通過。FigCraft 有 18 個明確結果，OpenPencil 有 12 個，其中包括兩次當機和一次逾時。有三份 FigCraft 副本和九份 OpenPencil 副本在 Figma 中看起來正確，但我們無法檢查它們的初始畫面，因此未列入評分。這可能會讓分數看起來較低。Agent-Native Design 在 Linux 上開啟了全部 21 個設計，標題文字也都完整保留，因此它的獨立評分只涵蓋檔案開啟。我們沒有檢查設計的顯示效果，也沒有將副本傳回 Figma。Figma 是其自身格式的參考標準，因此我們沒有另外測試。它在整體評分中獲得滿分。\n\n我們在 Safari 中使用 Figma 檢查原始檔和匯出副本，並讓 Figma 字型輔助程式保持執行。我們使用 Safari，是因為在目前的環境中無法完成桌面版登入。有兩個設計在編輯時使用的 Mac 和檢查時使用的 Mac，安裝了不同版本的 Avenir 和 Avenir Next。\n\n開發評分是公開發布後，至今有公開版本的完整日曆月份比例，最多計算最近 12 個月。推出未滿六個完整月份的應用程式，還必須在首次發布後至少兩週，推出兩次公開更新。FigCraft 首次發布於 2026 年 10 月，因此它的評分涵蓋一個完整月份。\n\n各應用程式使用者回饋的來源列於其回饋報告中。評分是正面回饋所占比例，褒貶不一的回饋算半則；應用程式至少需要 10 則回饋才能取得評分。我們尚未為 OpenPencil 或 Agent-Native Design 查證足夠的回饋。GitHub 上回報的問題不會計入評分。"
+      "h": "aff1ce82ad27",
+      "t": "FigCraft 功能分數中，其桌面助理與連結你自己 AI 帳號各得半分。\n\n格式限制我們使用各製作團隊的文件。功能來自各專案文件，以及我們聲明有親自試用之處。在 FigCraft 0.20.0 網頁版中，我們檢查了「共用」、圖庫、「發布」與 Agent 控制項。其他 FigCraft 功能來自其文件。OpenPencil 功能評分來自其文件與 Agent-Native 版本設定。Get 安裝 FigCraft 網頁版。只有其桌面應用程式能做的，我們算部分具備。Agent-Native Design 方面，我們閱讀了文件與程式碼，包括可重用元件的測試。我們尚未試用其設計工具。功能分數是應用程式涵蓋清單的比例，部分支援算一半。\n\n我們在每款編輯器中試了同樣的 21 份 Figma 設計。檔案檢查使用桌面版 OpenPencil 0.18.0 與瀏覽器中的 FigCraft 0.20.0。\n\nGet 安裝 OpenPencil 網頁應用程式。我們拿回的 20 份副本來自其 Mac 應用程式。一份設計在 Linux 桌面應用程式中逾時，我們將重試排除在計數外。FigCraft 回傳 19 份副本，匯入兩份設計時當機。Figma 無需修復就開啟了全部 39 份回傳副本。每份中，我們改的標題都與輸入完全一致，位置正確且仍可編輯。\n\n除了那次編輯，我們在 Figma 中檢查的檢視與原始文件相符的，有 OpenPencil 20 份中的 19 份與 FigCraft 19 份中的 5 份。我們只能判斷 20 份 OpenPencil 副本中的 11 份與 19 份 FigCraft 副本中的 6 份在另一款編輯器中的首次外觀。那些首次檢視我們都看到差異。一份設計中，OpenPencil 將兩張圖片畫成灰色方塊，並遺漏了 Figma 標誌。設計只要任一步失敗就計一次。由此得到 FigCraft 18 項明確結果與 OpenPencil 12 項，包括兩次當機與逾時。我們在 Figma 中看起來正確、但無法檢查首次檢視的 FigCraft 三份副本與 OpenPencil 九份副本被排除。這可能讓評級看起來更差。Agent-Native Design 在 Linux 上開啟全部 21 份設計，標題文字完整，所以其獨立評級只涵蓋開啟檔案。我們沒有檢查外觀，也沒有將副本送回 Figma。Figma 是自家格式的基準，所以我們沒有另外測試它。它在總評級中算滿分。\n\n我們在 Safari 中檢查原始文件與回傳副本，並執行 Figma 的字型輔助程式。我們使用 Safari，因為在我們的環境中無法完成桌面登入。兩份設計中，用於編輯的 Mac 與用於檢查的 Mac，Avenir 與 Avenir Next 版本不同。\n\n開發是完整日曆月份中有公開發行的比例，自首次發行起算，最多取最後 12 個月。完整月份少於六個月的應用程式，也需要在首次發行後有兩次公開更新，至少相隔兩週。FigCraft 首次推出於 2026 年 10 月，所以其評級涵蓋一個完整月份。\n\n每款應用程式的使用者回饋來源都列在各自報告旁。評級為正面報告的比例，混合報告算一半，應用程式至少需要 10 份報告才能取得評級。OpenPencil 或 Agent-Native Design 的報告，我們尚未驗證足夠數量。GitHub 回報的問題永遠不計入評級。"
     },
     "cmp:figma:row:open-figma.note": {
       "h": "d4b4473119be",
@@ -705,12 +701,12 @@
       "t": "Open Source Design 論壇，2026"
     },
     "cmp:figma:trial.summary": {
-      "h": "6799b1c35d63",
-      "t": "**FigCraft 在三項作業中都是最快的。** 在 FigCraft 中開啟設計花了 1.6 秒，Agent-Native Design 花了 8.6 秒，OpenPencil 花了 12.7 秒。\n\n複製 70 個物件在 FigCraft 中花了 0.6 秒，在 OpenPencil 中花了 4.5 秒，在我們製作的 Agent-Native Design 中花了 21.8 秒。匯出 PNG 的差距較小，介於 1.3 秒到 2 秒之間。\n\nDesign 在畫完副本時就已經儲存了全部 70 個副本。之後手動儲存還需要額外 7.5 秒（FigCraft）和 14.2 秒（OpenPencil），這裡包含我們在儲存視窗中的選擇。"
+      "h": "1d3d3bcddf69",
+      "t": "**FigCraft 在大型設計上感覺明顯較快**，尤其在開啟繁重檔案，或一次複製幾十個物件時。OpenPencil 開啟較慢，Agent-Native Design（我們製作）複製時停頓最久。\n\n**三款軟體匯出大型 PNG 都感覺很快**，彼此差距不大。Agent-Native Design 在繪製時就儲存變更，FigCraft 與 OpenPencil 則在你操作時才儲存。"
     },
     "cmp:figma:trial.method": {
-      "h": "e28a55358de8",
-      "t": "2026 年 12 月 26 日，我們在本機的 Chrome 159 中執行 FigCraft 0.20.0 和 Agent-Native Design（a1d352b14d74），並以 Mac 應用程式形式執行 OpenPencil 0.18.0。三者都在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上離線執行。我們另外加入了 Design 匯出 PNG 所需的瀏覽器元件。這些時間不包含載入網頁版應用程式的時間。\n\n這是一份含有 9,704 個圖層和 36 張圖片的設計。檔案較小時，感覺可能接近得多。我們在每項作業中採用三個時間的中間值，並給予每項作業十分之一秒的寬限。Figma 沒有參與這次測試。\n\n開啟時間從交出檔案開始計算，直到能看到全部 70 個可見物件為止。我們包含在 Design 中等待 Fit 的時間、在 FigCraft 中關閉匯入報告的時間，以及在 OpenPencil 中隱藏面板的時間。開啟過程中，FigCraft 的圖片出現時間相差最多達到 0.84 秒。以最早可能完成的時間計算，三個等級都不變。\n\n複製時，我們先移除五個隱藏物件，並解除其餘物件的鎖定。我們從執行 Cmd+D 開始計時，直到副本畫好並可使用為止，然後檢查儲存的檔案。Design 移動了視圖，導致部分副本不在畫面外。在以 2% 縮放重新開啟畫板時，部分物件看起來是空白的，直到我們選取全部 140 個物件為止。在兩次較早的本機測試中，Design 版本 7b3da0bac267 只儲存了 70 個副本中的 58 個和 57 個。新版本每次都儲存了全部 70 個副本。\n\n匯出時，我們加入等待匯出視窗的時間和等待完成的 PNG 的時間。OpenPencil 回報有五種字型樣式缺少或被取代。FigCraft 近似處理了部分線條樣式和濾鏡，並且沒有畫出匯出畫框外的兩個小型光暈。"
+      "h": "51328b7c0475",
+      "t": "2026 年 12 月 26 日，我們在 Chrome 159 中本機執行 FigCraft 0.20.0 與 Agent-Native Design（a1d352b14d74），並以 Mac 應用程式執行 OpenPencil 0.18.0。三者都在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上離線執行。我們另外加上 Design 用於 PNG 匯出的瀏覽器元件。時間不包含載入網頁應用程式。\n\n這是一份有 9,704 個圖層與 36 張圖片的設計。小型檔案感覺可能接近得多。我們採用每項工作的三個時間中間值，每項給予零點一秒寬限。Figma 不在此測試中。\n\n開啟從交出檔案計時，直到全部 70 個可見物件可見。我們計入等待 Design 的「適合畫面」、在 FigCraft 中關閉匯入報告，以及在 OpenPencil 中隱藏面板。FigCraft 圖片在開啟期間相隔最高 0.84 秒出現。以最早可能完成時間計算，三者評級不變。\n\n複製方面，我們先移除了五個隱藏物件，並解鎖其餘物件。我們從 Cmd+D 計時，直到副本繪出且可用，再檢查儲存檔案。Design 移動了檢視，將部分副本留在畫面外。我們以 2% 縮放重新開啟看板時，部分物件看起來空白，直到我們選取全部 140 個。在兩次較早的本機測試中，Design 版本 7b3da0bac267 只儲存了 70 個副本中的 58 與 57 個。新版本每次都儲存全部 70 個。Design 繪製完成時就已儲存全部 70 個副本；事後手動儲存，在 FigCraft 花另 7.5 秒，在 OpenPencil 花 14.2 秒，包括我們在儲存視窗中的選擇。\n\n匯出方面，我們計入等待匯出視窗與等待完成 PNG 的時間。OpenPencil 回報五款字型缺失或被替代。FigCraft 近似了部分線條樣式與濾鏡，且沒有繪出匯出圖框外兩個小光暈。"
     },
     "cmp:figma:qa[0][0]": {
       "h": "a02f05531b88",
@@ -803,6 +799,30 @@
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
+    },
+    "alt:figma:app:openpencil.slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:app:openpencil.slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:app:openpencil.slides[3].alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil 裡一張自製的週末渡輪卡。選取橘色的登船徽章，點選填滿旁邊的加號，會加上蓋住橘色的灰色填滿。編輯選單裡的復原會把橘色帶回來。"
+    },
+    "alt:figma:app:openpencil.slides[3].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil 裡一張自製的週末渡輪卡。選取橘色的登船徽章，點選填滿旁邊的加號，會加上蓋住橘色的灰色填滿。編輯選單裡的復原會把橘色帶回來。"
+    },
+    "alt:figma:app:openpencil.slides[0].caption": {
+      "h": "3d8669fd2d68",
+      "t": "選取文字即可編輯。OpenPencil 警告此處有五種字型遺失或被取代。"
+    },
+    "alt:figma:app:openpencil.slides[1].caption": {
+      "h": "bb06c9f31f99",
+      "t": "已選取頁首元件，並出現相同的字型警告。"
     }
   }
 }

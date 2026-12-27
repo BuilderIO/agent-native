@@ -73,20 +73,20 @@
       "t": "**Die App kostet nichts und wird wieder aktualisiert.** Nach mehr als vier Jahren ohne Veröffentlichung erscheinen seit Mai 2026 wieder neue Versionen. Typora kostet einmalig $14.99, zuzüglich Steuern."
     },
     "rev:marktext:v.bad[0]": {
-      "h": "87dc70cf2be1",
-      "t": "**Speichere vor dem Bearbeiten von Tabellen eine Kopie.** Wenn du nach einer Änderung des Titels speicherst, kann Text in Zeilen abgeschnitten werden, die breiter als ihre Überschriften sind. Bei der vorherigen Bearbeitung in der Quellansicht (Ctrl+E) blieb der Text erhalten."
+      "h": "79a83cf41490",
+      "t": "**Speichern Sie eine Kopie, bevor Sie Tabellen bearbeiten.** Das Speichern nach einer Titeländerung kann Text in Zeilen abschneiden, die breiter als ihre Überschriften sind, bearbeiten Sie also in der Quellansicht (Strg+E) und behalten Sie zuerst eine Kopie."
     },
     "rev:marktext:v.bad[1]": {
-      "h": "80e41891d176",
-      "t": "**Dein Mac blockiert die App möglicherweise zunächst.** Laut den Versionshinweisen von MarkText ist der Mac-Download nicht signiert. Die Befehlszeilenprüfung auf einem Mac lehnte ihn ab."
+      "h": "01e297bcdee4",
+      "t": "**Ihr Mac kann es zuerst blockieren.** Der Mac-Download ist unsigniert, sodass macOS sich möglicherweise weigert, ihn zu öffnen, bis Sie ihn erlauben."
     },
     "rev:marktext:v.bad[2]": {
-      "h": "c4c0264ef740",
-      "t": "**Prüfen Sie eingefügte und exportierte Inhalte.** Zwei Zeilen tabulatorgetrennter Text, die wir in eine Tabelle einfügten, landeten in einer einzigen Zelle. Bei einer unter Linux gespeicherten Webseite verwies ein Bildlink auf unseren eigenen Computer."
+      "h": "bf93bacd9ddf",
+      "t": "**Prüfen Sie, was Sie einfügen und exportieren.** In eine Tabelle eingefügter Text, der durch Tabulatoren getrennt ist, kann Zeilen in eine einzelne Zelle zusammenfallen lassen, und eine exportierte Webseite kann auf ein Bild verlinken, das nur auf Ihrem eigenen Computer existiert."
     },
     "rev:marktext:win.alt": {
-      "h": "163160b985a6",
-      "t": "MarkText mit geöffneter Ordnersuche. Neben der geöffneten Seite werden Treffer für das Wort light in vier Dateien angezeigt"
+      "h": "47c83d55badd",
+      "t": "MarkText in einem dunklen Theme mit drei in Tabs geöffneten Dateien und der Seite Passage report neben ihrem Inhaltsverzeichnis"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",
@@ -97,8 +97,8 @@
       "t": "**MarkText exportierte das Buch in weniger als einer halben Sekunde als HTML und in etwa 1.8 Sekunden als PDF. Das Ausschneiden des ganzen Buchs und Speichern dauerte jedoch etwa 3.6 Sekunden.** Zettlr brauchte für HTML etwa 4.6 Sekunden und für PDF 5.7 Sekunden. Ausschneiden und Speichern dauerte etwa 0.3 Sekunden. Wir haben beide Apps unter Linux gemessen. Typora war nicht Teil dieses Tests."
     },
     "rev:marktext:method[0][0]": {
-      "h": "dd0593447d19",
-      "t": "Wir haben MarkText 0.24.0 im Dezember 2026 unter Linux (Debian 13) verwendet. Da die Befehlszeilenprüfung eines Mac den Download zurückwies, haben wir MarkText dort nicht geöffnet. Darstellung und Verhalten können auf einem Mac leicht abweichen."
+      "h": "35e6f662e7d5",
+      "t": "Wir verwendeten MarkText 0.24.0 unter Linux im Dezember 2026. Auf einem Mac öffneten wir es nicht, daher kann es dort etwas anders aussehen oder sich verhalten."
     },
     "rev:marktext:method[1][0]": {
       "h": "5cefc69e86e4",
@@ -117,8 +117,8 @@
       "t": "KI-Modelle bewerteten unsere Screenshots. Nach der ersten Runde legten wir fest, wie diese Bilder, Einstellungen und Zeichen behandelt werden. Anschließend ließen wir andere KI-Modelle die betroffenen Dateien erneut in MarkText und Typora bewerten, ohne die früheren Ergebnisse zu sehen. Bei der von MarkText gespeicherten und anschließend in Typora geöffneten Kopie zählten wir nur die Änderungen."
     },
     "rev:marktext:method[5][0]": {
-      "h": "916c8784e192",
-      "t": "Wir haben keine eigenen Ergebnisse zu PDFs oder Word-Dokumenten und keine Tabellenzeilen gezogen. Unsere Angaben zu PDFs stammen aus der Anleitung von MarkText. Die Rechtschreibprüfung markierte keinen unserer beiden Rechtschreibfehler. Da wir nicht herausfinden konnten, warum, testen Sie die Funktion auf Ihrem eigenen Computer, bevor Sie sich darauf verlassen."
+      "h": "587976810b19",
+      "t": "Für Word-Dokumente haben wir keine eigenen Ergebnisse. In einem separaten MarkText-0.24.0-Linux-Lauf haben wir eine Tabellenzeile nach oben verschoben und zurückgezogen und das Ziehen von Spalten nicht getestet. Für PDF haben wir das Erstellen einer PDF aus unserem Testbuch zeitlich gemessen und geprüft, ob die erstellte Datei jeden Buchstaben bewahrt hat, aber wir haben nicht beurteilt, wie die PDF aussieht. Die Rechtschreibprüfung hat keine unserer beiden Falschschreibungen markiert, und wir konnten nicht herausfinden, warum. Probieren Sie es also auf Ihrem eigenen Computer aus, bevor Sie sich darauf verlassen."
     },
     "rev:marktext:method[6][0]": {
       "h": "bd7ed6060681",
@@ -181,8 +181,8 @@
       "t": "Kann MarkText Tabellen ohne die Zeichen bearbeiten?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
-      "h": "8595e2ddfafc",
-      "t": "**Ja, für selbst erstellte Tabellen, weniger für eingefügte.** Sie wählen die Größe der Tabelle und schreiben direkt in die Zellen, ohne sichtbare Markdown-Symbole. Außerdem können Sie Zeilen und Spalten per Ziehen neu anordnen.\n\nEingefügter Text mit Tabulatoren kann in einer einzigen Zelle landen. Prüfen Sie eingefügte Tabellen daher, bevor Sie sich darauf verlassen. Auch in Typora können Sie eine Größe wählen und in die Zellen schreiben. Tabellen sind also kein Grund für einen Wechsel."
+      "h": "43af9f52d113",
+      "t": "**Ja für Tabellen, die Sie selbst erstellen, weniger für eingefügte.** Sie legen Größe und Typ der Tabelle direkt in den Zellen fest, ohne dass Markdown-Symbole angezeigt werden, und Sie können Zeilen und Spalten per Ziehen in eine neue Reihenfolge bringen. Für eine Zeile fahren Sie knapp außerhalb der rechten Tabellenkante über den Bereich, halten den Griff dort kurz fest und ziehen dann. In unserem Linux-Test hat das die Zeile Menu cards über Poster run verschoben und wieder zurück.\n\nEingefügter tabulatorgetrennter Text kann in einer einzigen Zelle landen, prüfen Sie eine eingefügte Tabelle also, bevor Sie sich darauf verlassen. Auch Typora lässt Sie Größe und Typ in den Zellen festlegen, Tabellen sind also kein Grund zu wechseln."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
       "h": "4370243a0f26",
@@ -233,8 +233,8 @@
       "t": "Sind meine Dateien in MarkText sicher?"
     },
     "rev:marktext:story:files-in-marktext.body": {
-      "h": "be4255b16c17",
-      "t": "**Speichern Sie alles, bevor Sie von 0.23 aktualisieren.** Versionen bis einschließlich 0.23 konnten sich schließen, ohne nach dem Speichern zu fragen. Nicht gespeicherter Text aus der alten Version wird in der neuen nicht automatisch wiederhergestellt.\n\nNutzerinnen und Nutzer haben berichtet, dass dabei ganze Bearbeitungen verloren gingen, bei einer Person sogar zweimal, obwohl der Text beim nächsten Start von MarkText meist wieder auftauchte. Laut den Entwicklern fragt Version 0.24 vor dem Schließen nun nach.\n\nUnter Linux wurde eine nicht gespeicherte Überschrift in Version 0.24.0 wiederhergestellt, nachdem wir das Programm zum Beenden gezwungen hatten. Auto Save ist weiterhin deaktiviert, bis Sie es einschalten. Text aus der alten Version kann außerdem noch in einer Datei auf Ihrem Computer liegen.\n\nWenn Sie eine Zeile ändern, können sich an anderer Stelle Leerzeilen und Abstände ändern. Das ist lästig, wenn Sie Dateien über Git teilen, wo jede Änderung aufgezeichnet wird. Bewahren Sie daher Kopien auf.\n\n**Bei Tabellen ist das Risiko größer.** Unter Linux gingen in zwei technischen Dateien die Enden von Tabellenzeilen verloren. In beiden Fällen stand ein | in einer Zelle: In einer Datei fehlten die Enden von 212 Zeilen und etwa 8,000 Wörtern, in der anderen zwei Zeilen.\n\nDer Text fehlte bereits beim Öffnen. Durch das Speichern einer Änderung nur am Titel wurde er endgültig gelöscht. Beim erneuten Speichern trat dasselbe Ergebnis auf. Wenn wir zuerst in der Quellansicht (Ctrl+E) bearbeiteten, blieb der Text erhalten."
+      "h": "e33b9d28df65",
+      "t": "**Speichern Sie alles, bevor Sie von 0.23 aktualisieren.** Versionen bis 0.23 konnten sich schließen, ohne Sie zum Speichern aufzufordern, sodass ungespeicherter Text aus der alten Version im neuen nicht von selbst zurückkehren wird.\n\nPersonen haben gemeldet, ganze Bearbeitungen so zu verlieren, eine Person zweimal, obwohl der Text beim nächsten Öffnen von MarkText meist zurückkam. Die Entwickler sagen, Version 0.24 fragt jetzt vor dem Schließen.\n\nUnsere ungespeicherte Überschrift kam einmal nach einem erzwungenen Beenden zurück, aber automatisches Speichern ist aus, bis Sie es einschalten, und Text aus der alten Version kann weiterhin in einer von ihr auf Ihrem Computer hinterlassenen Datei sitzen.\n\nDas Ändern einer Zeile kann Leerzeilen und Abstände anderswo verändern. Das ist lästig, wenn Sie Dateien über Git teilen, wo jede Änderung aufgezeichnet wird, behalten Sie also Kopien.\n\n**Tabellen bergen ein größeres Risiko.** Eine Datei mit einem | innerhalb einer Zelle kann beim Speichern die Enden ihrer Zeilen verlieren: Eine verlor etwa 8,000 Wörter über 212 Zeilen hinweg, eine andere verlor zwei Zeilen.\n\nDer Text war bereits weg, als die Datei sich öffnete, und das Speichern entfernte ihn endgültig. Das Bearbeiten zuerst in der Quellansicht (Strg+E) behielt den Text."
     },
     "rev:marktext:story:files-in-marktext.img[0].alt": {
       "h": "65f53d617b08",
@@ -487,6 +487,18 @@
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "Wie wir gemessen haben und jeder einzelne Durchgang"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "Originale Bildschirmaufnahme von MarkText 0.24.0 unter Linux mit einer Tabelle für einen fiktiven Druckladen."
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "In MarkText verschiebt der Griff am rechten Rand Menu cards über Poster run und wieder zurück, wobei Bluefin Cafe und 120 Drucke der Zeile folgen."
+    },
+    "rev:marktext:story:folders-in-marktext.img[0].alt": {
+      "h": "29263ef0b13e",
+      "t": "MarkText mit geöffneter Ordnersuche. Sie listet Treffer für das Wort light in vier Dateien neben der geöffneten Seite Beacon log"
     }
   }
 }

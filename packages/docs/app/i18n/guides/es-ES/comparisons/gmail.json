@@ -77,8 +77,8 @@
       "t": "La página de ayuda de Google"
     },
     "alt:gmail:app:thunderbird.intro": {
-      "h": "79443fcd5bd6",
-      "t": "Thunderbird es una app de correo de escritorio gratuita de Mozilla que se conecta a tus cuentas actuales y guarda copias de tu correo en tu ordenador."
+      "h": "b23212dfb72f",
+      "t": "Thunderbird es una aplicación gratuita de correo para escritorio, de Mozilla, que se conecta a tus cuentas actuales y guarda copias de tu correo en tu ordenador. En el clip, Order ya está en Quick Filter con 24 mensajes inventados seleccionados, y Tag 1 Important tiñe de rojo a mano las filas seleccionadas. Remove All Tags borra entonces todas las etiquetas de la selección: es una ayuda para ordenar, no una regla automática."
     },
     "alt:gmail:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -493,8 +493,16 @@
       "t": "**Puede que no sustituya a la app de Gmail de tu teléfono.** No hemos confirmado que haya una app para el teléfono, correo sin conexión o varias cuentas en una sola lista."
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "f6add060af12",
-      "t": "Thunderbird obtuvo su calificación de velocidad en nuestra prueba con MailCraft. Gmail no participó en esa prueba. Cronometramos MailCraft y Thunderbird en Linux, solo el uno frente al otro, con 100,000 mensajes inventados en una carpeta local. Cronometramos la aplicación de escritorio de MailCraft, no la edición web que instala Get. La búsqueda de Thunderbird fue su Filtro rápido. Si contáramos solo hasta que aparecen los resultados por primera vez, Thunderbird seguiría obteniendo una D."
+      "h": "e9a55cb8c91f",
+      "t": "Thunderbird obtuvo su letra de velocidad en nuestra prueba con MailCraft. Gmail no estaba en esa prueba. Cronometrado en Linux en una carpeta local de 100.000 mensajes inventados; Outlook no se cronometró. Se cronometró la app de escritorio de MailCraft, no la edición para navegador ni para Mac. La búsqueda de Thunderbird fue su Quick Filter. Thunderbird seguiría obteniendo una D aunque contáramos hasta los primeros resultados."
+    },
+    "alt:gmail:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "Thunderbird con una carpeta inventada llamada Orders. Order ya está en Quick Filter y hay 24 mensajes seleccionados. Tag 1 Important tiñe de rojo las filas seleccionadas, y luego Remove All Tags borra todas las etiquetas de la selección y restaura las filas azules."
+    },
+    "alt:gmail:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Clip de Thunderbird: nuestra grabación de una carpeta inventada llamada Orders, sin mensajes reales."
     }
   }
 }

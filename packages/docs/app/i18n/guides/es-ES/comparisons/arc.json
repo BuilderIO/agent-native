@@ -465,8 +465,8 @@
       "t": "del creador de Arc, para importar espacios y contraseñas"
     },
     "orig:arc:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen generó una página de miniaturas más de tres veces más rápido** que Chrome y Brave. También terminó primero la guía larga y la tabla grande. Chrome y Brave quedaron cerca en las tres pruebas, pese a sus distintas notas."
+      "h": "a56643c261a0",
+      "t": "**Zen dibujó una página de miniaturas mucho más rápido que Chrome o Brave**, y también terminó primero el manual largo y la tabla grande. Chrome y Brave estuvieron cerca en las tres tareas."
     },
     "orig:arc:perf.scope": {
       "h": "57778abae4c2",
@@ -645,20 +645,20 @@
       "t": "Hacker News, 2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen creó una página de miniaturas más de tres veces más rápido** que Chrome y Brave. También terminó primero el manual largo y la tabla grande. Chrome y Brave quedaron muy igualados en las tres pruebas, pese a sus distintas notas."
+      "h": "a56643c261a0",
+      "t": "**Zen dibujó una página de miniaturas mucho más rápido que Chrome o Brave**, y también terminó primero el manual largo y la tabla grande. Chrome y Brave estuvieron cerca en las tres tareas."
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",
       "t": "23 de diciembre de 2026 · Hicimos estas pruebas en un Mac mini con M4, 16 GB y macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 y Zen 1.27.1b abrieron nuestras propias páginas de prueba, guardadas en ese Mac, en perfiles nuevos sin iniciar sesión. Cada navegador usó una pestaña normal. La ventana de Zen era más pequeña que las otras dos, pero la parte que probamos tenía el mismo tamaño y se veía por completo en los tres. Justo antes y después de cada tarea, comprobamos que nada tapara la parte de la ventana que medimos. Zen activa por su cuenta un modo de desarrollador para las páginas guardadas en el Mac. Lo desactivamos para nuestra página de prueba. Es probable que hubiera un aviso de macOS en pantalla durante la prueba. Estaba fuera de las ventanas de los tres navegadores. Repetimos una ronda porque había un actualizador de software en marcha. Comprobamos de la misma manera si los tres navegadores tenían actualizadores en ejecución. En Chrome y Brave también comprobamos si cambiaba el registro del propio actualizador. No pudimos hacer esa segunda comprobación con Zen. Medimos estos navegadores dos veces. Solo usamos la segunda ejecución porque, en la primera, Zen abrió las páginas en ventanas pequeñas y un aviso tapaba parte de la página."
     },
     "cmp:arc:trial.gn[Zen]": {
-      "h": "0ecaab76f49a",
-      "t": "Cronometramos Chrome, Brave y Zen para compararlos. Arc no formó parte de esta prueba, así que las notas no indican cómo se comparan con Arc."
+      "h": "edd768a3ad5f",
+      "t": "Arc no se cronometró aquí, así que estas notas no dicen cómo se comparan con Arc."
     },
     "cmp:arc:trial.gn[Brave]": {
-      "h": "0ecaab76f49a",
-      "t": "Cronometramos Chrome, Brave y Zen para compararlos. Arc no formó parte de esta prueba, así que las notas no indican cómo se comparan con Arc."
+      "h": "edd768a3ad5f",
+      "t": "Arc no se cronometró aquí, así que estas notas no dicen cómo se comparan con Arc."
     },
     "cmp:arc:qa[0][0]": {
       "h": "131ffde6f024",
@@ -677,8 +677,8 @@
       "t": "¿Se conservarán realmente mis espacios?"
     },
     "cmp:arc:qa[1][1]": {
-      "h": "255d46eb11eb",
-      "t": "Zen afirma que puede importarlos desde una copia instalada de Arc, junto con las pestañas fijadas, las carpetas y las pestañas con nombres cambiados. No pudimos probarlo porque Arc ya había dejado de funcionar. **Las pestañas que no había fijado no se transfieren**, así que recupérelas de la lista de enlaces. Las carpetas con más de cinco niveles se aplanan y Favoritos se convierte en Essentials, la fila de sitios de Zen que permanece en la parte superior.\n\nEl importador de Brave para Mac no transfiere los espacios de Arc, así que vuelva a crear cada proyecto como un grupo de pestañas a partir de la lista de enlaces de Arc. Reserve algo de tiempo. Es un buen momento para dejar atrás las pestañas antiguas."
+      "h": "087f66457143",
+      "t": "Zen dice que puede importarlos desde una copia instalada de Arc, junto con pestañas fijadas, carpetas y pestañas renombradas. Esa importación no se ha probado, porque Arc ya se había cerrado. **Las pestañas que no habías fijado se quedan atrás**, así que recógelas de la lista de enlaces. Las carpetas con más de cinco niveles de profundidad se aplanan, y Favoritos se convierte en Essentials, la fila de sitios de Zen que se quedan arriba.\n\nEl importador para Mac de Brave no trae los espacios de Arc, así que reconstruye cada proyecto como un grupo de pestañas desde la lista de enlaces de Arc. Reserva algo de tiempo. Es un buen momento para soltar pestañas viejas."
     },
     "cmp:arc:qa[1][2]": {
       "h": "61f1cb5a313e",

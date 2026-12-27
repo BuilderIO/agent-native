@@ -233,16 +233,12 @@
       "t": "**Seule la version complète peut rechercher dans vos fichiers.** La version installée par Get ne comprend pas la recherche dans les documents."
     },
     "rev:open-webui:story:documents.b[1].t[0]": {
-      "h": "0519834b1ec9",
-      "t": "Dans la version complète, vous pouvez joindre un fichier et poser des questions à son sujet. Vous pouvez aussi réunir les documents que vous utilisez souvent dans une collection réutilisable et effectuer des recherches parmi eux."
-    },
-    "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "3c03a36d2380",
-      "t": "**L’avantage :** Les citations dans le texte renvoient au passage source pour vous permettre de vérifier les réponses."
+      "h": "0a4550e64bc4",
+      "t": "Dans la version complète, vous pouvez joindre un fichier et poser des questions à son sujet, ou réunir les documents que vous utilisez souvent dans une collection réutilisable et effectuer des recherches parmi eux. Lors de notre test, une image de télescope jointe au-dessus du prompt a reçu un libellé de galerie et un tableau. Settings affiche aussi Import Chats et un gestionnaire de fichiers pour les fichiers téléversés."
     },
     "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "33b78a977ef8",
-      "t": "**À savoir :** La recherche peut ne pas retrouver certains passages dans les fichiers longs. Pour envoyer le document entier, vous devez activer Preload files, et l’ensemble du texte doit toujours pouvoir tenir dans la mémoire du modèle."
+      "h": "3c03a36d2380",
+      "t": "**L’avantage :** Les citations dans le texte renvoient au passage source pour vous permettre de vérifier les réponses."
     },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
@@ -687,6 +683,18 @@
     "hl:open-webui[3].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:open-webui:story:documents.b[4].t[0]": {
+      "h": "33b78a977ef8",
+      "t": "**À savoir :** La recherche peut ne pas retrouver certains passages dans les fichiers longs. Pour envoyer le document entier, vous devez activer Preload files, et l’ensemble du texte doit toujours pouvoir tenir dans la mémoire du modèle."
+    },
+    "rev:open-webui:story:documents.b[2].img[0].alt": {
+      "h": "07b99d73284e",
+      "t": "Chat Open WebUI avec une image du télescope James Webb jointe au-dessus du prompt et, en dessous, la réponse du modèle avec le libellé de galerie"
+    },
+    "rev:open-webui:story:documents.b[2].img[0].detail": {
+      "h": "7ad67173c95b",
+      "t": "au-dessus du prompt"
     }
   }
 }

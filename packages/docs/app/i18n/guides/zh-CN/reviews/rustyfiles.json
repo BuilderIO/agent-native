@@ -25,8 +25,8 @@
       "t": "**双窗格让您始终能看到两个文件夹**，整理文件时更方便。您也可以用标签页同时打开其他文件夹。"
     },
     "rev:rustyfiles:result": {
-      "h": "c5ee8dac97b5",
-      "t": "Finder 的颜色标签也显示在 RustyFiles 侧边栏中。"
+      "h": "e15e38baa860",
+      "t": "Finder 的颜色标签在 RustyFiles 中可见。"
     },
     "rev:rustyfiles:snag": {
       "h": "40b76d40ebbb",
@@ -129,8 +129,8 @@
       "t": "RustyFiles，查看哪些内容占用空间最多"
     },
     "rev:rustyfiles:perf": {
-      "h": "a4a82cac0ab3",
-      "t": "如果您经常压缩包含普通文件的大型文件夹，RustyFiles 显然是更好的选择：它大约用 3 秒，而 Finder 和 muCommander 都超过 20 秒。**如果 ZIP 必须保留链接文件或确保程序正常运行，请改用其他工具。**Finder 解压最快，复制速度也只比 RustyFiles 慢几秒。muCommander 复制文件夹大约用了 24 秒，而 Finder 用了 13 秒；解压所用时间约为 Finder 的两倍。我们使用包含 86,602 个文件的文件夹进行测试，因此处理这类文件夹时差异会更明显。"
+      "h": "bc52b0469833",
+      "t": "**压缩大文件夹是 RustyFiles 拉开差距的地方，而解压最快的是 Finder。**如果 ZIP 必须保持链接文件或程序可用，请改用其他工具。muCommander 在复制和解压上更慢。这些时间针对一个非常大的文件夹，更小的文件夹体感会更接近。"
     },
     "rev:rustyfiles:method[0][0]": {
       "h": "539c116f48a2",
@@ -237,8 +237,8 @@
       "t": "链接文件被漏掉"
     },
     "rev:rustyfiles:compat.table.row[1].c[1]": {
-      "h": "5f67b03c18ce",
-      "t": "RustyFiles 漏掉了一个链接文件，没有发出提示，而且同一个 ZIP 中的一个程序解压后无法运行。\n\nAgent-Native 安装的版本也包含跳过链接文件的相同代码。"
+      "h": "b9177fb0f2b4",
+      "t": "RustyFiles 在未发出警告的情况下漏掉了一个链接文件，同一 ZIP 中的一个程序解压后无法运行。\n\nAgent-Native 安装的版本也有同样的问题。"
     },
     "rev:rustyfiles:compat.table.row[2].c[0]": {
       "h": "5c62db0012fb",
@@ -289,8 +289,8 @@
       "t": "**可以，这样您就能在解压大型下载文件前先检查内容。**双击 ZIP，就能像浏览文件夹一样查看内容。您也可以只复制其中一个文件。"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
-      "h": "cdccebc9f35a",
-      "t": "**打包应用或代码项目时，请改用其他工具。**我们用 RustyFiles 创建的 ZIP 漏掉了一个链接文件，而且没有提示。压缩包中的一个程序解压后无法运行。"
+      "h": "ff6bf156581a",
+      "t": "**打包应用或代码项目请使用其他工具。**在 RustyFiles 中生成的 ZIP 可能会漏掉链接文件，且不会发出警告。压缩包中的程序解压后无法运行。"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
       "h": "04ed03f7103f",

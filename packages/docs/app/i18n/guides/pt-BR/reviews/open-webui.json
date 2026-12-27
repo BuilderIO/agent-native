@@ -233,16 +233,12 @@
       "t": "**Só a versão completa pode buscar nos seus arquivos.** A versão instalada pelo Get não inclui busca em documentos."
     },
     "rev:open-webui:story:documents.b[1].t[0]": {
-      "h": "0519834b1ec9",
-      "t": "Na versão completa, você pode anexar um arquivo e fazer perguntas sobre ele ou reunir documentos que usa com frequência em uma coleção reutilizável e pesquisar neles."
-    },
-    "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "3c03a36d2380",
-      "t": "**Vantagem:** As citações no texto levam ao trecho da fonte para você conferir as respostas."
+      "h": "0a4550e64bc4",
+      "t": "Na versão completa, você pode anexar um arquivo e fazer perguntas sobre ele ou reunir documentos que usa com frequência em uma coleção reutilizável e pesquisar neles. No nosso teste, uma imagem de telescópio anexada acima do prompt recebeu um rótulo de galeria e uma tabela. Settings também lista Import Chats e um gerenciador de arquivos para os arquivos enviados."
     },
     "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "33b78a977ef8",
-      "t": "**O porém:** A busca pode não encontrar trechos em arquivos longos. Para enviar o documento inteiro, é preciso ativar Preload files, e todo o texto ainda precisa caber na memória do modelo."
+      "h": "3c03a36d2380",
+      "t": "**Vantagem:** As citações no texto levam ao trecho da fonte para você conferir as respostas."
     },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
@@ -687,6 +683,18 @@
     "hl:open-webui[3].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:open-webui:story:documents.b[4].t[0]": {
+      "h": "33b78a977ef8",
+      "t": "**O porém:** A busca pode não encontrar trechos em arquivos longos. Para enviar o documento inteiro, é preciso ativar Preload files, e todo o texto ainda precisa caber na memória do modelo."
+    },
+    "rev:open-webui:story:documents.b[2].img[0].alt": {
+      "h": "07b99d73284e",
+      "t": "Chat do Open WebUI com uma imagem do telescópio James Webb anexada acima do prompt e a resposta do modelo com o rótulo de galeria abaixo"
+    },
+    "rev:open-webui:story:documents.b[2].img[0].detail": {
+      "h": "7ad67173c95b",
+      "t": "acima do prompt"
     }
   }
 }

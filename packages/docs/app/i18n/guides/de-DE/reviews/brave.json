@@ -101,8 +101,8 @@
       "t": "Eine erfundene Notizseite für ein Picknick am Hafen in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält kurz an und scrollt dann wieder nach oben."
     },
     "rev:brave:perf": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen zeichnete eine Seite mit Miniaturansichten mehr als dreimal so schnell** wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle waren damit zuerst fertig. Chrome und Brave lagen bei allen drei Aufgaben dicht beieinander, trotz ihrer unterschiedlichen Bewertungen."
+      "h": "a56643c261a0",
+      "t": "**Zen zeichnete eine Seite mit Miniaturansichten viel schneller als Chrome oder Brave** und fertigte auch das lange Handbuch und die große Tabelle als Erster fertig. Chrome und Brave lagen bei allen drei Aufgaben eng beieinander."
     },
     "rev:brave:method[0][0]": {
       "h": "cf1ef947663f",

@@ -1,4 +1,5 @@
 import { abletonLivePerformance } from "../ableton-live-performance";
+import { helioScale } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -43,7 +44,7 @@ export const helio: AppGuide = {
   headline: "How different is Helio from Ableton Live?",
   body: "**Expect a different way of working.** Every part shares one large note grid, each in its own color, so you can see how a melody moves against the bass.\n\nUse another app to record audio, mix tracks or launch clips on stage.",
   result:
-    "**You can write the tune here and finish it in another app.** A short melody we exported as MIDI kept its pitches and timing, though the notes came out very slightly softer.\n\nWe haven’t opened the file in another app.",
+    "**You can write the tune here and finish it in another app.** Exported MIDI notes can keep their pitches and timing, though ours came out slightly softer.\n\nWe haven’t opened a Helio MIDI file in another app yet.",
   snag: "**The same note can have different names in two editors.** Helio calls MIDI note 72 C5, so compare MIDI numbers before you transpose anything.",
   comparison: "Features",
   tradeoff:
@@ -75,7 +76,7 @@ export const helio: AppGuide = {
           app: "Edited melody out as MIDI",
           cells: [
             { status: "partial", text: "Pitches carry; velocity shifts" },
-            "In a short melody, pitches and timing survived the export. Each note came out very slightly softer.",
+            "Pitches and timing carried through in a short MIDI export, though each note came out slightly softer.",
           ],
         },
       ],
@@ -99,12 +100,15 @@ export const helio: AppGuide = {
       "In a 16-note melody we exported from Helio on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95.",
     ],
     [
-      "We read Helio 3.18’s source: its open dialog takes .helio and MIDI files, and no loader for a Live Set appears in the code. We built Helio 3.18 on a Mac but didn’t have a verified empty Live Set to test.",
+      "In Helio 3.18 on a Mac, we chose an empty Ableton Live 9.1.5 Set in Open a project. Helio returned to Studio without adding the project. The same command opened our two-note MIDI file. We found no Live Set reader in Helio’s code.",
     ],
   ],
   credits: [
     {
       text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
+    },
+    {
+      text: "Original screen recording of Helio 3.18 on Ubuntu 24.04 with an invented three-track MIDI project, Morning Tune.",
     },
   ],
   original: "ableton-live",
@@ -113,7 +117,8 @@ export const helio: AppGuide = {
       kind: "images",
       id: "scales",
       heading: "Can Helio help me write in a scale I don’t know?",
-      body: "**Yes. Helio lights up the rows that belong to your scale**, so it’s easier to spot a note that doesn’t fit.\n\nA tune can change scale partway through, and the lighter rows change with it. The Custom scale mod adds Studio Blues, a scale you can edit yourself.\n\nListen through the passage again after changing its scale, because some notes can move.",
+      clip: helioScale,
+      body: "**Yes. Helio lights up the rows that belong to your scale**, so it’s easier to spot a note that doesn’t fit.\n\nA tune can change scale partway through, and the lighter rows change with it. The Custom scale mod adds Studio Blues, a scale you can edit yourself. In the clip, Morning Tune goes from C Ionian to C Phrygian when C Phrygian is chosen and Apply is pressed, so a different set of rows lights up. Undo then brings C Ionian back. That built-in change is separate from the Studio Blues still beside it.\n\nListen through the passage again after changing its scale, because some notes can move.",
       images: [
         {
           label: "Helio, its example tune",
@@ -144,12 +149,14 @@ export const helio: AppGuide = {
       kind: "images",
       id: "saving",
       heading: "Can you go back to an earlier version?",
-      body: "**Yes. You can save versions inside a project**, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies.\n\nYour current work is kept too. When we changed a melody and quit Helio, the edit was still there when we came back.\n\nKeep a backup of the project somewhere else too.",
+      body: "**Yes. You can save versions inside a project**, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies. The Versions page lists the project changes on the left, track by track, with a revision tree on the right that begins at Project start.\n\nYour current work stayed saved when we quit and reopened Helio, though you should still keep a separate backup of the project.",
       images: [
         {
-          label: "Helio with one note raised",
-          src: "/store-preview/guides/helio/notes-helio.webp",
-          alt: "A sixteen-note melody in Helio with the highest note raised and selected",
+          label: "Helio Versions page",
+          src: "/store-preview/guides/ableton-live/helio-versions.webp",
+          alt: "Helio’s Versions page with a Project changes list on the left and a Revision tree showing Project start on the right",
+          width: 3200,
+          height: 2000,
         },
       ],
     },

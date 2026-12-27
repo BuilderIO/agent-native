@@ -33,8 +33,8 @@
       "t": "Déplacer des éléments sur une affiche ressemble beaucoup à Photoshop, et les calques sont faciles à repérer dans le panneau. Utilisez Importer plutôt qu’Ouvrir un projet pour ouvrir un fichier PSD."
     },
     "rev:compositor:snag": {
-      "h": "d3905bd668a3",
-      "t": "Compositor vous avertit lorsqu’il transforme les objets dynamiques en calques d’image ordinaires. Remplacer un logo sur plusieurs maquettes devient alors une tâche manuelle. PhotoCraft a conservé les objets dynamiques dans les deux petits échantillons que nous avons essayés."
+      "h": "53d43ce69290",
+      "t": "Compositor vous avertit lorsqu'il transforme des Smart Objects en calques d'image ordinaires, si bien que remplacer un logo sur des maquettes devient un travail manuel."
     },
     "rev:compositor:proof": {
       "h": "2c87233075bb",
@@ -73,8 +73,8 @@
       "t": "**Il a supprimé davantage d’arrière-plan que PhotoCraft.** Photoshop a tout de même conservé plus de plumes fines autour du hibou."
     },
     "rev:compositor:v.bad[0]": {
-      "h": "6f7e5d17ddc3",
-      "t": "**Vérifiez les couleurs et le lettrage après l’importation.** Nous avons vu des ombres vertes devenir jaunes et le nom d’une ville perdre sa dernière lettre, à l’écran comme dans l’image exportée."
+      "h": "a8958bdf870b",
+      "t": "**Vérifiez aussi l'image exportée, en plus du canvas.** Les ombres vertes sont devenues jaunes et un nom de ville a perdu sa dernière lettre aux deux endroits."
     },
     "rev:compositor:v.bad[1]": {
       "h": "7bfa3e358531",
@@ -101,36 +101,32 @@
       "t": "Compositor avec le soleil déplacé à gauche, derrière le littoral de la Riviera"
     },
     "rev:compositor:perf": {
-      "h": "ab4735a165b3",
-      "t": "**Compositor a fait gagner le plus de temps sur les exports PNG pleine taille** sur Mac. Un PNG prenait environ 1.6 seconde dans Compositor et 3.3 dans PhotoCraft.\n\nOuvrir le PSD en couches et l’enregistrer à nouveau était plus serré. Compositor terminait chaque tâche avec moins d’une demi-seconde d’avance sur PhotoCraft."
+      "h": "0e1ad4bacdb3",
+      "t": "**Compositor a exporté un PNG plein format en environ la moitié du temps** de PhotoCraft sur le même Mac. Pour ouvrir et enregistrer un PSD en calques, la différence était de moins d'une demi-seconde dans chaque sens."
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
       "t": "Photoshop est la référence pour son propre format. Nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans la catégorie Global."
     },
     "rev:compositor:method[1][0]": {
-      "h": "946026c6b0b6",
-      "t": "Nous avons utilisé Compositor 2.1.1 pour les PSD d’exemple et leurs copies enregistrées, les détourages, la suppression d’objets, la photo de l’espace et le nom de la ville. Notre copie fonctionnait hors ligne, avec les vérifications de mises à jour et l’accès aux réglages de ChatGPT et Claude désactivés. Nous avons aussi essayé d’ouvrir 10 fichiers Pixelmator Pro (.pxd) publiés dans Compositor 2.1.1 sur un Mac avec puce Apple ; aucun ne s’est ouvert. Nous avons utilisé la version 1.9.5 sans ces restrictions pour déplacer le soleil, renvoyer l’affiche dans Photoshop et rouvrir un projet enregistré."
+      "h": "642d5e7ac61a",
+      "t": "PhotoCraft a conservé les Smart Objects dans les deux petits échantillons essayés."
     },
     "rev:compositor:method[2][0]": {
+      "h": "9752c70f88af",
+      "t": "Nous avons utilisé Compositor 2.1.1 pour les PSD échantillons et leurs copies enregistrées, les détourtages, la suppression d'objets, la photo spatiale et le nom de ville. Notre copie a tourné hors ligne, avec les contrôles de mise à jour et l'accès aux réglages de ChatGPT et de Claude désactivés."
+    },
+    "rev:compositor:method[3][0]": {
+      "h": "44d4b72758e9",
+      "t": "Nous avons aussi essayé d'ouvrir 10 fichiers Pixelmator Pro (.pxd) publiés dans Compositor 2.1.1 sur un Mac Apple silicon ; aucun ne s'est ouvert. Nous avons utilisé la version 1.9.5 sans ces limites pour déplacer le soleil, renvoyer l'affiche vers Photoshop et rouvrir un projet enregistré."
+    },
+    "rev:compositor:method[4][0]": {
       "h": "50bcea770e22",
       "t": "Nous avons utilisé des modèles Photoshop gratuits provenant de deux sites de design avec la version web de PhotoCraft, version 0.24.6, et Compositor 1.9.5. Nous avons comparé l’apparence de chaque modèle dans l’application et dans Photoshop. Nous avons ensuite effectué une retouche dans l’application, enregistré un PSD et l’avons comparé dans Photoshop au même fichier retouché directement dans Photoshop. Un script a vérifié que chaque retouche était présente. Deux évaluateurs IA ont comparé les images sans savoir quelle application les avait produites. En cas de désaccord, un troisième a tranché. Nous voulions utiliser 20 modèles, mais seulement 19 ont été retenus pour le test. Un téléchargement dépassait notre limite habituelle de 100 MB. Après le retrait d’autres fichiers, nous avons relevé la limite à 250 MB pour l’inclure. Principaux problèmes des modèles qui n’ont pas fonctionné dans Compositor : texture, lumière ou ombrage absent ou plus plat (7) et couleurs nettement différentes (2)."
     },
-    "rev:compositor:method[3][0]": {
+    "rev:compositor:method[5][0]": {
       "h": "13bf3a279762",
       "t": "Les petits fichiers d’exemple ne comptent pas dans la note. Compositor a ouvert 23 des 26 PSD d’exemple. Nous avons exclu les trois fichiers 32 bits qu’il a refusés et un plan de travail. Sur les 22 fichiers comparés, dix avaient le bon rendu dans Compositor. Nous avons ajouté un calque vide à ces dix fichiers et exporté des PSD. Un script les a rouverts dans Photoshop. Neuf avaient toujours le bon rendu avec la retouche, mais cinq étaient devenus moins faciles à modifier. Nous avons accepté un écart allant jusqu’à huit niveaux par canal de couleur, sur une échelle de 0 à 255."
-    },
-    "rev:compositor:method[4][0]": {
-      "h": "cc1f058044a1",
-      "t": "Nous avons gardé les réglages par défaut pour le détourage et la suppression d’objet, puis nous avons aussi essayé le mode Advanced pour le détourage. Ces résultats ne comptent pas dans la note des fonctionnalités. "
-    },
-    "rev:compositor:method[4][1]": {
-      "h": "4aa70c3663f9",
-      "t": "Étapes et résultats"
-    },
-    "rev:compositor:method[5][0]": {
-      "h": "959e3228a011",
-      "t": "Image Photoshop : le titre est une image dans ce fichier. Pour en changer le texte, il faut donc remplacer les lettres."
     },
     "rev:compositor:compat.heading": {
       "h": "b3f2789b3fa8",
@@ -169,8 +165,8 @@
       "t": "10 sur 19 réussis"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "ff3413f9a6fd",
-      "t": "Dix des 19 modèles avaient le même rendu dans Compositor et après leur réouverture dans Photoshop, avec nos modifications intactes. **Sept ont perdu en texture ou en ombrage** et deux ont changé de couleur."
+      "h": "1bc9faf5a370",
+      "t": "**Vérifiez la texture et l'ombrage** avant de renvoyer un design vers Photoshop. Sept modèles ont perdu texture ou ombrage et deux ont changé de couleur."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
@@ -185,8 +181,8 @@
       "t": "9 sur 10 avaient le bon rendu"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "db41207192a8",
-      "t": "Neuf copies sur dix avaient toujours le bon rendu dans Photoshop après l’ajout d’un calque vide, mais cinq d’entre elles étaient plus difficiles à modifier. Sur une autre affiche, Compositor **a transformé le texte en pixels**."
+      "h": "ddaeb00b6d86",
+      "t": "Cinq des neuf copies qui semblaient correctes dans Photoshop étaient plus difficiles à modifier, même si nous n'avions ajouté qu'un calque vide. Sur une autre affiche, Compositor **a transformé le texte en pixels**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
@@ -201,8 +197,8 @@
       "t": "Aucun des 10 fichiers testés n’a été accepté"
     },
     "rev:compositor:compat.table.row[4].c[1]": {
-      "h": "e272a76f2fd2",
-      "t": "Compositor ne prend pas en charge le format PXD et n’a pas pu lire les 10 fichiers testés. **Exportez d’abord un PNG ou un PSD** depuis Pixelmator Pro."
+      "h": "99037ace405a",
+      "t": "**Exportez d'abord un PNG ou un PSD** depuis Pixelmator Pro. Compositor ne prend pas en charge les fichiers PXD."
     },
     "rev:compositor:story:daily-editing.heading": {
       "h": "28dffc89b9c5",
@@ -265,8 +261,8 @@
       "t": "Faut-il connecter ChatGPT ou Claude ?"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "bd3a795dd68a",
-      "t": "**Vous n’avez besoin de la connexion que si vous souhaitez qu’un assistant modifie le projet ouvert.** Nous avons examiné le code du serveur MCP de Compositor pour vérifier l’inspection et la modification des calques, sans connecter ChatGPT ni Claude."
+      "h": "a933b2de6d28",
+      "t": "**Connectez un assistant seulement si vous voulez qu'il travaille sur le projet ouvert.** Le code de Compositor prend en charge l'inspection et l'édition des calques, mais nous n'avons essayé ni l'un ni l'autre avec ChatGPT ou Claude."
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -297,8 +293,8 @@
       "t": "Peut-il supprimer un objet d’une photo ?"
     },
     "rev:compositor:story:removing-objects.b[0].t[0]": {
-      "h": "bd5d211fecda",
-      "t": "**Les petits défauts sont faciles à supprimer.** Deux étoiles lumineuses ont disparu proprement sur une nébuleuse aux contours doux."
+      "h": "8feb682a9c1f",
+      "t": "**Les petits objets sur un arrière-plan doux sont plus faciles à retirer.** Les deux étoiles brillantes ont disparu proprement de notre photo de nébuleuse."
     },
     "rev:compositor:story:removing-objects.b[1].t[0]": {
       "h": "7012530331dc",
@@ -453,8 +449,8 @@
       "t": "**Vérifiez la dernière lettre de chaque ligne avant la publication.** Compositor affichait NICE sous la forme NIC et LYON sous la forme LYO, à l’écran comme dans l’export, même avec la police installée.\n\nPhotoshop et PhotoCraft affichaient les deux mots en entier. Pour les affiches contenant beaucoup de texte, essayez d’abord PhotoCraft."
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "6e1fa292a121",
-      "t": "En élargissant la zone de texte, la lettre manquante est réapparue, mais nous avons dû recentrer le mot. C’est une correction rapide sur une affiche, mais longue à faire sur toute une série."
+      "h": "17d840f49763",
+      "t": "Laissez de la place supplémentaire pour le lettrage. Élargir notre zone de texte a ramené la dernière lettre, mais nous avons dû centrer le mot à nouveau."
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",
@@ -699,6 +695,18 @@
     "hl:compositor[1].source": {
       "h": "91939820d0f7",
       "t": "OSXDaily, 2026"
+    },
+    "rev:compositor:method[6][0]": {
+      "h": "cc1f058044a1",
+      "t": "Nous avons gardé les réglages par défaut pour le détourage et la suppression d’objet, puis nous avons aussi essayé le mode Advanced pour le détourage. Ces résultats ne comptent pas dans la note des fonctionnalités. "
+    },
+    "rev:compositor:method[6][1]": {
+      "h": "4aa70c3663f9",
+      "t": "Étapes et résultats"
+    },
+    "rev:compositor:method[7][0]": {
+      "h": "959e3228a011",
+      "t": "Image Photoshop : le titre est une image dans ce fichier. Pour en changer le texte, il faut donc remplacer le lettrage."
     }
   }
 }

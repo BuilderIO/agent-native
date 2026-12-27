@@ -165,8 +165,8 @@
       "t": "**沒有繪圖比例，也不夠正式精緻。** 它沒有尺規或適用於平面圖的實際單位；一位使用者也提醒，手繪風格用在面向客戶的圖表上會顯得不夠專業。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "d2afe0b4bc9c",
-      "t": "**無法匯入現有的 OmniGraffle 圖稿。** Excalidraw 無法開啟 OmniGraffle 檔案，而從 OmniGraffle 匯出的 SVG 會變成一張無法編輯的平面圖片。"
+      "h": "1dfc25dec9ca",
+      "t": "**既有的 OmniGraffle 圖稿無法帶過去。** Excalidraw 無法開啟 OmniGraffle 檔案，匯出的 SVG 也會變成一張扁平、不可編輯的圖片。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -301,8 +301,8 @@
       "t": "**您無法單獨微調某個方框或標籤的位置。**和 OmniGraffle 不同，每項調整都得輸入 DOT 文字，或改用其他排版演算法。"
     },
     "alt:omnigraffle:app:graphviz.rev.bad[1]": {
-      "h": "b3718126708a",
-      "t": "**您無法拖曳線條來調整位置。**我們的流程圖中有些線條繞了很長的路。您可以用文字設定樣式，也可以試試其他版面配置。"
+      "h": "bce993e2e3c9",
+      "t": "**你無法拖曳線條避開路線。** 流程圖可能繞了遠路，你能控制的只有 DOT 樣式或切換版面。"
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
       "h": "42f8c0ba161e",
@@ -377,8 +377,8 @@
       "t": "**如果圖還需要修改，就保留 OmniGraffle 檔案**；這次轉換應視為重新繪製。"
     },
     "alt:omnigraffle:compat.table.caption": {
-      "h": "060a4ccde0f7",
-      "t": "我們試過的兩份 OmniGraffle 圖稿，Graphviz Online 都無法開啟。OmniGraffle 僅將 DOT 列為匯入格式。"
+      "h": "a0714afa434c",
+      "t": "Graphviz Online 無法直接開啟 OmniGraffle（.graffle）檔案，OmniGraffle 也只將 DOT 列為匯入格式。"
     },
     "alt:omnigraffle:compat.table.col[0]": {
       "h": "1620f5db1ff8",
@@ -397,8 +397,8 @@
       "t": "無法開啟 OmniGraffle 檔案"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "f85d1007ed08",
-      "t": "我們的 SVG 以單張圖片的形式開啟"
+      "h": "26dc4727d649",
+      "t": "SVG 以一張扁平圖片開啟"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",
@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard 和 Pro 的所有內容"
     },
-    "gr:alternatives/omnigraffle:Graphviz Online:Development.s": {
-      "h": "2ca086dbfb2c",
-      "t": "我們確認了 Graphviz Online 在 3 月有更新。其他十一個月我們無法驗證網頁編輯器的更新。"
-    },
-    "gr:alternatives/omnigraffle:Graphviz Online:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開記錄"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "Graphviz Online 會根據文字排版圖表，視覺化編輯器則是擺放圖形，因此修改標籤時需要的操作不同。"
@@ -771,6 +763,26 @@
     "cmp:omnigraffle:speed[Excalidraw]": {
       "h": "9b19e8f36645",
       "t": "Excalidraw 的速度評級來自我們與 tldraw 進行的座位圖測試。兩款編輯器都是在我們自製的測試頁面中離線運行，每張圖表有 3,240 個座位。OmniGraffle 未包含在該測試中。"
+    },
+    "cmp:omnigraffle:trial.scope": {
+      "h": "8415a66a196a",
+      "t": "Graphviz Online 和 Mermaid Live Editor 四項作業的中位時間，每項作業各三輪 · Linux · 2026 年 12 月 27 日"
+    },
+    "cmp:omnigraffle:trial.summary": {
+      "h": "b20b43994996",
+      "t": "Mermaid Live Editor 在開啟、編輯和更換大型流程圖方面都比較快。開啟包含 300 個節點的圖表時，Mermaid Live Editor 約花 0.68 秒，Graphviz Online 約花 1.93 秒。變更一個標籤約花 0.47 秒，對上 3.21 秒，更換整份文字約花 0.18 秒，對上 4.47 秒。匯出一張寬 1,216 像素的 PNG 時，兩者都約花 0.31 秒。"
+    },
+    "cmp:omnigraffle:trial.method": {
+      "h": "12ef4df101c5",
+      "t": "2026 年 12 月 27 日，我們在一台 Linux 電腦（8 核心、30 GB 記憶體）上，以離線方式在 Chromium 156 中計時本機副本的 Graphviz Online 和 Mermaid Live Editor，未登入，每次應用程式操作都使用全新的空白設定檔。我們製作了一張包含 300 個節點和 450 條連接的流程圖，並以 DOT 和 Mermaid 文字各寫一份。開啟的時間計算從導覽開始，直到整張圖出現在畫面上為止。變更標籤的時間計算以鍵盤編輯一個節點名稱為準，直到新的圖面出現為止。更換的時間計算貼上另一張相同規模圖表的時間，直到該圖表繪製完成為止。匯出的時間計算按下下載後，直到 PNG 檔案完整為止，兩個編輯器都以 1,216 像素寬匯出。每次作業後，我們都檢查全部 300 個節點、450 條連接和標籤。每個應用程式每項作業有十分之一秒的寬限時間，不扣分，而且只有至少一個應用程式耗時一秒以上時，該項作業才列入計算。匯出作業在兩個應用程式中都不到一秒，因此不計入評分。我們在三輪測試中交替安排先使用哪個編輯器。兩個編輯器中的版面看起來不同。Graphviz Online 將圖表繪製成一條狹長的直欄，因此整張圖很難一眼看懂。這些評分只比較這兩個 Linux 編輯器。評分不涵蓋託管頁面、Excalidraw、draw.io 或 tldraw，也不與那些測試合併計算。"
+    },
+    "cmp:omnigraffle:trial.gn[Graphviz Online]": {
+      "h": "5017ddac59b2",
+      "t": "此評分來自一項只針對另一款編輯器的獨立 Linux 測試。此評分不與 draw.io、Excalidraw 或 tldraw 合併計算。"
+    },
+    "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
+      "h": "5017ddac59b2",
+      "t": "此評分來自一項只針對另一款編輯器的獨立 Linux 測試。此評分不與 draw.io、Excalidraw 或 tldraw 合併計算。"
     }
   }
 }

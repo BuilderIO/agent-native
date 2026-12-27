@@ -105,8 +105,8 @@
       "t": "Ignore Patterns da pasta Earth from Above, com /Archive e *.tmp em linhas separadas"
     },
     "rev:syncthing:perf": {
-      "h": "29ef619ed14d",
-      "t": "O Syncthing levou cerca de 12 segundos para copiar 400 arquivos pequenos para a segunda pasta, contra 44 segundos com o Nextcloud. Adicionar um arquivo de 1 GiB levou cerca de 16 segundos no Syncthing e 42 no Nextcloud.\n\nAlterar apenas 8 MiB no meio desse arquivo levou quase tanto tempo quanto enviar o arquivo inteiro. Esperamos 16 segundos no Syncthing e 41 no Nextcloud."
+      "h": "b371377cac72",
+      "t": "O Syncthing moveu 400 arquivos pequenos para uma segunda pasta muito mais rápido que o Nextcloud, e um arquivo de 1 GiB chegou em bem menos da metade do tempo. Alterar uma parte pequena desse arquivo levou quase o mesmo tempo que enviar tudo nos dois, então edições pequenas não economizam muito tempo."
     },
     "rev:syncthing:method[0][0]": {
       "h": "c5e06adece35",
@@ -217,24 +217,24 @@
       "t": "As alterações e uma exclusão foram sincronizadas"
     },
     "rev:syncthing:compat.table.row[1].c[1]": {
-      "h": "414322addf78",
-      "t": "Duas alterações em uma legenda e a exclusão de um JPEG chegaram à segunda cópia em um Mac. Não testamos computadores separados."
+      "h": "0deb146c1810",
+      "t": "As edições em uma legenda e um JPEG excluído chegaram à outra cópia. Computadores separados não foram testados."
     },
     "rev:syncthing:compat.table.row[2].c[0]": {
       "h": "7bba6ab20633",
       "t": "Não apareceu na outra cópia"
     },
     "rev:syncthing:compat.table.row[2].c[1]": {
-      "h": "5e3739c164ff",
-      "t": "Uma pasta configurada para apenas receber pode receber alterações sem enviar de volta as edições locais. **Um novo rascunho adicionado em um Mac ainda não aparecia na outra cópia onze segundos depois, no mesmo Mac.**"
+      "h": "f5772b500b39",
+      "t": "Uma pasta somente de recebimento pode receber mudanças sem enviar edições locais de volta. **Um rascunho novo ainda faltava na outra cópia onze segundos depois.**"
     },
     "rev:syncthing:compat.table.row[3].c[0]": {
       "h": "8f39e7d7882e",
       "t": "É preciso ativar o versionamento antes"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "7a55a8a0e794",
-      "t": "Ative o controle de versões para cada pasta no dispositivo que recebe os arquivos. Ele não salvará as próprias exclusões.\n\nO Syncthing listou uma cópia mais antiga do JPEG excluído. **Não tentamos restaurá-la.**"
+      "h": "8716b1f83940",
+      "t": "Ative o versionamento em cada pasta no dispositivo que recebe. Ele não salva suas próprias exclusões.\n\nO Syncthing listou uma cópia mais antiga do JPEG excluído, mas **restaurá-la não foi tentado**."
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",

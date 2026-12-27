@@ -45,8 +45,8 @@
       "t": "**Elige PostHog si los ingenieros investigan problemas en el proceso de registro.** Pueden revisar grabaciones, asignar errores y probar una solución con una marca de funciones.\n\nAntes de cambiarte, calcula el coste según la proporción de eventos asociados a personas identificadas.\n\n**Quédate con Amplitude si el equipo ya depende de sus paneles** y el plan gratuito cubre tus necesidades. Puedes grabar más visitas gratis y no tendrás que volver a crear esos gráficos."
     },
     "rev:posthog:feedback": {
-      "h": "e783d2ab1f00",
-      "t": "Consultamos la documentación de los creadores para conocer las funciones, los precios y los límites de migración de PostHog Cloud y Amplitude. Amplitude publicó las ilustraciones de embudos y procesos de pago.\n\nLas opiniones de los usuarios no incluyen los informes de errores. Última actualización: diciembre de 2026."
+      "h": "01a5f8a71b39",
+      "t": "Consultamos la documentación de los creadores para conocer las funciones, los precios y los límites de migración de PostHog Cloud y Amplitude. Amplitude publicó la ilustración de la grabación utilizada aquí; la imagen del embudo de PostHog es una captura de nuestro propio servidor, donde se ejecuta el proyecto de demostración de PostHog con datos de muestra.\n\nLas opiniones de los usuarios no incluyen los informes de errores. Última actualización: diciembre de 2026."
     },
     "rev:posthog:desc": {
       "h": "4702869fd8d3",
@@ -129,12 +129,12 @@
       "t": "¿Puede PostHog mostrarme dónde abandona la gente?"
     },
     "rev:posthog:story:funnels.body": {
-      "h": "9602585cbac9",
-      "t": "**Sí, y puedes pasar del abandono a una grabación de lo ocurrido.** PostHog conecta un embudo, como vista del producto, carrito y pago, con las grabaciones de sesión de quienes lo abandonaron.\n\nAsí, un ingeniero no tiene que adivinar qué página revisar.\n\n**No esperes que las cifras coincidan al principio con las de Amplitude.** PostHog no cuenta los pasos completados después de la fecha final del gráfico. Por eso, si alguien se registra el viernes y convierte el sábado, no aparece en un gráfico que termina el viernes. Comprueba el intervalo de fechas antes de informar de una caída en los registros."
+      "h": "98998e3d4b8a",
+      "t": "**Sí, y puedes pasar del abandono a una grabación de lo ocurrido.** PostHog conecta un embudo, como la vista del producto hasta el carrito y el pago, con las grabaciones de sesión de quienes lo abandonaron. En el propio gráfico de PostHog de la página de inicio al registro (datos de muestra), 403 personas vieron la página de inicio, 42 llegaron a la página de registro y 21 se registraron, así que el mayor abandono se ve antes de que nadie abra una grabación.\n\nAsí, un ingeniero no tiene que adivinar qué página revisar.\n\n**No esperes que tus cifras coincidan al principio con las de Amplitude.** PostHog no cuenta los pasos completados después de la fecha final del gráfico, por lo que un registro del viernes que convierte el sábado desaparece de un gráfico que termina el viernes. Comprueba el intervalo de fechas antes de que alguien informe de una caída en los registros."
     },
     "rev:posthog:story:funnels.img[0].alt": {
-      "h": "a9f5c4554728",
-      "t": "Ilustración de Amplitude de un embudo de conversión desde una página de bienvenida hasta una mejora de plan."
+      "h": "560c111a679d",
+      "t": "Un gráfico de PostHog sobre cuántas personas fueron de la página de inicio a la de registro y luego se registraron"
     },
     "rev:posthog:story:experiments.heading": {
       "h": "ef58d47ad43e",
@@ -181,8 +181,8 @@
       "t": "¿Puede PostHog mostrarme qué ha fallado?"
     },
     "rev:posthog:story:session-replay.body": {
-      "h": "ee256c0d9b32",
-      "t": "**Sí, pero comprueba qué graba antes de activarlo para los clientes.** La grabación se reproduce junto a una lista de eventos con marcas de tiempo, para que puedas ver qué hizo alguien justo antes de un error.\n\nTanto PostHog como Amplitude ocultan de forma predeterminada lo que se escribe en los formularios, aunque puede seguir apareciendo otro texto de la página.\n\nPruébalo primero en una página de prueba con datos inventados."
+      "h": "21db62d41b7a",
+      "t": "**Sí, pero comprueba qué graba antes de activarlo para los clientes.** La grabación se reproduce junto a una lista de eventos con marcas de tiempo, para que puedas ver qué hizo alguien justo antes de un error.\n\nTanto PostHog como Amplitude ocultan de forma predeterminada lo que se escribe en los formularios, aunque puede seguir apareciendo otro texto de la página.\n\nPruébalo primero en una página de prueba con datos inventados. La imagen de aquí es la ilustración de la grabación de la propia Amplitude, no la pantalla de PostHog, así que léela para entender la forma de la función en lugar de fijarte en la marca."
     },
     "rev:posthog:story:session-replay.img[0].alt": {
       "h": "302749f4e56e",
@@ -503,6 +503,18 @@
     "hl:posthog[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:posthog:story:funnels.img[0].detail": {
+      "h": "dfc7cec91641",
+      "t": "Embudo de la página de inicio al registro (datos de muestra)"
+    },
+    "rev:posthog:slides[0].alt": {
+      "h": "e32d148db4ad",
+      "t": "Un panel de PostHog con registros semanales, registros por país, un gráfico de activación y una tabla de retención de nuevos usuarios (datos de ejemplo)"
+    },
+    "rev:posthog:slides[0].caption": {
+      "h": "3507fcad4a93",
+      "t": "Panel de métricas clave (datos de ejemplo)."
     }
   }
 }

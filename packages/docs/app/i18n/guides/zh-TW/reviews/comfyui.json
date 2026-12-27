@@ -96,17 +96,9 @@
       "h": "681f53b233c3",
       "t": "ComfyUI 的調整尺寸步驟與縮小後的蝴蝶照片"
     },
-    "rev:comfyui:slides[0].alt": {
-      "h": "681f53b233c3",
-      "t": "ComfyUI 的調整尺寸步驟與縮小後的蝴蝶照片"
-    },
-    "rev:comfyui:slides[0].caption": {
-      "h": "d72a97fc6381",
-      "t": "未使用 AI 模型。"
-    },
     "rev:comfyui:perf": {
-      "h": "76e28c65c12a",
-      "t": "**在像我們這樣的 Mac 上，使用任一款應用程式，每張圖片至少要預留一分鐘。**InvokeAI 生成第一張圖片約快了 ComfyUI 13 秒，但兩者編輯現有圖片所花的時間差不多。\n\n我們測量的是圖片生成和編輯時間，不是控制項的反應速度。比較中不包含 Midjourney，也不包含 Get 安裝的修改版 ComfyUI。"
+      "h": "b6f219792521",
+      "t": "**在 16 GB 的 Mac 上，兩個應用程式每張圖片至少預留一分鐘。** InvokeAI 在啟動後的第一張圖片稍快一些，而編輯現有圖片在兩者中花費的時間大致相同。"
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
@@ -205,8 +197,8 @@
       "t": "可以重新開啟舊的工作流程嗎？"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "f25d1d2aee04",
-      "t": "**是的，只要 PNG 中仍保留中繼資料，將 ComfyUI PNG 拖到畫布上就能還原工作流程**。有位使用者表示，只要將文件中的截圖拖進編輯器，就能載入完整的版面配置。"
+      "h": "58f98eee4cde",
+      "t": "**是的，將 ComfyUI PNG 拖到畫布上就能還原工作流程**，前提是中繼資料仍保留在檔案中。有位使用者表示，只要將文件中的截圖拖進編輯器，就能載入完整的版面配置。我們將已儲存的 PNG 放到空白畫布上，六個方框全都帶著原有設定回來了，結果方框會保持空白，直到執行 Run 為止。"
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "e421f94f429c",
@@ -376,17 +368,13 @@
       "h": "9cf53fde9ae0",
       "t": "這個簡單範例只會調整照片尺寸，因此不需要 AI 模型。要從文字生成圖片，則需要更多方塊和數 GB 大小的模型檔案。"
     },
-    "rev:comfyui:story:recipe-in-picture.b[1].t[0]": {
+    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
       "h": "b8f4283aff36",
       "t": "請將原始照片、模型和附加元件與 PNG 放在一起，因為工作流程只會告訴 ComfyUI 要使用哪些檔案。如果想保護提示詞和設定的隱私，分享副本前請移除中繼資料。"
     },
-    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
-      "h": "d380f4f30f7d",
-      "t": "我們尚未親自測試重新開啟工作流程 PNG。您也可以將工作流程匯出為 JSON，以便分享或追蹤變更。"
-    },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "0a1b1ee01fe1",
-      "t": "發布前請檢查結果，因為適合鞋子的正方形裁切可能會把手提包的提把裁掉。在我們的計時測試中，16 GB 的 Mac 連續生成四張圖片花了六分半以上，請依照您的硬體速度安排時間。"
+      "h": "34fd907e8ed9",
+      "t": "貼出之前請檢查結果，因為適合鞋子的方形裁切可能會切掉手提包的提把。在 16 GB 的 Mac 上，連續生成四張圖片可能需要六分鐘以上，所以請依你的硬體速度來規劃。"
     },
     "rev:comfyui:story:one-area.b[1].t[0]": {
       "h": "77485442d6f3",
@@ -527,6 +515,14 @@
     "hl:comfyui[4].source": {
       "h": "7067f92c033f",
       "t": "Level1Techs, 2025"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[1].img[0].alt": {
+      "h": "048c287a5fac",
+      "t": "放下已儲存的蝴蝶 PNG 之後的 ComfyUI 畫面：六個已還原的方框帶著原有設定，結果方框保持空白，直到執行 Run 為止"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
+      "h": "99d424e17670",
+      "t": "您也可以將工作流程匯出為 JSON，以便分享或追蹤變更。"
     }
   }
 }

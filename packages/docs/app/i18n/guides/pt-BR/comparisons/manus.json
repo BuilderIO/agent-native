@@ -181,12 +181,12 @@
       "t": "O OpenClaw é um assistente de código aberto que você executa por conta própria, **feito para pequenas tarefas recorrentes e arquivos de memória que você pode editar**."
     },
     "alt:manus:app:openclaw.slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw com uma conversa sobre faturas vencidas à esquerda e um painel com um gráfico e uma lista de clientes à direita"
+      "h": "52395d45a112",
+      "t": "Automação do OpenClaw para notícias semanais sobre telescópio, ativa em um agendamento de segunda-feira de manhã para um chat, ainda sem atividade"
     },
     "alt:manus:app:openclaw.slides[1].alt": {
-      "h": "90cd7585fb80",
-      "t": "Conversa no OpenClaw com uma tabela que compara os custos de Victoria e Vancouver e, mais tarde, um alerta de que as tarifas caíram"
+      "h": "a14abee8aca8",
+      "t": "OpenClaw com uma conversa sobre faturas vencidas à esquerda e um painel com um gráfico e uma lista de clientes à direita"
     },
     "alt:manus:app:openclaw.rev.intro": {
       "h": "c7896c14db36",
@@ -613,12 +613,12 @@
       "t": "Ainda não é possível testar"
     },
     "gr:alternatives/manus:OpenClaw:Compatibility.s": {
-      "h": "47af779912ed",
-      "t": "O OpenClaw só importa sessões anteriores de outra instalação do OpenClaw por meio do gateway em execução. Por isso, não conseguimos testar a transferência de conversas sobre receitas nesta rodada."
+      "h": "eb69c6b95a4d",
+      "t": "O OpenClaw 2026.12.21 leu os nomes, descrições e instruções em 10 de 10 arquivos de skill locais em cada uma das três rodadas. Escrevemos os arquivos nós mesmos, então não há nota. Não rodamos as skills nem transferimos bate-papos do Manus."
     },
     "gr:alternatives/manus:OpenClaw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "f83d298e6751",
+      "t": "Não avaliado"
     },
     "gr:alternatives/manus:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",
@@ -629,12 +629,12 @@
       "t": "Ainda não é possível testar"
     },
     "gr:alternatives/manus:Hermes Agent:Compatibility.s": {
-      "h": "1af6adff0803",
-      "t": "O Hermes Agent só importa sessões anteriores do Claude Code ou do Codex. Por isso, não conseguimos testar a transferência de conversas sobre receitas para ele."
+      "h": "b822b288833b",
+      "t": "O Hermes Agent 0.23.5 leu os nomes, descrições e instruções em 10 de 10 arquivos de skill locais em cada uma das três rodadas. Escrevemos os arquivos nós mesmos, então não há nota. Não rodamos as skills nem transferimos bate-papos do Manus."
     },
     "gr:alternatives/manus:Hermes Agent:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "f83d298e6751",
+      "t": "Não avaliado"
     },
     "gr:alternatives/manus:Hermes Agent:Performance.s": {
       "h": "b99d0ea80cb5",
@@ -667,6 +667,10 @@
     "cmp:manus:fb[1].q[4].source": {
       "h": "e0d9042b83aa",
       "t": "Bluesky, março de 2026"
+    },
+    "alt:manus:app:openclaw.slides[2].alt": {
+      "h": "90cd7585fb80",
+      "t": "Conversa no OpenClaw com uma tabela que compara os custos de Victoria e Vancouver e, mais tarde, um alerta de que as tarifas caíram"
     }
   }
 }

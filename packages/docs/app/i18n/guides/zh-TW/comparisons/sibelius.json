@@ -89,8 +89,8 @@
       "t": "一位後悔選 Sibelius 的使用者"
     },
     "alt:sibelius:app:musescore.intro": {
-      "h": "56c2e191a333",
-      "t": "MuseScore Studio 是一款免費的開源樂譜編寫應用程式。**譜表數量不限八行**，因此學校樂團和交響樂團都能使用相同的工具。"
+      "h": "15072442b5a6",
+      "t": "MuseScore Studio 是一款免費的開源樂譜撰寫應用程式。**沒有八個樂表上限**，因此學校樂團和交響樂團都能使用相同的工具。在片段中，藍線跟隨一首鋼琴練習曲的前幾小節，然後回到開頭。"
     },
     "alt:sibelius:app:musescore.slides[0].alt": {
       "h": "c6f892327bd5",
@@ -289,8 +289,8 @@
       "t": "分譜以分頁連接"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "ca9a554536df",
-      "t": "從 Sibelius 匯出的多數樂譜都保留了分譜、音符和歌詞。有一份少了幾個字，還有**三份只有忽略警告才能開啟**，部分音符時值也變了。請對照列印稿，檢查音符、歌詞和翻頁位置。"
+      "h": "549deef1a834",
+      "t": "大多數匯入的 Sibelius 樂譜保留了聲部、音符與歌詞，不過有些遺失了文字，或**需要忽略樂譜警告**，導致音符長度改變。請對照印本檢查音符、文字與翻頁。"
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "1c0def104f41",
@@ -329,8 +329,8 @@
       "t": "付費版 Ultimate。Sibelius 是 Avid 的商標，Avid 與本指南沒有關聯。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio 編輯時反應迅速。**開啟一份長樂譜約需一秒，將整首曲子移調約需三分之一秒。\n\nLilyPond 每次修改後都會重新排版所有頁面。同一份樂譜移調後，超過十秒才顯示新頁面，因此每次想檢查修改結果時都要等一下。\n\n較短的曲子可能會快一些，但我們沒有計時。我們也沒有替 Sibelius 計時。"
+      "h": "ad6a59f307b5",
+      "t": "**MuseScore Studio 在你編輯時跟得上你。** 開啟與移調長篇樂譜都幾乎瞬間完成。\n\nLilyPond 在每次變更後重新計算每一頁，所以每次在長篇樂譜上檢查編輯時，都要預期明顯的停頓。較短的作品感覺可能較快，不過我們沒有計時，也沒有為 Sibelius 計時。"
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -369,8 +369,8 @@
       "t": "**如果您是教師、為學校或社區團體編曲，或想免費創作超過八行譜表的樂譜，請選 MuseScore Studio。**在這裡開始新作品最容易上手。\n\n**如果您喜歡以文字輸入音樂，並最重視印刷樂譜的效果，可以搭配 Frescobaldi 使用 LilyPond。**它比較適合新樂譜；我們匯入的大多數舊樂譜都需要修復。\n\n**如果出版商、謄譜員或合奏團需要 Sibelius 檔案，或您的分譜已經進入排練，請繼續使用 Sibelius。**這兩款免費應用程式都無法開啟 Sibelius 檔案。\n\n請趁仍有付費版本時，保留 Sibelius 以便將舊樂譜匯出為 MusicXML；如果您的版本支援，也請一併儲存 PDF。"
     },
     "cmp:sibelius:method": {
-      "h": "df1eb76655ae",
-      "t": "Sibelius 是自家格式的參考標準，因此我們沒有另外測試。在整體評分中，Sibelius 視為滿分。\n\n我們比較了 Sibelius、MuseScore Studio 和 LilyPond 的功能、使用者回饋、價格，以及兩款免費選擇的開發活躍程度。LilyPond 和 Frescobaldi 共用一個評分項目，因此只要其中一款在某個月有發布版本，該月就計入。\n\n功能評分來自實際使用 MuseScore Studio、檢視其原始碼，以及參考兩家開發者的說明頁面。除了下文所述的 MusicXML 測試，LilyPond 和 Frescobaldi 的評分取自其使用手冊、指南和原始碼。\n\n圖片方面，我們在 Linux 上使用 Frescobaldi 開啟了一首巴赫聖詠和一首蕭邦前奏曲。其他項目我們沒有親自測試，因此沒有將它們標示為已測試。我們搜尋 Frescobaldi 的功能清單，以及 LilyPond 和 Frescobaldi 的手冊與程式碼，沒有找到平行五度檢查功能。\n\n我們不納入 Sibelius iPhone 和 iPad 應用程式的 App Store 評論。只和 musescore.com 這個獨立網站有關的抱怨，不列入 MuseScore Studio 的評分。\n\n在命令列測試中，MuseScore Studio 重新開啟自己製作的短版 MusicXML 樂譜時，保留了移調後的音符。\n\n我們使用 Linux 上的 LilyPond 2.24.4 和 Debian 套件附帶的 musicxml2ly 轉換器，測試了 20 份 MusicXML 樂譜。這是 Debian 套件版本，不是最新版。這些樂譜是 OpenScore Lieder 公開發布的檔案（GitHub 上採用 CC0 授權），以 MuseScore 編寫，再由 MuseScore Studio 4.7.8 匯出成 MusicXML，並非從 Sibelius 匯出。\n\nFrescobaldi 使用相同的 musicxml2ly 工具匯入 MusicXML。我們透過程式碼比對每份 MusicXML 檔案中的小節、分譜、音符、調號、拍號、歌詞和力度記號，再檢查每份樂譜中最多八頁的內容，只要有產生頁面就會檢查。\n\n其中一份正確匯出。十五份有錯誤，另有四份沒有產生頁面，原因是轉換器停止執行，或寫入了 LilyPond 無法讀取的文字。\n\n有三份樂譜中，歌詞後方的虛線，例如 “cresc.” 或 “ritard.”，被印成顫音記號。這項測試檢查的是匯入樂譜，不是用 LilyPond 編寫的樂譜。\n\n我們另外使用不同的一組樂譜測試 MuseScore Studio。從 Sibelius 7.5.1 匯出的 12 份中世紀樂譜，有 8 份以 MusicXML 匯出後，在 Linux 上的 MuseScore Studio 4.7.8 中保留了分譜、小節、音符和歌詞。其中一份少了兩處歌詞。\n\nMuseScore 的轉換器在另外三份樂譜上停止執行。設定成忽略樂譜警告後，這三份的部分音符時值都改變了，其中一份還少了 24 處歌詞。\n\n我們沒有檢查排版、播放效果或將修改傳回 Sibelius。Polyphony 由 Karen Desmond 編輯和編碼，採用 CC BY 3.0 US 授權。\n\n我們將匯入的樂譜重新讀取為 MusicXML 來進行比對。如果書寫的節奏保持相同，細微的四捨五入差異仍視為相符。"
+      "h": "3550a3e872b9",
+      "t": "Sibelius 是自家格式的基準，所以我們沒有另外測試它。它在總評級中算滿分。\n\n我們比較了 Sibelius、MuseScore Studio 與 LilyPond 各自能做什麼、使用者對它們的看法、價格，以及兩款免費選擇的開發活躍度。LilyPond 與 Frescobaldi 共用一列，所以任一款有發行，就算該月有發行紀錄。\n\n功能評分來自使用 MuseScore Studio、其原始碼，以及兩位製作團隊的說明頁面。除了下文所述的 MusicXML 測試，LilyPond 與 Frescobaldi 的評分來自其手冊、指南與原始碼。\n\n畫面部分，我們在 Linux 的 Frescobaldi 中開啟了一首 Bach 聖詠與一首 Chopin 前奏曲。其他列項我們沒有親自試過，所以沒有一列標示為已測試。我們在 Frescobaldi 的功能清單，以及我們查閱的 LilyPond 與 Frescobaldi 手冊與程式碼中，沒有找到對位檢查。\n\n我們不計算 Sibelius iPhone 與 iPad 應用程式的 App Store 評論。只針對獨立網站 musescore.com 的抱怨，不計入 MuseScore Studio。\n\n在命令列檢查中，MuseScore Studio 重新開啟自己那份簡短 MusicXML 樂譜時，保留了移調後的音符。\n\n我們在 Linux 上以 LilyPond 2.24.4（Debian 套件，不是最新版）以及其轉換器 musicxml2ly 處理了 20 份 MusicXML 樂譜。這些樂譜是已發布的 OpenScore Lieder 檔案（GitHub 上的 CC0），以 MuseScore 撰寫；由 MuseScore Studio 4.7.8 匯出為 MusicXML，不是 Sibelius。\n\nFrescobaldi 使用同一 musicxml2ly 工具匯入 MusicXML。我們以指令碼將每一份 MusicXML 檔案的小節、聲部、音符、調號、拍號、文字與力度作比較，接著查看每份有頁面的樂譜最多八頁。\n\n一份結果正確。十五份有錯誤，四份沒有頁面，因為轉換器停下，或寫出 LilyPond 無法讀取的文字。\n\n三份樂譜中，「cresc.」或「ritard.」等詞後的虛線被印成顫音。這測的是將樂譜搬入，不是 LilyPond 寫出的樂譜。\n\n我們另外用另一組樂譜測試 MuseScore Studio。在 Linux 的 MuseScore Studio 4.7.8 中，12 份中世紀樂譜裡有 8 份由 Sibelius 7.5.1 匯出為 MusicXML 後，保留了聲部、小節、音符與歌詞。一份樂譜遺失了兩條歌詞。\n\nMuseScore 的轉換器在另外三份樂譜上停下。當我們告訴它忽略樂譜警告時，三份都改變了部分音符長度，一份還捨棄了 24 條歌詞。\n\n我們沒有檢查版面、播放，或將編輯送回 Sibelius（Sibelius 試用版在我們的環境中沒有啟用）。Measuring Polyphony，由 Karen Desmond 編輯與編碼，CC BY 3.0 US。\n\n我們以 MusicXML 方式讀回來比較匯入的樂譜。寫出節奏不變時，小幅捨入差異算相符。"
     },
     "cmp:sibelius:row:midi-entry.note": {
       "h": "9dd4c72900dc",
@@ -465,8 +465,8 @@
       "t": "**他們懷念更順暢的音符輸入。**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio 能跟上您的編輯速度。**它大約一秒就開啟了一份長篇樂譜，也在大約三分之一秒內完成整首曲子的移調。\n\nLilyPond 每次修改後都會重新排版所有頁面。同一份樂譜換調後，超過十秒才顯示新頁面，因此每次想確認修改結果時，都得稍等片刻。\n\n較短的曲子可能會快一些，但我們沒有計時。我們也沒有測試 Sibelius 的速度。"
+      "h": "ad6a59f307b5",
+      "t": "**MuseScore Studio 在你編輯時跟得上你。** 開啟與移調長篇樂譜都幾乎瞬間完成。\n\nLilyPond 在每次變更後重新計算每一頁，所以每次在長篇樂譜上檢查編輯時，都要預期明顯的停頓。較短的作品感覺可能較快，不過我們沒有計時，也沒有為 Sibelius 計時。"
     },
     "cmp:sibelius:trial.method": {
       "h": "ea528d36eca6",
@@ -639,6 +639,10 @@
     "cmp:sibelius:fb[1].q[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News，2022"
+    },
+    "alt:sibelius:app:musescore.rev.clip.alt": {
+      "h": "4b482646aba2",
+      "t": "MuseScore Studio 中一首名為 Harbor Prelude Study 的鋼琴樂譜。播放時，藍線會穿過前幾小節，然後播放回到開頭。"
     }
   }
 }

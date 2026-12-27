@@ -101,24 +101,20 @@
       "t": "Super Productivity ist eine kostenlose Aufgabenliste mit **einem Timer für jede Aufgabe und einem Plan für jeden Tag**."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "2e33db863653",
-      "t": "Die heutige Liste in Super Productivity mit drei erfundenen Aufgaben. Der Zeiger hakt die erste Aufgabe ab, sodass sie in Erledigte Aufgaben wandert, und hebt die Markierung dann wieder auf, sodass sie zu Heute zurückkehrt."
-    },
-    "alt:todoist:app:super-productivity.slides[0].clip.alt": {
-      "h": "2e33db863653",
-      "t": "Die heutige Liste in Super Productivity mit drei erfundenen Aufgaben. Der Zeiger hakt die erste Aufgabe ab, sodass sie in Erledigte Aufgaben wandert, und hebt die Markierung dann wieder auf, sodass sie zu Heute zurückkehrt."
+      "h": "1363c0a1559b",
+      "t": "Der Bildschirm „Today“ von Super Productivity in der Web-App: Der Timer läuft für „Sketch the garden layout“, zeigt 1m aufgewandt gegenüber der Schätzung von 30m, und in der Kopfzeile steht bei Working today 1m"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Drei erfundene Aufgaben in der Heute-Ansicht von Super Productivity. Das Öffnen des Detailbereichs für Draft field report setzt dessen Priorität auf High, danach zurück auf None und schließt den Bereich."
+      "h": "2e33db863653",
+      "t": "Die heutige Liste in Super Productivity mit drei erfundenen Aufgaben. Der Zeiger hakt die erste Aufgabe ab, sodass sie in Erledigte Aufgaben wandert, und hebt die Markierung dann wieder auf, sodass sie zu Heute zurückkehrt."
     },
     "alt:todoist:app:super-productivity.slides[1].clip.alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Drei erfundene Aufgaben in der Heute-Ansicht von Super Productivity. Das Öffnen des Detailbereichs für Draft field report setzt dessen Priorität auf High, danach zurück auf None und schließt den Bereich."
+      "h": "2e33db863653",
+      "t": "Die heutige Liste in Super Productivity mit drei erfundenen Aufgaben. Der Zeiger hakt die erste Aufgabe ab, sodass sie in Erledigte Aufgaben wandert, und hebt die Markierung dann wieder auf, sodass sie zu Heute zurückkehrt."
     },
     "alt:todoist:app:super-productivity.slides[2].alt": {
-      "h": "61cafe0a8937",
-      "t": "Die heutigen Aufgaben in Super Productivity, jede mit einem Projekt und einer Zeitschätzung, und die Schätzung für den ganzen Tag darüber"
+      "h": "2efc2f6f80d4",
+      "t": "Drei erfundene Aufgaben in der Heute-Ansicht von Super Productivity. Das Öffnen des Detailbereichs für Draft field report setzt dessen Priorität auf High, danach zurück auf None und schließt den Bereich."
     },
     "alt:todoist:app:super-productivity.slides[3].alt": {
       "h": "16cf894a8e7a",
@@ -213,20 +209,20 @@
       "t": "Vikunja ist eine kostenlose Aufgaben-App für **gemeinsame Projekte, die Sie auf Ihrem eigenen Server betreiben können**."
     },
     "alt:todoist:app:vikunja.slides[0].alt": {
+      "h": "eb537961d095",
+      "t": "Vikunjas Formular zur Link-Freigabe mit dem geöffneten Menü „Permission“ auf „Read only“, wobei auch „Read & write“ und „Admin“ zur Auswahl stehen, und ein leeres optionales Passwortfeld"
+    },
+    "alt:todoist:app:vikunja.slides[1].alt": {
       "h": "588e66a7e159",
       "t": "Vikunja mit den Ausstellungsaufgaben als Karten auf einer Tafel"
     },
-    "alt:todoist:app:vikunja.slides[1].alt": {
+    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "e0b62e15486c",
       "t": "Vikunja mit den Ausstellungsaufgaben als Liste"
     },
-    "alt:todoist:app:vikunja.slides[2].alt": {
+    "alt:todoist:app:vikunja.slides[3].alt": {
       "h": "f0ac7fa97c24",
       "t": "Vikunja mit zehn Ausstellungsaufgaben als Balken auf einer Zeitleiste vom 21. bis 30. Dezember"
-    },
-    "alt:todoist:app:vikunja.slides[3].alt": {
-      "h": "e01ddd65537d",
-      "t": "Vikunja mit den Ausstellungsaufgaben in einer Tabelle"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -321,8 +317,8 @@
       "t": "Kann ich meine Todoist-Projekte und Aufgaben mitbringen?"
     },
     "alt:todoist:compat.body": {
-      "h": "13b492114729",
-      "t": "**Verschieben Sie zuerst ein Projekt und vergleichen Sie es mit dem Original.** Keine der beiden Apps wurde mit einem echten Todoist-Konto getestet.\n\nBei unserem kleinen CSV-Test hat Vikunja bei einer Aufgabe mit Fälligkeit „jeden Freitag“ Datum und Wiederholung ohne Warnung entfernt."
+      "h": "8eceeada0311",
+      "t": "**Verschieben Sie zuerst ein Projekt und vergleichen Sie es mit dem Original.** Keine der beiden Apps wurde mit einem echten Todoist-Konto getestet.\n\nEin CSV-Import in Vikunja kann sowohl das Datum als auch die Wiederholung aus einer Aufgabe mit Fälligkeit „every Friday“ ohne Warnung fallen lassen."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -365,8 +361,8 @@
       "t": "Spalten entscheiden über das Ergebnis"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "81b7699cbc76",
-      "t": "Auf Ihrem eigenen Server ist die Todoist-Option zunächst deaktiviert. Mit Vikunjas eigenen CSV-Spaltenoptionen **kämen Aufgaben ohne Titel und ohne Daten an**."
+      "h": "ffc348d2cc49",
+      "t": "Auf Ihrem eigenen Server startet die Todoist-Option ausgeschaltet. Ordnen Sie bei CSV-Dateien die Spalten selbst zu, oder **Aufgaben können ohne Titel und ohne Daten ankommen**."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -641,8 +637,8 @@
       "t": "Linux App Store, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity öffnete das Projekt in 1,2 Sekunden, verglichen mit 2,8 bei Vikunja.** Das Neuladen dauerte etwa 2 Sekunden in Super Productivity und 2,8 in Vikunja. Sobald das Projekt geöffnet war, dauerten die acht Suchen in beiden Apps insgesamt etwa 1,8 Sekunden. Todoist begrenzt jedes Projekt auf 300 offene Aufgaben, sodass wir es nicht einbeziehen konnten."
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity öffnet und lädt ein großes Projekt spürbar schneller neu als Vikunja.** Ist das Projekt einmal geöffnet, fühlt sich die Suche in beiden gleich schnell an; Todoist begrenzt Projekte auf 300 offene Aufgaben, sodass es in diesen Zeiten nicht enthalten ist."
     },
     "orig:todoist:perf.scope": {
       "h": "d647cce2abdc",
@@ -673,20 +669,32 @@
       "t": "Median aus drei Durchgängen · 26. Dezember 2026"
     },
     "cmp:todoist:trial.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity öffnete das Projekt in 1,2 Sekunden, verglichen mit 2,8 bei Vikunja.** Das Neuladen dauerte etwa 2 Sekunden in Super Productivity und 2,8 in Vikunja. Sobald das Projekt geöffnet war, dauerten die acht Suchen in beiden Apps insgesamt etwa 1,8 Sekunden. Todoist begrenzt jedes Projekt auf 300 offene Aufgaben, sodass wir es nicht einbeziehen konnten."
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity öffnet und lädt ein großes Projekt spürbar schneller neu als Vikunja.** Ist das Projekt einmal geöffnet, fühlt sich die Suche in beiden gleich schnell an; Todoist begrenzt Projekte auf 300 offene Aufgaben, sodass es in diesen Zeiten nicht enthalten ist."
     },
     "cmp:todoist:trial.method": {
       "h": "3b5113428ef2",
       "t": "Wir haben ein Projekt mit 3.000 erfundenen Aufgaben geöffnet und neu geladen und in Headless Chrome auf demselben Mac nach acht davon gesucht, wobei der Vikunja-Server auf diesem Mac lief. Wir verwendeten Super Productivity 20.3.2 und Vikunja 2.9.1. Wir führten drei Durchgänge durch und wechselten ab, welche App zuerst startete. Wir maßen jede Suche vom letzten Tastenanschlag bis zum Erscheinen der richtigen Aufgabe und der Reaktion der Seite. Wir addierten die acht Wartezeiten und rechneten pro Suche eine Zehntelsekunde Toleranz ein, bevor Punkte abgezogen wurden. Vikunja zeigte 50 Aufgaben gleichzeitig an. Super Productivity zeichnete alle 3.000 Zeilen. Wir verwendeten das erste Bild, das unverändert blieb. Zählte man ab dem Zeitpunkt, zu dem die Titel lesbar waren, erhielt Vikunja 59 statt 70 Punkte, immer noch ein C. Diese Zeiten schließen den Start der Apps aus und sagen nichts darüber aus, wie lange ein entfernter Server für eine Antwort brauchen würde."
     },
     "cmp:todoist:trial.gn[Super Productivity]": {
-      "h": "9dfa0ed4353e",
-      "t": "Wir haben ein Projekt mit 3.000 erfundenen Aufgaben geöffnet und neu geladen und in Headless Chrome auf demselben Mac nach acht davon gesucht, wobei der Vikunja-Server auf diesem Mac lief."
+      "h": "786372f98d67",
+      "t": "Zeitlich gemessen an einem Projekt mit 3,000 Aufgaben (Öffnen, Neuladen und Suchen), mit lokal laufendem Server von Vikunja."
     },
     "cmp:todoist:trial.gn[Vikunja]": {
-      "h": "9dfa0ed4353e",
-      "t": "Wir haben ein Projekt mit 3.000 erfundenen Aufgaben geöffnet und neu geladen und in Headless Chrome auf demselben Mac nach acht davon gesucht, wobei der Vikunja-Server auf diesem Mac lief."
+      "h": "786372f98d67",
+      "t": "Zeitlich gemessen an einem Projekt mit 3,000 Aufgaben (Öffnen, Neuladen und Suchen), mit lokal laufendem Server von Vikunja."
+    },
+    "alt:todoist:app:super-productivity.slides[2].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Drei erfundene Aufgaben in der Heute-Ansicht von Super Productivity. Das Öffnen des Detailbereichs für Draft field report setzt dessen Priorität auf High, danach zurück auf None und schließt den Bereich."
+    },
+    "alt:todoist:app:vikunja.slides[4].alt": {
+      "h": "e01ddd65537d",
+      "t": "Vikunja mit den Ausstellungsaufgaben in einer Tabelle"
+    },
+    "alt:todoist:app:super-productivity.slides[0].caption": {
+      "h": "4dae5bf2ee75",
+      "t": "Bei der Skizze des Gartenlayouts sind bisher 1 Minute vergangen, gegenüber einer Schätzung von 30 Minuten."
     }
   }
 }

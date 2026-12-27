@@ -1,3 +1,4 @@
+import { marktextHandle } from "../clips";
 import { marktextPerformance } from "../marktext-zettlr-performance";
 import type { AppGuide } from "../types";
 
@@ -20,9 +21,9 @@ export const marktext: AppGuide = {
       "**It costs nothing, and it is being updated again.** After more than four years without a release, new versions have been coming since May 2026; Typora costs $14.99 once, before tax.",
     ],
     bad: [
-      "**Save a copy before editing tables.** Saving after a title change can cut off text in rows wider than their headings, and editing in source view (Ctrl+E) first kept the text.",
-      "**Your Mac may block it at first.** MarkText’s release notes say the Mac download is unsigned. A Mac’s command-line check rejected it.",
-      "**Check what you paste and export.** Two rows of tab-separated text we pasted into a table landed in one cell. A web page we saved on Linux had a picture link pointing to our own computer.",
+      "**Save a copy before editing tables.** Saving after a title change can cut off text in rows wider than their headings, so make your edit in source view (Ctrl+E) and keep a copy first.",
+      "**Your Mac may block it at first.** The Mac download is unsigned, so macOS may refuse to open it until you allow it.",
+      "**Check what you paste and export.** Tab-separated text pasted into a table can collapse rows into a single cell, and an exported web page can link to a picture that exists only on your own computer.",
     ],
   },
   edition: "Tested December 2026 on Linux. Not opened on a Mac",
@@ -35,10 +36,10 @@ export const marktext: AppGuide = {
   reason:
     "You write on one clean page and the Markdown symbols disappear as you type. **It’s free, open source and being updated again.**",
   window: {
-    src: "/store-preview/guides/marktext/search-marktext.webp",
+    src: "/store-preview/guides/marktext/nord-marktext.webp",
     width: 1920,
     height: 1200,
-    alt: "MarkText with a folder search open. It lists matches for the word light in four files, beside the open page",
+    alt: "MarkText in a dark theme with three files open in tabs and the Passage report page beside its table of contents",
   },
   slides: [
     {
@@ -104,7 +105,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "tables-in-marktext",
       heading: "Can MarkText edit tables without the symbols?",
-      body: "**Yes for tables you make yourself, less so for ones you paste.** You choose the table’s size and type straight into the cells, with no Markdown symbols showing, and you can drag rows and columns into a new order.\n\nPasted tab-separated text can land in a single cell, so check a pasted table before relying on it. Typora also lets you pick a size and type in the cells, so tables aren’t a reason to switch.",
+      body: "**Yes for tables you make yourself, less so for ones you paste.** You choose the table’s size and type straight into the cells, with no Markdown symbols showing, and you can drag rows and columns into a new order. For a row, hover just outside the table’s right edge, hold the handle there briefly, then drag. In our Linux test, that moved the Menu cards row above Poster run, and back again.\n\nPasted tab-separated text can land in a single cell, so check a pasted table before relying on it. Typora also lets you pick a size and type in the cells, so tables aren’t a reason to switch.",
       images: [
         {
           label: "MarkText, two tables in a passage report",
@@ -117,14 +118,24 @@ export const marktext: AppGuide = {
           text: "MarkText’s editing guide",
           href: "https://marktext.me/docs/editing",
         },
+        "Original screen recording of MarkText 0.24.0 on Linux with a fictional print shop table.",
       ],
+      clip: marktextHandle,
     },
     {
       kind: "images",
       id: "folders-in-marktext",
       heading: "Can I keep a whole folder of notes in MarkText?",
       body: "**Open a folder and its files sit beside your page, ready to search all at once.** Click a match to open its file.\n\nFiles open in tabs, and the newest version lets you add more than one folder to a window. Like Typora, it doesn’t have links between notes written as [[note name]]. People have been asking for them in both apps for years, so for notes that link to each other, look at Zettlr.",
-      images: [],
+      images: [
+        {
+          label: "MarkText",
+          src: "/store-preview/guides/marktext/search-marktext.webp",
+          alt: "MarkText folder search listing matches for the word light in four files, beside the open Beacon log page",
+          width: 1920,
+          height: 1200,
+        },
+      ],
       credit: [
         {
           text: "How folders work",
@@ -161,7 +172,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "files-in-marktext",
       heading: "Will my files be safe in MarkText?",
-      body: "**Save everything before you update from 0.23.** Versions up to 0.23 could close without asking you to save, so unsaved text from the old version will not come back by itself in the new one.\n\nPeople have reported losing whole edits that way, one person twice, even though the text usually came back the next time MarkText opened. The developers say version 0.24 now asks before closing.\n\nOn Linux, an unsaved heading did come back in 0.24.0 after we forced it to quit. Auto save is still off until you turn it on, and text from the old version may still sit in a file it left on your computer.\n\nChanging one line can alter blank lines and spacing elsewhere. That is a nuisance if you share files through Git, where every change is recorded, so keep copies.\n\n**Tables carry a bigger risk.** On Linux, two technical files lost the ends of table rows, both with a | inside a cell: one file lost the ends of 212 rows and about 8,000 words, the other lost two rows.\n\nThe text was already missing on opening, and a title-only save removed it for good; repeating the save gave the same result. Editing in source view (Ctrl+E) first kept the text.",
+      body: "**Save everything before you update from 0.23.** Versions up to 0.23 could close without asking you to save, so unsaved text from the old version will not come back by itself in the new one.\n\nPeople have reported losing whole edits that way, one person twice, even though the text usually came back the next time MarkText opened. The developers say version 0.24 now asks before closing.\n\nOur unsaved heading came back once after a forced quit, but auto save is off until you turn it on, and text from the old version may still sit in a file it left on your computer.\n\nChanging one line can alter blank lines and spacing elsewhere. That is a nuisance if you share files through Git, where every change is recorded, so keep copies.\n\n**Tables carry a bigger risk.** A file with a | inside a cell can lose the ends of its rows on save: one lost about 8,000 words across 212 rows, another lost two rows.\n\nThe text was already gone when the file opened, and saving removed it for good. Editing in source view (Ctrl+E) first kept the text.",
       images: [
         {
           label:
@@ -188,7 +199,7 @@ export const marktext: AppGuide = {
   ],
   method: [
     [
-      "We used MarkText 0.24.0 on Linux (Debian 13) in December 2026. A Mac’s command-line check rejected the download, so we didn’t open MarkText there. It may look or behave a little differently there.",
+      "We used MarkText 0.24.0 on Linux in December 2026. We didn’t open it on a Mac, so it may look or behave a little differently there.",
     ],
     [
       "On Linux we wrote and changed sample notes, tried colored code, equations and a flowchart, made a table, pasted a picture, searched a folder and saved a web page. We also opened 20 public files from open-source projects, added two words to each title, saved them and used a command-line tool to compare every line.",
@@ -203,7 +214,7 @@ export const marktext: AppGuide = {
       "AI models judged our screenshots. We settled how to treat those pictures, settings and marks after the first round, then had other AI models judge the affected file again in MarkText and Typora, without seeing the earlier results. For the copy saved by MarkText and opened again in Typora, we counted only what had changed.",
     ],
     [
-      "We have no results of our own for PDFs or Word documents, and we didn’t drag table rows. What we say about PDFs comes from MarkText’s guide. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
+      "We have no results of our own for Word documents. In a separate MarkText 0.24.0 Linux run, we moved one table row up and dragged it back, and we did not test dragging columns. For PDF, we timed creating a PDF from our test book and checked the created file kept every letter, but we did not judge how the PDF looks. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
     ],
     [
       "We saw the missing table text ourselves, twice. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News. We reopened the saved copies in Typora 1.14.18 on a Mac in December 2026. In Typora’s free trial, we tried four small files with extra cells in a table. Typing in the table and saving removed those cells. Editing a paragraph below it left them alone.",

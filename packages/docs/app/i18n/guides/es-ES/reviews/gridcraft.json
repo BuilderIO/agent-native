@@ -101,12 +101,12 @@
       "t": "XLOOKUP encuentra el precio de $95 de un brazo para monitor en GridCraft para Mac."
     },
     "rev:gridcraft:perf": {
-      "h": "3b7812ace01b",
-      "t": "**GridCraft ordenó un libro grande en menos de tres segundos, mientras que Excel tardó casi diez.** Excel respondió más rápido al cambiar una tarifa, filtrar una lista, actualizar una tabla dinámica o guardar el archivo."
+      "h": "f64aeca9bfe2",
+      "t": "**GridCraft fue más rápida en ordenaciones grandes.** Excel fue más rápida al recalcular después de un cambio de tasa, filtrar la lista, actualizar una PivotTable y guardar el libro."
     },
     "rev:gridcraft:method[0][0]": {
-      "h": "576c42297c54",
-      "t": "Editamos y guardamos 20 libros en el editor web de GridCraft. Los 20 conservaron nuestra edición, 11 parecían correctos al volver a Excel y seis parecían correctos en ambas aplicaciones. En una comprobación separada en un Mac, agrupamos manualmente 180 ventas por mes. La tabla dinámica coincidió con el total de Excel de $147,567. Al reabrirla en Excel, conservó las cifras pero perdió los signos de dólar."
+      "h": "3731d9f9c021",
+      "t": "Editamos y guardamos 20 libros en el editor web de GridCraft. Los 20 conservaron nuestra edición, 11 se veían bien al volver a Excel y seis se veían bien en ambas apps. En una comprobación distinta en un Mac, agrupamos manualmente 180 ventas por mes después de que GridCraft sumara primero las fechas como cantidades. La PivotTable coincidió con el total de Excel de $147,567. Al volver a abrirla en Excel, conservó las cifras, pero perdió los signos de dólar."
     },
     "rev:gridcraft:method[1][0]": {
       "h": "e88c776dff37",
@@ -173,16 +173,16 @@
       "t": "6 de 20 sin cambios"
     },
     "rev:gridcraft:compat.table.row[0].c[1]": {
-      "h": "9eaca521e9fd",
-      "t": "Los 20 libros conservaron nuestra edición. Once parecían correctos al volver a Excel, pero **solo seis parecían correctos en ambas aplicaciones**."
+      "h": "4e3706b5f00a",
+      "t": "**Una edición puede sobrevivir aunque cambie el diseño.** Los 20 conservaron la edición, pero solo 11 se veían bien en Excel y seis en ambas apps."
     },
     "rev:gridcraft:compat.table.row[1].c[0]": {
       "h": "d2975b6a34a9",
       "t": "Depende del formato del archivo"
     },
     "rev:gridcraft:compat.table.row[1].c[1]": {
-      "h": "42ad092ad188",
-      "t": "Guardar nuestra calculadora como .xlsx **eliminó sus macros**. Conserva el archivo .xlsm original aunque solo cambies una celda."
+      "h": "22bb658a1958",
+      "t": "**Conserva el archivo .xlsm original.** Guardar como .xlsx puede eliminar sus macros aunque cambies una sola celda."
     },
     "rev:gridcraft:compat.table.row[2].c[0]": {
       "h": "578e75647774",
@@ -269,16 +269,16 @@
       "t": "propias."
     },
     "rev:gridcraft:story:macros.b[1].t[0]": {
-      "h": "e65810c61d82",
-      "t": "Al guardar nuestra calculadora aquí, se creó una copia "
+      "h": "22a3e6435026",
+      "t": "Conserva el archivo .xlsm original. Guardar nuestra calculadora como "
     },
     "rev:gridcraft:story:macros.b[1].t[1]": {
       "h": "5103585525ce",
       "t": ".xlsx"
     },
     "rev:gridcraft:story:macros.b[1].t[2]": {
-      "h": "14cc392c2309",
-      "t": "sin sus macros. Conserva el archivo .xlsm original."
+      "h": "e140c191f6e6",
+      "t": " eliminó sus macros."
     },
     "rev:gridcraft:story:macros.b[2].t[0]": {
       "h": "204ecb577b2a",
@@ -289,12 +289,12 @@
       "t": "¿Puede GridCraft crear tablas dinámicas?"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "34e5bf809a73",
-      "t": "**Sí, pero puede que necesites agrupar las fechas a mano.** Nuestros totales mensuales de ventas coincidieron con los de Excel una vez que lo hicimos."
+      "h": "62e36c6c0280",
+      "t": "**Sí, pero comprueba cómo GridCraft agrupa las fechas.** Puede sumarlas como cantidades en lugar de agrupar las ventas por mes."
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "aef5c858f6b4",
-      "t": "Excel agrupó automáticamente las ventas por mes. GridCraft primero añadió las fechas como si fueran importes."
+      "h": "6275b74c7a81",
+      "t": "Excel agrupó las fechas automáticamente. Agruparlas por mes en GridCraft nos dio los mismos totales en Mac."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "76788e3c708f",
@@ -341,8 +341,8 @@
       "t": ". No puedes añadir segmentaciones de datos ni elementos calculados a una tabla dinámica, ni filtrarla por valor."
     },
     "rev:gridcraft:story:pivottables.b[6].t[0]": {
-      "h": "79990ee170ae",
-      "t": "**Comprueba los totales y el formato al volver a Excel.** Los totales eran correctos, pero los signos de dólar habían desaparecido."
+      "h": "9c6a487b89a1",
+      "t": "**Comprueba el formato de moneda al volver a Excel.** Nuestra PivotTable conservó los totales, pero perdió los signos de dólar."
     },
     "rev:gridcraft:story:pivottables.b[7].t[0]": {
       "h": "c5388903b2b6",
@@ -405,24 +405,24 @@
       "t": "."
     },
     "rev:gridcraft:story:big-files.b[1].t[0]": {
-      "h": "9f227da0a974",
-      "t": "El tamaño del archivo por sí solo no indica si se abrirá. Una persona abrió una hoja con "
+      "h": "1f4469c1dbf9",
+      "t": "**Una hoja grande puede impedir que se abra todo el libro.** Una persona abrió una hoja con "
     },
     "rev:gridcraft:story:big-files.b[1].t[1]": {
       "h": "be7fa91a1e40",
       "t": "8.4 millones de celdas rellenadas"
     },
     "rev:gridcraft:story:big-files.b[1].t[2]": {
-      "h": "3333acb86904",
-      "t": ", mientras que un libro de 74 MB alcanzó el "
+      "h": "0d1319a64baa",
+      "t": ", pero otro libro alcanzó el "
     },
     "rev:gridcraft:story:big-files.b[1].t[3]": {
       "h": "40caef2f118c",
       "t": "límite de tamaño"
     },
     "rev:gridcraft:story:big-files.b[1].t[4]": {
-      "h": "7d77f961fea8",
-      "t": " porque una hoja superó los 512 MB al descomprimirse."
+      "h": "a115bace35d5",
+      "t": " cuando una sola hoja superó los 512 MB."
     },
     "rev:gridcraft:qa[0][0]": {
       "h": "ec4a5d53748f",

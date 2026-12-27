@@ -20,6 +20,8 @@ export const firstPartyNames = {
   clips: "Agent-Native Clips",
 } as const;
 
+export const meetilyName = "Meetily Community";
+
 export const apps: App[] = [
   {
     id: "opendesign",
@@ -59,6 +61,15 @@ export const apps: App[] = [
     url: "",
     version: "3.9.1",
     icon: "hex.svg",
+  },
+  {
+    id: "meetily",
+    name: meetilyName,
+    category: "Audio",
+    source: "https://github.com/Zackriya-Solutions/meetily",
+    url: "",
+    version: "0.5.1",
+    icon: "meetily.png",
   },
   {
     id: "audacity",
@@ -1002,6 +1013,18 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
       height: 1472,
     },
   ],
+  meetily: [
+    {
+      src: "/store-preview/guides/granola/meetily-summary.webp",
+      width: 2000,
+      height: 1250,
+    },
+    {
+      src: "/store-preview/guides/granola/meetily-recording.webp",
+      width: 2000,
+      height: 1250,
+    },
+  ],
   audacity: [
     {
       src: "/store-preview/guides/audacity/main-audacity.webp?v=f310e5045c90",
@@ -1172,6 +1195,7 @@ export const appGroups = [
       "opendaw",
       "musescore",
       "hex",
+      "meetily",
       "helio",
       "audacity",
       "hyperframes",

@@ -169,12 +169,8 @@
       "t": "按小時計費時，它好用嗎？"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "293e3eec09a2",
-      "t": "**是的，這正是它勝過 Todoist 的地方。** 計時器是內建功能，因此待辦事項和工時都集中在同一處。"
-    },
-    "rev:super-productivity:story:track-time.b[1].t[0]": {
-      "h": "db2d559b21cb",
-      "t": "在 Todoist 中，您需要安裝 Toggl Track 瀏覽器擴充功能並建立帳戶，而且只能在 Todoist 網頁版使用。"
+      "h": "f61bab4e4d68",
+      "t": "**是的，這正是它勝過 Todoist 的地方。** 計時器是內建功能，因此任務和工時都集中在同一處。在網頁版應用程式中，我們的測試任務顯示已花 1m，預估為 30m，而 Working today 也顯示 1m。"
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -441,8 +437,8 @@
       "t": "每款應用程式都能為任務設定優先級。Todoist 有四個級別，Super Productivity 則有 High、Medium 和 Low。"
     },
     "rev:super-productivity:perf": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity 開啟專案花了 1.2 秒，Vikunja 則為 2.8 秒。** 重新載入在 Super Productivity 約花費 2 秒，Vikunja 為 2.8 秒。專案開啟後，八次搜尋在兩款應用程式中總計都大約花了 1.8 秒。Todoist 每個專案限制最多 300 個未完成任務，因此我們無法將其納入測試。"
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity 開啟和重新載入一個大型專案，明顯快於 Vikunja。** 專案開啟後，兩款搜尋感覺同樣快；Todoist 將專案上限設為 300 個開啟中的工作，因此不在這些計時中。"
     },
     "orig:todoist:perf.summary": {
       "h": "d2a9df8ac372",
@@ -495,6 +491,18 @@
     "hl:super-productivity[3].source": {
       "h": "f8d8d3ab1734",
       "t": "Linux app store, 2026"
+    },
+    "rev:super-productivity:story:track-time.b[2].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "在 Todoist 中，您需要安裝 Toggl Track 瀏覽器擴充功能並建立帳戶，而且只能在 Todoist 網頁版使用。"
+    },
+    "rev:super-productivity:story:track-time.b[1].img[0].alt": {
+      "h": "1363c0a1559b",
+      "t": "Super Productivity 網頁版中的 Today 畫面：計時器正在為「Sketch the garden layout」計時，顯示已花 1m，預估為 30m，而標題列中的 Working today 顯示為 1m"
+    },
+    "rev:super-productivity:story:track-time.credit[0]": {
+      "h": "702cd22f85b1",
+      "t": "Super Productivity 20.4.0WB 網頁版應用程式，在 Linux 上測試，日期為 2026 年 12 月 27 日。這是 Today 畫面上方的原生裁切畫面。離線開啟 Settings 時，裁切畫面下方出現 NG0750 錯誤，因此未顯示 Focus mode 和 Schedule。"
     }
   }
 }

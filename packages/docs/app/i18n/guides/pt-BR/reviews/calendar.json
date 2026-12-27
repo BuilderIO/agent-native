@@ -29,8 +29,8 @@
       "t": "Ao conectar sua conta do Google, você dá ao aplicativo acesso à sua agenda. Se ela for de uma empresa ou escola, consulte a organização antes, pois ela pode bloquear aplicativos externos e ter regras sobre quem pode ver suas reuniões."
     },
     "rev:calendar:snag": {
-      "h": "ef15446f1859",
-      "t": "Se sua semana inclui reuniões recorrentes, deixe o Google Calendar à mão. O Agent-Native Calendar rejeitou todos os arquivos de exemplo com eventos recorrentes e nos direcionou ao Google Calendar."
+      "h": "a066593aaf8e",
+      "t": "Se sua semana inclui reuniões recorrentes, mantenha o Google Agenda à mão. O Agent-Native Calendar **rejeita arquivos de agenda com eventos repetidos** e direciona você ao Google Agenda."
     },
     "rev:calendar:comparison": {
       "h": "5697d03daef4",
@@ -81,8 +81,8 @@
       "t": "Uma semana de trabalho no Agent-Native Calendar, com três blocos de foco sugeridos na parte inferior"
     },
     "rev:calendar:method[0][0]": {
-      "h": "813d00745ec4",
-      "t": "Nossas descrições do Agent-Native Calendar vêm da página do app, das imagens publicadas e do código do modelo de código aberto, com exceção de um teste de importação de seis arquivos de calendário (quatro com eventos recorrentes foram rejeitados e dois sem eventos recorrentes foram aceitos). Não testamos ao vivo a página de agendamento, a sincronização de volta, os feeds externos nem os mods."
+      "h": "0714a37aa031",
+      "t": "Nossas descrições do Agent-Native Calendar vêm de sua listagem, imagens publicadas e código do modelo de código aberto, além de testes com seis arquivos de agenda (quatro com eventos repetidos rejeitados, dois sem eventos repetidos aceitos) e 12 arquivos ICS distintos pelo leitor de Importação (quatro do Mozilla, oito da biblioteca icalendar; três duplicatas exatas contadas uma vez; 21 eventos mantiveram seus títulos; salvar em uma conta não foi testado). Não testamos sua página de agendamento, sincronização de volta, feeds externos ou mods ao vivo."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -139,10 +139,6 @@
     "rev:calendar:story:focus-time.body": {
       "h": "1d88f3465839",
       "t": "**É mais fácil encontrar uma hora e meia livre do que mantê-la assim.** O mod opcional Focus Blocks foi criado para sugerir intervalos de 90 minutos na sua semana.\n\nNão o testamos nem confirmamos se o Agent-Native Calendar pode recusar convites por você. O horário de foco do Google pode fazer isso em contas elegíveis de trabalho e escola."
-    },
-    "rev:calendar:story:focus-time.img[0].alt": {
-      "h": "f00538e19e98",
-      "t": "Uma semana de trabalho no Agent-Native Calendar, com três blocos de foco sugeridos na parte inferior"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -353,16 +349,16 @@
       "t": "2 de 2 arquivos de amostra"
     },
     "rev:calendar:compat.table.row[2].c[1]": {
-      "h": "4ec0cb9a23a9",
-      "t": "Os dois arquivos de amostra com eventos únicos foram importados sem erros no nosso teste."
+      "h": "901a18e0e520",
+      "t": "Arquivos .ics de evento único podem ser importados sem problemas."
     },
     "rev:calendar:compat.table.row[3].c[0]": {
       "h": "ec3692fd396c",
       "t": "0 de 4 arquivos de amostra"
     },
     "rev:calendar:compat.table.row[3].c[1]": {
-      "h": "e6a6fe43754d",
-      "t": "O Agent-Native Calendar **rejeitou todos os arquivos de amostra com eventos recorrentes** e nos orientou a importá-los pelo Google Calendar."
+      "h": "962b3f9e3e5d",
+      "t": "O Agent-Native Calendar **rejeita arquivos com eventos repetidos** e direciona você a importá-los no Google Agenda."
     },
     "rev:calendar:story:shortcuts-and-booking-links.heading": {
       "h": "f68ee15ec914",

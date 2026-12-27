@@ -109,8 +109,8 @@
       "t": "Janela de exportação do drawDB para um esquema fictício de porto."
     },
     "rev:drawdb:perf": {
-      "h": "00eb61796ce8",
-      "t": "Para um diagrama grande que você consulta com frequência, **drawDB nos permitiu voltar ao trabalho mais rápido depois de reabri-lo ou reorganizar as tabelas.** ChartDB foi mais rápido após importar o arquivo SQL, levando cerca de 10 segundos, contra 32 do drawDB.\n\nNo drawDB, o diagrama apareceu em até dois segundos todas as vezes, mas depois a página parou de responder por um tempo. Nossos tempos incluem essa espera.\n\nDiagramas menores podem se comportar de outra forma. Não cronometramos o dbdiagram.io."
+      "h": "1a57a9a85278",
+      "t": "Para um diagrama grande que você revisita com frequência, **o drawDB nos colocou de volta ao trabalho mais cedo ao reabrir o diagrama ou ao reorganizar tabelas.** O ChartDB foi mais rápido só depois de importar o arquivo SQL.\n\nNo drawDB o diagrama aparece rápido, e então a página congela por um tempo. Nossos tempos incluem essa espera.\n\nDiagramas menores podem se comportar de outro jeito. Não cronometramos o dbdiagram.io."
     },
     "rev:drawdb:method[0][0]": {
       "h": "7b8fafd1174b",
@@ -213,8 +213,8 @@
       "t": "É mais fácil usar o drawDB com o mouse ou com código?"
     },
     "rev:drawdb:story:type-or-click.b[0].t[0]": {
-      "h": "b30284d6a60d",
-      "t": "**Digite uma tabela uma vez em DBML e ela aparece no diagrama.** No editor web, digitamos uma tabela de tripulação e a conectamos à tabela de voos."
+      "h": "994e528009cb",
+      "t": "**Digite uma tabela uma vez em DBML e ela aparece no diagrama.** Links entre tabelas atualizam enquanto você digita."
     },
     "rev:drawdb:story:type-or-click.b[1].img[0].alt": {
       "h": "6457c821296b",
@@ -225,8 +225,8 @@
       "t": "O drawDB preserva a estrutura do meu banco de dados?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "637ef3fdfcfe",
-      "t": "**Confira se há visualizações ausentes após a importação.** As duas tabelas foram importadas do nosso arquivo PostgreSQL, mas a visualização, uma consulta salva, estava faltando. Um usuário do SQLite relatou o mesmo problema."
+      "h": "2f2680f41055",
+      "t": "**Procure views faltando depois da importação.** As tabelas podem vir, enquanto a view, uma consulta salva, falta. Um usuário SQLite relatou o mesmo problema."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "71411677e724",
@@ -249,8 +249,8 @@
       "t": "Posso confiar nos valores padrão das colunas importadas?"
     },
     "rev:drawdb:story:empty-default.b[0].t[0]": {
-      "h": "557544e987e1",
-      "t": "**Até uma importação que abre pode perder o valor padrão de uma coluna.** Na nossa tabela de livros, a coluna de notas perdeu a string vazia, enquanto um valor padrão com texto foi preservado."
+      "h": "5031f1fad721",
+      "t": "**Até uma importação que abre pode perder o valor padrão de uma coluna.** Um padrão de string vazia pode se perder enquanto um padrão de texto sobrevive."
     },
     "rev:drawdb:story:empty-default.b[1].t[0]": {
       "h": "6233c7b4cb60",

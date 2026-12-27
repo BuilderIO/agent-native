@@ -73,20 +73,20 @@
       "t": "**Il est gratuit et reçoit de nouveau des mises à jour.** Après plus de quatre ans sans nouvelle version, les mises à jour ont repris en mai 2026. Typora coûte $14.99 en paiement unique, hors taxes."
     },
     "rev:marktext:v.bad[0]": {
-      "h": "87dc70cf2be1",
-      "t": "**Enregistrez une copie avant de modifier des tableaux.** Après un changement de titre, l’enregistrement peut tronquer le texte des lignes plus larges que leurs en-têtes. Le texte est resté intact lorsque nous avons d’abord modifié le tableau en mode source (Ctrl+E)."
+      "h": "79a83cf41490",
+      "t": "**Enregistrez une copie avant de modifier des tableaux.** Enregistrer après un changement de titre peut tronquer le texte dans les lignes plus larges que leurs titres, faites donc votre modification en vue source (Ctrl+E) et gardez d'abord une copie."
     },
     "rev:marktext:v.bad[1]": {
-      "h": "80e41891d176",
-      "t": "**Votre Mac peut le bloquer au début.** Les notes de version de MarkText indiquent que le téléchargement Mac n’est pas signé. La vérification en ligne de commande d’un Mac l’a rejeté."
+      "h": "01e297bcdee4",
+      "t": "**Votre Mac peut le bloquer au départ.** Le téléchargement Mac n'est pas signé, macOS peut donc refuser de l'ouvrir avant votre autorisation."
     },
     "rev:marktext:v.bad[2]": {
-      "h": "c4c0264ef740",
-      "t": "**Vérifiez ce que vous collez et exportez.** Deux lignes de texte séparé par des tabulations, collées dans un tableau, se sont retrouvées dans une seule cellule. Une page web enregistrée sous Linux contenait un lien d’image pointant vers notre propre ordinateur."
+      "h": "bf93bacd9ddf",
+      "t": "**Vérifiez ce que vous collez et exportez.** Un texte séparé par des tabulations collé dans un tableau peut réduire des lignes en une seule cellule, et une page web exportée peut pointer vers une image qui n'existe que sur votre propre ordinateur."
     },
     "rev:marktext:win.alt": {
-      "h": "163160b985a6",
-      "t": "MarkText avec une recherche dans un dossier ouverte. Les résultats du mot light apparaissent dans quatre fichiers, à côté de la page ouverte"
+      "h": "47c83d55badd",
+      "t": "MarkText avec un thème sombre, trois fichiers ouverts dans des onglets et la page Passage report à côté de sa table des matières"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",
@@ -97,8 +97,8 @@
       "t": "**MarkText a exporté le livre en HTML en moins d’une demi-seconde et en PDF en environ 1.8 seconde, mais la suppression de tout le livre suivie de l’enregistrement a pris environ 3.6 secondes.** Zettlr a mis environ 4.6 secondes pour le HTML et 5.7 pour le PDF, et a supprimé le texte puis enregistré en environ 0.3 seconde. Nous avons chronométré les deux applications sous Linux ; Typora ne faisait pas partie de ce test."
     },
     "rev:marktext:method[0][0]": {
-      "h": "dd0593447d19",
-      "t": "Nous avons utilisé MarkText 0.24.0 sous Linux (Debian 13) en décembre 2026. La vérification en ligne de commande d’un Mac a rejeté le téléchargement ; nous n’avons donc pas ouvert MarkText sur cet ordinateur. L’application peut y avoir une apparence ou un comportement légèrement différents."
+      "h": "35e6f662e7d5",
+      "t": "Nous avons utilisé MarkText 0.24.0 sous Linux en décembre 2026. Nous ne l'avons pas ouvert sur un Mac, il peut donc y sembler ou s'y comporter légèrement différemment."
     },
     "rev:marktext:method[1][0]": {
       "h": "5cefc69e86e4",
@@ -117,8 +117,8 @@
       "t": "Des modèles d’IA ont évalué nos captures d’écran. Après le premier tour, nous avons décidé comment traiter ces images, paramètres et balises, puis d’autres modèles d’IA ont réévalué le fichier concerné dans MarkText et Typora, sans voir les résultats précédents. Pour la copie enregistrée par MarkText puis rouverte dans Typora, nous n’avons compté que les changements."
     },
     "rev:marktext:method[5][0]": {
-      "h": "916c8784e192",
-      "t": "Nous n’avons pas de résultats de test concernant les PDF ou les documents Word et nous n’avons pas fait glisser de lignes de tableau. Nos informations sur les PDF viennent du guide de MarkText. Le correcteur orthographique n’a signalé aucune de nos deux fautes, et nous n’avons pas pu en déterminer la raison. Essayez-le sur votre ordinateur avant de vous y fier."
+      "h": "587976810b19",
+      "t": "Nous n’avons aucun résultat qui nous soit propre pour les documents Word. Dans un autre test MarkText 0.24.0 sous Linux, nous avons déplacé une ligne de tableau vers le haut puis l’avons ramenée par glisser-déposer, et nous n’avons pas testé le déplacement des colonnes. Pour le PDF, nous avons chronométré la création d’un PDF à partir de notre livre de test et vérifié que le fichier créé conservait chaque lettre, mais nous n’avons pas jugé l’apparence du PDF. Le correcteur orthographique n’a signalé aucune de nos deux fautes, et nous n’avons pas pu en découvrir la raison, alors essayez-le sur votre propre ordinateur avant de vous y fier."
     },
     "rev:marktext:method[6][0]": {
       "h": "bd7ed6060681",
@@ -181,8 +181,8 @@
       "t": "MarkText permet-il de modifier des tableaux sans afficher les symboles ?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
-      "h": "8595e2ddfafc",
-      "t": "**Oui pour les tableaux que vous créez vous-même, moins pour ceux que vous collez.** Vous choisissez la taille du tableau et saisissez directement le texte dans les cellules, sans afficher de symboles Markdown. Vous pouvez aussi réorganiser les lignes et les colonnes par glisser-déposer.\n\nLe texte collé avec des tabulations peut se retrouver dans une seule cellule. Vérifiez donc tout tableau collé avant de vous y fier. Typora permet aussi de choisir une taille et de saisir le texte dans les cellules. Les tableaux ne sont donc pas une raison de changer d’application."
+      "h": "43af9f52d113",
+      "t": "**Oui pour les tableaux que vous créez vous-même, moins pour ceux que vous collez.** Vous choisissez la taille et le type du tableau directement dans les cellules, sans afficher de symboles Markdown, et vous pouvez glisser les lignes et les colonnes pour les réordonner. Pour une ligne, survolez juste à l’extérieur du bord droit du tableau, maintenez brièvement la poignée à cet endroit, puis faites glisser. Dans notre test sous Linux, cela a déplacé la ligne Menu cards au-dessus de Poster run, puis l’a ramenée à sa place.\n\nUn texte collé séparé par des tabulations peut arriver dans une seule cellule, alors vérifiez un tableau collé avant de vous y fier. Typora vous permet aussi de choisir une taille et un type dans les cellules, donc les tableaux ne sont pas une raison de changer d’application."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
       "h": "4370243a0f26",
@@ -233,8 +233,8 @@
       "t": "Mes fichiers seront-ils en sécurité dans MarkText ?"
     },
     "rev:marktext:story:files-in-marktext.body": {
-      "h": "be4255b16c17",
-      "t": "**Enregistrez tout avant de passer à la version 0.23.** Les versions jusqu’à 0.23 pouvaient se fermer sans vous demander d’enregistrer. Le texte non enregistré dans l’ancienne version ne réapparaîtra donc pas automatiquement dans la nouvelle.\n\nDes utilisateurs ont signalé avoir ainsi perdu des modifications entières, l’un d’eux deux fois, même si le texte réapparaissait généralement au prochain lancement de MarkText. Les développeurs indiquent que la version 0.24 demande désormais confirmation avant la fermeture.\n\nSous Linux, un titre non enregistré est bien réapparu dans la version 0.24.0 après que nous l’avons forcée à quitter. L’enregistrement automatique reste désactivé tant que vous ne l’activez pas, et le texte de l’ancienne version peut encore se trouver dans un fichier laissé sur votre ordinateur.\n\nModifier une ligne peut changer les lignes vides et l’espacement ailleurs. C’est gênant si vous partagez des fichiers avec Git, qui enregistre chaque modification. Gardez donc des copies.\n\n**Les tableaux présentent un risque plus important.** Sous Linux, deux fichiers techniques ont perdu la fin de certaines lignes de tableau. Dans les deux cas, une cellule contenait un | : un fichier a perdu la fin de 212 lignes et environ 8,000 mots, l’autre a perdu deux lignes.\n\nLe texte avait déjà disparu à l’ouverture, et l’enregistrement d’une modification portant uniquement sur le titre l’a supprimé définitivement. Répéter l’enregistrement a donné le même résultat. Le texte a été conservé en passant d’abord en mode source (Ctrl+E)."
+      "h": "e33b9d28df65",
+      "t": "**Enregistrez tout avant de mettre à jour depuis 0.23.** Les versions jusqu'à 0.23 pouvaient se fermer sans demander d'enregistrement, le texte non enregistré de l'ancienne version ne reviendra donc pas tout seul dans la nouvelle.\n\nDes personnes ont signalé avoir perdu des montages entiers ainsi, une personne deux fois, même si le texte revenait habituellement à la prochaine ouverture de MarkText. Les développeurs disent que la version 0.24 demande désormais avant de fermer.\n\nNotre titre non enregistré est revenu une fois après un arrêt forcé, mais l'enregistrement automatique est désactivé avant votre activation, et du texte de l'ancienne version peut toujours se trouver dans un fichier laissé sur votre ordinateur.\n\nChanger une ligne peut modifier les lignes vides et l'espacement ailleurs. C'est gênant si vous partagez des fichiers via Git, où chaque changement est consigné, gardez donc des copies.\n\n**Les tableaux portent un risque plus grand.** Un fichier avec un | à l'intérieur d'une cellule peut perdre les fins de ses lignes à l'enregistrement : l'un a perdu environ 8,000 mots sur 212 lignes, un autre a perdu deux lignes.\n\nLe texte avait déjà disparu à l'ouverture du fichier, et l'enregistrement l'a supprimé définitivement. Modifier d'abord en vue source (Ctrl+E) a conservé le texte."
     },
     "rev:marktext:story:files-in-marktext.img[0].alt": {
       "h": "65f53d617b08",
@@ -487,6 +487,18 @@
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "Comment nous avons chronométré, et chaque série"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "Enregistrement d'écran original de MarkText 0.24.0 sur Linux avec un tableau d'une imprimerie fictive."
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "Dans MarkText, la poignée du bord droit déplace Menu cards au-dessus de Poster run et les remet en place, Bluefin Cafe et 120 impressions suivant la ligne."
+    },
+    "rev:marktext:story:folders-in-marktext.img[0].alt": {
+      "h": "29263ef0b13e",
+      "t": "MarkText avec une recherche dans un dossier ouverte. Les résultats du mot light apparaissent dans quatre fichiers, à côté de la page ouverte Beacon log"
     }
   }
 }

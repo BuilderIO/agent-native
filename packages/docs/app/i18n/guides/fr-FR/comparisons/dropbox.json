@@ -517,8 +517,8 @@
       "t": "Dropbox, restauration d’un fichier supprimé"
     },
     "orig:dropbox:perf.summary": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing a transféré 400 petits fichiers vers le deuxième dossier en environ 12 secondes, contre 44 secondes pour Nextcloud. L’ajout d’un fichier de 1 GiB a pris environ 16 secondes avec Syncthing et 42 avec Nextcloud.\n\nLa modification de seulement 8 MiB au milieu de ce fichier a pris presque autant de temps que l’envoi du fichier entier. Nous avons attendu 16 secondes avec Syncthing et 41 avec Nextcloud."
+      "h": "b371377cac72",
+      "t": "Syncthing a déplacé 400 petits fichiers vers un second dossier bien plus vite que Nextcloud, et un fichier de 1 GiB est arrivé en bien moins de la moitié du temps. Modifier une petite partie de ce fichier a pris presque aussi longtemps que tout envoyer dans les deux cas, donc les petites modifications ne vous font pas gagner beaucoup de temps."
     },
     "orig:dropbox:perf.scope": {
       "h": "b2dbdd7905a0",
@@ -689,8 +689,8 @@
       "t": "Temps médian jusqu’à ce que le deuxième dossier contienne une copie complète, cinq essais · 26 décembre 2026"
     },
     "cmp:dropbox:trial.summary": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing a transféré 400 petits fichiers vers le deuxième dossier en environ 12 secondes, contre 44 secondes pour Nextcloud. L’ajout d’un fichier de 1 GiB a pris environ 16 secondes avec Syncthing et 42 avec Nextcloud.\n\nLa modification de seulement 8 MiB au milieu de ce fichier a pris presque autant de temps que l’envoi du fichier entier. Nous avons attendu 16 secondes avec Syncthing et 41 avec Nextcloud."
+      "h": "b371377cac72",
+      "t": "Syncthing a déplacé 400 petits fichiers vers un second dossier bien plus vite que Nextcloud, et un fichier de 1 GiB est arrivé en bien moins de la moitié du temps. Modifier une petite partie de ce fichier a pris presque aussi longtemps que tout envoyer dans les deux cas, donc les petites modifications ne vous font pas gagner beaucoup de temps."
     },
     "cmp:dropbox:trial.method": {
       "h": "f0a38ff4d01b",

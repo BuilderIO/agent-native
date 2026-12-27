@@ -127,8 +127,8 @@ export const onenoteAlternatives: AlternativesGuide = {
           "**You choose where to keep the folder.** Keep it on one computer or sync through Dropbox or iCloud without a NoteCraft account.",
         ],
         bad: [
-          "**Handwriting can land in the wrong place.** Underlines and highlights appeared about two lines above their words in the notebook we opened.",
-          "**Don’t rely on export for your only backup.** In Agent-Native, the File menu froze and we couldn’t export a notebook.",
+          "**Handwriting can land in the wrong place.** Underlines and highlights can sit about two lines above their words.",
+          "**Don’t rely on export for your only backup.** Export failed and the File menu froze when we tried, so keep another copy.",
           "**Keep a backup.** NoteCraft’s makers call it an early version. If you share a notebook, take turns editing because NoteCraft can’t merge changes.",
           "**Keep the OneNote originals.** We found a way to import OneNote sections, but no way to send an editable notebook back.",
         ],

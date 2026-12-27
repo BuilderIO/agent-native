@@ -97,8 +97,8 @@
       "t": "MailCraft 日曆中一週的虛構會議"
     },
     "rev:mailcraft:perf": {
-      "h": "37bb48823a12",
-      "t": "**在包含 100,000 封郵件的資料夾中，MailCraft 桌面應用程式完成三項工作都比較快。**依寄件者排序花了半秒，Thunderbird 則約需 2.6 秒。尋找某位寄件者的郵件花了 0.3 秒，Thunderbird 則約需 2.7 秒。\n\nThunderbird 在一秒多後顯示第一批結果，但清單仍持續變動。我們的計時會一直到清單停止變動為止。\n\n一般信箱中的差距可能較小。我們沒有替 Outlook 計時。"
+      "h": "14c460a61ef6",
+      "t": "**在裝有 100,000 封郵件的資料夾中，MailCraft 的桌面應用程式在三項工作中都比較快。** 在那裡，郵件排序和搜尋不到一秒就完成，而 Thunderbird 需要數秒。\n\nThunderbird 的清單在結果首次出現後，還可能繼續變動超過一秒。一般信箱中的差距可能會小一些。我們沒有計時 Outlook。"
     },
     "rev:mailcraft:compat.heading": {
       "h": "00a72c0ebb89",

@@ -129,8 +129,8 @@
       "t": "Claude 사용량 한도"
     },
     "alt:claude-code:app:opencode.intro": {
-      "h": "0b19bd39515a",
-      "t": "**OpenCode에서는 프로젝트를 나가지 않고 모델을 바꿀 수 있습니다.**"
+      "h": "97900d6f6889",
+      "t": "**OpenCode에서는 프로젝트를 벗어나지 않고 모델을 전환할 수 있습니다.** 중요한 프로젝트 파일을 추가하려면 메시지 상자에 @를 입력하고 열리는 목록에서 선택하세요. @src를 입력하면 src 폴더와 그 안의 TypeScript 파일이 목록으로 표시되어, 설명하는 대신 필요한 코드를 요청에 바로 포함시킬 수 있습니다."
     },
     "alt:claude-code:app:opencode.slides[0].alt": {
       "h": "2b768e9867c7",
@@ -397,8 +397,8 @@
       "t": "Google 모델을 사용해 터미널에서 작업할 때"
     },
     "orig:claude-code:perf.summary": {
-      "h": "65570e41819f",
-      "t": "Claude Code와 Codex CLI는 막상막하였습니다. 두 앱 모두 200개 파일을 읽을 때 OpenCode보다 약 19초 빨랐지만, 검색 속도는 세 앱 모두 비슷했습니다. 스크립트로 만든 응답에는 AI 모델이 생각하는 시간이 포함되지 않습니다."
+      "h": "c56e173c146f",
+      "t": "프로젝트 전체를 읽는 속도에서는 Claude Code와 Codex CLI가 비슷했고, 둘 다 OpenCode보다 빨랐습니다. 검색은 세 도구 모두 비슷했습니다. 스크립트 응답에는 실제 모델이 생각하는 시간이 포함되지 않습니다."
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -613,8 +613,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "0625af1a6a5a",
-      "t": "**Claude Code와 Codex CLI는 막상막하였습니다.** 두 앱 모두 200개 파일을 읽을 때 OpenCode보다 약 19초 빨랐지만, 검색 속도는 세 앱이 비슷했습니다. 스크립트로 만든 응답에는 AI 모델이 생각하는 시간이 포함되지 않습니다."
+      "h": "751bf1269150",
+      "t": "**프로젝트 전체를 읽는 속도에서는 Claude Code와 Codex CLI가 비슷했고, 둘 다 OpenCode보다 빨랐습니다.** 검색은 세 도구 모두 비슷했습니다. 스크립트 응답에는 실제 모델이 생각하는 시간이 포함되지 않습니다."
     },
     "cmp:claude-code:trial.method": {
       "h": "2f46078e5005",
@@ -751,6 +751,10 @@
     "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "의견이 너무 적음"
+    },
+    "alt:claude-code:app:opencode.rev.clip.alt": {
+      "h": "472092ce1934",
+      "t": "가상의 페리 프로젝트가 열린 OpenCode 데스크톱 앱. 메시지 상자에 @src를 입력하면 src 폴더와 가상의 TypeScript 파일 두 개가 선택 목록으로 표시됩니다."
     }
   }
 }

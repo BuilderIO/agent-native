@@ -3,7 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const chatgptAlternatives: AlternativesGuide = {
   slug: "chatgpt",
-  credits: [{ text: "Open WebUI picture: an example answer we wrote." }],
+  credits: [
+    {
+      text: "Open WebUI picture: our offline test of version 0.14.3; the attached picture is NASA’s Cosmic Cliffs (NASA, ESA, CSA and STScI).",
+    },
+  ],
   lead: "**Thinking of leaving ChatGPT, would you rather run a model on your own computer, or use one that is ready when you open the app?** Jan is a desktop app you download and open, with a model that runs locally. Open WebUI lets you choose the model too, once you set up a server and connect one.",
   overview:
     "OpenAI lists web search and image generation among ChatGPT’s built-in tools. Open WebUI can do both once you set them up, and it can compare two models’ answers side by side. It needs a server to run on and a model connected first.\n\nJan’s projects let every chat in them ask about the same files.",
@@ -110,11 +114,12 @@ export const chatgptAlternatives: AlternativesGuide = {
         "Open WebUI is a chat app you run yourself, with a model on your computer or one you pay a provider to run.",
       slides: [
         {
-          src: "/store-preview/apps/open-webui.webp",
-          alt: "A chat in Open WebUI with a question about Python and an answer with two blocks of code, and earlier chats listed on the left",
-          caption: "An example answer we wrote.",
-          width: 2176,
-          height: 1360,
+          src: "/store-preview/guides/open-webui/open-webui-photo.webp",
+          alt: "An Open WebUI chat in our offline test with a James Webb telescope picture attached above the prompt and the model’s gallery label answer below",
+          caption:
+            "Our test (Open WebUI 0.14.3, offline): a telescope picture attached above the prompt, answered with a gallery label.",
+          width: 2880,
+          height: 1800,
         },
       ],
       review: {
@@ -210,8 +215,8 @@ export const chatgptAlternatives: AlternativesGuide = {
           "**Projects keep files together.** Jan lets you upload documents to a project once, so every chat in it can ask about the same files.",
         ],
         bad: [
-          "**Web search can run the starter model out of room.** With search on, Jan’s own model ran out of room both times on a 16 GB Mac and never answered; with search off, the same question worked.",
-          "**The starter model gets facts wrong.** With search off, a three-day plan for Lisbon included São Bento station, which is in Porto.",
+          "**Web search can run the starter model out of room.** On a 16 GB Mac, turning web search on stopped Jan’s starter model from answering at all, so turn search off if replies fail.",
+          "**The starter model gets facts wrong.** Without web search, it placed Porto’s São Bento station inside a Lisbon itinerary.",
           "**It leaves out some of ChatGPT’s tools.** The stable desktop app doesn’t make pictures, talk out loud or remember you between chats.",
         ],
         questions: [

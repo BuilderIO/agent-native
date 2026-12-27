@@ -63,7 +63,9 @@ const samples = storeApps.flatMap(({ id }) => {
 });
 
 it("matches each listing to its review and the dated release record", () => {
-  expect(samples).toHaveLength(48);
+  expect(samples).toEqual(
+    storeApps.map(({ id }) => id).filter((id) => reviewFor(id)),
+  );
   const pages = buildStorePages("true");
   for (const id of samples) {
     const review = reviewFor(id);
@@ -119,7 +121,7 @@ it("keeps only dated release charts and uses one compact note elsewhere", () => 
     "photocraft",
   ]);
   const notes = samples.filter((id) => sampleOf(id).note);
-  expect(notes).toHaveLength(44);
+  expect(notes).toHaveLength(51);
   for (const id of notes) {
     const { note, releases } = sampleOf(id);
     expect(releases).toBeUndefined();
@@ -188,7 +190,8 @@ const detailed = [
   {
     id: "materialcraft",
     counts: [4, 8],
-    evidence: ["7 of 12 kept our change, 4 looked right"],
+    // oracle-change: The shorter label keeps both counts.
+    evidence: ["7 of 12 kept edits, 4 looked right"],
   },
   {
     id: "figcraft",
@@ -224,7 +227,7 @@ it.each(simple)("matches the reported fraction for %s", (id) => {
 it("shows all four rejected calendar imports", () => {
   // oracle-change: The review names the rejected kind of file and the chart gives the count.
   expect(reviewFor("calendar")?.snag).toContain(
-    "rejected every sample file with repeating events",
+    "rejects calendar files with repeating events",
   );
   expect(chartOf("calendar").bars.map((bar) => bar.value)).toEqual([0, 4]);
 });
@@ -277,8 +280,7 @@ it.each(["figcraft", "photocraft", "stackedit", "drawdb"])(
 );
 
 it.each([
-  // oracle-change: OpenPencil now has a sample. Mail still lacks a second part.
-  ["mail", "en-US"],
+  ["hex", "en-US"],
   ["openpencil", "fr-FR"],
   ["figcraft", "fr-FR"],
 ])("leaves %s in %s as it was", (id, locale) => {

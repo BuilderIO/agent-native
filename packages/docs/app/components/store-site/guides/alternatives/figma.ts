@@ -198,10 +198,21 @@ export const figmaAlternatives: AlternativesGuide = {
         "**OpenPencil suits quick changes** to a heading or a button in a local .fig file.",
       slides: [
         {
-          src: img + "mountain-weather-openpencil.webp?v=695a910b36",
+          src: img + "text-openpencil.webp",
           width: 2880,
           height: 1800,
-          alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. The optional Export sets mod adds the PNG 1×, 2×, 3× and SVG button on the right.",
+          alt: "Text selected below the heading in the IT-Wallet design in OpenPencil, which warns five font faces are unavailable or substituted",
+          caption:
+            "Select text to edit it. OpenPencil warns five fonts are missing or replaced here.",
+          credit: works.wallet,
+        },
+        {
+          src: img + "component-openpencil.webp",
+          width: 2880,
+          height: 1800,
+          alt: "The IT-Wallet header selected in OpenPencil with Color, Navigation and User Status options and a warning about five missing or substituted fonts",
+          caption: "A header component selected, with the same fonts warning.",
+          credit: works.wallet,
         },
         clipSlide(openpencilCard),
         clipSlide(openpencilBadge),
@@ -217,7 +228,7 @@ export const figmaAlternatives: AlternativesGuide = {
         bad: [
           "**Clients can’t click through a flow.** OpenPencil doesn’t link screens into prototypes yet.",
           "**Check complex designs before handing them back.** Colors, text and parts of components can change.",
-          "**Check every picture after import.** In one design we opened, OpenPencil showed gray boxes in place of two pictures and left out the Figma logo.",
+          "**Check every picture after import.** Imported images can show up as gray boxes, and embedded logos can disappear.",
           "**You can’t create text or color styles or use find and replace.** You can reuse existing styles and create variables for colors and sizes.",
         ],
         quotes: [

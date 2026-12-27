@@ -353,8 +353,8 @@
       "t": "Conserva el Live Set **hasta que el audio y el MIDI exportados coincidan compás por compás**."
     },
     "alt:ableton-live:compat.table.caption": {
-      "h": "86fed132dc10",
-      "t": "No hemos probado desmontar un Live Set en ninguna de las dos apps."
+      "h": "d9ea629efe59",
+      "t": "Helio nos permitió seleccionar un Live Set vacío, pero no lo abrió. No hemos probado el MIDI exportado desde Live."
     },
     "alt:ableton-live:compat.table.col[0]": {
       "h": "ef0fe3b2c1c6",
@@ -381,8 +381,8 @@
       "t": "Exporta como audio cada pista de Live que quieras conservar. Puedes recortarla y moverla en openDAW, pero **no cambiar sus notas**."
     },
     "alt:ableton-live:compat.table.row[1].c[0]": {
-      "h": "ac55aeba9dea",
-      "t": "Su código no incluye un lector de .als"
+      "h": "a9a550247530",
+      "t": "No puede abrir .als"
     },
     "alt:ableton-live:compat.table.row[1].c[1]": {
       "h": "35fe5fb1cbc7",
@@ -449,8 +449,8 @@
       "t": "**Elige openDAW si creas ritmos y arreglos con sonidos integrados**, enseñas música o quieres un estudio que puedas abrir en un navegador.\n\n**Elige Helio si primero escribes melodías** y dejas la producción para más adelante.\n\n**Quédate con Ableton Live si compones tomas vocales** o dependes de instrumentos VST en el escenario. Ninguna de las dos apps gratuitas abre un Live Set."
     },
     "cmp:ableton-live:method": {
-      "h": "994c51041285",
-      "t": "Ableton Live es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la máxima nota.\n\nHelio no tiene nota de Desarrollo, porque no pudimos verificar las fechas de lanzamiento de las versiones de su lista de cambios.\n\nLeímos el código de Helio 3.18, que abre archivos .helio y MIDI, y no encontramos ningún lector de Live Sets. Compilamos la app en un Mac, pero no teníamos un Live Set vacío verificado para probar. openDAW no acepta un Live Set.\n\nComparamos Ableton Live, openDAW y Helio según lo que puede hacer cada uno, lo que opinan sus usuarios, cuánto cuestan y con qué actividad se desarrollan. Comprobamos las funciones en el código fuente y las páginas de ayuda de sus creadores.\n\nPara asignar una nota a las opiniones hacen falta 10 testimonios de primera mano. Los informes de errores atraen a personas con problemas, así que se citan, pero nunca se puntúan."
+      "h": "a620ae1a4f6e",
+      "t": "Ableton Live es la referencia de su propio formato, así que no lo probamos por separado. Cuenta como puntuación máxima en Overall.\n\nHelio no tiene nota en Development, porque no pudimos verificar las fechas de publicación de las versiones de su lista de cambios.\n\nHelio 3.18 no tiene ningún lector de Live Set en su código. En un Mac, seleccionar un Set vacío de Live 9.1.5 nos devolvía a Studio sin abrir el proyecto. El mismo comando abrió un archivo MIDI que creamos. openDAW tampoco puede abrir Live Sets.\n\nComparamos Ableton Live, openDAW y Helio por lo que cada uno puede hacer, lo que la gente dice de ellos, cuánto cuestan y con qué actividad se desarrollan. Comprobamos las funciones en el código fuente y en las páginas de ayuda de los fabricantes.\n\nUna puntuación de comentarios necesita 10 informes de primera mano. Los rastreadores de errores atraen a personas con problemas, así que se citan y nunca se puntúan."
     },
     "cmp:ableton-live:row:microphone.note": {
       "h": "f8671e0fec2c",
@@ -592,21 +592,17 @@
       "h": "b89f13cf6a1a",
       "t": "No medimos Ableton Live porque no tenemos una copia con sesión iniciada."
     },
-    "cmp:ableton-live:trial.gn[Helio]": {
-      "h": "5e97c32044c8",
-      "t": "Cronometramos Helio y openDAW Studio en Linux sin tarjeta gráfica, usando el mismo SoundFont. La mayoría de nuestras demás comprobaciones de Helio fueron en un Mac. Abrir el editor de notas cuenta en la primera tarea de openDAW."
-    },
     "cmp:ableton-live:trial.gn[openDAW]": {
-      "h": "5e97c32044c8",
-      "t": "Cronometramos Helio y openDAW Studio en Linux sin tarjeta gráfica, usando el mismo SoundFont. La mayoría de nuestras demás comprobaciones de Helio fueron en un Mac. Abrir el editor de notas cuenta en la primera tarea de openDAW."
+      "h": "d2e332b477d8",
+      "t": "Abrir el editor de notas cuenta en la primera tarea de openDAW."
     },
     "cmp:ableton-live:trial.dn[Helio]": {
-      "h": "e8f1a1898619",
-      "t": "Tanto nuestra prueba de velocidad en Linux como las comprobaciones de funciones en Mac usaron Helio 3.18."
+      "h": "3ce9ad58af9c",
+      "t": "Cronometramos Helio 3.18 en Linux sin tarjeta gráfica, usando el mismo SoundFont que openDAW. La mayoría de nuestras demás comprobaciones de Helio fueron en un Mac."
     },
     "cmp:ableton-live:trial.dn[openDAW]": {
-      "h": "91cd97c56211",
-      "t": "Cronometramos openDAW Studio en Chrome for Testing 159.0.8154.112."
+      "h": "544c7b22d1f5",
+      "t": "Cronometramos openDAW Studio en Chrome for Testing 159.0.8154.112 en Linux sin tarjeta gráfica, usando el mismo SoundFont que Helio."
     },
     "cmp:ableton-live:qa[0][0]": {
       "h": "2772f3d4c382",
@@ -676,17 +672,9 @@
       "h": "6cd49c0652e4",
       "t": "Todavía no se puede probar"
     },
-    "gr:alternatives/ableton-live:Helio:Compatibility.s": {
-      "h": "b10a6386f2d7",
-      "t": "No teníamos un Live Set vacío verificado ni exportaciones MIDI de Live para probar en Helio."
-    },
-    "gr:alternatives/ableton-live:Helio:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "Todavía no se puede probar"
-    },
     "gr:alternatives/ableton-live:openDAW:Development.s": {
-      "h": "63a12c7d2401",
-      "t": "Confirmamos actualizaciones de openDAW en siete meses. No pudimos verificar actualizaciones públicas en los otros cinco."
+      "h": "86cc64b91436",
+      "t": "Confirmamos actualizaciones de openDAW en nueve meses. No pudimos saber si los cambios de diciembre, enero y febrero llegaron a los usuarios."
     },
     "gr:alternatives/ableton-live:openDAW:Development.st": {
       "h": "5f1009f86533",

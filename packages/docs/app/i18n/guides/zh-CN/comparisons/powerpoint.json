@@ -149,8 +149,8 @@
       "t": "**放映本身是弱项。** 有人报告视频放不出来、空格键不往下翻幻灯片，还有私人备注在共享屏幕上可见。请在你要演讲的那台电脑上先排练。"
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "f6df8749bc15",
-      "t": "**展示前请检查标题和符号。**在 DeckCraft 网页编辑器中，有些文字多换了一行，有些符号则显示为空白方框。"
+      "h": "eac361cbe0ee",
+      "t": "**演示前请检查标题和符号。** 网页编辑器里有些文字折到了额外一行，有些符号显示为空方框，所以要在演示用的电脑上排练。"
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -353,8 +353,8 @@
       "t": "Open Slide issue 467"
     },
     "alt:powerpoint:app:google-slides.intro": {
-      "h": "e2e128cf0c30",
-      "t": "**Google Slides 支持团队在浏览器中共同编辑同一份演示文稿。**它能打开我们试过的所有 PowerPoint 文件，但我们没有检查版面，也没有把编辑后的内容保存回 PowerPoint。"
+      "h": "5777047f1538",
+      "t": "**Google Slides 让团队可以在浏览器里共同编辑一份演示文稿。** 我们试的每个 PowerPoint 文件它都打开了，但版式和往返编辑没有检查，所以别指望它忠实迁移。"
     },
     "alt:powerpoint:app:google-slides.rev.intro": {
       "h": "28cfe085b11d",
@@ -417,8 +417,8 @@
       "t": "你的 PowerPoint 演示文稿能打开吗？"
     },
     "alt:powerpoint:compat.body": {
-      "h": "5690ca035e68",
-      "t": "**开始演示前，请打开演示文稿并检查换行和符号。**DeckCraft 能打开我们的文件，但有些幻灯片显示效果不同；Open Slide 无法导入 PowerPoint 演示文稿。\n\nGoogle Slides 分别打开了我们提供的所有文件。我们只确认能否到达最后一张幻灯片，因此评分不代表版面或编辑结果在 PowerPoint 中的显示效果。"
+      "h": "869d567785c8",
+      "t": "**演示前请在 PowerPoint 里检查 DeckCraft 保存的副本。** 有些幻灯片打开后看起来不一样，Open Slide 更是根本导入不了 PowerPoint 演示文稿。\n\n**Google Slides 打开了每一个文件，但版式没有评级。** 只检查了能否到最后一页，所以这个等级说不了幻灯片看起来如何，也说不了修改回到 PowerPoint 后怎样。"
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -453,8 +453,8 @@
       "t": "能打开，但有损失"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "aa595b4ffd0f",
-      "t": "在 DeckCraft 网页编辑器中，我们检查的幻灯片里，19 份演示文稿有 12 份显示正常。重新在 PowerPoint 中打开后，19 份都保留了我们的编辑，其中 18 份显示正常。旧版 .ppt 文件在 DeckCraft 中**会丢失动画、声音和视频**。"
+      "h": "b6e878009f9e",
+      "t": "**大多数演示文稿回来后总有地方变了。** 在 DeckCraft 里，19 个中有 12 个看起来正确。回到 PowerPoint 后，每个文件都保留了你的修改，18 个看起来正确，所以发送前请检查副本。旧的 .ppt 文件在 DeckCraft 里**会丢掉动画、声音和视频**。"
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -817,8 +817,8 @@
       "t": "DeckCraft 网页版的这个速度评级来自我们与 Pitch 和 Open Slide 的测试。PowerPoint 没有参与该测试，该评级也不涵盖适用于 Mac 的 DeckCraft。DeckCraft 的 D 接近 C。如果我们的计时器在 Open Slide 的打开阶段和每次图片切换时都提前 57 ms 停止，而 DeckCraft 没有，那么 DeckCraft 会得到 C。"
     },
     "cmp:powerpoint:speed[Open Slide]": {
-      "h": "0cb16adf0536",
-      "t": "Open Slide 的速度评级来自我们与 Pitch 和 DeckCraft 的测试。PowerPoint 没有参与该测试。我们事先计划的一项检查会让 Open Slide 得到 C。我们省略了该检查，因为它扣除的时间比某些等待持续的时间还长。"
+      "h": "6ec4c29db8c1",
+      "t": "Open Slide 的速度字母等级来自我们和 Pitch、DeckCraft 的测试。PowerPoint 没有参加那次测试。严格一点算，接近 C。"
     }
   }
 }

@@ -137,16 +137,16 @@
       "t": "Nenhum importador encontrado"
     },
     "rev:openslide:compat.table.row[0].c[1]": {
-      "h": "16232c2d3092",
-      "t": "**Planeje recriar os slides existentes.** Ao arrastar um arquivo do PowerPoint para o Agent-Native, foi baixada uma cópia, mas nenhum slide foi adicionado. Não encontramos um importador no código do Open Slide."
+      "h": "15a768b2b2fd",
+      "t": "**O Open Slide não consegue importar uma apresentação do PowerPoint.** Arrastar um arquivo para dentro apenas baixa uma cópia e não adiciona nenhum slide, então planeje reconstruir os slides existentes."
     },
     "rev:openslide:compat.table.row[1].c[0]": {
       "h": "4bcb4c0bc1a4",
       "t": "Verificamos apenas texto"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "235894947aba",
-      "t": "**As nove caixas de texto continuaram editáveis** nos três slides no PowerPoint para Mac. Isso nos diz pouco sobre layouts complexos, tabelas ou animações."
+      "h": "8ef181c2f643",
+      "t": "**As caixas de texto continuam editáveis, mas slides complexos não foram testados.** Nove caixas de texto continuaram editáveis em três slides no PowerPoint. Isso diz pouco sobre layouts complexos, tabelas ou animações."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
@@ -217,8 +217,8 @@
       "t": "**Para visualização, envie uma página da web ou um PDF.** O guia do Open Slide recomenda usar o Chrome para criar o PDF, porque o Safari não consegue fazer isso."
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "0a102bdf7339",
-      "t": "**Para editar no PowerPoint, confira o arquivo antes de enviá-lo.** Nossos slides de texto abriram com o texto editável, mas não verificamos tabelas nem animações."
+      "h": "7a58d0232135",
+      "t": "**Para editar no PowerPoint, confira o arquivo antes de entregá-lo.** Os slides de texto abriram com texto editável, mas tabelas e animações não foram verificadas."
     },
     "rev:openslide:story:share-the-deck.b[2].t[0]": {
       "h": "57ca394b6d31",

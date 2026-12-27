@@ -329,8 +329,8 @@
       "t": "我可以继续编辑 Audition 会话吗？"
     },
     "alt:audition:compat.body": {
-      "h": "c412be77547d",
-      "t": "**在两款应用中，短单声道 WAV 文件里的音量编辑都能带回 Audition**，不过 Audacity 增加了很轻微的噪声，SoundCraft 则把 16 位文件保存成了 24 位。只要您还需要编辑多轨剪辑、淡入淡出或效果，就请保留 Audition 会话本身。"
+      "h": "7671b96b3c29",
+      "t": "**只要你还需要可编辑的多轨剪辑、淡入淡出或效果，就保留 Audition 会话本身。** 简单的 WAV 音量编辑可以从任一款应用传回 Audition，表格中注有小的变化。"
     },
     "alt:audition:compat.evidence": {
       "h": "1de01eda638f",
@@ -365,8 +365,8 @@
       "t": "未测试"
     },
     "alt:audition:compat.table.row[0].c[2]": {
-      "h": "9eb68e4a61e5",
-      "t": "全部 20 段简短单声道录音中的编辑都完整保留了。Audacity 还在编辑部分之外加入了 **非常轻微的噪音**，在 Audition 的常规视图中几乎看不出来。"
+      "h": "00cb26d6d465",
+      "t": "短小的单声道 WAV 编辑能完整传回，不过 Audacity 会在编辑部分之外**添加非常轻微的噪音**，在 Audition 的普通视图中看不出来。"
     },
     "alt:audition:compat.table.row[1].c[0]": {
       "h": "fc951583f382",
@@ -377,8 +377,8 @@
       "t": "未测试"
     },
     "alt:audition:compat.table.row[1].c[2]": {
-      "h": "5e029720ee8a",
-      "t": "20 段简短的单声道录音都完整保留了编辑内容。SoundCraft 会将 16 位录音保存为 24 位文件，因此副本更大。检查长录音的时长，因为有一段近两小时的录音在导入时**丢失了最后 22 分钟**，原因是采样率不匹配。"
+      "h": "1b1d61505c2f",
+      "t": "短小的单声道 WAV 编辑能完整传回，不过 SoundCraft 会把16位文件保存为24位，因此副本更占空间。请核对长录音的长度：当采样率不一致时，我们的那份**在导入时丢失了最后22分钟**。"
     },
     "alt:audition:cred[0].text": {
       "h": "ccb21f20e016",
@@ -413,8 +413,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**长录音准备导出时，Audition 和 Audacity 的等待时间更短。**处理一段半小时录音的峰值并保存，在这两个应用中都约需 7 秒，在 SoundCraft 中则约需 49 秒。每次重新导出时，这段等待都会让您感受到差异。\n\n打开长录音并混合十几条短音轨，在三个应用中都只需几秒，因此这不会成为决定因素。这些是我们计时的全部任务。"
+      "h": "c162f16bf8b6",
+      "t": "**长录音准备好导出时，Audition 和 Audacity 让你等的时间更少。** 限幅并保存半小时录音，在这两款中都只需几秒，而 SoundCraft 接近一分钟，每次重新导出你都会感到这段停顿。\n\n打开长录音和混十几条短音轨，在三款里都足够快，不会决定优劣。其他编辑任务和效果未计时。"
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -501,8 +501,8 @@
       "t": "SoundCraft 可以打开 MP3，但无法保存为 MP3。请先导出 WAV，再用 Audacity 转成 MP3。"
     },
     "cmp:audition:row:spectral-selection.note": {
-      "h": "796c9925ab69",
-      "t": "我们在 Audition 和 Audacity 中都按时间和频率选中过一个蜂鸣声，但没有测试移除它。SoundCraft 可以跨音轨选择一段时间。"
+      "h": "a4e7c9d81353",
+      "t": "Audition 和 Audacity 都让你能按时间和频率选择一声哔声，不过我们还没试过去除它。SoundCraft 按时间在各音轨之间选择一段。"
     },
     "cmp:audition:row:sibilance.note": {
       "h": "12feab4ab49a",
@@ -569,8 +569,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:audition:trial.summary": {
-      "h": "66a9a48f2774",
-      "t": "**长录音准备导出时，Audition 和 Audacity 的等待时间更短。**处理半小时录音中的峰值并保存，Audition 和 Audacity 都只花了大约七秒，而 SoundCraft 花了大约 49 秒。每次重新导出时，您都会感受到这段等待。\n\n在这三款应用中，打开长录音并混合十几条短音轨都只用了几秒，因此这些操作无法区分它们。这就是我们计时的全部操作。"
+      "h": "c162f16bf8b6",
+      "t": "**长录音准备好导出时，Audition 和 Audacity 让你等的时间更少。** 限幅并保存半小时录音，在这两款中都只需几秒，而 SoundCraft 接近一分钟，每次重新导出你都会感到这段停顿。\n\n打开长录音和混十几条短音轨，在三款里都足够快，不会决定优劣。其他编辑任务和效果未计时。"
     },
     "cmp:audition:trial.method": {
       "h": "93a0c54b5a04",
