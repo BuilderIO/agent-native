@@ -473,7 +473,7 @@ it("counts the twelve verified Office release months on guides and their reviews
 it("shows Development grades with a release note only when needed", () => {
   for (const [app, expected] of [
     // oracle-change: The release note uses a typographic apostrophe.
-    ["SVG-Edit", "D · 0/100. SVG-Edit’s release list"],
+    ["SVG-Edit", "F · 0/100. SVG-Edit’s release list"],
     // oracle-change: drawDB shipped public updates in all twelve months.
     ["drawDB", "Development · A · 100/100"],
   ] as const) {
@@ -686,14 +686,10 @@ it("gives the same page data the same Overall in the ranking and on the page", (
       review && reviewReport(review).score,
     ]
       .filter((entry) => entry !== undefined)
-      // oracle-change: These pages show a grade from the paired CapCut test that the ranking leaves out.
       .map((entry) =>
-        ["Concat", "FilmCraft", "Kdenlive", "Shotcut"].includes(row.app)
-          ? { ...entry, performance: null }
-          : // oracle-change: The ranking keeps MarkText's Linux grade, which the Typora guide leaves out.
-            row.app === "MarkText" && entry.performance === null
-            ? { ...entry, performance: row.performance }
-            : entry,
+        row.app === "MarkText" && entry.performance === null
+          ? { ...entry, performance: row.performance }
+          : entry,
       );
     expect(pages.length).toBeGreaterThan(0);
     // oracle-change: Every score has a letter, finished or not. No ranked app is on hold any more.
@@ -1675,9 +1671,9 @@ it("grades an original from at least 10 results and shows its evidence once", ()
     "reports",
   );
   expect(product.cells.at(1)?.standard).toBeUndefined();
-  // oracle-change: Audition’s four active months complete its coverage and bring Overall to B.
+  // oracle-change: Audition’s verified commercial release brings Overall to A.
   expect(gradesMarkdown(product, [true, false, true])).toEqual([
-    "- Overall · B · 89.9/100",
+    "- Overall · A · 96.5/100",
     "- Compatibility · A · 100/100 · 20 of 20 files",
   ]);
   const panel = gradePanels({
@@ -1811,7 +1807,7 @@ it.each([
   ],
   [
     "tinypng",
-    "TinyPNG shrinks pictures on its own servers, so we only timed apps that work on your own computer.",
+    "We timed TinyPNG compressing JPEGs at three sizes. That’s one job, and a speed grade needs three different jobs.",
   ],
   [
     "solidworks",
@@ -1942,6 +1938,10 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   const expectedBySlug: Record<string, string> = {
+    amplitude:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Umami was tested on Linux, Amplitude and PostHog on a Mac. PostHog ran in both, and its grade comes from the Mac.",
+    "after-effects":
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. HyperFrames was tested on Linux, Adobe After Effects and EffectCraft on a Mac. EffectCraft ran in both, and its grade comes from the Mac.",
     // oracle-change: Only the separate 2,400-page test grades GenOffice Docs.
     word: "The table uses the illustrated Word test. We graded GenOffice Docs separately against LibreOffice Writer on a 2,400-page document. Writer keeps its Word test grade here.",
     // oracle-change: The separate PDF jobs have their own grades outside the Acrobat table.
@@ -2011,6 +2011,8 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     }
   }
   expect(actualReviews).toEqual({
+    hyperframes:
+      "HyperFrames and Adobe After Effects were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: StackEdit was timed against Zettlr separately from Typora.
     stackedit:
       "StackEdit and Typora were timed in separate tests, so their speed grades can’t be compared directly.",

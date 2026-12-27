@@ -717,11 +717,13 @@ function heroWindows({
         caption: opening?.caption ?? alternate?.caption,
       });
     }
+    const originalSlide =
+      pageOriginal(page, slug)?.window ?? words.original.slides?.[0];
     tour.push({
       name: originalName,
       icon: brandIcon(slug),
-      clip: undefined,
-      slide: pageOriginal(page, slug)?.window ?? words.original.slides?.[0],
+      clip: originalSlide?.clip,
+      slide: originalSlide,
       caption: undefined,
     });
     return {
@@ -820,17 +822,7 @@ export function guideScreens(
     const posterFirst = guide.slug === "photoshop";
     captures.set(primary.name, [
       ...(posterFirst ? [decision.detail] : []),
-      ...(page.shot
-        ? [
-            {
-              ...(decision.galleryPair?.app ?? {
-                src: page.shot.src,
-                alt: decision.alt,
-              }),
-              caption: decision.canvas,
-            },
-          ]
-        : []),
+      ...(page.shot ? [{ src: page.shot.src, alt: decision.alt }] : []),
       ...(posterFirst ? [] : [decision.detail]),
       ...(!posterFirst && image
         ? [{ src: image, alt: decision.modAlt, caption: decision.example }]
@@ -838,10 +830,7 @@ export function guideScreens(
     ]);
     captures.set(decision.reference.name, [
       ...(posterFirst ? [decision.originalDetail] : []),
-      {
-        ...(decision.galleryPair?.original ?? decision.editor),
-        caption: decision.originalCanvas,
-      },
+      decision.editor,
       ...(posterFirst ? [] : [decision.originalDetail, decision.reference]),
     ]);
   }
@@ -1995,7 +1984,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
 export function StoreAlternatives({ page }: { page: Page }) {
   const guide = alternatives.find((item) => item.path === page.path);
   return (
-    <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
+    <div
+      data-guide-motion={guide ? "" : undefined}
+      className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]"
+    >
       <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className={panel}>
           {guide ? <Guide guide={guide} page={page} /> : <Hub page={page} />}

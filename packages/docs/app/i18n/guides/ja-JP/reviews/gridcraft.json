@@ -297,8 +297,8 @@
       "t": "Excelは日付を自動で集計しました。GridCraftで月別に集計しても、Macでは同じ合計が得られました。"
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
-      "h": "76788e3c708f",
-      "t": "Web版0.20.0のピボットテーブル。売上を地域別、月別に集計し、横にフィールド一覧を表示"
+      "h": "84fff51e4b12",
+      "t": "4つの地域の架空の売上を表示した GridCraft ウェブ版のピボットテーブル。Month を行から列に移動すると長いリストが月ごとの列を持つ小さな表に変わり、その後 Month は元に戻ります。"
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].detail": {
       "h": "b836dd101247",

@@ -1,8 +1,10 @@
 import type { Trial } from "../store-fieldwork";
 
+const summary =
+  "MAZANOKE saved each JPEG in about 1.1 to 1.2 seconds. Squoosh took 2.7 to 3.3 seconds and TinyPNG took 25 to 30 seconds, including the upload, server work and download. TinyPNG made the smallest files and MAZANOKE made the largest.";
+
 export const jpegPerformance = {
-  summary:
-    "MAZANOKE saved each JPEG in about 1.1 to 1.2 seconds. Squoosh took 2.7 to 3.3 seconds and TinyPNG took 25 to 30 seconds, including the upload, server work and download. TinyPNG made the smallest files and MAZANOKE made the largest.",
+  summary,
   scope: "Median of three rounds per job · Mac · December 27, 2026",
   method:
     "We used Chrome 159 on an M4 Mac with 16 GB of memory and macOS 26.3.1 (a). The connection measured about 736 Mbps up and 829 Mbps down. We timed each app from handing it a JPEG to saving the finished JPEG on disk, using its default settings. Each round used a fresh crop of the same photo, identical across the three apps. All 27 files opened at the original dimensions and were smaller than their inputs. The difference between TinyPNG’s fastest and slowest runs on the first image was 25.8% of the median. We kept all three runs.",

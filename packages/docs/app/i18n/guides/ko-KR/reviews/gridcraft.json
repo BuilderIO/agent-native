@@ -297,8 +297,8 @@
       "t": "Excel은 날짜를 자동으로 그룹화했습니다. Mac에서 GridCraft로 월별로 그룹화했더니 합계가 같았습니다."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
-      "h": "76788e3c708f",
-      "t": "지역과 월별 판매 합계를 보여 주는 GridCraft 웹 버전의 피벗 테이블과 옆에 표시된 필드 목록"
+      "h": "84fff51e4b12",
+      "t": "지역 4곳의 만든 매출이 있는 GridCraft 웹 에디션의 피벗 테이블. Month를 행에서 열로 옮기면 긴 목록이 월별 열 하나씩인 작은 표로 바뀌고, Month는 다시 돌아가요."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].detail": {
       "h": "b836dd101247",

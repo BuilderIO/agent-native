@@ -1070,14 +1070,14 @@ it("grades only NoteCraft and AFFiNE on the OneNote guide and NoteCraft review",
 });
 
 // oracle-change: The Linux trial now has three qualifying tasks for both self-hosted apps.
-it("grades self-hosted PostHog and Umami and leaves Amplitude untimed", () => {
+it("keeps the cloud results separate from the self-hosted Umami comparison", () => {
   const guide = alternatives.find((page) => page.slug === "amplitude");
   const review = reviews.find((item) => item.id === "posthog");
   assert(guide && review);
   const { originalScores, rows } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  expect(originalScores.performance).toBeCloseTo(67.99, 2);
   expect(rows.find((row) => row.app === "PostHog")?.performance).toBeCloseTo(
-    67.39,
+    96.04,
     2,
   );
   expect(rows.find((row) => row.app === "Umami")?.performance).toBeCloseTo(
@@ -1085,8 +1085,8 @@ it("grades self-hosted PostHog and Umami and leaves Amplitude untimed", () => {
     2,
   );
   const report = reviewReport(review);
-  expect(report.score.performance).toBeCloseTo(67.39, 2);
-  expect(report.originalScores.performance).toBeNull();
+  expect(report.score.performance).toBeCloseTo(96.04, 2);
+  expect(report.originalScores.performance).toBeCloseTo(67.99, 2);
 });
 
 it("publishes no timing or speed grade for PowerPoint", () => {

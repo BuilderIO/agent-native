@@ -174,12 +174,12 @@
       "t": "Anarlog garde vos propres notes, le résumé et la transcription côte à côte. **Il convient aux personnes qui veulent choisir quelle IA lit leurs réunions.** Il s'appelait autrefois Hyprnote."
     },
     "alt:granola:app:anarlog.slides[0].alt": {
-      "h": "9bd4085bdb16",
-      "t": "La transcription d'Anarlog de l'appel inventé, avec chaque ligne marquée You ou Speaker 1"
+      "h": "ae2ddf42a854",
+      "t": "Gros plan sur la transcription d'Anarlog. Speaker 1 reporte le formulaire de réservation au vendredi 15 janvier, et You remettez les licences photo à Sam. Le nom de Priya est entendu à tort comme PREA"
     },
     "alt:granola:app:anarlog.slides[0].caption": {
-      "h": "a1be053ff6a0",
-      "t": "Cette transcription a conservé January 15. Les deux suivantes ont écrit January 5."
+      "h": "45221a309934",
+      "t": "Anarlog a bien relevé les deux modifications au cours de cet appel, mais a mal entendu le nom de Priya."
     },
     "alt:granola:app:anarlog.slides[1].alt": {
       "h": "a1a842dc030d",
@@ -190,8 +190,8 @@
       "t": "Avec Llama 3.2, Next Steps a manqué les trois tâches."
     },
     "alt:granola:app:anarlog.slides[2].alt": {
-      "h": "42ccd699d5e9",
-      "t": "Une note Anarlog pendant l'enregistrement, avec la note tapée « ask Priya about the old logo » et un bouton Listening"
+      "h": "9bd4085bdb16",
+      "t": "La transcription d'Anarlog de l'appel inventé, avec chaque ligne marquée You ou Speaker 1"
     },
     "alt:granola:app:anarlog.rev.intro": {
       "h": "b7d7d15449a2",
@@ -262,20 +262,20 @@
       "t": "Meetily transcrit et résume les appels sur votre propre ordinateur, avec un choix de modèles IA. **Il convient aux personnes qui veulent surtout une transcription et un résumé privés.**"
     },
     "alt:granola:app:meetily.slides[0].alt": {
+      "h": "d1466c01bb30",
+      "t": "Gros plan sur les tâches à accomplir de Meetily. John teste le formulaire de réservation avant le vendredi 15 janvier, Sam envoie les licences photo avant le mardi 12 janvier et Priya rédige l'e-mail de lancement avant le jeudi 14 janvier"
+    },
+    "alt:granola:app:meetily.slides[0].caption": {
+      "h": "2a2202048c15",
+      "t": "Chaque tâche a le bon responsable et la bonne échéance."
+    },
+    "alt:granola:app:meetily.slides[1].alt": {
       "h": "77687f04fb9c",
       "t": "Le résumé de Meetily de l'appel inventé à côté de sa transcription. Un tableau donne à John le formulaire de réservation d'ici January 15, à Sam les licences photo d'ici January 12 et à Priya l'e-mail de lancement d'ici January 14"
     },
-    "alt:granola:app:meetily.slides[0].caption": {
+    "alt:granola:app:meetily.slides[1].caption": {
       "h": "617423caa4aa",
       "t": "Le tableau est juste. La première phrase confie à tort le site web à l'équipe Cedar."
-    },
-    "alt:granola:app:meetily.slides[1].alt": {
-      "h": "45005ee4460a",
-      "t": "Meetily pendant l'enregistrement, avec la transcription qui se remplit ligne par ligne"
-    },
-    "alt:granola:app:meetily.slides[1].caption": {
-      "h": "9b3621036814",
-      "t": "Chaque ligne a une heure, mais pas de nom."
     },
     "alt:granola:app:meetily.rev.intro": {
       "h": "c979b29085ca",
@@ -684,6 +684,22 @@
     "alt:granola:app:yogurt.slides[3].alt": {
       "h": "4494dbf9daac",
       "t": "Une réunion Yogurt pendant l'enregistrement, avec la note tapée « ask Priya about the old logo » sous My notes"
+    },
+    "alt:granola:app:anarlog.slides[2].caption": {
+      "h": "a1be053ff6a0",
+      "t": "Cette transcription a conservé January 15. Les deux suivantes ont écrit January 5."
+    },
+    "alt:granola:app:anarlog.slides[3].alt": {
+      "h": "42ccd699d5e9",
+      "t": "Une note Anarlog pendant l'enregistrement, avec la note tapée « ask Priya about the old logo » et un bouton Listening"
+    },
+    "alt:granola:app:meetily.slides[2].alt": {
+      "h": "45005ee4460a",
+      "t": "Meetily pendant l'enregistrement, avec la transcription qui se remplit ligne par ligne"
+    },
+    "alt:granola:app:meetily.slides[2].caption": {
+      "h": "9b3621036814",
+      "t": "Chaque ligne a une heure, mais pas de nom."
     }
   }
 }

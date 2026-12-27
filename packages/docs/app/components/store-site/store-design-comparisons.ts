@@ -4,26 +4,12 @@ const guides = {
   photoshop: {
     app: "photocraft",
     alt: "The Bug Nebula in PhotoCraft with the red adjustment hidden",
-    galleryPair: {
-      app: {
-        src: "/store-preview/guides/photocraft/photocraft-brush.webp",
-        alt: "Loops with visible corners above a smooth wave in PhotoCraft",
-      },
-      original: {
-        src: "/store-preview/guides/photocraft/photoshop-brush.webp",
-        alt: "Smooth loops above a soft wave in Photoshop",
-      },
-    },
     editor: {
       src: "/store-preview/guides/photocraft/photoshop-color-off.webp",
       width: 2000,
       height: 1250,
       alt: "The same Bug Nebula edit in Photoshop",
     },
-    canvas:
-      "A hard brush left corners in the loops we drew quickly. With a soft brush the stroke looked smooth.",
-    originalCanvas:
-      "Photoshop kept the loops smooth even when we drew quickly with a small hard brush.",
     detail: {
       src: "/store-preview/guides/photocraft/photocraft-cutout.webp",
       alt: "An owl with much of its background still visible in PhotoCraft",
@@ -54,7 +40,6 @@ const guides = {
     modAlt: "History wipe divider through a color test image in PhotoCraft",
   },
   figma: {
-    galleryPair: undefined,
     app: "figcraft",
     alt: "Night Drive music player selected on the FigCraft canvas",
     editor: {
@@ -63,8 +48,6 @@ const guides = {
       height: 1376,
       alt: "Night Drive music player inside the Hello frame in Figma",
     },
-    canvas: undefined,
-    originalCanvas: undefined,
     detail: {
       src: "/store-preview/apps/figcraft.webp",
       alt: "Three hiking app screens on the FigCraft canvas",

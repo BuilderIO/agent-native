@@ -58,15 +58,17 @@ async function showGuide(slug: string) {
   return show(<StoreAlternatives page={page} />);
 }
 
-it("keeps the CapCut pair out of the benchmark overview and its timing comparisons", () => {
+it("keeps Concat’s speed linked to CapCut and Shotcut’s measured against Premiere", () => {
   const rows = benchmarkRows();
   expect(rows.find(({ id }) => id === "shotcut")).toMatchObject({
     slug: "premiere-pro",
-    performance: null,
+    performance: expect.closeTo(23.93,1),
   });
-  expect(
-    rows.filter((row) => row.slug === "capcut" && row.performance !== null),
-  ).toEqual([]);
+  expect(rows.find(({ id }) => id === "concat")).toMatchObject({
+    slug: "capcut",
+    performance: expect.closeTo(56.16, 1),
+    performanceHref: "/apps/alternatives/capcut/#performance",
+  });
   const view = show(<StoreBenchmarks rows={rows} />);
   expect(view.container.textContent).not.toMatch(
     /We timed opening|4\.94 seconds in Shotcut/,
@@ -907,6 +909,13 @@ it("switches AppFlowy screenshots and full-size links together, with no words th
   const button = view.getByRole("button", { name: next.alt });
   const gallery = button.closest("figure");
   if (!gallery) throw Error("Missing screenshot gallery");
+  // oracle-change: The clip already opens the page, so the gallery starts with a still.
+  const movie = view.getByRole("button", { name: clip.alt });
+  expect(movie.getAttribute("aria-pressed")).toBe("false");
+  expect(
+    view.getByRole("button", { name: first.alt }).getAttribute("aria-pressed"),
+  ).toBe("true");
+  fireEvent.click(movie);
   expect(
     view.getByRole("button", { name: clip.alt }).getAttribute("aria-pressed"),
   ).toBe("true");

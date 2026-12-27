@@ -44,10 +44,6 @@ export const zettlr: AppGuide = {
   slides: [
     clipSlide(zettlrSearchClip),
     {
-      src: "/store-preview/guides/typora/search-zettlr.webp",
-      alt: "Zettlr with a search for the word mountain, showing six matches in four chapters",
-    },
-    {
       src: "/store-preview/guides/zettlr/stations-zettlr.webp",
       alt: "Zettlr with a chapter open, showing a table of water levels at five places",
     },
@@ -139,8 +135,9 @@ export const zettlr: AppGuide = {
       images: [
         {
           label: "Zettlr, one search across four chapters",
-          src: "/store-preview/guides/typora/search-zettlr.webp",
-          alt: "Zettlr with a search for the word mountain, showing six matches in four chapters",
+          ...clipSlide(zettlrSearchClip),
+          width: zettlrSearchClip.width,
+          height: zettlrSearchClip.height,
         },
       ],
       credit: [

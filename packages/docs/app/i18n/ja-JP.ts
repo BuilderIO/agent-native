@@ -1253,6 +1253,9 @@ const jaJP = {
     photocraftIntro:
       "レイヤーとマスクを使って写真を編集できます。Agent-Native で PhotoCraft に仕切り線を追加すると、線をドラッグして編集中の写真を以前のバージョンと見比べられます。",
     modDetail: {
+      modRequest:
+        "エージェントに「{{app}} に {{mod}} モッドを追加して」と頼めます。",
+      customizeQuestion: "アプリをカスタマイズできますか？",
       about: "{{app}} について",
       more: "{{app}} のその他の Mod",
       alternativeInfo:

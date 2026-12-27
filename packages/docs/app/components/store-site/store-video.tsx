@@ -10,6 +10,7 @@ import {
   type StoreClip,
 } from "../../../../mods/desktop/store/videoPlayback";
 import { pictureCredit } from "./guides/picture-credits";
+import { joinPlayback } from "./store-demo-playback";
 import { pictureCopies } from "./store-picture-copies";
 
 /** Up to a full-width picture. Smaller places name their own size. */
@@ -115,6 +116,7 @@ export function StoreVideo({
           element.requestVideoFrameCallback(() => setCovered(!element.paused));
       },
       () => setPicture(element.src),
+      element.closest("[data-guide-motion]") ? joinPlayback : undefined,
     );
     return () => {
       detach?.();

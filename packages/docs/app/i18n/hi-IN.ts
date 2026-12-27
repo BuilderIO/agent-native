@@ -1216,6 +1216,8 @@ const hiIN = {
     photocraftIntro:
       "लेयर और मास्क से फ़ोटो संपादित करें। Agent-Native की मदद से PhotoCraft में एक डिवाइडर जोड़ें जिसे खींचकर आप अपने बदलावों की तुलना पुराने वर्शन से कर सकते हैं।",
     modDetail: {
+      modRequest: "अपने एजेंट से कहें, “{{app}} में {{mod}} मॉड जोड़ें।”",
+      customizeQuestion: "क्या मैं ऐप को अपने हिसाब से बदल सकता हूँ?",
       about: "{{app}} के बारे में",
       more: "{{app}} के लिए और मॉड",
       alternativeInfo:

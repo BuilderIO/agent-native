@@ -112,13 +112,20 @@ export function InterfaceGallery({
 }) {
   const t = useT();
   const [selected, setSelected] = useState(() => {
-    if (!shownAbove || slides.length < 2) return 0;
+    if (slides.length < 2 || (!shownAbove && !largeThumbs)) return 0;
     const path = (src: string) => src.split(/[?#]/)[0];
-    const picture = path(shownAbove.poster ?? shownAbove.src);
+    const picture = shownAbove && path(shownAbove.poster ?? shownAbove.src);
+    const movie = shownAbove && path(shownAbove.src);
+    if (largeThumbs) {
+      const moving = slides.findIndex(
+        ({ src, clip }) =>
+          clip && path(src) !== picture && path(clip.src) !== movie,
+      );
+      if (moving >= 0) return moving;
+    }
     const distinct = slides.findIndex(
       ({ src, clip }) =>
-        path(src) !== picture &&
-        (!clip || path(clip.src) !== path(shownAbove.src)),
+        path(src) !== picture && (!clip || path(clip.src) !== movie),
     );
     return Math.max(0, distinct);
   });

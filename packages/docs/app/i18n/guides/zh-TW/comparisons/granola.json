@@ -174,12 +174,12 @@
       "t": "Anarlog 把你自己的筆記、摘要和逐字稿並排保存。**適合想自行選擇哪家 AI 讀取會議的人。** 它以前叫 Hyprnote。"
     },
     "alt:granola:app:anarlog.slides[0].alt": {
-      "h": "9bd4085bdb16",
-      "t": "Anarlog 對自編通話的逐字稿，每行標記為 You 或 Speaker 1"
+      "h": "ae2ddf42a854",
+      "t": "Anarlog 逐字稿的特寫。Speaker 1 將預訂表單改到 1 月 15 日星期五，你把照片授權交給 Sam。Priya 的名字被聽成 PREA"
     },
     "alt:granola:app:anarlog.slides[0].caption": {
-      "h": "a1be053ff6a0",
-      "t": "這份逐字稿保留了 January 15。接下來兩份寫成 January 5。"
+      "h": "45221a309934",
+      "t": "Anarlog 在這通會議中同時捕捉到兩項變更，但聽錯了 Priya 的名字。"
     },
     "alt:granola:app:anarlog.slides[1].alt": {
       "h": "a1a842dc030d",
@@ -190,8 +190,8 @@
       "t": "用 Llama 3.2 時，Next Steps 漏掉了三項工作。"
     },
     "alt:granola:app:anarlog.slides[2].alt": {
-      "h": "42ccd699d5e9",
-      "t": "錄音中的 Anarlog 筆記，打了「ask Priya about the old logo」這條筆記，並有一個 Listening 按鈕"
+      "h": "9bd4085bdb16",
+      "t": "Anarlog 對自編通話的逐字稿，每行標記為 You 或 Speaker 1"
     },
     "alt:granola:app:anarlog.rev.intro": {
       "h": "b7d7d15449a2",
@@ -262,20 +262,20 @@
       "t": "Meetily 在你自己的電腦上轉寫並摘要通話，有多種 AI 模型可選。**適合主要想要私人逐字稿和摘要的人。**"
     },
     "alt:granola:app:meetily.slides[0].alt": {
+      "h": "d1466c01bb30",
+      "t": "Meetily 行動項目的特寫。John 會在 1 月 15 日星期五之前測試預訂表單，Sam 會在 1 月 12 日星期二之前寄出照片授權，Priya 則會在 1 月 14 日星期四之前寫好上市推廣電子郵件"
+    },
+    "alt:granola:app:meetily.slides[0].caption": {
+      "h": "2a2202048c15",
+      "t": "每項工作都有正確的負責人和截止日期。"
+    },
+    "alt:granola:app:meetily.slides[1].alt": {
       "h": "77687f04fb9c",
       "t": "Meetily 對自編通話的摘要放在它的逐字稿旁邊。一張表格寫著給 John 的預訂表截止 January 15、給 Sam 的照片授權截止 January 12、給 Priya 的上線寄信截止 January 14"
     },
-    "alt:granola:app:meetily.slides[0].caption": {
+    "alt:granola:app:meetily.slides[1].caption": {
       "h": "617423caa4aa",
       "t": "表格是對的。第一句錯誤地把網站交給了 Cedar 團隊。"
-    },
-    "alt:granola:app:meetily.slides[1].alt": {
-      "h": "45005ee4460a",
-      "t": "錄音中的 Meetily，逐字稿逐行填入"
-    },
-    "alt:granola:app:meetily.slides[1].caption": {
-      "h": "9b3621036814",
-      "t": "每行有時間，但沒有名字。"
     },
     "alt:granola:app:meetily.rev.intro": {
       "h": "c979b29085ca",
@@ -684,6 +684,22 @@
     "alt:granola:app:yogurt.slides[3].alt": {
       "h": "4494dbf9daac",
       "t": "錄音中的 Yogurt 會議，我的筆記下打了「ask Priya about the old logo」這條筆記"
+    },
+    "alt:granola:app:anarlog.slides[2].caption": {
+      "h": "a1be053ff6a0",
+      "t": "這份逐字稿保留了 January 15。接下來兩份寫成 January 5。"
+    },
+    "alt:granola:app:anarlog.slides[3].alt": {
+      "h": "42ccd699d5e9",
+      "t": "錄音中的 Anarlog 筆記，打了「ask Priya about the old logo」這條筆記，並有一個 Listening 按鈕"
+    },
+    "alt:granola:app:meetily.slides[2].alt": {
+      "h": "45005ee4460a",
+      "t": "錄音中的 Meetily，逐字稿逐行填入"
+    },
+    "alt:granola:app:meetily.slides[2].caption": {
+      "h": "9b3621036814",
+      "t": "每行有時間，但沒有名字。"
     }
   }
 }

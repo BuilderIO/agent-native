@@ -241,8 +241,8 @@
       "t": "**네, 다만 loudness는 내보낸 뒤에만 나타납니다.** maximizer를 master track에 넣고 threshold를 낮추면 레벨을 올릴 수 있습니다.\n\n믹싱 중 실시간 loudness 표시가 없으므로, 목표에 맞추려면 한 번 내보낸 뒤 필요하면 조정해야 합니다."
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
-      "h": "2618d6e9b2c5",
-      "t": "임계값이 -5.5 dB로 설정된 SoundCraft 마스터 트랙의 맥시마이저"
+      "h": "1c60271b5cac",
+      "t": "10개 채널이 있는 SoundCraft 웹 버전의 믹서입니다. 마스터 채널의 Maximizer에서 임계값을 0에서 −17 dB까지 내린 뒤 다시 0으로 올립니다."
     },
     "rev:soundcraft:story:podcast-loudness.credit[0]": {
       "h": "ccb21f20e016",

@@ -42,13 +42,22 @@ import {
 import { Highlights, Recommendation } from "./store-highlights";
 import { InterfaceGallery } from "./store-interface-gallery";
 import { ReviewMods } from "./store-mods";
-import { modsForApp } from "./store-mods-data";
+import { useModCopy } from "./store-mods-copy";
+import {
+  isReleasedMod,
+  modCardVideo,
+  modPoster,
+  modsForApp,
+} from "./store-mods-data";
 import { StoreActions } from "./store-open";
+import { modHref } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { reviewCopy as copy } from "./store-review-data";
 import { developmentReasons, gradeColumns } from "./store-scoring";
+import { useStorePath } from "./store-site-flag";
+import { StoreVideo } from "./store-video";
 
 const text =
   "m-0 max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
@@ -145,6 +154,18 @@ export function StoreReview({
   );
   const pictures = reviewMedia(review);
   const { windows } = pictures;
+  const path = useStorePath();
+  const modCopy = useModCopy();
+  const featured = modsForApp(app.id).find(
+    (mod) =>
+      isReleasedMod(mod) &&
+      modCardVideo(mod) &&
+      !pictures.used.has(modPoster(mod)?.split("?")[0] ?? ""),
+  );
+  const video = featured && modCardVideo(featured);
+  const poster = featured && modPoster(featured);
+  const used = new Set(pictures.used);
+  if (poster) used.add(poster.split("?")[0] ?? poster);
   const timings =
     trial && original.performance && review.performance
       ? {
@@ -224,7 +245,10 @@ export function StoreReview({
   }
   const products = [own, originalProduct];
   return (
-    <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
+    <div
+      data-guide-motion=""
+      className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]"
+    >
       <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className="flex flex-col gap-12 px-[var(--b-hero-px)] py-[var(--spacing-12)] md:gap-16">
           <header className={heroGrid(hero.length)}>
@@ -332,6 +356,38 @@ export function StoreReview({
             <ReviewParagraphs value={review.result} />
             <ReviewParagraphs value={review.snag} />
           </section>
+          {featured && video && poster && (
+            <section
+              className={section + " md:grid-cols-[1fr_2fr] md:gap-10"}
+              data-mod-example={featured.id}
+            >
+              <div className="grid content-start gap-4">
+                <h2 className={heading}>
+                  {t("store.modDetail.customizeQuestion")}
+                </h2>
+                <p className={text}>
+                  <Highlights text={modCopy.summary(featured.id)} />
+                </p>
+                <p className="m-0 select-text leading-relaxed">
+                  {t("store.modDetail.modRequest", {
+                    mod: modCopy.name(featured.id),
+                    app: review.name,
+                  })}
+                </p>
+                <Link className={link} to={modHref(path, featured)}>
+                  {t("features.mod")} · {modCopy.name(featured.id)}
+                </Link>
+              </div>
+              <div className="min-w-0 rounded-xl">
+                <StoreVideo
+                  clip={video}
+                  poster={poster}
+                  alt={video.alone?.alt ?? modCopy.summary(featured.id)}
+                  zoom
+                />
+              </div>
+            </section>
+          )}
           <FeatureReport
             slug={review.original}
             intro={
@@ -399,7 +455,7 @@ export function StoreReview({
               )
             }
           />
-          <ReviewMods appId={app.id} name={review.name} used={pictures.used} />
+          <ReviewMods appId={app.id} name={review.name} used={used} />
           <Recommendation heading={words.verdict} text={review.takeaway} />
           <ComparisonQuestions slug={review.id} items={localizedQuestions} />
 

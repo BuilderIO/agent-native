@@ -1134,6 +1134,8 @@ const zhCN = {
     photocraftIntro:
       "使用图层和蒙版编辑照片。通过 Agent-Native 为 PhotoCraft 添加一条可拖动的分隔线，滑动分隔线即可对比编辑后的照片与早期版本。",
     modDetail: {
+      modRequest: "可以对智能体说：“给 {{app}} 添加 {{mod}} 模组。”",
+      customizeQuestion: "我能自定义这个应用吗？",
       about: "关于 {{app}}",
       more: "更多 {{app}} 模组",
       alternativeInfo:

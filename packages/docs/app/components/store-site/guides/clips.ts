@@ -260,12 +260,12 @@ export const markmapTree: StudyClip = {
 };
 
 export const excalidrawStroke: StudyClip = {
-  src: "/store-preview/guides/excalidraw/excalidraw-stroke-clip.mp4?v=bd1772dde1",
+  src: "/store-preview/guides/excalidraw/excalidraw-stroke-clip.mp4?v=b45fabb357",
   poster:
-    "/store-preview/guides/excalidraw/excalidraw-stroke-clip.webp?v=05984557d1",
+    "/store-preview/guides/excalidraw/excalidraw-stroke-clip.webp?v=595a4e7eb1",
   width: 1280,
   height: 800,
-  alt: "Two selected rounded boxes in Excalidraw. Clicking the blue stroke swatch turns both outlines blue, then clicking black turns them back.",
+  alt: "Two labeled component boxes (Share dialog and Access check) joined by an arrow in Excalidraw. Selecting both and entering a muted blue hex color updates both outlines and labels to blue, then undo restores charcoal.",
 };
 
 export const excalidrawMermaid: StudyClip = {

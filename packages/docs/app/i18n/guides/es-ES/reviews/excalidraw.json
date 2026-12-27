@@ -97,12 +97,12 @@
       "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "9eff4aec2802",
-      "t": "Dos cuadros redondeados seleccionados en Excalidraw. Al hacer clic en la muestra azul del trazo, los dos contornos se vuelven azules; al hacer clic en la negra, vuelven a su color."
+      "h": "e49c9b436257",
+      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "9eff4aec2802",
-      "t": "Dos cuadros redondeados seleccionados en Excalidraw. Al hacer clic en la muestra azul del trazo, los dos contornos se vuelven azules; al hacer clic en la negra, vuelven a su color."
+      "h": "e49c9b436257",
+      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",

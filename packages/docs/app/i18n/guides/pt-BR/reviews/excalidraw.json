@@ -97,12 +97,12 @@
       "t": "Em um fluxograma criado a partir de Mermaid, a caixa Request access se move para baixo e sua seta No a acompanha. Desfazer retorna a caixa à sua posição original."
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "9eff4aec2802",
-      "t": "Duas caixas arredondadas selecionadas no Excalidraw. Ao clicar na amostra azul de contorno, os dois contornos ficam azuis; depois, ao clicar no preto, voltam à cor original."
+      "h": "e49c9b436257",
+      "t": "Duas caixas de componentes rotuladas (Share dialog e Access check) ligadas por uma seta no Excalidraw. Ao selecionar as duas e inserir uma cor azul suave em formato hex, os contornos e os rótulos de ambas ficam azuis; em seguida, desfazer restaura a cor cinza-carvão."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "9eff4aec2802",
-      "t": "Duas caixas arredondadas selecionadas no Excalidraw. Ao clicar na amostra azul de contorno, os dois contornos ficam azuis; depois, ao clicar no preto, voltam à cor original."
+      "h": "e49c9b436257",
+      "t": "Duas caixas de componentes rotuladas (Share dialog e Access check) ligadas por uma seta no Excalidraw. Ao selecionar as duas e inserir uma cor azul suave em formato hex, os contornos e os rótulos de ambas ficam azuis; em seguida, desfazer restaura a cor cinza-carvão."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
