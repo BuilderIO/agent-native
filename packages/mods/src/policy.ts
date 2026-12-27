@@ -28,11 +28,7 @@ type InstalledChange = {
   adapted: boolean;
 };
 
-export function checkSource(
-  patch: string,
-  repo: string,
-  hosts: readonly string[] = [],
-) {
+export function checkSource(patch: string, hosts: readonly string[] = []) {
   check(
     Array.isArray(hosts) &&
       hosts.every(
@@ -41,13 +37,6 @@ export function checkSource(
     "Expected exact network host names",
   );
   const result = inspectModPatch(patch, hosts);
-  if (
-    repo.toLowerCase() === "pingdotgg/t3code" &&
-    result.files.some((f) => !f.startsWith("apps/web/src/"))
-  )
-    result.blocked.push(
-      "This T3 change goes beyond the web interface. Server and startup changes are unsupported.",
-    );
   check(!result.blocked.length, "Mod blocked. " + result.blocked.join("\n"));
   return result;
 }
@@ -72,7 +61,7 @@ export function checkCandidate(mod: Mod, patch: string) {
     sameEdits(mod.patch, patch)
   )
     return;
-  checkSource(patch, mod.repo, mod.manifest.metadata.networkHosts);
+  checkSource(patch, mod.manifest.metadata.networkHosts);
 }
 
 function sameEdits(a: string, b: string) {
@@ -87,11 +76,18 @@ function sameEdits(a: string, b: string) {
 export async function checkRevocations(
   changes: { digest: string; source: string }[],
   required: boolean,
+  kind: "apps" | "mods" = "mods",
 ) {
   if (!changes.length) return;
   let revoked: string[];
   try {
-    const response = JSON.parse(await download(revocations));
+    const response = JSON.parse(
+      await download(
+        kind === "apps"
+          ? revocations.replace("community-mod-review", "community-apps")
+          : revocations,
+      ),
+    );
     check(
       Array.isArray(response?.revoked) &&
         response.revoked.every(
@@ -102,7 +98,8 @@ export async function checkRevocations(
     );
     revoked = response.revoked;
   } catch {
-    const reason = "Could not check for withdrawn mods. Reconnect and retry.";
+    const reason =
+      "Could not check for withdrawn " + kind + ". Reconnect and retry.";
     if (required) throw new Failure(1, reason);
     stderr.write(reason + "\n");
     return;
@@ -111,7 +108,9 @@ export async function checkRevocations(
     const commit = m.source.split("@").at(-1);
     check(
       !revoked.includes(m.digest) && !(commit && revoked.includes(commit)),
-      "This mod was withdrawn. Remove it before opening the app.",
+      kind === "apps"
+        ? "This app revision has been withdrawn."
+        : "This mod was withdrawn. Remove it before opening the app.",
     );
   }
 }
@@ -121,10 +120,24 @@ export async function authorizeLaunch(
   repo: string,
   changes: InstalledChange[],
   yes: boolean,
+  app?: { communityRepo?: string; base: string },
 ) {
-  if (!changes.length) return;
+  const community = app?.communityRepo;
+  if (!changes.length && !community) return;
   const notices: string[] = [];
   const fingerprints = [];
+  if (community) {
+    const pin = { digest: app.base, source: community + "@" + app.base };
+    await checkRevocations([pin], true, "apps");
+    notices.push(
+      "Community app from github.com/" +
+        community +
+        " at " +
+        app.base.slice(0, 10) +
+        ".",
+    );
+    fingerprints.push(pin);
+  }
   for (const change of changes) {
     check(oid(change.commit), "Missing mod commit");
     const patch = command(root, "git", [
@@ -156,15 +169,21 @@ export async function authorizeLaunch(
         if (hash(stock) === change.digest && sameEdits(stock, patch)) continue;
       }
     }
-    const report = checkSource(patch, repo, change.declaredHosts);
+    const report = checkSource(patch, change.declaredHosts);
     notices.push(
       [
-        change.id + " changes " + report.files.length + " file(s).",
+        change.id +
+          (change.source.startsWith("local:")
+            ? " (local package)"
+            : " from " + change.source) +
+          " changes " +
+          report.files.length +
+          " file(s).",
         ...report.warnings,
       ].join("\n"),
     );
   }
-  await checkRevocations(fingerprints, notices.length > 0);
+  if (changes.length) await checkRevocations(fingerprints, notices.length > 0);
   if (!notices.length) return;
   // Consent belongs to this user and checkout, never to a mod-supplied file.
   // Include the ordered final diffs and original pins. Always recheck withdrawals first.
@@ -178,7 +197,7 @@ export async function authorizeLaunch(
     return;
   const warning = [
     ...notices,
-    "No AI check was run. This code runs with the app’s access, including any files and agents it can use.",
+    "Only continue if you trust the author. This code hasn’t been independently reviewed. It could read your files, run commands or send data over the internet.",
   ].join("\n");
   stderr.write(warning + "\n");
   if (yes) return atomic(receipt, fingerprint);

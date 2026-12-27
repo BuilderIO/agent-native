@@ -1,4 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { IconBrandGithub } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
@@ -42,11 +43,30 @@ const t3 = apps.find((app) => app.id === "t3");
 
 export function useAppName() {
   const copy = useModCopy();
-  return (id: ModAppId) =>
-    id === "t3" ? (t3?.name ?? "T3 Code") : copy.appName(id);
+  // A repository host ("owner/repo") has no catalog name, so the repo is its name.
+  return (id: ModAppId | (string & {})) =>
+    id.includes("/")
+      ? id
+      : id === "t3"
+        ? (t3?.name ?? "T3 Code")
+        : copy.appName(id as Exclude<ModAppId, "t3">);
+}
+
+/** The mark for an app that has no official host: its GitHub repository. */
+function RepoMark({ size }: { size: number }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="grid shrink-0 place-items-center rounded-[22%] bg-[var(--b-bg-raised)] text-[var(--b-text-secondary)] ring-1 ring-[var(--b-border-subtle)]"
+      style={{ width: size, height: size }}
+    >
+      <IconBrandGithub size={Math.round(size * 0.6)} />
+    </span>
+  );
 }
 
 export function AppBadge({ app, size }: { app: string; size: number }) {
+  if (app.includes("/")) return <RepoMark size={size} />;
   if (app === "hyperframes")
     return (
       <img

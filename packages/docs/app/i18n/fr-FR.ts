@@ -1274,6 +1274,9 @@ const frFR = {
       },
     },
     freeAlternative: "Alternative gratuite et open source à {{product}}",
+    installCount_one: "{{formatted}} installation",
+    installCount_many: "{{formatted}} installations",
+    installCount_other: "{{formatted}} installations",
     terminalInstall: "Installer depuis le terminal",
     getPaused:
       "Le téléchargement est suspendu le temps de corriger un plantage avec les photos RAW.",
@@ -1319,16 +1322,17 @@ const frFR = {
       community: "Communauté",
       originLabel: "Origine",
       shelf: "Mods de la communauté",
+      appsShelf: "Applications de la communauté",
       byCreator: "Par {{creator}}",
       revision: "Révision {{revision}}",
       basicPassedDetail: "Vérifications de base réussies",
       basicFailed: "Échec des vérifications de base",
       basicPending: "Vérifications de base en attente",
       basicNotRun: "Vérifications de base non exécutées",
-      aiPassed: "Analyse IA Agent-Native réussie",
+      aiPassed:
+        "L’IA n’a détecté aucun problème de sécurité évident dans le code.",
       aiFailed: "L’analyse IA Agent-Native a trouvé des problèmes",
       aiPending: "Analyse IA Agent-Native en attente",
-      aiNotRun: "Aucune vérification par IA.",
       securityChecks: "Contrôles de sécurité",
       loadingChanges: "Chargement des modifications…",
       changesError: "Impossible de charger les modifications.",
@@ -1337,13 +1341,24 @@ const frFR = {
         "Les contrôles peuvent manquer du code malveillant. Un mod peut utiliser les mêmes fichiers, comptes et outils que son application. Le supprimer n’annule pas ses actions passées.",
       t3Access:
         "Ce mod peut accéder à vos discussions, fichiers et outils d’agent dans T3 Code.",
-      hostWarning: "Ce mod a les mêmes accès que {{app}}.",
+      accessTitle: "Que peut faire ce code ?",
+      accessDescription:
+        "Le code de la communauté peut modifier n’importe quelle partie de l’application. Il pourrait lire vos fichiers, exécuter des commandes ou envoyer des données sur internet.",
+      hostWarning:
+        "Installez ce code uniquement si vous faites confiance à {{creator}}. Il n’a pas été vérifié de manière indépendante.",
       hostWarningAccess: "Ce mod peut utiliser {{access}} dans {{app}}.",
       loading: "Chargement des mods de la communauté…",
+      appsLoading: "Chargement des applications de la communauté…",
       loadError:
         "Les mods de la communauté ne se chargent pas pour le moment. Les mods officiels fonctionnent toujours.",
       loadErrorTitle: "Les mods de la communauté ne se chargent pas",
       empty: "Aucun mod de la communauté n’est publié pour le moment.",
+      appsLoadErrorTitle:
+        "Les applications de la communauté ne se chargent pas",
+      appsLoadError:
+        "Les applications de la communauté ne se chargent pas pour le moment. Les applications officielles fonctionnent toujours.",
+      appsEmpty:
+        "Aucune application de la communauté n’est publiée pour le moment.",
       retry: "Réessayer",
       share: "Copier le lien",
       copied: "Lien copié",
@@ -1355,6 +1370,7 @@ const frFR = {
     report: {
       button: "Signaler",
       title: "Signaler ce mod",
+      appTitle: "Signaler cette application",
       body: "Que s’est-il passé avec {{name}} ?",
       reasonLabel: "Qu’est-ce qui ne va pas ?",
       reasonPlaceholder: "Décrivez le problème avec cette révision.",
@@ -1366,6 +1382,8 @@ const frFR = {
       sentTitle: "Merci pour le signalement",
       sentBody:
         "Nous examinerons cette révision. Le signalement ne modifie pas votre copie installée ; retirez le mod dans Agent-Native si vous ne voulez pas le garder.",
+      appSentBody:
+        "Nous examinerons ce signalement. Votre copie installée restera sur votre ordinateur jusqu’à ce que vous la supprimiez.",
       error:
         "Nous n’avons pas pu envoyer le signalement. Votre texte est toujours là ; réessayez dans un instant.",
       limit:

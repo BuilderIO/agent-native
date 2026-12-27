@@ -30,7 +30,7 @@ export interface Proof {
   payload: string;
   recipe: "desktop" | "upstream";
 }
-interface Source {
+export interface Source {
   proof?: Proof;
   id: string;
   base: string;

@@ -495,7 +495,7 @@ export function project(dir: string) {
       checkModCandidate(step.add, patch);
     }
     check(
-      !/^(?:old mode|new mode|new file mode (?!100644)|deleted file mode (?!100644))/m.test(
+      !/^(?:old mode|new mode|new file mode (?!100(?:644|755))|deleted file mode (?!100(?:644|755)))/m.test(
         patch,
       ),
       "File type change refused",

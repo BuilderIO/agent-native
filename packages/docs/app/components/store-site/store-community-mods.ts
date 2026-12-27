@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
+import { hostIdsForRepo } from "./store-mod-hosts";
+
 /**
  * Community mod listings from the Labs review service
  * (GET /dispatch/_agent-native/community-mod-review -> {mods}).
@@ -26,8 +28,14 @@ export interface CommunityMod {
   id: string;
   /** URL-safe slug under /apps/mods/. */
   slug: string;
-  /** Host app id from the package, e.g. "t3". */
+  /**
+   * The host this mod runs in: an official app id such as "t3", or the
+   * "owner/repo" of its validated target when no official host owns that
+   * repository. An id never contains "/", so the two cannot collide.
+   */
   app: string;
+  /** The validated mod.target repo, the app this mod changes. Not `repo`. */
+  target?: { repo: string } | undefined;
   /** Listing title. */
   name: string;
   summary: string;
@@ -35,7 +43,7 @@ export interface CommunityMod {
   /** Repository owner, using the author’s casing when it matches. */
   creator: string;
   creatorUrl?: string | undefined;
-  /** "owner/name" GitHub repository holding this revision. */
+  /** "owner/name" GitHub repository of the mod's author holding this revision. */
   repo: string;
   /** Git revision (shared ownership / report key with id). */
   revision: string;
@@ -169,6 +177,42 @@ function stringList(
   return out;
 }
 
+const repoPattern = /^[A-Za-z0-9-]+\/(?!\.{1,2}$)[A-Za-z0-9_.-]+$/;
+
+/** Only the whole-repo target {repo, subdir: "."} counts. Anything else is no target. */
+function targetOf(value: unknown): { repo: string } | undefined {
+  const target = record(value);
+  const repo = text(target?.repo, 200);
+  if (!target || target.subdir !== "." || !repo || !repoPattern.test(repo))
+    return undefined;
+  return { repo };
+}
+
+/** Whether the mod targets a GitHub app that has no official host in the Store. */
+export function isRepoHostMod(mod: Pick<CommunityMod, "app" | "target">) {
+  return (
+    !!mod.target && mod.app.toLowerCase() === mod.target.repo.toLowerCase()
+  );
+}
+
+/**
+ * The command that installs a repository-hosted mod. Known hosts keep the
+ * source-link command.
+ */
+export function communityInstallCommand(
+  mod: Pick<CommunityMod, "app" | "target" | "path" | "sourceUrl">,
+  plan = false,
+): string {
+  if (!mod.path || !mod.sourceUrl) return "";
+  return (
+    "npx an-mod@latest " +
+    (isRepoHostMod(mod) && mod.target
+      ? mod.target.repo + " " + mod.sourceUrl
+      : "add " + mod.sourceUrl) +
+    (plan ? " --plan" : "")
+  );
+}
+
 function normalizeItem(raw: unknown): CommunityMod | undefined {
   const item = record(raw);
   if (!item) return undefined;
@@ -176,13 +220,21 @@ function normalizeItem(raw: unknown): CommunityMod | undefined {
   const pkg = record(item.mod);
   const listing = record(item.listing);
   if (!id || !pkg || !listing) return undefined;
-  const app = text(pkg.app, 80);
+  const target = targetOf(pkg.target);
+  const declared = text(pkg.app, 80);
+  // A target decides the host. A package that names an official app but
+  // targets another repository must not borrow that app's name or page.
+  const official = target ? hostIdsForRepo(target.repo) : [];
+  const app = target
+    ? declared && official.includes(declared)
+      ? declared
+      : ((official.length === 1 ? official[0] : undefined) ?? target.repo)
+    : declared;
   const name = text(listing.title, 200);
   const summary = text(listing.summary, 600);
   const repo = text(item.repo, 200);
   if (!app || !name || !summary || !repo) return undefined;
-  if (!/^[A-Za-z0-9-]+\/(?!\.{1,2}$)[A-Za-z0-9_.-]+$/.test(repo))
-    return undefined;
+  if (!repoPattern.test(repo)) return undefined;
   const owner = repo.split("/")[0] ?? "";
   const author = text(pkg.author, 120);
   const creator =
@@ -211,6 +263,7 @@ function normalizeItem(raw: unknown): CommunityMod | undefined {
     id,
     slug,
     app,
+    target,
     name,
     summary,
     tags: stringList(listing.tags, 8, 32),
@@ -268,9 +321,17 @@ export function parseCommunityMods(payload: unknown): CommunityMod[] {
   if (!list) return [];
   const seen = new Set<string>();
   const mods: CommunityMod[] = [];
+  const casing = new Map<string, string>();
   for (const raw of list) {
-    const mod = normalizeItem(raw);
+    let mod = normalizeItem(raw);
     if (!mod) continue;
+    if (mod.target && isRepoHostMod(mod)) {
+      // One group per repository, however a package spells its owner.
+      const key = mod.target.repo.toLowerCase();
+      const repo = casing.get(key) ?? mod.target.repo;
+      casing.set(key, repo);
+      mod = { ...mod, app: repo, target: { repo } };
+    }
     let slug = mod.slug;
     if (seen.has(slug)) {
       const suffix = slugFrom(mod.id).slice(0, 24);
@@ -295,7 +356,7 @@ export function isListableCommunityMod(
     !!mod.slug &&
     !!mod.creator &&
     !!mod.revision &&
-    isSupportedHost(mod.app)
+    (isRepoHostMod(mod) || isSupportedHost(mod.app))
   );
 }
 

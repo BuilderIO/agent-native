@@ -1265,6 +1265,9 @@ const ptBR = {
       },
     },
     freeAlternative: "Alternativa gratuita e de código aberto ao {{product}}",
+    installCount_one: "{{formatted}} instalação",
+    installCount_many: "{{formatted}} instalações",
+    installCount_other: "{{formatted}} instalações",
     terminalInstall: "Instalar pelo terminal",
     getPaused:
       "O download está pausado enquanto corrigimos uma falha com fotos RAW.",
@@ -1307,16 +1310,17 @@ const ptBR = {
       community: "Comunidade",
       originLabel: "Origem",
       shelf: "Mods da comunidade",
+      appsShelf: "Aplicativos da comunidade",
       byCreator: "Por {{creator}}",
       revision: "Revisão {{revision}}",
       basicPassedDetail: "Verificações básicas concluídas com sucesso",
       basicFailed: "Verificações básicas falharam",
       basicPending: "Verificações básicas pendentes",
       basicNotRun: "Verificações básicas não executadas",
-      aiPassed: "Verificação com IA do Agent-Native aprovada",
+      aiPassed:
+        "A IA não encontrou problemas de segurança evidentes no código.",
       aiFailed: "A verificação com IA do Agent-Native encontrou problemas",
       aiPending: "Verificação com IA do Agent-Native pendente",
-      aiNotRun: "Nenhuma revisão por IA foi feita.",
       securityChecks: "Verificações de segurança",
       loadingChanges: "Carregando alterações…",
       changesError: "Não foi possível carregar as alterações.",
@@ -1325,13 +1329,22 @@ const ptBR = {
         "As verificações podem não detectar código malicioso. Um mod pode usar os mesmos arquivos, contas e ferramentas do aplicativo. Removê-lo não desfaz ações anteriores.",
       t3Access:
         "Este mod pode acessar suas conversas, arquivos e ferramentas de agente no T3 Code.",
-      hostWarning: "Este mod tem as mesmas permissões que {{app}}.",
+      accessTitle: "O que esse código pode fazer?",
+      accessDescription:
+        "O código da comunidade pode alterar qualquer parte do aplicativo. Ele pode ler seus arquivos, executar comandos ou enviar dados pela internet.",
+      hostWarning:
+        "Só instale se confiar em {{creator}}. Este código não passou por uma análise independente.",
       hostWarningAccess: "Este mod pode usar {{access}} em {{app}}.",
       loading: "Carregando mods da comunidade…",
+      appsLoading: "Carregando aplicativos da comunidade…",
       loadError:
         "Os mods da comunidade não estão carregando agora. Os mods oficiais continuam funcionando.",
       loadErrorTitle: "Os mods da comunidade não estão carregando",
       empty: "Nenhum mod da comunidade está listado agora.",
+      appsLoadErrorTitle: "Os aplicativos da comunidade não estão carregando",
+      appsLoadError:
+        "Os aplicativos da comunidade não estão carregando agora. Os aplicativos oficiais continuam funcionando.",
+      appsEmpty: "Nenhum aplicativo da comunidade está listado agora.",
       retry: "Tentar novamente",
       share: "Copiar link",
       copied: "Link copiado",
@@ -1343,6 +1356,7 @@ const ptBR = {
     report: {
       button: "Denunciar",
       title: "Denunciar este mod",
+      appTitle: "Denunciar este aplicativo",
       body: "Conte o que aconteceu com {{name}}.",
       reasonLabel: "O que está errado?",
       reasonPlaceholder: "Descreva o problema com esta revisão.",
@@ -1354,6 +1368,8 @@ const ptBR = {
       sentTitle: "Obrigado pela denúncia",
       sentBody:
         "Vamos analisar esta revisão. Denunciar não altera sua cópia instalada; remova o mod no Agent-Native se não quiser mantê-lo.",
+      appSentBody:
+        "Vamos analisar esta denúncia. Sua cópia instalada permanecerá no seu computador até você removê-la.",
       error:
         "Não conseguimos enviar a denúncia. Seu texto continua aqui; tente novamente em instantes.",
       limit:

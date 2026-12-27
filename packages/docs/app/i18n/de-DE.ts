@@ -1270,6 +1270,8 @@ const deDE = {
       },
     },
     freeAlternative: "Kostenlose Open-Source-Alternative zu {{product}}",
+    installCount_one: "{{formatted}} Installation",
+    installCount_other: "{{formatted}} Installationen",
     terminalInstall: "Über das Terminal installieren",
     getPaused:
       "Der Download ist pausiert, bis wir einen Absturz bei RAW-Fotos behoben haben.",
@@ -1314,16 +1316,17 @@ const deDE = {
       community: "Community",
       originLabel: "Herkunft",
       shelf: "Community-Mods",
+      appsShelf: "Community-Apps",
       byCreator: "Von {{creator}}",
       revision: "Revision {{revision}}",
       basicPassedDetail: "Grundprüfung bestanden",
       basicFailed: "Grundprüfungen fehlgeschlagen",
       basicPending: "Grundprüfungen ausstehend",
       basicNotRun: "Grundprüfungen nicht ausgeführt",
-      aiPassed: "KI-Scan von Agent-Native bestanden",
+      aiPassed:
+        "Die KI hat im Code keine offensichtlichen Sicherheitsprobleme gefunden.",
       aiFailed: "KI-Scan von Agent-Native fand Probleme",
       aiPending: "KI-Scan von Agent-Native ausstehend",
-      aiNotRun: "Keine KI-Prüfung durchgeführt.",
       securityChecks: "Sicherheitsprüfungen",
       loadingChanges: "Änderungen werden geladen…",
       changesError: "Die Änderungen konnten nicht geladen werden.",
@@ -1332,13 +1335,22 @@ const deDE = {
         "Prüfungen können schädlichen Code übersehen. Ein Mod kann dieselben Dateien, Konten und Werkzeuge wie die App nutzen. Entfernen macht frühere Aktionen nicht rückgängig.",
       t3Access:
         "Dieser Mod kann in T3 Code auf deine Chats, Dateien und Agentenwerkzeuge zugreifen.",
-      hostWarning: "Dieser Mod hat die gleichen Zugriffsrechte wie {{app}}.",
+      accessTitle: "Was kann dieser Code tun?",
+      accessDescription:
+        "Community-Code kann jeden Teil der App verändern. Er könnte deine Dateien lesen, Befehle ausführen oder Daten über das Internet senden.",
+      hostWarning:
+        "Installiere diesen Code nur, wenn du {{creator}} vertraust. Er wurde nicht unabhängig geprüft.",
       hostWarningAccess: "Dieser Mod kann in {{app}} auf {{access}} zugreifen.",
       loading: "Community-Mods werden geladen…",
+      appsLoading: "Community-Apps werden geladen…",
       loadError:
         "Community-Mods werden gerade nicht geladen. Offizielle Mods funktionieren weiterhin.",
       loadErrorTitle: "Community-Mods werden nicht geladen",
       empty: "Gerade sind keine Community-Mods gelistet.",
+      appsLoadErrorTitle: "Community-Apps werden nicht geladen",
+      appsLoadError:
+        "Community-Apps werden gerade nicht geladen. Offizielle Apps funktionieren weiterhin.",
+      appsEmpty: "Gerade sind keine Community-Apps gelistet.",
       retry: "Erneut versuchen",
       share: "Link kopieren",
       copied: "Link kopiert",
@@ -1350,6 +1362,7 @@ const deDE = {
     report: {
       button: "Melden",
       title: "Diesen Mod melden",
+      appTitle: "Diese App melden",
       body: "Was ist mit {{name}} passiert?",
       reasonLabel: "Was ist falsch?",
       reasonPlaceholder: "Beschreibe das Problem mit dieser Revision.",
@@ -1361,6 +1374,8 @@ const deDE = {
       sentTitle: "Danke für die Meldung",
       sentBody:
         "Wir prüfen diese Revision. Deine installierte Kopie ändert sich dadurch nicht; entferne den Mod in Agent-Native, wenn du ihn nicht behalten willst.",
+      appSentBody:
+        "Wir schauen uns diese Meldung an. Deine installierte Kopie bleibt auf deinem Computer, bis du sie entfernst.",
       error:
         "Der Bericht konnte nicht gesendet werden. Dein Text ist noch da; versuch es gleich erneut.",
       limit:

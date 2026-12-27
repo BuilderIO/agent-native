@@ -190,6 +190,26 @@ describe("community listings in the shared row template", () => {
 });
 
 describe("community mod detail in the shared template", () => {
+  it("only reports a clean AI result when the code check passed", () => {
+    stubFeed([]);
+    const mod = fixtureMod();
+    render(
+      <MemoryRouter>
+        <SnackbarProvider>
+          <StoreModDetail
+            community={{ ...mod, checks: { ...mod.checks, aiScan: "passed" } }}
+          />
+        </SnackbarProvider>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Security checks" }));
+    expect(
+      screen
+        .getByText("AI found no obvious security issues in the code.")
+        .closest("[hidden]"),
+    ).toBeNull();
+  });
+
   it("shows the host warning, checks, source path link, and Report", async () => {
     stubFeed([]);
     const mod = fixtureMod();
@@ -203,17 +223,33 @@ describe("community mod detail in the shared template", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
       "Approval Inbox",
     );
-    expect(
-      screen.getByText(
-        /This mod can access your chats, files and agent tools in T3 Code/,
-      ),
-    ).toBeTruthy();
+    const author = screen.getByRole("link", { name: "@Maya" });
+    expect(author.getAttribute("target")).toBe("_blank");
+    expect(author.getAttribute("href")?.toLowerCase()).toBe(
+      "https://github.com/maya",
+    );
+    expect(author.closest("p")?.textContent).toMatch(
+      /Only install if you trust @Maya.*independently reviewed/i,
+    );
+    const access = screen.getByRole("button", {
+      name: "What can this code do?",
+    });
+    fireEvent.click(access);
+    expect(screen.getByText(/read your files, run commands/)).toBeTruthy();
+    fireEvent.click(access);
     expect(screen.getByText(/Basic checks passed/)).toBeTruthy();
-    expect(screen.getByText(/No AI review was run/)).toBeTruthy();
+    expect(screen.queryByText(/AI review|AI scan|AI found/i)).toBeNull();
     const checks = screen.getByRole("button", { name: "Security checks" });
     expect(checks.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(checks);
     expect(checks.getAttribute("aria-expanded")).toBe("true");
+    expect(
+      screen
+        .getByText(
+          /This mod can access your chats, files and agent tools in T3 Code/,
+        )
+        .closest("[hidden]"),
+    ).toBeNull();
     expect(
       screen.getByText(/Basic checks passed/).closest("[hidden]"),
     ).toBeNull();

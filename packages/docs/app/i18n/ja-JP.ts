@@ -1247,6 +1247,8 @@ const jaJP = {
       },
     },
     freeAlternative: "{{product}} に代わる無料のオープンソースアプリ",
+    installCount_one: "{{formatted}}件のインストール",
+    installCount_other: "{{formatted}}件のインストール",
     terminalInstall: "ターミナルからインストール",
     getPaused:
       "RAW 写真でクラッシュする問題を修正しているため、入手を一時停止しています。",
@@ -1291,16 +1293,17 @@ const jaJP = {
       community: "コミュニティ",
       originLabel: "提供元",
       shelf: "コミュニティ Mod",
+      appsShelf: "コミュニティアプリ",
       byCreator: "{{creator}} さん",
       revision: "リビジョン {{revision}}",
       basicPassedDetail: "基本チェックに合格",
       basicFailed: "基本チェックに失敗しました",
       basicPending: "基本チェック保留中",
       basicNotRun: "基本チェック未実行",
-      aiPassed: "Agent-Native AI スキャンに合格",
+      aiPassed:
+        "AI はコードに明らかなセキュリティ上の問題を検出しませんでした。",
       aiFailed: "Agent-Native AI スキャンで問題が見つかりました",
       aiPending: "Agent-Native AI スキャン保留中",
-      aiNotRun: "AI による確認は行われていません。",
       securityChecks: "セキュリティチェック",
       loadingChanges: "変更を読み込み中…",
       changesError: "変更を読み込めませんでした。",
@@ -1309,13 +1312,22 @@ const jaJP = {
         "チェックで有害なコードを見落とす場合があります。Mod はアプリと同じファイル、アカウント、ツールを使用できます。削除しても実行済みの操作は元に戻りません。",
       t3Access:
         "この Mod は T3 Code のチャット、ファイル、エージェントツールにアクセスできます。",
-      hostWarning: "この Mod は {{app}} と同じアクセス権で動作します。",
+      accessTitle: "このコードは何ができますか？",
+      accessDescription:
+        "コミュニティのコードはアプリのあらゆる部分を変更できます。ファイルを読む、コマンドを実行する、インターネット経由でデータを送信する可能性があります。",
+      hostWarning:
+        "{{creator}} を信頼できる場合にのみインストールしてください。このコードは独立した審査を受けていません。",
       hostWarningAccess: "この Mod は {{app}} で {{access}} を使用できます。",
       loading: "コミュニティ Mod を読み込み中…",
+      appsLoading: "コミュニティアプリを読み込み中…",
       loadError:
         "現在コミュニティ Mod を読み込めません。公式 Mod は引き続き利用できます。",
       loadErrorTitle: "コミュニティ Mod を読み込めません",
       empty: "現在コミュニティ Mod は掲載されていません。",
+      appsLoadErrorTitle: "コミュニティアプリを読み込めません",
+      appsLoadError:
+        "現在コミュニティアプリを読み込めません。公式アプリは引き続き利用できます。",
+      appsEmpty: "現在コミュニティアプリは掲載されていません。",
       retry: "再試行",
       share: "リンクをコピー",
       copied: "リンクをコピーしました",
@@ -1327,6 +1339,7 @@ const jaJP = {
     report: {
       button: "報告",
       title: "この Mod を報告",
+      appTitle: "このアプリを報告",
       body: "{{name}} で何が起きたか教えてください。",
       reasonLabel: "問題点は？",
       reasonPlaceholder: "このリビジョンの問題を説明してください。",
@@ -1338,6 +1351,8 @@ const jaJP = {
       sentTitle: "ご報告ありがとうございます",
       sentBody:
         "このリビジョンを確認します。報告してもインストール済みのコピーは変わりません。不要な場合は Agent-Native で Mod を削除してください。",
+      appSentBody:
+        "この報告を確認します。インストール済みのコピーは削除するまでコンピューターに残ります。",
       error:
         "報告を送信できませんでした。入力内容は保持されています。少し待って再試行してください。",
       limit:
