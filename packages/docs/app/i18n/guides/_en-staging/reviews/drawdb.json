@@ -54,8 +54,8 @@
       "en": "drawDB is a free, open-source database designer you can use in the browser without an account. Free diagrams stay in one browser, and live editing with colleagues costs extra."
     },
     "rev:drawdb:v.intro": {
-      "h": "321dc1af3336",
-      "en": "In drawDB you can design a database by drawing tables or typing DBML. **What changes when a colleague needs to edit the diagram with you?**"
+      "h": "6d39d4f55021",
+      "en": "You’ve sketched out a database and a colleague wants to work on it with you. **What will it cost to edit the same diagram together?**"
     },
     "rev:drawdb:v.good[0]": {
       "h": "bd75aef4afa1",

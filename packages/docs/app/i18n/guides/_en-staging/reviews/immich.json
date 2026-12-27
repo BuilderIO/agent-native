@@ -10,8 +10,8 @@
       "en": "Reviewed December 2026 · Self-hosted Immich"
     },
     "rev:immich:intro": {
-      "h": "cff2bc48af16",
-      "en": "Immich lets you keep your family’s photos on your own drives. When the whole family uses it, you’re also taking on **the job of keeping everyone’s backups running**."
+      "h": "3c1cd0f25379",
+      "en": "When one computer backs up the whole family’s phones, **protecting the albums and names** matters as much as saving the photos."
     },
     "rev:immich:choice": {
       "h": "4d72c5faaeaa",
@@ -58,8 +58,8 @@
       "en": "The full version of Immich backs up phone photos to a server you run and lets you find them by face or description."
     },
     "rev:immich:v.intro": {
-      "h": "cff2bc48af16",
-      "en": "Immich lets you keep your family’s photos on your own drives. When the whole family uses it, you’re also taking on **the job of keeping everyone’s backups running**."
+      "h": "3c1cd0f25379",
+      "en": "When one computer backs up the whole family’s phones, **protecting the albums and names** matters as much as saving the photos."
     },
     "rev:immich:v.good[0]": {
       "h": "75473c53afd9",

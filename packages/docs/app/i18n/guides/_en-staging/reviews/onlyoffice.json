@@ -54,8 +54,8 @@
       "en": "ONLYOFFICE lets you edit Word files offline for free. We checked what happened to page breaks, comments and tracked changes when we saved a copy for someone using Word."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "3d3fe077377b",
-      "en": "ONLYOFFICE is a free office suite that opens Word files offline. When two reviewers mark up a draft, **each comment needs to stay with the right passage**."
+      "h": "c662472a7cbf",
+      "en": "When two reviewers mark up a draft, **each comment needs to stay with the right passage**. What happens when you send the document back to Word?"
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",

@@ -10,8 +10,8 @@
       "en": "Reviewed December 2026"
     },
     "rev:svgedit:intro": {
-      "h": "4048b5438a5b",
-      "en": "SVG-Edit lets you change an icon in your browser or edit its code directly. Even a small repair can mean **preserving every curve and shadow** around the part you change."
+      "h": "aca4f6e826ce",
+      "en": "When you fix one color or label in a drawing, will the rest **keep every curve, font and shadow** when it returns to Illustrator or goes to a developer?"
     },
     "rev:svgedit:choice": {
       "h": "200eb27d1fd8",
@@ -58,8 +58,8 @@
       "en": "SVG-Edit makes quick work of changing an icon or logo. See where it falls short for original illustrations, Illustrator files and print."
     },
     "rev:svgedit:v.intro": {
-      "h": "4048b5438a5b",
-      "en": "SVG-Edit lets you change an icon in your browser or edit its code directly. Even a small repair can mean **preserving every curve and shadow** around the part you change."
+      "h": "aca4f6e826ce",
+      "en": "When you fix one color or label in a drawing, will the rest **keep every curve, font and shadow** when it returns to Illustrator or goes to a developer?"
     },
     "rev:svgedit:v.good[0]": {
       "h": "bacccf70c78d",

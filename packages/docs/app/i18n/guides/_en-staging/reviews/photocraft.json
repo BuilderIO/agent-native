@@ -10,8 +10,8 @@
       "en": "Reviewed December 2026 · Early alpha"
     },
     "rev:photocraft:intro": {
-      "h": "35dab5d9de52",
-      "en": "PhotoCraft is a free editor for layered photos and graphics. **Can you hand a PSD back to a client** with the text, cutouts and effects ready for another revision?"
+      "h": "8b5081f0210a",
+      "en": "**Can you hand a PSD back to a client** with the text, cutouts and effects ready for another revision?"
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -62,8 +62,8 @@
       "en": "PhotoCraft brings Photoshop’s layout, shortcuts and PSD workflow to a free early-alpha editor, without Photoshop plug-ins, Generative Fill or clean one-click cutouts."
     },
     "rev:photocraft:v.intro": {
-      "h": "35dab5d9de52",
-      "en": "PhotoCraft is a free editor for layered photos and graphics. **Can you hand a PSD back to a client** with the text, cutouts and effects ready for another revision?"
+      "h": "8b5081f0210a",
+      "en": "**Can you hand a PSD back to a client** with the text, cutouts and effects ready for another revision?"
     },
     "rev:photocraft:v.good[0]": {
       "h": "a7d9f876dda5",
@@ -374,14 +374,30 @@
       "en": ", a free add-on in beta, says it can do both on a recent graphics card or an Apple silicon Mac. We haven’t tried it, and its guide only lists PhotoCraft versions up to 0.23."
     },
     "rev:photocraft:story:removing-objects.credit[0]": {
-      "h": "94d6a11f3fd4",
-      "en": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+      "h": "3198150cc692",
+      "en": "Pablo Garcia Saldaña"
     },
     "rev:photocraft:story:removing-objects.credit[1]": {
       "h": "d03502c43d74",
       "en": ", "
     },
     "rev:photocraft:story:removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "en": "CC0 1.0"
+    },
+    "rev:photocraft:story:removing-objects.credit[3]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "rev:photocraft:story:removing-objects.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "en": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "rev:photocraft:story:removing-objects.credit[5]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:photocraft:story:removing-objects.credit[6]": {
       "h": "c46701fbec13",
       "en": "CC BY 4.0"
     },
@@ -736,6 +752,18 @@
     "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
       "h": "005e74d618b4",
       "en": "The bus covered with rough, repeated rock in PhotoCraft"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "en": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "en": "CC0 1.0"
     },
     "gr:reviews/photocraft:Adobe Photoshop:Performance.s": {
       "h": "aed4a2a5c83d",

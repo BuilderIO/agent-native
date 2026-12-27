@@ -625,6 +625,18 @@
       "h": "005e74d618b4",
       "en": "The bus covered with rough, repeated rock in PhotoCraft"
     },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "en": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "en": "CC0 1.0"
+    },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.s": {
       "h": "aed4a2a5c83d",
       "en": "We haven’t finished timing Photoshop for this comparison yet."

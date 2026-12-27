@@ -10,8 +10,8 @@
       "en": "Reviewed December 2026 · Apple silicon, macOS 26 or later"
     },
     "rev:compositor:intro": {
-      "h": "bf8609b03ee3",
-      "en": "Compositor combines photos, text and effects on a Mac. A poster that’s ready to print today might still need **another round of edits in Photoshop** next month."
+      "h": "e0c9a210c64f",
+      "en": "A poster that’s ready to print today might still need **another round of edits in Photoshop** next month. Will your colors, lettering and layers survive the round trip?"
     },
     "rev:compositor:choice": {
       "h": "8b24839d118a",
@@ -58,8 +58,8 @@
       "en": "Compositor suits people with a newer Mac who want a simple photo editor and mostly share finished images. Keep Photoshop if you trade layered PSDs."
     },
     "rev:compositor:v.intro": {
-      "h": "bf8609b03ee3",
-      "en": "Compositor combines photos, text and effects on a Mac. A poster that’s ready to print today might still need **another round of edits in Photoshop** next month."
+      "h": "e0c9a210c64f",
+      "en": "A poster that’s ready to print today might still need **another round of edits in Photoshop** next month. Will your colors, lettering and layers survive the round trip?"
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -316,6 +316,18 @@
     "rev:compositor:story:removing-objects.b[2].img[2].alt": {
       "h": "a534ea626cee",
       "en": "The bus replaced with desert ground in Compositor, with a hill cut off sharply and a pale, smudged patch of sky"
+    },
+    "rev:compositor:story:removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "en": "Pablo Garcia Saldaña"
+    },
+    "rev:compositor:story:removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:compositor:story:removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "en": "CC0 1.0"
     },
     "rev:compositor:qa[0][0]": {
       "h": "78393e6132a2",
@@ -644,6 +656,18 @@
     "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
       "h": "005e74d618b4",
       "en": "The bus covered with rough, repeated rock in PhotoCraft"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "en": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "en": "CC0 1.0"
     },
     "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
       "h": "aed4a2a5c83d",

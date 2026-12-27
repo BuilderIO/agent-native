@@ -58,8 +58,8 @@
       "en": "OpenClaw runs an AI assistant on a computer you manage, and the edition you choose determines whether it can work on a schedule."
     },
     "rev:openclaw:v.intro": {
-      "h": "c224a34279e5",
-      "en": "OpenClaw is a free assistant that runs on your own computer, with a model you choose. If you want a report waiting every morning, think about **what happens while your laptop is asleep**."
+      "h": "fa548ce36e1f",
+      "en": "If you want an assistant to have a report waiting every morning, think about **what happens while your laptop is asleep**. Running OpenClaw yourself also puts you in charge of model bills, permissions and which edition includes schedules."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",

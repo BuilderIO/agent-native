@@ -10,8 +10,8 @@
       "en": "Reviewed December 2026 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "0057b32632cc",
-      "en": "FigCraft lets you design websites and build clickable prototypes offline for free. The challenge comes when a team needs **the same button to stay in sync across files**."
+      "h": "139f8388c29a",
+      "en": "Your team changes the color of a button used across a dozen designs. **Will every copy update**, even in another file?"
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -58,8 +58,8 @@
       "en": "FigCraft is a free, open-source design app that runs offline. It covers drawing, prototypes and developer handoff, but a Figma copy can lose notes and pattern fills."
     },
     "rev:figcraft:v.intro": {
-      "h": "0057b32632cc",
-      "en": "FigCraft lets you design websites and build clickable prototypes offline for free. The challenge comes when a team needs **the same button to stay in sync across files**."
+      "h": "139f8388c29a",
+      "en": "Your team changes the color of a button used across a dozen designs. **Will every copy update**, even in another file?"
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",

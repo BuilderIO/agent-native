@@ -54,8 +54,8 @@
       "en": "MaterialCraft builds repeating 3D materials from blocks you can adjust with sliders, and renders the finished images. See what it cannot hand to another app."
     },
     "rev:materialcraft:v.intro": {
-      "h": "d4a7882485b2",
-      "en": "Game artists can build a surface in MaterialCraft and vary it with sliders. **Can a teammate still adjust the finish** once it leaves your hands?"
+      "h": "403f68a71d47",
+      "en": "Your teammate likes the stone wall but wants narrower gaps. **Can they adjust the spacing themselves**, or do you need to send another set of textures?"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",

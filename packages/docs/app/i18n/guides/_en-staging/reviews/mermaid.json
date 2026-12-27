@@ -54,8 +54,8 @@
       "en": "Mermaid Live Editor turns text into sequence diagrams, flowcharts and database diagrams that rearrange themselves as you type. See where manual layout still wins."
     },
     "rev:mermaid:v.intro": {
-      "h": "6544ab06046a",
-      "en": "Mermaid Live Editor turns a few lines of text into a flowchart. When the plan changes, **how much rearranging will you have to do?**"
+      "h": "0aab623ac335",
+      "en": "Add a step in the middle of a flowchart and the arrows around it may need to move. **How much rearranging can you leave to Mermaid?**"
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",

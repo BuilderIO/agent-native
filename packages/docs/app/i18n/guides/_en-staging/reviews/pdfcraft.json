@@ -54,8 +54,8 @@
       "en": "PdfCraft is a free PDF editor for combining files, rearranging pages and filling forms. Changing one word shifted the layout in our test, and hidden text survived redaction."
     },
     "rev:pdfcraft:v.intro": {
-      "h": "5977d1e925ac",
-      "en": "PdfCraft is a free editor for assembling PDFs and filling in forms. If you black out a name, **can someone still find it in the file**?"
+      "h": "e7024fa510b2",
+      "en": "If you black out a client’s name in a PDF, **can someone still find it in the file**?"
     },
     "rev:pdfcraft:v.good[0]": {
       "h": "c331458b2852",

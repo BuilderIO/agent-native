@@ -10,8 +10,8 @@
       "en": "Documentation reviewed December 2026"
     },
     "rev:open-webui:intro": {
-      "h": "1d3723450c65",
-      "en": "Open WebUI is a free chat app you run yourself, for people who want to choose their own model instead of using one provider’s. **Run a model on your own computer and keep chats offline**, or connect a hosted one."
+      "h": "b54a477bcaf2",
+      "en": "Leaving OpenAI’s hosted chat puts you in charge of **the computer it runs on, the model you pick and any bill that comes with it**. Web search, image generation and mobile access also depend on how you set it up."
     },
     "rev:open-webui:choice": {
       "h": "2b86dea2d16d",
@@ -58,8 +58,8 @@
       "en": "Open WebUI runs local or hosted AI models in a free chat interface you control, trading ChatGPT’s built-in search, image tools and hosting for model choice and offline use."
     },
     "rev:open-webui:v.intro": {
-      "h": "4eaa6123e8ff",
-      "en": "Open WebUI is a free chat app where you choose the model behind your answers, instead of relying on OpenAI to run everything. That puts you in charge of **the computer it runs on, the model you pick and any bill that comes with it**."
+      "h": "b54a477bcaf2",
+      "en": "Leaving OpenAI’s hosted chat puts you in charge of **the computer it runs on, the model you pick and any bill that comes with it**. Web search, image generation and mobile access also depend on how you set it up."
     },
     "rev:open-webui:v.good[0]": {
       "h": "103eeb2ef811",

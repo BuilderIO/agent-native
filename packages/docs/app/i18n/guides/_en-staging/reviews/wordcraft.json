@@ -54,8 +54,8 @@
       "en": "WordCraft is a free word processor with Word’s tabs, styles and review tools, for documents you write and edit on your own. It can’t run Word macros or edit live with colleagues."
     },
     "rev:wordcraft:v.intro": {
-      "h": "c7243f003f00",
-      "en": "WordCraft is a free word processor with familiar Word tabs. If a report has tables and pictures, **will the page numbers still match** when a colleague opens it in Word?"
+      "h": "dcb555325b3b",
+      "en": "If a report has tables and pictures, **will the page numbers still match** when a colleague opens it in Word?"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -538,8 +538,8 @@
       "en": "Word can translate a document. WordCraft can’t."
     },
     "rev:wordcraft:note:runs-on-linux": {
-      "h": "2f560599a733",
-      "en": "WordCraft offers a Linux desktop app."
+      "h": "8ab88f305408",
+      "en": "WordCraft offers a Linux desktop app. We couldn’t confirm whether Microsoft offers a current Linux version of Word."
     },
     "rev:wordcraft:note:citations": {
       "h": "1994bb62b69f",

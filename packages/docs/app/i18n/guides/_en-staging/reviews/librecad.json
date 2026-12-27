@@ -54,8 +54,8 @@
       "en": "LibreCAD draws 2D plans and parts you exchange as DXF and print as a scaled PDF sheet. See how its sheets, units and text survive a round trip."
     },
     "rev:librecad:v.intro": {
-      "h": "a4598e0c4418",
-      "en": "LibreCAD lets you move a wall, update its dimensions and print a floor plan to scale. **Will the sheets still look right** when your client reopens the drawing?"
+      "h": "f4bbcf337f2c",
+      "en": "You move a wall in a floor plan and send the drawing back to your client. **Will every sheet still be there** when they open it in AutoCAD?"
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",

@@ -54,8 +54,8 @@
       "en": "QCAD Community is a free 2D drafting app for DXF drawings and scaled PDFs. Keep AutoCAD if clients need DWG files or editable sheet layouts."
     },
     "rev:qcad:v.intro": {
-      "h": "f30699e7b9fd",
-      "en": "QCAD lets you draw precise 2D plans and print them to scale. **Which tools can you keep using for free** when the Professional trial ends?"
+      "h": "5ec6a65c1e88",
+      "en": "The QCAD Professional trial is over, but your drawing is only half finished. **Which tools can you keep using for free?**"
     },
     "rev:qcad:v.good[0]": {
       "h": "a5fb853fda42",
@@ -194,8 +194,8 @@
       "en": "Community doesn’t include them. The grade doesn’t rate how well QCAD Community handles a simple 2D drawing."
     },
     "rev:qcad:method[13][0]": {
-      "h": "af16ae99cc80",
-      "en": "The two people quoted about QCAD didn’t say which edition they used. Last updated December 2026."
+      "h": "87882379c172",
+      "en": "The people quoted about QCAD didn’t say which edition they used. Last updated December 2026."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -418,8 +418,8 @@
       "en": "One QCAD user likes **how much you can do by typing**. Another found it straightforward. Neither named the edition."
     },
     "rev:qcad:rep:fb[1].miss": {
-      "h": "8101270f7255",
-      "en": "The same user who liked the price missed **3D modeling**."
+      "h": "9bfedababb00",
+      "en": "The same user who liked the price missed **3D modeling**. An architect coming from other CAD software found **the workflow unfamiliar**."
     },
     "rev:qcad:rep:fb[1].q[0].text": {
       "h": "eb76f137959c",
@@ -436,6 +436,14 @@
     "rev:qcad:rep:fb[1].q[1].source": {
       "h": "c4779eb3fce1",
       "en": "Hacker News, 2026, edition unspecified"
+    },
+    "rev:qcad:rep:fb[1].q[2].text": {
+      "h": "27045a0c6440",
+      "en": "However, I noticed it has many differencies to its workflow compared to common commercial CAD drafting software, like AutoCAD. For example, I need to click on the command line in order to type"
+    },
+    "rev:qcad:rep:fb[1].q[2].source": {
+      "h": "7ad2e3cdadd9",
+      "en": "QCAD forum, 2026, edition unspecified"
     },
     "rev:qcad:note:dwg-files": {
       "h": "df6c81e4c093",

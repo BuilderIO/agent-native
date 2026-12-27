@@ -54,8 +54,8 @@
       "en": "DeckCraft is a free, open-source editor for talks you write yourself, with tabs, thumbnails and speaker notes where PowerPoint puts them. Video in a talk and complex animations need rehearsal, and the web edition can’t use fonts installed on your computer."
     },
     "rev:deckcraft:v.intro": {
-      "h": "f884b7ce5010",
-      "en": "DeckCraft puts familiar PowerPoint tools in a free slide editor. Will a company deck **keep its custom fonts and animations** on the computer you present from?"
+      "h": "b9132366bdb7",
+      "en": "Will your PowerPoint deck **keep its custom fonts and animations** when you present it in DeckCraft?"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",

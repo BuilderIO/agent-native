@@ -10,8 +10,8 @@
       "en": "Reviewed December 2026"
     },
     "rev:openpencil:intro": {
-      "h": "8ff9cbc625f0",
-      "en": "OpenPencil lets you edit a local Figma file without an account. If you change a heading, **what else changes when the file goes back to Figma?**"
+      "h": "268ac90efe6d",
+      "en": "You only need to change a heading. **What else changes** when the file goes back to Figma?"
     },
     "rev:openpencil:choice": {
       "h": "476a80ef216b",
@@ -58,8 +58,8 @@
       "en": "OpenPencil lets you edit local Figma files for free. See how it handles design changes and where you’ll miss prototypes, plugins and team libraries."
     },
     "rev:openpencil:v.intro": {
-      "h": "8ff9cbc625f0",
-      "en": "OpenPencil lets you edit a local Figma file without an account. If you change a heading, **what else changes when the file goes back to Figma?**"
+      "h": "268ac90efe6d",
+      "en": "You only need to change a heading. **What else changes** when the file goes back to Figma?"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",

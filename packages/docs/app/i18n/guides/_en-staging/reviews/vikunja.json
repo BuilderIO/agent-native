@@ -294,8 +294,8 @@
       "en": "**Sharing a shopping list.** One person who runs Vikunja at home says their household no longer runs out of milk because of poor communication."
     },
     "rev:vikunja:rep:fb[0].miss": {
-      "h": "0d901006154d",
-      "en": "**Keyboard controls.** One person running Vikunja locally wished they could do more from the keyboard."
+      "h": "c87bb08bfa49",
+      "en": "**Keyboard controls.** One person trying Vikunja found that common keyboard shortcuts don’t work everywhere."
     },
     "rev:vikunja:rep:fb[0].q[0].text": {
       "h": "e5e6ebb96437",
@@ -314,12 +314,12 @@
       "en": "Hacker News, 2025"
     },
     "rev:vikunja:rep:fb[0].q[2].text": {
-      "h": "6ee2a50ca77c",
-      "en": "I've also been using Vikunja locally for myself, but the UX really isn't the best and it isn't keyboard-driven which is a bit of a shame."
+      "h": "0d4a57e05219",
+      "en": "However the webinterface often requires many clicks for basic things. Typical keyboard shortcuts (ESC to close, CTRL+ENTER to save, ...) don't work everywhere."
     },
     "rev:vikunja:rep:fb[0].q[2].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
+      "h": "da41a55ad764",
+      "en": "Mastodon, 2026"
     },
     "rev:vikunja:note:priorities": {
       "h": "39e6a26dfc4f",

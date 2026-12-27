@@ -54,8 +54,8 @@
       "en": "DBeaver Community is a free SQL editor that keeps several databases in one window. It draws links between tables and previews edits as SQL before they run. Renaming a column across queries needs care, and charts of query results are a paid extra."
     },
     "rev:dbeaver:v.intro": {
-      "h": "4b05f0547538",
-      "en": "DBeaver Community lets you explore tables, write SQL and edit rows in one window. Before you save, **can you tell exactly which data will change?**"
+      "h": "90634b1adca6",
+      "en": "You’ve changed one cell in a live database. Before you save, **can you check the SQL that DBeaver will run?**"
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",

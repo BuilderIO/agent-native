@@ -10,8 +10,8 @@
       "en": "Reviewed December 2026"
     },
     "rev:squoosh:intro": {
-      "h": "ed720687c3e6",
-      "en": "Squoosh compresses pictures in your browser and shows the original beside the result. **How small can you make a photo** before fine detail starts to disappear?"
+      "h": "b2c40a3dc687",
+      "en": "**How small can you shrink a photo** before fine detail breaks up, without uploading it to someone else’s server? And is tuning each image by hand worth giving up TinyPNG’s batch queue?"
     },
     "rev:squoosh:choice": {
       "h": "f772448a6e07",
@@ -58,8 +58,8 @@
       "en": "Squoosh lets you shrink a photo in your browser and see how much detail you lose before you save it. TinyPNG handles up to 20 pictures per free session."
     },
     "rev:squoosh:v.intro": {
-      "h": "ed720687c3e6",
-      "en": "Squoosh compresses pictures in your browser and shows the original beside the result. **How small can you make a photo** before fine detail starts to disappear?"
+      "h": "b2c40a3dc687",
+      "en": "**How small can you shrink a photo** before fine detail breaks up, without uploading it to someone else’s server? And is tuning each image by hand worth giving up TinyPNG’s batch queue?"
     },
     "rev:squoosh:v.good[0]": {
       "h": "dbc449ba50f8",

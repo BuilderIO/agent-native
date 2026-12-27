@@ -54,8 +54,8 @@
       "en": "CADCraft’s free web app suits DXF plans that won’t go back to AutoCAD. Keep AutoCAD if clients need editable drawings back, 3D models or linked sheet sets."
     },
     "rev:cadcraft:v.intro": {
-      "h": "f6cd1bcccf80",
-      "en": "CADCraft lets you draft a floor plan to scale and print it for free. If a client sends you an AutoCAD drawing, **what survives the trip back?**"
+      "h": "0a5434ab3885",
+      "en": "A client sends you an AutoCAD drawing for one small change. **Will they still be able to edit it** when you send it back?"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "111a755d0b57",

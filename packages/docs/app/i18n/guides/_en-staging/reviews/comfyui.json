@@ -10,8 +10,8 @@
       "en": "Reviewed December 2026"
     },
     "rev:comfyui:intro": {
-      "h": "2bfdda45401f",
-      "en": "ComfyUI lets you connect the steps that turn a prompt into a picture. Once the first product shot looks right, how much work goes into **repeating the edit across a catalog**?"
+      "h": "ccdaec4f225b",
+      "en": "Once the first product shot looks right, how much setup goes into **repeating the same edit across a catalog**? And can your hardware keep up once you supply the AI models yourself?"
     },
     "rev:comfyui:choice": {
       "h": "e0f3c0cf64d0",
@@ -58,8 +58,8 @@
       "en": "ComfyUI lets you save the steps behind a picture and reuse them for free. Is that worth the extra setup when you can start with a sentence in Midjourney?"
     },
     "rev:comfyui:v.intro": {
-      "h": "2bfdda45401f",
-      "en": "ComfyUI lets you connect the steps that turn a prompt into a picture. Once the first product shot looks right, how much work goes into **repeating the edit across a catalog**?"
+      "h": "ccdaec4f225b",
+      "en": "Once the first product shot looks right, how much setup goes into **repeating the same edit across a catalog**? And can your hardware keep up once you supply the AI models yourself?"
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",

@@ -54,8 +54,8 @@
       "en": "Graphviz Online is a free page that arranges a map of connections from a typed list. Floor plans, wireframes and hand-placed labels are where OmniGraffle differs."
     },
     "rev:graphviz:v.intro": {
-      "h": "69ffd56af7f8",
-      "en": "Give Graphviz Online a list of connections and it draws the network for you. The tricky part is **keeping every route readable** as the lines multiply."
+      "h": "9a86a661e99f",
+      "en": "A map of airline routes can turn into a tangle of lines. The challenge is **following one route across the map** when Graphviz chooses where each city goes."
     },
     "rev:graphviz:v.good[0]": {
       "h": "6be4e98da184",

@@ -22,12 +22,12 @@
       "en": "What will feel familiar from Premiere Pro?"
     },
     "rev:filmcraft:body": {
-      "h": "b678ac2e781e",
-      "en": "**Your basic cutting habits carry over.** The source clip and your edit sit side by side above the timeline, as they do in Premiere, and the keys you use to trim, such as Q and W, are the same."
+      "h": "6b7903f64d6c",
+      "en": "**Your basic cutting habits carry over.** The source clip and your edit sit side by side above the timeline, as they do in Premiere, and the keys you use to trim, such as Q and W, are the same. A clip’s effect settings open in a tab beside its source, as pictured here.\n\n**You won’t wait long to find a shot.** In the Mac app, jumping to another moment in an HD edit took under a tenth of a second. We haven’t timed the web edition Get installs."
     },
     "rev:filmcraft:result": {
-      "h": "777f5e57e55e",
-      "en": "**Leave time to retry a 4K export.** FilmCraft stopped twice while we worked with 4K clips: once as we jumped along the timeline, and once at the end of an export, which left no file.\n\nBoth worked on another try, but don’t start your only export just before a deadline."
+      "h": "81ee074ff09e",
+      "en": "**Leave time to retry a 4K export.** FilmCraft stopped twice while we worked with 4K clips: once as we jumped along the timeline, and once at the end of an export, which left no file. Both worked on another try, but don’t start your only export just before a deadline."
     },
     "rev:filmcraft:snag": {
       "h": "b08cdd5f8b4e",
@@ -50,8 +50,8 @@
       "en": "FilmCraft is a free video editor with a Premiere-style timeline. See how it handles existing edits, SRT captions and 4K exports."
     },
     "rev:filmcraft:v.intro": {
-      "h": "43fdd5bfb13c",
-      "en": "In FilmCraft your footage sits beside your cut, and Q and W trim the way they do in Premiere Pro, for free. Finding your way around is the easy part, but **what happens to the edits you’ve already started?**"
+      "h": "5beddb549546",
+      "en": "Halfway through an edit is a bad time to find out that your clips have gone missing. **What happens to the projects you’ve already started** when you open them in FilmCraft, and will it read what your camera records?"
     },
     "rev:filmcraft:v.good[0]": {
       "h": "7829ba891c3d",
@@ -82,26 +82,34 @@
       "en": "FilmCraft’s editing workspace with the Arctic Norway travel film on the timeline"
     },
     "rev:filmcraft:slides[0].alt": {
-      "h": "fcaa9982435d",
-      "en": "FilmCraft’s Color Grading workspace adjusting Basic Correction Temperature (-55.2) on the Dawn.mp4 mountain landscape clip alongside live RGB Parade scopes."
+      "h": "5177af3cbfb4",
+      "en": "FilmCraft with a clip’s motion settings beside the Arctic Norway travel film, above its footage and timeline"
     },
-    "rev:filmcraft:slides[0].clip.alt": {
-      "h": "fcaa9982435d",
-      "en": "FilmCraft’s Color Grading workspace adjusting Basic Correction Temperature (-55.2) on the Dawn.mp4 mountain landscape clip alongside live RGB Parade scopes."
-    },
-    "rev:filmcraft:slides[1].alt": {
-      "h": "3e57a138fa6b",
-      "en": "FilmCraft with its color tools beside a frozen waterfall"
-    },
-    "rev:filmcraft:slides[1].credit.text": {
+    "rev:filmcraft:slides[0].credit.text": {
       "h": "4af16dbcf78f",
       "en": "anotherview"
     },
+    "rev:filmcraft:slides[1].alt": {
+      "h": "fcaa9982435d",
+      "en": "FilmCraft’s Color Grading workspace adjusting Basic Correction Temperature (-55.2) on the Dawn.mp4 mountain landscape clip alongside live RGB Parade scopes."
+    },
+    "rev:filmcraft:slides[1].clip.alt": {
+      "h": "fcaa9982435d",
+      "en": "FilmCraft’s Color Grading workspace adjusting Basic Correction Temperature (-55.2) on the Dawn.mp4 mountain landscape clip alongside live RGB Parade scopes."
+    },
     "rev:filmcraft:slides[2].alt": {
+      "h": "3e57a138fa6b",
+      "en": "FilmCraft with its color tools beside a frozen waterfall"
+    },
+    "rev:filmcraft:slides[2].credit.text": {
+      "h": "4af16dbcf78f",
+      "en": "anotherview"
+    },
+    "rev:filmcraft:slides[3].alt": {
       "h": "85349a30a4f4",
       "en": "FilmCraft with captions on a scene from Tears of Steel"
     },
-    "rev:filmcraft:slides[2].credit.text": {
+    "rev:filmcraft:slides[3].credit.text": {
       "h": "1e549c5316aa",
       "en": "(CC) Blender Foundation"
     },
@@ -182,8 +190,8 @@
       "en": "Can I bring my Premiere Pro projects with me?"
     },
     "rev:filmcraft:compat.body": {
-      "h": "b31e474d7b62",
-      "en": "**Check where each replacement shot starts.** FilmCraft’s From Bin command can start a clip at its beginning instead of at your cut. Match Frame gets it right once you set the position.\n\n**Save a reference movie alongside the original footage.** A title disappeared when FilmCraft saved an edit as Final Cut Pro 7 XML or AAF and reopened it.\n\nXML kept the cuts, dissolves, speed change, zoom, music level and basic color adjustments. AAF also lost the speed change, zoom and color adjustments.\n\n**Check titles, transitions and color if you’re coming from Kdenlive.** In the one film we tried, the footage and music came through, but the titles were missing and three transitions became crossfades.\n\nKdenlive had already left out the color adjustments."
+      "h": "7cf3ca97cf05",
+      "en": "**Check where each replacement shot starts.** FilmCraft’s From Bin command can start a clip at its beginning instead of at your cut. Match Frame gets it right once you set the position.\n\n**Save a reference movie alongside the original footage.** A title disappeared when FilmCraft saved an edit as Final Cut Pro 7 XML or AAF and reopened it. XML kept the cuts, dissolves, speed change, zoom, music level and basic color adjustments. AAF also lost the speed change, zoom and color adjustments.\n\n**Check titles, transitions and color if you’re coming from Kdenlive.** In the one film we tried, the footage and music came through, but the titles were missing and three transitions became crossfades. Kdenlive had already left out the color adjustments."
     },
     "rev:filmcraft:compat.evidence": {
       "h": "f45c18b9eaf6",
@@ -282,8 +290,8 @@
       "en": "Can FilmCraft caption an interview?"
     },
     "rev:filmcraft:story:captions.body": {
-      "h": "5224c3f5b3a8",
-      "en": "**Yes, but it needs the words from you.** Type them or import an SRT file.\n\nPremiere Pro can transcribe the interview, which saves a lot of typing on a long one. We still had to correct some words.\n\nYour corrections and their timing carry over to a separate SRT file.\n\n**Check the caption setting after changing formats.** It can reset to None while the preview still shows the words."
+      "h": "2fe205651f49",
+      "en": "**Yes, but it needs the words from you.** Type them or import an SRT file, and you can save your corrections and their timing as a new one.\n\nPremiere Pro can transcribe the interview, which saves a lot of typing on a long one. We still had to correct some words.\n\n**Check the caption setting after changing formats.** It can reset to None while the preview still shows the words."
     },
     "rev:filmcraft:story:captions.img[0].alt": {
       "h": "c206ff8cb947",

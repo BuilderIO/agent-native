@@ -10,8 +10,8 @@
       "en": "Reviewed December 2026 · Alpha"
     },
     "rev:lightcraft:intro": {
-      "h": "20267da31f2b",
-      "en": "LightCraft is a free editor for sorting and developing a shoot on one computer. Moving from Lightroom puts **color consistency and full-size exports** to the test."
+      "h": "c7115694f7b2",
+      "en": "Moving a shoot out of Lightroom means more than opening RAW files. You still need **matching colors and full-size exports** for the client."
     },
     "rev:lightcraft:choice": {
       "h": "47ad58cdca69",
@@ -58,8 +58,8 @@
       "en": "LightCraft has a familiar Lightroom layout. Large RAW exports crashed in the web edition we tested, so we’ve paused Get for now."
     },
     "rev:lightcraft:v.intro": {
-      "h": "20267da31f2b",
-      "en": "LightCraft is a free editor for sorting and developing a shoot on one computer. Moving from Lightroom puts **color consistency and full-size exports** to the test."
+      "h": "c7115694f7b2",
+      "en": "Moving a shoot out of Lightroom means more than opening RAW files. You still need **matching colors and full-size exports** for the client."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",

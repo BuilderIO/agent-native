@@ -10,8 +10,8 @@
       "en": "Reviewed December 2026 · GridCraft 0.20.0 · Compared with Microsoft Excel for Mac"
     },
     "rev:gridcraft:intro": {
-      "h": "c4303861e0e4",
-      "en": "GridCraft is a free spreadsheet editor with familiar Excel controls. If you share a sales report, **the totals and formatting need to survive the trip back to Excel**."
+      "h": "8b133ce783fa",
+      "en": "When a colleague opens your sales report in Excel, **will the totals and formatting still match**?"
     },
     "rev:gridcraft:launch": {
       "h": "f6562fb2c2d0",
@@ -66,8 +66,8 @@
       "en": "GridCraft is a free, open-source spreadsheet with Excel’s layout and XLSX files. Macros, Power Query and shared workbooks are where Excel differs."
     },
     "rev:gridcraft:v.intro": {
-      "h": "c4303861e0e4",
-      "en": "GridCraft is a free spreadsheet editor with familiar Excel controls. If you share a sales report, **the totals and formatting need to survive the trip back to Excel**."
+      "h": "8b133ce783fa",
+      "en": "When a colleague opens your sales report in Excel, **will the totals and formatting still match**?"
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",
@@ -590,8 +590,8 @@
       "en": "Hacker News, 2025"
     },
     "rev:gridcraft:note:print-sheet": {
-      "h": "026dcc109c05",
-      "en": "Excel lets you choose the area, orientation and scale. In Chrome, GridCraft printed a selected area in landscape and fit a sheet on one page. In Agent-Native Desktop, pressing Print did nothing."
+      "h": "8e512f16b964",
+      "en": "Excel lets you choose the area, orientation and scale. In Chrome, GridCraft let us print a selection, use landscape orientation and fit a sheet on one page. In Agent-Native Desktop, pressing Print did nothing."
     },
     "rev:gridcraft:note:csv": {
       "h": "19677e747083",

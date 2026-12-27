@@ -54,8 +54,8 @@
       "en": "Memos is a private stream of short notes with checklists, tables and tags, on a computer or server you run. See what moving Apple Notes over involves."
     },
     "rev:memos:v.intro": {
-      "h": "7579e57ca0c7",
-      "en": "Memos collects short notes and checklists in a searchable feed. Running it yourself puts you in charge of **keeping your notes available and backed up**."
+      "h": "329b036d5b8e",
+      "en": "Running your own notes feed puts you in charge of **keeping every note available and backed up**. Your Apple Notes archive won’t import automatically either, and shared checklists behave differently."
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",

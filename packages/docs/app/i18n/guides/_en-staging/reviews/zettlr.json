@@ -346,8 +346,8 @@
       "en": "**Writing a thesis.** One person used Zettlr for an entire master’s thesis. Another switched from Typora and liked that Zettlr is free and open source."
     },
     "rev:zettlr:rep:fb[0].miss": {
-      "h": "a709e091b704",
-      "en": "**Keeping open files up to date.** One person reports crashes when another program changes an open file. A longtime user switched to Obsidian."
+      "h": "390723bef95d",
+      "en": "**Keeping open files up to date.** One person reports crashes when another program changes an open file. One using the Linux Flatpak needed another tool to open folders outside Documents."
     },
     "rev:zettlr:rep:fb[0].q[0].text": {
       "h": "5bd30bc708b6",
@@ -374,12 +374,12 @@
       "en": "Hacker News, 2026"
     },
     "rev:zettlr:rep:fb[0].q[3].text": {
-      "h": "1107b8ad7c0e",
-      "en": "I was a heavy Zettlr user for a few years, but I've since switched to Obsidian and haven't looked back."
+      "h": "079b6a7c29a0",
+      "en": "Only complaint I had was not being able to open other directories than /Documents. But I learned access can be given with Flatseal."
     },
     "rev:zettlr:rep:fb[0].q[3].source": {
-      "h": "1a76160646cb",
-      "en": "Hacker News, 2024"
+      "h": "1c9d72f0579f",
+      "en": "Flathub, 2025"
     },
     "rev:zettlr:note:citations": {
       "h": "dd263e30ba6f",
