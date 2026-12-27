@@ -86,7 +86,9 @@ it.each(reviews)(
     expect(titles).toEqual(
       expect.arrayContaining(names.length > 1 ? names : []),
     );
-    if (review.hideOriginalGallery && !review.pairs) expect(titles).toEqual([]);
+    // oracle-change: With no original or matched pair, the header has no switch.
+    const single = review.hideOriginalGallery && !review.pairs;
+    expect(single && titles.length > 0).not.toBe(true);
     expect(titles).not.toHaveLength(1);
     const first = tabs.at(0);
     const second = tabs.at(1);

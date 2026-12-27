@@ -450,7 +450,6 @@ it("grades Typora and Zettlr on the Typora guide, leaving MarkText ungraded", ()
   expect(byApp.Typora).toBeGreaterThan(1);
   expect(byApp.MarkText).toBeNull();
   expect(byApp.Zettlr).toBeGreaterThan(1);
-  // The Linux times never sit beside the Mac ones.
   expect(data.additionalTrials ?? []).toEqual([]);
   expect(storeFieldwork("fr-FR", "typora")).toBeUndefined();
 });
