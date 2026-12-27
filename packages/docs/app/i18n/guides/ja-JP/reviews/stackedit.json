@@ -185,8 +185,8 @@
       "t": "StackEdit は Google Drive や Dropbox と同期できますか？"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "fee31b75371c",
-      "t": "**どちらも利用できますが、同期を頼りにする前に最初のコピーを確認してください。** StackEdit のウェルカムページには、文書ごとに「Save on」を選ぶよう記載されています。"
+      "h": "3d5c57b7c227",
+      "t": "**StackEdit は両方を表示しますが、同期を頼りにする前に最初のコピーを確認してください。** Synchronize を開いて、追加できるアカウントを確認してください。アカウントを接続することも、転送をテストすることもしていません。"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",

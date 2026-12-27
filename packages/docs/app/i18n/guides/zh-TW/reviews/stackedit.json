@@ -185,8 +185,8 @@
       "t": "StackEdit 能和 Google 雲端硬碟或 Dropbox 同步嗎？"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "fee31b75371c",
-      "t": "**StackEdit 列出兩者，但依賴同步前請先檢查第一份副本。** 它的歡迎頁面說，每份文件都要選擇「Save on」。"
+      "h": "3d5c57b7c227",
+      "t": "**StackEdit 列出兩者，但依賴同步前請先檢查第一份副本。**開啟 Synchronize 查看可新增哪些帳戶。我們未連接任何帳戶，也未測試傳輸。"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",

@@ -173,8 +173,8 @@
       "t": "MuseScore Studio peut-il ouvrir des partitions provenant d’autres applications ?"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "7d154e0b5503",
-      "t": "**Oui, avec MusicXML, mais relisez le résultat attentivement.** Les liaisons et les nuances étaient présentes dans le quatuor de Beethoven que nous avons importé, mais le mot «sempre» s’est superposé à «pp».\n\nCette partition avait été créée dans une ancienne version de MuseScore. Un export Sibelius peut donc entraîner d’autres problèmes.\n\n**Vérifiez les indications dans la partie de chaque musicien en taille réelle avant d’imprimer.**"
+      "h": "72c50a676997",
+      "t": "**Oui, avec MusicXML, mais relisez le résultat attentivement.** Les liaisons et les nuances étaient présentes dans le quatuor de Beethoven que nous avons importé, mais le mot «sempre» s’est superposé à «pp».\n\nCette partition avait été créée dans une ancienne version de MuseScore. Un export Sibelius peut donc entraîner d’autres problèmes.\n\nChaque musicien reçoit son propre document de partie : la troisième image montre la partie de Violoncello du quatuor Beethoven importé, avec un onglet pour chacun des quatre musiciens. **Vérifiez les indications dans la partie de chaque musicien en taille réelle avant d’imprimer.**"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -447,6 +447,10 @@
     "hl:musescore[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+      "h": "c2c9d8d327e7",
+      "t": "La partie de violoncelle de la Grosse Fuge dans MuseScore Studio, avec un onglet pour chacun des quatre instrumentistes"
     }
   }
 }

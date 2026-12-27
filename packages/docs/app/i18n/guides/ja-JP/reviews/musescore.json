@@ -173,8 +173,8 @@
       "t": "MuseScore Studio で他のアプリのスコアを開けますか？"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "7d154e0b5503",
-      "t": "**はい。MusicXML 経由で取り込めますが、結果を校正してください。** 取り込んだベートーヴェンの四重奏曲ではスラーと強弱記号は反映されましたが、「sempre」が「pp」に重なりました。\n\nこの楽譜は古いバージョンの MuseScore で作成されているため、Sibelius からの書き出しでは別の問題が起きる可能性があります。\n\n**印刷する前に、各奏者のパートにある記号を実寸で確認してください。**"
+      "h": "72c50a676997",
+      "t": "**はい。MusicXML 経由で取り込めますが、結果を校正してください。** 取り込んだベートーヴェンの四重奏曲ではスラーと強弱記号は反映されましたが、「sempre」が「pp」に重なりました。\n\nこの楽譜は古いバージョンの MuseScore で作成されているため、Sibelius からの書き出しでは別の問題が起きる可能性があります。\n\n各奏者には専用のパートドキュメントが用意されます。3枚目の画像では、取り込んだ Beethoven 四重奏曲の Violoncello パートが表示されており、4人の奏者それぞれにタブがあります。 **印刷する前に、各奏者のパートにある記号を実寸で確認してください。**"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -447,6 +447,10 @@
     "hl:musescore[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+      "h": "c2c9d8d327e7",
+      "t": "MuseScore Studio で《大フーガ》のチェロパートを開いた画面。4人の奏者それぞれのタブが表示されています"
     }
   }
 }

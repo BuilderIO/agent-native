@@ -309,8 +309,8 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:developer-handoff.heading": {
-      "h": "c6867ac37090",
-      "t": "ما الذي يمكنك تسليمه إلى مطوّر؟"
+      "h": "f1c9ff355b77",
+      "t": "ما إعدادات النص التي يمكن للمطوّر قراءتها؟"
     },
     "rev:openpencil:story:developer-handoff.b[0].t[0]": {
       "h": "29587cba43a4",
@@ -320,25 +320,9 @@
       "h": "0c86bb622012",
       "t": "يعرض Figma CSS، مع اقتطاع السطر الأخير هنا. ويعرض OpenPencil Design JSX."
     },
-    "rev:openpencil:story:developer-handoff.b[2].t[0]": {
+    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "953be25eb75b",
       "t": "لقياس العناصر في التخطيط، يعرض Figma واجهة فحص أكثر اكتمالًا، ويتطلب وضع Dev Mode الكامل مقعد Dev أو Full. يتيح OpenPencil التصدير إلى HTML وReact وVue، لكننا لم نجرّب إعادة استخدام هذا الرمز البرمجي."
-    },
-    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "08ffd4965008",
-      "t": "**يتطلب OpenPencil إعدادًا منفصلًا لـ MCP.** يوفّر كل من Figma وOpenPencil خوادم MCP يمكنها تمرير التصميم إلى مساعد برمجة يعمل بالذكاء الاصطناعي."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[0].alt": {
-      "h": "4eeb5eebb8db",
-      "t": "يعرض Dev Mode في Figma حجم العنوان وارتفاع السطر ولونه مع قائمة CSS ظاهرة جزئيًا."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].alt": {
-      "h": "59dbf6d87062",
-      "t": "يعرض Design JSX في OpenPencil للعنوان نفسه الحجم 40 وارتفاع السطر 48 واللون #1A1A1A."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].detail": {
-      "h": "4b5e57f6eb2f",
-      "t": "الويب"
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",
@@ -603,6 +587,22 @@
     "hl:openpencil[1].source": {
       "h": "2cbd504c585d",
       "t": "منتدى Open Source Design، 2026"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[0].alt": {
+      "h": "4eeb5eebb8db",
+      "t": "يعرض Dev Mode في Figma حجم العنوان وارتفاع السطر ولونه مع قائمة CSS ظاهرة جزئيًا."
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].alt": {
+      "h": "59dbf6d87062",
+      "t": "يعرض Design JSX في OpenPencil للعنوان نفسه الحجم 40 وارتفاع السطر 48 واللون #1A1A1A."
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].detail": {
+      "h": "4b5e57f6eb2f",
+      "t": "الويب"
+    },
+    "rev:openpencil:story:developer-handoff.b[4].t[0]": {
+      "h": "08ffd4965008",
+      "t": "**يتطلب OpenPencil إعدادًا منفصلًا لـ MCP.** يوفّر كل من Figma وOpenPencil خوادم MCP يمكنها تمرير التصميم إلى مساعد برمجة يعمل بالذكاء الاصطناعي."
     }
   }
 }

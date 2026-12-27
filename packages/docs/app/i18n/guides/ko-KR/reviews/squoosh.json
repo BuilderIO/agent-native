@@ -559,6 +559,26 @@
     "hl:squoosh[2].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:squoosh:story:transparent.credit[0]": {
+      "h": "91ba5444f5a8",
+      "t": "다음 모드로 표시됨: "
+    },
+    "rev:squoosh:story:transparent.b[3].img[0].alt": {
+      "h": "2b5004d340bf",
+      "t": "Squoosh에서 Choose background 모드를 사용해 만든 가상의 항구 로고입니다. 미리보기 오른쪽에는 JPEG로 저장하기 전에 파란색 배경(#88C8F9) 위에 로고가 표시됩니다."
+    },
+    "rev:squoosh:story:transparent.b[3].img[0].detail": {
+      "h": "79e8129e3bdf",
+      "t": "Choose background 모드 사용"
+    },
+    "rev:squoosh:story:transparent.credit[1]": {
+      "h": "01e466d1e5d4",
+      "t": "Choose background"
+    },
+    "rev:squoosh:story:transparent.credit[2]": {
+      "h": "c2fe88b8c93f",
+      "t": " 모드입니다. 이 파란색 배경은 모드의 미리보기 합성이지, Squoosh의 기본 투명도 내보내기는 아닙니다."
     }
   }
 }

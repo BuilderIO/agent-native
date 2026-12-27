@@ -309,8 +309,8 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:developer-handoff.heading": {
-      "h": "c6867ac37090",
-      "t": "可以交付給開發人員什麼？"
+      "h": "f1c9ff355b77",
+      "t": "開發人員可以讀取哪些文字設定？"
     },
     "rev:openpencil:story:developer-handoff.b[0].t[0]": {
       "h": "29587cba43a4",
@@ -320,25 +320,9 @@
       "h": "0c86bb622012",
       "t": "Figma 顯示 CSS，但這裡最後一行被截掉了。OpenPencil 顯示 Design JSX。"
     },
-    "rev:openpencil:story:developer-handoff.b[2].t[0]": {
+    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "953be25eb75b",
       "t": "若要查看版面配置中的尺寸，Figma 的檢視資訊較完整，而且完整 Dev Mode 需要 Dev 或 Full 方案席位。OpenPencil 可匯出 HTML、React 和 Vue，但我們沒有測試這些程式碼能否重複使用。"
-    },
-    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "08ffd4965008",
-      "t": "**OpenPencil 需要另外設定 MCP。**Figma 和 OpenPencil 都提供 MCP 伺服器，可將設計傳給 AI 程式碼助理。"
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[0].alt": {
-      "h": "4eeb5eebb8db",
-      "t": "Figma 的 Dev Mode 顯示標題的大小、行高和顏色，並露出部分 CSS 清單。"
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].alt": {
-      "h": "59dbf6d87062",
-      "t": "OpenPencil 中相同標題的 Design JSX 顯示大小為 40、行高為 48，顏色為 #1A1A1A。"
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].detail": {
-      "h": "4b5e57f6eb2f",
-      "t": "網頁版"
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",
@@ -603,6 +587,22 @@
     "hl:openpencil[1].source": {
       "h": "2cbd504c585d",
       "t": "Open Source Design 論壇, 2026"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[0].alt": {
+      "h": "4eeb5eebb8db",
+      "t": "Figma 的 Dev Mode 顯示標題的大小、行高和顏色，並露出部分 CSS 清單。"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].alt": {
+      "h": "59dbf6d87062",
+      "t": "OpenPencil 中相同標題的 Design JSX 顯示大小為 40、行高為 48，顏色為 #1A1A1A。"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].detail": {
+      "h": "4b5e57f6eb2f",
+      "t": "網頁版"
+    },
+    "rev:openpencil:story:developer-handoff.b[4].t[0]": {
+      "h": "08ffd4965008",
+      "t": "**OpenPencil 需要另外設定 MCP。**Figma 和 OpenPencil 都提供 MCP 伺服器，可將設計傳給 AI 程式碼助理。"
     }
   }
 }

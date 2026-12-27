@@ -559,6 +559,26 @@
     "hl:squoosh[2].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:squoosh:story:transparent.credit[0]": {
+      "h": "91ba5444f5a8",
+      "t": "Gezeigt mit unserem "
+    },
+    "rev:squoosh:story:transparent.b[3].img[0].alt": {
+      "h": "2b5004d340bf",
+      "t": "Ein erfundenes Hafenlogo in Squoosh mit dem Mod Choose background: Die rechte Seite der Vorschau zeigt das Logo über einer blauen Matte, #88C8F9, vor dem Speichern als JPEG"
+    },
+    "rev:squoosh:story:transparent.b[3].img[0].detail": {
+      "h": "79e8129e3bdf",
+      "t": "mit dem Mod Choose background"
+    },
+    "rev:squoosh:story:transparent.credit[1]": {
+      "h": "01e466d1e5d4",
+      "t": "Choose background"
+    },
+    "rev:squoosh:story:transparent.credit[2]": {
+      "h": "c2fe88b8c93f",
+      "t": " Mod. Die blaue Matte ist eine Vorschau-Zusammensetzung des Mods, kein nativer Squoosh-Transparenzexport."
     }
   }
 }

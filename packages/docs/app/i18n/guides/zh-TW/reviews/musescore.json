@@ -173,8 +173,8 @@
       "t": "MuseScore Studio 可以開啟其他應用程式的樂譜嗎？"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "7d154e0b5503",
-      "t": "**可以透過 MusicXML 匯入，但請仔細校對結果。**我們匯入的 Beethoven 四重奏中，圓滑線和力度記號都有保留，但「sempre」卻疊在「pp」上方。\n\n那份樂譜是用較早版本的 MuseScore 製作，因此 Sibelius 匯出的檔案可能會遇到不同問題。\n\n**列印前，請以實際尺寸檢查每位演奏者分譜上的記號。**"
+      "h": "72c50a676997",
+      "t": "**可以透過 MusicXML 匯入，但請仔細校對結果。**我們匯入的 Beethoven 四重奏中，圓滑線和力度記號都有保留，但「sempre」卻疊在「pp」上方。\n\n那份樂譜是用較早版本的 MuseScore 製作，因此 Sibelius 匯出的檔案可能會遇到不同問題。\n\n每位演奏者都有自己的分譜文件：第三張圖片顯示匯入的 Beethoven 四重奏中 Violoncello 的分譜，四位演奏者各有一個分頁。 **列印前，請以實際尺寸檢查每位演奏者分譜上的記號。**"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -447,6 +447,10 @@
     "hl:musescore[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+      "h": "c2c9d8d327e7",
+      "t": "MuseScore Studio 裡的《Grosse Fuge》大提琴分譜，四位演奏者各有一個分頁"
     }
   }
 }

@@ -309,8 +309,8 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:developer-handoff.heading": {
-      "h": "c6867ac37090",
-      "t": "개발자에게 무엇을 전달할 수 있나요?"
+      "h": "f1c9ff355b77",
+      "t": "개발자가 어떤 글꼴 설정을 확인할 수 있나요?"
     },
     "rev:openpencil:story:developer-handoff.b[0].t[0]": {
       "h": "29587cba43a4",
@@ -320,25 +320,9 @@
       "h": "0c86bb622012",
       "t": "Figma에서는 CSS를 보여 주지만, 여기서는 마지막 줄이 잘려 있어요. OpenPencil에서는 Design JSX를 보여 줘요."
     },
-    "rev:openpencil:story:developer-handoff.b[2].t[0]": {
+    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "953be25eb75b",
       "t": "레이아웃 전체의 치수를 확인하려면 Figma의 검사 보기에서 더 많은 정보를 확인할 수 있으며, 전체 Dev Mode를 사용하려면 Dev 또는 Full 시트가 필요합니다. OpenPencil에서는 HTML, React, Vue로 내보낼 수 있지만, 내보낸 코드를 재사용해 보지는 않았습니다."
-    },
-    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "08ffd4965008",
-      "t": "**OpenPencil에서 MCP를 사용하려면 별도로 설정해야 해요.** Figma와 OpenPencil 모두 디자인을 AI 코딩 도우미에 전달할 수 있는 MCP 서버를 제공해요."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[0].alt": {
-      "h": "4eeb5eebb8db",
-      "t": "Figma의 Dev Mode에서 제목의 크기, 줄 높이, 색상이 표시되고 CSS 목록 일부가 보입니다."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].alt": {
-      "h": "59dbf6d87062",
-      "t": "같은 제목에 대한 OpenPencil의 Design JSX에는 크기 40, 줄 높이 48, 색상 #1A1A1A가 표시되어 있습니다."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].detail": {
-      "h": "4b5e57f6eb2f",
-      "t": "웹"
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",
@@ -603,6 +587,22 @@
     "hl:openpencil[1].source": {
       "h": "2cbd504c585d",
       "t": "Open Source Design 포럼, 2026"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[0].alt": {
+      "h": "4eeb5eebb8db",
+      "t": "Figma의 Dev Mode에서 제목의 크기, 줄 높이, 색상이 표시되고 CSS 목록 일부가 보입니다."
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].alt": {
+      "h": "59dbf6d87062",
+      "t": "같은 제목에 대한 OpenPencil의 Design JSX에는 크기 40, 줄 높이 48, 색상 #1A1A1A가 표시되어 있습니다."
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].detail": {
+      "h": "4b5e57f6eb2f",
+      "t": "웹"
+    },
+    "rev:openpencil:story:developer-handoff.b[4].t[0]": {
+      "h": "08ffd4965008",
+      "t": "**OpenPencil에서 MCP를 사용하려면 별도로 설정해야 해요.** Figma와 OpenPencil 모두 디자인을 AI 코딩 도우미에 전달할 수 있는 MCP 서버를 제공해요."
     }
   }
 }

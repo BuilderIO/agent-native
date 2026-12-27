@@ -559,6 +559,26 @@
     "hl:squoosh[2].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News، 2025"
+    },
+    "rev:squoosh:story:transparent.credit[0]": {
+      "h": "91ba5444f5a8",
+      "t": "معروضة باستخدام إضافة "
+    },
+    "rev:squoosh:story:transparent.b[3].img[0].alt": {
+      "h": "2b5004d340bf",
+      "t": "شعار ميناء مختلق في Squoosh مع تعديل Choose background. يظهر في الجانب الأيمن من المعاينة الشعار فوق خلفية زرقاء مصمتة #88C8F9، قبل حفظه بصيغة JPEG"
+    },
+    "rev:squoosh:story:transparent.b[3].img[0].detail": {
+      "h": "79e8129e3bdf",
+      "t": "مع تعديل Choose background"
+    },
+    "rev:squoosh:story:transparent.credit[1]": {
+      "h": "01e466d1e5d4",
+      "t": "Choose background"
+    },
+    "rev:squoosh:story:transparent.credit[2]": {
+      "h": "c2fe88b8c93f",
+      "t": ". الخلفية الزرقاء تركيبة معاينة من التعديل، وليست تصدير شفافية أصليًا من Squoosh."
     }
   }
 }
