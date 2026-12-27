@@ -745,8 +745,8 @@
       "t": "Não testado"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "472092ce1934",
-      "t": "App desktop do OpenCode com um projeto inventado de balsa aberto. Digitar @src na caixa de mensagens abre um seletor que lista a pasta src e dois arquivos TypeScript inventados."
+      "h": "424dd7fdf5a2",
+      "t": "Edição web do OpenCode com um projeto fictício do Summit Studio aberto. Ao digitar @src/ na caixa de mensagem, o seletor de menção de arquivos abre e rola por arquivos TypeScript e CSS; em seguida, fecha e limpa o campo de redação."
     }
   }
 }

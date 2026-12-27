@@ -745,8 +745,8 @@
       "t": "테스트하지 않음"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "472092ce1934",
-      "t": "가상의 페리 프로젝트가 열린 OpenCode 데스크톱 앱. 메시지 상자에 @src를 입력하면 src 폴더와 가상의 TypeScript 파일 두 개가 선택 목록으로 표시됩니다."
+      "h": "424dd7fdf5a2",
+      "t": "가상의 Summit Studio 프로젝트가 열려 있는 OpenCode 웹 버전. 메시지 입력란에 @src/를 입력하면 파일 멘션 선택기가 열려 TypeScript 및 CSS 파일 목록을 스크롤한 뒤 닫히고 입력창이 비워집니다."
     }
   }
 }
