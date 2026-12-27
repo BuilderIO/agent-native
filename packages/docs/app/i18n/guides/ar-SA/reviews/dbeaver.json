@@ -340,6 +340,118 @@
       "h": "c129f189b2ed",
       "t": "Hacker News، 2025"
     },
+    "rev:dbeaver:note:browse-tables": {
+      "h": "acb0ac66ab29",
+      "t": "يتيح كلاهما الفرز والتصفية من دون كتابة SQL. في DataGrip، استخدم الأسهم في رأس العمود للفرز، وقائمة Filter by في الخلية للبحث في الجدول كله. أما التصفية من رأس العمود فتبحث في الصفوف المحمّلة فقط، وكان عددها 500 في مثالنا."
+    },
+    "rev:dbeaver:note:completion": {
+      "h": "b6bcf05c51b3",
+      "t": "يقترح كل من DataGrip وDBeaver الجداول والأعمدة والكلمات المفتاحية."
+    },
+    "rev:dbeaver:note:pending-edits": {
+      "h": "3034fb9a1b63",
+      "t": "يتيح كلاهما معاينة SQL الذي سيُنفّذ عند تعديل خلية قبل حفظ التعديل."
+    },
+    "rev:dbeaver:note:manual-commit": {
+      "h": "1d9a70f2fed9",
+      "t": "يتضمن كل من DataGrip وDBeaver وضعًا يدويًا يُبقي التغييرات مفتوحة إلى أن تحفظها أو تتراجع عنها."
+    },
+    "rev:dbeaver:note:protect-production": {
+      "h": "d915b7d6a4b0",
+      "t": "يتيح كل من DataGrip وDBeaver جعل الاتصال للقراءة فقط. ويمكن لـ DBeaver أيضًا طلب التأكيد قبل كل تغيير."
+    },
+    "rev:dbeaver:note:common-databases": {
+      "h": "7ac50790ea04",
+      "t": "يتصل كل من DataGrip وDBeaver بقواعد البيانات الست كلها. ويتيح DBeaver ذلك مجانًا."
+    },
+    "rev:dbeaver:note:import-csv": {
+      "h": "b9284d0704af",
+      "t": "يحمّل كل من DataGrip وDBeaver ملف CSV إلى جدول."
+    },
+    "rev:dbeaver:note:export-text": {
+      "h": "f3aae4c231c7",
+      "t": "يصدّر كل من DataGrip وDBeaver جدولًا أو نتيجة استعلام."
+    },
+    "rev:dbeaver:note:safe-rename": {
+      "h": "0112bbf8dd3f",
+      "t": "يعرض DataGrip مواضع ظهور الاسم القديم قبل تحديث المراجع إليه. أما إعادة تسمية اسم مستعار في نص برمجي محفوظ، فلا تزال طلبًا مفتوحًا في DBeaver."
+    },
+    "rev:dbeaver:note:join-completion": {
+      "h": "16b4e3c89a18",
+      "t": "ينشئ كل من DataGrip وDBeaver صيغ الربط بين الأعمدة المتطابقة في الجداول المرتبطة."
+    },
+    "rev:dbeaver:note:diagrams": {
+      "h": "5ee8dcf3cb57",
+      "t": "يرسم كل من DataGrip وDBeaver جداولك والروابط بينها، ويتيح كلاهما تصدير الرسم."
+    },
+    "rev:dbeaver:note:query-plans": {
+      "h": "134904a32522",
+      "t": "يعرض كل من DataGrip وDBeaver شجرة تتضمن التكاليف، كما يستطيع DataGrip رسم مخطط أيضًا. ولا يتضمن DBeaver المجاني خطط التنفيذ لبعض قواعد البيانات، ومنها SQL Server وClickHouse."
+    },
+    "rev:dbeaver:note:compare-data": {
+      "h": "067e928f3f83",
+      "t": "تتطلب مقارنة الجداول كاملة إصدار DBeaver Enterprise أو Ultimate. وفي DBeaver المجاني، تتيح إضافة Compare results مقارنة نتيجتين مفتوحتين، باستخدام الصفوف المحمّلة فقط."
+    },
+    "rev:dbeaver:note:compare-structure": {
+      "h": "56ac37be3cf0",
+      "t": "يعرض كل من DataGrip وDBeaver الاختلافات. وينشئ DataGrip أيضًا النص البرمجي الذي يجعلها متطابقة، وهي ميزة متوفرة في DBeaver ضمن إصداري Enterprise وUltimate."
+    },
+    "rev:dbeaver:note:result-charts": {
+      "h": "1afddbe398d7",
+      "t": "تبدأ مخططات DBeaver لنتائج الاستعلام من إصدار Lite المدفوع."
+    },
+    "rev:dbeaver:note:export-excel": {
+      "h": "8152e9a7f4c5",
+      "t": "يحفظ كل من DataGrip وDBeaver جدولًا أو نتيجة استعلام كملف Excel، ويتيح DBeaver ذلك مجانًا."
+    },
+    "rev:dbeaver:note:copy-tables": {
+      "h": "be9c0a007971",
+      "t": "يتيح كل من DataGrip وDBeaver النسخ بين اتصالين."
+    },
+    "rev:dbeaver:note:ssh": {
+      "h": "aba12f702bac",
+      "t": "يتصل كل من DataGrip وDBeaver بقاعدة بيانات خاصة عبر نفق SSH."
+    },
+    "rev:dbeaver:note:backups": {
+      "h": "e925c1ab6306",
+      "t": "يدعم DataGrip PostgreSQL وMySQL باستخدام أدوات النسخ الاحتياطي الخاصة بهما. ولدى DBeaver قائمته الخاصة بقواعد البيانات المدعومة."
+    },
+    "rev:dbeaver:note:git": {
+      "h": "330777a82173",
+      "t": "يحتاج DBeaver المجاني إلى إضافة لاستخدام Git. أما DataGrip فيتضمن دعم Git."
+    },
+    "rev:dbeaver:note:visual-query-builder": {
+      "h": "34042c3a50fb",
+      "t": "هذا طلب قديم لـ DataGrip. ويتوفر في DBeaver بدءًا من إصدار Lite."
+    },
+    "rev:dbeaver:note:plugins": {
+      "h": "82db2d35b362",
+      "t": "يقبل كل من DataGrip وDBeaver الإضافات. وتأتي إضافات DBeaver من منظومة Eclipse."
+    },
+    "rev:dbeaver:note:scheduled-tasks": {
+      "h": "0ff8dc24d53e",
+      "t": "لا يتضمن DataGrip أداة مدمجة لجدولة الاستعلامات. أما DBeaver فيوفر أداة الجدولة ضمن إصداري Enterprise وUltimate."
+    },
+    "rev:dbeaver:note:ai-chat": {
+      "h": "5d08a73a81fa",
+      "t": "مساعد DataGrip إضافة تحتاج إلى خطة JetBrains AI أو مفتاح ذكاء اصطناعي خاص بك أو نموذج يعمل على جهازك. وتعمل محادثة DBeaver المجاني مع OpenAI أو GitHub Copilot أو نموذج على جهازك عبر Ollama."
+    },
+    "rev:dbeaver:note:coding-agents": {
+      "h": "05ca72cd1b46",
+      "t": "يتيح DataGrip لوكيل مثل Claude Code العمل من خلاله. أما DBeaver المجاني فيتيح ذلك عبر DataDam، وهي خدمة عبر الإنترنت تسجّل الدخول إليها. ويتطلب تشغيله على جهازك ميزة مدفوعة."
+    },
+    "rev:dbeaver:note:mongodb": {
+      "h": "ca6ff08934a6",
+      "t": "يتصل DBeaver بـ MongoDB بدءًا من إصدار Lite."
+    },
+    "rev:dbeaver:note:less-common-databases": {
+      "h": "8b01b3d8e6cc",
+      "t": "يتصل DataGrip بكليهما مع دعم أساسي. ويعرض DBeaver المجاني كليهما ضمن قواعد البيانات المدعومة."
+    },
+    "rev:dbeaver:note:postgres-debugger": {
+      "h": "f50c2e0a200c",
+      "t": "لا يتضمن DataGrip مصحح أخطاء لـ PostgreSQL. ويحتاج DBeaver المجاني إلى إضافة، كما يحتاج خادمك إلى إضافة أيضًا."
+    },
     "rev:dbeaver:st:everyday-query.heading": {
       "h": "12aaa773da4a",
       "t": "هل يستطيع DBeaver التعامل مع الاستعلامات اليومية؟"

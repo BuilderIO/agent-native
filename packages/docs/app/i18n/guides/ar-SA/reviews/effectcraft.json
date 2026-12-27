@@ -404,6 +404,10 @@
       "h": "d5c038e7fce2",
       "t": "التعديلات في EffectCraft"
     },
+    "rev:effectcraft:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "يتيح كلاهما إضافة إطارات رئيسية للموقع والحجم والدوران والعتامة."
+    },
     "rev:effectcraft:note:open-aep": {
       "h": "cf5c279164f6",
       "t": "يقرأ EffectCraft مشاريع .aep و.aepx وينبّهك إلى ما لا يمكنه التعامل معه قبل فتحها."

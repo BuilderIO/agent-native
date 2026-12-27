@@ -316,6 +316,10 @@
       "h": "1eda23bbf34b",
       "t": "تعديلات HyperFrames"
     },
+    "rev:hyperframes:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "يمكن لكليهما إنشاء إطارات مفتاحية للموضع والحجم والدوران والشفافية."
+    },
     "rev:hyperframes:note:open-aep": {
       "h": "75cdd775f811",
       "t": "لا يمكن لـ HyperFrames فتح ملف .aep. صدّر اللقطات التي تحتاج إليها من After Effects أولًا، أو أعد إنشاء الحركة كصفحة ويب."

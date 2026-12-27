@@ -432,6 +432,30 @@
       "h": "6c28bd25fb65",
       "t": "Hacker News، 2023"
     },
+    "rev:syncthing:note:earlier-versions-and-deleted-files": {
+      "h": "152a221262d5",
+      "t": "Dropbox: 30 يومًا في Basic. Syncthing: تفعّل هذه الميزة، ولا تحفظ سوى التغييرات الواردة من الأجهزة الأخرى."
+    },
+    "rev:syncthing:note:share-without-letting-others-make-changes": {
+      "h": "749095de3b43",
+      "t": "Dropbox: يمكن فتح رابط المجلد للقراءة فقط، للعرض والتنزيل. Syncthing: اضبط مجلدك على Send Only لمنع وصول تغييرات الأجهزة المقترنة إلى نسختك."
+    },
+    "rev:syncthing:note:choose-what-each-computer-keeps": {
+      "h": "ab2bbb07a970",
+      "t": "Syncthing: باستخدام قائمة من القواعد."
+    },
+    "rev:syncthing:note:iphone-and-ipad-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing: من تطوير مطورين آخرين."
+    },
+    "rev:syncthing:note:android-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing: من تطوير مطورين آخرين."
+    },
+    "rev:syncthing:note:straight-across-your-home-or-office-network": {
+      "h": "9e2ed45cedcc",
+      "t": "Dropbox: غير متاح في إصدار Mac الذي توصي به Dropbox. Syncthing: تتزامن أجهزة الكمبيوتر مباشرةً مع بعضها."
+    },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",
       "t": "تعرض Dropbox سعة مجانية قدرها 2 GB مع Basic. ولشخص واحد، تتضمن Plus سعة 2 TB بالسعر الأمريكي العادي البالغ $11.99 شهريًا أو $9.99 شهريًا عند الدفع السنوي. تم التحقق في ديسمبر 2026."

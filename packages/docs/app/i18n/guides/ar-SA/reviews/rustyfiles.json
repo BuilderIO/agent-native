@@ -460,6 +460,46 @@
       "h": "c129f189b2ed",
       "t": "Hacker News، 2025"
     },
+    "rev:rustyfiles:note:search-files": {
+      "h": "3ca69d7ce25d",
+      "t": "يعثر Finder على الملفات حسب أسمائها والكلمات الموجودة داخلها. يبحث RustyFiles في أسماء الملفات، لا في الكلمات داخل الملفات."
+    },
+    "rev:rustyfiles:note:make-and-open-zip-files": {
+      "h": "bf3c3d204584",
+      "t": "Finder: ينشئ ملفات ZIP ويفتحها. RustyFiles: لا يضمّن الملفات المرتبطة في ملفات ZIP التي ينشئها."
+    },
+    "rev:rustyfiles:note:color-tags": {
+      "h": "5531c1b3c674",
+      "t": "RustyFiles: يستخدم الاختصارات نفسها."
+    },
+    "rev:rustyfiles:note:rename-many-files-at-once": {
+      "h": "097ea37cf835",
+      "t": "RustyFiles: يحذّرك عند وجود تعارضات."
+    },
+    "rev:rustyfiles:note:airdrop": {
+      "h": "c628820c8ab4",
+      "t": "RustyFiles: إصدار Agent-Native لا يتضمن المشاركة مع الأجهزة القريبة. أما تنزيل Mac من موقع الشركة المصنّعة فيتضمن AirDrop."
+    },
+    "rev:rustyfiles:note:smart-folders": {
+      "h": "adf41c6cab11",
+      "t": "RustyFiles: يفتح المجلدات الذكية التي تنشئها في Finder."
+    },
+    "rev:rustyfiles:note:run-the-desktop-and-its-icons": {
+      "h": "b2dbe0bc5eb5",
+      "t": "RustyFiles: لا يمكن ذلك إلا في إصدار Windows."
+    },
+    "rev:rustyfiles:note:see-whats-filling-your-disk": {
+      "h": "a17e4acbdd13",
+      "t": "Finder: يمكنه عرض أحجام المجلدات والفرز حسبها بعد تفعيل Calculate all sizes. يحسب RustyFiles المساحة التي يشغلها كل ملف ومجلد."
+    },
+    "rev:rustyfiles:note:compare-two-folders": {
+      "h": "120dc34b52b3",
+      "t": "يتطلب ذلك تثبيت تعديل Compare folders في RustyFiles."
+    },
+    "rev:rustyfiles:note:copy-move-delete": {
+      "h": "cb2234eda360",
+      "t": "ينسخ كلاهما الملفات وينقلها ويعيد تسميتها ويحذفها، وتنتقل الملفات المحذوفة إلى سلة المهملات. في RustyFiles، تنفّذ هذه العمليات بين لوحتيه."
+    },
     "orig:finder:plans": {
       "h": "f55277071a8e",
       "t": "يأتي Finder مع كل أجهزة Mac. لا حاجة إلى شراء أي شيء."
