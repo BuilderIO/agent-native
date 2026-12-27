@@ -9,8 +9,8 @@
       "t": "2026 年 12 月 · 我们试用了通过 Get 安装的 0.22.0 网页版，以及 DesignCraft 的 0.23.0 命令行工具。"
     },
     "rev:designcraft:intro": {
-      "h": "4e95ed912807",
-      "t": "DesignCraft 提供熟悉的工具，可在多个页面中排版文字和图片。它能在多大程度上替代 InDesign，取决于谁需要编辑最终版面。"
+      "h": "ec7c8b677616",
+      "t": "一篇杂志文章正好排满最后一栏。另一位设计师用 InDesign 重新打开版面时，**整篇文章还能排得下吗？**"
     },
     "rev:designcraft:choice": {
       "h": "c0d2c0586cd2",
@@ -53,8 +53,8 @@
       "t": "DesignCraft 是一款免费的 InDesign 替代品，适用于通讯、杂志和书籍。它擅长发布 PDF，但共享可编辑版面比较困难。"
     },
     "rev:designcraft:v.intro": {
-      "h": "6f9351a21972",
-      "t": "DesignCraft 可以轻松让整本杂志风格统一，从标题到文字环绕照片的方式都能保持一致。如果您自己发布 PDF，它会很合适；如果客户需要继续在 InDesign 中编辑，选择它就有风险。"
+      "h": "ec7c8b677616",
+      "t": "一篇杂志文章正好排满最后一栏。另一位设计师用 InDesign 重新打开版面时，**整篇文章还能排得下吗？**"
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
