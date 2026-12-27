@@ -1914,6 +1914,9 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   const expectedBySlug: Record<string, string> = {
+    // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
+    excel:
+      "The table compares apps on a Mac. GenOffice Sheets and LibreOffice Calc also have separate Linux grades under Performance. Calc’s grade here comes from the Mac test.",
     // oracle-change: Univer was graded against GridCraft on Linux. GridCraft and LibreOffice Calc keep their Excel (Mac) grades, so the note names both Mac tests and the Linux one.
     "google-sheets":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Univer Sheets was tested on Linux, GridCraft and LibreOffice Calc on a Mac. GridCraft ran in both, and its grade comes from the Mac.",
