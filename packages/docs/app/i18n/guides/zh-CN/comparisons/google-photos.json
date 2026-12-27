@@ -49,34 +49,42 @@
       "t": "**图库系在一个账户上。** 要是失去 Google 账户访问权，你会想要一份不用登录就能打开的照片副本。"
     },
     "alt:google-photos:orig.rev.q[0].text": {
-      "h": "eb38345999ad",
-      "t": "……在 Google Photos 里我能一直滚回到 2007 年数字照片收藏刚开始的时候，我把手头的一切都手动传了进去，感觉那些照片都存在本地设备里一样。"
+      "h": "1277ecd302b4",
+      "t": "多年来，我一直把照片同步到 Apple Photos 和 Google Photos。Google Photos 的搜索功能更好，但两者各有优势。"
     },
     "alt:google-photos:orig.rev.q[0].source": {
+      "h": "d0e8975662cc",
+      "t": "Mac Power Users，2023"
+    },
+    "alt:google-photos:orig.rev.q[1].text": {
+      "h": "eb38345999ad",
+      "t": "……在 Google Photos 里，我可以一直往前翻到 2007 年，也就是我开始收藏数码照片的时候（我手动上传了所有照片）。感觉这些照片就像都保存在我的设备上一样。"
+    },
+    "alt:google-photos:orig.rev.q[1].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
     },
-    "alt:google-photos:orig.rev.q[1].text": {
+    "alt:google-photos:orig.rev.q[2].text": {
       "h": "8f86588b0442",
-      "t": "我有个 Google Photos 相册，和几位至亲共享，它自动加入女儿的照片，并同步到她祖父母的 Aura 相框。我们这套用了两年，效果真好。"
+      "t": "我有一个 Google Photos 相册，与几位亲近的家人共享。它会自动添加我女儿的照片，并同步到她祖父母的 Aura 相框上。我们这样用了两年，效果很好。"
     },
-    "alt:google-photos:orig.rev.q[1].source": {
+    "alt:google-photos:orig.rev.q[2].source": {
       "h": "1a76160646cb",
       "t": "Hacker News，2024"
     },
-    "alt:google-photos:orig.rev.q[2].text": {
+    "alt:google-photos:orig.rev.q[3].text": {
       "h": "1c4974099ff5",
-      "t": "我一直想把照片从 Google Photos 搬去别处备份，但 Takeout 漏掉了大概 20%-30%。"
+      "t": "我一直想把照片从 Google Photos 导出并备份到别处，但 Google Takeout 会漏掉大约 20%-30% 的照片。"
     },
-    "alt:google-photos:orig.rev.q[2].source": {
+    "alt:google-photos:orig.rev.q[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
     },
-    "alt:google-photos:orig.rev.q[3].text": {
+    "alt:google-photos:orig.rev.q[4].text": {
       "h": "b54d4819cb22",
-      "t": "我讨厌 Google Photos 好像不再能自动同步到电脑了。"
+      "t": "我很不喜欢 Google Photos 好像已经不能自动同步到电脑了。"
     },
-    "alt:google-photos:orig.rev.q[3].source": {
+    "alt:google-photos:orig.rev.q[4].source": {
       "h": "6c28bd25fb65",
       "t": "Hacker News，2023"
     },
@@ -89,8 +97,8 @@
       "t": "我从手机删掉一张照片，它还会在 Google Photos 里吗？"
     },
     "alt:google-photos:orig.rev.qa[0].a": {
-      "h": "f2c6d5c703d1",
-      "t": "要腾手机空间又把图片留在账户里，Google 推荐“释放此设备的空间”。先确认备份完成。在 Google Photos 应用里删图可能两边都删掉。"
+      "h": "53a5b7829bf5",
+      "t": "**确认备份完成后，使用“释放此设备上的空间”。**在 Google Photos 中删除照片，可能会同时将其从手机和账户中删除。"
     },
     "alt:google-photos:orig.rev.qa[0].sources[0]": {
       "h": "a79c369b995f",
@@ -105,8 +113,8 @@
       "t": "我停付存储费，Google 会删我的照片吗？"
     },
     "alt:google-photos:orig.rev.qa[1].a": {
-      "h": "d29cf824dd87",
-      "t": "超过免费的 15 GB 后，新照片将停止备份。超过限额两年后，Google 可能会删除已有文件，并表示会至少提前三个月发出通知。"
+      "h": "e13cb54e1b78",
+      "t": "**超过 15 GB 后，新照片就会停止备份。**如果超出容量限制两年，Google 可能会删除已有文件，并表示至少会提前三个月通知。"
     },
     "alt:google-photos:orig.rev.qa[1].sources[0]": {
       "h": "4bd2d4396d3a",
@@ -117,8 +125,8 @@
       "t": "我能一次下载 Google Photos 的全部内容吗？"
     },
     "alt:google-photos:orig.rev.qa[2].a": {
-      "h": "06a2c3ed43bc",
-      "t": "在 Google Takeout 中选择 Google Photos，即可申请导出整个照片库。有人成功取回了所有内容，也有人报告照片缺失。"
+      "h": "0d71c2cabc00",
+      "t": "**使用 Google Takeout，之后检查导出总数。**有人成功取回了所有照片，也有人报告有照片缺失。"
     },
     "alt:google-photos:orig.rev.qa[2].sources[0]": {
       "h": "aafc93253ae5",
@@ -201,8 +209,8 @@
       "t": "我能和没有 Ente 账户的人共享照片吗？"
     },
     "alt:google-photos:app:ente.rev.qa[0].a": {
-      "h": "dabe4cff61a9",
-      "t": "可以。任何拥有链接的人都能在浏览器中打开，无需安装应用或登录。您可以为链接设置密码和到期日期。"
+      "h": "4b91fd682510",
+      "t": "**可以，任何拥有链接的人都能在浏览器中查看，无需登录。**您可以设置密码和有效期。"
     },
     "alt:google-photos:app:ente.rev.qa[0].sources[0]": {
       "h": "76006d8657c9",
@@ -213,8 +221,8 @@
       "t": "我能在网页浏览器里按描述搜 Ente 吗？"
     },
     "alt:google-photos:app:ente.rev.qa[1].a": {
-      "h": "5b0e27311212",
-      "t": "不能。按描述的 Magic search 和人脸分组在手机和桌面应用里运行，不在托管网页应用里。两者默认关着，得在应用设置里打开并让它们在设备上扫完你的照片。"
+      "h": "e76745f4a349",
+      "t": "**不可以。**在设置中启用魔法搜索和人脸分组并等待索引完成后，这些功能只会在手机和桌面应用中运行，不会在托管版网页应用中运行。"
     },
     "alt:google-photos:app:ente.rev.qa[1].sources[0]": {
       "h": "e5cf5f32873f",
@@ -229,8 +237,8 @@
       "t": "我搜什么、我的人脸分组谁能看到？"
     },
     "alt:google-photos:app:ente.rev.qa[2].a": {
-      "h": "cf69b7d6e459",
-      "t": "在手机或电脑上启用 Magic 搜索和人脸识别后，应用会在本地处理照片。Ente 表示，照片和搜索词都不会以未加密的形式离开设备。"
+      "h": "18db52de5058",
+      "t": "**魔法搜索和人脸识别会在您的设备本地运行。**Ente 表示，您的照片和搜索词不会以未加密的形式离开设备。"
     },
     "alt:google-photos:app:ente.rev.qa[2].sources[0]": {
       "h": "e5cf5f32873f",
@@ -245,8 +253,8 @@
       "t": "我能把 Google Photos 图库搬进 Ente Photos 吗？"
     },
     "alt:google-photos:app:ente.rev.qa[3].a": {
-      "h": "589136652185",
-      "t": "请使用 Ente 桌面应用或网站，因为手机应用无法导入 Takeout。将所有压缩包解压到同一个文件夹，并保留子文件夹结构，让每张照片都与对应的详情文件放在一起。"
+      "h": "32cfd1103496",
+      "t": "**请使用 Ente 桌面应用或网站**，因为手机应用无法导入 Takeout。请将所有压缩包解压到同一个文件夹，并保留子文件夹，这样每张照片就会和对应的详情文件放在一起。"
     },
     "alt:google-photos:app:ente.rev.qa[3].sources[0]": {
       "h": "75445a775127",
@@ -341,8 +349,8 @@
       "t": "我能把 Google Photos 图库搬进 Immich 吗？"
     },
     "alt:google-photos:app:immich.rev.qa[0].a": {
-      "h": "86f0a77fd67b",
-      "t": "Immich 推荐一个叫 immich-go 的单独工具处理 Google Takeout 下载。它从命令行运行，能读 Google 放在照片旁边的额外文件。"
+      "h": "d689a7f921f8",
+      "t": "**使用 immich-go 处理 Google Takeout 下载内容。**它通过命令行运行，并能读取 Google 放在照片旁边的额外详情文件。"
     },
     "alt:google-photos:app:immich.rev.qa[0].sources[0]": {
       "h": "aeaefd20ea67",
@@ -353,8 +361,8 @@
       "t": "Immich 需要贵电脑吗？"
     },
     "alt:google-photos:app:immich.rev.qa[1].a": {
-      "h": "0b9ecfee8dd1",
-      "t": "开发者建议使用 8 GB 内存，最低需要 6 GB；如果关闭人脸识别等功能，4 GB 也可能够用。也请为备份预留空间。"
+      "h": "3665dd161ce1",
+      "t": "**Immich 建议配备 8 GB 内存，并要求至少 6 GB，**不过关闭人脸识别等功能后，4 GB 也可能够用。还要为备份留出空间。"
     },
     "alt:google-photos:app:immich.rev.qa[1].sources[0]": {
       "h": "b1ceb1d77bab",
@@ -365,8 +373,8 @@
       "t": "Agent-Native 版 Immich 会备份我的手机吗？"
     },
     "alt:google-photos:app:immich.rev.qa[2].a": {
-      "h": "51bf5d4e3afb",
-      "t": "我们尚未在 Agent-Native 版本中试用手机备份或共享相册。它只能在一台电脑上运行，且未配置为接受手机连接。"
+      "h": "ad354baaadb3",
+      "t": "**不可以，它只能在一台电脑上运行，也没有针对手机连接进行设置。**我们尚未在 Agent-Native 版本中测试手机备份或共享相册。"
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
       "h": "5d96070bf410",
@@ -385,8 +393,8 @@
       "t": "你能把 Google Photos 图库带走吗？"
     },
     "alt:google-photos:compat.body": {
-      "h": "4103aa34ea19",
-      "t": "迁移到 Ente 更简单，因为它的桌面应用或网站可以直接导入 Takeout 下载内容。Immich 需要单独使用命令行工具，更适合已经熟悉服务器操作的人。"
+      "h": "dc5cb57e7ef7",
+      "t": "**迁移到 Ente 更简单**，因为它的桌面应用或网站可以直接导入 Takeout 下载内容。Immich 需要另用一个命令行工具，更适合已经习惯运行服务器的人。"
     },
     "alt:google-photos:compat.evidence": {
       "h": "589bd0d31ed8",
@@ -433,8 +441,8 @@
       "t": "桌面导出相册为文件夹"
     },
     "alt:google-photos:compat.table.row[1].c[2]": {
-      "h": "86c2bff66b6d",
-      "t": "每张照片旁都需要 Google 为它生成的详情文件。网页应用不能导出相册。"
+      "h": "8c3dc772626b",
+      "t": "每张照片都需要和 Google 为它生成的详情文件放在一起。**网页应用无法导出相册。**"
     },
     "alt:google-photos:cred[0].text": {
       "h": "351cb7e54b99",
@@ -481,8 +489,8 @@
       "t": "**能否按人脸或主题搜索，取决于您安装的应用。**这里的 Immich 版本关闭了人脸搜索，但可以搜索“红色汽车”之类的内容。\n\n启用识别功能后，Ente Photos 的手机和桌面应用都支持这两种搜索。Google Photos 并非在所有地区都提供人脸分组功能。"
     },
     "cmp:google-photos:takeaway": {
-      "h": "cbf76ece46f2",
-      "t": "如果您愿意支付存储费用，也希望由他人负责维护，**可以继续使用 Google Photos 自动备份家庭照片**。\n\n如果您想要加密备份，又不想管理服务器，可以选择 Ente Photos。其托管方案提供 10 GB 免费空间，之后您也可以迁移到自己的服务器。\n\n如果您想把大量照片和视频存储在自己的硬盘上，可以选择 Immich。从一开始就规划好在其他位置保存第二份副本。\n\n两款完整应用都提供熟悉的时间线、相册和人脸分组。先让您选的应用与 Google Photos 并行运行几个月，再做决定。"
+      "h": "d2bdb1aeb45c",
+      "t": "**如果您愿意为存储付费，也希望由服务商负责维护，可以继续使用 Google Photos 自动备份家人的照片。**\n\n**如果您想要加密备份，又不想管理服务器，可以选择 Ente Photos。**它的托管方案从 10 GB 免费存储开始，之后也可以迁移到自己的服务器。\n\n**如果您想把大型照片库存储在自己的硬盘上，可以选择 Immich。**从一开始就准备好在其他地方保存一份副本。\n\n这两款完整应用都提供熟悉的时间线、相册和人脸分组。先让您选的服务与 Google Photos 并行运行几个月，再决定是否迁移。"
     },
     "cmp:google-photos:method": {
       "h": "d6f027bd6f41",
@@ -621,8 +629,8 @@
       "t": "Immich 真的免费吗？"
     },
     "cmp:google-photos:qa[0][1]": {
-      "h": "280443ed4d16",
-      "t": "是的。每个功能不用付费都能用。你出电脑、硬盘和电。"
+      "h": "b3db5bd89758",
+      "t": "**可以，所有功能都能免费使用。**您需要自行提供电脑、硬盘和电力。"
     },
     "cmp:google-photos:qa[0][2]": {
       "h": "5d8676d8b9c9",
@@ -633,8 +641,8 @@
       "t": "我能在我的 iPhone 和伴侣的 Android 上用 Immich 吗？"
     },
     "cmp:google-photos:qa[1][1]": {
-      "h": "146310dcab8e",
-      "t": "可以，只要使用运行在服务器上的完整版，并确保两部手机都能连接到服务器。Get 安装的版本只接受来自同一台电脑的连接。"
+      "h": "ba30ba1dbb19",
+      "t": "**可以，只要在两部手机都能访问的服务器上运行完整版。**通过 Get 安装的版本只接受来自同一台电脑的连接。"
     },
     "cmp:google-photos:qa[1][2]": {
       "h": "f5abf10f7f5a",
@@ -645,8 +653,8 @@
       "t": "我的 Immich 电脑坏了会怎样？"
     },
     "cmp:google-photos:qa[2][1]": {
-      "h": "93cf3e28f982",
-      "t": "只存在那里面的东西就丢了。另一块硬盘留一份，家里以外再留一份，并把 Immich 数据库和照片一起备份。"
+      "h": "f042330175f9",
+      "t": "**只保存在那里的一切都会丢失。**请在另一块硬盘上保存一份副本，并在异地保存一份；备份 Immich 的数据库时，也要一并备份照片。"
     },
     "cmp:google-photos:qa[2][2]": {
       "h": "ed7095d2d3dd",
@@ -657,8 +665,8 @@
       "t": "我不在家时 Immich 还能用吗？"
     },
     "cmp:google-photos:qa[3][1]": {
-      "h": "05f64c96d59c",
-      "t": "能，设好安全的进入方式之后。要是服务器只在你家网里，新照片可以等你重连。Tailscale 这种私有连接让你在外也能连上。"
+      "h": "d0e7aa66f5f1",
+      "t": "**可以，设置 Tailscale 等远程访问方式后即可。**如果服务器只在家庭网络中，新照片要等到重新连接时才会上传。"
     },
     "cmp:google-photos:qa[3][2]": {
       "h": "0be77e0d3a5c",
@@ -669,8 +677,8 @@
       "t": "我能在 Mac 上跑 Immich 吗？"
     },
     "cmp:google-photos:qa[4][1]": {
-      "h": "543ed098f4fd",
-      "t": "可以试。Immich 开发商推荐 Linux，Mac 帮助有限。有人要连它时，服务器要开着。"
+      "h": "9ecca1065c46",
+      "t": "**可以试试，不过 Immich 推荐使用 Linux**，对 Mac 的支持有限。有人需要访问时，您的服务器必须保持运行。"
     },
     "cmp:google-photos:qa[4][2]": {
       "h": "ec0739761dd6",
@@ -681,8 +689,8 @@
       "t": "Ente Photos 需要自己的服务器吗？"
     },
     "cmp:google-photos:qa[5][1]": {
-      "h": "b0eecdb62db6",
-      "t": "不需要。Ente Photos 作托管服务有 10 GB 免费，更大套餐付费。同一套服务器也可以在自己电脑上免费跑。"
+      "h": "2d7acb40d017",
+      "t": "**不需要，Ente 提供 10 GB 免费存储的托管服务，**也有更高容量的付费方案。您也可以免费自行运行同一款服务器。"
     },
     "cmp:google-photos:qa[5][2]": {
       "h": "8d97611f93e8",
@@ -693,8 +701,8 @@
       "t": "Ente Photos 会替我的新手机备份吗？"
     },
     "cmp:google-photos:qa[6][1]": {
-      "h": "6e88c4d5e530",
-      "t": "日常可以，打开备份后：选定相册的新照片在后台以原始画质上传。Ente 说在 iOS 和一些 Android 手机上后台同步目前不稳定，iPhone 首次大备份可能要保持应用开在 Backup 模式下。"
+      "h": "c84c0f24fa60",
+      "t": "**可以，不过 iOS 和部分 Android 手机上，后台同步可能不太稳定。**Ente 表示，首次备份大量 iPhone 照片时，可能需要让应用保持打开，并处于 Backup 模式。"
     },
     "cmp:google-photos:qa[6][2]": {
       "h": "c3e9019665a4",

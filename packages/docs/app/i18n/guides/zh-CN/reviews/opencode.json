@@ -476,6 +476,50 @@
       "h": "058c7e8ff5dd",
       "t": "OpenCode 独立服务器"
     },
+    "rev:opencode:note:project-instructions": {
+      "h": "8c425f26d863",
+      "t": "Claude Code 会读取 CLAUDE.md；如果项目中没有 CLAUDE.md，则读取 AGENTS.md。OpenCode 会读取这两种文件；如果某个文件夹中两者都有，则使用 AGENTS.md。"
+    },
+    "rev:opencode:note:permissions": {
+      "h": "2f7da3397026",
+      "t": "规则的生效方式不同。在 OpenCode 中，最后一条匹配的规则优先。"
+    },
+    "rev:opencode:note:undo": {
+      "h": "5f8aea7b6fce",
+      "t": "Claude Code 无法撤销仅由 shell 命令更改的文件，也无法撤销大多数辅助代理所做的编辑。OpenCode 需要 Git 项目，并会跳过被忽略的文件和超过 2 MB 的新文件。"
+    },
+    "rev:opencode:note:model-choice": {
+      "h": "7746b746b247",
+      "t": "Claude Code 可以通过网关连接其他模型，但 Anthropic 不支持这种用法。OpenCode 支持 200 多家服务商，也支持在您自己的电脑上运行的模型。"
+    },
+    "rev:opencode:note:skills": {
+      "h": "e637acdc4dac",
+      "t": "OpenCode 也会在您的 .claude 文件夹中查找技能。"
+    },
+    "rev:opencode:note:helper-agents": {
+      "h": "85051ed77b21",
+      "t": "OpenCode 可以为每个辅助代理指定不同的模型。"
+    },
+    "rev:opencode:note:scripts-plugins": {
+      "h": "10a313d5b5af",
+      "t": "Claude Code 通过钩子运行您的脚本。OpenCode 使用插件。"
+    },
+    "rev:opencode:note:scheduled-cloud": {
+      "h": "20dfbd405c75",
+      "t": "云端计划任务会在 Anthropic 的基础设施上运行，即使您的电脑关机也可以执行。桌面计划任务和 /loop 需要您的电脑保持运行。Anthropic 将云端任务称为研究预览版。在 OpenCode 中，如果您设置并维护一台独立、始终在线的 OpenCode 服务器，即使电脑关机，计划任务也可以运行。"
+    },
+    "rev:opencode:note:phone": {
+      "h": "9a00f7dbbb26",
+      "t": "Claude Code 可通过 Claude 手机应用使用。OpenCode 有自己的 iPhone 和 Android 应用。"
+    },
+    "rev:opencode:note:mcp": {
+      "h": "df041dece89a",
+      "t": "两者都可以连接 MCP 服务器，让代理调用额外工具。"
+    },
+    "rev:opencode:note:desktop-app": {
+      "h": "f75e4c2bf7f0",
+      "t": "两者都有桌面应用，因此您也可以在终端之外使用。"
+    },
     "orig:claude-code:plans": {
       "h": "97cec41bb633",
       "t": "Claude Code 包含在 Claude Pro 计划中，价格为每月 $20 或每年 $200；也包含在 $100 和 $200 计划中。API 账户按使用量付费。信息核实于 2026 年 12 月。"

@@ -145,24 +145,24 @@
       "t": "GridCraft 网页版中的数据透视表，显示四个地区的虚构销售额。将 Month 从 Rows 移到 Columns 后，长列表变成每个月各占一列的小表格，随后 Month 又移回原处。"
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "b98c614d3fcc",
-      "t": "销售清单或预算表可以作为单独文件使用。使用前请检查依赖 Google 公式的汇总结果。"
+      "h": "24baa51ef261",
+      "t": "**请检查依赖 Google 公式的合计结果。**以下公式测试结果适用于 GridCraft 命令行工具，以及一个根据 Google Sheets 下载文件建立的工作簿。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
       "t": "**文件由你掌控。**它们是保存在你自己电脑上的普通 Excel 文件，你可以复制、备份，也可以用 Excel 打开，无需受账号限制。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[1]": {
-      "h": "0a300a07e9bd",
-      "t": "**简单公式可能仍能正常工作。**我们用一个仿照 Google Sheets 下载文件制作的工作簿进行测试，GridCraft 的命令行工具正确重新计算了 SUM 和一个只有一个条件的 FILTER。"
+      "h": "252b7c8c8083",
+      "t": "**简单的合计仍可能正常更新。**SUM 和带一个条件的 FILTER 都能正确重新计算。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[2]": {
       "h": "21cc5baf8390",
       "t": "**你可以按地区或月份汇总销售额。**GridCraft 独立的 Mac 应用生成的数据透视表总计与 Excel 相同。"
     },
     "alt:google-sheets:app:gridcraft.rev.bad[0]": {
-      "h": "b76951fc07dc",
-      "t": "**总数看起来正确，也可能有误。**GridCraft 的命令行工具保留了旧的 QUERY 结果，没有发出提示；对于包含两个条件的 FILTER，它也返回了错误的总数。"
+      "h": "97d2c6da0916",
+      "t": "**合计看起来正确，结果仍可能有误。**QUERY 未提示问题，却保留了旧结果；带两个条件的 FILTER 则返回了错误的合计。"
     },
     "alt:google-sheets:app:gridcraft.rev.bad[1]": {
       "h": "12fe87781ebc",
@@ -193,8 +193,8 @@
       "t": "Google 公式还会继续更新吗？"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "58cb0ad10281",
-      "t": "**需要持续更新的公式请重新编写。**修改数值后，GridCraft 的命令行工具仍保留旧的 QUERY 结果；GridCraft 表示，IMPORTRANGE 也会有同样的问题。\n\n**FILTER 和 SORT 也请检查。**使用两个条件筛选时总数有误，从高到低排序时则返回错误。"
+      "h": "a112ae112214",
+      "t": "**需要实时更新的公式，请重新编写。**GridCraft 命令行工具在数值变更后仍保留了旧的 QUERY 结果。GridCraft 提醒，IMPORTRANGE 也可能出现同样的问题。\n\nFILTER 和 SORT 也需要检查。按两个条件筛选时，合计结果有误；按从高到低排序时则出现错误。"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",

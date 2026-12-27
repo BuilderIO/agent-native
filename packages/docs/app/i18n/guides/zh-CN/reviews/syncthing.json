@@ -432,6 +432,30 @@
       "h": "6c28bd25fb65",
       "t": "Hacker News，2023"
     },
+    "rev:syncthing:note:earlier-versions-and-deleted-files": {
+      "h": "152a221262d5",
+      "t": "Dropbox：Basic 方案保留 30 天。Syncthing：您需要开启此功能，它只会保存来自其他设备的更改。"
+    },
+    "rev:syncthing:note:share-without-letting-others-make-changes": {
+      "h": "749095de3b43",
+      "t": "Dropbox：文件夹链接可以设为只读，供查看和下载。Syncthing：将文件夹设为 Send Only，以免配对设备的更改进入您的副本。"
+    },
+    "rev:syncthing:note:choose-what-each-computer-keeps": {
+      "h": "ab2bbb07a970",
+      "t": "Syncthing：通过规则列表设置。"
+    },
+    "rev:syncthing:note:iphone-and-ipad-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing：由其他开发者制作。"
+    },
+    "rev:syncthing:note:android-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing：由其他开发者制作。"
+    },
+    "rev:syncthing:note:straight-across-your-home-or-office-network": {
+      "h": "9e2ed45cedcc",
+      "t": "Dropbox：Dropbox 推荐的 Mac 版本中没有此功能。Syncthing：电脑之间直接同步。"
+    },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",
       "t": "Dropbox 的 Basic 套餐提供 2 GB 免费空间。个人用户选择 Plus 套餐，可获得 2 TB 空间，按月支付的美国常规价格为每月 $11.99，按年计费则为每月 $9.99。信息核实于 2026 年 12 月。"

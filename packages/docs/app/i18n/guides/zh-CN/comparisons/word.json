@@ -5,8 +5,8 @@
       "t": "同事请你检查合同第 12 页的一条条款。如果你用一款免费的 Word 替代软件打开合同，**你们看到的第 12 页还会是同一内容吗**？"
     },
     "alt:word:overview": {
-      "h": "c34e8b659a8e",
-      "t": "LibreOffice Writer 可以通过侧边栏管理长篇报告，而 WordCraft 让您轻松使用熟悉的选项卡和样式。ONLYOFFICE 可以让团队在线协作编辑同一份文档。据 GenOffice Docs 的开发者介绍，它可以将 AI 助手的修改显示为修订内容。这四款应用在 Mac、Windows 和 Linux 上都免费。**请在读者使用的编辑器中检查修订、脚注和分页。**"
+      "h": "c47e34e68b6f",
+      "t": "**请在读者使用的编辑器中检查修订、脚注和分页符。** 这四款替代应用在 Mac、Windows 和 Linux 上都免费。\n\nWordCraft 提供熟悉的选项卡；LibreOffice Writer 则可以通过侧边栏管理长篇报告。ONLYOFFICE 支持团队在线编辑同一份文档。GenOffice 表示，其助手可以将编辑内容显示为修订。"
     },
     "alt:word:orig.intro": {
       "h": "d58a2825025c",
@@ -177,8 +177,8 @@
       "t": "**版面通常能保持接近原样。** 在四款编辑器中，WordCraft 导出的 PDF 最常能让文字保持在接近原来的位置。"
     },
     "alt:word:app:wordcraft.rev.good[1]": {
-      "h": "88d6c2484629",
-      "t": "**审阅标记清晰可见。** WordCraft 会用不同颜色显示每位审阅者的修改，并在文字旁显示评论。我们还在它的命令行工具保存的文件中看到了修订内容。"
+      "h": "7808abed8b18",
+      "t": "**每位审阅者的修改都有自己的颜色。** 批注显示在文本旁边。用 WordCraft 的命令行工具保存的文件仍包含修订内容，但我们没有在 Word 中打开这些副本。"
     },
     "alt:word:app:wordcraft.rev.good[2]": {
       "h": "ee40d36bf1ba",
@@ -293,8 +293,8 @@
       "t": "**处理数百页的长文也游刃有余。**有人用它写完了整篇博士论文，另一位用户说用它写小说很享受。更改一个标题样式，所有章节都会随之更新。"
     },
     "alt:word:app:libreoffice-writer.rev.good[1]": {
-      "h": "6d29ae98f457",
-      "t": "**部分 Word 宏可以运行。**LibreOffice 的帮助文档说，您可能需要先编辑这些宏。WordCraft 和 ONLYOFFICE 无法运行 Word 宏。"
+      "h": "fddd1d611ad8",
+      "t": "**部分 Word 宏可以在 Writer 中运行。** 您可能需要先编辑这些宏。WordCraft 和 ONLYOFFICE 无法运行 Word 宏。"
     },
     "alt:word:app:libreoffice-writer.rev.good[2]": {
       "h": "03db54a40c49",
@@ -417,8 +417,8 @@
       "t": "**检查图片说明和评论。**一些从 ONLYOFFICE 保存的文档中，图片说明里的词连在了一起，部分隐藏评论也失去了与页面的关联。"
     },
     "alt:word:app:onlyoffice.rev.bad[1]": {
-      "h": "e21c92621afd",
-      "t": "**邮件合并需要在线文档。**ONLYOFFICE 的帮助文档说，您无法将姓名列表合并到电脑上保存的信件中。为 Word 编写的宏也需要重写。"
+      "h": "e8311d8bd952",
+      "t": "**邮件合并需要在线文档。** 您无法将姓名列表合并到保存在电脑上的信件中。为 Word 编写的宏也需要重写。"
     },
     "alt:word:app:onlyoffice.rev.bad[2]": {
       "h": "9d813d3c008a",
@@ -505,8 +505,8 @@
       "t": "GenOffice Docs 是一款文字处理器，页面旁边有一个助手。开发者表示，您可以让它改写某个部分，也可以关闭面板，像使用 Word 一样输入内容。"
     },
     "alt:word:app:genoffice-docs.rev.good[0]": {
-      "h": "494ef3b1ac4f",
-      "t": "**由您掌控 AI。**开发者表示，开启“修订”后，AI 的编辑会以修订形式显示，您可以接受合适的修改，舍弃其余修改。"
+      "h": "380b75689162",
+      "t": "**您可以先检查 AI 改写，再决定是否接受。** GenOffice 表示，启用“修订”后，助手会标记其编辑内容，您可以逐项接受或拒绝。"
     },
     "alt:word:app:genoffice-docs.rev.good[1]": {
       "h": "e4894206e61a",

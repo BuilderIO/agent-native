@@ -404,6 +404,10 @@
       "h": "d5c038e7fce2",
       "t": "EffectCraft 模组"
     },
+    "rev:effectcraft:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "两者都可以为位置、缩放、旋转和不透明度设置关键帧。"
+    },
     "rev:effectcraft:note:open-aep": {
       "h": "cf5c279164f6",
       "t": "EffectCraft 可以读取 .aep 和 .aepx 项目，并会在打开项目前标出无法处理的内容。"

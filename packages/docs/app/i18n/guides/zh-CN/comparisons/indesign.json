@@ -233,8 +233,8 @@
       "t": "DesignCraft 0.22.0 显示双栏田野笔记版面，页面旁打开了“Paragraph Styles”面板"
     },
     "alt:indesign:app:designcraft.rev.intro": {
-      "h": "b13bb5510caf",
-      "t": "如果您熟悉 InDesign，会认出文本框和段落样式。选择“Get”即可安装网页应用；我们试过 IDML，但尚未测试 .indd 文件。"
+      "h": "7fb1b2c82f2d",
+      "t": "如果您熟悉 InDesign，就会认出文本框和段落样式。在这里能用到的版本中，我们试过 IDML，但还没打开过 .indd 文件。"
     },
     "alt:indesign:app:designcraft.rev.good[0]": {
       "h": "2402d472be1e",
@@ -273,16 +273,16 @@
       "t": "插入图片和文本时，应用就开始卡住，移动文本框根本不可能。"
     },
     "alt:indesign:app:designcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub，2026（未计入数量）"
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     },
     "alt:indesign:app:designcraft.rev.q[2].text": {
       "h": "193eb2a031c2",
       "t": "我的笔记本运行 Debian 13，我仍用 FontBase 管理字体。在 Craft Design 里看不到任何已安装字体，但在 Vector 和 Photo 里可以看到。"
     },
     "alt:indesign:app:designcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub，2026（未计入数量）"
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     },
     "alt:indesign:app:designcraft.rev.qa[0].q": {
       "h": "e08619b02065",
@@ -393,8 +393,8 @@
       "t": "仅支持自己的 .sla 格式"
     },
     "alt:indesign:compat.table.row[1].c[3]": {
-      "h": "7cbf25292700",
-      "t": "20 个 IDML 版式中，15 个虽然安装了正确字体，却使用了错误字体；4 个把形状变成了红色；1 个打开后为空白。总计有 19 个需要修复或内容为空。"
+      "h": "c076e9cc18f1",
+      "t": "在 20 个 IDML 版式中，**19 个需要修复或打开后为空**。15 个虽然安装了所需字体，却使用了错误字体；4 个将形状变成红色，还有 1 个打开后为空。"
     },
     "alt:indesign:cred[0].text": {
       "h": "43bb5e77333d",

@@ -360,6 +360,18 @@
       "h": "2838749a0961",
       "t": "Hacker News，2024 年 11 月 27 日"
     },
+    "rev:audacity:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "两者都可以剪切、修剪录音片段并移动它们。"
+    },
+    "rev:audacity:note:fades": {
+      "h": "c51bcfdc5946",
+      "t": "两者都能让片段淡入淡出，也能在两个片段的衔接处添加交叉淡化。"
+    },
+    "rev:audacity:note:loudness": {
+      "h": "4ead3e5f8da2",
+      "t": "Audition 可以一次调整多个片段的响度，使其一致。Audacity 会把你选中的音频调整到同一个响度目标，因此需要逐个匹配片段。"
+    },
     "rev:audacity:note:noise-reduction": {
       "h": "df9015402b71",
       "t": "两款应用都会先从安静片段中学习噪声，再将其从其余部分去除。"

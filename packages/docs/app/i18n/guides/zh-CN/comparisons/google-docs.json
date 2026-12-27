@@ -177,16 +177,16 @@
       "t": "WordCraft 适合需要编号图表、脚注和参考书目的报告。Get 会安装网页版编辑器，我们可以在其中保存 Word 文件，但无法导出 PDF。"
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
-      "h": "cd1e2a6a2817",
-      "t": "**不用花钱就能得到 Word 的页面工具。** 其文档列出了编号题注、图表列表，以及可以从任意数字重新启动的条款编号。这正是人们离开 Docs 去追求的那种收尾工作。"
+      "h": "1658fbc91e03",
+      "t": "**您可以自动为图表和条款编号。**WordCraft 可以根据带编号的题注生成图表目录，也可以从您指定的数字重新开始条款编号。"
     },
     "alt:google-docs:app:wordcraft.rev.good[1]": {
       "h": "385760a20dd7",
       "t": "**你可以自己审一份草稿。** WordCraft 用不同颜色显示修订编辑，评论放在页边距里。每轮编辑都另存一份副本。"
     },
     "alt:google-docs:app:wordcraft.rev.good[2]": {
-      "h": "ee40d36bf1ba",
-      "t": "**你可以做参考文献表。** WordCraft 文档列出了包括 APA 和 MLA 在内的引用样式，还介绍了如何使用 Zotero 文献库。"
+      "h": "f583e7567ff5",
+      "t": "**您可以根据 Zotero 文献库生成参考文献。**WordCraft 提供 APA 和 MLA 等引用格式。"
     },
     "alt:google-docs:app:wordcraft.rev.bad[0]": {
       "h": "ea06453819b3",
@@ -601,8 +601,8 @@
       "t": "逐条接受或拒绝"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "c702ae7f19ae",
-      "t": "网页版将一份短文档保存为 .docx，但**我们尝试将同一份文档导出为 PDF 时，却没有任何反应**。"
+      "h": "d24b92a753da",
+      "t": "在网页编辑器中保存为 .docx 的短文档，但**导出 PDF 时没有生成文件**。"
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",

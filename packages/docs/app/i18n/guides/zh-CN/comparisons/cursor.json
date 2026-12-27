@@ -33,8 +33,8 @@
       "t": "**Tab 猜你接下来要写什么。** 一位用户描述它跨文件补名字，按一下 Tab 就加上 Python 导入。一些试着离开的人想念它。"
     },
     "alt:cursor:orig.rev.good[1]": {
-      "h": "522c9fdaad1f",
-      "t": "**可以撤回一次糟糕的 AI 编辑。** Cursor 文档说它在大改前存一个点，你可以回到那里重新要求。"
+      "h": "b1221594b1a7",
+      "t": "**你可以撤销 AI 做出的错误修改。** Cursor 表示，它会在每次重大更改前保存一个检查点，你可以回到该检查点再重新提出要求。"
     },
     "alt:cursor:orig.rev.good[2]": {
       "h": "21729826cdef",
@@ -85,8 +85,8 @@
       "t": "Cursor 变成 Grok Build 后改了什么？"
     },
     "alt:cursor:orig.rev.qa[0].a": {
-      "h": "526b4c1fd583",
-      "t": "**据开发者介绍，变化不大。** 核心应用的运行方式和更名之前一样。这里我们称它为 Cursor，因为大多数人都熟悉这个名字。"
+      "h": "c177f2277113",
+      "t": "**Cursor 的开发者表示，变化不大。** 应用的核心功能和改名之前一样。这里我们称它为 Cursor，因为大多数人都熟悉这个名字。"
     },
     "alt:cursor:orig.rev.qa[0].sources[0]": {
       "h": "9b74160c4e98",
@@ -113,8 +113,8 @@
       "t": "编辑器和代理配合得怎么样？"
     },
     "alt:cursor:orig.rev.qa[2].a": {
-      "h": "047246a0cafb",
-      "t": "**如果你能接受两个窗口，配合得好。** Cursor 指南描述了单独的代理窗口，一位开发者在同一项目上把它开在编辑器旁，在两者间切换。如果你大多自己写代码，编辑器看起来仍很像 VS Code。"
+      "h": "03654dffb992",
+      "t": "**如果你能接受使用两个窗口，就可以。** Cursor 有一个独立的代理窗口，一位开发者会让它与同一项目的编辑器并排打开，并在两者之间切换。如果你主要是自己编写代码，编辑器看起来仍与 VS Code 很像。"
     },
     "alt:cursor:orig.rev.qa[2].sources[0]": {
       "h": "615477fbd00c",
@@ -205,8 +205,8 @@
       "t": "自己托管值得费事吗？"
     },
     "alt:cursor:app:code-server.rev.qa[1].a": {
-      "h": "11f9f706bf7a",
-      "t": "**如果你想用平板或任何浏览器工作、而活儿在另一台机器上跑，值得。** 麻烦在于安全，因为任何登录进来的人都能在主机上跑命令。设置指南建议保持服务器私有，通过 SSH 连接，或用带密码的 HTTPS。"
+      "h": "e8f1862693f8",
+      "t": "**如果你想用平板电脑或任何浏览器编写代码，同时让工作在另一台机器上运行，就很有用。** 安全性是需要注意的地方，因为任何登录的人都能在主机上运行命令。请保持服务器私密，并通过 SSH 连接，或使用带密码的 HTTPS。"
     },
     "alt:cursor:app:code-server.rev.qa[1].sources[0]": {
       "h": "0ddaa0a6a17b",
@@ -261,8 +261,8 @@
       "t": "**人们称赞它的快速感。** 一位换过来的人说它不卡顿，也不吃掉他所有内存。"
     },
     "alt:cursor:app:zed.rev.good[1]": {
-      "h": "7bdd163891ca",
-      "t": "**你喜欢的代理可以搬进来。** Zed 文档说 Claude Code、Codex 甚至 Cursor 自己的代理都能在它的面板里跑，你用自己的账户登录每一个。"
+      "h": "747d51ff749e",
+      "t": "**你喜欢的代理也可以在这里使用。** Zed 表示，Claude Code、Codex，甚至 Cursor 自带的代理，都能在它的面板中运行；你可以用各自的账户登录。"
     },
     "alt:cursor:app:zed.rev.good[2]": {
       "h": "fca1c8bab4ec",
@@ -273,8 +273,8 @@
       "t": "**Cursor Tab 留在 Cursor。** Zed 也会建议编辑，但一位开发者因为 Tab 能跨文件捡起变化，又回到了 Cursor。"
     },
     "alt:cursor:app:zed.rev.bad[1]": {
-      "h": "c775e80fc459",
-      "t": "**Zed 不提供云机器。** 它的指南描述在你电脑上或你连接的一台机器上跑代理。Cursor 的云代理在你合上笔记本后仍继续工作。在新个人套餐上，它们从每月 $30 的 Premium 起。"
+      "h": "008ae53b4041",
+      "t": "**Zed 不提供云端机器。** Zed 表示，你可以在自己的电脑或连接到的另一台电脑上运行代理。Cursor 的云端代理在你合上笔记本电脑后仍会继续工作。对于新的个人套餐，Premium 起价为每月 $30。"
     },
     "alt:cursor:app:zed.rev.bad[2]": {
       "h": "4bd221659856",
@@ -361,8 +361,8 @@
       "t": "Zed 关于快捷键"
     },
     "alt:cursor:compat.table.takeaway": {
-      "h": "08623f01f6b4",
-      "t": "先在 Open VSX 检查扩展，工具配齐前保留旧编辑器。"
+      "h": "ce5818d753c3",
+      "t": "**先在 Open VSX 中检查扩展，** 并保留旧编辑器，直到所需工具都能正常使用。"
     },
     "alt:cursor:compat.table.caption": {
       "h": "ae921d6f28a4",
@@ -633,8 +633,8 @@
       "t": "Zed 内置 Vim 模式。Cursor 有免费扩展。Open VSX 列出了 Vim，，VS Code (OSS) 可从 Open VSX 安装它。"
     },
     "cmp:cursor:row:own-keys.note": {
-      "h": "07f176df3177",
-      "t": "Cursor 和 VS Code (OSS) 的建议方面，免费的 Twinny 扩展（4.3.28）接受 Mistral、DeepSeek 或 OpenRouter 密钥。在新个人套餐上，在 Cursor 自己的聊天里用你的密钥需要 Premium。Zed 也接受建议用的密钥。服务商可能按使用收费。"
+      "h": "908e82486f95",
+      "t": "在 Cursor 和 VS Code (OSS) 中使用补全时，免费的 Twinny 扩展支持 Mistral、DeepSeek 或 OpenRouter 密钥。对于新的个人套餐，在 Cursor 自带的聊天中使用自己的密钥需要 Premium。Zed 的补全也支持密钥。服务提供商可能会对使用收取费用。"
     },
     "cmp:cursor:row:local-models.note": {
       "h": "5a6eeba64200",

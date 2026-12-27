@@ -460,6 +460,46 @@
       "h": "c129f189b2ed",
       "t": "Hacker News，2025 年"
     },
+    "rev:rustyfiles:note:search-files": {
+      "h": "3ca69d7ce25d",
+      "t": "Finder 可以按文件名以及文件内容中的词语查找文件。RustyFiles 只能搜索文件名，不能搜索文件内容。"
+    },
+    "rev:rustyfiles:note:make-and-open-zip-files": {
+      "h": "bf3c3d204584",
+      "t": "Finder：可以创建和打开 ZIP 文件。RustyFiles：创建 ZIP 文件时不会包含链接文件。"
+    },
+    "rev:rustyfiles:note:color-tags": {
+      "h": "5531c1b3c674",
+      "t": "RustyFiles：使用相同的快捷键。"
+    },
+    "rev:rustyfiles:note:rename-many-files-at-once": {
+      "h": "097ea37cf835",
+      "t": "RustyFiles：会提醒您有冲突。"
+    },
+    "rev:rustyfiles:note:airdrop": {
+      "h": "c628820c8ab4",
+      "t": "RustyFiles：Agent-Native 版本关闭了附近共享。开发者自己网站提供的 Mac 下载版支持 AirDrop。"
+    },
+    "rev:rustyfiles:note:smart-folders": {
+      "h": "adf41c6cab11",
+      "t": "RustyFiles：可以打开您在 Finder 中创建的智能文件夹。"
+    },
+    "rev:rustyfiles:note:run-the-desktop-and-its-icons": {
+      "h": "b2dbe0bc5eb5",
+      "t": "RustyFiles：只有 Windows 版本可以。"
+    },
+    "rev:rustyfiles:note:see-whats-filling-your-disk": {
+      "h": "a17e4acbdd13",
+      "t": "Finder：开启 Calculate all sizes 后，可以显示文件夹大小并按大小排序。RustyFiles 会汇总每个文件和文件夹占用的空间。"
+    },
+    "rev:rustyfiles:note:compare-two-folders": {
+      "h": "120dc34b52b3",
+      "t": "RustyFiles 需要安装 Compare folders 模组才能做到这一点。"
+    },
+    "rev:rustyfiles:note:copy-move-delete": {
+      "h": "cb2234eda360",
+      "t": "两者都可以复制、移动、重命名和删除文件，删除的文件会移至废纸篓。在 RustyFiles 中，您可以在它的两个面板之间进行这些操作。"
+    },
     "orig:finder:plans": {
       "h": "f55277071a8e",
       "t": "每台 Mac 都自带 Finder。无需购买。"

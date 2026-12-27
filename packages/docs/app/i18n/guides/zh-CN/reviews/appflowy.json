@@ -336,6 +336,10 @@
       "h": "c129f189b2ed",
       "t": "Hacker News，2025"
     },
+    "rev:appflowy:note:format-pages": {
+      "h": "9972eb490b37",
+      "t": "两者都支持标题、列表、复选框和图片。我们测试的 Notion 页面包含这四种内容。"
+    },
     "rev:appflowy:note:page-access": {
       "h": "69718f994458",
       "t": "在 AppFlowy 云端，与他人分享页面需要 Pro。其免费服务器支持最多三位访客。"

@@ -316,6 +316,10 @@
       "h": "1eda23bbf34b",
       "t": "HyperFrames 模组"
     },
+    "rev:hyperframes:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "两者都可以为位置、缩放、旋转和不透明度设置关键帧。"
+    },
     "rev:hyperframes:note:open-aep": {
       "h": "75cdd775f811",
       "t": "HyperFrames 无法打开 .aep 文件。请先在 After Effects 中渲染所需镜头，或将动画重新制作成网页。"

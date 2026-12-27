@@ -340,6 +340,118 @@
       "h": "c129f189b2ed",
       "t": "Hacker News，2025"
     },
+    "rev:dbeaver:note:browse-tables": {
+      "h": "acb0ac66ab29",
+      "t": "两者都可以排序和筛选，无需编写 SQL。在 DataGrip 中，使用表头中的箭头排序，并通过单元格的 Filter by 菜单搜索整张表。表头筛选器只会搜索已加载的行；在我们的示例中，这意味着 500 行。"
+    },
+    "rev:dbeaver:note:completion": {
+      "h": "b6bcf05c51b3",
+      "t": "DataGrip 和 DBeaver 都会提示表名、列名和关键字。"
+    },
+    "rev:dbeaver:note:pending-edits": {
+      "h": "3034fb9a1b63",
+      "t": "两者都可以在保存前查看单元格编辑对应的 SQL。"
+    },
+    "rev:dbeaver:note:manual-commit": {
+      "h": "1d9a70f2fed9",
+      "t": "DataGrip 和 DBeaver 都有手动模式，可以让更改保持未提交状态，直到你提交或回滚。"
+    },
+    "rev:dbeaver:note:protect-production": {
+      "h": "d915b7d6a4b0",
+      "t": "DataGrip 和 DBeaver 都可以将连接设为只读。DBeaver 还可以在每次更改前询问。"
+    },
+    "rev:dbeaver:note:common-databases": {
+      "h": "7ac50790ea04",
+      "t": "DataGrip 和 DBeaver 都能连接这六种数据库。DBeaver 免费提供此功能。"
+    },
+    "rev:dbeaver:note:import-csv": {
+      "h": "b9284d0704af",
+      "t": "DataGrip 和 DBeaver 都可以将 CSV 加载到表中。"
+    },
+    "rev:dbeaver:note:export-text": {
+      "h": "f3aae4c231c7",
+      "t": "DataGrip 和 DBeaver 都可以导出表或查询结果。"
+    },
+    "rev:dbeaver:note:safe-rename": {
+      "h": "0112bbf8dd3f",
+      "t": "DataGrip 会在更新引用前显示旧名称出现的位置。在 DBeaver 中，跨已保存脚本重命名别名仍是一项尚未实现的请求。"
+    },
+    "rev:dbeaver:note:join-completion": {
+      "h": "16b4e3c89a18",
+      "t": "DataGrip 和 DBeaver 都可以根据表之间的关联，填写联接中的匹配列。"
+    },
+    "rev:dbeaver:note:diagrams": {
+      "h": "5ee8dcf3cb57",
+      "t": "DataGrip 和 DBeaver 都能绘制表及其关联，也都可以导出图表。"
+    },
+    "rev:dbeaver:note:query-plans": {
+      "h": "134904a32522",
+      "t": "DataGrip 和 DBeaver 都会显示带成本信息的树形图，DataGrip 还可以绘制图表。免费版 DBeaver 不支持部分数据库的执行计划，包括 SQL Server 和 ClickHouse。"
+    },
+    "rev:dbeaver:note:compare-data": {
+      "h": "067e928f3f83",
+      "t": "比较整张表需要 DBeaver Enterprise 或 Ultimate。免费版 DBeaver 可以使用 Compare results 模组比较两个已打开的结果，但只能使用已加载的行。"
+    },
+    "rev:dbeaver:note:compare-structure": {
+      "h": "56ac37be3cf0",
+      "t": "DataGrip 和 DBeaver 都会列出差异。DataGrip 还会生成用于同步差异的脚本；DBeaver 仅在 Enterprise 和 Ultimate 中提供此功能。"
+    },
+    "rev:dbeaver:note:result-charts": {
+      "h": "1afddbe398d7",
+      "t": "DBeaver 的查询结果图表从付费的 Lite 版本开始提供。"
+    },
+    "rev:dbeaver:note:export-excel": {
+      "h": "8152e9a7f4c5",
+      "t": "DataGrip 和 DBeaver 都可以将表或查询结果保存为 Excel 文件，DBeaver 免费提供此功能。"
+    },
+    "rev:dbeaver:note:copy-tables": {
+      "h": "be9c0a007971",
+      "t": "DataGrip 和 DBeaver 都可以在两个连接之间复制数据。"
+    },
+    "rev:dbeaver:note:ssh": {
+      "h": "aba12f702bac",
+      "t": "DataGrip 和 DBeaver 都可以通过 SSH 隧道连接私有数据库。"
+    },
+    "rev:dbeaver:note:backups": {
+      "h": "e925c1ab6306",
+      "t": "DataGrip 支持 PostgreSQL 和 MySQL，并使用它们各自的备份工具。DBeaver 有自己的受支持数据库列表。"
+    },
+    "rev:dbeaver:note:git": {
+      "h": "330777a82173",
+      "t": "免费版 DBeaver 需要安装 Git 扩展程序。DataGrip 内置了 Git 支持。"
+    },
+    "rev:dbeaver:note:visual-query-builder": {
+      "h": "34042c3a50fb",
+      "t": "这是 DataGrip 用户长期以来的一项功能请求。DBeaver 在 Lite 及更高版本中提供此功能。"
+    },
+    "rev:dbeaver:note:plugins": {
+      "h": "82db2d35b362",
+      "t": "DataGrip 和 DBeaver 都支持插件。DBeaver 的插件来自 Eclipse 生态。"
+    },
+    "rev:dbeaver:note:scheduled-tasks": {
+      "h": "0ff8dc24d53e",
+      "t": "DataGrip 没有内置的查询计划任务功能。DBeaver 仅在 Enterprise 和 Ultimate 中提供计划任务功能。"
+    },
+    "rev:dbeaver:note:ai-chat": {
+      "h": "5d08a73a81fa",
+      "t": "DataGrip 的助手是一个插件，需要 JetBrains AI 套餐、你自己的 AI 密钥，或在电脑上运行的模型。免费版 DBeaver 的聊天功能支持 OpenAI、GitHub Copilot，或通过 Ollama 使用电脑上运行的模型。"
+    },
+    "rev:dbeaver:note:coding-agents": {
+      "h": "05ca72cd1b46",
+      "t": "DataGrip 可以让 Claude Code 这样的代理通过它执行操作。免费版 DBeaver 通过 DataDam 实现此功能；DataDam 是一项需要登录的在线服务。在自己的电脑上运行则属于付费功能。"
+    },
+    "rev:dbeaver:note:mongodb": {
+      "h": "ca6ff08934a6",
+      "t": "DBeaver 在 Lite 及更高版本中可以连接 MongoDB。"
+    },
+    "rev:dbeaver:note:less-common-databases": {
+      "h": "8b01b3d8e6cc",
+      "t": "DataGrip 可以连接这两种数据库，并提供基本支持。免费版 DBeaver 的支持列表中也包含这两种数据库。"
+    },
+    "rev:dbeaver:note:postgres-debugger": {
+      "h": "f50c2e0a200c",
+      "t": "DataGrip 没有 PostgreSQL 调试器。免费版 DBeaver 需要安装扩展程序，服务器端也需要安装扩展程序。"
+    },
     "rev:dbeaver:st:everyday-query.heading": {
       "h": "12aaa773da4a",
       "t": "DBeaver 能处理日常查询吗？"

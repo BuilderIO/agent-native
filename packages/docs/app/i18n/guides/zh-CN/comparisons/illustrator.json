@@ -297,20 +297,20 @@
       "t": "Inkscape 是一款免费的绘图应用，**可直接保存 SVG 文件**。可用来制作徽标、示意图或一组相关插画。"
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "25cdea41975a",
-      "t": "**徽标、图表和多页绘图可以选择 Inkscape。**它也能在 Mac 和 Windows 上运行，但我们没有测试这两个版本。"
+      "h": "2ef5bcdf7b8e",
+      "t": "**在同一个文件中保留多个 Logo 版本，**方便您调整形状和颜色。我们在 Linux 上使用了 Inkscape，尚未在 Mac 或 Windows 上试用。"
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
-      "h": "85069a0dba3a",
-      "t": "**图形可以合并和切割。** 在我们的测试中，合并和差集各得到一条可编辑路径，拖动曲线点会同时重塑曲线两边。"
+      "h": "4b9d1b189b52",
+      "t": "**可以合并形状，也可以从一个形状中切出另一个形状。**两种操作都生成了一个可编辑路径，拖动一个节点就能调整两侧的曲线。"
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "bc34ec212c61",
-      "t": "**多页放在一个文件里。** Inkscape 把它们叫作页面，两张测试页在保存和重新打开后都还在，一页单独导出过。"
+      "h": "1313a5ea8077",
+      "t": "**可以导出单独一页。**重新打开保存的文件后，两页都还在，我们也可以单独导出第二页。"
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
-      "h": "97ebf7a9d48c",
-      "t": "**图片可以描摹成图形。** 在我们的测试中，描摹一张扁平图片得到了可逐个换色的独立图形。"
+      "h": "b3f7aefc7154",
+      "t": "**可以给图片的部分区域重新上色。**描摹平面图像后，我们得到了多个独立形状，可以逐个更改颜色。"
     },
     "alt:illustrator:app:inkscape.rev.bad[0]": {
       "h": "bc02cb2c14c7",
@@ -417,12 +417,12 @@
       "t": "Save As 列表里没有 .ai"
     },
     "alt:illustrator:compat.table.row[2].c[2]": {
-      "h": "e3e4df42cd13",
-      "t": "SVG 重新打开已编辑；回到 Illustrator 未测试"
+      "h": "f66658304347",
+      "t": "SVG 保留了我们在 Inkscape 中所做的编辑"
     },
     "alt:illustrator:compat.table.row[2].c[3]": {
-      "h": "53689eb51343",
-      "t": "Inkscape 打开了 11 个带 PDF 副本的文件，但未能打开一个较旧的 PostScript 文件。我们尚未在较新版本中重测这一点。"
+      "h": "acbefca184ec",
+      "t": "Inkscape 成功打开了 11 个带有 PDF 副本的文件，但无法打开一个较旧的 PostScript 文件。我们尚未在新版中重新测试，也尚未在 Illustrator 中检查编辑后的 SVG。"
     },
     "orig:illustrator:plans": {
       "h": "b7e6fa8904a8",

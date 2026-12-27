@@ -173,8 +173,8 @@
       "t": "**每块白板存一个文件。** 免费版 Excalidraw 只在浏览器里保留一张图，清掉浏览器数据就可能把它删掉。Excalidraw 把在线文件夹放在 Plus 套餐里。"
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
-      "h": "9658df54ea8a",
-      "t": "**表格需要模组。** Excalidraw 自己的路线图里列了表格功能。在 Agent-Native 版本里，Paste table 模组可以把复制的电子表格单元格变成可编辑的表格。没有它，就把负责人和截止日期清单存到别处。"
+      "h": "abc72bf47e67",
+      "t": "**使用 Paste table 模组**，将电子表格单元格转换为 Agent-Native 中可编辑的表格。Excalidraw 仍将表格列在开发路线图上，因此不使用该模组的话，你需要在别处跟踪负责人和截止日期。"
     },
     "alt:miro:app:excalidraw.rev.q[0].text": {
       "h": "f9f1c28a823a",

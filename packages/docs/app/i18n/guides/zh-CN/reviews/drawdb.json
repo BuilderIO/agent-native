@@ -428,6 +428,110 @@
       "h": "816df8a68d4a",
       "t": "GitHub，2025"
     },
+    "rev:drawdb:note:type-to-draw": {
+      "h": "60fba2f191f4",
+      "t": "dbdiagram.io 提供了 DBML 表定义的编写说明。在 drawDB 中，输入相同的文本时，图表会随之更新。"
+    },
+    "rev:drawdb:note:relationships": {
+      "h": "58e2e13df84b",
+      "t": "两者都可以关联两列，并显示表之间的关系，例如一个客户对应多笔订单。"
+    },
+    "rev:drawdb:note:mouse": {
+      "h": "008f962e3357",
+      "t": "在两个编辑器中，你都可以用鼠标绘制关联线。要添加表格，可以在 drawDB 中点击，或在 dbdiagram.io 中输入表定义。"
+    },
+    "rev:drawdb:note:import-sql": {
+      "h": "e585cede3a07",
+      "t": "两个编辑器都能将创建表格的 SQL 语句转换为图表。"
+    },
+    "rev:drawdb:note:import-database": {
+      "h": "9ec7f45bd584",
+      "t": "dbdiagram.io 通过 VS Code 扩展连接。drawDB 会提供一条需要您自行运行的查询语句，然后将结果粘贴回来。"
+    },
+    "rev:drawdb:note:export-sql": {
+      "h": "0b85ac241d94",
+      "t": "dbdiagram.io 和 drawDB 的免费套餐都支持导出 SQL。drawDB 的 PostgreSQL 导出代码会为表之间的关联写入外键。"
+    },
+    "rev:drawdb:note:export-image": {
+      "h": "169def4a045d",
+      "t": "dbdiagram.io 和 drawDB 的免费套餐都支持导出 PNG、SVG 和 PDF。"
+    },
+    "rev:drawdb:note:auto-arrange": {
+      "h": "a930e0d3b124",
+      "t": "drawDB 可以将关联的表分层排列。在 dbdiagram.io 中，无需登录就能用 Left-right 布局重新排列一个包含四张表的图表。我们没有测试更大的图表。"
+    },
+    "rev:drawdb:note:groups": {
+      "h": "d6a403a6595b",
+      "t": "dbdiagram.io 需要 Personal Pro 才能使用分组功能。drawDB 免费提供此功能，称为主题区域。"
+    },
+    "rev:drawdb:note:notes": {
+      "h": "caaf45c88c4c",
+      "t": "dbdiagram.io 需要 Personal Pro 才能使用便利贴。drawDB 免费提供此功能。"
+    },
+    "rev:drawdb:note:colors": {
+      "h": "1e4e80e1177f",
+      "t": "dbdiagram.io 需要 Personal Pro 才能为表格设置颜色。drawDB 免费提供此功能。"
+    },
+    "rev:drawdb:note:sql-views": {
+      "h": "42a85df76974",
+      "t": "这是直接保存在数据库中的视图。dbdiagram.io 有一个尚未完成的文本格式功能请求。drawDB 可以根据联接和列生成视图。"
+    },
+    "rev:drawdb:note:sample-data": {
+      "h": "7cec11878275",
+      "t": "dbdiagram.io 可以显示示例行并将其转换为 SQL。drawDB 只能设计表格。"
+    },
+    "rev:drawdb:note:migrations": {
+      "h": "559515880d33",
+      "t": "drawDB 可以编写 SQL，将数据库从一个已保存版本更新到下一个版本。Solo Pro 付费套餐会列出已保存的版本。dbdiagram.io 的文本格式不包含迁移 SQL。"
+    },
+    "rev:drawdb:note:history": {
+      "h": "3d586eb88333",
+      "t": "在 drawDB 中，版本历史需要 Solo Pro；在 dbdiagram.io 中，需要 Personal Pro。"
+    },
+    "rev:drawdb:note:live-editing": {
+      "h": "624783eb01c6",
+      "t": "在 drawDB 中，每位编辑者都需要一个 Team Pro 席位。在 dbdiagram.io 中，一位 Personal Pro 订阅者最多可邀请四位访客编辑者共同编辑一个图表。"
+    },
+    "rev:drawdb:note:export-mermaid": {
+      "h": "ef485d75e28e",
+      "t": "drawDB 的导出代码支持 Mermaid。dbdiagram.io 列出的格式有 SQL、PDF、PNG 和 SVG。"
+    },
+    "rev:drawdb:note:password": {
+      "h": "562a640aedb3",
+      "t": "dbdiagram.io 需要 Personal Pro。drawDB 的 Team Pro 可以设置谁能打开每个图表，但其套餐没有列出密码保护功能。"
+    },
+    "rev:drawdb:note:embed": {
+      "h": "1fe1ba68e488",
+      "t": "您可以在 drawDB 的 Share 窗口中设置此功能，该窗口会将图表副本放到网上。其定价页面将分享功能列在 Solo Pro 套餐下，不过免费版编辑器也能使用。"
+    },
+    "rev:drawdb:note:docs-site": {
+      "h": "78f54c808fc2",
+      "t": "dbdiagram.io 的合作网站 dbdocs 可以根据相同文本发布页面。drawDB 可导出 Markdown 文件，供您自行托管。"
+    },
+    "rev:drawdb:note:vs-code": {
+      "h": "893327d6a844",
+      "t": "dbdiagram.io 的扩展会在文件旁边显示实时图表。drawDB 没有 VS Code 扩展。"
+    },
+    "rev:drawdb:note:command-line": {
+      "h": "62154dc7e5c1",
+      "t": "dbdiagram.io 的工具可以让图表与项目中的文件保持同步。drawDB 有一个尚未完成的功能请求。"
+    },
+    "rev:drawdb:note:ai-chat": {
+      "h": "dd4819f1c1a5",
+      "t": "在 drawDB 中，通过聊天设计数据库需要 Solo Pro；在 dbdiagram.io 中，需要 Personal Pro。"
+    },
+    "rev:drawdb:note:coding-agents": {
+      "h": "658aa73c2ee5",
+      "t": "您可以免费让代理编辑 dbdiagram.io 文件并更新图表。drawDB 的付费连接允许代理读取图表，但不能修改。"
+    },
+    "rev:drawdb:note:self-host": {
+      "h": "94c4d4977a68",
+      "t": "您可以通过 Docker 在自己的服务器上运行 drawDB，无需使用其付费功能。我们无法从 dbdiagram.io 的文档中确认它是否支持自托管。"
+    },
+    "rev:drawdb:note:no-account": {
+      "h": "6a95c0482f3f",
+      "t": "一位 dbdiagram.io 用户反馈，导出时需要登录。drawDB 无需账号即可保存 PNG。"
+    },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",
       "t": "dbdiagram.io **免费支持十个图表**，包含一位编辑、私有图表和不限数量的查看者。\n\n按年付费时，Personal Pro 每月 $8。它提供不限数量的图表、版本历史记录、受密码保护的链接，以及与少数其他用户共同编辑的功能。\n\nTeam 按年付费时，每月 $75，包含三个编辑席位。学生、教师和研究人员可以免费使用一年的 Personal Pro。\n\n价格核实于 2026 年 12 月。"
