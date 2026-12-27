@@ -19,6 +19,13 @@ export const superProductivityHighlights: ReviewQuote[] = [
     url: "https://odrs.gnome.org/1.0/reviews/api/app/com.super_productivity.SuperProductivity#676759",
   },
   {
+    kind: "good",
+    text: 'Have been using the #opensource #productivity app "Super Productivity" for the past 2 months and can really recommend it.',
+    emphasis: "can really recommend it",
+    source: "Bluesky, February 2026",
+    url: "https://bsky.app/profile/ctrlo.bsky.social/post/3mfngwpimn227",
+  },
+  {
     kind: "bad",
     text: "When on focus mode, minimizing the app causes it to crash and hide.",
     emphasis: "minimizing the app causes it to crash",
