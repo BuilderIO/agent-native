@@ -278,12 +278,12 @@ export const todoistAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Importer offered" },
             { status: "partial", text: "Columns decide the result" },
-            "On your own server the Todoist option starts switched off. With Vikunja’s own CSV column choices, **tasks would arrive untitled and without dates**.",
+            "On your own server the Todoist option starts switched off. For CSV files, map the columns yourself or **tasks can arrive untitled and without dates**.",
           ],
         },
       ],
     },
-    body: "**Move one project first and compare it with the original.** Neither app was tested with a real Todoist account.\n\nIn our small CSV test, Vikunja dropped the date and repeat from a task due “every Friday” without warning.",
+    body: "**Move one project first and compare it with the original.** Neither app was tested with a real Todoist account.\n\nA CSV import in Vikunja can drop both the date and repeat from a task due “every Friday” without warning.",
     evidence: {
       label: "Vikunja’s guide to import and export",
       href: "https://vikunja.io/help/import-and-export/",
