@@ -160,7 +160,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "The command works on the whole visible pixel layer in an 8-bit RGB photo. It leaves the original underneath.",
     ],
     howTo:
-      "Choose Image → Separate texture… and raise Radius until fine detail disappears from Tone. If large outlines appear in Texture, lower it before choosing Apply.",
+      "Choose Image → Separate texture… and raise Radius until fine detail disappears from Tone. Lower Radius to keep large outlines out of Texture.",
   },
   "photocraft-check-fringes": {
     intro:
@@ -503,7 +503,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Find a component that spills past the edge** of a narrow screen before it reaches your app.",
     points: [
       "You can preview one story at 390 pixels, 768 pixels and full width without resizing the window.",
-      "Check all three sizes for sideways scrolling, then switch to the size that needs work.",
+      "Select a width to see where the component overflows.",
     ],
     howTo:
       "Open a story in your local Storybook and choose Check fit in the toolbar.",
@@ -1050,7 +1050,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Nothing sends on its own: you edit the message, copy it and paste it into your chat.",
     ],
     howTo:
-      "Choose Ask across tabs, check the tabs you want, click Edit message and copy it into chat.",
+      "Choose Ask across tabs, select the tabs, then use Edit message to copy the text into chat.",
   },
   "zen-link-scrolling": {
     intro:
@@ -1198,7 +1198,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "If you already have custom scales in Helio, turn this mod off to keep using them.",
     ],
     howTo:
-      "Turn on Custom scale, then customize the scale and reopen Helio from the Store to see your changes in the picker.",
+      "Turn on Custom scale, edit the name and steps, then reopen Helio from the Store to see the scale in the picker.",
   },
   "syncthing-sync-help": {
     intro:
@@ -1427,10 +1427,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "OpenPencil groups similar solid fills and strokes by opacity. The most common shade in each group wins, with ties decided by hex value.",
       "Selecting a frame includes the shapes inside it.",
       "Locked layers, gradients, shared styles and colors linked to variables stay unchanged.",
-      "If a card blends into its background, one Undo restores all the original shades.",
+      "One Undo restores the original shades.",
     ],
-    howTo:
-      "Select layers or a frame and choose Edit → Merge shades. Check that the edges of cards and panels still stand out.",
+    howTo: "Select layers or a frame and choose Edit → Merge shades.",
   },
   "openpencil-remap-fonts": {
     intro:
@@ -1659,7 +1658,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Only the selected cue changes, so neighboring clips and other assets stay as they are.",
     ],
     howTo:
-      "Open Narration in a composition with linked captions, select a cue and choose Choose audio. Play original and Play new take to compare them, edit Caption if needed, then select Replace narration.",
+      "In Narration, select a linked caption and click Choose audio. Compare the two takes with Play original and Play new take, edit Caption if needed, then click Replace narration.",
   },
   "openpencil-agent-mentions": {
     intro:
@@ -2112,7 +2111,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "A phrase wrapped across two caption lines is counted but left unchanged.",
     ],
     howTo:
-      "Open the magnifying glass in the transcript toolbar, enter the original text and correction, and select Aa if case must match. Check the count, choose Replace all, and use Undo to restore every changed caption.",
+      "Open the magnifying glass in the transcript toolbar, enter the original text and correction, and select Aa if case must match. Choose Replace all to update the matching captions.",
   },
   "compositor-compare-edits": {
     intro:
