@@ -190,6 +190,28 @@ export const lightcraft: AppGuide = {
             "Batches of photos up to 30 megapixels worked. With a 42-megapixel photo in the batch, six of eight exports crashed.",
           ],
         },
+        {
+          text: [
+            "**The edit survived even when the JPEG didn’t appear.** In a separate check with one Canon RAW file in LightCraft web 0.23.0, the Export window stayed open without an error message. When we quit and reopened Chrome, Exposure was still at +1.",
+          ],
+        },
+        {
+          text: [
+            "File → Back Up Library saved a ZIP with the original photo and its exposure setting. Keep a copy outside the browser in case you clear its storage.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "LightCraft web 0.23.0",
+              detail: "Library backup",
+              src: "/store-preview/guides/lightcraft/web-library-backup.webp",
+              alt: "LightCraft confirms it backed up one original photo (27.7 MB) and asks us to keep the file somewhere safe",
+              width: 578,
+              height: 176,
+            },
+          ],
+        },
       ],
       credit: [...creditParts([works.owl, works.omegaNebula, works.bugNebula])],
     },
@@ -355,7 +377,7 @@ export const lightcraft: AppGuide = {
     ],
     [
       "When do I need LightCraft for Mac?",
-      "**Use the Mac app to bring over a Lightroom catalog.** The web app couldn’t import a catalog or select a preset file, and large RAW exports repeatedly crashed.\n\nOur photos of the heath show the Mac app.",
+      "**Use the Mac app to bring over a Lightroom catalog.** The web app couldn’t import a catalog or select a preset file, and large RAW exports repeatedly crashed.\n\nThe side-by-side sunrise comparison shows the Mac app. The library backup message comes from the web app.",
       "How the Agent-Native version differs",
       "https://www.agent-native.com/apps/alternatives/lightroom/",
     ],

@@ -3303,3 +3303,8 @@ guides/open-webui/model-picker.webp
 guides/open-webui/gallery-citation.webp
   Crops of our screenshots of self-hosted Open WebUI 0.14.3 on macOS with Ollama 0.40.26 and Qwen 2.5 7B. We wrote the fictional Harbor Light Gallery installation brief.
   https://github.com/open-webui/open-webui/releases/tag/v0.14.3
+
+guides/lightcraft/web-library-backup.webp
+  Detail of our LightCraft web 0.23.0 screenshot in Chrome on macOS after backing up one edited RAW photo.
+  Heath at sunrise (IMG_8994) by Kees, CC0.
+  https://discuss.pixls.us/t/13804
