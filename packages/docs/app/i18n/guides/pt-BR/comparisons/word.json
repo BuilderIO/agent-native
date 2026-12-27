@@ -5,8 +5,8 @@
       "t": "Um colega pede que você confira uma cláusula na página 12 de um contrato. Se você abrir o arquivo em uma alternativa gratuita ao Word, **a página 12 ainda vai significar a mesma coisa para vocês dois**?"
     },
     "alt:word:overview": {
-      "h": "c34e8b659a8e",
-      "t": "O LibreOffice Writer permite gerenciar um relatório longo pela barra lateral, enquanto o WordCraft deixa abas e estilos conhecidos ao seu alcance. Com o ONLYOFFICE, uma equipe pode trabalhar na mesma cópia online. O GenOffice Docs pode mostrar as edições de um assistente de IA como alterações controladas, segundo os criadores. Os quatro são gratuitos para Mac, Windows e Linux. **Confira as alterações controladas, as notas de rodapé e as quebras de página no editor usado pelos seus leitores.**"
+      "h": "c47e34e68b6f",
+      "t": "**Confira as alterações controladas, as notas de rodapé e as quebras de página no editor usado pelos seus leitores.** As quatro alternativas são gratuitas para Mac, Windows e Linux.\n\nO WordCraft tem abas familiares, enquanto o LibreOffice Writer permite gerenciar um relatório longo pelo painel lateral. O ONLYOFFICE permite que uma equipe edite uma única cópia online. O GenOffice diz que o assistente pode mostrar as edições como alterações controladas."
     },
     "alt:word:orig.intro": {
       "h": "d58a2825025c",
@@ -177,8 +177,8 @@
       "t": "**O layout costuma ficar parecido.** Entre os quatro editores, o WordCraft foi o que mais manteve as palavras próximas das posições originais nos PDFs exportados."
     },
     "alt:word:app:wordcraft.rev.good[1]": {
-      "h": "88d6c2484629",
-      "t": "**As marcações de revisão continuam visíveis.** O WordCraft mostra as edições de cada revisor em uma cor diferente, com comentários ao lado do texto. Também encontramos alterações controladas nos arquivos salvos pela ferramenta de linha de comando."
+      "h": "7808abed8b18",
+      "t": "**As alterações de cada revisor têm uma cor própria.** Os comentários ficam ao lado do texto. Os arquivos salvos com a ferramenta de linha de comando do WordCraft ainda continham as alterações controladas, embora não tenhamos aberto essas cópias no Word."
     },
     "alt:word:app:wordcraft.rev.good[2]": {
       "h": "ee40d36bf1ba",
@@ -293,8 +293,8 @@
       "t": "**Ele dá conta de documentos com centenas de páginas.** Uma pessoa escreveu uma dissertação inteira nele, e outra diz que é um prazer escrever um romance ali. Altere o estilo de um título e todos os capítulos acompanham a mudança."
     },
     "alt:word:app:libreoffice-writer.rev.good[1]": {
-      "h": "6d29ae98f457",
-      "t": "**Algumas macros do Word podem funcionar.** A ajuda do LibreOffice diz que talvez você precise editá-las antes. O WordCraft e o ONLYOFFICE não executam macros do Word."
+      "h": "fddd1d611ad8",
+      "t": "**Algumas macros do Word podem ser executadas no Writer.** Talvez seja necessário editá-las primeiro. O WordCraft e o ONLYOFFICE não conseguem executar macros do Word."
     },
     "alt:word:app:libreoffice-writer.rev.good[2]": {
       "h": "03db54a40c49",
@@ -417,8 +417,8 @@
       "t": "**Confira as legendas e os comentários.** Em alguns documentos salvos pelo ONLYOFFICE, as palavras ficaram grudadas nas legendas das imagens, e alguns comentários ocultos perderam os links para as páginas."
     },
     "alt:word:app:onlyoffice.rev.bad[1]": {
-      "h": "e21c92621afd",
-      "t": "**A mala direta precisa de um documento online.** A ajuda do ONLYOFFICE diz que não é possível combinar uma lista de nomes com uma carta salva no computador. Macros escritas para o Word também precisam ser reescritas."
+      "h": "e8311d8bd952",
+      "t": "**A mala direta exige um documento online.** Não é possível combinar uma lista de nomes com uma carta armazenada no computador. As macros escritas para o Word também precisam ser reescritas."
     },
     "alt:word:app:onlyoffice.rev.bad[2]": {
       "h": "9d813d3c008a",
@@ -505,8 +505,8 @@
       "t": "O GenOffice Docs é um processador de texto com um assistente ao lado da página. Seus criadores dizem que você pode pedir para ele reescrever uma seção ou fechar o painel e digitar como faria no Word."
     },
     "alt:word:app:genoffice-docs.rev.good[0]": {
-      "h": "494ef3b1ac4f",
-      "t": "**Você mantém o controle da IA.** Seus criadores dizem que, com Track Changes ativado, as edições da IA aparecem como alterações controladas, para você aceitar as que quiser e descartar as demais."
+      "h": "380b75689162",
+      "t": "**Você pode revisar uma reescrita feita por IA antes de aceitá-la.** O GenOffice diz que, com o Track Changes ativado, o assistente marca as edições para que você possa aceitar ou rejeitar cada uma."
     },
     "alt:word:app:genoffice-docs.rev.good[1]": {
       "h": "e4894206e61a",

@@ -360,6 +360,18 @@
       "h": "2838749a0961",
       "t": "Hacker News，2024 年 11 月 27 日"
     },
+    "rev:audacity:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "兩者都能剪下、修剪並移動錄影片段。"
+    },
+    "rev:audacity:note:fades": {
+      "h": "c51bcfdc5946",
+      "t": "兩者都能淡入淡出片段，也能在兩段片段交接處加入交叉淡化。"
+    },
+    "rev:audacity:note:loudness": {
+      "h": "4ead3e5f8da2",
+      "t": "Audition 可一次調整多段片段的音量，使其一致。Audacity 則會將您選取的音訊調整到一個音量目標，因此必須逐段匹配。"
+    },
     "rev:audacity:note:noise-reduction": {
       "h": "df9015402b71",
       "t": "兩款軟體都會從安靜片段學習噪音，再從其餘音訊中移除。"

@@ -100,10 +100,6 @@
       "h": "b7021eff9ee4",
       "t": "Thunderbird 行事曆中的一週工作行程，顯示來自三個行事曆的活動，分別以三種顏色標示"
     },
-    "alt:google-calendar:app:thunderbird.slides[1].alt": {
-      "h": "1e0045b3a19c",
-      "t": "Thunderbird 畫面左側是資料夾，中間是訂單清單，右側開啟一筆訂單"
-    },
     "alt:google-calendar:app:thunderbird.rev.intro": {
       "h": "21ce742ff5c0",
       "t": "Thunderbird 行事曆有日、週和月檢視，旁邊還有工作清單。這篇評測介紹內建行事曆。\n\nThunderbird 桌面版行事曆與其製作者另行提供的 Appointment 預約服務，功能各不相同。"
@@ -189,16 +185,16 @@
       "t": "我們製作了 Agent-Native Calendar，本文介紹的是它的**新版網頁應用程式，與開源版本分開**。"
     },
     "alt:google-calendar:app:calendar.rev.good[0]": {
-      "h": "cbdc0218d61c",
-      "t": "**保留你的 Google Calendar。**我們的產品頁面表示，變更會與它同步。"
+      "h": "d7388aa5a584",
+      "t": "**保留你的 Google Calendar。**你所做的變更會與它同步。"
     },
     "alt:google-calendar:app:calendar.rev.good[1]": {
       "h": "05d13991af91",
       "t": "**你的家人不必做任何變更。**分享設定在 Google Calendar 中管理，因此共用行事曆仍會保持共用。"
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "0c2eca2c132c",
-      "t": "**訪客可以選擇時間。**我們的產品頁面表示，訪客可以從你的可預約時段中選擇。"
+      "h": "dea0cbdf3472",
+      "t": "**邀請對象可以自行選擇時間。**他們可以從 Agent-Native Calendar 中選擇你開放預約的時段。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
       "h": "66238042b524",
@@ -289,8 +285,8 @@
       "t": "Google Calendar 手機應用程式可顯示這些日曆，也能在其中新增活動。在電腦上，您只能透過連結新增日曆，而且日曆必須是公開的。Agent-Native Calendar 可透過可分享的連結新增其他日曆，包括 iCloud 和 Outlook 連結。Thunderbird 可新增使用 CalDAV（常見的日曆標準）的日曆，以及透過連結分享的日曆。"
     },
     "cmp:google-calendar:row:google-events.note": {
-      "h": "8ead3f91a5c6",
-      "t": "我們的應用程式列表指出，Agent-Native Calendar 可以與 Google Calendar 同步變更。Thunderbird 不必安裝外掛程式，就能顯示及修改您的 Google 活動。活動仍會保留在 Google Calendar 中。"
+      "h": "95560c98fed7",
+      "t": "Agent-Native Calendar 可以與 Google Calendar 同步變更。Thunderbird 不需安裝附加元件，就能顯示和修改你的 Google 行程。行程仍會保留在 Google Calendar 中。"
     },
     "cmp:google-calendar:row:find-time.note": {
       "h": "b436b3594674",
@@ -309,8 +305,8 @@
       "t": "Google Calendar 可讓您將工作事項和活動放在一起管理。Thunderbird 在日曆旁提供工作事項清單。工作事項可存放在支援此功能的日曆中。我們在 Agent-Native Calendar 中沒有找到工作事項清單。"
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "645507984144",
-      "t": "免費的個人 Google 帳戶可使用一個預約頁面，但 Workspace Frontline 和 Essentials 不包含預約頁面。我們的應用程式列表指出，Agent-Native Calendar 可讓訪客從您開放預約的時段中選擇。Thunderbird 桌面日曆沒有預約頁面。其開發者另行提供的 Appointment 服務可建立預約頁面，並要求您使用 Thunderbird 帳戶登入。"
+      "h": "bf07180f4581",
+      "t": "免費的個人 Google 帳戶可以建立一個預約頁面，但 Workspace Frontline 和 Essentials 不包含這項功能。邀請對象可以從 Agent-Native Calendar 中選擇你開放預約的時段。Thunderbird 桌面版日曆沒有預約頁面。其開發者另有獨立的 Appointment 服務，可建立預約頁面，但需要登入 Thunderbird 帳戶。"
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -381,8 +377,8 @@
       "t": "我的 Google Calendar 活動會轉移過去嗎？"
     },
     "cmp:google-calendar:qa[1][1]": {
-      "h": "347f806312ba",
-      "t": "您可以繼續使用 Google Calendar。我們的應用程式列表指出，Agent-Native Calendar 會與 Google Calendar 同步變更。"
+      "h": "20fc6d6a2370",
+      "t": "你可以保留 Google Calendar。Agent-Native Calendar 會與它同步變更。"
     },
     "cmp:google-calendar:qa[1][2]": {
       "h": "97649dff5065",
@@ -393,8 +389,8 @@
       "t": "Agent-Native Calendar 是免費的 Calendly 替代方案嗎？"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "774483c9317b",
-      "t": "我們的應用程式列表指出，訪客可從您開放預約的時段中選擇。免費的個人 Google 帳戶已包含一個預約頁面，建議您先使用這項功能。"
+      "h": "63bf21e893f3",
+      "t": "邀請對象可以從你開放預約的時段中選擇。免費的個人 Google 帳戶已包含一個預約頁面，可以先從這裡開始使用。"
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",

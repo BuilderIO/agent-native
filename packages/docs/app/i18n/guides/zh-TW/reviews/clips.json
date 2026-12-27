@@ -320,6 +320,50 @@
       "h": "d0d0e2d04a04",
       "t": "GitHub issue，September 26, 2026"
     },
+    "rev:clips:note:trim": {
+      "h": "6503883fbe13",
+      "t": "Loom 需要 Business 方案。Clips 可免費在時間軸上修剪片段。"
+    },
+    "rev:clips:note:transcripts": {
+      "h": "4718234c6e5f",
+      "t": "Loom 的所有方案都會產生逐字稿。Clips 會先嘗試在您的裝置上轉錄，若失敗，則可使用 AI 點數。"
+    },
+    "rev:clips:note:ai": {
+      "h": "f049e4e53768",
+      "t": "Loom 的摘要和章節功能需要 Business + AI 方案。Clips 使用 AI 點數，而 Builder.io 會免費提供一些點數。"
+    },
+    "rev:clips:note:download": {
+      "h": "f9f0f085d651",
+      "t": "Loom 的免費 Starter 方案不包含下載功能。Clips 會在瀏覽器中製作 MP4；如果編輯後的影片超過十分钟，瀏覽器可能會耗盡記憶體。"
+    },
+    "rev:clips:note:join": {
+      "h": "b07162ed82c6",
+      "t": "Loom 需要 Business 方案。Clips 可將錄影合併成一支最多 2 GB 的影片，不過我們還沒用較長的錄影試過。"
+    },
+    "rev:clips:note:cleanup": {
+      "h": "c7adcd54b4c7",
+      "t": "Loom 需要 Business + AI 方案。Clips 會由 AI 助理處理，因此您需要 AI 帳戶。"
+    },
+    "rev:clips:note:hide": {
+      "h": "cd39e9577639",
+      "t": "Loom 可在錄影前模糊網頁部分區域，但需要付費方案，而且只能使用其 Chrome 擴充功能。Clips 可在錄影後畫出方框，但除非您選擇 Burn in，否則不會遮住任何內容；選擇後會永久刪除原始影片。分享前請完整觀看影片。"
+    },
+    "rev:clips:note:password": {
+      "h": "c52a2b06e9a0",
+      "t": "Loom 需要付費方案。使用 Clips 時，您可以在分享時加入片頭。"
+    },
+    "rev:clips:note:storage": {
+      "h": "186e88017023",
+      "t": "Loom 會替您保存影片。使用 Clips 時，您可以連結有免費方案的 Builder.io，或使用自己的儲存空間。"
+    },
+    "rev:clips:note:logs": {
+      "h": "d331ac432c73",
+      "t": "Loom 需要 Business + AI 或 Enterprise 方案，以及其 Chrome 擴充功能。Clips 需要其免費 Chrome 擴充功能。"
+    },
+    "rev:clips:note:phone": {
+      "h": "817cc209eef2",
+      "t": "Loom 有 iPhone 和 Android 應用程式。我們找不到可安裝的 Clips 手機應用程式。"
+    },
     "rev:clips:note:length": {
       "h": "3351c9a2d0f5",
       "t": "Loom 免費方案可錄製 25 部影片，每部最多五分鐘。Clips 可錄製更久；使用已連結的儲存空間時，我們沒有發現 25 部影片的上限。我們還沒試過長時間錄影。"

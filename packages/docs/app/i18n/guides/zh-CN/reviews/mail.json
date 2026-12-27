@@ -9,8 +9,8 @@
       "t": "审核于 2026年12月"
     },
     "rev:mail:choice": {
-      "h": "fca984d77133",
-      "t": "适用于你现有 Gmail 账号的免费早期版收件箱"
+      "h": "bf44a57d3650",
+      "t": "一款免费的 Gmail 邮件客户端"
     },
     "rev:mail:reason": {
       "h": "a6de646c2b64",
@@ -53,16 +53,16 @@
       "t": "Agent-Native Mail 为你现有的 Gmail 账号提供更清爽的收件箱，你还可以用键盘浏览邮件对话。看看它与 Gmail 相比能做什么、不能做什么。"
     },
     "rev:mail:v.intro": {
-      "h": "f499dac5a148",
-      "t": "Agent-Native Mail 是一款早期版本的收件箱，可使用您已有的 Gmail 账号。由我们开发。**更简洁的列表能处理您的邮件吗？还是您仍需要同时使用 Gmail？**"
+      "h": "16dd7b213ed6",
+      "t": "**一个更安静的列表能管好你的邮件吗，还是依然得在旁边开着 Gmail？** 我们这款早期收件箱正是为你现有的 Gmail 账号打造的。"
     },
     "rev:mail:v.good[0]": {
       "h": "b9e5fbe29f28",
       "t": "**你可以继续使用原来的邮箱地址。**我们的 Mail 页面说明，你可以使用现有的 Gmail 账号。"
     },
     "rev:mail:v.good[1]": {
-      "h": "70738c709809",
-      "t": "**你可以用键盘操作。**我们的应用列表说明，你可以用键盘浏览邮件对话，并在回复时查看整个邮件串。"
+      "h": "0d2fbfad038b",
+      "t": "**你可以全程用键盘操作。** 用 j 和 k 键或方向键在对话间移动，回复时也能同时看到上下文。"
     },
     "rev:mail:v.bad[0]": {
       "h": "9ef6f9cfcc00",
@@ -177,8 +177,8 @@
       "t": "它能发现我忘记回答的问题吗？"
     },
     "rev:mail:story:missed-questions.body": {
-      "h": "e8e74f89ad62",
-      "t": "**Unanswered questions 模组旨在找出草稿中遗漏的回答。**假设有人询问一项工作的费用、何时完成，以及由谁批准。\n\n你写了价格和日期。\n\n遗漏的回答是负责人姓名。\n\n我们已发布的示例展示了该模组如何指出一个未回答的问题。我们尚未用真实邮件测试过，因此发送重要回复前，请对照原邮件仔细检查。"
+      "h": "00194a38c1e4",
+      "t": "**Unanswered questions mod 旨在找出草稿里漏掉的回答。** 设想对方问了一个项目要多少钱、什么时候准备好以及由谁签字。\n\n你给出了价格和日期，唯独漏了人名。我们发布的示例展示了这个 mod 如何指出那个未回答的问题。\n\n我们尚未在真实邮件中测试过它，因此发送重要回复前，请先与原邮件核对一遍。"
     },
     "rev:mail:story:missed-questions.img[0].alt": {
       "h": "c81159ba8829",
@@ -189,8 +189,8 @@
       "t": "我可以在列表旁边阅读邮件吗？"
     },
     "rev:mail:story:reading-pane.body": {
-      "h": "b4a4c3eda658",
-      "t": "**可以，Gmail 本身也支持。** 如果你只需要这个功能，可以在 Gmail 的收件箱设置中开启阅读窗格。\n\n在我们发布的示例中，可选的 Split Reading Pane 模组会让 Agent-Native Mail 的收件箱显示在左侧，并在右侧打开邮件对话。列表中的发件人和主题会占两行简短文字。\n\n我们尚未试用这个模组。"
+      "h": "8c5436908ee9",
+      "t": "**可以，而且 Gmail 本身就已经支持了。** 如果你只需要这个功能，直接在 Gmail 的“收件箱”设置里打开阅读窗格就行。\n\n可选的 Split Reading Pane mod 会把收件箱留在左侧，并在右侧打开对话。发件人和主题在列表中占两行短文字，我们还没有实际试用过这个 mod。"
     },
     "rev:mail:story:reading-pane.img[0].alt": {
       "h": "9d304311e419",
@@ -268,6 +268,66 @@
       "h": "31cdd64dcf8c",
       "t": "Agent-Native Mail"
     },
+    "rev:mail:note:accounts": {
+      "h": "ad54038895af",
+      "t": "Gmail 的手机应用有“所有收件箱”视图，但在电脑上需要切换账号。Agent-Native Mail 可以把多个 Gmail 账号合并到同一个收件箱里。"
+    },
+    "rev:mail:note:search-mail": {
+      "h": "677e2af11289",
+      "t": "Gmail 支持按发件人、主题行和正文关键词搜索。Agent-Native Mail 则可以用一次查询同时搜索所有已连接的收件箱。"
+    },
+    "rev:mail:note:attach-files": {
+      "h": "2bc6ccb827be",
+      "t": "在 Gmail 中你可以在撰写时添加附件，也能下载收到的附件。Agent-Native Mail 同样支持在写信时添加附件，并下载收到的文件。"
+    },
+    "rev:mail:note:reading-pane": {
+      "h": "cc1ff97677bf",
+      "t": "在 Gmail 中，可在“收件箱”设置里开启阅读窗格。Agent-Native Mail 则有 Split Reading Pane mod。公开截图展示了它的效果，但我们尚未实际试用。"
+    },
+    "rev:mail:note:labels": {
+      "h": "03feababa831",
+      "t": "Agent-Native Mail 会保留你的 Gmail 标签，并能添加自己的标签，每个标签都有独立的标签页。"
+    },
+    "rev:mail:note:tabs": {
+      "h": "62cacb019630",
+      "t": "Gmail 有固定的分类标签页，例如“推广”和“社交”。Agent-Native Mail 则提供了一个 Add Split 按钮，方便你自定义分类。"
+    },
+    "rev:mail:note:rules": {
+      "h": "230751cb3f23",
+      "t": "Gmail 使用过滤器。Agent-Native Mail 则支持用大白话描述规则来整理邮件，包括打标签和归档。"
+    },
+    "rev:mail:note:snooze": {
+      "h": "7417d234352a",
+      "t": "Agent-Native Mail 可以将邮件延后到你指定的时间再提醒。"
+    },
+    "rev:mail:note:send-later": {
+      "h": "650cd0bac26f",
+      "t": "Agent-Native Mail 支持在你指定的时间定时发送。"
+    },
+    "rev:mail:note:offline": {
+      "h": "98d101b7bd26",
+      "t": "开启离线功能后，Gmail 可以在 Chrome 中离线使用。Agent-Native Mail 需要联网，我们在其中没有找到离线模式。"
+    },
+    "rev:mail:note:summaries": {
+      "h": "09e19c9fac61",
+      "t": "开启智能功能后，Gmail 可以在支持的语言中免费总结长对话。Agent-Native Mail 会在你要求时总结对话。"
+    },
+    "rev:mail:note:shortcuts": {
+      "h": "8fffca16a122",
+      "t": "Gmail 的许多快捷键默认关闭，需要去设置里开启。在 Agent-Native Mail 中，j 和 k 键或方向键可以直接在对话间移动。"
+    },
+    "rev:mail:note:share": {
+      "h": "a87fbf608af3",
+      "t": "Agent-Native Mail 可以复制对话链接。"
+    },
+    "rev:mail:note:phone": {
+      "h": "bd929d5aea4f",
+      "t": "Gmail 有自己的 Android 和 iPhone 应用。Agent-Native Mail 没有独立的手机应用。"
+    },
+    "rev:mail:note:address": {
+      "h": "a75adc9fb25f",
+      "t": "我们的 Mail 页面说明你可以继续使用现有的 Gmail 账号。"
+    },
     "orig:gmail:plans": {
       "h": "d1ad841e7c71",
       "t": "Gmail 免费提供 15 GB 存储空间，与 Google Drive 和 Google Photos 共用。100 GB 的费用为每月 $1.99。面向工作用途的 Google Workspace 起价为每人每月 $7，按年计费。美国价格，核实于 2026 年 12 月。"
@@ -337,16 +397,16 @@
       "t": "目前无法测试"
     },
     "gr:reviews/mail:Agent-Native Mail:Performance.s": {
-      "h": "7994323d4ef4",
-      "t": "我们尚未为这两款应用计时，因为没有邮件数量足够、适合公平比较的测试邮箱。"
+      "h": "495485d3b95b",
+      "t": "Agent-Native Mail 打开的是你 Gmail 账号里的邮件，因此两款应用都依赖于 Google 的服务器。我们也没有邮件数量足够的测试邮箱来进行公平计时。"
     },
     "gr:reviews/mail:Agent-Native Mail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "尚未测试"
     },
     "gr:reviews/mail:Agent-Native Mail:User feedback.s": {
-      "h": "66cf4d9d547e",
-      "t": "我们尚未核实足够的 10 条第一手评价，无法为 Agent-Native Mail 的用户反馈评分。"
+      "h": "512665d5a966",
+      "t": "我们没有找到 Agent-Native 团队以外的用户近期关于 Agent-Native Mail 的一手反馈。评分至少需要 10 条。"
     },
     "gr:reviews/mail:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -369,8 +429,8 @@
       "t": "没有公开记录"
     },
     "gr:reviews/mail:Gmail:Performance.s": {
-      "h": "7994323d4ef4",
-      "t": "我们尚未为这两款应用计时，因为没有邮件数量足够、适合公平比较的测试邮箱。"
+      "h": "495485d3b95b",
+      "t": "Agent-Native Mail 打开的是你 Gmail 账号里的邮件，因此两款应用都依赖于 Google 的服务器。我们也没有邮件数量足够的测试邮箱来进行公平计时。"
     },
     "gr:reviews/mail:Gmail:Performance.st": {
       "h": "51e3a01219f2",

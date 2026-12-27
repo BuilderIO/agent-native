@@ -9,8 +9,8 @@
       "t": "2026년 12월 테스트 · Mac용 PdfCraft 0.23.2, 명령줄 도구 및 웹 버전"
     },
     "rev:pdfcraft:choice": {
-      "h": "01b692a07a81",
-      "t": "Acrobat처럼 쓸 수 있는 무료 PDF 편집기"
+      "h": "f98efc0e80dd",
+      "t": "PDF 편집을 위한 무료 Adobe Acrobat 대안"
     },
     "rev:pdfcraft:reason": {
       "h": "7013e9bf3a5f",
@@ -69,8 +69,8 @@
       "t": "**계정 없이 오프라인으로 작업하세요.** 데스크톱 앱은 Mac, Windows, Linux에서 실행되며, 제작사는 사용 데이터를 수집하지 않는다고 합니다."
     },
     "rev:pdfcraft:v.good[3]": {
-      "h": "51b489c92cee",
-      "t": "**여기서는 저장해도 원본이 그대로 유지됩니다.** 편집한 사본은 Downloads에서 찾으세요."
+      "h": "9f49f7f06f43",
+      "t": "**웹 편집기는 사본을 저장합니다.** 편집한 PDF는 Downloads 폴더에서 확인하세요. 원본 파일은 원래 위치에 그대로 남습니다."
     },
     "rev:pdfcraft:v.bad[0]": {
       "h": "d469ddca5b66",
@@ -97,40 +97,40 @@
       "t": "PdfCraft에서 연 여행 가이드 페이지. 왼쪽에 도구가 있고, 가운데 축소판 중 한 페이지가 선택되어 있습니다."
     },
     "rev:pdfcraft:slides[0].alt": {
-      "h": "021490284b6d",
-      "t": "가상의 3페이지 PDF를 연 PdfCraft의 Organize pages 화면입니다. 2페이지 아래의 회전 버튼을 클릭하면 시계 방향으로 90도씩 네 번 회전해 원래 방향으로 돌아옵니다."
+      "h": "9998b5e8c7fc",
+      "t": "PdfCraft에서 NASA의 Earth at Night가 열려 있는 화면으로, 왼쪽에는 도구 목록, 가운데에는 두 페이지 펼침 보기, 오른쪽에는 책갈피가 있습니다"
     },
     "rev:pdfcraft:slides[0].clip.alt": {
       "h": "021490284b6d",
       "t": "가상의 3페이지 PDF를 연 PdfCraft의 Organize pages 화면입니다. 2페이지 아래의 회전 버튼을 클릭하면 시계 방향으로 90도씩 네 번 회전해 원래 방향으로 돌아옵니다."
     },
     "rev:pdfcraft:slides[1].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "가상의 2페이지 PDF를 연 PdfCraft의 Organize pages 화면입니다. 2페이지 축소판을 클릭하면 해당 페이지가 선택되고 Pages selected가 1에서 2로 바뀝니다. 이어서 1페이지를 클릭하면 다시 해당 페이지가 선택됩니다."
+      "h": "021490284b6d",
+      "t": "가상으로 만든 3페이지 PDF가 열린 PdfCraft의 Organize pages 보기. 두 번째 페이지 아래의 회전 버튼을 클릭하면 시계 방향으로 90도씩 네 번 돌아 원래 바로 선 상태로 돌아옵니다."
     },
     "rev:pdfcraft:slides[1].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "가상의 2페이지 PDF를 연 PdfCraft의 Organize pages 화면입니다. 2페이지 축소판을 클릭하면 해당 페이지가 선택되고 Pages selected가 1에서 2로 바뀝니다. 이어서 1페이지를 클릭하면 다시 해당 페이지가 선택됩니다."
+      "h": "021490284b6d",
+      "t": "가상으로 만든 3페이지 PDF가 열린 PdfCraft의 Organize pages 보기. 두 번째 페이지 아래의 회전 버튼을 클릭하면 시계 방향으로 90도씩 네 번 돌아 원래 바로 선 상태로 돌아옵니다."
     },
     "rev:pdfcraft:slides[2].alt": {
-      "h": "4636059a8485",
-      "t": "그림만 있는 가상의 페이지를 연 PdfCraft의 텍스트 수정 화면입니다. OCR을 실행하면 Harbor ferry at nine 문장을 인식하고 단어 네 개 각각에 상자를 표시합니다."
+      "h": "6454c9a4c2ff",
+      "t": "가상으로 만든 2페이지 PDF가 열린 PdfCraft의 Organize pages 보기. 2페이지 썸네일을 클릭하면 해당 페이지가 선택되면서 Pages selected가 1에서 2로 바뀌고, 이어서 1페이지를 클릭하면 다시 그 페이지가 선택됩니다."
     },
     "rev:pdfcraft:slides[2].caption": {
       "h": "0f07397b7d54",
       "t": "페이지는 가상으로 만든 것입니다."
     },
     "rev:pdfcraft:slides[2].clip.alt": {
-      "h": "4636059a8485",
-      "t": "그림만 있는 가상의 페이지를 연 PdfCraft의 텍스트 수정 화면입니다. OCR을 실행하면 Harbor ferry at nine 문장을 인식하고 단어 네 개 각각에 상자를 표시합니다."
+      "h": "6454c9a4c2ff",
+      "t": "가상으로 만든 2페이지 PDF가 열린 PdfCraft의 Organize pages 보기. 2페이지 썸네일을 클릭하면 해당 페이지가 선택되면서 Pages selected가 1에서 2로 바뀌고, 이어서 1페이지를 클릭하면 다시 그 페이지가 선택됩니다."
     },
     "rev:pdfcraft:slides[2].clip.caption": {
       "h": "0f07397b7d54",
       "t": "페이지는 가상으로 만든 것입니다."
     },
     "rev:pdfcraft:slides[3].alt": {
-      "h": "9998b5e8c7fc",
-      "t": "PdfCraft에서 연 NASA의 Earth at Night. 왼쪽에 도구 목록, 가운데에 두 페이지 펼침 보기, 오른쪽에 책갈피가 표시되어 있습니다."
+      "h": "4636059a8485",
+      "t": "이미지로만 이루어진 가상 페이지가 열린 PdfCraft의 텍스트 교정 보기. OCR을 실행하면 Harbor ferry at nine이라는 문장을 읽고 네 단어 각각에 상자를 그립니다."
     },
     "rev:pdfcraft:slides[3].credit.text": {
       "h": "06552eff6885",
@@ -225,8 +225,8 @@
       "t": "23개 중 10개가 제대로 표시됨"
     },
     "rev:pdfcraft:compat.table.row[0].c[1]": {
-      "h": "c3f1e4510036",
-      "t": "PDF 23개 모두 첫 페이지가 회전되고 두 번째 페이지가 삭제된 상태로 저장됐습니다. 전체 886페이지 중 91페이지를 확인한 결과, 10개 파일은 제대로 표시됐고 6개는 차이가 있었으며 7개는 판단하기 어려웠습니다."
+      "h": "5b43e510ab1e",
+      "t": "23개 PDF 모두 첫 페이지 회전과 두 번째 페이지 삭제 상태가 유지되었습니다. 886페이지 중 91페이지를 확인했습니다. 6개 파일에서 차이가 보였고 7개는 판단하기 애매했습니다."
     },
     "rev:pdfcraft:compat.table.row[1].c[0]": {
       "h": "d9c19d970804",
@@ -249,8 +249,8 @@
       "t": "PdfCraft로 페이지를 합치고, 나누고, 순서를 바꿀 수 있나요?"
     },
     "rev:pdfcraft:story:pages.body": {
-      "h": "83e172ecdf02",
-      "t": "**썸네일 보기에서 옮길 페이지를 찾을 수 있습니다.** 여기서 저장한 모든 사본에는 회전과 삭제가 반영됐지만, 일부는 원본과 다르게 보였고 나머지는 차이를 판단하기 어려웠습니다.\n\nXDA 리뷰어는 페이지 구성 기능을 “아마도 제가 가장 자주 사용하는 도구 중 하나”라고 평가합니다.\n\n명령줄에서 여러 파일을 일괄 처리할 때 파일을 합치면 각 문서에 북마크가 생기고, 그 아래에 원래 북마크가 표시됩니다. 책을 나눈 뒤 페이지 모양은 같았지만 검색 가능한 텍스트에서 제목 하나가 사라지고 하이픈이 바뀌었습니다.\n\n장을 배포하기 전에 제목을 검색하고 문장을 복사해 보세요."
+      "h": "1d65ccb02601",
+      "t": "**썸네일 보기를 쓰면 순서가 어긋난 페이지를 쉽게 찾을 수 있습니다.** 웹 사본은 모두 페이지 회전과 삭제가 유지되었지만, 일부 페이지는 다르게 보였습니다.\n\n명령줄에서 파일을 합치면 각 파일에 책갈피가 생기고 그 아래에 기존 책갈피가 들어갑니다. 책을 분할했을 때는 페이지 모양은 같았지만 검색 가능한 텍스트에서 제목 하나가 사라졌고 하이픈 하나가 바뀌었습니다.\n\n장을 배포하기 전에 제목을 검색해 보고 본문 일부를 복사해 확인하세요."
     },
     "rev:pdfcraft:story:pages.img[0].alt": {
       "h": "7b65abc66796",
@@ -261,16 +261,16 @@
       "t": "같은 책의 페이지 미리보기와 선택된 페이지가 있는 Acrobat Pro의 페이지 구성 화면"
     },
     "rev:pdfcraft:story:pages.credit[0]": {
-      "h": "5ec7049ca8a3",
-      "t": "PdfCraft에 대한 XDA 리뷰"
+      "h": "b245d9910006",
+      "t": "페이지 정리 기능을 사용하는 PdfCraft"
     },
     "rev:pdfcraft:story:pages.credit[1]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
     "rev:pdfcraft:story:pages.credit[2]": {
-      "h": "b245d9910006",
-      "t": "페이지 구성에 관한 PdfCraft"
+      "h": "06552eff6885",
+      "t": "NASA"
     },
     "rev:pdfcraft:story:pages.credit[3]": {
       "h": "a137f17a19a0",
@@ -285,8 +285,8 @@
       "t": "PdfCraft에서 양식을 작성하고 서명할 수 있나요?"
     },
     "rev:pdfcraft:story:forms.body": {
-      "h": "814a8809187d",
-      "t": "**일반 양식은 제대로 작동했지만, 받는 사람이 사용하는 리더에서 사본을 확인하세요.** 명령줄에서 작성한 양식 세 개 모두 MuPDF에서 답변이 표시됐습니다. Acrobat에서는 확인하지 않았습니다.\n\nPdfCraft는 일부 오래된 정부 양식의 지원이 제한적이라고 안내합니다. 서명과 날짜를 입력할 수는 있지만, 서명 시점을 확인하는 신뢰할 수 있는 타임스탬프는 추가할 수 없습니다."
+      "h": "f6c3603b2521",
+      "t": "**저장한 양식은 받는 사람이 쓰는 뷰어에서 확인하세요.** 우리가 입력한 내용은 MuPDF에서는 보였지만 Acrobat에서는 확인하지 않았습니다. PdfCraft는 일부 구형 정부 양식에서 지원이 제한된다고 안내합니다.\n\n여기에 나온 것처럼 서명과 날짜를 입력할 수는 있습니다. 하지만 언제 서명했는지 증명하는 신뢰할 수 있는 타임스탬프는 추가할 수 없습니다."
     },
     "rev:pdfcraft:story:forms.img[0].alt": {
       "h": "5724f9b03b61",
@@ -305,8 +305,8 @@
       "t": "PdfCraft에서 PDF의 텍스트를 편집할 수 있나요?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "097f28868146",
-      "t": "**원본 문서가 있다면 그 문서에서 편집한 뒤 새 PDF를 만드세요.** 명령줄에서 단어 하나를 바꾸자 글꼴은 그대로인데도 한 페이지의 글머리 기호와 들여쓰기가 밀렸습니다.\n\nMac에서는 편집할 수 있는 텍스트가 상자로 표시됩니다. PdfCraft는 컴퓨터에 설치된 공개 라이선스 글꼴만 사용하므로 대체된 글꼴이 다르게 보일 수 있습니다."
+      "h": "f1282021b785",
+      "t": "**원본 문서가 있다면 그쪽에서 수정한 뒤 새 PDF를 만드세요.** 글꼴은 그대로였는데도 단어 하나를 바꾸자 한 페이지에서 글머리 기호와 들여쓰기가 밀렸습니다.\n\nMac에서는 수정할 수 있는 텍스트 주위에 상자가 표시됩니다. PdfCraft는 컴퓨터에 설치된 공개 라이선스 글꼴만 사용하므로 교체된 텍스트가 다르게 보일 수 있습니다."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -472,9 +472,61 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
+    "rev:pdfcraft:note:fill-forms": {
+      "h": "cefc18710e6f",
+      "t": "PdfCraft의 명령줄 도구는 일반 양식 3개에서 입력한 답변을 유지했습니다. 일부 정부에서 쓰는 구형 양식 유형은 부분적으로만 지원합니다. Acrobat Pro에서는 한 양식의 텍스트, 체크박스, 목록 선택이 저장 후 다시 열어도 계속 편집 가능했습니다."
+    },
+    "rev:pdfcraft:note:edit-text": {
+      "h": "820f24996fe9",
+      "t": "PdfCraft의 명령줄 도구는 단어를 교체했지만 한 페이지에서 글머리 기호와 들여쓰기가 밀렸습니다. 서명된 파일은 편집을 거부했습니다. 제작자도 텍스트 편집 기능에 제한이 있다고 안내합니다. Acrobat Pro에서는 단어 하나를 바꾼 뒤 다시 열어도 줄 바꿈이 그대로 유지되었습니다. 다단, 표, 스캔 문서는 테스트하지 않았습니다."
+    },
+    "rev:pdfcraft:note:review-comments": {
+      "h": "f47430769771",
+      "t": "PdfCraft의 명령줄 도구로 추가한 메모와 강조 표시는 다른 PDF 뷰어에서도 보였습니다."
+    },
+    "rev:pdfcraft:note:organize-pages": {
+      "h": "8ad6486fb29b",
+      "t": "PdfCraft는 저장할 때 페이지 변경 사항을 적용합니다. 웹 편집기는 사본을 다운로드합니다. 명령줄 도구는 새 파일 이름을 지정하지 않으면 원본을 덮어씁니다."
+    },
+    "rev:pdfcraft:note:combine-pdfs": {
+      "h": "97c840dbaa9b",
+      "t": "PdfCraft의 명령줄 도구는 각 파일에 자체 책갈피를 만들고 그 아래에 기존 책갈피를 유지했습니다."
+    },
+    "rev:pdfcraft:note:searchable-scans": {
+      "h": "c0e24fc720f8",
+      "t": "PdfCraft는 컴퓨터에 있는 PDF 하나 또는 선택한 여러 PDF를 읽을 수 있습니다."
+    },
+    "rev:pdfcraft:note:word-export": {
+      "h": "36e3bcd04b5a",
+      "t": "PdfCraft에서 내보낸 뒤에는 Word에서 레이아웃을 손봐야 할 수 있습니다. Acrobat Pro에서 간단한 2페이지 문서를 내보냈을 때는 텍스트가 편집 가능한 상태로 유지되었고 줄 바꿈과 번호 매기기 목록도 살아남았습니다. 굵은 제목은 자동 페이지 번호와 함께 페이지 머리글로 이동했습니다. 해당 문서에는 다단, 표, 이미지, 스캔본이 없었습니다."
+    },
+    "rev:pdfcraft:note:direct-scanning": {
+      "h": "f1eb4e54e686",
+      "t": "먼저 별도 앱에서 스캔한 다음 PdfCraft에서 PDF를 여세요."
+    },
+    "rev:pdfcraft:note:ocr-corrections": {
+      "h": "a3ed9990147e",
+      "t": "Acrobat은 인식이 불확실한 단어에 표시를 합니다. PdfCraft는 무료 텍스트 판독기인 Tesseract를 설치해야만 해당 단어를 강조 표시합니다."
+    },
+    "rev:pdfcraft:note:compare-versions": {
+      "h": "d1f6fc1f0d19",
+      "t": "PdfCraft는 두 버전을 나란히 보여주지만 이미지, 댓글, 서식 변경 사항을 한데 묶어서 표시합니다."
+    },
+    "rev:pdfcraft:note:accented-text-recognition": {
+      "h": "4faefec9e133",
+      "t": "PdfCraft 내장 판독기는 악센트 기호를 놓치므로 José 같은 이름은 확인해야 합니다. 무료 텍스트 판독기인 Tesseract를 설치하면 더 많은 언어가 추가됩니다."
+    },
+    "rev:pdfcraft:note:permanent-redaction": {
+      "h": "b3387ae161b3",
+      "t": "스캔본, 사진, 민감한 정보에는 PdfCraft를 피하세요. 보이는 단어는 사라졌지만 Mac 앱은 그 뒤에 있던 사진까지 함께 삭제했습니다. 명령줄 도구는 숨겨진 이미지 설명에 단어를 남겨 두었습니다. Acrobat은 사진을 유지했습니다. 정리 기능을 켜면 숨겨진 단어를 제거했지만 대부분의 페이지를 텍스트 선택이 불가능한 이미지로 바꿨습니다. 정리 기능을 끄면 숨겨진 단어가 그대로 남았습니다."
+    },
+    "rev:pdfcraft:note:trusted-timestamps": {
+      "h": "a7d10919ffe7",
+      "t": "PdfCraft는 타임스탬프 서버에 서명 시점 검증을 요청할 수 없습니다."
+    },
     "rev:pdfcraft:note:sign-documents": {
-      "h": "3ab84350d519",
-      "t": "PdfCraft는 Mac에서 명령줄을 통해 입력식 서명과 인증서 서명을 지원합니다. 제작사는 직접 그린 서명도 지원한다고 안내합니다."
+      "h": "b2dcbf885f94",
+      "t": "PdfCraft는 Mac 명령줄에서 입력 서명과 인증서 서명을 지원합니다. 제작자는 손으로 그린 서명도 지원 목록에 올렸습니다. Acrobat Pro에서는 디지털 ID를 만들 때 비밀번호를 입력해야 해서 PDF에 서명하지 못했습니다."
     },
     "orig:acrobat:plans": {
       "h": "f099735d2c81",
@@ -563,6 +615,22 @@
     "orig:acrobat:st:redacting-a-page-with-a-photo.credit[2]": {
       "h": "f624ec9eb981",
       "t": "사진 관련 PdfCraft 공개 이슈"
+    },
+    "rev:pdfcraft:slides[0].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[3].caption": {
+      "h": "0f07397b7d54",
+      "t": "예시용으로 만든 페이지입니다."
+    },
+    "rev:pdfcraft:slides[3].clip.alt": {
+      "h": "4636059a8485",
+      "t": "이미지로만 이루어진 가상 페이지가 열린 PdfCraft의 텍스트 교정 보기. OCR을 실행하면 Harbor ferry at nine이라는 문장을 읽고 네 단어 각각에 상자를 그립니다."
+    },
+    "rev:pdfcraft:slides[3].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "예시용으로 만든 페이지입니다."
     }
   }
 }

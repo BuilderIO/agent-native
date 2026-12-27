@@ -360,6 +360,18 @@
       "h": "2838749a0961",
       "t": "Hacker News, 27 de noviembre de 2024"
     },
+    "rev:audacity:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "En ambas puedes cortar, recortar y mover partes de una grabación."
+    },
+    "rev:audacity:note:fades": {
+      "h": "c51bcfdc5946",
+      "t": "Ambas aplican fundidos de entrada y salida a un clip y fundidos cruzados entre dos clips cuando se unen."
+    },
+    "rev:audacity:note:loudness": {
+      "h": "4ead3e5f8da2",
+      "t": "Audition iguala el volumen de varios clips a la vez. Audacity ajusta el audio seleccionado a un nivel de volumen objetivo, así que tienes que igualar los clips uno por uno."
+    },
     "rev:audacity:note:noise-reduction": {
       "h": "df9015402b71",
       "t": "Ambas apps aprenden el ruido de un momento de silencio y luego lo eliminan del resto."

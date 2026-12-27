@@ -5,8 +5,8 @@
       "t": "同事請您查看合約第 12 頁的一項條款。如果您用免費的 Word 替代軟體開啟，**第 12 頁對你們兩人來說還會是同一頁嗎**？"
     },
     "alt:word:overview": {
-      "h": "c34e8b659a8e",
-      "t": "LibreOffice Writer 讓您透過側邊欄管理長篇報告，WordCraft 則讓您輕鬆使用熟悉的索引標籤和樣式。ONLYOFFICE 可讓團隊在線上編輯同一份文件。據開發者表示，GenOffice Docs 可以將 AI 助理的編輯內容顯示為追蹤修訂。這四款應用程式在 Mac、Windows 和 Linux 上都免費。**請在讀者使用的編輯器中檢查追蹤修訂、註腳和分頁。**"
+      "h": "c47e34e68b6f",
+      "t": "**請在讀者使用的編輯器中檢查追蹤修訂、註腳和分頁符號。**四款替代方案在 Mac、Windows 和 Linux 上都免費。\n\nWordCraft 提供熟悉的索引標籤；LibreOffice Writer 則可讓您從側邊欄管理長篇報告。ONLYOFFICE 可讓團隊在線上共同編輯同一份文件。GenOffice 表示，它的助理可以用追蹤修訂標示編輯內容。"
     },
     "alt:word:orig.intro": {
       "h": "d58a2825025c",
@@ -177,8 +177,8 @@
       "t": "**版面通常能維持接近原樣。**在四款編輯器中，WordCraft 匯出的 PDF 最常能讓文字保持在原本位置附近。"
     },
     "alt:word:app:wordcraft.rev.good[1]": {
-      "h": "88d6c2484629",
-      "t": "**校閱標記會清楚顯示。**WordCraft 會以不同顏色顯示各位審閱者的修改，並在文字旁顯示留言。我們也在其命令列工具儲存的檔案中找到追蹤修訂。"
+      "h": "7808abed8b18",
+      "t": "**每位審閱者的修訂內容都有自己的顏色。**註解會顯示在文字旁邊。使用 WordCraft 的命令列工具儲存的檔案仍保留追蹤修訂，但我們沒有在 Word 中開啟那些副本。"
     },
     "alt:word:app:wordcraft.rev.good[2]": {
       "h": "ee40d36bf1ba",
@@ -293,8 +293,8 @@
       "t": "**處理數百頁也沒問題。**有人用它完成整篇博士論文，也有人說用它寫小說很享受。只要更改一個標題樣式，每個章節都會跟著更新。"
     },
     "alt:word:app:libreoffice-writer.rev.good[1]": {
-      "h": "6d29ae98f457",
-      "t": "**有些 Word 巨集可以執行。**LibreOffice 的說明指出，可能需要先編輯巨集。WordCraft 和 ONLYOFFICE 都無法執行 Word 巨集。"
+      "h": "fddd1d611ad8",
+      "t": "**Writer 可以執行部分 Word 巨集。**您可能需要先編輯巨集。WordCraft 和 ONLYOFFICE 無法執行 Word 巨集。"
     },
     "alt:word:app:libreoffice-writer.rev.good[2]": {
       "h": "03db54a40c49",
@@ -417,8 +417,8 @@
       "t": "**請檢查圖片說明和註解。**有些從 ONLYOFFICE 儲存的文件，圖片說明中的文字會連在一起，部分隱藏註解也會失去與頁面的連結。"
     },
     "alt:word:app:onlyoffice.rev.bad[1]": {
-      "h": "e21c92621afd",
-      "t": "**郵件合併需要線上文件。**ONLYOFFICE 的說明指出，無法將姓名清單合併到儲存在電腦上的信件中。為 Word 撰寫的巨集也需要重寫。"
+      "h": "e8311d8bd952",
+      "t": "**郵件合併需要線上文件。**您無法將姓名清單合併到儲存在電腦上的信件中。為 Word 撰寫的巨集也需要重寫。"
     },
     "alt:word:app:onlyoffice.rev.bad[2]": {
       "h": "9d813d3c008a",
@@ -505,8 +505,8 @@
       "t": "GenOffice Docs 是一款文書處理程式，頁面旁邊有個助理。開發者表示，您可以請它改寫某個段落，也可以關閉面板，像在 Word 裡一樣輸入文字。"
     },
     "alt:word:app:genoffice-docs.rev.good[0]": {
-      "h": "494ef3b1ac4f",
-      "t": "**AI 由您掌控。**開發者表示，開啟修訂追蹤後，AI 的編輯會以追蹤修訂呈現，您可以接受合適的修改，並捨棄其他修改。"
+      "h": "380b75689162",
+      "t": "**您可以先檢查 AI 改寫內容，再決定是否接受。**GenOffice 表示，開啟「Track Changes」後，助理會標示修改內容，讓您逐項接受或拒絕。"
     },
     "alt:word:app:genoffice-docs.rev.good[1]": {
       "h": "e4894206e61a",

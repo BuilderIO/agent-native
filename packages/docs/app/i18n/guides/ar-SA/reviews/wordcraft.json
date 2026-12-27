@@ -500,6 +500,14 @@
       "h": "648ef51ac3d6",
       "t": "Hacker News، نوفمبر 2026"
     },
+    "rev:wordcraft:note:word-files": {
+      "h": "99224435edcc",
+      "t": "يمكن لكليهما فتح ملفات .docx وتحريرها وحفظها."
+    },
+    "rev:wordcraft:note:print": {
+      "h": "ee7f8a78391a",
+      "t": "في Chrome، طبع WordCraft الصفحتين 2 و3 في ملف PDF. في Agent-Native Desktop، لم يؤد الضغط على Print إلى أي شيء. عرض Word خيار تحديد نطاق الصفحات، لكننا لم نطبع منه."
+    },
     "rev:wordcraft:note:live-coauthoring": {
       "h": "8270aa0eb8f9",
       "t": "في Word، يستطيع عدة أشخاص الكتابة في مستند مشترك واحد. أما في WordCraft، فيتناوبون على تحرير نسخ منه."
@@ -529,8 +537,8 @@
       "t": "يمكن لـ Word ترجمة مستند، لكن WordCraft لا يستطيع ذلك."
     },
     "rev:wordcraft:note:runs-on-linux": {
-      "h": "2f560599a733",
-      "t": "يوفّر WordCraft تطبيقًا لسطح المكتب على Linux."
+      "h": "8ab88f305408",
+      "t": "يوفر WordCraft تطبيقًا لسطح المكتب على Linux. لم نتمكن من التأكد مما إذا كانت Microsoft توفر إصدارًا حاليًا من Word لنظام Linux."
     },
     "rev:wordcraft:note:citations": {
       "h": "1994bb62b69f",

@@ -5,8 +5,8 @@
       "t": "O Chrome é familiar e está vinculado à sua Conta do Google. **Brave ou Zen podem substituir seu navegador do dia a dia sem que você perca o que é importante?**"
     },
     "alt:google-chrome:overview": {
-      "h": "cd0984bc7464",
-      "t": "O Brave usa a mesma loja de extensões do Chrome e bloqueia anúncios de terceiros desde o início. **O Zen oferece um espaço próprio para cada projeto, mas precisa de extensões do Firefox**."
+      "h": "4840743324a1",
+      "t": "O Brave diz que usa a mesma loja de extensões do Chrome e bloqueia anúncios de terceiros desde o início. **O Zen dá a cada projeto seu próprio espaço, mas precisa de complementos do Firefox.**"
     },
     "alt:google-chrome:orig.intro": {
       "h": "95a404547daa",
@@ -25,8 +25,8 @@
       "t": "Google Chrome com cinco abas no topo, três delas em um grupo de abas azul chamado Viagem de inverno, mostrando um artigo inventado da Larkhollow Journal com uma foto de um farol na costa"
     },
     "alt:google-chrome:orig.rev.intro": {
-      "h": "736ec854e8dd",
-      "t": "Entre em um computador novo e você pode recuperar os favoritos e as senhas salvos com o Google. Se você usa o Chrome há anos, sair tem menos a ver com o navegador e mais com tudo o que ele lembra por você."
+      "h": "8faca5ee22f0",
+      "t": "Entre em um computador novo e você poderá recuperar os favoritos e as senhas salvos com o Google. Se você usa o Chrome há anos, **sair dele tem menos a ver com o navegador e mais com tudo o que ele lembra por você**."
     },
     "alt:google-chrome:orig.rev.good[0]": {
       "h": "99f2bb2120f5",
@@ -93,8 +93,8 @@
       "t": "O uBlock Origin Lite é tão bom quanto o original?"
     },
     "alt:google-chrome:orig.rev.qa[0].a": {
-      "h": "12c40170988b",
-      "t": "O Lite ainda bloqueia anúncios. A comparação do Brave aponta que o Chrome limita quantas regras de bloqueio uma extensão como o Lite pode usar. Se os anúncios ainda passarem com o Lite, experimente um navegador que rode o original."
+      "h": "27b184bac739",
+      "t": "**O Lite ainda bloqueia anúncios, mas o Chrome limita a quantidade de regras de bloqueio que pode usar.** Se alguns anúncios ainda aparecerem, experimente um navegador que execute o original."
     },
     "alt:google-chrome:orig.rev.qa[0].sources[0]": {
       "h": "84c2c546dfb6",
@@ -109,8 +109,8 @@
       "t": "Dá para usar o Chrome sem uma Conta do Google?"
     },
     "alt:google-chrome:orig.rev.qa[1].a": {
-      "h": "f8d5af44817f",
-      "t": "Sim. Nesse caso, seus favoritos e senhas ficam só naquele computador, então eles não vão aparecer no seu celular nem no seu próximo laptop."
+      "h": "57b34f91a09e",
+      "t": "**Sim, mas seus favoritos e suas senhas ficam somente nesse computador.** Eles não aparecem no seu celular nem no próximo notebook."
     },
     "alt:google-chrome:orig.rev.qa[1].sources[0]": {
       "h": "b9bdeebef2fb",
@@ -121,16 +121,16 @@
       "t": "Dá para impedir o Google de ler o que o Chrome sincroniza?"
     },
     "alt:google-chrome:orig.rev.qa[2].a": {
-      "h": "6ebe5897fcdd",
-      "t": "Sim, para a maior parte. Adicione uma frase secreta nas configurações de sincronização do Chrome e o Google armazena os dados sem conseguir lê-los. Métodos de pagamento e endereços da Google Wallet não estão cobertos. Você vai precisar da frase secreta em cada dispositivo, e não poderá mais consultar suas senhas no site do Google."
+      "h": "e9c5d3d53a44",
+      "t": "**Sim, para a maioria dos dados.** Adicione uma frase-senha nas configurações de sincronização do Chrome e o Google armazenará os dados sem poder lê-los. As formas de pagamento e os endereços do Google Wallet não são incluídos. Você precisará da frase-senha em cada dispositivo e não poderá mais consultar suas senhas no site do Google."
     },
     "alt:google-chrome:orig.rev.qa[2].sources[0]": {
       "h": "c16a62a15a1a",
       "t": "O Google sobre frases secretas de sincronização"
     },
     "alt:google-chrome:app:brave.intro": {
-      "h": "4f3008f7a11a",
-      "t": "O Brave bloqueia anúncios de terceiros por padrão e permite instalar extensões da Chrome Web Store, segundo seus guias."
+      "h": "d1e5ef2d2bad",
+      "t": "O Brave diz que o Shields bloqueia anúncios de terceiros por padrão e permite instalar extensões da Chrome Web Store."
     },
     "alt:google-chrome:app:brave.good": {
       "h": "3640c60a4ecd",
@@ -161,8 +161,8 @@
       "t": "Brave com as opções avançadas do Shields abertas sobre a página local da Larkhollow Journal, mostrando controles para rastreadores e anúncios, upgrades de HTTPS, scripts, impressão digital e cookies de terceiros"
     },
     "alt:google-chrome:app:brave.rev.intro": {
-      "h": "2101f5da11cc",
-      "t": "Se você organizou seu dia de trabalho em torno de extensões do Chrome, o Brave deixa você continuar usando a mesma loja. A maior mudança vem quando você pega o celular. Sua Conta do Google não vai trazer as abas que você abriu no Brave."
+      "h": "8cfad36d2982",
+      "t": "**Se você organizou seu dia de trabalho em torno das extensões do Chrome, o Brave permite continuar usando a mesma loja.** A maior mudança aparece quando você pega o celular. Sua Conta do Google não vai transferir as abas abertas no Brave."
     },
     "alt:google-chrome:app:brave.rev.good[0]": {
       "h": "b9dd59ad6b1a",
@@ -225,8 +225,8 @@
       "t": "O Brave bloqueia anúncios do YouTube?"
     },
     "alt:google-chrome:app:brave.rev.qa[0].a": {
-      "h": "fcd018b887a2",
-      "t": "As pessoas relatam resultados mistos. Uma pessoa ficou anos sem ver um anúncio no YouTube. Outra viu anúncios passarem por um ou dois dias, e uma terceira teve de esperar vários segundos para os vídeos começarem."
+      "h": "404454b41965",
+      "t": "**As pessoas relatam resultados variados.** Uma pessoa passou anos sem ver anúncios no YouTube. Outra viu anúncios aparecerem por um ou dois dias, e uma terceira precisou esperar vários segundos para os vídeos começarem."
     },
     "alt:google-chrome:app:brave.rev.qa[0].sources[0]": {
       "h": "d03373aeabcc",
@@ -249,8 +249,8 @@
       "t": "Dá para usar o Brave e ignorar as criptomoedas?"
     },
     "alt:google-chrome:app:brave.rev.qa[1].a": {
-      "h": "f4dbd756d14b",
-      "t": "Sim. A carteira e o programa de recompensas não fazem nada até você ativá-los. Uma pessoa que usa o Brave há anos diz que nunca fez uma transação em criptomoeda e que os recursos não atrapalham."
+      "h": "399c248e6a0e",
+      "t": "**Sim. A carteira e o programa de recompensas não fazem nada até você ativá-los.** Uma pessoa que usa o Brave há anos diz que nunca fez uma transação com criptomoedas e que esses recursos não atrapalham."
     },
     "alt:google-chrome:app:brave.rev.qa[1].sources[0]": {
       "h": "199eda0d8bcc",
@@ -265,16 +265,16 @@
       "t": "Um usuário antigo"
     },
     "alt:google-chrome:app:zen.intro": {
-      "h": "128625f8df2f",
-      "t": "O Zen organiza as abas por projeto em uma barra lateral, mas você vai precisar de versões do Firefox das suas extensões do Chrome."
+      "h": "602aa5e9df87",
+      "t": "**O Zen organiza as abas por projeto em uma barra lateral**, mas você precisará das versões para Firefox das extensões do Chrome."
     },
     "alt:google-chrome:app:zen.good": {
       "h": "757960e1b2a1",
       "t": "**Cada projeto ganha seu próprio conjunto de abas.** Você pode colocar até quatro páginas em uma janela ou espiar um link sem perder seu lugar."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "28e498a0c887",
-      "t": "**Confira primeiro suas extensões e seus sites de streaming.** O Zen precisa de complementos do Firefox e não tem aplicativo para celular. Os sites de streaming tiveram problemas na versão 1.27.1b, que avaliamos. O Zen diz que a 1.28b corrige isso."
+      "h": "098ab001d359",
+      "t": "**Confira primeiro suas extensões e os sites de streaming.** O Zen precisa de complementos do Firefox e não tem aplicativo para celular. O streaming apresentou problemas na versão que analisamos. O Zen diz que a versão 1.28b corrige a reprodução de vídeos protegidos."
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -297,8 +297,8 @@
       "t": "Uma página inicial Harbor inventada no Zen, com as abas em uma barra lateral à esquerda. A página rola para baixo por notas numeradas, pausa e depois volta ao topo."
     },
     "alt:google-chrome:app:zen.rev.intro": {
-      "h": "8975e4f1aa53",
-      "t": "O Zen coloca suas abas em uma barra lateral e dá a cada projeto seu próprio espaço de trabalho. Você pode alternar do trabalho para casa sem vasculhar uma fileira de abas minúsculas, mas vai precisar de versões do Firefox das extensões de que você depende."
+      "h": "6180040cb71b",
+      "t": "**O Zen coloca suas abas em uma barra lateral e dá a cada projeto seu próprio espaço de trabalho.** Você pode alternar entre trabalho e casa sem procurar entre várias abas pequenas, mas precisará das versões para Firefox das extensões que usa."
     },
     "alt:google-chrome:app:zen.rev.good[0]": {
       "h": "5ea761eeff76",
@@ -345,8 +345,8 @@
       "t": "Dá para ficar conectado a duas contas do Google no Zen?"
     },
     "alt:google-chrome:app:zen.rev.qa[0].a": {
-      "h": "e6c07ba1dbac",
-      "t": "Sim. O guia do Zen diz para colocar cada conta em seu próprio contêiner e depois atribuir um contêiner a cada espaço de trabalho. Os espaços ainda compartilham seu histórico e suas extensões."
+      "h": "85ff4d62ffb9",
+      "t": "**Sim.** O Zen diz que você pode colocar cada conta em seu próprio contêiner e atribuir um contêiner a cada espaço de trabalho. Os espaços ainda compartilham seu histórico e suas extensões."
     },
     "alt:google-chrome:app:zen.rev.qa[0].sources[0]": {
       "h": "e3894d4d4404",
@@ -357,8 +357,8 @@
       "t": "O Zen pode compartilhar favoritos e senhas com seu celular?"
     },
     "alt:google-chrome:app:zen.rev.qa[1].a": {
-      "h": "b638835f6bd0",
-      "t": "Sim, pelo Firefox. Entre na mesma conta Mozilla no Zen e no Firefox do celular para compartilhar favoritos, senhas e histórico."
+      "h": "76b92be3d53d",
+      "t": "**Sim, pelo Firefox.** Entre na mesma conta Mozilla no Zen e no Firefox do seu celular para compartilhar favoritos, senhas e histórico."
     },
     "alt:google-chrome:app:zen.rev.qa[1].sources[0]": {
       "h": "ae0810ba8b9b",
@@ -369,8 +369,8 @@
       "t": "De onde vêm as atualizações de segurança do Zen?"
     },
     "alt:google-chrome:app:zen.rev.qa[2].a": {
-      "h": "c9b01d65ffc7",
-      "t": "As notas de versão do Zen listam as correções de segurança que ele retira do Firefox. Mantenha o Zen atualizado para receber essas correções."
+      "h": "83e3fdf74b22",
+      "t": "**O Zen recebe as correções de segurança do Firefox.** Mantenha o Zen atualizado para receber essas correções."
     },
     "alt:google-chrome:app:zen.rev.qa[2].sources[0]": {
       "h": "57fe51d8efe8",
@@ -381,12 +381,12 @@
       "t": "As notas de versão do Zen"
     },
     "alt:google-chrome:app:firefox.intro": {
-      "h": "ce7aec175141",
-      "t": "O Firefox é um navegador gratuito e de código aberto que não usa o mecanismo do Chrome. Ele tem suas próprias extensões, não as da Chrome Web Store."
+      "h": "caaedaa06592",
+      "t": "**O Firefox é um navegador gratuito e de código aberto que não usa o mecanismo do Chrome.** Ele usa seus próprios complementos, não a Chrome Web Store."
     },
     "alt:google-chrome:app:firefox.rev.intro": {
-      "h": "0ab55c331ac0",
-      "t": "O Firefox é a principal alternativa que não compartilha o motor do Chrome. Suas extensões vêm das próprias coleções de complementos da Mozilla, então a mudança consiste em encontrar uma versão do Firefox do que você usa."
+      "h": "a5ff5e24741f",
+      "t": "**O Firefox é a principal alternativa que não usa o mecanismo do Chrome.** Suas extensões vêm das coleções de complementos da Mozilla, então a mudança envolve encontrar uma versão para Firefox do que você usa."
     },
     "alt:google-chrome:app:firefox.rev.good[0]": {
       "h": "4aa1a7b218d4",
@@ -449,12 +449,12 @@
       "t": "Os passos do Google para exportar senhas"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "b23301611823",
-      "t": "Brave, Zen e Firefox importam favoritos do Chrome, então confira primeiro suas extensões e senhas."
+      "h": "b0e74f03dda3",
+      "t": "**Brave, Zen e Firefox importam os favoritos do Chrome,** então confira primeiro suas extensões e senhas."
     },
     "alt:google-chrome:compat.table.caption": {
-      "h": "4e09510c0641",
-      "t": "Essas respostas vêm dos sites e das notas de versão dos fabricantes."
+      "h": "08c088797943",
+      "t": "Não confirmamos as abas abertas do Zen."
     },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",

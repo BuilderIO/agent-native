@@ -9,8 +9,8 @@
       "t": "Dezember 2026 · Wir haben Projektdateien und Exporte in der Webversion 0.26.0 getestet, die über Get installiert wird, sowie weitere Exporte mit dem Mac-Befehlszeilentool 0.27.0"
     },
     "rev:effectcraft:choice": {
-      "h": "8136ce1e968d",
-      "t": "Eine kostenlose Open-Source-Alternative zu After Effects"
+      "h": "ed08e203c1cf",
+      "t": "Eine kostenlose Open-Source-Alternative zu Adobe After Effects"
     },
     "rev:effectcraft:reason": {
       "h": "0e67585aca10",
@@ -21,12 +21,12 @@
       "t": "Wie viel von Ihrer After-Effects-Erfahrung können Sie weiter nutzen?"
     },
     "rev:effectcraft:body": {
-      "h": "c7f2e710d5f8",
-      "t": "**Sie finden sich sofort zurecht.** Die Ebenen und ihre zeitliche Anordnung befinden sich unter dem Bild. Dort öffnen Sie auch den Graph Editor, wie bei After Effects.\n\nDas eignet sich für animierte Titel und Grafiken mit mehreren Ebenen. Mit Keyframes legen Sie das Timing jeder Ebene fest."
+      "h": "2fa7fce2edcb",
+      "t": "**Du wirst dich zurechtfinden.** Ebenen und ihr Timing liegen unter dem Bild, und der Graph Editor öffnet sich dort ebenfalls, wie in After Effects."
     },
     "rev:effectcraft:result": {
-      "h": "6fad750cd532",
-      "t": "**Planen Sie den Export als ProRes, nicht als MP4.** Jeder H.264-Export, den wir in der Version ausprobiert haben, die Sie mit Get installieren, ist fehlgeschlagen, ohne ein Video zu erzeugen. Mit ProRes hat es funktioniert."
+      "h": "2db2e975eea8",
+      "t": "**Es eignet sich für animierte Titel und mehrschichtige Grafiken**, mit Keyframes zum Timing jeder Ebene."
     },
     "rev:effectcraft:snag": {
       "h": "5fbf8daaef78",
@@ -69,20 +69,20 @@
       "t": "**Ein Titel kann seinen transparenten Hintergrund behalten.** Ein Titel in ProRes 4444, den wir über die Befehlszeile exportiert haben, blieb über einem anderen Clip durchsichtig."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "a1ad68b575a0",
-      "t": "**Der MP4-Export hat uns enttäuscht.** H.264 ist in der Version, die Sie mit Get installieren, bei jedem unserer Versuche fehlgeschlagen. Prüfen Sie Ihre Version, bevor Sie sich festlegen. ProRes hat funktioniert."
+      "h": "8115433bcee0",
+      "t": "**Der MP4-Export hat uns im Stich gelassen.** Jeder H.264-Export, den wir in der mit Get installierten Edition versucht haben, schlug fehl, ohne ein Video zu erzeugen. ProRes funktionierte, plane also damit."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "82a1866f458b",
       "t": "**Ihre After-Effects-Projekte lassen sich nicht sauber übernehmen.** Nachdem wir die Videodateien wieder verknüpft und gespeichert hatten, fehlten in unseren Projekten Ebenen oder After Effects zeigte Farbbalken. EffectCraft kann außerdem keine After-Effects-Plug-ins ausführen und keine .ffx-Voreinstellungen laden."
     },
     "rev:effectcraft:v.bad[2]": {
-      "h": "9ce8eff9f77d",
-      "t": "**Für lange Renderings ist reichlich Speicher nötig.** Ohne Grafikkarte benötigte ein einminütiger Film in der Spitze etwa 8 GB. Bei einer Person, die mit Grafikkarte renderte, stieg der Videospeicherbedarf mit jedem Frame."
+      "h": "cbbe80914aef",
+      "t": "**Lange Renderings brauchen viel Speicher.** Eine Person, die auf einer Grafikkarte renderte, sah den Videospeicher mit jedem Frame ansteigen."
     },
     "rev:effectcraft:slides[0].alt": {
-      "h": "d80aa2aa22d1",
-      "t": "Größe einer erfundenen Harbor-Nights-Titelebene in EffectCraft von 72px auf 92px erhöhen."
+      "h": "0c3fd987c16f",
+      "t": "Ein Film über das arktische Norwegen geöffnet in EffectCraft, mit den Einstellungen eines Glüheffekts links, dem Titel über einem verschneiten Fluss und den Ebenen unten"
     },
     "rev:effectcraft:slides[0].clip.alt": {
       "h": "d80aa2aa22d1",
@@ -217,20 +217,20 @@
       "t": "Können Sie ein Projekt zurück an After Effects senden?"
     },
     "rev:effectcraft:story:back-to-after-effects.b[0].t[0]": {
-      "h": "410cd1731571",
-      "t": "**Wenn Videos enthalten sind, ist das nicht zuverlässig möglich.** Nachdem wir die fehlenden Clips erneut verknüpft und gespeichert hatten, war keines unserer Testprojekte vollständig erhalten geblieben."
+      "h": "c52351862752",
+      "t": "**Nicht sicher, wenn Video darin enthalten ist.** Nachdem wir die fehlenden Clips neu verbunden und gespeichert hatten, kam keines unserer Testprojekte unversehrt an. Einige verloren Videoebenen. Der Rest zeigte in After Effects Farbbalken, wo das Video sein sollte."
     },
     "rev:effectcraft:story:back-to-after-effects.b[1].t[0]": {
-      "h": "9101be01a4d9",
-      "t": "Bei einigen fehlten Videoebenen. Bei den übrigen zeigte After Effects anstelle des Videos Farbbalken."
+      "h": "ca3f97f08ded",
+      "t": "**Eine kleine Titeländerung ist sicherer.** Als wir nur einen Titel und einen Keyframe bearbeiteten und die fehlenden Clips in Ruhe ließen, zeigte After Effects weiterhin jedes Video."
     },
     "rev:effectcraft:story:back-to-after-effects.b[2].t[0]": {
-      "h": "ca3f97f08ded",
-      "t": "**Eine kleine Titeländerung ist sicherer.** Als wir nur einen Titel und einen Keyframe bearbeiteten und die fehlenden Clips unverändert ließen, zeigte After Effects weiterhin alle Videos."
+      "h": "2c0b9eb9252f",
+      "t": "**EffectCraft listet auf, was die Kopie weglässt oder ändert**, lies das also vor dem Export. Für diesen Film nennt es zwei Effekte und 12 Textebenen."
     },
     "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
-      "h": "2c0b9eb9252f",
-      "t": "**EffectCraft zeigt an, was beim Kopieren ausgelassen oder geändert wird.** Lesen Sie diese Angaben vor dem Export. Für diesen Film nennt das Programm zwei Effekte und 12 Textebenen."
+      "h": "9f419f3f1b5a",
+      "t": "Wenn Kunden das Projekt zurückerwarten, bleibe bei After Effects, weil es seine eigenen Dateien ohne diese Konvertierung öffnet."
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].t[0]": {
       "h": "9f419f3f1b5a",
@@ -297,12 +297,12 @@
       "t": "Kann man in EffectCraft eine 3D-Szene erstellen?"
     },
     "rev:effectcraft:story:three-d.b[0].t[0]": {
-      "h": "351c4f01f580",
-      "t": "**Ja, es gibt auch eine Beispielszene als Ausgangspunkt.** Ein Titel steht zwischen flachen Paneelen, die durch die Beleuchtung alle Schatten werfen."
+      "h": "6ca95c25f6ab",
+      "t": "**Ja, und es gibt eine Beispielszene zum Starten.** Ein Titel steht zwischen flachen Tafeln, und die Lichter lassen sie alle Schatten werfen. Die Kamera, die Lichter und jede Tafel haben ihre eigene Zeile in der Zeitleiste."
     },
     "rev:effectcraft:story:three-d.b[1].t[0]": {
-      "h": "b36ac00a1286",
-      "t": "Die Kamera, die Lichter und jedes Paneel haben eine eigene Zeile in der Timeline."
+      "h": "fa2930d92692",
+      "t": "Öffne das Beispiel und bewege die Kamera, bevor du eine eigene Szene planst. Wir haben noch keine von Grund auf neu gebaut."
     },
     "rev:effectcraft:story:three-d.b[2].t[0]": {
       "h": "fa2930d92692",
@@ -404,6 +404,10 @@
       "h": "d5c038e7fce2",
       "t": "Mods für EffectCraft"
     },
+    "rev:effectcraft:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "Beide können Position, Skalierung, Rotation und Deckkraft per Keyframe animieren."
+    },
     "rev:effectcraft:note:open-aep": {
       "h": "cf5c279164f6",
       "t": "EffectCraft liest .aep- und .aepx-Projekte ein und weist vor dem Öffnen auf nicht unterstützte Inhalte hin."
@@ -499,6 +503,62 @@
     "gr:reviews/effectcraft:EffectCraft:Performance.st": {
       "h": "18e7c18acb71",
       "t": "Nicht verglichen"
+    },
+    "rev:effectcraft:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:effectcraft:slides[1].alt": {
+      "h": "d80aa2aa22d1",
+      "t": "Vergrößern einer erfundenen Titelebene Harbor Nights in EffectCraft von 72px auf 92px."
+    },
+    "rev:effectcraft:slides[1].clip.alt": {
+      "h": "d80aa2aa22d1",
+      "t": "Vergrößern einer erfundenen Titelebene Harbor Nights in EffectCraft von 72px auf 92px."
+    },
+    "rev:effectcraft:perf": {
+      "h": "14f9768ed222",
+      "t": "**Rechne mit einer langen Wartezeit, wenn du in EffectCraft renderst.** Zwölf Sekunden 1080p-Video dauerten etwa 91 Sekunden, gegenüber weniger als neun in After Effects.\n\nVorschauen liegen näher beieinander. 300 Frames für eine flüssige Wiedergabe vorzubereiten dauerte etwa 13 Sekunden gegenüber neun, und das Anzeigen von acht Frames in voller Auflösung dauerte etwa drei Sekunden gegenüber einer.\n\nWir haben die Web-Edition von EffectCraft in Chrome mit einem Projekt aus bewegten Rechtecken gemessen, daher kann sich ein Projekt mit Video, Text oder Effekten anders verhalten."
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
+      "h": "183b8faec48e",
+      "t": "EffectCrafts Liste dessen, was eine After-Effects-Kopie des Projekts weglässt oder ändert"
+    },
+    "orig:after-effects:perf.summary": {
+      "h": "14f9768ed222",
+      "t": "**Rechne mit einer langen Wartezeit, wenn du in EffectCraft renderst.** Zwölf Sekunden 1080p-Video dauerten etwa 91 Sekunden, gegenüber weniger als neun in After Effects.\n\nVorschauen liegen näher beieinander. 300 Frames für eine flüssige Wiedergabe vorzubereiten dauerte etwa 13 Sekunden gegenüber neun, und das Anzeigen von acht Frames in voller Auflösung dauerte etwa drei Sekunden gegenüber einer.\n\nWir haben die Web-Edition von EffectCraft in Chrome mit einem Projekt aus bewegten Rechtecken gemessen, daher kann sich ein Projekt mit Video, Text oder Effekten anders verhalten."
+    },
+    "orig:after-effects:perf.scope": {
+      "h": "b8e3637e53ec",
+      "t": "Medianzeiten für drei Aufgaben mit einem 69-Ebenen-Projekt, je drei Durchläufe · 26. Dezember 2026"
+    },
+    "orig:after-effects:perf.method": {
+      "h": "423edd949c0d",
+      "t": "Am 26. Dezember 2026 haben wir Adobe After Effects 27.0.1 und die Web-Edition von EffectCraft 0.26.0 in Chrome 159.0.8154.113 auf demselben Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gemessen. Jede App lief drei Durchläufe, und die mittlere Zeit zählt. Beide öffneten dasselbe Projekt: 69 Ebenen in fünf Kompositionen, mit 2.400 Rechtecken, die sich bewegen, ein- und ausblenden und ineinander übergehen, bei 1.920 mal 1.080 Pixeln und 25 Bildern pro Sekunde. Die erste Aufgabe bereitet alle 300 Frames für eine flüssige Wiedergabe vor, vom Einschalten von Cache Frames When Idle bis der Vorschaubalken sich nicht mehr ändert. Die zweite zeigt acht Frames in voller Auflösung und addiert die acht Wartezeiten. Die dritte rendert 12 Sekunden 1080p-Video in ProRes 422 HQ, vom Klick auf Render bis die Videodatei vollständig ist. Beide Apps warten, bevor sie die Vorschau füllen, 2 Sekunden in After Effects (das niedrigste akzeptierte Minimum) und 1 Sekunde in EffectCraft, und diese Wartezeiten sind in den Zeiten der ersten Aufgabe enthalten. Jede App erhält eine Zehntelsekunde pro Aufgabe ohne Abzug, acht Zehntel für die acht Frames, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder mehr benötigte."
+    },
+    "orig:after-effects:perf.limits": {
+      "h": "cedf5499f30a",
+      "t": "Wir haben ein Projekt aus Rechtecken getestet. Es enthält keine Unschärfe, keinen Text, keine Videoclips, Bilder, Masken, 3D oder Effekte, daher sagt das Ergebnis darüber nichts aus. Wir haben die Web-Edition von EffectCraft in Chrome gemessen, keine App auf dem Mac. Wir haben die Bildqualität nicht verglichen. After Effects zeigt nicht, wie es das Video kodiert, daher können wir nicht sagen, warum das Rendern länger dauerte."
+    },
+    "orig:after-effects:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Wie wir gemessen haben, und jeder Durchlauf"
+    },
+    "hl:effectcraft[0].text": {
+      "h": "c4a16d672246",
+      "t": "EffectCraft war ein Wendepunkt für diejenigen von uns, die auf älteren macOS-Versionen arbeiten und neuere Versionen von After Effects nicht ausführen können."
+    },
+    "hl:effectcraft[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "hl:effectcraft[1].text": {
+      "h": "f97aabf4c088",
+      "t": "Beim Rendern mit der GPU steigt die VRAM-Nutzung mit jedem gerenderten Frame und wird nicht freigegeben."
+    },
+    "hl:effectcraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

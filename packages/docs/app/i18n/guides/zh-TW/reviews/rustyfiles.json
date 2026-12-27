@@ -49,8 +49,8 @@
       "t": "RustyFiles 可在 Mac 上並排顯示兩個資料夾，也能讓你在解壓縮前瀏覽 ZIP，但它建立的 ZIP 可能會漏掉連結檔案。"
     },
     "rev:rustyfiles:v.intro": {
-      "h": "3959266e1752",
-      "t": "RustyFiles 是一款免費的雙窗格檔案管理程式。**整理大型拍攝活動的照片、瀏覽 ZIP 內容時，它能比在 Finder 視窗間切換更方便嗎？**"
+      "h": "a4bc04be2513",
+      "t": "**RustyFiles 能否讓整理大量攝影照片以及預覽 ZIP 壓縮檔內容，比切換多個 Finder 視窗更輕鬆？**"
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -459,6 +459,46 @@
     "rev:rustyfiles:rep:fb[1].q[3].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News，2025 年"
+    },
+    "rev:rustyfiles:note:search-files": {
+      "h": "3ca69d7ce25d",
+      "t": "Finder 能依檔名和檔案內的文字搜尋檔案。RustyFiles 只搜尋檔名，不會搜尋檔案內的文字。"
+    },
+    "rev:rustyfiles:note:make-and-open-zip-files": {
+      "h": "bf3c3d204584",
+      "t": "Finder：可以建立和開啟 ZIP 檔。RustyFiles：建立 ZIP 檔時會排除連結檔案。"
+    },
+    "rev:rustyfiles:note:color-tags": {
+      "h": "5531c1b3c674",
+      "t": "RustyFiles：使用相同的快捷鍵。"
+    },
+    "rev:rustyfiles:note:rename-many-files-at-once": {
+      "h": "097ea37cf835",
+      "t": "RustyFiles：會提醒您有衝突。"
+    },
+    "rev:rustyfiles:note:airdrop": {
+      "h": "c628820c8ab4",
+      "t": "RustyFiles：Agent-Native 版本已關閉附近分享功能。製作者網站提供的 Mac 下載版則有 AirDrop。"
+    },
+    "rev:rustyfiles:note:smart-folders": {
+      "h": "adf41c6cab11",
+      "t": "RustyFiles：可以開啟您在 Finder 中建立的智慧型檔案夾。"
+    },
+    "rev:rustyfiles:note:run-the-desktop-and-its-icons": {
+      "h": "b2dbe0bc5eb5",
+      "t": "RustyFiles：只有 Windows 版本可以。"
+    },
+    "rev:rustyfiles:note:see-whats-filling-your-disk": {
+      "h": "a17e4acbdd13",
+      "t": "Finder：開啟 Calculate all sizes 後，可以顯示檔案夾大小並依大小排序。RustyFiles 會加總每個檔案和檔案夾占用的空間。"
+    },
+    "rev:rustyfiles:note:compare-two-folders": {
+      "h": "120dc34b52b3",
+      "t": "RustyFiles 需要 Compare folders 模組才能做到這點。"
+    },
+    "rev:rustyfiles:note:copy-move-delete": {
+      "h": "cb2234eda360",
+      "t": "兩者都能複製、移動、重新命名和刪除檔案，刪除的檔案會移到垃圾桶。在 RustyFiles 中，您可以在兩個面板之間進行這些操作。"
     },
     "orig:finder:plans": {
       "h": "f55277071a8e",

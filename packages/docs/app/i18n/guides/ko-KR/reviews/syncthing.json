@@ -53,8 +53,8 @@
       "t": "Syncthing은 내 기기 간에 폴더를 무료로 동기화합니다. 두 기기가 동시에 온라인 상태여야 하며, Dropbox처럼 고객에게 보낼 링크는 없습니다."
     },
     "rev:syncthing:v.intro": {
-      "h": "6ea9b798ffe8",
-      "t": "**Dropbox를 주로 내 컴퓨터 간에 파일을 옮기는 데 쓴다면 Syncthing이 잘 맞습니다.** 고객이 브라우저에서 링크를 열어야 하거나 컴퓨터가 꺼져 있을 때도 파일에 접근하고 싶다면 Dropbox를 계속 사용하세요."
+      "h": "1b65cbd99867",
+      "t": "**Dropbox를 떠나서 컴퓨터가 꺼져 있을 때도 파일에 접근할 수 있을까요?** 클라이언트가 브라우저에서 링크를 열어야 한다면 Dropbox를 유지하세요."
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -431,6 +431,30 @@
     "rev:syncthing:rep:fb[0].q[3].source": {
       "h": "6c28bd25fb65",
       "t": "Hacker News, 2023"
+    },
+    "rev:syncthing:note:earlier-versions-and-deleted-files": {
+      "h": "152a221262d5",
+      "t": "Dropbox: Basic에서는 30일입니다. Syncthing: 직접 켜야 하며 다른 기기에서 들어온 변경 사항만 저장합니다."
+    },
+    "rev:syncthing:note:share-without-letting-others-make-changes": {
+      "h": "749095de3b43",
+      "t": "Dropbox: 폴더 링크는 읽기 전용으로 설정해 열람과 다운로드만 허용할 수 있습니다. Syncthing: 연결된 기기의 변경 사항이 내 사본에 반영되지 않도록 폴더를 Send Only로 설정하세요."
+    },
+    "rev:syncthing:note:choose-what-each-computer-keeps": {
+      "h": "ab2bbb07a970",
+      "t": "Syncthing: 규칙 목록으로 관리합니다."
+    },
+    "rev:syncthing:note:iphone-and-ipad-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing: 다른 개발자가 만들었습니다."
+    },
+    "rev:syncthing:note:android-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing: 다른 개발자가 만들었습니다."
+    },
+    "rev:syncthing:note:straight-across-your-home-or-office-network": {
+      "h": "9e2ed45cedcc",
+      "t": "Dropbox: Dropbox가 권장하는 Mac 버전에서는 지원하지 않습니다. Syncthing: 컴퓨터끼리 직접 동기화합니다."
     },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",

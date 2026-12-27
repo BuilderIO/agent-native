@@ -297,20 +297,20 @@
       "t": "Inkscape 是免費繪圖應用程式，能**直接儲存 SVG 檔案**。適合用來製作標誌、圖表或一組風格一致的插圖。"
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "25cdea41975a",
-      "t": "**如果要製作標誌、圖表和多頁繪圖，請選擇 Inkscape。**它也能在 Mac 和 Windows 上執行，但我們尚未試用這些版本。"
+      "h": "2ef5bcdf7b8e",
+      "t": "**將多種標誌樣式放在同一個檔案中**，方便您調整形狀和顏色。我們在 Linux 上使用 Inkscape，尚未在 Mac 或 Windows 上試用。"
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
-      "h": "85069a0dba3a",
-      "t": "**圖形可以合併與切割。**在我們的測試中，聯集與差集各產生一條可編輯的路徑，拖曳一條曲線點會重新塑造曲線的兩邊。"
+      "h": "4b9d1b189b52",
+      "t": "**合併圖形，或從一個圖形中切出另一個圖形。** 兩種操作都會產生單一可編輯路徑，拖曳一個節點即可調整曲線兩側。"
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "bc34ec212c61",
-      "t": "**多個頁面住在同一個檔案裡。**Inkscape 稱它們為頁面，兩個測試頁面在存檔並重新開啟後都還在，並有其中一頁被單獨匯出。"
+      "h": "1313a5ea8077",
+      "t": "**匯出單一頁面。** 重新開啟儲存的檔案時，兩個頁面都還在，而且我們能單獨匯出第二頁。"
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
-      "h": "97ebf7a9d48c",
-      "t": "**圖片可以描摹成圖形。**在我們的測試中，描摹一張扁平圖片產生了可逐一重新上色的獨立圖形。"
+      "h": "b3f7aefc7154",
+      "t": "**重新著色圖片的部分區域。** 將平面圖片描圖後，會產生多個獨立形狀，您可以逐一更改顏色。"
     },
     "alt:illustrator:app:inkscape.rev.bad[0]": {
       "h": "bc02cb2c14c7",
@@ -417,12 +417,12 @@
       "t": "另存新檔清單中沒有 .ai"
     },
     "alt:illustrator:compat.table.row[2].c[2]": {
-      "h": "e3e4df42cd13",
-      "t": "SVG 重新開啟後已編輯；回 Illustrator 未測試"
+      "h": "f66658304347",
+      "t": "SVG 保留了我們在 Inkscape 中所做的編輯"
     },
     "alt:illustrator:compat.table.row[2].c[3]": {
-      "h": "53689eb51343",
-      "t": "Inkscape 開啟了 11 個含有 PDF 副本的檔案，但無法開啟較舊的 PostScript 檔案。我們尚未在新版中重做這項測試。"
+      "h": "acbefca184ec",
+      "t": "Inkscape 成功開啟了 11 個含有 PDF 副本的檔案，但無法開啟較舊的 PostScript 檔案。我們尚未在新版中重做測試，也尚未將編輯過的 SVG 放回 Illustrator 檢查。"
     },
     "orig:illustrator:plans": {
       "h": "b7e6fa8904a8",

@@ -229,8 +229,8 @@
       "t": "Quão bem o drawDB lida com diagramas grandes?"
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].a": {
-      "h": "82cda1148069",
-      "t": "**Listas grandes de tabelas podem ficar bagunçadas, embora opções de layout ajudem.** Experimente um layout em camadas e esconda os nomes dos links no menu View. Para focar em uma parte de um banco de dados, reúna tabelas relacionadas em uma área de assunto e esconda a área inteira. No nosso teste com 2,000 tabelas, sua página parou de responder por cerca de 24 segundos após um recarregamento."
+      "h": "b1bb9db00d2b",
+      "t": "**Diagramas grandes podem demorar para responder.** No nosso teste com 2,000 tabelas, a página parou de responder por cerca de 24 segundos depois de recarregar.\n\nExperimente um layout em camadas e oculte os nomes dos links para reduzir a poluição visual. Agrupe tabelas relacionadas em uma área temática para poder ocultá-las de uma vez."
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].sources[0]": {
       "h": "f481d52918b3",
@@ -321,8 +321,8 @@
       "t": "Você pode editar um diagrama no drawDB ou no ChartDB e levá-lo de volta ao dbdiagram.io?"
     },
     "alt:dbdiagram-io:compat.body": {
-      "h": "496b4fb39b24",
-      "t": "**Confira os padrões de coluna e os índices depois de mover um arquivo DBML.** A edição do drawDB que o Get instala manteve um padrão contendo texto na nossa amostra, mas descartou uma string vazia usada como padrão. Depois de uma renomeação, duas exportações do drawDB ainda usavam o nome antigo da coluna em um índice. O código de exportação DBML do drawDB inclui notas de tabela e coluna, mas deixa de fora áreas e notas adesivas."
+      "h": "87a25144fbe6",
+      "t": "**Confira os valores padrão das colunas e os índices depois de mover um arquivo DBML.** No app drawDB que você encontra aqui, um valor padrão de texto foi mantido, mas uma string vazia usada como valor padrão desapareceu.\n\nDepois de renomear uma coluna, duas exportações do drawDB ainda usavam o nome antigo em um índice. O código de exportação DBML do drawDB inclui observações de tabelas e colunas, mas não inclui áreas nem notas adesivas."
     },
     "alt:dbdiagram-io:compat.evidence": {
       "h": "18d162c64365",

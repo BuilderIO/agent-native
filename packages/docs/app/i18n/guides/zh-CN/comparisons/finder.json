@@ -29,8 +29,8 @@
       "t": "**Finder 仍然是与 Mac 集成最好的文件管理器**，但要在两个文件夹之间整理文件，就得来回切换窗口。"
     },
     "alt:finder:orig.rev.good[0]": {
-      "h": "abdfa940c093",
-      "t": "**您可以先查看文件，而不必打开它。**Apple 的“快速查看”指南建议您选中文件并按空格键预览。"
+      "h": "a511f86027b5",
+      "t": "**不用打开文件也能预览。**选中任意文件并按 Space，即可用 Quick Look 预览。"
     },
     "alt:finder:orig.rev.good[1]": {
       "h": "21db38a7cc16",
@@ -101,8 +101,8 @@
       "t": "Apple 关于打开 ZIP 文件的说明"
     },
     "alt:finder:app:rustyfiles.intro": {
-      "h": "1a9e86bac3f8",
-      "t": "**如果要整理和重命名大量文件，RustyFiles 是更好的选择**，但它的 Mac 应用仍处于测试版，请检查它复制的内容。"
+      "h": "5784d4e77d06",
+      "t": "RustyFiles 是一款免费的开源文件管理器，支持**在同一窗口中显示两个文件夹、浏览 ZIP 文件和批量重命名**。"
     },
     "alt:finder:app:rustyfiles.good": {
       "h": "6c65d5ff935a",
@@ -205,8 +205,8 @@
       "t": "RustyFiles 会自动更新吗？"
     },
     "alt:finder:app:rustyfiles.rev.qa[1].a": {
-      "h": "74b336f73aa4",
-      "t": "**Agent-Native 版本不会。**RustyFiles 的指南说，Mac 下载版会检查更新，但 Agent-Native 版本关闭了自动检查，因此请到“应用和模组”（旧版本中称为“Store”）查看是否有新版本。"
+      "h": "2b4e9e6b1856",
+      "t": "**Apps & Mods 中的版本不一样。**RustyFiles 表示，其 Mac 下载版会检查更新，但 Apps & Mods 中的版本关闭了自动检查，因此请到“应用和模组”中查看是否有更新版本。"
     },
     "alt:finder:app:rustyfiles.rev.qa[1].sources[0]": {
       "h": "fab8f7a1b718",
@@ -229,8 +229,8 @@
       "t": "重命名代码"
     },
     "alt:finder:app:mucommander.intro": {
-      "h": "cd24e34157a9",
-      "t": "**如果您每天都要在文件夹和服务器之间传输文件，muCommander 很适合您**，前提是您愿意重新熟悉一些 Finder 的操作习惯。"
+      "h": "ebb1b3bbb108",
+      "t": "muCommander 是一款免费的开源双栏文件管理器，带有**内置文件夹比较和服务器连接功能**。"
     },
     "alt:finder:app:mucommander.slides[0].alt": {
       "h": "ca92e5d8fdbb",
@@ -365,12 +365,12 @@
       "t": "查看所有测试用时"
     },
     "cmp:finder:gridIntro": {
-      "h": "fb968685acaa",
-      "t": "三款应用都能满足日常使用需求。\n\n**RustyFiles 更适合一次处理大量文件。**muCommander **更适合在两个文件夹之间传输文件，以及连接服务器**。Finder **与 iCloud 和 Mac 的其他功能集成得更好**。"
+      "h": "24ab6d28976e",
+      "t": "三款应用都能满足日常复制、移动和重命名需求。**RustyFiles 和 muCommander 可以并排显示两个文件夹，也能直接打开 ZIP 文件而不解压**；Finder 则能更好地与 iCloud、AirDrop 和 Mac 的其他功能协作。"
     },
     "cmp:finder:takeaway": {
-      "h": "5b01223a60a1",
-      "t": "哪款应用最适合您，取决于您如何处理文件。\n\n如果 Finder 已满足您的需求、您常用 iCloud，或您的 Mac 运行的是早于 macOS 26 的系统，请继续使用 Finder。\n\n如果您会整理照片、交付项目或经常在两个文件夹之间操作，可以添加 RustyFiles。**把它作为补充，不必完全切换过去。**\n\n如果您整天都在文件夹之间移动文件或连接服务器，可以添加 muCommander。**它内置了文件夹比较功能。**“应用和模组”中没有它。\n\n如果您想要一款历史更久的 Mac 应用来提供双栏视图，而且不介意付费，可以看看 ForkLift。“应用和模组”中没有它，我们也没有给它评分。"
+      "h": "fb590f7beef9",
+      "t": "**如果 Finder 已满足你的需求、你主要使用 iCloud，或你的 Mac 运行的是 macOS 26 之前的版本，就继续用 Finder。**\n\n**如果你经常整理照片、交付项目，或在两个文件夹之间频繁操作，可以在 Finder 旁边加用 RustyFiles。**请保留备份，并在 Mac 应用仍处于 beta 阶段时检查文件副本。\n\n**如果你整天在文件夹之间移动文件、比较文件夹或连接服务器，可以加用 muCommander。**它不在 Apps & Mods 中。\n\n如果你想用来自较成熟 Mac 应用的双栏界面，也不介意付费，可以看看 ForkLift。它不在 Apps & Mods 中，我们也没有为它评分。"
     },
     "cmp:finder:method": {
       "h": "e3e3c7282269",
@@ -480,9 +480,13 @@
       "h": "c129f189b2ed",
       "t": "Hacker News，2025 年"
     },
-    "cmp:finder:fb[1].take": {
-      "h": "aa38c163e627",
-      "t": "**如果您经常把大型照片文件夹压缩成 ZIP，请选择 RustyFiles。**如果您经常在两个文件夹之间操作或连接服务器，请选择 muCommander。如果您最看重 iCloud 和 macOS 的其他功能、主要解压 ZIP，或项目中包含链接文件或程序，请继续使用 Finder。"
+    "cmp:finder:fb[1].love": {
+      "h": "e26e9db5a299",
+      "t": "**快速生成照片缩略图。**一位 Windows 用户评测者表示，在大型照片文件夹中滚动时，缩略图几乎会立刻显示。"
+    },
+    "cmp:finder:fb[1].miss": {
+      "h": "0c0724995826",
+      "t": "**拖放操作稳定。**一位 Windows 11 用户表示，拖动文件或文件夹时，操作偶尔会失败。"
     },
     "cmp:finder:fb[1].q[0].text": {
       "h": "ecd655053235",
@@ -525,8 +529,8 @@
       "t": "RustyFiles 安全吗？"
     },
     "cmp:finder:qa[1][1]": {
-      "h": "a69cddf7b4cd",
-      "t": "它的源代码是公开的，也无需账号。请只从 Apps & Mods、rustyfiles.com、它的 GitHub 页面或该页面列出的其他来源下载。开发者警告称，rustyfiles.org 提供的版本暗藏了加密货币挖矿程序。"
+      "h": "7b9184c51b62",
+      "t": "**可以，只要从官方来源下载。**它的源代码是公开的，也不需要账号。请只从 Apps & Mods、rustyfiles.com 或其 GitHub 页面下载，因为开发者警告称，rustyfiles.org 提供的副本藏有加密货币挖矿程序。"
     },
     "cmp:finder:qa[1][2]": {
       "h": "5b3be13b29bd",
@@ -537,8 +541,8 @@
       "t": "RustyFiles 能取代 Finder 吗？"
     },
     "cmp:finder:qa[2][1]": {
-      "h": "a6e34445a1db",
-      "t": "不能完全取代。RustyFiles 会在 Finder 旁边的独立窗口中打开，目前只有 Windows 版提供桌面功能。"
+      "h": "9df822b3f80e",
+      "t": "**不完全是。**RustyFiles 会在 Finder 旁边的独立窗口中打开，目前只有 Windows 版提供桌面版。"
     },
     "cmp:finder:qa[2][2]": {
       "h": "c91df2b7c053",
@@ -549,8 +553,8 @@
       "t": "我的标签和文件夹会保持不变吗？"
     },
     "cmp:finder:qa[3][1]": {
-      "h": "a982898d2404",
-      "t": "会。Finder 和 RustyFiles 显示相同的文件和标签，不会导入或移动任何内容。muCommander 的代码表明，它可以复制现有的 Mac 颜色标签。您可以在 Finder 中设置这些标签。"
+      "h": "3a4c78611b9a",
+      "t": "**可以。**Finder 和 RustyFiles 显示相同的文件和标签，无需导入或移动文件。muCommander 的代码表明，它可以复制现有的 Mac 颜色标签，但你仍需在 Finder 中设置标签。"
     },
     "cmp:finder:qa[3][2]": {
       "h": "c91df2b7c053",
@@ -561,8 +565,8 @@
       "t": "解压 ZIP 之前，我可以先查看里面的内容吗？"
     },
     "cmp:finder:qa[4][1]": {
-      "h": "74c5fc60a4c9",
-      "t": "可以，在 RustyFiles 和 muCommander 中都可以。双击 ZIP 文件，就能像浏览文件夹一样查看其中内容。"
+      "h": "68653ea66404",
+      "t": "**可以，在 RustyFiles 和 muCommander 中都可以。**双击 ZIP 文件，就能像浏览文件夹一样查看其中内容。"
     },
     "cmp:finder:qa[4][2]": {
       "h": "c91df2b7c053",
@@ -573,8 +577,8 @@
       "t": "我可以在 RustyFiles 中使用 AirDrop 吗？"
     },
     "cmp:finder:qa[5][1]": {
-      "h": "a4d5557191dd",
-      "t": "从 Apps & Mods 下载的版本不行，因为其中关闭了附近共享。在开发者提供的 Mac 下载版本中，右键点击文件后，“Send with Ferry”下会显示 AirDrop。我们没有用它发送文件。"
+      "h": "afd51bda621a",
+      "t": "**无法使用 Apps & Mods 中的副本进行附近共享**，该功能已关闭。在开发者提供的 Mac 下载版中，右键点击文件后，“通过 Ferry 发送”下会显示 AirDrop。我们没有用它发送文件。"
     },
     "cmp:finder:qa[5][2]": {
       "h": "6e36aea99143",
@@ -585,8 +589,8 @@
       "t": "RustyFiles 能在较旧的 Mac 上运行吗？"
     },
     "cmp:finder:qa[6][1]": {
-      "h": "51ce5bae9bc4",
-      "t": "需要 macOS 26 或更高版本。"
+      "h": "8039b1feca0c",
+      "t": "**不可以，它需要 macOS 26 或更高版本。**"
     },
     "cmp:finder:qa[6][2]": {
       "h": "c91df2b7c053",

@@ -376,6 +376,58 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
+    "rev:designcraft:note:open-indd-files": {
+      "h": "7525bfb6deb9",
+      "t": "DesignCraft convertit les fichiers InDesign à leur ouverture et supprime les notes de fin sans le signaler. Les quatre fichiers que nous avons ouverts avaient perdu du texte, et trois avaient des polices manquantes."
+    },
+    "rev:designcraft:note:paragraph-and-character-styles": {
+      "h": "177a87bb8e9f",
+      "t": "Dans DesignCraft, modifier un style met à jour le texte qui l’utilise. Les deux applications indiquent qu’elles prennent en charge la mise en forme du texte correspondant à un motif, comme tous les prix."
+    },
+    "rev:designcraft:note:parent-pages": {
+      "h": "b1519ff20cb7",
+      "t": "Placez les numéros de page et les éléments graphiques récurrents sur une page parente pour mettre à jour toutes les pages qui l’utilisent."
+    },
+    "rev:designcraft:note:tables": {
+      "h": "15204838629a",
+      "t": "DesignCraft gère les en-têtes, les cellules fusionnées et les tableaux qui s’étendent sur plusieurs pages. Certaines options de tableau d’InDesign manquent."
+    },
+    "rev:designcraft:note:warnings-before-you-print-and-packaging": {
+      "h": "5c7571b74a89",
+      "t": "InDesign et DesignCraft signalent les polices et les images manquantes, ainsi que le texte qui déborde, et peuvent tout rassembler dans un même dossier."
+    },
+    "rev:designcraft:note:spelling-and-hyphenation-in-many-languages": {
+      "h": "9597bfdcee49",
+      "t": "DesignCraft dispose d’un dictionnaire orthographique anglais. Pour les autres langues, il faut installer un dictionnaire. La césure couvre une vingtaine de langues."
+    },
+    "rev:designcraft:note:save-indd-files": {
+      "h": "e6f4e02bf599",
+      "t": "DesignCraft ne peut pas enregistrer de fichier .indd. Exportez au format IDML pour renvoyer une mise en page dans InDesign."
+    },
+    "rev:designcraft:note:share-a-link-for-comments": {
+      "h": "8c728da17c1f",
+      "t": "InDesign permet de recueillir des commentaires via un lien web. Avec DesignCraft, envoyez un PDF."
+    },
+    "rev:designcraft:note:see-each-ink-before-printing": {
+      "h": "04fca9f73b20",
+      "t": "Les deux applications permettent de prévisualiser une couleur d’impression à la fois, y compris les tons directs."
+    },
+    "rev:designcraft:note:epub-books": {
+      "h": "8c3ae2c1a4f1",
+      "t": "Les deux applications exportent au format EPUB. Dans DesignCraft, les deux chapitres sont apparus dans le sommaire après avoir marqué les titres comme h1, activé Split Document et effectué la séparation par balises d’exportation. Dans DesignCraft, les pages à mise en page fixe deviennent des images. Vérifiez donc séparément l’ordre de lecture."
+    },
+    "rev:designcraft:note:contents-indexes-and-multi-file-books": {
+      "h": "047787fbad0d",
+      "t": "DesignCraft permet de réunir des chapitres dans un livre et de créer un sommaire unique. Il ne peut pas générer un index unique pour tout le livre."
+    },
+    "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
+      "h": "a2c6ce0a77f2",
+      "t": "Les deux applications appellent cette fonction Data Merge. Vous ne pouvez pas choisir de feuille de calcul ici. Pour un publipostage, utilisez InDesign ou l’application de bureau distincte de DesignCraft."
+    },
+    "rev:designcraft:note:indesign-plug-ins-and-scripts": {
+      "h": "2b589968304b",
+      "t": "DesignCraft prend en charge ses propres scripts et assistants d’IA. Les plug-ins et scripts InDesign n’y fonctionnent pas."
+    },
     "rev:designcraft:note:open-and-save-idml": {
       "h": "03837a09836c",
       "t": "Les deux applications échangent des mises en page au format IDML. Gardez une copie séparée de vos notes de fin, car DesignCraft les supprime lors de l’importation."

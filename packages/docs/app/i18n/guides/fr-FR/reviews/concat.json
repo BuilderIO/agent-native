@@ -65,8 +65,8 @@
       "t": "**Vous pouvez terminer une vidéo sans payer.** Aucun compte n’est nécessaire et notre exportation n’avait pas de filigrane (nous n’avons pas vérifié la 4K). Dans CapCut, certaines options de sous-titres peuvent afficher une invitation à passer à Pro lors de l’exportation."
     },
     "rev:concat:v.good[2]": {
-      "h": "35b63c79413a",
-      "t": "**Déplacer un fichier ne signifie pas refaire le montage.** Concat signale les clips qui utilisent une vidéo que vous avez déplacée. Il suffit de la localiser une fois pour les reconnecter."
+      "h": "4c3ef6532c0e",
+      "t": "**Déplacer un fichier ne signifie pas qu’il faut refaire le montage.** Concat signale les clips qui utilisent une vidéo que vous avez déplacée, et la retrouver une fois les reconnecte tous. Ils sont restés connectés après l’enregistrement et la réouverture du projet."
     },
     "rev:concat:v.bad[0]": {
       "h": "e98ac0558df3",
@@ -237,8 +237,8 @@
       "t": "Puis-je continuer à travailler sur un projet CapCut dans Concat ?"
     },
     "rev:concat:compat.body": {
-      "h": "91cb8984ea0f",
-      "t": "**Gardez le projet CapCut d’origine.** Seul le montage de base a des chances d’être transféré.\n\nLes effets, filtres, transitions, autocollants, images clés et masques ne sont pas transférés. Les trois clips de notre projet simple sont arrivés dans l’ordre, mais la suppression du clip du milieu a laissé un vide dans la timeline.\n\n**Sélectionnez le dossier du projet lui-même.** Si vous choisissez son dossier parent, une erreur s’affiche."
+      "h": "3ae7a25f7e5b",
+      "t": "**Conservez le projet CapCut d’origine.** Seul le montage de base a des chances d’être transféré. Les effets, filtres, transitions, autocollants, images clés et masques ne sont pas transférés.\n\n**Sélectionnez le dossier du projet lui-même.** Si vous choisissez le dossier parent, une erreur s’affiche."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",
@@ -269,8 +269,8 @@
       "t": "Importation à sens unique"
     },
     "rev:concat:compat.table.row[0].c[1]": {
-      "h": "f14d98f8e360",
-      "t": "Notre projet simple s’est ouvert avec les trois clips dans l’ordre. Dans un projet plus volumineux, que nous n’avions jamais ouvert dans CapCut, les cinq plans, deux pistes audio et six blocs de texte ont été importés."
+      "h": "2e7cb355610b",
+      "t": "Notre projet simple s’est ouvert avec les trois clips dans l’ordre, mais la suppression de celui du milieu a laissé un trou. Dans un projet plus volumineux, que nous n’avions jamais ouvert dans CapCut, les cinq plans, les deux clips audio et les six blocs de texte ont été importés."
     },
     "rev:concat:compat.table.row[1].c[0]": {
       "h": "01aa68a7f543",
@@ -293,8 +293,8 @@
       "t": "Combien de travail faut-il pour corriger les sous-titres automatiques ?"
     },
     "rev:concat:story:correct-captions.body": {
-      "h": "ca71c59fc6bb",
-      "t": "**Pas beaucoup si Concat se trompe sur le même mot partout.** Remplacer tout corrige chaque occurrence à la fois, et vous pouvez enregistrer les sous-titres corrigés dans un fichier SRT pour les utiliser dans une autre application.\n\nVous pouvez aussi les agrandir ou ajouter une bande sombre derrière. Modifiez leur style dans le panneau Texte, car un nouveau style dans le panneau de génération des sous-titres ne change pas ceux que vous avez déjà."
+      "h": "2f7d61dc17ad",
+      "t": "**Pas grand-chose si Concat se trompe sur le même mot partout.** Remplacer tout corrige toutes les occurrences d’un coup.\n\nVous pouvez aussi agrandir le texte ou ajouter une bande sombre derrière. Modifiez son style dans le panneau Text, car un nouveau style dans le panneau de génération des sous-titres ne change pas ceux que vous avez déjà."
     },
     "rev:concat:story:correct-captions.img[0].alt": {
       "h": "25ab5a0ec1f0",
@@ -313,8 +313,8 @@
       "t": "Que devient votre montage quand vous modifiez la vitesse d’un clip ?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "a0c758bffc08",
-      "t": "**Les sous-titres suivent la voix, mais vous devrez peut-être combler les espaces vous-même.** Quand nous avons accéléré et ralenti une narration, ses sous-titres se sont décalés en conséquence.\n\nNous n’avons pas vérifié le minutage à l’oreille.\n\nLe clip suivant ne se déplace pas quand un clip raccourcit. L’un de nos clips a laissé un espace vide après lui ; il faut donc faire glisser le suivant pour le remettre en place."
+      "h": "bd8ae05d0af2",
+      "t": "**Les sous-titres suivent la voix, mais vous devrez peut-être combler les espaces vous-même.** Lorsque nous avons accéléré puis ralenti une narration, ses sous-titres se sont décalés pour suivre. Nous n’avons pas vérifié leur synchronisation à l’oreille.\n\nLe clip suivant ne se déplace pas quand un clip est raccourci. L’un de nos clips a laissé un espace vide après lui ; il faudrait donc faire glisser le suivant pour le remettre en place."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",
@@ -333,8 +333,8 @@
       "t": "Peut-on créer une vidéo pour TikTok et YouTube ?"
     },
     "rev:concat:story:vertical-video.body": {
-      "h": "3c80667cc1be",
-      "t": "**Oui, mais attendez-vous à devoir recadrer chaque plan séparément.** Dans une vidéo au format paysage, les clips verticaux ont des bandes noires sur les côtés, à moins de les agrandir.\n\nVous pouvez zoomer et faire un panoramique dans un plan pour garder le sujet dans le cadre.\n\nNous n’avons exporté qu’une version verticale, créée à partir de photos animées. Essayez donc un enregistrement de votre propre téléphone avant de changer d’outil."
+      "h": "d9af1f6ad2d4",
+      "t": "**Oui, mais prévoyez de recadrer chaque plan.** Dans une vidéo horizontale, les clips verticaux ont des bandes noires sur les côtés, à moins de les agrandir. Vous pouvez aussi zoomer et déplacer l’image dans un plan pour garder le sujet à l’écran.\n\nNous n’avons exporté qu’une version verticale, réalisée à partir de photos animées. Essayez donc un enregistrement de votre téléphone avant de changer d’outil."
     },
     "rev:concat:story:vertical-video.img[0].alt": {
       "h": "f5648d129376",
@@ -381,8 +381,8 @@
       "t": "Concat peut-il sous-titrer une vidéo hors ligne ?"
     },
     "rev:concat:qa[1][1]": {
-      "h": "862d84a25e1d",
-      "t": "**Oui, une fois que vous avez téléchargé un modèle vocal.** Concat a mal compris deux mots prononcés par une voix d’ordinateur claire. Relisez donc les noms et les mots qui se ressemblent avant de publier."
+      "h": "19678f86050d",
+      "t": "**Oui, une fois que vous avez téléchargé un modèle vocal.** L’audio reste alors sur votre appareil. Relisez les noms et les mots qui se ressemblent avant de publier."
     },
     "rev:concat:qa[1][2]": {
       "h": "bc672dce0bfd",
@@ -401,28 +401,16 @@
       "t": "Guide de Concat pour les vidéos verticales"
     },
     "rev:concat:qa[3][0]": {
-      "h": "1bc24589a117",
-      "t": "Vais-je perdre mes modifications dans Concat si je déplace les vidéos ?"
-    },
-    "rev:concat:qa[3][1]": {
-      "h": "66b80325eaae",
-      "t": "**Oui, tant que vous avez encore le fichier déplacé.** Indiquez une fois à Concat où se trouve la vidéo déplacée, et tous les clips qui l’utilisent seront rétablis. Les liens étaient toujours là après l’enregistrement et la réouverture du projet."
-    },
-    "rev:concat:qa[3][2]": {
-      "h": "bcd353905d54",
-      "t": "Comment nous avons testé le déplacement des séquences"
-    },
-    "rev:concat:qa[4][0]": {
       "h": "4c6cdc53bbb9",
       "t": "Concat fonctionne-t-il sur mon téléphone ou mon ordinateur ?"
     },
-    "rev:concat:qa[4][1]": {
+    "rev:concat:qa[3][1]": {
       "h": "370704e9fd24",
-      "t": "**Oui, sauf si vous avez un iPhone.** Concat existe pour Windows, Mac, Linux et Android, mais il n’existe pas de version actuelle pour iPhone."
+      "t": "**Oui, sauf sur iPhone.** Concat existe pour Windows, Mac, Linux et Android, mais il n’existe pas de version actuelle pour iPhone."
     },
-    "rev:concat:qa[4][2]": {
+    "rev:concat:qa[3][2]": {
       "h": "284a6c61cab8",
-      "t": "Configuration requise pour Concat"
+      "t": "Configuration système requise pour Concat"
     },
     "rev:concat:rep:fb[0].love": {
       "h": "ba885aa28d7b",

@@ -85,8 +85,8 @@
       "t": "VS Code n’est-il pas déjà open source ?"
     },
     "alt:vs-code:orig.rev.qa[0].a": {
-      "h": "fa7d9353fe83",
-      "t": "En grande partie. Le cœur du logiciel est open source, mais l’application téléchargée depuis Microsoft ajoute des éléments propriétaires. Certaines de ses extensions les plus connues, comme Pylance, ne sont pas open source non plus."
+      "h": "13c486c32187",
+      "t": "**En grande partie.** Le cœur est open source, mais l’application que vous téléchargez depuis Microsoft y ajoute des composants propriétaires. Certaines de ses extensions les plus connues, comme Pylance, ne sont pas open source non plus."
     },
     "alt:vs-code:orig.rev.qa[0].sources[0]": {
       "h": "be5caa1c91fa",
@@ -121,8 +121,8 @@
       "t": "VS Code pour désactiver l’IA"
     },
     "alt:vs-code:app:code-server.intro": {
-      "h": "be6d2394010e",
-      "t": "VS Code (OSS) conserve l’interface familière de l’éditeur, mais utilise Open VSX pour les extensions, où nous n’avons pas trouvé Pylance."
+      "h": "d66495d76f61",
+      "t": "**VS Code (OSS) conserve la disposition familière de l’éditeur** mais utilise Open VSX pour les extensions, où nous n’avons pas trouvé Pylance."
     },
     "alt:vs-code:app:code-server.rev.intro": {
       "h": "ea194d37962a",
@@ -137,8 +137,8 @@
       "t": "**Vous pouvez modifier l’application elle-même.** Les mods peuvent aller plus loin que les extensions. L’un d’eux déplace, par exemple, vos fichiers ouverts dans une barre latérale consultable."
     },
     "alt:vs-code:app:code-server.rev.good[2]": {
-      "h": "9f186b7bfeb2",
-      "t": "**Vous pouvez retrouver vos raccourcis.** Le guide de Coder explique comment copier vos paramètres et raccourcis clavier de VS Code."
+      "h": "0c62b62fdcee",
+      "t": "**Vous pouvez récupérer vos raccourcis.** Coder indique que vous pouvez copier vos paramètres et raccourcis clavier de VS Code."
     },
     "alt:vs-code:app:code-server.rev.bad[0]": {
       "h": "c0bf775158c0",
@@ -181,8 +181,8 @@
       "t": "Est-ce que je peux vraiment coder sur un iPad avec cette application ?"
     },
     "alt:vs-code:app:code-server.rev.qa[0].a": {
-      "h": "6c463bc1e95e",
-      "t": "Oui, si vous hébergez code-server sur un autre ordinateur et vous y connectez depuis le navigateur de l’iPad. Un utilisateur d’iPad a retrouvé Cmd+N en ajoutant le site à l’écran d’accueil, mais le clavier a cessé de répondre après un passage à Safari puis un retour."
+      "h": "918146553caa",
+      "t": "**Oui, si vous hébergez code-server sur un autre ordinateur** et que vous vous y connectez depuis le navigateur de l’iPad. Un utilisateur d’iPad a retrouvé Cmd+N en ajoutant la page à l’écran d’accueil, mais le clavier a cessé de répondre après un aller-retour vers Safari."
     },
     "alt:vs-code:app:code-server.rev.qa[0].sources[0]": {
       "h": "c9dc80d337b4",
@@ -197,8 +197,8 @@
       "t": "Comment protéger un serveur que j’héberge moi-même ?"
     },
     "alt:vs-code:app:code-server.rev.qa[1].a": {
-      "h": "9c180315297b",
-      "t": "Toute personne qui se connecte peut exécuter des commandes sur l’hôte. Le guide de configuration recommande de garder le serveur privé et de se connecter via SSH, ou d’utiliser HTTPS avec un mot de passe."
+      "h": "fc074854025f",
+      "t": "**Gardez le serveur privé et connectez-vous via SSH, ou utilisez HTTPS avec un mot de passe.** Toute personne qui se connecte peut exécuter des commandes sur l’hôte. Traitez donc cet accès comme un contrôle de cet ordinateur."
     },
     "alt:vs-code:app:code-server.rev.qa[1].sources[0]": {
       "h": "0ddaa0a6a17b",
@@ -209,8 +209,8 @@
       "t": "Que faire si mon extension ne figure pas dans le catalogue ?"
     },
     "alt:vs-code:app:code-server.rev.qa[2].a": {
-      "h": "569612fc6ec6",
-      "t": "Vérifiez si son éditeur propose un fichier .vsix pour d’autres éditeurs. La FAQ de code-server explique comment en installer un manuellement. Pour Pylance, vous aurez besoin d’un autre outil Python."
+      "h": "ea3366b6cb92",
+      "t": "**Vérifiez si son éditeur propose un fichier .vsix pour d’autres éditeurs.** Vous pouvez en installer un manuellement. Pour Pylance, il vous faudra un autre outil Python."
     },
     "alt:vs-code:app:code-server.rev.qa[2].sources[0]": {
       "h": "9b1e9a7645af",
@@ -221,8 +221,8 @@
       "t": "Quelle est la différence avec VSCodium ?"
     },
     "alt:vs-code:app:code-server.rev.qa[3].a": {
-      "h": "53059bfc8fa9",
-      "t": "La version de VS Code (OSS) dans Apps & Mods s’ouvre dans Agent-Native. VSCodium s’ouvre dans sa propre fenêtre. Les deux sont basés sur le cœur open source de VS Code."
+      "h": "0e487ca45e27",
+      "t": "**La version de VS Code (OSS) dans Apps & Mods s’ouvre dans Agent-Native ; VSCodium s’ouvre dans sa propre fenêtre.** Les deux sont basés sur le cœur open source de VS Code."
     },
     "alt:vs-code:app:code-server.rev.qa[3].sources[0]": {
       "h": "56d02bcd0129",
@@ -233,8 +233,8 @@
       "t": "code-server sur GitHub"
     },
     "alt:vs-code:app:zed.intro": {
-      "h": "3fa826c6a5c1",
-      "t": "Zed rassemble les modifications de plusieurs fichiers dans une seule vue défilante pour que vous puissiez les examiner ensemble."
+      "h": "a1cbe7637bf2",
+      "t": "**Zed affiche les modifications de plusieurs fichiers dans une seule vue à faire défiler** pour que vous puissiez les examiner ensemble."
     },
     "alt:vs-code:app:zed.slides[0].alt": {
       "h": "62042fd90867",
@@ -260,17 +260,21 @@
       "h": "ab3b1b16f73b",
       "t": "Un conflit de fusion dans Zed."
     },
+    "alt:vs-code:app:zed.rev.intro": {
+      "h": "06380d5327a5",
+      "t": "**Zed met le code au premier plan et vous laisse choisir un agent d’IA, ou aucun.**"
+    },
     "alt:vs-code:app:zed.rev.good[0]": {
       "h": "7d97d6da6575",
       "t": "**Les utilisateurs apprécient sa rapidité.** Une personne qui a changé d’éditeur dit qu’il ne ralentit pas et ne consomme pas toute sa mémoire."
     },
     "alt:vs-code:app:zed.rev.good[1]": {
-      "h": "f65777570084",
-      "t": "**Vous pouvez modifier les résultats de recherche directement sur place.** Le guide de Zed sur les multibuffers explique comment rechercher dans un projet et corriger les correspondances dans une seule vue défilante, sans ouvrir chaque fichier."
+      "h": "f32b153cd9ac",
+      "t": "**Vous pouvez modifier les résultats de recherche directement sur place.** Zed montre comment rechercher dans un projet et corriger les correspondances dans une seule vue à faire défiler, sans ouvrir chaque fichier."
     },
     "alt:vs-code:app:zed.rev.good[2]": {
-      "h": "fb018416040a",
-      "t": "**Pas besoin d’extension pour travailler à deux.** Le guide de collaboration de Zed explique comment partager un projet, modifier les mêmes fichiers et discuter avec un collègue pendant que vous travaillez."
+      "h": "d27a28e6e157",
+      "t": "**Aucune extension n’est nécessaire pour travailler à deux.** Zed explique comment partager un projet, modifier les mêmes fichiers et échanger avec un collègue pendant que vous travaillez."
     },
     "alt:vs-code:app:zed.rev.bad[0]": {
       "h": "6e72c4ae33dc",
@@ -281,8 +285,8 @@
       "t": "**Essayez votre propre projet avant de changer d’éditeur.** Un développeur Python est toujours revenu à PyCharm. Un autre a trouvé que VS Code gérait mieux un grand projet TypeScript."
     },
     "alt:vs-code:app:zed.rev.bad[2]": {
-      "h": "44e0981501c8",
-      "t": "**Exécuter une cellule, ce n’est pas la même chose que modifier un notebook.** La documentation de Zed explique comment exécuter des sections d’un fichier ordinaire. L’extension Jupyter de Microsoft fournit à VS Code un éditeur de notebooks dédié."
+      "h": "661f39694cfc",
+      "t": "**Exécuter une cellule, ce n’est pas la même chose que modifier un notebook.** Zed montre comment exécuter des sections d’un fichier classique. L’extension Jupyter de Microsoft ajoute à VS Code un éditeur de notebooks dédié."
     },
     "alt:vs-code:app:zed.rev.q[0].text": {
       "h": "043c1b6fb147",
@@ -313,8 +317,8 @@
       "t": "Zed reprend-il mes paramètres VS Code ?"
     },
     "alt:vs-code:app:zed.rev.qa[0].a": {
-      "h": "2231270aec0b",
-      "t": "Beaucoup d’entre eux. Lors de la configuration, il propose d’importer des éléments comme votre police, la taille des tabulations et vos préférences de formatage. Les extensions et les raccourcis personnalisés ne sont pas repris."
+      "h": "bd46b9fada8b",
+      "t": "**Beaucoup.** Lors de la configuration, l’application propose d’importer votre police, la taille des tabulations et vos choix de mise en forme. Vos extensions et les raccourcis personnalisés ne sont pas transférés."
     },
     "alt:vs-code:app:zed.rev.qa[0].sources[0]": {
       "h": "832db87c9575",
@@ -325,8 +329,8 @@
       "t": "Zed est-il prêt pour Python ?"
     },
     "alt:vs-code:app:zed.rev.qa[1].a": {
-      "h": "48f777d16d0b",
-      "t": "Le guide Python de Zed couvre la vérification des erreurs, le formatage et le débogage. Essayez l’environnement virtuel de votre projet et lancez ses tests avant de changer d’éditeur."
+      "h": "ea854557a46a",
+      "t": "**Zed prend en charge la vérification des erreurs, le formatage et le débogage en Python.** Essayez l’environnement virtuel de votre projet et exécutez ses tests avant de changer d’outil."
     },
     "alt:vs-code:app:zed.rev.qa[1].sources[0]": {
       "h": "37e25a587ac7",
@@ -349,8 +353,8 @@
       "t": "Zed sur la connexion"
     },
     "alt:vs-code:app:cursor.intro": {
-      "h": "2390cdd1e893",
-      "t": "**Cursor vous permet de passer de l’écriture de code à la gestion d’agents.** Son éditeur est issu de VS Code, son interface vous sera donc familière. Nous n’avons pas testé Cursor avec une session ouverte ; cette section s’appuie donc sur la documentation de ses créateurs et sur les avis des utilisateurs."
+      "h": "9823a0df7153",
+      "t": "**Cursor vous permet de passer de l’écriture de code à la gestion des agents.** Son éditeur est issu de VS Code, sa disposition vous sera donc familière. Nous n’avons pas essayé Cursor avec une session ouverte."
     },
     "alt:vs-code:app:cursor.slides[0].alt": {
       "h": "22c6bc7eccec",
@@ -373,8 +377,8 @@
       "t": "**Tab anticipe la suite.** Un utilisateur explique que la fonctionnalité complète les noms dans plusieurs fichiers et ajoute des imports Python d’une simple pression sur Tab. Certaines personnes qui ont essayé de s’en passer l’ont regrettée."
     },
     "alt:vs-code:app:cursor.rev.good[1]": {
-      "h": "522c9fdaad1f",
-      "t": "**Vous pouvez annuler une modification IA ratée.** La documentation de Cursor indique qu’un point de restauration est enregistré avant chaque changement important. Vous pouvez y revenir et faire une nouvelle demande."
+      "h": "b1221594b1a7",
+      "t": "**Vous pouvez annuler une modification d’IA qui ne vous convient pas.** Cursor indique qu’il enregistre un point de restauration avant chaque changement important. Vous pouvez y revenir et relancer la demande."
     },
     "alt:vs-code:app:cursor.rev.good[2]": {
       "h": "21729826cdef",
@@ -421,8 +425,8 @@
       "t": "Qu’est-ce qui a changé quand Cursor est devenu Grok Build ?"
     },
     "alt:vs-code:app:cursor.rev.qa[0].a": {
-      "h": "196aee62c1d8",
-      "t": "**Pas grand-chose, selon ses créateurs.** SpaceX a racheté Cursor en août 2026, puis le produit est devenu Grok Build le 30 novembre. Ses créateurs affirment que l’application principale fonctionne comme avant. Nous l’appelons Cursor ici, car c’est le nom que la plupart des gens connaissent."
+      "h": "a1214801fae9",
+      "t": "**Pas grand-chose, selon les créateurs de Cursor.** SpaceX a acheté Cursor en août 2026, qui est devenu Grok Build le 30 novembre. Ils indiquent que l’application principale fonctionne comme avant. Nous l’appelons Cursor ici, car c’est le nom que la plupart des gens connaissent."
     },
     "alt:vs-code:app:cursor.rev.qa[0].sources[0]": {
       "h": "9b74160c4e98",
@@ -481,8 +485,8 @@
       "t": "Guide de code-server"
     },
     "alt:vs-code:compat.table.takeaway": {
-      "h": "48d36841c7eb",
-      "t": "Reprenez votre configuration, puis vérifiez vos extensions dans le nouveau catalogue."
+      "h": "f5bc09324b90",
+      "t": "**Copiez votre configuration,** puis vérifiez vos extensions dans la nouvelle marketplace."
     },
     "alt:vs-code:compat.table.caption": {
       "h": "1fa9fb3cf5fc",
@@ -509,8 +513,8 @@
       "t": "Depuis Open VSX"
     },
     "alt:vs-code:compat.table.row[0].c[2]": {
-      "h": "b67de603aea3",
-      "t": "Le guide de Coder explique comment copier les paramètres et les raccourcis clavier de VS Code. Python et Jupyter sont disponibles dans Open VSX."
+      "h": "bd8342529330",
+      "t": "**Coder indique que vous pouvez copier vos paramètres et raccourcis clavier de VS Code.** Python et Jupyter sont disponibles dans Open VSX."
     },
     "alt:vs-code:compat.table.row[1].c[0]": {
       "h": "9d1eca48679d",

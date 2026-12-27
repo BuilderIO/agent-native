@@ -340,6 +340,22 @@
       "h": "375e5c73ef13",
       "t": "SoundCraft 用 Mod"
     },
+    "rev:soundcraft:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "どちらも録音の一部をカット、トリミング、移動できます。"
+    },
+    "rev:soundcraft:note:fades": {
+      "h": "0327f07d2270",
+      "t": "どちらもクリップの冒頭と末尾でフェードでき、つなぎ目で2つのクリップをクロスフェードできます。SoundCraft ではクリップの角から、5種類の形でフェードを作れます。"
+    },
+    "rev:soundcraft:note:loudness": {
+      "h": "2c96cf0996d6",
+      "t": "Audition では複数のクリップのラウドネスを一度にそろえられます。SoundCraft では Normalize を1回使うと、2つのクリップの表示上のピークが同じになりました。"
+    },
+    "rev:soundcraft:note:recording": {
+      "h": "7d6b6cfc5304",
+      "t": "Get からインストールする SoundCraft 版では、マイクを使えません。公式サイトのデスクトップ版では録音できます。"
+    },
     "rev:soundcraft:note:noise-reduction": {
       "h": "6fee373af16a",
       "t": "SoundCraft のノイズゲートは、言葉と言葉の間の無音部分を静かにできます。ファンのうなりを学習して、声から取り除くことはできません。"

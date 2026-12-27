@@ -428,6 +428,110 @@
       "h": "816df8a68d4a",
       "t": "GitHub, 2025"
     },
+    "rev:drawdb:note:type-to-draw": {
+      "h": "60fba2f191f4",
+      "t": "dbdiagram.io에서는 DBML로 표를 작성하는 방법을 안내합니다. drawDB에서는 같은 텍스트를 입력하는 동안 다이어그램이 업데이트됩니다."
+    },
+    "rev:drawdb:note:relationships": {
+      "h": "58e2e13df84b",
+      "t": "두 앱 모두 두 열을 연결해 표 간의 관계를 표시할 수 있습니다. 예를 들어 고객 한 명에게 주문이 여러 건 있는 경우를 보여 줄 수 있습니다."
+    },
+    "rev:drawdb:note:mouse": {
+      "h": "008f962e3357",
+      "t": "두 편집기 모두 마우스로 연결선을 그릴 수 있습니다. 표를 추가하려면 drawDB에서는 클릭하고, dbdiagram.io에서는 정의를 입력하세요."
+    },
+    "rev:drawdb:note:import-sql": {
+      "h": "e585cede3a07",
+      "t": "두 편집기 모두 표를 만드는 SQL 문을 다이어그램으로 변환합니다."
+    },
+    "rev:drawdb:note:import-database": {
+      "h": "9ec7f45bd584",
+      "t": "dbdiagram.io는 VS Code 확장 프로그램으로 연결합니다. drawDB에서는 직접 실행할 쿼리를 제공하며, 실행 결과를 다시 붙여 넣으면 됩니다."
+    },
+    "rev:drawdb:note:export-sql": {
+      "h": "0b85ac241d94",
+      "t": "dbdiagram.io와 drawDB의 무료 요금제에는 SQL 내보내기가 포함됩니다. drawDB의 PostgreSQL 내보내기 코드는 표 간 연결에 외래 키를 작성합니다."
+    },
+    "rev:drawdb:note:export-image": {
+      "h": "169def4a045d",
+      "t": "dbdiagram.io와 drawDB의 무료 요금제에는 PNG, SVG, PDF 내보내기가 포함됩니다."
+    },
+    "rev:drawdb:note:auto-arrange": {
+      "h": "a930e0d3b124",
+      "t": "drawDB에서는 연결된 표를 계층별로 배치할 수 있습니다. dbdiagram.io에서는 로그인하지 않고도 Left-right 레이아웃으로 표 네 개짜리 다이어그램을 재배치할 수 있었습니다. 더 큰 다이어그램은 확인하지 않았습니다."
+    },
+    "rev:drawdb:note:groups": {
+      "h": "d6a403a6595b",
+      "t": "dbdiagram.io에서 그룹을 사용하려면 Personal Pro가 필요합니다. drawDB에서는 무료로 사용할 수 있으며 subject areas라고 부릅니다."
+    },
+    "rev:drawdb:note:notes": {
+      "h": "caaf45c88c4c",
+      "t": "dbdiagram.io에서 스티커 메모를 사용하려면 Personal Pro가 필요합니다. drawDB에서는 무료로 사용할 수 있습니다."
+    },
+    "rev:drawdb:note:colors": {
+      "h": "1e4e80e1177f",
+      "t": "dbdiagram.io에서 표 색상을 사용하려면 Personal Pro가 필요합니다. drawDB에서는 무료로 사용할 수 있습니다."
+    },
+    "rev:drawdb:note:sql-views": {
+      "h": "42a85df76974",
+      "t": "이 기능은 데이터베이스 자체에 저장되는 뷰입니다. dbdiagram.io의 텍스트 형식에 이 기능을 추가해 달라는 요청이 공개되어 있습니다. drawDB에서는 조인과 열을 이용해 뷰를 만듭니다."
+    },
+    "rev:drawdb:note:sample-data": {
+      "h": "7cec11878275",
+      "t": "dbdiagram.io에서는 예시 행을 표시하고 이를 SQL로 변환할 수 있습니다. drawDB에서는 표만 설계할 수 있습니다."
+    },
+    "rev:drawdb:note:migrations": {
+      "h": "559515880d33",
+      "t": "drawDB에서는 저장된 버전 간에 데이터베이스를 업데이트하는 SQL을 작성합니다. 유료 요금제인 Solo Pro에서는 저장된 버전 목록을 볼 수 있습니다. dbdiagram.io의 텍스트 형식에는 마이그레이션 SQL이 없습니다."
+    },
+    "rev:drawdb:note:history": {
+      "h": "3d586eb88333",
+      "t": "버전 기록을 사용하려면 drawDB에서는 Solo Pro, dbdiagram.io에서는 Personal Pro가 필요합니다."
+    },
+    "rev:drawdb:note:live-editing": {
+      "h": "624783eb01c6",
+      "t": "drawDB에서는 각 편집자에게 Team Pro 좌석이 필요합니다. dbdiagram.io에서는 Personal Pro 구독자 한 명이 다이어그램에 게스트 편집자를 최대 네 명까지 초대할 수 있습니다."
+    },
+    "rev:drawdb:note:export-mermaid": {
+      "h": "ef485d75e28e",
+      "t": "drawDB의 내보내기 코드에는 Mermaid가 포함됩니다. dbdiagram.io에서는 SQL, PDF, PNG, SVG를 지원합니다."
+    },
+    "rev:drawdb:note:password": {
+      "h": "562a640aedb3",
+      "t": "dbdiagram.io에서는 Personal Pro가 필요합니다. drawDB의 Team Pro에서는 각 다이어그램을 열 수 있는 사용자를 설정할 수 있지만, 요금제에 비밀번호 기능은 안내되어 있지 않습니다."
+    },
+    "rev:drawdb:note:embed": {
+      "h": "1fe1ba68e488",
+      "t": "drawDB에서는 Share 창에서 설정하며, 다이어그램 사본이 온라인에 올라갑니다. 가격 페이지에는 공유 기능이 Solo Pro에 포함된다고 나와 있지만, 무료 편집기에서도 사용할 수 있습니다."
+    },
+    "rev:drawdb:note:docs-site": {
+      "h": "78f54c808fc2",
+      "t": "dbdiagram.io의 제휴 사이트인 dbdocs에서는 같은 텍스트로 페이지를 게시합니다. drawDB에서는 직접 호스팅할 Markdown 파일을 내보냅니다."
+    },
+    "rev:drawdb:note:vs-code": {
+      "h": "893327d6a844",
+      "t": "dbdiagram.io 확장 프로그램은 파일 옆에 실시간 다이어그램을 표시합니다. drawDB에는 VS Code 확장 프로그램이 없습니다."
+    },
+    "rev:drawdb:note:command-line": {
+      "h": "62154dc7e5c1",
+      "t": "dbdiagram.io 도구는 프로젝트의 파일과 다이어그램을 동기화합니다. drawDB에는 이 기능을 요청하는 공개 항목이 있습니다."
+    },
+    "rev:drawdb:note:ai-chat": {
+      "h": "dd4819f1c1a5",
+      "t": "채팅으로 데이터베이스를 설계하려면 drawDB에서는 Solo Pro, dbdiagram.io에서는 Personal Pro가 필요합니다."
+    },
+    "rev:drawdb:note:coding-agents": {
+      "h": "658aa73c2ee5",
+      "t": "에이전트는 dbdiagram.io 파일을 편집하고 다이어그램을 무료로 업데이트할 수 있습니다. drawDB의 유료 연결 기능으로 에이전트가 다이어그램을 읽을 수는 있지만 수정할 수는 없습니다."
+    },
+    "rev:drawdb:note:self-host": {
+      "h": "94c4d4977a68",
+      "t": "유료 기능 없이도 Docker를 사용해 자체 서버에서 drawDB를 실행할 수 있습니다. dbdiagram.io의 문서만으로는 자체 호스팅 지원 여부를 확인할 수 없었습니다."
+    },
+    "rev:drawdb:note:no-account": {
+      "h": "6a95c0482f3f",
+      "t": "dbdiagram.io 사용자 한 명은 내보내려면 로그인해야 한다고 전했습니다. drawDB에서는 계정 없이 PNG를 저장할 수 있었습니다."
+    },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",
       "t": "dbdiagram.io는 **다이어그램 10개까지 무료**이며 편집자는 한 명, 비공개 다이어그램과 뷰어는 무제한으로 사용할 수 있습니다.\n\n연간 결제 시 Personal Pro는 월 $8입니다. 다이어그램 무제한, 버전 기록, 비밀번호로 보호되는 링크, 다른 사람 몇 명과의 공동 편집 기능이 추가됩니다.\n\nTeam은 연간 결제 기준 편집자 세 명에 월 $75입니다. 학생, 교사, 연구자는 Personal Pro를 1년간 무료로 이용할 수 있습니다.\n\n가격 확인일: 2026년 12월."

@@ -356,6 +356,42 @@
       "h": "6c28bd25fb65",
       "t": "Hacker News, 2023"
     },
+    "rev:posthog:note:event-charts": {
+      "h": "367b8654bfad",
+      "t": "O Amplitude e o PostHog mostram em gráficos a frequência de um evento ao longo do tempo e permitem detalhar os dados por uma propriedade. O plano gratuito do Amplitude salva até dez gráficos."
+    },
+    "rev:posthog:note:dashboards": {
+      "h": "2fb1bca3bbfa",
+      "t": "O Amplitude e o PostHog permitem reunir vários gráficos em uma página que você pode compartilhar com colegas. No Amplitude, links públicos para pessoas sem uma conta exigem um plano Startups, Growth ou Enterprise."
+    },
+    "rev:posthog:note:conversion-funnels": {
+      "h": "381f1548a3c7",
+      "t": "Confira se a ordem das etapas e o período são iguais antes de comparar as taxas."
+    },
+    "rev:posthog:note:retention-windows": {
+      "h": "a282f23f707f",
+      "t": "O Amplitude e o PostHog têm gráficos de retenção."
+    },
+    "rev:posthog:note:export-data": {
+      "h": "9ccff5256072",
+      "t": "O Amplitude e o PostHog exportam os dados de um gráfico como arquivo CSV."
+    },
+    "rev:posthog:note:user-paths": {
+      "h": "b648f4f336ae",
+      "t": "O Amplitude chama esse recurso de Journeys. O plano gratuito do PostHog oferece caminhos básicos. Os recursos avançados de caminhos, como agrupar páginas semelhantes, exigem o plano pago."
+    },
+    "rev:posthog:note:session-replay": {
+      "h": "896ce8b91572",
+      "t": "Nenhum dos aplicativos consegue reproduzir uma visita ocorrida antes de você ativar a gravação."
+    },
+    "rev:posthog:note:feature-flags": {
+      "h": "e748f6df5688",
+      "t": "O Amplitude e o PostHog incluem sinalizadores de recursos nos planos gratuitos."
+    },
+    "rev:posthog:note:replay-masking": {
+      "h": "7f5511f36779",
+      "t": "Confira o texto e os campos de formulário separadamente antes de gravar um formulário. Por padrão, tanto o PostHog quanto o Amplitude ocultam o que as pessoas digitam nos formulários, mas outros textos da página ainda podem aparecer."
+    },
     "rev:posthog:note:behavioral-cohorts": {
       "h": "6037a0223dde",
       "t": "O Amplitude não inclui coortes comportamentais salvas no plano grátis. O Plus inclui 20."
@@ -363,6 +399,10 @@
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",
       "t": "O Amplitude mostra erros dentro de uma gravação e permite criar gráficos com eles. O PostHog também os agrupa em problemas que você pode atribuir e resolver."
+    },
+    "rev:posthog:note:user-activity": {
+      "h": "065220b7dd90",
+      "t": "Ambos abrem o perfil de uma pessoa e listam os eventos dela. O Amplitude os agrupa por sessão, começando pelos mais recentes. O PostHog também permite pesquisar e filtrar os eventos."
     },
     "rev:posthog:note:source-code": {
       "h": "47cc073dbfe0",

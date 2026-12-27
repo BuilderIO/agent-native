@@ -320,6 +320,50 @@
       "h": "d0d0e2d04a04",
       "t": "GitHub 이슈, 2026년 9월 26일"
     },
+    "rev:clips:note:trim": {
+      "h": "6503883fbe13",
+      "t": "Loom에서 이 기능을 사용하려면 Business 요금제가 필요합니다. Clips에서는 타임라인에서 무료로 다듬을 수 있습니다."
+    },
+    "rev:clips:note:transcripts": {
+      "h": "4718234c6e5f",
+      "t": "Loom은 모든 요금제에서 대본을 작성합니다. Clips는 먼저 기기에서 음성을 텍스트로 변환합니다. 실패하면 AI 크레딧을 사용할 수 있습니다."
+    },
+    "rev:clips:note:ai": {
+      "h": "f049e4e53768",
+      "t": "Loom에서 요약과 챕터를 사용하려면 Business + AI 요금제가 필요합니다. Clips에서는 AI 크레딧을 사용하며, Builder.io에서 일부를 무료로 제공합니다."
+    },
+    "rev:clips:note:download": {
+      "h": "f9f0f085d651",
+      "t": "Loom의 무료 Starter 요금제에는 다운로드 기능이 없습니다. Clips는 브라우저에서 MP4를 만들기 때문에 편집한 영상이 10분보다 길면 메모리가 부족할 수 있습니다."
+    },
+    "rev:clips:note:join": {
+      "h": "b07162ed82c6",
+      "t": "Loom에서 이 기능을 사용하려면 Business 요금제가 필요합니다. Clips는 최대 2 GB 크기의 영상 하나로 녹화본을 합칠 수 있지만, 긴 영상으로는 시험해 보지 않았습니다."
+    },
+    "rev:clips:note:cleanup": {
+      "h": "c7adcd54b4c7",
+      "t": "Loom에서 이 기능을 사용하려면 Business + AI 요금제가 필요합니다. Clips에서는 AI 어시스턴트가 처리하므로 AI 계정이 필요합니다."
+    },
+    "rev:clips:note:hide": {
+      "h": "cd39e9577639",
+      "t": "Loom에서는 유료 요금제와 Chrome 확장 프로그램을 사용하면 녹화 전에 웹 페이지의 일부를 흐리게 처리할 수 있습니다. Clips에서는 녹화 후 상자를 그릴 수 있지만, Burn in을 선택하기 전까지는 아무것도 가려지지 않습니다. Burn in을 선택하면 원본이 영구적으로 삭제됩니다. 공유하기 전에 영상 전체를 확인하세요."
+    },
+    "rev:clips:note:password": {
+      "h": "c52a2b06e9a0",
+      "t": "Loom에서 이 기능을 사용하려면 유료 요금제가 필요합니다. Clips에서는 공유할 때 추가할 수 있습니다."
+    },
+    "rev:clips:note:storage": {
+      "h": "186e88017023",
+      "t": "Loom은 영상을 보관해 줍니다. Clips에서는 무료 요금제가 있는 Builder.io나 직접 사용하는 저장소를 연결해야 합니다."
+    },
+    "rev:clips:note:logs": {
+      "h": "d331ac432c73",
+      "t": "Loom에서는 Business + AI 또는 Enterprise 요금제와 Chrome 확장 프로그램이 필요합니다. Clips에서는 무료 Chrome 확장 프로그램이 필요합니다."
+    },
+    "rev:clips:note:phone": {
+      "h": "817cc209eef2",
+      "t": "Loom에는 iPhone 및 Android 앱이 있습니다. Clips는 설치할 수 있는 휴대폰 앱을 찾지 못했습니다."
+    },
     "rev:clips:note:length": {
       "h": "3351c9a2d0f5",
       "t": "Loom 무료 플랜에서는 최대 5분 길이의 영상을 25개까지 녹화할 수 있습니다. Clips에서는 더 길게 녹화할 수 있으며, 연결된 저장 공간을 사용하면 25개 제한이 없는 것으로 확인했습니다. 장시간 녹화는 시도해 보지 않았습니다."

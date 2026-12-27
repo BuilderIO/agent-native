@@ -57,8 +57,8 @@
       "t": "يتيح لك OpenCode التبديل بين نماذج الذكاء الاصطناعي المحلية والمستضافة في الطرفية أو تطبيق سطح المكتب. تحقّق من تعليمات المشروع التي يقرأها قبل أن تترك Claude Code."
     },
     "rev:opencode:v.intro": {
-      "h": "35e814571c86",
-      "t": "**أفضل سبب للانتقال إلى OpenCode هو حرية اختيار النموذج.** قبل تكليفه بمهمة، راجع تعليمات مشروعك. إذا احتوى مجلد على CLAUDE.md وAGENTS.md معًا، فسيعطي Claude Code الأولوية لـ CLAUDE.md.\n\nأما OpenCode فيعطي الأولوية لـ AGENTS.md."
+      "h": "0f18fa721b4f",
+      "t": "**هل يمكن لـ OpenCode متابعة مشروع Claude Code الخاص بك، بتعليماته وكل شيء؟** تحقق من تعليمات مشروعك قبل أن تسند إليه مهمة. إذا كان المجلد يحتوي على كل من CLAUDE.md و AGENTS.md، فإن Claude Code يعطي الأولوية لـ CLAUDE.md.\n\nأما OpenCode فيعطي الأولوية لـ AGENTS.md."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -475,6 +475,50 @@
     "rev:opencode:qa[4][2]": {
       "h": "058c7e8ff5dd",
       "t": "خادم OpenCode المستقل"
+    },
+    "rev:opencode:note:project-instructions": {
+      "h": "8c425f26d863",
+      "t": "يقرأ Claude Code ملف CLAUDE.md، أو AGENTS.md في مشروع لا يحتوي على CLAUDE.md. ويقرأ OpenCode كلا النوعين، ويستخدم AGENTS.md إذا احتوى مجلد على الملفين."
+    },
+    "rev:opencode:note:permissions": {
+      "h": "2f7da3397026",
+      "t": "تختلف طريقة عمل القواعد. في OpenCode، تكون الأولوية لآخر قاعدة مطابقة."
+    },
+    "rev:opencode:note:undo": {
+      "h": "5f8aea7b6fce",
+      "t": "لا يستطيع Claude Code التراجع عن تغيير أجراه أمر في shell وحده، أو عن معظم التعديلات التي يجريها الوكلاء المساعدون. يحتاج OpenCode إلى مشروع Git، ويتجاهل الملفات المستثناة والملفات الجديدة التي يزيد حجمها على 2 MB."
+    },
+    "rev:opencode:note:model-choice": {
+      "h": "7746b746b247",
+      "t": "يمكن لـ Claude Code الوصول إلى نماذج أخرى عبر بوابة، لكن Anthropic لا تدعم ذلك. ويعمل OpenCode مع أكثر من 200 مزوّد ومع نماذج على جهازك."
+    },
+    "rev:opencode:note:skills": {
+      "h": "e637acdc4dac",
+      "t": "يعثر OpenCode أيضًا على المهارات الموجودة في مجلد .claude."
+    },
+    "rev:opencode:note:helper-agents": {
+      "h": "85051ed77b21",
+      "t": "يمكن لـ OpenCode تخصيص نموذج لكل مساعد."
+    },
+    "rev:opencode:note:scripts-plugins": {
+      "h": "10a313d5b5af",
+      "t": "يشغّل Claude Code نصوصك البرمجية عبر الخطافات. أما OpenCode فيستخدم الإضافات."
+    },
+    "rev:opencode:note:scheduled-cloud": {
+      "h": "20dfbd405c75",
+      "t": "تعمل المهام المجدولة السحابية على بنية Anthropic التحتية عندما يكون جهازك مطفأً. أما الجداول على سطح المكتب و/loop فتتطلب تشغيل جهازك. وتصف Anthropic المهام السحابية بأنها معاينة بحثية. في OpenCode، يمكن تشغيل المهام المجدولة عندما يكون جهازك مطفأً إذا أعددت خادم OpenCode منفصلًا يعمل باستمرار وتوليت صيانته."
+    },
+    "rev:opencode:note:phone": {
+      "h": "9a00f7dbbb26",
+      "t": "يعمل Claude Code من تطبيق Claude للهاتف. أما OpenCode، فلديه تطبيقه الخاص لنظامي iPhone وAndroid."
+    },
+    "rev:opencode:note:mcp": {
+      "h": "df041dece89a",
+      "t": "يتصل كلاهما بخوادم MCP، وهي أدوات إضافية يمكن للوكيل استخدامها."
+    },
+    "rev:opencode:note:desktop-app": {
+      "h": "f75e4c2bf7f0",
+      "t": "لدى كليهما تطبيقات لسطح المكتب، لذا يمكنك العمل خارج الطرفية أيضًا."
     },
     "orig:claude-code:plans": {
       "h": "97cec41bb633",

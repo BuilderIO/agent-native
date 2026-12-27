@@ -57,8 +57,8 @@
       "t": "OpenCode では、ターミナルやデスクトップアプリでローカルモデルとホスト型 AI モデルを切り替えられます。Claude Code から乗り換える前に、プロジェクトの指示ファイルがどのように読み込まれるか確認しましょう。"
     },
     "rev:opencode:v.intro": {
-      "h": "35e814571c86",
-      "t": "**OpenCode に切り替える一番の理由は、モデルを選べることです。** ジョブを任せる前に、プロジェクトの指示を確認してください。フォルダに CLAUDE.md と AGENTS.md の両方がある場合、Claude Code は CLAUDE.md を優先します。\n\nOpenCode は AGENTS.md を優先します。"
+      "h": "0f18fa721b4f",
+      "t": "**OpenCodeはClaude Codeのプロジェクトを指示ごと引き継げるでしょうか？** 作業を任せる前に、プロジェクトの指示ファイルを確認してください。同じフォルダにCLAUDE.mdとAGENTS.mdの両方がある場合、Claude CodeはCLAUDE.mdを優先します。\n\nOpenCodeはAGENTS.mdを優先します。"
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -475,6 +475,50 @@
     "rev:opencode:qa[4][2]": {
       "h": "058c7e8ff5dd",
       "t": "OpenCodeのスタンドアロンサーバー"
+    },
+    "rev:opencode:note:project-instructions": {
+      "h": "8c425f26d863",
+      "t": "Claude Code は CLAUDE.md を読みます。プロジェクトに CLAUDE.md がない場合は AGENTS.md を読みます。OpenCode はどちらも読み、同じフォルダに両方ある場合は AGENTS.md を使います。"
+    },
+    "rev:opencode:note:permissions": {
+      "h": "2f7da3397026",
+      "t": "ルールの適用方法は異なります。OpenCode では、最後に一致したルールが適用されます。"
+    },
+    "rev:opencode:note:undo": {
+      "h": "5f8aea7b6fce",
+      "t": "Claude Code では、シェルコマンドだけで変更されたファイルや、ヘルパーエージェントによるほとんどの編集を元に戻せません。OpenCode では Git プロジェクトが必要で、無視対象のファイルと2 MBを超える新規ファイルは対象外です。"
+    },
+    "rev:opencode:note:model-choice": {
+      "h": "7746b746b247",
+      "t": "Claude Code はゲートウェイ経由でほかのモデルを利用できますが、Anthropic はサポートしていません。OpenCode は200を超えるプロバイダーと、自分のコンピューター上のモデルに対応しています。"
+    },
+    "rev:opencode:note:skills": {
+      "h": "e637acdc4dac",
+      "t": "OpenCode は .claude フォルダ内のスキルも見つけます。"
+    },
+    "rev:opencode:note:helper-agents": {
+      "h": "85051ed77b21",
+      "t": "OpenCode では、ヘルパーごとに異なるモデルを指定できます。"
+    },
+    "rev:opencode:note:scripts-plugins": {
+      "h": "10a313d5b5af",
+      "t": "Claude Code はフックを使ってスクリプトを実行します。OpenCode はプラグインを使います。"
+    },
+    "rev:opencode:note:scheduled-cloud": {
+      "h": "20dfbd405c75",
+      "t": "クラウドのスケジュールタスクは、パソコンの電源が切れていても Anthropic のインフラ上で実行されます。Desktop のスケジュールと /loop の実行には、自分のマシンが必要です。Anthropic はクラウドタスクを研究プレビューと呼んでいます。OpenCode では、常時稼働する OpenCode サーバーを別途設定して管理すれば、パソコンの電源が切れていてもスケジュールジョブを実行できます。"
+    },
+    "rev:opencode:note:phone": {
+      "h": "9a00f7dbbb26",
+      "t": "Claude Code は Claude のスマートフォンアプリから使えます。OpenCode には iPhone と Android 用の専用アプリがあります。"
+    },
+    "rev:opencode:note:mcp": {
+      "h": "df041dece89a",
+      "t": "どちらも MCP サーバーに接続できます。MCP サーバーは、エージェントが呼び出せる追加ツールです。"
+    },
+    "rev:opencode:note:desktop-app": {
+      "h": "f75e4c2bf7f0",
+      "t": "どちらにもデスクトップアプリがあり、ターミナル以外でも作業できます。"
     },
     "orig:claude-code:plans": {
       "h": "97cec41bb633",

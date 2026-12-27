@@ -65,8 +65,8 @@
       "t": "**Puedes terminar un vídeo sin pagar.** No necesitas una cuenta y nuestra exportación no tenía marca de agua (no comprobamos 4K). En CapCut, algunas opciones de subtítulos pueden mostrar un aviso de Pro al exportar."
     },
     "rev:concat:v.good[2]": {
-      "h": "35b63c79413a",
-      "t": "**Mover un archivo no significa rehacer la edición.** Concat señala los clips que usan un vídeo que ha movido; al localizarlo una vez, los vuelve a conectar."
+      "h": "4c3ef6532c0e",
+      "t": "**Mover un archivo no significa tener que rehacer la edición.** Concat señala los clips que usan un vídeo que has movido, y basta con localizarlo una vez para volver a conectarlos todos. Siguieron conectados después de guardar y volver a abrir el proyecto."
     },
     "rev:concat:v.bad[0]": {
       "h": "e98ac0558df3",
@@ -237,8 +237,8 @@
       "t": "¿Puedo seguir trabajando en un proyecto de CapCut en Concat?"
     },
     "rev:concat:compat.body": {
-      "h": "91cb8984ea0f",
-      "t": "**Conserva el proyecto original de CapCut.** Lo más probable es que solo se transfiera el corte básico.\n\nLos efectos, filtros, transiciones, stickers, fotogramas clave y máscaras no se transfieren. Los tres clips de nuestro proyecto sencillo llegaron en orden, pero al borrar el del medio quedó un hueco en la línea de tiempo.\n\n**Selecciona la carpeta del proyecto.** Si eliges la carpeta superior, aparece un error."
+      "h": "3ae7a25f7e5b",
+      "t": "**Conserva el proyecto original de CapCut.** Lo más probable es que solo se importe el corte básico. Los efectos, filtros, transiciones, pegatinas, fotogramas clave y máscaras se quedan atrás.\n\n**Selecciona la carpeta del proyecto en sí.** Si eliges la carpeta que la contiene, aparece un error."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",
@@ -269,8 +269,8 @@
       "t": "Importación en un solo sentido"
     },
     "rev:concat:compat.table.row[0].c[1]": {
-      "h": "f14d98f8e360",
-      "t": "Nuestro proyecto sencillo se abrió con los tres clips en orden. En uno más grande, que nunca habíamos abierto en CapCut, aparecieron cinco tomas, dos clips de sonido y seis bloques de texto."
+      "h": "2e7cb355610b",
+      "t": "Nuestro proyecto sencillo se abrió con los tres clips en orden, aunque al borrar el del medio quedó un hueco. En otro proyecto más grande, que nunca habíamos abierto en CapCut, se importaron las cinco tomas, los dos clips de sonido y los seis bloques de texto."
     },
     "rev:concat:compat.table.row[1].c[0]": {
       "h": "01aa68a7f543",
@@ -293,8 +293,8 @@
       "t": "¿Cuánto trabajo cuesta corregir los subtítulos automáticos?"
     },
     "rev:concat:story:correct-captions.body": {
-      "h": "ca71c59fc6bb",
-      "t": "**No mucho, si Concat se equivoca con la misma palabra en todo el texto.** Reemplazar todo corrige cada aparición de una vez, y puedes guardar los subtítulos corregidos en un archivo SRT para usarlos en otra app.\n\nTambién puedes hacerlos más grandes o ponerles una franja oscura detrás. Dales estilo en el panel Texto, porque un estilo nuevo en el panel de generación de subtítulos no cambia los que ya tienes."
+      "h": "2f7d61dc17ad",
+      "t": "**Poco, si Concat se equivoca con la misma palabra en todo el texto.** Reemplazar todo corrige todas las apariciones a la vez.\n\nTambién puedes hacer los subtítulos más grandes o poner una franja oscura detrás. Dales estilo en el panel Text, porque crear un estilo nuevo en el panel de generación de subtítulos no cambia los que ya tienes."
     },
     "rev:concat:story:correct-captions.img[0].alt": {
       "h": "25ab5a0ec1f0",
@@ -313,8 +313,8 @@
       "t": "¿Qué pasa con la edición cuando cambias la velocidad de un clip?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "a0c758bffc08",
-      "t": "**Los subtítulos siguen el ritmo de la voz, pero puede que tengas que cerrar los huecos a mano.** Al acelerar y ralentizar una narración, los subtítulos se desplazaron para ajustarse.\n\nNo hemos comprobado el tiempo de sincronización de oído.\n\nEl siguiente clip no se desplaza cuando uno se acorta. Uno de nuestros clips dejó un hueco vacío detrás, así que tendrías que arrastrar el siguiente hasta su sitio."
+      "h": "bd8ae05d0af2",
+      "t": "**Los subtítulos siguen la voz, pero puede que tengas que cerrar los huecos a mano.** Al acelerar y ralentizar una narración, los subtítulos se desplazaron para seguirla. No hemos comprobado de oído si el tiempo coincide.\n\nEl siguiente clip no se mueve cuando acortas uno. Uno de nuestros clips dejó un hueco vacío detrás, así que tendrías que arrastrar el siguiente hasta su sitio."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",
@@ -333,8 +333,8 @@
       "t": "¿Puedes hacer un vídeo para TikTok y YouTube?"
     },
     "rev:concat:story:vertical-video.body": {
-      "h": "3c80667cc1be",
-      "t": "**Sí, pero tendrás que reajustar el encuadre plano por plano.** En un vídeo apaisado, los clips verticales aparecen con franjas negras a los lados, salvo que los amplíes.\n\nPuedes acercar y desplazar la imagen dentro de un plano para mantener al sujeto a la vista.\n\nSolo hemos exportado una versión vertical, hecha con fotos animadas, así que prueba con una grabación de tu propio móvil antes de cambiarte."
+      "h": "d9af1f6ad2d4",
+      "t": "**Sí, pero tendrás que reajustar el encuadre toma por toma.** En un vídeo apaisado, los clips verticales aparecen con barras negras a los lados, a menos que los amplíes. También puedes acercar y desplazar la imagen dentro de una toma para mantener al sujeto a la vista.\n\nSolo hemos exportado una versión vertical, creada a partir de fotos animadas. Prueba con una grabación de tu teléfono antes de cambiarte."
     },
     "rev:concat:story:vertical-video.img[0].alt": {
       "h": "f5648d129376",
@@ -381,8 +381,8 @@
       "t": "¿Puede Concat subtitular un vídeo sin conexión?"
     },
     "rev:concat:qa[1][1]": {
-      "h": "862d84a25e1d",
-      "t": "**Sí, cuando hayas descargado un modelo de voz.** Concat confundió dos palabras de una voz clara de ordenador, así que revisa los nombres y las palabras que suenan parecido antes de publicar."
+      "h": "19678f86050d",
+      "t": "**Sí, cuando hayas descargado un modelo de voz.** A partir de ahí, el audio permanece en tu dispositivo. Revisa los nombres y las palabras que suenan parecido antes de publicar."
     },
     "rev:concat:qa[1][2]": {
       "h": "bc672dce0bfd",
@@ -401,26 +401,14 @@
       "t": "Guía de vídeo vertical de Concat"
     },
     "rev:concat:qa[3][0]": {
-      "h": "1bc24589a117",
-      "t": "¿Perderé mis ediciones de Concat si muevo el metraje?"
+      "h": "4c6cdc53bbb9",
+      "t": "¿Concat funciona en mi teléfono o en mi ordenador?"
     },
     "rev:concat:qa[3][1]": {
-      "h": "66b80325eaae",
-      "t": "**Sí, siempre que aún tengas el archivo movido.** Indica a Concat dónde está el vídeo movido y se recuperarán todos los clips que lo usan. Los vínculos seguían funcionando después de guardar y volver a abrir el proyecto."
+      "h": "370704e9fd24",
+      "t": "**Sí, salvo en iPhone.** Concat tiene versiones para Windows, Mac, Linux y Android, pero no hay una versión actual para iPhone."
     },
     "rev:concat:qa[3][2]": {
-      "h": "bcd353905d54",
-      "t": "Cómo probamos el traslado de vídeos"
-    },
-    "rev:concat:qa[4][0]": {
-      "h": "4c6cdc53bbb9",
-      "t": "¿Concat funciona en mi teléfono o computadora?"
-    },
-    "rev:concat:qa[4][1]": {
-      "h": "370704e9fd24",
-      "t": "**Sí, salvo que uses un iPhone.** Concat tiene versiones para Windows, Mac, Linux y Android, pero actualmente no para iPhone."
-    },
-    "rev:concat:qa[4][2]": {
       "h": "284a6c61cab8",
       "t": "Requisitos del sistema de Concat"
     },

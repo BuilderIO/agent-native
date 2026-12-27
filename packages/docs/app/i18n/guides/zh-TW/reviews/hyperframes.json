@@ -316,6 +316,10 @@
       "h": "1eda23bbf34b",
       "t": "HyperFrames 模組"
     },
+    "rev:hyperframes:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "兩者都能為位置、縮放、旋轉和不透明度設定關鍵影格。"
+    },
     "rev:hyperframes:note:open-aep": {
       "h": "75cdd775f811",
       "t": "HyperFrames 無法開啟 .aep。請先在 After Effects 中轉譯所需鏡頭，或將動畫重新製作成網頁。"

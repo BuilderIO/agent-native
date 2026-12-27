@@ -312,6 +312,10 @@
       "h": "816df8a68d4a",
       "t": "GitHub, 2025"
     },
+    "rev:helio:note:cut-clips": {
+      "h": "17d64408c1fe",
+      "t": "Ableton Live vous permet de découper, raccourcir et déplacer l’audio sur la timeline. Helio fonctionne avec des notes, pas avec des enregistrements."
+    },
     "rev:helio:note:loops": {
       "h": "39098eb5be96",
       "t": "Helio peut répéter un passage du morceau pendant que vous travaillez dessus."

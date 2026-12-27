@@ -500,6 +500,14 @@
       "h": "648ef51ac3d6",
       "t": "Hacker News, novembre 2026"
     },
+    "rev:wordcraft:note:word-files": {
+      "h": "99224435edcc",
+      "t": "Les deux applications peuvent ouvrir, modifier et enregistrer des fichiers .docx."
+    },
+    "rev:wordcraft:note:print": {
+      "h": "ee7f8a78391a",
+      "t": "Dans Chrome, WordCraft a imprimé les pages 2 et 3 dans un PDF. Dans Agent-Native Desktop, le bouton Print n’a rien fait. Word proposait de choisir une plage de pages, mais nous n’avons pas lancé d’impression depuis Word."
+    },
     "rev:wordcraft:note:live-coauthoring": {
       "h": "8270aa0eb8f9",
       "t": "Dans Word, plusieurs personnes peuvent écrire dans un même document partagé. Dans WordCraft, vous modifiez des copies à tour de rôle."
@@ -529,8 +537,8 @@
       "t": "Word peut traduire un document. WordCraft ne le peut pas."
     },
     "rev:wordcraft:note:runs-on-linux": {
-      "h": "2f560599a733",
-      "t": "WordCraft propose une application de bureau pour Linux."
+      "h": "8ab88f305408",
+      "t": "WordCraft propose une application de bureau pour Linux. Nous n’avons pas pu confirmer si Microsoft propose une version actuelle de Word pour Linux."
     },
     "rev:wordcraft:note:citations": {
       "h": "1994bb62b69f",

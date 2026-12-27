@@ -429,8 +429,8 @@
       "t": "QCAD 체험판의 파일을 Community에서 열 수 있나요?"
     },
     "alt:autocad:app:qcad.rev.qa[0].a": {
-      "h": "b973a35cd444",
-      "t": "**아니요.** 체험판에는 Professional의 DWG 가져오기가 포함됩니다. Community는 일부 DXF 2018 파일을 열었지만 DXF 2000 (R15)으로만 저장할 수 있었습니다. 더 최신 형식이 필요하면 원본을 보관하세요."
+      "h": "ede60b2cbebe",
+      "t": "**체험판에는 Professional의 DWG 가져오기 기능이 포함됩니다.** QCAD Community에는 이 기능이 없습니다. Community는 DXF 2018 파일 일부를 열 수 있었지만 DXF 2000 (R15)으로만 저장할 수 있었습니다. 최신 형식이 필요하면 원본을 보관하세요."
     },
     "alt:autocad:app:qcad.rev.qa[0].sources[0]": {
       "h": "5d671adf56c4",
@@ -481,8 +481,8 @@
       "t": "AutoCAD 쓰는 사람에게 도면을 돌려보낼 수 있나요?"
     },
     "alt:autocad:compat.body": {
-      "h": "a12492aa45c0",
-      "t": "**원본 DWG를 보관하세요.** DXF가 괜찮다면 편집 1개를 한 사본을 보내고 받는 사람에게 AutoCAD에서 열어 편집을 바꿔 보고 레이아웃을 전환하며 연결된 도면을 확인해 달라고 하세요. CADCraft Agent-Native 버전은 DXF가 필요하고, 제작자는 별도 데스크톱 앱이 DWG 저장 때 객체를 잃을 수 있다고 경고해요. CADCraft가 저장한 DWG가 AutoCAD에서 열렸지만 레이아웃을 한 번만 전환할 수 있었다고 한 사용자가 보고했어요."
+      "h": "0a61915b7c73",
+      "t": "**원본 DWG를 보관하세요.** 고객이 DXF를 받을 수 있다면 변경 사항 하나를 적용한 사본을 보내세요. 고객에게 AutoCAD에서 편집하고, 레이아웃을 전환하고, 연결된 도면을 확인해 달라고 하세요.\n\n여기서 받는 CADCraft 앱은 DXF가 필요합니다. 제작사는 별도의 데스크톱 앱으로 DWG를 저장하면 객체가 손실될 수 있다고 경고합니다. 한 사용자는 CADCraft에서 저장한 DWG가 AutoCAD에서 열렸지만 레이아웃을 한 번만 전환할 수 있었다고 보고했습니다."
     },
     "alt:autocad:compat.evidence": {
       "h": "5c86c40bcca3",

@@ -480,6 +480,14 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News، 2022"
     },
+    "rev:graphviz:note:connectors": {
+      "h": "533623bf3985",
+      "t": "في OmniGraffle، يبقى الخط متصلًا بالشكل عند تحريكه. أما في Graphviz Online، فتكتب الروابط ولا يمكنك سحب الأشكال."
+    },
+    "rev:graphviz:note:arrange": {
+      "h": "de1774bb12ad",
+      "t": "يستخدم كلاهما محرك التخطيط نفسه. ويتيح لك OmniGraffle أيضًا تعديل النتيجة يدويًا."
+    },
     "rev:graphviz:note:from-text": {
       "h": "eb133029ad0e",
       "t": "يقرأ Graphviz Online ملفات DOT. يفتح OmniGraffle ملفات DOT، لكنه لا يدعم سوى جزء من اللغة."

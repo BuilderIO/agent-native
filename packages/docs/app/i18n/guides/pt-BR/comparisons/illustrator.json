@@ -297,20 +297,20 @@
       "t": "O Inkscape é um aplicativo de desenho gratuito que **salva arquivos SVG diretamente**. Use-o para logos, diagramas ou um conjunto de ilustrações relacionadas."
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "25cdea41975a",
-      "t": "**Escolha o Inkscape para logos, diagramas e desenhos com várias páginas.** Ele também funciona no Mac e no Windows, que não testamos."
+      "h": "2ef5bcdf7b8e",
+      "t": "**Mantenha várias versões de um logotipo em um só arquivo** enquanto ajusta as formas e as cores. Usamos o Inkscape no Linux e ainda não testamos no Mac nem no Windows."
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
-      "h": "85069a0dba3a",
-      "t": "**As formas podem ser combinadas e recortadas.** No nosso teste, união e diferença geraram cada um um caminho editável, e arrastar um ponto da curva remodelou os dois lados da curva."
+      "h": "4b9d1b189b52",
+      "t": "**Una formas ou recorte uma forma de outra.** Nos dois casos, obtivemos um único caminho editável, e arrastar um ponto mudou a curva dos dois lados."
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "bc34ec212c61",
-      "t": "**Várias páginas vivem em um único arquivo.** O Inkscape as chama de páginas, e as duas páginas de teste sobreviveram ao salvar e reabrir, com uma página exportada separadamente."
+      "h": "1313a5ea8077",
+      "t": "**Exporte uma única página.** As duas páginas continuaram no arquivo salvo quando o abrimos novamente, e conseguimos exportar a segunda separadamente."
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
-      "h": "97ebf7a9d48c",
-      "t": "**Uma imagem pode ser traçada em formas.** No nosso teste, traçar uma imagem plana gerou formas separadas que podiam ser recoloridas uma de cada vez."
+      "h": "b3f7aefc7154",
+      "t": "**Mude a cor de parte de uma imagem.** Ao vetorizar uma imagem chapada, obtivemos formas separadas que podíamos recolorir uma por uma."
     },
     "alt:illustrator:app:inkscape.rev.bad[0]": {
       "h": "bc02cb2c14c7",
@@ -417,12 +417,12 @@
       "t": "Sem .ai na lista Salvar como"
     },
     "alt:illustrator:compat.table.row[2].c[2]": {
-      "h": "e3e4df42cd13",
-      "t": "SVG reaberto editado; retorno ao Illustrator não testado"
+      "h": "f66658304347",
+      "t": "O SVG manteve nossa edição no Inkscape"
     },
     "alt:illustrator:compat.table.row[2].c[3]": {
-      "h": "53689eb51343",
-      "t": "O Inkscape abriu todos os 11 arquivos que continham uma cópia em PDF, mas rejeitou um arquivo PostScript mais antigo. Não repetimos esse teste na versão mais nova."
+      "h": "acbefca184ec",
+      "t": "O Inkscape abriu todos os 11 arquivos que continham uma cópia em PDF, mas rejeitou um arquivo PostScript mais antigo. Ainda não repetimos o teste na versão mais recente nem conferimos no Illustrator o SVG editado."
     },
     "orig:illustrator:plans": {
       "h": "b7e6fa8904a8",

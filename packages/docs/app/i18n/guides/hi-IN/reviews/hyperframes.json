@@ -316,6 +316,10 @@
       "h": "1eda23bbf34b",
       "t": "HyperFrames के मॉड"
     },
+    "rev:hyperframes:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "दोनों में पोज़िशन, स्केल, रोटेशन और ओपैसिटी के कीफ़्रेम सेट किए जा सकते हैं।"
+    },
     "rev:hyperframes:note:open-aep": {
       "h": "75cdd775f811",
       "t": "HyperFrames .aep फ़ाइल नहीं खोल सकता। पहले After Effects में ज़रूरी शॉट रेंडर करें, या एनिमेशन को वेब पेज के रूप में फिर से बनाएँ।"

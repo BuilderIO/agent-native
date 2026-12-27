@@ -360,6 +360,18 @@
       "h": "2838749a0961",
       "t": "Hacker News, 27 de novembro de 2024"
     },
+    "rev:audacity:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "Nos dois, você pode cortar, aparar e mover trechos de uma gravação."
+    },
+    "rev:audacity:note:fades": {
+      "h": "c51bcfdc5946",
+      "t": "Os dois fazem fade-in e fade-out em um clipe e aplicam crossfade entre dois clipes no ponto de encontro."
+    },
+    "rev:audacity:note:loudness": {
+      "h": "4ead3e5f8da2",
+      "t": "O Audition ajusta o volume de vários clipes de uma vez. O Audacity ajusta o áudio selecionado para um único nível de volume, então você precisa combinar os clipes um de cada vez."
+    },
     "rev:audacity:note:noise-reduction": {
       "h": "df9015402b71",
       "t": "Os dois aprendem o ruído a partir de um momento silencioso e depois o removem do restante."

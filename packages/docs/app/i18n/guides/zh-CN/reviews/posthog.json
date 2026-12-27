@@ -356,6 +356,42 @@
       "h": "6c28bd25fb65",
       "t": "Hacker News，2023"
     },
+    "rev:posthog:note:event-charts": {
+      "h": "367b8654bfad",
+      "t": "Amplitude 和 PostHog 都可以按时间绘制事件发生频率，并按某个属性拆分数据。Amplitude 的免费方案最多可保存十个图表。"
+    },
+    "rev:posthog:note:dashboards": {
+      "h": "2fb1bca3bbfa",
+      "t": "Amplitude 和 PostHog 都可以将多个图表放在一个页面上，方便与团队成员分享。在 Amplitude 中，没有账号的人需要通过公开链接查看内容，而公开链接需要 Startups、Growth 或 Enterprise 方案。"
+    },
+    "rev:posthog:note:conversion-funnels": {
+      "h": "381f1548a3c7",
+      "t": "比较转化率前，请先确保步骤顺序和时间范围一致。"
+    },
+    "rev:posthog:note:retention-windows": {
+      "h": "a282f23f707f",
+      "t": "Amplitude 和 PostHog 都有留存图表。"
+    },
+    "rev:posthog:note:export-data": {
+      "h": "9ccff5256072",
+      "t": "Amplitude 和 PostHog 都可以将图表数据导出为 CSV 文件。"
+    },
+    "rev:posthog:note:user-paths": {
+      "h": "b648f4f336ae",
+      "t": "Amplitude 将此功能称为 Journeys。PostHog 的免费方案提供基本路径分析。高级路径功能（例如将相似页面分组）需要付费方案。"
+    },
+    "rev:posthog:note:session-replay": {
+      "h": "896ce8b91572",
+      "t": "在开启录制之前，没有任何应用可以回放访问记录。"
+    },
+    "rev:posthog:note:feature-flags": {
+      "h": "e748f6df5688",
+      "t": "Amplitude 和 PostHog 的免费方案都包含功能标记。"
+    },
+    "rev:posthog:note:replay-masking": {
+      "h": "7f5511f36779",
+      "t": "填写表单前，请分别检查文本字段和其他表单字段。PostHog 和 Amplitude 默认会遮蔽用户在表单中输入的内容，但页面上的其他文字仍可能显示。"
+    },
     "rev:posthog:note:behavioral-cohorts": {
       "h": "6037a0223dde",
       "t": "Amplitude 的免费方案不包含已保存的行为群组。Plus 包含 20 个。"
@@ -363,6 +399,10 @@
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",
       "t": "PostHog 的大部分代码采用 MIT 许可。企业功能则采用单独的专有许可。"
+    },
+    "rev:posthog:note:user-activity": {
+      "h": "065220b7dd90",
+      "t": "两者都会打开某位用户的页面并列出其事件。Amplitude 按会话分组，最新的排在最前面。PostHog 还支持搜索和筛选。"
     },
     "rev:posthog:note:source-code": {
       "h": "47cc073dbfe0",

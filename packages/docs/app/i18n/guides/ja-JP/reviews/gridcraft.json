@@ -588,6 +588,54 @@
       "h": "c129f189b2ed",
       "t": "Hacker News、2025年"
     },
+    "rev:gridcraft:note:print-sheet": {
+      "h": "8e512f16b964",
+      "t": "Excel では、印刷範囲、向き、倍率を選べます。Chrome 版の GridCraft では、選択範囲の印刷、横向き、シートを1ページに収める設定ができました。Agent-Native Desktop では、印刷を押しても何も起きませんでした。"
+    },
+    "rev:gridcraft:note:csv": {
+      "h": "19677e747083",
+      "t": "どちらも CSV ファイルを編集できる列に分けて開きます。GridCraft は区切り文字と文字コードを推測するため、列や文字が正しく表示されているか確認してください。"
+    },
+    "rev:gridcraft:note:tables": {
+      "h": "2d2f7b40f16c",
+      "t": "どちらも合計行を追加できます。GridCraft では、表のすぐ下に直接入力しても、新しい行は表に追加されませんでした。"
+    },
+    "rev:gridcraft:note:split-column": {
+      "h": "17f0d7fe7d2a",
+      "t": "どちらも、フルネームの列を名と姓に一度で分けられます。"
+    },
+    "rev:gridcraft:note:format-cells": {
+      "h": "72685f06b238",
+      "t": "どちらも数値、日付、通貨の表示形式を設定し、セルの色や罫線を変更できます。"
+    },
+    "rev:gridcraft:note:freeze-panes": {
+      "h": "f287a3a38c06",
+      "t": "どちらも、スクロール中に見出し行と先頭列を固定して表示できます。"
+    },
+    "rev:gridcraft:note:several-sheets": {
+      "h": "6849c5b8e55f",
+      "t": "どちらのアプリでも、シートの追加、移動、コピーができます。あるシートの数式から、別のシートの値を参照できます。"
+    },
+    "rev:gridcraft:note:conditional-formatting": {
+      "h": "5a15b99008e0",
+      "t": "どちらも、セルの値が設定したしきい値を超えたときに色を変えられます。"
+    },
+    "rev:gridcraft:note:lookups": {
+      "h": "eb8eb4ed745f",
+      "t": "どちらも、別のリストから商品の価格など、完全一致する値を検索できます。"
+    },
+    "rev:gridcraft:note:conditional-totals": {
+      "h": "00a4839e43dd",
+      "t": "どちらも、複数の条件を使った計算に SUMIFS、COUNTIFS、AVERAGEIFS を利用できます。"
+    },
+    "rev:gridcraft:note:dropdowns": {
+      "h": "114593abde35",
+      "t": "どちらのアプリでも、入力できる値をリストや数値範囲に制限できます。"
+    },
+    "rev:gridcraft:note:named-ranges": {
+      "h": "a5c61d010d00",
+      "t": "どちらのアプリでも、範囲に一度名前を付ければ、数式でその名前を使えます。"
+    },
     "rev:gridcraft:note:excel-macros": {
       "h": "39b48ddb8eeb",
       "t": "GridCraftではExcelのマクロを実行できません。計算ツールを.xlsxとして保存すると、マクロが削除されました。"

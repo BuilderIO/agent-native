@@ -57,8 +57,8 @@
       "t": "Ghosttyはタブ、分割ペイン、検索を備えた無料のターミナルです。日常的なコマンドやチームでの作業で、Warpとどう違うかをご紹介します。"
     },
     "rev:ghostty:v.intro": {
-      "h": "1c9d5f94148f",
-      "t": "Ghosttyは、**すでにシェルの使い方を知っていて**、すぐに使えるターミナルを求める人に向いています。Warpには、コマンド作成やチームメイトとの結果共有を助ける機能がより多くあります。"
+      "h": "082c5656ceaf",
+      "t": "**長いログの中でコマンドが失敗したとき、どうやって見つけて共有しますか？** Warpはコマンドの作成やチームメイトとの結果共有をより手厚くサポートします。"
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -435,6 +435,58 @@
     "rev:ghostty:qa[2][2]": {
       "h": "f0c017bbe9f0",
       "t": "Ghostty 1.4 の新機能"
+    },
+    "rev:ghostty:note:edit-commands": {
+      "h": "8e0e6dd5da67",
+      "t": "Ghostty では、Fish 4.1 以降または Nushell 0.111 以降で通常のクリックをすると、カーソルだけが移動します。他のシェルでは Ghostty のシェル統合によって動作が異なります。"
+    },
+    "rev:ghostty:note:suggestions": {
+      "h": "ec60338f9841",
+      "t": "Warp は入力中にコマンドを提案し、補完します。Ghostty 自体にはこの機能はありませんが、Fish などのシェルを使えば、どちらのターミナルでもコマンドの提案を利用できます。"
+    },
+    "rev:ghostty:note:command-blocks": {
+      "h": "d0d8cc767242",
+      "t": "Warp ではコマンドとその出力が1つのブロックとして扱われ、絞り込みや共有ができます。Ghostty では1つのコマンドの出力を選択できますが、絞り込みや共有ができるブロックはありません。"
+    },
+    "rev:ghostty:note:search-output": {
+      "h": "78ab4ae0d6b5",
+      "t": "Warp では1つのブロック内を検索することもできます。Ghostty には出力を検索する機能が標準で備わっています。"
+    },
+    "rev:ghostty:note:split-panes": {
+      "h": "b7dbcffcf069",
+      "t": "Warp と Ghostty では、ウィンドウを縦にも横にも分割できます。"
+    },
+    "rev:ghostty:note:plain-english": {
+      "h": "fea5cce6cad1",
+      "t": "Warp のエージェントは、自然な英語の依頼をコマンドに変換できます。Ghostty では「Suggest commands」Mod を使うと利用できます。対応しているのは Mac のみです。"
+    },
+    "rev:ghostty:note:command-palette": {
+      "h": "3ad1b03ddf23",
+      "t": "Warp と Ghostty にはコマンドパレットがあります。"
+    },
+    "rev:ghostty:note:finish-alerts": {
+      "h": "5eeb23e31e62",
+      "t": "Ghostty では設定ファイルでこの機能を有効にします。"
+    },
+    "rev:ghostty:note:any-shell": {
+      "h": "7f573da14509",
+      "t": "Warp は bash、zsh、fish、PowerShell を実行できます。それ以外のシェルを使うと、いずれかに切り替わります。Ghostty はそのまま使用中のシェルを開きます。"
+    },
+    "rev:ghostty:note:share-output": {
+      "h": "02c3b4d7b5c5",
+      "t": "Ghostty では、代わりに出力をファイルに保存できます。"
+    },
+    "rev:ghostty:note:hotkey-window": {
+      "h": "408b6d3888cc",
+      "t": "Ghostty ではこれをクイックターミナルと呼びます。ショートカットは自分で設定しますが、GNOME または X11 を使う Linux では動作しません。Warp のクイックターミナルにも、一部の Linux デスクトップで制限があります。"
+    },
+    "rev:ghostty:note:windows": {
+      "h": "7ba61c4b8c8a",
+      "t": "Ghostty の開発元は、Windows 版の提供計画を取りやめました。"
+    },
+    "rev:ghostty:note:mac-linux": {
+      "h": "55a7ede4e62e",
+      "t": "Warp と Ghostty には、Mac 版と Linux 版があります。"
     },
     "orig:warp:plans": {
       "h": "3780f1b84c94",

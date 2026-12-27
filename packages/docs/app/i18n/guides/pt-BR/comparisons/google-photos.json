@@ -49,34 +49,42 @@
       "t": "**Sua biblioteca depende de uma conta só.** Se você perder o acesso à sua conta do Google, vai querer uma cópia das suas fotos que possa abrir sem entrar."
     },
     "alt:google-photos:orig.rev.q[0].text": {
-      "h": "eb38345999ad",
-      "t": "...no google photos eu consigo rolar de volta até 2007, quando minha coleção de fotos digitais começou (eu fiz upload manual de tudo que tinha), e é como se todas aquelas fotos estivessem locais no meu dispositivo."
+      "h": "1277ecd302b4",
+      "t": "Sincronizo minhas fotos com o Apple Photos e o Google Photos há anos. O Google tem uma busca melhor, mas cada um tem seus pontos fortes."
     },
     "alt:google-photos:orig.rev.q[0].source": {
+      "h": "d0e8975662cc",
+      "t": "Mac Power Users, 2023"
+    },
+    "alt:google-photos:orig.rev.q[1].text": {
+      "h": "eb38345999ad",
+      "t": "…no Google Photos, posso voltar até 2007, quando comecei minha coleção de fotos digitais (enviei manualmente tudo o que tinha), e é como se todas essas fotos estivessem armazenadas localmente no meu dispositivo."
+    },
+    "alt:google-photos:orig.rev.q[1].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
-    "alt:google-photos:orig.rev.q[1].text": {
+    "alt:google-photos:orig.rev.q[2].text": {
       "h": "8f86588b0442",
-      "t": "Tenho um álbum no Google Photos (compartilhado com alguns familiares próximos) que adiciona automaticamente fotos da minha filha e as sincroniza com os porta-retratos Aura que os avós dela têm. Temos essa configuração há dois anos e funciona muito bem."
+      "t": "Tenho um álbum no Google Photos (compartilhado com alguns familiares próximos) que adiciona automaticamente fotos da minha filha e as sincroniza com os porta-retratos Aura dos avós dela. Usamos essa configuração há dois anos e funciona muito bem."
     },
-    "alt:google-photos:orig.rev.q[1].source": {
+    "alt:google-photos:orig.rev.q[2].source": {
       "h": "1a76160646cb",
       "t": "Hacker News, 2024"
     },
-    "alt:google-photos:orig.rev.q[2].text": {
+    "alt:google-photos:orig.rev.q[3].text": {
       "h": "1c4974099ff5",
-      "t": "Tenho tentado tirar minhas fotos do Google Photos para fazer backup em outro lugar, mas o takeout perde algo como 20%-30% delas."
+      "t": "Estou tentando tirar minhas fotos do Google Photos para fazer backup em outro lugar, mas o Takeout deixa de fora cerca de 20% a 30% delas."
     },
-    "alt:google-photos:orig.rev.q[2].source": {
+    "alt:google-photos:orig.rev.q[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
-    "alt:google-photos:orig.rev.q[3].text": {
+    "alt:google-photos:orig.rev.q[4].text": {
       "h": "b54d4819cb22",
-      "t": "Odeio como o Google Photos parece não ter mais a capacidade de sincronizar automaticamente com seu computador."
+      "t": "Odeio que o Google Photos pareça não ter mais a opção de sincronizar automaticamente com o computador."
     },
-    "alt:google-photos:orig.rev.q[3].source": {
+    "alt:google-photos:orig.rev.q[4].source": {
       "h": "6c28bd25fb65",
       "t": "Hacker News, 2023"
     },
@@ -89,8 +97,8 @@
       "t": "Se eu apagar uma foto do meu celular, ela ainda fica no Google Photos?"
     },
     "alt:google-photos:orig.rev.qa[0].a": {
-      "h": "f2c6d5c703d1",
-      "t": "Para liberar espaço no celular e manter as imagens na sua conta, o Google recomenda “Liberar espaço neste dispositivo”. Confira primeiro se o backup terminou. Apagar uma imagem no app Google Photos pode removê-la dos dois lugares."
+      "h": "53a5b7829bf5",
+      "t": "**Use “Liberar espaço neste dispositivo” depois de conferir se o backup terminou.** Excluir uma foto dentro do Google Photos pode removê-la tanto do celular quanto da sua conta."
     },
     "alt:google-photos:orig.rev.qa[0].sources[0]": {
       "h": "a79c369b995f",
@@ -105,8 +113,8 @@
       "t": "O Google vai apagar minhas fotos se eu parar de pagar pelo armazenamento?"
     },
     "alt:google-photos:orig.rev.qa[1].a": {
-      "h": "d29cf824dd87",
-      "t": "Se você ultrapassar os 15 GB grátis, as novas fotos deixam de ser salvas em backup. Depois de dois anos acima do limite, o Google pode remover arquivos existentes e diz que avisará com pelo menos três meses de antecedência."
+      "h": "e13cb54e1b78",
+      "t": "**O backup de novas fotos para quando você ultrapassa 15 GB.** Depois de dois anos acima do limite, o Google pode remover arquivos existentes e diz que avisará com pelo menos três meses de antecedência."
     },
     "alt:google-photos:orig.rev.qa[1].sources[0]": {
       "h": "4bd2d4396d3a",
@@ -117,8 +125,8 @@
       "t": "Posso baixar tudo do Google Photos de uma vez?"
     },
     "alt:google-photos:orig.rev.qa[2].a": {
-      "h": "06a2c3ed43bc",
-      "t": "Selecione Google Fotos no Google Takeout para solicitar a biblioteca inteira. Uma pessoa recuperou tudo, mas outra relatou que faltavam fotos."
+      "h": "0d71c2cabc00",
+      "t": "**Use o Google Takeout e confira os totais depois.** Uma pessoa recuperou tudo, enquanto outra relatou que faltavam fotos."
     },
     "alt:google-photos:orig.rev.qa[2].sources[0]": {
       "h": "aafc93253ae5",
@@ -201,8 +209,8 @@
       "t": "Posso compartilhar uma foto com alguém que não tem conta no Ente?"
     },
     "alt:google-photos:app:ente.rev.qa[0].a": {
-      "h": "dabe4cff61a9",
-      "t": "Sim, qualquer pessoa com o link pode abri-lo no navegador sem instalar um aplicativo ou fazer login. Você pode proteger o link com uma senha e definir uma data de expiração."
+      "h": "4b91fd682510",
+      "t": "**Sim, qualquer pessoa com o link pode ver o conteúdo no navegador sem entrar na conta.** Você pode adicionar uma senha e uma data de validade."
     },
     "alt:google-photos:app:ente.rev.qa[0].sources[0]": {
       "h": "76006d8657c9",
@@ -213,8 +221,8 @@
       "t": "Posso pesquisar no Ente por descrição em um navegador web?"
     },
     "alt:google-photos:app:ente.rev.qa[1].a": {
-      "h": "5b0e27311212",
-      "t": "Não. A pesquisa mágica por descrição e os grupos de rostos rodam nos apps para celular e desktop, não no app web hospedado. Os dois ficam desligados até você ativá-los nas configurações do app e deixar que terminem de percorrer suas fotos no dispositivo."
+      "h": "e76745f4a349",
+      "t": "**Não.** A busca mágica e os grupos por rosto funcionam nos aplicativos para celular e desktop, não no aplicativo web hospedado, depois que você os ativa nas configurações e a indexação termina."
     },
     "alt:google-photos:app:ente.rev.qa[1].sources[0]": {
       "h": "e5cf5f32873f",
@@ -229,8 +237,8 @@
       "t": "Quem vê o que eu pesquiso, ou meus grupos de rostos?"
     },
     "alt:google-photos:app:ente.rev.qa[2].a": {
-      "h": "cf69b7d6e459",
-      "t": "A busca Magic e o reconhecimento facial são executados localmente depois que você os ativa no celular ou computador e o aplicativo termina de processar suas fotos. O Ente diz que suas fotos e termos de busca nunca saem do dispositivo sem criptografia."
+      "h": "18db52de5058",
+      "t": "**A busca mágica e o reconhecimento facial são executados localmente no seu dispositivo.** A Ente diz que suas fotos e termos de busca nunca saem do dispositivo sem criptografia."
     },
     "alt:google-photos:app:ente.rev.qa[2].sources[0]": {
       "h": "e5cf5f32873f",
@@ -245,8 +253,8 @@
       "t": "Posso mover minha biblioteca do Google Photos para o Ente Photos?"
     },
     "alt:google-photos:app:ente.rev.qa[3].a": {
-      "h": "589136652185",
-      "t": "Use o aplicativo para desktop ou o site do Ente, pois os aplicativos para celular não conseguem importar o Takeout. Descompacte todas as partes em uma única pasta, mantendo as subpastas intactas para que cada foto continue junto do arquivo com seus detalhes."
+      "h": "32cfd1103496",
+      "t": "**Use o aplicativo para desktop ou o site da Ente**, porque os aplicativos para celular não importam o Takeout. Descompacte todas as partes em uma única pasta, mantendo as subpastas, para que cada foto fique ao lado do arquivo de detalhes correspondente."
     },
     "alt:google-photos:app:ente.rev.qa[3].sources[0]": {
       "h": "75445a775127",
@@ -341,8 +349,8 @@
       "t": "Posso mover minha biblioteca do Google Photos para o Immich?"
     },
     "alt:google-photos:app:immich.rev.qa[0].a": {
-      "h": "86f0a77fd67b",
-      "t": "O Immich recomenda uma ferramenta separada chamada immich-go para downloads do Google Takeout. Ela roda pela linha de comando e pode ler os arquivos extras que o Google coloca ao lado das fotos."
+      "h": "d689a7f921f8",
+      "t": "**Use o immich-go para os downloads do Google Takeout.** Ele é executado pela linha de comando e lê os arquivos de detalhes adicionais que o Google coloca ao lado das fotos."
     },
     "alt:google-photos:app:immich.rev.qa[0].sources[0]": {
       "h": "aeaefd20ea67",
@@ -353,8 +361,8 @@
       "t": "Preciso de um computador caro para o Immich?"
     },
     "alt:google-photos:app:immich.rev.qa[1].a": {
-      "h": "0b9ecfee8dd1",
-      "t": "Os desenvolvedores recomendam 8 GB e pedem pelo menos 6 GB, embora 4 GB possam funcionar se você desativar recursos como o reconhecimento facial. Reserve espaço também para um backup."
+      "h": "3665dd161ce1",
+      "t": "**O Immich recomenda 8 GB de memória e pede pelo menos 6 GB**, embora 4 GB possam funcionar se você desativar recursos como o reconhecimento facial. Reserve espaço também para um backup."
     },
     "alt:google-photos:app:immich.rev.qa[1].sources[0]": {
       "h": "b1ceb1d77bab",
@@ -365,8 +373,8 @@
       "t": "A versão do Agent-Native do Immich faz backup do meu celular?"
     },
     "alt:google-photos:app:immich.rev.qa[2].a": {
-      "h": "51bf5d4e3afb",
-      "t": "Não testamos o backup do celular nem os álbuns compartilhados na versão Agent-Native. Ela funciona em um único computador e não está configurada para aceitar conexões do seu celular."
+      "h": "ad354baaadb3",
+      "t": "**Não, ele funciona em um computador e não foi configurado para conexões com celulares.** Não testamos o backup do celular nem os álbuns compartilhados na versão Agent-Native."
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
       "h": "5d96070bf410",
@@ -385,8 +393,8 @@
       "t": "Você consegue levar sua biblioteca do Google Photos junto?"
     },
     "alt:google-photos:compat.body": {
-      "h": "4103aa34ea19",
-      "t": "O Ente é a opção mais simples, pois o aplicativo para desktop ou o site importa diretamente um download do Takeout. O Immich precisa de uma ferramenta de linha de comando separada, adequada para quem já se sente à vontade para executar um servidor."
+      "h": "dc5cb57e7ef7",
+      "t": "**A Ente é a opção mais fácil para migrar**, pois o aplicativo para desktop ou o site importa diretamente um download do Takeout. O Immich precisa de uma ferramenta separada de linha de comando, adequada para quem já se sente à vontade para executar um servidor."
     },
     "alt:google-photos:compat.evidence": {
       "h": "589bd0d31ed8",
@@ -433,8 +441,8 @@
       "t": "O desktop exporta álbuns como pastas"
     },
     "alt:google-photos:compat.table.row[1].c[2]": {
-      "h": "86c2bff66b6d",
-      "t": "Cada foto precisa do arquivo de detalhes que o Google fez para ela ao lado dela. O app web não pode exportar álbuns."
+      "h": "8c3dc772626b",
+      "t": "Cada foto precisa ficar ao lado do arquivo de detalhes que o Google criou para ela. **O aplicativo web não consegue exportar álbuns.**"
     },
     "alt:google-photos:cred[0].text": {
       "h": "351cb7e54b99",
@@ -481,8 +489,8 @@
       "t": "**A pesquisa por rosto ou assunto depende do aplicativo que você instalar.** A versão do Immich usada aqui desativa a pesquisa por rosto e permite pesquisas como “carro vermelho”.\n\nO Ente Photos oferece os dois recursos nos aplicativos para celular e desktop depois que você ativa o reconhecimento. O Google Photos não oferece agrupamento por rosto em todas as regiões."
     },
     "cmp:google-photos:takeaway": {
-      "h": "cbf76ece46f2",
-      "t": "**Continue usando o Google Photos para fazer backups automáticos das fotos da família** se você não se importar em pagar pelo armazenamento e quiser que outra pessoa cuide do serviço.\n\nEscolha o Ente Photos para ter backups criptografados sem administrar um servidor. O plano hospedado começa com 10 GB grátis, e você pode migrar para seu próprio servidor depois.\n\nEscolha o Immich para guardar uma grande biblioteca de fotos e vídeos nos seus próprios discos. Planeje manter uma segunda cópia em outro lugar desde o primeiro dia.\n\nOs dois aplicativos completos oferecem cronologias, álbuns e grupos de rostos conhecidos. Use sua opção junto com o Google Photos por alguns meses antes de decidir."
+      "h": "d2bdb1aeb45c",
+      "t": "**Continue usando o Google Photos para backups automáticos da família** se você se sente bem em pagar pelo armazenamento e quer deixar a manutenção por conta de outra pessoa.\n\n**Escolha o Ente Photos para fazer backups criptografados sem administrar um servidor.** O plano hospedado começa com 10 GB gratuitos, e depois você pode migrar para seu próprio servidor.\n\n**Escolha o Immich para armazenar uma biblioteca grande em suas próprias unidades.** Planeje ter uma segunda cópia em outro lugar desde o primeiro dia.\n\nOs dois aplicativos completos oferecem cronologia, álbuns e grupos por rosto familiares. Use a opção escolhida junto com o Google Photos por alguns meses antes de decidir."
     },
     "cmp:google-photos:method": {
       "h": "d6f027bd6f41",
@@ -621,8 +629,8 @@
       "t": "O Immich é mesmo gratuito?"
     },
     "cmp:google-photos:qa[0][1]": {
-      "h": "280443ed4d16",
-      "t": "Sim. Cada recurso funciona sem pagar. Você fornece o computador, os discos e a eletricidade."
+      "h": "b3db5bd89758",
+      "t": "**Sim, todos os recursos funcionam sem pagar.** Você fornece o computador, as unidades e a eletricidade."
     },
     "cmp:google-photos:qa[0][2]": {
       "h": "5d8676d8b9c9",
@@ -633,8 +641,8 @@
       "t": "Posso usar o Immich no meu iPhone e no Android do meu parceiro?"
     },
     "cmp:google-photos:qa[1][1]": {
-      "h": "146310dcab8e",
-      "t": "Sim, com a versão completa em um servidor acessível pelos dois celulares. A versão instalada pelo Get aceita conexões apenas do mesmo computador."
+      "h": "ba30ba1dbb19",
+      "t": "**Sim, com a versão completa em um servidor que os dois celulares possam acessar.** A versão instalada pelo Get aceita conexões somente do mesmo computador."
     },
     "cmp:google-photos:qa[1][2]": {
       "h": "f5abf10f7f5a",
@@ -645,8 +653,8 @@
       "t": "O que acontece se meu computador do Immich morrer?"
     },
     "cmp:google-photos:qa[2][1]": {
-      "h": "93cf3e28f982",
-      "t": "Você perde tudo que existe só lá. Mantenha uma cópia em outro disco e uma longe de casa, e faça backup do banco de dados do Immich junto com as fotos."
+      "h": "f042330175f9",
+      "t": "**Você perde tudo o que existir somente lá.** Mantenha uma cópia em outra unidade e outra fora de casa, e faça backup do banco de dados do Immich junto com as fotos."
     },
     "cmp:google-photos:qa[2][2]": {
       "h": "ed7095d2d3dd",
@@ -657,8 +665,8 @@
       "t": "O Immich funciona quando estou fora de casa?"
     },
     "cmp:google-photos:qa[3][1]": {
-      "h": "05f64c96d59c",
-      "t": "Sim, depois que você configura um jeito seguro de entrar. Se seu servidor só está disponível na sua rede doméstica, fotos novas podem esperar até você se reconectar. Uma conexão privada como o Tailscale permite alcançar ele enquanto você está fora."
+      "h": "d0e7aa66f5f1",
+      "t": "**Sim, depois de configurar o acesso remoto, por exemplo com Tailscale.** Se o servidor estiver apenas na sua rede doméstica, as fotos novas aguardam até que você se reconecte."
     },
     "cmp:google-photos:qa[3][2]": {
       "h": "0be77e0d3a5c",
@@ -669,8 +677,8 @@
       "t": "Posso rodar o Immich no meu Mac?"
     },
     "cmp:google-photos:qa[4][1]": {
-      "h": "543ed098f4fd",
-      "t": "Você pode tentá-lo lá. Os criadores do Immich recomendam Linux e oferecem ajuda limitada com Macs. Seu servidor precisa estar rodando quando alguém quer alcançá-lo."
+      "h": "9ecca1065c46",
+      "t": "**Você pode experimentar, embora o Immich recomende Linux** e ofereça ajuda limitada para Macs. Seu servidor precisa permanecer ligado quando alguém quiser acessá-lo."
     },
     "cmp:google-photos:qa[4][2]": {
       "h": "ec0739761dd6",
@@ -681,8 +689,8 @@
       "t": "Preciso do meu próprio servidor para o Ente Photos?"
     },
     "cmp:google-photos:qa[5][1]": {
-      "h": "b0eecdb62db6",
-      "t": "Não. O Ente Photos roda como serviço hospedado com 10 GB gratuitos, e planos maiores são pagos. Você também pode rodar o mesmo servidor no seu próprio computador de graça."
+      "h": "2d7acb40d017",
+      "t": "**Não, a Ente oferece um serviço hospedado com 10 GB gratuitos** e planos pagos acima disso. Você também pode executar o mesmo servidor por conta própria de graça."
     },
     "cmp:google-photos:qa[5][2]": {
       "h": "8d97611f93e8",
@@ -693,8 +701,8 @@
       "t": "O Ente Photos vai fazer backup de um celular novo para mim?"
     },
     "cmp:google-photos:qa[6][1]": {
-      "h": "6e88c4d5e530",
-      "t": "No dia a dia, sim, depois que o backup é ativado: fotos novas em álbuns selecionados são enviadas em segundo plano em qualidade original. O Ente diz que a sincronização em segundo plano não é consistente no momento no iOS e em alguns celulares Android, e um primeiro backup grande no iPhone pode precisar de o app ficar aberto no modo Backup."
+      "h": "c84c0f24fa60",
+      "t": "**Sim, embora a sincronização em segundo plano possa ser irregular no iOS e em alguns celulares Android.** A Ente diz que um primeiro backup grande no iPhone pode exigir que o aplicativo fique aberto no modo Backup."
     },
     "cmp:google-photos:qa[6][2]": {
       "h": "c3e9019665a4",

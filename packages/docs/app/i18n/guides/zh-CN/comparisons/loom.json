@@ -13,8 +13,8 @@
       "t": "Loom 可以录制屏幕和摄像头，**存储视频并生成可发送的链接**。"
     },
     "alt:loom:orig.rev.intro": {
-      "h": "431e5deacf97",
-      "t": "Loom 可以让您通过屏幕录制向他人讲解一项改动。对方可以在方便的时候观看，并在想要评论的具体时刻留下评论。"
+      "h": "b56c02939a35",
+      "t": "Loom 可以让您通过屏幕向别人讲解改动。**停止录制后发送链接**，对方可以在对应的时间点发表评论。"
     },
     "alt:loom:orig.rev.good[0]": {
       "h": "4a708fb22bf9",
@@ -85,16 +85,16 @@
       "t": "Cap 的编辑器，正在录制某个市场的网站页面，左侧为工具，右侧为样式设置，下方为时间轴"
     },
     "alt:loom:app:cap.rev.intro": {
-      "h": "634275d9b14d",
-      "t": "每次录制时，Cap 都会让您选择模式。Studio Mode 会在您导出或分享前将视频保存在电脑上；Instant Mode 则会边录边上传，因此停止录制后链接就可以分享。"
+      "h": "f375e5824223",
+      "t": "**每次录制时，Cap 都会让您选择模式。**Studio Mode 会将视频保存在电脑上，直到您导出或分享；Instant Mode 会边录边上传，因此停止录制时链接就准备好了。"
     },
     "alt:loom:app:cap.rev.good[0]": {
       "h": "e3effcfd2595",
       "t": "**免费剪辑和整理视频。**免费版 Studio 编辑器提供剪辑、分割、模糊遮罩和填充词清理功能。Cap 表示，本地录制没有时长限制。"
     },
     "alt:loom:app:cap.rev.good[1]": {
-      "h": "07e7e0ef6c07",
-      "t": "**大多数电脑都能运行。**Cap 提供 Mac、Windows 和 Linux 应用，以及可从浏览器录制的 Chrome 扩展程序。我们没有找到可供下载的手机应用。"
+      "h": "332674822363",
+      "t": "**它支持 Mac、Windows、Linux 和 Chrome。**我们没有找到可下载的手机应用。"
     },
     "alt:loom:app:cap.rev.good[2]": {
       "h": "c5b2dd05111a",
@@ -169,8 +169,8 @@
       "t": "Agent-Native Clips 编辑器，时间轴上录制内容的开头和结尾部分显示为灰色"
     },
     "alt:loom:app:clips.rev.intro": {
-      "h": "c37770e99dd7",
-      "t": "Clips 的使用方式与 Loom 很相似：每段录制内容都有专属页面，供他人观看和评论。不同之处在于，您需要自行连接存储空间，因此其文档中没有 25 个视频的限制。"
+      "h": "3b8214dea57b",
+      "t": "**Clips 的使用方式与 Loom 很像**，每段录制都有一个页面，方便观看和评论。因为您连接的是自己的存储空间，所以没有固定的 25 个视频上限。"
     },
     "alt:loom:app:clips.rev.good[0]": {
       "h": "61734300559b",
@@ -188,35 +188,63 @@
       "h": "abfbc5aa4445",
       "t": "**新录制内容默认公开。**任何拥有链接的人都可以观看，除非您或管理员更改设置，因此发送前请先检查。"
     },
+    "alt:loom:app:clips.rev.q[0].text": {
+      "h": "758b2e9efca5",
+      "t": "在 clips.agent-native.com 上，我工作区中的所有片段都无法播放。该工作区使用自带的 S3 存储（workspace S3_* keys）。"
+    },
+    "alt:loom:app:clips.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
     "alt:loom:app:clips.rev.qa[0].q": {
-      "h": "3db9fc98c1c3",
-      "t": "怎么确认自己是否有 Loom 视频的副本？"
+      "h": "67fee0f73d21",
+      "t": "Clips 可以免费剪裁和设置密码吗？谁能看到新录制的视频？"
     },
     "alt:loom:app:clips.rev.qa[0].a": {
-      "h": "5648d83a2b74",
-      "t": "**如果 Clips 编辑器没有显示，视频仍可在 Loom 中播放。**遇到这种情况，请保留 Loom 中的原视频。\n\n我们没有亲自测试过导入。"
+      "h": "699b994f165f",
+      "t": "**开源代码内置剪裁和分享密码功能，没有付费套餐。**新录制内容默认公开，复制链接后即可访问，除非您或管理员更改默认设置。"
     },
     "alt:loom:app:clips.rev.qa[0].sources[0]": {
-      "h": "e78fa5ed74e6",
-      "t": "Clips 如何从 Loom 导入视频"
+      "h": "be754e07453d",
+      "t": "Clips 剪裁操作"
     },
     "alt:loom:app:clips.rev.qa[0].sources[1]": {
+      "h": "ad5a81bebe42",
+      "t": "Clips 密码处理"
+    },
+    "alt:loom:app:clips.rev.qa[0].sources[2]": {
+      "h": "8d1c7f370388",
+      "t": "Clips 录制内容默认可见范围"
+    },
+    "alt:loom:app:clips.rev.qa[1].q": {
+      "h": "3db9fc98c1c3",
+      "t": "怎么确认自己有 Loom 视频的副本？"
+    },
+    "alt:loom:app:clips.rev.qa[1].a": {
+      "h": "5648d83a2b74",
+      "t": "**如果 Clips 编辑器没有显示，视频仍然是从 Loom 播放的。**这种情况下请保留 Loom 中的原始视频。\n\n我们自己没有尝试过导入。"
+    },
+    "alt:loom:app:clips.rev.qa[1].sources[0]": {
+      "h": "e78fa5ed74e6",
+      "t": "Clips 如何从 Loom 导入"
+    },
+    "alt:loom:app:clips.rev.qa[1].sources[1]": {
       "h": "fdd9502d1e3b",
       "t": "Clips 文档"
     },
-    "alt:loom:app:clips.rev.qa[1].q": {
+    "alt:loom:app:clips.rev.qa[2].q": {
       "h": "7669e292fa9a",
-      "t": "可以在自己的服务器上运行 Clips 吗？"
+      "t": "我可以在自己的服务器上运行 Clips 吗？"
     },
-    "alt:loom:app:clips.rev.qa[1].a": {
+    "alt:loom:app:clips.rev.qa[2].a": {
       "h": "0f14d0388d8f",
-      "t": "**可以。**Clips 是开源的。\n\n您需要一台运行它的服务器，以及存储录制内容的位置。"
+      "t": "**可以。**Clips 是开源的。\n\n您需要一台运行 Clips 的服务器，以及一个存放录制内容的位置。"
     },
-    "alt:loom:app:clips.rev.qa[1].sources[0]": {
+    "alt:loom:app:clips.rev.qa[2].sources[0]": {
       "h": "ede4619d81d0",
-      "t": "Agent-Native 许可证"
+      "t": "Agent-Native 的许可证"
     },
-    "alt:loom:app:clips.rev.qa[1].sources[1]": {
+    "alt:loom:app:clips.rev.qa[2].sources[1]": {
       "h": "fdd9502d1e3b",
       "t": "Clips 文档"
     },
@@ -237,8 +265,8 @@
       "t": "Cap 的 Loom 迁移指南"
     },
     "alt:loom:compat.table.takeaway": {
-      "h": "d28d208bb376",
-      "t": "确认副本无误前，请将原视频保留在 Loom 中。"
+      "h": "768d47253ae0",
+      "t": "请保留 Loom 中的原始视频，**直到确认副本无误**。"
     },
     "alt:loom:compat.table.caption": {
       "h": "428a621674e1",
@@ -265,8 +293,8 @@
       "t": "您的电脑或 Cap Cloud"
     },
     "alt:loom:compat.table.row[0].c[2]": {
-      "h": "3958dfab8972",
-      "t": "Cap 列出了 Cap Pro 中的 Loom 导入功能，可用于导入单个视频或批量迁移；它还提醒您，在确认每个视频都已完整导入前，请保留 Loom。免费方案仅供个人使用。"
+      "h": "6a5a7091b28a",
+      "t": "Cap Pro 提供 Loom 导入工具，支持单个视频和批量迁移，并建议您在确认每次导入完成后再删除 Loom 中的内容。**免费套餐仅供个人使用。**"
     },
     "alt:loom:compat.table.row[1].c[0]": {
       "h": "51e3a01219f2",
@@ -300,9 +328,13 @@
       "h": "1955102a41cf",
       "t": "适合制作课程和教程"
     },
+    "cmp:loom:gridIntro": {
+      "h": "547584a3fe39",
+      "t": "**Loom 将存储、手机录制和转录功能整合在一起。**Agent-Native Clips 和 Cap 都提供免费的时间线剪裁功能；不过 Clips 要求您连接自己的存储空间，而 Cap 的免费套餐仅供个人使用。\n\n如果您用手机录制，请继续使用 Loom。两个免费选项都没有可下载的手机屏幕录制器。"
+    },
     "cmp:loom:takeaway": {
-      "h": "d0ccbb5c6060",
-      "t": "如果您想在自己的电脑上录制和编辑，可以试试 Cap。如果您已达到 Loom 的 25 个视频上限，或不想付费剪辑，可以试试 Agent-Native Clips，不过它目前处于测试阶段，您需要自行连接存储空间。\n\n**如果您用手机录制，或希望 Loom 帮您管理视频，请继续使用 Loom。**\n\nCap 免费套餐仅供个人使用，因此工作录制需要使用其付费桌面许可证或 Cap Pro。"
+      "h": "b458d1b696ca",
+      "t": "**如果您想在自己的电脑上录制和编辑，可以试试 Cap。**它的免费套餐仅供个人使用，因此工作录制内容需要付费桌面许可证或 Cap Pro。\n\n**如果您遇到 Loom 的 25 个视频上限，或不想付费剪裁，可以试试 Agent-Native Clips。**它目前仍处于 beta 阶段，而且需要您自行连接存储空间。\n\n**如果您用手机录制，或希望由 Loom 管理视频，请继续使用 Loom。**"
     },
     "cmp:loom:method": {
       "h": "0907d0ff20fa",
@@ -463,6 +495,18 @@
     "cmp:loom:qa[5][2]": {
       "h": "edbd686195c8",
       "t": "Clips 在手机上的录制选项"
+    },
+    "cmp:loom:link[0]": {
+      "h": "5bc89c00fc65",
+      "t": "代码中的 Clips 剪裁操作"
+    },
+    "cmp:loom:link[1]": {
+      "h": "82987e692502",
+      "t": "Clips 分享密码处理"
+    },
+    "cmp:loom:link[2]": {
+      "h": "8d1c7f370388",
+      "t": "Clips 录制内容默认可见范围"
     },
     "gr:alternatives/loom:Agent-Native Clips:Performance.s": {
       "h": "d23e26e34b9e",

@@ -356,6 +356,42 @@
       "h": "6c28bd25fb65",
       "t": "Hacker News، 2023"
     },
+    "rev:posthog:note:event-charts": {
+      "h": "367b8654bfad",
+      "t": "يعرض Amplitude وPostHog مدى تكرار الحدث بمرور الوقت، ويقسّمان النتائج حسب إحدى الخصائص. تتيح الخطة المجانية في Amplitude حفظ ما يصل إلى عشرة مخططات."
+    },
+    "rev:posthog:note:dashboards": {
+      "h": "2fb1bca3bbfa",
+      "t": "يتيح Amplitude وPostHog جمع عدة مخططات في صفحة واحدة يمكنك مشاركتها مع زملائك. في Amplitude، تتطلب الروابط العامة للأشخاص الذين ليس لديهم حساب خطة Startups أو Growth أو Enterprise."
+    },
+    "rev:posthog:note:conversion-funnels": {
+      "h": "381f1548a3c7",
+      "t": "طابق ترتيب الخطوات والفترة الزمنية قبل مقارنة المعدلات."
+    },
+    "rev:posthog:note:retention-windows": {
+      "h": "a282f23f707f",
+      "t": "يتضمن كل من Amplitude وPostHog مخططات للاحتفاظ بالمستخدمين."
+    },
+    "rev:posthog:note:export-data": {
+      "h": "9ccff5256072",
+      "t": "يصدّر Amplitude وPostHog أرقام المخطط كملف CSV."
+    },
+    "rev:posthog:note:user-paths": {
+      "h": "b648f4f336ae",
+      "t": "يسمّي Amplitude هذه الميزة Journeys. تتضمن الخطة المجانية في PostHog مسارات أساسية. أما الميزات المتقدمة للمسارات، مثل تجميع الصفحات المتشابهة، فتتطلب الخطة المدفوعة."
+    },
+    "rev:posthog:note:session-replay": {
+      "h": "896ce8b91572",
+      "t": "لا يمكن لأي تطبيق هنا إعادة تشغيل زيارة حدثت قبل تفعيل التسجيل."
+    },
+    "rev:posthog:note:feature-flags": {
+      "h": "e748f6df5688",
+      "t": "يتضمن Amplitude وPostHog علامات الميزات في خطتيهما المجانيتين."
+    },
+    "rev:posthog:note:replay-masking": {
+      "h": "7f5511f36779",
+      "t": "تحقّق من النص وحقول النماذج كلٌّ على حدة قبل تسجيل نموذج. يخفي كل من PostHog وAmplitude ما يكتبه الأشخاص في النماذج تلقائيًا، بينما قد يظل النص الآخر على الصفحة ظاهرًا."
+    },
     "rev:posthog:note:behavioral-cohorts": {
       "h": "6037a0223dde",
       "t": "لا تتضمن الخطة المجانية من Amplitude شرائح المستخدمين السلوكية المحفوظة. أما Plus فيتضمن 20 منها."
@@ -363,6 +399,10 @@
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",
       "t": "يعرض Amplitude الأخطاء داخل التسجيل ويتيح لك إنشاء رسوم بيانية لها. كما يجمعها PostHog في مشكلات يمكنك إسنادها وحلها."
+    },
+    "rev:posthog:note:user-activity": {
+      "h": "065220b7dd90",
+      "t": "يفتح كلاهما ملف شخص واحد ويعرض أحداثه. يجمع Amplitude الأحداث حسب الجلسة، بدءًا بالأحدث. ويتيح لك PostHog أيضًا البحث فيها وتصفيتها."
     },
     "rev:posthog:note:source-code": {
       "h": "47cc073dbfe0",

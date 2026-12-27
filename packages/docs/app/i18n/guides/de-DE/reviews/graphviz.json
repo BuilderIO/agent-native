@@ -480,6 +480,14 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
     },
+    "rev:graphviz:note:connectors": {
+      "h": "533623bf3985",
+      "t": "In OmniGraffle bleibt die Linie an einer Form befestigt, wenn Sie diese verschieben. In Graphviz Online geben Sie die Verbindungen ein und können die Formen nicht ziehen."
+    },
+    "rev:graphviz:note:arrange": {
+      "h": "de1774bb12ad",
+      "t": "Beide verwenden dieselbe Layout-Engine. In OmniGraffle können Sie das Ergebnis außerdem von Hand anpassen."
+    },
     "rev:graphviz:note:from-text": {
       "h": "eb133029ad0e",
       "t": "Graphviz Online liest DOT. OmniGraffle öffnet DOT-Dateien, versteht aber nur einen Teil der Sprache."

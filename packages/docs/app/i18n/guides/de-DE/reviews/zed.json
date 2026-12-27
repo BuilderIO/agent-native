@@ -53,8 +53,8 @@
       "t": "Zed ist ein kostenloser Open-Source-Code-Editor, der den KI-Agenten Ihrer Wahl ausführt oder ganz ohne Agenten arbeitet. Zum Bearbeiten brauchen Sie kein Konto.\n\nZed hat einen eigenen Erweiterungskatalog. Prüfen Sie daher vor dem Wechsel, ob es die Tools gibt, auf die Sie angewiesen sind."
     },
     "rev:zed:v.intro": {
-      "h": "d99425d38514",
-      "t": "Zed ist ein kostenloser Open-Source-Editor, der auf Geschwindigkeit ausgelegt ist und eigene Debugger sowie die freie Wahl eines KI-Agents bietet. **Kann er die VS-Code- oder Cursor-Einrichtung ersetzen, die Sie bereits aus dem Effeff kennen?**"
+      "h": "28fe74dd5d7c",
+      "t": "**Kann Zed das VS-Code- oder Cursor-Setup ersetzen, das deine Hände schon gewohnt sind?**"
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
@@ -643,6 +643,10 @@
     "rev:zed:note:local-models": {
       "h": "66b741d391db",
       "t": "Beide Editoren können ein Modell nutzen, das über ein Tool wie Ollama auf deinem eigenen Computer läuft."
+    },
+    "rev:zed:note:open-source": {
+      "h": "384c4e9dd500",
+      "t": "Zed ist vollständig Open Source. Der Kern von VS Code ist Open Source, aber die von Microsoft heruntergeladene App enthält zusätzlich proprietäre Bestandteile."
     },
     "rev:zed:note:ai-off": {
       "h": "a76b6c3cf849",

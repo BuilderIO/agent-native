@@ -233,8 +233,8 @@
       "t": "페이지 옆 단락 스타일 창이 열린 두 열 필드 노트 레이아웃을 보여 주는 DesignCraft 0.22.0"
     },
     "alt:indesign:app:designcraft.rev.intro": {
-      "h": "b13bb5510caf",
-      "t": "InDesign을 사용해 봤다면 텍스트 프레임과 단락 스타일이 익숙할 거예요. Get을 선택하면 웹 앱이 설치됩니다. 여기서 IDML을 테스트했지만 .indd 파일은 테스트하지 않았습니다."
+      "h": "7fb1b2c82f2d",
+      "t": "InDesign을 사용해 봤다면 텍스트 프레임과 단락 스타일이 익숙하게 느껴질 거예요. 여기서 사용할 수 있는 버전으로 IDML을 시도했지만, .indd 파일은 열어 보지 않았습니다."
     },
     "alt:indesign:app:designcraft.rev.good[0]": {
       "h": "2402d472be1e",
@@ -273,16 +273,16 @@
       "t": "이미지와 텍스트를 넣으면 앱이 멈추기 시작하고 상자 옮기기는 문자 그대로 불가능합니다."
     },
     "alt:indesign:app:designcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (계산에 포함되지 않음)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:indesign:app:designcraft.rev.q[2].text": {
       "h": "193eb2a031c2",
       "t": "노트북에서는 Debian 13을 실행하고 여전히 FontBase를 글꼴 관리자로 씁니다. 설치한 글꼴을 Craft Design에서는 볼 수 없지만 Vector와 Photo에서는 볼 수 있습니다."
     },
     "alt:indesign:app:designcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (계산에 포함되지 않음)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:indesign:app:designcraft.rev.qa[0].q": {
       "h": "e08619b02065",
@@ -393,8 +393,8 @@
       "t": "자체 .sla 형식만"
     },
     "alt:indesign:compat.table.row[1].c[3]": {
-      "h": "7cbf25292700",
-      "t": "IDML 레이아웃 20개 중 15개는 글꼴이 설치되어 있는데도 잘못된 글꼴을 사용했고, 4개에서는 도형이 빨갛게 바뀌었으며, 1개는 빈 상태로 열렸습니다. 모두 합쳐 19개는 수정이 필요하거나 빈 상태였습니다."
+      "h": "c076e9cc18f1",
+      "t": "IDML 레이아웃 20개 중 **19개는 수정이 필요하거나 빈 상태로 열렸습니다**. 15개는 글꼴이 설치되어 있는데도 다른 글꼴을 사용했고, 4개는 도형이 빨갛게 바뀌었으며, 1개는 빈 상태로 열렸습니다."
     },
     "alt:indesign:cred[0].text": {
       "h": "43bb5e77333d",

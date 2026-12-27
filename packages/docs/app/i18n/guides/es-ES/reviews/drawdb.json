@@ -428,6 +428,110 @@
       "h": "816df8a68d4a",
       "t": "GitHub, 2025"
     },
+    "rev:drawdb:note:type-to-draw": {
+      "h": "60fba2f191f4",
+      "t": "dbdiagram.io explica cómo escribir tablas en DBML. En drawDB, el diagrama se actualiza mientras escribes el mismo texto."
+    },
+    "rev:drawdb:note:relationships": {
+      "h": "58e2e13df84b",
+      "t": "Ambas permiten enlazar dos columnas y mostrar la relación entre las tablas, por ejemplo, cuando un cliente tiene muchos pedidos."
+    },
+    "rev:drawdb:note:mouse": {
+      "h": "008f962e3357",
+      "t": "En ambos editores puedes dibujar enlaces con el ratón. Para añadir una tabla, haz clic en drawDB o escribe la definición en dbdiagram.io."
+    },
+    "rev:drawdb:note:import-sql": {
+      "h": "e585cede3a07",
+      "t": "Ambos editores convierten en un diagrama las instrucciones SQL que crean tablas."
+    },
+    "rev:drawdb:note:import-database": {
+      "h": "9ec7f45bd584",
+      "t": "dbdiagram.io se conecta mediante su extensión de VS Code. drawDB te da una consulta para que la ejecutes tú y pegues el resultado."
+    },
+    "rev:drawdb:note:export-sql": {
+      "h": "0b85ac241d94",
+      "t": "Los planes gratuitos de dbdiagram.io y drawDB incluyen la exportación a SQL. El código de exportación de PostgreSQL de drawDB escribe claves externas para los enlaces entre tablas."
+    },
+    "rev:drawdb:note:export-image": {
+      "h": "169def4a045d",
+      "t": "Los planes gratuitos de dbdiagram.io y drawDB incluyen la exportación a PNG, SVG y PDF."
+    },
+    "rev:drawdb:note:auto-arrange": {
+      "h": "a930e0d3b124",
+      "t": "drawDB puede organizar las tablas enlazadas en capas. En dbdiagram.io, la opción Left-right reorganizó un diagrama de cuatro tablas sin iniciar sesión. No probamos diagramas más grandes."
+    },
+    "rev:drawdb:note:groups": {
+      "h": "d6a403a6595b",
+      "t": "dbdiagram.io requiere Personal Pro para crear grupos. En drawDB son gratis y se llaman áreas temáticas."
+    },
+    "rev:drawdb:note:notes": {
+      "h": "caaf45c88c4c",
+      "t": "dbdiagram.io requiere Personal Pro para añadir notas adhesivas. En drawDB son gratis."
+    },
+    "rev:drawdb:note:colors": {
+      "h": "1e4e80e1177f",
+      "t": "dbdiagram.io requiere Personal Pro para cambiar el color de las tablas. En drawDB es gratis."
+    },
+    "rev:drawdb:note:sql-views": {
+      "h": "42a85df76974",
+      "t": "Se trata de una vista guardada en la propia base de datos. Hay una solicitud abierta para añadirla al formato de texto de dbdiagram.io. drawDB crea una a partir de uniones y columnas."
+    },
+    "rev:drawdb:note:sample-data": {
+      "h": "7cec11878275",
+      "t": "dbdiagram.io puede mostrar filas de ejemplo y convertirlas en SQL. drawDB solo sirve para diseñar las tablas."
+    },
+    "rev:drawdb:note:migrations": {
+      "h": "559515880d33",
+      "t": "drawDB escribe el SQL que actualiza una base de datos de una versión guardada a la siguiente. Muestra las versiones guardadas en el plan de pago Solo Pro. El formato de texto de dbdiagram.io no incluye SQL de migración."
+    },
+    "rev:drawdb:note:history": {
+      "h": "3d586eb88333",
+      "t": "El historial de versiones requiere Solo Pro en drawDB o Personal Pro en dbdiagram.io."
+    },
+    "rev:drawdb:note:live-editing": {
+      "h": "624783eb01c6",
+      "t": "Cada editor necesita una licencia Team Pro en drawDB. En dbdiagram.io, una persona suscrita a Personal Pro puede invitar hasta a cuatro editores invitados a un diagrama."
+    },
+    "rev:drawdb:note:export-mermaid": {
+      "h": "ef485d75e28e",
+      "t": "El código de exportación de drawDB incluye Mermaid. dbdiagram.io ofrece SQL, PDF, PNG y SVG."
+    },
+    "rev:drawdb:note:password": {
+      "h": "562a640aedb3",
+      "t": "dbdiagram.io requiere Personal Pro. Team Pro de drawDB permite decidir quién puede abrir cada diagrama, pero sus planes no incluyen contraseñas."
+    },
+    "rev:drawdb:note:embed": {
+      "h": "1fe1ba68e488",
+      "t": "Puedes configurarlo en la ventana Share de drawDB, que publica una copia de tu diagrama en línea. La página de precios incluye la opción de compartir en Solo Pro, aunque el editor gratuito también la ofrece."
+    },
+    "rev:drawdb:note:docs-site": {
+      "h": "78f54c808fc2",
+      "t": "El sitio asociado a dbdiagram.io, dbdocs, publica páginas a partir del mismo texto. drawDB exporta un archivo Markdown para que lo alojes tú."
+    },
+    "rev:drawdb:note:vs-code": {
+      "h": "893327d6a844",
+      "t": "La extensión de dbdiagram.io muestra el diagrama actualizado junto a tu archivo. drawDB no tiene extensión para VS Code."
+    },
+    "rev:drawdb:note:command-line": {
+      "h": "62154dc7e5c1",
+      "t": "La herramienta de dbdiagram.io mantiene sincronizado un diagrama con un archivo de tu proyecto. Hay una solicitud abierta para añadirla a drawDB."
+    },
+    "rev:drawdb:note:ai-chat": {
+      "h": "dd4819f1c1a5",
+      "t": "Para diseñar una base de datos mediante chat necesitas Solo Pro en drawDB o Personal Pro en dbdiagram.io."
+    },
+    "rev:drawdb:note:coding-agents": {
+      "h": "658aa73c2ee5",
+      "t": "Un agente puede editar gratis tu archivo de dbdiagram.io y actualizar el diagrama. La conexión de pago de drawDB permite que un agente lea tus diagramas, pero no que los modifique."
+    },
+    "rev:drawdb:note:self-host": {
+      "h": "94c4d4977a68",
+      "t": "Puedes ejecutar drawDB en tu propio servidor con Docker, sin sus funciones de pago. No pudimos verificar en la documentación si dbdiagram.io ofrece alojamiento propio."
+    },
+    "rev:drawdb:note:no-account": {
+      "h": "6a95c0482f3f",
+      "t": "Un usuario de dbdiagram.io comenta que tuvo que iniciar sesión para exportar. drawDB guardó un PNG sin necesidad de cuenta."
+    },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",
       "t": "dbdiagram.io es **gratis para diez diagramas**, con un editor, diagramas privados y tantos espectadores como quiera.\n\nCon pago anual, Personal Pro cuesta $8 al mes. Incluye diagramas ilimitados, historial de versiones, enlaces protegidos con contraseña y edición con algunas personas más.\n\nTeam cuesta $75 al mes para tres editores con facturación anual. Estudiantes, docentes e investigadores pueden obtener Personal Pro gratis durante un año.\n\nPrecios comprobados en diciembre de 2026."

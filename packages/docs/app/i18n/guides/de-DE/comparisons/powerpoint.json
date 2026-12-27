@@ -149,8 +149,8 @@
       "t": "**Die Show selbst ist der Schwachpunkt.** Personen haben von einem Video berichtet, das nicht startet, einer Leertaste, die aufhört, die Folien weiterzuschalten, und privaten Notizen, die auf einem geteilten Bildschirm sichtbar sind. Probieren Sie auf dem Computer, von dem aus Sie präsentieren werden."
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "1b61a6ff4c4e",
-      "t": "**Rechnen Sie damit, manche Folien zu korrigieren.** Als veröffentlichte Decks in der Web-Edition fehlschlugen, waren die üblichen Fehler Text, der in eine zusätzliche Zeile umbrach, und Symbole, die als leere Kästen erschienen."
+      "h": "f6df8749bc15",
+      "t": "**Prüfen Sie Überschriften und Symbole vor dem Präsentieren.** Im Webeditor von DeckCraft rutschte ein Teil des Textes in eine zusätzliche Zeile, und manche Symbole erschienen als leere Kästchen."
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -453,8 +453,8 @@
       "t": "Öffnet sich, mit Verlusten"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "1599a3a40123",
-      "t": "In DeckCrafts Web-Version 0.20.0 sahen 12 von 19 Präsentationen auf den von uns geprüften Folien richtig aus. Zurück in PowerPoint blieben alle 19 mit unseren Änderungen erhalten, und 18 sahen richtig aus. Bei alten .ppt-Dateien **gehen Animationen, Ton und Video verloren** in DeckCraft."
+      "h": "aa595b4ffd0f",
+      "t": "Im Webeditor von DeckCraft sahen 12 von 19 Präsentationen auf den geprüften Folien richtig aus. Zurück in PowerPoint enthielten alle 19 unsere Änderung, und 18 sahen richtig aus. Bei alten .ppt-Dateien **gehen Animationen, Ton und Video verloren** in DeckCraft."
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

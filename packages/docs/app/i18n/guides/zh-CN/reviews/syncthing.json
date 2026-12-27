@@ -53,8 +53,8 @@
       "t": "Syncthing 可以免费在你自己的设备之间同步文件夹。两台设备需要同时联网，而且它没有 Dropbox 那种可以发给客户的链接。"
     },
     "rev:syncthing:v.intro": {
-      "h": "6ea9b798ffe8",
-      "t": "**如果你主要用 Dropbox 在自己的电脑之间传文件，Syncthing 会很适合你。**如果客户需要通过浏览器打开链接，或者你想在电脑关机时也能访问文件，请继续使用 Dropbox。"
+      "h": "1b65cbd99867",
+      "t": "**离开 Dropbox 后，电脑关机时你还能访问自己的文件吗？** 如果客户需要直接在浏览器里打开链接，还是继续用 Dropbox 吧。"
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -431,6 +431,30 @@
     "rev:syncthing:rep:fb[0].q[3].source": {
       "h": "6c28bd25fb65",
       "t": "Hacker News，2023"
+    },
+    "rev:syncthing:note:earlier-versions-and-deleted-files": {
+      "h": "152a221262d5",
+      "t": "Dropbox：Basic 方案保留 30 天。Syncthing：您需要开启此功能，它只会保存来自其他设备的更改。"
+    },
+    "rev:syncthing:note:share-without-letting-others-make-changes": {
+      "h": "749095de3b43",
+      "t": "Dropbox：文件夹链接可以设为只读，供查看和下载。Syncthing：将文件夹设为 Send Only，以免配对设备的更改进入您的副本。"
+    },
+    "rev:syncthing:note:choose-what-each-computer-keeps": {
+      "h": "ab2bbb07a970",
+      "t": "Syncthing：通过规则列表设置。"
+    },
+    "rev:syncthing:note:iphone-and-ipad-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing：由其他开发者制作。"
+    },
+    "rev:syncthing:note:android-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing：由其他开发者制作。"
+    },
+    "rev:syncthing:note:straight-across-your-home-or-office-network": {
+      "h": "9e2ed45cedcc",
+      "t": "Dropbox：Dropbox 推荐的 Mac 版本中没有此功能。Syncthing：电脑之间直接同步。"
     },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",

@@ -320,6 +320,50 @@
       "h": "d0d0e2d04a04",
       "t": "Incidencia de GitHub, 26 de septiembre de 2026"
     },
+    "rev:clips:note:trim": {
+      "h": "6503883fbe13",
+      "t": "Loom requiere el plan Business. Clips permite recortar en una línea de tiempo gratis."
+    },
+    "rev:clips:note:transcripts": {
+      "h": "4718234c6e5f",
+      "t": "Loom genera transcripciones con todos sus planes. Clips primero intenta transcribir en tu dispositivo. Si no funciona, puede usar créditos de IA."
+    },
+    "rev:clips:note:ai": {
+      "h": "f049e4e53768",
+      "t": "Los resúmenes y capítulos de Loom requieren el plan Business + AI. En Clips usan créditos de IA, y Builder.io incluye algunos gratis."
+    },
+    "rev:clips:note:download": {
+      "h": "f9f0f085d651",
+      "t": "El plan Starter gratuito de Loom no permite descargar vídeos. Clips crea el MP4 en tu navegador, que puede quedarse sin memoria si el vídeo editado dura más de diez minutos."
+    },
+    "rev:clips:note:join": {
+      "h": "b07162ed82c6",
+      "t": "Loom requiere el plan Business. Clips une grabaciones en un solo vídeo de hasta 2 GB, aunque no lo hemos probado con grabaciones largas."
+    },
+    "rev:clips:note:cleanup": {
+      "h": "c7adcd54b4c7",
+      "t": "Loom requiere el plan Business + AI. En Clips lo hace un asistente de IA, así que necesitas una cuenta de IA."
+    },
+    "rev:clips:note:hide": {
+      "h": "cd39e9577639",
+      "t": "Con un plan de pago, Loom puede difuminar partes de una página web antes de grabar, pero solo con su extensión de Chrome. En Clips dibujas un recuadro después de grabar, pero no se oculta nada hasta que eliges Burn in, que elimina el original de forma permanente. Revisa el vídeo entero antes de compartirlo."
+    },
+    "rev:clips:note:password": {
+      "h": "c52a2b06e9a0",
+      "t": "Loom requiere un plan de pago. En Clips puedes añadir uno al compartir."
+    },
+    "rev:clips:note:storage": {
+      "h": "186e88017023",
+      "t": "Loom guarda tus vídeos. En Clips conectas Builder.io, que tiene un plan gratuito, o tu propio almacenamiento."
+    },
+    "rev:clips:note:logs": {
+      "h": "d331ac432c73",
+      "t": "Loom requiere el plan Business + AI o Enterprise y su extensión de Chrome. Clips requiere su extensión gratuita de Chrome."
+    },
+    "rev:clips:note:phone": {
+      "h": "817cc209eef2",
+      "t": "Loom tiene apps para iPhone y Android. No encontramos ninguna app de Clips para instalar en el teléfono."
+    },
     "rev:clips:note:length": {
       "h": "3351c9a2d0f5",
       "t": "El plan gratuito de Loom permite 25 vídeos de hasta cinco minutos cada uno. Clips te permite grabar durante más tiempo y, con el almacenamiento conectado, no encontramos ningún límite de 25 vídeos. No hemos probado una grabación larga."

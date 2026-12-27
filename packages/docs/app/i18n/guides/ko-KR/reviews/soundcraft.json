@@ -340,6 +340,22 @@
       "h": "375e5c73ef13",
       "t": "SoundCraft 모드"
     },
+    "rev:soundcraft:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "두 앱 모두 녹음의 일부를 자르고, 다듬고, 이동할 수 있습니다."
+    },
+    "rev:soundcraft:note:fades": {
+      "h": "0327f07d2270",
+      "t": "두 앱 모두 클립의 시작과 끝에서 페이드 인과 페이드 아웃을 적용하고, 맞닿은 두 클립을 크로스페이드할 수 있습니다. SoundCraft에서는 클립 모서리에서 다섯 가지 모양으로 페이드를 그릴 수 있습니다."
+    },
+    "rev:soundcraft:note:loudness": {
+      "h": "2c96cf0996d6",
+      "t": "Audition은 여러 클립의 음량을 한 번에 맞춥니다. SoundCraft에서는 Normalize를 한 번 적용해 두 클립의 눈에 보이는 최대 음량을 같게 만들었습니다."
+    },
+    "rev:soundcraft:note:recording": {
+      "h": "7d6b6cfc5304",
+      "t": "Get으로 설치하는 SoundCraft 버전에서는 마이크를 사용할 수 없습니다. SoundCraft 웹사이트에서 받은 데스크톱 버전에서는 녹음할 수 있습니다."
+    },
     "rev:soundcraft:note:noise-reduction": {
       "h": "6fee373af16a",
       "t": "SoundCraft의 노이즈 게이트는 말 사이의 빈 구간을 조용하게 만들 수 있습니다. 하지만 선풍기 소음을 학습해 음성에서 제거할 수는 없습니다."

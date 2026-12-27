@@ -384,6 +384,22 @@
       "h": "8bdfbd742036",
       "t": "GitHub，2026 年"
     },
+    "rev:deckcraft:note:pictures-and-charts": {
+      "h": "0cacb717c7c9",
+      "t": "两者都可以添加图片和图表。在 Mac 版 PowerPoint 中，修改数字后图表会随之更新。DeckCraft 只能部分支持编辑图表的底层数据。"
+    },
+    "rev:deckcraft:note:themes": {
+      "h": "9a98cd4c6b9c",
+      "t": "两者都可以通过主题或幻灯片母版，为整套演示文稿设置颜色、字体和版式。"
+    },
+    "rev:deckcraft:note:shapes": {
+      "h": "41fab018db41",
+      "t": "两者都可以在形状内输入文字、对齐形状，并选择哪个形状显示在前面。"
+    },
+    "rev:deckcraft:note:tables": {
+      "h": "20f5fdd98d9f",
+      "t": "两者都可以插入表格，并直接在幻灯片上编辑单元格。"
+    },
     "rev:deckcraft:note:editable-pptx-files": {
       "h": "fde81b151fe7",
       "t": "DeckCraft 可以打开和保存 PPTX 文件。如需将修改内容发回，请在副本上操作。"

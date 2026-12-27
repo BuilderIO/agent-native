@@ -480,6 +480,14 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News，2022"
     },
+    "rev:graphviz:note:connectors": {
+      "h": "533623bf3985",
+      "t": "在 OmniGraffle 中，移动形状时连线会保持连接。在 Graphviz Online 中，您需要输入连接关系，而且无法拖动形状。"
+    },
+    "rev:graphviz:note:arrange": {
+      "h": "de1774bb12ad",
+      "t": "两者使用相同的布局引擎。OmniGraffle 还允许您手动调整结果。"
+    },
     "rev:graphviz:note:from-text": {
       "h": "eb133029ad0e",
       "t": "Graphviz Online 可读取 DOT。OmniGraffle 可以打开 DOT 文件，但只能识别其中一部分语言。"

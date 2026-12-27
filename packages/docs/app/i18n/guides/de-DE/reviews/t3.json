@@ -57,8 +57,8 @@
       "t": "T3 Code bündelt Ihre Coding-Agenten in einem Posteingang. Sie können ihre Arbeit auf dem Smartphone verfolgen, aber Ihr Computer muss eingeschaltet bleiben."
     },
     "rev:t3:v.intro": {
-      "h": "b1ccfc51af1e",
-      "t": "**T3 Code passt gut zu Ihnen, wenn Sie mehrere Coding-Aufgaben gleichzeitig bearbeiten und wissen möchten, bei welcher eine Antwort nötig ist.** Eine gerade stark genutzte Unterhaltung rückt in den Hintergrund und erscheint wieder, wenn der Agent fertig ist oder eine Frage hat. Wenn Sie von Conductor wechseln, prüfen Sie, wo jeder Agent Dateien bearbeitet.\n\nT3 Code arbeitet zunächst in Ihrem bestehenden Projekt, sofern Sie keine separate Kopie auswählen."
+      "h": "da4f8a69ed6b",
+      "t": "**Wenn mehrere Coding-Agents gleichzeitig laufen, woran erkennst du, welcher eine Antwort braucht?** Eine beschäftigte Unterhaltung tritt in den Hintergrund und kommt zurück, wenn der Agent fertig ist oder eine Frage hat. Wenn du von Conductor wechselst, prüfe, wo jeder Agent Dateien bearbeitet.\n\nT3 Code startet in deinem bestehenden Projekt, sofern du keine separate Kopie wählst."
     },
     "rev:t3:v.good[0]": {
       "h": "724062b9a155",
@@ -408,6 +408,50 @@
       "h": "bce916778ee6",
       "t": "Berechtigungsmodi von T3 Code"
     },
+    "rev:t3:note:several-agents": {
+      "h": "cd5186cb4278",
+      "t": "Conductor enthält die Agents. T3 Code kann Claude Code und Codex für Sie installieren. OpenCode fügen Sie selbst hinzu."
+    },
+    "rev:t3:note:comment-lines": {
+      "h": "631d91d4caa9",
+      "t": "Kommentare werden als Anweisungen an den Agent zurückgegeben."
+    },
+    "rev:t3:note:agent-finished": {
+      "h": "3ab5a1e130ab",
+      "t": "T3 Code gruppiert Threads, die gerade laufen, im Bereich Working und zeigt sie wieder an, wenn sie abgeschlossen sind, fehlschlagen oder Eingaben benötigen. Wir haben dies für Conductor nicht bestätigt."
+    },
+    "rev:t3:note:pull-requests": {
+      "h": "c238091bfb46",
+      "t": "Conductor bietet eine Prüfseite, auf der Sie sehen, was einen Merge noch verhindert. In T3 Code können Sie geänderte Zeilen kommentieren, die Kommentare an den Agenten zurücksenden und den Pull Request anschließend direkt in T3 Code öffnen und mergen."
+    },
+    "rev:t3:note:setup-scripts": {
+      "h": "425230d405b4",
+      "t": "Bei jeder neuen Kopie kann ein Einrichtungsskript ausgeführt werden. T3 Code überspringt es, wenn ein Agent die Kopie erstellt, außer dieser Agent hat Full access."
+    },
+    "rev:t3:note:several-repositories": {
+      "h": "d298e8e23c21",
+      "t": "Conductor hat diese Funktion im Dezember 2026 für alle aktiviert, wenn Sie auf Ihrem Mac arbeiten. T3 Code unterstützt mehrere Repositories in einer Aufgabe."
+    },
+    "rev:t3:note:shared-chat": {
+      "h": "b7b383e374b0",
+      "t": "Mit Conductor können Pro-Nutzer einen Workspace teilen. Für die Live-Zusammenarbeit ist ein Team-Tarif erforderlich, der nur auf Einladung verfügbar ist. In T3 Code kann ein Gast Nachrichten vorschlagen, die Sie freigeben."
+    },
+    "rev:t3:note:laptop-closed": {
+      "h": "71cfffa3cb6f",
+      "t": "Für Conductor Cloud ist ein kostenpflichtiger Pro-, Team- oder Enterprise-Tarif erforderlich. Für T3 Code benötigen Sie einen anderen Computer, der eingeschaltet bleibt."
+    },
+    "rev:t3:note:windows-linux": {
+      "h": "a35cff461e9b",
+      "t": "Conductor ist eine Mac-App. T3 Code läuft auf Mac, Windows und Linux."
+    },
+    "rev:t3:note:phone": {
+      "h": "734b7e2be44a",
+      "t": "Conductor hat eine iPhone-App. T3 Code hat Apps für iPhone und Android."
+    },
+    "rev:t3:note:separate-copies": {
+      "h": "7b75ac71a83c",
+      "t": "In T3 Code wählen Sie für jeden Thread eine separate Kopie aus oder legen eine als Standard fest. Conductor erstellt automatisch für jede Aufgabe eine eigene Kopie."
+    },
     "orig:conductor:plans": {
       "h": "0303a8e2d78a",
       "t": "Conductor ist auf Ihrem Mac kostenlos, wenn Sie für jeden Agent Ihre eigenen Abos oder Schlüssel verwenden. Conductor Cloud erfordert ein kostenpflichtiges Abo, dessen Preis auf den öffentlichen Seiten nicht angegeben ist. Stand: Dezember 2026."
@@ -453,8 +497,8 @@
       "t": "Nicht getestet"
     },
     "gr:reviews/t3:T3 Code:Performance.s": {
-      "h": "8980e52f8422",
-      "t": "Wir haben T3 Code und Emdash noch nicht direkt miteinander verglichen. Unsere Testläufe wurden wegen Fehlern in den Testanweisungen abgebrochen, nicht wegen eines Problems in einer der Apps."
+      "h": "26e3de8e843b",
+      "t": "Wir konnten keine einheitliche Schrittfolge finden, die in T3 Code und Emdash gleich funktioniert. Deshalb haben wir keine vergleichbaren Zeiten."
     },
     "gr:reviews/t3:T3 Code:Performance.st": {
       "h": "51e3a01219f2",

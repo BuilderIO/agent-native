@@ -509,8 +509,8 @@
       "t": "**먼저 완성된 촬영본을 옮기고**, 복사본이 일치할 때까지 Lightroom 라이브러리를 보관하세요."
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "2a1d37db23f6",
-      "t": "카탈로그와 XMP 읽기 기능은 제작자 문서를 바탕으로 정리했으며 직접 테스트하지 않았습니다. RAW 결과는 직접 확인했습니다. Nikon, Olympus 및 OM System 파일 중 일부는 LightCraft에서 미리 보기로만 열립니다."
+      "h": "12287c6962b9",
+      "t": "RAW 파일은 열어 봤지만 카탈로그나 XMP 가져오기는 테스트하지 않았습니다. LightCraft는 일부 Nikon, Olympus, OM System 파일을 미리보기로만 엽니다."
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -541,24 +541,24 @@
       "t": "데스크톱 앱에서 Classic 카탈로그 가져오기"
     },
     "alt:lightroom:compat.table.row[1].c[1]": {
-      "h": "03503d5da6ad",
-      "t": "큰 파일은 웹 버전에서 충돌 발생"
+      "h": "ff2a53a068aa",
+      "t": "웹 앱에서 대용량 RAW 파일을 내보내면 앱이 종료됐습니다"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
       "h": "2231e90d98dc",
       "t": "스마트 컬렉션은 일반 앨범으로 바뀝니다. 42 MP 이하의 단일 사진 5개는 모두 전체 크기로 내보냈습니다. **45~60 MP 사진 4개는 모두** 웹 앱을 다운시켰고, 42 MP 사진이 포함된 묶음 8개 중 6개도 앱이 다운됐습니다."
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "e5326f9e8e28",
-      "t": "카탈로그 이전 여부 미확인"
+      "h": "fadeeb627d97",
+      "t": "카탈로그 가져오기는 확인되지 않았습니다"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",
       "t": "20장 중 20장 열림"
     },
     "alt:lightroom:compat.table.row[2].c[2]": {
-      "h": "29f9de769d99",
-      "t": "RawTherapee에서 폴더의 RAW 사진 20장을 열고 노출을 조정한 뒤, 20장 모두 원본 크기의 JPEG로 내보냈습니다. 카탈로그와 편집 내용 이전은 테스트하지 않았습니다."
+      "h": "540614a1f0cd",
+      "t": "RawTherapee에서 폴더에 있는 RAW 사진 20장을 열고 노출을 조정한 뒤 **20장 모두 원본 크기 JPEG로 내보냈습니다**. 카탈로그나 편집 내용을 옮겨 보지는 않았습니다."
     },
     "alt:lightroom:cred[0].text": {
       "h": "a27a4e22587f",

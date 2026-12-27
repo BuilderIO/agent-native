@@ -53,8 +53,8 @@
       "t": "Syncthing आपके अपने डिवाइसों के बीच फ़ोल्डर मुफ़्त में सिंक रखता है। दोनों डिवाइसों को एक ही समय पर ऑनलाइन होना पड़ता है, और क्लाइंट को भेजने के लिए Dropbox जैसा लिंक नहीं मिलता।"
     },
     "rev:syncthing:v.intro": {
-      "h": "6ea9b798ffe8",
-      "t": "**अगर आप Dropbox का इस्तेमाल ज़्यादातर अपने कंप्यूटरों के बीच फ़ाइलें भेजने के लिए करते हैं, तो Syncthing आपके लिए अच्छा विकल्प है।** अगर क्लाइंट को ब्राउज़र में लिंक खोलना हो या आप कंप्यूटर बंद होने पर भी अपनी फ़ाइलों तक पहुँचना चाहते हों, तो Dropbox रखें।"
+      "h": "1b65cbd99867",
+      "t": "**क्या आप Dropbox छोड़कर तब भी अपनी फाइलों तक पहुंच सकते हैं जब आपके कंप्यूटर बंद हों?** अगर क्लाइंट्स को ब्राउज़र में लिंक खोलने की जरूरत है, तो Dropbox रखें।"
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -431,6 +431,30 @@
     "rev:syncthing:rep:fb[0].q[3].source": {
       "h": "6c28bd25fb65",
       "t": "Hacker News, 2023"
+    },
+    "rev:syncthing:note:earlier-versions-and-deleted-files": {
+      "h": "152a221262d5",
+      "t": "Dropbox: Basic में 30 दिन। Syncthing: इसे चालू करना होता है, और यह सिर्फ़ दूसरे डिवाइस से आए बदलाव सेव करता है।"
+    },
+    "rev:syncthing:note:share-without-letting-others-make-changes": {
+      "h": "749095de3b43",
+      "t": "Dropbox: फ़ोल्डर लिंक को सिर्फ़ पढ़ने, देखने और डाउनलोड करने के लिए बनाया जा सकता है। Syncthing: अपने फ़ोल्डर को Send Only पर सेट करें, ताकि जुड़े हुए डिवाइस के बदलाव आपकी कॉपी में न आएँ।"
+    },
+    "rev:syncthing:note:choose-what-each-computer-keeps": {
+      "h": "ab2bbb07a970",
+      "t": "Syncthing: नियमों की सूची के साथ।"
+    },
+    "rev:syncthing:note:iphone-and-ipad-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing: दूसरे डेवलपर ने बनाया है।"
+    },
+    "rev:syncthing:note:android-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing: दूसरे डेवलपर ने बनाया है।"
+    },
+    "rev:syncthing:note:straight-across-your-home-or-office-network": {
+      "h": "9e2ed45cedcc",
+      "t": "Dropbox: Dropbox जिस Mac वर्शन की सलाह देता है, उसमें यह सुविधा नहीं है। Syncthing: कंप्यूटर सीधे एक-दूसरे के साथ सिंक होते हैं।"
     },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",

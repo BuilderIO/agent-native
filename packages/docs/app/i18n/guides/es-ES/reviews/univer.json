@@ -97,8 +97,8 @@
       "t": "Homebrew muestra una nueva versión de Excel para Mac en cada uno de los 12 meses que comprobamos."
     },
     "rev:univer:method[3][0]": {
-      "h": "3d205bef6aba",
-      "t": "Revisamos la lista de funciones, los precios y la documentación de Univer para la edición de código abierto y las herramientas de pago. Los detalles de Quick pivot proceden de las notas del mod; el problema del teléfono, de un informe público de errores; y el funcionamiento del guardado en la versión de Agent-Native, de su ficha. Un script usó la versión gratuita de Univer Sheets, 1.6.3, en un navegador. En una lista inventada de 24 ventas, introdujo nueve fórmulas, ordenó la lista y eliminó filas filtradas. Abrió un comentario y escribió un borrador, pero no lo publicó. También cambió un número en un presupuesto de ejemplo en una página web que creamos. No probamos la versión de pago ni hojas grandes. En la versión de Agent-Native, probamos formatos de fecha y moneda, un color de relleno y un borde el 24 de diciembre. Compilamos Univer Sheets 1.6.3 con los paquetes gratuitos de su creador y abrimos todos los menús. No había nada que permitiera abrir o guardar archivos de Excel. Hicimos dos comprobaciones porque en la primera se nos pasaron cuatro flechas pequeñas. No probamos los atajos de teclado, los paneles laterales ni arrastrar un archivo a la hoja. La versión que se instala con Get tiene cuatro partes gratuitas más. No probamos archivos de Excel en esa versión, pero buscamos en el código que publica su creador para esa misma versión y no encontramos ninguna forma de abrirlos o guardarlos."
+      "h": "e76a1ad53945",
+      "t": "Revisamos la lista de funciones, los precios y la documentación de Univer para la edición de código abierto y las herramientas de pago. Los detalles de Quick pivot proceden de las notas del mod, el problema del teléfono de un informe público de errores y el funcionamiento del guardado de la versión de Agent-Native de su ficha. Un script usó Univer Sheets gratis, 1.6.3, en un navegador. En una lista inventada de 24 ventas, escribió nueve fórmulas, ordenó la lista y eliminó las filas filtradas. Abrió un comentario y escribió un borrador, pero no lo publicó. También cambió un número en un presupuesto de muestra en una página web que creamos. No probamos la versión de pago ni hojas grandes. En la versión de Agent-Native, probamos formatos de fecha y moneda, un color de relleno y un borde el 24 de diciembre. Compilamos Univer Sheets 1.6.3 a partir de los paquetes gratuitos de su creador y abrimos todos los menús. No hay ninguna opción para abrir o guardar un archivo de Excel. Revisamos los menús dos veces, incluidas las cuatro flechas que se nos pasaron por alto la primera vez. No probamos los atajos de teclado, los paneles laterales ni arrastrar un archivo a la hoja. La versión que instalas con Get tiene cuatro componentes gratuitos más. No probamos archivos de Excel en esa versión, pero buscamos en el código que su creador publica para la misma versión y no encontramos ninguna forma de abrir o guardar archivos de Excel."
     },
     "rev:univer:method[4][0]": {
       "h": "d4654af9e80b",
@@ -355,6 +355,54 @@
     "rev:univer:rep:fb[0].q[0].source": {
       "h": "1a76160646cb",
       "t": "Hacker News, 2024"
+    },
+    "rev:univer:note:print-sheet": {
+      "h": "e0fdd4f4ba2d",
+      "t": "Excel permite elegir el área, la orientación y la escala. Para imprimir en Univer Sheets hace falta un plan de pago."
+    },
+    "rev:univer:note:csv": {
+      "h": "cb0a2871502a",
+      "t": "Excel abre archivos CSV en columnas editables. No encontramos ningún comando de menú para abrir un CSV en la versión de Univer Sheets de Store. No probamos a arrastrar uno."
+    },
+    "rev:univer:note:tables": {
+      "h": "712d960bb28e",
+      "t": "Excel permite añadir una fila de totales. Univer Sheets añade botones de filtro, pero no una fila de totales, y escribir justo debajo de la tabla no la amplió."
+    },
+    "rev:univer:note:split-column": {
+      "h": "e50fe3dd05d0",
+      "t": "Excel puede separar una columna de nombres en un solo paso. En la versión web gratuita de Univer, TEXTSPLIT separó un nombre en dos celdas. No pudimos confirmarlo en la versión de Store ni encontramos allí un comando de menú. El mod gratuito Split rows coloca los elementos en filas separadas."
+    },
+    "rev:univer:note:format-cells": {
+      "h": "72685f06b238",
+      "t": "Ambas permiten dar formato a números, fechas y monedas, y definir colores y bordes para las celdas."
+    },
+    "rev:univer:note:freeze-panes": {
+      "h": "f287a3a38c06",
+      "t": "Ambas pueden mantener visible la fila de encabezado y la primera columna mientras te desplazas."
+    },
+    "rev:univer:note:several-sheets": {
+      "h": "6849c5b8e55f",
+      "t": "Puedes añadir, mover y copiar hojas en ambas apps. Una fórmula de una hoja puede leer valores de otra."
+    },
+    "rev:univer:note:conditional-formatting": {
+      "h": "5a15b99008e0",
+      "t": "Ambas pueden cambiar el color de una celda cuando su valor supera un límite que establezcas."
+    },
+    "rev:univer:note:lookups": {
+      "h": "eb8eb4ed745f",
+      "t": "Ambas pueden buscar una coincidencia exacta en otra lista, como el precio de un producto."
+    },
+    "rev:univer:note:conditional-totals": {
+      "h": "00a4839e43dd",
+      "t": "Ambas ofrecen SUMIFS, COUNTIFS y AVERAGEIFS para hacer cálculos con varias condiciones."
+    },
+    "rev:univer:note:dropdowns": {
+      "h": "114593abde35",
+      "t": "Ambas permiten limitar las entradas a una lista o a un rango de números."
+    },
+    "rev:univer:note:named-ranges": {
+      "h": "a5c61d010d00",
+      "t": "En cualquiera de las apps, puedes asignar un nombre a un rango y usarlo en las fórmulas."
     },
     "rev:univer:note:excel-macros": {
       "h": "637c6df8bc7b",

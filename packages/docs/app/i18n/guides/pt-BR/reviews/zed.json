@@ -53,8 +53,8 @@
       "t": "O Zed é um editor de código gratuito e de código aberto que executa o agente de IA que você escolher, ou nenhum. Não é preciso ter uma conta para editar.\n\nO Zed tem seu próprio catálogo de extensões. Antes de trocar, confira se as ferramentas de que você depende estão disponíveis."
     },
     "rev:zed:v.intro": {
-      "h": "d99425d38514",
-      "t": "O Zed é um editor gratuito e de código aberto, feito para ser rápido, com depuradores próprios e a opção de escolher seu agente de IA. **Ele pode substituir a configuração do VS Code ou do Cursor que você já conhece de cor?**"
+      "h": "28fe74dd5d7c",
+      "t": "**O Zed consegue substituir a configuração do VS Code ou do Cursor que suas mãos já conhecem?**"
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
@@ -643,6 +643,10 @@
     "rev:zed:note:local-models": {
       "h": "66b741d391db",
       "t": "Os dois editores podem usar um modelo executado no seu próprio computador por meio de uma ferramenta como Ollama."
+    },
+    "rev:zed:note:open-source": {
+      "h": "384c4e9dd500",
+      "t": "O Zed é totalmente de código aberto. O núcleo do VS Code é de código aberto, mas o app baixado da Microsoft adiciona partes proprietárias."
     },
     "rev:zed:note:ai-off": {
       "h": "a76b6c3cf849",

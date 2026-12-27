@@ -480,6 +480,14 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News，2022"
     },
+    "rev:graphviz:note:connectors": {
+      "h": "533623bf3985",
+      "t": "在 OmniGraffle 中，移動圖形時連線會保持附著。在 Graphviz Online 中，您需要輸入連線，且無法拖曳圖形。"
+    },
+    "rev:graphviz:note:arrange": {
+      "h": "de1774bb12ad",
+      "t": "兩者使用相同的版面配置引擎。OmniGraffle 也能讓您手動調整結果。"
+    },
     "rev:graphviz:note:from-text": {
       "h": "eb133029ad0e",
       "t": "Graphviz Online 讀取 DOT。OmniGraffle 可以開啟 DOT 檔案，但只支援部分語言功能。"

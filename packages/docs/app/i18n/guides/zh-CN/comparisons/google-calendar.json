@@ -100,10 +100,6 @@
       "h": "b7021eff9ee4",
       "t": "Thunderbird 日历中的一周工作安排，显示来自三个日历、用三种颜色标出的活动"
     },
-    "alt:google-calendar:app:thunderbird.slides[1].alt": {
-      "h": "1e0045b3a19c",
-      "t": "Thunderbird 界面：左侧是文件夹，中间是订单列表，右侧打开了一份订单"
-    },
     "alt:google-calendar:app:thunderbird.rev.intro": {
       "h": "21ce742ff5c0",
       "t": "Thunderbird 日历支持日、周和月视图，旁边还有任务列表。本评测介绍的是它内置的日历。\n\nThunderbird 桌面日历和其开发者提供的独立预约服务 Appointment，功能并不相同。"
@@ -189,16 +185,16 @@
       "t": "我们开发了 Agent-Native Calendar。这里介绍的是它的**较新版网页应用，与开源版本分开**。"
     },
     "alt:google-calendar:app:calendar.rev.good[0]": {
-      "h": "cbdc0218d61c",
-      "t": "**保留你的 Google Calendar。**我们的介绍页称，更改会与它同步。"
+      "h": "d7388aa5a584",
+      "t": "**继续使用你的 Google Calendar。**你所做的更改会与它同步。"
     },
     "alt:google-calendar:app:calendar.rev.good[1]": {
       "h": "05d13991af91",
       "t": "**家人无需做任何更改。**共享设置在 Google Calendar 中，因此共享日历仍会保持共享。"
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "0c2eca2c132c",
-      "t": "**访客可以选择时间。**我们的介绍页称，访客可以从你的可预约时段中选择。"
+      "h": "dea0cbdf3472",
+      "t": "**受邀者可以选择时间。**他们可以在 Agent-Native Calendar 中，从你开放预约的时段里选择。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
       "h": "66238042b524",
@@ -289,8 +285,8 @@
       "t": "Google Calendar 手机应用可以显示这些日历，并向其中添加日程。在电脑上，您只能通过链接添加日历，而且日历必须是公开的。Agent-Native Calendar 可以通过可共享链接添加其他日历，包括 iCloud 和 Outlook 链接。Thunderbird 可以添加使用 CalDAV（常见日历标准）的日历，也可以添加通过链接共享的日历。"
     },
     "cmp:google-calendar:row:google-events.note": {
-      "h": "8ead3f91a5c6",
-      "t": "我们的应用介绍称，Agent-Native Calendar 可以与 Google Calendar 同步更改。Thunderbird 无需附加组件即可显示和更改您的 Google 日程。这些日程仍保存在 Google Calendar 中。"
+      "h": "95560c98fed7",
+      "t": "Agent-Native Calendar 可以将更改与 Google Calendar 同步。无需安装附加组件，Thunderbird 就能显示和更改你的 Google 日程。日程仍保存在 Google Calendar 中。"
     },
     "cmp:google-calendar:row:find-time.note": {
       "h": "b436b3594674",
@@ -309,8 +305,8 @@
       "t": "Google Calendar 可以让您将任务与日程放在一起管理。Thunderbird 在日历旁边提供任务列表。任务可以保存在支持任务的日历中。我们没有在 Agent-Native Calendar 中找到任务列表。"
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "645507984144",
-      "t": "免费的个人 Google 账号可使用一个预约页面，但 Workspace Frontline 和 Essentials 均不包含预约页面。我们的应用介绍称，访客可以在 Agent-Native Calendar 中从您开放预约的时段里选择时间。Thunderbird 桌面日历没有预约页面。其开发者提供的独立 Appointment 服务可以创建预约页面，并要求您使用 Thunderbird 账号登录。"
+      "h": "bf07180f4581",
+      "t": "免费的个人 Google 账号可获得一个预约页面，但 Workspace Frontline 和 Essentials 不包含预约页面。受邀者可以在 Agent-Native Calendar 中，从你开放预约的时段里选择。Thunderbird 桌面日历没有预约页面。其开发者提供的独立 Appointment 服务可以创建预约页面，但需要使用 Thunderbird 账号登录。"
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -381,8 +377,8 @@
       "t": "我的 Google Calendar 日程会迁移过去吗？"
     },
     "cmp:google-calendar:qa[1][1]": {
-      "h": "347f806312ba",
-      "t": "您可以继续使用 Google Calendar。我们的应用介绍称，Agent-Native Calendar 会与其同步更改。"
+      "h": "20fc6d6a2370",
+      "t": "你可以继续使用 Google Calendar。Agent-Native Calendar 会将更改与它同步。"
     },
     "cmp:google-calendar:qa[1][2]": {
       "h": "97649dff5065",
@@ -393,8 +389,8 @@
       "t": "Agent-Native Calendar 是免费的 Calendly 替代品吗？"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "774483c9317b",
-      "t": "我们的应用介绍称，访客可以从您开放预约的时段里选择时间。免费的个人 Google 账号已经包含一个预约页面，建议您先从这里开始。"
+      "h": "63bf21e893f3",
+      "t": "受邀者可以从你开放预约的时段里选择。免费的个人 Google 账号已经包含一个预约页面，可以先从这里开始。"
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",

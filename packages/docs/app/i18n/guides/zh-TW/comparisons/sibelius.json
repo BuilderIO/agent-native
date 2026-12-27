@@ -17,12 +17,12 @@
       "t": "Sibelius Ultimate 開著兩把吉他的總譜，記譜工具下顯示音符與六線譜"
     },
     "alt:sibelius:orig.slides[0].caption": {
-      "h": "7d42e899bc6f",
-      "t": "付費 Ultimate 版。Sibelius 是 Avid 的商標，與本指南無關。"
+      "h": "3a0dd86b3da5",
+      "t": "付費 Ultimate 版本顯示一份雙吉他樂譜，包含標準記譜法和六線譜。"
     },
     "alt:sibelius:orig.rev.intro": {
-      "h": "eb94e297bcf9",
-      "t": "若指揮在音樂會當天早上要改東西，你能在總譜裡改並檢查受影響的分譜。Sibelius Ultimate 對那些分譜控制最多。"
+      "h": "3c3908fe3260",
+      "t": "**修改樂譜中的音符，所有連結的分譜都會同步更新。**Sibelius Ultimate 對分譜外觀提供最多控制選項。"
     },
     "alt:sibelius:orig.rev.good[0]": {
       "h": "30e85dfebe65",
@@ -101,16 +101,16 @@
       "t": "MuseScore Studio 裡的《Grosse Fuge》大提琴分譜，四位演奏者各有一個分頁"
     },
     "alt:sibelius:app:musescore.rev.intro": {
-      "h": "390057f5b54a",
-      "t": "MuseScore Studio 很適合教師、編曲者和社區團體，因為每個人都能免費開啟樂譜。您只要編寫一次，每位演奏者就能取得與總譜連動的分譜。"
+      "h": "dd5fd3f30c9e",
+      "t": "**MuseScore Studio 適合教師、編曲者和社區團體**，因為所有人都能免費開啟樂譜。您只需編寫一次，每位演奏者都能取得與主譜連結的分譜。"
     },
     "alt:sibelius:app:musescore.rev.good[0]": {
       "h": "6c8198835648",
       "t": "**總譜的修改會同步到分譜。**每位演奏者的分譜會在獨立分頁開啟，並與總譜連動。以弦樂四重奏為例，您可以直接切換到大提琴分譜，查看演奏者會看到的內容。"
     },
     "alt:sibelius:app:musescore.rev.good[1]": {
-      "h": "a82f60b7ffb4",
-      "t": "**你能一次把分譜都發出。** MuseScore 手冊說明如何不需訂閱就把每個分譜匯出成獨立 PDF。"
+      "h": "8bcb18d9850c",
+      "t": "**您可以一次發送所有分譜。**MuseScore Studio 的說明文件指出，無需訂閱即可將每份分譜分別匯出為 PDF。"
     },
     "alt:sibelius:app:musescore.rev.good[2]": {
       "h": "d80dfbc5b62c",
@@ -181,8 +181,8 @@
       "t": "Frescobaldi 左邊蕭邦的 C 小調前奏曲以 LilyPond 文字呈現，右邊是完成的一頁鋼琴總譜"
     },
     "alt:sibelius:app:lilypond.rev.intro": {
-      "h": "13d7e9e125bd",
-      "t": "LilyPond 適合喜歡用文字工作的使用者，也適合需要反覆修改同一首曲子的人。您以字母和文字輸入音符，再由 LilyPond 排成印刷版樂譜。"
+      "h": "08becc960840",
+      "t": "**LilyPond 適合喜歡用文字工作的使用者**，也適合會多次修改同一首作品的人。您用字母和文字輸入音符，再由 LilyPond 將內容排成印刷樂譜。"
     },
     "alt:sibelius:app:lilypond.rev.good[0]": {
       "h": "3db2b2645f14",
@@ -253,8 +253,8 @@
       "t": "MuseScore Studio 的 MusicXML 指南"
     },
     "alt:sibelius:compat.table.takeaway": {
-      "h": "cdb946a8e75c",
-      "t": "付費 Sibelius 版本結束前，先匯出 MusicXML 和一份 PDF 參照，並先測試一份真實總譜。"
+      "h": "92ee93fa58a1",
+      "t": "**在付費 Sibelius 版本到期前，請先匯出 MusicXML 和 PDF 參考檔**，並先用一份實際樂譜測試。"
     },
     "alt:sibelius:compat.table.col[0]": {
       "h": "304cf500a52e",
@@ -277,8 +277,8 @@
       "t": "Ultimate 完整分譜控制"
     },
     "alt:sibelius:compat.table.row[0].c[2]": {
-      "h": "763b526cf7c1",
-      "t": "First 無法匯出 MusicXML，Artist 和 Ultimate 可以。Avid 自己的頁面對於免費版是否能編輯分譜說法不一致。"
+      "h": "da601b1f4784",
+      "t": "**First 無法匯出 MusicXML**；Artist 和 Ultimate 則可以。Avid 自家的頁面對免費版本是否能編輯分譜，各有不同說法。"
     },
     "alt:sibelius:compat.table.row[1].c[0]": {
       "h": "5868a93f841a",
@@ -364,9 +364,13 @@
       "h": "b09095de626c",
       "t": "MuseScore Studio 中重疊的 sempre 和 pp 記號"
     },
+    "cmp:sibelius:gridIntro": {
+      "h": "1a41b1d10985",
+      "t": "**這三款都涵蓋核心記譜功能、連結分譜和 PDF 匯出**，但 Sibelius 只在付費版本中提供 PDF、音訊、MIDI 和 MusicXML 匯出。\n\nMuseScore Studio 和 LilyPond 的免費版本都沒有八行譜表的限制，但兩者都無法直接開啟 Sibelius 原生檔案。"
+    },
     "cmp:sibelius:takeaway": {
-      "h": "12f9aa221094",
-      "t": "**如果您是教師、為學校或社區團體編曲，或創作超過八個譜表的樂曲，而且不想付費，請選擇 MuseScore Studio。**從新作品開始會比較容易。\n\n如果您習慣用文字輸入音樂、會多次修改同一個檔案，而且最在意印出來的樂譜和分譜外觀，請選擇搭配 Frescobaldi 的 LilyPond。它和 Sibelius 的點選音符操作方式截然不同，並不是外觀相似的替代品。\n\n它更適合新樂譜，因為我們匯入的多數舊樂譜都需要修復。\n\n如果出版社、謄譜員或合奏團需要 Sibelius 檔案，或您的分譜已核准並開始排練，請繼續使用 Sibelius。這兩款免費應用程式都無法開啟 Sibelius 檔案。\n\n如果您有一整架舊樂譜，可以暫時保留 Sibelius。趁您還有付費版本時，逐份匯出成 MusicXML；如果您的版本支援，也請另存為 PDF。"
+      "h": "172d21387b20",
+      "t": "**如果您是教師、為學校或社區團體編曲，或想免費創作超過八行譜表的樂譜，請選 MuseScore Studio。**在這裡開始新作品最容易上手。\n\n**如果您喜歡以文字輸入音樂，並最重視印刷樂譜的效果，可以搭配 Frescobaldi 使用 LilyPond。**它比較適合新樂譜；我們匯入的大多數舊樂譜都需要修復。\n\n**如果出版商、謄譜員或合奏團需要 Sibelius 檔案，或您的分譜已經進入排練，請繼續使用 Sibelius。**這兩款免費應用程式都無法開啟 Sibelius 檔案。\n\n請趁仍有付費版本時，保留 Sibelius 以便將舊樂譜匯出為 MusicXML；如果您的版本支援，也請一併儲存 PDF。"
     },
     "cmp:sibelius:method": {
       "h": "df1eb76655ae",
@@ -433,20 +437,20 @@
       "t": "Sibelius First 可編輯最多八行譜表的樂譜。MuseScore Studio 和 LilyPond 沒有這項限制。"
     },
     "cmp:sibelius:fb[0].love": {
-      "h": "f037aed5b27d",
-      "t": "**一位音樂家在 Finale 多年後，發現 Sibelius 更好用。**"
+      "h": "ac21dc75a8df",
+      "t": "**作曲者很看重它處理大幅改寫的能力。**有位使用者在四部音樂劇的排練期間都使用它，另一位則覺得它比 Finale 更容易上手。"
     },
     "cmp:sibelius:fb[0].miss": {
       "h": "e0fcea4e6131",
       "t": "**搬總譜可能很難。** 一位音樂家回報在 Sibelius 和 MuseScore 之間雙向交換 MusicXML 檔案有麻煩。"
     },
     "cmp:sibelius:fb[0].q[0].text": {
-      "h": "c9cdbcfa8b2c",
-      "t": "我發現 Sibelius 用起來容易多了"
+      "h": "3a1c2e3948c8",
+      "t": "在那幾段密集的排練期間，使用 Sibelius 的體驗非常好。"
     },
     "cmp:sibelius:fb[0].q[0].source": {
-      "h": "1cb2662a0b17",
-      "t": "Hacker News，2024，多年在 Finale 之後"
+      "h": "dc94b2db56bc",
+      "t": "Conrad Askland，2021 年，談四部音樂劇"
     },
     "cmp:sibelius:fb[0].q[1].text": {
       "h": "cd3bb0203a23",

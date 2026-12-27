@@ -356,6 +356,42 @@
       "h": "6c28bd25fb65",
       "t": "Hacker News、2023年"
     },
+    "rev:posthog:note:event-charts": {
+      "h": "367b8654bfad",
+      "t": "Amplitude と PostHog では、イベントの発生頻度を時系列でグラフにし、プロパティごとに内訳を表示できます。Amplitude の無料プランでは、グラフを最大10個保存できます。"
+    },
+    "rev:posthog:note:dashboards": {
+      "h": "2fb1bca3bbfa",
+      "t": "Amplitude と PostHog では、複数のグラフを1ページにまとめて、チームメンバーと共有できます。Amplitude でアカウントを持たない人向けの公開リンクを使うには、Startups、Growth、Enterprise のいずれかのプランが必要です。"
+    },
+    "rev:posthog:note:conversion-funnels": {
+      "h": "381f1548a3c7",
+      "t": "率を比較する前に、ステップの順序と期間をそろえてください。"
+    },
+    "rev:posthog:note:retention-windows": {
+      "h": "a282f23f707f",
+      "t": "Amplitude と PostHog は、どちらもリテンションのグラフに対応しています。"
+    },
+    "rev:posthog:note:export-data": {
+      "h": "9ccff5256072",
+      "t": "Amplitude と PostHog では、グラフの数値を CSV ファイルとして書き出せます。"
+    },
+    "rev:posthog:note:user-paths": {
+      "h": "b648f4f336ae",
+      "t": "Amplitude ではこれを Journeys と呼びます。PostHog の無料プランには基本的なパス分析があります。似たページをまとめるなどの高度なパス機能には、有料プランが必要です。"
+    },
+    "rev:posthog:note:session-replay": {
+      "h": "896ce8b91572",
+      "t": "どのアプリでも、録画をオンにする前の訪問を再生することはできません。"
+    },
+    "rev:posthog:note:feature-flags": {
+      "h": "e748f6df5688",
+      "t": "Amplitude と PostHog は、どちらも無料プランに機能フラグが含まれています。"
+    },
+    "rev:posthog:note:replay-masking": {
+      "h": "7f5511f36779",
+      "t": "フォームを録画する前に、テキストとフォーム欄を別々に確認してください。PostHog と Amplitude はどちらも、フォームに入力された内容をデフォルトでマスキングしますが、ページ上のほかのテキストは表示されることがあります。"
+    },
     "rev:posthog:note:behavioral-cohorts": {
       "h": "6037a0223dde",
       "t": "Amplitude の無料プランでは、保存済みの行動コホートを利用できません。Plus では 20 個まで使えます。"
@@ -363,6 +399,10 @@
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",
       "t": "Amplitude では録画内にエラーが表示され、グラフにもできます。PostHog ではエラーが課題としてまとめられ、担当者の割り当てや解決もできます。"
+    },
+    "rev:posthog:note:user-activity": {
+      "h": "065220b7dd90",
+      "t": "どちらも1人のユーザーを開いて、その人のイベント一覧を表示できます。Amplitude ではセッションごとにまとめて、新しい順に表示します。PostHog では検索や絞り込みもできます。"
     },
     "rev:posthog:note:source-code": {
       "h": "47cc073dbfe0",

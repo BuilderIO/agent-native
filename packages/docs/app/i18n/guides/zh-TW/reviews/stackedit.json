@@ -25,8 +25,8 @@
       "t": "StackEdit 用起來和 Typora 有什麼不同？"
     },
     "rev:stackedit:body": {
-      "h": "637e0323bc72",
-      "t": "Typora 的指南說明，格式會在您於同一頁輸入時取代 Markdown 符號。**StackEdit 則改用雙窗格。**\n\n**StackEdit 讓錯誤更容易被發現，因為您輸入的內容會留在完成頁面的旁邊。** 兩側會同步捲動。\n\n如果符號會讓您分心，Typora 用起來比較清爽。"
+      "h": "7b8474c22613",
+      "t": "Typora 會在您輸入時，於單一頁面上把 Markdown 符號轉成格式。**StackEdit 則改用雙窗格。**\n\n**StackEdit 讓您更容易發現錯誤，因為輸入的內容會一直顯示在完成頁面旁邊。**兩個窗格會同步捲動。\n\n如果您覺得符號很礙眼，Typora 的介面更清爽。"
     },
     "rev:stackedit:result": {
       "h": "7c8b963a05e9",
@@ -41,8 +41,8 @@
       "t": "功能"
     },
     "rev:stackedit:tradeoff": {
-      "h": "823d0751c268",
-      "t": "**如果您會經常編輯表格，Typora 更方便。** 它的指南示範如何直接編輯儲存格。\n\nStackEdit 可以插入空白表格，但您得在直線符號之間輸入內容來填表。"
+      "h": "0e4a560b871e",
+      "t": "**如果您常常要編輯表格，Typora 用起來更簡單。**您可以直接在 Typora 中編輯儲存格。\n\nStackEdit 可以插入空白表格，但您得在直線符號之間輸入內容來填表。"
     },
     "rev:stackedit:takeaway": {
       "h": "e3b920b06e9e",
@@ -53,8 +53,8 @@
       "t": "StackEdit 是一款在瀏覽器中使用的免費 Markdown 編輯器，文字和完成後的頁面會並排顯示。處理長篇文件和存放在文章旁的圖片時，就能看出它和 Typora 的差異。"
     },
     "rev:stackedit:v.intro": {
-      "h": "a968fbe54391",
-      "t": "StackEdit 是免費的瀏覽器 Markdown 編輯器，完成後的頁面會顯示在文字旁邊。很適合快速寫一篇貼文。文章較長時，**最後一段最需要檢查**。"
+      "h": "a6c048cc66d8",
+      "t": "**面對長篇文章時，最後一段是最需要檢查的地方。**StackEdit 是一款在瀏覽器中執行的 Markdown 編輯器，成品頁面會直接顯示在文字旁，用來寫快速貼文相當方便。"
     },
     "rev:stackedit:v.good[0]": {
       "h": "e3017edfc008",
@@ -181,12 +181,8 @@
       "t": "**如果圖片對完成頁面很重要，就不行。** StackEdit 一次只會匯入一個 Markdown 檔案，不會帶入存放在旁邊的圖片。"
     },
     "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
-      "h": "c22901bdf550",
-      "t": "Mermaid 圖表可能會以程式碼顯示，我們其中一個檔案裡的四個圖表都是如此。分享頁面前請先檢查閱讀檢視。"
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "9d1bf655ef67",
-      "t": "如果您會把圖片放在文字旁邊，Typora 會更適合您。"
+      "h": "6928161beaeb",
+      "t": "Mermaid 圖表可能會以程式碼形式顯示，我們其中一個檔案的四個圖表都是如此。分享頁面前請先檢查閱讀檢視畫面。如果您會把圖片放在文章旁邊，Typora 會更適合您。"
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -209,28 +205,20 @@
       "t": "**StackEdit 列出兩者，但依賴同步前請先檢查第一份副本。** 它的歡迎頁面說，每份文件都要選擇「Save on」。"
     },
     "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "61763e565067",
-      "t": "選單列出 Google Drive、Dropbox、GitHub 和 GitLab。有些使用者回報 Google 封鎖了 Drive 存取。"
-    },
-    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
-      "h": "52506e6a9380",
-      "t": "移動更多內容前，先從目的地開啟一則短筆記。"
+      "h": "92f41cce9358",
+      "t": "選單列出 Google Drive、Dropbox、GitHub 和 GitLab。有些使用者回報 Google 封鎖了 Drive 存取權，因此請先從目的地開啟一則簡短筆記，再移動更多工作內容。"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
       "t": "我的筆記放在 StackEdit 安全嗎？"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
-      "h": "e5aea2d5f32a",
-      "t": "**只有備份包含完整文件時才有幫助。** StackEdit 的公開程式碼設有 250,000 個字元的上限。"
+      "h": "6810bdf2f94e",
+      "t": "**只有備份包含整份文件時，才有幫助。**StackEdit 的公開程式碼設定了 250,000 個字元的上限，因此替換文件前，請先比對原稿中的最後一段。"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
-      "h": "ba70b65a82f2",
-      "t": "替換原始檔前，請比對最後一段。"
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[2].t[0]": {
       "h": "e66f7b94a461",
-      "t": "StackEdit 會將筆記保存在您撰寫時使用的瀏覽器中。清除瀏覽器資料或更換電腦前，請先在其他地方儲存一份 Markdown 副本。"
+      "t": "StackEdit 會將筆記保存在您撰寫時使用的瀏覽器中。清除瀏覽器資料或更換電腦前，請先在別處儲存一份 Markdown 副本。"
     },
     "rev:stackedit:qa[0][0]": {
       "h": "2fe508e79a04",

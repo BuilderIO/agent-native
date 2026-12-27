@@ -356,6 +356,42 @@
       "h": "6c28bd25fb65",
       "t": "Hacker News, 2023년"
     },
+    "rev:posthog:note:event-charts": {
+      "h": "367b8654bfad",
+      "t": "Amplitude와 PostHog는 시간에 따른 이벤트 발생 횟수를 그래프로 보여 주고 속성별로 나눠 볼 수 있습니다. Amplitude 무료 플랜에서는 그래프를 최대 열 개까지 저장할 수 있습니다."
+    },
+    "rev:posthog:note:dashboards": {
+      "h": "2fb1bca3bbfa",
+      "t": "Amplitude와 PostHog에서는 여러 그래프를 한 페이지에 모아 팀원과 공유할 수 있습니다. Amplitude에서 계정이 없는 사람에게 공개 링크를 보내려면 Startups, Growth 또는 Enterprise 플랜이 필요합니다."
+    },
+    "rev:posthog:note:conversion-funnels": {
+      "h": "381f1548a3c7",
+      "t": "비율을 비교하기 전에 단계 순서와 시간 범위를 맞추세요."
+    },
+    "rev:posthog:note:retention-windows": {
+      "h": "a282f23f707f",
+      "t": "Amplitude와 PostHog 모두 리텐션 그래프를 제공합니다."
+    },
+    "rev:posthog:note:export-data": {
+      "h": "9ccff5256072",
+      "t": "Amplitude와 PostHog에서는 그래프의 수치를 CSV 파일로 내보낼 수 있습니다."
+    },
+    "rev:posthog:note:user-paths": {
+      "h": "b648f4f336ae",
+      "t": "Amplitude에서는 이 기능을 Journeys라고 합니다. PostHog 무료 플랜에서는 기본 경로를 사용할 수 있습니다. 비슷한 페이지를 묶는 기능 같은 고급 경로 기능에는 유료 플랜이 필요합니다."
+    },
+    "rev:posthog:note:session-replay": {
+      "h": "896ce8b91572",
+      "t": "녹화를 켜기 전에 있었던 방문 기록은 어떤 앱에서도 다시 재생할 수 없습니다."
+    },
+    "rev:posthog:note:feature-flags": {
+      "h": "e748f6df5688",
+      "t": "Amplitude와 PostHog는 모두 무료 플랜에 기능 플래그를 포함합니다."
+    },
+    "rev:posthog:note:replay-masking": {
+      "h": "7f5511f36779",
+      "t": "양식을 녹화하기 전에 텍스트와 입력란을 각각 확인하세요. PostHog와 Amplitude 모두 기본적으로 양식에 입력한 내용을 가리지만, 페이지의 다른 텍스트는 계속 표시될 수 있습니다."
+    },
     "rev:posthog:note:behavioral-cohorts": {
       "h": "6037a0223dde",
       "t": "Amplitude는 저장된 행동 코호트를 무료 요금제에서 제공하지 않습니다. Plus에서는 20개를 제공합니다."
@@ -363,6 +399,10 @@
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",
       "t": "Amplitude는 녹화 영상 안에 오류를 표시하고 차트로 만들 수 있습니다. PostHog는 오류를 이슈로 묶어 담당자를 지정하고 해결할 수도 있습니다."
+    },
+    "rev:posthog:note:user-activity": {
+      "h": "065220b7dd90",
+      "t": "두 앱 모두 한 사람을 열어 그 사람의 이벤트를 보여 줍니다. Amplitude는 이벤트를 세션별로 묶어 최신순으로 표시합니다. PostHog에서는 이벤트를 검색하고 필터링할 수도 있습니다."
     },
     "rev:posthog:note:source-code": {
       "h": "47cc073dbfe0",

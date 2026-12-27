@@ -500,6 +500,14 @@
       "h": "648ef51ac3d6",
       "t": "Hacker News, noviembre de 2026"
     },
+    "rev:wordcraft:note:word-files": {
+      "h": "99224435edcc",
+      "t": "Ambas pueden abrir, editar y guardar archivos .docx."
+    },
+    "rev:wordcraft:note:print": {
+      "h": "ee7f8a78391a",
+      "t": "En Chrome, WordCraft imprimió las páginas 2 y 3 en un PDF. En Agent-Native Desktop, pulsar Print no hizo nada. Word ofrecía un rango de páginas, pero no imprimimos desde allí."
+    },
     "rev:wordcraft:note:live-coauthoring": {
       "h": "8270aa0eb8f9",
       "t": "En Word, varias personas pueden escribir en un mismo documento compartido. En WordCraft, se turnan para editar copias."
@@ -529,8 +537,8 @@
       "t": "Word puede traducir un documento. WordCraft no."
     },
     "rev:wordcraft:note:runs-on-linux": {
-      "h": "2f560599a733",
-      "t": "WordCraft ofrece una aplicación de escritorio para Linux."
+      "h": "8ab88f305408",
+      "t": "WordCraft ofrece una app de escritorio para Linux. No pudimos confirmar si Microsoft ofrece una versión actual de Word para Linux."
     },
     "rev:wordcraft:note:citations": {
       "h": "1994bb62b69f",

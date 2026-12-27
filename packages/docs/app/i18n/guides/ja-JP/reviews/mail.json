@@ -9,8 +9,8 @@
       "t": "2026年12月にレビュー"
     },
     "rev:mail:choice": {
-      "h": "fca984d77133",
-      "t": "今お使いの Gmail アカウントで使える、無料の初期段階の受信トレイ"
+      "h": "bf44a57d3650",
+      "t": "Gmail向けの無料メールクライアント"
     },
     "rev:mail:reason": {
       "h": "a6de646c2b64",
@@ -53,16 +53,16 @@
       "t": "Agent-Native Mail は、今お使いの Gmail アカウントで使える、すっきりした受信トレイです。キーボードで会話を移動できます。Gmail と比べて、できることとできないことを紹介します。"
     },
     "rev:mail:v.intro": {
-      "h": "f499dac5a148",
-      "t": "Agent-Native Mail は、すでにお使いの Gmail アカウント向けの初期段階の受信トレイです。私たちが開発しています。**すっきりしたリストでメールを管理できますか？それとも Gmail も引き続き必要ですか？**"
+      "h": "16dd7b213ed6",
+      "t": "**落ち着いた一覧表示だけでメールをさばけるでしょうか、それとも隣にGmailを開いておく必要があるでしょうか？** この初期段階の受信トレイは、すでにお持ちのGmailアカウント向けに作られています。"
     },
     "rev:mail:v.good[0]": {
       "h": "b9e5fbe29f28",
       "t": "**今のメールアドレスをそのまま使えます。** Mail ページによると、現在お使いの Gmail アカウントを利用できます。"
     },
     "rev:mail:v.good[1]": {
-      "h": "70738c709809",
-      "t": "**キーボードで操作できます。** 掲載情報によると、キーボードで会話を移動でき、返信しながらスレッドを確認できます。"
+      "h": "0d2fbfad038b",
+      "t": "**キーボードだけで操作できます。** jとkまたは矢印キーでスレッドを移動し、スレッドを見ながら返信できます。"
     },
     "rev:mail:v.bad[0]": {
       "h": "9ef6f9cfcc00",
@@ -177,8 +177,8 @@
       "t": "返信し忘れた質問を見つけられますか？"
     },
     "rev:mail:story:missed-questions.body": {
-      "h": "e8e74f89ad62",
-      "t": "**Unanswered questions mod は、下書きに回答漏れがないか確認するための機能です。** 仕事の料金、完成予定日、承認者について質問されたとします。\n\n料金と日付は返信しました。\n\n足りないのは承認者の名前です。\n\n公開済みの使用例では、この mod が未回答の質問を指摘しています。実際のメールではテストしていないため、重要な返信を送る前に元のメールと照らし合わせてください。"
+      "h": "00194a38c1e4",
+      "t": "**Unanswered questions modは、下書きの抜け漏れを見つけるために設計されています。** たとえば相手が、費用はいくらか、いつ完了するか、誰が承認するかを尋ねたとします。\n\nあなたが価格と日付だけを書くと、抜けている回答は名前になります。公開されている例では、modがその未回答の質問を指摘する様子が示されています。\n\n実際のメールではテストしていないため、重要な返信は送信前に元のメールと見比べてください。"
     },
     "rev:mail:story:missed-questions.img[0].alt": {
       "h": "c81159ba8829",
@@ -189,8 +189,8 @@
       "t": "リストの横でメールを読めますか？"
     },
     "rev:mail:story:reading-pane.body": {
-      "h": "b4a4c3eda658",
-      "t": "**はい。Gmail でもすでに利用できます。** それだけが必要なら、Gmail の受信トレイ設定で閲覧ウィンドウをオンにしてください。\n\n公開されている使用例では、任意の Split Reading Pane Mod を使うと、Agent-Native Mail の受信トレイが左側に表示され、右側にメールの内容が開きます。リストでは差出人と件名が短い2行で表示されます。\n\nこの Mod は試していません。"
+      "h": "8c5436908ee9",
+      "t": "**はい、そしてGmailでもすでに同じことができます。** それだけが必要なら、Gmailの受信トレイ設定で閲覧ウィンドウをオンにしてください。\n\nオプションのSplit Reading Pane modを使うと、左側に受信トレイを保ったまま右側に会話を開けます。一覧では送信者と件名が短い2行に表示されますが、このmodはまだ試していません。"
     },
     "rev:mail:story:reading-pane.img[0].alt": {
       "h": "9d304311e419",
@@ -268,6 +268,66 @@
       "h": "31cdd64dcf8c",
       "t": "Agent-Native Mail"
     },
+    "rev:mail:note:accounts": {
+      "h": "ad54038895af",
+      "t": "Gmailのスマートフォンアプリには「すべての受信トレイ」表示があります。コンピュータではアカウントを切り替えて使います。Agent-Native Mailは複数のGmailアカウントを1つの受信トレイにまとめます。"
+    },
+    "rev:mail:note:search-mail": {
+      "h": "677e2af11289",
+      "t": "Gmailは送信者、件名、本文中の単語で検索できます。Agent-Native Mailは1回の検索で接続済みのすべての受信トレイを横断検索します。"
+    },
+    "rev:mail:note:attach-files": {
+      "h": "2bc6ccb827be",
+      "t": "Gmailでは作成時にファイルを添付でき、受信した添付ファイルをダウンロードできます。Agent-Native Mailでも作成中にファイルを添付でき、受信したものをダウンロードできます。"
+    },
+    "rev:mail:note:reading-pane": {
+      "h": "cc1ff97677bf",
+      "t": "Gmailでは受信トレイ設定で閲覧ウィンドウをオンにします。Agent-Native MailにはSplit Reading Pane modがあります。公開画像では確認できますが、まだ試していません。"
+    },
+    "rev:mail:note:labels": {
+      "h": "03feababa831",
+      "t": "Agent-Native MailはGmailのラベルを保持し、さらに独自のラベルを追加してそれぞれに専用タブを用意します。"
+    },
+    "rev:mail:note:tabs": {
+      "h": "62cacb019630",
+      "t": "Gmailにはプロモーションやソーシャルといった固定タブがあります。Agent-Native Mailには独自にタブを作れる「Add Split」ボタンがあります。"
+    },
+    "rev:mail:note:rules": {
+      "h": "230751cb3f23",
+      "t": "Gmailはフィルタを使います。Agent-Native Mailはラベル付けやアーカイブを含め、普通の言葉で書いたルールでメールを振り分けます。"
+    },
+    "rev:mail:note:snooze": {
+      "h": "7417d234352a",
+      "t": "Agent-Native Mailは指定した時刻までメッセージをスヌーズします。"
+    },
+    "rev:mail:note:send-later": {
+      "h": "650cd0bac26f",
+      "t": "Agent-Native Mailは指定した時刻に予約送信します。"
+    },
+    "rev:mail:note:offline": {
+      "h": "98d101b7bd26",
+      "t": "Gmailは有効にすればChromeでオフライン動作します。Agent-Native Mailにはネット接続が必要です。オフラインモードは見つかりませんでした。"
+    },
+    "rev:mail:note:summaries": {
+      "h": "09e19c9fac61",
+      "t": "Gmailはスマート機能がオンの状態で、対応言語の長いスレッドを無料で要約します。Agent-Native Mailは求められたときにスレッドを要約します。"
+    },
+    "rev:mail:note:shortcuts": {
+      "h": "8fffca16a122",
+      "t": "Gmailの多くのショートカットは設定でオンにするまで無効です。Agent-Native Mailではjとkまたは矢印キーでスレッドを移動できます。"
+    },
+    "rev:mail:note:share": {
+      "h": "a87fbf608af3",
+      "t": "Agent-Native Mailはスレッドへのリンクをコピーできます。"
+    },
+    "rev:mail:note:phone": {
+      "h": "bd929d5aea4f",
+      "t": "Gmailには独自のAndroidおよびiPhoneアプリがあります。Agent-Native Mailには専用のスマートフォンアプリはありません。"
+    },
+    "rev:mail:note:address": {
+      "h": "a75adc9fb25f",
+      "t": "Mailのページには、既存のGmailアカウントをそのまま使い続けられると記載されています。"
+    },
     "orig:gmail:plans": {
       "h": "d1ad841e7c71",
       "t": "Gmail は 15 GB のストレージ付きで無料です。ストレージは Google Drive と Google Photos と共有されます。100 GB は月額 $1.99 です。仕事向けの Google Workspace は、年払いで1人あたり月額 $7 から利用できます。米国価格、2026年12月確認。"
@@ -337,16 +397,16 @@
       "t": "まだテストできません"
     },
     "gr:reviews/mail:Agent-Native Mail:Performance.s": {
-      "h": "7994323d4ef4",
-      "t": "公平に比較できるだけのメールが入ったテスト用メールボックスがないため、この2つの所要時間は計測していません。"
+      "h": "495485d3b95b",
+      "t": "Agent-Native MailはGmailアカウント内のメールを開くため、どちらのアプリもGoogleのサーバーに依存します。また、公平に計測できるだけのメール数が入ったテスト用メールボックスもありませんでした。"
     },
     "gr:reviews/mail:Agent-Native Mail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
     "gr:reviews/mail:Agent-Native Mail:User feedback.s": {
-      "h": "66cf4d9d547e",
-      "t": "Agent-Native Mail のユーザー評価を判定するのに必要な、実際に使ったユーザー10人分の意見を確認できていません。"
+      "h": "512665d5a966",
+      "t": "Agent-Nativeチーム以外の人によるAgent-Native Mailの最近の一次体験レポートは見つかりませんでした。評価には10件必要です。"
     },
     "gr:reviews/mail:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -369,8 +429,8 @@
       "t": "公開記録なし"
     },
     "gr:reviews/mail:Gmail:Performance.s": {
-      "h": "7994323d4ef4",
-      "t": "公平に比較できるだけのメールが入ったテスト用メールボックスがないため、この2つの所要時間は計測していません。"
+      "h": "495485d3b95b",
+      "t": "Agent-Native MailはGmailアカウント内のメールを開くため、どちらのアプリもGoogleのサーバーに依存します。また、公平に計測できるだけのメール数が入ったテスト用メールボックスもありませんでした。"
     },
     "gr:reviews/mail:Gmail:Performance.st": {
       "h": "51e3a01219f2",

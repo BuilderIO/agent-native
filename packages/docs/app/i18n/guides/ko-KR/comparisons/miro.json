@@ -173,8 +173,8 @@
       "t": "**보드마다 파일을 저장하세요.** 무료 Excalidraw는 그림 하나를 브라우저에 보관하고, 데이터를 지우면 지워질 수 있습니다. Excalidraw는 Plus 아래에 온라인 폴더를 제공합니다."
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
-      "h": "9658df54ea8a",
-      "t": "**표에는 모드가 필요합니다.** Excalidraw 자체가 로드맵에 이를 올렸습니다. Agent-Native 버전에서는 표 붙여넣기 모드가 복사한 스프레드시트 셀을 편집 가능한 표로 바꿉니다. 이게 없으면 담당자와 마감 목록은 다른 곳에 두세요."
+      "h": "abc72bf47e67",
+      "t": "**Paste table 모드를 사용하면** 스프레드시트 셀을 Agent-Native에서 편집할 수 있는 표로 바꿀 수 있습니다. Excalidraw 자체의 로드맵에는 아직 표 기능이 있으므로, 모드를 사용하지 않으면 담당자와 마감일을 다른 곳에서 관리해야 합니다."
     },
     "alt:miro:app:excalidraw.rev.q[0].text": {
       "h": "f9f1c28a823a",

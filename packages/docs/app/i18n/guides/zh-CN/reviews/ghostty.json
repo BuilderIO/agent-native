@@ -57,8 +57,8 @@
       "t": "Ghostty 是一款免费的终端应用，支持标签页、分屏和搜索。了解它与 Warp 在日常命令和团队工作流程方面的差异。"
     },
     "rev:ghostty:v.intro": {
-      "h": "1c9d5f94148f",
-      "t": "Ghostty 适合**已经熟悉自己 shell 的人**，他们想要一款打开就能用的终端。Warp 在编写命令和与队友分享结果方面提供更多帮助。"
+      "h": "082c5656ceaf",
+      "t": "**当命令在一长串日志里报错时，你怎么快速找到它并分享给别人？** Warp 在编写命令和与队友分享结果方面能提供更多帮助。"
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -435,6 +435,58 @@
     "rev:ghostty:qa[2][2]": {
       "h": "f0c017bbe9f0",
       "t": "Ghostty 1.4 新功能"
+    },
+    "rev:ghostty:note:edit-commands": {
+      "h": "8e0e6dd5da67",
+      "t": "在 Ghostty 中，使用 Fish 4.1 或更高版本，或 Nushell 0.111 或更高版本时，单击即可移动光标。在其他 shell 中是否可用，取决于 Ghostty 的 shell 集成。"
+    },
+    "rev:ghostty:note:suggestions": {
+      "h": "ec60338f9841",
+      "t": "Warp 会在您输入时推荐并补全命令。Ghostty 本身不提供此功能；在任一终端中，Fish 等 shell 都可以推荐命令。"
+    },
+    "rev:ghostty:note:command-blocks": {
+      "h": "d0d8cc767242",
+      "t": "Warp 会将每条命令及其输出作为一个区块，供您筛选或分享。Ghostty 可以选择某条命令的输出，但没有可供筛选或分享的区块。"
+    },
+    "rev:ghostty:note:search-output": {
+      "h": "78ab4ae0d6b5",
+      "t": "Warp 还可以在单个区块中搜索。Ghostty 内置了输出搜索功能。"
+    },
+    "rev:ghostty:note:split-panes": {
+      "h": "b7dbcffcf069",
+      "t": "Warp 和 Ghostty 都可以横向或纵向拆分窗口。"
+    },
+    "rev:ghostty:note:plain-english": {
+      "h": "fea5cce6cad1",
+      "t": "Warp 的代理可以将英文请求转换为命令。Ghostty 只能通过 Suggest commands 模组提供此功能，而且仅限 Mac。"
+    },
+    "rev:ghostty:note:command-palette": {
+      "h": "3ad1b03ddf23",
+      "t": "Warp 和 Ghostty 都有命令面板。"
+    },
+    "rev:ghostty:note:finish-alerts": {
+      "h": "5eeb23e31e62",
+      "t": "在 Ghostty 中，您可以在设置文件里启用此功能。"
+    },
+    "rev:ghostty:note:any-shell": {
+      "h": "7f573da14509",
+      "t": "Warp 支持运行 bash、zsh、fish 和 PowerShell；如果您使用其他 shell，它会切换到其中一种。Ghostty 会直接打开您使用的 shell。"
+    },
+    "rev:ghostty:note:share-output": {
+      "h": "02c3b4d7b5c5",
+      "t": "Ghostty 可以将输出保存到文件。"
+    },
+    "rev:ghostty:note:hotkey-window": {
+      "h": "408b6d3888cc",
+      "t": "Ghostty 将此功能称为 quick terminal。您可以自行设置快捷键，但在使用 GNOME 或 X11 的 Linux 上无法使用。Warp 的 quick terminal 在部分 Linux 桌面环境中也有使用限制。"
+    },
+    "rev:ghostty:note:windows": {
+      "h": "7ba61c4b8c8a",
+      "t": "Ghostty 的开发者已经放弃了推出 Windows 版本的计划。"
+    },
+    "rev:ghostty:note:mac-linux": {
+      "h": "55a7ede4e62e",
+      "t": "Warp 和 Ghostty 都有 Mac 和 Linux 版本。"
     },
     "orig:warp:plans": {
       "h": "3780f1b84c94",

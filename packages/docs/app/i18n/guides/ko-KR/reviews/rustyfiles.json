@@ -49,8 +49,8 @@
       "t": "RustyFiles는 Mac에서 두 폴더를 나란히 보여 주고 ZIP 파일을 풀기 전에 살펴볼 수 있게 해 줍니다. 다만 RustyFiles로 만든 ZIP에는 연결된 파일이 빠질 수 있습니다."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "3959266e1752",
-      "t": "RustyFiles는 두 개의 창을 나란히 보여 주는 무료 파일 관리자입니다. **Finder 창을 여러 개 띄워 두는 것보다 대량의 사진을 정리하고 ZIP 파일 내용을 살펴보는 일을 더 쉽게 해 줄까요?**"
+      "h": "a4bc04be2513",
+      "t": "**RustyFiles가 대량 사진 촬영본을 정리하고 ZIP 파일 안을 들여다보는 일을 Finder 창 여러 개를 오가는 것보다 쉽게 만들어 줄까요?**"
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -459,6 +459,46 @@
     "rev:rustyfiles:rep:fb[1].q[3].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025년"
+    },
+    "rev:rustyfiles:note:search-files": {
+      "h": "3ca69d7ce25d",
+      "t": "Finder는 파일 이름과 파일 안의 단어로 파일을 찾습니다. RustyFiles는 파일 안의 단어가 아니라 파일 이름을 검색합니다."
+    },
+    "rev:rustyfiles:note:make-and-open-zip-files": {
+      "h": "bf3c3d204584",
+      "t": "Finder: ZIP 파일을 만들고 열 수 있습니다. RustyFiles: ZIP 파일을 만들 때 연결된 파일은 포함하지 않습니다."
+    },
+    "rev:rustyfiles:note:color-tags": {
+      "h": "5531c1b3c674",
+      "t": "RustyFiles: 같은 단축키를 사용합니다."
+    },
+    "rev:rustyfiles:note:rename-many-files-at-once": {
+      "h": "097ea37cf835",
+      "t": "RustyFiles: 충돌이 있으면 알려 줍니다."
+    },
+    "rev:rustyfiles:note:airdrop": {
+      "h": "c628820c8ab4",
+      "t": "RustyFiles: Agent-Native 버전에서는 근거리 공유가 꺼져 있습니다. 제작사 웹사이트에서 받은 Mac 버전에는 AirDrop이 있습니다."
+    },
+    "rev:rustyfiles:note:smart-folders": {
+      "h": "adf41c6cab11",
+      "t": "RustyFiles: Finder에서 만든 스마트 폴더를 엽니다."
+    },
+    "rev:rustyfiles:note:run-the-desktop-and-its-icons": {
+      "h": "b2dbe0bc5eb5",
+      "t": "RustyFiles: Windows 버전에서만 가능합니다."
+    },
+    "rev:rustyfiles:note:see-whats-filling-your-disk": {
+      "h": "a17e4acbdd13",
+      "t": "Finder: Calculate all sizes를 켜면 폴더 크기를 표시하고 크기순으로 정렬할 수 있습니다. RustyFiles는 모든 파일과 폴더가 차지하는 공간을 합산합니다."
+    },
+    "rev:rustyfiles:note:compare-two-folders": {
+      "h": "120dc34b52b3",
+      "t": "RustyFiles에서는 Compare folders 모드가 필요합니다."
+    },
+    "rev:rustyfiles:note:copy-move-delete": {
+      "h": "cb2234eda360",
+      "t": "두 앱 모두 파일을 복사하고, 이동하고, 이름을 바꾸고, 삭제할 수 있으며 삭제한 파일은 휴지통으로 이동합니다. RustyFiles에서는 두 패널 사이에서 작업합니다."
     },
     "orig:finder:plans": {
       "h": "f55277071a8e",

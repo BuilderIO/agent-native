@@ -100,10 +100,6 @@
       "h": "b7021eff9ee4",
       "t": "Uma semana de trabalho no calendário do Thunderbird, com eventos de três calendários em três cores"
     },
-    "alt:google-calendar:app:thunderbird.slides[1].alt": {
-      "h": "1e0045b3a19c",
-      "t": "Thunderbird com pastas à esquerda, uma lista de pedidos no meio e um pedido aberto à direita"
-    },
     "alt:google-calendar:app:thunderbird.rev.intro": {
       "h": "21ce742ff5c0",
       "t": "O calendário do Thunderbird tem visualizações de dia, semana e mês, além de uma lista de tarefas ao lado. Esta análise cobre o calendário incluído no aplicativo.\n\nO calendário para computador do Thunderbird e o serviço separado de agendamento Appointment, criado pelos responsáveis pelo aplicativo, têm recursos diferentes."
@@ -189,16 +185,16 @@
       "t": "Nós criamos o Agent-Native Calendar. Esta análise cobre **o aplicativo web mais recente, separado da versão de código aberto**."
     },
     "alt:google-calendar:app:calendar.rev.good[0]": {
-      "h": "cbdc0218d61c",
-      "t": "**Mantenha seu Google Calendar.** Nossa página informa que as alterações são sincronizadas com ele."
+      "h": "d7388aa5a584",
+      "t": "**Mantenha seu Google Calendar.** As alterações que você fizer serão sincronizadas com ele."
     },
     "alt:google-calendar:app:calendar.rev.good[1]": {
       "h": "05d13991af91",
       "t": "**Sua família não precisa mudar nada.** O compartilhamento é configurado no Google Calendar, então um calendário compartilhado continua compartilhado."
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "0c2eca2c132c",
-      "t": "**Os convidados podem escolher um horário.** Nossa página informa que eles podem escolher entre seus horários disponíveis para agendamento."
+      "h": "dea0cbdf3472",
+      "t": "**Os convidados podem escolher um horário.** Eles escolhem entre os horários disponíveis no Agent-Native Calendar."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
       "h": "66238042b524",
@@ -289,8 +285,8 @@
       "t": "Os aplicativos do Google Calendar para celular podem mostrar esses calendários e adicionar eventos a eles. No computador, só é possível adicionar um calendário por link, e apenas se ele for público. O Agent-Native Calendar adiciona outros calendários por um link compartilhável, incluindo links do iCloud e do Outlook. O Thunderbird pode adicionar calendários que usam CalDAV, um padrão comum de calendário, e calendários compartilhados por link."
     },
     "cmp:google-calendar:row:google-events.note": {
-      "h": "8ead3f91a5c6",
-      "t": "Nossa página diz que o Agent-Native Calendar pode sincronizar alterações com o Google Calendar. O Thunderbird pode mostrar e alterar seus eventos do Google sem nenhum complemento. Os eventos continuam no Google Calendar."
+      "h": "95560c98fed7",
+      "t": "O Agent-Native Calendar pode sincronizar alterações com o Google Calendar. O Thunderbird pode mostrar e alterar seus eventos do Google sem precisar de complemento. Os eventos continuam no Google Calendar."
     },
     "cmp:google-calendar:row:find-time.note": {
       "h": "b436b3594674",
@@ -309,8 +305,8 @@
       "t": "O Google Calendar permite manter tarefas junto com os eventos. O Thunderbird tem uma lista de tarefas ao lado do calendário. As tarefas podem ficar em calendários compatíveis com elas. Não encontramos uma lista de tarefas no Agent-Native Calendar."
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "645507984144",
-      "t": "Uma conta pessoal gratuita do Google inclui uma página de agendamento, mas os planos Workspace Frontline e Essentials não incluem nenhuma. Nossa página diz que os convidados podem escolher entre seus horários disponíveis para agendamento no Agent-Native Calendar. O calendário de desktop do Thunderbird não tem página de agendamento. O serviço separado Appointment, oferecido pelos criadores do Thunderbird, cria uma página e pede que você entre com uma conta Thunderbird."
+      "h": "bf07180f4581",
+      "t": "Uma conta pessoal gratuita do Google oferece uma página de agendamento, mas os planos Workspace Frontline e Essentials não incluem nenhuma. Os convidados podem escolher entre os horários disponíveis no Agent-Native Calendar. O calendário para desktop do Thunderbird não tem página de agendamento. O serviço separado Appointment, dos criadores do Thunderbird, cria uma página e pede que você entre com uma conta Thunderbird."
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -381,8 +377,8 @@
       "t": "Meus eventos do Google Calendar serão transferidos?"
     },
     "cmp:google-calendar:qa[1][1]": {
-      "h": "347f806312ba",
-      "t": "Você pode continuar usando o Google Calendar. Nossa página diz que o Agent-Native Calendar sincroniza as alterações com ele."
+      "h": "20fc6d6a2370",
+      "t": "Você pode continuar usando o Google Calendar. O Agent-Native Calendar sincroniza as alterações com ele."
     },
     "cmp:google-calendar:qa[1][2]": {
       "h": "97649dff5065",
@@ -393,8 +389,8 @@
       "t": "O Agent-Native Calendar é uma alternativa gratuita ao Calendly?"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "774483c9317b",
-      "t": "Nossa página diz que os convidados podem escolher entre seus horários disponíveis para agendamento. Uma conta pessoal gratuita do Google já inclui uma página de agendamento, então comece por ela."
+      "h": "63bf21e893f3",
+      "t": "Os convidados podem escolher entre os horários disponíveis. Uma conta pessoal gratuita do Google já inclui uma página de agendamento, então comece por ela."
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",

@@ -384,6 +384,22 @@
       "h": "8bdfbd742036",
       "t": "GitHub，2026"
     },
+    "rev:deckcraft:note:pictures-and-charts": {
+      "h": "0cacb717c7c9",
+      "t": "兩者都能加入圖片和圖表。在 Mac 版 PowerPoint 中，修改數字後圖表會更新。DeckCraft 只支援部分底層資料編輯功能。"
+    },
+    "rev:deckcraft:note:themes": {
+      "h": "9a98cd4c6b9c",
+      "t": "兩者都能透過佈景主題或投影片母片，統一整份簡報的色彩、字型和版面配置。"
+    },
+    "rev:deckcraft:note:shapes": {
+      "h": "41fab018db41",
+      "t": "兩者都能讓您在圖案中輸入文字、對齊圖案，並選擇圖案的前後順序。"
+    },
+    "rev:deckcraft:note:tables": {
+      "h": "20f5fdd98d9f",
+      "t": "兩者都能插入表格，並直接在投影片上編輯儲存格。"
+    },
     "rev:deckcraft:note:editable-pptx-files": {
       "h": "fde81b151fe7",
       "t": "DeckCraft 可以開啟和儲存 PPTX 檔案。若要把修改後的內容傳回去，請在副本上操作。"

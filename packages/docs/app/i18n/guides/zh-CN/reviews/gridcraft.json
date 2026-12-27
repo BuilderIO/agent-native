@@ -588,6 +588,54 @@
       "h": "c129f189b2ed",
       "t": "Hacker News，2025"
     },
+    "rev:gridcraft:note:print-sheet": {
+      "h": "8e512f16b964",
+      "t": "Excel 允许您选择打印区域、方向和缩放比例。在 Chrome 中，GridCraft 可以打印选定区域、使用横向页面，并将工作表缩放到一页。 在 Agent-Native Desktop 中，按下 Print 没有任何反应。"
+    },
+    "rev:gridcraft:note:csv": {
+      "h": "19677e747083",
+      "t": "两者都可以将 CSV 文件按可编辑的列打开。GridCraft 会自动识别分隔符和文本编码，因此请检查列和字符是否显示正确。"
+    },
+    "rev:gridcraft:note:tables": {
+      "h": "2d2f7b40f16c",
+      "t": "两者都可以添加汇总行。在 GridCraft 中，直接在表格下方输入内容并不会将新行纳入表格。"
+    },
+    "rev:gridcraft:note:split-column": {
+      "h": "17f0d7fe7d2a",
+      "t": "两者都可以一步将包含全名的列拆分为名和姓。"
+    },
+    "rev:gridcraft:note:format-cells": {
+      "h": "72685f06b238",
+      "t": "两者都可以设置数字、日期和货币格式，也可以设置单元格颜色和边框。"
+    },
+    "rev:gridcraft:note:freeze-panes": {
+      "h": "f287a3a38c06",
+      "t": "两者都可以在滚动时固定标题行和首列，使其保持可见。"
+    },
+    "rev:gridcraft:note:several-sheets": {
+      "h": "6849c5b8e55f",
+      "t": "两款应用都可以添加、移动和复制工作表。一个工作表中的公式可以读取另一个工作表中的值。"
+    },
+    "rev:gridcraft:note:conditional-formatting": {
+      "h": "5a15b99008e0",
+      "t": "两者都可以在单元格的值超过您设定的限值时更改单元格颜色。"
+    },
+    "rev:gridcraft:note:lookups": {
+      "h": "eb8eb4ed745f",
+      "t": "两者都可以在另一个列表中查找完全匹配的内容，例如某款产品的价格。"
+    },
+    "rev:gridcraft:note:conditional-totals": {
+      "h": "00a4839e43dd",
+      "t": "两者都支持 SUMIFS、COUNTIFS 和 AVERAGEIFS，可用于带多个条件的计算。"
+    },
+    "rev:gridcraft:note:dropdowns": {
+      "h": "114593abde35",
+      "t": "两者都可以将输入限制为列表或数字范围。"
+    },
+    "rev:gridcraft:note:named-ranges": {
+      "h": "a5c61d010d00",
+      "t": "在任一应用中，您都可以为一个区域命名一次，然后在公式中使用该名称。"
+    },
     "rev:gridcraft:note:excel-macros": {
       "h": "39b48ddb8eeb",
       "t": "GridCraft 无法运行 Excel 宏。将我们的计算器保存为 .xlsx 后，宏就被移除了。"

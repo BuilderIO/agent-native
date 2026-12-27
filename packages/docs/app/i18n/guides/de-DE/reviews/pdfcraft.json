@@ -9,8 +9,8 @@
       "t": "Getestet im Dezember 2026 · PdfCraft 0.23.2 für Mac, das Befehlszeilen-Tool und die Web-Version"
     },
     "rev:pdfcraft:choice": {
-      "h": "01b692a07a81",
-      "t": "Ein kostenloser PDF-Editor, der sich wie Acrobat anfühlt"
+      "h": "f98efc0e80dd",
+      "t": "Eine kostenlose Adobe-Acrobat-Alternative zum Bearbeiten von PDFs"
     },
     "rev:pdfcraft:reason": {
       "h": "7013e9bf3a5f",
@@ -69,8 +69,8 @@
       "t": "**Arbeiten Sie offline und ohne Konto.** Die Desktop-App läuft auf Mac, Windows und Linux. Laut den Entwicklern erfasst sie keine Nutzungsdaten."
     },
     "rev:pdfcraft:v.good[3]": {
-      "h": "51b489c92cee",
-      "t": "**Beim Speichern bleibt das Original hier unverändert.** Suchen Sie in Downloads nach der bearbeiteten Kopie."
+      "h": "9f49f7f06f43",
+      "t": "**Der Web-Editor speichert eine Kopie.** Schau im Downloads-Ordner nach dem bearbeiteten PDF. Dein Original bleibt dort, wo du es gelassen hast."
     },
     "rev:pdfcraft:v.bad[0]": {
       "h": "d469ddca5b66",
@@ -97,40 +97,40 @@
       "t": "Reiseführerseiten in PdfCraft, mit Werkzeugen links und einer ausgewählten Seite zwischen den Miniaturansichten in der Mitte"
     },
     "rev:pdfcraft:slides[0].alt": {
-      "h": "021490284b6d",
-      "t": "Die Ansicht „Organize pages“ in PdfCraft mit einem erfundenen dreiseitigen PDF. Ein Klick auf die Drehen-Schaltfläche unter Seite zwei dreht sie im Uhrzeigersinn in vier Vierteldrehungen zurück in die aufrechte Position."
+      "h": "9998b5e8c7fc",
+      "t": "NASAs Earth at Night geöffnet in PdfCraft, mit einer Werkzeugliste links, Doppelseiten in der Mitte und Lesezeichen rechts"
     },
     "rev:pdfcraft:slides[0].clip.alt": {
       "h": "021490284b6d",
       "t": "Die Ansicht „Organize pages“ in PdfCraft mit einem erfundenen dreiseitigen PDF. Ein Klick auf die Drehen-Schaltfläche unter Seite zwei dreht sie im Uhrzeigersinn in vier Vierteldrehungen zurück in die aufrechte Position."
     },
     "rev:pdfcraft:slides[1].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "Die Ansicht „Organize pages“ in PdfCraft mit einem erfundenen zweiseitigen PDF. Ein Klick auf die Miniaturansicht von Seite 2 wählt sie aus und ändert „Pages selected“ von 1 auf 2. Ein anschließender Klick auf Seite 1 wählt diese Seite wieder aus."
+      "h": "021490284b6d",
+      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen dreiseitigen PDF. Ein Klick auf den Drehen-Button unter Seite zwei dreht sie im Uhrzeigersinn über vier Vierteldrehungen wieder aufrecht."
     },
     "rev:pdfcraft:slides[1].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "Die Ansicht „Organize pages“ in PdfCraft mit einem erfundenen zweiseitigen PDF. Ein Klick auf die Miniaturansicht von Seite 2 wählt sie aus und ändert „Pages selected“ von 1 auf 2. Ein anschließender Klick auf Seite 1 wählt diese Seite wieder aus."
+      "h": "021490284b6d",
+      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen dreiseitigen PDF. Ein Klick auf den Drehen-Button unter Seite zwei dreht sie im Uhrzeigersinn über vier Vierteldrehungen wieder aufrecht."
     },
     "rev:pdfcraft:slides[2].alt": {
-      "h": "4636059a8485",
-      "t": "Die Textkorrekturansicht von PdfCraft mit einer erfundenen Seite, die nur aus einem Bild besteht. Die OCR erkennt die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
+      "h": "6454c9a4c2ff",
+      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
     },
     "rev:pdfcraft:slides[2].caption": {
       "h": "0f07397b7d54",
       "t": "Die Seite ist erfunden."
     },
     "rev:pdfcraft:slides[2].clip.alt": {
-      "h": "4636059a8485",
-      "t": "Die Textkorrekturansicht von PdfCraft mit einer erfundenen Seite, die nur aus einem Bild besteht. Die OCR erkennt die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
+      "h": "6454c9a4c2ff",
+      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
     },
     "rev:pdfcraft:slides[2].clip.caption": {
       "h": "0f07397b7d54",
       "t": "Die Seite ist erfunden."
     },
     "rev:pdfcraft:slides[3].alt": {
-      "h": "9998b5e8c7fc",
-      "t": "NASA’s Earth at Night in PdfCraft geöffnet, mit einer Werkzeugliste links, Doppelseiten in der Mitte und Lesezeichen rechts"
+      "h": "4636059a8485",
+      "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
     },
     "rev:pdfcraft:slides[3].credit.text": {
       "h": "06552eff6885",
@@ -225,8 +225,8 @@
       "t": "10 von 23 sahen richtig aus"
     },
     "rev:pdfcraft:compat.table.row[0].c[1]": {
-      "h": "c3f1e4510036",
-      "t": "Alle 23 PDFs behielten die Drehung der ersten Seite und die Löschung der zweiten Seite bei. Bei 91 von 886 Seiten sahen 10 Dateien richtig aus, sechs wiesen Unterschiede auf und bei sieben war das Ergebnis nicht eindeutig."
+      "h": "5b43e510ab1e",
+      "t": "Alle 23 PDFs behielten die gedrehte erste Seite und die entfernte zweite Seite bei. Wir haben 91 von 886 Seiten geprüft. Sechs Dateien zeigten Unterschiede und sieben waren zu knapp, um sie eindeutig zu beurteilen."
     },
     "rev:pdfcraft:compat.table.row[1].c[0]": {
       "h": "d9c19d970804",
@@ -249,8 +249,8 @@
       "t": "Kann PdfCraft Seiten zusammenfügen, aufteilen und neu anordnen?"
     },
     "rev:pdfcraft:story:pages.body": {
-      "h": "83e172ecdf02",
-      "t": "**In der Miniaturansicht sehen Sie, welche Seiten verschoben werden müssen.** Alle hier gespeicherten Kopien behielten die Drehung und das Löschen bei, aber manche sahen anders aus und bei anderen war der Unterschied kaum erkennbar.\n\nDer Rezensent von XDA nennt „Seiten organisieren“ „wahrscheinlich eines der Werkzeuge, auf die ich mich am meisten verlasse“.\n\nBei Stapelverarbeitung über die Befehlszeile erhält beim Zusammenführen jede Datei ein Lesezeichen, darunter stehen ihre ursprünglichen Lesezeichen. Nach dem Aufteilen eines Buchs sahen die Seiten gleich aus, aber ein Titel fehlte im durchsuchbaren Text und ein Bindestrich hatte sich geändert.\n\nSuchen Sie nach einer Überschrift und kopieren Sie eine Textstelle, bevor Sie die Kapitel weitergeben."
+      "h": "1d65ccb02601",
+      "t": "**Die Miniaturansicht macht es leicht, eine falsch einsortierte Seite zu entdecken.** Jede Web-Kopie behielt die Seitendrehung und -löschung bei, auch wenn einige Seiten anders aussahen.\n\nWenn du Dateien über die Kommandozeile zusammenführst, bekommt jede ein Lesezeichen mit ihren ursprünglichen Lesezeichen darunter. Als wir ein Buch aufgeteilt haben, sahen die Seiten gleich aus, aber ein Titel verschwand aus dem durchsuchbaren Text und ein Bindestrich änderte sich.\n\nSuche nach einer Überschrift und kopiere eine Passage, bevor du die Kapitel verteilst."
     },
     "rev:pdfcraft:story:pages.img[0].alt": {
       "h": "7b65abc66796",
@@ -261,16 +261,16 @@
       "t": "Die Ansicht „Organize pages“ in Acrobat Pro mit Miniaturansichten desselben Buchs und einer ausgewählten Seite"
     },
     "rev:pdfcraft:story:pages.credit[0]": {
-      "h": "5ec7049ca8a3",
-      "t": "XDA-Testbericht zu PdfCraft"
+      "h": "b245d9910006",
+      "t": "PdfCraft beim Organisieren von Seiten"
     },
     "rev:pdfcraft:story:pages.credit[1]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
     "rev:pdfcraft:story:pages.credit[2]": {
-      "h": "b245d9910006",
-      "t": "PdfCraft zum Organisieren von Seiten"
+      "h": "06552eff6885",
+      "t": "NASA"
     },
     "rev:pdfcraft:story:pages.credit[3]": {
       "h": "a137f17a19a0",
@@ -285,8 +285,8 @@
       "t": "Kann PdfCraft ein Formular ausfüllen und unterschreiben?"
     },
     "rev:pdfcraft:story:forms.body": {
-      "h": "814a8809187d",
-      "t": "**Gewöhnliche Formulare funktionierten, aber prüfen Sie die Kopie im Reader des Empfängers.** MuPDF zeigte die Antworten in allen drei Formularen an, die über die Befehlszeile ausgefüllt worden waren. In Acrobat haben wir sie nicht geprüft.\n\nPdfCraft weist darauf hin, dass manche älteren Behördenformulare nur eingeschränkt unterstützt werden. Sie können eine Unterschrift und ein Datum eingeben, aber keinen vertrauenswürdigen Zeitstempel hinzufügen, der bestätigt, wann Sie unterschrieben haben."
+      "h": "f6c3603b2521",
+      "t": "**Prüfe das gespeicherte Formular in dem Reader, den dein Empfänger nutzt.** Unsere Antworten waren in MuPDF sichtbar, aber wir haben sie nicht in Acrobat geprüft. PdfCraft warnt, dass einige ältere Behördenformulare nur eingeschränkt unterstützt werden.\n\nDu kannst eine Unterschrift und ein Datum eintippen, wie hier gezeigt. Du kannst keinen vertrauenswürdigen Zeitstempel hinzufügen, um zu belegen, wann du unterschrieben hast."
     },
     "rev:pdfcraft:story:forms.img[0].alt": {
       "h": "5724f9b03b61",
@@ -305,8 +305,8 @@
       "t": "Kann PdfCraft den Text in einem PDF bearbeiten?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "097f28868146",
-      "t": "**Wenn Sie das Originaldokument haben, bearbeiten Sie es dort und erstellen Sie ein neues PDF.** Eine Änderung um ein Wort über die Befehlszeile verschob auf einer Seite Aufzählungszeichen und Einzüge, obwohl die Schrift gleich blieb.\n\nAuf dem Mac markieren Kästchen den bearbeitbaren Text. PdfCraft verwendet nur offen lizenzierte Schriften, die auf Ihrem Computer installiert sind. Daher kann der Ersatztext anders aussehen."
+      "h": "f1282021b785",
+      "t": "**Wenn du das Originaldokument hast, bearbeite es dort und erstelle ein neues PDF.** Das Ändern eines einzelnen Wortes verschob Aufzählungszeichen und Einzüge auf einer Seite, obwohl die Schriftart gleich blieb.\n\nAuf dem Mac markieren Rahmen den Text, den du bearbeiten kannst. PdfCraft nutzt nur offen lizenzierte Schriftarten, die auf deinem Computer installiert sind, sodass der Ersatz anders aussehen kann."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -472,9 +472,61 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
+    "rev:pdfcraft:note:fill-forms": {
+      "h": "cefc18710e6f",
+      "t": "Das Kommandozeilen-Tool von PdfCraft behielt Antworten in drei gewöhnlichen Formularen bei. Es unterstützt einen älteren Formulartyp, den manche Behörden nutzen, nur teilweise. In Acrobat Pro blieben Text, Kontrollkästchen und Listenauswahl in einem Formular nach dem Speichern und erneuten Öffnen bearbeitbar."
+    },
+    "rev:pdfcraft:note:edit-text": {
+      "h": "820f24996fe9",
+      "t": "Das Kommandozeilen-Tool von PdfCraft ersetzte ein Wort, aber Aufzählungszeichen und Einzüge verschoben sich auf einer Seite. Es weigerte sich, eine signierte Datei zu bearbeiten. Seine Macher warnen, dass die Textbearbeitung eingeschränkt ist. In Acrobat Pro behielt eine Änderung um ein Wort nach dem erneuten Öffnen dieselben Zeilenumbrüche bei. Spalten, Tabellen oder Scans haben wir nicht getestet."
+    },
+    "rev:pdfcraft:note:review-comments": {
+      "h": "f47430769771",
+      "t": "Eine Notiz und eine Markierung, die mit dem Kommandozeilen-Tool von PdfCraft hinzugefügt wurden, erschienen in einem anderen PDF-Reader."
+    },
+    "rev:pdfcraft:note:organize-pages": {
+      "h": "8ad6486fb29b",
+      "t": "PdfCraft wendet Seitenänderungen an, wenn du speicherst. Der Web-Editor lädt eine Kopie herunter. Das Kommandozeilen-Tool überschreibt das Original, sofern du ihm keinen neuen Dateinamen gibst."
+    },
+    "rev:pdfcraft:note:combine-pdfs": {
+      "h": "97c840dbaa9b",
+      "t": "Das Kommandozeilen-Tool von PdfCraft gab jeder Datei ihr eigenes Lesezeichen und behielt die ursprünglichen Lesezeichen darunter bei."
+    },
+    "rev:pdfcraft:note:searchable-scans": {
+      "h": "c0e24fc720f8",
+      "t": "PdfCraft kann ein PDF oder mehrere ausgewählte PDFs auf deinem Computer lesen."
+    },
+    "rev:pdfcraft:note:word-export": {
+      "h": "36e3bcd04b5a",
+      "t": "Rechne damit, das Layout in Word nach dem Export aus PdfCraft zu reparieren. Bei einem einfachen zweiseitigen Export aus Acrobat Pro blieb der Text bearbeitbar und die Zeilenumbrüche sowie die nummerierte Liste blieben erhalten. Der fette Titel wanderte in die Kopfzeile mit automatischen Seitenzahlen. Das Dokument hatte keine Spalten, Tabellen, Bilder oder Scans."
+    },
+    "rev:pdfcraft:note:direct-scanning": {
+      "h": "f1eb4e54e686",
+      "t": "Scanne zuerst in einer separaten App und öffne das PDF dann in PdfCraft."
+    },
+    "rev:pdfcraft:note:ocr-corrections": {
+      "h": "a3ed9990147e",
+      "t": "Acrobat markiert Wörter, bei denen es unsicher ist. PdfCraft hebt sie nur hervor, wenn du Tesseract installierst, einen kostenlosen Textleser."
+    },
+    "rev:pdfcraft:note:compare-versions": {
+      "h": "d1f6fc1f0d19",
+      "t": "PdfCraft zeigt beide Versionen nebeneinander, fasst aber Änderungen an Bildern, Kommentaren und Formatierung zusammen."
+    },
+    "rev:pdfcraft:note:accented-text-recognition": {
+      "h": "4faefec9e133",
+      "t": "Der integrierte Leser von PdfCraft übersieht Akzente, prüfe also Namen wie José. Die Installation von Tesseract, einem kostenlosen Textleser, fügt weitere Sprachen hinzu."
+    },
+    "rev:pdfcraft:note:permanent-redaction": {
+      "h": "b3387ae161b3",
+      "t": "Meide PdfCraft für Scans, Fotos und sensible Details. Das sichtbare Wort verschwand, aber die Mac-App löschte auch das Foto dahinter. Das Kommandozeilen-Tool ließ das Wort in versteckten Bildbeschreibungen stehen. Acrobat behielt das Foto. Mit eingeschalteter Bereinigung entfernte es das versteckte Wort, verwandelte aber die meisten Seiten in Bilder ohne auswählbaren Text. Mit ausgeschalteter Bereinigung blieb das versteckte Wort erhalten."
+    },
+    "rev:pdfcraft:note:trusted-timestamps": {
+      "h": "a7d10919ffe7",
+      "t": "PdfCraft kann keinen Zeitstempelserver abfragen, um zu bestätigen, wann du unterschrieben hast."
+    },
     "rev:pdfcraft:note:sign-documents": {
-      "h": "3ab84350d519",
-      "t": "PdfCraft unterstützt auf dem Mac getippte und zertifikatsbasierte Signaturen über die Befehlszeile. Die Entwickler führen außerdem gezeichnete Signaturen auf."
+      "h": "b2dcbf885f94",
+      "t": "PdfCraft unterstützt getippte und Zertifikatssignaturen über die Kommandozeile auf dem Mac. Seine Macher nennen auch gezeichnete Signaturen. Wir konnten das PDF in Acrobat Pro nicht signieren, weil das Erstellen einer digitalen ID ein Passwort erforderte, das wir nicht eingegeben haben."
     },
     "orig:acrobat:plans": {
       "h": "f099735d2c81",
@@ -563,6 +615,22 @@
     "orig:acrobat:st:redacting-a-page-with-a-photo.credit[2]": {
       "h": "f624ec9eb981",
       "t": "PdfCrafts offenes Issue zu Bildern"
+    },
+    "rev:pdfcraft:slides[0].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[3].caption": {
+      "h": "0f07397b7d54",
+      "t": "Die Seite ist erfunden."
+    },
+    "rev:pdfcraft:slides[3].clip.alt": {
+      "h": "4636059a8485",
+      "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
+    },
+    "rev:pdfcraft:slides[3].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "Die Seite ist erfunden."
     }
   }
 }

@@ -53,8 +53,8 @@
       "t": "Syncthing は、自分のデバイス間でフォルダを無料で同期できます。両方のデバイスが同時にオンラインである必要があり、クライアントに送れる Dropbox のようなリンクはありません。"
     },
     "rev:syncthing:v.intro": {
-      "h": "6ea9b798ffe8",
-      "t": "**主に自分のコンピューター間でファイルを移動するために Dropbox を使っているなら、Syncthing が向いています。** クライアントにブラウザーで開けるリンクを送る必要がある場合や、コンピューターの電源が切れていてもファイルにアクセスしたい場合は、Dropbox を使い続けましょう。"
+      "h": "1b65cbd99867",
+      "t": "**Dropboxをやめても、コンピュータの電源がオフのときにファイルへアクセスできるでしょうか？** クライアントがブラウザでリンクを開く必要がある場合は、Dropboxを残してください。"
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -431,6 +431,30 @@
     "rev:syncthing:rep:fb[0].q[3].source": {
       "h": "6c28bd25fb65",
       "t": "Hacker News、2023年"
+    },
+    "rev:syncthing:note:earlier-versions-and-deleted-files": {
+      "h": "152a221262d5",
+      "t": "Dropbox：Basic では30日間です。Syncthing：有効にすると、ほかのデバイスからの変更のみが保存されます。"
+    },
+    "rev:syncthing:note:share-without-letting-others-make-changes": {
+      "h": "749095de3b43",
+      "t": "Dropbox：フォルダのリンクは閲覧とダウンロードのみ可能にできます。Syncthing：フォルダを Send Only に設定すると、ペアリング済みデバイスからの変更が自分のコピーに反映されません。"
+    },
+    "rev:syncthing:note:choose-what-each-computer-keeps": {
+      "h": "ab2bbb07a970",
+      "t": "Syncthing：ルールのリストで設定します。"
+    },
+    "rev:syncthing:note:iphone-and-ipad-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing：ほかの開発者が作成したものです。"
+    },
+    "rev:syncthing:note:android-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing：ほかの開発者が作成したものです。"
+    },
+    "rev:syncthing:note:straight-across-your-home-or-office-network": {
+      "h": "9e2ed45cedcc",
+      "t": "Dropbox：Dropbox が推奨する Mac 版にはありません。Syncthing：パソコン同士が直接同期します。"
     },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",

@@ -429,8 +429,8 @@
       "t": "QCAD 试用版中的文件能在 Community 中打开吗？"
     },
     "alt:autocad:app:qcad.rev.qa[0].a": {
-      "h": "b973a35cd444",
-      "t": "**不能。**试用版包含 Professional 的 DWG 导入器。Community 能打开部分 DXF 2018 文件，但只能保存为 DXF 2000 (R15)。如果您需要较新的格式，请保留原文件。"
+      "h": "ede60b2cbebe",
+      "t": "**试用版包含 Professional 的 DWG 导入器。** QCAD Community 不包含此功能。Community 可以打开部分 DXF 2018 文件，但只能保存为 DXF 2000 (R15)。如果需要较新的格式，请保留原文件。"
     },
     "alt:autocad:app:qcad.rev.qa[0].sources[0]": {
       "h": "5d671adf56c4",
@@ -481,8 +481,8 @@
       "t": "我能把图纸发回给用 AutoCAD 的人吗？"
     },
     "alt:autocad:compat.body": {
-      "h": "a12492aa45c0",
-      "t": "**保留原始 DWG。** 如果 DXF 可以接受，就发一份只改了一处的副本，请收件人在 AutoCAD 里打开，试着改你的修改、切换布局，并检查关联图纸。Agent-Native 版的 CADCraft 需要 DXF，它的制作者提醒单独的桌面应用保存 DWG 时可能会丢失对象。一位用户报告，CADCraft 保存的 DWG 在 AutoCAD 里打开后只能切换一次布局。"
+      "h": "0a61915b7c73",
+      "t": "**请保留原始 DWG 文件。** 如果客户接受 DXF，请发送一份仅修改一处的副本。请客户用 AutoCAD 编辑，并切换布局、检查关联图纸。\n\n你在这里获得的 CADCraft 应用需要使用 DXF。开发者提醒，单独的桌面应用在保存 DWG 时可能会丢失对象。一位用户反馈，CADCraft 保存的 DWG 可以在 AutoCAD 中打开，但只能切换一次布局。"
     },
     "alt:autocad:compat.evidence": {
       "h": "5c86c40bcca3",

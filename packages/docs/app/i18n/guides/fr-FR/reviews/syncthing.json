@@ -53,8 +53,8 @@
       "t": "Syncthing synchronise gratuitement des dossiers entre vos propres appareils. Les deux appareils doivent être connectés en même temps, et il n’y a pas de lien à envoyer à un client comme avec Dropbox."
     },
     "rev:syncthing:v.intro": {
-      "h": "6ea9b798ffe8",
-      "t": "**Syncthing vous convient si vous utilisez surtout Dropbox pour déplacer des fichiers entre vos propres ordinateurs.** Gardez Dropbox si vos clients doivent ouvrir un lien dans un navigateur ou si vous voulez accéder à vos fichiers quand vos ordinateurs sont éteints."
+      "h": "1b65cbd99867",
+      "t": "**Pouvez-vous quitter Dropbox tout en accédant à vos fichiers lorsque vos ordinateurs sont éteints ?** Gardez Dropbox si vos clients doivent pouvoir ouvrir un lien dans un navigateur."
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -431,6 +431,30 @@
     "rev:syncthing:rep:fb[0].q[3].source": {
       "h": "6c28bd25fb65",
       "t": "Hacker News, 2023"
+    },
+    "rev:syncthing:note:earlier-versions-and-deleted-files": {
+      "h": "152a221262d5",
+      "t": "Dropbox : 30 jours avec Basic. Syncthing : vous devez l’activer, et il n’enregistre que les modifications provenant d’autres appareils."
+    },
+    "rev:syncthing:note:share-without-letting-others-make-changes": {
+      "h": "749095de3b43",
+      "t": "Dropbox : un lien vers un dossier peut être en lecture seule, pour consulter et télécharger les fichiers. Syncthing : réglez votre dossier sur Send Only pour que les modifications provenant des appareils associés ne soient pas répercutées dans votre copie."
+    },
+    "rev:syncthing:note:choose-what-each-computer-keeps": {
+      "h": "ab2bbb07a970",
+      "t": "Syncthing : avec une liste de règles."
+    },
+    "rev:syncthing:note:iphone-and-ipad-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing : créé par d’autres développeurs."
+    },
+    "rev:syncthing:note:android-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing : créé par d’autres développeurs."
+    },
+    "rev:syncthing:note:straight-across-your-home-or-office-network": {
+      "h": "9e2ed45cedcc",
+      "t": "Dropbox : pas dans la version Mac recommandée par Dropbox. Syncthing : les ordinateurs se synchronisent directement entre eux."
     },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",

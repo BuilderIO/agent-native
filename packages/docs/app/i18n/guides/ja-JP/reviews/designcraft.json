@@ -376,6 +376,58 @@
       "h": "8bdfbd742036",
       "t": "GitHub、2026年"
     },
+    "rev:designcraft:note:open-indd-files": {
+      "h": "7525bfb6deb9",
+      "t": "DesignCraftはInDesignファイルを開くときに変換し、脚注を通知なく削除します。開いた4つのファイルすべてでテキストが欠落し、3つではフォントも不足していました。"
+    },
+    "rev:designcraft:note:paragraph-and-character-styles": {
+      "h": "177a87bb8e9f",
+      "t": "DesignCraftでスタイルを変更すると、そのスタイルを使っているテキストも更新されます。どちらのアプリも、すべての価格など、パターンに一致するテキストの書式設定に対応しています。"
+    },
+    "rev:designcraft:note:parent-pages": {
+      "h": "b1519ff20cb7",
+      "t": "ページ番号や繰り返し表示するアートワークを親ページに配置すると、その親ページを使うすべてのページを更新できます。"
+    },
+    "rev:designcraft:note:tables": {
+      "h": "15204838629a",
+      "t": "DesignCraft はヘッダー、結合セル、複数ページにまたがる表に対応しています。InDesign にある表のオプションの一部はありません。"
+    },
+    "rev:designcraft:note:warnings-before-you-print-and-packaging": {
+      "h": "5c7571b74a89",
+      "t": "InDesign と DesignCraft では、見つからないフォントや画像、枠に収まらないテキストを確認でき、必要なファイルを1つのフォルダにまとめられます。"
+    },
+    "rev:designcraft:note:spelling-and-hyphenation-in-many-languages": {
+      "h": "9597bfdcee49",
+      "t": "DesignCraft には英語のスペルチェック辞書があります。他の言語では辞書をインストールする必要があり、ハイフネーションに対応する言語は約20言語です。"
+    },
+    "rev:designcraft:note:save-indd-files": {
+      "h": "e6f4e02bf599",
+      "t": "DesignCraft では .indd ファイルを保存できません。レイアウトを InDesign に戻すには、IDML 形式で書き出します。"
+    },
+    "rev:designcraft:note:share-a-link-for-comments": {
+      "h": "8c728da17c1f",
+      "t": "InDesign ではウェブリンクからコメントを集められます。DesignCraft では PDF を送ります。"
+    },
+    "rev:designcraft:note:see-each-ink-before-printing": {
+      "h": "04fca9f73b20",
+      "t": "どちらのアプリでも、特色を含めてインクを1色ずつプレビューできます。"
+    },
+    "rev:designcraft:note:epub-books": {
+      "h": "8c3ae2c1a4f1",
+      "t": "どちらのアプリも EPUB 形式で書き出せます。DesignCraft では、見出しを h1 に設定し、「Split Document」を有効にして書き出しタグで分割すると、目次に両方の章が表示されました。DesignCraft では固定レイアウトのページが画像になるため、読み上げ順は別途確認してください。"
+    },
+    "rev:designcraft:note:contents-indexes-and-multi-file-books": {
+      "h": "047787fbad0d",
+      "t": "DesignCraft では章をまとめて1冊の本にし、目次を作成できます。本全体を通した1つの索引は作成できません。"
+    },
+    "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
+      "h": "a2c6ce0a77f2",
+      "t": "どちらのアプリもこの機能を「Data Merge」と呼びます。ここではスプレッドシートを選べないため、宛名印刷には InDesign か DesignCraft の別のデスクトップアプリを使います。"
+    },
+    "rev:designcraft:note:indesign-plug-ins-and-scripts": {
+      "h": "2b589968304b",
+      "t": "DesignCraft は独自のスクリプトと AI アシスタントに対応しています。InDesign のプラグインやスクリプトは動作しません。"
+    },
     "rev:designcraft:note:open-and-save-idml": {
       "h": "03837a09836c",
       "t": "どちらのアプリも IDML でレイアウトをやり取りできます。DesignCraft は読み込み時に後注を削除するため、別にコピーを保存しておきましょう。"

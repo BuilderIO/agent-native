@@ -37,8 +37,8 @@
       "t": "After Effects 中显示日照时长的图表，下方打开着 Graph Editor"
     },
     "alt:after-effects:orig.rev.intro": {
-      "h": "d3bedb08cfb7",
-      "t": "After Effects 是客户和模板默认使用的行业标准，因此有人之后需要调整时间时，图层和关键帧可以随成片一起交接。"
+      "h": "0b8ddc7a83e0",
+      "t": "After Effects **是客户和模板默认采用的行业标准**，因此当有人之后需要调整时间时，图层和关键帧仍可随成片一起使用。"
     },
     "alt:after-effects:orig.rev.good[0]": {
       "h": "970cfa7363fa",
@@ -109,8 +109,8 @@
       "t": "**在两款免费应用中，只有 EffectCraft 能打开 After Effects 项目。**可以用它查看旧项目，但别用它来完成项目。我们重新链接缺失片段并保存后，部分素材丢失了，所以请先在 After Effects 中渲染好镜头。"
     },
     "alt:after-effects:app:effectcraft.good": {
-      "h": "11e9d8c5aad7",
-      "t": "EffectCraft 不只适合制作标题，其文档还介绍了轨道遮罩、运动模糊、跟踪、抠像和 3D 摄像机。**它的命令行工具可以导出透明背景的标题**，方便叠加到视频编辑器中的素材上。"
+      "h": "2c7670166edd",
+      "t": "EffectCraft 的功能远不止标题，还包括轨道遮罩、运动模糊、跟踪、抠像和 3D 摄像机。**它的命令行工具可以导出带透明背景的标题**，方便叠加到视频编辑器中的素材上。"
     },
     "alt:after-effects:app:effectcraft.bad": {
       "h": "ff8edd0c9548",
@@ -137,16 +137,16 @@
       "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
     },
     "alt:after-effects:app:effectcraft.rev.intro": {
-      "h": "0b21c3b3a05a",
-      "t": "EffectCraft 是最接近 After Effects 工作方式的免费替代品，适合开始新项目，不适合完成客户项目。"
+      "h": "eef72816d01b",
+      "t": "EffectCraft 是免费工具中最接近 After Effects 工作方式的选择，**适合用来开始新项目，而不是完成客户项目**。"
     },
     "alt:after-effects:app:effectcraft.rev.good[0]": {
       "h": "3ef99677c431",
       "t": "**标题可以叠加在其他素材上。**EffectCraft 的命令行工具导出了透明标题，我们可以将它叠加到已完成的片段上。"
     },
     "alt:after-effects:app:effectcraft.rev.good[1]": {
-      "h": "1bb4056a22e0",
-      "t": "**功能不止于标题。**文档介绍了轨道遮罩、运动模糊、跟踪、抠像和 3D 摄像机，您可以用它规划完整镜头。"
+      "h": "e3bcfffbead3",
+      "t": "**跟踪到的运动可以用来驱动图层。**你可以将标题固定在移动的物体上，也可以抠除标题后面的绿幕。我们还没有试过这两种功能。"
     },
     "alt:after-effects:app:effectcraft.rev.good[2]": {
       "h": "d800dab872f0",
@@ -181,12 +181,12 @@
       "t": "GitHub，2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].text": {
-      "h": "f97aabf4c088",
-      "t": "使用 GPU 渲染时，VRAM 占用会随着每帧渲染而增加，并且不会释放。"
+      "h": "753e499bff06",
+      "t": "我第一个 wiggle 表达式把太阳光线图层弄坏了。EffectCraft 立刻标出了问题，但我只能用普通数学表达式重写它。"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub，2026"
+      "h": "153caa894202",
+      "t": "Hashnode，2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].text": {
       "h": "db80d89b60fb",
@@ -245,8 +245,8 @@
       "t": "一部关于挪威北极地区的影片，使用 HyperFrames 制作。拖动播放头，画面从片名移到白雪覆盖的河流，再到特罗姆瑟日照时长图表，最后回到片名。"
     },
     "alt:after-effects:app:hyperframes.rev.intro": {
-      "h": "e5ad5a66160e",
-      "t": "HyperFrames 与其说是 After Effects 的替代品，不如说是用来自动制作反复要做的视频的工具。"
+      "h": "70436ad869cb",
+      "t": "HyperFrames 与其说是 After Effects 的替代品，不如说是**一种自动制作重复视频的方法**。"
     },
     "alt:after-effects:app:hyperframes.rev.good[0]": {
       "h": "dc3225ed7029",
@@ -376,9 +376,13 @@
       "h": "8e04af012eb0",
       "t": "After Effects 中显示日照时长图表，下方打开了图表编辑器"
     },
+    "cmp:after-effects:gridIntro": {
+      "h": "3631a5766bc2",
+      "t": "**三款应用都能制作动画标题。**到了特效镜头，差距就显现出来了：HyperFrames 没有绿幕抠像工具，也没有通用的运动跟踪器。\n\nEffectCraft 列出的工具大多与 After Effects 相同，但无法加载旧项目可能用到的插件或 .ffx 预设。"
+    },
     "cmp:after-effects:takeaway": {
-      "h": "d3324abb628c",
-      "t": "如果您为自己的频道或公司制作标题、字幕条和分层图形，而且厌倦了每月为此付费，可以选择 EffectCraft。从新项目开始，把有截止日期的项目留在原处。\n\n如果您反复制作只替换文字或数字的视频，或者已经在使用编程代理，可以选择 HyperFrames。\n\n**如果客户会发给您 .aep 文件、您的视觉风格依赖付费插件**，或者延迟交付的损失超过订阅费，请继续使用 After Effects。这两款免费应用都无法运行 After Effects 插件，也不能放心地用来完成客户项目。"
+      "h": "329c967ecda0",
+      "t": "**如果你想为自己的频道制作标题、字幕条和分层图形，并且厌倦了按月付费，请选择 EffectCraft。**从新项目开始，把有截止日期的项目留在原处。\n\n**如果你反复制作同一类视频，只更换文字或数字，或者已经在使用编码代理，请选择 HyperFrames。**\n\n**如果客户会发给你 .aep 文件、你的视觉风格依赖付费插件，或延迟交付的代价高于订阅费，请继续使用 After Effects。**这两款免费应用都无法运行 After Effects 插件，也不能放心地用来完成客户项目。"
     },
     "cmp:after-effects:method": {
       "h": "deb5dfa95cbe",
@@ -472,17 +476,29 @@
       "h": "e8a31ec03d5c",
       "t": "Hacker News，2021 年"
     },
+    "cmp:after-effects:fb[1].love": {
+      "h": "1e812181e71b",
+      "t": "**让旧款 Mac 重获新生。**一位用户的 macOS 无法运行较新版本的 After Effects，并称 EffectCraft 改变了他们的工作方式。"
+    },
     "cmp:after-effects:fb[1].miss": {
       "h": "4f23b3a6ebad",
       "t": "**一位评测者的 wiggle 表达式弄坏了一个图层。** EffectCraft 提醒了他们，他们改用普通数学表达式重写。"
     },
     "cmp:after-effects:fb[1].q[0].text": {
-      "h": "753e499bff06",
-      "t": "我第一个 wiggle 表达式弄坏了太阳光线图层。EffectCraft 马上标记出来，但我只能改用普通数学表达式重写。"
+      "h": "c4a16d672246",
+      "t": "对于我们这些使用旧版 macOS、无法运行较新版本 After Effects 的人来说，EffectCraft 改变了我们的工作方式。"
     },
     "cmp:after-effects:fb[1].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "cmp:after-effects:fb[1].q[1].text": {
+      "h": "753e499bff06",
+      "t": "我第一个 wiggle 表达式把太阳光线图层弄坏了。EffectCraft 立刻标出了问题，但我只能用普通数学表达式重写它。"
+    },
+    "cmp:after-effects:fb[1].q[1].source": {
       "h": "153caa894202",
-      "t": "Hashnode，2026 年"
+      "t": "Hashnode，2026"
     },
     "cmp:after-effects:fb[2].love": {
       "h": "d5cb372f0d3b",

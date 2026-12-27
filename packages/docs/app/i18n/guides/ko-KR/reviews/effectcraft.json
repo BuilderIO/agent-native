@@ -9,8 +9,8 @@
       "t": "2026년 12월 · 0.26.0 웹 버전 Get 설치본에서 프로젝트 파일과 내보내기를 테스트하고, 0.27.0 Mac 명령줄 도구로 추가 내보내기를 테스트했습니다"
     },
     "rev:effectcraft:choice": {
-      "h": "8136ce1e968d",
-      "t": "After Effects의 무료 오픈 소스 대안"
+      "h": "ed08e203c1cf",
+      "t": "무료 오픈소스 Adobe After Effects 대안"
     },
     "rev:effectcraft:reason": {
       "h": "0e67585aca10",
@@ -21,12 +21,12 @@
       "t": "After Effects에서 익힌 사용법을 얼마나 활용할 수 있나요?"
     },
     "rev:effectcraft:body": {
-      "h": "c7f2e710d5f8",
-      "t": "**익숙하게 사용할 수 있어요.** 그림 아래에 레이어와 타이밍이 표시되고, After Effects처럼 그곳에서 그래프 편집기도 열립니다.\n\n키프레임으로 각 레이어의 타이밍을 조절할 수 있어 애니메이션 제목과 레이어 그래픽을 만들기에 적합합니다."
+      "h": "2fa7fce2edcb",
+      "t": "**익숙하게 길을 찾을 수 있습니다.** After Effects와 마찬가지로 레이어와 타이밍이 화면 아래에 배치되어 있고 Graph Editor도 그곳에서 열립니다."
     },
     "rev:effectcraft:result": {
-      "h": "6fad750cd532",
-      "t": "**MP4가 아니라 ProRes로 내보내세요.** Get으로 설치하는 버전에서 시도한 H.264 내보내기는 모두 실패했고 동영상도 만들어지지 않았습니다. ProRes는 정상적으로 작동했습니다."
+      "h": "2db2e975eea8",
+      "t": "각 레이어의 타이밍을 키프레임으로 조절하는 **애니메이션 타이틀과 레이어 그래픽에 잘 맞습니다**."
     },
     "rev:effectcraft:snag": {
       "h": "5fbf8daaef78",
@@ -69,20 +69,20 @@
       "t": "**제목의 투명한 배경을 유지할 수 있어요.** 명령줄에서 내보낸 ProRes 4444 제목은 다른 클립 위에 올려도 배경이 투명했습니다."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "a1ad68b575a0",
-      "t": "**MP4 내보내기는 아쉬웠어요.** Get으로 설치하는 버전에서 H.264를 시도할 때마다 실패했으니, 사용하기로 결정하기 전에 직접 확인해 보세요. ProRes는 정상적으로 작동했습니다."
+      "h": "8115433bcee0",
+      "t": "**MP4 내보내기는 아쉬웠습니다.** Get으로 설치하는 에디션에서 시도한 모든 H.264 내보내기가 영상을 만들지 못하고 실패했습니다. ProRes는 작동했으니 이를 염두에 두고 계획하세요."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "82a1866f458b",
       "t": "**After Effects 작업물을 깔끔하게 가져올 수 없어요.** 영상 파일을 다시 연결하고 저장한 뒤, After Effects에서 프로젝트를 열어 보니 레이어가 사라지거나 컬러 바가 표시됐어요. EffectCraft는 After Effects 플러그인을 실행하거나 .ffx 프리셋을 불러올 수도 없어요."
     },
     "rev:effectcraft:v.bad[2]": {
-      "h": "9ce8eff9f77d",
-      "t": "**긴 렌더링에는 메모리가 많이 필요해요.** 그래픽 카드 없이 1분 분량의 영상을 렌더링했을 때 메모리 사용량이 최대 약 8 GB에 달했어요. 그래픽 카드로 렌더링한 한 사용자는 프레임이 생성될 때마다 비디오 메모리 사용량이 늘어나는 것을 확인했어요."
+      "h": "cbbe80914aef",
+      "t": "**긴 렌더링에는 메모리가 넉넉해야 합니다.** 그래픽 카드로 렌더링한 한 사용자는 프레임마다 비디오 메모리가 계속 올라가는 현상을 겪었습니다."
     },
     "rev:effectcraft:slides[0].alt": {
-      "h": "d80aa2aa22d1",
-      "t": "EffectCraft에서 가상의 Harbor Nights 타이틀 레이어 크기를 72px에서 92px로 키우는 모습."
+      "h": "0c3fd987c16f",
+      "t": "EffectCraft에서 북극 노르웨이 영상이 열려 있는 화면으로, 왼쪽에는 글로우 효과 설정, 눈 덮인 강 위에는 타이틀, 아래쪽에는 레이어가 배치되어 있습니다"
     },
     "rev:effectcraft:slides[0].clip.alt": {
       "h": "d80aa2aa22d1",
@@ -217,20 +217,20 @@
       "t": "프로젝트를 After Effects로 다시 가져갈 수 있나요?"
     },
     "rev:effectcraft:story:back-to-after-effects.b[0].t[0]": {
-      "h": "410cd1731571",
-      "t": "**영상이 들어 있는 프로젝트는 안전하게 가져가기 어려워요.** 누락된 클립을 다시 연결하고 저장한 뒤 확인했을 때, 테스트 프로젝트 중 원본 상태 그대로 열린 것은 하나도 없었어요."
+      "h": "c52351862752",
+      "t": "**영상이 포함되어 있다면 안전하지 않습니다.** 누락된 클립을 다시 연결해 저장한 뒤에도 테스트 프로젝트 중 온전히 넘어온 것이 하나도 없었습니다. 일부는 비디오 레이어가 사라졌고, 나머지는 After Effects에서 영상이 있어야 할 자리에 컬러 바가 표시되었습니다."
     },
     "rev:effectcraft:story:back-to-after-effects.b[1].t[0]": {
-      "h": "9101be01a4d9",
-      "t": "일부 프로젝트에서는 영상 레이어가 사라졌어요. 나머지는 영상이 있어야 할 자리에 컬러 바가 표시됐어요."
+      "h": "ca3f97f08ded",
+      "t": "**작은 타이틀 수정은 비교적 안전합니다.** 누락된 클립은 건드리지 않고 타이틀과 키프레임 하나만 편집했을 때는 After Effects에서도 모든 영상이 그대로 표시되었습니다."
     },
     "rev:effectcraft:story:back-to-after-effects.b[2].t[0]": {
-      "h": "ca3f97f08ded",
-      "t": "**제목만 조금 수정하는 작업은 더 안전해요.** 제목 하나와 키프레임 하나만 편집하고 누락된 클립은 그대로 두었을 때, After Effects에서 모든 영상이 계속 표시됐어요."
+      "h": "2c0b9eb9252f",
+      "t": "**EffectCraft는 사본에서 제외되거나 변경될 항목을 목록으로 보여줍니다.** 내보내기 전에 꼭 읽어보세요. 이 영상에서는 효과 2개와 텍스트 레이어 12개가 목록에 표시되었습니다."
     },
     "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
-      "h": "2c0b9eb9252f",
-      "t": "**EffectCraft는 복사본에서 빠지거나 변경될 항목을 표시합니다.** 따라서 내보내기 전에 확인하세요. 이 영상에서는 효과 2개와 텍스트 레이어 12개를 표시합니다."
+      "h": "9f419f3f1b5a",
+      "t": "클라이언트가 프로젝트 파일을 다시 돌려받기를 기대한다면, 이러한 변환 과정 없이 자체 파일을 바로 여는 After Effects를 그대로 사용하세요."
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].t[0]": {
       "h": "9f419f3f1b5a",
@@ -297,12 +297,12 @@
       "t": "EffectCraft에서 3D 장면을 만들 수 있나요?"
     },
     "rev:effectcraft:story:three-d.b[0].t[0]": {
-      "h": "351c4f01f580",
-      "t": "**네, 시작할 수 있는 샘플 장면도 있습니다.** 평면 패널 사이에 제목이 서 있고, 조명이 패널마다 그림자를 드리웁니다."
+      "h": "6ca95c25f6ab",
+      "t": "**네, 시작할 수 있는 샘플 장면도 있습니다.** 평면 패널들 사이에 타이틀이 서 있고 조명이 모든 패널에 그림자를 드리웁니다. 카메라, 조명, 각 패널은 타임라인에 저마다의 행을 가집니다."
     },
     "rev:effectcraft:story:three-d.b[1].t[0]": {
-      "h": "b36ac00a1286",
-      "t": "카메라, 조명, 각 패널이 타임라인에서 각각 한 행을 차지합니다."
+      "h": "fa2930d92692",
+      "t": "직접 장면을 구성하기 전에 샘플을 열어 카메라를 움직여 보세요. 처음부터 새로 장면을 만들어 보지는 않았습니다."
     },
     "rev:effectcraft:story:three-d.b[2].t[0]": {
       "h": "fa2930d92692",
@@ -404,6 +404,10 @@
       "h": "d5c038e7fce2",
       "t": "EffectCraft 모드"
     },
+    "rev:effectcraft:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "두 앱 모두 위치, 크기, 회전, 불투명도에 키프레임을 설정할 수 있습니다."
+    },
     "rev:effectcraft:note:open-aep": {
       "h": "cf5c279164f6",
       "t": "EffectCraft는 .aep와 .aepx 프로젝트를 읽고 열기 전에 처리할 수 없는 항목을 표시합니다."
@@ -499,6 +503,62 @@
     "gr:reviews/effectcraft:EffectCraft:Performance.st": {
       "h": "18e7c18acb71",
       "t": "비교하지 않음"
+    },
+    "rev:effectcraft:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:effectcraft:slides[1].alt": {
+      "h": "d80aa2aa22d1",
+      "t": "EffectCraft에서 가상으로 만든 Harbor Nights 타이틀 레이어 크기를 72px에서 92px로 키우는 모습"
+    },
+    "rev:effectcraft:slides[1].clip.alt": {
+      "h": "d80aa2aa22d1",
+      "t": "EffectCraft에서 가상으로 만든 Harbor Nights 타이틀 레이어 크기를 72px에서 92px로 키우는 모습"
+    },
+    "rev:effectcraft:perf": {
+      "h": "14f9768ed222",
+      "t": "**EffectCraft에서 렌더링할 때는 긴 대기 시간을 예상해야 합니다.** 1080p 영상 12초를 렌더링하는 데 After Effects는 9초 미만이 걸린 반면 EffectCraft는 약 91초가 걸렸습니다.\n\n미리보기는 차이가 훨씬 적습니다. 부드러운 재생을 위해 300프레임을 준비하는 데는 9초 대비 약 13초가 걸렸고, 전체 해상도로 8프레임을 표시하는 데는 1초 대비 약 3초가 걸렸습니다.\n\nChrome에서 움직이는 사각형으로만 구성된 프로젝트 1개로 EffectCraft 웹 에디션의 속도를 측정했으므로, 영상이나 텍스트, 효과가 들어간 프로젝트는 결과가 다를 수 있습니다."
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
+      "h": "183b8faec48e",
+      "t": "프로젝트의 After Effects 사본에서 제외되거나 변경될 항목을 보여주는 EffectCraft 목록"
+    },
+    "orig:after-effects:perf.summary": {
+      "h": "14f9768ed222",
+      "t": "**EffectCraft에서 렌더링할 때는 긴 대기 시간을 예상해야 합니다.** 1080p 영상 12초를 렌더링하는 데 After Effects는 9초 미만이 걸린 반면 EffectCraft는 약 91초가 걸렸습니다.\n\n미리보기는 차이가 훨씬 적습니다. 부드러운 재생을 위해 300프레임을 준비하는 데는 9초 대비 약 13초가 걸렸고, 전체 해상도로 8프레임을 표시하는 데는 1초 대비 약 3초가 걸렸습니다.\n\nChrome에서 움직이는 사각형으로만 구성된 프로젝트 1개로 EffectCraft 웹 에디션의 속도를 측정했으므로, 영상이나 텍스트, 효과가 들어간 프로젝트는 결과가 다를 수 있습니다."
+    },
+    "orig:after-effects:perf.scope": {
+      "h": "b8e3637e53ec",
+      "t": "69개 레이어 프로젝트 1개로 진행한 3가지 작업의 중앙값(각 3회 측정) · 2026년 12월 26일"
+    },
+    "orig:after-effects:perf.method": {
+      "h": "423edd949c0d",
+      "t": "2026년 12월 26일, M4 칩, 16 GB 메모리, macOS 26.6.2가 탑재된 동일한 Mac에서 Adobe After Effects 27.0.1과 Chrome 159.0.8154.113 기반 EffectCraft 웹 에디션 0.26.0의 속도를 측정했습니다. 각 앱은 3회씩 실행해 중간값을 기록했습니다. 두 앱 모두 5개 컴포지션에 69개 레이어가 있고 1,920 x 1,080 픽셀, 초당 25프레임으로 움직이고 흐려지고 서로 섞이는 2,400개의 사각형으로 이루어진 동일한 프로젝트를 열었습니다. 첫 번째 작업은 Cache Frames When Idle을 켠 순간부터 미리보기 막대의 변화가 멈출 때까지 300프레임을 모두 부드러운 재생을 위해 준비하는 시간입니다. 두 번째 작업은 전체 해상도로 8프레임을 표시하며 8번의 대기 시간을 합산합니다. 세 번째 작업은 Render를 클릭한 순간부터 영상 파일이 완성될 때까지 ProRes 422 HQ로 1080p 영상 12초를 렌더링합니다. 두 앱 모두 미리보기를 채우기 전에 대기 시간이 있는데, After Effects는 2초(설정 가능한 최소값), EffectCraft는 1초이며 이 대기 시간은 첫 번째 작업 시간에 포함되었습니다. 각 앱에는 작업당 0.1초씩(8프레임의 경우 0.8초) 차감 없이 허용되며, 두 앱 중 하나라도 1초 이상 걸린 작업만 집계합니다."
+    },
+    "orig:after-effects:perf.limits": {
+      "h": "cedf5499f30a",
+      "t": "사각형으로만 구성된 프로젝트 하나만 테스트했습니다. 흐림 효과, 텍스트, 비디오 클립, 이미지, 마스크, 3D, 이펙트가 전혀 없으므로 그런 요소들에 대해서는 결과를 알 수 없습니다. Mac용 앱이 아니라 Chrome의 EffectCraft 웹 에디션으로 측정했습니다. 화질은 비교하지 않았습니다. After Effects는 영상을 어떻게 인코딩하는지 보여주지 않기 때문에 렌더링이 왜 더 오래 걸렸는지는 설명할 수 없습니다."
+    },
+    "orig:after-effects:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 모든 실행 기록"
+    },
+    "hl:effectcraft[0].text": {
+      "h": "c4a16d672246",
+      "t": "최신 버전의 After Effects를 실행할 수 없는 구형 macOS 버전에서 작업하는 우리 같은 사람들에게 EffectCraft는 판도를 바꿔 놓았습니다."
+    },
+    "hl:effectcraft[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "hl:effectcraft[1].text": {
+      "h": "f97aabf4c088",
+      "t": "GPU로 렌더링할 때 프레임이 렌더링될 때마다 VRAM 사용량이 계속 올라가고 해제되지 않습니다."
+    },
+    "hl:effectcraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

@@ -17,8 +17,8 @@
       "t": "**Amplitude eignet sich für Teams, in denen Produktmanager und Marketingmitarbeiter den Großteil der Analysen übernehmen**, doch die Begrenzung der Diagramme im kostenlosen Tarif kann zum Problem werden, bevor Ihr Event-Limit erreicht ist."
     },
     "alt:amplitude:orig.rev.good[0]": {
-      "h": "f0050e327a68",
-      "t": "**Folgen Sie den Menschen, die gegangen sind.** Amplitude's Trichteranleitung zeigt, wie Sie sehen, welche Wege Menschen nahmen, statt die Anmeldung zu beenden."
+      "h": "eb2659f5e5b7",
+      "t": "**Folgen Sie den Menschen, die gegangen sind.** Amplitude zeigt in Funnel-Diagrammen, welche Wege Nutzer genommen haben, statt die Registrierung abzuschließen."
     },
     "alt:amplitude:orig.rev.good[1]": {
       "h": "728fb27147b5",
@@ -101,32 +101,32 @@
       "t": "Amplitudes Tarife und Grenzen"
     },
     "alt:amplitude:app:posthog.intro": {
-      "h": "458e6894fdd7",
-      "t": "PostHog ist ein weitgehend quelloffenes Werkzeugset für Entwickler, das Produktanalyse, Sitzungsaufzeichnungen, Feature Flags und Fehlerverfolgung an einem Ort vereint. Seine Enterprise-Funktionen haben eine separate, kostenpflichtige Lizenz, und PostHog Cloud enthält sie."
+      "h": "4138a7a93a47",
+      "t": "PostHog ist ein größtenteils quelloffenes Toolkit für Entwickler, das **Produktanalysen, Session-Replays, Feature-Flags und Fehlertracking an einem Ort vereint**. Die Enterprise-Funktionen haben eine separate kostenpflichtige Lizenz, die in PostHog Cloud enthalten ist."
     },
     "alt:amplitude:app:posthog.slides[0].alt": {
       "h": "560c111a679d",
       "t": "Ein PostHog-Diagramm, wie viele Menschen von der Startseite zur Anmeldeseite gingen und sich dann anmeldeten"
     },
     "alt:amplitude:app:posthog.slides[0].caption": {
-      "h": "40eea0895bb2",
-      "t": "Beispieldaten."
+      "h": "ed72f4e8afee",
+      "t": "Registrierungs-Funnel von der Startseite bis zum Abschluss der Registrierung."
     },
     "alt:amplitude:app:posthog.slides[1].alt": {
       "h": "d7d5c728ec69",
       "t": "Ein PostHog-Dashboard mit einer Linie wöchentlicher Anmeldungen, einer Karte der Anmeldungen nach Land, einem dreistufigen Aktivierungsdiagramm und einer Tabelle wiederkehrender Nutzer"
     },
     "alt:amplitude:app:posthog.slides[1].caption": {
-      "h": "40eea0895bb2",
-      "t": "Beispieldaten."
+      "h": "e449d62ae798",
+      "t": "Dashboard mit wöchentlichen Registrierungen, Ländern, Aktivierung und Bindung."
     },
     "alt:amplitude:app:posthog.rev.intro": {
       "h": "d5de2cd781f9",
       "t": "**PostHog passt für die meisten Teams, die von Amplitude wechseln, besser, besonders wenn die Entwickler es betreiben**, doch bei den Menüs und der Abrechnung ist mehr Sorgfalt nötig."
     },
     "alt:amplitude:app:posthog.rev.good[0]": {
-      "h": "14feaba0c2f5",
-      "t": "**Geben Sie dem Fehler einen Verantwortlichen.** Amplitude zeigt Fehler in Aufzeichnungen und Diagrammen. PostHogs Anleitung erklärt auch, wie Fehler zu Problemen gruppiert und einem Entwickler zugewiesen werden."
+      "h": "9b04b3a210a2",
+      "t": "**Weisen Sie dem Fehler einen Verantwortlichen zu.** Amplitude zeigt Fehler in Aufzeichnungen und Diagrammen. Laut PostHog können Sie Fehler auch zu Problemen gruppieren und einem Entwickler zuweisen."
     },
     "alt:amplitude:app:posthog.rev.good[1]": {
       "h": "0e3cc2bb77d8",
@@ -217,32 +217,32 @@
       "t": "PostHog zu Ausgabenlimits"
     },
     "alt:amplitude:app:umami.intro": {
-      "h": "c99edd7be217",
-      "t": "Umami ist ein kostenloses Open-Source-Analysewerkzeug, das ohne Cookies funktioniert. Betreiben Sie es auf Ihrem eigenen Server oder nutzen Sie den gehosteten Dienst."
+      "h": "2db968445476",
+      "t": "Umami ist ein kostenloses, quelloffenes Analysetool, das **ohne Cookies auf Ihrem eigenen Server** oder als gehosteter Dienst funktioniert."
     },
     "alt:amplitude:app:umami.slides[0].alt": {
       "h": "0eb3943d5ca0",
       "t": "Eine Woche Besucher und Seitenaufrufe in Umami für einen erfundenen Möbelshop"
     },
     "alt:amplitude:app:umami.slides[0].caption": {
-      "h": "40eea0895bb2",
-      "t": "Beispieldaten."
+      "h": "9fa6692c760e",
+      "t": "Wöchentliche Besucher und Seitenaufrufe."
     },
     "alt:amplitude:app:umami.slides[1].alt": {
       "h": "d310b78fe72b",
       "t": "Ein dreistufiger Anmeldungstrichter in Umami, von 794 Besuchern herunter auf 249"
     },
     "alt:amplitude:app:umami.slides[1].caption": {
-      "h": "40eea0895bb2",
-      "t": "Beispieldaten."
+      "h": "e65d7f3be387",
+      "t": "Registrierungs-Funnel mit drei Schritten."
     },
     "alt:amplitude:app:umami.slides[2].alt": {
       "h": "bf353f9c0191",
       "t": "Zwei Listen in Umami, mit den meistbesuchten Seiten links und den Seiten, von denen Besucher kamen, rechts"
     },
     "alt:amplitude:app:umami.slides[2].caption": {
-      "h": "40eea0895bb2",
-      "t": "Beispieldaten."
+      "h": "d2a0a644398b",
+      "t": "Beliebteste Seiten und verweisende Websites."
     },
     "alt:amplitude:app:umami.rev.intro": {
       "h": "58bebc307e78",
@@ -301,8 +301,8 @@
       "t": "Kann Umami zeigen, wohin Menschen auf einer Seite klicken?"
     },
     "alt:amplitude:app:umami.rev.qa[2].a": {
-      "h": "11568adddbad",
-      "t": "**Ja, und auf Ihrem eigenen Server kostet es nichts extra.** Umamis Vergleich führt Heatmaps in der selbst gehosteten Version seit Version 3.2 auf, und in Business- und Enterprise-Tarifen auf Umami Cloud."
+      "h": "959453d04513",
+      "t": "**Ja, und auf Ihrem eigenen Server kostet es nichts extra.** Umami bietet Heatmaps in der selbst gehosteten Version sowie in den Business- und Enterprise-Tarifen von Umami Cloud."
     },
     "alt:amplitude:app:umami.rev.qa[2].sources[0]": {
       "h": "d6ee24606707",
@@ -313,8 +313,8 @@
       "t": "Kann man Umami aus Claude oder Cursor Fragen stellen?"
     },
     "alt:amplitude:app:umami.rev.qa[3].a": {
-      "h": "0de835261cdb",
-      "t": "**Ja, sobald Sie es einschalten.** Umamis Anleitung erklärt, wie Claude, ChatGPT und Cursor verbunden werden, sodass sie Ihren Traffic, Ereignisse und Trichter lesen und in einfachen Worten antworten können. Auf Ihrem eigenen Server bleibt die Verbindung aus, bis Sie sie aktivieren."
+      "h": "4308a2811105",
+      "t": "**Ja, sobald Sie die Funktion einschalten.** Laut Umami können Sie Claude, ChatGPT und Cursor verbinden, damit diese Ihre Zugriffe, Ereignisse und Funnels auswerten und in einfachen Worten beantworten können. Auf Ihrem eigenen Server bleibt die Verbindung deaktiviert, bis Sie sie einschalten."
     },
     "alt:amplitude:app:umami.rev.qa[3].sources[0]": {
       "h": "257454b20713",
@@ -337,8 +337,8 @@
       "t": "PostHogs Anleitung zur Migration von Amplitude"
     },
     "alt:amplitude:compat.table.takeaway": {
-      "h": "671a1fd07d82",
-      "t": "Richten Sie die Verfolgung im neuen Werkzeug ein und behalten Sie Amplitude, bis die neuen Dashboards übereinstimmen."
+      "h": "c43fde63bccb",
+      "t": "Richten Sie das Tracking im neuen Tool ein und **behalten Sie Amplitude, bis die neuen Dashboards übereinstimmen**."
     },
     "alt:amplitude:compat.table.caption": {
       "h": "7d3286d85d23",
@@ -365,8 +365,8 @@
       "t": "Erstellen Sie sie erneut"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "1631ceee8a5b",
-      "t": "In der Anleitung von PostHog geht es um den Import von Ereignissen. Dafür brauchen Sie einen kostenpflichtigen PostHog-Tarif, der Import selbst ist jedoch kostenlos. **Kohorten müssen ebenfalls neu erstellt werden.**"
+      "h": "5c8c73e2712d",
+      "t": "PostHog kann vergangene Ereignisse in einem kostenpflichtigen Tarif importieren, der Import selbst ist jedoch kostenlos. **Kohorten müssen Sie ebenfalls neu erstellen.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",
@@ -381,8 +381,12 @@
       "t": "Umami **kann keine früheren Amplitude-Ereignisse importieren**. Richten Sie das Tracking in Umami ein und erstellen Sie Ihre Funnels dort neu. Für frühere Berichte können Sie Amplitude weiter nutzen."
     },
     "alt:amplitude:cred[0].text": {
-      "h": "0d29ce9f9480",
-      "t": "PostHog-Bilder: die selbst gehostete Version, nicht PostHog Cloud."
+      "h": "3839e2f29fbb",
+      "t": "PostHog-Bilder: selbst gehostete Version mit Demodaten, nicht PostHog Cloud."
+    },
+    "alt:amplitude:cred[1].text": {
+      "h": "049375c0aee4",
+      "t": "Umami-Bilder: Beispieldaten eines erfundenen Möbelgeschäfts."
     },
     "orig:amplitude:plans": {
       "h": "bd48281ab276",
@@ -417,12 +421,12 @@
       "t": "Amplitude-Illustration eines Conversion-Funnels von einer Willkommensseite bis zum Upgrade."
     },
     "cmp:amplitude:gridIntro": {
-      "h": "2176e0aaf616",
-      "t": "**Umamis kostenlose, selbst gehostete Edition umfasst Funnels, Berichte zur Nutzerbindung und Sitzungsaufzeichnungen.**"
+      "h": "4f1e9d00639b",
+      "t": "Alle drei bieten Ereignisdiagramme, Dashboards, Conversion-Funnels und Session-Replays mit Datenschutzmaskierung. **PostHog kommt Amplitude am nächsten** und ergänzt integrierte Feature-Flags sowie einen separaten Fehler-Tracker.\n\nUmami bietet Funnels, Fehlerprobleme und Replays kostenlos auf dem eigenen Server. Feature-Flags fehlen, und die tägliche Bindung wird erst nach einem ersten Besuch erfasst."
     },
     "cmp:amplitude:takeaway": {
-      "h": "12c97cf7cbb8",
-      "t": "**Bleiben Sie bei Amplitude**, wenn Produktmanager und Marketer den größten Teil der Recherche machen, wenn Sie in den kostenlosen Tarif passen oder wenn Ihr Team seinen Diagrammen bereits vertraut. Dieses Vertrauen neu aufzubauen dauert länger als die Daten zu verschieben.\n\n**Wählen Sie PostHog**, wenn Entwickler es betreiben, wenn Sie einen Fehlerverfolger neben Ihren Diagrammen möchten oder wenn Sie Feature Flags brauchen. Für die meisten Teams, die Amplitude verlassen, ist PostHog die nähere Wahl: seine Kohorten und Retentionsdiagramme sind flexibler, und es hat Flags. **Wählen Sie Umami**, wenn Sie ein leichteres Werkzeug auf Ihrem eigenen Server möchten, mit Trichtern, einfachen Kohorten, Fehlerproblemen und Aufzeichnungen und ohne Ereignisrechnung. Seine Retentionsdiagramme zählen nur tägliche Rückkehr nach einem ersten Besuch, und es hat keine Feature Flags, koppeln Sie es also mit einem separaten Flags-Werkzeug, wenn Sie sie brauchen.\n\n**Wenn Sie nur wegen des Preises gehen,** schätzen Sie zuerst Amplitudes und PostHogs Rechnungen mit der Ereigniszahl des letzten Monats. Die Antwort könnte Sie überraschen."
+      "h": "4ee6b48d7854",
+      "t": "**Bleiben Sie bei Amplitude**, wenn Produktmanager und Marketingfachleute den Großteil der Analysen durchführen, Sie mit dem kostenlosen Tarif auskommen oder Ihr Team den Diagrammen bereits vertraut. Dieses Vertrauen wieder aufzubauen dauert länger als der Datentransfer.\n\n**Wählen Sie PostHog**, wenn Entwickler das Tool betreiben oder Sie einen Fehler-Tracker und Feature-Flags neben Ihren Diagrammen möchten. Kohorten und Bindungsdiagramme sind flexibler als bei Umami.\n\n**Wählen Sie Umami**, wenn Sie ein schlankeres Tool auf Ihrem eigenen Server mit Funnels, Fehlerproblemen und Replays ohne Kosten pro Ereignis möchten. Ergänzen Sie es durch ein separates Tool, wenn Sie Feature-Flags oder wöchentliche Bindung brauchen.\n\n**Wenn Sie nur wegen des Preises wechseln möchten**, schätzen Sie zuerst die Kosten für Amplitude und PostHog anhand der Ereigniszahl des letzten Monats. Das Ergebnis könnte Sie überraschen."
     },
     "cmp:amplitude:method": {
       "h": "8deec5ccf56a",
@@ -461,8 +465,8 @@
       "t": "Amplitude lässt gespeicherte Verhaltenskohorten aus seinem kostenlosen Tarif heraus. Umami lässt Sie eine Gruppe speichern, die eine URL besuchte oder ein Ereignis in einem Datumsbereich auslöste, auch auf Ihrem eigenen Server. Das ist enger als PostHogs gespeicherte Kohorten, die eine Gruppe aus mehreren Aktionen bauen können."
     },
     "cmp:amplitude:row:session-replay.note": {
-      "h": "aa0edeb392c4",
-      "t": "Keine App hier kann einen Besuch abspielen, der vor dem Einschalten der Aufzeichnung lag. Umami hat aufgezeichnete Wiederholungen seit Version 3.1, auch auf Ihrem eigenen Server."
+      "h": "47c4683538cf",
+      "t": "Keine App kann einen Besuch wiedergeben, der stattfand, bevor Sie die Aufzeichnung eingeschaltet haben. Umami zeichnet Session-Replays auf, auch auf Ihrem eigenen Server."
     },
     "cmp:amplitude:row:feature-flags.note": {
       "h": "15b2d308591e",

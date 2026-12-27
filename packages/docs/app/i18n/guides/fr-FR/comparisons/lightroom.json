@@ -509,8 +509,8 @@
       "t": "**Déplacez d’abord une séance terminée** et gardez la bibliothèque Lightroom jusqu’à ce que les copies correspondent."
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "2a1d37db23f6",
-      "t": "La lecture du catalogue et XMP vient de la documentation des créateurs et n'a pas été testée. Les résultats RAW sont pratiques. Certains fichiers Nikon, Olympus et OM System ne s'ouvrent que comme aperçus dans LightCraft."
+      "h": "12287c6962b9",
+      "t": "Nous avons ouvert des fichiers RAW, mais n’avons pas testé l’importation de catalogues ni de XMP. LightCraft ouvre certains fichiers Nikon, Olympus et OM System uniquement en aperçu."
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -541,24 +541,24 @@
       "t": "Le bureau importe les catalogues Classic"
     },
     "alt:lightroom:compat.table.row[1].c[1]": {
-      "h": "03503d5da6ad",
-      "t": "Les gros fichiers plantent l'édition web"
+      "h": "ff2a53a068aa",
+      "t": "Les grands exports RAW ont fait planter l’application web"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
       "h": "2231e90d98dc",
       "t": "Les Collections dynamiques deviennent des albums ordinaires. Les cinq photos seules, jusqu’à 42 MP, ont été exportées en taille réelle. **Les quatre photos de 45 à 60 MP ont toutes fait planter** l’application web, tout comme 6 lots sur 8 contenant une photo de 42 MP."
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "e5326f9e8e28",
-      "t": "Transfert de catalogue inconnu"
+      "h": "fadeeb627d97",
+      "t": "Aucune importation de catalogue confirmée"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",
       "t": "20 sur 20 ouverts"
     },
     "alt:lightroom:compat.table.row[2].c[2]": {
-      "h": "29f9de769d99",
-      "t": "RawTherapee a ouvert 20 photos RAW depuis un dossier, appliqué le réglage d’exposition et exporté les 20 en JPEG pleine résolution. Le transfert du catalogue et des retouches n’a pas été testé."
+      "h": "540614a1f0cd",
+      "t": "RawTherapee a ouvert 20 photos RAW depuis un dossier et **a exporté les 20 en JPEG pleine taille** après un réglage de l’exposition. Nous n’avons pas essayé de transférer un catalogue ni des retouches."
     },
     "alt:lightroom:cred[0].text": {
       "h": "a27a4e22587f",

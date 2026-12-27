@@ -316,6 +316,10 @@
       "h": "1eda23bbf34b",
       "t": "Mods für HyperFrames"
     },
+    "rev:hyperframes:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "Beide können Position, Skalierung, Drehung und Deckkraft mit Keyframes versehen."
+    },
     "rev:hyperframes:note:open-aep": {
       "h": "75cdd775f811",
       "t": "HyperFrames kann keine .aep-Datei öffnen. Rendern Sie die benötigten Einstellungen zuerst in After Effects oder bauen Sie die Animation als Webseite nach."

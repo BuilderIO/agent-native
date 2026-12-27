@@ -57,8 +57,8 @@
       "t": "T3 Code 將您的程式開發代理程式集中在一個收件匣中。您可以用手機追蹤它們的工作，但電腦必須保持開機。"
     },
     "rev:t3:v.intro": {
-      "h": "b1ccfc51af1e",
-      "t": "**如果您同時處理多個程式開發工作，並想知道哪個需要回覆，T3 Code 很適合您。**忙碌中的對話會暫時移開，等代理程式完成工作或有問題時再顯示。如果您是從 Conductor 轉換過來，請確認各代理程式會在哪裡編輯檔案。\n\nT3 Code 預設會在您現有的專案中開始工作，除非您選擇使用獨立副本。"
+      "h": "da4f8a69ed6b",
+      "t": "**當多個程式設計代理人同時運作時，您如何分辨哪一個需要回覆？**忙碌中的對話會先退居幕後，等代理人完成工作或有問題時再回來。如果您是從 Conductor 轉移過來的，請先確認每個代理人會在哪裡編輯檔案。\n\n除非您另外選擇獨立的複本，否則 T3 Code 會在您現有的專案中啟動。"
     },
     "rev:t3:v.good[0]": {
       "h": "724062b9a155",
@@ -408,6 +408,50 @@
       "h": "bce916778ee6",
       "t": "T3 Code 的權限模式"
     },
+    "rev:t3:note:several-agents": {
+      "h": "cd5186cb4278",
+      "t": "Conductor 內建代理程式。T3 Code 可以代您安裝 Claude Code 和 Codex。您需要自行加入 OpenCode。"
+    },
+    "rev:t3:note:comment-lines": {
+      "h": "631d91d4caa9",
+      "t": "留言會回傳給代理程式，作為指示。"
+    },
+    "rev:t3:note:agent-finished": {
+      "h": "3ab5a1e130ab",
+      "t": "T3 Code 會將正在執行的工作階段集中到 Working 區段，並在完成、失敗或需要輸入時移回原處。我們尚未確認 Conductor 是否也有這項功能。"
+    },
+    "rev:t3:note:pull-requests": {
+      "h": "c238091bfb46",
+      "t": "Conductor 新增了 Checks 頁面，顯示還有哪些事項會阻礙合併。在 T3 Code 中，您可以針對修改過的程式碼行留言、將留言傳回給代理程式，然後直接在 T3 Code 中開啟並合併提取要求。"
+    },
+    "rev:t3:note:setup-scripts": {
+      "h": "425230d405b4",
+      "t": "兩者都能在建立新副本時執行設定指令碼。代理程式建立副本時，T3 Code 會略過這個指令碼，除非該代理程式有 Full access 權限。"
+    },
+    "rev:t3:note:several-repositories": {
+      "h": "d298e8e23c21",
+      "t": "Conductor 已於 2026 年 12 月為所有人開啟這項功能，可在您的 Mac 上工作。T3 Code 能在一項工作中處理多個程式碼庫。"
+    },
+    "rev:t3:note:shared-chat": {
+      "h": "b7b383e374b0",
+      "t": "Conductor 允許 Pro 使用者分享工作區。若要即時共同工作，需要 Team 方案，而且目前僅限受邀使用。在 T3 Code 中，訪客可以提議訊息，由您核准。"
+    },
+    "rev:t3:note:laptop-closed": {
+      "h": "71cfffa3cb6f",
+      "t": "Conductor Cloud 需要付費的 Pro、Team 或 Enterprise 方案。T3 Code 需要另一台持續開機的裝置。"
+    },
+    "rev:t3:note:windows-linux": {
+      "h": "a35cff461e9b",
+      "t": "Conductor 是 Mac 應用程式。T3 Code 可在 Mac、Windows 和 Linux 上執行。"
+    },
+    "rev:t3:note:phone": {
+      "h": "734b7e2be44a",
+      "t": "Conductor 有 iPhone 應用程式。T3 Code 有 iPhone 和 Android 應用程式。"
+    },
+    "rev:t3:note:separate-copies": {
+      "h": "7b75ac71a83c",
+      "t": "在 T3 Code 中，您可以為每個工作階段選擇個別副本，或將它設為預設值。Conductor 會自動為每項工作建立專屬副本。"
+    },
     "orig:conductor:plans": {
       "h": "0303a8e2d78a",
       "t": "Conductor 在 Mac 上可免費使用，每個代理都能搭配您自己的方案或金鑰。Conductor Cloud 需要付費方案，公開頁面上沒有列出價格。查詢日期：2026 年 12 月。"
@@ -453,8 +497,8 @@
       "t": "未測試"
     },
     "gr:reviews/t3:T3 Code:Performance.s": {
-      "h": "8980e52f8422",
-      "t": "我們還沒有計時比較 T3 Code 和 Emdash。我們的試用因測試指示有誤而中止，並非 App 本身出了問題。"
+      "h": "26e3de8e843b",
+      "t": "我們無法讓同一組操作步驟在 T3 Code 和 Emdash 中都順利執行，因此沒有可供比較的時間資料。"
     },
     "gr:reviews/t3:T3 Code:Performance.st": {
       "h": "51e3a01219f2",

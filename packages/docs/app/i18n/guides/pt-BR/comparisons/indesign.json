@@ -233,8 +233,8 @@
       "t": "DesignCraft 0.22.0 mostrando um layout de notas de campo em duas colunas com o painel Estilos de parágrafo aberto ao lado da página"
     },
     "alt:indesign:app:designcraft.rev.intro": {
-      "h": "b13bb5510caf",
-      "t": "Se você já usa o InDesign, vai reconhecer os quadros de texto e os estilos de parágrafo. Get instala o aplicativo web, onde testamos IDML, mas não arquivos .indd."
+      "h": "7fb1b2c82f2d",
+      "t": "Se você já usa o InDesign, vai reconhecer as caixas de texto e os estilos de parágrafo. Na versão disponível aqui, testamos o IDML, mas ainda não abrimos um arquivo .indd."
     },
     "alt:indesign:app:designcraft.rev.good[0]": {
       "h": "2402d472be1e",
@@ -273,16 +273,16 @@
       "t": "Ao inserir imagens e texto o app começa a travar e mover caixas é literalmente impossível."
     },
     "alt:indesign:app:designcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (não incluído na contagem)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:indesign:app:designcraft.rev.q[2].text": {
       "h": "193eb2a031c2",
       "t": "no meu laptop eu rodo o Debian 13 e ainda uso o FontBase como meu gerenciador de fontes. Não consigo ver nenhuma fonte instalada no Craft Design, mas consigo no Vector e no Photo."
     },
     "alt:indesign:app:designcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (não incluído na contagem)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:indesign:app:designcraft.rev.qa[0].q": {
       "h": "e08619b02065",
@@ -393,8 +393,8 @@
       "t": "Só seu próprio formato .sla"
     },
     "alt:indesign:compat.table.row[1].c[3]": {
-      "h": "7cbf25292700",
-      "t": "Das 20 diagramações IDML, 15 usaram fontes erradas apesar de elas estarem instaladas, quatro deixaram formas vermelhas e uma abriu vazia. Ao todo, 19 precisaram de correções ou estavam vazias."
+      "h": "c076e9cc18f1",
+      "t": "Dos 20 layouts IDML, **19 precisaram de reparos ou abriram vazios**. Quinze usavam fontes erradas mesmo com as fontes instaladas, quatro deixaram as formas vermelhas e um abriu vazio."
     },
     "alt:indesign:cred[0].text": {
       "h": "43bb5e77333d",

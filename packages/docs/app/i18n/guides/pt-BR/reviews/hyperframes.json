@@ -316,6 +316,10 @@
       "h": "1eda23bbf34b",
       "t": "Mods para HyperFrames"
     },
+    "rev:hyperframes:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "Os dois permitem usar quadros-chave para posição, escala, rotação e opacidade."
+    },
     "rev:hyperframes:note:open-aep": {
       "h": "75cdd775f811",
       "t": "O HyperFrames não abre um .aep. Primeiro, renderize no After Effects os trechos de que precisa ou refaça a animação como uma página da web."

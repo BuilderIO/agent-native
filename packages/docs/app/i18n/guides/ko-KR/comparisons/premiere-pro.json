@@ -133,52 +133,60 @@
       "t": "Adobe 요금제"
     },
     "alt:premiere-pro:app:kdenlive.intro": {
-      "h": "a48f29c69a5c",
-      "t": "Kdenlive는 인터뷰나 다큐멘터리처럼 **처음부터 새로 시작하는 대형 프로젝트에 적합한 무료 편집기입니다.** 사용 설명서에는 멀티 카메라 편집과 대용량 클립의 가벼운 사본을 사용하는 방법이 나와 있지만, Premiere 프로젝트는 열리지 않았습니다."
+      "h": "390b1ac2f7f3",
+      "t": "Kdenlive는 인터뷰나 다큐멘터리처럼 **새로 시작하는 대규모 프로젝트를 위한 무료 편집기**입니다. 대용량 클립을 가벼운 사본으로 편집할 수 있지만, Premiere 프로젝트는 열리지 않았습니다."
     },
     "alt:premiere-pro:app:kdenlive.slides[0].alt": {
-      "h": "c66df5e9f252",
-      "t": "북극 노르웨이 여행 영상이 열린 Kdenlive"
+      "h": "ec97d2b47e80",
+      "t": "Mac에서 Kdenlive로 작업하는 화면입니다. 두 비디오 트랙에 노을 클립과 등대 클립이 있습니다. 재생 헤드가 타임라인을 따라 움직이는 동안 미리보기에서 등대 불빛이 회전했다가 멈추고 시작 위치로 돌아갑니다."
     },
-    "alt:premiere-pro:app:kdenlive.slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
+    "alt:premiere-pro:app:kdenlive.slides[0].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac에서 Kdenlive로 작업하는 화면입니다. 두 비디오 트랙에 노을 클립과 등대 클립이 있습니다. 재생 헤드가 타임라인을 따라 움직이는 동안 미리보기에서 등대 불빛이 회전했다가 멈추고 시작 위치로 돌아갑니다."
     },
     "alt:premiere-pro:app:kdenlive.slides[1].alt": {
-      "h": "7ecbd63bad8e",
-      "t": "얼어붙은 폭포 옆에 색상 도구가 열린 Kdenlive"
+      "h": "c66df5e9f252",
+      "t": "북극 노르웨이 여행 영상이 열린 Kdenlive"
     },
     "alt:premiere-pro:app:kdenlive.slides[1].credit.text": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
     },
     "alt:premiere-pro:app:kdenlive.slides[2].alt": {
-      "h": "0cb422e6bed7",
-      "t": "Tears of Steel의 한 장면에 자막이 표시된 Kdenlive"
+      "h": "7ecbd63bad8e",
+      "t": "얼어붙은 폭포 옆에 색상 도구가 표시된 Kdenlive"
     },
     "alt:premiere-pro:app:kdenlive.slides[2].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "오디오 믹서가 열린 Kdenlive"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
     },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[1]": {
+    "alt:premiere-pro:app:kdenlive.slides[3].alt": {
+      "h": "0cb422e6bed7",
+      "t": "Tears of Steel 장면에 자막이 표시된 Kdenlive"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[3].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[4].alt": {
+      "h": "b1a9adefe3ee",
+      "t": "오디오 믹서가 열린 Kdenlive"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[4].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[4].credit[1]": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:kdenlive.rev.intro": {
-      "h": "4e608ab3c265",
-      "t": "Kdenlive는 직접 마무리할 장편 프로젝트에 적합하며, 중첩 시퀀스와 스코프도 제공해 Premiere 편집자에게 익숙합니다."
+      "h": "be3004a0acec",
+      "t": "Kdenlive는 중첩 시퀀스와 스코프를 갖춘 **직접 마무리할 장편 프로젝트용**으로 만들어졌으며, Premiere 편집자라면 익숙하게 느낄 기능을 제공합니다."
     },
     "alt:premiere-pro:app:kdenlive.rev.good[0]": {
-      "h": "ca0ac37b9476",
-      "t": "**사용 설명서에서 멀티 카메라 편집과 프록시 사용법을 안내합니다.** 재생 중 카메라를 전환하는 방법과 대용량 클립의 가벼운 사본으로 편집하는 방법을 설명합니다. 두 기능은 직접 사용해 보지 않았습니다."
+      "h": "b984da70232e",
+      "t": "**두 대의 카메라로 촬영한 인터뷰에는 전용 도구가 있습니다.** 재생 중에 각도를 전환하고 대용량 클립을 가벼운 사본으로 작업할 수 있습니다. 둘 다 직접 시험해 보지는 않았습니다."
     },
     "alt:premiere-pro:app:kdenlive.rev.good[1]": {
       "h": "89dd70fbf3a7",
@@ -293,20 +301,24 @@
       "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:filmcraft.rev.intro": {
-      "h": "c2dc0baa6c92",
-      "t": "세 편집기 중 FilmCraft가 Premiere와 가장 비슷하지만, 제작사는 아직 알파 버전이라고 안내합니다."
+      "h": "5042cf2f4615",
+      "t": "세 앱 중에서는 FilmCraft가 **Premiere와 가장 비슷한 느낌입니다.** 다만 개발사에서는 아직 알파 버전이라고 안내합니다."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[0]": {
-      "h": "e5604bd93f7a",
-      "t": "**키보드로 트리밍하세요.** Q와 W로 리플 트리밍을 할 수 있고, 모니터에서 컷의 양쪽을 확인할 수 있습니다."
+      "h": "6e56ea59436b",
+      "t": "**타임라인을 드래그하면 화면이 바로 따라옵니다.** Mac 앱에서는 다른 시점으로 이동하는 데 10분의 1초도 걸리지 않았습니다. Get으로 설치되는 웹 버전은 시간을 재지 않았습니다."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[1]": {
-      "h": "5040a14c1633",
-      "t": "**음성을 배경으로 음악을 깔 수 있습니다.** 믹서가 재생 중 페이더 조작을 기록하므로 나중에 조정할 수 있습니다. 믹스 녹음은 해보지 않았습니다."
+      "h": "e5604bd93f7a",
+      "t": "**키보드로 트리밍하세요.** Q와 W로 리플 트리밍을 할 수 있고, 모니터에 컷의 양쪽 화면이 표시됩니다."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[2]": {
+      "h": "5040a14c1633",
+      "t": "**음악을 음성 아래에 깔 수 있습니다.** 믹서는 재생 중에 페이더 이동을 기록하므로 나중에 조정할 수 있습니다. 믹스를 직접 녹음해 보지는 않았습니다."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[3]": {
       "h": "9dbd6af5f5aa",
-      "t": "**자막을 영상에 구워 넣을 수 있습니다.** FilmCraft에서 MP4와 MOV로 내보내면 자막과 소리가 모두 유지됩니다."
+      "t": "**화면에 자막을 구워 넣을 수 있습니다.** FilmCraft에서 MP4와 MOV로 내보냈을 때 자막과 소리가 모두 유지됐습니다."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
       "h": "78d9cedcc34b",
@@ -405,12 +417,12 @@
       "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:shotcut.rev.intro": {
-      "h": "3c00c4cb140f",
-      "t": "Shotcut은 이전 프로젝트를 이어서 편집하기보다 새 프로젝트에 적합합니다. Premiere 프로젝트나 편집 가능한 타임라인을 가져오지 못했기 때문입니다."
+      "h": "f9da9bb276c2",
+      "t": "Shotcut은 **기존 프로젝트보다 새 프로젝트에 적합합니다.** Premiere 프로젝트나 편집 가능한 타임라인을 가져오지 못했습니다."
     },
     "alt:premiere-pro:app:shotcut.rev.good[0]": {
-      "h": "9a73536d6e0d",
-      "t": "**가져오기 단계 없이 여러 종류의 영상을 사용할 수 있습니다.** Shotcut은 다양한 오디오 및 비디오 형식을 지원하며, 한 타임라인에서 크기와 프레임 속도가 다른 영상을 함께 편집할 수 있습니다."
+      "h": "6b0d2def8125",
+      "t": "**가져오기 과정 없이 다양한 영상을 편집할 수 있습니다.** Shotcut은 여러 오디오와 비디오 형식을 지원하며, 한 타임라인에서 크기와 프레임 속도가 다른 영상을 섞을 수 있습니다."
     },
     "alt:premiere-pro:app:shotcut.rev.good[1]": {
       "h": "2e33fd6fe3e9",
@@ -501,8 +513,8 @@
       "t": "Premiere 프로젝트를 열 수 있나요?"
     },
     "alt:premiere-pro:compat.body": {
-      "h": "e41ba1c5a0ed",
-      "t": "**여기 소개된 무료 편집기 중 진행 중인 Premiere 편집 작업을 이어받을 수 있는 앱은 없습니다.** Kdenlive와 FilmCraft는 내보낸 타임라인으로 일부 작업을 이어갈 수 있고, Shotcut은 완성된 영상에서 시작합니다.\n\nFilmCraft에서는 타이틀도 제대로 유지되지 않습니다. Final Cut Pro 7 XML, AAF, OpenTimelineIO를 지원한다고 되어 있습니다.\n\nFilmCraft에서 편집한 파일을 XML이나 AAF로 저장한 뒤 다시 열었더니 타이틀이 사라졌습니다. AAF에서는 속도 변경, 확대, 색상 조정도 사라졌습니다."
+      "h": "b0bf1c8ff9d1",
+      "t": "**여기 소개한 무료 편집기 중 진행 중인 Premiere 편집 작업을 이어받을 수 있는 앱은 없습니다.** Kdenlive와 FilmCraft는 내보낸 타임라인을 가져와 일부 작업을 이어갈 수 있고, Shotcut은 완성된 영상에서 시작합니다.\n\nFilmCraft에서는 제목도 불안정합니다. FilmCraft가 자체 편집 내용을 XML 또는 AAF로 저장한 뒤 다시 열었을 때 제목 하나가 사라졌습니다. AAF에서는 속도 변경, 확대, 색상 조정도 누락됐습니다."
     },
     "alt:premiere-pro:compat.evidence": {
       "h": "9dea34fb3229",
@@ -652,9 +664,13 @@
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
     },
+    "cmp:premiere-pro:gridIntro": {
+      "h": "c6e986e70a90",
+      "t": "**여러 카메라로 촬영한다면 Shotcut은 먼저 제외하세요.** Shotcut에는 멀티캠 도구가 없었고, 나머지 세 앱에는 있었습니다.\n\n자막은 반대입니다. Shotcut은 앱 안에서 음성으로 자막을 만들 수 있고, Kdenlive는 먼저 Python을 설치해야 하며, FilmCraft에서는 직접 텍스트를 입력해야 합니다."
+    },
     "cmp:premiere-pro:takeaway": {
-      "h": "0822dd28cda2",
-      "t": "클라이언트가 편집 가능한 Premiere 프로젝트를 돌려받길 기대하거나 After Effects에서 그래픽을 계속 수정한다면 Premiere Pro를 유지하세요. 무료 편집기 세 가지 모두 Premiere 프로젝트를 열지 못했으므로, 클라이언트의 수정 작업을 하던 중간에 옮기지 말고 프로젝트를 새로 시작할 때 전환하세요.\n\n**직접 마무리할 인터뷰나 다큐멘터리를 새로 시작한다면 Kdenlive를 선택하세요.** 색상 휠이 스코프 옆에 있고, 설명서에서 영상의 용량을 줄인 사본으로 편집하는 방법을 안내합니다.\n\n음성 인식을 설정할 시간을 확보하세요.\n\nPremiere의 화면 구성에 익숙하고 짧은 영상을 만든다면 FilmCraft를 사용해 보세요. 마감 작업에 맡기기 전에 본인의 영상으로 전체 내보내기를 확인하세요.\n\n여러 영상 소스를 간단히 편집하려면 Shotcut을 선택하세요. 설명서에서 프레임 속도와 크기가 서로 다른 영상을 하나의 타임라인에 합치는 방법을 안내합니다.\n\n완성된 영상을 전달할 계획을 세우세요."
+      "h": "a21d223f496a",
+      "t": "**고객이 편집 가능한 프로젝트를 돌려받길 기대하거나 After Effects에서 그래픽을 계속 수정한다면 Premiere Pro를 유지하세요.** 옮기기로 했다면 고객 수정 작업 도중이 아니라 프로젝트를 새로 시작할 때 전환하세요.\n\n**직접 마무리할 새 인터뷰나 다큐멘터리에는 Kdenlive를 선택하세요.** 색상 휠과 스코프를 나란히 두고 색보정할 수 있지만, 음성 인식 설정에 시간을 들여야 합니다.\n\n**Premiere 레이아웃이 익숙하고 짧은 영상을 만든다면 FilmCraft를 사용해 보세요.** 마감이 걸린 작업에 맡기기 전에 직접 촬영한 영상으로 완성본 전체를 확인하세요.\n\n**다양한 영상을 간단히 편집하려면 Shotcut을 선택하세요.** 편집 목록이 넘기기에 충분하지 않으므로 완성된 영상으로 전달할 계획을 세우세요."
     },
     "cmp:premiere-pro:method": {
       "h": "7b357fdb6fbe",
@@ -783,6 +799,10 @@
     "cmp:premiere-pro:fb[2].love": {
       "h": "d9d86a00a138",
       "t": "한 편집자는 이 앱으로 영상을 편집하면서 **문제가 없었다**고 합니다."
+    },
+    "cmp:premiere-pro:fb[2].miss": {
+      "h": "92ebba701391",
+      "t": "또 다른 사용자는 FilmCraft가 자매 앱인 Photocraft만큼 **아직 완성도가 높지 않아** DaVinci Resolve Studio를 계속 사용하고 있습니다."
     },
     "cmp:premiere-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",

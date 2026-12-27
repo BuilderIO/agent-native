@@ -328,6 +328,22 @@
       "h": "059b5760536b",
       "t": "GitHub、2026年、画面切り替えとアニメーションについて"
     },
+    "rev:openslide:note:pictures-and-charts": {
+      "h": "01968992bd0f",
+      "t": "Mac 版 PowerPoint では、画像と、数値を変更すると更新されるグラフを追加しました。Open Slide のターミナル版では画像を追加できますが、Agent-Native 版では画像の挿入が無効になっています。グラフの作成にはコードが必要です。"
+    },
+    "rev:openslide:note:themes": {
+      "h": "3adbf43a992f",
+      "t": "PowerPoint のテーマとスライドマスターでは、色、フォント、レイアウトを設定できます。Open Slide のターミナル版では、エージェントが名前付きテーマのフォントと色をプレゼンテーション全体に適用できます。"
+    },
+    "rev:openslide:note:shapes": {
+      "h": "3d23ccaa31f6",
+      "t": "PowerPoint では、図形の中に文字を入力し、配置や順序を調整できます。Open Slide では、長方形、角丸長方形、楕円、線を整列したり重ねたりできます。図形の中に文字を入力できるかは確認できませんでした。"
+    },
+    "rev:openslide:note:tables": {
+      "h": "612bb79aef77",
+      "t": "PowerPoint では編集可能な表を挿入できます。Open Slide には表を追加するボタンはありませんが、自分またはコーディングエージェントがスライドのコードに表を記述できます。"
+    },
     "rev:openslide:note:editable-pptx-files": {
       "h": "6b558a6914f2",
       "t": "Open Slide のコードに PowerPoint のインポーターは見つかりませんでしたが、リリースノートには編集可能な PowerPoint への書き出しが記載されています。"

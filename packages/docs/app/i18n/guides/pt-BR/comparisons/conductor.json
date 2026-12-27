@@ -25,8 +25,8 @@
       "t": "**O Conductor oferece a experiência mais fluida no Mac para gerenciar worktrees de agentes até chegar a um pull request integrado**, embora as execuções na nuvem tenham custo extra e usuários tenham relatado travamentos e reinicializações."
     },
     "alt:conductor:orig.rev.good[0]": {
-      "h": "3b6f40beaf4b",
-      "t": "**Você pode executar duas versões do seu aplicativo ao mesmo tempo.** A documentação do Conductor diz que cada espaço de trabalho local recebe uma cópia própria do projeto e um conjunto próprio de portas para executar servidores."
+      "h": "ee464b9e9f97",
+      "t": "**Você pode executar duas versões do app ao mesmo tempo.** O Conductor diz que cada espaço de trabalho local recebe sua própria cópia do projeto e suas próprias portas para executar servidores."
     },
     "alt:conductor:orig.rev.good[1]": {
       "h": "1136b09dd2b9",
@@ -121,8 +121,8 @@
       "t": "Conductor sobre privacidade"
     },
     "alt:conductor:app:t3.intro": {
-      "h": "4c3ae5af7c06",
-      "t": "T3 Code é um aplicativo de código aberto que reúne em uma janela os agentes de programação do seu computador e permite continuar o trabalho pelo celular."
+      "h": "860d5b8bdc81",
+      "t": "O T3 Code é um app de código aberto que reúne seus agentes de programação em uma janela e **permite continuar pelo celular**."
     },
     "alt:conductor:app:t3.slides[0].alt": {
       "h": "428370c913cd",
@@ -141,12 +141,12 @@
       "t": "**O T3 Code é ideal para desenvolvedores que querem uma caixa de entrada gratuita no desktop e no celular**, embora ainda esteja em beta e precise de um computador ligado."
     },
     "alt:conductor:app:t3.rev.good[0]": {
-      "h": "447082e8da03",
-      "t": "**Você pode deixar uma tarefa de lado sem interrompê-la.** O guia do T3 Code diz que uma conversa adiada continua em execução e volta antes do prazo se o agente precisar de uma resposta."
+      "h": "8d36ff17626f",
+      "t": "**Você pode deixar uma tarefa de lado sem interrompê-la.** O T3 Code diz que uma conversa adiada continua em andamento e volta antes do previsto se o agente precisar de uma resposta."
     },
     "alt:conductor:app:t3.rev.good[1]": {
-      "h": "bb1758648344",
-      "t": "**Você pode trocar de agente durante o chat.** A documentação do T3 Code diz que conversas longas são encurtadas e os anexos não são mantidos, então envie novamente os arquivos de que o próximo agente precisa."
+      "h": "263f37c0cf8d",
+      "t": "**Você pode trocar de agente no meio da conversa.** O T3 Code diz que conversas longas são encurtadas e os anexos ficam para trás, então reenvie os arquivos de que o próximo agente precisa."
     },
     "alt:conductor:app:t3.rev.good[2]": {
       "h": "5e1ed632d685",
@@ -233,8 +233,8 @@
       "t": "T3 Code sobre dados de uso"
     },
     "alt:conductor:app:emdash.intro": {
-      "h": "eb634515e373",
-      "t": "Emdash é um aplicativo gratuito e de código aberto para desktop que executa agentes de programação lado a lado, cada um em uma cópia própria do projeto, no Mac, Windows e Linux."
+      "h": "86740c5bf7a5",
+      "t": "O Emdash é um app gratuito e de código aberto para desktop que **executa cada agente de programação em uma cópia própria do seu projeto**."
     },
     "alt:conductor:app:emdash.slides[0].alt": {
       "h": "e95b1eb97f45",
@@ -244,13 +244,9 @@
       "h": "9b17d6eb8992",
       "t": "Lista de tarefas do Emdash com seis tarefas para uma loja fictícia e o número de linhas adicionadas e removidas em cada uma"
     },
-    "alt:conductor:app:emdash.slides[1].caption": {
-      "h": "3320b9ecf858",
-      "t": "Fizemos as alterações manualmente, sem um agente de IA."
-    },
     "alt:conductor:app:emdash.rev.intro": {
-      "h": "ac08ebaff167",
-      "t": "**O Emdash é a alternativa gratuita mais parecida com os espaços de trabalho por tarefa do Conductor no Mac, Windows e Linux**, desde que você trabalhe em um repositório por vez e não precise de um app para celular."
+      "h": "939e10ba2373",
+      "t": "**O Emdash é a alternativa gratuita mais próxima dos espaços de trabalho por tarefa do Conductor**, desde que você trabalhe em um repositório por vez e não precise de um app para celular."
     },
     "alt:conductor:app:emdash.rev.good[0]": {
       "h": "1323b3963468",
@@ -329,8 +325,8 @@
       "t": "O Emdash em projetos remotos"
     },
     "alt:conductor:compat.table.takeaway": {
-      "h": "a2e776981fdc",
-      "t": "Faça commit ou push de cada espaço de trabalho e depois abra o mesmo projeto no novo app."
+      "h": "abbdcacedbeb",
+      "t": "Faça commit ou push de cada espaço de trabalho e depois **abra o mesmo projeto Git no novo app**."
     },
     "alt:conductor:compat.table.caption": {
       "h": "b3b710b774f7",
@@ -357,8 +353,8 @@
       "t": "Precisa de um computador que fique ligado"
     },
     "alt:conductor:compat.table.row[0].c[2]": {
-      "h": "bd4a46f68d16",
-      "t": "Os scripts de configuração são ignorados quando um agente cria a cópia, a menos que esse agente tenha Full access. É possível importar conversas recentes do Claude Code e do Codex, mas não testamos isso com chats iniciados no Conductor."
+      "h": "74d353f7807a",
+      "t": "**Os scripts de configuração são ignorados quando um agente cria a cópia**, a menos que esse agente tenha acesso completo. É possível importar conversas recentes do Claude Code e do Codex, mas não tentamos isso com conversas iniciadas no Conductor."
     },
     "alt:conductor:compat.table.row[1].c[0]": {
       "h": "2cf711ed52f1",
@@ -373,8 +369,8 @@
       "t": "Cada projeto do Emdash contém um repositório. Os comandos de configuração ficam no próprio arquivo de configurações do Emdash, e **os arquivos .env não são mais copiados automaticamente para cada tarefa**, então inclua-os nesse arquivo."
     },
     "alt:conductor:cred[0].text": {
-      "h": "23147733862c",
-      "t": "Lista de tarefas do Emdash: fizemos as alterações manualmente, sem um agente de IA."
+      "h": "42029fb75c8c",
+      "t": "Imagens do Emdash: exemplo montado com uma loja fictícia."
     },
     "orig:conductor:plans": {
       "h": "0303a8e2d78a",
@@ -405,8 +401,8 @@
       "t": "para gerenciar vários agentes sem sair do terminal"
     },
     "cmp:conductor:gridIntro": {
-      "h": "3552b9f45830",
-      "t": "**A principal perda é o Conductor Cloud.** Com um plano Pro, seus agentes trabalham em um computador hospedado.\n\nUsuários Pro podem compartilhar um espaço de trabalho. O trabalho em equipe ao vivo exige um plano Team, que por enquanto só está disponível por convite.\n\nNem o T3 Code nem o Emdash executam agentes em um computador hospedado para você. Ambos precisam de uma máquina sua que fique ligada.\n\nSe você só executa agentes nas suas próprias máquinas, o T3 Code oferece quase tudo de graça, e o Emdash iguala as cópias separadas automáticas do Conductor."
+      "h": "02d53a9044c9",
+      "t": "**A principal perda é o Conductor Cloud**, que executa agentes em um computador hospedado nos planos pagos e permite que usuários Pro compartilhem espaços de trabalho (o trabalho em equipe ao vivo exige um plano Team com convite).\n\nNem o T3 Code nem o Emdash hospeda computadores na nuvem, então os dois precisam de uma máquina sua que fique ligada. Na sua própria máquina, o T3 Code oferece quase tudo de graça e o Emdash corresponde às cópias separadas automáticas do Conductor."
     },
     "cmp:conductor:takeaway": {
       "h": "b031cad29071",
@@ -469,12 +465,12 @@
       "t": "O Conductor tem um app para iPhone. O T3 Code tem apps para iPhone e Android. Não encontramos um app do Emdash para celular."
     },
     "cmp:conductor:fb[0].love": {
-      "h": "0f8b48d47213",
-      "t": "“Uma interface bonita e limpa, ótima experiência de uso e tudo funciona com fluidez”, escreve uma pessoa, que chama o app de “um enorme ganho de produtividade”. Para outra, a cópia automática do projeto para cada agente é “o recurso matador”."
+      "h": "31fbd2da0d9c",
+      "t": "**Interface fluida e worktrees automáticas.** “Uma interface bonita e limpa, ótima experiência de uso e tudo funciona com fluidez”, escreve uma pessoa, que chama o app de “um grande ganho de produtividade”. Para outra, a cópia automática do projeto para cada agente é “o recurso matador”."
     },
     "cmp:conductor:fb[0].miss": {
-      "h": "e17c4172055e",
-      "t": "Abertura e estabilidade. “Não quero abrir mão da minha liberdade e ficar muito dependente de código fechado”, diz uma pessoa que, apesar disso, gosta do app. Uma pessoa que começou a usar cedo desistiu quando o laptop “precisava ser reiniciado duas vezes por dia”."
+      "h": "623e82949ca1",
+      "t": "**Abertura e estabilidade.** “Não quero abrir mão da minha liberdade e ficar muito dependente de código fechado”, diz uma pessoa que, de resto, gosta do app. Uma pessoa que o usou no início desistiu quando o laptop “precisava ser reiniciado duas vezes por dia”."
     },
     "cmp:conductor:fb[0].q[0].text": {
       "h": "b7cde7cbd45c",
@@ -509,12 +505,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:conductor:fb[1].love": {
-      "h": "ef528a7d22b6",
-      "t": "A forma como ele lida com muitas tarefas. Uma pessoa diz: “é muito bom poder encerrar/suspender conversas”. Alguém que foi “usuário assíduo do Conductor por um bom tempo” agora chama o T3 Code de “excelente”."
+      "h": "a22dc33a4215",
+      "t": "**Gerenciamento de várias tarefas ao mesmo tempo.** Uma pessoa diz: “é muito bom poder resolver ou adiar conversas”. Alguém que foi “usuário assíduo do Conductor por um tempo” agora chama o T3 Code de “excelente”."
     },
     "cmp:conductor:fb[1].miss": {
-      "h": "cdafb66eac66",
-      "t": "Uma pessoa que trocou de aplicativo sente falta de como o Conductor organiza facilmente o trabalho concluído e ainda abre um editor separado “só para ir até as definições”. Bugs e lentidão aparecem na lista pública de problemas do T3 Code. Uma pessoa achou o aplicativo “bugado demais” em um teste curto, e outras criticam o fato de o relatório de uso vir ativado por padrão."
+      "h": "c738c18fd368",
+      "t": "**Limpeza, navegação pelo código e bugs iniciais.** Uma pessoa que trocou de app sente falta de como o Conductor limpa facilmente o trabalho concluído e ainda abre um editor separado “só para pular para as definições”. Uma pessoa achou o app “cheio de bugs demais” em um teste curto, e outras reclamam que os relatórios de uso vêm ativados por padrão."
     },
     "cmp:conductor:fb[1].q[0].text": {
       "h": "30f6d1c2deb7",
@@ -553,8 +549,8 @@
       "t": "O Conductor vai ser encerrado?"
     },
     "cmp:conductor:qa[0][1]": {
-      "h": "beac4a9177fc",
-      "t": "Não. Em novembro de 2026, a empresa informou que se juntaria à Meta e encerraria seu serviço na nuvem. Em 13 de novembro, anunciou que “o Conductor não vai ser encerrado”. Uma página antiga do site ainda diz que o serviço na nuvem será encerrado."
+      "h": "dbfb0fb097c7",
+      "t": "**Não.** Em novembro de 2026, a empresa disse que se juntaria à Meta e encerraria seu serviço de nuvem. Depois, em November 13, anunciou que “o Conductor não vai ser encerrado”. Uma página mais antiga do site ainda diz que o serviço de nuvem será encerrado."
     },
     "cmp:conductor:qa[0][2]": {
       "h": "47c53690c5c3",
@@ -565,8 +561,8 @@
       "t": "Posso usar meu plano do Claude ou do ChatGPT com o T3 Code ou o Emdash?"
     },
     "cmp:conductor:qa[1][1]": {
-      "h": "ad7d60309ccd",
-      "t": "Sim. O T3 Code executa o Claude Code ou o Codex em que você já fez login. O Emdash encontra os agentes instalados no seu computador e também os executa usando seus próprios planos."
+      "h": "86943f4ae668",
+      "t": "**Sim.** O T3 Code executa o Claude Code ou o Codex em que você já fez login, e o Emdash encontra os agentes instalados na sua máquina e também os executa nos seus próprios planos."
     },
     "cmp:conductor:qa[1][2]": {
       "h": "ace8d96403cf",
@@ -577,8 +573,8 @@
       "t": "O Emdash é gratuito?"
     },
     "cmp:conductor:qa[2][1]": {
-      "h": "365a618e3cbe",
-      "t": "Sim. O aplicativo para desktop é gratuito e de código aberto, e você pode começar sem uma conta do Emdash. As assinaturas dos agentes são cobradas separadamente. O produto de equipe e nuvem da empresa que o criou é separado e está com lista de espera."
+      "h": "866beed8badd",
+      "t": "**Sim.** O app para desktop é gratuito e de código aberto, e você pode começar sem uma conta do Emdash. As assinaturas dos agentes são cobradas separadamente, e o produto de equipe e nuvem do criador está em uma lista de espera."
     },
     "cmp:conductor:qa[2][2]": {
       "h": "cb58f7de9e20",
@@ -589,8 +585,8 @@
       "t": "Algum desses aplicativos inclui modelos de IA?"
     },
     "cmp:conductor:qa[3][1]": {
-      "h": "fdb36ed7707b",
-      "t": "O Emdash e o T3 Code não. O Conductor inclui um modelo gratuito da Meta para trabalhar no seu Mac e, nos demais casos, usa seus próprios planos."
+      "h": "f2bc2cfff827",
+      "t": "**Só o Conductor inclui um.** Emdash e T3 Code usam seus próprios planos, enquanto o Conductor inclui um modelo Meta gratuito para trabalhar no Mac."
     },
     "cmp:conductor:qa[3][2]": {
       "h": "47c53690c5c3",
@@ -601,8 +597,8 @@
       "t": "Os agentes vão pedir permissão antes de fazer alterações?"
     },
     "cmp:conductor:qa[4][1]": {
-      "h": "cf6438671769",
-      "t": "Nem sempre. Por padrão, o T3 Code permite que eles executem ações livremente, mas você pode escolher um modo mais restrito. O Conductor pode pedir permissão antes de algumas ações, mas seus agentes têm o mesmo acesso ao seu Mac que você. Por isso, é importante fazer cópias de segurança dos arquivos."
+      "h": "fc77d341b049",
+      "t": "**Nem sempre.** Por padrão, o T3 Code permite que os agentes executem ações livremente, mas você pode escolher um modo mais restrito. O Conductor pode pedir confirmação antes de algumas ações, mas os agentes têm o mesmo acesso ao Mac que você, então é importante fazer backup dos arquivos."
     },
     "cmp:conductor:qa[4][2]": {
       "h": "bce916778ee6",
@@ -613,8 +609,8 @@
       "t": "Meu código é enviado para os servidores do T3 Code?"
     },
     "cmp:conductor:qa[5][1]": {
-      "h": "d35add452eff",
-      "t": "Segundo os criadores, não. Seu código vai do seu computador para a empresa do agente que você usa."
+      "h": "3e5ee93eb7e5",
+      "t": "**Segundo os desenvolvedores, não.** Seu código vai do computador para a empresa do agente que você usa."
     },
     "cmp:conductor:qa[5][2]": {
       "h": "b17165c0060d",
@@ -649,8 +645,8 @@
       "t": "Não testado"
     },
     "gr:alternatives/conductor:T3 Code:Performance.s": {
-      "h": "8980e52f8422",
-      "t": "Ainda não medimos o tempo do T3 Code e do Emdash em comparação. Nossos testes foram interrompidos por erros nas instruções de teste, não por problemas nos apps."
+      "h": "26e3de8e843b",
+      "t": "Não conseguimos fazer um mesmo conjunto de etapas funcionar da mesma forma no T3 Code e no Emdash, então não temos tempos comparáveis."
     },
     "gr:alternatives/conductor:T3 Code:Performance.st": {
       "h": "51e3a01219f2",
@@ -665,8 +661,8 @@
       "t": "Não testado"
     },
     "gr:alternatives/conductor:Emdash:Performance.s": {
-      "h": "8980e52f8422",
-      "t": "Ainda não medimos o tempo do T3 Code e do Emdash em comparação. Nossos testes foram interrompidos por erros nas instruções de teste, não por problemas nos apps."
+      "h": "26e3de8e843b",
+      "t": "Não conseguimos fazer um mesmo conjunto de etapas funcionar da mesma forma no T3 Code e no Emdash, então não temos tempos comparáveis."
     },
     "gr:alternatives/conductor:Emdash:Performance.st": {
       "h": "51e3a01219f2",

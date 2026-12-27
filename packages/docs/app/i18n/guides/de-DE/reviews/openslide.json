@@ -328,6 +328,22 @@
       "h": "059b5760536b",
       "t": "GitHub, 2026, zu Übergängen und Animationen"
     },
+    "rev:openslide:note:pictures-and-charts": {
+      "h": "01968992bd0f",
+      "t": "In PowerPoint für Mac haben wir ein Bild und ein Diagramm hinzugefügt, das sich bei geänderten Zahlen aktualisierte. Die Terminal-Version von Open Slide kann Bilder hinzufügen, aber in der Agent-Native-Version ist das Einfügen von Bildern deaktiviert. Diagramme erfordern Code."
+    },
+    "rev:openslide:note:themes": {
+      "h": "3adbf43a992f",
+      "t": "PowerPoint-Designs und Folienmaster legen Farben, Schriftarten und Layouts fest. In der Terminal-Version von Open Slide kann ein Agent die Schriftarten und Farben eines benannten Designs auf die gesamte Präsentation anwenden."
+    },
+    "rev:openslide:note:shapes": {
+      "h": "3d23ccaa31f6",
+      "t": "In PowerPoint können Sie Text in Formen eingeben und deren Ausrichtung und Reihenfolge festlegen. Open Slide kann Rechtecke, abgerundete Rechtecke, Ellipsen und Linien ausrichten und stapeln. Wir konnten nicht bestätigen, ob Sie Text darin eingeben können."
+    },
+    "rev:openslide:note:tables": {
+      "h": "612bb79aef77",
+      "t": "PowerPoint fügt eine bearbeitbare Tabelle ein. Open Slide hat keine Schaltfläche zum Hinzufügen einer Tabelle, aber Sie oder ein Coding-Agent können eine Tabelle in den Code der Folie schreiben."
+    },
     "rev:openslide:note:editable-pptx-files": {
       "h": "6b558a6914f2",
       "t": "Im Open-Slide-Code haben wir keinen PowerPoint-Import gefunden. In den Versionshinweisen werden jedoch bearbeitbare PowerPoint-Exporte beschrieben."

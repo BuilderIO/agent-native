@@ -500,6 +500,14 @@
       "h": "648ef51ac3d6",
       "t": "Hacker News, नवंबर 2026"
     },
+    "rev:wordcraft:note:word-files": {
+      "h": "99224435edcc",
+      "t": "दोनों .docx फ़ाइलें खोल, संपादित और सेव कर सकते हैं।"
+    },
+    "rev:wordcraft:note:print": {
+      "h": "ee7f8a78391a",
+      "t": "Chrome में, WordCraft ने पेज 2 और 3 को PDF में प्रिंट किया। Agent-Native Desktop में, Print दबाने पर कुछ नहीं हुआ। Word ने पेजों की रेंज चुनने का विकल्प दिया, लेकिन हमने वहाँ से प्रिंट नहीं किया।"
+    },
     "rev:wordcraft:note:live-coauthoring": {
       "h": "8270aa0eb8f9",
       "t": "Word में कई लोग एक ही साझा दस्तावेज़ में टाइप कर सकते हैं। WordCraft में आप बारी-बारी से कॉपियों को संपादित करते हैं।"
@@ -529,8 +537,8 @@
       "t": "Word किसी दस्तावेज़ का अनुवाद कर सकता है। WordCraft ऐसा नहीं कर सकता।"
     },
     "rev:wordcraft:note:runs-on-linux": {
-      "h": "2f560599a733",
-      "t": "WordCraft का Linux डेस्कटॉप ऐप उपलब्ध है।"
+      "h": "8ab88f305408",
+      "t": "WordCraft का Linux डेस्कटॉप ऐप है। हम यह पुष्टि नहीं कर पाए कि Microsoft, Word का मौजूदा Linux संस्करण देता है या नहीं।"
     },
     "rev:wordcraft:note:citations": {
       "h": "1994bb62b69f",

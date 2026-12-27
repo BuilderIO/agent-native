@@ -480,6 +480,14 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
     },
+    "rev:graphviz:note:connectors": {
+      "h": "533623bf3985",
+      "t": "OmniGraffle में आकार को खिसकाने पर रेखा उससे जुड़ी रहती है। Graphviz Online में आप कनेक्शन टाइप करते हैं और आकारों को खींचकर नहीं खिसका सकते।"
+    },
+    "rev:graphviz:note:arrange": {
+      "h": "de1774bb12ad",
+      "t": "दोनों एक ही लेआउट इंजन इस्तेमाल करते हैं। OmniGraffle में आप नतीजे को हाथ से भी ठीक कर सकते हैं।"
+    },
     "rev:graphviz:note:from-text": {
       "h": "eb133029ad0e",
       "t": "Graphviz Online DOT पढ़ता है। OmniGraffle DOT फ़ाइलें खोलता है, लेकिन भाषा का सिर्फ़ कुछ हिस्सा समझता है।"

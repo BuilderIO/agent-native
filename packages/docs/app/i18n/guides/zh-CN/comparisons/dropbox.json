@@ -5,8 +5,8 @@
       "t": "**免费应用能替代 Dropbox，同时保留共享链接和云端副本吗？** 使用 Syncthing，您的电脑会彼此直接传输文件，而且两台电脑需要同时联网。"
     },
     "alt:dropbox:overview": {
-      "h": "7cff3a0b7a54",
-      "t": "**笔记本关机后，你的照片在哪里？** 上传后 Dropbox 留一份在线副本。Nextcloud 把副本留在你的服务器上，在家里或托管公司那里。Syncthing 文档说设备之间互相交换文件，所以关机前要另一台设备先有一份副本。"
+      "h": "b6464aff823a",
+      "t": "**笔记本电脑关机后，你的照片会存在哪里？**上传后，Dropbox 会保留一份在线副本。Nextcloud 会把副本保存在你的服务器上，可以是家里的服务器，也可以是托管公司的服务器。Syncthing 会在你的设备之间直接传递更改，因此关机前需要确保另一台设备上已有副本。"
     },
     "alt:dropbox:orig.intro": {
       "h": "d16cc973b72d",
@@ -129,8 +129,8 @@
       "t": "Dropbox 关于离线访问"
     },
     "alt:dropbox:app:nextcloud.intro": {
-      "h": "c83c12a68efd",
-      "t": "Nextcloud 是免费开源的自有在线存储软件，有电脑和手机应用。服务器要你自己运行，或者花钱请公司运行。"
+      "h": "db64442c1841",
+      "t": "**Nextcloud 是一款免费的开源软件，可用于搭建自己的在线存储**，并提供电脑和手机应用。你可以自己运行服务器，也可以付费请公司代为运行。"
     },
     "alt:dropbox:app:nextcloud.slides[0].alt": {
       "h": "983c2886ef18",
@@ -173,8 +173,8 @@
       "t": "**装起来比 Dropbox 费事。** 得有人装服务器、保持更新并备份。那就是你，或你付钱的托管公司。"
     },
     "alt:dropbox:app:nextcloud.rev.bad[2]": {
-      "h": "150db88b261b",
-      "t": "**Android 双向同步未完成。** Nextcloud 手册说，它的 Android 应用还不能完全让文件夹双向保持一致。"
+      "h": "6e0edc5a69f0",
+      "t": "**Android 双向同步尚未完善。**Nextcloud 表示，其 Android 应用还不能让文件夹完整地保持双向同步。"
     },
     "alt:dropbox:app:nextcloud.rev.qa[0].q": {
       "h": "ad4d36dabdea",
@@ -221,8 +221,8 @@
       "t": "Nextcloud 关于版本控制"
     },
     "alt:dropbox:app:syncthing.intro": {
-      "h": "dae8eb741103",
-      "t": "Syncthing 是一款免费开源应用，在你选定的设备间保持文件夹同步。"
+      "h": "3ea4d840e082",
+      "t": "**Syncthing 是一款免费的开源应用**，可以让你选择的设备上的文件夹保持同步。"
     },
     "alt:dropbox:app:syncthing.good": {
       "h": "701734c360af",
@@ -313,8 +313,8 @@
       "t": "Syncthing 能替代你的备份吗？"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].a": {
-      "h": "c993cbbbb8d8",
-      "t": "**不能，而且一次失误可能会波及其他设备。** **删除操作可能会同步到您的其他设备**；除非您为每个文件夹启用文件版本控制，否则没有类似 Dropbox 30 天恢复的功能。也请单独做好备份。"
+      "h": "f8223b73e2cc",
+      "t": "**不行，而且删除操作可能会同步传播：删除的文件可能会从你的其他设备上消失。**除非为每个文件夹开启文件版本控制，否则没有类似 Dropbox 的 30 天恢复功能。也请保留一份单独的备份。"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
       "h": "ae2fabfc9216",
@@ -329,8 +329,8 @@
       "t": "同步到哪你能控制多少？"
     },
     "alt:dropbox:app:syncthing.rev.qa[2].a": {
-      "h": "4e66da232e95",
-      "t": "**功能丰富，可逐个文件夹设置。**您可以选择每个文件夹同步到哪些设备，也可以用 .stignore 文件跳过文件夹内的特定文件。设为仅接收的文件夹会接收更新，但不会把您的编辑内容传回去。在同一台 Mac 上运行两个 Syncthing 实例时，我们新建的草稿在 11 秒后仍未出现在另一个实例中。它无法像 Dropbox 的“仅在线”文件那样，让您在 Finder 中看到文件，并等到打开时才下载。"
+      "h": "b5245539afd0",
+      "t": "**可以灵活控制每个文件夹。**你可以选择每个文件夹同步到哪些设备，还可以用 .stignore 文件跳过其中的某些文件。只接收文件夹会接收更新，但不会把你的编辑内容传回去。**在一台 Mac 上添加的新草稿，11 秒后在同一台 Mac 上的另一个副本中仍然没有出现。**你无法像 Dropbox 的仅在线文件那样，在 Finder 中看到文件，并等到打开时才下载。"
     },
     "alt:dropbox:app:syncthing.rev.qa[2].sources[0]": {
       "h": "66b21927ef59",
@@ -341,8 +341,8 @@
       "t": "Dropbox 关于仅在线文件"
     },
     "alt:dropbox:app:google-drive.intro": {
-      "h": "e93560b27cba",
-      "t": "Google Drive 是 Google 提供的在线文件存储服务，与 Gmail 和 Google Photos 使用同一个 Google Account。我们上传的文件下载回来后内容没有变化，子文件夹中的文件也是如此。"
+      "h": "b9e64a19a359",
+      "t": "**Google Drive 是 Google 提供的文件在线存储服务**，与 Gmail 和 Google Photos 使用同一个 Google Account。上传的文件都原样保留，包括子文件夹中的文件。"
     },
     "alt:dropbox:app:google-drive.rev.intro": {
       "h": "872f73a49671",
@@ -429,8 +429,8 @@
       "t": "Nextcloud 关于公开链接共享"
     },
     "alt:dropbox:compat.table.takeaway": {
-      "h": "6efee05e9e40",
-      "t": "它们都不能代替单独备份，所以搬家当天就设好备份。"
+      "h": "65db4efde8b5",
+      "t": "**这些服务都不能替代单独的备份，**所以搬迁当天就设置好备份。"
     },
     "alt:dropbox:compat.table.col[0]": {
       "h": "58854684dff0",
@@ -477,8 +477,8 @@
       "t": "垃圾桶和版本"
     },
     "alt:dropbox:compat.table.row[2].c[2]": {
-      "h": "2f153c2a7a04",
-      "t": "服务器在家里自己运行，或花钱请托管公司。公开链接不用账户。Nextcloud 手册说 Android 双向同步还不能完全保持文件夹一致。"
+      "h": "4142dc5a1e69",
+      "t": "你可以在家里运行服务器，也可以付费请托管公司代为运行。公开链接无需账号。Nextcloud 表示，Android 双向同步还不能让文件夹完整地保持同步。"
     },
     "alt:dropbox:compat.table.row[3].c[0]": {
       "h": "2afc7a33b385",
@@ -489,8 +489,8 @@
       "t": "垃圾桶保留 30 天"
     },
     "alt:dropbox:compat.table.row[3].c[2]": {
-      "h": "dd61197b1d1a",
-      "t": "如果文件归您所有，即使采用流式传输，也会占用 Google 存储空间。删除的文件会在“废纸篓”中保留 30 天，之后将永久删除。请在此之前从“废纸篓”恢复。我们将测试文件夹下载为 ZIP 后，17 个文件的名称、位置和内容都保持不变。"
+      "h": "cd15cb4549de",
+      "t": "如果文件归你所有，流式传输的文件仍会占用 Google 存储空间。删除的文件会在回收站中保留 30 天，之后将永久删除。请在此之前从回收站恢复。**下载 ZIP 中的全部 17 个文件都保留了原来的名称、位置和内容。**"
     },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",

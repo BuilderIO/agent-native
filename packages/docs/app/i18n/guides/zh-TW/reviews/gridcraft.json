@@ -588,6 +588,54 @@
       "h": "c129f189b2ed",
       "t": "Hacker News，2025"
     },
+    "rev:gridcraft:note:print-sheet": {
+      "h": "8e512f16b964",
+      "t": "Excel 可讓您選擇範圍、方向和縮放比例。在 Chrome 中，GridCraft 可以列印選取範圍、使用橫向版面，並將工作表縮放至一頁。Agent-Native Desktop 中按下 Print 沒有反應。"
+    },
+    "rev:gridcraft:note:csv": {
+      "h": "19677e747083",
+      "t": "兩者都能以可編輯的欄位開啟 CSV 檔案。GridCraft 會猜測分隔符號和文字編碼，請確認欄位和字元顯示正確。"
+    },
+    "rev:gridcraft:note:tables": {
+      "h": "2d2f7b40f16c",
+      "t": "兩者都能新增總計列。在 GridCraft 中，直接在表格下方輸入文字並不會將新列納入表格。"
+    },
+    "rev:gridcraft:note:split-column": {
+      "h": "17f0d7fe7d2a",
+      "t": "兩者都能一次將全名欄拆分成名字和姓氏。"
+    },
+    "rev:gridcraft:note:format-cells": {
+      "h": "72685f06b238",
+      "t": "兩者都能設定數字、日期和貨幣格式，也能設定儲存格顏色和框線。"
+    },
+    "rev:gridcraft:note:freeze-panes": {
+      "h": "f287a3a38c06",
+      "t": "兩者都能在捲動時固定顯示標題列和第一欄。"
+    },
+    "rev:gridcraft:note:several-sheets": {
+      "h": "6849c5b8e55f",
+      "t": "兩款應用程式都能新增、移動和複製工作表。某個工作表中的公式也能讀取另一個工作表的值。"
+    },
+    "rev:gridcraft:note:conditional-formatting": {
+      "h": "5a15b99008e0",
+      "t": "兩者都能在儲存格數值超過您設定的上限時變更顏色。"
+    },
+    "rev:gridcraft:note:lookups": {
+      "h": "eb8eb4ed745f",
+      "t": "兩者都能在另一份清單中尋找完全相符的項目，例如某項產品的價格。"
+    },
+    "rev:gridcraft:note:conditional-totals": {
+      "h": "00a4839e43dd",
+      "t": "兩者都提供 SUMIFS、COUNTIFS 和 AVERAGEIFS，可用多個條件進行計算。"
+    },
+    "rev:gridcraft:note:dropdowns": {
+      "h": "114593abde35",
+      "t": "兩者都能限制輸入內容，只允許清單中的項目或指定數字範圍。"
+    },
+    "rev:gridcraft:note:named-ranges": {
+      "h": "a5c61d010d00",
+      "t": "兩款應用程式都能讓您為範圍命名，之後在公式中使用這個名稱。"
+    },
     "rev:gridcraft:note:excel-macros": {
       "h": "39b48ddb8eeb",
       "t": "GridCraft 無法執行 Excel 巨集。將我們的計算器儲存為 .xlsx 後，巨集就不見了。"

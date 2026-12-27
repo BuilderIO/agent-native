@@ -225,20 +225,20 @@
       "t": "**Excel 使用者會熟悉功能區、公式列和工作表索引標籤。**透過 Get 安裝的版本會在本機執行，並在儲存時下載副本。"
     },
     "alt:excel:app:gridcraft.rev.good[0]": {
-      "h": "30c6d39e3bc5",
-      "t": "**它遠不止基本功能。**我們在 GridCraft Mac 應用程式中的資料透視表與 Excel 合計相符。GridCraft 的文件也列出了 Flash Fill 和 Forecast Sheet。"
+      "h": "3e145777bacd",
+      "t": "**你可以依地區或月份彙整銷售額。**我們在 Mac 版 GridCraft 中建立的樞紐分析表，總計結果與 Excel 相同。GridCraft 也列出了快速填入和預測工作表功能。"
     },
     "alt:excel:app:gridcraft.rev.good[1]": {
       "h": "191954397f3d",
       "t": "**你可以補上缺少的東西。**挑現成模組，或描述一項修改，請代理程式替你建立。"
     },
     "alt:excel:app:gridcraft.rev.bad[0]": {
-      "h": "251757a471d8",
-      "t": "**請在 Excel 中檢查圖片和樞紐分析表欄位。**大多數檔案在來回轉存後都無法通過檢查，且有一位使用者在開啟含圖片的活頁簿時看到修復提示。"
+      "h": "7fa84a2923b4",
+      "t": "**請在 Excel 中檢查圖片和樞紐分析表欄位。**我們編輯的 20 個活頁簿都保留了修改內容，但只有 6 個在兩款應用程式中看起來都正常。有位使用者遇到活頁簿修復提示，該活頁簿含有圖片。"
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
-      "h": "5389fd269812",
-      "t": "**有些已回報的錯誤會讓你丟工作。**篩選開啟時刪行，也會刪掉隱藏行，所以請先清除篩選。有人在 GridCraft 關閉而未詢問保存時丟失了工作。"
+      "h": "616b88f02b0c",
+      "t": "**刪除列之前，請先清除篩選器。**否則隱藏的列也可能一起遺失。有位使用者也曾在 GridCraft 未詢問是否儲存就關閉時，遺失了工作內容。"
     },
     "alt:excel:app:gridcraft.rev.bad[2]": {
       "h": "e25b3c24c21d",
@@ -405,8 +405,8 @@
       "t": "GenOffice Sheets 圖表跟 Excel 有多接近？"
     },
     "alt:excel:app:genoffice.rev.qa[1].a": {
-      "h": "7b00661a306e",
-      "t": "日常圖表存為真正的 Excel 圖表。它的文件說它們不會與 Excel 完全相符，第二軸、趨勢線和 3D 效果可能在螢幕上缺失。測試中一張 Pareto 圖保持空白。"
+      "h": "178db0b342b3",
+      "t": "**你可以在 Excel 中編輯一般圖表。**在 GenOffice Sheets 中，圖表外觀可能會改變，第二座標軸、趨勢線或 3D 效果也可能不見。我們的帕累托圖表顯示為空白。"
     },
     "alt:excel:app:genoffice.rev.qa[1].sources[0]": {
       "h": "6f03617dcb22",
