@@ -24,6 +24,7 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/store/ghostty/": "Ghostty - GPU-accelerated terminal",
   "/apps/store/graphviz/": "Graphviz Online - Turn DOT code into diagrams",
   "/apps/store/helio/": "Helio - Open-source music sequencer",
+  "/apps/store/hex/": "Hex - Dictate text offline on a Mac",
   "/apps/store/hyperframes/":
     "HyperFrames - Preview motion graphics built with HTML",
   "/apps/store/immich/":

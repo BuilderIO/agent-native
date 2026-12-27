@@ -123,7 +123,7 @@ export const wisprFlow: GuideData = {
     {
       name: "Hex",
       love: '**It pasted at the cursor and removed our filler words.** In our Linux test Hex delivered text in a blank document and an unsent draft, took out "um" and "you know", and kept working the same offline.',
-      miss: "**It got the name wrong every time, and the first run downloads 731 MB.** Our synthetic voice says Priya as pree-ya, adding the name to its vocabulary changed nothing, and a spoken new paragraph stayed as words.",
+      miss: "**It got the name wrong every time on Linux.** Our synthetic voice says Priya as pree-ya, adding the name to its vocabulary changed nothing, and a spoken new paragraph stayed as words.",
       takeaway:
         "Choose Hex if you want local dictation with cleanup steps you control, and can check names it gets wrong. There is no phone app.",
       quotes: [],
