@@ -375,6 +375,8 @@ export const zed: AppGuide = {
     models: "Both editors let you switch models or use your own API key.",
     "local-models":
       "Both editors can use a model running on your own computer through a tool such as Ollama.",
+    "open-source":
+      "Zed is fully open source. VS Code’s core is open source, but the app you download from Microsoft adds proprietary parts.",
     "ai-off": "In either editor, one setting hides the built-in AI tools.",
     remote: "Both desktop apps let you open a project on another computer.",
     ports:
