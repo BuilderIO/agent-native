@@ -18,7 +18,7 @@
     },
     "note": "Graded on 20 small, published color themes. We checked the color settings, not how they looked on screen.",
     "notes": {
-      "Ghostty": "Ghostty 1.4.0 loaded all 20 themes from its Mac app. We saved a new background color and reloaded the settings. The text color and all 16 terminal colors still matched each theme. We used Ghostty’s show-config command on an M4 Mac running macOS 27.2. We didn’t test importing Warp settings."
+      "Ghostty": "Your themes survive a settings change in Ghostty. All 20 themes kept their text color and all 16 terminal colors after a new background color was saved and settings were reloaded. We didn’t test importing Warp settings."
     },
     "separate": {
       "iTerm2": {
