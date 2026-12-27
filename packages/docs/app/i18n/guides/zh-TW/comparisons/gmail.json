@@ -491,6 +491,10 @@
     "alt:gmail:app:mail.rev.bad[1]": {
       "h": "9ef6f9cfcc00",
       "t": "**它可能無法取代你手機上的 Gmail 應用程式。**我們尚未確認是否有手機應用程式、離線郵件，或是在同一個清單中管理多個帳戶的功能。"
+    },
+    "cmp:gmail:speed[Thunderbird]": {
+      "h": "f6add060af12",
+      "t": "Thunderbird 的速度評級來自我們與 MailCraft 的測試。Gmail 未包含在該測試中。我們在 Linux 上僅對 MailCraft 與 Thunderbird 進行計時測試，環境是本機資料夾中有 100,000 封虛構的郵件。我們計時的是 MailCraft 的桌面應用程式，而不是 Get 所安裝的網頁版。Thunderbird 使用其 Quick Filter 進行搜尋。若只計算到結果首次出現為止，Thunderbird 仍然會得到 D。"
     }
   }
 }

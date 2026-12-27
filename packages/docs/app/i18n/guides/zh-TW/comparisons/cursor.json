@@ -859,6 +859,14 @@
     "gr:alternatives/cursor:VS Code (OSS):Overall.st": {
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
+    },
+    "cmp:cursor:speed[Zed]": {
+      "h": "9b7b145d06a4",
+      "t": "VS Code (OSS) 與 Zed 的速度評級來自我們與 VS Code 的測試。Cursor 未包含在該測試中。"
+    },
+    "cmp:cursor:speed[VS Code (OSS)]": {
+      "h": "9b7b145d06a4",
+      "t": "VS Code (OSS) 與 Zed 的速度評級來自我們與 VS Code 的測試。Cursor 未包含在該測試中。"
     }
   }
 }

@@ -815,6 +815,14 @@
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets：冻结选区命令"
+    },
+    "cmp:google-sheets:speed[LibreOffice Calc]": {
+      "h": "e29dee6f9cab",
+      "t": "LibreOffice Calc 的速度评级来自我们与 Excel 的测试。Google Sheets 没有参与该测试。"
+    },
+    "cmp:google-sheets:speed[GridCraft]": {
+      "h": "dd7876a92631",
+      "t": "GridCraft 的速度评级来自我们与 Excel 的测试。Google Sheets 没有参与该测试。我们对适用于 Mac 的 GridCraft 进行了计时。通过 Get 安装的是网页版，我们尚未对其计时。"
     }
   }
 }

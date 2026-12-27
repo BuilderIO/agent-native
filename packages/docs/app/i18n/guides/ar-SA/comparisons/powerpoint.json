@@ -811,6 +811,14 @@
     "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "تقارير قليلة جدًا"
+    },
+    "cmp:powerpoint:speed[DeckCraft]": {
+      "h": "c46adb987371",
+      "t": "حصلت نسخة الويب من DeckCraft على درجة السرعة هذه في اختبارنا مع Pitch و Open Slide. لم يكن PowerPoint مشاركاً في ذلك الاختبار، ولا تغطي الدرجة DeckCraft لـ Mac. درجة D في DeckCraft قريبة من C. لو توقف المؤقت لدينا قبل الوقت بـ 57 مللي ثانية عند الفتح وعند كل تغيير صورة في Open Slide، ولكن ليس في DeckCraft، لحصل DeckCraft على C."
+    },
+    "cmp:powerpoint:speed[Open Slide]": {
+      "h": "0cb16adf0536",
+      "t": "حصل Open Slide على درجة السرعة الخاصة به في اختبارنا مع Pitch و DeckCraft. لم يكن PowerPoint مشاركاً في ذلك الاختبار. كان فحص مخطط له مسبقاً سيمنح Open Slide درجة C. تركناه لأنه يخصم وقتاً أكبر من مدة بعض الانتظارات."
     }
   }
 }

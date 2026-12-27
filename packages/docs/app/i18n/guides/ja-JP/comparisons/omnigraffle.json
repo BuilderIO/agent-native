@@ -767,6 +767,10 @@
     "cmp:omnigraffle:fb[1].q[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News、2026年"
+    },
+    "cmp:omnigraffle:speed[Excalidraw]": {
+      "h": "9b19e8f36645",
+      "t": "Excalidraw の速度評価は、tldraw との座席表テストで得たものです。どちらのエディターも、チャートごとに 3,240 席を含む自社テストページ上でオフラインで実行されました。OmniGraffle はそのテストには含まれていません。"
     }
   }
 }

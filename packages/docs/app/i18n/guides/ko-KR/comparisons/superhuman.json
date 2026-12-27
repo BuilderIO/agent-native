@@ -559,6 +559,10 @@
     "cmp:superhuman:qa[5][2]": {
       "h": "d2c7840ab219",
       "t": "Superhuman 커뮤니티 게시물"
+    },
+    "cmp:superhuman:speed[Thunderbird]": {
+      "h": "a5953d12c308",
+      "t": "Thunderbird는 MailCraft와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Superhuman이 포함되지 않았습니다. Linux에서 로컬 폴더에 만든 메시지 100,000개로 MailCraft와 Thunderbird를 서로만 비교해 시간을 측정했습니다. 저희는 Get이 설치하는 웹 에디션이 아닌 MailCraft 데스크톱 앱의 시간을 측정했습니다. Thunderbird의 검색은 Quick Filter였습니다. 결과가 처음 나타날 때까지만 측정해도 Thunderbird는 여전히 D 등급을 받았을 것입니다."
     }
   }
 }

@@ -811,6 +811,14 @@
     "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Trop peu de rapports"
+    },
+    "cmp:powerpoint:speed[DeckCraft]": {
+      "h": "c46adb987371",
+      "t": "La version web de DeckCraft a obtenu cette note de vitesse dans notre test avec Pitch et Open Slide. PowerPoint ne faisait pas partie de ce test, et la note ne couvre pas DeckCraft pour Mac. Le D de DeckCraft est proche d'un C. Si notre chronomètre s'était arrêté 57 ms trop tôt à l'ouverture et à chaque changement d'image dans Open Slide, mais pas dans DeckCraft, DeckCraft aurait obtenu un C."
+    },
+    "cmp:powerpoint:speed[Open Slide]": {
+      "h": "0cb16adf0536",
+      "t": "Open Slide a obtenu sa note de vitesse dans notre test avec Pitch et DeckCraft. PowerPoint ne faisait pas partie de ce test. Une vérification prévue à l'avance aurait donné un C à Open Slide. Nous l'avons laissée de côté car elle prend plus de temps que certaines des attentes n'ont duré."
     }
   }
 }

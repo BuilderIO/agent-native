@@ -815,6 +815,14 @@
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets: 선택 영역 고정 명령"
+    },
+    "cmp:google-sheets:speed[LibreOffice Calc]": {
+      "h": "e29dee6f9cab",
+      "t": "LibreOffice Calc의 속도 등급은 Excel과의 테스트에서 나왔습니다. 그 테스트에는 Google Sheets가 포함되지 않았습니다."
+    },
+    "cmp:google-sheets:speed[GridCraft]": {
+      "h": "dd7876a92631",
+      "t": "GridCraft의 속도 등급은 Excel과의 테스트에서 나왔습니다. 그 테스트에는 Google Sheets가 포함되지 않았습니다. 저희는 Mac용 GridCraft의 시간을 측정했습니다. Get은 저희가 시간을 측정하지 않은 웹 에디션을 설치합니다."
     }
   }
 }

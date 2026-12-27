@@ -815,6 +815,14 @@
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets : commande de gel de la sélection"
+    },
+    "cmp:google-sheets:speed[LibreOffice Calc]": {
+      "h": "e29dee6f9cab",
+      "t": "La note de vitesse de LibreOffice Calc vient de notre test face à Excel. Google Sheets ne faisait pas partie de ce test."
+    },
+    "cmp:google-sheets:speed[GridCraft]": {
+      "h": "dd7876a92631",
+      "t": "La note de vitesse de GridCraft vient de notre test face à Excel. Google Sheets ne faisait pas partie de ce test. Nous avons mesuré GridCraft pour Mac. Get installe la version web, que nous n'avons pas encore mesurée."
     }
   }
 }

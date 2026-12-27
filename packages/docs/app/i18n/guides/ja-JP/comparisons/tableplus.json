@@ -951,6 +951,10 @@
     "alt:tableplus:app:dbeaver.slides[5].alt": {
       "h": "92b9c0aebd29",
       "t": "DBeaver でコストとともにツリー表示したクエリプラン。"
+    },
+    "cmp:tableplus:speed[DbGate]": {
+      "h": "32da4ce4c3ab",
+      "t": "DbGate の速度評価は DataGrip とのテストで得たものです。TablePlus はそのテストには含まれていません。"
     }
   }
 }

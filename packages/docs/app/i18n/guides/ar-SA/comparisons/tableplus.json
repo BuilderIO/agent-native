@@ -951,6 +951,10 @@
     "alt:tableplus:app:dbeaver.slides[5].alt": {
       "h": "92b9c0aebd29",
       "t": "خطة استعلام معروضة كشجرة تتضمن التكاليف في DBeaver."
+    },
+    "cmp:tableplus:speed[DbGate]": {
+      "h": "32da4ce4c3ab",
+      "t": "حصل DbGate على درجة السرعة الخاصة به في اختبارنا مع DataGrip. لم يكن TablePlus مشاركاً في ذلك الاختبار."
     }
   }
 }

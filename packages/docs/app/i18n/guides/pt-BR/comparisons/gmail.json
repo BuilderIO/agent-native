@@ -491,6 +491,10 @@
     "alt:gmail:app:mail.rev.bad[1]": {
       "h": "9ef6f9cfcc00",
       "t": "**Talvez ele não substitua o app do Gmail no seu celular.** Não confirmamos a existência de um app para celular, de email offline ou de várias contas em uma só lista."
+    },
+    "cmp:gmail:speed[Thunderbird]": {
+      "h": "f6add060af12",
+      "t": "O Thunderbird recebeu sua nota de velocidade em nosso teste com o MailCraft. O Gmail não participou desse teste. Cronometramos o MailCraft e o Thunderbird no Linux, apenas um contra o outro, com 100,000 mensagens inventadas em uma pasta local. Cronometramos o aplicativo desktop do MailCraft, não a edição web que o Get instala. A busca do Thunderbird foi seu Quick Filter. Contando apenas até o momento em que os resultados aparecem pela primeira vez, o Thunderbird ainda receberia um D."
     }
   }
 }

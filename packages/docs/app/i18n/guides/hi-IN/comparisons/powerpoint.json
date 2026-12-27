@@ -811,6 +811,14 @@
     "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "बहुत कम रिपोर्टें"
+    },
+    "cmp:powerpoint:speed[DeckCraft]": {
+      "h": "c46adb987371",
+      "t": "DeckCraft के वेब संस्करण को Pitch और Open Slide के साथ हमारे परीक्षण में यह गति अक्षर मिला। PowerPoint उस परीक्षण में शामिल नहीं था, और यह अक्षर Mac के लिए DeckCraft को कवर नहीं करता। DeckCraft का D, C के क़रीब है। अगर हमारा टाइमर खुलने पर और Open Slide में हर तस्वीर परिवर्तन पर 57 ms बहुत जल्दी रुक गया होता, लेकिन DeckCraft में नहीं, तो DeckCraft को C मिलता।"
+    },
+    "cmp:powerpoint:speed[Open Slide]": {
+      "h": "0cb16adf0536",
+      "t": "Open Slide को Pitch और DeckCraft के साथ हमारे परीक्षण में उसका गति अक्षर मिला। PowerPoint उस परीक्षण में शामिल नहीं था। पहले से नियोजित एक जांच Open Slide को C देती। हमने उसे शामिल नहीं किया क्योंकि उसमें कुछ इंतज़ारों से ज़्यादा समय लगता है।"
     }
   }
 }

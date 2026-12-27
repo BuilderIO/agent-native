@@ -951,6 +951,10 @@
     "alt:tableplus:app:dbeaver.slides[5].alt": {
       "h": "92b9c0aebd29",
       "t": "DBeaver에서 비용과 함께 트리로 표시한 쿼리 계획입니다."
+    },
+    "cmp:tableplus:speed[DbGate]": {
+      "h": "32da4ce4c3ab",
+      "t": "DbGate는 DataGrip과의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 TablePlus가 포함되지 않았습니다."
     }
   }
 }

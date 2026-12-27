@@ -811,6 +811,14 @@
     "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "报告太少"
+    },
+    "cmp:powerpoint:speed[DeckCraft]": {
+      "h": "c46adb987371",
+      "t": "DeckCraft 网页版的这个速度评级来自我们与 Pitch 和 Open Slide 的测试。PowerPoint 没有参与该测试，该评级也不涵盖适用于 Mac 的 DeckCraft。DeckCraft 的 D 接近 C。如果我们的计时器在 Open Slide 的打开阶段和每次图片切换时都提前 57 ms 停止，而 DeckCraft 没有，那么 DeckCraft 会得到 C。"
+    },
+    "cmp:powerpoint:speed[Open Slide]": {
+      "h": "0cb16adf0536",
+      "t": "Open Slide 的速度评级来自我们与 Pitch 和 DeckCraft 的测试。PowerPoint 没有参与该测试。我们事先计划的一项检查会让 Open Slide 得到 C。我们省略了该检查，因为它扣除的时间比某些等待持续的时间还长。"
     }
   }
 }

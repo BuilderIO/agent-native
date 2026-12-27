@@ -491,6 +491,10 @@
     "alt:gmail:app:mail.rev.bad[1]": {
       "h": "9ef6f9cfcc00",
       "t": "**スマートフォンの Gmail アプリを置き換えられない場合があります。** スマートフォン向けアプリ、オフラインメール、複数アカウントを1つのリストで表示できるかは確認できていません。"
+    },
+    "cmp:gmail:speed[Thunderbird]": {
+      "h": "f6add060af12",
+      "t": "Thunderbird の速度評価は MailCraft とのテストで得たものです。Gmail はそのテストには含まれていません。MailCraft と Thunderbird を Linux で、ローカルフォルダー内の架空のメッセージ 100,000 件を用いて相互にのみ計測しました。計測したのは MailCraft のデスクトップアプリで、Get からインストールされる Web 版ではありません。Thunderbird の検索は Quick Filter を使用しました。結果が初めて表示される時点までで計測しても、Thunderbird は D のままです。"
     }
   }
 }
