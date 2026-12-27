@@ -747,22 +747,6 @@
     "alt:photoshop:app:gimp.slides[1].alt": {
       "h": "af63a172b226",
       "t": "GIMP avec la boîte de dialogue Hue-Saturation ouverte en aperçu divisé sur l’affiche Saturne, montrant un décalage de teinte violet à gauche par rapport aux couleurs d’origine à droite, avec le calque Saturne sélectionné dans le panneau des calques"
-    },
-    "cmp:photoshop:add[1].metric": {
-      "h": "a8dadd3218e3",
-      "t": "GIMP et PhotoCraft sur Mac"
-    },
-    "cmp:photoshop:add[1].summary": {
-      "h": "b640c10268fa",
-      "t": "Dans un test séparé sur Mac, GIMP a enregistré un PNG plus vite et PhotoCraft a redimensionné l’image plus vite. L’ouverture ne couvre que l’attente entre la confirmation finale et l’affichage de l’image. PhotoCraft avait déjà le fichier à ce moment-là. Les notes principales reposent toujours sur le test de GIMP sous Linux et sur le test de PhotoCraft face à Compositor."
-    },
-    "cmp:photoshop:add[1].method": {
-      "h": "4139f1865946",
-      "t": "Nous avons utilisé GIMP 3.2.8 et l’édition web de PhotoCraft 0.24.6 sur un Mac mini M4 avec 16 GB de mémoire et macOS 26.6.2. GIMP a commencé en premier dans les manches un et trois. Nous avons utilisé le même PSD à deux calques de 7,680 × 5,760. L’ouverture excluait le transfert du fichier par PhotoCraft et l’avertissement de mémoire. Le chronométrage du PNG s’arrêtait à la dernière modification du fichier. Les six fichiers exportés correspondaient pixel pour pixel à l’original. Les six fichiers redimensionnés ont conservé leurs deux calques en 3,840 × 2,880. Le chronomètre a manqué le deuxième redimensionnement de PhotoCraft, nous avons donc répété uniquement cette tâche dans une nouvelle session."
-    },
-    "cmp:photoshop:add[1].scope": {
-      "h": "da91f3222bcc",
-      "t": "Trois séries sur un seul Mac · 27 décembre 2026"
     }
   }
 }

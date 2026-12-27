@@ -1994,7 +1994,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     datagrip:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. DataGrip appears in both tests; its grade comes from the one with DBeaver.",
     photoshop:
-      "GIMP’s grade comes from the Linux test. PhotoCraft’s comes from the Mac test against Compositor. The separate Mac test of GIMP and PhotoCraft has its own grades below.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. GIMP was tested on Linux, Compositor and PhotoCraft on a Mac. PhotoCraft ran in both, and its grade comes from the Mac.",
   };
   const actualBySlug: Record<string, string> = {};
   for (const guide of alternatives) {

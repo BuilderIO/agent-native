@@ -747,22 +747,6 @@
     "alt:photoshop:app:gimp.slides[1].alt": {
       "h": "af63a172b226",
       "t": "GIMP con el diálogo Hue-Saturation abierto en vista previa dividida sobre el póster de Saturno, que muestra un cambio de tono morado a la izquierda frente a los colores originales a la derecha, con la capa de Saturno seleccionada en el panel Capas"
-    },
-    "cmp:photoshop:add[1].metric": {
-      "h": "a8dadd3218e3",
-      "t": "GIMP y PhotoCraft en un Mac"
-    },
-    "cmp:photoshop:add[1].summary": {
-      "h": "b640c10268fa",
-      "t": "En una prueba independiente en un Mac, GIMP guardó un PNG más rápido y PhotoCraft redimensionó la imagen más rápido. La apertura solo abarca la espera desde la confirmación final hasta que apareció la imagen. Para entonces, PhotoCraft ya tenía el archivo. Las calificaciones principales siguen usando la prueba de GIMP en Linux y la prueba de PhotoCraft frente a Compositor."
-    },
-    "cmp:photoshop:add[1].method": {
-      "h": "4139f1865946",
-      "t": "Usamos GIMP 3.2.8 y la edición web de PhotoCraft 0.24.6 en un Mac mini M4 con 16 GB de memoria y macOS 26.6.2. GIMP fue primero en las rondas uno y tres. Usamos el mismo PSD de dos capas de 7,680 × 5,760. La apertura excluyó la entrega del archivo y el aviso de memoria de PhotoCraft. El cronometraje del PNG terminó con el último cambio de archivo. Las seis exportaciones coincidieron píxel a píxel con el original. Los seis archivos redimensionados conservaron ambas capas a 3,840 × 2,880. El temporizador no registró el segundo redimensionado de PhotoCraft, así que repetimos solo esa tarea en una sesión nueva."
-    },
-    "cmp:photoshop:add[1].scope": {
-      "h": "da91f3222bcc",
-      "t": "Tres rondas en un Mac · 27 de diciembre de 2026"
     }
   }
 }
