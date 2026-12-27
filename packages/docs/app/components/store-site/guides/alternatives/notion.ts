@@ -51,7 +51,7 @@ export const notionAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Which Notion export should I choose?",
-          a: "**Choose Markdown and CSV for AppFlowy on your computer.** Unzip the export and import each file separately.\n\nAFFiNE recommends HTML, but our pages lost headings and bullet lists when we used it.",
+          a: "**Choose Markdown and CSV for AppFlowy on your computer.** Unzip the export and import each file separately.\n\nAFFiNE recommends HTML, but pages lose headings and bullet lists with it.",
           sources: [
             [
               "Notion’s help page",
@@ -201,7 +201,7 @@ export const notionAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can AFFiNE import my Notion databases?",
-            a: "**Keep your databases in Notion until you’ve checked the copy.** AFFiNE recommends HTML, but its experimental import lost our databases even though the exported file contained the tables.",
+            a: "**Keep your databases in Notion until you’ve checked the copy.** AFFiNE recommends HTML, but its experimental import loses databases even though the exported file contains the tables.",
             sources: [
               [
                 "AFFiNE’s guide",
