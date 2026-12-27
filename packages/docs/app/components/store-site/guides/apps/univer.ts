@@ -257,8 +257,7 @@ export const univer: AppGuide = {
   notes: {
     "print-sheet":
       "Excel lets you choose the area, orientation and scale. Printing in Univer Sheets requires a paid plan.",
-    csv:
-      "Excel opens CSV files in editable columns. We found no menu command to open a CSV in the Store version of Univer Sheets. We didn’t try dragging one in.",
+    csv: "Excel opens CSV files in editable columns. We found no menu command to open a CSV in the Store version of Univer Sheets. We didn’t try dragging one in.",
     tables:
       "Excel can add a total row. Univer Sheets adds filter buttons but no total row, and typing just below the table didn’t extend it.",
     "split-column":
