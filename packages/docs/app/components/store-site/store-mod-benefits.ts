@@ -1297,11 +1297,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Right-click in speaker notes or choose Slide Show → Estimate pacing. Press Esc to return to your original selection.",
   },
   "deckcraft-flag-overflow": {
-    intro:
-      "**Jump to the text boxes that still spill past their edges** after auto-fit has shrunk everything it can.",
+    intro: "Spot **text that still spills outside its box** after auto-fit.",
     points: [
-      "Selecting a result jumps you to that text box on its slide, so you can fix it there.",
-      "It makes no edits; run it again after changing text or box sizes.",
+      "Choose a result to select the box on its slide. A “Too tall” warning means the lines need more room vertically.",
+      "DeckCraft leaves your slides unchanged. Run the check again after shortening the text or resizing the box.",
     ],
     howTo:
       "Open Slide Sorter → Flag overflow. Press Esc to return to your original selection.",
