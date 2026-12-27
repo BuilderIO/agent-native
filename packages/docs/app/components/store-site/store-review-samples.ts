@@ -120,7 +120,8 @@ const selections: Partial<Record<string, readonly [string, string, string]>> = {
   "super-productivity": ["repeating", "subtasks", "share-project"],
 };
 const editionNotes: Partial<Record<string, string>> = {
-  mailcraft: "Desktop app features: Get installs the web edition.",
+  mailcraft:
+    "These features are for MailCraft’s desktop app. The browser edition here can’t connect to a live inbox, and real accounts in the Mac edition are untested.",
 };
 
 type Chart = NonNullable<ReviewSample["chart"]>;
@@ -498,7 +499,7 @@ const advice: Partial<Record<string, string>> = {
   drawdb:
     "Start a diagram from SQL or DBML. Editing together in real time costs extra.",
   mailcraft:
-    "Browse exported mail in a familiar Outlook layout. Connecting a live inbox requires the separate desktop app.",
+    "Browse exported mail in a familiar Outlook layout. On a Mac, Get builds the Mac edition; connecting a live inbox there is untested, and the browser edition can’t connect at all.",
   clips:
     "Adjust a cut after making it. New recordings are public by default unless an admin changes that.",
 };

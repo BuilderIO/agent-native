@@ -125,7 +125,7 @@ export const outlookAlternatives: AlternativesGuide = {
     },
     mailcraft: {
       intro:
-        "MailCraft is a free, open-source mail and calendar app. You can explore its classic Outlook layout in Apps & Mods.\n\nTo connect your own mailbox, download the desktop app from MailCraft.",
+        "MailCraft is a free, open-source mail and calendar app. You can explore its classic Outlook layout in Apps & Mods. On a Mac, Get builds the Mac edition.\n\nTo connect your own mailbox, download the desktop app from MailCraft and check it yourself; we haven’t tested a real account in the Mac edition.",
       slides: [
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-inbox.webp",

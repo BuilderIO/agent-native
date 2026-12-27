@@ -9,21 +9,21 @@ export const mailcraft: AppGuide = {
   path: "/apps/reviews/mailcraft/",
   title: "MailCraft review 2027: Can it replace Outlook?",
   description:
-    "MailCraft is a free mail and calendar app that looks like classic Outlook. The desktop app can import .pst files, but it can’t save them back out.",
+    "On a Mac, Get builds the Mac edition; elsewhere you get the browser edition with sample mail. The desktop app can import .pst files, but it can’t save them back out.",
   edition: "Reviewed December 2026",
   choice: "A free Microsoft Outlook alternative for email and calendars",
   reason:
-    "**Try the classic Outlook layout in Apps & Mods.** To open a .pst file or connect your Microsoft 365 work account, download MailCraft’s desktop app and check that you can sign in and send mail.",
+    "**Try the classic Outlook layout in Apps & Mods.** On a Mac, Get builds the Mac edition, which can copy your browser mailbox when you choose. To connect a Microsoft 365 work account, download MailCraft’s desktop app and check sign-in and sending yourself; we haven’t tested a real account in the Mac edition.",
   verdict: {
     intro:
-      "**There are two versions, and the one you pick decides whether you can open your real inbox.** Get installs the one that opens sample mail and saved .eml and .mbox files; the desktop app connects to your account.",
+      "**On a Mac, Get now builds the Mac edition; elsewhere it installs the browser edition.** The browser edition opens sample mail and saved .eml and .mbox files, and we haven’t tested a real account in the Mac edition.",
     good: [
       "**The layout is familiar if you use classic Outlook.** You can shrink the ribbon to one row to leave more room for your mail.",
       "**The desktop app can bring your old mail with you.** It imports mail, contacts, calendar entries, tasks and notes from an Outlook .pst file and keeps them on your computer, though notes have no screen to read yet and it can’t save a .pst back out.",
       "**The desktop app helps you plan meetings.** With a Microsoft 365 work account, you can check colleagues’ free times, invite them, add a Teams link, track replies and suggest another time, but you can’t book a room, so test one invitation first.",
     ],
     bad: [
-      "**There are two versions.** The version Get installs opens sample mail and .eml or .mbox files saved on this computer, but can’t connect to a live inbox or send mail. The desktop app covers Outlook archives and Microsoft 365 work accounts.",
+      "**On a Mac, Get builds a native edition; elsewhere it’s the browser.** The browser edition opens sample mail and .eml or .mbox files saved on this computer, but can’t connect to a live inbox or send mail. We haven’t tested real accounts in the Mac edition, and uninstalling it deletes the mail it stores on your Mac.",
       "**Your work account may block MailCraft.** An employer may need to allow outside apps first, and MailCraft’s makers warn some Outlook.com accounts can receive mail but can’t send it, so try sending yourself a message before you switch.",
       "**You sort most of the mail yourself.** Outlook’s Focused Inbox, Quick Steps and Snooze are missing, and in the desktop app Gmail accounts keep Gmail’s groups while rules for other accounts are yours to make.",
       "**It’s quiet when it’s closed.** Reminders and new-mail alerts appear only while MailCraft is running (a setting can keep it running in the background), scheduled mail goes out late if it isn’t, and there’s no iPhone app; Android takes Microsoft accounts only.",
@@ -45,10 +45,10 @@ export const mailcraft: AppGuide = {
   ],
   hideOriginalGallery: true,
   headline: "Does MailCraft feel like Outlook?",
-  body: "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** The Agent-Native version opens a sample mailbox in that layout, so you can try the arrangement.\n\nMail saved as .eml or .mbox files opens in it too.",
+  body: "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** The browser edition opens a sample mailbox in that layout, so you can try the arrangement.\n\nMail saved as .eml or .mbox files opens in it too. On a Mac, choose **Bring my mail** in the Mac edition to copy that mailbox across; save open drafts and quit the Mac edition first.",
   result:
     "**MailCraft is free, and you keep your address and provider.** MailCraft for Business adds paid deployment and support for organizations, and any mailbox charges you already pay continue.",
-  snag: "The version Get installs opens sample mail and .eml or .mbox files only. To use your own account live, download the desktop app.",
+  snag: "Elsewhere, Get installs the browser edition, which opens sample mail and .eml or .mbox files only. On a Mac, Get builds the Mac edition; we haven’t tested real accounts in it.",
   comparison: "Features",
   tradeoff:
     "**MailCraft’s desktop app looks strongest for handling several inboxes on Linux.** Its makers describe a combined list, rules and Outlook archive imports.\n\nCheck two things before you move a work account. MailCraft can’t open or save attachments from encrypted messages, and it can’t book a meeting room.",
@@ -62,10 +62,10 @@ export const mailcraft: AppGuide = {
       columns: ["Result", "What to expect"],
       rows: [
         {
-          app: ".eml or .mbox file (Agent-Native version)",
+          app: ".eml or .mbox file (browser edition)",
           cells: [
             { status: "partial", text: "Local files only" },
-            "The Agent-Native version can open .eml and .mbox mail files saved on this computer. It **can’t connect to a live inbox, send or receive mail**, or open .pst files; those need the desktop app.",
+            "The browser edition can open .eml and .mbox mail files saved on this computer. It **can’t connect to a live inbox, send or receive mail**, or open .pst files; those need the desktop app.",
           ],
         },
         {
@@ -98,7 +98,7 @@ export const mailcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Try MailCraft if you miss classic Outlook or want a desktop mail app on Linux.** In MailCraft’s desktop app, start with one account and send yourself a message.\n\nIf you use Microsoft 365, answer a meeting invitation too. Keep Outlook installed while you check that your account works.\n\n**Stay with Outlook if you depend on Quick Steps or your employer won’t approve another mail app.**",
+    "**Try MailCraft if you miss classic Outlook or want a desktop mail app on Linux.** On a Mac, Get builds the Mac edition; save open drafts before copying your browser mailbox into it. In MailCraft’s desktop app, start with one account and send yourself a message.\n\nIf you use Microsoft 365, answer a meeting invitation too. Keep Outlook installed while you check that your account works.\n\n**Stay with Outlook if you depend on Quick Steps or your employer won’t approve another mail app.**",
   feedback:
     "We used MailCraft’s documentation, release notes and list of known gaps, along with reports from people who use it. In the Agent-Native version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account.\n\nApart from its speed, which we timed on Linux, our information about the desktop app comes from MailCraft’s documentation. We used Microsoft pages recorded by December 21, 2026, for Outlook. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. Reports in MailCraft’s own problem tracker don’t count toward a grade, because people go there when something breaks. MailCraft’s makers are independent of us, but we made the two mods for it. The GitHub issue quotes shown here are not included in the user-report count.",
   original: "outlook",
@@ -125,8 +125,8 @@ export const mailcraft: AppGuide = {
       "Outlook’s Room Finder uses your organization’s room lists. MailCraft can show when people are free, but not rooms.",
     encrypted:
       "Outlook for Mac supports S/MIME with a certificate. MailCraft’s desktop app can sign and encrypt mail, but you can’t open or save the files attached to an encrypted message yet.",
-    pst: "Outlook for Mac offers an import command for Windows .pst archives. MailCraft’s desktop app imports the file but can’t save one. The Agent-Native version can’t import it.",
-    m365: "MailCraft’s desktop app can connect to it, though your company may need to approve that first. The Agent-Native version can’t.",
+    pst: "Outlook for Mac offers an import command for Windows .pst archives. MailCraft’s desktop app imports the file but can’t save one. The browser edition can’t import it.",
+    m365: "MailCraft’s desktop app can connect to it, though your company may need to approve that first. The browser edition can’t.",
     "outlook-com":
       "MailCraft can receive this mail. For many newer accounts Microsoft has switched off sending from other apps, so messages wait in the Outbox. Meeting invitations and replies you send may not arrive.",
     phone:

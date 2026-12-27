@@ -2,7 +2,7 @@ import type { Reading } from "./store-alternative-guides";
 
 export const appsGuides: Partial<Record<string, Reading>> = {
   outlook: {
-    lead: "This edition of MailCraft gives you a sample inbox where you can try the reading pane and calendar without connecting your account. **Keep Outlook for sending and receiving mail.**",
+    lead: "**On a Mac, Get builds MailCraft’s Mac edition; elsewhere you get a sample inbox to try.** Keep Outlook for sending and receiving mail.",
     options: {
       mailcraft: {
         fit: "Explore a sample mailbox offline.",
@@ -14,7 +14,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Need a live Microsoft 365 inbox?", // i18n-ignore: English editorial edition only.
         detail:
-          "The separate MailCraft public beta lists Microsoft 365, Outlook.com and IMAP support. Check the account instructions for that release before you try it. With a work account, confirm your organization allows the connection.",
+          "The separate MailCraft public beta lists Microsoft 365, Outlook.com and IMAP support. Check the account instructions for that release before you try it. We haven’t tested a real account in the Mac edition, so check sign-in and sending yourself. With a work account, confirm your organization allows the connection.",
         label: "MailCraft beta and account support", // i18n-ignore: English editorial edition only.
         url: "https://github.com/UCSLabs/mailcraft",
       },
