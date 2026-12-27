@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "c579ae445546",
-      "t": "Nem o Brave nem o Zen sincroniza pela sua Conta do Google. Mantenha o Chrome disponível até conferir suas senhas e seus favoritos no novo navegador."
+      "h": "2bc4fb88b4db",
+      "t": "O Chrome é familiar e está vinculado à sua Conta do Google. **Brave ou Zen podem substituir seu navegador do dia a dia sem que você perca o que é importante?**"
     },
     "alt:google-chrome:overview": {
       "h": "cd0984bc7464",
@@ -477,8 +477,8 @@
       "t": "Com a sincronização própria do Brave"
     },
     "alt:google-chrome:compat.table.row[0].c[2]": {
-      "h": "0a3ac300260b",
-      "t": "As extensões vêm da mesma Chrome Web Store. Para ver suas abas no celular, você também precisa do Brave lá."
+      "h": "cb65ec869c5b",
+      "t": "As extensões vêm da mesma Chrome Web Store. Para ver suas abas no celular, **você também precisa ter o Brave lá**."
     },
     "alt:google-chrome:compat.table.row[1].c[0]": {
       "h": "f4c748768db1",
@@ -512,9 +512,53 @@
       "h": "2a3cf956b3d0",
       "t": "O painel do Shields do Brave mostra 0 bloqueados porque esta é nossa própria página de teste."
     },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "O Google Chrome é gratuito para computadores e celulares. Alguns recursos do Gemini exigem um plano pago do Google AI. Verificado em dezembro de 2026."
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "Melhores alternativas ao Google Chrome"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome com cinco abas na parte superior, três delas em um grupo de abas azul chamado Viagem de inverno, mostrando um artigo fictício do Larkhollow Journal com a foto de um farol no litoral"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "cbd5d6405dc1",
+      "t": "**O Zen desenhou uma página de miniaturas mais de três vezes mais rápido** que o Chrome e o Brave. Também terminou primeiro o manual longo e a tabela grande. Chrome e Brave ficaram próximos nos três testes, apesar das notas diferentes."
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "Três tarefas, três rodadas cada, em um Mac mini."
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1bd078dc1e7d",
+      "t": "23 de dezembro de 2026 · Fizemos estes testes em um Mac mini com M4, 16 GB e macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 e Zen 1.27.1b abriram nossas páginas de teste, armazenadas nesse Mac, em novos perfis sem sessão iniciada. Cada navegador usou uma aba normal. A janela do Zen era menor que as outras duas, mas a área testada tinha o mesmo tamanho e estava totalmente visível nos três navegadores. Pouco antes e depois de cada tarefa, verificamos se algo cobria a área da janela que medimos. O Zen ativa sozinho um modo de desenvolvedor para páginas armazenadas no Mac. Desativamos esse modo para nossa página de teste. É provável que um aviso do macOS estivesse na tela durante os testes. Ele ficava fora das janelas dos três navegadores. Repetimos uma rodada porque um atualizador de software estava em execução. Verificamos se havia atualizadores em execução nos três navegadores da mesma forma. No Chrome e no Brave, também conferimos se o próprio registro do atualizador havia mudado. Não fizemos essa segunda verificação no Zen. Cronometramos esses navegadores duas vezes. Usamos apenas a segunda rodada, porque na primeira o Zen abriu as páginas em janelas pequenas e uma dica cobriu parte da página."
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "Os tempos não incluem iniciar um navegador, carregar sites ou trocar de aba. Uma rodada foi interrompida depois do Chrome porque um atualizador de software estava em execução. Não contamos esse tempo e repetimos a rodada inteira."
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "Ver todos os tempos dos navegadores"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "Abrir um manual"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "Pesquisar e ordenar"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "Desenhar miniaturas"
+    },
     "cmp:google-chrome:gridIntro": {
-      "h": "5222df06e1fb",
-      "t": "O Brave oferece a maioria dos recursos do Chrome e acrescenta o bloqueio que o Chrome não tem. **O que ele não pode copiar é a Conta do Google.** O Zen é um navegador de outro tipo: ótimo para organizar abas, mas sem aplicativo para celular. O Firefox oferece as extensões e a sincronização da Mozilla, com uma interface diferente."
+      "h": "6ad537f4eb1f",
+      "t": "O Brave oferece a maior parte do que o Chrome faz e acrescenta o bloqueio que falta no Chrome. **O que ele não consegue reproduzir é a Conta do Google.**\n\nO Zen é um tipo diferente de navegador: é ótimo para organizar abas, mas não tem aplicativo para celular. O Firefox oferece os complementos e a sincronização da Mozilla, com uma interface diferente."
     },
     "cmp:google-chrome:takeaway": {
       "h": "dcce3998f39e",

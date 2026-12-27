@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "589bc693873f",
-      "t": "O Arc não abre mais sites em um Mac ou PC com Windows, mas talvez você ainda tenha anos de abas no computador. O **Zen** ou o **Brave** podem trazer de volta o jeito como você trabalhava?"
+      "h": "54dd603d7d6f",
+      "t": "O Arc não abre mais sites em um Mac ou PC com Windows, mas você pode ter anos de abas no computador. **O Zen ou o Brave podem trazer de volta o jeito como você trabalhava?**"
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -25,8 +25,8 @@
       "t": "Biblioteca do Arc com Downloads selecionado e Easels, Spaces e Boosts na barra lateral"
     },
     "alt:arc:orig.rev.intro": {
-      "h": "312e80f30f1d",
-      "t": "**A barra lateral que se organizava sozinha e os espaços do Arc são o que as pessoas sentem falta. Com os aplicativos desativados, agora o importante é tirar suas abas de lá.**"
+      "h": "a4b9cf39f32e",
+      "t": "**A barra lateral que se organiza sozinha e os espaços do Arc são o que as pessoas sentem falta**, e, com os apps desativados, agora é hora de tirar suas abas de lá."
     },
     "alt:arc:orig.rev.good[0]": {
       "h": "a01cc2e870cd",
@@ -165,8 +165,8 @@
       "t": "Uma página inicial fictícia do Harbor Home no Zen, com as abas em uma barra lateral à esquerda. A página rola para baixo por notas numeradas, faz uma pausa e depois volta ao topo."
     },
     "alt:arc:app:zen.rev.intro": {
-      "h": "293d103534f6",
-      "t": "**O Zen é o mais parecido com o Arc que você ainda pode instalar, desde que consiga ficar sem suas extensões do Chrome.**"
+      "h": "2c4b17eac71a",
+      "t": "**O Zen é o mais parecido com o Arc que você ainda pode instalar**, desde que consiga ficar sem suas extensões do Chrome."
     },
     "alt:arc:app:zen.rev.good[0]": {
       "h": "124cbbeef774",
@@ -293,8 +293,8 @@
       "t": "Brave com as opções avançadas do Shields abertas sobre a página local do Larkhollow Journal, mostrando controles para rastreadores e anúncios, atualizações para HTTPS, scripts, impressão digital do navegador e cookies de terceiros"
     },
     "alt:arc:app:brave.rev.intro": {
-      "h": "26f7996529f2",
-      "t": "**O Brave é a melhor opção se você não pode abrir mão de uma extensão do Chrome ou quer usar o mesmo navegador no celular, mas vai precisar recriar seus espaços manualmente.**"
+      "h": "0354630ad93c",
+      "t": "**O Brave é a melhor opção se você não pode abrir mão de uma extensão do Chrome ou quer o mesmo navegador no celular**, mas você terá que recriar seus espaços manualmente."
     },
     "alt:arc:app:brave.rev.good[0]": {
       "h": "2c049c22e41d",
@@ -421,8 +421,8 @@
       "t": "Está no código de importação, não testado"
     },
     "alt:arc:compat.table.row[0].c[2]": {
-      "h": "6aa11924c0fd",
-      "t": "As notas de versão e o código do Zen descrevem a importação de espaços, abas fixadas, pastas e nomes de abas. As abas não fixadas são ignoradas, e a lista de links do Arc ajuda a encontrá-las."
+      "h": "f7f7cf79cc65",
+      "t": "As notas de lançamento e o código do Zen descrevem a importação de espaços, abas fixadas, pastas e nomes de abas. **As abas não fixadas são ignoradas**, e a lista de links do Arc inclui essas abas."
     },
     "alt:arc:compat.table.row[1].c[0]": {
       "h": "a945af4a0097",
@@ -443,6 +443,58 @@
     "alt:arc:cred[1].text": {
       "h": "2a3cf956b3d0",
       "t": "O painel Shields do Brave mostra 0 itens bloqueados porque esta é nossa própria página de teste."
+    },
+    "orig:arc:plans": {
+      "h": "6e8f8ca7b2cd",
+      "t": "O Arc era gratuito. A The Browser Company diz que ele parou de funcionar no Mac e no Windows em 22 de dezembro de 2026."
+    },
+    "orig:arc:guideLink": {
+      "h": "4fca86b0a46e",
+      "t": "Melhores alternativas ao Arc"
+    },
+    "orig:arc:win.alt": {
+      "h": "e56aea1988b0",
+      "t": "Biblioteca do Arc com Downloads selecionado e Easels, Spaces e Boosts na barra lateral"
+    },
+    "orig:arc:slides[0].alt": {
+      "h": "e56aea1988b0",
+      "t": "Biblioteca do Arc com Downloads selecionado e Easels, Spaces e Boosts na barra lateral"
+    },
+    "orig:arc:ch[0].fit": {
+      "h": "5528e7cc7757",
+      "t": "da criadora do Arc, para importar espaços e senhas"
+    },
+    "orig:arc:perf.summary": {
+      "h": "cbd5d6405dc1",
+      "t": "**O Zen exibiu uma página de miniaturas mais de três vezes mais rápido** que o Chrome e o Brave. Também terminou primeiro o manual longo e a tabela grande. Chrome e Brave ficaram próximos nos três testes, apesar das diferenças entre eles."
+    },
+    "orig:arc:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "Três tarefas, três rodadas cada em um Mac mini."
+    },
+    "orig:arc:perf.method": {
+      "h": "1bd078dc1e7d",
+      "t": "23 de dezembro de 2026 · Fizemos estes testes em um Mac mini com M4, 16 GB e macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 e Zen 1.27.1b abriram nossas próprias páginas de teste, armazenadas nesse Mac, em novos perfis sem login. Cada navegador usou uma aba normal. A janela do Zen era menor que as outras duas, mas a parte testada tinha o mesmo tamanho e estava totalmente visível nos três navegadores. Logo antes e depois de cada tarefa, verificamos se algo cobria a parte da janela que medimos. O Zen ativa sozinho um modo de desenvolvedor para páginas armazenadas no Mac. Desativamos esse modo para nossa página de teste. Provavelmente havia um aviso do macOS na tela durante os testes. Ele estava fora das três janelas dos navegadores. Repetimos uma rodada porque um atualizador de software estava em execução. Verificamos se havia atualizadores em execução nos três navegadores da mesma forma. No Chrome e no Brave, também verificamos se o próprio registro do atualizador havia mudado. Não fizemos essa segunda verificação no Zen. Cronometramos esses navegadores duas vezes. Usamos apenas a segunda rodada, porque na primeira o Zen abriu as páginas em janelas pequenas e uma dica cobriu parte da página."
+    },
+    "orig:arc:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "Os tempos não incluem iniciar um navegador, carregar sites ou trocar de aba. Uma rodada foi interrompida depois do Chrome porque havia um atualizador de software em execução. Não contamos esse tempo e repetimos a rodada inteira."
+    },
+    "orig:arc:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "Veja todos os tempos dos navegadores"
+    },
+    "orig:arc:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "Abrir um manual"
+    },
+    "orig:arc:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "Pesquisar e classificar"
+    },
+    "orig:arc:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "Desenhar miniaturas"
     },
     "cmp:arc:gridIntro": {
       "h": "014e91e6ce88",
