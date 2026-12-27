@@ -55,8 +55,6 @@
   "/apps/alternatives/cursor/ Cursor took 2.5 seconds to sort 800,000 lines and save.",
   "/apps/alternatives/cursor/ Cursor took 2.5 seconds to sort 800,000 lines and save.",
   "/apps/alternatives/cursor/ We found 36 of the 50 most installed VS Code extensions listed there.",
-  "/apps/alternatives/dbdiagram-io/ We tested dbdiagram.io online and signed out.",
-  "/apps/alternatives/dbdiagram-io/ dbdiagram.io imported the SQL file in 1.5 seconds, compared with 4.7 seconds for drawDB.",
   "/apps/alternatives/dropbox/ Nextcloud was tested on Linux, Syncthing, Dropbox and Google Drive on a Mac.",
   "/apps/alternatives/dropbox/ We tested Nextcloud on Linux against Syncthing alone.",
   "/apps/alternatives/dropbox/ We timed both ends on one Linux machine.",
