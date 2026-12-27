@@ -448,8 +448,8 @@ export const gradeReasons: Partial<
     "GenOffice Sheets": {
       Performance: {
         sentence:
-          "We haven’t timed GenOffice Sheets. In our 120,000-row workbook, the version we used on December 22, 2026, didn’t recalculate and refused to sort or refresh the PivotTable, so it couldn’t do the same jobs as Excel.",
-        status: "Not tested",
+          "We couldn’t time GenOffice Sheets against Excel. On December 22, it didn’t recalculate our workbook and refused to sort or refresh its PivotTable. It earned a B against LibreOffice Calc on three lighter jobs in the [separate Linux test](#performance).",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
