@@ -28,7 +28,7 @@ const ptBR = {
     },
     trials: {
       "wispr-flow":
-        "Teste primeiro o Hex se você quer remover vícios de linguagem e ensinar seus nomes; no nosso teste no Linux, ele colou no cursor e funcionou offline. Nossos testes de ditado no Linux do Handy e do OpenWhispr ainda não aconteceram, então fale a mesma frase em cada app antes de mudar.",
+        "O Hex colou no cursor e removeu os vícios de linguagem no nosso teste no Linux, e continuou funcionando offline. O Handy é ditado offline simples e o OpenWhispr adiciona limpeza e tradução. Qualquer que você escolha, diga o mesmo nome e a mesma frase em cada app e confira os nomes escritos, mesmo os que você adicionou ao vocabulário.",
       "openai-skydive":
         "Freefall, Opensky, DeskDive e LocalDive rodam localmente com os modelos que você escolher. Nos testes no Linux, nenhum alterou nossa célula de teste, então execute uma tarefa pequena por conta própria antes de confiar neles.",
       tldraw:
