@@ -1009,12 +1009,12 @@
       "t": "未評級"
     },
     "gr:alternatives/capcut:Concat:Performance.s": {
-      "h": "54867acb4295",
-      "t": "Concat 可以開啟我們十分鐘的測試剪輯，並跳轉到檢查的八個時間點。我們尚未完成匯入和匯出測試，因此還沒有速度評級。"
+      "h": "01720f4893db",
+      "t": "在我們的前三輪測試中，Concat 開啟專案與匯入片段的耗時波動過大。在為其速度評級之前，我們正進行另外兩輪測試。"
     },
     "gr:alternatives/capcut:Concat:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "未比較"
+      "h": "f83d298e6751",
+      "t": "未評級"
     },
     "gr:alternatives/capcut:Concat:User feedback.s": {
       "h": "efd76d68fb17",

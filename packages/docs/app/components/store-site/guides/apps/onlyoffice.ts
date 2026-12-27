@@ -71,7 +71,7 @@ export const onlyoffice: AppGuide = {
           app: "Edited Word files back in Word (.docx)",
           cells: [
             { status: "partial", text: "9 of 12 looked right" },
-            "One returned document picked up hyphens throughout. We checked the layout in Word only.",
+            "Only 4 of 12 looked right both when opened in ONLYOFFICE and when reopened in Word. One returned document picked up hyphens throughout.",
           ],
         },
         {
@@ -118,13 +118,13 @@ export const onlyoffice: AppGuide = {
       "We took 20 Word documents published on GOV.UK, the UK government’s website. An AI agent picked the web pages for 18 of them itself, and a fixed rule picked the other two. Of the 12 that count, the agent picked 11. Both lists of pages were fixed before any app saved a copy. We later replaced three documents that contained email addresses with others from the same page lists that passed our checks. Some apps had already saved copies of those three by then, but we hadn’t opened those three in Word. A script made one small edit in each document and saved it. We used ONLYOFFICE 10.0.0’s own window. We opened the saved copies in Microsoft Word and compared their pages with the originals. Only 12 of the documents count, because the other eight use fonts that weren’t on both of our test Macs.",
     ],
     [
-      "For WordCraft, GenOffice Docs and LibreOffice Writer, a document had to look right in the editor and come back right in Word. For ONLYOFFICE we show only how many came back right. AI models compared the pages without knowing which app had saved them. After our first count, we added a check. In eight of those 12 documents, the edit itself could have moved something, so we made the same edit in Word and compared again. A change that Word makes too doesn’t count against an app. We set that rule before we saw the new results. One AI model, Claude Opus 5.6, did this second comparison. It added one document to ONLYOFFICE’s count. We haven’t checked how the originals look in ONLYOFFICE itself.",
+      "For all four apps, the original had to look right in the editor and the edited copy had to look right back in Word. AI models compared the returned pages without knowing which app had saved them. After our first count, we added a check. In eight of those 12 documents, the edit itself could have moved something, so we made the same edit in Word and compared again. A change that Word makes too doesn’t count against an app. We set that rule before we saw the new results. One AI model, Claude Opus 5.6, did this second comparison. It added one document to ONLYOFFICE’s count. We checked every page in ONLYOFFICE 10.0.0 build 564 on a Mac with all five fonts installed. Four originals matched Word’s layout. In one of the other eight, a table ran off the right edge of the page.",
     ],
     [
       "Homebrew lists a new version of Word for Mac in each of the 12 months we checked.",
     ],
     [
-      "We tested Word 16.118 ourselves on December 23, 2026 for citations, its AI writing panel, text columns and find-and-replace. On December 24, we looked for the choice of pages in the print windows of Word, ONLYOFFICE 10.0.0 and GenOffice Docs 0.15.259, without printing. The same day, we tried printing from WordCraft 0.21.0’s web edition in Agent-Native Desktop 0.2.2068 and in Chrome. We couldn’t confirm whether Word runs on Linux. That counts as zero, and either answer leaves its Features letter the same.",
+      "We tested Word 16.118 ourselves on December 23, 2026 for citations, its AI writing panel, text columns and find-and-replace. On December 24, we looked for the choice of pages in the print windows of Word, ONLYOFFICE 10.0.0 and GenOffice Docs 0.15.259, without printing. The same day, we tried printing from WordCraft 0.21.0’s web edition in Agent-Native Desktop 0.2.2068 and in Chrome. Desktop Word has no Linux version from Microsoft, so Runs on Linux counts as zero for Word and leaves its Features letter unchanged.",
     ],
   ],
   studies: {},
@@ -282,7 +282,7 @@ export const onlyoffice: AppGuide = {
     "document-translation":
       "Word has a built-in document translation command. ONLYOFFICE’s free plugin translates text you select. Its help says it can also translate a whole document once you connect an AI.",
     "runs-on-linux":
-      "ONLYOFFICE offers a Linux desktop app. The Linux guide we found covers older Office releases, so we couldn’t confirm whether Microsoft offers a current Word desktop app for Linux.",
+      "ONLYOFFICE offers a Linux desktop app. Desktop Word runs on Windows and Mac only, and there is no Linux version from Microsoft. Word on the web is a separate edition.",
     "live-coauthoring":
       "Word offers this for files in OneDrive or SharePoint. ONLYOFFICE offers it through its own cloud, a service such as Nextcloud or your own server.",
     "spelling-and-grammar":

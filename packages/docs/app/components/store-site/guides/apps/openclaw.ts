@@ -99,7 +99,7 @@ export const openclaw: AppGuide = {
       "OpenClaw gets half credit for schedules and chat apps because the edition we offer turns both off.",
     ],
     [
-      "9to5Mac reported the Manus desktop launch on March 17, 2026. Homebrew recorded updates from May through November. We couldn’t verify four other months, so we left Development ungraded.",
+      "Manus’s blog and Homebrew show updates in at least 11 of the 12 months. We couldn’t confirm that January’s update reached everyone.",
     ],
     [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer assistants that compete with OpenClaw and Manus.",

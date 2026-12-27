@@ -133,8 +133,8 @@
       "t": "Nous avons pris 20 documents Word publiés sur GOV.UK, le site Web du gouvernement britannique. Un agent d’IA a choisi lui-même les pages Web pour 18 d’entre eux, et une règle fixe a choisi les deux autres. Sur les 12 qui comptent, l’agent en a choisi 11. Les deux listes de pages ont été arrêtées avant qu’une application enregistre une copie. Nous avons ensuite remplacé trois documents contenant des adresses e-mail par d’autres documents issus des mêmes listes de pages et ayant passé nos vérifications. Certaines applications avaient déjà enregistré des copies de ces trois documents, mais nous ne les avions pas ouvertes dans Word. Un script a effectué une petite modification dans chaque document et l’a enregistré. Nous avons utilisé la fenêtre d’ONLYOFFICE 10.0.0. Nous avons ouvert les copies enregistrées dans Microsoft Word et comparé leurs pages aux originaux. Seuls 12 documents sont pris en compte, car les huit autres utilisent des polices absentes de l’un ou l’autre de nos Mac de test."
     },
     "rev:onlyoffice:method[5][0]": {
-      "h": "5a8445774f4d",
-      "t": "Pour WordCraft, GenOffice Docs et LibreOffice Writer, un document devait être correct dans l’éditeur et s’afficher correctement à nouveau dans Word. Pour ONLYOFFICE, nous indiquons uniquement le nombre de documents qui s’affichaient correctement à nouveau. Des modèles d’IA ont comparé les pages sans savoir quelle application les avait enregistrées. Après notre premier décompte, nous avons ajouté une vérification. Dans huit de ces 12 documents, la modification elle-même aurait pu déplacer des éléments ; nous avons donc effectué la même modification dans Word et comparé à nouveau. Une modification également faite par Word n’est pas comptée contre une application. Nous avons défini cette règle avant de voir les nouveaux résultats. Un modèle d’IA, Claude Opus 5.6, a effectué cette deuxième comparaison. Il a ajouté un document au décompte d’ONLYOFFICE. Nous n’avons pas vérifié l’apparence des originaux dans ONLYOFFICE lui-même."
+      "h": "1dee423842e8",
+      "t": "Pour les quatre applications, l’original devait s’afficher correctement dans l’éditeur et la copie modifiée devait de nouveau s’afficher correctement dans Word. Des modèles d’IA ont comparé les pages retournées sans savoir quelle application les avait enregistrées. Après notre premier comptage, nous avons ajouté un contrôle. Dans huit de ces 12 documents, la modification elle-même avait pu déplacer un élément, alors nous avons fait la même modification dans Word et comparé à nouveau. Un changement que Word produit aussi ne compte pas contre une application. Nous avons fixé cette règle avant de voir les nouveaux résultats. Un modèle d’IA, Claude Opus 5.6, a effectué cette deuxième comparaison. Il a ajouté un document au compteur d’ONLYOFFICE. Nous avons vérifié chaque page dans ONLYOFFICE 10.0.0 build 564 sur un Mac avec les cinq polices installées. Quatre originaux correspondaient à la mise en page de Word. Dans l’un des huit autres, un tableau débordait du bord droit de la page."
     },
     "rev:onlyoffice:method[6][0]": {
       "h": "3a4b3f76cbc0",
@@ -177,8 +177,8 @@
       "t": "9 sur 12 s’affichaient correctement"
     },
     "rev:onlyoffice:compat.table.row[0].c[1]": {
-      "h": "3e5d454f4aab",
-      "t": "Un document renvoyé comportait des traits d’union un peu partout. Nous avons vérifié la mise en page dans Word uniquement."
+      "h": "cd596b34ce4a",
+      "t": "Seuls 4 documents sur 12 s’affichaient correctement à la fois dans ONLYOFFICE et dans Word après réouverture. Un document retourné comportait des tirets dans tout le texte."
     },
     "rev:onlyoffice:compat.table.row[1].c[0]": {
       "h": "e18c3180e3d7",

@@ -133,8 +133,8 @@
       "t": "Wir nahmen 20 auf GOV.UK, der Website der britischen Regierung, veröffentlichte Word-Dokumente. Ein KI-Agent wählte für 18 davon selbst die Webseiten aus, für die anderen zwei wählte eine feste Regel die Seiten aus. Von den 12 gewerteten Dokumenten wählte der Agent 11 aus. Beide Seitenlisten standen fest, bevor eine App eine Kopie speicherte. Später ersetzten wir drei Dokumente mit E-Mail-Adressen durch andere aus denselben Seitenlisten, die unsere Prüfungen bestanden. Einige Apps hatten bis dahin bereits Kopien dieser drei gespeichert, aber wir hatten diese drei noch nicht in Word geöffnet. Ein Skript nahm in jedem Dokument eine kleine Änderung vor und speicherte es. Wir verwendeten das eigene Fenster von ONLYOFFICE 10.0.0. Wir öffneten die gespeicherten Kopien in Microsoft Word und verglichen ihre Seiten mit den Originalen. Gewertet werden nur 12 Dokumente, weil die anderen acht Schriftarten verwenden, die nicht auf beiden unserer Test-Macs installiert waren."
     },
     "rev:onlyoffice:method[5][0]": {
-      "h": "5a8445774f4d",
-      "t": "Bei WordCraft, GenOffice Docs und LibreOffice Writer musste ein Dokument im Editor richtig aussehen und in Word korrekt geöffnet werden können. Für ONLYOFFICE zeigen wir nur, wie viele Dokumente in Word korrekt geöffnet werden konnten. KI-Modelle verglichen die Seiten, ohne zu wissen, welche App sie gespeichert hatte. Nach unserer ersten Auswertung fügten wir eine Prüfung hinzu. In acht der 12 Dokumente hätte die Änderung selbst etwas verschieben können. Deshalb nahmen wir dieselbe Änderung in Word vor und verglichen die Seiten erneut. Eine Änderung, die auch Word verursacht, wird einer App nicht angelastet. Diese Regel legten wir fest, bevor wir die neuen Ergebnisse sahen. Ein KI-Modell, Claude Opus 5.6, führte diesen zweiten Vergleich durch. Dadurch kam bei ONLYOFFICE ein Dokument zur Wertung hinzu. Wir haben nicht geprüft, wie die Originale in ONLYOFFICE selbst aussehen."
+      "h": "1dee423842e8",
+      "t": "Bei allen vier Apps musste das Original im Editor richtig aussehen und die bearbeitete Kopie anschließend in Word ebenfalls richtig aussehen. KI-Modelle verglichen die zurückgegebenen Seiten, ohne zu wissen, welche App sie gespeichert hatte. Nach unserer ersten Zählung haben wir eine zusätzliche Prüfung hinzugefügt. In acht dieser 12 Dokumente konnte die Bearbeitung selbst etwas verschoben haben, deshalb haben wir dieselbe Bearbeitung in Word vorgenommen und erneut verglichen. Eine Änderung, die Word ebenfalls vornimmt, geht nicht zu Lasten einer App. Wir haben diese Regel festgelegt, bevor wir die neuen Ergebnisse gesehen haben. Ein KI-Modell, Claude Opus 5.6, führte diesen zweiten Vergleich durch. Es hat ein Dokument zur Zählung von ONLYOFFICE hinzugefügt. Wir haben jede Seite in ONLYOFFICE 10.0.0 build 564 auf einem Mac mit allen fünf installierten Schriftarten geprüft. Vier Originale entsprachen dem Layout von Word. In einem der anderen acht Dokumente ragte eine Tabelle über den rechten Seitenrand hinaus."
     },
     "rev:onlyoffice:method[6][0]": {
       "h": "3a4b3f76cbc0",
@@ -177,8 +177,8 @@
       "t": "9 von 12 sahen richtig aus"
     },
     "rev:onlyoffice:compat.table.row[0].c[1]": {
-      "h": "3e5d454f4aab",
-      "t": "Ein zurückgesendetes Dokument enthielt durchgehend Bindestriche. Wir haben das Layout nur in Word geprüft."
+      "h": "cd596b34ce4a",
+      "t": "Von 12 sahen nur 4 richtig aus, sowohl beim Öffnen in ONLYOFFICE als auch beim erneuten Öffnen in Word. Ein zurückgegebenes Dokument hatte danach durchgehend Bindestriche."
     },
     "rev:onlyoffice:compat.table.row[1].c[0]": {
       "h": "e18c3180e3d7",

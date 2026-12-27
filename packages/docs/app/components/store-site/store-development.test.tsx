@@ -67,8 +67,14 @@ it("shows the verified minimum when missing months could change the letter", () 
   expect(releaseSummary(required("Miro"))).toContain(
     "At least 11 of the last 12 months",
   );
+  // oracle-change: Manus now has eleven confirmed months and one unknown, like Miro.
+  expect(required("Manus").score).toBeCloseTo(91.67, 2);
+  // oracle-change: These deployment records establish minimums, but the missing months could change the letter.
   for (const [name, active, missing] of [
-    ["Manus", 8, 4],
+    ["openDAW", 7, 5],
+    ["Mermaid Live Editor", 7, 5],
+    ["tldraw", 8, 4],
+    ["Graphviz Online", 1, 11],
     ["Sibelius", 8, 4],
   ] as const) {
     const item = required(name);
@@ -97,7 +103,8 @@ it("grades originals and alternatives by the same rule, under either name", () =
   expect(required("Adobe Illustrator").score).toBe(75);
   // oracle-change: Only dated app releases count, and one rule applies to every maker.
   expect(required("SVG-Edit").score).toBe(0);
-  expect(required("drawDB").score).toBeCloseTo(8.3, 1);
+  // oracle-change: Eleven public deployments and November’s 1.9.0 release cover the whole year.
+  expect(required("drawDB").score).toBe(100);
   // oracle-change: Homebrew dates Helio 3.17 and 3.18, and nothing came out in between.
   expect(required("Helio").score).toBeCloseTo(16.7, 1);
   // oracle-change: Dated stable versions cover CapCut in all twelve months.
@@ -107,7 +114,11 @@ it("grades originals and alternatives by the same rule, under either name", () =
   expect(required("Arc").status).toBe("No longer available");
   // oracle-change: Cursor also has dated stable versions in all twelve months.
   expect(required("Cursor").score).toBe(100);
-  expect(releaseSummary(required("Excalidraw"))).toBe("No dated releases");
+  // oracle-change: Successful production deployments show changes to the editor in all twelve months.
+  expect(required("Excalidraw").score).toBe(100);
+  expect(releaseSummary(required("Excalidraw"))).toBe(
+    "a public release in each of the last 12 months",
+  );
   // oracle-change: A newer app with proof of updates has a grade, and its summary says how short the record is.
   expect(releaseSummary(required("GridCraft"))).toBe(
     "public releases in 1 of 1 full month, November 2026",
@@ -267,9 +278,10 @@ it("shows the evidence straight away when there is nothing to chart", () => {
 });
 
 it("gives the reason for a missing grade in place of the status, on the page and in Markdown", () => {
-  // oracle-change: Use a project without dated versions now that Excel has a grade.
-  const name = "Graphviz Online";
-  const reason = "We confirmed 24 updates, but not when each came out.";
+  // oracle-change: Graphviz Online now has a partial record. Lucidchart still has only suite-wide notes.
+  const name = "Lucidchart";
+  const reason =
+    "The notes cover several apps, so we couldn’t date Lucidchart updates.";
   const reasons = new Map([[name, reason]]);
   expect(development(name)?.score).toBeNull();
   const view = render(<Development names={[name]} reasons={reasons} />);

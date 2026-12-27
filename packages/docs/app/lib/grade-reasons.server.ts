@@ -23,7 +23,7 @@ export const gradeReasons: Partial<
     openDAW: {
       Development: {
         sentence:
-          "openDAW’s first dated release notes came out on November 30, 2026, and we found no dated releases of the app before that.",
+          "We confirmed openDAW updates in seven months. We couldn’t verify public updates in the other five.",
         status: "No public record",
       },
     },
@@ -199,8 +199,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Concat opens our ten-minute test edit and jumps to all eight points we check. We haven’t finished testing its import and export, so there’s no speed grade yet.",
-        status: "Not compared",
+          "In our first three rounds, Concat’s times for opening a project and importing clips varied too much. We’re running two more rounds before we grade its speed.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence: enUS.feedback.twoRecent,
@@ -307,11 +307,6 @@ export const gradeReasons: Partial<
       },
     },
     Emdash: {
-      Compatibility: {
-        sentence:
-          "We couldn’t select the project folders in Emdash because the Mac’s file picker required an extra permission to control it.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare.",
@@ -702,13 +697,7 @@ export const gradeReasons: Partial<
       },
     },
     "LibreOffice Writer": {},
-    "ONLYOFFICE Document Editor": {
-      Compatibility: {
-        sentence:
-          "ONLYOFFICE asked for Keychain access before showing the first of the 12 Word documents. We stopped without granting access, so we couldn’t check how the layouts looked in the editor.",
-        status: "Not graded",
-      },
-    },
+    "ONLYOFFICE Document Editor": {},
     WordCraft: {},
   },
   "alternatives/google-photos": {
@@ -934,13 +923,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/lucidchart": {
-    Excalidraw: {
-      Development: {
-        sentence:
-          "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
-        status: "No dated releases",
-      },
-    },
     Lucidchart: {
       Compatibility: {
         sentence: "We haven’t tested this. It needs a Lucidchart account.",
@@ -960,8 +942,8 @@ export const gradeReasons: Partial<
     "Mermaid Live Editor": {
       Development: {
         sentence:
-          "We couldn’t find dated releases for Mermaid Live Editor itself, separate from the diagram language it uses.",
-        status: "No dated releases",
+          "We confirmed changes to Mermaid Live Editor in seven months. We couldn’t verify updates to the editor itself in the other five.",
+        status: "No public record",
       },
       Performance: {
         sentence:
@@ -983,11 +965,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "9to5Mac reported the March desktop launch and Homebrew lists updates from May through November. We couldn’t verify the other four months.",
-        status: "No public record",
       },
       Performance: {
         sentence:
@@ -1029,16 +1006,6 @@ export const gradeReasons: Partial<
       },
     },
     Midjourney: {
-      Features: {
-        sentence:
-          "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
-        status: "Not graded",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
-        status: "Not graded",
-      },
       Compatibility: {
         sentence:
           "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
@@ -1064,18 +1031,11 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/miro": {
-    Excalidraw: {
-      Development: {
-        sentence:
-          "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
-        status: "No dated releases",
-      },
-    },
     "Mermaid Live Editor": {
       Development: {
         sentence:
-          "We couldn’t find dated releases for Mermaid Live Editor itself, separate from the diagram language it uses.",
-        status: "No dated releases",
+          "We confirmed changes to Mermaid Live Editor in seven months. We couldn’t verify updates to the editor itself in the other five.",
+        status: "No public record",
       },
       Performance: {
         sentence:
@@ -1112,18 +1072,11 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/omnigraffle": {
-    Excalidraw: {
-      Development: {
-        sentence:
-          "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
-        status: "No dated releases",
-      },
-    },
     "Graphviz Online": {
       Development: {
         sentence:
-          "We found no dated releases for Graphviz Online itself, the web editor used here.",
-        status: "No dated releases",
+          "We confirmed a March update to Graphviz Online. We couldn’t verify updates to the web editor in the other eleven months.",
+        status: "No public record",
       },
       Performance: {
         sentence:
@@ -1207,7 +1160,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t finished timing Photoshop for this comparison yet.",
+          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
         status: "Not tested",
       },
     },
@@ -1506,13 +1459,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/tldraw": {
-    Excalidraw: {
-      Development: {
-        sentence:
-          "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
-        status: "No dated releases",
-      },
-    },
     tldraw: {
       Compatibility: {
         sentence:
@@ -1521,8 +1467,8 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "The release notes we found cover tools for developers, so they can’t tell us when the tldraw web app changed.",
-        status: "No dated releases",
+          "We confirmed updates to tldraw’s web app in eight months. We couldn’t verify when changes reached the site in the other four.",
+        status: "No public record",
       },
     },
     AFFiNE: {
@@ -1806,16 +1752,6 @@ export const gradeReasons: Partial<
       },
     },
     Midjourney: {
-      Features: {
-        sentence:
-          "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
-        status: "Not graded",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
-        status: "Not graded",
-      },
       Compatibility: {
         sentence:
           "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
@@ -1837,7 +1773,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t finished timing Photoshop for this comparison yet.",
+          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
         status: "Not tested",
       },
     },
@@ -1857,7 +1793,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "CapCut has a speed grade in our CapCut comparison. Concat wasn’t in that test, and we haven’t finished testing it, so we don’t compare their speed here yet.",
+          "CapCut has a speed grade in our CapCut comparison. We’ll compare the two here after two more rounds with Concat, because its times varied too much in the first three.",
         status: "Not compared",
       },
     },
@@ -1869,8 +1805,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Concat opens our ten-minute test edit and jumps to all eight points we check. We haven’t finished testing its import and export, so there’s no speed grade yet.",
-        status: "Not compared",
+          "In our first three rounds, Concat’s times for opening a project and importing clips varied too much. We’re running two more rounds before we grade its speed.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence: enUS.feedback.twoRecent,
@@ -1959,13 +1895,6 @@ export const gradeReasons: Partial<
     EffectCraft: {},
   },
   "reviews/excalidraw": {
-    Excalidraw: {
-      Development: {
-        sentence:
-          "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
-        status: "No dated releases",
-      },
-    },
     Miro: {
       Compatibility: {
         sentence: "We haven’t tested this. It needs a Miro account.",
@@ -2063,8 +1992,8 @@ export const gradeReasons: Partial<
     "Graphviz Online": {
       Development: {
         sentence:
-          "We found no dated releases for Graphviz Online itself, the web editor used here.",
-        status: "No dated releases",
+          "We confirmed a March update to Graphviz Online. We couldn’t verify updates to the web editor in the other eleven months.",
+        status: "No public record",
       },
       Performance: {
         sentence:
@@ -2357,8 +2286,8 @@ export const gradeReasons: Partial<
     "Mermaid Live Editor": {
       Development: {
         sentence:
-          "We couldn’t find dated releases for Mermaid Live Editor itself, separate from the diagram language it uses.",
-        status: "No dated releases",
+          "We confirmed changes to Mermaid Live Editor in seven months. We couldn’t verify updates to the editor itself in the other five.",
+        status: "No public record",
       },
       Performance: {
         sentence:
@@ -2452,11 +2381,6 @@ export const gradeReasons: Partial<
           "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "9to5Mac reported the March desktop launch and Homebrew lists updates from May through November. We couldn’t verify the other four months.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
@@ -2510,7 +2434,7 @@ export const gradeReasons: Partial<
     openDAW: {
       Development: {
         sentence:
-          "openDAW’s first dated release notes came out on November 30, 2026, and we found no dated releases of the app before that.",
+          "We confirmed openDAW updates in seven months. We couldn’t verify public updates in the other five.",
         status: "No public record",
       },
     },
@@ -2555,7 +2479,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t finished timing Photoshop for this comparison yet.",
+          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
         status: "Not tested",
       },
     },

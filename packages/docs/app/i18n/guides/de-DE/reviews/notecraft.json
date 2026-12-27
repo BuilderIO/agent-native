@@ -353,8 +353,8 @@
       "t": "Nicht getestet"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "d0d1e73f7f79",
-      "t": "Wir haben einen etwa 176,000 Wörter langen Leitfaden in NoteCraft auf einem Mac eingefügt. Der gesamte Text wurde übernommen, aber die Seite blieb ganz oben. Deshalb konnte unser Timer nicht erkennen, wann das Einfügen abgeschlossen war."
+      "h": "59acbcd60cdf",
+      "t": "NoteCraft hat unsere gesamte Notiz mit 176.271 Wörtern gespeichert, aber beim Kopieren als Klartext fehlten die 1.332 Wörter in den Tabellen. Damit blieben nur zwei Aufgaben zum Vergleichen, und eine Geschwindigkeitsnote erfordert drei."
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "f83d298e6751",

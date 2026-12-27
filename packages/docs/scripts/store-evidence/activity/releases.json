@@ -219,11 +219,11 @@
     "released": 12
   },
   "drawDB": {
-    "source": "https://github.com/drawdb-io/drawdb/releases",
+    "source": "https://api.github.com/repos/drawdb-io/drawdb/deployments?environment=Production&per_page=100",
     "secondSource": "https://github.com/drawdb-io/drawdb/releases/tag/v1.9.0",
     "first": "2024-04-09",
     "counted": 12,
-    "released": 1
+    "released": 12
   },
   "Dropbox": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/d/dropbox.rb",
@@ -248,10 +248,9 @@
     "released": 11
   },
   "Excalidraw": {
-    "source": "https://github.com/excalidraw/excalidraw/releases",
+    "source": "https://api.github.com/repos/excalidraw/excalidraw/deployments?environment=Production%20%E2%80%93%20excalidraw&per_page=100",
     "counted": 12,
-    "released": 0,
-    "unversioned": true
+    "released": 12
   },
   "FigCraft": {
     "source": "https://github.com/storytold/figcraft/releases",
@@ -372,10 +371,10 @@
     "unknown": 12
   },
   "Graphviz Online": {
-    "source": "https://github.com/dreampuf/GraphvizOnline/releases",
+    "source": "https://api.github.com/repos/dreampuf/GraphvizOnline/deployments?environment=github-pages&per_page=100",
     "counted": 12,
-    "released": 0,
-    "unversioned": true
+    "released": 1,
+    "unknown": 11
   },
   "GridCraft": {
     "source": "https://github.com/storytold/gridcraft/releases",
@@ -479,11 +478,11 @@
     "released": 1
   },
   "Manus": {
-    "source": "https://9to5mac.com/2026/03/17/metas-manus-launches-my-computer-to-turn-your-mac-into-an-ai-agent/",
+    "source": "https://manus.im/blog",
     "secondSource": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/m/manus.rb",
     "counted": 12,
-    "released": 8,
-    "unknown": 4
+    "released": 11,
+    "unknown": 1
   },
   "MarkText": {
     "source": "https://github.com/marktext/marktext/releases",
@@ -512,10 +511,10 @@
     "released": 9
   },
   "Mermaid Live Editor": {
-    "source": "https://github.com/mermaid-js/mermaid-live-editor/releases",
+    "source": "https://github.com/mermaid-js/mermaid-live-editor/actions/workflows/deploy.yml?query=branch%3Amaster+is%3Asuccess",
     "counted": 12,
-    "released": 0,
-    "unversioned": true
+    "released": 7,
+    "unknown": 5
   },
   "Microsoft Excel": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-excel.rb",
@@ -616,9 +615,10 @@
   },
   "openDAW": {
     "source": "https://github.com/andremichelle/openDAW/blob/main/releases/1.1.md",
+    "secondSource": "https://github.com/andremichelle/openDAW/actions/workflows/deploy.yml?query=branch%3Amain+is%3Asuccess",
     "counted": 12,
-    "released": 1,
-    "unknown": 11
+    "released": 7,
+    "unknown": 5
   },
   "OpenPencil": {
     "source": "https://github.com/open-pencil/open-pencil/releases",
@@ -791,10 +791,10 @@
     "unknown": 12
   },
   "tldraw": {
-    "source": "https://tldraw.dev/releases",
+    "source": "https://github.com/tldraw/tldraw/actions/workflows/deploy-dotcom.yml?query=branch%3Aproduction+is%3Asuccess",
     "counted": 12,
-    "released": 0,
-    "unversioned": true
+    "released": 8,
+    "unknown": 4
   },
   "Todoist": {
     "source": "https://todoist.com/changelog",

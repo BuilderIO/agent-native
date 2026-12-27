@@ -429,12 +429,12 @@
       "t": "صورة PhotoCraft: إصدار الويب."
     },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.s": {
-      "h": "aed4a2a5c83d",
-      "t": "لم ننتهِ بعد من قياس وقت Photoshop لهذه المقارنة."
+      "h": "f071ee1fb335",
+      "t": "لا تتوفر لدينا أوقات قابلة للاستخدام لـ Photoshop حتى الآن لفتح ملف PSD كبير وتصدير PNG وحفظ ملف PSD متعدد الطبقات. لم تُبلغ نوافذ الحفظ فيه المؤقت بمكان حفظ الملف، لذا غيّرنا المؤقت وما زلنا نختبره."
     },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",
-      "t": "لم يُختبر"
+      "t": "لم يتم الاختبار"
     },
     "gr:alternatives/photoshop:Compositor:User feedback.s": {
       "h": "6d03d5571f93",

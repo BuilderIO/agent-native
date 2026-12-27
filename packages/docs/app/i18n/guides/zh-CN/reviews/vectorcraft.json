@@ -181,8 +181,8 @@
       "t": "**您可以用简单形状制作徽标，并继续调整各个部分。**这些部分会保持分离，直到您使用 Pathfinder 将它们合并，或从一个形状中裁掉另一个形状。SVG-Edit 无法完成这一步。"
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
-      "h": "5a6d68dae916",
-      "t": "VectorCraft 0.25.3 中选中的几何风格山峰与太阳徽标，画板旁打开了 Pathfinder 面板"
+      "h": "d964d337df39",
+      "t": "VectorCraft 0.25.3 放大至 200% 显示几何山峰标志，黄色太阳和绿色山脊作为两个独立对象被选中，右侧显示路径查找器工具"
     },
     "rev:vectorcraft:story:logo.b[2].t[0]": {
       "h": "d41b98caee40",
@@ -409,8 +409,8 @@
       "t": "，可用于绘制和检查图稿。我们检查了相关代码，但没有运行服务器。"
     },
     "rev:vectorcraft:note:export-artwork": {
-      "h": "0d95c0d7cc68",
-      "t": "VectorCraft 可导出 SVG、PNG 和 PDF。Illustrator 可导出 SVG 和 PDF；我们尚未确认 Illustrator 是否支持导出 PNG。"
+      "h": "b36c0211a3fc",
+      "t": "两款应用均可保存 SVG、PNG 和 PDF 文件。"
     },
     "rev:vectorcraft:note:see-each-ink-before-printing": {
       "h": "d5fe24ae63a8",
@@ -419,6 +419,42 @@
     "rev:vectorcraft:note:gradient-mesh": {
       "h": "2085c4a12dd5",
       "t": "两款应用都支持渐变网格，可在表面实现柔和的色彩融合。我们自己没有测试过 VectorCraft 的渐变网格。"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[0].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].alt": {
+      "h": "63416fac8e05",
+      "t": "VectorCraft 0.25.3 中的同一个山峰标志，使用路径查找器减去顶层后，太阳从绿色山脊中剪切出来，形成单个带缺口的路径"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "hl:vectorcraft[0].text": {
+      "h": "bae440e98ad3",
+      "t": "我花了十多年寻找 Illustrator 的替代品。肌肉记忆和特定工作流总是占上风。VectorCraft 已经非常接近了。"
+    },
+    "hl:vectorcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:vectorcraft[1].text": {
+      "h": "50597c75d37c",
+      "t": "自从试用了 VectorCraft，很难想象自己还会再用 Inkscape。"
+    },
+    "hl:vectorcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:vectorcraft[2].text": {
+      "h": "6d5ec5c868f2",
+      "t": "可变字体的处理简直糟糕透顶。目前没有任何滑块控制。"
+    },
+    "hl:vectorcraft[2].source": {
+      "h": "0e606e5ba20f",
+      "t": "Signs101，2026"
     }
   }
 }
