@@ -1498,12 +1498,14 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/typora": {
-    Typora: {
+    MarkText: {
       Performance: {
         sentence:
-          "We haven’t timed Typora for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
+          "We timed MarkText only against Zettlr, on Linux, three rounds each. See [our MarkText and Zettlr test on Linux](/apps/reviews/marktext/#performance).",
         status: "Not tested",
       },
+    },
+    Typora: {
       Development: {
         sentence:
           "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
@@ -2224,7 +2226,7 @@ export const gradeReasons: Partial<
     Typora: {
       Performance: {
         sentence:
-          "We haven’t timed Typora for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
+          "Typora wasn’t in this test. We timed MarkText and Zettlr on Linux, three rounds each, and MarkText exported HTML and PDF much faster.",
         status: "Not tested",
       },
       Development: {
@@ -2856,11 +2858,6 @@ export const gradeReasons: Partial<
   },
   "reviews/zettlr": {
     Typora: {
-      Performance: {
-        sentence:
-          "We haven’t timed Typora for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",

@@ -1,4 +1,4 @@
-import { typoraPerformance } from "../marktext-zettlr-performance";
+import { typoraPerformance } from "../typora-zettlr-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.

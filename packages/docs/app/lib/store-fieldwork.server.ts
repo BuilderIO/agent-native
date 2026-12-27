@@ -6,6 +6,7 @@ import { guideData } from "../components/store-site/guides/comparisons";
 import type { GuideFeedback } from "../components/store-site/guides/comparisons/types";
 import { gimpTrial } from "../components/store-site/guides/gimp-performance";
 import { marktextZettlrTrial } from "../components/store-site/guides/marktext-zettlr-performance";
+import { typoraZettlrTrial } from "../components/store-site/guides/typora-zettlr-performance";
 import { photocraftCompositorTrial } from "../components/store-site/guides/photocraft-compositor-performance";
 import {
   communitySample,
@@ -8155,10 +8156,21 @@ function allFieldwork(locale: string, slug?: string): Fieldwork | undefined {
     if (own) {
       return {
         grid: own.grid,
-        trial: marktextZettlrTrial,
+        trial: typoraZettlrTrial,
+        // Ungraded here: its times show in the details, and the MarkText
+        // review takes this test apart from the Mac one. MarkText keeps
+        // its grade on that review through the marktext slug instead.
+        additionalTrials: [
+          { ...marktextZettlrTrial, graded: false, apart: true },
+        ],
         feedback: own.feedback.map(ownReports),
       };
     }
+  }
+  if (locale === "en-US" && slug === "marktext") {
+    // The Linux test's home, so other pages can borrow its grades. No guide
+    // uses this slug, so it makes no page of its own.
+    return { trial: marktextZettlrTrial, feedback: [] };
   }
   const own = locale === "en-US" ? guideData(slug) : undefined;
   if (own) {
