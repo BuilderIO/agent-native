@@ -415,7 +415,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           app: "Kdenlive",
           cells: [
-            { status: "unknown", text: "We found no documented way" },
+            { status: "missing", text: "Not offered", source: "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html" },
             { status: "missing", text: "Our test file didn’t open" },
             "Our FCPXML project wouldn’t open. The original footage or a finished movie is what you can bring.",
           ],

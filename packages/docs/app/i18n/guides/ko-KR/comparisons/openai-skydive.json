@@ -546,8 +546,8 @@
       "t": "OpenAI는 Mac과 Windows에서 음성 입력을 설명합니다. Skydive에서는 입력한 요청을 사용했고 음성 입력은 테스트하지 않았습니다. DeskDive는 별도의 음성 서비스가 필요하며, 이는 로컬에서 실행할 수 있습니다. DeskDive와 Freefall에서는 입력했습니다. Freefall의 Linux 빌드에는 음성 입력이 없었습니다. Opensky는 그래픽 카드에서 금요일 수량을 정확하게 읽어 주었습니다. LocalDive는 오프라인으로 실행됐지만 두 요청 모두 잘못 알아들어 작업 대신 질문했습니다."
     },
     "cmp:openai-skydive:row:starts-while-talking.note": {
-      "h": "1b4ed3b7d945",
-      "t": "OpenAI는 Skydive가 말을 마치기 전에 시작하는 경우가 많다고 말합니다. 그 타이밍은 테스트하지 않았습니다. Freefall의 명령줄 도구는 부분 전사본에서 시작할 수 있습니다. DeskDive와 LocalDive는 최종 전사본을 기다렸다가 작업을 시작합니다. Opensky가 언제 시작하는지는 확인할 수 없었습니다. Linux 테스트에서는 입력한 요청이나 미리 녹음한 문장을 사용했기 때문에 이 동작을 확인할 수 없었습니다."
+      "h": "5009ac815149",
+      "t": "OpenAI는 Skydive가 말을 마치기 전에 시작하는 경우가 많다고 말합니다. 그 타이밍은 테스트하지 않았습니다. Freefall의 명령줄 도구는 부분 전사본에서 시작할 수 있습니다. DeskDive와 LocalDive는 최종 전사본을 기다렸다가 작업을 시작합니다. Opensky 코드는 말하는 동안 단어를 보여 주지만, 요청은 말을 멈춘 뒤에야 보냅니다. Linux 테스트에서는 입력한 요청이나 미리 녹음한 문장을 사용했기 때문에 이 동작을 확인할 수 없었습니다."
     },
     "cmp:openai-skydive:row:spreadsheet-edit.note": {
       "h": "f503841ab558",
