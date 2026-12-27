@@ -1118,6 +1118,37 @@ it("links untimed checks to their evidence without implying a speed result", () 
   ).toBe(trial.source);
 });
 
+it("splits blank-line paragraphs in timed and untimed WorkflowTrial summaries", () => {
+  const timed: Trial = {
+    summary: "**First summary paragraph.**\n\nSecond summary paragraph.",
+    method: "Three rounds.",
+    source: "https://github.com/BuilderIO/agent-native",
+    images: [],
+    runs: [
+      { app: "A", tasks: [{ task: "Open", ms: [100, 110, 120] }] },
+      { app: "B", tasks: [{ task: "Open", ms: [200, 210, 220] }] },
+    ],
+  };
+  const timedView = render(<WorkflowTrial trial={timed} names={["A", "B"]} />);
+  const timedParas = [
+    ...timedView.container.querySelectorAll("section > div p"),
+  ];
+  expect(timedParas.map((p) => p.textContent)).toEqual([
+    "First summary paragraph.",
+    "Second summary paragraph.",
+  ]);
+
+  const untimed: Trial = { ...timed, runs: [] };
+  const untimedView = render(
+    <WorkflowTrial trial={untimed} names={["A", "B"]} />,
+  );
+  const untimedParas = [...untimedView.container.querySelectorAll("p")];
+  expect(untimedParas.slice(0, 2).map((p) => p.textContent)).toEqual([
+    "First summary paragraph.",
+    "Second summary paragraph.",
+  ]);
+});
+
 it("rounds a matched median to two decimal places in the chart", () => {
   // oracle-change: Use synthetic samples in place of the withdrawn browser runs.
   const names = ["A", "B"];
