@@ -122,13 +122,16 @@ export const pdfcraft: AppGuide = {
       "Our 23 PDFs included three originals and 20 made from published presentations. Separately, we split a book into ten files and filled in three forms from the command line on Mac. We checked the answers in MuPDF, not Acrobat.",
     ],
     [
-      "On December 23, 2026, we tried text editing, Word export and form filling in Acrobat Pro 26.003.22210, and all three worked. We stopped at the password step when creating a digital ID in Pro, so we relied on Adobe’s documentation for signing.",
+      "On December 23, 2026, we tried text editing, Word export and form filling in Acrobat Pro 26.003.22210, and all three worked. Our first attempt to create a digital ID stopped at the password step.",
     ],
     [
       "On December 26, 2026, we signed a test PDF in free Acrobat Reader 26.003.22210 for Mac without signing in. We used a certificate we created and saved to a file.",
     ],
     [
-      "Reader confirmed that the signed copy hadn’t changed since signing. The time came from the Mac’s clock, and we didn’t check whether a recipient would trust the signature.",
+      "On December 27, we signed a separate PDF in Acrobat Pro for Mac while signed in, using a new certificate saved to a file. Both Pro and Reader marked our own signatures as valid on reopening and confirmed that the documents hadn’t changed.",
+    ],
+    [
+      "Each signing time came from the Mac’s clock. We didn’t check whether a recipient’s software would trust either certificate.",
     ],
     [
       "We tried PdfCraft 0.23.2 for Mac and Acrobat Pro 26.003.22210 for Mac. We used PdfCraft’s command-line tool on a Mac for text edits, forms, signatures, comments and reading scans, as separate checks that are not part of the file count. We tested redaction in both Mac apps and with PdfCraft’s command-line tool. Other features come from the makers’ documentation. Problems on PdfCraft’s public issue list don’t affect a grade.",
@@ -318,7 +321,7 @@ export const pdfcraft: AppGuide = {
     "trusted-timestamps":
       "PdfCraft can’t ask a timestamp server to verify when you signed.",
     "sign-documents":
-      "Adobe says you can fill in and sign PDF forms in Acrobat. PdfCraft supports typed and certificate signatures from the command line on Mac. Its makers also list drawn signatures. Free Acrobat Reader let us sign a PDF with a certificate while signed out. Reader showed the signature as valid when we reopened the copy on the same Mac. In Acrobat Pro, we stopped at the password step for a new digital ID.",
+      "We signed PDFs with certificates in Acrobat Pro while signed in and in free Acrobat Reader while signed out. Each app marked our own signature as valid when we reopened the copy on the same Mac.\n\nA recipient’s PDF reader may not trust a certificate you create yourself.\n\nPdfCraft’s Mac command-line tool supports typed and certificate signatures. Its makers also list drawn signatures.",
   },
   reports: [
     {
