@@ -161,8 +161,8 @@
       "t": "¿Puede Helio ayudarme a escribir en una escala que no conozco?"
     },
     "rev:helio:story:scales.body": {
-      "h": "65f440d2aefe",
-      "t": "**Sí. Helio resalta las filas que pertenecen a su escala**, así es más fácil detectar una nota que no encaja.\n\nUna melodía puede cambiar de escala a mitad del fragmento, y las filas más claras cambian con ella. El mod Custom scale añade Studio Blues, una escala que puede editar usted mismo.\n\nVuelva a escuchar el fragmento después de cambiar la escala, porque algunas notas pueden moverse."
+      "h": "00b0c4965da2",
+      "t": "**Sí. Helio resalta las filas que pertenecen a su escala**, así es más fácil detectar una nota que no encaja.\n\nUna melodía puede cambiar de escala a mitad del fragmento, y las filas más claras cambian con ella. El mod Custom scale añade Studio Blues, una escala que puede editar usted mismo. En el clip, Morning Tune pasa de C Ionian a C Phrygian cuando se elige C Phrygian y se pulsa Apply, por lo que se ilumina un grupo distinto de filas. Undo devuelve entonces C Ionian. Ese cambio integrado es independiente del Studio Blues que sigue a su lado.\n\nVuelva a escuchar el fragmento después de cambiar la escala, porque algunas notas pueden moverse."
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -463,6 +463,14 @@
     "hl:helio[3].source": {
       "h": "816df8a68d4a",
       "t": "GitHub, 2025"
+    },
+    "rev:helio:cred[1].text": {
+      "h": "0022098b395c",
+      "t": "Grabación de pantalla original de Helio 3.18 en Ubuntu 24.04 con un proyecto MIDI inventado de tres pistas llamado Morning Tune."
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "f27ea9599673",
+      "t": "En Morning Tune, elegir C Phrygian cambia las filas resaltadas en el piano roll de Helio. Apply cierra el diálogo y Undo restaura C Ionian."
     }
   }
 }

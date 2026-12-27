@@ -21,8 +21,8 @@
       "t": "AutoCAD를 사용한 뒤 LibreCAD는 얼마나 익숙할까요?"
     },
     "rev:librecad:body": {
-      "h": "9358543af2b6",
-      "t": "**레이어와 스냅 기능은 익숙하지만 단축키는 달라요.** @를 사용하면 이전 점을 기준으로 상대 좌표를 입력할 수 있어요."
+      "h": "974e29901491",
+      "t": "**레이어와 스냅은 익숙하게 느껴지지만 단축키는 다릅니다.** 이전 점을 기준으로 한 상대 좌표를 @로 여전히 입력할 수 있습니다. 세부 부분을 살펴보려면 Window Zoom으로 2,410 mm 크기의 주방 아일랜드를 둘러싸고, Auto Zoom으로 전체 평면도로 돌아갑니다."
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -575,6 +575,14 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "LibreCAD의 해당 부분은 이제 47로 표시됩니다. 단차의 직각 모서리였던 곳에는 기울어진 어깨가 생겼습니다"
+    },
+    "rev:librecad:slides[2].alt": {
+      "h": "308c89b95d4c",
+      "t": "가상의 스튜디오를 그린 LibreCAD 평면도. Window Zoom으로 주방 아일랜드를 둘러싸면 2410 치수가 표시되고, 이후 Auto Zoom으로 전체 평면도로 돌아갑니다."
+    },
+    "rev:librecad:slides[2].clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "가상의 스튜디오를 그린 LibreCAD 평면도. Window Zoom으로 주방 아일랜드를 둘러싸면 2410 치수가 표시되고, 이후 Auto Zoom으로 전체 평면도로 돌아갑니다."
     }
   }
 }

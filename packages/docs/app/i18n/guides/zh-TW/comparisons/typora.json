@@ -201,8 +201,8 @@
       "t": "MarkText 的指南"
     },
     "alt:typora:app:zettlr.intro": {
-      "h": "eae52b75405a",
-      "t": "Zettlr 是免費的 Markdown 編輯器，適合**撰寫含有來源、註腳和截止日期的內容**。"
+      "h": "acc3d761485a",
+      "t": "Zettlr 是一款免費的 Markdown 編輯器，適合 **撰寫附帶來源、腳註和截止日期的內容**。跨所有檔案搜尋會列出各章節中的每個符合結果，選取一項結果即可在符合處開啟該章節。"
     },
     "alt:typora:app:zettlr.slides[0].alt": {
       "h": "e180f52445a1",
@@ -671,6 +671,10 @@
     "cmp:typora:speed[marktext:MarkText]": {
       "h": "e614adea2cf2",
       "t": "我們在 Linux 上針對 MarkText 與 Zettlr 各計時三輪。Typora 沒有參與此次測試。"
+    },
+    "alt:typora:app:zettlr.rev.clip.alt": {
+      "h": "82f38e67c792",
+      "t": "Zettlr 正在虛構的 Mountain Lakes 筆記中搜尋「mountain」。結果清單列出各章節的符合項目，選取一項即可在符合處開啟該章節。"
     }
   }
 }

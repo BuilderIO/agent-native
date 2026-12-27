@@ -81,8 +81,8 @@
       "t": "Superhuman のウェブサイト"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "961811936345",
-      "t": "Thunderbird は Mozilla の無料デスクトップメールアプリで、**Gmail と Microsoft 365 に対応し、メールのコピーをオフラインに保存できます**。"
+      "h": "12ef13b151f9",
+      "t": "Thunderbird は Mozilla が提供する無料のデスクトップメールアプリで、**Gmail や Microsoft 365 と連携し、コピーをオフラインで保持します**。クリップでは、架空のメッセージ 24 件が選択された状態で Order がすでに Quick Filter に入っており、Tag 1 Important を使うと選択した行を手動で赤くできます。Remove All Tags を使うと選択範囲のすべてのタグが解除されます。これは自動規則ではなく、整理を助ける機能です。"
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -563,6 +563,14 @@
     "cmp:superhuman:speed[Thunderbird]": {
       "h": "a5953d12c308",
       "t": "Thunderbird の速度評価は MailCraft とのテストで得たものです。Superhuman はそのテストには含まれていません。MailCraft と Thunderbird を Linux で、ローカルフォルダー内の架空のメッセージ 100,000 件を用いて相互にのみ計測しました。計測したのは MailCraft のデスクトップアプリで、Get からインストールされる Web 版ではありません。Thunderbird の検索は Quick Filter を使用しました。結果が初めて表示される時点までで計測しても、Thunderbird は D のままです。"
+    },
+    "alt:superhuman:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "架空の Orders フォルダを開いた Thunderbird。Order はすでに Quick Filter に入っており、メッセージ 24 件が選択されています。Tag 1 Important を使うと選択した行が赤くなり、その後 Remove All Tags を使うと選択範囲のすべてのタグが解除され、行が青に戻ります。"
+    },
+    "alt:superhuman:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Thunderbird のクリップ: 架空の Orders フォルダを収録したものです。実際のメッセージは含まれていません。"
     }
   }
 }

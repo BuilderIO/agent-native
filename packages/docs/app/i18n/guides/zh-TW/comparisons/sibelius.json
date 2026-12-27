@@ -89,8 +89,8 @@
       "t": "一位後悔選 Sibelius 的使用者"
     },
     "alt:sibelius:app:musescore.intro": {
-      "h": "56c2e191a333",
-      "t": "MuseScore Studio 是一款免費的開源樂譜編寫應用程式。**譜表數量不限八行**，因此學校樂團和交響樂團都能使用相同的工具。"
+      "h": "15072442b5a6",
+      "t": "MuseScore Studio 是一款免費的開源樂譜撰寫應用程式。**沒有八個樂表上限**，因此學校樂團和交響樂團都能使用相同的工具。在片段中，藍線跟隨一首鋼琴練習曲的前幾小節，然後回到開頭。"
     },
     "alt:sibelius:app:musescore.slides[0].alt": {
       "h": "c6f892327bd5",
@@ -639,6 +639,10 @@
     "cmp:sibelius:fb[1].q[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News，2022"
+    },
+    "alt:sibelius:app:musescore.rev.clip.alt": {
+      "h": "4b482646aba2",
+      "t": "MuseScore Studio 中一首名為 Harbor Prelude Study 的鋼琴樂譜。播放時，藍線會穿過前幾小節，然後播放回到開頭。"
     }
   }
 }

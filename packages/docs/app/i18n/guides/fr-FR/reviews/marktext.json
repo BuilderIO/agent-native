@@ -117,8 +117,8 @@
       "t": "Des modèles d’IA ont évalué nos captures d’écran. Après le premier tour, nous avons décidé comment traiter ces images, paramètres et balises, puis d’autres modèles d’IA ont réévalué le fichier concerné dans MarkText et Typora, sans voir les résultats précédents. Pour la copie enregistrée par MarkText puis rouverte dans Typora, nous n’avons compté que les changements."
     },
     "rev:marktext:method[5][0]": {
-      "h": "916c8784e192",
-      "t": "Nous n’avons pas de résultats de test concernant les PDF ou les documents Word et nous n’avons pas fait glisser de lignes de tableau. Nos informations sur les PDF viennent du guide de MarkText. Le correcteur orthographique n’a signalé aucune de nos deux fautes, et nous n’avons pas pu en déterminer la raison. Essayez-le sur votre ordinateur avant de vous y fier."
+      "h": "587976810b19",
+      "t": "Nous n’avons aucun résultat qui nous soit propre pour les documents Word. Dans un autre test MarkText 0.24.0 sous Linux, nous avons déplacé une ligne de tableau vers le haut puis l’avons ramenée par glisser-déposer, et nous n’avons pas testé le déplacement des colonnes. Pour le PDF, nous avons chronométré la création d’un PDF à partir de notre livre de test et vérifié que le fichier créé conservait chaque lettre, mais nous n’avons pas jugé l’apparence du PDF. Le correcteur orthographique n’a signalé aucune de nos deux fautes, et nous n’avons pas pu en découvrir la raison, alors essayez-le sur votre propre ordinateur avant de vous y fier."
     },
     "rev:marktext:method[6][0]": {
       "h": "bd7ed6060681",
@@ -181,8 +181,8 @@
       "t": "MarkText permet-il de modifier des tableaux sans afficher les symboles ?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
-      "h": "8595e2ddfafc",
-      "t": "**Oui pour les tableaux que vous créez vous-même, moins pour ceux que vous collez.** Vous choisissez la taille du tableau et saisissez directement le texte dans les cellules, sans afficher de symboles Markdown. Vous pouvez aussi réorganiser les lignes et les colonnes par glisser-déposer.\n\nLe texte collé avec des tabulations peut se retrouver dans une seule cellule. Vérifiez donc tout tableau collé avant de vous y fier. Typora permet aussi de choisir une taille et de saisir le texte dans les cellules. Les tableaux ne sont donc pas une raison de changer d’application."
+      "h": "43af9f52d113",
+      "t": "**Oui pour les tableaux que vous créez vous-même, moins pour ceux que vous collez.** Vous choisissez la taille et le type du tableau directement dans les cellules, sans afficher de symboles Markdown, et vous pouvez glisser les lignes et les colonnes pour les réordonner. Pour une ligne, survolez juste à l’extérieur du bord droit du tableau, maintenez brièvement la poignée à cet endroit, puis faites glisser. Dans notre test sous Linux, cela a déplacé la ligne Menu cards au-dessus de Poster run, puis l’a ramenée à sa place.\n\nUn texte collé séparé par des tabulations peut arriver dans une seule cellule, alors vérifiez un tableau collé avant de vous y fier. Typora vous permet aussi de choisir une taille et un type dans les cellules, donc les tableaux ne sont pas une raison de changer d’application."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
       "h": "4370243a0f26",
@@ -487,6 +487,14 @@
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "Comment nous avons chronométré, et chaque série"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "Enregistrement d'écran original de MarkText 0.24.0 sur Linux avec un tableau d'une imprimerie fictive."
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "Dans MarkText, la poignée du bord droit déplace Menu cards au-dessus de Poster run et les remet en place, Bluefin Cafe et 120 impressions suivant la ligne."
     }
   }
 }

@@ -117,8 +117,8 @@
       "t": "Modelos de IA evaluaron nuestras capturas de pantalla. Tras la primera ronda, acordamos cómo tratar esas imágenes, ajustes y marcas. Después pedimos a otros modelos de IA que evaluaran de nuevo el archivo afectado en MarkText y Typora, sin mostrarles los resultados anteriores. En la copia guardada con MarkText y abierta de nuevo en Typora, contamos solo lo que había cambiado."
     },
     "rev:marktext:method[5][0]": {
-      "h": "916c8784e192",
-      "t": "No tenemos resultados propios sobre archivos PDF o Word, y no arrastramos filas de tablas. Lo que decimos sobre los PDF se basa en la guía de MarkText. El corrector ortográfico no marcó ninguna de nuestras dos faltas y no pudimos averiguar el motivo, así que pruébalo en tu ordenador antes de confiar en él."
+      "h": "587976810b19",
+      "t": "No tenemos resultados propios para documentos de Word. En una prueba separada en Linux con MarkText 0.24.0, movimos una fila de tabla hacia arriba y la arrastramos de vuelta, y no probamos arrastrar columnas. En el caso del PDF, cronometramos la creación de un PDF a partir de nuestro libro de prueba y comprobamos que el archivo creado conservaba cada letra, pero no evaluamos el aspecto del PDF. La corrección ortográfica no marcó ninguna de nuestras dos faltas, y no pudimos averiguar por qué, así que pruébalo en tu propio ordenador antes de confiar en él."
     },
     "rev:marktext:method[6][0]": {
       "h": "bd7ed6060681",
@@ -181,8 +181,8 @@
       "t": "¿Puede MarkText editar tablas sin mostrar los símbolos?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
-      "h": "8595e2ddfafc",
-      "t": "**Sí para las tablas que crea usted, menos para las que pega.** Elige el tamaño de la tabla y escribe directamente en las celdas, sin que se vean símbolos de Markdown. También puede arrastrar filas y columnas para cambiar el orden.\n\nEl texto pegado separado por tabuladores puede acabar en una sola celda, así que revise las tablas pegadas antes de confiar en ellas. Typora también permite elegir un tamaño y escribir en las celdas, así que las tablas no son motivo para cambiarse."
+      "h": "43af9f52d113",
+      "t": "**Sí para las tablas que creas tú, no tanto para las que pegas.** Eliges el tamaño y el tipo de tabla directamente en las celdas, sin símbolos de Markdown visibles, y puedes arrastrar filas y columnas a un nuevo orden. Para una fila, coloca el cursor justo fuera del borde derecho de la tabla, mantén pulsado el asa allí brevemente y luego arrastra. En nuestra prueba en Linux, eso movió la fila Menu cards encima de Poster run, y de vuelta otra vez.\n\nEl texto pegado separado por tabulaciones puede acabar en una sola celda, así que revisa una tabla pegada antes de confiar en ella. Typora también te permite elegir tamaño y tipo en las celdas, así que las tablas no son un motivo para cambiar."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
       "h": "4370243a0f26",
@@ -487,6 +487,14 @@
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "Cómo lo cronometramos y cada ejecución"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "Grabación de pantalla original de MarkText 0.24.0 en Linux con una tabla de una imprenta ficticia."
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "En MarkText, el asa del borde derecho mueve Menu cards por encima de Poster run y de vuelta, mientras Bluefin Cafe y 120 copias siguen a la fila."
     }
   }
 }

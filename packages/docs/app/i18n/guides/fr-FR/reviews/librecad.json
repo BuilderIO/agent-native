@@ -21,8 +21,8 @@
       "t": "LibreCAD est-il familier après AutoCAD ?"
     },
     "rev:librecad:body": {
-      "h": "9358543af2b6",
-      "t": "**Les calques et les accrochages semblent familiers, mais les raccourcis changent.** Vous pouvez toujours saisir un point par rapport au précédent avec @."
+      "h": "974e29901491",
+      "t": "**Les calques et les points d’accroche semblent familiers, mais les raccourcis changent.** Vous pouvez toujours saisir un point par rapport au précédent avec @. Pour examiner un détail, Window Zoom encadre l’îlot de cuisine de 2,410 mm, et Auto Zoom ramène au plan complet."
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -575,6 +575,14 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "La valeur de la partie dans LibreCAD est maintenant 47, avec des côtés inclinés à la place de la marche à angle droit"
+    },
+    "rev:librecad:slides[2].alt": {
+      "h": "308c89b95d4c",
+      "t": "Plan d’étage LibreCAD d’un studio fictif. Window Zoom encadre l’îlot de cuisine et affiche sa cote 2410, puis Auto Zoom ramène au plan complet."
+    },
+    "rev:librecad:slides[2].clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "Plan d’étage LibreCAD d’un studio fictif. Window Zoom encadre l’îlot de cuisine et affiche sa cote 2410, puis Auto Zoom ramène au plan complet."
     }
   }
 }

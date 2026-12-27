@@ -21,8 +21,8 @@
       "t": "用过 AutoCAD 后，LibreCAD 用起来有多熟悉？"
     },
     "rev:librecad:body": {
-      "h": "9358543af2b6",
-      "t": "**图层和捕捉用起来很熟悉，但快捷键有所不同。**您仍然可以用 @ 输入相对于上一个点的位置。"
+      "h": "974e29901491",
+      "t": "**图层和捕捉用起来很熟悉，但快捷键不一样。** 你仍然可以用 @ 输入相对于上一个点的点。要查看某个细节，Window Zoom 会框住 2,410 mm 的厨房岛，Auto Zoom 则返回完整平面图。"
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -575,6 +575,14 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "LibreCAD 中该部分现在显示为 47，原本方正的台阶两侧变成了斜边"
+    },
+    "rev:librecad:slides[2].alt": {
+      "h": "308c89b95d4c",
+      "t": "一个虚构工作室的 LibreCAD 平面图。Window Zoom 框住厨房岛，显示其 2410 的尺寸，然后 Auto Zoom 返回完整平面图。"
+    },
+    "rev:librecad:slides[2].clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "一个虚构工作室的 LibreCAD 平面图。Window Zoom 框住厨房岛，显示其 2410 的尺寸，然后 Auto Zoom 返回完整平面图。"
     }
   }
 }

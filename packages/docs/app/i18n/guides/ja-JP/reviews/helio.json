@@ -161,8 +161,8 @@
       "t": "知らないスケールで作曲するのに Helio は役立ちますか？"
     },
     "rev:helio:story:scales.body": {
-      "h": "65f440d2aefe",
-      "t": "**はい。Helio では、選んだ音階に含まれる行が明るく表示される**ので、音階に合わないノートを見つけやすくなります。\n\n曲の途中で音階を変えると、明るく表示される行も切り替わります。Custom scale mod を使うと、自分で編集できる音階 Studio Blues が追加されます。\n\n音階を変えたあとは、そのフレーズをもう一度聴いてみましょう。ノートの位置が変わることがあります。"
+      "h": "00b0c4965da2",
+      "t": "**はい。Helio では、選んだ音階に含まれる行が明るく表示される**ので、音階に合わないノートを見つけやすくなります。\n\n曲の途中で音階を変えると、明るく表示される行も切り替わります。Custom scale mod を使うと、自分で編集できる音階 Studio Blues が追加されます。クリップでは、C Phrygian を選んで Apply を押すと Morning Tune が C Ionian から C Phrygian に変わり、別の行の組み合わせが明るく表示されます。Undo を使うと C Ionian に戻ります。この内蔵の変更は、隣にまだある Studio Blues とは別です。\n\n音階を変えたあとは、そのフレーズをもう一度聴いてみましょう。ノートの位置が変わることがあります。"
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -463,6 +463,14 @@
     "hl:helio[3].source": {
       "h": "816df8a68d4a",
       "t": "GitHub, 2025"
+    },
+    "rev:helio:cred[1].text": {
+      "h": "0022098b395c",
+      "t": "Ubuntu 24.04 上の Helio 3.18 の画面をそのまま録画したもので、架空の3トラックMIDIプロジェクト Morning Tune が含まれています。"
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "f27ea9599673",
+      "t": "Morning Tune では、C Phrygian を選ぶと Helio のピアノロールのハイライトされる行が変わります。Apply でダイアログが閉じ、Undo で C Ionian に戻ります。"
     }
   }
 }

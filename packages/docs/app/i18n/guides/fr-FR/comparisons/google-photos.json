@@ -253,8 +253,8 @@
       "t": "Ente Photos sur les métadonnées Google Takeout"
     },
     "alt:google-photos:app:immich.intro": {
-      "h": "d60ed0ab77f1",
-      "t": "La version complète disponible sur immich.app propose **la sauvegarde depuis votre téléphone, la recherche par visage et les albums partagés sur votre propre serveur**. L’édition Agent-Native fonctionne sur un seul ordinateur Linux Intel ou AMD avec Docker et ne propose ni groupes de visages, ni carte, ni recherche par description."
+      "h": "87104ae1922e",
+      "t": "La version complète proposée sur immich.app offre **la sauvegarde depuis le téléphone, la recherche par visage et des albums partagés sur votre propre serveur**. L’édition Agent-Native fonctionne sur un seul ordinateur Linux Intel ou AMD avec Docker et ne propose ni groupes de visages, ni carte, ni recherche par description. Retrouver une photo manuellement passe par la navigation : ouvrez l’album Landscapes, ouvrez une photo, avancez dans l’album, puis revenez à la grille."
     },
     "alt:google-photos:app:immich.slides[0].alt": {
       "h": "1a77d108cf62",
@@ -787,6 +787,10 @@
     "cmp:google-photos:trial.gn[Ente Photos]": {
       "h": "f668a8c46b35",
       "t": "Nous avons chronométré des applications web auto-hébergées sur un ordinateur Linux. La première connexion dans un nouveau navigateur inclut l'attente des aperçus nets. Ente chiffre et déchiffre aussi les photos dans le navigateur."
+    },
+    "alt:google-photos:app:immich.rev.clip.alt": {
+      "h": "eff54c48bc1d",
+      "t": "L’album Landscapes d’Immich avec 13 photos en grille. La première photo, des maisons blanches au-dessus d’une côte verte, s’ouvre en plein écran, puis passe à une vallée au crépuscule et à une lande brumeuse avant de revenir à la grille."
     }
   }
 }

@@ -21,8 +21,8 @@
       "t": "O LibreCAD é parecido com o AutoCAD?"
     },
     "rev:librecad:body": {
-      "h": "9358543af2b6",
-      "t": "**As camadas e os encaixes são familiares, mas os atalhos mudam.** Você ainda pode inserir um ponto relativo ao anterior usando @."
+      "h": "974e29901491",
+      "t": "**Camadas e encaixes parecem familiares, mas os atalhos mudam.** Você ainda pode inserir um ponto relativo ao último com @. Para inspecionar um detalhe, Window Zoom enquadra a ilha da cozinha de 2,410 mm, e Auto Zoom retorna à planta completa."
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -575,6 +575,14 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "A seção no LibreCAD agora mostra 47, com laterais inclinadas onde antes o degrau era reto"
+    },
+    "rev:librecad:slides[2].alt": {
+      "h": "308c89b95d4c",
+      "t": "Planta baixa do LibreCAD de um estúdio inventado. Window Zoom enquadra a ilha da cozinha, mostrando sua dimensão 2410, e então Auto Zoom retorna à planta completa."
+    },
+    "rev:librecad:slides[2].clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "Planta baixa do LibreCAD de um estúdio inventado. Window Zoom enquadra a ilha da cozinha, mostrando sua dimensão 2410, e então Auto Zoom retorna à planta completa."
     }
   }
 }
