@@ -25,8 +25,8 @@
       "t": "**Si lanzas clips en Ableton Live, openDAW te resultará familiar.** Al igual que en Session View, puedes iniciar grupos de clips a la vez. Así puedes probar dos líneas de bajo con la misma batería antes de elegir una para el estribillo."
     },
     "rev:opendaw:result": {
-      "h": "953cadb54097",
-      "t": "**Cuando termines la canción, puedes exportar la mezcla como audio.** Guarda también el proyecto de openDAW, porque ahí podrás seguir cambiando las notas y el tempo."
+      "h": "cce083c82b0d",
+      "t": "**Cuando la canción está terminada, puedes exportar la mezcla como audio.** Las ediciones de notas y tempo se quedan dentro del propio proyecto de openDAW."
     },
     "rev:opendaw:snag": {
       "h": "b412c6a6fe60",
@@ -105,8 +105,8 @@
       "t": "Qué puedes llevarte"
     },
     "rev:opendaw:compat.table.takeaway": {
-      "h": "a248f37686bc",
-      "t": "Conserva tu Set de Ableton Live y pasa las partes como MIDI y pistas de audio sincronizadas."
+      "h": "9b2d621af2a8",
+      "t": "**openDAW no puede abrir conjuntos de Ableton Live Sets (.als).** Mueve las partes como MIDI para notas editables y pistas de audio alineadas para sonidos terminados."
     },
     "rev:opendaw:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "Sin un paquete, las dos ediciones guardan copias separadas, así que una canción que empieces en una no aparecerá en la otra."
     },
     "rev:opendaw:story:saving.b[2].t[0]": {
-      "h": "1ad6e6f2d328",
-      "t": "No hemos comprobado si un paquete se abre con sus sonidos en otro Mac, así que guarda también una mezcla de audio terminada."
+      "h": "2cea0379926a",
+      "t": "No hemos comprobado si un paquete se abre con sus sonidos en otro ordenador."
     },
     "rev:opendaw:story:vst-instruments.heading": {
       "h": "f4e97b8afc2d",

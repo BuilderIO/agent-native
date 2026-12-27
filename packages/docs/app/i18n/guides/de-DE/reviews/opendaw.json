@@ -25,8 +25,8 @@
       "t": "**Wenn Sie Clips in Ableton Live starten, wird Ihnen openDAW vertraut vorkommen.** Wie in der Session-Ansicht starten Sie mehrere Clip-Gruppen gleichzeitig. So können Sie zwei Basslinien mit denselben Drums ausprobieren, bevor Sie sich für eine davon im Refrain entscheiden."
     },
     "rev:opendaw:result": {
-      "h": "953cadb54097",
-      "t": "**Wenn der Song fertig ist, können Sie den Mix als Audiodatei exportieren.** Behalten Sie auch das openDAW-Projekt, denn dort können Sie die Noten und das Tempo weiterhin ändern."
+      "h": "cce083c82b0d",
+      "t": "**Wenn der Song fertig ist, können Sie den Mix als Audio exportieren.** Noten- und Tempoänderungen bleiben innerhalb des openDAW-Projekts selbst."
     },
     "rev:opendaw:snag": {
       "h": "b412c6a6fe60",
@@ -105,8 +105,8 @@
       "t": "Was Sie mitnehmen"
     },
     "rev:opendaw:compat.table.takeaway": {
-      "h": "a248f37686bc",
-      "t": "Behalten Sie Ihr Ableton-Live-Set und übertragen Sie Parts als MIDI und synchronisierte Audiospuren."
+      "h": "9b2d621af2a8",
+      "t": "**openDAW kann Ableton Live Sets (.als) nicht öffnen.** Übertragen Sie Teile als MIDI für bearbeitbare Noten und als ausgerichtete Audiospuren für fertige Sounds."
     },
     "rev:opendaw:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "Ohne Projektpaket führen die beiden Editionen getrennte Kopien. Ein Song, den Sie in der einen beginnen, erscheint daher nicht in der anderen."
     },
     "rev:opendaw:story:saving.b[2].t[0]": {
-      "h": "1ad6e6f2d328",
-      "t": "Wir haben nicht geprüft, ob sich ein Paket auf einem anderen Mac samt Sounds öffnen lässt. Speichern Sie daher auch einen fertigen Audiomix."
+      "h": "2cea0379926a",
+      "t": "Wir haben nicht geprüft, ob ein Bundle auf einem anderen Computer mit seinen Sounds geöffnet wird."
     },
     "rev:opendaw:story:vst-instruments.heading": {
       "h": "f4e97b8afc2d",

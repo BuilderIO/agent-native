@@ -109,16 +109,12 @@
       "t": "SolidCraft est un modeleur gratuit et open source avec **un historique des modifications que vous pouvez parcourir** dans un navigateur."
     },
     "alt:solidworks:app:solidcraft.slides[0].alt": {
-      "h": "bc379eb6efb9",
-      "t": "Une plaque grise avec un cylindre en relief et deux trous dans SolidCraft. En faisant glisser la souris, la vue tourne d’environ un tiers de tour autour de la pièce, puis revient à son point de départ."
-    },
-    "alt:solidworks:app:solidcraft.slides[0].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "Une plaque grise avec un cylindre en relief et deux trous dans SolidCraft. En faisant glisser la souris, la vue tourne d’environ un tiers de tour autour de la pièce, puis revient à son point de départ."
-    },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
       "h": "5fece645ebce",
       "t": "Une pièce dans SolidCraft, découpée pour montrer l’intérieur, avec des hachures sur les faces coupées"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].alt": {
+      "h": "bc379eb6efb9",
+      "t": "Une plaque grise avec un cylindre en relief et deux trous dans SolidCraft. En faisant glisser la souris, la vue tourne d’environ un tiers de tour autour de la pièce, puis revient à son point de départ."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "875e54cc893a",
@@ -461,12 +457,12 @@
       "t": "Vue rapprochée du filetage hélicoïdal à l’intérieur de l’alésage dans FreeCAD"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
-      "h": "63fed8b55d21",
-      "t": "Que faut-il vérifier avant d’envoyer un plan à l’atelier ?"
+      "h": "d662a2760e1c",
+      "t": "Que manque-t-il encore à un plan d’atelier FreeCAD ?"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "87841f775c1f",
-      "t": "Le plan FreeCAD a conservé les quatre vues et les six cotes dans le PDF. **Vérifiez les valeurs d’exemple de matériau et de tolérance dans le cartouche** avant l’envoi. Il nous restait à ajouter les indications de perçage et la profondeur de la poche. Sur un support distinct, nous avons vérifié le chevauchement de deux pièces. Le croissant bleu indique l’endroit où elles entreraient en collision dans cette position. Nous n’avons pas testé toute l’amplitude de mouvement."
+      "h": "176e5059e2c5",
+      "t": "**Le modèle de plan de FreeCAD est livré avec des valeurs fictives pour le matériau et les tolérances dans son cartouche.** Notre PDF exporté a conservé les quatre vues et les six cotes, mais il manquait encore les annotations des trous et la profondeur de la poche.\n\nFreeCAD peut aussi mettre en évidence le chevauchement de deux pièces sélectionnées en position fixe, comme le montre le croissant bleu ici. Nous n’avons pas testé la détection de collisions sur toute l’amplitude de mouvement."
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
@@ -791,6 +787,14 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Test impossible pour le moment"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
+      "h": "bc379eb6efb9",
+      "t": "Une plaque grise avec un cylindre en relief et deux trous dans SolidCraft. En faisant glisser la souris, la vue tourne d’environ un tiers de tour autour de la pièce, puis revient à son point de départ."
+    },
+    "alt:solidworks:app:solidcraft.slides[0].caption": {
+      "h": "05c4669b86cc",
+      "t": "Une pièce coupée pour montrer son intérieur."
     }
   }
 }

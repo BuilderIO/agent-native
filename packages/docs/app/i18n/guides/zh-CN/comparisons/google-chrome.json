@@ -141,8 +141,8 @@
       "t": "**Brave 有自己的同步。** 如果你想在手机上看标签页，那里也要装 Brave。一位用户还报告看到更多“你是人类吗”验证。"
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "24924880501c",
-      "t": "Brave 打开 Shields 面板盖在本地 Larkhollow Journal 页面上，显示 Shields 打开，0 个追踪器、广告等被屏蔽"
+      "h": "8d8b2c6a7a82",
+      "t": "Brave 在本地日程页面上方打开了 Shields 面板，显示 Shields 已开启，拦截了 5 个跟踪器、广告等，并展开了高级选项。"
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -284,14 +284,6 @@
       "h": "23a3bd8b5611",
       "t": "NASA/Bill Anders"
     },
-    "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Zen 中虚构的 Harbor Home 页面，标签页在左侧栏。页面往下滚过编号笔记，停顿，再回到顶部。"
-    },
-    "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Zen 中虚构的 Harbor Home 页面，标签页在左侧栏。页面往下滚过编号笔记，停顿，再回到顶部。"
-    },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
       "t": "**Zen 会把标签页放在侧边栏，并为每个项目提供独立工作区。**您可以在工作和生活之间切换，不必在一排小标签页里找来找去，但需要换用常用扩展的 Firefox 版本。"
@@ -317,8 +309,8 @@
       "t": "**没有 Zen 手机应用。** 你可以用同一 Mozilla 账户在手机上用 Firefox。"
     },
     "alt:google-chrome:app:zen.rev.bad[2]": {
-      "h": "89bee1b7cd6e",
-      "t": "**先试你日常的网站。** 有人说交互网站在 Zen 里看起来不对。另一人说它有时吃掉他的内存。"
+      "h": "fe236be93f16",
+      "t": "**在 Zen 中，交互式网站对一位用户来说显示不正确，另一位用户则遇到 Zen 有时占用大量内存的问题。**"
     },
     "alt:google-chrome:app:zen.rev.q[0].text": {
       "h": "ebf48108fc57",

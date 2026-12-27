@@ -157,8 +157,8 @@
       "t": "**Verknüpfte Zeichnungen brauchen die Desktop-App.** Die Web-App lehnte eine DWG-Anlage ab und öffnete ein verknüpftes DXF in einem gesonderten Tab, statt es im Plan zu zeigen."
     },
     "alt:autocad:app:cadcraft.rev.bad[2]": {
-      "h": "90bba9a7b28a",
-      "t": "**Behalten Sie eine Kopie Ihrer Plot-Einstellungen.** CADCraft sagt, es könne Autocads binäre CTB- oder STB-Dateien nicht lesen, die steuern, wie Linien auf Papier aussehen."
+      "h": "5a8bdf22aa2e",
+      "t": "**AutoCAD-Plotstile lassen sich nicht übertragen.** CADCraft kann binäre CTB- oder STB-Dateien nicht lesen, die steuern, wie Linien auf Papier aussehen."
     },
     "alt:autocad:app:cadcraft.rev.q[0].text": {
       "h": "01a433e00a87",
@@ -585,8 +585,8 @@
       "t": "Passt das Teil nach einer neuen Messung noch?"
     },
     "orig:autocad:st:librecad-stretch-dimensions.body": {
-      "h": "41b6fed6cbdd",
-      "t": "**Prüfen Sie sowohl die Kontur als auch den Wert.** Bei unserem ersten Streckenversuch in LibreCAD blieb das alte Maß stehen. Beim nächsten änderte sich 37 zu 47, aber die senkrechten Kanten waren nun schräg. Wählen Sie beim Strecken auch die Punkte aus, die das Maß festlegen."
+      "h": "0241eeea2a4a",
+      "t": "**Das Maß aktualisierte sich, aber das Teil änderte seine Form.** Unser erstes Strecken in LibreCAD ließ das alte Maß stehen.\n\nAls wir die Maßpunkte einbezogen, änderte sich das Maß von 37 auf 47, aber die aufrechten Kanten begannen sich zu neigen."
     },
     "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",

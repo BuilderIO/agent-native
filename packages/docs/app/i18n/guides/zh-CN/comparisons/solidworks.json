@@ -109,16 +109,12 @@
       "t": "SolidCraft 是一款免费开源的建模工具，可在浏览器中查看**可回溯的编辑时间线**。"
     },
     "alt:solidworks:app:solidcraft.slides[0].alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft 中的灰色板件，带有凸起圆柱和两个孔。拖动后，视图绕零件旋转约三分之一圈，再回到起始位置。"
-    },
-    "alt:solidworks:app:solidcraft.slides[0].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft 中的灰色板件，带有凸起圆柱和两个孔。拖动后，视图绕零件旋转约三分之一圈，再回到起始位置。"
-    },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
       "h": "5fece645ebce",
       "t": "SolidCraft 中剖开的零件，可看到内部结构，剖切面带有剖面线"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].alt": {
+      "h": "bc379eb6efb9",
+      "t": "SolidCraft 中的灰色板件，带有凸起圆柱和两个孔。拖动后，视图绕零件旋转约三分之一圈，再回到起始位置。"
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "875e54cc893a",
@@ -461,12 +457,12 @@
       "t": "FreeCAD 中孔内螺旋螺纹的近景"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
-      "h": "63fed8b55d21",
-      "t": "将工程图交给车间前，应该检查什么？"
+      "h": "d662a2760e1c",
+      "t": "FreeCAD 车间图纸还需要什么？"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "87841f775c1f",
-      "t": "我们的 FreeCAD 工程图在 PDF 中保留了全部四个视图和六个尺寸。**发送前请检查标题栏中的示例材料和公差值**。我们的图纸还需要补上孔标注和凹槽深度。在另一个支架上，我们检查了两个零件是否重叠。蓝色弧形标出了它们处于该位置时会发生碰撞的区域。我们没有测试完整的运动范围。"
+      "h": "176e5059e2c5",
+      "t": "**FreeCAD 的图纸模板标题栏里自带占位用的材料和公差数值。** 我们导出的 PDF 保留了全部四个视图和六个尺寸，但仍缺少孔标注和型腔深度。\n\nFreeCAD 还可以高亮显示两个选中零件在固定位置的重叠区域，图中用蓝色月牙形表示。我们没有测试全运动范围内的碰撞检测。"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
@@ -791,6 +787,14 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
+      "h": "bc379eb6efb9",
+      "t": "SolidCraft 中的灰色板件，带有凸起圆柱和两个孔。拖动后，视图绕零件旋转约三分之一圈，再回到起始位置。"
+    },
+    "alt:solidworks:app:solidcraft.slides[0].caption": {
+      "h": "05c4669b86cc",
+      "t": "一个剖开显示内部的零件。"
     }
   }
 }

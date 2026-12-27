@@ -189,8 +189,8 @@
       "t": "**受邀者可以选择时间。**他们可以在 Agent-Native Calendar 中，从你开放预约的时段里选择。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "66238042b524",
-      "t": "**接受付费预约前请先确认。**我们无法确认 Agent-Native Calendar 是否支持收款或向访客提出自定义问题。"
+      "h": "32ac46b937d4",
+      "t": "**收款和自定义问题尚未确认。** 我们无法确认 Agent-Native Calendar 是否可以收款，或向访客提出你自己的问题。"
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",

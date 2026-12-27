@@ -220,10 +220,6 @@
       "h": "3d77cf52fdb3",
       "t": "**Les diapositives de texte simples s’exportaient avec un texte modifiable pour PowerPoint, mais les tableaux et les animations n’ont pas été vérifiés.**"
     },
-    "rev:openslide:story:share-the-deck.b[2].t[0]": {
-      "h": "57ca394b6d31",
-      "t": "Deux utilisateurs ont signalé des animations manquantes, et un autre a eu du mal à modifier les tableaux. Si un client a besoin de ces éléments dans un PPTX, créez la présentation dans PowerPoint."
-    },
     "rev:openslide:qa[0][0]": {
       "h": "f3e9b810e3f7",
       "t": "Peut-on exporter des diapositives PowerPoint modifiables ?"
@@ -443,6 +439,14 @@
     "rev:openslide:note:tables": {
       "h": "612bb79aef77",
       "t": "PowerPoint insère un tableau modifiable. Open Slide n’a pas de bouton pour en ajouter un, mais vous ou un agent de programmation pouvez écrire un tableau dans le code de la diapositive."
+    },
+    "rev:openslide:story:share-the-deck.b[3].t[0]": {
+      "h": "57ca394b6d31",
+      "t": "Deux utilisateurs ont signalé des animations manquantes, et un autre a eu du mal à modifier les tableaux. Si un client a besoin de ces éléments dans un PPTX, créez la présentation dans PowerPoint."
+    },
+    "rev:openslide:story:share-the-deck.b[2].img[0].alt": {
+      "h": "1b6b90bba488",
+      "t": "La présentation exportée par Open Slide, ouverte dans PowerPoint avec sa zone de texte SCIENCE sélectionnée pour modification"
     }
   }
 }

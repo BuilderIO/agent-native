@@ -97,16 +97,16 @@
       "t": "**DeckCraft는 PowerPoint 파일을 열고 저장하며**, PowerPoint 사용자가 익숙한 탭, 미리보기 이미지, 발표자 노트를 그대로 보여줍니다."
     },
     "alt:powerpoint:app:deckcraft.slides[0].alt": {
+      "h": "781b4750a7c8",
+      "t": "DeckCraft NASA 슬라이드에서 선택된 텍스트 상자."
+    },
+    "alt:powerpoint:app:deckcraft.slides[1].alt": {
       "h": "c0a95797c71f",
       "t": "왼쪽 썸네일과 가운데 제목 슬라이드가 있는 여행 슬라이드쇼 DeckCraft."
     },
-    "alt:powerpoint:app:deckcraft.slides[1].alt": {
+    "alt:powerpoint:app:deckcraft.slides[2].alt": {
       "h": "4ffa4094d973",
       "t": "DeckCraft의 NASA 표지 슬라이드."
-    },
-    "alt:powerpoint:app:deckcraft.slides[2].alt": {
-      "h": "781b4750a7c8",
-      "t": "DeckCraft NASA 슬라이드에서 선택된 텍스트 상자."
     },
     "alt:powerpoint:app:deckcraft.slides[3].alt": {
       "h": "f443db4604c4",

@@ -217,8 +217,8 @@
       "t": "Un bloc rose vif dans MaterialCraft est-il mon erreur ?"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].a": {
-      "h": "13cd5daccb81",
-      "t": "**Non, il signifie que le bloc a échoué.** Certains bruits atteignent une limite intégrée. Un utilisateur a signalé que Dirt 4 fonctionnait à 512 pixels et échouait à 1024. Essayez une taille plus petite ou un autre bruit."
+      "h": "a60def8ce0fe",
+      "t": "**Non, cela signifie que le bloc a atteint une limite intégrée.** Un utilisateur a rapporté que Dirt 4 fonctionnait à 512 pixels et échouait à 1024, donc réduire la taille ou changer de bruit peut éviter l’erreur."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].sources[0]": {
       "h": "d788b854fea3",

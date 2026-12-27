@@ -381,8 +381,8 @@
       "t": "日付と画像はどうなりますか？"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.body": {
-      "h": "bc6021549218",
-      "t": "**カレンダーを移す前に、締め切りを確認してください。**米国太平洋時間では、AppFlowyは3月4日のローン返済日を3月3日と読み込み、書き出した後もその日付のままでした。\n\n**画像ファイルは残しておきましょう。**Markdownページの横に保存した画像は、「Loading image…」の表示のままでした。画像のフルパスを指定すると表示されました。"
+      "h": "c30cb46c5e57",
+      "t": "**AppFlowy は、米国太平洋時間で 3 月 4 日のローンを 3 月 3 日と読み取り、その日付を書き出しでも保持しました。**\n\n**Markdown ページの横にある画像は、完全なファイル パスが指定されるまで “Loading image…” のままになりました。**"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",

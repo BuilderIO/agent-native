@@ -381,8 +381,8 @@
       "t": "Was passiert mit Datumsangaben und Bildern?"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.body": {
-      "h": "bc6021549218",
-      "t": "**Prüfen Sie eine Frist, bevor Sie Ihren Kalender verschieben.** In der US-Pazifik-Zeitzone zeigte AppFlowy ein Darlehen mit Fälligkeit am 4. März als am 3. März fällig an. Dieses Datum blieb auch beim Export erhalten.\n\n**Behalten Sie die Bilddateien.** Bilder, die neben Markdown-Seiten gespeichert waren, blieben bei „Loading image…“, bis wir ihre vollständigen Pfade angegeben hatten."
+      "h": "c30cb46c5e57",
+      "t": "**AppFlowy las ein Darlehen vom 4. März als 3. März in der Zeitzone US Pacific und behielt dieses Datum beim Export.**\n\n**Bilder neben Markdown-Seiten blieben auf „Loading image…“ stehen, bis vollständige Dateipfade angegeben wurden.**"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",

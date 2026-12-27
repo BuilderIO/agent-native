@@ -29,8 +29,8 @@
       "t": "Se você usa o InDesign, **os quadros de texto e os estilos de parágrafo parecerão familiares**. Desenhe um quadro para cada coluna e aplique um estilo para manter o texto consistente em toda a página dupla."
     },
     "rev:designcraft:result": {
-      "h": "db74585c6fb1",
-      "t": "Vincule os quadros e uma edição tardia pode fluir para a próxima coluna. Você também pode mover uma imagem pela página e ver o texto se ajustar ao redor dela."
+      "h": "1e8e2ea27b8c",
+      "t": "Vincule os quadros e uma edição tardia flui direto para a próxima coluna na página dupla."
     },
     "rev:designcraft:snag": {
       "h": "7bf8a991be11",
@@ -85,8 +85,8 @@
       "t": "**Gradientes azuis podem apresentar faixas em PDF/X-1a.** Um usuário relatou faixas cinzas ou marrons em gradientes azuis exportados para PDF/X-1a."
     },
     "rev:designcraft:win.alt": {
-      "h": "5438e662bd48",
-      "t": "Uma página de revista chamada Ripe at last no DesignCraft, com uma pintura de natureza-morta e colunas de texto ao redor"
+      "h": "628393c9275c",
+      "t": "Uma página dupla de revista com duas páginas chamada Notes on the Grid no DesignCraft, com colunas de texto vinculadas, uma citação em destaque e as configurações de Text Frame à direita"
     },
     "rev:designcraft:slides[0].alt": {
       "h": "7107a9ec2b5b",

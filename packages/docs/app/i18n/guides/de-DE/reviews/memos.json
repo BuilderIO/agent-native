@@ -81,8 +81,8 @@
       "t": "**Wählen Sie einen Server, dem Sie vertrauen.** Sein Betreiber kann auch als privat markierte Notizen lesen. Wenn Sie den Server selbst betreiben, müssen Sie Updates und Backups verwalten."
     },
     "rev:memos:v.bad[2]": {
-      "h": "946deb57979b",
-      "t": "**Behalten Sie Apple Notes vorerst.** Auf der Importseite von Memos haben wir keine Möglichkeit gefunden, Notizen zu übernehmen. Probieren Sie Memos erst mit neuen Notizen aus, bevor Sie Ihr Archiv umziehen."
+      "h": "e2ba5e96b6cc",
+      "t": "**Kein Zugang für Apple Notes-Archive.** Die Importseite von Memos erwartet das eigene ZIP-Backup und lehnte unsere Apple Notes-Markdown-Dateien ab."
     },
     "rev:memos:perf": {
       "h": "7fbe86993c7d",
@@ -125,8 +125,8 @@
       "t": "Was Sie übernehmen"
     },
     "rev:memos:compat.table.takeaway": {
-      "h": "75633ba39c0a",
-      "t": "**Beginnen Sie mit neuen Notizen.** Lassen Sie Ihr Apple-Notes-Archiv, wo es ist."
+      "h": "37361dcebee2",
+      "t": "**Apple Notes-Archive bleiben in Apple Notes.** Memos übernimmt das eigene ZIP-Backup."
     },
     "rev:memos:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -201,12 +201,12 @@
       "t": "**Sichern Sie die Datenbank und Anhänge, bevor Sie ein Update installieren.** Bei einem normalen Export fehlen Konten und Einstellungen."
     },
     "rev:memos:story:look-after-memos.b[2].t[0]": {
-      "h": "ba2ae9381902",
-      "t": "Lesen Sie die Upgrade-Anleitung, bevor Sie eine Version überspringen. Ein Nutzer konnte Memos nicht mehr öffnen, nachdem er eine erforderliche Version ausgelassen hatte."
+      "h": "8ad4993f8605",
+      "t": "Ein Nutzer konnte Memos nicht öffnen, nachdem er eine erforderliche Version übersprungen hatte."
     },
     "rev:memos:story:look-after-memos.b[3].t[0]": {
-      "h": "cd45be2c59a9",
-      "t": "Die Agent-Native-Version erspart Ihnen die Einrichtung, aber Ihre Notizen bleiben auf einem Mac. Wenn Sie sie exportieren, prüfen Sie, ob die Datei tatsächlich angekommen ist."
+      "h": "49c1077798a8",
+      "t": "Die Agent-Native-Version vermeidet die Einrichtung, aber Ihre Notizen bleiben auf einem einzigen Mac. Ein Export kann ausbleiben."
     },
     "rev:memos:story:share-a-list.heading": {
       "h": "894d1120b76a",
@@ -215,14 +215,6 @@
     "rev:memos:story:share-a-list.b[0].t[0]": {
       "h": "f123df76aea9",
       "t": "**Führen Sie eine gemeinsame Packliste in Apple Notes.** Für Ihre eigenen Besorgungen reicht Memos aus, aber eine Familie muss sehen können, was jemand anderes bereits eingepackt hat."
-    },
-    "rev:memos:story:share-a-list.b[1].img[0].alt": {
-      "h": "cb6c18b819ae",
-      "t": "Apple Notes auf einem Mac mit einer Checkliste, in der zwei Punkte abgehakt sind, über einem Leuchtturmfoto"
-    },
-    "rev:memos:story:share-a-list.b[2].t[0]": {
-      "h": "ca8922e6de56",
-      "t": "Ein Memos-Nutzer sagte, dass die Personen, mit denen er eine Checkliste geteilt hatte, die Punkte nicht abhaken konnten. Ein Link ist besser, wenn Ihre Familie die Liste nur lesen muss. Sie können festlegen, dass er nach einem Tag, einer Woche oder einem Monat abläuft."
     },
     "rev:memos:qa[0][0]": {
       "h": "e5003c81a339",
@@ -265,8 +257,8 @@
       "t": "Laufen Updates für Memos reibungslos?"
     },
     "rev:memos:qa[3][1]": {
-      "h": "792565db5282",
-      "t": "**Lesen Sie zuerst die Upgrade-Anleitung.** Eine Person konnte Memos nicht mehr öffnen, nachdem sie eine erforderliche Version übersprungen hatte.\n\nSichern Sie die Datenbank und Anhänge, bevor Sie ein Update installieren. Beim Export allein fehlen Konten und Einstellungen."
+      "h": "f946a6ef8ab9",
+      "t": "**Wer eine erforderliche Version übersprang, konnte Memos nicht mehr öffnen.**\n\nSichern Sie Datenbank und Anhänge, bevor Sie aktualisieren. Der Export allein lässt Konten und Einstellungen aus."
     },
     "rev:memos:qa[3][2]": {
       "h": "e9f3f4d9597e",
@@ -543,6 +535,10 @@
     "hl:memos[4].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:memos:story:share-a-list.b[1].t[0]": {
+      "h": "ca8922e6de56",
+      "t": "Ein Memos-Nutzer sagte, dass die Personen, mit denen er eine Checkliste geteilt hatte, die Punkte nicht abhaken konnten. Ein Link ist besser, wenn Ihre Familie die Liste nur lesen muss. Sie können festlegen, dass er nach einem Tag, einer Woche oder einem Monat abläuft."
     }
   }
 }

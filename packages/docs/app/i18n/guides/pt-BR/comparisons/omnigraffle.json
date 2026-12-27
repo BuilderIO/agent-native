@@ -105,8 +105,8 @@
       "t": "O OmniGraffle funciona no meu Mac mais antigo?"
     },
     "alt:omnigraffle:orig.rev.qa[1].a": {
-      "h": "93623f87199a",
-      "t": "Você precisa do macOS 14 ou posterior em um Mac, ou da versão 16 ou posterior em um iPhone ou iPad. Experimente a avaliação gratuita de 14 dias antes de pagar."
+      "h": "95c7be72c54e",
+      "t": "Você precisa do macOS 14 ou mais recente em um Mac, ou da versão 16 ou mais recente em um iPhone ou iPad. A Omni Group oferece um período de teste gratuito de 14 dias."
     },
     "alt:omnigraffle:orig.rev.qa[1].sources[0]": {
       "h": "0f2947f6762e",
@@ -137,12 +137,12 @@
       "t": "O Excalidraw é um quadro branco gratuito para desenhar com colegas. Eles podem **participar pelo navegador sem criar uma conta**."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Um plano de lançamento no Excalidraw. A caixa Build é arrastada para a direita e de volta, e as setas continuam conectadas."
+      "h": "b73d1aee06a2",
+      "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Um plano de lançamento no Excalidraw. A caixa Build é arrastada para a direita e de volta, e as setas continuam conectadas."
+      "h": "b73d1aee06a2",
+      "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",
@@ -697,8 +697,8 @@
       "t": "Qual deles abre arquivos do Visio?"
     },
     "cmp:omnigraffle:qa[4][1]": {
-      "h": "79e6af68cffb",
-      "t": "**Apenas o OmniGraffle, com a versão Pro.** Confira o texto e as formas depois de importar um arquivo."
+      "h": "f5f38ce681f0",
+      "t": "**Somente o OmniGraffle, com o Pro.** A Omni Group lista a importação de Visio como um recurso Pro; não testamos um arquivo Visio aqui."
     },
     "cmp:omnigraffle:qa[4][2]": {
       "h": "8b2748fcd748",

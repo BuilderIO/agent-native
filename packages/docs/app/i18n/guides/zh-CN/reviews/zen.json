@@ -93,12 +93,8 @@
       "t": "**内存占用和网站显示异常让一些用户不太满意。** 一位用户反映内存占用较高。另一位用户因为互动网站显示不正确而改回使用 Arc。\n\n正式切换前，可以先用 Zen 浏览平常一天会打开的标签页。"
     },
     "rev:zen:slides[0].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Zen 中的虚构 Harbor Home 页面，左侧是标签页侧边栏。页面向下滚动，经过编号笔记后停顿，再回到顶部。"
-    },
-    "rev:zen:slides[0].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Zen 中的虚构 Harbor Home 页面，左侧是标签页侧边栏。页面向下滚动，经过编号笔记后停顿，再回到顶部。"
+      "h": "a5115b13e8f0",
+      "t": "Zen 里两页并排，一页是整个地球的照片，一页是地月上方的地球，标签页在左侧栏"
     },
     "rev:zen:perf": {
       "h": "a56643c261a0",
@@ -544,14 +540,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:reviews/zen:Arc:Development.s": {
-      "h": "2f877c021dc4",
-      "t": "Arc 于 2026 年 12 月 22 日停止在 Mac 和 Windows 上运行。"
-    },
-    "gr:reviews/zen:Arc:Development.st": {
-      "h": "4bc7f76d36ad",
-      "t": "已不再提供"
-    },
     "gr:reviews/zen:Arc:Features.s": {
       "h": "2f877c021dc4",
       "t": "Arc 于 2026 年 12 月 22 日停止在 Mac 和 Windows 上运行。"
@@ -623,6 +611,18 @@
     "hl:zen[4].source": {
       "h": "54a0ad7979dc",
       "t": "Flathub，2026"
+    },
+    "rev:zen:win.alt": {
+      "h": "a5115b13e8f0",
+      "t": "Zen 里两页并排，一页是整个地球的照片，一页是地月上方的地球，标签页在左侧栏"
+    },
+    "rev:zen:slides[0].credit[0]": {
+      "h": "0ab9772f2aab",
+      "t": "NASA/Apollo 17 crew"
+    },
+    "rev:zen:slides[0].credit[1]": {
+      "h": "23a3bd8b5611",
+      "t": "NASA/Bill Anders"
     }
   }
 }

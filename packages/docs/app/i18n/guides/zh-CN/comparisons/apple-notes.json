@@ -65,8 +65,8 @@
       "t": "能试别的 app 还能回来吗？"
     },
     "alt:apple-notes:orig.rev.qa[0].a": {
-      "h": "4cc563b83bad",
-      "t": "**试用其他应用时，请保留原始笔记。** Mac 版 Apple Notes 可以导入包含子文件夹的 Markdown 文件夹，删除副本前请确认所有内容都已导入。"
+      "h": "ccba376d2f5e",
+      "t": "**可以：导入文件夹时，其子文件夹也会一并带回。** Mac 上的 Apple 备忘录会导入包含子文件夹的 Markdown 文件文件夹，因此你尝试其他应用时原文件仍安然无恙。"
     },
     "alt:apple-notes:orig.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -109,8 +109,8 @@
       "t": "能把 Apple Notes 带进 AFFiNE 吗？"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "828a8eabd8cb",
-      "t": "**请将原始笔记保留在 Apple Notes 中。** 您可以在 Mac 上逐条将笔记保存为 Markdown，但我们测试的笔记没有一条能完整地双向转换。\n\n有一次，AFFiNE 根本没有创建文档。迁移更多笔记之前，请先试几条。"
+      "h": "f5189992bf28",
+      "t": "**我们的笔记没有能双向完整通过的。** 在 Mac 上，你可以逐条把笔记另存为 Markdown。\n\n在一种情况下，AFFiNE 没有创建任何文档。"
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -265,8 +265,8 @@
       "t": "能把 Apple Notes 带走吗？"
     },
     "alt:apple-notes:compat.body": {
-      "h": "fe2038677666",
-      "t": "**原件留在 Apple Notes。** 搬其余前，先对比一两份副本的文本、清单和图片。"
+      "h": "da89ac314d3c",
+      "t": "**我们迁移的副本丢失了文本、列表或图片。** Apple 备忘录中的原文件保持不变。"
     },
     "alt:apple-notes:compat.evidence": {
       "h": "5153565476aa",

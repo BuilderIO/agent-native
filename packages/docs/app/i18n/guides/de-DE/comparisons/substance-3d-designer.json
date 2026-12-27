@@ -217,8 +217,8 @@
       "t": "Ist ein hellrosa Block in MaterialCraft mein Fehler?"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].a": {
-      "h": "13cd5daccb81",
-      "t": "**Nein, es bedeutet, der Block ist gescheitert.** Manche Rauschen stoßen an eine eingebaute Grenze. Ein Nutzer berichtete, Dirt 4 habe bei 512 Pixeln funktioniert und bei 1024 gescheitert. Versuchen Sie eine kleinere Größe oder ein anderes Rauschen."
+      "h": "a60def8ce0fe",
+      "t": "**Nein, es bedeutet, der Block hat ein eingebautes Limit erreicht.** Ein Nutzer berichtete, Dirt 4 habe mit 512 Pixeln funktioniert und mit 1024 sei es fehlgeschlagen, sodass eine kleinere Größe oder andere Noises den Fehler vermeiden können."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].sources[0]": {
       "h": "d788b854fea3",

@@ -105,8 +105,8 @@
       "t": "OmniGraffle 能在我的舊款 Mac 上執行嗎？"
     },
     "alt:omnigraffle:orig.rev.qa[1].a": {
-      "h": "93623f87199a",
-      "t": "你需要在 Mac 上使用 macOS 14 或更新版本，或在 iPhone、iPad 上使用 16 或更新版本。付費前可以先試用 14 天。"
+      "h": "95c7be72c54e",
+      "t": "你需要 Mac 上 macOS 14 或更新版本，或 iPhone 或 iPad 上版本 16 或更新版本。Omni Group 提供 14 天免費試用。"
     },
     "alt:omnigraffle:orig.rev.qa[1].sources[0]": {
       "h": "0f2947f6762e",
@@ -137,12 +137,12 @@
       "t": "Excalidraw 是一款免費的線上白板，方便您與同事一起草擬想法。他們可以**直接在瀏覽器加入，無須建立帳號**。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 中的上市計畫。將 Build 方框往右拖動再移回原位，連接的箭頭仍會附著在方框上。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 中的上市計畫。將 Build 方框往右拖動再移回原位，連接的箭頭仍會附著在方框上。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",
@@ -697,8 +697,8 @@
       "t": "哪一款可以開啟 Visio 檔案？"
     },
     "cmp:omnigraffle:qa[4][1]": {
-      "h": "79e6af68cffb",
-      "t": "**只有 OmniGraffle Pro 可以。**匯入檔案後，請檢查文字和圖形。"
+      "h": "f5f38ce681f0",
+      "t": "**僅限 OmniGraffle，且需要 Pro。** Omni Group 將 Visio 匯入列為 Pro 功能；我們尚未在此測試 Visio 檔案。"
     },
     "cmp:omnigraffle:qa[4][2]": {
       "h": "8b2748fcd748",

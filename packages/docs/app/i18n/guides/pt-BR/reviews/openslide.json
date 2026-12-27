@@ -220,10 +220,6 @@
       "h": "3d77cf52fdb3",
       "t": "**Slides de texto simples exportaram com texto editável para o PowerPoint, mas tabelas e animações não foram verificadas.**"
     },
-    "rev:openslide:story:share-the-deck.b[2].t[0]": {
-      "h": "57ca394b6d31",
-      "t": "Dois usuários relataram animações ausentes e outro teve dificuldade para editar tabelas. Se um cliente precisar desses elementos em um PPTX, crie a apresentação no PowerPoint."
-    },
     "rev:openslide:qa[0][0]": {
       "h": "f3e9b810e3f7",
       "t": "Posso exportar slides editáveis do PowerPoint?"
@@ -443,6 +439,14 @@
     "rev:openslide:note:tables": {
       "h": "612bb79aef77",
       "t": "O PowerPoint insere uma tabela editável. O Open Slide não tem um botão para adicioná-la, mas você ou um agente de programação pode escrever uma tabela no código do slide."
+    },
+    "rev:openslide:story:share-the-deck.b[3].t[0]": {
+      "h": "57ca394b6d31",
+      "t": "Dois usuários relataram animações ausentes e outro teve dificuldade para editar tabelas. Se um cliente precisar desses elementos em um PPTX, crie a apresentação no PowerPoint."
+    },
+    "rev:openslide:story:share-the-deck.b[2].img[0].alt": {
+      "h": "1b6b90bba488",
+      "t": "A apresentação exportada pelo Open Slide, aberta no PowerPoint com sua caixa de texto SCIENCE selecionada para edição"
     }
   }
 }

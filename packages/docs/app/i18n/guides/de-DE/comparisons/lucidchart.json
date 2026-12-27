@@ -117,12 +117,12 @@
       "t": "Excalidraw ist ein kostenloses Whiteboard im Browser, mit dem Sie **gemeinsam einen Prozess skizzieren** können."
     },
     "alt:lucidchart:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Ein Einführungsplan in Excalidraw. Das Feld „Build“ wird nach rechts und zurück gezogen, die Pfeile bleiben dabei verbunden."
+      "h": "b73d1aee06a2",
+      "t": "Ein Zugriffs-Flussdiagramm mit geteiltem Link in Excalidraw. Die Raute „Has access?“ wird nach unten gezogen, alle drei verbundenen Pfeile folgen, dann wird alles auf den Anfang zurückgesetzt."
     },
     "alt:lucidchart:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Ein Einführungsplan in Excalidraw. Das Feld „Build“ wird nach rechts und zurück gezogen, die Pfeile bleiben dabei verbunden."
+      "h": "b73d1aee06a2",
+      "t": "Ein Zugriffs-Flussdiagramm mit geteiltem Link in Excalidraw. Die Raute „Has access?“ wird nach unten gezogen, alle drei verbundenen Pfeile folgen, dann wird alles auf den Anfang zurückgesetzt."
     },
     "alt:lucidchart:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -461,8 +461,8 @@
       "t": "draw.io bietet **kostenlose Vorlagen und Formenbibliotheken** für standardisierte Diagramme. Probieren Sie eine VSDX-Kopie aus, wenn Sie Ihre Arbeit aus Lucidchart übernehmen."
     },
     "alt:lucidchart:app:drawio.rev.intro": {
-      "h": "7a4f955f77ac",
-      "t": "**Verwenden Sie VSDX statt des älteren VDX-Formats.** Prüfen Sie nach dem Import die Satzzeichen."
+      "h": "b6f6f521de3c",
+      "t": "**Verwende VSDX statt des älteren VDX-Formats.**"
     },
     "alt:lucidchart:app:drawio.rev.good[0]": {
       "h": "97040ce879ae",
@@ -481,8 +481,8 @@
       "t": "**Die gemeinsame Bearbeitung in Echtzeit hängt vom Speicherort ab.** Die Entwickler von draw.io sagen, dass mehrere Personen auf bestimmten Plattformen gleichzeitig in Echtzeit bearbeiten können. Mit der Open-Source-Version auf GitHub ist das nicht möglich."
     },
     "alt:lucidchart:app:drawio.rev.bad[1]": {
-      "h": "4b2db64da29a",
-      "t": "**draw.io kann Lucidchart-JSON importieren, aber diese Datei ist oft schwer zu bekommen.** Die Entwickler empfehlen, das Diagramm mit Tastenkombinationen zu kopieren und einzufügen. Prüfen Sie anschließend die Verbindungslinien."
+      "h": "4de34f24d8ee",
+      "t": "**draw.io kann Lucidchart JSON importieren, aber diese Datei ist schwer zu bekommen.** Die Hersteller empfehlen, das Diagramm mit Tastaturkürzeln zu kopieren und einzufügen."
     },
     "alt:lucidchart:app:drawio.rev.bad[2]": {
       "h": "dc9f2646aae4",
@@ -545,8 +545,8 @@
       "t": "Lucidchart zu Mermaid"
     },
     "alt:lucidchart:compat.table.takeaway": {
-      "h": "86ff03c54a5b",
-      "t": "Behalten Sie das Original und prüfen Sie alles, was Sie übertragen. Die Entwickler von draw.io empfehlen, das Diagramm zu kopieren und einzufügen."
+      "h": "1851b0a1cd85",
+      "t": "Die Hersteller von draw.io empfehlen, das Diagramm mit Tastaturkürzeln zu kopieren und einzufügen."
     },
     "alt:lucidchart:compat.table.caption": {
       "h": "4de16aa5f4dc",
@@ -665,8 +665,8 @@
       "t": "**Visio-Export steht auf bezahlten Plänen.** Lucidchart bietet ihn auf bezahlten Plänen an, und in draw.io erfordert er die Atlassian-Edition."
     },
     "cmp:lucidchart:takeaway": {
-      "h": "9308646866c9",
-      "t": "Wechseln Sie zu Excalidraw, wenn Ihre Diagramme aus Gesprächen entstehen und Ihnen Geschwindigkeit wichtiger ist als ein ausgefeiltes Erscheinungsbild.\n\nWechseln Sie zum Mermaid Live Editor, wenn Ihre Diagramme in Dokumente oder Code gehören und häufig geändert werden.\n\nWechseln Sie zu drawDB, wenn Sie hauptsächlich Datenbanken entwerfen.\n\nWählen Sie draw.io für standardisierte Diagramme auf Vorlagenbasis. Prüfen Sie importierte Beschriftungen, bevor Sie sie teilen.\n\n**Bleiben Sie bei Lucidchart, wenn Ihr Team eine gemeinsame Bibliothek standardisierter Diagramme nutzt**, die Cloud- und Geschäftssymbole benötigt oder Visio-Dateien austauscht. Für den Visio-Export ist ein kostenpflichtiger Tarif erforderlich.\n\nBehalten Sie die Originale, wenn Sie sie nicht neu erstellen können."
+      "h": "9eb377f3a9cf",
+      "t": "Wechsle zu Excalidraw, wenn deine Diagramme als Gespräche beginnen und Tempo wichtiger ist als Feinschliff.\n\nWechsle zum Mermaid Live Editor, wenn deine Diagramme in Dokumente oder Code gehören und sich oft ändern.\n\nWechsle zu drawDB, wenn du hauptsächlich Datenbanken entwirfst.\n\nWähle draw.io für formale Diagramme aus Vorlagen.\n\n**Bleib bei Lucidchart, wenn dein Team eine Bibliothek formaler Diagramme teilt**, die Cloud- und Business-Symbole braucht oder Visio-Dateien austauscht. Der Visio-Export erfordert einen kostenpflichtigen Plan.\n\nBehalte die Originale, wenn du sie nicht neu aufbauen kannst."
     },
     "cmp:lucidchart:method": {
       "h": "d1eb98808e65",
@@ -913,8 +913,8 @@
       "t": "Kann ich meine Lucidchart-Dateien in einer kostenlosen App öffnen?"
     },
     "cmp:lucidchart:qa[2][1]": {
-      "h": "ffb3574235d9",
-      "t": "**draw.io kann Lucidchart-JSON importieren, aber diese Datei ist möglicherweise schwer zu bekommen.** Die Entwickler empfehlen, das Diagramm mit Tastenkombinationen zu kopieren und einzufügen. Prüfen Sie anschließend die Verbindungslinien. Laut Lucid kann ein mit Lucidchart verbundener KI-Assistent ein Diagramm in Mermaid-Text umwandeln, den Sie in Mermaid Live Editor oder Excalidraw einfügen können. Wir haben weder das Einfügen in draw.io noch die Umwandlung von Diagrammen in Mermaid getestet. Speichern Sie fertige Diagramme andernfalls als PDF oder SVG und zeichnen Sie die Diagramme neu, die Sie weiterhin ändern. Lucidchart exportiert SQL ohne Beziehungen, und drawDB liest SQL, aber wir haben die Übertragung nicht überprüft."
+      "h": "6b64e05a4eb9",
+      "t": "**draw.io kann Lucidchart JSON importieren, aber diese Datei ist schwer zu bekommen.** Die Hersteller empfehlen, das Diagramm mit Tastaturkürzeln zu kopieren und einzufügen. Lucid sagt, ein mit Lucidchart verbundener KI-Assistent kann ein Diagramm in Mermaid-Text umwandeln, den du in den Mermaid Live Editor oder Excalidraw einfügen könntest. Wir haben das Kopieren nach draw.io oder das Umwandeln von Diagrammen in Mermaid nicht getestet. Speichere fertige Diagramme andernfalls als PDF oder SVG und zeichne diejenigen neu, die du noch änderst. Lucidchart exportiert SQL ohne Beziehungen und drawDB liest SQL, aber wir haben die Übertragung nicht überprüft."
     },
     "cmp:lucidchart:qa[2][2]": {
       "h": "22a19c726843",

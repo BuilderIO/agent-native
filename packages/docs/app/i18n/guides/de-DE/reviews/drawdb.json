@@ -229,8 +229,8 @@
       "t": "**SQL-Importe können Ansichten ohne Warnung entfernen.** Die Tabellen können durchkommen, während die Ansicht, eine gespeicherte Abfrage, fehlt (wie bei unserer PostgreSQL-Datei; ein SQLite-Nutzer berichtete dasselbe Problem)."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
-      "h": "71411677e724",
-      "t": "Eine Person berichtete von MySQL-Fehlern, nachdem sie mit einer DBML-Datei begonnen hatte. Testen Sie das SQL in einer leeren Datenbank und prüfen Sie Spaltentypen, Standardwerte und Indizes, bevor Sie es mit Live-Daten verwenden."
+      "h": "dec27a92c91f",
+      "t": "Eine Person berichtete von MySQL-Fehlern, nachdem sie mit einer DBML-Datei begonnen hatte. Wenn Sie das SQL zuerst auf einer leeren Datenbank testen, werden sie sichtbar, ohne Live-Daten anzurühren."
     },
     "rev:drawdb:story:sql.credit[0]": {
       "h": "ff360e203514",

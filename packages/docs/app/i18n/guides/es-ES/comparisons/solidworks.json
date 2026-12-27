@@ -109,16 +109,12 @@
       "t": "SolidCraft es un modelador gratuito y de código abierto con **un historial de cambios que puedes consultar** en un navegador."
     },
     "alt:solidworks:app:solidcraft.slides[0].alt": {
-      "h": "bc379eb6efb9",
-      "t": "Una placa gris con un cilindro elevado y dos agujeros en SolidCraft. Al arrastrar, la vista gira aproximadamente un tercio de vuelta alrededor de la pieza y luego vuelve a su posición inicial."
-    },
-    "alt:solidworks:app:solidcraft.slides[0].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "Una placa gris con un cilindro elevado y dos agujeros en SolidCraft. Al arrastrar, la vista gira aproximadamente un tercio de vuelta alrededor de la pieza y luego vuelve a su posición inicial."
-    },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
       "h": "5fece645ebce",
       "t": "Una pieza de SolidCraft seccionada para mostrar el interior, con las caras de corte rayadas"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].alt": {
+      "h": "bc379eb6efb9",
+      "t": "Una placa gris con un cilindro elevado y dos agujeros en SolidCraft. Al arrastrar, la vista gira aproximadamente un tercio de vuelta alrededor de la pieza y luego vuelve a su posición inicial."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "875e54cc893a",
@@ -461,12 +457,12 @@
       "t": "Vista cercana de la rosca helicoidal dentro del orificio en FreeCAD"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
-      "h": "63fed8b55d21",
-      "t": "¿Qué debes comprobar antes de enviar un plano al taller?"
+      "h": "d662a2760e1c",
+      "t": "¿Qué necesita todavía un plano de fabricación de FreeCAD?"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "87841f775c1f",
-      "t": "El plano de FreeCAD conservó las cuatro vistas y las seis cotas en el PDF. **Comprueba los valores de ejemplo del material y las tolerancias en el cajetín** antes de enviarlo. Al nuestro todavía le faltaban las indicaciones de los agujeros y la profundidad del rebaje. En otro soporte, comprobamos si dos piezas se solapaban. La media luna azul muestra dónde chocarían en esa posición. No probamos todo el rango de movimiento."
+      "h": "176e5059e2c5",
+      "t": "**La plantilla de dibujo de FreeCAD incluye valores provisionales de material y tolerancias en el cajetín.** Nuestro PDF exportado conservó las cuatro vistas y las seis cotas, pero todavía necesitaba las indicaciones de los agujeros y la profundidad del rebaje.\n\nFreeCAD también puede resaltar dónde se solapan dos piezas seleccionadas en una posición fija, como muestra aquí la media luna azul. No probamos la detección de colisiones en todo un rango de movimiento."
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
@@ -791,6 +787,14 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
+      "h": "bc379eb6efb9",
+      "t": "Una placa gris con un cilindro elevado y dos agujeros en SolidCraft. Al arrastrar, la vista gira aproximadamente un tercio de vuelta alrededor de la pieza y luego vuelve a su posición inicial."
+    },
+    "alt:solidworks:app:solidcraft.slides[0].caption": {
+      "h": "05c4669b86cc",
+      "t": "Una pieza cortada para mostrar su interior."
     }
   }
 }

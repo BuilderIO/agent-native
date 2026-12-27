@@ -213,16 +213,12 @@
       "t": "Wie sieht die Oberfläche an einer Ecke aus?"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3df4f1f48621",
-      "t": "**In der 3D-Vorschau lässt sich der Glanz an einer Kante leicht beurteilen.** Beobachten Sie, wie das Licht die Ecken einfängt, während sich der Würfel dreht, und vergleichen Sie dann die Oberfläche mit der flachen Ansicht."
+      "h": "3bacc7aaf39d",
+      "t": "**Die 3D-Vorschau macht es leicht, den Glanz entlang einer Kante zu beurteilen.** Während sich der Würfel dreht, wandern Highlights über die Ecken und zeigen, wie glänzend die Oberfläche ist."
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
       "h": "c22e2bbeeb19",
       "t": "Die flache Ansicht erleichtert es, Wiederholungen beim Kacheln zu erkennen, während die 3D-Vorschau ihr eigenes Licht verwendet statt des Lichts deiner finalen Szene."
-    },
-    "rev:materialcraft:story:check-the-finish.clip.alt": {
-      "h": "73148ce02f05",
-      "t": "Der integrierte Atomic-Node-Graph in MaterialCraft mit geöffneter 3D Rounded cube- und 2D-Vorschau. Ziehen in der 3D-Ansicht dreht den schattierten Würfel. Ziehen Sie anschließend zurück, kehrt er zum Ausgangswinkel zurück."
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",

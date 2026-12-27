@@ -29,8 +29,8 @@
       "t": "**Seus grupos de abas podem ficar bem parecidos no Brave.** Assim como no Chrome, você pode nomear um grupo, mover suas abas para uma barra lateral ou colocar duas páginas lado a lado."
     },
     "rev:brave:result": {
-      "h": "d9b705a72b16",
-      "t": "O Brave informa que você pode instalar extensões da Chrome Web Store. Experimente as que você usa antes de transferir toda a sua configuração."
+      "h": "5a26d8657cfa",
+      "t": "O Brave diz que você pode instalar extensões da Chrome Web Store."
     },
     "rev:brave:snag": {
       "h": "2297df2ec097",
@@ -85,8 +85,8 @@
       "t": "**Alguns sites pedem verificações extras.** Uma pessoa diz que sites que antes abriam direto agora pedem que ela prove que é humana."
     },
     "rev:brave:v.bad[2]": {
-      "h": "0e63101752b2",
-      "t": "**Sua Conta do Google não vai sincronizar os dois navegadores.** Antes de definir o Brave como navegador principal, confirme que consegue entrar nos sites de trabalho."
+      "h": "2f36037dbd38",
+      "t": "**Sua Conta do Google não manterá os dois navegadores sincronizados.** Senhas e abas não são transferidas por meio dela."
     },
     "rev:brave:v.bad[3]": {
       "h": "c0305b399838",
@@ -225,8 +225,8 @@
       "t": "Você ainda pode ver anúncios na página inicial do próprio Brave."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "24924880501c",
-      "t": "Brave com o painel do Shields aberto sobre a página local do Larkhollow Journal, mostrando o Shields ativado e 0 rastreadores, anúncios e outros itens bloqueados"
+      "h": "8d8b2c6a7a82",
+      "t": "Brave com o painel Shields aberto sobre uma página de agenda local, mostrando Shields ativado, 5 rastreadores, anúncios e mais bloqueados, e as opções avançadas expandidas"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",

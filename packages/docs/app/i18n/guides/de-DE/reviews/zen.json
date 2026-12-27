@@ -93,12 +93,8 @@
       "t": "**Speicherverbrauch und Probleme mit Websites schrecken manche ab.** Ein Nutzer berichtet von hohem Speicherverbrauch. Ein anderer wechselte zurück zu Arc, weil interaktive Websites falsch dargestellt wurden.\n\nProbieren Sie Zen mit den Tabs eines ganz normalen Tages aus, bevor Sie sich festlegen."
     },
     "rev:zen:slides[0].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Eine erfundene Harbor-Home-Seite in Zen, mit den Tabs in einer Seitenleiste links. Die Seite scrollt an nummerierten Notizen nach unten, hält kurz an und springt dann wieder nach oben."
-    },
-    "rev:zen:slides[0].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Eine erfundene Harbor-Home-Seite in Zen, mit den Tabs in einer Seitenleiste links. Die Seite scrollt an nummerierten Notizen nach unten, hält kurz an und springt dann wieder nach oben."
+      "h": "a5115b13e8f0",
+      "t": "Zwei Seiten nebeneinander in Zen, eine mit einem Foto der ganzen Erde und eine mit der Erde über dem Mond, und die Tabs in einer Seitenleiste links"
     },
     "rev:zen:perf": {
       "h": "a56643c261a0",
@@ -544,14 +540,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:reviews/zen:Arc:Development.s": {
-      "h": "2f877c021dc4",
-      "t": "Arc funktioniert seit dem 22. Dezember 2026 nicht mehr auf Mac und Windows."
-    },
-    "gr:reviews/zen:Arc:Development.st": {
-      "h": "4bc7f76d36ad",
-      "t": "Nicht mehr verfügbar"
-    },
     "gr:reviews/zen:Arc:Features.s": {
       "h": "2f877c021dc4",
       "t": "Arc funktioniert seit dem 22. Dezember 2026 nicht mehr auf Mac und Windows."
@@ -623,6 +611,18 @@
     "hl:zen[4].source": {
       "h": "54a0ad7979dc",
       "t": "Flathub, 2026"
+    },
+    "rev:zen:win.alt": {
+      "h": "a5115b13e8f0",
+      "t": "Zwei Seiten nebeneinander in Zen, eine mit einem Foto der ganzen Erde und eine mit der Erde über dem Mond, und die Tabs in einer Seitenleiste links"
+    },
+    "rev:zen:slides[0].credit[0]": {
+      "h": "0ab9772f2aab",
+      "t": "NASA/Apollo-17-Crew"
+    },
+    "rev:zen:slides[0].credit[1]": {
+      "h": "23a3bd8b5611",
+      "t": "NASA/Bill Anders"
     }
   }
 }

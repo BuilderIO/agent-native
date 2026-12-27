@@ -109,16 +109,12 @@
       "t": "SolidCraft ist ein kostenloses Open-Source-Modellierungsprogramm mit **einer Bearbeitungs-Zeitleiste, die Sie im Browser erneut aufrufen können**."
     },
     "alt:solidworks:app:solidcraft.slides[0].alt": {
-      "h": "bc379eb6efb9",
-      "t": "Eine graue Platte mit einem erhöhten Zylinder und zwei Löchern in SolidCraft. Durch Ziehen dreht sich die Ansicht etwa ein Drittel um das Teil und dann zurück zur Ausgangsposition."
-    },
-    "alt:solidworks:app:solidcraft.slides[0].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "Eine graue Platte mit einem erhöhten Zylinder und zwei Löchern in SolidCraft. Durch Ziehen dreht sich die Ansicht etwa ein Drittel um das Teil und dann zurück zur Ausgangsposition."
-    },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
       "h": "5fece645ebce",
       "t": "Ein in SolidCraft aufgeschnittenes Teil, dessen schraffierte Schnittflächen das Innere zeigen"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].alt": {
+      "h": "bc379eb6efb9",
+      "t": "Eine graue Platte mit einem erhöhten Zylinder und zwei Löchern in SolidCraft. Durch Ziehen dreht sich die Ansicht etwa ein Drittel um das Teil und dann zurück zur Ausgangsposition."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "875e54cc893a",
@@ -461,12 +457,12 @@
       "t": "Nahaufnahme des spiralförmigen Gewindes im Bohrloch in FreeCAD"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
-      "h": "63fed8b55d21",
-      "t": "Was sollten Sie prüfen, bevor Sie eine Zeichnung an die Werkstatt schicken?"
+      "h": "d662a2760e1c",
+      "t": "Was braucht eine FreeCAD-Werkzeichnung noch?"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "87841f775c1f",
-      "t": "Unsere FreeCAD-Zeichnung enthielt im PDF alle vier Ansichten und sechs Maße. **Prüfen Sie vor dem Versand den Schriftkopf auf Beispielwerte für Material und Toleranz**. Bei unserer Zeichnung fehlten noch Angaben zu den Bohrungen und zur Taschentiefe. An einem separaten Halter prüften wir zwei Teile auf Überschneidungen. Der blaue Halbmond zeigt, wo sie sich in dieser Position überschneiden würden. Den gesamten Bewegungsbereich haben wir nicht getestet."
+      "h": "176e5059e2c5",
+      "t": "**Die Zeichenmuster-Vorlage von FreeCAD enthält Platzhalter für Material und Toleranzwerte im Schriftfeld.** Unser exportiertes PDF behielt alle vier Ansichten und sechs Maße, brauchte aber noch Bohrungsbeschriftungen und Taschentiefe.\n\nFreeCAD kann außerdem hervorheben, wo sich zwei ausgewählte Teile in einer festen Position überlappen, hier gezeigt durch die blaue Sichel. Wir haben die Kollisionserkennung nicht über den vollen Bewegungsbereich getestet."
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
@@ -791,6 +787,14 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
+      "h": "bc379eb6efb9",
+      "t": "Eine graue Platte mit einem erhöhten Zylinder und zwei Löchern in SolidCraft. Durch Ziehen dreht sich die Ansicht etwa ein Drittel um das Teil und dann zurück zur Ausgangsposition."
+    },
+    "alt:solidworks:app:solidcraft.slides[0].caption": {
+      "h": "05c4669b86cc",
+      "t": "Ein aufgeschnittenes Teil, das sein Inneres zeigt."
     }
   }
 }

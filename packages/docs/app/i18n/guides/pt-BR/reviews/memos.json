@@ -81,8 +81,8 @@
       "t": "**Escolha um servidor em que você confia.** Quem o opera pode ler até mesmo notas marcadas como privadas, e manter seu próprio servidor significa gerenciar atualizações e backups."
     },
     "rev:memos:v.bad[2]": {
-      "h": "946deb57979b",
-      "t": "**Por enquanto, mantenha o Apple Notes.** Não encontramos uma forma de importar suas notas na página de importação do Memos. Experimente com notas novas antes de migrar seu arquivo."
+      "h": "e2ba5e96b6cc",
+      "t": "**Não há como importar arquivos do Apple Notes.** A página de importação do Memos espera o próprio backup em ZIP e rejeitou nossos arquivos Markdown do Apple Notes."
     },
     "rev:memos:perf": {
       "h": "7fbe86993c7d",
@@ -125,8 +125,8 @@
       "t": "O que você importa"
     },
     "rev:memos:compat.table.takeaway": {
-      "h": "75633ba39c0a",
-      "t": "**Comece com notas novas.** Mantenha seu arquivo do Apple Notes onde está."
+      "h": "37361dcebee2",
+      "t": "**Os arquivos do Apple Notes ficam no Apple Notes.** O Memos aceita apenas o próprio backup em ZIP."
     },
     "rev:memos:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -201,12 +201,12 @@
       "t": "**Faça backup do banco de dados e dos anexos antes de atualizar.** Uma exportação comum não inclui contas nem configurações."
     },
     "rev:memos:story:look-after-memos.b[2].t[0]": {
-      "h": "ba2ae9381902",
-      "t": "Leia o guia de atualização antes de pular uma versão. Um usuário não conseguiu abrir o Memos depois de deixar de instalar uma versão obrigatória."
+      "h": "8ad4993f8605",
+      "t": "Um usuário não conseguiu abrir o Memos depois de pular uma versão obrigatória."
     },
     "rev:memos:story:look-after-memos.b[3].t[0]": {
-      "h": "cd45be2c59a9",
-      "t": "A versão do Agent-Native dispensa a configuração, mas suas notas ficam em um único Mac. Se você as exportar, confira se o arquivo realmente chegou."
+      "h": "49c1077798a8",
+      "t": "A versão do Agent-Native evita a configuração, mas suas notas ficam em um único Mac. Uma exportação pode não chegar."
     },
     "rev:memos:story:share-a-list.heading": {
       "h": "894d1120b76a",
@@ -215,14 +215,6 @@
     "rev:memos:story:share-a-list.b[0].t[0]": {
       "h": "f123df76aea9",
       "t": "**Mantenha uma lista de bagagem compartilhada no Apple Notes.** O Memos serve para suas próprias tarefas, mas a família precisa ver o que alguém já colocou na mala."
-    },
-    "rev:memos:story:share-a-list.b[1].img[0].alt": {
-      "h": "cb6c18b819ae",
-      "t": "Apple Notes em um Mac mostrando uma lista de tarefas com dois itens marcados acima de uma foto de um farol"
-    },
-    "rev:memos:story:share-a-list.b[2].t[0]": {
-      "h": "ca8922e6de56",
-      "t": "Um usuário do Memos disse que as pessoas com quem compartilhou uma lista de tarefas não conseguiam marcar os itens. Um link funciona melhor quando sua família só precisa ler a lista. Você pode configurá-lo para expirar depois de um dia, uma semana ou um mês."
     },
     "rev:memos:qa[0][0]": {
       "h": "e5003c81a339",
@@ -265,8 +257,8 @@
       "t": "As atualizações do Memos são tranquilas?"
     },
     "rev:memos:qa[3][1]": {
-      "h": "792565db5282",
-      "t": "**Consulte primeiro o guia de atualização.** Uma pessoa não conseguiu abrir o Memos depois de pular uma versão obrigatória.\n\nFaça backup do banco de dados e dos anexos antes de atualizar. A exportação sozinha não inclui contas nem configurações."
+      "h": "f946a6ef8ab9",
+      "t": "**Pular uma versão obrigatória deixou uma pessoa incapaz de abrir o Memos.**\n\nFaça backup do banco de dados e dos anexos antes de atualizar. Só a exportação deixa de fora contas e configurações."
     },
     "rev:memos:qa[3][2]": {
       "h": "e9f3f4d9597e",
@@ -543,6 +535,10 @@
     "hl:memos[4].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:memos:story:share-a-list.b[1].t[0]": {
+      "h": "ca8922e6de56",
+      "t": "Um usuário do Memos disse que as pessoas com quem compartilhou uma lista de tarefas não conseguiam marcar os itens. Um link funciona melhor quando sua família só precisa ler a lista. Você pode configurá-lo para expirar depois de um dia, uma semana ou um mês."
     }
   }
 }

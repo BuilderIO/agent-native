@@ -81,8 +81,8 @@
       "t": "**把圖面傳回使用 AutoCAD 的辦公室有風險。**即使看起來正確的圖面，傳回後也可能出現變更。"
     },
     "rev:cadcraft:win.alt": {
-      "h": "0f927c5b575b",
-      "t": "我們在 CADCraft 中繪製的樣板，選取左側圓形並在 Properties 中顯示半徑 49、直徑 98"
+      "h": "08b01e2a4e94",
+      "t": "青色斜線填滿 CADCraft 中的 Jubilee 背板，並留出孔洞和縫隙"
     },
     "rev:cadcraft:slides[0].alt": {
       "h": "76be905536fe",
@@ -225,12 +225,8 @@
       "t": "**您可以配置重複的孔洞、調整孔距，並標示孔洞周圍的材料。**CADCraft 支援貼齊圓心和交點，也可以調整格狀或圓形排列的間距和數量。"
     },
     "rev:cadcraft:story:draft-a-panel.b[1].t[0]": {
-      "h": "7c9d73e397b0",
-      "t": "我們的剖面線讓孔洞保持清晰，重新開啟 DXF 後仍可編輯。圖案在 PDF 中以黑色印出，但 CADCraft 無法匯入 AutoCAD 用於線寬的二進位印表機樣式。"
-    },
-    "rev:cadcraft:story:draft-a-panel.b[2].t[0]": {
-      "h": "7340baa51d6b",
-      "t": "若要以不同比例呈現細節，請在圖紙上放一個縮放檢視，並讓零件保持全尺寸。"
+      "h": "7b30debfcf44",
+      "t": "青色圖案填充留出了孔洞，重新開啟 DXF 時仍可編輯。它在單色 PDF 中以黑色印出，不過 CADCraft 無法匯入 AutoCAD 用於線寬的二進位繪圖樣式。"
     },
     "rev:cadcraft:story:check-a-hole.heading": {
       "h": "e1caf5850297",
@@ -241,12 +237,8 @@
       "t": "**點選圓圈即可讀取其直徑。** Properties 會同時顯示半徑和直徑。"
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a277d78ee4d2",
-      "t": "左邊的孔測量結果為 98 個圖面單位。只有在圖面使用毫米時，這才代表 98 mm。"
-    },
-    "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
-      "h": "7b3962586c36",
-      "t": "在 CADCraft 中選取雙通風孔樣板上的左側圓形，Properties 顯示 Diameter 98.0000 和 Radius 49"
+      "h": "a6c2228c0abf",
+      "t": "在另一塊雙通風口板上，左邊孔洞量起來是 98 個圖面單位。只有圖面使用毫米時，這才代表 98 mm。"
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
@@ -519,6 +511,30 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "LibreCAD 中的區段現在標註為 47，階梯原本方正的兩側變成了斜肩"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[3].t[0]": {
+      "h": "7340baa51d6b",
+      "t": "若要以不同比例呈現細節，請在圖紙上放一個縮放檢視，並讓零件保持全尺寸。"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[1]": {
+      "h": "32ebb1abcc1c",
+      "t": "（"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[2].img[0].alt": {
+      "h": "08b01e2a4e94",
+      "t": "青色斜線填滿 CADCraft 中的 Jubilee 背板，並留出孔洞和縫隙"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[0]": {
+      "h": "bf6a4e981522",
+      "t": "Joshua Vasquez 的 Jubilee 背板"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[3]": {
+      "h": "75d0c45c6c13",
+      "t": "）。我們加入了圖案填充。"
     }
   }
 }

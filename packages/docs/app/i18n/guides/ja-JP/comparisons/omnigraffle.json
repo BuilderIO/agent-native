@@ -105,8 +105,8 @@
       "t": "古い Mac でも OmniGraffle は動きますか？"
     },
     "alt:omnigraffle:orig.rev.qa[1].a": {
-      "h": "93623f87199a",
-      "t": "Mac では macOS 14 以降、iPhone または iPad ではバージョン 16 以降が必要です。購入前に14日間の無料トライアルをお試しください。"
+      "h": "95c7be72c54e",
+      "t": "Mac では macOS 14 以降、iPhone または iPad ではバージョン 16 以降が必要です。Omni Group は 14 日間の無料トライアルを提供しています。"
     },
     "alt:omnigraffle:orig.rev.qa[1].sources[0]": {
       "h": "0f2947f6762e",
@@ -137,12 +137,12 @@
       "t": "Excalidraw は、同僚とスケッチを共有できる無料のホワイトボードです。同僚は**アカウントを作成せずにブラウザーから参加できます**。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw で作成したローンチ計画。Build ボックスを右へ動かして戻しても、矢印はつながったままです。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw の共有リンク用アクセス フローチャートです。「Has access?」のひし形を下にドラッグすると、結ばれた 3 本の矢印も一緒に移動します。その後、元に戻します。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw で作成したローンチ計画。Build ボックスを右へ動かして戻しても、矢印はつながったままです。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw の共有リンク用アクセス フローチャートです。「Has access?」のひし形を下にドラッグすると、結ばれた 3 本の矢印も一緒に移動します。その後、元に戻します。"
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",
@@ -697,8 +697,8 @@
       "t": "Visio ファイルを開けるのはどれですか？"
     },
     "cmp:omnigraffle:qa[4][1]": {
-      "h": "79e6af68cffb",
-      "t": "**Pro 版の OmniGraffle だけです。** ファイルの読み込み後に、テキストや図形を確認してください。"
+      "h": "f5f38ce681f0",
+      "t": "**Pro 付きの OmniGraffle のみ可能です。** Omni Group は Visio のインポートを Pro 機能として挙げていますが、ここでは Visio ファイルをテストしていません。"
     },
     "cmp:omnigraffle:qa[4][2]": {
       "h": "8b2748fcd748",

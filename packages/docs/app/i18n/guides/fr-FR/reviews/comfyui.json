@@ -369,8 +369,8 @@
       "t": "Ce petit exemple se contente de redimensionner une photo, il n’a donc pas besoin de modèle d’IA. Pour créer une image à partir de texte, il faut davantage de blocs et un fichier de modèle de plusieurs gigaoctets."
     },
     "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
-      "h": "b8f4283aff36",
-      "t": "Gardez la photo d’origine, les modèles et les modules complémentaires avec le PNG, car le workflow indique seulement à ComfyUI quels fichiers utiliser. Supprimez les métadonnées des copies partagées si vous souhaitez garder vos prompts et réglages privés."
+      "h": "8361b08206f8",
+      "t": "Le PNG enregistré ne stocke que le graphe du workflow, et non la photo source, les modèles ou les modules complémentaires auxquels il fait référence. Supprimez les métadonnées des copies partagées si vous voulez que vos prompts et paramètres restent privés."
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
       "h": "6960686d4291",

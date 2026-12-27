@@ -65,8 +65,8 @@
       "t": "**Montrez à quelqu’un comment les pièces s’assemblent.** Enregistrez une vue où les pièces sont écartées, puis vous pourrez la retrouver après avoir fermé l’assemblage."
     },
     "rev:freecad:v.good[2]": {
-      "h": "b79bb6fa755b",
-      "t": "**Vérifiez une trajectoire d’outil avant la découpe.** La simulation de fraisage peut révéler la matière que la fraise laissera derrière elle."
+      "h": "fb3764425b9e",
+      "t": "**Repérez la matière non coupée avant le fraisage.** La simulation de fraisage peut révéler la matière que la fraise laissera derrière."
     },
     "rev:freecad:v.bad[0]": {
       "h": "5c278df83099",
@@ -309,8 +309,8 @@
       "t": "Pourquoi une cote revient-elle à sa valeur initiale quand je la modifie ?"
     },
     "rev:freecad:qa[1][1]": {
-      "h": "1ba1ed181258",
-      "t": "**Vérifiez si une formule définit la longueur.** Lors d’une vérification par script sur un support d’arbre, deux modifications directes de la longueur de l’extrusion ont été annulées, mais la modification de la cellule de la feuille de calcul a fonctionné, même après réouverture."
+      "h": "8171b867a972",
+      "t": "**Une formule ou une cellule de tableur peut avoir priorité sur la valeur directe.** Lorsque deux modifications directes de la longueur d’un tampon sont revenues en arrière dans notre vérification, la modification de la cellule de tableur liée est restée après la réouverture."
     },
     "rev:freecad:qa[1][2]": {
       "h": "5973af43b466",

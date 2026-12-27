@@ -369,8 +369,8 @@
       "t": "另存为像素图"
     },
     "alt:tinypng:compat.table.row[1].c[2]": {
-      "h": "fd89d34390b7",
-      "t": "下载前，请在浏览器中对比原图和缩小后的副本。**HEIC 可在 Safari 中打开，不能在 Chrome 中打开。**"
+      "h": "81778e77835c",
+      "t": "分屏预览会把原图和缩小后的副本并排显示，供你下载前查看。**HEIC 可以在 Safari 中打开，但不能在 Chrome 中打开。**"
     },
     "alt:tinypng:cred[0].text": {
       "h": "0eabe156eddc",

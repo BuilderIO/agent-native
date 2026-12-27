@@ -141,8 +141,8 @@
       "t": "**Il peut perdre du texte de tableau sans avertissement.** Enregistrer après un changement de titre peut effacer définitivement des cellules supplémentaires dans les lignes plus larges que leurs en-têtes, et Undo ne les ramène pas ; modifier d'abord en vue source (Ctrl+E) a conservé le texte."
     },
     "alt:typora:app:marktext.rev.bad[1]": {
-      "h": "0039b8d44777",
-      "t": "**Vérifiez une page web avant de la publier.** Une page exportée peut renvoyer vers une image qui se trouve uniquement sur votre ordinateur. Les personnes qui l’ouvrent ailleurs ne verront donc pas l’image."
+      "h": "3b99167ace28",
+      "t": "**Une page web exportée peut pointer vers une image de votre propre ordinateur.** Toute personne qui l’ouvrirait ailleurs ne verrait pas l’image."
     },
     "alt:typora:app:marktext.rev.bad[2]": {
       "h": "18c25f219acd",
@@ -317,8 +317,8 @@
       "t": "Puis-je ouvrir mon dossier Typora dans MarkText ou Zettlr ?"
     },
     "alt:typora:compat.body": {
-      "h": "b8e5630ab6b4",
-      "t": "L’enregistrement d’un fichier Word depuis MarkText demande une configuration supplémentaire : installez Pandoc et activez son menu dans les paramètres. **Commencez par travailler sur des copies lorsque les tableaux sont larges.**"
+      "h": "7c87c37a5fb3",
+      "t": "L’enregistrement d’un fichier Word depuis MarkText demande une configuration supplémentaire : installez Pandoc et activez son menu dans les réglages. **Les tableaux larges peuvent perdre des cellules supplémentaires à l’enregistrement.**"
     },
     "alt:typora:compat.evidence": {
       "h": "1c601622487f",
@@ -365,8 +365,8 @@
       "t": "Certains tableaux paraissent comme du code"
     },
     "alt:typora:compat.table.row[1].c[2]": {
-      "h": "b18d7fec5123",
-      "t": "Sous Linux, modifier un titre n’a pas altéré le reste du fichier. **Essayez un chapitre avec des images et des tableaux avant de changer d’outil**."
+      "h": "ccfef4c86375",
+      "t": "Sous Linux, modifier un titre laissait le reste du fichier intact, mais certains tableaux s’affichaient en texte brut."
     },
     "orig:typora:plans": {
       "h": "fd15f2ce8c29",

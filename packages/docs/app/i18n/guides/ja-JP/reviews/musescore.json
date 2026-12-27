@@ -173,8 +173,8 @@
       "t": "MuseScore Studio で他のアプリのスコアを開けますか？"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "19766866504b",
-      "t": "**はい、MusicXML経由です。ただし、記号の重なりが表示されることがあります。** 下記のベートーヴェンの四重奏では、スラーやダイナミクスは引き継がれましたが、「sempre」は「pp」の上に重なって表示されました。\n\nそのスコアはMuseScoreの以前のバージョンから来たものなので、Sibeliusからのエクスポートでは挙動が異なる可能性があります。各演奏者には、下記のチェロ・パートのように、引き続き専用のリンク付きパート・タブが渡されます。"
+      "h": "be9be8bf17f1",
+      "t": "**うん。MusicXML を通じて可能だが、記号が重なることがある。** 下のベートーヴェンの弦楽四重奏では、スラーとダイナミクスは引き継がれたが、「sempre」が「pp」の上に重なった。\n\nその楽譜は以前のバージョンの MuseScore 由来なので、Sibelius からのエクスポートは違う振る舞いをする可能性がある。"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -448,9 +448,21 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
     },
-    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+    "rev:musescore:story:notation-and-parts.img[0].alt": {
       "h": "c2c9d8d327e7",
       "t": "MuseScore Studio で《大フーガ》のチェロパートを開いた画面。4人の奏者それぞれのタブが表示されています"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "4b482646aba2",
+      "t": "MuseScore Studio で「Harbor Prelude Study」というピアノ楽譜。再生に合わせて青い線が最初の小節を進み、その後再生位置が開始位置に戻ります。"
+    },
+    "rev:musescore:story:notation-and-parts.heading": {
+      "h": "1296fa99565c",
+      "t": "MuseScore Studio は、アンサンブル向けに楽譜を作成し、再生し、パートを分割できるか？"
+    },
+    "rev:musescore:story:notation-and-parts.body": {
+      "h": "6db3af79c34b",
+      "t": "**うん。リンクされたパートと、どのアンサンブル規模でもライブ再生できる。** 音価は上部ツールバーに並び、その横にダイナミクスとアーティキュレーションのパレットがある。再生は下のピアノ練習曲のように小節ごとに楽譜に追従する。\n\n各演奏者にはリンクされたパートタブもあり、下のベートーヴェンの Grosse Fuge の Violoncello パートのように、有料版なしで別々の PDF、音声、MusicXML としてエクスポートできる状態になっている。"
     }
   }
 }

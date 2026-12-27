@@ -369,8 +369,8 @@
       "t": "存回點陣圖"
     },
     "alt:tinypng:compat.table.row[1].c[2]": {
-      "h": "fd89d34390b7",
-      "t": "下載前，請在瀏覽器中比較原始圖片和縮小後的副本。**HEIC 可在 Safari 開啟，Chrome 則不行。**"
+      "h": "81778e77835c",
+      "t": "分隔預覽會在下載前並排顯示原圖與較小的副本。**HEIC 可在 Safari 中開啟，但無法在 Chrome 中開啟。**"
     },
     "alt:tinypng:cred[0].text": {
       "h": "0eabe156eddc",

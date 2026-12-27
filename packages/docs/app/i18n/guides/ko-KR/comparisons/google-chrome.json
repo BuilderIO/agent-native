@@ -141,8 +141,8 @@
       "t": "**Brave에는 자체 동기화가 있습니다.** 탭을 휴대폰에 담으려면 거기에도 Brave가 필요합니다. 사람 한 사람은 자신이 인간인지 확인하는 것을 더 많이 본다고도 보고합니다."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "24924880501c",
-      "t": "로컬 Larkhollow Journal 페이지 위에 Shields 패널이 열려 있고 Shields 켜짐과 차단한 트래커, 광고 등이 0개라고 보여 주는 Brave 화면"
+      "h": "8d8b2c6a7a82",
+      "t": "로컬 일정 페이지 위에 Shields 패널이 열린 Brave 화면으로, Shields가 켜져 있고 트래커 5개, 광고 등이 더 차단됐으며 확장된 고급 옵션을 보여준다"
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -284,14 +284,6 @@
       "h": "23a3bd8b5611",
       "t": "NASA/Bill Anders"
     },
-    "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "왼쪽 사이드바에 탭이 있는 Zen의 가상 Harbor Home 페이지. 페이지가 번호 붙은 노트를 지나 아래로 스크롤하고 멈춘 뒤 위로 돌아갑니다."
-    },
-    "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "왼쪽 사이드바에 탭이 있는 Zen의 가상 Harbor Home 페이지. 페이지가 번호 붙은 노트를 지나 아래로 스크롤하고 멈춘 뒤 위로 돌아갑니다."
-    },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
       "t": "**Zen은 탭을 사이드바에 표시하고 프로젝트마다 별도의 작업 공간을 제공합니다.** 작은 탭들이 늘어선 곳을 뒤지지 않고 업무와 개인 작업 사이를 전환할 수 있지만, 자주 쓰는 확장 프로그램의 Firefox 버전이 필요합니다."
@@ -317,8 +309,8 @@
       "t": "**Zen 휴대폰 앱이 없습니다.** 같은 Mozilla 계정으로 휴대폰에서 Firefox를 쓸 수 있습니다."
     },
     "alt:google-chrome:app:zen.rev.bad[2]": {
-      "h": "89bee1b7cd6e",
-      "t": "**일상 사이트를 먼저 시험해 보세요.** 사람 한 사람은 Zen에서 인터랙티브 사이트가 잘못 보였다고 말합니다. 다른 한 사람은 때때로 메모리를 다 쓰는 것 같다고 말합니다."
+      "h": "fe236be93f16",
+      "t": "**한 사용자에게 Zen에서는 인터랙티브 사이트가 잘못 표시됐고, 다른 사용자에게는 Zen이 때때로 메모리를 과도하게 썼다.**"
     },
     "alt:google-chrome:app:zen.rev.q[0].text": {
       "h": "ebf48108fc57",

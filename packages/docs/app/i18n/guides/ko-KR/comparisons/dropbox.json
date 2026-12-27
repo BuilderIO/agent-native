@@ -313,8 +313,8 @@
       "t": "Syncthing이 백업을 대신할 수 있나요?"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].a": {
-      "h": "f8223b73e2cc",
-      "t": "**아니요. 실수도 다른 기기로 전파될 수 있어요. 파일을 삭제하면 다른 기기에서도 삭제될 수 있어요.** 각 폴더에서 파일 버전 관리를 켜기 전까지는 Dropbox의 30일 복원과 같은 기능이 없어요. 별도로 백업도 해 두세요."
+      "h": "4d7d9b0f35d5",
+      "t": "**아니다. 삭제가 다른 기기로 전파될 수 있다.** Syncthing은 받는 기기에서 해당 폴더의 버전 관리를 켜야만 이전 복사본을 저장한다."
     },
     "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
       "h": "ae2fabfc9216",
@@ -421,16 +421,16 @@
       "t": "파일을 Nextcloud, Syncthing, Google Drive로 옮길 수 있나요?"
     },
     "alt:dropbox:compat.body": {
-      "h": "b9e00950ad01",
-      "t": "**무엇을 취소하기 전에 폴더 하나를 일주일 써 보세요.** Nextcloud에서 링크로 공유한다면 비밀번호와 종료 날짜를 정하세요."
+      "h": "ad62a165e2bf",
+      "t": "**Nextcloud는 비밀번호와 만료일로 공유 링크 접근을 제한할 수 있게 한다**."
     },
     "alt:dropbox:compat.evidence": {
       "h": "78f21850f4d6",
       "t": "공개 링크 공유 관련 Nextcloud 안내"
     },
     "alt:dropbox:compat.table.takeaway": {
-      "h": "65db4efde8b5",
-      "t": "**어느 것도 별도의 백업을 대신할 수 없으니**, 옮기는 날 백업을 설정하세요."
+      "h": "b1ce6add9b7e",
+      "t": "**폴더를 동기화해도 별도의 백업이 되지는 않는다.** 삭제는 다른 기기로 전파될 수 있다."
     },
     "alt:dropbox:compat.table.col[0]": {
       "h": "58854684dff0",
@@ -781,8 +781,8 @@
       "t": "기기 두 대에서 같은 파일을 편집하면 Syncthing에서 어떻게 되나요?"
     },
     "cmp:dropbox:qa[6][1]": {
-      "h": "6850833b03e4",
-      "t": "Syncthing은 사본 둘 다를 두고 하나 파일 이름에 \"sync-conflict\"를 넣습니다. 둘을 비교해 어떤 변경을 둘지 정하세요."
+      "h": "495901feaf7f",
+      "t": "**Syncthing은 두 복사본을 모두 보관하고** 한 파일명에 “sync-conflict”를 넣는다. 어떤 편집을 유지할지는 사용자가 결정해야 한다."
     },
     "cmp:dropbox:qa[6][2]": {
       "h": "116868e8f436",
@@ -793,8 +793,8 @@
       "t": "Syncthing으로 어떻게 옮기나요?"
     },
     "cmp:dropbox:qa[7][1]": {
-      "h": "9914fdbe6184",
-      "t": "폴더 하나로 먼저 시도하세요. 오프라인으로 쓸 수 있게 만들고 Dropbox 폴더에서 꺼내 복사해 컴퓨터 둘 사이 Syncthing으로 공유하고 무엇도 취소하기 전에 일주일 써 보세요. 대신 Nextcloud로 옮기려면 서버 폴더에 사본을 두고 거기서 공유하세요."
+      "h": "bd7309022de4",
+      "t": "**Dropbox 폴더를 오프라인으로 사용할 수 있게 한 뒤** Dropbox 밖으로 복사하라. 그 복사본을 Syncthing으로 공유하고 다른 컴퓨터에서 수락하라.\n\nNextcloud의 경우 서버 폴더에 복사본을 넣고 거기서 공유하라."
     },
     "cmp:dropbox:qa[7][2]": {
       "h": "e660a749f026",

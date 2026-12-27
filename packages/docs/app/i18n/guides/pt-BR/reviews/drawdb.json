@@ -229,8 +229,8 @@
       "t": "**Importações de SQL podem descartar views sem aviso.** As tabelas podem vir, enquanto a view, uma consulta salva, está ausente (como aconteceu com nosso arquivo PostgreSQL; um usuário do SQLite relatou o mesmo problema)."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
-      "h": "71411677e724",
-      "t": "Uma pessoa relatou erros no MySQL depois de começar com um arquivo DBML. Teste o SQL em um banco de dados vazio e confira os tipos das colunas, os valores padrão e os índices antes de usá-lo com dados reais."
+      "h": "dec27a92c91f",
+      "t": "Uma pessoa relatou erros no MySQL depois de começar com um arquivo DBML. Testar o SQL primeiro em um banco de dados vazio revela esses erros sem tocar nos dados reais."
     },
     "rev:drawdb:story:sql.credit[0]": {
       "h": "ff360e203514",

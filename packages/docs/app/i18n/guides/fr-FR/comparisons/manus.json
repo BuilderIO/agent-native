@@ -41,16 +41,16 @@
       "t": "**Une petite association caritative a créé son propre site web.** Une personne qui aide l’association indique que le site créé avec Manus lui fait gagner du temps au quotidien."
     },
     "alt:manus:orig.rev.bad[0]": {
-      "h": "c44c009011f8",
-      "t": "**Commencez par une petite tâche.** Une personne a constaté que même les tâches simples prenaient trop de temps et consommaient trop de crédits."
+      "h": "61451feab7c2",
+      "t": "**Même de petites tâches peuvent brûler lentement des crédits.** Une personne a constaté que des tâches simples prenaient trop de temps et consommaient trop de crédits."
     },
     "alt:manus:orig.rev.bad[1]": {
-      "h": "0c76d8d2b018",
-      "t": "**Vérifiez les références.** Une personne a dit que Manus avait trouvé certaines sources correctes, mais que d’autres semblaient inventées."
+      "h": "a12b5dfd3af2",
+      "t": "**Certaines sources citées peuvent sembler inventées.** Une personne a dit que Manus avait eu certaines références justes, tandis que d’autres paraissaient inventées."
     },
     "alt:manus:orig.rev.bad[2]": {
-      "h": "654184d4c927",
-      "t": "**Gardez vos propres copies.** Lorsque Manus s’est séparé de Meta en 2026, il a conseillé à certains utilisateurs de sauvegarder leur travail et de le restaurer pour le conserver."
+      "h": "8c95d92e628a",
+      "t": "**Le travail hébergé n’est pas permanent.** Quand Manus s’est séparé de Meta en 2026, il a demandé à certains utilisateurs de sauvegarder leur travail et de le restaurer pour le conserver."
     },
     "alt:manus:orig.rev.q[0].text": {
       "h": "ff7f1ea87a39",
@@ -89,8 +89,8 @@
       "t": "Peut-on modifier dans PowerPoint les diapositives créées par Manus ?"
     },
     "alt:manus:orig.rev.qa[1].a": {
-      "h": "f9b5d9d8f185",
-      "t": "**Manus répond oui, avec son mode PowerPoint.** Les diaporamas créés de cette façon conservent les données des graphiques : si vous modifiez un chiffre dans PowerPoint, le graphique est mis à jour. Manus a lancé ce mode en bêta ; vérifiez donc votre diaporama avant de le présenter."
+      "h": "30ef762f6da4",
+      "t": "**Manus répond oui, dans son mode PowerPoint.** Les présentations créées ainsi conservent les données derrière les graphiques, de sorte que les modifications mettent le graphique à jour, même si Manus a lancé ce mode en bêta."
     },
     "alt:manus:orig.rev.qa[1].sources[0]": {
       "h": "e089bff4a0e7",
@@ -205,12 +205,12 @@
       "t": "**Les petites tâches peuvent coûter très peu.** Une personne a dépensé environ $10 pour configurer son système. Celui-ci gère maintenant ses listes de tâches et lui apprend des mots chinois pour environ 25 cents par semaine avec un modèle peu coûteux."
     },
     "alt:manus:app:openclaw.rev.bad[0]": {
-      "h": "8c87df1ebf5a",
-      "t": "**Les frais de modèle peuvent vite grimper.** La première expérience d’une personne avec un modèle haut de gamme lui a coûté environ $500. Fixez d’abord une limite de dépenses."
+      "h": "8b16ba69aa53",
+      "t": "**Les factures de modèle peuvent vite s’accumuler.** La première journée d’une personne avec un modèle hébergé haut de gamme lui a coûté environ $500."
     },
     "alt:manus:app:openclaw.rev.bad[1]": {
-      "h": "980ba2f5772e",
-      "t": "**Vérifiez ses autorisations avant de commencer.** OpenClaw indique que même « Ask me » lui permet de modifier les fichiers de son dossier de travail."
+      "h": "7b2913ad78d7",
+      "t": "**« Ask me » autorise toujours des modifications dans le dossier de travail.** OpenClaw documente que même dans le mode « Ask me », il peut modifier des fichiers dans son dossier de travail."
     },
     "alt:manus:app:openclaw.rev.bad[2]": {
       "h": "95b76e63fe87",
@@ -257,8 +257,8 @@
       "t": "OpenClaw peut-il fonctionner avec un modèle installé sur votre ordinateur ?"
     },
     "alt:manus:app:openclaw.rev.qa[1].a": {
-      "h": "513830c0aed6",
-      "t": "**Oui, mais un petit modèle peut vous décevoir.** Il vous faut 8 GB de mémoire pour le plus petit modèle qu’il recommande, et davantage pour les meilleurs. Un modèle capable de répondre à une question rapide peut quand même échouer sur une vraie tâche. Essayez donc l’une de vos tâches habituelles avant de vous fier à lui."
+      "h": "8473b874160f",
+      "t": "**Oui, même si de petits modèles peuvent échouer sur des tâches réelles.** OpenClaw indique que le plus petit modèle qu’il suggère requiert 8 GB de mémoire, et les plus performants en requièrent davantage."
     },
     "alt:manus:app:openclaw.rev.qa[1].sources[0]": {
       "h": "d0a93d84d60a",
@@ -269,8 +269,8 @@
       "t": "Une mise à jour peut-elle dérégler votre configuration ?"
     },
     "alt:manus:app:openclaw.rev.qa[2].a": {
-      "h": "384aeac4a565",
-      "t": "**C’est possible, alors faites d’abord une sauvegarde.** OpenClaw propose une commande pour cela. Si la nouvelle version ne démarre pas, il réinstalle automatiquement l’ancienne, mais cela n’annule pas les changements que la mise à jour a déjà apportés à vos données."
+      "h": "29b33f9c83d0",
+      "t": "**Oui, et le retour automatique n’annule pas les modifications de données.** OpenClaw inclut une commande de sauvegarde et restaure l’ancienne version si la nouvelle ne démarre pas, mais les modifications de données persistent."
     },
     "alt:manus:app:openclaw.rev.qa[2].sources[0]": {
       "h": "fe96c4a3027b",
@@ -285,16 +285,16 @@
       "t": "Pouvez-vous récupérer votre configuration et vos diapositives ?"
     },
     "alt:manus:compat.body": {
-      "h": "2c59ef8965e9",
-      "t": "**Commencez par une petite tâche avec un modèle peu coûteux ou local**, puis vérifiez la facture du fournisseur avant de programmer quoi que ce soit."
+      "h": "a37b56bb0a2b",
+      "t": "**Seuls les fichiers et les skills en format ouvert sont transférables ; les planifications et les comptes connectés doivent être reconstruits.** Avec des modèles hébergés, les exécutions récurrentes s’ajoutent à votre facture fournisseur, tandis qu’un modèle local évite les frais par requête."
     },
     "alt:manus:compat.evidence": {
       "h": "db6ff49a2110",
       "t": "Hermes Agent et l’importation d’autres agents"
     },
     "alt:manus:compat.table.takeaway": {
-      "h": "bad8a2736b48",
-      "t": "Gardez vos propres copies et **installez les assistants que vous exécutez vous-même sur un ordinateur qui reste allumé**."
+      "h": "0e988d7bc16a",
+      "t": "Les fichiers ne se synchronisent pas entre les assistants cloud et locaux, et **les assistants auto-hébergés ne fonctionnent selon un horaire que tant que leur machine reste allumée**."
     },
     "alt:manus:compat.table.caption": {
       "h": "9088ed47d731",
@@ -361,8 +361,8 @@
       "t": "Pouvez-vous réutiliser les instructions d’une compétence Manus ?"
     },
     "orig:manus:st:openclaw-skills.body": {
-      "h": "61475e42c96b",
-      "t": "Les deux créateurs documentent le format SKILL.md. **Les instructions simples peuvent être reprises dans OpenClaw.** Vérifiez si elles font appel à des outils propres à Manus, car ces parties doivent être réécrites."
+      "h": "8e1977ac69f6",
+      "t": "Les deux créateurs documentent le format SKILL.md, donc **les instructions simples peuvent être transférées à OpenClaw.** Toute étape qui appelle un outil fourni uniquement par Manus doit être réécrite."
     },
     "orig:manus:st:openclaw-skills.img[0].alt": {
       "h": "e620d33fb7e1",
@@ -393,12 +393,12 @@
       "t": "Manus peut faire des recherches sur un sujet, transformer les résultats en diapositives ou en site web, puis héberger le travail terminé. OpenClaw et Hermes Agent peuvent créer les fichiers, mais vous devez mettre en page le résultat dans un autre éditeur. Les deux peuvent utiliser un modèle installé sur votre ordinateur.\n\n**Pour recevoir un rapport dans votre chat chaque matin**, il vous faut un ordinateur qui reste allumé et soit Hermes Agent, fourni par ses créateurs, soit la version complète d’OpenClaw. La version d’OpenClaw installée par Agent-Native fonctionne à la demande et n’inclut ni la programmation de tâches ni les applications de chat."
     },
     "cmp:manus:takeaway": {
-      "h": "c21931ed93c7",
-      "t": "**Passez d’abord à Hermes Agent** si vous souhaitez l’installer vous-même et disposer dès le départ de la programmation de tâches et des applications de chat, utiliser un modèle installé sur votre ordinateur ou importer une configuration OpenClaw existante.\n\n**Passez à OpenClaw** si vous êtes à l’aise avec la configuration de logiciels, souhaitez automatiser à moindre coût de petites tâches récurrentes ou devez garder le modèle et les fichiers sur votre propre machine. La version Agent-Native que nous proposons est plus simple, avec la programmation de tâches et les applications de chat désactivées.\n\n**Gardez Manus** si vous souhaitez obtenir des rapports, des diapositives ou des sites web soignés sans configuration, ou travailler sur des tâches qui continuent après la fermeture de votre ordinateur portable.\n\nSi votre principal problème est le manque de crédits, essayez la même tâche dans Hermes Agent ou OpenClaw avec un modèle peu coûteux ou local avant de résilier."
+      "h": "badbe99df614",
+      "t": "**Passez d’abord à Hermes Agent** si vous voulez l’installer vous-même et disposer dès le départ de planifications et d’apps de chat incluses, d’un modèle sur votre propre ordinateur, ou d’un moyen d’importer une configuration OpenClaw existante.\n\n**Passez à OpenClaw** si vous êtes à l’aise pour configurer un logiciel, voulez accomplir de petites tâches récurrentes à moindre coût, ou avez besoin que le modèle et les fichiers restent sur votre propre machine. La version Agent-Native que nous proposons est plus simple, avec les planifications et les apps de chat désactivées.\n\n**Restez avec Manus** si vous voulez des rapports, des diapositives ou des sites web soignés sans configuration, ou un travail qui continue après la fermeture de votre ordinateur portable.\n\n**Les deux options auto-hébergées évitent le système de crédits de Manus**, ce qui vous permet de payer directement un fournisseur de modèle ou d’exécuter un modèle ouvert en local sans frais par requête."
     },
     "cmp:manus:method": {
-      "h": "dbe1b9780f0d",
-      "t": "Le blog de Manus et Homebrew montrent des mises à jour dans au moins 11 des 12 mois. Nous n'avons pas pu confirmer que la mise à jour de janvier a atteint tout le monde.\n\nNous avons vérifié les fonctionnalités et les prix sur les pages propres de chaque créateur et vérifié les réglages de la version Agent-Native dans son code public. Les lignes Hermes Agent viennent de la documentation et du code publiés par ses créateurs, que nous avons lus. Nous avons exécuté une tâche dans l'application, mais nous n'avons pas testé les fonctionnalités du tableau. Les images de Manus et OpenClaw viennent de leurs créateurs. Nous avons pris les deux images Hermes Agent le 24 décembre 2026, avec la version 1.1.0 sur deux Mac. Pour le résumé, nous avons utilisé le modèle hébergé gratuit de ses créateurs sans compte. Il a fallu trois demandes, car nous avions oublié de joindre le dossier de fichiers aux deux premières. Un fichier dans ce dossier décrivait le résumé souhaité, donc l'exemple ne montre pas à quel point Hermes Agent fonctionne bien sans cette aide.\n\nScore des fonctionnalités. Manus a obtenu 11 points sur 12, perdant un point parce qu'il ne peut pas utiliser de modèle local. Hermes Agent a obtenu 11, et OpenClaw 10. OpenClaw reçoit un demi-point pour les planifications et les applications de chat parce que l'édition que nous proposons désactive les deux. Hermes Agent reçoit un demi-point pour le maintien du travail avec l'ordinateur portable fermé ainsi que pour les diapositives et sites web modifiables, parce qu'il requiert une machine qui reste allumée et qu'il n'a pas d'éditeur visuel de diapositives.\n\nRetours utilisateurs. Nous avons compté 74 rapports pour Manus, 50 pour OpenClaw et 138 pour Hermes Agent. Nous affichons des commentaires sélectionnés pour Manus et OpenClaw.\n\nOpenClaw a publié une version dans chacun des 12 derniers mois complets. Hermes Agent a publié des versions stables chaque mois de mars à novembre 2026.\n\nClaude a rédigé ce guide, GPT l'a révisé, et Gemini et Muse ont aidé à trier les rapports utilisateurs. Leurs créateurs, Anthropic, OpenAI, Google et Meta, proposent tous des assistants IA concurrents de Manus, OpenClaw et Hermes Agent."
+      "h": "36245361bb1f",
+      "t": "Le blog de Manus et Homebrew montrent des mises à jour dans au moins 11 des 12 mois. Nous n’avons pas pu confirmer que la mise à jour de janvier a atteint tout le monde.\n\nNous avons vérifié les fonctionnalités et les prix sur les pages propres de chaque créateur et contrôlé les réglages de la version Agent-Native dans son code public. Les lignes Hermes Agent proviennent de la documentation et du code publiés par ses créateurs, que nous avons lus. Nous avons exécuté une tâche dans l’app, mais nous n’avons pas testé les fonctionnalités du tableau. Les images de Manus et d’OpenClaw proviennent de leurs créateurs. Nous avons pris les deux images Hermes Agent le 24 décembre 2026, avec la version 1.1.0 sur deux Mac. Pour le résumé, nous avons utilisé le modèle hébergé gratuit de ses créateurs sans compte. Il a fallu trois requêtes, car nous avions oublié de joindre le dossier de fichiers aux deux premières. Un fichier de ce dossier décrivait le résumé souhaité, donc l’exemple ne montre pas comment Hermes Agent fonctionne sans cette aide.\n\nScore de fonctionnalités. Manus a obtenu 11 points sur 12, en perdant un point parce qu’il ne peut pas utiliser de modèle local. Hermes Agent a obtenu 11, et OpenClaw 10. OpenClaw obtient un demi-point pour les planifications et les apps de chat parce que l’édition que nous proposons désactive les deux. Hermes Agent obtient un demi-point pour la poursuite du travail avec l’ordinateur portable fermé et pour les diapositives et sites web modifiables, parce qu’il requiert une machine qui reste allumée et qu’il n’a pas d’éditeur visuel de diapositives.\n\nCompatibilité. Nous avons trié les skills publiés par Anthropic par nom de dossier et ouvert les 10 premiers fichiers SKILL.md avec les lecteurs de skills locaux d’OpenClaw et de Hermes Agent sur un Mac. Chaque app devait lister le skill par son nom et correspondre exactement à sa description et à son fichier complet dans les trois exécutions. Nous n’avons ni exécuté les skills ni testé de transfert depuis Manus.\n\nRetours des utilisateurs. Nous avons compté 74 rapports pour Manus, 50 pour OpenClaw et 138 pour Hermes Agent. Nous affichons des commentaires sélectionnés pour Manus et OpenClaw.\n\nOpenClaw a publié une version dans chacun des 12 derniers mois complets. Hermes Agent a publié des versions stables chaque mois de mars à novembre 2026.\n\nClaude a rédigé ce guide, GPT l’a modifié, et Gemini et Muse ont aidé à trier les rapports des utilisateurs. Leurs créateurs, Anthropic, OpenAI, Google et Meta, proposent tous des assistants IA qui concurrencent Manus, OpenClaw et Hermes Agent."
     },
     "cmp:manus:row:research-many.note": {
       "h": "4fa58df26916",
@@ -529,8 +529,8 @@
       "t": "Puis-je confier mes e-mails à OpenClaw sans risque ?"
     },
     "cmp:manus:qa[1][1]": {
-      "h": "590646f7e437",
-      "t": "**Soyez prudent.** Une page web ou un message peut contenir des instructions conçues pour tromper une IA. Commencez avec un compte séparé qui ne contient rien d’important et ne lui donnez aucun moyen de payer."
+      "h": "79de295effd0",
+      "t": "**Cela comporte un risque réel.** Une page web ou un courriel peut contenir des instructions cachées destinées à tromper une IA pour qu’elle agisse sur votre boîte de réception ou vos comptes connectés, et la documentation de sécurité d’OpenClaw déconseille de lui donner accès à des comptes sensibles ou à des moyens de paiement."
     },
     "cmp:manus:qa[1][2]": {
       "h": "6acd1f1ad09b",
@@ -541,8 +541,8 @@
       "t": "Est-il prudent de donner à Hermes Agent accès à mon ordinateur ?"
     },
     "cmp:manus:qa[2][1]": {
-      "h": "35ebf4b2790a",
-      "t": "**Gardez les demandes d’approbation des commandes activées.** Hermes Agent peut exécuter des commandes et modifier des fichiers, et une page ou un message pourrait le tromper. Limitez l’accès aux fichiers nécessaires à la tâche."
+      "h": "25e4348c7d00",
+      "t": "**Seulement avec les approbations de commandes activées et un accès limité aux dossiers.** Hermes Agent peut exécuter des commandes et modifier des fichiers, et une page web ou un message pourrait le tromper pour lui faire accomplir des actions involontaires."
     },
     "cmp:manus:qa[2][2]": {
       "h": "97141e35a878",
@@ -612,14 +612,6 @@
       "h": "6cd49c0652e4",
       "t": "Impossible à tester pour le moment"
     },
-    "gr:alternatives/manus:OpenClaw:Compatibility.s": {
-      "h": "eb69c6b95a4d",
-      "t": "OpenClaw 2026.12.21 a lu les noms, descriptions et instructions dans 10 fichiers de compétences locaux sur 10 à chacun des trois essais. Nous avons écrit les fichiers nous-mêmes, donc il n’y a pas de note. Nous n’avons ni exécuté les compétences ni transféré de discussions depuis Manus."
-    },
-    "gr:alternatives/manus:OpenClaw:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
-    },
     "gr:alternatives/manus:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",
       "t": "Manus fonctionne dans le cloud, tandis qu’OpenClaw s’exécute sur l’ordinateur de votre choix avec un modèle que vous fournissez. Le temps mesuré dépendrait donc de l’ordinateur et du modèle, pas de l’application."
@@ -627,14 +619,6 @@
     "gr:alternatives/manus:OpenClaw:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Impossible à tester pour le moment"
-    },
-    "gr:alternatives/manus:Hermes Agent:Compatibility.s": {
-      "h": "b822b288833b",
-      "t": "Hermes Agent 0.23.5 a lu les noms, descriptions et instructions dans 10 fichiers de compétences locaux sur 10 à chacun des trois essais. Nous avons écrit les fichiers nous-mêmes, donc il n’y a pas de note. Nous n’avons ni exécuté les compétences ni transféré de discussions depuis Manus."
-    },
-    "gr:alternatives/manus:Hermes Agent:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
     },
     "gr:alternatives/manus:Hermes Agent:Performance.s": {
       "h": "b99d0ea80cb5",

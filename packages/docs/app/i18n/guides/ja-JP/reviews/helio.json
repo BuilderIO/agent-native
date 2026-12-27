@@ -459,10 +459,6 @@
     "rev:helio:cred[1].text": {
       "h": "0022098b395c",
       "t": "Ubuntu 24.04 上の Helio 3.18 の画面をそのまま録画したもので、架空の3トラックMIDIプロジェクト Morning Tune が含まれています。"
-    },
-    "rev:helio:story:scales.clip.alt": {
-      "h": "f27ea9599673",
-      "t": "Morning Tune では、C Phrygian を選ぶと Helio のピアノロールのハイライトされる行が変わります。Apply でダイアログが閉じ、Undo で C Ionian に戻ります。"
     }
   }
 }

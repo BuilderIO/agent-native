@@ -96,22 +96,6 @@
       "h": "0d9b4467aa8f",
       "t": "Une scène de port fictive ouverte dans PhotoCraft avec un calque de réglage Luminosité et contraste. Faire passer Luminosité de 0 à 64 éclaircit l’image, puis la ramener à 0 rétablit l’image de départ."
     },
-    "rev:photocraft:slides[1].alt": {
-      "h": "71c70eb396e8",
-      "t": "Des boucles aux angles visibles au-dessus d’une vague lisse dans PhotoCraft"
-    },
-    "rev:photocraft:slides[2].alt": {
-      "h": "06dad348b9e9",
-      "t": "Un hibou dont le fond reste largement visible dans PhotoCraft"
-    },
-    "rev:photocraft:slides[3].alt": {
-      "h": "315eff785501",
-      "t": "Remplissage d’une forme de feuille dans une étude d’encre fictive dans PhotoCraft."
-    },
-    "rev:photocraft:slides[3].clip.alt": {
-      "h": "315eff785501",
-      "t": "Remplissage d’une forme de feuille dans une étude d’encre fictive dans PhotoCraft."
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "Une affiche spatiale avec calques ouverte dans PhotoCraft, panneau Calques visible"
@@ -121,12 +105,12 @@
       "t": "La même affiche spatiale avec calques ouverte dans Photoshop"
     },
     "rev:photocraft:ps[0].alt": {
-      "h": "71c70eb396e8",
-      "t": "Des boucles aux angles visibles au-dessus d’une vague lisse dans PhotoCraft"
+      "h": "cde75b703f3f",
+      "t": "PhotoCraft a conservé une grande partie de l’arrière-plan autour du hibou après un seul clic"
     },
     "rev:photocraft:ps[1].alt": {
-      "h": "f06e94cf71f2",
-      "t": "Des boucles lisses au-dessus d’une vague douce dans Photoshop"
+      "h": "41b5f4c2f84b",
+      "t": "Photoshop a supprimé l’arrière-plan autour du hibou en un seul clic"
     },
     "rev:photocraft:perf": {
       "h": "562314cf48bf",
@@ -240,22 +224,6 @@
       "h": "9f86671ec5e0",
       "t": "**Les gros pinceaux doux donnaient des traits lisses, mais les courbes rapides avec un petit pinceau dur sortaient anguleuses.** Nous avons utilisé uniquement une souris."
     },
-    "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
-      "h": "a3deba6c417a",
-      "t": "Un trait lisse avec trois boucles au-dessus d’une vague douce dans Photoshop"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[1].alt": {
-      "h": "893b52e96699",
-      "t": "Les mêmes boucles avec des angles visibles au-dessus d’une vague tout aussi douce dans PhotoCraft"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].alt": {
-      "h": "d41af8499c65",
-      "t": "Gros plan sur les boucles PhotoCraft, formées de petits segments droits"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].detail": {
-      "h": "949eb4bfafb9",
-      "t": "en gros plan"
-    },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
       "t": "Une souris ou un stylet qui transmet plus de positions peut tracer des courbes plus fluides."
@@ -281,26 +249,10 @@
       "t": ", un éditeur gratuit qui a supprimé presque tout l’arrière-plan de la même chouette."
     },
     "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "16c3c03b2ac5",
-      "t": "Une chouette détourée proprement dans Photoshop, avec son masque de calque affiché dans le panneau Propriétés"
+      "h": "69afae2c877d",
+      "t": "La chouette dans PhotoCraft après avoir tracé un rectangle autour d’elle : l’arrière-plan reste autour de la tête et entre les aigrettes"
     },
     "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "26613805c34c",
-      "t": "un clic"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].alt": {
-      "h": "1f98bc2940c9",
-      "t": "La même chouette dans PhotoCraft après un clic, avec la majeure partie de l’arrière-plan encore présente"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].detail": {
-      "h": "26613805c34c",
-      "t": "un clic"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].alt": {
-      "h": "69afae2c877d",
-      "t": "La chouette dans PhotoCraft après avoir tracé un rectangle autour, avec de l’arrière-plan derrière la tête et entre les oreilles"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].detail": {
       "h": "498b3f19aa47",
       "t": "avec un rectangle"
     },
@@ -787,6 +739,14 @@
     "hl:photocraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:photocraft:ps[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:photocraft:ps[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     }
   }
 }

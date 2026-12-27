@@ -37,8 +37,8 @@
       "t": "Recursos"
     },
     "rev:deckcraft:tradeoff": {
-      "h": "d136f5ac6c2d",
-      "t": "**Ensaie os slides que aparecem aos poucos, uma etapa de cada vez.** O DeckCraft é compatível com apenas algumas animações do PowerPoint.\n\nO DeckCraft lista um servidor MCP que permite que um agente de programação edite slides. Para usar macros do PowerPoint, você ainda vai precisar do PowerPoint, pois o DeckCraft não abre arquivos .pptm."
+      "h": "c2a1af7cec2b",
+      "t": "**O DeckCraft suporta apenas algumas animações do PowerPoint.** Slides que avançam etapa por etapa podem perder etapas.\n\nO DeckCraft lista um servidor MCP que permite que um agente de codificação edite slides. Para macros do PowerPoint, você ainda precisará do PowerPoint porque o DeckCraft não consegue abrir arquivos .pptm."
     },
     "rev:deckcraft:takeaway": {
       "h": "ecb440232039",
@@ -73,12 +73,12 @@
       "t": "**As fontes da empresa podem mudar.** A versão que você instala aqui não pode usar as fontes do seu computador. O DeckCraft para Mac pode."
     },
     "rev:deckcraft:v.bad[1]": {
-      "h": "cdfb3c8c5c5d",
-      "t": "**Guardem uma cópia dos gráficos com dados incorporados.** Os próprios testes do DeckCraft mostram que editar um gráfico pode remover a pasta de trabalho do Excel."
+      "h": "03d9d9b64fe4",
+      "t": "**Editar um gráfico com dados incorporados pode remover sua pasta de trabalho do Excel.** Os próprios testes do DeckCraft encontraram os dados incorporados desaparecidos depois de editar um gráfico."
     },
     "rev:deckcraft:v.bad[2]": {
-      "h": "852166af73e8",
-      "t": "**Ensaiem com a tela de apresentação conectada.** Há relatos de falhas, vídeos que não tocaram e anotações do apresentador exibidas na tela da audiência."
+      "h": "951d4365636e",
+      "t": "**Foram relatados travamentos, vídeos que não reproduzem e notas do apresentador na tela do público.**"
     },
     "rev:deckcraft:v.bad[3]": {
       "h": "252e6cb76583",
@@ -137,8 +137,8 @@
       "t": "O que você traz"
     },
     "rev:deckcraft:compat.table.takeaway": {
-      "h": "c89931274b3b",
-      "t": "Mantenha o original até que seu colega confirme que ainda consegue editar os dados do gráfico."
+      "h": "195ac04782c2",
+      "t": "**Editar um gráfico pode remover sua pasta de trabalho vinculada do Excel.**"
     },
     "rev:deckcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -381,8 +381,8 @@
       "t": "GitHub, 2026"
     },
     "rev:deckcraft:note:editable-pptx-files": {
-      "h": "fde81b151fe7",
-      "t": "O DeckCraft abre e salva arquivos PPTX. Trabalhe em uma cópia se precisar enviar as alterações de volta."
+      "h": "943ecd89c86e",
+      "t": "O DeckCraft abre e salva arquivos PPTX, mas edições podem perder dados incorporados de gráficos e algumas animações."
     },
     "rev:deckcraft:note:live-editing": {
       "h": "8bea2a5a4be1",
@@ -417,8 +417,8 @@
       "t": "Deixe um comentário em um slide no DeckCraft."
     },
     "rev:deckcraft:note:slide-transitions": {
-      "h": "44859928df1a",
-      "t": "**Alguns efeitos parecem diferentes no DeckCraft.**"
+      "h": "66b2b0c29ef1",
+      "t": "Alguns efeitos ficam diferentes no DeckCraft."
     },
     "rev:deckcraft:note:font-replacement": {
       "h": "f419f559bfe9",

@@ -96,22 +96,6 @@
       "h": "0d9b4467aa8f",
       "t": "Una escena portuaria ficticia abierta en PhotoCraft con una capa de ajuste de Brillo y contraste. Al arrastrar Brillo de 0 a 64, la imagen se aclara; al devolverlo a 0, recupera el aspecto inicial."
     },
-    "rev:photocraft:slides[1].alt": {
-      "h": "71c70eb396e8",
-      "t": "Bucles con esquinas visibles sobre una onda suave en PhotoCraft"
-    },
-    "rev:photocraft:slides[2].alt": {
-      "h": "06dad348b9e9",
-      "t": "Un búho con gran parte del fondo aún visible en PhotoCraft"
-    },
-    "rev:photocraft:slides[3].alt": {
-      "h": "315eff785501",
-      "t": "Rellenar la forma de una hoja en un estudio de tinta inventado en PhotoCraft."
-    },
-    "rev:photocraft:slides[3].clip.alt": {
-      "h": "315eff785501",
-      "t": "Rellenar la forma de una hoja en un estudio de tinta inventado en PhotoCraft."
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "Un cartel espacial con capas abierto en PhotoCraft y el panel Capas a la vista"
@@ -121,12 +105,12 @@
       "t": "El mismo cartel espacial con capas abierto en Photoshop"
     },
     "rev:photocraft:ps[0].alt": {
-      "h": "71c70eb396e8",
-      "t": "Bucles con esquinas visibles sobre una onda suave en PhotoCraft"
+      "h": "cde75b703f3f",
+      "t": "PhotoCraft conservó gran parte del fondo alrededor del búho después de un solo clic"
     },
     "rev:photocraft:ps[1].alt": {
-      "h": "f06e94cf71f2",
-      "t": "Bucles suaves sobre una onda tenue en Photoshop"
+      "h": "41b5f4c2f84b",
+      "t": "Photoshop eliminó el fondo alrededor del búho con un solo clic"
     },
     "rev:photocraft:perf": {
       "h": "562314cf48bf",
@@ -240,22 +224,6 @@
       "h": "9f86671ec5e0",
       "t": "**Los pinceles grandes y suaves nos dieron trazos uniformes, pero las curvas rápidas con un pincel pequeño y duro salieron angulosas.** Solo usamos un ratón."
     },
-    "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
-      "h": "a3deba6c417a",
-      "t": "Un trazo suave con tres bucles sobre una onda tenue en Photoshop"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[1].alt": {
-      "h": "893b52e96699",
-      "t": "Los mismos bucles con esquinas visibles sobre una onda igual de tenue en PhotoCraft"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].alt": {
-      "h": "d41af8499c65",
-      "t": "Vista ampliada de los bucles de PhotoCraft, formados por segmentos rectos cortos"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].detail": {
-      "h": "949eb4bfafb9",
-      "t": "de cerca"
-    },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
       "t": "Un ratón o un lápiz que envíe más posiciones puede dibujar curvas más suaves."
@@ -281,26 +249,10 @@
       "t": ", un editor gratuito que quitó casi todo el fondo del mismo búho."
     },
     "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "16c3c03b2ac5",
-      "t": "Un búho recortado limpiamente en Photoshop, con su máscara de capa visible en el panel Propiedades"
+      "h": "69afae2c877d",
+      "t": "El búho en PhotoCraft después de dibujar un recuadro a su alrededor, con parte del fondo aún visible detrás de la cabeza y entre las orejas"
     },
     "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "26613805c34c",
-      "t": "un clic"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].alt": {
-      "h": "1f98bc2940c9",
-      "t": "El mismo búho en PhotoCraft tras un clic, con casi todo el fondo todavía pegado"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].detail": {
-      "h": "26613805c34c",
-      "t": "un clic"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].alt": {
-      "h": "69afae2c877d",
-      "t": "El búho en PhotoCraft tras dibujar un recuadro a su alrededor, con restos de fondo detrás de la cabeza y entre las orejas"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].detail": {
       "h": "498b3f19aa47",
       "t": "con un recuadro"
     },
@@ -787,6 +739,14 @@
     "hl:photocraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:photocraft:ps[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:photocraft:ps[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     }
   }
 }

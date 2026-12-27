@@ -109,8 +109,8 @@
       "t": "**無料で、新しいアカウントも不要です。** アプリは無料です。必要なのは、すでに持っているメールとカレンダーのアカウントだけです。"
     },
     "alt:outlook:app:thunderbird.rev.bad[0]": {
-      "h": "341e0477e79d",
-      "t": "**古い .pst ファイルだけでは不十分です。** Thunderbird は、同じ Windows コンピューターで Outlook 自身を介してのみ Outlook メールをインポートします。コピーを確認するまで原本ファイルを保持してください。"
+      "h": "5f2e3978ec6f",
+      "t": "**古い .pst ファイルだけでは不十分です。** Thunderbird が Outlook のメールをインポートできるのは、同じ Windows コンピュータ上で Outlook 自体を経由した場合のみです。.pst ファイル単体では何も取り込まれません。"
     },
     "alt:outlook:app:thunderbird.rev.bad[1]": {
       "h": "962853f86be7",
@@ -201,8 +201,8 @@
       "t": "**会社が入れてくれない場合があります。** 勤務先が外部アプリを許可していないため、仕事用アカウントが拒否した人もいます。まず IT チームに確認してください。"
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "6626c434ee7f",
-      "t": "**受信だけでなく送信もできるか確認してください。** MailCraft の開発元は、一部の Outlook.com アカウントで送信メールが送信トレイに残ることがあると注意しています。乗り換える前に、デスクトップアプリから自分宛てにテストメールを送ってください。"
+      "h": "8317456cf415",
+      "t": "**一部の Outlook.com アカウントでは、送信メールが Outbox に滞ってしまいます。** MailCraft の製作者もこれについて警告しています。"
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
       "h": "5c948ee38f15",
@@ -285,8 +285,8 @@
       "t": "MailCraft のドキュメント"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "54ed1e2fad78",
-      "t": "コピーを確認するまで元の .pst を保管し、**仕事用アカウントで使う前に送信をテストしてください**。"
+      "h": "a0d211dc77de",
+      "t": "**古い .pst アーカイブを移行するには、Windows 上の Outlook 自体が必要です。**"
     },
     "alt:outlook:compat.table.caption": {
       "h": "0522e5c60099",
@@ -433,8 +433,8 @@
       "t": "MailCraftのデスクトップアプリは接続できますが、会社側の事前承認が必要な場合があります。ここのbrowser editionではできません。ThunderbirdではMicrosoft 365アカウントを設定できます。送信が機能するかは確認していないので、仕事で頼る前に確認してください。"
     },
     "cmp:outlook:row:outlook-com.note": {
-      "h": "dbd2374a1458",
-      "t": "MailCraft はこのメールを受信できます。新しいアカウントの多くでは Microsoft が他のアプリからの送信を切り替えているため、メッセージは Outbox で待機します。送信した会議招待や返信は届かない場合があります。Thunderbird は Microsoft サインインで Outlook.com と Hotmail アカウントにサインインできます。アカウントで送信が機能するか、頼る前に確認してください。"
+      "h": "789c74f2058f",
+      "t": "MailCraft はこのメールを受信できます。新しいアカウントの多くでは、Microsoft が他のアプリからの送信をオフにしているため、メッセージは Outbox で待機します。送信した会議招待や返信は届かない場合があります。Thunderbird は Microsoft サインインで Outlook.com アカウントと Hotmail アカウントにサインインできます。"
     },
     "cmp:outlook:row:phone.note": {
       "h": "135640f155b4",
@@ -585,8 +585,8 @@
       "t": "Outlook をやめるとメールは削除されますか？"
     },
     "cmp:outlook:qa[5][1]": {
-      "h": "46c1f04f67eb",
-      "t": "**Outlook を削除する前に、MailCraft でメールを見られることを確認してください。** パソコンにしか保存されていないものはバックアップしてください。"
+      "h": "a4fd5dbd7ad7",
+      "t": "**MailCraft が同じメールを表示してからでなければ、Outlook は削除できません。** コンピュータ上にのみ保存されたものは、他のどこにも存在しません。"
     },
     "cmp:outlook:qa[5][2]": {
       "h": "e0fe5948aef3",

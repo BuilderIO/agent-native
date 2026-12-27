@@ -216,10 +216,6 @@
       "h": "5f410d0f28cf",
       "t": "**Oui. Dans un projet Git, sélectionnez plusieurs modèles avec Maj-clic dans le sélecteur de modèles d’un nouveau fil.** Chacun traite la même demande dans son propre fil et sa propre copie du projet. Vous comparez ensuite les résultats vous-même."
     },
-    "rev:t3:story:several-models.b[1].img[0].alt": {
-      "h": "621d21b9375e",
-      "t": "T3 Code avec une liste de conversations à gauche et une demande traitée par Claude, Codex, Muse et Gemini"
-    },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",
       "t": "Sources : "

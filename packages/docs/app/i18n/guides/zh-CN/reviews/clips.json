@@ -117,8 +117,8 @@
       "t": "我可以把 Loom 视频迁移到 Agent-Native Clips 吗？"
     },
     "rev:clips:compat.body": {
-      "h": "d77a8b4b1544",
-      "t": "**如果 Clips 只能嵌入原视频，无法将 MP4 复制到您的存储空间，请保留 Loom 中的原视频。**"
+      "h": "600e86d2c324",
+      "t": "**Clips 可以嵌入 Loom 视频，而不会把它的 MP4 复制到你的存储中。**"
     },
     "rev:clips:compat.evidence": {
       "h": "f7f318181c2e",
@@ -129,8 +129,8 @@
       "t": "导入的内容"
     },
     "rev:clips:compat.table.takeaway": {
-      "h": "8156762732b0",
-      "t": "从 Loom 删除任何内容之前，请确认导入的 Loom 链接是否已将 MP4 复制到您的存储空间，还是仅嵌入了播放器。"
+      "h": "862c3c7cd180",
+      "t": "**导入的 Loom 链接可能只嵌入一个播放器，而不会把 MP4 复制到你的存储中。**"
     },
     "rev:clips:compat.table.caption": {
       "h": "78a3cd0193e2",
@@ -219,10 +219,6 @@
     "rev:clips:story:comments.b[1].t[0]": {
       "h": "9eddce7efb28",
       "t": "时间轴上的标记会显示评论所在位置，您还可以将每条评论标记为已解决。我们没有亲自尝试添加评论。"
-    },
-    "rev:clips:story:comments.b[2].img[0].alt": {
-      "h": "45fe5ce1736e",
-      "t": "Agent-Native Clips 中正在播放的结账流程演示视频，视频下方列有章节，旁边有两条评论"
     },
     "rev:clips:qa[0][0]": {
       "h": "8e912913775e",

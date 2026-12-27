@@ -117,8 +117,8 @@
       "t": "Google Photos のライブラリを Immich に移せますか？"
     },
     "rev:immich:compat.body": {
-      "h": "2603f26eb509",
-      "t": "**削除する前に、Takeoutからダウンロードしたファイルをすべて確認しましょう。**大きなライブラリは複数のファイルに分かれることがあります。編集済み写真の日付やキャプションを比べ、失いたくない古い写真がないか確認してください。"
+      "h": "8d5ab79008c4",
+      "t": "**Google Takeout のエクスポートは複数のダウンロードにまたがることがある。** Google Photos のユーザー1人が、Takeout で写真が欠けていたと報告した。"
     },
     "rev:immich:compat.evidence": {
       "h": "b8373b0a951a",
@@ -129,8 +129,8 @@
       "t": "移行するデータ"
     },
     "rev:immich:compat.table.takeaway": {
-      "h": "f0e19e03f2b4",
-      "t": "写真、アルバム、説明が移行できたことを確認するまで、Google Photos は残しておきましょう。移行はテストしていません。"
+      "h": "4fa580356668",
+      "t": "**Google Photos の移行はテストしていない。** すべての写真、アルバム、キャプションが Immich に移行できるかどうかは分からない。"
     },
     "rev:immich:compat.table.col[0]": {
       "h": "6e7d50e84f47",

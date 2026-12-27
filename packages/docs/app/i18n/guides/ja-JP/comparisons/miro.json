@@ -133,12 +133,12 @@
       "t": "Excalidrawは、ゲストとスケッチできる無料のホワイトボードです。ゲストは**登録せずにリンクから参加できます**。"
     },
     "alt:miro:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidrawで作ったローンチ計画。「Build」のボックスを右に動かして戻しても、矢印はつながったままです。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw の共有リンク用アクセス フローチャートです。「Has access?」のひし形を下にドラッグすると、結ばれた 3 本の矢印も一緒に移動します。その後、元に戻します。"
     },
     "alt:miro:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidrawで作ったローンチ計画。「Build」のボックスを右に動かして戻しても、矢印はつながったままです。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw の共有リンク用アクセス フローチャートです。「Has access?」のひし形を下にドラッグすると、結ばれた 3 本の矢印も一緒に移動します。その後、元に戻します。"
     },
     "alt:miro:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -353,16 +353,16 @@
       "t": "Miro から乗り換えても、ボードの編集を続けられますか？"
     },
     "alt:miro:compat.body": {
-      "h": "2724d92c9035",
-      "t": "**完成したボードは共有用にコピーを保存してから**、新しいツールでライブ描画を最初から作り直します。"
+      "h": "a84369702ccb",
+      "t": "**Miro ボード全体は、編集可能なファイルとして移行できません。** Excalidraw も Mermaid Live Editor も Miro ボードをインポートしないため、それらでは新しいライブ描画を一から始めることになります。"
     },
     "alt:miro:compat.evidence": {
       "h": "95d2e04f236c",
       "t": "Excalidraw の移行ツールに関する料金プラン"
     },
     "alt:miro:compat.table.takeaway": {
-      "h": "5c1f59f0a80a",
-      "t": "チームがまだ編集している間は元を Miro に保持してください。どちらの代替案も Miro ボード全体をインポートする方法を挙げていません。"
+      "h": "bd3fce736b47",
+      "t": "**どちらの代替アプリも Miro ボード全体をインポートしません。** 編集可能な図表として引き継げるのは Mermaid フローチャート (.mmd) だけです。"
     },
     "alt:miro:compat.table.caption": {
       "h": "e180eaf4bf65",

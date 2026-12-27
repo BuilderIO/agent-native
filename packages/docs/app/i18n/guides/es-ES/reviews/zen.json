@@ -93,12 +93,8 @@
       "t": "**El uso de memoria y los fallos en algunos sitios pueden echar para atrás a algunas personas.** Un usuario informa de un consumo elevado de memoria. Otra persona volvió a Arc porque algunos sitios interactivos no se veían bien.\n\nPrueba Zen con las pestañas que sueles tener abiertas en un día normal antes de decidirte."
     },
     "rev:zen:slides[0].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Una página inventada de Harbor Home en Zen, con las pestañas en una barra lateral a la izquierda. La página se desplaza hacia abajo por notas numeradas, se detiene y luego vuelve al principio."
-    },
-    "rev:zen:slides[0].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Una página inventada de Harbor Home en Zen, con las pestañas en una barra lateral a la izquierda. La página se desplaza hacia abajo por notas numeradas, se detiene y luego vuelve al principio."
+      "h": "a5115b13e8f0",
+      "t": "Dos páginas una junto a la otra en Zen, una con una foto de toda la Tierra y otra con la Tierra sobre la Luna, y las pestañas en una barra lateral a la izquierda"
     },
     "rev:zen:perf": {
       "h": "a56643c261a0",
@@ -544,14 +540,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:reviews/zen:Arc:Development.s": {
-      "h": "2f877c021dc4",
-      "t": "Arc dejó de funcionar en Mac y Windows el 22 de diciembre de 2026."
-    },
-    "gr:reviews/zen:Arc:Development.st": {
-      "h": "4bc7f76d36ad",
-      "t": "Ya no disponible"
-    },
     "gr:reviews/zen:Arc:Features.s": {
       "h": "2f877c021dc4",
       "t": "Arc dejó de funcionar en Mac y Windows el 22 de diciembre de 2026."
@@ -623,6 +611,18 @@
     "hl:zen[4].source": {
       "h": "54a0ad7979dc",
       "t": "Flathub, 2026"
+    },
+    "rev:zen:win.alt": {
+      "h": "a5115b13e8f0",
+      "t": "Dos páginas una junto a la otra en Zen, una con una foto de toda la Tierra y otra con la Tierra sobre la Luna, y las pestañas en una barra lateral a la izquierda"
+    },
+    "rev:zen:slides[0].credit[0]": {
+      "h": "0ab9772f2aab",
+      "t": "Tripulación del Apolo 17 de la NASA"
+    },
+    "rev:zen:slides[0].credit[1]": {
+      "h": "23a3bd8b5611",
+      "t": "Bill Anders, NASA"
     }
   }
 }

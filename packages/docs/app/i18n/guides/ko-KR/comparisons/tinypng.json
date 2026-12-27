@@ -369,8 +369,8 @@
       "t": "픽셀 이미지로 다시 저장"
     },
     "alt:tinypng:compat.table.row[1].c[2]": {
-      "h": "fd89d34390b7",
-      "t": "다운로드하기 전에 브라우저에서 원본과 용량이 줄어든 사본을 비교하세요. **HEIC는 Chrome이 아니라 Safari에서 열립니다.**"
+      "h": "81778e77835c",
+      "t": "분할 미리보기에서는 다운로드하기 전에 원본과 더 작은 복사본을 나란히 보여준다. **HEIC는 Chrome이 아니라 Safari에서 열린다.**"
     },
     "alt:tinypng:cred[0].text": {
       "h": "0eabe156eddc",

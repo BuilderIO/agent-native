@@ -133,12 +133,12 @@
       "t": "O Excalidraw é um quadro branco gratuito para desenhar com convidados. Eles podem **participar pelo link sem criar uma conta**."
     },
     "alt:miro:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Um plano de lançamento no Excalidraw. A caixa Build é arrastada para a direita e de volta, e suas setas ficam presas."
+      "h": "b73d1aee06a2",
+      "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "alt:miro:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Um plano de lançamento no Excalidraw. A caixa Build é arrastada para a direita e de volta, e suas setas ficam presas."
+      "h": "b73d1aee06a2",
+      "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "alt:miro:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -353,16 +353,16 @@
       "t": "Posso continuar editando um quadro do Miro se eu trocar?"
     },
     "alt:miro:compat.body": {
-      "h": "2724d92c9035",
-      "t": "**Salve uma cópia do quadro finalizado para compartilhar**, depois comece o desenho ao vivo de novo na nova ferramenta."
+      "h": "a84369702ccb",
+      "t": "**Quadros inteiros do Miro não são transferidos como arquivos editáveis.** Nem o Excalidraw nem o Mermaid Live Editor importa um quadro do Miro, então novos desenhos ao vivo começam do zero neles."
     },
     "alt:miro:compat.evidence": {
       "h": "95d2e04f236c",
       "t": "Planos do Excalidraw para ferramentas de migração"
     },
     "alt:miro:compat.table.takeaway": {
-      "h": "5c1f59f0a80a",
-      "t": "Mantenha o original no Miro enquanto sua equipe ainda o edita. Nenhuma alternativa lista um jeito de importar um quadro inteiro do Miro."
+      "h": "bd3fce736b47",
+      "t": "**Nenhuma das alternativas importa um quadro inteiro do Miro.** Somente fluxogramas Mermaid (.mmd) são transferidos como diagramas editáveis."
     },
     "alt:miro:compat.table.caption": {
       "h": "e180eaf4bf65",

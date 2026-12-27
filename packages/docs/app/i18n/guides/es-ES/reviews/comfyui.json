@@ -369,8 +369,8 @@
       "t": "Este pequeño ejemplo solo cambia el tamaño de una foto, así que no necesita un modelo de IA. Para crear una imagen a partir de palabras hacen falta más nodos y un archivo de modelo de varios gigabytes."
     },
     "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
-      "h": "b8f4283aff36",
-      "t": "Guarda la foto original, los modelos y los complementos junto al PNG, ya que el flujo de trabajo solo indica a ComfyUI qué archivos debe usar. Elimina los metadatos de las copias que compartas si quieres mantener privados tus textos y ajustes."
+      "h": "8361b08206f8",
+      "t": "El PNG guardado almacena solo el grafo del flujo de trabajo, no la foto fuente, los modelos ni los complementos a los que apunta. Elimina los metadatos de las copias compartidas si quieres que tus prompts y ajustes sigan siendo privados."
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
       "h": "6960686d4291",

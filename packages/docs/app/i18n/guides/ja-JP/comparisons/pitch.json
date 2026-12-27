@@ -109,12 +109,12 @@
       "t": "DeckCraftは、既存のPowerPoint資料を編集できる無料エディターです。Getからインストールできるバージョンは**お使いのパソコンのフォントを使えない**ため、会社のテンプレートはよく確認してください。"
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
-      "h": "c0a95797c71f",
-      "t": "DeckCraft で開いた旅行スライドショー。左にサムネイル、中央にタイトルスライドがあります。"
-    },
-    "alt:pitch:app:deckcraft.slides[1].alt": {
       "h": "781b4750a7c8",
       "t": "DeckCraft の NASA スライドで選択されたテキストボックスです。"
+    },
+    "alt:pitch:app:deckcraft.slides[1].alt": {
+      "h": "c0a95797c71f",
+      "t": "DeckCraft で開いた旅行スライドショー。左にサムネイル、中央にタイトルスライドがあります。"
     },
     "alt:pitch:app:deckcraft.rev.good[0]": {
       "h": "22c692b399f9",
@@ -337,8 +337,8 @@
       "t": "Pitch デッキは開きますか？"
     },
     "alt:pitch:compat.body": {
-      "h": "0b712c523289",
-      "t": "**元の資料はPitchに残しましょう。** 有料のPitchプランならPowerPointファイルに書き出してDeckCraftで使えますが、この移行はテストしていません。\n\nアニメーションは作り直し、アップロードした動画は静止画になるため差し替えが必要です。Open Slideでは、書き出した資料を読み込めません。"
+      "h": "d5d592e5bc46",
+      "t": "**書き出した PowerPoint コピーは未テストです。** 有料の Pitch プランでは DeckCraft 向けに PowerPoint ファイルを書き出せますが、その受け渡しはテストしていません。\n\n**アニメーションとアップロードしたビデオは書き出しでは保持されません。** ビデオは静止画になり、Open Slide は書き出したデッキをインポートできません。"
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",

@@ -220,10 +220,6 @@
       "h": "3d77cf52fdb3",
       "t": "**簡單的文字投影片匯出到 PowerPoint 時文字仍可編輯，但表格和動畫未經檢查。**"
     },
-    "rev:openslide:story:share-the-deck.b[2].t[0]": {
-      "h": "57ca394b6d31",
-      "t": "有兩位使用者回報動畫遺失，另一位則遇到表格編輯問題。如果客戶需要在 PPTX 中保留這些元素，請用 PowerPoint 製作簡報。"
-    },
     "rev:openslide:qa[0][0]": {
       "h": "f3e9b810e3f7",
       "t": "可以匯出可編輯的 PowerPoint 投影片嗎？"
@@ -443,6 +439,14 @@
     "rev:openslide:note:tables": {
       "h": "612bb79aef77",
       "t": "PowerPoint 可插入可編輯的表格。Open Slide 沒有新增表格的按鈕，但您或程式設計代理程式可以在投影片程式碼中撰寫表格。"
+    },
+    "rev:openslide:story:share-the-deck.b[3].t[0]": {
+      "h": "57ca394b6d31",
+      "t": "有兩位使用者回報動畫遺失，另一位則遇到表格編輯問題。如果客戶需要在 PPTX 中保留這些元素，請用 PowerPoint 製作簡報。"
+    },
+    "rev:openslide:story:share-the-deck.b[2].img[0].alt": {
+      "h": "1b6b90bba488",
+      "t": "Open Slide 匯出的簡報，在 PowerPoint 中開啟，並選取其 SCIENCE 文字方塊以進行編輯"
     }
   }
 }

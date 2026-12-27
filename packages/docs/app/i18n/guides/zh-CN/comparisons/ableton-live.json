@@ -21,8 +21,8 @@
       "t": "Ableton Live 让你在节拍不停时试新的片段组合。录音、乐器、效果和自动化都在，**你可以买断它，不用租**。你也能用 VST 插件。"
     },
     "alt:ableton-live:orig.bad": {
-      "h": "b0e4991f0b62",
-      "t": "**Live Intro 卡在 16 条轨道。** 买之前先数一下你想单独混的鼓、和声和其它部分。"
+      "h": "af7a4df4f0c5",
+      "t": "**Live Intro 最多有 16 条轨道。** 鼓、和声和合成器的独立轨道很快就会填满这个上限。"
     },
     "alt:ableton-live:orig.slides[0].alt": {
       "h": "67ecce9ea9c8",
@@ -53,8 +53,8 @@
       "t": "**入门版轨道上限很低。** Live Intro 卡在 16 条轨道，如果你鼓和人声分开混，很快就满了。"
     },
     "alt:ableton-live:orig.rev.bad[1]": {
-      "h": "3241edb95590",
-      "t": "**Live 延迟会让表演者措手不及。** 一位吉他手通过 Live 听到的延迟大到要回到踏板，所以演出前先测你的声卡。"
+      "h": "e3d2f691265d",
+      "t": "**Live 的延迟可能让演出者措手不及。** 一位吉他手通过 Live 听到了足够的延迟，于是回头改用效果器。"
     },
     "alt:ableton-live:orig.rev.q[0].text": {
       "h": "45ab05e0eb0a",
@@ -81,8 +81,8 @@
       "t": "Ableton Live 崩得多吗？"
     },
     "alt:ableton-live:orig.rev.qa[0].a": {
-      "h": "51a2511d7b9d",
-      "t": "**一份报告无法说明 Live 崩溃的频率。**一位音乐人报告说，几乎每次使用时都会崩溃。\n\n在舞台上依赖 Live 之前，请用自己的插件试试运行一个要求较高的工程。"
+      "h": "4db75e754c16",
+      "t": "**一条报告无法说明 Live 多久崩溃一次。** 一位音乐家报告几乎每次演出都会崩溃，不过我们没有对 Live 做稳定性测试。"
     },
     "alt:ableton-live:orig.rev.qa[0].sources[0]": {
       "h": "26a2664722ef",
@@ -197,8 +197,8 @@
       "t": "我能在 openDAW 里开始一首歌，在 Ableton Live 里做完吗？"
     },
     "alt:ableton-live:app:opendaw.rev.qa[0].a": {
-      "h": "c1a400a4aa2d",
-      "t": "**将混音作为音频导入 Live。**您可以在 Live 中为它录制人声。\n\n如果您想修改音符或重新平衡各个乐器，请保留 openDAW 项目。"
+      "h": "e9b925a574d7",
+      "t": "**把混音以音频形式导入 Live。** 你可以在 Live 里在其上方录制人声。\n\n音频导出会把混音固定下来，因此音符编辑和重新平衡要留在 openDAW 项目中完成。"
     },
     "alt:ableton-live:app:opendaw.rev.qa[0].sources[0]": {
       "h": "4980b1d0e033",
@@ -349,8 +349,8 @@
       "t": "从 Ableton Live 导出"
     },
     "alt:ableton-live:compat.table.takeaway": {
-      "h": "34178b4b28fb",
-      "t": "**在导出的音频和 MIDI 每小节都能对齐之前，先保留 Live Set。**"
+      "h": "a02c765af7df",
+      "t": "**两款免费应用都打不开 Live Sets (.als)。** 完成的声音导出音频，想重写的部分导出 MIDI。"
     },
     "alt:ableton-live:compat.table.caption": {
       "h": "d9ea629efe59",
@@ -437,8 +437,8 @@
       "t": "长按和弦能变成单音音型吗？"
     },
     "orig:ableton-live:st:helio-arpeggios.body": {
-      "h": "fd961ce53eb8",
-      "t": "Live 内置琶音器。**Helio 需要先有一个音型。**您可以用选中的音符创建音型，也可以通过 Arpeggio patterns 模组添加五种音型。试着在至少包含三个音符的和弦上使用一种音型。撤销即可恢复原和弦。"
+      "h": "03f447d56503",
+      "t": "Live 包含琵音器，而**Helio 需要先有一个模式。** 你可以从选中的音符生成一个模式，或用 Arpeggio patterns 模组添加五个模式。\n\n每个模式都适用于至少包含三个音符的和弦，Undo 可以恢复原来的和弦。"
     },
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",

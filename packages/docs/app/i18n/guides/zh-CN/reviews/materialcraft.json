@@ -213,16 +213,12 @@
       "t": "转角处的表面效果会怎样？"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3df4f1f48621",
-      "t": "**3D 预览让您可以轻松判断边缘的光泽。**看着方块旋转时光线掠过边角，再将表面效果与平面视图进行比较。"
+      "h": "3bacc7aaf39d",
+      "t": "**3D 预览让你很容易判断边缘的光泽。** 立方体转动时，高光会扫过各个角落，展示表面有多光亮。"
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
       "h": "c22e2bbeeb19",
       "t": "平面视图更便于发现平铺重复，而 3D 预览使用的是它自己的灯光，不是你最终场景的灯光。"
-    },
-    "rev:materialcraft:story:check-the-finish.clip.alt": {
-      "h": "73148ce02f05",
-      "t": "MaterialCraft 内置的 Atomic 节点图，其中打开了 3D Rounded 立方体和 2D 预览。在 3D 视图中拖动可旋转着色立方体，再次拖动可恢复初始角度。"
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",

@@ -57,8 +57,8 @@
       "t": "**Trabalho remunerado exige assinatura.** Uma pessoa física paga $109 pelo primeiro ano. O DBeaver Community é gratuito para o mesmo trabalho."
     },
     "alt:datagrip:orig.rev.bad[2]": {
-      "h": "b9d70d6409f5",
-      "t": "**O suporte varia por banco de dados.** A JetBrains lista Firebird e Teradata com suporte básico. Verifique a ajuda de SQL da qual você depende antes de migrar qualquer um deles para o DataGrip."
+      "h": "b0ad5c89f35c",
+      "t": "**O suporte varia de acordo com o banco de dados.** A JetBrains lista Firebird e Teradata no suporte básico, então o trabalho nesses bancos de dados depende apenas da ajuda básica de SQL."
     },
     "alt:datagrip:orig.rev.q[0].text": {
       "h": "29c2c6b51325",

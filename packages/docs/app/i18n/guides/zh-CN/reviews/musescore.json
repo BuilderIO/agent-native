@@ -173,8 +173,8 @@
       "t": "MuseScore Studio 可以打开其他应用中的乐谱吗？"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "19766866504b",
-      "t": "**可以，用 MusicXML，但可能出现标记重叠。** 下面的 Beethoven 弦乐四重奏里，连线和力度都迁移过来了，只有 “sempre” 压在了 “pp” 上面。\n\n那份乐谱来自较早的 MuseScore 版本，所以 Sibelius 导出的表现可能不同。每位演奏者仍有自己关联的分谱标签页，就像下面的大提琴分谱一样。"
+      "h": "be9be8bf17f1",
+      "t": "**可以通过 MusicXML 导入，但标记可能会重叠。** 在下文的贝多芬四重奏中，连线和力度都保留了下来，但 “sempre” 落到了 “pp” 上面。\n\n那份总谱来自较早版本的 MuseScore，所以 Sibelius 导出的文件表现可能不同。"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -448,9 +448,21 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News，2022"
     },
-    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+    "rev:musescore:story:notation-and-parts.img[0].alt": {
       "h": "c2c9d8d327e7",
       "t": "MuseScore Studio 里的《Grosse Fuge》大提琴分谱，四位演奏者各有一个标签页"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "4b482646aba2",
+      "t": "MuseScore Studio 中一首名为 Harbor Prelude Study 的钢琴乐谱。在播放时，蓝线穿过前几个小节，然后播放回到开头。"
+    },
+    "rev:musescore:story:notation-and-parts.heading": {
+      "h": "1296fa99565c",
+      "t": "MuseScore Studio 能为合奏编写、播放并拆分分谱吗？"
+    },
+    "rev:musescore:story:notation-and-parts.body": {
+      "h": "6db3af79c34b",
+      "t": "**可以，任意规模的合奏都支持关联分谱和实时播放。** 音符时值沿顶部工具栏排列，旁边是力度和演奏法面板，下面的钢琴练习中播放会逐小节跟随总谱。\n\n每位演奏者还有一个关联分谱标签，如下文贝多芬《Grosse Fuge》的大提琴分谱所示，无需付费版即可导出为独立的 PDF、音频或 MusicXML。"
     }
   }
 }

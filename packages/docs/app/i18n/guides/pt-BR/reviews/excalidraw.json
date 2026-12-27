@@ -248,10 +248,6 @@
       "h": "aa62c1d75920",
       "t": "**Mova uma etapa em um fluxograma sem reconectar as setas.** O Miro é mais adequado se a equipe também precisa acompanhar no quadro as tarefas que surgirem."
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Um plano de lançamento no Excalidraw. A caixa Build é arrastada para a direita e de volta, e as setas continuam conectadas."
-    },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
       "t": "Onde guardar uma coleção de desenhos?"
@@ -559,6 +555,10 @@
     "hl:excalidraw[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
+      "h": "b3c6bdc555c6",
+      "t": "Um fluxograma de triagem de bugs em três etapas no Excalidraw depois de arrastar a caixa Triage para cima, com as setas de File report e para Ship fix ainda conectadas"
     }
   }
 }

@@ -117,8 +117,8 @@
       "t": "**Später senden ist keine Uhr.** Seine Schaltfläche Später senden speichert eine Nachricht zum späteren Senden, statt sie jetzt zu senden. Wir fanden keine Option zur Auswahl der Uhrzeit in der eingebauten App."
     },
     "alt:superhuman:app:thunderbird.rev.bad[2]": {
-      "h": "89e475ee70af",
-      "t": "**Prüfen Sie ein Arbeitskonto, bevor Sie sich darauf verlassen.** Die Einrichtung kann Microsoft Exchange- und Office 365-Server finden, und Ihr Arbeitgeber muss möglicherweise noch eine andere Mail-App erlauben."
+      "h": "f84c8cf8c056",
+      "t": "**Die Einrichtung findet Exchange- und Office-365-Server.** Dein Arbeitgeber muss trotzdem möglicherweise eine andere Mail-App erlauben."
     },
     "alt:superhuman:app:thunderbird.rev.qa[0].q": {
       "h": "a9591a1709d5",
@@ -177,8 +177,8 @@
       "t": "**Sie können E-Mails mit der Tastatur sortieren.** Im Code sind J und K oder die Pfeiltasten zum Wechseln zwischen Unterhaltungen, E zum Archivieren und R zum Antworten belegt."
     },
     "alt:superhuman:app:mail.rev.bad[0]": {
-      "h": "f678ec09a031",
-      "t": "**Prüfen Sie, wo Ihre geschäftlichen E-Mails liegen.** Agent-Native Mail verbindet sich nur mit Gmail. Wenn Sie Microsoft 365 verwenden, wählen Sie Thunderbird oder bleiben Sie bei Superhuman."
+      "h": "430aa631c26a",
+      "t": "**Agent-Native Mail verbindet sich nur mit Gmail.** Microsoft-365-Mail braucht Thunderbird oder Superhuman."
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
       "h": "d885432ae24e",

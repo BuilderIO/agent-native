@@ -189,8 +189,8 @@
       "t": "**ゲストは日時を選べます。** Agent-Native Calendar の予約可能時間から選びます。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "66238042b524",
-      "t": "**有料予約を受け付ける前に確認してください。** Agent-Native Calendar で支払いを受け取れるか、ゲストに独自の質問ができるかは確認できませんでした。"
+      "h": "32ac46b937d4",
+      "t": "**支払いの回収とカスタム質問は確認できていません。** Agent-Native Calendar で支払いを回収したり、ゲストに独自の質問をしたりできるかどうかは確認できませんでした。"
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",

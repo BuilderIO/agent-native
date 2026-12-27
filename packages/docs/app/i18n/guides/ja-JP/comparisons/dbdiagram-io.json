@@ -241,8 +241,8 @@
       "t": "drawDB のリリースノート"
     },
     "alt:dbdiagram-io:app:chartdb.intro": {
-      "h": "8ce06d361c81",
-      "t": "ChartDB は、**SQL から始めて、再び SQL としてエクスポートしたい**人向けのオープンソース図エディターです。インポートした DBML はよく確認してください。"
+      "h": "e190adc49974",
+      "t": "ChartDB は、**SQL から始めて、再び SQL として書き出したい人向けの**オープンソースの図表エディタです。"
     },
     "alt:dbdiagram-io:app:chartdb.slides[0].alt": {
       "h": "10d5b3df212c",
@@ -413,8 +413,8 @@
       "t": "図が開けても、何が失われることがありますか？"
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.body": {
-      "h": "be1eb07cf7ff",
-      "t": "**空の文字列と、デフォルト値なしは別の設定です。**サンプル DBML ファイルでは、Agent-Native からインストールした drawDB 版で、テキスト列の空のデフォルト値が削除されました。2 つ目のコピーでは、空でない値は保持されました。図を使う前に列の設定を確認してください。"
+      "h": "66be53fd99de",
+      "t": "**空文字列と「初期値なし」は別の設定です。** サンプルの DBML ファイルでは、Agent-Native がインストールした drawDB 版がテキスト列の空の初期値を取り除いてしまいました。2 つ目のコピーでは空でない値が保持されました。"
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
       "h": "df51fd741ffd",
@@ -605,8 +605,8 @@
       "t": "ChartDBでdbdiagram.ioの図を開けますか？"
     },
     "cmp:dbdiagram-io:qa[0][1]": {
-      "h": "6ea3070d609b",
-      "t": "**確実には開けません。** ChartDBがDBMLテキストを受け付けても、Importを選んだ後に何も起きないことがありました。図を開けた場合も、テキストフィールドの初期設定を確認してください。"
+      "h": "9daa8b58df15",
+      "t": "**ChartDB は DBML を受け取っても、Import で何もしないことがあります。** 開ける図表でも、テキストフィールドの初期値が間違っていることがあります。"
     },
     "cmp:dbdiagram-io:qa[0][2]": {
       "h": "cd112c165a26",

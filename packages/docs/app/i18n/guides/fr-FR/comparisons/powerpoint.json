@@ -97,16 +97,16 @@
       "t": "**DeckCraft ouvre et enregistre les fichiers PowerPoint**, avec les onglets, les miniatures et les notes du présentateur à l’endroit où les utilisateurs de PowerPoint s’y attendent."
     },
     "alt:powerpoint:app:deckcraft.slides[0].alt": {
+      "h": "781b4750a7c8",
+      "t": "Une zone de texte sélectionnée sur une diapositive NASA dans DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[1].alt": {
       "h": "c0a95797c71f",
       "t": "DeckCraft ouvert sur un diaporama de voyage, avec les vignettes à gauche et la diapositive de titre au centre."
     },
-    "alt:powerpoint:app:deckcraft.slides[1].alt": {
+    "alt:powerpoint:app:deckcraft.slides[2].alt": {
       "h": "4ffa4094d973",
       "t": "La diapositive de couverture NASA dans DeckCraft."
-    },
-    "alt:powerpoint:app:deckcraft.slides[2].alt": {
-      "h": "781b4750a7c8",
-      "t": "Une zone de texte sélectionnée sur une diapositive NASA dans DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.slides[3].alt": {
       "h": "f443db4604c4",

@@ -117,8 +117,8 @@
       "t": "**稍後寄送不是排程工具。**它的「稍後寄送」按鈕會把訊息存起來稍後再寄，而不是現在就寄。我們在內建應用程式中沒有找到可指定寄送時間的選項。"
     },
     "alt:superhuman:app:thunderbird.rev.bad[2]": {
-      "h": "89e475ee70af",
-      "t": "**依賴之前，請先確認工作帳戶。**設定流程可以找到 Microsoft Exchange 和 Office 365 伺服器，但你的雇主可能仍需允許使用其他郵件應用程式。"
+      "h": "f84c8cf8c056",
+      "t": "**設定會找到 Exchange 與 Office 365 伺服器。** 你的雇主可能仍需允許另一款郵件應用程式。"
     },
     "alt:superhuman:app:thunderbird.rev.qa[0].q": {
       "h": "a9591a1709d5",
@@ -177,8 +177,8 @@
       "t": "**您可以用鍵盤整理郵件。** 其程式碼設定 J 和 K 或方向鍵來瀏覽對話、E 封存，以及 R 回覆。"
     },
     "alt:superhuman:app:mail.rev.bad[0]": {
-      "h": "f678ec09a031",
-      "t": "**先確認您的工作郵件使用哪個服務。** Agent-Native Mail 只連結 Gmail。如果您使用 Microsoft 365，請選 Thunderbird 或繼續使用 Superhuman。"
+      "h": "430aa631c26a",
+      "t": "**Agent-Native Mail 僅連接到 Gmail。** Microsoft 365 郵件需要 Thunderbird 或 Superhuman。"
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
       "h": "d885432ae24e",

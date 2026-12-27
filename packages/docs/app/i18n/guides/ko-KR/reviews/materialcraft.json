@@ -213,16 +213,12 @@
       "t": "모서리에서 마감이 어떻게 보일까요?"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3df4f1f48621",
-      "t": "**3D 미리보기에서는 가장자리의 광택을 쉽게 확인할 수 있습니다.** 큐브가 돌 때 빛이 모서리에 닿는 모습을 보고 평면 보기의 마감과 비교해 보세요."
+      "h": "3bacc7aaf39d",
+      "t": "**3D 미리 보기 덕분에 모서리를 따라 빛이 도는 정도를 쉽게 판단할 수 있습니다.** 큐브가 회전하면 하이라이트가 모서리를 따라 이동하며 표면의 광택 정도를 보여 줍니다."
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
       "h": "c22e2bbeeb19",
       "t": "평면 뷰를 사용하면 타일 반복을 더 쉽게 찾을 수 있고, 3D 미리보기에서는 최종 장면이 아니라 자체 조명을 사용합니다."
-    },
-    "rev:materialcraft:story:check-the-finish.clip.alt": {
-      "h": "73148ce02f05",
-      "t": "MaterialCraft에 열린 기본 Atomic 노드 그래프, 3D Rounded 큐브 및 2D 미리보기. 3D 보기에서 드래그하면 음영 처리된 큐브가 회전하고 다시 드래그하면 시작 각도로 돌아옵니다."
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",

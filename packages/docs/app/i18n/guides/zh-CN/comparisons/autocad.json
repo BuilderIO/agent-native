@@ -157,8 +157,8 @@
       "t": "**链接图纸需要桌面应用。** 网页应用拒收了 DWG 附件，并把链接的 DXF 在单独标签页打开，而不是显示在图纸中。"
     },
     "alt:autocad:app:cadcraft.rev.bad[2]": {
-      "h": "90bba9a7b28a",
-      "t": "**留一份你的打印设置副本。** CADCraft 说它无法读取 AutoCAD 的二进制 CTB 或 STB 文件，那些文件控制线条在纸上的样子。"
+      "h": "5a8bdf22aa2e",
+      "t": "**AutoCAD 绘图样式无法带过去。** CADCraft 无法读取控制线条在纸上外观的二进制 CTB 或 STB 文件。"
     },
     "alt:autocad:app:cadcraft.rev.q[0].text": {
       "h": "01a433e00a87",
@@ -585,8 +585,8 @@
       "t": "更改测量值后，这个部件还合适吗？"
     },
     "orig:autocad:st:librecad-stretch-dimensions.body": {
-      "h": "41b6fed6cbdd",
-      "t": "**除了数值，也要检查轮廓。**我们第一次在 LibreCAD 中拉伸时，旧的测量值仍然保留。下一次将 37 改成了 47，但垂直边现在变成了斜边。选择要拉伸的对象时，也要选中定义尺寸的点。"
+      "h": "0241eeea2a4a",
+      "t": "**尺寸已更新，但零件形状变了。** 我们在 LibreCAD 中的第一次拉伸把旧的测量值留在了原处。\n\n当我们把标注点也包含进去时，测量值从 37 变成了 47，但竖直边缘开始倾斜。"
     },
     "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
