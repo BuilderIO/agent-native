@@ -583,6 +583,11 @@ credit(
   "/store-preview/guides/word/report-onlyoffice.webp",
 );
 credit(
+  works.connectedInteractionKit,
+  "/store-preview/guides/designcraft/pdf-before-page.webp",
+  "/store-preview/guides/designcraft/designcraft-import-loss.webp",
+);
+credit(
   works.hackrpi,
   "/store-preview/guides/figcraft/mentor-queue-original.webp",
   "/store-preview/guides/figcraft/mentor-queue-returned.webp",
