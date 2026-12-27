@@ -168,7 +168,7 @@ it("explains the untimed app and links to the original test in each language", a
       "/" + segment + "/apps/alternatives/excel/#performance",
     );
     const rendered = await loadLocalizedReview(segment, "hyperframes");
-    assert(rendered);
+    assert(rendered && "performanceNote" in rendered.score);
     expect(rendered.score.performance).toBeCloseTo(60.08, 2);
     expect(rendered.score.performanceNote).toBeTruthy();
   }
