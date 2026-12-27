@@ -96,10 +96,10 @@ export const vikunja: AppGuide = {
       images: [
         {
           label: "Vikunja",
-          src: "/store-preview/guides/vikunja/sharing-result-vikunja.webp",
+          src: "/store-preview/guides/vikunja/sharing-result-vikunja.webp?v=354ed7333c",
           alt: "Vikunja’s Share this project panel for a fictional Neighborhood Tool Library project, shared read-only with user sam and with an active read-only share link set to List view, each with a delete button",
-          width: 1280,
-          height: 800,
+          width: 640,
+          height: 624,
         },
       ],
       credit: [

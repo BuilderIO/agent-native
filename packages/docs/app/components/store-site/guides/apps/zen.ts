@@ -272,9 +272,9 @@ export const zen: AppGuide = {
             {
               label: "Zen",
               detail: "Glance",
-              src: "/store-preview/guides/arc/zen-glance.webp",
+              src: "/store-preview/guides/arc/zen-glance.webp?v=558a96016d",
               alt: "A Zen glance panel over a trail guide article, showing a hand-drawn Cedar Ridge loop map while the article stays visible behind it",
-              width: 1440,
+              width: 1185,
               height: 900,
             },
           ],
