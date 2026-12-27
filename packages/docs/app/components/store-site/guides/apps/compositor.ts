@@ -27,8 +27,7 @@ export const compositor: AppGuide = {
       "**You need Apple silicon and macOS 26 or later.** There’s no official Windows or Linux version, but you can use PhotoCraft for free in a browser.",
     ],
   },
-  edition:
-    "Tested December 2026 · Compositor 2.1.1, with some checks from 1.9.5 · Apple silicon, macOS 26 or later",
+  edition: "Reviewed December 2026 · Apple silicon, macOS 26 or later",
   performance: photocraftCompositorPerformance.summary,
   choice: "A free, open-source alternative to Photoshop",
   reason:
@@ -63,33 +62,33 @@ export const compositor: AppGuide = {
           app: "Photoshop templates (19 checked)",
           cells: [
             { status: "partial", text: "10 of 19 passed" },
-            "Ten of 19 templates looked right in Compositor 1.9.5 and back in Photoshop with our edit intact. **Seven lost texture or shading** and two changed color.",
+            "Ten of 19 templates looked right both in Compositor and back in Photoshop with our edit intact. **Seven lost texture or shading** and two changed color.",
           ],
         },
         {
           app: "Sample PSDs (22 compared)",
           cells: [
             { status: "partial", text: "10 of 22 looked right" },
-            "Check color adjustments first. Compositor 2.1.1 skipped Brightness/Contrast, Exposure, Invert and Threshold layers. Curves made no visible difference. We excluded three 32-bit files and one artboard.",
+            "**Check color adjustments first.** Compositor skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference.",
           ],
         },
         {
           app: "Sample PSDs sent back to Photoshop",
           cells: [
             { status: "partial", text: "9 of 10 looked right" },
-            "After we added an empty layer in 2.1.1, nine of ten copies still looked right in Photoshop. Five of those nine were harder to edit. In a separate poster, version 1.9.5 **turned type into pixels**.",
+            "Nine of ten copies still looked right in Photoshop after we added an empty layer, but five of those nine were harder to edit. On a separate poster, Compositor **turned type into pixels**.",
           ],
         },
         {
           app: "Native Compositor project",
           cells: [
             { status: "verified", text: "Stays editable" },
-            "Headlines and layers stayed editable after closing and reopening in 1.9.5.",
+            "We could still edit headlines and layers after reopening the project.",
           ],
         },
       ],
       caption:
-        "Template check (19 files) used Compositor 1.9.5; small-sample PSD checks (22 of 26) used 2.1.1. The small samples show whether single Photoshop features look right, not how large projects open.",
+        "Each of the 22 small PSDs isolates a single Photoshop feature. We excluded three 32-bit files and one artboard from the original 26.",
     },
     body: "**Check color and type even when you see no warning.** Compositor listed most import problems, but a file combining clipping and blend modes changed without warning.\n\nFor clients who only need the finished design, send a PNG.",
     evidence: {
@@ -105,7 +104,7 @@ export const compositor: AppGuide = {
   proof: "changing-a-word-in-a-saved-compositor-project",
   comparison: "Features",
   tradeoff:
-    "Compositor covers type, layers, masks and color adjustments. **Keep the original project** because a Photoshop copy turns type into pixels and drops adjustment layers such as Curves.",
+    "**Keep the original project for revisions.** Compositor lets you edit type, layers, masks and color adjustments, but a Photoshop copy turns type into pixels and drops adjustment layers such as Curves.",
   takeaway:
     "**Choose Compositor to make your own Mac graphics.** Reuse the same project for each podcast cover or tour poster and export a fresh picture.\n\n**Check every client PSD before sending it back.** Text becomes pixels, and colors or lettering can change.",
   method: [
@@ -258,7 +257,7 @@ export const compositor: AppGuide = {
       result:
         "**Check the last letter of every line before publishing.** Compositor showed NICE as NIC and LYON as LYO on screen and in the export, even with the font installed.\n\nPhotoshop and PhotoCraft showed both words in full. Try PhotoCraft first for posters with lots of type.",
       advice:
-        "If a letter is missing, drag the text box wider. That brought ours back, though the word then needed centering again. It’s a quick fix on one poster and a slow one across a set.",
+        "Widening the text box brought the missing letter back, but we had to center the word again. That’s a quick fix on one poster and a slow one across a set.",
       evidence: {
         label: "Compare the type layers and exports",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",

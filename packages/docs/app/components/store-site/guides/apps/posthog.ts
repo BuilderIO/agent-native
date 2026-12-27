@@ -103,9 +103,9 @@ export const posthog: AppGuide = {
         },
         {
           text: [
-            "Amplitude lists one active experiment at a time on Free and Plus. The results chart is only on Growth and Enterprise, according to its ",
+            "Amplitude lists one active experiment at a time on Free and Plus. Its ",
             { text: "pricing page", href: "https://amplitude.com/pricing" },
-            ". Check which results you’ll see before you move a test.",
+            " offers the results chart only on Growth and Enterprise. Check which results you’ll see before you move a test.",
           ],
         },
         {
