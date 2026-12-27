@@ -1036,14 +1036,6 @@
       "h": "b3f39a11a93e",
       "t": "O que o Google Docs inclui"
     },
-    "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "a1726b606be0",
-      "t": "Nossa ferramenta de tempo não suportava o GenOffice Docs para as três tarefas do teste do Word ilustrado. Em um [teste separado em um documento de 2,400 páginas](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), o GenOffice Docs obteve um D e o LibreOffice Writer um A."
-    },
-    "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Não avaliado"
-    },
     "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
       "h": "81dca15370a6",
       "t": "Em nosso primeiro teste, não pudemos dizer se as diferenças vinham dos apps ou de fontes substitutas. O segundo teste parou durante a configuração, antes que pudéssemos conferir as fontes ou pontuar qualquer arquivo."
@@ -1071,6 +1063,10 @@
     "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
       "h": "44e6e0bb622e",
       "t": "O ONLYOFFICE Document Editor recebeu sua nota de velocidade em nosso teste com o Microsoft Word. O Google Docs não participou desse teste."
+    },
+    "cmp:google-docs:speed[GenOffice Docs]": {
+      "h": "4ce2a595e7ee",
+      "t": "O Google Docs não participou desse teste. Em um Mac, comparamos o GenOffice Docs com o LibreOffice Writer ao abrir, editar, salvar e substituir texto em um documento de 2,400 páginas."
     }
   }
 }

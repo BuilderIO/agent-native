@@ -504,14 +504,6 @@
       "h": "645992b16433",
       "t": "GridCraft 웹 버전의 같은 피벗 테이블이며, 총합계는 $147,567입니다."
     },
-    "gr:reviews/univer:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "Univer Sheets 무료 버전은 Excel 파일을 열거나 저장할 수 없어 Excel과 같은 작업을 할 수 없습니다."
-    },
-    "gr:reviews/univer:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "rev:univer:note:print-sheet": {
       "h": "e0fdd4f4ba2d",
       "t": "Excel에서는 인쇄 영역, 방향, 배율을 선택할 수 있습니다. Univer Sheets에서 인쇄하려면 유료 요금제가 필요합니다."

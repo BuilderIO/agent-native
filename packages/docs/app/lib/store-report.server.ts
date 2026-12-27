@@ -285,6 +285,37 @@ function feedbackSource(
 
 // Recompute from the complete source test, including its other participants.
 function sharedSpeed(slug: string, name: string, reviewId?: string) {
+  if (slug === "superhuman" && name === "Agent-Native Mail")
+    return {
+      source: "gmail",
+      replacesSourceNote: true,
+      note: "We timed the inbox, search and a 44-message thread against Gmail in Chrome on an M4 Mac with about 200 conversations. Superhuman wasn’t in this test.",
+    };
+  if (slug === "pixelmator" && name === "PhotoCraft")
+    return {
+      source: "photoshop",
+      replacesSourceNote: true,
+      note: "We timed opening, PNG export and PSD saving against Compositor on an M4 Mac with a 604 MB layered PSD. PhotoCraft couldn’t open the larger file we used for Pixelmator Pro, so we didn’t time them directly.",
+    };
+  if (slug === "google-docs" && name === "GenOffice Docs")
+    return { source: "word", note: "Google Docs wasn’t in this test." };
+  if (slug === "excel" && name === "Univer Sheets")
+    return {
+      source: "google-sheets",
+      note: "We timed pasting, filling and recalculating 25,000 rows against GridCraft in Chrome on Linux. We didn’t use Excel files. The timer could stop up to 0.35 seconds late, enough to change the grade.",
+    };
+  if (
+    slug === "typora" &&
+    name === "MarkText" &&
+    reviewId !== "marktext" &&
+    reviews.some(({ id }) => id === "marktext")
+  )
+    return {
+      source: "marktext",
+      href: "/apps/reviews/marktext/#performance",
+      replacesSourceNote: true,
+      note: "We timed cutting and saving a 1.8 MB book and exporting HTML and PDF against Zettlr on Linux. Typora wasn’t in this test.",
+    };
   if (
     (slug === "omnigraffle" && name === "Graphviz Online") ||
     ((slug === "lucidchart" || slug === "miro") &&
@@ -441,10 +472,21 @@ function seatingChartSpeed(original?: string) {
   };
 }
 
+function speedParticipants(fieldwork: Parameters<typeof trialNames>[0]) {
+  return [
+    ...new Set([
+      ...trialNames(fieldwork),
+      ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
+        t.graded && t.fullGroup ? t.runs.map((r) => r.app) : [],
+      ),
+    ]),
+  ];
+}
+
 function sourceSpeed(slug: string, name: string) {
   if (!speedGraded.has(slug)) return;
   const source = storeFieldwork("en-US", slug);
-  const names = trialNames(source);
+  const names = speedParticipants(source);
   const result = speedScores(names, source?.trial, source?.additionalTrials)[
     names.indexOf(name)
   ];
@@ -467,16 +509,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const trial = fieldwork?.trial;
   // Use the complete timed group even on a page comparing only some of it.
   const participants = trial?.fullGroup
-    ? [
-        ...new Set([
-          ...trialNames(fieldwork),
-          ...(fieldwork?.additionalTrials ?? []).flatMap((extra) =>
-            extra.graded && extra.fullGroup
-              ? extra.runs.map(({ app }) => app)
-              : [],
-          ),
-        ]),
-      ]
+    ? speedParticipants(fieldwork)
     : grid.apps;
   const speeds =
     speedGraded.has(guide.slug) && !(review && trial?.pairedGradeNotice)

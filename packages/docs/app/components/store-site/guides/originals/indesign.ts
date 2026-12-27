@@ -7,17 +7,17 @@ export const indesign: OriginalGuide = {
   name: "Adobe InDesign",
   icon: "/store-preview/brands/indesign.png",
   window: {
-    src: "/store-preview/workflows/indesign-window.webp",
-    width: 2804,
-    height: 2156,
-    alt: "A page of colored circles and squares in InDesign, with one square selected and its settings on the right",
+    src: "/store-preview/guides/indesign/open-o-meter.png",
+    width: 1191,
+    height: 842,
+    alt: "The Open-o-Meter worksheet made in InDesign, with ten questions in red and a scale from fully closed to fully open",
   },
   slides: [
     {
-      src: "/store-preview/workflows/indesign-window.webp",
-      width: 2804,
-      height: 2156,
-      alt: "A page of colored circles and squares in InDesign, with one square selected and its settings on the right",
+      src: "/store-preview/guides/indesign/open-o-meter.png",
+      width: 1191,
+      height: 842,
+      alt: "The Open-o-Meter worksheet made in InDesign, with ten questions in red and a scale from fully closed to fully open",
     },
   ],
   plans:

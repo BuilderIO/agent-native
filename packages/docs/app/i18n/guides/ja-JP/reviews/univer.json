@@ -504,14 +504,6 @@
       "h": "645992b16433",
       "t": "同じピボットテーブルを GridCraft の Web 版で表示。総計も同じく $147,567"
     },
-    "gr:reviews/univer:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "Univer Sheets の無料版では Excel ファイルを開いたり保存したりできないため、Excel と同じ作業はできません。"
-    },
-    "gr:reviews/univer:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "rev:univer:note:print-sheet": {
       "h": "e0fdd4f4ba2d",
       "t": "Excel では印刷範囲、向き、倍率を選べます。Univer Sheets で印刷するには有料プランが必要です。"

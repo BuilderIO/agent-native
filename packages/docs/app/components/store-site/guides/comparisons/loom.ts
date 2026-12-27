@@ -1,10 +1,10 @@
 import { linuxTrial } from "../loom-linux";
-import { videoTrial, recordingTrial } from "../loom-video";
+import { videoTrial, recordingTrial, localRecordingTrial } from "../loom-video";
 import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loom: GuideData = {
   trial: videoTrial,
-  additionalTrials: [linuxTrial, recordingTrial],
+  additionalTrials: [linuxTrial, recordingTrial, localRecordingTrial],
   slug: "loom",
   grid: {
     apps: ["Loom", "Agent-Native Clips", "Cap"],

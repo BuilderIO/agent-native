@@ -728,14 +728,6 @@
       "h": "ee8612879576",
       "t": "무료 Lightroom 대안 비교"
     },
-    "gr:alternatives/pixelmator:PhotoCraft:Performance.s": {
-      "h": "91092744a816",
-      "t": "PhotoCraft 웹판은 이 비교의 큰 PSD를 열 수 없었습니다. 테스트 Mac에서 유료 요금제를 요청해 더 작은 604 MB PSD로는 Pixelmator Pro를 측정할 수 없었습니다. [그 파일 별도 테스트](/apps/reviews/photocraft/#performance)에서 PhotoCraft는 C를, Compositor는 A를 받았습니다."
-    },
-    "gr:alternatives/pixelmator:PhotoCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
-    },
     "alt:pixelmator:orig.rev.intro": {
       "h": "edecaeb65dec",
       "t": "**Pixelmator Pro는 사진 편집, 누끼 따기, 포스터 템플릿을 하나의 Mac 앱에 담았습니다.** 앱을 한 번 구매하거나 Apple Creator Studio를 통해 구독할 수 있습니다."
@@ -755,6 +747,10 @@
     "cmp:pixelmator:fb[2].q[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "cmp:pixelmator:speed[PhotoCraft]": {
+      "h": "d555a19bb504",
+      "t": "M4 Mac에서 604 MB 레이어 PSD 하나로 Compositor와 비교해 열기, PNG 내보내기, PSD 저장을 측정했습니다. PhotoCraft는 Pixelmator Pro에 사용한 더 큰 파일을 열 수 없어 직접 비교해 측정하지 않았습니다."
     }
   }
 }

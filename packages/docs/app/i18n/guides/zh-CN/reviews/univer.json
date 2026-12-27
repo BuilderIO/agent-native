@@ -504,14 +504,6 @@
       "h": "645992b16433",
       "t": "GridCraft 网页版中的同一张透视表，总计同样为 $147,567"
     },
-    "gr:reviews/univer:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "Univer Sheets 免费版无法打开或保存 Excel 文件，因此无法完成与 Excel 相同的工作。"
-    },
-    "gr:reviews/univer:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "rev:univer:note:print-sheet": {
       "h": "e0fdd4f4ba2d",
       "t": "Excel 允许您选择打印区域、方向和缩放比例。Univer Sheets 需要付费方案才能打印。"

@@ -11,8 +11,11 @@ const limits =
   "The test says nothing about how well formatting survives. In LibreOffice the new word was on the page after about half a second. Our timer waited longer because LibreOffice then drew its red spell-check line under it, and we count until the last visible change. Counted to the new word alone, LibreOffice would get an A and WordCraft a C, so both B grades are close calls.";
 
 export const wordTrial: Trial = {
-  timesOnly: ["GenOffice Docs"],
   fullGroup: true,
+  gradeNotes: {
+    "GenOffice Docs":
+      "On a Mac, we compared GenOffice Docs with LibreOffice Writer on opening, editing, saving and replacing text in a 2,400-page document.",
+  },
   separateGradeSources: {
     shared: "LibreOffice Writer",
     other: "Microsoft Word",

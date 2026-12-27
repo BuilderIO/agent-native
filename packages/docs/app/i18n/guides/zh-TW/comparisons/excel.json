@@ -960,22 +960,6 @@
       "h": "a396f0d83273",
       "t": "閱讀 Google Sheets 指南"
     },
-    "gr:alternatives/excel:GenOffice Sheets:Performance.s": {
-      "h": "03a05db8ee33",
-      "t": "我們無法將 GenOffice Sheets 與 Excel 進行計時比較。12 月 22 日，它沒有重新計算我們的工作簿，還拒絕排序或重新整理其中的 PivotTable。它在[獨立的 Linux 測試](#performance)的三項較輕量工作中，對 LibreOffice Calc 得到 B。"
-    },
-    "gr:alternatives/excel:GenOffice Sheets:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評級"
-    },
-    "gr:alternatives/excel:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "Univer Sheets 免費版無法開啟或保存 Excel 檔案，所以無法做與 Excel 相同的工作。"
-    },
-    "gr:alternatives/excel:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "cmp:excel:add[1].scope": {
       "h": "ac2dd7ee5b18",
       "t": "12 月 26 日在同一台 Linux 電腦上進行三輪測試"
@@ -1035,6 +1019,14 @@
     "cmp:excel:add[2].method": {
       "h": "251d558a2375",
       "t": "我們也計了啟動每款應用程式和開啟工作簿，但那些時間不計入評級，因為每款在自己的視窗尺寸開啟。其餘五項工作，全部視窗同尺寸。直到 12 月 23 日，開啟時間還計入。排除後 Excel 分數從 63.9 變 58.4，GridCraft 從 34.3 變 29.0，LibreOffice Calc 從 75.7 變 77.0。沒有字母改變。"
+    },
+    "cmp:excel:trial.gn[GenOffice Sheets]": {
+      "h": "4681cc78af3e",
+      "t": "在 Mac 上，我們比較了 GenOffice Sheets 與 GridCraft 在開啟一份活頁簿和一份 CSV，以及貼上並儲存含有 120,000 列的資料。"
+    },
+    "cmp:excel:speed[Univer Sheets]": {
+      "h": "35617653983e",
+      "t": "在 Linux 的 Chrome 中，我們針對 GridCraft 計時了貼上、填滿和重新計算 25,000 列。我們沒有使用 Excel 檔案。計時器最多可能晚停 0.35 秒，足以改變等級。"
     }
   }
 }

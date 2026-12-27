@@ -504,14 +504,6 @@
       "h": "645992b16433",
       "t": "La misma tabla dinámica en la versión web de GridCraft, con el mismo total general de $147,567"
     },
-    "gr:reviews/univer:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "La versión gratuita de Univer Sheets no puede abrir ni guardar archivos de Excel, así que no puede realizar las mismas tareas que Excel."
-    },
-    "gr:reviews/univer:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "rev:univer:note:print-sheet": {
       "h": "e0fdd4f4ba2d",
       "t": "Excel permite elegir el área, la orientación y la escala. Para imprimir en Univer Sheets hace falta un plan de pago."

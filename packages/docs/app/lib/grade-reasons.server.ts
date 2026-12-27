@@ -18,13 +18,7 @@ export const gradeReasons: Partial<
   "alternatives/acrobat": {
     "Adobe Acrobat": {},
     PdfCraft: {},
-    "ONLYOFFICE Document Editor": {
-      Performance: {
-        sentence:
-          "We tried our three Acrobat jobs in ONLYOFFICE 10.0.0 on Linux, and only rearranging pages worked the same way. To add a PDF, we copied its pages across. To save some pages as a new file, we deleted all the others from a copy. We need at least three matching jobs for a speed grade. In a [separate test of three other PDF jobs](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/onlyoffice-pdfcraft/README.md), ONLYOFFICE got a C and PdfCraft an A.",
-        status: "Not graded",
-      },
-    },
+    "ONLYOFFICE Document Editor": {},
   },
   "alternatives/after-effects": {
     "Adobe After Effects": {},
@@ -274,20 +268,8 @@ export const gradeReasons: Partial<
     "Google Drive": {},
   },
   "alternatives/excel": {
-    "GenOffice Sheets": {
-      Performance: {
-        sentence:
-          "We couldn’t time GenOffice Sheets against Excel. On December 22, it didn’t recalculate our workbook and refused to sort or refresh its PivotTable. It earned a B against LibreOffice Calc on three lighter jobs in the [separate Linux test](#performance).",
-        status: "Not graded",
-      },
-    },
-    "Univer Sheets": {
-      Performance: {
-        sentence:
-          "The free version of Univer Sheets can’t open or save an Excel file, so it can’t do the same jobs as Excel.",
-        status: "Not tested",
-      },
-    },
+    "GenOffice Sheets": {},
+    "Univer Sheets": {},
   },
   "alternatives/figma": {
     "Agent-Native Design": {
@@ -431,13 +413,7 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/google-docs": {
-    "GenOffice Docs": {
-      Performance: {
-        sentence:
-          "Our timing tool didn’t support GenOffice Docs for the three jobs in the illustrated Word test. In a [separate test on a 2,400-page document](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), GenOffice Docs earned a D and LibreOffice Writer an A.",
-        status: "Not graded",
-      },
-    },
+    "GenOffice Docs": {},
     "Google Docs": {
       Compatibility: {
         sentence:
@@ -762,13 +738,7 @@ export const gradeReasons: Partial<
   },
   "alternatives/pixelmator": {
     Compositor: {},
-    PhotoCraft: {
-      Performance: {
-        sentence:
-          "PhotoCraft’s web edition couldn’t open the large PSD in this comparison. We couldn’t time Pixelmator Pro with a smaller 604 MB PSD because it asked for a paid plan on our test Mac. In a [separate test with that file](/apps/reviews/photocraft/#performance), PhotoCraft earned a C and Compositor an A.",
-        status: "Not graded",
-      },
-    },
+    PhotoCraft: {},
   },
   "alternatives/powerpoint": {
     DeckCraft: {
@@ -888,10 +858,6 @@ export const gradeReasons: Partial<
           "We couldn’t grade Agent-Native Mail’s features or development, so it has no overall grade.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence: "We haven’t timed these apps. Superhuman needs a paid plan.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
@@ -979,13 +945,7 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/typora": {
-    MarkText: {
-      Performance: {
-        sentence:
-          "We timed MarkText only against Zettlr, on Linux, three rounds each. See [our MarkText and Zettlr test on Linux](/apps/reviews/marktext/#performance).",
-        status: "Not tested",
-      },
-    },
+    MarkText: {},
   },
   "alternatives/vs-code": {
     Cursor: {
@@ -1037,13 +997,7 @@ export const gradeReasons: Partial<
     iTerm2: {},
   },
   "alternatives/word": {
-    "GenOffice Docs": {
-      Performance: {
-        sentence:
-          "Our timing tool didn’t support GenOffice Docs for the three jobs in the illustrated Word test. In a [separate test on a 2,400-page document](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), GenOffice Docs earned a D and LibreOffice Writer an A.",
-        status: "Not graded",
-      },
-    },
+    "GenOffice Docs": {},
     "LibreOffice Writer": {},
     "ONLYOFFICE Document Editor": {},
     WordCraft: {},
@@ -1775,13 +1729,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/univer": {
-    "Univer Sheets": {
-      Performance: {
-        sentence:
-          "The free version of Univer Sheets can’t open or save an Excel file, so it can’t do the same jobs as Excel.",
-        status: "Not tested",
-      },
-    },
+    "Univer Sheets": {},
   },
   "reviews/vectorcraft": {
     VectorCraft: {},

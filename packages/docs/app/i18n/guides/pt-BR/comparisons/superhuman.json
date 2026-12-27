@@ -436,14 +436,6 @@
       "h": "6cd49c0652e4",
       "t": "Ainda não dá para testar"
     },
-    "gr:alternatives/superhuman:Agent-Native Mail:Performance.s": {
-      "h": "6390bc643520",
-      "t": "Não cronometramos esses apps. O Superhuman exige um plano pago."
-    },
-    "gr:alternatives/superhuman:Agent-Native Mail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
       "h": "bbe21f821464",
       "t": "Nenhuma avaliação pública ainda."
@@ -563,6 +555,10 @@
     "alt:superhuman:cred[1].text": {
       "h": "661dff04b06f",
       "t": "Clipe do Thunderbird: nossa gravação de uma pasta Orders inventada - sem mensagens reais."
+    },
+    "cmp:superhuman:speed[Agent-Native Mail]": {
+      "h": "8577b4ba11c3",
+      "t": "Cronometramos a caixa de entrada, a busca e uma conversa de 44 mensagens contra o Gmail no Chrome em um Mac M4 com cerca de 200 conversas. O Superhuman não estava nesse teste."
     }
   }
 }
