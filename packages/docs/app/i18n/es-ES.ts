@@ -4569,7 +4569,7 @@ const esES = {
     doesNotApply: "No se aplica",
     reference: "App de referencia",
     referenceNote:
-      "Aplicación de referencia (—). Estos puntos cuentan para la nota general, pero no para el porcentaje evaluado.",
+      "La aplicación original es la referencia de compatibilidad y recibe todos los puntos de esta categoría en la nota general. Como no evaluamos su compatibilidad por separado, esta categoría no cuenta para el porcentaje evaluado.",
     borderline: "en el límite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está en el límite. La puntuación va de {{low}} a {{high}} con una ronda omitida.",
