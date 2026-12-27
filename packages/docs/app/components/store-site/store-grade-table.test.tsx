@@ -1895,15 +1895,16 @@ it("shows localized grade labels with the original first", async () => {
   expect(rows[0]?.textContent).not.toContain(products[1]?.name ?? "");
 });
 
+// oracle-change: Loom now has a Customization answer, so the gap uses a name with none.
 it("says Unverified, without a grade or a link, when we have no Customization answer", async () => {
-  expect(options.Loom).toBeUndefined();
+  expect(options["DeskDive"]).toBeUndefined();
   for (const [locale, label] of [
     ["en-US", "Unverified"],
     ["fr-FR", "Non vérifié"],
   ] as const) {
     const view = render(
       <GradeTable
-        products={["Loom", "Cap"].map((name) =>
+        products={["DeskDive", "Cap"].map((name) =>
           originalGrades(name, name, "", undefined, "reports"),
         )}
       />,
@@ -1915,9 +1916,9 @@ it("says Unverified, without a grade or a link, when we have no Customization an
         .getByRole("rowheader", { name })
         .closest("tr")
         ?.querySelector("td:last-child");
-    expect(last("Loom")?.textContent).toBe(label);
-    expect(last("Loom")?.querySelector("a")).toBeNull();
-    expect(last("Loom")?.innerHTML).not.toMatch(/emerald|amber|rose/);
+    expect(last("DeskDive")?.textContent).toBe(label);
+    expect(last("DeskDive")?.querySelector("a")).toBeNull();
+    expect(last("DeskDive")?.innerHTML).not.toMatch(/emerald|amber|rose/);
     expect(last("Cap")?.textContent).not.toBe(label);
     view.unmount();
   }
