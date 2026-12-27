@@ -40,7 +40,7 @@ export const loomAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "How much does Loom cost?",
-          a: "The free plan covers 25 videos of up to five minutes each. Business costs $18 per person a month, and Business + AI costs $24 per person a month.\n\nPaying by the year is cheaper. These prices come from a review of December 10, 2026, so check Loom’s own price list before you pay.",
+          a: "**Nothing for up to 25 videos of five minutes each.** Business costs $18 per person a month, and Business + AI costs $24 per person a month.\n\nPaying by the year is cheaper. These prices come from a review of December 10, 2026, so check Loom’s own price list before you pay.",
           sources: [
             [
               "ScreenOtter’s Loom review, December 10, 2026. ScreenOtter makes a rival recorder",
@@ -50,7 +50,7 @@ export const loomAlternatives: AlternativesGuide = {
         },
         {
           q: "Which Loom plan has automatic chapters?",
-          a: "Business + AI, at $24 per person a month. That plan also adds summaries and removes filler words.",
+          a: "**Business + AI**, at $24 per person a month. That plan also adds summaries and removes filler words.",
           sources: [
             [
               "ScreenOtter’s Loom review, December 10, 2026. ScreenOtter makes a rival recorder",
@@ -100,12 +100,12 @@ export const loomAlternatives: AlternativesGuide = {
           },
           {
             q: "How long can I record for free?",
-            a: "As long as you like on your own computer, Cap says. But the table on the same page lists unlimited local recordings only for paid plans, and we haven’t tried a long one.\n\nFree share links stop at five minutes each and 25 a month.",
+            a: "**As long as you like on your own computer, Cap says.** But the table on the same page lists unlimited local recordings only for paid plans, and we haven’t tried a long one.\n\nFree share links stop at five minutes each and 25 a month.",
             sources: [["Cap’s pricing", "https://cap.so/pricing"]],
           },
           {
             q: "Can I move my Loom videos to Cap?",
-            a: "Yes, on Cap Pro. Cap offers a Loom importer for single videos and larger migrations, and it tells you to keep Loom until each import is checked complete.",
+            a: "**Yes, on Cap Pro.** Cap offers a Loom importer for single videos and larger migrations, and it tells you to keep Loom until each import is checked complete.",
             sources: [
               [
                 "Cap’s guide to moving from Loom",
@@ -147,7 +147,7 @@ export const loomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "How can I tell if I have my own copy of a Loom video?",
-            a: "If the video plays from Loom, you won’t see the Clips editor. Keep the original in Loom in that case.\n\nWe haven’t tried an import ourselves.",
+            a: "**If the Clips editor doesn’t show, the video still plays from Loom.** Keep the original in Loom in that case.\n\nWe haven’t tried an import ourselves.",
             sources: [
               [
                 "How Clips imports from Loom",
@@ -161,7 +161,7 @@ export const loomAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I run Clips on my own server?",
-            a: "Yes. Clips is open source.\n\nYou’ll need a server to run it and somewhere to store your recordings.",
+            a: "**Yes.** Clips is open source.\n\nYou’ll need a server to run it and somewhere to store your recordings.",
             sources: [
               [
                 "Agent-Native’s license",
