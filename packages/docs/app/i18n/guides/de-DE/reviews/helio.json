@@ -137,8 +137,8 @@
       "t": "Alle 8 Noten kamen an"
     },
     "rev:helio:compat.table.row[0].c[1]": {
-      "h": "cddcf1849ba5",
-      "t": "Exportiere den Clip aus Live als MIDI. Wir haben das in Live 12 mit einer Melodie aus 8 Noten gemacht, und Helio 3.18 öffnete sie mit allen 8 Noten."
+      "h": "1c83fe5b1282",
+      "t": "Exportiere den Clip aus Live als MIDI. Wir haben das in Live 12 mit einer kurzen Melodie aus 8 Noten gemacht, und Helio 3.18 zeigte alle 8 Noten mit denselben Tonhöhen in derselben Reihenfolge. Geprüft haben wir nur die Noten."
     },
     "rev:helio:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",

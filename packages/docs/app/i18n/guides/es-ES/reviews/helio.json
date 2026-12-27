@@ -137,8 +137,8 @@
       "t": "Llegaron las 8 notas"
     },
     "rev:helio:compat.table.row[0].c[1]": {
-      "h": "cddcf1849ba5",
-      "t": "Exporta el clip de Live como MIDI. Lo hicimos en Live 12 con una melodía de 8 notas y Helio 3.18 la abrió con las 8."
+      "h": "1c83fe5b1282",
+      "t": "Exporta el clip de Live como MIDI. Lo hicimos en Live 12 con una melodía corta de 8 notas y Helio 3.18 mostró las 8 con las mismas alturas y en el mismo orden. Solo comprobamos las notas."
     },
     "rev:helio:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
