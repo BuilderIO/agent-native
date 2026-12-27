@@ -7,7 +7,7 @@ export const helioHighlights: ReviewQuote[] = [
   {
     kind: "good",
     text: "I must say, my favourite feature so far is the chord suggestion wheel (dunno if this interface has a name).",
-    emphasis: "my favourite feature so far",
+    emphasis: "the chord suggestion wheel",
     source: "Hacker News, 2017",
     url: "https://news.ycombinator.com/item?id=14216491",
   },

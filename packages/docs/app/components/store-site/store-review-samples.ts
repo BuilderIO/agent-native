@@ -493,7 +493,7 @@ const advice: Partial<Record<string, string>> = {
     "Write the steps in order and Mermaid draws the arrows. A shared link shows a snapshot, so later edits need a new link.",
   rustyfiles:
     "Browse a ZIP in one pane and its destination in the other. A ZIP we created in RustyFiles left out a linked file.",
-  mail: "Move through Gmail conversations with the keyboard and reply beside the thread. We haven’t verified offline access.",
+  mail: "Search several Gmail accounts at once and reply beside the thread. You need an internet connection.",
   opendaw:
     "Build a beat with the included instruments. Microphone recording works on the website, but the installed edition couldn’t hear our mic.",
   helio:

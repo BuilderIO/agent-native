@@ -7,7 +7,7 @@ export const svgEditHighlights: ReviewQuote[] = [
   {
     kind: "good",
     text: "It is an older project but it works quite well for me when I need to draw some SVG (not very often).",
-    emphasis: "it works quite well for me",
+    emphasis: "when I need to draw some SVG (not very often)",
     source: "Hacker News, 2015",
     url: "https://news.ycombinator.com/item?id=10456913",
   },

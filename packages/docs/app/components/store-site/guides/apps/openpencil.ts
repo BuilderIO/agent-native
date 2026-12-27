@@ -186,7 +186,7 @@ export const openpencil: AppGuide = {
         },
         {
           text: [
-            "Check the final layout in Figma because files can look different in OpenPencil. Missing or substituted fonts (five in the screen below) can shift line breaks.",
+            "Check the final layout in Figma because files can look different in OpenPencil. Missing or substituted fonts can shift line breaks.",
           ],
         },
         {
