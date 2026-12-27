@@ -349,8 +349,8 @@
       "t": "Funktioniert es auf einem Smartphone?"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "6d46e850fdad",
-      "t": "**Syncthing listet Community-Apps für Android und iPhone.** Wir haben sie hier nicht getestet. Probieren Sie daher die Synchronisierung eines Ordners auf Ihrem Smartphone aus, bevor Sie wechseln."
+      "h": "279cde65ed54",
+      "t": "**Syncthing führt Community-Apps für Android und iPhone auf, die hier nicht getestet wurden.** Die Synchronisierung über das Telefon wurde nicht ausprobiert, daher verhalten sich diese Apps möglicherweise anders als die Desktop-Versionen."
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",

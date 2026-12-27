@@ -29,8 +29,8 @@
       "t": "Für eine einfache Wand oder eine lackierte Oberfläche deckt MaterialCraft den gesamten Arbeitsablauf ab. Sie können das Muster erstellen, es auf einem Modell ansehen, mit Schiebereglern anpassen und die Bilder speichern, die ein Spiel oder eine 3D-App benötigt."
     },
     "rev:materialcraft:snag": {
-      "h": "fe17f93aa054",
-      "t": "Testen Sie ein detailliertes Muster in der benötigten Größe, bevor Sie den Rest des Materials erstellen. Einige Bibliotheksblöcke ließen sich nicht rendern."
+      "h": "fbbce48c1f08",
+      "t": "**Manche Bibliotheksblöcke versagen bei höheren Auflösungen.** 17 von 180 Bibliothekselementen ließen sich bei 1024 Pixeln nicht rendern."
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**Wählen Sie Designer, wenn Sie ein Material in einer anderen App anpassen müssen.** Die SBSAR-Dateien enthalten Ihre Regler.\n\nMaterialCraft deckt die Grundlagen mit einer großen Bibliothek fertiger Bauteile ab. Designer bietet Ihnen mehr Freiheit bei Schriftarten."
     },
     "rev:materialcraft:takeaway": {
-      "h": "65e2ce228af0",
-      "t": "**Wählen Sie MaterialCraft, wenn Ihr Spiel oder Ihre Szene fertige Bilder benötigt.** Wenn Sie Designer bereits nutzen, versuchen Sie zunächst, Kopien Ihrer wichtigsten Projekte zu öffnen und wieder zurückzuspeichern.\n\n**Bleiben Sie bei Designer, wenn Kunden anpassbare SBSAR-Dateien benötigen.** Auch bei knappem Zeitplan ist das die sicherere Wahl, denn ein Muster zu vereinfachen oder seine Größe zu verringern behebt einen fehlgeschlagenen Render-Vorgang nicht immer."
+      "h": "481a4ffc9244",
+      "t": "**Wähl MaterialCraft, wenn dein Spiel oder deine Szene fertige Bilder braucht.** Nur 4 von 12 Designer-Projekten kamen korrekt aussehend zurück, daher ist es kein sicherer Roundtrip-Editor für bestehende SBS-Bibliotheken.\n\n**Bleib bei Designer, wenn Kunden anpassbare SBSAR-Dateien brauchen.** Es ist auch bei knappen Fristen sicherer, da das Vereinfachen eines Musters oder das Verringern seiner Größe ein fehlgeschlagenes Rendering nicht immer behebt."
     },
     "rev:materialcraft:feedback": {
       "h": "5a622464285f",
@@ -73,8 +73,8 @@
       "t": "**Bei detaillierten Materialien kann ein Fehler auftreten.** Manche Blöcke geben auf, wenn ein Muster zu fein wird. Eine Person, die den Code untersucht hat, fand keine Einstellung, mit der sich das Limit erhöhen lässt."
     },
     "rev:materialcraft:v.bad[1]": {
-      "h": "718440b45aa4",
-      "t": "**Bewahren Sie das Original in Designer auf.** Bei einigen Projekten gingen unsere Änderungen beim Zurückübertragen verloren, andere sahen selbst dann anders aus, wenn die Bearbeitung erhalten blieb."
+      "h": "9888d12aba72",
+      "t": "**Roundtrips zu Designer sind nicht zuverlässig.** Fünf von 12 Projekten verloren bei der Rückkehr Bearbeitungen und Blockverbindungen, und drei weitere sahen anders aus, selbst wenn die Bearbeitungen erhalten blieben."
     },
     "rev:materialcraft:win.alt": {
       "h": "2217bb9b3095",
@@ -153,8 +153,8 @@
       "t": "Kann ich meine Designer-Projekte öffnen?"
     },
     "rev:materialcraft:compat.body": {
-      "h": "c7336cc582ce",
-      "t": "**Vergleichen Sie die bearbeitete Kopie in Designer mit dem Original.** Die Entwickler von MaterialCraft versprechen nicht, dass jede Änderung zurückübertragen wird. Einige Kopien zeigten mehr Details als die Originale."
+      "h": "e4f9006f668b",
+      "t": "**MaterialCraft kann die Auflösung eines Projekts beim Speichern ändern.** Die Entwickler versprechen nicht, dass jede Bearbeitung zurück übertragen wird, und zwei unserer Kopien kamen mit feineren Details zurück, weil MaterialCraft 1024 Pixel speicherte, wo die Originale keine festgelegt hatten."
     },
     "rev:materialcraft:compat.evidence": {
       "h": "f34447b469e4",
@@ -165,8 +165,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:materialcraft:compat.table.takeaway": {
-      "h": "6c93ad5d4228",
-      "t": "Bewahren Sie das ursprüngliche .sbs-Projekt zusammen mit seinem Ressourcenordner auf und prüfen Sie eine Kopie anschließend in Designer."
+      "h": "e0741c9ec256",
+      "t": "**Alle 12 Designer-Projekte ließen sich öffnen, aber nur 4 kamen korrekt aussehend zurück.** Fünf verloren Bearbeitungen und Blockverbindungen, und eine .sbs-Datei braucht weiterhin ihren separaten Ressourcenordner."
     },
     "rev:materialcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "Muss ich jede Kachel von Hand zeichnen?"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "4281623192c5",
-      "t": "**Erstellen Sie eine Fliese und lassen Sie das Muster wiederholen.** In diesem glasierten Muster ändert ein Block die Farbe jeder Fliese, ein anderer macht die Kanten weicher.\n\nFür einen schnelleren Einstieg probieren Sie ein Muster aus der Bibliothek. Rendern Sie es in der geplanten Größe, bevor Sie sich dafür entscheiden."
+      "h": "861e940c7a4a",
+      "t": "**Baue eine Kachel und lass das Muster sich wiederholen.** In diesem glasierten Muster ändert ein Block die Farbe jeder Kachel und ein anderer weicht die Kanten auf.\n\nDu kannst auch mit einem fertigen Bibliotheksmuster starten, wobei 17 von 180 bei 1024 Pixeln nicht gerendert wurden."
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -217,8 +217,8 @@
       "t": "**In der 3D-Vorschau lässt sich der Glanz an einer Kante leicht beurteilen.** Beobachten Sie, wie das Licht die Ecken einfängt, während sich der Würfel dreht, und vergleichen Sie dann die Oberfläche mit der flachen Ansicht."
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
-      "h": "8fe7c1f1d65e",
-      "t": "Die flache Ansicht eignet sich besser, um das Muster zu prüfen. Für die endgültige Entscheidung probieren Sie die Oberfläche auf Ihrem eigenen Modell unter der Beleuchtung Ihrer Szene aus."
+      "h": "c22e2bbeeb19",
+      "t": "Die flache Ansicht erleichtert es, Wiederholungen beim Kacheln zu erkennen, während die 3D-Vorschau ihr eigenes Licht verwendet statt des Lichts deiner finalen Szene."
     },
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "73148ce02f05",
@@ -333,16 +333,16 @@
       "t": "MaterialCraft verwendet eine Schriftart, die mit dem Projekt gespeichert wird, bietet aber keinen Befehl zum Hinzufügen einer Schriftart. Fehlt die Schriftart, wird sie normalerweise ohne Warnung durch Liberation Mono ersetzt."
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "4f118f5c28d6",
-      "t": "Arbeiten Sie an einer Kopie. Alle 12 Projekte öffneten sich, 7 kamen mit intakten Änderungen zu Designer zurück, und 4 stimmten mit dem ursprünglichen Aussehen überein."
+      "h": "9877ebca1a56",
+      "t": "Alle 12 Projekte ließen sich öffnen, 7 kamen mit erhaltenen Bearbeitungen zu Designer zurück, und 4 entsprachen dem ursprünglichen Aussehen (fünf verloren Bearbeitungen und Blockverbindungen)."
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",
       "t": "Die Regler von Designer funktionieren in Substance 3D Painter. Die Regler von MaterialCraft funktionieren in der Desktop-App von TextureCraft, wenn beide Apps installiert sind. Die Webversion zeigt sie nur an."
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "d3f33da80b84",
-      "t": "Bei 1024 Pixeln wurden auf dem Mac 163 von 180 Bibliothekselementen gerendert. Prüfen Sie die Elemente, die Sie benötigen, bevor Sie ein Material darauf aufbauen."
+      "h": "bd5d1a5ede35",
+      "t": "163 von 180 Bibliothekselementen wurden bei 1024 Pixeln sauber gerendert, und 17 versagten."
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",

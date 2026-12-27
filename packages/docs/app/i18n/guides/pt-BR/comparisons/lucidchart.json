@@ -397,8 +397,8 @@
       "t": "**Esquemas grandes ficam cheios.** Usuários dizem que é difícil navegar por muitas tabelas e que a barra lateral esquerda fica desorganizada."
     },
     "alt:lucidchart:app:drawdb.rev.bad[2]": {
-      "h": "2e58a4406f59",
-      "t": "**Confira se há views faltando após a importação.** O drawDB pode importar as tabelas e deixar a view de fora sem aviso. Um usuário de SQLite relatou o mesmo."
+      "h": "c84d2e4df000",
+      "t": "**Importações SQL podem descartar views sem aviso.** O drawDB pode importar as tabelas e omitir a view (o nosso fez isso no PostgreSQL, e um usuário de SQLite relatou o mesmo)."
     },
     "alt:lucidchart:app:drawdb.rev.q[0].text": {
       "h": "e16782555c1c",
@@ -597,8 +597,8 @@
       "t": "Lê arquivos SQL"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "19f55dde8d98",
-      "t": "A **exportação SQL do Lucidchart omite relacionamentos**, então guarde o diagrama para religar as tabelas. Abrimos 5 de 10 arquivos SQL publicados de bancos de amostra aqui (apenas abertura). Os outros cinco pararam com um erro de sintaxe, frequentemente em instruções além de CREATE TABLE. Nenhuma exportação SQL feita pelo Lucidchart foi testada. Confira também se há views faltando. A view de um arquivo PostgreSQL foi deixada de fora após a importação."
+      "h": "0d4c8899ae9e",
+      "t": "A **exportação SQL do Lucidchart omite relacionamentos**, então as tabelas chegam desconectadas. Abrimos 5 de 10 arquivos SQL publicados de banco de dados de exemplo aqui (apenas abertura); os outros cinco pararam com um erro de sintaxe, muitas vezes em instruções além de CREATE TABLE. Nenhuma exportação SQL feita pelo Lucidchart foi testada, e a view de um arquivo PostgreSQL foi omitida depois da importação."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -661,8 +661,8 @@
       "t": "Desfazer movimentos"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "cc82b211b3bf",
-      "t": "**Confira como você vai enviar os diagramas de volta.** O Lucidchart oferece exportação para Visio nos planos pagos. No draw.io, essa exportação exige a edição Atlassian."
+      "h": "5e78f5cda50c",
+      "t": "**A exportação para Visio fica nos planos pagos.** O Lucidchart a oferece nos planos pagos, e no draw.io ela exige a edição Atlassian."
     },
     "cmp:lucidchart:takeaway": {
       "h": "9308646866c9",
@@ -1031,6 +1031,26 @@
     "cmp:lucidchart:speed[drawDB]": {
       "h": "89f102a4bbb4",
       "t": "O drawDB recebeu sua nota de velocidade em nosso teste com o ChartDB. O Lucidchart não participou desse teste. Ambas as notas de velocidade são casos limítrofes, e mudamos uma regra depois do teste. No início, parávamos o cronômetro quando o diagrama aparecia e a página respondia pela primeira vez. Depois vimos que a página do drawDB para de responder novamente após uma importação, por cerca de 22 segundos. Verificamos que isso também acontece sem nossa gravação. Agora o cronômetro para apenas quando não há um congelamento longo dentro de dois segundos, para ambos os aplicativos e para todas as três tarefas. Um modelo de IA que não conhecia nem os aplicativos nem os tempos recomendou essa regra. Pela primeira regra, o drawDB receberia um A e o ChartDB um D. Se esperássemos apenas um segundo por outro congelamento, o drawDB receberia um A e o ChartDB um C."
+    },
+    "cmp:lucidchart:add[0].scope": {
+      "h": "8415a66a196a",
+      "t": "Tempos medianos para quatro tarefas, três rodadas em cada um no Graphviz Online e no Mermaid Live Editor · Linux · 27 de dezembro de 2026"
+    },
+    "cmp:lucidchart:add[0].summary": {
+      "h": "b20b43994996",
+      "t": "O Mermaid Live Editor foi mais rápido para abrir, editar e substituir um fluxograma grande. Abrir o grafo com 300 nós levou cerca de 0.68 segundos no Mermaid Live Editor e 1.93 segundos no Graphviz Online. Alterar um rótulo levou cerca de 0.47 segundos contra 3.21 segundos, e substituir todo o texto levou cerca de 0.18 segundos contra 4.47 segundos. Exportar um PNG com 1,216 pixels de largura levou cerca de 0.31 segundos em ambos."
+    },
+    "cmp:lucidchart:add[0].method": {
+      "h": "12ef4df101c5",
+      "t": "Em 27 de dezembro de 2026, cronometramos o Graphviz Online e o Mermaid Live Editor a partir de cópias locais em um computador Linux (8 núcleos, 30 GB de memória), offline no Chromium 156, sem fazer login, com um perfil novo e vazio para cada vez que cada aplicativo foi aberto. Criamos um fluxograma com 300 nós e 450 conexões e o escrevemos em texto DOT e em texto Mermaid. A abertura cronometrou a navegação até o desenho completo aparecer na tela. A alteração de rótulo cronometrou a edição pelo teclado do nome de um nó até o novo desenho aparecer. A substituição cronometrou a colagem de um outro grafo do mesmo tamanho até ele ser desenhado. A exportação cronometrou o clique no download até o arquivo PNG ficar completo, com 1,216 pixels de largura nos dois editores. Verificamos todos os 300 nós, as 450 conexões e os rótulos após cada tarefa. Cada aplicativo tem direito a um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um aplicativo precisou de um segundo ou mais. A exportação levou menos de um segundo nos dois, então ela não conta para a nota. Alternamos qual editor ia primeiro ao longo de três rodadas. Os layouts ficam diferentes em cada editor. O Graphviz Online desenhou o grafo como uma única coluna alta, então a imagem completa é difícil de ler de relance. Estas notas comparam apenas esses dois editores no Linux. Elas não abrangem as páginas hospedadas, o Excalidraw, o draw.io ou o tldraw, e não são combinadas com esses testes."
+    },
+    "cmp:lucidchart:add[0].gn[Graphviz Online]": {
+      "h": "5017ddac59b2",
+      "t": "Esta nota vem de um teste separado no Linux apenas contra o outro editor. Ela não é combinada com o draw.io, o Excalidraw ou o tldraw."
+    },
+    "cmp:lucidchart:add[0].gn[Mermaid Live Editor]": {
+      "h": "5017ddac59b2",
+      "t": "Esta nota vem de um teste separado no Linux apenas contra o outro editor. Ela não é combinada com o draw.io, o Excalidraw ou o tldraw."
     }
   }
 }

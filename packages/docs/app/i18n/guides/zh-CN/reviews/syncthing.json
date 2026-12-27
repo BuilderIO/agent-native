@@ -349,8 +349,8 @@
       "t": "可以在手机上使用吗？"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "6d46e850fdad",
-      "t": "**Syncthing 列出了适用于 Android 和 iPhone 的社区应用。**我们尚未在这里测试过，因此请先尝试在手机上同步一个文件夹，再进行切换。"
+      "h": "279cde65ed54",
+      "t": "**Syncthing 列出了适用于 Android 和 iPhone 的社区应用，但这里没有测试过。** 我们没有试过手机同步，这些应用的表现可能与桌面版不同。"
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",

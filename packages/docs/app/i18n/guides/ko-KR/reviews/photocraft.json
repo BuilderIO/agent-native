@@ -45,12 +45,12 @@
       "t": "기능"
     },
     "rev:photocraft:tradeoff": {
-      "h": "46b07b247503",
-      "t": "**전환하기 전에 리터치 작업을 확인하세요.** 곡선, 마스크, 혼합 모드로 일상적인 색상 작업을 할 수 있지만 Photoshop 플러그인은 로드되지 않으며, 지원되지 않는 명령이 있으면 작업이 중단될 수 있습니다."
+      "h": "52752550e80d",
+      "t": "**지원하지 않는 명령이 Photoshop 액션을 중단시킬 수 있습니다.** PhotoCraft는 Curves, 마스크, 블렌드 모드로 일상적인 색상 작업을 다루지만, Photoshop 플러그인은 불러오지 않습니다."
     },
     "rev:photocraft:takeaway": {
-      "h": "1a6b71f8d763",
-      "t": "**개인 프로젝트용이나 두 번째 PSD 에디터로 PhotoCraft를 시도하세요.** 초기 알파 상태이므로 자주 저장하고, 원본을 보관하고, 공유하기 전에 결과를 확인하세요.\n\n**플러그인, 깔끔한 누끼, Generative Fill, 왜곡된 Smart Object에는 Photoshop을 유지하세요.** 저희 교체 사진은 왜곡을 잃고 평평하게 나왔습니다."
+      "h": "e226c31f420f",
+      "t": "**PhotoCraft는 개인 프로젝트용 두 번째 PSD 편집기로 잘 작동합니다.** 초기 알파 단계이고, 사용자는 편집 중 충돌을 보고합니다.\n\n**플러그인, 깨끗한 오려내기, Generative Fill, 뒤틀린 Smart Objects에는 Photoshop을 계속 사용하세요.** 교체 사진은 뒤틀림을 잃고 평평하게 나왔습니다."
     },
     "rev:photocraft:activity": {
       "h": "fe7af1f4f9a4",
@@ -73,8 +73,8 @@
       "t": "**PhotoCraft는 무료 오픈 소스이며 계정이 필요하지 않습니다.** Mac, Windows, Linux에서 오프라인으로 작업할 수 있습니다."
     },
     "rev:photocraft:v.bad[0]": {
-      "h": "0a15607b97bf",
-      "t": "**자주 저장하고 원본을 보관하세요.** 레이어 병합 중을 비롯해 편집 중 앱이 충돌하거나 메뉴와 조정 기능이 느려진다는 보고가 있습니다."
+      "h": "ccb9eae94774",
+      "t": "**사용자는 편집 중 충돌을 보고합니다.** 레이어를 합칠 때를 포함합니다. 일부는 메뉴와 조정이 느리다고도 보고합니다."
     },
     "rev:photocraft:v.bad[1]": {
       "h": "88bfb781e9a4",
@@ -129,12 +129,12 @@
       "t": "Photoshop에서 부드러운 물결 위에 매끄럽게 그린 고리들"
     },
     "rev:photocraft:perf": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor가 전체 크기 PNG를 같은 Mac에서 PhotoCraft가 걸린 시간의 약 절반 시간에 내보냈습니다.** 겹겹의 PSD를 열고 저장하는 데는 차이가 양방향 모두 0.5초 미만이었습니다."
+      "h": "562314cf48bf",
+      "t": "**Compositor는 같은 Mac에서 PhotoCraft가 걸린 시간의 약 절반 만에 전체 크기 PNG를 내보냈습니다.** Compositor는 레이어가 있는 PSD를 열고 저장하는 데도 더 빨랐고, 작업당 반 초 미만이 차이였습니다."
     },
     "rev:photocraft:method[0][0]": {
-      "h": "36e156d1f184",
-      "t": "미국 연간 요금제 기준으로 Photoshop은 단독 사용 시 월 $22.99, Lightroom과 함께 사용 시 월 $19.99입니다. PhotoCraft가 느리다면 그래픽 카드와 메모리 설정을 확인해 보세요."
+      "h": "8eb67fccb978",
+      "t": "연간 미국 플랜에서는 Photoshop이 단독으로 월 22.99달러, Lightroom과 함께 월 19.99달러입니다."
     },
     "rev:photocraft:method[1][0]": {
       "h": "1c48a9b2eb7d",
@@ -225,8 +225,8 @@
       "t": "기존 PSD 파일도 똑같이 보일까요?"
     },
     "rev:photocraft:compat.body": {
-      "h": "8ffc532706db",
-      "t": "**작은 Mac 샘플에서는 텍스트, Levels와 Curves가 정상적으로 보였습니다.** 전환하기 전에 마스크, 패턴 채우기, Hue/Saturation 레이어, 블렌드 모드를 사용한 클리핑, 32비트 파일과 아트보드를 확인하세요."
+      "h": "515b848a9d2e",
+      "t": "**Text, Levels and Curves는 Mac에서 테스트한 작은 샘플에서는 제대로 보였습니다.** Masks, patterns, Hue/Saturation와 블렌드 모드를 결합한 clipping에서는 차이가 나타났습니다.\n\n색상 비교에서는 32비트 파일과 아트보드를 제외했습니다."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -237,8 +237,8 @@
       "t": "브러시 선이 매끄럽게 그려지나요?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "75717288d7a7",
-      "t": "**큰 소프트 브러시로는 선이 매끄럽게 그려졌지만, 작은 하드 브러시로 빠르게 그린 곡선은 각지게 나왔습니다.** 손으로 선을 그리거나 글씨를 쓴다면 먼저 펜으로 시험해 보세요. 저희는 마우스만 사용했습니다."
+      "h": "9f86671ec5e0",
+      "t": "**큰 부드러운 브러시는 부드러운 획을 만들었지만, 작고 딱딱한 브러시로 빠르게 그린 곡선은 각지게 나왔습니다.** 마우스로만 작업했습니다."
     },
     "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
       "h": "a3deba6c417a",
@@ -501,8 +501,8 @@
       "t": "색상 조정 결과가 Photoshop에서도 똑같이 보이나요?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "4f677ffdb0cf",
-      "t": "**PSD 파일을 돌려주기 전에 조정 레이어를 확인하세요.** Mac 앱에서 한 색조/채도 조정은 거의 똑같아 보였지만, 다른 파일에서는 눈에 띄는 색상 차이가 있었습니다."
+      "h": "0f8bc585bfda",
+      "t": "**Adjustment layers는 가져오기 과정에서 색상을 바꿀 수 있습니다.** Mac 앱에서는 Hue/Saturation 조정 하나는 거의 동일하게 보였지만, 다른 파일에서는 눈에 띄는 색상 차이가 나타났습니다."
     },
     "rev:photocraft:st:color-adjustments.img[0].alt": {
       "h": "d849865cbf24",

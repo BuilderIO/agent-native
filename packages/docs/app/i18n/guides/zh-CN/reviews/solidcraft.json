@@ -37,12 +37,12 @@
       "t": "功能"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "6a9e84a5a616",
-      "t": "**切换前请索要一份 STEP 副本。**SolidCraft 无法打开原生 SOLIDWORKS 零件文件。有了 STEP 你可以编辑形状，但会丢失原始草图和配合关系。"
+      "h": "f515a54282f9",
+      "t": "**原生 SOLIDWORKS 零件打不开。** STEP 副本可以在 SolidCraft 里编辑形状，但原始草图和配合会丢失。"
     },
     "rev:solidcraft:takeaway": {
-      "h": "efaf5797362c",
-      "t": "**如果您要设计新的打印零件，可以试试 SolidCraft。**先从外壳或支架开始，修改一个尺寸，然后在发送前检查图纸。\n\n对于爱好项目，SOLIDWORKS 也提供每年 $48 的 Makers 版。商业版 SOLIDWORKS 无法打开 Makers 原生文件。\n\n**如果客户需要修改您的草图或装配体，请继续使用 SOLIDWORKS。**STEP 副本不会保留设计历史。\n\n如果您需要为铣床规划切割，SOLIDWORKS 订阅版包含基础铣削功能。FreeCAD 是完成这项工作的免费选择。"
+      "h": "24026ddb1091",
+      "t": "**SolidCraft 适合你打算打印的新零件。** 草图保持可编辑，它可以导出 STL、3MF 和多视图图纸，不过我们还没有亲自测试网格导出。\n\n对于爱好项目，SOLIDWORKS 还提供每年 $48 的 Makers 版。商业版 SOLIDWORKS 打不开原生 Makers 文件。\n\n**如果客户需要修改你的草图或装配体，请继续使用 SOLIDWORKS。** STEP 副本会丢掉设计历史。\n\n如果你需要为铣床规划切削路径，SOLIDWORKS 订阅里包含基础铣削功能。FreeCAD 是这项工作的免费替代选择。"
     },
     "rev:solidcraft:feedback": {
       "h": "9008acde0202",
@@ -81,8 +81,8 @@
       "t": "**铣削需要使用其他工具。**SOLIDWORKS 订阅版包含基础铣削功能，而 SolidCraft 将加工功能列在开发路线图中。"
     },
     "rev:solidcraft:perf": {
-      "h": "c5a1f6fb5075",
-      "t": "**打开和导出重型的 STEP 装配体时，SolidCraft 的感觉比 FreeCAD 灵敏得多。**FreeCAD 缩放整个模型时可能稍快，但请先保存，因为我们的程序在调整大小时崩溃过一次。\n\nSOLIDWORKS 只在 Windows 上运行，所以此处不为其计时，其他模型的速度也可能不同。"
+      "h": "0b4ca7e3b9b6",
+      "t": "**SolidCraft 比 FreeCAD 明显更利落**，尤其是在打开和导出沉重的 STEP 装配体时。FreeCAD 在缩放整个模型时稍快一些，不过它在那次任务中崩溃过一次。\n\nSOLIDWORKS 只在 Windows 上运行，所以这里没有计时，不同机型上的速度也可能不同。"
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -113,8 +113,8 @@
       "t": "我可以把 SOLIDWORKS 零件带过来吗？"
     },
     "rev:solidcraft:compat.body": {
-      "h": "984f11d2b284",
-      "t": "**请检查导入零件是否有开放曲面。**SolidCraft 表示，干涉检查会跳过这些曲面。"
+      "h": "971247300d04",
+      "t": "**干涉检查会跳过开放曲面。** SolidCraft 的 STEP 指南说，只有封闭实体才会被检查是否重叠。"
     },
     "rev:solidcraft:compat.evidence": {
       "h": "f004e6185d29",
@@ -141,8 +141,8 @@
       "t": "10 个零件中 0 个能打开"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "d5e0b546d6ec",
-      "t": "原生零件（.sldprt）打不开（10 个中 0 个），原生装配体（.sldasm）不受支持。**趁还用着 SOLIDWORKS 时保存一份 STEP 副本**。"
+      "h": "f516a85473ce",
+      "t": "原生零件（.sldprt）打不开（10 个中有 0 个打开成功），而且 SolidCraft 没有记录对原生装配体（.sldasm）的支持。**你需要从 SOLIDWORKS 导出 STEP 副本**。"
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -157,16 +157,16 @@
       "t": "文档列出的导出格式"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "d18b4c25d64e",
-      "t": "打印前，请在切片软件中检查尺寸。我们没有测试这两种导出格式。"
+      "h": "cfb8e2b8a7b1",
+      "t": "SolidCraft 的文件指南里有记录，不过我们还没有在切片软件里测试 STL 或 3MF 导出。"
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
       "t": "重新打开后仍为实体"
     },
     "rev:solidcraft:compat.table.row[3].c[1]": {
-      "h": "46c631519583",
-      "t": "在 Agent-Native 中，⌘S 在 SolidCraft 内部保存，所以请用“下载设计”保留本地的 .sc 副本。重新打开下载的 .sc 文件后，实体保持完好。"
+      "h": "b406bbfa044e",
+      "t": "在 Agent-Native 里，⌘S 保存到 SolidCraft 内部，所以要用 Download design 保留本地的 .sc 副本。我们重新打开后，实体保持完好。"
     },
     "rev:solidcraft:story:revise-a-part.heading": {
       "h": "7a39147eb2f0",
@@ -189,8 +189,8 @@
       "t": "，也可以为曲面添加厚度，使其成为实体。如果你销售多种尺寸的支架，可以在同一个设计中保留不同的尺寸组。"
     },
     "rev:solidcraft:story:revise-a-part.b[2].t[0]": {
-      "h": "9f1c0635469c",
-      "t": "**对于装配体，请检查零件之间的运动关系。**STEP 副本只保留形状，不包含草图或配合关系，因此请解锁零件，并在需要滑动或转动的位置添加关节。"
+      "h": "bf1659871c70",
+      "t": "**导入的 STEP 装配体一开始是锁在一起的。** 它们没有草图和配合，所以请使用 Unlock Contents，并在零件需要滑动或转动的地方添加关节。"
     },
     "rev:solidcraft:story:inspect-a-section.heading": {
       "h": "ea11a31f849f",
@@ -229,16 +229,16 @@
       "t": "。你可以撤销一次请求产生的所有更改。"
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "ffeedd6f3458",
-      "t": "我们还没有亲自试用这个助手。制作零件前，请检查尺寸。"
+      "h": "2c42576571fe",
+      "t": "我们还没有亲自试过那个助手，所以没有验证它给出的尺寸是否准确。"
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
       "t": "如何准备要打印的零件？"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "bcb34b3b274d",
-      "t": "**导出前，请确认已选中所有要打印的部件。** 保存为 STL 或 3MF 文件，并在切片软件中检查尺寸。"
+      "h": "76d9340bbb17",
+      "t": "**导出只包含选中的实体。** SolidCraft 会为你的切片软件保存 STL 或 3MF 文件。"
     },
     "rev:solidcraft:story:3d-printing.b[1].t[0]": {
       "h": "85bb7b15b487",
@@ -413,8 +413,8 @@
       "t": "SOLIDWORKS 的 Professional 和 Premium 版本包含 Visualize，Standard 版本不包含。SolidCraft 表示内置了 Render 工作区。"
     },
     "rev:solidcraft:note:interference": {
-      "h": "9d6428018cc1",
-      "t": "SolidCraft 的 STEP 指南指出，干涉检查会跳过开放曲面。请先检查导入的零件是否存在间隙。"
+      "h": "6db2d171a595",
+      "t": "SolidCraft 的 STEP 指南说，干涉检查会跳过开放曲面，所以只检查封闭实体。"
     },
     "rev:solidcraft:note:glb-export": {
       "h": "435326df8a4b",
@@ -465,8 +465,8 @@
       "t": "两款软件都可以导入网格模型作为设计起点。"
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "f1ad16632eeb",
-      "t": "打印前，请在切片器中检查排列情况。"
+      "h": "aa7cfa978fdb",
+      "t": "这是记录在案的 3D 打印导出方式；我们还没有在切片软件里测试过。"
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",

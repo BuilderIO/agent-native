@@ -397,8 +397,8 @@
       "t": "Google 모델을 사용해 터미널에서 작업할 때"
     },
     "orig:claude-code:perf.summary": {
-      "h": "c56e173c146f",
-      "t": "프로젝트 전체를 읽는 속도에서는 Claude Code와 Codex CLI가 비슷했고, 둘 다 OpenCode보다 빨랐습니다. 검색은 세 도구 모두 비슷했습니다. 스크립트 응답에는 실제 모델이 생각하는 시간이 포함되지 않습니다."
+      "h": "d04d0e92fcee",
+      "t": "Claude Code와 Codex CLI는 많은 파일을 읽고 편집하는 데 비슷하게 느껴졌고, 둘 모두 그 작업에서 OpenCode보다 빨랐습니다. 세 앱 모두에서 검색 시간이 가까웠습니다. 스크립트 응답은 실제 모델의 생각 시간을 제외합니다."
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -613,8 +613,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "751bf1269150",
-      "t": "**프로젝트 전체를 읽는 속도에서는 Claude Code와 Codex CLI가 비슷했고, 둘 다 OpenCode보다 빨랐습니다.** 검색은 세 도구 모두 비슷했습니다. 스크립트 응답에는 실제 모델이 생각하는 시간이 포함되지 않습니다."
+      "h": "a81873676f01",
+      "t": "**Claude Code와 Codex CLI는 많은 파일을 읽고 편집하는 데 비슷하게 느껴졌고, 둘 모두 그 작업에서 OpenCode보다 빨랐습니다.** 세 앱 모두에서 검색 시간이 가까웠습니다. 스크립트 응답은 실제 모델의 생각 시간을 제외합니다."
     },
     "cmp:claude-code:trial.method": {
       "h": "2f46078e5005",

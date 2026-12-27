@@ -45,8 +45,8 @@
       "t": "Zen deckt Spaces, Ordner, geteilte Ansicht und Linkvorschauen ab. **Sie brauchen Firefox-Add-ons anstelle von Chrome-Erweiterungen.** Geschütztes Video spielte in der von uns geprüften Version nicht, obwohl Zen sagt, eine spätere Version behebe das. Wir haben die Korrektur nicht getestet."
     },
     "rev:zen:takeaway": {
-      "h": "329a124f7b5e",
-      "t": "**Probieren Sie Zen aus, wenn Sie Ihre Arc-Seitenleiste zurückhaben möchten.** Beginnen Sie mit einem Projekt und prüfen Sie die dafür benötigten Websites und Anmeldungen.\n\nWenn Sie geschütztes Video ansehen, prüfen Sie Ihre Dienste zuerst nach dem Aktualisieren. Wir haben die von Zen beschriebene Korrektur dafür nicht getestet. Bewahren Sie einen zweiten Browser auf, wenn Sie eine Chrome-Erweiterung ohne Firefox-Äquivalent brauchen.\n\nWenn Sie denselben Browser auf Telefon und Computer möchten, probieren Sie stattdessen Brave."
+      "h": "354aeb0e47d1",
+      "t": "**Probier Zen aus, wenn du deine Arc-Seitenleiste zurückhaben willst.**\n\nGeschützte Videos ließen sich in der von uns getesteten Version weder auf dem Mac noch unter Windows abspielen; Zen gibt an, dass eine spätere Version das behebt, wir haben den Fix aber nicht getestet. Behalte einen zweiten Browser, wenn du eine Chrome-Erweiterung brauchst, für die es kein Firefox-Pendant gibt.\n\nWenn du denselben Browser auf Telefon und Computer willst, nimm stattdessen Brave."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -77,8 +77,8 @@
       "t": "**Sie können direkt mit einem Werbeblocker starten.** Zen bietet während der Einrichtung an, die vollständige Version von uBlock Origin zu installieren. Wenn verfügbar, ist sie vorausgewählt. Sie können das Angebot ablehnen."
     },
     "rev:zen:v.bad[0]": {
-      "h": "9735b057bcd1",
-      "t": "**Prüfen Sie das Streaming nach dem Aktualisieren.** Netflix, Disney+, Prime Video und der Webplayer von Spotify spielten in der von uns geprüften Version auf Mac oder Windows nicht. Zen sagt, eine spätere Version behebe geschütztes Video. Wir haben die Korrektur nicht getestet."
+      "h": "c499812f97bc",
+      "t": "**Geschützte Videos ließen sich in der von uns getesteten Version nicht abspielen.** Netflix, Disney+, Prime Video und der Webplayer von Spotify funktionierten auf Mac und Windows nicht. Zen gibt an, dass eine spätere Version geschützte Videos behebt, wir haben den Fix aber nicht getestet."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -261,8 +261,8 @@
       "t": "**Netflix spielte in der von uns geprüften Version auf Mac oder Windows nicht.** Zen sagt, eine spätere Version behebe geschütztes Video, und wir haben diese Korrektur nicht getestet."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "ba213f0a83e2",
-      "t": "Prüfen Sie Ihre Streaming-Websites nach dem Update."
+      "h": "808574d30b4a",
+      "t": "Der Fix wurde nicht getestet, daher kann es weiterhin vorkommen, dass geschützte Videos nicht laufen."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -325,8 +325,8 @@
       "t": "Wie kann ich Tabs wiederherstellen, die ich in Arc nicht angeheftet habe?"
     },
     "rev:zen:qa[0][1]": {
-      "h": "4df55a0af800",
-      "t": "**Öffnen Sie Arc und exportieren Sie die Linkliste über den abgemeldeten Bildschirm.** Bewahren Sie die Liste auf, während Sie Ihre neuen Arbeitsbereiche prüfen.\n\nPasswörter sind darin nicht enthalten. Prüfen Sie daher auch, ob Sie sich bei den benötigten Websites anmelden können."
+      "h": "8c24b924a532",
+      "t": "**Öffne Arc und exportiere die Linkliste vom abgemeldeten Bildschirm.** Behalte die Liste, während du deine neuen Spaces prüfst.\n\nPasswörter sind nicht enthalten, und Anmeldungen werden mit der Liste nicht übertragen."
     },
     "rev:zen:qa[0][2]": {
       "h": "cd8666522215",
@@ -361,8 +361,8 @@
       "t": "Kann ich meine Chrome-Erweiterungen verwenden?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "c2d450f4531e",
-      "t": "**Nein, Zen verwendet Firefox-Add-ons.** Prüfen Sie vor dem Wechsel Ihren Passwortmanager und alle Erweiterungen, die Sie für die Arbeit benötigen."
+      "h": "0f5a8b10e3c5",
+      "t": "**Nein, Zen verwendet Firefox-Add-ons.** Chrome-Erweiterungen, einschließlich Passwortmanagern, werden nicht übernommen."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",

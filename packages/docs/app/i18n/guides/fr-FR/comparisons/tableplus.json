@@ -57,8 +57,8 @@
       "t": "**La lecture d'un plan de requête demande plus de travail.** Un plan visuel est toujours une requête dans TablePlus. Sur PostgreSQL, vous pouvez exécuter EXPLAIN vous-même et lire le texte qu'il renvoie."
     },
     "alt:tableplus:orig.rev.bad[2]": {
-      "h": "3e368d571c9d",
-      "t": "**Vérifiez d'abord votre base de données.** TablePlus ne répertorie pas Firebird ou Teradata parmi ses bases de données prises en charge. DBeaver Community répertorie les deux."
+      "h": "d07b644a05f8",
+      "t": "**TablePlus n'annonce ni Firebird ni Teradata.** DBeaver Community annonce les deux."
     },
     "alt:tableplus:orig.rev.q[0].text": {
       "h": "b1c36d994d3c",

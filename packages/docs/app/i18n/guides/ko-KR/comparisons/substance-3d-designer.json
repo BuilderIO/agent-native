@@ -161,8 +161,8 @@
       "t": "**Designer 습관이 넘어와요.** MaterialCraft 가이드는 블록 검색, 연결, 오른쪽 패널 조정을 설명해요."
     },
     "alt:substance-3d-designer:app:materialcraft.bad": {
-      "h": "70c15fa08204",
-      "t": "**패턴을 바탕으로 작업하기 전에 원래 크기로 테스트해 보세요.** 미리보기에서는 잘 보이는 블록도 더 세밀한 텍스처가 필요할 때는 제대로 작동하지 않을 수 있습니다."
+      "h": "3b1718346e8b",
+      "t": "**일부 블록은 더 높은 해상도에서 실패합니다.** 작은 크기에서는 잘 미리보기되는 패턴도 해상도를 높이면 오류와 함께 중단될 수 있습니다."
     },
     "alt:substance-3d-designer:app:materialcraft.slides[0].alt": {
       "h": "58ef3c1b6bab",
@@ -181,8 +181,8 @@
       "t": "MaterialCraft에서 렌더한 미리보기 공 위 녹색 유약 타일 재료"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.intro": {
-      "h": "a2527d92882b",
-      "t": "Designer 프로젝트의 백업을 보관하세요. 파일이 열리더라도 다시 가져오는 과정에서 수정 내용이 사라질 수 있습니다."
+      "h": "4e18f5cb339a",
+      "t": "MaterialCraft에서 열리는 Designer 프로젝트도 돌아오면서 편집을 잃고 블록 연결을 막을 수 있습니다."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
       "h": "5ee48c1623d9",
@@ -201,8 +201,8 @@
       "t": "**완성 노이즈 일부는 큰 크기에서 깨져요.** 작은 미리보기에서 맞아 보이는 패턴이 해상도를 올리면 실패할 수 있어요."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.bad[1]": {
-      "h": "783da9306930",
-      "t": "**프로젝트 페이지는 이전 라이브러리를 보여 줘요.** 특정 재료를 기대하기 전에 현재 목록을 확인하세요."
+      "h": "c46582aafe22",
+      "t": "**프로젝트 페이지에는 이전 라이브러리가 나옵니다.** 목록이 현재 재료 세트에 뒤처져 있습니다."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.q[0].text": {
       "h": "081c4f63b2c1",
@@ -253,16 +253,16 @@
       "t": "Designer 프로젝트를 가져갈 수 있나요?"
     },
     "alt:substance-3d-designer:compat.body": {
-      "h": "786ef481f616",
-      "t": "**사본으로 작업하고 원본 SBS 파일과 리소스 폴더를 함께 보관하세요.** Designer에서 프로젝트를 다시 열 때 텍스처 해상도를 확인하세요. MaterialCraft가 원본보다 더 높은 기본 크기를 저장할 수 있기 때문입니다."
+      "h": "7bd6f33e0d15",
+      "t": "**MaterialCraft는 저장한 텍스처 해상도를 높일 수 있습니다.** 사본 두 개가 더 미세한 디테일과 함께 Designer로 돌아왔는데, 이는 MaterialCraft가 원본에 크기가 없을 때(Designer 기본값은 256픽셀) 1024픽셀로 저장했기 때문입니다."
     },
     "alt:substance-3d-designer:compat.evidence": {
       "h": "681317bd2c7b",
       "t": "SBSAR 파일에 관한 Adobe 문서"
     },
     "alt:substance-3d-designer:compat.table.takeaway": {
-      "h": "130a4d9cedab",
-      "t": "**라이브러리를 옮기기 전에 복사본 하나를 새 앱으로 가져왔다가 다시 되돌려 보세요.**"
+      "h": "26ab3c2b2e6f",
+      "t": "**Designer 프로젝트 열두 개 중 MaterialCraft에서 제대로 돌아온 것은 4개뿐입니다.** 다섯 개는 편집과 블록 연결을 잃었고, Material Maker는 SBS 파일을 열지 못합니다."
     },
     "alt:substance-3d-designer:compat.table.col[0]": {
       "h": "d10f2545fa08",
@@ -349,8 +349,8 @@
       "t": "MaterialCraft에는 일상적으로 쓰는 도구 대부분과 방대한 라이브러리가 있습니다. **Designer의 SBSAR 파일을 사용하면 슬라이더를 다른 앱으로 가져갈 수 있습니다.** Material Maker에도 제작 도구가 대부분 있지만, 지원하는 프로젝트 유형에 SBS는 없습니다."
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "12b67fef1e2c",
-      "t": "**다른 사람들이 Painter에서 SBSAR 파일로 재료를 조정하거나 그 라이브러리에 의존한다면 Substance 3D Designer에 머무세요.**\n\n**게임용 재료를 만들며**(Unity, Unreal, Godot) 가져올 Designer 프로젝트가 없다면 Material Maker를 보세요. 처음에는 자주 저장하세요. 저희가 작업하는 동안 한 번 충돌했지만 프로젝트를 다시 열면 됐습니다.\n\n**Designer와 비슷한 레이아웃으로 재료를 만들고 완성 이미지까지만 필요하다면 MaterialCraft를 시도하세요.**"
+      "h": "58fb405db16d",
+      "t": "**다른 사람들이 Painter에서 SBSAR 파일로 본인의 재료를 조정하거나 라이브러리에 의존한다면 Substance 3D Designer를 계속 사용하세요.**\n\n**게임용 재료(Unity, Unreal, Godot)를 만들고 가져올 Designer 프로젝트가 없다면 Material Maker를 보세요.** 한 번은 충돌했지만 다시 시도하면 작동했습니다.\n\n**Designer와 비슷한 레이아웃으로 재료를 만들고 완성 이미지까지만 필요하다면 MaterialCraft를 시도해 보세요.**"
     },
     "cmp:substance-3d-designer:method": {
       "h": "55ccc6622471",
@@ -365,8 +365,8 @@
       "t": "셋 다 작업하며 모델에 재료를 보여 줘요. Linux에서 Material Maker 프로젝트 1개를 다시 열면 평면 이미지는 올바르게 남는데 모델이 분홍이 됐어요. 이유는 몰라요."
     },
     "cmp:substance-3d-designer:row:sbs-projects.note": {
-      "h": "5c04a88dd4c3",
-      "t": "사본으로 작업하고 원본을 보관하세요. Designer 프로젝트 12개가 모두 MaterialCraft에서 열렸고, 7개가 편집이 온전한 채로 Designer에 돌아왔으며, 4개가 원본 모습을 맞췄습니다. MaterialCraft 제작사는 모든 변경이 되돌아갈 것을 약속하지 않습니다. SBS는 Material Maker가 나열한 프로젝트 형식 중 하나가 아닙니다."
+      "h": "0fb8a6b9cf73",
+      "t": "Designer 프로젝트 열두 개 모두 MaterialCraft에서 열렸고, 7개는 편집이 온전한 채 Designer로 돌아왔으며, 4개는 원래 모습과 일치했습니다(다섯 개는 편집과 블록 연결을 잃었습니다). MaterialCraft 제작사는 모든 변경이 되돌아간다고 약속하지 않습니다. SBS는 Material Maker가 나열한 프로젝트 유형 중 하나가 아닙니다."
     },
     "cmp:substance-3d-designer:row:ready-made-blocks.note": {
       "h": "eea2da0ace02",

@@ -45,8 +45,8 @@
       "t": "**您無法將畫面連結成原型。**您可以在這裡使用自動版面配置、元件和變數，但無法使用即時協作空間和託管的程式庫。"
     },
     "rev:openpencil:takeaway": {
-      "h": "30ec72cf568c",
-      "t": "**如果您想從本機 Figma 檔案進行小幅修改和匯出，又不想使用帳戶，可以選擇 OpenPencil。**送回 Figma 前，請先檢查內容是否正確。\n\n製作原型、使用外掛程式和共用程式庫時，請繼續使用 Figma。"
+      "h": "7c3fdfde82ec",
+      "t": "**若要從本機 Figma 檔案進行小幅編輯和匯出，又不需要帳戶，可以選 OpenPencil**，不過複雜設計仍可能移位。\n\n若需要原型、外掛和共用函式庫，請保留 Figma。"
     },
     "rev:openpencil:feedback": {
       "h": "8d80afced0d4",
@@ -77,8 +77,8 @@
       "t": "**客戶無法點擊操作流程。**預覽中可操作切換開關和選單，也能展示投影片；若要連結整個畫面，請使用 Figma 或 FigCraft。"
     },
     "rev:openpencil:v.bad[1]": {
-      "h": "f0fe77ad58ae",
-      "t": "**定稿前請在 Figma 檢查設計。**在 OpenPencil 中看起來不同的檔案，重新用 Figma 開啟後通常就恢復正常。"
+      "h": "edc560eeea5c",
+      "t": "**即使儲存的檔案沒有問題，OpenPencil 自身的檢視也可能看起來不正確。** 我們能夠判斷的 11 個檔案在 OpenPencil 內部看起來都不同，而返回的 20 份副本中有 19 份在 Figma 中相符。"
     },
     "rev:openpencil:v.bad[2]": {
       "h": "fc3eb113b37c",
@@ -173,8 +173,8 @@
       "t": "您需要準備什麼"
     },
     "rev:openpencil:compat.table.takeaway": {
-      "h": "8bbbd44a8061",
-      "t": "使用 Save As 另存新檔，並在傳給隊友前，先用 Figma 檢查任何複雜的 .fig 檔案。"
+      "h": "fd66507ffbee",
+      "t": "**返回的 20 份副本中有 19 份在 Figma 中相符**，不過我們能夠判斷的每個設計在 OpenPencil 本身內部都看起來不同。"
     },
     "rev:openpencil:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,8 +189,8 @@
       "t": "20 份中有 19 份在 Figma 中相符"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "c2e47da98fd2",
-      "t": "Figma 順利重新開啟全部 20 份副本，而且**19 份除了編輯外都吻合**。檔案在 OpenPencil 本身內通常看起來不同，大型設計在 Linux 上可能逾時。"
+      "h": "53dcbc3360cf",
+      "t": "Figma 重新開啟了全部 20 份副本，而且沒有問題，**除了編輯內容之外，有 19 份完全相符**。我們能夠判斷的每個設計在開啟時，於 OpenPencil 本身內部看起來都不同，而且有一個在 Linux 上逾時。"
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -213,12 +213,12 @@
       "t": "可以修改 Figma 檔案中的文字嗎？"
     },
     "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
-      "h": "f4ac1bb4b1d8",
-      "t": "**OpenPencil 適合快速修改文字。** 檔案回到 Figma 後，文字編輯仍可保持可編輯。"
+      "h": "5d3aa07b6f4c",
+      "t": "**OpenPencil 很適合快速修改文字。** 我們將副本傳回 Figma 後，每個修改過的標題都還能編輯。"
     },
     "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
-      "h": "4d1493af8f17",
-      "t": "請在 Figma 中檢查最終版面，因為檔案在 OpenPencil 中可能看起來不同。字體遺失或被替代（下方畫面中有五處）可能會改變換行位置。"
+      "h": "789857b12bcc",
+      "t": "檔案在 OpenPencil 中的外觀可能和在 Figma 中不同，缺失或被替代的字型也可能改變換行位置。"
     },
     "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
       "h": "8def77b8f98f",
@@ -473,8 +473,8 @@
       "t": "OpenPencil 可直接使用本機 Figma 檔案。請使用 Save As 來保留原始檔案。"
     },
     "rev:openpencil:note:save-figma": {
-      "h": "8addeb8e626b",
-      "t": "送回 Figma 前，請先檢查複雜設計。"
+      "h": "c144b637cab1",
+      "t": "在複雜的設計中，顏色、文字和元件的部分內容可能會改變。"
     },
     "rev:openpencil:note:components": {
       "h": "7ed32cc3e590",

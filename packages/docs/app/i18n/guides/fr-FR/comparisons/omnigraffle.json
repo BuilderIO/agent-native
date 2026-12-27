@@ -165,8 +165,8 @@
       "t": "**Il n’y a ni échelle de dessin ni finition professionnelle.** Vous n’avez pas de règles ni d’unités réelles pour les plans d’étage, et un utilisateur prévient que son aspect esquissé donne une impression peu professionnelle aux diagrammes destinés aux clients."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "1dfc25dec9ca",
-      "t": "**Les dessins OmniGraffle existants ne passent pas.** Excalidraw ne peut pas ouvrir les fichiers OmniGraffle, et un SVG exporté arrive comme une seule image plate et non modifiable."
+      "h": "d55917223d36",
+      "t": "**Les dessins OmniGraffle existants ne sont pas repris.** Excalidraw ne peut pas ouvrir les fichiers OmniGraffle, et un SVG exporté peut arriver sous forme d'une seule image plate non modifiable (le nôtre l'a fait)."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -305,8 +305,8 @@
       "t": "**Vous ne pouvez pas écarter une ligne d’un glissement.** Les organigrammes peuvent finir avec de longs détours, et vos seuls réglages sont le style DOT ou le changement de mise en page."
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
-      "h": "42f8c0ba161e",
-      "t": "**Les très grands réseaux peuvent échouer dans le navigateur.** Un utilisateur a signalé qu’un grand schéma ne fonctionnait pas dans l’éditeur Web. Essayez d’abord avec une partie du schéma."
+      "h": "0aeb1cf416fb",
+      "t": "**Les très grands réseaux peuvent échouer dans le navigateur.** Un utilisateur a signalé qu'un grand diagramme échouait dans l'éditeur web."
     },
     "alt:omnigraffle:app:graphviz.rev.q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -397,8 +397,8 @@
       "t": "Impossible d’ouvrir les fichiers OmniGraffle"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "26dc4727d649",
-      "t": "Le SVG s’ouvre comme une seule image plate"
+      "h": "2055b6e8c2d9",
+      "t": "Le SVG peut s'ouvrir sous forme d'une seule image plate"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",
@@ -763,6 +763,26 @@
     "cmp:omnigraffle:speed[Excalidraw]": {
       "h": "9b19e8f36645",
       "t": "La note de vitesse d'Excalidraw vient de notre test de plan de places avec tldraw. Les deux éditeurs fonctionnaient hors ligne dans nos propres pages de test avec 3,240 places par diagramme. OmniGraffle ne faisait pas partie de ce test."
+    },
+    "cmp:omnigraffle:trial.scope": {
+      "h": "8415a66a196a",
+      "t": "Temps médians pour quatre tâches, trois manches chacune dans Graphviz Online et Mermaid Live Editor · Linux · 27 décembre 2026"
+    },
+    "cmp:omnigraffle:trial.summary": {
+      "h": "b20b43994996",
+      "t": "Mermaid Live Editor a été plus rapide pour ouvrir, modifier et remplacer un organigramme volumineux. L'ouverture du graphe comportant 300 nœuds a pris environ 0.68 seconde dans Mermaid Live Editor et 1.93 secondes dans Graphviz Online. Le changement d'une seule étiquette a pris environ 0.47 seconde contre 3.21 secondes, et le remplacement de l'ensemble du texte a pris environ 0.18 seconde contre 4.47 secondes. L'exportation d'un PNG de 1,216 pixels de large a pris environ 0.31 seconde dans les deux cas."
+    },
+    "cmp:omnigraffle:trial.method": {
+      "h": "12ef4df101c5",
+      "t": "Le 27 décembre 2026, nous avons chronométré Graphviz Online et Mermaid Live Editor à partir de copies locales sur un seul ordinateur Linux (8 cœurs, 30 Go de mémoire), hors ligne dans Chromium 156, sans connexion, avec un nouveau profil vide pour chaque passage d'application. Nous avons créé un organigramme comportant 300 nœuds et 450 connexions et nous l'avons écrit à la fois en DOT et dans le texte Mermaid. Pour l'ouverture, nous avons chronométré la navigation jusqu'à ce que l'ensemble du dessin soit à l'écran. Pour le changement d'étiquette, nous avons chronométré la modification au clavier d'un seul nom de nœud jusqu'à l'affichage du nouveau dessin. Pour le remplacement, nous avons chronométré le collage d'un second graphe de la même taille jusqu'à son affichage complet. Pour l'exportation, nous avons chronométré le clic sur le téléchargement jusqu'à ce que le fichier PNG soit terminé, à 1,216 pixels de large dans les deux éditeurs. Nous avons vérifié l'ensemble des 300 nœuds, des 450 connexions et des étiquettes après chaque tâche. Chaque application dispose d'un dixième de seconde par tâche sans déduction, et une tâche ne compte que si au moins une application a nécessité une seconde ou plus. L'exportation a pris moins d'une seconde dans les deux cas, elle ne compte donc pas dans la note. Nous avons alterné l'éditeur qui commençait en premier sur trois manches. Les dispositions sont différentes dans chaque éditeur. Graphviz Online a dessiné le graphe sous la forme d'une seule colonne haute, si bien que l'ensemble est difficile à lire d'un coup d'œil. Ces notes comparent uniquement ces deux éditeurs sous Linux. Elles ne couvrent pas les pages hébergées, Excalidraw, draw.io ou tldraw, et elles ne sont pas regroupées avec ces tests."
+    },
+    "cmp:omnigraffle:trial.gn[Graphviz Online]": {
+      "h": "5017ddac59b2",
+      "t": "Cette note provient d'un test Linux distinct réalisé uniquement face à l'autre éditeur. Elle n'est pas regroupée avec draw.io, Excalidraw ou tldraw."
+    },
+    "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
+      "h": "5017ddac59b2",
+      "t": "Cette note provient d'un test Linux distinct réalisé uniquement face à l'autre éditeur. Elle n'est pas regroupée avec draw.io, Excalidraw ou tldraw."
     }
   }
 }

@@ -41,8 +41,8 @@
       "t": "**Estilos, sumários, notas de rodapé, alterações controladas e ferramentas de PDF já vêm incluídos.** Você vai precisar de plugins para verificar a gramática e inserir citações, incluindo Zotero ou Mendeley para referências.\n\nA ajuda de IA requer uma conta própria ou um modelo local. O ditado não funciona no desktop, e o histórico de versões só está disponível para arquivos online."
     },
     "rev:onlyoffice:takeaway": {
-      "h": "b5e15d9098ad",
-      "t": "**Escolha o ONLYOFFICE para trabalhar com arquivos do Word no dia a dia** se quiser trabalhar offline de graça. A faixa de opções será familiar se você usa o Word.\n\nExperimente um documento com comentários e imagens. Abra a cópia salva no Word e confira se os comentários continuam apontando para os trechos certos e se as legendas estão corretas.\n\n**Continue usando o Word para mala direta no desktop ou macros VBA**, ou se sua equipe já compartilha documentos pelo OneDrive ou SharePoint. **Experimente o LibreOffice Writer para escrever uma tese** se quiser uma bibliografia integrada."
+      "h": "2c97441a4097",
+      "t": "**Escolha o ONLYOFFICE para arquivos Word do dia a dia** se você quer trabalhar offline de graça. A faixa de opções parecerá familiar se você usa o Word.\n\nLegendas de imagem podem perder espaços, e comentários podem perder o vínculo com o texto.\n\n**Continue com o Word para mala direta no desktop ou macros VBA**, ou se sua equipe já compartilha documentos pelo OneDrive ou SharePoint. **Experimente o LibreOffice Writer para uma tese** se você quer uma bibliografia integrada."
     },
     "rev:onlyoffice:feedback": {
       "h": "4e62e613721e",
@@ -77,8 +77,8 @@
       "t": "**Use o Word para mala direta local e macros VBA.** O ONLYOFFICE lista a mala direta apenas para documentos online, e suas macros usam JavaScript."
     },
     "rev:onlyoffice:v.bad[2]": {
-      "h": "b3e3bd9119c0",
-      "t": "**Teste os estilos da sua tese antes de migrar o documento inteiro.** Uma pessoa teve dificuldade para aplicar estilos a palavras e frases específicas."
+      "h": "9656bc3fde6c",
+      "t": "Uma pessoa teve **dificuldade para estilizar palavras e frases individuais**."
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -137,8 +137,8 @@
       "t": "Posso enviar minhas edições de volta para o Word?"
     },
     "rev:onlyoffice:compat.body": {
-      "h": "2e6c2a76c21b",
-      "t": "**Confira as legendas das imagens em busca de palavras grudadas.** Comentários ocultos podem perder o link com o texto e sumir da vista no Word.\n\nO texto principal, as tabelas e as notas de rodapé foram mantidos nos nossos arquivos, mas as alterações registradas às vezes se dividiram em trechos menores. Um usuário não viu mudanças de formatação ao editar um currículo nos dois apps."
+      "h": "87bd7182bb11",
+      "t": "**Palavras se juntaram em algumas legendas de imagem.** Alguns comentários ocultos perderam seus vínculos com o texto, então o Word talvez não os mostre mais.\n\nTexto do corpo, tabelas e notas de rodapé sobreviveram nos nossos arquivos, mas alterações controladas às vezes se dividiram em pedaços menores. Um usuário não viu mudanças de formatação ao editar um currículo nos dois apps."
     },
     "rev:onlyoffice:compat.evidence": {
       "h": "4c1395947948",
@@ -149,8 +149,8 @@
       "t": "O que você precisa fazer"
     },
     "rev:onlyoffice:compat.table.takeaway": {
-      "h": "a02262b83aa1",
-      "t": "Mantenha o original até conferir os comentários, as legendas e as alterações controladas no Word."
+      "h": "3afef148aa3d",
+      "t": "Um arquivo pode parecer certo de volta no Word mesmo que seu layout tenha mudado no ONLYOFFICE."
     },
     "rev:onlyoffice:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,8 +189,8 @@
       "t": "Meu PDF vai manter as quebras de página do Word?"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "017168d074b2",
-      "t": "**Confira as referências de página antes de compartilhar um PDF.** Uma diferença de uma página já pode colocar metade do texto em páginas diferentes.\n\nO WordCraft acertou o número de páginas com a mesma frequência e manteve mais texto perto da posição original. Esses resultados cobrem apenas exportações automatizadas para PDF. Eles não mostram como os editores da web lidam com o seu arquivo.\n\nA edição para servidor do ONLYOFFICE ficou em primeiro lugar entre esses editores em uma comparação separada. Experimente um capítulo com ilustrações antes de se comprometer com um projeto longo."
+      "h": "5b8185ba3c96",
+      "t": "**Uma diferença de uma página pode mover metade do texto.** Em três PDFs que cresceram ou encolheram uma página, pelo menos metade das palavras caiu em uma página diferente.\n\nO WordCraft acertou a contagem de páginas com a mesma frequência e manteve mais texto próximo da posição original. Esses resultados cobrem apenas exportações automatizadas para PDF, então não dizem nada sobre os editores web.\n\nA edição servidor do ONLYOFFICE ficou em primeiro entre esses editores em uma comparação separada."
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -229,8 +229,8 @@
       "t": "É fácil revisar um rascunho?"
     },
     "rev:onlyoffice:story:reviewing.body": {
-      "h": "97aaf43d89d7",
-      "t": "**Salve uma cópia antes de combinar as edições.** Você pode comparar ou combinar rascunhos, mas às vezes as alterações controladas se dividem em partes, e comentários ocultos perdem os vínculos com a página.\n\nNas revisões do dia a dia, uma lista à esquerda associa cada comentário ao trecho correspondente, de forma parecida com o Word. Cada revisor recebe uma cor, e as opções Accept e Reject ficam acima da página.\n\nUma pessoa disse que a equipe deixou o aplicativo depois que problemas com alterações e versões custaram vários dias de trabalho."
+      "h": "859c978e9bdf",
+      "t": "Você pode comparar ou combinar rascunhos, mas **alterações controladas às vezes se dividem em pedaços**. Alguns comentários ocultos perderam seus vínculos com a página.\n\nPara revisões do dia a dia, uma lista à esquerda pareia cada comentário com sua passagem, bem como no Word. Cada revisor recebe uma cor, com Aceitar e Rejeitar acima da página.\n\nUma pessoa disse que sua equipe migrou após problemas com mudanças e versões custarem vários dias de trabalho."
     },
     "rev:onlyoffice:story:reviewing.img[0].alt": {
       "h": "d1918b57769c",
@@ -257,8 +257,8 @@
       "t": "Uma equipe pode escrever em conjunto?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "060c0794c52f",
-      "t": "**Sim, se sua equipe tiver um espaço compartilhado para documentos.** O ONLYOFFICE descreve a edição ao vivo ou a troca de alterações ao salvar usando a nuvem, Nextcloud, Dropbox ou seu próprio servidor.\n\nUma pessoa elogiou um ano de edição em equipe, enquanto uma atualização de 2023 interrompeu a conexão de outra equipe com o servidor de arquivos. Ainda não testamos a coautoria, então experimente sua configuração antes de migrar."
+      "h": "322852574aa8",
+      "t": "**Sim, se sua equipe tem um lugar compartilhado para documentos.** O ONLYOFFICE descreve edição ao vivo ou troca de mudanças ao salvar por meio de sua nuvem, Nextcloud, Dropbox ou seu próprio servidor.\n\nUm usuário elogiou um ano de edição em equipe, enquanto uma atualização de 2023 quebrou a conexão com o servidor de arquivos de outra equipe. Não experimentamos coautoria por conta própria."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "Ele dá conta de uma tese ou de um relatório longo?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "e5a642cf8ae6",
-      "t": "**Experimente um capítulo com citações e os seus estilos habituais.** Depois de uma edição grande, atualize o sumário e confira se cada item ainda aponta para a página certa.\n\nO ONLYOFFICE lista notas de rodapé, equações, um painel de Títulos e plugins para Zotero e Mendeley. Uma pessoa teve dificuldade para formatar palavras individuais.\n\nSe você prefere uma bibliografia integrada, o LibreOffice Writer inclui uma. Uma pessoa escreveu uma dissertação nele."
+      "h": "ef7443a5c294",
+      "t": "**Uma substituição em todo o livro e uma lista de conteúdo atualizada saíram certas.** Em um PDF de orçamento, algum texto se moveu dentro das páginas.\n\nO ONLYOFFICE lista notas de rodapé, equações, um painel de Títulos e plugins para Zotero e Mendeley. Uma pessoa teve dificuldade para estilizar palavras individuais.\n\nSe você prefere uma bibliografia integrada, o LibreOffice Writer inclui uma. Uma pessoa escreveu uma dissertação nele."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",

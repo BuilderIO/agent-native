@@ -397,8 +397,8 @@
       "t": "**大型架构容易变得拥挤。**用户表示，浏览大量表格很困难，左侧边栏也会变得杂乱。"
     },
     "alt:lucidchart:app:drawdb.rev.bad[2]": {
-      "h": "2e58a4406f59",
-      "t": "**导入后请检查有没有缺失的视图。** drawDB 可能会导入表却把视图漏掉，还不给警告。一位 SQLite 用户报告了同样的问题。"
+      "h": "c84d2e4df000",
+      "t": "**SQL 导入可能会无声地丢弃视图。** drawDB 可以导入表格却漏掉视图（我们的 PostgreSQL 测试就如此，一位 SQLite 用户也报告了同样问题）。"
     },
     "alt:lucidchart:app:drawdb.rev.q[0].text": {
       "h": "e16782555c1c",
@@ -597,8 +597,8 @@
       "t": "可以读取 SQL 文件"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "19f55dde8d98",
-      "t": "Lucidchart 的 **SQL 导出会漏掉关系**，所以请保留原图以便重新连接各表。我们在这里打开了 10 个公布的示例数据库 SQL 文件中的 5 个（只算打开）。其余五个因为语法错误停住了，常常是在 CREATE TABLE 之外的语句上。我们没有测试过 Lucidchart 导出的 SQL。另外请检查缺失的视图。一个 PostgreSQL 文件的视图在导入后被漏掉了。"
+      "h": "0d4c8899ae9e",
+      "t": "Lucidchart 的 **SQL 导出会省略关系**，所以表格导入后彼此之间没有连接。我们在这里打开了 10 个已发布的示例数据库 SQL 文件中的 5 个（仅测试打开）；另外五个在语法错误处停了下来，通常是在 CREATE TABLE 之外的语句上。我们没有测试任何由 Lucidchart 生成的 SQL 导出，而且一个 PostgreSQL 文件的视图在导入后被漏掉了。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -661,8 +661,8 @@
       "t": "撤销移动"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "cc82b211b3bf",
-      "t": "**请确认如何将图表发回。**Lucidchart 在付费方案中提供 Visio 导出。在 draw.io 中，这项导出功能需要 Atlassian 版本。"
+      "h": "5e78f5cda50c",
+      "t": "**Visio 导出在付费套餐中。** Lucidchart 在付费套餐中提供此功能，在 draw.io 中需要 Atlassian 版本。"
     },
     "cmp:lucidchart:takeaway": {
       "h": "9308646866c9",
@@ -1031,6 +1031,26 @@
     "cmp:lucidchart:speed[drawDB]": {
       "h": "89f102a4bbb4",
       "t": "drawDB 的速度评级来自我们与 ChartDB 的测试。Lucidchart 没有参与该测试。两个速度评级都非常接近，我们在测试后修改了一条规则。起初，我们在图表出现且页面首次做出响应时停止计时。之后我们发现，drawDB 的页面在导入后会再次停止响应，持续约 22 秒。我们确认，即使不录制也会出现这种情况。现在，计时仅在两款应用的三项任务中，两秒内不再出现长时间卡顿才会停止。一款既不了解这两款应用也不了解这些时间的 AI 模型推荐了这条规则。按第一条规则，drawDB 会得到 A，ChartDB 会得到 D。如果只等待一秒就判断是否再次卡顿，drawDB 会得到 A，ChartDB 会得到 C。"
+    },
+    "cmp:lucidchart:add[0].scope": {
+      "h": "8415a66a196a",
+      "t": "Graphviz Online 和 Mermaid Live Editor 中四项任务每项三轮的中位耗时 · Linux · 2026 年 12 月 27 日"
+    },
+    "cmp:lucidchart:add[0].summary": {
+      "h": "b20b43994996",
+      "t": "在打开、编辑和替换大型流程图方面，Mermaid Live Editor 更快。打开包含 300 个节点的图，在 Mermaid Live Editor 中约需 0.68 秒，在 Graphviz Online 中约需 1.93 秒。更改一个标签约需 0.47 秒，而 Graphviz Online 需要 3.21 秒；替换全部文本约需 0.18 秒，而 Graphviz Online 需要 4.47 秒。导出一张宽 1,216 像素的 PNG 图片，两者都约需 0.31 秒。"
+    },
+    "cmp:lucidchart:add[0].method": {
+      "h": "12ef4df101c5",
+      "t": "2026 年 12 月 27 日，我们在一台 Linux 电脑（8 核、30 GB 内存）上离线测试了本地副本中的 Graphviz Online 和 Mermaid Live Editor，使用 Chromium 156，不登录，并为每轮应用测试创建新的空白配置文件。我们制作了一个包含 300 个节点和 450 条连线的流程图，并分别用 DOT 文本和 Mermaid 文本编写。打开计时从导航开始，直到整幅图出现在屏幕上。更改标签计时从用键盘编辑一个节点名称开始，直到新的图形出现。替换计时从粘贴第二个相同大小的图开始，直到它绘制完成。导出计时从点击下载开始，直到 PNG 文件下载完成，两个编辑器都导出宽 1,216 像素的图片。我们在每项任务后都核对了全部 300 个节点、450 条连线和标签。每项任务中，每个应用都有十分之一秒的宽限，不会因此扣分；只有当至少一个应用需要一秒或更长时间时，这项任务才计入评分。导出时两个应用都不到一秒，所以不计入评分。我们在三轮测试中交替决定哪个编辑器先开始。两个编辑器中的布局看起来不同。Graphviz Online 把这张图画成一列很高的竖排，所以很难一览全貌。这些评分只比较这两个编辑器在 Linux 上的表现，不包括托管页面、Excalidraw、draw.io 或 tldraw，也不与那些测试合并计算。"
+    },
+    "cmp:lucidchart:add[0].gn[Graphviz Online]": {
+      "h": "5017ddac59b2",
+      "t": "这个评分来自一项单独的 Linux 测试，只与另一个编辑器比较，不与 draw.io、Excalidraw 或 tldraw 合并计算。"
+    },
+    "cmp:lucidchart:add[0].gn[Mermaid Live Editor]": {
+      "h": "5017ddac59b2",
+      "t": "这个评分来自一项单独的 Linux 测试，只与另一个编辑器比较，不与 draw.io、Excalidraw 或 tldraw 合并计算。"
     }
   }
 }

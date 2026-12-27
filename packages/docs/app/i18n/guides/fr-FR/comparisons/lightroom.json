@@ -5,8 +5,8 @@
       "t": "Que deviennent **des années de notes et de retouches** lorsque vous sortez vos photos de Lightroom ?"
     },
     "alt:lightroom:overview": {
-      "h": "e47e2a8f1ea3",
-      "t": "Les trois applications vous permettent de garder vos photos sur votre ordinateur. Restez sur Lightroom si vous comptez sur les retouches sur téléphone ou les albums partagés en ligne, et vérifiez les notes, les albums et les couleurs avant de déplacer une bibliothèque."
+      "h": "95f5093eb22b",
+      "t": "Les trois vous permettent de conserver vos photos sur votre ordinateur. Restez avec Lightroom si vous comptez sur les modifications sur téléphone ou les albums en ligne partagés, ou si vos notes, albums et couleurs RAW existants doivent correspondre."
     },
     "alt:lightroom:orig.intro": {
       "h": "fb862f49392f",
@@ -129,8 +129,8 @@
       "t": "Lightroom dans l'App Store"
     },
     "alt:lightroom:app:darktable.intro": {
-      "h": "7c472b271d91",
-      "t": "darktable est un organisateur et éditeur RAW gratuit et open source, destiné aux photographes qui veulent **un contrôle précis sur une séance entière**. Prévoyez du temps pour apprendre à l’utiliser."
+      "h": "1a86d27c086e",
+      "t": "darktable est un organisateur et un éditeur RAW gratuit et open source pour les photographes qui veulent un **contrôle détaillé de toute une série**. Ses modules et son interface demandent plus de temps à apprendre que ceux de Lightroom."
     },
     "alt:lightroom:app:darktable.slides[0].alt": {
       "h": "bd303dda5a1e",
@@ -189,12 +189,12 @@
       "t": "**Les tâches courantes sont couvertes.** Vous disposez des notes par étoiles, d’albums qui se remplissent automatiquement, de la comparaison de photos côte à côte, de la copie des retouches sur toute une séance, du HDR et de l’impression."
     },
     "alt:lightroom:app:darktable.rev.bad[0]": {
-      "h": "367a3c27adb0",
-      "t": "**Le téléchargement Mac que nous avons vérifié n’avait pas de signature de développeur.** Téléchargez-le uniquement sur le site de ses créateurs et consultez leurs instructions d’installation si macOS le bloque."
+      "h": "cad5b5cfea72",
+      "t": "**Le téléchargement Mac que nous avons vérifié n'avait pas de signature de développeur.** macOS le bloque au premier lancement jusqu'à ce que vous l'autorisiez dans Confidentialité et sécurité."
     },
     "alt:lightroom:app:darktable.rev.bad[1]": {
-      "h": "ee7166702b97",
-      "t": "**Commencez par une séance terminée.** Le grand nombre d’outils et de noms peu familiers peut vous ralentir la première semaine."
+      "h": "37d000960382",
+      "t": "**Ses nombreux outils et noms peu familiers ont une courbe d'apprentissage raide.** Trouver les réglages courants peut vous ralentir pendant la première semaine."
     },
     "alt:lightroom:app:darktable.rev.bad[2]": {
       "h": "9e843d19dd08",
@@ -221,8 +221,8 @@
       "t": "Mes photos RAW paraîtront-elles les mêmes dans darktable ?"
     },
     "alt:lightroom:app:darktable.rev.qa[1].a": {
-      "h": "000342ac0886",
-      "t": "**Prévoyez de régler d’abord la luminosité.** La plupart des photos semblaient plus sombres que leurs aperçus dans l’appareil photo ; vérifiez-en une avant de copier les retouches sur toute une séance."
+      "h": "a5b8ef1d1a7f",
+      "t": "**La plupart des photos RAW semblaient plus sombres que leurs aperçus d'appareil photo.** Vous devrez probablement augmenter l'exposition avant de correspondre à un export Lightroom."
     },
     "alt:lightroom:app:darktable.rev.qa[1].sources[0]": {
       "h": "fe1cea5e56c3",
@@ -313,8 +313,8 @@
       "t": "LightCraft avec son paysage exemple intégré LC01347 ouvert. Glisser le curseur Exposure de 0.00 à +2.34 illumine l'image et décale l'histogramme à droite, puis double-cliquer le curseur remet Exposure à 0.00."
     },
     "alt:lightroom:app:lightcraft.rev.intro": {
-      "h": "758ad6c649b3",
-      "t": "Dans LightCraft pour Mac, vous pouvez passer de la comparaison de deux prises à l'ajustement de la lumière sans quitter l'application. Regardez les couleurs de près avant de déplacer une bibliothèque entière."
+      "h": "2cf43cc437eb",
+      "t": "Dans LightCraft pour Mac, vous pouvez passer de la comparaison de deux prises à l'ajustement de la lumière sans quitter l'application. Le rendu des couleurs RAW diffère de celui de Lightroom, même avec des curseurs assortis."
     },
     "alt:lightroom:app:lightcraft.rev.good[0]": {
       "h": "113ae0518017",
@@ -329,20 +329,20 @@
       "t": "**Comparez des photos côte à côte.** Dans LightCraft pour Mac, nous avons pu noter les deux prises et signaler une favorite."
     },
     "alt:lightroom:app:lightcraft.rev.bad[0]": {
-      "h": "f3f3363676c3",
-      "t": "**Vérifiez le catalogue et les préréglages avant de transférer une séance.** L’application web ne pouvait pas importer de catalogue ni nous laisser sélectionner un fichier de préréglage."
+      "h": "badde0509d3c",
+      "t": "**L'application web ne peut pas importer un catalogue Lightroom ni ouvrir son sélecteur de préréglages.** L'importation de catalogues et de préréglages requiert l'application de bureau autonome."
     },
     "alt:lightroom:app:lightcraft.rev.bad[1]": {
-      "h": "320c41e37549",
-      "t": "**Comparez les couleurs RAW avant de changer d’application.** PHLEARN et Manuel Rossi ont tous deux constaté que les anciennes versions donnaient un rendu plus terne que Lightroom."
+      "h": "f13265445817",
+      "t": "**Les couleurs RAW peuvent sembler plus plates que dans Lightroom.** PHLEARN et Manuel Rossi ont tous deux constaté que les anciennes versions produisaient un résultat plus plat à partir des mêmes fichiers."
     },
     "alt:lightroom:app:lightcraft.rev.bad[2]": {
-      "h": "bdac523f4258",
-      "t": "**Vérifiez les masques automatiques.** Sky a inclus une partie des montagnes dans notre photo du lac ; dessinez un dégradé à la main pour plus de contrôle."
+      "h": "95570e93b8f3",
+      "t": "**Les masques automatiques peuvent déborder sur l'arrière-plan.** Le ciel a inclus une partie des montagnes dans notre photo du lac, donc un dégradé dessiné à la main offre un contrôle plus précis."
     },
     "alt:lightroom:app:lightcraft.rev.bad[3]": {
-      "h": "d70ad85c9cfa",
-      "t": "**Gardez une sauvegarde.** Ses créateurs la qualifient de logiciel alpha, et elle ne conserve pas de deuxième copie en ligne."
+      "h": "a9578ed66013",
+      "t": "**Il s'agit encore d'un logiciel alpha sans sauvegarde dans le cloud.** Tout reste sur un seul ordinateur, sans copie en ligne de secours."
     },
     "alt:lightroom:app:lightcraft.rev.q[0].text": {
       "h": "3e3277e3245e",
@@ -361,8 +361,8 @@
       "t": "LightCraft fonctionne-t-il avec mon appareil photo ?"
     },
     "alt:lightroom:app:lightcraft.rev.qa[0].a": {
-      "h": "5f6a6e675a72",
-      "t": "**Essayez un export en pleine résolution depuis votre propre appareil photo.** L’application Mac a ouvert nos fichiers Canon, mais l’application web a planté avec certaines photos haute résolution.\n\nLightCraft indique uniquement une prise en charge des aperçus pour les fichiers Nikon High Efficiency, les fichiers non compressés de certains modèles Nikon et les fichiers compressés Olympus et OM System."
+      "h": "06090a2a9dc4",
+      "t": "**La plupart des fichiers RAW Canon, Nikon, Sony, Fujifilm et Panasonic sont pris en charge, mais les grands exports web ont planté.** L'application Mac a ouvert nos fichiers Canon, tandis que l'application web a planté sur nos exports de 45 à 60 mégapixels et la plupart des lots de 42 mégapixels.\n\nLightCraft n'annonce qu'une prise en charge en aperçu pour les fichiers Nikon High Efficiency, les fichiers non compressés de certains appareils Nikon et les fichiers compressés Olympus et OM System."
     },
     "alt:lightroom:app:lightcraft.rev.qa[0].sources[0]": {
       "h": "5b00265a51e3",
@@ -385,8 +385,8 @@
       "t": "Mes préréglages Lightroom paraîtront-ils justes dans LightCraft ?"
     },
     "alt:lightroom:app:lightcraft.rev.qa[2].a": {
-      "h": "1e9f3f394d4a",
-      "t": "**Vérifiez le résultat sur une photo familière.** L'application bureau de LightCraft peut importer des fichiers de préréglages, mais le photographe Manuel Rossi a trouvé que même des valeurs de curseurs identiques donnaient à une photo sombre un aspect gris et voilé."
+      "h": "ff17073d5709",
+      "t": "**Les couleurs peuvent différer même avec des valeurs de curseurs assorties.** L'application de bureau de LightCraft importe des fichiers de préréglages, mais le photographe Manuel Rossi a constaté que des réglages assortis donnaient à une photo sombre un aspect gris et voilé."
     },
     "alt:lightroom:app:lightcraft.rev.qa[2].sources[0]": {
       "h": "9cb1796e50a6",
@@ -433,8 +433,8 @@
       "t": "**L'impression et le téléversement n'en font pas partie.** Vous exportez une photo finie et l'imprimez ou la partagez depuis une autre application."
     },
     "alt:lightroom:app:rawtherapee.rev.bad[2]": {
-      "h": "efbd7bb66775",
-      "t": "**Prévoyez d'apprendre ses façons.** Ses créateurs le visent aux personnes désireuses d'apprendre et prêtes à lire la documentation, attendez-vous donc à passer du temps à les apprendre avant qu'une séance en dépende."
+      "h": "2c5eb0ef0c9c",
+      "t": "**Sa courbe d'apprentissage est plus raide que celle de Lightroom.** Ses créateurs le destinent aux photographes prêts à apprendre ses commandes et à lire la documentation."
     },
     "alt:lightroom:app:rawtherapee.rev.q[0].text": {
       "h": "f859e2c46213",
@@ -477,8 +477,8 @@
       "t": "RawTherapee fonctionne-t-il avec mon appareil photo ?"
     },
     "alt:lightroom:app:rawtherapee.rev.qa[2].a": {
-      "h": "3b182d068da7",
-      "t": "**Essayez d’abord quelques fichiers RAW de votre appareil photo.** RawTherapee prend en charge de nombreux appareils, mais certains fichiers nécessitent des étapes supplémentaires pour s’ouvrir."
+      "h": "5b02e1acda58",
+      "t": "**RawTherapee prend en charge de nombreux appareils, mais certains fichiers demandent des étapes supplémentaires pour s'ouvrir.** Les 20 fichiers RAW Canon, Nikon, Sony et Fujifilm que nous avons essayés se sont ouverts et exportés."
     },
     "alt:lightroom:app:rawtherapee.rev.qa[2].sources[0]": {
       "h": "317aa2896496",
@@ -497,16 +497,16 @@
       "t": "Votre bibliothèque Lightroom s'ouvrira-t-elle ?"
     },
     "alt:lightroom:compat.body": {
-      "h": "254d6b3dc2b6",
-      "t": "Exportez une photo en pleine résolution avant de déplacer le reste. Comparez les tons de peau et les ciels lumineux à votre version terminée, car même des valeurs de préréglage Lightroom identiques peuvent produire des couleurs différentes dans LightCraft."
+      "h": "3e1a7760cb73",
+      "t": "Même avec des valeurs de préréglages Lightroom assorties, LightCraft peut produire des tons de peau et des ciels différents, et de grands exports RAW ont fait planter son application web."
     },
     "alt:lightroom:compat.evidence": {
       "h": "0c2a1dda8e8d",
       "t": "Le manuel de darktable sur l'import de fichiers sidecar d'autres applications"
     },
     "alt:lightroom:compat.table.takeaway": {
-      "h": "33c8ff8a24aa",
-      "t": "**Déplacez d’abord une séance terminée** et gardez la bibliothèque Lightroom jusqu’à ce que les copies correspondent."
+      "h": "edc669a55564",
+      "t": "**Aucun des trois ne reprend une bibliothèque Lightroom complète inchangée.** Les fichiers RAW s'ouvrent largement, mais les catalogues, les Smart Collections et le rendu des couleurs diffèrent."
     },
     "alt:lightroom:compat.table.caption": {
       "h": "12287c6962b9",
@@ -705,16 +705,16 @@
       "t": "**Lightroom prend l’avantage quand vous retouchez sur un téléphone**, partagez des albums en ligne ou souhaitez sélectionner les cheveux ou la peau d’une personne. Lightroom, LightCraft et darktable permettent tous d’attribuer des notes aux photos, d’organiser des albums, de comparer des clichés, de dessiner des masques et de copier des retouches sur toute une séance.\n\nLightCraft et darktable fonctionnent tous deux sous Linux sans compte, même si darktable est plus long à apprendre. RawTherapee travaille directement avec des dossiers de photos."
     },
     "cmp:lightroom:takeaway": {
-      "h": "9bad76d2f552",
-      "t": "**Essayez darktable pour organiser et modifier toute une série de prises de vues** sur un seul ordinateur, ou RawTherapee pour développer des photos directement depuis des dossiers. LightCraft ressemble le plus à Lightroom, mais il est toujours en alpha.\n\nTravaillez sur une copie d’une série terminée, gardez une sauvegarde et comparez les couleurs avant de déplacer votre bibliothèque. Même les mêmes réglages peuvent donner une image différente.\n\nEssayez d’abord un export en pleine taille. L’application web de LightCraft a planté à répétition sur des lots contenant une photo RAW de 42 mégapixels et sur chaque photo RAW unique de 45 mégapixels ou plus.\n\nRestez avec Lightroom pour la retouche sur téléphone, les albums hébergés ou la sélection de personnes en un clic. Gardez-le aussi si des années de retouches terminées doivent garder le même rendu."
+      "h": "182ab2d3a1d2",
+      "t": "**Essayez darktable pour organiser et modifier toute une série** sur un seul ordinateur, ou RawTherapee pour développer des photos directement depuis des dossiers. LightCraft ressemble le plus à Lightroom, mais il est encore en alpha.\n\nMême des réglages de curseurs identiques peuvent produire des couleurs différentes de celles de Lightroom.\n\nL'application web de LightCraft a planté à plusieurs reprises sur des lots contenant une photo RAW de 42 mégapixels et sur chaque photo RAW unique de 45 mégapixels ou plus que nous avons exportée.\n\nRestez avec Lightroom pour la modification sur téléphone, les albums hébergés ou la sélection de personnes en un clic. Gardez-le aussi si des années de modifications terminées doivent garder le même aspect."
     },
     "cmp:lightroom:method": {
       "h": "b3ead75aefea",
       "t": "La note Features de LightCraft concerne son application de bureau. Nous n’avons vérifié que certaines fonctions dans l’édition web, où les gros exports RAW ont planté.\n\nLa majeure partie de la liste des fonctions vient de ce que publient les créateurs : la documentation de LightCraft, et les pages d’aide, les pages produit et la fiche du Mac App Store d’Adobe pour Lightroom. Nous avons vérifié le code source et les contrôles de RawTherapee 5.13 et utilisé l’application Mac pour ouvrir, éclaircir et exporter 20 photos RAW. Nous n’avons pas testé la plupart des autres lignes. Nous en avons essayé quatre nous-mêmes dans Lightroom et LightCraft : ajuster la lumière et la couleur ; ajuster une zone avec un dégradé ; les notes en étoiles et les drapeaux ; et comparer deux photos côte à côte. Pour la balance des blancs et l’export, les réponses de Lightroom viennent de nos propres captures de ses réglages, prises le 22 décembre 2026. Le score est la part de la liste que couvre une application, la prise en charge partielle comptant pour moitié. A veut dire 90 ou plus, B 75 ou plus, C 50 ou plus, et tout ce qui est en dessous est un D.\n\nNous avons utilisé Lightroom 10.1 et LightCraft 0.23.0 pour Mac en décembre 2026. Dans les deux, nous avons ouvert les mêmes photos RAW Canon, comparé deux photos côte à côte, réglé les mêmes curseurs de lumière et de couleur, et assombri un ciel avec un dégradé. Ce sont nos images sur cette page. Les deux autres images Lightroom sont celles d’Adobe. Nous avons vérifié séparément les notes et les drapeaux avec LightCraft 0.22.0 pour Mac. Les dégradés couvrent des zones légèrement différentes, alors ne les utilisez pas pour juger la couleur. Nous avons aussi essayé LightCraft pour le web. Nous avons essayé la version 0.22.0 avec deux de ses photos de démonstration. Sur une photo de lac, nous avons éclairci le ciel avec un dégradé droit et utilisé les boutons Sky et Subject. Sur une photo d’aurores boréales, nous avons déplacé le curseur de bruit. Le 24 décembre 2026, nous l’avons aussi lancé avec des photos RAW dans Chrome neuf fois : cinq fois avec 20 photos, une fois avec 12 et trois fois avec une seule. Un script a chargé les fichiers. L’application a planté à chaque fois, pendant l’import ou au moment où nous changions l’exposition. Lors d’un essai supplémentaire, nous avons importé, éclairci et exporté cinq JPEG. Nous avons aussi essayé une photo RAW à la fois dans Agent-Native Desktop 0.2.2068 : une Nikon deux fois, et une Sony et une Canon une fois chacune. LightCraft a planté les quatre fois, dès que nous déplacions le curseur Exposure. Plus tard ce jour-là, nous avons essayé l’édition web de la version 0.23.0 dans Agent-Native Desktop 0.2.2099, avec une photo RAW à la fois provenant de neuf appareils photo. Nous avons augmenté l’exposition d’un cran et exporté en pleine taille. Les cinq photos de 24 à 42 mégapixels ont été exportées. Les quatre de 45 à 60 mégapixels ont fait planter LightCraft pendant l’export. Dans notre test, LightCraft 0.23.0 a exporté des lots de 12 et 20 photos RAW jusqu’à 30 mégapixels. Les lots avec une photo de 42 mégapixels ont planté dans 6 essais sur 8, et une photo unique de 45 mégapixels ou plus a planté à chaque fois.\n\nLes tests de couleur que nous mentionnons sont ceux de deux photographes, PHLEARN et Manuel Rossi. Ils ont utilisé des versions antérieures de LightCraft, et nous ne les avons pas répétés.\n\nNous comptons les mois avec une version datée au cours de la dernière année. Une application avec moins de six mois complets d’historique de versions doit aussi compter deux mises à jour publiques après sa première version, à au moins deux semaines d’intervalle.\n\nCe que nous disons sur les fonctions de darktable vient du manuel de ses créateurs, lu le 24 décembre 2026. Nous avons ouvert la version 5.8.0 sous Linux pour nos images, avec les mêmes photos. Nous avons aussi testé 20 photos RAW dans cette version, cinq de chacune des marques Canon, Nikon, Sony et Fujifilm. Nous avons réglé l’exposition à +0,5, exporté des JPEG pleine taille, et vérifié après un redémarrage que le réglage était toujours là. Nous en avons fait quatre à la main et utilisé un script pour le reste. Les 20 se sont ouvertes, ont conservé le réglage et ont été exportées. Nous avons comparé les JPEG aux aperçus que les appareils stockent dans les fichiers. Dans 19 cas sur 20, ils sont sortis plus sombres (un beaucoup plus sombre) et deux semblaient plus froids ; une partie venait de notre choix d’une exposition de +0,5 alors que darktable commence à +0,7. Les 20 étaient des paysages, donc nous n’avons pas vérifié les portraits. Nous n’avons pas testé ses autres fonctions. Nous avons aussi vérifié son téléchargement pour Mac, version 5.8.0, le 24 décembre 2026, et n’avons trouvé aucune signature de développeur.\n\nLes sources de retours des utilisateurs de chaque application sont listées avec ses rapports. La note est la part de retours positifs, les retours mitigés comptant pour moitié, et une application doit totaliser au moins 10 rapports pour en obtenir une. Nous laissons de côté les avis sur l’application iPhone et iPad de Lightroom, les suiveurs de bogues et la communauté animée par le propre projet de LightCraft."
     },
     "cmp:lightroom:row:open-raw-photos.note": {
-      "h": "99829b54a184",
-      "t": "LightCraft traite la plupart des fichiers RAW Canon, Nikon, Sony, Fujifilm et Panasonic, même si les fichiers Olympus et OM System compressés, les fichiers Nikon High Efficiency et certains fichiers Nikon non compressés s’ouvrent uniquement comme aperçus JPEG intégrés. Dans son application web, les exports RAW uniques jusqu’à 42 mégapixels ont fonctionné, tandis que les fichiers uniques de 45 mégapixels et plus et les lots avec une photo de 42 mégapixels ont planté (les retouches ont survécu à la réouverture). darktable et RawTherapee ont tous deux ouvert les 20 photos RAW que nous avons essayées ; vérifiez votre appareil photo sur la liste des créateurs avant de déplacer une série de prises de vues."
+      "h": "96f48998207a",
+      "t": "LightCraft prend en charge la plupart des fichiers RAW Canon, Nikon, Sony, Fujifilm et Panasonic, mais les fichiers compressés Olympus et OM System, les fichiers Nikon High Efficiency et certains fichiers Nikon non compressés ne s'ouvrent qu'en aperçus JPEG intégrés. Dans son application web, les exports RAW uniques jusqu'à 42 mégapixels ont fonctionné, tandis que les fichiers uniques de 45 à 60 mégapixels essayés et les lots avec une photo de 42 mégapixels ont planté (les modifications ont survécu à la réouverture). darktable et RawTherapee ont tous deux ouvert les 20 photos RAW essayées (appareils Canon, Nikon, Sony et Fujifilm)."
     },
     "cmp:lightroom:row:import-photos.note": {
       "h": "901249e02965",
@@ -737,12 +737,12 @@
       "t": "Adobe Lightroom et LightCraft disposent tous deux d’outils de recadrage et de curseurs pour redresser les murs inclinés. Le redressement automatique de LightCraft peut être imprécis sur de vrais bâtiments ; vous devrez peut-être utiliser les curseurs. darktable peut détecter seul les lignes verticales et horizontales convergentes et les redresser, ou vous pouvez tracer les lignes et régler les curseurs à la main. RawTherapee dispose d’outils de recadrage et de correction de perspective avec des lignes de repère."
     },
     "cmp:lightroom:row:bring-lightroom-presets.note": {
-      "h": "af5cd26b75c5",
-      "t": "L’application de bureau de LightCraft les importe, mais ne peut pas lire les fichiers de profil colorimétrique d’Adobe. Vérifiez-en quelques-uns avant de vous y fier. darktable n’importe pas les fichiers de préréglage Lightroom comme préréglages. Il peut lire certaines retouches, comme l’exposition et le recadrage, depuis le petit fichier de réglages (XMP) que Lightroom enregistre à côté d’une photo. Ses créateurs préviennent que le résultat ne sera pas exactement identique. RawTherapee charge ses propres profils PP3. Nous n’avons trouvé aucun moyen de charger des préréglages Lightroom."
+      "h": "c98405d9ca3a",
+      "t": "L'application de bureau de LightCraft les importe, mais ne peut pas lire les fichiers de profils colorimétriques propres à Adobe, donc les préréglages qui en dépendent peuvent avoir un aspect différent ou aucun effet visible. darktable n'importe pas les fichiers de préréglages Lightroom en tant que préréglages. Il peut lire certaines modifications, comme l'exposition et le recadrage, depuis le petit fichier de réglages (XMP) que Lightroom enregistre à côté d'une photo, mais ses créateurs préviennent que le résultat ne correspondra pas exactement. RawTherapee charge ses propres profils PP3 ; nous n'avons trouvé aucun moyen de charger des préréglages Lightroom."
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "3632909c1a59",
-      "t": "Dans Lightroom et LightCraft, vous pouvez enregistrer une photo retouchée en JPEG et choisir sa taille et sa qualité. L’application web de LightCraft a exporté des photos RAW uniques jusqu’à 42 mégapixels en pleine taille, mais a planté sur les exports uniques de 45 mégapixels et plus et à répétition sur les lots avec une photo de 42 mégapixels. darktable et RawTherapee exportent aussi des JPEG pleine taille avec la taille et la qualité de votre choix."
+      "h": "bcfe4837f116",
+      "t": "Dans Lightroom et LightCraft, vous pouvez enregistrer une photo modifiée en JPEG et choisir sa taille et sa qualité. L'application web de LightCraft a exporté des photos RAW uniques jusqu'à 42 mégapixels en pleine taille, mais a planté sur les exports uniques de 45 à 60 mégapixels essayés et à plusieurs reprises sur des lots avec une photo de 42 mégapixels. darktable et RawTherapee exportent aussi des JPEG en pleine taille avec la taille et la qualité choisies."
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
       "h": "db9e923e187e",
@@ -905,8 +905,8 @@
       "t": "Puis-je déplacer ma bibliothèque Lightroom vers LightCraft ?"
     },
     "cmp:lightroom:qa[0][1]": {
-      "h": "cc05c1334549",
-      "t": "**Oui, s'il s'agit d'un catalogue Lightroom Classic.** Utilisez l'application bureau de LightCraft depuis ses créateurs, dont le guide couvre le déplacement. L'édition web n'a aucun import de catalogue. Aucun sélecteur de fichier n'est apparu quand nous avons choisi son import préréglé. Vos fichiers originaux restent en place. LightCraft ne peut pas importer une bibliothèque depuis le cloud d'Adobe. Vous pouvez télécharger ces photos, mais prévoyez de reconstruire les albums et de vérifier vos retouches."
+      "h": "daf78f733121",
+      "t": "**Oui, s'il s'agit d'un catalogue Lightroom Classic.** Utilisez l'application de bureau de LightCraft de ses créateurs, dont le guide couvre le transfert. L'édition web n'a pas d'importation de catalogue, et son sélecteur de préréglages ne s'est pas ouvert. Vos fichiers d'origine restent en place. LightCraft ne peut pas reprendre une bibliothèque depuis le cloud d'Adobe, donc les albums ne seront pas transférés et les aspects modifiés peuvent différer."
     },
     "cmp:lightroom:qa[0][2]": {
       "h": "2de86659fad2",
@@ -917,8 +917,8 @@
       "t": "Que deviennent mes photos si j'annule Lightroom ?"
     },
     "cmp:lightroom:qa[1][1]": {
-      "h": "86ecdc653405",
-      "t": "**Adobe indique qu'il garde vos originaux en ligne pendant environ un an.** Vous pouvez toujours ouvrir Lightroom et les télécharger pendant ce temps. Faites-le avant d'annuler, et vérifiez que le téléchargement est complet."
+      "h": "c0aa5c128604",
+      "t": "**Adobe indique qu'il conserve vos originaux en ligne pendant environ un an.** Vous pouvez toujours ouvrir Lightroom et les télécharger pendant cette période."
     },
     "cmp:lightroom:qa[1][2]": {
       "h": "f6735e83d8ab",
@@ -929,8 +929,8 @@
       "t": "Mes photos paraîtront-elles les mêmes dans LightCraft ?"
     },
     "cmp:lightroom:qa[2][1]": {
-      "h": "ba4d35dc8ec4",
-      "t": "**Probablement pas au début.** Les deux applications lisent les fichiers RAW différemment, les mêmes paramètres peuvent donc vous donner une couleur et un contraste différents. Exportez une photo finie depuis Lightroom et gardez-la à côté de LightCraft pendant que vous l'égalez."
+      "h": "bed946b5a311",
+      "t": "**Probablement pas au début.** Les deux applications lisent les fichiers RAW différemment, donc les mêmes réglages peuvent donner une couleur et un contraste différents."
     },
     "cmp:lightroom:qa[2][2]": {
       "h": "9887cb390e9b",
@@ -941,8 +941,8 @@
       "t": "Puis-je utiliser LightCraft pour un travail client ?"
     },
     "cmp:lightroom:qa[3][1]": {
-      "h": "36be4441bb0f",
-      "t": "**Sa licence le permet, mais n'en faites pas encore votre seul outil.** Ses créateurs l'appellent un logiciel alpha. Finissez d'abord un travail passé dedans, et gardez des sauvegardes de vos photos et de votre bibliothèque."
+      "h": "272fc8a14f9e",
+      "t": "**Sa licence le permet, mais ses créateurs le décrivent toujours comme un logiciel alpha.** De grands exports RAW ont fait planter son application web, et il ne conserve aucune copie cloud de votre bibliothèque."
     },
     "cmp:lightroom:qa[3][2]": {
       "h": "13fc5ad5f9fd",

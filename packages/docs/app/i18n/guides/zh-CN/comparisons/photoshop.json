@@ -65,8 +65,8 @@
       "t": "提前取消 Photoshop 需要付费吗？"
     },
     "alt:photoshop:orig.rev.qa[0].a": {
-      "h": "202c02b4793f",
-      "t": "Adobe 表示，美国按月付款的年付方案在 14 天后取消，可能需要支付剩余费用的一半。若还剩三个月，每月 $22.99，费用约为 $34。\n\n确认前请先查看具体费用，因为加州和美国以外地区的条款可能不同。"
+      "h": "19f1596c839d",
+      "t": "在美国按月付费的年付套餐中，Adobe 表示在 14 天后取消可能要支付剩余余额的一半。还剩三个月、每次 $22.99 的情况下，大约是 $34。\n\n加州和美国以外的条款会有所不同。"
     },
     "alt:photoshop:orig.rev.qa[0].sources[0]": {
       "h": "ad19cc3e52b1",
@@ -141,12 +141,12 @@
       "t": "**抠图细节以后还能再改。** 我们保存的项目里的蒙版重新打开后仍可编辑。"
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "cb445aa97342",
-      "t": "**请经常保存，并保留原文件。**有人反馈程序会崩溃，也有人说菜单要等几秒才会打开。"
+      "h": "564d5af29c83",
+      "t": "**用户报告了崩溃和菜单缓慢的问题。** 一位用户等待了几秒钟菜单才打开。"
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "60c0b077238f",
-      "t": "**切换前先试试您的画笔。**用小号硬笔刷快速移动鼠标，笔画会断成短直线。"
+      "h": "797221f1aee2",
+      "t": "**快速画笔描边可能看起来生硬折线化。** 用小号硬笔快速划一笔，笔画会断成几段短直线。"
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "a2f1520a5e0c",
@@ -193,8 +193,8 @@
       "t": "可以把 Photoshop 画笔导入 PhotoCraft 吗？"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].a": {
-      "h": "0941e0bed831",
-      "t": "您可以在“画笔”面板中使用“导入画笔”载入 ABR 文件。我们还没比较笔触效果，建议先试试您常用的画笔。"
+      "h": "f14be4041b57",
+      "t": "你可以在画笔面板中用 Import Brushes 加载 ABR 文件。我们还没有把这些笔画与 Photoshop 的进行比较。"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
       "h": "5d1da77c6790",
@@ -209,8 +209,8 @@
       "t": "PhotoCraft 支持绘图板吗？"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].a": {
-      "h": "88bd1c452a20",
-      "t": "我们还没有试过绘图板，但 PhotoCraft 列出了 Mac、Windows 和 Linux 上的压感支持。在 Windows 上，倾斜功能需要兼容的绘图板，并启用 WinTab。\n\n一位 Windows 用户反馈压感会突然跳变；另一条反馈提到 0.24.6 版本中绘图板按键失灵。建议先试试您自己的绘图板。"
+      "h": "a84325712bf8",
+      "t": "我们还没有试过平板，但 PhotoCraft 声称在 Mac、Windows 和 Linux 上支持压感。在 Windows 上，倾斜需要兼容的平板并启用 WinTab。\n\n一位 Windows 用户报告压感突然跳变，另一份报告称 0.24.6 版本中平板按键失效。"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
       "h": "73501bcb3d0f",
@@ -273,12 +273,12 @@
       "t": "**用户的请求确实会落实。** GitHub 上有人提出了修剪和分层 PSD 导出需求，这两项功能现在都已加入应用。"
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "cb68bf3afeba",
-      "t": "**打印前先核对颜色和文字。** 我们的哈勃照片里绿色阴影变成了黄色，一个城市名丢了最后一个字母。"
+      "h": "3cae72f0a8bf",
+      "t": "**色彩可能偏移，文字也可能消失。** 我们那张 Hubble 照片中，绿色阴影变成了黄色，一个城市名称在屏幕上和导出图片中都少了最后一个字母。"
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
-      "h": "6e75c6260eec",
-      "t": "**保留原始项目以便修改。** 导出的 PSD 可能会丢失调整，把形状或文字变成像素，标题就得重新打一遍。"
+      "h": "afaa7de36f15",
+      "t": "**导出 PSD 后，标题可能需要重新输入。** Compositor 可能会丢弃调整，并把图形或文字变成像素。"
     },
     "alt:photoshop:app:compositor.rev.bad[2]": {
       "h": "7f47506fb417",
@@ -381,12 +381,12 @@
       "t": "**熟悉的编辑操作可能需要重新学习。** 一位 Photoshop 用户使用 GIMP 多年后，仍觉得一些基本操作很难完成。"
     },
     "alt:photoshop:app:gimp.rev.bad[1]": {
-      "h": "17fea27961b9",
-      "t": "**先检查你的 Photoshop 自动化功能。** 我们无法在 GIMP 中测试 Photoshop 动作或面板。"
+      "h": "cb77a23a6ae9",
+      "t": "**Photoshop 自动化情况不明。** 我们无法在 GIMP 中测试 Photoshop 动作或面板。"
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "26edf95486a7",
-      "t": "**保留你的原始 PSD。** 我们的图层和蒙版都保住了，但 Curves 图层是空的，文字在导入和导出时都变成了像素。"
+      "h": "7aa63cc83a22",
+      "t": "**我们的 PSD 丢失了可编辑文字和 Curves 调整层。** 图层和蒙版保留了下来，但 Curves 图层是空的，文字在导入和导出时都变成了像素。"
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -413,8 +413,8 @@
       "t": "GIMP 还在更新吗，还是已经是过时软件？"
     },
     "alt:photoshop:app:gimp.rev.qa[1].a": {
-      "h": "97add5fc4414",
-      "t": "**GIMP 仍在持续更新。** 2026 年的 3.2 系列包含针对 Mac 和 Windows 的修复，请前往项目的下载页面查找适合你系统的版本。"
+      "h": "274b02455f97",
+      "t": "**GIMP 仍在持续更新。** 2026 年的 3.2 系列包含针对 Mac 和 Windows 的修复。"
     },
     "alt:photoshop:app:gimp.rev.qa[1].sources[0]": {
       "h": "cf313684d75f",
@@ -457,8 +457,8 @@
       "t": "适合绘画和数字绘画"
     },
     "orig:photoshop:perf.summary": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor 在同一台 Mac 上导出全尺寸 PNG 大约只用了 PhotoCraft 的一半时间。** 打开和保存分层 PSD 时，两边相差都不到半秒。"
+      "h": "562314cf48bf",
+      "t": "**Compositor 导出全尺寸 PNG 的时间约为 PhotoCraft 的一半**，两者在一台 Mac 上的测试结果如此。Compositor 打开和保存分层 PSD 也更快，每项任务快了不到半秒。"
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
@@ -653,8 +653,8 @@
       "t": "反馈数量太少"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor 在同一台 Mac 上导出全尺寸 PNG 大约只用了 PhotoCraft 的一半时间。** 打开和保存分层 PSD 时，两边相差都不到半秒。"
+      "h": "562314cf48bf",
+      "t": "**Compositor 导出全尺寸 PNG 的时间约为 PhotoCraft 的一半**，两者在一台 Mac 上的测试结果如此。Compositor 打开和保存分层 PSD 也更快，每项任务快了不到半秒。"
     },
     "cmp:photoshop:trial.method": {
       "h": "6d8f76062226",

@@ -25,12 +25,12 @@
       "t": "**快捷键需要重新学习。** 按 4 得到四分音符，就像在 Sibelius 中一样，而 MuseScore Studio 给你的是八分音符。四分音符在 5 键上。如果你快被逼疯了，可以重新分配按键。"
     },
     "rev:musescore:result": {
-      "h": "0d0be938f539",
-      "t": "**每位演奏者都有自己标签页中的分谱**，与完整总谱关联。打印前请在那里检查翻页，因为总谱中翻页顺畅并不意味着大提琴分谱也同样顺畅。"
+      "h": "7fd8a197639b",
+      "t": "**每位演奏者都有自己独立标签页里的分谱**，并与完整总谱关联。总谱里翻页顺畅，不保证单个分谱也翻得干净。"
     },
     "rev:musescore:snag": {
-      "h": "289f3905353f",
-      "t": "**打印导入的乐谱前，先放大检查表情记号。**文字和力度记号可能会重叠，整页显示时很容易漏看。"
+      "h": "123b804c4ea8",
+      "t": "**导入的文字和力度记号可能会相互重叠。** 看整页时很容易漏掉重叠的标记。"
     },
     "rev:musescore:comparison": {
       "h": "5697d03daef4",
@@ -45,8 +45,8 @@
       "t": "**如果您是教师、为学校、教会或社区团体编曲，或正要开始一个新项目，请选择 MuseScore Studio。** 无论规模大小，关联声部和打印都不收费。\n\n要导入 Sibelius 乐谱，您需要从付费版 Sibelius 导出 MusicXML 文件。\n\n**如果出版商或抄谱员需要 Sibelius 文件，** 如果您依赖它的自动页面布局，或演出临近且声部谱已经摆上谱架，请继续使用 Sibelius。如果您有一批旧乐谱，可以暂时同时保留两款软件，在下次需要时逐首迁移。"
     },
     "rev:musescore:desc": {
-      "h": "32b526e76d3f",
-      "t": "MuseScore Studio 可免费编写完整乐谱，并提供关联分谱，可供打印和导出，适合整支管弦乐队。了解如何迁移 Sibelius 乐谱，以及打印前需要检查什么。"
+      "h": "c90c000afb17",
+      "t": "MuseScore Studio 可以免费编写带关联分谱的完整总谱，可按管弦乐尺寸打印和导出。看看从 Sibelius 迁移后什么能保留下来、布局会在哪里变化。"
     },
     "rev:musescore:v.intro": {
       "h": "7246e88e8739",
@@ -65,8 +65,8 @@
       "t": "**它不仅能在 Windows 和 Mac 上运行，也支持 Linux。** 学校或合唱团可以在每台电脑上安装同一款应用。Sibelius 不支持 Linux。"
     },
     "rev:musescore:v.bad[0]": {
-      "h": "fb1c60d78700",
-      "t": "**您无法直接打开 .sib 文件。** 请趁还能使用 Sibelius Artist 或 Ultimate 时导出 MusicXML。也请保存打印版分谱，以便检查新排版。"
+      "h": "6f70315f5db7",
+      "t": "**不能直接打开 .sib 文件。** 迁移乐谱需要在你还有权限时，从 Sibelius Artist 或 Ultimate 导出 MusicXML，因为 Sibelius First 不能导出。"
     },
     "rev:musescore:v.bad[1]": {
       "h": "a88aee258818",
@@ -121,8 +121,8 @@
       "t": "我可以把 Sibelius 乐谱迁移过来吗？"
     },
     "rev:musescore:compat.body": {
-      "h": "ad7f5bb11496",
-      "t": "**请保留 .sib 文件和每份分谱的打印件。** 打开 MusicXML 后，对照打印件检查音符、表情记号和翻页位置，再分发副本。"
+      "h": "478e27bf3735",
+      "t": "**MusicXML 携带的是音符和声部，不是保证不变的页面布局。** 导入的字体和间距可能改变翻页位置，让表情记号堆叠，所以原始 .sib 文件和打印分谱仍是布局的参照。"
     },
     "rev:musescore:compat.evidence": {
       "h": "e992bc0478d4",
@@ -157,8 +157,8 @@
       "t": "12 份乐谱中有 8 份匹配"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "eb846cefbba9",
-      "t": "有些导入的乐谱可能会丢失歌词，或**需要忽略乐谱警告**，后者会改变音符时值。排练前请对照原件核查音符和歌词。"
+      "h": "50b31b9f9d14",
+      "t": "有些导入的乐谱会丢失歌词，或**需要忽略乐谱警告**，这可能改变音符时值（在我们 12 份 Sibelius 乐谱中，一份丢了 2 处歌词，三份需要忽略警告，其中一份音符时值改变且丢了 24 处歌词）。"
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -173,8 +173,8 @@
       "t": "MuseScore Studio 可以打开其他应用中的乐谱吗？"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "6259554cc8f2",
-      "t": "**可以通过 MusicXML 导入，但请校对结果。**在下方的贝多芬四重奏中，连线和力度都迁移过来了，而“sempre”落在了“pp”的上方。\n\n那份乐谱来自 MuseScore 的较早版本，所以 Sibelius 导出的表现可能不同。每位演奏者仍会得到自己单独的关联分谱标签，如下方大提琴分谱所示；**打印前请以全尺寸检查每个分谱中的记号。**"
+      "h": "19766866504b",
+      "t": "**可以，用 MusicXML，但可能出现标记重叠。** 下面的 Beethoven 弦乐四重奏里，连线和力度都迁移过来了，只有 “sempre” 压在了 “pp” 上面。\n\n那份乐谱来自较早的 MuseScore 版本，所以 Sibelius 导出的表现可能不同。每位演奏者仍有自己关联的分谱标签页，就像下面的大提琴分谱一样。"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -229,8 +229,8 @@
       "t": "为什么 MuseScore Studio 提示我的文件已损坏？"
     },
     "rev:musescore:qa[1][1]": {
-      "h": "5ea01b32596f",
-      "t": "**一种可能的原因是某小节的拍数过多或过少。** 如果提示中指出了小节和谱表，请先对照原稿或备份检查该处，再保存任何更改。"
+      "h": "b64f50560acd",
+      "t": "**可能原因之一是小节的拍数太多或太少。** 当 MuseScore Studio 标记某个小节和谱表时，忽略警告可能会改变该段落的音符时值。"
     },
     "rev:musescore:qa[1][2]": {
       "h": "3f9da244642b",
@@ -329,16 +329,16 @@
       "t": "Sibelius 可以按调号或音程移调选中部分或整份乐谱。MuseScore Studio 可以移调选中部分；如果没有选中内容，则移调整份乐谱。"
     },
     "rev:musescore:note:musicxml": {
-      "h": "5f0d21f38a43",
-      "t": "Sibelius First 可以打开 MusicXML。Artist 和 Ultimate 也可以导出 MusicXML。导入后请检查音符、间距和翻页位置。"
+      "h": "4e906c864eff",
+      "t": "Sibelius First 可以打开 MusicXML，Artist 和 Ultimate 还可以导出。导入时音符、间距和翻页位置都可能变化。"
     },
     "rev:musescore:note:parts": {
       "h": "3d49f7462f5d",
       "t": "MuseScore Studio 会自动为每件乐器创建分谱。Sibelius Ultimate 提供了最完整的分谱拆分和管理控制功能。"
     },
     "rev:musescore:note:pdf-parts": {
-      "h": "e16479030eb5",
-      "t": "MuseScore Studio 可以一次性将每个分谱导出为单独的 PDF。Sibelius First 无法导出 PDF。Avid 的网页对 Artist 版的说法不一致，购买前请确认。"
+      "h": "3b3062cd5bef",
+      "t": "MuseScore Studio 一次就能把每个分谱导出为单独的 PDF。Sibelius First 不能导出 PDF，Avid 自己的页面对 Artist 是否能导出也说法不一。"
     },
     "rev:musescore:note:midi-export": {
       "h": "805aa46b3c8a",

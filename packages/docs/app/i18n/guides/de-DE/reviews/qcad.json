@@ -29,20 +29,20 @@
       "t": "TR startet eine rechteckige Auswahl, statt eine Linie zu kürzen. Verwenden Sie das Trim-Werkzeug zum Kürzen, C2 für einen Kreis und LP für eine parallele Linie."
     },
     "rev:qcad:snag": {
-      "h": "3fc8b26d571c",
-      "t": "Klicken Sie vor dem Drücken von Strg+Z zurück auf die Zeichnung. Mit dem Cursor im Befehlsfeld machte die Tastenkombination unsere letzte Zeichnungsänderung nicht rückgängig."
+      "h": "7c309b879015",
+      "t": "Mit dem Cursor im Befehlsfeld machte Ctrl+Z unsere letzte Zeichenänderung nicht rückgängig."
     },
     "rev:qcad:comparison": {
       "h": "5697d03daef4",
       "t": "Funktionen"
     },
     "rev:qcad:tradeoff": {
-      "h": "675223fa5c80",
-      "t": "**QCAD Community eignet sich am besten für eine eigenständige Zeichnung.** Sie können Kanten trimmen, einen Ring schraffieren und Kopien um einen Mittelpunkt drehen.\n\nFür verknüpfte Zeichnungen, benannte Bemaßungsstile und Ansichtsfenster auf einem Blatt benötigen Sie Professional. Wenn Sie auf verknüpfte Dateien angewiesen sind, bitten Sie um eine eigenständige Kopie.\n\nViele der fehlenden Funktionen in der Tabelle sind AutoCAD-Werkzeuge für 3D-Arbeiten, verknüpfte Tabellen und Projekte mit vielen Blättern. Bei einem Grundriss oder einem flachen Bauteil sollten Sie sich zuerst Ebenen, Blöcke, Fangfunktionen und DXF ansehen."
+      "h": "bc39be66dd83",
+      "t": "**QCAD Community funktioniert am besten für eine eigenständige Zeichnung.** Du kannst Kanten trimmen, einen Ring schraffieren und Kopien um ein Zentrum drehen.\n\nDu brauchst Professional, um andere Zeichnungen zu verknüpfen, benannte Bemaßungsstile zu speichern oder Ansichtsfenster zu einem Blatt hinzuzufügen.\n\nViele der fehlenden Zeilen sind AutoCADs Werkzeuge für 3D-Arbeit, verknüpfte Tabellen und Projekte mit vielen Blättern."
     },
     "rev:qcad:takeaway": {
-      "h": "6fa355f90b72",
-      "t": "**Verwenden Sie QCAD Community für eigenständige DXF-Zeichnungen und PDFs mit einem Blatt.** Sie können Koordinaten eingeben, Details wiederholen und den Maßstab selbst festlegen.\n\nDWG-Unterstützung und Verknüpfungen zu anderen Zeichnungen entfallen nach Ablauf der Professional-Testversion.\n\nDie Bewertung der Funktionen spiegelt den Vergleich mit AutoCAD wider, einschließlich 3D-Modellierung und Plansätzen. Bei einem einfachen 2D-Plan können Sie darauf verzichten.\n\n**Behalten Sie AutoCAD für Aufträge, die als DWG zurückkommen müssen.** Wenn Symbole Teilenummern enthalten oder die Zeichnung mehrere Layouts hat, prüfen Sie beides in der Ziel-App, bevor Sie wechseln."
+      "h": "6ae9b304e50f",
+      "t": "**Verwende QCAD Community für eigenständige DXF-Zeichnungen und einblättrige PDFs.** Du kannst Koordinaten eingeben, Details wiederholen und den Maßstab selbst festlegen.\n\nDie DWG-Unterstützung und Links zu anderen Zeichnungen fallen weg, wenn die Professional-Testphase endet.\n\nDie Features-Bewertung spiegelt den Vergleich mit AutoCAD wider, einschließlich 3D-Modellierung und Blattsets. Für einen einfachen 2D-Plan kannst du darauf verzichten.\n\n**Behalte AutoCAD für Aufgaben, die als DWG zurückkommen müssen.** Unsere gespeicherten DXFs verloren die Links zwischen Symbolen und ihren Werten, und Blätter verloren ihre Planbilder."
     },
     "rev:qcad:feedback": {
       "h": "0a4451d54522",
@@ -69,16 +69,16 @@
       "t": "**Einen Plan in festem Maßstab weitergeben.** Sie können den Maßstab für ein einzelnes PDF-Blatt festlegen, statt die Zeichnung zum Einpassen zu verkleinern."
     },
     "rev:qcad:v.bad[0]": {
-      "h": "f74de951c2ea",
-      "t": "**Bitten Sie um eine DXF-Datei, bevor Sie einen Auftrag annehmen.** DWG-Unterstützung gibt es nur in Professional und sie entfällt nach Ablauf der Testversion."
+      "h": "715baa3885f4",
+      "t": "**Der DWG-Import verschwindet, wenn die Professional-Testphase endet.** Er ist in Community nicht enthalten."
     },
     "rev:qcad:v.bad[1]": {
-      "h": "cf38ec59ca22",
-      "t": "**Prüfen Sie die Symbolen zugewiesenen Werte, bevor Sie eine Teileliste erstellen.** In unserer DXF blieben die Werte erhalten, ihre Verknüpfung mit dem Block ging jedoch verloren."
+      "h": "fe69bfa7dc07",
+      "t": "**Symbolwerte können ihre Verbindung zum Block verlieren.** Alle fünf Werte überlebten in unserer DXF, aber keiner blieb verknüpft."
     },
     "rev:qcad:v.bad[2]": {
-      "h": "49d3a1ba459f",
-      "t": "**Bewahren Sie die ursprünglichen Blätter auf.** Beide Blätter in unserer gespeicherten DXF verloren ihre Planbilder."
+      "h": "8c0c57ef8f7d",
+      "t": "**Beide Blätter verloren ihre Planbilder**, als wir unsere DXF speicherten und erneut öffneten."
     },
     "rev:qcad:win.alt": {
       "h": "f0f7287d8f08",
@@ -141,8 +141,8 @@
       "t": "Alle fünf Attribute auf unserer Montageplatte blieben in der gespeicherten DXF erhalten, verloren aber ihre Verknüpfung mit dem Block."
     },
     "rev:qcad:method[3][0]": {
-      "h": "8977ea487304",
-      "t": "In der Abbildung unseres Grundrisses färbten wir die Verglasung cyan, damit sie sich von den Wänden abhebt. Wir testeten Ebenen, Blöcke, Fangfunktionen, Schraffuren, kreisförmige Kopien, den Papierbereich und den Dateiaustausch."
+      "h": "c3fe1a415ca2",
+      "t": "In unserem Grundrissbild haben wir die Verglasung cyan eingefärbt, damit sie sich von den Wänden abhebt. Wir haben Ebenen, Blöcke, Fänge, Schraffuren, kreisförmige Kopien, Papierbereich und Dateiaustausch ausprobiert.\n\nDie Eingabe von @120,0 verschob 14 ausgewählte Elemente um 120 Einheiten nach rechts. Über Undo in der Symbolleiste kehrten sie an ihre Ausgangspositionen zurück."
     },
     "rev:qcad:method[4][0]": {
       "h": "116831437162",
@@ -189,8 +189,8 @@
       "t": "Kann ich eine bearbeitete Zeichnung an AutoCAD zurücksenden?"
     },
     "rev:qcad:compat.body": {
-      "h": "10f1f2856bbd",
-      "t": "**Senden Sie die bearbeitete DXF-Datei zusammen mit einem PDF von jedem Blatt.** Bitten Sie die Empfänger, vor einem vollständigen Projekt die Layouts zu prüfen, die Attribute eines Blocks zu kontrollieren und ein Objekt in AutoCAD zu bearbeiten."
+      "h": "332c0a55066b",
+      "t": "**Die Zeichnung kann überleben, während sich Blattlayouts ändern.** Beide Blätter in unserer gespeicherten DXF verloren ihre Planbilder."
     },
     "rev:qcad:compat.evidence": {
       "h": "b45e4afd314f",
@@ -201,8 +201,8 @@
       "t": "AutoCAD-Rundlauf (18 DXF-Dateien, 2 DWG-Dateien)"
     },
     "rev:qcad:compat.table.takeaway": {
-      "h": "4f0e12a2344e",
-      "t": "Vereinbaren Sie mit dem Empfänger vor dem Zurücksenden der Zeichnungen das Format DXF 2000."
+      "h": "61d7c4886994",
+      "t": "**DXF 2000 war das einzige Format, das wir speichern konnten**, selbst für neuere Zeichnungen."
     },
     "rev:qcad:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -217,32 +217,32 @@
       "t": "Kein Importer in der kostenlosen Edition"
     },
     "rev:qcad:compat.table.row[0].c[1]": {
-      "h": "82f060a1affe",
-      "t": "Bitten Sie auch für ältere Zeichnungen um DXF. Unsere R14-Dateien öffneten sich in Community nicht, und QCAD führt die DWG-Unterstützung unter Professional auf."
+      "h": "e73e9fd4b5ba",
+      "t": "**Keine unserer drei R14-DWGs ließ sich in Community öffnen.** QCAD behält die DWG-Unterstützung Professional vor."
     },
     "rev:qcad:compat.table.row[1].c[0]": {
       "h": "f53197346051",
       "t": "Einige lassen sich öffnen"
     },
     "rev:qcad:compat.table.row[1].c[1]": {
-      "h": "ecd9c70599dc",
-      "t": "Unsere kostenlose Version öffnete einige Zeichnungen im DXF-2018-Format. **„Save As“ bot nur DXF 2000 (R15) an**, prüfen Sie also, ob der Empfänger diese Version wieder annehmen kann."
+      "h": "7152b68c2ee9",
+      "t": "Unsere kostenlose Version öffnete manche als DXF 2018 gespeicherte Zeichnungen. **Save As bot nur DXF 2000 (R15) an**."
     },
     "rev:qcad:compat.table.row[2].c[0]": {
       "h": "734233f14d7d",
       "t": "0 von 20 exakten Kopien"
     },
     "rev:qcad:compat.table.row[2].c[1]": {
-      "h": "5344ee452a3d",
-      "t": "**Prüfen Sie, ob der Empfänger die Datei öffnen kann.** AutoCAD konnte eine Kopie nicht öffnen, und selbst Zeichnungen, die richtig aussahen, gewannen leere Seiten-Tabs und ungenutzte Linientypen."
+      "h": "e1cee30c9d05",
+      "t": "**AutoCAD konnte eine Kopie nicht öffnen.** Alle 12 Zeichnungen, die in beiden Apps korrekt aussahen, erhielten einen leeren Seiten-Tab und ungenutzte Linientypen."
     },
     "rev:qcad:story:keyboard-drafting.heading": {
       "h": "ed2a327819aa",
       "t": "Kann ich präzise über die Tastatur zeichnen?"
     },
     "rev:qcad:story:keyboard-drafting.body": {
-      "h": "ef76b42c110d",
-      "t": "**Geben Sie Koordinaten, Längen und Winkel ein, um jede Ecke zu positionieren.** Warten Sie auf die Schnittpunktmarkierung, bevor Sie eine Bemaßung hinzufügen, sonst messen Sie möglicherweise die falschen Punkte. Verschieben Sie 14 ausgewählte Elemente, indem Sie @120,0 eingeben, 120 Einheiten nach rechts und null nach oben oder unten, bestätigen Sie die Verschiebung, dann bringt Undo aus der Symbolleiste sie zurück."
+      "h": "7be05124ab3d",
+      "t": "**Du kannst Ecken platzieren, indem du Koordinaten, Längen und Winkel eingibst.** Eine Bemaßung kann die falschen Punkte aufgreifen, wenn du klickst, bevor die Schnittpunktmarkierung erscheint."
     },
     "rev:qcad:story:keyboard-drafting.img[0].alt": {
       "h": "037f87deb4d7",
@@ -293,8 +293,8 @@
       "t": "Kann man sich bei einer maßstabsgetreuen Zeichnung auf ein PDF verlassen?"
     },
     "rev:qcad:story:scaled-sheets.body": {
-      "h": "98282b40d7b4",
-      "t": "**QCAD hielt den Maßstab in einem einseitigen PDF genau ein**, aber bei einem festen Maßstab kann die Zeichnung über die druckbaren Ränder hinausragen. Prüfen Sie den Rahmen, bevor Sie den Druck in Auftrag geben."
+      "h": "45a4a0d57431",
+      "t": "**QCAD hielt den Maßstab auf einer einblättrigen PDF genau**, aber ein fester Maßstab kann die Zeichnung über die druckbaren Ränder hinausschieben."
     },
     "rev:qcad:story:scaled-sheets.img[0].alt": {
       "h": "7650d8ca33c2",
@@ -321,8 +321,8 @@
       "t": "Ist QCAD Community zeitlich begrenzt nutzbar?"
     },
     "rev:qcad:qa[0][1]": {
-      "h": "55fdc4953803",
-      "t": "**Community hat kein Zeitlimit.** Der übliche Download enthält eine zeitlich begrenzte Professional-Testversion. Prüfen Sie daher vor einem Projekt, welche Werkzeuge Ihnen danach noch zur Verfügung stehen."
+      "h": "bc70853f3875",
+      "t": "**Community hat kein Zeitlimit.** Der übliche Download enthält eine zeitlich begrenzte Professional-Testphase, daher verschwinden Funktionen wie der DWG-Import, wenn sie endet."
     },
     "rev:qcad:qa[0][2]": {
       "h": "354222fc98bc",
@@ -333,8 +333,8 @@
       "t": "Welche DXF-Version soll ich von einem Kunden anfordern?"
     },
     "rev:qcad:qa[1][1]": {
-      "h": "4ac0066d7dbc",
-      "t": "**Fragen Sie nach DXF 2000, auch R15 genannt.** Einige neuere DXF-Dateien konnten wir lesen, aber nur im Format R15 speichern. Klären Sie, ob der Kunde die Datei in diesem Format zurücknehmen kann."
+      "h": "da98f765660c",
+      "t": "**DXF 2000 (R15) funktioniert in beiden Richtungen.** Wir konnten manche neueren DXFs lesen, aber R15 war das einzige Format, das wir speichern konnten."
     },
     "rev:qcad:qa[1][2]": {
       "h": "081d2009ca0c",
@@ -345,8 +345,8 @@
       "t": "Passen sich Bemaßungen an, wenn ich ein Teil strecke?"
     },
     "rev:qcad:qa[2][1]": {
-      "h": "d323b1b5e231",
-      "t": "**Beziehen Sie die Maßpunkte ein, wenn Sie ein Teil strecken.** Beide Maße an unserem Teil aktualisierten sich auf diese Weise, aber wir prüften nicht, ob sie der Änderung von selbst folgen würden."
+      "h": "f008e4df9001",
+      "t": "**Beide Maße aktualisierten sich, als wir das Teil mit ausgewählten Bemaßungspunkten streckten.** Wir haben nicht geprüft, ob sie der Bearbeitung von selbst folgen würden."
     },
     "rev:qcad:qa[2][2]": {
       "h": "2deb46f0973a",
@@ -433,8 +433,8 @@
       "t": "QCAD-Forum, 2026, Edition nicht angegeben"
     },
     "rev:qcad:note:dwg-files": {
-      "h": "82f060a1affe",
-      "t": "Bitten Sie auch für ältere Zeichnungen um DXF. Unsere R14-Dateien öffneten sich in Community nicht, und QCAD führt die DWG-Unterstützung unter Professional auf."
+      "h": "eae084f1addc",
+      "t": "Keine unserer drei R14-DWGs ließ sich in Community öffnen. QCAD behält die DWG-Unterstützung Professional vor."
     },
     "rev:qcad:note:hatches": {
       "h": "601c8478576c",

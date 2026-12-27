@@ -93,8 +93,8 @@
       "t": "Los resultados de búsqueda resaltados son de Agent-Native. En Linux, Memos rechazó las diez notas Markdown publicadas desde Apple Notes porque su importador espera un archivo ZIP de Memos."
     },
     "rev:memos:method[1][0]": {
-      "h": "735d8e034a69",
-      "t": "Quitamos la nota de Desarrollo de Apple Notes porque las actualizaciones de seguridad de Apple indican la fecha de las versiones de macOS, pero no cuándo cambió Notes."
+      "h": "ff4365ad3c3d",
+      "t": "Confirmamos dos actualizaciones de Apple Notes en Mac, pero no pudimos saber si Notes cambió en otros cinco meses."
     },
     "rev:memos:method[2][0]": {
       "h": "4ffd84393340",
@@ -357,8 +357,8 @@
       "t": "Sin puntuación"
     },
     "gr:reviews/memos:Apple Notes:Development.s": {
-      "h": "fda59cbf897b",
-      "t": "Las actualizaciones de seguridad de Apple indican las fechas de macOS, pero no cuándo cambió Apple Notes."
+      "h": "ff4365ad3c3d",
+      "t": "Confirmamos dos actualizaciones de Apple Notes en Mac, pero no pudimos saber si Notes cambió en otros cinco meses."
     },
     "gr:reviews/memos:Apple Notes:Development.st": {
       "h": "5f1009f86533",

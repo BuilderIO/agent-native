@@ -165,8 +165,8 @@
       "t": "**没有绘图比例或正式的精致效果。** 你无法使用标尺或真实单位绘制平面图；一位用户提醒，它的草图风格用于面向客户的图表时显得不够专业。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "1dfc25dec9ca",
-      "t": "**已有的 OmniGraffle 图纸过不来。** Excalidraw 打不开 OmniGraffle 文件，导出的 SVG 也会变成一张不可编辑的扁平图片。"
+      "h": "d55917223d36",
+      "t": "**现有的 OmniGraffle 图形无法迁移过来。** Excalidraw 无法打开 OmniGraffle 文件，导出的 SVG 可能变成一张扁平、不可编辑的图片（我们的就是这样）。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -305,8 +305,8 @@
       "t": "**你没法拖动一条线让开路。** 流程图可能会绕很长的弯，你只能控制 DOT 样式或更换布局。"
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
-      "h": "42f8c0ba161e",
-      "t": "**大型网络可能无法在浏览器中处理。**有用户反映大型图表在网页编辑器中加载失败，因此建议先测试一部分。"
+      "h": "0aeb1cf416fb",
+      "t": "**非常大的网络图可能会在浏览器中失败。** 一位用户报告，一个大型图形在网页编辑器中加载失败。"
     },
     "alt:omnigraffle:app:graphviz.rev.q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -397,8 +397,8 @@
       "t": "无法打开 OmniGraffle 文件"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "26dc4727d649",
-      "t": "SVG 打开后是一张扁平图片"
+      "h": "2055b6e8c2d9",
+      "t": "SVG 可能打开为一张扁平图片"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",
@@ -763,6 +763,26 @@
     "cmp:omnigraffle:speed[Excalidraw]": {
       "h": "9b19e8f36645",
       "t": "Excalidraw 的速度评级来自我们与 tldraw 进行的座位图测试。两款编辑器均在我们自有的测试页面中离线运行，每张图有 3,240 个座位。OmniGraffle 没有参与该测试。"
+    },
+    "cmp:omnigraffle:trial.scope": {
+      "h": "8415a66a196a",
+      "t": "Graphviz Online 和 Mermaid Live Editor 中四项任务每项三轮的中位耗时 · Linux · 2026 年 12 月 27 日"
+    },
+    "cmp:omnigraffle:trial.summary": {
+      "h": "b20b43994996",
+      "t": "在打开、编辑和替换大型流程图方面，Mermaid Live Editor 更快。打开包含 300 个节点的图，在 Mermaid Live Editor 中约需 0.68 秒，在 Graphviz Online 中约需 1.93 秒。更改一个标签约需 0.47 秒，而 Graphviz Online 需要 3.21 秒；替换全部文本约需 0.18 秒，而 Graphviz Online 需要 4.47 秒。导出一张宽 1,216 像素的 PNG 图片，两者都约需 0.31 秒。"
+    },
+    "cmp:omnigraffle:trial.method": {
+      "h": "12ef4df101c5",
+      "t": "2026 年 12 月 27 日，我们在一台 Linux 电脑（8 核、30 GB 内存）上离线测试了本地副本中的 Graphviz Online 和 Mermaid Live Editor，使用 Chromium 156，不登录，并为每轮应用测试创建新的空白配置文件。我们制作了一个包含 300 个节点和 450 条连线的流程图，并分别用 DOT 文本和 Mermaid 文本编写。打开计时从导航开始，直到整幅图出现在屏幕上。更改标签计时从用键盘编辑一个节点名称开始，直到新的图形出现。替换计时从粘贴第二个相同大小的图开始，直到它绘制完成。导出计时从点击下载开始，直到 PNG 文件下载完成，两个编辑器都导出宽 1,216 像素的图片。我们在每项任务后都核对了全部 300 个节点、450 条连线和标签。每项任务中，每个应用都有十分之一秒的宽限，不会因此扣分；只有当至少一个应用需要一秒或更长时间时，这项任务才计入评分。导出时两个应用都不到一秒，所以不计入评分。我们在三轮测试中交替决定哪个编辑器先开始。两个编辑器中的布局看起来不同。Graphviz Online 把这张图画成一列很高的竖排，所以很难一览全貌。这些评分只比较这两个编辑器在 Linux 上的表现，不包括托管页面、Excalidraw、draw.io 或 tldraw，也不与那些测试合并计算。"
+    },
+    "cmp:omnigraffle:trial.gn[Graphviz Online]": {
+      "h": "5017ddac59b2",
+      "t": "这个评分来自一项单独的 Linux 测试，只与另一个编辑器比较，不与 draw.io、Excalidraw 或 tldraw 合并计算。"
+    },
+    "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
+      "h": "5017ddac59b2",
+      "t": "这个评分来自一项单独的 Linux 测试，只与另一个编辑器比较，不与 draw.io、Excalidraw 或 tldraw 合并计算。"
     }
   }
 }

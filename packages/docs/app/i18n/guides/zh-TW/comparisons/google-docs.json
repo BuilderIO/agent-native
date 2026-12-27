@@ -57,8 +57,8 @@
       "t": "**嚴格版面可能把你推出去。**有人在 Docs 中寫了學位論文的大部分，然後為系上的格式規則搬到 Word。那是在 2015 年。2020 年，另一個人說他們定期匯出到桌面套件來格式化文件。"
     },
     "alt:google-docs:orig.rev.bad[1]": {
-      "h": "b3ebee93863f",
-      "t": "**你的草稿住在 Google Drive。**建立文件需要 Google 帳號。搬到另一款編輯器前先下載一份副本。"
+      "h": "0380060db8b1",
+      "t": "**你的草稿存放在 Google Drive。** 建立文件需要 Google Account。"
     },
     "alt:google-docs:orig.rev.bad[2]": {
       "h": "ca27f5f20712",
@@ -117,8 +117,8 @@
       "t": "若我下載文件，它們會從 Google 消失嗎？"
     },
     "alt:google-docs:orig.rev.qa[2].a": {
-      "h": "c0e4443eff65",
-      "t": "不會。下載會做副本，原始檔留在原處。刪任何東西前，先確認副本在你的新應用程式中能開啟。"
+      "h": "3a161cd82c70",
+      "t": "不是。下載會建立副本，原稿仍留在原處。"
     },
     "alt:google-docs:orig.rev.qa[2].sources[0]": {
       "h": "8eef8af50958",
@@ -189,16 +189,16 @@
       "t": "**您可以使用 Zotero 資料庫建立參考書目。** WordCraft 列出 APA 和 MLA 等引用格式。"
     },
     "alt:google-docs:app:wordcraft.rev.bad[0]": {
-      "h": "ea06453819b3",
-      "t": "**它是早期發布。**WordCraft 的製作者稱它為 alpha。進行大編輯前存一份副本，尤其你有截稿日期時。"
+      "h": "5e4b581c8777",
+      "t": "依開發者表示，**WordCraft 仍是 alpha 版**。"
     },
     "alt:google-docs:app:wordcraft.rev.bad[1]": {
-      "h": "ebd7bed4b066",
-      "t": "**列印前檢查分頁。** 在 WordCraft 的 PDF 中，長表格給一份聯合國預算增加了九頁。"
+      "h": "56b51786fda9",
+      "t": "**長表格會改變換頁。** 它們讓聯合國預算文件在 WordCraft 的 PDF 中多了九頁。"
     },
     "alt:google-docs:app:wordcraft.rev.bad[2]": {
-      "h": "c92c4202afb8",
-      "t": "**你失去 Docs 的兩個安全網。**兩個人無法在一份文件中打字，也沒有版本歷史可回去。存有日期的副本。"
+      "h": "3274c107b3a7",
+      "t": "**你會失去 Docs 的兩項安全網。** 兩人無法在同一文件中輸入，也沒有版本記錄可回退。"
     },
     "alt:google-docs:app:wordcraft.rev.q[0].text": {
       "h": "3c068a6a74db",
@@ -229,8 +229,8 @@
       "t": "我寫作時 WordCraft 當機會怎樣？"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "2138a13b8a34",
-      "t": "**重要草稿請另外備份。**WordCraft 桌面版會儲存復原副本，但受密碼保護的檔案除外。我們尚未確認網頁版是否能復原檔案。"
+      "h": "866d0f38671b",
+      "t": "WordCraft 表示其桌面應用程式**會儲存復原副本，但密碼保護檔案除外**。我們尚未在網頁版檢查復原功能。"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -281,8 +281,8 @@
       "t": "**它撐得住幾百頁。**有人在其中寫完一整本學位論文，另一個人稱在那裡寫小說是種享受。改一個標題樣式，每個章節都跟著變。"
     },
     "alt:google-docs:app:libreoffice-writer.rev.good[1]": {
-      "h": "e30d35d202a4",
-      "t": "**Writer 可以個人化一批信件。** 它會從我們的名單填入姓名和地址，但列印前請檢查地址順序。"
+      "h": "7290f55ea3d3",
+      "t": "**Writer 可批次個人化信件。** 它從我們的清單填入姓名和地址。"
     },
     "alt:google-docs:app:libreoffice-writer.rev.good[2]": {
       "h": "03db54a40c49",
@@ -297,8 +297,8 @@
       "t": "**用過 Docs 後它看起來擁擠。**按鈕小而多。預期一開始要找半天。"
     },
     "alt:google-docs:app:libreoffice-writer.rev.bad[2]": {
-      "h": "242ad22938c1",
-      "t": "**請檢查校對設定。** Writer 能抓出拼字錯誤，卻漏掉文法錯誤；其說明文件也介紹如何啟用 LanguageTool 進行文法檢查。"
+      "h": "c3f01c4532b3",
+      "t": "Writer 能抓出拼字錯誤，但**漏掉文法錯誤**。其說明教如何開啟 LanguageTool 進行文法檢查。"
     },
     "alt:google-docs:app:libreoffice-writer.rev.q[0].text": {
       "h": "1a4af8dce540",
@@ -405,12 +405,12 @@
       "t": "**分享不再是一下點擊。**每個人需要同一個雲端服務，或有人要照顧伺服器。在 Docs 你傳一個連結就行。"
     },
     "alt:google-docs:app:onlyoffice.rev.bad[1]": {
-      "h": "6ed51443b03d",
-      "t": "**儲存後請檢查圖說與註解。** 圖說中的詞可能連在一起，隱藏註解可能失去與段落的連結。"
+      "h": "b03d6cf130e1",
+      "t": "**儲存檔案可能會遺失圖片說明的空格。** 部分檔案中，隱藏留言也遺失了與文字的連結。"
     },
     "alt:google-docs:app:onlyoffice.rev.bad[2]": {
-      "h": "9d813d3c008a",
-      "t": "**一支團隊丟了幾天工作。**它們因檔案變化追蹤方式的錯誤而搬離它。合併多份草稿前先備份。"
+      "h": "6307b3710cc1",
+      "t": "**一個團隊遺失了好幾天的工作。** 在修訂追蹤和檔案版本出問題後，他們換了編輯器。"
     },
     "alt:google-docs:app:onlyoffice.rev.q[0].text": {
       "h": "5951a45a634f",
@@ -505,8 +505,8 @@
       "t": "**你可以離線工作。** GenOffice 說，你可以關閉助理，不用帳號就編輯電腦上的檔案；只有線上助理會把文字送出去。"
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
-      "h": "55803461004b",
-      "t": "**寄出 PDF 前請檢查第一頁。** 自動匯出可能遺失信頭或自訂首頁。"
+      "h": "7648343f5203",
+      "t": "**自動 PDF 匯出可能遺失第一頁版面。** 多份聯合國文件遺失了信紙抬頭或自訂第一頁。"
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
       "h": "fa9d508984c6",
@@ -573,8 +573,8 @@
       "t": "Google 談下載文件"
     },
     "alt:google-docs:compat.table.takeaway": {
-      "h": "c60e78dfe0e5",
-      "t": "**把文件下載成 Word 檔案**，並在刪除 Google 原本之前檢查副本。"
+      "h": "e58ffccbb179",
+      "t": "**下載 Word 檔不會移動 Google Drive 中的原稿。**"
     },
     "alt:google-docs:compat.table.caption": {
       "h": "8d6a6970f6f2",
@@ -601,8 +601,8 @@
       "t": "逐一接受或拒絕"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "a376be2a8f25",
-      "t": "**請保留一份 Word 副本。** 網頁編輯器將我們的草稿儲存為 .docx，但沒有產生 PDF。"
+      "h": "0bf448d16e73",
+      "t": "**網頁編輯器匯出 PDF 沒有產生檔案。** 同一份草稿存成 .docx 則成功。"
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -685,8 +685,8 @@
       "t": "WordCraft 能處理論文嗎？"
     },
     "orig:google-docs:st:wordcraft-long-documents.body": {
-      "h": "1593308e674f",
-      "t": "**請先確認你的參考文獻管理工具。**WordCraft 列出支援 Zotero，但不支援 EndNote 和 Mendeley。\n\n你可以根據標題建立目錄，並為註腳編號。建議先試試包含圖片的章節，因為有讀者反映，一本含有太多圖表的書無法開啟。"
+      "h": "a5b2080018de",
+      "t": "WordCraft 列出**支援 Zotero**，但排除 EndNote 和 Mendeley。\n\n你可由標題建立目錄清單，並為腳註編號。一名讀者無法開啟一本滿是插圖的書。"
     },
     "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
       "h": "d981cd7d2dcb",
@@ -813,8 +813,8 @@
       "t": "Google Docs、WordCraft 和 LibreOffice Writer 內建引用工具。ONLYOFFICE 依賴 Zotero 或 Mendeley 外掛。GenOffice Docs 可搭配 Zotero。"
     },
     "cmp:google-docs:row:equations.note": {
-      "h": "5752555f00b2",
-      "t": "五款都有方程式編輯器。GenOffice Docs 開啟 Word 的方程式，但請檢查符號。我們的研究論文中，一個 y 上方的橫線放錯了位置。"
+      "h": "7ac54eeb0a5e",
+      "t": "五款都有方程式編輯器。GenOffice Docs 可開啟 Word 的方程式。\n\n在我們的研究論文中，其中一個 y 上方的線條位置不對。"
     },
     "cmp:google-docs:row:ai-writing-help.note": {
       "h": "1d92e9c684fb",
@@ -1053,8 +1053,8 @@
       "t": "未評級"
     },
     "gr:alternatives/google-docs:Google Docs:Development.s": {
-      "h": "8cdf31fc3d95",
-      "t": "我們無法從 Google 的公告核實網頁上 Google Docs 更新的每個月。"
+      "h": "de5a015624cc",
+      "t": "我們確認 Google Docs 網頁版在七個月有更新。Google 的公告沒有告訴我們每次推出何時完成。"
     },
     "gr:alternatives/google-docs:Google Docs:Development.st": {
       "h": "5f1009f86533",

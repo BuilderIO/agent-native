@@ -77,8 +77,8 @@
       "t": "**Exportieren Sie zuerst eine SVG-Kopie aus Illustrator.** SVG-Edit kann keine .ai-Dateien öffnen. Beim erneuten Öffnen der SVG-Datei können sich Farben und Schattierungen ändern."
     },
     "rev:svgedit:v.bad[2]": {
-      "h": "50f19244eae4",
-      "t": "**Die langfristige Unterstützung ist ungewiss.** Der Maintainer gab im Dezember 2026 bekannt, dass er nach jemandem sucht, der die Betreuung übernimmt. Überlegen Sie es sich daher gut, bevor Sie SVG-Edit in Ihr Unternehmen einbinden."
+      "h": "5136e63a6886",
+      "t": "**Die langfristige Unterstützung ist ungewiss.** Der Maintainer gab im Dezember 2026 bekannt, dass er eine Nachfolge sucht."
     },
     "rev:svgedit:win.alt": {
       "h": "52351815a487",
@@ -97,8 +97,8 @@
       "t": "Eine ausgedachte Campingplatz-Zeichnung in SVG-Edit 7.5.0. Das große grüne Zelt ist ausgewählt und bewegt sich nach rechts zum See und dann zurück an seinen Platz."
     },
     "rev:svgedit:perf": {
-      "h": "d16caa7e82ba",
-      "t": "**Illustrator und VectorCraft öffneten eine detaillierte Karte ungefähr gleich schnell**, mit SVG-Edit etwa eine Sekunde dahinter. Bei einem einfachen Logo bemerken Sie den Abstand kaum.\n\n**Das Speichern als SVG fühlte sich in allen drei schnell an**, mit VectorCraft etwas vorn."
+      "h": "79c1b093e979",
+      "t": "**Illustrator und VectorCraft öffneten eine detaillierte Karte mit ungefähr gleichem Tempo**, wobei SVG-Edit etwa eine Sekunde zurücklag. Bei einem einfachen Logo bemerkst du den Unterschied vielleicht weniger.\n\n**Das Speichern als SVG fühlte sich in allen drei schnell an**, wobei VectorCraft einen kleinen Vorsprung hatte."
     },
     "rev:svgedit:method[0][0]": {
       "h": "4b9fcecc5b6f",
@@ -125,8 +125,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:svgedit:compat.table.takeaway": {
-      "h": "5e1ec0451113",
-      "t": "Bitten Sie zuerst um eine SVG-Kopie und bewahren Sie das Original mit dem bearbeitbaren Text auf."
+      "h": "bd415bf89ae9",
+      "t": "**SVG-Edit kann keine .ai-Dateien öffnen oder speichern**, und 13 von 20 exportierten SVGs kamen in Illustrator richtig zurück."
     },
     "rev:svgedit:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -157,8 +157,8 @@
       "t": "Hängt von der Schriftart ab"
     },
     "rev:svgedit:compat.table.row[2].c[1]": {
-      "h": "38120091842b",
-      "t": "Wenn die Schriftart fehlt, wird eine andere angezeigt. Wandeln Sie die Buchstaben eines Logos vor dem Export in Illustrator in Pfade um und **bewahren Sie eine Kopie mit bearbeitbarem Text auf**."
+      "h": "1bbb03611ec8",
+      "t": "Wenn eine Schrift fehlt, wird eine andere ersetzt. Die Umwandlung von Logo-Buchstaben in Illustrator in Konturen bewahrt ihre Formen, aber **umgewandelter Text kann nicht neu getippt werden**."
     },
     "rev:svgedit:compat.table.row[3].c[0]": {
       "h": "97152657a9f5",
@@ -209,8 +209,8 @@
       "t": "Sieht mein Text in SVG-Edit genauso aus?"
     },
     "rev:svgedit:qa[1][1]": {
-      "h": "531fdfd91e93",
-      "t": "**Eine fehlende Schriftart verändert das Aussehen des Textes.** Wenn Sie die Logobuchstaben in Illustrator in Pfade umwandeln, bleiben die Formen erhalten. Bewahren Sie aber eine Kopie mit bearbeitbarem Text auf, damit Sie ihn weiterhin bearbeiten können."
+      "h": "a1135b356f76",
+      "t": "**Eine fehlende Schrift verändert das Aussehen des Textes.** Die Umwandlung der Logo-Beschriftung in Illustrator in Konturen bewahrt die Formen, aber umgewandelter Text kann nicht mehr als lebender Text bearbeitet werden."
     },
     "rev:svgedit:qa[1][2]": {
       "h": "426874587a52",
@@ -221,8 +221,8 @@
       "t": "Kann SVG-Edit ein PDF für die Druckerei erstellen?"
     },
     "rev:svgedit:qa[2][1]": {
-      "h": "1d6c70b87b24",
-      "t": "SVG-Edit fügt **ein flaches Bild Ihrer Zeichnung** in das PDF ein. Beim Vergrößern können die Kanten daher unscharf werden. Fragen Sie Ihre Druckerei, ob das funktioniert, oder erstellen Sie das PDF in VectorCraft oder Illustrator."
+      "h": "05cd3861379b",
+      "t": "SVG-Edit legt **ein flaches Bild deiner Zeichnung** in das PDF, sodass Kanten beim Vergrößern weich werden können. VectorCraft und Illustrator exportieren stattdessen Vektor-PDFs."
     },
     "rev:svgedit:qa[2][2]": {
       "h": "b4b8fa8908db",
@@ -353,16 +353,16 @@
       "t": "Kann man eine importierte Zeichnung in Gruppen aufteilen und Kurven anpassen?"
     },
     "rev:svgedit:story:ungroup-and-curves.b[0].t[0]": {
-      "h": "c9e968c5ba38",
-      "t": "**Ja, Sie können Formen aus einer Gruppe lösen, um eine Beschriftung oder Kurve zu bearbeiten, sollten die Datei danach aber überprüfen.** In SVG-Edit heißt das Stiftwerkzeug „Path tool“. Über einen Rechtsklick auf eine Gruppe können Sie Elemente aus der Gruppe lösen und einzelne Teile bearbeiten."
+      "h": "7c01bfa0d55c",
+      "t": "**Ja, du kannst Formen aufheben, um ein Etikett oder eine Kurve zu bearbeiten, aber komplexe Grafiken können brechen.** In SVG-Edit heißt der Stift Path tool, und ein Rechtsklick auf eine Gruppe erlaubt es dir, Elemente aufzuheben, um ein Stück zu bearbeiten."
     },
     "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
       "h": "6a240f885a89",
       "t": "13 von 20 Illustrator-SVGs kamen nach der Bearbeitung richtig aussehend zurück, obwohl zwei Text in zusätzliche Teile teilten und die meisten Probleme Farben oder Schattierung betrafen."
     },
     "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
-      "h": "9f7058598614",
-      "t": "Im Bug-Tracker von SVG-Edit berichten Nutzer außerdem, dass importierte Grafiken beschädigt werden oder Kontrollpunkte nach dem Auflösen von Gruppen verrutschen. Unter Linux verschieben sich beim Zoomen auch Kurvengriffe. Sichern Sie komplexe Grafiken vor dem Auflösen von Gruppen als Original-SVG."
+      "h": "312a19c02019",
+      "t": "Im Bugtracker von SVG-Edit berichten Nutzer außerdem, dass importierte Grafiken brechen oder Kontrollpunkte nach dem Aufheben driften, und Kurvengriffe sich beim Zoomen unter Linux verschieben."
     },
     "rev:svgedit:story:limits-and-print.heading": {
       "h": "881b3d3da2dd",

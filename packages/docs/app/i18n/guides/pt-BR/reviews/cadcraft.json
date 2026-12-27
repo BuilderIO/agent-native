@@ -25,12 +25,12 @@
       "t": "**Você ainda pode digitar comandos e desenhar em tamanho real.** Também pode organizar um projeto em camadas, mas o aplicativo disponível aqui precisa de arquivos DXF em vez de DWG."
     },
     "rev:cadcraft:result": {
-      "h": "29d06b0780eb",
-      "t": "O CADCraft lista DXF 2000 a 2018 como opções para salvar. Por isso, você vai precisar de outra ferramenta se o escritório exigir R12. Peça um PDF de cada folha para conferir a escala e a posição das anotações."
+      "h": "1c8b5f410622",
+      "t": "O CADCraft lista DXF 2000 a 2018 como opções de salvamento, então você precisará de outra ferramenta se a oficina exigir R12."
     },
     "rev:cadcraft:snag": {
-      "h": "ca84d16e43f8",
-      "t": "**Confira as anotações que apontam para vários lugares.** Setas separadas que levam à mesma anotação podem se juntar."
+      "h": "180349daff8a",
+      "t": "**Setas apontando para a mesma nota podem se fundir.**"
     },
     "rev:cadcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**Continue usando o AutoCAD se você gerencia folhas em vários desenhos.** O CADCraft oferece vistas em escala em folhas individuais, mas não tem o Sheet Set Manager nem o eTransmit do AutoCAD para reunir arquivos vinculados.\n\nAs pontuações de DWG, tabelas vinculadas e desenhos vinculados incluem o aplicativo para desktop do CADCraft. O aplicativo disponível aqui não pode anexar desenhos vinculados."
     },
     "rev:cadcraft:takeaway": {
-      "h": "9ef531d704e2",
-      "t": "**Considere o CADCraft para plantas 2D pessoais que não precisam voltar ao AutoCAD.** Peça um DXF para editar e envie um PDF se a pessoa só precisar de uma impressão.\n\nA versão inicial instalada pelo Agent-Native não abre DWGs nem anexa desenhos vinculados. Não há salvamento automático, então salve com frequência e mantenha uma cópia de segurança.\n\n**Continue usando o AutoCAD para DWGs de clientes, modelagem 3D ou conjuntos de folhas com vários desenhos.** O CADCraft tem limitações no suporte ao Visual LISP e não consegue importar os estilos de plotagem binários do AutoCAD."
+      "h": "4ffe39f6dc97",
+      "t": "**Considere o CADCraft para planos 2D pessoais que não precisam voltar ao AutoCAD.** Você pode editar um DXF e enviar um PDF para impressão.\n\nA versão inicial que o Agent-Native instala não consegue abrir DWGs nem anexar desenhos vinculados. Não há salvamento automático, então fechar uma aba pode perder edições não salvas.\n\n**Mantenha o AutoCAD para DWGs de clientes, modelagem 3D ou conjuntos de folhas com vários desenhos.** O CADCraft tem lacunas no suporte a Visual LISP e não consegue importar os estilos de plotagem binários do AutoCAD."
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -69,8 +69,8 @@
       "t": "**Você pode desenhar em escala.** Ajuste a escala da vista na folha e mantenha o modelo em tamanho real."
     },
     "rev:cadcraft:v.bad[0]": {
-      "h": "aa2c6b72ebc7",
-      "t": "**Peça um DXF com o plano de fundo incluído.** O app separado para desktop oferece suporte a DWGs e desenhos vinculados, mas salvar um DWG pode remover objetos."
+      "h": "4b9fda81ae1a",
+      "t": "**Desenhos vinculados não vão aparecer no plano aqui.** O app de desktop separado oferece suporte a DWGs e desenhos vinculados, mas salvar um DWG pode remover objetos."
     },
     "rev:cadcraft:v.bad[1]": {
       "h": "931218d46c92",
@@ -157,8 +157,8 @@
       "t": "Um colega consegue continuar o trabalho no AutoCAD?"
     },
     "rev:cadcraft:compat.body": {
-      "h": "96a71ce65411",
-      "t": "**Confira os layouts também no desktop.** Um usuário relatou que um DWG salvo pelo aplicativo para desktop do CADCraft abriu no AutoCAD, mas só permitiu alternar layouts uma vez."
+      "h": "86dcf11c1e73",
+      "t": "**Um usuário conseguiu alternar layouts apenas uma vez** no AutoCAD depois de abrir um DWG salvo pelo app de desktop do CADCraft."
     },
     "rev:cadcraft:compat.evidence": {
       "h": "a64636727e44",
@@ -169,8 +169,8 @@
       "t": "O que você traz"
     },
     "rev:cadcraft:compat.table.takeaway": {
-      "h": "dca5324ea2ab",
-      "t": "Mantenha o DWG original e peça aos colegas que confiram no AutoCAD um DXF de exemplo, uma edição e todas as abas de layout antes de confiar nele."
+      "h": "f75de0432d4c",
+      "t": "**Até um DXF pode voltar alterado.** Duas linhas sob as notas de furação voltaram curtas em um desenho."
     },
     "rev:cadcraft:compat.table.caption": {
       "h": "d4dfcd7e0820",
@@ -197,8 +197,8 @@
       "t": "0 de 20 aprovados"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "ad6c44ad7425",
-      "t": "**O AutoCAD não conseguiu abrir uma cópia salva.** Confira também as linhas em volta das notas de furação, já que duas voltaram curtas em um desenho."
+      "h": "40cf319e53b2",
+      "t": "**O AutoCAD não conseguiu abrir uma cópia salva.** O CADCraft encurtou duas linhas sob as notas de furação em um desenho e adicionou uma camada vazia a 17 de 18 cópias."
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
@@ -213,8 +213,8 @@
       "t": "Não há suporte a desenhos vinculados aqui"
     },
     "rev:cadcraft:compat.table.row[3].c[1]": {
-      "h": "6a5d846b330d",
-      "t": "Peça um plano autossuficiente, porque o DXF vinculado abriu em uma aba separada. O app para desktop suporta links, mas esquece quais você descarregou quando fecha o arquivo."
+      "h": "43096be7f52a",
+      "t": "**O DXF vinculado abriu em uma aba separada** em vez de aparecer no plano. O app de desktop oferece suporte a links, mas esquece quais você descarregou ao fechar o arquivo."
     },
     "rev:cadcraft:story:draft-a-panel.heading": {
       "h": "1488a5368bdf",
@@ -225,12 +225,12 @@
       "t": "**Você pode organizar furos repetidos, alterar o espaçamento e marcar o material ao redor deles.** O CADCraft permite ajustar o encaixe em centros e interseções. Você também pode mudar o espaçamento ou a quantidade em um padrão de grade ou circular."
     },
     "rev:cadcraft:story:draft-a-panel.b[1].t[0]": {
-      "h": "962c297b6642",
-      "t": "Nossa hachura deixou os furos livres e continuou editável depois que reabrimos o DXF. O padrão foi impresso em preto no PDF, mas, se o escritório usar estilos de plotagem do AutoCAD, confira as espessuras das linhas."
+      "h": "7c9d73e397b0",
+      "t": "Nossa hachura deixou os furos livres e permaneceu editável depois que reabrimos o DXF. O padrão foi impresso em preto no PDF, mas o CADCraft não consegue importar os estilos de plotagem binários do AutoCAD para espessuras de linha."
     },
     "rev:cadcraft:story:draft-a-panel.b[2].t[0]": {
-      "h": "90ca7c1fc607",
-      "t": "Para mostrar um detalhe em outra escala, coloque uma vista em escala na folha e mantenha a peça em tamanho real. Confira o PDF usando uma dimensão conhecida antes de alguém cortar o material."
+      "h": "7340baa51d6b",
+      "t": "Para um detalhe em outra escala, coloque uma vista escalada na folha e deixe a peça em tamanho real."
     },
     "rev:cadcraft:story:check-a-hole.heading": {
       "h": "e1caf5850297",
@@ -281,8 +281,8 @@
       "t": "O CADCraft funciona no Linux?"
     },
     "rev:cadcraft:qa[1][1]": {
-      "h": "c07668b808d2",
-      "t": "**Você pode baixar o CADCraft para Linux.** Se preferir trabalhar no navegador, peça uma cópia em DXF de qualquer DWG que receber."
+      "h": "9f5f3c28bbd2",
+      "t": "**O CADCraft está disponível para Linux.** A versão do navegador precisa de uma cópia DXF de um DWG."
     },
     "rev:cadcraft:qa[1][2]": {
       "h": "723b7163f2c8",
@@ -293,8 +293,8 @@
       "t": "Posso usar minhas fontes do AutoCAD no CADCraft?"
     },
     "rev:cadcraft:qa[2][1]": {
-      "h": "f86845fbec54",
-      "t": "**Confira se há fontes ausentes.** O CADCraft informa que o aplicativo para desktop pode carregar fontes SHX armazenadas junto ao desenho. Compare os rótulos com um PDF de referência antes de imprimir."
+      "h": "d093b778223d",
+      "t": "**O app de desktop pode carregar fontes SHX** armazenadas ao lado do desenho, segundo o CADCraft."
     },
     "rev:cadcraft:qa[2][2]": {
       "h": "f38a4769ca25",
@@ -465,8 +465,8 @@
       "t": "Ambos permitem alterar a quantidade e o espaçamento de cópias em grade e circulares."
     },
     "rev:cadcraft:note:drawing-comparison": {
-      "h": "4b29bef0e661",
-      "t": "O AutoCAD compara o espaço do modelo; o CADCraft compara a aba atual. Por isso, confira cada layout separadamente."
+      "h": "e1cdd8d6536b",
+      "t": "O AutoCAD compara o espaço do modelo. O CADCraft compara apenas a aba atual."
     },
     "orig:autocad:plans": {
       "h": "c61dafb50eab",

@@ -165,8 +165,8 @@
       "t": "**沒有繪圖比例，也不夠正式精緻。** 它沒有尺規或適用於平面圖的實際單位；一位使用者也提醒，手繪風格用在面向客戶的圖表上會顯得不夠專業。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "1dfc25dec9ca",
-      "t": "**既有的 OmniGraffle 圖稿無法帶過去。** Excalidraw 無法開啟 OmniGraffle 檔案，匯出的 SVG 也會變成一張扁平、不可編輯的圖片。"
+      "h": "d55917223d36",
+      "t": "**既有的 OmniGraffle 圖稿無法轉移。** Excalidraw 無法開啟 OmniGraffle 檔案，而且匯出的 SVG 可能以一張平面、無法編輯的圖片到達（我們的就是如此）。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -305,8 +305,8 @@
       "t": "**你無法拖曳線條避開路線。** 流程圖可能繞了遠路，你能控制的只有 DOT 樣式或切換版面。"
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
-      "h": "42f8c0ba161e",
-      "t": "**在瀏覽器中，大型網路圖可能會失敗。**有使用者回報大型圖表在網頁編輯器中無法運作，建議先測試一小部分。"
+      "h": "0aeb1cf416fb",
+      "t": "**非常大的網路圖可能在瀏覽器中失敗。** 一名使用者回報大型圖表在網頁編輯器中失敗。"
     },
     "alt:omnigraffle:app:graphviz.rev.q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -397,8 +397,8 @@
       "t": "無法開啟 OmniGraffle 檔案"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "26dc4727d649",
-      "t": "SVG 以一張扁平圖片開啟"
+      "h": "2055b6e8c2d9",
+      "t": "SVG 可能以一張平面圖片開啟"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",
@@ -763,6 +763,26 @@
     "cmp:omnigraffle:speed[Excalidraw]": {
       "h": "9b19e8f36645",
       "t": "Excalidraw 的速度評級來自我們與 tldraw 進行的座位圖測試。兩款編輯器都是在我們自製的測試頁面中離線運行，每張圖表有 3,240 個座位。OmniGraffle 未包含在該測試中。"
+    },
+    "cmp:omnigraffle:trial.scope": {
+      "h": "8415a66a196a",
+      "t": "四項工作的中位耗時，每項工作在 Graphviz Online 和 Mermaid Live Editor 各測三輪 · Linux · 2026 年 12 月 27 日"
+    },
+    "cmp:omnigraffle:trial.summary": {
+      "h": "b20b43994996",
+      "t": "在開啟、編輯和替換大型流程圖方面，Mermaid Live Editor 都更快。開啟有 300 個節點的圖表，在 Mermaid Live Editor 花了約 0.68 秒，在 Graphviz Online 則花了 1.93 秒。更改一個標籤花了約 0.47 秒，對上 3.21 秒，替換整份文字花了約 0.18 秒，對上 4.47 秒。匯出寬度為 1,216 像素的 PNG，在兩者都花了約 0.31 秒。"
+    },
+    "cmp:omnigraffle:trial.method": {
+      "h": "12ef4df101c5",
+      "t": "2026 年 12 月 27 日，我們在一台 Linux 電腦（8 核心、30 GB 記憶體）上離線使用 Chromium 156，以本機副本測量 Graphviz Online 和 Mermaid Live Editor，全程不登入，每次輪到某個應用程式時都使用新的空白設定檔。我們製作了一張有 300 個節點和 450 條連線的流程圖，並分別以 DOT 和 Mermaid 文字撰寫。開啟的計時，是從導覽開始到整張圖出現在畫面上為止。更改標籤的計時，是從用鍵盤編輯一個節點名稱開始，到新圖出現為止。替換的計時，是從貼上第二張同樣大小的圖表開始，到它畫出來為止。匯出的計時，是從點擊下載開始，到 PNG 檔案完整下載為止，兩款編輯器產出的 PNG 寬度都是 1,216 像素。每一項工作完成後，我們都檢查了全部 300 個節點、450 條連線和標籤。每款應用程式每項工作有 0.1 秒的寬限，不會被扣分，而且只有當至少一款應用程式花了 1 秒或以上時，該項工作才列入評級。匯出在兩者都不到 1 秒，所以不列入評級。我們在三輪測試中輪流讓不同編輯器先測。兩款編輯器的版面看起來不同。Graphviz Online 把圖畫成一條很長的直欄，所以很難一眼看清全貌。這些評級只比較這兩款編輯器在 Linux 上的表現。它們不涵蓋託管頁面、Excalidraw、draw.io 或 tldraw，也不會和那些測試合併計算。"
+    },
+    "cmp:omnigraffle:trial.gn[Graphviz Online]": {
+      "h": "5017ddac59b2",
+      "t": "此評級來自一項只和另一款編輯器對比的獨立 Linux 測試。它不會和 draw.io、Excalidraw 或 tldraw 的測試合併計算。"
+    },
+    "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
+      "h": "5017ddac59b2",
+      "t": "此評級來自一項只和另一款編輯器對比的獨立 Linux 測試。它不會和 draw.io、Excalidraw 或 tldraw 的測試合併計算。"
     }
   }
 }

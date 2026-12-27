@@ -77,8 +77,8 @@
       "t": "**Exportez d’abord une copie SVG depuis Illustrator.** SVG-Edit ne peut pas ouvrir les fichiers .ai, et les couleurs et les ombrages peuvent changer lorsque vous rouvrez le SVG."
     },
     "rev:svgedit:v.bad[2]": {
-      "h": "50f19244eae4",
-      "t": "**La prise en charge à long terme est incertaine.** Le responsable a annoncé en décembre 2026 qu’il cherchait quelqu’un pour reprendre le projet. Réfléchissez donc bien avant de l’intégrer à votre activité."
+      "h": "5136e63a6886",
+      "t": "**Le soutien à long terme est incertain.** Le mainteneur a annoncé en décembre 2026 qu’il cherchait quelqu’un pour prendre le relais."
     },
     "rev:svgedit:win.alt": {
       "h": "52351815a487",
@@ -97,8 +97,8 @@
       "t": "Un dessin fictif de camping au format SVG dans SVG-Edit 7.5.0. La grande tente verte est sélectionnée et se déplace vers la droite, en direction du lac, puis revient à sa place."
     },
     "rev:svgedit:perf": {
-      "h": "d16caa7e82ba",
-      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, avec SVG-Edit derrière d'environ une seconde. Sur un logo simple, vous remarquerez à peine l'écart.\n\n**L'enregistrement en SVG a semblé rapide dans les trois**, avec VectorCraft légèrement devant."
+      "h": "79c1b093e979",
+      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, avec SVG-Edit en retard d’environ une seconde. Sur un simple logo, vous remarquerez peut-être moins de différence.\n\n**L’enregistrement en SVG semblait rapide dans les trois applications**, avec VectorCraft légèrement en tête."
     },
     "rev:svgedit:method[0][0]": {
       "h": "4b9fcecc5b6f",
@@ -125,8 +125,8 @@
       "t": "Ce qu’il vous faut"
     },
     "rev:svgedit:compat.table.takeaway": {
-      "h": "5e1ec0451113",
-      "t": "Demandez d’abord une copie SVG et conservez l’original avec son texte modifiable."
+      "h": "bd415bf89ae9",
+      "t": "**SVG-Edit ne peut ni ouvrir ni enregistrer les fichiers .ai**, et 13 SVG exportés sur 20 sont revenus corrects dans Illustrator."
     },
     "rev:svgedit:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -157,8 +157,8 @@
       "t": "Dépend de la police"
     },
     "rev:svgedit:compat.table.row[2].c[1]": {
-      "h": "38120091842b",
-      "t": "Si la police est introuvable, une autre s’affiche. Pour un logo, convertissez les lettres en tracés dans Illustrator avant l’exportation et **conservez une copie avec le texte modifiable**."
+      "h": "1bbb03611ec8",
+      "t": "Si une police est manquante, une autre la remplace. Contours des lettres du logo dans Illustrator préserve leurs formes, même si **le texte vectorisé ne peut pas être retapé**."
     },
     "rev:svgedit:compat.table.row[3].c[0]": {
       "h": "97152657a9f5",
@@ -209,8 +209,8 @@
       "t": "Mon texte aura-t-il le même rendu dans SVG-Edit ?"
     },
     "rev:svgedit:qa[1][1]": {
-      "h": "531fdfd91e93",
-      "t": "**Une police manquante modifie l’apparence du texte.** Vectoriser le lettrage d’un logo dans Illustrator préserve les formes, mais gardez une copie avec du texte modifiable pour pouvoir encore le retoucher."
+      "h": "a1135b356f76",
+      "t": "**Une police manquante modifie l’apparence du texte.** Vectoriser le lettrage du logo dans Illustrator préserve les formes, même si le texte vectorisé ne peut plus être modifié comme du texte actif."
     },
     "rev:svgedit:qa[1][2]": {
       "h": "426874587a52",
@@ -221,8 +221,8 @@
       "t": "SVG-Edit peut-il créer un PDF pour l’impression ?"
     },
     "rev:svgedit:qa[2][1]": {
-      "h": "1d6c70b87b24",
-      "t": "SVG-Edit insère **une image plate de votre dessin** dans le PDF. Les contours peuvent donc devenir flous quand vous agrandissez le document. Demandez à votre imprimeur si cela convient, ou créez le PDF dans VectorCraft ou Illustrator."
+      "h": "05cd3861379b",
+      "t": "SVG-Edit place **une image plate de votre dessin** dans le PDF, si bien que les bords peuvent devenir flous lorsqu’on l’agrandit. VectorCraft et Illustrator exportent plutôt des PDF vectoriels."
     },
     "rev:svgedit:qa[2][2]": {
       "h": "b4b8fa8908db",
@@ -353,16 +353,16 @@
       "t": "Pouvez-vous dissocier un dessin importé et ajuster les courbes ?"
     },
     "rev:svgedit:story:ungroup-and-curves.b[0].t[0]": {
-      "h": "c9e968c5ba38",
-      "t": "**Oui, vous pouvez dissocier les formes pour modifier une étiquette ou une courbe, mais vérifiez le fichier ensuite.** Dans SVG-Edit, la plume s’appelle l’outil Path. Faites un clic droit sur un groupe pour dissocier ses éléments et en modifier un seul."
+      "h": "7c01bfa0d55c",
+      "t": "**Oui, vous pouvez dissocier les formes pour modifier une étiquette ou une courbe, même si des illustrations complexes peuvent se casser.** Dans SVG-Edit, la plume s’appelle Path tool, et un clic droit sur un groupe vous permet de dissocier ses éléments pour en modifier un."
     },
     "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
       "h": "6a240f885a89",
       "t": "13 SVG Illustrator sur 20 sont revenus corrects après modification, même si deux ont divisé le texte en morceaux supplémentaires et que la plupart des problèmes concernaient les couleurs ou l'ombrage."
     },
     "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
-      "h": "9f7058598614",
-      "t": "Sur le suivi des bogues de SVG-Edit, des utilisateurs signalent aussi que les illustrations importées se dégradent ou que les points de contrôle se déplacent après dissociation, et que les poignées de courbe bougent pendant le zoom sous Linux. Gardez une copie de sauvegarde du SVG d’origine avant de dissocier une illustration complexe."
+      "h": "312a19c02019",
+      "t": "Sur le suivi de bugs de SVG-Edit, les utilisateurs signalent aussi des illustrations importées qui se cassent ou des points de contrôle qui dérivent après dissociation, et des poignées de courbe qui se déplacent pendant le zoom sous Linux."
     },
     "rev:svgedit:story:limits-and-print.heading": {
       "h": "881b3d3da2dd",

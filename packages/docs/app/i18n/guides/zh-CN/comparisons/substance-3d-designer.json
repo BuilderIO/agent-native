@@ -161,8 +161,8 @@
       "t": "**你的 Designer 习惯能用上。** MaterialCraft 的指南介绍了如何搜索一个块、连接它，并在右侧面板里调整。"
     },
     "alt:substance-3d-designer:app:materialcraft.bad": {
-      "h": "70c15fa08204",
-      "t": "**先用完整尺寸测试图案，再基于它制作。**预览效果不错的节点，在需要更精细的纹理时可能会出问题。"
+      "h": "3b1718346e8b",
+      "t": "**部分节点在更高分辨率下会失败。** 一个小尺寸预览正常的图案，提高分辨率后可能报错停止。"
     },
     "alt:substance-3d-designer:app:materialcraft.slides[0].alt": {
       "h": "58ef3c1b6bab",
@@ -181,8 +181,8 @@
       "t": "MaterialCraft 渲染的一个预览球上的釉绿瓷砖材质"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.intro": {
-      "h": "a2527d92882b",
-      "t": "请备份 Designer 项目。即使文件能够打开，来回转换时也可能丢失修改。"
+      "h": "4e18f5cb339a",
+      "t": "即使 Designer 项目能在 MaterialCraft 中打开，返回时也可能丢失你的编辑并丢失节点连接。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
       "h": "5ee48c1623d9",
@@ -201,8 +201,8 @@
       "t": "**有些现成噪声在大尺寸下会坏。** 小预览里看起来对的图案，提高分辨率时可能失败。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.bad[1]": {
-      "h": "783da9306930",
-      "t": "**项目页挂的是较早的文库。** 指望某一个特定材质前先看当前列表。"
+      "h": "c46582aafe22",
+      "t": "**项目页面列出的是较早的素材库。** 其清单没有跟上当前素材集合的更新。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.q[0].text": {
       "h": "081c4f63b2c1",
@@ -253,16 +253,16 @@
       "t": "我能带走我的 Designer 项目吗？"
     },
     "alt:substance-3d-designer:compat.body": {
-      "h": "786ef481f616",
-      "t": "**请在副本上工作，并保留原始 SBS 文件及与其资源文件夹。** 在 Designer 中重新打开项目时请核对纹理分辨率，因为 MaterialCraft 保存的默认尺寸可能比原文件更大。"
+      "h": "7bd6f33e0d15",
+      "t": "**MaterialCraft 可以提高已保存纹理的分辨率。** 我们的两份副本回到 Designer 后细节更丰富，因为 MaterialCraft 以 1024 像素保存，而原稿没有设定尺寸（Designer 默认 256 像素）。"
     },
     "alt:substance-3d-designer:compat.evidence": {
       "h": "681317bd2c7b",
       "t": "Adobe 关于 SBSAR 文件"
     },
     "alt:substance-3d-designer:compat.table.takeaway": {
-      "h": "130a4d9cedab",
-      "t": "**先将一个副本带到新应用中再带回来**，然后再迁移素材库。"
+      "h": "26ab3c2b2e6f",
+      "t": "**12 个 Designer 项目中只有 4 个从 MaterialCraft 返回时看起来正确。** 五个丢失了编辑和节点连接，Material Maker 则无法打开 SBS 文件。"
     },
     "alt:substance-3d-designer:compat.table.col[0]": {
       "h": "d10f2545fa08",
@@ -349,8 +349,8 @@
       "t": "MaterialCraft 有大多数日常所需的工具和一个大型资源库。**Designer 的 SBSAR 文件可以将滑块设置带到其他应用中。**Material Maker 也有大多数制作工具，但它列出的项目类型中没有 SBS。"
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "12b67fef1e2c",
-      "t": "**如果其他人会通过 SBSAR 文件在 Painter 中调整你的材质，或者你依赖 Designer 的素材库，就继续用 Substance 3D Designer。**\n\n**如果你为游戏制作材质**（Unity、Unreal 或 Godot）且没有要带过来的 Designer 项目，可以看看 Material Maker。刚开始请勤存盘：我们工作时它崩溃过一次，不过重新打开项目就能恢复。\n\n**如果你想用与 Designer 类似的布局搭建材质，且只需要成品图片，可以试试 MaterialCraft。**"
+      "h": "58fb405db16d",
+      "t": "**如果其他人通过 SBSAR 文件在 Painter 中调整你的材质**，或者你依赖 Designer 的素材库，请继续使用 Substance 3D Designer。\n\n**如果你为游戏制作材质**（Unity、Unreal 或 Godot），且没有 Designer 项目需要迁移，可以看看 Material Maker。它曾崩溃一次，第二次重试才正常工作。\n\n**如果你想在类似 Designer 的界面布局中制作材质**，且只需要最终图片，可以试试 MaterialCraft。"
     },
     "cmp:substance-3d-designer:method": {
       "h": "55ccc6622471",
@@ -365,8 +365,8 @@
       "t": "三款都在工作时把材质显示在模型上。在 Linux 上重新打开一个 Material Maker 项目时，模型变粉了，平图还对。我们不知道为什么。"
     },
     "cmp:substance-3d-designer:row:sbs-projects.note": {
-      "h": "5c04a88dd4c3",
-      "t": "请在副本上工作并保留原件。12个 Designer 项目全部在 MaterialCraft 中打开，7个带着编辑完好返回 Designer，4个与原版外观一致。MaterialCraft 的厂商不保证每一项修改都能返回。SBS 不是 Material Maker 所列的项目类型之一。"
+      "h": "0fb8a6b9cf73",
+      "t": "全部 12 个 Designer 项目都能在 MaterialCraft 中打开，7 个回到 Designer 时编辑完好，4 个与原稿外观一致（五个丢失了编辑和节点连接）。MaterialCraft 开发方并不保证每一处修改都能传回。SBS 不是 Material Maker 列出的项目类型之一。"
     },
     "cmp:substance-3d-designer:row:ready-made-blocks.note": {
       "h": "eea2da0ace02",

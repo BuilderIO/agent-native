@@ -45,12 +45,12 @@
       "t": "Funktionen"
     },
     "rev:compositor:tradeoff": {
-      "h": "27d77016764d",
-      "t": "**Behalten Sie das Originalprojekt für spätere Änderungen.** In Compositor können Sie Text, Ebenen, Masken und Farbanpassungen bearbeiten. Eine Photoshop-Kopie wandelt Text jedoch in Pixel um und übernimmt keine Einstellungsebenen wie „Kurven“."
+      "h": "7219ca0633f1",
+      "t": "**Das Projekt behält mehr bearbeitbare Ebenen als die PSD.** Mit Compositor kannst du Text, Ebenen, Masken und Farbanpassungen bearbeiten, aber eine Photoshop-Kopie wandelt Text in Pixel um und entfernt Anpassungsebenen wie Kurven."
     },
     "rev:compositor:takeaway": {
-      "h": "1ccac4b0730f",
-      "t": "**Wählen Sie Compositor, um eigene Grafiken auf dem Mac zu erstellen**, wenn Sie einen Mac mit Apple-Chip und macOS 26 oder neuer haben. Verwenden Sie dasselbe .comp-Projekt für jedes Podcast-Cover oder Tourposter erneut und exportieren Sie jeweils eine neue PNG-Datei.\n\n**Prüfen Sie jede Kunden-PSD, bevor Sie sie zurückschicken.** Beim PSD-Export wandelt Compositor Text in Pixel um, lässt Einstellungsebenen weg und reduziert Smart Objects auf eine Ebene. Beim Import können sich Farben oder Schriftzüge verändern.\n\n**Bleiben Sie bei Photoshop, wenn Sie PSDs mit Ebenen austauschen** oder auf Aktionen, UXP-Panels oder einen älteren Mac angewiesen sind. Wenn Sie einen Editor für Windows, Linux oder den Browser brauchen, probieren Sie PhotoCraft aus."
+      "h": "7e782bdd8bb4",
+      "t": "**Wähle Compositor, um deine eigenen Mac-Grafiken zu erstellen,** wenn du Apple Silicon und macOS 26 oder neuer hast. Verwende dasselbe .comp-Projekt für jedes Podcast-Cover oder Tourplakat und exportiere ein frisches PNG.\n\n**Bei Kunden können bearbeitbare Ebenen verloren gehen.** Compositor wandelt Text beim PSD-Export in Pixel um, entfernt Anpassungsebenen und reduziert Smart Objects auf eine Ebene, und Farben oder Beschriftungen können sich beim Import verschieben.\n\n**Behalte Photoshop, wenn du mit Ebenen-PSD-Dateien handelst** oder auf Aktionen, UXP-Panels oder einen älteren Mac angewiesen bist. Wenn du Windows, Linux oder einen Browser-Editor brauchst, probiere PhotoCraft."
     },
     "rev:compositor:desc": {
       "h": "4d008dba801d",
@@ -73,12 +73,12 @@
       "t": "**Der Hintergrund wurde stärker entfernt als bei PhotoCraft.** Photoshop ließ mehr von den feinen Federchen der Eule stehen."
     },
     "rev:compositor:v.bad[0]": {
-      "h": "a8958bdf870b",
-      "t": "**Prüfen Sie neben der Zeichenfläche auch das exportierte Bild.** Grüne Schatten wurden gelb, und ein Stadtname verlor an beiden Stellen seinen letzten Buchstaben."
+      "h": "3cae72f0a8bf",
+      "t": "**Farben können sich verschieben und Buchstaben können verschwinden.** Grüne Schatten wurden in unserem Hubble-Foto gelb, und ein Stadtname verlor seinen letzten Buchstaben, sowohl auf dem Bildschirm als auch im exportierten Bild."
     },
     "rev:compositor:v.bad[1]": {
-      "h": "7bfa3e358531",
-      "t": "**Behalten Sie Ihr Projekt für spätere Änderungen.** Als wir unser Poster wieder als PSD verschickten, wurde der Text in Pixel umgewandelt. Ein wiederholtes Logo in einem Smart Object muss außerdem von Hand ersetzt werden."
+      "h": "d13ab6d0535e",
+      "t": "**Eine PSD kann bearbeitbaren Text verlieren.** Wenn wir unser Poster als PSD zurückschickten, wurde Text zu Pixeln, und ein wiederholtes Logo in einem Smart Object muss von Hand ersetzt werden."
     },
     "rev:compositor:v.bad[2]": {
       "h": "d5f911130579",
@@ -101,8 +101,8 @@
       "t": "Compositor mit der Sonne, die hinter der Riviera-Küste nach links verschoben wurde"
     },
     "rev:compositor:perf": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit**, die PhotoCraft auf demselben Mac brauchte. Beim Öffnen und Speichern einer mehrlagigen PSD betrug der Unterschied in beide Richtungen weniger als eine halbe Sekunde."
+      "h": "562314cf48bf",
+      "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit,** die PhotoCraft auf demselben Mac brauchte. Compositor öffnete und speicherte eine Ebenen-PSD außerdem schneller, um weniger als eine halbe Sekunde pro Aufgabe."
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
@@ -133,8 +133,8 @@
       "t": "Dateien mit Photoshop teilen"
     },
     "rev:compositor:compat.body": {
-      "h": "f4cf095d9264",
-      "t": "**Prüfen Sie Farben und Text auch dann, wenn keine Warnung erscheint.** Compositor wies auf die meisten Importprobleme hin, aber eine Datei mit Beschnitt- und Mischmodi änderte sich ohne Warnung.\n\nWenn Ihre Kunden nur das fertige Design brauchen, senden Sie eine PNG-Datei."
+      "h": "9b3208c0a55e",
+      "t": "**Ein Import kann sich ohne Warnung verändern.** Compositor listete die meisten Probleme auf, warnte aber nicht, wenn sich eine Datei veränderte, die Freistellung und Mischmodi kombinierte."
     },
     "rev:compositor:compat.evidence": {
       "h": "c7db2f782044",
@@ -145,8 +145,8 @@
       "t": "Was Sie mitnehmen"
     },
     "rev:compositor:compat.table.takeaway": {
-      "h": "43af229d7ceb",
-      "t": "Behalten Sie für Änderungen ein Compositor-Projekt im Originalformat, schicken Sie fertige Grafiken als PNG und prüfen Sie jede PSD, die Sie importieren oder zurück an Photoshop schicken."
+      "h": "edc759a9b4ab",
+      "t": "**Eine PSD kann richtig aussehen und trotzdem bearbeitbare Ebenen verlieren.** Compostors eigenes Projektformat hält Text bearbeitbar."
     },
     "rev:compositor:compat.table.caption": {
       "h": "0a0bf2aa3b9c",
@@ -165,16 +165,16 @@
       "t": "10 von 19 bestanden"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "1bc9faf5a370",
-      "t": "**Prüfen Sie Textur und Schattierung**, bevor Sie ein Design zurück nach Photoshop schicken. Sieben Vorlagen verloren Textur oder Schattierung und zwei änderten die Farbe."
+      "h": "5cc0634f7def",
+      "t": "**Sieben Vorlagen verloren Textur oder Schattierung** und zwei änderten ihre Farbe. Zehn von 19 behielten ihr Aussehen und unsere Bearbeitung in beiden Apps."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
       "t": "10 von 22 sahen richtig aus"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
-      "h": "734af7edea46",
-      "t": "**Prüfen Sie zuerst die Farbanpassungen.** Compositor übersprang die Ebenen „Helligkeit/Kontrast“, „Belichtung“, „Umkehren“ und „Schwellenwert“. Bei „Kurven“ war kein sichtbarer Unterschied zu erkennen."
+      "h": "d2be943d7419",
+      "t": "**Manche Anpassungen hatten keine Wirkung.** Compositor übersprang Ebenen für Helligkeit/Kontrast, Belichtung, Invertieren und Schwellenwert, und Kurven machten keinen sichtbaren Unterschied."
     },
     "rev:compositor:compat.table.row[2].c[0]": {
       "h": "d3405af2f065",
@@ -197,8 +197,8 @@
       "t": "Alle 10 getesteten Dateien abgelehnt"
     },
     "rev:compositor:compat.table.row[4].c[1]": {
-      "h": "99037ace405a",
-      "t": "**Exportieren Sie zuerst ein PNG oder PSD** aus Pixelmator Pro. Compositor unterstützt keine PXD-Dateien."
+      "h": "a9997fbb5ce1",
+      "t": "**Compositor kann keine PXD-Dateien öffnen.** Pixelmator Pro kann stattdessen ein PNG oder eine PSD exportieren."
     },
     "rev:compositor:story:daily-editing.heading": {
       "h": "28dffc89b9c5",
@@ -221,8 +221,8 @@
       "t": "Wie sauber sind die Freisteller?"
     },
     "rev:compositor:story:cutouts.b[0].t[0]": {
-      "h": "b2b92bb959e6",
-      "t": "**Prüfen Sie die Kanten, bevor Sie einen Freisteller drucken.** Compositor entfernte fast den gesamten Hintergrund, ließ aber eine Stelle zwischen den Ohrfedern der Eule stehen und erzeugte einen gezackten Rand um das Gesicht."
+      "h": "19296a05b1a4",
+      "t": "**Unser Freistellungsergebnis hatte raue Kanten.** Compositor entfernte fast den gesamten Hintergrund, ließ aber einen Fleck zwischen den Ohrenfedern der Eule und einen gezackten Rand um das Gesicht stehen."
     },
     "rev:compositor:story:cutouts.b[1].t[0]": {
       "h": "2f1edff9af18",
@@ -437,20 +437,20 @@
       "t": "Bleiben die Photoshop-Farben beim Wechsel erhalten?"
     },
     "rev:compositor:st:color-adjustments.body": {
-      "h": "5a69e83ae9b2",
-      "t": "**Schließen Sie die Farbbearbeitung dort ab, wo Sie angefangen haben.** Alle 12 Ebenen unseres Nebelfotos wurden importiert, aber grüne Schatten wurden senfgelb und im Export fehlte das Blau.\n\nCompositor warnte uns, dass Anpassungen anders aussehen könnten. Für Layoutarbeiten sollten Sie eine abgeflachte Kopie importieren, sobald die Farben stimmen."
+      "h": "bef1be746956",
+      "t": "**Alle 12 Ebenen überlebten, aber die Farben änderten sich.** In unserem Nebelfoto wurden grüne Schatten senfgelb und der Export enthielt kein Blau.\n\nCompositor warnte uns, dass Anpassungen anders aussehen könnten."
     },
     "rev:compositor:st:template-test.heading": {
       "h": "a8665f6b4955",
       "t": "Wird Ihre Schrift vollständig angezeigt?"
     },
     "rev:compositor:st:template-test.result": {
-      "h": "68f727507c79",
-      "t": "**Prüfen Sie vor der Veröffentlichung den letzten Buchstaben jeder Zeile.** Compositor zeigte NICE als NIC und LYON als LYO an, sowohl auf dem Bildschirm als auch im Export, obwohl die Schrift installiert war.\n\nPhotoshop und PhotoCraft zeigten beide Wörter vollständig an. Probieren Sie bei Postern mit viel Text zuerst PhotoCraft aus."
+      "h": "bfedb0dcad0f",
+      "t": "**Unsere Stadtnamen verloren ihren letzten Buchstaben.** Compositor zeigte NICE als NIC und LYON als LYO auf dem Bildschirm und im Export, selbst mit installierter Schrift.\n\nPhotoshop und PhotoCraft zeigten beide Wörter vollständig."
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "17d840f49763",
-      "t": "Lassen Sie extra Platz für die Beschriftung. Das Erweitern unseres Textfelds stellte den letzten Buchstaben wieder her, aber wir mussten das Wort erneut zentrieren."
+      "h": "3fe96e08a4bf",
+      "t": "Das Erweitern unserer Textbox stellte den letzten Buchstaben wieder her, aber wir mussten das Wort erneut zentrieren."
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",

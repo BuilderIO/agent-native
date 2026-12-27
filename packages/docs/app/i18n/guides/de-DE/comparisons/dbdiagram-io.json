@@ -33,8 +33,8 @@
       "t": "**Export erfordert möglicherweise ein Konto.** Ein Nutzer berichtete, sich anmelden zu müssen, um ein Diagramm zu exportieren."
     },
     "alt:dbdiagram-io:orig.rev.bad[1]": {
-      "h": "3a7789497259",
-      "t": "**Prüfen Sie das Layout vor einer Präsentation.** Ein Nutzer berichtete, dbdiagram.io habe manchmal seine Tabellen verschoben."
+      "h": "2923c9ce3938",
+      "t": "**Ein Nutzer meldete, dbdiagram.io habe seine Tabellen während einer Präsentation verschoben.**"
     },
     "alt:dbdiagram-io:orig.rev.bad[2]": {
       "h": "644da45445e1",
@@ -321,16 +321,16 @@
       "t": "Können Sie ein Diagramm in drawDB oder ChartDB bearbeiten und es zurück zu dbdiagram.io mitnehmen?"
     },
     "alt:dbdiagram-io:compat.body": {
-      "h": "d32cc3ba4c7f",
-      "t": "**Prüfen Sie Spalten-Standardwerte und Indizes nach dem Verschieben einer DBML-Datei.** In drawDB kann ein Standardwert für leeren String verschwinden, während ein Text-Standardwert überlebt. Sein DBML-Export enthält Tabellen- und Spaltennotizen, lässt aber Bereiche und Klebenotizen aus."
+      "h": "abfadd5e4f0b",
+      "t": "**Spaltendefaults und Indizes können beim Verschieben einer DBML-Datei brechen.** In drawDB kann ein Default mit leerem String verschwinden, während ein Text-Default überlebt, und das Umbenennen einer Spalte ließ in zwei unserer Exporte einen Index auf den alten Spaltennamen zeigen. Sein DBML-Export enthält Tabellen- und Spaltennotizen, lässt aber Bereiche und Haftnotizen aus."
     },
     "alt:dbdiagram-io:compat.evidence": {
       "h": "18d162c64365",
       "t": "So prüfen wir Dateikompatibilität"
     },
     "alt:dbdiagram-io:compat.table.takeaway": {
-      "h": "86153e871dae",
-      "t": "Behalten Sie Ihr ursprüngliches DBML. Wir haben drawDB anhand der Roundtrip-Bearbeitung und ChartDB nur anhand des Öffnens von Dateien benotet, sodass die Noten Unterschiedliches messen."
+      "h": "2282060a6ef7",
+      "t": "Die Noten messen Verschiedenes: drawDB bei der Hin- und Rückübertragung, ChartDB nur beim Öffnen von Dateien. Behalten Sie Ihre originale DBML-Datei neben jeder Kopie, die Sie verschieben."
     },
     "alt:dbdiagram-io:compat.table.col[0]": {
       "h": "8c11916bc824",
@@ -377,8 +377,8 @@
       "t": "1 von 20 vollständig"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[2]": {
-      "h": "9f3854113b19",
-      "t": "Viele Entwürfe lassen sich möglicherweise nicht öffnen, und leere Text-Standardwerte können verloren gehen. Verknüpfungen zwischen Tabellen blieben ungeprüft, weil keine der geöffneten Kopien welche hatte."
+      "h": "bbec8a849ab8",
+      "t": "Viele Designs öffnen sich möglicherweise nicht, und leere Text-Defaults können verloren gehen. Verknüpfungen zwischen Tabellen blieben ungeprüft, weil keine der geöffneten Kopien welche hatte, und wir öffneten Kopien nur in ChartDB erneut, nicht in dbdiagram.io."
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",
@@ -425,8 +425,8 @@
       "t": "**Mit beiden kostenlosen Editoren können Sie Tabellen gruppieren.** Bei dbdiagram.io sind Gruppen nur im kostenpflichtigen Tarif verfügbar. Für ein kleines Team, das gemeinsam bearbeitet, kann es aber günstiger sein."
     },
     "cmp:dbdiagram-io:takeaway": {
-      "h": "c5b9de5bc027",
-      "t": "Wechseln Sie zu drawDB, wenn Sie Datenbanken allein durch Eingabe von DBML entwerfen, SQL ohne Anmeldung möchten oder Eingabe und Klicken kombinieren wollen. Das Diagramm wird während der Eingabe neu gezeichnet. **Bewahren Sie Ihr ursprüngliches DBML auf, bis Sie die Schlüssel und Beziehungen in Ihrer Kopie geprüft haben.** Nach einer Umbenennung ging in drawDB bei den meisten unserer Diagramme etwas verloren.\n\nWechseln Sie zu ChartDB, wenn Sie mit SQL-Dateien oder einer Live-Datenbank beginnen und am Ende wieder SQL möchten. Das Programm importiert SQL-Dateien, DBML und das Ergebnis einer einzelnen Abfrage in Ihrer Datenbank und gibt SQL ohne Konto aus. Einige unserer DBML-Entwürfe ließen sich gar nicht öffnen. Tabellen, Bereiche und Notizen können Sie mit der Maus hinzufügen.\n\nBleiben Sie bei dbdiagram.io, wenn Sie Diagramme mit einigen Kollegen bearbeiten, DBML-Dateien in VS Code aufbewahren oder Dokumentation aus demselben Text veröffentlichen. Für eine kleine Gruppe kann dort ein kostenpflichtiges Konto günstiger sein als ein drawDB-Zugang für alle.\n\nNoch unsicher? Importieren Sie ein echtes Diagramm in drawDB oder ChartDB. Sie brauchen für keines der beiden ein Konto, um es auszuprobieren."
+      "h": "a19a2eaa4c5a",
+      "t": "Wechseln Sie zu drawDB, wenn Sie Datenbanken allein entwerfen, indem Sie DBML tippen, SQL ohne Anmeldung wollen oder Tippen mit Klicken mischen. Es zeichnet neu, während Sie tippen. **Die meisten unserer Diagramme verloren nach einer Umbenennung etwas, bewahren Sie also Ihre originale DBML-Datei neben der Kopie.**\n\nWechseln Sie zu ChartDB, wenn Sie von SQL-Dateien oder einer Live-Datenbank ausgehen und am Ende SQL zurückhaben wollen. Es importiert SQL-Dateien, DBML und das Ergebnis einer Abfrage in Ihrer Datenbank und schreibt SQL ohne Konto zurück. Einige unserer DBML-Designs öffneten sich gar nicht. Tabellen, Bereiche und Notizen können Sie mit der Maus hinzufügen.\n\nBleiben Sie bei dbdiagram.io, wenn Sie mit wenigen Kollegen an Diagrammen arbeiten, DBML-Dateien in VS Code halten oder Dokumentation aus demselben Text veröffentlichen. Für eine kleine Gruppe kann ein bezahltes Konto dort weniger kosten als ein drawDB-Platz für alle.\n\nUnsicher? Bringen Sie ein echtes Diagramm zu drawDB oder ChartDB. Für beide brauchen Sie kein Konto, um es herauszufinden."
     },
     "cmp:dbdiagram-io:method": {
       "h": "335cd2831984",
@@ -617,8 +617,8 @@
       "t": "Kann drawDB mein dbdiagram.io-Diagramm öffnen?"
     },
     "cmp:dbdiagram-io:qa[1][1]": {
-      "h": "e807b8a221d1",
-      "t": "**Behalten Sie Ihr ursprüngliches DBML.** Nach einer Umbenennung in drawDB ließen sich manche Kopien nicht mehr öffnen, und bei einer weiteren gingen Schlüsseldefinitionen verloren. Prüfen Sie Schlüssel und Standardwerte der Spalten, bevor Sie wechseln."
+      "h": "6410b5ce3a04",
+      "t": "**Eine Umbenennung in drawDB kann das erneute Öffnen brechen und Schlüssel verlieren.** Einige Kopien ließen sich nicht wieder öffnen und eine andere verlor Schlüsseldefinitionen; bewahren Sie Ihre originale DBML-Datei neben der Kopie auf, die Sie verschieben."
     },
     "cmp:dbdiagram-io:qa[1][2]": {
       "h": "28617e55a868",

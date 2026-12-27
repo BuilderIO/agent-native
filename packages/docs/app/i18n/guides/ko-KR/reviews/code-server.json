@@ -41,8 +41,8 @@
       "t": "**매일 사용하는 확장 프로그램부터 확인하세요.** 컨테이너에서 작업한다면 직접 설정하고 컨테이너 안에서 code-server를 실행해야 합니다.\n\nOpen VSX에는 Microsoft의 Dev Containers 확장 프로그램이 없었습니다. 가끔 브라우저에서 편집하려는 경우라면 Microsoft의 무료 웹 편집기를 사용하면 됩니다. Open VSX에는 Pylance와 Live Share를 비롯해 인기 있는 Microsoft 확장 프로그램이 일부 없으니, 먼저 필요한 확장 프로그램이 있는지 확인하세요."
     },
     "rev:code-server:takeaway": {
-      "h": "58f7551f94c4",
-      "t": "**Agent-Native 안에서 편집기를 맞춤 설정하고 싶다면 VS Code (OSS)를 사용해 보세요.** 먼저 Open VSX에서 가장 많이 사용하는 확장 프로그램 5개를 확인하세요.\n\n**Pylance나 Microsoft의 C# 또는 C++ 도구를 사용한다면 VS Code를 계속 사용하세요.** 노트북과 태블릿에서 같은 프로젝트를 사용하려면 직접 code-server를 호스팅할 수 있습니다."
+      "h": "abbc278da70d",
+      "t": "**Agent-Native 안에서 편집기를 맞춤 설정하고 싶다면 VS Code (OSS)를 사용해 보세요.**\n\n**Pylance나 Microsoft의 C# 또는 C++ 도구에 의존한다면 VS Code를 유지하세요.** 노트북과 태블릿에서 하나의 프로젝트를 사용하려면 code-server를 직접 호스팅할 수 있습니다."
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -165,8 +165,8 @@
       "t": "50개 중 36개 등록"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "a8aaef35b207",
-      "t": "**가장 많이 설치된 VS Code 확장 기능 50개 중 36개만 Open VSX에 나열돼 있습니다.** Pylance, Live Share, Remote SSH, Dev Containers, Microsoft C#/C++가 없으므로, 전환하기 전에 거기서 본인 확장 기능을 확인하세요."
+      "h": "3c743a9b032a",
+      "t": "Open VSX에는 확인한 가장 많이 설치된 VS Code 확장 50개 중 36개가 있었습니다(GitLens, Prettier, ESLint 포함). **Pylance, Live Share, Remote SSH, Dev Containers, Microsoft C#/C++는 없었습니다.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",

@@ -5,8 +5,8 @@
       "t": "Geben Sie „call the framer every other Tuesday“ ein, und Todoist macht daraus eine wiederkehrende Aufgabe. Kann Super Productivity Ihnen helfen, **diesen Anruf in einen vollen Tag einzuplanen**, oder möchten Sie das Projekt lieber mit jemandem in Vikunja teilen?"
     },
     "alt:todoist:overview": {
-      "h": "02b29441f725",
-      "t": "Super Productivity bietet einen Timer und einen Tagesplan. Deine Aufgaben bleiben auf deinen eigenen Geräten. Mit Vikunja kannst du Projekte mit anderen teilen.\n\nBeide Apps bieten einen Todoist-Importer. Wir haben den Import jedoch nicht mit einem echten Konto getestet. Prüfe nach dem Import die Datumsangaben, Wiederholungen und Labels."
+      "h": "97bf149e0019",
+      "t": "Super Productivity fügt einen Timer und einen Plan für jeden Tag hinzu und behält Ihre Aufgaben auf Ihren eigenen Geräten. Vikunja unterstützt gemeinsam genutzte Projekte mit anderen Personen.\n\nBeide bieten Todoist-Importeure an, aber wir haben kein echtes Konto verschoben, und unsere kleine Vikunja-CSV-Prüfung ließ ein wiederkehrendes Datum ohne Warnung fallen."
     },
     "alt:todoist:orig.intro": {
       "h": "4f0866e2d21c",
@@ -317,16 +317,16 @@
       "t": "Kann ich meine Todoist-Projekte und Aufgaben mitbringen?"
     },
     "alt:todoist:compat.body": {
-      "h": "8eceeada0311",
-      "t": "**Verschieben Sie zuerst ein Projekt und vergleichen Sie es mit dem Original.** Keine der beiden Apps wurde mit einem echten Todoist-Konto getestet.\n\nEin CSV-Import in Vikunja kann sowohl das Datum als auch die Wiederholung aus einer Aufgabe mit Fälligkeit „every Friday“ ohne Warnung fallen lassen."
+      "h": "726027aa0bb1",
+      "t": "**Keine der beiden Apps wurde mit einem echten Todoist-Konto getestet.**\n\nIn unserer CSV-Prüfung mit zwei Zeilen ließ Vikunja sowohl das Datum als auch die Wiederholung aus einer Aufgabe mit Fälligkeit „every Friday“ ohne Warnung fallen."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
       "t": "Vikunjas Anleitung zum Importieren und Exportieren"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "a04759c91e44",
-      "t": "Importieren Sie die Liste und **prüfen Sie Termine, Wiederholungen und Labels, bevor Sie sich darauf verlassen**."
+      "h": "dc0dde452321",
+      "t": "**Keiner der beiden Importeure wurde mit einem echten Todoist-Konto getestet**, und ein Vikunja-CSV-Import kann wiederkehrende Daten ohne Warnung fallen lassen."
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",

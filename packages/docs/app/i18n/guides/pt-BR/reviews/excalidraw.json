@@ -73,8 +73,8 @@
       "t": "**Continue de onde parou.** Uma caixa movida e as setas conectadas a ela permaneceram no lugar após recarregar a página."
     },
     "rev:excalidraw:v.bad[0]": {
-      "h": "78159516ed22",
-      "t": "**Salve um arquivo antes de começar outro quadro.** O Excalidraw gratuito mantém um desenho no navegador, e limpar os dados do navegador pode apagá-lo. O Excalidraw oferece pastas online no Plus."
+      "h": "762f7a76d504",
+      "t": "**O Excalidraw gratuito mantém apenas um desenho no navegador.** Limpar os dados do navegador pode apagá-lo, e pastas online exigem o Plus."
     },
     "rev:excalidraw:v.bad[1]": {
       "h": "98212befda3b",
@@ -161,8 +161,8 @@
       "t": "O texto de origem não foi atualizado"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "c28fb3c4f53d",
-      "t": "**Mantenha o texto Mermaid atualizado separadamente.** Editar um diagrama convertido na tela não atualiza o texto-fonte Mermaid original."
+      "h": "6df8382c1420",
+      "t": "**Mantenha o texto Mermaid atualizado separadamente.** Editar um diagrama convertido não atualiza o texto Mermaid original (na nossa verificação com a biblioteca de conversão do Excalidraw, alterar um rótulo deixou o texto-fonte inalterado)."
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -197,8 +197,8 @@
       "t": "Para uma apresentação, você pode finalizar o diagrama na tela. Para um diagrama que fica em um documento, mantenha o texto Mermaid como cópia principal."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "7c4e2ffcc405",
-      "t": "Se você mudar o plano, atualize aquele texto e converta de novo, porque edições na tela não voltam para a fonte Mermaid."
+      "h": "a5328cdc6c9a",
+      "t": "Se você mudar o plano, atualize esse texto e converta-o novamente, porque edições no canvas não voltam para a fonte Mermaid (alterar um rótulo na biblioteca de conversão do Excalidraw deixou o nosso inalterado)."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -257,8 +257,8 @@
       "t": "Onde guardar uma coleção de desenhos?"
     },
     "rev:excalidraw:story:many-drawings.b[0].t[0]": {
-      "h": "26e6e85131f8",
-      "t": "**O plano gratuito do Miro mantém três quadros editáveis, facilitando voltar a eles toda semana.** O Excalidraw gratuito lembra um desenho no navegador; então, salve um arquivo para cada projeto ou use o Plus para ter pastas online."
+      "h": "28e6a815f064",
+      "t": "**O plano gratuito do Miro mantém três quadros editáveis, o que facilita revisá-los a cada semana.** O Excalidraw gratuito lembra apenas um desenho no navegador, enquanto o Plus adiciona pastas online."
     },
     "rev:excalidraw:story:many-drawings.credit[0]": {
       "h": "949b2bad4e06",
@@ -309,8 +309,8 @@
       "t": "Posso perder meu trabalho no Excalidraw?"
     },
     "rev:excalidraw:qa[2][1]": {
-      "h": "dd10a51d5475",
-      "t": "**Sim, se você depender apenas do navegador.** Limpar os dados do navegador pode apagar o desenho que ele estava guardando. Salve um arquivo quando terminar algo importante para você."
+      "h": "db5c3c0ea83a",
+      "t": "**Sim, se você depende apenas do navegador.** Limpar os dados do navegador pode apagar o único desenho que ele mantém."
     },
     "rev:excalidraw:qa[2][2]": {
       "h": "9097373b4ebc",
@@ -333,8 +333,8 @@
       "t": "O Excalidraw funciona sem internet?"
     },
     "rev:excalidraw:qa[4][1]": {
-      "h": "6a2c2e829bc2",
-      "t": "**O Excalidraw lista suporte offline para seu app web**, embora não tenhamos testado recarregar offline. Salve um arquivo local se você vai trabalhar sem conexão."
+      "h": "6153e1e226b3",
+      "t": "**O Excalidraw lista suporte offline para seu app web.** Nosso desenho sobreviveu a um recarregamento enquanto estava online, embora não tenhamos testado recarregar offline."
     },
     "rev:excalidraw:qa[4][2]": {
       "h": "b263ba30e2c9",

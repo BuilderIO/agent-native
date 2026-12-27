@@ -69,8 +69,8 @@
       "t": "TinyPNG 会让我的图片看起来更差吗？"
     },
     "alt:tinypng:orig.rev.qa[1].a": {
-      "h": "95bdbe5395d5",
-      "t": "**保留原图，并检查锐利边缘和高对比区域。** TinyPNG 称画质变化几乎看不出来，但丢失的细节无法恢复。"
+      "h": "b70415a58dc1",
+      "t": "**压缩是有损的，丢失的细节不会回来。** TinyPNG 声称这种变化几乎看不出来，不过锐利的边缘和强烈的对比可能会柔化。"
     },
     "alt:tinypng:orig.rev.qa[1].sources[0]": {
       "h": "fa012ca06731",
@@ -117,8 +117,8 @@
       "t": "**照片不会离开您的设备。** 所有处理都在浏览器本地完成，无需账号；加载后可离线使用，也能直接打开 iPhone 的 HEIC 文件。"
     },
     "alt:tinypng:app:mazanoke.rev.good[2]": {
-      "h": "9f505f3965e4",
-      "t": "**照片变小了，但有些图标变大了。** 下载前请对比列表中的文件大小。"
+      "h": "b5d439735b13",
+      "t": "**照片变小了，不过小型索引 PNG 图标变大了。** MAZANOKE 在列表中每个文件旁都会显示新旧大小。"
     },
     "alt:tinypng:app:mazanoke.rev.bad[0]": {
       "h": "606c401c0844",
@@ -141,8 +141,8 @@
       "t": "图片在 MAZANOKE 中能缩小多少？"
     },
     "alt:tinypng:app:mazanoke.rev.qa[0].a": {
-      "h": "a4b6bca7a63c",
-      "t": "**照片在 80% 画质下体积变小了，小尺寸 PNG 图标却变大了。** 替换原图前，请逐个检查图标。"
+      "h": "f82ef2294c0b",
+      "t": "**我们的照片在 80% 质量下变小了，但小型索引 PNG 图标却比原文件更大。** MAZANOKE 会在每个文件的下载按钮旁显示新大小和变化百分比。"
     },
     "alt:tinypng:app:mazanoke.rev.qa[0].sources[0]": {
       "h": "d91bb6d2b3f5",
@@ -329,12 +329,12 @@
       "t": "HEIC 为何取决于你的浏览器"
     },
     "alt:tinypng:compat.table.takeaway": {
-      "h": "8030106c3da8",
-      "t": "无论如何，logo 都要**保留原始 SVG**。"
+      "h": "671976e17cc9",
+      "t": "**两款应用都不会把 SVG 保存回可缩放的矢量图。** 两者都会把 SVG 标志变成像素图像。"
     },
     "alt:tinypng:compat.table.caption": {
-      "h": "692e27c6129e",
-      "t": "Squoosh 是否支持 HEIC 取决于你的浏览器。在 MAZANOKE 的默认设置下，照片变小了，小的索引 PNG 图标却变大了，所以替换原件前请检查文件大小。"
+      "h": "6dfe6947a26d",
+      "t": "Squoosh 的 HEIC 支持取决于你的浏览器。按 MAZANOKE 的默认设置，我们的照片变小了，但小型索引 PNG 图标比原文件更大。"
     },
     "alt:tinypng:compat.table.col[0]": {
       "h": "bb9738102ce4",
@@ -421,8 +421,8 @@
       "t": "TinyPNG 和 Squoosh 无需设置即可完成这项操作。MAZANOKE 也能压缩 JPG，还能把其他图片转换为 JPG。"
     },
     "cmp:tinypng:row:shrink-pngs-and-keep-the-transparent-background.note": {
-      "h": "33e188978a72",
-      "t": "TinyPNG 会自动减少颜色数量。在 Squoosh 中，开启 Reduce palette 可达到同样效果；关闭后则会保留所有颜色。MAZANOKE 的 PNG 选项会保留透明度并减少颜色数量。请按原尺寸检查边缘柔和的部分。"
+      "h": "0e61a431d134",
+      "t": "TinyPNG 会为你减少颜色数量。在 Squoosh 中，打开 Reduce palette 可做到同样效果，或者关掉它以保留所有颜色。MAZANOKE 的 PNG 选项在减少颜色数量的同时保留透明度，这可能会影响柔和边缘。"
     },
     "cmp:tinypng:row:choose-the-quality-and-watch-it-change.note": {
       "h": "b093cf1f81ec",

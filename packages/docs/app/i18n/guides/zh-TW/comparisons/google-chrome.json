@@ -21,8 +21,8 @@
       "t": "**原版 uBlock Origin 已無法在其中執行。**Chrome 只會自行移除最具侵入性的廣告，其他的就需要較新型、較受限制的封鎖工具。"
     },
     "alt:google-chrome:orig.slides[0].alt": {
-      "h": "e9cbf3c155aa",
-      "t": "Google Chrome 上方有五個分頁，其中三個是藍色的「Winter trip」分頁群組，顯示一篇虛構的 Larkhollow Journal 文章，配有海岸燈塔照片"
+      "h": "2957cef5e71a",
+      "t": "Google Chrome 並排顯示兩個 NASA 頁面，Zambezi River Delta 緊鄰 Lena Delta 的空拍照"
     },
     "alt:google-chrome:orig.rev.intro": {
       "h": "8faca5ee22f0",
@@ -141,20 +141,16 @@
       "t": "**Brave 有自己的同步功能。**如果你想讓分頁出現在手機上，你的手機也需要安裝 Brave。還有一人回報，看到更多「你是人類嗎」的驗證。"
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
+      "h": "24924880501c",
+      "t": "Brave 在本機 Larkhollow Journal 頁面上方開啟 Shields 面板，顯示 Shields 已啟用，且封鎖了 0 個追蹤器、廣告等項目"
+    },
+    "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
       "t": "Brave 左側邊欄有五個分頁，向下排列，顯示一本虛構雜誌 Larkhollow Journal，配有湖泊、山峰和海岸燈塔照片"
     },
-    "alt:google-chrome:app:brave.slides[1].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中一頁虛構的 Harbor 野餐筆記。頁面向下捲過彩色卡片，停住，再捲回最上方。"
-    },
-    "alt:google-chrome:app:brave.slides[1].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中一頁虛構的 Harbor 野餐筆記。頁面向下捲過彩色卡片，停住，再捲回最上方。"
-    },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "24924880501c",
-      "t": "Brave 在本機 Larkhollow Journal 頁面上方開啟 Shields 面板，顯示 Shields 已啟用，且封鎖了 0 個追蹤器、廣告等項目"
+      "h": "77c9ffa1c576",
+      "t": "Brave 中一頁虛構的 Harbor 野餐筆記。頁面向下捲過彩色卡片，停住，再捲回最上方。"
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -185,8 +181,8 @@
       "t": "**有些網站會要求額外驗證。**有一人說，他以往毫無問題造訪的網站，開始要求他證明自己是人類。"
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "988d5ed2e1a5",
-      "t": "**切換前請先確認已儲存的密碼。**在你能從 Brave 登入所需網站之前，請保留 Chrome。"
+      "h": "9cac81773b86",
+      "t": "**已儲存的密碼無法從 Chrome 移到 Brave。** 請保留 Chrome，直到你能在 Brave 中登入需要的網站為止。"
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",
@@ -273,8 +269,8 @@
       "t": "**每個專案都有自己的一組分頁。**你可以在一個視窗中放最多四個頁面，或在不失去位置的情況下，先瞥一眼連結。"
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "098ab001d359",
-      "t": "**請先確認您需要的擴充功能和影音串流網站。** Zen 使用 Firefox 附加元件，而且沒有手機版。在我們評測的版本中，影音串流功能曾出現問題。Zen 表示，1.28b 版已修正受保護影片的播放問題。"
+      "h": "4f6b46a15eab",
+      "t": "**Zen 需要 Firefox 擴充套件而非 Chrome 擴充套件，且沒有手機應用程式。** 我們評測的版本中串流功能出現問題。Zen 表示後續版本已修復受保護影片的問題。"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -313,8 +309,8 @@
       "t": "**你可以不失去位置就查看連結。**「Glance」會在此刻的頁面上方開啟它。關閉它，或把它留作分頁。最多也可以把四個頁面並排放置。"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "33df6f3de8a5",
-      "t": "**更新後請檢查串流網站。**Zen 表示 1.28b 已修正無法播放的受保護影片和音樂。我們評測的是 1.27.1b，尚未測試修正。"
+      "h": "ffc2afcea0cc",
+      "t": "**我們評測的版本無法播放受保護的影片和音樂。** Zen 表示後續版本已修復此問題，不過我們尚未測試該修復。"
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -449,8 +445,8 @@
       "t": "Google 匯出密碼的步驟"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "b0e74f03dda3",
-      "t": "**Brave、Zen 和 Firefox 都能匯入 Chrome 書籤，**因此請先確認您的擴充功能和密碼。"
+      "h": "8452f4c8a55a",
+      "t": "**Brave、Zen 和 Firefox 可匯入 Chrome 書籤。** 擴充套件和密碼不會隨之遷移。"
     },
     "alt:google-chrome:compat.table.caption": {
       "h": "08c088797943",
@@ -561,8 +557,8 @@
       "t": "Brave 涵蓋 Chrome 的大部分功能，還加入了 Chrome 缺少的封鎖功能。**它無法複製的是 Google 帳戶。**\n\nZen 是另一種風格的瀏覽器：擅長整理分頁，但沒有手機應用程式。Firefox 提供 Mozilla 的附加元件和同步功能，介面則有所不同。"
     },
     "cmp:google-chrome:takeaway": {
-      "h": "dcce3998f39e",
-      "t": "如果您的密碼、手機和工作都依賴 Google 帳戶，或公司會管理您的瀏覽器，**請繼續使用 Chrome**。\n\n如果您主要想移除廣告，可以改用 Brave。**它會從 Chrome 線上應用程式商店安裝擴充功能**，您也可以保留 Chrome，一邊確認自己依賴的網站是否正常運作。\n\n如果您真正困擾的是分頁太多，而且主要使用電腦工作，可以改用 Zen。如果您會在瀏覽器中播放串流影片，請先確認您的服務在 1.28b 或更新版本中是否可用。"
+      "h": "71d55a84afb1",
+      "t": "**若你的密碼、手機和工作都透過 Google Account 運作，或你的瀏覽器由雇主管理，請繼續使用 Chrome。**\n\n若你主要是想擺脫廣告，可改用 Brave。**它可從 Chrome Web Store 安裝擴充套件**，你也可以保留已安裝的 Chrome，同時檢查你依賴的網站。\n\n若你真正的困擾是分頁太多，且主要在電腦前工作，可改用 Zen。我們評測的版本無法播放受保護的影片和音樂，不過 Zen 表示後續版本已修復此問題。"
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -847,6 +843,22 @@
     "gr:alternatives/google-chrome:Zen:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "尚未測試"
+    },
+    "alt:google-chrome:orig.slides[2].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome 上方有五個分頁，其中三個是藍色的「Winter trip」分頁群組，顯示一篇虛構的 Larkhollow Journal 文章，配有海岸燈塔照片"
+    },
+    "alt:google-chrome:app:brave.slides[2].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "Brave 中一頁虛構的 Harbor 野餐筆記。頁面向下捲過彩色卡片，停住，再捲回最上方。"
+    },
+    "orig:google-chrome:win.alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome 上方有五個分頁，其中三個是藍色的「Winter trip」分頁群組，顯示一篇虛構的 Larkhollow Journal 文章，配有海岸燈塔照片"
+    },
+    "alt:google-chrome:orig.slides[1].alt": {
+      "h": "3bd08af3bb3b",
+      "t": "Google Chrome 的左側邊欄有分頁，畫面中顯示 NASA Earth Observatory 頁面"
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "**تتطلب خطة الاستعلام جهدًا أكبر لقراءتها.** ما تزال الخطة المرئية طلبًا مفتوحًا في TablePlus. على PostgreSQL يمكنك تشغيل EXPLAIN بنفسك وقراءة النص الذي يعيده."
     },
     "alt:tableplus:orig.rev.bad[2]": {
-      "h": "3e368d571c9d",
-      "t": "**تحقق من قاعدة بياناتك أولًا.** لا يدرج TablePlus قاعدتي Firebird أو Teradata ضمن قواعد البيانات المدعومة لديه. يدرج DBeaver Community كلتيهما."
+      "h": "d07b644a05f8",
+      "t": "**لا يذكر TablePlus كلًا من Firebird وTeradata.** بينما يذكرهما DBeaver Community."
     },
     "alt:tableplus:orig.rev.q[0].text": {
       "h": "b1c36d994d3c",

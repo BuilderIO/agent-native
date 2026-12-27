@@ -113,8 +113,8 @@
       "t": "Univer Sheets 能打开 Excel 工作簿吗？"
     },
     "rev:univer:compat.body": {
-      "h": "58f5f6e08d16",
-      "t": "**如果想免费处理整个工作簿，可以考虑 LibreOffice Calc**，并在发送前用 Excel 检查副本。"
+      "h": "070a786391f3",
+      "t": "**LibreOffice Calc 可以免费打开完整的 Excel 工作簿。**"
     },
     "rev:univer:compat.evidence": {
       "h": "540a951cf8e7",
@@ -149,8 +149,8 @@
       "t": "未检查粘贴的单元格"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "9ac7839cbac3",
-      "t": "**将粘贴的单元格与原内容核对。**我们还没有尝试过用这种方式移动列表。"
+      "h": "c089192987fa",
+      "t": "我们还没有试过用这种方式迁移列表。"
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
@@ -241,8 +241,8 @@
       "t": "我们 Univer Sheets 测试页面中的各地点和季节鸟类数量表，Annual 列使用了 =SUM(B2:E2)"
     },
     "rev:univer:story:formulas.b[2].t[0]": {
-      "h": "ad5bd88ab542",
-      "t": "你可以用 XLOOKUP 查价格，或用 FILTER 缩小列表。在依赖某个 Excel 函数之前，请先查看 Univer 的函数列表。"
+      "h": "e6794e19877b",
+      "t": "你可以用 XLOOKUP 查价格，也可以用 FILTER 缩小列表范围。Univer 在其列表中给出了所支持的 Excel 函数。"
     },
     "rev:univer:story:formulas.credit[0]": {
       "h": "c707ee4ecc24",
@@ -321,8 +321,8 @@
       "t": "Univer Sheets 能在手机上使用吗？"
     },
     "rev:univer:qa[3][1]": {
-      "h": "0f026392e192",
-      "t": "**依赖手机端操作前，请先试用相关控件。**我们没有测试过这些控件，有用户反映在手机尺寸的浏览器中缺少 Copy、Cut 和 Paste 菜单。"
+      "h": "dab6022186fb",
+      "t": "**在小屏幕上，编辑菜单可能会消失。** 一位用户报告，在手机尺寸的浏览器里缺少 Copy、Cut 和 Paste 菜单，我们自己还没有测试过这一点。"
     },
     "rev:univer:qa[3][2]": {
       "h": "23d5d98d4bac",
@@ -385,8 +385,8 @@
       "t": "两款应用都支持排序和筛选。在 Univer Sheets 中，对 24 笔销售记录排序后，每行数据仍保持在一起；删除筛选后的行时，隐藏的行也未受影响。"
     },
     "rev:univer:note:cell-formulas": {
-      "h": "1c5c9b303ab9",
-      "t": "在 Univer Sheets 中测试的九个公式都得出了正确结果。迁移工作簿前，请先查看它支持的函数列表。"
+      "h": "b0b022182eb6",
+      "t": "在 Univer Sheets 里，9 个公式都得出了正确答案。"
     },
     "orig:excel:plans": {
       "h": "20a08142575a",

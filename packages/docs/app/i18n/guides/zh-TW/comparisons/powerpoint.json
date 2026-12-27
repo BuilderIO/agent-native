@@ -149,8 +149,8 @@
       "t": "**演出本身是弱點。**人們回報影片啟動不了、空白鍵停止前進投影片、私人備註在共用畫面可見。請在你要簡報的那台電腦上排練。"
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "eac361cbe0ee",
-      "t": "**簡報前請檢查標題與符號。** 部分文字換到額外一行，部分符號在網頁編輯器中顯示為空方塊，所以請在放映的電腦上先演練。"
+      "h": "213488e6540e",
+      "t": "**文字和符號在網頁編輯器中可能移位。** 測試中，部分文字換到額外行，部分符號變成空方塊。"
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -181,8 +181,8 @@
       "t": "我的 PowerPoint 簡報在 DeckCraft 中看起來會一樣嗎？"
     },
     "alt:powerpoint:app:deckcraft.rev.qa[0].a": {
-      "h": "bb20ba127123",
-      "t": "**先檢查字型。**網頁版無法使用你電腦的字型。若標題放不下，試裝了原始字型的桌面應用程式。"
+      "h": "c33d7d2307d2",
+      "t": "**網頁版無法使用你電腦的字型。** 若標題放不下，請試已安裝原始字型的桌面應用程式。"
     },
     "alt:powerpoint:app:deckcraft.rev.qa[0].sources[0]": {
       "h": "66914afce769",
@@ -333,8 +333,8 @@
       "t": "我能在視訊通話中從 Open Slide 簡報嗎？"
     },
     "alt:powerpoint:app:openslide.rev.qa[2].a": {
-      "h": "dd56012f3b28",
-      "t": "**可以，但請先排練通話。**一位簡報者回報，若共用分頁掉出全螢幕，演出就會結束，演講者視窗也會停止控制投影片。"
+      "h": "511353c3edad",
+      "t": "**分頁脫落可能結束簡報。** 一名簡報者回報，若共用分頁離開全螢幕，簡報會結束，你的簡報者視窗也停止控制投影片。"
     },
     "alt:powerpoint:app:openslide.rev.qa[2].sources[0]": {
       "h": "e324884418ac",
@@ -353,8 +353,8 @@
       "t": "Open Slide issue 467"
     },
     "alt:powerpoint:app:google-slides.intro": {
-      "h": "5777047f1538",
-      "t": "**Google Slides 可讓團隊在瀏覽器中共同編輯一份簡報。** 它開啟了我們試過的每個 PowerPoint 檔案，但版面與來回編輯尚未檢查，所以不要仰賴它做忠實轉移。"
+      "h": "bcace6e9f58a",
+      "t": "**Google Slides 讓團隊在瀏覽器共同編輯一份簡報。** 它開啟了我們試過的全部 11 個 PowerPoint 檔案，但我們尚未檢查版面或來回編輯。"
     },
     "alt:powerpoint:app:google-slides.rev.intro": {
       "h": "28cfe085b11d",
@@ -417,8 +417,8 @@
       "t": "你的 PowerPoint 簡報能開啟嗎？"
     },
     "alt:powerpoint:compat.body": {
-      "h": "869d567785c8",
-      "t": "**簡報前請在 PowerPoint 中檢查 DeckCraft 儲存的副本。** 部分投影片開啟後外觀不同，Open Slide 則完全無法匯入 PowerPoint 簡報。\n\n**Google Slides 開啟了每個檔案，但版面沒有評級。** 只檢查是否抵達最後一頁，所以評級說明不了投影片外觀，也說明不了編輯回到 PowerPoint 後的情況。"
+      "h": "2fd1a9efb1c6",
+      "t": "**DeckCraft 開啟全部 19 個 PowerPoint 檔案，但 19 個中有 7 個在網頁編輯器中外觀不同**（19 個中有 18 個回到 PowerPoint 時外觀正確）。Open Slide 完全無法匯入 PowerPoint 簡報。\n\n**Google Slides 開啟另一組的全部 11 個檔案，但未評版面。** 我們只檢查能否到達最後一頁，因此等第無法說明投影片外觀或編輯回到 PowerPoint 的情形。"
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -453,8 +453,8 @@
       "t": "可開啟，但有遺失"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "b6e878009f9e",
-      "t": "**大多數簡報回來時某處已改變。** 在 DeckCraft 中，19 份有 12 份外觀正確。回到 PowerPoint 後，每個檔案都保留你的編輯，18 份外觀正確，所以寄出前請檢查副本。舊 .ppt 檔案在 DeckCraft 中會**遺失動畫、聲音與影片**。"
+      "h": "38fddc3ac74e",
+      "t": "在 DeckCraft 網頁編輯器中，19 份簡報有 12 份外觀正確。回到 PowerPoint 時，全部 19 份保留編輯，18 份外觀正確。舊 .ppt 檔案在 DeckCraft 中**會遺失動畫、音效和影片**。"
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -781,8 +781,8 @@
       "t": "目前無法測試"
     },
     "gr:alternatives/powerpoint:Google Slides:Development.s": {
-      "h": "6defb4c19cc4",
-      "t": "Google 的公告沒有顯示 Slides 的更新在這 12 個月份中，分別於何時推送給所有人。"
+      "h": "d85d64dd42c1",
+      "t": "我們確認 Google Slides 網頁版在五個月有更新。Google 的公告沒有告訴我們每次推出何時完成。"
     },
     "gr:alternatives/powerpoint:Google Slides:Development.st": {
       "h": "5f1009f86533",
@@ -813,12 +813,12 @@
       "t": "回報過少"
     },
     "cmp:powerpoint:speed[DeckCraft]": {
-      "h": "c46adb987371",
-      "t": "DeckCraft 網頁版的速度評級來自我們與 Pitch 和 Open Slide 的測試。PowerPoint 未包含在該測試中，此評級也不涵蓋 Mac 版 DeckCraft。DeckCraft 的 D 與 C 很接近。如果我們的計時器在開啟時以及 Open Slide 每次切換圖片時都早停了 57 毫秒，但 DeckCraft 沒有早停，DeckCraft 就會得到 C。"
+      "h": "284ae50d4fd7",
+      "t": "此速度等第涵蓋 DeckCraft 網頁版對 Pitch 和 Open Slide（不是 PowerPoint，也不是 Mac 版 DeckCraft）。DeckCraft 的 D 接近 C。若計時器在 Open Slide 的開場和每次換圖時都提早 57 ms 停止、但在 DeckCraft 不會，DeckCraft 就會得到 C。"
     },
     "cmp:powerpoint:speed[Open Slide]": {
-      "h": "6ec4c29db8c1",
-      "t": "Open Slide 的速度評等來自我們與 Pitch 和 DeckCraft 一起的測試。PowerPoint 不在此測試中。嚴格計算下接近 C。"
+      "h": "ee0be74a2a30",
+      "t": "此速度等第來自 Open Slide 對 Pitch 和 DeckCraft 的計時，不是 PowerPoint。依更嚴格計算，接近 C。"
     }
   }
 }

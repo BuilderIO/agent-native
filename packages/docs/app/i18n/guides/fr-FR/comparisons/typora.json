@@ -57,8 +57,8 @@
       "t": "**Vérifiez le nombre de colonnes avant de modifier un tableau.** La modification d’une cellule suivie de l’enregistrement a effacé du texte dans une ligne comportant plus de cellules que d’en-têtes. En revanche, modifier le paragraphe juste en dessous n’a pas touché au texte supplémentaire."
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "59f0584b7e06",
-      "t": "**Replace All peut manquer certaines occurrences.** Le Replace All de Typora en a laissé 118 inchangées jusqu’à ce que nous le relancions une deuxième fois. Zettlr les a toutes changées en une fois."
+      "h": "8c2b3bb58935",
+      "t": "**Replace All peut manquer certaines correspondances.** Le Replace All de Typora a laissé 118 correspondances sur 5 149 inchangées jusqu'à une deuxième exécution, tandis que Zettlr les a toutes modifiées en une fois."
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
@@ -125,8 +125,8 @@
       "t": "**MarkText se rapproche le plus gratuitement de la page mise en forme en direct de Typora**, mais un bug d’enregistrement des tableaux sous Linux et un éventuel blocage au lancement sur Mac signifient que vous devriez d’abord travailler sur des copies."
     },
     "alt:typora:app:marktext.rev.good[0]": {
-      "h": "9f454be4e15b",
-      "t": "**Vous pouvez passer au source Markdown.** La plupart des marques de mise en forme disparaissent au fur et à mesure de la saisie. Pour un tableau large, faites d'abord votre modification en vue source (Ctrl+E), et travaillez sur une copie."
+      "h": "dacedfc96ec1",
+      "t": "**Vous pouvez passer au source Markdown.** La plupart des marques de mise en forme disparaissent à la frappe. Sur les tableaux larges, modifier d'abord en vue source (Ctrl+E) a empêché l'effacement de cellules supplémentaires à l'enregistrement."
     },
     "alt:typora:app:marktext.rev.good[1]": {
       "h": "03c863f2cb89",
@@ -137,8 +137,8 @@
       "t": "**Il est gratuit, sans rien à débloquer.** Il n’y a ni essai ni licence à déplacer entre ordinateurs, et n’importe qui peut lire ou changer son code."
     },
     "alt:typora:app:marktext.rev.bad[0]": {
-      "h": "d4072a2f4c0e",
-      "t": "**Du texte de tableau peut disparaître sans avertissement.** Après une modification de titre, l’enregistrement peut effacer définitivement des cellules supplémentaires dans les lignes plus larges que leurs en-têtes. Annuler ne les restaure pas. Travaillez donc d’abord sur des copies. En modifiant d’abord le texte en mode source (Ctrl+E), le texte est resté intact."
+      "h": "2a52277ecb77",
+      "t": "**Il peut perdre du texte de tableau sans avertissement.** Enregistrer après un changement de titre peut effacer définitivement des cellules supplémentaires dans les lignes plus larges que leurs en-têtes, et Undo ne les ramène pas ; modifier d'abord en vue source (Ctrl+E) a conservé le texte."
     },
     "alt:typora:app:marktext.rev.bad[1]": {
       "h": "0039b8d44777",

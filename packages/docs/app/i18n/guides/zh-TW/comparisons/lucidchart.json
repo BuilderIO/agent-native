@@ -397,8 +397,8 @@
       "t": "**大型結構圖會變得擁擠。**使用者表示，瀏覽許多資料表很困難，左側邊欄也容易變得雜亂。"
     },
     "alt:lucidchart:app:drawdb.rev.bad[2]": {
-      "h": "2e58a4406f59",
-      "t": "**匯入後請檢查是否缺少檢視表。** drawDB 可能匯入資料表，卻不警告就漏掉檢視表。一名 SQLite 使用者回報相同情況。"
+      "h": "c84d2e4df000",
+      "t": "**匯入 SQL 時可能無警示地捨棄檢視表。** drawDB 可匯入表格但漏掉檢視表（我們的在 PostgreSQL 上如此，一名 SQLite 使用者也回報相同情況）。"
     },
     "alt:lucidchart:app:drawdb.rev.q[0].text": {
       "h": "e16782555c1c",
@@ -597,8 +597,8 @@
       "t": "可讀取 SQL 檔案"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "19f55dde8d98",
-      "t": "Lucidchart 的 **SQL 匯出會省略關係**，所以請保留圖表以便重新連結資料表。我們在此開啟了 10 份已發布的範例資料庫 SQL 檔案中的 5 份（只測試開啟）。其餘五份都以語法錯誤停下，常常出在 CREATE TABLE 以外的敘述。未測試任何 Lucidchart 製作的 SQL 匯出。也請檢查是否缺少檢視表。一份 PostgreSQL 檔案的檢視表在匯入後被漏掉。"
+      "h": "0d4c8899ae9e",
+      "t": "Lucidchart 的 **SQL 匯出會省略關聯**，因此表格到達時彼此未連接。我們在此開啟了 10 個已發布的範例資料庫 SQL 檔案中的 5 個（僅開啟）；其餘五個以語法錯誤停止，通常出在 CREATE TABLE 以外的敘述。未測試任何 Lucidchart 產生的 SQL 匯出，而且一個 PostgreSQL 檔案的檢視表在匯入後被遺漏。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -661,8 +661,8 @@
       "t": "復原移動"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "cc82b211b3bf",
-      "t": "**請確認您要如何將圖表傳回去。**Lucidchart 的 Visio 匯出功能需使用付費方案。在 draw.io 中，這項匯出功能需要 Atlassian 版本。"
+      "h": "5e78f5cda50c",
+      "t": "**Visio 匯出只在付費方案中提供。** Lucidchart 在付費方案提供此功能，在 draw.io 中則需要 Atlassian 版本。"
     },
     "cmp:lucidchart:takeaway": {
       "h": "9308646866c9",
@@ -1031,6 +1031,26 @@
     "cmp:lucidchart:speed[drawDB]": {
       "h": "89f102a4bbb4",
       "t": "drawDB 的速度評級來自我們與 ChartDB 的測試。Lucidchart 未包含在該測試中。兩者的速度評級都很接近，我們在測試後更改了一項規則。最初，我們在圖表出現且頁面第一次做出反應時就停止計時。後來我們發現，drawDB 的頁面在匯入後會再次停止反應，持續約 22 秒。我們確認即使不錄影，這種情況也會發生。現在，只有在兩款應用程式的三項工作中，接下來 2 秒內都沒有長時間凍結時，計時才會停止。一個不了解這些應用程式也不知道計時結果的 AI 模型推薦了這項規則。按照第一項規則，drawDB 會得到 A，ChartDB 會得到 D。如果我們只等待 1 秒就判定沒有再次凍結，drawDB 會得到 A，ChartDB 會得到 C。"
+    },
+    "cmp:lucidchart:add[0].scope": {
+      "h": "8415a66a196a",
+      "t": "四項工作的中位耗時，每項工作在 Graphviz Online 和 Mermaid Live Editor 各測三輪 · Linux · 2026 年 12 月 27 日"
+    },
+    "cmp:lucidchart:add[0].summary": {
+      "h": "b20b43994996",
+      "t": "在開啟、編輯和替換大型流程圖方面，Mermaid Live Editor 都更快。開啟有 300 個節點的圖表，在 Mermaid Live Editor 花了約 0.68 秒，在 Graphviz Online 則花了 1.93 秒。更改一個標籤花了約 0.47 秒，對上 3.21 秒，替換整份文字花了約 0.18 秒，對上 4.47 秒。匯出寬度為 1,216 像素的 PNG，在兩者都花了約 0.31 秒。"
+    },
+    "cmp:lucidchart:add[0].method": {
+      "h": "12ef4df101c5",
+      "t": "2026 年 12 月 27 日，我們在一台 Linux 電腦（8 核心、30 GB 記憶體）上離線使用 Chromium 156，以本機副本測量 Graphviz Online 和 Mermaid Live Editor，全程不登入，每次輪到某個應用程式時都使用新的空白設定檔。我們製作了一張有 300 個節點和 450 條連線的流程圖，並分別以 DOT 和 Mermaid 文字撰寫。開啟的計時，是從導覽開始到整張圖出現在畫面上為止。更改標籤的計時，是從用鍵盤編輯一個節點名稱開始，到新圖出現為止。替換的計時，是從貼上第二張同樣大小的圖表開始，到它畫出來為止。匯出的計時，是從點擊下載開始，到 PNG 檔案完整下載為止，兩款編輯器產出的 PNG 寬度都是 1,216 像素。每一項工作完成後，我們都檢查了全部 300 個節點、450 條連線和標籤。每款應用程式每項工作有 0.1 秒的寬限，不會被扣分，而且只有當至少一款應用程式花了 1 秒或以上時，該項工作才列入評級。匯出在兩者都不到 1 秒，所以不列入評級。我們在三輪測試中輪流讓不同編輯器先測。兩款編輯器的版面看起來不同。Graphviz Online 把圖畫成一條很長的直欄，所以很難一眼看清全貌。這些評級只比較這兩款編輯器在 Linux 上的表現。它們不涵蓋託管頁面、Excalidraw、draw.io 或 tldraw，也不會和那些測試合併計算。"
+    },
+    "cmp:lucidchart:add[0].gn[Graphviz Online]": {
+      "h": "5017ddac59b2",
+      "t": "此評級來自一項只和另一款編輯器對比的獨立 Linux 測試。它不會和 draw.io、Excalidraw 或 tldraw 的測試合併計算。"
+    },
+    "cmp:lucidchart:add[0].gn[Mermaid Live Editor]": {
+      "h": "5017ddac59b2",
+      "t": "此評級來自一項只和另一款編輯器對比的獨立 Linux 測試。它不會和 draw.io、Excalidraw 或 tldraw 的測試合併計算。"
     }
   }
 }

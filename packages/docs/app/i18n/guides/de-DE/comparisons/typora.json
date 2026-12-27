@@ -57,8 +57,8 @@
       "t": "**Prüfen Sie die Anzahl der Spalten, bevor Sie eine Tabelle bearbeiten.** Beim Bearbeiten einer Zelle und Speichern wurde Text in einer Zeile mit mehr Zellen als Überschriften gelöscht. Beim Bearbeiten des Absatzes darunter blieb der zusätzliche Text erhalten."
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "59f0584b7e06",
-      "t": "**Ersetzen aller kann einige Treffer übersehen.** Typoras Ersetzen aller ließ 118 unverändert, bis wir es ein zweites Mal ausführten. Zettlr änderte sie alle auf einmal."
+      "h": "8c2b3bb58935",
+      "t": "**Replace All kann manche Treffer übersehen.** Typoras Replace All ließ 118 von 5.149 Treffern unverändert, bis es ein zweites Mal ausgeführt wurde, während Zettlr sie alle auf einmal änderte."
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
@@ -125,8 +125,8 @@
       "t": "**MarkText kommt Typoras live formatierter Seite am nächsten und ist kostenlos**, aber wegen eines Fehlers beim Speichern von Tabellen unter Linux und einer möglichen Startblockade auf dem Mac sollten Sie zuerst mit Kopien arbeiten."
     },
     "alt:typora:app:marktext.rev.good[0]": {
-      "h": "9f454be4e15b",
-      "t": "**Sie können zum Markdown-Quelltext wechseln.** Die meisten Formatierungszeichen verschwinden während des Tippens. Nehmen Sie bei einer breiten Tabelle Ihre Bearbeitung zuerst in der Quellansicht (Ctrl+E) vor und arbeiten Sie an einer Kopie."
+      "h": "dacedfc96ec1",
+      "t": "**Sie können zum Markdown-Quelltext wechseln.** Die meisten Formatierungszeichen verschwinden beim Tippen. Bei breiten Tabellen verhinderte die Bearbeitung in der Quellansicht (Ctrl+E) zuerst, dass zusätzliche Zellen beim Speichern gelöscht wurden."
     },
     "alt:typora:app:marktext.rev.good[1]": {
       "h": "03c863f2cb89",
@@ -137,8 +137,8 @@
       "t": "**Es ist kostenlos, mit nichts freizuschalten.** Es gibt keine Testversion oder Lizenz, die zwischen Computern bewegt werden muss, und jeder kann seinen Code lesen oder ändern."
     },
     "alt:typora:app:marktext.rev.bad[0]": {
-      "h": "d4072a2f4c0e",
-      "t": "**Tabellentext kann ohne Warnung verloren gehen.** Beim Speichern nach einer Titeländerung können zusätzliche Zellen in Zeilen, die breiter als ihre Überschriften sind, endgültig gelöscht werden. Mit Rückgängig kommen sie nicht zurück. Arbeiten Sie daher zuerst mit Kopien. Bei der Bearbeitung in der Quellansicht (Ctrl+E) blieb der Text erhalten."
+      "h": "2a52277ecb77",
+      "t": "**Es kann Tabellentext ohne Warnung verlieren.** Speichern nach einer Titeländerung kann zusätzliche Zellen in Zeilen, die breiter als ihre Überschriften sind, endgültig löschen, und Undo bringt sie nicht zurück; die Bearbeitung in der Quellansicht (Ctrl+E) zuerst behielt den Text."
     },
     "alt:typora:app:marktext.rev.bad[1]": {
       "h": "0039b8d44777",

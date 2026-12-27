@@ -57,8 +57,8 @@
       "t": "Illustrator 有免费版吗？"
     },
     "alt:illustrator:orig.rev.qa[0].a": {
-      "h": "7b03cd6d4ca7",
-      "t": "完整应用提供七天免费试用。请在试用结束前设置提醒。"
+      "h": "251c42c1c8b3",
+      "t": "完整版应用提供七天免费试用，如果不取消，就会自动转为付费套餐。"
     },
     "alt:illustrator:orig.rev.qa[0].sources[0]": {
       "h": "37ed0ebc314a",
@@ -69,8 +69,8 @@
       "t": "提前取消 Illustrator 要花钱吗？"
     },
     "alt:illustrator:orig.rev.qa[1].a": {
-      "h": "0c5e9033caf5",
-      "t": "选择按月支付的年度套餐，14 天后取消需支付剩余费用的一半。取消前请查看您的套餐。"
+      "h": "8522e6a94850",
+      "t": "按月支付的年付套餐，如果在 14 天后取消，需要支付剩余余额的一半。"
     },
     "alt:illustrator:orig.rev.qa[1].sources[0]": {
       "h": "a200603147ef",
@@ -113,8 +113,8 @@
       "t": "**回到 Illustrator 是弱项。** VectorCraft 能保存 .ai，但它的开发方还不把它称作可靠。"
     },
     "alt:illustrator:app:vectorcraft.rev.bad[1]": {
-      "h": "ae1d93a8f265",
-      "t": "**请经常保存。**用户反馈称应用会崩溃，开发者认为这个 alpha 版本距离专业使用就绪还有约 70%。"
+      "h": "e32c13844666",
+      "t": "**崩溃问题仍有报告。** VectorCraft 还是 alpha 版本，其开发者自评用于专业工作的成熟度约为 70%。"
     },
     "alt:illustrator:app:vectorcraft.rev.bad[2]": {
       "h": "a90801734f2e",
@@ -269,8 +269,8 @@
       "t": "SVG-Edit 能做给印厂的 PDF 吗？"
     },
     "alt:illustrator:app:svgedit.rev.qa[1].a": {
-      "h": "230cf85a1c74",
-      "t": "SVG-Edit 在 PDF 里放的是你图稿的扁平图片，所以放大时边缘可能变软。请问印厂可不可以，或者在 VectorCraft 或 Illustrator 里做 PDF。"
+      "h": "507e18788554",
+      "t": "SVG-Edit 会在 PDF 里放入你绘图的扁平图像，所以放大后边缘可能会变软。而 VectorCraft 和 Illustrator 导出的是矢量 PDF。"
     },
     "alt:illustrator:app:svgedit.rev.qa[1].sources[0]": {
       "h": "b4b8fa8908db",
@@ -305,16 +305,16 @@
       "t": "**合并形状，或者从一个形状中挖掉另一个。** Union（并集）和 Difference（差集）会留下一个可编辑的路径，拖动节点时，两侧的曲线仍能一起变形。"
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "2edf5a97deaf",
-      "t": "**导出单个页面。** 多页 SVG 重新打开时仍会保留每一页，你也可以单独导出其中一页。"
+      "h": "2053608e368f",
+      "t": "**导出单页。** Inkscape 可以保存多页 SVG（我们重新打开后，两页都完好），也可以单独导出其中一页。"
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
       "h": "b3f7aefc7154",
       "t": "**可以给图片的部分区域重新上色。**描摹平面图像后，我们得到了多个独立形状，可以逐个更改颜色。"
     },
     "alt:illustrator:app:inkscape.rev.bad[0]": {
-      "h": "bc02cb2c14c7",
-      "t": "**请保留原始 .ai 文件。**Inkscape 可以打开部分 Illustrator 文件，但不能保存为该格式，因此请通过 SVG 或 PDF 副本交换文件。"
+      "h": "b704b3b55184",
+      "t": "**Inkscape 无法保存 .ai 文件。** 它可以打开某些 Illustrator 文件，所以要把作品传回 Illustrator，只能导出 SVG 或 PDF。"
     },
     "alt:illustrator:app:inkscape.rev.bad[1]": {
       "h": "70e2827178e3",
@@ -329,8 +329,8 @@
       "t": "从 Inkscape 交出去该交什么？"
     },
     "alt:illustrator:app:inkscape.rev.qa[0].a": {
-      "h": "b47e7b83e1c7",
-      "t": "**编辑时发送 SVG，查看时发送 PDF。**我们导出的 PDF 保留了可编辑的形状和文字，但修改时仍请使用原始 Illustrator 文件。"
+      "h": "67123246f0e7",
+      "t": "**发送 SVG 供编辑，或发送 PDF 供查看。** 我们导出的 PDF 保留了可编辑的图形和文字，不过 Inkscape 无法保存 .ai 文件。"
     },
     "alt:illustrator:app:inkscape.rev.qa[0].sources[0]": {
       "h": "73066bcd8cc1",
@@ -345,16 +345,16 @@
       "t": "你的 Illustrator 文件能打开吗？"
     },
     "alt:illustrator:compat.body": {
-      "h": "5c63d845e3e8",
-      "t": "请保留原始 .ai 文件。效果一旦转换成形状，就无法再修改其设置。\n\n在 VectorCraft 中，请检查文字后方是否出现粉色方块，以及纯色地图区域是否有细线。这是最常见的问题。\n\n使用 SVG-Edit 时，请在导出前将徽标文字转为轮廓。另存一份保留可编辑文字的副本。"
+      "h": "d331782cd38e",
+      "t": "一旦某种效果在导入时被拍平成普通图形，其原始设置就无法再编辑了。\n\n在 VectorCraft 中，文字后面的粉色方框和纯色地图区域上出现的细线，是最常见的 SVG 故障。\n\n在 SVG-Edit 中，缺失字体会改变文字的外观；在 Illustrator 中把标志中的文字描边，可以保留图形形状，不过描边后的文字就无法再重新输入了。"
     },
     "alt:illustrator:compat.evidence": {
       "h": "5475403f046b",
       "t": "VectorCraft 能读能写什么"
     },
     "alt:illustrator:compat.table.takeaway": {
-      "h": "11c883a9e7d0",
-      "t": "**请将 .ai 原文件与任何迁移副本一起保留。**"
+      "h": "50635148d62e",
+      "t": "**这三款应用没有一款能可靠地往返原生 .ai 文件**，而且 SVG 导出仍可能改变效果或字体。"
     },
     "alt:illustrator:compat.table.caption": {
       "h": "7d9230c827c4",
@@ -389,8 +389,8 @@
       "t": "20 张图通过 11 张"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "cfa8bd614314",
-      "t": "有些**画笔和效果会变成普通形状**。导出 SVG 后，请检查文本背后有没有粉色方框，地图上有没有细线横穿。"
+      "h": "47ac37bac151",
+      "t": "有些**画笔和效果会变成普通图形**。导出的 SVG 可能会在文字后面出现粉色方框，并在纯色地图区域上出现细线（20 幅图形中有 8 幅失败，1 幅不明确）。"
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -433,8 +433,8 @@
       "t": "比较所有免费的 Illustrator 替代应用"
     },
     "orig:illustrator:perf.summary": {
-      "h": "d16caa7e82ba",
-      "t": "**Illustrator 和 VectorCraft 打开一张详细地图的速度大致相同**，SVG-Edit 慢了大约一秒。简单标志的差距你几乎感觉不到。\n\n**三款保存为 SVG 都很快**，VectorCraft 略占优势。"
+      "h": "79c1b093e979",
+      "t": "**Illustrator 和 VectorCraft 打开详细地图的速度大致相同**，SVG-Edit 慢了大约一秒。处理简单的标志时，你可能感觉不出多大差别。\n\n**三款应用保存为 SVG 都很快**，VectorCraft 略快一些。"
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -469,8 +469,8 @@
       "t": "**VectorCraft 适用于徽标、图标、海报和地图**，支持渐变网格、图像描摹，并可在一个文件中使用多个画板。它没有供客户审阅的链接，也不能根据文字描述绘图。\n\nSVG-Edit 支持形状、曲线、文本、图层和渐变。它无法从另一形状中裁出一个形状、描摹图像，也无法同时处理多个画板。\n\nInkscape 适合制作可编辑 SVG 和多页绘图。我们在 Linux 上进行了测试。"
     },
     "cmp:illustrator:takeaway": {
-      "h": "4534fe9a71c2",
-      "t": "如果您交付 PDF 或 SVG，**制作徽标、图标、海报和地图时可以选择 VectorCraft**。它能打开许多较旧的 .ai 文件；但如果客户需要您交回可编辑的 .ai 文件，或您整天用数位板绘图，请继续使用 Illustrator。\n\n制作可编辑 SVG 和多页绘图时，可以选择 Inkscape。偶尔需要修补图标中的颜色、曲线或文字时，可以使用 SVG-Edit。\n\nSVG-Edit 的维护者正在寻找接任者，因此不建议将它用于长期项目。"
+      "h": "44f61d158a0a",
+      "t": "如果你交付的是 PDF 或 SVG，**做标志、图标、海报和地图就选 VectorCraft**。它可以打开许多较旧的 .ai 文件，不过客户需要可编辑的 .ai 文件传回，或者日常工作中需要用到平板时，还是需要 Illustrator。\n\n做可编辑 SVG 和多页图形时选 Inkscape。偶尔需要修复图标的颜色、曲线或某个词时，用 SVG-Edit。\n\nSVG-Edit 的维护者已宣布正在寻找接班人，所以长期维护前景并不明朗。"
     },
     "cmp:illustrator:method": {
       "h": "db7686b2cde9",
@@ -613,8 +613,8 @@
       "t": "LightBurn Software Forum, 2023"
     },
     "cmp:illustrator:trial.summary": {
-      "h": "d16caa7e82ba",
-      "t": "**Illustrator 和 VectorCraft 打开一张详细地图的速度大致相同**，SVG-Edit 慢了大约一秒。简单标志的差距你几乎感觉不到。\n\n**三款保存为 SVG 都很快**，VectorCraft 略占优势。"
+      "h": "79c1b093e979",
+      "t": "**Illustrator 和 VectorCraft 打开详细地图的速度大致相同**，SVG-Edit 慢了大约一秒。处理简单的标志时，你可能感觉不出多大差别。\n\n**三款应用保存为 SVG 都很快**，VectorCraft 略快一些。"
     },
     "cmp:illustrator:trial.method": {
       "h": "a7c0448df2e2",
@@ -633,8 +633,8 @@
       "t": "VectorCraft 能打开我的 .ai 文件吗？"
     },
     "cmp:illustrator:qa[0][1]": {
-      "h": "b35a67c201b8",
-      "t": "VectorCraft 的开发者列出了 .ai 支持。某些画笔和效果会变成普通形状，请保留原文件。"
+      "h": "170e99152076",
+      "t": "VectorCraft 的开发者声称支持 .ai，不过有些画笔和效果在导入时会变成普通图形。"
     },
     "cmp:illustrator:qa[0][2]": {
       "h": "8e7a3e1e28ab",
@@ -657,8 +657,8 @@
       "t": "VectorCraft 适合用于有偿工作吗？"
     },
     "cmp:illustrator:qa[2][1]": {
-      "h": "e5630171a58f",
-      "t": "如果是交付 SVG、PNG 或 PDF 的简单任务，可以使用。开发者仍称它处于早期版本，请保留备份并检查最终文件。"
+      "h": "6dfdc856f735",
+      "t": "对于以 SVG、PNG 或 PDF 交付的简单工作，可以。但其开发者仍称它是 alpha 版本，用于专业工作的成熟度约为 70%，而且用户报告过崩溃问题。"
     },
     "cmp:illustrator:qa[2][2]": {
       "h": "14eb0adda435",

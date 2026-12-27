@@ -157,8 +157,8 @@
       "t": "我可以在 Graphviz Online 和 OmniGraffle 之间移动图表吗？"
     },
     "rev:graphviz:compat.body": {
-      "h": "9b94c9586fea",
-      "t": "OmniGraffle 未将 DOT 列为导出格式。反方向，**在移动整张地图之前，先在 OmniGraffle 中试用一个小 DOT 文件**。"
+      "h": "4359ee24dd95",
+      "t": "OmniGraffle 没有把 DOT 列为导出格式。反过来，**OmniGraffle 列出了部分 DOT 支持**，我们试过的一个没有 Omni 账户的 DOT 文件打不开。"
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -193,8 +193,8 @@
       "t": "我们的文件无法打开"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "50c83a8dbaa0",
-      "t": "OmniGraffle 只标明支持部分 DOT 语言。我们的 DOT 文件在那里打不开，因此搬运整张图前请先试一个小样本。"
+      "h": "6919558da9d8",
+      "t": "OmniGraffle 只支持 DOT 语言的一部分。我们试过的一个没有 Omni 账户的 DOT 文件打不开，而且我们说不清原因。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -249,8 +249,8 @@
       "t": "Graphviz Online 能画出清晰的流程图吗？"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "a09223a552aa",
-      "t": "**分享流程图前，请检查每条路径。** 线条可能穿过标题，也可能绕很远，因此手动摆放方框可以让团队间的交接更清楚。"
+      "h": "74c6a23e861c",
+      "t": "**线条可能穿过标题，或绕很长的远路。** 在手动编辑器里亲手摆放方框，团队之间交接流程图时能更清楚。"
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -393,8 +393,8 @@
       "t": "图表特别大怎么办？"
     },
     "rev:graphviz:qa[4][1]": {
-      "h": "aad11f3ff2fd",
-      "t": "**先试试其中一部分。**有人在 2022 年报告称，大型图表无法在网页编辑器中正常运行。"
+      "h": "3626b0e570ab",
+      "t": "**超大图表可能在浏览器中失败。** 有人在 2022 年反馈，一张大图表在网页编辑器中加载失败。"
     },
     "rev:graphviz:qa[4][2]": {
       "h": "735292d5db0b",
@@ -405,8 +405,8 @@
       "t": "Graphviz Online 总是使用最新版本的 Graphviz 吗？"
     },
     "rev:graphviz:qa[5][1]": {
-      "h": "01d399713245",
-      "t": "**网页编辑器自带一份 Graphviz。**绘图引擎的新版本不会自动更新网站，必须等编辑器更新其自带版本。若在网页编辑器和已安装版本之间切换，请重新检查布局。"
+      "h": "6623e90a77e7",
+      "t": "**网页编辑器自带一份 Graphviz 副本。** 绘图引擎出新版后，在编辑器更新自带副本之前，网站不会变，所以网页编辑器与已安装版本的版式可能不同。"
     },
     "rev:graphviz:qa[5][2]": {
       "h": "3491e4c88e9f",

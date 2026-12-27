@@ -41,8 +41,8 @@
       "t": "**데스크톱 앱은 돈이 들어요.** Microsoft 365 Personal은 월 $9.99예요. 웹에서는 Excel을 무료로 쓸 수 있어요."
     },
     "alt:excel:orig.rev.bad[2]": {
-      "h": "8e6a235714a2",
-      "t": "**Mac에서 Windows 매크로를 확인하세요.** Excel 사용자 한 분은 Windows에서 실행되던 워크북이 Mac에서는 매크로가 실행되지 않은 채 오류 없이 열렸다고 해요."
+      "h": "1d5aadfa54e3",
+      "t": "**Mac에서는 매크로가 조용히 실패할 수 있습니다.** 한 Excel 사용자는 Windows에서 실행되던 통합 문서가 Mac에서는 매크로를 실행하거나 오류를 표시하지 않고 열렸다고 합니다."
     },
     "alt:excel:orig.rev.q[0].text": {
       "h": "0d2c445c4069",
@@ -101,8 +101,8 @@
       "t": "**날짜로 바꾸는 데 덜 적극적이에요.** 저희 테스트에서 품번 1-2는 Calc에서 텍스트로 남아 있었어요. Mac용 Excel과 GenOffice Sheets는 날짜로 취급했어요."
     },
     "alt:excel:app:libreoffice.rev.bad[0]": {
-      "h": "abd76588c6a2",
-      "t": "**원본을 보관하고 Excel에서 사본을 확인하세요.** 대부분의 통합 문서는 두 앱을 오가며 편집 내용과 레이아웃을 모두 유지하지 못했습니다."
+      "h": "6e66719c94e0",
+      "t": "**통합 문서 20개 중 일곱 개만** 편집 내용을 유지하고 Calc와 Excel 모두에서 제대로 보였습니다."
     },
     "alt:excel:app:libreoffice.rev.bad[1]": {
       "h": "e3c19b2ce735",
@@ -145,8 +145,8 @@
       "t": "Excel 매크로가 LibreOffice Calc에서 정말 실행되나요?"
     },
     "alt:excel:app:libreoffice.rev.qa[1].a": {
-      "h": "8ac0d7a6a5ea",
-      "t": "**일부는 가능합니다.** LibreOffice는 Excel 매크로 언어의 일부를 지원한다고 안내하며, 실행 가능한 매크로는 보안 설정에 따라 달라집니다.\n\nLibreOffice에서 스크립트로 변경하고 저장한 통합 문서 하나에서는 매크로가 남아 있었지만, LibreOffice가 파일의 해당 부분을 다시 작성했습니다. Excel에서 매크로가 계속 실행되는지는 확인하지 않았으므로 원본을 보관하세요."
+      "h": "a24300dd90d1",
+      "t": "**일부는 됩니다.** LibreOffice는 Excel 매크로 언어의 일부를 지원한다고 하며, 실행할 수 있는지는 보안 설정이 결정합니다.\n\n스크립트가 LibreOffice에서 바꾸고 저장한 통합 문서 하나에서는 매크로가 여전히 있었지만, LibreOffice가 파일의 그 부분을 다시 썼습니다. Excel에서도 계속 실행되는지는 확인하지 않았습니다."
     },
     "alt:excel:app:libreoffice.rev.qa[1].sources[0]": {
       "h": "b7a72b8b24d8",
@@ -233,8 +233,8 @@
       "t": "**빠진 기능을 더할 수 있어요.** 완성된 모드를 고르거나 변경 사항을 설명하면 에이전트가 만들어 줘요."
     },
     "alt:excel:app:gridcraft.rev.bad[0]": {
-      "h": "7fa84a2923b4",
-      "t": "**Excel에서 그림과 PivotTable 필드를 확인하세요.** 통합 문서 20개 모두 편집 내용은 유지됐지만, 두 앱에서 똑같이 보인 것은 6개뿐이었어요. 한 사용자는 그림이 포함된 통합 문서에서 복구 안내가 표시됐다고 해요."
+      "h": "6d29e59d51da",
+      "t": "통합 문서 20개 모두 편집 내용은 유지했지만, **두 앱 모두에서 제대로 보인 것은 여섯 개뿐이었습니다.** 한 사용자는 사진이 있는 통합 문서에서 복구 프롬프트를 봤습니다."
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
       "h": "616b88f02b0c",
@@ -285,8 +285,8 @@
       "t": "제 글꼴이 GridCraft에 표시되나요?"
     },
     "alt:excel:app:gridcraft.rev.qa[0].a": {
-      "h": "61cc8953b766",
-      "t": "아직 아닐 수도 있어요. Windows와 Linux 사용자들은 설치한 글꼴이 아무리 많아도 글꼴 목록에는 흔한 글꼴 일부만 보인다고 해요. 워크북에 회사 글꼴을 썼다면 먼저 사본으로 시도하세요."
+      "h": "804f079841e1",
+      "t": "어쩌면 아직 아닐 것입니다. Windows와 Linux 사용자는 설치한 폰트가 아무리 많아도 폰트 목록에 흔한 폰트만 짧게 나타난다고 합니다."
     },
     "alt:excel:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "43c4e94b4507",
@@ -305,8 +305,8 @@
       "t": "GridCraft가 제 파일의 매크로를 유지하나요?"
     },
     "alt:excel:app:gridcraft.rev.qa[1].a": {
-      "h": "c150c94f1dfa",
-      "t": "**원본 통합 문서를 보관하세요.** 웹 편집기는 계산기를 매크로가 빠진 .xlsx 파일로 저장했습니다.\n\n명령줄 도구는 편집할 수 있었던 파일의 매크로를 유지했지만, 보호된 시트는 처리하지 못했습니다. 데스크톱 창은 확인하지 않았고, 저장된 매크로를 Excel에서 실행해 보지도 않았습니다."
+      "h": "ba89a22ceb7d",
+      "t": "웹 에디터는 계산기를 .xlsx 파일로 저장하면서 **매크로를 제외했습니다**.\n\n명령줄 도구는 편집할 수 있었던 파일에서는 매크로를 유지했지만 보호된 시트는 거부했습니다. 데스크톱 창은 확인하지 않았고 저장한 매크로를 Excel에서 실행하지도 않았습니다."
     },
     "alt:excel:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -317,8 +317,8 @@
       "t": "GridCraft에서 저장하면 Excel 기능 중 어떤 게 사라지나요?"
     },
     "alt:excel:app:gridcraft.rev.qa[2].a": {
-      "h": "dc64e87bed46",
-      "t": "슬라이서나 타임라인을 사용한다면 **복사본에서 작업하세요.** GridCraft는 저장할 때 둘 다 제거합니다. 일부 색 눈금, 아이콘 집합, 데이터 막대 설정과 차트 설정도 제거될 수 있습니다.\n\n일부 파일은 Power Pivot 데이터를 유지하지만, GridCraft에서 수정하거나 새로 고칠 수는 없습니다."
+      "h": "c2a4f4dc7ea8",
+      "t": "**GridCraft는 저장할 때 슬라이서와 타임라인을 버립니다.** 일부 색상 눈금, 아이콘 세트, 데이터 막대 설정, 차트 설정을 버릴 수도 있습니다.\n\n일부 파일은 Power Pivot 데이터를 유지하지만, GridCraft에서는 편집하거나 새로 고칠 수 없습니다."
     },
     "alt:excel:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "021f8f355112",
@@ -349,8 +349,8 @@
       "t": "GenOffice Sheets에서 차트와 데이터 막대가 열린 매출 대시보드"
     },
     "alt:excel:app:genoffice.rev.intro": {
-      "h": "aec7bb76a941",
-      "t": "GenOffice Sheets는 익숙한 Excel 레이아웃과 AI 어시스턴트를 짝지었어요. 나온 지 몇 달밖에 안 됐으니 백업을 보관하세요."
+      "h": "0c3b56e8f2e0",
+      "t": "GenOffice Sheets는 익숙한 Excel 레이아웃과 AI 어시스턴트를 결합했습니다. 나온 지 몇 달밖에 되지 않았습니다."
     },
     "alt:excel:app:genoffice.rev.good[0]": {
       "h": "fd9db1234f11",
@@ -361,8 +361,8 @@
       "t": "**CSV 파일의 코드를 조심해서 다뤄요.** 1-2는 그대로 남아 있었고 00123도 0을 유지했어요. 직접 입력하는 건 달라요. 1-2는 날짜가 되고 00123은 0을 잃어요."
     },
     "alt:excel:app:genoffice.rev.bad[0]": {
-      "h": "5714e362f128",
-      "t": "**Excel에서 사본을 확인하세요.** 저장된 사본 대부분이 Excel에서 제대로 보였지만, GenOffice Sheets 자체에서는 절반 미만만이 제대로 보였습니다."
+      "h": "1342fd87ad41",
+      "t": "저장한 사본 대부분은 Excel로 돌아가면 제대로 보였지만, **절반 미만만 GenOffice Sheets 자체에서는 제대로 보였습니다.**"
     },
     "alt:excel:app:genoffice.rev.bad[1]": {
       "h": "84e51c22b020",
@@ -565,8 +565,8 @@
       "t": "Microsoft Excel에서 Microsoft의 Project Planner 템플릿을 연 모습"
     },
     "orig:excel:perf.summary": {
-      "h": "db43eeb5f8e6",
-      "t": "**GridCraft와 Calc는 Excel에서 거의 10초 걸리던 큰 정렬의 대기 시간을 3초 미만으로 줄였습니다.** Calc는 재계산과 필터링도 가장 빨랐습니다.\n\nExcel은 통합 문서 저장과 피벗 테이블 새로 고침이 가장 빨랐습니다."
+      "h": "df7001cf8c6e",
+      "t": "**GridCraft와 Calc는 큰 통합 문서를 Excel보다 훨씬 빠르게 정렬했습니다.** Calc는 재계산과 필터링에서도 가장 빨랐습니다.\n\nExcel은 통합 문서를 저장하고 피벗 테이블을 새로 고치는 데 가장 빨랐습니다."
     },
     "orig:excel:perf.scope": {
       "h": "4f06e3783db3",
@@ -613,8 +613,8 @@
       "t": "Excel 통합 문서가 같은 모습으로 보일까요?"
     },
     "orig:excel:st:project-planner.body": {
-      "h": "698fd15d8c7e",
-      "t": "**서식에 가장 많이 의존하는 통합 문서를 확인해 보세요.** Microsoft의 Project Planner에서 Calc는 진행률 막대를 유지했지만 줄무늬가 있는 막대는 단색으로 채웠습니다.\n\nGenOffice Sheets는 숫자는 유지했지만 막대는 모두 사라졌고 기간 선택기가 검은색으로 바뀌었습니다. 명령줄 도구로 저장한 파일 대부분은 Excel에서 제대로 보였으니, 서식이 사라졌다고 판단하기 전에 Excel에서 파일을 다시 열어 보세요."
+      "h": "089d2e505aad",
+      "t": "**진행 표시줄이 바뀌거나 사라질 수 있습니다.** Microsoft의 Project Planner에서는 Calc가 진행 표시줄을 유지했지만 줄무늬가 있는 표시줄을 채워 버렸습니다.\n\nGenOffice Sheets는 숫자는 유지했지만 표시줄을 모두 잃었고, 기간 선택기는 검게 변했습니다. 명령줄 도구로 저장한 사본 대부분은 Excel에서 제대로 보였습니다."
     },
     "orig:excel:st:project-planner.img[0].alt": {
       "h": "bd913c8b50ae",
@@ -653,8 +653,8 @@
       "t": "PivotTable을 계속 만들 수 있을까요?"
     },
     "orig:excel:st:pivottable-totals.body": {
-      "h": "3dcbe6ea5210",
-      "t": "**GridCraft는 Mac에서 지역별 및 월별 Excel 매출 합계와 일치했습니다.** 그림은 Get이 설치하는 웹 편집기를 보여 줍니다.\n\nExcel은 날짜를 자동으로 그룹화했습니다. GridCraft에서는 날짜를 열로 이동하고 Group by Months를 선택하세요.\n\n**공유하기 전에 복사본을 다시 여세요.** Mac PivotTable은 Excel에서 숫자는 유지했지만 달러 기호는 사라졌습니다.\n\nCalc는 PivotTable을 새로 고쳤습니다. 12월 22일 GenOffice Sheets는 120,000행 워크북이 너무 커서 전체를 불러올 수 없었기 때문에 새로 고침을 거부했습니다. Univer의 무료 Quick pivot 모드는 일회성 요약을 만듭니다."
+      "h": "19d19257727c",
+      "t": "**GridCraft는 Mac에서 Excel의 지역별, 월별 매출 합계와 일치했습니다.** 사진에는 Get이 설치하는 웹 에디터가 나옵니다.\n\nExcel은 날짜를 자동으로 그룹화했습니다. GridCraft에서는 날짜를 Columns로 옮기고 Group by Months를 선택하세요.\n\nMac용 피벗 테이블은 Excel에서는 숫자를 유지했지만 **달러 기호를 잃었습니다**.\n\nCalc는 피벗 테이블을 새로 고쳤습니다. 12월 22일 GenOffice Sheets는 행이 120,000개인 통합 문서가 너무 커서 전체로 불러올 수 없기 때문에 새로 고치기를 거부했습니다.\n\nUniver의 무료 Quick pivot 모드는 일회성 요약을 만듭니다."
     },
     "orig:excel:st:pivottable-totals.img[0].alt": {
       "h": "0503b3f38118",
@@ -869,8 +869,8 @@
       "t": "Excel의 가장 좋은 무료 대안은 무엇인가요?"
     },
     "cmp:excel:qa[0][1]": {
-      "h": "cb9d6a141f8a",
-      "t": "**LibreOffice Calc가 가장 많은 Excel 기능을 포함하고**, GridCraft는 모습과 작동 방식이 Excel과 가장 비슷합니다. 통합 문서를 오가며 보내면 먼저 Excel에서 저장된 사본을 확인하세요."
+      "h": "dfb7247a0b7c",
+      "t": "**LibreOffice Calc가 가장 많은 Excel 기능을 다룹니다.** GridCraft는 모습과 작동 방식이 Excel과 가장 비슷합니다. 시험한 편집기 세 가지 모두에서 통합 문서의 절반 미만만 편집 내용을 유지하고 두 앱 모두에서 제대로 보였습니다."
     },
     "cmp:excel:qa[0][2]": {
       "h": "27c882d05cdd",
@@ -881,8 +881,8 @@
       "t": "Excel 매크로를 유지할 수 있나요?"
     },
     "cmp:excel:qa[1][1]": {
-      "h": "7048489b0028",
-      "t": "**매크로에 의존한다면 원본 통합 문서를 보관하세요.** LibreOffice Calc는 일부 Excel 매크로를 실행하고, GenOffice Sheets와 GridCraft는 실행할 수 없습니다(다만 저장된 사본은 검사에서 매크로 코드를 유지했습니다)."
+      "h": "a2c63a6ef9c8",
+      "t": "**Calc는 일부 Excel 매크로를 실행할 수 있습니다.** GenOffice Sheets와 GridCraft는 실행할 수 없습니다.\n\n두 명령줄 도구 모두 저장한 .xlsm 파일에서 매크로 코드를 보존했습니다. GridCraft의 웹 에디터는 계산기를 .xlsx로 저장하면서 매크로를 제거했습니다."
     },
     "cmp:excel:qa[1][2]": {
       "h": "48640bc5c6d2",
@@ -917,8 +917,8 @@
       "t": "Excel 쓰는 사람에게 파일을 돌려보낼 수 있나요?"
     },
     "cmp:excel:qa[4][1]": {
-      "h": "389a1ca98428",
-      "t": "**보내기 전에 Excel에서 복사본을 확인하세요.** 표는 편집 내용이 유지되고 두 앱 모두에서 제대로 보이는 복사본이 몇 개인지 보여 줍니다. 복사본은 GridCraft 웹 버전, Calc 스크립트, GenOffice Sheets 명령줄 도구를 이용해 만들었습니다. Linux 속도 테스트에서는 GenOffice Sheets 창을 이용해 다른 워크북을 저장했습니다. Univer는 Excel 내보내기를 유료 기능으로 안내합니다."
+      "h": "fb39436f8e69",
+      "t": "**저장한 파일이 Excel에서 레이아웃이 달라진 채 열릴 수 있습니다.** 표는 편집 내용을 유지하고 두 앱 모두에서 제대로 보인 사본을 셉니다.\n\n사본은 GridCraft 웹 버전, Calc의 스크립트, GenOffice Sheets의 명령줄 도구에서 가져왔습니다. Linux 속도 테스트에서는 다른 통합 문서를 저장할 때 GenOffice Sheets 창을 사용했습니다.\n\nUniver는 Excel 내보내기를 유료 기능으로 나열합니다."
     },
     "cmp:excel:qa[4][2]": {
       "h": "b5c5a862d815",
@@ -1009,8 +1009,8 @@
       "t": "각 앱 시작과 워크북 열기도 측정했지만 이 시간은 등급에 들어가지 않아요. 앱마다 창 크기가 달랐기 때문이에요. 다른 다섯 작업에서는 모든 창 크기가 같았어요. 12월 23일까지는 열기 시간도 셈에 들어갔어요. 빼니 Excel 점수는 63.9에서 58.4로, GridCraft는 34.3에서 29.0으로, LibreOffice Calc는 75.7에서 77.0으로 바뀌었어요. 글자 등급은 바뀌지 않았어요."
     },
     "alt:excel:compat.table.takeaway": {
-      "h": "6103a1ac5e86",
-      "t": "**보내기 전에 Excel에서 저장된 사본을 확인하세요.** 셀 하나 편집만으로 통합 문서 전체가 다시 저장되기 때문입니다."
+      "h": "7c470c257162",
+      "t": "**셀 하나만 편집해도 통합 문서 전체를 다시 저장합니다.** 레이아웃이 다른 곳에서 바뀔 수 있습니다."
     },
     "orig:excel:slides[1].alt": {
       "h": "2de4cbce5949",

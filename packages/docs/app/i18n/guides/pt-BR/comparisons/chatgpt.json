@@ -277,8 +277,8 @@
       "t": "O Jan pode buscar na web para você?"
     },
     "alt:chatgpt:app:jan.rev.qa[1].a": {
-      "h": "e9cf50cbafa9",
-      "t": "**Não de forma confiável com o modelo inicial.** O guia do Jan diz que a busca integrada na web está ativada por padrão e usa um serviço gratuito que não precisa de chave, com um modelo que pode usar ferramentas. Em um Mac de 16 GB, o modelo inicial ficou sem espaço em vez de responder. Se isso acontecer, desligue a busca na barra de ferramentas da conversa e confira os fatos você mesmo."
+      "h": "f2175d3828cb",
+      "t": "**Não de forma confiável com o modelo inicial.** O guia do Jan diz que a busca na web integrada está ativada por padrão e usa um serviço gratuito que não precisa de chave, com um modelo que pode usar ferramentas. Em um Mac de 16 GB, o modelo inicial ficou sem espaço em vez de responder; desligar a busca na barra de ferramentas do chat resolve isso."
     },
     "alt:chatgpt:app:jan.rev.qa[1].sources[0]": {
       "h": "ac32132d9752",
@@ -469,8 +469,8 @@
       "t": "**Mude para o Open WebUI** se você quer a maioria das ferramentas do dia a dia do ChatGPT em um servidor que você roda, incluindo voz, memória entre conversas e prompts em um horário, ou conversa para uma família ou equipe.   **Mude para o Jan** se você quer baixar um app e conversar com um modelo no seu próprio computador, sem servidor para rodar. Conversas com seu modelo próprio ficam no seu computador, mas esse modelo é pequeno, então confira os fatos que ele dá.  **Fique com o ChatGPT** se você quer um modelo pronto para usar, ou depende de criação de imagens, vídeo ao vivo ou um app para celular.  Você também pode usar o ChatGPT para ferramentas integradas e rodar o Open WebUI ou o Jan com um modelo local para conversas que você quer manter no seu computador."
     },
     "cmp:chatgpt:method": {
-      "h": "d87cb461c72f",
-      "t": "Verificamos recursos e limites na documentação da OpenAI, do Open WebUI, do Jan e do Google. A tabela de recursos cobre a versão completa do Open WebUI e o aplicativo de desktop estável do Jan. Também testamos o Jan 0.8.8 com o modelo dele em um Mac mini com 16 GB de memória.\n\nFeedback dos usuários. As fontes de cada aplicativo estão listadas junto com os relatos. Um relato positivo vale um ponto e um misto vale meio ponto.\n\nDesenvolvimento conta os meses em que houve um lançamento datado do aplicativo. Não conseguimos confirmar em quais meses o Google lançou atualizações do Gemini para todos.\n\nImagens. As imagens do ChatGPT são da própria OpenAI, da página do aplicativo na App Store. As duas imagens do Jan são nossas.\n\nA OpenAI criou o ChatGPT e o modelo GPT que editou este guia. O Claude, da Anthropic, fez o primeiro rascunho, e outros dois assistentes concorrentes, o Gemini, do Google, e o Muse, da Meta, ajudaram a organizar os relatos dos usuários."
+      "h": "4259e516f203",
+      "t": "Verificamos recursos e limites na documentação da OpenAI, do Open WebUI, do Jan e do Google. A tabela de recursos cobre a versão completa do Open WebUI e o aplicativo de desktop estável do Jan. Também tentamos o Jan 0.8.8 com seu próprio modelo em um Mac mini com 16 GB de memória.\n\nFeedback de usuários. As fontes de cada aplicativo são listadas com seus relatórios. Um relatório positivo vale um ponto e um misto vale meio.\n\nDesenvolvimento conta meses com um lançamento datado do aplicativo. As notas de lançamento e os anúncios do Workspace do Google mostram atualizações do aplicativo web Gemini em todos os 12 meses.\n\nImagens. As imagens do ChatGPT são da própria OpenAI, de sua página na App Store. As duas imagens do Jan são nossas.\n\nA OpenAI faz o ChatGPT e o modelo GPT que editou este guia. O Claude, da Anthropic, redigiu o texto, e dois outros assistentes concorrentes, Gemini, do Google, e Muse, da Meta, ajudaram a organizar relatórios de usuários."
     },
     "cmp:chatgpt:row:web-search.note": {
       "h": "e8807c43fc7b",
@@ -715,14 +715,6 @@
     "gr:alternatives/chatgpt:Gemini:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
-    },
-    "gr:alternatives/chatgpt:Gemini:Development.s": {
-      "h": "81694126b5e3",
-      "t": "Não conseguimos confirmar em quais meses o Google lançou atualizações do Gemini para todos."
-    },
-    "gr:alternatives/chatgpt:Gemini:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sem registro público"
     },
     "gr:alternatives/chatgpt:Gemini:Performance.s": {
       "h": "c8f8fea7ec23",

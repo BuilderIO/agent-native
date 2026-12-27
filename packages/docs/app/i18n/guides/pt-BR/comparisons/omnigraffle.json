@@ -165,8 +165,8 @@
       "t": "**Não há escala de desenho nem acabamento formal.** Você não tem réguas nem unidades reais para plantas, e uma pessoa alerta que o visual de esboço parece pouco profissional em diagramas voltados a clientes."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "1dfc25dec9ca",
-      "t": "**Desenhos existentes do OmniGraffle não vêm junto.** O Excalidraw não consegue abrir arquivos do OmniGraffle, e um SVG exportado chega como uma única imagem plana e não editável."
+      "h": "d55917223d36",
+      "t": "**Desenhos existentes do OmniGraffle não são transferidos.** O Excalidraw não consegue abrir arquivos OmniGraffle, e um SVG exportado pode chegar como uma imagem plana e não editável (o nosso chegou assim)."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -305,8 +305,8 @@
       "t": "**Você não consegue arrastar uma linha para fora do caminho.** Fluxogramas podem acabar com desvios longos, e seus únicos controles são o estilo DOT ou trocar os layouts."
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
-      "h": "42f8c0ba161e",
-      "t": "**Redes muito grandes podem falhar no navegador.** Um usuário relatou que um diagrama grande falhou no editor web, então teste primeiro uma parte."
+      "h": "0aeb1cf416fb",
+      "t": "**Redes muito grandes podem falhar no navegador.** Um usuário relatou que um diagrama grande falhou no editor web."
     },
     "alt:omnigraffle:app:graphviz.rev.q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -397,8 +397,8 @@
       "t": "Não abre arquivos do OmniGraffle"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "26dc4727d649",
-      "t": "O SVG abre como uma única imagem plana"
+      "h": "2055b6e8c2d9",
+      "t": "SVG pode abrir como uma imagem plana"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",
@@ -763,6 +763,26 @@
     "cmp:omnigraffle:speed[Excalidraw]": {
       "h": "9b19e8f36645",
       "t": "A nota de velocidade do Excalidraw vem do nosso teste de gráfico de assentos com o tldraw. Ambos os editores foram executados offline em nossas próprias páginas de teste, com 3,240 assentos por gráfico. O OmniGraffle não participou desse teste."
+    },
+    "cmp:omnigraffle:trial.scope": {
+      "h": "8415a66a196a",
+      "t": "Tempos medianos para quatro tarefas, três rodadas em cada um no Graphviz Online e no Mermaid Live Editor · Linux · 27 de dezembro de 2026"
+    },
+    "cmp:omnigraffle:trial.summary": {
+      "h": "b20b43994996",
+      "t": "O Mermaid Live Editor foi mais rápido para abrir, editar e substituir um fluxograma grande. Abrir o grafo com 300 nós levou cerca de 0.68 segundos no Mermaid Live Editor e 1.93 segundos no Graphviz Online. Alterar um rótulo levou cerca de 0.47 segundos contra 3.21 segundos, e substituir todo o texto levou cerca de 0.18 segundos contra 4.47 segundos. Exportar um PNG com 1,216 pixels de largura levou cerca de 0.31 segundos em ambos."
+    },
+    "cmp:omnigraffle:trial.method": {
+      "h": "12ef4df101c5",
+      "t": "Em 27 de dezembro de 2026, cronometramos o Graphviz Online e o Mermaid Live Editor a partir de cópias locais em um computador Linux (8 núcleos, 30 GB de memória), offline no Chromium 156, sem fazer login, com um perfil novo e vazio para cada vez que cada aplicativo foi aberto. Criamos um fluxograma com 300 nós e 450 conexões e o escrevemos em texto DOT e em texto Mermaid. A abertura cronometrou a navegação até o desenho completo aparecer na tela. A alteração de rótulo cronometrou a edição pelo teclado do nome de um nó até o novo desenho aparecer. A substituição cronometrou a colagem de um outro grafo do mesmo tamanho até ele ser desenhado. A exportação cronometrou o clique no download até o arquivo PNG ficar completo, com 1,216 pixels de largura nos dois editores. Verificamos todos os 300 nós, as 450 conexões e os rótulos após cada tarefa. Cada aplicativo tem direito a um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um aplicativo precisou de um segundo ou mais. A exportação levou menos de um segundo nos dois, então ela não conta para a nota. Alternamos qual editor ia primeiro ao longo de três rodadas. Os layouts ficam diferentes em cada editor. O Graphviz Online desenhou o grafo como uma única coluna alta, então a imagem completa é difícil de ler de relance. Estas notas comparam apenas esses dois editores no Linux. Elas não abrangem as páginas hospedadas, o Excalidraw, o draw.io ou o tldraw, e não são combinadas com esses testes."
+    },
+    "cmp:omnigraffle:trial.gn[Graphviz Online]": {
+      "h": "5017ddac59b2",
+      "t": "Esta nota vem de um teste separado no Linux apenas contra o outro editor. Ela não é combinada com o draw.io, o Excalidraw ou o tldraw."
+    },
+    "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
+      "h": "5017ddac59b2",
+      "t": "Esta nota vem de um teste separado no Linux apenas contra o outro editor. Ela não é combinada com o draw.io, o Excalidraw ou o tldraw."
     }
   }
 }

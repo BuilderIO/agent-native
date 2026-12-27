@@ -45,12 +45,12 @@
       "t": "Fonctionnalités"
     },
     "rev:photocraft:tradeoff": {
-      "h": "46b07b247503",
-      "t": "**Vérifiez vos retouches avant de changer d’outil.** Les courbes, les masques et les modes de fusion couvrent les retouches couleur courantes, mais les plug-ins Photoshop ne se chargent pas et une commande non prise en charge peut interrompre une action."
+      "h": "52752550e80d",
+      "t": "**Une commande non prise en charge peut arrêter une action Photoshop.** PhotoCraft couvre le travail couleur quotidien avec Curves, les masques et les modes de fusion, mais les plugins Photoshop ne se chargeront pas."
     },
     "rev:photocraft:takeaway": {
-      "h": "1a6b71f8d763",
-      "t": "**Essayez PhotoCraft pour des projets personnels ou comme second éditeur PSD.** Il est en alpha précoce, enregistrez donc souvent, gardez vos originaux et vérifiez les résultats avant de partager.\n\n**Gardez Photoshop pour les plug-ins, les détourtages propres, Generative Fill ou les Smart Objects déformés.** Notre image de remplacement a perdu la déformation et est sortie plate."
+      "h": "e226c31f420f",
+      "t": "**PhotoCraft fonctionne bien comme second éditeur PSD pour des projets personnels.** Il est en alpha précoce, et les utilisateurs signalent des plantages pendant l’édition.\n\n**Gardez Photoshop pour les plugins, des détourages propres, Generative Fill ou des objets dynamiques déformés.** Notre image de remplacement a perdu la déformation et est ressortie plate."
     },
     "rev:photocraft:activity": {
       "h": "fe7af1f4f9a4",
@@ -73,8 +73,8 @@
       "t": "**PhotoCraft est gratuit et open source, sans compte requis.** Vous pouvez l’utiliser hors ligne sur Mac, Windows et Linux."
     },
     "rev:photocraft:v.bad[0]": {
-      "h": "0a15607b97bf",
-      "t": "**Enregistrez souvent et gardez l’original.** Des utilisateurs signalent des plantages pendant la retouche, notamment lors de la fusion de calques, ainsi que des ralentissements dans les menus et les réglages."
+      "h": "ccb9eae94774",
+      "t": "**Les utilisateurs signalent des plantages pendant l’édition**, y compris lors de la fusion de calques. Certains signalent aussi des menus et des réglages lents."
     },
     "rev:photocraft:v.bad[1]": {
       "h": "88bfb781e9a4",
@@ -129,12 +129,12 @@
       "t": "Des boucles lisses au-dessus d’une vague douce dans Photoshop"
     },
     "rev:photocraft:perf": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor a exporté un PNG plein format en environ la moitié du temps** de PhotoCraft sur le même Mac. Pour ouvrir et enregistrer un PSD en calques, la différence était de moins d'une demi-seconde dans chaque sens."
+      "h": "562314cf48bf",
+      "t": "**Compositor a exporté un PNG pleine taille en environ la moitié du temps** de PhotoCraft sur le même Mac. Compositor a aussi ouvert et enregistré un PSD en calques plus vite, de moins d’une demi-seconde par tâche."
     },
     "rev:photocraft:method[0][0]": {
-      "h": "36e156d1f184",
-      "t": "Avec un abonnement annuel aux États-Unis, Photoshop coûte $22.99 par mois seul ou $19.99 par mois avec Lightroom. Si PhotoCraft vous semble lent, vérifiez les réglages de carte graphique et de mémoire."
+      "h": "8eb67fccb978",
+      "t": "Avec une formule annuelle US, Photoshop coûte $22.99 par mois seul ou $19.99 par mois avec Lightroom."
     },
     "rev:photocraft:method[1][0]": {
       "h": "1c48a9b2eb7d",
@@ -225,8 +225,8 @@
       "t": "Vos anciens PSD auront-ils le même rendu ?"
     },
     "rev:photocraft:compat.body": {
-      "h": "8ffc532706db",
-      "t": "**Le texte, les niveaux et les courbes avaient l’apparence attendue dans nos petits exemples Mac.** Vérifiez les masques, les remplissages de motifs, les calques Teinte/Saturation, l’écrêtage avec les modes de fusion, les fichiers 32 bits et les plans de travail avant de changer d’application."
+      "h": "515b848a9d2e",
+      "t": "**Text, Levels et Curves semblaient corrects dans nos petits échantillons sur Mac.** Les masques, les motifs, Hue/Saturation et le clipping avec les blend modes présentaient des différences.\n\nLa comparaison des couleurs exclut les fichiers 32-bit et les artboards."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -237,8 +237,8 @@
       "t": "Les traits de pinceau sont-ils lisses ?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "75717288d7a7",
-      "t": "**Les grands pinceaux doux ont produit des traits lisses, mais les courbes tracées rapidement avec un petit pinceau dur étaient anguleuses.** Si vous encrez ou écrivez à la main, essayez d’abord votre stylet, car nous n’avons utilisé qu’une souris."
+      "h": "9f86671ec5e0",
+      "t": "**Les gros pinceaux doux donnaient des traits lisses, mais les courbes rapides avec un petit pinceau dur sortaient anguleuses.** Nous avons utilisé uniquement une souris."
     },
     "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
       "h": "a3deba6c417a",
@@ -501,8 +501,8 @@
       "t": "Un réglage de couleur aura-t-il le même rendu dans Photoshop ?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "4f677ffdb0cf",
-      "t": "**Vérifiez les calques de réglage avant de renvoyer un PSD.** Dans les applications Mac, un réglage Teinte/Saturation donnait un résultat presque identique, mais un autre fichier présentait une différence de couleur visible."
+      "h": "0f8bc585bfda",
+      "t": "**Les calques de réglage peuvent modifier la couleur à l’importation.** Dans les applications Mac, un réglage Hue/Saturation semblait presque identique, mais un autre fichier présentait une différence de couleur visible."
     },
     "rev:photocraft:st:color-adjustments.img[0].alt": {
       "h": "d849865cbf24",

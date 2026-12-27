@@ -165,8 +165,8 @@
       "t": "**A escrita à mão pode cair no lugar errado.** Sublinhados e destaques podem ficar cerca de duas linhas acima de suas palavras."
     },
     "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "3c988faba7d1",
-      "t": "**Não confie na exportação como seu único backup.** A exportação falhou e o menu Arquivo travou quando tentamos, então guarde outra cópia."
+      "h": "1ec16dfb73eb",
+      "t": "**A exportação de notebook falhou no Agent-Native.** O menu File travou e não conseguimos exportar um notebook quando tentamos."
     },
     "alt:onenote:app:notecraft.rev.bad[2]": {
       "h": "477933db0414",

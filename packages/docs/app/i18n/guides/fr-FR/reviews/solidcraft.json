@@ -37,12 +37,12 @@
       "t": "Fonctionnalités"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "6a9e84a5a616",
-      "t": "**Demandez une copie STEP avant de changer.** SolidCraft n'a pas pu ouvrir les fichiers de pièces SOLIDWORKS natifs. Avec STEP, vous pouvez modifier la forme, mais vous perdez les esquisses et les appariements d'origine."
+      "h": "f515a54282f9",
+      "t": "**Les pièces SOLIDWORKS natives ne se sont pas ouvertes.** Une copie STEP vous permet de modifier la forme dans SolidCraft, mais elle laisse derrière elle les esquisses et les contraintes d'origine."
     },
     "rev:solidcraft:takeaway": {
-      "h": "efaf5797362c",
-      "t": "**Essayez SolidCraft pour les nouvelles pièces que vous prévoyez d’imprimer.** Commencez par un boîtier ou une équerre, modifiez une dimension et vérifiez le dessin avant de l’envoyer.\n\nPour vos projets personnels, SOLIDWORKS propose aussi l’édition Makers à $48 par an. SOLIDWORKS commercial ne peut pas ouvrir les fichiers Makers natifs.\n\n**Gardez SOLIDWORKS si vos clients doivent pouvoir modifier vos esquisses ou vos assemblages.** Une copie STEP ne conserve pas l’historique de conception.\n\nSi vous devez planifier des découpes pour une fraiseuse, SOLIDWORKS inclut des fonctions de fraisage de base avec un abonnement. FreeCAD est une option gratuite pour cette tâche."
+      "h": "24026ddb1091",
+      "t": "**SolidCraft convient aux nouvelles pièces que vous prévoyez d'imprimer.** Les esquisses restent modifiables et il exporte des dessins STL, 3MF et multi-vues, même si nous n'avons pas testé nous-mêmes les exports de maillage.\n\nPour des projets de loisirs, SOLIDWORKS propose aussi une édition Makers annuelle à $48. La version commerciale de SOLIDWORKS ne peut pas ouvrir les fichiers Makers natifs.\n\n**Gardez SOLIDWORKS si des clients doivent réviser vos esquisses ou vos assemblages.** Une copie STEP laisse derrière elle l'historique de conception.\n\nSi vous devez prévoir des coupes pour une fraiseuse, SOLIDWORKS inclut un fraisage de base avec un abonnement. FreeCAD est une option gratuite pour ce travail."
     },
     "rev:solidcraft:feedback": {
       "h": "9008acde0202",
@@ -81,8 +81,8 @@
       "t": "**Il vous faudra un autre outil pour le fraisage.** SOLIDWORKS inclut des fonctions de fraisage de base avec un abonnement, tandis que SolidCraft indique que l’usinage figure sur sa feuille de route."
     },
     "rev:solidcraft:perf": {
-      "h": "c5a1f6fb5075",
-      "t": "**SolidCraft semble beaucoup plus réactif que FreeCAD** à l'ouverture et à l'export d'un gros assemblage STEP. FreeCAD peut sembler légèrement plus rapide pour redimensionner tout le modèle, mais enregistrez d'abord, car le nôtre a planté une fois pendant un redimensionnement.\n\nSOLIDWORKS n'est pas chronométré ici car il ne fonctionne que sous Windows, et les vitesses peuvent différer sur d'autres modèles."
+      "h": "0b4ca7e3b9b6",
+      "t": "**SolidCraft semble beaucoup plus réactif que FreeCAD** lorsqu'il ouvre et exporte un gros assemblage STEP. FreeCAD était légèrement plus rapide pour mettre tout le modèle à l'échelle, même s'il a planté une fois pendant cette tâche.\n\nSOLIDWORKS n'est pas chronométré ici car il ne fonctionne que sous Windows, et les vitesses peuvent différer sur d'autres modèles."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -113,8 +113,8 @@
       "t": "Puis-je utiliser mes pièces SOLIDWORKS dans SolidCraft ?"
     },
     "rev:solidcraft:compat.body": {
-      "h": "984f11d2b284",
-      "t": "**Vérifiez que les pièces importées ne présentent pas de surfaces ouvertes.** SolidCraft indique que ses contrôles d’interférences les ignorent."
+      "h": "971247300d04",
+      "t": "**Les contrôles d'interférence ignorent les surfaces ouvertes.** Le guide STEP de SolidCraft indique que seuls les solides fermés sont vérifiés pour les chevauchements."
     },
     "rev:solidcraft:compat.evidence": {
       "h": "f004e6185d29",
@@ -141,8 +141,8 @@
       "t": "0 pièce sur 10 ouverte"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "d5e0b546d6ec",
-      "t": "Les pièces natives (.sldprt) ne se sont pas ouvertes (0 sur 10), et les assemblages natifs (.sldasm) ne sont pas pris en charge. **Enregistrez une copie STEP** tant que vous avez encore SOLIDWORKS."
+      "h": "f516a85473ce",
+      "t": "Les pièces natives (.sldprt) ne se sont pas ouvertes (0 sur 10), et SolidCraft ne documente aucune prise en charge des assemblages natifs (.sldasm). **Vous avez besoin d'une copie STEP** depuis SOLIDWORKS à la place."
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -157,16 +157,16 @@
       "t": "Export documenté"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "d18b4c25d64e",
-      "t": "Vérifiez les dimensions dans votre logiciel de tranchage avant d’imprimer. Nous n’avons testé aucun des deux exports."
+      "h": "cfb8e2b8a7b1",
+      "t": "Documenté dans le guide de fichiers de SolidCraft, même si nous n'avons pas testé les exports STL ou 3MF dans un trancheur."
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
       "t": "Rouvre comme corps solide"
     },
     "rev:solidcraft:compat.table.row[3].c[1]": {
-      "h": "46c631519583",
-      "t": "Dans Agent-Native, ⌘S enregistre dans SolidCraft, utilisez donc Télécharger le design pour conserver une copie locale .sc. Rouvrir un fichier .sc téléchargé a conservé le corps solide intact."
+      "h": "b406bbfa044e",
+      "t": "Dans Agent-Native, ⌘S enregistre dans SolidCraft, donc utilisez Download design pour conserver une copie locale .sc. Rouvrir la nôtre a conservé le corps solide intact."
     },
     "rev:solidcraft:story:revise-a-part.heading": {
       "h": "7a39147eb2f0",
@@ -189,8 +189,8 @@
       "t": " ou donner de l’épaisseur à une surface pour en faire un solide. Si vous vendez un support en plusieurs tailles, vous pouvez conserver différents ensembles de dimensions dans un même modèle."
     },
     "rev:solidcraft:story:revise-a-part.b[2].t[0]": {
-      "h": "9f1c0635469c",
-      "t": "**Avec un assemblage, vérifiez comment les pièces se déplacent les unes par rapport aux autres.** Une copie STEP vous donne les formes sans les esquisses ni les contraintes d’assemblage. Déverrouillez donc les pièces et ajoutez des articulations là où elles doivent coulisser ou pivoter."
+      "h": "bf1659871c70",
+      "t": "**Les assemblages STEP importés démarrent verrouillés ensemble.** Ils arrivent sans esquisses ni contraintes, donc utilisez Unlock Contents et ajoutez des liaisons là où les pièces doivent glisser ou tourner."
     },
     "rev:solidcraft:story:inspect-a-section.heading": {
       "h": "ea11a31f849f",
@@ -229,16 +229,16 @@
       "t": ". Vous pouvez annuler toutes les modifications apportées pour une même demande."
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "ffeedd6f3458",
-      "t": "Nous n’avons pas essayé l’assistant nous-mêmes. Vérifiez les dimensions avant de fabriquer la pièce."
+      "h": "2c42576571fe",
+      "t": "Nous n'avons pas essayé l'assistant nous-mêmes, donc nous n'avons pas vérifié l'exactitude de ses dimensions."
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
       "t": "Comment préparer une pièce pour l’impression ?"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "bcb34b3b274d",
-      "t": "**Avant l’export, vérifiez que chaque élément à imprimer est sélectionné.** Enregistrez un fichier STL ou 3MF et vérifiez les dimensions dans votre trancheur."
+      "h": "76d9340bbb17",
+      "t": "**L'export n'inclut que les corps sélectionnés.** SolidCraft enregistre des fichiers STL ou 3MF pour votre trancheur."
     },
     "rev:solidcraft:story:3d-printing.b[1].t[0]": {
       "h": "85bb7b15b487",
@@ -413,8 +413,8 @@
       "t": "SOLIDWORKS inclut Visualize avec Professional et Premium, mais pas avec l’offre Standard. SolidCraft décrit un espace de travail Render intégré."
     },
     "rev:solidcraft:note:interference": {
-      "h": "9d6428018cc1",
-      "t": "Le guide STEP de SolidCraft indique que la vérification des interférences ignore les surfaces ouvertes. Vérifiez d’abord que les pièces importées ne présentent pas d’interstices."
+      "h": "6db2d171a595",
+      "t": "Le guide STEP de SolidCraft indique que les contrôles d'interférence ignorent les surfaces ouvertes, donc seuls les solides fermés sont vérifiés."
     },
     "rev:solidcraft:note:glb-export": {
       "h": "435326df8a4b",
@@ -465,8 +465,8 @@
       "t": "Les deux permettent d’importer des modèles maillés pour s’en servir de point de départ."
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "f1ad16632eeb",
-      "t": "Vérifiez l’agencement dans votre logiciel de découpe avant l’impression."
+      "h": "aa7cfa978fdb",
+      "t": "Export documenté pour l'impression 3D ; nous ne l'avons pas testé dans un trancheur."
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",
