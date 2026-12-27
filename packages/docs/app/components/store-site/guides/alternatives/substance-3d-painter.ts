@@ -23,7 +23,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "With Substance 3D Painter you turn your model around and **paint straight onto it**. Drop a rusty metal on a robot, and the rust finds the edges by itself. You build up layers much as you would in Photoshop, except that each one can also be shiny, rough or raised. The one-time purchase on Steam covers Painter 2026.",
+        "Substance 3D Painter lets you **paint straight onto a 3D model** in layers that control color, roughness, shine and height. Edge wear and dirt masks adapt automatically to each prop.",
       good: [
         "**Reuse a finish across props.** A mask can follow the edges of each model so you don’t have to paint every scratch.",
         "**Adjust materials from Designer.** The sliders the author shares stay available in Painter.",
@@ -38,6 +38,13 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=44888987",
           kind: "good",
+        },
+        {
+          emphasis: "easily run out of VRAM",
+          text: "With 16GB I can easily run out of VRAM and encounter serious slow downs when working with multiple 4K texture sets in Substance Painter.",
+          source: "Hacker News, September 21, 2022",
+          url: "https://news.ycombinator.com/item?id=32924959",
+          kind: "bad",
         },
       ],
       link: [
@@ -85,13 +92,13 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       review: {
         intro: "",
         good: [
-          "**Wear can follow the edges.** On a camera model, TextureCraft’s command-line tool exposed metal around the lens rims.",
+          "**Wear can follow the edges.** On a camera model, TextureCraft’s edge-wear generator exposed metal around the lens rims.",
           "**Paint across a seam in one stroke.** TextureCraft says the brush follows the surface across cuts in the flat texture without marking the far side of the model.",
           "**An agent can repeat a finish across several props.** TextureCraft lists baking maps, adding layers, painting and exporting as jobs for an agent. We finished the camera without one.",
         ],
         bad: [
           "**Try File > New Project if your model won’t open.** That worked for an OBJ file that failed to open directly in TextureCraft on a Mac.",
-          "**Leave room for large files.** One user reported that a TextureCraft 0.3 project with four large texture tiles and a couple of layers took more than 1 GB.",
+          "**Leave room for large files.** One user reported that a TextureCraft project with four large texture tiles and a couple of layers took more than 1 GB.",
         ],
         quotes: [
           {
@@ -276,7 +283,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     heading: "Can I keep working on my Painter projects?",
     table: {
       takeaway:
-        "Finish SPP projects in Painter and keep the SPP files as the editable originals.",
+        "**Finish SPP projects in Painter** and keep the SPP files as the editable originals.",
       columns: ["Painter .spp in", "Layers after the move", "What to expect"],
       rows: [
         {
