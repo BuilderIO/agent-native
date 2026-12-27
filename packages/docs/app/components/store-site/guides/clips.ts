@@ -1014,3 +1014,12 @@ export const immichLandscapes: StudyClip = {
   height: 800,
   alt: "Immich's Landscapes album with 13 photos in a grid. The first photo, white houses above a green coast, opens full-screen, then steps to a dusky valley and a misty heath before returning to the grid.",
 };
+
+export const librecadIsland: StudyClip = {
+  src: "/store-preview/guides/librecad/librecad-island-clip.mp4?v=c8f67ee3ad",
+  poster:
+    "/store-preview/guides/librecad/librecad-island-clip.webp?v=decf111c91",
+  width: 1280,
+  height: 800,
+  alt: "LibreCAD floor plan of a made-up studio. Window Zoom boxes the kitchen island, showing its 2410 dimension, then Auto Zoom returns to the full plan.",
+};
