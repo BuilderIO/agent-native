@@ -1,8 +1,6 @@
 import type { GuideData } from "./types";
 
 // i18n-copy-ignore: i18n-raw-literal-disable-file for English source translated by the guide loader.
-// Draft: not registered yet, so the page isn't published. The four free
-// options are ungraded and stay out of the table; see gridIntro.
 const skydive = "https://openai.com/index/meet-skydive/";
 export const openaiSkydive: GuideData = {
   slug: "openai-skydive",

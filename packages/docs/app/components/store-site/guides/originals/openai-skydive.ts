@@ -1,7 +1,6 @@
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
-// Draft: not registered yet, so the page isn't published.
 export const openaiSkydive: OriginalGuide = {
   slug: "openai-skydive",
   name: "Skydive",
