@@ -796,13 +796,19 @@ export default defineAction({
     const maxAttempts = dataOperations ? MAX_DATA_CAS_ATTEMPTS : 1;
     for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
       const result = await db.transaction(async (tx) => {
-        const [existing] = await tx
+        const board = tx
           .select({
             data: schema.designs.data,
             dataOperationRevisions: schema.designs.dataOperationRevisions,
           })
           .from(schema.designs)
           .where(eq(schema.designs.id, id));
+        // Independent placements share one JSON row. Read it after prior
+        // writers finish. Snapshots must detect races, and restores lock
+        // files before the board, so keep their existing conditional writes.
+        const [existing] = await (dataOperations && !restoreClaims?.length
+          ? board.for("no key update")
+          : board);
         if (!existing) {
           fail("Design was not found.", {
             errorCode: "design_not_found",

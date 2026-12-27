@@ -73,6 +73,8 @@ interface DuplicateBatchState {
   completedSourceIds: Set<string>;
   copyIds: Set<string>;
   pendingFilenames: Set<string>;
+  failedFilenames: string[];
+  toastId?: string;
 }
 
 const duplicateBatchStatesByPendingMap = new WeakMap<
@@ -98,6 +100,7 @@ function duplicateBatchState(
       completedSourceIds: new Set(),
       copyIds: new Set(),
       pendingFilenames: new Set(),
+      failedFilenames: [],
     };
     batches.set(historyBatchId, state);
   }
@@ -1008,10 +1011,14 @@ export function runDuplicateScreen(
       );
       recoveries.delete(filename);
       pendingFilenames.delete(filename);
-      toast.add({
-        type: "success",
-        title: t("designEditor.toasts.screenDuplicated"),
-      });
+      if (!duplicateBatch?.failedFilenames.length) {
+        const toastId = toast.add({
+          id: duplicateBatch?.toastId,
+          type: "success",
+          title: t("designEditor.toasts.screenDuplicated"),
+        });
+        if (duplicateBatch) duplicateBatch.toastId = toastId;
+      }
       return nextId;
     })
     .catch(async (error: unknown) => {
@@ -1150,7 +1157,22 @@ export function runDuplicateScreen(
       await queryClient.invalidateQueries({
         queryKey: ["action", "get-design"],
       });
-      toast.add({ type: "error", title: errorMessage });
+      if (
+        duplicateBatch &&
+        !survivingFileId &&
+        (duplicateFileId || !createMayHaveSaved(error))
+      ) {
+        const failed = duplicateBatch.failedFilenames;
+        failed.push(filename);
+        duplicateBatch.toastId = toast.add({
+          id: duplicateBatch.toastId,
+          type: "error",
+          title: `${t("designEditor.toasts.screenDuplicateError")} (${failed.length}/${duplicateBatch.sourceIds.size})`,
+          description: failed.join(", "),
+        });
+      } else {
+        toast.add({ type: "error", title: errorMessage });
+      }
       return undefined;
     })
     .finally(() => {

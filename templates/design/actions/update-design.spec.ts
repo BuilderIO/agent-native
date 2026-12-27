@@ -246,8 +246,7 @@ vi.mock("../server/db/index.js", () => {
   const select = () => ({
     from: (table: unknown) => ({
       where: (predicate: Predicate) => {
-        let locked = false;
-        const result = (async () => {
+        const read = async (locked: boolean) => {
           if (table === schema.designLocalhostConnections) {
             return mocks.state.connections.filter((connection) =>
               matches(predicate, connection),
@@ -263,11 +262,11 @@ vi.mock("../server/db/index.js", () => {
               matches(predicate, file),
             );
           }
-          await mocks.waitAtReadGate();
-          // A waiting FOR UPDATE sees the preceding writer's committed row.
+          // A waiting locking read sees the preceding writer's committed row.
           // An unlocked read can be stale by the time the update runs.
           if (locked) mocks.state.competingCommit?.();
           const snapshot = { ...mocks.state.row };
+          await mocks.waitAtReadGate();
           if (!locked) mocks.state.competingCommit?.();
           mocks.state.afterDesignRead?.();
           return matches(predicate, snapshot)
@@ -279,16 +278,23 @@ vi.mock("../server/db/index.js", () => {
                 },
               ]
             : [];
-        })();
-        return Object.assign(result, {
-          for: (lock: "update") => {
-            locked = lock === "update" && table === schema.designs;
-            if (lock === "update" && table === schema.designFiles) {
+        };
+        return {
+          then(
+            resolve: (rows: unknown) => void,
+            reject: (error: unknown) => void,
+          ) {
+            return read(false).then(resolve, reject);
+          },
+          for: (lock: "update" | "no key update") => {
+            if (table === schema.designs) {
+              mocks.state.selectForUpdateTables.push(`designs ${lock}`);
+            } else if (table === schema.designFiles) {
               mocks.state.selectForUpdateTables.push("designFiles");
             }
-            return result;
+            return read(true);
           },
-        });
+        };
       },
     }),
   });
@@ -801,7 +807,9 @@ describe("update-design data concurrency", () => {
         operationRevision: 1,
       } as never),
     ).resolves.toMatchObject({ changed: true });
+    // oracle-change: restores must take file locks before writing the board.
     expect(mocks.state.selectForUpdateTables).toContain("designFiles");
+    expect(new Set(mocks.state.selectForUpdateTables).size).toBe(1);
     expect(
       JSON.parse(mocks.state.row.data!).screenMetadata["restored-file-1"],
     ).toEqual(editedMetadata);
@@ -1457,8 +1465,9 @@ describe("update-design data concurrency", () => {
   it("places a duplicate while other frames keep committing to the board", async () => {
     let writes = 0;
     mocks.state.competingCommit = () => {
-      const board = JSON.parse(mocks.state.row.data!);
-      board.canvasFrames["frame-b"].x = 600 + ++writes;
+      const board = JSON.parse(mocks.state.row.data ?? "{}");
+      writes += 1;
+      board.canvasFrames["frame-b"].x = 600 + writes;
       mocks.state.row.data = JSON.stringify(board);
     };
     const copy = { ...BASE_DATA.canvasFrames["frame-a"], x: 456 };
@@ -1470,7 +1479,11 @@ describe("update-design data concurrency", () => {
     } as never);
 
     // oracle-change: placement must preserve the other frame's committed move.
-    expect(JSON.parse(mocks.state.row.data!).canvasFrames).toMatchObject({
+    expect(mocks.state.selectForUpdateTables).toEqual([
+      "designs no key update",
+    ]);
+    const saved = JSON.parse(mocks.state.row.data ?? "{}");
+    expect(saved.canvasFrames).toMatchObject({
       "frame-b": { x: 601 },
       copy,
     });
@@ -2026,7 +2039,7 @@ describe("update-design data concurrency", () => {
   });
 
   it("refuses a snapshot as a typed 409 when another write lands first", async () => {
-    mocks.state.afterDesignRead = () => {
+    mocks.state.competingCommit = () => {
       mocks.state.row.data = JSON.stringify({ ...BASE_DATA, raced: true });
     };
 
@@ -2042,6 +2055,8 @@ describe("update-design data concurrency", () => {
         /changed while this snapshot was being saved/,
       ),
     });
+    // oracle-change: snapshots must still detect an intervening commit.
+    expect(mocks.state.selectForUpdateTables).toEqual([]);
   });
 
   it("keeps a corrupt stored design as a plain error so it stays a 500", async () => {
