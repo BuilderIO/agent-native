@@ -716,6 +716,10 @@
     "alt:openai-skydive:app:deskdive.rev.qa[0].sources[1]": {
       "h": "51eabd3ee4eb",
       "t": "Configurações de fala do DeskDive"
+    },
+    "alt:openai-skydive:app:freefall.slides[1].alt": {
+      "h": "d948898cec2e",
+      "t": "Planilha do LibreOffice Calc com uma janela de texto aberta na configuração do modelo local do Freefall usada em nosso teste, mostrando o provedor local do Ollama e nenhum serviço hospedado"
     }
   }
 }

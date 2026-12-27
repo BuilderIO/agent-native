@@ -716,6 +716,10 @@
     "alt:openai-skydive:app:deskdive.rev.qa[0].sources[1]": {
       "h": "51eabd3ee4eb",
       "t": "DeskDive 음성 설정"
+    },
+    "alt:openai-skydive:app:freefall.slides[1].alt": {
+      "h": "d948898cec2e",
+      "t": "테스트에 사용된 Freefall 로컬 모델 구성을 보여주는 텍스트 창이 열린 LibreOffice Calc 시트, 로컬 Ollama 공급자를 표시하고 호스팅 서비스는 없음"
     }
   }
 }

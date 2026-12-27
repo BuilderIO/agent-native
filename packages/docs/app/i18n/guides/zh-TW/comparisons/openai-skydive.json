@@ -716,6 +716,10 @@
     "alt:openai-skydive:app:deskdive.rev.qa[0].sources[1]": {
       "h": "51eabd3ee4eb",
       "t": "DeskDive 語音設定"
+    },
+    "alt:openai-skydive:app:freefall.slides[1].alt": {
+      "h": "d948898cec2e",
+      "t": "開啟了我們測試中使用的 Freefall 本地模型設定文字視窗的 LibreOffice Calc 工作表，顯示本機 Ollama 提供者且沒有託管服務"
     }
   }
 }

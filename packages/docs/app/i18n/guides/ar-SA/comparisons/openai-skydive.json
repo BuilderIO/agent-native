@@ -716,6 +716,10 @@
     "alt:openai-skydive:app:deskdive.rev.qa[0].sources[1]": {
       "h": "51eabd3ee4eb",
       "t": "إعدادات الكلام في DeskDive"
+    },
+    "alt:openai-skydive:app:freefall.slides[1].alt": {
+      "h": "d948898cec2e",
+      "t": "ورقة LibreOffice Calc مع نافذة نصية مفتوحة على إعدادات نموذج Freefall المحلي المستخدمة في اختبارنا، تظهر موفر Ollama المحلي ولا توجد خدمات مستضافة"
     }
   }
 }
