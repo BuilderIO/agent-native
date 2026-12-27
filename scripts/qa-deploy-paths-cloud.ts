@@ -198,6 +198,24 @@ export function fetchWithTimeout(
   return fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
 }
 
+// Takes no `init`, so a write cannot be repeated through it. The failure summary
+// leaves out error messages because they can name the deployment's host.
+export async function fetchReadWithOneRetry(
+  url: string,
+  onRetry: (firstFailure: string) => void,
+): Promise<Response> {
+  try {
+    return await fetchWithTimeout(url);
+  } catch (error) {
+    assert.ok(error instanceof Error);
+    const code = (error.cause as { code?: unknown } | undefined)?.code;
+    onRetry(
+      typeof code === "string" ? `${error.name} (${code})` : `${error.name}`,
+    );
+    return fetchWithTimeout(url);
+  }
+}
+
 function runNetlifyApi(method: string, data: unknown): string {
   return runQuiet(
     "npx",
