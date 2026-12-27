@@ -25,6 +25,21 @@ function note(text: PictureNote, ...files: string[]) {
 }
 
 credit(
+  {
+    text: "Hannes Röst",
+    href: "https://commons.wikimedia.org/wiki/File:Fronalpstock_big.jpg",
+    license: {
+      name: "CC BY-SA 3.0",
+      href: "https://creativecommons.org/licenses/by-sa/3.0/",
+    },
+  },
+  "/store-preview/guides/originals/tinypng.jpg",
+);
+credit(
+  { text: "dbdiagram.io", href: "https://dbdiagram.io/" },
+  "/store-preview/guides/dbdiagram-io/diagram-dbdiagram.webp",
+);
+credit(
   { text: "Ableton", href: "https://www.ableton.com/en/press/" },
   "/store-preview/guides/ableton-live/ableton-live-main.webp",
 );

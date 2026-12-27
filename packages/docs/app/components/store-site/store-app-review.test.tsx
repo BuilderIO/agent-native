@@ -696,11 +696,11 @@ it.each(["lucidchart", "omnigraffle"])(
   },
 );
 
-it("keeps the Clips recording first on Loom and shows a new view below the Darktable clip", async () => {
+it("shows a different view below the opening on Loom and Lightroom", async () => {
   const loom = await servedPage("loom");
   expect(
     loom.querySelector("#option-clips figure img")?.getAttribute("src"),
-  ).toContain("clips-recording.png");
+  ).toContain("clips-cut.webp");
   const lightroom = await servedPage("lightroom");
   const gallery = lightroom.querySelector("#option-darktable figure");
   expect(gallery?.querySelector("img")?.getAttribute("src")).toContain(

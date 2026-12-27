@@ -1,4 +1,3 @@
-import { musescorePlay } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -121,9 +120,9 @@ export const musescore: AppGuide = {
     {
       kind: "images",
       id: "notation-and-parts",
-      heading: "Can MuseScore Studio write, play back and split parts for an ensemble?",
-      clip: musescorePlay,
-      body: "**Yes, with linked parts and live playback at any ensemble size.** Note values sit along the top toolbar beside palettes for dynamics and articulations, and playback follows the score bar by bar in the piano study below.\n\nEach player also gets a linked part tab, as in the Violoncello part of Beethoven’s Grosse Fuge below, ready to export as separate PDFs, audio or MusicXML without a paid edition.",
+      heading:
+        "Can MuseScore Studio write, play back and split parts for an ensemble?",
+      body: "**Yes, with linked parts and playback.** Note values sit along the top toolbar beside palettes for dynamics and articulations, and playback follows the score bar by bar in the opening clip.\n\nEach player also gets a linked part tab, as in the Violoncello part of Beethoven’s Grosse Fuge below, ready to export as separate PDFs, audio or MusicXML without a paid edition.",
       images: [
         {
           label: "MuseScore Studio, cello part",
