@@ -389,8 +389,8 @@
       "t": "Comparer les alternatives à dbdiagram.io"
     },
     "orig:dbdiagram-io:perf.summary": {
-      "h": "1a57a9a85278",
-      "t": "Pour un gros diagramme que vous consultez souvent, **drawDB nous a remis au travail plus tôt après sa réouverture ou la réorganisation des tables.** ChartDB n’a été plus rapide qu’après l’import du fichier SQL.\n\nDans drawDB, le diagramme apparaît vite, puis la page se fige un moment. Nos temps incluent cette attente.\n\nLes diagrammes plus petits peuvent se comporter différemment. Nous n’avons pas chronométré dbdiagram.io."
+      "h": "f659e7eab512",
+      "t": "Pour un grand diagramme que vous revisitez souvent, **drawDB nous a remis au travail plus tôt après la réouverture du diagramme ou la réorganisation des tables.** ChartDB n’a été plus rapide qu’après l’importation du fichier SQL.\n\nDans drawDB, le diagramme s’affiche vite, puis la page se fige un moment. Nos temps incluent cette attente.\n\nLes diagrammes plus petits peuvent se comporter différemment. Nous avons testé dbdiagram.io séparément face à drawDB avec 1,600 tables."
     },
     "orig:dbdiagram-io:perf.scope": {
       "h": "aecd04a902a6",
@@ -585,8 +585,8 @@
       "t": "Temps médian jusqu'à ce que la page soit à nouveau prête à être utilisée, trois tours chacun · 26 décembre 2026"
     },
     "cmp:dbdiagram-io:trial.summary": {
-      "h": "1a57a9a85278",
-      "t": "Pour un gros diagramme que vous consultez souvent, **drawDB nous a remis au travail plus tôt après sa réouverture ou la réorganisation des tables.** ChartDB n’a été plus rapide qu’après l’import du fichier SQL.\n\nDans drawDB, le diagramme apparaît vite, puis la page se fige un moment. Nos temps incluent cette attente.\n\nLes diagrammes plus petits peuvent se comporter différemment. Nous n’avons pas chronométré dbdiagram.io."
+      "h": "f659e7eab512",
+      "t": "Pour un grand diagramme que vous revisitez souvent, **drawDB nous a remis au travail plus tôt après la réouverture du diagramme ou la réorganisation des tables.** ChartDB n’a été plus rapide qu’après l’importation du fichier SQL.\n\nDans drawDB, le diagramme s’affiche vite, puis la page se fige un moment. Nos temps incluent cette attente.\n\nLes diagrammes plus petits peuvent se comporter différemment. Nous avons testé dbdiagram.io séparément face à drawDB avec 1,600 tables."
     },
     "cmp:dbdiagram-io:trial.method": {
       "h": "7d9516fbe264",
@@ -672,14 +672,6 @@
       "h": "e0ca338739e9",
       "t": "Essayer drawDB sans compte"
     },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:Performance.s": {
-      "h": "069845512edb",
-      "t": "dbdiagram.io fonctionne sur le site de son créateur, tandis que nous avons chronométré drawDB et ChartDB à partir de copies installées sur un Mac sans connexion Internet. Le temps mesuré pour dbdiagram.io inclurait ses serveurs et la connexion."
-    },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.s": {
       "h": "e9d0108681fc",
       "t": "Nous n’avons pas vérifié les 10 avis de première main nécessaires pour noter les avis des utilisateurs de dbdiagram.io."
@@ -715,6 +707,26 @@
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",
       "t": "dbdiagram.io affiche un schéma de base de données sous forme de code, à côté des tables liées qu’il décrit"
+    },
+    "cmp:dbdiagram-io:add[0].scope": {
+      "h": "81c16c8e14b9",
+      "t": "1,600 tables · Trois manches sur un seul Mac · 27 décembre 2026"
+    },
+    "cmp:dbdiagram-io:add[0].summary": {
+      "h": "8b4f57808c18",
+      "t": "dbdiagram.io a importé le fichier SQL en 1.5 secondes, contre 4.7 secondes pour drawDB. drawDB a été plus rapide pour supprimer une table et rouvrir le diagramme."
+    },
+    "cmp:dbdiagram-io:add[0].method": {
+      "h": "b0edd7be6f40",
+      "t": "Nous avons alterné l’ordre de passage des applis sur un Mac M4 et retenu le temps médian des trois mesures. Nous avons chronométré l’importation jusqu’à l’apparition des 1,600 tables et la suppression jusqu’à ce qu’il en reste 1,599. Dans dbdiagram.io, nous avons attendu la mise à jour de la barre latérale. Pour rouvrir le projet, nous avons démarré chaque éditeur dans un navigateur neuf. Nous avons utilisé dbdiagram.io en ligne et déconnecté, nous avons donc recollé le diagramme enregistré dedans. La copie locale de drawDB a restauré automatiquement son diagramme enregistré. Le renommage a pris nettement moins d’une seconde dans les deux applis, il n’a donc pas compté."
+    },
+    "cmp:dbdiagram-io:add[0].gn[dbdiagram.io]": {
+      "h": "5df9b9f6d86d",
+      "t": "Nous avons testé dbdiagram.io en ligne et déconnecté. Nous avons recollé le diagramme enregistré dedans, tandis que drawDB tournait en local et le restaurait automatiquement."
+    },
+    "cmp:dbdiagram-io:add[0].gn[drawDB]": {
+      "h": "1c96cbdaded0",
+      "t": "Le tableau principal utilise le test séparé de drawDB face à ChartDB avec 2,000 tables."
     }
   }
 }

@@ -747,6 +747,14 @@
     "cmp:photoshop:qa[4][2]": {
       "h": "5e500dbb9da0",
       "t": "एक्शन समर्थन जांचें"
+    },
+    "alt:photoshop:app:gimp.slides[0].alt": {
+      "h": "b370fe21389b",
+      "t": "कैनवस पर कृत्रिम Saturn पोस्टर वाला GIMP, बैंगनी पहाड़ों पर Saturn और उसके छल्ले, और दाईं ओर Layers पैनल में Saturn, Ice rings और Twilight sky सहित दस नाम वाले लेयर"
+    },
+    "alt:photoshop:app:gimp.slides[1].alt": {
+      "h": "af63a172b226",
+      "t": "GIMP में Saturn पोस्टर पर स्प्लिट प्रीव्यू में Hue-Saturation डायलॉग खुला है, बाईं ओर मूल रंगों के सामने बैंगनी रंग परिवर्तन दिख रहा है, और Layers पैनल में Saturn लेयर चयनित है"
     }
   }
 }

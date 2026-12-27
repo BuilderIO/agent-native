@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "와이어프레임과 앱 디자인을 만드는 경우"
     },
-    "gr:reviews/graphviz:Graphviz Online:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online은 텍스트를 바탕으로 다이어그램을 배치하고, 시각 편집기는 도형을 배치하므로 레이블을 바꾸는 작업 방식이 다릅니다."
-    },
-    "gr:reviews/graphviz:Graphviz Online:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
     "gr:reviews/graphviz:Graphviz Online:User feedback.s": {
       "h": "e78565bbc1b0",
       "t": "Graphviz Online에 대한 직접 보고 3건을 찾았습니다. 등급에는 10건이 필요합니다."

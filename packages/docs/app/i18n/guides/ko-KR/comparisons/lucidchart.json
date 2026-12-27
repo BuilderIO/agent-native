@@ -992,22 +992,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
-      "h": "ad49c514926b",
-      "t": "7개월 동안 Mermaid Live Editor의 업데이트를 확인했습니다. 1월부터 3월까지의 변경 사항이 사용자에게 전달되었는지는 알 수 없었습니다."
-    },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
-    },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.s": {
-      "h": "b233c296bfc6",
-      "t": "표를 추가하려면 텍스트를 편집하거나 도형을 그리거나 데이터베이스 모델을 변경해야 하므로, 두 앱은 같은 작업을 하는 것이 아닙니다."
-    },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
     "gr:alternatives/lucidchart:drawDB:User feedback.s": {
       "h": "e32377c60c4a",
       "t": "drawDB의 사용자 피드백 등급을 산정하는 데 필요한 직접 작성된 의견 10개를 아직 확인하지 못했습니다."
@@ -1043,6 +1027,10 @@
     "cmp:lucidchart:add[0].gn[Mermaid Live Editor]": {
       "h": "5017ddac59b2",
       "t": "이 등급은 다른 편집기와만 비교한 별도의 Linux 테스트에서 나온 결과이며 draw.io, Excalidraw 또는 tldraw 테스트와 합치지 않았습니다."
+    },
+    "cmp:lucidchart:speed[Mermaid Live Editor]": {
+      "h": "a328ba94802d",
+      "t": "Linux에서 Graphviz Online과 Mermaid Live Editor를 측정했습니다. Lucidchart는 이 테스트에 포함되지 않았습니다."
     }
   }
 }

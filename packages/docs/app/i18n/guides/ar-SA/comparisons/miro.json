@@ -664,22 +664,6 @@
       "h": "8263cdc5af0b",
       "t": "دليل بدائل tldraw الخاص بنا"
     },
-    "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
-      "h": "ad49c514926b",
-      "t": "أكدنا وجود تحديثات Mermaid Live Editor في سبعة أشهر. لم نتمكن من معرفة ما إذا كانت تغييرات يناير إلى مارس قد وصلت إلى المستخدمين."
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Development.st": {
-      "h": "5f1009f86533",
-      "t": "لا يوجد سجل عام"
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "يُبقي Miro لوحاته متصلة بالإنترنت، لذلك سيشمل أي وقت يُقاس معه خوادم Miro واتصالك بالإنترنت."
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
-    },
     "gr:alternatives/miro:Miro:Compatibility.s": {
       "h": "2eb83ebf38e7",
       "t": "لم نختبر هذا. يتطلب حسابًا في Miro."
@@ -711,6 +695,10 @@
     "cmp:miro:qa[7][2]": {
       "h": "6731602c2a75",
       "t": "كل ما في خطط Miro"
+    },
+    "cmp:miro:speed[Mermaid Live Editor]": {
+      "h": "031146cff2c6",
+      "t": "قِسنا Graphviz Online مقابل Mermaid Live Editor على Linux. لم يكن Miro ضمن هذا الاختبار."
     }
   }
 }

@@ -855,6 +855,14 @@
     "alt:google-chrome:app:firefox.slides[0].alt": {
       "h": "9e0136c0c178",
       "t": "macOS 版 Firefox 開啟 NASA 的 Earth 頁面，Earth 分頁與 science.nasa.gov 位址列可見，頁面上有太空拍攝的地球照片，旁邊寫著 Earth, Your home. Our mission."
+    },
+    "alt:google-chrome:app:firefox.slides[1].alt": {
+      "h": "d216d2dfcb2b",
+      "t": "在macOS上的Firefox以Reader View開啟NASA的Moon頁面，Earth、Mars和Earth's Moon分頁以及science.nasa.gov位址列位於文章上方，該文章是由Caela Barry撰寫的Earth's Moon，左側有其Reader View控制項"
+    },
+    "alt:google-chrome:app:firefox.slides[2].alt": {
+      "h": "0110f1751c41",
+      "t": "在macOS上的Firefox開啟NASA的Apollo 11頁面，Apollo 11分頁和nasa.gov位址列位於任務資訊上方，並有一張Buzz Aldrin在月球上正面對著展開的美國國旗的照片"
     }
   }
 }

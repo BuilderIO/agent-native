@@ -855,6 +855,14 @@
     "alt:google-chrome:app:firefox.slides[0].alt": {
       "h": "9e0136c0c178",
       "t": "Firefox على macOS مفتوح على صفحة Earth الخاصة بـ NASA، مع تبويب Earth وشريط العنوان science.nasa.gov ظاهرين فوق صورة للأرض من الفضاء بجوار عبارة Earth, Your home. Our mission."
+    },
+    "alt:google-chrome:app:firefox.slides[1].alt": {
+      "h": "d216d2dfcb2b",
+      "t": "Firefox على macOS في Reader View على صفحة Moon الخاصة بـ NASA، مع علامات تبويب Earth و Mars و Earth's Moon وشريط عنوان science.nasa.gov فوق مقالة Earth's Moon بقلم Caela Barry وعناصر التحكم في Reader View على اليسار"
+    },
+    "alt:google-chrome:app:firefox.slides[2].alt": {
+      "h": "0110f1751c41",
+      "t": "Firefox على macOS مفتوح على صفحة Apollo 11 الخاصة بـ NASA، مع علامة تبويب Apollo 11 وشريط عنوان nasa.gov فوق حقائق المهمة وصورة Buzz Aldrin على القمر وهو يواجه علم U.S. المنشور"
     }
   }
 }

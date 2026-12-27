@@ -664,22 +664,6 @@
       "h": "8263cdc5af0b",
       "t": "Notre guide des alternatives à tldraw"
     },
-    "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
-      "h": "ad49c514926b",
-      "t": "Nous avons confirmé des mises à jour de Mermaid Live Editor pendant sept mois. Nous n'avons pas pu déterminer si les changements de janvier à mars sont parvenus jusqu'aux utilisateurs."
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucun enregistrement public"
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "Miro conserve ses tableaux en ligne. Le temps mesuré inclurait donc les serveurs de Miro et votre connexion."
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "gr:alternatives/miro:Miro:Compatibility.s": {
       "h": "2eb83ebf38e7",
       "t": "Nous n’avons pas testé cela. Un compte Miro est nécessaire."
@@ -711,6 +695,10 @@
     "cmp:miro:qa[7][2]": {
       "h": "6731602c2a75",
       "t": "Tout ce que les plans de Miro incluent"
+    },
+    "cmp:miro:speed[Mermaid Live Editor]": {
+      "h": "031146cff2c6",
+      "t": "Nous avons chronométré Graphviz Online face à Mermaid Live Editor sous Linux. Miro n’était pas présent dans ce test."
     }
   }
 }

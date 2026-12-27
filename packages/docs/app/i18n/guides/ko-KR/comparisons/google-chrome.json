@@ -855,6 +855,14 @@
     "alt:google-chrome:app:firefox.slides[0].alt": {
       "h": "9e0136c0c178",
       "t": "macOS에서 Firefox가 NASA의 Earth 페이지를 열고 있으며, 우주에서 본 지구 사진 위에 Earth 탭과 science.nasa.gov 주소창이 보이고, 옆에는 Earth, Your home. Our mission.이라는 문구가 표시되어 있다."
+    },
+    "alt:google-chrome:app:firefox.slides[1].alt": {
+      "h": "d216d2dfcb2b",
+      "t": "macOS의 Firefox가 NASA의 Moon 페이지에서 Reader View로 열려 있고, Earth, Mars, Earth's Moon 탭과 science.nasa.gov 주소창이 Caela Barry의 기사 Earth's Moon 위에 있으며, 그 왼쪽에 Reader View 컨트롤이 있는 모습"
+    },
+    "alt:google-chrome:app:firefox.slides[2].alt": {
+      "h": "0110f1751c41",
+      "t": "macOS의 Firefox가 NASA의 Apollo 11 페이지로 열려 있고, Apollo 11 탭과 nasa.gov 주소창이 임무 정보 위에 있으며, 달에서 펼쳐진 U.S. flag를 마주 보고 있는 Buzz Aldrin의 사진이 있는 모습"
     }
   }
 }

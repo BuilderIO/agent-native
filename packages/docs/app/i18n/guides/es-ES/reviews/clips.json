@@ -356,14 +356,6 @@
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
     },
-    "gr:reviews/clips:Loom:Performance.s": {
-      "h": "3f06c685f7e4",
-      "t": "No medimos Loom con estos vídeos locales."
-    },
-    "gr:reviews/clips:Loom:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
-    },
     "rev:clips:note:trim": {
       "h": "6503883fbe13",
       "t": "Loom requiere el plan Business. Clips permite recortar en una línea de tiempo gratis."

@@ -410,12 +410,18 @@ it("grades draw.io against Excalidraw while Lucidchart stays untimed", () => {
   expect(row?.performanceNote).toContain("Without round one");
 });
 
-// oracle-change: drawDB and ChartDB have been timed. dbdiagram.io wasn’t in that test, so it stays untimed.
-it("grades drawDB and ChartDB from one database, and not dbdiagram.io", () => {
+// oracle-change: The 1,600-table test adds dbdiagram.io and leaves the 2,000-table grades intact.
+it("keeps the saved diagram test separate from the ChartDB comparison", () => {
   const guide = alternatives.find((page) => page.slug === "dbdiagram-io");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  expect(originalScores.performance).toBeCloseTo(40.2091, 4);
+  const saved = fieldwork?.additionalTrials?.find((t) => t.apart);
+  assert(saved);
+  expect(speedScores(["dbdiagram.io", "drawDB"], saved)[1]?.score).toBeCloseTo(
+    70.1221,
+    4,
+  );
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   const summary = fieldwork?.trial?.summary;
   expect(speed("drawdb")).toBeCloseTo(68.2928, 2);
@@ -423,9 +429,8 @@ it("grades drawDB and ChartDB from one database, and not dbdiagram.io", () => {
   expect(summary).toContain(
     "ChartDB was quicker only after importing the SQL file",
   );
-  // oracle-change: The summary was rewritten; it still limits the result to these diagrams and leaves dbdiagram.io out.
   expect(summary).toContain("Smaller diagrams may behave differently.");
-  expect(summary).toContain("We didn’t time dbdiagram.io.");
+  expect(summary).toContain("We tested dbdiagram.io separately");
 });
 
 // oracle-change: MailCraft and Thunderbird have been timed. Outlook wasn’t in that test, so it stays untimed.
@@ -1388,7 +1393,11 @@ it("keeps the old database timings out of the archive and the guide", () => {
   assert.isDefined(data?.grid);
   // oracle-change: The guide has a new test of drawDB and ChartDB.
   expect(data.trial).toEqual(guideData("dbdiagram-io")?.trial);
-  expect(data.additionalTrials).toBeUndefined();
+  // oracle-change: Only the new 1,600-table trial supplements the 2,000-table test.
+  expect(data.additionalTrials).toHaveLength(1);
+  expect(data.additionalTrials).toEqual(
+    guideData("dbdiagram-io")?.additionalTrials,
+  );
 });
 
 // oracle-change: Three shared jobs now grade Final Cut Pro and Kdenlive. The older export and opening times stay ungraded.
@@ -1570,7 +1579,8 @@ it("grades ArmorPaint, TextureCraft and Material Maker on the Substance 3D Paint
   expect(originalScores.performance).toBeNull();
 });
 
-it("keeps the separate Linux flowchart grades out of reviews and common rankings", () => {
+// oracle-change: Both editors now share the separate Linux score across guides, reviews and rankings.
+it("links the Linux flowchart grades to their own test across guides, reviews and rankings", () => {
   const ranked = benchmarkRows();
   for (const [slug, id, name] of [
     ["lucidchart", "mermaid", "Mermaid Live Editor"],
@@ -1592,8 +1602,21 @@ it("keeps the separate Linux flowchart grades out of reviews and common rankings
     );
     expect(graphviz?.score).toBeCloseTo(16.4, 1);
     expect(mermaid?.score).toBe(100);
-    expect(rows.find((row) => row.app === name)?.performance).toBeNull();
-    expect(reviewReport(review).score.performance).toBeNull();
-    expect(ranked.find((row) => row.id === id)?.performance).toBeNull();
+    const score = id === "graphviz" ? 16.39 : 100;
+    const row = rows.find((item) => item.app === name);
+    expect(row?.performance).toBeCloseTo(score, 2);
+    expect(row?.performanceNote).toContain(guide.name + " wasn’t in this test");
+    expect(reviewReport(review).score.performance).toBeCloseTo(score, 2);
+    expect(ranked.find((item) => item.id === id)?.performance).toBeCloseTo(
+      score,
+      2,
+    );
+    const miro = alternatives.find((item) => item.slug === "miro");
+    assert(miro);
+    const mermaidRow = guideScores(miro).rows.find(
+      (item) => item.id === "mermaid",
+    );
+    expect(mermaidRow?.performance).toBe(100);
+    expect(mermaidRow?.performanceNote).toContain("Miro wasn’t in this test");
   }
 });

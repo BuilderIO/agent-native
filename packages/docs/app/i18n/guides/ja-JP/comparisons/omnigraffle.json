@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard と Pro の全機能"
     },
-    "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online はテキストから図をレイアウトしますが、ビジュアルエディターでは図形を配置します。そのため、ラベルを変更する手順も異なります。"
-    },
-    "gr:alternatives/omnigraffle:Graphviz Online:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
       "h": "e78565bbc1b0",
       "t": "Graphviz Online に関する現場からの報告を3件見つけました。評価には10件が必要です。"
@@ -783,6 +775,10 @@
     "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
       "h": "5017ddac59b2",
       "t": "この評価は、もう一方のエディターだけを対象にした別の Linux テストに基づいています。draw.io、Excalidraw、tldraw との結果は統合していません。"
+    },
+    "cmp:omnigraffle:speed[Graphviz Online]": {
+      "h": "b26494ebe49e",
+      "t": "LinuxでGraphviz OnlineとMermaid Live Editorの時間を計測しました。OmniGraffleはこのテストには含まれていませんでした。"
     }
   }
 }

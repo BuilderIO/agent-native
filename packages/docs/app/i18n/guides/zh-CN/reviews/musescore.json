@@ -445,12 +445,16 @@
       "t": "MuseScore Studio 里的《Grosse Fuge》大提琴分谱，四位演奏者各有一个标签页"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "1296fa99565c",
-      "t": "MuseScore Studio 能为合奏编写、播放并拆分分谱吗？"
+      "h": "ae6628884416",
+      "t": "MuseScore Studio 能编写乐谱、拆分分谱并导出合奏乐谱吗？"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "62a383eb145d",
-      "t": "**可以，并支持关联分谱和回放。** 音符时值沿着顶部工具栏排列，旁边是力度和奏法面板，播放时会在开场片段中逐小节跟随乐谱。\n\n每位演奏者还会得到一个关联分谱标签页，就像下面 Beethoven 的《Grosse Fuge》中的大提琴（Violoncello）分谱一样，可以导出为单独的 PDF、音频或 MusicXML，无需付费版本。"
+      "h": "bab498728278",
+      "t": "**可以，而且关联分谱和完整导出功能都免费包含。** 音符时值沿顶部工具栏排列，旁边是力度和演奏法面板，开场片段中播放会逐小节跟随乐谱。\n\n每位演奏者都有一个关联的分谱标签页，Export 对话框让你可以选择将总谱或各个分谱导出为 PDF、音频、MIDI 或 MusicXML。"
+    },
+    "rev:musescore:story:notation-and-parts.img[1].alt": {
+      "h": "0368166f672c",
+      "t": "MuseScore Studio 中针对《String Quartet in G》的 Export 对话框，旁边有总谱和每位演奏者分谱的复选框，以及一个列出 PDF、PNG、SVG、音频、MIDI 和 MusicXML 的 Format 菜单"
     }
   }
 }

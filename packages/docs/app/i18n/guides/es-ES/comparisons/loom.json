@@ -480,14 +480,6 @@
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
     },
-    "gr:alternatives/loom:Loom:Performance.s": {
-      "h": "3f06c685f7e4",
-      "t": "No medimos Loom con estos vídeos locales."
-    },
-    "gr:alternatives/loom:Loom:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
-    },
     "alt:loom:app:clips.rev.q[0].text": {
       "h": "758b2e9efca5",
       "t": "En clips.agent-native.com, la reproducción falla en todos los clips de mi espacio de trabajo, que usa almacenamiento S3 propio (claves workspace S3_*)."
@@ -561,8 +553,8 @@
       "t": "Utilizamos vídeos sintéticos en 720p a 30 fotogramas por segundo en un Mac M4 con 16 GB de memoria y macOS 26.3.1. Clips se ejecutó en Chrome 159 con su servidor y su almacenamiento en el mismo Mac. Para la exportación básica utilizamos la línea de comandos integrada de Cap 0.7.1 en Maximum y Export MP4 en Clips. Medimos ambos hasta que el archivo nuevo estuvo completo. Medimos la importación hasta que apareció el primer fotograma. Para la tercera tarea recortamos los cinco primeros segundos y exportamos los 15 restantes. Usamos una pista de audio silenciosa en ambas aplicaciones porque Clips no pudo recortar un vídeo sin pista de audio. Informamos de ese error. La exportación cuenta en dos de las tres tareas. Incluso con la puntuación completa en una tercera tarea diferente, Clips obtendría como máximo 49.8, seguiría siendo una D. Alternamos el orden tras la práctica y utilizamos el tiempo intermedio. La primera exportación de Cap fue lenta. Conservamos las cuatro exportaciones de cada aplicación, incluida la variación del 74% en los tiempos de Cap, y las tres ejecuciones de cada tarea restante."
     },
     "cmp:loom:trial.gn[Loom]": {
-      "h": "3f06c685f7e4",
-      "t": "No medimos Loom con estos vídeos locales."
+      "h": "ab3cf1d9fa56",
+      "t": "Clips es nuestro. Su servidor se ejecutaba en el Mac de prueba, por lo que no tuvo espera de internet. La versión alojada de Clips tardaría más. Loom utilizó su servicio en línea, y su tiempo de inicio incluye la cuenta atrás."
     },
     "cmp:loom:trial.gn[Cap]": {
       "h": "e08b3e35c279",
@@ -587,6 +579,34 @@
     "cmp:loom:add[0].scope": {
       "h": "8fec63f40577",
       "t": "Mediana de tres rondas por tarea · Linux · 27 de diciembre de 2026"
+    },
+    "alt:loom:app:cap.slides[1].alt": {
+      "h": "e5c357645983",
+      "t": "La ventana Export de Cap en Linux, con un patrón de prueba de color y MP4, 1080p, 30 FPS y Maximum quality seleccionados para exportar un archivo"
+    },
+    "orig:loom:win.alt": {
+      "h": "b2382efec80b",
+      "t": "Loom se pausó a los siete segundos de una grabación del gráfico de elevación de Juniper Pass"
+    },
+    "cmp:loom:add[1].scope": {
+      "h": "1724fe1437d6",
+      "t": "Grabación en el navegador · Tres rondas en un Mac · 27 de diciembre de 2026"
+    },
+    "cmp:loom:add[1].summary": {
+      "h": "43128df847fb",
+      "t": "Clips empezó a grabar en 3.4 segundos y Loom en 5.0. Después de parar, la grabación se reprodujo en 2.1 segundos en Clips y en 5.4 segundos en Loom."
+    },
+    "cmp:loom:add[1].method": {
+      "h": "a6d480f7b663",
+      "t": "Grabamos el mismo informe de muestra animado en Chrome 159 en un Mac M4 de 16 GB con macOS 26.6.2, sin cámara ni micrófono. Cronometramos desde Share hasta que empezó la grabación, desde Stop hasta el primer fotograma en movimiento y desde la reapertura en una pestaña nueva hasta la reproducción. Alternamos qué aplicación iba primero. Cuenta el valor intermedio de las tres ejecuciones. Los tiempos variaron menos de un 13%. Utilizamos solo funciones del plan gratuito durante la prueba automática de Loom."
+    },
+    "cmp:loom:add[1].gn[Loom]": {
+      "h": "ab3cf1d9fa56",
+      "t": "Clips es nuestro. Su servidor se ejecutaba en el Mac de prueba, por lo que no tuvo espera de internet. La versión alojada de Clips tardaría más. Loom utilizó su servicio en línea, y su tiempo de inicio incluye la cuenta atrás."
+    },
+    "cmp:loom:add[1].gn[Agent-Native Clips]": {
+      "h": "3e548686dd9d",
+      "t": "La tabla principal utiliza la prueba independiente de edición de vídeo frente a Cap."
     }
   }
 }

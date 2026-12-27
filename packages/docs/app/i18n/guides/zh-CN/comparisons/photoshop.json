@@ -747,6 +747,14 @@
     "cmp:photoshop:qa[4][2]": {
       "h": "5e500dbb9da0",
       "t": "查看动作支持情况"
+    },
+    "alt:photoshop:app:gimp.slides[0].alt": {
+      "h": "b370fe21389b",
+      "t": "GIMP 画布上是一张合成的土星海报，土星及其光环悬在紫色山峦之上，右侧图层面板中有十个命名图层，包括 Saturn、Ice rings 和 Twilight sky"
+    },
+    "alt:photoshop:app:gimp.slides[1].alt": {
+      "h": "af63a172b226",
+      "t": "GIMP 在 Saturn 海报上以分屏预览形式打开 Hue-Saturation 对话框，左侧显示紫色的色相偏移，与右侧的原始颜色形成对比，图层面板中选中了 Saturn 图层"
     }
   }
 }

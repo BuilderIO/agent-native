@@ -992,22 +992,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
-      "h": "ad49c514926b",
-      "t": "Nous avons confirmé des mises à jour de Mermaid Live Editor pendant sept mois. Nous n'avons pas pu déterminer si les changements de janvier à mars sont parvenus jusqu'aux utilisateurs."
-    },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucun enregistrement public"
-    },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.s": {
-      "h": "b233c296bfc6",
-      "t": "Ajouter un tableau consiste à modifier du texte, dessiner des formes ou changer un modèle de base de données. Les applications ne feraient donc pas le même travail."
-    },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Pas encore testable"
-    },
     "gr:alternatives/lucidchart:drawDB:User feedback.s": {
       "h": "e32377c60c4a",
       "t": "Nous n’avons pas vérifié les 10 avis directs nécessaires pour évaluer les retours des utilisateurs sur drawDB."
@@ -1043,6 +1027,10 @@
     "cmp:lucidchart:add[0].gn[Mermaid Live Editor]": {
       "h": "5017ddac59b2",
       "t": "Cette note provient d’un test Linux séparé contre l’autre éditeur uniquement. Elle n’est pas regroupée avec draw.io, Excalidraw ou tldraw."
+    },
+    "cmp:lucidchart:speed[Mermaid Live Editor]": {
+      "h": "a328ba94802d",
+      "t": "Nous avons chronométré Graphviz Online face à Mermaid Live Editor sous Linux. Lucidchart n’était pas présent dans ce test."
     }
   }
 }

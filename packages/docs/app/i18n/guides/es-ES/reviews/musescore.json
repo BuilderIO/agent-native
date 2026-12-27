@@ -445,12 +445,16 @@
       "t": "La parte de violonchelo de la Grosse Fuge en MuseScore Studio, con una pestaña para cada uno de los cuatro intérpretes"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "1296fa99565c",
-      "t": "¿MuseScore Studio puede escribir, reproducir y separar partes para un conjunto?"
+      "h": "ae6628884416",
+      "t": "¿Puede MuseScore Studio escribir, dividir las partes y exportar una partitura de conjunto?"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "62a383eb145d",
-      "t": "**Sí, con partes vinculadas y reproducción.** Los valores de las notas están en la barra de herramientas superior, junto a las paletas de dinámicas y articulaciones, y la reproducción sigue la partitura compás a compás en el clip inicial.\n\nCada intérprete también recibe una pestaña de parte vinculada, como en la parte de Violoncello de la Grosse Fuge de Beethoven de abajo, lista para exportar como PDF separados, audio o MusicXML sin una edición de pago."
+      "h": "bab498728278",
+      "t": "**Sí, con las partes enlazadas y la exportación completa incluida gratis.** Los valores de las notas están en la barra de herramientas superior, junto a las paletas de dinámicas y articulaciones, y la reproducción sigue la partitura compás a compás en el clip inicial.\n\nCada intérprete tiene una pestaña de parte enlazada, y el diálogo Export permite elegir la partitura principal o las partes individuales como PDF, audio, MIDI o MusicXML."
+    },
+    "rev:musescore:story:notation-and-parts.img[1].alt": {
+      "h": "0368166f672c",
+      "t": "El diálogo Export de MuseScore Studio para String Quartet in G, con casillas de verificación para la partitura principal y la parte de cada intérprete junto a un menú Format que enumera PDF, PNG, SVG, audio, MIDI y MusicXML"
     }
   }
 }

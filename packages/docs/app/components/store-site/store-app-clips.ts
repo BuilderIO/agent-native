@@ -1,6 +1,7 @@
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
   hexDictation,
+  openWhisprDictation,
   appflowyCrew,
   dbeaverFerries,
   actualBudgetRegister,
@@ -53,6 +54,7 @@ export type AppClip = StoreClip & { poster: string; alt: string };
 
 const clips: Record<string, AppClip> = {
   hex: hexDictation,
+  openwhispr: openWhisprDictation,
   appflowy: appflowyCrew,
   dbeaver: dbeaverFerries,
   codeedit: {
@@ -174,11 +176,11 @@ const clips: Record<string, AppClip> = {
     alt: "Hokusai's great wave print in PhotoCraft. Dragging a point on the curve makes the print lighter, then darker, then it returns to the start.",
   },
   pireel: {
-    src: "/store-preview/apps/pireel-clip.mp4?v=b1785009a4",
-    poster: "/store-preview/apps/pireel-clip.webp?v=3f7f86061a",
+    src: "/store-preview/apps/pireel-clip.mp4?v=0d124ddb5a",
+    poster: "/store-preview/apps/pireel-clip.webp?v=e814488219",
     width: 1280,
     height: 800,
-    alt: "A made-up “Harbor mornings” title in Pireel. Typing “Harbor evenings” in the Content box changes the title in the preview and on the timeline, then it’s changed back to “Harbor mornings”.",
+    alt: "An abandoned desert bus clip open in Pireel. Scrubbing the timeline advances the shot, adding a Clean title types Desert Route over the frame, then deleting the title and jumping back to 0.0 restores the start.",
   },
   readest: readestReader,
   solidcraft: solidcraftPlate,

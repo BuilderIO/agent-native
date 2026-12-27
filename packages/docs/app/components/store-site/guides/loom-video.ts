@@ -1,5 +1,8 @@
 import type { Trial } from "../store-fieldwork";
 
+const recordingNote =
+  "Clips is ours. Its server ran on the test Mac, so it had no internet wait. Hosted Clips would take longer. Loom used its online service, and its start time includes the countdown.";
+
 const summary =
   "Cap exported a 20-second video in 1.55 seconds and Clips took 12.93 seconds. Both made a new video. Clips made the smaller file, 6.3 MB against 18.5 MB. Importing a two-minute video took just under ten seconds in both apps.";
 export const videoPerformance = {
@@ -22,7 +25,7 @@ export const videoTrial = {
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/README.md",
   gradeNotes: {
-    Loom: "We didn’t time Loom with these local videos.",
+    Loom: recordingNote,
     Cap: "Cap used its own command line at Maximum for the plain export. We kept all four runs, including the slow first one.",
     "Agent-Native Clips":
       "Clips made a smaller file. Export counts twice, but Clips would still get a D with full credit on a different third job.",
@@ -71,3 +74,67 @@ export const videoTrial = {
     },
   ],
 } satisfies Trial;
+
+const recordingSummary =
+  "Clips started recording in 3.4 seconds and Loom in 5.0. After we stopped, the recording played in 2.1 seconds in Clips and 5.4 seconds in Loom.";
+
+export const recordingTrial: Trial = {
+  apart: true,
+  graded: true,
+  fullGroup: true,
+  platform: "mac",
+  scope: "Browser recording · Three rounds on one Mac · December 27, 2026",
+  summary: recordingSummary,
+  method:
+    "We recorded the same animated sample report in Chrome 159 on a 16 GB M4 Mac running macOS 26.6.2, without a camera or microphone. We timed from Share until recording started, from Stop until the first moving frame, and from reopening in a new tab until playback. We alternated which app went first. The middle of three runs counts. Times varied by less than 13%. We used only free-plan features during Loom’s automatic trial.",
+  gradeNotes: {
+    Loom: recordingNote,
+    "Agent-Native Clips":
+      "The main table uses the separate video editing test against Cap.",
+  },
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/recording.md",
+  images: [],
+  runs: [
+    {
+      app: "Loom",
+      tasks: [
+        {
+          task: "Start recording",
+          ms: [4917.395125, 4968.708791, 4958.16375],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Stop and play the recording",
+          ms: [4989.273042, 5469.090917, 5372.211542],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Reopen the recording",
+          ms: [1852.166375, 1817.405041, 1822.230625],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "Agent-Native Clips",
+      tasks: [
+        {
+          task: "Start recording",
+          ms: [3442.420792, 3448.122458, 3451.110167],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Stop and play the recording",
+          ms: [2141.054333, 2126.578167, 2127.770459],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Reopen the recording",
+          ms: [764.509709, 797.393625, 703.039583],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+  ],
+};

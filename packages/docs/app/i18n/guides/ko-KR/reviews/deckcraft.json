@@ -507,6 +507,10 @@
     "rev:deckcraft:slides[1].clip.alt": {
       "h": "c2d15887bf5c",
       "t": "새 순서로 꾸민 가상의 페리 슬라이드들을 정렬하는 DeckCraft 정렬기."
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
+      "h": "94fb858cbd92",
+      "t": "DeckCraft 웹 편집기에서 NASA 덱의 7번 슬라이드로, 제목과 글머리가 다시 줄바꿈되었지만 여전히 읽을 수 있는 모습"
     }
   }
 }

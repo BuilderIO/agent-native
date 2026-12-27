@@ -35,3 +35,20 @@ Scores: Pixelmator Pro B (86.0) and Compositor B (85.3). Neither app is fastest 
 - We set aside three earlier series of Compositor. The first stopped before a timed job, because the layer list didn’t have the keyboard focus. The second stopped during the PNG job, because our own check was too strict about a slight flicker on the Save button. The third had three finished rounds, but our clock had waited for the same kind of flicker, so we watched a smaller area and measured again.
 - We never looked at the times of either finished series that we set aside.
 - One attempt in Compositor’s final series doesn’t count. Compositor drew its layer list one dot higher after opening, and our tool stopped before any job that counts.
+
+## Separate three-app check on December 27, 2026
+
+We timed a different, synthetic 8,192 × 6,144 PSD with three pixel layers on one M5 Mac with 48 GB of memory and macOS 27.2. Opening included selecting another layer and confirming PhotoCraft’s memory prompt. Saving ended at the last file change. All 18 exports passed verification. All nine saved PSDs reopened with the three named layers.
+
+Median seconds over three rounds, with and without background work between clicks.
+
+| App                       | Time counted              |  Open | Full PNG | Layered PSD |
+| ------------------------- | ------------------------- | ----: | -------: | ----------: |
+| Pixelmator Pro 5.0        | Timed actions             | 2.425 |    2.708 |       2.445 |
+| Pixelmator Pro 5.0        | Including background work | 2.425 |    9.415 |      10.581 |
+| Compositor 1.9.5          | Timed actions             | 2.541 |    4.262 |       4.036 |
+| Compositor 1.9.5          | Including background work | 2.541 |    4.262 |       4.036 |
+| PhotoCraft 0.24.6 (local) | Timed actions             | 3.137 |    3.280 |       4.354 |
+| PhotoCraft 0.24.6 (local) | Including background work | 3.137 |    3.280 |       6.525 |
+
+Counting that work changes the winner for both saves and all three letters. We left this test ungraded. The December 25 test used a different picture and included resizing. The December 25 processor logs sampled activity about every tenth of a second. In two of three rounds, Pixelmator Pro kept working for about 0.7 seconds after the time we counted for the PNG export. Adding that would lower its score to about 79, still a B. Its B is a close call: counting every small burst of activity while the save window was open, even redrawing the window, would bring it to about 72, a C.

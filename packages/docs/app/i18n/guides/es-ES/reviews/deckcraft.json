@@ -507,6 +507,10 @@
     "rev:deckcraft:slides[1].clip.alt": {
       "h": "c2d15887bf5c",
       "t": "El clasificador de DeckCraft ordenando diapositivas inventadas de ferry en un nuevo orden."
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
+      "h": "94fb858cbd92",
+      "t": "Diapositiva 7 de la presentación de la NASA en el editor web de DeckCraft, con el título y las viñetas reajustados y aún legibles"
     }
   }
 }

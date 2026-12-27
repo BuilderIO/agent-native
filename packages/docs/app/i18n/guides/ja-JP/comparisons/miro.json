@@ -664,22 +664,6 @@
       "h": "8263cdc5af0b",
       "t": "tldraw の代替アプリガイド"
     },
-    "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
-      "h": "ad49c514926b",
-      "t": "Mermaid Live Editor の更新を 7 か月確認しました。1月から3月にかけての変更がユーザーに届いたかどうかは確認できませんでした。"
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開記録なし"
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "Miro のボードはオンラインに保存されるため、計測時間には Miro のサーバーとお使いの接続環境の影響が含まれます。"
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "gr:alternatives/miro:Miro:Compatibility.s": {
       "h": "2eb83ebf38e7",
       "t": "テストしていません。Miro のアカウントが必要です。"
@@ -711,6 +695,10 @@
     "cmp:miro:qa[7][2]": {
       "h": "6731602c2a75",
       "t": "Miro のプランに含まれるすべての機能"
+    },
+    "cmp:miro:speed[Mermaid Live Editor]": {
+      "h": "031146cff2c6",
+      "t": "LinuxでGraphviz OnlineとMermaid Live Editorの時間を計測しました。Miroはこのテストには含まれていませんでした。"
     }
   }
 }

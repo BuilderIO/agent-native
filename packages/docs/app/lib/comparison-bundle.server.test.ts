@@ -150,7 +150,13 @@ it("hides a review speed grade when its comparison note is stale", async () => {
     const page = await loadLocalizedReview("de-de", "immich");
     assert(page);
     expect(page.score.performance).toBeNull();
-    expect(page.score).toMatchObject({ overallPerformance: 100 });
+    // oracle-change: Immich now uses the hosted photo test even when a stale translation hides its grade.
+    const english = await loadLocalizedReview("en-us", "immich");
+    assert(english);
+    expect(english.score.performance).toBeCloseTo(95.29146, 4);
+    expect(page.score).toMatchObject({
+      overallPerformance: english.score.performance,
+    });
   } finally {
     spy.mockRestore();
   }

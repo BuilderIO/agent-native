@@ -827,6 +827,26 @@
     "alt:google-sheets:cred[1].text": {
       "h": "ebe1e68e44c5",
       "t": "Image du tableau croisé dynamique LibreOffice Calc : le tableau croisé dynamique de notre classeur de test dans Calc, décembre 2026, recadré sur la fenêtre Calc à partir d'une capture d'écran plus large."
+    },
+    "cmp:google-sheets:add[1].scope": {
+      "h": "ffbc84a1a7a4",
+      "t": "Trois manches chronométrées de cinq tâches sur 25,000 lignes · Linux · 27 décembre 2026"
+    },
+    "cmp:google-sheets:add[1].summary": {
+      "h": "98d8c151316c",
+      "t": "**LibreOffice Calc a été plus rapide que Univer Sheets sous Linux à chaque tâche.** Le collage de 25,000 lignes a pris à Calc environ 0.6 secondes contre 2 secondes dans Univer Sheets, le remplissage et le recalcul ont pris plus d’une seconde dans Univer Sheets et ont été quasi instantanés dans Calc, et le tri et le filtrage se sont terminés en un cinquième de seconde ou moins dans les deux cas."
+    },
+    "cmp:google-sheets:add[1].method": {
+      "h": "41f9178d156d",
+      "t": "Le 27 décembre 2026, nous avons chronométré Univer Sheets 1.7.0 (l’édition gratuite, servie en local) et LibreOffice Calc 24.2.7.2 sur le même ordinateur Linux (16 cœurs), une appli à la fois dans une fenêtre visible, en alternant qui passait en premier. Le collage a placé les mêmes 25,000 lignes de texte dans une feuille vierge. Le remplissage a copié =D2*E2*$H$1 de la ligne 2 à la ligne 25,001. Le recalcul a changé H1 de 2 à 3 et attendu trois colonnes de formules chaînées sur toutes les lignes. Le tri a ordonné le tableau par quantité, par ordre croissant. Le filtrage n’a conservé que les lignes West (6,445 sur 25,000). Pour le remplissage et le recalcul, les dernières lignes étaient à l’écran au début de la tâche, donc la fin montre la dernière ligne terminée. Un seul enregistrement d’écran ffmpeg à 30 images par seconde couvrait les deux applis. Le chronomètre a démarré à l’image où le pointeur a quitté son emplacement d’attente dans le coin bas-droit, relevé depuis l’enregistrement lui-même. Il est allé du collage, de la touche ou du dernier clic jusqu’à ce que la zone des cellules corresponde pour la première fois à son image finale et reste inchangée jusqu’à la fin de l’enregistrement, au moins 2 secondes plus tard (les barres d’outils, la barre de formule et la barre d’état ne comptent pas). Nous avons réglé la tolérance de correspondance sous le changement provoqué par un chiffre tapé, après avoir vérifié qu’un seul chiffre est bien détecté dans les deux applis et qu’un écran immobile ne détecte rien. Les temps sont exacts à environ 33 ms, soit une image. La fenêtre d’importation de texte de Calc a été cliquée dès son apparition, ses réglages d’onglets étant laissés tels quels. Chaque appli bénéficie d’un dixième de seconde par tâche sans déduction, et une tâche ne compte que si la médiane d’au moins une appli était d’une seconde ou plus, donc le tri et le filtrage, tous deux sous la seconde, ne comptent pas dans la note. Nous avons choisi collage, remplissage et recalcul en connaissant les temps d’Univer Sheets pour ces tâches lors du test du 26 décembre ci-dessus. Une analyse antérieure de ces mêmes enregistrements démarrait le chronomètre environ une seconde trop tôt, sur un léger scintillement dans les premières images, ce qui ajoutait environ une seconde à chaque tâche dans les deux applis. Les temps ici ont été corrigés en relisant l’image de départ dans les enregistrements ; aucun chronométrage n’a été refait. Une tentative encore antérieure le même jour a été écartée avant ces manches parce que son chronomètre de captures réutilisait des images obsolètes, ses temps ne comptent donc nulle part. Nous avons vérifié chaque résultat par rapport à des valeurs calculées séparément, y compris la dernière ligne, et lu les images finales à l’aveugle avant de les décoder. Les trois manches ont compté dans chaque tâche. Aucune n’a été écartée."
+    },
+    "cmp:google-sheets:add[1].gn[Univer Sheets]": {
+      "h": "6173d0810b84",
+      "t": "Cette note sous Linux figure à côté de la note du 26 décembre face à GridCraft. Les deux tests utilisaient les mêmes 25,000 lignes, et les trois tâches communes ont été choisies en connaissant les temps d’Univer Sheets lors de ce test antérieur."
+    },
+    "cmp:google-sheets:add[1].gn[LibreOffice Calc]": {
+      "h": "d63d3652a64d",
+      "t": "LibreOffice Calc conserve la note de vitesse obtenue lors du test Mac sur cette page. Dans ce test Linux, il a terminé chaque tâche en premier."
     }
   }
 }

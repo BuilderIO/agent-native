@@ -109,8 +109,8 @@
       "t": "drawDB 中虛構港口架構的匯出對話框。"
     },
     "rev:drawdb:perf": {
-      "h": "1a57a9a85278",
-      "t": "對於你經常重新造訪的大型圖表，**drawDB 在重新開啟它或重新排列表格後，讓我們更快回到工作。** ChartDB 只在匯入 SQL 檔案後較快。\n\n在 drawDB 中，圖表顯示得很快，接著頁面會凍結一陣子。我們的時間包括那段等待。\n\n較小的圖表表現可能會不同。我們沒有為 dbdiagram.io 計時。"
+      "h": "f659e7eab512",
+      "t": "若是經常重開的大型圖表，**drawDB 在重新開啟或重新排列資料表之後，都能讓我們更快回到工作狀態。** ChartDB 僅在匯入 SQL 檔案後較快。\n\n在 drawDB 中，圖表會很快出現，接著頁面會凍結一段時間。我們的測時包含這段等待。\n\n較小的圖表表現可能不同。我們另外以 1,600 張資料表測試了 dbdiagram.io 與 drawDB 的比較。"
     },
     "rev:drawdb:method[0][0]": {
       "h": "7b8fafd1174b",
@@ -467,14 +467,6 @@
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
       "h": "df51fd741ffd",
       "t": "我們自行建立的小型虛構書籍資料表，在 Get 安裝的 drawDB 版本中開啟 note 欄位設定，Default 欄位為空"
-    },
-    "gr:reviews/drawdb:dbdiagram.io:Performance.s": {
-      "h": "069845512edb",
-      "t": "dbdiagram.io 在其開發商的網站上執行；我們則是在一台未連接網際網路的 Mac 上計時 drawDB 和 ChartDB 副本。dbdiagram.io 的計時會包含其伺服器和網路連線所需的時間。"
-    },
-    "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
     },
     "gr:reviews/drawdb:dbdiagram.io:User feedback.s": {
       "h": "e9d0108681fc",

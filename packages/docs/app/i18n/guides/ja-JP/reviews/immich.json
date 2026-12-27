@@ -392,14 +392,6 @@
       "h": "51e3a01219f2",
       "t": "未検証"
     },
-    "gr:reviews/immich:Google Photos:Performance.s": {
-      "h": "7965026c5cf9",
-      "t": "Google Photos はライブラリを Google のサーバーに置くため、私たちの計測時間にはそのサーバーと接続も部分的に反映されます。また、そこには対応する写真ライブラリがありませんでした。"
-    },
-    "gr:reviews/immich:Google Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未検証"
-    },
     "rev:immich:note:automatic-phone-backup": {
       "h": "6b1dcade3a9b",
       "t": "どちらのアプリも iPhone と Android で写真を自動バックアップできます。Immich ではアルバムを選べます。お使いのスマートフォンはここで利用できる Immich に接続できないため、フルバージョンが必要です。"
@@ -513,8 +505,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "0cbd18b2c1ab",
-      "t": "ライブラリにすでに 3,900 枚の写真がある状態で、**Immich はさらに 300 枚を追加してすべてのプレビューを表示するまでに 25 秒かかりました**。Ente Photos は 1 分 53 秒かかりました。同じアルバムのダウンロードは、Immich では 0.95 秒、Ente では 13.75 秒でした。\n\n新しいブラウザでの初回サインインは、Immich では 0.55 秒、Ente では 5.73 秒でした。実際に試したところ、どちらのアプリも開いているライブラリの再読み込みは 1 秒未満で終わったため、この日常的な作業の代わりに初回サインインを測定しました。"
+      "h": "d5e337c6c39b",
+      "t": "Google Photosは24枚の写真のアップロードを約1.5秒早く終えました。Immichはアルバムを1.5秒でダウンロードしましたが、Google Photosは8.8秒かかりました。アルバムの作成はどちらも約3秒でした。"
     },
     "rev:immich:slides[3].alt": {
       "h": "eff54c48bc1d",

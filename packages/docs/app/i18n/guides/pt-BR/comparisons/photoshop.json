@@ -747,6 +747,14 @@
     "cmp:photoshop:qa[4][2]": {
       "h": "5e500dbb9da0",
       "t": "Confira o suporte a ações"
+    },
+    "alt:photoshop:app:gimp.slides[0].alt": {
+      "h": "b370fe21389b",
+      "t": "GIMP com um pôster sintético de Saturno na tela, Saturno e seus anéis sobre montanhas roxas, e dez camadas nomeadas, incluindo Saturno, Ice rings e Twilight sky, no painel Camadas à direita"
+    },
+    "alt:photoshop:app:gimp.slides[1].alt": {
+      "h": "af63a172b226",
+      "t": "GIMP com a caixa de diálogo Hue-Saturation aberta em pré-visualização dividida sobre o cartaz de Saturno, mostrando um deslocamento de matiz roxo à esquerda contra as cores originais à direita, com a camada Saturno selecionada no painel Camadas"
     }
   }
 }

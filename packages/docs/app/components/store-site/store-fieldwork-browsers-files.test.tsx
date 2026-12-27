@@ -7,6 +7,7 @@ import { guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviewFor } from "./guides";
 import { excel } from "./guides/comparisons/excel";
+import { univerCalcLinuxTrial } from "./guides/google-sheets-performance";
 import { alternatives } from "./store-alternatives-data";
 import {
   ApartGrades,
@@ -221,7 +222,16 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   const review = reviewFor("clips");
   assert(guide && review);
   const comparison = guideScores(guide);
-  expect(comparison.originalScores.performance).toBeNull();
+  // oracle-change: Loom now has its own recording trial. Cap still sets the editing grades.
+  expect(comparison.originalScores.performance).toBeCloseTo(52.02202, 4);
+  const recording = storeFieldwork("en-US", "loom")?.additionalTrials?.find(
+    (t) => t.apart,
+  );
+  assert(recording);
+  expect(speedScores(["Loom", "Agent-Native Clips"], recording)[1]?.score).toBe(
+    100,
+  );
+  expect(recording.gradeNotes?.Loom).toContain("Clips is ours");
   expect(comparison.rows.find((row) => row.app === "Cap")?.performance).toBe(
     100,
   );
@@ -250,6 +260,7 @@ it("shows each separate spreadsheet pair with its own scores", () => {
       excel.additionalTrials?.find((t) => t.platform === "mac"),
       [21.477, 84.328],
     ],
+    [univerCalcLinuxTrial, [17.665, 100]],
   ] as const) {
     assert(trial);
     const scores = speedScores(
@@ -260,8 +271,29 @@ it("shows each separate spreadsheet pair with its own scores", () => {
     const rows = view.getAllByRole("listitem");
     expected.forEach((score, index) => {
       expect(scores[index]?.score).toBeCloseTo(score, 3);
-      expect(rows[index]?.textContent).toContain(score.toFixed(1));
+      expect(rows[index]?.textContent).toContain(
+        score === 100 ? "100" : score.toFixed(1),
+      );
     });
     view.unmount();
   }
+});
+
+it("keeps composer scores separate from opening saved chats", () => {
+  const data = storeFieldwork("en-US", "chatgpt");
+  const composer = data?.additionalTrials?.find((t) =>
+    t.runs.some((run) => run.app === "ChatGPT"),
+  );
+  assert(data?.trial && composer);
+  const pair = speedScores(["ChatGPT", "Open WebUI"], composer);
+  expect(pair[0]?.score).toBeCloseTo(41.8456, 3);
+  expect(pair[1]?.score).toBeCloseTo(82.3913, 3);
+  const table = speedScores(
+    ["ChatGPT", "Open WebUI", "Jan"],
+    data.trial,
+    data.additionalTrials,
+  );
+  expect(table[0]?.score).toBeCloseTo(41.8456, 3);
+  expect(table[1]?.score).toBeCloseTo(85.5, 1);
+  expect(table[2]?.score).toBeCloseTo(23.6, 1);
 });

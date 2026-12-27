@@ -13,13 +13,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    openDAW: {
-      Development: {
-        sentence:
-          "We confirmed openDAW updates in nine months. We couldn’t tell whether the December, January and February changes reached users.",
-        status: "No public record",
-      },
-    },
+    openDAW: {},
   },
   "alternatives/acrobat": {
     "Adobe Acrobat": {},
@@ -290,11 +284,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/dbdiagram-io": {
     "dbdiagram.io": {
-      Performance: {
-        sentence:
-          "dbdiagram.io runs on its maker’s website, while we timed drawDB and ChartDB from copies on one Mac without an internet connection. A time for dbdiagram.io would include its servers and the connection.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for dbdiagram.io.",
@@ -417,11 +406,6 @@ export const gradeReasons: Partial<
       },
     },
     muCommander: {
-      Compatibility: {
-        sentence:
-          "All ten file copies we tried in muCommander stopped partway. We don’t know why, so we haven’t graded it.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
@@ -583,11 +567,6 @@ export const gradeReasons: Partial<
           "We haven’t checked whether Google Photos keeps dates and captions when exported photos are added back.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
-        status: "Not tested",
-      },
     },
   },
   "alternatives/google-sheets": {
@@ -740,10 +719,6 @@ export const gradeReasons: Partial<
           "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence: "We didn’t time Loom with these local videos.",
-        status: "Can't test yet",
-      },
     },
   },
   "alternatives/lucidchart": {
@@ -758,18 +733,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    "Mermaid Live Editor": {
-      Development: {
-        sentence:
-          "We confirmed updates to Mermaid Live Editor in seven months. We couldn’t tell whether the changes from January through March reached users.",
-        status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
-        status: "Can't test yet",
-      },
-    },
+    "Mermaid Live Editor": {},
     drawDB: {
       "User feedback": {
         sentence:
@@ -835,18 +799,7 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/miro": {
-    "Mermaid Live Editor": {
-      Development: {
-        sentence:
-          "We confirmed updates to Mermaid Live Editor in seven months. We couldn’t tell whether the changes from January through March reached users.",
-        status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
-        status: "Not tested",
-      },
-    },
+    "Mermaid Live Editor": {},
     Miro: {
       Compatibility: {
         sentence: "We haven’t tested this. It needs a Miro account.",
@@ -877,11 +830,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/omnigraffle": {
     "Graphviz Online": {
-      Performance: {
-        sentence:
-          "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence:
           "We found 3 firsthand reports about Graphviz Online. A grade needs 10.",
@@ -1416,10 +1364,6 @@ export const gradeReasons: Partial<
           "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence: "We didn’t time Loom with these local videos.",
-        status: "Can't test yet",
-      },
     },
   },
   "reviews/code-server": {
@@ -1556,11 +1500,6 @@ export const gradeReasons: Partial<
   },
   "reviews/drawdb": {
     "dbdiagram.io": {
-      Performance: {
-        sentence:
-          "dbdiagram.io runs on its maker’s website, while we timed drawDB and ChartDB from copies on one Mac without an internet connection. A time for dbdiagram.io would include its servers and the connection.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for dbdiagram.io.",
@@ -1596,13 +1535,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    "Mermaid Live Editor": {
-      Performance: {
-        sentence:
-          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
-        status: "Not tested",
-      },
-    },
+    "Mermaid Live Editor": {},
   },
   "reviews/figcraft": {
     Figma: {
@@ -1656,11 +1589,6 @@ export const gradeReasons: Partial<
   },
   "reviews/graphviz": {
     "Graphviz Online": {
-      Performance: {
-        sentence:
-          "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence:
           "We found 3 firsthand reports about Graphviz Online. A grade needs 10.",
@@ -1699,11 +1627,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t checked whether Google Photos keeps dates and captions when exported photos are added back.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
         status: "Not tested",
       },
     },
@@ -1855,18 +1778,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    "Mermaid Live Editor": {
-      Development: {
-        sentence:
-          "We confirmed updates to Mermaid Live Editor in seven months. We couldn’t tell whether the changes from January through March reached users.",
-        status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
-        status: "Can't test yet",
-      },
-    },
+    "Mermaid Live Editor": {},
   },
   "reviews/musescore": {
     Sibelius: {
@@ -1976,13 +1888,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    openDAW: {
-      Development: {
-        sentence:
-          "We confirmed openDAW updates in nine months. We couldn’t tell whether the December, January and February changes reached users.",
-        status: "No public record",
-      },
-    },
+    openDAW: {},
   },
   "reviews/openpencil": {
     Figma: {

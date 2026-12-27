@@ -708,14 +708,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:alternatives/google-photos:Google Photos:Performance.s": {
-      "h": "7965026c5cf9",
-      "t": "Google Photos guarda tu biblioteca en los servidores de Google, así que nuestros tiempos medirían en parte esos servidores y tu conexión. Además, no teníamos ninguna biblioteca de fotos equivalente en la app."
-    },
-    "gr:alternatives/google-photos:Google Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "alt:google-photos:orig.rev.q[4].text": {
       "h": "b54d4819cb22",
       "t": "Odio que Google Photos parezca haber perdido la opción de sincronizar automáticamente con el ordenador."
@@ -729,20 +721,20 @@
       "t": "Cómo lo medimos y cada prueba"
     },
     "orig:google-photos:perf.summary": {
-      "h": "0cbd18b2c1ab",
-      "t": "Con 3,900 fotos ya en la biblioteca, **Immich tardó 25 segundos en añadir 300 más y mostrar todas las vistas previas**. Ente Photos tardó 1 minuto y 53 segundos. Descargar el mismo álbum llevó 0.95 segundos en Immich y 13.75 segundos en Ente.\n\nEl primer inicio de sesión en un navegador nuevo llevó 0.55 segundos en Immich y 5.73 segundos en Ente. En la práctica, ambas aplicaciones recargaron una biblioteca abierta en menos de un segundo, así que sustituimos esa tarea cotidiana por el primer inicio de sesión."
+      "h": "d5e337c6c39b",
+      "t": "Google Photos subió las 24 fotos alrededor de 1.5 segundos antes. Immich descargó el álbum en 1.5 segundos, frente a los 8.8 segundos de Google Photos. Crear un álbum llevó unos tres segundos en ambos casos."
     },
     "orig:google-photos:perf.scope": {
-      "h": "1e8edd03bca7",
-      "t": "Mediana de tres rondas en un ordenador Linux · 26 y 27 de diciembre de 2026"
+      "h": "b8109cb57dbc",
+      "t": "Tres rondas emparejadas por tarea · Mac · 27 de diciembre de 2026"
     },
     "orig:google-photos:perf.method": {
-      "h": "6671b4b127b0",
-      "t": "Ejecutamos ambas aplicaciones web autoalojadas en Chromium en el mismo ordenador Linux, de una en una. Creamos 4,200 archivos distintos a partir de 13 fotos cambiando sus fechas y nombres. Después de cada subida, comprobamos las 300 vistas previas inmediatamente y luego cada 10 segundos hasta que estuvieron listas. Cronometramos el inicio de sesión hasta que la primera pantalla se vio con nitidez. Ambas aplicaciones devolvieron un archivo ZIP. Después de cronometrar, comprobamos cada original byte a byte."
+      "h": "0e2d716c1345",
+      "t": "Usamos Chrome 159 en un Mac M4 con 16 GB de memoria. Subimos los mismos 24 recortes JPEG nuevos a cada servicio con la calidad original, creamos un álbum a partir de las fotos seleccionadas y descargamos el álbum como ZIP. Comprobamos que cada ZIP contenía los 24 originales byte a byte. Usamos el valor intermedio de tres pares válidos por tarea. Excluimos un par de subidas porque se nos escapó el recuento de finalización y un par de álbumes porque falló la selección."
     },
     "orig:google-photos:perf.limits": {
-      "h": "40265e2ad216",
-      "t": "Los tiempos de Ente incluyen el cifrado y el descifrado. Su lista opcional de ciudades no pudo cargarse sin conexión. En pruebas anteriores, el límite predeterminado de Ente permitía 400 de 520 archivos en un lote. Dejamos los límites sin cambios y usamos lotes de 300. No probamos la copia de seguridad desde el teléfono, una conexión a internet ni Google Photos."
+      "h": "469160e71ad3",
+      "t": "Immich 4.0.1 se ejecutaba en un servidor en la nube alquilado de ocho núcleos, al que accedimos a través de un relay. El alojamiento y la red afectaron a los tiempos. Los tiempos de ZIP de Google Photos variaron un 81% y los tiempos de álbum de Immich un 15%. Recortamos la foto de Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
     },
     "orig:google-photos:perf.note": {
       "h": "a6b2ff65d9d4",
@@ -761,28 +753,48 @@
       "t": "Descarga"
     },
     "cmp:google-photos:trial.scope": {
-      "h": "1e8edd03bca7",
-      "t": "Mediana de tres rondas en un ordenador Linux · 26 y 27 de diciembre de 2026"
+      "h": "b8109cb57dbc",
+      "t": "Tres rondas emparejadas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "0cbd18b2c1ab",
-      "t": "Con 3,900 fotos ya en la biblioteca, **Immich tardó 25 segundos en añadir 300 más y mostrar todas las vistas previas**. Ente Photos tardó 1 minuto y 53 segundos. Descargar el mismo álbum llevó 0.95 segundos en Immich y 13.75 segundos en Ente.\n\nEl primer inicio de sesión en un navegador nuevo llevó 0.55 segundos en Immich y 5.73 segundos en Ente. En la práctica, ambas aplicaciones recargaron una biblioteca abierta en menos de un segundo, así que sustituimos esa tarea cotidiana por el primer inicio de sesión."
+      "h": "d5e337c6c39b",
+      "t": "Google Photos subió las 24 fotos alrededor de 1.5 segundos antes. Immich descargó el álbum en 1.5 segundos, frente a los 8.8 segundos de Google Photos. Crear un álbum llevó unos tres segundos en ambos casos."
     },
     "cmp:google-photos:trial.method": {
-      "h": "67ba25901824",
-      "t": "Ejecutamos ambas aplicaciones web autoalojadas en Chromium en el mismo ordenador Linux, de una en una. Creamos 4,200 archivos distintos a partir de 13 fotos cambiando sus fechas y nombres. Después de cada subida, comprobamos las 300 vistas previas inmediatamente y luego cada 10 segundos hasta que estuvieron listas. Cronometramos el inicio de sesión hasta que la primera pantalla se vio con nitidez. Ambas aplicaciones devolvieron un archivo ZIP. Después de cronometrar, comprobamos cada original byte a byte. Los tiempos de Ente incluyen el cifrado y el descifrado. Su lista opcional de ciudades no pudo cargarse sin conexión. En pruebas anteriores, el límite predeterminado de Ente permitía 400 de 520 archivos en un lote. Dejamos los límites sin cambios y usamos lotes de 300. No probamos la copia de seguridad desde el teléfono, una conexión a internet ni Google Photos. Immich fue primero en la ronda 1 y Ente en las rondas 2 y 4. Descartamos la ronda 3 en ambas aplicaciones después de que dos fotogramas llegaran desordenados en Ente, también en el único reintento. La ronda 4 la sustituyó. Las lecturas del procesador incluyen las propias aplicaciones, así que no pudimos comparar el uso en segundo plano por separado."
+      "h": "bea4385ebfcf",
+      "t": "Usamos Chrome 159 en un Mac M4 con 16 GB de memoria. Subimos los mismos 24 recortes JPEG nuevos a cada servicio con la calidad original, creamos un álbum a partir de las fotos seleccionadas y descargamos el álbum como ZIP. Comprobamos que cada ZIP contenía los 24 originales byte a byte. Usamos el valor intermedio de tres pares válidos por tarea. Excluimos un par de subidas porque se nos escapó el recuento de finalización y un par de álbumes porque falló la selección. Immich 4.0.1 se ejecutaba en un servidor en la nube alquilado de ocho núcleos, al que accedimos a través de un relay. El alojamiento y la red afectaron a los tiempos. Los tiempos de ZIP de Google Photos variaron un 81% y los tiempos de álbum de Immich un 15%. Recortamos la foto de Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
     },
     "cmp:google-photos:trial.gn[Immich]": {
-      "h": "f668a8c46b35",
-      "t": "Cronometramos aplicaciones web autoalojadas en un ordenador Linux. El primer inicio de sesión en un navegador nuevo incluye la espera hasta que las vistas previas se ven con nitidez. Ente también cifra y descifra las fotos en el navegador."
-    },
-    "cmp:google-photos:trial.gn[Ente Photos]": {
-      "h": "f668a8c46b35",
-      "t": "Cronometramos aplicaciones web autoalojadas en un ordenador Linux. El primer inicio de sesión en un navegador nuevo incluye la espera hasta que las vistas previas se ven con nitidez. Ente también cifra y descifra las fotos en el navegador."
+      "h": "0ae40a7b38e3",
+      "t": "Accedimos al servidor alquilado de Immich a través de un relay. La prueba en Linux frente a Ente Photos utilizó una configuración distinta y tareas diferentes."
     },
     "alt:google-photos:app:immich.rev.clip.alt": {
       "h": "eff54c48bc1d",
       "t": "El álbum Landscapes de Immich con 13 fotos en una cuadrícula. La primera foto, casas blancas sobre una costa verde, se abre a pantalla completa, luego pasa a un valle crepuscular y a un páramo brumoso antes de volver a la cuadrícula."
+    },
+    "cmp:google-photos:trial.gn[Google Photos]": {
+      "h": "eafbe08dfd18",
+      "t": "Cronometramos tres tareas en línea con las mismas fotos. Los tiempos incluyen las esperas del servidor y de la red."
+    },
+    "cmp:google-photos:add[0].method": {
+      "h": "58ebc615e2e3",
+      "t": "Ejecutamos ambas aplicaciones web autoalojadas en Chromium en el mismo ordenador Linux, una a la vez. Creamos 4,200 archivos distintos a partir de 13 fotos cambiando sus fechas y nombres. Después de cada subida comprobamos las 300 vistas previas de inmediato y luego cada 10 segundos hasta que estuvieron listas. Cronometramos el inicio de sesión hasta que la primera pantalla se vio nítida. Ambas aplicaciones devolvieron un ZIP. Comprobamos cada original byte a byte después de cronometrar. Los tiempos de Ente incluyen el cifrado y el descifrado. Su lista opcional de ciudades no pudo cargarse sin conexión. En prácticas anteriores, el límite predeterminado de Ente permitía 400 de 520 archivos en un lote. Dejamos los límites sin cambios y usamos lotes de 300. Esta prueba en Linux excluyó la copia de seguridad desde el teléfono y Google Photos. Immich fue primero en la ronda 1 y Ente en las rondas 2 y 4. Descartamos la ronda 3 para ambas aplicaciones después de que dos fotogramas llegaran desordenados en Ente, también en el único reintento. La ronda 4 la sustituyó. Las lecturas del procesador incluyen las propias aplicaciones, por lo que no pudimos comparar el uso en segundo plano por separado."
+    },
+    "cmp:google-photos:add[0].scope": {
+      "h": "1e8edd03bca7",
+      "t": "Mediana de tres rondas en un ordenador Linux · 26 y 27 de diciembre de 2026"
+    },
+    "cmp:google-photos:add[0].summary": {
+      "h": "0cbd18b2c1ab",
+      "t": "Con 3,900 fotos ya en la biblioteca, **Immich tardó 25 segundos en añadir 300 más y mostrar todas las vistas previas**. Ente Photos tardó 1 minuto y 53 segundos. Descargar el mismo álbum llevó 0.95 segundos en Immich y 13.75 segundos en Ente.\n\nEl primer inicio de sesión en un navegador nuevo llevó 0.55 segundos en Immich y 5.73 segundos en Ente. En la práctica, ambas aplicaciones recargaron una biblioteca abierta en menos de un segundo, así que sustituimos esa tarea cotidiana por el primer inicio de sesión."
+    },
+    "cmp:google-photos:add[0].gn[Immich]": {
+      "h": "f668a8c46b35",
+      "t": "Cronometramos aplicaciones web autoalojadas en un ordenador Linux. El primer inicio de sesión en un navegador nuevo incluye la espera hasta que las vistas previas se ven con nitidez. Ente también cifra y descifra las fotos en el navegador."
+    },
+    "cmp:google-photos:add[0].gn[Ente Photos]": {
+      "h": "f668a8c46b35",
+      "t": "Cronometramos aplicaciones web autoalojadas en un ordenador Linux. El primer inicio de sesión en un navegador nuevo incluye la espera hasta que las vistas previas se ven con nitidez. Ente también cifra y descifra las fotos en el navegador."
     }
   }
 }

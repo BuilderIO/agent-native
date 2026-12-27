@@ -61,6 +61,14 @@ export const works = {
     href: "https://commons.wikimedia.org/wiki/File:Midjourney_-_Old_Castle_Panorama.png",
     license: bySa40,
   },
+  connectedInteractionKit: {
+    text: "id-studiolab (TU Delft IDE)",
+    href: "https://github.com/id-studiolab/Connected-Interaction-Kit/tree/eda4ce2ccef51cf8a8af51dd42bef8ac5e501739/production_files/2026_edition/booklet",
+    license: {
+      name: "CERN-OHL-S 2.0",
+      href: "https://github.com/id-studiolab/Connected-Interaction-Kit/blob/eda4ce2ccef51cf8a8af51dd42bef8ac5e501739/LICENSE",
+    },
+  },
   desertBus: {
     text: "Pablo Garcia Saldaña",
     href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",

@@ -733,8 +733,8 @@
       "t": "En un Mac M4 con macOS 27.2.1 alternamos Open WebUI 0.14.3 en Chrome 161 y Jan 0.8.8 en el escritorio, empezando por Open WebUI. Cronometramos el arranque hasta que el cuadro de composición aceptaba un carácter. De una biblioteca de 2,000 chats abrimos un chat de 600 mensajes con 300 tablas y luego cambiamos a otro con 300 bloques de código y una tabla de 512 filas. En cada chat nos detuvimos cuando apareció su última línea."
     },
     "orig:chatgpt:perf.limits": {
-      "h": "f48f5925702a",
-      "t": "El arranque independiente de Open WebUI con el servidor detenido tardó de 5.4 a 6.6 segundos. No cuenta para la calificación. No cronometramos ChatGPT ni Gemini."
+      "h": "c39a3f81cd87",
+      "t": "El inicio independiente de Open WebUI, con el servidor detenido, tardó de 5.4 a 6.6 segundos. No cuenta para la nota. Esta prueba de chats guardados excluyó a ChatGPT y Gemini."
     },
     "cmp:chatgpt:trial.scope": {
       "h": "d63962c323e7",
@@ -745,8 +745,8 @@
       "t": "La velocidad mide lo rápido que puedes usar la app. No mide lo rápido que llegan las respuestas de la IA. Cronometramos abrir la app para escribir, abrir un chat largo guardado y cambiar a otro chat largo. Usamos las mismas conversaciones sintéticas en un Mac y tomamos la mediana de tres ejecuciones. El servidor local de Open WebUI ya estaba en funcionamiento cuando abrimos Chrome. Iniciar también el servidor llevó su tiempo mediano de apertura a 5.51 segundos."
     },
     "cmp:chatgpt:trial.method": {
-      "h": "14c63b2449e2",
-      "t": "En un Mac M4 con macOS 27.2.1 alternamos Open WebUI 0.14.3 en Chrome 161 y Jan 0.8.8 en el escritorio, empezando por Open WebUI. Cronometramos el arranque hasta que el cuadro de composición aceptaba un carácter. De una biblioteca de 2,000 chats abrimos un chat de 600 mensajes con 300 tablas y luego cambiamos a otro con 300 bloques de código y una tabla de 512 filas. En cada chat nos detuvimos cuando apareció su última línea. El arranque independiente de Open WebUI con el servidor detenido tardó de 5.4 a 6.6 segundos. No cuenta para la calificación. No cronometramos ChatGPT ni Gemini."
+      "h": "916608bc862d",
+      "t": "En un Mac M4 con macOS 27.2.1 alternamos Open WebUI 0.14.3 en Chrome 161 y Jan 0.8.8 en el escritorio, empezando por Open WebUI. Cronometramos el inicio hasta que el cuadro de composición aceptaba un carácter. De una biblioteca de 2,000 chats abrimos un chat de 600 mensajes con 300 tablas y luego pasamos a otro con 300 bloques de código y una tabla de 512 filas. En cada chat nos detuvimos cuando aparecía su última línea. El inicio independiente de Open WebUI, con el servidor detenido, tardó de 5.4 a 6.6 segundos. No cuenta para la nota. Esta prueba de chats guardados excluyó a ChatGPT y Gemini."
     },
     "cmp:chatgpt:trial.gn[Open WebUI]": {
       "h": "63589b14e41c",
@@ -759,6 +759,26 @@
     "orig:chatgpt:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Cómo lo medimos y cada prueba"
+    },
+    "cmp:chatgpt:add[0].scope": {
+      "h": "ec97654ec9eb",
+      "t": "Tres rondas por tarea · Mac · 27 de diciembre de 2026"
+    },
+    "cmp:chatgpt:add[0].summary": {
+      "h": "1b3248f82b13",
+      "t": "Cronometramos la apertura del cuadro de mensajes, el pegado de un informe largo y la sustitución del borrador en el sitio web de ChatGPT sin sesión iniciada y en Open WebUI ejecutándose en el mismo Mac. No cronometramos las respuestas de la IA. Los tiempos de apertura variaron aproximadamente un tercio entre rondas."
+    },
+    "cmp:chatgpt:add[0].method": {
+      "h": "9596b372f5f9",
+      "t": "Arrancamos un proceso nuevo de Chrome 161 en un Mac M4 con macOS 26.6.2 y esperamos hasta poder escribir. ChatGPT se cargó por internet. Open WebUI 0.14.3 tenía desactivado el inicio de sesión y su servidor local ya estaba en funcionamiento. Pegamos un informe de 10,000 filas, luego seleccionamos todo el borrador y lo sustituimos por un informe revisado. Esperamos a la última línea y comprobamos el texto completo cada vez. Ambos editores mantuvieron el borrador de 1 MB. Nunca lo enviamos ni probamos los límites de mensajes. Alternamos qué aplicación iba primero y tomamos el tiempo intermedio de las tres mediciones."
+    },
+    "cmp:chatgpt:add[0].gn[ChatGPT]": {
+      "h": "824b8bdae9c1",
+      "t": "Esta nota cubre la edición de un borrador frente a Open WebUI. La prueba de chats guardados con Jan utilizó un Mac distinto y tareas distintas."
+    },
+    "cmp:chatgpt:add[0].gn[Open WebUI]": {
+      "h": "e3790be7770a",
+      "t": "La nota de Open WebUI en la tabla principal procede de la prueba de chats guardados con Jan."
     }
   }
 }

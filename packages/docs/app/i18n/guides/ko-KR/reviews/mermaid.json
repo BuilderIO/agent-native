@@ -580,22 +580,6 @@
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
     },
-    "gr:reviews/mermaid:Mermaid Live Editor:Development.s": {
-      "h": "ad49c514926b",
-      "t": "7개월 동안 Mermaid Live Editor의 업데이트를 확인했습니다. 1월부터 3월까지의 변경 사항이 사용자에게 전달되었는지는 알 수 없었습니다."
-    },
-    "gr:reviews/mermaid:Mermaid Live Editor:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
-    },
-    "gr:reviews/mermaid:Mermaid Live Editor:Performance.s": {
-      "h": "9922ce507d89",
-      "t": "표를 추가하는 작업은 텍스트 편집일 수도 있고 도형 그리기일 수도 있어 두 앱에서 같은 작업을 비교하기 어렵습니다."
-    },
-    "gr:reviews/mermaid:Mermaid Live Editor:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
     "rev:mermaid:compat.table.row[3].c[0]": {
       "h": "c72ec2682ba5",
       "t": "공유 시점의 스냅샷"

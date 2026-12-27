@@ -109,8 +109,8 @@
       "t": "Boîte de dialogue d’exportation de drawDB pour un schéma portuaire fictif."
     },
     "rev:drawdb:perf": {
-      "h": "1a57a9a85278",
-      "t": "Pour un grand schéma que vous revisitez souvent, **drawDB nous a remis au travail plus tôt après sa réouverture ou un rearrangement des tables.** ChartDB n'a été plus rapide qu'après l'import du fichier SQL.\n\nDans drawDB, le schéma apparaît vite, puis la page se fige un moment. Nos temps incluent cette attente.\n\nLes petits schémas peuvent se comporter différemment. Nous n'avons pas chronométré dbdiagram.io."
+      "h": "f659e7eab512",
+      "t": "Pour un grand diagramme que vous revisitez souvent, **drawDB nous a remis au travail plus tôt après la réouverture du diagramme ou la réorganisation des tables.** ChartDB n’a été plus rapide qu’après l’importation du fichier SQL.\n\nDans drawDB, le diagramme s’affiche vite, puis la page se fige un moment. Nos temps incluent cette attente.\n\nLes diagrammes plus petits peuvent se comporter différemment. Nous avons testé dbdiagram.io séparément face à drawDB avec 1,600 tables."
     },
     "rev:drawdb:method[0][0]": {
       "h": "7b8fafd1174b",
@@ -467,14 +467,6 @@
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
       "h": "df51fd741ffd",
       "t": "Notre petite table books fictive dans l’édition de drawDB installée par Get, avec les paramètres de la colonne note ouverts et le champ Default vide"
-    },
-    "gr:reviews/drawdb:dbdiagram.io:Performance.s": {
-      "h": "069845512edb",
-      "t": "dbdiagram.io fonctionne sur le site de son créateur. Nous avons chronométré drawDB et ChartDB à partir de copies installées sur un Mac, sans connexion Internet. Le temps de dbdiagram.io inclurait celui de ses serveurs et de la connexion."
-    },
-    "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
     },
     "gr:reviews/drawdb:dbdiagram.io:User feedback.s": {
       "h": "e9d0108681fc",

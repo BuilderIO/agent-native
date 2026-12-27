@@ -992,22 +992,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
-      "h": "ad49c514926b",
-      "t": "我们在 7 个月内确认了 Mermaid Live Editor 的更新。我们无法确定 1 月至 3 月的变更是否已经到达用户。"
-    },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
-    },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.s": {
-      "h": "b233c296bfc6",
-      "t": "添加表格需要编辑文本、绘制形状或更改数据库模型，因此这些应用做的并不是同一件事。"
-    },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
     "gr:alternatives/lucidchart:drawDB:User feedback.s": {
       "h": "e32377c60c4a",
       "t": "我们尚未核实为 drawDB 评估用户反馈所需的 10 条第一手意见。"
@@ -1043,6 +1027,10 @@
     "cmp:lucidchart:add[0].gn[Mermaid Live Editor]": {
       "h": "5017ddac59b2",
       "t": "这一评分来自一项单独的 Linux 测试，只与另一款编辑器对比。它不会与 draw.io、Excalidraw 或 tldraw 的测试合并计算。"
+    },
+    "cmp:lucidchart:speed[Mermaid Live Editor]": {
+      "h": "a328ba94802d",
+      "t": "我们在 Linux 上对 Graphviz Online 和 Mermaid Live Editor 进行了计时对比。本次测试不包括 Lucidchart。"
     }
   }
 }

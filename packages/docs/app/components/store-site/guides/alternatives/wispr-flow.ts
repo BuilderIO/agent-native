@@ -1,5 +1,5 @@
 // i18n-copy-ignore: i18n-raw-literal-disable-file for English source translated by the guide loader.
-import { hexDictation } from "../clips";
+import { hexDictation, openWhisprDictation } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 export const wisprFlowAlternatives: AlternativesGuide = {
@@ -289,14 +289,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        clip: {
-          src: "/store-preview/guides/wispr-flow/openwhispr-dictation-clip.mp4?v=633209d8c5",
-          poster:
-            "/store-preview/guides/wispr-flow/openwhispr-dictation-clip.webp?v=5db42d3536",
-          width: 1280,
-          height: 800,
-          alt: "OpenWhispr dictating the test passage into a blank document on Linux.",
-        },
+        clip: openWhisprDictation,
         intro:
           "**OpenWhispr is the feature-rich pick.** Its maker lists local speech models whose audio never leaves your device, optional cloud processing with your own API key, AI cleanup, and a voice assistant that edits highlighted text in place.",
         quotes: [

@@ -6,6 +6,12 @@ export const loom: OriginalGuide = {
   slug: "loom",
   name: "Loom",
   icon: "/store-preview/brands/loom.png",
+  window: {
+    src: "/store-preview/guides/originals/loom.jpg",
+    alt: "Loom paused seven seconds into a recording of the Juniper Pass elevation chart",
+    width: 1112,
+    height: 695,
+  },
   slides: [],
   interfaceLink: {
     text: "See Loom on its site",

@@ -683,6 +683,15 @@ const koKR = {
       },
     },
     listing: {
+      openwhispr: {
+        overview:
+          "글을 쓰는 앱에 바로 음성으로 입력하거나 녹음을 텍스트로 바꿀 수 있습니다. 오디오를 컴퓨터 밖으로 보내지 않으려면 로컬 음성 인식 모델을 선택하세요. 클라우드 서비스에 연결할 수도 있습니다.\n\nApple Silicon이 탑재된 Mac에서 ‘Get’을 누르면 OpenWhispr가 설치됩니다. 동영상은 Linux 버전의 화면입니다.\n\nRibbon으로 10.7초짜리 녹음을 텍스트로 변환해 보니 내보낸 SRT 자막은 처음 3초에만 표시됐습니다.",
+        features: {
+          "0": "메모에 음성으로 입력하기",
+          "1": "오디오 파일 가져오기",
+          "2": "텍스트와 SRT 자막 내보내기",
+        },
+      },
       meetily: {
         overview:
           "Meetily Community는 Apple silicon Mac이 필요합니다. Get을 클릭하면 Desktop은 Zackriya Solutions에서 앱(48.1 MB)을 다운로드하고 Hugging Face에서 모델 파일 5개(총 3.41 GB)를 다운로드하기 전에 확인합니다. Parakeet는 녹음을 텍스트로 변환하고 Qwen은 Mac에서 요약을 만듭니다.\n\nDownloads나 Desktop에 있는 녹음은 먼저 Meetily를 열어 주세요. Agent-Native에서 “Copy recording to Meetily”를 선택한 다음, 복사본을 Meetily로 가져오세요.\n\n메모를 공유하기 전에 텍스트와 대조하여 이름과 마감일을 확인하세요. 사진은 Linux 버전을 보여줍니다.",
@@ -1339,6 +1348,7 @@ const koKR = {
     scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
     craftTagline: "{{product}}의 오픈 소스 대안",
     summaries: {
+      openwhispr: "컴퓨터에서 음성으로 입력하거나 녹음을 텍스트로 변환하세요.",
       meetily: "회의 녹음을 텍스트와 요약으로 변환합니다.",
       hex: "Hex를 사용해 음성을 오프라인 텍스트로 변환하세요.",
       opendesign: "프로토타입의 특정 부분에 의견을 남기세요.",

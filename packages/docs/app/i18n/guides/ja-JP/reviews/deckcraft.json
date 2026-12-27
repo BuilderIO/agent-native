@@ -507,6 +507,10 @@
     "rev:deckcraft:slides[1].clip.alt": {
       "h": "c2d15887bf5c",
       "t": "新しい順序に並べられた作り話のフェリーのスライドを示す DeckCraft ソーター。"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
+      "h": "94fb858cbd92",
+      "t": "DeckCraft のウェブエディターで NASA のデッキの 7 枚目のスライド。見出しと箇条書きは再折り返しされているが、まだ読みやすい状態にある"
     }
   }
 }

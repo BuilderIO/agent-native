@@ -161,36 +161,8 @@
       "t": "Vor dem ersten Test wurden mehrere Übungsstarts beendet, bevor ein Durchlauf zeitlich gemessen wurde. Einmal war macOS gerade mit Apple-Updateaktivitäten beschäftigt, die unsere Stabilitätsprüfung als Abbruchgrund behandelt. Diese Starts ergaben keine Zeiten."
     },
     "rev:rustyfiles:method[7][0]": {
-      "h": "9d96a6b39597",
-      "t": "Wir haben die Development-Bewertung für Finder leer gelassen. Wir haben Finder-Updates in drei der 12 Monate bestätigt (Februar, September und Oktober 2026) und in fünf weiteren keine (Januar, April, Juni, August und November). Ob sich Finder in den übrigen vier Monaten geändert hat, konnten wir nicht feststellen."
-    },
-    "rev:rustyfiles:method[8][0]": {
       "h": "a4c6b7062419",
       "t": "Zuletzt aktualisiert im Dezember 2026, für RustyFiles 1.3.3 unter macOS 26. Agent-Native installiert 1.3.0.\n\nIn 1.3.3 haben wir Dateien kopiert, verschoben, umbenannt und komprimiert, ein ZIP geöffnet, „Undo“ verwendet und einen Ordner vermessen. Die übrigen Angaben stammen aus der Dokumentation, öffentlichen Quellen und offenen Fehlerberichten. Unsere Finder-Notizen beruhen auf Apples Mac-Benutzerhandbuch und Berichten von Mac-Nutzern.\n\nAußerdem haben wir 4 Dinge selbst im Finder 26.3 unter macOS 26.3.1 ausprobiert: Ordner nach Größe sortiert, verschachtelte Ordner in Spalten geöffnet, einer Datei ein Farb-Tag zugewiesen sowie eine Datei auf dem Schreibtisch in der Vorschau angezeigt und in einen neuen Ordner verschoben. Am 24. Dezember 2026 haben wir im Finder 27.3 eine Datei in den Papierkorb verschoben und eine andere anhand ihres Namens und eines darin enthaltenen Worts gefunden. Wir haben auch die Adresse eines Servers in „Connect to Server“ eingegeben, uns aber nicht verbunden. RustyFiles 1.3.3 lässt verknüpfte Dateien beim Erstellen eines ZIP aus, wie"
-    },
-    "rev:rustyfiles:method[8][1]": {
-      "h": "eb220947eaa0",
-      "t": "der öffentlich zugängliche Quellcode"
-    },
-    "rev:rustyfiles:method[8][2]": {
-      "h": "68b4bf723038",
-      "t": " zeigt, überspringt RustyFiles 1.3.3 beim Erstellen einer ZIP-Datei verknüpfte Dateien. Die Agent-Native-Version 1.3.0 hat "
-    },
-    "rev:rustyfiles:method[8][3]": {
-      "h": "7493d3cac4dd",
-      "t": "denselben Quellcode"
-    },
-    "rev:rustyfiles:method[8][4]": {
-      "h": "ecfa7eae9256",
-      "t": ". Der offene Bericht zu ZIP-Dateien und ausgelassenen Dateien ist "
-    },
-    "rev:rustyfiles:method[8][5]": {
-      "h": "6a5b990ee0b8",
-      "t": "issue 4021"
-    },
-    "rev:rustyfiles:method[8][6]": {
-      "h": "97bc95966510",
-      "t": ". Die Berichte umfassen auch ältere Versionen."
     },
     "rev:rustyfiles:cred[0].text": {
       "h": "5c1edfd0340e",
@@ -563,6 +535,30 @@
     "rev:rustyfiles:note:copy-move-delete": {
       "h": "cb2234eda360",
       "t": "Beide können Dateien kopieren, verschieben, umbenennen und löschen. Gelöschte Dateien landen im Papierkorb. In RustyFiles erledigen Sie das zwischen den beiden Bereichen."
+    },
+    "rev:rustyfiles:method[7][1]": {
+      "h": "eb220947eaa0",
+      "t": "der öffentlich zugängliche Quellcode"
+    },
+    "rev:rustyfiles:method[7][2]": {
+      "h": "68b4bf723038",
+      "t": " zeigt, überspringt RustyFiles 1.3.3 beim Erstellen einer ZIP-Datei verknüpfte Dateien. Die Agent-Native-Version 1.3.0 hat "
+    },
+    "rev:rustyfiles:method[7][3]": {
+      "h": "7493d3cac4dd",
+      "t": "denselben Quellcode"
+    },
+    "rev:rustyfiles:method[7][4]": {
+      "h": "ecfa7eae9256",
+      "t": ". Der offene Bericht zu ZIP-Dateien und ausgelassenen Dateien ist "
+    },
+    "rev:rustyfiles:method[7][5]": {
+      "h": "6a5b990ee0b8",
+      "t": "issue 4021"
+    },
+    "rev:rustyfiles:method[7][6]": {
+      "h": "97bc95966510",
+      "t": ". Die Berichte umfassen auch ältere Versionen."
     }
   }
 }

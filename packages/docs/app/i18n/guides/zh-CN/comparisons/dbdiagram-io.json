@@ -389,8 +389,8 @@
       "t": "比较 dbdiagram.io 的替代方案"
     },
     "orig:dbdiagram-io:perf.summary": {
-      "h": "1a57a9a85278",
-      "t": "对于经常回头看的大图，**重新打开或重新排列表格后，drawDB 能让我们更快回到工作中。** ChartDB 只在导入 SQL 文件后更快。\n\n在 drawDB 里，图出现得很快，然后页面会冻结一会儿。我们的计时包括了这段等待。\n\n较小的图表现可能不同。我们没有给 dbdiagram.io 计时。"
+      "h": "f659e7eab512",
+      "t": "对于你经常重新查看的大型图表，**drawDB 能让我们在重新打开图表或重新排列表之后更快地投入工作。** ChartDB 只在导入 SQL 文件后更快。\n\n在 drawDB 中，图表显示得很快，但随后页面会冻结一会儿。我们的计时包含这段等待时间。\n\n较小的图表表现可能不同。我们另外用 1,600 张表单独测试了 dbdiagram.io 与 drawDB。"
     },
     "orig:dbdiagram-io:perf.scope": {
       "h": "aecd04a902a6",
@@ -585,8 +585,8 @@
       "t": "页面恢复可用前的中位时间，每项三轮 · 2026 年 12 月 26 日"
     },
     "cmp:dbdiagram-io:trial.summary": {
-      "h": "1a57a9a85278",
-      "t": "对于经常回头看的大图，**重新打开或重新排列表格后，drawDB 能让我们更快回到工作中。** ChartDB 只在导入 SQL 文件后更快。\n\n在 drawDB 里，图出现得很快，然后页面会冻结一会儿。我们的计时包括了这段等待。\n\n较小的图表现可能不同。我们没有给 dbdiagram.io 计时。"
+      "h": "f659e7eab512",
+      "t": "对于你经常重新查看的大型图表，**drawDB 能让我们在重新打开图表或重新排列表之后更快地投入工作。** ChartDB 只在导入 SQL 文件后更快。\n\n在 drawDB 中，图表显示得很快，但随后页面会冻结一会儿。我们的计时包含这段等待时间。\n\n较小的图表表现可能不同。我们另外用 1,600 张表单独测试了 dbdiagram.io 与 drawDB。"
     },
     "cmp:dbdiagram-io:trial.method": {
       "h": "7d9516fbe264",
@@ -672,14 +672,6 @@
       "h": "e0ca338739e9",
       "t": "无需账号即可试用 drawDB"
     },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:Performance.s": {
-      "h": "069845512edb",
-      "t": "dbdiagram.io 运行在开发者的网站上；我们则在一台断网的 Mac 上运行 drawDB 和 ChartDB 并进行计时。dbdiagram.io 的用时会包含其服务器和网络连接所花的时间。"
-    },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.s": {
       "h": "e9d0108681fc",
       "t": "我们尚未核实 dbdiagram.io 获得用户反馈评分所需的 10 条第一手意见。"
@@ -715,6 +707,26 @@
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",
       "t": "dbdiagram.io 将数据库模式以代码形式展示在其所描述的关联表旁边"
+    },
+    "cmp:dbdiagram-io:add[0].scope": {
+      "h": "81c16c8e14b9",
+      "t": "1,600 张表 · 在一台 Mac 上进行三轮测试 · 2026年12月27日"
+    },
+    "cmp:dbdiagram-io:add[0].summary": {
+      "h": "8b4f57808c18",
+      "t": "dbdiagram.io 导入 SQL 文件用了 1.5 秒，而 drawDB 用了 4.7 秒。删除一张表并重新打开图表时，drawDB 更快。"
+    },
+    "cmp:dbdiagram-io:add[0].method": {
+      "h": "b0edd7be6f40",
+      "t": "在一台 M4 Mac 上，我们轮流让两款应用先行，并取三轮耗时中的中间值。导入计时到全部 1,600 张表出现为止，删除计时到剩下 1,599 张表为止。在 dbdiagram.io 中，我们等侧边栏更新完毕。重新打开项目时，我们都在全新的浏览器中启动每个编辑器。我们在线使用未登录的 dbdiagram.io，因此将保存的图表重新粘贴进去。本地版 drawDB 会自动恢复其保存的图表。两款应用的重命名都远不到一秒，因此不计入。"
+    },
+    "cmp:dbdiagram-io:add[0].gn[dbdiagram.io]": {
+      "h": "5df9b9f6d86d",
+      "t": "我们在线测试了未登录的 dbdiagram.io，并将保存的图表重新粘贴进去，而 drawDB 在本地运行并会自动恢复图表。"
+    },
+    "cmp:dbdiagram-io:add[0].gn[drawDB]": {
+      "h": "1c96cbdaded0",
+      "t": "主表采用 drawDB 针对 ChartDB 的单独测试结果，该测试使用了 2,000 张表。"
     }
   }
 }

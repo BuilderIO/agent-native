@@ -560,10 +560,9 @@
     "released": 9
   },
   "Mermaid Live Editor": {
-    "source": "https://github.com/mermaid-js/mermaid-live-editor/actions/workflows/deploy.yml?query=branch%3Amaster+is%3Asuccess",
+    "source": "https://github.com/mermaid-js/mermaid-live-editor/deployments/github-pages",
     "counted": 12,
-    "released": 7,
-    "unknown": 3
+    "released": 11
   },
   "Microsoft Excel": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-excel.rb",
@@ -668,10 +667,9 @@
   },
   "openDAW": {
     "source": "https://buttondown.com/opendaw/archive/",
-    "secondSource": "https://github.com/andremichelle/openDAW/actions/workflows/deploy.yml?query=branch%3Amain+is%3Asuccess",
+    "secondSource": "https://github.com/andremichelle/openDAW/deployments/production",
     "counted": 12,
-    "released": 9,
-    "unknown": 3
+    "released": 12
   },
   "OpenPencil": {
     "source": "https://github.com/open-pencil/open-pencil/releases",

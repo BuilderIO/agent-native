@@ -747,6 +747,14 @@
     "cmp:photoshop:qa[4][2]": {
       "h": "5e500dbb9da0",
       "t": "Vérifier la prise en charge des actions"
+    },
+    "alt:photoshop:app:gimp.slides[0].alt": {
+      "h": "b370fe21389b",
+      "t": "GIMP avec une affiche synthétique de Saturne sur la zone de travail, Saturne et ses anneaux sur des montagnes violettes, et dix calques nommés, dont Saturne, Anneaux de glace et Ciel crépusculaire, dans le panneau Calques à droite"
+    },
+    "alt:photoshop:app:gimp.slides[1].alt": {
+      "h": "af63a172b226",
+      "t": "GIMP avec la boîte de dialogue Hue-Saturation ouverte en aperçu divisé sur l’affiche Saturne, montrant un décalage de teinte violet à gauche par rapport aux couleurs d’origine à droite, avec le calque Saturne sélectionné dans le panneau des calques"
     }
   }
 }

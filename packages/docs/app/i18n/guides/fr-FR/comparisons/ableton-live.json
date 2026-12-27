@@ -672,14 +672,6 @@
       "h": "6cd49c0652e4",
       "t": "Impossible à tester pour l’instant"
     },
-    "gr:alternatives/ableton-live:openDAW:Development.s": {
-      "h": "86cc64b91436",
-      "t": "Nous avons confirmé des mises à jour d'openDAW pendant neuf mois. Nous n'avons pas pu déterminer si les changements de décembre, janvier et février sont parvenus jusqu'aux utilisateurs."
-    },
-    "gr:alternatives/ableton-live:openDAW:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucune information publique"
-    },
     "cmp:ableton-live:gridIntro": {
       "h": "8618928886f2",
       "t": "**Ableton Live est le seul des trois à réunir l’enregistrement audio, le montage des prises et les plug-ins VST dans un même studio.** Les trois applications permettent de modifier les notes, de dessiner l’automation et d’exporter un mix final.\n\nopenDAW ajoute le lancement de boucles et le time stretching audio dans un navigateur, mais l’enregistrement fonctionne uniquement sur son site Web et l’application ne charge pas les VST. Helio fonctionne sur téléphone et peut héberger des VST sur un ordinateur, mais il travaille avec des notes MIDI plutôt qu’avec des enregistrements audio."

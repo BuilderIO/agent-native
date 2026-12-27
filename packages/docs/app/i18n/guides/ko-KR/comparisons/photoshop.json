@@ -747,6 +747,14 @@
     "cmp:photoshop:qa[4][2]": {
       "h": "5e500dbb9da0",
       "t": "액션 지원 여부 확인하기"
+    },
+    "alt:photoshop:app:gimp.slides[0].alt": {
+      "h": "b370fe21389b",
+      "t": "오른쪽 Layers 패널에 Saturn, Ice rings, Twilight sky를 포함한 이름이 지정된 열 개 레이어가 있고, 캔버스에는 보라색 산 위에 Saturn과 그 고리가 그려진 합성 Saturn 포스터가 있는 GIMP"
+    },
+    "alt:photoshop:app:gimp.slides[1].alt": {
+      "h": "af63a172b226",
+      "t": "Saturn 포스터 위에 Hue-Saturation 대화상자를 분할 미리보기로 열어 둔 GIMP 화면으로, 왼쪽에는 보라색으로 바뀐 색조가, 오른쪽에는 원본 색상이 보이고 Layers 패널에서는 Saturn 레이어가 선택되어 있습니다"
     }
   }
 }

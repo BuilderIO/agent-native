@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard और Pro में सब कुछ"
     },
-    "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online टेक्स्ट से डायग्राम बनाता है, जबकि विज़ुअल एडिटर में आकृतियाँ रखी जाती हैं, इसलिए लेबल बदलने के लिए अलग तरह का काम करना पड़ता है।"
-    },
-    "gr:alternatives/omnigraffle:Graphviz Online:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "अभी जाँच नहीं कर सकते"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
       "h": "e78565bbc1b0",
       "t": "हमें Graphviz Online के बारे में 3 प्रत्यक्ष रिपोर्टें मिलीं। ग्रेड के लिए 10 चाहिए।"
@@ -783,6 +775,10 @@
     "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
       "h": "5017ddac59b2",
       "t": "यह ग्रेड सिर्फ़ दूसरे एडिटर के मुकाबले एक अलग Linux टेस्ट से आया है। इसे draw.io, Excalidraw या tldraw के साथ मिलाकर नहीं गिना गया है।"
+    },
+    "cmp:omnigraffle:speed[Graphviz Online]": {
+      "h": "b26494ebe49e",
+      "t": "हमने Linux पर Graphviz Online के मुकाबले Mermaid Live Editor का समय मापा। OmniGraffle इस परीक्षण में शामिल नहीं था।"
     }
   }
 }

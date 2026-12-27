@@ -507,6 +507,10 @@
     "rev:deckcraft:slides[1].clip.alt": {
       "h": "c2d15887bf5c",
       "t": "DeckCraft 排序器将虚构的渡轮幻灯片排列成新顺序。"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
+      "h": "94fb858cbd92",
+      "t": "DeckCraft 网页编辑器中的 NASA 演示文稿第 7 页，标题和项目符号已重新换行，仍然清晰易读"
     }
   }
 }

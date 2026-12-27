@@ -504,14 +504,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "Miro ではボードがオンラインに保存されるため、Miro との計測時間には Miro のサーバーとお使いのネットワーク接続の影響も含まれます。"
-    },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "評価は Mermaid フローチャートを開くことだけをカバーします。Miro からフローチャートを持ってくることはできますが、ボード全体はインポートできません。"

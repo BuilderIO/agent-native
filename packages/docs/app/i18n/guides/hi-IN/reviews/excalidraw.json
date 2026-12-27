@@ -504,14 +504,6 @@
       "h": "51e3a01219f2",
       "t": "जाँच नहीं की गई"
     },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "Miro अपने बोर्ड ऑनलाइन रखता है, इसलिए उसके साथ मापा गया समय Miro के सर्वर और आपके इंटरनेट कनेक्शन को भी शामिल करेगा।"
-    },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "जाँच नहीं की गई"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "ग्रेड केवल Mermaid फ़्लोचार्ट खोलने को कवर करता है। आप Miro से कोई फ़्लोचार्ट ला सकते हैं, लेकिन आप पूरा बोर्ड आयात नहीं कर सकते।"
