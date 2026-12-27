@@ -1392,7 +1392,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Label the pops and thumps in a voice recording **so you can fix each one where it happens**.",
     points: [
-      "Marks go onto a separate label track, leaving your audio untouched. Adjust the thump level (-30 dB by default) and merge gap (250 ms) to fit the voice.",
+      "Marks go onto a separate label track, leaving your audio untouched. Set how strong a thump has to be before it’s marked, and how close together nearby pops merge.",
       "Review the results, since rumble and low voices can also trigger the detector.",
     ],
     howTo:
@@ -1402,8 +1402,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Soften harsh S and SH sounds in a voice recording **without turning the whole voice down**.",
     points: [
-      "Splits the voice at 5500 Hz by default (3000 to 10000 Hz) and lowers only the upper band when it crosses the threshold (-30 dB by default).",
-      "Set the reduction (0 to 100%) to zero to bypass processing, and Undo in Audacity restores the original audio.",
+      "Choose where the high-end reduction starts, how loud harsh sounds have to get before it steps in, and how much to soften them.",
+      "Set the reduction to zero to bypass processing, and Undo in Audacity restores the original audio.",
     ],
     howTo:
       "Select the speech, then under Effect → Nyquist, open the mod submenu, choose Tame sibilance and click Apply.",
