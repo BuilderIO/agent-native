@@ -168,7 +168,7 @@ export const compositor: AppGuide = {
     {
       kind: "story",
       id: "daily-editing",
-      heading: "What works well for posters, and where are the rough edges?",
+      heading: "Can I keep editing a layered poster?",
       blocks: [
         {
           text: [
@@ -177,7 +177,7 @@ export const compositor: AppGuide = {
         },
         {
           text: [
-            "On its bug tracker, users report everyday rough edges: changing font size or tracking affected an entire text layer instead of only the selected words, shortcuts failed on non-English keyboards, and clearing a selection or switching active layers tripped people up.",
+            "Users on the bug tracker say that changing font size or letter spacing sometimes changed the whole layer when they selected just a few words. Others had trouble clearing a selection, switching layers or using shortcuts on non-English keyboards.",
           ],
         },
         {
@@ -228,11 +228,11 @@ export const compositor: AppGuide = {
     {
       kind: "story",
       id: "connecting-chatgpt-or-claude",
-      heading: "Should you connect ChatGPT or Claude?",
+      heading: "Can ChatGPT or Claude edit the layers in my project?",
       blocks: [
         {
           text: [
-            "**Connect an assistant only if you want it to work on the open project.** Compositor’s code supports inspecting and editing layers, but we haven’t tried either with ChatGPT or Claude.",
+            "Compositor’s Mac app has code that lets an assistant inspect and edit layers through MCP, though we haven’t tried it with ChatGPT or Claude. **The Agent-Native version disables MCP automation.**",
           ],
         },
         {
@@ -252,7 +252,7 @@ export const compositor: AppGuide = {
         },
         {
           text: [
-            "You can do everything else in this review without connecting either one. The Agent-Native Store copy turns MCP automation off and uses a private settings folder, though macOS can still share recent files with other copies of Compositor.",
+            "You can do everything else in this review without connecting either one. The Agent-Native version uses a private settings folder, though macOS can still share recent files with other copies of Compositor.",
           ],
         },
       ],
@@ -307,7 +307,7 @@ export const compositor: AppGuide = {
       body: "**All 12 layers survived, but the colors changed.** In our nebula photo, green shadows turned mustard yellow and the export contained no blue.\n\nCompositor warned us that adjustments could look different.",
     },
     "template-test": {
-      heading: "Will your lettering come through?",
+      heading: "Will the lettering on my poster fit?",
       result:
         "**Our city names lost their last letter.** Compositor showed NICE as NIC and LYON as LYO on screen and in the export, even with the font installed.\n\nPhotoshop and PhotoCraft showed both words in full.",
       advice:

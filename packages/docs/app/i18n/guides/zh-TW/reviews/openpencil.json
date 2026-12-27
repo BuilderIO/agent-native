@@ -93,8 +93,8 @@
       "t": "在 IT-Wallet 中選取標題下方的文字。OpenPencil 警告有五種字型無法使用或已被取代。"
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 中自製的 Weekend ferry 卡片。選取橘色 Boarding 徽章並點擊「填滿」旁的加號，會新增一個覆蓋橘色的灰色填滿。點擊「編輯」選單中的「復原」即可恢復橘色。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽章填色在色彩選擇器中被拖曳為皇家藍 #4AB7FF，然後復原回珊瑚色。"
     },
     "rev:openpencil:perf": {
       "h": "1d3d3bcddf69",
@@ -241,16 +241,16 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:design-system.heading": {
-      "h": "28d90a43b6f8",
-      "t": "可以在 OpenPencil 中使用設計系統嗎？"
+      "h": "3aa5aa3c7811",
+      "t": "我能在團隊間共用 Figma 元件嗎？"
     },
     "rev:openpencil:story:design-system.b[0].t[0]": {
-      "h": "ba8b28f8c8f9",
-      "t": "**重用元件比使用團隊程式庫容易。**IT-Wallet 標頭有 Color、Navigation 和 User Status 選項，但相同的五個字型警告仍然適用。"
+      "h": "1bb7794d5827",
+      "t": "**你可以重用匯入的元件，但 OpenPencil 無法連接到 Figma 的團隊程式庫。** IT-Wallet 頁首仍提供 Color、Navigation 和 User Status 選項，並對五種字體發出警告。"
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "7574a905c754",
-      "t": "您可以重複使用樣式，但無法建立新的文字或顏色樣式。若要將變更發布到多個檔案，請繼續使用 Figma，因為 OpenPencil 無法連接 Figma 的共用程式庫。"
+      "h": "f5f1f0c4b737",
+      "t": "你可以套用現有的樣式，但無法建立新的文字或色彩樣式。若要在多個檔案間共用元件，請發佈 OpenPencil 程式庫，或繼續在 Figma 中使用團隊既有的程式庫。"
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -521,8 +521,8 @@
       "t": "IT-Wallet，作者 Designers Italia"
     },
     "rev:openpencil:slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 中自製的 Weekend ferry 卡片。選取橘色 Boarding 徽章並點擊「填滿」旁的加號，會新增一個覆蓋橘色的灰色填滿。點擊「編輯」選單中的「復原」即可恢復橘色。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽章填色在色彩選擇器中被拖曳為皇家藍 #4AB7FF，然後復原回珊瑚色。"
     },
     "rev:openpencil:slides[2].alt": {
       "h": "128fbccdb97e",
@@ -565,12 +565,12 @@
       "t": "編輯過的檔案回到 Figma 後還完整無缺嗎？"
     },
     "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
-      "h": "c89ef18ca23a",
-      "t": "**在 OpenPencil 裡看起來不一樣的檔案，回到 Figma 後往往又恢復正常。** Figma 開啟了我們儲存的全部 20 份副本，標題仍可編輯，其中 19 份除了編輯處之外都與原檔一致。"
+      "h": "fc7ee1ad00cf",
+      "t": "**設計在 OpenPencil 裡看起來可能有誤，回到 Figma 卻可能完整無損。**Figma 重新開啟了全部 20 份副本，標題都還能編輯。其中 19 份，只有我們的編輯改變了設計。"
     },
     "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
-      "h": "7f076ae13f39",
-      "t": "OpenPencil 自己的檢視是弱點。我們能判斷的 11 份設計在開啟時外觀都不一樣，問題包括灰色方塊、少了標誌，以及把自行車騎士變成黑色剪影。"
+      "h": "32379b140531",
+      "t": "我們能在 OpenPencil 中檢查的 11 份設計，在那裡看起來全都不同了。其中一份少了標誌，另一份裡五位自行車手變成了黑色剪影。"
     },
     "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
       "h": "454c605c5baa",

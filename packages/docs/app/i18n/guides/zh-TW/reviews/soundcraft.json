@@ -177,8 +177,8 @@
       "t": "預期情況"
     },
     "rev:soundcraft:compat.table.row[0].c[0]": {
-      "h": "a1f51aa1164c",
-      "t": "尚未測試轉移"
+      "h": "1229dbd0e5c8",
+      "t": "未列出工作階段匯入"
     },
     "rev:soundcraft:compat.table.row[0].c[1]": {
       "h": "fe26fdbd9ac5",
@@ -213,8 +213,8 @@
       "t": "SoundCraft 可以讓音樂在人聲下方淡入淡出嗎？"
     },
     "rev:soundcraft:story:music-under-voice.body": {
-      "h": "e6e74ffbe69e",
-      "t": "**可以，而且你能一次看到整個節目的所有淡入淡出。** 音樂音量會以線條呈現，移動線上的控制點就能調整淡入淡出。\n\n**匯出整個節目前，請先取消選取。** 如果仍選取著某個片段，SoundCraft 只會匯出該片段。"
+      "h": "d5a7e987e56e",
+      "t": "**你在音樂音軌上畫出淡入淡出。** 在人聲進來處降低音量線，最後一個字之後再拉回來。移動一個點即可改變淡入淡出。\n\n**匯出整齣節目之前，先清除選取範圍。** 若仍選中一個片段，SoundCraft 只會匯出那個片段。"
     },
     "rev:soundcraft:story:music-under-voice.img[0].alt": {
       "h": "2cbea8efae76",
@@ -237,8 +237,8 @@
       "t": "SoundCraft 能將 Podcast 調整到合適的響度嗎？"
     },
     "rev:soundcraft:story:podcast-loudness.body": {
-      "h": "b199902997de",
-      "t": "**可以，不過響度只在匯出後才會出現。** 將最大化器放在主音軌上，降低其門檻值就能提高音量。\n\n混音時沒有即時響度讀數，所以要達到目標值，需要先匯出一次，再視需要調整。"
+      "h": "e38ea0d8a544",
+      "t": "**我們把 Podcast 混音從 -21.5 提高到 -16 LUFS。** 降低主音軌最大化器的門檻即可拉高音量。\n\nSoundCraft 只在匯出後才顯示響度讀數，因此每次調整後都要再匯出一次才能檢查。"
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
       "h": "1c60271b5cac",
@@ -257,12 +257,12 @@
       "t": "CC BY 4.0"
     },
     "rev:soundcraft:story:long-recording.heading": {
-      "h": "a137e2eae82f",
-      "t": "SoundCraft 能處理長時間錄音嗎？"
+      "h": "4223a29c5efe",
+      "t": "為什麼長錄音的結尾消失了？"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "3b50e85c973b",
-      "t": "**可以，只要工作階段與錄音的取樣率相符。** 取樣率不符時，結尾可能在沒有警告的情況下消失：我們近兩小時的錄音在下方的 48 kHz 工作階段中遺失了最後 22 分鐘。\n\n在匯入前將工作階段設定為錄音的 44.1 kHz 取樣率，就能帶入完整錄音。"
+      "h": "7600af8c2346",
+      "t": "**取樣率不相符讓我們損失了最後 22 分鐘。** 我們把一段近兩小時、44.1 kHz 的錄音匯入 48 kHz 的工作階段時，SoundCraft 沒有給出任何警告。\n\n在匯入前把工作階段設為錄音的 44.1 kHz 取樣率，就能完整匯入。"
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",

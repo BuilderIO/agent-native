@@ -133,12 +133,12 @@
       "t": "openDAW verwendet stattdessen WebCLAP-Plug-ins, die für Browser entwickelt wurden."
     },
     "rev:opendaw:compat.table.row[2].c[0]": {
-      "h": "1816cb463e84",
-      "t": "Kann gespeichert werden"
+      "h": "fa3b60f24ea3",
+      "t": "Auf einem zweiten Mac erneut geöffnet"
     },
     "rev:opendaw:compat.table.row[2].c[1]": {
-      "h": "73dac3cb6a66",
-      "t": "Sie können ein Projekt auf der Website oder in der Edition speichern, die Sie mit Get installieren. Wir haben nicht geprüft, ob es sich auf einem anderen Mac mit seinen Sounds öffnen lässt."
+      "h": "820a528f47c0",
+      "t": "Auf der Website wurden alle 16 Audiospuren auf dem zweiten Mac abgespielt. Wir haben keinen Transfer zwischen den Editionen getestet."
     },
     "rev:opendaw:story:beats.heading": {
       "h": "113ab4a49d16",
@@ -161,16 +161,16 @@
       "t": "openDAW Studio (AGPL-3.0-or-later)"
     },
     "rev:opendaw:story:edit-a-melody.heading": {
-      "h": "00201b2383d7",
-      "t": "Wie einfach lässt sich eine Melodie bearbeiten?"
+      "h": "645d5448076a",
+      "t": "Kann ich eine falsche Note korrigieren, ohne eine weitere Aufnahme zu machen?"
     },
     "rev:opendaw:story:edit-a-melody.b[0].t[0]": {
-      "h": "b34638fd221f",
-      "t": "**Sie können eine falsche Note korrigieren, ohne den ganzen Part neu einzuspielen.** Tonhöhe, Timing und Lautstärke jeder Note lassen sich einzeln ändern."
+      "h": "c169d514bfd6",
+      "t": "**Im Noteneditor kannst du die Tonhöhe, das Timing oder die Lautstärke einer einzelnen Note ändern.** Der Rest der Melodie bleibt an seinem Platz."
     },
     "rev:opendaw:story:edit-a-melody.b[1].t[0]": {
-      "h": "3e3fcaf1b9db",
-      "t": "Das funktioniert nur bei Parts aus Noten. Eine aufgenommene Stimme oder Gitarre ist Audio. Sie können sie also kürzen oder verschieben, aber ihre Noten nicht ändern."
+      "h": "2132ec5834a6",
+      "t": "Ein aufgenommenes Gesangs- oder Gitarrenstück ist eine einzige Audiodatei. Du kannst es zuschneiden oder verschieben, aber einzelne Noten kannst du so nicht bearbeiten."
     },
     "rev:opendaw:story:edit-a-melody.b[2].t[0]": {
       "h": "727852851c28",
@@ -193,12 +193,12 @@
       "t": "**Speichern Sie es als Projektpaket (.odb).** Die Noten bleiben bearbeitbar. Das geht auf der Website oder in der Edition, die Sie mit Get installieren."
     },
     "rev:opendaw:story:saving.b[1].t[0]": {
-      "h": "46ae218c07f8",
-      "t": "Ohne Projektpaket führen die beiden Editionen getrennte Kopien. Ein Song, den Sie in der einen beginnen, erscheint daher nicht in der anderen."
+      "h": "23cf48daf4e8",
+      "t": "Auf einem zweiten Mac haben wir das Bündel in einem frischen Browser-Profil auf der openDAW Website geöffnet. **Alle 16 Audiospuren wurden abgespielt, und der Stereo-WAV-Export entsprach der Datei des ersten Macs Byte für Byte.**"
     },
     "rev:opendaw:story:saving.b[2].t[0]": {
-      "h": "2cea0379926a",
-      "t": "Wir haben nicht geprüft, ob ein Bundle auf einem anderen Computer mit seinen Sounds geöffnet wird."
+      "h": "3baa23d3aad9",
+      "t": "Die Website und die Edition, die Sie mit Get installieren, führen getrennte Bibliotheken. Wir haben noch nicht versucht, ein Bündel zwischen ihnen zu verschieben."
     },
     "rev:opendaw:story:vst-instruments.heading": {
       "h": "f4e97b8afc2d",

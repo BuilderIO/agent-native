@@ -181,8 +181,8 @@
       "t": "Zettlr fonctionne-t-il avec Zotero ?"
     },
     "rev:zettlr:story:citations-in-zettlr.body": {
-      "h": "d64777f88e4c",
-      "t": "**Oui, et c’est une excellente raison de choisir Zettlr pour une thèse.** Tapez @ et une partie d’un nom pour afficher un ouvrage, puis appuyez sur Tab pour l’ajouter.\n\nLes ouvrages que vous avez cités s’affichent à côté de votre page, et la liste finale adopte le style de votre établissement ou de votre revue lors de l’export. Typora ne dispose pas de lien Zotero intégré.\n\n**Zotero nécessite d’abord quelques réglages.** Enregistrez votre bibliothèque dans un fichier. Un module gratuit de Zotero, Better BibTeX, peut maintenir ce fichier à jour si vous choisissez “Keep updated”.\n\nNous avons testé les suggestions avec un petit fichier de bibliothèque sous Linux, sans utiliser Zotero lui-même. Les citations ont le même aspect pendant la rédaction ; exportez donc une page rapidement pour vérifier le style."
+      "h": "71621f741cee",
+      "t": "**Vous pouvez citer un livre de votre bibliothèque Zotero sans quitter votre brouillon.** Tapez @ et une partie d’un nom pour faire apparaître un livre, puis appuyez sur Tab pour l’ajouter.\n\nLes livres que vous avez cités sont listés à côté de votre page, et la liste finale apparaît dans le style de votre école ou de votre revue à l’export. Typora n’a pas de lien Zotero propre.\n\n**Zotero demande d’abord un peu de configuration.** Vous enregistrez votre bibliothèque dans un fichier, et un add-on Zotero gratuit appelé Better BibTeX peut garder ce fichier à jour si vous choisissez « Keep updated ».\n\nNous avons essayé les suggestions avec un petit fichier de livres sous Linux, pas avec Zotero lui-même, et les citations se ressemblent pendant que vous écrivez, donc exportez une page tôt pour vérifier le style."
     },
     "rev:zettlr:story:citations-in-zettlr.img[0].alt": {
       "h": "26a94bbb8bcd",
@@ -245,8 +245,8 @@
       "t": "Zettlr peut-il réunir des chapitres dans un seul document ?"
     },
     "rev:zettlr:story:chapters-in-zettlr.body": {
-      "h": "b9343b28fcd9",
-      "t": "**Les chapitres dans des fichiers séparés deviennent un seul livre.** Choisissez les fichiers et leur ordre dans un projet.\n\nVous pouvez exclure des notes et des brouillons antérieurs même s’ils se trouvent dans le même dossier. Si vous renommez un chapitre ou en ajoutez un, mettez la liste à jour vous-même.\n\nNous n’avons pas exporté de livre terminé depuis. Les utilisateurs de Typora ont demandé un moyen de combiner des fichiers, et la demande est toujours ouverte."
+      "h": "c0624fc38520",
+      "t": "**Un projet vous laisse choisir quels chapitres inclure et dans quel ordre.** Chaque chapitre peut rester dans son propre fichier.\n\nVous pouvez laisser de côté les notes et les brouillons antérieurs même s’ils sont dans le même dossier. Si vous renommez un chapitre ou en ajoutez un, mettez la liste à jour vous-même.\n\nNous n’avons pas encore exporté de livre fini depuis. Les utilisateurs de Typora ont demandé un moyen de combiner des fichiers, et la demande est toujours ouverte."
     },
     "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
       "h": "6b5b7b1870dd",

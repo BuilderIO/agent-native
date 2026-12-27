@@ -173,16 +173,16 @@
       "t": "Comment les agents vérifient leurs diapositives"
     },
     "rev:openslide:story:speaker-notes.heading": {
-      "h": "4d5f3afd5ace",
-      "t": "Est-ce adapté aux présentations orales ?"
+      "h": "0a84b1c43d1e",
+      "t": "Puis-je garder mes notes sous les yeux sans les mettre sur les diapositives ?"
     },
     "rev:openslide:story:speaker-notes.b[0].t[0]": {
-      "h": "80da4d823559",
-      "t": "**Les notes du présentateur vous permettent d’expliquer une diapositive sans la surcharger.** Si vous comptez partager la présentation ensuite, indiquez les détails importants, comme les dates, sur la diapositive afin que les lecteurs puissent les retrouver sans vous."
+      "h": "6c2fef0cdd41",
+      "t": "**La vue Présentateur vous permet de lire vos notes sans les afficher sur la diapositive.** Si vous partagez ensuite la présentation, gardez les informations essentielles, comme les dates, sur la diapositive pour que les lecteurs puissent les trouver sans votre aide."
     },
     "rev:openslide:story:speaker-notes.b[1].t[0]": {
-      "h": "a709fcc298b7",
-      "t": "Faites un essai avant une visioconférence. Un présentateur a signalé que quitter le plein écran avait mis fin à la présentation et a suggéré d’utiliser le mode présentateur dans une fenêtre."
+      "h": "df7de34b7461",
+      "t": "Un présentateur a indiqué que quitter le plein écran mettait fin à la présentation. Il a suggéré d’ouvrir le mode présentateur dans une fenêtre pour les appels vidéo."
     },
     "rev:openslide:story:speaker-notes.credit[0]": {
       "h": "9dcdafe8fa18",
@@ -209,8 +209,8 @@
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "rev:openslide:story:share-the-deck.heading": {
-      "h": "76e6e0579cc3",
-      "t": "Que puis-je envoyer à un client ?"
+      "h": "ad0d45fdb6ed",
+      "t": "Que peut voir ou modifier un client après l’export ?"
     },
     "rev:openslide:story:share-the-deck.b[0].t[0]": {
       "h": "9590f466e7f8",

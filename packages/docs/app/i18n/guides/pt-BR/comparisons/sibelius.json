@@ -329,8 +329,8 @@
       "t": "A edição paga Ultimate. Sibelius é uma marca registrada da Avid, que não tem ligação com este guia."
     },
     "orig:sibelius:perf.summary": {
-      "h": "ad6a59f307b5",
-      "t": "**O MuseScore Studio acompanha você enquanto edita.** Abrir e transpor uma partitura longa parece quase instantâneo nas duas tarefas.\n\nO LilyPond recalcula cada página depois de cada mudança, então espere uma pausa perceptível toda vez que você conferir uma edição em uma partitura longa. Peças mais curtas podem parecer mais rápidas, embora não tenhamos cronometrado nenhuma, e também não cronometramos o Sibelius."
+      "h": "d5e2dc977e14",
+      "t": "O MuseScore Studio transpôs 240 compassos em 0.33 segundos no Linux, contra 13.47 segundos no Frescobaldi. Medimos o Sibelius First separadamente em um Mac com uma partitura muito mais longa."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -465,8 +465,8 @@
       "t": "**Elas sentem falta de uma entrada de notas mais fluida.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "ad6a59f307b5",
-      "t": "**O MuseScore Studio acompanha você enquanto edita.** Abrir e transpor uma partitura longa parece quase instantâneo nas duas tarefas.\n\nO LilyPond recalcula cada página depois de cada mudança, então espere uma pausa perceptível toda vez que você conferir uma edição em uma partitura longa. Peças mais curtas podem parecer mais rápidas, embora não tenhamos cronometrado nenhuma, e também não cronometramos o Sibelius."
+      "h": "d5e2dc977e14",
+      "t": "O MuseScore Studio transpôs 240 compassos em 0.33 segundos no Linux, contra 13.47 segundos no Frescobaldi. Medimos o Sibelius First separadamente em um Mac com uma partitura muito mais longa."
     },
     "cmp:sibelius:trial.method": {
       "h": "ea528d36eca6",
@@ -588,14 +588,6 @@
       "h": "1a721b262acd",
       "t": "Sibelius: guia de ligaduras"
     },
-    "gr:alternatives/sibelius:Sibelius:Performance.s": {
-      "h": "b0114d0f7eee",
-      "t": "Não conseguimos cronometrar o Sibelius porque a versão de avaliação não foi ativada em nossa configuração."
-    },
-    "gr:alternatives/sibelius:Sibelius:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "cmp:sibelius:gridIntro": {
       "h": "1a41b1d10985",
       "t": "**Os três incluem os recursos básicos de notação, partes vinculadas e exportação em PDF**, embora o Sibelius reserve a exportação em PDF, áudio, MIDI e MusicXML para as edições pagas.\n\nO MuseScore Studio e o LilyPond removem de graça o limite de oito pautas, mas nenhum deles abre diretamente um arquivo nativo do Sibelius."
@@ -633,8 +625,28 @@
       "t": "Hacker News, 2022"
     },
     "alt:sibelius:app:musescore.rev.clip.alt": {
-      "h": "4b482646aba2",
-      "t": "Uma partitura para piano chamada Harbor Prelude Study no MuseScore Studio. Uma linha azul atravessa os primeiros compassos durante a reprodução e depois a execução volta ao início."
+      "h": "f5674e63a97a",
+      "t": "A partitura para quarteto de cordas com quatro pautas String Quartet in G no MuseScore Studio. A cabeça de reprodução azul varre os compassos e depois retorna ao início."
+    },
+    "cmp:sibelius:trial.gn[Sibelius First]": {
+      "h": "864defdae758",
+      "t": "Medimos o Sibelius First gratuito em um Mac. O MuseScore Studio mantém sua nota do teste separado no Linux."
+    },
+    "cmp:sibelius:add[0].scope": {
+      "h": "2d40577dd474",
+      "t": "27 de dezembro de 2026 · Mac"
+    },
+    "cmp:sibelius:add[0].metric": {
+      "h": "7782b1eb3386",
+      "t": "Editar uma partitura de 1,920 compassos em um Mac"
+    },
+    "cmp:sibelius:add[0].summary": {
+      "h": "61b748941340",
+      "t": "O MuseScore Studio abriu a partitura em 1.94 segundos, contra 10.01 do Sibelius First. O Sibelius First a transpôs em 2.52 segundos, contra 25.92 do MuseScore Studio. Neste teste, o Sibelius First ganhou um C e o MuseScore Studio um D."
+    },
+    "cmp:sibelius:add[0].method": {
+      "h": "21a437174394",
+      "t": "Testamos o Sibelius First 26.11 gratuito e o MuseScore Studio 4.7.8 em um único Mac M4, alternando qual começava primeiro. Medimos cada tarefa até a última alteração visível e conferimos a partitura concluída. Nossa partitura MusicXML de quatro pautas tinha 1,920 compassos e 61,440 notas, muito mais longa do que a maioria das partituras. As diferenças costumam ser menores em peças mais curtas. Não medimos a edição completa do Sibelius. Na prática, o MuseScore colou as notas em 2.2 segundos. O Sibelius First ainda estava trabalhando depois de 5.5 minutos quando o interrompemos. Substituímos a colagem por adicionar staccato a cada nota. Nenhuma das notas inclui a colagem, o que ajuda o Sibelius First."
     }
   }
 }

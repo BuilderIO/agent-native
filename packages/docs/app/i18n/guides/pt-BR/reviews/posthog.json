@@ -125,12 +125,12 @@
       "t": "Você precisará criar esses itens de novo no PostHog."
     },
     "rev:posthog:story:funnels.heading": {
-      "h": "09548661eaee",
-      "t": "O PostHog mostra onde as pessoas desistem?"
+      "h": "1f63c84abad0",
+      "t": "Onde as pessoas desistem do cadastro?"
     },
     "rev:posthog:story:funnels.body": {
-      "h": "207b03d407a3",
-      "t": "**Sim, e você pode ir da desistência para uma gravação do que aconteceu.** O PostHog vincula um funil, como visualização do produto para carrinho para checkout, às gravações de sessão das pessoas que saíram. No gráfico próprio do PostHog da página inicial ao cadastro (dados de amostra), 403 pessoas visualizaram a página inicial, 42 chegaram à página de cadastro e 21 se cadastraram, então a maior queda fica visível antes que alguém abra uma gravação.\n\nIsso evita que um engenheiro precise adivinhar em qual página olhar.\n\n**Não espere que seus números coincidam com os do Amplitude no início.** O PostHog ignora etapas concluídas após a data final do gráfico, então um cadastro na sexta-feira que converte no sábado sai de um gráfico que termina na sexta-feira."
+      "h": "fe6fdf17b055",
+      "t": "**A maior queda no funil de exemplo do PostHog acontece antes do formulário de cadastro.** De 403 visitantes da página inicial, 42 chegaram à página de cadastro e 21 se cadastraram.\n\nA partir dessa primeira queda, você pode abrir gravações de visitas que terminaram antes do cadastro e ver o que as pessoas clicaram na página inicial.\n\n**Não espere que seus números coincidam com os do Amplitude logo de início.** O PostHog ignora etapas concluídas depois da data de término do gráfico, então um cadastro na sexta que converte no sábado sai de um gráfico que termina na sexta."
     },
     "rev:posthog:story:funnels.img[0].alt": {
       "h": "560c111a679d",
@@ -177,12 +177,12 @@
       "t": "Resultados do experimento (dados de exemplo)"
     },
     "rev:posthog:story:session-replay.heading": {
-      "h": "c283cfc4df55",
-      "t": "O PostHog mostra o que deu errado?"
+      "h": "fbe281efe39f",
+      "t": "Posso pular direto para o clique que deu errado?"
     },
     "rev:posthog:story:session-replay.body": {
-      "h": "3cbf16c6728e",
-      "t": "**Sim, e o PostHog reproduz a visita com os cliques marcados na linha do tempo.** A lista de gravações fica ao lado da reprodução, e a linha do tempo laranja mostra onde os cliques aconteceram, então você pode pular para um momento em vez de assistir à visita inteira.\n\nTanto o PostHog quanto o Amplitude ocultam por padrão o que as pessoas digitam nos formulários, enquanto outros textos da página ainda podem aparecer.\n\nA imagem mostra a própria tela de reprodução de sessão do PostHog, rodando localmente com dados de demonstração fictícios: uma visita ao gerenciador de arquivos em 00:04 de 00:11, com o cursor sobre um arquivo que ela abriu. Ela ilustra a tela, não um cliente real."
+      "h": "b88af1c02b76",
+      "t": "**O PostHog marca os cliques na linha do tempo laranja.** Selecione uma gravação na lista ao lado do player e pule direto para um clique.\n\nO PostHog e o Amplitude mascaram por padrão o que as pessoas digitam em formulários, mas outros textos da página ainda podem aparecer.\n\nRodamos o PostHog localmente com dados de exemplo. Quatro segundos em uma visita de onze segundos, o ponteiro está sobre o arquivo que o visitante abriu."
     },
     "rev:posthog:story:session-replay.img[0].alt": {
       "h": "efe2338f7aa5",

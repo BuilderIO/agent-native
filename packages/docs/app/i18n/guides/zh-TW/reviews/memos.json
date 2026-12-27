@@ -365,12 +365,12 @@
       "t": "目前無法測試"
     },
     "rev:memos:story:capture-and-platforms.heading": {
-      "h": "f95a3c545648",
-      "t": "Memos 在 Windows、Linux 和手機上都好用嗎？"
+      "h": "9c9c592614d2",
+      "t": "我能在手機和電腦上開啟同一份筆記嗎？"
     },
     "rev:memos:story:capture-and-platforms.b[0].t[0]": {
-      "h": "93a6a5c43c84",
-      "t": "**可以，只要裝置能連上您的伺服器，就能在 Windows、Linux、Mac 或手機上的任何瀏覽器使用。** Apple Notes 沒有 Windows 或 Linux 版應用程式，只能透過瀏覽器使用 iCloud.com。"
+      "h": "c6f4f593ba35",
+      "t": "**Agent-Native 版本會把您的筆記留在同一台 Mac 上。**如果您自己架設 Memos 伺服器，就能在任何能連上它的手機或電腦上，用瀏覽器開啟您的筆記。"
     },
     "rev:memos:story:capture-and-platforms.b[1].t[0]": {
       "h": "40fb8e7902c5",
@@ -385,8 +385,8 @@
       "t": "，在手機上離線使用自架的 Memos；也可以透過 Tailscale 或 WireGuard 等私人 VPN 連線到伺服器。"
     },
     "rev:memos:story:capture-and-platforms.b[2].t[0]": {
-      "h": "1d006102654f",
-      "t": "**需要注意的是：** Memos 不會自動儲存編輯內容，忘記儲存可能會遺失變更；在同一個動態消息中瀏覽多年的筆記，也可能會覺得速度慢。Agent-Native 版本會將所有筆記存放在單一 Mac 上的一個本機 SQLite 檔案中，不需要網路伺服器。"
+      "h": "74fcc1b36800",
+      "t": "Memos 不會自動儲存編輯，所以忘記儲存就可能遺失變更。在同一個資訊流中捲動多年筆記也可能感覺很慢。"
     },
     "rev:memos:qa[5][0]": {
       "h": "19bcc82cb1ad",

@@ -193,20 +193,20 @@
       "t": "12 个页面编辑都保留了，但 Notion 用 ##、> 和 | 代替了小标题、引用和表格。"
     },
     "rev:appflowy:compat.table.row[3].c[0]": {
-      "h": "53e01425f846",
-      "t": "有云端导入指南"
+      "h": "c24028fb4c66",
+      "t": "通过 AppFlowy 云端"
     },
     "rev:appflowy:compat.table.row[3].c[1]": {
       "h": "8d160d1e0668",
       "t": "您可以通过 AppFlowy 的云服务导入整个工作区。我们尚未试过这个选项。"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
-      "h": "6cfe0445cb29",
-      "t": "日期和图片能保留吗？"
+      "h": "80932961c129",
+      "t": "导入笔记时，AppFlowy 会保留我的日期和图片吗？"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "cd3a540cd388",
-      "t": "**导入的 CSV 日期在美国太平洋时间下提前了一天**，再次导出表格也修不好。\n\n**在我们的文件中，存放在 Markdown 页面旁的图片没有完整文件路径就加载不出来**。"
+      "h": "5bbd36bb367c",
+      "t": "电脑设为美国太平洋时间时，**导入的 CSV 里的日期往回退了一天。**再导出表格，错误的日期也保留着。\n\nAppFlowy 在一张存放在 Markdown 页面旁的图片位置显示了“Loading image…”。我们的图片需要完整文件路径才能加载。"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -217,12 +217,12 @@
       "t": "AppFlowy 中导入的页面，版画应显示的位置写着“Loading image…”"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.heading": {
-      "h": "96889b222bfc",
-      "t": "可以再次从 AppFlowy 导出内容吗？"
+      "h": "42f184a0c414",
+      "t": "把页面迁回 Notion 时，哪些内容会变？"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "d0a91cf0ad8f",
-      "t": "**可以，但要准备在 Notion 里重新排版。** 编辑能回到导出的 Markdown ZIP 文件里（我们 12 个都回来了），不过 Notion 可能显示 ## 这类原始标记，而不是小标题。\n\n我们没有试过分别导入解压后的文件。若要一份能看的副本，把页面另存为 PDF 或 HTML，把表格另存为 PDF 或 CSV。\n\nMarkdown 导出会把图片放进一个配套文件夹。Export Markdown mod 会把工作区保存为嵌套文件夹，但会跳过附件、聊天和数据库。"
+      "h": "e65699befebf",
+      "t": "**12 页全部保留了我们的编辑，但没有一页保留格式。**把 Markdown ZIP 导入 Notion 时，有些小标题成了带 ## 前缀的普通文字。\n\n我们没有试过分别导入解包后的文件。要一份可读的副本，请把页面另存为 PDF 或 HTML，把表格存为 PDF 或 CSV。\n\nMarkdown 导出会把图片放进附带文件夹。Export Markdown mod 把工作区存为嵌套文件夹，但跳过了附件、聊天和数据库。"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",

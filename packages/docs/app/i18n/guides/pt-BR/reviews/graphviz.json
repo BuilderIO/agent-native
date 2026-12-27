@@ -189,12 +189,12 @@
       "t": "Digite ou cole a lista e escolha um layout no menu."
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "Nosso arquivo não abriu"
+      "h": "a1e073465097",
+      "t": "Nosso arquivo DOT foi importado"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "O OmniGraffle lista suporte a apenas parte da linguagem DOT. O único arquivo DOT que experimentamos sem uma conta Omni não abriu, e não conseguimos saber o porquê."
+      "h": "8c44db4a2b06",
+      "t": "O OmniGraffle informa suporte a apenas parte da linguagem DOT. O OmniGraffle 7.26.1 importou nosso arquivo DOT com os rótulos; numa tentativa anterior sem conta Omni, um arquivo não abriu."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -217,8 +217,8 @@
       "t": "Uma lista de rotas aéreas à esquerda e as mesmas rotas desenhadas como um círculo de cidades à direita no Graphviz Online"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "As mesmas cidades no Graphviz Online como uma rede mais solta, com as cidades conectadas próximas umas das outras"
+      "h": "06f42e70904f",
+      "t": "Percorrendo a rede de rotas aéreas no Graphviz Online enquanto a lista de rotas permanece à vista"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "Você pode alternar entre layouts no menu Engine sem editar a lista DOT."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**Evite o Patchwork se precisar ver as conexões.** Ele mostrou as cidades, mas deixou de fora todas as rotas."
+      "h": "5882e73761d2",
+      "t": "**O Patchwork manteve todas as 18 cidades, mas descartou todas as 51 rotas.** Os outros sete layouts que testamos mostraram todas as conexões."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "."
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "O Graphviz Online consegue criar um bom fluxograma?"
+      "h": "b11317fa6a98",
+      "t": "E se uma seta de fluxograma cruzar um rótulo?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**Linhas podem cruzar um título ou fazer um desvio longo.** Posicionar caixas à mão em um editor manual pode deixar a entrega de um fluxograma entre equipes mais clara."
+      "h": "9cd9450e4f4b",
+      "t": "**Não é possível arrastar uma seta para fora do caminho.** O Graphviz Online roteia as linhas para você, às vezes cruzando um título ou fazendo um longo desvio entre equipes."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",

@@ -161,8 +161,8 @@
       "t": "예상되는 내용"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "문서로 확인했으며 직접 시도하지 않음"
+      "h": "ccb81b2fd66c",
+      "t": "Zen 코드가 가져옴"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -177,16 +177,16 @@
       "t": "Arc의 로그아웃 화면에서 링크 목록도 저장하고, 필요한 사이트에 로그인할 수 있는지 확인하세요."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "문서로 확인했으며 직접 시도하지 않음"
+      "h": "47645f0e523f",
+      "t": "Zen이 가져오기를 안내"
     },
     "rev:zen:compat.table.row[2].c[1]": {
       "h": "26b8889c4913",
       "t": "Zen에 따르면 Chrome에서 북마크와 방문 기록을 가져올 수 있습니다. Chrome 확장 프로그램은 옮겨지지 않으므로 Firefox 버전을 찾아보세요."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
-      "h": "7088b6df6c07",
-      "t": "업무와 개인용을 분리할 수 있나요?"
+      "h": "d64623df827e",
+      "t": "같은 사이트에서 계정 두 개로 로그인 상태를 유지할 수 있나요?"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
       "h": "409cde3e4dd2",
@@ -253,20 +253,20 @@
       "t": "Netflix를 재생할 수 있나요?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "189561de4351",
-      "t": "**저희가 검토한 릴리스에서는 Mac이나 Windows에서 Netflix가 재생되지 않았습니다.** Zen은 이후 릴리스에서 보호되는 영상이 수정된다고 하며, 저희는 그 수정 사항을 시험하지 않았습니다."
+      "h": "f0df19cfb462",
+      "t": "**저희가 검토한 출시 버전에서는 Mac과 Windows 모두에서 Netflix가 재생되지 않았습니다.**"
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "808574d30b4a",
-      "t": "그 수정은 테스트되지 않았으므로, 보호된 비디오는 여전히 재생되지 않을 수 있습니다."
+      "h": "f7b2de51033c",
+      "t": "Zen은 이후 출시 버전에서 보호된 비디오 재생 문제를 수정했다고 안내합니다. 저희는 그 수정을 테스트하지 않았습니다."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "링크를 원하는 스페이스에서 열 수 있나요?"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "84365b04bab5",
-      "t": "**업무 링크를 업무 탭과 함께 열 수 있어요.** Zen은 선택한 웹 주소를 지정한 스페이스로 보내는 기능을 설명해요. Arc의 Air Traffic Control과 비슷해요."
+      "h": "4d3623191d61",
+      "t": "**Zen은 일치하는 링크를 선택한 공간으로 보낼 수 있습니다.** 예를 들어 회사 사이트 링크는 Arc의 Air Traffic Control처럼 작업 탭 옆에서 열릴 수 있습니다."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
@@ -277,8 +277,8 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "b06dad3d38d0",
-      "t": "웹 주소의 일부와 일치하는 링크를 열 공간을 선택합니다. 예시는 Zen 1.28b입니다."
+      "h": "c97310078cc2",
+      "t": "웹 주소의 일부와 일치하는 링크가 열릴 공간을 직접 고릅니다."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
       "h": "7786a5e5d8e9",

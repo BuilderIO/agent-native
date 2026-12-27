@@ -85,8 +85,8 @@
       "t": "MuseScore Studio 開啟貝多芬弦樂四重奏作品《大賦格》第一頁"
     },
     "rev:musescore:perf": {
-      "h": "4868c23f907c",
-      "t": "**MuseScore Studio 能跟上你編輯的速度。** 開啟和移調一首長樂譜都幾乎瞬間完成。\n\n在下方的圖表中，LilyPond（免費的文字型排譜軟體）會在每次更改後重新計算每一頁，讓長樂譜出現明顯停頓。較短的樂曲可能感覺較快，不過我們沒有計時，也沒有計時 Sibelius。"
+      "h": "371d700d91c6",
+      "t": "MuseScore Studio 在 Linux 上以 0.33 秒轉調了 240 小節。在另外一項 Mac 測試中，轉調 1,920 小節用了 25.92 秒。表格中 MuseScore Studio 使用的是 Linux 結果。"
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -381,8 +381,8 @@
       "t": "付費的 Ultimate 版本。Sibelius 是 Avid 的商標，Avid 與本指南沒有關聯。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio 編輯時反應迅速。**開啟一份長總譜約花一秒鐘，將整首曲子移調約花三分之一秒。\n\nLilyPond 每次修改後都會重新計算每一頁。同一份總譜要等十多秒才會顯示新調，因此每次想檢查修改結果，都要預留等待時間。\n\n較短的曲子可能會快一些，但我們沒有計時。Sibelius 也沒有計時。"
+      "h": "d5e2dc977e14",
+      "t": "MuseScore Studio 在 Linux 上以 0.33 秒轉調了 240 小節，相比之下 Frescobaldi 用了 13.47 秒。我們另外在 Mac 上以一份長得多的樂譜測試了 Sibelius First。"
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -416,14 +416,6 @@
       "h": "b09095de626c",
       "t": "MuseScore Studio 中重疊的 sempre 和 pp 記號"
     },
-    "gr:reviews/musescore:Sibelius:Performance.s": {
-      "h": "b0114d0f7eee",
-      "t": "由於試用版在我們的環境中無法啟用，因此無法測試 Sibelius。"
-    },
-    "gr:reviews/musescore:Sibelius:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "hl:musescore[0].text": {
       "h": "435b7f99e9d3",
       "t": "我先試了它，然後說，嗯，讓我試試商業產品，它們一定更好對吧？但就我需要的來說，我其實更喜歡 MuseScore，回去用了"
@@ -445,12 +437,12 @@
       "t": "MuseScore Studio 裡的《Grosse Fuge》大提琴分譜，四位演奏者各有一個分頁"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "ae6628884416",
-      "t": "MuseScore Studio能撰寫樂譜、拆分分譜，並匯出合奏總譜嗎？"
+      "h": "9d57d1b15a04",
+      "t": "我能從同一份總譜給每位演奏者一份分譜嗎？"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "bab498728278",
-      "t": "**可以，而且連結分譜和完整匯出功能都免費包含在內。** 音符時值沿著頂部工具列排列，旁邊是強弱記號和演奏法記號的面板，在開頭的片段中，播放會逐小節跟隨樂譜。\n\n每位演奏者都有一個連結分譜分頁，匯出對話框讓你可以選擇將主樂譜或個別分譜匯出為PDF、音訊、MIDI或MusicXML。"
+      "h": "c0bb5caaef14",
+      "t": "**每位演奏者的分譜都與總譜保持連動。** 寫作時，工具列會設定音符長度，調色盤會加入力度和發音標記，播放也會逐小節跟隨總譜。\n\n開啟演奏者的分頁，即可只看到他們的樂譜。你可以免費把總譜或個別分譜匯出為 PDF、音訊、MIDI 或 MusicXML。"
     },
     "rev:musescore:story:notation-and-parts.img[1].alt": {
       "h": "0368166f672c",

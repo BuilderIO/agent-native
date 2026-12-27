@@ -381,28 +381,28 @@
       "t": "¿Puedo buscar varias cuentas de Gmail a la vez?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "7b41b1546712",
-      "t": "**Sí. La búsqueda en varias cuentas es el flujo de trabajo principal que la aplicación web de Gmail no te ofrece.** Conecta más de una cuenta de Gmail y una sola bandeja de entrada mostrará sus conversaciones juntas en lugar de obligarte a cambiar de pestaña.\n\nUna sola búsqueda cubre todas las cuentas conectadas con los términos de búsqueda que conoces de Gmail, como from: e is:unread. El proyecto Mail lo documenta, y probamos la búsqueda solo con una cuenta."
+      "h": "a7b729e791a7",
+      "t": "**La documentación de Mail dice que una sola búsqueda cubre todas las cuentas de Gmail conectadas.** Puedes acotar los resultados con filtros de Gmail como from: e is:unread.\n\nUna búsqueda por asunto encontró la conversación correcta en el único buzón que conectamos. No hemos probado una búsqueda entre dos cuentas."
     },
     "rev:mail:story:keyboard-triage.heading": {
-      "h": "302182cab6d9",
-      "t": "¿Cómo funciona leer, responder y vaciar hilos?"
+      "h": "fc40a42d19cd",
+      "t": "¿Puedo vaciar mi bandeja de entrada sin usar el ratón?"
     },
     "rev:mail:story:keyboard-triage.body": {
-      "h": "579fd02ee538",
-      "t": "**Puedes leer, responder, posponer y archivar sin tocar el ratón.** Tu respuesta queda justo debajo del historial de mensajes, E marca un hilo como hecho y H fija un recordatorio.\n\nLa marca de la lista de verificación que señala una pregunta sin respuesta en este hilo inventado procede del mod opcional Unanswered questions. No lo hemos probado con correo real."
+      "h": "61d177212764",
+      "t": "**Pulsa E para marcar un hilo como hecho o H para fijar un recordatorio.** Puedes leer, responder, posponer y archivar desde el teclado, con tu borrador justo debajo de la conversación.\n\nLa lista de verificación junto al borrador procede del mod opcional Unanswered questions. Señala una pregunta sin respuesta en este hilo de ejemplo."
     },
     "rev:mail:story:keyboard-triage.img[0].alt": {
       "h": "53c5a711be7d",
       "t": "Un hilo sintético abierto en Agent-Native Mail con un borrador de respuesta, los controles Send later y Remind me, sugerencias de teclado en la parte inferior y el mod opcional Unanswered questions señalando una pregunta sin respuesta"
     },
     "rev:mail:story:splits-and-rules.heading": {
-      "h": "84c61d355432",
-      "t": "¿Puedo dividir mi bandeja, automatizar la clasificación o leer junto a la lista?"
+      "h": "3a2a46e82433",
+      "t": "¿Cómo puedo organizar el correo entrante en pestañas?"
     },
     "rev:mail:story:splits-and-rules.body": {
-      "h": "23a4fb4471a5",
-      "t": "**Puedes crear tus propias pestañas de bandeja y describir reglas de clasificación en palabras sencillas.** Add Split crea una pestaña para un tema o una persona, y las reglas pueden etiquetar, archivar, destacar o eliminar el correo entrante.\n\nGmail ya tiene un panel de lectura en sus ajustes de bandeja. Agent-Native Mail añade uno mediante el mod opcional Split Reading Pane que se muestra aquí, que no hemos probado."
+      "h": "0bf6eee7f6c0",
+      "t": "**Elige Add Split para dar a una persona o tema su propia pestaña en la bandeja de entrada.** También puedes describir una regla en palabras sencillas para etiquetar, archivar, marcar con una estrella o enviar a la papelera los mensajes entrantes.\n\nEl panel de lectura de la derecha es independiente. Procede del mod opcional Split Reading Pane. Gmail incluye un panel de lectura en los ajustes de su bandeja de entrada."
     },
     "rev:mail:story:splits-and-rules.img[0].alt": {
       "h": "2e090d63323f",

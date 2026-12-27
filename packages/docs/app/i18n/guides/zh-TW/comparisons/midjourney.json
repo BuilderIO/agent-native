@@ -465,8 +465,8 @@
       "t": "Midjourney 圖片：以舊版製作。"
     },
     "alt:midjourney:cred[3].text": {
-      "h": "059cc6464e5b",
-      "t": "ComfyUI 圖片：一張以相關步驟縮放的真實照片，以及一張重新開啟的儲存圖片，未使用 AI 模型。"
+      "h": "55d0a544d4c3",
+      "t": "ComfyUI 的圖片：一張以無 AI 模型方式縮放的真實照片和一張重新打開的已存圖片，外加一張在本地以 SD 1.5 融圖（inpainting）重繪的沙漠巴士圖。"
     },
     "orig:midjourney:plans": {
       "h": "668ed49c7626",

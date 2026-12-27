@@ -173,8 +173,8 @@
       "t": "Was Sie erwartet"
     },
     "rev:opencode:compat.table.row[0].c[0]": {
-      "h": "3f083d0a0463",
-      "t": "Dokumentiert, nicht getestet"
+      "h": "39187566135a",
+      "t": "Wird ohne AGENTS.md gelesen"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
       "h": "62c8889c6c84",
@@ -261,12 +261,12 @@
       "t": "."
     },
     "rev:opencode:story:several.heading": {
-      "h": "317c808f777a",
-      "t": "Kann OpenCode mehrere Aufgaben gleichzeitig bearbeiten?"
+      "h": "7e0cbf4bb8f3",
+      "t": "Wie behalte ich mehrere Programmieraufgaben gleichzeitig im Blick?"
     },
     "rev:opencode:story:several.b[0].t[0]": {
-      "h": "0595da1aadf0",
-      "t": "**Ja, aber Claude Code kann das auch. Das ist also kein Grund zu wechseln.** In der Desktop-App von OpenCode werden Aufgaben am Rand aufgelistet oder jeweils in einem eigenen Tab angezeigt. Die Terminalansicht von Claude Code gruppiert sie danach, ob eine Antwort benötigt wird, ob sie bearbeitet werden oder ob sie abgeschlossen sind. Das hilft, wenn mehrere Aufgaben gleichzeitig fertig werden."
+      "h": "38cb61c5167c",
+      "t": "**Die Desktop-App von OpenCode gibt jeder Aufgabe einen Seiteneintrag oder einen eigenen Tab.** Die Terminalansicht von Claude Code gruppiert sie danach, welche eine Antwort brauchen, was hilft, wenn mehrere gleichzeitig fertig werden."
     },
     "rev:opencode:story:several.b[1].img[0].alt": {
       "h": "a2009b18eb84",
@@ -333,8 +333,8 @@
       "t": "Können Sie Änderungen prüfen, bevor Sie sie übernehmen?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "f97fa2e6d93a",
-      "t": "**Ja, und die beiden Desktop-Apps sind sich in diesem Punkt ähnlich.** Beide Anbieter sagen, dass ihre Apps geänderte Dateien neben dem Chat anzeigen, Kommentare zu einer Zeile für Korrekturen durch den Agenten ermöglichen und einen Browser enthalten."
+      "h": "dcaf3955fd25",
+      "t": "**Sie können genau die Zeile kommentieren, deren Korrektur Sie vom Agenten wünschen.** Beide Hersteller sagen, ihre Desktop-Apps zeigen geänderte Dateien neben dem Chat und enthalten einen Browser."
     },
     "rev:opencode:story:review.b[1].t[0]": {
       "h": "29c7e58ef013",

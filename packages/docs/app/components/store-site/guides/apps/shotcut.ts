@@ -1,4 +1,3 @@
-import { clipSlide, shotcutTracking, shotcutVertical } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -35,8 +34,6 @@ export const shotcut: AppGuide = {
       width: 3200,
       height: 2000,
     },
-    clipSlide(shotcutVertical),
-    clipSlide(shotcutTracking),
   ],
   verdict: {
     intro:
@@ -102,7 +99,12 @@ export const shotcut: AppGuide = {
         {
           app: "Shotcut EDL into Premiere",
           cells: [
-            { status: "unknown", text: "Limits reported by its makers" },
+            {
+              status: "partial",
+              text: "Cuts from one video track",
+              source:
+                "https://github.com/mltframework/shotcut/blob/master/src/qml/export-edl/export-edl.js",
+            },
             "Premiere should be able to read it, with limits. It covers one video track and **usually leaves out titles, effects, color and speed changes**. We haven’t tried one in Premiere.",
           ],
         },
@@ -173,11 +175,11 @@ export const shotcut: AppGuide = {
     {
       kind: "story",
       id: "timeline-and-filters",
-      heading: "How does a multi-track edit work in Shotcut?",
+      heading: "Can Shotcut handle a multitrack film from edit to export?",
       blocks: [
         {
           text: [
-            "**Titles, dissolves, color and music all fit on one timeline, but exports are slow.** A five-minute film took about four times as long to export as in Final Cut Pro on the same Mac.",
+            "Titles, dissolves, color and music all fit on one timeline. **Our five-minute film took about four times as long to export as in Final Cut Pro** on the same Mac.",
           ],
         },
         {
@@ -230,7 +232,7 @@ export const shotcut: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. Motion Tracker followed a red cabin across our clip once we drew a box around it.** ",
+            "We drew a box around a red cabin. **Motion Tracker followed the cabin across the clip.** ",
             {
               text: "Shotcut’s Motion Tracker guide",
               href: "https://forum.shotcut.org/t/motion-tracker-video-filter/40784",
@@ -303,7 +305,7 @@ export const shotcut: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. In a vertical project, you enlarge each wide shot until it fills the frame.** Shotcut won’t find the subject for you, so you place every shot yourself.",
+            "In a vertical project, you enlarge each wide shot until it fills the frame. **Shotcut won’t find the subject for you**, so you place every shot yourself.",
           ],
         },
         {

@@ -105,8 +105,8 @@
       "t": "Comment les applications mobiles de Google Calendar fonctionnent avec les calendriers Outlook et Apple"
     },
     "rev:calendar:story:bookings.heading": {
-      "h": "1618369f1183",
-      "t": "Peut-il remplacer les liens de réservation payants sans quitter Google Calendar ?"
+      "h": "16b2ce8d6e75",
+      "t": "Ai-je besoin d’une offre payante pour prendre des réservations ?"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -240,14 +240,6 @@
       "h": "f83d298e6751",
       "t": "Non évalué"
     },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "Nous avons préparé un test avec 5,000 événements inventés pour les deux applications, mais il s’est arrêté dans Google Calendar avant que nous puissions chronométrer la première tâche. Nous n’avons donc pas encore de temps à comparer."
-    },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
       "h": "bbe21f821464",
       "t": "Aucun avis public pour l’instant."
@@ -265,8 +257,8 @@
       "t": "Non évalué"
     },
     "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "Nous avons préparé un test avec 5,000 événements inventés pour les deux applications, mais il s’est arrêté dans Google Calendar avant que nous puissions chronométrer la première tâche. Nous n’avons donc pas encore de temps à comparer."
+      "h": "e88512fa32cb",
+      "t": "Nous avons chronométré Agent-Native Calendar et Thunderbird en local. Nous n’avons pas encore terminé un test distinct avec Google Calendar."
     },
     "gr:reviews/calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
@@ -429,24 +421,24 @@
       "t": "**Les événements récurrents ne s'importent pas depuis des fichiers.** Il a rejeté les quatre fichiers .ics avec des événements récurrents que nous avons essayés. Les calendriers Outlook et iCloud se connectent uniquement comme liens de partage en lecture seule."
     },
     "rev:calendar:story:week-planning.heading": {
-      "h": "ee005b41733c",
-      "t": "Comment gère-t-il la planification hebdomadaire entre comptes et collègues ?"
+      "h": "7393b60bec6a",
+      "t": "Comment trouver un horaire qui convient à tout le monde ?"
     },
     "rev:calendar:story:week-planning.body": {
-      "h": "16a8d0f3367e",
-      "t": "**Il combine les superpositions multi-comptes, les programmes des collègues et la recherche de créneaux dans une seule grille pilotée au clavier.** D, W et M basculent entre jour, semaine et mois, P affiche les calendriers des collègues et ⌘K recherche des événements.\n\nFind a new time examine les calendriers connectés lorsqu'une réunion doit bouger. Dans cette semaine inventée, le panneau de chevauchement qui suggère 13 h et 14 h provient du mod optionnel Conflict Preview, que nous n'avons pas testé en réel."
+      "h": "a4de7ed5c398",
+      "t": "**Vous pouvez voir les calendriers de vos collègues à côté de tous vos comptes connectés.** Appuyez sur W pour la semaine et sur P pour voir qui est occupé. D et M passent aux vues jour et mois, et ⌘K permet de rechercher des événements.\n\nPour reprogrammer une réunion, Find a new time cherche des créneaux libres dans vos calendriers. Le mod optionnel Conflict Preview ajoute le panneau de chevauchement montré ici. Ses suggestions de 13 h et de 14 h concernent une semaine d’exemple."
     },
     "rev:calendar:story:week-planning.img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Une semaine synthétique dans Agent-Native Calendar affichant la barre latérale avec Scheduling, Meet with et My calendars, Find a new time dans le panneau d'événement, et le mod optionnel Conflict Preview suggérant 13 h et 14 h pour une réunion qui se chevauche"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "a445b9346be5",
-      "t": "**Si une simple page de réservation suffit, Google Calendar en donne déjà une gratuitement à chaque compte personnel.** Vous payez Google pour les extras : les offres payantes éligibles vérifient plusieurs calendriers à la fois, envoient des rappels aux invités et encaissent des paiements Stripe."
+      "h": "8b704ea27938",
+      "t": "**Les deux calendriers proposent des liens de réservation gratuits.** Un compte Google Calendar personnel inclut une page de réservation. Les offres payantes éligibles vérifient aussi plusieurs calendriers à la fois, envoient des rappels aux invités et acceptent les paiements Stripe."
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "57ff6859078b",
-      "t": "Dans le code du modèle open source d'Agent-Native Calendar, les liens de réservation prennent en charge "
+      "h": "f1db87b95ed8",
+      "t": "Le code d’Agent-Native Calendar inclut "
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
       "h": "e312089a6f07",
@@ -495,6 +487,10 @@
     "rev:calendar:slides[0].alt": {
       "h": "9756b198f78b",
       "t": "Vue semaine d'Agent-Native Calendar avec deux fuseaux horaires à côté de trois événements : Studio planning, Review new concepts et Design workshop"
+    },
+    "rev:calendar:perf": {
+      "h": "11bfc4a7edf4",
+      "t": "**Agent-Native Calendar a importé 5,000 événements en 1.2 secondes. Thunderbird a pris près de trois minutes.** Passer d’un mois à l’autre sur cinq mois était aussi plus rapide dans Agent-Native Calendar. Thunderbird a trouvé cinq événements un peu plus vite."
     }
   }
 }

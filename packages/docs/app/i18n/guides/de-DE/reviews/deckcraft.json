@@ -177,8 +177,8 @@
       "t": "Kann ich mich bei einer Präsentation vor Publikum auf DeckCraft verlassen?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "a956153d9d23",
-      "t": "**Effekte können in DeckCraft anders aussehen, und Sprechernotizen können das Publikumsdisplay erreichen.** Beide Apps legen Effekte zwischen Folien auf der Registerkarte Transitions ab, aber manche Effekte sehen in DeckCraft anders aus.\n\nDeckCraft öffnet Sprechernotizen in einem separaten Fenster. Behalte es auf deinem eigenen Bildschirm, denn ein Präsentator sah die Notizen auch auf dem Publikumsdisplay.\n\nDeckCraft führt 64 Animationseffekte auf und unterstützt kein WMV-Video. Nutzer meldeten einen Absturz auf einem MacBook Pro mit Touch Bar und ein Video, das unter Linux nicht startete."
+      "h": "e28bdbc07153",
+      "t": "**Ein Präsentator sah seine Sprechernotizen auf dem Publikumsbildschirm.** DeckCraft öffnet Notizen in einem separaten Fenster, daher ist seine Platzierung wichtig, wenn Sie einen Bildschirm teilen.\n\nFolienübergänge finden Sie auf derselben Registerkarte wie in PowerPoint, aber manche sehen in DeckCraft anders aus.\n\nDeckCraft listet 64 Animationseffekte und unterstützt kein WMV-Video. Nutzer berichteten über einen Absturz auf einem MacBook Pro mit Touch Bar und ein Video, das unter Linux nicht startete."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -233,8 +233,8 @@
       "t": "Videos und Referentenansicht"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.heading": {
-      "h": "70886989e0a2",
-      "t": "Sehen meine PowerPoint-Folien in DeckCraft genauso aus?"
+      "h": "7c18f7133c10",
+      "t": "Werden meine PowerPoint-Überschriften noch passen?"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
       "h": "ea908dbaf678",
@@ -269,8 +269,8 @@
       "t": "Webschriften und Sprachunterstützung in DeckCraft"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
-      "h": "2006ecaa3c84",
-      "t": "Kann ich Folien, Bilder und Text in DeckCraft wiederverwenden?"
+      "h": "37bd714e1f36",
+      "t": "Wie viel von einer bestehenden Präsentation kann ich wiederverwenden?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
       "h": "b15edb8486be",

@@ -1988,6 +1988,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     excel:
       "GenOffice Sheets was timed against GridCraft on a Mac and Univer Sheets against GridCraft on Linux. GridCraft and Calc keep their grades from the Excel test.",
     // oracle-change: Google Sheets has its own test against GridCraft’s web edition, so the note names all three tests.
+    // oracle-change: Sibelius First now has a separate Mac test.
+    sibelius:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Sibelius First was tested on a Mac, MuseScore Studio and LilyPond and Frescobaldi on Linux. MuseScore Studio ran in both, and its grade comes from Linux.",
     // oracle-change: Vikunja now uses the network trial against Todoist.
     todoist:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",

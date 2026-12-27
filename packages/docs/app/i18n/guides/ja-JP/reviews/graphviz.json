@@ -189,12 +189,12 @@
       "t": "リストを入力または貼り付けて、メニューからレイアウトを選びます。"
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "ファイルを開けませんでした"
+      "h": "a1e073465097",
+      "t": "テストの DOT ファイルを読み込めました"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "OmniGraffle は DOT 言語の一部のみへの対応を挙げています。Omni アカウントなしで試した1つの DOT ファイルは開けず、理由は分かりませんでした。"
+      "h": "8c44db4a2b06",
+      "t": "OmniGraffle は DOT 言語の一部のみ対応としています。OmniGraffle 7.26.1 ではテストの DOT ファイルをラベル付きで読み込めました。Omni アカウントなしで行った以前の試行では開けませんでした。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -217,8 +217,8 @@
       "t": "Graphviz Online で、左に航空路線のリスト、右に同じ路線を都市の円形配置として描いた図"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "Graphviz Online で、つながった都市を近くにまとめて、ゆるやかなネットワーク状に配置した同じ都市"
+      "h": "06f42e70904f",
+      "t": "Graphviz Online で航空路線のネットワークをパンしながら、路線一覧が表示されたままになる様子"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "DOT リストを編集せずに、Engine メニューからレイアウトを切り替えられる。"
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**接続関係を確認したい場合は、Patchwork を避けましょう。** 都市は表示されましたが、ルートはすべて省かれていました。"
+      "h": "5882e73761d2",
+      "t": "**Patchwork では、都市 18 件すべては保持されましたが、路線 51 件はすべて落ちました。** 試した他の 7 件のレイアウトでは、すべての接続が表示されました。"
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "."
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "Graphviz Onlineで見やすいフローチャートを作れますか？"
+      "h": "b11317fa6a98",
+      "t": "フローチャートの矢印がラベルに重なったらどうなりますか？"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**線がタイトルを横切ったり、長い迂回をしたりすることがあります。** 手動エディターでボックスを手作業で配置すると、チーム間のフローチャートの受け渡しが明確になります。"
+      "h": "9cd9450e4f4b",
+      "t": "**矢印をドラッグして邪魔にならない場所へ移すことはできません。** Graphviz Online は線を自動でルーティングしますが、見出しを横切ったり、チーム間を大きく迂回したりすることがあります。"
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",

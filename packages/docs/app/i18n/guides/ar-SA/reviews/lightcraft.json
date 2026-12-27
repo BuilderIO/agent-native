@@ -201,20 +201,20 @@
       "t": "استيراد الإعدادات المسبقة موثّق لتطبيق سطح المكتب (لم نختبره هناك)، بينما لم يُفتح منتقي الإعدادات المسبقة في الإصدار المقدّم هنا. لا يستطيع LightCraft قراءة ملفات تعريف ألوان Adobe المنفصلة، لذا قد تبدو الإعدادات المسبقة المعتمدة على أحدها مختلفة أو بلا تأثير مرئي."
     },
     "rev:lightcraft:story:compare-shots.heading": {
-      "h": "aa134ac7778a",
-      "t": "هل LightCraft مناسب لاختيار أفضل الصور؟"
+      "h": "70a720a71b30",
+      "t": "هل أستطيع مقارنة التركيز عبر لقطات متشابهة؟"
     },
     "rev:lightcraft:story:compare-shots.b[0].t[0]": {
-      "h": "97b9b01a5c9d",
-      "t": "**نعم، خاصة لمقارنة التركيز.** في LightCraft لنظام Mac، تتكبّر صورتان معًا كما في Lightroom، ما يسهّل ملاحظة اللقطة غير الواضحة."
+      "h": "ce2607e0c16a",
+      "t": "**تُكبّر صورتان معا في LightCraft for Mac**، تماما كما في Lightroom. يمكنك مقارنة التفصيلة نفسها جنبا إلى جنب لمعرفة أي إطار أوضح."
     },
     "rev:lightcraft:story:compare-shots.b[1].t[0]": {
       "h": "11a978071d77",
       "t": "يجمّع LightCraft اللقطات المتشابهة ويكشف الضبابية، لكنه لا يستطيع كشف العيون المغلقة في صور المجموعات."
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
-      "h": "74321863edf4",
-      "t": "استخدم النجوم إذا أردت أن يسافر تقييم مع JPEG. قد تُسقط علامة Pick عند التصدير (أُسقطت معنا، بينما بقيت النجوم)."
+      "h": "d60a14f3101f",
+      "t": "**تنتقل النجوم بشكل أفضل من الأعلام.** عند ضبط Metadata على All، احتفظ ملف JPEG المُصدَّر بالنجوم الخمس كلها لكنه فقد علامة Pick."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
       "h": "4e5b46eb5a68",
@@ -241,8 +241,8 @@
       "t": "هل يمكنك تعديل جزء واحد من الصورة في LightCraft؟"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "89c1f64ecd12",
-      "t": "**يمكنك تعتيم السماء دون تعتيم الأرض.** يُظهر التراكب الأحمر موضع تلاشي التدرج، ويُظهر المقطع أدناه تدرجا خطيا يعتّم سماء ساحلية.\n\nتتبع السماء والموضوع قواعد بسيطة دون نموذج ذكاء اصطناعي، لذا يمكن لقناع السماء أن يمتد إلى التلال أو المباني المجاورة (امتد قناعنا ليشمل جزءا من الجبال).\n\nيمكن لـ Lightroom تحديد شعر شخص واحد أو بشرته. وفي LightCraft سترسم بالفرشاة فوق تلك المناطق يدويا، وهو ما يستغرق وقتا عبر جلسة تصوير كاملة."
+      "h": "3a29d6beb192",
+      "t": "**يمكنك تعتيم السماء دون تعتيم الأرض.** يُظهر التراكب الأحمر مكان تلاشي التدرج، ويُظهر المقطع تدرجا خطيا يعتّم سماء ساحلية.\n\nتتبع Sky وSubject قواعد بسيطة دون نموذج ذكاء اصطناعي، لذا قد يمتد قناع السماء إلى تلال أو مبانٍ قريبة (أخذ قناعنا جزءا من الجبال).\n\nيستطيع Lightroom تحديد شعر شخص واحد أو بشرته. في LightCraft سترسم فوق تلك المناطق يدويا، وهو ما يستغرق وقتا عبر جلسة تصوير كاملة."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -717,32 +717,12 @@
       "t": "LightCraft مع مشهد LC01347 العيني المدمج مفتوحا. سحب منزلق التعريض من 0.00 إلى +2.34 يضيء الصورة ويزيح الرسم البياني لليمين، ثم النقر المزدوج على المنزلق يعيد التعريض إلى 0.00."
     },
     "rev:lightcraft:story:develop-and-export.heading": {
-      "h": "63901cccd502",
-      "t": "كيف تظهر تعديلات RAW وعمليات التصدير في LightCraft؟"
+      "h": "3f8e15c259bf",
+      "t": "هل ستبدو صور RAW الخاصة بي بالطريقة نفسها كما في Lightroom؟"
     },
     "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
-      "h": "742ddf27e575",
-      "t": "**يمكن أن يؤدي مطابقة أشرطة Lightroom على الصورة RAW نفسها إلى مظهر مختلف رغم ذلك.** فبإعدادات Exposure وHighlights وShadows وVibrance متماثلة على لقطة Canon RAW للمستنقع، أنتج LightCraft for Mac شروق شمس أبرد وأكثر تسطيحا من Lightroom."
-    },
-    "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
-      "h": "f7b0968eb698",
-      "t": "**تعطلت عمليات تصدير RAW الكبيرة في نسخة الويب.** أخرجت الصور المنفردة حتى 42 ميغابكسل والدفعات حتى 30 ميغابكسل بالحجم الكامل، لكن الملفات الأربعة كلها من 45 إلى 60 ميغابكسل و6 من 8 دفعات بصورة 42 ميغابكسل تعطلت."
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].alt": {
-      "h": "65235d029c93",
-      "t": "مستنقع أرجواني ضبابي عند شروق الشمس في LightCraft for Mac مع Exposure عند 0.5 وHighlights عند -60 وShadows عند 40 وVibrance عند 20"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "Canon RAW، أشرطة التمرير نفسها"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].alt": {
-      "h": "23b3f0cebed3",
-      "t": "المستنقع الأرجواني الضبابي نفسه في Adobe Lightroom مع Exposure عند +0.50 وHighlights عند -60 وShadows عند +40 وVibrance عند +20"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "Canon RAW، أشرطة التمرير نفسها"
+      "h": "13f81d2dbf93",
+      "t": "**أعطى LightCraft for Mac لشروق الشمس ألوانًا أكثر برودة وتباينًا أقل من Lightroom.** بدأ التطبيقان من صورة RAW نفسها من كاميرا Canon وبالإعدادات نفسها لـ Exposure وHighlights وShadows وVibrance."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[2]": {
       "h": "3ea029f10eff",
@@ -831,6 +811,30 @@
     "rev:lightcraft:story:darken-the-sky.clip.alt": {
       "h": "bc8fb765869e",
       "t": "منارة بيضاء وبيت خشبي وشجرة تجرفها الرياح قرب البحر في LightCraft. تدرج ينزلق لأسفل الصورة ويغمّقها من السماء إلى السياج، ثم يصعد عودة."
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
+      "h": "a61f77f18c09",
+      "t": "**في نسخة الويب، يمكن لملفات RAW الكبيرة أن تتسبب في تعطّل التطبيق أثناء التصدير.** صُدِّرت جميع الصور الفردية الخمس التي تصل إلى 42 ميجابكسل بالحجم الكامل. وتسبب الصور الأربع من 45 إلى 60 ميجابكسل في تعطّل التطبيق، لكن التعديلات بقيت موجودة عند إعادة فتحه."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].t[0]": {
+      "h": "9d234e6dc7d5",
+      "t": "نجحت دفعات الصور التي تصل إلى 30 ميجابكسل. وعند وجود صورة بدقة 42 ميجابكسل في الدفعة، تعطّلت ست من ثماني عمليات تصدير."
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "مستنقع أرجواني ضبابي عند شروق الشمس في LightCraft for Mac مع Exposure عند 0.5 وHighlights عند -60 وShadows عند 40 وVibrance عند 20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW، أشرطة التمرير نفسها"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "المستنقع الأرجواني الضبابي نفسه في Adobe Lightroom مع Exposure عند +0.50 وHighlights عند -60 وShadows عند +40 وVibrance عند +20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW، أشرطة التمرير نفسها"
     }
   }
 }

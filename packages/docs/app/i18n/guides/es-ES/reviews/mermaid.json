@@ -221,20 +221,20 @@
       "t": "Añada un paso sin tener que mover a mano los mensajes posteriores. Puede numerar los pasos, añadir notas o mostrar dos posibles resultados con una línea de texto breve para cada uno."
     },
     "rev:mermaid:story:flowchart.heading": {
-      "h": "5b96d4a313bc",
-      "t": "¿Puede Mermaid dibujar un diagrama de flujo ordenado?"
+      "h": "4299d7fd8b1b",
+      "t": "¿Qué pasa cuando un equipo añade un paso a un diagrama de flujo?"
     },
     "rev:mermaid:story:flowchart.b[0].t[0]": {
-      "h": "a318bd25fa10",
-      "t": "**Los carriles separados para cada equipo dejan claro quién se encarga de cada decisión.** Lucidchart le da más control si necesita colocar cada cuadro a mano."
+      "h": "ebf8fe7c65ff",
+      "t": "**Mermaid reorganiza las cajas al editar el texto.** En este plan de retraso de vuelos, carriles separados muestran qué les pasa a operaciones, tripulación y pasajeros en cada decisión."
     },
     "rev:mermaid:story:flowchart.b[1].img[0].alt": {
       "h": "004050f73a27",
       "t": "El plan para el vuelo retrasado en Mermaid Live Editor, con el texto a la izquierda y un carril para operaciones, otro para la tripulación y otro para los pasajeros a la derecha"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "56efaa70bcb9",
-      "t": "Añada un paso y Mermaid le hará sitio."
+      "h": "d41a706dd1fc",
+      "t": "Lucidchart te da más control si necesitas colocar cada caja tú mismo."
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",

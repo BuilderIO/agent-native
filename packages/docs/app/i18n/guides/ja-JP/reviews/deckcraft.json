@@ -177,8 +177,8 @@
       "t": "DeckCraft は本番のプレゼンで安心して使えますか？"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "a956153d9d23",
-      "t": "**DeckCraft ではエフェクトの見え方が異なることがあり、スピーカーノートが聴衆用ディスプレイに届くことがあります。** 両アプリとも、スライド間のエフェクトは Transitions タブに置いていますが、DeckCraft では一部のエフェクトの見え方が異なります。\n\nDeckCraft はスピーカーノートを別ウィンドウで開きます。自分の画面に保っておいてください。ある発表者は、ノートが聴衆用ディスプレイにも表示されるのを見ました。\n\nDeckCraft はアニメーションエフェクト64件を挙げており、WMV 動画には対応していません。Touch Bar 付き MacBook Pro でのクラッシュや、Linux で動画が開始しなかったことをユーザーが報告しています。"
+      "h": "e28bdbc07153",
+      "t": "**ある発表者は、観客向けディスプレイにスピーカーノートが見えてしまいました。** DeckCraft はノートを別ウィンドウで開くため、画面を共有するときはその配置が重要です。\n\nスライドの切り替え効果は PowerPoint と同じタブにありますが、DeckCraft では見た目が異なるものもあります。\n\nDeckCraft はアニメーション効果を 64 件挙げており、WMV ビデオには対応していません。Touch Bar 搭載の MacBook Pro でクラッシュしたことや、Linux でビデオが開始しなかったことを、ユーザーが報告しています。"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -233,8 +233,8 @@
       "t": "動画と発表者ビュー"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.heading": {
-      "h": "70886989e0a2",
-      "t": "PowerPoint のスライドは DeckCraft でも同じ見た目になりますか？"
+      "h": "7c18f7133c10",
+      "t": "PowerPoint の見出しは収まりますか？"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
       "h": "ea908dbaf678",
@@ -269,8 +269,8 @@
       "t": "DeckCraft の Web フォントと言語サポート"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
-      "h": "2006ecaa3c84",
-      "t": "DeckCraftでスライド、画像、テキストを再利用できますか？"
+      "h": "37bd714e1f36",
+      "t": "既存のデッキのどこまで再利用できますか？"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
       "h": "b15edb8486be",

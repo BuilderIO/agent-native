@@ -381,28 +381,28 @@
       "t": "我能一次搜索多个 Gmail 账户吗？"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "7b41b1546712",
-      "t": "**是的。多账户搜索是 Gmail 网页应用没有提供给你的主要工作流。** 连接不止一个 Gmail 账户后，一个收件箱就能把它们的对话放在一起显示，不用你在标签页之间切换。\n\n一次搜索就能用你在 Gmail 里熟悉的搜索词覆盖每一个已连接的账户，比如 from: 和 is:unread。Mail 项目记录了这一点，我们只用一个账户测试了搜索功能。"
+      "h": "a7b729e791a7",
+      "t": "**Mail 的文档说明，一次搜索就能覆盖所有已连接的 Gmail 账号。** 你可以用 Gmail 筛选条件来缩小结果范围，比如 from: 和 is:unread。\n\n按主题搜索时，在我们连接的那个邮箱里找到了正确的会话。不过，我们还没有测试同时跨两个账号搜索的效果。"
     },
     "rev:mail:story:keyboard-triage.heading": {
-      "h": "302182cab6d9",
-      "t": "阅读、回复和清空对话如何进行？"
+      "h": "fc40a42d19cd",
+      "t": "不用鼠标，我能清空收件箱吗？"
     },
     "rev:mail:story:keyboard-triage.body": {
-      "h": "579fd02ee538",
-      "t": "**无需伸手去碰鼠标即可阅读、回复、稍后处理和归档。**你的回复就位于消息历史下方，E 将对话标记为完成，H 设置提醒。\n\n这段编造对话中标出遗漏问题的清单来自可选的 Unanswered questions mod。我们还没有在真实邮件上测试过。"
+      "h": "61d177212764",
+      "t": "**按 E 可以把会话标记为已完成，按 H 可以设置提醒。** 你可以用键盘阅读、回复、稍后处理和归档，草稿就放在会话正下方。\n\n草稿旁边的清单来自可选的“未回答的问题”mod。它在这个示例会话中标出了一个被遗漏的问题。"
     },
     "rev:mail:story:keyboard-triage.img[0].alt": {
       "h": "53c5a711be7d",
       "t": "Agent-Native Mail 中打开的一个合成对话，带有回复草稿、Send later 和 Remind me 控件，底部有键盘提示，可选的 Unanswered questions mod 标出了一个遗漏的问题"
     },
     "rev:mail:story:splits-and-rules.heading": {
-      "h": "84c61d355432",
-      "t": "我能拆分收件箱、自动分类排序，或在列表旁阅读吗？"
+      "h": "3a2a46e82433",
+      "t": "我怎么把新邮件分到各个标签页？"
     },
     "rev:mail:story:splits-and-rules.body": {
-      "h": "23a4fb4471a5",
-      "t": "**你可以创建自己的收件箱标签页，并用通俗语言描述排序规则。**Add Split 为某个主题或人物创建一个标签页，规则可以对收到的邮件自动打标签、归档、加星标或删除。\n\nGmail 在其收件箱设置中已有阅读窗格。Agent-Native Mail 通过这里展示的可选 Split Reading Pane mod 增加了一个阅读窗格，我们还没有试用过。"
+      "h": "0bf6eee7f6c0",
+      "t": "**选择“添加拆分”，就能为某个人或某个主题开一个单独的收件箱标签页。** 你也可以用日常用语描述一条规则，让收到的邮件自动打标签、归档、加星标或移入垃圾箱。\n\n右侧的阅读窗格是独立的。它来自可选的“拆分阅读窗格”mod。Gmail 在收件箱设置里自带阅读窗格。"
     },
     "rev:mail:story:splits-and-rules.img[0].alt": {
       "h": "2e090d63323f",

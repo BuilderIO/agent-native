@@ -133,8 +133,8 @@
       "t": "HyperFrames 支持视频、图片、音频和字体。您可以在 After Effects 中渲染需要保留的内容，再将它作为素材放进 HyperFrames；也可以把动画重新制作成网页。"
     },
     "rev:hyperframes:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "1ad5a99adb92",
+      "t": "据 HeyGen 称支持 Lottie"
     },
     "rev:hyperframes:compat.table.row[1].c[1]": {
       "h": "a790dcdc51c6",
@@ -177,16 +177,16 @@
       "t": "CC BY 3.0"
     },
     "rev:hyperframes:story:new-numbers.heading": {
-      "h": "f969d68c0c49",
-      "t": "能用新数字再次制作同一段视频吗？"
+      "h": "ecf3c2eeda58",
+      "t": "不重建，我能更新动画图表吗？"
     },
     "rev:hyperframes:story:new-numbers.b[0].t[0]": {
-      "h": "90fb0088cb81",
-      "t": "**可以，前提是您把图表做成从数据读取数值的模板。** 输入明年的数据后，数字、柱形和年份都会更新。"
+      "h": "4578848745b7",
+      "t": "**图表模板可以根据新数据重绘柱形。**在渡轮报告中，把 2025 年的数字换成 2026 年的数字，年份、标签和柱高都会随之变化。"
     },
     "rev:hyperframes:story:new-numbers.b[1].t[0]": {
-      "h": "609137a6ef41",
-      "t": "布局会保持不变，因此您无需重新制作图表。普通视频无法这样更新。"
+      "h": "1d02d342477d",
+      "t": "布局保持不变。您需要原始模板才能这样做，因为导出的视频无法读取新数字。"
     },
     "rev:hyperframes:story:new-numbers.b[2].img[0].alt": {
       "h": "d2245d07ee33",
@@ -197,8 +197,8 @@
       "t": "同一张柱状图换成 2026 年数据，显示 1 月的 520 人增长至 6 月的 870 人"
     },
     "rev:hyperframes:story:new-numbers.b[3].t[0]": {
-      "h": "3f9dba1c7913",
-      "t": "**这很适合每周销售报告**，也适合为名单上的每个人制作片头。如果视频只用一次，制作模板就多了一道工序。"
+      "h": "f6ea2615aaa2",
+      "t": "模板能为每周销售报告或为列表中每个人制作个性化开场节省时间。如果您只需要视频一次，制作模板反倒多此一举。"
     },
     "rev:hyperframes:story:new-numbers.credit[0]": {
       "h": "c707ee4ecc24",

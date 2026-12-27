@@ -465,8 +465,8 @@
       "t": "Imágenes de Midjourney: hechas con una versión anterior."
     },
     "alt:midjourney:cred[3].text": {
-      "h": "059cc6464e5b",
-      "t": "Imágenes de ComfyUI: una foto real redimensionada y una imagen guardada reabierta, sin usar ningún modelo de IA."
+      "h": "55d0a544d4c3",
+      "t": "Imágenes de ComfyUI: una foto real redimensionada y una imagen guardada reabierta sin ningún modelo de IA, más un autobús del desierto repintado localmente con inpainting de SD 1.5."
     },
     "orig:midjourney:plans": {
       "h": "668ed49c7626",

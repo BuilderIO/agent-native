@@ -293,8 +293,8 @@
       "t": "Wie viel Arbeit ist es, automatische Untertitel zu korrigieren?"
     },
     "rev:concat:story:correct-captions.body": {
-      "h": "2f7d61dc17ad",
-      "t": "**Nicht viel, wenn Concat dasselbe Wort überall falsch versteht.** Mit Replace all korrigieren Sie alle Vorkommen auf einmal.\n\nSie können die Untertitel auch vergrößern oder einen dunklen Streifen dahinterlegen. Gestalten Sie sie im Text-Bedienfeld. Ein neuer Stil im Bedienfeld zur Untertitelgenerierung ändert bereits vorhandene Untertitel nicht."
+      "h": "9dd2d9158167",
+      "t": "**Replace all korrigiert einen wiederholten Fehler in einem Durchgang.** Wenn Concat einen Namen im ganzen Video falsch schreibt, musst du ihn nur einmal korrigieren.\n\nDu kannst sie auch größer machen oder einen dunklen Streifen dahinter legen. Formatiere sie im Text-Panel, denn ein neuer Stil im Panel zur Untertitel-Erstellung ändert keine Untertitel, die du bereits hast."
     },
     "rev:concat:story:correct-captions.img[0].alt": {
       "h": "25ab5a0ec1f0",
@@ -313,8 +313,8 @@
       "t": "Was passiert mit Ihrem Schnitt, wenn Sie die Geschwindigkeit eines Clips ändern?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "85805b9b6d5c",
-      "t": "**Untertitel können mit Geschwindigkeitsänderungen Schritt halten, obwohl wir das Timing nicht nach Gehör geprüft haben.** Das Ändern der Geschwindigkeit eines Voiceovers verschob seine Untertitel zusammen mit dem Audio in unserer Bearbeitung.\n\n**Erwarten Sie, Lücken selbst zu schließen.** Das Verkürzen eines Clips kann eine leere Lücke vor dem nächsten hinterlassen, sodass Sie ihn möglicherweise an seine Stelle ziehen müssen."
+      "h": "ba1d90d53939",
+      "t": "Als wir die Geschwindigkeit eines Voiceovers änderten, bewegten sich seine Untertitel mit dem Audio auf der Zeitleiste. Wir haben das Timing nach Gehör nicht geprüft.\n\n**Einen Clip zu beschleunigen kann eine Lücke vor dem nächsten hinterlassen.** Du musst den nächsten Clip vielleicht wieder an seinen Platz ziehen."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",

@@ -225,12 +225,12 @@
       "t": "Desplegar una pieza doblada puede exportar un DXF plano con sus recortes de agujeros intactos (el nuestro conservó los cinco), aunque no hemos doblado una pieza física para verificar la tolerancia de doblado."
     },
     "rev:freecad:story:resize-a-part.heading": {
-      "h": "2f179b8c53ff",
-      "t": "¿Es fácil revisar una pieza?"
+      "h": "425e8ddafd5c",
+      "t": "¿Puedo redimensionar una pieza sin redibujar los agujeros?"
     },
     "rev:freecad:story:resize-a-part.body": {
-      "h": "93ae98a03722",
-      "t": "**FreeCAD funciona bien para familias de piezas creadas desde el mismo boceto.** Vincula una cota a una hoja de cálculo y podrás cambiar los tamaños sin redibujar los agujeros.\n\nCambiar qué celda de la hoja de cálculo controla el grosor de una pieza puede redimensionar el cuerpo manteniendo alineados los rebajes y los agujeros pasantes.\n\nSi la siguiente revisión depende de un boceto de SOLIDWORKS, conserva el original. No pudimos abrir las piezas nativas que probamos, y no hemos verificado que los bocetos o las relaciones de ensamblaje se transfieran."
+      "h": "ba988eecc42c",
+      "t": "**Un solo boceto puede impulsar a toda una familia de piezas.** Vincula sus dimensiones a celdas de una hoja de cálculo y cambia los valores allí.\n\nCambiar qué celda de la hoja de cálculo controla el grosor de una pieza puede redimensionar el cuerpo manteniendo alineados los rebajes y los agujeros pasantes.\n\nSi la siguiente revisión depende de un boceto de SOLIDWORKS, conserva el original. No pudimos abrir las piezas nativas que probamos, y no hemos verificado que los bocetos o las acoplaciones de conjunto se transfieran."
     },
     "rev:freecad:story:resize-a-part.img[0].alt": {
       "h": "6467d3256200",

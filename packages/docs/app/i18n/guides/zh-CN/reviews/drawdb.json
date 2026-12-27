@@ -209,8 +209,8 @@
       "t": "drawDB 的 DBML 导出代码会包含附加到表和列上的备注，但不会包含区域和便签。**保存 drawDB 项目文件**也能保留这些内容。"
     },
     "rev:drawdb:story:type-or-click.heading": {
-      "h": "234429b09a68",
-      "t": "用鼠标还是用代码，哪种方式更适合使用 drawDB？"
+      "h": "314c485dc02a",
+      "t": "我能通过输入表定义来搭图吗？"
     },
     "rev:drawdb:story:type-or-click.b[0].t[0]": {
       "h": "994e528009cb",
@@ -225,8 +225,8 @@
       "t": "drawDB 会保留我的数据库结构吗？"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "6b337008839d",
-      "t": "**SQL 导入可能无警告地丢弃视图。** 表可能导进来了，视图也就是已保存的查询却不见了（我们的 PostgreSQL 文件就是这样；一位 SQLite 用户也反馈了同样的问题）。"
+      "h": "ecb5aa69fbee",
+      "t": "**SQL 导入可能会丢掉视图，而且不报警告。**我们的 PostgreSQL 文件导入了表，却丢了一个使用这些表的已保存查询视图。一位 SQLite 用户也报告了同样的问题。"
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "dec27a92c91f",
@@ -249,12 +249,12 @@
       "t": "导入的列默认值可靠吗？"
     },
     "rev:drawdb:story:empty-default.b[0].t[0]": {
-      "h": "5031f1fad721",
-      "t": "**即便能打开的导入也可能丢失某列的默认值。** 空字符串默认值可能丢失，而文字默认值保留下来。"
+      "h": "fe599b1f72cb",
+      "t": "**drawDB 导入时可能会丢掉空字符串默认值。**在我们的 books 示例表里，note 列的 Default 字段回来是空的。含文字的默认值则保留下来了。"
     },
     "rev:drawdb:story:empty-default.b[1].t[0]": {
-      "h": "6233c7b4cb60",
-      "t": "请将原始 DBML 与导入后的图表放在一起保存。生成 SQL 前，先对比默认值。"
+      "h": "ae0869feeabd",
+      "t": "空字段看起来无害，但这个区别很要紧。空字符串能让新行在省略该列时仍有值。"
     },
     "rev:drawdb:story:empty-default.b[2].img[0].alt": {
       "h": "df51fd741ffd",

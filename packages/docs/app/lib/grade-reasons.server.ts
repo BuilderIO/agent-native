@@ -334,11 +334,6 @@ export const gradeReasons: Partial<
           "We couldn’t grade Agent-Native Calendar’s features, file compatibility or development, so it has no overall grade.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
@@ -352,17 +347,11 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
+          "We timed Agent-Native Calendar and Thunderbird locally. We haven’t finished a separate test with Google Calendar.",
         status: "Not tested",
       },
     },
-    Thunderbird: {
-      Performance: {
-        sentence:
-          "We only tried Thunderbird on Linux, so we couldn’t compare it fairly with Google Calendar on a Mac.",
-        status: "Not tested",
-      },
-    },
+    Thunderbird: {},
   },
   "alternatives/google-chrome": {
     Brave: {
@@ -712,13 +701,7 @@ export const gradeReasons: Partial<
   },
   "alternatives/premiere-pro": {},
   "alternatives/sibelius": {
-    Sibelius: {
-      Performance: {
-        sentence:
-          "We couldn’t time Sibelius because the trial didn’t activate in our setup.",
-        status: "Not tested",
-      },
-    },
+    Sibelius: {},
   },
   "alternatives/solidworks": {
     FreeCAD: {
@@ -994,11 +977,6 @@ export const gradeReasons: Partial<
           "We couldn’t grade Agent-Native Calendar’s features, file compatibility or development, so it has no overall grade.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
@@ -1012,7 +990,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
+          "We timed Agent-Native Calendar and Thunderbird locally. We haven’t finished a separate test with Google Calendar.",
         status: "Not tested",
       },
     },
@@ -1358,13 +1336,7 @@ export const gradeReasons: Partial<
     "Mermaid Live Editor": {},
   },
   "reviews/musescore": {
-    Sibelius: {
-      Performance: {
-        sentence:
-          "We couldn’t time Sibelius because the trial didn’t activate in our setup.",
-        status: "Not tested",
-      },
-    },
+    Sibelius: {},
   },
   "reviews/notecraft": {
     "Microsoft OneNote": {

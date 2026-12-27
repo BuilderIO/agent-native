@@ -253,12 +253,12 @@
       "t": "."
     },
     "rev:onlyoffice:story:writing-together.heading": {
-      "h": "32bb8d84b770",
-      "t": "¿Puede escribir un equipo en el mismo documento?"
+      "h": "de581f67176e",
+      "t": "¿Pueden dos personas editar el mismo borrador a la vez?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "322852574aa8",
-      "t": "**Sí, si tu equipo tiene un lugar compartido para documentos.** ONLYOFFICE describe la edición en vivo o el intercambio de cambios al guardar mediante su nube, Nextcloud, Dropbox o tu propio servidor.\n\nUn usuario elogió un año de edición en equipo, mientras que una actualización de 2023 rompió la conexión con el servidor de archivos de otro equipo. Nosotros no hemos probado la coautoría."
+      "h": "e380d3ed9fe6",
+      "t": "Según ONLYOFFICE, **puedes editar en directo con otras personas o compartir los cambios cada vez que guardes.** Ambas opciones necesitan almacenamiento compartido a través de su nube, Nextcloud, Dropbox o tu propio servidor.\n\nUn usuario elogió un año de edición en equipo, mientras que una actualización de 2023 rompió la conexión con el servidor de archivos de otro equipo. No hemos probado la edición conjunta por nuestra cuenta."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "¿Puede con una tesis o un informe largo?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "ef7443a5c294",
-      "t": "**Un reemplazo en todo el libro y una lista de contenido actualizada salieron bien.** En un PDF de presupuesto, parte del texto se movió dentro de las páginas.\n\nONLYOFFICE incluye notas al pie, ecuaciones, un panel Headings y complementos para Zotero y Mendeley. Una persona tuvo problemas para dar estilo a palabras individuales.\n\nSi prefieres una bibliografía integrada, LibreOffice Writer incluye una. Una persona escribió una disertación ahí."
+      "h": "85a8bf1cc585",
+      "t": "**Pudimos reemplazar texto en todo un libro y actualizar su tabla de contenido correctamente.** En un PDF presupuestario, parte del texto se desplazó dentro de las páginas.\n\nONLYOFFICE enumera notas al pie, ecuaciones, un panel de Encabezados y complementos para Zotero y Mendeley. Una persona tuvo problemas para aplicar estilos a palabras concretas.\n\nSi prefieres una bibliografía integrada, LibreOffice Writer incluye una. Una persona escribió una tesis doctoral en él."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",

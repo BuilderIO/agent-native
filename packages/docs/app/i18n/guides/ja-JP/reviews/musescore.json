@@ -85,8 +85,8 @@
       "t": "MuseScore Studio で開いたベートーヴェンの弦楽四重奏曲「大フーガ」第1ページ"
     },
     "rev:musescore:perf": {
-      "h": "4868c23f907c",
-      "t": "**MuseScore Studioは編集に追いついてきます。** 長い楽譜を開くのも移調するのも、ほぼ即座に感じられます。\n\n下のグラフでは、LilyPond（無料のテキストベース製譜ソフト）は変更のたびにすべてのページを再計算するため、長い楽譜でははっきり分かる待ち時間が発生します。短い曲なら速く感じられる可能性がありますが、計測はしておらず、Sibeliusも計測していません。"
+      "h": "371d700d91c6",
+      "t": "MuseScore Studio は Linux で 240 小節を 0.33 秒で移調しました。Mac での別のテストでは、1,920 小節の移調に 25.92 秒かかりました。表では MuseScore Studio には Linux の結果を使っています。"
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -381,8 +381,8 @@
       "t": "有料のUltimateエディションです。SibeliusはAvidの商標です。このガイドはAvidとは関係ありません。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio は、編集中の操作にもすばやく応えます。** 長い総譜は約 1 秒で開き、曲全体の調を約 0.3 秒で変更できました。\n\nLilyPond は変更のたびに全ページを再計算します。同じ総譜で調を変更すると表示まで 10 秒以上かかったため、修正を確認するたびに待ち時間が発生します。\n\n短い曲ならもっと速いかもしれませんが、計測していません。Sibelius も計測していません。"
+      "h": "d5e2dc977e14",
+      "t": "MuseScore Studio は Linux で 240 小節を 0.33 秒で移調しました。Frescobaldi では 13.47 秒でした。Sibelius First は、はるかに長い楽譜を使って Mac で別に計測しました。"
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -416,14 +416,6 @@
       "h": "b09095de626c",
       "t": "MuseScore Studioで「sempre」と「pp」の記号が重なっている箇所"
     },
-    "gr:reviews/musescore:Sibelius:Performance.s": {
-      "h": "b0114d0f7eee",
-      "t": "試用版がこちらの環境で有効にならなかったため、Sibelius は計測できませんでした。"
-    },
-    "gr:reviews/musescore:Sibelius:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "hl:musescore[0].text": {
       "h": "435b7f99e9d3",
       "t": "最初に試して、それから、まあ市販製品を試してみよう、そちらの方が絶対良いはずだ、と思いました。しかし、私に必要なことについては、実際に MuseScore の方が気に入り、戻りました"
@@ -445,12 +437,12 @@
       "t": "MuseScore Studio で《大フーガ》のチェロパートを開いた画面。4人の奏者それぞれのタブが表示されています"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "ae6628884416",
-      "t": "MuseScore Studio はアンサンブルの楽譜を作成し、パートを分割し、書き出すことができますか？"
+      "h": "9d57d1b15a04",
+      "t": "同じ楽譜から各演奏者にパートを渡せますか？"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "bab498728278",
-      "t": "**はい。リンクされたパートと完全な書き出し機能が無料で含まれています。** 音符の長さは、強弱記号や奏法のためのパレットの隣、上部のツールバーに沿って配置されており、オープニングクリップでは再生が楽譜を小節ごとに追います。\n\n各演奏者にはリンクされたパートタブが割り当てられ、Export ダイアログでは、メインの楽譜または個別のパートを PDF、オーディオ、MIDI、MusicXML として選択できます。"
+      "h": "c0bb5caaef14",
+      "t": "**各演奏者のパートは楽譜全体と連動したままになります。** 記譜中はツールバーで音符の長さを設定し、パレットで強弱やアーティキュレーションを追加し、再生は楽譜に小節ごとに追従します。\n\n演奏者のタブを開くと、その人の楽譜だけを確認できます。楽譜全体や個々のパートを PDF、音声、MIDI、MusicXML として無料でエクスポートできます。"
     },
     "rev:musescore:story:notation-and-parts.img[1].alt": {
       "h": "0368166f672c",

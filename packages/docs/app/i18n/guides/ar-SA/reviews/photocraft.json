@@ -53,12 +53,12 @@
       "t": "سديم الحشرة في PhotoCraft مع إخفاء تعديل اللون الأحمر"
     },
     "rev:photocraft:slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "مشهد ميناء خيالي مفتوح في PhotoCraft مع طبقة تعديل Brightness and Contrast. يؤدي سحب Brightness من 0 إلى 64 إلى تفتيح الصورة، ثم إعادته إلى 0 يعيدها إلى حالتها الأصلية."
+      "h": "c9601c587c8c",
+      "t": "صورة منارة Heceta Head في PhotoCraft. يُسحب منزلق السطوع Brightness في Color & Tone من 0% إلى +69%، ثم يعود إلى 0%."
     },
     "rev:photocraft:slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "مشهد ميناء خيالي مفتوح في PhotoCraft مع طبقة تعديل Brightness and Contrast. يؤدي سحب Brightness من 0 إلى 64 إلى تفتيح الصورة، ثم إعادته إلى 0 يعيدها إلى حالتها الأصلية."
+      "h": "c9601c587c8c",
+      "t": "صورة منارة Heceta Head في PhotoCraft. يُسحب منزلق السطوع Brightness في Color & Tone من 0% إلى +69%، ثم يعود إلى 0%."
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -177,12 +177,12 @@
       "t": "عرض النتائج الـ26 كاملة"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "ba9aacabe0b5",
-      "t": "هل ضربات الفرشاة ناعمة؟"
+      "h": "1f60b98faff2",
+      "t": "ما مدى سلاسة المنحنيات المرسومة بالفأرة؟"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "9f86671ec5e0",
-      "t": "**منحت الفرش الناعمة الكبيرة ضربات سلسة، لكن المنحنيات السريعة بفرشاة صلبة صغيرة جاءت بزوايا حادة.** استخدمنا الفأرة فقط."
+      "h": "318bf1b437c8",
+      "t": "أعطتنا الفرش الكبيرة الناعمة ضربات سلسة. **خرجت المنحنيات السريعة بفرشاة صغيرة صلبة بزوايا حادة.** استخدمنا الفأرة فقط."
     },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
@@ -209,8 +209,8 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "b83528ebdc88",
-      "t": "هل يمكنه إزالة عنصر من صورة؟"
+      "h": "99914add5936",
+      "t": "ما مدى جودة ملء PhotoCraft للفجوة بعد إزالة عنصر؟"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
       "h": "81108904207a",
@@ -733,12 +733,8 @@
       "t": "indygnome"
     },
     "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "779495a60e61",
-      "t": "في إصدار الويب من PhotoCraft، أدى سحب Object Selection حول البومة نفسها إلى الاحتفاظ بالعين والمنقار لكنه فوت خصلتي الأذنين والجسم معا؛ وتخفي إضافة قناع طبقة الباقي."
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "في إصدار الويب من PhotoCraft، احتفظ Object Selection بعين البومة ومنقارها لكنه فوت خصلتي الأذنين والجسم معا. يخفي قناع الطبقة الباقي، ثم يعيد Undo استعادة الصورة."
+      "h": "e896984049a5",
+      "t": "في النسخة الإلكترونية من PhotoCraft، حافظ Object Selection على عين البومة ومنقارها لكنه فاتته خصلتا الأذنين والجسم معا. تطبيق قناع الطبقة يخفي كل شيء خارج ذلك التحديد."
     },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",

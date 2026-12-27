@@ -253,12 +253,12 @@
       "t": "."
     },
     "rev:onlyoffice:story:writing-together.heading": {
-      "h": "32bb8d84b770",
-      "t": "Kann ein Team gemeinsam schreiben?"
+      "h": "de581f67176e",
+      "t": "Können zwei Personen denselben Entwurf gleichzeitig bearbeiten?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "322852574aa8",
-      "t": "**Ja, wenn dein Team einen gemeinsamen Ort für Dokumente hat.** ONLYOFFICE beschreibt das Bearbeiten live oder den Austausch von Änderungen beim Speichern über seine Cloud, Nextcloud, Dropbox oder deinen eigenen Server.\n\nEin Nutzer lobte ein Jahr Team-Bearbeitung, während ein Update von 2023 die Dateiserververbindung eines anderen Teams brach. Wir haben das gemeinsame Bearbeiten nicht selbst ausprobiert."
+      "h": "e380d3ed9fe6",
+      "t": "Laut ONLYOFFICE **kannst du live zusammen bearbeiten oder Änderungen bei jedem Speichern teilen.** Beide Optionen brauchen gemeinsam genutzten Speicher über die eigene Cloud, Nextcloud, Dropbox oder deinen eigenen Server.\n\nEin Nutzer lobte ein Jahr lang Team-Bearbeitung, während ein Update von 2023 die Verbindung eines anderen Teams zum Datei-Server kaputt gemacht hat. Das gemeinsame Bearbeiten haben wir selbst nicht ausprobiert."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "Eignet es sich für eine Abschlussarbeit oder einen langen Bericht?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "ef7443a5c294",
-      "t": "**Ein buchweiter Ersatz und eine aktualisierte Inhaltsliste kamen richtig heraus.** In einem Budget-PDF verschob sich etwas Text innerhalb von Seiten.\n\nONLYOFFICE führt Fußnoten, Gleichungen, ein Headings-Panel und Plugins für Zotero und Mendeley auf. Eine Person hatte Schwierigkeiten, einzelne Wörter zu formatieren.\n\nWenn du ein eingebautes Literaturverzeichnis bevorzugst, enthält LibreOffice Writer eines. Eine Person schrieb darin eine Dissertation."
+      "h": "85a8bf1cc585",
+      "t": "**Wir konnten Text im ganzen Buch ersetzen und das Inhaltsverzeichnis korrekt aktualisieren.** In einer PDF-Datei für ein Budget verschob sich etwas Text innerhalb der Seiten.\n\nONLYOFFICE nennt Fußnoten, Formeln, ein Überschriften-Panel und Plug-ins für Zotero und Mendeley. Eine Person hatte Probleme damit, einzelne Wörter zu formatieren.\n\nWenn du ein integriertes Literaturverzeichnis bevorzugst, enthält LibreOffice Writer eines. Eine Person hat darin eine Dissertation geschrieben."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",

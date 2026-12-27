@@ -169,8 +169,8 @@
       "t": "암호로 보호된 섹션과 원래 페이지 날짜는 가져오지 않습니다."
     },
     "rev:notecraft:compat.table.row[2].c[0]": {
-      "h": "66d2c65a4ede",
-      "t": "확인된 항목 없음"
+      "h": "3397774f9fef",
+      "t": "되돌릴 방법 없음"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
       "h": "d408b98b1a86",
@@ -213,8 +213,8 @@
       "t": "손바닥과 펜 버튼 문제에 관한 신고"
     },
     "rev:notecraft:story:searching-in-notecraft.heading": {
-      "h": "cb2d07518861",
-      "t": "NoteCraft에서 노트를 다시 찾을 수 있나요?"
+      "h": "43fed2711ea2",
+      "t": "자리에서 이탈하지 않고 페이지 전반을 검색할 수 있나요?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
       "h": "ea046034c364",

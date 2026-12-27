@@ -261,12 +261,12 @@
       "t": "選択されたアルバムカバーと並んで、Lumen ミュージックプレイヤーのライブラリ画面と設定画面が表示された OpenPencil"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil の作られた Weekend ferry カード。オレンジの Boarding バッジを選択し、Fill の横のプラスをクリックすると、オレンジを覆う灰色の塗りが追加されます。Edit メニューの Undo でオレンジが戻ります。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil の Summit Pass カードです。コーラル色の EARLY ACCESS バッジの塗りつぶしが、カラーピッカーでロイヤルブルー #4AB7FF までドラッグされ、その後コーラル色に戻されます。"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil の架空の Weekend ferry カードです。オレンジの Boarding バッジとラベルが Book seats ボタンを越えて右にドラッグされ、開始位置に戻されます。"
+      "h": "212912dea7d4",
+      "t": "OpenPencil の Summit Pass カードです。コーラル色の EARLY ACCESS バッジが右へドラッグされ、その後元の位置に戻されます。"
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -793,8 +793,8 @@
       "t": "架空のフェリーカードのモックで FigCraft の自動レイアウトの間隔を調整したところ。"
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil の作られた Weekend ferry カード。オレンジの Boarding バッジを選択し、Fill の横のプラスをクリックすると、オレンジを覆う灰色の塗りが追加されます。Edit メニューの Undo でオレンジが戻ります。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil の Summit Pass カードです。コーラル色の EARLY ACCESS バッジの塗りつぶしが、カラーピッカーでロイヤルブルー #4AB7FF までドラッグされ、その後コーラル色に戻されます。"
     },
     "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
@@ -805,8 +805,8 @@
       "t": "Designers Italia"
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil の架空の Weekend ferry カードです。オレンジの Boarding バッジとラベルが Book seats ボタンを越えて右にドラッグされ、開始位置に戻されます。"
+      "h": "212912dea7d4",
+      "t": "OpenPencil の Summit Pass カードです。コーラル色の EARLY ACCESS バッジが右へドラッグされ、その後元の位置に戻されます。"
     },
     "alt:figma:app:openpencil.slides[4].alt": {
       "h": "6072f982b94c",

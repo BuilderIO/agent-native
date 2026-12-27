@@ -261,12 +261,12 @@
       "t": "Lumen म्यूज़िक प्लेयर की लाइब्रेरी और सेटिंग्स स्क्रीन के बगल में चुने गए एल्बम कवर के साथ OpenPencil"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil में बनाया Weekend ferry कार्ड। नारंगी Boarding बैज चुनकर Fill के बगल में प्लस पर क्लिक करने से धूसर फ़िल जुड़ता है जो नारंगी को ढकता है। Edit मेनू में Undo नारंगी वापस लाता है।"
+      "h": "48e74ea314de",
+      "t": "OpenPencil में Summit Pass कार्ड। कोरल EARLY ACCESS बैज फिल को रंग पिकर में रॉयल ब्लू #4AB7FF तक खींचा जाता है, फिर undo करके वापस कोरल किया जाता है।"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil में काल्पनिक Weekend फ़ेरी कार्ड। नारंगी Boarding बैज और उसका लेबल Book seats बटन से आगे दाईं ओर खींचे जाते हैं, फिर अपने प्रारंभिक स्थान पर वापस।"
+      "h": "212912dea7d4",
+      "t": "OpenPencil में Summit Pass कार्ड। कोरल EARLY ACCESS बैज को दाईं ओर खींचा जाता है, फिर वापस अपनी शुरुआती जगह पर लाया जाता है।"
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -793,8 +793,8 @@
       "t": "FigCraft में बनाई गई एक काल्पनिक फ़ेरी कार्ड डिज़ाइन में ऑटो लेआउट की स्पेसिंग बदली गई।"
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil में बनाया Weekend ferry कार्ड। नारंगी Boarding बैज चुनकर Fill के बगल में प्लस पर क्लिक करने से धूसर फ़िल जुड़ता है जो नारंगी को ढकता है। Edit मेनू में Undo नारंगी वापस लाता है।"
+      "h": "48e74ea314de",
+      "t": "OpenPencil में Summit Pass कार्ड। कोरल EARLY ACCESS बैज फिल को रंग पिकर में रॉयल ब्लू #4AB7FF तक खींचा जाता है, फिर undo करके वापस कोरल किया जाता है।"
     },
     "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
@@ -805,8 +805,8 @@
       "t": "Designers Italia"
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil में काल्पनिक Weekend फ़ेरी कार्ड। नारंगी Boarding बैज और उसका लेबल Book seats बटन से आगे दाईं ओर खींचे जाते हैं, फिर अपने प्रारंभिक स्थान पर वापस।"
+      "h": "212912dea7d4",
+      "t": "OpenPencil में Summit Pass कार्ड। कोरल EARLY ACCESS बैज को दाईं ओर खींचा जाता है, फिर वापस अपनी शुरुआती जगह पर लाया जाता है।"
     },
     "alt:figma:app:openpencil.slides[4].alt": {
       "h": "6072f982b94c",

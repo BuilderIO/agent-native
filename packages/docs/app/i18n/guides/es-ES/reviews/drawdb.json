@@ -209,8 +209,8 @@
       "t": "El código de exportación DBML de drawDB incluye las notas adjuntas a tablas y columnas, pero omite las áreas y las notas adhesivas. **Guarde un archivo de proyecto de drawDB** para conservarlas también."
     },
     "rev:drawdb:story:type-or-click.heading": {
-      "h": "234429b09a68",
-      "t": "¿Es más fácil usar drawDB con el ratón o con código?"
+      "h": "314c485dc02a",
+      "t": "¿Puedo crear un diagrama escribiendo las definiciones de las tablas?"
     },
     "rev:drawdb:story:type-or-click.b[0].t[0]": {
       "h": "994e528009cb",
@@ -225,8 +225,8 @@
       "t": "¿drawDB conservará la estructura de mi base de datos?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "6b337008839d",
-      "t": "**Las importaciones SQL pueden eliminar vistas sin avisar.** Las tablas pueden llegar mientras que la vista, una consulta guardada, falta (como ocurrió con nuestro archivo PostgreSQL; un usuario de SQLite informó del mismo problema)."
+      "h": "ecb5aa69fbee",
+      "t": "**Las importaciones SQL pueden perder vistas sin avisar.** Nuestro archivo de PostgreSQL trajo las tablas, pero perdió una vista, una consulta guardada que las usa. Un usuario de SQLite informó del mismo problema."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "dec27a92c91f",
@@ -249,12 +249,12 @@
       "t": "¿Puedo fiarme de los valores predeterminados de las columnas importadas?"
     },
     "rev:drawdb:story:empty-default.b[0].t[0]": {
-      "h": "5031f1fad721",
-      "t": "**Incluso una importación que se abre puede perder el valor predeterminado de una columna.** Un valor predeterminado de cadena vacía puede perderse mientras un valor predeterminado de texto sobrevive."
+      "h": "fe599b1f72cb",
+      "t": "**drawDB puede perder un valor predeterminado de cadena vacía al importar.** En nuestra tabla de libros de ejemplo, el campo Predeterminado de la columna de notas volvió en blanco. Un valor predeterminado con texto sobrevivió."
     },
     "rev:drawdb:story:empty-default.b[1].t[0]": {
-      "h": "6233c7b4cb60",
-      "t": "Guarde el DBML original junto al diagrama importado. Compare los valores predeterminados antes de generar SQL."
+      "h": "ae0869feeabd",
+      "t": "Un campo en blanco parece inofensivo, pero la distinción importa. Una cadena vacía da a las filas nuevas un valor para esa columna aunque la omitas."
     },
     "rev:drawdb:story:empty-default.b[2].img[0].alt": {
       "h": "df51fd741ffd",

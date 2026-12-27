@@ -157,12 +157,12 @@
       "t": "**Conecte as contas novamente e configure os agendamentos de novo**; a versão do Agent-Native desativa os agendamentos e os apps de conversa."
     },
     "rev:openclaw:story:research.heading": {
-      "h": "6ff2876045f4",
-      "t": "O OpenClaw pode pesquisar algo para você?"
+      "h": "587f38c777dc",
+      "t": "O OpenClaw consegue comparar custos de viagem e acompanhar tarifas?"
     },
     "rev:openclaw:story:research.b[0].t[0]": {
-      "h": "7e50f3d6be22",
-      "t": "**Ele pode reunir os dados, mas o Manus é melhor para apresentá-los.** Um exemplo na documentação do OpenClaw compara o custo de visitar duas cidades e depois acompanha as tarifas."
+      "h": "fe42f41bdb92",
+      "t": "**O OpenClaw pode continuar monitorando tarifas depois de comparar duas viagens.** A documentação dele mostra uma comparação de custos entre Victoria e Vancouver seguida de um alerta quando os preços caem."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
       "h": "56a8fd8ab9f3",
@@ -293,8 +293,8 @@
       "t": "."
     },
     "rev:openclaw:story:skills.heading": {
-      "h": "1c3e36c16894",
-      "t": "Você pode ensinar algo novo ao OpenClaw?"
+      "h": "76910e9367d4",
+      "t": "Posso reutilizar uma skill do Manus no OpenClaw?"
     },
     "rev:openclaw:story:skills.b[0].t[0]": {
       "h": "3963bc248715",

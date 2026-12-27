@@ -161,8 +161,8 @@
       "t": "Univer Sheets speichert nichts, bis ein Entwickler die Speicherfunktion hinzufügt. **Entscheiden Sie, wo Änderungen gespeichert werden**, bevor Ihre Kunden die App nutzen."
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "c0e0e8356268",
-      "t": "Kann ich ein Tool für Angebote erstellen?"
+      "h": "b91e1d95022a",
+      "t": "Können Kunden auf meiner Website den Preis einer Bestellung berechnen?"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
       "h": "159c65805c8f",
@@ -257,8 +257,8 @@
       "t": "."
     },
     "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "t": "Eignet sich Univer für Verkaufsberichte?"
+      "h": "ab324347d7dd",
+      "t": "Kann ich sehen, welche Bestellungen die Verkäufe einer Region ausmachen?"
     },
     "rev:univer:story:filters.b[0].t[0]": {
       "h": "989de3c53b9b",

@@ -153,8 +153,8 @@
       "t": "兩款編輯器都能直接開啟相同的本機資料夾和 Git 儲存庫，不必轉換專案檔案。"
     },
     "rev:code-server:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "有文件說明，尚未測試"
+      "h": "5cbea556ec71",
+      "t": "複製的設定生效"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
       "h": "97f79bbef548",
@@ -173,12 +173,12 @@
       "t": "VS Code 擴充功能能在 VS Code (OSS) 中使用嗎？"
     },
     "rev:code-server:story:extensions.b[0].t[0]": {
-      "h": "83cfc721428b",
-      "t": "**這最可能是讓您繼續使用 VS Code 的原因。** VS Code (OSS) 的擴充功能來自 Open VSX，這是與 Microsoft 分開的目錄。裡面有許多熱門擴充功能，包括 GitLens、Prettier 和 ESLint。"
+      "h": "0193ce8d5f95",
+      "t": "**我們在 Open VSX 中找到了 50 個安裝量最高的 VS Code 擴充套件中的 36 個。**這正是 VS Code (OSS) 使用的目錄，其中包括 GitLens、Prettier 和 ESLint。"
     },
     "rev:code-server:story:extensions.b[1].t[0]": {
-      "h": "041d33fdda86",
-      "t": "Pylance、Microsoft 的 C# 和 C++ 工具、Live Share 以及 Remote SSH 都不在其中。如果您的工作仰賴其中任何一款，這可能就足以讓您決定是否換用。"
+      "h": "62d6655f2266",
+      "t": "Pylance、Microsoft 的 C# 和 C++ 工具、Live Share 和 Remote SSH 都不在其中。如果您依賴其中任何一個，切換過去就意味著要找替代品。"
     },
     "rev:code-server:story:extensions.b[2].img[0].alt": {
       "h": "bb689ad47a87",
@@ -229,8 +229,8 @@
       "t": "可以保留 VS Code 快捷鍵嗎？"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "01b053bf834e",
-      "t": "**Coder 表示，您可以複製 VS Code 的快捷鍵，但請確認哪些快捷鍵能正常使用。**如果您自行架設編輯器，瀏覽器會保留部分快捷鍵，例如關閉分頁的快捷鍵。"
+      "h": "ca438a3e30dc",
+      "t": "**Coder 表示，您可以複製自己的 VS Code 快捷鍵。**在自架工作階段中，瀏覽器仍可能攔截快捷鍵，當您本想關閉檔案時，反而關閉了瀏覽器分頁。"
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -405,12 +405,12 @@
       "t": "只開幾個檔案時，一般分頁就很好用。"
     },
     "rev:code-server:story:open-files.b[2].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "分割視窗時，清單會依所在側邊分組，方便您辨認每個檔案的位置。您也可以搜尋清單。"
+      "h": "26871aab060a",
+      "t": "如果您分割視窗，清單會依邊分組，所以您能看出哪個檔案在哪一邊。輸入 .test 可將清單縮小到 cart.test.ts 和 tax.test.ts 這類檔案。"
     },
     "rev:code-server:story:open-files.b[3].img[0].alt": {
-      "h": "6a6b22c55235",
-      "t": "VS Code (OSS) 搭配 Vertical Tabs 模組，在程式碼旁分成兩組列出六個已開啟的檔案"
+      "h": "90f65f2740f3",
+      "t": "在 VS Code（OSS）中開啟了五個虛構的 TypeScript 檔案。在 Tabs 側邊欄輸入 .test 後，清單縮小為 cart.test.ts 和 tax.test.ts。清除篩選後，按一下 cart.test.ts 就能開啟該檔案，檔案總管隨後會回來。"
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",

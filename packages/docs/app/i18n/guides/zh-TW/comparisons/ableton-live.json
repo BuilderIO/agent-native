@@ -157,8 +157,8 @@
       "t": "**速度不會被鎖定。** openDAW 有提供速度自動化說明，可用來加快副歌或放慢結尾。"
     },
     "alt:ableton-live:app:opendaw.rev.bad[0]": {
-      "h": "9084d9868368",
-      "t": "**你的歌曲無法在不同版本之間同步。** 網站和透過 Get 安裝的版本各自保存不同副本。不過，你可以將歌曲儲存為 .odb 封裝檔；我們尚未確認它能否在另一台 Mac 上連同音色一起開啟。"
+      "h": "7cefab597573",
+      "t": "**網站與你透過 Get 安裝的版本各自維護獨立的資料庫。**要在不同 Mac 之間移動專案，請儲存 .odb 組合包。在網站上，全部 16 個音軌都在第二台 Mac 上正常播放。我們尚未嘗試在不同版本之間移動組合包。"
     },
     "alt:ableton-live:app:opendaw.rev.bad[1]": {
       "h": "6ca4a262b68d",
@@ -237,8 +237,8 @@
       "t": "Helio 音符編輯器中四個不同顏色的聲部，上方標出 A Dorian 和 A Ionian"
     },
     "alt:ableton-live:app:helio.slides[1].alt": {
-      "h": "4f7715c9f204",
-      "t": "Helio 的 Versions 頁面，左側是變更音軌清單，右側是專案開頭"
+      "h": "af176c75635a",
+      "t": "Helio 的 Versions 頁面，畫面上有一個 Revision 樹，其中 Base arrangement 分支出 Alternate ending，而 Strings variation 則位於 Project start 之上"
     },
     "alt:ableton-live:app:helio.rev.intro": {
       "h": "560103aace4e",

@@ -193,20 +193,20 @@
       "t": "Alle 12 Seiten behielten unsere Bearbeitungen, aber Notion zeigte ##, > und | anstelle von Zwischenüberschriften, Zitaten und Tabellen."
     },
     "rev:appflowy:compat.table.row[3].c[0]": {
-      "h": "53e01425f846",
-      "t": "Cloud-Import dokumentiert"
+      "h": "c24028fb4c66",
+      "t": "Über die Cloud von AppFlowy"
     },
     "rev:appflowy:compat.table.row[3].c[1]": {
       "h": "8d160d1e0668",
       "t": "Sie können einen ganzen Arbeitsbereich über die AppFlowy-Cloud importieren. Wir haben diese Option nicht ausprobiert."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
-      "h": "6cfe0445cb29",
-      "t": "Bleiben meine Termine und Bilder erhalten?"
+      "h": "80932961c129",
+      "t": "Wird AppFlowy meine Daten und Bilder behalten, wenn ich Notizen importiere?"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "cd3a540cd388",
-      "t": "**Importierte CSV-Daten verschoben sich auf US Pacific Time um einen Tag nach vorn**, und der erneute Export der Tabelle behob das nicht.\n\n**Bilder, die neben Markdown-Seiten gespeichert waren, luden ohne vollständige Dateipfade nicht** in unseren Dateien."
+      "h": "5bbd36bb367c",
+      "t": "Bei unserem Computer in der Zeitzone US Pacific **rückten die Daten in der importierten CSV um einen Tag zurück.** Das erneute Exportieren der Tabelle behielt die falschen Daten.\n\nAppFlowy zeigte „Loading image…“ anstelle eines Bildes, das neben einer Markdown-Seite gespeichert war. Unsere Bilder brauchten vollständige Dateipfade, um geladen zu werden."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -217,12 +217,12 @@
       "t": "AppFlowy mit einer importierten Seite, auf der anstelle eines Drucks „Loading image…“ steht"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.heading": {
-      "h": "96889b222bfc",
-      "t": "Können Sie Ihre Arbeit wieder aus AppFlowy exportieren?"
+      "h": "42f184a0c414",
+      "t": "Was ändert sich, wenn ich Seiten zurück nach Notion verschiebe?"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "d0a91cf0ad8f",
-      "t": "**Ja, aber erwarte, Seiten in Notion neu zu formatieren.** Bearbeitungen können in exportierten Markdown-ZIP-Dateien zurückkommen (alle 12 unserer taten es), aber Notion kann Rohzeichen wie ## anstelle von Zwischenüberschriften zeigen.\n\nWir haben nicht versucht, die entpackten Dateien separat zu importieren. Für eine Kopie zum Lesen speichere eine Seite als PDF oder HTML und eine Tabelle als PDF oder CSV.\n\nMarkdown-Exporte legen Bilder in einen Begleitordner. Die Export Markdown-Mod speichert einen Arbeitsbereich als verschachtelte Ordner, überspringt aber Anhänge, Chats und Datenbanken."
+      "h": "e65699befebf",
+      "t": "**Alle 12 Seiten behielten unsere Bearbeitungen, aber keine behielt ihre Formatierung.** Als wir die Markdown-ZIP-Dateien in Notion importierten, erschienen manche Zwischenüberschriften als Klartext mit vorangestelltem ##.\n\nDen separaten Import der entpackten Dateien haben wir nicht ausprobiert. Für eine lesbare Kopie speichern Sie eine Seite als PDF oder HTML und eine Tabelle als PDF oder CSV.\n\nMarkdown-Exporte legen Bilder in einem Begleitordner ab. Die Mod Export Markdown speichert einen Arbeitsbereich als verschachtelte Ordner, überspringt aber Anhänge, Chats und Datenbanken."
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",

@@ -177,8 +177,8 @@
       "t": "我可以用 DeckCraft 进行现场演讲吗？"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "a956153d9d23",
-      "t": "**效果在 DeckCraft 中可能看起来不同，演讲者备注也可能出现在观众显示屏上。** 两个应用都把幻灯片之间的效果放在 Transitions 标签页，但有些效果在 DeckCraft 中看起来不同。\n\nDeckCraft 在单独窗口打开演讲者备注。请把它留在你自己的屏幕上，因为一位演讲者发现备注也出现在了观众显示屏上。\n\nDeckCraft 列出了 64 种动画效果，不支持 WMV 视频。用户反馈在带 Touch Bar 的 MacBook Pro 上崩溃过，在 Linux 上还有视频无法启动的情况。"
+      "h": "e28bdbc07153",
+      "t": "**一位演讲者的演讲者备注出现在了观众屏幕上。**DeckCraft 在单独窗口打开备注，所以共享屏幕时它出现在哪里很重要。\n\n你会在和 PowerPoint 相同的选项卡里找到幻灯片切换，但有些在 DeckCraft 里看起来不一样。\n\nDeckCraft 列出 64 种动画效果，不支持 WMV 视频。用户报告在带 Touch Bar 的 MacBook Pro 上崩溃过，在 Linux 上有视频起不来。"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -233,8 +233,8 @@
       "t": "视频和演讲者视图"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.heading": {
-      "h": "70886989e0a2",
-      "t": "我的 PowerPoint 幻灯片在 DeckCraft 中看起来会一样吗？"
+      "h": "7c18f7133c10",
+      "t": "我的 PowerPoint 标题还放得下吗？"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
       "h": "ea908dbaf678",
@@ -269,8 +269,8 @@
       "t": "DeckCraft 的网络字体和语言支持"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
-      "h": "2006ecaa3c84",
-      "t": "我可以在 DeckCraft 中重复使用幻灯片、图片和文字吗？"
+      "h": "37bd714e1f36",
+      "t": "现有演示文稿中，我能复用多少内容？"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
       "h": "b15edb8486be",

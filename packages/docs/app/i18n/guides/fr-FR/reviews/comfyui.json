@@ -113,8 +113,8 @@
       "t": "Nous n’avons pas souscrit d’abonnement Midjourney et n’avons pas testé la précision avec laquelle chaque application suit une consigne ou une image de référence."
     },
     "rev:comfyui:cred[0].text": {
-      "h": "e4b2c0b53a94",
-      "t": "Images ComfyUI : aucun modèle d’IA utilisé."
+      "h": "227230db2e38",
+      "t": "Images ComfyUI : les étapes du papillon redimensionnent une vraie photo sans modèle d'IA, et le bus dans le désert a été repeint en local avec l'inpainting SD 1.5 dans ComfyUI."
     },
     "rev:comfyui:cred[1].text": {
       "h": "40214e142360",
@@ -161,8 +161,8 @@
       "t": "Vous pouvez commencer une nouvelle édition à partir d’un téléchargement Midjourney, mais il ne contient **aucun workflow ComfyUI à rouvrir**."
     },
     "rev:comfyui:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Documenté, non testé"
+      "h": "3920b9304ed7",
+      "t": "Documenté par ComfyUI"
     },
     "rev:comfyui:compat.table.row[1].c[1]": {
       "h": "68c678714451",
@@ -177,8 +177,8 @@
       "t": "Vous pouvez lancer l’exemple sans modèle. Fournissez des fichiers de modèle pour créer une image à partir de texte."
     },
     "rev:comfyui:story:boxes.heading": {
-      "h": "25a763e93fc6",
-      "t": "Comment modifier un workflow ?"
+      "h": "7e5a60af8668",
+      "t": "Pouvez-vous modifier une étape sans reconstruire le flux de travail ?"
     },
     "rev:comfyui:story:boxes.b[0].t[0]": {
       "h": "66d22fe78835",
@@ -201,12 +201,12 @@
       "t": "**Oui, en faisant glisser une image PNG de ComfyUI sur le canevas, vous restaurez son workflow**, à condition que les métadonnées soient toujours présentes dans le fichier. Un utilisateur a indiqué avoir chargé une mise en page complète en faisant simplement glisser une capture d’écran de la documentation dans l’éditeur. Nous avons déposé un PNG enregistré sur un canevas vide et les six boîtes sont toutes revenues avec leurs réglages, les boîtes de résultat étant vides jusqu’à Run."
     },
     "rev:comfyui:story:many-pictures.heading": {
-      "h": "e421f94f429c",
-      "t": "Peut-on retoucher un dossier de photos en une seule fois ?"
+      "h": "f3d97cefe0d2",
+      "t": "Pouvez-vous appliquer la même retouche à un dossier de photos ?"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
-      "h": "ec501d1e85c1",
-      "t": "**Exportez le workflow au format JSON et automatisez-le avec l’API de ComfyUI.** Les conditions de Midjourney interdisent les entrées automatisées. ComfyUI convient donc mieux si des dizaines de photos doivent avoir le même cadrage ou le même redimensionnement."
+      "h": "104e53dfc943",
+      "t": "**Les retouches par lots demandent un peu de programmation.** Exportez le flux de travail en JSON, puis utilisez l’API de ComfyUI pour l’appliquer à chaque photo. Les conditions de Midjourney excluent les entrées automatisées."
     },
     "rev:comfyui:story:one-area.heading": {
       "h": "16053d6d4ad9",
@@ -365,20 +365,16 @@
       "t": "Le PNG enregistré ne stocke que le graphe du workflow, et non la photo source, les modèles ou les modules complémentaires auxquels il fait référence. Supprimez les métadonnées des copies partagées si vous voulez que vos prompts et paramètres restent privés."
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "6960686d4291",
-      "t": "Un recadrage carré qui convient aux chaussures peut couper les anses d’un sac à main. Sur un Mac de 16 GB, générer quatre images de suite peut prendre plus de six minutes."
-    },
-    "rev:comfyui:story:one-area.b[1].t[0]": {
-      "h": "77485442d6f3",
-      "t": "Les utilisateurs chargent aussi des fichiers de style appelés LoRAs pour conserver une apparence cohérente dans une bande dessinée, ou restaurent de vieilles photos argentiques avant de les finaliser dans Photoshop ou Lightroom. Nous n’avons pas testé nous-mêmes la retouche par masque ni le contrôle par image de référence."
+      "h": "5c7d183062a4",
+      "t": "Redimensionner un catalogue de photos produits est simple. Recadrer demande davantage d’attention. Le même recadrage carré qui cadre bien une paire de chaussures peut couper les anses d’un sac à main."
     },
     "rev:comfyui:story:hardware.heading": {
       "h": "404f2dcdad1a",
       "t": "De quel matériel avez-vous besoin pour créer des images ou des vidéos ?"
     },
     "rev:comfyui:story:hardware.b[0].t[0]": {
-      "h": "df22a73def54",
-      "t": "**Comptez au moins une minute par image sur un Mac de 16 GB, et beaucoup plus longtemps pour une vidéo.** ComfyUI Desktop nécessite une puce Apple et au moins 8 GB de mémoire. 16 GB sont recommandés, et les modèles plus volumineux en demandent davantage."
+      "h": "c24f4e9bb00c",
+      "t": "**La génération de quatre images à la suite peut prendre plus de six minutes sur un Mac de 16 Go.** ComfyUI Desktop exige une puce Apple silicon et au moins 8 Go de mémoire, 16 Go étant recommandé ; les modèles plus gros en demandent davantage."
     },
     "rev:comfyui:story:hardware.b[1].t[0]": {
       "h": "e6dc783d4f7c",
@@ -515,6 +511,30 @@
     "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
       "h": "99d424e17670",
       "t": "Vous pouvez aussi exporter un workflow au format JSON pour le partager ou suivre ses modifications."
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].alt": {
+      "h": "17276ae61d61",
+      "t": "Photo originale du désert représentant un bus rouillé devant une montagne sous un ciel dégagé, avant modification"
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].alt": {
+      "h": "e1aaf859110d",
+      "t": "La même photo du désert après que l'inpainting ComfyUI a repeint uniquement le bus masqué en bus rouge rouille intact, le ciel, la montagne et le désert restant inchangés"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[2].img[0].alt": {
+      "h": "15e1cf823d6e",
+      "t": "Canvas ComfyUI en direct montrant les huit zones reliées du workflow d'inpainting du bus masqué, du chargement de la photo et du checkpoint au sampler jusqu'à l'aperçu du résultat enregistré"
+    },
+    "rev:comfyui:story:one-area.b[3].t[0]": {
+      "h": "8213fcd814eb",
+      "t": "Les utilisateurs chargent aussi des fichiers de style appelés LoRAs pour garder un rendu cohérent d'une bande dessinée à l'autre, ou restaurer de vieilles photos argentiques avant de les finir dans Photoshop ou Lightroom. Nous avons testé l'inpainting en local en peignant par-dessus un bus dans une photo du désert et en lançant l'inpainting SD 1.5 dans ComfyUI, qui a repeint le bus masqué en bus rouge rouille intact, tandis que le ciel, la montagne et le désert restaient inchangés. Nous n'avons pas testé nous-mêmes le contrôle de référence."
     }
   }
 }

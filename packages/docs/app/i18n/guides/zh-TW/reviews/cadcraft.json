@@ -233,12 +233,12 @@
       "t": "如何確認沒有標示尺寸的孔洞大小？"
     },
     "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
-      "h": "e6f268ec7c28",
-      "t": "**點選圓圈即可讀取其直徑。** Properties 會同時顯示半徑和直徑。"
+      "h": "dd74acb0f387",
+      "t": "選取圓圈並開啟「Properties」，查看它的半徑和直徑。"
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a6c2228c0abf",
-      "t": "在另一塊雙通風口板上，左邊孔洞量起來是 98 個圖面單位。只有圖面使用毫米時，這才代表 98 mm。"
+      "h": "da2184807814",
+      "t": "我們雙孔板的左側孔量起來寬度為 98 單位。**只有在圖面使用毫米時，這才是 98 mm。**"
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",

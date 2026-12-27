@@ -1,3 +1,4 @@
+import { materialcraftFinish } from "../clips";
 import { substance3dDesignerPerformance } from "../substance-3d-designer-performance";
 import type { AppGuide } from "../types";
 
@@ -105,19 +106,20 @@ export const materialcraft: AppGuide = {
     {
       kind: "story",
       id: "check-the-finish",
-      heading: "How will the finish look around a corner?",
+      heading: "Can I see how glossy a material looks on a 3D object?",
       blocks: [
         {
           text: [
-            "**The 3D preview makes it easy to judge the shine along an edge.** As the cube turns, highlights move across the corners and reveal how glossy the surface is.",
+            "**Turn the cube to see where it catches the light.** The highlights move across its corners, making the gloss easier to judge than in the flat view.",
           ],
         },
         {
           text: [
-            "The flat view makes it easier to spot tiling repeats, while the 3D preview uses its own lighting rather than your final scene’s.",
+            "The flat view is better for spotting where the pattern repeats. The 3D preview has its own lighting, so the finish can look different in your scene.",
           ],
         },
       ],
+      clip: materialcraftFinish,
     },
     {
       kind: "story",

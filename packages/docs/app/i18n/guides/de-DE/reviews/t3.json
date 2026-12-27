@@ -165,12 +165,12 @@
       "t": "Kann T3 Code jeder Aufgabe eine eigene Projektkopie geben?"
     },
     "rev:t3:story:copies.b[0].t[0]": {
-      "h": "22988d4b343c",
-      "t": "**Ja, aber Sie müssen darum bitten.** Conductor erstellt automatisch für jede Aufgabe eine eigene Kopie."
+      "h": "9f859d440d0a",
+      "t": "**Wählen Sie Neuer Worktree, um einer Aufgabe eine eigene Kopie zu geben.** Conductor tut dies automatisch."
     },
     "rev:t3:story:copies.b[1].t[0]": {
-      "h": "a14b874a6dee",
-      "t": "**T3 Code arbeitet zunächst in Ihrer vorhandenen Kopie**, sodass zwei Agenten möglicherweise dieselben Dateien ändern. Wählen Sie vor dem Senden der zweiten Aufgabe unter dem Nachrichtenfeld „New worktree“ aus oder legen Sie diese Option als Standard für das Projekt fest."
+      "h": "22e858933566",
+      "t": "**Der aktuelle Checkout teilt die Dateien, die Sie bereits bearbeiten.** Das ist die Standardeinstellung, sodass zwei Agenten dieselben Dateien ändern können. Wechseln Sie die Einstellung unterhalb des Nachrichtenfelds, bevor Sie die zweite Aufgabe starten, oder legen Sie Neuer Worktree als Projektstandard fest."
     },
     "rev:t3:story:copies.b[2].img[0].alt": {
       "h": "78e54a997079",
@@ -213,8 +213,8 @@
       "t": "Können Sie eine Anfrage an mehrere Modelle senden?"
     },
     "rev:t3:story:several-models.b[0].t[0]": {
-      "h": "5f410d0f28cf",
-      "t": "**Ja. Wählen Sie in einem Git-Projekt im Modellauswahlmenü eines neuen Threads mehrere Modelle mit Umschalt-Klick aus.** Jedes Modell bearbeitet dieselbe Anfrage in einem eigenen Thread und einer eigenen Projektkopie. Die Ergebnisse vergleichen Sie selbst."
+      "h": "8dc809536d65",
+      "t": "**Jedes Modell erhält dieselbe Eingabeaufforderung und eine separate Kopie des Projekts.** Starten Sie in einem Git-Projekt einen Thread und klicken Sie mit gehaltener Shift-Taste mehrere Modelle in der Auswahl an. Ihre Antworten treffen in getrennten Threads ein, sodass Sie sie vergleichen können."
     },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",

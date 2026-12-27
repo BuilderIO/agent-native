@@ -201,16 +201,16 @@
       "t": "**Compositor는 PXD 파일을 열 수 없습니다.** Pixelmator Pro는 대신 PNG나 PSD로 내보낼 수 있습니다."
     },
     "rev:compositor:story:daily-editing.heading": {
-      "h": "28dffc89b9c5",
-      "t": "포스터 작업은 어디까지 잘 되고, 어떤 점이 아쉬울까요?"
+      "h": "3dfb237b5140",
+      "t": "레이어가 포함된 포스터를 계속 편집할 수 있나요?"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
       "h": "3805c4fa8f4f",
       "t": "**Compositor는 자체 .comp 형식으로 보관하는 레이어 기반 Mac 그래픽 작업에 적합합니다.** 프로젝트를 다시 열어도 제목, 레이어, 마스크를 편집할 수 있으며, Mac 속도 측정에서는 레이어가 있는 대용량 파일을 PhotoCraft보다 빠르게 열고 내보냈습니다."
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
-      "h": "06bcceb9ddcc",
-      "t": "버그 트래커에서 사용자들은 일상적인 불편을 보고했습니다. 글자 크기나 자간을 바꾸면 선택한 단어만이 아니라 텍스트 레이어 전체에 적용되고, 영어가 아닌 키보드에서는 단축키가 작동하지 않으며, 선택 영역을 해제하거나 활성 레이어를 바꾸는 데 어려움이 있었다고 합니다."
+      "h": "0fb133acc3d5",
+      "t": "버그 트래커의 사용자들은 글꼴 크기나 자간을 바꾸면 단어 몇 개만 선택했을 때도 레이어 전체가 바뀌는 경우가 있다고 말합니다. 다른 사용자들은 선택을 해제하거나, 레이어를 전환하거나, 영어 외 키보드에서 단축키를 사용하는 데 어려움을 겪었습니다."
     },
     "rev:compositor:story:daily-editing.b[2].t[0]": {
       "h": "875abf46660e",
@@ -257,12 +257,12 @@
       "t": "CC BY 2.0"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
-      "h": "b94aaf88ff32",
-      "t": "ChatGPT나 Claude를 연결해야 하나요?"
+      "h": "8f4852c6f8a1",
+      "t": "ChatGPT나 Claude가 내 프로젝트의 레이어를 편집할 수 있나요?"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "a933b2de6d28",
-      "t": "**열린 프로젝트에서 작업하길 원할 때만 어시스턴트를 연결하세요.** Compositor 코드는 레이어 검사와 편집을 지원하지만, 저희는 ChatGPT나 Claude로는 어느 것도 시도하지 않았습니다."
+      "h": "350bb4a74ca6",
+      "t": "Compositor Mac 앱에는 어시스턴트가 MCP를 통해 레이어를 검사하고 편집할 수 있는 코드가 있지만, ChatGPT나 Claude로 시도해 보지는 않았습니다. **Agent-Native 버전에서는 MCP 자동화가 꺼져 있습니다.**"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -285,8 +285,8 @@
       "t": "에 사용합니다."
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
-      "h": "fe2fda284dbe",
-      "t": "둘 다 연결하지 않고도 이 리뷰의 나머지 모든 작업을 할 수 있습니다. Agent-Native Store 버전은 MCP 자동화를 끄고 별도의 설정 폴더를 사용하지만, macOS가 Compositor의 다른 사본과 최근 파일을 공유할 수는 있습니다."
+      "h": "c494bb2e1e11",
+      "t": "두 도구 중 어느 것도 연결하지 않아도 이 리뷰의 나머지 내용은 모두 할 수 있습니다. Agent-Native 버전은 전용 설정 폴더를 사용하지만, macOS가 최근 파일을 Compositor의 다른 사본과 공유할 수는 있습니다."
     },
     "rev:compositor:story:removing-objects.heading": {
       "h": "b83528ebdc88",
@@ -441,8 +441,8 @@
       "t": "**12개 레이어는 모두 남아 있었지만 색상이 바뀌었습니다.** 성운 사진에서는 녹색 그림자가 겨자색으로 바뀌었고 내보낸 결과물에는 파란색이 들어 있지 않았습니다.\n\nCompositor는 조정이 다르게 보일 수 있다고 경고했습니다."
     },
     "rev:compositor:st:template-test.heading": {
-      "h": "a8665f6b4955",
-      "t": "글자가 제대로 표시될까요?"
+      "h": "656caf8e5e06",
+      "t": "내 포스터의 글자가 들어갈까요?"
     },
     "rev:compositor:st:template-test.result": {
       "h": "bfedb0dcad0f",

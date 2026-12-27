@@ -193,20 +193,20 @@
       "t": "12개 페이지 모두 저희 편집 내용을 유지했지만, Notion은 소제목, 인용구, 테이블 대신 ##, >, |를 표시했습니다."
     },
     "rev:appflowy:compat.table.row[3].c[0]": {
-      "h": "53e01425f846",
-      "t": "클라우드 가져오기 안내 있음"
+      "h": "c24028fb4c66",
+      "t": "AppFlowy 클라우드를 통해"
     },
     "rev:appflowy:compat.table.row[3].c[1]": {
       "h": "8d160d1e0668",
       "t": "AppFlowy 클라우드를 통해 전체 작업 공간을 가져올 수 있습니다. 이 방법은 직접 사용해 보지 않았습니다."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
-      "h": "6cfe0445cb29",
-      "t": "날짜와 그림이 그대로 유지되나요?"
+      "h": "80932961c129",
+      "t": "노트를 가져올 때 AppFlowy가 날짜와 사진을 유지하나요?"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "cd3a540cd388",
-      "t": "**가져온 CSV 날짜는 US Pacific 시간에서 하루 일찍 이동했고**, 테이블을 다시 내보내도 수정되지 않았습니다.\n\n**Markdown 페이지 옆에 저장된 이미지는 전체 파일 경로 없이는 로드되지 않았습니다.** 저희 파일에서는 그랬습니다."
+      "h": "5bbd36bb367c",
+      "t": "저희 컴퓨터가 미국 태평양 시간일 때, **가져온 CSV의 날짜가 하루 뒤로 밀렸습니다.** 테이블을 다시 내보내도 잘못된 날짜가 유지됐습니다.\n\nAppFlowy는 Markdown 페이지 옆에 저장된 사진을 대신해 \"Loading image...\"를 표시했습니다. 저희 사진은 로드하려면 전체 파일 경로가 필요했습니다."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -217,12 +217,12 @@
       "t": "판화가 있어야 할 자리에 “Loading image…”라고 표시된 가져온 페이지를 보여 주는 AppFlowy"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.heading": {
-      "h": "96889b222bfc",
-      "t": "AppFlowy에서 작업물을 다시 내보낼 수 있나요?"
+      "h": "42f184a0c414",
+      "t": "페이지를 Notion으로 옮기면 무엇이 달라지나요?"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "d0a91cf0ad8f",
-      "t": "**네, 가능합니다. 다만 Notion에서 페이지를 다시 서식 잡을 것으로 예상하세요.** 편집 내용은 내보낸 Markdown ZIP 파일로 돌아올 수 있습니다(저희 12개 모두 그랬습니다). 다만 Notion은 소제목 대신 ## 같은 원본 기호를 표시할 수 있습니다.\n\n압축 해제한 파일을 따로 가져오는 것은 시도하지 않았습니다. 읽을 사본을 만들려면 페이지를 PDF나 HTML로, 테이블을 PDF나 CSV로 저장하세요.\n\nMarkdown 내보내기는 이미지를 동반 폴더에 넣습니다. Export Markdown mod는 워크스페이스를 중첩 폴더로 저장하지만 첨부 파일, 채팅, 데이터베이스는 건너뜁니다."
+      "h": "e65699befebf",
+      "t": "**페이지 12개 모두 편집 내용은 유지했지만 서식은 전혀 유지하지 않았습니다.** Markdown ZIP 파일을 Notion으로 가져오자 일부 소제목이 ##가 앞에 붙은 일반 텍스트로 나타났습니다.\n\n압축을 푼 파일을 따로 가져오는 것은 시도하지 않았습니다. 읽을 사본이 필요하면 페이지를 PDF나 HTML로, 테이블을 PDF나 CSV로 저장하세요.\n\nMarkdown 내보내기는 사진을 동반 폴더에 넣습니다. Export Markdown 모드는 워크스페이스를 중첩 폴더로 저장하지만 첨부 파일, 채팅, 데이터베이스는 건너뜁니다."
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",

@@ -157,8 +157,8 @@
       "t": "**O andamento não fica fixo.** A documentação do openDAW explica como automatizar o andamento para acelerar um refrão ou desacelerar o final."
     },
     "alt:ableton-live:app:opendaw.rev.bad[0]": {
-      "h": "9084d9868368",
-      "t": "**Suas músicas não passam de uma edição para outra.** O site e a edição instalada com Get mantêm cópias separadas. Você pode salvar uma música como um pacote .odb, mas não verificamos se ele abre com os sons em outro Mac."
+      "h": "7cefab597573",
+      "t": "**O site e a edição que você instala com o Get mantêm bibliotecas separadas.** Para mover um projeto entre Macs, salve um pacote .odb. No site, as 16 faixas de áudio foram reproduzidas em um segundo Mac. Ainda não tentamos mover um pacote entre edições."
     },
     "alt:ableton-live:app:opendaw.rev.bad[1]": {
       "h": "6ca4a262b68d",
@@ -237,8 +237,8 @@
       "t": "Quatro partes em cores diferentes no editor de notas do Helio, com A Dórian e A Jônio nomeados no topo"
     },
     "alt:ableton-live:app:helio.slides[1].alt": {
-      "h": "4f7715c9f204",
-      "t": "Página de Versões do Helio, com uma lista de trilhas alteradas à esquerda e o início do projeto à direita"
+      "h": "af176c75635a",
+      "t": "Página Versões do Helio, com uma árvore de Revisão onde Base arrangement se ramifica para Alternate ending e Strings variation acima de Project start"
     },
     "alt:ableton-live:app:helio.rev.intro": {
       "h": "560103aace4e",

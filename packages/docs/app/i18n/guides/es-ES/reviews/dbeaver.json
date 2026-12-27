@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "¿Puede DBeaver gestionar las consultas del día a día?"
+      "h": "f8c2a984fc89",
+      "t": "¿Cómo maneja DBeaver los resultados grandes de consultas?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**Puede leer los resultados sin salir del editor SQL.** DBeaver puede sugerir nombres de tablas y columnas mientras escribe.\n\n**Filtre los resultados grandes antes de cargarlos.** Al aumentar el límite de filas, DBeaver se detuvo tanto con PostgreSQL como con SQLite y luego se recuperó por sí solo."
+      "h": "3906a8dc4984",
+      "t": "**Puedes leer los resultados sin salir del editor SQL.** DBeaver puede sugerir nombres de tablas y columnas mientras escribes.\n\n**Los resultados más grandes hacían que el editor se pausara.** Cuando subimos el límite de filas, DBeaver se bloqueó tanto en PostgreSQL como en SQLite y luego se recuperó solo. Filtrar la consulta primero reduce lo que tiene que cargar."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",

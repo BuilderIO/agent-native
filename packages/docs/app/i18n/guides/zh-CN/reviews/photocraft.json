@@ -89,12 +89,12 @@
       "t": "PhotoCraft 中隐藏了红色调整效果的 Bug Nebula"
     },
     "rev:photocraft:slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraft 中打开的虚构港口场景，带有“亮度/对比度”调整图层。将亮度从 0 拖到 64 会让图像变亮，再拖回 0 即可恢复原样。"
+      "h": "c9601c587c8c",
+      "t": "PhotoCraft 中的 Heceta Head 灯塔照片。Color & Tone Brightness 亮度滑块从 0% 拖到 +69%，然后又拖回 0%。"
     },
     "rev:photocraft:slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraft 中打开的虚构港口场景，带有“亮度/对比度”调整图层。将亮度从 0 拖到 64 会让图像变亮，再拖回 0 即可恢复原样。"
+      "h": "c9601c587c8c",
+      "t": "PhotoCraft 中的 Heceta Head 灯塔照片。Color & Tone Brightness 亮度滑块从 0% 拖到 +69%，然后又拖回 0%。"
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -217,12 +217,12 @@
       "t": "查看全部 26 项结果"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "ba9aacabe0b5",
-      "t": "笔刷笔画平滑吗？"
+      "h": "1f60b98faff2",
+      "t": "用鼠标画出的曲线有多平滑？"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "9f86671ec5e0",
-      "t": "**大号柔边笔刷画出的笔触很顺滑，但用小号硬笔刷快速画曲线时，转折会显得生硬。** 我们只用了鼠标。"
+      "h": "318bf1b437c8",
+      "t": "大号柔边画笔能画出平滑的笔触。**用小号硬边画笔快速画曲线时，线条会显得生硬有棱角。**我们全程只用了鼠标。"
     },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
@@ -261,8 +261,8 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "b83528ebdc88",
-      "t": "可以从照片中移除物体吗？"
+      "h": "99914add5936",
+      "t": "删除对象后，PhotoCraft 填充空白的效果有多好？"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
       "h": "81108904207a",
@@ -733,12 +733,8 @@
       "t": "indygnome"
     },
     "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "779495a60e61",
-      "t": "在 PhotoCraft 的网页版中，围绕同一只猫头鹰拖动 Object Selection 后，保留了眼睛和喙，但漏掉了两簇耳羽和身体；添加图层蒙版可以隐藏其余部分。"
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "在 PhotoCraft 的网页版中，Object Selection 保留了猫头鹰的眼睛和喙，但漏掉了两簇耳羽和身体。图层蒙版可以隐藏其余部分，然后 Undo 可以恢复照片。"
+      "h": "e896984049a5",
+      "t": "在 PhotoCraft 网页版中，对象选择保留了猫头鹰的眼睛和喙，但漏掉了两簇耳羽和身体。加上图层蒙版后，选区之外的所有内容都会被隐藏。"
     },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",

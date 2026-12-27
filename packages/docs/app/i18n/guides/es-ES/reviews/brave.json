@@ -165,24 +165,24 @@
       "t": "Qué puedes esperar"
     },
     "rev:brave:compat.table.row[0].c[0]": {
-      "h": "8c53bee43430",
-      "t": "Importación documentada"
+      "h": "d32779564a3f",
+      "t": "El código de Brave los importa"
     },
     "rev:brave:compat.table.row[0].c[1]": {
       "h": "9dd9086ef9c6",
       "t": "**Brave afirma que importa los marcadores de Chrome.** No probamos a importarlos."
     },
     "rev:brave:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Documentado, sin probar"
+      "h": "4e27a1114fe0",
+      "t": "Solo extensiones de Web Store"
     },
     "rev:brave:compat.table.row[1].c[1]": {
       "h": "360acbc2d208",
       "t": "Brave afirma que puedes instalar extensiones desde Chrome Web Store. También ofrece su propia copia de uBlock Origin."
     },
     "rev:brave:compat.table.row[2].c[0]": {
-      "h": "ff52fa105c22",
-      "t": "Exportar desde Chrome"
+      "h": "ce2731d5b486",
+      "t": "Mediante archivo, sin importación directa"
     },
     "rev:brave:compat.table.row[2].c[1]": {
       "h": "a38a0a81d4cf",
@@ -197,28 +197,28 @@
       "t": "Brave usa su propio código privado de sincronización en lugar de Google; instala Brave en el teléfono para compartir pestañas y contraseñas."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.heading": {
-      "h": "e0ad109b6952",
-      "t": "¿Puedo traerlo todo de Chrome?"
+      "h": "2598e25371a5",
+      "t": "¿Qué se traslada desde Chrome?"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "787fbc608b80",
-      "t": "**Puedes trasladar tus marcadores y extensiones.** Brave afirma que importa los marcadores de Chrome y permite instalar extensiones desde Chrome Web Store."
+      "h": "d149657d8875",
+      "t": "**Brave dice que puede importar tus marcadores de Chrome.** Puedes instalar extensiones desde Chrome Web Store."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
       "h": "749371180074",
       "t": "**Tu cuenta de Google no mantendrá sincronizados los dos navegadores.** Para compartir pestañas y contraseñas con tu teléfono, instala Brave allí y vincula tus dispositivos con un código de sincronización privado."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
-      "h": "68785a721717",
-      "t": "Puedes seguir usando Chrome mientras lo pruebas. Empieza con algunos sitios que visites a diario y comprueba que puedes iniciar sesión y que tu gestor de contraseñas funciona."
+      "h": "d1510f73f375",
+      "t": "Puedes mantener Chrome instalado junto a Brave mientras haces el cambio."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.heading": {
       "h": "f7aab2348dd4",
       "t": "¿Puede bloquear anuncios sin configurar nada?"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "40fbd7dfebe8",
-      "t": "**No tienes que instalar nada más.** Brave afirma que Shields bloquea por defecto los anuncios y rastreadores de terceros. Haz clic en el león de la barra de direcciones para ver qué ha bloqueado en la página que estás leyendo."
+      "h": "bbb4a5d0b4ef",
+      "t": "**No hay nada extra que instalar.** Brave dice que Shields bloquea por defecto anuncios y rastreadores de terceros. En nuestras dos páginas de muestra, el león de la barra de direcciones informó de cinco elementos bloqueados en Harbor Ferries y ninguno en Larkhollow Journal."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
       "h": "18a990319449",

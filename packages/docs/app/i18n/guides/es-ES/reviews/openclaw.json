@@ -157,12 +157,12 @@
       "t": "**Vuelve a conectar las cuentas y a configurar los horarios**; la versión de Agent-Native desactiva los horarios y las apps de chat."
     },
     "rev:openclaw:story:research.heading": {
-      "h": "6ff2876045f4",
-      "t": "¿Puede OpenClaw investigar algo por usted?"
+      "h": "587f38c777dc",
+      "t": "¿Puede OpenClaw comparar costes de viaje y seguir tarifas?"
     },
     "rev:openclaw:story:research.b[0].t[0]": {
-      "h": "7e50f3d6be22",
-      "t": "**Puede recopilar los datos, pero Manus es mejor para presentarlos.** Un ejemplo de la documentación de OpenClaw compara el coste de visitar dos ciudades y luego hace un seguimiento de las tarifas."
+      "h": "fe42f41bdb92",
+      "t": "**OpenClaw puede seguir vigilando las tarifas después de comparar dos viajes.** Su documentación muestra una comparación de costes para Victoria y Vancouver seguida de una alerta cuando bajan los precios."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
       "h": "56a8fd8ab9f3",
@@ -293,8 +293,8 @@
       "t": "."
     },
     "rev:openclaw:story:skills.heading": {
-      "h": "1c3e36c16894",
-      "t": "¿Puede enseñar algo nuevo a OpenClaw?"
+      "h": "76910e9367d4",
+      "t": "¿Puedo reutilizar una habilidad de Manus en OpenClaw?"
     },
     "rev:openclaw:story:skills.b[0].t[0]": {
       "h": "3963bc248715",

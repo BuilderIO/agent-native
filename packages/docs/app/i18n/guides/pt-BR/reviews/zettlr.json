@@ -181,8 +181,8 @@
       "t": "O Zettlr funciona com o Zotero?"
     },
     "rev:zettlr:story:citations-in-zettlr.body": {
-      "h": "d64777f88e4c",
-      "t": "**Sim, e esse é um ótimo motivo para escolher o Zettlr para uma tese.** Digite @ e parte de um nome para encontrar um livro e pressione Tab para adicioná-lo.\n\nOs livros que você citou aparecem listados ao lado da página, e a lista final segue o estilo da sua instituição ou revista quando você exporta. O Typora não tem integração própria com o Zotero.\n\n**O Zotero precisa de alguma configuração antes.** Você salva sua biblioteca em um arquivo, e um complemento gratuito do Zotero chamado Better BibTeX pode manter esse arquivo atualizado se você escolher “Keep updated”.\n\nTestamos as sugestões com um pequeno arquivo de livros no Linux, sem usar o próprio Zotero. As citações têm a mesma aparência enquanto você escreve, então exporte uma página logo no início para conferir o estilo."
+      "h": "71621f741cee",
+      "t": "**Você pode citar um livro da sua biblioteca Zotero sem sair do rascunho.** Digite @ e parte de um nome para abrir um livro, depois pressione Tab para adicioná-lo.\n\nOs livros que você citou são listados ao lado da sua página, e a lista final aparece no estilo da sua escola ou revista quando você exporta. O Typora não tem um link próprio com o Zotero.\n\n**O Zotero precisa de alguma configuração antes.** Você salva sua biblioteca em um arquivo, e um complemento gratuito do Zotero chamado Better BibTeX pode manter esse arquivo atualizado se você escolher “Manter atualizado”.\n\nTestamos as sugestões com um pequeno arquivo de livros no Linux, não com o Zotero em si, e as citações parecem iguais enquanto você escreve, então exporte uma página cedo para conferir o estilo."
     },
     "rev:zettlr:story:citations-in-zettlr.img[0].alt": {
       "h": "26a94bbb8bcd",
@@ -245,8 +245,8 @@
       "t": "O Zettlr consegue transformar capítulos em um só documento?"
     },
     "rev:zettlr:story:chapters-in-zettlr.body": {
-      "h": "b9343b28fcd9",
-      "t": "**Capítulos em arquivos separados viram um único livro.** Escolha os arquivos e sua ordem em um projeto.\n\nVocê pode deixar de fora notas e rascunhos anteriores mesmo que estejam na mesma pasta. Se você renomear um capítulo ou adicionar um, atualize a lista você mesmo.\n\nNão exportamos um livro concluído a partir dele. Usuários do Typora pediram uma forma de combinar arquivos, e o pedido continua aberto."
+      "h": "c0624fc38520",
+      "t": "**Um projeto permite escolher quais capítulos incluir e em que ordem.** Cada capítulo pode ficar no próprio arquivo.\n\nVocê pode deixar de fora notas e rascunhos anteriores mesmo que estejam na mesma pasta. Se renomear um capítulo ou adicionar um, atualize a lista você mesmo.\n\nNão exportamos um livro pronto a partir dele. Usuários do Typora pediram uma forma de combinar arquivos, e o pedido continua aberto."
     },
     "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
       "h": "6b5b7b1870dd",

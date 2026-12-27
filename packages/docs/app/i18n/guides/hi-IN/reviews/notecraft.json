@@ -169,8 +169,8 @@
       "t": "आयात में न तो पासवर्ड से सुरक्षित सेक्शन आते हैं, न ही पेज की मूल तारीखें।"
     },
     "rev:notecraft:compat.table.row[2].c[0]": {
-      "h": "66d2c65a4ede",
-      "t": "कुछ नहीं मिला"
+      "h": "3397774f9fef",
+      "t": "वापसी का तरीका नहीं मिला"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
       "h": "d408b98b1a86",
@@ -213,8 +213,8 @@
       "t": "हथेली और पेन बटन की दिक्कत की रिपोर्ट"
     },
     "rev:notecraft:story:searching-in-notecraft.heading": {
-      "h": "cb2d07518861",
-      "t": "क्या NoteCraft मेरे नोट्स फिर से ढूँढ़ सकता है?"
+      "h": "43fed2711ea2",
+      "t": "क्या मैं अपनी जगह खोए बिना पेजों में खोज सकता हूँ?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
       "h": "ea046034c364",

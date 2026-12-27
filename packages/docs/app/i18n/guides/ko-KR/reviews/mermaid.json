@@ -221,20 +221,20 @@
       "t": "뒤에 나오는 메시지를 일일이 옮기지 않고도 단계를 추가할 수 있습니다. 단계에 번호를 매기거나 메모를 추가하고, 짧은 문장으로 두 가지 가능한 결과를 표시할 수도 있습니다."
     },
     "rev:mermaid:story:flowchart.heading": {
-      "h": "5b96d4a313bc",
-      "t": "Mermaid로 깔끔한 순서도를 그릴 수 있나요?"
+      "h": "4299d7fd8b1b",
+      "t": "팀이 순서도에 단계를 추가하면 어떻게 되나요?"
     },
     "rev:mermaid:story:flowchart.b[0].t[0]": {
-      "h": "a318bd25fa10",
-      "t": "**팀마다 별도의 레인을 두면 각 결정 단계에서 누가 업무를 이어받는지 명확해집니다.** 각 상자의 위치를 직접 정해야 한다면 Lucidchart가 더 많은 제어 기능을 제공합니다."
+      "h": "ebf8fe7c65ff",
+      "t": "**텍스트를 편집하면 Mermaid가 상자들을 재배열합니다.** 이 비행 지연 계획에서는 별도 레인이 각 결정 지점에서 운영, 승무원, 승객에게 일어나는 일을 보여 줍니다."
     },
     "rev:mermaid:story:flowchart.b[1].img[0].alt": {
       "h": "004050f73a27",
       "t": "Mermaid Live Editor의 지연 항공편 계획입니다. 왼쪽에는 텍스트가 있고 오른쪽에는 운영팀, 승무원, 승객을 위한 레인이 각각 있습니다."
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "56efaa70bcb9",
-      "t": "단계를 추가하면 Mermaid가 공간을 만들어 줍니다."
+      "h": "d41a706dd1fc",
+      "t": "상자 위치를 직접 정해야 한다면 Lucidchart가 더 많은 제어권을 줍니다."
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",

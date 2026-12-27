@@ -261,12 +261,12 @@
       "t": "OpenPencil 中選取了專輯封面，旁邊是 Lumen 音樂播放器的資料庫和設定畫面"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 裡一張自製的週末渡輪卡。選取橘色的登船徽章，點選填滿旁邊的加號，會加上蓋住橘色的灰色填滿。編輯選單裡的復原會把橘色帶回來。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽章填色在色彩選擇器中被拖曳為皇家藍 #4AB7FF，然後復原回珊瑚色。"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil 中一張虛構的 Weekend ferry 卡片。橘色的 Boarding 徽章及其標籤被拖到右邊，越過 Book seats 按鈕，再拖回起始位置。"
+      "h": "212912dea7d4",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽章被拖向右側，然後回到原來的位置。"
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -793,8 +793,8 @@
       "t": "在虛構的渡輪卡片模型中調整 FigCraft 自動版面配置的間距。"
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 裡一張自製的週末渡輪卡。選取橘色的登船徽章，點選填滿旁邊的加號，會加上蓋住橘色的灰色填滿。編輯選單裡的復原會把橘色帶回來。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽章填色在色彩選擇器中被拖曳為皇家藍 #4AB7FF，然後復原回珊瑚色。"
     },
     "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
@@ -805,8 +805,8 @@
       "t": "Designers Italia"
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil 中一張虛構的 Weekend ferry 卡片。橘色的 Boarding 徽章及其標籤被拖到右邊，越過 Book seats 按鈕，再拖回起始位置。"
+      "h": "212912dea7d4",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽章被拖向右側，然後回到原來的位置。"
     },
     "alt:figma:app:openpencil.slides[4].alt": {
       "h": "6072f982b94c",

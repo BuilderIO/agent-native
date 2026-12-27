@@ -157,12 +157,12 @@
       "t": "Al seleccionar la carpeta de imágenes se recuperaron las que faltaban, pero DesignCraft las incrustó en el archivo. Las imágenes EPS siguieron sin aparecer."
     },
     "rev:designcraft:story:missing-text.heading": {
-      "h": "aba7af3fdb4b",
-      "t": "¿Cómo se comporta DesignCraft con un artículo largo?"
+      "h": "3a30a1b7efc0",
+      "t": "¿Se adapta el texto al mover una imagen?"
     },
     "rev:designcraft:story:missing-text.b[0].t[0]": {
-      "h": "4d2c90fefd4a",
-      "t": "**Puedes mover una imagen incluso después de maquetar el artículo.** Observa cómo las columnas se estrechan a un lado del cuadro y ocupan el espacio que deja libre."
+      "h": "4ef76f12a95b",
+      "t": "**Las columnas se reorganizan al mover la pintura.** Las líneas se acortan en el lado hacia el que se mueve y ocupan el espacio que deja atrás."
     },
     "rev:designcraft:story:missing-text.b[1].t[0]": {
       "h": "84f6295b13d9",
@@ -181,8 +181,8 @@
       "t": "¿Puedo reutilizar un diseño antiguo de InDesign?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "e6396b78187c",
-      "t": "**Los archivos .indd importados perdieron texto.** La herramienta de importación independiente de DesignCraft abrió los cuatro que probamos, y todos perdieron texto."
+      "h": "deb83454920a",
+      "t": "La herramienta de importación independiente de DesignCraft abrió los cuatro archivos .indd que probamos. **Todos perdieron texto.**"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -193,8 +193,8 @@
       "t": "DesignCraft también elimina las notas finales sin avisar, y no puede guardar de nuevo en .indd."
     },
     "rev:designcraft:story:styles.heading": {
-      "h": "b92c736705f9",
-      "t": "¿Es fácil cambiar el estilo de un diseño?"
+      "h": "aba0aba645bb",
+      "t": "¿Puedo cambiar todos los títulos de un boletín a la vez?"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
       "h": "9d5b1fd76de7",

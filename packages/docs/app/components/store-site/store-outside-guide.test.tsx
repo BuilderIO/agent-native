@@ -389,3 +389,13 @@ it("shows the dictation comparison separately from Wispr Flow", async () => {
   expect(html).toContain("24.6");
   expect(html).not.toContain('id="score-wispr-flow"');
 });
+
+it("reports bakery task completions separately from the Linux spreadsheet test", async () => {
+  const { html } = await comparisonPage("openai-skydive");
+  expect(html).toContain(
+    "Freefall finished 8 of 9, Opensky 6, LocalDive 3 and DeskDive 0",
+  );
+  expect(html).toContain("Skydive finished all nine attempts");
+  expect(html).toContain("skydive-bakery/README.md");
+  expect(html).not.toContain("We haven’t run Skydive");
+});

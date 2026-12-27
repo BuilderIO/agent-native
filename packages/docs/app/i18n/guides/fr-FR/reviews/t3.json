@@ -165,12 +165,12 @@
       "t": "T3 Code peut-il donner à chaque tâche sa propre copie du projet ?"
     },
     "rev:t3:story:copies.b[0].t[0]": {
-      "h": "22988d4b343c",
-      "t": "**Oui, mais vous devez le demander.** Conductor crée automatiquement une copie pour chaque tâche."
+      "h": "9f859d440d0a",
+      "t": "**Choisissez New worktree pour donner à une tâche sa propre copie.** Conductor le fait automatiquement."
     },
     "rev:t3:story:copies.b[1].t[0]": {
-      "h": "a14b874a6dee",
-      "t": "**T3 Code démarre dans la copie que vous avez déjà**, deux agents pourraient donc modifier les mêmes fichiers. Choisissez New worktree sous la zone de message avant d’envoyer la deuxième tâche, ou définissez cette option par défaut pour le projet."
+      "h": "22e858933566",
+      "t": "**Current checkout partage les fichiers que vous modifiez déjà.** C’est le réglage par défaut, donc deux agents peuvent changer les mêmes fichiers. Changez le réglage sous la zone de message avant de lancer la deuxième tâche, ou définissez New worktree comme réglage par défaut du projet."
     },
     "rev:t3:story:copies.b[2].img[0].alt": {
       "h": "78e54a997079",
@@ -213,8 +213,8 @@
       "t": "Pouvez-vous envoyer une même demande à plusieurs modèles ?"
     },
     "rev:t3:story:several-models.b[0].t[0]": {
-      "h": "5f410d0f28cf",
-      "t": "**Oui. Dans un projet Git, sélectionnez plusieurs modèles avec Maj-clic dans le sélecteur de modèles d’un nouveau fil.** Chacun traite la même demande dans son propre fil et sa propre copie du projet. Vous comparez ensuite les résultats vous-même."
+      "h": "8dc809536d65",
+      "t": "**Chaque modèle reçoit le même prompt et une copie distincte du projet.** Dans un projet Git, démarrez un fil et Maj-cliquez sur plusieurs modèles dans le sélecteur. Leurs réponses arrivent dans des fils distincts que vous pouvez comparer."
     },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",

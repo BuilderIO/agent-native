@@ -253,12 +253,12 @@
       "t": "."
     },
     "rev:onlyoffice:story:writing-together.heading": {
-      "h": "32bb8d84b770",
-      "t": "Une équipe peut-elle rédiger un document ensemble ?"
+      "h": "de581f67176e",
+      "t": "Deux personnes peuvent-elles modifier le même brouillon en même temps ?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "322852574aa8",
-      "t": "**Oui, si votre équipe dispose d’un espace partagé pour les documents.** ONLYOFFICE décrit une édition en direct ou un échange de modifications à l’enregistrement via son cloud, Nextcloud, Dropbox ou votre propre serveur.\n\nUn utilisateur a salué un an d’édition en équipe, tandis qu’une mise à jour de 2023 a cassé la connexion au serveur de fichiers d’une autre équipe. Nous n’avons pas essayé la coédition nous-mêmes."
+      "h": "e380d3ed9fe6",
+      "t": "D’après ONLYOFFICE, **vous pouvez modifier ensemble en direct ou partager les changements à chaque enregistrement.** Les deux options nécessitent un stockage partagé via son cloud, Nextcloud, Dropbox ou votre propre serveur.\n\nUn utilisateur a salué un an d’édition en équipe, tandis qu’une mise à jour de 2023 a interrompu la connexion au serveur de fichiers d’une autre équipe. Nous n’avons pas testé la coédition nous-mêmes."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "Peut-il gérer une thèse ou un long rapport ?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "ef7443a5c294",
-      "t": "**Un remplacement dans tout le livre et une table des matières actualisée sont sortis correctement.** Dans un PDF budgétaire, du texte s’est déplacé dans les pages.\n\nONLYOFFICE indique des notes de bas de page, des équations, un panneau Headings et des plugins pour Zotero et Mendeley. Une personne avait des difficultés à mettre en forme des mots individuels.\n\nSi vous préférez une bibliographie intégrée, LibreOffice Writer en inclut une. Une personne y a écrit une thèse."
+      "h": "85a8bf1cc585",
+      "t": "**Nous avons pu remplacer du texte dans tout un livre et mettre à jour sa table des matières correctement.** Dans un PDF budgétaire, une partie du texte s’est déplacée dans les pages.\n\nONLYOFFICE propose des notes de bas de page, des équations, un panneau Titres et des plugins pour Zotero et Mendeley. Une personne a eu des difficultés à mettre en forme des mots précis.\n\nSi vous préférez une bibliographie intégrée, LibreOffice Writer en inclut une. Une personne y a rédigé sa thèse."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",

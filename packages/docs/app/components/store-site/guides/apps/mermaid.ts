@@ -200,11 +200,11 @@ export const mermaid: AppGuide = {
     {
       kind: "story",
       id: "flowchart",
-      heading: "Can Mermaid draw a tidy flowchart?",
+      heading: "What happens when a team adds a step to a flowchart?",
       blocks: [
         {
           text: [
-            "**Separate lanes for each team make it clear who takes over at each decision.** Lucidchart gives you more control if you need to position each box yourself.",
+            "**Mermaid rearranges the boxes as you edit the text.** In this flight delay plan, separate lanes show what happens to operations, crew and passengers at each decision.",
           ],
         },
         {
@@ -219,7 +219,9 @@ export const mermaid: AppGuide = {
           ],
         },
         {
-          text: ["Add a step and Mermaid makes room for it."],
+          text: [
+            "Lucidchart gives you more control if you need to position each box yourself.",
+          ],
         },
       ],
     },

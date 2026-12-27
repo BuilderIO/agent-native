@@ -157,12 +157,12 @@
       "t": "Nachdem wir den Bilderordner ausgewählt hatten, waren die fehlenden Bilder wieder da. DesignCraft bettete sie jedoch in die Datei ein. EPS-Bilder blieben verschwunden."
     },
     "rev:designcraft:story:missing-text.heading": {
-      "h": "aba7af3fdb4b",
-      "t": "Wie gut kommt DesignCraft mit einem langen Artikel zurecht?"
+      "h": "3a30a1b7efc0",
+      "t": "Wird der Text umgebrochen, während ich ein Bild verschiebe?"
     },
     "rev:designcraft:story:missing-text.b[0].t[0]": {
-      "h": "4d2c90fefd4a",
-      "t": "**Sie können ein Bild auch noch verschieben, nachdem das Layout des Artikels fertig ist.** Beobachten Sie, wie sich die Spalten auf einer Seite des Gemäldes verengen und den freigewordenen Platz wieder ausfüllen."
+      "h": "4ef76f12a95b",
+      "t": "**Die Spalten fließen neu, während Sie das Gemälde verschieben.** Die Zeilen verkürzen sich auf der Seite, in die es hineinrückt, und füllen den Raum, den es hinter sich lässt."
     },
     "rev:designcraft:story:missing-text.b[1].t[0]": {
       "h": "84f6295b13d9",
@@ -181,8 +181,8 @@
       "t": "Kann ich ein altes InDesign-Layout wiederverwenden?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "e6396b78187c",
-      "t": "**Importierte .indd-Dateien verloren Text.** Das separate Importwerkzeug von DesignCraft öffnete alle vier, die wir probiert haben, und jede verlor Text."
+      "h": "deb83454920a",
+      "t": "Das separate Importwerkzeug von DesignCraft öffnete alle vier getesteten .indd-Dateien. **Jede Datei verlor Text.**"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -193,8 +193,8 @@
       "t": "DesignCraft entfernt außerdem Endnoten ohne Warnung und kann nicht zurück nach .indd speichern."
     },
     "rev:designcraft:story:styles.heading": {
-      "h": "b92c736705f9",
-      "t": "Wie einfach lässt sich ein Layout neu gestalten?"
+      "h": "aba0aba645bb",
+      "t": "Kann ich jede Überschrift in einem Newsletter auf einmal ändern?"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
       "h": "9d5b1fd76de7",

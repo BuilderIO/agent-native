@@ -115,14 +115,13 @@ export const musescore: AppGuide = {
   ],
   original: "sibelius",
   performance:
-    "**MuseScore Studio keeps up with you as you edit.** Opening and transposing a long score both feel nearly instant.\n\nIn the chart below, LilyPond (a free text-based engraver) recalculates every page after each change, causing a noticeable pause on a long score. Shorter pieces may feel quicker, though we didn’t time one, and we didn’t time Sibelius.",
+    "MuseScore Studio transposed 240 bars in 0.33 seconds on Linux. In a separate Mac test, transposing 1,920 bars took 25.92 seconds. The table uses the Linux result for MuseScore Studio.",
   stories: [
     {
       kind: "images",
       id: "notation-and-parts",
-      heading:
-        "Can MuseScore Studio write, split parts and export an ensemble score?",
-      body: "**Yes, with linked parts and full export included for free.** Note values sit along the top toolbar beside palettes for dynamics and articulations, and playback follows the score bar by bar in the opening clip.\n\nEach player gets a linked part tab, and the Export dialog lets you pick the main score or individual parts as PDF, audio, MIDI or MusicXML.",
+      heading: "Can I give each player a part from the same score?",
+      body: "**Each player’s part stays linked to the full score.** As you write, the toolbar sets note lengths, the palettes add dynamics and articulations, and playback follows the score bar by bar.\n\nOpen a player’s tab to see just their music. You can export the full score or individual parts as PDF, audio, MIDI or MusicXML for free.",
       images: [
         {
           label: "MuseScore Studio, cello part",

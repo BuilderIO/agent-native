@@ -157,12 +157,12 @@
       "t": "**Verbinden Sie Konten erneut und richten Sie Zeitpläne wieder ein**; die Agent-Native-Version deaktiviert Zeitpläne und Chat-Apps."
     },
     "rev:openclaw:story:research.heading": {
-      "h": "6ff2876045f4",
-      "t": "Kann OpenClaw für Sie recherchieren?"
+      "h": "587f38c777dc",
+      "t": "Kann OpenClaw Reisekosten vergleichen und Flugpreise verfolgen?"
     },
     "rev:openclaw:story:research.b[0].t[0]": {
-      "h": "7e50f3d6be22",
-      "t": "**Fakten kann es zusammentragen, doch für deren Präsentation eignet sich Manus besser.** Ein Beispiel in der OpenClaw-Dokumentation vergleicht die Kosten für einen Besuch in zwei Städten und verfolgt anschließend die Flugpreise."
+      "h": "fe42f41bdb92",
+      "t": "**OpenClaw kann Flugpreise weiterhin beobachten, nachdem es zwei Reisen verglichen hat.** Seine Dokumentation zeigt einen Kostenvergleich für Victoria und Vancouver, gefolgt von einer Benachrichtigung, wenn die Preise sinken."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
       "h": "56a8fd8ab9f3",
@@ -293,8 +293,8 @@
       "t": "."
     },
     "rev:openclaw:story:skills.heading": {
-      "h": "1c3e36c16894",
-      "t": "Können Sie OpenClaw etwas Neues beibringen?"
+      "h": "76910e9367d4",
+      "t": "Kann ich eine Manus-Skill in OpenClaw wiederverwenden?"
     },
     "rev:openclaw:story:skills.b[0].t[0]": {
       "h": "3963bc248715",

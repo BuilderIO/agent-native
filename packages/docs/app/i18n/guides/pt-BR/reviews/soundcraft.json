@@ -177,8 +177,8 @@
       "t": "O que esperar"
     },
     "rev:soundcraft:compat.table.row[0].c[0]": {
-      "h": "a1f51aa1164c",
-      "t": "Transferência não testada"
+      "h": "1229dbd0e5c8",
+      "t": "Nenhuma importação de sessão listada"
     },
     "rev:soundcraft:compat.table.row[0].c[1]": {
       "h": "fe26fdbd9ac5",
@@ -213,8 +213,8 @@
       "t": "O SoundCraft pode baixar a música enquanto alguém fala?"
     },
     "rev:soundcraft:story:music-under-voice.body": {
-      "h": "e6e74ffbe69e",
-      "t": "**Sim, e você pode ver todos os fades da apresentação de uma vez.** O volume da música aparece como uma linha, e mover um ponto nela altera o fade.\n\n**Limpe a seleção antes de exportar a apresentação inteira.** Se um clipe ainda estiver selecionado, o SoundCraft exportará apenas esse clipe."
+      "h": "d5a7e987e56e",
+      "t": "**Você desenha o fade na trilha de música.** Abaixe a linha de volume onde a voz entra e volte a subir depois da última palavra. Mover um ponto desloca o fade.\n\n**Limpe sua seleção antes de exportar o programa inteiro.** Se um clipe ainda estiver selecionado, o SoundCraft exporta apenas esse clipe."
     },
     "rev:soundcraft:story:music-under-voice.img[0].alt": {
       "h": "2cbea8efae76",
@@ -237,8 +237,8 @@
       "t": "O SoundCraft consegue ajustar o volume de um podcast?"
     },
     "rev:soundcraft:story:podcast-loudness.body": {
-      "h": "b199902997de",
-      "t": "**Sim, embora a loudness só apareça após a exportação.** Coloque o maximizador na faixa master e reduza seu limiar para aumentar o nível.\n\nComo não há medição de loudness ao vivo durante a mixagem, acertar um alvo exige exportar uma vez e ajustar se necessário."
+      "h": "e38ea0d8a544",
+      "t": "**Elevamos a mixagem do nosso podcast de −21.5 para −16 LUFS.** Abaixar o limiar no maximizador da trilha principal eleva o nível.\n\nO SoundCraft só mostra a leitura de loudness depois da exportação, então cada ajuste precisa de outra exportação para conferir."
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
       "h": "1c60271b5cac",
@@ -257,12 +257,12 @@
       "t": "CC BY 4.0"
     },
     "rev:soundcraft:story:long-recording.heading": {
-      "h": "a137e2eae82f",
-      "t": "O SoundCraft consegue lidar com uma gravação longa?"
+      "h": "4223a29c5efe",
+      "t": "Por que o fim de uma gravação longa desapareceu?"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "3b50e85c973b",
-      "t": "**Sim, se a sessão corresponder à taxa de amostragem da gravação.** Quando as taxas não correspondem, o final pode desaparecer sem aviso: nossa gravação de quase duas horas perdeu os últimos 22 minutos na sessão de 48 kHz abaixo.\n\nDefinir a sessão para a taxa de 44.1 kHz da gravação antes de importar trouxe a gravação completa."
+      "h": "7600af8c2346",
+      "t": "**Uma incompatibilidade de taxa de amostragem custou os últimos 22 minutos.** O SoundCraft não deu nenhum aviso quando importamos uma gravação de quase duas horas a 44.1 kHz em uma sessão a 48 kHz.\n\nDefinir a sessão para a taxa de 44.1 kHz da gravação antes de importar trouxe a gravação completa."
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",

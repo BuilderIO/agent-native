@@ -225,8 +225,8 @@
       "t": "El nuestro no se abrió. Mover una edición requiere una línea de tiempo exportada, y ninguna de nuestras 12 volvió intacta."
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "No hay importación documentada"
+      "h": "d6dfb15a5464",
+      "t": "No se indica importación de bibliotecas"
     },
     "rev:kdenlive:compat.table.row[1].c[1]": {
       "h": "c2c10c467367",
@@ -301,44 +301,44 @@
       "t": "CC BY 3.0"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.heading": {
-      "h": "35e0bdbd1abf",
-      "t": "¿Puedes confiarle un proyecto importante a Kdenlive?"
+      "h": "09ce4ac5e51f",
+      "t": "¿Qué puedo recuperar si una edición sale mal?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "4bbf3b27973b",
-      "t": "**Depende de a quién preguntes.** Un editor ha hecho documentales en Kdenlive durante siete años, y otro informó de perder trabajo con menos frecuencia que en Premiere Pro. Un tercero informó de cierres en versiones anteriores."
+      "h": "eef5cc9bb56e",
+      "t": "**Kdenlive crea una copia de seguridad cada vez que guardas.** File > Open Backup File te permite acceder a versiones anteriores de la última hora, día y semana."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
-      "h": "03042d27fcb6",
-      "t": "**Puedes volver a un guardado anterior.** Kdenlive crea una copia de seguridad cada vez que guardas y conserva versiones anteriores de la última hora, día y semana. Elige Open Backup File en el menú File para abrir una."
+      "h": "421f209ff600",
+      "t": "Un editor ha hecho documentales en Kdenlive durante siete años, y otro contó que perdía trabajo con menos frecuencia que en Premiere Pro. Un tercero informó de fallos en versiones anteriores."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
-      "h": "37e520525b62",
-      "t": "**No hemos probado la recuperación tras un cierre**, así que no podemos decir cuánto de una edición recuperarías."
+      "h": "2025d389af2c",
+      "t": "No hemos probado la recuperación tras un fallo, así que no podemos decir cuánto trabajo recuperarías después del último guardado."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
-      "h": "20cfaaf45ce3",
-      "t": "¿Puede Kdenlive hacer un trabajo de color profesional?"
+      "h": "dab75bc0baf8",
+      "t": "¿Puedo graduar material de 10 bits sin perder profundidad de color?"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[0].img[0].alt": {
       "h": "7c1fc24982ce",
       "t": "El diseño Color de Kdenlive, con medidores de rojo, verde y azul y un vectorscopio junto a una cascada congelada, y tres ruedas de color a la derecha"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[1].t[0]": {
-      "h": "55844aa1427c",
-      "t": "**Sí, para la mayoría de los vídeos, pero el metraje de 10 bits puede perder su profundidad extra.** Las ruedas separadas cambian las sombras, los medios tonos y las luces, y los medidores muestran lo que cada ajuste hace a la imagen."
+      "h": "a9e2b8b5ec79",
+      "t": "**Puedes perder la profundidad de color extra del material de 10 bits al añadir efectos o transiciones.** Unas ruedas independientes cambian las sombras, los tonos medios y las luces, y los scopes muestran qué hace cada ajuste a la imagen."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[2].t[0]": {
       "h": "633ceedbdb38",
       "t": "Si las partes más brillantes ya han llegado al límite, sabrá que aclarar todo el plano podría dejar el cielo pálido sin detalle."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[3].t[0]": {
-      "h": "c43f40d7a20f",
-      "t": "**Puedes igualar dos tomas comparando los osciloscopios, sin tener que adivinar.** También puedes cargar un estilo predefinido llamado LUT."
+      "h": "e0a7236201f4",
+      "t": "Los scopes también te ayudan a igualar el color de dos tomas. También puedes cargar un aspecto ya preparado, llamado LUT."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[0]": {
-      "h": "a159adb09cb8",
-      "t": "**Grabar en 10 bits para ajustar el color después puede que no compense.** Un vídeo terminado "
+      "h": "4e047e041711",
+      "t": "La guía de exportación de Kdenlive dice que un video terminado "
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[1]": {
       "h": "b96dc6c96435",

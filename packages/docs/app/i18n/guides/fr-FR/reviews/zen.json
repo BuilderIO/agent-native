@@ -161,8 +161,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "D’après la documentation, non testé ici"
+      "h": "ccb81b2fd66c",
+      "t": "Le code de Zen les importe"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -177,16 +177,16 @@
       "t": "Enregistrez aussi la liste des liens depuis l’écran de déconnexion d’Arc et vérifiez que vous pouvez vous connecter aux sites dont vous avez besoin."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "D’après la documentation, non testé ici"
+      "h": "47645f0e523f",
+      "t": "Zen annonce cet import"
     },
     "rev:zen:compat.table.row[2].c[1]": {
       "h": "26b8889c4913",
       "t": "Zen indique qu’il importe les favoris et l’historique depuis Chrome. Les extensions Chrome ne sont pas transférées : recherchez leurs versions Firefox."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
-      "h": "7088b6df6c07",
-      "t": "Peut-il séparer le travail et la maison ?"
+      "h": "d64623df827e",
+      "t": "Puis-je rester connecté à deux comptes sur le même site ?"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
       "h": "409cde3e4dd2",
@@ -253,20 +253,20 @@
       "t": "Est-ce qu’il peut lire Netflix ?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "189561de4351",
-      "t": "**Netflix ne se lisait pas sur Mac ni sur Windows dans la version que nous avons testée.** Zen affirme qu'une version ultérieure corrige la vidéo protégée, et nous n'avons pas testé ce correctif."
+      "h": "f0df19cfb462",
+      "t": "**Netflix ne fonctionnait pas sur Mac ni sur Windows dans la version testée.**"
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "808574d30b4a",
-      "t": "Le correctif n'a pas été testé, donc la vidéo protégée peut encore échouer."
+      "h": "f7b2de51033c",
+      "t": "Zen indique qu’une version ultérieure corrige la vidéo protégée. Nous n’avons pas testé ce correctif."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "Les liens peuvent-ils s’ouvrir dans le bon espace ?"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "84365b04bab5",
-      "t": "**Les liens professionnels peuvent s’ouvrir avec vos onglets professionnels.** Zen décrit l’envoi d’une adresse Web choisie vers un espace choisi, un peu comme Air Traffic Control dans Arc."
+      "h": "4d3623191d61",
+      "t": "**Zen peut envoyer les liens correspondants vers un espace choisi.** Par exemple, un lien vers le site de votre entreprise peut s’ouvrir aux côtés de vos onglets de travail, un peu comme Air Traffic Control dans Arc."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
@@ -277,8 +277,8 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "b06dad3d38d0",
-      "t": "Vous choisissez une partie d’une adresse Web et l’espace où les liens correspondants doivent s’ouvrir. L’exemple montre Zen 1.28b."
+      "h": "c97310078cc2",
+      "t": "Vous choisissez une partie d’une adresse web et l’espace où les liens correspondants doivent s’ouvrir."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
       "h": "7786a5e5d8e9",

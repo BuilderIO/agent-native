@@ -261,12 +261,12 @@
       "t": "OpenPencil مع غلاف الألبوم محددًا إلى جانب شاشتي المكتبة والإعدادات في مشغل الموسيقى Lumen"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. تحديد شارة Boarding البرتقالية والنقر على الزائد إلى جانب Fill يضيف تعبئة رمادية تغطي البرتقالية. التراجع في قائمة Edit يعيد البرتقالية."
+      "h": "48e74ea314de",
+      "t": "بطاقة Summit Pass في OpenPencil. يُسحب لون تعبئة شارة EARLY ACCESS المرجانية في منتقي الألوان إلى الأزرق الملكي #4AB7FF، ثم يُتراجع عنه عودة إلى المرجاني."
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "621c5cce1b39",
-      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. وتُسحب الشارة البرتقالية Boarding وتسميتها إلى اليمين بعد زر Book seats، ثم تعودان إلى موضعهما البدئي."
+      "h": "212912dea7d4",
+      "t": "بطاقة Summit Pass في OpenPencil. تُسحب شارة EARLY ACCESS المرجانية إلى اليمين، ثم تعود إلى موضع بدايتها."
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -793,8 +793,8 @@
       "t": "تعديل تباعد التخطيط التلقائي في FigCraft على نموذج بطاقة عبّارة مبتكر."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. تحديد شارة Boarding البرتقالية والنقر على الزائد إلى جانب Fill يضيف تعبئة رمادية تغطي البرتقالية. التراجع في قائمة Edit يعيد البرتقالية."
+      "h": "48e74ea314de",
+      "t": "بطاقة Summit Pass في OpenPencil. يُسحب لون تعبئة شارة EARLY ACCESS المرجانية في منتقي الألوان إلى الأزرق الملكي #4AB7FF، ثم يُتراجع عنه عودة إلى المرجاني."
     },
     "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
@@ -805,8 +805,8 @@
       "t": "Designers Italia"
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. وتُسحب الشارة البرتقالية Boarding وتسميتها إلى اليمين بعد زر Book seats، ثم تعودان إلى موضعهما البدئي."
+      "h": "212912dea7d4",
+      "t": "بطاقة Summit Pass في OpenPencil. تُسحب شارة EARLY ACCESS المرجانية إلى اليمين، ثم تعود إلى موضع بدايتها."
     },
     "alt:figma:app:openpencil.slides[4].alt": {
       "h": "6072f982b94c",

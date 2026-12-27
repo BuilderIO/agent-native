@@ -189,24 +189,24 @@
       "t": "Senden Sie eine PDF, wenn der Kunde das Logo nur ansehen oder drucken muss. Erwartet er eine bearbeitbare .ai-Datei, erledigen Sie den Auftrag in Illustrator."
     },
     "rev:vectorcraft:story:pen-tablet.heading": {
-      "h": "16240e9f2126",
-      "t": "Funktioniert dein Grafiktablett?"
+      "h": "d63cdb6b2e3e",
+      "t": "Wie zuverlässig ist die Stiftdruckempfindlichkeit in VectorCraft?"
     },
     "rev:vectorcraft:story:pen-tablet.b[0].t[0]": {
-      "h": "69ec2f3b77bc",
-      "t": "**Für Zeichentabletts gibt es offene Fehlerberichte.** Leute im Bugtracker von VectorCraft berichten von verpassten Klicks und Linien, die den Druck ignorieren, obwohl ein Linux-Nutzer sagt, ein Update habe sein Problem behoben."
+      "h": "03eb9ca5801b",
+      "t": "**Manche Tablet-Nutzer berichten, dass stärkeres Andrücken keinen Unterschied für die Linie macht.** Auch im Bug-Tracker von VectorCraft gibt es Berichte über verpasste Klicks. Ein Linux-Nutzer sagt, ein Update habe sein Problem behoben."
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
       "h": "61b67bb4bca0",
       "t": "Wir haben selbst kein Tablet getestet. Nutzer berichten außerdem vom Neubelegen von Tastenkürzeln zur Ebenenstapelung auf dem Mac und von festhängenden Kontrollpunkten nach einer Hüllkurvenverzerrung."
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
-      "h": "3012de4c1e01",
-      "t": "Ist das Bildnachzeichnen gut genug für die Praxis?"
+      "h": "1ad1cccb0056",
+      "t": "Wie genau entspricht ein nachgezeichnetes Bild dem Original?"
     },
     "rev:vectorcraft:story:trace-a-photo.body": {
-      "h": "2bd6de1c8f2e",
-      "t": "**Das Nachzeichnen funktioniert für stilisierte Grafiken besser als für eine getreue Kopie.** Farben können sich verschieben und feine Details können gesprenkelt aussehen, wie bei diesem Schmetterling, wo Orange braun wurde.\n\nMit Expand können Sie einzelne Formen neu einfärben, aber das ist bei einem geschäftigen Foto langsam. VectorCraft empfiehlt, mit einem Bild zu beginnen, das nicht breiter als 1,500 Pixel ist."
+      "h": "bda581d18317",
+      "t": "**Das Orange des Schmetterlings wurde nach dem Nachzeichnen braun.** Auch feine Details können gesprenkelt wirken. Dadurch ist das Nachzeichnen ein besserer Ausgangspunkt für eine stilisierte Illustration als für eine originalgetreue Kopie.\n\nMit Expand können Sie einzelne Formen neu einfärben, das ist bei einem detailreichen Foto aber langsam. VectorCraft empfiehlt, mit einem Bild zu beginnen, das nicht breiter als 1,500 Pixel ist."
     },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -385,8 +385,8 @@
       "t": "In Agent-Native helfen zwei schreibgeschützte Mods dabei, Symbole vor dem Export zu optimieren: Compare gaps markiert den ungewöhnlichen Abstand in einer Reihe oder Spalte aus Formen, und Flag fractional edges umrandet Formen, deren Kanten bei der Exportgröße zwischen ganzen Pixeln liegen."
     },
     "rev:vectorcraft:story:print-and-type.heading": {
-      "h": "e8c0b2e5ca0b",
-      "t": "Wie gut funktioniert es mit Typografie, Druckdateien und Automatisierung?"
+      "h": "6441423ad246",
+      "t": "Kann ich ein Design für den Druck vorbereiten?"
     },
     "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
       "h": "1e75e3e6c465",

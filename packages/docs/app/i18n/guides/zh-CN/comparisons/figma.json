@@ -261,12 +261,12 @@
       "t": "OpenPencil 中选中了专辑封面，旁边是 Lumen 音乐播放器的资料库和设置界面"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 中的一张虚构 Weekend 渡轮卡片。选中橙色的 Boarding 徽标，然后点击 Fill 旁边的加号，会添加灰色填充并盖住橙色。通过 Edit 菜单中的撤销可恢复橙色。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标填充色在取色器中从珊瑚色拖到皇家蓝 #4AB7FF，然后又撤销回珊瑚色。"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil 中一张虚构的 Weekend ferry 卡片。橙色的 Boarding 徽章及其标签被拖到 Book seats 按钮右边，又被拖回原位。"
+      "h": "212912dea7d4",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标被拖到右侧，然后又拖回原来的位置。"
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -793,8 +793,8 @@
       "t": "调整 FigCraft 中一张虚构渡轮卡片样稿的自动布局间距。"
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 中的一张虚构 Weekend 渡轮卡片。选中橙色的 Boarding 徽标，然后点击 Fill 旁边的加号，会添加灰色填充并盖住橙色。通过 Edit 菜单中的撤销可恢复橙色。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标填充色在取色器中从珊瑚色拖到皇家蓝 #4AB7FF，然后又撤销回珊瑚色。"
     },
     "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
@@ -805,8 +805,8 @@
       "t": "Designers Italia"
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil 中一张虚构的 Weekend ferry 卡片。橙色的 Boarding 徽章及其标签被拖到 Book seats 按钮右边，又被拖回原位。"
+      "h": "212912dea7d4",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标被拖到右侧，然后又拖回原来的位置。"
     },
     "alt:figma:app:openpencil.slides[4].alt": {
       "h": "6072f982b94c",

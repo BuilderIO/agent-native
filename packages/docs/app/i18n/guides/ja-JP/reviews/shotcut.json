@@ -92,10 +92,6 @@
       "h": "63db6670c378",
       "t": "Shotcut で旅行動画を開いた画面。左側にコントラストフィルターがあり、プレビューには「Arctic Norway」というタイトル付きの雪に覆われたフィヨルドが表示され、タイムラインにはタイトル、映像、音楽が並んでいます"
     },
-    "rev:shotcut:slides[2].alt": {
-      "h": "e263fb3247cb",
-      "t": "架空のフェリークリップをShotcutで15秒の縦型動画として書き出した映像。"
-    },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
       "t": "Premiere Pro は自社形式の基準となるため、個別のテストは行いませんでした。「総合」では満点として扱います。"
@@ -209,8 +205,8 @@
       "t": "各形式を1つずつ試したが、私たちのものはどれも編集として開けなかった。EDL と OpenTimelineIO のインポートは予定されており、現時点では**素材と完成した動画だけが引き継がれる**。"
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
-      "h": "9f47a18ae11e",
-      "t": "開発元が公表している制限"
+      "h": "afc2e6af09e6",
+      "t": "1 本の映像トラックのカット"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
       "h": "dc7132f6f40c",
@@ -261,8 +257,8 @@
       "t": "ShotcutはTikTokやReels向けの縦動画を作成できますか？"
     },
     "rev:shotcut:story:vertical.b[0].t[0]": {
-      "h": "2b33b087c958",
-      "t": "**はい。縦型プロジェクトでは、各ワイドショットをフレームいっぱいになるまで拡大します。** Shotcutは被写体を見つけてくれないため、すべてのショットを自分で配置します。"
+      "h": "dcdc7e16a141",
+      "t": "縦型プロジェクトでは、ワイドショットを拡大して画面いっぱいになるようにします。**Shotcut が被写体を自動で見つけてくれることはない**ため、各カットを自分で配置します。"
     },
     "rev:shotcut:story:vertical.b[1].t[0]": {
       "h": "ea6253596a99",
@@ -301,8 +297,8 @@
       "t": "Shotcutは動く被写体を追跡できますか？"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "846b935b158c",
-      "t": "**はい。赤い小屋の周りに枠を描くと、Motion Trackerはクリップ全体でそれを追跡しました。** "
+      "h": "3aaff895b887",
+      "t": "赤い小屋の周りにボックスを描きました。**Motion Tracker はクリップ全体を通して小屋を追跡しました。** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
@@ -528,18 +524,6 @@
       "h": "f83d298e6751",
       "t": "未評価"
     },
-    "rev:shotcut:slides[2].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "架空のフェリークリップをShotcutで15秒の縦型動画として書き出した映像。"
-    },
-    "rev:shotcut:slides[3].alt": {
-      "h": "13a1e61f106b",
-      "t": "架空のフェリー調査クリップ上の1点をプレビュー全体でトラッキングするShotcut。"
-    },
-    "rev:shotcut:slides[3].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "架空のフェリー調査クリップ上の1点をプレビュー全体でトラッキングするShotcut。"
-    },
     "hl:shotcut[0].text": {
       "h": "977b5d63b7e2",
       "t": "完全に安定していただけでなく、1080p60fpsで非常に優れた編集体験でした。"
@@ -585,12 +569,12 @@
       "t": "Kevin MacLeod"
     },
     "rev:shotcut:story:timeline-and-filters.heading": {
-      "h": "b3294bf28e9b",
-      "t": "Shotcutではマルチトラック編集はどのように機能しますか？"
+      "h": "e987b2d110c9",
+      "t": "Shotcut は編集からエクスポートまでマルチトラックの映画に対応できますか？"
     },
     "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
-      "h": "8d9ab6e9814b",
-      "t": "**タイトル、ディゾルブ、色、音楽はすべて1つのタイムラインに収まりますが、エクスポートは遅いです。** 5分間の映画は、同じMacでFinal Cut Proでエクスポートするのにかかった時間の約4倍の時間がかかりました。"
+      "h": "c52e8f158226",
+      "t": "タイトル、ディゾルブ、カラー、音楽はすべて1つのタイムラインに収まります。**私たちの5分の映画は、同じ Mac で Final Cut Pro よりエクスポートに約4倍の時間がかかりました**。"
     },
     "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
       "h": "c2a9603cd6d0",
@@ -662,7 +646,7 @@
     },
     "rev:shotcut:story:tracking.b[1].img[0].detail": {
       "h": "814eec7ed5f4",
-      "t": "緑の枠が小屋を追跡しています"
+      "t": "緑の枠がキャビンを追跡している"
     },
     "rev:shotcut:story:sound.b[2].img[0].alt": {
       "h": "9f6597e076d9",
@@ -682,11 +666,11 @@
     },
     "rev:shotcut:story:vertical.b[2].img[0].alt": {
       "h": "adc9f8c7b5fb",
-      "t": "Shotcut で作った、オーロラを映す縦長動画。「オーロラは上空から見るとこう見えます」という文字入り"
+      "t": "Shotcut の縦長のオーロラ動画。「This is what aurora looks like from above」という文字が表示されています"
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
       "h": "0d676b1c21f4",
-      "t": "縦向きのプロジェクトに、拡大して画面いっぱいに表示した横長クリップ"
+      "t": "縦型プロジェクトで、横長のクリップを拡大して埋め込んでいる"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
       "h": "d09c46d31616",

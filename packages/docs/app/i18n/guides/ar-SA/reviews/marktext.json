@@ -177,8 +177,8 @@
       "t": "سيبقى مظهر Typora كما هو. اختر مظهرًا لـMarkText بدلًا منه."
     },
     "rev:marktext:story:tables-in-marktext.heading": {
-      "h": "6899ec95c730",
-      "t": "هل يمكنني تعديل الجداول في MarkText من دون ظهور الرموز؟"
+      "h": "436d7c29a170",
+      "t": "هل أستطيع تحرير جدول دون كتابة Markdown؟"
     },
     "rev:marktext:story:tables-in-marktext.body": {
       "h": "43af9f52d113",
@@ -229,8 +229,8 @@
       "t": "طلب إضافة أرقام الصفحات"
     },
     "rev:marktext:story:files-in-marktext.heading": {
-      "h": "135712e382e9",
-      "t": "هل ستكون ملفاتي آمنة في MarkText؟"
+      "h": "a9fde1774948",
+      "t": "هل أستطيع فقدان تعديلات غير محفوظة عندما أغلق MarkText؟"
     },
     "rev:marktext:story:files-in-marktext.body": {
       "h": "673f14d59a15",

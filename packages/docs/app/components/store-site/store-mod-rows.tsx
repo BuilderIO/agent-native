@@ -19,6 +19,7 @@ import {
   illustratedMods,
   modImage,
   modCardPoster,
+  modPoster,
   modCardVideo,
   modIcon,
   modsForApp,
@@ -93,11 +94,19 @@ export function ModIcon({
   );
 }
 
-function ModTile({ mod, summary }: { mod: Mod; summary?: string | undefined }) {
+function ModTile({
+  mod,
+  summary,
+  still,
+}: {
+  mod: Mod;
+  still: boolean;
+  summary?: string | undefined;
+}) {
   const path = useStorePath();
   const copy = useModCopy();
   const t = useT();
-  const image = modCardPoster(mod);
+  const image = still ? modImage(mod) : modCardPoster(mod);
   const text = stripHighlights(summary ?? copy.summary(mod.id));
   return (
     <FeatureCard
@@ -115,7 +124,7 @@ function ModTile({ mod, summary }: { mod: Mod; summary?: string | undefined }) {
       action={t("store.viewDetails")}
       icon={<ModIcon mod={mod} />}
       image={image}
-      video={modCardVideo(mod)}
+      video={still ? undefined : modCardVideo(mod)}
       {...("width" in mod ? { dimensions: mod } : {})}
     />
   );
@@ -164,8 +173,10 @@ export function leadMods(list: readonly Mod[], limit: number) {
 export function ModPromoGrid({
   list,
   summaries,
+  stills = [],
 }: {
   list: readonly Mod[];
+  stills?: readonly Mod[];
   summaries?: ModSummaries | undefined;
 }) {
   return (
@@ -176,7 +187,11 @@ export function ModPromoGrid({
           id={"mod-" + mod.id}
           className="scroll-mt-36 rounded-2xl outline-offset-4 data-[highlighted=true]:outline-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
         >
-          <ModTile mod={mod} summary={summaries?.[mod.id]} />
+          <ModTile
+            still={stills.includes(mod)}
+            mod={mod}
+            summary={summaries?.[mod.id]}
+          />
         </div>
       ))}
     </div>
@@ -238,14 +253,18 @@ export function ModCards({
   large,
   small = [],
   summaries,
+  stills = [],
 }: {
   large: readonly Mod[];
   small?: readonly Mod[];
+  stills?: readonly Mod[];
   summaries?: ModSummaries | undefined;
 }) {
   return (
     <div className="flex flex-col gap-4">
-      {large.length > 0 && <ModPromoGrid list={large} summaries={summaries} />}
+      {large.length > 0 && (
+        <ModPromoGrid list={large} stills={stills} summaries={summaries} />
+      )}
       <ModRows list={small} summaries={summaries} />
     </div>
   );
@@ -255,22 +274,37 @@ export function AppModList({
   list,
   summaries,
   few,
-  compact = [],
+  used,
 }: {
-  compact?: readonly Mod[];
+  used?: ReadonlySet<string> | undefined;
   list: readonly Mod[];
   summaries?: ModSummaries | undefined;
   few?: ReactNode;
 }) {
-  if (compact.length) {
-    const available = modsInOrder(list.filter((mod) => !compact.includes(mod)));
-    return (
-      <ModCards
-        large={available.slice(0, largeModCount)}
-        small={[...available.slice(largeModCount), ...compact]}
-        summaries={summaries}
-      />
-    );
+  if (used?.size) {
+    const seen = (src?: string) => used.has(src?.split("?")[0] ?? "");
+    const repeated = list.filter((mod) => seen(modPoster(mod)));
+    if (repeated.length) {
+      const fresh = modsInOrder(list.filter((mod) => !repeated.includes(mod)));
+      // Fill spare cards with a different still instead of replaying a workflow.
+      const stills =
+        list.length > largeModCount
+          ? repeated
+              .filter((mod) => modImage(mod) && !seen(modImage(mod)))
+              .slice(0, Math.max(0, largeModCount - fresh.length))
+          : [];
+      return (
+        <ModCards
+          large={[...fresh.slice(0, largeModCount), ...stills]}
+          stills={stills}
+          small={[
+            ...fresh.slice(largeModCount),
+            ...repeated.filter((mod) => !stills.includes(mod)),
+          ]}
+          summaries={summaries}
+        />
+      );
+    }
   }
   if (list.length <= largeModCount)
     return few ?? <ModCards large={list} summaries={summaries} />;

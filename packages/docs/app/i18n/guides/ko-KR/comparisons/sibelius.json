@@ -329,8 +329,8 @@
       "t": "유료 Ultimate 에디션입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
     },
     "orig:sibelius:perf.summary": {
-      "h": "ad6a59f307b5",
-      "t": "**MuseScore Studio는 편집 속도를 따라잡습니다.** 긴 악보를 열고 조옮김하는 것 모두 거의 즉각적으로 느껴집니다.\n\nLilyPond는 변경할 때마다 모든 페이지를 다시 계산하므로, 긴 악보에서 편집을 확인할 때마다 눈에 띄는 멈춤이 예상됩니다. 짧은 곡은 더 빠르게 느껴질 수 있지만 시간을 측정하지 않았고, Sibelius도 측정하지 않았습니다."
+      "h": "d5e2dc977e14",
+      "t": "MuseScore Studio는 Linux에서 240마디를 0.33초 만에 조옮김한 반면, Frescobaldi는 13.47초가 걸렸습니다. Sibelius First는 훨씬 더 긴 악보로 Mac에서 별도로 측정했습니다."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -465,8 +465,8 @@
       "t": "**더 부드러운 노트 입력을 그리워합니다.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "ad6a59f307b5",
-      "t": "**MuseScore Studio는 편집 속도를 따라잡습니다.** 긴 악보를 열고 조옮김하는 것 모두 거의 즉각적으로 느껴집니다.\n\nLilyPond는 변경할 때마다 모든 페이지를 다시 계산하므로, 긴 악보에서 편집을 확인할 때마다 눈에 띄는 멈춤이 예상됩니다. 짧은 곡은 더 빠르게 느껴질 수 있지만 시간을 측정하지 않았고, Sibelius도 측정하지 않았습니다."
+      "h": "d5e2dc977e14",
+      "t": "MuseScore Studio는 Linux에서 240마디를 0.33초 만에 조옮김한 반면, Frescobaldi는 13.47초가 걸렸습니다. Sibelius First는 훨씬 더 긴 악보로 Mac에서 별도로 측정했습니다."
     },
     "cmp:sibelius:trial.method": {
       "h": "ea528d36eca6",
@@ -588,14 +588,6 @@
       "h": "1a721b262acd",
       "t": "Sibelius: 슬러 가이드"
     },
-    "gr:alternatives/sibelius:Sibelius:Performance.s": {
-      "h": "b0114d0f7eee",
-      "t": "설정에서 체험판이 활성화되지 않아 Sibelius의 시간을 측정할 수 없었습니다."
-    },
-    "gr:alternatives/sibelius:Sibelius:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "cmp:sibelius:gridIntro": {
       "h": "1a41b1d10985",
       "t": "**세 가지 앱 모두 기본 악보 표기, 연결된 파트, PDF 내보내기를 지원합니다.** 다만 Sibelius는 유료 에디션에서만 PDF, 오디오, MIDI, MusicXML 내보내기를 지원합니다.\n\nMuseScore Studio와 LilyPond는 무료로 오선보 수 제한을 없애며, 두 앱 모두 Sibelius 파일을 바로 열 수 없습니다."
@@ -633,8 +625,28 @@
       "t": "Hacker News, 2022"
     },
     "alt:sibelius:app:musescore.rev.clip.alt": {
-      "h": "4b482646aba2",
-      "t": "MuseScore Studio에서 Harbor Prelude Study라는 피아노 악보. 파란 선이 처음 마디들을 따라 이동한 뒤 시작으로 돌아갑니다."
+      "h": "f5674e63a97a",
+      "t": "MuseScore Studio의 G장조 현악 4중주 4단 악보입니다. 파란 재생 헤드가 마디를 가로질러 이동한 뒤 시작으로 돌아갑니다."
+    },
+    "cmp:sibelius:trial.gn[Sibelius First]": {
+      "h": "864defdae758",
+      "t": "무료 버전인 Sibelius First는 Mac에서 측정했습니다. MuseScore Studio는 별도로 진행한 Linux 테스트의 등급을 그대로 유지합니다."
+    },
+    "cmp:sibelius:add[0].scope": {
+      "h": "2d40577dd474",
+      "t": "2026년 12월 27일 · Mac"
+    },
+    "cmp:sibelius:add[0].metric": {
+      "h": "7782b1eb3386",
+      "t": "Mac에서 1,920마디 악보 편집하기"
+    },
+    "cmp:sibelius:add[0].summary": {
+      "h": "61b748941340",
+      "t": "MuseScore Studio는 악보를 1.94초 만에 열었고, Sibelius First는 10.01초가 걸렸습니다. Sibelius First는 2.52초 만에 조옮김한 반면, MuseScore Studio는 25.92초가 걸렸습니다. 이 테스트에서는 Sibelius First가 C등급, MuseScore Studio가 D등급을 받았습니다."
+    },
+    "cmp:sibelius:add[0].method": {
+      "h": "21a437174394",
+      "t": "무료 버전인 Sibelius First 26.11과 MuseScore Studio 4.7.8을 M4 Mac 한 대에서 테스트했고, 순서를 번갈아 가며 먼저 실행했습니다. 각 작업은 마지막으로 눈에 보이는 변화가 나타날 때까지 시간을 측정했고, 완성된 악보를 확인했습니다. 스태프 4개짜리 MusicXML 악보에는 1,920마디와 61,440개의 음표가 들어 있어 대부분의 악보보다 훨씬 길었습니다. 더 짧은 곡에서는 차이가 보통 더 작을 것입니다. Sibelius 정식판은 시간을 측정하지 않았습니다. 실제로 MuseScore는 음표를 2.2초 만에 붙여넣었습니다. Sibelius First는 5.5분이 지나도 계속 작업 중이어서 중단했습니다. 붙여넣기 대신 모든 음표에 스타카토를 추가하는 방식으로 대체했습니다. 두 등급 모두 붙여넣기는 포함하지 않는데, 이는 Sibelius First에 유리하게 작용합니다."
     }
   }
 }

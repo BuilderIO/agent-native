@@ -293,8 +293,8 @@
       "t": "¿Cuánto trabajo cuesta corregir los subtítulos automáticos?"
     },
     "rev:concat:story:correct-captions.body": {
-      "h": "2f7d61dc17ad",
-      "t": "**Poco, si Concat se equivoca con la misma palabra en todo el texto.** Reemplazar todo corrige todas las apariciones a la vez.\n\nTambién puedes hacer los subtítulos más grandes o poner una franja oscura detrás. Dales estilo en el panel Text, porque crear un estilo nuevo en el panel de generación de subtítulos no cambia los que ya tienes."
+      "h": "9dd2d9158167",
+      "t": "**Replace all corrige un error repetido de una sola pasada.** Si Concat escribe mal un nombre en todo el video, solo necesitas corregirlo una vez.\n\nTambién puedes hacerlos más grandes o poner una franja oscura detrás. Dales estilo en el Text panel, porque un estilo nuevo en el panel de generación de subtítulos no cambia los subtítulos que ya tienes."
     },
     "rev:concat:story:correct-captions.img[0].alt": {
       "h": "25ab5a0ec1f0",
@@ -313,8 +313,8 @@
       "t": "¿Qué pasa con la edición cuando cambias la velocidad de un clip?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "85805b9b6d5c",
-      "t": "**Los subtítulos pueden seguir los cambios de velocidad, aunque no hemos comprobado la sincronización de oído.** Cambiar la velocidad de una voz en off desplazó sus subtítulos junto con el audio en nuestra edición.\n\n**Espera cerrar los huecos tú mismo.** Acortar un clip puede dejar un hueco vacío antes del siguiente, así que puede que tengas que arrastrarlo hasta su sitio."
+      "h": "ba1d90d53939",
+      "t": "Cuando cambiamos la velocidad de una voz en off, sus subtítulos se movieron con el audio en la línea de tiempo. No hemos comprobado el tiempo a oído.\n\n**Acelerar un clip puede dejar un hueco antes del siguiente.** Puede que tengas que arrastrar el clip siguiente de vuelta a su sitio."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",

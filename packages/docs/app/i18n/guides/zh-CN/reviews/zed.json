@@ -173,12 +173,12 @@
       "t": "Cursor 左侧显示智能体列表，中间显示已完成工作的摘要，右侧显示已更改的文件"
     },
     "rev:zed:story:agents.b[3].t[0]": {
-      "h": "817a2b793105",
-      "t": "先别取消任何服务。**智能体在 Zed 中的表现可能与在自己的应用中不同。** 有人曾在 Zed 中使用 Codex，但更喜欢在 Claude 自己的应用中使用它。"
+      "h": "317e50d62564",
+      "t": "**agent 在 Zed 里的表现可能不一样。**有人在 Zed 里用 Codex，却更喜欢 Claude 自己的应用。"
     },
     "rev:zed:story:agents.b[4].t[0]": {
-      "h": "98eac967a745",
-      "t": "我们还没有亲自连接这些智能体，所以请先试试你平时的工作。"
+      "h": "d395d781d3ae",
+      "t": "我们还没有自己接入过这些 agent。"
     },
     "rev:zed:story:agents.credit[0]": {
       "h": "949b2bad4e06",
@@ -217,8 +217,8 @@
       "t": "。"
     },
     "rev:zed:story:changes.heading": {
-      "h": "2a222a935d60",
-      "t": "Zed 适合审查更改吗？"
+      "h": "86fff1f19199",
+      "t": "跨多个文件查看改动有多容易？"
     },
     "rev:zed:story:changes.b[0].t[0]": {
       "h": "8763bd1442ca",
@@ -237,8 +237,8 @@
       "t": "智能体改动很多文件时，只看那一个页面可能会让人疲惫。一位开发者觉得这样很费劲，另一位喜欢 Zed 的开发者仍更喜欢用 VS Code 检查 AI 的改动。"
     },
     "rev:zed:story:changes.b[3].t[0]": {
-      "h": "55180eaca210",
-      "t": "**如果你大部分时间都在做这类工作，切换前请在两款应用中各试一次大型改动。**"
+      "h": "5d46661e18a4",
+      "t": "**Zed 把整个审阅放在一起。**VS Code 则让你一次专注于一个文件。"
     },
     "rev:zed:story:changes.credit[0]": {
       "h": "949b2bad4e06",
@@ -305,8 +305,8 @@
       "t": "CC BY 3.0 US"
     },
     "rev:zed:story:conflicts.heading": {
-      "h": "5822980c6c8b",
-      "t": "Zed 能处理合并冲突吗？"
+      "h": "4c43a47351c2",
+      "t": "我能把冲突行的两个版本合在一起吗？"
     },
     "rev:zed:story:conflicts.b[0].t[0]": {
       "h": "4dd1d2cc0641",

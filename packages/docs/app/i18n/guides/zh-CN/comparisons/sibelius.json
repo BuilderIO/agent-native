@@ -329,8 +329,8 @@
       "t": "付费版 Ultimate。Sibelius 是 Avid 的商标，Avid 与本指南没有关联。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "ad6a59f307b5",
-      "t": "**MuseScore Studio 在编辑时始终跟得上你的手。** 打开和移调一首长乐谱都感觉几乎是瞬间完成。\n\nLilyPond 每次修改后都会重新计算每一页，所以在长乐谱上检查每次修改都要等一个明显的停顿。较短的作品感觉可能会更快，不过我们没有计时，Sibelius 也没有计时。"
+      "h": "d5e2dc977e14",
+      "t": "MuseScore Studio 在 Linux 上用 0.33 秒转调了 240 小节, 而 Frescobaldi 用了 13.47 秒。我们在 Mac 上用一份长得多的乐谱单独测试了 Sibelius First。"
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -465,8 +465,8 @@
       "t": "**他们怀念更顺手的输音方式。**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "ad6a59f307b5",
-      "t": "**MuseScore Studio 在编辑时始终跟得上你的手。** 打开和移调一首长乐谱都感觉几乎是瞬间完成。\n\nLilyPond 每次修改后都会重新计算每一页，所以在长乐谱上检查每次修改都要等一个明显的停顿。较短的作品感觉可能会更快，不过我们没有计时，Sibelius 也没有计时。"
+      "h": "d5e2dc977e14",
+      "t": "MuseScore Studio 在 Linux 上用 0.33 秒转调了 240 小节, 而 Frescobaldi 用了 13.47 秒。我们在 Mac 上用一份长得多的乐谱单独测试了 Sibelius First。"
     },
     "cmp:sibelius:trial.method": {
       "h": "ea528d36eca6",
@@ -588,14 +588,6 @@
       "h": "1a721b262acd",
       "t": "Sibelius：连音线指南"
     },
-    "gr:alternatives/sibelius:Sibelius:Performance.s": {
-      "h": "b0114d0f7eee",
-      "t": "我们的试用环境无法激活 Sibelius，因此没能为它计时。"
-    },
-    "gr:alternatives/sibelius:Sibelius:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "cmp:sibelius:gridIntro": {
       "h": "1a41b1d10985",
       "t": "**三款应用都支持核心记谱功能、关联分谱和 PDF 导出**，不过 Sibelius 只在付费版本中提供 PDF、音频、MIDI 和 MusicXML 导出。\n\nMuseScore Studio 和 LilyPond 的免费版本都没有八行谱表限制，但两者都无法直接打开 Sibelius 原生文件。"
@@ -633,8 +625,28 @@
       "t": "Hacker News, 2022"
     },
     "alt:sibelius:app:musescore.rev.clip.alt": {
-      "h": "4b482646aba2",
-      "t": "MuseScore Studio 中一首名为 Harbor Prelude Study 的钢琴乐谱。在播放时，蓝线穿过前几个小节，然后播放回到开头。"
+      "h": "f5674e63a97a",
+      "t": "MuseScore Studio 中的 G 大调四乐章弦乐四重奏谱面。蓝色播放头扫过小节，然后回到开头。"
+    },
+    "cmp:sibelius:trial.gn[Sibelius First]": {
+      "h": "864defdae758",
+      "t": "我们在 Mac 上测试了免费的 Sibelius First。MuseScore Studio 保留它在单独的 Linux 测试中的评级。"
+    },
+    "cmp:sibelius:add[0].scope": {
+      "h": "2d40577dd474",
+      "t": "2026 年 12 月 27 日 · Mac"
+    },
+    "cmp:sibelius:add[0].metric": {
+      "h": "7782b1eb3386",
+      "t": "在 Mac 上编辑一份 1,920 小节的乐谱"
+    },
+    "cmp:sibelius:add[0].summary": {
+      "h": "61b748941340",
+      "t": "MuseScore Studio 打开这份乐谱用了 1.94 秒, Sibelius First 用了 10.01 秒。Sibelius First 转调它用了 2.52 秒, MuseScore Studio 用了 25.92 秒。在这次测试中, Sibelius First 得了 C 级, MuseScore Studio 得了 D 级。"
+    },
+    "cmp:sibelius:add[0].method": {
+      "h": "21a437174394",
+      "t": "我们在同一台 M4 Mac 上测试了免费的 Sibelius First 26.11 和 MuseScore Studio 4.7.8, 并轮换谁先进行。我们把每项任务计时到最后一个可见变化, 并检查了完成后的乐谱。我们的四谱表 MusicXML 乐谱有 1,920 小节和 61,440 个音符, 比大多数乐谱长得多。短作品的差距通常会更小。我们没有测试 Sibelius 的完整版。在实际操作中, MuseScore 用 2.2 秒粘贴了音符。Sibelius First 在我们停止时已经运行了 5.5 分钟, 仍未完成。我们用给每个音符添加断音来代替粘贴。粘贴不计入任何一方的评级, 这对 Sibelius First 有利。"
     }
   }
 }

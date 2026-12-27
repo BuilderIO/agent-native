@@ -249,8 +249,8 @@
       "t": "Kann ich alle Kopien eines Symbols auf einmal ändern?"
     },
     "rev:librecad:story:repeated-symbols.body": {
-      "h": "57bd3bc49b20",
-      "t": "**Ändern Sie ein Symbol einmal, und jede Kopie wird aktualisiert**, sofern die Kopien denselben Block verwenden.\n\nJedes Einfügen über den Library Browser erstellt einen unabhängigen Block. Platzieren Sie weitere Kopien über die Block List, damit sie verknüpft bleiben."
+      "h": "dff4548e7b5d",
+      "t": "**Nur Kopien, die einen Block teilen, aktualisieren sich gemeinsam.**\n\nJedes Einfügen aus dem Library Browser erstellt einen unabhängigen Block. Platziere nachfolgende Kopien aus der Block List, um sie verknüpft zu halten."
     },
     "rev:librecad:story:repeated-symbols.img[0].alt": {
       "h": "c798c622822f",
@@ -281,8 +281,8 @@
       "t": "Kann ich einen Grundriss maßstabsgetreu exportieren?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "87a44735e33c",
-      "t": "**Ja, für ein einzelnes Blatt.** Mit den richtigen Zeichnungseinheiten entsprach unsere 1:50-PDF der erwarteten Länge auf den nächsten Millimeter genau.\n\nEine Verwechslung zwischen Metern und Millimetern kann in der Vorschau trotzdem überzeugend aussehen. Wir haben nur die PDF gemessen, keinen Papierausdruck."
+      "h": "370e67b88d57",
+      "t": "Für ein einzelnes Blatt ist das möglich. Mit den richtigen Zeichnungseinheiten **entsprach unsere 1:50-PDF der erwarteten Länge bis auf den nächsten Millimeter.**\n\nEine Verwechslung von Metern und Millimetern kann in der Vorschau immer noch überzeugend aussehen. Wir haben nur die PDF gemessen, nicht einen Ausdruck auf Papier."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",

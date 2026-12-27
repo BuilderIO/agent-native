@@ -62,7 +62,11 @@ export const vikunja: AppGuide = {
         {
           app: "Todoist account (direct import)",
           cells: [
-            { status: "unknown", text: "Not connected here" },
+            {
+              status: "verified",
+              text: "Listed in its import guide",
+              source: "https://vikunja.io/help/import-and-export/",
+            },
             "Todoist is listed among Vikunja’s import options in its guide. No Todoist account was connected here.",
           ],
         },
@@ -91,15 +95,15 @@ export const vikunja: AppGuide = {
     {
       kind: "images",
       id: "sharing-in-vikunja",
-      heading: "Can I share a project in Vikunja?",
-      body: "**Yes, but Todoist’s free sharing may already be enough.** Todoist lets up to five people into each of five personal projects, with five team projects on top.\n\nVikunja makes sense when you outgrow that, or want the tasks on your own server, where sharing is free for any number of people.\n\nYou can share with a person, with a team, or by a link that works without an account. Each share can be set to read-only or editable, and you can delete a user or link share directly from the panel to end access.\n\n**Paid hosting splits sharing by plan.** The €4 plan shares only by link, while sharing between accounts starts at €10 a month for up to five people.",
+      heading: "Can I share a project without making everyone sign up?",
+      body: "**Anyone with a share link can open the project without an account.** You decide whether they can edit tasks or just read them.\n\nTodoist lets up to five people into each of five free personal projects, with five team projects on top. If you run Vikunja on your own server, you can share with any number of people for free.\n\nYou can also give a person or team read or edit access. To stop sharing with a user or disable a link, remove it in the sharing panel.\n\nOn Vikunja’s paid hosting, the €4 plan shares only by link. Sharing between accounts starts at €10 a month for up to five people.",
       images: [
         {
           label: "Vikunja",
-          src: "/store-preview/guides/vikunja/sharing-result-vikunja.webp",
+          src: "/store-preview/guides/vikunja/sharing-result-vikunja.webp?v=354ed7333c",
           alt: "Vikunja’s Share this project panel for a fictional Neighborhood Tool Library project, shared read-only with user sam and with an active read-only share link set to List view, each with a delete button",
-          width: 1280,
-          height: 800,
+          width: 640,
+          height: 624,
         },
       ],
       credit: [
@@ -122,7 +126,7 @@ export const vikunja: AppGuide = {
       kind: "images",
       id: "timeline-in-vikunja",
       heading: "Can Vikunja show my tasks on a timeline?",
-      body: "**Yes, and you don’t have to pay for it.** Every project can be a list, a board, a table or a timeline, and you switch with one click.\n\nOn the timeline, called Gantt in Vikunja, each task is a bar from its start to its end. You can drag a bar to change its dates.\n\nIf you think in weeks and months, note that there’s no calendar inside Vikunja. Todoist has one, but only on its paid plans.",
+      body: "**Every project includes a free timeline.** One click switches between the timeline, list, board and table.\n\nOn the timeline, called Gantt in Vikunja, each task is a bar from its start to its end. You can drag a bar to change its dates.\n\nIf you think in weeks and months, note that there’s no calendar inside Vikunja. Todoist has one, but only on its paid plans.",
       images: [
         {
           label: "Vikunja, an exhibition on a timeline",

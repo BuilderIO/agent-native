@@ -165,24 +165,24 @@
       "t": "예상되는 사항"
     },
     "rev:brave:compat.table.row[0].c[0]": {
-      "h": "8c53bee43430",
-      "t": "가져오기가 문서에 안내됨"
+      "h": "d32779564a3f",
+      "t": "Brave 코드가 가져옴"
     },
     "rev:brave:compat.table.row[0].c[1]": {
       "h": "9dd9086ef9c6",
       "t": "**Brave는 Chrome 북마크를 가져올 수 있다고 안내합니다.** 실제로 가져오기는 테스트하지 않았습니다."
     },
     "rev:brave:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "문서에 안내됨, 테스트하지 않음"
+      "h": "4e27a1114fe0",
+      "t": "웹 스토어 확장 프로그램만"
     },
     "rev:brave:compat.table.row[1].c[1]": {
       "h": "360acbc2d208",
       "t": "Brave에 따르면 Chrome 웹 스토어에서 확장 프로그램을 설치할 수 있습니다. uBlock Origin 자체 사본도 제공합니다."
     },
     "rev:brave:compat.table.row[2].c[0]": {
-      "h": "ff52fa105c22",
-      "t": "Chrome에서 내보내기"
+      "h": "ce2731d5b486",
+      "t": "파일로만, 직접 가져오기 불가"
     },
     "rev:brave:compat.table.row[2].c[1]": {
       "h": "a38a0a81d4cf",
@@ -197,28 +197,28 @@
       "t": "Brave는 Google 대신 자체 비공개 동기화 코드를 사용합니다. 탭과 비밀번호를 공유하려면 휴대폰에도 Brave를 설치하세요."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.heading": {
-      "h": "e0ad109b6952",
-      "t": "Chrome의 모든 항목을 가져올 수 있나요?"
+      "h": "2598e25371a5",
+      "t": "Chrome에서 무엇을 가져올 수 있나요?"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "787fbc608b80",
-      "t": "**북마크와 확장 프로그램을 옮길 수 있습니다.** Brave는 Chrome 북마크를 가져올 수 있고 Chrome 웹 스토어에서 확장 프로그램을 설치할 수 있다고 안내합니다."
+      "h": "d149657d8875",
+      "t": "**Brave는 Chrome 북마크를 가져올 수 있다고 안내합니다.** Chrome 웹 스토어에서 확장 프로그램을 설치할 수 있습니다."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
       "h": "749371180074",
       "t": "**Google 계정으로 두 브라우저를 동기화할 수는 없습니다.** 휴대전화와 탭 및 비밀번호를 공유하려면 휴대전화에도 Brave를 설치하고 비공개 동기화 코드로 기기를 연결하세요."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
-      "h": "68785a721717",
-      "t": "사용해 보는 동안 Chrome을 계속 사용하셔도 됩니다. 매일 쓰는 사이트 몇 곳부터 확인해 보고, 로그인할 수 있는지와 비밀번호 관리자가 작동하는지 살펴보세요."
+      "h": "d1510f73f375",
+      "t": "전환하는 동안 Chrome을 Brave와 함께 설치된 상태로 둘 수 있습니다."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.heading": {
       "h": "f7aab2348dd4",
       "t": "설정 없이 광고를 차단할 수 있나요?"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "40fbd7dfebe8",
-      "t": "**추가로 설치할 것은 없습니다.** Brave에 따르면 Shields는 기본적으로 제3자 광고와 추적기를 차단합니다. 주소 표시줄의 사자 아이콘을 클릭하면 현재 페이지에서 차단한 항목을 확인할 수 있습니다."
+      "h": "bbb4a5d0b4ef",
+      "t": "**추가로 설치할 것은 없습니다.** Brave는 Shields가 기본적으로 제3자 광고와 추적기를 차단한다고 안내합니다. 저희의 샘플 페이지 두 개에서는 주소창의 사자가 Harbor Ferries에서 차단된 항목 5개를, Larkhollow Journal에서는 차단된 항목이 없음을 표시했습니다."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
       "h": "18a990319449",

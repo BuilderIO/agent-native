@@ -365,8 +365,8 @@
       "t": "**Keine der Alternativen importiert ein ganzes Miro-Board.** Nur Mermaid-Flussdiagramme (.mmd) kommen als bearbeitbare Diagramme mit."
     },
     "alt:miro:compat.table.caption": {
-      "h": "e180eaf4bf65",
-      "t": "Beide Noten decken das Öffnen derselben 10 veröffentlichten Flussdiagramme im .mmd-Format ab, das Miro für Mermaid-Diagramme exportiert. Wir haben sie nicht aus Miro exportiert oder die Rückreise getestet."
+      "h": "4addfa55ad75",
+      "t": "Wir haben in beiden Apps dieselben 10 veröffentlichten Mermaid-Flussdiagramme geöffnet. Sie nutzen das .mmd-Format, das Miro exportiert. Wir haben sie nicht aus Miro exportiert und keinen Rückweg getestet."
     },
     "alt:miro:compat.table.col[0]": {
       "h": "f1a1dbe53946",

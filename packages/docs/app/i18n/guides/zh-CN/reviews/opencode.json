@@ -173,8 +173,8 @@
       "t": "预期情况"
     },
     "rev:opencode:compat.table.row[0].c[0]": {
-      "h": "3f083d0a0463",
-      "t": "有文档说明，未经测试"
+      "h": "39187566135a",
+      "t": "没有 AGENTS.md 时读取"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
       "h": "62c8889c6c84",
@@ -261,12 +261,12 @@
       "t": "。"
     },
     "rev:opencode:story:several.heading": {
-      "h": "317c808f777a",
-      "t": "OpenCode 能同时处理多个任务吗？"
+      "h": "7e0cbf4bb8f3",
+      "t": "我怎么同时跟踪多个编程任务？"
     },
     "rev:opencode:story:several.b[0].t[0]": {
-      "h": "0595da1aadf0",
-      "t": "**可以，但 Claude Code 也能做到，所以这不是切换的理由。**OpenCode 桌面应用会在侧边列出任务，也可以为每个任务打开一个标签页。Claude Code 的终端视图会按是否需要回复对任务分组，这样多个任务同时完成时更容易查看。"
+      "h": "38cb61c5167c",
+      "t": "**OpenCode 桌面应用给每个任务一个侧边栏条目或独立标签页。**Claude Code 的终端视图按哪些任务需要回答来分组，多个任务同时完成时这很有用。"
     },
     "rev:opencode:story:several.b[1].img[0].alt": {
       "h": "a2009b18eb84",
@@ -333,8 +333,8 @@
       "t": "保留更改前可以先检查吗？"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "f97fa2e6d93a",
-      "t": "**是的，两款桌面应用在这方面很相似。**两家开发者都表示，他们的应用会在聊天旁显示已更改的文件，允许你对某一行发表评论，让智能体进行修复，并内置浏览器。"
+      "h": "dcaf3955fd25",
+      "t": "**你可以正好在想让 agent 修的那一行上发表评论。**两家都说自家桌面应用会在聊天旁显示改过的文件，并内置浏览器。"
     },
     "rev:opencode:story:review.b[1].t[0]": {
       "h": "29c7e58ef013",

@@ -261,12 +261,12 @@
       "t": "OpenPencil con la portada del álbum seleccionada junto a las pantallas de biblioteca y ajustes del reproductor de música Lumen"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "Una tarjeta inventada de ferry de fin de semana en OpenPencil. Seleccionar la insignia naranja de Embarque y pulsar el más junto a Relleno añade un relleno gris que cubre el naranja. Deshacer en el menú Editar devuelve el naranja."
+      "h": "48e74ea314de",
+      "t": "La tarjeta Summit Pass en OpenPencil. El relleno coral de la insignia EARLY ACCESS se arrastra en el selector de color hasta el azul royal #4AB7FF y luego se deshace de vuelta al coral."
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "621c5cce1b39",
-      "t": "Una tarjeta inventada de ferri de fin de semana en OpenPencil. La insignia naranja Boarding y su etiqueta se arrastran a la derecha más allá del botón Book seats, y luego de vuelta a su lugar inicial."
+      "h": "212912dea7d4",
+      "t": "La tarjeta Summit Pass en OpenPencil. La insignia coral EARLY ACCESS se arrastra hacia la derecha y luego de vuelta a su posición inicial."
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -793,8 +793,8 @@
       "t": "Espaciado de diseño automático ajustado en una maqueta inventada de una tarjeta de ferry en FigCraft."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "Una tarjeta inventada de ferry de fin de semana en OpenPencil. Seleccionar la insignia naranja de Embarque y pulsar el más junto a Relleno añade un relleno gris que cubre el naranja. Deshacer en el menú Editar devuelve el naranja."
+      "h": "48e74ea314de",
+      "t": "La tarjeta Summit Pass en OpenPencil. El relleno coral de la insignia EARLY ACCESS se arrastra en el selector de color hasta el azul royal #4AB7FF y luego se deshace de vuelta al coral."
     },
     "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
@@ -805,8 +805,8 @@
       "t": "Designers Italia"
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "Una tarjeta inventada de ferri de fin de semana en OpenPencil. La insignia naranja Boarding y su etiqueta se arrastran a la derecha más allá del botón Book seats, y luego de vuelta a su lugar inicial."
+      "h": "212912dea7d4",
+      "t": "La tarjeta Summit Pass en OpenPencil. La insignia coral EARLY ACCESS se arrastra hacia la derecha y luego de vuelta a su posición inicial."
     },
     "alt:figma:app:openpencil.slides[4].alt": {
       "h": "6072f982b94c",

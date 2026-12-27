@@ -245,12 +245,12 @@
       "t": "Le rapport d’un relecteur sur des commentaires couvrant le texte"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "Puis-je me fier aux numéros de page ?"
+      "h": "ec85b025df44",
+      "t": "Un tableau restera-t-il sur la même page que dans Word ?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**Cherchez un tableau par son titre si un collègue vous indique une page.** Même si le nombre de pages est identique, un tableau peut passer à la page suivante."
+      "h": "4fed5c9ee31d",
+      "t": "**Un tableau peut passer à la page suivante même lorsque le nombre de pages correspond.** Si un collègue vous indique une page dans Word, le titre du tableau est un meilleur repère."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
@@ -265,8 +265,8 @@
       "t": "Vous pouvez fusionner des cellules, trier des lignes et répéter les titres. Les utilisateurs ont signalé **des largeurs de colonnes qui bougent et des difficultés à changer les styles de tableau**.\n\nUne photo large peut se trouver au-dessus de deux colonnes de texte. WordCraft indique l’habillage du texte autour des images, mais il ne peut qu’afficher un graphique Word, pas le modifier."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "d429b1d7cb0b",
-      "t": "Un tableau de dates de voyage dans WordCraft, avec les outils de tableau ouverts au-dessus."
+      "h": "2fe90dec664f",
+      "t": "Élargissement de la colonne de destination dans un itinéraire ferroviaire dans WordCraft"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
       "h": "3d804dca5c21",

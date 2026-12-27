@@ -157,12 +157,12 @@
       "t": "**請重新連結帳戶並再次設定排程**；Agent-Native 版本會關閉排程和聊天應用程式。"
     },
     "rev:openclaw:story:research.heading": {
-      "h": "6ff2876045f4",
-      "t": "OpenClaw 能幫您研究資料嗎？"
+      "h": "587f38c777dc",
+      "t": "OpenClaw 能比對旅遊成本並追蹤票價嗎？"
     },
     "rev:openclaw:story:research.b[0].t[0]": {
-      "h": "7e50f3d6be22",
-      "t": "**它可以收集資料，但 Manus 更擅長呈現資料。**OpenClaw 文件中的一個範例會比較前往兩座城市的費用，接著追蹤票價。"
+      "h": "fe42f41bdb92",
+      "t": "**OpenClaw 在比對兩趟旅程之後，還能持續追蹤票價。**它的文件展示了 Victoria 和 Vancouver 的費用比對，隨後在價格下跌時發出警示。"
     },
     "rev:openclaw:story:research.b[1].t[0]": {
       "h": "56a8fd8ab9f3",
@@ -293,8 +293,8 @@
       "t": "。"
     },
     "rev:openclaw:story:skills.heading": {
-      "h": "1c3e36c16894",
-      "t": "可以教 OpenClaw 新東西嗎？"
+      "h": "76910e9367d4",
+      "t": "我能在 OpenClaw 中重複使用 Manus 技能嗎？"
     },
     "rev:openclaw:story:skills.b[0].t[0]": {
       "h": "3963bc248715",

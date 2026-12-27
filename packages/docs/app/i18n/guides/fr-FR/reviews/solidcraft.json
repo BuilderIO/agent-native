@@ -193,20 +193,20 @@
       "t": "**Les assemblages STEP importés démarrent verrouillés ensemble.** Ils arrivent sans esquisses ni contraintes, donc utilisez Unlock Contents et ajoutez des liaisons là où les pièces doivent glisser ou tourner."
     },
     "rev:solidcraft:story:inspect-a-section.heading": {
-      "h": "ea11a31f849f",
-      "t": "Puis-je voir l’intérieur d’une pièce avant de l’imprimer ?"
+      "h": "0b2edb30ff4f",
+      "t": "Comment savoir si un trou traverse la pièce de part en part ?"
     },
     "rev:solidcraft:story:inspect-a-section.b[0].t[0]": {
-      "h": "6f1abf922503",
-      "t": "**Oui, une vue en coupe vous permet d’examiner une tranche de la pièce.** Les hachures sur cette plaque de roulement montrent où la coupe traverse la matière pleine."
+      "h": "dc3052de5789",
+      "t": "**Une vue en coupe tranche la pièce.** Sur cette plaque de palier, les rayures indiquent la matière pleine. Un trou qui ne va pas jusqu’au bout laisse une bande de matière au fond."
     },
     "rev:solidcraft:story:inspect-a-section.b[1].img[0].alt": {
       "h": "8606555ed4a1",
       "t": "Une coupe d’une plaque de roulement dans SolidCraft, avec des lignes diagonales sur les faces coupées"
     },
     "rev:solidcraft:story:inspect-a-section.b[2].t[0]": {
-      "h": "66b9ce273cf1",
-      "t": "Utilisez la coupe pour vérifier la profondeur d’un trou. Pour savoir si un boulon convient, vérifiez aussi le diamètre."
+      "h": "48fa75266948",
+      "t": "La profondeur n’est que la moitié de la question pour un boulon. Son diamètre doit aussi correspondre au trou."
     },
     "rev:solidcraft:story:build-with-ai.heading": {
       "h": "a11990b422ad",

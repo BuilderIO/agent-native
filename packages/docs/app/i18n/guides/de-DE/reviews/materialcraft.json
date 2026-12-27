@@ -209,16 +209,16 @@
       "t": "Grüne Kacheln mit glasierter Oberfläche auf einer abgerundeten Fläche"
     },
     "rev:materialcraft:story:check-the-finish.heading": {
-      "h": "799569e01c2a",
-      "t": "Wie sieht die Oberfläche an einer Ecke aus?"
+      "h": "1eb999edae62",
+      "t": "Kann ich sehen, wie glänzend ein Material auf einem 3D-Objekt aussieht?"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3bacc7aaf39d",
-      "t": "**Die 3D-Vorschau macht es leicht, den Glanz entlang einer Kante zu beurteilen.** Während sich der Würfel dreht, wandern Highlights über die Ecken und zeigen, wie glänzend die Oberfläche ist."
+      "h": "c9477262ba6d",
+      "t": "**Drehe den Würfel, um zu sehen, wo er das Licht fängt.** Die Glanzlichter wandern über seine Ecken und machen den Glanz leichter zu beurteilen als in der flachen Ansicht."
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
-      "h": "c22e2bbeeb19",
-      "t": "Die flache Ansicht erleichtert es, Wiederholungen beim Kacheln zu erkennen, während die 3D-Vorschau ihr eigenes Licht verwendet statt des Lichts deiner finalen Szene."
+      "h": "07a7b0786156",
+      "t": "Die flache Ansicht ist besser, um zu erkennen, wo sich das Muster wiederholt. Die 3D-Vorschau hat ihre eigene Beleuchtung, sodass die Oberfläche in deiner Szene anders aussehen kann."
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",
@@ -431,6 +431,10 @@
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",
       "t": "Steinmauer auf einem Zylinder und in einer flachen Vorschau neben dem Graphen, mit Stones across auf 11, Surface grain auf 0.55 und Gap width auf 2.50"
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "6362c5e6a3e8",
+      "t": "Der Beispielgraph Atomic und die 3D-Vorschau des Rounded cube in MaterialCraft. Das Einstellen von Base Color auf Kupfer und das Anheben von Metalness auf 1 verwandelt den weißen Würfel in glänzendes metallisches Kupfer mit gepunktetem Relief, die 3D-Ansicht neigt sich, um Glanzlichter an den Kanten einzufangen, und danach kehren die Einstellungen zur weißen Oberfläche zurück."
     }
   }
 }

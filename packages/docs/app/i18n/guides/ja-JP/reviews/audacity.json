@@ -153,8 +153,8 @@
       "t": "予想されること"
     },
     "rev:audacity:compat.table.row[0].c[0]": {
-      "h": "795a3c694927",
-      "t": "トラックを音声として書き出す"
+      "h": "1229dbd0e5c8",
+      "t": "セッションの読み込みは記載なし"
     },
     "rev:audacity:compat.table.row[0].c[1]": {
       "h": "c1a19f335808",
@@ -190,7 +190,7 @@
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
       "h": "7394e107a6a3",
-      "t": "Audacity のノイズ除去ウィンドウ。ノイズを取り込むボタンと、除去量を調整するスライダーがあります"
+      "t": "Audacity の Noise reduction ウィンドウ。ノイズを学習するためのボタンと、除去量を調整するスライダーがあります"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -213,20 +213,20 @@
       "t": "Audacityで声と音楽をミックスできますか？"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "fcea55285095",
-      "t": "**はい、音声用に 1 トラック、音楽の各部分にそれぞれ 1 トラックがあれば可能です。**「How does Audacity feel next to Adobe Audition?」の下の画像のエピソードでは、ナレーター、テーマ、背景、クロージングミュージックにそれぞれ色があります。"
+      "h": "4fb50cf8d305",
+      "t": "私たちのポッドキャストには色分けされたトラックが4つあります。ナレーター、オープニングテーマ、背景音楽、エンディング音楽はそれぞれ別々の音量コントロールを持っています。"
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
       "h": "0cd1f8e9545e",
       "t": "**クリップ上で、声の下に流れる音楽の音量を下げられます**。話し声が止まったら、音量を戻せます。"
     },
     "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "c28cbebe6481",
-      "t": "**ミキサーウィンドウはありません**。そのため、音量とエフェクトはトラックごとに設定します。インタビューには問題ありません。20 トラックの番組では Audition の方が管理しやすいです。"
+      "h": "a0836f6477b9",
+      "t": "ミキサーウィンドウはないため、音量とエフェクトは1トラックずつ設定します。インタビューなら問題ありません。20 トラックある番組では、Audition の方が管理しやすくなります。"
     },
     "rev:audacity:story:beep.heading": {
-      "h": "a9b88a627273",
-      "t": "周りの言葉を切らずにビープ音だけ取り除けますか？"
+      "h": "006c1ef7bb7c",
+      "t": "スピーチと重なったピー音を取り除けますか？"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
       "h": "09823281cf50",
@@ -460,29 +460,13 @@
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
-    "rev:audacity:slides[1].alt": {
-      "h": "a83f4a770119",
-      "t": "合成ベンチオーディオとノイズのみのプロファイル選択で Audacity 4.0.2 実行中の Noise Reduction。"
-    },
-    "rev:audacity:slides[1].caption": {
-      "h": "85bbe9e64092",
-      "t": "合成ベンチオーディオ。ポーズをトリミングし、実際の時間より速く再生しています。"
-    },
-    "rev:audacity:slides[1].clip.alt": {
-      "h": "a83f4a770119",
-      "t": "合成ベンチオーディオとノイズのみのプロファイル選択で Audacity 4.0.2 実行中の Noise Reduction。"
-    },
-    "rev:audacity:slides[1].clip.caption": {
-      "h": "85bbe9e64092",
-      "t": "合成ベンチオーディオ。ポーズをトリミングし、実際の時間より速く再生しています。"
-    },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",
       "t": "Audacity で単語をピー音で消せますか?"
     },
     "rev:audacity:story:bleep-word.b[0].t[0]": {
-      "h": "868e38403740",
-      "t": "**はい。単語を選択して Generate > Tone を選んでください。**トーンは選択した部分をちょうど埋めるため、文の残りは元の場所に残ります。"
+      "h": "451a5079b4af",
+      "t": "単語を選択して Generate > Tone を選びます。**ピー音が単語を置き換えますが、文の残りの部分はずれません。**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
       "h": "c85c0c86a36e",

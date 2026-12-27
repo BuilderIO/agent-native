@@ -121,8 +121,8 @@
       "t": "Qué puede esperar"
     },
     "rev:vikunja:compat.table.row[0].c[0]": {
-      "h": "b7c8508f860a",
-      "t": "No conectado en esta prueba"
+      "h": "80259beac1fb",
+      "t": "Figura en su guía de importación"
     },
     "rev:vikunja:compat.table.row[0].c[1]": {
       "h": "53ba0515e2c3",
@@ -137,12 +137,12 @@
       "t": "Establece tú mismo las columnas de título y fecha de vencimiento (en nuestro CSV de dos filas, dejar la prioridad sin asignar trajo ambos nombres y la fecha simple, mientras que una etiqueta como @Rooms se quedó en el título). **Las fechas repetidas como “todos los viernes” pueden llegar sin fecha, sin repetición y sin aviso**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
-      "h": "9a3f2bf6abb9",
-      "t": "¿Puedo compartir un proyecto en Vikunja?"
+      "h": "8ca830222fe8",
+      "t": "¿Puedo compartir un proyecto sin obligar a cada persona a registrarse?"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "08bd07536b8e",
-      "t": "**Sí, pero compartir gratis con Todoist puede ser suficiente.** Todoist permite hasta cinco personas en cada uno de sus cinco proyectos personales, además de cinco proyectos de equipo.\n\nVikunja tiene sentido cuando superas ese límite o cuando quieres las tareas en tu propio servidor, donde compartir es gratis para cualquier número de personas.\n\nPuedes compartir con una persona, con un equipo o mediante un enlace que funciona sin cuenta. Cada elemento compartido se puede configurar como de solo lectura o editable, y puedes eliminar un usuario o un enlace compartido directamente desde el panel para revocar el acceso.\n\n**El alojamiento de pago divide el uso compartido por plan.** El plan de 4 € solo permite compartir mediante enlace, mientras que compartir entre cuentas empieza en 10 € al mes para hasta cinco personas."
+      "h": "69fa354c4157",
+      "t": "**Cualquiera con un enlace para compartir puede abrir el proyecto sin una cuenta.** Tú decides si puede editar tareas o solo leerlas.\n\nTodoist deja entrar hasta cinco personas en cada uno de cinco proyectos personales gratuitos, con cinco proyectos de equipo además. Si ejecutas Vikunja en tu propio servidor, puedes compartirlo gratis con cualquier número de personas.\n\nTambién puedes dar a una persona o equipo acceso de lectura o edición. Para dejar de compartir con un usuario o desactivar un enlace, elimínalo en el panel para compartir.\n\nEn el alojamiento de pago de Vikunja, el plan de 4 € solo comparte mediante enlace. Compartir entre cuentas empieza en 10 € al mes para hasta cinco personas."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
       "h": "f2a338d041e6",
@@ -161,8 +161,8 @@
       "t": "¿Puede Vikunja mostrar mis tareas en un cronograma?"
     },
     "rev:vikunja:story:timeline-in-vikunja.body": {
-      "h": "9ad3594401b8",
-      "t": "**Sí, y no tiene que pagar por ello.** Cada proyecto puede mostrarse como lista, tablero, tabla o cronograma, y puede cambiar de vista con un clic.\n\nEn el cronograma, llamado Gantt en Vikunja, cada tarea aparece como una barra desde el inicio hasta el final. Puede arrastrarla para cambiar las fechas.\n\nSi se organiza por semanas y meses, tenga en cuenta que Vikunja no incluye calendario. Todoist sí tiene uno, pero solo en sus planes de pago."
+      "h": "e83cf22dfe71",
+      "t": "**Cada proyecto incluye una línea de tiempo gratuita.** Un clic cambia entre línea de tiempo, lista, tablero y tabla.\n\nEn la línea de tiempo, llamada Gantt en Vikunja, cada tarea es una barra desde su inicio hasta su fin. Puedes arrastrar una barra para cambiar sus fechas.\n\nSi piensas en semanas y meses, ten en cuenta que no hay calendario dentro de Vikunja. Todoist tiene uno, pero solo en sus planes de pago."
     },
     "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
       "h": "09a74b7623ae",

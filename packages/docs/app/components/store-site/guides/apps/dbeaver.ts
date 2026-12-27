@@ -81,7 +81,12 @@ export const dbeaver: AppGuide = {
         {
           app: "TablePlus connections",
           cells: [
-            { status: "unknown", text: "Not on the import list" },
+            {
+              status: "missing",
+              text: "Not on the import list",
+              source:
+                "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
+            },
             "Plan to set up those connections again in DBeaver.",
           ],
         },
@@ -121,8 +126,8 @@ export const dbeaver: AppGuide = {
   original: "datagrip",
   studies: {
     "everyday-query": {
-      heading: "Can DBeaver handle everyday queries?",
-      body: "**You can read the results without leaving the SQL editor.** DBeaver can suggest table and column names as you type.\n\n**Filter large results before loading them.** When we raised the row limit, DBeaver paused on both PostgreSQL and SQLite before recovering on its own.",
+      heading: "How does DBeaver handle large query results?",
+      body: "**You can read the results without leaving the SQL editor.** DBeaver can suggest table and column names as you type.\n\n**Larger results made the editor pause.** When we raised the row limit, DBeaver stalled on both PostgreSQL and SQLite, then recovered on its own. Filtering the query first reduces how much it has to load.",
       images: [
         {
           label: "DBeaver",

@@ -78,14 +78,22 @@ export const mailcraft: AppGuide = {
         {
           app: ".pst file (desktop app)",
           cells: [
-            { status: "unknown", text: "Import described by its makers" },
+            {
+              status: "verified",
+              text: "Per its makers",
+              source: "https://github.com/storytold/mailcraft#readme",
+            },
             "MailCraft says the desktop app imports mail, contacts, calendar entries and tasks from an Outlook .pst file and keeps them on your computer. Notes and journal entries are kept with no screen to read them yet, and MailCraft can’t save a .pst back out.",
           ],
         },
         {
           app: "Microsoft 365 work account (desktop app)",
           cells: [
-            { status: "unknown", text: "Described by its makers" },
+            {
+              status: "verified",
+              text: "Per its makers",
+              source: "https://github.com/storytold/mailcraft#readme",
+            },
             "You get mail, a calendar and invitations, with free/busy checks, Teams links and reply tracking. Your employer may need to allow outside apps first.",
           ],
         },
@@ -211,8 +219,8 @@ export const mailcraft: AppGuide = {
     {
       kind: "images",
       id: "daily-triage",
-      heading: "How does everyday triage work compared with Outlook?",
-      body: "**Classic three-pane triage carries over cleanly, with a single-row ribbon when you want more room.** You can pin, flag or color-code messages and combine accounts under All Inboxes.\n\n**Automatic sorting takes more manual setup than Outlook.** Gmail accounts keep Gmail’s Promotions and Social groups, while for other accounts you build rules by right-clicking a sender.",
+      heading: "How much of my Outlook inbox will feel familiar?",
+      body: "MailCraft keeps Outlook’s three-pane layout and offers a single-row ribbon to leave more room for mail. You can pin, flag or color-code messages and combine accounts under All Inboxes.\n\n**Gmail keeps its Promotions and Social groups.** For other accounts, right-click a sender to create your own sorting rules.",
       images: [
         {
           label: "MailCraft",
@@ -227,8 +235,8 @@ export const mailcraft: AppGuide = {
     {
       kind: "images",
       id: "old-mail",
-      heading: "Can I bring old Outlook archives or a browser mailbox across?",
-      body: "**In the desktop app, an Outlook .pst archive imports as a separate local copy.** MailCraft can’t open .ost files or save a new .pst, and we haven’t tested the import, so keep the original archive.\n\n**On a Mac, upgrading from the browser edition leaves your browser mailbox and its mods intact.** Save open drafts and quit the Mac edition, then choose **Bring my mail** to copy up to 32 MB per mailbox.",
+      heading: "Can I open an old Outlook archive in MailCraft?",
+      body: "**You need the desktop app to import an Outlook .pst archive.** The browser edition stopped us before we could even choose a file.\n\nMailCraft says the desktop app makes a separate local copy. It can’t open .ost files or save a new .pst. We haven’t tested the desktop import.",
       images: [
         {
           label: "MailCraft",
@@ -238,21 +246,20 @@ export const mailcraft: AppGuide = {
           height: 1800,
         },
       ],
-      credit: ["Use the desktop app to import your own."],
     },
     {
       kind: "story",
       id: "meetings",
-      heading: "Can I run my meetings from it?",
+      heading: "Which accounts can send meeting invitations?",
       blocks: [
         {
           text: [
-            "**It depends on the address you send invitations from.** With a Microsoft 365 work account, the desktop app checks when colleagues are free, invites them, adds a Teams link and tracks replies.",
+            "**Use a Microsoft 365 work account for invitations and Teams links.** MailCraft says its desktop app can check when colleagues are free and track their replies.",
           ],
         },
         {
           text: [
-            "The app asks before sending updates or cancellations. We haven’t tried this.",
+            "MailCraft says it asks before sending updates or cancellations. We haven’t sent invitations ourselves.",
           ],
         },
         {

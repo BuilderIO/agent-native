@@ -193,20 +193,20 @@
       "t": "**Los ensamblajes STEP importados empiezan bloqueados entre sí.** Llegan sin bocetos ni relaciones, así que usa Desbloquear contenido y añade uniones donde las piezas deban deslizarse o girar."
     },
     "rev:solidcraft:story:inspect-a-section.heading": {
-      "h": "ea11a31f849f",
-      "t": "¿Puedo ver el interior de una pieza antes de imprimirla?"
+      "h": "0b2edb30ff4f",
+      "t": "¿Cómo puedo saber si un agujero atraviesa toda la pieza?"
     },
     "rev:solidcraft:story:inspect-a-section.b[0].t[0]": {
-      "h": "6f1abf922503",
-      "t": "**Sí, una vista de sección te permite inspeccionar un corte de la pieza.** Las rayas de esta placa de rodamiento muestran dónde atraviesa el corte el material sólido."
+      "h": "dc3052de5789",
+      "t": "**Una vista en sección corta la pieza.** En esta placa de rodamiento, las rayas marcan el material sólido. Un agujero que no llega al fondo deja una tira de material en la parte inferior."
     },
     "rev:solidcraft:story:inspect-a-section.b[1].img[0].alt": {
       "h": "8606555ed4a1",
       "t": "Una sección de una placa de rodamiento en SolidCraft, con líneas diagonales en las caras cortadas"
     },
     "rev:solidcraft:story:inspect-a-section.b[2].t[0]": {
-      "h": "66b9ce273cf1",
-      "t": "Usa el corte para comprobar hasta dónde llega un agujero. Para saber si cabe un perno, comprueba también el diámetro."
+      "h": "48fa75266948",
+      "t": "La profundidad es solo la mitad de la cuestión para un tornillo. Su diámetro también tiene que encajar en el agujero."
     },
     "rev:solidcraft:story:build-with-ai.heading": {
       "h": "a11990b422ad",

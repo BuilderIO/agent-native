@@ -141,20 +141,20 @@
       "t": "Was Sie erwartet"
     },
     "rev:immich:compat.table.row[0].c[0]": {
-      "h": "ec7b429bab74",
-      "t": "Umzug nicht getestet"
+      "h": "22253ef820dc",
+      "t": "immich-go importiert Takeout"
     },
     "rev:immich:compat.table.row[0].c[1]": {
       "h": "913198bb56a6",
       "t": "Bewahren Sie die zusätzlichen Dateien neben Ihren Fotos auf, da Google Takeout dort Kommentare ablegen kann. Das separate Importwerkzeug immich-go liest diese Dateien ein."
     },
     "rev:immich:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "8ad0ab937151",
+      "t": "immich-go führt beides auf"
     },
     "rev:immich:compat.table.row[1].c[1]": {
-      "h": "6df1d6c43449",
-      "t": "Wir haben nicht geprüft, ob diese Inhalte übernommen werden. Alben und Namen, die Sie in Immich anlegen, werden in der Datenbank gespeichert. **Sichern Sie diese zusammen mit den Fotos.**"
+      "h": "1afff0df43ab",
+      "t": "Wir haben es nicht ausprobiert; die Anleitung von immich-go führt beides auf. In Immich angelegte Alben und Namen liegen in seiner Datenbank, also **sichern Sie diese zusammen mit den Fotos**."
     },
     "rev:immich:story:find-a-photo.heading": {
       "h": "0fd71ae2f0e7",
@@ -185,16 +185,16 @@
       "t": "Die Handy-App sichert ausgewählte Alben, wenn Sie sie öffnen, und regelmäßig im Hintergrund, standardmäßig über WLAN. Ein iPhone entscheidet, wann Hintergrund-Apps laufen dürfen, und manche Android-Geräte setzen sie aus, um Strom zu sparen."
     },
     "rev:immich:story:share-an-album.heading": {
-      "h": "43a8e9055d8e",
-      "t": "Wie einfach lassen sich Alben teilen?"
+      "h": "f743e750ab48",
+      "t": "Kann ich ein Album mit Familienmitgliedern teilen, die Immich nicht verwenden?"
     },
     "rev:immich:story:share-an-album.b[0].t[0]": {
-      "h": "c3068162edb5",
-      "t": "**Mit Personen auf Ihrem Server einfach, mit allen anderen schwieriger.** Personen mit einem Konto können eigene Fotos zu einem Album hinzufügen. "
+      "h": "419ae7964031",
+      "t": "**Gäste können einen Link verwenden, wenn sie Ihren Server erreichen können.** Personen mit einem Konto auf dem Server können ihre eigenen Fotos zu einem Album hinzufügen. "
     },
     "rev:immich:story:share-an-album.b[1].t[0]": {
-      "h": "b94572d9d66c",
-      "t": "Für alle anderen können Sie einen Link mit Passwort, Ablaufdatum und optionaler Upload-Funktion erstellen. Gäste brauchen weiterhin eine sichere Möglichkeit, auf Ihren Server zuzugreifen. Wenn Sie häufig Alben an Verwandte schicken, ist Google Photos daher einfacher."
+      "h": "7d3f10a90cbf",
+      "t": "Für Gäste können Sie ein Passwort und ein Ablaufdatum für den Link festlegen und entscheiden, ob Uploads erlaubt sind. Gäste brauchen weiterhin einen sicheren Weg, Ihren Server zu erreichen, daher ist Google Photos einfacher, wenn Sie häufig Alben an Verwandte senden."
     },
     "rev:immich:story:share-an-album.b[2].img[0].alt": {
       "h": "0f4e12f4f790",

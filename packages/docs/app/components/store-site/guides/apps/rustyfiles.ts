@@ -30,10 +30,6 @@ export const rustyfiles: AppGuide = {
       src: "/store-preview/guides/finder/rustyfiles-gallery.webp",
       alt: "RustyFiles, a folder of NASA photographs as large pictures",
     },
-    {
-      src: "/store-preview/guides/finder/rustyfiles-zip.webp",
-      alt: "RustyFiles, inside a ZIP without unpacking it",
-    },
     clipSlide(rustyfilesZip),
     {
       src: "/store-preview/guides/finder/rustyfiles-rename.webp",
@@ -158,7 +154,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "**Yes, and it’s the best reason to add it to a Mac.** Turn on the second pane and you can see where a file is going before you move it, without lining up two Finder windows. Drag it across, or send it to the other side from the menu.",
+            "**Two panes show the source and destination side by side.** You can see where a file is going without lining up two Finder windows. Drag it across, or send it to the other side from the menu.",
           ],
         },
         {
@@ -177,10 +173,10 @@ export const rustyfiles: AppGuide = {
             {
               label: "RustyFiles",
               detail: "inside a ZIP without unpacking it",
-              src: "/store-preview/guides/finder/rustyfiles-zip.webp",
-              alt: "RustyFiles, inside a ZIP without unpacking it",
-              width: 2560,
-              height: 1600,
+              ...clipSlide(rustyfilesZip),
+              alt: "Opening a ZIP in RustyFiles and browsing the folders inside it without extracting the files",
+              width: rustyfilesZip.width,
+              height: rustyfilesZip.height,
             },
           ],
         },
@@ -247,12 +243,12 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "**Yes, for finding one big folder quickly.** RustyFiles draws a folder’s contents as blocks, and the biggest block takes up the most space.",
+            "RustyFiles draws a folder’s contents as blocks. The biggest block takes up the most space.",
           ],
         },
         {
           text: [
-            "**Don’t trust the total straight away.** It skips folders it can’t open, so check the count of skipped folders before you decide what to delete.",
+            "**The total leaves out folders RustyFiles can’t open.** The skipped folder count tells you how many folders are missing from that view.",
           ],
         },
       ],

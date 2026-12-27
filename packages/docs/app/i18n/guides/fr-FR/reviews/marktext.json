@@ -177,8 +177,8 @@
       "t": "Votre thème Typora n’est pas transféré. Choisissez plutôt un thème MarkText."
     },
     "rev:marktext:story:tables-in-marktext.heading": {
-      "h": "6899ec95c730",
-      "t": "MarkText permet-il de modifier des tableaux sans afficher les symboles ?"
+      "h": "436d7c29a170",
+      "t": "Puis-je modifier un tableau sans taper du Markdown ?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
       "h": "43af9f52d113",
@@ -229,8 +229,8 @@
       "t": "La demande de numéros de page"
     },
     "rev:marktext:story:files-in-marktext.heading": {
-      "h": "135712e382e9",
-      "t": "Mes fichiers seront-ils en sécurité dans MarkText ?"
+      "h": "a9fde1774948",
+      "t": "Puis-je perdre des modifications non enregistrées en fermant MarkText ?"
     },
     "rev:marktext:story:files-in-marktext.body": {
       "h": "673f14d59a15",

@@ -109,11 +109,11 @@ export const memos: AppGuide = {
     {
       kind: "story",
       id: "capture-and-platforms",
-      heading: "Does Memos work well across Windows, Linux and phones?",
+      heading: "Can I open the same notes on my phone and computer?",
       blocks: [
         {
           text: [
-            "**Yes, it runs in any browser on Windows, Linux, Mac or a phone, as long as that device can reach your server.** Apple Notes has no Windows or Linux app and relies on iCloud.com in a browser.",
+            "**The Agent-Native edition keeps your notes on one Mac.** If you run your own Memos server, you can open your notes in a browser on any phone or computer that can reach it.",
           ],
         },
         {
@@ -128,7 +128,7 @@ export const memos: AppGuide = {
         },
         {
           text: [
-            "**The catch:** Memos does not autosave edits automatically, so forgetting to save can lose changes, and scrolling through years of notes on one feed can feel slow. The Agent-Native version keeps every note in one local SQLite file on a single Mac with no network server.",
+            "Memos doesn’t save edits automatically, so you can lose changes if you forget to save. Scrolling through years of notes in one feed can also feel slow.",
           ],
         },
       ],

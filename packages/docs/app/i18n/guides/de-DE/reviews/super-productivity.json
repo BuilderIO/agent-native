@@ -137,20 +137,20 @@
       "t": "Dies gilt für englische Wiederholungen. Wir haben es nicht mit einem Todoist-Konto überprüft."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "3376bd93b5d9",
-      "t": "Nicht getestet"
+      "h": "80259beac1fb",
+      "t": "Im Importleitfaden aufgeführt"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
       "h": "866dda2052a8",
       "t": "Wir haben kein echtes Konto übertragen. Die Angaben zur Übernahme stammen aus der Anleitung von Super Productivity."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
-      "h": "c23b110939bd",
-      "t": "Hilft die App dabei, nicht zu viel einzuplanen?"
+      "h": "400d67bba585",
+      "t": "Kann ich erkennen, wann ich zu viel für einen Tag geplant habe?"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "fc20de7f42e4",
-      "t": "**Das klappt, wenn Sie den Aufwand schätzen.** Neun Stunden an Aufgaben an einem Acht-Stunden-Tag sind ein guter Grund, etwas auf morgen zu verschieben."
+      "h": "44dcf287fb60",
+      "t": "**Nur Aufgaben mit Zeitschätzungen zählen zum Tagesgesamt.** Wenn die Liste auf neun Stunden kommt und Sie acht haben, sehen Sie, wie viel Sie auf morgen verschieben müssen."
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
       "h": "3fc3fec062bd",
@@ -169,8 +169,8 @@
       "t": "Ist die App nützlich, wenn du nach Stunden abrechnest?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "f61bab4e4d68",
-      "t": "**Ja, hier hat es einen Vorteil gegenüber Todoist.** Der Timer ist integriert, sodass Aufgabe und Stunden an einem Ort bleiben. In der Web-App zeigte unsere Testaufgabe 1m aufgewandt gegenüber einer Schätzung von 30m, während auch bei Working today 1m angezeigt wurde."
+      "h": "5839c15cd9cb",
+      "t": "**Der eingebaute Timer zeigt, wie viel Zeit Sie für jede Aufgabe verbraucht haben.** In der Web-App zeigte unsere Testaufgabe 1m Verbrauch gegenüber einer Schätzung von 30m, während Heute gearbeitet ebenfalls 1m anzeigte."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -301,12 +301,12 @@
       "t": "Nicht getestet"
     },
     "rev:super-productivity:story:integrations-and-focus.heading": {
-      "h": "ca8b469df39f",
-      "t": "Wie gut kommt die App mit Fokussitzungen, Tastenkürzeln und Issue-Trackern zurecht?"
+      "h": "75113b9a3418",
+      "t": "Kann ich einen Tag um Probleme aus Jira oder GitHub herum planen?"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "3c09b361a61e",
-      "t": "**Super Productivity bietet integrierte Fokussitzungen und Verknüpfungen mit Issue-Trackern. Bei der Eingabe von Datumsangaben per Tastatur ist die App jedoch wählerischer als Todoist.** Aktivieren Sie in den Einstellungen den "
+      "h": "c97f5441741d",
+      "t": "**Sie können Probleme in Ihre Aufgabenliste übernehmen und sie in zeitgesteuerten Sitzungen abarbeiten.** Schalten Sie ein "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -337,8 +337,8 @@
       "t": "; Nutzer berichten, dass sie erfasste Arbeitszeit direkt zurück in Jira eintragen und ihre Daten auf dem eigenen Computer behalten können."
     },
     "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
-      "h": "e9d25a96bf54",
-      "t": "**Der Haken:** Die Synchronisierung zwischen Geräten muss manuell über Dropbox, WebDAV oder einen lokalen Server eingerichtet werden. Ein Nutzer konnte nach der Synchronisierung einer Datei über Nextcloud Aufgaben nicht mehr bearbeiten. Ein anderer berichtete von Abstürzen, wenn er die App im Fokusmodus minimierte."
+      "h": "7be3d8b9b020",
+      "t": "Die Synchronisierung zwischen Geräten erfordert manuelle Einrichtung über Dropbox, WebDAV oder einen lokalen Server. Ein Nutzer verlor nach dem Synchronisieren einer Datei über Nextcloud die Möglichkeit, Aufgaben zu bearbeiten. Ein anderer berichtete über Abstürze beim Minimieren der App im Fokusmodus."
     },
     "rev:super-productivity:qa[5][0]": {
       "h": "75ae0d1d16cf",

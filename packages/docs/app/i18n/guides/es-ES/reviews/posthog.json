@@ -125,12 +125,12 @@
       "t": "Tendrás que volver a crear estos elementos en PostHog."
     },
     "rev:posthog:story:funnels.heading": {
-      "h": "09548661eaee",
-      "t": "¿Puede PostHog mostrarme dónde abandona la gente?"
+      "h": "1f63c84abad0",
+      "t": "¿Dónde abandonan las personas el registro?"
     },
     "rev:posthog:story:funnels.body": {
-      "h": "207b03d407a3",
-      "t": "**Sí, y puedes pasar del abandono a una grabación de lo que ocurrió.** PostHog vincula un embudo, como vista de producto a carrito a pago, con las grabaciones de sesión de las personas que lo abandonaron. En el propio gráfico de página principal a registro de PostHog (datos de muestra), 403 personas vieron la página principal, 42 llegaron a la página de registro y 21 se registraron, así que el mayor abandono es visible antes de que nadie abra una grabación.\n\nEso evita que un ingeniero tenga que adivinar qué página mirar.\n\n**No esperes que tus cifras coincidan al principio con las de Amplitude.** PostHog ignora los pasos completados después de la fecha de fin del gráfico, así que un registro del viernes que se convierte el sábado desaparece de un gráfico que termina el viernes."
+      "h": "fe6fdf17b055",
+      "t": "**La mayor caída en el embudo de muestra de PostHog se produce antes del formulario de registro.** De 403 visitantes de la página inicial, 42 llegaron a la página de registro y 21 se registraron.\n\nDesde esa primera caída, puedes abrir grabaciones de visitas que terminaron antes del registro y ver qué clicaron las personas en la página inicial.\n\n**No esperes que tus cifras coincidan al principio con las de Amplitude.** PostHog ignora los pasos completados después de la fecha final del gráfico, así que un registro del viernes que se convierte el sábado desaparece de un gráfico que termina el viernes."
     },
     "rev:posthog:story:funnels.img[0].alt": {
       "h": "560c111a679d",
@@ -177,12 +177,12 @@
       "t": "Resultados del experimento (datos de muestra)"
     },
     "rev:posthog:story:session-replay.heading": {
-      "h": "c283cfc4df55",
-      "t": "¿Puede PostHog mostrarme qué ha fallado?"
+      "h": "fbe281efe39f",
+      "t": "¿Puedo saltar al clic que salió mal?"
     },
     "rev:posthog:story:session-replay.body": {
-      "h": "3cbf16c6728e",
-      "t": "**Sí, y PostHog reproduce la visita con los clics marcados en la línea de tiempo.** La lista de grabaciones está junto a la reproducción, y la línea de tiempo naranja muestra dónde ocurrieron los clics, para que puedas saltar a un momento en lugar de ver la visita entera.\n\nTanto PostHog como Amplitude ocultan de forma predeterminada lo que la gente escribe en los formularios, aunque otros textos de la página aún pueden aparecer.\n\nLa imagen muestra la propia pantalla de reproducción de sesión de PostHog, ejecutándose en local con datos de demostración inventados: una visita al gestor de archivos en 00:04 de 00:11, con el cursor sobre un archivo que abrió. Ilustra la pantalla, no a un cliente real."
+      "h": "b88af1c02b76",
+      "t": "**PostHog marca los clics en la línea de tiempo naranja.** Selecciona una grabación de la lista junto al reproductor y salta directamente a un clic.\n\nTanto PostHog como Amplitude ocultan por defecto lo que las personas escriben en los formularios, aunque otro texto de la página puede seguir siendo visible.\n\nEjecutamos PostHog en local con datos de muestra. A los cuatro segundos de esta visita de once segundos, el puntero está sobre el archivo que abrió el visitante."
     },
     "rev:posthog:story:session-replay.img[0].alt": {
       "h": "efe2338f7aa5",

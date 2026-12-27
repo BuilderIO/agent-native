@@ -169,8 +169,8 @@
       "t": "Weder passwortgeschützte Abschnitte noch ursprüngliche Seitendaten werden beim Import übernommen."
     },
     "rev:notecraft:compat.table.row[2].c[0]": {
-      "h": "66d2c65a4ede",
-      "t": "Keine gefunden"
+      "h": "3397774f9fef",
+      "t": "Kein Rückweg gefunden"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
       "h": "d408b98b1a86",
@@ -213,8 +213,8 @@
       "t": "Der Bericht über Probleme mit der Handfläche und der Stifttaste"
     },
     "rev:notecraft:story:searching-in-notecraft.heading": {
-      "h": "cb2d07518861",
-      "t": "Findet NoteCraft meine Notizen wieder?"
+      "h": "43fed2711ea2",
+      "t": "Kann ich seitenübergreifend suchen, ohne meine Stelle zu verlieren?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
       "h": "ea046034c364",

@@ -177,8 +177,8 @@
       "t": "Puis-je compter sur DeckCraft pour une présentation en direct ?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "a956153d9d23",
-      "t": "**Les effets peuvent sembler différents dans DeckCraft, et les notes de l’orateur peuvent atteindre l’écran du public.** Les deux applications placent les effets entre diapositives sur l’onglet Transitions, mais certains effets semblent différents dans DeckCraft.\n\nDeckCraft ouvre les notes de l’orateur dans une fenêtre séparée. Gardez-la sur votre propre écran, car un présentateur a vu les notes aussi sur l’écran du public.\n\nDeckCraft indique 64 effets d’animation et ne prend pas en charge la vidéo WMV. Des utilisateurs ont signalé un plantage sur un MacBook Pro avec Touch Bar et une vidéo qui ne démarrait pas sous Linux."
+      "h": "e28bdbc07153",
+      "t": "**Un présentateur a vu ses notes apparaître sur l’affichage du public.** DeckCraft ouvre les notes dans une fenêtre distincte, donc leur placement compte quand vous partagez un écran.\n\nVous trouverez les transitions de diapositives sur le même onglet que dans PowerPoint, mais certaines paraissent différentes dans DeckCraft.\n\nDeckCraft liste 64 effets d’animation et ne prend pas en charge la vidéo WMV. Des utilisateurs ont signalé un plantage sur un MacBook Pro avec Touch Bar et une vidéo qui ne démarrait pas sous Linux."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -233,8 +233,8 @@
       "t": "Vidéos et mode Présentateur"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.heading": {
-      "h": "70886989e0a2",
-      "t": "Mes diapositives PowerPoint auront-elles le même aspect dans DeckCraft ?"
+      "h": "7c18f7133c10",
+      "t": "Mes titres PowerPoint tiendront-ils toujours ?"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
       "h": "ea908dbaf678",
@@ -269,8 +269,8 @@
       "t": "Polices Web et prise en charge des langues dans DeckCraft"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
-      "h": "2006ecaa3c84",
-      "t": "Puis-je réutiliser des diapositives, des images et du texte dans DeckCraft ?"
+      "h": "37bd714e1f36",
+      "t": "Quelle part d’une présentation existante puis-je réutiliser ?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
       "h": "b15edb8486be",

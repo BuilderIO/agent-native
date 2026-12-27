@@ -181,8 +181,8 @@
       "t": "打开时有 13 个与原项目匹配（共 16 个）"
     },
     "rev:effectcraft:compat.table.row[0].c[1]": {
-      "h": "d878daea1d04",
-      "t": "16 个项目都能打开。3 个项目在嵌套合成设置、预览分辨率或合成尺寸与时长方面存在差异。这些小型文件都不含外部视频素材。"
+      "h": "f491cc06b8bf",
+      "t": "全部 16 个项目都能打开，但没有一个使用外部素材。其中三个项目的嵌套合成、预览分辨率，或合成的大小和时长设置不同。"
     },
     "rev:effectcraft:compat.table.row[1].c[0]": {
       "h": "4093d35c32c3",
@@ -241,20 +241,20 @@
       "t": "CC BY 3.0"
     },
     "rev:effectcraft:story:easing.heading": {
-      "h": "96d41d4ed3a7",
-      "t": "您可以多大程度地控制运动？"
+      "h": "e509622b9e6b",
+      "t": "我能控制标题加速和减速的方式吗？"
     },
     "rev:effectcraft:story:easing.b[0].t[0]": {
-      "h": "c9340593d814",
-      "t": "**你在 After Effects 中常用的许多功能这里都有。** 你可以用关键帧安排每个图层的时间，再在画面下方的图形编辑器中调整它的速度变化。"
+      "h": "8aa2ac5476ff",
+      "t": "与 After Effects 一样，每个图层的时机由关键帧决定。**Graph Editor 让您可以塑造关键帧之间的速度。**"
     },
     "rev:effectcraft:story:easing.b[1].t[0]": {
       "h": "b0422403cf0c",
       "t": "曲线显示物体在每个时刻的移动速度。峰值表示速度最快，平坦的两端表示物体开始和停止移动。"
     },
     "rev:effectcraft:story:easing.b[2].t[0]": {
-      "h": "0430c4e24051",
-      "t": "**如果你不想操作曲线，Easy Ease 可以帮你柔化动画的起始和结束。** 此外还有"
+      "h": "e6d455fdbae8",
+      "t": "Easy Ease 无需编辑曲线即可柔化开头和结尾。这里还有 "
     },
     "rev:effectcraft:story:easing.b[2].t[1]": {
       "h": "dded7da95de0",
@@ -313,8 +313,8 @@
       "t": "可以在自己的视频上叠加标题吗？"
     },
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**可以。** 把标题放在时间轴中视频片段上方，标题就会显示在视频上。"
+      "h": "9b55abe55f38",
+      "t": "**位于片段上方图层上的标题会显示在视频上层。**"
     },
     "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
       "h": "9c31b50df739",

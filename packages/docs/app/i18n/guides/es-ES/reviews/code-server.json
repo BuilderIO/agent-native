@@ -153,8 +153,8 @@
       "t": "Ambos editores abren las mismas carpetas locales y repositorios de Git sin convertir los archivos del proyecto."
     },
     "rev:code-server:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Documentado, sin probar"
+      "h": "5cbea556ec71",
+      "t": "Los ajustes copiados funcionaron"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
       "h": "97f79bbef548",
@@ -173,12 +173,12 @@
       "t": "¿Funcionan las extensiones de VS Code en VS Code (OSS)?"
     },
     "rev:code-server:story:extensions.b[0].t[0]": {
-      "h": "83cfc721428b",
-      "t": "**Esta es la razón más probable para seguir con VS Code.** VS Code (OSS) obtiene sus extensiones de Open VSX, un catálogo distinto del de Microsoft. Incluye muchas extensiones populares, como GitLens, Prettier y ESLint."
+      "h": "0193ce8d5f95",
+      "t": "**Encontramos 36 de las 50 extensiones de VS Code más instaladas en Open VSX.** Ese es el catálogo que usa VS Code (OSS). Incluía GitLens, Prettier y ESLint."
     },
     "rev:code-server:story:extensions.b[1].t[0]": {
-      "h": "041d33fdda86",
-      "t": "Pylance, las herramientas de Microsoft para C# y C++, Live Share y Remote SSH no estaban disponibles. Si tu trabajo depende de alguna de ellas, eso puede decidirlo."
+      "h": "62d6655f2266",
+      "t": "Pylance, las herramientas de C# y C++ de Microsoft, Live Share y Remote SSH no estaban. Si dependes de alguna, cambiar significa buscar una sustituta."
     },
     "rev:code-server:story:extensions.b[2].img[0].alt": {
       "h": "bb689ad47a87",
@@ -229,8 +229,8 @@
       "t": "¿Puedes conservar tus atajos de VS Code?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "01b053bf834e",
-      "t": "**Coder dice que puedes copiar los atajos de VS Code, pero comprueba cuáles funcionan.** Si alojas el editor por tu cuenta, el navegador sigue usando algunos atajos, como el que cierra una pestaña."
+      "h": "ca438a3e30dc",
+      "t": "**Puedes copiar tus atajos de VS Code, según Coder.** En una sesión autohospedada, el navegador aún puede interceptar un atajo y cerrar una pestaña del navegador cuando querías cerrar un archivo."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -405,12 +405,12 @@
       "t": "Con unos pocos archivos abiertos, las pestañas normales están bien."
     },
     "rev:code-server:story:open-files.b[2].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "Si divide la ventana, la lista se agrupa por lado, así puede ver dónde está cada archivo. También puede buscar en ella."
+      "h": "26871aab060a",
+      "t": "Si divides la ventana, la lista se agrupa por lado, así que puedes distinguir qué archivo está en cada sitio. Escribe .test para reducir la lista a archivos como cart.test.ts y tax.test.ts."
     },
     "rev:code-server:story:open-files.b[3].img[0].alt": {
-      "h": "6a6b22c55235",
-      "t": "VS Code (OSS) con el mod Vertical Tabs mostrando seis archivos abiertos en dos grupos junto al código"
+      "h": "90f65f2740f3",
+      "t": "Cinco archivos TypeScript inventados abiertos en VS Code (OSS). Al escribir .test en la barra lateral de pestañas, la lista se reduce a cart.test.ts y tax.test.ts. Con el filtro borrado, al hacer clic en cart.test.ts se abre ese archivo y luego vuelve el explorador de archivos."
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",

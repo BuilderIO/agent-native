@@ -157,12 +157,12 @@
       "t": "**계정을 다시 연결하고 예약 작업을 다시 설정해야 합니다.** Agent-Native 버전에서는 예약 작업과 채팅 앱이 꺼져 있습니다."
     },
     "rev:openclaw:story:research.heading": {
-      "h": "6ff2876045f4",
-      "t": "OpenClaw가 대신 조사해 줄 수 있나요?"
+      "h": "587f38c777dc",
+      "t": "OpenClaw이 여행 비용을 비교하고 요금을 추적할 수 있나요?"
     },
     "rev:openclaw:story:research.b[0].t[0]": {
-      "h": "7e50f3d6be22",
-      "t": "**정보를 모으는 데는 쓸 수 있지만, 보기 좋게 보여 주는 데는 Manus가 더 낫습니다.** OpenClaw 문서의 한 예시는 두 도시를 방문하는 비용을 비교한 뒤 요금을 추적합니다."
+      "h": "fe42f41bdb92",
+      "t": "**OpenClaw은 두 여행을 비교한 뒤에도 요금을 계속 지켜볼 수 있습니다.** 문서에는 Victoria와 Vancouver의 비용 비교에 이어 가격이 떨어졌을 때 알림을 받는 예시가 나옵니다."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
       "h": "56a8fd8ab9f3",
@@ -293,8 +293,8 @@
       "t": "."
     },
     "rev:openclaw:story:skills.heading": {
-      "h": "1c3e36c16894",
-      "t": "OpenClaw에 새로운 내용을 가르칠 수 있나요?"
+      "h": "76910e9367d4",
+      "t": "Manus 스킬을 OpenClaw에서 재사용할 수 있나요?"
     },
     "rev:openclaw:story:skills.b[0].t[0]": {
       "h": "3963bc248715",

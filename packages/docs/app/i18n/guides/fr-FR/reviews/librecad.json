@@ -249,8 +249,8 @@
       "t": "Puis-je modifier toutes les copies d’un symbole en même temps ?"
     },
     "rev:librecad:story:repeated-symbols.body": {
-      "h": "57bd3bc49b20",
-      "t": "**Modifiez un symbole une fois, et toutes ses copies sont mises à jour**, à condition qu’elles partagent un bloc.\n\nChaque insertion depuis le navigateur de bibliothèque crée un bloc indépendant. Placez les copies suivantes depuis la liste des blocs pour les garder liées."
+      "h": "dff4548e7b5d",
+      "t": "**Seules les copies qui partagent un bloc se mettent à jour ensemble.**\n\nChaque insertion depuis le Library Browser crée un bloc indépendant. Placez les copies suivantes depuis le Block List pour les garder liées."
     },
     "rev:librecad:story:repeated-symbols.img[0].alt": {
       "h": "c798c622822f",
@@ -281,8 +281,8 @@
       "t": "Puis-je exporter un plan d’étage à l’échelle ?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "87a44735e33c",
-      "t": "**Oui, pour une seule feuille.** Avec les bonnes unités de dessin, notre PDF 1:50 correspondait à la longueur attendue au millimètre près.\n\nUne confusion entre mètres et millimètres peut quand même sembler convaincante dans l'aperçu. Nous n'avons mesuré que le PDF, pas une impression papier."
+      "h": "370e67b88d57",
+      "t": "Pour une seule feuille, oui. Avec les bonnes unités de dessin, **notre PDF 1:50 correspondait à la longueur attendue au millimètre près.**\n\nUne confusion entre mètres et millimètres peut paraître convaincante dans l’aperçu. Nous avons mesuré uniquement le PDF, pas une impression papier."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",

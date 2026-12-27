@@ -92,10 +92,6 @@
       "h": "63db6670c378",
       "t": "Un vídeo de viajes abierto en Shotcut, con un filtro de contraste a la izquierda, un fiordo nevado con el título Arctic Norway en la vista previa, y títulos, imágenes y música en la línea de tiempo"
     },
-    "rev:shotcut:slides[2].alt": {
-      "h": "e263fb3247cb",
-      "t": "Exportación vertical de quince segundos en Shotcut de un clip inventado de un ferry."
-    },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
       "t": "Premiere Pro es la referencia para su propio formato, así que no lo probamos por separado. En General cuenta como la nota máxima."
@@ -209,8 +205,8 @@
       "t": "Ninguno de los nuestros se abrió como una edición cuando probamos uno de cada tipo. La importación de EDL y OpenTimelineIO está prevista, así que por ahora **solo el metraje y los vídeos terminados se trasladan**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
-      "h": "9f47a18ae11e",
-      "t": "Limitaciones indicadas por sus creadores"
+      "h": "afc2e6af09e6",
+      "t": "Cortes de una pista de vídeo"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
       "h": "dc7132f6f40c",
@@ -261,8 +257,8 @@
       "t": "¿Puede Shotcut crear un vídeo vertical para TikTok o Reels?"
     },
     "rev:shotcut:story:vertical.b[0].t[0]": {
-      "h": "2b33b087c958",
-      "t": "**Sí. En un proyecto vertical, amplías cada toma panorámica hasta que llena el encuadre.** Shotcut no encontrará el sujeto por ti, así que colocas cada toma tú mismo."
+      "h": "dcdc7e16a141",
+      "t": "En un proyecto vertical, amplías cada toma ancha hasta que llena el encuadre. **Shotcut no encontrará el sujeto por ti**, así que colocas cada toma tú mismo."
     },
     "rev:shotcut:story:vertical.b[1].t[0]": {
       "h": "ea6253596a99",
@@ -301,8 +297,8 @@
       "t": "¿Puede Shotcut seguir a un sujeto en movimiento?"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "846b935b158c",
-      "t": "**Sí. Motion Tracker siguió una cabaña roja en nuestro clip una vez que dibujamos un recuadro a su alrededor.** "
+      "h": "3aaff895b887",
+      "t": "Dibujamos una caja alrededor de una cabaña roja. **Motion Tracker siguió la cabaña a lo largo del clip.** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
@@ -528,18 +524,6 @@
       "h": "f83d298e6751",
       "t": "Sin nota"
     },
-    "rev:shotcut:slides[2].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "Exportación vertical de quince segundos en Shotcut de un clip inventado de un ferry."
-    },
-    "rev:shotcut:slides[3].alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut siguiendo un punto en un clip inventado de inspección de ferry por la vista previa."
-    },
-    "rev:shotcut:slides[3].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut siguiendo un punto en un clip inventado de inspección de ferry por la vista previa."
-    },
     "hl:shotcut[0].text": {
       "h": "977b5d63b7e2",
       "t": "No solo fue perfectamente estable, sino que fue una experiencia de edición excelente a 1080p60fps."
@@ -585,12 +569,12 @@
       "t": "Kevin MacLeod"
     },
     "rev:shotcut:story:timeline-and-filters.heading": {
-      "h": "b3294bf28e9b",
-      "t": "¿Cómo funciona un montaje con varias pistas en Shotcut?"
+      "h": "e987b2d110c9",
+      "t": "¿Puede Shotcut manejar una película multipista desde la edición hasta la exportación?"
     },
     "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
-      "h": "8d9ab6e9814b",
-      "t": "**Los títulos, las disoluciones, el color y la música caben en una sola línea de tiempo, pero las exportaciones son lentas.** Una película de cinco minutos tardó unas cuatro veces más en exportarse que en Final Cut Pro en el mismo Mac."
+      "h": "c52e8f158226",
+      "t": "Títulos, fundidos, color y música encajan todos en una sola línea de tiempo. **Nuestra película de cinco minutos tardó en exportarse unas cuatro veces más que en Final Cut Pro** en el mismo Mac."
     },
     "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
       "h": "c2a9603cd6d0",
@@ -662,7 +646,7 @@
     },
     "rev:shotcut:story:tracking.b[1].img[0].detail": {
       "h": "814eec7ed5f4",
-      "t": "el recuadro verde sigue la cabaña"
+      "t": "el cuadro verde está siguiendo la cabaña"
     },
     "rev:shotcut:story:sound.b[2].img[0].alt": {
       "h": "9f6597e076d9",
@@ -686,7 +670,7 @@
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
       "h": "0d676b1c21f4",
-      "t": "un proyecto vertical, con un clip apaisado ampliado para llenar el encuadre"
+      "t": "un proyecto vertical, con un clip panorámico ampliado para rellenarlo"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
       "h": "d09c46d31616",
