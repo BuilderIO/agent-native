@@ -489,8 +489,8 @@
       "t": "**タブレットやブラウザーからコーディングできること**が好評です。実際の処理は別のコンピューターで行います。自分でホストしている人も複数います。"
     },
     "rev:code-server:rep:fb[0].miss": {
-      "h": "6cf6a5636809",
-      "t": "**VS Code の豊富な拡張機能。** iPad を使っている人からは、タブを切り替えるとキーボードショートカットが使えなくなったり、接続が切れたりするという声もあります。"
+      "h": "830c6d87f0d1",
+      "t": "**VS Code の拡張機能をすべて利用できます。** スマートフォンや iPad を使っている人からは、タブを切り替えるとキーボードが使いにくくなったり、接続が切れたりするという声もあります。"
     },
     "rev:code-server:rep:fb[0].q[0].text": {
       "h": "8bcdfe04abc5",
@@ -547,6 +547,10 @@
     "rev:code-server:rep:fb[1].q[2].source": {
       "h": "9fcfda51ebac",
       "t": "Hacker News、2024年4月"
+    },
+    "rev:code-server:note:open-source": {
+      "h": "f559a2c9264f",
+      "t": "VS Code (OSS) は、VS Code のオープンソースのコアを基にしています。Microsoft からダウンロードするアプリには、そのコアに独自の機能が追加されています。"
     },
     "rev:code-server:note:vscode-extensions": {
       "h": "b34a0b72c039",
