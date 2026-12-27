@@ -57,8 +57,8 @@
       "t": "Vikunja est une application de tâches open source que vous pouvez héberger sur votre propre serveur ou faire héberger contre paiement. Les projets partagés s’affichent sous forme de liste, de tableau, de table ou de chronologie. Ses applications mobiles ne sont pas encore terminées, et les répétitions de dates sont plus simples que dans Todoist."
     },
     "rev:vikunja:v.intro": {
-      "h": "293f10322b51",
-      "t": "Vikunja permet à une équipe de partager gratuitement un nombre illimité de projets et de tâches sur son propre serveur. Avant d’y déplacer vos échéances, déterminez **qui, dans votre équipe, s’occupe de ce serveur**."
+      "h": "aa05957f1430",
+      "t": "**Avant d'y déplacer vos échéances, décidez qui dans votre équipe s'occupe de ce serveur.** Vikunja permet à une équipe de partager un nombre illimité de projets et de tâches sur son propre serveur."
     },
     "rev:vikunja:v.good[0]": {
       "h": "99fbde328fd6",

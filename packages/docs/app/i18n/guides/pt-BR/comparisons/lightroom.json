@@ -509,8 +509,8 @@
       "t": "**Transfira primeiro um ensaio finalizado** e mantenha a biblioteca do Lightroom até que as cópias correspondam."
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "2a1d37db23f6",
-      "t": "A leitura de catálogo e XMP vem da documentação dos criadores e não foi testada. Os resultados RAW são práticos. Alguns arquivos Nikon, Olympus e OM System abrem só como visualizações no LightCraft."
+      "h": "12287c6962b9",
+      "t": "Abrimos arquivos RAW, mas não testamos a importação de catálogos nem de XMP. O LightCraft abre alguns arquivos da Nikon, Olympus e OM System apenas como prévias."
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -541,24 +541,24 @@
       "t": "O desktop importa catálogos Classic"
     },
     "alt:lightroom:compat.table.row[1].c[1]": {
-      "h": "03503d5da6ad",
-      "t": "Arquivos grandes travam a edição web"
+      "h": "ff2a53a068aa",
+      "t": "Exportações RAW grandes travaram o app web"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
       "h": "2231e90d98dc",
       "t": "As Coleções inteligentes viram álbuns comuns. Todas as cinco fotos individuais de até 42 MP foram exportadas no tamanho original. **As quatro de 45 a 60 MP fizeram o aplicativo web travar**, assim como 6 de 8 lotes que incluíam uma foto de 42 MP."
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "e5326f9e8e28",
-      "t": "Transferência de catálogo desconhecida"
+      "h": "fadeeb627d97",
+      "t": "Não confirmamos a importação de catálogos"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",
       "t": "20 de 20 abriram"
     },
     "alt:lightroom:compat.table.row[2].c[2]": {
-      "h": "29f9de769d99",
-      "t": "O RawTherapee abriu 20 fotos RAW de uma pasta, aplicou a alteração de exposição e exportou as 20 como JPEGs em tamanho integral. A transferência do catálogo e das edições ainda não foi testada."
+      "h": "540614a1f0cd",
+      "t": "O RawTherapee abriu 20 fotos RAW de uma pasta e **exportou as 20 como JPEGs em tamanho original** após uma alteração na exposição. Ainda não testamos a transferência de um catálogo nem das edições."
     },
     "alt:lightroom:cred[0].text": {
       "h": "a27a4e22587f",

@@ -21,12 +21,12 @@
       "t": "Premiere Pro에서 익숙했던 점은 무엇인가요?"
     },
     "rev:filmcraft:body": {
-      "h": "b678ac2e781e",
-      "t": "**기본 컷 편집 방식은 그대로 익숙하게 사용할 수 있습니다.** Premiere처럼 타임라인 위에 원본 클립과 편집 화면이 나란히 표시되고, Q와 W 같은 트리밍 단축키도 같습니다."
+      "h": "6b7903f64d6c",
+      "t": "**기본적인 컷 편집 방식은 그대로 사용할 수 있습니다.** Premiere처럼 타임라인 위에서 원본 클립과 편집 화면이 나란히 표시되고, Q와 W 같은 트리밍 단축키도 같습니다. 클립의 효과 설정은 여기 그림처럼 원본 옆 탭에서 열립니다.\n\n**장면을 찾는 데 오래 걸리지 않습니다.** Mac 앱에서 HD 편집 중 다른 장면으로 이동하는 데 0.1초도 걸리지 않았습니다. 웹 버전 Get 설치는 시간을 재 보지 않았습니다."
     },
     "rev:filmcraft:result": {
-      "h": "777f5e57e55e",
-      "t": "**4K로 내보내려면 다시 시도할 시간을 남겨 두세요.** 4K 클립으로 작업하는 동안 FilmCraft가 두 번 멈췄습니다. 한 번은 타임라인을 이동하던 중이었고, 한 번은 내보내기가 끝날 때였습니다. 두 번째에는 파일이 만들어지지 않았습니다.\n\n두 번 다 다시 시도하니 됐지만, 마감 직전에 유일한 내보내기를 시작하지는 마세요."
+      "h": "81ee074ff09e",
+      "t": "**4K 내보내기를 다시 시도할 시간을 확보하세요.** 4K 클립으로 작업하는 동안 FilmCraft가 두 번 멈췄습니다. 한 번은 타임라인을 이동할 때였고, 한 번은 내보내기가 끝날 때였습니다. 두 번째에는 파일이 남지 않았습니다. 다시 시도하자 두 번 다 작동했지만, 마감 직전에 유일한 내보내기를 시작하지는 마세요."
     },
     "rev:filmcraft:snag": {
       "h": "b08cdd5f8b4e",
@@ -81,28 +81,28 @@
       "t": "타임라인에 북극 노르웨이 여행 영상이 올라온 FilmCraft 편집 작업 공간"
     },
     "rev:filmcraft:slides[0].alt": {
-      "h": "07e19a6aa281",
-      "t": "가상의 페리 영상 클립의 색을 보정하는 FilmCraft 색상 조절 도구."
+      "h": "5177af3cbfb4",
+      "t": "FilmCraft에서 클립의 모션 설정을 열어 둔 모습. 영상과 타임라인 위에 북극 노르웨이 여행 영상이 보입니다."
     },
     "rev:filmcraft:slides[0].clip.alt": {
       "h": "07e19a6aa281",
       "t": "가상의 페리 영상 클립의 색을 보정하는 FilmCraft 색상 조절 도구."
     },
     "rev:filmcraft:slides[1].alt": {
-      "h": "3e57a138fa6b",
-      "t": "얼어붙은 폭포 옆에서 색상 도구를 사용하는 FilmCraft"
+      "h": "fcaa9982435d",
+      "t": "FilmCraft의 Color Grading 작업 공간에서 Dawn.mp4 산악 풍경 클립의 Basic Correction Temperature(-55.2)를 조정하는 모습과 실시간 RGB Parade 스코프."
     },
     "rev:filmcraft:slides[1].credit.text": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
     },
     "rev:filmcraft:slides[2].alt": {
-      "h": "85349a30a4f4",
-      "t": "Tears of Steel 장면에 자막을 표시한 FilmCraft"
+      "h": "3e57a138fa6b",
+      "t": "얼어붙은 폭포 영상 옆에 FilmCraft 색상 도구가 열린 모습"
     },
     "rev:filmcraft:slides[2].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
     },
     "rev:filmcraft:method[0][0]": {
       "h": "9fa0c8e11e5c",
@@ -181,8 +181,8 @@
       "t": "Premiere Pro 프로젝트를 가져올 수 있나요?"
     },
     "rev:filmcraft:compat.body": {
-      "h": "b31e474d7b62",
-      "t": "**대체 샷이 어디서 시작하는지 확인하세요.** FilmCraft의 From Bin 명령은 편집 지점이 아니라 클립의 시작 부분에서 재생을 시작할 수 있습니다. Match Frame은 위치를 설정하면 올바르게 맞춰집니다.\n\n**원본 영상과 함께 참고용 동영상을 저장하세요.** FilmCraft에서 편집 내용을 Final Cut Pro 7 XML 또는 AAF로 저장한 뒤 다시 열었을 때 제목 하나가 사라졌습니다.\n\nXML에서는 컷, 디졸브, 속도 변경, 줌, 음악 레벨, 기본 색상 조정이 유지됐습니다. AAF에서는 속도 변경, 줌, 색상 조정도 사라졌습니다.\n\n**Kdenlive에서 작업을 가져온다면 제목, 전환, 색상을 확인하세요.** 저희가 시험한 영화 한 편에서는 영상과 음악은 가져와졌지만 제목은 사라졌고, 전환 세 개가 크로스페이드로 바뀌었습니다.\n\nKdenlive에서 색상 조정은 이미 제외된 상태였습니다."
+      "h": "7cf3ca97cf05",
+      "t": "**대체 샷이 어디서 시작되는지 확인하세요.** FilmCraft의 From Bin 명령은 편집 지점이 아니라 클립의 시작 부분에서 클립을 삽입할 수 있습니다. Match Frame은 위치를 설정하면 올바르게 적용됩니다.\n\n**원본 영상과 함께 참조용 영상을 저장하세요.** FilmCraft에서 편집본을 Final Cut Pro 7 XML 또는 AAF로 저장하고 다시 열었을 때 제목 하나가 사라졌습니다. XML에는 컷, 디졸브, 속도 변경, 줌, 음악 레벨, 기본 색상 조정이 유지됐습니다. AAF에서는 속도 변경, 줌, 색상 조정도 사라졌습니다.\n\n**Kdenlive에서 가져왔다면 제목, 전환, 색상을 확인하세요.** 시험한 영상 한 편에서는 영상과 음악은 가져와졌지만 제목은 빠졌고 전환 세 개가 크로스페이드로 바뀌었습니다. 색상 조정은 Kdenlive에서 이미 빠져 있었습니다."
     },
     "rev:filmcraft:compat.evidence": {
       "h": "f45c18b9eaf6",
@@ -281,8 +281,8 @@
       "t": "FilmCraft에서 인터뷰에 자막을 넣을 수 있나요?"
     },
     "rev:filmcraft:story:captions.body": {
-      "h": "5224c3f5b3a8",
-      "t": "**네, 하지만 문구를 직접 입력해야 합니다.** 직접 입력하거나 SRT 파일을 가져오세요.\n\nPremiere Pro는 인터뷰 음성을 텍스트로 변환할 수 있어 긴 영상에서는 입력할 수고를 크게 줄여 줍니다. 그래도 일부 문구는 수정해야 했습니다.\n\n수정 내용과 타이밍은 별도의 SRT 파일에 반영됩니다.\n\n**형식을 바꾼 뒤 캡션 설정을 확인하세요.** 미리보기에 문구가 계속 보여도 설정이 None으로 초기화될 수 있습니다."
+      "h": "2fe205651f49",
+      "t": "**가능하지만 문구는 직접 입력해야 합니다.** 직접 입력하거나 SRT 파일을 가져오면 수정 내용과 타이밍을 새 파일로 저장할 수 있습니다.\n\nPremiere Pro에서는 인터뷰 음성을 텍스트로 변환할 수 있어 긴 인터뷰를 입력하는 수고를 크게 줄여 줍니다. 그래도 일부 단어는 수정해야 했습니다.\n\n**형식을 바꾼 뒤 자막 설정을 확인하세요.** 미리보기에는 문구가 계속 보이는데 설정은 None으로 초기화될 수 있습니다."
     },
     "rev:filmcraft:story:captions.img[0].alt": {
       "h": "c206ff8cb947",
@@ -607,6 +607,22 @@
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
+    },
+    "rev:filmcraft:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:slides[1].clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "FilmCraft의 Color Grading 작업 공간에서 Dawn.mp4 산악 풍경 클립의 Basic Correction Temperature(-55.2)를 조정하는 모습과 실시간 RGB Parade 스코프."
+    },
+    "rev:filmcraft:slides[3].alt": {
+      "h": "85349a30a4f4",
+      "t": "Tears of Steel 장면에 자막이 표시된 FilmCraft"
+    },
+    "rev:filmcraft:slides[3].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
     }
   }
 }

@@ -185,8 +185,8 @@
       "t": "**你的 Gmail 篩選器應該還能跑。** Google 會把它們套在收件郵件上。我們沒有配合 Agent-Native Mail 測試它們，連線後請檢查你的。"
     },
     "alt:gmail:app:mail.rev.good[2]": {
-      "h": "70738c709809",
-      "t": "**你能用鍵盤工作。** 我們的上架資訊表示你能用鍵盤在對話之間移動，並在回覆時看到討論串。"
+      "h": "0d2fbfad038b",
+      "t": "**你可以用鍵盤操作。**按 j 和 k 或方向鍵瀏覽對話，也能在回覆時查看整個討論串。"
     },
     "alt:gmail:app:mail.rev.bad[0]": {
       "h": "bd494a12f4db",
@@ -317,8 +317,8 @@
       "t": "開啟智慧功能後，Gmail 可用支援的語言免費摘要較長的對話。Agent-Native Mail 會在您提出要求時摘要對話。我們沒有在 Thunderbird 中找到內建的文字摘要功能。它的「郵件摘要」窗格只會列出您選取的郵件。"
     },
     "cmp:gmail:row:shortcuts.note": {
-      "h": "09a707bb526c",
-      "t": "許多 Gmail 快捷鍵在你在設定開啟前都是關閉的。我們的上架資訊表示你能用鍵盤瀏覽收件匣。Thunderbird 在應用程式選單列出鍵盤快捷鍵。"
+      "h": "c9784d4671d8",
+      "t": "許多 Gmail 快捷鍵預設為關閉，必須到設定中啟用。在 Agent-Native Mail 中，按 j 和 k 或方向鍵即可瀏覽對話。Thunderbird 的應用程式選單中有「Keyboard Shortcuts」。"
     },
     "cmp:gmail:row:share.note": {
       "h": "388363c948d7",
@@ -487,6 +487,10 @@
     "gr:alternatives/gmail:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報太少"
+    },
+    "alt:gmail:app:mail.rev.bad[1]": {
+      "h": "9ef6f9cfcc00",
+      "t": "**它可能無法取代你手機上的 Gmail 應用程式。**我們尚未確認是否有手機應用程式、離線郵件，或是在同一個清單中管理多個帳戶的功能。"
     }
   }
 }

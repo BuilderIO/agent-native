@@ -1,6 +1,6 @@
 import type { OriginalGuide } from "../types";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
+// i18n-copy-ignore: i18n-raw-literal-disable-file for English source translated by the guide loader.
 export const wisprFlow: OriginalGuide = {
   slug: "wispr-flow",
   name: "Wispr Flow",

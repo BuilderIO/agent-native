@@ -583,6 +583,14 @@
     "gr:reviews/graphviz:OmniGraffle:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
+    },
+    "rev:graphviz:note:connectors": {
+      "h": "533623bf3985",
+      "t": "In OmniGraffle bleibt die Linie an einer Form befestigt, wenn Sie diese verschieben. In Graphviz Online geben Sie die Verbindungen ein und können die Formen nicht ziehen."
+    },
+    "rev:graphviz:note:arrange": {
+      "h": "de1774bb12ad",
+      "t": "Beide verwenden dieselbe Layout-Engine. In OmniGraffle können Sie das Ergebnis außerdem von Hand anpassen."
     }
   }
 }

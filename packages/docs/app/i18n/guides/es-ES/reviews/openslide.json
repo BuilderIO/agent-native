@@ -427,6 +427,22 @@
     "gr:reviews/openslide:Open Slide:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Muy pocas opiniones"
+    },
+    "rev:openslide:note:pictures-and-charts": {
+      "h": "01968992bd0f",
+      "t": "En PowerPoint para Mac, añadimos una imagen y un gráfico que se actualizaba al cambiar sus números. La versión de terminal de Open Slide puede añadir imágenes, pero la versión de Agent-Native tiene desactivada la inserción de imágenes. Los gráficos requieren código."
+    },
+    "rev:openslide:note:themes": {
+      "h": "3adbf43a992f",
+      "t": "Los temas y los patrones de diapositivas de PowerPoint definen los colores, las fuentes y los diseños. En la versión de terminal de Open Slide, un agente puede aplicar las fuentes y los colores de un tema con nombre a toda la presentación."
+    },
+    "rev:openslide:note:shapes": {
+      "h": "3d23ccaa31f6",
+      "t": "PowerPoint permite escribir dentro de las formas y controlar su alineación y orden. Open Slide puede alinear y apilar rectángulos, rectángulos redondeados, elipses y líneas. No pudimos confirmar si se puede escribir dentro de ellas."
+    },
+    "rev:openslide:note:tables": {
+      "h": "612bb79aef77",
+      "t": "PowerPoint inserta una tabla editable. Open Slide no tiene ningún botón para añadirla, pero tú o un agente de programación podéis escribir una tabla en el código de la diapositiva."
     }
   }
 }

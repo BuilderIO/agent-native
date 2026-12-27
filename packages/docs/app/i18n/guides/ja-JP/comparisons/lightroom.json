@@ -509,8 +509,8 @@
       "t": "**まず編集済みの撮影一式を移し**、コピーの仕上がりが一致するまではLightroomのライブラリを残しておきましょう。"
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "2a1d37db23f6",
-      "t": "カタログと XMP の読み取りは開発者のドキュメントによるもので、テストはしていません。RAW の結果は実機テストです。一部の Nikon、Olympus、OM System ファイルは LightCraft ではプレビューのみ開けます。"
+      "h": "12287c6962b9",
+      "t": "RAW ファイルは開きましたが、カタログや XMP の読み込みは試していません。LightCraft では、一部の Nikon、Olympus、OM System のファイルがプレビューとしてのみ開きます。"
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -541,24 +541,24 @@
       "t": "デスクトップ版は Classic カタログをインポートします"
     },
     "alt:lightroom:compat.table.row[1].c[1]": {
-      "h": "03503d5da6ad",
-      "t": "大きなファイルでウェブ版がクラッシュします"
+      "h": "ff2a53a068aa",
+      "t": "大きな RAW ファイルを書き出すとウェブアプリがクラッシュしました"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
       "h": "2231e90d98dc",
       "t": "スマートコレクションは通常のアルバムになります。42 MP までの単体写真 5 枚はすべてフルサイズで書き出せました。**45～60 MP の 4 枚はすべて** Web アプリがクラッシュし、42 MP の写真を含む 8 件のバッチのうち 6 件でもクラッシュしました。"
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "e5326f9e8e28",
-      "t": "カタログ移行は不明です"
+      "h": "fadeeb627d97",
+      "t": "カタログを読み込めるか確認できていません"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",
       "t": "20枚中20枚が開けました"
     },
     "alt:lightroom:compat.table.row[2].c[2]": {
-      "h": "29f9de769d99",
-      "t": "RawTherapeeでフォルダ内のRAW写真20枚を開き、露出を変更して、20枚すべてをフルサイズのJPEGで書き出しました。カタログと編集内容の移行は未検証です。"
+      "h": "540614a1f0cd",
+      "t": "RawTherapee では、フォルダ内の RAW 写真20枚を開き、露出を変更した後、**20枚すべてをフルサイズの JPEG として書き出せました**。カタログや編集内容の引き継ぎは試していません。"
     },
     "alt:lightroom:cred[0].text": {
       "h": "a27a4e22587f",

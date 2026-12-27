@@ -5,8 +5,8 @@
       "t": "課堂投影片上的底線可能標出某個詞。如果您把 OneNote 筆記本移到其他應用程式，**您的筆跡會留在原位嗎**？"
     },
     "alt:onenote:overview": {
-      "h": "a3b47bcdb58d",
-      "t": "NoteCraft 自家的桌面應用程式會在一般資料夾中建立類似 OneNote 的筆記本，因此即使不使用它，您的頁面仍然看得懂。**筆跡在轉移時可能會偏移**，而且我們找不到能轉回可編輯 OneNote 筆記本的方法。AFFiNE 適合從頭開始，而不是搬移：在同一頁上書寫和使用白板，沒有筆記本結構需要沿用。無論選哪種方式，在確認搬移的頁面沒有問題之前，原始內容都會留在 OneNote。"
+      "h": "71766fd668ce",
+      "t": "NoteCraft 自家的桌面應用程式以一般資料夾為基礎，提供類似 OneNote 的筆記本介面，不過**移轉時筆跡可能會位移**，而且無法用可編輯的方式還原。AFFiNE 則是結合文件與白板的全新開始。"
     },
     "alt:onenote:orig.intro": {
       "h": "35c1ce8d838d",
@@ -325,8 +325,8 @@
       "t": "NoteCraft 搬筆記指南"
     },
     "alt:onenote:compat.table.takeaway": {
-      "h": "2156441df0ed",
-      "t": "搬一份副本，並在逐頁比較過之前保留 OneNote 原檔。"
+      "h": "b50dd3179049",
+      "t": "請先移轉副本，並且**逐頁比對前都保留 OneNote 原始檔**。"
     },
     "alt:onenote:compat.table.caption": {
       "h": "fb836b7862bd",
@@ -385,12 +385,12 @@
       "t": "NoteCraft 可以匯入 OneNote 筆記本，但**搬移時圖片和筆跡可能會改變**。AFFiNE 將 OneNote 匯入功能標示為實驗性。"
     },
     "cmp:onenote:takeaway": {
-      "h": "4a6ee144c929",
-      "t": "選擇 NoteCraft 桌面應用程式來打開舊筆記本，並將頁面存放在可備份的資料夾中。**請保留原始檔，直到您確認複本沒有問題。**\n\n如果是要開始新專案，且需要結合文字和草圖，請選擇 AFFiNE。如果您需要共用筆記本，或筆跡必須留在原本的位置，請繼續使用 OneNote。\n\n如果筆記本屬於您的學校或雇主，請先確認是否可以複製。"
+      "h": "941c3adefbae",
+      "t": "**如果要開啟舊筆記本，並將頁面存放在方便備份的資料夾中，請選擇 NoteCraft 桌面應用程式。**在確認副本可靠之前，請保留原始檔。\n\n**如果想重新開始，並結合寫作與草圖，請選擇 AFFiNE。**若要共用筆記本，或筆跡必須留在原處，請繼續使用 OneNote。\n\n若筆記本屬於學校或雇主，複製前請先詢問。"
     },
     "cmp:onenote:method": {
-      "h": "720cbf47a36e",
-      "t": "NoteCraft 網頁版 0.0.42 的「File」選單可以正常使用，但在 Agent-Native Desktop 的 0.0.34 中會卡住。\n\n我們參考了匯入 OneNote 筆記本的大學指南和文件。無法確認目前版本是否能在不使用帳戶的情況下啟動。\n\nNoteCraft 的功能評分為 C。在 Agent-Native Desktop 中，我們使用 NoteCraft 0.0.34 時，從 Send Page 匯出會出現錯誤，因此無法匯出筆記本。我們提供的版本也沒有錄音和分區鎖定功能。\n\nHomebrew 列出的 Mac 版 OneNote 新版本涵蓋我們查詢的 12 個月份。\n\n排除預覽版、行動版更新和沒有發行說明的版本號後，AFFiNE 的開發評分從 C 降為 D。\n\n我們在 Mac 上使用自己的筆記測試 NoteCraft 0.0.42，也用它的匯入工具處理了五本學生公開分享的真實課程筆記本，並在 NoteCraft 中開啟其中一本。這些筆記本屬於其他人，因此我們不會展示。我們根據 AFFiNE 公開的程式碼和文件進行評估。圖片中的 AFFiNE 白板和頁面是我們在 Mac 上使用 0.27.4 版自行製作的。2026 年 12 月 24 日，我們在 Mac 上使用 Agent-Native Desktop 0.2.2099 測試 NoteCraft 0.0.34。我們關閉並重新開啟應用程式，點選「File」並嘗試匯出筆記本。我們沒有登入 OneNote。由於無法在 OneNote 中確認，我們未將筆記本和分區整理功能列入功能表。OneNote 圖片由 Microsoft 提供。\n\n每則報告都由一位使用者描述自己的使用經驗。各應用程式的使用者回饋來源列在其報告旁。評分時，正面評價計 1 分，褒貶不一計 0.5 分，因此 100 分代表所有人都給予正面評價。應用程式至少有 10 則相關報告才會獲得評分；錯誤回報清單不列入計算，因為使用者通常會在遇到問題時前往查看。\n\n圖片中的展覽是範例規劃。版畫是葛飾北齋的真跡，來自 The Met 的 Open Access 收藏。"
+      "h": "25d52b164dd9",
+      "t": "在 NoteCraft 網頁版 0.0.42 中，File 選單可以正常使用；但在 Agent-Native Desktop 的 0.0.34 版中會凍結。\n\n我們參考了大學指南和文件來了解 OneNote 筆記本的匯入方式。無法確認目前版本是否可以在沒有帳戶的情況下啟動。\n\nNoteCraft 的功能評等為 C。在 Agent-Native Desktop 中，我們嘗試從 Send Page 匯出時，NoteCraft 0.0.34 顯示錯誤，因此無法匯出筆記本。我們提供的版本也沒有錄音和區段鎖定功能。\n\n我們查閱的 12 個月份中，Homebrew 每個月都列出 OneNote for Mac 的新版本。\n\n排除預覽版、行動版更新和沒有發行說明的版本號後，AFFiNE 的開發評等從 C 降為 D。\n\n我們在 Mac 上使用自己的筆記測試 NoteCraft 0.0.42，也用它的匯入工具處理了五本學生公開分享的真實課程筆記本，並在 NoteCraft 中開啟其中一本。由於這些筆記本屬於他人，我們不會展示。我們使用 AFFiNE 公開的 0.27.4 版程式碼和文件。圖片中的 AFFiNE 白板和頁面是我們在 Mac 上用 0.27.4 版自行建立的。2026 年 12 月 24 日，我們在 Mac 上透過 Agent-Native Desktop 0.2.2099 測試 NoteCraft 0.0.34。我們結束並重新開啟應用程式，點選 File，然後嘗試匯出筆記本。我們沒有登入 OneNote。由於無法在 OneNote 中確認，我們沒有把筆記分類到筆記本和區段的功能列入功能表。OneNote 圖片由 Microsoft 提供。\n\n每則報告都是一位使用者描述自己的使用經驗。各應用程式的使用者回饋來源都列在其報告旁。評分時，正面評價計 1 分，褒貶參半計 0.5 分，因此 100 分代表所有人都給予正面評價。應用程式至少有 10 則相關報告才會獲得評等；錯誤回報清單不列入計算，因為使用者通常會在發生問題時前往查看。\n\n圖片中的展覽是範例規劃。版畫是葛飾北齋的真跡，來自 The Met 的 Open Access 收藏。"
     },
     "cmp:onenote:row:write-anywhere.note": {
       "h": "ccc27b957ee6",
@@ -425,8 +425,8 @@
       "t": "NoteCraft 在你設定它的文字讀取器後，能讀拉丁字母的印刷字。我們沒有試過這項。AFFiNE 的搜尋涵蓋圖片說明，不含圖片裡的字詞。"
     },
     "cmp:onenote:row:password.note": {
-      "h": "339bc0483e91",
-      "t": "OneNote 可以逐一鎖定分區。NoteCraft 桌面應用程式可以鎖定分區，但 Agent-Native 版本不行。兩者都無法匯入 OneNote 中受密碼保護的分區。我們在 AFFiNE 0.27.4 的公開程式碼中找不到筆記密碼鎖定功能，而且相關功能請求仍未解決。"
+      "h": "84285e517700",
+      "t": "OneNote 一次只能鎖定一個區段。NoteCraft 桌面應用程式可以鎖定區段，但 Agent-Native 版本不行。兩者都無法匯入 OneNote 受密碼保護的區段。我們在 AFFiNE 公開程式碼中找不到筆記密碼鎖定功能，目前仍有一項相關請求尚未處理。"
     },
     "cmp:onenote:row:open-onenote.note": {
       "h": "a0d417e402c6",
@@ -485,8 +485,8 @@
       "t": "Hacker News，2024"
     },
     "cmp:onenote:fb[1].love": {
-      "h": "a279f34f7877",
-      "t": "**一位使用者說 NoteCraft 是他們終於找到的 OneNote 替代品**，不過他們在等它的觸控與筆支援運作。另一位喜歡它在 OneNote 之上增加的東西。"
+      "h": "ff5b111f8dc0",
+      "t": "有位使用者稱 NoteCraft 是**終於找到的 OneNote 替代方案**，但仍在等觸控和筆功能正常運作。另一位使用者則喜歡它比 OneNote 多出的功能。"
     },
     "cmp:onenote:fb[1].miss": {
       "h": "3a0509e94413",
@@ -521,8 +521,8 @@
       "t": "OneNote 免費嗎？"
     },
     "cmp:onenote:qa[0][1]": {
-      "h": "4dc687b8e7d4",
-      "t": "是。網頁版 OneNote 用 Microsoft 帳戶免費。"
+      "h": "683c7e0d2a58",
+      "t": "**可以。**OneNote 網頁版可搭配 Microsoft 帳戶免費使用。"
     },
     "cmp:onenote:qa[0][2]": {
       "h": "6f3b27e34c64",
@@ -533,8 +533,8 @@
       "t": "任何免費應用程式能開 OneNote 檔案嗎？"
     },
     "cmp:onenote:qa[1][1]": {
-      "h": "5b753e498569",
-      "t": "可以。NoteCraft 的電腦應用程式能開 OneNote 節區與整本筆記本，不過筆跡可能偏移。"
+      "h": "5fd8c7fe8a49",
+      "t": "**NoteCraft 桌面應用程式**可以開啟 OneNote 區段和整本筆記本，但筆跡可能會位移。"
     },
     "cmp:onenote:qa[1][2]": {
       "h": "90e754cb0768",
@@ -545,8 +545,8 @@
       "t": "最好的免費 OneNote 替代品是什麼？"
     },
     "cmp:onenote:qa[2][1]": {
-      "h": "9e777d7c3063",
-      "t": "若你有舊筆記本或愛 OneNote 版面，選 NoteCraft 自己的桌面應用程式。重新開始選 AFFiNE。"
+      "h": "54db9373d40f",
+      "t": "**若你有舊筆記本或想沿用 OneNote 的版面，請選擇 NoteCraft 桌面應用程式**；若想重新開始，請選擇 **AFFiNE**。"
     },
     "cmp:onenote:qa[2][2]": {
       "h": "7cadf54261fb",
@@ -557,8 +557,8 @@
       "t": "我能匯出工作用的 OneNote 筆記本嗎？"
     },
     "cmp:onenote:qa[3][1]": {
-      "h": "dd59cfe426ff",
-      "t": "不能從網頁版。它的匯出只對個人 OneDrive 裡的筆記本有效，不對工作或學校帳戶。把工作筆記搬到個人帳戶前先問雇主。"
+      "h": "c70e0deffc6d",
+      "t": "**網頁版無法匯出**，只能將筆記本匯出到個人 OneDrive。若要移轉工作筆記，請先詢問雇主。"
     },
     "cmp:onenote:qa[3][2]": {
       "h": "6d20ccdbd48c",
@@ -593,8 +593,8 @@
       "t": "還無法測試"
     },
     "gr:alternatives/onenote:NoteCraft:Performance.s": {
-      "h": "4056fd6d012b",
-      "t": "我們在 Linux 上將一則 90,000 字的筆記貼到 NoteCraft 和 AFFiNE，但尚未找到三項能在兩者中公平計時的工作。"
+      "h": "d0d1e73f7f79",
+      "t": "我們在 Mac 上把一份約 176,000 字的指南貼到 NoteCraft。所有文字都成功貼上，但頁面一直停留在頂端，因此計時器無法判斷貼上何時完成。"
     },
     "gr:alternatives/onenote:NoteCraft:Performance.st": {
       "h": "6cd49c0652e4",

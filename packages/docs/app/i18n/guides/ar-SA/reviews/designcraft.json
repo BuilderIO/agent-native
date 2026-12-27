@@ -431,6 +431,58 @@
     "gr:reviews/designcraft:DesignCraft:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "غير مُقيّم"
+    },
+    "rev:designcraft:note:open-indd-files": {
+      "h": "7525bfb6deb9",
+      "t": "يحوّل DesignCraft ملفات InDesign عند فتحها ويحذف الحواشي الختامية بصمت. وفقدت الملفات الأربعة التي فتحناها بعض النصوص، كما افتقدت ثلاثة منها خطوطًا."
+    },
+    "rev:designcraft:note:paragraph-and-character-styles": {
+      "h": "177a87bb8e9f",
+      "t": "عند تغيير نمط في DesignCraft، يتحدّث النص الذي يستخدمه. ويعرض التطبيقان دعمًا لتنسيق النص المطابق لنمط معيّن، مثل كل الأسعار."
+    },
+    "rev:designcraft:note:parent-pages": {
+      "h": "b1519ff20cb7",
+      "t": "ضع أرقام الصفحات والرسومات المتكررة في صفحة رئيسية لتحديث كل الصفحات التي تستخدمها."
+    },
+    "rev:designcraft:note:tables": {
+      "h": "15204838629a",
+      "t": "يتعامل DesignCraft مع الترويسات والخلايا المدمجة والجداول الممتدة على عدة صفحات. بعض خيارات الجداول في InDesign غير متوفرة."
+    },
+    "rev:designcraft:note:warnings-before-you-print-and-packaging": {
+      "h": "5c7571b74a89",
+      "t": "يعرض InDesign وDesignCraft الخطوط والصور المفقودة والنصوص التي لا تتسع، ويمكنهما جمع كل شيء في مجلد واحد."
+    },
+    "rev:designcraft:note:spelling-and-hyphenation-in-many-languages": {
+      "h": "9597bfdcee49",
+      "t": "يحتوي DesignCraft على قاموس إملائي باللغة الإنجليزية. تحتاج اللغات الأخرى إلى قاموس تثبّته، ويشمل تقسيم الكلمات نحو عشرين لغة."
+    },
+    "rev:designcraft:note:save-indd-files": {
+      "h": "e6f4e02bf599",
+      "t": "لا يمكن لـ DesignCraft حفظ ملف .indd. صدّر IDML لإرسال التخطيط مجددًا إلى InDesign."
+    },
+    "rev:designcraft:note:share-a-link-for-comments": {
+      "h": "8c728da17c1f",
+      "t": "يمكنك في InDesign جمع التعليقات عبر رابط ويب. أما في DesignCraft، فأرسل ملف PDF."
+    },
+    "rev:designcraft:note:see-each-ink-before-printing": {
+      "h": "04fca9f73b20",
+      "t": "يتيح لك كلا التطبيقين معاينة لون حبر واحد في كل مرة، بما في ذلك الألوان الخاصة."
+    },
+    "rev:designcraft:note:epub-books": {
+      "h": "8c3ae2c1a4f1",
+      "t": "يصدّر كلا التطبيقين ملفات EPUB. في DesignCraft، ظهر الفصلان في جدول المحتويات بعد أن عيّنا العناوين من المستوى h1، وفعّلنا Split Document، وقسّمنا حسب علامات التصدير. في DesignCraft، تتحول الصفحات الثابتة إلى صور، لذا تحقّق من ترتيب القراءة بشكل منفصل."
+    },
+    "rev:designcraft:note:contents-indexes-and-multi-file-books": {
+      "h": "047787fbad0d",
+      "t": "يمكن لـ DesignCraft جمع الفصول في كتاب وإنشاء جدول محتويات واحد. لكنه لا يستطيع إنشاء فهرس واحد للكتاب كله."
+    },
+    "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
+      "h": "a2c6ce0a77f2",
+      "t": "يسمّي التطبيقان هذه الميزة Data Merge. لا يمكنك اختيار جدول بيانات هنا، لذا استخدم InDesign أو تطبيق DesignCraft المنفصل لسطح المكتب لإرسال المراسلات."
+    },
+    "rev:designcraft:note:indesign-plug-ins-and-scripts": {
+      "h": "2b589968304b",
+      "t": "يدعم DesignCraft نصوصه البرمجية ومساعدي الذكاء الاصطناعي. ولا تعمل فيه إضافات InDesign أو نصوصه البرمجية."
     }
   }
 }

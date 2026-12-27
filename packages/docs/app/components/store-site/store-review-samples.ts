@@ -442,7 +442,7 @@ const feedback: Partial<Record<string, string>> = {
   opencode:
     "One user liked coding with local models. Another said their small server froze at startup.",
   openclaw:
-    "One user shared daily trip plans in WhatsApp. Another reported a costly first day with Opus.",
+    "One user shared daily trip plans in WhatsApp, which is disabled in the Store edition. Another reported a costly first day with Opus.",
   musescore:
     "One user liked hearing notes played back. Another found the strict bar lengths frustrating.",
   hyperframes:

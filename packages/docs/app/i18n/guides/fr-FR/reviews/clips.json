@@ -399,6 +399,50 @@
     "gr:reviews/clips:Cap:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Pas encore testable"
+    },
+    "rev:clips:note:trim": {
+      "h": "6503883fbe13",
+      "t": "Loom nécessite son forfait Business. Clips permet de raccourcir un clip sur une timeline gratuitement."
+    },
+    "rev:clips:note:transcripts": {
+      "h": "4718234c6e5f",
+      "t": "Loom crée des transcriptions avec tous ses forfaits. Clips essaie d’abord de transcrire sur votre appareil. Si cela échoue, il peut utiliser des crédits IA."
+    },
+    "rev:clips:note:ai": {
+      "h": "f049e4e53768",
+      "t": "Les résumés et les chapitres de Loom nécessitent son forfait Business + AI. Dans Clips, ils utilisent des crédits IA, et Builder.io en inclut quelques-uns gratuitement."
+    },
+    "rev:clips:note:download": {
+      "h": "f9f0f085d651",
+      "t": "Le forfait gratuit Starter de Loom ne permet pas les téléchargements. Clips crée le MP4 dans votre navigateur, qui peut manquer de mémoire si la vidéo modifiée dure plus de dix minutes."
+    },
+    "rev:clips:note:join": {
+      "h": "b07162ed82c6",
+      "t": "Loom nécessite son forfait Business. Clips assemble les enregistrements en une seule vidéo de 2 Go maximum, mais nous ne l’avons pas essayé avec de longs enregistrements."
+    },
+    "rev:clips:note:cleanup": {
+      "h": "c7adcd54b4c7",
+      "t": "Loom nécessite son forfait Business + AI. Dans Clips, un assistant IA s’en charge, vous devez donc avoir un compte IA."
+    },
+    "rev:clips:note:hide": {
+      "h": "cd39e9577639",
+      "t": "Avec un forfait payant et uniquement grâce à son extension Chrome, Loom peut flouter des parties d’une page web avant l’enregistrement. Dans Clips, vous dessinez un cadre après l’enregistrement, mais rien n’est masqué tant que vous n’avez pas choisi Burn in, ce qui supprime définitivement l’original. Regardez toute la vidéo avant de la partager."
+    },
+    "rev:clips:note:password": {
+      "h": "c52a2b06e9a0",
+      "t": "Loom nécessite un forfait payant. Dans Clips, vous en ajoutez un au moment du partage."
+    },
+    "rev:clips:note:storage": {
+      "h": "186e88017023",
+      "t": "Loom conserve vos vidéos pour vous. Dans Clips, vous connectez Builder.io, qui propose une formule gratuite, ou votre propre espace de stockage."
+    },
+    "rev:clips:note:logs": {
+      "h": "d331ac432c73",
+      "t": "Loom nécessite son forfait Business + AI ou Enterprise et son extension Chrome. Clips nécessite son extension Chrome gratuite."
+    },
+    "rev:clips:note:phone": {
+      "h": "817cc209eef2",
+      "t": "Loom propose des applications pour iPhone et Android. Nous n’avons pas trouvé d’application Clips à installer sur un téléphone."
     }
   }
 }

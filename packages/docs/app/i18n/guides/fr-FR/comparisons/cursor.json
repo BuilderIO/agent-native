@@ -33,8 +33,8 @@
       "t": "**Tab devine où vous allez.** Un utilisateur le décrit en remplissant les noms de fichiers et en ajoutant des importations Python en appuyant simplement sur Tab. Certaines personnes qui ont essayé de partir l’ont raté."
     },
     "alt:cursor:orig.rev.good[1]": {
-      "h": "522c9fdaad1f",
-      "t": "**Vous pouvez annuler une mauvaise modification de l'IA.** La documentation du Cursor indique qu'il enregistre un point avant chaque changement important, vous pouvez donc y revenir et demander à nouveau."
+      "h": "b1221594b1a7",
+      "t": "**Vous pouvez annuler une modification de l’IA qui ne vous convient pas.** Cursor indique qu’il enregistre un point de restauration avant chaque changement important. Vous pouvez y revenir et lui demander de réessayer."
     },
     "alt:cursor:orig.rev.good[2]": {
       "h": "21729826cdef",
@@ -85,8 +85,8 @@
       "t": "Qu'est-ce qui a changé lorsque Cursor est devenu Grok Build ?"
     },
     "alt:cursor:orig.rev.qa[0].a": {
-      "h": "526b4c1fd583",
-      "t": "**Pas grand-chose, d’après ses créateurs.** L’application principale fonctionne comme avant le changement de nom. Nous l’appelons Cursor ici, car c’est le nom que la plupart des gens connaissent."
+      "h": "c177f2277113",
+      "t": "**Pas beaucoup, d’après les créateurs de Cursor.** L’application principale fonctionne comme avant le changement de nom. Nous l’appelons Cursor ici, car c’est le nom que la plupart des gens connaissent."
     },
     "alt:cursor:orig.rev.qa[0].sources[0]": {
       "h": "9b74160c4e98",
@@ -113,8 +113,8 @@
       "t": "Dans quelle mesure l’éditeur et les agents s’entendent-ils ?"
     },
     "alt:cursor:orig.rev.qa[2].a": {
-      "h": "047246a0cafb",
-      "t": "**Eh bien, si vous êtes satisfait de deux fenêtres.** Le guide du Cursor décrit une fenêtre d'agents distincte, et un développeur la garde ouverte à côté de l'éditeur sur le même projet, basculant entre les deux. Si vous écrivez principalement le code vous-même, l’éditeur ressemble toujours beaucoup à VS Code."
+      "h": "03654dffb992",
+      "t": "**Oui, si deux fenêtres vous conviennent.** Cursor a une fenêtre dédiée aux agents. Un développeur la laisse ouverte à côté de l’éditeur pour le même projet et passe de l’une à l’autre. Si vous écrivez vous-même la plupart du code, l’éditeur ressemble toujours beaucoup à VS Code."
     },
     "alt:cursor:orig.rev.qa[2].sources[0]": {
       "h": "615477fbd00c",
@@ -205,8 +205,8 @@
       "t": "L’héberger vous-même en vaut-il la peine ?"
     },
     "alt:cursor:app:code-server.rev.qa[1].a": {
-      "h": "11f9f706bf7a",
-      "t": "**C'est le cas si vous souhaitez coder à partir d'une tablette ou de n'importe quel navigateur pendant que le travail s'exécute sur une autre machine.** Le problème est la sécurité, car toute personne qui se connecte peut exécuter des commandes sur l'hôte. Le guide de configuration recommande de garder le serveur privé et de se connecter via SSH, ou d'utiliser HTTPS avec un mot de passe."
+      "h": "e8f1862693f8",
+      "t": "**Oui, si vous voulez coder depuis une tablette ou n’importe quel navigateur pendant que le travail s’effectue sur une autre machine.** Attention à la sécurité : toute personne connectée peut exécuter des commandes sur l’hôte. Gardez le serveur privé et connectez-vous par SSH, ou utilisez HTTPS avec un mot de passe."
     },
     "alt:cursor:app:code-server.rev.qa[1].sources[0]": {
       "h": "0ddaa0a6a17b",
@@ -261,8 +261,8 @@
       "t": "**Les gens louent la rapidité avec laquelle cela se sent.** Une personne qui a changé dit que cela ne traîne pas et ne consomme pas toute sa mémoire."
     },
     "alt:cursor:app:zed.rev.good[1]": {
-      "h": "7bdd163891ca",
-      "t": "**Votre agent préféré peut emménager.** La documentation de Zed indique que Claude Code, Codex et même le propre agent de Cursor s'exécutent dans son panneau, et vous vous connectez à chacun avec votre propre compte."
+      "h": "747d51ff749e",
+      "t": "**Votre agent préféré peut s’y installer.** Zed indique que Claude Code, Codex et même l’agent de Cursor peuvent fonctionner dans son panneau. Vous vous connectez à chacun avec votre propre compte."
     },
     "alt:cursor:app:zed.rev.good[2]": {
       "h": "fca1c8bab4ec",
@@ -273,8 +273,8 @@
       "t": "**Cursor Tab reste dans Cursor.** Zed suggère également des modifications, mais un développeur est revenu à Cursor pour la façon dont Tab récupère une modification dans les fichiers."
     },
     "alt:cursor:app:zed.rev.bad[1]": {
-      "h": "c775e80fc459",
-      "t": "**Zed ne fournit pas de machine cloud.** Son guide décrit les agents en cours d'exécution sur votre ordinateur ou sur celui auquel vous vous connectez. Les agents cloud de Cursor continuent de fonctionner même après la fermeture de votre ordinateur portable. Sur les nouveaux forfaits individuels, ils commencent à $30 par mois avec Premium."
+      "h": "008ae53b4041",
+      "t": "**Zed ne fournit pas de machine dans le cloud.** Zed indique que vous pouvez exécuter des agents sur votre ordinateur ou sur une machine à laquelle vous vous connectez. Les agents cloud de Cursor continuent de fonctionner après la fermeture de votre ordinateur portable. Les nouveaux forfaits individuels commencent à $30 par mois avec Premium."
     },
     "alt:cursor:app:zed.rev.bad[2]": {
       "h": "4bd221659856",
@@ -361,8 +361,8 @@
       "t": "Zed sur les raccourcis"
     },
     "alt:cursor:compat.table.takeaway": {
-      "h": "08623f01f6b4",
-      "t": "Vérifiez d'abord les extensions dans Open VSX et conservez l'ancien éditeur jusqu'à ce que vos outils correspondent."
+      "h": "ce5818d753c3",
+      "t": "**Vérifiez d’abord les extensions sur Open VSX** et gardez votre ancien éditeur jusqu’à ce que vos outils soient compatibles."
     },
     "alt:cursor:compat.table.caption": {
       "h": "ae921d6f28a4",
@@ -633,8 +633,8 @@
       "t": "Zed intègre le mode Vim. Cursor propose une extension gratuite. Open VSX répertorie Vim,, et VS Code (OSS) l’installe depuis Open VSX."
     },
     "cmp:cursor:row:own-keys.note": {
-      "h": "07f176df3177",
-      "t": "Pour les suggestions en Cursor et VS Code (OSS), l'extension gratuite Twinny (4.3.28) accepte les clés Mistral, DeepSeek ou OpenRouter. Sur les nouveaux forfaits individuels, l’utilisation de votre clé dans le chat de Cursor nécessite Premium. Zed accepte également les clés pour les suggestions. Le fournisseur peut facturer l'utilisation."
+      "h": "908e82486f95",
+      "t": "Pour obtenir des suggestions dans Cursor et VS Code (OSS), l’extension gratuite Twinny accepte les clés Mistral, DeepSeek ou OpenRouter. Avec les nouveaux forfaits individuels, l’utilisation de votre clé dans le chat intégré de Cursor nécessite Premium. Zed accepte aussi les clés pour les suggestions. Le fournisseur peut facturer l’utilisation."
     },
     "cmp:cursor:row:local-models.note": {
       "h": "5a6eeba64200",

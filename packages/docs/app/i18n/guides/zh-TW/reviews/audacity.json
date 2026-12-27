@@ -471,6 +471,18 @@
     "gr:reviews/audacity:Adobe Audition:Development.st": {
       "h": "5f1009f86533",
       "t": "沒有公開紀錄"
+    },
+    "rev:audacity:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "兩者都能剪下、修剪並移動錄影片段。"
+    },
+    "rev:audacity:note:fades": {
+      "h": "c51bcfdc5946",
+      "t": "兩者都能淡入淡出片段，也能在兩段片段交接處加入交叉淡化。"
+    },
+    "rev:audacity:note:loudness": {
+      "h": "4ead3e5f8da2",
+      "t": "Audition 可一次調整多段片段的音量，使其一致。Audacity 則會將您選取的音訊調整到一個音量目標，因此必須逐段匹配。"
     }
   }
 }

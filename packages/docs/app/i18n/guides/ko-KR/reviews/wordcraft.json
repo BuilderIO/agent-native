@@ -529,8 +529,8 @@
       "t": "Word에서는 문서를 번역할 수 있습니다. WordCraft에서는 할 수 없습니다."
     },
     "rev:wordcraft:note:runs-on-linux": {
-      "h": "2f560599a733",
-      "t": "WordCraft는 Linux 데스크톱 앱을 제공합니다."
+      "h": "8ab88f305408",
+      "t": "WordCraft는 Linux 데스크톱 앱을 제공합니다. Microsoft가 현재 Linux용 Word 버전을 제공하는지는 확인하지 못했습니다."
     },
     "rev:wordcraft:note:citations": {
       "h": "1994bb62b69f",
@@ -735,6 +735,14 @@
     "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:wordcraft:note:word-files": {
+      "h": "99224435edcc",
+      "t": "두 앱 모두 .docx 파일을 열고, 편집하고, 저장할 수 있습니다."
+    },
+    "rev:wordcraft:note:print": {
+      "h": "ee7f8a78391a",
+      "t": "Chrome에서 WordCraft는 2페이지와 3페이지를 PDF로 인쇄했습니다. Agent-Native Desktop에서는 Print를 눌러도 아무 반응이 없었습니다. Word에는 페이지 범위 선택 기능이 있었지만, 여기서 인쇄하지는 않았습니다."
     }
   }
 }

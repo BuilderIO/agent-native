@@ -399,6 +399,10 @@
     "gr:reviews/hyperframes:HyperFrames:Performance.st": {
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
+    },
+    "rev:hyperframes:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "يمكن لكليهما إنشاء إطارات مفتاحية للموضع والحجم والدوران والشفافية."
     }
   }
 }

@@ -439,6 +439,10 @@
     "gr:reviews/appflowy:Notion:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
+    },
+    "rev:appflowy:note:format-pages": {
+      "h": "9972eb490b37",
+      "t": "Les deux prennent en charge les titres, les listes, les cases à cocher et les images. Les pages Notion que nous avons utilisées comprenaient ces quatre éléments."
     }
   }
 }

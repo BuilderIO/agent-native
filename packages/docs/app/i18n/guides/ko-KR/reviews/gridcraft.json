@@ -735,6 +735,54 @@
     "orig:excel:st:pivottable-totals.img[1].alt": {
       "h": "645992b16433",
       "t": "같은 총합 $147,567이 표시된 GridCraft 웹 버전의 피벗 테이블"
+    },
+    "rev:gridcraft:note:print-sheet": {
+      "h": "8e512f16b964",
+      "t": "Excel에서는 인쇄 영역, 방향, 배율을 선택할 수 있습니다. Chrome에서 GridCraft를 사용했을 때는 선택 영역을 인쇄하고, 가로 방향을 선택하고, 시트 한 장을 한 페이지에 맞출 수 있었습니다. Agent-Native Desktop에서는 Print를 눌러도 아무 일도 일어나지 않았습니다."
+    },
+    "rev:gridcraft:note:csv": {
+      "h": "19677e747083",
+      "t": "두 앱 모두 CSV 파일을 편집할 수 있는 열로 엽니다. GridCraft는 구분 기호와 텍스트 인코딩을 추정하므로 열과 문자가 제대로 표시되는지 확인하세요."
+    },
+    "rev:gridcraft:note:tables": {
+      "h": "2d2f7b40f16c",
+      "t": "두 앱 모두 합계 행을 추가할 수 있습니다. GridCraft에서는 표 바로 아래에 입력해도 새 행이 표에 포함되지 않았습니다."
+    },
+    "rev:gridcraft:note:split-column": {
+      "h": "17f0d7fe7d2a",
+      "t": "두 앱 모두 전체 이름이 있는 열을 한 단계로 이름과 성으로 나눌 수 있습니다."
+    },
+    "rev:gridcraft:note:format-cells": {
+      "h": "72685f06b238",
+      "t": "두 앱 모두 숫자, 날짜, 통화 형식을 지정하고 셀 색상과 테두리를 설정할 수 있습니다."
+    },
+    "rev:gridcraft:note:freeze-panes": {
+      "h": "f287a3a38c06",
+      "t": "두 앱 모두 스크롤할 때 머리글 행과 첫 번째 열이 계속 보이도록 고정할 수 있습니다."
+    },
+    "rev:gridcraft:note:several-sheets": {
+      "h": "6849c5b8e55f",
+      "t": "두 앱 모두 시트를 추가하고, 이동하고, 복사할 수 있습니다. 한 시트의 수식에서 다른 시트의 값을 참조할 수 있습니다."
+    },
+    "rev:gridcraft:note:conditional-formatting": {
+      "h": "5a15b99008e0",
+      "t": "두 앱 모두 셀 값이 설정한 기준을 넘으면 셀 색상이 바뀌도록 설정할 수 있습니다."
+    },
+    "rev:gridcraft:note:lookups": {
+      "h": "eb8eb4ed745f",
+      "t": "두 앱 모두 다른 목록에서 정확히 일치하는 항목을 찾을 수 있습니다. 예를 들어 제품 가격을 찾을 수 있습니다."
+    },
+    "rev:gridcraft:note:conditional-totals": {
+      "h": "00a4839e43dd",
+      "t": "두 앱 모두 여러 조건으로 계산할 수 있는 SUMIFS, COUNTIFS, AVERAGEIFS 함수를 제공합니다."
+    },
+    "rev:gridcraft:note:dropdowns": {
+      "h": "114593abde35",
+      "t": "두 앱 모두 입력값을 목록이나 숫자 범위로 제한할 수 있습니다."
+    },
+    "rev:gridcraft:note:named-ranges": {
+      "h": "a5c61d010d00",
+      "t": "두 앱 모두 범위에 이름을 지정해 두고 수식에서 그 이름을 사용할 수 있습니다."
     }
   }
 }

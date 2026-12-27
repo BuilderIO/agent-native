@@ -57,8 +57,8 @@
       "t": "T3 Code를 사용하면 코딩 에이전트를 하나의 받은 편지함에서 관리할 수 있습니다. 휴대폰으로 작업 진행 상황을 확인할 수 있지만, 컴퓨터를 켜 두어야 합니다."
     },
     "rev:t3:v.intro": {
-      "h": "b1ccfc51af1e",
-      "t": "**여러 코딩 작업을 동시에 진행하면서 어떤 작업에 답변이 필요한지 알고 싶다면 T3 Code가 잘 맞습니다.** 대화가 많아지면 잠시 화면에서 사라졌다가 에이전트가 작업을 마치거나 질문이 생기면 다시 나타납니다. Conductor에서 옮겨 온다면 각 에이전트가 파일을 편집할 위치를 확인하세요.\n\n별도의 사본을 선택하지 않으면 T3 Code는 기존 프로젝트에서 시작합니다."
+      "h": "da4f8a69ed6b",
+      "t": "**여러 코딩 에이전트가 동시에 실행될 때, 어떤 에이전트가 답변을 기다리는지 어떻게 알 수 있을까요?** 바쁜 대화는 잠시 뒤로 물러나 있다가 에이전트가 작업을 마치거나 질문이 생기면 다시 나타납니다. Conductor에서 옮겨오는 경우라면, 각 에이전트가 어느 위치의 파일을 수정하는지 확인해 보세요.\n\nT3 Code는 별도의 사본을 선택하지 않는 한 기존 프로젝트에서 바로 시작됩니다."
     },
     "rev:t3:v.good[0]": {
       "h": "724062b9a155",
@@ -453,12 +453,56 @@
       "t": "테스트하지 않음"
     },
     "gr:reviews/t3:T3 Code:Performance.s": {
-      "h": "8980e52f8422",
-      "t": "아직 T3 Code와 Emdash의 속도를 측정해 비교하지 않았습니다. 두 앱의 문제 때문이 아니라 테스트 지침의 오류 때문에 시험 실행을 중단했습니다."
+      "h": "26e3de8e843b",
+      "t": "T3 Code와 Emdash에서 같은 절차가 작동하도록 한 가지 방법으로 정리하지 못해 비교할 수 있는 시간 기록이 없습니다."
     },
     "gr:reviews/t3:T3 Code:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
+    },
+    "rev:t3:note:several-agents": {
+      "h": "cd5186cb4278",
+      "t": "Conductor에는 에이전트가 포함되어 있습니다. T3 Code에서는 Claude Code와 Codex를 설치할 수 있습니다. OpenCode는 직접 추가해야 합니다."
+    },
+    "rev:t3:note:comment-lines": {
+      "h": "631d91d4caa9",
+      "t": "댓글은 지시사항으로 에이전트에 전달됩니다."
+    },
+    "rev:t3:note:agent-finished": {
+      "h": "3ab5a1e130ab",
+      "t": "T3 Code는 현재 실행 중인 스레드를 Working 섹션에 모아 두었다가 작업이 끝나거나 실패하거나 입력이 필요할 때 다시 표시합니다. Conductor에서도 같은 방식인지 확인하지 않았습니다."
+    },
+    "rev:t3:note:pull-requests": {
+      "h": "c238091bfb46",
+      "t": "Conductor에는 병합을 막고 있는 항목을 보여 주는 Checks 페이지가 있습니다. T3 Code에서는 변경된 줄에 댓글을 달고, 댓글을 에이전트에게 보낸 다음 T3 Code를 벗어나지 않고 풀 리퀘스트를 열어 병합할 수 있습니다."
+    },
+    "rev:t3:note:setup-scripts": {
+      "h": "425230d405b4",
+      "t": "새 복사본을 만들 때 설정 스크립트를 실행하도록 각각 설정할 수 있습니다. 에이전트가 복사본을 만들면 T3 Code는 스크립트를 건너뜁니다. 단, 에이전트에 Full access가 있으면 실행합니다."
+    },
+    "rev:t3:note:several-repositories": {
+      "h": "d298e8e23c21",
+      "t": "Conductor는 2026년 12월에 모든 사용자에게 이 기능을 켰으며, Mac에서 작업할 수 있습니다. T3 Code에서는 한 작업으로 여러 저장소를 다룹니다."
+    },
+    "rev:t3:note:shared-chat": {
+      "h": "b7b383e374b0",
+      "t": "Conductor에서는 Pro 사용자가 워크스페이스를 공유할 수 있습니다. 실시간 공동 작업에는 초대제로 운영되는 Team 요금제가 필요합니다. T3 Code에서는 게스트가 메시지를 제안하고 사용자가 승인할 수 있습니다."
+    },
+    "rev:t3:note:laptop-closed": {
+      "h": "71cfffa3cb6f",
+      "t": "Conductor Cloud를 사용하려면 유료 Pro, Team 또는 Enterprise 요금제가 필요합니다. T3 Code를 사용하려면 계속 켜져 있는 다른 컴퓨터가 필요합니다."
+    },
+    "rev:t3:note:windows-linux": {
+      "h": "a35cff461e9b",
+      "t": "Conductor는 Mac 앱입니다. T3 Code는 Mac, Windows, Linux에서 실행됩니다."
+    },
+    "rev:t3:note:phone": {
+      "h": "734b7e2be44a",
+      "t": "Conductor에는 iPhone 앱이 있습니다. T3 Code에는 iPhone 및 Android 앱이 있습니다."
+    },
+    "rev:t3:note:separate-copies": {
+      "h": "7b75ac71a83c",
+      "t": "T3 Code에서는 각 스레드에 사용할 별도 복사본을 선택하거나 기본값으로 설정할 수 있습니다. Conductor는 각 작업에 복사본을 자동으로 할당합니다."
     }
   }
 }

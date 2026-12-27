@@ -18,7 +18,7 @@ import { wordPerformance, wordTrial } from "./guides/word-performance";
 import { EditorPerformance } from "./store-editor-performance";
 import { guideScore } from "./store-file-results";
 
-it("shows the size of each Word test and the note without opening the timings", () => {
+it("shows Word document sizes as secondary text and keeps setup in expanded timings", () => {
   const html = renderToStaticMarkup(
     <MemoryRouter>
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
@@ -32,15 +32,19 @@ it("shows the size of each Word test and the note without opening the timings", 
       </AgentNativeI18nProvider>
     </MemoryRouter>,
   );
-  const [chart = ""] = html.split("Show all timings");
+  // oracle-change: Keep workload sizes visible but reserve setup details for expanded timings.
+  const [chart = "", body = ""] = html.split("</summary>");
+  const [expanded = "", below = ""] = body.split("</details>");
+  expect(chart).toContain("Open an illustrated document");
   for (const size of [
     "836,000 words · 49 images",
     "1.7 million words",
     "418,000 words · 25 images",
   ])
-    expect(chart).toContain(size);
-  const [, below = ""] = html.split("</details>");
-  expect(below).toContain(wordPerformance.note);
+    expect(chart).toContain(`text-[var(--b-text-secondary)]">${size}</span>`);
+  expect(chart).not.toContain(wordPerformance.note);
+  expect(expanded).toContain(wordPerformance.note);
+  expect(below).not.toContain(wordPerformance.note);
 });
 
 it("keeps timed-version notes inside Show all timings without losing them", () => {

@@ -57,8 +57,8 @@
       "t": "T3 Code 将您的编程代理集中到一个收件箱中。您可以通过手机查看它们的工作进度，但电脑必须保持开机。"
     },
     "rev:t3:v.intro": {
-      "h": "b1ccfc51af1e",
-      "t": "**如果您同时处理多个编程任务，并希望知道哪个任务需要回复，T3 Code 很适合您。**忙碌的对话会暂时移开，等代理完成工作或提出问题后再显示出来。如果您正从 Conductor 切换过来，请确认每个代理会在哪个位置修改文件。\n\n除非您选择单独副本，否则 T3 Code 会在现有项目中开始工作。"
+      "h": "da4f8a69ed6b",
+      "t": "**当多个编程智能体同时运行时，怎么分辨哪一个在等你回复？** 正在忙碌的对话会自动退到后台，等智能体完成任务或有疑问时再回来提醒你。如果你是从 Conductor 迁移过来的，记得先确认每个智能体会在哪里修改文件。\n\nT3 Code 默认直接在你现有的项目中启动，除非你专门选择创建一个独立副本。"
     },
     "rev:t3:v.good[0]": {
       "h": "724062b9a155",
@@ -453,12 +453,56 @@
       "t": "未测试"
     },
     "gr:reviews/t3:T3 Code:Performance.s": {
-      "h": "8980e52f8422",
-      "t": "我们还没有对 T3 Code 和 Emdash 进行计时对比。试用测试因测试说明中的错误而中止，并非这两款应用本身的问题。"
+      "h": "26e3de8e843b",
+      "t": "我们没能在 T3 Code 和 Emdash 中用同一套步骤完成操作，因此没有可供比较的耗时数据。"
     },
     "gr:reviews/t3:T3 Code:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
+    },
+    "rev:t3:note:several-agents": {
+      "h": "cd5186cb4278",
+      "t": "Conductor 内置了这些智能体。T3 Code 可以帮您安装 Claude Code 和 Codex。OpenCode 需要您自行添加。"
+    },
+    "rev:t3:note:comment-lines": {
+      "h": "631d91d4caa9",
+      "t": "评论会作为指令发回给智能体。"
+    },
+    "rev:t3:note:agent-finished": {
+      "h": "3ab5a1e130ab",
+      "t": "T3 Code 会将正在运行的对话集中在 Working 区域，并在它们完成、失败或需要输入时显示出来。我们尚未确认 Conductor 是否支持这一点。"
+    },
+    "rev:t3:note:pull-requests": {
+      "h": "c238091bfb46",
+      "t": "Conductor 增加了一个 Checks 页面，显示哪些事项仍会阻止合并。在 T3 Code 中，您可以评论更改的代码行，将评论发回给智能体，然后无需离开 T3 Code 即可打开并合并拉取请求。"
+    },
+    "rev:t3:note:setup-scripts": {
+      "h": "425230d405b4",
+      "t": "每个工具都可以在创建新副本时运行设置脚本。智能体创建副本时，T3 Code 会跳过脚本，除非该智能体拥有 Full access。"
+    },
+    "rev:t3:note:several-repositories": {
+      "h": "d298e8e23c21",
+      "t": "Conductor 于 December 2026 为所有用户启用了此功能，可在 Mac 上进行工作。T3 Code 可以在一个任务中处理多个代码仓库。"
+    },
+    "rev:t3:note:shared-chat": {
+      "h": "b7b383e374b0",
+      "t": "Conductor 允许 Pro 用户共享工作区。实时协作需要 Team 方案，目前仅限受邀用户使用。在 T3 Code 中，访客可以建议消息，由您审批。"
+    },
+    "rev:t3:note:laptop-closed": {
+      "h": "71cfffa3cb6f",
+      "t": "Conductor Cloud 需要付费的 Pro、Team 或 Enterprise 方案。T3 Code 需要另一台保持开机的机器。"
+    },
+    "rev:t3:note:windows-linux": {
+      "h": "a35cff461e9b",
+      "t": "Conductor 是 Mac 应用。T3 Code 支持 Mac、Windows 和 Linux。"
+    },
+    "rev:t3:note:phone": {
+      "h": "734b7e2be44a",
+      "t": "Conductor 有 iPhone 应用。T3 Code 有 iPhone 和 Android 应用。"
+    },
+    "rev:t3:note:separate-copies": {
+      "h": "7b75ac71a83c",
+      "t": "在 T3 Code 中，您可以为每个对话选择一个单独副本，也可以将其设为默认选项。Conductor 会自动为每个任务创建单独副本。"
     }
   }
 }

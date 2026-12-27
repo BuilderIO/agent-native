@@ -1,6 +1,5 @@
 import type { AlternativesGuide } from "../types";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wisprFlowAlternatives: AlternativesGuide = {
   slug: "wispr-flow",
   lead: "Thinking of leaving Wispr Flow: would you rather keep cloud dictation and pay monthly, or **run dictation on your own computer for free**? Hex, Handy and OpenWhispr take that trade three different ways.",
@@ -31,7 +30,9 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         {
           q: "Does Wispr Flow work offline?",
           a: "**No.** Wispr says transcription always occurs in the cloud, whether or not you allow your data to improve its models.",
-          sources: [["Wispr Flow data controls", "https://wisprflow.ai/data-controls"]],
+          sources: [
+            ["Wispr Flow data controls", "https://wisprflow.ai/data-controls"],
+          ],
         },
         {
           q: "Is Wispr Flow open source?",
@@ -66,7 +67,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           },
           {
             q: "Does Hex work offline?",
-            a: "**Yes, after the first run.** Its maker says it downloads a speech model on first run and transcribes on your machine from then on. Separately, on a rented Mac on December 26, 2026, Hex 3.9.1's command-line tool transcribed a made-up recording offline and kept Tuesday at 10, Maya's Friday budget, April 15 and the $500 total, with numbers and dates reformatted. We haven't tested its window or live dictation.",
+            a: "**Yes, after the first run.** Its maker says it downloads a speech model on first run and transcribes on your machine from then on. Separately, on a rented Mac on December 26, 2026, Hex 3.9.1's command-line tool transcribed a made-up recording offline and kept Tuesday at 10, Maya's Friday budget, April 15 and the $500 total, with numbers and dates reformatted. We haven't tested its window or live dictation. In file tests with our invented passages on the same Mac, Hex kept Priya, Thursday, $1,240 and the 36 views printout, but a spoken new-paragraph instruction stayed as comma text and filler words stayed in the second passage.",
             sources: [["Hex on GitHub", "https://github.com/anomalyco/hex"]],
           },
         ],
@@ -95,7 +96,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           },
           {
             q: "Does Handy work offline?",
-            a: "**Yes.** Its maker says Handy works completely offline, without sending information to the cloud.",
+            a: "**Yes.** Its maker says Handy works completely offline, without sending information to the cloud. On a rented Mac on December 26, 2026, Handy's command-line tool transcribed a made-up recording offline with Whisper Small and returned the same words as Hex on the same script, with numbers and dates reformatted. We haven't tested its window, microphone or shortcut.",
             sources: [["Handy on GitHub", "https://github.com/cjpais/Handy"]],
           },
         ],
@@ -114,18 +115,29 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Cloud mode sends your audio to a provider.** That only happens with a cloud provider you connect. The local mode stays on your machine.",
+          "**Cloud features are paid.** OpenWhispr's maker lists the personal cloud API and MCP features as paid. On-device use has no account or word limit.",
           "**There is no phone app.** OpenWhispr is for Mac, Windows and Linux.",
         ],
         questions: [
           {
             q: "Is OpenWhispr free?",
             a: "**Yes for the open-source app.** OpenWhispr 1.12.8 (December 24, 2026) is MIT-licensed on GitHub, with about 14,000 stars when we checked on December 26, 2026. Cloud providers charge for their own minutes.",
-            sources: [["OpenWhispr on GitHub", "https://github.com/OpenWhispr/openwhispr"]],
+            sources: [
+              [
+                "OpenWhispr on GitHub",
+                "https://github.com/OpenWhispr/openwhispr",
+              ],
+            ],
           },
           {
             q: "Does OpenWhispr work offline?",
             a: "**Yes, with local models.** Its maker says local transcription means your audio never leaves your device. Cloud processing is a separate, optional choice.",
-            sources: [["OpenWhispr on GitHub", "https://github.com/OpenWhispr/openwhispr"]],
+            sources: [
+              [
+                "OpenWhispr on GitHub",
+                "https://github.com/OpenWhispr/openwhispr",
+              ],
+            ],
           },
         ],
       },

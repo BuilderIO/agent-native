@@ -431,6 +431,58 @@
     "gr:reviews/designcraft:DesignCraft:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "등급 미산정"
+    },
+    "rev:designcraft:note:open-indd-files": {
+      "h": "7525bfb6deb9",
+      "t": "DesignCraft는 InDesign 파일을 열면서 변환하고 각주를 알리지 않고 삭제합니다. 열어 본 파일 네 개 모두에서 텍스트가 사라졌고, 세 개에서는 글꼴이 누락됐습니다."
+    },
+    "rev:designcraft:note:paragraph-and-character-styles": {
+      "h": "177a87bb8e9f",
+      "t": "DesignCraft에서 스타일을 바꾸면 해당 스타일을 사용하는 텍스트가 업데이트됩니다. 두 앱 모두 가격처럼 패턴에 맞는 텍스트에 스타일을 적용하는 기능을 지원한다고 안내합니다."
+    },
+    "rev:designcraft:note:parent-pages": {
+      "h": "b1519ff20cb7",
+      "t": "페이지 번호와 반복되는 그림을 상위 페이지에 넣으면 해당 페이지를 사용하는 모든 페이지에 반영됩니다."
+    },
+    "rev:designcraft:note:tables": {
+      "h": "15204838629a",
+      "t": "DesignCraft는 머리글, 병합된 셀, 여러 페이지에 걸쳐 이어지는 표를 처리합니다. InDesign의 표 옵션 중 일부는 지원하지 않습니다."
+    },
+    "rev:designcraft:note:warnings-before-you-print-and-packaging": {
+      "h": "5c7571b74a89",
+      "t": "InDesign과 DesignCraft는 누락된 글꼴과 이미지, 넘치는 텍스트를 알려 주고 관련 파일을 한 폴더에 모을 수 있습니다."
+    },
+    "rev:designcraft:note:spelling-and-hyphenation-in-many-languages": {
+      "h": "9597bfdcee49",
+      "t": "DesignCraft에는 영어 맞춤법 사전이 있습니다. 다른 언어는 사전을 설치해야 하며, 하이픈 넣기는 약 24개 언어를 지원합니다."
+    },
+    "rev:designcraft:note:save-indd-files": {
+      "h": "e6f4e02bf599",
+      "t": "DesignCraft에서는 .indd 파일을 저장할 수 없습니다. 레이아웃을 InDesign으로 다시 보내려면 IDML로 내보내세요."
+    },
+    "rev:designcraft:note:share-a-link-for-comments": {
+      "h": "8c728da17c1f",
+      "t": "InDesign에서는 웹 링크로 댓글을 받을 수 있습니다. DesignCraft에서는 PDF를 보내세요."
+    },
+    "rev:designcraft:note:see-each-ink-before-printing": {
+      "h": "04fca9f73b20",
+      "t": "두 앱 모두 별색을 포함해 잉크 색상을 하나씩 미리 볼 수 있습니다."
+    },
+    "rev:designcraft:note:epub-books": {
+      "h": "8c3ae2c1a4f1",
+      "t": "두 앱 모두 EPUB으로 내보낼 수 있습니다. DesignCraft에서는 제목을 h1로 지정하고 Split Document를 켠 다음 내보내기 태그 기준으로 분할하자 두 장이 목차에 모두 표시됐습니다. DesignCraft에서는 고정 페이지가 그림으로 변환되므로 읽기 순서를 따로 확인하세요."
+    },
+    "rev:designcraft:note:contents-indexes-and-multi-file-books": {
+      "h": "047787fbad0d",
+      "t": "DesignCraft에서는 장을 묶어 책을 만들고 목차 하나를 생성할 수 있습니다. 책 전체를 아우르는 색인은 만들 수 없습니다."
+    },
+    "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
+      "h": "a2c6ce0a77f2",
+      "t": "두 앱 모두 이 기능을 Data Merge라고 합니다. 여기서는 스프레드시트를 선택할 수 없으므로 우편물 발송에는 InDesign이나 DesignCraft의 별도 데스크톱 앱을 사용하세요."
+    },
+    "rev:designcraft:note:indesign-plug-ins-and-scripts": {
+      "h": "2b589968304b",
+      "t": "DesignCraft는 자체 스크립트와 AI 도우미를 지원합니다. InDesign 플러그인과 스크립트는 여기서 실행되지 않습니다."
     }
   }
 }

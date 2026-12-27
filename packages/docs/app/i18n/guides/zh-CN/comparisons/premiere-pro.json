@@ -133,36 +133,36 @@
       "t": "Adobe 的方案"
     },
     "alt:premiere-pro:app:kdenlive.intro": {
-      "h": "a48f29c69a5c",
-      "t": "Kdenlive 是**适合从头开始制作大型项目的免费剪辑软件**，例如访谈或纪录片。它的手册介绍了多机位剪辑和大型片段的轻量副本，但它无法打开我们的 Premiere 项目。"
+      "h": "390b1ac2f7f3",
+      "t": "Kdenlive 是一款**适合从头开始制作大型项目的免费编辑器**，比如访谈或纪录片。您可以用大型片段的轻量副本进行编辑，但它无法打开我们的 Premiere 项目。"
     },
     "alt:premiere-pro:app:kdenlive.slides[0].alt": {
-      "h": "c66df5e9f252",
-      "t": "Kdenlive 打开了北极挪威旅行影片"
+      "h": "ec97d2b47e80",
+      "t": "Mac 上打开的 Kdenlive，两个视频轨道上分别放着日落片段和灯塔片段。播放头沿时间线移动时，预览中的灯塔光束转动、停下，然后回到起始位置。"
     },
     "alt:premiere-pro:app:kdenlive.slides[0].credit.text": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
     },
     "alt:premiere-pro:app:kdenlive.slides[1].alt": {
-      "h": "7ecbd63bad8e",
-      "t": "Kdenlive 的调色工具，旁边是冰冻的瀑布"
+      "h": "c66df5e9f252",
+      "t": "Kdenlive 打开着北极挪威旅行影片"
     },
     "alt:premiere-pro:app:kdenlive.slides[1].credit.text": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
     },
     "alt:premiere-pro:app:kdenlive.slides[2].alt": {
-      "h": "0cb422e6bed7",
-      "t": "Kdenlive 在《钢铁之泪》的一个场景上添加了字幕"
+      "h": "7ecbd63bad8e",
+      "t": "Kdenlive 的调色工具旁边是冰冻的瀑布"
     },
     "alt:premiere-pro:app:kdenlive.slides[2].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
     },
     "alt:premiere-pro:app:kdenlive.slides[3].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "Kdenlive 打开了音频混音器"
+      "h": "0cb422e6bed7",
+      "t": "Kdenlive 正在为《Tears of Steel》中的场景添加字幕"
     },
     "alt:premiere-pro:app:kdenlive.slides[3].credit[0]": {
       "h": "4af16dbcf78f",
@@ -173,12 +173,12 @@
       "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:kdenlive.rev.intro": {
-      "h": "4e608ab3c265",
-      "t": "Kdenlive 适合由您亲自完成的长篇项目，还支持嵌套序列，并提供 Premiere 用户熟悉的示波器。"
+      "h": "be3004a0acec",
+      "t": "Kdenlive 专为**您会亲自完成的长篇项目**打造，支持嵌套序列和示波器，Premiere 编辑者会觉得很熟悉。"
     },
     "alt:premiere-pro:app:kdenlive.rev.good[0]": {
-      "h": "ca0ac37b9476",
-      "t": "**手册介绍了多机位剪辑和代理文件。**手册说明了如何在播放时切换摄像机，以及如何使用大型片段的轻量副本进行剪辑。我们没有测试这两项功能。"
+      "h": "b984da70232e",
+      "t": "**双机位访谈有专用工具。**您可以在播放时切换角度，也可以用大型片段的轻量副本进行编辑。这两种功能我们都还没试过。"
     },
     "alt:premiere-pro:app:kdenlive.rev.good[1]": {
       "h": "89dd70fbf3a7",
@@ -293,20 +293,20 @@
       "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:filmcraft.rev.intro": {
-      "h": "c2dc0baa6c92",
-      "t": "在这三款软件中，FilmCraft 用起来最像 Premiere，不过开发者仍称它为 alpha 版。"
+      "h": "5042cf2f4615",
+      "t": "在这三款应用中，FilmCraft **用起来最像 Premiere**，不过开发者仍称它为 alpha 版。"
     },
     "alt:premiere-pro:app:filmcraft.rev.good[0]": {
-      "h": "e5604bd93f7a",
-      "t": "**用键盘修剪片段。** Q 和 W 可执行波纹修剪，监视器会显示剪辑点两侧的画面。"
+      "h": "6e56ea59436b",
+      "t": "**拖动时间线，画面就会跟着移动。**在 Mac 应用中，跳到另一个时刻用时不到十分之一秒。我们没有测量通过 Get 安装的网页版。"
     },
     "alt:premiere-pro:app:filmcraft.rev.good[1]": {
-      "h": "5040a14c1633",
-      "t": "**可以在旁白下方播放音乐。** 混音器会在播放时录下推子调节，因此您可以之后再调整。我们还没有录制混音。"
+      "h": "e5604bd93f7a",
+      "t": "**用键盘修剪片段。**Q 和 W 可进行波纹修剪，监视器还会显示剪切点两侧的画面。"
     },
     "alt:premiere-pro:app:filmcraft.rev.good[2]": {
-      "h": "9dbd6af5f5aa",
-      "t": "**可以将字幕直接嵌入画面。** FilmCraft 导出的 MP4 和 MOV 文件保留了字幕和声音。"
+      "h": "5040a14c1633",
+      "t": "**可以在旁白下方播放音乐。**混音器会在播放时记录推子移动，之后您可以调整。我们还没录制过混音。"
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
       "h": "78d9cedcc34b",
@@ -405,12 +405,12 @@
       "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:shotcut.rev.intro": {
-      "h": "3c00c4cb140f",
-      "t": "Shotcut 更适合新项目，而不是旧项目，因为它无法导入我们的 Premiere 项目，也无法导入可编辑的时间线。"
+      "h": "f9da9bb276c2",
+      "t": "Shotcut **更适合新项目，而不是旧项目**，因为它无法导入我们的 Premiere 项目，也无法导入可编辑的时间线。"
     },
     "alt:premiere-pro:app:shotcut.rev.good[0]": {
-      "h": "9a73536d6e0d",
-      "t": "**无需导入步骤，就能处理不同格式的素材。** Shotcut 支持多种音频和视频格式，您还可以在同一时间线上混用不同尺寸和帧率的素材。"
+      "h": "6b0d2def8125",
+      "t": "**导入时无需额外步骤，就能处理混合素材。**Shotcut 支持多种音频和视频格式，您还可以在同一条时间线上混用不同尺寸和帧率的素材。"
     },
     "alt:premiere-pro:app:shotcut.rev.good[1]": {
       "h": "2e33fd6fe3e9",
@@ -501,8 +501,8 @@
       "t": "你的 Premiere 项目能打开吗？"
     },
     "alt:premiere-pro:compat.body": {
-      "h": "e41ba1c5a0ed",
-      "t": "**这里的免费编辑器都无法接手尚未完成的 Premiere 剪辑。** Kdenlive 和 FilmCraft 可以通过导出的时间线帮你接着做一部分，Shotcut 则从成片开始。\n\nFilmCraft 中的字幕也容易出问题。它列出的格式有 Final Cut Pro 7 XML、AAF 和 OpenTimelineIO。\n\nFilmCraft 将自己的某个剪辑保存为 XML 或 AAF 并重新打开后，字幕消失了。AAF 还丢失了速度变化、缩放和颜色调整。"
+      "h": "b0bf1c8ff9d1",
+      "t": "**这里介绍的免费编辑器都无法接手尚未完成的 Premiere 编辑项目。**Kdenlive 和 FilmCraft 可以通过导出的时间线接着处理一部分，而 Shotcut 只能从成片开始。\n\nFilmCraft 中的标题也不太可靠。FilmCraft 将自己的编辑保存为 XML 或 AAF 并重新打开后，有一个标题消失了；AAF 还丢失了变速、缩放和调色调整。"
     },
     "alt:premiere-pro:compat.evidence": {
       "h": "9dea34fb3229",
@@ -653,8 +653,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "cmp:premiere-pro:takeaway": {
-      "h": "0822dd28cda2",
-      "t": "如果客户希望收到可编辑的 Premiere 项目，或者您仍在 After Effects 中修改图形，请继续使用 Premiere Pro。这三款免费剪辑软件都无法打开我们的 Premiere 项目，因此请在项目之间切换，不要在客户修改工作进行到一半时换软件。\n\n**如果是新的采访或纪录片，而且您会自己完成剪辑，可以选择 Kdenlive。**它的色轮和示波器并排显示，手册还介绍了如何使用素材的轻量副本进行剪辑。\n\n请预留时间设置语音识别。\n\n如果您熟悉 Premiere 的布局，并且制作的是短视频，可以试试 FilmCraft。把自己的素材完整导出检查一遍，再放心用它赶截止日期。\n\n如果要用混合素材进行简单剪辑，可以选择 Shotcut。它的文档介绍了如何在同一条时间线上组合不同帧率和尺寸的素材。\n\n计划好交付一支成片。"
+      "h": "a21d223f496a",
+      "t": "**如果客户需要可编辑的项目文件，**或者您还要在 After Effects 中修改图形，请继续使用 Premiere Pro。如果决定更换软件，请在不同项目之间切换，不要在客户修改进行到一半时换。\n\n**如果要制作一部由您亲自完成的新访谈或纪录片，可以选择 Kdenlive。**您可以并排使用调色轮和示波器进行调色，但要预留时间设置语音识别。\n\n**如果您熟悉 Premiere 的布局并制作短视频，可以试试 FilmCraft。**在赶工期前，先用自己的素材完整导出一遍并检查结果。\n\n**如果要用混合素材进行简单剪辑，可以选择 Shotcut。**计划交付成片视频，因为它的剪辑列表太简单，无法用于交接。"
     },
     "cmp:premiere-pro:method": {
       "h": "7b357fdb6fbe",
@@ -915,6 +915,38 @@
     "gr:alternatives/premiere-pro:Premiere Pro:Performance.st": {
       "h": "f83d298e6751",
       "t": "未评分"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[0].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac 上打开的 Kdenlive，两个视频轨道上分别放着日落片段和灯塔片段。播放头沿时间线移动时，预览中的灯塔光束转动、停下，然后回到起始位置。"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[3].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[4].alt": {
+      "h": "b1a9adefe3ee",
+      "t": "Kdenlive 已打开音频混音器"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[4].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[4].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[3]": {
+      "h": "9dbd6af5f5aa",
+      "t": "**您可以将字幕烧录到画面中。**FilmCraft 导出的 MP4 和 MOV 都保留了文字和声音。"
+    },
+    "cmp:premiere-pro:gridIntro": {
+      "h": "c6e986e70a90",
+      "t": "**如果您使用多台摄像机拍摄，请先排除 Shotcut。**我们没有在其中找到多机位工具，而其他三款都有。\n\n字幕方面则正好相反。Shotcut 可以在应用内根据语音生成字幕，Kdenlive 需要先安装 Python，而 FilmCraft 需要您自己提供文字。"
+    },
+    "cmp:premiere-pro:fb[2].miss": {
+      "h": "92ebba701391",
+      "t": "还有人继续使用 DaVinci Resolve Studio，因为 FilmCraft **的发展还不如它的姊妹应用 Photocraft 成熟**。"
     }
   }
 }

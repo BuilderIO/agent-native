@@ -427,6 +427,22 @@
     "gr:reviews/openslide:Open Slide:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "报告太少"
+    },
+    "rev:openslide:note:pictures-and-charts": {
+      "h": "01968992bd0f",
+      "t": "在 Mac 版 PowerPoint 中，我们添加了一张图片和一个图表，图表会在数据变化时更新。Open Slide 的终端版本可以添加图片，但 Agent-Native 版本关闭了图片插入功能。图表需要编写代码。"
+    },
+    "rev:openslide:note:themes": {
+      "h": "3adbf43a992f",
+      "t": "PowerPoint 主题和幻灯片母版可以设置颜色、字体和版式。在 Open Slide 的终端版本中，代理可以将指定主题的字体和颜色应用到整套演示文稿。"
+    },
+    "rev:openslide:note:shapes": {
+      "h": "3d23ccaa31f6",
+      "t": "PowerPoint 可让您在形状内输入文字，并控制形状的对齐方式和顺序。Open Slide 可以对齐和堆叠矩形、圆角矩形、椭圆和线条。我们无法确认是否能在这些形状内输入文字。"
+    },
+    "rev:openslide:note:tables": {
+      "h": "612bb79aef77",
+      "t": "PowerPoint 可以插入可编辑的表格。Open Slide 没有添加表格的按钮，但您或编程代理可以在幻灯片代码中编写表格。"
     }
   }
 }

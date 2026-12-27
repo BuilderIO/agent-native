@@ -82,9 +82,7 @@ export type PerformanceText = {
   method: string;
   limits: string;
   evidence: string;
-  /** What readers need to know about the test itself. Always shown, under the chart. */
   note?: string;
-  /** Short chart labels for long task names. A line break starts a second line. */
   shortLabels?: Record<string, string>;
 };
 

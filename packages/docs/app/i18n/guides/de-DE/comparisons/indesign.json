@@ -233,8 +233,8 @@
       "t": "DesignCraft 0.22.0 zeigt ein zweispaltiges Feldnotizen-Layout mit geöffnetem Absatzstil-Bereich neben der Seite"
     },
     "alt:indesign:app:designcraft.rev.intro": {
-      "h": "b13bb5510caf",
-      "t": "Wenn du InDesign gewohnt bist, wirst du Textrahmen und Absatzformate wiedererkennen. „Get“ installiert die Web-App. Dort haben wir IDML ausprobiert, .indd-Dateien jedoch nicht getestet."
+      "h": "7fb1b2c82f2d",
+      "t": "Wenn Sie InDesign gewohnt sind, werden Ihnen Textrahmen und Absatzformate bekannt vorkommen. In der hier verfügbaren Version haben wir IDML ausprobiert, aber keine .indd-Datei geöffnet."
     },
     "alt:indesign:app:designcraft.rev.good[0]": {
       "h": "2402d472be1e",
@@ -273,16 +273,16 @@
       "t": "Beim Einfügen von Bildern und Text beginnt die App einzufrieren, und bewegliche Kästen sind wörtlich unmöglich."
     },
     "alt:indesign:app:designcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (nicht in der Zählung enthalten)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:indesign:app:designcraft.rev.q[2].text": {
       "h": "193eb2a031c2",
       "t": "auf meinem Laptop läuft Debian 13, und ich nutze immer noch FontBase als meinen Schrift-Manager. Ich kann in Craft Design keine installierten Schriften sehen, aber in Vector und Photo schon."
     },
     "alt:indesign:app:designcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (nicht in der Zählung enthalten)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:indesign:app:designcraft.rev.qa[0].q": {
       "h": "e08619b02065",
@@ -393,8 +393,8 @@
       "t": "Nur sein eigenes .sla-Format"
     },
     "alt:indesign:compat.table.row[1].c[3]": {
-      "h": "7cbf25292700",
-      "t": "Von 20 IDML-Layouts verwendeten 15 trotz installierter Schriftarten falsche Schriftarten, bei vier wurden Formen rot und eines wurde leer geöffnet. Insgesamt mussten 19 korrigiert werden oder waren leer."
+      "h": "c076e9cc18f1",
+      "t": "Von 20 IDML-Layouts **mussten 19 repariert werden oder wurden leer geöffnet**. Bei fünfzehn wurden trotz installierter Schriftarten die falschen verwendet, bei vier wurden Formen rot und eines wurde leer geöffnet."
     },
     "alt:indesign:cred[0].text": {
       "h": "43bb5e77333d",

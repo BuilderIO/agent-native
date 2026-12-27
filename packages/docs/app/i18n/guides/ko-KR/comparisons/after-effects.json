@@ -37,8 +37,8 @@
       "t": "After Effects에서 그래프 편집기를 아래에 열어 둔 일조 시간 차트"
     },
     "alt:after-effects:orig.rev.intro": {
-      "h": "d3bedb08cfb7",
-      "t": "After Effects는 고객과 템플릿이 기준으로 삼는 표준이므로, 나중에 누군가 타이밍을 바꿔야 할 때 완성 영상의 레이어와 키프레임을 그대로 전달할 수 있습니다."
+      "h": "0b8ddc7a83e0",
+      "t": "After Effects는 **고객과 템플릿이 기준으로 삼는 표준**이므로, 나중에 누군가 타이밍을 바꿔야 할 때 완성된 영상과 함께 레이어와 키프레임을 전달할 수 있습니다."
     },
     "alt:after-effects:orig.rev.good[0]": {
       "h": "970cfa7363fa",
@@ -109,8 +109,8 @@
       "t": "**무료 앱 두 개 중 After Effects 프로젝트를 여는 앱은 EffectCraft뿐입니다.** 예전 프로젝트를 살펴볼 때 사용하세요. 완성 작업에는 권하지 않습니다. 누락된 클립을 다시 연결하고 저장해 보니 영상 소스가 사라졌습니다. 따라서 완성된 장면은 먼저 After Effects에서 렌더링하세요."
     },
     "alt:after-effects:app:effectcraft.good": {
-      "h": "11e9d8c5aad7",
-      "t": "EffectCraft는 타이틀 외에도 다양한 기능을 지원합니다. 설명서에는 트랙 매트, 모션 블러, 트래킹, 키잉, 3D 카메라가 나와 있습니다. **명령줄 도구로 투명 배경의 타이틀을 내보내면** 영상 편집기에서 영상 위에 올릴 수 있습니다."
+      "h": "2c7670166edd",
+      "t": "EffectCraft는 타이틀 작업을 넘어 트랙 매트, 모션 블러, 트래킹, 키잉, 3D 카메라까지 지원합니다. **명령줄 도구로 투명 배경의 타이틀을 내보낼 수 있어** 영상 편집기에서 푸티지 위에 얹을 수 있습니다."
     },
     "alt:after-effects:app:effectcraft.bad": {
       "h": "ff8edd0c9548",
@@ -137,16 +137,16 @@
       "t": "타임라인 아래에 곡선의 속도 핸들이 표시된 EffectCraft 그래프 보기"
     },
     "alt:after-effects:app:effectcraft.rev.intro": {
-      "h": "0b21c3b3a05a",
-      "t": "EffectCraft는 작업 방식이 After Effects와 가장 비슷한 무료 앱입니다. 고객 작업을 마무리하기보다 새 프로젝트를 시작할 때 적합합니다."
+      "h": "eef72816d01b",
+      "t": "EffectCraft는 After Effects의 작업 방식과 가장 가까운 무료 대안이며, **고객 프로젝트를 마무리할 때보다 새 프로젝트를 시작할 때 적합합니다**."
     },
     "alt:after-effects:app:effectcraft.rev.good[0]": {
       "h": "3ef99677c431",
       "t": "**타이틀을 다른 영상 위에 올릴 수 있습니다.** EffectCraft의 명령줄 도구로 투명 타이틀을 내보내 완성된 클립 위에 올릴 수 있었습니다."
     },
     "alt:after-effects:app:effectcraft.rev.good[1]": {
-      "h": "1bb4056a22e0",
-      "t": "**타이틀 외에도 다양한 기능을 지원합니다.** 설명서에 트랙 매트, 모션 블러, 트래킹, 키잉, 3D 카메라가 나와 있어 전체 장면을 설계할 수 있습니다."
+      "h": "e3bcfffbead3",
+      "t": "**트래킹한 움직임을 레이어에 적용할 수 있습니다.** 움직이는 대상에 타이틀을 고정하거나 그 뒤의 그린 스크린을 키잉할 수 있습니다. 둘 다 시험하지는 않았습니다."
     },
     "alt:after-effects:app:effectcraft.rev.good[2]": {
       "h": "d800dab872f0",
@@ -181,12 +181,12 @@
       "t": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].text": {
-      "h": "f97aabf4c088",
-      "t": "GPU로 렌더링하면 프레임을 렌더링할 때마다 VRAM 사용량이 늘어나고 해제되지 않습니다."
+      "h": "753e499bff06",
+      "t": "처음 만든 wiggle 표현식 때문에 태양 광선 레이어가 망가졌습니다. EffectCraft가 바로 표시해 줬지만, 간단한 수식으로 다시 작성해야 했습니다."
     },
     "alt:after-effects:app:effectcraft.rev.q[2].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
+      "h": "153caa894202",
+      "t": "Hashnode, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].text": {
       "h": "db80d89b60fb",
@@ -245,8 +245,8 @@
       "t": "HyperFrames에서 만든 북극 노르웨이 영상입니다. 재생 헤드를 드래그하면 눈 덮인 강 위의 제목에서 트롬쇠의 낮 시간 차트로 이동한 다음 다시 제목으로 돌아옵니다."
     },
     "alt:after-effects:app:hyperframes.rev.intro": {
-      "h": "e5ad5a66160e",
-      "t": "HyperFrames는 After Effects를 대체하기보다는 반복해서 만드는 영상을 자동화하는 도구에 가깝습니다."
+      "h": "70436ad869cb",
+      "t": "HyperFrames는 After Effects 대체 도구라기보다 **반복해서 만드는 영상을 자동화하는 방법**에 가깝습니다."
     },
     "alt:after-effects:app:hyperframes.rev.good[0]": {
       "h": "dc3225ed7029",
@@ -377,8 +377,8 @@
       "t": "아래에 그래프 편집기가 열린 상태로 After Effects에 표시된 일조 시간 차트"
     },
     "cmp:after-effects:takeaway": {
-      "h": "d3324abb628c",
-      "t": "자신의 채널이나 회사에서 제목, 하단 자막, 레이어 그래픽을 만들고 매달 비용을 내는 게 지겹다면 EffectCraft를 선택하세요. 새 작업으로 시작하고 마감이 임박한 프로젝트는 기존 앱에 그대로 두세요.\n\n새로운 문구나 숫자를 넣어 같은 영상을 반복해서 만들거나, 이미 코딩 에이전트를 사용하고 있다면 HyperFrames를 선택하세요.\n\n**고객이 .aep 파일을 보내거나, 유료 플러그인이 작업 스타일에 중요하거나**, 납품이 늦어져 구독료보다 큰 손실이 생긴다면 After Effects를 계속 사용하세요. 두 무료 앱 모두 After Effects 플러그인을 실행할 수 없으며, 고객 프로젝트를 끝까지 완성한다고 믿고 맡기기 어렵습니다."
+      "h": "329c967ecda0",
+      "t": "월 구독료가 부담스럽고 개인 채널에서 타이틀, 하단 자막, 레이어 그래픽을 만든다면 **EffectCraft를 선택하세요**. 새 프로젝트부터 시작하고, 마감이 임박한 프로젝트는 그대로 두세요.\n\n새로운 문구나 숫자를 넣어 같은 영상을 반복해서 만들거나, 이미 코딩 에이전트를 사용한다면 **HyperFrames를 선택하세요**.\n\n고객에게서 .aep 파일을 받거나, 유료 플러그인에 의존하거나, 납품이 늦어지는 비용이 구독료보다 크다면 **After Effects를 계속 사용하세요**. 두 무료 앱 모두 After Effects 플러그인을 실행하지 못하며 고객 프로젝트를 마무리하는 데 믿고 쓸 수 없습니다."
     },
     "cmp:after-effects:method": {
       "h": "deb5dfa95cbe",
@@ -477,12 +477,12 @@
       "t": "**한 사용자의 wiggle 표현식이 레이어를 망가뜨렸습니다.** EffectCraft가 문제를 알려 줘서 일반 수식으로 다시 작성했습니다."
     },
     "cmp:after-effects:fb[1].q[0].text": {
-      "h": "753e499bff06",
-      "t": "처음 만든 wiggle 표현식 때문에 햇살 레이어가 망가졌습니다. EffectCraft가 바로 알려 줬지만, 일반 수식으로 다시 작성해야 했습니다."
+      "h": "c4a16d672246",
+      "t": "최신 After Effects 버전을 실행할 수 없는 구형 macOS 사용자에게 EffectCraft는 획기적인 도구였습니다."
     },
     "cmp:after-effects:fb[1].q[0].source": {
-      "h": "153caa894202",
-      "t": "Hashnode, 2026"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:after-effects:fb[2].love": {
       "h": "d5cb372f0d3b",
@@ -607,6 +607,22 @@
     "gr:alternatives/after-effects:HyperFrames:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
+    },
+    "cmp:after-effects:gridIntro": {
+      "h": "3631a5766bc2",
+      "t": "**세 앱 모두 애니메이션 타이틀을 만들 수 있습니다.** 차이는 효과 장면에서 드러납니다. HyperFrames에는 그린 스크린 키어와 범용 모션 트래커가 없습니다.\n\nEffectCraft에는 After Effects와 대부분 같은 도구가 있지만, 예전 프로젝트에서 사용했을 수 있는 플러그인이나 .ffx 프리셋은 불러올 수 없습니다."
+    },
+    "cmp:after-effects:fb[1].love": {
+      "h": "1e812181e71b",
+      "t": "**오래된 Mac에서 다시 작업할 수 있는 방법입니다.** 한 사용자의 macOS에서는 최신 After Effects 버전을 실행할 수 없는데, 그 사용자는 EffectCraft가 획기적이라고 말합니다."
+    },
+    "cmp:after-effects:fb[1].q[1].text": {
+      "h": "753e499bff06",
+      "t": "처음 만든 wiggle 표현식 때문에 태양 광선 레이어가 망가졌습니다. EffectCraft가 바로 표시해 줬지만, 간단한 수식으로 다시 작성해야 했습니다."
+    },
+    "cmp:after-effects:fb[1].q[1].source": {
+      "h": "153caa894202",
+      "t": "Hashnode, 2026"
     }
   }
 }

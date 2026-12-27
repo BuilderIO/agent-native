@@ -53,8 +53,8 @@
       "t": "VS Code (OSS)는 기존 프로젝트를 Agent-Native에서 열 수 있지만, 확장 프로그램 카탈로그에 Microsoft의 인기 도구 일부가 없습니다."
     },
     "rev:code-server:v.intro": {
-      "h": "f600cf9e2f69",
-      "t": "VS Code (OSS)는 VS Code의 기반이 되는 오픈 소스 편집기로, 같은 편집기와 프로젝트, Git 저장소를 사용할 수 있습니다. **확장 프로그램과 설정도 익숙하게 느껴질까요?**"
+      "h": "3480c402e61e",
+      "t": "**기존에 쓰던 확장 프로그램과 설정이 VS Code (OSS)에서도 익숙하게 잘 맞을까요?**"
     },
     "rev:code-server:v.good[0]": {
       "h": "3a845283157c",
