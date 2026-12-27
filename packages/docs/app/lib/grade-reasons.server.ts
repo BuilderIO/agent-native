@@ -450,11 +450,6 @@ export const gradeReasons: Partial<
           "We couldn’t grade Agent-Native Mail’s features or development, so it has no overall grade.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We found no recent firsthand reports about Agent-Native Mail from people outside the Agent-Native team. A grade needs 10.",
@@ -465,11 +460,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
         status: "Not tested",
       },
     },
@@ -1765,11 +1755,6 @@ export const gradeReasons: Partial<
           "We couldn’t grade Agent-Native Mail’s features or development, so it has no overall grade.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We found no recent firsthand reports about Agent-Native Mail from people outside the Agent-Native team. A grade needs 10.",
@@ -1780,11 +1765,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "Both open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
         status: "Not tested",
       },
     },
