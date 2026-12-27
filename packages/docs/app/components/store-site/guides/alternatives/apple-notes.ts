@@ -126,7 +126,6 @@ export const appleNotesAlternatives: AlternativesGuide = {
       intro:
         "**Memos keeps short notes in a searchable feed.** It’s free, and the Agent-Native version keeps your notes on one Mac.",
       slides: [
-        clipSlide(memosExplore),
         {
           src: "/store-preview/guides/memos/memos-notes.png",
           alt: "Memos with one note, Balcony garden, first jobs, a checklist of three tasks and the tags garden and spring in the sidebar",
@@ -139,6 +138,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
           width: 1572,
           height: 1012,
         },
+        clipSlide(memosExplore),
       ],
       review: {
         intro:
