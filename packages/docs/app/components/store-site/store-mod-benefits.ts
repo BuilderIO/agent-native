@@ -266,7 +266,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Turn separate scans of the fronts and backs into **one PDF in reading order**.",
     points: [
-      "If the backs came out last page first, the default setting reverses them for you.",
+      "Reverse backs is on by default. Turn it off if the backs already run from first to last.",
       "Check the alternating thumbnails before combining. Extra pages from the longer stack go at the end.",
     ],
     howTo:
@@ -276,7 +276,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Turn a scan of an open book into a PDF you can **read one page at a time**.",
     points: [
-      "Drag the divider onto the binding and check the same cut on several spreads.",
+      "One divider sets the cut for every spread. Drag it to the binding and check a few pages in the preview.",
       "Pick left-to-right or right-to-left reading order. The original PDF stays intact.",
     ],
     howTo:
@@ -1287,12 +1287,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Right-click a start node, choose Shortest route, then click a destination node.",
   },
   "deckcraft-estimate-pacing": {
-    intro:
-      "**See which slides take longer to present than the time you set for them**, before you run long in front of people.",
+    intro: "Find slides where your **speaker notes may run over time**.",
     points: [
-      "You can see the basis for each result: 130 words per minute, with one minute allowed for an untimed slide.",
-      "Choose a result to open its speaker notes, and step between results with Previous and Next.",
-      "The check makes no edits; run it again after editing your notes.",
+      "DeckCraft estimates reading time at 130 words per minute for each visible slide. It allows one minute if you haven’t set a time.",
+      "Choose a result to open its notes. Use Previous and Next to move between slides that run long.",
+      "The check leaves your notes untouched. Run it again after editing.",
     ],
     howTo:
       "Right-click in speaker notes or choose Slide Show → Estimate pacing. Press Esc to return to your original selection.",
@@ -1434,15 +1433,15 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-remap-fonts": {
     intro:
-      "**Replace a typeface across your selection or page in one pass**, with a chosen fallback for any weight the new family lacks.",
+      "Switch typefaces across a selection or a whole page and **choose replacements for missing weights**.",
     points: [
-      "You swap a typeface across your selection or the whole page in one pass, and matching weights stay as they are.",
-      "For any weight the new family lacks, you get the nearest available face suggested and can change any row before applying, so missing Semibold can map to Medium while Bold stays for headings.",
-      "You see the affected layer count before you apply, and if a replacement fails to load you can pick another or retry first.",
-      "Only fonts available in OpenPencil can be used, and one Undo restores the original fonts.",
+      "OpenPencil keeps matching weights and suggests the closest available weight for each missing one.",
+      "You can change each suggestion. For example, use Medium for a missing Semibold and keep headings in Bold.",
+      "You can only use fonts available in OpenPencil. If one fails to load, retry or pick another before applying the change.",
+      "One Undo restores the original fonts across all affected layers.",
     ],
     howTo:
-      "Choose Text → Remap fonts, set the scope to Selection or Page, pick the new family and check the weight mappings, then click Apply.",
+      "Choose Text → Remap fonts, then Selection or Page if you have layers selected. Pick the new font and check the weights and affected layer count before you click Apply.",
   },
   "openpencil-simulate-colorblindness": {
     intro:
@@ -1573,8 +1572,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Set a file-size ceiling** and Squoosh lowers quality until the export fits.",
     points: [
-      "Squoosh lowers quality until your image fits, so you get the best version that fits instead of guessing at the slider.",
-      "This works for MozJPEG, lossy WebP and AVIF below quality 100, you set the limit in whole KB from 1 KB (1 KB is 1,000 bytes), and each side keeps its own target.",
+      "Squoosh picks the highest quality that still stays under your limit, so you don’t have to guess at the slider.",
+      "You can set a separate whole-KB target on each side for MozJPEG, lossy WebP or AVIF below quality 100 (1 KB is 1,000 bytes).",
       "If even the lowest quality exceeds the limit, you keep your current settings and can resize the image and try again.",
     ],
     howTo:
@@ -1584,12 +1583,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Start from a named compression recipe** instead of setting format and quality by hand.",
     points: [
-      "Web hero means AVIF at quality 48, Avatar means WebP at 80, Social JPG means MozJPEG at 82 and Retina WebP means WebP at 90, while Tiny PNG uses OxiPNG with palette quantization on.",
-      "When you change settings so they no longer match a recipe, the menu shows Custom.",
-      "You can fine-tune Quality on one side after picking a recipe, and recipes change the encoder and palette only, so your Resize settings and the picture's dimensions stay as they are.",
+      "Pick a preset tuned for web heroes (AVIF), avatars or retina graphics (WebP), social posts (MozJPEG), or flat graphics (OxiPNG with a smaller palette).",
+      "Recipes leave your Resize settings and image dimensions alone, and the menu switches to Custom if you adjust a setting afterward.",
     ],
     howTo:
-      "Open the Compression recipe menu beside Compress and pick Web hero, Avatar, Social JPG, Tiny PNG, or Retina WebP, then fine-tune Quality on that side only.",
+      "Open the Recipe menu beside Compress and pick Web hero, Avatar, Social JPG, Tiny PNG or Retina WebP, then fine-tune Quality on that side only.",
   },
   "ghostty-tag-agent": {
     intro:
@@ -2142,7 +2140,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "You select a difference to reveal it in Finder and inspect it in place.",
     ],
     howTo:
-      "Enable the mod, open Compare folders from the menu bar while the Store copy is active, and choose or drop two folders. Select a difference to reveal it in Finder.",
+      "Enable the mod, open Compare folders from the menu bar while the Store copy is active, and choose or drop two folders.",
   },
   inbox: {
     intro:
