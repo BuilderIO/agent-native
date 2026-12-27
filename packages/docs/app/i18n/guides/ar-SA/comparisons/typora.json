@@ -663,6 +663,14 @@
     "cmp:typora:trial.gn[Zettlr]": {
       "h": "8d41433fa5ed",
       "t": "نتيجة متقاربة: تباينت الأوقات على جهاز Mac هذا بنسبة تصل إلى 5.1%، وتغيير بهذا الحجم قد يجعل Zettlr يحصل على B. قمنا بقياسه مقابل Typora على جهاز Mac، بست جولات لكل منهما."
+    },
+    "cmp:typora:speed[stackedit:StackEdit]": {
+      "h": "1919390e6960",
+      "t": "قسنا سرعة StackEdit مقابل Zettlr على جهاز Mac. لم يكن Typora ضمن هذا الاختبار."
+    },
+    "cmp:typora:speed[marktext:MarkText]": {
+      "h": "e614adea2cf2",
+      "t": "قمنا بتوقيت MarkText مقابل Zettlr على Linux، ثلاث جولات لكل منهما. لم يتم تضمين Typora في هذا الاختبار."
     }
   }
 }
