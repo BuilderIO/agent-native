@@ -8,7 +8,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
   credits: [
     libraryOfCongress("https://www.loc.gov/item/2011630340/"),
     {
-      text: "Brave’s Shields panel shows 0 blocked because this is our own test page.",
+      text: "On our two sample pages, Brave’s Shields panel shows 5 items blocked on Harbor Ferries and 0 on Larkhollow Journal.",
     },
   ],
   lead: "Chrome is familiar, and tied to your Google Account. **Can Brave or Zen take over your everyday browsing without losing what matters?**",
