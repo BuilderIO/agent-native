@@ -309,8 +309,8 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:developer-handoff.heading": {
-      "h": "c6867ac37090",
-      "t": "डेवलपर को आप क्या दे सकते हैं?"
+      "h": "f1c9ff355b77",
+      "t": "डेवलपर टाइप सेटिंग्स में क्या पढ़ सकता है?"
     },
     "rev:openpencil:story:developer-handoff.b[0].t[0]": {
       "h": "29587cba43a4",
@@ -320,25 +320,9 @@
       "h": "0c86bb622012",
       "t": "Figma CSS दिखाता है, जिसकी आख़िरी लाइन यहाँ कटी हुई है। OpenPencil Design JSX दिखाता है।"
     },
-    "rev:openpencil:story:developer-handoff.b[2].t[0]": {
+    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "953be25eb75b",
       "t": "किसी लेआउट में माप देखने के लिए Figma में ज़्यादा विस्तृत इंस्पेक्ट व्यू है, और पूरा Dev Mode इस्तेमाल करने के लिए Dev या Full सीट चाहिए। OpenPencil में HTML, React और Vue एक्सपोर्ट की सुविधा है, लेकिन हमने उस कोड को दोबारा इस्तेमाल करने की कोशिश नहीं की।"
-    },
-    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "08ffd4965008",
-      "t": "**MCP के लिए OpenPencil को अलग सेटअप चाहिए।** Figma और OpenPencil दोनों MCP सर्वर देते हैं, जो डिज़ाइन को AI कोडिंग असिस्टेंट तक पहुँचा सकते हैं।"
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[0].alt": {
-      "h": "4eeb5eebb8db",
-      "t": "Figma के Dev Mode में हेडिंग का साइज़, लाइन की ऊँचाई और रंग दिखते हैं। CSS की सूची का कुछ हिस्सा दिखाई दे रहा है।"
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].alt": {
-      "h": "59dbf6d87062",
-      "t": "उसी हेडिंग के लिए OpenPencil के Design JSX में साइज़ 40, लाइन की ऊँचाई 48 और रंग #1A1A1A दिखता है।"
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].detail": {
-      "h": "4b5e57f6eb2f",
-      "t": "वेब"
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",
@@ -603,6 +587,22 @@
     "hl:openpencil[1].source": {
       "h": "2cbd504c585d",
       "t": "Open Source Design फ़ोरम, 2026"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[0].alt": {
+      "h": "4eeb5eebb8db",
+      "t": "Figma के Dev Mode में हेडिंग का साइज़, लाइन की ऊँचाई और रंग दिखते हैं। CSS की सूची का कुछ हिस्सा दिखाई दे रहा है।"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].alt": {
+      "h": "59dbf6d87062",
+      "t": "उसी हेडिंग के लिए OpenPencil के Design JSX में साइज़ 40, लाइन की ऊँचाई 48 और रंग #1A1A1A दिखता है।"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].detail": {
+      "h": "4b5e57f6eb2f",
+      "t": "वेब"
+    },
+    "rev:openpencil:story:developer-handoff.b[4].t[0]": {
+      "h": "08ffd4965008",
+      "t": "**MCP के लिए OpenPencil को अलग सेटअप चाहिए।** Figma और OpenPencil दोनों MCP सर्वर देते हैं, जो डिज़ाइन को AI कोडिंग असिस्टेंट तक पहुँचा सकते हैं।"
     }
   }
 }

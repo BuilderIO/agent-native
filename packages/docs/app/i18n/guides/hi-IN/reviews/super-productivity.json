@@ -169,12 +169,8 @@
       "t": "क्या घंटे के हिसाब से बिल लेने पर यह काम का है?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "293e3eec09a2",
-      "t": "**हाँ, इसी मामले में यह Todoist से बेहतर है।** टाइमर पहले से मौजूद है, इसलिए काम और घंटे एक ही जगह रहते हैं।"
-    },
-    "rev:super-productivity:story:track-time.b[1].t[0]": {
-      "h": "db2d559b21cb",
-      "t": "Todoist में आपको Toggl Track का ब्राउज़र एक्सटेंशन और उसका अकाउंट जोड़ना होगा। यह सिर्फ़ Todoist के वेब ऐप में काम करता है।"
+      "h": "f61bab4e4d68",
+      "t": "**हाँ, इसी में यह Todoist से आगे है।** टाइमर अंदर ही बना हुआ है, इसलिए काम और घंटे एक ही जगह रहते हैं। वेब ऐप में, हमारे परीक्षण वाले काम में 30m के अनुमान के सामने खर्च किया गया 1m दिखा, जबकि Working today में भी 1m ही दिखा।"
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -495,6 +491,18 @@
     "hl:super-productivity[3].source": {
       "h": "f8d8d3ab1734",
       "t": "Linux app store, 2026"
+    },
+    "rev:super-productivity:story:track-time.b[2].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "Todoist में आपको Toggl Track का ब्राउज़र एक्सटेंशन और उसका अकाउंट जोड़ना होगा। यह सिर्फ़ Todoist के वेब ऐप में काम करता है।"
+    },
+    "rev:super-productivity:story:track-time.b[1].img[0].alt": {
+      "h": "1363c0a1559b",
+      "t": "वेब ऐप में Super Productivity की Today स्क्रीन: Sketch the garden layout पर टाइमर चल रहा है, जिसमें उसके 30m अनुमान के सामने खर्च किया गया 1m दिख रहा है, और हेडर में Working today में 1m पढ़ा जा रहा है"
+    },
+    "rev:super-productivity:story:track-time.credit[0]": {
+      "h": "702cd22f85b1",
+      "t": "Linux पर Super Productivity 20.4.0WB वेब ऐप, 27 दिसंबर 2026। Today स्क्रीन के ऊपर वाले हिस्से का मूल क्रॉप। ऑफ़लाइन Settings खोलने पर क्रॉप के नीचे NG0750 त्रुटि आई, इसलिए Focus mode और Schedule नहीं दिखाए गए हैं।"
     }
   }
 }

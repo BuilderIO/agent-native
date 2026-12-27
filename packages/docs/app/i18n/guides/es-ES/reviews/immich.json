@@ -531,6 +531,10 @@
     "rev:immich:slides[3].clip.alt": {
       "h": "eff54c48bc1d",
       "t": "El álbum Landscapes de Immich con 13 fotos en una cuadrícula. La primera foto, casas blancas sobre una costa verde, se abre a pantalla completa, luego pasa a un valle crepuscular y a un páramo brumoso antes de volver a la cuadrícula."
+    },
+    "rev:immich:win.alt": {
+      "h": "6824363fc8da",
+      "t": "Un álbum de destacados de viajes en Immich con fotos de faros y desierto agrupadas por día"
     }
   }
 }

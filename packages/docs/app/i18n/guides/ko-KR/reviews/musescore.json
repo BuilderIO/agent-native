@@ -173,8 +173,8 @@
       "t": "MuseScore Studio에서 다른 앱의 악보를 열 수 있나요?"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "7d154e0b5503",
-      "t": "**네, MusicXML을 통해 가져올 수 있지만 결과를 꼼꼼히 확인하세요.** 가져온 베토벤 4중주 악보에서는 슬러와 셈여림표가 제대로 들어왔지만, “sempre”가 “pp” 위에 겹쳐 표시됐어요.\n\n이 악보는 이전 버전의 MuseScore에서 만들어졌기 때문에 Sibelius에서 내보낼 때는 다른 문제가 생길 수 있어요.\n\n**인쇄하기 전에 각 연주자 파트의 기호를 원래 크기로 확인하세요.**"
+      "h": "72c50a676997",
+      "t": "**네, MusicXML을 통해 가져올 수 있지만 결과를 꼼꼼히 확인하세요.** 가져온 베토벤 4중주 악보에서는 슬러와 셈여림표가 제대로 들어왔지만, “sempre”가 “pp” 위에 겹쳐 표시됐어요.\n\n이 악보는 이전 버전의 MuseScore에서 만들어졌기 때문에 Sibelius에서 내보낼 때는 다른 문제가 생길 수 있어요.\n\n각 연주자는 자신만의 파트 문서를 받습니다. 세 번째 그림은 가져온 Beethoven 4중주의 Violoncello 파트를 보여 주며, 연주자 네 명 각각에 대한 탭이 있습니다. **인쇄하기 전에 각 연주자 파트의 기호를 원래 크기로 확인하세요.**"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -447,6 +447,10 @@
     "hl:musescore[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+      "h": "c2c9d8d327e7",
+      "t": "연주자 네 명 각각 탭이 있는 MuseScore Studio의 Grosse Fuge 첼로 파트"
     }
   }
 }

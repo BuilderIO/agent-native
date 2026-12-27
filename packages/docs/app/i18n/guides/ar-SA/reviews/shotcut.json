@@ -85,12 +85,12 @@
       "t": "فيلم سفر مفتوح في Shotcut، مع فلتر تباين على اليسار، ومضيق بحري ثلجي يحمل عنوان Arctic Norway في نافذة المعاينة، وعناوين ولقطات وموسيقى في المخطط الزمني"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "63db6670c378",
-      "t": "فيلم سفر مفتوح في Shotcut، مع مرشح تباين على اليسار، ومضيق ثلجي بعنوان Arctic Norway في المعاينة، وعناوين ولقطات وموسيقى على المخطط الزمني"
+      "h": "97c5723802de",
+      "t": "Shotcut مع أدوات ألوانه بجانب شلال متجمد"
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "97c5723802de",
-      "t": "Shotcut مع أدوات الألوان الخاصة به بجانب شلال متجمد"
+      "h": "63db6670c378",
+      "t": "فيلم سفر مفتوح في Shotcut، مع فلتر تباين على اليسار، ومضيق بحري ثلجي يحمل عنوان Arctic Norway في نافذة المعاينة، وعناوين ولقطات وموسيقى في المخطط الزمني"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
@@ -652,18 +652,6 @@
       "h": "0d676b1c21f4",
       "t": "مشروع عمودي، مع تكبير مقطع عريض لملء الإطار"
     },
-    "rev:shotcut:slides[0].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[0].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "rev:shotcut:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
       "t": "تصدير عمودي مدته خمس عشرة ثانية في Shotcut لمقطع عبارة مختلق."
@@ -707,6 +695,18 @@
     "hl:shotcut[3].source": {
       "h": "7d4eb243f324",
       "t": "متجر تطبيقات Linux، مايو 2026"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

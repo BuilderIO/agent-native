@@ -271,7 +271,7 @@ export const openpencil: AppGuide = {
     {
       kind: "story",
       id: "developer-handoff",
-      heading: "What can you hand to a developer?",
+      heading: "What type settings can a developer read?",
       blocks: [
         {
           text: [
@@ -281,16 +281,6 @@ export const openpencil: AppGuide = {
         {
           text: [
             "Figma shows CSS, with the last line cut off here. OpenPencil shows Design JSX.",
-          ],
-        },
-        {
-          text: [
-            "For measurements across a layout, Figma has a fuller inspect view, and full Dev Mode requires a Dev or Full seat. OpenPencil offers HTML, React and Vue export, but we haven’t tried reusing that code.",
-          ],
-        },
-        {
-          text: [
-            "**OpenPencil needs a separate setup for MCP.** Figma and OpenPencil both offer MCP servers that can pass a design to an AI coding assistant.",
           ],
         },
         {
@@ -310,6 +300,16 @@ export const openpencil: AppGuide = {
               alt: "OpenPencil’s Design JSX for the same heading shows size 40, line height 48 and color #1A1A1A.",
               detail: "web",
             },
+          ],
+        },
+        {
+          text: [
+            "For measurements across a layout, Figma has a fuller inspect view, and full Dev Mode requires a Dev or Full seat. OpenPencil offers HTML, React and Vue export, but we haven’t tried reusing that code.",
+          ],
+        },
+        {
+          text: [
+            "**OpenPencil needs a separate setup for MCP.** Figma and OpenPencil both offer MCP servers that can pass a design to an AI coding assistant.",
           ],
         },
       ],

@@ -164,10 +164,6 @@
       "h": "6be08438c2e0",
       "t": "**可以，兩側會同步捲動。** 您在左側輸入 Markdown，右側的完成頁面會隨之更新。"
     },
-    "rev:stackedit:story:preview-while-you-write.b[1].t[0]": {
-      "h": "2f527b69d946",
-      "t": "**存放在 Markdown 檔案旁邊的圖片不會一起帶過去**，因此分享前請檢查含圖片的頁面。"
-    },
     "rev:stackedit:story:preview-in-stackedit.heading": {
       "h": "d9d47916fa32",
       "t": "StackEdit 適合含有圖片和圖表的頁面嗎？"
@@ -175,10 +171,6 @@
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
       "h": "bad9ea488712",
       "t": "**如果圖片對完成頁面很重要，就不行。** StackEdit 一次只會匯入一個 Markdown 檔案，不會帶入存放在旁邊的圖片。"
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
-      "h": "6928161beaeb",
-      "t": "Mermaid 圖表可能會以程式碼形式顯示，我們其中一個檔案的四個圖表都是如此。分享頁面前請先檢查閱讀檢視畫面。如果您會把圖片放在文章旁邊，Typora 會更適合您。"
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -188,21 +180,13 @@
       "h": "7c4f331bdc81",
       "t": "**可以，但分享數學內容頁面前，請先檢查結果。** StackEdit 的數學擴充功能會將 LaTeX 指令轉換成文字旁的公式。"
     },
-    "rev:stackedit:story:math-in-stackedit.b[1].t[0]": {
-      "h": "e44fb01c4e81",
-      "t": "有一個檔案裡，公式的位置出現了錯誤訊息。另有使用者回報，在一個方程式中定義的快捷鍵無法用於下一個方程式。"
-    },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
       "t": "StackEdit 能和 Google 雲端硬碟或 Dropbox 同步嗎？"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "fee31b75371c",
-      "t": "**StackEdit 列出兩者，但依賴同步前請先檢查第一份副本。** 它的歡迎頁面說，每份文件都要選擇「Save on」。"
-    },
-    "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "92f41cce9358",
-      "t": "選單列出 Google Drive、Dropbox、GitHub 和 GitLab。有些使用者回報 Google 封鎖了 Drive 存取權，因此請先從目的地開啟一則簡短筆記，再移動更多工作內容。"
+      "h": "3d5c57b7c227",
+      "t": "**StackEdit 列出兩者，但依賴同步前請先檢查第一份副本。**開啟 Synchronize 查看可新增哪些帳戶。我們未連接任何帳戶，也未測試傳輸。"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
@@ -455,6 +439,62 @@
     "hl:stackedit[4].source": {
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
+    },
+    "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
+      "h": "2f527b69d946",
+      "t": "**存放在 Markdown 檔案旁邊的圖片不會一起帶過去**，因此分享前請檢查含圖片的頁面。"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
+      "h": "6928161beaeb",
+      "t": "Mermaid 圖表可能會以程式碼形式顯示，我們其中一個檔案的四個圖表都是如此。分享頁面前請先檢查閱讀檢視畫面。如果您會把圖片放在文章旁邊，Typora 會更適合您。"
+    },
+    "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
+      "h": "e44fb01c4e81",
+      "t": "有一個檔案裡，公式的位置出現了錯誤訊息。另有使用者回報，在一個方程式中定義的快捷鍵無法用於下一個方程式。"
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
+      "h": "92f41cce9358",
+      "t": "選單列出 Google Drive、Dropbox、GitHub 和 GitLab。有些使用者回報 Google 封鎖了 Drive 存取權，因此請先從目的地開啟一則簡短筆記，再移動更多工作內容。"
+    },
+    "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
+      "h": "b5ec70e6da8d",
+      "t": "StackEdit 畫面，左側是我們虛構的屋頂花園筆記（Markdown 格式），右側是排版後的頁面，兩邊顯示相同的標題、項目清單和種植表格"
+    },
+    "rev:stackedit:story:preview-while-you-write.credit[0]": {
+      "h": "c02af16aea52",
+      "t": "StackEdit 託管網頁編輯器，在 Linux 上測試，未登入狀態，日期為 2026 年 12 月 27 日。內容是我們虛構的屋頂花園筆記，未連結任何帳戶。"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[1].img[0].alt": {
+      "h": "feca3792df29",
+      "t": "StackEdit 顯示我們虛構的幼苗照護筆記，預覽中將簡單的 Mermaid 圖表渲染成分支圖，旁邊是對應的 Markdown 原始碼"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
+      "h": "15de4518bac5",
+      "t": "在託管編輯器中輸入的一個簡單範例裡，Mermaid 小圖表會在原始碼旁渲染成分支圖。但這不代表先前匯入的檔案中每一種圖表都能獲得支援。"
+    },
+    "rev:stackedit:story:preview-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "StackEdit 託管網頁編輯器，在 Linux 上測試，未登入狀態，日期為 2026 年 12 月 27 日。內容是我們虛構的筆記，未連結任何帳戶。"
+    },
+    "rev:stackedit:story:math-in-stackedit.b[1].img[0].alt": {
+      "h": "2b7bf7d37af9",
+      "t": "StackEdit 顯示我們虛構的花園測量資料，預覽中將行內公式和獨立行 LaTeX 公式渲染在對應的 Markdown 原始碼旁"
+    },
+    "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
+      "h": "8987f8bf028d",
+      "t": "我們的簡單花園測量資料在原始碼旁渲染成行內公式和獨立行公式。"
+    },
+    "rev:stackedit:story:math-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "StackEdit 託管網頁編輯器，在 Linux 上測試，未登入狀態，日期為 2026 年 12 月 27 日。內容是我們虛構的筆記，未連結任何帳戶。"
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[1].img[0].alt": {
+      "h": "20a6a0ef434c",
+      "t": "StackEdit 的 Synchronize 面板旁是我們虛構的屋頂花園筆記，提供新增 Dropbox、GitHub、GitLab 或 Google Drive 帳戶的選項，目前尚未新增任何帳戶"
+    },
+    "rev:stackedit:story:sync-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "StackEdit 託管網頁編輯器，在 Linux 上測試，未登入狀態，日期為 2026 年 12 月 27 日。內容是我們虛構的筆記，未連結任何帳戶。"
     }
   }
 }

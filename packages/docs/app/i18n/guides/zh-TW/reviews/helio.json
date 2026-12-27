@@ -189,12 +189,12 @@
       "t": "可以回到較早的版本嗎？"
     },
     "rev:helio:story:saving.body": {
-      "h": "868998ba471f",
-      "t": "**可以。您可以在專案中儲存不同版本**，嘗試新想法時就不必擔心舊版本不見，也不用留下一整個資料夾的副本。\n\n目前的工作也會保留。我們修改旋律並退出 Helio 後，再次開啟時仍看得到修改內容。\n\n也請將專案備份到其他地方。"
+      "h": "36948f3968ab",
+      "t": "**可以。您可以在專案內儲存版本**，因此嘗試新點子並不表示要失去舊點子，也不用保留裝滿副本的資料夾。Versions 頁面左側按軌列出 Project changes，右側則是 Revision tree，起點為 Project start。\n\n您目前的工作也會保留。我們變更了一段旋律並離開 Helio 後，回到時編輯內容還在。\n\n請在其他地方也備份一份專案。"
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "787e7380f3fc",
-      "t": "Helio 中的十六音符旋律，最高音已升高並選取"
+      "h": "c291c2dbc26a",
+      "t": "Helio 的 Versions 頁面，左側為 Project changes 清單，右側為顯示 Project start 的 Revision tree"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",

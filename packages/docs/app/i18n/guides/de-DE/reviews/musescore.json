@@ -173,8 +173,8 @@
       "t": "Kann MuseScore Studio Partituren aus anderen Apps öffnen?"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "7d154e0b5503",
-      "t": "**Ja, über MusicXML, aber prüfen Sie das Ergebnis sorgfältig.** Bögen und Dynamikangaben wurden in dem von uns importierten Beethoven-Quartett übernommen, doch das Wort „sempre“ landete direkt auf „pp“.\n\nDiese Partitur wurde mit einer älteren MuseScore-Version erstellt. Ein Sibelius-Export kann daher andere Probleme mit sich bringen.\n\n**Prüfen Sie die Angaben in jeder Spielerstimme vor dem Drucken in Originalgröße.**"
+      "h": "72c50a676997",
+      "t": "**Ja, über MusicXML, aber prüfen Sie das Ergebnis sorgfältig.** Bögen und Dynamikangaben wurden in dem von uns importierten Beethoven-Quartett übernommen, doch das Wort „sempre“ landete direkt auf „pp“.\n\nDiese Partitur wurde mit einer älteren MuseScore-Version erstellt. Ein Sibelius-Export kann daher andere Probleme mit sich bringen.\n\nJeder Spieler erhält ein eigenes Stimmen-Dokument: Das dritte Bild zeigt die Violoncello-Stimme des importierten Beethoven-Quartetts, mit einem Tab für jeden der vier Spieler. **Prüfen Sie die Angaben in jeder Spielerstimme vor dem Drucken in Originalgröße.**"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -447,6 +447,10 @@
     "hl:musescore[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+      "h": "c2c9d8d327e7",
+      "t": "Die Cellostimme der Großen Fuge in MuseScore Studio, mit einem Tab für jeden der vier Spieler"
     }
   }
 }

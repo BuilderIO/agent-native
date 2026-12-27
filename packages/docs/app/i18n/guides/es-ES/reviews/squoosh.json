@@ -559,6 +559,26 @@
     "hl:squoosh[2].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:squoosh:story:transparent.credit[0]": {
+      "h": "91ba5444f5a8",
+      "t": "Se muestra con nuestro "
+    },
+    "rev:squoosh:story:transparent.b[3].img[0].alt": {
+      "h": "2b5004d340bf",
+      "t": "Un logotipo ficticio de un puerto en Squoosh con el mod Choose background: en el lado derecho de la vista previa, el logotipo aparece sobre un fondo azul mate, #88C8F9, antes de guardar como JPEG"
+    },
+    "rev:squoosh:story:transparent.b[3].img[0].detail": {
+      "h": "79e8129e3bdf",
+      "t": "con el mod Choose background"
+    },
+    "rev:squoosh:story:transparent.credit[1]": {
+      "h": "01e466d1e5d4",
+      "t": "Choose background"
+    },
+    "rev:squoosh:story:transparent.credit[2]": {
+      "h": "c2fe88b8c93f",
+      "t": " mod. El fondo azul mate es una composición de vista previa del mod, no una exportación nativa con transparencia de Squoosh."
     }
   }
 }

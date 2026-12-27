@@ -168,10 +168,6 @@
       "h": "a2ad77cb67de",
       "t": "**Comece pela bagunça que você consegue identificar.** Se forem newsletters ou atualizações de redes sociais, experimente as guias Promoções e Social do Gmail ou filtre um remetente específico.\n\nSe o problema for identificar primeiro o que precisa de resposta, o Agent-Native Mail mostra guias como Important e Other.\n\nO mod opcional Priority Inbox adiciona os grupos High, Medium e Low. Não testamos como ele organiza e-mails reais."
     },
-    "rev:mail:story:less-noise.img[0].alt": {
-      "h": "da5e05e1bf92",
-      "t": "Caixa de entrada do Agent-Native Mail com conversas fictícias em três grupos: High, Medium e Low"
-    },
     "rev:mail:story:missed-questions.heading": {
       "h": "cb90bddd868c",
       "t": "Ele consegue identificar uma pergunta que esqueci de responder?"

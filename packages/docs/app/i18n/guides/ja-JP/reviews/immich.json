@@ -531,6 +531,10 @@
     "rev:immich:slides[3].clip.alt": {
       "h": "eff54c48bc1d",
       "t": "グリッドに 13 枚の写真が並ぶ Immich の Landscapes アルバム。1 枚目（緑の海岸の上に立つ白い家々）は全画面で開き、次に夕暮れの谷と霧の荒野へ進み、グリッドに戻ります。"
+    },
+    "rev:immich:win.alt": {
+      "h": "6824363fc8da",
+      "t": "日ごとにグループ化された灯台と砂漠の写真がある Immich の Travel highlights アルバム。"
     }
   }
 }

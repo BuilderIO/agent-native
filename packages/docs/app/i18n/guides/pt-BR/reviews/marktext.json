@@ -85,8 +85,8 @@
       "t": "**Confira o que você cola e exporta.** Duas linhas de texto separado por tabulações que colamos em uma tabela foram parar em uma única célula. Uma página da web que salvamos no Linux tinha um link de imagem apontando para o nosso próprio computador."
     },
     "rev:marktext:win.alt": {
-      "h": "163160b985a6",
-      "t": "MarkText com uma busca de pasta aberta. A lista mostra resultados da palavra light em quatro arquivos, ao lado da página aberta"
+      "h": "47c83d55badd",
+      "t": "MarkText em um tema escuro, com três arquivos abertos em abas e a página Passage report ao lado de seu sumário"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",
@@ -495,6 +495,10 @@
     "rev:marktext:story:tables-in-marktext.clip.alt": {
       "h": "3bad7739529e",
       "t": "No MarkText, a alça na borda direita move Menu cards para cima de Poster run e de volta, com Bluefin Cafe e 120 cópias seguindo a linha."
+    },
+    "rev:marktext:story:folders-in-marktext.img[0].alt": {
+      "h": "29263ef0b13e",
+      "t": "MarkText com uma busca de pasta aberta. A lista mostra resultados da palavra light em quatro arquivos, ao lado da página aberta Beacon log"
     }
   }
 }

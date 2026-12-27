@@ -36,10 +36,10 @@ export const marktext: AppGuide = {
   reason:
     "You write on one clean page and the Markdown symbols disappear as you type. **It’s free, open source and being updated again.**",
   window: {
-    src: "/store-preview/guides/marktext/search-marktext.webp",
+    src: "/store-preview/guides/marktext/nord-marktext.webp",
     width: 1920,
     height: 1200,
-    alt: "MarkText with a folder search open. It lists matches for the word light in four files, beside the open page",
+    alt: "MarkText in a dark theme with three files open in tabs and the Passage report page beside its table of contents",
   },
   slides: [
     {
@@ -127,7 +127,15 @@ export const marktext: AppGuide = {
       id: "folders-in-marktext",
       heading: "Can I keep a whole folder of notes in MarkText?",
       body: "**Open a folder and its files sit beside your page, ready to search all at once.** Click a match to open its file.\n\nFiles open in tabs, and the newest version lets you add more than one folder to a window. Like Typora, it doesn’t have links between notes written as [[note name]]. People have been asking for them in both apps for years, so for notes that link to each other, look at Zettlr.",
-      images: [],
+      images: [
+        {
+          label: "MarkText",
+          src: "/store-preview/guides/marktext/search-marktext.webp",
+          alt: "MarkText folder search listing matches for the word light in four files, beside the open Beacon log page",
+          width: 1920,
+          height: 1200,
+        },
+      ],
       credit: [
         {
           text: "How folders work",

@@ -65,6 +65,13 @@ credit(
 );
 credit(
   {
+    text: "PostHog demo project, captured on our own server",
+    href: "https://posthog.com/docs/product-analytics/dashboards",
+  },
+  "/store-preview/guides/amplitude/funnel-posthog.webp",
+);
+credit(
+  {
     text: "PostHog, running locally on sample data",
     href: "https://posthog.com/docs/experiments/analyzing-results",
   },

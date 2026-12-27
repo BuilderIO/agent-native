@@ -140,10 +140,6 @@
       "h": "1d88f3465839",
       "t": "**Eine freie Stunde und eine halbe zu finden ist einfacher, als sie freizuhalten.** Das optionale Mod Focus Blocks soll 90-minütige Zeitfenster in Ihrer Woche vorschlagen.\n\nWir haben es nicht ausprobiert und konnten nicht bestätigen, ob Agent-Native Calendar Einladungen für Sie ablehnen kann. Googles Fokuszeit kann das in geeigneten Arbeits- und Schulkonten tun."
     },
-    "rev:calendar:story:focus-time.img[0].alt": {
-      "h": "f00538e19e98",
-      "t": "Eine Arbeitswoche in Agent-Native Calendar mit drei vorgeschlagenen Fokusblöcken unten"
-    },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
       "t": "Ist Agent-Native Calendar kostenlos?"

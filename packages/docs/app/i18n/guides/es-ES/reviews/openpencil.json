@@ -309,8 +309,8 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:developer-handoff.heading": {
-      "h": "c6867ac37090",
-      "t": "¿Qué puede entregar a un desarrollador?"
+      "h": "f1c9ff355b77",
+      "t": "¿Qué ajustes tipográficos puede leer un desarrollador?"
     },
     "rev:openpencil:story:developer-handoff.b[0].t[0]": {
       "h": "29587cba43a4",
@@ -320,25 +320,9 @@
       "h": "0c86bb622012",
       "t": "Figma muestra CSS, aunque aquí se corta la última línea. OpenPencil muestra Design JSX."
     },
-    "rev:openpencil:story:developer-handoff.b[2].t[0]": {
+    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "953be25eb75b",
       "t": "Para medir un diseño, Figma ofrece una vista de inspección más completa, y el modo Dev completo requiere una licencia Dev o Full. OpenPencil permite exportar a HTML, React y Vue, pero no hemos probado si se puede reutilizar ese código."
-    },
-    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "08ffd4965008",
-      "t": "**OpenPencil necesita una configuración aparte para MCP.** Tanto Figma como OpenPencil ofrecen servidores MCP que pueden enviar un diseño a un asistente de programación con IA."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[0].alt": {
-      "h": "4eeb5eebb8db",
-      "t": "El modo Dev de Figma muestra el tamaño, el interlineado y el color del encabezado, junto con una lista CSS parcialmente visible."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].alt": {
-      "h": "59dbf6d87062",
-      "t": "El Design JSX de OpenPencil para el mismo encabezado muestra un tamaño de 40, un interlineado de 48 y el color #1A1A1A."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].detail": {
-      "h": "4b5e57f6eb2f",
-      "t": "web"
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",
@@ -603,6 +587,22 @@
     "hl:openpencil[1].source": {
       "h": "2cbd504c585d",
       "t": "Foro Open Source Design, 2026"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[0].alt": {
+      "h": "4eeb5eebb8db",
+      "t": "El modo Dev de Figma muestra el tamaño, el interlineado y el color del encabezado, junto con una lista CSS parcialmente visible."
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].alt": {
+      "h": "59dbf6d87062",
+      "t": "El Design JSX de OpenPencil para el mismo encabezado muestra un tamaño de 40, un interlineado de 48 y el color #1A1A1A."
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].detail": {
+      "h": "4b5e57f6eb2f",
+      "t": "web"
+    },
+    "rev:openpencil:story:developer-handoff.b[4].t[0]": {
+      "h": "08ffd4965008",
+      "t": "**OpenPencil necesita una configuración aparte para MCP.** Tanto Figma como OpenPencil ofrecen servidores MCP que pueden enviar un diseño a un asistente de programación con IA."
     }
   }
 }

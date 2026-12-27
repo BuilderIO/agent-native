@@ -85,12 +85,12 @@
       "t": "Shotcut में खुली यात्रा फ़िल्म, बाईं ओर कॉन्ट्रास्ट फ़िल्टर, प्रीव्यू में Arctic Norway शीर्षक के साथ बर्फ़ीला फ़्योर्ड, और टाइमलाइन पर शीर्षक, फ़ुटेज और संगीत"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "63db6670c378",
-      "t": "Shotcut में खुली एक ट्रैवल फ़िल्म, जिसके बाईं ओर कॉन्ट्रास्ट फ़िल्टर है, प्रीव्यू में Arctic Norway टाइटल के साथ एक बर्फीला फ़्योर्ड है, और टाइमलाइन पर टाइटल, फुटेज और संगीत हैं"
+      "h": "97c5723802de",
+      "t": "Shotcut अपने रंग उपकरणों के साथ जमे झरने के बगल में"
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "97c5723802de",
-      "t": "जमे हुए झरने के बगल में अपने कलर टूल्स के साथ Shotcut"
+      "h": "63db6670c378",
+      "t": "Shotcut में खुली यात्रा फ़िल्म, बाईं ओर कॉन्ट्रास्ट फ़िल्टर, प्रीव्यू में Arctic Norway शीर्षक के साथ बर्फ़ीला फ़्योर्ड, और टाइमलाइन पर शीर्षक, फ़ुटेज और संगीत"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
@@ -652,18 +652,6 @@
       "h": "0d676b1c21f4",
       "t": "एक वर्टिकल प्रोजेक्ट, जिसमें चौड़ी क्लिप को बड़ा करके पूरा प्रोजेक्ट भरा गया है"
     },
-    "rev:shotcut:slides[0].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[0].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "rev:shotcut:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
       "t": "एक काल्पनिक फ़ेरी क्लिप का Shotcut पंद्रह-सेकंड का वर्टिकल एक्सपोर्ट।"
@@ -707,6 +695,18 @@
     "hl:shotcut[3].source": {
       "h": "7d4eb243f324",
       "t": "Linux ऐप स्टोर, मई 2026"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

@@ -85,16 +85,12 @@
       "t": "Casa de três quartos com cômodos identificados e garagem coberta no LibreCAD, com os vidros destacados na Layer Tree"
     },
     "rev:librecad:slides[0].alt": {
-      "h": "96644ed64e72",
-      "t": "Casa de três quartos com cômodos identificados e garagem coberta no LibreCAD, com os vidros destacados na Layer Tree"
-    },
-    "rev:librecad:slides[0].credit.text": {
-      "h": "7b8bbbfa72ce",
-      "t": "contribuidores do floorplan-suite"
-    },
-    "rev:librecad:slides[1].alt": {
       "h": "bec412a1564f",
       "t": "O LibreCAD mostra a planta mobiliada da River House em verde e ciano ao lado da Layer Tree"
+    },
+    "rev:librecad:slides[1].alt": {
+      "h": "96644ed64e72",
+      "t": "Uma casa de três quartos com cômodos rotulados e uma garagem aberta no LibreCAD, com envidraçamento destacado na Árvore de Camadas"
     },
     "rev:librecad:perf": {
       "h": "cc57d1195ccc",
@@ -583,6 +579,10 @@
     "rev:librecad:slides[2].clip.alt": {
       "h": "308c89b95d4c",
       "t": "Planta baixa do LibreCAD de um estúdio inventado. Window Zoom enquadra a ilha da cozinha, mostrando sua dimensão 2410, e então Auto Zoom retorna à planta completa."
+    },
+    "rev:librecad:slides[1].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "Colaboradores floorplan-suite"
     }
   }
 }

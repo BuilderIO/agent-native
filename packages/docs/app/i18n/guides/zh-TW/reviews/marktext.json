@@ -85,8 +85,8 @@
       "t": "**檢查貼上和匯出的內容。** 我們貼進表格的兩列 Tab 分隔文字都跑到同一個儲存格。用 Linux 儲存的網頁中，有一張圖片的連結指向我們自己的電腦。"
     },
     "rev:marktext:win.alt": {
-      "h": "163160b985a6",
-      "t": "MarkText 開啟資料夾搜尋畫面。在開啟的頁面旁，列出四個檔案中符合 light 一詞的結果"
+      "h": "47c83d55badd",
+      "t": "MarkText 使用深色主題，三個檔案在分頁中開啟，Passage report 頁面旁邊是它的目錄"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",
@@ -495,6 +495,10 @@
     "rev:marktext:story:tables-in-marktext.clip.alt": {
       "h": "3bad7739529e",
       "t": "在MarkText中，右側邊緣的手柄將Menu cards移到Poster run上方並再移回，Bluefin Cafe和120份列印件跟隨該行。"
+    },
+    "rev:marktext:story:folders-in-marktext.img[0].alt": {
+      "h": "29263ef0b13e",
+      "t": "MarkText 開啟資料夾搜尋畫面。在開啟的頁面 Beacon log 旁，列出四個檔案中符合 light 一詞的結果"
     }
   }
 }

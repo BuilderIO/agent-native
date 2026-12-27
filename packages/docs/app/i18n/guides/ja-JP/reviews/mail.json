@@ -168,10 +168,6 @@
       "h": "a2ad77cb67de",
       "t": "**まず、何がごちゃごちゃしているのか整理しましょう。** ニュースレターや SNS の通知が原因なら、Gmail の「プロモーション」や「ソーシャル」タブを使うか、特定の送信者をフィルタしてみてください。\n\n先に返信が必要なメールを見つけたい場合、Agent-Native Mail には Important や Other などのタブがあります。\n\nオプションの Priority Inbox mod を使うと、High、Medium、Low のグループが追加されます。実際のメールがどの程度うまく分類されるかはテストしていません。"
     },
-    "rev:mail:story:less-noise.img[0].alt": {
-      "h": "da5e05e1bf92",
-      "t": "Agent-Native Mail の受信トレイ。架空の会話が High、Medium、Low の 3 つのグループに分かれています"
-    },
     "rev:mail:story:missed-questions.heading": {
       "h": "cb90bddd868c",
       "t": "返信し忘れた質問を見つけられますか？"

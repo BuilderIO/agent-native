@@ -173,8 +173,8 @@
       "t": "O MuseScore Studio pode abrir partituras de outros aplicativos?"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "7d154e0b5503",
-      "t": "**Sim, por MusicXML, mas revise o resultado com atenção.** As ligaduras e dinâmicas apareceram no quarteto de Beethoven que importamos, mas a palavra “sempre” ficou sobre “pp”.\n\nEssa partitura foi criada em uma versão anterior do MuseScore, então uma exportação do Sibelius pode apresentar problemas diferentes.\n\n**Confira as marcações na parte de cada músico em tamanho real antes de imprimir.**"
+      "h": "72c50a676997",
+      "t": "**Sim, por MusicXML, mas revise o resultado com atenção.** As ligaduras e dinâmicas apareceram no quarteto de Beethoven que importamos, mas a palavra “sempre” ficou sobre “pp”.\n\nEssa partitura foi criada em uma versão anterior do MuseScore, então uma exportação do Sibelius pode apresentar problemas diferentes.\n\nCada músico recebe seu próprio documento de parte: a terceira imagem mostra a parte de Violoncello do quarteto de Beethoven importado, com uma guia para cada um dos quatro músicos. **Confira as marcações na parte de cada músico em tamanho real antes de imprimir.**"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -447,6 +447,10 @@
     "hl:musescore[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+      "h": "c2c9d8d327e7",
+      "t": "A parte do violoncelo da Grosse Fuge no MuseScore Studio, com uma aba para cada um dos quatro músicos"
     }
   }
 }

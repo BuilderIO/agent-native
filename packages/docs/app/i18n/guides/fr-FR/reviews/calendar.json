@@ -140,10 +140,6 @@
       "h": "1d88f3465839",
       "t": "**Il est plus facile de trouver une heure et demie de libre que de la garder libre.** Le mod facultatif Focus Blocks est conçu pour suggérer des créneaux de 90 minutes dans votre semaine.\n\nNous ne l’avons pas essayé et n’avons pas confirmé si Agent-Native Calendar peut refuser des invitations à votre place. La fonctionnalité de temps de concentration de Google peut le faire avec les comptes professionnels et scolaires compatibles."
     },
-    "rev:calendar:story:focus-time.img[0].alt": {
-      "h": "f00538e19e98",
-      "t": "Une semaine de travail dans Agent-Native Calendar, avec trois plages de concentration suggérées en bas"
-    },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
       "t": "Agent-Native Calendar est-il gratuit ?"

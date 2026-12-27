@@ -85,12 +85,12 @@
       "t": "Shotcut 中開啟的旅遊影片，左側套用了對比濾鏡；預覽畫面顯示覆有標題 Arctic Norway 的雪地峽灣；時間軸上有標題、影片素材和音樂"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "63db6670c378",
-      "t": "在 Shotcut 中開啟的旅遊影片，左側為對比度濾鏡，預覽畫面為帶有 Arctic Norway 標題的雪白峽灣，時間軸上則有標題、影片與音樂"
+      "h": "97c5723802de",
+      "t": "Shotcut 在凍結瀑布旁顯示它的色彩工具"
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "97c5723802de",
-      "t": "Shotcut 的色彩工具並排於結冰瀑布畫面旁"
+      "h": "63db6670c378",
+      "t": "Shotcut 中開啟的旅遊影片，左側套用了對比濾鏡；預覽畫面顯示覆有標題 Arctic Norway 的雪地峽灣；時間軸上有標題、影片素材和音樂"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
@@ -652,18 +652,6 @@
       "h": "0d676b1c21f4",
       "t": "一個直式專案，其中放大了一段橫式片段，讓畫面填滿專案"
     },
-    "rev:shotcut:slides[0].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[0].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "rev:shotcut:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Shotcut 匯出的 15 秒直式自製渡輪片段。"
@@ -707,6 +695,18 @@
     "hl:shotcut[3].source": {
       "h": "7d4eb243f324",
       "t": "Linux 應用程式商店, 2026 年 5 月"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

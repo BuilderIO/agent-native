@@ -121,7 +121,7 @@ export const musescore: AppGuide = {
       kind: "images",
       id: "opening-an-imported-score",
       heading: "Can MuseScore Studio open scores from other apps?",
-      body: "**Yes, through MusicXML, but proofread the result.** Slurs and dynamics came across in the Beethoven quartet we imported, but the word “sempre” landed on top of “pp”.\n\nThat score was made in an earlier version of MuseScore, so a Sibelius export may bring different problems.\n\n**Check the markings in each player’s part at full size before printing.**",
+      body: "**Yes, through MusicXML, but proofread the result.** Slurs and dynamics came across in the Beethoven quartet we imported, but the word “sempre” landed on top of “pp”.\n\nThat score was made in an earlier version of MuseScore, so a Sibelius export may bring different problems.\n\nEach player gets their own part document: the third picture shows the Violoncello part of the imported Beethoven quartet, with a tab for each of the four players. **Check the markings in each player’s part at full size before printing.**",
       images: [
         {
           label: "MuseScore Studio, page one",
@@ -132,6 +132,13 @@ export const musescore: AppGuide = {
           label: "MuseScore Studio, close up",
           src: "/store-preview/guides/musescore/overlap-musescore.webp",
           alt: "Overlapping sempre and pp markings in MuseScore Studio",
+        },
+        {
+          label: "MuseScore Studio, cello part",
+          src: "/store-preview/guides/sibelius-alternatives/musescore-parts.webp",
+          alt: "The cello part of the Grosse Fuge in MuseScore Studio, with a tab for each of the four players",
+          width: 3456,
+          height: 2168,
         },
       ],
     },

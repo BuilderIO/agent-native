@@ -22,15 +22,7 @@ export const comfyui: AppGuide = {
     alt: "ComfyUI’s resize step beside the smaller butterfly photo",
   },
   hideOriginalGallery: true,
-  slides: [
-    {
-      src: "/store-preview/apps/comfyui-butterfly-2.webp",
-      alt: "ComfyUI’s resize step beside the smaller butterfly photo",
-      caption: "No AI model used.",
-      width: 2880,
-      height: 1800,
-    },
-  ],
+  slides: [],
   headline: "How does ComfyUI feel next to Midjourney?",
   body: "**Start with a template if you’re used to typing a prompt in Midjourney.** In ComfyUI, each box handles part of the job and the lines show how the result moves from one step to the next.",
   result:
