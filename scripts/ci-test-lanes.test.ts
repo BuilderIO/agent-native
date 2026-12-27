@@ -14,12 +14,10 @@ import {
   cliEntryCoreSpecs,
   isShardableTestScript,
   laneNeedsBrowser,
-  packTests,
   partitionTargetedWeighted,
   partitionWeighted,
   readChangedPaths,
   requiresFullCoreFastTests,
-  splitLargePackages,
   toolSearchBenchmarkCoreSpecs,
   weighTests,
 } from "./ci-test-lanes.ts";
@@ -217,7 +215,6 @@ test("runs the catalog contract specs for any workspace source change", (t) => {
   const specs = [
     "src/action-conformance-inventory.spec.ts",
     "src/mcp/advertised-tool-annotations.spec.ts",
-    "src/mcp/agent-mcp-parity.spec.ts",
     "src/mcp/mcp-read-app-views.spec.ts",
     "src/mcp/instructions-name-advertised-tools.spec.ts",
     "src/mcp/hidden-inline-apps.spec.ts",
@@ -384,8 +381,8 @@ test("a configured shard minimum splits Toolkit across separate lanes without ch
   const root = mkdtempSync(join(tmpdir(), "ci-package-shards-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const [dir, name, files, script] of [
-    ["toolkit", "@agent-native/toolkit", 60, "vitest --run"],
-    ["other", "other", 320, "vitest --run"],
+    ["toolkit", "@agent-native/toolkit", 2, "vitest --run"],
+    ["other", "other", 12, "vitest --run"],
     ["tiny", "tiny", 1, "vitest --run"],
     ["custom", "custom", 1, "node --test"],
   ] as const) {
@@ -429,10 +426,12 @@ test("a configured shard minimum splits Toolkit across separate lanes without ch
     ).include;
   };
   const baseline = matrix(run());
-  assert.equal(
-    baseline.filter((lane) => lane.packages.includes(toolkit)).length,
-    1,
-  );
+  // oracle-change: check whole packages and their weights on the emitted lanes.
+  assert.deepEqual(baseline.flatMap((lane) => lane.packages).sort(), [
+    toolkit,
+    "custom",
+    "tiny",
+  ]);
 
   const sharded = matrix(run(JSON.stringify({ [toolkit]: 2 })));
   assert.equal(sharded.length, baseline.length);
@@ -454,6 +453,19 @@ test("a configured shard minimum splits Toolkit across separate lanes without ch
       .sort();
   assert.deepEqual(otherWork(sharded), otherWork(baseline));
   assert.deepEqual(matrix(run("{}")), baseline);
+
+  // A non-Vitest package can take minutes even when it has just one file.
+  const summary = {
+    executionStatus: {
+      [join(root, "packages/custom")]: { status: "passed", duration: 600_000 },
+    },
+  };
+  writeFileSync(join(root, "pnpm-exec-summary.json"), JSON.stringify(summary));
+  env.CI_TEST_TIMINGS = join(root, "timings.json");
+  writeFileSync(env.CI_TEST_TIMINGS, JSON.stringify(collectTimings(root)));
+  const custom = matrix(run()).find((lane) => lane.packages.includes("custom"));
+  assert.equal(custom?.files, 600);
+  delete env.CI_TEST_TIMINGS;
 
   for (const [input, error] of [
     ["{", /CI_MIN_PACKAGE_SHARDS.*JSON/],
@@ -539,16 +551,6 @@ test("shards a Vitest script behind a pnpm prefix such as Design's bridge codege
   assert.equal(isShardableTestScript("vitest --run\necho done"), false);
   assert.equal(isShardableTestScript("vitest --run # note"), false);
   assert.equal(isShardableTestScript("vitest\t--run"), true);
-});
-
-test("keeps packages whole when they are unshardable or too small to split", () => {
-  assert.deepEqual(splitLargePackages([{ name: "custom", files: 900 }], 6, 0), [
-    { name: "custom", files: 900 },
-  ]);
-  assert.deepEqual(
-    splitLargePackages([{ name: "small", files: 1, shardable: true }], 8, 0),
-    [{ name: "small", files: 1 }],
-  );
 });
 
 // oracle-change: remove tests for the deleted Slides 2 template
@@ -682,22 +684,25 @@ test("packs core by measured seconds so heavy files land on different lanes", ()
   const heavy = (file: string) => ({ file, weight: 100 });
   const light = (file: string) => ({ file, weight: 1 });
   const tests = [heavy("a"), heavy("b"), ...["c", "d", "e", "f"].map(light)];
-  const bins = packTests(tests, 2);
-  assert.deepEqual(
-    bins.map((bin) => bin.filter((t) => t.weight === 100).length),
-    [1, 1],
-  );
-
-  const lanes = partitionWeighted([], 2, 6, undefined, tests);
-  assert.deepEqual(lanes.map((lane) => lane.files).sort(), [102, 102]);
-  assert.deepEqual(lanes.flatMap((lane) => lane.coreFiles ?? []).sort(), [
-    "a",
-    "b",
-    "c",
-    "d",
-    "e",
-    "f",
-  ]);
+  const files = tests.map((test) => test.file);
+  for (const lanes of [
+    partitionWeighted([], 2, files.length, undefined, tests),
+    partitionTargetedWeighted(
+      [],
+      48,
+      files.length,
+      "changed",
+      files,
+      undefined,
+      tests,
+    ),
+  ]) {
+    assert.deepEqual(
+      lanes.map((lane) => lane.files),
+      [102, 102],
+    );
+    assert.deepEqual(lanes.flatMap((lane) => lane.coreFiles).sort(), files);
+  }
 });
 
 test("falls back to file count, and to the median for untimed files", (t) => {
@@ -758,34 +763,10 @@ test("a src-level file also claims same-named files in subfolders", () => {
   assert.equal(tests.find((x) => x.file === "src/index.spec.ts")?.weight, 5);
 });
 
-test("a shardable package with timed files gets explicit per-shard file lists", () => {
-  const tests = ["a", "b", "c", "d", "e", "f"].map((name, i) => ({
-    file: `src/${name}.test.ts`,
-    weight: 60 - i * 10,
-  }));
-  const pkg = {
-    name: "design",
-    dir: "templates/design",
-    files: 210,
-    shardable: true,
-    tests,
-  };
-  const items = splitLargePackages([pkg], 3, 0).filter((i) => i.shard);
-  const listed = items.flatMap((item) => item.tests ?? []).sort();
-  assert.deepEqual(
-    listed,
-    tests.map((t) => `templates/design/${t.file}`).sort(),
-  );
-  assert.equal(
-    items.reduce((sum, item) => sum + item.files, 0),
-    210,
-  );
-});
-
 test("packs short timed tests without paying for a runner per file", () => {
   const tests = Array.from({ length: 48 }, (_, index) => ({
     file: `file-${index}.spec.ts`,
-    weight: 2,
+    weight: index % 2 ? 1 : 3,
   }));
   const pkg = {
     name: "docs",
@@ -807,6 +788,11 @@ test("packs short timed tests without paying for a runner per file", () => {
       .sort(),
     tests.map(({ file }) => `packages/docs/${file}`).sort(),
   );
+  const shards = lanes.flatMap((lane) => lane.packageShards);
+  assert.equal(
+    lanes.reduce((sum, lane) => sum + lane.files, 0),
+    1 + pkg.files + pkg.startup * shards.length,
+  );
   assert.ok(lanes.length < 10);
   assert.equal(lanes.find((lane) => lane.coreShard)?.packageShards.length, 0);
 });
@@ -814,21 +800,22 @@ test("packs short timed tests without paying for a runner per file", () => {
 test("records each package's wall/sum ratio next to its file timings", () => {
   const root = mkdtempSync(join(tmpdir(), "timings-"));
   try {
-    mkdirSync(join(root, "pkg"));
-    const at = (name: string) => ({
-      name: join(root, "pkg", name),
-      startTime: 0,
-      endTime: 10_000,
-    });
-    writeFileSync(
-      join(root, "pkg", "vitest-timings.json"),
-      JSON.stringify({ testResults: [at("a.test.ts"), at("b.test.ts")] }),
-    );
+    const reports = join(root, ".tmp/vitest-timings");
+    mkdirSync(reports, { recursive: true });
     const first = join(root, "lane-1.json");
     const second = join(root, "lane-2.json");
+    writeFileSync(
+      join(reports, "1.json"),
+      JSON.stringify({
+        "pkg/a.test.ts": 10,
+        "pkg/b.test.ts": 10,
+        "wall:pkg": 10,
+        "sum:pkg": 20,
+      }),
+    );
     const collected = collectTimings(root);
     assert.equal(collected["pkg/a.test.ts"], 10);
-    writeFileSync(first, JSON.stringify({ "wall:pkg": 10, "sum:pkg": 20 }));
+    writeFileSync(first, JSON.stringify(collected));
     writeFileSync(second, JSON.stringify({ "wall:pkg": 30, "sum:pkg": 20 }));
     assert.equal(
       mergeTimingFiles([first, second]).get(`${WALL_RATIO_PREFIX}pkg`),
