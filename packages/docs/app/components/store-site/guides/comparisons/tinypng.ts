@@ -5,8 +5,8 @@ import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tinypng: GuideData = {
   slug: "tinypng",
-  trial: jpegTrial,
-  additionalTrials: [tinypngTrial],
+  trial: tinypngTrial,
+  additionalTrials: [jpegTrial],
   grid: {
     apps: ["TinyPNG", "Squoosh", "MAZANOKE"],
     rows: [

@@ -7,7 +7,7 @@ export const jpegPerformance = {
   method:
     "We used Chrome 159 on an M4 Mac with 16 GB of memory and macOS 26.3.1 (a). The connection measured about 736 Mbps up and 829 Mbps down. We timed each app from handing it a JPEG to saving the finished JPEG on disk, using its default settings. Each round used a fresh crop of the same photo, identical across the three apps. All 27 files opened at the original dimensions and were smaller than their inputs. The difference between TinyPNG’s fastest and slowest runs on the first image was 25.8% of the median. We kept all three runs.",
   limits:
-    "The apps use different quality settings. These grades cover JPEG compression only. We timed the local WebP and PNG conversions separately.",
+    "The apps use different quality settings. These times cover JPEG compression only. We timed the local WebP and PNG conversions separately.",
   evidence: "How we timed it, and every run",
 };
 
@@ -19,13 +19,6 @@ export const jpegTrial = {
   method: jpegPerformance.method + " " + jpegPerformance.limits,
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/tinypng-jpeg/README.md",
-  gradeNotes: {
-    TinyPNG:
-      "The time includes uploading the image, processing it on TinyPNG’s servers and downloading the result.",
-    Squoosh:
-      "We timed squoosh.app with its default JPEG settings. The Get button installs a modified version.",
-    MAZANOKE: "MAZANOKE finished first and produced the largest JPEGs.",
-  },
   images: [],
   runs: [
     {
