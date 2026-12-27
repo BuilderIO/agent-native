@@ -25,8 +25,8 @@
       "t": "**雙窗格讓你同時看到兩個資料夾**，方便整理檔案。你也可以用分頁保持其他資料夾開啟。"
     },
     "rev:rustyfiles:result": {
-      "h": "c5ee8dac97b5",
-      "t": "Finder 的色彩標籤會顯示在 RustyFiles 側邊欄中。"
+      "h": "e15e38baa860",
+      "t": "Finder 的色彩標籤會顯示在 RustyFiles 中。"
     },
     "rev:rustyfiles:snag": {
       "h": "40b76d40ebbb",
@@ -129,8 +129,8 @@
       "t": "RustyFiles：查看哪些項目最佔空間"
     },
     "rev:rustyfiles:perf": {
-      "h": "a4a82cac0ab3",
-      "t": "如果您常將大型資料夾中的一般檔案壓縮成 ZIP，RustyFiles 是明顯的首選：它約需 3 秒，Finder 和 muCommander 則都超過 20 秒。**如果 ZIP 必須保留連結檔案或確保程式能正常運作，請改用其他工具。** Finder 解壓縮最快，複製速度也只比 RustyFiles 慢幾秒。muCommander 複製資料夾約花 24 秒，Finder 則是 13 秒；解壓縮也約花兩倍時間。我們使用含有 86,602 個檔案的資料夾進行測試，因此在這種情況下差異會很明顯。"
+      "h": "bc52b0469833",
+      "t": "**壓縮大型資料夾是 RustyFiles 拉開差距的地方，而解壓縮最快的是 Finder。** 如果 ZIP 需要保持連結檔案或程式可運作，請改用其他工具。muCommander 在複製和解壓縮上較慢。這些時間是針對一個非常大的資料夾，較小的資料夾差距會更接近。"
     },
     "rev:rustyfiles:method[0][0]": {
       "h": "539c116f48a2",
@@ -237,8 +237,8 @@
       "t": "連結檔案遭到漏存"
     },
     "rev:rustyfiles:compat.table.row[1].c[1]": {
-      "h": "5f67b03c18ce",
-      "t": "RustyFiles 沒有提示就漏掉一個連結檔案，而且解壓縮後，同一個 ZIP 裡的程式無法執行。\n\nAgent-Native 安裝的版本也使用相同的略過連結檔案程式碼。"
+      "h": "b9177fb0f2b4",
+      "t": "RustyFiles 在沒有警告的情況下略過了一個連結檔案，而且同一個 ZIP 中的程式在解壓縮後無法執行。\n\nAgent-Native 安裝的版本也一樣。"
     },
     "rev:rustyfiles:compat.table.row[2].c[0]": {
       "h": "5c62db0012fb",
@@ -289,8 +289,8 @@
       "t": "**可以，您能先檢查大型下載內容，再解壓縮。**連按兩下 ZIP 檔，就能像瀏覽檔案夾一樣查看內容。您也可以只複製其中一個檔案。"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
-      "h": "cdccebc9f35a",
-      "t": "**要打包應用程式或程式碼專案，請改用其他工具。** 我們用 RustyFiles 建立的 ZIP 漏掉了一個連結檔案，沒有顯示任何提示。封存檔中的程式解壓縮後無法執行。"
+      "h": "ff6bf156581a",
+      "t": "**打包應用程式或程式專案請改用其他工具。** 在 RustyFiles 中製作的 ZIP 可能會略過連結檔案，而且不會提出警告。封存檔中的程式在解壓縮後無法執行。"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
       "h": "04ed03f7103f",

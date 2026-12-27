@@ -517,8 +517,8 @@
       "t": "삭제한 파일을 복원하는 Dropbox"
     },
     "orig:dropbox:perf.summary": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing은 작은 파일 400개를 약 12초 만에 두 번째 폴더로 보냈고, Nextcloud는 44초가 걸렸습니다. 1 GiB 파일을 추가하는 데 Syncthing은 약 16초, Nextcloud는 42초가 걸렸습니다.\n\n파일 중간의 8 MiB만 변경해도 전체 파일을 보내는 것과 거의 같은 시간이 걸렸습니다. Syncthing은 16초, Nextcloud는 41초가 걸렸습니다."
+      "h": "b371377cac72",
+      "t": "Syncthing은 작은 파일 400개를 두 번째 폴더로 Nextcloud보다 훨씬 빠르게 옮겼고, 1 GiB 파일도 절반이 훨씬 안 되는 시간에 넘어왔습니다. 그 파일의 작은 부분을 바꾸는 데는 양쪽 모두 전체를 보내는 데 거의 같은 시간이 걸렸으므로, 작은 편집으로 시간을 많이 절약할 수는 없습니다."
     },
     "orig:dropbox:perf.scope": {
       "h": "b2dbdd7905a0",
@@ -689,8 +689,8 @@
       "t": "두 번째 폴더에 완전한 사본이 생길 때까지의 중앙값, 5회 측정 · 2026년 12월 26일"
     },
     "cmp:dropbox:trial.summary": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing은 작은 파일 400개를 약 12초 만에 두 번째 폴더로 보냈고, Nextcloud는 44초가 걸렸습니다. 1 GiB 파일을 추가하는 데 Syncthing은 약 16초, Nextcloud는 42초가 걸렸습니다.\n\n파일 중간의 8 MiB만 변경해도 전체 파일을 보내는 것과 거의 같은 시간이 걸렸습니다. Syncthing은 16초, Nextcloud는 41초가 걸렸습니다."
+      "h": "b371377cac72",
+      "t": "Syncthing은 작은 파일 400개를 두 번째 폴더로 Nextcloud보다 훨씬 빠르게 옮겼고, 1 GiB 파일도 절반이 훨씬 안 되는 시간에 넘어왔습니다. 그 파일의 작은 부분을 바꾸는 데는 양쪽 모두 전체를 보내는 데 거의 같은 시간이 걸렸으므로, 작은 편집으로 시간을 많이 절약할 수는 없습니다."
     },
     "cmp:dropbox:trial.method": {
       "h": "f0a38ff4d01b",

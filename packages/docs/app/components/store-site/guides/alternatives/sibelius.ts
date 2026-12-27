@@ -1,3 +1,4 @@
+import { musescorePlay } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -93,7 +94,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
     musescore: {
       keepsWindow: true,
       intro:
-        "MuseScore Studio is a free, open-source app for writing sheet music. **There’s no limit of eight staves**, so a school band and a symphony get the same tools.",
+        "MuseScore Studio is a free, open-source app for writing sheet music. **There’s no limit of eight staves**, so a school band and a symphony get the same tools. In the clip, the blue line follows the first few bars of a piano study, then returns to the start.",
       slides: [
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-main.webp",
@@ -107,6 +108,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
       review: {
         intro:
           "**MuseScore Studio suits teachers, arrangers and community groups**, because everyone can open the score without paying. You write it once, and each player gets a part linked to it.",
+        clip: musescorePlay,
         good: [
           "**A change in the score reaches the parts.** Each player’s part opens in its own tab, linked to the full score. With a string quartet, you can switch straight to the cello part to see what that player will get.",
           "**You can hand out the parts in one go.** MuseScore Studio documents exporting each part as a separate PDF without a subscription.",
@@ -242,7 +244,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "8 of 12 scores matched" },
             { status: "verified", text: "Parts linked in tabs" },
-            "Most scores exported from Sibelius kept their parts, notes and lyrics. One lost a few words, and **three opened only when we ignored warnings**, with some note lengths changed. Check the notes, words and page turns against a printout.",
+            "Most imported Sibelius scores kept their parts, notes and lyrics, though some lost words or **needed score warnings ignored**, changing note lengths. Check notes, words and page turns against a printout.",
           ],
         },
         {

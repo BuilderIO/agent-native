@@ -57,8 +57,8 @@
       "t": "**Confira quantas colunas há antes de editar uma tabela.** Editar uma célula e salvar apagou o texto de uma linha com mais células do que cabeçalhos, enquanto editar o parágrafo abaixo preservou o texto extra."
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "364c366b0375",
-      "t": "**Substituir tudo pode perder algumas correspondências.** Em um documento com 5,149 correspondências, o Substituir Tudo do Typora deixou 118 inalteradas até ser executado uma segunda vez. O Zettlr mudou todas de uma vez."
+      "h": "59f0584b7e06",
+      "t": "**O Substituir Tudo pode deixar passar algumas ocorrências.** O Substituir Tudo do Typora deixou 118 inalteradas até rodarmos uma segunda vez. O Zettlr mudou todas de uma vez."
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
@@ -149,8 +149,8 @@
       "t": "**Um arquivo do Word exige configuração extra.** O MarkText precisa de uma ferramenta gratuita separada chamada Pandoc, com o menu dela ativado nas configurações."
     },
     "alt:typora:app:marktext.rev.bad[3]": {
-      "h": "777859f20a15",
-      "t": "**Seu Mac pode bloquear o MarkText no início.** Uma verificação de linha de comando do Mac rejeitou o download do MarkText, então testamos o MarkText no Linux."
+      "h": "ba8bf97b8b00",
+      "t": "**Seu Mac pode bloquear o MarkText no início.** O download para Mac não é assinado, então o macOS pode recusar abri-lo até você permitir."
     },
     "alt:typora:app:marktext.rev.q[0].text": {
       "h": "857efd17d06e",
@@ -201,8 +201,8 @@
       "t": "Guia do MarkText"
     },
     "alt:typora:app:zettlr.intro": {
-      "h": "eae52b75405a",
-      "t": "O Zettlr é um editor de Markdown gratuito para **escrever com fontes, notas de rodapé e prazos**."
+      "h": "acc3d761485a",
+      "t": "O Zettlr é um editor Markdown gratuito para **escrever com fontes, notas de rodapé e prazos**. A busca em todos os arquivos lista cada correspondência nos seus capítulos, e selecionar um resultado abre esse capítulo na correspondência."
     },
     "alt:typora:app:zettlr.slides[0].alt": {
       "h": "e180f52445a1",
@@ -353,8 +353,8 @@
       "t": "Células extras em risco"
     },
     "alt:typora:compat.table.row[0].c[2]": {
-      "h": "37ac381aebae",
-      "t": "Escolha File e depois Open Folder. Os temas do Typora não serão mantidos. No Linux, a visualização formatada ocultou células extras da tabela e **as apagou ao salvar; na visualização de código-fonte, elas foram mantidas intactas**."
+      "h": "719030191f14",
+      "t": "Escolha Arquivo, depois Abrir Pasta. Os temas do Typora não vão junto. A visualização formatada escondia células extras da tabela e **as apagava ao salvar; a visualização de código-fonte as manteve intactas**."
     },
     "alt:typora:compat.table.row[1].c[0]": {
       "h": "73891669dc3d",
@@ -397,8 +397,8 @@
       "t": "para notas vinculadas, se código aberto não for importante para você"
     },
     "orig:typora:perf.summary": {
-      "h": "cec9c8690a37",
-      "t": "Em um Mac, **o Zettlr foi mais rápido ao cortar quase um livro inteiro e ao salvá-lo como PDF, e o Typora foi mais rápido ao salvá-lo como página web.** O corte levou cerca de 1.86 segundos no Typora e 0.24 no Zettlr. O PDF levou cerca de 6.2 segundos no Typora e 3.7 no Zettlr, e a página web (HTML) cerca de 1.9 no Typora e 2.8 no Zettlr. Ambos os apps mantiveram cada letra do livro nas duas exportações."
+      "h": "7d098ddfad5e",
+      "t": "Em um Mac, **o Zettlr foi mais rápido ao cortar quase um livro inteiro e ao salvá-lo como PDF, e o Typora foi mais rápido ao salvá-lo como página web.** O corte levou cerca de 1,86 segundo no Typora e 0,24 no Zettlr. O PDF levou cerca de 6,2 segundos no Typora e 3,7 no Zettlr, e a página web (HTML) cerca de 1,9 no Typora e 2,8 no Zettlr."
     },
     "orig:typora:perf.scope": {
       "h": "741bb8d2cbe8",
@@ -645,8 +645,8 @@
       "t": "Não testado"
     },
     "cmp:typora:trial.summary": {
-      "h": "cec9c8690a37",
-      "t": "Em um Mac, **o Zettlr foi mais rápido ao cortar quase um livro inteiro e ao salvá-lo como PDF, e o Typora foi mais rápido ao salvá-lo como página web.** O corte levou cerca de 1.86 segundos no Typora e 0.24 no Zettlr. O PDF levou cerca de 6.2 segundos no Typora e 3.7 no Zettlr, e a página web (HTML) cerca de 1.9 no Typora e 2.8 no Zettlr. Ambos os apps mantiveram cada letra do livro nas duas exportações."
+      "h": "7d098ddfad5e",
+      "t": "Em um Mac, **o Zettlr foi mais rápido ao cortar quase um livro inteiro e ao salvá-lo como PDF, e o Typora foi mais rápido ao salvá-lo como página web.** O corte levou cerca de 1,86 segundo no Typora e 0,24 no Zettlr. O PDF levou cerca de 6,2 segundos no Typora e 3,7 no Zettlr, e a página web (HTML) cerca de 1,9 no Typora e 2,8 no Zettlr."
     },
     "cmp:typora:trial.method": {
       "h": "15c2a61813ae",
@@ -657,12 +657,12 @@
       "t": "Typora e Zettlr em um Mac"
     },
     "cmp:typora:trial.gn[Typora]": {
-      "h": "db212d36fb42",
-      "t": "Cronometramos o Typora em comparação com o Zettlr em um Mac, seis rodadas para cada um. Os tempos neste Mac variaram em até 5.1%. Se os tempos de ambos os aplicativos mudassem nessa proporção em direções opostas, o Typora poderia receber um C."
+      "h": "1af320193972",
+      "t": "Quase empate: em uma rodada mais estável, o Typora poderia ganhar um C. Cronometramos ele contra o Zettlr em um Mac, seis rodadas cada."
     },
     "cmp:typora:trial.gn[Zettlr]": {
-      "h": "8d41433fa5ed",
-      "t": "Caso limítrofe: os tempos neste Mac variaram em até 5.1%, e uma variação desse tamanho poderia fazer o Zettlr receber um B. Cronometramos ele em comparação com o Typora em um Mac, seis rodadas para cada um."
+      "h": "a6d9ae4a36b7",
+      "t": "Quase empate: em uma rodada mais estável, o Zettlr poderia ganhar um B. Cronometramos ele contra o Typora em um Mac, seis rodadas cada."
     },
     "cmp:typora:speed[stackedit:StackEdit]": {
       "h": "1919390e6960",
@@ -671,6 +671,10 @@
     "cmp:typora:speed[marktext:MarkText]": {
       "h": "e614adea2cf2",
       "t": "Cronometramos o MarkText contra o Zettlr no Linux, três rodadas cada um. O Typora não estava neste teste."
+    },
+    "alt:typora:app:zettlr.rev.clip.alt": {
+      "h": "82f38e67c792",
+      "t": "Zettlr pesquisando notas inventadas de Mountain Lakes por \"mountain\". A lista de resultados mostra correspondências em vários capítulos, e selecionar uma abre esse capítulo na correspondência."
     }
   }
 }

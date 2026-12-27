@@ -209,8 +209,8 @@
       "t": "9 von 12 kamen korrekt zurück"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "2cd7bf08ac98",
-      "t": "**Nur 4 von 12 sahen in beiden Apps richtig aus.** Das misst die Bewertung. In einer der drei, die falsch in Word zurückkamen, verlor eine Tabelle ihre schwarze Schattierung und ihre weißen Überschriften wurden schwarz auf weiß."
+      "h": "6d679344670b",
+      "t": "**Nur 4 von 12 sahen in beiden Apps richtig aus.** Eine Tabelle kam mit schwarzen Überschriften auf Weiß statt Weiß auf Schwarz zu Word zurück."
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -225,8 +225,8 @@
       "t": "Aus 44 Seiten wurden 53"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "29a72bba7883",
-      "t": "Ein 44-seitiger Haushalt der Vereinten Nationen **wurde zu 53 Seiten** in der PDF von WordCraft. Prüfen Sie Seitenverweise überall dort, wo eine lange Tabelle mehrere Seiten überspannt."
+      "h": "91c563ba4ebd",
+      "t": "**Lange Tabellen können Text auf spätere Seiten schieben.** Prüfen Sie Seitenverweise im PDF, bevor Sie es teilen."
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",

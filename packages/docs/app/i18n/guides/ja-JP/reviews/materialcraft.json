@@ -81,8 +81,8 @@
       "t": "Mac版 MaterialCraft で、つないだブロックと丸みのある立方体に表示された緑の釉薬タイル"
     },
     "rev:materialcraft:perf": {
-      "h": "7fcaee5a7976",
-      "t": "**Material Makerなら、テクスチャを少しずつ調整しやすくなります。**Levelsの調整はMaterial Makerでは一瞬でしたが、MaterialCraftでは約9秒かかりました。\n\nMaterial Makerはプロジェクトを開くのも、テクスチャを書き出すのも早くできました。マテリアル1つの時間を計測しました。DesignerはAdobeへのサインインが必要だったため、比較に含められませんでした。"
+      "h": "8efadeb4a751",
+      "t": "**マテリアルを1つずつ調整するとき、Material Makerのほうがはるかに軽快に感じられます。** レベル調整はそちらではほぼ即座に反映されますが、MaterialCraftでは9秒近く止まることがあります。\n\nMaterial Makerはプロジェクトを開くのも完成テクスチャの書き出しも速かったです。Substance 3D Designerはここには含まれておらず、別のグラフでは結果が異なる場合があります。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -177,12 +177,12 @@
       "t": "確認しておきたい点"
     },
     "rev:materialcraft:compat.table.row[0].c[0]": {
-      "h": "a645794e7947",
-      "t": "12件中7件で変更が反映、4件が正しく表示"
+      "h": "ee47f39c9b20",
+      "t": "12件中7件で編集が保持され、4件が正しく表示されました"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "1f867fed6d61",
-      "t": "12個すべてをMaterialCraftで開けましたが、**5個は戻す途中で編集内容が失われました**。この5個は、同じブロックから作った金属でした。7個は修復なしでDesignerに戻り、そのうち4個は見た目が正しいと、2つのAIリーダーが一致して評価しました。"
+      "h": "e6911fc0f6d9",
+      "t": "12件すべてのプロジェクトが開けましたが、**5件はDesignerに戻る途中で編集とブロックの接続が失われました**。7件はそのまま戻り、4件は元の見た目と一致しました。"
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -333,8 +333,8 @@
       "t": "MaterialCraft はプロジェクトと一緒に保存されたフォントを使いますが、フォントを追加するコマンドはありません。フォントが見つからない場合、通常は警告なしで Liberation Mono に置き換わります。"
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "d6fa6ced90fe",
-      "t": "コピーを使って作業しましょう。12個すべてのプロジェクトをMaterialCraftで開けましたが、修復なしで編集内容をDesignerに戻せたのは7個だけでした。7個のうち4個は見た目が正しいと、2つのAIリーダーが一致して評価しました。"
+      "h": "4f118f5c28d6",
+      "t": "コピー上で作業してください。12件すべてのプロジェクトが開け、7件は編集が保たれたままDesignerに戻り、4件は元の見た目と一致しました。"
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",

@@ -100,9 +100,11 @@ it("keeps grade caveats visible while moving version numbers inside Show all tim
     </MemoryRouter>,
   );
   const [visible = "", details = ""] = html.split("Show all timings");
-  expect(visible).toContain("on Linux without a graphics card");
+  expect(visible).toContain("Opening the note editor counts");
+  expect(visible).not.toContain("on Linux without a graphics card");
   expect(visible).not.toContain("3.18");
   expect(visible).not.toContain("159.0.8154.112");
+  expect(details).toContain("on Linux without a graphics card");
   expect(details).toContain("3.18");
   expect(details).toContain("159.0.8154.112");
 });

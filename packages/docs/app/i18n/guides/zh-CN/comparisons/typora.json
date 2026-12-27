@@ -57,8 +57,8 @@
       "t": "**编辑表格前先数清列数。** 编辑单元格并保存后，如果某行的单元格多于表头，文本就会丢失；而编辑下方段落时，多出的文本仍然保留。"
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "364c366b0375",
-      "t": "**全部替换可能漏掉一些匹配。** 在一篇有 5,149 处匹配的文档里，Typora 的全部替换留了 118 处没变，直到跑第二次。Zettlr 一次就全改了。"
+      "h": "59f0584b7e06",
+      "t": "**“全部替换”可能会漏掉一些匹配。** Typora 的“全部替换”留下了 118 处没改，直到我们再跑第二次。Zettlr 一次就把它们全改了。"
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
@@ -149,8 +149,8 @@
       "t": "**保存 Word 文件需要额外设置。** MarkText 需要另行安装一款名为 Pandoc 的免费工具，并在设置中启用它的菜单。"
     },
     "alt:typora:app:marktext.rev.bad[3]": {
-      "h": "777859f20a15",
-      "t": "**你的 Mac 可能一开始就拦截 MarkText。** 一台 Mac 的命令行检查拒绝了 MarkText 的下载，所以我们在 Linux 上测它。"
+      "h": "ba8bf97b8b00",
+      "t": "**你的 Mac 可能一开始会拦住 MarkText。** Mac 下载包没有签名，所以在你允许之前，macOS 可能会拒绝打开它。"
     },
     "alt:typora:app:marktext.rev.q[0].text": {
       "h": "857efd17d06e",
@@ -201,8 +201,8 @@
       "t": "MarkText 的指南"
     },
     "alt:typora:app:zettlr.intro": {
-      "h": "eae52b75405a",
-      "t": "Zettlr 是免费的 Markdown 编辑器，适合**结合资料来源、脚注和截止日期进行写作**。"
+      "h": "acc3d761485a",
+      "t": "Zettlr 是一款免费的 Markdown 编辑器，适合**带着来源、脚注和截止日期进行写作**。跨所有文件搜索会列出各章节中的每一处匹配项，选择一项即可在匹配处打开对应章节。"
     },
     "alt:typora:app:zettlr.slides[0].alt": {
       "h": "e180f52445a1",
@@ -353,8 +353,8 @@
       "t": "多出的单元格有风险"
     },
     "alt:typora:compat.table.row[0].c[2]": {
-      "h": "37ac381aebae",
-      "t": "选择 File，然后选择 Open Folder。Typora 的主题不会一并导入。在 Linux 上，格式化视图会隐藏多余的表格单元格，并且**保存时会把它们删掉；源码视图则能完整保留**。"
+      "h": "719030191f14",
+      "t": "请选择“文件”，再选“打开文件夹”。Typora 的主题不会跟过来。所见即所得视图隐藏了额外的表格单元格，并**在保存时把它们抹掉；源码视图则完整保留**。"
     },
     "alt:typora:compat.table.row[1].c[0]": {
       "h": "73891669dc3d",
@@ -397,8 +397,8 @@
       "t": "适合管理关联笔记，前提是您不介意它不是开源软件"
     },
     "orig:typora:perf.summary": {
-      "h": "cec9c8690a37",
-      "t": "在 Mac 上，**Zettlr 在剪切一整本书的大部分内容和保存为 PDF 时更快，Typora 保存为网页时更快。** 剪切在 Typora 中用了约 1.86 秒，在 Zettlr 中用了 0.24 秒。PDF 在 Typora 中用了约 6.2 秒，在 Zettlr 中用了 3.7 秒，网页 (HTML) 在 Typora 中用了约 1.9 秒，在 Zettlr 中用了 2.8 秒。两款应用在两种导出中都保留了书的每一个字母。"
+      "h": "7d098ddfad5e",
+      "t": "在 Mac 上，**Zettlr 切去将近整本书并保存为 PDF 更快，Typora 保存为网页更快。** 裁切在 Typora 里用了大约 1.86 秒，在 Zettlr 里是 0.24 秒。PDF 在 Typora 里大约 6.2 秒，在 Zettlr 里 3.7 秒，网页（HTML）在 Typora 里大约 1.9 秒，在 Zettlr 里 2.8 秒。"
     },
     "orig:typora:perf.scope": {
       "h": "741bb8d2cbe8",
@@ -645,8 +645,8 @@
       "t": "未测试"
     },
     "cmp:typora:trial.summary": {
-      "h": "cec9c8690a37",
-      "t": "在 Mac 上，**Zettlr 在剪切一整本书的大部分内容和保存为 PDF 时更快，Typora 保存为网页时更快。** 剪切在 Typora 中用了约 1.86 秒，在 Zettlr 中用了 0.24 秒。PDF 在 Typora 中用了约 6.2 秒，在 Zettlr 中用了 3.7 秒，网页 (HTML) 在 Typora 中用了约 1.9 秒，在 Zettlr 中用了 2.8 秒。两款应用在两种导出中都保留了书的每一个字母。"
+      "h": "7d098ddfad5e",
+      "t": "在 Mac 上，**Zettlr 切去将近整本书并保存为 PDF 更快，Typora 保存为网页更快。** 裁切在 Typora 里用了大约 1.86 秒，在 Zettlr 里是 0.24 秒。PDF 在 Typora 里大约 6.2 秒，在 Zettlr 里 3.7 秒，网页（HTML）在 Typora 里大约 1.9 秒，在 Zettlr 里 2.8 秒。"
     },
     "cmp:typora:trial.method": {
       "h": "15c2a61813ae",
@@ -657,12 +657,12 @@
       "t": "Mac 上 Typora 与 Zettlr"
     },
     "cmp:typora:trial.gn[Typora]": {
-      "h": "db212d36fb42",
-      "t": "我们在 Mac 上对 Typora 和 Zettlr 进行了计时测试，每款应用各六轮。这台 Mac 上的时间最多波动 5.1%。如果两款应用的时间都变化这么大且方向相反，Typora 可能会得到 C。"
+      "h": "1af320193972",
+      "t": "难分高下：在更平稳的一次运行中，Typora 可能得到 C。我们在 Mac 上和 Zettlr 对比计时，各跑六轮。"
     },
     "cmp:typora:trial.gn[Zettlr]": {
-      "h": "8d41433fa5ed",
-      "t": "结果非常接近：这台 Mac 上的时间最多波动 5.1%，如此大的变化可能让 Zettlr 得到 B。我们在 Mac 上将它与 Typora 进行了计时测试，每款应用各六轮。"
+      "h": "a6d9ae4a36b7",
+      "t": "难分高下：在更平稳的一次运行中，Zettlr 可能得到 B。我们在 Mac 上和 Typora 对比计时，各跑六轮。"
     },
     "cmp:typora:speed[stackedit:StackEdit]": {
       "h": "1919390e6960",
@@ -671,6 +671,10 @@
     "cmp:typora:speed[marktext:MarkText]": {
       "h": "e614adea2cf2",
       "t": "我们在 Linux 上对 MarkText 与 Zettlr 各计时了三轮。Typora 没有参加此次测试。"
+    },
+    "alt:typora:app:zettlr.rev.clip.alt": {
+      "h": "82f38e67c792",
+      "t": "Zettlr 正在一套虚构的 Mountain Lakes 笔记中搜索 mountain。结果列出了各章节中的匹配项，选择一项即可在匹配处打开对应章节。"
     }
   }
 }

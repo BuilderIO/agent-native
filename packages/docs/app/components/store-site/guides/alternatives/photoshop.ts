@@ -19,7 +19,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         "**Photoshop pulled ahead on difficult cutouts and repairs.** One click kept the owl’s wispy feathers, and Content-Aware Fill replaced a bus with mostly convincing desert.",
         "**Your PSDs keep everything you can edit.** Text, adjustment layers and Smart Objects (artwork you can swap in one place) all stay that way, so a new logo across a set of mockups can be one change.",
         "**It runs your plug-ins and actions.** Photoshop’s panels won’t load in PhotoCraft, and an action can stop there at a step it doesn’t support.",
-        "**A small brush follows a fast stroke.** The same mouse movement drew smooth loops in Photoshop and short straight lines in PhotoCraft’s Mac app.",
+        "**A small brush follows a fast stroke.** Tight loops came out smooth in Photoshop and angular in PhotoCraft.",
       ],
       bad: [
         "**An annual US plan costs $22.99 a month for Photoshop alone or $19.99 with Lightroom.** Cancel early and you may still owe a fee.",
@@ -104,14 +104,14 @@ export const photoshopAlternatives: AlternativesGuide = {
         intro:
           "**Photoshop users will recognize the panels and shortcuts.** PhotoCraft works offline on Mac, Windows and Linux without an account or subscription.",
         good: [
-          "**A teammate can carry on in Photoshop.** We changed the city name on a poster and saved a PSD, and Photoshop could still edit the text with its font, size and spacing intact.",
+          "**A teammate can carry on in Photoshop.** Our poster’s new city name stayed editable in the PSD, with its font, size and spacing intact.",
           "**Blend two photos without cutting either one out.** The Screen blend mode lets the lighthouse and coast show through the mountain photo until you switch back to Normal.",
-          "**You can refine a cutout later.** We could paint on the same mask again after reopening the project.",
+          "**You can refine a cutout later.** The mask in our saved project was still editable when we reopened it.",
         ],
         bad: [
           "**Save often and keep the original.** People report crashes, and one person waited seconds for menus to open.",
           "**Try your brushes before switching.** A fast mouse stroke with a small hard brush broke into short straight lines.",
-          "**Expect to finish fine edges by hand.** One click left much of the background around an owl, while Photoshop kept the feathers clean.",
+          "**Expect to finish fine edges by hand.** PhotoCraft left much of the background around our owl’s feathers, where Photoshop made a clean cutout.",
         ],
         clip: {
           src: "/store-preview/guides/photocraft/photocraft-blend-clip.mp4?v=9bcfecc682",
@@ -223,8 +223,8 @@ export const photoshopAlternatives: AlternativesGuide = {
           "**Requests do get built.** Trim and layered PSD export were both asked for on GitHub, and both are now in the app.",
         ],
         bad: [
-          "**Check colors and line endings.** Compositor 2.1.1 turned parts of a Hubble photo yellow and cut off the last letter of a city name.",
-          "**Keep the original project for revisions.** An exported PSD can lose adjustments and turn shapes into pixels, and a poster headline from Compositor 1.9.5 had to be retyped.",
+          "**Check colors and lettering before you print.** Green shadows turned yellow in our Hubble photo, and a city name lost its last letter.",
+          "**Keep the original project for revisions.** An exported PSD can lose adjustments and turn shapes or text into pixels, leaving you to retype a headline.",
           "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
         quotes: [
@@ -310,7 +310,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         bad: [
           "**Expect to relearn some familiar edits.** One Photoshop user still found basic tasks difficult in GIMP after years of use.",
           "**Check your Photoshop automations first.** We couldn’t test Photoshop actions or panels in GIMP.",
-          "**Keep your original PSD.** Our layers and mask survived import, but the Curves layer was empty and both imported and newly exported text became pixels.",
+          "**Keep your original PSD.** Our layers and mask survived, but the Curves layer was empty and text became pixels on both import and export.",
         ],
         quotes: [
           {

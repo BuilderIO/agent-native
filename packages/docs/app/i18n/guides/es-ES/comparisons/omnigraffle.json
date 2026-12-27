@@ -165,8 +165,8 @@
       "t": "**No hay escala de dibujo ni acabados formales.** No tienes reglas ni unidades reales para los planos, y un usuario advierte que su aspecto de boceto parece poco profesional en diagramas para clientes."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "d2afe0b4bc9c",
-      "t": "**No puedes importar dibujos existentes de OmniGraffle.** Excalidraw no puede abrir archivos de OmniGraffle, y un SVG exportado desde OmniGraffle se importó como una sola imagen plana que no se podía editar."
+      "h": "1dfc25dec9ca",
+      "t": "**Los dibujos existentes de OmniGraffle no se transfieren.** Excalidraw no puede abrir archivos de OmniGraffle, y un SVG exportado llega como una única imagen plana no editable."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -301,8 +301,8 @@
       "t": "**No puede mover ligeramente una caja o etiqueta por separado.** A diferencia de OmniGraffle, cada ajuste debe escribirse en texto DOT o resolverse cambiando el algoritmo de distribución."
     },
     "alt:omnigraffle:app:graphviz.rev.bad[1]": {
-      "h": "b3718126708a",
-      "t": "**No puede arrastrar una línea para apartarla.** Algunas líneas de nuestro diagrama de flujo daban largos rodeos. Puede controlar el estilo mediante texto y probar otra distribución."
+      "h": "bce993e2e3c9",
+      "t": "**No puedes arrastrar una línea para apartarla.** Los diagramas de flujo pueden acabar con rodeos largos, y tus únicos controles son el estilo DOT o cambiar los diseños."
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
       "h": "42f8c0ba161e",
@@ -377,8 +377,8 @@
       "t": "**Conserva el archivo de OmniGraffle si el dibujo todavía tiene que cambiar**; considera el traslado como un redibujado."
     },
     "alt:omnigraffle:compat.table.caption": {
-      "h": "060a4ccde0f7",
-      "t": "Graphviz Online rechazó los dos dibujos de OmniGraffle que probamos. OmniGraffle solo indica DOT como formato de importación."
+      "h": "a0714afa434c",
+      "t": "Graphviz Online no puede abrir archivos de OmniGraffle (.graffle) directamente, y OmniGraffle enumera DOT solo como formato de importación."
     },
     "alt:omnigraffle:compat.table.col[0]": {
       "h": "1620f5db1ff8",
@@ -397,8 +397,8 @@
       "t": "No puede abrir archivos de OmniGraffle"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "f85d1007ed08",
-      "t": "Nuestro SVG se abrió como una sola imagen"
+      "h": "26dc4727d649",
+      "t": "El SVG se abre como una única imagen plana"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",

@@ -89,20 +89,20 @@
       "t": "Der Bericht zur Smartphone-Version bezieht sich auf Univer 1.0.4. Die eingebettete Seite sieht anders aus als die Version, die unter Apps & Mods angeboten wird. Alle neun Formeln im separaten Test lieferten die erwarteten Ergebnisse."
     },
     "rev:univer:method[1][0]": {
+      "h": "9a097f83d51a",
+      "t": "XLOOKUP und FILTER funktionierten, und das Ändern einer Menge aktualisierte die Summe. Das Angebot zeigt eine Anzahlung von 30% und das Verkaufsbeispiel zeigt insgesamt 22,574 und 9,698 im Süden."
+    },
+    "rev:univer:method[2][0]": {
       "h": "aa002ef2757e",
       "t": "Excel ist der Maßstab für sein eigenes Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
     },
-    "rev:univer:method[2][0]": {
+    "rev:univer:method[3][0]": {
       "h": "9e68834c0bef",
       "t": "Homebrew führt in jedem der 12 geprüften Monate eine neue Version von Excel für Mac auf."
     },
-    "rev:univer:method[3][0]": {
+    "rev:univer:method[4][0]": {
       "h": "e76a1ad53945",
       "t": "Wir haben die Funktionsliste, Preise und Dokumentation von Univer für die Open-Source-Edition und die kostenpflichtigen Tools geprüft. Die Details zu Quick pivot stammen aus den Notizen des Mods, das Problem mit dem Telefon aus einem öffentlichen Fehlerbericht und die Speicherweise der Agent-Native-Version aus deren Eintrag. Ein Skript nutzte die kostenlose Version von Univer Sheets, 1.6.3, im Browser. An einer erfundenen Liste mit 24 Verkäufen gab es neun Formeln ein, sortierte die Liste und löschte gefilterte Zeilen. Es öffnete einen Kommentar und gab einen Entwurf ein, veröffentlichte ihn aber nicht. Außerdem änderte es eine Zahl in einem Beispielangebot auf einer von uns erstellten Webseite. Die kostenpflichtige Version und große Tabellen haben wir nicht getestet. In der Agent-Native-Version haben wir am 24. Dezember Datums- und Währungsformate, eine Füllfarbe und einen Rahmen ausprobiert. Wir haben Univer Sheets 1.6.3 aus den kostenlosen Paketen des Herstellers zusammengestellt und jedes Menü geöffnet. Nichts darin öffnet oder speichert eine Excel-Datei. Wir haben die Menüs zweimal geprüft, auch die vier Pfeile, die wir beim ersten Mal übersehen hatten. Tastenkombinationen, Seitenleisten und das Ablegen einer Datei auf dem Tabellenblatt haben wir nicht ausprobiert. Die Version, die Sie mit Get installieren, enthält vier weitere kostenlose Teile. Excel-Dateien haben wir darin nicht ausprobiert, aber den vom Hersteller veröffentlichten Code für dieselbe Version durchsucht. Dort fanden wir ebenfalls keine Möglichkeit, Excel-Dateien zu öffnen oder zu speichern."
-    },
-    "rev:univer:method[4][0]": {
-      "h": "d4654af9e80b",
-      "t": "Die Bewertung der Funktionen von Univer Sheets stieg von D auf C, weil wir jetzt für Funktionen, die der Anbieter in der kostenpflichtigen kommerziellen Version verkauft, einen halben Punkt vergeben. Die kostenlose Version hat sich nicht geändert."
     },
     "rev:univer:cred[0].text": {
       "h": "ca0584aff9a2",
@@ -165,16 +165,16 @@
       "t": "Kann ich ein Tool für Angebote erstellen?"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
-      "h": "eb2e16818277",
-      "t": "**Mit Univer können Sie auf Ihrer Webseite eine bearbeitbare Preisliste neben einem Angebot anzeigen.** In unserem Möbelbeispiel beträgt die Summe der Artikel $3,140, die Anzahlung von 30% liegt bei $942."
+      "h": "159c65805c8f",
+      "t": "**Univer kann eine bearbeitbare Preisliste neben ein Angebot auf Ihre Website setzen.** Zeigen Sie Kunden die Anzahlung neben der Summe, zum Beispiel $942 Anzahlung bei einer Bestellung über $3,140."
     },
     "rev:univer:story:in-your-own-page.b[1].img[0].alt": {
       "h": "a2076cf24c31",
       "t": "Ein Möbelangebot mit Einzelposten in Univer Sheets, einer Gesamtsumme von $3,140, einer Anzahlung von $942 und einer Schaltfläche Send quote neben der Tabelle"
     },
     "rev:univer:story:in-your-own-page.b[2].t[0]": {
-      "h": "e19e99782e54",
-      "t": "Ein Entwickler muss noch die Speicherung einrichten. Die Schaltfläche Send quote gehört zu unserer Beispielseite, und wir haben das Senden nicht ausprobiert."
+      "h": "e89d90232f9c",
+      "t": "Ihr Entwickler liefert den Speicher und die Schaltfläche „Send quote“. Wir haben das Senden eines Angebots nicht ausprobiert."
     },
     "rev:univer:story:in-your-own-page.b[3].t[0]": {
       "h": "22e947aff5b9",
@@ -241,8 +241,8 @@
       "t": "Vogelzählungen nach Ort und Jahreszeit auf unserer Univer-Sheets-Testseite, mit =SUM(B2:E2) in der Spalte Annual"
     },
     "rev:univer:story:formulas.b[2].t[0]": {
-      "h": "73012fa48669",
-      "t": "In einem separaten Test funktionierten XLOOKUP und FILTER, und eine Mengenänderung aktualisierte die Summe. Prüfen Sie die Liste von Univer, wenn Sie auf eine bestimmte Excel-Funktion angewiesen sind."
+      "h": "ad5bd88ab542",
+      "t": "Sie können einen Preis mit XLOOKUP nachschlagen oder eine Liste mit FILTER eingrenzen. Prüfen Sie Univers Liste, bevor Sie sich auf eine bestimmte Excel-Funktion verlassen."
     },
     "rev:univer:story:formulas.credit[0]": {
       "h": "c707ee4ecc24",
@@ -261,16 +261,16 @@
       "t": "Eignet sich Univer für Verkaufsberichte?"
     },
     "rev:univer:story:filters.b[0].t[0]": {
-      "h": "614ab982f2f3",
-      "t": "**Farbbalken heben große Bestellungen hervor.** Dasselbe Tabellenblatt zeigt insgesamt 22,574 Umsatz und 9,698 im Süden."
+      "h": "989de3c53b9b",
+      "t": "**Farbige Balken lassen große Bestellungen hervorstechen.** Vergleichen Sie die Verkäufe einer Region mit der Gesamtsumme, ohne Blätter zu wechseln."
     },
     "rev:univer:story:filters.b[1].img[0].alt": {
       "h": "046c14e2c86c",
       "t": "Umsätze mit orangefarbenen Balken in der Spalte Total und separaten Summen für alle Umsätze und den Süden"
     },
     "rev:univer:story:filters.b[2].t[0]": {
-      "h": "4929b4777f28",
-      "t": "Mit einem Regionsfilter lässt sich die Liste auf die Bestellungen hinter den Zahlen eingrenzen. Hier sind nur noch drei Verkäufe aus dem Westen zu sehen."
+      "h": "f3516ba32f2e",
+      "t": "Filtern Sie nach Region, um zu sehen, welche Bestellungen ihre Summe ausmachen. Die Auswahl von West lässt nur die drei passenden Verkäufe in der Ansicht."
     },
     "rev:univer:story:filters.b[3].img[0].alt": {
       "h": "bf00f6ad7262",
@@ -567,6 +567,10 @@
     "rev:univer:note:named-ranges": {
       "h": "a5c61d010d00",
       "t": "In beiden Apps können Sie einem Bereich einen Namen geben und diesen Namen anschließend in Formeln verwenden."
+    },
+    "rev:univer:method[5][0]": {
+      "h": "d4654af9e80b",
+      "t": "Die Bewertung der Funktionen von Univer Sheets stieg von D auf C, weil wir jetzt für Funktionen, die der Anbieter in der kostenpflichtigen kommerziellen Version verkauft, einen halben Punkt vergeben. Die kostenlose Version hat sich nicht geändert."
     }
   }
 }

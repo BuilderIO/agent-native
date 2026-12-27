@@ -117,8 +117,8 @@
       "t": "FigCraft 中的矩形会随圆角半径变化，在直角和圆角之间切换。"
     },
     "rev:figcraft:perf": {
-      "h": "6799b1c35d63",
-      "t": "**FigCraft 在三项操作中都是最快的。** 打开该设计时，FigCraft 用了 1.6 秒，Agent-Native Design 用了 8.6 秒，OpenPencil 用了 12.7 秒。\n\n复制 70 个对象时，FigCraft 用了 0.6 秒，OpenPencil 用了 4.5 秒，我们开发的 Agent-Native Design 用了 21.8 秒。导出 PNG 则比较接近，在 1.3 秒到 2 秒之间。\n\nDesign 在绘制副本时就已经保存了全部 70 个副本。之后手工保存又用了 7.5 秒（FigCraft）和 14.2 秒（OpenPencil），其中包括我们在保存窗口中的选择。"
+      "h": "1d3d3bcddf69",
+      "t": "**FigCraft 在大型设计上明显感觉更快**，尤其是在打开重文件或一次复制几十个对象时。OpenPencil 打开时更慢，而 Agent-Native Design（我们开发的）在复制时停顿最久。\n\n**三款应用导出大型 PNG 时都感觉很快**，彼此差距很小。Agent-Native Design 在绘制时即保存更改，而 FigCraft 和 OpenPencil 则在你操作时才保存。"
     },
     "rev:figcraft:method[0][0]": {
       "h": "30bef1721906",
@@ -205,16 +205,16 @@
       "t": "21 个文件中成功导入 19 个"
     },
     "rev:figcraft:compat.table.row[0].c[1]": {
-      "h": "174627493d7b",
-      "t": "我们打开后能比较的 6 个设计看起来都不一样。其余 13 个导入文件我们无法评估，**另外有 2 个文件在导入时导致 FigCraft 崩溃**。"
+      "h": "72671867afa3",
+      "t": "**复杂的 Figma 文件导入 FigCraft 时可能崩溃**（21 份中有两份如此），且我们能对比的导入结果在打开时看起来都不同。"
     },
     "rev:figcraft:compat.table.row[1].c[0]": {
-      "h": "896d8da2bd0d",
-      "t": "19 个文件中有 5 个除我们修改的部分外与原稿一致"
+      "h": "f3c9df0c9897",
+      "t": "19 份中只有 5 份在修改之外完全一致"
     },
     "rev:figcraft:compat.table.row[1].c[1]": {
-      "h": "6b87fd510704",
-      "t": "我们写的标题在全部 19 个副本中都保持可编辑，内容也完全一致。导出文件**不包含评论、开发者备注、尺寸标注和图案填充**。"
+      "h": "5c94c20dc9fd",
+      "t": "编辑过的文字在每份副本中都保持完好且可编辑，尽管大多数布局在视觉上发生了偏移。导出时**会省略批注、开发注记、尺寸标注和图案填充**。"
     },
     "rev:figcraft:compat.table.row[2].c[0]": {
       "h": "b8fc38ebd99f",
@@ -269,8 +269,8 @@
       "t": "能否一次更新按钮在所有位置的显示？"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "0f8eb3d5825d",
-      "t": "**更改一个按钮，它关联的副本就会在整个文件中同步更新。**我们把主按钮从白色改成橙色，四张产品卡片上的按钮也都换成了新颜色。"
+      "h": "656ca2019b4e",
+      "t": "**改动一个按钮，其关联副本会在整个文件中同步更新。**把下方主按钮从白色改为橙色，四个产品卡片会同时更新。"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "661f6548211e",
@@ -557,8 +557,8 @@
       "t": "FigCraft"
     },
     "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
-      "h": "e1ed71a82982",
-      "t": "我们在 FigCraft 中搭建的页面上进行了这项测试。如果你要从 Figma 迁移布局，请在计划使用的每个宽度下都检查一遍。"
+      "h": "90f0c2a7295d",
+      "t": "我们尚未测试从 Figma 导入的布局中的自动换行，所以请在你计划使用的每个宽度下检查导入的页面。"
     },
     "hl:figcraft[0].text": {
       "h": "1b2cfd173f24",

@@ -5,8 +5,8 @@
       "t": "Vikunja 评测：2027 年，它是不错的 Todoist 替代品吗？"
     },
     "rev:vikunja:edition": {
-      "h": "26f0f3043e2c",
-      "t": "2026年12月在 Mac 浏览器中测试"
+      "h": "795bee6bb713",
+      "t": "2026 年 12 月在 Mac 浏览器中测试。我们在 Linux 上自行托管的 Vikunja 2.9.1 实例中查看了共享面板，使用的是虚构的本地账号；没有共享任何项目。"
     },
     "rev:vikunja:intro": {
       "h": "5c7458b4abde",
@@ -81,8 +81,8 @@
       "t": "**手机应用尚未准备好。**Android 版还处于测试阶段，iPhone 应用也尚未推出，因此如果您的待办清单主要在手机上使用，请继续使用 Todoist。"
     },
     "rev:vikunja:v.bad[2]": {
-      "h": "f44a6dfa3ea8",
-      "t": "**请检查日期。**它不支持按“每月第一个星期二”这样的规则重复；将 Todoist 格式的两行 CSV 导入后，“每周五”没有日期、没有重复设置，也没有任何提示。"
+      "h": "3a817a034034",
+      "t": "**请核对日期。** 它不能按“每月第一个周二”这类规则重复，CSV 导入还可能在没有日期、没有重复、没有警告的情况下丢掉“every Friday”（每周五）这类循环规则。"
     },
     "rev:vikunja:win.alt": {
       "h": "79d03d9025f0",
@@ -101,8 +101,8 @@
       "t": "可以把 Todoist 任务转移到 Vikunja 吗？"
     },
     "rev:vikunja:compat.body": {
-      "h": "975f8964c393",
-      "t": "**需要自行设置列：根据 Vikunja 的选项，Todoist 格式的文件（为本次测试制作，并非由 Todoist 保存）会导入为两项没有标题、设为紧急且没有日期的任务**。"
+      "h": "f5d3e4cabe7d",
+      "t": "**导入 Todoist 风格的 CSV 时请自己设置列。** Vikunja 的默认映射可能把行变成没有日期的紧急未命名任务，我们还没有测试直接从 Todoist 导出的文件。"
     },
     "rev:vikunja:compat.evidence": {
       "h": "0f008dec05a6",
@@ -137,28 +137,28 @@
       "t": "映射列后可用"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "cddb6aa7b40c",
-      "t": "设置好标题列和截止日期列后，不包含优先级，两款应用都保留了名称和普通日期。写成 @Rooms 的标签留在了任务标题中，而**截止日期设为“每周五”的任务没有日期、没有重复规则，也没有任何提醒**。"
+      "h": "c277457fa38a",
+      "t": "请自己映射标题和截止日期列（优先级不映射），这样名称和简单日期能干净导入。标题里的标签保留为纯文本，**“every Friday”（每周五）这类重复日期可能无日期、无重复、无警告地到达**。"
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "9a3f2bf6abb9",
       "t": "可以在 Vikunja 中共享项目吗？"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "0e7e35a10708",
-      "t": "**可以，但 Todoist 的免费共享功能可能已经够用了。** Todoist 允许每个个人项目最多添加五人，共有五个个人项目，此外还可以创建五个团队项目。\n\n如果你需要的超出了这些限制，或者想把任务放在自己的服务器上，Vikunja 就很合适。在自己的服务器上，你可以免费与任意数量的人共享任务。我们自己还没有共享过项目。\n\n你可以与某个人、某个团队共享，也可以通过链接共享，接收者无需账号。你可以设置对方只能查看，还是也能添加任务；还可以为链接设置密码，或删除链接以结束访问权限。\n\n**如果你打算使用付费托管服务，请先查看套餐。** €4 套餐只支持通过链接共享。\n\n账号之间的共享服务起价为每月 €10，最多支持五人。"
+      "h": "06d3cfeaffa7",
+      "t": "**可以，但 Todoist 的免费共享功能可能已经够用了。** Todoist 允许每个个人项目最多添加五人，共有五个个人项目，此外还可以创建五个团队项目。\n\n如果你需要的超出了这些限制，或者想把任务放在自己的服务器上，Vikunja 就很合适。在自己的服务器上，你可以免费与任意数量的人共享任务。我们自己还没有共享过项目。\n\n你可以与某个人、某个团队共享，也可以通过链接共享，接收者无需账号。你可以设置对方只能查看，还是也能添加任务；还可以为链接设置密码，或删除链接以结束访问权限。在我们自行托管的 Linux 实例上，面板显示的用户和团队列表为空，只有一个链接共享按钮；我们没有创建链接，也没有共享任何内容。\n\n**如果你打算使用付费托管服务，请先查看套餐。** €4 套餐只支持通过链接共享。\n\n账号之间的共享服务起价为每月 €10，最多支持五人。"
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
+      "h": "a2d53a534aab",
+      "t": "Linux 上自行托管的 Vikunja 2.9.1，仅显示面板。我们虚构的 Seed swap 项目；没有共享任何项目。"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
       "h": "90f93832aaad",
       "t": "共享方式"
     },
-    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
+    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
       "h": "9e5ff86cd85c",
       "t": "Todoist 的限制"
-    },
-    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
-      "h": "30564db99b42",
-      "t": "Vikunja 的价格"
     },
     "rev:vikunja:story:timeline-in-vikunja.heading": {
       "h": "19774c0b6c25",
@@ -405,8 +405,8 @@
       "t": "未测试"
     },
     "rev:vikunja:perf": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity 打开项目用时 1.2 秒，而 Vikunja 用时 2.8 秒。** 重新加载在 Super Productivity 中约需 2 秒，在 Vikunja 中为 2.8 秒。项目打开后，两款应用完成八次搜索的总用时均约为 1.8 秒。Todoist 将每个项目的未完成任务限制为 300 个，因此我们未能将其纳入测试。"
+      "h": "5ee0cabc9493",
+      "t": "**打开和重新加载大型项目时，Super Productivity 明显比 Vikunja 快。** 项目打开后，两款搜索的速度感一样；Todoist 把项目限制在300个未完成任务，因此没有参加这些计时。"
     },
     "orig:todoist:perf.summary": {
       "h": "d2a9df8ac372",
@@ -427,6 +427,18 @@
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
       "t": "我们如何为任务和每次运行计时"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[3]": {
+      "h": "30564db99b42",
+      "t": "Vikunja 的价格"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
+      "h": "85b25bb9b9ea",
+      "t": "Vikunja 的 Share this project 面板，展示我们虚构的 Seed swap 项目，用户和团队列表为空，并有一个名为 Create a link share 的按钮"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.img[1].alt": {
+      "h": "eb537961d095",
+      "t": "Vikunja 的链接共享表单中，Permission 菜单展开，选中 Read only，同时还提供 Read & write 和 Admin，还有一个为空的可选密码字段"
     }
   }
 }

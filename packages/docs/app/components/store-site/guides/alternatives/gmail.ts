@@ -1,3 +1,4 @@
+import { thunderbirdOrders } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -6,6 +7,9 @@ export const gmailAlternatives: AlternativesGuide = {
   credits: [
     {
       text: "Agent-Native Mail pictures: shown with our Priority Inbox and Unanswered questions mods.",
+    },
+    {
+      text: "Thunderbird clip: our recording of an invented Orders folder - no real messages.",
     },
   ],
   lead: "Gmail sorts promotions and social updates into tabs. **Would a free app on your computer suit you better, or a quieter inbox in the browser?**",
@@ -70,7 +74,7 @@ export const gmailAlternatives: AlternativesGuide = {
   apps: {
     thunderbird: {
       intro:
-        "Thunderbird is a free desktop mail app from Mozilla that connects to your existing accounts and keeps copies of your mail on your computer.",
+        "Thunderbird is a free desktop mail app from Mozilla that connects to your existing accounts and keeps copies of your mail on your computer. In the clip, Order is already in Quick Filter with 24 invented messages selected, and Tag 1 Important turns the selected rows red by hand. Remove All Tags then clears every tag on the selection - sorting help, not an automatic rule.",
       slides: [
         {
           src: "/store-preview/guides/gmail/mail-thunderbird.webp",
@@ -82,6 +86,7 @@ export const gmailAlternatives: AlternativesGuide = {
         },
       ],
       review: {
+        clip: thunderbirdOrders,
         intro:
           "Thunderbird runs on Windows, Mac and Linux. You keep your Gmail address: it connects to your Gmail account and reads your Gmail labels.\n\nIts own tags, filters and saved search folders are how you sort mail.",
         good: [

@@ -477,8 +477,8 @@
       "t": "para editar tablas de MySQL, si te resulta cómodo guardar un cambio al pasar a la siguiente fila"
     },
     "orig:datagrip:perf.summary": {
-      "h": "6b332f63fff5",
-      "t": "**DataGrip fue más rápido al explorar y DBeaver al exportar.** DataGrip mostró un resultado grande de PostgreSQL unos 19 segundos antes. DBeaver terminó la exportación grande a CSV unos 16 segundos antes."
+      "h": "ae0bf58c1424",
+      "t": "**DataGrip fue más rápido para explorar, DBeaver para exportar.** DataGrip mostró antes un resultado grande de PostgreSQL. DBeaver terminó antes la exportación grande a CSV."
     },
     "orig:datagrip:perf.scope": {
       "h": "43021d06ddcf",
@@ -873,16 +873,16 @@
       "t": "Hacker News, 2025"
     },
     "cmp:datagrip:trial.summary": {
-      "h": "6b332f63fff5",
-      "t": "**DataGrip fue más rápido al explorar y DBeaver al exportar.** DataGrip mostró un resultado grande de PostgreSQL unos 19 segundos antes. DBeaver terminó la exportación grande a CSV unos 16 segundos antes."
+      "h": "ae0bf58c1424",
+      "t": "**DataGrip fue más rápido para explorar, DBeaver para exportar.** DataGrip mostró antes un resultado grande de PostgreSQL. DBeaver terminó antes la exportación grande a CSV."
     },
     "cmp:datagrip:trial.method": {
       "h": "c2bfb1d13724",
       "t": "24 de diciembre de 2026 · Cronometramos cuatro tareas en la misma base de datos PostgreSQL 16.4: ejecutar un join, cargar 50,000 filas, exportar 2,000,000 filas a CSV y enumerar 5,000 tablas. No cronometramos el arranque de las apps, escribir consultas, editar datos ni otras bases de datos. DataGrip 2026.3.2 y DBeaver 26.3.1 se ejecutaron en un MacBook Pro con M2 Pro, 16 GB, macOS 26.5.2. Cinco rondas, turnándose para empezar. Cada tiempo va desde nuestro clic o pulsación de tecla hasta que el resultado está en pantalla, y para la exportación hasta que el archivo está completo. DataGrip cargó 500 filas al principio en el join y DBeaver hasta 50,000. Para la tarea de 50,000 filas ambas estaban ajustadas a 50,000. Enumerar 5,000 tablas incluye conectarse a la base de datos, en ambas apps. Elegir opciones de exportación y escribir el nombre del archivo no están en los tiempos. Eso dejó fuera unos 8 segundos por exportación en DataGrip y unos 14 en DBeaver, incluidas nuestras propias comprobaciones. La exportación termina cuando el archivo está completo, no cuando la app muestra su mensaje. Los dos archivos difieren en tamaño en un 3% aproximadamente, porque DataGrip escribe las horas con seis decimales y DBeaver con tres. Ambos tenían las 2,000,000 filas correctas. El plugin de IA integrado de DataGrip estaba desactivado. Tras tres rondas, la exportación más lenta de DBeaver estaba un 17% (1.0 segundos) por encima de su más rápida. Por encima del 15% y de 0.25 segundos, nuestra regla pide dos rondas más. Cuentan las cinco. Ordenamos las dos rondas extra después de ver los tiempos de las tres primeras. La propia regla se escribió antes de la ronda 1. Entre las rondas 3 y 4 ejecutamos otra prueba de base de datos en el mismo Mac. Dos rondas anteriores se detuvieron por un fallo en nuestro propio equipo de pruebas. Descartamos ambas para ambas apps sin mirar sus tiempos. Una cubierta en nuestras capturas de comprobación ocultó una pequeña parte de los resultados de DBeaver. Los lectores de capturas aceptaron aun así las 40 capturas. Comprobamos solo una vez durante un paso."
     },
     "cmp:datagrip:add[0].summary": {
-      "h": "b2ed2fa2a18b",
-      "t": "DbGate completó los cuatro trabajos de PostgreSQL antes que DataGrip. **Las exportaciones grandes a CSV fueron las que más tiempo ahorraron**, unos 13 segundos en nuestra prueba."
+      "h": "98c9d9114f2c",
+      "t": "DbGate superó a DataGrip en las tareas que cronometramos, sobre todo en las exportaciones grandes a CSV. **Las exportaciones grandes ahorraron más tiempo**, unos 13 segundos en nuestra prueba."
     },
     "cmp:datagrip:add[0].method": {
       "h": "1ecf5765c3f7",

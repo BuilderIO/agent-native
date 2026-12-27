@@ -101,8 +101,8 @@
       "t": "Una tabla ficticia de ferris en DBeaver. Una consulta muestra solo las filas con 3 o más en la columna bikes_left. Una segunda consulta vuelve a mostrar todos los ferris."
     },
     "rev:dbeaver:perf": {
-      "h": "6b332f63fff5",
-      "t": "**DataGrip fue más rápido al explorar, y DBeaver al exportar.** DataGrip mostró un resultado grande de PostgreSQL unos 19 segundos antes. DBeaver terminó la exportación del CSV grande unos 16 segundos antes."
+      "h": "ae0bf58c1424",
+      "t": "**DataGrip fue más rápido para explorar, DBeaver para exportar.** DataGrip mostró antes un resultado grande de PostgreSQL. DBeaver terminó antes la exportación grande a CSV."
     },
     "rev:dbeaver:method[0][0]": {
       "h": "2260fb37924a",
@@ -149,8 +149,8 @@
       "t": "10 de 10 abiertos"
     },
     "rev:dbeaver:compat.table.row[0].c[1]": {
-      "h": "07f913ad1dcc",
-      "t": "DBeaver abrió los diez archivos en pestañas del editor. No nos conectamos a ninguna base de datos ni ejecutamos el SQL."
+      "h": "9bc41cac1b4a",
+      "t": "DBeaver abrió los diez archivos. No nos conectamos a una base de datos ni ejecutamos el SQL."
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
       "h": "e872bdd3db14",

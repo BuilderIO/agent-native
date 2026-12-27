@@ -39,7 +39,7 @@ export const calendar: AppGuide = {
   body: "The weekly grid uses colored blocks much like Google Calendar. **The overlap panel below comes from Conflict Preview, and the suggested times at the top come from Focus Blocks**, both optional mods.",
   result:
     "Connecting your Google account gives the app access to your calendar. If it belongs to an employer or school, ask them first, because they can block outside apps and may have rules about who sees your meetings.",
-  snag: "If your week includes recurring meetings, keep Google Calendar handy. Agent-Native Calendar rejected every sample file with repeating events and directed us to Google Calendar instead.",
+  snag: "If your week includes recurring meetings, keep Google Calendar handy. Agent-Native Calendar **rejects calendar files with repeating events** and directs you to Google Calendar instead.",
   comparison: "Features",
   tradeoff:
     "**Agent-Native Calendar’s code includes booking pages with custom questions, multi-calendar conflict checks, guest reminder emails and working locations, though we haven’t tested them live.** We found no payment option, tasks list or phone app.\n\nGoogle Calendar gives every personal account one free booking page, while multi-calendar checks, reminders and Stripe payments sit on eligible paid plans, and working location and focus time need eligible work or school Google Workspace plans.",
@@ -69,14 +69,14 @@ export const calendar: AppGuide = {
           app: "Calendar file (.ics) without repeats",
           cells: [
             { status: "verified", text: "2 of 2 sample files" },
-            "Both single-event sample files imported without error in our test.",
+            "Single-event .ics files can import cleanly.",
           ],
         },
         {
           app: "Calendar file (.ics) with repeating events",
           cells: [
             { status: "missing", text: "0 of 4 sample files" },
-            "Agent-Native Calendar **rejected every sample file with repeating events** and directed us to import them in Google Calendar instead.",
+            "Agent-Native Calendar **rejects files with repeating events** and directs you to import them in Google Calendar instead.",
           ],
         },
       ],
@@ -200,13 +200,7 @@ export const calendar: AppGuide = {
       id: "focus-time",
       heading: "Can it protect time for my own work?",
       body: "**Finding an open hour and a half is easier than keeping it free.** The optional Focus Blocks mod is designed to suggest 90-minute gaps in your week.\n\nWe haven’t tried it or confirmed whether Agent-Native Calendar can decline invitations for you. Google’s focus time can do that on eligible work and school accounts.",
-      images: [
-        {
-          label: "Agent-Native Calendar with the Focus Blocks mod",
-          src: "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp",
-          alt: "A working week in Agent-Native Calendar with three suggested focus blocks listed along the bottom",
-        },
-      ],
+      images: [],
     },
   ],
   questions: [
@@ -288,7 +282,7 @@ export const calendar: AppGuide = {
   ],
   method: [
     [
-      "Our descriptions of Agent-Native Calendar come from its listing, published pictures and the open-source template code, apart from one test of importing six calendar files (four with repeating events rejected, two without repeating events accepted). We haven’t tested its booking page, sync-back, external feeds or mods live.",
+      "Our descriptions of Agent-Native Calendar come from its listing, published pictures and the open-source template code, apart from testing six calendar files (four with repeating events rejected, two without repeating events accepted) and 12 distinct ICS files through the Import reader (four from Mozilla, eight from the icalendar library; three exact duplicates counted once; 21 events kept their titles; saving to an account wasn’t tested). We haven’t tested its booking page, sync-back, external feeds or mods live.",
     ],
     [
       "Google Calendar is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",

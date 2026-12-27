@@ -129,16 +129,12 @@
       "t": "Ghostty es un terminal gratuito y de código abierto que **se abre directamente en el shell, sin cuenta ni elementos de IA**."
     },
     "alt:warp:app:ghostty.slides[0].alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty con una lista de archivos harbor y tres comprobaciones superadas. La ventana se divide en dos, con un prompt nuevo a la derecha. Luego el lado derecho se cierra."
-    },
-    "alt:warp:app:ghostty.slides[0].clip.alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty con una lista de archivos harbor y tres comprobaciones superadas. La ventana se divide en dos, con un prompt nuevo a la derecha. Luego el lado derecho se cierra."
-    },
-    "alt:warp:app:ghostty.slides[1].alt": {
       "h": "3bcf96409152",
       "t": "Ghostty con un cuadro de búsqueda de reftable, una de cuatro coincidencias marcada en naranja y el resto en amarillo"
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "6bc431f42149",
+      "t": "Ghostty con una lista de archivos harbor y tres comprobaciones superadas. La ventana se divide en dos, con un prompt nuevo a la derecha. Luego el lado derecho se cierra."
     },
     "alt:warp:app:ghostty.slides[2].alt": {
       "h": "655e7d347a56",
@@ -397,8 +393,8 @@
       "t": "para usar una sola terminal en Mac, Linux y Windows"
     },
     "orig:warp:perf.summary": {
-      "h": "828dcdaa0b0b",
-      "t": "**Ghostty procesó un enorme registro de servidor en aproximadamente un minuto.** Warp tardó más de seis minutos. Ghostty también terminó antes de mostrar el resultado en color y el texto en japonés, todo en modo de pantalla completa y sin historial para desplazarse."
+      "h": "cb0b177082e4",
+      "t": "**Ghostty gestionó una salida enorme mucho más rápido que Warp.** Un registro enorme del servidor tardó aproximadamente un minuto en Ghostty y más de seis en Warp. La salida con color y el texto en japonés también fueron más rápidos en Ghostty."
     },
     "orig:warp:perf.scope": {
       "h": "57778abae4c2",
@@ -605,16 +601,16 @@
       "t": "Hacker News, 2026"
     },
     "cmp:warp:trial.summary": {
-      "h": "828dcdaa0b0b",
-      "t": "**Ghostty procesó un registro enorme del servidor en aproximadamente un minuto.** Warp tardó más de seis minutos. Ghostty también terminó antes con la salida en color y el texto en japonés, todo a pantalla completa y sin historial de desplazamiento."
+      "h": "cb0b177082e4",
+      "t": "**Ghostty gestionó una salida enorme mucho más rápido que Warp.** Un registro enorme del servidor tardó aproximadamente un minuto en Ghostty y más de seis en Warp. La salida con color y el texto en japonés también fueron más rápidos en Ghostty."
     },
     "cmp:warp:trial.method": {
       "h": "40c9f253ba93",
       "t": "23 de diciembre de 2026 · Cronometramos cuánto tardaba cada terminal en procesar tres flujos enormes de texto: un registro de servidor de unos 403 millones de líneas (31.8 GB), resultados de pruebas con colores (6.8 GB) y una lista de productos en japonés (12.9 GB). Ambos se ejecutaron a pantalla completa, un modo en el que el terminal no conserva las líneas anteriores para desplazarse hacia atrás. Warp suele mostrar los resultados en bloques y no cronometramos ese modo. No cronometramos resultados breves, escritura, desplazamiento ni inicio. Hicimos estas pruebas en un Mac mini con M4, 16 GB y macOS 26.6.2. Usamos Warp 0.2026.12.16.08.18.00 y Ghostty 1.4.0, sin iniciar sesión. Hicimos tres rondas, alternando cuál iba primero. Cada medición empieza con el primer texto enviado al terminal y termina con su respuesta tras la última línea; eso no garantiza que la imagen final ya aparezca en pantalla. Ambas apps tenían la misma área de texto: 128 columnas por 47 filas. Para lograrlo, ocultamos la barra lateral de pestañas de Warp y ajustamos el tamaño de su ventana, que era 63 píxeles más alta. Descartamos una ronda de ambas apps y la repetimos porque macOS registró actividad en sus avisos durante la ronda. Repetimos la prueba práctica tras detectar un error en nuestro método. macOS registró actividad de actualización durante la tercera ronda contabilizada. Nuestros registros no indican durante qué tarea. Warp se abrió por defecto con una segunda pestaña inactiva. No medimos por separado el uso del procesador de esa pestaña. Descartamos una serie anterior de tres rondas antes de que nadie revisara sus tiempos, porque dos avisos de macOS se superpusieron a una esquina del área de texto de Warp."
     },
     "cmp:warp:add[0].summary": {
-      "h": "1fbbde24566a",
-      "t": "Warp procesó las tres pruebas de salida enorme más rápido que iTerm2. La diferencia fue mayor con 134 millones de líneas de texto en japonés: poco más de 2 minutos en Warp, unos 37 en iTerm2. Eso importa si envías registros muy grandes por tu terminal. No cronometramos tecleo ni arranque de las apps."
+      "h": "08ecf7ec355a",
+      "t": "**Warp procesó una salida enorme mucho más rápido que iTerm2.** El texto en japonés tardó en Warp poco más de 2 minutos y en iTerm2 unos 37. Esto importa si envías registros muy grandes a través de tu terminal."
     },
     "cmp:warp:add[0].method": {
       "h": "d49be7403296",
@@ -731,6 +727,10 @@
     "cmp:warp:fb[1].q[4].source": {
       "h": "3de26845a16d",
       "t": "Lobsters, 2026"
+    },
+    "alt:warp:app:ghostty.slides[1].clip.alt": {
+      "h": "6bc431f42149",
+      "t": "Ghostty con una lista de archivos harbor y tres comprobaciones superadas. La ventana se divide en dos, con un prompt nuevo a la derecha. Luego el lado derecho se cierra."
     }
   }
 }

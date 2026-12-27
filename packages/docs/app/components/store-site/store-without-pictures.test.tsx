@@ -26,6 +26,9 @@ const words = alternativesGuide("typora");
 const original = originalGuide("typora");
 assert(words && original);
 const { studies } = original;
+const clips = Object.values(words.apps).flatMap(({ review }) =>
+  review?.clip ? [[review, review.clip] as const] : [],
+);
 const sections = [words.original, ...Object.values(words.apps)];
 const slides = [original, ...sections].map(
   (item) => [item, item.slides] as const,
@@ -56,12 +59,15 @@ beforeEach(() => {
     ),
   );
   for (const [item] of slides) item.slides = [];
+  // oracle-change: The no-media fixture must also remove the new Zettlr clip.
+  for (const [review] of clips) delete review.clip;
   // oracle-change: A workflow’s pictures are in the app sections now.
   original.studies = [];
 });
 afterEach(() => {
   reviews.splice(0, reviews.length, ...published);
   original.studies = studies;
+  for (const [review, clip] of clips) review.clip = clip;
   for (const [item, before] of slides) {
     if (before) item.slides = before;
     else delete item.slides;

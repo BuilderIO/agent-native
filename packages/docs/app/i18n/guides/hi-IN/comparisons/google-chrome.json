@@ -525,8 +525,8 @@
       "t": "Google Chrome में ऊपर पाँच टैब दिख रहे हैं। उनमें से तीन नीले Winter trip टैब ग्रुप में हैं। स्क्रीन पर समुद्र किनारे के लाइटहाउस की तस्वीर वाला काल्पनिक Larkhollow Journal लेख खुला है"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen ने थंबनेल वाला पेज Chrome और Brave से तीन गुना से भी कम समय में बनाया**। उसने लंबी मैन्युअल और बड़ी टेबल भी सबसे पहले पूरी की। अलग-अलग ग्रेड के बावजूद, तीनों कामों में Chrome और Brave के नतीजे क़रीब थे।"
+      "h": "a56643c261a0",
+      "t": "**Zen ने Chrome या Brave से कहीं तेज़ thumbnail का एक पेज बनाया**, और लंबा manual और बड़ी तालिका भी पहले पूरे किए। Chrome और Brave तीनों कामों में करीब रहे।"
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen ने थंबनेल वाला पेज Chrome और Brave से तीन गुने से भी कम समय में दिखाया**। लंबा मैन्युअल और बड़ी टेबल भी इसने सबसे पहले पूरी की। तीनों कामों में Chrome और Brave का प्रदर्शन करीब-करीब एक जैसा था, हालाँकि उनकी ग्रेड अलग थीं।"
+      "h": "a56643c261a0",
+      "t": "**Zen ने Chrome या Brave से कहीं तेज़ thumbnail का एक पेज बनाया**, और लंबा manual और बड़ी तालिका भी पहले पूरे किए। Chrome और Brave तीनों कामों में करीब रहे।"
     },
     "cmp:google-chrome:trial.method": {
       "h": "1bd078dc1e7d",
@@ -729,8 +729,8 @@
       "t": "Firefox का ग्रेड Brave, Zen और Chromium के साथ किए गए अलग Linux टेस्ट पर आधारित है। Brave और Zen के Mac ग्रेड वही हैं।"
     },
     "cmp:google-chrome:add[0].summary": {
-      "h": "cba37f190cc5",
-      "t": "हमारे अलग Linux टेस्ट में Firefox को A ग्रेड मिला। तीनों कामों में इसका मीडियन समय Zen से 51 मिलीसेकंड के भीतर था। संदर्भ के लिए हम Brave, Zen और Chromium के Linux समय दिखाते हैं। Chrome, Brave और Zen के Mac ग्रेड वही हैं।"
+      "h": "5a8a86ccb52d",
+      "t": "Linux पर, Firefox ने तीनों कामों में Zen से करीब मेल खाया। Brave और Chromium ने हर एक में ज़्यादा समय लिया। Chrome, Brave और Zen ऊपर अपने Mac grade बरकरार रखते हैं।"
     },
     "cmp:google-chrome:add[0].method": {
       "h": "d0d8aef890d4",

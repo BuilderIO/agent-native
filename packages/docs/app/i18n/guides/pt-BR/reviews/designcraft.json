@@ -97,12 +97,12 @@
       "t": "A capa de uma revista de exemplo no DesignCraft. Ao abrir o painel Pages, a visualização muda para uma matéria de duas páginas e depois volta à capa."
     },
     "rev:designcraft:perf": {
-      "h": "4d4e7318c253",
-      "t": "**O DesignCraft economiza mais tempo ao enviar provas.** Conseguimos exportar um novo PDF do livro inteiro em cerca de 2.5 segundos, em comparação com quase 15 segundos no InDesign.\n\nO DesignCraft também abriu o arquivo IDML mais rápido. A diferença foi menor em correções simples, nas quais os dois apps levaram cerca de um segundo para substituir uma palavra no livro inteiro."
+      "h": "0629665e660a",
+      "t": "**O DesignCraft economiza mais tempo quando você está enviando provas.** Exportar um PDF do livro inteiro pareceu cerca de seis vezes mais rápido que no InDesign.\n\nO DesignCraft também abriu um livro longo visivelmente mais rápido, enquanto uma busca e substituição no livro inteiro pareceu rápida nos dois."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "54203e1ae415",
-      "t": "Usamos o DesignCraft 0.22.0 para a Web, a versão disponível aqui. Verificamos a importação de .indd e PDF/X com a ferramenta de linha de comando separada 0.23.0."
+      "h": "334dc1d7d2fa",
+      "t": "Usamos o DesignCraft 0.22.0 para a web, a versão disponível aqui. Conferimos importação .indd e PDF/X com a ferramenta de linha de comando separada 0.23.0. Todos os quatro arquivos .indd abriram ali, mas cada um perdeu texto: sem as fontes originais, o texto não coube mais em 24 lugares em um folheto, e mesmo com as fontes e imagens originais, três quadros cortaram texto em um livreto de 28 páginas."
     },
     "rev:designcraft:method[1][0]": {
       "h": "9a54990ef9e8",
@@ -117,8 +117,8 @@
       "t": "É possível enviar trabalhos do DesignCraft de volta para o InDesign?"
     },
     "rev:designcraft:compat.body": {
-      "h": "d5ac6b808d6c",
-      "t": "**Você pode enviar uma cópia editável, mas não pode salvar um arquivo .indd do InDesign.** O DesignCraft exporta IDML, que o InDesign consegue abrir.\n\nSe o layout precisar ficar exatamente igual, continue editando no InDesign. Mesmo com os mesmos valores de cor, três layouts voltaram com cores diferentes."
+      "h": "298c21f2cac9",
+      "t": "**Você pode enviar uma cópia editável, mas não pode salvar um arquivo .indd do InDesign.** O DesignCraft exporta IDML, que o InDesign pode abrir.\n\nSe o layout precisa coincidir exatamente, continue editando no InDesign. As cores podem mudar na volta mesmo quando os valores de cor permanecem os mesmos."
     },
     "rev:designcraft:compat.evidence": {
       "h": "c42683ae1a25",
@@ -145,8 +145,8 @@
       "t": "5 de 16 aprovados"
     },
     "rev:designcraft:compat.table.row[0].c[1]": {
-      "h": "676290aa33c1",
-      "t": "As cores mudaram, o texto quebrou em linhas diferentes e **dois layouts perderam a primeira página**. Um arquivo fazia o InDesign travar sempre que o abríamos."
+      "h": "85d422b015cb",
+      "t": "As cores mudaram, as quebras de linha se moveram, **dois layouts perderam sua primeira página**, e um arquivo exportado travou o InDesign ao abrir."
     },
     "rev:designcraft:compat.table.row[1].c[0]": {
       "h": "0855ed41239f",
@@ -181,12 +181,12 @@
       "t": "Posso reutilizar um layout antigo do InDesign?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "61832dc67b2e",
-      "t": "**Espere ter que corrigir textos ausentes.** Os quatro arquivos .indd abriram na ferramenta de importação separada do DesignCraft, mas todos perderam algum texto."
+      "h": "c557f8e3788c",
+      "t": "**Espere reparar texto faltando.** A ferramenta separada de importação do DesignCraft pode abrir arquivos .indd, mas todos os que tentamos perderam texto."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "c44eb3e9ccb7",
-      "t": "Sem as fontes originais, o texto deixou de caber em 24 lugares de um folheto. Mesmo com as fontes e imagens corretas, três quadros cortaram texto em um livreto de 28 páginas."
+      "h": "bca7b9802a8e",
+      "t": "Fontes faltando causam transbordamento generalizado de texto, e os quadros ainda podem cortar texto mesmo quando as fontes e imagens originais estão instaladas."
     },
     "rev:designcraft:story:open-indd.b[2].t[0]": {
       "h": "fc7d9cac4066",

@@ -85,8 +85,8 @@
       "t": "**請確認備份可正常使用。**有人回報 Google 封鎖了雲端硬碟的存取權。請先試著同步一則即使遺失也無妨的短筆記，再確認能否開啟副本。"
     },
     "rev:stackedit:method[0][0]": {
-      "h": "d6a7c1732d9c",
-      "t": "我們在 2026 年 12 月，透過 Mac 上無可見視窗的自動化瀏覽器，測試託管於 stackedit.io 的版本，並且沒有登入帳戶。網站當時使用的版本號不明。腳本在每個檔案中做了一項小修改，將檔案匯出為 Markdown，再重新匯入。我們也在 Mac 上已登出的 Chrome 可見視窗中重複匯出三次。三次結果和腳本產生的副本逐位元完全相同。StackEdit 的評分涵蓋 20 個開源專案的公開檔案。這組檔案和我們測試 MarkText、Zettlr 及 Typora 時使用的不同。它們的統計只涵蓋這 20 個檔案中的 18 個，未包含後來新增的兩個檔案。新增的兩個檔案取代了另一個檔案的中文和阿拉伯文翻譯版本，那個檔案是 Vue 入門介紹。挑選時我們尚未得知任何測試結果。其中一個 20 個檔案之一只是簡短的註腳範例。若 StackEdit 閱讀檢視中的檔案顯示正確、儲存的副本包含我們的修改且沒有其他文字或畫面變動，而且該副本在 Typora 1.14.18 中看起來至少和原始檔一樣好，這個檔案才算通過。在 StackEdit 中，我們會計入看得見的問題，例如文字、表格、連結和程式碼遺失或錯誤，即使 Typora 也有相同問題。我們不計入字型、顏色或間距差異、檔案未附帶或無法在線上載入的圖片、{width=200px} 這類圖片設定，以及 ::: 區塊這類網站專用標記，GitHub 也會將這些標記顯示為純文字。我們使用兩種不同的 AI 模型評估每個檔案的圖片。兩者意見不一致時，由第三種模型或我們撰寫的規則判定。對多數檔案，模型也會將儲存的文字和原始檔比較。對兩個非常長的檔案，我們沒有 StackEdit 畫面經 AI 判讀的紀錄，也沒有完整文字檢查紀錄。在 Typora 中檢查儲存副本時，兩種模型查看了五個位置的圖片，沒有查看文字檔；兩個檔案都因 StackEdit 在 250,000 個字元後截斷內容而未通過。我們以不同方式處理新增的兩個檔案。每個檔案各改了一個字，另外 18 個檔案則是在標題中加入額外的字。對這兩個檔案，我們在 StackEdit 載入完成後封鎖網路，避免網頁圖片出現在畫面中。在 Typora 中沒有封鎖網路，因此我們開啟兩個檔案的檢視用副本，並以相同方式替換圖片網址。針對這兩個檔案，比對 Typora 中儲存副本與原始檔的兩種模型來自同一家公司。它們都看到了兩個版本的所有圖片和文字。我們在看到初步結果後，調整了部分評分規則細節。最初檢查 StackEdit 時，我們漏掉了 Typora 也有的問題，因此重新檢查了所有檔案。統計 Typora 的結果時，我們只採用較早的 18 個檔案。在 Mac 上使用 Typora 1.14.18 免費試用版時，我們逐一開啟檔案、修改第一個標題、儲存，再重新開啟。"
+      "h": "82f9cdbce512",
+      "t": "一個指令碼在 2026 年 12 月讓檔案通過 stackedit.io 上託管的版本，在一台沒有可見視窗的自動化瀏覽器中，於一台 Mac 上執行。我們不知道該網站運行的是哪個版本號。在可見瀏覽器視窗中的匯出與指令碼副本一致。StackEdit 的評級涵蓋來自開放原始碼專案的 20 個公開檔案。這不是我們為 MarkText、Zettlr 和 Typora 使用的同一組檔案。它們的數字來自這 20 個檔案中的 18 個，不包括我們後來加入的兩個。這兩個較新的檔案取代了另一支檔案（一篇 Vue 簡介）的中文和阿拉伯文譯本，是在不知道任何結果的情況下選定的。20 個檔案中有一個只是簡短的腳註範例。若 StackEdit 的閱讀檢視正確顯示檔案、儲存的副本包含我們的編輯且沒有其他會改變頁面所說或所顯示內容的變更，而且該副本在 Typora 1.14.18 中看起來與原稿一樣好，檔案就算通過。在 StackEdit 中，即使 Typora 也顯示相同的問題，我們仍計算了可見的錯誤，例如缺失或錯誤的文字、表格、連結和程式碼。我們不計算字型、顏色或間距的差異、沒有隨檔案提供或無法線上載入的圖片、圖片設定例如 {width=200px}，或 GitHub 也以純文字顯示的網站專屬標記例如 ::: 方塊這類項目。兩個不同的 AI 模型評判了每個檔案的圖片。兩者意見不一致之處，由第三個模型或我們的書面規則決定。對大多數檔案，模型也將儲存的文字與原稿比較。對於兩個很長的檔案，我們的紀錄不包括 AI 對 StackEdit 本身檢視的閱讀，或完整的文字查核。儲存副本在 Typora 中，兩個模型看了五個位置的圖片，沒有看文字檔，兩者都因 StackEdit 在 250,000 個字元處截斷它們而判定失敗。加入的那兩個檔案處理方式不同。我們各自變更了一個字，而其他 18 個在標題中增加了額外的字。那兩個檔案中，StackEdit 載入後我們封鎖了網路，因此來自網路的圖片無法出現在那裡。在 Typora 中沒有封鎖網路，因此我們以相同方式取代圖片位址，開啟原稿和儲存檔案的檢視副本。那兩個檔案中，比較 Typora 中儲存副本與原稿的那兩個模型來自同一家公司。它們擁有兩個版本的所有圖片和文字。我們在看到早期結果之後，才確定了評級規則的一些細節。Typora 共有的問題在第一輪就被漏掉了，因此我們再次查核了檔案。Typora 的數字只使用了較早的 18 個檔案，在標題有變更的情況下，在 Typora 1.14.18 的免費試用中儲存並重新開啟。"
     },
     "rev:stackedit:method[1][0]": {
       "h": "df7484b42ae0",
@@ -137,16 +137,16 @@
       "t": "圖片不會一起匯入"
     },
     "rev:stackedit:compat.table.row[2].c[1]": {
-      "h": "01fa3a070def",
-      "t": "StackEdit 一次只匯入一個 Markdown 檔案。單獨提供的檔案中，圖片沒有顯示。"
+      "h": "8f350f922e02",
+      "t": "StackEdit 一次匯入一個 Markdown 檔案，因此存放在它旁邊的圖片會被留在原地，什麼都不顯示。"
     },
     "rev:stackedit:compat.table.row[3].c[0]": {
       "h": "99b932b3068a",
       "t": "測試檔案出現多項問題"
     },
     "rev:stackedit:compat.table.row[3].c[1]": {
-      "h": "d36065d21773",
-      "t": "在一個檔案中，**四個 Mermaid 圖表都以程式碼呈現**。一個公式被錯誤訊息取代，GitHub 註解方塊則顯示了原始標記。(c) 變成 ©，兩個點變成三個點。有些 HTML 連結看起來像純文字，還有一個按鈕範例不見了。"
+      "h": "9fe1547c15f0",
+      "t": "**Mermaid 圖表可能會變成純程式碼**，一個公式可能被錯誤訊息取代，一個 GitHub 註解方塊可能會顯示其原始標記。(c) 可能變成 ©，兩個點可能變成三個點。有些 HTML 連結可能看起來像純文字，一個按鈕範例可能會遺失。"
     },
     "rev:stackedit:compat.table.row[4].c[0]": {
       "h": "c72e877439d8",
@@ -164,10 +164,6 @@
       "h": "6be08438c2e0",
       "t": "**可以，兩側會同步捲動。** 您在左側輸入 Markdown，右側的完成頁面會隨之更新。"
     },
-    "rev:stackedit:story:preview-while-you-write.b[1].t[0]": {
-      "h": "2f527b69d946",
-      "t": "**存放在 Markdown 檔案旁邊的圖片不會一起帶過去**，因此分享前請檢查含圖片的頁面。"
-    },
     "rev:stackedit:story:preview-in-stackedit.heading": {
       "h": "d9d47916fa32",
       "t": "StackEdit 適合含有圖片和圖表的頁面嗎？"
@@ -175,10 +171,6 @@
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
       "h": "bad9ea488712",
       "t": "**如果圖片對完成頁面很重要，就不行。** StackEdit 一次只會匯入一個 Markdown 檔案，不會帶入存放在旁邊的圖片。"
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
-      "h": "6928161beaeb",
-      "t": "Mermaid 圖表可能會以程式碼形式顯示，我們其中一個檔案的四個圖表都是如此。分享頁面前請先檢查閱讀檢視畫面。如果您會把圖片放在文章旁邊，Typora 會更適合您。"
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -188,21 +180,13 @@
       "h": "7c4f331bdc81",
       "t": "**可以，但分享數學內容頁面前，請先檢查結果。** StackEdit 的數學擴充功能會將 LaTeX 指令轉換成文字旁的公式。"
     },
-    "rev:stackedit:story:math-in-stackedit.b[1].t[0]": {
-      "h": "e44fb01c4e81",
-      "t": "有一個檔案裡，公式的位置出現了錯誤訊息。另有使用者回報，在一個方程式中定義的快捷鍵無法用於下一個方程式。"
-    },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
       "t": "StackEdit 能和 Google 雲端硬碟或 Dropbox 同步嗎？"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "fee31b75371c",
-      "t": "**StackEdit 列出兩者，但依賴同步前請先檢查第一份副本。** 它的歡迎頁面說，每份文件都要選擇「Save on」。"
-    },
-    "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "92f41cce9358",
-      "t": "選單列出 Google Drive、Dropbox、GitHub 和 GitLab。有些使用者回報 Google 封鎖了 Drive 存取權，因此請先從目的地開啟一則簡短筆記，再移動更多工作內容。"
+      "h": "3d5c57b7c227",
+      "t": "**StackEdit 列出兩者，但依賴同步前請先檢查第一份副本。**開啟 Synchronize 查看可新增哪些帳戶。我們未連接任何帳戶，也未測試傳輸。"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
@@ -455,6 +439,62 @@
     "hl:stackedit[4].source": {
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
+    },
+    "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
+      "h": "2f527b69d946",
+      "t": "**存放在 Markdown 檔案旁邊的圖片不會一起帶過去**，因此分享前請檢查含圖片的頁面。"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
+      "h": "6928161beaeb",
+      "t": "Mermaid 圖表可能會以程式碼形式顯示，我們其中一個檔案的四個圖表都是如此。分享頁面前請先檢查閱讀檢視畫面。如果您會把圖片放在文章旁邊，Typora 會更適合您。"
+    },
+    "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
+      "h": "580754cc258e",
+      "t": "一個公式可能被錯誤訊息取代。一位使用者還回報，在一個方程式中定義的快捷方式，在下一個方程式中無法運作。"
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
+      "h": "92f41cce9358",
+      "t": "選單列出 Google Drive、Dropbox、GitHub 和 GitLab。有些使用者回報 Google 封鎖了 Drive 存取權，因此請先從目的地開啟一則簡短筆記，再移動更多工作內容。"
+    },
+    "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
+      "h": "b5ec70e6da8d",
+      "t": "StackEdit 畫面，左側是我們虛構的屋頂花園筆記（Markdown 格式），右側是排版後的頁面，兩邊顯示相同的標題、項目清單和種植表格"
+    },
+    "rev:stackedit:story:preview-while-you-write.credit[0]": {
+      "h": "c02af16aea52",
+      "t": "StackEdit 託管網頁編輯器，在 Linux 上測試，未登入狀態，日期為 2026 年 12 月 27 日。內容是我們虛構的屋頂花園筆記，未連結任何帳戶。"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[1].img[0].alt": {
+      "h": "feca3792df29",
+      "t": "StackEdit 顯示我們虛構的幼苗照護筆記，預覽中將簡單的 Mermaid 圖表渲染成分支圖，旁邊是對應的 Markdown 原始碼"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
+      "h": "15de4518bac5",
+      "t": "在託管編輯器中輸入的一個簡單範例裡，Mermaid 小圖表會在原始碼旁渲染成分支圖。但這不代表先前匯入的檔案中每一種圖表都能獲得支援。"
+    },
+    "rev:stackedit:story:preview-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "StackEdit 託管網頁編輯器，在 Linux 上測試，未登入狀態，日期為 2026 年 12 月 27 日。內容是我們虛構的筆記，未連結任何帳戶。"
+    },
+    "rev:stackedit:story:math-in-stackedit.b[1].img[0].alt": {
+      "h": "2b7bf7d37af9",
+      "t": "StackEdit 顯示我們虛構的花園測量資料，預覽中將行內公式和獨立行 LaTeX 公式渲染在對應的 Markdown 原始碼旁"
+    },
+    "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
+      "h": "8987f8bf028d",
+      "t": "我們的簡單花園測量資料在原始碼旁渲染成行內公式和獨立行公式。"
+    },
+    "rev:stackedit:story:math-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "StackEdit 託管網頁編輯器，在 Linux 上測試，未登入狀態，日期為 2026 年 12 月 27 日。內容是我們虛構的筆記，未連結任何帳戶。"
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[1].img[0].alt": {
+      "h": "20a6a0ef434c",
+      "t": "StackEdit 的 Synchronize 面板旁是我們虛構的屋頂花園筆記，提供新增 Dropbox、GitHub、GitLab 或 Google Drive 帳戶的選項，目前尚未新增任何帳戶"
+    },
+    "rev:stackedit:story:sync-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "StackEdit 託管網頁編輯器，在 Linux 上測試，未登入狀態，日期為 2026 年 12 月 27 日。內容是我們虛構的筆記，未連結任何帳戶。"
     }
   }
 }

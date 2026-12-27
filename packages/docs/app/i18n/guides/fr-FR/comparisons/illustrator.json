@@ -301,12 +301,12 @@
       "t": "**Gardez plusieurs variantes de logo dans un même fichier** pendant que vous affinez les formes et les couleurs. Nous avons utilisé Inkscape sur Linux et ne l’avons pas essayé sur Mac ni Windows."
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
-      "h": "4b9d1b189b52",
-      "t": "**Fusionnez des formes ou découpez-en une dans une autre.** Dans les deux cas, nous avons obtenu un seul tracé modifiable, et le déplacement d’un point a remodelé la courbe des deux côtés."
+      "h": "dfd93ea5429c",
+      "t": "**Joignez des formes ou découpez-en une dans une autre.** Union et Difference laissent un seul chemin modifiable dont les courbes se remodelent des deux côtés lorsque vous déplacez un nœud."
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "1313a5ea8077",
-      "t": "**Exportez une seule page.** Les deux pages sont restées dans le fichier enregistré quand nous l’avons rouvert, et nous avons pu exporter la deuxième séparément."
+      "h": "2edf5a97deaf",
+      "t": "**Exportez une seule page.** Les SVG multipages conservent toutes les pages à la réouverture, et vous pouvez exporter une seule page à part."
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
       "h": "b3f7aefc7154",
@@ -321,8 +321,8 @@
       "t": "**Il n'y a pas de lien de partage pour les commentaires.** Nous n'avons trouvé aucune commande de partage ou de commentaire dans les menus, envoyez donc un PDF pour révision."
     },
     "alt:illustrator:app:inkscape.rev.bad[2]": {
-      "h": "e55d2f254420",
-      "t": "**Les styles de texte partagés nécessitent du CSS.** Nous avons attribué à deux titres la même classe CSS et modifié les deux tailles en même temps. Nous n'avons trouvé aucun style nommé dans le panneau de texte."
+      "h": "286a9459d1dd",
+      "t": "**Les styles de texte partagés demandent un peu de CSS.** Mettre à jour plusieurs titres ensemble signifie leur attribuer la même classe CSS, car nous n’avons trouvé aucun style nommé dans le panneau de texte."
     },
     "alt:illustrator:app:inkscape.rev.qa[0].q": {
       "h": "f558f41c468c",
@@ -389,8 +389,8 @@
       "t": "Dessins 11 des 20 réussis"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "9cea9ccca7e0",
-      "t": "Certains **pinceaux et effets sont convertis en formes simples**. Huit SVG ont échoué et un résultat n’était pas clair."
+      "h": "cfa8bd614314",
+      "t": "Certains **pinceaux et effets se transforment en formes simples**. Vérifiez les SVG exportés : cherchez les carrés roses derrière le texte et les lignes fines qui traversent les cartes."
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -409,8 +409,8 @@
       "t": "Il faut d’abord une copie SVG. **Son PDF contient une image aplatie**, dont les contours peuvent devenir flous lorsqu’on l’agrandit."
     },
     "alt:illustrator:compat.table.row[2].c[0]": {
-      "h": "1159ea789b7e",
-      "t": "11 sur 12 ouverts dans Inkscape 1.2.2"
+      "h": "d3b4624f3b56",
+      "t": "11 fichiers sur 12 se sont ouverts"
     },
     "alt:illustrator:compat.table.row[2].c[1]": {
       "h": "54c1de4b0947",
@@ -421,8 +421,8 @@
       "t": "Le SVG a conservé notre modification dans Inkscape"
     },
     "alt:illustrator:compat.table.row[2].c[3]": {
-      "h": "bdea66b2a35f",
-      "t": "Les 11 fichiers avec une copie PDF se sont tous ouverts, mais un ancien fichier PostScript non. Dans un contrôle séparé avec Inkscape 1.4.3, **seule la carte avec le dessin PDF est apparue**. Nous n’avons pas vérifié le SVG modifié dans Illustrator."
+      "h": "12c2e3392a94",
+      "t": "**Nécessite une copie PDF dans le fichier .ai**, donc les anciens fichiers PostScript uniquement ne s’ouvriront pas. Nous n’avons pas vérifié un SVG modifié dans Illustrator."
     },
     "orig:illustrator:plans": {
       "h": "b7e6fa8904a8",
@@ -433,8 +433,8 @@
       "t": "Comparez toutes les alternatives gratuites à Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "5451df834ad6",
-      "t": "Illustrator et VectorCraft ont ouvert notre carte détaillée en environ 3.5 secondes, soit à peu près une seconde de moins que SVG-Edit. Sur un logo simple, la différence peut être moins visible.\n\n**L’enregistrement en SVG a été rapide dans les trois applications.** VectorCraft a terminé en premier, et même la plus lente a pris moins de 2.5 secondes."
+      "h": "d16caa7e82ba",
+      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, SVG-Edit accusant environ une seconde de retard. Sur un logo simple, vous remarquerez à peine l’écart.\n\n**L’enregistrement en SVG a semblé rapide dans les trois cas**, VectorCraft ayant une légère avance."
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -457,8 +457,8 @@
       "t": "Peut-on modifier une seule couleur après avoir vectorisé une photo ?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "6ed41a43bf00",
-      "t": "**Développer la vectorisation a permis de modifier les zones individuellement.** Nous avons changé une zone sur l’aile du papillon dans VectorCraft. La vectorisation à 16 couleurs a transformé l’orange en brun et a fait apparaître des taches dans les détails fins. Notre photo faisait 2,000 pixels de large, au-dessus des 1,500 recommandés par l’application."
+      "h": "04e8c01eabc7",
+      "t": "**Développer le tracé rend les zones individuelles modifiables**, même si les couleurs peuvent changer et les détails fins peuvent sembler mouchetés. Le nôtre a viré du orange au brun sur une photo de 2 000 pixels, au-dessus des 1 500 recommandés par l’application."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -613,20 +613,20 @@
       "t": "LightBurn Software Forum, 2023"
     },
     "cmp:illustrator:trial.summary": {
-      "h": "5451df834ad6",
-      "t": "Illustrator et VectorCraft ont ouvert notre carte détaillée en environ 3.5 secondes, soit à peu près une seconde plus vite que SVG-Edit. Sur un logo simple, la différence peut être moins visible.\n\n**L’enregistrement d’un SVG était rapide dans les trois applications.** VectorCraft a terminé en premier, et même la plus lente a pris moins de 2.5 secondes."
+      "h": "d16caa7e82ba",
+      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, SVG-Edit accusant environ une seconde de retard. Sur un logo simple, vous remarquerez à peine l’écart.\n\n**L’enregistrement en SVG a semblé rapide dans les trois cas**, VectorCraft ayant une légère avance."
     },
     "cmp:illustrator:trial.method": {
       "h": "a7c0448df2e2",
       "t": "Le 24 décembre 2026, nous avons chronométré VectorCraft 0.25.3 (édition Web) et SVG-Edit 7.5.0 sur un Mac mini équipé d’une puce M4, de 10 cœurs et de 16 Go, sous macOS 26.6.2 et Chrome 159. Les deux applications s’exécutaient dans Chrome depuis un petit serveur sur le même Mac, à tour de rôle. Le 25 décembre, nous avons chronométré Adobe Illustrator 31.0.1 sur un autre Mac mini du même modèle et doté de la même version de macOS. Chaque application a effectué chaque tâche cinq fois, et nous avons retenu le temps médian. Nous avons chronométré trois tâches distinctes sur une carte de 35 MB, chacune sur une nouvelle copie : l’ouvrir, rendre une île noire et enregistrer la carte au format SVG. Nous avons toujours cliqué sur les commandes visibles et n’avons pas chronométré le lancement des applications. La carte est une image générée d’îles, de 8,100 × 5,400, avec 19,529 zones irrégulières de 112 points chacune et quatre repères carrés dans les coins. Elle est bien plus détaillée qu’un logo ou une icône classique. Le temps d’ouverture commence au premier clic dans le menu et s’arrête une fois la carte ajustée à la fenêtre, une zone sélectionnée puis la sélection annulée. Nous avons ouvert la carte test, puis une autre carte. Seule la dernière ouverture de la carte test a été comptabilisée. Pour le changement de couleur, le chronomètre démarre quand on encadre l’île avec une sélection et s’arrête après avoir modifié son fond, annulé la sélection, sélectionné une zone modifiée puis annulé la sélection. Pour l’enregistrement, le chronomètre démarre au premier clic sur le menu d’enregistrement et s’arrête à la dernière modification du fichier dans les options. Les deux secondes d’attente pour vérifier que l’enregistrement est terminé, ainsi que la réouverture du fichier pour vérifier les modifications, ne sont pas comptées. La copie enregistrée reprend les couleurs d’origine. Nous avons aussi groupé une île sur la carte. Cela a pris moins d’une seconde dans les trois applications, donc cette tâche n’est pas comptabilisée. Dans SVG-Edit, l’ouverture comprend deux clics pour ajuster le dessin à la fenêtre. VectorCraft le fait automatiquement. Nous attribuons la note maximale à toute application dont le temps est à moins d’un dixième de seconde du plus rapide, en ne comptant que l’attente supplémentaire au-delà de cet écart. Illustrator a été testé sur un autre Mac du même modèle. Les trois applications continuaient d’utiliser le processeur entre les étapes après l’affichage du résultat. Nous avons arrêté le chronomètre de chaque étape dès que son résultat apparaissait. Sur un tour complet, cette activité en arrière-plan a utilisé environ 28 à 30 secondes de temps processeur dans Illustrator, 23 à 25 dans VectorCraft et 10 à 11 dans SVG-Edit. Nous accordons une marge d’un dixième de seconde à chaque tâche. En comptant chaque clic séparément, les trois applications obtiendraient un A. VectorCraft a ouvert la carte en environ 2.1 secondes sur deux tours et 3.5 secondes sur les trois autres. Nous ne savons pas pourquoi. Nous n’avons pas pu prouver que chaque étape avait fini de s’afficher. Avec 57 millisecondes supplémentaires pour ces étapes dans seulement certaines applications, Illustrator ou SVG-Edit pourraient obtenir un A, et aucune des deux ne descendrait en dessous d’un B."
     },
     "cmp:illustrator:add[0].summary": {
-      "h": "dc7fda45f51a",
-      "t": "Sous Linux, **changer la couleur d’une carte détaillée a pris environ 24 secondes dans Inkscape et cinq dans VectorCraft**. Cette attente s’accumule quand vous essayez plusieurs palettes de couleurs.\n\nCette comparaison détermine uniquement la note d’Inkscape. VectorCraft conserve sa note sur Mac, et le navigateur a bloqué la fenêtre Save As de SVG-Edit sous Linux."
+      "h": "a39b306fa628",
+      "t": "**Recolorer une carte dense a semblé environ cinq fois plus lent dans Inkscape que dans VectorCraft sous Linux.** Ce délai s’additionne lorsque vous essayez plusieurs palettes de couleurs."
     },
     "cmp:illustrator:add[0].method": {
-      "h": "b35af04730bb",
-      "t": "Le 26 décembre 2026, nous avons chronométré Inkscape 1.4.3 et VectorCraft 0.25.3 dans son édition Web sur la même machine Linux avec une NVIDIA L4. VectorCraft s’exécutait dans Chrome for Testing 159.0.8154.112. Nous avons alterné l’ordre de passage des applications sur trois tours et retenu le temps médian pour chaque tâche. Chaque application a ouvert une nouvelle copie de la carte de 35 MB, l’a enregistrée au format SVG avec ses couleurs d’origine, puis a changé en noir les 4,562 zones rouges de l’île (23.8 secondes dans Inkscape et 4.7 dans VectorCraft). SVG-Edit a ouvert la carte sous Linux, mais le navigateur a bloqué sa fenêtre Save As. Nous avons conservé séparément les notes obtenues par les trois applications sur Mac."
+      "h": "9c1296880bd1",
+      "t": "Le 26 décembre 2026, nous avons chronométré Inkscape 1.4.3 et VectorCraft 0.25.3 dans son édition web sur la même machine Linux équipée d’une NVIDIA L4. VectorCraft tournait dans Chrome for Testing 159.0.8154.112. Nous avons alterné l’ordre de passage des applications sur trois manches et retenu le temps médian pour chaque tâche. Chaque application a ouvert une copie neuve de la carte de 35 MB, l’a enregistrée en SVG dans ses couleurs d’origine, puis a changé les 4 562 zones rouges de l’île en noir (23,8 secondes dans Inkscape et 4,7 dans VectorCraft). Ce test sous Linux ne fixe que la note d’Inkscape. VectorCraft conserve sa note sur Mac, et SVG-Edit a ouvert la carte sous Linux, mais le navigateur a bloqué sa fenêtre Save As. Nous avons gardé les trois notes sur Mac séparées de ces temps."
     },
     "cmp:illustrator:qa[0][0]": {
       "h": "c1c7515765dc",

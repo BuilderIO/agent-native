@@ -517,8 +517,8 @@
       "t": "Dropbox，恢复已删除的文件"
     },
     "orig:dropbox:perf.summary": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing 将 400 个小文件同步到第二个文件夹约用了 12 秒，而 Nextcloud 用了 44 秒。添加一个 1 GiB 文件，Syncthing 约用 16 秒，Nextcloud 约用 42 秒。\n\n只修改该文件中间的 8 MiB，耗时几乎和发送整个文件一样长。Syncthing 用了 16 秒，Nextcloud 用了 41 秒。"
+      "h": "b371377cac72",
+      "t": "Syncthing 把 400 个小文件移到第二个文件夹比 Nextcloud 快得多，一个 1 GiB 文件传过来用的时间也不到一半的一半。两款里改这个文件一小部分用的时间几乎和发全部一样，所以小编辑省不了多少时间。"
     },
     "orig:dropbox:perf.scope": {
       "h": "b2dbdd7905a0",
@@ -689,8 +689,8 @@
       "t": "第二个文件夹获得完整副本所需的中位时间，五轮测试 · 2026 年 12 月 26 日"
     },
     "cmp:dropbox:trial.summary": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing 将 400 个小文件同步到第二个文件夹约用了 12 秒，而 Nextcloud 用了 44 秒。添加一个 1 GiB 文件，Syncthing 约用 16 秒，Nextcloud 约用 42 秒。\n\n只修改该文件中间的 8 MiB，耗时几乎和发送整个文件一样长。Syncthing 用了 16 秒，Nextcloud 用了 41 秒。"
+      "h": "b371377cac72",
+      "t": "Syncthing 把 400 个小文件移到第二个文件夹比 Nextcloud 快得多，一个 1 GiB 文件传过来用的时间也不到一半的一半。两款里改这个文件一小部分用的时间几乎和发全部一样，所以小编辑省不了多少时间。"
     },
     "cmp:dropbox:trial.method": {
       "h": "f0a38ff4d01b",

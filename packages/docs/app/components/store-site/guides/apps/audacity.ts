@@ -75,7 +75,7 @@ export const audacity: AppGuide = {
           app: "WAV edits back to Audition",
           cells: [
             { status: "verified", text: "20 of 20 passed" },
-            "The edits were intact when Audition opened all 20 short mono WAV files. Audacity added very faint noise outside the edited second, too small to see in Audition’s normal view.",
+            "Short mono WAV edits came back intact in Audition, though Audacity can add very faint noise outside the edited part, too small to see in Audition’s normal view.",
           ],
         },
         {
@@ -87,7 +87,7 @@ export const audacity: AppGuide = {
         },
       ],
       caption:
-        "The 20 files were five-second mono recordings, edited on Linux. We checked how they looked in Audition, not how they sound.",
+        "Tested on short mono WAV files. We checked how the waveforms looked in Audition, not how they sound.",
     },
     body: "**Drop exported Audition tracks at the start of a new Audacity project** to line them up.",
     evidence: {
@@ -227,7 +227,7 @@ export const audacity: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can select a sound by its pitch as well as its time**, so one stray beep doesn’t have to cost you the whole moment. We made that selection in both Audacity and Audition.",
+            "**You can select a sound by its pitch as well as its time**, so one stray beep doesn’t have to cost you the whole moment. Both Audacity and Audition let you box a tone this way.",
           ],
         },
         {
@@ -276,7 +276,7 @@ export const audacity: AppGuide = {
     "noise-reduction":
       "Both learn the noise from a quiet moment, then take it out of the rest.",
     "spectral-selection":
-      "We selected a beep by time and frequency in both apps. We didn’t try removing it.",
+      "Both apps let you select a beep by time and frequency; we haven’t tried removing it.",
     multitrack:
       "Audacity 4 has no mixer window. Each track has its own volume and effects.",
     recording:

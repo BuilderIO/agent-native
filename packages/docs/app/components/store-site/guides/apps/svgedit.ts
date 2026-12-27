@@ -170,7 +170,7 @@ export const svgedit: AppGuide = {
         },
         {
           text: [
-            "In our return test, 13 of 20 Illustrator SVGs looked right after editing and reopening in Illustrator, though two came back with text split into extra pieces. Most failures involved colors or shading.",
+            "13 of 20 Illustrator SVGs came back looking right after editing, though two split text into extra pieces and most problems involved colors or shading.",
           ],
         },
         {

@@ -477,8 +477,8 @@
       "t": "适合在 Windows 上编辑 MySQL 表格，移到下一行时会保存更改"
     },
     "orig:tableplus:perf.summary": {
-      "h": "5cda56d6802d",
-      "t": "**TablePlus 让浏览大型 MySQL 查询结果快得多。**不到一秒就显示了各行，而 DBeaver 花了约 21 秒。\n\n处理大型 CSV 导出时，优势转向了 DBeaver，它比 TablePlus 快了约 22 秒。"
+      "h": "87a6251bfbe8",
+      "t": "**TablePlus 浏览大量 MySQL 结果快得多。** 数据行不到一秒就出现了，DBeaver 花的时间要长得多。\n\n大 CSV 导出方面优势转到 DBeaver，它完成得更快。"
     },
     "orig:tableplus:perf.scope": {
       "h": "088c1656440c",
@@ -845,16 +845,16 @@
       "t": "Hacker News, 2025"
     },
     "cmp:tableplus:trial.summary": {
-      "h": "5cda56d6802d",
-      "t": "**TablePlus 大幅加快了浏览大型 MySQL 查询结果的速度。** 不到一秒就显示了行，而 DBeaver 花了大约 21 秒。\n\n导出大型 CSV 文件时，优势则转到了 DBeaver，它快了大约 22 秒。"
+      "h": "87a6251bfbe8",
+      "t": "**TablePlus 浏览大量 MySQL 结果快得多。** 数据行不到一秒就出现了，DBeaver 花的时间要长得多。\n\n大 CSV 导出方面优势转到 DBeaver，它完成得更快。"
     },
     "cmp:tableplus:trial.method": {
       "h": "2497bb486b07",
       "t": "2026 年 12 月 24 日 · 我们在同一个 MySQL 8.4.9 数据库上计时了四项工作：运行联接、加载 50,000 行、把 2,000,000 行导出为 CSV、列出 5,000 张表。我们没有计时启动应用、输入查询、编辑数据或其他数据库。TablePlus 27.6.0 免费版和 DBeaver 26.3.1 运行在一台 MacBook Pro 上，M2 Pro、16 GB、macOS 26.5.2。三轮，轮流先行。每次计时从我们的点击或按键开始，到结果出现在屏幕上为止，导出则到文件完成为止。TablePlus 用的是允许两个标签页的免费版。测试前我们关了它的自动更新。TablePlus 没有行数限制，DBeaver 设为最多加载 50,000 行。列出 5,000 张表那项工作开始前，两个应用都已连上数据库。选择导出选项和输入文件名不计入时间。这样每份导出少了 TablePlus 约 9 秒、DBeaver 约 14 秒，包括我们自己的检查。导出在文件完成时结束，而不是应用显示提示时。两个文件大小相差约 2%，因为 DBeaver 给日期和列名加引号。两者都有正确的 2,000,000 行。第 2 和第 3 轮中，检查图片里的一个遮盖挡住了 DBeaver 结果的一小部分，第一位读者在两张图上无法决定。按我们的规则，第二位读者接受了它们。实际中，一项 TablePlus 工作的结尾附近图片间隔太远。我们为那项工作重复了练习，不是计入的轮次。我们一步中只检查了一次。"
     },
     "cmp:tableplus:trial.gn[DBeaver]": {
-      "h": "aee596e9ecf0",
-      "t": "DBeaver 的速度评分来自我们与 DataGrip 的 PostgreSQL 测试。TablePlus 旁的时间来自 MySQL。"
+      "h": "154d9fde0a87",
+      "t": "DBeaver 的速度等级来自 PostgreSQL，不是这些 MySQL 的计时。"
     },
     "cmp:tableplus:qa[0][0]": {
       "h": "6f39956c5b15",
@@ -953,8 +953,8 @@
       "t": "DBeaver 中以树状结构显示并标注成本的查询计划。"
     },
     "cmp:tableplus:speed[DbGate]": {
-      "h": "32da4ce4c3ab",
-      "t": "DbGate 的速度评级来自我们与 DataGrip 的测试。TablePlus 没有参与该测试。"
+      "h": "7a35ec20d099",
+      "t": "DbGate 的速度字母等级来自它和 DataGrip 的测试，不是 TablePlus。"
     }
   }
 }

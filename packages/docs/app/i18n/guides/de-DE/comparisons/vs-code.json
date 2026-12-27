@@ -573,8 +573,8 @@
       "t": "für eine Desktop-App, die auf demselben Open Core basiert"
     },
     "orig:vs-code:perf.summary": {
-      "h": "32cbd392755e",
-      "t": "**VS Code schloss „Replace All“ bei großen Dateien als Erstes ab.** Zed war beim Sortieren von mehr als einer Million Zeilen mehrere Sekunden schneller und lag auch bei gleichzeitigen Änderungen vorn. VS Code (OSS) in Agent-Native brauchte bei allen drei Aufgaben am längsten."
+      "h": "9a4eb835f530",
+      "t": "**Bei großen Dateien war VS Code am schnellsten, Text überall zu ersetzen. Zed war am schnellsten beim Sortieren und beim gleichzeitigen Bearbeiten vieler Stellen.** VS Code (OSS) in Agent-Native war bei allen drei Aufgaben am langsamsten."
     },
     "orig:vs-code:perf.scope": {
       "h": "fce4f140907e",
@@ -925,8 +925,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:vs-code:trial.summary": {
-      "h": "32cbd392755e",
-      "t": "**VS Code war bei großen Dateien zuerst mit „Alle ersetzen“ fertig.** Zed sparte beim Sortieren von mehr als einer Million Zeilen mehrere Sekunden und lag auch bei gleichzeitigen Bearbeitungen vorn. VS Code (OSS) in Agent-Native brauchte bei allen drei Tests am längsten."
+      "h": "9a4eb835f530",
+      "t": "**Bei großen Dateien war VS Code am schnellsten, Text überall zu ersetzen. Zed war am schnellsten beim Sortieren und beim gleichzeitigen Bearbeiten vieler Stellen.** VS Code (OSS) in Agent-Native war bei allen drei Aufgaben am langsamsten."
     },
     "cmp:vs-code:trial.method": {
       "h": "d2f2bfdb1b07",

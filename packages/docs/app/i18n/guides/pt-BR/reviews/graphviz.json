@@ -145,8 +145,8 @@
       "t": "O OmniGraffle é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
     },
     "rev:graphviz:method[2][0]": {
-      "h": "1d1afd6c1a81",
-      "t": "Executamos localmente o editor web do Graphviz Online (ecaf161a) no Chrome 159 em um Mac. O código envia o texto digitado para o analisador DOT. Inserimos o texto completo de dois arquivos .graffle públicos. Ambos apresentaram um erro de sintaxe na primeira linha. Um diagrama DOT funcionou antes e depois de cada tentativa."
+      "h": "ca04be4e0439",
+      "t": "Executamos o editor web do Graphviz Online (ecaf161a) localmente no Chrome 159 em um Mac. Seu código envia o texto que você digita para o analisador DOT. Digitamos o texto completo de dois arquivos .graffle públicos. Os dois deram um erro de sintaxe na primeira linha. Um diagrama DOT funcionou antes e depois de cada tentativa. Nessa mesma cópia offline do navegador, recarregar enquanto um erro de sintaxe aparecia apagou edições não salvas sem aviso; não testamos outros navegadores nem a edição Mac do Agent-Native."
     },
     "rev:graphviz:method[3][0]": {
       "h": "338752ee6ef5",
@@ -169,8 +169,8 @@
       "t": "O que você precisa levar"
     },
     "rev:graphviz:compat.table.takeaway": {
-      "h": "e8cc01e65eec",
-      "t": "O Graphviz Online não conseguiu abrir nenhum dos dois desenhos do OmniGraffle que experimentamos. Ambos deram erro de sintaxe porque o editor espera texto DOT."
+      "h": "01c3e8a4c980",
+      "t": "O Graphviz Online espera texto DOT, então não consegue abrir arquivos OmniGraffle (.graffle) direto."
     },
     "rev:graphviz:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -193,8 +193,8 @@
       "t": "Nosso arquivo não abriu"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "2941ab939d3a",
-      "t": "O OmniGraffle lista suporte a apenas parte da linguagem DOT. Tentamos um arquivo sem uma conta Omni e não conseguimos descobrir por que ele não abriu."
+      "h": "50c83a8dbaa0",
+      "t": "O OmniGraffle lista suporte a só parte da linguagem DOT. Nosso arquivo DOT não abriu lá, então teste uma amostra pequena antes de mover um mapa inteiro."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -317,8 +317,8 @@
       "t": "Adicione o diagrama aos favoritos ou salve o texto DOT, pois a página inicial abre com um exemplo. **Corrija qualquer erro antes de recarregar.**"
     },
     "rev:graphviz:story:share.b[5].t[0]": {
-      "h": "28e701373e0b",
-      "t": "Em uma cópia que executamos offline no Chrome 159, recarregar apagou as alterações feitas enquanto um erro era exibido, sem aviso. Não testamos isso em outros navegadores nem na edição do Agent-Native para Mac."
+      "h": "d27af8e990b5",
+      "t": "Recarregar enquanto um erro de sintaxe aparece pode apagar suas edições mais recentes sem aviso."
     },
     "rev:graphviz:story:share.credit[0]": {
       "h": "949b2bad4e06",

@@ -613,12 +613,12 @@
       "t": "يتعذّر الاختبار حاليًا"
     },
     "gr:alternatives/manus:OpenClaw:Compatibility.s": {
-      "h": "47af779912ed",
-      "t": "لا يستورد OpenClaw الجلسات السابقة إلا من إعداد OpenClaw آخر عبر البوابة قيد التشغيل، لذا لم نتمكن من اختبار نقل محادثات الوصفات إليه في هذه الجولة."
+      "h": "eb69c6b95a4d",
+      "t": "قرأ OpenClaw 2026.12.21 الأسماء والأوصاف والتعليمات في 10 من 10 ملفات مهارات محلية في كل من ثلاث عمليات تشغيل. كتبنا الملفات بأنفسنا، لذلك لا توجد درجة. لم نشغّل المهارات ولم ننقل المحادثات من Manus."
     },
     "gr:alternatives/manus:OpenClaw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
+      "h": "f83d298e6751",
+      "t": "لم يتم التقييم"
     },
     "gr:alternatives/manus:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",
@@ -629,12 +629,12 @@
       "t": "يتعذّر الاختبار حاليًا"
     },
     "gr:alternatives/manus:Hermes Agent:Compatibility.s": {
-      "h": "1af6adff0803",
-      "t": "لا يستورد Hermes Agent الجلسات السابقة إلا من Claude Code أو Codex، لذا لم نتمكن من اختبار نقل محادثات الوصفات إليه."
+      "h": "b822b288833b",
+      "t": "قرأ Hermes Agent 0.23.5 الأسماء والأوصاف والتعليمات في 10 من 10 ملفات مهارات محلية في كل من ثلاث عمليات تشغيل. كتبنا الملفات بأنفسنا، لذلك لا توجد درجة. لم نشغّل المهارات ولم ننقل المحادثات من Manus."
     },
     "gr:alternatives/manus:Hermes Agent:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
+      "h": "f83d298e6751",
+      "t": "لم يتم التقييم"
     },
     "gr:alternatives/manus:Hermes Agent:Performance.s": {
       "h": "b99d0ea80cb5",

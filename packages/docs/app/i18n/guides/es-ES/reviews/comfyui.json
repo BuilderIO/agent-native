@@ -96,17 +96,9 @@
       "h": "681f53b233c3",
       "t": "El paso de redimensionado de ComfyUI junto a la foto más pequeña de la mariposa"
     },
-    "rev:comfyui:slides[0].alt": {
-      "h": "681f53b233c3",
-      "t": "El paso de redimensionado de ComfyUI junto a la foto más pequeña de la mariposa"
-    },
-    "rev:comfyui:slides[0].caption": {
-      "h": "d72a97fc6381",
-      "t": "No se ha usado ningún modelo de IA."
-    },
     "rev:comfyui:perf": {
-      "h": "76e28c65c12a",
-      "t": "**Reserva al menos un minuto por imagen en cualquiera de las dos apps, en un Mac como el nuestro.** InvokeAI creó la primera imagen unos 13 segundos antes que ComfyUI, pero editar una imagen existente llevó más o menos lo mismo en ambas.\n\nMedimos el tiempo de generación y edición de imágenes, no la rapidez de respuesta de los controles. La comparación excluye Midjourney y la copia modificada de ComfyUI que instala Get."
+      "h": "b6f219792521",
+      "t": "**Calcula al menos un minuto por imagen en cualquiera de las dos apps en un Mac de 16 GB.** InvokeAI es ligeramente más rápida en la primera imagen tras iniciar la app, mientras que editar una imagen existente lleva aproximadamente el mismo tiempo en ambas."
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
@@ -205,8 +197,8 @@
       "t": "¿Puedes volver a abrir un flujo de trabajo antiguo?"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "f25d1d2aee04",
-      "t": "**Sí, al arrastrar un PNG de ComfyUI al lienzo se restaura su flujo de trabajo**, siempre que los metadatos sigan en el archivo. Un usuario contó que cargó un diseño completo con solo arrastrar al editor una captura de pantalla de la documentación."
+      "h": "58f98eee4cde",
+      "t": "**Sí, al arrastrar un PNG de ComfyUI al lienzo se restaura su flujo de trabajo**, siempre que los metadatos sigan en el archivo. Un usuario contó que cargó un diseño completo con solo arrastrar al editor una captura de pantalla de la documentación. Soltamos un PNG guardado sobre un lienzo en blanco y volvieron a aparecer los seis cuadros con sus ajustes, con los cuadros de resultado vacíos hasta ejecutar Run."
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "e421f94f429c",
@@ -376,17 +368,13 @@
       "h": "9cf53fde9ae0",
       "t": "Este pequeño ejemplo solo cambia el tamaño de una foto, así que no necesita un modelo de IA. Para crear una imagen a partir de palabras hacen falta más nodos y un archivo de modelo de varios gigabytes."
     },
-    "rev:comfyui:story:recipe-in-picture.b[1].t[0]": {
+    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
       "h": "b8f4283aff36",
       "t": "Guarda la foto original, los modelos y los complementos junto al PNG, ya que el flujo de trabajo solo indica a ComfyUI qué archivos debe usar. Elimina los metadatos de las copias que compartas si quieres mantener privados tus textos y ajustes."
     },
-    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
-      "h": "d380f4f30f7d",
-      "t": "No hemos probado por nuestra cuenta a volver a abrir un PNG de flujo de trabajo. También puedes exportar un flujo de trabajo como JSON para compartirlo o llevar un registro de los cambios."
-    },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "0a1b1ee01fe1",
-      "t": "Revisa los resultados antes de publicarlos, porque un recorte cuadrado que funcione para unos zapatos podría cortar las asas de un bolso. En nuestra prueba de tiempo, generar cuatro imágenes seguidas en un Mac de 16 GB tardó más de seis minutos y medio, así que ten en cuenta la velocidad de tu equipo."
+      "h": "34fd907e8ed9",
+      "t": "Comprueba los resultados antes de publicarlos, porque un recorte cuadrado que funciona para unos zapatos puede cortar las asas de un bolso. En un Mac de 16 GB, generar cuatro imágenes seguidas puede llevar más de seis minutos, así que planifica según la velocidad de tu hardware."
     },
     "rev:comfyui:story:one-area.b[1].t[0]": {
       "h": "77485442d6f3",
@@ -527,6 +515,14 @@
     "hl:comfyui[4].source": {
       "h": "7067f92c033f",
       "t": "Level1Techs, 2025"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[1].img[0].alt": {
+      "h": "048c287a5fac",
+      "t": "ComfyUI después de soltar el PNG guardado de la mariposa: seis cuadros restaurados con sus ajustes y los cuadros de resultado vacíos hasta ejecutar Run"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
+      "h": "99d424e17670",
+      "t": "También puedes exportar un flujo de trabajo como JSON para compartirlo o llevar un registro de los cambios."
     }
   }
 }

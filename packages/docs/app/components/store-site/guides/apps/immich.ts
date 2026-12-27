@@ -1,3 +1,4 @@
+import { clipSlide, immichLandscapes } from "../clips";
 import { googlePhotosPerformance } from "../google-photos-performance";
 import type { AppGuide } from "../types";
 
@@ -30,6 +31,12 @@ export const immich: AppGuide = {
       "**Editing is limited to cropping, rotating and flipping in the web editor.** Google Photos also adjusts light and color.",
     ],
   },
+  window: {
+    src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
+    width: 2880,
+    height: 1800,
+    alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
+  },
   slides: [
     {
       src: "/store-preview/apps/immich.webp?v=fa76fa589052",
@@ -49,9 +56,10 @@ export const immich: AppGuide = {
       height: 1800,
       alt: "A lighthouse on a wooded headland open in Immich’s photo viewer",
     },
+    clipSlide(immichLandscapes),
   ],
   headline: "What do you need to run Immich?",
-  body: "**The timeline and albums look familiar, but you run the server yourself.** The Agent-Native version keeps things simpler by limiting you to copies on one Linux computer.",
+  body: "**The timeline and albums look familiar, but you run the server yourself.** In the clip, the first photo in our Landscapes test album opens full-screen and steps to the next two photos before closing back to the grid. The Agent-Native version keeps things simpler by limiting you to copies on one Linux computer.",
   result:
     "Immich lets you store originals on your own drives. Google gives you 15 GB free, shared with Gmail and Drive.",
   snag: "With Immich, you look after the server, the updates and a second copy of everything.",

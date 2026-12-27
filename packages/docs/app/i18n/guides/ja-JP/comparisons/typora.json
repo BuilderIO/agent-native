@@ -57,8 +57,8 @@
       "t": "**表を編集する前に列数を確認しましょう。** 見出しよりセルの多い行では、セルを編集して保存するとテキストが消えました。一方、その下の段落を編集しても余分なテキストは残りました。"
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "364c366b0375",
-      "t": "**すべて置換では一部を見逃すことがあります。** 一致5,149件のドキュメントでは、Typora の［すべて置換］は2回目まで118件を変えずに残しました。Zettlr は一度にすべてを変えました。"
+      "h": "59f0584b7e06",
+      "t": "**Replace Allで一部の一致を見落とすことがあります。** TyporaのReplace Allでは2回実行するまで118件が変更されませんでした。Zettlrは1回で全件変更しました。"
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
@@ -149,8 +149,8 @@
       "t": "**Wordファイルの作成には追加設定が必要です。** MarkTextにはPandocという無料ツールを別途インストールし、設定でメニューを有効にする必要があります。"
     },
     "alt:typora:app:marktext.rev.bad[3]": {
-      "h": "777859f20a15",
-      "t": "**Mac が最初に MarkText を遮断することがあります。** Mac のコマンドラインチェックが MarkText ダウンロードを拒否したため、Linux で MarkText をテストしました。"
+      "h": "ba8bf97b8b00",
+      "t": "**Macでは最初にMarkTextをブロックすることがあります。** Mac版ダウンロードは未署名であるため、macOSが許可するまで開くことを拒否することがあります。"
     },
     "alt:typora:app:marktext.rev.q[0].text": {
       "h": "857efd17d06e",
@@ -201,8 +201,8 @@
       "t": "MarkText のガイド"
     },
     "alt:typora:app:zettlr.intro": {
-      "h": "eae52b75405a",
-      "t": "Zettlrは、**資料、脚注、締め切りを扱いながら執筆する**ための無料Markdownエディターです。"
+      "h": "acc3d761485a",
+      "t": "Zettlr は、**資料、脚注、締切を管理しながら執筆する**ための無料の Markdown エディタです。すべてのファイルを横断検索すると各チャプター内のすべての一致箇所が一覧表示され、結果を選ぶとそのチャプターが一致箇所の位置で開きます。"
     },
     "alt:typora:app:zettlr.slides[0].alt": {
       "h": "e180f52445a1",
@@ -353,8 +353,8 @@
       "t": "余分なセルが危険"
     },
     "alt:typora:compat.table.row[0].c[2]": {
-      "h": "37ac381aebae",
-      "t": "「File」から「Open Folder」を選びます。Typoraのテーマは引き継がれません。Linuxでは、整形表示で表の余分なセルが隠れ、**保存すると消えてしまいました。ソース表示ではそのまま残りました**。"
+      "h": "719030191f14",
+      "t": "File、次にOpen Folderをお選びください。Typoraのテーマは引き継がれません。書式付きビューでは余分な表セルが隠れ、**保存時に消去されました。ソースビューではそのまま保持されました**。"
     },
     "alt:typora:compat.table.row[1].c[0]": {
       "h": "73891669dc3d",
@@ -397,8 +397,8 @@
       "t": "オープンソースであることにこだわらない場合に、リンク付きノート用として"
     },
     "orig:typora:perf.summary": {
-      "h": "cec9c8690a37",
-      "t": "**Mac では、ほぼ書籍1冊分の切り取りと PDF 保存では Zettlr が速く、ウェブページ保存では Typora が速かったです。** 切り取りは Typora で約1.86秒、Zettlr で0.24秒かかりました。PDF は Typora で約6.2秒、Zettlr で3.7秒、ウェブページ（HTML）は Typora で約1.9秒、Zettlr で2.8秒でした。どちらのアプリも両形式の書き出しで書籍のすべての文字を保持しました。"
+      "h": "7d098ddfad5e",
+      "t": "Macでは、**ほぼ書籍1冊分の切り取りとPDFとして保存する処理はZettlrが速く、Webページとして保存する処理はTyporaが速くなりました。** 切り取りはTyporaで約1.86秒、Zettlrで0.24秒でした。PDFはTyporaで約6.2秒、Zettlrで3.7秒、Webページ（HTML）はTyporaで約1.9秒、Zettlrで2.8秒でした。"
     },
     "orig:typora:perf.scope": {
       "h": "741bb8d2cbe8",
@@ -645,8 +645,8 @@
       "t": "未テスト"
     },
     "cmp:typora:trial.summary": {
-      "h": "cec9c8690a37",
-      "t": "**Mac では、ほぼ書籍1冊分の切り取りと PDF 保存では Zettlr が速く、ウェブページ保存では Typora が速かったです。** 切り取りは Typora で約1.86秒、Zettlr で0.24秒かかりました。PDF は Typora で約6.2秒、Zettlr で3.7秒、ウェブページ（HTML）は Typora で約1.9秒、Zettlr で2.8秒でした。どちらのアプリも両形式の書き出しで書籍のすべての文字を保持しました。"
+      "h": "7d098ddfad5e",
+      "t": "Macでは、**ほぼ書籍1冊分の切り取りとPDFとして保存する処理はZettlrが速く、Webページとして保存する処理はTyporaが速くなりました。** 切り取りはTyporaで約1.86秒、Zettlrで0.24秒でした。PDFはTyporaで約6.2秒、Zettlrで3.7秒、Webページ（HTML）はTyporaで約1.9秒、Zettlrで2.8秒でした。"
     },
     "cmp:typora:trial.method": {
       "h": "15c2a61813ae",
@@ -657,12 +657,12 @@
       "t": "Mac での Typora と Zettlr"
     },
     "cmp:typora:trial.gn[Typora]": {
-      "h": "db212d36fb42",
-      "t": "Mac で Typora と Zettlr を各 6 ラウンド計測しました。この Mac での時間は最大 5.1% のばらつきがありました。両アプリの時間が逆方向にその分変化した場合、Typora は C になる可能性があります。"
+      "h": "1af320193972",
+      "t": "僅差です。より安定した実行ではTyporaはCになる可能性があります。MacでZettlrと6ラウンドずつ計測しました。"
     },
     "cmp:typora:trial.gn[Zettlr]": {
-      "h": "8d41433fa5ed",
-      "t": "際どい結果です。この Mac での時間は最大 5.1% のばらつきがあり、その程度の変化で Zettlr は B になる可能性があります。Mac で Typora と各 6 ラウンド計測しました。"
+      "h": "a6d9ae4a36b7",
+      "t": "僅差です。より安定した実行ではZettlrはBになる可能性があります。MacでTyporaと6ラウンドずつ計測しました。"
     },
     "cmp:typora:speed[stackedit:StackEdit]": {
       "h": "1919390e6960",
@@ -671,6 +671,10 @@
     "cmp:typora:speed[marktext:MarkText]": {
       "h": "e614adea2cf2",
       "t": "LinuxでMarkTextとZettlrを比較し、それぞれ3ラウンド計測しました。Typoraはこのテストには含まれていませんでした。"
+    },
+    "alt:typora:app:zettlr.rev.clip.alt": {
+      "h": "82f38e67c792",
+      "t": "Zettlr が架空の Mountain Lakes ノートを「mountain」で検索している様子。結果にはすべてのチャプターにわたる一致箇所が一覧表示され、1 件を選ぶとそのチャプターが一致箇所で開きます。"
     }
   }
 }

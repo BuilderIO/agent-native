@@ -93,8 +93,8 @@
       "t": "Squoosh에서 가상의 harbor-photo.png 이미지를 연 화면입니다. Resize를 켜고 Width를 640에서 320으로 바꾸면 Height가 240으로 조정되고 출력 파일 크기가 3.83 kB에서 1.91 kB로 줄어듭니다. 그런 다음 Resize를 끄면 처음 상태로 돌아갑니다."
     },
     "rev:squoosh:perf": {
-      "h": "c6c99b37130e",
-      "t": "**용량이 큰 WebP는 MAZANOKE가 먼저 작업을 마쳤습니다.** PNG의 경우 Squoosh의 Browser PNG는 약 2초가 걸렸고, MAZANOKE는 1분 45초가 걸렸습니다.\n\nSquoosh는 모든 픽셀을 유지하지만 MAZANOKE는 색상을 줄여 파일 크기를 3분의 1로 저장합니다. 저희가 사용했을 때처럼 OxiPNG가 멈추면 Browser PNG를 사용해 보세요.\n\n느린 PNG 내보내기 때문에 MAZANOKE의 등급이 낮아졌습니다. TinyPNG 온라인 서비스의 작업 시간은 측정하지 않았습니다."
+      "h": "204652e09133",
+      "t": "**MAZANOKE는 WebP에서 더 빠르고, Squoosh의 Browser PNG는 큰 PNG에서 훨씬 더 빠릅니다.** Squoosh는 모든 픽셀을 유지하지만, MAZANOKE는 색상을 줄여 크기가 3분의 1인 파일을 저장합니다.\n\nOxiPNG가 큰 이미지에서 멈추면 Browser PNG를 시도하세요(저희는 멈췄습니다). 느린 PNG 내보내기가 MAZANOKE 등급을 끌어내렸고, TinyPNG는 자체 서버에서 실행되므로 시간을 재지 않았습니다."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -177,8 +177,8 @@
       "t": "로고의 투명도가 유지될까요?"
     },
     "rev:squoosh:story:transparent.b[0].t[0]": {
-      "h": "1e0c915610a8",
-      "t": "**투명한 배경을 유지하려면 OxiPNG 또는 WebP를 사용하세요.** JPEG는 투명도를 저장할 수 없습니다. Reduce palette를 켜면 부드러운 그림자나 그라데이션에 띠가 생길 수 있으니, 저장하기 전에 전체 크기로 가장자리를 확인하세요."
+      "h": "fc0a6fe8a757",
+      "t": "**투명한 배경을 유지하려면 OxiPNG 또는 WebP를 사용하세요.** JPEG는 투명도를 저장할 수 없고, Reduce palette를 켜면 부드러운 그림자나 그라데이션에 띠가 생길 수 있으니, 저장하기 전에 전체 크기로 가장자리를 확인하세요. 저희가 만든 투명한 로고는 OxiPNG로 저장하면 46.8 kB에서 21.3 kB로, 무손실 WebP로 저장하면 18.1 kB로 줄었고, 모든 픽셀의 투명도는 원본과 같았습니다."
     },
     "rev:squoosh:story:many-images.heading": {
       "h": "7d1b5f3479af",
@@ -440,13 +440,9 @@
       "h": "c19449e16f93",
       "t": "출력 파일 크기도 확인하세요. 화질을 100%로 높이거나 고화질 WebP를 사용하면 원본보다 파일이 커질 수 있다는 사용자가 있습니다. 넓은 사진은 먼저 크기를 조정하면 흐릿해지는 정도를 줄이면서 용량을 더 많이 줄이는 경우가 많습니다."
     },
-    "rev:squoosh:story:transparent.b[1].t[0]": {
+    "rev:squoosh:story:transparent.b[2].t[0]": {
       "h": "295464ae3dbe",
       "t": "매우 큰 사진에서는 OxiPNG가 멈출 수 있습니다. 테스트에서는 Browser PNG로 전환하자 약 2초 만에 완료되었습니다. 다만 모든 색상을 유지하기 때문에 파일이 훨씬 커집니다."
-    },
-    "rev:squoosh:story:transparent.b[2].t[0]": {
-      "h": "2f9cd12a12ce",
-      "t": "사이트에서 투명한 로고를 JPEG로 요구하는 경우, Agent-Native의 선택 기능인 Choose background 모드를 사용하면 내보내기 전에 로고를 정확한 16진수 색상 위에 합성할 수 있습니다. SVG를 가져왔다면 원본 SVG를 보관하세요. Squoosh는 편집 가능한 벡터 대신 픽셀 이미지를 저장합니다."
     },
     "rev:squoosh:story:formats-and-limits.heading": {
       "h": "240d49d460e9",
@@ -559,6 +555,46 @@
     "hl:squoosh[2].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:squoosh:story:transparent.credit[0]": {
+      "h": "081e68c08b65",
+      "t": "원본 사진: 2026년 12월 27일 Linux에서 실행한 기본 상태의 Squoosh 화면에 저희가 만든 투명한 로고를 넣은 사진입니다. 내보낸 OxiPNG와 WebP 파일을 디코딩해 보니 모든 픽셀의 투명도가 원본과 같았습니다. 아래 사진은 저희의 "
+    },
+    "rev:squoosh:story:transparent.credit[1]": {
+      "h": "01e466d1e5d4",
+      "t": "Choose background"
+    },
+    "rev:squoosh:story:transparent.credit[2]": {
+      "h": "c2fe88b8c93f",
+      "t": " 모드입니다. 이 파란색 배경은 모드의 미리보기 합성이지, Squoosh의 기본 투명도 내보내기는 아닙니다."
+    },
+    "rev:squoosh:story:transparent.b[3].t[0]": {
+      "h": "2f9cd12a12ce",
+      "t": "사이트에서 투명한 로고를 JPEG로 요구하는 경우, Agent-Native의 선택 기능인 Choose background 모드를 사용하면 내보내기 전에 로고를 정확한 16진수 색상 위에 합성할 수 있습니다. SVG를 가져왔다면 원본 SVG를 보관하세요. Squoosh는 편집 가능한 벡터 대신 픽셀 이미지를 저장합니다."
+    },
+    "rev:squoosh:story:transparent.b[4].img[0].alt": {
+      "h": "2b5004d340bf",
+      "t": "Squoosh에서 Choose background 모드를 사용해 만든 가상의 항구 로고입니다. 미리보기 오른쪽에는 JPEG로 저장하기 전에 파란색 배경(#88C8F9) 위에 로고가 표시됩니다."
+    },
+    "rev:squoosh:story:transparent.b[4].img[0].detail": {
+      "h": "79e8129e3bdf",
+      "t": "Choose background 모드 사용"
+    },
+    "rev:squoosh:story:transparent.b[1].img[0].alt": {
+      "h": "8dd06872ba56",
+      "t": "Squoosh에서 체크무늬 배경 위에 표시된 저희가 만든 투명 배경의 일몰 로고입니다. 오른쪽의 OxiPNG는 원본 46.8 kB가 아니라 21.3 kB이고, 투명도는 유지되었습니다"
+    },
+    "rev:squoosh:story:transparent.b[1].img[0].detail": {
+      "h": "b8e61e2d8af1",
+      "t": "OxiPNG, 원본 크기"
+    },
+    "rev:squoosh:story:transparent.b[1].img[1].alt": {
+      "h": "d7f8c0c63771",
+      "t": "Squoosh에서 체크무늬 배경 위에 표시된 같은 저희가 만든 투명 배경의 일몰 로고입니다. 오른쪽의 무손실 WebP는 원본 46.8 kB가 아니라 18.1 kB이고, 투명도는 유지되었습니다"
+    },
+    "rev:squoosh:story:transparent.b[1].img[1].detail": {
+      "h": "f6c024d29c48",
+      "t": "WebP 무손실, 원본 크기"
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "Un client vous envoie un dessin AutoCAD pour une petite modification. **Pourra-t-il encore le modifier** quand vous le lui renverrez ?"
     },
     "rev:cadcraft:v.good[0]": {
-      "h": "111a755d0b57",
-      "t": "**Laissez les découpes dégagées lorsque vous hachurez un panneau.** Notre hachure est restée modifiable après la réouverture du DXF et s’est imprimée en noir sans remplir les trous."
+      "h": "bb5f7f012c3a",
+      "t": "**Gardez les découpes dégagées quand vous hachurez un panneau.** Le motif de notre panneau s'est imprimé en noir et est resté modifiable dans le DXF enregistré."
     },
     "rev:cadcraft:v.good[1]": {
       "h": "6ba203f1a828",
@@ -101,8 +101,8 @@
       "t": "Trois cercles sur une grille CADCraft, avec Tool Sets, Layers et Properties ouverts. Le menu File s’ouvre, Save As… est en surbrillance, puis le menu se ferme. Le dessin est toujours indiqué comme non enregistré."
     },
     "rev:cadcraft:perf": {
-      "h": "b3f0aa9540ea",
-      "t": "**CADCraft nous a fait gagner le plus de temps lorsque nous avons déplacé un dessin entier.** Pour un grand plan comme le nôtre, il a fallu attendre environ deux secondes, contre onze dans AutoCAD.\n\nCADCraft a aussi dézoomé et créé un PDF plus rapidement. Le fichier s’est également ouvert un peu plus vite, mais les deux applications étaient assez rapides pour que la différence se remarque à peine."
+      "h": "ef9aeeacbb64",
+      "t": "**Déplacer tout un plan a été beaucoup plus rapide dans CADCraft.** Nous avons à peine remarqué de différence à l'ouverture du dessin."
     },
     "rev:cadcraft:method[0][0]": {
       "h": "b749e8e21b9f",
@@ -129,12 +129,12 @@
       "t": "CADCraft a ajouté un calque vide à 17 copies. Dans une autre, deux lignes sous les notes de perçage étaient raccourcies."
     },
     "rev:cadcraft:method[6][0]": {
-      "h": "90722432ed6f",
-      "t": "L’application n’a pas pu ouvrir les deux DWG, et aucun des 20 fichiers n’a réussi le test. AutoCAD n’a pas pu ouvrir l’une des copies enregistrées par CADCraft."
+      "h": "61551503e939",
+      "t": "CADCraft a ouvert les 18 DXF et aucun des DWG. Aucun des 20 n'a réussi."
     },
     "rev:cadcraft:method[7][0]": {
-      "h": "20999707d539",
-      "t": "Dans 14 cas, le dessin lui-même s’affichait correctement dans les deux applications."
+      "h": "1d1ab7465d64",
+      "t": "Dans 14 cas, le dessin lui-même semblait correct dans les deux applications. AutoCAD n'a pas pu ouvrir l'une des copies enregistrées par CADCraft."
     },
     "rev:cadcraft:method[8][0]": {
       "h": "17560baecadb",
@@ -197,8 +197,8 @@
       "t": "0 sur 20 réussis"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "dc400c074566",
-      "t": "CADCraft a ouvert les 18 fichiers DXF, mais aucun des deux DWG. Quatorze dessins s’affichaient correctement dans les deux applications. Malgré cela, 17 copies ont gagné un calque vide. Deux lignes sous les notes de perçage étaient raccourcies sur un dessin. **AutoCAD n’a pas pu ouvrir une copie enregistrée**."
+      "h": "ad6c44ad7425",
+      "t": "**AutoCAD n'a pas pu ouvrir une copie enregistrée.** Vérifiez aussi les lignes autour des notes de perçage, car deux sont revenues plus courtes dans un dessin."
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
@@ -213,8 +213,8 @@
       "t": "Aucun dessin lié ici"
     },
     "rev:cadcraft:compat.table.row[3].c[1]": {
-      "h": "33352d1c6b70",
-      "t": "Le DXF s’est ouvert dans un autre onglet au lieu d’apparaître dans le plan. L’application de bureau prend en charge les liens, mais oublie ceux que vous avez déchargés lorsque vous fermez le fichier."
+      "h": "6a5d846b330d",
+      "t": "Demandez un plan autonome, car le DXF lié s'est ouvert dans un onglet séparé. L'application de bureau prend en charge les liens mais oublie ceux que vous avez déchargés à la fermeture du fichier."
     },
     "rev:cadcraft:story:draft-a-panel.heading": {
       "h": "1488a5368bdf",
@@ -237,12 +237,12 @@
       "t": "Comment vérifier la taille d’un trou sans indication ?"
     },
     "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
-      "h": "64fe5aab49d2",
-      "t": "**Sélectionnez le cercle pour lire son diamètre.** Sur cette plaque, le panneau des propriétés nous a indiqué le rayon et le diamètre de l’ouverture de gauche."
+      "h": "e6f268ec7c28",
+      "t": "**Sélectionnez le cercle pour lire son diamètre.** Propriétés affiche le rayon et le diamètre."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "58b62d826de8",
-      "t": "Le trou mesure 98 unités de dessin de diamètre. Avant de commander une pièce avec un trou de 98 mm, vérifiez que le dessin est en millimètres."
+      "h": "a277d78ee4d2",
+      "t": "Le trou de gauche mesure 98 unités du dessin. Cela signifie 98 mm uniquement si le dessin utilise des millimètres."
     },
     "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
       "h": "7b3962586c36",

@@ -169,12 +169,8 @@
       "t": "Ist die App nützlich, wenn du nach Stunden abrechnest?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "293e3eec09a2",
-      "t": "**Ja, hier hat es einen Vorteil gegenüber Todoist.** Der Timer ist integriert, sodass Aufgaben und erfasste Stunden an einem Ort bleiben."
-    },
-    "rev:super-productivity:story:track-time.b[1].t[0]": {
-      "h": "db2d559b21cb",
-      "t": "In Todoist müssten Sie die Browsererweiterung Toggl Track und ein dazugehöriges Konto hinzufügen. Sie funktioniert nur in der Web-App von Todoist."
+      "h": "f61bab4e4d68",
+      "t": "**Ja, hier hat es einen Vorteil gegenüber Todoist.** Der Timer ist integriert, sodass Aufgabe und Stunden an einem Ort bleiben. In der Web-App zeigte unsere Testaufgabe 1m aufgewandt gegenüber einer Schätzung von 30m, während auch bei Working today 1m angezeigt wurde."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -441,8 +437,8 @@
       "t": "Jede App bietet Aufgaben mit einer Prioritätsstufe. Todoist hat vier Stufen, Super Productivity bietet Hoch, Mittel und Niedrig."
     },
     "rev:super-productivity:perf": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity öffnete das Projekt in 1,2 Sekunden, verglichen mit 2,8 bei Vikunja.** Das Neuladen dauerte etwa 2 Sekunden in Super Productivity und 2,8 in Vikunja. Sobald das Projekt geöffnet war, dauerten die acht Suchen in beiden Apps insgesamt etwa 1,8 Sekunden. Todoist begrenzt jedes Projekt auf 300 offene Aufgaben, sodass wir es nicht einbeziehen konnten."
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity öffnet und lädt ein großes Projekt spürbar schneller neu als Vikunja.** Sobald das Projekt geöffnet ist, fühlt sich die Suche in beiden gleich schnell an; Todoist begrenzt Projekte auf 300 offene Aufgaben, daher ist es in diesen Zeiten nicht enthalten."
     },
     "orig:todoist:perf.summary": {
       "h": "d2a9df8ac372",
@@ -495,6 +491,18 @@
     "hl:super-productivity[3].source": {
       "h": "f8d8d3ab1734",
       "t": "Linux App Store, 2026"
+    },
+    "rev:super-productivity:story:track-time.b[2].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "In Todoist müssten Sie die Browsererweiterung Toggl Track und ein dazugehöriges Konto hinzufügen. Sie funktioniert nur in der Web-App von Todoist."
+    },
+    "rev:super-productivity:story:track-time.b[1].img[0].alt": {
+      "h": "1363c0a1559b",
+      "t": "Der Bildschirm „Today“ von Super Productivity in der Web-App: Der Timer läuft für „Sketch the garden layout“, zeigt 1m aufgewandt gegenüber der Schätzung von 30m, und in der Kopfzeile steht bei Working today 1m"
+    },
+    "rev:super-productivity:story:track-time.credit[0]": {
+      "h": "702cd22f85b1",
+      "t": "Web-App von Super Productivity 20.4.0WB unter Linux, 27. Dezember 2026. Nativer Ausschnitt vom oberen Teil des Today-Bildschirms. Das Öffnen der Settings im Offline-Modus löste unterhalb des Ausschnitts einen NG0750-Fehler aus, sodass Focus mode und Schedule nicht angezeigt werden."
     }
   }
 }

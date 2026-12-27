@@ -29,8 +29,8 @@
       "t": "TR inicia uma seleção retangular em vez de aparar uma linha. Use a ferramenta Trim para fazer o corte, C2 para criar um círculo e LP para desenhar uma linha paralela."
     },
     "rev:qcad:snag": {
-      "h": "488695340884",
-      "t": "Ctrl+Z deixou nossas linhas no lugar enquanto o cursor estava na caixa de comando. Clicar de volta no desenho permitiu desfazê-las."
+      "h": "3fc8b26d571c",
+      "t": "Clique de volta no desenho antes de pressionar Ctrl+Z. Com o cursor na caixa de comando, o atalho não desfazia nossa última mudança no desenho."
     },
     "rev:qcad:comparison": {
       "h": "5697d03daef4",
@@ -77,40 +77,28 @@
       "t": "**Confira os valores associados aos símbolos antes de criar uma lista de peças.** Nosso DXF manteve os valores, mas perdeu a ligação deles com o bloco."
     },
     "rev:qcad:v.bad[2]": {
-      "h": "4be08e4478fc",
-      "t": "**Mantenha as folhas originais.** As imagens da planta desapareceram dos dois espaços de papel depois de salvar e reabrir o DXF. As viewports de folha exigem o Professional."
+      "h": "49d3a1ba459f",
+      "t": "**Mantenha as folhas originais.** As duas folhas no nosso DXF salvo perderam suas imagens de planta."
     },
     "rev:qcad:win.alt": {
       "h": "f0f7287d8f08",
       "t": "Planta da Garden House aberta no QCAD Community, com a camada de vidraças selecionada na lista de camadas"
     },
     "rev:qcad:slides[0].alt": {
-      "h": "f0f7287d8f08",
-      "t": "Planta da Garden House aberta no QCAD Community, com a camada de vidraças selecionada na lista de camadas"
-    },
-    "rev:qcad:slides[0].credit.text": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "ceee1c461c78",
+      "t": "Uma placa de teclado no QCAD Community com uma borda laranja acima das aberturas dos interruptores"
     },
     "rev:qcad:slides[1].alt": {
-      "h": "ceee1c461c78",
-      "t": "Uma placa de teclado no QCAD Community com uma borda laranja acima das aberturas dos switches"
-    },
-    "rev:qcad:slides[1].credit[0]": {
-      "h": "9b8abd0b7fbf",
-      "t": "OLKB"
-    },
-    "rev:qcad:slides[1].credit[1]": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "f0f7287d8f08",
+      "t": "Planta Garden House aberta no QCAD Community com a camada de envidraçamento selecionada na lista de camadas"
     },
     "rev:qcad:perf": {
-      "h": "cc57d1195ccc",
-      "t": "O CADCraft foi o mais rápido para abrir um desenho grande e ajustá-lo à tela. **O LibreCAD foi o mais rápido para mover a planta inteira.**\n\nIsso faz diferença se você costuma reposicionar desenhos grandes. A movimentação levou cerca de quatro segundos no LibreCAD, sete no CADCraft e quase dois minutos no QCAD Community."
+      "h": "136165ff7771",
+      "t": "O CADCraft foi o mais rápido para abrir nosso plano grande e encaixá-lo na tela. **O LibreCAD moveu o desenho inteiro mais rápido**, enquanto o QCAD Community nos fez esperar quase dois minutos."
     },
     "rev:qcad:perfText.summary": {
-      "h": "cc57d1195ccc",
-      "t": "O CADCraft foi o mais rápido para abrir um desenho grande e ajustá-lo à tela. **O LibreCAD foi o mais rápido para mover a planta inteira.**\n\nIsso faz diferença se você costuma reposicionar desenhos grandes. A movimentação levou cerca de quatro segundos no LibreCAD, sete no CADCraft e quase dois minutos no QCAD Community."
+      "h": "136165ff7771",
+      "t": "O CADCraft foi o mais rápido para abrir nosso plano grande e encaixá-lo na tela. **O LibreCAD moveu o desenho inteiro mais rápido**, enquanto o QCAD Community nos fez esperar quase dois minutos."
     },
     "rev:qcad:perfText.scope": {
       "h": "5fb123218d91",
@@ -141,60 +129,60 @@
       "t": "Mover tudo"
     },
     "rev:qcad:method[0][0]": {
+      "h": "4ad508650dcd",
+      "t": "Para a verificação de recursos DWG, experimentamos cada um dos três arquivos R14 pelo menos duas vezes. Nenhum abriu no QCAD Community."
+    },
+    "rev:qcad:method[1][0]": {
+      "h": "266248aa5f89",
+      "t": "Com o salvamento automático definido para um minuto, recuperamos inserções não salvas depois de forçar o encerramento do QCAD e salvamos uma cópia nova."
+    },
+    "rev:qcad:method[2][0]": {
       "h": "c43d58d5599a",
       "t": "Todos os cinco atributos da nossa placa de construção permaneceram no DXF salvo, mas perderam a ligação com o bloco."
     },
-    "rev:qcad:method[1][0]": {
+    "rev:qcad:method[3][0]": {
       "h": "8977ea487304",
       "t": "Na imagem da nossa planta baixa, deixamos o envidraçamento em ciano para destacá-lo das paredes. Testamos camadas, blocos, snaps, hachuras, cópias circulares, espaço do papel e troca de arquivos."
     },
-    "rev:qcad:method[2][0]": {
+    "rev:qcad:method[4][0]": {
       "h": "116831437162",
       "t": "Em um PDF A3 na escala 1:50, um trecho de 13.6 m mediu 272.1 mm, quando o esperado era 272 mm. Não imprimimos em papel."
     },
-    "rev:qcad:method[3][0]": {
+    "rev:qcad:method[5][0]": {
       "h": "d92684813dc8",
       "t": "As outras capacidades vêm da lista de recursos e do código-fonte público do QCAD, além da documentação da Autodesk."
     },
-    "rev:qcad:method[4][0]": {
+    "rev:qcad:method[6][0]": {
       "h": "64a1f5be22f2",
       "t": "No nosso primeiro conjunto de 20 desenhos, alteramos uma cor ou camada em 18 arquivos DXF e reabrimos as cópias R15 no QCAD. Todos mantiveram a edição."
     },
-    "rev:qcad:method[5][0]": {
+    "rev:qcad:method[7][0]": {
       "h": "3f296123c972",
       "t": "Comparamos as visualizações e usamos um script para conferir os dados do desenho."
     },
-    "rev:qcad:method[6][0]": {
+    "rev:qcad:method[8][0]": {
       "h": "f9a1ecc8b05f",
       "t": "Um arquivo perdeu os vínculos com os atributos do bloco. Os dois DWGs falharam duas vezes."
     },
-    "rev:qcad:method[7][0]": {
+    "rev:qcad:method[9][0]": {
       "h": "b5bb09735c2f",
       "t": "Para ser compatível, o desenho precisava aparecer corretamente no QCAD e depois no AutoCAD, com apenas a nossa edição. Itens não usados que um aplicativo adiciona ou remove, como uma camada vazia ou um tipo de linha extra, contam como alteração."
     },
-    "rev:qcad:method[8][0]": {
+    "rev:qcad:method[10][0]": {
       "h": "bd093708c9ec",
       "t": "O QCAD Community abriu 18 dos nossos 20 desenhos públicos, mas não conseguiu abrir os dois DWGs, e nenhum dos 20 passou. O AutoCAD não conseguiu abrir uma das cópias salvas pelo QCAD."
     },
-    "rev:qcad:method[9][0]": {
-      "h": "bdc171e35f01",
-      "t": "Em 12 arquivos, o desenho em si parecia correto nos dois aplicativos. O QCAD Community adicionou uma aba de página vazia a 14 cópias, incluindo essas 12, e tipos de linha não usados a 17 das 18 cópias que salvou."
-    },
-    "rev:qcad:method[10][0]": {
-      "h": "2897d3d2e509",
-      "t": "O AutoCAD é a referência para seu próprio formato, então não o testamos separadamente. Ele conta como nota máxima em Geral."
-    },
     "rev:qcad:method[11][0]": {
-      "h": "d39937f04d71",
-      "t": "A nota de Recursos compara o QCAD Community com as ferramentas profissionais do AutoCAD e dá o mesmo peso a cada linha. Cinco linhas recebem meio ponto porque o QCAD vende esses recursos em Professional: arquivos DWG, cópias ao longo de um caminho, estilos de cota, viewports de folhas e desenhos vinculados."
+      "h": "291f9a0c0b19",
+      "t": "O QCAD Community adicionou uma aba de página vazia a 14 das 18 cópias que salvou e tipos de linha não usados a 17. Todos os 12 desenhos que ficaram corretos nos dois apps tiveram as duas mudanças."
     },
     "rev:qcad:method[12][0]": {
-      "h": "86e538899a2d",
-      "t": "O Community não inclui esses recursos. A nota não avalia o desempenho do QCAD Community com um desenho 2D simples."
+      "h": "2897d3d2e509",
+      "t": "O AutoCAD é a referência para seu próprio formato, então não o testamos separadamente. Ele recebe nota máxima em Geral."
     },
     "rev:qcad:method[13][0]": {
-      "h": "87882379c172",
-      "t": "As pessoas citadas sobre o QCAD não disseram qual edição usaram. Última atualização: dezembro de 2026."
+      "h": "d39937f04d71",
+      "t": "A nota de Recursos compara o QCAD Community com as ferramentas profissionais do AutoCAD e dá o mesmo peso a cada linha. Cinco linhas recebem meio ponto porque o QCAD vende esses recursos em Professional: arquivos DWG, cópias ao longo de um caminho, estilos de cota, viewports de folhas e desenhos vinculados."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -229,8 +217,8 @@
       "t": "Sem importador na edição gratuita"
     },
     "rev:qcad:compat.table.row[0].c[1]": {
-      "h": "df6c81e4c093",
-      "t": "Peça uma cópia em DXF. Nenhum dos DWGs R14 abriu no Community, nem na segunda tentativa. O QCAD lista o suporte a DWG no Professional."
+      "h": "82f060a1affe",
+      "t": "Peça DXF mesmo para desenhos mais antigos. Nossos arquivos R14 não abriram no Community, e o QCAD lista o suporte a DWG na versão Professional."
     },
     "rev:qcad:compat.table.row[1].c[0]": {
       "h": "f53197346051",
@@ -245,16 +233,16 @@
       "t": "0 de 20 cópias exatas"
     },
     "rev:qcad:compat.table.row[2].c[1]": {
-      "h": "7b899d057431",
-      "t": "O QCAD abriu 18 de 20 desenhos públicos. Os outros dois eram arquivos DWG. Em 12, o desenho em si parecia correto nos dois aplicativos. **O AutoCAD não conseguiu abrir uma cópia salva pelo QCAD**. O QCAD adicionou uma aba de página vazia a 14 cópias e tipos de linha não usados a 17."
+      "h": "5344ee452a3d",
+      "t": "**Confira se o destinatário consegue abrir o arquivo.** O AutoCAD não conseguiu abrir uma cópia, e mesmo desenhos que ficaram corretos ganharam abas de página vazias e tipos de linha não usados."
     },
     "rev:qcad:story:keyboard-drafting.heading": {
       "h": "ed2a327819aa",
       "t": "Posso desenhar com precisão usando o teclado?"
     },
     "rev:qcad:story:keyboard-drafting.body": {
-      "h": "88aedc3a0f69",
-      "t": "**Digite coordenadas, comprimentos e ângulos para posicionar cada canto.** Aguarde o marcador de interseção antes de adicionar uma cota ou você poderá medir os pontos errados."
+      "h": "ef76b42c110d",
+      "t": "**Digite coordenadas, comprimentos e ângulos para posicionar cada canto.** Aguarde o marcador de interseção antes de adicionar uma dimensão, ou você pode medir os pontos errados. Mova 14 elementos selecionados digitando @120,0, 120 unidades para a direita e zero para cima ou para baixo, confirme a movimentação e então Undo na barra de ferramentas os retorna."
     },
     "rev:qcad:story:keyboard-drafting.img[0].alt": {
       "h": "037f87deb4d7",
@@ -357,8 +345,8 @@
       "t": "As cotas acompanham uma peça esticada?"
     },
     "rev:qcad:qa[2][1]": {
-      "h": "8491725bb478",
-      "t": "**Selecione os pontos das cotas ao esticar uma peça.** As duas medidas foram atualizadas quando incluímos esses pontos. Não verificamos se elas acompanhariam a edição sozinhas."
+      "h": "d323b1b5e231",
+      "t": "**Inclua os pontos de cota ao esticar uma peça.** As duas medidas da nossa peça atualizaram dessa forma, mas não verificamos se elas seguiriam a edição sozinhas."
     },
     "rev:qcad:qa[2][2]": {
       "h": "2deb46f0973a",
@@ -381,8 +369,8 @@
       "t": "Posso recuperar um desenho depois de uma falha?"
     },
     "rev:qcad:qa[4][1]": {
-      "h": "5a60b323fe04",
-      "t": "**Reabra o desenho original e procure o aviso de recuperação.** Com o salvamento automático configurado para um minuto, recuperamos inserções não salvas após forçar o fechamento do QCAD e salvamos uma nova cópia."
+      "h": "5a0c8e9160e7",
+      "t": "**Reabra o desenho original e procure o aviso de recuperação.** Salve o desenho recuperado como uma cópia nova para manter o original."
     },
     "rev:qcad:qa[4][2]": {
       "h": "34f4533103af",
@@ -445,8 +433,8 @@
       "t": "Fórum do QCAD, 2026, edição não especificada"
     },
     "rev:qcad:note:dwg-files": {
-      "h": "df6c81e4c093",
-      "t": "Peça uma cópia em DXF. Nenhum dos arquivos DWG R14 abriu no Community, nem na segunda tentativa. O QCAD lista o suporte a DWG como recurso do Professional."
+      "h": "82f060a1affe",
+      "t": "Peça DXF mesmo para desenhos mais antigos. Nossos arquivos R14 não abriram no Community, e o QCAD lista o suporte a DWG na versão Professional."
     },
     "rev:qcad:note:hatches": {
       "h": "601c8478576c",
@@ -505,8 +493,8 @@
       "t": "O QCAD Community pode desenhar uma linha paralela, mas não mantém as linhas paralelas quando você gira uma delas."
     },
     "rev:qcad:note:sheet-layouts": {
-      "h": "4c49c2f68276",
-      "t": "O QCAD reserva as janelas de visualização das folhas para o Professional. Os dois espaços do papel que preenchemos reabriram vazios."
+      "h": "799c37efadd8",
+      "t": "O QCAD reserva as janelas de folha para a Professional. As duas folhas no nosso DXF salvo perderam suas imagens de planta."
     },
     "rev:qcad:note:linked-drawings": {
       "h": "07aa5c9aac14",
@@ -575,6 +563,30 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "A seção no LibreCAD agora indica 47, com laterais inclinadas onde antes o degrau era reto"
+    },
+    "rev:qcad:story:keyboard-drafting.clip.alt": {
+      "h": "ffd2557f2428",
+      "t": "No QCAD, 14 partes selecionadas de um suporte se movem 120 unidades para a direita com @120,0. Undo os retorna à posição inicial."
+    },
+    "rev:qcad:slides[0].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "t": "OLKB"
+    },
+    "rev:qcad:slides[0].credit[1]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:slides[1].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:method[14][0]": {
+      "h": "86e538899a2d",
+      "t": "O Community não inclui esses recursos. A nota não avalia o desempenho do QCAD Community com um desenho 2D simples."
+    },
+    "rev:qcad:method[15][0]": {
+      "h": "87882379c172",
+      "t": "As pessoas citadas sobre o QCAD não disseram qual edição usaram. Última atualização: dezembro de 2026."
     }
   }
 }

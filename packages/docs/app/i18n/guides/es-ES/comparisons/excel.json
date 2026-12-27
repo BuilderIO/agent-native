@@ -565,8 +565,8 @@
       "t": "La plantilla Project Planner de Microsoft abierta en Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft y LibreOffice Calc ordenaron el libro en menos de tres segundos.** Excel tardó casi diez.\n\nCalc también terminó primero al cambiar una tasa o filtrar la lista. Excel fue el más rápido al guardar el libro y actualizar una tabla dinámica."
+      "h": "db43eeb5f8e6",
+      "t": "**GridCraft y Calc redujeron la espera de una ordenación grande de casi diez segundos en Excel a menos de tres.** Calc también recalculó y filtró más rápido.\n\nExcel guardó el libro y actualizó una tabla dinámica más rápido."
     },
     "orig:excel:perf.scope": {
       "h": "4f06e3783db3",
@@ -837,8 +837,8 @@
       "t": "Cinco tareas cotidianas en un libro grande"
     },
     "cmp:excel:trial.summary": {
-      "h": "6fdca6166752",
-      "t": "**GridCraft y LibreOffice Calc ordenaron el libro en menos de tres segundos. Excel tardó casi diez.**\n\nExcel superó a GridCraft en recálculo y filtrado, aunque Calc fue más rápido en ambas tareas. Excel guardó el libro y actualizó una tabla dinámica más rápido."
+      "h": "32d13500f6cb",
+      "t": "**Ordenar un libro grande fue mucho más rápido en GridCraft y Calc que en Excel.** Para recalcular y filtrar, Calc superó a Excel y Excel superó a GridCraft.\n\nExcel guardó el libro y actualizó una tabla dinámica más rápido."
     },
     "cmp:excel:trial.method": {
       "h": "c865a38e07a9",
@@ -857,8 +857,8 @@
       "t": "Apertura, búsqueda y guardado en Linux"
     },
     "cmp:excel:add[0].summary": {
-      "h": "22f5e2a50801",
-      "t": "**Calc encontró las 120 coincidencias en 0.597 segundos, frente a los 1.424 segundos de GenOffice Sheets.** GenOffice guardó una copia más rápido, en 2.047 segundos frente a los 2.423 de Calc.\n\nAbrir 120,000 filas y saltar a la última celda llevó 1.623 segundos en GenOffice y 1.573 en Calc. Dejamos fuera las fórmulas y las PivotTables porque, el 22 de diciembre, GenOffice no recalculó el libro de pruebas de Excel y se negó a ordenarlo o a actualizar su PivotTable.\n\nEn Linux, GenOffice Sheets 0.15.893 obtuvo una B y la versión anterior LibreOffice Calc 24.2.7 de Ubuntu obtuvo una A. Estas notas solo se aplican a estas versiones en estas tres tareas y no se pueden comparar con las notas de Mac de la tabla."
+      "h": "ad6dfbdfac1f",
+      "t": "**En Linux, Calc encontró cada coincidencia en menos de la mitad del tiempo que tardó GenOffice Sheets.** GenOffice guardó una copia un poco más rápido, y abrir el libro tardó aproximadamente lo mismo en ambos.\n\nLas notas de Linux cubren solo esas tres tareas y no son comparables con las notas de Mac. En el libro de prueba de Excel, GenOffice no pudo recalcular, ordenar ni actualizar una tabla dinámica."
     },
     "cmp:excel:add[0].method": {
       "h": "0cf24f9e2ade",
@@ -1015,6 +1015,10 @@
     "orig:excel:slides[1].alt": {
       "h": "2de4cbce5949",
       "t": "XLOOKUP encuentra el precio de $95 de un soporte para monitor en Excel."
+    },
+    "cmp:excel:add[0].dn[GenOffice Sheets]": {
+      "h": "3434eb1c4f3f",
+      "t": "GenOffice Sheets 0.15.893 obtuvo una B y LibreOffice Calc 24.2.7 de Ubuntu obtuvo una A. Dejamos fuera las fórmulas y las tablas dinámicas porque el 22 de diciembre GenOffice no recalculó el libro de Excel y se negó a ordenarlo o a actualizar su tabla dinámica."
     }
   }
 }

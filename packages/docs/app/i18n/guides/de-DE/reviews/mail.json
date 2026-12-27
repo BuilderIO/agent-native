@@ -168,10 +168,6 @@
       "h": "a2ad77cb67de",
       "t": "**Fang mit dem Durcheinander an, das du konkret benennen kannst.** Wenn es um Newsletter oder Social-Media-Updates geht, probiere die Tabs Promotions und Social in Gmail aus oder richte einen Filter für einen bestimmten Absender ein.\n\nWenn du zuerst erkennen möchtest, welche Nachrichten eine Antwort brauchen, zeigt Agent-Native Mail Tabs wie Important und Other an.\n\nDer optionale Priority Inbox-Mod fügt die Gruppen High, Medium und Low hinzu. Wir haben nicht getestet, wie gut er echte E-Mails sortiert."
     },
-    "rev:mail:story:less-noise.img[0].alt": {
-      "h": "da5e05e1bf92",
-      "t": "Der Posteingang von Agent-Native Mail mit erfundenen Unterhaltungen in drei Gruppen: High, Medium und Low"
-    },
     "rev:mail:story:missed-questions.heading": {
       "h": "cb90bddd868c",
       "t": "Erkennt die App eine Frage, auf die ich vergessen habe zu antworten?"

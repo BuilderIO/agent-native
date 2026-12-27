@@ -161,8 +161,8 @@
       "t": "Quelldaten wurden nicht aktualisiert"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "72623eb4290e",
-      "t": "**Halten Sie den Mermaid-Text separat aktuell**. Als wir nach der Umwandlung eines Diagramms mit der Excalidraw-Bibliothek eine Beschriftung bearbeitet haben, blieb der Quelltext unverändert."
+      "h": "c28fb3c4f53d",
+      "t": "**Halten Sie den Mermaid-Text separat aktuell.** Das Bearbeiten eines umgewandelten Diagramms auf der Zeichenfläche aktualisiert den ursprünglichen Mermaid-Quelltext nicht."
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -197,8 +197,8 @@
       "t": "Für eine Präsentation können Sie das Diagramm direkt auf der Arbeitsfläche fertigstellen. Soll das Diagramm in einem Dokument stehen, behalten Sie den Mermaid-Text als Masterkopie."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "64cb48c7fc11",
-      "t": "Wenn Sie den Plan ändern, aktualisieren Sie den Text und wandeln Sie ihn erneut um. Bei unserer Prüfung mit der Excalidraw-Konvertierungsbibliothek wurden Änderungen an Beschriftungen nicht in den Quelltext übernommen."
+      "h": "7c4e2ffcc405",
+      "t": "Wenn Sie den Plan ändern, aktualisieren Sie diesen Text und wandeln Sie ihn erneut um, weil Bearbeitungen auf der Zeichenfläche nicht zum Mermaid-Quelltext zurückfließen."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -333,8 +333,8 @@
       "t": "Funktioniert Excalidraw offline?"
     },
     "rev:excalidraw:qa[4][1]": {
-      "h": "fd510a819367",
-      "t": "**Excalidraw führt Offline-Unterstützung für seine Web-App auf.** Unsere Zeichnung blieb nach dem Neuladen erhalten, während wir online waren. Das Neuladen ohne Internet haben wir nicht ausprobiert."
+      "h": "6a2c2e829bc2",
+      "t": "**Excalidraw führt Offline-Unterstützung für seine Web-App auf**, obwohl wir das Neuladen offline nicht getestet haben. Speichern Sie eine lokale Datei, wenn Sie ohne Verbindung arbeiten werden."
     },
     "rev:excalidraw:qa[4][2]": {
       "h": "b263ba30e2c9",

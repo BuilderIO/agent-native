@@ -405,8 +405,8 @@
       "t": "**Compartir ya no es un clic.** Todas necesitan acceso al mismo servicio en la nube, o alguien tiene que cuidar un servidor. En Docs, enviarías un enlace."
     },
     "alt:google-docs:app:onlyoffice.rev.bad[1]": {
-      "h": "578eaf105d21",
-      "t": "**Comprueba los pies de foto y los comentarios.** En algunos archivos guardados, las palabras aparecían juntas en los pies de foto o había comentarios ocultos que ya no señalaban el pasaje correcto."
+      "h": "6ed51443b03d",
+      "t": "**Comprueba los pies de foto y los comentarios después de guardar.** Las palabras pueden juntarse en los pies de foto, y los comentarios ocultos pueden perder su vínculo con el pasaje."
     },
     "alt:google-docs:app:onlyoffice.rev.bad[2]": {
       "h": "9d813d3c008a",
@@ -505,12 +505,12 @@
       "t": "**Puedes trabajar sin conexión.** GenOffice dice que puedes cerrar el asistente y editar archivos en tu ordenador sin una cuenta; solo un asistente en línea envía texto fuera."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
-      "h": "d7ec15f3b64b",
-      "t": "**Comprueba el membrete antes de enviar un PDF.** Varios documentos de Naciones Unidas perdieron su membrete o su primera página especial al exportarse a PDF."
+      "h": "55803461004b",
+      "t": "**Comprueba la primera página antes de enviar un PDF.** Las exportaciones automatizadas pueden perder el membrete o una primera página personalizada."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
-      "h": "e96f47712aed",
-      "t": "**Un revisor podría pasar por alto ediciones hechas por script.** Cuando un script hizo la edición, GenOffice Docs la guardó como texto ordinario incluso con el seguimiento activado. No hemos comprobado escribir en la ventana."
+      "h": "fa9d508984c6",
+      "t": "**Un revisor podría pasar por alto una edición por script** porque puede parecer texto normal incluso con el control de cambios activado. No hemos comprobado cambios escritos directamente en el documento."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -601,8 +601,8 @@
       "t": "Acepta o rechaza cada uno"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "d24b92a753da",
-      "t": "Un documento corto guardado como .docx en el editor web, pero **la exportación a PDF no generó ningún archivo**."
+      "h": "a376be2a8f25",
+      "t": "**Conserva una copia en Word.** El editor web guardó nuestro borrador como .docx pero no produjo ningún PDF."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -637,8 +637,8 @@
       "t": "Puede perder ediciones nuevas"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "eaa34b6ab422",
-      "t": "Puedes aceptar o rechazar cambios registrados, pero **cuando un script hizo una nueva edición se guardó como texto ordinario incluso con el seguimiento activado**. No hemos comprobado escribir en la ventana."
+      "h": "19b9c843e4f5",
+      "t": "**El control de cambios puede pasar por alto ediciones por script.** Una apareció como texto normal, y no hemos comprobado cambios escritos directamente en el documento."
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
@@ -721,8 +721,8 @@
       "t": "**Quédate en Google Docs para la colaboración diaria.** Prueba ONLYOFFICE si tu equipo puede conectarlo a un servicio compartido.\n\n**Para tener más control sobre la página impresa**, prueba LibreOffice Writer para informes largos o WordCraft por las herramientas familiares de Word. GenOffice Docs añade un asistente de IA, pero comprueba que los revisores puedan ver tus ediciones."
     },
     "cmp:google-docs:method": {
-      "h": "d0c169b0dc33",
-      "t": "Usamos la herramienta de línea de comandos de WordCraft en un Mac para crear los PDF. El presupuesto de las Naciones Unidas creció de 44 a 53 páginas.\n\nEn Linux, Writer rellenó nombres y direcciones y pasó por alto dos errores gramaticales. Revisamos los comentarios ocultos y los pies de foto en los archivos guardados en la ventana de escritorio de ONLYOFFICE.\n\nLos PDF de la herramienta de línea de comandos de ONLYOFFICE coincidieron con el número de páginas de los autores en 18 de 22 documentos. El fabricante de una herramienta competidora comparó la edición de servidor en una prueba independiente con 1,000 archivos.\n\nEn compatibilidad comprobamos solo la apertura. Usamos 12 archivos DOCX publicados en GOV.UK y comparamos su diseño con el de Word. Google Docs puede descargar un documento en este formato, pero no pasamos estos archivos por Google Docs. En Mac comprobamos los diseños en la edición web de WordCraft 0.21.0, GenOffice Docs 0.15.259 y ONLYOFFICE 10.0.0 build 564. Para LibreOffice Writer 26.8.4.1 comprobamos los PDF que generó en Linux sin abrir ninguna ventana. Sus fuentes sustitutas pueden explicar algunos cambios en los saltos de línea y de página.\n\nLas notas de lanzamiento de Google no siempre indican cuándo llegó una actualización a todo el mundo, así que no pudimos confirmar un año completo de fechas de lanzamiento para Google Docs.\n\nPara comparar los saltos de línea y de página, probamos 22 archivos de Word publicados con las herramientas de línea de comandos de cada una de las cuatro alternativas. GenOffice Docs terminó 21, y las demás terminaron los 22. Para WordCraft usamos la herramienta de línea de comandos de la versión 0.21.0 en un Mac. Agent-Native instala la edición web de WordCraft, que no hemos sometido a esas comprobaciones con 22 archivos. Probamos su menú Exportar por separado. También exportamos un documento corto a PDF en la aplicación para Mac de WordCraft, versión 0.21.0. Para editar y guardar usamos la propia ventana de ONLYOFFICE, un script que ejecutaba LibreOffice Writer sin abrir ninguna ventana, y las herramientas de línea de comandos de WordCraft y GenOffice Docs. En esa comprobación por línea de comandos, GenOffice Docs guardó una nueva edición como texto normal incluso con el control de cambios activado, y varios PDF de las Naciones Unidas de su herramienta de línea de comandos perdieron su membrete o su primera página especial. No hemos probado la edición colaborativa en ONLYOFFICE ni el asistente de IA en GenOffice Docs. Para Google Docs nos basamos en la documentación propia de Google y en lo que la gente informa.\n\nSolo contamos un informe para un editor cuando trata específicamente de ese editor o evalúa una función exclusiva suya. Los comentarios generales sobre la suite ofimática no cuentan. Encontramos 17 informes de primera mano sobre GenOffice Docs.\n\nUn modelo Gemini ayudó a clasificar las reseñas de usuarios en esta página. Su fabricante, Google, también fabrica Google Docs.\n\nGoogle Docs es una marca comercial de Google LLC. Esta guía no está respaldada por Google ni está afiliada a Google de ninguna manera."
+      "h": "535df65ed5b9",
+      "t": "Usamos la herramienta de línea de comandos de WordCraft en un Mac para crear PDF. El presupuesto de Naciones Unidas creció de 44 a 53 páginas.\n\nVarios documentos de Naciones Unidas perdieron su membrete o su primera página especial en los PDF creados con la herramienta de línea de comandos de GenOffice Docs.\n\nEn Linux, Writer rellenó nombres y direcciones y pasó por alto dos errores gramaticales. Comprobamos los comentarios ocultos y los pies de foto en archivos guardados en la ventana de escritorio de ONLYOFFICE.\n\nLos PDF de la herramienta de línea de comandos de ONLYOFFICE coincidieron con el número de páginas de los autores en 18 de 22 documentos. El creador de una herramienta competidora comparó la edición de servidor en una prueba aparte de 1,000 archivos.\n\nPara la compatibilidad comprobamos solo la apertura. Usamos 12 archivos DOCX publicados de GOV.UK y comparamos su maquetación con la de Word. Google Docs puede descargar un documento en este formato, pero no pasamos estos archivos por Google Docs. En Mac, comprobamos las maquetaciones en la edición web de WordCraft 0.21.0, GenOffice Docs 0.15.259 y ONLYOFFICE 10.0.0 build 564. Cargamos las fuentes del Mac desde la barra de herramientas de WordCraft.\n\nPara LibreOffice Writer 26.8.4.1 comprobamos los PDF que creó en Linux sin abrir una ventana. Sus fuentes sustitutas pueden explicar algunos cambios en los saltos de línea y de página.\n\nLas notas de versión de Google no siempre dicen cuándo llegó una actualización a todo el mundo, así que no pudimos confirmar un año completo de fechas de versión para Google Docs.\n\nPara comparar los saltos de línea y de página, probamos 22 archivos de Word publicados con las herramientas de línea de comandos de cada una de las cuatro alternativas. GenOffice Docs terminó 21, y las demás terminaron los 22. Para WordCraft usamos la herramienta de línea de comandos de la versión 0.21.0 en un Mac. Agent-Native instala la edición web de WordCraft, que no hemos sometido a esas comprobaciones de 22 archivos. Probamos su menú Exportar por separado. También exportamos un documento corto a PDF en la aplicación para Mac de WordCraft, versión 0.21.0. Para editar y guardar usamos la propia ventana de ONLYOFFICE, un script que ejecutó LibreOffice Writer sin abrir una ventana, y las herramientas de línea de comandos de WordCraft y GenOffice Docs. En esa comprobación por línea de comandos, GenOffice Docs guardó una nueva edición como texto normal incluso con el control de cambios activado, y varios PDF de Naciones Unidas de su herramienta de línea de comandos perdieron su membrete o su primera página especial. No hemos probado la escritura conjunta en ONLYOFFICE ni el asistente de IA en GenOffice Docs. Para Google Docs nos basamos en la documentación de Google y en lo que informa la gente.\n\nContamos un informe para un editor solo cuando trata de ese editor específicamente o evalúa una función única de él. Los comentarios generales sobre la suite ofimática no cuentan. Encontramos 17 informes de primera mano sobre GenOffice Docs.\n\nUn modelo Gemini ayudó a clasificar las reseñas de usuarios de esta página. Su creador, Google, también crea Google Docs.\n\nGoogle Docs es una marca comercial de Google LLC. Esta guía no está avalada por Google ni afiliada a él de ninguna manera."
     },
     "cmp:google-docs:row:spelling-and-grammar.note": {
       "h": "246e7d0e6826",

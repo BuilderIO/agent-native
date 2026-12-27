@@ -101,12 +101,12 @@
       "t": "XLOOKUP 在 GridCraft for Mac 中找到了显示器支架的 $95 价格。"
     },
     "rev:gridcraft:perf": {
-      "h": "3b7812ace01b",
-      "t": "**GridCraft 整理大型工作簿不到三秒，而 Excel 花了将近十秒。**更改费率、筛选列表、刷新数据透视表或保存文件时，Excel 的等待时间更短。"
+      "h": "f64aeca9bfe2",
+      "t": "**GridCraft 在大型排序上更快。**Excel 在更改费率后重新计算、筛选列表、刷新数据透视表和保存工作簿方面更快。"
     },
     "rev:gridcraft:method[0][0]": {
-      "h": "576c42297c54",
-      "t": "我们在 GridCraft 网页编辑器中编辑并保存了 20 个工作簿。全部 20 个都保留了我们的编辑，11 个回到 Excel 中看起来正确，6 个在两款应用中都看起来正确。在 Mac 上单独检查时，我们手动按月分组了 180 笔销售。PivotTable 的总数与 Excel 的 $147,567 一致。在 Excel 中重新打开时，它保留了数字，但丢失了美元符号。"
+      "h": "3731d9f9c021",
+      "t": "我们在 GridCraft 网页编辑器中编辑并保存了 20 个工作簿。全部 20 个都保留了我们的修改，其中 11 个在 Excel 中看起来正确，六个在两个应用中都看起来正确。在 Mac 上的另一项检查中，GridCraft 最初把日期当作金额相加，之后我们手动按月对 180 笔销售进行了分组。数据透视表的总计与 Excel 的 $147,567 一致。在 Excel 中重新打开后，数字保留了下来，但美元符号丢失了。"
     },
     "rev:gridcraft:method[1][0]": {
       "h": "e88c776dff37",
@@ -173,16 +173,16 @@
       "t": "20 个中有 6 个完好"
     },
     "rev:gridcraft:compat.table.row[0].c[1]": {
-      "h": "9eaca521e9fd",
-      "t": "全部 20 个工作簿都保留了我们的编辑。11 个回到 Excel 中看起来正确，但**只有 6 个在两款应用中看起来正确**。"
+      "h": "4e3706b5f00a",
+      "t": "**即使布局发生变化，修改也可能保留下来。**全部 20 个都保留了修改，但只有 11 个在 Excel 中看起来正确，六个在两个应用中都正确。"
     },
     "rev:gridcraft:compat.table.row[1].c[0]": {
       "h": "d2975b6a34a9",
       "t": "取决于文件格式"
     },
     "rev:gridcraft:compat.table.row[1].c[1]": {
-      "h": "42ad092ad188",
-      "t": "将计算器另存为 .xlsx **移除了其宏**。即使你只改一个单元格，也请保留原始 .xlsm 文件。"
+      "h": "22bb658a1958",
+      "t": "**请保留原始的 .xlsm 文件。**即使只改了一个单元格，保存为 .xlsx 也可能剥离其中的宏。"
     },
     "rev:gridcraft:compat.table.row[2].c[0]": {
       "h": "578e75647774",
@@ -269,16 +269,16 @@
       "t": "。"
     },
     "rev:gridcraft:story:macros.b[1].t[0]": {
-      "h": "e65810c61d82",
-      "t": "在这里保存我们的计算器后，生成的"
+      "h": "22a3e6435026",
+      "t": "请保留原始的 .xlsm 文件。将我们的计算器保存为 "
     },
     "rev:gridcraft:story:macros.b[1].t[1]": {
       "h": "5103585525ce",
       "t": ".xlsx 副本"
     },
     "rev:gridcraft:story:macros.b[1].t[2]": {
-      "h": "14cc392c2309",
-      "t": "不含宏。请保留原始 .xlsm 文件。"
+      "h": "e140c191f6e6",
+      "t": " 后，其宏就会被剥离。"
     },
     "rev:gridcraft:story:macros.b[2].t[0]": {
       "h": "204ecb577b2a",
@@ -289,12 +289,12 @@
       "t": "GridCraft 能创建 PivotTable 吗？"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "34e5bf809a73",
-      "t": "**可以，但你可能需要手动按日期分组。** 手动分组后，我们的月销售总额与 Excel 一致。"
+      "h": "62e36c6c0280",
+      "t": "**可以，但请检查 GridCraft 如何对日期进行分组。**它可能会把日期当作金额相加，而不是按月对销售分组。"
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "aef5c858f6b4",
-      "t": "Excel 会自动按月份对销售额分组。GridCraft 起初却把日期当作金额添加了进去。"
+      "h": "6275b74c7a81",
+      "t": "Excel 能自动对日期进行分组。在 GridCraft 中按月分组后，我们在 Mac 上得到了相同的总计。"
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "76788e3c708f",
@@ -341,8 +341,8 @@
       "t": "。您无法向 PivotTable 添加切片器或计算项，也无法按值筛选。"
     },
     "rev:gridcraft:story:pivottables.b[6].t[0]": {
-      "h": "79990ee170ae",
-      "t": "**请在 Excel 中复查总计和格式。** 总计是对的，但美元符号不见了。"
+      "h": "9c6a487b89a1",
+      "t": "**请在 Excel 中回看货币格式。**我们的数据透视表保留了总计，但美元符号丢失了。"
     },
     "rev:gridcraft:story:pivottables.b[7].t[0]": {
       "h": "c5388903b2b6",
@@ -405,24 +405,24 @@
       "t": "。"
     },
     "rev:gridcraft:story:big-files.b[1].t[0]": {
-      "h": "9f227da0a974",
-      "t": "仅凭文件大小无法判断文件能否打开。有一人成功打开了含有"
+      "h": "1f4469c1dbf9",
+      "t": "**一张过大的工作表就能让整个工作簿无法打开。**有人打开了一张包含 "
     },
     "rev:gridcraft:story:big-files.b[1].t[1]": {
       "h": "be7fa91a1e40",
       "t": "8.4 million 个已填充单元格"
     },
     "rev:gridcraft:story:big-files.b[1].t[2]": {
-      "h": "3333acb86904",
-      "t": "的工作表；另一个 74 MB 的工作簿则因为一个工作表展开后超过 512 MB，触及了"
+      "h": "0d1319a64baa",
+      "t": "的工作表，但另一个工作簿遇到了 "
     },
     "rev:gridcraft:story:big-files.b[1].t[3]": {
       "h": "40caef2f118c",
       "t": "大小限制"
     },
     "rev:gridcraft:story:big-files.b[1].t[4]": {
-      "h": "7d77f961fea8",
-      "t": "，因为一个工作表解压后超过了 512 MB。"
+      "h": "a115bace35d5",
+      "t": "，当时单张工作表已扩展超过 512 MB。"
     },
     "rev:gridcraft:qa[0][0]": {
       "h": "ec4a5d53748f",

@@ -13,8 +13,11 @@ export const filmcraftNote =
   "We timed FilmCraft’s Mac app, not the web edition that Get installs.";
 
 export const concatNote =
-  "Importing decides Concat’s grade. All 11 clips were listed within 0.75 seconds, but our clock runs until nothing on screen changes any more, and Concat’s “Imported 11 files” message took about 5 seconds to go away. We also counted Shotcut’s “Opening” message and Kdenlive’s loading note. Counted only until the clips were listed, Concat would get an A instead of a C. We timed Concat 0.2.14, built by us from the maker’s source. We turned off Scrub copies, which is on by default. On default settings, you may see a longer import. Concat opens its preview at half quality. We left it there for opening, importing and exporting, and switched to Full for the jumps. Even at half, it draws more pixels than the preview area shows. We set the export rate to 35 Mbit/s, because 20 gave a file below the range we set for all apps. Concat exports sound at 48 kHz and has no setting to change it." +
+  "Importing decides Concat’s grade. Its “Imported 11 files” notice lingered for about 5 seconds after the clips appeared, and without that wait Concat would score an A instead of a C. With Scrub copies left on (the default), importing can take longer." +
   concatWindowNote;
+
+const concatDetailNote =
+  "We timed Concat 0.2.14, built by us from the maker’s source. All 11 clips were listed within 0.75 seconds before the “Imported 11 files” message cleared (we also counted Shotcut’s “Opening” message and Kdenlive’s loading note). We turned off Scrub copies, which is on by default. Concat opens its preview at half quality; we left it there for opening, importing and exporting, and switched to Full for the jumps (even at half, it draws more pixels than the preview area shows). We set the export rate to 35 Mbit/s, because 20 gave a file below the range we set for all apps. Concat exports sound at 48 kHz and has no setting to change it.";
 
 export const startScreens =
   "CapCut starts on its home screen and has to build its editor. FilmCraft, Shotcut and Kdenlive start with an empty editor already open.";
@@ -33,6 +36,9 @@ export const capcutTrial: Trial = {
     Shotcut: shotcutNote,
     FilmCraft: filmcraftNote + concatWindowNote,
     Concat: concatNote,
+  },
+  detailNotes: {
+    Concat: concatDetailNote,
   },
   ownSession: ["Kdenlive", "FilmCraft", "Concat"],
   scope:

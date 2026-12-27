@@ -85,8 +85,8 @@
       "t": "Première page de la Grosse Fuge de Beethoven pour quatuor à cordes, ouverte dans MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "036e81867409",
-      "t": "**MuseScore Studio suit votre rythme pendant que vous modifiez.** Il a ouvert une partition de 240 mesures en environ une seconde, et changé la tonalité de tout le morceau en environ un tiers de seconde.\n\nLe graphique la montre à côté de LilyPond, un programme gratuit où vous tapez la musique comme du texte. LilyPond recalcule chaque page après un changement, donc la nouvelle tonalité a pris plus de dix secondes à apparaître.\n\nLes morceaux plus courts peuvent être plus rapides, mais nous n’en avons pas chronométré. Nous n’avons pas chronométré Sibelius."
+      "h": "4868c23f907c",
+      "t": "**MuseScore Studio suit votre rythme pendant la modification.** Ouvrir et transposer une longue partition semblent presque instantanés.\n\nDans le graphique ci-dessous, LilyPond (un graveur textuel gratuit) recalcule chaque page après chaque changement, ce qui provoque une pause notable sur une longue partition. Les pièces plus courtes peuvent sembler plus rapides, même si nous n'en avons pas chronométré, et nous n'avons pas chronométré Sibelius."
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -157,8 +157,8 @@
       "t": "8 partitions sur 12 correspondaient"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "6b54b925368a",
-      "t": "L’un d’eux a perdu quelques mots, et **trois ne se sont ouverts qu’après que nous avons ignoré les avertissements**, avec quelques durées de notes modifiées. Comparez les notes et les paroles avec l’original avant la répétition."
+      "h": "eb846cefbba9",
+      "t": "Certaines partitions importées peuvent perdre des paroles ou **exiger d'ignorer les avertissements de la partition**, ce qui peut altérer les durées de notes. Comparez notes et paroles à l'original avant la répétition."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -173,8 +173,8 @@
       "t": "MuseScore Studio peut-il ouvrir des partitions provenant d’autres applications ?"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "7d154e0b5503",
-      "t": "**Oui, avec MusicXML, mais relisez le résultat attentivement.** Les liaisons et les nuances étaient présentes dans le quatuor de Beethoven que nous avons importé, mais le mot «sempre» s’est superposé à «pp».\n\nCette partition avait été créée dans une ancienne version de MuseScore. Un export Sibelius peut donc entraîner d’autres problèmes.\n\n**Vérifiez les indications dans la partie de chaque musicien en taille réelle avant d’imprimer.**"
+      "h": "6259554cc8f2",
+      "t": "**Oui, via MusicXML, mais relisez le résultat.** Dans le quatuor de Beethoven ci-dessous, les liaisons et nuances sont passées, tandis que « sempre » a atterri par-dessus « pp ».\n\nCette partition provenait d'une version antérieure de MuseScore, un export Sibelius peut donc se comporter différemment. Chaque musicien reçoit toujours son propre onglet de partie liée, comme dans la partie de violoncelle ci-dessous ; **vérifiez les indications dans chaque partie en pleine taille avant d'imprimer.**"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -447,6 +447,10 @@
     "hl:musescore[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+      "h": "c2c9d8d327e7",
+      "t": "La partie de violoncelle de la Grosse Fuge dans MuseScore Studio, avec un onglet pour chacun des quatre instrumentistes"
     }
   }
 }

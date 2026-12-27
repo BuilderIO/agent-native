@@ -149,8 +149,8 @@
       "t": "**発表自体が弱点です。** 動画が始まらない、スペースバーでスライドが進まなくなる、共有画面に非公開ノートが見える、といった報告があります。発表に使うコンピュータでリハーサルしてください。"
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "f6df8749bc15",
-      "t": "**発表前に見出しと記号を確認してください。** DeckCraft のウェブエディターでは、一部のテキストが余分な行に折り返され、一部の記号が空の四角形として表示されました。"
+      "h": "eac361cbe0ee",
+      "t": "**発表前に見出しと記号を確認してください。** Webエディターでは一部のテキストが余分な行に折り返し、一部の記号が空の四角として表示されました。そのため、発表用コンピュータでリハーサルしてください。"
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -353,8 +353,8 @@
       "t": "Open Slide issue 467"
     },
     "alt:powerpoint:app:google-slides.intro": {
-      "h": "e2e128cf0c30",
-      "t": "**Google Slidesなら、ブラウザでチームが1つのプレゼンを編集できます。**試したPowerPointファイルはすべて開きましたが、レイアウトの確認や編集内容の書き戻しは試していません。"
+      "h": "5777047f1538",
+      "t": "**Google Slidesならチームが1つのプレゼンテーションをブラウザで編集できます。** 試したPowerPointファイルはすべて開きましたが、レイアウトと往復編集は未確認であるため、忠実な移行には頼らないでください。"
     },
     "alt:powerpoint:app:google-slides.rev.intro": {
       "h": "28cfe085b11d",
@@ -417,8 +417,8 @@
       "t": "PowerPoint デッキは開きますか？"
     },
     "alt:powerpoint:compat.body": {
-      "h": "5690ca035e68",
-      "t": "**発表前にデッキを開き、改行や記号を確認しましょう。**DeckCraftでファイルは開けましたが、スライドによって見た目が異なりました。Open SlideはPowerPointデッキをインポートできません。\n\nGoogle Slidesでは、ファイルごとに別のセットを開きました。最後のスライドまで移動できることだけを確認したため、評価はレイアウトやPowerPointに戻したときの編集結果を反映していません。"
+      "h": "869d567785c8",
+      "t": "**発表前にDeckCraftの保存コピーをPowerPointで確認してください。** 一部のスライドは開いた後に見た目が変わり、Open SlideはPowerPointデッキをまったく取り込めません。\n\n**Google Slidesはすべてのファイルを開きましたが、レイアウトは評価していません。** 最終スライドに到達したかどうかだけを確認したため、その評価はスライドの見た目や編集がPowerPointに戻るかどうかを示していません。"
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -453,8 +453,8 @@
       "t": "損失付きで開く"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "aa595b4ffd0f",
-      "t": "DeckCraft のウェブエディターでは、確認したスライドで19個中12個のデッキが正しく表示されました。PowerPoint に戻すと、19個すべてで編集内容が保たれ、18個は正しく表示されました。古い .ppt ファイルでは、DeckCraft で**アニメーション、音声、動画が失われます**。"
+      "h": "b6e878009f9e",
+      "t": "**ほとんどのデッキはどこかが変わって戻ってきます。** DeckCraftでは19件中12件が正しく見えました。PowerPointに戻すと、すべてのファイルが編集内容を保持し、18件が正しく見えたため、送る前にコピーを確認してください。古い.pptファイルはDeckCraftで**アニメーション、音声、動画を失います**。"
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -817,8 +817,8 @@
       "t": "DeckCraft の Web 版は、Pitch および Open Slide とのテストでこの速度評価を得ました。PowerPoint はそのテストには含まれていません。また、この評価は Mac 版 DeckCraft には対応していません。DeckCraft の D は C に近い評価です。タイマーが Open Slide の起動時とすべての画像切り替え時に 57 ms 早く停止していた場合（DeckCraft ではそうでない場合）、DeckCraft は C になっていました。"
     },
     "cmp:powerpoint:speed[Open Slide]": {
-      "h": "0cb16adf0536",
-      "t": "Open Slide の速度評価は Pitch および DeckCraft とのテストで得たものです。PowerPoint はそのテストには含まれていません。事前に計画していたチェックを行っていれば、Open Slide は C になっていました。一部の待機時間よりもチェックに時間がかかるため、そのチェックは除外しました。"
+      "h": "6ec4c29db8c1",
+      "t": "Open SlideはPitchとDeckCraftとのテストで速度評価を得ました。PowerPointはそのテストには含まれていませんでした。より厳しい数え方ではCに近いです。"
     }
   }
 }

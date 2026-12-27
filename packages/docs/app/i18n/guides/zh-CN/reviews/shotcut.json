@@ -73,8 +73,8 @@
       "t": "**您的 Premiere Pro 项目无法打开。** 我们也没找到从 Premiere 导入可编辑时间线的方法。切换前，请先完成已在 Premiere 中开始的工作。"
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "0b54754b98c7",
-      "t": "**退出前先关闭项目。** 只要项目还开着，我们每次退出 Shotcut 时都会遇到崩溃；不过作品都已保存。先关闭项目再退出时，软件从未崩溃。其他用户的反馈不一，有人经常遇到卡死，也有人觉得非常稳定，所以请勤保存。"
+      "h": "b05f193de06f",
+      "t": "**退出前请关闭项目。**项目打开着退出时，Shotcut 每次都会崩溃，不过我们保存的成果完好。其他用户报告的情况从频繁卡死到毫无问题不等，所以请勤保存。"
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -85,12 +85,12 @@
       "t": "Shotcut 中打开的一段旅行影片：左侧显示对比度滤镜，预览区是带有 Arctic Norway 标题的雪景峡湾，时间线上有标题、素材和音乐"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "63db6670c378",
-      "t": "在 Shotcut 中打开的旅行影片，左侧为对比度滤镜，预览窗口中是带有 Arctic Norway 标题的雪山峡湾，时间线上包含字幕、画面和音乐"
+      "h": "97c5723802de",
+      "t": "Shotcut 的调色工具旁边是一个结冰的瀑布"
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "97c5723802de",
-      "t": "Shotcut 界面，冰冻瀑布旁显示着调色工具"
+      "h": "63db6670c378",
+      "t": "Shotcut 中打开的一段旅行影片：左侧显示对比度滤镜，预览区是带有 Arctic Norway 标题的雪景峡湾，时间线上有标题、素材和音乐"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
@@ -101,8 +101,8 @@
       "t": "Premiere Pro 是其自有格式的参考标准，因此我们没有单独测试它。在“总体”评分中，它按满分计算。"
     },
     "rev:shotcut:method[1][0]": {
-      "h": "526d41ea926a",
-      "t": "我们在 Mac 上打开了三个已完成的项目，查看 Shotcut 窗口中的菜单、工具和滤镜。我们没有亲手完整剪辑一部影片。我们在 Linux 上用 Shotcut 26.11.15 测试了这七种文件，并在 Windows 上重新测试了 Final Cut Pro 7 XML。打开文件时，该 XML 被拒绝，因为 "
+      "h": "4ca5efd418ee",
+      "t": "我们在 Mac 上的 Shotcut 窗口中打开了三个已完成的项目，浏览了其菜单、工具和滤镜。我们没有在其中手工剪完整部影片。我们在 Linux 上的 Shotcut 26.11.15 中尝试了三个公开的 Premiere 项目及其他四种格式各一个文件，并在 Windows 上再次尝试了 Final Cut Pro 7 XML。“打开文件”会拒绝那一个，因为 "
     },
     "rev:shotcut:method[1][1]": {
       "h": "641fff4fb3e5",
@@ -197,16 +197,16 @@
       "t": "Linux 不支持"
     },
     "rev:shotcut:compat.table.row[0].c[1]": {
-      "h": "f7a47e772ed4",
-      "t": "Shotcut 没有导入这些项目的功能，我们试过的公开示例项目也都无法打开。"
+      "h": "e10366f1afff",
+      "t": "Shotcut 无法导入它们。请先完成你已开始的项目，再迁移。"
     },
     "rev:shotcut:compat.table.row[1].c[0]": {
       "h": "e348a0880736",
       "t": "没有一个能作为可编辑项目打开"
     },
     "rev:shotcut:compat.table.row[1].c[1]": {
-      "h": "7d174ee91a41",
-      "t": "我们每种格式都试了一个，Shotcut 都没能将它们作为剪辑项目打开。EDL 和 OpenTimelineIO 导入功能已列入计划。目前，**请只带入您的素材和成片**。"
+      "h": "6775c13f553c",
+      "t": "你的剪切不会带过去。EDL 和 OpenTimelineIO 导入尚在计划中。目前，**请预备只带走你的素材和成品视频**。"
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
       "h": "9f47a18ae11e",
@@ -397,8 +397,8 @@
       "t": "，让 Shotcut 分析片段，然后将该运动加载到文字滤镜中。"
     },
     "rev:shotcut:story:tracking.b[1].t[0]": {
-      "h": "792f26dd7f7c",
-      "t": "您只需跟踪一次：同一段运动也可以用来引导遮罩或叠加的图片。我们跟踪过一个片段，但没有试过关联文字。"
+      "h": "f81f9152c5f2",
+      "t": "你只需跟踪一次：相同的运动也能引导遮罩或你叠放的图片。我们尚未尝试附加文字。"
     },
     "rev:shotcut:story:tracking.b[2].img[0].alt": {
       "h": "cd38245cf916",
@@ -652,18 +652,6 @@
       "h": "0d676b1c21f4",
       "t": "一个竖屏项目，宽画面片段放大后铺满画面"
     },
-    "rev:shotcut:slides[0].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[0].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "rev:shotcut:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Shotcut 导出的 15 秒竖屏虚构渡轮片段。"
@@ -707,6 +695,18 @@
     "hl:shotcut[3].source": {
       "h": "7d4eb243f324",
       "t": "Linux 应用商店，2026 年 5 月"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

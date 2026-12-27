@@ -1,3 +1,4 @@
+import { thunderbirdOrders } from "../clips";
 import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const superhumanAlternatives: AlternativesGuide = {
@@ -5,6 +6,9 @@ export const superhumanAlternatives: AlternativesGuide = {
   credits: [
     {
       text: "Agent-Native Mail pictures: shown with our Priority Inbox and Unanswered questions mods.",
+    },
+    {
+      text: "Thunderbird clip: our recording of an invented Orders folder - no real messages.",
     },
   ],
   lead: "Superhuman lets you split your inbox and work through it from the keyboard. **How much of that routine can you keep for free, on your computer or in the browser?**",
@@ -75,7 +79,7 @@ export const superhumanAlternatives: AlternativesGuide = {
   apps: {
     thunderbird: {
       intro:
-        "Thunderbird is a free desktop mail app from Mozilla that **works with Gmail and Microsoft 365 and keeps copies offline**.",
+        "Thunderbird is a free desktop mail app from Mozilla that **works with Gmail and Microsoft 365 and keeps copies offline**. In the clip, Order is already in Quick Filter with 24 invented messages selected, and Tag 1 Important turns the selected rows red by hand. Remove All Tags then clears every tag on the selection - sorting help, not an automatic rule.",
       slides: [
         {
           src: "/store-preview/guides/superhuman/mail-thunderbird.webp",
@@ -87,6 +91,7 @@ export const superhumanAlternatives: AlternativesGuide = {
         },
       ],
       review: {
+        clip: thunderbirdOrders,
         intro:
           "**Thunderbird can recreate Superhuman’s splits with filters and saved searches**, but not its keyboard-first routine.",
         good: [

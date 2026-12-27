@@ -85,8 +85,8 @@
       "t": "Eine vertonte Episode in Audacity 4, mit einer farbigen Spur jeweils für Erzähler, Titelmusik, Hintergrundmusik und Schlussmusik"
     },
     "rev:audacity:perf": {
-      "h": "66a9a48f2774",
-      "t": "**Audition und Audacity lassen Sie weniger warten, wenn eine lange Aufnahme zum Export bereit ist.** Die Spitzen in einer halbstündigen Aufnahme zu begrenzen und sie zu speichern dauerte bei beiden etwa sieben Sekunden, bei SoundCraft etwa 49 Sekunden. Diese Wartezeit fällt bei jedem erneuten Export an.\n\nEine lange Aufnahme zu öffnen und ein Dutzend kurzer Spuren zu mischen dauerte bei allen drei Apps nur wenige Sekunden. Das gibt also keinen Ausschlag. Das sind die einzigen Aufgaben, die wir gemessen haben."
+      "h": "c162f16bf8b6",
+      "t": "**Audition und Audacity lassen Sie weniger warten, wenn eine lange Aufnahme zum Export bereit ist.** Das Begrenzen und Speichern einer halbstündigen Aufnahme dauert in beiden nur wenige Sekunden, verglichen mit nahezu einer Minute in SoundCraft, eine Pause, die Sie bei jedem erneuten Export spüren.\n\nDas Öffnen einer langen Aufnahme und das Mischen eines Dutzends kurzer Spuren sind in allen drei schnell genug, um die Entscheidung nicht zu beeinflussen. Andere Bearbeitungsaufgaben und Effekte wurden nicht gestoppt."
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -141,8 +141,8 @@
       "t": "Behalten Sie Ihre ursprüngliche Audition-Session für spätere Änderungen. Ihre Schnitte und Effekte bleiben in Audacity nicht bearbeitbar."
     },
     "rev:audacity:compat.table.caption": {
-      "h": "45d38e91b527",
-      "t": "Die 20 Dateien waren fünf Sekunden lange Monoaufnahmen, die unter Linux bearbeitet wurden. Wir haben geprüft, wie sie in Audition aussehen, nicht wie sie klingen."
+      "h": "49a374fbc8c6",
+      "t": "Getestet an kurzen Mono-WAV-Dateien. Wir prüften, wie die Wellenformen in Audition aussahen, nicht, wie sie klingen."
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -165,8 +165,8 @@
       "t": "20 von 20 bestanden"
     },
     "rev:audacity:compat.table.row[1].c[1]": {
-      "h": "037a2591e5ca",
-      "t": "Die Änderungen waren intakt, als Audition alle 20 kurzen Mono-WAV-Dateien öffnete. Audacity fügte außerdem außerhalb der bearbeiteten Sekunde ein sehr leises Rauschen hinzu, das in der normalen Ansicht von Audition kaum zu sehen ist."
+      "h": "ea7b2842e030",
+      "t": "Kurze Mono-WAV-Bearbeitungen kamen in Audition intakt zurück, obwohl Audacity sehr schwaches Rauschen außerhalb des bearbeiteten Teils hinzufügen kann, zu klein, um es in der normalen Ansicht von Audition zu sehen."
     },
     "rev:audacity:compat.table.row[2].c[0]": {
       "h": "95437deb43c9",
@@ -229,8 +229,8 @@
       "t": "Kann man einen Piepton entfernen, ohne die Wörter davor und danach zu beeinträchtigen?"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
-      "h": "26ec906e8db9",
-      "t": "**Sie können einen Klang nach seiner Tonhöhe und seiner Position auswählen**, sodass ein einzelner Piepton nicht gleich den ganzen Moment kosten muss. Wir haben diese Auswahl in Audacity und Audition erstellt."
+      "h": "09823281cf50",
+      "t": "**Sie können einen Ton nach seiner Tonhöhe und seiner Zeit auswählen**, sodass ein einzelner Störton nicht den ganzen Moment kostet. Sowohl Audacity als auch Audition lassen Sie einen Ton auf diese Weise einkreisen."
     },
     "rev:audacity:story:beep.b[1].img[0].alt": {
       "h": "1fdfc29859d5",
@@ -345,8 +345,8 @@
       "t": "Beide lernen das Rauschen aus einer ruhigen Stelle und entfernen es dann aus dem restlichen Audio."
     },
     "rev:audacity:note:spectral-selection": {
-      "h": "1cbf89127402",
-      "t": "Wir haben in beiden Apps einen Piepton nach Zeit und Frequenz ausgewählt. Wir haben nicht versucht, ihn zu entfernen."
+      "h": "e077ecc753dc",
+      "t": "Beide Apps lassen Sie einen Signalton nach Zeit und Frequenz auswählen; wir haben das Entfernen nicht ausprobiert."
     },
     "rev:audacity:note:multitrack": {
       "h": "46915439c07f",

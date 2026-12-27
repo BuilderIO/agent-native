@@ -1088,7 +1088,10 @@ it("gives every English comparison a table and sourced questions that start clos
         assert.include(html, source);
         assert.include(markdown ?? "", source);
       }
-      assert.notInclude(html, "/apps/store/");
+      assert.include(html, "/apps/store/meetily/");
+      assert.include(html, "/download/#store=app/meetily");
+      assert.notInclude(html, "/apps/store/anarlog/");
+      assert.notInclude(html, "/apps/store/yogurt/");
     }
     const { placed } = studyPictures(slug, [
       ...(group?.apps ?? []),

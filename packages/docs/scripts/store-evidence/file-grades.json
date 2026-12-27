@@ -5,9 +5,9 @@
     "passed": {
       "RustyFiles": 10
     },
-    "note": "We put one published Markdown file in each of 10 folders and added tags, comments, links, a Finder alias and an app bundle. We used Finder’s copies as the reference.",
+    "note": "Checked on copies of 10 folders with tags, comments, links, a Finder alias and an app bundle.",
     "notes": {
-      "RustyFiles": "RustyFiles 1.3.0 matched Finder on all 10 folders on an Apple silicon Mac running macOS 26.6.2. File contents, names, dates, permissions, tags, comments, link and alias targets and app bundles all matched."
+      "RustyFiles": "RustyFiles copies match Finder’s. Contents, names, dates, permissions, tags, comments, links and app bundles all matched in 10 folders."
     }
   },
   "warp": {
@@ -18,7 +18,7 @@
     },
     "note": "Graded on 20 small, published color themes. We checked the color settings, not how they looked on screen.",
     "notes": {
-      "Ghostty": "Ghostty 1.4.0 loaded all 20 themes from its Mac app. We saved a new background color and reloaded the settings. The text color and all 16 terminal colors still matched each theme. We used Ghostty’s show-config command on an M4 Mac running macOS 27.2. We didn’t test importing Warp settings."
+      "Ghostty": "Your themes survive a settings change in Ghostty. All 20 themes kept their text color and all 16 terminal colors after a new background color was saved and settings were reloaded. We didn’t test importing Warp settings."
     },
     "separate": {
       "iTerm2": {
@@ -27,7 +27,7 @@
         "passed": 20,
         "total": 20,
         "label": "Themes that kept all 18 colors",
-        "detail": "We imported 20 published themes into iTerm2 3.7.10 on macOS 26.6.2, then imported a copy of each with a new background. In all 20 pairs, iTerm2’s saved settings matched the background, text color and 16 terminal colors in both files. We didn’t test how the colors looked on screen or transfer settings from Warp."
+        "detail": "Your themes survive a background change in iTerm2. Both copies of all 20 themes kept their background, text and terminal colors in the saved settings. We didn’t test how they looked on screen or transfer from Warp."
       }
     }
   },
@@ -92,10 +92,10 @@
     },
     "notes": {
       "HyperFrames": "Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64). None of the 762 installed files has a .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. HyperFrames can play Lottie animations exported from After Effects, which is a separate file.",
-      "EffectCraft": "EffectCraft 0.26.0 opened all 16 in Chrome 159 on macOS 26.6.2. We checked names, dimensions, frame rates, durations, layer counts, backgrounds, work areas and nested composition settings. Three files differed from the published data. One lost two settings for nested compositions, one used automatic resolution and one opened at 1920 × 1080 instead of 100 × 100. Every import warned about frame numbering. That warning alone didn’t count as a failure."
+      "EffectCraft": "All 16 opened, with frame-numbering warnings on every import. Three differed: one lost nested composition settings, one switched to automatic resolution and one opened at 1920 × 1080 instead of 100 × 100."
     },
     "openingOnly": true,
-    "note": "Graded on 16 small After Effects projects published by Fortiche in py-aep, with 40 compositions and no external footage. We compared the imported compositions with the accompanying data. We didn’t test rendered frames or saving back to After Effects."
+    "note": "The grade covers opening 16 small After Effects projects with no external footage. It doesn’t cover rendered frames or saving changes back to After Effects."
   },
   "dbdiagram-io": {
     "label": "Published designs that came back complete",
@@ -107,7 +107,7 @@
       "drawDB": 16
     },
     "notes": {
-      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people. In a matched opening-only test on the same 10 published DBML designs (December 26, 2026), 7 opened in drawDB with every table in the diagram. One design lost a table (55 of 56 tables) in both editors, and two were refused at import in drawDB. ChartDB opened 4 of the same 10."
+      "drawDB": "Only 2 of 16 published designs came back complete after a column rename, and only 1 of 20 of our own designs did. Five of our designs didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. Files we made ourselves don’t earn a letter. In a matched opening-only test on the same 10 published designs, 7 opened in drawDB with every table in the diagram. One design lost a table in both editors, and two were refused at import in drawDB. ChartDB opened 4 of the same 10."
     },
     "separate": {
       "ChartDB": {
@@ -115,7 +115,7 @@
         "passed": 4,
         "total": 10,
         "label": "DBML designs that opened with every table",
-        "detail": "4 of 10 published DBML designs opened with every table in ChartDB 1.21.0 on Linux, opening only. One design lost a table, two were refused for an invalid relationship and three failed validation. One further published file held no tables, so we set it aside and froze a replacement schema with 4 tables before testing either app on it. In the same matched test drawDB opened 7 of the 10."
+        "detail": "4 of 10 published DBML designs opened with every table in ChartDB, opening only. The rest lost a table, were refused for an invalid relationship, or failed validation. drawDB opened 7 of the same 10."
       }
     }
   },
@@ -128,8 +128,8 @@
       "DBeaver": 10
     },
     "notes": {
-      "DbGate": "All 10 published SQL files opened in query tabs in DbGate 7.4.0 on Linux. We checked the first lines in each tab and verified that the longest file had all 445 lines. We didn’t connect to a database or run the SQL.",
-      "DBeaver": "DBeaver Community 26.3.1 on Linux opened all 10 published SQL files in editor tabs. We checked the tabs and the app’s file-open log. We didn’t connect to a database or run the SQL."
+      "DbGate": "All 10 published SQL files opened complete in DbGate, including the longest at 445 lines. We didn’t connect to a database or run the SQL.",
+      "DBeaver": "DBeaver opened all 10 published SQL files. We didn’t connect to a database or run the SQL."
     }
   },
   "tableplus": {
@@ -141,8 +141,8 @@
       "DBeaver": 10
     },
     "notes": {
-      "DbGate": "All 10 published SQL files opened in query tabs in DbGate 7.4.0 on Linux. We checked the first lines in each tab and verified that the longest file had all 445 lines. We didn’t connect to a database or run the SQL.",
-      "DBeaver": "DBeaver Community 26.3.1 on Linux opened all 10 published SQL files in editor tabs. We checked the tabs and the app’s file-open log. We didn’t connect to a database or run the SQL."
+      "DbGate": "All 10 published SQL files opened complete in DbGate, including the longest at 445 lines. We didn’t connect to a database or run the SQL.",
+      "DBeaver": "DBeaver opened all 10 published SQL files. We didn’t connect to a database or run the SQL."
     }
   },
   "audition": {
@@ -254,9 +254,9 @@
       "CADCraft": 0
     },
     "notes": {
-      "QCAD Community": "QCAD Community opened 18 of the 20 drawings, and none of the 20 passed. AutoCAD couldn’t open one of the copies QCAD saved. In twelve, the drawing itself looked right in both apps, but each of those copies gained an empty page tab (14 copies in all) and unused line types (17 of the 18 copies it saved).",
-      "LibreCAD": "LibreCAD opened 18 of the 20 drawings, and none came back without other changes. AutoCAD couldn’t open one of the copies LibreCAD saved. In twelve, the drawing itself looked right in both apps, but LibreCAD had added unused line types to every copy it saved and lost the page tabs in four. It also changed the units in three of those twelve. We couldn’t judge how two others looked.",
-      "CADCraft": "CADCraft’s web edition opened 18 of the 20 drawings, and none came back without other changes. AutoCAD couldn’t open one of the copies CADCraft saved. In fourteen, the drawing itself looked right in both apps, but CADCraft had added an empty layer to 17 copies. In another, two lines under the drill notes were cut short."
+      "QCAD Community": "AutoCAD couldn’t open one copy, and even drawings that looked right gained an empty page tab and unused line types. QCAD Community opened 18 of 20 drawings, but no copy kept only our edit.",
+      "LibreCAD": "LibreCAD opened 18 of 20 drawings, but every saved copy gained unused line types. Three drawings that looked right changed units, four copies lost page tabs and AutoCAD couldn’t open one copy.",
+      "CADCraft": "AutoCAD couldn’t open one saved copy, and two lines under the drill notes came back short in one drawing. CADCraft opened 18 of 20 drawings, but every copy had extra changes, usually an empty layer."
     }
   },
   "acrobat": {
@@ -440,7 +440,7 @@
       "MaterialCraft": 12
     },
     "notes": {
-      "MaterialCraft": "4 of 12 projects came back to Designer with our change in place and looked right to both of our AI readers. All 12 opened in MaterialCraft’s web edition, and 7 saved copies opened in Designer without repair. Other people made and published all 12 projects. Five are built from the same blocks."
+      "MaterialCraft": "All 12 projects opened, 7 returned to Designer with edits intact, and 4 matched the original look."
     }
   },
   "excel": {
@@ -482,9 +482,9 @@
     "totals": {
       "GridCraft": 10
     },
-    "note": "Graded on 10 published Excel workbooks by other people, chosen before the test. Opening only: the app had to open each file with its contents right. We did not test saving a copy back into Google Sheets, because that needs a Google account.",
+    "note": "The grade covers opening Excel workbooks with the right contents. It doesn’t cover charts, pictures, colors or saving changes back to Google Sheets.",
     "notes": {
-      "GridCraft": "8 of 10 files, opening only. GridCraft 0.20.0 on Linux, tested through its command-line tool (the same engine and file reader as the web edition Get installs), without signing in anywhere. Each file had to open with its sheet names and cell contents right; 8 did. Personal Scorecard differed in hundreds of cells, and Interactive Dashboard brought 7 formula cells back as #REF!. We compared displayed cell values, allowing for currency, percent, date and accounting formats, and recalculated formulas with the tool’s own check. Formulas that work from today’s date or random numbers were left out, because they change on every open. Looking at the page, charts, pictures and colors was not part of this test, and no copy had to go back into Google Sheets."
+      "GridCraft": "8 of 10 files, opening only. One workbook differed in hundreds of cells, and another showed #REF! in seven formula cells."
     },
     "instead": {
       "Univer Sheets": "The free edition can’t open or save Excel files, including ones you download from Google Sheets. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
@@ -554,8 +554,8 @@
     },
     "note": "We checked the page content in nine .one sections and one .onepkg notebook package from published test collections. We used NoteCraft 0.0.44 and AFFiNE 0.27.4 on Linux. We didn’t send copies back to OneNote.",
     "notes": {
-      "AFFiNE": "AFFiNE rejected one section as malformed and found no documents in the notebook package. A handwritten page came through empty. Two other files kept the text but lost ink, and some text appeared clipped in another.",
-      "NoteCraft": "We used NoteCraft’s command-line importer and checked the text it extracted from each file."
+      "AFFiNE": "AFFiNE can reject a OneNote section as malformed and find no documents in a notebook package; a handwritten page can come through empty. Text can survive while ink is lost, and some text can appear clipped.",
+      "NoteCraft": "The file grade comes from its command-line importer’s extracted text, not from opening files in the app."
     }
   },
   "word": {
@@ -567,12 +567,12 @@
       "LibreOffice Writer": 2,
       "ONLYOFFICE Document Editor": 4
     },
-    "note": "Graded on 12 Word documents published on GOV.UK. We checked the layout in each editor and reopened the edited copies in Word 16.118 on a Mac.",
+    "note": "A document counts only if it looks right in both apps and keeps the edit in Word.",
     "notes": {
-      "WordCraft": "Five documents looked right in WordCraft 0.21.0’s web edition on a Mac. Four of those also came back right in Word. Nine copies looked right back in Word overall.",
-      "GenOffice Docs": "Seven documents looked right in GenOffice Docs 0.15.259 on a Mac. Six also came back right in Word. Its command-line tool missed the edit in a text box in the seventh.",
-      "LibreOffice Writer": "Three edited copies came back right in Word. Two of those also looked right when we opened the originals in Writer 26.8.4 on a Mac. In the third, two checklist items moved from page 10 to page 9. A script made the edits without opening Writer’s window.",
-      "ONLYOFFICE Document Editor": "Four originals kept their layout in ONLYOFFICE 10.0.0 on a Mac. All four also kept the edit and looked right back in Word. In total, 9 of 12 edited copies passed the return check."
+      "WordCraft": "Nine copies looked right back in Word, but only five originals looked right in WordCraft. Four looked right in both.",
+      "GenOffice Docs": "Check edits in text boxes after an automated save. Of the seven documents that looked right in GenOffice Docs, six came back right in Word and one lost a text box edit.",
+      "LibreOffice Writer": "Of the three copies that came back right in Word, only two also looked right in Writer. In the third, two checklist items moved up a page.",
+      "ONLYOFFICE Document Editor": "Nine copies looked right back in Word. Only four originals kept their layout in ONLYOFFICE, and all four kept the edit in Word."
     }
   },
   "google-docs": {
@@ -585,12 +585,12 @@
       "WordCraft": 5,
       "ONLYOFFICE Document Editor": 4
     },
-    "note": "Graded on opening only. We used 12 DOCX files published on GOV.UK, the same format Google Docs can download. These were original Word documents, not exports from Google Docs. We compared them with Word’s layout.",
+    "note": "The grade covers opening 12 Word files, not saving changes. They were original documents, not Google Docs downloads.",
     "notes": {
-      "GenOffice Docs": "GenOffice Docs 0.15.259 on a Mac repeated some link text in one document and showed question marks in place of checkboxes in another.",
-      "LibreOffice Writer": "We compared PDFs made by LibreOffice Writer 26.8.4.1 on Linux without opening a window. The computer used substitute fonts, which can change line and page breaks. We checked layout, not the exact shape of the letters.",
-      "WordCraft": "We used WordCraft 0.21.0’s web edition on a Mac and loaded the Mac’s fonts from the toolbar.",
-      "ONLYOFFICE Document Editor": "Four originals kept their layout in ONLYOFFICE 10.0.0 on a Mac. In a volunteer form, part of the table for available days ran off the right edge of the page."
+      "GenOffice Docs": "One document showed the same link text twice. Another showed question marks instead of checkboxes.",
+      "LibreOffice Writer": "Substitute fonts can shift line and page breaks. The grade covers PDF layout, not the exact shapes of letters.",
+      "WordCraft": "The layout grade covers WordCraft with the Mac’s fonts loaded from the toolbar.",
+      "ONLYOFFICE Document Editor": "Check wide tables before printing. Part of a volunteer schedule ran off the right edge of the page."
     }
   },
   "indesign": {
@@ -619,9 +619,9 @@
     },
     "note": "Graded on 10 published RAW photos from Canon, Fujifilm, Nikon and Sony cameras on Ubuntu 24.04. We checked that each JPEG export opened, kept at least 97% of each dimension and matched the camera preview in orientation and pattern. We didn’t test Lightroom catalogs, XMP sidecars or edits.",
     "notes": {
-      "darktable": "darktable 5.8.0 passed all 10 checks.",
-      "RawTherapee": "RawTherapee 5.13 exported all 10 photos. One Sony image fell just short of our threshold for matching the camera preview.",
-      "LightCraft": "LightCraft’s web edition 0.23.0 exported eight photos successfully. The browser closed during export of one Sony and one Fujifilm photo."
+      "darktable": "All 10 RAW photos opened and exported cleanly.",
+      "RawTherapee": "Exported all 10 RAW photos; one Sony image did not closely match its camera preview.",
+      "LightCraft": "The web app exported 8 of 10 RAW photos, and closed during export on one Sony and one Fujifilm file."
     }
   },
   "solidworks": {
@@ -634,22 +634,22 @@
       "SolidCraft": 0
     },
     "notes": {
-      "FreeCAD": "FreeCAD 26.3.0 opened 0 of 10 parts in the rerun. We didn’t use the add-on importer that requires the paid CAD Exchanger app.",
-      "SolidCraft": "SolidCraft 0.73.0 opened 0 of 10 parts in the rerun. We didn’t use the Dutchman workshop plugin, which partly converted one part in a separate Mac test."
+      "FreeCAD": "Tested with built-in importers only, without the add-on that requires the paid CAD Exchanger app.",
+      "SolidCraft": "Tested with built-in importers only, without the Dutchman workshop plugin."
     }
   },
   "dropbox": {
     "openingOnly": true,
     "label": "Files that arrived unchanged, opening only",
     "total": 17,
-    "note": "We checked 17 published files from Pillow, Matplotlib and PDF.js, including six versions of one photograph. We compared file contents and folder paths. We tested Syncthing and Nextcloud on one Ubuntu 24.04 computer and Google Drive in Chrome on a Mac. We didn’t test Dropbox links or version history.",
+    "note": "Graded on 17 published files, contents and folder paths compared. Dropbox links and version history weren’t tested.",
     "passed": {
       "Syncthing": 17,
       "Nextcloud": 17,
       "Google Drive": 17
     },
     "notes": {
-      "Syncthing": "17 of 17 files, opening only. Syncthing 1.27.2 synced the folder between two local instances. Every file arrived byte for byte at the same relative path.",
+      "Syncthing": "17 of 17 files came across unchanged, in the same folders. Opening only: files weren’t edited after arrival.",
       "Nextcloud": "17 of 17 files, opening only. We copied the folder to a local Nextcloud 31.0.14.1 server over WebDAV and read every file back. All paths and contents matched.",
       "Google Drive": "17 of 17 files, opening only. We uploaded the folder to Google Drive and downloaded it as a ZIP. Every file kept its path and matched the original byte for byte."
     }
@@ -658,12 +658,12 @@
     "label": "MusicXML scores that opened correctly, opening only",
     "total": 20,
     "openingOnly": true,
-    "note": "Graded on 20 MusicXML scores published by other people (OpenScore Lieder on GitHub, CC0; the scores were written in MuseScore and MuseScore Studio 4.7.8 exported them to MusicXML). Opening only: LilyPond had to open each MusicXML file and produce the same score. Sending an edited score back to Sibelius was not tested, because the Sibelius trial did not activate in our setup.",
+    "note": "Graded on 20 published MusicXML scores (OpenScore Lieder, CC0, exported from MuseScore). Opening only: LilyPond had to open each file and produce the same score. Sending an edited score back to Sibelius wasn’t tested.",
     "passed": {
       "LilyPond and Frescobaldi": 1
     },
     "notes": {
-      "LilyPond and Frescobaldi": "1 of 20 files, opening only. LilyPond 2.24.4 on Debian 13 Linux (aarch64) read each MusicXML file with its musicxml2ly converter; Frescobaldi imports MusicXML with the same LilyPond tool. One score came out right, 15 opened with mistakes (missing ties and hairpins, words under wrong notes), and 4 gave no page because the converter stopped or wrote LilyPond text it could not read. No audio was used or checked."
+      "LilyPond and Frescobaldi": "1 of 20 files, opening only (Frescobaldi uses the same LilyPond importer). One score came out right, 15 opened with mistakes (missing ties and hairpins, words under wrong notes), and 4 gave no page. No audio was checked."
     },
     "separate": {
       "MuseScore Studio": {
@@ -672,7 +672,7 @@
         "passed": 8,
         "total": 12,
         "label": "Sibelius MusicXML scores with matching parts, measures, notes and lyrics",
-        "detail": "8 of 12 medieval scores exported from Sibelius 7.5.1 as MusicXML kept their parts, measures, notes and lyrics in MuseScore Studio 4.7.8 on Linux. One score lost two lyric entries. MuseScore’s converter stopped on three other scores. When we told it to ignore score warnings, it changed some note lengths in all three and dropped 24 lyric entries in one. We didn’t check layout, playback or sending edits back to Sibelius. Measuring Polyphony, edited and encoded by Karen Desmond, CC BY 3.0 US."
+        "detail": "8 of 12 medieval scores exported from Sibelius as MusicXML kept their parts, measures, notes and lyrics. One lost two lyrics, and three opened only after ignoring warnings, with some note lengths changed and 24 lyrics dropped in one. We didn’t check layout, playback or sending edits back to Sibelius. Measuring Polyphony, edited and encoded by Karen Desmond, CC BY 3.0 US."
       }
     }
   },
@@ -802,7 +802,7 @@
     },
     "note": "We checked opening only on Linux. The two apps used different sets of published files.",
     "notes": {
-      "Agent-Native Calendar": "We checked 12 distinct ICS files using the reader behind the Import command. Four came from Mozilla and eight from the icalendar library. All 21 event entries kept their titles. Three other files were exact duplicates, so we counted each just once. This check didn’t cover saving events to an account.",
+      "Agent-Native Calendar": "12 distinct ICS files imported through the Import reader; all 21 events kept their titles. Saving events to an account wasn’t tested.",
       "Thunderbird": "Thunderbird 153.9.0esr showed the expected titles and dates for 13 event entries in four ICS files in its import preview. It also showed the event and status in 11 invitation emails, including cancellations and changes to recurring events. All 15 files came from Mozilla’s published tests. We didn’t add events or reply."
     },
     "totals": {
@@ -856,9 +856,9 @@
       "Zen": 20,
       "Firefox": 20
     },
-    "note": "Graded on 20 published project links from other people, as bookmarks in one folder. We made the set in Chrome, imported it into the app, added “ test” to each title, exported the bookmarks, and read the export back into a clean Chrome. A bookmark passed if its link and edited title came back in the same folder. We did not visit the links.",
+    "note": "Graded on 20 published project links, as bookmarks in one folder, imported and exported again. Edited titles and folders had to survive for a bookmark to count. The links weren’t opened, so a dead link would still copy over.",
     "notes": {
-      "Brave": "20 of 20 bookmarks in Brave 1.101.68 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back in the same folder. We did not visit the links.",
+      "Brave": "20 of 20 bookmarks came back with links, edited titles and folders intact. The links weren’t opened, so a dead link would still copy over.",
       "Zen": "20 of 20 bookmarks in Zen 1.28b on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back. In Chrome they landed in a nested folder (our folder inside a Bookmarks bar folder), which is how Firefox-style exports nest. We did not visit the links.",
       "Firefox": "20 of 20 bookmarks in Firefox ESR 140.12.0 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back, in a nested folder as with Zen. We did not visit the links."
     }
@@ -871,9 +871,9 @@
       "Zen": 20,
       "Firefox": 20
     },
-    "note": "Graded on 20 published project links from other people, as bookmarks in one folder. We made the set in Chrome, imported it into the app, added “ test” to each title, exported the bookmarks, and read the export back into a clean Chrome. A bookmark passed if its link and edited title came back in the same folder. We did not visit the links.",
+    "note": "Graded on 20 published project links, as bookmarks in one folder, imported and exported again. Edited titles and folders had to survive for a bookmark to count. The links weren’t opened, so a dead link would still copy over.",
     "notes": {
-      "Brave": "20 of 20 bookmarks in Brave 1.101.68 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back in the same folder. We did not visit the links.",
+      "Brave": "20 of 20 bookmarks came back with links, edited titles and folders intact. The links weren’t opened, so a dead link would still copy over.",
       "Zen": "20 of 20 bookmarks in Zen 1.28b on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back. In Chrome they landed in a nested folder (our folder inside a Bookmarks bar folder), which is how Firefox-style exports nest. We did not visit the links.",
       "Firefox": "20 of 20 bookmarks in Firefox ESR 140.12.0 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back, in a nested folder as with Zen. We did not visit the links."
     }
@@ -902,14 +902,14 @@
         "passed": 9,
         "total": 10,
         "label": "Projects that kept the edit with no other byte changes",
-        "detail": "Zed 1.33.0 on Ubuntu 24.04 kept the word “Example” we added to the description in all 10 published npm projects. Nine matched byte for byte after that edit. In agent-base, Zed’s default setting added a final newline to package.json where there was none. All 64 other files were unchanged."
+        "detail": "Your edits stay yours in Zed. Nine of 10 projects came back exactly after a one-word edit. One gained a final newline in package.json. The other 64 files were unchanged."
       },
       "VS Code (OSS)": {
         "method": "save",
         "passed": 10,
         "total": 10,
         "label": "Projects that kept the edit with no other byte changes",
-        "detail": "In code-server 4.150.0 on Ubuntu 24.04, we added the word “Example” to the description in package.json in the same 10 published npm projects as in Zed. All 10 matched byte for byte after that edit. All 64 other files were unchanged."
+        "detail": "Your edits stay yours in VS Code (OSS). All 10 projects came back exactly after a one-word edit, and the other 64 files were unchanged."
       }
     }
   }

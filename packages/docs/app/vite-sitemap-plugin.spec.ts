@@ -204,8 +204,9 @@ describe("docs agent web generation", () => {
     expect(rows?.find((line) => line.includes("[LibreOffice Calc]"))).toMatch(
       /; Performance · B · 77\/100/,
     );
+    // oracle-change: Zen keeps its score with the revised Arc timing caveat.
     expect(rows?.find((line) => line.includes("[Zen]"))).toMatch(
-      /; Performance · A · 100\/100 \(We timed Chrome, Brave and Zen against each other\./,
+      /; Performance · A · 100\/100 \(Arc wasn’t timed here, so these grades don’t say how they compare with Arc\./,
     );
     expect(ranked).not.toHaveLength(0);
     expect(rows).toHaveLength(ranked.length);

@@ -87,14 +87,14 @@ export const todoistAlternatives: AlternativesGuide = {
       intro:
         "Super Productivity is a free task list with **a timer on every task and a plan for each day**.",
       slides: [
+        {
+          src: "/store-preview/guides/super-productivity/super-productivity-timer.png",
+          alt: "Super Productivity's Today screen in the web app: the timer is running on Sketch the garden layout, showing 1m spent against its 30m estimate, and Working today reads 1m in the header",
+          width: 1280,
+          height: 320,
+        },
         clipSlide(superProductivityTasks),
         clipSlide(superProductivityPriority),
-        {
-          src: "/store-preview/apps/super-productivity.webp",
-          alt: "Today’s tasks in Super Productivity, each with a project and a time estimate, and the estimate for the whole day above them",
-          width: 2880,
-          height: 1800,
-        },
         {
           src: "/store-preview/apps/super-productivity-2.webp",
           alt: "Super Productivity’s planner with three days side by side and the planned and available hours for each day",
@@ -180,6 +180,10 @@ export const todoistAlternatives: AlternativesGuide = {
       intro:
         "Vikunja is a free task app for **shared projects you can run on your own server**.",
       slides: [
+        {
+          src: "/store-preview/guides/vikunja/sharing-permissions-vikunja.webp",
+          alt: "Vikunja's link-share form with the Permission menu open on Read only, with Read & write and Admin also offered, and an empty optional password field",
+        },
         {
           src: "/store-preview/guides/todoist/board-vikunja.webp",
           alt: "Vikunja with the exhibition tasks as cards on a board",
@@ -274,12 +278,12 @@ export const todoistAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Importer offered" },
             { status: "partial", text: "Columns decide the result" },
-            "On your own server the Todoist option starts switched off. With Vikunja’s own CSV column choices, **tasks would arrive untitled and without dates**.",
+            "On your own server the Todoist option starts switched off. For CSV files, map the columns yourself or **tasks can arrive untitled and without dates**.",
           ],
         },
       ],
     },
-    body: "**Move one project first and compare it with the original.** Neither app was tested with a real Todoist account.\n\nIn our small CSV test, Vikunja dropped the date and repeat from a task due “every Friday” without warning.",
+    body: "**Move one project first and compare it with the original.** Neither app was tested with a real Todoist account.\n\nA CSV import in Vikunja can drop both the date and repeat from a task due “every Friday” without warning.",
     evidence: {
       label: "Vikunja’s guide to import and export",
       href: "https://vikunja.io/help/import-and-export/",

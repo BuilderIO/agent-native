@@ -129,8 +129,8 @@
       "t": "**輸出格式只有 JPG、PNG、WebP 和 ICO。** 它可以開啟 AVIF 和 JPEG XL，但無法儲存成這兩種格式。"
     },
     "alt:tinypng:app:mazanoke.rev.bad[2]": {
-      "h": "8c6725e7dfc0",
-      "t": "**輸出大型 PNG 可能需要很久。** 我們測試的大型照片，轉成 WebP 不到三秒，轉成 PNG 則花了一分多鐘。"
+      "h": "51401d4928e3",
+      "t": "**大型 PNG 匯出可能要花很久。** 將非常大的照片匯出為 PNG 可能要超過一分鐘，WebP 只要幾秒。"
     },
     "alt:tinypng:app:mazanoke.rev.bad[3]": {
       "h": "8031445883b6",
@@ -333,8 +333,8 @@
       "t": "不論使用哪款工具，標誌都請**保留原始 SVG**。"
     },
     "alt:tinypng:compat.table.caption": {
-      "h": "b685ce2e4f0c",
-      "t": "Squoosh 能否支援 HEIC 取決於你的瀏覽器。在 MAZANOKE 預設的 80% 畫質下，五張照片縮小了 8% 到 62%；四個小型符號存成最多 256 色的 PNG 後，檔案反而增加了 9% 到 20%。"
+      "h": "692e27c6129e",
+      "t": "Squoosh 的 HEIC 支援取決於你的瀏覽器。使用 MAZANOKE 的預設設定時，照片縮小了，小型索引 PNG 圖示卻變大，所以取代原始檔案前請檢查檔案大小。"
     },
     "alt:tinypng:compat.table.col[0]": {
       "h": "bb9738102ce4",
@@ -385,8 +385,8 @@
       "t": "比較免費的 TinyPNG 替代方案"
     },
     "orig:tinypng:perf.summary": {
-      "h": "c6c99b37130e",
-      "t": "**處理大型 WebP 時，MAZANOKE 最快完成。**處理 PNG 時，Squoosh 的 Browser PNG 約花兩秒，MAZANOKE 則花了一分 45 秒。\n\nSquoosh 會保留每個像素；MAZANOKE 則會減少色彩，並將檔案縮小到原本的三分之一。如果 OxiPNG 卡住了，可以試試 Browser PNG；我們測試時也遇到這種情況。\n\nPNG 匯出速度慢，拉低了 MAZANOKE 的評分。我們沒有測量 TinyPNG 線上服務的速度。"
+      "h": "204652e09133",
+      "t": "**MAZANOKE 在 WebP 方面較快，Squoosh 的 Browser PNG 在大型 PNG 方面則快得多。** Squoosh 保留每個像素，MAZANOKE 減少顏色，存出的檔案只有三分之一大小。\n\n如果 OxiPNG 在大型圖片上停住，試試 Browser PNG（我們就遇到停住）。緩慢的 PNG 匯出拉低了 MAZANOKE 的評級，TinyPNG 因為在自己的伺服器上執行，所以沒有計時。"
     },
     "orig:tinypng:perf.scope": {
       "h": "694dea681fb9",
@@ -413,8 +413,8 @@
       "t": "**使用 MAZANOKE 縮小電腦中的整個資料夾，**不受 TinyPNG 的 5 MB 限制。**使用 Squoosh 檢查單張照片的細節，**再儲存檔案。\n\n**如果您的網站會自動壓縮新上傳的圖片，或需要移除背景，請繼續使用 TinyPNG。** 這兩款免費工具都會在本機處理，不必上傳原始檔。\n\nSquoosh 的主要程式碼最後一次更新是在 2024 年 8 月；MAZANOKE 最新的穩定版則於 2026 年 9 月發布。"
     },
     "cmp:tinypng:method": {
-      "h": "e83dd6f60d5a",
-      "t": "我們根據開發者提供的文件和公開程式碼，比較了 TinyPNG 免費網站、標準版 Squoosh 網頁應用程式和 MAZANOKE 網頁應用程式。Squoosh 必須透過 Agent-Native 中的 Compress multiple images 模組才能批次處理。MAZANOKE 會在你的裝置瀏覽器中縮小檔案，也能使用其託管頁面或自行執行的副本。我們在 Mac 的 Chrome 中執行了自備的 1.1.7 版，保留原有設定，畫質設為 80%。我們測試了五張照片和四個小型 PNG 符號。照片的縮小幅度採用應用程式顯示的數值；符號則由我們自行比較檔案大小。\n\n評估開發情況時，我們計算應用程式有標示日期的版本發布的月份數。程式碼變更不算版本發布。\n\n本頁的使用者評論由 Gemini 模型協助分類。其開發者 Google 同時也是 Squoosh 的開發者。\n\nGoogle 是 Google LLC 的商標。本指南未經 Google 認可，也與 Google 沒有任何關聯。"
+      "h": "1ab93e7d077e",
+      "t": "我們使用製作團隊的文件與公開程式碼，比較 TinyPNG 的免費網站、標準版 Squoosh 網頁應用程式與 MAZANOKE 網頁應用程式。Squoosh 的批次選項需要 Agent-Native 中的 Compress multiple images 模組。MAZANOKE 在你的裝置瀏覽器中縮小檔案，可透過其託管頁面，或你自己執行的副本。我們在 Mac 的 Chrome 中執行自己那份 1.1.7 版副本，設定不動，品質為 80%。我們試了五張照片與四個小型 PNG 符號（以最高 256 色儲存）。在預設的 80% 品質下，五張照片縮小了 8% 到 62%（使用應用程式顯示的節省比例），四個小符號在我們自己比較檔案大小時則增大了 9% 到 20%。\n\n在「開發」方面，我們計算應用程式有帶日期發行的月份。程式碼變更不算發行。\n\nGemini 模型協助整理本頁的使用者評論。它的製作團隊 Google 也製作 Squoosh。\n\nGoogle 是 Google LLC 的商標。本指南並未獲得 Google 的背書，也與 Google 沒有關聯。"
     },
     "cmp:tinypng:row:shrink-jpeg-photos.note": {
       "h": "0d17de6ee48a",
@@ -529,8 +529,8 @@
       "t": "Hacker News，2025"
     },
     "cmp:tinypng:trial.summary": {
-      "h": "c6c99b37130e",
-      "t": "**處理大型 WebP 時，MAZANOKE 最快完成。** 至於 PNG，Squoosh 的 Browser PNG 花了大約 2 秒，MAZANOKE 則花了 1 分 45 秒。\n\nSquoosh 會保留每個像素，而 MAZANOKE 會減少色彩數量，將檔案縮小到原本的三分之一。如果 OxiPNG 卡住了，可以試試 Browser PNG，我們測試時也遇到這種情況。\n\nPNG 匯出速度較慢，拉低了 MAZANOKE 的評分。我們沒有測量 TinyPNG 線上服務的處理時間。"
+      "h": "204652e09133",
+      "t": "**MAZANOKE 在 WebP 方面較快，Squoosh 的 Browser PNG 在大型 PNG 方面則快得多。** Squoosh 保留每個像素，MAZANOKE 減少顏色，存出的檔案只有三分之一大小。\n\n如果 OxiPNG 在大型圖片上停住，試試 Browser PNG（我們就遇到停住）。緩慢的 PNG 匯出拉低了 MAZANOKE 的評級，TinyPNG 因為在自己的伺服器上執行，所以沒有計時。"
     },
     "cmp:tinypng:trial.method": {
       "h": "bb3cf7e5c4da",
@@ -541,8 +541,8 @@
       "t": "TinyPNG 會在自己的伺服器上縮小圖片，因此我們只測量能在自己的電腦上運作的應用程式。"
     },
     "cmp:tinypng:trial.gn[Squoosh]": {
-      "h": "84f506fe8f0e",
-      "t": "PNG 工作決定了這項評分。若不計這項工作，Squoosh 會拿到 C。我們測量的是 squoosh.app，不是 Get 安裝的略有不同的版本。"
+      "h": "1d2c8e688e46",
+      "t": "PNG 工作決定了這個評級。沒有它，Squoosh 會得到 C。這個評級針對 squoosh.app，不是 Get 安裝的修改版副本。"
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
       "h": "22f0789b797e",
@@ -671,6 +671,18 @@
     "gr:alternatives/tinypng:MAZANOKE:Compatibility.st": {
       "h": "9346653a9693",
       "t": "不適用"
+    },
+    "alt:tinypng:app:squoosh.slides[3].alt": {
+      "h": "8dd06872ba56",
+      "t": "Squoosh 中一張虛構的透明日落標誌，顯示在棋盤格背景上：右側的 OxiPNG 為 21.3 kB，而非原始檔案的 46.8 kB，並完整保留透明度"
+    },
+    "alt:tinypng:app:squoosh.slides[4].alt": {
+      "h": "d7f8c0c63771",
+      "t": "Squoosh 中同一張虛構的透明日落標誌，顯示在棋盤格背景上：右側的無損 WebP 為 18.1 kB，而非原始檔案的 46.8 kB，並完整保留透明度"
+    },
+    "alt:tinypng:cred[1].text": {
+      "h": "50cbe44f38f1",
+      "t": "Squoosh 原生透明度圖片：在 Linux 上的原版 Squoosh，日期為 2026 年 12 月 27 日，使用我們自製的透明標誌。我們解碼匯出的 OxiPNG 與 WebP 檔案，發現每個像素的透明度都與原始檔案相同。"
     }
   }
 }

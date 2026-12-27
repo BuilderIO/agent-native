@@ -1,3 +1,4 @@
+import { opencodeMention } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -115,7 +116,9 @@ export const claudeCodeAlternatives: AlternativesGuide = {
   },
   apps: {
     opencode: {
-      intro: "**OpenCode lets you switch models without leaving the project.**",
+      keepsWindow: true,
+      intro:
+        "**OpenCode lets you switch models without leaving the project.** To add the project files that matter, type @ in the message box and pick from the list that opens. Typing @src lists the src folder and its TypeScript files, so you can bring the right code into the request instead of describing it.",
       slides: [
         {
           src: "/store-preview/guides/claude-code/opencode-session.webp",
@@ -133,6 +136,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         },
       ],
       review: {
+        clip: opencodeMention,
         intro:
           "**You can keep working in the same project when you change models.** One developer switches models depending on the task and the limits of each plan.",
         good: [

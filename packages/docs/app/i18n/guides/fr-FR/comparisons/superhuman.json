@@ -81,8 +81,8 @@
       "t": "Le site de Superhuman"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "961811936345",
-      "t": "Thunderbird est une application de messagerie gratuite pour ordinateur, créée par Mozilla, qui **fonctionne avec Gmail et Microsoft 365 et conserve des copies hors ligne**."
+      "h": "12ef13b151f9",
+      "t": "Thunderbird est une application de messagerie bureau gratuite de Mozilla qui **fonctionne avec Gmail et Microsoft 365 et garde des copies hors ligne**. Dans le clip, Order est déjà dans Quick Filter avec 24 messages fictifs sélectionnés, et Tag 1 Important passe manuellement les lignes sélectionnées au rouge. Remove All Tags supprime ensuite toutes les étiquettes de la sélection - une aide au tri, pas une règle automatique."
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -561,8 +561,16 @@
       "t": "Discussion de la communauté Superhuman"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "a5953d12c308",
-      "t": "Thunderbird a obtenu sa note de vitesse dans notre test avec MailCraft. Superhuman ne faisait pas partie de ce test. Nous avons mesuré MailCraft et Thunderbird sous Linux, uniquement l'un contre l'autre, avec 100,000 messages fictifs dans un dossier local. Nous avons mesuré l'application bureau de MailCraft, et non la version web que Get installe. La recherche de Thunderbird était son filtre rapide. En comptant uniquement jusqu'à l'apparition des premiers résultats, Thunderbird aurait toujours un D."
+      "h": "23adb68890fe",
+      "t": "Thunderbird a obtenu sa note de vitesse lors de notre test avec MailCraft. Superhuman n'en faisait pas partie. Chronométré sous Linux dans un dossier local de 100,000 messages fictifs ; Outlook n'a pas été chronométré. L'application bureau de MailCraft a été chronométrée, pas l'édition navigateur ni Mac. La recherche de Thunderbird était son Quick Filter. Thunderbird obtiendrait toujours un D compté jusqu'aux premiers résultats."
+    },
+    "alt:superhuman:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "Thunderbird avec un dossier Orders fictif. Order est déjà dans Quick Filter et 24 messages sont sélectionnés. Tag 1 Important passe les lignes sélectionnées au rouge, puis Remove All Tags supprime toutes les étiquettes de la sélection et rétablit les lignes bleues."
+    },
+    "alt:superhuman:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Clip Thunderbird : notre enregistrement d’un dossier Orders fictif - aucun vrai message."
     }
   }
 }

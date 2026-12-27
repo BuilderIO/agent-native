@@ -101,8 +101,8 @@
       "t": "A paleta de comandos do Ghostty aberta sobre um log do Git, com ações digitadas e correspondentes listadas em painéis divididos"
     },
     "rev:ghostty:perf": {
-      "h": "828dcdaa0b0b",
-      "t": "**O Ghostty processou um log enorme de servidor em cerca de um minuto.** O Warp levou mais de seis minutos. O Ghostty também terminou a saída colorida e o texto em japonês mais rápido. Tudo em modo de tela cheia, sem histórico para rolar."
+      "h": "cb0b177082e4",
+      "t": "**O Ghostty lidou com saída enorme bem mais rápido que o Warp.** Um log de servidor enorme levou o Ghostty cerca de um minuto e o Warp mais de seis. Saída colorida e texto em japonês também foram mais rápidos no Ghostty."
     },
     "rev:ghostty:method[0][0]": {
       "h": "ffa316e2a66c",

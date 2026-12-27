@@ -173,13 +173,10 @@ export function FeatureCard({
   ) : (
     name
   );
+  const shape = video ?? dimensions;
+  const tall = !!shape && shape.width / shape.height < frameRatio;
   const clip = video && image && (
-    <div
-      className="rounded-[inherit]"
-      style={{
-        width: `min(100%, ${((video.width / video.height) * 100) / frameRatio}%)`,
-      }}
-    >
+    <div className="w-full rounded-[inherit]">
       <StoreVideo
         clip={video}
         poster={image}
@@ -200,13 +197,13 @@ export function FeatureCard({
       width={dimensions?.width}
       height={dimensions?.height}
       alt={imageAlt}
-      className={`absolute inset-0 size-full rounded-[inherit] object-contain ${hero ? "" : "object-bottom"}`}
+      className={`absolute inset-0 size-full rounded-[inherit] ${tall ? "object-cover object-top" : `object-contain ${hero ? "" : "object-bottom"}`}`}
     />
   );
   const headingBlock = (
     <>
       <h3
-        className={`m-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,40px)]" : "text-[clamp(20px,4.6cqw,28px)]"}`}
+        className={`m-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,40px)]" : "text-[clamp(18px,3.6cqw,22px)]"}`}
       >
         {title}
       </h3>
@@ -229,13 +226,14 @@ export function FeatureCard({
       )}
     </>
   );
-  // Every picture sits whole in the same frame, so the cards in a row match.
-  // Wide ones rest on the text below them. The hero's text is beside it.
+  // Every picture spans the same frame, so the cards in a row match. Wide ones
+  // rest on the text below them and tall ones lose their bottom edge. The
+  // hero's text is beside its picture, on one surface.
   const content = (
-    <div className={hero ? "store-hero" : "flex h-full flex-col"}>
+    <div className={hero ? "store-hero store-poster" : "flex h-full flex-col"}>
       {image && (
         <div
-          className={`relative grid shrink-0 justify-items-center ${hero ? "store-hero-picture items-center" : "items-end rounded-t-2xl"} ${video ? "pointer-events-none" : ""}`}
+          className={`relative grid shrink-0 overflow-hidden ${hero ? "store-hero-picture" : "rounded-t-2xl"} ${tall ? "items-start" : hero ? "items-center" : "items-end"} ${video ? "pointer-events-none" : ""}`}
           style={{ aspectRatio: frameRatio }}
         >
           {clip}
@@ -243,7 +241,7 @@ export function FeatureCard({
         </div>
       )}
       <div
-        className={`store-poster flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : `${image ? "rounded-b-2xl border-t-0!" : "rounded-2xl"} p-5 pt-6 @min-[480px]:flex-row @min-[480px]:items-center @min-[480px]:gap-4`}`}
+        className={`flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : `store-poster ${image ? "rounded-b-2xl border-t-0!" : "rounded-2xl"} p-5 pt-6 @min-[480px]:flex-row @min-[480px]:items-center @min-[480px]:gap-4`}`}
       >
         <div
           className={`flex min-w-0 items-center gap-3 self-stretch ${hero ? "store-hero-heading" : "@min-[480px]:flex-1"}`}
@@ -314,17 +312,22 @@ export function Shelf({
   title,
   headingId,
   action,
+  className,
   children,
 }: {
   title: string;
   headingId?: string;
   action?: ReactNode;
+  className?: string | undefined;
   children: ReactNode;
 }) {
   const id = useId();
   const heading = headingId ?? id;
   return (
-    <section className="flex flex-col gap-4" aria-labelledby={heading}>
+    <section
+      className={`flex flex-col gap-4${className ? ` ${className}` : ""}`}
+      aria-labelledby={heading}
+    >
       <div className="flex items-center justify-between gap-4">
         <h2
           id={heading}

@@ -357,7 +357,7 @@ it("grades FigCraft, OpenPencil and Agent-Native Design on the same design and l
     "don’t include loading the web app",
   );
   expect(fieldwork?.trial?.method).toContain("Figma wasn’t in this test.");
-  expect(summary).toContain("Agent-Native Design, which we make");
+  expect(summary).toContain("Agent-Native Design (which we make)");
 });
 
 // oracle-change: All three public web editors completed the same picture board.
@@ -418,7 +418,9 @@ it("grades drawDB and ChartDB from one database, and not dbdiagram.io", () => {
   const summary = fieldwork?.trial?.summary;
   expect(speed("drawdb")).toBeCloseTo(68.2928, 2);
   expect(speed("chartdb")).toBeCloseTo(55.6566, 2);
-  expect(summary).toContain("ChartDB was quicker after importing the SQL file");
+  expect(summary).toContain(
+    "ChartDB was quicker only after importing the SQL file",
+  );
   // oracle-change: The summary was rewritten; it still limits the result to these diagrams and leaves dbdiagram.io out.
   expect(summary).toContain("Smaller diagrams may behave differently.");
   expect(summary).toContain("We didn’t time dbdiagram.io.");
@@ -433,7 +435,7 @@ it("grades MailCraft and Thunderbird from one mailbox, and not Outlook", () => {
   const row = (id: string) => rows.find((item) => item.id === id);
   expect(row("mailcraft")?.performance).toBe(100);
   expect(row("mailcraft")?.performanceNote).toContain(
-    "not the web edition that Get installs",
+    "not the browser or Mac edition",
   );
   const thunderbird = rows.find((item) => item.app === "Thunderbird");
   expect(thunderbird?.performance).toBeCloseTo(12.87, 2);
@@ -886,12 +888,12 @@ it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
   expect(speed("comfyui")).toBeCloseTo(94.476, 2);
   // oracle-change: The takeaway still gives the one-minute minimum for both apps on comparable hardware.
   expect(fieldwork?.trial?.summary).toContain(
-    "at least a minute per picture in either app on a Mac like ours",
+    "at least a minute per picture in either app on a 16 GB Mac",
   );
   const review = reviews.find((item) => item.id === "comfyui");
   assert(review);
   expect(reviewReport(review).score.performanceNote).toBe(
-    "These grades compare only InvokeAI and ComfyUI using the same model on the same Mac. We used ComfyUI’s public code from Dec 16, 2026. Get installs a modified copy. Midjourney wasn’t timed.",
+    "Grades measure image generation and edits only, comparing InvokeAI and stock ComfyUI (not the modified copy Get installs, and not Midjourney).",
   );
 });
 
@@ -903,7 +905,7 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   const { originalScores, rows, fieldwork } = guideScores(guide);
   expect(originalScores.performance).toBeCloseTo(32.1733, 4);
   expect(originalScores.performanceNote).toContain(
-    "We timed Lightroom Classic, the desktop app covered by the same Adobe plan.",
+    "These results cover Lightroom Classic, the desktop app included in the same Adobe plan.",
   );
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("darktable")).toBeCloseTo(67.8991, 4);
@@ -921,8 +923,11 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   assert(review);
   const report = reviewReport(review);
   expect(report.score.performance).toBeCloseTo(7.3048, 4);
-  // oracle-change: Version numbers move out of visible gradeNotes into method/Show all timings.
+  // oracle-change: Timing details move out of visible gradeNotes into detailNotes/Show all timings.
   expect(report.score.performanceNote).toContain(
+    "LightCraft’s grade comes from a patched build that fixes its large-RAW export crash.",
+  );
+  expect(fieldwork.trial.detailNotes?.LightCraft).toContain(
     "exporting 20 full-size JPEGs in Chrome took about six and a half minutes",
   );
   expect(report.score.performanceNote).not.toContain("159.0.8154.113");
@@ -1136,7 +1141,7 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
   expect(score.performanceHref).toBeUndefined();
   // oracle-change: Version number moves out of visible gradeNotes; method and timedVersions retain 1.9.5 / 2.1.1.
   expect(score.performanceNote).toContain(
-    "We timed Compositor against the web version of PhotoCraft on a Mac.",
+    "These Mac results compare Compositor with PhotoCraft in a browser.",
   );
   expect(score.performanceNote).not.toContain("1.9.5");
 });

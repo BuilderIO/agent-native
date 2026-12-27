@@ -253,8 +253,8 @@
       "t": "Ente Photos sobre metadados do Google Takeout"
     },
     "alt:google-photos:app:immich.intro": {
-      "h": "d60ed0ab77f1",
-      "t": "A versão completa em immich.app oferece **backup do celular, busca por rostos e álbuns compartilhados no seu próprio servidor**. A edição Agent-Native funciona em um computador Linux com Intel ou AMD e Docker, e não tem grupos de rostos, mapa nem busca por descrição."
+      "h": "87104ae1922e",
+      "t": "A versão completa de immich.app oferece **backup do celular, busca por rosto e álbuns compartilhados no seu próprio servidor**. A edição Agent-Native funciona em um computador Linux Intel ou AMD com Docker e não tem grupos de rostos, mapa nem busca por descrição. Encontrar uma foto manualmente significa navegar: abra o álbum Landscapes, abra uma foto, avance pelo álbum e depois volte à grade."
     },
     "alt:google-photos:app:immich.slides[0].alt": {
       "h": "1a77d108cf62",
@@ -787,6 +787,10 @@
     "cmp:google-photos:trial.gn[Ente Photos]": {
       "h": "f668a8c46b35",
       "t": "Cronometramos os web apps auto-hospedados em um computador Linux. O primeiro login em um navegador novo inclui a espera por prévias nítidas. O Ente também criptografa e descriptografa fotos no navegador."
+    },
+    "alt:google-photos:app:immich.rev.clip.alt": {
+      "h": "eff54c48bc1d",
+      "t": "Álbum Landscapes do Immich com 13 fotos em uma grade. A primeira foto, casas brancas acima de uma costa verde, abre em tela cheia e depois avança para um vale ao entardecer e uma charneca enevoada antes de voltar à grade."
     }
   }
 }

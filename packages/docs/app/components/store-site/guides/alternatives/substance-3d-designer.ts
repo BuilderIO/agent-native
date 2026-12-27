@@ -243,8 +243,8 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           app: "MaterialCraft",
           cells: [
             { status: "verified", text: "12 of 12 opened" },
-            { status: "partial", text: "7 of 12 kept our change" },
-            "All 12 projects opened in MaterialCraft’s web edition, and seven reopened in Designer with our change intact (four looked right in our check). The other five, all metals built from the same blocks, **lost our change and the connections between blocks**.",
+            { status: "partial", text: "7 of 12 kept edits" },
+            "All 12 projects opened, and seven returned to Designer with edits intact (four matched the original look). The other five **lost the edit and the connections between blocks**.",
           ],
         },
         {
@@ -257,7 +257,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Work on a copy and keep the original SBS file with its resources folder.** Check the level of detail when you reopen a project. Two copies showed finer detail, and MaterialCraft saved a size of 1024 pixels where the originals specified none.",
+    body: "**Work on a copy and keep the original SBS file with its resources folder.** Check the texture resolution when you reopen a project in Designer, as MaterialCraft can save a higher default size than the original.",
     evidence: {
       label: "Adobe on SBSAR files",
       href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",

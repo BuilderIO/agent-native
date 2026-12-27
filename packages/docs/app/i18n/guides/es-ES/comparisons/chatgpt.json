@@ -125,12 +125,12 @@
       "t": "Open WebUI es una app de chat que ejecutas tú misma, con un modelo en tu ordenador o uno que pagas a un proveedor para que lo ejecute."
     },
     "alt:chatgpt:app:open-webui.slides[0].alt": {
-      "h": "78ea72120206",
-      "t": "Un chat en Open WebUI con una pregunta sobre Python y una respuesta con dos bloques de código, y chats anteriores enumerados a la izquierda"
+      "h": "12c057196ac9",
+      "t": "Un chat de Open WebUI en nuestra prueba sin conexión con una imagen del telescopio James Webb adjunta encima de la instrucción y la respuesta con la etiqueta de galería del modelo debajo"
     },
     "alt:chatgpt:app:open-webui.slides[0].caption": {
-      "h": "1f38afea4e96",
-      "t": "Una respuesta de ejemplo que escribimos."
+      "h": "cb33b7966cd3",
+      "t": "Nuestra prueba (Open WebUI 0.14.3, sin conexión): una imagen del telescopio adjunta encima de la instrucción, respondida con una etiqueta de galería."
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
       "h": "a84c6d3eecf5",
@@ -249,12 +249,12 @@
       "t": "**Los proyectos mantienen los archivos juntos.** Jan te deja subir documentos a un proyecto una vez, así que cada chat en él puede preguntar sobre los mismos archivos."
     },
     "alt:chatgpt:app:jan.rev.bad[0]": {
-      "h": "a39a7a75110b",
-      "t": "**La búsqueda web puede dejar sin espacio al modelo inicial.** Con la búsqueda activada, el propio modelo de Jan se quedó sin espacio las dos veces en un Mac de 16 GB y nunca respondió; con la búsqueda desactivada, la misma pregunta funcionó."
+      "h": "ddbd94ddcb09",
+      "t": "**La búsqueda web puede dejar sin espacio al modelo inicial.** En un Mac de 16 GB, activar la búsqueda web impidió que el modelo inicial de Jan respondiera en absoluto, así que desactiva la búsqueda si las respuestas fallan."
     },
     "alt:chatgpt:app:jan.rev.bad[1]": {
-      "h": "7af1bd7122c4",
-      "t": "**El modelo inicial se equivoca en los datos.** Con la búsqueda desactivada, un plan de tres días para Lisboa incluía la estación de São Bento, que está en Oporto."
+      "h": "2c9fdba6da22",
+      "t": "**El modelo inicial se equivoca en los hechos.** Sin búsqueda web, situó la estación de São Bento de Oporto dentro de un itinerario por Lisboa."
     },
     "alt:chatgpt:app:jan.rev.bad[2]": {
       "h": "74d38bdfd857",
@@ -437,8 +437,8 @@
       "t": "Para importar conversaciones de ChatGPT a Gemini, necesita una cuenta personal de Google y tener al menos 18 años. **La importación no está disponible actualmente en el EEE, Suiza ni el Reino Unido**. Adjunte los archivos por separado en los chats nuevos."
     },
     "alt:chatgpt:cred[0].text": {
-      "h": "0efdc7dfa3d5",
-      "t": "Imagen de Open WebUI: una respuesta de ejemplo que escribimos."
+      "h": "108b1ede46fb",
+      "t": "Imagen de Open WebUI: nuestra prueba sin conexión de la versión 0.14.3; la imagen adjunta es Cosmic Cliffs de la NASA (NASA, ESA, CSA y STScI)."
     },
     "orig:chatgpt:plans": {
       "h": "91a4a5147187",

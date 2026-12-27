@@ -87,14 +87,14 @@ export const pdfcraft: AppGuide = {
           app: "PDF page edits (web edition)",
           cells: [
             { status: "partial", text: "10 of 23 looked right" },
-            "All 23 PDFs kept the first page rotated and the second page removed. We checked 91 of 886 pages. Six files showed differences and seven were too close to call.",
+            "All 23 PDFs kept the first page rotated and the second page removed. Six files showed differences and seven were too close to call.",
           ],
         },
         {
           app: "Signed or certified PDFs",
           cells: [
             { status: "missing", text: "Certification broken" },
-            "Make changes before anyone signs. After a page edit from the command line in one certified PDF, **Acrobat marked the certification invalid**.",
+            "**Editing a signed PDF breaks its certification.** Acrobat marked a certified document invalid after its pages were changed, so make changes before anyone signs and keep the signed original.",
           ],
         },
         {
@@ -153,7 +153,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "pages",
       heading: "Can PdfCraft combine, split and rearrange pages?",
-      body: "**The thumbnail view makes it easy to spot a page that’s out of order.** Every web copy kept the page rotation and deletion, though some pages looked different.\n\nWhen you combine files from the command line, each gets a bookmark with its original bookmarks underneath. When we split a book, the pages looked the same but a title disappeared from the searchable text and a hyphen changed.\n\nSearch for a heading and copy a passage before you distribute the chapters.",
+      body: "**The thumbnail view makes it easy to spot a page that’s out of order.** Rotating and deleting pages kept both changes in every file, though some pages looked different.\n\nCombining files gives each its own bookmark, with its original bookmarks underneath. **Splitting can quietly change the text underneath.** The pages look the same, but a title can disappear from searchable text and a hyphen can change. Search for a heading and copy a passage before you distribute the chapters.",
       images: [
         {
           label: "PdfCraft",
@@ -179,7 +179,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "forms",
       heading: "Can PdfCraft fill in and sign a form?",
-      body: "**Check the saved form in the reader your recipient uses.** Our answers were visible in MuPDF, but we didn’t check them in Acrobat. PdfCraft warns that some older government forms have limited support.\n\nYou can type a signature and date, as shown here. You can’t add a trusted timestamp to prove when you signed.",
+      body: "**Check the saved form in the reader your recipient uses.** Answers stayed visible in another reader, but we haven’t checked them in Acrobat, so reopen a filled form there before sending it. PdfCraft warns that some older government forms have limited support.\n\nYou can type a signature and date, as shown here. You can’t add a trusted timestamp to prove when you signed.",
       images: [
         {
           label: "PdfCraft",
@@ -203,7 +203,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "edit-text",
       heading: "Can PdfCraft edit the text in a PDF?",
-      body: "**If you have the original document, edit it there and make a fresh PDF.** Changing a single word shifted bullets and indents on one page even though the font stayed the same.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
+      body: "**If you have the original document, edit it there and make a fresh PDF.** A small text edit can disturb the page around it: replacing one word shifted bullets and indents on a page, even though the font stayed the same.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
       images: [
         {
           label: "PdfCraft",
@@ -234,7 +234,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "redaction",
       heading: "Can PdfCraft black out private information?",
-      body: "**Use another tool for sensitive redactions.** On Mac, blacking out one word in a NASA book erased the entire photo behind it. Acrobat Pro kept the photo but removed nearby words on other pages.\n\nThe word also survived outside the page. PdfCraft warned that it was still in bookmarks, and even the command-line cleanup left it in hidden picture descriptions.\n\nAcrobat Pro’s default cleanup cleared the word everywhere we checked, but most pages lost selectable text.",
+      body: "**Use another tool for sensitive redactions. Blacking out one word can erase the whole photo behind the word.** Acrobat kept the photo but removed nearby words on other pages.\n\n**The word can survive outside the page.** It stayed in bookmarks, which the app warns about, and in hidden picture descriptions, even after cleanup.\n\nAcrobat’s default cleanup removed the word everywhere we checked, but most pages lost their selectable text and became pictures.",
       images: [
         {
           label: "PdfCraft",
@@ -292,13 +292,13 @@ export const pdfcraft: AppGuide = {
   ],
   notes: {
     "fill-forms":
-      "PdfCraft’s command-line tool kept answers in three ordinary forms. It only partly supports an older form type some governments use. In Acrobat Pro, the text, checkbox and list selection in one form stayed editable after saving and reopening.",
+      "Answers stayed in PdfCraft’s saved copies of three ordinary forms. It only partly supports an older form type some governments use. In Acrobat Pro, the text, checkbox and list selection in one form stayed editable after saving and reopening.",
     "edit-text":
-      "PdfCraft’s command-line tool replaced a word, but bullets and indents shifted on one page. It refused to edit a signed file. Its makers warn that text editing is limited. In Acrobat Pro, a one-word change kept the same line breaks after reopening. We didn’t try columns, tables or scans.",
+      "Replacing a word shifted bullets and indents on one page, and a signed file could not be edited at all. Its makers warn that text editing is limited. In Acrobat Pro, a one-word change kept the same line breaks after reopening. Columns, tables and scans were not tried.",
     "review-comments":
       "A note and a highlight added with PdfCraft’s command-line tool appeared in another PDF reader.",
     "organize-pages":
-      "PdfCraft applies page changes when you save. The web editor downloads a copy. The command-line tool overwrites the original unless you give it a new filename.",
+      "Saving applies page changes right away. The web editor downloads a copy, but the command-line tool overwrites your original unless you give it a new filename, so keep a backup.",
     "combine-pdfs":
       "PdfCraft’s command-line tool gave each file its own bookmark and kept the original bookmarks underneath.",
     "searchable-scans":
@@ -314,7 +314,7 @@ export const pdfcraft: AppGuide = {
     "accented-text-recognition":
       "PdfCraft’s built-in reader misses accents, so check names like José. Installing Tesseract, a free text reader, adds more languages.",
     "permanent-redaction":
-      "Avoid PdfCraft for scans, photos and sensitive details. The visible word disappeared, but the Mac app also deleted the photo behind it. The command-line tool left the word in hidden picture descriptions. Acrobat kept the photo. With cleanup on, it removed the hidden word but turned most pages into pictures without selectable text. With cleanup off, the hidden word stayed.",
+      "Avoid PdfCraft for scans, photos and sensitive details. Blacking out a word deleted the whole photo behind it, and the word stayed in hidden picture descriptions. Acrobat kept the photo: with cleanup on it removed the hidden word but turned most pages into pictures without selectable text; with cleanup off, the hidden word stayed.",
     "trusted-timestamps":
       "PdfCraft can’t ask a timestamp server to verify when you signed.",
     "sign-documents":

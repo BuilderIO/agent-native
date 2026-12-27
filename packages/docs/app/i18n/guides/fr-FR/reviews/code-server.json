@@ -101,8 +101,8 @@
       "t": "Un fichier TypeScript ouvert dans VS Code (OSS). Le curseur est placé sur la fonction plan à la ligne 6, puis le repli masque le corps de la fonction à la ligne 7. Le dépliage réaffiche la ligne 7, puis le curseur revient à la ligne 1."
     },
     "rev:code-server:perf": {
-      "h": "32cbd392755e",
-      "t": "**VS Code a terminé Remplacer tout en premier sur les fichiers volumineux.** Zed a gagné plusieurs secondes lors du tri de plus d’un million de lignes et s’est aussi montré le plus rapide pour les modifications simultanées. VS Code (OSS) dans Agent-Native a été le plus lent sur les trois opérations."
+      "h": "9a4eb835f530",
+      "t": "**Sur les gros fichiers, VS Code a été le plus rapide pour remplacer le texte partout. Zed a été le plus rapide pour trier et modifier de nombreux endroits à la fois.** VS Code (OSS) dans Agent-Native a été le plus lent aux trois tâches."
     },
     "rev:code-server:method[0][0]": {
       "h": "a3742b73d0e5",
@@ -133,8 +133,8 @@
       "t": "**Vos fichiers de projet fonctionnent tels quels,** mais certaines extensions peuvent manquer."
     },
     "rev:code-server:compat.table.caption": {
-      "h": "97d6ebf2e1ad",
-      "t": "Nous avons compté les extensions répertoriées dans Open VSX. Nous n’avons pas testé si elles fonctionnent dans la version Agent-Native."
+      "h": "9445172249ec",
+      "t": "Apparaître dans Open VSX ne signifie pas qu'une extension fonctionne ici ; nous ne les avons pas testées."
     },
     "rev:code-server:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -165,8 +165,8 @@
       "t": "36 sur 50 répertoriées"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "569826c28793",
-      "t": "Open VSX répertoriait 36 des 50 extensions VS Code les plus installées que nous avons vérifiées (dont GitLens, Prettier et ESLint). **Pylance, Live Share, Remote SSH, Dev Containers et les outils C#/C++ de Microsoft étaient absents.**"
+      "h": "a8aaef35b207",
+      "t": "**Seules 36 des 50 extensions VS Code les plus installées sont listées dans Open VSX.** Pylance, Live Share, Remote SSH, Dev Containers et Microsoft C#/C++ manquent, vérifiez donc vos propres extensions là avant de basculer."
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",

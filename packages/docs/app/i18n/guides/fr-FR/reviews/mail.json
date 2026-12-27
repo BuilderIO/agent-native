@@ -168,10 +168,6 @@
       "h": "a2ad77cb67de",
       "t": "**Commencez par identifier ce qui encombre votre boîte de réception.** S’il s’agit de newsletters ou de notifications des réseaux sociaux, essayez les onglets Promotions et Social de Gmail, ou créez un filtre pour un expéditeur précis.\n\nSi le problème est de repérer les messages qui nécessitent une réponse en priorité, Agent-Native Mail affiche des onglets comme Important et Other.\n\nLe mod Priority Inbox, en option, ajoute les groupes High, Medium et Low. Nous n’avons pas vérifié la qualité du tri sur de vrais e-mails."
     },
-    "rev:mail:story:less-noise.img[0].alt": {
-      "h": "da5e05e1bf92",
-      "t": "Boîte de réception d’Agent-Native Mail avec des conversations fictives réparties en trois groupes : High, Medium et Low"
-    },
     "rev:mail:story:missed-questions.heading": {
       "h": "cb90bddd868c",
       "t": "Peut-il repérer une question à laquelle j’ai oublié de répondre ?"

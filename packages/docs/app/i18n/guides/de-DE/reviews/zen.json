@@ -41,12 +41,12 @@
       "t": "Funktionen"
     },
     "rev:zen:tradeoff": {
-      "h": "cd639edcdc7d",
-      "t": "Zen bietet Arbeitsbereiche, Ordner, geteilte Ansicht und Linkvorschauen. **Sie benötigen Firefox-Add-ons anstelle von Chrome-Erweiterungen.** Die von uns geprüfte Version konnte keine geschützten Videos abspielen. Laut Zen behebt Version 1.28b das Problem. Wir haben die Korrektur nicht getestet."
+      "h": "4ef886819f78",
+      "t": "Zen deckt Spaces, Ordner, geteilte Ansicht und Linkvorschauen ab. **Sie brauchen Firefox-Add-ons anstelle von Chrome-Erweiterungen.** Geschütztes Video spielte in der von uns geprüften Version nicht, obwohl Zen sagt, eine spätere Version behebe das. Wir haben die Korrektur nicht getestet."
     },
     "rev:zen:takeaway": {
-      "h": "9a23bc683cdb",
-      "t": "**Probieren Sie Zen aus, wenn Sie die Seitenleiste von Arc zurückhaben möchten.** Beginnen Sie mit einem Projekt und prüfen Sie, welche Websites und Anmeldungen Sie dafür benötigen.\n\nWenn Sie geschützte Videos ansehen, prüfen Sie zuerst Ihre Dienste mit Version 1.28b oder neuer. Wir haben Version 1.27.1b geprüft und die Korrektur nicht getestet. Behalten Sie einen zweiten Browser, wenn Sie eine Chrome-Erweiterung benötigen, für die es kein Firefox-Pendant gibt.\n\nWenn Sie denselben Browser auf dem Smartphone und Computer nutzen möchten, probieren Sie stattdessen Brave aus."
+      "h": "329a124f7b5e",
+      "t": "**Probieren Sie Zen aus, wenn Sie Ihre Arc-Seitenleiste zurückhaben möchten.** Beginnen Sie mit einem Projekt und prüfen Sie die dafür benötigten Websites und Anmeldungen.\n\nWenn Sie geschütztes Video ansehen, prüfen Sie Ihre Dienste zuerst nach dem Aktualisieren. Wir haben die von Zen beschriebene Korrektur dafür nicht getestet. Bewahren Sie einen zweiten Browser auf, wenn Sie eine Chrome-Erweiterung ohne Firefox-Äquivalent brauchen.\n\nWenn Sie denselben Browser auf Telefon und Computer möchten, probieren Sie stattdessen Brave."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -77,8 +77,8 @@
       "t": "**Sie können direkt mit einem Werbeblocker starten.** Zen bietet während der Einrichtung an, die vollständige Version von uBlock Origin zu installieren. Wenn verfügbar, ist sie vorausgewählt. Sie können das Angebot ablehnen."
     },
     "rev:zen:v.bad[0]": {
-      "h": "0a528aaf67d1",
-      "t": "**Prüfen Sie nach dem Update, ob Streaming funktioniert.** Die von uns geprüfte Version konnte Netflix, Disney+, Prime Video und den Webplayer von Spotify auf Mac oder Windows nicht abspielen. Laut Zen behebt Version 1.28b das Problem mit geschützten Videos. Wir haben die Korrektur nicht getestet."
+      "h": "9735b057bcd1",
+      "t": "**Prüfen Sie das Streaming nach dem Aktualisieren.** Netflix, Disney+, Prime Video und der Webplayer von Spotify spielten in der von uns geprüften Version auf Mac oder Windows nicht. Zen sagt, eine spätere Version behebe geschütztes Video. Wir haben die Korrektur nicht getestet."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -101,8 +101,8 @@
       "t": "Eine erfundene Harbor-Home-Seite in Zen, mit den Tabs in einer Seitenleiste links. Die Seite scrollt an nummerierten Notizen nach unten, hält kurz an und springt dann wieder nach oben."
     },
     "rev:zen:perf": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen erstellte eine Seite mit Miniaturansichten mehr als dreimal so schnell** wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle waren schneller fertig. Chrome und Brave lagen bei allen drei Aufgaben nah beieinander, trotz ihrer unterschiedlichen Bewertungen."
+      "h": "a56643c261a0",
+      "t": "**Zen zeichnete eine Seite mit Miniaturansichten viel schneller als Chrome oder Brave** und fertigte auch das lange Handbuch und die große Tabelle als Erster fertig. Chrome und Brave lagen bei allen drei Aufgaben eng beieinander."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -257,8 +257,8 @@
       "t": "Kann ich damit Netflix abspielen?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "9977bcf29c75",
-      "t": "**Die von uns geprüfte Version konnte Netflix auf Mac oder Windows nicht abspielen.** Laut Zen behebt Version 1.28b das Problem mit geschützten Videos. Wir haben die Korrektur nicht getestet."
+      "h": "189561de4351",
+      "t": "**Netflix spielte in der von uns geprüften Version auf Mac oder Windows nicht.** Zen sagt, eine spätere Version behebe geschütztes Video, und wir haben diese Korrektur nicht getestet."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
       "h": "ba213f0a83e2",
@@ -285,8 +285,8 @@
       "t": "Sie wählen einen Teil einer Webadresse und den Bereich aus, in dem passende Links geöffnet werden sollen. Das Beispiel zeigt Zen 1.28b."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "f83a3f7a4d77",
-      "t": "Wir haben das in 1.27.1b nicht überprüft."
+      "h": "7786a5e5d8e9",
+      "t": "Wir haben dies in der von uns geprüften Version nicht geprüft."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -477,8 +477,8 @@
       "t": "Zen nennt diese Funktion ebenfalls Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "c3004e830f1c",
-      "t": "Geschütztes Video spielte in der von uns geprüften Version nicht ab. Zen sagt, 1.28b behebt es; wir haben das nicht getestet. Ob Arc geschütztes Video abspielte, steht nicht auf den Seiten, die wir lesen konnten, und Arc ist nicht mehr zum Ausprobieren verfügbar."
+      "h": "4a80ad81206f",
+      "t": "Geschütztes Video spielte in der von uns geprüften Version nicht. Zen sagt, eine spätere Version behebe das; wir haben das nicht getestet. Ob Arc geschütztes Video abspielte, geht aus den Seiten, die wir lesen konnten, nicht hervor, und Arc ist nicht mehr zum Ausprobieren verfügbar."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",

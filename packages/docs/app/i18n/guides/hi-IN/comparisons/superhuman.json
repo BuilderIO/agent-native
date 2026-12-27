@@ -81,8 +81,8 @@
       "t": "Superhuman की वेबसाइट"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "961811936345",
-      "t": "Thunderbird Mozilla का मुफ़्त डेस्कटॉप मेल ऐप है, जो **Gmail और Microsoft 365 के साथ काम करता है और मेल की कॉपी ऑफ़लाइन रखता है**।"
+      "h": "12ef13b151f9",
+      "t": "Thunderbird Mozilla का एक मुफ्त डेस्कटॉप मेल ऐप है जो **Gmail और Microsoft 365 के साथ काम करता है और प्रतियाँ ऑफ़लाइन रखता है**। क्लिप में, Order पहले से ही Quick Filter में है, 24 बनावटी संदेश चुने हुए हैं, और Tag 1 Important चुनी हुई पंक्तियों को हाथ से लाल कर देता है। Remove All Tags फिर चयन पर हर टैग हटा देता है - यह छँटाई में मदद है, कोई स्वचालित नियम नहीं।"
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -561,8 +561,16 @@
       "t": "Superhuman कम्युनिटी थ्रेड"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "a5953d12c308",
-      "t": "Thunderbird को MailCraft के साथ हमारे परीक्षण में उसका गति अक्षर मिला। Superhuman उस परीक्षण में शामिल नहीं था। हमने Linux पर MailCraft और Thunderbird का समय मापा, केवल एक-दूसरे के विरुद्ध, एक स्थानीय फ़ोल्डर में 100,000 बनाए गए संदेशों के साथ। हमने MailCraft के डेस्कटॉप ऐप का समय मापा, उस वेब संस्करण का नहीं जिसे Get इंस्टॉल करता है। Thunderbird की खोज उसका Quick Filter था। केवल परिणाम पहली बार आने तक गिनने पर भी Thunderbird को D मिलता।"
+      "h": "23adb68890fe",
+      "t": "Thunderbird को MailCraft के साथ हमारे परीक्षण में उसकी गति का अक्षर मिला। Superhuman उस परीक्षण में नहीं था। Linux पर 100,000 बनाए गए संदेशों के स्थानीय फ़ोल्डर में समय मापा गया; Outlook का समय नहीं मापा गया। MailCraft के डेस्कटॉप ऐप का समय मापा गया, ब्राउज़र या Mac संस्करण का नहीं। Thunderbird की खोज उसका Quick Filter थी। पहली बार आने तक गिनने पर भी Thunderbird को D ही मिलेगा।"
+    },
+    "alt:superhuman:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "Thunderbird में एक बनावटी Orders फोल्डर। Order पहले से ही Quick Filter में है और 24 संदेश चुने हुए हैं। Tag 1 Important चुनी हुई पंक्तियों को लाल कर देता है, फिर Remove All Tags चयन पर हर टैग साफ कर देता है और नीली पंक्तियाँ वापस लाता है।"
+    },
+    "alt:superhuman:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Thunderbird क्लिप: एक बनावटी Orders फोल्डर की हमारी रिकॉर्डिंग - कोई वास्तविक संदेश नहीं।"
     }
   }
 }

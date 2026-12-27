@@ -20,10 +20,6 @@
       "h": "3693dffc32dd",
       "t": "**Finder 有分頁，但沒有分割檢視。** 要並排看兩個不相關的資料夾，要排兩個視窗。雙擊 ZIP 會解壓縮它。"
     },
-    "alt:finder:orig.slides[0].alt": {
-      "h": "8652ff1a0d8c",
-      "t": "列表檢視的 Finder，Run1 資料夾裡有 Sample1 與 Sample1 副本"
-    },
     "alt:finder:orig.rev.intro": {
       "h": "279da0fc6f0c",
       "t": "**Finder 仍是與 Mac 整合度最高的檔案管理工具**，但要在兩個資料夾之間整理檔案，就得來回切換視窗。"
@@ -345,8 +341,8 @@
       "t": "適合想找付費 Mac 雙窗格檔案管理工具的人"
     },
     "orig:finder:perf.summary": {
-      "h": "a4a82cac0ab3",
-      "t": "如果您常將大型的一般檔案資料夾壓縮成 ZIP，RustyFiles 是明確的首選：它大約花 3 秒，Finder 和 muCommander 則花了 20 秒以上。**如果 ZIP 必須保留連結檔案或程式的運作功能，請改用其他工具。** Finder 解壓縮最快，複製速度只比 RustyFiles 慢幾秒。muCommander 複製資料夾約花 24 秒，Finder 則花了 13 秒；解壓縮也約慢了一倍。我們使用包含 86,602 個檔案的資料夾測試，因此在這種情況下會感受到差異。"
+      "h": "bc52b0469833",
+      "t": "**壓縮大型資料夾是 RustyFiles 拉開差距的地方，Finder 解壓縮最快。** 如果 ZIP 需要保持連結檔案或程式可運作，請換其他工具。muCommander 複製與解壓縮較慢。這些時間針對一個非常大的資料夾，較小的會感覺接近得多。"
     },
     "orig:finder:perf.scope": {
       "h": "ea8021da0b41",
@@ -497,8 +493,8 @@
       "t": "GitHub，2026，Windows 11"
     },
     "cmp:finder:trial.summary": {
-      "h": "a4a82cac0ab3",
-      "t": "如果您常將裝有一般檔案的大型資料夾壓縮成 ZIP，RustyFiles 顯然是首選：大約 3 秒，而 Finder 和 muCommander 都超過 20 秒。**如果 ZIP 必須保留連結檔或確保程式能正常運作，請改用其他工具。**Finder 解壓縮最快，複製速度只比 RustyFiles 慢幾秒。muCommander 複製資料夾約花 24 秒，Finder 則是 13 秒；解壓縮也大約慢了一倍。我們使用含有 86,602 個檔案的資料夾測試，因此處理這種資料夾時，您會感受到速度差異。"
+      "h": "bc52b0469833",
+      "t": "**壓縮大型資料夾是 RustyFiles 拉開差距的地方，Finder 解壓縮最快。** 如果 ZIP 需要保持連結檔案或程式可運作，請換其他工具。muCommander 複製與解壓縮較慢。這些時間針對一個非常大的資料夾，較小的會感覺接近得多。"
     },
     "cmp:finder:trial.method": {
       "h": "9badfbbaf347",

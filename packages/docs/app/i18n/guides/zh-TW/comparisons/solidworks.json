@@ -329,8 +329,8 @@
       "t": "團隊成員還能編輯我的 SOLIDWORKS 零件嗎？"
     },
     "alt:solidworks:compat.body": {
-      "h": "71070a4c90cb",
-      "t": "**使用 STEP 保留形狀；如果顏色很重要，請另外傳送圖面。** 我們在 FreeCAD 中為兩個零件加上圓角後，顏色都消失了。\n\n我們尚未確認零件名稱能否在 SOLIDWORKS 匯出時保留。"
+      "h": "e110a2c4bf1d",
+      "t": "**請使用 STEP 來取得形狀，若顏色很重要，請另外寄一份圖面。** 在 FreeCAD 中對匯入的 STEP 零件進行邊緣倒角，可能會遺失面顏色（兩個零件遺失了顏色）。\n\n我們還沒有查核零件名稱是否能在 SOLIDWORKS 匯出中保留。"
     },
     "alt:solidworks:compat.evidence": {
       "h": "75ad7daec42e",
@@ -385,8 +385,8 @@
       "t": "STEP 形狀，沒有草圖"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "424e8d28abc8",
-      "t": "在六種格式的獨立檢查中，**20 個檔案中有 17 個保留了它們的形狀**，經指令碼在 Linux 的 FreeCAD 中儲存並重新開啟後。兩個 IGES 檔案都開啟成曲面，所以我們無法把它們當固體零件編輯。"
+      "h": "c221dd9e02a7",
+      "t": "在六種 CAD 和網格格式中，**20 個檔案中有 17 個在 FreeCAD 中儲存並重新開啟後保留了形狀**。IGES 檔案可能匯入為曲面，而不是可編輯的實體。"
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",
@@ -421,8 +421,8 @@
       "t": "需要 Premium 方案。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "0aa6b1dbffed",
-      "t": "**相較於 FreeCAD，SolidCraft 用起來很快**，尤其是開啟大型模型時。在 SolidCraft 中，我們大約一秒就能看到完整模型；FreeCAD 則要八秒。\n\nSolidCraft 匯出模型也大約快了一倍。FreeCAD 調整模型大小快了半秒，不過在這項工作中當機過一次。\n\n我們在 Mac 上測試了一個大型模型。尚未測試 SOLIDWORKS 的速度；它只能在 Windows 上執行。"
+      "h": "c5a1f6fb5075",
+      "t": "**SolidCraft 在開啟和匯出大型 STEP 組件時，明顯比 FreeCAD 更靈敏。** FreeCAD 在縮放整個模型時可能感覺略快一點，但請先儲存，因為我們的版本在調整大小時當機過一次。\n\nSOLIDWORKS 只在 Windows 上執行，因此這裡沒有為它計時，而且在其他模型上速度可能會不同。"
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -681,8 +681,8 @@
       "t": "Hacker News，2025，談 1.0 版"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "0aa6b1dbffed",
-      "t": "**相較於 FreeCAD，SolidCraft 用起來很快**，尤其是開啟大型模型時。在 SolidCraft 中，我們大約一秒就能看到完整模型；FreeCAD 則要八秒。\n\nSolidCraft 匯出模型也大約快了一倍。FreeCAD 調整模型大小快了半秒，不過在這項工作中當機過一次。\n\n我們在 Mac 上測試了一個大型模型。尚未測試 SOLIDWORKS 的速度；它只能在 Windows 上執行。"
+      "h": "c5a1f6fb5075",
+      "t": "**SolidCraft 在開啟和匯出大型 STEP 組件時，明顯比 FreeCAD 更靈敏。** FreeCAD 在縮放整個模型時可能感覺略快一點，但請先儲存，因為我們的版本在調整大小時當機過一次。\n\nSOLIDWORKS 只在 Windows 上執行，因此這裡沒有為它計時，而且在其他模型上速度可能會不同。"
     },
     "cmp:solidworks:trial.method": {
       "h": "94da5623872d",

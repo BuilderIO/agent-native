@@ -209,8 +209,8 @@
       "t": "12 份中有 9 份在 Word 中開啟後保持正確"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "2cd7bf08ac98",
-      "t": "**12 份中只有 4 份在兩款應用程式中看起來正確。**評級衡量的就是這一點。在三份放回 Word 後外觀錯誤的檔案中，有一份表格失去了黑色底紋，白色標題變成白底黑字。"
+      "h": "6d679344670b",
+      "t": "**12 份中只有 4 份在兩個應用程式中都看起來正確。** 其中一份表格回到 Word 時，標題變成白底黑字，而不是黑底白字。"
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -225,8 +225,8 @@
       "t": "44 頁變成 53 頁"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "29a72bba7883",
-      "t": "一份 44 頁的 United Nations 預算在 WordCraft 的 PDF 中**變成 53 頁**。只要長表格跨多頁，請檢查頁面參照。"
+      "h": "91c563ba4ebd",
+      "t": "**長表格可能會把文字擠到後面的頁面。** 分享 PDF 前，請檢查頁面參照。"
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",

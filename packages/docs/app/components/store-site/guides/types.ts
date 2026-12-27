@@ -10,6 +10,7 @@ export type Inline = string | { text: string; href: string };
 
 export type GuideImage = {
   label: string;
+  detail?: string;
   src: string;
   alt: string;
   width?: number;
@@ -62,7 +63,6 @@ export type Study = ImageStudy | EditStudy;
 
 /** `label` is a product name or "Original"; `detail` follows a product name. */
 export type StoryImage = GuideImage & {
-  detail?: string;
   width: number;
   height: number;
 };

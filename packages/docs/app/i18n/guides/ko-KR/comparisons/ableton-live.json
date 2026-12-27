@@ -592,21 +592,17 @@
       "h": "b89f13cf6a1a",
       "t": "로그인된 사본이 없어 Ableton Live는 시간을 측정하지 않았습니다."
     },
-    "cmp:ableton-live:trial.gn[Helio]": {
-      "h": "5e97c32044c8",
-      "t": "그래픽 카드 없이 같은 SoundFont로 Linux에서 Helio와 openDAW Studio를 측정했습니다. 다른 Helio 검사 대부분은 Mac에서였습니다. 음표 편집기 열기는 openDAW 첫 작업에 포함됩니다."
-    },
     "cmp:ableton-live:trial.gn[openDAW]": {
-      "h": "5e97c32044c8",
-      "t": "그래픽 카드 없이 같은 SoundFont로 Linux에서 Helio와 openDAW Studio를 측정했습니다. 다른 Helio 검사 대부분은 Mac에서였습니다. 음표 편집기 열기는 openDAW 첫 작업에 포함됩니다."
+      "h": "d2e332b477d8",
+      "t": "노트 에디터를 여는 것은 openDAW의 첫 번째 작업에 포함됩니다."
     },
     "cmp:ableton-live:trial.dn[Helio]": {
-      "h": "e8f1a1898619",
-      "t": "Linux 속도 테스트와 Mac 기능 확인 모두 Helio 3.18을 사용했습니다."
+      "h": "3ce9ad58af9c",
+      "t": "그래픽 카드 없이 Linux에서 Helio 3.18 시간을 쟀고, openDAW와 같은 SoundFont를 사용했습니다. 다른 Helio 검사의 대부분은 Mac에서 했습니다."
     },
     "cmp:ableton-live:trial.dn[openDAW]": {
-      "h": "91cd97c56211",
-      "t": "Chrome for Testing 159.0.8154.112에서 openDAW Studio의 시간을 측정했습니다."
+      "h": "544c7b22d1f5",
+      "t": "그래픽 카드 없이 Linux에서 Chrome for Testing 159.0.8154.112로 openDAW Studio 시간을 쟀고, Helio와 같은 SoundFont를 사용했습니다."
     },
     "cmp:ableton-live:qa[0][0]": {
       "h": "2772f3d4c382",

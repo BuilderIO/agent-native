@@ -97,12 +97,12 @@
       "t": "Das Cover eines Beispielmagazins in DesignCraft. Beim Öffnen des Bedienfelds „Pages“ wechselt die Ansicht zu einer zweiseitigen Doppelseite und dann zurück zum Cover."
     },
     "rev:designcraft:perf": {
-      "h": "4d4e7318c253",
-      "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit.** Wir konnten ein neues PDF des ganzen Buchs in etwa 2.5 Sekunden exportieren, verglichen mit fast 15 Sekunden in InDesign.\n\nDesignCraft öffnete auch die IDML-Datei schneller. Bei kleinen Korrekturen war der Unterschied weniger wichtig: In beiden Apps dauerte es etwa eine Sekunde, ein Wort im ganzen Buch zu ersetzen."
+      "h": "0629665e660a",
+      "t": "**DesignCraft spart am meisten Zeit, wenn Sie Proofs ausgeben.** Der Export eines vollständigen Buch-PDFs fühlte sich ungefähr sechsmal schneller an als in InDesign.\n\nDesignCraft öffnete ein langes Buch außerdem spürbar schneller, während die Suche-und-Ersetzen im ganzen Buch in beiden schnell wirkte."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "54203e1ae415",
-      "t": "Wir haben DesignCraft 0.22.0 für das Web verwendet, die hier verfügbare Version. Den Import von .indd-Dateien und PDF/X haben wir mit dem separaten Befehlszeilentool 0.23.0 geprüft."
+      "h": "334dc1d7d2fa",
+      "t": "Wir verwendeten DesignCraft 0.22.0 für das Web, die hier verfügbare Version. Wir prüften den .indd-Import und PDF/X mit dem separaten Befehlszeilentool 0.23.0. Alle vier .indd-Dateien öffneten sich dort, aber jede verlor Text: ohne die ursprünglichen Schriften passte Text an 24 Stellen in einem Flyer nicht mehr, und selbst mit den ursprünglichen Schriften und Bildern schnitten drei Rahmen Text in einem 28-seitigen Heft ab."
     },
     "rev:designcraft:method[1][0]": {
       "h": "9a54990ef9e8",
@@ -117,8 +117,8 @@
       "t": "Können Sie Arbeiten aus DesignCraft wieder in InDesign öffnen?"
     },
     "rev:designcraft:compat.body": {
-      "h": "d5ac6b808d6c",
-      "t": "**Sie können eine bearbeitbare Kopie weitergeben, aber keine InDesign-Datei im .indd-Format speichern.** DesignCraft exportiert IDML, das InDesign öffnen kann.\n\nWenn das Layout exakt übereinstimmen muss, bearbeiten Sie es weiterhin in InDesign. Selbst bei gleichen Farbwerten kamen drei Layouts mit anderen Farben zurück."
+      "h": "298c21f2cac9",
+      "t": "**Sie können eine bearbeitbare Kopie senden, aber Sie können keine InDesign-.indd-Datei speichern.** DesignCraft exportiert IDML, das InDesign öffnen kann.\n\nWenn das Layout genau übereinstimmen muss, bearbeiten Sie weiter in InDesign. Farben können sich bei der Rückkehr verschieben, selbst wenn die Farbwerte gleich bleiben."
     },
     "rev:designcraft:compat.evidence": {
       "h": "c42683ae1a25",
@@ -145,8 +145,8 @@
       "t": "5 von 16 bestanden"
     },
     "rev:designcraft:compat.table.row[0].c[1]": {
-      "h": "676290aa33c1",
-      "t": "Farben verschoben sich, Text wurde auf andere Zeilen umgebrochen und **bei zwei Layouts ging die erste Seite verloren**. Eine Datei ließ InDesign jedes Mal abstürzen, wenn wir sie öffneten."
+      "h": "85d422b015cb",
+      "t": "Farben verschoben sich, Zeilenumbrüche wanderten, **zwei Layouts verloren ihre erste Seite**, und eine exportierte Datei ließ InDesign beim Öffnen abstürzen."
     },
     "rev:designcraft:compat.table.row[1].c[0]": {
       "h": "0855ed41239f",
@@ -181,12 +181,12 @@
       "t": "Kann ich ein altes InDesign-Layout wiederverwenden?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "61832dc67b2e",
-      "t": "**Rechnen Sie damit, fehlenden Text zu reparieren.** Alle vier .indd-Dateien ließen sich mit dem separaten Importtool von DesignCraft öffnen, aber bei jeder ging ein Teil des Textes verloren."
+      "h": "c557f8e3788c",
+      "t": "**Erwarten Sie, fehlenden Text zu reparieren.** Das separate Importwerkzeug von DesignCraft kann .indd-Dateien öffnen, aber jede, die wir versuchten, verlor Text."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "c44eb3e9ccb7",
-      "t": "Ohne die Originalschriftarten passte der Text in einem Flyer an 24 Stellen nicht mehr. Selbst mit den richtigen Schriftarten und Bildern wurde der Text in drei Rahmen eines 28-seitigen Hefts abgeschnitten."
+      "h": "bca7b9802a8e",
+      "t": "Fehlende Schriften verursachen häufigen Textüberlauf, und Rahmen können Text weiterhin abschneiden, selbst wenn die ursprünglichen Schriften und Bilder installiert sind."
     },
     "rev:designcraft:story:open-indd.b[2].t[0]": {
       "h": "fc7d9cac4066",

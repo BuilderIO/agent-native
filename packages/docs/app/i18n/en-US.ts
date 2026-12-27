@@ -704,6 +704,15 @@ const enUS = {
           "2": "Add names to your vocabulary",
         },
       },
+      meetily: {
+        overview:
+          "Meetily Community requires an Apple silicon Mac. When you click Get, Desktop asks before downloading the app (48.1 MB) from Zackriya Solutions and five model files (3.41 GB total) from Hugging Face. Parakeet transcribes recordings and Qwen creates summaries on your Mac.\n\nFor a recording in Downloads or on your Desktop, open Meetily first. In Agent-Native, choose “Copy recording to Meetily”, then import the copy in Meetily.\n\nCheck names and deadlines against the transcript before sharing your notes. The pictures show the Linux edition.",
+        features: {
+          "0": "Transcribe recorded meetings",
+          "1": "Search the transcript",
+          "2": "Summarize a call locally",
+        },
+      },
       opendesign: {
         overview:
           "Review a prototype in a local build of OpenDesign and leave questions on individual elements.",
@@ -1335,6 +1344,7 @@ const enUS = {
     craftTagline: "Open source {{product}} alternative",
     summaries: {
       hex: "Turn speech into text offline with Hex.",
+      meetily: "Turn a meeting recording into a transcript and summary.",
       opendesign: "Pin feedback to individual parts of a prototype.",
       pireel: "Trim clips, add captions and export an MP4.",
       presenton: "Draft slides by hand or with an AI model you choose.",

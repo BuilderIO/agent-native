@@ -313,7 +313,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if (slug === "cursor" && (name === "Zed" || name === "VS Code (OSS)"))
     return {
       source: "vs-code",
-      note: "VS Code (OSS) and Zed got their speed letters in our test with VS Code. Cursor wasn’t in that test.",
+      note: "Speed grades for VS Code (OSS) and Zed come from our large-file test against VS Code. Cursor wasn’t timed there.",
     };
   if (slug === "google-docs" && name === "WordCraft")
     return {
@@ -395,7 +395,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if (slug === "tableplus" && name === "DbGate")
     return {
       source: "datagrip",
-      note: "DbGate got its speed letter in our test with DataGrip. TablePlus wasn’t in that test.",
+      note: "DbGate’s speed letter comes from its test against DataGrip, not TablePlus.",
     };
 }
 

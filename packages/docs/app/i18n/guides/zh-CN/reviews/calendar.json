@@ -29,8 +29,8 @@
       "t": "连接 Google 账号后，应用即可访问您的日历。如果这是公司或学校账号，请先征求他们的同意，因为他们可以屏蔽外部应用，也可能对谁能查看您的会议作出规定。"
     },
     "rev:calendar:snag": {
-      "h": "ef15446f1859",
-      "t": "如果您每周有重复会议，请继续使用 Google Calendar。Agent-Native Calendar 拒绝了所有包含重复事件的示例文件，并建议我们改用 Google Calendar。"
+      "h": "a066593aaf8e",
+      "t": "如果你的日程中有重复会议，请手边留着 Google Calendar。Agent-Native Calendar **会拒绝包含重复事件的日历文件**，并转而让你使用 Google Calendar。"
     },
     "rev:calendar:comparison": {
       "h": "5697d03daef4",
@@ -81,8 +81,8 @@
       "t": "Agent-Native Calendar 中的一周日程，底部列有三个建议的专注时间段"
     },
     "rev:calendar:method[0][0]": {
-      "h": "813d00745ec4",
-      "t": "除了一次导入 6 个日历文件的测试外，我们对 Agent-Native Calendar 的介绍均来自其产品页面、已发布的图片和开源模板代码。测试中，带重复事件的 4 个文件被拒绝，另外 2 个不含重复事件的文件成功导入。我们没有实际测试其预约页面、同步回写、外部日历源或模组。"
+      "h": "0714a37aa031",
+      "t": "我们对 Agent-Native Calendar 的描述来自其上架信息、已发布的图片和开源模板代码，另外还测试了六个日历文件（四个因包含重复事件被拒绝，两个不含重复事件被接受），并通过导入阅读器测试了 12 个不同的 ICS 文件（四个来自 Mozilla，八个来自 icalendar 库；三个完全重复的只计一次；21 个事件都保留了标题；未测试保存到账户）。我们尚未实测其预订页面、同步回写、外部订阅源或模组。"
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -139,10 +139,6 @@
     "rev:calendar:story:focus-time.body": {
       "h": "1d88f3465839",
       "t": "**找到一个半小时的空档，比确保这段时间不被占用容易。**可选的 Focus Blocks 模组旨在为您建议每周 90 分钟的空档。\n\n我们还没有试用它，也无法确认 Agent-Native Calendar 是否能替您拒绝邀请。符合条件的工作和学校账号可以使用 Google 的专注时间功能来拒绝邀请。"
-    },
-    "rev:calendar:story:focus-time.img[0].alt": {
-      "h": "f00538e19e98",
-      "t": "Agent-Native Calendar 中的一周日程，底部列有三个建议的专注时间段"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -353,16 +349,16 @@
       "t": "2 个样例文件中有 2 个"
     },
     "rev:calendar:compat.table.row[2].c[1]": {
-      "h": "4ec0cb9a23a9",
-      "t": "我们的测试中，两个只包含单个活动的样例文件都成功导入，没有报错。"
+      "h": "901a18e0e520",
+      "t": "单个事件的 .ics 文件可以干净地导入。"
     },
     "rev:calendar:compat.table.row[3].c[0]": {
       "h": "ec3692fd396c",
       "t": "4 个样例文件中有 0 个"
     },
     "rev:calendar:compat.table.row[3].c[1]": {
-      "h": "e6a6fe43754d",
-      "t": "Agent-Native Calendar **拒绝了所有包含重复事件的样例文件**，并建议我们改用 Google Calendar 导入。"
+      "h": "962b3f9e3e5d",
+      "t": "Agent-Native Calendar **会拒绝包含重复事件的文件**，并让你改去 Google Calendar 中导入。"
     },
     "rev:calendar:story:shortcuts-and-booking-links.heading": {
       "h": "f68ee15ec914",

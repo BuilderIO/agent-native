@@ -357,7 +357,7 @@ export const excel: GuideData = {
     scope:
       "We graded recalculating, filtering, sorting, refreshing a PivotTable and saving a large workbook in Excel, LibreOffice Calc and GridCraft on the same Mac.",
     summary:
-      "**GridCraft and LibreOffice Calc sorted the workbook in under three seconds. Excel took nearly ten.**\n\nExcel beat GridCraft at recalculating and filtering, though Calc was fastest at both. Excel saved and refreshed a PivotTable fastest.",
+      "**Sorting a large workbook was much quicker in GridCraft and Calc than in Excel.** For recalculating and filtering, Calc led Excel and Excel beat GridCraft.\n\nExcel saved the workbook and refreshed a PivotTable fastest.",
     method:
       "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. Any app within a tenth of a second of the fastest gets full credit. We chose this rule about small differences after these runs. Without it, Excel would get a D and LibreOffice Calc a C. GridCraft would still get a D. We checked the front app before and after each step, not in between.",
     source:
@@ -382,7 +382,11 @@ export const excel: GuideData = {
       metric: "Opening, searching and saving on Linux",
       scope: "Three rounds on one Linux computer, December 26, 2026",
       summary:
-        "**Calc found all 120 matches in 0.597 seconds, compared with 1.424 seconds for GenOffice Sheets.** GenOffice saved a copy faster, in 2.047 seconds against Calc’s 2.423.\n\nOpening 120,000 rows and jumping to the last cell took 1.623 seconds in GenOffice and 1.573 in Calc. We left out formulas and PivotTables because on December 22, GenOffice didn’t recalculate the Excel test workbook and refused to sort it or refresh its PivotTable.\n\nOn Linux, GenOffice Sheets 0.15.893 earned a B and Ubuntu’s older LibreOffice Calc 24.2.7 earned an A. These grades apply only to these versions on these three jobs and can’t be compared with the Mac grades in the table.",
+        "**On Linux, Calc found every match in less than half the time GenOffice Sheets took.** GenOffice saved a copy a little faster, and opening the workbook took about the same time in both.\n\nThe Linux grades cover only those three tasks and aren’t comparable to the Mac grades. On the Excel test workbook, GenOffice failed to recalculate, sort or refresh a PivotTable.",
+      detailNotes: {
+        "GenOffice Sheets":
+          "GenOffice Sheets 0.15.893 earned a B and Ubuntu’s LibreOffice Calc 24.2.7 earned an A. We left out formulas and PivotTables because on December 22 GenOffice didn’t recalculate the Excel workbook and refused to sort it or refresh its PivotTable.",
+      },
       method:
         "We ran both apps offline on the same Ubuntu computer. We timed opening the file in a running app and jumping to the last cell with Ctrl+End, finding all 120 matches and saving a new XLSX file after changing one cell. We made the edit before starting the save clock. Ctrl+Down from the top stopped at row 111 in all three GenOffice checks, although the file contained all 120,000 rows. Ctrl+End reached the last row in both apps. We checked every saved cell and number format. Times are the middle of three runs, alternating which app went first.",
       source:

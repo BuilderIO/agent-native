@@ -57,8 +57,8 @@
       "t": "**編輯表格前，先確認欄位數量。** 編輯儲存格並儲存後，欄數多於標題的資料列中有文字消失；編輯下方段落則不會影響多出的文字。"
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "364c366b0375",
-      "t": "**全部取代可能漏掉某些符合項。**在一份有 5,149 個符合項的文件中，Typora 的全部取代留下了 118 個未改，要第二次執行才行。Zettlr 一次就全部改完。"
+      "h": "59f0584b7e06",
+      "t": "**全部取代可能漏掉一些符合項。** Typora 的全部取代留下了 118 處未變，直到我們跑第二次。Zettlr 一次就全部改完。"
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
@@ -149,8 +149,8 @@
       "t": "**匯出 Word 檔需要額外設定。** MarkText 需要另外安裝名為 Pandoc 的免費工具，並在設定中啟用它的選單。"
     },
     "alt:typora:app:marktext.rev.bad[3]": {
-      "h": "777859f20a15",
-      "t": "**你的 Mac 可能一開始就阻擋 MarkText。**Mac 的命令列檢查拒絕了 MarkText 下載，所以我們在 Linux 上測試 MarkText。"
+      "h": "ba8bf97b8b00",
+      "t": "**你的 Mac 一開始可能封鎖 MarkText。** Mac 下載版未簽章，所以 macOS 可能拒絕開啟，直到你允許為止。"
     },
     "alt:typora:app:marktext.rev.q[0].text": {
       "h": "857efd17d06e",
@@ -201,8 +201,8 @@
       "t": "MarkText 的指南"
     },
     "alt:typora:app:zettlr.intro": {
-      "h": "eae52b75405a",
-      "t": "Zettlr 是免費的 Markdown 編輯器，適合**撰寫含有來源、註腳和截止日期的內容**。"
+      "h": "acc3d761485a",
+      "t": "Zettlr 是一款免費的 Markdown 編輯器，適合 **撰寫附帶來源、腳註和截止日期的內容**。跨所有檔案搜尋會列出各章節中的每個符合結果，選取一項結果即可在符合處開啟該章節。"
     },
     "alt:typora:app:zettlr.slides[0].alt": {
       "h": "e180f52445a1",
@@ -353,8 +353,8 @@
       "t": "額外儲存格有風險"
     },
     "alt:typora:compat.table.row[0].c[2]": {
-      "h": "37ac381aebae",
-      "t": "選擇 File，再選 Open Folder。Typora 的主題不會一併帶過來。在 Linux 上，格式化檢視會隱藏多出的表格儲存格，並且**在儲存時將它們刪除；原始碼檢視則會完整保留**。"
+      "h": "719030191f14",
+      "t": "請選「檔案」，再選「開啟資料夾」。Typora 主題不會一起帶過來。格式化檢視隱藏了額外的表格儲存格，並**在儲存時抹除它們；原始碼檢視則完整保留**。"
     },
     "alt:typora:compat.table.row[1].c[0]": {
       "h": "73891669dc3d",
@@ -397,8 +397,8 @@
       "t": "適合整理互相連結的筆記，如果您不在意是否為開放原始碼"
     },
     "orig:typora:perf.summary": {
-      "h": "cec9c8690a37",
-      "t": "在 Mac 上，**Zettlr 在切割幾乎整本書和存成 PDF 方面較快，Typora 在存成網頁方面較快。** 切割在 Typora 中花了大約 1.86 秒，在 Zettlr 中花了 0.24 秒。PDF 在 Typora 中花了大約 6.2 秒，在 Zettlr 中花了 3.7 秒，網頁（HTML）在 Typora 中花了大約 1.9 秒，在 Zettlr 中花了 2.8 秒。兩個應用程式在兩種匯出中都保留了書的每個字母。"
+      "h": "7d098ddfad5e",
+      "t": "在 Mac 上，**Zettlr 剪下幾乎整本書並儲存為 PDF 較快，Typora 儲存為網頁較快。** 剪下在 Typora 約花 1.86 秒，在 Zettlr 花 0.24 秒。PDF 在 Typora 約花 6.2 秒，在 Zettlr 花 3.7 秒，網頁（HTML）則在 Typora 約花 1.9 秒，在 Zettlr 花 2.8 秒。"
     },
     "orig:typora:perf.scope": {
       "h": "741bb8d2cbe8",
@@ -645,8 +645,8 @@
       "t": "未測試"
     },
     "cmp:typora:trial.summary": {
-      "h": "cec9c8690a37",
-      "t": "在 Mac 上，**Zettlr 在切割幾乎整本書和存成 PDF 方面較快，Typora 在存成網頁方面較快。** 切割在 Typora 中花了大約 1.86 秒，在 Zettlr 中花了 0.24 秒。PDF 在 Typora 中花了大約 6.2 秒，在 Zettlr 中花了 3.7 秒，網頁（HTML）在 Typora 中花了大約 1.9 秒，在 Zettlr 中花了 2.8 秒。兩個應用程式在兩種匯出中都保留了書的每個字母。"
+      "h": "7d098ddfad5e",
+      "t": "在 Mac 上，**Zettlr 剪下幾乎整本書並儲存為 PDF 較快，Typora 儲存為網頁較快。** 剪下在 Typora 約花 1.86 秒，在 Zettlr 花 0.24 秒。PDF 在 Typora 約花 6.2 秒，在 Zettlr 花 3.7 秒，網頁（HTML）則在 Typora 約花 1.9 秒，在 Zettlr 花 2.8 秒。"
     },
     "cmp:typora:trial.method": {
       "h": "15c2a61813ae",
@@ -657,12 +657,12 @@
       "t": "Mac 上的 Typora 與 Zettlr"
     },
     "cmp:typora:trial.gn[Typora]": {
-      "h": "db212d36fb42",
-      "t": "我們在 Mac 上對 Typora 與 Zettlr 進行了計時測試，每款各 6 輪。這台 Mac 上的時間變動最多達 5.1%。若兩款應用程式的時間以相反方向各變動這麼多，Typora 可能會得到 C。"
+      "h": "1af320193972",
+      "t": "難分難捨：在較穩定的執行中，Typora 可能得到 C。我們在 Mac 上與 Zettlr 對比計時，各六輪。"
     },
     "cmp:typora:trial.gn[Zettlr]": {
-      "h": "8d41433fa5ed",
-      "t": "結果很接近：這台 Mac 上的時間變動最多達 5.1%，這麼大的變動可能讓 Zettlr 得到 B。我們在 Mac 上對它與 Typora 進行了計時測試，每款各 6 輪。"
+      "h": "a6d9ae4a36b7",
+      "t": "難分難捨：在較穩定的執行中，Zettlr 可能得到 B。我們在 Mac 上與 Typora 對比計時，各六輪。"
     },
     "cmp:typora:speed[stackedit:StackEdit]": {
       "h": "1919390e6960",
@@ -671,6 +671,10 @@
     "cmp:typora:speed[marktext:MarkText]": {
       "h": "e614adea2cf2",
       "t": "我們在 Linux 上針對 MarkText 與 Zettlr 各計時三輪。Typora 沒有參與此次測試。"
+    },
+    "alt:typora:app:zettlr.rev.clip.alt": {
+      "h": "82f38e67c792",
+      "t": "Zettlr 正在虛構的 Mountain Lakes 筆記中搜尋「mountain」。結果清單列出各章節的符合項目，選取一項即可在符合處開啟該章節。"
     }
   }
 }

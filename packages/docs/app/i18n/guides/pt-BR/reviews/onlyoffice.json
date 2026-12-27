@@ -113,32 +113,32 @@
       "t": "Uma comparação separada de 1,000 arquivos colocou a edição para servidor do ONLYOFFICE à frente do WordCraft 0.19.1, do LibreOffice e do GenOffice Docs. Nossas verificações de documentos longos incluíram um livro de 336 páginas e um orçamento das Nações Unidas que permaneceu com 44 páginas usando a ferramenta de linha de comando."
     },
     "rev:onlyoffice:method[3][0]": {
+      "h": "f9ef238e245b",
+      "t": "Uma substituição em todo o livro e um sumário atualizado saíram corretos. Parte do texto se deslocou nas páginas do PDF do orçamento."
+    },
+    "rev:onlyoffice:method[4][0]": {
+      "h": "22a65ea26c9b",
+      "t": "Em um conjunto separado de documentos salvos, alguns comentários ocultos perderam seus links com a página."
+    },
+    "rev:onlyoffice:method[5][0]": {
       "h": "c7ab263b670f",
       "t": "O Word é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
     },
-    "rev:onlyoffice:method[4][0]": {
+    "rev:onlyoffice:method[6][0]": {
       "h": "a17698e92bf3",
       "t": "Usamos 20 documentos do Word publicados no GOV.UK, o site do governo do Reino Unido. Um agente de IA escolheu sozinho as páginas da web de 18 deles, e uma regra fixa escolheu os outros dois. Dos 12 que contam, o agente escolheu 11. As duas listas de páginas foram definidas antes de qualquer aplicativo salvar uma cópia. Depois, substituímos três documentos que continham endereços de e-mail por outros das mesmas listas de páginas que passaram nas nossas verificações. Alguns aplicativos já tinham salvo cópias desses três documentos, mas ainda não os tínhamos aberto no Word. Um script fez uma pequena edição em cada documento e o salvou. Usamos a própria janela do ONLYOFFICE 10.0.0. Abrimos as cópias salvas no Microsoft Word e comparamos as páginas com os originais. Apenas 12 documentos contam, porque os outros oito usam fontes que não estavam nos dois Macs de teste."
     },
-    "rev:onlyoffice:method[5][0]": {
+    "rev:onlyoffice:method[7][0]": {
       "h": "1dee423842e8",
       "t": "Nos quatro aplicativos, o original tinha que parecer correto no editor e a cópia editada tinha que parecer correta ao retornar ao Word. Modelos de IA compararam as páginas retornadas sem saber qual aplicativo as havia salvo. Depois da nossa primeira contagem, adicionamos uma verificação. Em oito daqueles 12 documentos, a própria edição poderia ter deslocado algo, então fizemos a mesma edição no Word e comparamos de novo. Uma alteração que o Word também faz não conta contra um aplicativo. Definimos essa regra antes de vermos os novos resultados. Um modelo de IA, Claude Opus 5.6, fez essa segunda comparação. Ele adicionou um documento à contagem do ONLYOFFICE. Verificamos cada página no ONLYOFFICE 10.0.0 build 564 em um Mac com todas as cinco fontes instaladas. Quatro originais correspondiam ao layout do Word. Em um dos outros oito, uma tabela ultrapassou a margem direita da página."
-    },
-    "rev:onlyoffice:method[6][0]": {
-      "h": "3a4b3f76cbc0",
-      "t": "O Homebrew lista uma nova versão do Word para Mac em cada um dos 12 meses que verificamos."
-    },
-    "rev:onlyoffice:method[7][0]": {
-      "h": "910ce01d0df0",
-      "t": "Testamos o Word 16.118 nós mesmos em 23 de dezembro de 2026 para citações, seu painel de escrita com IA, colunas de texto e localizar e substituir. Em 24 de dezembro, procuramos a escolha de páginas nas janelas de impressão do Word, do ONLYOFFICE 10.0.0 e do GenOffice Docs 0.15.259, sem imprimir. No Chrome, o WordCraft imprimiu as páginas 2 e 3 em um PDF. Uma build assinada do Agent-Native abriu o PDF do WordCraft no Preview, mas não verificamos a impressão de páginas selecionadas a partir daí. O Word para desktop não tem versão para Linux da Microsoft, então Runs on Linux conta como zero para o Word e deixa sua letra em Features inalterada."
     },
     "rev:onlyoffice:compat.heading": {
       "h": "c6fc9a768e38",
       "t": "Posso enviar minhas edições de volta para o Word?"
     },
     "rev:onlyoffice:compat.body": {
-      "h": "20e3525832ca",
-      "t": "**Procure comentários ausentes e palavras grudadas nas legendas.** Em um conjunto separado de arquivos, alguns comentários ocultos perderam os vínculos com a página, então o Word pode não exibi-los.\n\nÀs vezes, as alterações controladas se dividem em partes menores. O texto do corpo, as tabelas e as notas de rodapé permaneceram intactos nos arquivos publicados que salvamos, e uma pessoa não viu mudanças na formatação ao editar um currículo nos dois aplicativos."
+      "h": "2e6c2a76c21b",
+      "t": "**Confira as legendas das imagens em busca de palavras grudadas.** Comentários ocultos podem perder o link com o texto e sumir da vista no Word.\n\nO texto principal, as tabelas e as notas de rodapé foram mantidos nos nossos arquivos, mas as alterações registradas às vezes se dividiram em trechos menores. Um usuário não viu mudanças de formatação ao editar um currículo nos dois apps."
     },
     "rev:onlyoffice:compat.evidence": {
       "h": "4c1395947948",
@@ -165,16 +165,16 @@
       "t": "9 de 12 ficaram com a aparência correta"
     },
     "rev:onlyoffice:compat.table.row[0].c[1]": {
-      "h": "cd596b34ce4a",
-      "t": "Apenas 4 de 12 pareceram corretos tanto ao serem abertos no ONLYOFFICE quanto ao serem reabertos no Word. Um dos documentos retornados ganhou hífens em todo o texto."
+      "h": "cf8603efbe4f",
+      "t": "**Apenas 4 de 12 ficaram corretos nos dois apps.** Uma cópia voltou com hífens extras por todo o texto."
     },
     "rev:onlyoffice:compat.table.row[1].c[0]": {
       "h": "e18c3180e3d7",
       "t": "18 de 22 mantiveram o número de páginas"
     },
     "rev:onlyoffice:compat.table.row[1].c[1]": {
-      "h": "57e57dd4e023",
-      "t": "Os outros quatro ficaram, cada um, com uma página de diferença. **As linhas ainda podem mudar de lugar dentro de uma página** mesmo quando o número de páginas é igual."
+      "h": "5eb6283ba474",
+      "t": "**As linhas podem se deslocar** mesmo quando o número de páginas coincide."
     },
     "rev:onlyoffice:compat.table.row[2].c[0]": {
       "h": "731724f78369",
@@ -189,8 +189,8 @@
       "t": "Meu PDF vai manter as quebras de página do Word?"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "fd12728039b7",
-      "t": "**Confira as referências às páginas mesmo que o total de páginas seja o mesmo.** Em três documentos que aumentaram ou diminuíram em apenas uma página, pelo menos metade das palavras passou para outra página.\n\nO WordCraft acertou a contagem de páginas com a mesma frequência e manteve mais texto perto da posição original. Os dois conjuntos de PDFs vieram de ferramentas de linha de comando, então a comparação não mostra como um editor web lida com seu arquivo.\n\nA edição para servidores do ONLYOFFICE ficou em primeiro lugar entre esses editores em uma comparação separada. Experimente um capítulo com ilustrações antes de se comprometer com um projeto longo."
+      "h": "017168d074b2",
+      "t": "**Confira as referências de página antes de compartilhar um PDF.** Uma diferença de uma página já pode colocar metade do texto em páginas diferentes.\n\nO WordCraft acertou o número de páginas com a mesma frequência e manteve mais texto perto da posição original. Esses resultados cobrem apenas exportações automatizadas para PDF. Eles não mostram como os editores da web lidam com o seu arquivo.\n\nA edição para servidor do ONLYOFFICE ficou em primeiro lugar entre esses editores em uma comparação separada. Experimente um capítulo com ilustrações antes de se comprometer com um projeto longo."
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -285,8 +285,8 @@
       "t": "Ele dá conta de uma tese ou de um relatório longo?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "d5ed1f0af751",
-      "t": "**Experimente um capítulo com citações e os estilos que você costuma usar.** Uma substituição no livro todo e a atualização do sumário ficaram corretas, embora algum texto tenha mudado de posição nas páginas de um PDF econômico.\n\nO ONLYOFFICE lista notas de rodapé, equações, um painel de títulos e plugins para Zotero e Mendeley. Uma pessoa teve dificuldade para formatar palavras específicas.\n\nSe preferir uma bibliografia integrada, o LibreOffice Writer inclui uma. Uma pessoa escreveu uma dissertação nele."
+      "h": "e5a642cf8ae6",
+      "t": "**Experimente um capítulo com citações e os seus estilos habituais.** Depois de uma edição grande, atualize o sumário e confira se cada item ainda aponta para a página certa.\n\nO ONLYOFFICE lista notas de rodapé, equações, um painel de Títulos e plugins para Zotero e Mendeley. Uma pessoa teve dificuldade para formatar palavras individuais.\n\nSe você prefere uma bibliografia integrada, o LibreOffice Writer inclui uma. Uma pessoa escreveu uma dissertação nele."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",
@@ -691,6 +691,14 @@
     "rev:onlyoffice:slides[3].clip.alt": {
       "h": "732869b4b85c",
       "t": "Um horário de balsa inventado no editor de planilhas do ONLYOFFICE. Mudar as bicicletas restantes de 6 para 10 atualiza o total de 23 para 27, depois desfazer restaura os dois valores."
+    },
+    "rev:onlyoffice:method[8][0]": {
+      "h": "3a4b3f76cbc0",
+      "t": "O Homebrew lista uma nova versão do Word para Mac em cada um dos 12 meses que verificamos."
+    },
+    "rev:onlyoffice:method[9][0]": {
+      "h": "910ce01d0df0",
+      "t": "Testamos o Word 16.118 nós mesmos em 23 de dezembro de 2026 para citações, seu painel de escrita com IA, colunas de texto e localizar e substituir. Em 24 de dezembro, procuramos a escolha de páginas nas janelas de impressão do Word, do ONLYOFFICE 10.0.0 e do GenOffice Docs 0.15.259, sem imprimir. No Chrome, o WordCraft imprimiu as páginas 2 e 3 em um PDF. Uma build assinada do Agent-Native abriu o PDF do WordCraft no Preview, mas não verificamos a impressão de páginas selecionadas a partir daí. O Word para desktop não tem versão para Linux da Microsoft, então Runs on Linux conta como zero para o Word e deixa sua letra em Features inalterada."
     }
   }
 }

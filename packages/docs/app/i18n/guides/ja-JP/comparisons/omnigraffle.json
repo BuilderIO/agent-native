@@ -165,8 +165,8 @@
       "t": "**縮尺設定やかっちりした仕上がりには対応していません。** 間取り図向けのルーラーや実寸単位はなく、スケッチ風の見た目は顧客向けの図にはプロらしさが足りないと指摘するユーザーもいます。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "d2afe0b4bc9c",
-      "t": "**既存の OmniGraffle の図は引き継げません。** Excalidraw は OmniGraffle ファイルを開けません。OmniGraffle から書き出した SVG も、編集できない1枚の画像として取り込まれました。"
+      "h": "1dfc25dec9ca",
+      "t": "**既存のOmniGraffle図面は引き継がれません。** ExcalidrawはOmniGraffleファイルを開けず、書き出したSVGは編集できない平らな画像1枚として届きます。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -301,8 +301,8 @@
       "t": "**1つのボックスやラベルだけを少し動かすことはできません。** OmniGraffle と違い、調整するには DOT テキストを入力するか、レイアウトアルゴリズムを切り替える必要があります。"
     },
     "alt:omnigraffle:app:graphviz.rev.bad[1]": {
-      "h": "b3718126708a",
-      "t": "**線をドラッグして移動することはできません。** フローチャートの一部の線は大きく迂回しました。スタイルはテキストで調整でき、別のレイアウトも試せます。"
+      "h": "bce993e2e3c9",
+      "t": "**線を邪魔にならない位置へドラッグすることはできません。** フローチャートでは長い迂回が生じることがあり、調整手段はDOTのスタイル設定かレイアウトの切り替えのみです。"
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
       "h": "42f8c0ba161e",
@@ -377,8 +377,8 @@
       "t": "**図面をまだ変更する必要があるなら、OmniGraffle のファイルを残してください。** 移行後は描き直しが必要です。"
     },
     "alt:omnigraffle:compat.table.caption": {
-      "h": "060a4ccde0f7",
-      "t": "試した OmniGraffle の図は、どちらも Graphviz Online で開けませんでした。OmniGraffle では DOT は読み込み形式としてのみ記載されています。"
+      "h": "a0714afa434c",
+      "t": "Graphviz OnlineはOmniGraffle（.graffle）ファイルを直接開くことはできず、OmniGraffleではDOTがインポート形式としてのみ記載されています。"
     },
     "alt:omnigraffle:compat.table.col[0]": {
       "h": "1620f5db1ff8",
@@ -397,8 +397,8 @@
       "t": "OmniGraffle ファイルを開けない"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "f85d1007ed08",
-      "t": "SVG は1枚の画像として開きました"
+      "h": "26dc4727d649",
+      "t": "SVGは平らな画像1枚として開きます"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",

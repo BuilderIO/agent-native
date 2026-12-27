@@ -25,8 +25,8 @@
       "t": "**Wie Premiere Pro hat Kdenlive separate Arbeitsbereiche für verschiedene Aufgaben.** Du kannst im selben Projekt vom Sortieren des Videomaterials zum Schneiden, Abmischen des Tons und Korrigieren der Farben wechseln."
     },
     "rev:kdenlive:result": {
-      "h": "ce44f8993e47",
-      "t": "**Die Werkzeuge, die du jeden Tag brauchst, sind da:** Ripple- und Slip-Trimmen, Überblendungen, animierte Bewegungen und Sequenzen, die du in andere Sequenzen legen kannst.\n\nUm zwischen Kameras zu schneiden, klickst du auf ein Bild oder drückst eine Zahl, während das Material läuft. Das haben wir selbst nicht ausprobiert.\n\nDas Springen durch einen langen Schnitt erfordert Geduld. In einem zehnminütigen Projekt auf unserem Mac dauerte jeder Sprung mehr als eine halbe Sekunde."
+      "h": "27c550b760c3",
+      "t": "**Die Werkzeuge, zu denen Sie den ganzen Tag greifen, sind hier:** Ripple- und Slip-Trims, Überblendungen, animierte Bewegung und Sequenzen, die Sie in andere Sequenzen einsetzen können.\n\nUm zwischen Kameras zu schneiden, klicken Sie auf ein Bild oder drücken Sie eine Zahl, während das Material läuft. Wir haben das selbst nicht ausprobiert.\n\nDas Springen in einer langen Bearbeitung erfordert Geduld. Vor jedem neuen Bild kann eine spürbare Pause auftreten."
     },
     "rev:kdenlive:snag": {
       "h": "e4d6c1710293",
@@ -85,24 +85,20 @@
       "t": "Ein Reisevideo in Kdenlive: Clips oben links, ein verschneiter Fjord in der Vorschau und Titel, Videomaterial und Musik in der Timeline"
     },
     "rev:kdenlive:slides[0].alt": {
-      "h": "e4c5037343b6",
-      "t": "Ein Reisefilm in Kdenlive mit Clips oben links, einem verschneiten Fjord in der Vorschau sowie Titeln, Filmmaterial und Musik auf der Zeitleiste"
-    },
-    "rev:kdenlive:slides[1].alt": {
-      "h": "f0029c11d44a",
-      "t": "Kdenlive-Zeitleiste mit zeitgesteuerten Untertiteln auf einem fiktiven Fähren-Clip."
-    },
-    "rev:kdenlive:slides[1].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "Kdenlive-Zeitleiste mit zeitgesteuerten Untertiteln auf einem fiktiven Fähren-Clip."
-    },
-    "rev:kdenlive:slides[2].alt": {
-      "h": "ec97d2b47e80",
-      "t": "Kdenlive auf einem Mac mit einem Sonnenuntergangs-Clip und einem Leuchtturm-Clip auf zwei Videospuren. Der Abspielkopf läuft über die Zeitleiste, während sich der Lichtstrahl des Leuchtturms in der Vorschau dreht, anhält und dann zum Ausgangspunkt zurückkehrt."
-    },
-    "rev:kdenlive:slides[3].alt": {
       "h": "b1a9adefe3ee",
       "t": "Kdenlive mit geöffnetem Audiomixer"
+    },
+    "rev:kdenlive:slides[1].alt": {
+      "h": "e4c5037343b6",
+      "t": "Ein Reisevideo in Kdenlive: Clips oben links, ein verschneiter Fjord in der Vorschau und Titel, Videomaterial und Musik in der Timeline"
+    },
+    "rev:kdenlive:slides[2].alt": {
+      "h": "f0029c11d44a",
+      "t": "Kdenlive-Zeitleiste mit zeitgesteuerten Untertiteln auf einem fiktiven Fähren-Clip."
+    },
+    "rev:kdenlive:slides[3].alt": {
+      "h": "ec97d2b47e80",
+      "t": "Kdenlive auf einem Mac mit einem Sonnenuntergangsclip und einem Leuchtturmclip auf zwei Videospuren. Der Abspielkopf bewegt sich entlang der Zeitleiste, während sich der Lichtstrahl des Leuchtturms in der Vorschau dreht, anhält und dann an seinen Ausgangspunkt zurückkehrt."
     },
     "rev:kdenlive:method[0][0]": {
       "h": "f362275f2191",
@@ -165,8 +161,8 @@
       "t": "Das war nicht der Fall: Wenn Premiere die Clips von Anfang an gefunden hatte, waren die Bilder identisch."
     },
     "rev:kdenlive:method[15][0]": {
-      "h": "9b9d16cb1016",
-      "t": "Für das OpenTimelineIO-Beispiel haben wir einen 35 Sekunden langen Film verwendet. Wir haben ihn in Kdenlive 26.12 als OpenTimelineIO gespeichert und mit dem Kommandozeilenwerkzeug von FilmCraft 0.21.1 ohne Programmfenster geöffnet."
+      "h": "142e631b9299",
+      "t": "Für das OpenTimelineIO-Beispiel verwendeten wir einen 35-sekündigen Film. Wir speicherten ihn aus Kdenlive 26.12 als OpenTimelineIO und öffneten ihn mit dem Befehlszeilenwerkzeug von FilmCraft 0.21.1, ohne dessen Fenster. Drei Übergänge wurden zu Überblendungen, und Kdenlive hatte die Farbanpassungen in der Datei weggelassen."
     },
     "rev:kdenlive:method[16][0]": {
       "h": "ef02d567ba8d",
@@ -185,12 +181,12 @@
       "t": "Der Export eines fünfminütigen Films dauerte in Kdenlive 99 Sekunden und in Final Cut Pro 43 Sekunden."
     },
     "rev:kdenlive:method[18][0]": {
-      "h": "6c4dc1049c9c",
-      "t": "Wir haben unser FCPXML-1.13-Testprojekt in Kdenlive 26.12.0 über „Öffnen“, den OpenTimelineIO-Import, „Clip hinzufügen“ und Drag-and-drop ausprobiert. Im Handbuch wird „Öffnen“ für .kdenlive-Projekte aufgeführt und der OpenTimelineIO-Import als eigene Option."
+      "h": "6c803d4cdfe4",
+      "t": "In einem zehnminütigen Projekt auf einem Mac mini dauerte jeder Sprung entlang der Timeline mehr als eine halbe Sekunde."
     },
     "rev:kdenlive:method[19][0]": {
-      "h": "385c0fcd048d",
-      "t": "Die Absturzberichte stammen aus öffentlichen Beiträgen und Rezensionen. Wir konnten sie nicht selbst reproduzieren."
+      "h": "6c4dc1049c9c",
+      "t": "Wir haben unser FCPXML-1.13-Testprojekt in Kdenlive 26.12.0 über „Öffnen“, den OpenTimelineIO-Import, „Clip hinzufügen“ und Drag-and-drop ausprobiert. Im Handbuch wird „Öffnen“ für .kdenlive-Projekte aufgeführt und der OpenTimelineIO-Import als eigene Option."
     },
     "rev:kdenlive:compat.heading": {
       "h": "fe8f109548d9",
@@ -225,8 +221,8 @@
       "t": "Auf dem Mac nicht unterstützt"
     },
     "rev:kdenlive:compat.table.row[0].c[1]": {
-      "h": "36cf5dbc62ba",
-      "t": "Kdenlive lehnte die von uns getesteten Projekte ab. Exportieren Sie zuerst eine Timeline aus Premiere."
+      "h": "5411a06ec704",
+      "t": "Unsere ließ sich nicht öffnen. Exportieren Sie zuerst eine Timeline aus Premiere und erwarten Sie, sie reparieren zu müssen."
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
       "h": "b7d31ce7540c",
@@ -241,24 +237,24 @@
       "t": "Lässt sich nicht öffnen"
     },
     "rev:kdenlive:compat.table.row[2].c[1]": {
-      "h": "21c991baf88a",
-      "t": "Kdenlive hat unser Testprojekt auf keinem der getesteten Wege geöffnet. Fangen Sie mit dem Originalmaterial oder einem fertigen Film an."
+      "h": "927a9be8d49b",
+      "t": "Unsere ließ sich nicht öffnen. Beginnen Sie mit dem Originalmaterial oder einem fertigen Film."
     },
     "rev:kdenlive:compat.table.row[3].c[0]": {
       "h": "13c94cdae329",
       "t": "0 von 12 intakt"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "f555e27b5510",
-      "t": "Bei neun Projekten fehlte **ein Titel, eine Überblendung** oder ein Bild hatte die falsche Größe oder Position. Die anderen drei kamen nach einer kleinen Bearbeitung in Kdenlive mit kleineren Bildern zurück in Premiere."
+      "h": "318a6f52b3ca",
+      "t": "Erwarten Sie Reparaturen. **Ein Titel oder eine Ein- oder Ausblendung kann fehlen**, und Aufnahmen können in der falschen Größe enden, manchmal erst, wenn die Bearbeitung zurück in Premiere ist."
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
       "t": "Titel und Farben gingen verloren"
     },
     "rev:kdenlive:compat.table.row[4].c[1]": {
-      "h": "d44f23c0693b",
-      "t": "Bei dem einen Kurzfilm, den wir ausprobiert haben, waren Clips und Musik an ihrem Platz und drei Übergänge wurden zu Überblendungen. **Die Titel waren leer**, und Kdenlive hatte die Farbanpassungen ausgelassen."
+      "h": "5b855fd3df79",
+      "t": "Unsere behielt ihre Clips und Musik, aber **die Titel waren leer** und die Farbe war verschwunden. Einige Übergänge wurden ebenfalls zu Überblendungen. Senden Sie daher auch einen fertigen Film mit."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.heading": {
       "h": "29a463a50421",
@@ -289,8 +285,8 @@
       "t": "**Sie sehen jeden Untertitel passend zum Filmmaterial angeordnet.** Wählen Sie einen aus, dann werden Text und Timing neben der Timeline geöffnet und können direkt bearbeitet werden."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[4].t[0]": {
-      "h": "f6cf5a2e8ca7",
-      "t": "**Auf dem Mac müssen Sie damit rechnen, die Einrichtung selbst nachzuschlagen.** Sie brauchen Python und ein Sprachmodell, aber Kdenlives Python-Anleitung gilt nur für Windows und Linux. Premiere Pro hat unseren Clip transkribiert, allerdings mussten wir einige Wörter korrigieren."
+      "h": "eb059481030a",
+      "t": "**Erwarten Sie auf einem Mac, die Einrichtung selbst nachschlagen zu müssen.** Sie brauchen Python und ein Sprachmodell, und Kdenlives Python-Schritte decken nur Windows und Linux ab. Premiere Pro kann Sprache ebenfalls transkribieren, aber Sie müssen einige Wörter korrigieren."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[0]": {
       "h": "1e549c5316aa",
@@ -608,21 +604,9 @@
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
     },
-    "rev:kdenlive:slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:kdenlive:slides[2].clip.alt": {
-      "h": "ec97d2b47e80",
-      "t": "Kdenlive auf einem Mac mit einem Sonnenuntergangs-Clip und einem Leuchtturm-Clip auf zwei Videospuren. Der Abspielkopf läuft über die Zeitleiste, während sich der Lichtstrahl des Leuchtturms in der Vorschau dreht, anhält und dann zum Ausgangspunkt zurückkehrt."
-    },
-    "rev:kdenlive:slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "f0029c11d44a",
+      "t": "Kdenlive-Zeitleiste mit zeitgesteuerten Untertiteln auf einem fiktiven Fähren-Clip."
     },
     "hl:kdenlive[0].text": {
       "h": "c94c2a300795",
@@ -647,6 +631,26 @@
     "hl:kdenlive[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:kdenlive:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:kdenlive:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Kdenlive auf einem Mac mit einem Sonnenuntergangsclip und einem Leuchtturmclip auf zwei Videospuren. Der Abspielkopf bewegt sich entlang der Zeitleiste, während sich der Lichtstrahl des Leuchtturms in der Vorschau dreht, anhält und dann an seinen Ausgangspunkt zurückkehrt."
+    },
+    "rev:kdenlive:method[20][0]": {
+      "h": "385c0fcd048d",
+      "t": "Die Absturzberichte stammen aus öffentlichen Beiträgen und Rezensionen. Wir konnten sie nicht selbst reproduzieren."
     }
   }
 }

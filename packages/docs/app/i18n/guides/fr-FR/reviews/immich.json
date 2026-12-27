@@ -25,8 +25,8 @@
       "t": "De quoi avez-vous besoin pour faire fonctionner Immich ?"
     },
     "rev:immich:body": {
-      "h": "088f5ad3e5d0",
-      "t": "**La chronologie et les albums vous sembleront familiers, mais vous devrez gérer le serveur vous-même.** La version Agent-Native simplifie les choses en vous limitant aux copies stockées sur un seul ordinateur Linux."
+      "h": "514ece683d98",
+      "t": "**La chronologie et les albums semblent familiers, mais vous gérez vous-même le serveur.** Dans le clip, la première photo de notre album de test Landscapes s’ouvre en plein écran et passe aux deux photos suivantes avant de se fermer et de revenir à la grille. La version Agent-Native reste plus simple en vous limitant à des copies sur un seul ordinateur Linux."
     },
     "rev:immich:result": {
       "h": "5ac7aac23bbb",
@@ -523,6 +523,18 @@
     "rev:immich:perf": {
       "h": "0cbd18b2c1ab",
       "t": "Avec 3,900 photos déjà dans la bibliothèque, **Immich a pris 25 secondes pour ajouter 300 photos supplémentaires et afficher chaque aperçu**. Ente Photos a pris 1 minute et 53 secondes. Le téléchargement du même album a pris 0.95 seconde dans Immich et 13.75 secondes dans Ente.\n\nLa première connexion dans un nouveau navigateur a pris 0.55 seconde dans Immich et 5.73 secondes dans Ente. Dans la pratique, les deux applications rechargeaient une bibliothèque déjà ouverte en moins d'une seconde, nous avons donc remplacé cette tâche quotidienne par la première connexion."
+    },
+    "rev:immich:slides[3].alt": {
+      "h": "eff54c48bc1d",
+      "t": "L’album Landscapes d’Immich avec 13 photos en grille. La première photo, des maisons blanches au-dessus d’une côte verte, s’ouvre en plein écran, puis passe à une vallée au crépuscule et à une lande brumeuse avant de revenir à la grille."
+    },
+    "rev:immich:slides[3].clip.alt": {
+      "h": "eff54c48bc1d",
+      "t": "L’album Landscapes d’Immich avec 13 photos en grille. La première photo, des maisons blanches au-dessus d’une côte verte, s’ouvre en plein écran, puis passe à une vallée au crépuscule et à une lande brumeuse avant de revenir à la grille."
+    },
+    "rev:immich:win.alt": {
+      "h": "6824363fc8da",
+      "t": "Un album Travel highlights dans Immich avec des photos de phare et de désert regroupées par jour"
     }
   }
 }

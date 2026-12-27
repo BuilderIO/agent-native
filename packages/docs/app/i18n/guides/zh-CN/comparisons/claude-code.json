@@ -129,8 +129,8 @@
       "t": "Claude 的使用限额"
     },
     "alt:claude-code:app:opencode.intro": {
-      "h": "0b19bd39515a",
-      "t": "**OpenCode 允许你在项目中直接切换模型。**"
+      "h": "97900d6f6889",
+      "t": "**OpenCode 让你无需离开项目就能切换模型。** 要添加重要的项目文件，请在消息框中输入 @，然后从打开的列表中选择。输入 @src 会列出 src 文件夹及其 TypeScript 文件，这样你可以把正确的代码加入请求，而不必描述它。"
     },
     "alt:claude-code:app:opencode.slides[0].alt": {
       "h": "2b768e9867c7",
@@ -397,8 +397,8 @@
       "t": "适合在终端中使用 Google 的模型"
     },
     "orig:claude-code:perf.summary": {
-      "h": "65570e41819f",
-      "t": "Claude Code 和 Codex CLI 的表现不相上下。读取 200 个文件时，它们都比 OpenCode 快约 19 秒；但三者的搜索速度相差不大。脚本回复不包含 AI 模型思考所需的时间。"
+      "h": "c56e173c146f",
+      "t": "Claude Code 和 Codex CLI 读取整个项目的感觉不相上下，两款在这一点上都比 OpenCode 快。三款搜索起来都差不多接近。脚本回复没有算进真实模型的思考时间。"
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -613,8 +613,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "0625af1a6a5a",
-      "t": "**Claude Code 和 Codex CLI 不相上下。**读取 200 个文件时，两者都比 OpenCode 快约 19 秒；但三款工具的搜索速度相近。脚本化回复没有计入 AI 模型思考所花的时间。"
+      "h": "751bf1269150",
+      "t": "**Claude Code 和 Codex CLI 读取整个项目的感觉不相上下，两款在这一点上都比 OpenCode 快。** 三款搜索起来都差不多接近。脚本回复没有算进真实模型的思考时间。"
     },
     "cmp:claude-code:trial.method": {
       "h": "2f46078e5005",
@@ -751,6 +751,10 @@
     "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "评价数量太少"
+    },
+    "alt:claude-code:app:opencode.rev.clip.alt": {
+      "h": "472092ce1934",
+      "t": "OpenCode 桌面应用中打开了一个虚构的渡轮项目。在消息框中输入 @src 会打开一个选择器，列出 src 文件夹和两个虚构的 TypeScript 文件。"
     }
   }
 }

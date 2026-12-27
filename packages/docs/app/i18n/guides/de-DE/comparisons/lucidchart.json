@@ -397,8 +397,8 @@
       "t": "**Große Schemata werden schnell unübersichtlich.** Nutzer berichten, dass sich viele Tabellen nur schwer navigieren lassen und die linke Seitenleiste unübersichtlich wird."
     },
     "alt:lucidchart:app:drawdb.rev.bad[2]": {
-      "h": "be8d58e6c78e",
-      "t": "**Prüfen Sie nach dem Import, ob Ansichten fehlen.** drawDB importierte beide Tabellen aus unserer PostgreSQL-Datei, ließ die Ansicht jedoch ohne Hinweis aus. Auch ein SQLite-Nutzer berichtete von fehlenden Ansichten."
+      "h": "2e58a4406f59",
+      "t": "**Prüfen Sie nach dem Import auf fehlende Views.** drawDB kann die Tabellen importieren und die View ohne Warnung auslassen. Ein SQLite-Nutzer meldete dasselbe."
     },
     "alt:lucidchart:app:drawdb.rev.q[0].text": {
       "h": "e16782555c1c",
@@ -597,8 +597,8 @@
       "t": "Liest SQL-Dateien"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "478385f6bc91",
-      "t": "Beim **SQL-Export aus Lucidchart fehlen Beziehungen**, bewahren Sie daher das Diagramm auf, um die Tabellen wieder zu verknüpfen. Wir konnten hier 5 von 10 veröffentlichten SQL-Beispieldatenbankdateien öffnen und haben jeweils den passenden Datenbanktyp ausgewählt (nur Öffnen). Bei den übrigen fünf trat ein Syntaxfehler auf, häufig bei Anweisungen nach CREATE TABLE. Es wurde kein SQL-Export aus Lucidchart getestet. Prüfen Sie auch, ob Ansichten fehlen. Eine Ansicht aus einer PostgreSQL-Datei fehlte nach dem Import."
+      "h": "19f55dde8d98",
+      "t": "Der **SQL-Export von Lucidchart lässt Beziehungen aus**, behalten Sie also das Diagramm, um Tabellen wieder zu verbinden. Wir öffneten hier 5 von 10 veröffentlichten SQL-Dateien mit Beispieldatenbanken (nur Öffnen). Die anderen fünf blieben mit einem Syntaxfehler stehen, oft bei Anweisungen über CREATE TABLE hinaus. Kein von Lucidchart erstellter SQL-Export wurde getestet. Prüfen Sie auch auf fehlende Views. Die View einer PostgreSQL-Datei wurde nach dem Import ausgelassen."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",

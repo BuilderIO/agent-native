@@ -92,10 +92,6 @@
       "h": "a14abee8aca8",
       "t": "OpenClaw 界面：左侧是讨论逾期发票的聊天，右侧是包含图表和客户列表的仪表板"
     },
-    "rev:openclaw:slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw 界面：左侧是讨论逾期发票的聊天，右侧是包含图表和客户列表的仪表板"
-    },
     "rev:openclaw:method[0][0]": {
       "h": "468ae623f73c",
       "t": "OpenClaw 的计划任务和聊天应用功能各得一半分，因为我们提供的版本关闭了这两项功能。"
@@ -213,8 +209,8 @@
       "t": "完整版可以安排定期任务并将结果发送到聊天应用，而 **Agent-Native 版本会关闭计划任务。**Manus 免费套餐包含两项计划任务。"
     },
     "rev:openclaw:story:schedules.b[1].img[0].alt": {
-      "h": "1c81b2cfd8ba",
-      "t": "Manus 自动化界面：可选择计划任务、触发式任务和高级自动化"
+      "h": "52395d45a112",
+      "t": "OpenClaw 每周望远镜新闻自动化，已设置为每周一早上发送到某个聊天，目前尚无活动"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
       "h": "2badb642bff2",
@@ -260,17 +256,13 @@
       "h": "54337547e17a",
       "t": "使用完整访问权限时，助手可以不经询问就修改文件和运行命令。**选择“只读”可将文件工具限制为读取，不能编辑。**"
     },
-    "rev:openclaw:story:permissions.b[1].t[0]": {
+    "rev:openclaw:story:permissions.b[2].t[0]": {
       "h": "015a8f7e7083",
       "t": "**“Ask me”仍允许进行一些更改。**它可以编辑工作文件夹中的文件，也可以运行您之前已允许的命令。"
     },
-    "rev:openclaw:story:permissions.b[2].t[0]": {
+    "rev:openclaw:story:permissions.b[3].t[0]": {
       "h": "c3438ddd3881",
       "t": "请单独检查定时任务。一位用户说，助手在几分钟内就把营销预算花在了虚假粉丝上。"
-    },
-    "rev:openclaw:story:permissions.b[3].t[0]": {
-      "h": "714ea77ed8f0",
-      "t": "我们无法确认当时启用了哪些权限。"
     },
     "rev:openclaw:story:permissions.credit[0]": {
       "h": "949b2bad4e06",
@@ -313,8 +305,8 @@
       "t": "从一组简单的指令开始会比较合适。如果某个步骤调用了只有 Manus 才有的工具，您就需要重写它。"
     },
     "rev:openclaw:story:skills.b[2].img[0].alt": {
-      "h": "e620d33fb7e1",
-      "t": "Manus Skills 页面，菜单中提供 Build with Manus、Upload a skill、Add from official 和 Import from GitHub"
+      "h": "48fece188d19",
+      "t": "OpenClaw Skills 页面，显示已安装的 58 个技能，以及集成、自动化和研究类别"
     },
     "rev:openclaw:story:skills.b[3].t[0]": {
       "h": "2958d85eec79",
@@ -461,12 +453,12 @@
       "t": "目前无法测试"
     },
     "gr:reviews/openclaw:OpenClaw:Compatibility.s": {
-      "h": "47af779912ed",
-      "t": "OpenClaw 只能通过正在运行的网关从另一套 OpenClaw 配置中导入过往会话，因此本轮无法测试将食谱聊天记录迁入其中。"
+      "h": "eb69c6b95a4d",
+      "t": "OpenClaw 2026.12.21 在三轮运行里每轮都读到了10个本地技能文件中的10个的名称、说明和指令。这些文件是我们自己写的，因此没有评级。我们没有运行这些技能，也没有从 Manus 转移聊天记录。"
     },
     "gr:reviews/openclaw:OpenClaw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "f83d298e6751",
+      "t": "未评分"
     },
     "gr:reviews/openclaw:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",
@@ -695,6 +687,22 @@
     "hl:openclaw[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
+    },
+    "rev:openclaw:story:schedules.b[1].img[1].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Manus 自动化界面，提供定时任务、触发任务和高级自动化选项"
+    },
+    "rev:openclaw:story:permissions.b[4].t[0]": {
+      "h": "714ea77ed8f0",
+      "t": "我们无法确认当时启用了哪些权限。"
+    },
+    "rev:openclaw:story:skills.b[2].img[1].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Manus 技能页面，菜单中提供 Build with Manus、Upload a skill、Add from official 和 Import from GitHub 选项"
+    },
+    "rev:openclaw:story:permissions.b[1].img[0].alt": {
+      "h": "e66b8c6dd726",
+      "t": "OpenClaw 权限菜单，其中有 Agent default、Read only、Ask me、Auto-review 和 Full access 选项"
     }
   }
 }

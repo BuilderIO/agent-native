@@ -137,16 +137,16 @@
       "t": "未找到导入器"
     },
     "rev:openslide:compat.table.row[0].c[1]": {
-      "h": "16232c2d3092",
-      "t": "**准备好重新制作现有幻灯片。**将 PowerPoint 文件拖入 Agent-Native 后，应用只下载了副本，没有添加任何幻灯片。我们在 Open Slide 的代码中没有找到导入功能。"
+      "h": "15a768b2b2fd",
+      "t": "**Open Slide 无法导入 PowerPoint 演示文稿。**把文件拖进去只会下载一份副本，并不会添加任何幻灯片，所以请做好重建现有幻灯片的准备。"
     },
     "rev:openslide:compat.table.row[1].c[0]": {
       "h": "4bcb4c0bc1a4",
       "t": "仅检查文字"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "235894947aba",
-      "t": "**在 Mac 版 PowerPoint 中，三张幻灯片上的全部九个文本框都仍可编辑。**不过，这并不能说明复杂布局、表格或动画的情况。"
+      "h": "8ef181c2f643",
+      "t": "**文本框仍可编辑，但复杂幻灯片未经测试。**三张幻灯片上的九个文本框在 PowerPoint 中仍可编辑。这对复杂布局、表格或动画的说明力很有限。"
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
@@ -217,8 +217,8 @@
       "t": "**用于查看时，可以发送网页或 PDF。**Open Slide 的指南建议使用 Chrome 生成 PDF，因为 Safari 无法生成。"
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "0a102bdf7339",
-      "t": "**如果要在 PowerPoint 中编辑，请在交付前检查文件。**我们的文字幻灯片在 PowerPoint 中打开后文字仍可编辑，但我们没有检查表格或动画。"
+      "h": "7a58d0232135",
+      "t": "**要在 PowerPoint 中编辑，请在交接前检查文件。**文字幻灯片打开后文字仍可编辑，但表格和动画未经检查。"
     },
     "rev:openslide:story:share-the-deck.b[2].t[0]": {
       "h": "57ca394b6d31",

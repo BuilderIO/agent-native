@@ -25,8 +25,8 @@
       "t": "Was brauchen Sie, um Immich zu betreiben?"
     },
     "rev:immich:body": {
-      "h": "088f5ad3e5d0",
-      "t": "**Timeline und Alben kommen Ihnen vertraut vor, aber Sie betreiben den Server selbst.** Die Agent-Native-Version ist einfacher gehalten und beschränkt Sie auf Kopien auf einem Linux-Computer."
+      "h": "514ece683d98",
+      "t": "**Die Zeitleiste und die Alben kommen Ihnen bekannt vor, aber Sie betreiben den Server selbst.** Im Clip öffnet sich das erste Foto in unserem Landscapes-Testalbum im Vollbildmodus und geht zu den nächsten beiden Fotos weiter, bevor es zum Raster zurückkehrt. Die Agent-Native-Version bleibt einfacher, weil sie Sie auf Kopien auf einem Linux-Computer beschränkt."
     },
     "rev:immich:result": {
       "h": "5ac7aac23bbb",
@@ -523,6 +523,18 @@
     "rev:immich:perf": {
       "h": "0cbd18b2c1ab",
       "t": "Mit bereits 3,900 Fotos in der Bibliothek brauchte **Immich 25 Sekunden, um 300 weitere Fotos hinzuzufügen und jede Vorschau anzuzeigen**. Ente Photos brauchte 1 Minute und 53 Sekunden. Das Herunterladen desselben Albums dauerte in Immich 0.95 Sekunden und in Ente 13.75 Sekunden.\n\nDie erste Anmeldung in einem neuen Browser dauerte in Immich 0.55 Sekunden und in Ente 5.73 Sekunden. In der Praxis luden beide Apps eine geöffnete Bibliothek in unter einer Sekunde neu, daher haben wir diese alltägliche Aufgabe durch die erste Anmeldung ersetzt."
+    },
+    "rev:immich:slides[3].alt": {
+      "h": "eff54c48bc1d",
+      "t": "Das Landscapes-Album von Immich mit 13 Fotos in einem Raster. Das erste Foto, weiße Häuser über einer grünen Küste, öffnet sich im Vollbildmodus und geht dann zu einem düsteren Tal und einer nebligen Heide weiter, bevor es zum Raster zurückkehrt."
+    },
+    "rev:immich:slides[3].clip.alt": {
+      "h": "eff54c48bc1d",
+      "t": "Das Landscapes-Album von Immich mit 13 Fotos in einem Raster. Das erste Foto, weiße Häuser über einer grünen Küste, öffnet sich im Vollbildmodus und geht dann zu einem düsteren Tal und einer nebligen Heide weiter, bevor es zum Raster zurückkehrt."
+    },
+    "rev:immich:win.alt": {
+      "h": "6824363fc8da",
+      "t": "Ein Album mit Reise-Highlights in Immich mit Leuchtturm- und Wüstenfotos, gruppiert nach Tag"
     }
   }
 }

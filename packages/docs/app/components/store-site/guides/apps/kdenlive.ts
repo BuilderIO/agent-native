@@ -23,6 +23,13 @@ export const kdenlive: AppGuide = {
   },
   slides: [
     {
+      src: "/store-preview/guides/premiere-pro/audio-kdenlive.webp",
+      alt: "Kdenlive with its audio mixer open",
+      credit: [works.fjords, works.macleod],
+      width: 3200,
+      height: 2000,
+    },
+    {
       src: "/store-preview/guides/kdenlive/main-kdenlive.webp",
       alt: "A travel film open in Kdenlive, with its clips at the top left, a snowy fjord in the preview, and titles, footage and music on the timeline",
       credit: works.fjords,
@@ -31,13 +38,6 @@ export const kdenlive: AppGuide = {
     },
     clipSlide(kdenliveCaptions),
     clipSlide(kdenlivePlay),
-    {
-      src: "/store-preview/guides/premiere-pro/audio-kdenlive.webp",
-      alt: "Kdenlive with its audio mixer open",
-      credit: [works.fjords, works.macleod],
-      width: 3200,
-      height: 2000,
-    },
   ],
   verdict: {
     intro:
@@ -56,7 +56,7 @@ export const kdenlive: AppGuide = {
   headline: "How does Kdenlive feel next to Premiere Pro?",
   body: "**Like Premiere Pro, Kdenlive has separate workspaces for different jobs.** You can move from sorting footage to cutting, mixing sound and grading color within the same project.",
   result:
-    "**The tools you reach for all day are here:** ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences.\n\nTo cut between cameras, you click a picture or press a number while the footage plays. We haven’t tried that ourselves.\n\nJumping around a long edit takes patience. In a ten-minute project on our Mac, each jump took more than half a second.",
+    "**The tools you reach for all day are here:** ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences.\n\nTo cut between cameras, you click a picture or press a number while the footage plays. We haven’t tried that ourselves.\n\nJumping around a long edit takes patience. There can be a noticeable pause before each new picture.",
   snag: "**Older tutorials can send you to the wrong place**, because Kdenlive reorganized its menus in December 2025. Look for one made since then.\n\nIf you’re coming from Final Cut Pro, remember that titles and music won’t follow a shot unless you group them with it first.",
   comparison: "Features",
   tradeoff:
@@ -92,7 +92,7 @@ export const kdenlive: AppGuide = {
           app: "Premiere Pro project (.prproj)",
           cells: [
             { status: "missing", text: "Not supported on Mac" },
-            "Kdenlive refused the projects we tried. Export a timeline from Premiere first.",
+            "Ours wouldn’t open. Export a timeline from Premiere first, and expect to repair it.",
           ],
         },
         {
@@ -106,21 +106,21 @@ export const kdenlive: AppGuide = {
           app: "Final Cut Pro timeline (FCPXML)",
           cells: [
             { status: "missing", text: "Doesn’t open" },
-            "Kdenlive didn’t open our test project any way we tried. Start from the original footage or a finished movie.",
+            "Ours wouldn’t open. Start from the original footage or a finished movie.",
           ],
         },
         {
           app: "Premiere timelines exported as OpenTimelineIO",
           cells: [
             { status: "missing", text: "0 of 12 intact" },
-            "Nine opened with **a missing title, a missing fade** or a picture at the wrong size or place. The other three came back to Premiere with smaller shots after a small edit in Kdenlive.",
+            "Expect repairs. **A title or fade can go missing**, and shots can end up the wrong size, sometimes only once the edit is back in Premiere.",
           ],
         },
         {
           app: "Kdenlive edit as OpenTimelineIO, opened in FilmCraft",
           cells: [
             { status: "partial", text: "Titles and color lost" },
-            "In the one short film we tried, the clips and music were in place and three transitions became crossfades. **The titles were empty**, and Kdenlive had left out the color adjustments.",
+            "Ours kept its clips and music, but **the titles were empty** and the color was gone. Some transitions also turned into crossfades, so send a finished movie too.",
           ],
         },
       ],
@@ -183,7 +183,7 @@ export const kdenlive: AppGuide = {
       "It hadn’t: with the clips found from the start, the pictures were identical.",
     ],
     [
-      "For the OpenTimelineIO example, we used one 35-second film. We saved it from Kdenlive 26.12 as OpenTimelineIO and opened it with FilmCraft 0.21.1’s command-line tool, without its window.",
+      "For the OpenTimelineIO example, we used one 35-second film. We saved it from Kdenlive 26.12 as OpenTimelineIO and opened it with FilmCraft 0.21.1’s command-line tool, without its window. Three transitions became crossfades, and Kdenlive had left the color adjustments out of the file.",
     ],
     [
       "We timed exports in Kdenlive 26.12.0 and Final Cut Pro 13.0.1 on one M5 Pro MacBook Pro in December 2026, three rounds each. We prepared the test projects beforehand. These projects are for speed only. They say nothing about how well files move between apps. ",
@@ -195,6 +195,9 @@ export const kdenlive: AppGuide = {
     ],
     [
       "A five-minute film took 99 seconds to export in Kdenlive and 43 in Final Cut Pro.",
+    ],
+    [
+      "In a ten-minute project on a Mac mini, each jump along the timeline took more than half a second.",
     ],
     [
       "We tried our FCPXML 1.13 test project in Kdenlive 26.12.0 through Open, OpenTimelineIO import, Add Clip and drag and drop. Its manual lists Open for .kdenlive projects and OpenTimelineIO import as a separate choice.",
@@ -242,7 +245,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "**On a Mac, expect to look up the setup yourself.** You need Python and a speech model, and Kdenlive’s Python steps only cover Windows and Linux. Premiere Pro transcribed our clip, though we had to correct some words.",
+            "**On a Mac, expect to look up the setup yourself.** You need Python and a speech model, and Kdenlive’s Python steps only cover Windows and Linux. Premiere Pro can transcribe speech too, though you’ll need to correct some words.",
           ],
         },
       ],
