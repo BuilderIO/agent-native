@@ -228,6 +228,42 @@
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail 圖片：用我們的「優先收件匣」與「未回答的問題」模組顯示。"
     },
+    "orig:gmail:plans": {
+      "h": "d1ad841e7c71",
+      "t": "Gmail 免費提供 15 GB 儲存空間，與 Google Drive 和 Google Photos 共用。100 GB 每月 $1.99。工作用途的 Google Workspace 每人每月 $7 起，按年計費。美國價格，於 2026 年 12 月確認。"
+    },
+    "orig:gmail:guideLink": {
+      "h": "88db2fcfc664",
+      "t": "查看免費的 Gmail 替代方案"
+    },
+    "orig:gmail:slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "Google 繪製的 Gmail 撰寫郵件視窗插圖，顯示正在撰寫的郵件"
+    },
+    "orig:gmail:ch[0].fit": {
+      "h": "edc5b7b278c2",
+      "t": "適合新地址的新信箱"
+    },
+    "orig:gmail:ch[0].cmp": {
+      "h": "5fb15128907e",
+      "t": "如果您想繼續使用 Gmail 地址，Thunderbird 和 Agent-Native Mail 可以開啟您現有的收件匣。"
+    },
+    "orig:gmail:ch[0].free": {
+      "h": "16bea21c0e71",
+      "t": "免費方案提供一個地址，每天可寄送 150 封郵件。儲存空間從 500 MB 起，完成 Mail 設定步驟後可增加至 1 GB。"
+    },
+    "orig:gmail:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "2026 年 12 月"
+    },
+    "orig:gmail:ch[0].src": {
+      "h": "37961931c4a7",
+      "t": "Proton 的方案詳情"
+    },
+    "orig:gmail:ch[1].fit": {
+      "h": "66d8e1089bea",
+      "t": "適合想付費使用且沒有廣告的電子郵件"
+    },
     "cmp:gmail:takeaway": {
       "h": "929eba3e34fa",
       "t": "**如果您想找一款可搭配 Gmail 帳戶使用的免費桌面應用程式，請先試試 Thunderbird。**它可離線使用，也能整合多個帳戶。\n\n**如果您想用不同的網頁介面查看同一個收件匣，請試試 Agent-Native Mail。**如果您常用 Gmail 手機應用程式，則繼續使用 Gmail。"
@@ -441,14 +477,6 @@
       "t": "我們沒有測試這兩者，因為我們沒有足夠郵件的測試信箱，無法公平比較。"
     },
     "gr:alternatives/gmail:Gmail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
-    "gr:alternatives/gmail:Thunderbird:Performance.s": {
-      "h": "5e22f8c4f504",
-      "t": "我們沒有測試 Thunderbird 的時間，因為我們沒有在所有應用程式都有相同郵件的測試信箱。"
-    },
-    "gr:alternatives/gmail:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
     },

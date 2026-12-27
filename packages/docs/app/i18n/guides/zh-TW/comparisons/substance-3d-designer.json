@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "09a3f2815317",
-      "t": "MaterialCraft 和 Material Maker 都能讓您用相連的節點建立材質。若團隊成員需要在 Painter 中調整材質，請**保留 Designer 以匯出 SBSAR**。"
+      "h": "08de06e3a946",
+      "t": "如果您改用其他軟體取代 Substance 3D Designer，**隊友還能用您建立的滑桿，在 Painter 中調整材質嗎**？"
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",
       "t": "Material Maker 從 2018 年起就有正式發布版本。MaterialCraft 的介面比較像 Designer，但直到 2026 年 11 月才首次推出，而且部分細節較多的材質會出現錯誤。"
     },
     "alt:substance-3d-designer:orig.intro": {
-      "h": "3f54e85912a9",
-      "t": "Adobe 用來建立可持續調整材質的應用程式，從鵝卵石到布料都能做。"
+      "h": "46a684c1e51b",
+      "t": "Adobe 推出的應用程式，讓您**建立可持續調整的材質**，從石板路到布料都能製作。"
     },
     "alt:substance-3d-designer:orig.good": {
       "h": "c051409a66a4",
@@ -25,8 +25,8 @@
       "t": "Substance 3D Designer 中的石材材質，顯示為相連的區塊、圓柱上的效果和平面影像"
     },
     "alt:substance-3d-designer:orig.rev.intro": {
-      "h": "ba5d3f7dd956",
-      "t": "在 Substance 3D Designer 中，你從不直接畫一面磚牆。你連接區塊：一個建立磚塊圖案，另一個讓邊緣破損，再一個加上髒污。改變開頭附近的一個區塊，後面的一切都會跟著改變。順利時很有滿足感，當線條網絡變大時就令人困惑。"
+      "h": "38f168d1059c",
+      "t": "在 Substance 3D Designer 中，您不會直接畫磚牆，而是連接不同區塊：一個製作磚塊圖案，另一個磨損邊緣，還有一個添加污漬。**修改前面的區塊，後續內容就會跟著變動。**運作順利時很有成就感，但線條網絡變複雜後，也會讓人摸不著頭緒。"
     },
     "alt:substance-3d-designer:orig.rev.good[0]": {
       "h": "3eeadb1421af",
@@ -77,8 +77,8 @@
       "t": "Steam 上的 Designer"
     },
     "alt:substance-3d-designer:app:material-maker.intro": {
-      "h": "cd8822db5597",
-      "t": "一款免費應用程式，在其中連接建立區塊來製作材質，並在工作時在模型上查看效果。"
+      "h": "978ce023317e",
+      "t": "免費應用程式，讓您連接不同區塊來製作材質，並且**一邊製作，一邊在模型上查看效果**。"
     },
     "alt:substance-3d-designer:app:material-maker.good": {
       "h": "e84691fd8151",
@@ -153,8 +153,8 @@
       "t": "Material Maker 的匯出說明"
     },
     "alt:substance-3d-designer:app:materialcraft.intro": {
-      "h": "42a4e2173e58",
-      "t": "如果您熟悉 Designer 的操作方式，並想使用可調整的圖案庫，MaterialCraft 很適合您。"
+      "h": "83ca0bc67a7a",
+      "t": "MaterialCraft 適合想要**熟悉的控制項和可調整圖案庫**的 Designer 使用者。"
     },
     "alt:substance-3d-designer:app:materialcraft.good": {
       "h": "4771daa8c692",
@@ -233,8 +233,8 @@
       "t": "不用 MaterialCraft，也能分享這些滑桿設定嗎？"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[1].a": {
-      "h": "c3192dc24aea",
-      "t": "**不行。**TextureCraft 的指南說，你可以在它的桌面應用程式中調整連結材質，但前提是 MaterialCraft 也已安裝。Painter 無法讀取該檔案，所以請把完成影像傳給沒有同時安裝兩個應用程式的人。"
+      "h": "139543427961",
+      "t": "**隊友需要安裝這兩款桌面應用程式**，才能在 TextureCraft 中調整連結的材質。MaterialCraft 必須安裝在同一台電腦上。Painter 無法讀取這個檔案，因此沒有安裝這兩款應用程式的人，只能收到完成的圖片。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[1].sources[0]": {
       "h": "6128f93f5904",
@@ -285,8 +285,8 @@
       "t": "無需轉換"
     },
     "alt:substance-3d-designer:compat.table.row[0].c[2]": {
-      "h": "9627774c54d7",
-      "t": "SBSAR 檔案把滑桿帶進其他應用程式，不帶建立步驟。當建立本身必須改變時，請索取 SBS 專案。"
+      "h": "34b00d7a975e",
+      "t": "SBSAR 檔案會將滑桿帶到其他應用程式，但不包含建置步驟。若需要修改建置內容，**請索取 SBS 專案**。"
     },
     "alt:substance-3d-designer:compat.table.row[1].c[0]": {
       "h": "286245e9e117",
@@ -297,8 +297,8 @@
       "t": "12 個中有 7 個保留了我們的修改"
     },
     "alt:substance-3d-designer:compat.table.row[1].c[2]": {
-      "h": "2e18d0d30d6e",
-      "t": "MaterialCraft 網頁版開啟了全部 12 個專案。七個副本在 Designer 中重新開啟時無需修復，並保留了我們的修改。兩位 AI 閱覽者一致認為那七個中有四個看起來正確。至於其他五個專案，全都是用相同區塊建立的金屬材質，失去了我們的修改和區塊之間的連接。MaterialCraft 的製作者沒有保證每項修改都能傳輸。"
+      "h": "74272f81b8c1",
+      "t": "MaterialCraft 網頁版成功開啟全部 12 個專案。其中七個副本在 Designer 中無須修復即可重新開啟，並保留了我們的修改。兩款 AI 讀取工具都認為這七個專案中有四個看起來正確。其餘五個專案都是用相同區塊製作的金屬材質，**遺失了我們的修改**以及區塊之間的連線。MaterialCraft 的開發者並未保證所有修改都能轉移。"
     },
     "alt:substance-3d-designer:compat.table.row[2].c[0]": {
       "h": "6a3d19ed8004",
@@ -312,13 +312,45 @@
       "h": "9f0a4cdbec86",
       "t": "它的程式碼只載入它自己的兩種專案類型。請在那裡重新建立材質；它的手冊列出了 Unity、Unreal 和 Godot 的匯出方式。"
     },
+    "orig:substance-3d-designer:plans": {
+      "h": "00dea5c5e94c",
+      "t": "Adobe 在 Substance 3D Collection 中提供 Designer，每月 $59.99。\n\n在 Steam 上，包含 Designer 和 Painter 的 Indie 方案每月 $24.99；您也可以**一次買斷 2026 版本，價格為 $199.99**，更新提供至 March 2027。於 December 2026 查詢。"
+    },
+    "orig:substance-3d-designer:guideLink": {
+      "h": "2a1c9e1c98de",
+      "t": "查看所有 Substance 3D Designer 替代方案"
+    },
+    "orig:substance-3d-designer:slides[0].alt": {
+      "h": "60277c905aa5",
+      "t": "Substance 3D Designer 中的石材質，呈現為相連區塊、圓柱體上的材質和扁平圖片"
+    },
+    "orig:substance-3d-designer:perf.summary": {
+      "h": "7fcaee5a7976",
+      "t": "**Material Maker 讓您更容易逐步微調材質**。調整 Levels 在 Material Maker 中不到一秒，在 MaterialCraft 中則接近九秒。\n\nMaterial Maker 開啟專案和匯出材質貼圖也更快。我們測量了一種材質，未能納入 Designer，因為它需要登入 Adobe。"
+    },
+    "orig:substance-3d-designer:perf.scope": {
+      "h": "f30e6dc7a6d3",
+      "t": "在 Linux（NVIDIA L4）上執行三項 4096 像素材質工作，每項五輪的中位時間 · December 26, 2026"
+    },
+    "orig:substance-3d-designer:perf.method": {
+      "h": "743ebf1d62cc",
+      "t": "我們於 December 26, 2026 在同一台 Ubuntu 24.04 Linux 電腦上（16 個虛擬 CPU、64 GB 記憶體、NVIDIA L4 GPU），測量 Material Maker 1.8（原生 Linux 版本，在 NVIDIA L4 上使用 Vulkan）和 MaterialCraft 網頁版 0.5.0（在 Chrome for Testing 159.0.8154.112 中，透過 --use-angle=gl 使用硬體 OpenGL，並使用同一張 NVIDIA L4）。兩款應用程式都使用同一個自製節點圖：由兩張 4096x4096 的 8-bit PNG 點陣圖經過 Levels/Tones 和 Multiply 混合，產生 BaseColour、Height 和 Roughness 貼圖。MaterialCraft 在 WebAssembly 中使用單一 CPU 執行緒，以每通道 16 位元精度進行內部運算，並將 8-bit Raw PNG 匯出至單一未壓縮 ZIP 檔；Material Maker 預設在 GPU 上以每通道 16 位元浮點數（rgba16f）渲染節點圖，並匯出三個獨立的 8-bit PNG 檔。每款應用程式都以交替順序執行三項工作各五次，每次只開啟一款應用程式，並使用全新程序；以中間那次的時間計算。每項工作給予每款應用程式十分之一秒的寬限時間，不扣分；只有至少一款應用程式耗時一秒以上，該項工作才計入。開啟專案的計時從確認專案檔開始，直到 512 像素預覽繪製完成並且兩秒內不再變動。修改 Levels 的一個界限時，將色彩輸入的 Red 輸出最大值從 0.90 設為 0.00，使用 2048 像素預覽，直到預覽顯示重新著色結果並且兩秒內不再變動。匯出的計時從按下 Export/Open 開始，直到輸出檔案停止變動兩秒；測試時使用全新工作階段，且先前沒有匯出過檔案。"
+    },
+    "orig:substance-3d-designer:perf.limits": {
+      "h": "5a687b45c0fb",
+      "t": "我們在配備 NVIDIA L4 顯示卡的 Linux 上測試，未在 macOS 或 Windows 上測試。Substance 3D Designer 需要登入 Adobe，因此未納入這次 Linux 測試。這次測試涵蓋一個以點陣圖為基礎的 Levels 和 Multiply 節點圖；程序化雜訊、FX-Maps 和較大型的多節點圖專案，結果可能不同。"
+    },
+    "orig:substance-3d-designer:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
     "cmp:substance-3d-designer:gridIntro": {
       "h": "e80f6daaaa05",
       "t": "MaterialCraft 有大部分日常會用到的工具，也有大型圖案庫。**Designer 的 SBSAR 檔案能將滑桿設定帶到其他應用程式。** Material Maker 也有大部分建材質的工具，但它列出的專案類型中沒有 SBS。"
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "9b1a37dc4600",
-      "t": "如果其他人會調整您的材質，或您仰賴 Designer 的素材庫，請繼續使用 Substance 3D Designer。\n\n如果您為遊戲或自己的 3D 作品製作材質，且沒有要匯入的 Designer 專案，可以看看 Material Maker。它能匯出供 Unity、Unreal 和 Godot 使用的檔案。請先試做一個小型專案。在 Linux 上，Material Maker 有一次當機，重試後才成功。它匯出到 Blender 的圖片都能開啟。\n\n如果您想**在類似 Designer 的版面中從頭建立材質**，而且只需要最後輸出的圖片，可以試試 MaterialCraft。"
+      "h": "2b8af604ba3b",
+      "t": "如果其他人會調整您的材質，或您仰賴它的圖庫，請繼續使用 Substance 3D Designer。匯出 SBSAR 檔案，讓隊友能在 Painter 中調整材質。\n\n如果您為遊戲或自己的 3D 作品製作材質，而且沒有 Designer 專案需要匯入，可以考慮 Material Maker。它可匯出至 Unity、Unreal 和 Godot。先試試小型專案。在 Linux 上，Material Maker 曾在一次嘗試中當機，重試後才正常運作。它匯出的 Blender 圖片可以開啟。\n\n如果您想要**在類似 Designer 的版面中從頭製作材質**，而且只需要完成的圖片，可以試試 MaterialCraft。"
     },
     "cmp:substance-3d-designer:method": {
       "h": "07f0f9681e6f",
@@ -433,12 +465,12 @@
       "t": "我們沒有為 Substance 3D Designer 計時。它需要登入 Adobe 帳戶，因此沒有納入 Linux 測試。"
     },
     "cmp:substance-3d-designer:trial.gn[MaterialCraft]": {
-      "h": "823d82707388",
-      "t": "我們在 Linux 上使用 NVIDIA L4，透過 Chrome for Testing 159.0.8154.112（--use-angle=gl）測試 MaterialCraft 網頁版 0.5.0 的速度。它以單一 CPU 執行緒、每個色彩通道 16 位元進行材質運算，並匯出一個 ZIP 檔。"
+      "h": "7e1cc76330b6",
+      "t": "我們在配備 NVIDIA L4 的 Linux 上測量 MaterialCraft 網頁版。它以每通道 16 位元精度，使用單一 CPU 執行緒計算材質，並匯出一個 ZIP 檔。"
     },
     "cmp:substance-3d-designer:trial.gn[Material Maker]": {
-      "h": "c62bb44a73c7",
-      "t": "我們在 Linux 上使用 NVIDIA L4 和 Vulkan，原生測試 Material Maker 1.8 的速度。它預設使用 GPU 以 16 位元浮點數（rgba16f）繪製圖表，並匯出 3 個個別的 PNG 檔。"
+      "h": "69ded5c75ecc",
+      "t": "我們在 Linux 上使用 Vulkan 和 NVIDIA L4，以原生方式測量 Material Maker。它預設以 16 位元浮點數（rgba16f）在 GPU 上渲染節點圖，並匯出三個獨立的 PNG 檔。"
     },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",

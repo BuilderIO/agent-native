@@ -291,7 +291,8 @@ export const zettlr: AppGuide = {
         },
         {
           text: "Only complaint I had was not being able to open other directories than /Documents. But I learned access can be given with Flatseal.",
-          emphasis: "not being able to open other directories than /Documents. But I learned access can be given with Flatseal",
+          emphasis:
+            "not being able to open other directories than /Documents. But I learned access can be given with Flatseal",
           source: "Flathub, 2025",
           href: "https://flathub.org/apps/com.zettlr.Zettlr",
         },

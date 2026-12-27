@@ -21,7 +21,8 @@ export const syncthingHighlights: ReviewQuote[] = [
   {
     kind: "good",
     text: "I love syncthing, I have been using it for over a year to backup all my work to my server and never had issues. Except when I tried to run it on my stupid iPad",
-    emphasis: "never had issues. Except when I tried to run it on my stupid iPad",
+    emphasis:
+      "never had issues. Except when I tried to run it on my stupid iPad",
     source: "Bluesky, 2026",
     url: "https://bsky.app/profile/nataliethenerd.com/post/3mmttiwdgc22e",
   },
