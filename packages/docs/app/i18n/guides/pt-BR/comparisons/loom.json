@@ -587,6 +587,10 @@
     "cmp:loom:add[0].scope": {
       "h": "8fec63f40577",
       "t": "Mediana de três rodadas por tarefa · Linux · 27 de dezembro de 2026"
+    },
+    "alt:loom:app:cap.slides[1].alt": {
+      "h": "e5c357645983",
+      "t": "A janela Export do Cap no Linux com um padrão de teste de cores e MP4, 1080p, 30 FPS e qualidade Maximum selecionados para uma exportação de arquivo"
     }
   }
 }

@@ -185,16 +185,12 @@
       "t": "**Les fichiers .indd importés perdaient du texte.** L’outil d’importation séparé de DesignCraft a ouvert les quatre fichiers que nous avons essayés, et chacun a perdu du texte."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "a367b6a2c21f",
-      "t": "Des polices manquantes peuvent provoquer un débordement de texte généralisé, et les blocs peuvent toujours couper le texte même lorsque les polices et les images d’origine sont installées."
-    },
-    "rev:designcraft:story:open-indd.b[2].t[0]": {
-      "h": "9d65bd36ba64",
-      "t": "DesignCraft supprime aussi les notes de fin sans avertissement, et il ne peut pas enregistrer à nouveau en .indd."
+      "h": "3674253b0053",
+      "t": "Des polices manquantes peuvent provoquer un débordement de texte généralisé, et les cadres peuvent toujours rogner le texte même lorsque les polices et les images d’origine sont installées. Ci-dessous, l’ouverture d’un livret IDML sans ses polices substitue chaque ligne de la table des matières en rose et signale 78 erreurs."
     },
     "rev:designcraft:story:open-indd.b[3].t[0]": {
-      "h": "0e238a86cb4d",
-      "t": "Si vous utilisez l’application de cette page, demandez aussi une copie IDML. C’est le format que nous avons vérifié ici."
+      "h": "9d65bd36ba64",
+      "t": "DesignCraft supprime aussi les notes de fin sans avertissement, et il ne peut pas enregistrer à nouveau en .indd."
     },
     "rev:designcraft:story:styles.heading": {
       "h": "b92c736705f9",
@@ -487,6 +483,26 @@
     "rev:designcraft:slides[1].alt": {
       "h": "c6adb9d38739",
       "t": "Une page de magazine Coastal light dans DesignCraft avec une photo de phare, des cadres de texte délimités sur les colonnes et le panneau Paragraph Styles à droite"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].alt": {
+      "h": "368f705d1c5a",
+      "t": "Page 3 du PDF du livret Connected Interaction Kit exporté depuis InDesign, montrant une table des matières en police monospace avec des étiquettes rouges Tutorial et des numéros de page alignés à droite."
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].detail": {
+      "h": "0914b6881cb0",
+      "t": "PDF InDesign"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].alt": {
+      "h": "4dde3803a559",
+      "t": "Le même fichier IDML du livret ouvert dans DesignCraft, avec chaque ligne de la table des matières surlignée en rose à cause de polices manquantes, substituées par une police sans empattement, les numéros de page plaqués contre le bord droit du cadre et 78 erreurs dans la barre de statut."
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].detail": {
+      "h": "d76b6a096814",
+      "t": "Import IDML"
+    },
+    "rev:designcraft:story:open-indd.b[4].t[0]": {
+      "h": "0e238a86cb4d",
+      "t": "Si vous utilisez l’application de cette page, demandez aussi une copie IDML. C’est le format que nous avons vérifié ici."
     }
   }
 }

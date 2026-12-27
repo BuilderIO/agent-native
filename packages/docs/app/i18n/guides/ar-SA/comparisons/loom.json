@@ -587,6 +587,10 @@
     "cmp:loom:add[0].scope": {
       "h": "8fec63f40577",
       "t": "الوسيط من ثلاث جولات لكل مهمة · Linux · 27 ديسمبر 2026"
+    },
+    "alt:loom:app:cap.slides[1].alt": {
+      "h": "e5c357645983",
+      "t": "نافذة Export في Cap على Linux مع نمط اختبار ألوان و MP4 و 1080p و 30 FPS و Maximum quality محددة لتصدير ملف"
     }
   }
 }

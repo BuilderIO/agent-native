@@ -587,6 +587,10 @@
     "cmp:loom:add[0].scope": {
       "h": "8fec63f40577",
       "t": "Mediana de tres rondas por tarea · Linux · 27 de diciembre de 2026"
+    },
+    "alt:loom:app:cap.slides[1].alt": {
+      "h": "e5c357645983",
+      "t": "La ventana Export de Cap en Linux, con un patrón de prueba de color y MP4, 1080p, 30 FPS y Maximum quality seleccionados para exportar un archivo"
     }
   }
 }

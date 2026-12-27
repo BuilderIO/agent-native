@@ -855,6 +855,14 @@
     "alt:google-chrome:app:firefox.slides[0].alt": {
       "h": "9e0136c0c178",
       "t": "Firefox sur macOS ouvert sur la page Earth de la NASA, avec l'onglet Earth et la barre d'adresse science.nasa.gov visibles au-dessus d'une photo de la Terre vue de l'espace, à côté des mots Earth, Your home. Our mission."
+    },
+    "alt:google-chrome:app:firefox.slides[1].alt": {
+      "h": "d216d2dfcb2b",
+      "t": "Firefox sur macOS en Reader View sur la page Moon de la NASA, avec les onglets Earth, Mars et Earth’s Moon et la barre d’adresse science.nasa.gov au-dessus de l’article Earth’s Moon de Caela Barry et ses contrôles Reader View à gauche"
+    },
+    "alt:google-chrome:app:firefox.slides[2].alt": {
+      "h": "0110f1751c41",
+      "t": "Firefox sur macOS ouvert sur la page Apollo 11 de la NASA, avec l’onglet Apollo 11 et la barre d’adresse nasa.gov au-dessus des faits de la mission et une photo de Buzz Aldrin sur la Lune face au drapeau américain déployé"
     }
   }
 }

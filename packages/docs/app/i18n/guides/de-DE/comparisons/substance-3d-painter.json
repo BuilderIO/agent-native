@@ -667,6 +667,10 @@
     "cmp:substance-3d-painter:fb[1].q[0].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "alt:substance-3d-painter:app:material-maker.slides[1].alt": {
+      "h": "b385ba48d428",
+      "t": "Material Maker 1.8 erstellt ein Holzmaterial, mit Warp- und Blend-Blöcken, die in der Mitte verbunden sind, der Blockbibliothek auf der linken Seite und der Holzmaserung auf einem abgerundeten Würfel in der 3D-Vorschau unten rechts"
     }
   }
 }

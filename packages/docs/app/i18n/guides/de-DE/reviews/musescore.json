@@ -445,12 +445,16 @@
       "t": "Die Cellostimme der Großen Fuge in MuseScore Studio, mit einem Tab für jeden der vier Spieler"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "1296fa99565c",
-      "t": "Kann MuseScore Studio schreiben, abspielen und Stimmen für ein Ensemble aufteilen?"
+      "h": "ae6628884416",
+      "t": "Kann MuseScore Studio schreiben, Stimmen aufteilen und eine Ensemblepartitur exportieren?"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "62a383eb145d",
-      "t": "**Ja, mit verknüpften Stimmen und Wiedergabe.** Notenwerte sitzen entlang der oberen Symbolleiste neben Paletten für Dynamik und Artikulation, und die Wiedergabe folgt der Partitur im Eröffnungsclip Takt für Takt.\n\nJeder Spieler erhält außerdem einen Reiter für seine verknüpfte Stimme, wie in der Violoncello-Stimme von Beethovens Grosse Fuge unten, bereit zum Export als separate PDFs, Audio oder MusicXML ohne eine kostenpflichtige Edition."
+      "h": "bab498728278",
+      "t": "**Ja, mit verknüpften Stimmen und vollem Export kostenlos enthalten.** Notenwerte befinden sich entlang der oberen Symbolleiste neben Paletten für Dynamik und Artikulation, und die Wiedergabe folgt der Partitur im Eröffnungsclip Takt für Takt.\n\nJeder Spieler erhält einen Tab für seine verknüpfte Stimme, und im Exportdialog können Sie die Hauptpartitur oder einzelne Stimmen als PDF, Audio, MIDI oder MusicXML auswählen."
+    },
+    "rev:musescore:story:notation-and-parts.img[1].alt": {
+      "h": "0368166f672c",
+      "t": "Der Exportdialog in MuseScore Studio für String Quartet in G mit Kontrollkästchen für die Hauptpartitur und die Stimme jedes Spielers neben einem Formatmenü mit PDF, PNG, SVG, Audio, MIDI und MusicXML"
     }
   }
 }

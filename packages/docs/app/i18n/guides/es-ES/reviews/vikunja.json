@@ -5,8 +5,8 @@
       "t": "Reseña de Vikunja: ¿es una buena alternativa a Todoist en 2027?"
     },
     "rev:vikunja:edition": {
-      "h": "795bee6bb713",
-      "t": "Probado en diciembre de 2026 en un navegador en un Mac. El panel para compartir se examinó en una instancia autoalojada de Vikunja 2.9.1 en Linux con cuentas locales inventadas; no se compartió ningún proyecto."
+      "h": "7ff8308ff381",
+      "t": "Probado en diciembre de 2026 en un navegador en un Mac, en una instancia autoalojada de Vikunja 2.9.1 con cuentas locales ficticias, incluido compartir un proyecto con un segundo usuario local y crear un enlace de solo lectura para compartir."
     },
     "rev:vikunja:intro": {
       "h": "5c7458b4abde",
@@ -49,8 +49,8 @@
       "t": "**Elija Vikunja si comparte proyectos y alguien puede administrar un servidor, o si pagará €10 al mes para compartir con su hogar usando su alojamiento.** Siga con Todoist si usa el móvil para gestionar sus tareas, depende de fechas como “cada tercer viernes” o quiere empezar gratis sin configurar nada."
     },
     "rev:vikunja:feedback": {
-      "h": "9b644fdc8ba8",
-      "t": "Usamos Vikunja 2.9.1 en un navegador en un Mac, en una copia local propia, con una cuenta temporal y tareas inventadas. No hemos probado el uso compartido, el alojamiento de pago, una cuenta real de Todoist, los avisos por correo electrónico ni las apps para móvil. Lo que decimos sobre esas funciones procede de las páginas de Vikunja. El archivo CSV tenía dos filas que creamos con el formato de Todoist; no era un archivo guardado desde Todoist."
+      "h": "ede6e5946d1c",
+      "t": "Utilizamos Vikunja 2.9.1 en un navegador en un Mac, en nuestra propia copia local con cuentas desechables y tareas inventadas, incluido compartir un proyecto con una segunda cuenta local y crear un enlace para compartir. No hemos probado compartir en equipo, el alojamiento de pago, una cuenta real de Todoist, los recordatorios por correo electrónico ni las aplicaciones móviles. Lo que decimos sobre esas funciones procede de las propias páginas de Vikunja. El archivo CSV fueron dos filas que hicimos con el formato de Todoist, no un archivo guardado por Todoist."
     },
     "rev:vikunja:desc": {
       "h": "81dd4456504f",
@@ -145,12 +145,12 @@
       "t": "¿Puedo compartir un proyecto en Vikunja?"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "7b2035d4d9a3",
-      "t": "**Sí, pero el uso compartido gratuito de Todoist puede ser suficiente.** Todoist permite hasta cinco personas en cada uno de cinco proyectos personales, con cinco proyectos de equipo adicionales.\n\nVikunja tiene sentido cuando superas eso, o cuando quieres las tareas en tu propio servidor, donde compartir es gratuito para cualquier número de personas. Nosotros no hemos compartido un proyecto.\n\nPuedes compartir con una persona, con un equipo o mediante un enlace que funciona sin cuenta. Tú decides si cada uno solo puede mirar o también puede añadir tareas, y puedes poner una contraseña a un enlace o eliminarlo para terminar el acceso. En nuestra instancia Linux autohospedada, el panel mostró listas vacías de usuarios y equipos y un botón para compartir por enlace; no creamos ningún enlace y no compartimos nada.\n\n**El alojamiento de pago divide el uso compartido por plan.** El plan de €4 solo comparte por enlace, mientras que compartir entre cuentas empieza en €10 al mes para hasta cinco personas."
+      "h": "08bd07536b8e",
+      "t": "**Sí, pero compartir gratis con Todoist puede ser suficiente.** Todoist permite hasta cinco personas en cada uno de sus cinco proyectos personales, además de cinco proyectos de equipo.\n\nVikunja tiene sentido cuando superas ese límite o cuando quieres las tareas en tu propio servidor, donde compartir es gratis para cualquier número de personas.\n\nPuedes compartir con una persona, con un equipo o mediante un enlace que funciona sin cuenta. Cada elemento compartido se puede configurar como de solo lectura o editable, y puedes eliminar un usuario o un enlace compartido directamente desde el panel para revocar el acceso.\n\n**El alojamiento de pago divide el uso compartido por plan.** El plan de 4 € solo permite compartir mediante enlace, mientras que compartir entre cuentas empieza en 10 € al mes para hasta cinco personas."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
-      "h": "a2d53a534aab",
-      "t": "Vikunja 2.9.1 autoalojado en Linux, solo el panel. Nuestro proyecto ficticio Seed swap; no se compartió ningún proyecto."
+      "h": "f2a338d041e6",
+      "t": "Vikunja 2.9.1 autoalojado en un Mac con cuentas locales ficticias (alex y sam) en un proyecto sintético Neighborhood Tool Library."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
       "h": "90f93832aaad",
@@ -433,12 +433,8 @@
       "t": "Precios de Vikunja"
     },
     "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
-      "h": "85b25bb9b9ea",
-      "t": "El panel Share this project de Vikunja para nuestro proyecto ficticio Seed swap, con las listas de usuarios y equipos vacías y un botón Create a link share"
-    },
-    "rev:vikunja:story:sharing-in-vikunja.img[1].alt": {
-      "h": "eb537961d095",
-      "t": "El formulario para compartir por enlace de Vikunja, con el menú Permission abierto en Read only, con Read & write y Admin también disponibles, y un campo de contraseña opcional vacío"
+      "h": "c1078a187efb",
+      "t": "El panel Share this project de Vikunja para un proyecto ficticio Neighborhood Tool Library, compartido en solo lectura con el usuario sam y con un enlace de solo lectura activo configurado en List view, cada uno con un botón de eliminar"
     }
   }
 }

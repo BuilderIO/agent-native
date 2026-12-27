@@ -667,6 +667,10 @@
     "cmp:substance-3d-painter:fb[1].q[0].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "alt:substance-3d-painter:app:material-maker.slides[1].alt": {
+      "h": "b385ba48d428",
+      "t": "Material Maker 1.8 creando un material de madera, con bloques Warp y Blend conectados en el centro, la biblioteca de bloques a la izquierda y la veta de la madera en un cubo redondeado en la vista previa 3D de la esquina inferior derecha"
     }
   }
 }

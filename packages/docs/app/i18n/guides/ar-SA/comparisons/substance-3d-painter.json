@@ -667,6 +667,10 @@
     "cmp:substance-3d-painter:fb[1].q[0].source": {
       "h": "8bdfbd742036",
       "t": "GitHub، 2026"
+    },
+    "alt:substance-3d-painter:app:material-maker.slides[1].alt": {
+      "h": "b385ba48d428",
+      "t": "Material Maker 1.8 يبني مادة خشبية، مع كتلتي Warp وBlend متصلتين في المنتصف، ومكتبة الكتل على اليسار، وحبيبات الخشب على مكعب مستدير في معاينة 3D في الأسفل يمينًا"
     }
   }
 }

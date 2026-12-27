@@ -185,16 +185,12 @@
       "t": "**가져온 .indd 파일은 텍스트를 잃었습니다.** DesignCraft의 별도 가져오기 도구는 시도한 네 개를 모두 열었지만, 모든 파일에서 텍스트가 누락됐습니다."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "a367b6a2c21f",
-      "t": "폰트가 없으면 텍스트가 널리 넘칠 수 있고, 원본 폰트와 이미지를 설치한 경우에도 프레임이 텍스트를 자를 수 있습니다."
-    },
-    "rev:designcraft:story:open-indd.b[2].t[0]": {
-      "h": "9d65bd36ba64",
-      "t": "DesignCraft는 경고 없이 미주를 제거하기도 하며, .indd로 다시 저장할 수 없습니다."
+      "h": "3674253b0053",
+      "t": "누락된 폰트는 텍스트가 넓게 넘치게 할 수 있으며, 원본 폰트와 사진을 설치했더라도 프레임이 텍스트를 잘라 낼 수 있습니다. 아래에서 폰트 없이 IDML 책자를 열면 목차의 모든 줄이 분홍색으로 대체되고 오류 78개가 표시됩니다."
     },
     "rev:designcraft:story:open-indd.b[3].t[0]": {
-      "h": "0e238a86cb4d",
-      "t": "이 페이지에서 앱을 사용한다면 IDML 사본도 요청하세요. 여기서 확인한 형식입니다."
+      "h": "9d65bd36ba64",
+      "t": "DesignCraft는 경고 없이 미주를 제거하기도 하며, .indd로 다시 저장할 수 없습니다."
     },
     "rev:designcraft:story:styles.heading": {
       "h": "b92c736705f9",
@@ -487,6 +483,26 @@
     "rev:designcraft:slides[1].alt": {
       "h": "c6adb9d38739",
       "t": "DesignCraft에서 Coastal light 잡지 페이지를 보여주며 등대 사진과 열을 가로지르는 윤곽선 텍스트 상자, 오른쪽의 Paragraph Styles 패널이 보입니다"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].alt": {
+      "h": "368f705d1c5a",
+      "t": "InDesign에서 내보낸 Connected Interaction Kit 책자 PDF의 3페이지로, 빨간 Tutorial 레이블과 오른쪽 정렬된 페이지 번호가 있는 고정폭 목차 목록을 보여 줍니다."
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].detail": {
+      "h": "0914b6881cb0",
+      "t": "InDesign PDF"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].alt": {
+      "h": "4dde3803a559",
+      "t": "같은 책자의 IDML 파일이 DesignCraft에서 열린 모습으로, 누락된 폰트 때문에 목차의 모든 줄이 분홍색으로 음영 처리되고 산세리프 서체로 대체되었으며 페이지 번호가 오른쪽 프레임 가장자리에 밀려 있고 상태 표시줄에 오류 78개가 표시되어 있습니다."
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].detail": {
+      "h": "d76b6a096814",
+      "t": "IDML 가져오기"
+    },
+    "rev:designcraft:story:open-indd.b[4].t[0]": {
+      "h": "0e238a86cb4d",
+      "t": "이 페이지에서 앱을 사용한다면 IDML 사본도 요청하세요. 여기서 확인한 형식입니다."
     }
   }
 }

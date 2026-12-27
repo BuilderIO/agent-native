@@ -747,6 +747,10 @@
     "cmp:photoshop:qa[4][2]": {
       "h": "5e500dbb9da0",
       "t": "Consulta la compatibilidad con acciones"
+    },
+    "alt:photoshop:app:gimp.slides[0].alt": {
+      "h": "b370fe21389b",
+      "t": "GIMP con un póster sintético de Saturno en el lienzo, Saturno y sus anillos sobre unas montañas moradas, y diez capas con nombre, entre ellas Saturn, Ice rings y Twilight sky, en el panel Capas de la derecha"
     }
   }
 }

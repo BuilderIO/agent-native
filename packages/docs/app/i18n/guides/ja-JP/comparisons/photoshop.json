@@ -747,6 +747,10 @@
     "cmp:photoshop:qa[4][2]": {
       "h": "5e500dbb9da0",
       "t": "アクションのサポート状況を確認する"
+    },
+    "alt:photoshop:app:gimp.slides[0].alt": {
+      "h": "b370fe21389b",
+      "t": "キャンバスに合成された土星のポスターが表示された GIMP と、紫色の山々に浮かぶ土星とその環、そして右側のレイヤーパネルにある Saturn、Ice rings、Twilight sky を含む 10 件の名前付きレイヤー"
     }
   }
 }

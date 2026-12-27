@@ -185,16 +185,12 @@
       "t": "**インポートした .indd ファイルではテキストが失われました。** DesignCraft 専用のインポートツールは試した4件すべてを開きましたが、いずれもテキストが落ちていました。"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "a367b6a2c21f",
-      "t": "フォントが見つからないと広範囲にテキストがはみ出すことがあります。また、元のフォントや画像をインストールしていても、フレームがテキストを切り取ってしまうことがあります。"
-    },
-    "rev:designcraft:story:open-indd.b[2].t[0]": {
-      "h": "9d65bd36ba64",
-      "t": "DesignCraft は警告なしに脚注も削除します。また、.indd 形式で保存し直すことはできません。"
+      "h": "3674253b0053",
+      "t": "フォントが不足すると広範囲のテキストのはみ出しが発生することがあり、元のフォントと画像がインストール済みでも、フレームがテキストを切り取ってしまうことがあります。下では、フォントがない状態で IDML の小冊子を開くと、目次行すべてがピンクに置き換えられ、78 件のエラーが報告されます。"
     },
     "rev:designcraft:story:open-indd.b[3].t[0]": {
-      "h": "0e238a86cb4d",
-      "t": "このページのアプリを使う場合は、IDML のコピーも依頼してください。ここで検証したのはその形式です。"
+      "h": "9d65bd36ba64",
+      "t": "DesignCraft は警告なしに脚注も削除します。また、.indd 形式で保存し直すことはできません。"
     },
     "rev:designcraft:story:styles.heading": {
       "h": "b92c736705f9",
@@ -487,6 +483,26 @@
     "rev:designcraft:slides[1].alt": {
       "h": "c6adb9d38739",
       "t": "DesignCraft の Coastal light 雑誌ページで、灯台の写真とカラム全体に配置されたテキストフレームの輪郭が表示され、右側には Paragraph Styles パネルが表示されています。"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].alt": {
+      "h": "368f705d1c5a",
+      "t": "InDesign から書き出した Connected Interaction Kit の小冊子 PDF の 3 ページ目。赤い Tutorial ラベルと右揃えのページ番号を持つ等幅フォントの目次一覧が表示されている"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].detail": {
+      "h": "0914b6881cb0",
+      "t": "InDesign PDF"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].alt": {
+      "h": "4dde3803a559",
+      "t": "同じ小冊子の IDML ファイルを DesignCraft で開いた様子。不足フォントのために目次行すべてがピンクに色付けされ、サンセリフ体に置き換わってページ番号が右フレーム端に押し付けられ、ステータスバーには 78 件のエラーが表示されている"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].detail": {
+      "h": "d76b6a096814",
+      "t": "IDML インポート"
+    },
+    "rev:designcraft:story:open-indd.b[4].t[0]": {
+      "h": "0e238a86cb4d",
+      "t": "このページのアプリを使う場合は、IDML のコピーも依頼してください。ここで検証したのはその形式です。"
     }
   }
 }

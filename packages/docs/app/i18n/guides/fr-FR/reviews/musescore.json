@@ -445,12 +445,16 @@
       "t": "La partie de violoncelle de la Grosse Fuge dans MuseScore Studio, avec un onglet pour chacun des quatre instrumentistes"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "1296fa99565c",
-      "t": "MuseScore Studio peut-il écrire, lire et séparer les parties pour un ensemble ?"
+      "h": "ae6628884416",
+      "t": "MuseScore Studio peut-il écrire, séparer les parties et exporter une partition d’ensemble ?"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "62a383eb145d",
-      "t": "**Oui, avec des parties liées et la lecture.** Les valeurs de notes se trouvent le long de la barre d’outils supérieure, à côté des palettes pour les nuances et les articulations, et la lecture suit la partition mesure par mesure dans le clip d’ouverture.\n\nChaque musicien reçoit aussi un onglet de partie liée, comme dans la partie Violoncello de la Grosse Fuge de Beethoven ci-dessous, prête à être exportée en PDF distincts, en audio ou en MusicXML sans édition payante."
+      "h": "bab498728278",
+      "t": "**Oui, avec les parties liées et l’exportation complète inclus gratuitement.** Les valeurs de notes se trouvent le long de la barre d’outils supérieure, à côté des palettes pour les nuances et les articulations, et la lecture suit la partition mesure par mesure dans le clip d’ouverture.\n\nChaque instrumentiste reçoit un onglet de partie liée, et la boîte de dialogue Export permet de choisir la partition principale ou des parties individuelles en PDF, audio, MIDI ou MusicXML."
+    },
+    "rev:musescore:story:notation-and-parts.img[1].alt": {
+      "h": "0368166f672c",
+      "t": "La boîte de dialogue Export dans MuseScore Studio pour String Quartet in G, avec des cases à cocher pour la partition principale et la partie de chaque instrumentiste à côté d’un menu Format listant PDF, PNG, SVG, audio, MIDI et MusicXML"
     }
   }
 }

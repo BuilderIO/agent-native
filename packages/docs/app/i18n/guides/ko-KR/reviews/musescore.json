@@ -445,12 +445,16 @@
       "t": "연주자 네 명 각각 탭이 있는 MuseScore Studio의 Grosse Fuge 첼로 파트"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "1296fa99565c",
-      "t": "MuseScore Studio는 앙상블을 위해 악보를 작성하고 재생하며 파트를 나눌 수 있을까요?"
+      "h": "ae6628884416",
+      "t": "MuseScore Studio로 앙상블 악보를 쓰고 파트를 나누어 내보낼 수 있습니까?"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "62a383eb145d",
-      "t": "**예, 연결된 파트와 재생 기능이 함께 제공됩니다.** 음표 길이는 상단 도구 모음을 따라 dynamics와 articulations용 팔레트 옆에 있으며, 재생은 오프닝 클립에서 마디를 하나씩 따라갑니다.\n\n연주자마다 연결된 파트 탭도 받으며, 아래 Beethoven의 Grosse Fuge 중 Violoncello 파트처럼 유료 에디션 없이 별도의 PDF, 오디오 또는 MusicXML로 내보낼 준비가 되어 있습니다."
+      "h": "bab498728278",
+      "t": "**네, 연결된 파트와 전체 내보내기가 무료로 포함되어 있습니다.** 음표 길이는 상단 도구 모음에 셈여림과 아티큘레이션 팔레트 옆에 있으며, 오프닝 클립에서는 재생이 마디별로 악보를 따라갑니다.\n\n각 연주자는 연결된 파트 탭을 받고, Export 대화 상자에서는 메인 악보나 개별 파트를 PDF, 오디오, MIDI, MusicXML로 선택할 수 있습니다."
+    },
+    "rev:musescore:story:notation-and-parts.img[1].alt": {
+      "h": "0368166f672c",
+      "t": "String Quartet in G를 위한 MuseScore Studio의 Export 대화 상자로, 메인 악보와 각 연주자의 파트에 대한 확인란이 옆에 있고 PDF, PNG, SVG, 오디오, MIDI, MusicXML을 나열한 Format 메뉴가 있는 모습"
     }
   }
 }

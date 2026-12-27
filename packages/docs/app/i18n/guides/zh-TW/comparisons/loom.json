@@ -587,6 +587,10 @@
     "cmp:loom:add[0].scope": {
       "h": "8fec63f40577",
       "t": "每項工作三輪的中位數 · Linux · December 27, 2026"
+    },
+    "alt:loom:app:cap.slides[1].alt": {
+      "h": "e5c357645983",
+      "t": "Linux上的Cap匯出視窗，畫面上有一個色彩測試圖案，並選取了MP4、1080p、30 FPS和Maximum quality以匯出檔案"
     }
   }
 }
