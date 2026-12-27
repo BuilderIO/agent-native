@@ -19,15 +19,7 @@ export const arcAlternatives: AlternativesGuide = {
       "Arc put tabs in a sidebar and sorted them into spaces. **The Mac and Windows apps have stopped working.**",
     good: "**It made a tab something you keep or let go.** Pinned tabs stayed, the rest cleared themselves away, and each part of your life had its own space.",
     bad: "**It needed an account, and its maker moved on.** Active development stopped long before the end. A few people never got past the sign-up screen.",
-    slides: [
-      {
-        src: "/store-preview/guides/arc/arc-library.webp",
-        alt: "Arc’s Library with Downloads selected and Easels, Spaces and Boosts in the sidebar",
-        source: "https://arc.net/",
-        width: 2568,
-        height: 1824,
-      },
-    ],
+    slides: [],
     review: {
       intro:
         "**Arc’s self-tidying sidebar and spaces are what people miss**, and with the apps shut down, the job now is getting your tabs out.",
