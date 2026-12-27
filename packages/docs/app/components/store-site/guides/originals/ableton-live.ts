@@ -24,7 +24,7 @@ export const abletonLive: OriginalGuide = {
       kind: "images",
       id: "helio-arpeggios",
       heading: "Can a held chord become a pattern of single notes?",
-      body: "Live includes an arpeggiator. **Helio needs a pattern first.** You can make one from selected notes or add five with the Arpeggio patterns mod. Try one on a chord of at least three notes. Undo brings the chord back.",
+      body: "Live includes an arpeggiator, while **Helio needs a pattern first.** You can make one from selected notes or add five with the Arpeggio patterns mod.\n\nEach pattern applies to a chord of at least three notes, and Undo restores the original chord.",
       images: [
         {
           label: "Helio with the Arpeggio patterns mod",
