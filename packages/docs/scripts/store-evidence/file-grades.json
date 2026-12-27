@@ -642,14 +642,14 @@
     "openingOnly": true,
     "label": "Files that arrived unchanged, opening only",
     "total": 17,
-    "note": "We checked 17 published files from Pillow, Matplotlib and PDF.js, including six versions of one photograph. We compared file contents and folder paths. We tested Syncthing and Nextcloud on one Ubuntu 24.04 computer and Google Drive in Chrome on a Mac. We didn’t test Dropbox links or version history.",
+    "note": "Graded on 17 published files, contents and folder paths compared. Dropbox links and version history weren’t tested.",
     "passed": {
       "Syncthing": 17,
       "Nextcloud": 17,
       "Google Drive": 17
     },
     "notes": {
-      "Syncthing": "17 of 17 files, opening only. Syncthing 1.27.2 synced the folder between two local instances. Every file arrived byte for byte at the same relative path.",
+      "Syncthing": "17 of 17 files came across unchanged, in the same folders. Opening only: files weren’t edited after arrival.",
       "Nextcloud": "17 of 17 files, opening only. We copied the folder to a local Nextcloud 31.0.14.1 server over WebDAV and read every file back. All paths and contents matched.",
       "Google Drive": "17 of 17 files, opening only. We uploaded the folder to Google Drive and downloaded it as a ZIP. Every file kept its path and matched the original byte for byte."
     }

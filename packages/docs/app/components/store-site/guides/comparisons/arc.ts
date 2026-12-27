@@ -259,7 +259,7 @@ export const arc: GuideData = {
     ],
     [
       "Will my spaces really come across?",
-      "Zen says it can import them from an installed copy of Arc, along with pinned tabs, folders and renamed tabs. We couldn’t try it, because Arc had already closed. **Tabs you hadn’t pinned stay behind**, so pick those up from the list of links. Folders more than five levels deep get flattened, and Favorites become Essentials, Zen’s row of sites that stay at the top.\n\nBrave’s Mac importer doesn’t bring Arc spaces over, so rebuild each project as a tab group from Arc’s list of links. Set aside some time. It’s a fair moment to let old tabs go.",
+      "Zen says it can import them from an installed copy of Arc, along with pinned tabs, folders and renamed tabs. That import hasn’t been tried, because Arc had already closed. **Tabs you hadn’t pinned stay behind**, so pick those up from the list of links. Folders more than five levels deep get flattened, and Favorites become Essentials, Zen’s row of sites that stay at the top.\n\nBrave’s Mac importer doesn’t bring Arc spaces over, so rebuild each project as a tab group from Arc’s list of links. Set aside some time. It’s a fair moment to let old tabs go.",
       "Zen’s release notes",
       "https://zen-browser.app/release-notes/",
     ],
