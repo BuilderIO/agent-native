@@ -135,15 +135,15 @@ export const granolaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Anarlog gives you the most control over what the AI reads, but **the summary is only as good as the model you set up**. With the one its own guide suggests, none of our three summaries was ready to send.",
+          "Anarlog gives you the most control over what the AI reads, but **the summary is only as good as the model you set up**. None of our three summaries was ready to send with the model its own guide suggests. A different one gave the right person every job once we changed a setting.",
         good: [
           "**You can correct the transcript.** We fixed a misheard word and changed Speaker 1 to Jon everywhere at once. Both were still there after a restart.",
           "**It keeps your notes with the call.** What we typed was saved word for word, and the transcript showed who was speaking.",
           "**It saves the most file types.** Export to PDF, text, Markdown or Org, with your notes, the summary, the transcript or all three.",
         ],
         bad: [
-          "**Check the dates.** Two of three transcripts turned January 15 into January 5, and the summaries repeated the mistake.",
-          "**The free setup can come back empty.** Qwen 3.5 4B in Ollama gave us no summary at all in three tries. The text had been cut off at Ollama’s standard length limit.",
+          "**Check the dates.** Two of three transcripts turned January 15 into January 5, and the summaries repeated the mistake. Fix the transcript first, then ask for a new summary.",
+          "**The free setup can come back empty.** Qwen 3.5 4B in Ollama gave us no summary in three tries, because the text was cut off at Ollama’s standard length limit. Raising the OLLAMA_CONTEXT_LENGTH setting to 16384 gave us one all three times, each with a few made-up details.",
           "**Free private summaries take some setup.** You install a second program, such as Ollama, or use your own AI account. Hosted AI needs Pro at $14 a month.",
           "**Search missed words in our notes and transcripts.** It found meetings by title, but nothing for “gift card” or “logo”.",
           "**Windows and Linux are still in beta.** Live transcription on your own computer needs an Apple silicon Mac.",
