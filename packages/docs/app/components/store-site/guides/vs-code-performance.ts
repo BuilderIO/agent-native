@@ -1,5 +1,5 @@
-import { cursorTrial } from "./cursor-performance";
 import type { Trial } from "../store-fieldwork";
+import { cursorTrial } from "./cursor-performance";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const times =

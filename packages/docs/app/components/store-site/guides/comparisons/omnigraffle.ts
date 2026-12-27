@@ -1,5 +1,5 @@
-import { omniMacTrial } from "../omnigraffle-performance";
 import { graphvizMermaidTrial } from "../graphviz-mermaid-performance";
+import { omniMacTrial } from "../omnigraffle-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
