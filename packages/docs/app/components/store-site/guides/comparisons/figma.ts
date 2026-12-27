@@ -140,7 +140,7 @@ export const figma: GuideData = {
         id: "save-figma",
         name: "Save Figma files",
         values: ["verified", "partial", "partial", "missing"],
-        note: "FigCraft’s Figma export leaves out comments, developer notes, measurements and pattern fills. Complex designs can change in OpenPencil, so check the copy in Figma. Agent-Native Design exports pictures Figma can edit, not Figma files.",
+        note: "FigCraft’s Figma export leaves out comments, developer notes, measurements and pattern fills. Complex designs can change in OpenPencil, so check the copy in Figma. Agent-Native Design can export editable shapes to Figma via SVG, but it can’t save a .fig file.",
         sources: [
           help + "8403626871063-Save-a-local-copy-of-files",
           figcraft + "docs/file-format-parity.md",
