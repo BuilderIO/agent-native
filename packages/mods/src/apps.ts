@@ -46,6 +46,7 @@ import {
 } from "./runtime.ts";
 import { toolEnvironment } from "./toolchain.ts";
 import { project } from "./transaction.ts";
+import { launchCopy } from "./unused-copies.ts";
 
 export function liveComponentCommand(cwd: string) {
   return "node " + shellQuote(join(cwd, "scripts/live-component.mjs"));
@@ -393,18 +394,7 @@ export async function openApp(
   const native = app.launch[0] === "an-mod";
   const figcraft = app.id === "figcraft" && app.launch[0] === "cargo";
   if (native || figcraft || state.published || !managed) {
-    const { common } = rootOf(cwd);
-    cwd = join(common, "agent-native", "launch", state.commit);
-    if (!existsSync(cwd)) {
-      git(app.root, ["worktree", "add", "--detach", cwd, state.commit]);
-    }
-    check(
-      realpathSync(cwd) === cwd &&
-        rootOf(cwd).common === common &&
-        git(cwd, ["rev-parse", "HEAD"]) === state.commit,
-      "Launch checkout changed",
-      3,
-    );
+    cwd = launchCopy(app.root, state.commit);
   }
   const runtime = appEnvironment(app, cwd);
   const env: NodeJS.ProcessEnv = runtime ?? { ...process.env };

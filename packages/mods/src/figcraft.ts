@@ -101,6 +101,14 @@ const branding = [
   ],
 ] as const;
 
+/** The launcher's version of a FigCraft file, or undefined for a file it never edits. */
+export function brandedFigCraft(file: string, original: string) {
+  const edits = branding.find(([name]) => name === file)?.[1];
+  let text = original;
+  for (const [stock, custom] of edits ?? []) text = text.replace(stock, custom);
+  return edits && text;
+}
+
 function prepareFigCraft(cwd: string) {
   for (const [file, edits] of branding) {
     const path = join(cwd, file);
