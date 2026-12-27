@@ -556,6 +556,8 @@ credit(
   libraryOfCongress("/store-preview/apps/immich-photo-credits.txt"),
   "/store-preview/apps/immich.webp",
   "/store-preview/apps/immich-2.webp",
+  "/store-preview/guides/immich/immich-landscapes-clip.mp4",
+  "/store-preview/guides/immich/immich-landscapes-clip.webp",
 );
 credit(
   works.macleod,
