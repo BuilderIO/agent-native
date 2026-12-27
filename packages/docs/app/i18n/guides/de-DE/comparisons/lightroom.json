@@ -509,8 +509,8 @@
       "t": "**Keine der drei überträgt eine komplette Lightroom-Bibliothek unverändert.** RAW-Dateien öffnen sich breit, aber Kataloge, Smart Collections und Farbwiedergabe unterscheiden sich."
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "12287c6962b9",
-      "t": "Wir haben RAW-Dateien geöffnet, aber den Import von Katalogen oder XMP nicht getestet. LightCraft zeigt einige Dateien von Nikon, Olympus und OM System nur als Vorschau an."
+      "h": "0a9360aa4fa4",
+      "t": "LightCraft hat ein XMP-Preset auf einem Mac angewendet. Wir haben nicht versucht, einen Katalog zu importieren oder Bearbeitungen aus einer XMP-Datei neben einem RAW-Foto zu lesen. LightCraft öffnet manche Dateien von Nikon, Olympus und OM System nur als Vorschauen."
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -737,8 +737,8 @@
       "t": "Adobe Lightroom und LightCraft bieten beide Zuschnitt und Regler für schiefe Wände. LightCrafts automatische Begradigung kann bei echten Gebäuden danebenliegen, sodass Sie möglicherweise die Regler brauchen. darktable kann konvergierende vertikale und horizontale Linien selbst erkennen und begradigen. Alternativ zeichnen Sie die Linien und stellen die Regler von Hand ein. RawTherapee bietet Zuschnitt und Perspektivkorrektur mit Hilfslinien."
     },
     "cmp:lightroom:row:bring-lightroom-presets.note": {
-      "h": "c98405d9ca3a",
-      "t": "Die Desktop-App von LightCraft importiert sie, kann aber Adobes eigene Farbprofil-Dateien nicht lesen, sodass Presets, die von einem solchen abhängen, anders aussehen oder keine sichtbare Wirkung haben können. darktable importiert Lightroom-Preset-Dateien nicht als Presets. Es kann einige Bearbeitungen lesen, etwa Belichtung und Zuschnitt, aus der kleinen Einstellungsdatei (XMP), die Lightroom neben einem Foto speichert, aber seine Entwickler warnen, dass das Ergebnis nicht exakt übereinstimmen wird. RawTherapee lädt seine eigenen PP3-Profile; wir fanden keine Möglichkeit, Lightroom-Presets zu laden."
+      "h": "a607b5058386",
+      "t": "Auf einem Mac hat LightCraft Belichtung und Kontrast aus einem XMP-Preset angewendet. Presets, die ein separates Adobe-Farbprofil benötigen, können anders aussehen oder keine sichtbare Wirkung haben. darktable importiert keine Lightroom-Preset-Dateien als Presets. Es kann manche Bearbeitungen, etwa Belichtung und Zuschnitt, aus der kleinen Einstellungsdatei (XMP) lesen, die Lightroom neben einem Foto speichert, auch wenn seine Entwickler warnen, dass das Ergebnis nicht genau übereinstimmen wird. RawTherapee lädt seine eigenen PP3-Profile; wir haben keine Möglichkeit gefunden, Lightroom-Presets zu laden."
     },
     "cmp:lightroom:row:export-photo.note": {
       "h": "bcfe4837f116",

@@ -509,8 +509,8 @@
       "t": "**三款都無法完整原樣搬移 Lightroom 影庫。** RAW 檔案普遍可開啟，但目錄、Smart Collections 和色彩渲染不同。"
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "12287c6962b9",
-      "t": "我們開啟了 RAW 檔案，但沒有測試型錄或 XMP 匯入。LightCraft 只能以預覽方式開啟部分 Nikon、Olympus 和 OM System 檔案。"
+      "h": "0a9360aa4fa4",
+      "t": "LightCraft 在 Mac 上套用了 XMP 預設集。我們沒有試著匯入目錄，也沒有試著讀取 RAW 照片旁 XMP 檔案中的編輯。LightCraft 只能以預覽方式開啟部分 Nikon、Olympus 與 OM System 檔案。"
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -737,8 +737,8 @@
       "t": "Adobe Lightroom 和 LightCraft 都有裁切功能和校正牆面傾斜的滑桿。LightCraft 的自動拉直功能在實際建築照片上可能不準，因此您可能需要使用滑桿。darktable 能自行找出收斂的垂直線和水平線並拉直，也可以由您手動畫線並設定滑桿。RawTherapee 提供裁切控制項，以及搭配參考線的透視校正功能。"
     },
     "cmp:lightroom:row:bring-lightroom-presets.note": {
-      "h": "c98405d9ca3a",
-      "t": "LightCraft 桌面版可匯入它們，但無法讀取 Adobe 自己的色彩描述檔，因此依賴色彩描述檔的預設集外觀可能不同，甚至看不出效果。darktable 不會把 Lightroom 預設檔當作預設集匯入。它可從 Lightroom 在照片旁儲存的小型設定檔（XMP）讀取部分編輯，例如曝光和裁切，但開發者警告結果不會完全一致。RawTherapee 載入自己的 PP3 設定檔；我們找不到載入 Lightroom 預設集的方法。"
+      "h": "a607b5058386",
+      "t": "在 Mac 上，LightCraft 套用了 XMP 預設集中的曝光與對比度。需要 Adobe 獨立色彩設定檔的預設集，效果可能不同，或看起來沒有任何變化。darktable 不會把 Lightroom 預設集檔案匯入為預設集。它可以讀取 Lightroom 儲存在照片旁的小型設定檔 (XMP) 中的部分編輯，例如曝光與裁切，不過開發者提醒，結果不會完全一致。RawTherapee 載入的是它自己的 PP3 設定檔；我們沒有找到載入 Lightroom 預設集的方法。"
     },
     "cmp:lightroom:row:export-photo.note": {
       "h": "bcfe4837f116",

@@ -509,8 +509,8 @@
       "t": "**Aucun des trois ne reprend une bibliothèque Lightroom complète inchangée.** Les fichiers RAW s'ouvrent largement, mais les catalogues, les Smart Collections et le rendu des couleurs diffèrent."
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "12287c6962b9",
-      "t": "Nous avons ouvert des fichiers RAW, mais n’avons pas testé l’importation de catalogues ni de XMP. LightCraft ouvre certains fichiers Nikon, Olympus et OM System uniquement en aperçu."
+      "h": "0a9360aa4fa4",
+      "t": "LightCraft a appliqué un préréglage XMP sur un Mac. Nous n’avons pas essayé d’importer un catalogue ni de lire des retouches à partir d’un fichier XMP situé à côté d’une photo RAW. LightCraft ouvre certains fichiers Nikon, Olympus et OM System uniquement sous forme d’aperçus."
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -737,8 +737,8 @@
       "t": "Adobe Lightroom et LightCraft disposent tous deux d’outils de recadrage et de curseurs pour redresser les murs inclinés. Le redressement automatique de LightCraft peut être imprécis sur de vrais bâtiments ; vous devrez peut-être utiliser les curseurs. darktable peut détecter seul les lignes verticales et horizontales convergentes et les redresser, ou vous pouvez tracer les lignes et régler les curseurs à la main. RawTherapee dispose d’outils de recadrage et de correction de perspective avec des lignes de repère."
     },
     "cmp:lightroom:row:bring-lightroom-presets.note": {
-      "h": "c98405d9ca3a",
-      "t": "L'application de bureau de LightCraft les importe, mais ne peut pas lire les fichiers de profils colorimétriques propres à Adobe, donc les préréglages qui en dépendent peuvent avoir un aspect différent ou aucun effet visible. darktable n'importe pas les fichiers de préréglages Lightroom en tant que préréglages. Il peut lire certaines modifications, comme l'exposition et le recadrage, depuis le petit fichier de réglages (XMP) que Lightroom enregistre à côté d'une photo, mais ses créateurs préviennent que le résultat ne correspondra pas exactement. RawTherapee charge ses propres profils PP3 ; nous n'avons trouvé aucun moyen de charger des préréglages Lightroom."
+      "h": "a607b5058386",
+      "t": "Sur un Mac, LightCraft a appliqué l’exposition et le contraste d’un préréglage XMP. Les préréglages qui nécessitent un profil de couleur Adobe distinct peuvent sembler différents ou n’avoir aucun effet visible. darktable n’importe pas les fichiers de préréglages Lightroom comme préréglages. Il peut lire certaines retouches, comme l’exposition et le recadrage, à partir du petit fichier de paramètres (XMP) que Lightroom enregistre à côté d’une photo, même si ses créateurs préviennent que le résultat ne correspondra pas exactement. RawTherapee charge ses propres profils PP3 ; nous n’avons trouvé aucun moyen de charger des préréglages Lightroom."
     },
     "cmp:lightroom:row:export-photo.note": {
       "h": "bcfe4837f116",

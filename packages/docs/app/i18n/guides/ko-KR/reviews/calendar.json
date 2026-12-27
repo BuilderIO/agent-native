@@ -81,8 +81,8 @@
       "t": "선택 사항인 Focus Blocks 모드에서 온 하단의 제안된 집중 블록 세 개와 색상 이벤트 블록이 있는, Agent-Native Calendar의 합성 근무 주"
     },
     "rev:calendar:method[0][0]": {
-      "h": "a9ed44e2e856",
-      "t": "Agent-Native Calendar에 대한 저희 설명은 목록, 합성 일정의 게시 그림, 오픈소스 템플릿 코드에서 왔으며, 여섯 개 캘린더 파일 테스트(반복 이벤트가 있는 파일 네 개 거부, 반복 이벤트 없는 파일 두 개 수락)와 Import 리더를 통한 서로 다른 ICS 파일 12개(Mozilla에서 네 개, icalendar 라이브러리에서 여덟 개; 정확한 중복 세 개는 한 번으로 셈; 이벤트 21개는 제목 유지; 계정에 저장하는 것은 테스트하지 않음)를 제외합니다. 예약 페이지, 동기화, 외부 피드, 모드는 실시간으로 테스트하지 않았습니다."
+      "h": "63aedd8bfc99",
+      "t": "Agent-Native Calendar에 대한 설명은 리스팅, 합성 일정의 공개된 사진, 오픈소스 템플릿 코드를 근거로 한다. 단, 캘린더 파일 6개(반복 이벤트가 있는 파일 4개는 거부됨, 반복 이벤트가 없는 파일 2개는 승인됨)와 서로 다른 ICS 파일 12개를 가져오기 리더로 테스트한 경우는 제외한다(Mozilla에서 4개, icalendar 라이브러리에서 8개; 정확히 동일한 파일 3개는 한 번으로 계산; 이벤트 21개는 제목이 유지됨; 계정에 저장하는 것은 테스트하지 않음). 합성 캘린더를 사용하는 로컬 개발 복사본에서 반복 예약 링크를 사용했고 외부 이메일은 보내지 않았다. 로그아웃한 게스트는 충돌이 2개 있는 날에 슬롯 16개 중 14개를 보았다. 그날 시도한 두 번은 이미 예약된 시간으로 거부되었다. 다른 날의 예약은 성공했다. 호스팅된 예약 페이지, 동기화, 외부 피드, 모드는 라이브로 확인하지 않았다."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -377,8 +377,8 @@
       "t": "Google Calendar에서는 일정과 함께 할 일을 관리할 수 있습니다. Agent-Native Calendar에서는 할 일 목록을 찾지 못했습니다."
     },
     "rev:calendar:note:booking": {
-      "h": "5bfa93b36a71",
-      "t": "개인용 Google 계정은 예약 페이지를 하나 무료로 사용할 수 있지만, Workspace Frontline 및 Essentials에는 예약 페이지가 포함되지 않습니다. 앱 목록에 따르면 Agent-Native Calendar에서는 게스트가 예약 가능한 시간 중에서 선택할 수 있습니다. 예약 페이지는 테스트하지 않았습니다."
+      "h": "b23addb00ca9",
+      "t": "무료 개인 Google 계정은 예약 페이지 1개를 받지만 Workspace Frontline과 Essentials에는 포함되지 않는다. Agent-Native Calendar의 로컬 복사본에서는 예약 페이지가 바쁜 시간을 제외하고 게스트가 예약하면 슬롯이 제거되었다."
     },
     "rev:calendar:note:conflicts": {
       "h": "6c7af021a0a2",
@@ -416,14 +416,6 @@
       "h": "7393b60bec6a",
       "t": "모두에게 맞는 시간을 어떻게 찾나요?"
     },
-    "rev:calendar:story:week-planning.body": {
-      "h": "a4de7ed5c398",
-      "t": "**모든 연결된 계정과 함께 팀원들의 캘린더도 볼 수 있습니다.** W 키를 눌러 주별 보기를 보고, P 키를 눌러 누가 바쁜지 확인하세요. D와 M은 일별 및 월별 보기로 전환하고, ⌘K는 이벤트를 검색합니다.\n\n회의 일정을 다시 잡으려면 Find a new time이 캘린더 전반에서 가능한 시간을 찾습니다. 여기에 표시된 겹침 패널은 선택형 Conflict Preview mod가 추가합니다. 제안된 오후 1시와 오후 2시는 샘플 주간 기준입니다."
-    },
-    "rev:calendar:story:week-planning.img[0].alt": {
-      "h": "25c1d8a13c42",
-      "t": "사이드바에 Scheduling, Meet with, My calendars가 있고, 이벤트 패널에 Find a new time이 있으며, 겹치는 회의에 1 PM과 2 PM을 제안하는 선택 사항인 Conflict Preview 모드가 있는 Agent-Native Calendar의 합성 주"
-    },
     "rev:calendar:story:bookings.b[0].t[0]": {
       "h": "8b704ea27938",
       "t": "**두 캘린더 모두 무료 예약 링크를 제공합니다.** 개인 Google Calendar 계정에는 예약 페이지가 하나 포함됩니다. 조건에 맞는 유료 요금제는 여러 캘린더를 한 번에 확인하고, 게스트에게 리마인더를 보내며, Stripe 결제를 받을 수도 있습니다."
@@ -437,8 +429,8 @@
       "t": " 한 번의 예약 후 만료되는 링크와 "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "5bc84dc445c5",
-      "t": "Agent-Native Calendar의 예약 페이지, 알림 이메일, 실시간 동기화는 테스트하지 않았으며 결제할 방법은 없습니다."
+      "h": "28689bb3e33a",
+      "t": "**로컬 예약 페이지에서는 캘린더 충돌 2개가 숨겨졌다.** 게스트가 오전 10시에 예약했고 회의가 캘린더에 나타났다. 다음 방문자는 그 슬롯을 더 이상 볼 수 없었다. 다른 시간 2개는 예약 가능으로 표시되었지만 게스트가 예약하려고 하면 이미 예약된 시간으로 돌아왔다.\n\nAgent-Native Calendar는 결제를 받지 않는다. 호스팅 예약, 리마인더 이메일, 실시간 Google 동기화는 확인하지 않았다."
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",
@@ -447,10 +439,6 @@
     "rev:calendar:story:planning-limits.body": {
       "h": "3e6a50df0944",
       "t": "**작업 목록, 휴대폰 알림, 반복 이벤트가 있는 .ics 파일은 모두 Google Calendar에 남습니다.** 시도한 반복 이벤트 없는 파일 두 개는 수락되었습니다.\n\nGoogle의 Focus time은 적격한 직장 및 학교 플랜에서 여러분을 대신해 초대도 거절할 수 있습니다. Agent-Native Calendar의 선택 사항인 Focus Blocks 모드는 60분에서 120분 사이의 공백만 제안하며 테스트하지 않았습니다."
-    },
-    "rev:calendar:story:week-planning.credit[0]": {
-      "h": "83af58472a77",
-      "t": "모드 Conflict Preview를 사용한 화면입니다."
     },
     "rev:calendar:story:bookings.b[1].t[1]": {
       "h": "62cc7cecabca",
@@ -483,6 +471,34 @@
     "rev:calendar:perf": {
       "h": "11bfc4a7edf4",
       "t": "**Agent-Native Calendar는 5,000개 일정을 1.2초에 가져왔습니다. Thunderbird는 거의 3분이 걸렸습니다.** 5개월을 이동하는 것도 Agent-Native Calendar가 더 빨랐습니다. Thunderbird가 일정 5개를 찾는 것은 조금 더 빨랐습니다."
+    },
+    "rev:calendar:story:week-planning.b[0].t[0]": {
+      "h": "6ea373b478fc",
+      "t": "**연결된 모든 계정과 함께 팀원들의 캘린더를 볼 수 있다.** 주간 뷰는 W, 누가 바쁜지는 P를 눌러 확인한다. D와 M은 일간 및 월간 뷰로 전환하고, ⌘K는 이벤트를 검색한다."
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].alt": {
+      "h": "292e98765941",
+      "t": "일요일의 갤러리 워크부터 토요일의 오픈 스튜디오까지 스튜디오 이벤트가 7일 동안 이어지며, 수요일 오전에는 디자인 워크숍이 열린다"
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].detail": {
+      "h": "0a22a898199a",
+      "t": "1월 7일 일요일부터 1월 13일 토요일까지 이벤트 19개"
+    },
+    "rev:calendar:story:week-planning.b[2].t[0]": {
+      "h": "2879c1efe980",
+      "t": "회의 일정을 변경하려면 새 시간 찾기가 모든 캘린더에서 빈 시간을 찾는다. 선택 사항인 Conflict Preview 모드는 여기에 표시된 겹침 패널을 추가한다. 오후 1시와 오후 2시 제안은 샘플 주간을 위한 것이다."
+    },
+    "rev:calendar:story:bookings.b[4].img[0].alt": {
+      "h": "008afcdc19e8",
+      "t": "게스트 양식은 월요일 12월 28일 오전 10:30(태평양 시간)에 회의를 예약하기 전에 이름과 이메일 주소를 입력받는다"
+    },
+    "rev:calendar:story:bookings.b[4].img[0].detail": {
+      "h": "f767f93ec5b1",
+      "t": "예약 전 10:30 a.m. 선택됨"
+    },
+    "rev:calendar:story:week-planning.b[3].img[0].alt": {
+      "h": "25c1d8a13c42",
+      "t": "사이드바에 Scheduling, Meet with, My calendars가 있고, 이벤트 패널에 Find a new time이 있으며, 겹치는 회의에 1 PM과 2 PM을 제안하는 선택 사항인 Conflict Preview 모드가 있는 Agent-Native Calendar의 합성 주"
     }
   }
 }
