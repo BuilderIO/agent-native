@@ -304,8 +304,8 @@ function reviewMarkdown(review: AppReviewText) {
   return [
     ...(review.clip ? [clipMarkdown(review.clip)] : []),
     ...pointsMarkdown(review, "####"),
-    ...(review.quotes ?? []).map(
-      ({ text, source, url }) => quoteMarkdown(text, source, url),
+    ...(review.quotes ?? []).map(({ text, source, url }) =>
+      quoteMarkdown(text, source, url),
     ),
     ...review.questions.flatMap(({ q, a, sources }) => [
       "#### " + q,
