@@ -442,7 +442,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   )
     return {
       source: "excel",
-      note: `${name}’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test.`,
+      note: `${name}’s speed grade comes from our test against Excel. ${name === "GridCraft" ? "In our separate test against Google Sheets, its web edition earned a C." : "Google Sheets wasn’t in that test."}`,
     };
   // MySQL grades TablePlus only. Keep its local times and note beside DBeaver.
   if (slug === "tableplus" && name === "DBeaver" && speedGraded.has(slug))

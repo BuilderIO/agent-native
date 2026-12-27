@@ -416,11 +416,6 @@ export const gradeReasons: Partial<
           "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "We couldn’t find a fair way to time these apps against each other. Google Sheets works with Google’s servers, so our times would partly measure the internet connection.",
-        status: "Can't test yet",
-      },
     },
     "Univer Sheets": {},
   },
