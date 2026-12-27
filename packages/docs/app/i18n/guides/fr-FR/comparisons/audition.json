@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "33183bca645d",
-      "t": "Audition répare les mauvais enregistrements et permet de mixer toute une émission dans une seule application. Audacity et SoundCraft sont gratuits, mais **pouvez-vous répartir le travail entre les deux sans rien perdre en route ?**"
+      "h": "000728fb6c0a",
+      "t": "**Pourriez-vous vous passer d’Audition tout en sauvant un enregistrement parasité ?** Audacity et SoundCraft sont gratuits, mais il faudrait trouver un nouvel emplacement pour vos anciennes sessions, vos plug-ins et vos traitements par lots."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",
@@ -205,8 +205,8 @@
       "t": "Chaque piste SoundCraft peut accueillir une chaîne d’effets, avec notamment un compresseur, un limiteur, un désesseur et une réverbération. Après chaque export, l’application indique le niveau sonore obtenu. **Des instruments virtuels peuvent aussi jouer en accompagnement de la narration.**"
     },
     "alt:audition:app:soundcraft.bad": {
-      "h": "4156b16c42cc",
-      "t": "**Enregistrez d’abord dans une autre application.** L’édition installée avec Get ne peut pas utiliser de microphone, et SoundCraft ne dispose pas d’outil pour apprendre le son d’un souffle régulier et le supprimer. À l’export du mixage, nos enregistrements mono sont aussi devenus des fichiers stéréo moins forts."
+      "h": "d3eb2849f26b",
+      "t": "**Enregistrez d’abord ailleurs.** La version que vous installez avec Get ne peut pas utiliser de microphone, et SoundCraft ne propose rien pour apprendre le son d’un souffle constant et le supprimer. Son export du mixage a aussi transformé nos enregistrements mono en fichiers stéréo moins forts."
     },
     "alt:audition:app:soundcraft.slides[0].alt": {
       "h": "8880404a6b22",
@@ -261,8 +261,8 @@
       "t": "**Un agent d’IA peut piloter les commandes.** Un ingénieur du son a indiqué que son lien MCP fonctionnait sans accroc dans de vrais flux de travail."
     },
     "alt:audition:app:soundcraft.rev.bad[0]": {
-      "h": "7f13cb1591ad",
-      "t": "**Enregistrez d’abord dans une autre application.** L’édition installée avec Get ne peut pas utiliser de microphone. La version de bureau téléchargée sur le site de SoundCraft le peut."
+      "h": "8ada905bdf19",
+      "t": "**Enregistrez d’abord ailleurs.** La version que vous installez avec Get ne peut pas utiliser de microphone. La version de bureau disponible sur le site de SoundCraft le peut."
     },
     "alt:audition:app:soundcraft.rev.bad[1]": {
       "h": "90826c92524f",
@@ -605,8 +605,8 @@
       "t": "Puis-je utiliser mes plug-ins VST ?"
     },
     "cmp:audition:qa[2][1]": {
-      "h": "d784667c6628",
-      "t": "**La version d’Audacity téléchargée sur son propre site prend en charge VST3.** La version d’Audacity installée par Agent-Native ne permet pas d’utiliser des plug-ins externes.\n\nSoundCraft documente la prise en charge de VST3 dans son application de bureau. Nous n’avons pas essayé les plug-ins dans l’édition installée avec Get."
+      "h": "54cc81712370",
+      "t": "**Audacity téléchargé depuis son propre site prend en charge VST3.** La version d’Audacity pour Agent-Native ne prend pas en charge les plug-ins externes.\n\nL’application de bureau de SoundCraft devrait aussi prendre en charge VST3. Nous n’avons essayé de plug-ins dans aucune des deux versions de SoundCraft."
     },
     "cmp:audition:qa[2][2]": {
       "h": "08f4c670bc1d",

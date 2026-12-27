@@ -141,8 +141,8 @@
       "t": "Im Eintrag aufgeführt, nicht getestet"
     },
     "rev:mail:compat.table.row[0].c[1]": {
-      "h": "e24b46481189",
-      "t": "Laut unserem Eintrag kannst du dein bestehendes Gmail-Konto verwenden. Gmail kannst du parallel weiterverwenden."
+      "h": "b48e6cc7cf40",
+      "t": "In unserer Beschreibung steht, dass Sie Ihr bestehendes Gmail-Konto verwenden können. **Sie können Gmail weiterhin parallel dazu nutzen**."
     },
     "rev:mail:compat.table.row[1].c[0]": {
       "h": "045a99a97d29",
@@ -157,8 +157,8 @@
       "t": "Nicht bestätigt"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "e7c56b317946",
-      "t": "Wir konnten nicht bestätigen, dass mehrere Konten gemeinsam angezeigt werden können."
+      "h": "0f52c647813f",
+      "t": "**Wir haben nicht bestätigt, dass mehrere Konten gleichzeitig angezeigt werden können**."
     },
     "rev:mail:story:less-noise.heading": {
       "h": "63aa672585a3",

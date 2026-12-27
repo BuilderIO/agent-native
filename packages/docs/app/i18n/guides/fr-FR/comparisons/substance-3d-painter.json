@@ -105,12 +105,12 @@
       "t": "**L’usure peut suivre les bords.** Sur un modèle d’appareil photo, l’outil en ligne de commande de TextureCraft a exposé du métal autour des bords de l’objectif."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[1]": {
-      "h": "025ff1ae4677",
-      "t": "**Les coups de pinceau ne s’arrêtent pas aux coutures.** Le guide de TextureCraft indique qu’un coup de pinceau continue à travers les endroits où la texture plate est coupée, et ne marquera pas l’autre côté de votre modèle."
+      "h": "19bea17948c5",
+      "t": "**Peignez d’un seul geste de part et d’autre d’une jonction.** TextureCraft indique que le pinceau suit la surface à travers les coupures de la texture à plat, sans marquer le côté opposé du modèle."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[2]": {
-      "h": "5ddd2bc9c252",
-      "t": "**Un agent IA peut aussi aider.** Le guide de TextureCraft indique qu’un agent peut cuire des cartes, ajouter des calques, peindre et exporter, ce qui aide si vous avez trente caisses à finir de la même façon."
+      "h": "cb3a07ad6fd7",
+      "t": "**Un agent peut appliquer une finition à plusieurs objets.** TextureCraft propose le précalcul des cartes, l’ajout de calques, la peinture et l’exportation comme tâches pour un agent. Nous avons terminé la caméra sans agent."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
       "h": "c49b1e427a11",

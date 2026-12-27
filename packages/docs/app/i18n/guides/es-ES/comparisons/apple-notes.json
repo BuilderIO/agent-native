@@ -65,8 +65,8 @@
       "t": "¿Puedo probar otra app y aun así volver?"
     },
     "alt:apple-notes:orig.rev.qa[0].a": {
-      "h": "5309adafe7a8",
-      "t": "Sí. Deja tus notas antiguas donde están mientras la pruebas. La guía de Apple dice que Notes puede importar una carpeta de archivos Markdown y conservar sus subcarpetas. Comprueba que han llegado todas tus notas antes de borrar ninguna copia."
+      "h": "bca831695fe3",
+      "t": "**Conserve los originales mientras prueba otra app.** Apple Notes en un Mac puede importar una carpeta de archivos Markdown y conservar sus subcarpetas. Compruebe que han llegado todas sus notas antes de borrar ninguna copia."
     },
     "alt:apple-notes:orig.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -297,8 +297,8 @@
       "t": "0 de 20 notas pasaron"
     },
     "alt:apple-notes:compat.table.row[0].c[2]": {
-      "h": "265bde409073",
-      "t": "Ninguna de las 20 notas que probamos pasó. Para pasarla, una nota tenía que verse bien en AFFiNE, conservar una pequeña edición y verse bien al volver a Apple Notes. En una nota, AFFiNE no creó ningún documento."
+      "h": "eccfde6105d8",
+      "t": "Ninguna de las 20 notas que probamos superó la prueba. Para superarla, una nota tenía que verse bien en AFFiNE, conservar una pequeña edición y volver a verse bien en Apple Notes. En una nota, **AFFiNE no creó ningún documento**."
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
       "h": "b2adb9b14518",

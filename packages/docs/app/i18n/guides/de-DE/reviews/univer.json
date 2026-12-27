@@ -5,8 +5,8 @@
       "t": "Univer Sheets im Test: eine kostenlose Tabellenkalkulation für deine eigene App"
     },
     "rev:univer:edition": {
-      "h": "532711d6fbe5",
-      "t": "Getestet im Dezember 2026 · Univer Sheets 1.6.3 · Vergleich mit Microsoft Excel"
+      "h": "338911f7078b",
+      "t": "Geprüft im Dezember 2026 · Vergleich mit Microsoft Excel"
     },
     "rev:univer:intro": {
       "h": "53eec498a36d",
@@ -17,8 +17,8 @@
       "t": "Eine kostenlose Open-Source-Tabellenkalkulation für Entwickler"
     },
     "rev:univer:reason": {
-      "h": "dbd983688f45",
-      "t": "Univer Sheets bringt eine funktionierende Tabellenkalkulation kostenlos für den kommerziellen Einsatz in deine eigene Web-App. Excel-Dateien, Diagramme, PivotTables und gemeinsames Bearbeiten in Echtzeit sind kommerzielle Funktionen."
+      "h": "607bddbad059",
+      "t": "**Eine Tabellenkalkulation kostenlos in die eigene App einbetten**, auch wenn Sie sie verkaufen. Planen Sie ein kostenpflichtiges Abo ein, wenn Ihre Kunden Excel-Dateien, Diagramme, PivotTables oder Live-Bearbeitung benötigen."
     },
     "rev:univer:headline": {
       "h": "4e827d8f70cc",
@@ -41,12 +41,12 @@
       "t": "Funktionen"
     },
     "rev:univer:tradeoff": {
-      "h": "27aa428cc752",
-      "t": "Die kostenlose Version von Univer Sheets bietet **Formeln, Sortieren, Filtern, Kommentare und Farbvorgaben**. Excel-Dateien, Diagramme und gemeinsames Bearbeiten in Echtzeit gibt es in der kommerziellen Version.\n\nEntwickler können Plugins für Univer schreiben, aber Excel-Makros lassen sich damit nicht ausführen. Wenn Sie Excel-Dateien einfach kostenlos öffnen möchten, probieren Sie LibreOffice Calc, GenOffice Sheets oder GridCraft aus."
+      "h": "fda74937bd9c",
+      "t": "**Sie können kostenlos eine funktionierende Preisliste erstellen.** Sortieren Sie Einträge, filtern Sie Zeilen, fügen Sie Kommentare hinzu und nutzen Sie Formeln oder Farbregeln. Für Diagramme, Live-Bearbeitung und Excel-Dateien zahlen Sie.\n\nEntwickler können Plugins schreiben, aber Univer kann keine Excel-Makros ausführen. Um Excel-Dateien kostenlos zu öffnen, probieren Sie LibreOffice Calc, GenOffice Sheets oder GridCraft aus."
     },
     "rev:univer:takeaway": {
-      "h": "f8a09f7fbbf0",
-      "t": "**Wählen Sie Univer Sheets, wenn Sie eine App entwickeln und Nutzer darin mit Zeilen und Zahlen arbeiten sollen.** Ein Angebotsformular, eine Preisliste oder ein Bestellformular eignen sich gut dafür.\n\nPlanen Sie ein kommerzielles Abo ein, wenn Sie Diagramme benötigen oder Excel-Dateien öffnen und speichern möchten. Kostenpflichtige Tarife beginnen bei $99 pro Monat.\n\n**Bleiben Sie bei Excel, wenn Sie einfach nur eine Tabellenkalkulation benötigen.**\n\nWenn Sie nicht mehr für Excel bezahlen möchten, lesen Sie zunächst unseren Leitfaden zu Excel-Alternativen."
+      "h": "e161c50576e1",
+      "t": "**Wählen Sie Univer Sheets, wenn Sie eine App** mit einem Angebotsformular, einer Preisliste oder einem Bestellformular entwickeln. Planen Sie ein kostenpflichtiges Abo ab $99 pro Monat ein, wenn Ihre Kunden Diagramme benötigen oder Excel-Dateien öffnen und speichern möchten.\n\n**Bleiben Sie bei Excel, wenn Sie einfach nur eine Tabellenkalkulation brauchen.** Wenn Sie nicht mehr für Excel zahlen möchten, starten Sie mit unserem Ratgeber zu Excel-Alternativen."
     },
     "rev:univer:feedback": {
       "h": "b85965741210",
@@ -69,8 +69,8 @@
       "t": "**Die Grundfunktionen sind kostenlos, auch in einem Produkt, das du verkaufst.** Dazu gehören Formeln, Sortieren, Filtern, Kommentare und Farbregeln."
     },
     "rev:univer:v.bad[0]": {
-      "h": "0dd18f6fb111",
-      "t": "**Univer führt den Import und Export von Excel-Dateien als kostenpflichtige Funktionen** für ein fertiges Produkt auf. Die kommerziellen Tarife beginnen bei $99 pro Monat."
+      "h": "3eb0ea1b4c2d",
+      "t": "**Für das Öffnen und Speichern von Excel-Dateien** in einem fertigen Produkt benötigen Sie ein kostenpflichtiges Abo. Die Preise beginnen bei $99 pro Monat."
     },
     "rev:univer:v.bad[1]": {
       "h": "1a295d8c1980",
@@ -81,8 +81,8 @@
       "t": "**Um das volle Potenzial auszuschöpfen, musst du programmieren.** Ein Entwickler, der Univer nutzt, nennt es sehr leistungsfähig, aber schwierig zu bedienen und bemängelt die knappe Dokumentation."
     },
     "rev:univer:v.bad[3]": {
-      "h": "08aff48e8102",
-      "t": "**Für das Speichern bist du zuständig.** Univer Sheets speichert nichts, bis ein Entwickler diese Funktion ergänzt. Die Agent-Native-Version speichert dein Tabellenblatt, aber nur auf diesem Computer."
+      "h": "0d941f6f8d80",
+      "t": "**Entscheiden Sie, wo Änderungen gespeichert werden.** Wenn Sie Univer einbetten, muss Ihr Entwickler einen Speicherort einrichten. In Agent-Native wird Ihre Tabelle nur auf diesem Computer gespeichert."
     },
     "rev:univer:method[0][0]": {
       "h": "866cd942744b",
@@ -125,8 +125,8 @@
       "t": "Was du mitbringst"
     },
     "rev:univer:compat.table.takeaway": {
-      "h": "36cd7a31c138",
-      "t": "Plane die kommerzielle Version ein, wenn Nutzer Excel-Dateien mitbringen."
+      "h": "3c4d556988c2",
+      "t": "**Planen Sie ein Budget für Excel-Unterstützung ein**, wenn Ihre Kunden ihre eigenen Arbeitsmappen mitbringen müssen."
     },
     "rev:univer:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -141,24 +141,24 @@
       "t": "Kostenpflichtige Funktion"
     },
     "rev:univer:compat.table.row[0].c[1]": {
-      "h": "b3e9e40a1693",
-      "t": "Univer führt den Import und Export von Excel-Dateien als kommerzielle Funktionen auf, ab $99 pro Monat. Wir haben die kommerzielle Version nicht ausprobiert."
+      "h": "796bd5bac6a3",
+      "t": "Univer führt **Excel-Import und -Export als kommerzielle Funktionen auf**, ab $99 pro Monat. Wir haben die kommerzielle Version nicht ausprobiert."
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f04ed59050fb",
+      "t": "Zellen einfügen, ohne sie zu prüfen"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "a71af021a140",
-      "t": "Du kannst die Zellen kopieren, musst das Ergebnis aber selbst prüfen."
+      "h": "9ac7839cbac3",
+      "t": "**Vergleichen Sie eingefügte Zellen mit dem Original.** Wir haben das Verschieben einer Liste auf diesem Weg nicht ausprobiert."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
       "t": "Den Speicherplatz richtest du selbst ein"
     },
     "rev:univer:compat.table.row[2].c[1]": {
-      "h": "389b10c2ad7d",
-      "t": "Univer Sheets speichert nichts, bis ein Entwickler diese Funktion ergänzt. Lege fest, wo Änderungen gespeichert werden, bevor Kunden die App nutzen."
+      "h": "4c312dbbc32c",
+      "t": "Univer Sheets speichert nichts, bis ein Entwickler die Speicherfunktion hinzufügt. **Entscheiden Sie, wo Änderungen gespeichert werden**, bevor Ihre Kunden die App nutzen."
     },
     "rev:univer:story:in-your-own-page.heading": {
       "h": "c0e0e8356268",

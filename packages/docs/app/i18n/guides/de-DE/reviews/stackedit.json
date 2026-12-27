@@ -9,8 +9,8 @@
       "t": "Im Dezember 2026 im Web getestet, ohne Anmeldung"
     },
     "rev:stackedit:intro": {
-      "h": "4486d88c3dad",
-      "t": "StackEdit ist ein kostenloser Markdown-Editor im Browser, für kurze Texte, die Sie in einem Tab fertigstellen können. Sie schreiben links, während daneben die fertige Seite entsteht. So fallen Fehler leichter auf."
+      "h": "fb34884a3b31",
+      "t": "StackEdit ist ein kostenloser Markdown-Editor im Browser für kurze Texte, die Sie in einem Tab fertigstellen können. Sie schreiben links, während **sich die fertige Seite daneben aufbaut**, sodass Sie Fehler leicht erkennen."
     },
     "rev:stackedit:choice": {
       "h": "e1d290ea0a7f",
@@ -129,8 +129,8 @@
       "t": "Bei 250,000 Zeichen abgeschnitten"
     },
     "rev:stackedit:compat.table.row[1].c[1]": {
-      "h": "281ce843e3de",
-      "t": "Bei langen Dateien bleiben ohne Anmeldung nur die ersten 250,000 Zeichen erhalten. Prüfen Sie das Ende, bevor Sie das Original ersetzen."
+      "h": "617de684a99c",
+      "t": "Bei langen Dateien bleiben Sie abgemeldet auf die ersten 250,000 Zeichen beschränkt. **Prüfen Sie das Ende, bevor Sie das Original ersetzen**."
     },
     "rev:stackedit:compat.table.row[2].c[0]": {
       "h": "3a574e3ebd11",
@@ -145,8 +145,8 @@
       "t": "Mehrere Fehler in den Testdateien"
     },
     "rev:stackedit:compat.table.row[3].c[1]": {
-      "h": "39218e195288",
-      "t": "In einer Datei wurden alle vier Mermaid-Diagramme als Code angezeigt. Eine Formel wurde durch eine Fehlermeldung ersetzt, und eine GitHub-Infobox zeigte ihre Markierung im Originaltext. (c) wurde zu © und zwei Punkte wurden zu drei. Manche HTML-Links sahen wie Klartext aus, und ein Button-Beispiel fehlte."
+      "h": "d36065d21773",
+      "t": "In einer Datei wurden **alle vier Mermaid-Diagramme als Code angezeigt**. Eine Formel wurde durch eine Fehlermeldung ersetzt, und ein GitHub-Hinweisfeld zeigte seine Markierung im Rohformat. (c) wurde zu © und aus zwei Punkten wurden drei. Einige HTML-Links sahen wie Klartext aus, und ein Button-Beispiel fehlte."
     },
     "rev:stackedit:compat.table.row[4].c[0]": {
       "h": "c72e877439d8",

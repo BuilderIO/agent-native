@@ -5,12 +5,12 @@
       "t": "Avaliação do FigCraft em 2027: ele pode substituir o Figma?"
     },
     "rev:figcraft:edition": {
-      "h": "7e475123c125",
-      "t": "Testado em dezembro de 2026 · edição web do FigCraft 0.20.0 · Alpha"
+      "h": "28a5b0b0c715",
+      "t": "Revisado em dezembro de 2026 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "55ed79ec3338",
-      "t": "O FigCraft permite criar sites e protótipos de apps offline e de graça. Ele funciona melhor em projetos individuais, quando ninguém precisa de um arquivo do Figma que possa editar."
+      "h": "0057b32632cc",
+      "t": "Com o FigCraft, você pode criar sites e protótipos interativos offline e de graça. O desafio aparece quando uma equipe precisa manter **o mesmo botão sincronizado entre arquivos**."
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -41,12 +41,12 @@
       "t": "Recursos"
     },
     "rev:figcraft:tradeoff": {
-      "h": "bf4cbe0c1450",
-      "t": "**O FigCraft oferece desenho, componentes e layout, mas não todas as ferramentas do Dev Mode.** O assistente de IA precisa do aplicativo para desktop, então não está disponível na edição web do Agent-Native."
+      "h": "8cff731f677a",
+      "t": "**O FigCraft cobre desenho, componentes e layout.** Escolha o Figma para colaborar em tempo real e ter um conjunto mais completo de ferramentas para desenvolvedores."
     },
     "rev:figcraft:takeaway": {
-      "h": "5dc0a15e6557",
-      "t": "**Troque para o FigCraft se você cria designs por conta própria e está começando algo novo.** Um portfólio, um projeto pessoal ou uma ideia de aplicativo são ótimos pontos de partida.\n\n**Continue com o Figma se você depende de plugins, sua equipe compartilha uma biblioteca ou um cliente espera receber um arquivo do Figma.**"
+      "h": "a760501e9a9b",
+      "t": "**Troque para o FigCraft se você trabalha por conta própria e está começando algo novo.** Um portfólio, um projeto paralelo ou uma ideia de aplicativo são ótimos pontos de partida.\n\n**Continue com o Figma se você depende de plugins**, sua equipe compartilha uma biblioteca ou um cliente espera receber um arquivo do Figma no final."
     },
     "rev:figcraft:feedback": {
       "h": "6371f99bd47f",
@@ -57,8 +57,8 @@
       "t": "FigCraft é um aplicativo de design gratuito e de código aberto que funciona offline. Ele permite criar desenhos, protótipos e entregar arquivos para desenvolvedores, mas uma cópia do Figma pode perder comentários e preenchimentos com padrões."
     },
     "rev:figcraft:v.intro": {
-      "h": "e05f89020051",
-      "t": "O FigCraft é um app gratuito para criar sites e protótipos clicáveis offline. **Ele é mais indicado para designers que trabalham sozinhos do que para equipes** que precisam editar em conjunto ou compartilhar componentes entre arquivos."
+      "h": "0057b32632cc",
+      "t": "Com o FigCraft, você pode criar sites e protótipos interativos offline e de graça. O desafio aparece quando uma equipe precisa manter **o mesmo botão sincronizado entre arquivos**."
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
@@ -73,24 +73,24 @@
       "t": "**Comece sem uma conta.** Seus designs são arquivos comuns no seu próprio computador."
     },
     "rev:figcraft:v.bad[0]": {
-      "h": "b410c554a081",
-      "t": "**Uma cópia do Figma pode perder parte do design.** Ícones podem desaparecer, e o FigCraft informa que a exportação para Figma não inclui comentários, medidas, observações para desenvolvedores nem preenchimentos com padrões."
+      "h": "0573ea0b5c60",
+      "t": "**Uma cópia do Figma pode perder parte do design.** Os ícones podem desaparecer, e a exportação do Figma pelo FigCraft não inclui comentários, medidas, notas para desenvolvedores nem preenchimentos com padrões."
     },
     "rev:figcraft:v.bad[1]": {
-      "h": "07bea257504e",
-      "t": "**Vocês vão precisar trabalhar em turnos.** A versão instalada pelo Get não pode hospedar uma sessão ao vivo nem se conectar a um servidor externo da equipe."
+      "h": "33953078468c",
+      "t": "**Planeje revezar.** Não é possível editar um canvas compartilhado em tempo real aqui, então combinem quem fica com a cópia mais recente."
     },
     "rev:figcraft:v.bad[2]": {
       "h": "e0aa99369b10",
       "t": "**Os plugins do Figma não funcionam.** Antes de trocar, veja como você faria as tarefas para as quais os usa."
     },
     "rev:figcraft:slides[0].alt": {
-      "h": "7a6a036a9def",
-      "t": "No FigCraft, um retângulo passa de cantos retos a cantos arredondados e vice-versa conforme o raio dos cantos muda."
+      "h": "02ce8ded400f",
+      "t": "Uma página de viagens no FigCraft com um cartão de título e seis cartões de viagem. A página fica mais estreita, os cartões passam a ocupar menos colunas e, depois, a página volta a ficar mais larga."
     },
     "rev:figcraft:slides[0].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "No FigCraft, um retângulo passa de cantos retos a cantos arredondados e vice-versa conforme o raio dos cantos muda."
+      "h": "02ce8ded400f",
+      "t": "Uma página de viagens no FigCraft com um cartão de título e seis cartões de viagem. A página fica mais estreita, os cartões passam a ocupar menos colunas e, depois, a página volta a ficar mais larga."
     },
     "rev:figcraft:slides[1].alt": {
       "h": "9e1dd906a2f0",
@@ -108,9 +108,17 @@
       "h": "d2cd4e4e2472",
       "t": "A tela do item, Pot of House Filter, aberta no reprodutor de protótipos do FigCraft"
     },
+    "rev:figcraft:slides[4].alt": {
+      "h": "7a6a036a9def",
+      "t": "Um retângulo no FigCraft passa de cantos retos para cantos arredondados e volta a ter cantos retos conforme o raio dos cantos muda."
+    },
+    "rev:figcraft:slides[4].clip.alt": {
+      "h": "7a6a036a9def",
+      "t": "Um retângulo no FigCraft passa de cantos retos para cantos arredondados e volta a ter cantos retos conforme o raio dos cantos muda."
+    },
     "rev:figcraft:perf": {
-      "h": "0a64fb53a228",
-      "t": "Se você passa o dia alternando entre arquivos grandes, o FigCraft economiza mais tempo na hora de abri-los. Nosso design abriu em cerca de 1.5 segundos no FigCraft e 12.6 no OpenPencil.\n\nO FigCraft também copiou a página mais rápido, mas a diferença foi menor na exportação em PNG. O Figma e o Agent-Native Design não fizeram parte deste teste."
+      "h": "366dd32ef431",
+      "t": "Se você alterna entre arquivos grandes o dia todo, **o FigCraft economiza mais tempo ao abri-los**. Nosso design abriu em cerca de 1.5 segundos no FigCraft e em 12.6 no OpenPencil.\n\nO FigCraft também copiou a página mais rápido, mas a diferença foi menor na exportação PNG. O Figma e o Agent-Native Design não participaram deste teste."
     },
     "rev:figcraft:method[0][0]": {
       "h": "30bef1721906",
@@ -153,8 +161,8 @@
       "t": "guia do MCP do Figma"
     },
     "rev:figcraft:method[6][4]": {
-      "h": "57271db69bb6",
-      "t": ". Não executamos nenhum dos servidores."
+      "h": "08fd29026448",
+      "t": ". Não executamos nenhum dos dois servidores. O aplicativo de linha de comando do FigCraft executa o servidor local junto com o aplicativo de desktop ou sem uma janela, separadamente das instalações de Get no aplicativo web."
     },
     "rev:figcraft:method[7][0]": {
       "h": "0c60f3900f65",
@@ -197,24 +205,24 @@
       "t": "19 de 21 importados"
     },
     "rev:figcraft:compat.table.row[0].c[1]": {
-      "h": "738ce3b1d095",
-      "t": "Os seis designs que conseguimos comparar ao abrir estavam diferentes. Não pudemos avaliar os outros 13 importados, e mais dois arquivos fizeram o FigCraft travar durante a importação."
+      "h": "174627493d7b",
+      "t": "Os seis designs que conseguimos comparar ao abrir eram diferentes. Não pudemos avaliar as outras 13 importações, e **mais dois arquivos fizeram o FigCraft travar durante a importação**."
     },
     "rev:figcraft:compat.table.row[1].c[0]": {
       "h": "896d8da2bd0d",
       "t": "5 de 19 corresponderam, além da nossa edição"
     },
     "rev:figcraft:compat.table.row[1].c[1]": {
-      "h": "afe4ccf8ddfb",
-      "t": "Nosso título continuou editável e ficou exatamente como escrevemos nas 19 cópias. O FigCraft informa que não inclui comentários, observações para desenvolvedores, medidas nem preenchimentos com padrões."
+      "h": "6b87fd510704",
+      "t": "Nosso título continuou editável e foi exibido exatamente como escrevemos em todas as 19 cópias. A exportação **não inclui comentários, notas para desenvolvedores, medidas nem preenchimentos com padrões**."
     },
     "rev:figcraft:compat.table.row[2].c[0]": {
-      "h": "0dd41d0c03e7",
-      "t": "Mencionado no guia do FigCraft"
+      "h": "b8fc38ebd99f",
+      "t": "Mais simples que no Figma"
     },
     "rev:figcraft:compat.table.row[2].c[1]": {
-      "h": "67cbe52b03d0",
-      "t": "O guia diz que a rolagem e as sobreposições não são incluídas na versão exportada. Não testamos esse recurso."
+      "h": "19e53ba9b967",
+      "t": "Os protótipos exportados não incluem rolagem nem sobreposições. Não testamos esse recurso."
     },
     "rev:figcraft:story:back-in-figma.heading": {
       "h": "3332dad4e1bb",
@@ -269,8 +277,8 @@
       "t": "**Altere um botão e as cópias vinculadas a ele serão atualizadas em todo o arquivo.** Mudamos o botão principal de branco para laranja, e os quatro cards de produtos receberam a nova cor."
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
-      "h": "00fcf6a96946",
-      "t": "**Para compartilhar um botão entre arquivos, escolha as bibliotecas de equipe do Figma.** O FigCraft pode compartilhar uma biblioteca por meio de um servidor, mas a edição web Agent-Native bloqueia essa conexão e não permitiu anexar um arquivo de biblioteca local."
+      "h": "661f6548211e",
+      "t": "**Para um botão compartilhado entre arquivos, escolha as bibliotecas de equipe do Figma.** Aqui, as cópias vinculadas são atualizadas dentro de um único design, mas não é possível publicar a alteração em outros arquivos."
     },
     "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
       "h": "e6c6596ce800",
@@ -305,8 +313,8 @@
       "t": "**Ambos oferecem suporte ao MCP, que permite que um assistente de programação com IA leia um design.** O servidor do Figma pode conectar designs a componentes da sua base de código por meio do Code Connect."
     },
     "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "07dbcdc2bd43",
-      "t": "O app de linha de comando do FigCraft executa um servidor MCP local que pode inspecionar camadas e fazer capturas de tela. Ele funciona com o app para desktop ou sem uma janela aberta e é separado do que é instalado por Get na edição web."
+      "h": "3293d4be8042",
+      "t": "O FigCraft precisa de uma configuração MCP separada para inspecionar camadas e fazer capturas de tela."
     },
     "rev:figcraft:story:developer-handoff.b[4].img[0].alt": {
       "h": "d633249deb5b",
@@ -333,8 +341,8 @@
       "t": "**O FigCraft dá conta de conferir a ordem das telas.** Vincule um botão à tela que ele deve abrir e, depois, reproduza o fluxo para encontrar uma etapa que esteja faltando antes de começar o desenvolvimento."
     },
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
-      "h": "50e1248576f2",
-      "t": "É uma opção mais limitada para um protótipo que você vai enviar a outra pessoa. O FigCraft informa que a versão exportada não inclui rolagem nem sobreposições, então continue usando o Figma se um cliente precisar testar esses recursos."
+      "h": "20138b5ee994",
+      "t": "É uma opção pior para um protótipo que você vai enviar a outra pessoa. Continue usando o Figma se um cliente precisar testar a rolagem ou as sobreposições, pois o FigCraft não inclui nenhum dos dois na exportação."
     },
     "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
       "h": "95a2a1fef4e8",
@@ -385,8 +393,8 @@
       "t": "O que posso exportar do FigCraft?"
     },
     "rev:figcraft:qa[3][1]": {
-      "h": "c4cf433c7e55",
-      "t": "**O FigCraft lista PNG, JPG, WebP, SVG e PDF.** Os PDFs mantêm o texto selecionável, e os SVGs podem converter o texto em formas se a pessoa que receber o arquivo não tiver a fonte."
+      "h": "b29a08cdb459",
+      "t": "**Você pode exportar em PNG, JPG, WebP, SVG e PDF.** Os PDFs mantêm o texto selecionável, e os SVGs podem converter o texto em formas caso o destinatário não tenha a fonte."
     },
     "rev:figcraft:qa[3][2]": {
       "h": "c9c49a7d521a",
@@ -417,24 +425,24 @@
       "t": "O que o FigCraft mantém em um arquivo do Figma"
     },
     "rev:figcraft:note:prototypes": {
-      "h": "38f9febf6ed7",
-      "t": "O guia do FigCraft explica como vincular telas e reproduzir um protótipo. A versão exportada não inclui rolagem nem sobreposições."
+      "h": "0995645c0960",
+      "t": "Vincule telas no FigCraft para percorrer um protótipo. A versão exportada não inclui rolagem nem sobreposições."
     },
     "rev:figcraft:note:plugins": {
       "h": "4eb321b6a878",
       "t": "Os plugins do Figma não funcionam no FigCraft, que tem um sistema próprio de plugins, com poucas opções."
     },
     "rev:figcraft:note:libraries": {
-      "h": "c46a0e9ed928",
-      "t": "A edição Agent-Native não consegue se conectar a um servidor de equipe, então não dá para contar com ela para usar uma biblioteca compartilhada."
+      "h": "339cedc2f9b9",
+      "t": "O FigCraft oferece suporte a bibliotecas por meio de um servidor de equipe. A versão instalada por Get bloqueia essa conexão, e não conseguimos anexar um arquivo de biblioteca local."
     },
     "rev:figcraft:note:live-editing": {
-      "h": "b6a7a4b1fc0f",
-      "t": "O FigCraft informa que a edição web não pode hospedar uma sessão."
+      "h": "3c927b554c26",
+      "t": "Não é possível hospedar uma sessão ao vivo aqui nem se conectar a um servidor externo da equipe."
     },
     "rev:figcraft:note:version-history": {
-      "h": "7245e190c35c",
-      "t": "O FigCraft informa que mantém versões nomeadas em seus próprios arquivos."
+      "h": "1375fa44742a",
+      "t": "Você pode nomear versões anteriores e mantê-las no mesmo arquivo do FigCraft."
     },
     "rev:figcraft:note:handoff": {
       "h": "8c44853fdf7d",
@@ -457,8 +465,8 @@
       "t": "O FigCraft pode importar um arquivo local do Figma. Guarde o original para conferir o design ao lado dele."
     },
     "rev:figcraft:note:save-figma": {
-      "h": "0dad648fc72a",
-      "t": "A documentação do FigCraft informa que a exportação para Figma não inclui comentários, notas para desenvolvedores, medidas nem preenchimentos com padrões."
+      "h": "4961cf27bbcc",
+      "t": "A exportação do Figma pelo FigCraft não inclui comentários, notas para desenvolvedores, medidas nem preenchimentos com padrões."
     },
     "rev:figcraft:note:components": {
       "h": "65ec11eab954",
@@ -469,16 +477,16 @@
       "t": "Ambos podem redimensionar e espaçar um design conforme o conteúdo muda."
     },
     "rev:figcraft:note:comments": {
-      "h": "8fc36f155c3d",
-      "t": "A documentação do FigCraft informa que você pode fixar um comentário em um ponto do design, como no Figma."
+      "h": "79c3ca06bbde",
+      "t": "Você pode fixar um comentário em um ponto do design, como no Figma."
     },
     "rev:figcraft:note:shape-tools": {
       "h": "45187050f701",
       "t": "Ambos permitem desenhar retângulos, elipses, linhas e formas personalizadas."
     },
     "orig:figma:plans": {
-      "h": "dcdc412d4f4c",
-      "t": "O plano grátis do Figma inclui rascunhos ilimitados e uma quantidade diária de créditos de IA. Uma licença de design Full no plano Professional custa **$16 por mês com cobrança anual ou $20 mês a mês**. As licenças Developer custam $12 ou $15, e as licenças Collab custam $3 ou $5. As licenças Full custam $55 no Organization e $90 no Enterprise, ambos com cobrança anual. Quem só visualiza e comenta não paga. Verificado em dezembro de 2026."
+      "h": "efd13c80f800",
+      "t": "Você pode **visualizar e comentar de graça**. O plano gratuito do Figma também inclui rascunhos ilimitados e uma cota diária de créditos de IA.\n\nNo plano Professional, uma licença Full custa $16 por mês com cobrança anual ou $20 por mês com cobrança mensal. Uma licença Dev custa $12 por mês com cobrança anual ou $15 por mês com cobrança mensal, e uma licença Collab custa $3 ou $5, nas mesmas condições.\n\nUma licença Full custa $55 por mês no plano Organization ou $90 no Enterprise, ambos com cobrança anual. Verificado em dezembro de 2026."
     },
     "orig:figma:guideLink": {
       "h": "691a7b678b43",
@@ -517,8 +525,8 @@
       "t": "para equipes que querem um servidor de design de código aberto e protótipos"
     },
     "orig:figma:perf.summary": {
-      "h": "0a64fb53a228",
-      "t": "Se você passa o dia alternando entre arquivos grandes, o FigCraft economiza mais tempo na hora de abri-los. Nosso design abriu em cerca de 1.5 segundos no FigCraft e 12.6 no OpenPencil.\n\nO FigCraft também copiou a página mais rápido, mas a diferença foi menor na exportação em PNG. O Figma e o Agent-Native Design não fizeram parte deste teste."
+      "h": "366dd32ef431",
+      "t": "Se você alterna entre arquivos grandes o dia todo, **o FigCraft economiza mais tempo ao abri-los**. Nosso design abriu em cerca de 1.5 segundos no FigCraft e em 12.6 no OpenPencil.\n\nO FigCraft também copiou a página mais rápido, mas a diferença foi menor na exportação PNG. O Figma e o Agent-Native Design não participaram deste teste."
     },
     "orig:figma:perf.scope": {
       "h": "4caf44f3fb55",
@@ -545,8 +553,8 @@
       "t": "Não testado"
     },
     "gr:reviews/figcraft:Agent-Native Design:Performance.s": {
-      "h": "d35216f65392",
-      "t": "Ainda não cronometramos o Agent-Native Design. Estamos verificando se ele consegue realizar as mesmas três tarefas que o FigCraft e o OpenPencil."
+      "h": "aa305bf95450",
+      "t": "Executado localmente, o Agent-Native Design abriu e duplicou nosso design grande, mas a exportação PNG precisa de um componente extra do navegador que não fazia parte da nossa configuração. Precisamos das três tarefas para compará-lo com o FigCraft e o OpenPencil, então não medimos o tempo."
     },
     "gr:reviews/figcraft:Agent-Native Design:Performance.st": {
       "h": "51e3a01219f2",

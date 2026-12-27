@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "3ecb7a746ac7",
-      "t": "VS Code ya es gratis, así que un editor nuevo tiene que ofrecerte otra razón para cambiarte. **Tendrías que dejar atrás una disposición que ya conoces de memoria.**"
+      "h": "edd26617af46",
+      "t": "**¿Puede un editor gratuito sustituir a VS Code sin que tenga que acostumbrarse a otra forma de trabajar?** Tendría que llevarse también sus extensiones, atajos y configuración."
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -521,8 +521,8 @@
       "t": "No se transfieren"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "997bacfcba82",
-      "t": "Zed importa el tipo de letra, el tamaño de las pestañas y las preferencias de formato durante la configuración. Las extensiones y los atajos personalizados no se transfieren."
+      "h": "9bef0fa1485d",
+      "t": "Zed importa la fuente, el tamaño de las pestañas y las opciones de formato durante la configuración. **Las extensiones y los atajos personalizados no se conservan**."
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",

@@ -173,12 +173,12 @@
       "t": "**Bei der Logo-Erstellung gibt es Einschränkungen.** Compositor bietet Rechtecke, Ellipsen und Linien, aber wir konnten kein Zeichenstift-Werkzeug für eigene Formen bestätigen."
     },
     "alt:pixelmator:app:compositor.rev.q[0].text": {
-      "h": "946d81c4af0e",
-      "t": "Besonders gut gefallen mir die native Nutzung auf Apple Silicon, der nicht-destruktive Arbeitsablauf, die Bearbeitung mit Ebenen und die insgesamt Photoshop-ähnliche Bedienung."
+      "h": "624937724c76",
+      "t": "Ein beeindruckendes Beispiel für die Möglichkeiten moderner Open-Source-Entwicklung: Ich bat darum, Filterebenen hinzuzufügen (wie Einstellungsebenen, aber für Weichzeichnen und Schärfen), und schon am nächsten Tag waren sie in der App."
     },
     "alt:pixelmator:app:compositor.rev.q[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
     },
     "alt:pixelmator:app:compositor.rev.q[1].text": {
       "h": "b833b3b6eb19",
@@ -381,8 +381,8 @@
       "t": "10 von 19 bestanden in 1.9.5"
     },
     "alt:pixelmator:compat.table.row[0].c[2]": {
-      "h": "623390447b15",
-      "t": "Compositor 2.1.1 konnte keine der 10 PXD-Dateien lesen. Alle zehn PSD-Dateien, die in 1.9.5 bestanden, waren danach weniger gut bearbeitbar. Wir haben diesen Test in 2.1.1 nicht wiederholt."
+      "h": "84d4c9fd2c48",
+      "t": "Compositor 2.1.1 konnte keine der 10 PXD-Dateien lesen. Alle zehn PSDs, die in 1.9.5 funktionierten, **ließen sich danach schlechter bearbeiten**. Wir haben diesen Test in 2.1.1 nicht wiederholt."
     },
     "alt:pixelmator:compat.table.row[1].c[0]": {
       "h": "864952095595",

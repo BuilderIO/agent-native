@@ -7,7 +7,7 @@ export const immich: AppGuide = {
   path: "/apps/reviews/immich/",
   title: "Immich review: Can it replace Google Photos in 2027?",
   intro:
-    "Immich lets you keep your family’s photos on your own drives. When the whole family uses it, you’re also taking on **the job of keeping everyone’s backups running**.",
+    "When one computer backs up the whole family’s phones, **protecting the albums and names** matters as much as saving the photos.",
   description:
     "The full version of Immich backs up phone photos to a server you run and lets you find them by face or description.",
   edition: "Reviewed December 2026 · Self-hosted Immich",
@@ -17,7 +17,7 @@ export const immich: AppGuide = {
     "The full version puts your originals on a drive you own. You can give each family member a separate library on the same server.",
   verdict: {
     intro:
-      "Immich lets you keep your family’s photos on your own drives. When the whole family uses it, you’re also taking on **the job of keeping everyone’s backups running**.",
+      "When one computer backs up the whole family’s phones, **protecting the albums and names** matters as much as saving the photos.",
     good: [
       "**You can find a photo without remembering the date.** On your own server, name a face or search for a scene.",
       "**Add storage without a subscription.** You still pay for the computer, drives and electricity.",

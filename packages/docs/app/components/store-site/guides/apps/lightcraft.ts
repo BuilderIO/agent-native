@@ -13,7 +13,7 @@ export const lightcraft: AppGuide = {
   description:
     "LightCraft has a familiar Lightroom layout. Large RAW exports crashed in the web edition we tested, so we’ve paused Get for now.",
   intro:
-    "LightCraft is a free editor for sorting and developing a shoot on one computer. Moving from Lightroom puts **color consistency and full-size exports** to the test.",
+    "Moving a shoot out of Lightroom means more than opening RAW files. You still need **matching colors and full-size exports** for the client.",
   edition: "Reviewed December 2026 · Alpha",
   choice: "A free, open-source alternative to Lightroom",
   reason:
@@ -26,7 +26,7 @@ export const lightcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "LightCraft is a free editor for sorting and developing a shoot on one computer. Moving from Lightroom puts **color consistency and full-size exports** to the test.",
+      "Moving a shoot out of Lightroom means more than opening RAW files. You still need **matching colors and full-size exports** for the client.",
     good: [
       "**Compare focus without losing your place.** On the Mac, zooming one shot zooms the other too, and you can rate your pick in the same view.",
       "**The desktop app supports Lightroom presets.** Check the colors afterwards, especially if a preset needs a separate profile.",

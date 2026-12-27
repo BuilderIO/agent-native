@@ -41,8 +41,8 @@
       "t": "**La edición que instala Get desactiva las tareas programadas y las apps de chat; la descarga propia de OpenClaw incluye ambas.** Manus explica cómo editar presentaciones y sitios web en la app, pero en la guía de OpenClaw no aparece un editor comparable."
     },
     "rev:openclaw:takeaway": {
-      "h": "419d3e40a296",
-      "t": "**Elige la versión completa de OpenClaw si quieres gestionar tú las tareas recurrentes.** Prueba una rutina y revisa la factura antes de añadir otras.\n\n**Quédate con Manus si necesitas que el trabajo continúe mientras tu portátil está en reposo** y no tienes otro ordenador encendido. Su guía explica cómo se ejecutan las tareas en la nube."
+      "h": "bc9de631cc84",
+      "t": "**Elige la versión completa de OpenClaw si quieres gestionar tú mismo las tareas recurrentes.** Prueba una rutina y revisa la factura antes de añadir otras.\n\n**Quédate con Manus si necesitas que el trabajo continúe mientras el portátil está en reposo** y no tienes otro ordenador encendido. Manus las ejecuta en la nube."
     },
     "rev:openclaw:feedback": {
       "h": "c82eea3608d0",
@@ -65,8 +65,8 @@
       "t": "**La versión completa puede enviar actualizaciones a apps de chat.** La documentación de OpenClaw explica cómo conectarlo con WhatsApp, iMessage y Discord."
     },
     "rev:openclaw:v.good[1]": {
-      "h": "83442c2e0078",
-      "t": "**Usted elige dónde se ejecuta el modelo.** La guía de OpenClaw incluye modelos que se ejecutan en su propio ordenador y otros alojados por un proveedor."
+      "h": "b89af00ab0f0",
+      "t": "**Tú eliges dónde se ejecuta el modelo.** Los modelos pueden ejecutarse en tu ordenador o en el proveedor que elijas."
     },
     "rev:openclaw:v.good[2]": {
       "h": "45f59c2c2ca2",
@@ -157,8 +157,8 @@
       "t": "Hay que volver a configurarlo"
     },
     "rev:openclaw:compat.table.row[2].c[1]": {
-      "h": "8de8d1964c77",
-      "t": "Vuelva a conectar las cuentas y a configurar las programaciones. La versión de Agent-Native desactiva las programaciones y las apps de chat."
+      "h": "0aa5fa2dbb79",
+      "t": "**Vuelve a conectar las cuentas y a configurar los horarios**; la versión de Agent-Native desactiva los horarios y las apps de chat."
     },
     "rev:openclaw:story:research.heading": {
       "h": "6ff2876045f4",
@@ -169,8 +169,8 @@
       "t": "**Puede recopilar los datos, pero Manus es mejor para presentarlos.** Un ejemplo de la documentación de OpenClaw compara el coste de visitar dos ciudades y luego hace un seguimiento de las tarifas."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
-      "h": "983f0fd1a102",
-      "t": "La guía de Manus muestra cómo editar presentaciones en la app, y no encontramos un editor similar en la guía de OpenClaw."
+      "h": "56a8fd8ab9f3",
+      "t": "Manus incluye editores visuales para diapositivas y sitios web; no encontramos ningún editor visual equivalente en OpenClaw."
     },
     "rev:openclaw:story:research.b[2].img[0].alt": {
       "h": "90cd7585fb80",
@@ -261,8 +261,8 @@
       "t": "Con acceso completo, el asistente puede cambiar archivos y ejecutar comandos sin preguntar. **Elija «Read only» para limitar las herramientas de archivos a la lectura, sin permitir cambios.**"
     },
     "rev:openclaw:story:permissions.b[1].t[0]": {
-      "h": "ca0d99453d40",
-      "t": "**«Ask me» sigue permitiendo algunos cambios.** La guía de OpenClaw dice que puede editar archivos de la carpeta de trabajo y ejecutar comandos que ya hayas autorizado."
+      "h": "015a8f7e7083",
+      "t": "**«Pregúntame» sigue permitiendo algunos cambios.** Puede editar archivos de la carpeta de trabajo y ejecutar comandos que ya hayas permitido."
     },
     "rev:openclaw:story:permissions.b[2].t[0]": {
       "h": "c3438ddd3881",

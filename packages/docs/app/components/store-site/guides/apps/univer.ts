@@ -11,13 +11,13 @@ export const univer: AppGuide = {
     "Univer Sheets embeds a free spreadsheet in your own web app, with formulas, sorting, filtering, comments and color rules. Excel files, charts and live editing are paid features, from $99 a month.",
   edition: "Reviewed December 2026 · Compared with Microsoft Excel",
   intro:
-    "Univer Sheets lets you build a spreadsheet into your app. For a quote form, **the difference between free and paid** may come down to what customers want to download.",
+    "Your customers can adjust quantities in a quote on your website. What will it cost to let them **download the quote as an Excel file**?",
   choice: "A free, open-source spreadsheet for developers",
   reason:
     "**Put a spreadsheet inside your own app** for free, even if you sell it. Budget for a paid plan if customers need Excel files, charts, PivotTables or live editing.",
   verdict: {
     intro:
-      "Univer Sheets lets you build a spreadsheet into your app. For a quote form, **the difference between free and paid** may come down to what customers want to download.",
+      "Your customers can adjust quantities in a quote on your website. What will it cost to let them **download the quote as an Excel file**?",
     good: [
       "**It works inside your own page.** Developers can embed a spreadsheet in a web page and choose where to save the data.",
       "**The core is free, even in a product you sell.** That covers formulas, sorting, filtering, comments and color rules.",
