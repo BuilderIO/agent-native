@@ -53,12 +53,12 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "**This is the likeliest reason to stay with VS Code.** VS Code (OSS) gets its extensions from Open VSX, a separate catalog from Microsoft’s. It lists many popular extensions, including GitLens, Prettier and ESLint.",
+            "**We found 36 of the 50 most installed VS Code extensions in Open VSX.** That’s the catalog VS Code (OSS) uses. It included GitLens, Prettier and ESLint.",
           ],
         },
         {
           text: [
-            "Pylance, Microsoft’s C# and C++ tools, Live Share and Remote SSH weren’t there. If your work depends on one of them, that may settle it.",
+            "Pylance, Microsoft’s C# and C++ tools, Live Share and Remote SSH weren’t there. If you rely on one of those, switching means finding a replacement.",
           ],
         },
         {
@@ -114,7 +114,7 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can copy your VS Code shortcuts, Coder says, but check which ones work.** If you host the editor yourself, your browser keeps some shortcuts, such as the one that closes a tab.",
+            "**You can copy your VS Code shortcuts, according to Coder.** In a self-hosted session, the browser can still intercept a shortcut and close a browser tab when you meant to close a file.",
           ],
         },
         {

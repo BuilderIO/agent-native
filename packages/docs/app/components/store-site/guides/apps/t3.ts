@@ -79,12 +79,12 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, but you have to ask for it.** Conductor gives each task its own copy automatically.",
+            "**Choose New worktree to give a task its own copy.** Conductor does this automatically.",
           ],
         },
         {
           text: [
-            "**T3 Code starts in the copy you already have**, so two agents could end up changing the same files. Choose New worktree below the message box before you send the second one, or make it the default for the project.",
+            "**Current checkout shares the files you’re already editing.** That’s the default, so two agents can change the same files. Switch the setting below the message box before starting the second task, or set New worktree as the project default.",
           ],
         },
         {
@@ -130,7 +130,7 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. In a Git project, choose several models with Shift-click in a new thread’s model picker.** Each one works on the same prompt in its own thread and its own copy of the project, and you compare the results yourself.",
+            "**Each model gets the same prompt and a separate copy of the project.** In a Git project, start a thread and Shift-click several models in the picker. Their answers arrive in separate threads for you to compare.",
           ],
         },
       ],

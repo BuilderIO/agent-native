@@ -106,11 +106,11 @@ export const designcraft: AppGuide = {
     {
       kind: "story",
       id: "missing-text",
-      heading: "How well does DesignCraft handle a long article?",
+      heading: "Does the text wrap as I move a picture?",
       blocks: [
         {
           text: [
-            "**You can move a picture even after the article is laid out.** Watch the columns narrow on one side of the painting and fill the space it leaves behind.",
+            "**The columns reflow as you move the painting.** Lines shorten on the side it moves into and fill the space it leaves behind.",
           ],
         },
         {
@@ -140,7 +140,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Imported .indd files lost text.** DesignCraft’s separate import tool opened all four we tried, and every one dropped text.",
+            "DesignCraft’s separate import tool opened all four .indd files we tried. **Every file lost text.**",
           ],
         },
         {
@@ -183,7 +183,7 @@ export const designcraft: AppGuide = {
     {
       kind: "story",
       id: "styles",
-      heading: "How easy is it to restyle a layout?",
+      heading: "Can I change every heading in a newsletter at once?",
       blocks: [
         {
           text: [

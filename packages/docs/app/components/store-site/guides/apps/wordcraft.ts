@@ -170,11 +170,11 @@ export const wordcraft: AppGuide = {
     {
       kind: "story",
       id: "word-files",
-      heading: "Can I trust the page numbers?",
+      heading: "Will a table stay on the same page as in Word?",
       blocks: [
         {
           text: [
-            "**Look up a table by its title if a colleague points you to a page.** Even when the page count matches, a table can move to the next page.",
+            "**A table can move to the next page even when the page count matches.** If a colleague points you to a page in Word, the table title is a better guide.",
           ],
         },
         {
@@ -192,8 +192,10 @@ export const wordcraft: AppGuide = {
       images: [
         {
           label: "WordCraft",
-          src: "/store-preview/guides/wordcraft/table-wordcraft.webp",
-          alt: "A table of travel dates in WordCraft, with the table tools open above it.",
+          ...clipSlide(wordcraftTable),
+          alt: "Widening the destination column in a rail itinerary in WordCraft",
+          width: wordcraftTable.width,
+          height: wordcraftTable.height,
         },
       ],
       credit: [

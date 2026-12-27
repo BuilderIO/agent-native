@@ -144,7 +144,7 @@ export const notecraft: AppGuide = {
     {
       kind: "images",
       id: "searching-in-notecraft",
-      heading: "Can NoteCraft find my notes again?",
+      heading: "Can I search across pages without losing my place?",
       body: "**Search keeps your matches beside the open page.** You can move between results without starting over. Every page with our search word appeared in the list.\n\nWith extra setup, NoteCraft’s makers say you can also find printed words in Latin letters inside pictures. We haven’t tried that.",
       images: [
         {

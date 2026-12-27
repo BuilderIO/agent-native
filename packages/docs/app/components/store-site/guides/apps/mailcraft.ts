@@ -211,8 +211,8 @@ export const mailcraft: AppGuide = {
     {
       kind: "images",
       id: "daily-triage",
-      heading: "How does everyday triage work compared with Outlook?",
-      body: "**Classic three-pane triage carries over cleanly, with a single-row ribbon when you want more room.** You can pin, flag or color-code messages and combine accounts under All Inboxes.\n\n**Automatic sorting takes more manual setup than Outlook.** Gmail accounts keep Gmail’s Promotions and Social groups, while for other accounts you build rules by right-clicking a sender.",
+      heading: "How much of my Outlook inbox will feel familiar?",
+      body: "MailCraft keeps Outlook’s three-pane layout and offers a single-row ribbon to leave more room for mail. You can pin, flag or color-code messages and combine accounts under All Inboxes.\n\n**Automatic sorting takes more manual setup than Outlook.** Gmail accounts keep Gmail’s Promotions and Social groups, while for other accounts you build rules by right-clicking a sender.",
       images: [
         {
           label: "MailCraft",
@@ -228,7 +228,7 @@ export const mailcraft: AppGuide = {
       kind: "images",
       id: "old-mail",
       heading: "Can I bring old Outlook archives or a browser mailbox across?",
-      body: "**In the desktop app, an Outlook .pst archive imports as a separate local copy.** MailCraft can’t open .ost files or save a new .pst, and we haven’t tested the import, so keep the original archive.\n\n**On a Mac, upgrading from the browser edition leaves your browser mailbox and its mods intact.** Save open drafts and quit the Mac edition, then choose **Bring my mail** to copy up to 32 MB per mailbox.",
+      body: "When we chose the .pst import command in the browser, MailCraft said it couldn’t import the file. **Outlook archives need the desktop app.**\n\nMailCraft says the desktop app imports a .pst as a separate local copy. It can’t open .ost files or save a new .pst, and we haven’t tested the desktop import, so keep the original archive.\n\nOn a Mac, you can copy up to 32 MB per mailbox while leaving your browser mailbox and mods intact. Save open drafts, quit the Mac edition and choose Bring my mail.",
       images: [
         {
           label: "MailCraft",
@@ -243,11 +243,11 @@ export const mailcraft: AppGuide = {
     {
       kind: "story",
       id: "meetings",
-      heading: "Can I run my meetings from it?",
+      heading: "Which accounts can send meeting invitations?",
       blocks: [
         {
           text: [
-            "**It depends on the address you send invitations from.** With a Microsoft 365 work account, the desktop app checks when colleagues are free, invites them, adds a Teams link and tracks replies.",
+            "MailCraft says **a Microsoft 365 work account supports meeting invitations and Teams links.** The desktop app can also check when colleagues are free and track their replies.",
           ],
         },
         {

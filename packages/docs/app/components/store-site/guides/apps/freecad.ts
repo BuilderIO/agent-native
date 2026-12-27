@@ -112,8 +112,8 @@ export const freecad: AppGuide = {
     {
       kind: "images",
       id: "resize-a-part",
-      heading: "How easy is it to revise a part?",
-      body: "**FreeCAD works well for families of parts built from the same sketch.** Link a dimension to a spreadsheet and you can change sizes without redrawing the holes.\n\nChanging which spreadsheet cell controls a part’s thickness can resize the body while keeping recesses and through-holes aligned.\n\nIf the next revision depends on a SOLIDWORKS sketch, keep the original. We couldn’t open the native parts we tried, and we haven’t verified that sketches or assembly mates transfer.",
+      heading: "Can I resize a part without redrawing the holes?",
+      body: "**One sketch can drive a whole family of parts.** Link its dimensions to spreadsheet cells and change the values there.\n\nChanging which spreadsheet cell controls a part’s thickness can resize the body while keeping recesses and through-holes aligned.\n\nIf the next revision depends on a SOLIDWORKS sketch, keep the original. We couldn’t open the native parts we tried, and we haven’t verified that sketches or assembly mates transfer.",
       images: [
         {
           label: "FreeCAD, constrained outline",

@@ -140,9 +140,8 @@ export const calendar: AppGuide = {
     {
       kind: "images",
       id: "week-planning",
-      heading:
-        "How does it handle weekly planning across accounts and teammates?",
-      body: "**It combines multi-account overlays, teammate schedules and slot finding in one keyboard-driven grid.** D, W and M switch between day, week and month, P shows teammate calendars and ⌘K searches events.\n\nFind a new time looks across connected calendars when a meeting has to move. In this made-up week, the overlap panel suggesting 1 PM and 2 PM comes from the optional Conflict Preview mod, which we haven’t tested live.",
+      heading: "How do I find a time that works for everyone?",
+      body: "**You can see your teammates’ calendars alongside all your connected accounts.** Press W for the week and P to see who’s busy. D and M switch to day and month views, and ⌘K searches events.\n\nTo reschedule a meeting, Find a new time looks for openings across your calendars. In this made-up week, the overlap panel suggesting 1 PM and 2 PM comes from the optional Conflict Preview mod, which we haven’t tested live.",
       images: [
         {
           label: "Agent-Native Calendar with the Conflict Preview mod",
@@ -157,12 +156,11 @@ export const calendar: AppGuide = {
     {
       kind: "story",
       id: "bookings",
-      heading:
-        "Can it replace paid booking links without leaving Google Calendar?",
+      heading: "Do I need a paid plan to take bookings?",
       blocks: [
         {
           text: [
-            "**If one basic booking page is enough, Google Calendar already gives every personal account one free.** You pay Google for extras: eligible paid plans check several calendars at once, send guest reminders and take Stripe payments.",
+            "**A personal Google Calendar account includes one free booking page.** Eligible paid plans also check several calendars at once, send guest reminders and take Stripe payments.",
           ],
         },
         {

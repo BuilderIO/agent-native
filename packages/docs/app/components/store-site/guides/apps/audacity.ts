@@ -31,7 +31,12 @@ export const audacity: AppGuide = {
       width: 2200,
       height: 1380,
     },
-    clipSlide(audacityNoiseReduction),
+    {
+      src: "/store-preview/guides/audacity/audacity-noise-reduction.webp",
+      alt: "Audacity’s Noise Reduction controls for learning a noise profile and adjusting the strength of the effect",
+      width: 1440,
+      height: 900,
+    },
   ],
   verdict: {
     intro:
@@ -139,10 +144,10 @@ export const audacity: AppGuide = {
           images: [
             {
               label: "Audacity",
-              src: "/store-preview/guides/audacity/audacity-noise-reduction.webp",
-              alt: "The Noise reduction window in Audacity, with a button to learn the noise and sliders for how much to take out",
-              width: 1440,
-              height: 900,
+              ...clipSlide(audacityNoiseReduction),
+              alt: "Selecting a short sample of background noise and opening Noise Reduction in Audacity",
+              width: audacityNoiseReduction.width,
+              height: audacityNoiseReduction.height,
             },
           ],
         },
@@ -168,7 +173,7 @@ export const audacity: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, with a track for the voice and one for each piece of music.** In the episode pictured under “How does Audacity feel next to Adobe Audition?”, the narrator, theme, background and closing music each have a color.",
+            "Our podcast has four color-coded tracks. The narrator, opening theme, background music and closing music each have their own volume control.",
           ],
         },
         {
@@ -178,7 +183,7 @@ export const audacity: AppGuide = {
         },
         {
           text: [
-            "**There’s no mixer window**, so you set the volume and effects one track at a time. That’s fine for an interview. For a show with twenty tracks, Audition is easier to manage.",
+            "There’s no mixer window, so you set the volume and effects one track at a time. That’s fine for an interview. For a show with twenty tracks, Audition is easier to manage.",
           ],
         },
       ],
@@ -190,7 +195,7 @@ export const audacity: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. Select the word, then choose Generate > Tone.** The tone fills exactly the part you selected, so the rest of the sentence stays where it was.",
+            "Select the word and choose Generate > Tone. **The bleep replaces the word without shifting the rest of the sentence.**",
           ],
         },
         {
@@ -223,7 +228,7 @@ export const audacity: AppGuide = {
     {
       kind: "story",
       id: "beep",
-      heading: "Can you take a beep out without cutting the words around it?",
+      heading: "Can you remove a beep that overlaps speech?",
       blocks: [
         {
           text: [

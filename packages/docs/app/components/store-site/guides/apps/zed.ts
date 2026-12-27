@@ -64,7 +64,9 @@ export const zed: AppGuide = {
           ],
         },
         {
-          text: ["**Which agent you can use depends on your provider’s plan.**"],
+          text: [
+            "**Which agent you can use depends on your provider’s plan.**",
+          ],
         },
         {
           images: [
@@ -86,13 +88,11 @@ export const zed: AppGuide = {
         },
         {
           text: [
-            "Don’t cancel anything yet. **An agent may not behave in Zed the way it does in its own app.** One person used Codex in Zed but preferred Claude in its own app.",
+            "**An agent may behave differently inside Zed.** One person used Codex in Zed but preferred Claude in its own app.",
           ],
         },
         {
-          text: [
-            "We haven’t connected these agents ourselves, so try your usual work first.",
-          ],
+          text: ["We haven’t connected these agents ourselves."],
         },
       ],
       credit: [
@@ -122,7 +122,7 @@ export const zed: AppGuide = {
     {
       kind: "story",
       id: "changes",
-      heading: "Is Zed good for reviewing changes?",
+      heading: "How easy is it to review changes across several files?",
       blocks: [
         {
           text: [
@@ -154,7 +154,7 @@ export const zed: AppGuide = {
         },
         {
           text: [
-            "**If that’s most of your day, try a large change in both before you switch.**",
+            "**Zed keeps the whole review together.** VS Code lets you focus on one file at a time.",
           ],
         },
       ],
@@ -193,7 +193,7 @@ export const zed: AppGuide = {
     {
       kind: "story",
       id: "conflicts",
-      heading: "Is Zed enough for merge conflicts?",
+      heading: "Can I combine two versions of a conflicting line?",
       blocks: [
         {
           text: [
@@ -352,7 +352,8 @@ export const zed: AppGuide = {
       "Zed lets you edit files right in the search results. VS Code can show several changed files together for editing, but its search results don’t work that way.",
     "web-requests":
       "VS Code has the free httpYac extension. Zed’s Kulala HTTP extension needs a separate tool.",
-    collab: "Zed has live collaboration built in. In VS Code, collaborators use Microsoft’s free Live Share extension.",
+    collab:
+      "Zed has live collaboration built in. In VS Code, collaborators use Microsoft’s free Live Share extension.",
     containers:
       "VS Code can open a project in a container. Zed’s support is still in development.\n\nYou have to restart the container yourself after changing its settings.",
     tests:
