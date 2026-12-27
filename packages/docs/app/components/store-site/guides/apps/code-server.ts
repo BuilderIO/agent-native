@@ -12,7 +12,7 @@ export const codeServer: AppGuide = {
     "VS Code (OSS) opens your existing projects inside Agent-Native, but its extension catalog is missing some of Microsoft’s most popular tools.",
   edition:
     "December 2026 · VS Code (OSS) in Agent-Native · code-server 4.150.0",
-  choice: "An open-source VS Code you can customize down to the layout",
+  choice: "A free, open-source build of Visual Studio Code",
   reason:
     "VS Code (OSS) is the open-source editor behind VS Code, for people who want the same editor without Microsoft’s own build. Your projects and Git repositories carry over, but extensions come from Open VSX, which lacks some of Microsoft’s most popular tools. Run it inside Agent-Native, or host code-server yourself and use it in a browser.",
   verdict: {

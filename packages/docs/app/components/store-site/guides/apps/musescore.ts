@@ -1,4 +1,3 @@
-import { sibeliusPerformance } from "../sibelius-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -40,14 +39,15 @@ export const musescore: AppGuide = {
       "**Sketching can feel rigid.** One musician found it hard to jot down an idea while keeping the right number of beats in every bar.",
     ],
   },
+  hideOriginalGallery: true,
   headline: "What is MuseScore Studio like if you know Sibelius?",
-  body: "**The keyboard shortcuts take some relearning.** Press 4 for a quarter note, as you do in Sibelius, and MuseScore Studio gives you an eighth.\n\nThe quarter note is on 5. You can reassign the keys if that drives you mad.",
+  body: "**The keyboard shortcuts take some relearning.** Press 4 for a quarter note, as you do in Sibelius, and MuseScore Studio gives you an eighth. The quarter note is on 5. You can reassign the keys if that drives you mad.",
   result:
-    "**Each player gets a part in a tab of its own**, linked to the full score. Check it there before you print.\n\nA good page turn in the full score tells you little about the turns in the cello part.",
+    "**Each player gets a part in a tab of its own**, linked to the full score. Check the page turns there before you print, because a good turn in the full score tells you little about the cello part.",
   snag: "**Zoom in on expression marks before you print an imported score.** Words and dynamics can land on top of each other, and that’s easy to miss when the whole page is in view.",
   comparison: "Features",
   tradeoff:
-    "**You can write for a full orchestra and export the players’ parts for free.** The free Sibelius stops at eight staves.\n\nThe advantage of Sibelius Ultimate comes at print time. It can place page breaks at rests.\n\nIn MuseScore Studio the Check page turns mod shows you where to look, and you move the breaks yourself.",
+    "**You can write for a full orchestra and export the players’ parts for free.** The free Sibelius stops at eight staves.\n\n**Sibelius Ultimate saves you work at print time.** It can place page breaks at rests, while in MuseScore Studio you move them yourself.",
   compatibility: {
     heading: "Can I bring my Sibelius scores with me?",
     table: {
@@ -114,7 +114,8 @@ export const musescore: AppGuide = {
     },
   ],
   original: "sibelius",
-  performance: sibeliusPerformance.summary,
+  performance:
+    "**MuseScore Studio keeps up with you as you edit.** It opened a 240-measure score in about a second, and changed the key of the whole piece in about a third of a second.\n\nThe chart shows it beside LilyPond, a free program where you type the music as text. LilyPond works out every page again after a change, so the new key took more than ten seconds to appear.\n\nShorter pieces may be quicker, but we didn’t time one. We didn’t time Sibelius.",
   stories: [
     {
       kind: "images",
@@ -151,7 +152,7 @@ export const musescore: AppGuide = {
       kind: "images",
       id: "parallel-octaves",
       heading: "Can MuseScore Studio check for parallel fifths and octaves?",
-      body: "**Yes, with the Find parallels mod.** Choose two parts that play one note at a time.\n\nThe mod steps through matching intervals and highlights the notes without marking up the score. Listen to the passage before you change it.\n\nA parallel octave can be a deliberate choice.",
+      body: "**Yes, with the Find parallels mod.** Choose two parts that play one note at a time.\n\nThe mod steps through matching intervals and highlights the notes without marking up the score. Listen to the passage before you change it, because a parallel octave can be a deliberate choice.",
       images: [
         {
           label: "MuseScore Studio, the list",

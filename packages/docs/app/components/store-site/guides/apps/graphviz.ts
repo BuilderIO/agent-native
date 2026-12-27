@@ -44,16 +44,16 @@ export const graphviz: AppGuide = {
     alt: "A list of airline routes on the left and the same routes drawn as a circle of cities on the right in Graphviz Online",
   },
   slides: [
+    {
+      src: "/store-preview/guides/graphviz-review/flowchart-graphviz.webp",
+      alt: "A late flight plan in Graphviz Online, with groups for operations, crew and passengers",
+    },
     clipSlide(graphvizLayout),
     clipSlide(graphvizEdit),
     clipSlide(graphvizNetwork),
     {
       src: "/store-preview/guides/graphviz-review/spread-graphviz.webp",
       alt: "The same cities in Graphviz Online, spaced out so that no two circles touch",
-    },
-    {
-      src: "/store-preview/guides/graphviz-review/flowchart-graphviz.webp",
-      alt: "A late flight plan in Graphviz Online, with groups for operations, crew and passengers",
     },
     clipSlide(graphvizFormat),
     clipSlide(graphvizCircle),

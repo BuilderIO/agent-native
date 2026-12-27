@@ -10,7 +10,7 @@ export const helio: AppGuide = {
   description:
     "Helio is a free app for writing melodies and chords on one shared note grid. Recording voices or guitar and mixing happen in another app.",
   edition: "Tested December 2026 · Helio 3.18 for Mac",
-  choice: "A free, quiet app for writing melodies and chords",
+  choice: "A free MIDI sequencer for writing melodies and chords",
   reason:
     "Helio puts the melody and bass on the same grid, with the notes of your scale lit up. Vocals and guitar recordings happen elsewhere.",
   window: {
@@ -39,6 +39,7 @@ export const helio: AppGuide = {
       "**Check your instruments before you commit.** One musician reported that the VST version of the Vital synth crashed Helio.",
     ],
   },
+  hideOriginalGallery: true,
   headline: "How different is Helio from Ableton Live?",
   body: "**Expect a different way of working.** Every part shares one large note grid, each in its own color, so you can see how a melody moves against the bass.\n\nUse another app to record audio, mix tracks or launch clips on stage.",
   result:

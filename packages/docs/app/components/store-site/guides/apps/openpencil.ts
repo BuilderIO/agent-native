@@ -35,8 +35,7 @@ export const openpencil: AppGuide = {
     ],
   },
   edition: "Reviewed December 2026",
-  choice:
-    "A free, open-source Figma alternative for reviewing and editing Figma files",
+  choice: "A free, open-source Figma alternative for editing .fig files",
   reason:
     "OpenPencil is handy for editing a copy of a Figma file. Keep Figma for clickable prototypes and shared team libraries.",
   slides: [
@@ -96,7 +95,7 @@ export const openpencil: AppGuide = {
           app: "Local Figma files (.fig, Mac app)",
           cells: [
             { status: "partial", text: "19 of 20 matched in Figma" },
-            "Figma opened all 20 copies from OpenPencil on the Mac, and 19 matched apart from our edit. All 11 designs we could judge on opening looked different in OpenPencil, and another design timed out in the Linux app.",
+            "Figma opened all 20 copies from the Mac app, and **19 matched apart from our edit**. All 11 designs we could judge on opening looked different in OpenPencil, and another design timed out in the Linux app.",
           ],
         },
         {

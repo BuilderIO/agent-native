@@ -16,8 +16,7 @@ export const brave: AppGuide = {
   performance: browserPerformance.summary,
   edition:
     "December 2026 · Brave 1.101.67 for Mac · Based on documentation, plus our speed test of 1.101.68",
-  choice:
-    "A free, open-source browser that works like Chrome, with ad blocking",
+  choice: "A free Google Chrome alternative with built-in ad blocking",
   reason:
     "Brave says it blocks third-party ads from the start, and it takes Chrome extensions.",
   slides: [clipSlide(braveScroll)],

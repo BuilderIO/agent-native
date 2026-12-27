@@ -12,8 +12,7 @@ export const kdenlive: AppGuide = {
     "Kdenlive is a free video editor with color wheels, scopes and captions. See what happens to a Premiere timeline when you open it there.",
   edition:
     "December 2026 · Kdenlive 26.12 · Seen on a Mac, also for Windows and Linux",
-  choice:
-    "A free, open-source Premiere Pro alternative for videos you finish yourself",
+  choice: "A free, open-source Adobe Premiere Pro alternative",
   reason:
     "Kdenlive gives you color wheels, scopes and captions without a subscription, on Mac, Windows and Linux. Some editors report crashes, so keep a second copy of your project.",
   window: {

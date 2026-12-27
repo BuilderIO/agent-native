@@ -31,6 +31,7 @@ export const opendaw: AppGuide = {
       "**Big songs can be slow.** Changing or exporting a very dense song on the website took long enough to interrupt your work.",
     ],
   },
+  hideOriginalGallery: true,
   headline: "How does openDAW work next to Ableton Live?",
   body: "**If you launch clips in Ableton Live, openDAW will feel familiar.** As in Session View, you start groups of clips together, so you can try two bass lines against the same drums before you choose one for the chorus.",
   result:

@@ -61,6 +61,7 @@ export const concat: AppGuide = {
       credit: [works.fjords, works.macleod],
     },
   ],
+  hideOriginalGallery: true,
   headline: "What’s it like to cut a short in Concat?",
   body: "**If you edit in CapCut on a computer, the layout will feel familiar.** The media, text and captions tabs, the preview and the timeline share one window, with a color each for captions, sound and video.\n\nSelect a sound and its volume and fades appear beside the picture. Hide that panel when you want to judge how easy a caption is to read.",
   result:
@@ -68,7 +69,7 @@ export const concat: AppGuide = {
   snag: "**Watch which block is selected before pressing Delete.** It’s easy to delete a title when you meant to remove a transition. Undo brings it back, if you notice before you export.",
   comparison: "Features",
   tradeoff:
-    "**A label won’t follow someone by itself.** CapCut can do that automatically, but in Concat you keyframe the position yourself or the label stays put while the subject moves away.\n\nThe Tracking setting under Text only changes the space between letters.",
+    "**A label won’t follow someone by itself.** CapCut can do that automatically, but in Concat you keyframe the position yourself or the label stays put while the subject moves away. Don’t be misled by the Tracking setting under Text, which only changes the space between letters.",
   stories: [
     {
       kind: "images",
@@ -131,7 +132,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "background-removal",
       heading: "Can you place a picture over your video in Concat?",
-      body: "**Yes, for a simple inset.** A mask can cut a photo to a circle and set it over the shot.\n\nOurs was still in place after we reopened the project. We haven’t tried it with a second video, such as a webcam recording.\n\n**Don’t count on Concat to replace an uneven background.** It cleared most of a blue sky, but streaks remained around the launch towers.\n\nWe didn’t test an actual green screen or its automatic cutout for people.",
+      body: "**Yes, for a simple inset.** A mask can cut a photo to a circle and set it over the shot. Ours was still in place after we reopened the project. We haven’t tried it with a second video, such as a webcam recording.\n\n**Don’t count on Concat to replace an uneven background.** It cleared most of a blue sky, but streaks remained around the launch towers. We didn’t test an actual green screen or its automatic cutout for people.",
       images: [
         {
           label: "Concat, circular mask",

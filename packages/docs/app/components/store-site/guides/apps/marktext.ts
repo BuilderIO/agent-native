@@ -29,7 +29,7 @@ export const marktext: AppGuide = {
     "Timed on Linux against Zettlr, three rounds each. Typora wasn't in this test.",
   performance:
     "**MarkText exported the book as HTML in under half a second and as PDF in about 1.8 seconds, but cutting the whole book and saving took about 3.6 seconds.** Zettlr took about 4.6 seconds for HTML and 5.7 for PDF, and cut and saved in about 0.3 seconds. We timed both on Linux; Typora wasn't in this test.",
-  choice: "A free, open-source editor built on Typora’s idea",
+  choice: "A free, open-source Typora alternative for Markdown editing",
   reason:
     "You write on one clean page and the Markdown symbols disappear as you type. **It’s free, open source and being updated again.**",
   window: {
@@ -47,6 +47,7 @@ export const marktext: AppGuide = {
     },
   ],
   originalLead: "/store-preview/guides/typora/official-typora.webp",
+  hideOriginalGallery: true,
   headline: "Is MarkText really like Typora?",
   body: "It’s built on the same idea. **You type on one page, and the Markdown turns into finished text where it stands.**\n\nBoth apps can dim everything but the part you’re writing. One person who had paid for Typora called MarkText “maybe 85% there” in 2022.",
   result:
