@@ -85,8 +85,8 @@
       "t": "Un film sur la Norvège arctique ouvert dans EffectCraft, avec les réglages d'un effet de lueur à gauche, le titre au-dessus d'une rivière enneigée et les calques en bas"
     },
     "rev:effectcraft:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "After Effects est la référence pour son propre format ; nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans la catégorie Global."
+      "h": "9312a55f2b27",
+      "t": "After Effects sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:effectcraft:method[1][0]": {
       "h": "cb37f0c55a31",

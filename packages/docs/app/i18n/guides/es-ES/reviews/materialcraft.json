@@ -141,8 +141,8 @@
       "t": "No puntuamos cómo se veían los otros siete dentro de MaterialCraft porque no habíamos configurado las dos aplicaciones con el mismo tamaño de imagen ni la misma iluminación 3D. Fue un error nuestro y decidimos omitir esa comparación después de ver las respuestas de los lectores."
     },
     "rev:materialcraft:method[14][0]": {
-      "h": "5cfa4bba03c8",
-      "t": "SBS es el formato propio de Designer, así que asignamos un 100 a su compatibilidad. No probamos la compatibilidad por separado."
+      "h": "d77ce0934037",
+      "t": "SBS es el formato propio de Designer, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:materialcraft:method[15][0]": {
       "h": "71ca5762e775",

@@ -101,8 +101,8 @@
       "t": "Não verificamos o layout, a reprodução nem o envio de edições de volta para o Sibelius."
     },
     "rev:musescore:method[3][0]": {
-      "h": "86d10a2b192c",
-      "t": "O Sibelius é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "53a9224f4e8f",
+      "t": "O Sibelius é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:musescore:cred[0].text": {
       "h": "bdb8d51d21c7",

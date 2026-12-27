@@ -318,7 +318,7 @@ export const filmcraft: AppGuide = {
       "In Premiere Pro 27.0.1 we tried captions, SRT files, color controls, keyframes, a mask on one frame and timeline import. We checked its other controls in menus and documentation.",
     ],
     [
-      "Premiere Pro is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Premiere Pro is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
   ],
   questions: [

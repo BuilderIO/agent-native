@@ -4310,9 +4310,8 @@ const messages = {
     notYetGraded: "尚未評分",
     noLongerAvailable: "不再提供",
     doesNotApply: "不適用",
-    reference: "基準應用程式",
-    referenceNote:
-      "原版應用程式是相容性的評比基準，因此計算整體評分時，相容性以滿分計。我們沒有另外測試它的相容性，所以這一項不列入已測試的百分比。",
+    native: "原生格式",
+    nativeNote: "這是 {{app}} 自己的格式，因此無需評分。",
     borderline: "臨界",
     borderlineNote:
       "{{column}}（{{app}}）：這項評分處於臨界。略去一輪後，分數介於 {{low}} 至 {{high}} 之間。",

@@ -137,8 +137,8 @@
       "t": "Die Bewertung der Funktionen von WordCraft sank von B auf C, weil der PDF-Export und der Vergleich zweier Entwürfe nun als teilweise verfügbar gelten. In der Mac-App funktionierte der PDF-Export bei einem kurzen Dokument, aber die Webversion lieferte uns keine Datei. Zum Vergleichen zweier Entwürfe braucht man die Desktop-App von WordCraft."
     },
     "rev:wordcraft:method[1][0]": {
-      "h": "c7ab263b670f",
-      "t": "Word ist der Maßstab für sein eigenes Format und wurde daher nicht separat getestet. Bei Gesamt zählt es als volle Punktzahl."
+      "h": "240adf17ba04",
+      "t": "Word ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:wordcraft:method[2][0]": {
       "h": "3a4b3f76cbc0",

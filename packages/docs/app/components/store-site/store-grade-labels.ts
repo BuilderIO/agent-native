@@ -39,7 +39,7 @@ export function gradeTextCopy(t: Translator): GradeTextCopy {
     notYetGraded: t("grades.notYetGraded"),
     discontinued: t("grades.noLongerAvailable"),
     doesNotApply: t("grades.doesNotApply"),
-    reference: t("grades.reference"),
+    native: t("grades.native"),
     borderline: t("grades.borderline"),
     roundOmitted: t("grades.roundOmitted"),
     rangeJoiner: t("grades.rangeTo"),

@@ -4583,9 +4583,9 @@ const esES = {
     notYetGraded: "Aún sin nota",
     noLongerAvailable: "Ya no está disponible",
     doesNotApply: "No se aplica",
-    reference: "App de referencia",
-    referenceNote:
-      "La aplicación original es la referencia de compatibilidad y recibe todos los puntos de esta categoría en la nota general. Como no evaluamos su compatibilidad por separado, esta categoría no cuenta para el porcentaje evaluado.",
+    native: "Formato nativo",
+    nativeNote:
+      "Es el formato propio de {{app}}, así que no hay nada que evaluar.",
     borderline: "en el límite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está en el límite. La puntuación va de {{low}} a {{high}} con una ronda omitida.",

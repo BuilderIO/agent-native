@@ -121,8 +121,8 @@
       "t": "Dans un autre ensemble de documents enregistrés, certains commentaires masqués ont perdu leur lien avec la page."
     },
     "rev:onlyoffice:method[5][0]": {
-      "h": "c7ab263b670f",
-      "t": "Word est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "240adf17ba04",
+      "t": "Word sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:onlyoffice:method[6][0]": {
       "h": "a17698e92bf3",

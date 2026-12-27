@@ -93,8 +93,8 @@
       "t": "Um filme de viagem aberto no Shotcut, com um filtro de contraste à esquerda, um fiorde nevado com o título Arctic Norway na prévia e títulos, filmagens e música na linha do tempo"
     },
     "rev:shotcut:method[0][0]": {
-      "h": "f362275f2191",
-      "t": "O Premiere Pro é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "64da1e50a5d2",
+      "t": "O Premiere Pro é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:shotcut:method[1][0]": {
       "h": "4ca5efd418ee",

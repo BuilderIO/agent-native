@@ -145,8 +145,8 @@
       "t": "Die meisten zeigen ein einzelnes Bauteil, und acht enthalten weniger als 20 Formen. Sie zeigen nicht, wie eine App mit einem vollständigen Satz Baupläne umgeht."
     },
     "rev:cadcraft:method[10][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD ist der Maßstab für das eigene Format, daher haben wir es nicht separat getestet. Bei „Gesamt“ erhält es die volle Punktzahl."
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:cadcraft:method[11][0]": {
       "h": "b05f22977fb7",

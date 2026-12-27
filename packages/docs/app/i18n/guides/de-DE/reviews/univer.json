@@ -93,8 +93,8 @@
       "t": "XLOOKUP und FILTER funktionierten, und das Ändern einer Menge aktualisierte die Summe. Das Angebot zeigt eine Anzahlung von 30% und das Verkaufsbeispiel zeigt insgesamt 22,574 und 9,698 im Süden."
     },
     "rev:univer:method[2][0]": {
-      "h": "aa002ef2757e",
-      "t": "Excel ist der Maßstab für sein eigenes Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "00cc0b0646ca",
+      "t": "Excel ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:univer:method[3][0]": {
       "h": "9e68834c0bef",

@@ -85,8 +85,8 @@
       "t": "**Lassen Sie ein Terminal geöffnet, während Sie mit einem Agent arbeiten.** Für diese Einrichtung benötigen Sie Node.js. Mit Agent-Native können Sie lokal ohne Agent-Bereich bearbeiten."
     },
     "rev:openslide:method[0][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPoint ist der Maßstab für das eigene Dateiformat. Deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:openslide:method[1][0]": {
       "h": "89b8ea548bc2",

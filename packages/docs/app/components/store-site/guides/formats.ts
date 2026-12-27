@@ -1,9 +1,9 @@
 // i18n-raw-literal-disable-file: English comparison guides only.
 type Files = {
   format: string;
-  /** The original saves people’s work in this format, so it counts as 100 there. */
+  /** The original saves people’s work in this format, so it’s native there. */
   own: boolean;
-  /** Why the original counts as 100, where the usual sentence doesn’t fit. */
+  /** Why it’s native, where the usual sentence doesn’t fit. */
   reason?: string;
   /** What we open in the other apps when they can’t read the original’s files. */
   tested?: string;
@@ -12,7 +12,7 @@ export const comparedFiles: Partial<Record<string, Files>> = {
   acrobat: {
     format: "PDF",
     own: true,
-    reason: "Adobe created PDF, so we count Acrobat’s Compatibility as 100.",
+    reason: "Adobe created PDF, so there’s nothing to grade.",
   },
   "ableton-live": { format: ".als", own: true },
   "after-effects": { format: "AEP", own: true },
@@ -99,16 +99,16 @@ const work: Partial<Record<string, string>> = {
   warp: "Terminal settings",
 };
 
-/** Only the original row gets this credit, never a ranked alternative. */
-export function standardFor(slug: string, name: string) {
+/** Only the original row can be Native, never a ranked alternative. */
+export function nativeFor(slug: string, name: string) {
   const files = comparedFiles[slug];
-  if (!files?.own) {
-    const subject = work[slug];
-    if (!subject) return;
-    return `${subject} are ${possessive(name)} own, so we count its Compatibility as 100. We didn’t test compatibility separately.`;
-  }
-  const reason =
-    files.reason ??
-    `${files.format} is ${possessive(name)} own format, so we count its Compatibility as 100.`;
-  return reason + " We didn’t test compatibility separately.";
+  if (files?.own)
+    return (
+      files.reason ??
+      `${files.format} is ${possessive(name)} own format, so there’s nothing to grade.`
+    );
+  const subject = work[slug];
+  return subject
+    ? `${subject} are ${possessive(name)} own, so there’s nothing to grade.`
+    : undefined;
 }

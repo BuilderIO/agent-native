@@ -4526,9 +4526,8 @@ const jaJP = {
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",
     doesNotApply: "該当なし",
-    reference: "基準となるアプリ",
-    referenceNote:
-      "元のアプリを互換性の基準とし、総合評価では互換性を満点として扱います。互換性を個別にテストしていないため、テスト済みの割合には含めません。",
+    native: "ネイティブ形式",
+    nativeNote: "{{app}}独自の形式のため、評価する対象はありません。",
     borderline: "ボーダーライン",
     borderlineNote:
       "{{column}}（{{app}}）：このグレードはボーダーラインです。1ラウンドを除くとスコアは {{low}} 〜 {{high}} です。",

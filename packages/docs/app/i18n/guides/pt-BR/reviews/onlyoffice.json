@@ -121,8 +121,8 @@
       "t": "Em um conjunto separado de documentos salvos, alguns comentários ocultos perderam seus links com a página."
     },
     "rev:onlyoffice:method[5][0]": {
-      "h": "c7ab263b670f",
-      "t": "O Word é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "240adf17ba04",
+      "t": "O Word é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:onlyoffice:method[6][0]": {
       "h": "a17698e92bf3",

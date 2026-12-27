@@ -125,7 +125,7 @@ export const shotcut: AppGuide = {
     "Most of Shotcut’s user feedback comes from Linux app store reviews and Hacker News.",
   method: [
     [
-      "Premiere Pro is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Premiere Pro is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. We haven’t edited a whole film in it by hand. We tried three public Premiere projects and one file in each of the other four formats in Shotcut 26.11.15 on Linux, and the Final Cut Pro 7 XML again on Windows. Open File turns that one away, because ",

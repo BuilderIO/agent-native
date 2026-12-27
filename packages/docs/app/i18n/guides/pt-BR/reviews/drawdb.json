@@ -129,8 +129,8 @@
       "t": "Não conseguimos verificar se dbdiagram.io pode ser executado no seu próprio servidor, então não demos ponto por isso. A nota de Recursos continua C de qualquer forma."
     },
     "rev:drawdb:method[4][0]": {
-      "h": "d2b94b2babcd",
-      "t": "O dbdiagram.io é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "26db9a1188f3",
+      "t": "O dbdiagram.io é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:drawdb:method[5][0]": {
       "h": "a6fef926528c",

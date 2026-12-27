@@ -125,7 +125,7 @@ export const cadcraft: AppGuide = {
       "Most show a single part, and eight have fewer than 20 shapes. They don’t show how an app handles a full set of construction sheets.",
     ],
     [
-      "AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "AutoCAD is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "Each feature counts equally, with half credit for partial support. Last updated December 2026.",

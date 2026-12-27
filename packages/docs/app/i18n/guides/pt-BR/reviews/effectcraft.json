@@ -85,8 +85,8 @@
       "t": "Um filme sobre o Ártico norueguês aberto no EffectCraft, com as configurações de um efeito de brilho à esquerda, o título sobre um rio nevado e as camadas na parte inferior"
     },
     "rev:effectcraft:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "O After Effects é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "9312a55f2b27",
+      "t": "O After Effects é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:effectcraft:method[1][0]": {
       "h": "cb37f0c55a31",

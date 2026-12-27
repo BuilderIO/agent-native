@@ -211,7 +211,7 @@ export const freecad: AppGuide = {
     ],
     ["Last updated December 2026."],
     [
-      "SOLIDWORKS is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "SOLIDWORKS is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
   ],
   credits: [{ text: "SOLIDWORKS picture: needs the Premium plan." }],

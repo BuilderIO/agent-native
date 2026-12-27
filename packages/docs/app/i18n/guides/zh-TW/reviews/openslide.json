@@ -85,8 +85,8 @@
       "t": "**與代理合作時，請保持終端機開啟。** 這種設定需要 Node.js。Agent-Native 可讓您在本機編輯，無須使用代理面板。"
     },
     "rev:openslide:method[0][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPoint 是自家格式的參考標準，因此我們沒有另外測試。整體評分中，PowerPoint 取得滿分。"
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:openslide:method[1][0]": {
       "h": "89b8ea548bc2",

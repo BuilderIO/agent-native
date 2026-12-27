@@ -117,8 +117,8 @@
       "t": "Los informes sobre el tamaño describen un archivo de 74 MB que se rechazó porque una hoja superaba los 512 MB al descomprimirse, un archivo de 100 MB que se abrió y una hoja con 8.4 millones de celdas rellenadas que también se abrió. El informe de la imagen de la tabla dinámica, el del campo de fecha y el de las filas filtradas se refieren a GridCraft 0.20.0. La imagen muestra el editor web. Comprobamos los totales en la app para Mac."
     },
     "rev:gridcraft:method[3][0]": {
-      "h": "aa002ef2757e",
-      "t": "Excel es la referencia para su propio formato, así que no lo probamos por separado. En General cuenta como nota máxima."
+      "h": "00cc0b0646ca",
+      "t": "Excel es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:gridcraft:method[4][0]": {
       "h": "9e68834c0bef",

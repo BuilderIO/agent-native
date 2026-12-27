@@ -85,8 +85,8 @@
       "t": "**Deja un terminal abierto mientras trabajas con un agente.** Necesitarás Node.js para esa configuración. Agent-Native te permite editar en local sin el panel del agente."
     },
     "rev:openslide:method[0][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPoint es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la nota máxima."
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:openslide:method[1][0]": {
       "h": "89b8ea548bc2",

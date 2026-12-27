@@ -101,8 +101,8 @@
       "t": "प्रस्तुतकर्ता window, handout printing, PDF विकल्पों और font replacement पर हमारे नोट्स Mac app से संबंधित हैं। हमने DeckCraft 0.20.0 में web पर हर paste क्रिया को एक बार आज़माया, Mac पर headless Chromium में किसी web page से clipboard भरकर। हमने Mac app में paste का परीक्षण नहीं किया। केवल अंग्रेज़ी वाले menus DeckCraft 0.20 से संबंधित हैं।"
     },
     "rev:deckcraft:method[1][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPoint अपने फ़ॉर्मैट का मानक है, इसलिए हमने उसका अलग से परीक्षण नहीं किया। Overall में इसे पूरे अंक मिलते हैं।"
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint अपने फ़ॉर्मैट का मानक है, इसलिए उसकी संगतता में “मूल फ़ॉर्मैट” लिखा है। समग्र ग्रेड में इसे नहीं गिना जाता।"
     },
     "rev:deckcraft:method[2][0]": {
       "h": "89b8ea548bc2",

@@ -97,8 +97,8 @@
       "t": "Wir haben die Schnittansicht in SolidCraft 0.62.0 gespeichert. Das Bild zum Mesh-Export zeigt die Optionen in 0.69.1. Beide Bilder stammen aus der Web-App."
     },
     "rev:solidcraft:method[3][0]": {
-      "h": "992d40bf72fb",
-      "t": "SOLIDWORKS erhält in der Gesamtbewertung die volle Punktzahl für das eigene Format. Wir haben dies nicht separat getestet."
+      "h": "9576d3bcdc23",
+      "t": "SLDPRT ist das eigene Format von SOLIDWORKS, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:solidcraft:method[4][0]": {
       "h": "43fcab7af548",

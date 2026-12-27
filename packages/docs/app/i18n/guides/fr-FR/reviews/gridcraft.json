@@ -117,8 +117,8 @@
       "t": "Les rapports sur la taille décrivent un fichier de 74 MB refusé parce qu’une feuille dépassait 512 MB une fois décompressée, un fichier de 100 MB qui s’est ouvert et une feuille avec 8.4 millions de cellules remplies qui s’est ouverte. L’image du tableau croisé dynamique, le rapport sur le champ de date et celui sur les lignes filtrées concernent GridCraft 0.20.0. L’image montre l’éditeur web. Nous avons vérifié les totaux dans l’application Mac."
     },
     "rev:gridcraft:method[3][0]": {
-      "h": "aa002ef2757e",
-      "t": "Excel est la référence pour son propre format ; nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "00cc0b0646ca",
+      "t": "Excel sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:gridcraft:method[4][0]": {
       "h": "9e68834c0bef",

@@ -10,7 +10,7 @@ import {
   startScreens,
 } from "../components/store-site/guides/capcut-performance";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
-import { standardFor } from "../components/store-site/guides/formats";
+import { nativeFor } from "../components/store-site/guides/formats";
 import { mailcraftTrial } from "../components/store-site/guides/outlook-performance";
 import { seatingChartTrial } from "../components/store-site/guides/seating-chart-trial";
 import type { AppGuide } from "../components/store-site/guides/types";
@@ -606,7 +606,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
     compatibility: fileGrade(guide.slug, guide.name),
-    standard: standardFor(guide.slug, guide.name),
+    native: nativeFor(guide.slug, guide.name),
     discontinued: originalGuide(guide.slug)?.discontinued,
   };
   if (review) return { rows, fieldwork, grid, original, originalScores };

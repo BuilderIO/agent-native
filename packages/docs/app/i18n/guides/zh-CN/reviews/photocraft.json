@@ -121,8 +121,8 @@
       "t": "美国年度套餐下，Photoshop 单独购买为每月 $22.99，与 Lightroom 组合为每月 $19.99。"
     },
     "rev:photocraft:method[1][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop 是其自有格式的参照标准，因此我们没有单独测试它。它在总体评分中计为满分。"
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:photocraft:method[2][0]": {
       "h": "930322083d34",

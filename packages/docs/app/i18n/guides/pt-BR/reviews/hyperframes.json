@@ -81,8 +81,8 @@
       "t": "**Aparar clipes manualmente pode ser trabalhoso.** Uma pessoa que editou um vídeo inteiro achou a linha do tempo extremamente lenta em um computador Linux potente."
     },
     "rev:hyperframes:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "O After Effects é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "9312a55f2b27",
+      "t": "O After Effects é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:hyperframes:method[1][0]": {
       "h": "6b3274f4ce67",

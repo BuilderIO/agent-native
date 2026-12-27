@@ -97,8 +97,8 @@
       "t": "Salvamos a vista em corte no SolidCraft 0.62.0. A imagem da exportação de malha mostra as opções da versão 0.69.1. As duas imagens vêm do app web."
     },
     "rev:solidcraft:method[3][0]": {
-      "h": "992d40bf72fb",
-      "t": "O SOLIDWORKS recebe nota máxima para o formato próprio na nota geral. Não o testamos separadamente."
+      "h": "9576d3bcdc23",
+      "t": "SLDPRT é o formato próprio do SOLIDWORKS, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:solidcraft:method[4][0]": {
       "h": "43fcab7af548",

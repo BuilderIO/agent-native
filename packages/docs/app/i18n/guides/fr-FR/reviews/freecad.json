@@ -157,8 +157,8 @@
       "t": "Dernière mise à jour : décembre 2026."
     },
     "rev:freecad:method[8][0]": {
-      "h": "5924e05ed5cb",
-      "t": "SOLIDWORKS fait référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "96f512dcc7ca",
+      "t": "SOLIDWORKS sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:freecad:cred[0].text": {
       "h": "a25a28ec6ca2",
