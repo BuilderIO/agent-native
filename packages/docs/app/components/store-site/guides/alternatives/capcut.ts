@@ -416,7 +416,7 @@ export const capcutAlternatives: AlternativesGuide = {
         bad: [
           "**Check any rough cut you import.** FilmCraft couldn’t find the footage in any timeline we exported from Premiere. A Kdenlive timeline did open with its clips in place, but check titles and transitions before you continue.",
           "**Bring a caption file or type the words.** Automatic transcription is switched off in FilmCraft.",
-          "**Keep a copy of your titles.** Exporting an edit from FilmCraft as XML or AAF dropped the title when reopened.",
+          "**Keep a copy of your titles.** Exporting an edit from FilmCraft as XML or AAF dropped our title when reopened.",
         ],
         quotes: [
           {
