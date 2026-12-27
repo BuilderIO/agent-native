@@ -708,14 +708,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:alternatives/google-photos:Google Photos:Development.s": {
-      "h": "d9a62324b4c7",
-      "t": "移动端发布日期告诉不了我们 Google Photos 网页版何时变了，我们也无法核实完整的网页历史。"
-    },
-    "gr:alternatives/google-photos:Google Photos:Development.st": {
-      "h": "5f1009f86533",
-      "t": "无公开记录"
-    },
     "gr:alternatives/google-photos:Google Photos:Performance.s": {
       "h": "7965026c5cf9",
       "t": "Google Photos 将你的图库保存在 Google 的服务器上，所以我们的计时会部分测到那些服务器和你的网络连接。我们在其中也没有可匹配的照片图库。"

@@ -984,14 +984,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:alternatives/lucidchart:Lucidchart:Development.s": {
-      "h": "685125390abc",
-      "t": "Las notas de versión abarcan varias apps de Lucid, así que no pudimos verificar en qué meses se actualizó Lucidchart."
-    },
-    "gr:alternatives/lucidchart:Lucidchart:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sin registros públicos"
-    },
     "gr:alternatives/lucidchart:Lucidchart:Performance.s": {
       "h": "6e07ce0cc0f1",
       "t": "Cronometramos draw.io y Excalidraw sin conexión y en copias locales. Lucidchart funciona en línea y requiere una cuenta, así que no formó parte de esa prueba."

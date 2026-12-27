@@ -101,8 +101,8 @@
       "t": "Super Productivity ist eine kostenlose Aufgabenliste mit **einem Timer für jede Aufgabe und einem Plan für jeden Tag**."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "1363c0a1559b",
-      "t": "Der Bildschirm „Today“ von Super Productivity in der Web-App: Der Timer läuft für „Sketch the garden layout“, zeigt 1m aufgewandt gegenüber der Schätzung von 30m, und in der Kopfzeile steht bei Working today 1m"
+      "h": "f01b11d7fc7a",
+      "t": "Super Productivity Web-App, enger Ausschnitt: das laufende Sketch the garden layout-Element mit Pause-Button, Without break 1m, Schätzungen von 10m und 15m und die hervorgehobene Aufgabenzeile, die 1m aufgewendete Zeit gegenüber einer Schätzung von 30m zeigt"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -209,20 +209,20 @@
       "t": "Vikunja ist eine kostenlose Aufgaben-App für **gemeinsame Projekte, die Sie auf Ihrem eigenen Server betreiben können**."
     },
     "alt:todoist:app:vikunja.slides[0].alt": {
-      "h": "eb537961d095",
-      "t": "Vikunjas Formular zur Link-Freigabe mit dem geöffneten Menü „Permission“ auf „Read only“, wobei auch „Read & write“ und „Admin“ zur Auswahl stehen, und ein leeres optionales Passwortfeld"
+      "h": "f0ac7fa97c24",
+      "t": "Vikunja mit zehn Ausstellungsaufgaben als Balken auf einer Zeitleiste vom 21. bis 30. Dezember"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
       "h": "588e66a7e159",
       "t": "Vikunja mit den Ausstellungsaufgaben als Karten auf einer Tafel"
     },
     "alt:todoist:app:vikunja.slides[2].alt": {
-      "h": "e0b62e15486c",
-      "t": "Vikunja mit den Ausstellungsaufgaben als Liste"
+      "h": "eb537961d095",
+      "t": "Vikunjas Formular zur Link-Freigabe mit dem geöffneten Menü „Permission“ auf „Read only“, wobei auch „Read & write“ und „Admin“ zur Auswahl stehen, und ein leeres optionales Passwortfeld"
     },
     "alt:todoist:app:vikunja.slides[3].alt": {
-      "h": "f0ac7fa97c24",
-      "t": "Vikunja mit zehn Ausstellungsaufgaben als Balken auf einer Zeitleiste vom 21. bis 30. Dezember"
+      "h": "e0b62e15486c",
+      "t": "Vikunja mit den Ausstellungsaufgaben als Liste"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -691,10 +691,6 @@
     "alt:todoist:app:vikunja.slides[4].alt": {
       "h": "e01ddd65537d",
       "t": "Vikunja mit den Ausstellungsaufgaben in einer Tabelle"
-    },
-    "alt:todoist:app:super-productivity.slides[0].caption": {
-      "h": "4dae5bf2ee75",
-      "t": "Bei der Skizze des Gartenlayouts sind bisher 1 Minute vergangen, gegenüber einer Schätzung von 30 Minuten."
     }
   }
 }

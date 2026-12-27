@@ -299,6 +299,14 @@ export const photoshopAlternatives: AlternativesGuide = {
     gimp: {
       intro:
         "GIMP is a free photo editor for people who want to **customize filters or automate a batch of pictures**. Our results cover GIMP 3.2.2 on Linux only.",
+      slides: [
+        {
+          src: "/store-preview/guides/photoshop/gimp-saturn.webp",
+          alt: "GIMP with a synthetic Saturn poster on the canvas, Saturn and its rings over purple mountains, and ten named layers including Saturn, Ice rings and Twilight sky in the Layers panel on the right",
+          width: 1900,
+          height: 962,
+        },
+      ],
       review: {
         intro:
           "**Give yourself time to learn GIMP** if you’re used to Photoshop.",

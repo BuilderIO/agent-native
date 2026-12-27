@@ -1,10 +1,18 @@
+import { mailPerformance } from "../gmail-mail";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const gmail: OriginalGuide = {
+  performance: mailPerformance,
   slug: "gmail",
   name: "Gmail",
   icon: "/store-preview/brands/gmail.png",
+  window: {
+    src: "/store-preview/guides/originals/gmail.jpg",
+    alt: "An unsent Gmail draft with an agenda for a design workshop",
+    width: 1320,
+    height: 825,
+  },
   slides: [
     {
       src: "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",

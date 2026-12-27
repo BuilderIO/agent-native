@@ -129,36 +129,32 @@
       "t": "يتيح لك FigCraft التصميم دون اتصال و**ربط الشاشات في نموذج أولي تفاعلي** دون حساب."
     },
     "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "FigCraft مع ملصق مسطح يسمى First light، شمس صفراء خلف تلال أرجوانية. المؤشر يسحب الشمس إلى السماء ثم يعيدها خلف التلال."
-    },
-    "alt:figma:app:figcraft.slides[0].clip.alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "FigCraft مع ملصق مسطح يسمى First light، شمس صفراء خلف تلال أرجوانية. المؤشر يسحب الشمس إلى السماء ثم يعيدها خلف التلال."
-    },
-    "alt:figma:app:figcraft.slides[1].alt": {
-      "h": "7a6a036a9def",
-      "t": "مستطيل في FigCraft يتغيّر من زوايا حادة إلى زوايا مدورة ويعود مجددًا كلما تغيّر نصف قطر الزاوية."
-    },
-    "alt:figma:app:figcraft.slides[1].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "مستطيل في FigCraft يتغيّر من زوايا حادة إلى زوايا مدورة ويعود مجددًا كلما تغيّر نصف قطر الزاوية."
-    },
-    "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "1f91248d3356",
-      "t": "تعديل تباعد التخطيط التلقائي في FigCraft على نموذج بطاقة عبّارة مبتكر."
-    },
-    "alt:figma:app:figcraft.slides[2].clip.alt": {
-      "h": "1f91248d3356",
-      "t": "تعديل تباعد التخطيط التلقائي في FigCraft على نموذج بطاقة عبّارة مبتكر."
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
-      "h": "1c5d1d3f30e4",
-      "t": "يعرض FigCraft ملصقًا وغلاف برنامج وتذكرة جنبًا إلى جنب، وكلها تُظهر طبعة هوكوساي لجبل فوجي. الملصق محدد، وتظهر الصفحات والطبقات على اليسار ومقاسه وألوانه على اليمين."
-    },
-    "alt:figma:app:figcraft.slides[4].alt": {
       "h": "2ee0c68984a5",
       "t": "شاشة تطبيق قهوة في عرض المطور في FigCraft، مع مقاس الزر المحدد وموضعه ونصف قطر زواياه ولونه وCSS في اللوحة اليمنى"
+    },
+    "alt:figma:app:figcraft.slides[1].alt": {
+      "h": "f2b03ef2bd4c",
+      "t": "FigCraft مع ملصق مسطح يسمى First light، شمس صفراء خلف تلال أرجوانية. المؤشر يسحب الشمس إلى السماء ثم يعيدها خلف التلال."
+    },
+    "alt:figma:app:figcraft.slides[1].clip.alt": {
+      "h": "f2b03ef2bd4c",
+      "t": "FigCraft مع ملصق مسطح يسمى First light، شمس صفراء خلف تلال أرجوانية. المؤشر يسحب الشمس إلى السماء ثم يعيدها خلف التلال."
+    },
+    "alt:figma:app:figcraft.slides[2].alt": {
+      "h": "7a6a036a9def",
+      "t": "مستطيل في FigCraft يتغيّر من زوايا حادة إلى زوايا مدورة ويعود مجددًا كلما تغيّر نصف قطر الزاوية."
+    },
+    "alt:figma:app:figcraft.slides[2].clip.alt": {
+      "h": "7a6a036a9def",
+      "t": "مستطيل في FigCraft يتغيّر من زوايا حادة إلى زوايا مدورة ويعود مجددًا كلما تغيّر نصف قطر الزاوية."
+    },
+    "alt:figma:app:figcraft.slides[3].alt": {
+      "h": "1f91248d3356",
+      "t": "تعديل تباعد التخطيط التلقائي في FigCraft على نموذج بطاقة عبّارة مبتكر."
+    },
+    "alt:figma:app:figcraft.slides[4].alt": {
+      "h": "1c5d1d3f30e4",
+      "t": "يعرض FigCraft ملصقًا وغلاف برنامج وتذكرة جنبًا إلى جنب، وكلها تُظهر طبعة هوكوساي لجبل فوجي. الملصق محدد، وتظهر الصفحات والطبقات على اليسار ومقاسه وألوانه على اليمين."
     },
     "alt:figma:app:figcraft.slides[5].alt": {
       "h": "f7759dc703ff",
@@ -261,18 +257,14 @@
       "t": "**يناسب OpenPencil التعديلات السريعة** على عنوان أو زر في ملف .fig محلي."
     },
     "alt:figma:app:openpencil.slides[0].alt": {
-      "h": "541823f5d23f",
-      "t": "نص محدد أسفل العنوان في تصميم IT-Wallet في OpenPencil، الذي يحذر من أن خمسة أوجه خط غير متاحة أو مستبدلة"
+      "h": "9e9076aa7c1c",
+      "t": "OpenPencil مع غلاف الألبوم محددًا إلى جانب شاشتي المكتبة والإعدادات في مشغل الموسيقى Lumen"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "6072f982b94c",
-      "t": "تحديد ترويسة IT-Wallet في OpenPencil مع خيارات Color وNavigation وUser Status وتحذير بشأن خمسة خطوط مفقودة أو مستبدلة"
+      "h": "0bf34024dfb1",
+      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. تحديد شارة Boarding البرتقالية والنقر على الزائد إلى جانب Fill يضيف تعبئة رمادية تغطي البرتقالية. التراجع في قائمة Edit يعيد البرتقالية."
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "621c5cce1b39",
-      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. وتُسحب الشارة البرتقالية Boarding وتسميتها إلى اليمين بعد زر Book seats، ثم تعودان إلى موضعهما البدئي."
-    },
-    "alt:figma:app:openpencil.slides[2].clip.alt": {
       "h": "621c5cce1b39",
       "t": "بطاقة Weekend ferry مختلقة في OpenPencil. وتُسحب الشارة البرتقالية Boarding وتسميتها إلى اليمين بعد زر Book seats، ثم تعودان إلى موضعهما البدئي."
     },
@@ -800,29 +792,41 @@
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
     },
-    "alt:figma:app:openpencil.slides[0].credit.text": {
-      "h": "261c3ed0efc9",
-      "t": "Designers Italia"
-    },
-    "alt:figma:app:openpencil.slides[1].credit.text": {
-      "h": "261c3ed0efc9",
-      "t": "Designers Italia"
-    },
     "alt:figma:app:openpencil.slides[3].alt": {
+      "h": "541823f5d23f",
+      "t": "نص محدد أسفل العنوان في تصميم IT-Wallet في OpenPencil، الذي يحذر من أن خمسة أوجه خط غير متاحة أو مستبدلة"
+    },
+    "alt:figma:app:figcraft.slides[3].clip.alt": {
+      "h": "1f91248d3356",
+      "t": "تعديل تباعد التخطيط التلقائي في FigCraft على نموذج بطاقة عبّارة مبتكر."
+    },
+    "alt:figma:app:openpencil.slides[1].clip.alt": {
       "h": "0bf34024dfb1",
       "t": "بطاقة Weekend ferry مختلقة في OpenPencil. تحديد شارة Boarding البرتقالية والنقر على الزائد إلى جانب Fill يضيف تعبئة رمادية تغطي البرتقالية. التراجع في قائمة Edit يعيد البرتقالية."
     },
-    "alt:figma:app:openpencil.slides[3].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. تحديد شارة Boarding البرتقالية والنقر على الزائد إلى جانب Fill يضيف تعبئة رمادية تغطي البرتقالية. التراجع في قائمة Edit يعيد البرتقالية."
-    },
-    "alt:figma:app:openpencil.slides[0].caption": {
+    "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
       "t": "حدد النص لتحريره. يحذر OpenPencil من أن خمسة خطوط مفقودة أو مستبدلة هنا."
     },
-    "alt:figma:app:openpencil.slides[1].caption": {
+    "alt:figma:app:openpencil.slides[3].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:app:openpencil.slides[2].clip.alt": {
+      "h": "621c5cce1b39",
+      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. وتُسحب الشارة البرتقالية Boarding وتسميتها إلى اليمين بعد زر Book seats، ثم تعودان إلى موضعهما البدئي."
+    },
+    "alt:figma:app:openpencil.slides[4].alt": {
+      "h": "6072f982b94c",
+      "t": "تحديد ترويسة IT-Wallet في OpenPencil مع خيارات Color وNavigation وUser Status وتحذير بشأن خمسة خطوط مفقودة أو مستبدلة"
+    },
+    "alt:figma:app:openpencil.slides[4].caption": {
       "h": "bb06c9f31f99",
       "t": "مكون ترويسة محدد، مع تحذير الخطوط نفسه."
+    },
+    "alt:figma:app:openpencil.slides[4].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
     }
   }
 }

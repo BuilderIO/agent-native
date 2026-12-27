@@ -440,14 +440,6 @@
       "h": "6cd49c0652e4",
       "t": "Pas encore testable"
     },
-    "gr:alternatives/gmail:Agent-Native Mail:Performance.s": {
-      "h": "495485d3b95b",
-      "t": "Agent-Native Mail ouvre le courrier de votre compte Gmail, donc les deux applications dépendent des serveurs de Google. Nous n’avions pas non plus de boîte de test avec assez de courrier pour les chronométrer équitablement."
-    },
-    "gr:alternatives/gmail:Agent-Native Mail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
       "h": "512665d5a966",
       "t": "Nous n’avons trouvé aucun rapport récent de première main sur Agent-Native Mail de personnes hors de l’équipe Agent-Native. Une note en requiert 10."
@@ -461,14 +453,6 @@
       "t": "Les trois ouvrent la même boîte aux lettres. Nous n'avons pas testé la qualité du transfert des règles, signatures et paramètres."
     },
     "gr:alternatives/gmail:Gmail:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
-    "gr:alternatives/gmail:Gmail:Performance.s": {
-      "h": "495485d3b95b",
-      "t": "Agent-Native Mail ouvre le courrier de votre compte Gmail, donc les deux applications dépendent des serveurs de Google. Nous n’avions pas non plus de boîte de test avec assez de courrier pour les chronométrer équitablement."
-    },
-    "gr:alternatives/gmail:Gmail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
@@ -495,6 +479,50 @@
     "alt:gmail:cred[1].text": {
       "h": "661dff04b06f",
       "t": "Clip Thunderbird : notre enregistrement d’un dossier Orders fictif - aucun vrai message."
+    },
+    "orig:gmail:win.alt": {
+      "h": "83f46bae0478",
+      "t": "Un brouillon Gmail non envoyé avec l'ordre du jour d'un atelier de design"
+    },
+    "orig:gmail:perf.summary": {
+      "h": "f5b6b65e62cc",
+      "t": "Gmail a affiché les dix premières lignes de la boîte de réception en 1,08 seconde. Agent-Native Mail a pris 17,92 secondes. Mail a été plus rapide pour afficher un résultat de recherche et ouvrir une conversation de 44 messages."
+    },
+    "orig:gmail:perf.method": {
+      "h": "bab855aeeb66",
+      "t": "Le 27 décembre 2026, nous avons ouvert la même boîte de test connectée, avec environ 200 conversations, sur un Mac M4 dans Chrome 159. Chaque tâche commençait par un clic dans un nouvel onglet. Nous attendions dix lignes lisibles dans la boîte de réception, un fil correspondant visible après une recherche par objet, ou le dernier message d'un fil de 44 messages. Les temps de recherche d'Agent-Native Mail incluent la sélection d'une suggestion correspondante pour fermer la superposition lorsqu'elle apparaissait, puis l'attente d'un résultat bien visible. Les temps Gmail incluent le dépliage du message lorsque c'était nécessaire. Chaque résultat devait rester visible pendant deux images. Nous alternions l'application qui passait en premier et retenions le temps médian de trois passages."
+    },
+    "orig:gmail:perf.limits": {
+      "h": "7e24639eea48",
+      "t": "Les deux applications utilisaient le réseau. Les temps incluent les serveurs et peuvent refléter des résultats en cache. La connexion mesurait 782 Mbps en descendant et 798 Mbps en montant. Les temps de recherche variaient de 32,4 % dans Gmail et de 19,5 % dans Mail. Dans une série précédente, un menu de recherche masquait le résultat dans Mail. Une tentative a pris 36,746 secondes et une autre a dépassé le délai. Nous avons refait tout le test de recherche, en sélectionnant la suggestion correspondante pour voir le fil."
+    },
+    "cmp:gmail:trial.summary": {
+      "h": "f5b6b65e62cc",
+      "t": "Gmail a affiché les dix premières lignes de la boîte de réception en 1,08 seconde. Agent-Native Mail a pris 17,92 secondes. Mail a été plus rapide pour afficher un résultat de recherche et ouvrir une conversation de 44 messages."
+    },
+    "cmp:gmail:trial.method": {
+      "h": "cb33cf5b79f0",
+      "t": "Le 27 décembre 2026, nous avons ouvert la même boîte de test connectée, avec environ 200 conversations, sur un Mac M4 dans Chrome 159. Chaque tâche commençait par un clic dans un nouvel onglet. Nous attendions dix lignes lisibles dans la boîte de réception, un fil correspondant visible après une recherche par objet, ou le dernier message d'un fil de 44 messages. Les temps de recherche d'Agent-Native Mail incluent la sélection d'une suggestion correspondante pour fermer la superposition lorsqu'elle apparaissait, puis l'attente d'un résultat bien visible. Les temps Gmail incluent le dépliage du message lorsque c'était nécessaire. Chaque résultat devait rester visible pendant deux images. Nous alternions l'application qui passait en premier et retenions le temps médian de trois passages. Les deux applications utilisaient le réseau. Les temps incluent les serveurs et peuvent refléter des résultats en cache. La connexion mesurait 782 Mbps en descendant et 798 Mbps en montant. Les temps de recherche variaient de 32,4 % dans Gmail et de 19,5 % dans Mail. Dans une série précédente, un menu de recherche masquait le résultat dans Mail. Une tentative a pris 36,746 secondes et une autre a dépassé le délai. Nous avons refait tout le test de recherche, en sélectionnant la suggestion correspondante pour voir le fil."
+    },
+    "cmp:gmail:trial.gn[Gmail]": {
+      "h": "4a127eff0936",
+      "t": "Gmail a affiché la boîte de réception en premier. Ses temps de recherche par objet variaient de 32,4 %."
+    },
+    "cmp:gmail:trial.gn[Agent-Native Mail]": {
+      "h": "9e07c3c73077",
+      "t": "Mail a mis près de 18 secondes à afficher la boîte de réception. Les temps de recherche variaient de 19,5 %. Nous avons refait le test de recherche après que le menu a masqué le résultat."
+    },
+    "orig:gmail:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "Médiane de trois passages par tâche · Mac · 27 décembre 2026"
+    },
+    "orig:gmail:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Notre méthode de chronométrage et chaque essai"
+    },
+    "cmp:gmail:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "Médiane de trois passages par tâche · Mac · 27 décembre 2026"
     }
   }
 }

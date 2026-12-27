@@ -653,16 +653,16 @@
       "t": "El anuncio de Miro"
     },
     "cmp:miro:qa[6][0]": {
-      "h": "8fd6293c2746",
-      "t": "¿Quién debería cambiarse, y quién debería quedarse en Miro?"
+      "h": "ef439610b195",
+      "t": "¿Y tldraw como alternativa a Miro?"
     },
     "cmp:miro:qa[6][1]": {
-      "h": "54971364910a",
-      "t": "**Cámbiate a Excalidraw si sobre todo esbozas y explicas cosas en grupos pequeños**, y a Mermaid Live Editor si tus diagramas viven junto a documentos o código. Puedes usar ambos, porque Excalidraw abre el texto Mermaid. **Quédate en Miro si diriges talleres** o conservas tableros en los que vive todo un equipo. Sus votaciones, plantillas y conexiones con otras apps no tienen aquí un equivalente gratuito."
+      "h": "55f1a8380e11",
+      "t": "**tldraw es otra pizarra digital gratuita**, con varias páginas en un mismo dibujo y una aplicación de escritorio, aunque aquí no lo hemos comparado con Miro."
     },
     "cmp:miro:qa[6][2]": {
-      "h": "6731602c2a75",
-      "t": "Todo lo de los planes de Miro"
+      "h": "8263cdc5af0b",
+      "t": "Nuestra guía de alternativas a tldraw"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
       "h": "ad49c514926b",
@@ -699,6 +699,18 @@
     "cmp:miro:speed[Excalidraw]": {
       "h": "d6b324697c9f",
       "t": "La calificación de velocidad de Excalidraw procede de nuestra prueba de gráfico de asientos con tldraw. Ambos editores funcionaron sin conexión en nuestras propias páginas de prueba con 3,240 asientos por gráfico. Miro no participó en esa prueba."
+    },
+    "cmp:miro:qa[7][0]": {
+      "h": "8fd6293c2746",
+      "t": "¿Quién debería cambiarse, y quién debería quedarse en Miro?"
+    },
+    "cmp:miro:qa[7][1]": {
+      "h": "54971364910a",
+      "t": "**Cámbiate a Excalidraw si sobre todo esbozas y explicas cosas en grupos pequeños**, y a Mermaid Live Editor si tus diagramas viven junto a documentos o código. Puedes usar ambos, porque Excalidraw abre el texto Mermaid. **Quédate en Miro si diriges talleres** o conservas tableros en los que vive todo un equipo. Sus votaciones, plantillas y conexiones con otras apps no tienen aquí un equivalente gratuito."
+    },
+    "cmp:miro:qa[7][2]": {
+      "h": "6731602c2a75",
+      "t": "Todo lo de los planes de Miro"
     }
   }
 }

@@ -515,6 +515,10 @@
     "alt:google-calendar:app:calendar.slides[0].caption": {
       "h": "83af58472a77",
       "t": "Mit unserem Conflict Preview-Mod angezeigt."
+    },
+    "orig:google-calendar:win.alt": {
+      "h": "bb6cfa61100d",
+      "t": "Google Calendar zeigt fünf Termine in einer Woche, von der Studioplanung bis zum Wochenabschluss am Freitag"
     }
   }
 }

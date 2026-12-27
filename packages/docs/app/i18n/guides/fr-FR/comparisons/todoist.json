@@ -101,8 +101,8 @@
       "t": "Super Productivity est une liste de tâches gratuite avec **un minuteur pour chaque tâche et un planning pour chaque journée**."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "1363c0a1559b",
-      "t": "Écran Today de Super Productivity dans l’application web : le minuteur tourne sur Sketch the garden layout, avec 1m passé sur une estimation de 30m, et Working today indique 1m dans l’en-tête"
+      "h": "f01b11d7fc7a",
+      "t": "Application web Super Productivity, recadrage serré : la pastille en cours « Sketch the garden layout » avec bouton pause, « Without break 1m », des estimations de 10m et 15m, et la ligne de tâche surlignée indiquant 1m passées sur une estimation de 30m"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -209,20 +209,20 @@
       "t": "Vikunja est une application de tâches gratuite pour **des projets partagés que vous pouvez héberger sur votre propre serveur**."
     },
     "alt:todoist:app:vikunja.slides[0].alt": {
-      "h": "eb537961d095",
-      "t": "Le formulaire de partage par lien de Vikunja, avec le menu Permission ouvert sur Read only, avec Read & write et Admin également proposés, et un champ de mot de passe facultatif vide"
+      "h": "f0ac7fa97c24",
+      "t": "Vikunja avec dix tâches d'exposition sous forme de barres sur une chronologie du 21 au 30 décembre"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
       "h": "588e66a7e159",
       "t": "Vikunja avec les tâches d'exposition sous forme de cartes sur un tableau"
     },
     "alt:todoist:app:vikunja.slides[2].alt": {
-      "h": "e0b62e15486c",
-      "t": "Vikunja avec les tâches d'exposition sous forme de liste"
+      "h": "eb537961d095",
+      "t": "Le formulaire de partage par lien de Vikunja, avec le menu Permission ouvert sur Read only, avec Read & write et Admin également proposés, et un champ de mot de passe facultatif vide"
     },
     "alt:todoist:app:vikunja.slides[3].alt": {
-      "h": "f0ac7fa97c24",
-      "t": "Vikunja avec dix tâches d'exposition sous forme de barres sur une chronologie du 21 au 30 décembre"
+      "h": "e0b62e15486c",
+      "t": "Vikunja avec les tâches d'exposition sous forme de liste"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -691,10 +691,6 @@
     "alt:todoist:app:vikunja.slides[4].alt": {
       "h": "e01ddd65537d",
       "t": "Vikunja avec les tâches d'exposition dans un tableau"
-    },
-    "alt:todoist:app:super-productivity.slides[0].caption": {
-      "h": "4dae5bf2ee75",
-      "t": "Esquisser l'aménagement du jardin a pris 1 minute jusqu'ici, pour une estimation de 30 minutes."
     }
   }
 }

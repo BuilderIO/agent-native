@@ -531,6 +531,11 @@ credit(
   "/store-preview/mods/pdfcraft-find-blanks.mp4",
 );
 credit(
+  works.owl,
+  "/store-preview/guides/photocraft/photocraft-owl-bg-remove.mp4",
+  "/store-preview/guides/photocraft/photocraft-owl-bg-remove.webp",
+);
+credit(
   libraryOfCongress("https://www.loc.gov/item/2011634320/"),
   "/store-preview/mods/squoosh-batch-compression.mp4",
 );
@@ -576,6 +581,11 @@ credit(
   "/store-preview/guides/word/wordcraft-report-clip.webp",
   "/store-preview/guides/onlyoffice/report-onlyoffice.webp",
   "/store-preview/guides/word/report-onlyoffice.webp",
+);
+credit(
+  works.connectedInteractionKit,
+  "/store-preview/guides/designcraft/pdf-before-page.webp",
+  "/store-preview/guides/designcraft/designcraft-import-loss.webp",
 );
 credit(
   works.hackrpi,

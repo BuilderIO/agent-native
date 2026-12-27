@@ -21,8 +21,8 @@
       "t": "Como é o Agent-Native Calendar?"
     },
     "rev:calendar:body": {
-      "h": "e262500ca49f",
-      "t": "**Ele abre em uma grade semanal codificada por cores muito parecida com o Google Calendar**, com visualizações de dia, semana e mês, calendários de colegas na barra lateral e uma barra de comandos para ir até eventos.\n\nOs horários de foco na parte inferior da imagem de abertura vêm do mod opcional Focus Blocks."
+      "h": "6574d44e299a",
+      "t": "**Ele abre em uma grade semanal com código de cores muito parecida com a do Google Calendar**, com visões de dia, semana e mês, calendários de colegas na barra lateral e uma barra de comandos para ir até eventos.\n\nNo app web, colocamos o horário de Los Angeles e de Amsterdã lado a lado. O workshop de design começa às 8 a.m. em Los Angeles e às 5 p.m. em Amsterdã. Os horários sugeridos na imagem de abertura vêm do mod opcional Focus Blocks."
     },
     "rev:calendar:result": {
       "h": "36a198b3144e",
@@ -491,6 +491,10 @@
     "rev:calendar:story:bookings.b[2].img[0].alt": {
       "h": "e048e67111ed",
       "t": "Ilustração do Google mostrando como escolher quais calendários bloqueiam um agendamento no Google Calendar"
+    },
+    "rev:calendar:slides[0].alt": {
+      "h": "9756b198f78b",
+      "t": "Vista semanal do Agent-Native Calendar com dois fusos horários ao lado de três eventos, Studio planning, Review new concepts e Design workshop"
     }
   }
 }

@@ -707,6 +707,10 @@
     "cmp:amplitude:add[0].gn[PostHog]": {
       "h": "ddd5eb50fc5a",
       "t": "セルフホスト版 PostHog を計測しました。Store は PostHog Cloud に接続します。"
+    },
+    "orig:amplitude:win.alt": {
+      "h": "3d5c7bf444e3",
+      "t": "Amplitude のファネルでは、サインアップした訪問者の 53.3% がアクティベーションに到達したことが示されています。"
     }
   }
 }

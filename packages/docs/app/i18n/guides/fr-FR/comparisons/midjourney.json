@@ -764,14 +764,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:alternatives/midjourney:Midjourney:Development.s": {
-      "h": "d82008e7ce86",
-      "t": "Nous avons confirmé des modifications de Midjourney sur le web en avril, juin et juillet. Nous n’avons pas pu vérifier les neuf autres mois."
-    },
-    "gr:alternatives/midjourney:Midjourney:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucun historique public"
-    },
     "gr:alternatives/midjourney:Midjourney:Performance.s": {
       "h": "db9b34e49aca",
       "t": "Midjourney crée des images sur ses propres serveurs, alors que ComfyUI utilise normalement votre ordinateur, un chronométrage comparerait donc surtout les machines."

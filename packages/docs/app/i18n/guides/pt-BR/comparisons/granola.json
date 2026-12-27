@@ -6,8 +6,8 @@
       "t": "No meio de uma chamada, Jon muda o prazo dele e Maya passa uma tarefa para o Sam. **Qual app grátis ainda acerta a lista de tarefas de todo mundo?**"
     },
     "alt:granola:overview": {
-      "h": "974a6a8a7bdf",
-      "t": "Experimente o Meetily primeiro. **Seu primeiro resumo acertou cada tarefa e cada prazo final em todas as vezes que demos a ele nossa ligação inventada**, embora também tenha acrescentado detalhes que ninguém disse. Os três aplicativos ouviram nosso Jon como “John” na primeira vez, e não contamos isso como erro.\n\nO Yogurt tem a nota mais alta porque oferece mais recursos. As notas não levam em conta o quão bem cada aplicativo acompanhou nossa ligação. Fique com o Granola se você faz anotações no celular."
+      "h": "1d95bfaf2084",
+      "t": "Experimente o Meetily primeiro. **Seu primeiro resumo acertou cada tarefa e prazo final toda vez que demos nossa ligação inventada**, embora também tenha acrescentado detalhes que ninguém disse.\n\nO Yogurt tem a nota mais alta porque oferece mais recursos. As notas não contam o quão bem cada app acompanhou nossa ligação. Fique com o Granola se você faz anotações no celular."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -82,8 +82,8 @@
       "t": "Close-up do resumo do Yogurt. Próximos passos: John testa o formulário de reserva até sexta-feira, 15 de janeiro, Sam envia as licenças das fotos até terça-feira, 12 de janeiro, e Priya escreve o e-mail de lançamento até quinta-feira, 14 de janeiro"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "a94b817e4ef8",
-      "t": "O Yogurt atribuiu um responsável e uma data a cada tarefa após nossa primeira chamada no Linux. Os dois resumos seguintes tinham erros."
+      "h": "e8f8295daf7f",
+      "t": "O Yogurt atribuiu um responsável e uma data a cada tarefa após nossa primeira ligação no Linux, embora seus dois resumos seguintes tivessem erros. Os três apps ouviram nosso Jon como “John” na primeira vez, o que não descontamos deles."
     },
     "alt:granola:app:yogurt.slides[2].alt": {
       "h": "a84d7c760ce6",
@@ -210,8 +210,8 @@
       "t": "**Ele salva os tipos de arquivo mais variados.** Exporte para PDF, texto, Markdown ou Org, com as suas anotações, o resumo, a transcrição ou os três."
     },
     "alt:granola:app:anarlog.rev.bad[0]": {
-      "h": "4ecbc4244d49",
-      "t": "**Duas das três transcrições dele erraram um prazo.** Elas transformaram 15 de janeiro em 5 de janeiro, e os resumos repetiram o erro. Você pode corrigir a transcrição antes de pedir um novo resumo."
+      "h": "e6fbd5015380",
+      "t": "**Duas de suas três transcrições erraram um prazo.** A primeira captou as duas mudanças de plano, mas ouviu errado o nome da Priya. As outras duas transformaram 15 de janeiro em 5 de janeiro, e seus resumos repetiram o erro. Você pode corrigir a transcrição antes de pedir um novo resumo."
     },
     "alt:granola:app:anarlog.rev.bad[1]": {
       "h": "8080af77e97c",
@@ -596,14 +596,6 @@
     "gr:alternatives/granola:Granola:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Relatos insuficientes"
-    },
-    "gr:alternatives/granola:Granola:Development.s": {
-      "h": "84f61169a09a",
-      "t": "A página de atualizações do Granola anuncia recursos novos, não cada lançamento do app, então não podemos contar os meses dele."
-    },
-    "gr:alternatives/granola:Granola:Development.st": {
-      "h": "987258b91c64",
-      "t": "Sem lançamentos datados"
     },
     "gr:alternatives/granola:Meetily:Compatibility.s": {
       "h": "8fec73b50ce1",

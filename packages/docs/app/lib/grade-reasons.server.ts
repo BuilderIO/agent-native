@@ -450,11 +450,6 @@ export const gradeReasons: Partial<
           "We couldn’t grade Agent-Native Mail’s features or development, so it has no overall grade.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We found no recent firsthand reports about Agent-Native Mail from people outside the Agent-Native team. A grade needs 10.",
@@ -465,11 +460,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
         status: "Not tested",
       },
     },
@@ -739,11 +729,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/loom": {
     "Agent-Native Clips": {
-      Performance: {
-        sentence:
-          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for all three apps.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence: enUS.feedback.designSearch,
         status: "Too few reports",
@@ -756,15 +741,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for all three apps.",
-        status: "Can't test yet",
-      },
-    },
-    Cap: {
-      Performance: {
-        sentence:
-          "Cap records on your computer, Loom stores videos on its servers, and Clips uses storage you connect yourself, so the wait would measure the connection and storage, not the app.",
+        sentence: "We didn’t time Loom with these local videos.",
         status: "Can't test yet",
       },
     },
@@ -1428,11 +1405,6 @@ export const gradeReasons: Partial<
   },
   "reviews/clips": {
     "Agent-Native Clips": {
-      Performance: {
-        sentence:
-          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for Loom and Agent-Native Clips.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence: enUS.feedback.designSearch,
         status: "Too few reports",
@@ -1445,15 +1417,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for Loom and Agent-Native Clips.",
-        status: "Can't test yet",
-      },
-    },
-    Cap: {
-      Performance: {
-        sentence:
-          "Cap records on your computer, Loom stores videos on its servers, and Clips uses storage you connect yourself, so the wait would measure the connection and storage, not the app.",
+        sentence: "We didn’t time Loom with these local videos.",
         status: "Can't test yet",
       },
     },
@@ -1791,11 +1755,6 @@ export const gradeReasons: Partial<
           "We couldn’t grade Agent-Native Mail’s features or development, so it has no overall grade.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We found no recent firsthand reports about Agent-Native Mail from people outside the Agent-Native team. A grade needs 10.",
@@ -1806,11 +1765,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "Both open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
         status: "Not tested",
       },
     },

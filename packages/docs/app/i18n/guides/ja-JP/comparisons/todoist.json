@@ -101,8 +101,8 @@
       "t": "Super Productivityは、**すべてのタスクにタイマーがあり、毎日の計画も立てられる**無料のタスクリストです。"
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "1363c0a1559b",
-      "t": "ウェブアプリの Super Productivity の今日の画面。「Sketch the garden layout」のタイマーが動いており、見積もり30mに対して1m使ったことが表示され、ヘッダーの Working today は 1m になっています"
+      "h": "f01b11d7fc7a",
+      "t": "Super Productivity のウェブアプリ（切り抜き画像）：一時停止ボタンのある実行中の「Sketch the garden layout」ピル、「Without break 1m」、10m と 15m の見積もり、そして見積もり 30m に対して 1m を使用したことを示す強調表示されたタスク行"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -209,20 +209,20 @@
       "t": "Vikunjaは、**自分のサーバーで運用できる共有プロジェクト**向けの無料タスクアプリです。"
     },
     "alt:todoist:app:vikunja.slides[0].alt": {
-      "h": "eb537961d095",
-      "t": "Permission メニューを「Read only」で開いた状態の Vikunja のリンク共有フォーム。「Read & write」と「Admin」も選べ、任意のパスワード欄は空になっています"
+      "h": "f0ac7fa97c24",
+      "t": "12月21日から30日までのタイムラインにバーとして表示された展示タスク10件の Vikunja"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
       "h": "588e66a7e159",
       "t": "展示タスクがカードとしてボードに並んだ Vikunja"
     },
     "alt:todoist:app:vikunja.slides[2].alt": {
-      "h": "e0b62e15486c",
-      "t": "展示タスクがリストとして表示された Vikunja"
+      "h": "eb537961d095",
+      "t": "Permission メニューを「Read only」で開いた状態の Vikunja のリンク共有フォーム。「Read & write」と「Admin」も選べ、任意のパスワード欄は空になっています"
     },
     "alt:todoist:app:vikunja.slides[3].alt": {
-      "h": "f0ac7fa97c24",
-      "t": "12月21日から30日までのタイムラインにバーとして表示された展示タスク10件の Vikunja"
+      "h": "e0b62e15486c",
+      "t": "展示タスクがリストとして表示された Vikunja"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -691,10 +691,6 @@
     "alt:todoist:app:vikunja.slides[4].alt": {
       "h": "e01ddd65537d",
       "t": "表に展示タスクを表示した Vikunja"
-    },
-    "alt:todoist:app:super-productivity.slides[0].caption": {
-      "h": "4dae5bf2ee75",
-      "t": "Sketch the garden layout はこれまで 1 分かかっており、見積もりは 30 分です。"
     }
   }
 }

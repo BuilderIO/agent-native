@@ -392,14 +392,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:reviews/immich:Google Photos:Development.s": {
-      "h": "d9a62324b4c7",
-      "t": "Die Veröffentlichungstermine der mobilen Apps verraten nicht, wann sich Google Fotos im Web geändert hat. Eine vollständige Änderungshistorie konnten wir nicht überprüfen."
-    },
-    "gr:reviews/immich:Google Photos:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Keine öffentlichen Angaben"
-    },
     "gr:reviews/immich:Google Photos:Performance.s": {
       "h": "7965026c5cf9",
       "t": "Google Fotos speichert Ihre Bibliothek auf Googles Servern, sodass unsere Zeiten teilweise diese Server und Ihre Verbindung messen würden. Außerdem hatten wir darin keine passende Fotobibliothek."

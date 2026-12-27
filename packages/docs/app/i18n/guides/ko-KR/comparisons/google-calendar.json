@@ -515,6 +515,10 @@
     "alt:google-calendar:app:calendar.slides[0].caption": {
       "h": "83af58472a77",
       "t": "모드 Conflict Preview를 사용한 화면입니다."
+    },
+    "orig:google-calendar:win.alt": {
+      "h": "bb6cfa61100d",
+      "t": "스튜디오 기획부터 금요일 마무리까지, 일주일 동안의 일정 다섯 개를 보여주는 Google Calendar"
     }
   }
 }

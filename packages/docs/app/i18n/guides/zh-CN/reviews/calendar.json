@@ -21,8 +21,8 @@
       "t": "Agent-Native Calendar 看起来怎么样？"
     },
     "rev:calendar:body": {
-      "h": "e262500ca49f",
-      "t": "**它打开时呈现一个与 Google Calendar 很相似的彩色周视图网格**，包含日、周、月视图，侧边栏中的同事日历，以及用于跳转到事件的命令栏。\n\n开场图片下方的专注时段来自可选的 Focus Blocks mod。"
+      "h": "6574d44e299a",
+      "t": "**打开后是一个和 Google Calendar 很像的彩色编码周视图网格**，有日、周和月视图，侧边栏里有团队成员的日历，还有一个可以快速跳转到日程的命令栏。\n\n在网页应用里，我们把洛杉矶和阿姆斯特丹的时间并排放在一起。设计工作坊在洛杉矶是上午 8 点开始，在阿姆斯特丹是下午 5 点。首图中的建议时间来自可选的 Focus Blocks mod。"
     },
     "rev:calendar:result": {
       "h": "36a198b3144e",
@@ -491,6 +491,10 @@
     "rev:calendar:story:bookings.b[2].img[0].alt": {
       "h": "e048e67111ed",
       "t": "Google 展示如何在 Google Calendar 中选择会阻止预约的日历的插图"
+    },
+    "rev:calendar:slides[0].alt": {
+      "h": "9756b198f78b",
+      "t": "Agent-Native Calendar 的周视图，两个时区旁边有三个日程：Studio planning、Review new concepts 和 Design workshop"
     }
   }
 }

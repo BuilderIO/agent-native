@@ -21,8 +21,8 @@
       "t": "Agent-Native Calendar の画面はどんな感じですか？"
     },
     "rev:calendar:body": {
-      "h": "e262500ca49f",
-      "t": "**Google Calendarとよく似た、色分けされた週間グリッドで開きます。** 日、週、月の表示、サイドバーのチームメイトのカレンダー、イベントへジャンプするためのコマンドバーがあります。\n\n冒頭の画像の下部にあるフォーカス時間は、オプションのFocus Blocksモッドによるものです。"
+      "h": "6574d44e299a",
+      "t": "**Google Calendar とよく似た、色分けされた週間グリッドで開きます**。日、週、月の表示があり、サイドバーにはチームメイトのカレンダーが、コマンドバーからはイベントへジャンプできます。\n\nウェブアプリでは、Los Angeles と Amsterdam の時間を並べて表示しました。デザインワークショップは Los Angeles で午前 8 時、Amsterdam で午後 5 時に始まります。最初の画像にある提案された時間は、任意の Focus Blocks mod によるものです。"
     },
     "rev:calendar:result": {
       "h": "36a198b3144e",
@@ -491,6 +491,10 @@
     "rev:calendar:story:bookings.b[2].img[0].alt": {
       "h": "e048e67111ed",
       "t": "Google Calendar で予約をブロックするカレンダーを選ぶ Google のイラスト"
+    },
+    "rev:calendar:slides[0].alt": {
+      "h": "9756b198f78b",
+      "t": "2 つのタイムゾーンの横に Studio planning、Review new concepts、Design workshop の 3 件のイベントが表示された Agent-Native Calendar の週表示"
     }
   }
 }

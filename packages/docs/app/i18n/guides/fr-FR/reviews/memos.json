@@ -348,14 +348,6 @@
       "h": "f83d298e6751",
       "t": "Non évalué"
     },
-    "gr:reviews/memos:Apple Notes:Development.s": {
-      "h": "ff4365ad3c3d",
-      "t": "Nous avons confirmé deux mises à jour d’Apple Notes sur Mac, mais nous n’avons pas pu déterminer si Notes avait changé au cours de cinq autres mois."
-    },
-    "gr:reviews/memos:Apple Notes:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucune information publique"
-    },
     "gr:reviews/memos:Apple Notes:Features.s": {
       "h": "d5db78109041",
       "t": "Nous n’avons pas pu confirmer suffisamment de fonctionnalités pour attribuer une note équitable."
@@ -536,7 +528,11 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
-    "rev:memos:story:share-a-list.b[1].t[0]": {
+    "rev:memos:story:share-a-list.b[1].img[0].alt": {
+      "h": "bd7d73fe481c",
+      "t": "Memos affichant une boîte de dialogue Share this memo par-dessus une liste de contrôle fictive intitulée Weekend camping pack list, avec les options d'expiration Never, 1 day, 7 days et 30 days et un bouton Create new link"
+    },
+    "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "Un utilisateur de Memos a indiqué que les personnes avec qui il partageait une liste ne pouvaient pas cocher les éléments. Un lien fonctionne mieux si votre famille a seulement besoin de consulter la liste. Vous pouvez choisir son expiration après un jour, une semaine ou un mois."
     }

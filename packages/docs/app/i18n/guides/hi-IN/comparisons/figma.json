@@ -129,36 +129,32 @@
       "t": "FigCraft आपको ऑफ़लाइन डिज़ाइन करने और बिना अकाउंट के **स्क्रीन को क्लिक करने योग्य प्रोटोटाइप से जोड़ने** देता है।"
     },
     "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "FigCraft, First light नामक सपाट पोस्टर के साथ, बैंगनी पहाड़ियों के पीछे पीला सूर्य। पॉइंटर सूर्य को आकाश में ऊपर खींचता है और फिर पहाड़ियों के पीछे नीचे लौटाता है।"
-    },
-    "alt:figma:app:figcraft.slides[0].clip.alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "FigCraft, First light नामक सपाट पोस्टर के साथ, बैंगनी पहाड़ियों के पीछे पीला सूर्य। पॉइंटर सूर्य को आकाश में ऊपर खींचता है और फिर पहाड़ियों के पीछे नीचे लौटाता है।"
-    },
-    "alt:figma:app:figcraft.slides[1].alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft में आयत तीखे कोनों से गोल कोनों में और कॉर्नर त्रिज्या बदलते ही लौटकर बदल जाता है।"
-    },
-    "alt:figma:app:figcraft.slides[1].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft में आयत तीखे कोनों से गोल कोनों में और कॉर्नर त्रिज्या बदलते ही लौटकर बदल जाता है।"
-    },
-    "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "1f91248d3356",
-      "t": "FigCraft में बनाई गई एक काल्पनिक फ़ेरी कार्ड डिज़ाइन में ऑटो लेआउट की स्पेसिंग बदली गई।"
-    },
-    "alt:figma:app:figcraft.slides[2].clip.alt": {
-      "h": "1f91248d3356",
-      "t": "FigCraft में बनाई गई एक काल्पनिक फ़ेरी कार्ड डिज़ाइन में ऑटो लेआउट की स्पेसिंग बदली गई।"
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
-      "h": "1c5d1d3f30e4",
-      "t": "FigCraft में एक पोस्टर, एक प्रोग्राम कवर और एक टिकट साथ-साथ दिख रहे हैं। तीनों पर माउंट फ़ूजी की होकुसाई की प्रिंट है। पोस्टर चुना हुआ है। बाईं ओर पेज और लेयर्स हैं और दाईं ओर उसका आकार और रंग।"
-    },
-    "alt:figma:app:figcraft.slides[4].alt": {
       "h": "2ee0c68984a5",
       "t": "FigCraft के डेवलपर व्यू में कॉफ़ी ऐप की एक स्क्रीन। चुने हुए बटन का आकार, पोज़िशन, कोने का रेडियस, रंग और CSS दाईं ओर के पैनल में दिख रहे हैं।"
+    },
+    "alt:figma:app:figcraft.slides[1].alt": {
+      "h": "f2b03ef2bd4c",
+      "t": "FigCraft, First light नामक सपाट पोस्टर के साथ, बैंगनी पहाड़ियों के पीछे पीला सूर्य। पॉइंटर सूर्य को आकाश में ऊपर खींचता है और फिर पहाड़ियों के पीछे नीचे लौटाता है।"
+    },
+    "alt:figma:app:figcraft.slides[1].clip.alt": {
+      "h": "f2b03ef2bd4c",
+      "t": "FigCraft, First light नामक सपाट पोस्टर के साथ, बैंगनी पहाड़ियों के पीछे पीला सूर्य। पॉइंटर सूर्य को आकाश में ऊपर खींचता है और फिर पहाड़ियों के पीछे नीचे लौटाता है।"
+    },
+    "alt:figma:app:figcraft.slides[2].alt": {
+      "h": "7a6a036a9def",
+      "t": "FigCraft में आयत तीखे कोनों से गोल कोनों में और कॉर्नर त्रिज्या बदलते ही लौटकर बदल जाता है।"
+    },
+    "alt:figma:app:figcraft.slides[2].clip.alt": {
+      "h": "7a6a036a9def",
+      "t": "FigCraft में आयत तीखे कोनों से गोल कोनों में और कॉर्नर त्रिज्या बदलते ही लौटकर बदल जाता है।"
+    },
+    "alt:figma:app:figcraft.slides[3].alt": {
+      "h": "1f91248d3356",
+      "t": "FigCraft में बनाई गई एक काल्पनिक फ़ेरी कार्ड डिज़ाइन में ऑटो लेआउट की स्पेसिंग बदली गई।"
+    },
+    "alt:figma:app:figcraft.slides[4].alt": {
+      "h": "1c5d1d3f30e4",
+      "t": "FigCraft में एक पोस्टर, एक प्रोग्राम कवर और एक टिकट साथ-साथ दिख रहे हैं। तीनों पर माउंट फ़ूजी की होकुसाई की प्रिंट है। पोस्टर चुना हुआ है। बाईं ओर पेज और लेयर्स हैं और दाईं ओर उसका आकार और रंग।"
     },
     "alt:figma:app:figcraft.slides[5].alt": {
       "h": "f7759dc703ff",
@@ -261,18 +257,14 @@
       "t": "स्थानीय .fig फ़ाइल में हेडिंग या बटन में जल्दी बदलाव करने के लिए **OpenPencil अच्छा विकल्प है**।"
     },
     "alt:figma:app:openpencil.slides[0].alt": {
-      "h": "541823f5d23f",
-      "t": "OpenPencil में IT-Wallet डिज़ाइन के शीर्षक के नीचे चुना गया टेक्स्ट, जो चेतावनी देता है कि पाँच फ़ॉन्ट फेस अनुपलब्ध हैं या बदले गए हैं"
+      "h": "9e9076aa7c1c",
+      "t": "Lumen म्यूज़िक प्लेयर की लाइब्रेरी और सेटिंग्स स्क्रीन के बगल में चुने गए एल्बम कवर के साथ OpenPencil"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "6072f982b94c",
-      "t": "OpenPencil में Color, Navigation और User Status विकल्पों के साथ चुना गया IT-Wallet हेडर और पाँच अनुपस्थित या बदले हुए फ़ॉन्टों के बारे में चेतावनी"
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil में बनाया Weekend ferry कार्ड। नारंगी Boarding बैज चुनकर Fill के बगल में प्लस पर क्लिक करने से धूसर फ़िल जुड़ता है जो नारंगी को ढकता है। Edit मेनू में Undo नारंगी वापस लाता है।"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil में काल्पनिक Weekend फ़ेरी कार्ड। नारंगी Boarding बैज और उसका लेबल Book seats बटन से आगे दाईं ओर खींचे जाते हैं, फिर अपने प्रारंभिक स्थान पर वापस।"
-    },
-    "alt:figma:app:openpencil.slides[2].clip.alt": {
       "h": "621c5cce1b39",
       "t": "OpenPencil में काल्पनिक Weekend फ़ेरी कार्ड। नारंगी Boarding बैज और उसका लेबल Book seats बटन से आगे दाईं ओर खींचे जाते हैं, फिर अपने प्रारंभिक स्थान पर वापस।"
     },
@@ -800,29 +792,41 @@
       "h": "51e3a01219f2",
       "t": "परखा नहीं गया"
     },
-    "alt:figma:app:openpencil.slides[0].credit.text": {
-      "h": "261c3ed0efc9",
-      "t": "Designers Italia"
-    },
-    "alt:figma:app:openpencil.slides[1].credit.text": {
-      "h": "261c3ed0efc9",
-      "t": "Designers Italia"
-    },
     "alt:figma:app:openpencil.slides[3].alt": {
+      "h": "541823f5d23f",
+      "t": "OpenPencil में IT-Wallet डिज़ाइन के शीर्षक के नीचे चुना गया टेक्स्ट, जो चेतावनी देता है कि पाँच फ़ॉन्ट फेस अनुपलब्ध हैं या बदले गए हैं"
+    },
+    "alt:figma:app:figcraft.slides[3].clip.alt": {
+      "h": "1f91248d3356",
+      "t": "FigCraft में बनाई गई एक काल्पनिक फ़ेरी कार्ड डिज़ाइन में ऑटो लेआउट की स्पेसिंग बदली गई।"
+    },
+    "alt:figma:app:openpencil.slides[1].clip.alt": {
       "h": "0bf34024dfb1",
       "t": "OpenPencil में बनाया Weekend ferry कार्ड। नारंगी Boarding बैज चुनकर Fill के बगल में प्लस पर क्लिक करने से धूसर फ़िल जुड़ता है जो नारंगी को ढकता है। Edit मेनू में Undo नारंगी वापस लाता है।"
     },
-    "alt:figma:app:openpencil.slides[3].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil में बनाया Weekend ferry कार्ड। नारंगी Boarding बैज चुनकर Fill के बगल में प्लस पर क्लिक करने से धूसर फ़िल जुड़ता है जो नारंगी को ढकता है। Edit मेनू में Undo नारंगी वापस लाता है।"
-    },
-    "alt:figma:app:openpencil.slides[0].caption": {
+    "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
       "t": "संपादित करने के लिए टेक्स्ट चुनें। OpenPencil चेतावनी देता है कि यहाँ पाँच फ़ॉन्ट अनुपस्थित या बदले हुए हैं।"
     },
-    "alt:figma:app:openpencil.slides[1].caption": {
+    "alt:figma:app:openpencil.slides[3].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:app:openpencil.slides[2].clip.alt": {
+      "h": "621c5cce1b39",
+      "t": "OpenPencil में काल्पनिक Weekend फ़ेरी कार्ड। नारंगी Boarding बैज और उसका लेबल Book seats बटन से आगे दाईं ओर खींचे जाते हैं, फिर अपने प्रारंभिक स्थान पर वापस।"
+    },
+    "alt:figma:app:openpencil.slides[4].alt": {
+      "h": "6072f982b94c",
+      "t": "OpenPencil में Color, Navigation और User Status विकल्पों के साथ चुना गया IT-Wallet हेडर और पाँच अनुपस्थित या बदले हुए फ़ॉन्टों के बारे में चेतावनी"
+    },
+    "alt:figma:app:openpencil.slides[4].caption": {
       "h": "bb06c9f31f99",
       "t": "एक चुना गया हेडर कंपोनेंट, उसी फ़ॉन्ट चेतावनी के साथ।"
+    },
+    "alt:figma:app:openpencil.slides[4].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
     }
   }
 }

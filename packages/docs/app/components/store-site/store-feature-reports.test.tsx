@@ -786,8 +786,8 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
     const view = render(<ComparisonQuestions slug={slug} />);
     const answers = view.container.querySelectorAll("details");
     // oracle-change: The Figma guide also explains offline prototype export.
-    // oracle-change: The checked Miro guide answers seven questions.
-    expect(answers.length).toBe({ figma: 6, miro: 7 }[slug] ?? 5);
+    // oracle-change: The Miro guide answers eight questions. One links to the tldraw guide.
+    expect(answers.length).toBe({ figma: 6, miro: 8 }[slug] ?? 5);
     for (const item of answers) {
       expect(item.open).toBe(false);
       const summary = item.querySelector("summary");
@@ -797,7 +797,7 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
       expect(item.open).toBe(true);
       expect(item.querySelector("a")?.getAttribute("href")).toMatch(
         // oracle-change: The Figma guide’s first answer links to FigCraft in the Store.
-        /^(#|https:\/\/|\/apps\/store\/figcraft\/$|\/apps\/reviews\/(?:compositor|photocraft)\/(?:#template-test)?$)/,
+        /^(#|https:\/\/|\/apps\/store\/figcraft\/$|\/apps\/alternatives\/tldraw\/$|\/apps\/reviews\/(?:compositor|photocraft)\/(?:#template-test)?$)/,
       );
     }
   },

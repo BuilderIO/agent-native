@@ -364,14 +364,6 @@
       "h": "fe8e421e0918",
       "t": "Zettlr でプロジェクトを設定する方法"
     },
-    "gr:reviews/stackedit:Typora:Development.s": {
-      "h": "e6d09f6b428f",
-      "t": "Typora は2026年4月にバージョン 1.13、7月に 1.14 を公開しましたが、更新履歴の一部には日付が記載されていません。"
-    },
-    "gr:reviews/stackedit:Typora:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開情報なし"
-    },
     "rev:stackedit:speed": {
       "h": "1919390e6960",
       "t": "Mac 上で StackEdit と Zettlr の速度を計測しました。Typora はこのテストに含まれていません。"

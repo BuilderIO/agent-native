@@ -340,14 +340,6 @@
       "h": "1955102a41cf",
       "t": "수업과 튜토리얼을 만들려는 경우"
     },
-    "gr:reviews/clips:Agent-Native Clips:Performance.s": {
-      "h": "ef684bf5150c",
-      "t": "업로드, 영상 처리, 대기록 작성에 걸리는 시간은 네트워크와 서버 트래픽에 따라 달라집니다. Loom과 Agent-Native Clips의 환경을 동일하게 유지할 수는 없습니다."
-    },
-    "gr:reviews/clips:Agent-Native Clips:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
     "gr:reviews/clips:Agent-Native Clips:User feedback.s": {
       "h": "6c055688d199",
       "t": "Agent-Native 팀 외부 사용자의 최근 직접 사용 후기는 찾지 못했습니다."
@@ -365,18 +357,10 @@
       "t": "아직 테스트할 수 없음"
     },
     "gr:reviews/clips:Loom:Performance.s": {
-      "h": "ef684bf5150c",
-      "t": "업로드, 영상 처리, 대기록 작성에 걸리는 시간은 네트워크와 서버 트래픽에 따라 달라집니다. Loom과 Agent-Native Clips의 환경을 동일하게 유지할 수는 없습니다."
+      "h": "3f06c685f7e4",
+      "t": "이 로컬 영상들로 Loom의 시간은 측정하지 않았습니다."
     },
     "gr:reviews/clips:Loom:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
-    "gr:reviews/clips:Cap:Performance.s": {
-      "h": "e391b8d88106",
-      "t": "Cap은 컴퓨터에 녹화하고 Loom은 서버에 영상을 저장하며 Clips는 직접 연결한 저장 공간을 사용합니다. 따라서 대기 시간은 앱이 아니라 연결과 저장 공간을 측정하게 됩니다."
-    },
-    "gr:reviews/clips:Cap:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
     },
@@ -435,6 +419,10 @@
     "rev:clips:rep:fb[0].miss": {
       "h": "466c8bd293f1",
       "t": "**자체 스토리지에서의 재생이 한 사람에게 실패했습니다.** 이는 지금은 닫힌 GitHub 버그 보고서로, 저희는 그런 것을 리뷰로 세지 않습니다."
+    },
+    "rev:clips:perf": {
+      "h": "a8e1051996d9",
+      "t": "Cap은 20초짜리 영상을 1.55초 만에 내보냈고, Clips는 12.93초가 걸렸습니다. 두 앱 모두 새 영상을 만들었습니다. Clips가 만든 파일이 더 작았습니다. 6.3 MB 대 18.5 MB였습니다. 두 앱 모두 2분짜리 영상을 가져오는 데 10초가 약간 안 되는 시간이 걸렸습니다."
     }
   }
 }

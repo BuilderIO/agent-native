@@ -587,6 +587,10 @@
     "cmp:substance-3d-designer:fb[0].q[1].source": {
       "h": "d558ec2c8ab0",
       "t": "Blender Artists, 2017"
+    },
+    "alt:substance-3d-designer:app:material-maker.slides[1].alt": {
+      "h": "b385ba48d428",
+      "t": "Material Maker 1.8 लकड़ी का मैटेरियल बना रहा है, बीच में Warp और Blend ब्लॉक जुड़े हुए हैं, बाईं ओर ब्लॉक लाइब्रेरी है, और नीचे दाईं ओर 3D पूर्वावलोकन में एक गोल किनारों वाले क्यूब पर लकड़ी का दाना दिख रहा है"
     }
   }
 }

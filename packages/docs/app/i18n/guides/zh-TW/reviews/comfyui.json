@@ -340,14 +340,6 @@
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },
-    "gr:reviews/comfyui:Midjourney:Development.s": {
-      "h": "d82008e7ce86",
-      "t": "我們確認了 Midjourney 網頁版在 4 月、6 月和 7 月有變更。我們無法驗證其他九個月。"
-    },
-    "gr:reviews/comfyui:Midjourney:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開記錄"
-    },
     "gr:reviews/comfyui:Midjourney:Performance.s": {
       "h": "db9b34e49aca",
       "t": "Midjourney 在自己的伺服器上產生圖片，而 ComfyUI 通常使用您的電腦，因此測試時間主要反映的是機器效能。"

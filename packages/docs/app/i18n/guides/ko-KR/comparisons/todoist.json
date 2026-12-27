@@ -101,8 +101,8 @@
       "t": "Super Productivity는 **모든 작업에 타이머가 있고 하루별 계획을 세울 수 있는** 무료 할 일 목록 앱입니다."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "1363c0a1559b",
-      "t": "웹 앱의 Super Productivity Today 화면: Sketch the garden layout 타이머가 실행 중이며 예상 시간 30분 중 1분을 사용한 것으로 표시되고, 헤더의 Working today에는 1분이 표시됩니다"
+      "h": "f01b11d7fc7a",
+      "t": "Super Productivity 웹 앱을 타이트하게 크롭한 화면: 실행 중인 'Sketch the garden layout' pill에 일시정지 버튼이 있고, Without break 1m, 10m와 15m라는 추정값이 보이며, 30m 추정값에 대해 1m를 사용한 것으로 표시된 강조된 작업 행이 있다"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -209,20 +209,20 @@
       "t": "Vikunja는 **자체 서버에서 운영할 수 있는 공유 프로젝트**를 위한 무료 작업 관리 앱입니다."
     },
     "alt:todoist:app:vikunja.slides[0].alt": {
-      "h": "eb537961d095",
-      "t": "Permission 메뉴가 Read only로 열린 상태의 Vikunja 링크 공유 폼입니다. Read & write와 Admin도 선택지로 제공되고, 선택 사항인 비밀번호 입력란은 비어 있습니다"
+      "h": "f0ac7fa97c24",
+      "t": "12월 21일부터 30일까지 타임라인에 막대로 전시 업무 열 개가 있는 Vikunja 화면"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
       "h": "588e66a7e159",
       "t": "보드에서 카드로 전시 업무가 있는 Vikunja 화면"
     },
     "alt:todoist:app:vikunja.slides[2].alt": {
-      "h": "e0b62e15486c",
-      "t": "목록으로 전시 업무가 있는 Vikunja 화면"
+      "h": "eb537961d095",
+      "t": "Permission 메뉴가 Read only로 열린 상태의 Vikunja 링크 공유 폼입니다. Read & write와 Admin도 선택지로 제공되고, 선택 사항인 비밀번호 입력란은 비어 있습니다"
     },
     "alt:todoist:app:vikunja.slides[3].alt": {
-      "h": "f0ac7fa97c24",
-      "t": "12월 21일부터 30일까지 타임라인에 막대로 전시 업무 열 개가 있는 Vikunja 화면"
+      "h": "e0b62e15486c",
+      "t": "목록으로 전시 업무가 있는 Vikunja 화면"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -691,10 +691,6 @@
     "alt:todoist:app:vikunja.slides[4].alt": {
       "h": "e01ddd65537d",
       "t": "테이블에 전시 업무가 있는 Vikunja 화면"
-    },
-    "alt:todoist:app:super-productivity.slides[0].caption": {
-      "h": "4dae5bf2ee75",
-      "t": "정원 레이아웃 스케치는 지금까지 1분이 걸렸으며 30분 예상과 비교됩니다."
     }
   }
 }

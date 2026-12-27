@@ -483,6 +483,10 @@
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",
       "t": "يدعم DesignCraft نصوصه البرمجية ومساعدي الذكاء الاصطناعي. ولا تعمل فيه إضافات InDesign أو نصوصه البرمجية."
+    },
+    "rev:designcraft:slides[1].alt": {
+      "h": "c6adb9d38739",
+      "t": "صفحة مجلة بإضاءة Coastal في DesignCraft مع صورة منارة، وإطارات نصية مظللة عبر الأعمدة ولوحة Paragraph Styles على اليمين"
     }
   }
 }

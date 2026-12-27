@@ -340,14 +340,6 @@
       "h": "1955102a41cf",
       "t": "适合制作课程和教程"
     },
-    "gr:reviews/clips:Agent-Native Clips:Performance.s": {
-      "h": "ef684bf5150c",
-      "t": "上传、视频处理和生成文字稿所需的等待时间取决于网络和服务器流量，而这些因素无法在 Loom 和 Agent-Native Clips 之间保持一致。"
-    },
-    "gr:reviews/clips:Agent-Native Clips:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
     "gr:reviews/clips:Agent-Native Clips:User feedback.s": {
       "h": "6c055688d199",
       "t": "我们没有找到 Agent-Native 团队以外用户近期的亲身体验报告。"
@@ -365,18 +357,10 @@
       "t": "暂时无法测试"
     },
     "gr:reviews/clips:Loom:Performance.s": {
-      "h": "ef684bf5150c",
-      "t": "上传、视频处理和生成文字稿所需的等待时间取决于网络和服务器流量，而这些因素无法在 Loom 和 Agent-Native Clips 之间保持一致。"
+      "h": "3f06c685f7e4",
+      "t": "我们没有用这些本地视频对 Loom 计时。"
     },
     "gr:reviews/clips:Loom:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
-    "gr:reviews/clips:Cap:Performance.s": {
-      "h": "e391b8d88106",
-      "t": "Cap 在您的电脑上录制，Loom 将视频存储在自己的服务器上，而 Clips 使用您自行连接的存储空间，因此等待时间反映的是连接和存储状况，而不是应用本身。"
-    },
-    "gr:reviews/clips:Cap:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
     },
@@ -435,6 +419,10 @@
     "rev:clips:rep:fb[0].miss": {
       "h": "466c8bd293f1",
       "t": "**一位用户自行存储的播放失败。** 这是 GitHub 上的一份 bug 报告，现已关闭，我们不将其计为评测。"
+    },
+    "rev:clips:perf": {
+      "h": "a8e1051996d9",
+      "t": "Cap 导出一个 20 秒的视频用了 1.55 秒，Clips 则用了 12.93 秒。两者都生成了新视频。Clips 生成的文件更小，为 6.3 MB，而 Cap 为 18.5 MB。两款应用导入一个两分钟的视频都用了不到十秒。"
     }
   }
 }

@@ -32,12 +32,19 @@ export const calendar: AppGuide = {
     height: 1149,
     alt: "A synthetic working week in Agent-Native Calendar with colored event blocks and three suggested focus blocks along the bottom from the optional Focus Blocks mod",
   },
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/calendar/calendar-week.jpg",
+      width: 1545,
+      height: 748,
+      alt: "Agent-Native Calendar’s week view with two time zones beside three events, Studio planning, Review new concepts and Design workshop",
+    },
+  ],
   originalLead:
     "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
   hideOriginalGallery: true,
   headline: "What does Agent-Native Calendar look like?",
-  body: "**It opens onto a color-coded weekly grid much like Google Calendar**, with day, week and month views, teammate calendars in the sidebar and a command bar for jumping to events.\n\nThe focus times along the bottom of the opening picture come from the optional Focus Blocks mod.",
+  body: "**It opens onto a color-coded weekly grid much like Google Calendar**, with day, week and month views, teammate calendars in the sidebar and a command bar for jumping to events.\n\nIn the web app, we put Los Angeles and Amsterdam time side by side. The design workshop starts at 8 a.m. in Los Angeles and 5 p.m. in Amsterdam. The suggested times in the opening picture come from the optional Focus Blocks mod.",
   result:
     "**Everyday planning stays on the same schedule you already use.** Overlay connected Google accounts, compare teammate calendars, set working locations and switch time zones without moving events out of Google Calendar.",
   snag: "**Phone alerts and repeating events in .ics files still need Google Calendar.** Agent-Native Calendar has no phone app, and it rejected all four repeating-event files we tried.",

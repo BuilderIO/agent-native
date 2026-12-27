@@ -101,8 +101,8 @@
       "t": "Super Productivity قائمة مهام مجانية فيها **مؤقّت لكل مهمة وخطة لكل يوم**."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "1363c0a1559b",
-      "t": "شاشة Today في Super Productivity ضمن تطبيق الويب: المؤقت يعمل على مهمة Sketch the garden layout، ويعرض 1m مقضاة مقابل تقديرها 30m، وتظهر Working today بقيمة 1m في الترويسة"
+      "h": "f01b11d7fc7a",
+      "t": "تطبيق ويب Super Productivity بقص ضيق: عنصر المهام الجارية 'Sketch the garden layout' مع زر الإيقاف المؤقت، وعبارة 'Without break 1m'، وتقديرات 10m و15m، وصف المهمة المظلل الذي يبين أن 1m قد انقضت مقابل تقديرها البالغ 30m"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -209,20 +209,20 @@
       "t": "Vikunja تطبيق مهام مجاني لـ **مشاريع مشتركة يمكنك تشغيلها على خادمك الخاص**."
     },
     "alt:todoist:app:vikunja.slides[0].alt": {
-      "h": "eb537961d095",
-      "t": "نموذج مشاركة الرابط في Vikunja مع قائمة Permission مفتوحة على Read only، مع عرض Read & write وAdmin أيضًا، وحقل كلمة مرور اختياري فارغ"
+      "h": "f0ac7fa97c24",
+      "t": "Vikunja مع عشر مهام معرض كأعمدة على خط زمني من 21 إلى 30 ديسمبر"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
       "h": "588e66a7e159",
       "t": "Vikunja مع مهام المعرض كبطاقات على لوحة"
     },
     "alt:todoist:app:vikunja.slides[2].alt": {
-      "h": "e0b62e15486c",
-      "t": "Vikunja مع مهام المعرض كقائمة"
+      "h": "eb537961d095",
+      "t": "نموذج مشاركة الرابط في Vikunja مع قائمة Permission مفتوحة على Read only، مع عرض Read & write وAdmin أيضًا، وحقل كلمة مرور اختياري فارغ"
     },
     "alt:todoist:app:vikunja.slides[3].alt": {
-      "h": "f0ac7fa97c24",
-      "t": "Vikunja مع عشر مهام معرض كأعمدة على خط زمني من 21 إلى 30 ديسمبر"
+      "h": "e0b62e15486c",
+      "t": "Vikunja مع مهام المعرض كقائمة"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -691,10 +691,6 @@
     "alt:todoist:app:vikunja.slides[4].alt": {
       "h": "e01ddd65537d",
       "t": "Vikunja مع مهام المعرض في جدول"
-    },
-    "alt:todoist:app:super-productivity.slides[0].caption": {
-      "h": "4dae5bf2ee75",
-      "t": "استغرق رسم مخطط الحديقة 1 دقيقة حتى الآن، مقابل تقدير 30 دقيقة."
     }
   }
 }

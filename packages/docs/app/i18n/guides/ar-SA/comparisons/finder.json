@@ -329,12 +329,12 @@
       "t": "أفضل بدائل Finder"
     },
     "orig:finder:win.alt": {
-      "h": "8652ff1a0d8c",
-      "t": "عرض Finder على هيئة قائمة، وفيه Sample1 وSample1 copy داخل مجلد Run1"
+      "h": "d009cc90b973",
+      "t": "Finder في عرض المعرض مفتوح على صورة Pine ridge من Print selections، مع لوحة المعلومات وشريط صور لثلاثة عناصر مختارة في الأسفل"
     },
     "orig:finder:slides[0].alt": {
-      "h": "8652ff1a0d8c",
-      "t": "عرض Finder على هيئة قائمة، وفيه Sample1 وSample1 copy داخل مجلد Run1"
+      "h": "d009cc90b973",
+      "t": "Finder في عرض المعرض مفتوح على صورة Pine ridge من Print selections، مع لوحة المعلومات وشريط صور لثلاثة عناصر مختارة في الأسفل"
     },
     "orig:finder:ch[0].fit": {
       "h": "03ff28c4b748",
@@ -592,14 +592,6 @@
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
     },
-    "gr:alternatives/finder:Finder:Development.s": {
-      "h": "b9368a989ba8",
-      "t": "أكدنا تحديثات Finder في ثلاثة أشهر ولا تحديثات في خمسة أشهر أخرى. ولم نتمكن من معرفة ما إذا كان Finder قد تغير في الأشهر الأربعة المتبقية."
-    },
-    "gr:alternatives/finder:Finder:Development.st": {
-      "h": "5f1009f86533",
-      "t": "لا سجل عام"
-    },
     "gr:alternatives/finder:RustyFiles:Compatibility.s": {
       "h": "7ca8c1f83565",
       "t": "التطبيقات الثلاثة تعمل مع ملفاتك الحالية. لم نختبر مدى انتقال المفضلات والاختصارات والإعدادات."
@@ -639,6 +631,18 @@
     "cmp:finder:fb[1].miss": {
       "h": "0c0724995826",
       "t": "**السحب والإفلات موثوقان.** أفاد أحد مستخدمي Windows 11 بأن بدء سحب الملفات أو المجلدات يفشل أحيانًا."
+    },
+    "alt:finder:orig.slides[0].alt": {
+      "h": "d009cc90b973",
+      "t": "Finder في عرض المعرض مفتوح على صورة Pine ridge من Print selections، مع لوحة المعلومات وشريط صور لثلاثة عناصر مختارة في الأسفل"
+    },
+    "alt:finder:orig.slides[1].alt": {
+      "h": "ab4871343374",
+      "t": "نافذتا Finder جنباً إلى جنب: مجلدات وصور Coast Field Guide على اليسار، وعرض معرض Print selections على اليمين"
+    },
+    "orig:finder:slides[1].alt": {
+      "h": "ab4871343374",
+      "t": "نافذتا Finder جنباً إلى جنب: مجلدات وصور Coast Field Guide على اليسار، وعرض معرض Print selections على اليمين"
     }
   }
 }

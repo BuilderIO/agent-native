@@ -587,6 +587,10 @@
     "cmp:substance-3d-designer:fb[0].q[1].source": {
       "h": "d558ec2c8ab0",
       "t": "Blender Artists、2017年"
+    },
+    "alt:substance-3d-designer:app:material-maker.slides[1].alt": {
+      "h": "b385ba48d428",
+      "t": "Material Maker 1.8 で木材マテリアルを作成中。中央には Warp と Blend のブロックが接続され、左側にはブロックライブラリがあり、右下の 3D プレビューでは角の丸いキューブ上に木目が表示されています。"
     }
   }
 }

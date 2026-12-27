@@ -707,6 +707,10 @@
     "cmp:amplitude:add[0].gn[PostHog]": {
       "h": "ddd5eb50fc5a",
       "t": "Cronometramos o PostHog auto-hospedado. A Store conecta ao PostHog Cloud."
+    },
+    "orig:amplitude:win.alt": {
+      "h": "3d5c7bf444e3",
+      "t": "O funil do Amplitude mostra que 53.3% dos visitantes chegam à ativação depois de se cadastrar"
     }
   }
 }

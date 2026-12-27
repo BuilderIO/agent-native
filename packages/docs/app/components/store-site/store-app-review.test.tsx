@@ -710,3 +710,14 @@ it("shows a different view below the opening on Loom and Lightroom", async () =>
     "darktable-compare-clip.webp",
   );
 });
+
+it.each([
+  ["figma", "figcraft", "figcraft-developer.webp"],
+  ["figma", "openpencil", "openpencil.webp"],
+  ["todoist", "super-productivity", "super-productivity-timer"],
+])("keeps the selected still ahead of videos on %s", async (slug, id, src) => {
+  const root = await servedPage(slug);
+  const figure = root.querySelector(`#option-${id} figure`);
+  expect(figure?.querySelector("img")?.getAttribute("src")).toContain(src);
+  expect(figure?.querySelectorAll("button").length).toBeGreaterThan(1);
+});

@@ -21,8 +21,8 @@
       "t": "Agent-Native Calendar는 어떻게 보이나요?"
     },
     "rev:calendar:body": {
-      "h": "e262500ca49f",
-      "t": "**색상 코딩된 주간 그리드를 Google Calendar와 비슷하게 열어 줍니다.** 일, 주, 월 보기, 사이드바의 동료 캘린더, 이벤트로 이동하는 명령 바를 제공합니다.\n\n오프닝 그림 하단의 집중 시간은 선택 사항인 Focus Blocks 모드에서 옵니다."
+      "h": "6574d44e299a",
+      "t": "**Google Calendar와 매우 비슷하게 색상으로 구분된 주간 그리드로 열립니다**, 일, 주, 월 보기, 사이드바의 팀원 캘린더, 일정으로 이동하는 명령줄이 함께 있습니다.\n\n웹 앱에서는 Los Angeles와 Amsterdam 시간을 나란히 표시했습니다. 디자인 워크숍은 Los Angeles 오전 8시, Amsterdam 오후 5시에 시작합니다. 첫 그림의 제안된 시간은 선택 사항인 Focus Blocks 모드에서 온 것입니다."
     },
     "rev:calendar:result": {
       "h": "36a198b3144e",
@@ -491,6 +491,10 @@
     "rev:calendar:story:bookings.b[2].img[0].alt": {
       "h": "e048e67111ed",
       "t": "Google Calendar에서 예약을 차단할 캘린더를 선택하는 방법을 보여 주는 Google의 그림"
+    },
+    "rev:calendar:slides[0].alt": {
+      "h": "9756b198f78b",
+      "t": "시간대 두 개가 나란히 있고 Studio planning, Review new concepts, Design workshop 일정 세 개가 있는 Agent-Native Calendar의 주간 보기"
     }
   }
 }

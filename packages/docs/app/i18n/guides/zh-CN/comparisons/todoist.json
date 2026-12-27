@@ -101,8 +101,8 @@
       "t": "Super Productivity 是免费的任务清单，**每项任务都带计时器，还能为每天制定计划**。"
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "1363c0a1559b",
-      "t": "网页应用中 Super Productivity 的 Today 界面：计时器正在为 Sketch the garden layout 计时，显示已花费 1m，预估为 30m，标题栏中的 Working today 显示为 1m"
+      "h": "f01b11d7fc7a",
+      "t": "Super Productivity 网页应用的紧凑裁切画面：正在运行的“Sketch the garden layout”标签上带有暂停按钮、“Without break 1m”、10m 和 15m 的估时，以及高亮的任务行显示已花了 1m，对应的估时是 30m"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -209,20 +209,20 @@
       "t": "Vikunja 是免费的任务应用，适合用于**可在自己的服务器上运行的共享项目**。"
     },
     "alt:todoist:app:vikunja.slides[0].alt": {
-      "h": "eb537961d095",
-      "t": "Vikunja 的链接共享表单中，Permission 菜单展开，选中 Read only，同时还提供 Read & write 和 Admin，还有一个为空的可选密码字段"
+      "h": "f0ac7fa97c24",
+      "t": "Vikunja 十条展览任务从 12 月 21 日到 30 日的时间线条"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
       "h": "588e66a7e159",
       "t": "Vikunja 看板上展览任务卡片"
     },
     "alt:todoist:app:vikunja.slides[2].alt": {
-      "h": "e0b62e15486c",
-      "t": "Vikunja 展览任务列表"
+      "h": "eb537961d095",
+      "t": "Vikunja 的链接共享表单中，Permission 菜单展开，选中 Read only，同时还提供 Read & write 和 Admin，还有一个为空的可选密码字段"
     },
     "alt:todoist:app:vikunja.slides[3].alt": {
-      "h": "f0ac7fa97c24",
-      "t": "Vikunja 十条展览任务从 12 月 21 日到 30 日的时间线条"
+      "h": "e0b62e15486c",
+      "t": "Vikunja 展览任务列表"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -691,10 +691,6 @@
     "alt:todoist:app:vikunja.slides[4].alt": {
       "h": "e01ddd65537d",
       "t": "Vikunja 展览任务表格"
-    },
-    "alt:todoist:app:super-productivity.slides[0].caption": {
-      "h": "4dae5bf2ee75",
-      "t": "绘制花园布局这个任务目前用了 1 分钟，而预估时间是 30 分钟。"
     }
   }
 }

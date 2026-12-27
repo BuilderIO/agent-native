@@ -984,14 +984,6 @@
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
     },
-    "gr:alternatives/lucidchart:Lucidchart:Development.s": {
-      "h": "685125390abc",
-      "t": "تغطي ملاحظات الإصدار عدة تطبيقات من Lucid، لذلك لم نتمكن من التحقق من الأشهر التي شهدت تحديثات لـ Lucidchart."
-    },
-    "gr:alternatives/lucidchart:Lucidchart:Development.st": {
-      "h": "5f1009f86533",
-      "t": "لا يوجد سجل منشور"
-    },
     "gr:alternatives/lucidchart:Lucidchart:Performance.s": {
       "h": "6e07ce0cc0f1",
       "t": "قِسنا أداء draw.io وExcalidraw دون اتصال بالإنترنت على نسخ محلية. يعمل Lucidchart عبر الإنترنت ويتطلب حسابًا، لذلك لم يكن ضمن ذلك الاختبار."

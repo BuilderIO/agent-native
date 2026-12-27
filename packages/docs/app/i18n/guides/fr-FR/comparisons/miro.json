@@ -653,16 +653,16 @@
       "t": "L'annonce de Miro"
     },
     "cmp:miro:qa[6][0]": {
-      "h": "8fd6293c2746",
-      "t": "Qui devrait changer, et qui devrait rester avec Miro ?"
+      "h": "ef439610b195",
+      "t": "Et tldraw comme alternative à Miro ?"
     },
     "cmp:miro:qa[6][1]": {
-      "h": "54971364910a",
-      "t": "**Passez à Excalidraw si vous croquez surtout et expliquez les choses en petits groupes**, et à Mermaid Live Editor si vos diagrammes vivent à côté de documents ou de code. Vous pouvez utiliser les deux, car Excalidraw ouvre le texte Mermaid. **Restez avec Miro si vous menez des ateliers** ou gardez des tableaux dans lesquels toute une équipe vit. Ses votes, modèles et connexions à d'autres applications n'ont pas d'équivalent gratuit ici."
+      "h": "55f1a8380e11",
+      "t": "**tldraw est un autre tableau blanc gratuit**, avec plusieurs pages dans un même dessin et une application de bureau, même si nous ne l'avons pas testé face à Miro ici."
     },
     "cmp:miro:qa[6][2]": {
-      "h": "6731602c2a75",
-      "t": "Tout ce que les plans de Miro incluent"
+      "h": "8263cdc5af0b",
+      "t": "Notre guide des alternatives à tldraw"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
       "h": "ad49c514926b",
@@ -699,6 +699,18 @@
     "cmp:miro:speed[Excalidraw]": {
       "h": "d6b324697c9f",
       "t": "La note de vitesse d'Excalidraw vient de notre test de plan de places avec tldraw. Les deux éditeurs fonctionnaient hors ligne dans nos propres pages de test avec 3,240 places par diagramme. Miro ne faisait pas partie de ce test."
+    },
+    "cmp:miro:qa[7][0]": {
+      "h": "8fd6293c2746",
+      "t": "Qui devrait changer, et qui devrait rester avec Miro ?"
+    },
+    "cmp:miro:qa[7][1]": {
+      "h": "54971364910a",
+      "t": "**Passez à Excalidraw si vous croquez surtout et expliquez les choses en petits groupes**, et à Mermaid Live Editor si vos diagrammes vivent à côté de documents ou de code. Vous pouvez utiliser les deux, car Excalidraw ouvre le texte Mermaid. **Restez avec Miro si vous menez des ateliers** ou gardez des tableaux dans lesquels toute une équipe vit. Ses votes, modèles et connexions à d'autres applications n'ont pas d'équivalent gratuit ici."
+    },
+    "cmp:miro:qa[7][2]": {
+      "h": "6731602c2a75",
+      "t": "Tout ce que les plans de Miro incluent"
     }
   }
 }

@@ -21,8 +21,8 @@
       "t": "Agent-Native Mail の画面はどんな感じ？"
     },
     "rev:mail:body": {
-      "h": "bf8fe65d3bb0",
-      "t": "**より静かなGmailのように感じられます。各会話は1行で表示され、既存のGmailラベルが使え、Add Splitでカスタムタブを作成できます。**\n\n冒頭の画像のHigh、Medium、LowグループはオプションのPriority Inboxモッドによるもので、浮動する返信ボックスはDocked Composeによるものです。"
+      "h": "9795728350d2",
+      "t": "**落ち着いた Gmail のような感覚です。スレッドごとに 1 行で表示され、既存の Gmail ラベルが使え、Add Split でカスタムタブを作成できます。**\n\nワークショップのアジェンダはウェブアプリで作成し、未送信のままにしました。最初の画像にある High、Medium、Low のグループは Priority Inbox mod によるものです。2 番目のギャラリー画像にある返信ボックスは Docked Compose によるものです。"
     },
     "rev:mail:result": {
       "h": "a4b2bc9a882e",
@@ -45,8 +45,8 @@
       "t": "**コンピューターで複数のGmailアカウントを扱っている場合は、Agent-Native Mailをお試しください。** Gmailアドレスを離れることなく、すべてを対象にした1回の検索、キーボードによる仕分け、カスタム受信トレイ分割が欲しい場合に適しています。\n\n**Chromeでのオフラインアクセスや、電話とデスクトップで1つのアプリに頼っている場合は、Gmailを使い続けてください。** 1つの受信トレイで散らかりを減らしたいだけなら、まずGmailのPromotionsタブとSocialタブをオフにしてください。"
     },
     "rev:mail:feedback": {
-      "h": "6f3e43c5b72b",
-      "t": "Builder.ioはAgent-Native Mailを作成し、このサイトを運営しています。当社は自社アプリも、他のアプリと同じルールで評価します。\n\nAgent-Native Mailの説明は、Apps & Modsのリスティング、オープンソースのテンプレートコード、合成メールを使用した公開スクリーンショットに基づいています。ライブのGmailアカウントや、画像に写っているモッド（Priority Inbox、Docked Compose、Unanswered questions、Split Reading Pane）はテストしていません。Gmailの機能の説明はGoogleのヘルプページに基づいています。"
+      "h": "e9e467846fc2",
+      "t": "Builder.io は Agent-Native Mail を開発し、このサイトを運営しています。自社アプリも、他のアプリと同じ基準で評価しています。\n\nAgent-Native Mail の説明は、Apps & Mods の一覧、オープンソースのテンプレートコード、および合成メールを使用した公開スクリーンショットに基づいています。テストした Gmail アカウントは 1 つです。複数アカウントを横断する検索や、画像に写っている mod（Priority Inbox、Docked Compose、Unanswered questions、Split Reading Pane）は試していません。Gmail の機能説明は Google のヘルプページに基づいています。"
     },
     "rev:mail:desc": {
       "h": "6c6045fda8c9",
@@ -81,20 +81,16 @@
       "t": "オプションのPriority Inboxモッドを搭載したAgent-Native Mail。合成メッセージの上にAll、Important、Other、Studioタブがあり、High、Medium、Lowにグループ化されたメッセージが表示されています"
     },
     "rev:mail:slides[0].alt": {
-      "h": "dc801212e924",
-      "t": "Agent-Native Mailの1行受信トレイリスト。All、Important、Add Splitタブがあり、合成メール上にSend、Send later、Remind meを表示するドッキングした返信下書きがあります"
-    },
-    "rev:mail:slides[0].caption": {
-      "h": "342da78b4b1e",
-      "t": "当社のDocked Composeモッドと一緒に表示されています。"
+      "h": "7faf8a157e9a",
+      "t": "To フィールドが空で、下書きの下に Send、Send later、Remind me が表示された、Agent-Native Mail の未送信のワークショップアジェンダ"
     },
     "rev:mail:method[0][0]": {
       "h": "312d8727c8da",
       "t": "Web版Gmailのアップデートを5か月で確認しました。Googleの発表からは、すべての展開がいつ完了したかは分かりません。"
     },
     "rev:mail:method[1][0]": {
-      "h": "81cdaad0e44d",
-      "t": "Apps & Modsのリスティング、オープンソースのテンプレートコード、合成メールの公開スクリーンショットを使用しました。ライブのGmailアカウントや画像に写っているモッドはテストしていません。"
+      "h": "907d602441c3",
+      "t": "Apps & Mods の一覧、オープンソースのテンプレートコード、および合成メールを使用した公開スクリーンショットを使用しました。テストした Gmail アカウントは 1 つです。複数アカウントを横断する検索や、画像に写っている mod は試していません。"
     },
     "rev:mail:method[2][0]": {
       "h": "a24f4c84bbc4",
@@ -157,8 +153,8 @@
       "t": "記載あり"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "e528170bbace",
-      "t": "**複数のGmailアカウントのメッセージを一緒に確認し、検索します。** Mailプロジェクトとテンプレートコードに記載されています。ライブアカウントではテストしていません。"
+      "h": "3c8683ae4264",
+      "t": "**複数の Gmail アカウントからのメッセージをまとめて表示・検索できます。**Mail プロジェクトとテンプレートコードに記載されています。検索のテストは 1 つのアカウントのみで行いました。"
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",
@@ -300,14 +296,6 @@
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
     },
-    "gr:reviews/mail:Agent-Native Mail:Performance.s": {
-      "h": "495485d3b95b",
-      "t": "Agent-Native MailはGmailアカウント内のメールを開くため、どちらのアプリもGoogleのサーバーに依存します。また、公平に計測できるだけのメール数が入ったテスト用メールボックスもありませんでした。"
-    },
-    "gr:reviews/mail:Agent-Native Mail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "gr:reviews/mail:Agent-Native Mail:User feedback.s": {
       "h": "512665d5a966",
       "t": "Agent-Nativeチーム以外の人によるAgent-Native Mailの最近の一次体験レポートは見つかりませんでした。評価には10件必要です。"
@@ -321,14 +309,6 @@
       "t": "どちらも同じメールボックスを開きます。ルール、署名、設定がどの程度引き継がれるかはテストしていません。"
     },
     "gr:reviews/mail:Gmail:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
-    "gr:reviews/mail:Gmail:Performance.s": {
-      "h": "495485d3b95b",
-      "t": "Agent-Native MailはGmailアカウント内のメールを開くため、どちらのアプリもGoogleのサーバーに依存します。また、公平に計測できるだけのメール数が入ったテスト用メールボックスもありませんでした。"
-    },
-    "gr:reviews/mail:Gmail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
@@ -401,8 +381,8 @@
       "t": "複数のGmailアカウントを一度に検索できますか？"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "30c025822e73",
-      "t": "**はい。複数アカウント検索は、Gmailのウェブアプリでは得られない主要なワークフローです。** Gmailアカウントを複数接続すると、タブを切り替える代わりに1つの受信トレイで会話を一緒に表示します。\n\n1回の検索で、from:やis:unreadなど、Gmailで知っている検索語を使って、接続されたすべてのアカウントをカバーします。Mailプロジェクトにこれが記載されており、ライブアカウントではテストしていません。"
+      "h": "7b41b1546712",
+      "t": "**はい。複数アカウント検索は、Gmail のウェブアプリではできない主要なワークフローです。**複数の Gmail アカウントを接続すると、タブを切り替える代わりに、1 つの受信トレイでそれらのスレッドをまとめて表示できます。\n\n1 回の検索で、from: や is:unread など、Gmail でおなじみの検索語を使って接続済みのすべてのアカウントを対象にできます。Mail プロジェクトにこの機能が記載されており、検索のテストは 1 つのアカウントのみで行いました。"
     },
     "rev:mail:story:keyboard-triage.heading": {
       "h": "302182cab6d9",
@@ -427,6 +407,18 @@
     "rev:mail:story:splits-and-rules.img[0].alt": {
       "h": "2e090d63323f",
       "t": "左に合成会話リストとAdd Splitボタン、右に開かれたスレッドがあるAgent-Native Mail。オプションのSplit Reading Paneモッドを使用しています"
+    },
+    "rev:mail:perf": {
+      "h": "f5b6b65e62cc",
+      "t": "Gmail は受信トレイの最初の 10 行を 1.08 秒で表示しました。Agent-Native Mail は 17.92 秒かかりました。Mail の方が、検索結果の表示と 44 件のメッセージからなるスレッドを開くのが速かったです。"
+    },
+    "rev:mail:slides[1].alt": {
+      "h": "dc801212e924",
+      "t": "Agent-Native Mailの1行受信トレイリスト。All、Important、Add Splitタブがあり、合成メール上にSend、Send later、Remind meを表示するドッキングした返信下書きがあります"
+    },
+    "rev:mail:slides[1].caption": {
+      "h": "342da78b4b1e",
+      "t": "当社のDocked Composeモッドと一緒に表示されています。"
     }
   }
 }

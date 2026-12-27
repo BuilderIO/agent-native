@@ -308,6 +308,14 @@ export const googleChromeAlternatives: AlternativesGuide = {
     firefox: {
       intro:
         "**Firefox is a free open-source browser not built on Chrome’s engine.** It uses its own add-ons, not the Chrome Web Store.",
+      slides: [
+        {
+          src: "/store-preview/guides/google-chrome/firefox-earth.webp",
+          alt: "Firefox on macOS open on NASA's Earth page, with the Earth tab and science.nasa.gov address bar visible above a photo of Earth from space beside the words Earth, Your home. Our mission.",
+          width: 2312,
+          height: 1636,
+        },
+      ],
       review: {
         intro:
           "**Firefox is the main alternative that does not share Chrome’s engine.** Its extensions come from Mozilla’s own add-on collections, so the move is about finding a Firefox version of what you use.",

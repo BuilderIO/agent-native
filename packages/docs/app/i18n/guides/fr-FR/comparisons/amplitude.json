@@ -707,6 +707,10 @@
     "cmp:amplitude:add[0].gn[PostHog]": {
       "h": "ddd5eb50fc5a",
       "t": "Nous avons chronométré PostHog auto-hébergé. Le Store se connecte à PostHog Cloud."
+    },
+    "orig:amplitude:win.alt": {
+      "h": "3d5c7bf444e3",
+      "t": "Le funnel d'Amplitude montre que 53,3 % des visiteurs atteignent l'activation après leur inscription"
     }
   }
 }

@@ -515,6 +515,10 @@
     "alt:google-calendar:app:calendar.slides[0].caption": {
       "h": "83af58472a77",
       "t": "此处展示了我们的 Conflict Preview 模组。"
+    },
+    "orig:google-calendar:win.alt": {
+      "h": "bb6cfa61100d",
+      "t": "Google Calendar 显示了一周内的五个日程，从工作室规划到周五收尾"
     }
   }
 }

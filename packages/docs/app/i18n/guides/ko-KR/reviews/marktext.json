@@ -460,14 +460,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/marktext:Typora:Development.s": {
-      "h": "e6d09f6b428f",
-      "t": "Typora는 2026년 4월에 버전 1.13, 7월에 1.14를 출시했지만, 업데이트 목록 중 일부에는 날짜가 없습니다."
-    },
-    "gr:reviews/marktext:Typora:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개된 기록 없음"
-    },
     "rev:marktext:perfText.summary": {
       "h": "a2fe9e31d281",
       "t": "Linux에서는 **Zettlr가 책 전체를 잘라내고 저장하는 작업에서 가장 빨랐고, MarkText는 HTML 및 PDF 내보내기에서 가장 빨랐습니다.** Zettlr는 잘라내기 및 저장에 약 0.3초가 걸린 반면 MarkText는 약 3.6초가 걸렸습니다. MarkText는 HTML 내보내기에 0.5초 미만이 걸렸고 Zettlr는 약 4.6초가 걸렸으며, PDF는 MarkText가 약 1.8초, Zettlr가 약 5.7초였습니다. 두 내보내기 모두에서 각 앱은 책의 모든 글자를 그대로 유지했고, 잘라내기 작업 후에는 의도한 대로 책의 마지막 줄만 남았습니다."
