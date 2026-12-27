@@ -2,8 +2,8 @@
   "slug": "excel",
   "units": {
     "alt:excel:lead": {
-      "h": "db5c1c8ff66d",
-      "en": "Your monthly report pulls in sales figures and runs a macro before you send it to a colleague. The real cost of leaving Excel depends on **how much of that work you’d have to do by hand**."
+      "h": "85d4f5088b5c",
+      "en": "Your monthly sales report runs on an Excel macro. If you switch to a free spreadsheet, **will the macro still run** or will you have to rebuild it?"
     },
     "alt:excel:overview": {
       "h": "904586be472f",
@@ -318,8 +318,8 @@
       "en": "Which Excel features don’t survive a save in GridCraft?"
     },
     "alt:excel:app:gridcraft.rev.qa[2].a": {
-      "h": "cdbea468d35a",
-      "en": "Its documentation says slicers and timelines are dropped when it saves, along with some color scales, icon sets and data bar settings. Power Pivot data is kept in some files, but you can’t edit or refresh it. Charts can lose some settings too. If a workbook relies on any of those, work on a copy."
+      "h": "dc64e87bed46",
+      "en": "**Work on a copy if you use slicers or timelines.** GridCraft drops both when it saves. It can also drop some color scales, icon sets, data bar settings and chart settings.\n\nSome files keep their Power Pivot data, but you can’t edit or refresh it in GridCraft."
     },
     "alt:excel:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "021f8f355112",
@@ -334,8 +334,8 @@
       "en": "Can GridCraft open old XLS files and files with a password?"
     },
     "alt:excel:app:gridcraft.rev.qa[3].a": {
-      "h": "5e2157235c0a",
-      "en": "Yes to both, according to its documentation, with limits. An old XLS file opens without its charts, pictures and comments, and saves as XLSX. A password-protected XLSX file opens once you enter the password, but the saved copy won’t have one."
+      "h": "c4b5e36505f8",
+      "en": "**A saved copy loses its password.** You can open a protected XLSX file with its password, but you’ll need to protect the copy again.\n\nOlder XLS files open without charts, pictures or comments and save as XLSX."
     },
     "alt:excel:app:gridcraft.rev.qa[3].sources[0]": {
       "h": "fd6ca4e3ae53",

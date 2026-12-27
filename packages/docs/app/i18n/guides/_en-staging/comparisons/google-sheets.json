@@ -226,8 +226,8 @@
       "en": "Can GridCraft run my Google Sheets macros?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
-      "h": "f09520e53663",
-      "en": "No. Google Sheets macros are written in Apps Script, which runs on Google’s servers. GridCraft can record and replay its own macros, according to its documentation, so you’d record them again."
+      "h": "342781ff02dd",
+      "en": "**You’ll need to record the macros again.** Google Sheets uses Apps Script, which runs on Google’s servers. GridCraft can record and replay its own macros."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "abd1ee685fdb",

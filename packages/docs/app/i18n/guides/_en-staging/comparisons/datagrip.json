@@ -2,8 +2,8 @@
   "slug": "datagrip",
   "units": {
     "alt:datagrip:lead": {
-      "h": "0e05c9488a24",
-      "en": "Renaming a column takes seconds. **Can a free SQL editor show you which queries might break** before you make the change?"
+      "h": "e547ed50c00f",
+      "en": "Before you rename a column, DataGrip shows you which queries use it. **Will a free replacement flag the same queries** before you make the change?"
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",

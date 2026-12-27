@@ -26,8 +26,8 @@
       "en": "**It will if you’ve used Pro Tools.** SoundCraft is laid out the same way, with a timeline for arranging and a separate mixer for balancing.\n\nComing from Audacity, expect a learning curve. It looks intimidating until you notice that every voice and every piece of music has the same strip with the same few controls."
     },
     "rev:soundcraft:result": {
-      "h": "2ab7be503dc0",
-      "en": "The maximizer can bring a quiet episode up to a set loudness, which is the last step for most podcasts.\n\nSoundCraft only shows the loudness after export, so check it there and adjust again if you need to."
+      "h": "984dd7efade6",
+      "en": "**The maximizer can bring a quiet episode up to a set loudness**, which is the last step for most podcasts.\n\nSoundCraft only shows the loudness after export, so check it there and adjust again if you need to."
     },
     "rev:soundcraft:snag": {
       "h": "ba1a336365e5",
@@ -38,8 +38,8 @@
       "en": "Features"
     },
     "rev:soundcraft:tradeoff": {
-      "h": "5df3ab981b80",
-      "en": "SoundCraft mixes better than it repairs.\n\n**It has a de-esser and a noise gate, but nothing that learns a fan or a hum and takes it out.** The Agent-Native version can’t record from a microphone either, so do your recording and cleanup somewhere else."
+      "h": "15195fc56c59",
+      "en": "**SoundCraft mixes better than it repairs.** It has a de-esser and a noise gate, but nothing that learns a fan or a hum and takes it out.\n\nThe Agent-Native version can’t record from a microphone either, so do your recording and cleanup somewhere else."
     },
     "rev:soundcraft:takeaway": {
       "h": "2934548b9793",
@@ -50,8 +50,8 @@
       "en": "SoundCraft is a free, open-source mixing studio for finishing a show from clean voices and music. Rescuing noisy recordings and shared team sessions are where Audition differs."
     },
     "rev:soundcraft:v.intro": {
-      "h": "ebb2484eca82",
-      "en": "SoundCraft is a free studio for mixing voices and music, with a fader for every track. Audition can repair a bad recording as well, so dropping the subscription comes down to **how clean your recordings are before you start mixing**."
+      "h": "54da1befb48e",
+      "en": "SoundCraft puts a whole mixing desk on your screen for free, with a fader, EQ and compressor for every voice. Audition can repair a bad recording as well, so dropping the subscription comes down to **how clean your recordings are before you start mixing**."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",
@@ -190,8 +190,8 @@
       "en": "Transfer untested"
     },
     "rev:soundcraft:compat.table.row[0].c[1]": {
-      "h": "152c384f4f62",
-      "en": "Keep the Audition session for editable cuts, fades and effects. Export each track as WAV from the same starting point and check timing in SoundCraft. That transfer is untested here."
+      "h": "062294a7a87e",
+      "en": "Keep the Audition session for editable cuts, fades and effects. Export each track as WAV from the same starting point and check timing in SoundCraft. We haven’t tried that transfer."
     },
     "rev:soundcraft:compat.table.row[1].c[0]": {
       "h": "61391fa3ea30",
@@ -310,8 +310,8 @@
       "en": "Can SoundCraft run my plug-ins?"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "c2d2dff4e801",
-      "en": "**The desktop app from its own site should run VST3, CLAP and Audio Units**, according to its documentation. We haven’t tried any in the Agent-Native version.\n\nCheck both playback and a short export before you count on a plug-in."
+      "h": "60e36dde275a",
+      "en": "**The desktop app from its own site should run VST3, CLAP and Audio Units.** We haven’t tried any plug-ins there or in the Agent-Native version.\n\nCheck both playback and a short export before you count on a plug-in."
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
@@ -366,8 +366,8 @@
       "en": "SoundCraft can’t package a session as an OMF file. Send separate WAV files that start at the same moment."
     },
     "rev:soundcraft:note:macros": {
-      "h": "8f98aa9012a1",
-      "en": "Audition can process a folder of recordings at once. Whether SoundCraft can do the same is unconfirmed."
+      "h": "92cf7820adc9",
+      "en": "Audition can process a folder of recordings at once. SoundCraft can run saved commands, but we haven’t tried that on a folder."
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",

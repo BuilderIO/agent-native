@@ -6,8 +6,8 @@
       "en": "NoteCraft review: can it replace OneNote?"
     },
     "rev:notecraft:edition": {
-      "h": "ec8d5f8dc84d",
-      "en": "Tested December 2026 · NoteCraft 0.0.42 on a Mac (also runs on Windows and Linux, with an Android test version)"
+      "h": "7636bba034b8",
+      "en": "Reviewed December 2026 · Mac (also available on Windows and Linux, with an Android test version)"
     },
     "rev:notecraft:intro": {
       "h": "da72f21762ab",
@@ -34,8 +34,8 @@
       "en": "On a Mac, colored sections separate the pages. Search results stay beside the open page so you can follow a topic across notebooks."
     },
     "rev:notecraft:snag": {
-      "h": "f1ea697d54bb",
-      "en": "Keep a second copy if you use NoteCraft in Agent-Native. The File menu froze, notebook export failed and deleting a page or section gave us a recycle bin error."
+      "h": "cfc2d13a45fa",
+      "en": "Keep a backup outside Agent-Native. We couldn’t export a notebook, the File menu froze and deleting a page or section brought up a recycle bin error. The File menu worked in the newer web version."
     },
     "rev:notecraft:comparison": {
       "h": "5697d03daef4",
@@ -154,8 +154,8 @@
       "en": "What you bring"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "ef6a825ea637",
-      "en": "Check the pages that matter to you, especially pictures and handwriting, before you rely on an imported notebook."
+      "h": "084477145b95",
+      "en": "**Check pictures and handwriting** on the pages you rely on before you put the originals away."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -194,8 +194,8 @@
       "en": "Can I sketch and label a plan?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "2a7d1ff54299",
-      "en": "**You can move labels and pictures independently as a plan changes.** Typed notes stayed in place when we restarted NoteCraft in Agent-Native."
+      "h": "0f50fe9e2f0f",
+      "en": "**You can move a label without moving the picture underneath.** In Agent-Native, our typed notes stayed where we put them even after a restart."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -230,8 +230,8 @@
       "en": "Can NoteCraft find my notes again?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "948adebc5666",
-      "en": "**Search found every page containing the word we looked for.** Results stay beside the open page so you can check several matches without starting over.\n\nNoteCraft says it can also read printed words in Latin letters inside pictures after setup. We haven’t tried that."
+      "h": "c032821f64e9",
+      "en": "**Search keeps your matches beside the open page.** You can check several pages without starting over. Every page with our search word appeared in the results.\n\nAfter setup, NoteCraft also offers search for printed words in Latin letters inside pictures. We haven’t tried that."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",

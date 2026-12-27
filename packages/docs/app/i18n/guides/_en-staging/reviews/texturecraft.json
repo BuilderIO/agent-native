@@ -62,8 +62,8 @@
       "en": "**You can check your painting as you go.** On Mac, a stroke on the flat texture shows up on the 3D model, so you can catch a misplaced mark early."
     },
     "rev:texturecraft:v.good[1]": {
-      "h": "2422f90d79c7",
-      "en": "**You can build a finish without a brush.** TextureCraft’s command-line tool combined materials, fills and masks to give a camera a leather strap, glass lens and worn metal rims."
+      "h": "5aa058b3ad79",
+      "en": "**You can build a finish without a brush.** Layers and masks gave our camera a leather strap, a glass lens and worn metal rims. We made that finish from the command line."
     },
     "rev:texturecraft:v.good[2]": {
       "h": "692ef45ae19b",
@@ -74,8 +74,8 @@
       "en": "**Check that it starts on your PC.** A Windows user reported crashes at startup in earlier releases, before the makers disabled a memory check they suspected."
     },
     "rev:texturecraft:v.bad[1]": {
-      "h": "735a67947730",
-      "en": "**Keep Painter for your material library.** TextureCraft’s file guide doesn’t list an importer for Adobe’s adjustable SBSAR materials."
+      "h": "fe9a2c1131f3",
+      "en": "**Keep Painter for your material library.** We found no documented way to import Adobe’s adjustable SBSAR materials."
     },
     "rev:texturecraft:v.bad[2]": {
       "h": "55d2a9881297",
@@ -242,8 +242,8 @@
       "en": "Can I give painted edges a worn finish?"
     },
     "rev:texturecraft:story:wear-and-scratches.body": {
-      "h": "96a84942cd76",
-      "en": "**The edge wear generator can expose metal under paint without you tracing each edge.** On the camera model, TextureCraft’s command-line tool exposed nickel along the lens rims.\n\nBake the model first and check the bake again if the model changes. TextureCraft’s guide says a clock marks maps that need updating.\n\nAdobe’s Metal Edge Wear tool also uses baked maps to locate edges."
+      "h": "abb65a3aa221",
+      "en": "**The edge wear generator can expose metal under paint without you tracing each edge.** On our camera, the mask exposed nickel along the lens rims.\n\nBake the model first and check the bake again if the model changes. Look for a clock beside maps that need updating.\n\nAdobe’s Metal Edge Wear tool also uses baked maps to locate edges."
     },
     "rev:texturecraft:story:wear-and-scratches.img[0].alt": {
       "h": "eade9216d864",
@@ -258,8 +258,8 @@
       "en": "Can I paint on the model by hand?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "04056cad839c",
-      "en": "**Good for placing marks, but try your own pen before you rely on it.** You can paint on the flat texture and see where the stroke lands on the model.\n\nOn Mac, a checkmark we painted on the flat texture appeared in both the exported color and roughness maps. Its guide says you can paint directly on the model too, and that strokes cross seams and stay off the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes describe pressure support on Mac and Linux, but its guide rules it out in desktop browsers.\n\nOne person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter.\n\nWe haven’t tested a tablet in either app."
+      "h": "17ddcbb93752",
+      "en": "**Good for placing marks, but try your own pen before you rely on it.** You can paint on the flat texture and see where the stroke lands on the model.\n\nOn Mac, a checkmark we painted on the flat texture appeared in both the exported color and roughness maps. TextureCraft also describes painting across seams directly on the model without marking the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes describe pressure support on Mac and Linux, but its guide rules it out in desktop browsers.\n\nOne person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter.\n\nWe haven’t tested a tablet in either app."
     },
     "rev:texturecraft:story:painting-by-hand.img[0].alt": {
       "h": "cf92c8009750",
@@ -326,8 +326,8 @@
       "en": "Can Claude or another AI agent do the texturing?"
     },
     "rev:texturecraft:qa[3][1]": {
-      "h": "7a1b0a6b4ad4",
-      "en": "**An agent can bake maps, add layers, paint and export.** We used TextureCraft’s command-line tool to texture the camera without an agent. Adobe documents Python scripting for Painter."
+      "h": "5a4baeff5bc3",
+      "en": "**An agent can bake maps, add layers, paint and export.** We textured the camera without an agent, so we haven’t checked how well one handles that job. Adobe documents Python scripting for Painter."
     },
     "rev:texturecraft:qa[3][2]": {
       "h": "ad745ab45ae5",
@@ -382,24 +382,24 @@
       "en": "TextureCraft shows the OpenColorIO setting but doesn’t let you use it."
     },
     "rev:texturecraft:note:pen-pressure": {
-      "h": "5845091fe02b",
-      "en": "Adobe documents pressure for brush size and flow. In TextureCraft, desktop browsers lack pen pressure. The Mac and Linux apps added it in 0.7.3. We haven’t tried a pen."
+      "h": "7da4e484ef4f",
+      "en": "Adobe documents pressure for brush size and flow. In TextureCraft, desktop browsers lack pen pressure. The Mac and Linux apps support it. We haven’t tried a pen."
     },
     "rev:texturecraft:note:alembic-models": {
       "h": "3b125d0159bb",
       "en": "Adobe documents Alembic mesh import. Painter and TextureCraft bring in a single frame. TextureCraft rules out older HDF5 files. Whether Painter opens that older format is unknown."
     },
     "rev:texturecraft:note:layer-masks": {
-      "h": "90a2129bfeeb",
-      "en": "Use a mask to limit a layer to part of the model. In TextureCraft’s command-line tool, a mask kept the leather below the camera’s metal top."
+      "h": "f19002f3abb6",
+      "en": "Use a mask to limit a layer to part of the model. On our camera, a mask kept the leather below the metal top."
     },
     "rev:texturecraft:note:smart-materials": {
-      "h": "4c904d76b510",
-      "en": "Adobe documents a Metal Edge Wear generator. TextureCraft’s command-line tool used an edge wear mask to expose nickel around the lens."
+      "h": "e1d40e0a39e8",
+      "en": "Painter offers Metal Edge Wear. In TextureCraft, an edge wear mask exposed nickel around the lens."
     },
     "rev:texturecraft:note:mesh-map-baking": {
-      "h": "25a4fc794352",
-      "en": "Baking records details such as the curvature of a surface so a mask can follow its edges. The camera model was baked with TextureCraft’s command-line tool."
+      "h": "e150e6dfa3c8",
+      "en": "Baking records details such as the curvature of a surface so a mask can follow its edges. We baked the camera before adding wear to the rims."
     },
     "rev:texturecraft:note:export-presets": {
       "h": "849cce6a2f13",

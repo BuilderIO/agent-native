@@ -126,16 +126,16 @@
       "en": "SolidCraft suits parts you design from scratch for 3D printing. You can revisit earlier edits in a browser, but the built-in AI chat needs the desktop app."
     },
     "alt:solidworks:app:solidcraft.rev.good[0]": {
-      "h": "5c21df16bf63",
-      "en": "**Resize a part from its sketch.** SolidCraft’s guide says changing a dimension updates the features that depend on it."
+      "h": "448b3a79dc33",
+      "en": "**Resize a part from its sketch.** SolidCraft describes how changing one dimension updates the features that depend on it."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "04f114c0d7ff",
-      "en": "**Take a part to your slicer.** SolidCraft lists STL and 3MF export, and several users describe making parts to print."
+      "h": "b75cf8d30012",
+      "en": "**Use your own slicer.** SolidCraft supports STL and 3MF exports, though we haven’t tested those exports ourselves."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
-      "h": "784328aa2b20",
-      "en": "**Designs save locally from Agent-Native.** In Agent-Native on a Mac, ⌘S keeps the design inside SolidCraft, while File > Download design saves a .sc file that reopened with the solid body intact."
+      "h": "14738d7cc72d",
+      "en": "**Keep a copy on your Mac.** When we reopened the design we’d downloaded, the solid body was intact."
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
       "h": "603c4bd2ce39",
@@ -254,12 +254,16 @@
       "en": "**Ask for a STEP copy before you lose access to SOLIDWORKS.** Both free apps opened our STEP file, but neither opened any of our native parts."
     },
     "alt:solidworks:app:freecad.rev.bad[1]": {
-      "h": "cf0de65d62ea",
-      "en": "**Edits and add-ons can still break.** On Linux, resizing a motor mount dropped a rounded-edge reference, another file failed during migration, and the free SheetMetal add-on needed manual installation."
+      "h": "dc6df0a9916e",
+      "en": "**Check rounded edges after resizing.** Our motor mount kept its new size, but one rounded edge lost its reference."
     },
     "alt:solidworks:app:freecad.rev.bad[2]": {
-      "h": "a37193a42125",
-      "en": "**Some users prefer the feel of SOLIDWORKS.** One user reports random crashes in version 1.0, and another prefers SOLIDWORKS’s polish and feel."
+      "h": "6bf8862cc3ce",
+      "en": "**Older files can be hard to reopen.** One part failed to convert before we could edit it."
+    },
+    "alt:solidworks:app:freecad.rev.bad[3]": {
+      "h": "b8c52c8afb23",
+      "en": "**Some users prefer the feel of SOLIDWORKS.** One found FreeCAD less polished, and another reported occasional crashes."
     },
     "alt:solidworks:app:freecad.rev.q[0].text": {
       "h": "ba1512427da1",
@@ -326,8 +330,8 @@
       "en": "Can a teammate still edit my SOLIDWORKS part?"
     },
     "alt:solidworks:compat.body": {
-      "h": "a128ecbe0fd4",
-      "en": "**Use STEP for the shape and send a drawing if colors matter.** Two parts lost colors when we rounded their edges in FreeCAD.\n\nFreeCAD showed the names of the parts in a robotic hand. That file came from Open CASCADE, so don’t rely on names surviving a SOLIDWORKS export."
+      "h": "71070a4c90cb",
+      "en": "**Use STEP for the shape and send a drawing if colors matter.** Two parts lost colors when we rounded their edges in FreeCAD.\n\nWe haven’t checked whether part names survive a SOLIDWORKS export."
     },
     "alt:solidworks:compat.evidence": {
       "h": "75ad7daec42e",
@@ -358,8 +362,8 @@
       "en": "Sketch tree intact"
     },
     "alt:solidworks:compat.table.row[0].c[2]": {
-      "h": "e468172b29f4",
-      "en": "Standard is listed at $2,820 a year in the US."
+      "h": "d4b6d22ded26",
+      "en": "You can revise the original sketches, change how parts fit together and step back through the design history."
     },
     "alt:solidworks:compat.table.row[1].c[0]": {
       "h": "d507ff1cc00a",
@@ -370,8 +374,8 @@
       "en": "Own timeline, rigid imports"
     },
     "alt:solidworks:compat.table.row[1].c[2]": {
-      "h": "592e3384d0ea",
-      "en": "Its file guide lists no native SOLIDWORKS reader. **Imported assemblies start rigid** until you unlock them and add joints."
+      "h": "e58c3583f877",
+      "en": "**Imported assemblies start rigid.** Unlock the parts and add joints where you need movement."
     },
     "alt:solidworks:compat.table.row[2].c[0]": {
       "h": "1a93d356aa60",
@@ -382,8 +386,8 @@
       "en": "17 of 20 files passed"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "ff2ab8e5e6c9",
-      "en": "After a script saved and reopened 20 files in six formats in FreeCAD on Linux, **17 passed the geometry checks**. Both IGES files opened as surfaces, so we couldn’t edit them as solid parts."
+      "h": "63872686bee4",
+      "en": "**17 of 20 files kept their shape** when we saved and reopened them in FreeCAD on Linux. Both IGES files opened as surfaces, so we couldn’t edit them as solid parts."
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",
@@ -486,12 +490,12 @@
       "en": "FreeCAD’s simulation with the tool lifted above the pocket and narrow strips at the corners"
     },
     "cmp:solidworks:gridIntro": {
-      "h": "6f286b1123b2",
-      "en": "The biggest differences come after you draw a part. SolidCraft’s file guide lists two formats for 3D printing, STL and 3MF. **FreeCAD on Linux can also plan cuts for a mill.** If the next person needs your original SOLIDWORKS sketches or mates, a STEP export won’t carry them. Product renders need Professional or Premium, so they count for half a point."
+      "h": "5f8f3f24c941",
+      "en": "**SolidCraft covers the basics of designing a part for 3D printing.** FreeCAD also lets you plan cuts for a mill.\n\nKeep the original SOLIDWORKS files if you need to edit sketches or assembly mates. A STEP copy leaves both behind."
     },
     "cmp:solidworks:takeaway": {
-      "h": "5bc20752be5a",
-      "en": "Stay with SOLIDWORKS if a customer expects an editable SOLIDWORKS assembly back, or if a change to one sketch needs to carry through your existing designs.\n\nTry SolidCraft for new parts you’ll 3D print. Start with a part whose dimensions you know and compare the drawing with the dimensions you need.\n\n**Try FreeCAD if you want to model a part and plan the machining in one free desktop app.** Test your sheet metal setup before promising a flat pattern."
+      "h": "fa26dd8e6037",
+      "en": "**Stay with SOLIDWORKS if customers need an editable assembly back.** You can also change one sketch and carry that change through your existing designs.\n\n**Try SolidCraft for new parts you’ll 3D print.** Start with a familiar part and check its dimensions in your slicer.\n\n**Try FreeCAD if you want to model a part and plan the machining in one free desktop app.** Test your sheet metal setup before promising a flat pattern."
     },
     "cmp:solidworks:method": {
       "h": "1a9449157107",
@@ -638,8 +642,8 @@
       "en": "Hacker News, 2026"
     },
     "cmp:solidworks:fb[2].love": {
-      "h": "ba342ced969b",
-      "en": "Two users found FreeCAD easier to use or more reliable to edit in after version 1.0."
+      "h": "4367d4e3b0eb",
+      "en": "Two users found that FreeCAD had become easier to use or more reliable for editing."
     },
     "cmp:solidworks:fb[2].miss": {
       "h": "54d4c03ffd44",

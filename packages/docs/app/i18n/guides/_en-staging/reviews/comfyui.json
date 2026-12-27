@@ -6,12 +6,12 @@
       "en": "ComfyUI review: Is it worth leaving Midjourney for in 2027?"
     },
     "rev:comfyui:edition": {
-      "h": "43de31fa6245",
-      "en": "Checked December 2026 · ComfyUI 0.49.0 documentation"
+      "h": "72f2560678de",
+      "en": "Reviewed December 2026"
     },
     "rev:comfyui:intro": {
-      "h": "6306bc11b61e",
-      "en": "ComfyUI lets you connect the steps that turn a prompt into a picture. The real test comes after the first product shot, when you need **the same edit across a catalog**."
+      "h": "2bfdda45401f",
+      "en": "ComfyUI lets you connect the steps that turn a prompt into a picture. Once the first product shot looks right, how much work goes into **repeating the edit across a catalog**?"
     },
     "rev:comfyui:choice": {
       "h": "e0f3c0cf64d0",
@@ -34,16 +34,16 @@
       "en": "If a ComfyUI PNG already contains the recipe, you can pick up where you left off. Drag the picture onto the canvas and the steps come back, ready to edit."
     },
     "rev:comfyui:snag": {
-      "h": "5e5df5a49d59",
-      "en": "The Agent-Native edition’s starter example needs no model. To turn words into pictures, you’ll need to supply the model files."
+      "h": "3b5ca6810b92",
+      "en": "The starter example here needs no model. To turn words into pictures, you’ll need to supply the model files."
     },
     "rev:comfyui:comparison": {
       "h": "5697d03daef4",
       "en": "Features"
     },
     "rev:comfyui:tradeoff": {
-      "h": "0c4faef78883",
-      "en": "Midjourney lets you start with a few words and steer the style by ranking pictures. **In ComfyUI you choose the model** to suit the job, whether you’re drawing a comic, enlarging a photo or making a video."
+      "h": "39d0fff0b3db",
+      "en": "**In ComfyUI you choose the model** for the job, whether you’re drawing a comic, enlarging a photo or making a video. In Midjourney you can start with a few words and steer the style by ranking pictures."
     },
     "rev:comfyui:takeaway": {
       "h": "db305cf189fe",
@@ -58,8 +58,8 @@
       "en": "ComfyUI lets you save the steps behind a picture and reuse them for free. Is that worth the extra setup when you can start with a sentence in Midjourney?"
     },
     "rev:comfyui:v.intro": {
-      "h": "6306bc11b61e",
-      "en": "ComfyUI lets you connect the steps that turn a prompt into a picture. The real test comes after the first product shot, when you need **the same edit across a catalog**."
+      "h": "2bfdda45401f",
+      "en": "ComfyUI lets you connect the steps that turn a prompt into a picture. Once the first product shot looks right, how much work goes into **repeating the edit across a catalog**?"
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",
@@ -150,8 +150,8 @@
       "en": "You can edit finished Midjourney downloads in ComfyUI, but you’ll need to build the steps yourself and supply any AI models they use."
     },
     "rev:comfyui:compat.table.caption": {
-      "h": "1f8767f39d9a",
-      "en": "These file options come from ComfyUI’s documentation. We didn’t test the modified copy Get installs or buy a Midjourney plan."
+      "h": "ef3fd52a1e33",
+      "en": "We haven’t tried these file options in the version offered here or bought a Midjourney plan."
     },
     "rev:comfyui:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -218,8 +218,8 @@
       "en": "Can you edit a folder of photos at once?"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
-      "h": "b1c9ae8d88a6",
-      "en": "**Yes, with a script to queue the steps for each photo.** Check the results before posting them because a square crop that suits shoes might cut the handles off a handbag."
+      "h": "e9bfe7e28a9b",
+      "en": "**You’ll need a script to queue each photo** for the same edits. Check the results before posting them because a square crop that suits shoes might cut the handles off a handbag."
     },
     "rev:comfyui:story:one-area.heading": {
       "h": "16053d6d4ad9",
@@ -234,8 +234,8 @@
       "en": "Is ComfyUI really free?"
     },
     "rev:comfyui:qa[0][1]": {
-      "h": "bc4690ecbd7c",
-      "en": "Yes, on your own computer. If you’d rather use Comfy Cloud’s computers, you pay for that separately."
+      "h": "33889eb5d28e",
+      "en": "**It’s free on your own computer.** If you’d rather use Comfy Cloud’s computers, you pay for that separately."
     },
     "rev:comfyui:qa[0][2]": {
       "h": "ed9c9e88c8b4",
@@ -246,8 +246,8 @@
       "en": "Will it run on my Mac?"
     },
     "rev:comfyui:qa[1][1]": {
-      "h": "b1a3ad67c627",
-      "en": "ComfyUI Desktop requires an Apple chip and at least 8 GB of memory. Its makers recommend 16 GB, and larger models may need more."
+      "h": "5ea1d3384f2a",
+      "en": "ComfyUI Desktop requires **an Apple chip and at least 8 GB of memory**. Its makers recommend 16 GB, and larger models may need more."
     },
     "rev:comfyui:qa[1][2]": {
       "h": "05c577e08e31",
@@ -258,8 +258,8 @@
       "en": "Do I have to use the canvas of boxes?"
     },
     "rev:comfyui:qa[2][1]": {
-      "h": "436ae82d8128",
-      "en": "Not for everything. App Mode can turn a ready-made workflow into a form. You can change the words without having to connect the boxes yourself."
+      "h": "039c0262d35f",
+      "en": "**App Mode can turn a ready-made workflow into a form.** You can change the words without having to connect the boxes yourself."
     },
     "rev:comfyui:qa[2][2]": {
       "h": "d54081f1225f",
@@ -270,8 +270,8 @@
       "en": "Can I keep client pictures on my computer in ComfyUI?"
     },
     "rev:comfyui:qa[3][1]": {
-      "h": "647cb5da46e8",
-      "en": "You can work offline with a local model. If you choose a cloud model, your work goes to a server."
+      "h": "92316e1ca01a",
+      "en": "**You can work offline with a local model.** If you choose a cloud model, your work goes to a server."
     },
     "rev:comfyui:qa[3][2]": {
       "h": "5c1a48900cec",

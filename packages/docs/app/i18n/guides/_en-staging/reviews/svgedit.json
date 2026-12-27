@@ -6,8 +6,8 @@
       "en": "SVG-Edit review: A quick, free fix for SVG files in 2027"
     },
     "rev:svgedit:edition": {
-      "h": "cf5a3925a492",
-      "en": "Tested December 2026 · SVG-Edit 7.5.0"
+      "h": "72f2560678de",
+      "en": "Reviewed December 2026"
     },
     "rev:svgedit:intro": {
       "h": "4048b5438a5b",
@@ -42,16 +42,16 @@
       "en": "Features"
     },
     "rev:svgedit:tradeoff": {
-      "h": "76c244ec1b00",
-      "en": "SVG-Edit covers shapes, curves, text, layers and gradients. **It can't cut one shape out of another**, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator."
+      "h": "aff37db6773c",
+      "en": "**SVG-Edit handles small repairs** to shapes, curves, text, layers and gradients. Use VectorCraft or Illustrator if you need to cut one shape out of another, trace a picture or work on several artboards."
     },
     "rev:svgedit:takeaway": {
-      "h": "6d31f0c4ceca",
-      "en": "**Use SVG-Edit for occasional repairs, and avoid depending on it long term while the maintainer looks for a successor.** Choose VectorCraft for new artwork or Illustrator for client files and print."
+      "h": "f0ac2d8e4bef",
+      "en": "**Use SVG-Edit for occasional repairs.** The maintainer is looking for a successor, so avoid depending on it long term.\n\nChoose VectorCraft for new artwork or Illustrator for client files and print."
     },
     "rev:svgedit:feedback": {
-      "h": "be12ddf9acb9",
-      "en": "Most of the opinions we found on SVG-Edit are about older versions. People call it handy for the occasional drawing. Some find it awkward to use, and one missed tools for combining shapes."
+      "h": "b95ce3711e5c",
+      "en": "Most comments cover older versions, which people found handy for occasional drawings. Some found the controls awkward, and one missed tools for combining shapes."
     },
     "rev:svgedit:desc": {
       "h": "0dfc6bc923bd",
@@ -106,8 +106,8 @@
       "en": "Illustrator is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
     "rev:svgedit:method[1][0]": {
-      "h": "ecfda50dfd10",
-      "en": "For the file test, Illustrator exported 21 published drawings as SVG. We opened each SVG in SVG-Edit, checked that it looked right, changed one part, saved it, and checked whether it reopened in Illustrator without a repair prompt, with the edit in place, and looking right. One drawing had already failed, so we didn’t open it in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. We left one drawing out because it is also part of another drawing in the set, leaving 20."
+      "h": "d21bfd45644f",
+      "en": "We used SVG-Edit 7.5.0. Illustrator exported 21 published drawings as SVG. We opened each SVG in SVG-Edit, checked that it looked right, changed one part, saved it, and checked whether it reopened in Illustrator without a repair prompt, with the edit in place, and looking right. One drawing had already failed, so we didn’t open it in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. We left one drawing out because it is also part of another drawing in the set, leaving 20."
     },
     "rev:svgedit:compat.heading": {
       "h": "22587656045c",
@@ -198,8 +198,8 @@
       "en": "How do I edit one label when SVG-Edit selects the whole drawing?"
     },
     "rev:svgedit:qa[0][1]": {
-      "h": "189d0f8daf6f",
-      "en": "Right-click the group and choose Ungroup Elements. Then double-click the label to edit it."
+      "h": "1ad082340433",
+      "en": "Right-click the group and choose **Ungroup Elements**. Then double-click the label to edit it."
     },
     "rev:svgedit:qa[0][2]": {
       "h": "9956e1f2622e",
@@ -210,8 +210,8 @@
       "en": "Will my text look the same in SVG-Edit?"
     },
     "rev:svgedit:qa[1][1]": {
-      "h": "1718e54923b0",
-      "en": "A missing font changes how the text looks. Outlining logo lettering in Illustrator preserves the shapes, but keep a copy with live text so you can still edit it."
+      "h": "531fdfd91e93",
+      "en": "**A missing font changes how the text looks.** Outlining logo lettering in Illustrator preserves the shapes, but keep a copy with live text so you can still edit it."
     },
     "rev:svgedit:qa[1][2]": {
       "h": "426874587a52",
@@ -222,8 +222,8 @@
       "en": "Can SVG-Edit make a PDF for a printer?"
     },
     "rev:svgedit:qa[2][1]": {
-      "h": "230cf85a1c74",
-      "en": "SVG-Edit puts a flat picture of your drawing inside the PDF, so edges can go soft when it’s enlarged. Ask your printer whether that works, or make the PDF in VectorCraft or Illustrator."
+      "h": "1d6c70b87b24",
+      "en": "SVG-Edit puts **a flat picture of your drawing** inside the PDF, so edges can go soft when it’s enlarged. Ask your printer whether that works, or make the PDF in VectorCraft or Illustrator."
     },
     "rev:svgedit:qa[2][2]": {
       "h": "b4b8fa8908db",

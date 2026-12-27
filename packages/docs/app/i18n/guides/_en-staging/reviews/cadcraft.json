@@ -22,24 +22,24 @@
       "en": "How much of my AutoCAD drafting routine carries over?"
     },
     "rev:cadcraft:body": {
-      "h": "9cf2d14336bd",
-      "en": "**You can still type commands, draw at full size and organize a plan in layers.** The biggest change is how you exchange drawings, because the web edition needs a DXF instead of a DWG."
+      "h": "fabf858554f8",
+      "en": "**You can still type commands and draw at full size.** You can organize a plan in layers too, but the app you get here needs DXF files instead of DWGs."
     },
     "rev:cadcraft:result": {
       "h": "29d06b0780eb",
       "en": "CADCraft lists DXF 2000 through 2018 as save options, so you’ll need another tool if the shop requires R12. Ask for a PDF of each sheet to check scale and note placement."
     },
     "rev:cadcraft:snag": {
-      "h": "76a591b2e907",
-      "en": "**Check notes that point to several places.** CADCraft’s documentation warns that separate arrows leading to the same note can merge."
+      "h": "ca84d16e43f8",
+      "en": "**Check notes that point to several places.** Separate arrows leading to the same note can merge."
     },
     "rev:cadcraft:comparison": {
       "h": "5697d03daef4",
       "en": "Features"
     },
     "rev:cadcraft:tradeoff": {
-      "h": "cacd721dc002",
-      "en": "**Keep AutoCAD if you manage sheets across several drawings.** CADCraft supports scaled views on individual sheets, but lacks AutoCAD’s Sheet Set Manager and eTransmit for collecting linked files.\n\nScores for DWG, linked tables and linked drawings include CADCraft’s desktop app. The web edition can’t attach linked drawings."
+      "h": "610cc8f57ce3",
+      "en": "**Keep AutoCAD if you manage sheets across several drawings.** CADCraft supports scaled views on individual sheets, but lacks AutoCAD’s Sheet Set Manager and eTransmit for collecting linked files.\n\nScores for DWG, linked tables and linked drawings include CADCraft’s desktop app. The app you get here can’t attach linked drawings."
     },
     "rev:cadcraft:takeaway": {
       "h": "9ef531d704e2",
@@ -54,8 +54,8 @@
       "en": "CADCraft’s free web app suits DXF plans that won’t go back to AutoCAD. Keep AutoCAD if clients need editable drawings back, 3D models or linked sheet sets."
     },
     "rev:cadcraft:v.intro": {
-      "h": "659d6e85bae3",
-      "en": "CADCraft is a free app for drawing 2D plans. If a client sends you a drawing to revise, **can you send it back in a format they can still edit?**"
+      "h": "f6cd1bcccf80",
+      "en": "CADCraft lets you draft a floor plan to scale and print it for free. If a client sends you an AutoCAD drawing, **what survives the trip back?**"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "111a755d0b57",
@@ -174,8 +174,8 @@
       "en": "Keep the original DWG and ask colleagues to check a sample DXF, one edit and every layout tab in AutoCAD before relying on it."
     },
     "rev:cadcraft:compat.table.caption": {
-      "h": "b2ab9ddd2c53",
-      "en": "File round-trip test used CADCraft web 0.21.0 on 20 public drawings (18 DXF, 2 DWG); desktop notes come from 0.22.1 documentation."
+      "h": "d4dfcd7e0820",
+      "en": "We checked 18 DXFs and two DWGs in the app you get here. We used the desktop documentation for the separate download."
     },
     "rev:cadcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -186,8 +186,8 @@
       "en": "What to expect"
     },
     "rev:cadcraft:compat.table.row[0].c[0]": {
-      "h": "0da0cf103706",
-      "en": "0 of 2 in web edition"
+      "h": "f3a167bda4eb",
+      "en": "Neither DWG opened here"
     },
     "rev:cadcraft:compat.table.row[0].c[1]": {
       "h": "95810682fa88",
@@ -210,12 +210,12 @@
       "en": "CADCraft can’t save R12. Separate lines connecting several arrows to one note can merge."
     },
     "rev:cadcraft:compat.table.row[3].c[0]": {
-      "h": "9382d6a72f8f",
-      "en": "Not in web edition"
+      "h": "d73bbbbedc87",
+      "en": "No linked drawing here"
     },
     "rev:cadcraft:compat.table.row[3].c[1]": {
-      "h": "8c471aa1d5d4",
-      "en": "In our web test, trying to link a DXF opened a separate tab with no reference; CADCraft documents links on desktop, but it forgets which ones you unloaded when you close the file."
+      "h": "33352d1c6b70",
+      "en": "The DXF opened in another tab instead of appearing in the plan. The desktop app supports links but forgets which ones you unloaded when you close the file."
     },
     "rev:cadcraft:story:draft-a-panel.heading": {
       "h": "1488a5368bdf",
@@ -262,16 +262,16 @@
       "en": "A small studio floor plan in CADCraft with its dimensions, and the list of layers beside it"
     },
     "rev:cadcraft:story:floor-plan.b[2].t[0]": {
-      "h": "8b5048fc9493",
-      "en": "If the architect sends a separate drawing to use as a linked background, the web edition can’t attach it. Ask for a single DXF with the background included."
+      "h": "5a1f6c14d213",
+      "en": "Ask the architect for one DXF with the background included. You can’t attach a separate background drawing here."
     },
     "rev:cadcraft:qa[0][0]": {
       "h": "323c019a25fd",
       "en": "Does CADCraft save my work automatically?"
     },
     "rev:cadcraft:qa[0][1]": {
-      "h": "49a11d66711c",
-      "en": "**The web edition has no autosave.** Save a DXF as you work and check that the file is on your computer before closing the tab. Only the desktop app lists automatic DXF saves."
+      "h": "e114ced4c406",
+      "en": "**Save a DXF before closing the tab.** Only the separate desktop app offers automatic DXF saves."
     },
     "rev:cadcraft:qa[0][2]": {
       "h": "656818c11195",
@@ -282,8 +282,8 @@
       "en": "Does CADCraft run on Linux?"
     },
     "rev:cadcraft:qa[1][1]": {
-      "h": "4802e42050a4",
-      "en": "**Yes.** Linux desktop builds are available. If you work in a browser instead, ask for a DXF copy of any DWG you receive."
+      "h": "c07668b808d2",
+      "en": "**You can download CADCraft for Linux.** If you work in a browser instead, ask for a DXF copy of any DWG you receive."
     },
     "rev:cadcraft:qa[1][2]": {
       "h": "723b7163f2c8",
@@ -306,8 +306,8 @@
       "en": "What does pre-alpha mean for CADCraft?"
     },
     "rev:cadcraft:qa[3][1]": {
-      "h": "da8483a0d0d6",
-      "en": "**Its makers don't think it's ready for real work yet.** They keep a public list of what has to be fixed first. Opening and saving DWG safely is on it."
+      "h": "c691b1f6646a",
+      "en": "**Its makers still advise against using it for client work.** Their list of unfinished work includes opening and saving DWGs safely."
     },
     "rev:cadcraft:qa[3][2]": {
       "h": "17bbb49ca38b",
@@ -390,8 +390,8 @@
       "en": "GitHub, 2026, on zooming out"
     },
     "rev:cadcraft:note:dwg-files": {
-      "h": "8c1610b5d963",
-      "en": "The web edition rejected our DWGs. CADCraft documents DWG support on desktop, but objects can disappear when you save back to DWG."
+      "h": "89654484b4f9",
+      "en": "Neither DWG opened here. The desktop app supports DWG, but saving can drop objects."
     },
     "rev:cadcraft:note:hatches": {
       "h": "65ed9998c4a9",

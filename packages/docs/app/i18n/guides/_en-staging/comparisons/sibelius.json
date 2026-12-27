@@ -2,8 +2,8 @@
   "slug": "sibelius",
   "units": {
     "alt:sibelius:lead": {
-      "h": "7ba73b941a7f",
-      "en": "Sibelius is free until your score needs more than eight staves. MuseScore Studio and LilyPond have no such limit, but **your old scores, your players’ parts and the page turns are all at stake if you switch**."
+      "h": "497d629c3612",
+      "en": "Sibelius is free until your score needs more than eight staves. If you move to MuseScore Studio or LilyPond, **will your old scores open, and will your players still get page turns they can manage?**"
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",

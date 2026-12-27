@@ -26,8 +26,8 @@
       "en": "How does Ghostty feel next to Warp?"
     },
     "rev:ghostty:body": {
-      "h": "1b813ad0fe2e",
-      "en": "Ghostty feels familiar if you use Terminal on a Mac. **Warp groups each command with its output** and puts an AI agent beside the box where you type."
+      "h": "504c787bfabc",
+      "en": "**Ghostty feels familiar if you use Terminal on a Mac.** Warp groups each command with its output and puts an AI agent beside the box where you type."
     },
     "rev:ghostty:result": {
       "h": "a28c2f763c1a",
@@ -42,8 +42,8 @@
       "en": "Features: can Ghostty replace Warp?"
     },
     "rev:ghostty:tradeoff": {
-      "h": "e3f8bea796f9",
-      "en": "Ghostty covers everyday terminal work, with tabs, panes, search and themes. **What you give up is help with the command itself.** In Ghostty, you can click to move within a command if your shell supports it, and the rest is up to the shell.\n\nOn a Mac, a mod can write a command from a description, but you have to build Ghostty yourself to use it. There are no boxes around commands and no links to share."
+      "h": "61b4feed7d34",
+      "en": "**What you give up is help with the command itself.** You can click to move within a command if your shell supports it, and the rest is up to the shell.\n\nOn a Mac, a mod can write a command from a description, but you have to build Ghostty yourself to use it. There are no boxes around commands and no links to share."
     },
     "rev:ghostty:takeaway": {
       "h": "a0dd0d6e168b",
@@ -66,8 +66,8 @@
       "en": "**There’s almost nothing to set up.** You don’t make an account or pay for anything, and you can start before you change a single setting. Tabs, panes and shortcuts follow your system’s habits, so there’s little to learn."
     },
     "rev:ghostty:v.good[1]": {
-      "h": "1b523adab6e3",
-      "en": "**You can find an error in a long log.** On the Mac, search highlights every visible match and picks out the current one in a different color. Ghostty’s release notes say the default history limit is 50 MB per terminal."
+      "h": "a598eddb2b5a",
+      "en": "**You can find an error in a long log.** On the Mac, search highlights every visible match and picks out the current one in a different color. Ghostty says the default history limit is 50 MB per terminal."
     },
     "rev:ghostty:v.good[2]": {
       "h": "514b7d1257fa",
@@ -126,8 +126,8 @@
       "en": "Will your shell and servers work in Ghostty?"
     },
     "rev:ghostty:compat.body": {
-      "h": "60c3204cfda9",
-      "en": "**Some servers don’t recognize Ghostty.** Its SSH guide recommends typing ghostty +ssh -- followed by the server address."
+      "h": "dd04c3eac32a",
+      "en": "**Some servers don’t recognize Ghostty.** Type ghostty +ssh followed by the server address, as Ghostty recommends."
     },
     "rev:ghostty:compat.evidence": {
       "h": "22ef6e295342",
@@ -138,8 +138,8 @@
       "en": "What you bring"
     },
     "rev:ghostty:compat.table.takeaway": {
-      "h": "66b7d090f0b4",
-      "en": "Copy out Warp Drive commands before switching, then test SSH once."
+      "h": "1805dd9ea073",
+      "en": "**Copy out Warp Drive commands before switching,** then test SSH once."
     },
     "rev:ghostty:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -178,8 +178,8 @@
       "en": "Can Ghostty keep several jobs in view?"
     },
     "rev:ghostty:story:panes.b[0].t[0]": {
-      "h": "8b9d5ea965a5",
-      "en": "Yes. A server, a log and a coding agent can sit side by side, and Ghostty dims the panes you aren’t typing in."
+      "h": "2f094eda4fab",
+      "en": "**Yes. A server, a log and a coding agent can sit side by side**, and Ghostty dims the panes you aren’t typing in."
     },
     "rev:ghostty:story:panes.b[1].t[0]": {
       "h": "f14471e4a19a",
@@ -190,8 +190,8 @@
       "en": "One Ghostty window with a Git log on the left, a list of changed files at the top right and git status below it"
     },
     "rev:ghostty:story:panes.b[3].t[0]": {
-      "h": "79fae0ea32b0",
-      "en": "**Getting them back after you quit takes a setting on a Mac, and isn’t possible on Linux.** On a Mac, set window-save-state to always and Ghostty restores your tabs and panes. Warp’s guide says it reopens tabs, panes and recent output by default."
+      "h": "52e89f73837a",
+      "en": "**Getting them back after you quit takes a setting on a Mac, and isn’t possible on Linux.** On a Mac, set window-save-state to always and Ghostty restores your tabs and panes. Warp reopens tabs, panes and recent output by default."
     },
     "rev:ghostty:story:panes.credit[0]": {
       "h": "949b2bad4e06",
@@ -274,12 +274,12 @@
       "en": "Can you copy or share one command’s result?"
     },
     "rev:ghostty:story:one-result.b[0].t[0]": {
-      "h": "741fa8f05030",
-      "en": "You can copy it, but **Ghostty doesn’t make a link you can send.** With shell integration, hold Command on a Mac or Ctrl on Linux and triple-click to select the output. The Bash that comes with macOS needs integration turned on by hand, and Ghostty’s guide explains how."
+      "h": "99291f5e2401",
+      "en": "**You can copy one command’s result, but Ghostty doesn’t make a link you can send.** With shell integration, hold Command on a Mac or Ctrl on Linux and triple-click to select the output. The Bash that comes with macOS needs integration turned on by hand."
     },
     "rev:ghostty:story:one-result.b[1].t[0]": {
-      "h": "8035686e898d",
-      "en": "For a colleague, paste it into an email or a document. Ghostty’s release notes say the colors come with it."
+      "h": "4e968a77eea2",
+      "en": "For a colleague, paste it into an email or a document. The colors come with the copied text."
     },
     "rev:ghostty:story:one-result.b[2].t[0]": {
       "h": "293a079f3f7b",
@@ -334,8 +334,8 @@
       "en": "for Mac"
     },
     "rev:ghostty:story:quick-terminal.b[3].t[0]": {
-      "h": "0c3df7621f57",
-      "en": "On Linux it depends on your desktop. Ghostty’s guide lists some Wayland desktops, including KDE, but it won’t work on GNOME or X11."
+      "h": "34430b2ebd0d",
+      "en": "On Linux it depends on your desktop. Ghostty lists some Wayland desktops, including KDE, but it won’t work on GNOME or X11."
     },
     "rev:ghostty:story:quick-terminal.b[4].t[0]": {
       "h": "0b016b2996cf",
@@ -358,8 +358,8 @@
       "en": "Do you have to edit a file to change Ghostty’s settings?"
     },
     "rev:ghostty:story:settings.b[0].t[0]": {
-      "h": "1d3808105feb",
-      "en": "For now, yes. A settings window is planned, but it isn’t here yet."
+      "h": "f618ef9ee5db",
+      "en": "**For now, yes.** A settings window is planned, but it isn’t here yet."
     },
     "rev:ghostty:story:settings.b[1].t[0]": {
       "h": "85b8476c482f",

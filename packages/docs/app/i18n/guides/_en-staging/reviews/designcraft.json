@@ -6,8 +6,8 @@
       "en": "DesignCraft review: Can it replace InDesign in 2027?"
     },
     "rev:designcraft:edition": {
-      "h": "9963bb0c69ff",
-      "en": "December 2026 · We tried the 0.22.0 web edition that Get installs and DesignCraft’s 0.23.0 command-line tool."
+      "h": "418c0de89d39",
+      "en": "Reviewed December 2026 · Pre-alpha"
     },
     "rev:designcraft:intro": {
       "h": "54fb79ff4f48",
@@ -34,8 +34,8 @@
       "en": "A late edit is easy to fit into a spread. Link the columns, add a paragraph at the top and the last few lines move into the next column on their own."
     },
     "rev:designcraft:snag": {
-      "h": "6c170ad33783",
-      "en": "**Books take more care.** DesignCraft’s makers warn that it can add pages you’ll struggle to remove, so link frames by hand when you have a fixed page count."
+      "h": "07ec953fb9d1",
+      "en": "**Books take more care.** Link frames by hand if you have a fixed page count. Pages that DesignCraft adds automatically can be hard to remove."
     },
     "rev:designcraft:comparison": {
       "h": "5697d03daef4",
@@ -102,10 +102,14 @@
       "en": "**DesignCraft saves the most time when you’re sending out proofs.** We could export a fresh PDF of the whole book in about 2.5 seconds, compared with nearly 15 seconds in InDesign.\n\nDesignCraft also opened the IDML file faster. The gap mattered less for small corrections, where both apps took about a second to replace a word throughout the book."
     },
     "rev:designcraft:method[0][0]": {
+      "h": "54203e1ae415",
+      "en": "We used DesignCraft 0.22.0 for the web, the version available here. We checked .indd import and PDF/X with the separate 0.23.0 command-line tool."
+    },
+    "rev:designcraft:method[1][0]": {
       "h": "9a54990ef9e8",
       "en": "InDesign is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
-    "rev:designcraft:method[1][0]": {
+    "rev:designcraft:method[2][0]": {
       "h": "c77a78296f3b",
       "en": "We could compare 16 of 20 IDML layouts. Three lacked a fair comparison and we excluded one before testing.\n\nWe changed the text once in DesignCraft, saved the layout as IDML and reopened it in InDesign by script. We compared every exported page with InDesign’s own reopened copy, allowing only the planned edit.\n\nWe used an automated comparison and two AI models. A third reading settled disagreements, twice using a model from the first pair.\n\nFive layouts passed, four from the same project. None of the nine layouts with linked pictures passed, though the pictures weren’t always the cause.\n\nThree layouts changed color and lost their color profiles, but we couldn’t establish a cause. Two lost front pages and two broke lines differently.\n\nOther layouts lost italics or paragraph spacing, or shifted a frame or picture. One crashed InDesign on both attempts."
     },
@@ -178,8 +182,8 @@
       "en": "Can I reuse an old InDesign layout?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "cda6b25ffcff",
-      "en": "**You can recover an old layout, but expect to repair the text.** DesignCraft’s separate command-line tool opened all four .indd files we tried, and each lost some text."
+      "h": "61832dc67b2e",
+      "en": "**Expect to repair missing text.** All four .indd files opened in DesignCraft’s separate import tool, but each lost some text."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "c44eb3e9ccb7",
@@ -258,8 +262,8 @@
       "en": "Is DesignCraft really free?"
     },
     "rev:designcraft:qa[1][1]": {
-      "h": "67bd36e24b5c",
-      "en": "Yes. It's open source, with no subscription, no license server and no usage tracking."
+      "h": "21ff264932a4",
+      "en": "**There’s no subscription or license server.** DesignCraft is open source and reports no usage tracking."
     },
     "rev:designcraft:qa[1][2]": {
       "h": "a77f23e794ec",
@@ -282,8 +286,8 @@
       "en": "Can I open my old layouts in DesignCraft after I cancel InDesign?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "f3d0516717d4",
-      "en": "The separate command-line tool can read .indd files without InDesign installed. **Save PDF copies before you cancel** so you can spot missing text or changed line breaks."
+      "h": "4d2203cd20fd",
+      "en": "**Save PDF copies before you cancel** so you can spot missing text or changed line breaks. The separate import tool can read .indd files without InDesign installed, but we haven’t tried opening them in the app available here."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -294,8 +298,8 @@
       "en": "Why do my fonts look wrong in DesignCraft?"
     },
     "rev:designcraft:qa[4][1]": {
-      "h": "22264ff1e1cf",
-      "en": "DesignCraft substitutes another font if yours is missing. Install the original fonts and choose Reload Fonts from the Type menu, or keep a packaged layout beside its Document fonts folder."
+      "h": "bb078ffc8e8c",
+      "en": "**DesignCraft substitutes another font if yours is missing.** Install the original fonts and choose Reload Fonts from the Type menu, or keep a packaged layout beside its Document fonts folder."
     },
     "rev:designcraft:qa[4][2]": {
       "h": "239a2504a9b7",
@@ -318,8 +322,8 @@
       "en": "Can DesignCraft make PDF forms people fill in?"
     },
     "rev:designcraft:qa[6][1]": {
-      "h": "c1e6646b6852",
-      "en": "Yes. Export a regular PDF for fillable fields, checkboxes and signatures because PDF/X files don’t support interactive forms."
+      "h": "6e1cf96c0bfa",
+      "en": "**Export a regular PDF** for fillable fields, checkboxes and signatures. PDF/X files don’t support interactive forms."
     },
     "rev:designcraft:qa[6][2]": {
       "h": "b43547e8d22e",

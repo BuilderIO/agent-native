@@ -2,8 +2,8 @@
   "slug": "dropbox",
   "units": {
     "alt:dropbox:lead": {
-      "h": "19f568c2516f",
-      "en": "Save a photo to Dropbox and you can open it anywhere or send a client a link. Free apps can sync your files too, **but someone has to keep the online copy running.**"
+      "h": "cd1703bacba7",
+      "en": "**Can a free app replace Dropbox without losing your share links and your online copy?** With Syncthing, your computers pass files directly between them, and both need to be online together."
     },
     "alt:dropbox:overview": {
       "h": "7cff3a0b7a54",

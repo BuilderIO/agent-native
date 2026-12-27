@@ -22,8 +22,8 @@
       "en": "How does drawDB feel next to dbdiagram.io?"
     },
     "rev:drawdb:body": {
-      "h": "c2c67a6ba2d4",
-      "en": "If you already write DBML in dbdiagram.io, you can keep using it in drawDB. **You can work on the same design as text or as a list of tables.**"
+      "h": "52f760f344d1",
+      "en": "**You can switch between typing and drawing without starting over.** If you write DBML in dbdiagram.io, you can use the same language in drawDB."
     },
     "rev:drawdb:result": {
       "h": "820a02f93679",
@@ -190,8 +190,8 @@
       "en": "7 of 10 opened with every table"
     },
     "rev:drawdb:compat.table.row[1].c[1]": {
-      "h": "c16ca35970d9",
-      "en": "Opening only, December 26, 2026: ChartDB opened 4 of the same 10 designs. One design lost a table in both editors (55 of 56 tables), and two were refused at import in drawDB. We set aside one further published file with no tables and froze a replacement schema before testing either editor on it."
+      "h": "e462298ff04d",
+      "en": "ChartDB opened 4 of the same 10 designs with all tables intact. Both editors dropped one table from a 56-table design, and drawDB refused two other files."
     },
     "rev:drawdb:compat.table.row[2].c[0]": {
       "h": "41d2998ef9bc",
@@ -226,8 +226,8 @@
       "en": "Will drawDB preserve my database structure?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "917f4dfd1fc4",
-      "en": "**drawDB imported both tables from our PostgreSQL file but left out the view, a saved query.** A SQLite user reported the same problem."
+      "h": "637ef3fdfcfe",
+      "en": "**Check for missing views after import.** Both tables came through from our PostgreSQL file, but the view, a saved query, was missing. A SQLite user reported the same problem."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "71411677e724",
@@ -266,8 +266,8 @@
       "en": "Can I simplify a busy diagram for a presentation?"
     },
     "rev:drawdb:story:arrange.b[0].t[0]": {
-      "h": "8cfc3ea72561",
-      "en": "**Yes. You can spread out the tables without reconnecting them.** In this twelve-table diagram, the links stay attached as a table moves away from its neighbors."
+      "h": "d5d166cbf9bb",
+      "en": "**Move tables apart without redrawing the links.** In this twelve-table diagram, you can make room around one table while keeping its connections in view."
     },
     "rev:drawdb:story:arrange.b[1].t[0]": {
       "h": "d8da2c17da77",
@@ -330,8 +330,8 @@
       "en": "Can drawDB connect to my database?"
     },
     "rev:drawdb:qa[2][1]": {
-      "h": "fc45865df41a",
-      "en": "**You run the query yourself.** According to drawDB’s release notes, you paste the result into the editor. This works with PostgreSQL, MySQL, MariaDB, SQL Server, SQLite and Oracle."
+      "h": "3957f23ec6a6",
+      "en": "**Run the query yourself and paste the result into drawDB.** This works with PostgreSQL, MySQL, MariaDB, SQL Server, SQLite and Oracle."
     },
     "rev:drawdb:qa[2][2]": {
       "h": "fe9289cf9000",
@@ -420,6 +420,14 @@
     "rev:drawdb:rep:fb[1].q[0].source": {
       "h": "c129f189b2ed",
       "en": "Hacker News, 2025"
+    },
+    "rev:drawdb:rep:fb[1].q[1].text": {
+      "h": "38903a779181",
+      "en": "When there are a large number of tables in the diagram, the table list on the left sidebar becomes cluttered and hard to navigate."
+    },
+    "rev:drawdb:rep:fb[1].q[1].source": {
+      "h": "816df8a68d4a",
+      "en": "GitHub, 2025"
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",

@@ -106,12 +106,12 @@
       "en": "**Wear can follow the edges.** On a camera model, TextureCraft’s command-line tool exposed metal around the lens rims."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[1]": {
-      "h": "025ff1ae4677",
-      "en": "**Strokes don’t stop at the seams.** TextureCraft’s guide says a stroke carries on across the places where the flat texture is cut, and won’t mark the far side of your model."
+      "h": "19bea17948c5",
+      "en": "**Paint across a seam in one stroke.** TextureCraft says the brush follows the surface across cuts in the flat texture without marking the far side of the model."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[2]": {
-      "h": "5ddd2bc9c252",
-      "en": "**An AI agent can help too.** TextureCraft’s guide says an agent can bake maps, add layers, paint and export, which helps if you have thirty crates to finish the same way."
+      "h": "cb3a07ad6fd7",
+      "en": "**An agent can repeat a finish across several props.** TextureCraft lists baking maps, adding layers, painting and exporting as jobs for an agent. We finished the camera without one."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
       "h": "c49b1e427a11",

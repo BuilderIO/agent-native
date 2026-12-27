@@ -6,8 +6,8 @@
       "en": "Memos review: Can a private feed replace Apple Notes in 2027?"
     },
     "rev:memos:edition": {
-      "h": "016b677d48d2",
-      "en": "December 2026 · Memos 26.11.3 · Any browser, from a computer or server you run"
+      "h": "036707e39ca5",
+      "en": "Reviewed December 2026 · Runs in a browser on a computer or server you manage"
     },
     "rev:memos:choice": {
       "h": "5cba897d77a6",
@@ -38,8 +38,8 @@
       "en": "Features"
     },
     "rev:memos:tradeoff": {
-      "h": "cf22fecad911",
-      "en": "**You can keep a photo of a page in Memos.** We found no scanner in its guide.\n\nThe guide describes drawing in a separate sketch or on a picture, which we haven’t tried.\n\nApple Notes lets you scan paper and write directly in a note."
+      "h": "02f753e703dc",
+      "en": "**Apple Notes is better for paper and handwriting.** It lets you scan a page and write directly in a note. We found no built-in scanner in Memos’ documentation.\n\nMemos lets you attach a photo and draw on it or make a separate sketch. We haven’t tried the drawing tools."
     },
     "rev:memos:takeaway": {
       "h": "6f88293b0e63",
@@ -98,8 +98,8 @@
       "en": "We removed the Development grade for Apple Notes because Apple’s security updates date macOS releases without saying when Notes changed."
     },
     "rev:memos:method[2][0]": {
-      "h": "8e939fdd8600",
-      "en": "For Memos we used its documentation, published code and user reports. We tried importing files into Apple Notes and made a sample checklist on a Mac. We also used "
+      "h": "4ffd84393340",
+      "en": "For Memos 26.11.3 we used its documentation, published code and user reports. We tried importing files into Apple Notes and made a sample checklist on a Mac. We also used "
     },
     "rev:memos:method[2][1]": {
       "h": "6446d3df08f0",
@@ -126,8 +126,8 @@
       "en": "What you bring"
     },
     "rev:memos:compat.table.takeaway": {
-      "h": "66a60ae4dc0a",
-      "en": "Start with new short notes, and keep your Apple Notes archive where it is."
+      "h": "75633ba39c0a",
+      "en": "**Start with new notes.** Keep your Apple Notes archive where it is."
     },
     "rev:memos:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -142,8 +142,8 @@
       "en": "Doesn’t open them"
     },
     "rev:memos:compat.table.row[0].c[1]": {
-      "h": "63b5134f401b",
-      "en": "Memos’ import page takes only a ZIP file exported by Memos. We tried 10 published Markdown notes from Apple Notes on Linux and it refused every one as not a ZIP file. You can paste one note at a time into its editor instead, and the text saves."
+      "h": "a60323480796",
+      "en": "**Paste the text one note at a time.** The importer expects a Memos ZIP file, so it rejected all ten Apple Notes Markdown files on Linux."
     },
     "rev:memos:compat.table.row[1].c[0]": {
       "h": "ead77453ad19",
@@ -278,8 +278,8 @@
       "en": "Can Memos scan paper or take handwriting?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "9e2fc8e239f8",
-      "en": "You can draw a sketch, mark up a picture or attach a photo of a page. We haven’t tried the drawing tools, and we found no scanner in Memos’s guide. Apple Notes does both."
+      "h": "81d0f7d68cce",
+      "en": "You can attach a photo, mark it up or draw a separate sketch. We haven’t tried drawing in Memos. For scanning and handwriting directly in a note, use Apple Notes."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -302,12 +302,12 @@
       "en": "In Memos, you draw in a separate sketch or on a picture, not in the note itself. We haven’t tried it."
     },
     "rev:memos:note:import-folder": {
-      "h": "c23212c94798",
-      "en": "Apple’s guide says Notes can import a whole folder of Markdown files. Memos documents how to restore its own backups."
+      "h": "5756fdf9e208",
+      "en": "Apple Notes can import a folder of Markdown files. Memos’ importer expects its own backup format."
     },
     "rev:memos:note:save-all": {
-      "h": "18ca42448518",
-      "en": "Apple’s guide describes exporting one note at a time. The Memos export format uses Markdown files for notes and separate files for attachments."
+      "h": "dbdc06133ed5",
+      "en": "Apple documents how to export one note at a time. A Memos export stores notes as Markdown files with attachments in separate files."
     },
     "rev:memos:note:record-audio": {
       "h": "c3970f9a0c51",

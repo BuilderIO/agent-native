@@ -9,10 +9,6 @@
       "h": "d90c24e07460",
       "en": "December 23, 2026 · Free Excalidraw web editor"
     },
-    "rev:excalidraw:intro": {
-      "h": "32f5c95f5fcb",
-      "en": "Excalidraw turns a simple Mermaid flowchart into boxes and arrows your team can rearrange. That makes it handy for working out a plan together. Miro has more tools for turning the plan into a board of tasks."
-    },
     "rev:excalidraw:choice": {
       "h": "98354e5b0874",
       "en": "A free, open-source Miro alternative with a hand-drawn look"
@@ -46,8 +42,8 @@
       "en": "Excalidraw’s shape libraries give you a starting point for a sketch. **Miro goes further with templates, task boards and slides**, so a team can run more of the project on the same board."
     },
     "rev:excalidraw:takeaway": {
-      "h": "eacbddc0112a",
-      "en": "**Choose Excalidraw to work out a plan with a small group.** Guests can join a free session by link without an account.\n\nYou can move the steps as the plan changes. **Keep Miro for workshops with votes and a timer**, or when the team needs to return to a board full of tasks and documents."
+      "h": "f7988014de0e",
+      "en": "**Choose Excalidraw to work out a plan with a small group.** Guests can join a free session by link without an account.\n\nYou can move the steps as the plan changes.\n\n**Keep Miro for workshops with votes and a timer**, or when the team needs to return to a board full of tasks and documents."
     },
     "rev:excalidraw:feedback": {
       "h": "cc2e19c7e31c",
@@ -58,8 +54,8 @@
       "en": "Excalidraw is a free whiteboard with a hand-drawn look that turns a short flowchart into boxes you can move. Miro offers voting and a timer for workshops on paid plans."
     },
     "rev:excalidraw:v.intro": {
-      "h": "3c1cd64b4a5e",
-      "en": "Excalidraw is a shared whiteboard for quick sketches. A team needs **an easy way in for today’s guests** and a way back to the same drawing next week."
+      "h": "d0e152876e35",
+      "en": "Excalidraw gives your guests a shared whiteboard to sketch on. When the meeting ends, **how do you keep the drawing editable** for next week?"
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -125,6 +121,10 @@
       "h": "874b2fe02e1e",
       "en": "Can a teammate pick up your Excalidraw drawing?"
     },
+    "rev:excalidraw:compat.body": {
+      "h": "5dead870ab91",
+      "en": "**Send the drawing file if a teammate needs to make changes.** We haven’t checked whether an exported picture reopens for editing."
+    },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
       "en": "What each Excalidraw plan can export"
@@ -132,10 +132,6 @@
     "rev:excalidraw:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "en": "What you bring"
-    },
-    "rev:excalidraw:compat.table.takeaway": {
-      "h": "73a7c2876a90",
-      "en": "Send the drawing file itself, because we didn’t check whether an exported picture reopens for editing."
     },
     "rev:excalidraw:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -182,8 +178,8 @@
       "en": "We haven’t checked whether guests can return later to edit the same drawing. Miro lists visitor editing from Starter up, and its paid workshop tools save you from keeping time and counting votes by hand."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "0b37c3a8a024",
-      "en": "Excalidraw documents end-to-end encryption for shared sessions. We checked its documentation and code without running a shared session."
+      "h": "c18b1a3c581f",
+      "en": "Excalidraw says shared sessions are encrypted end to end. We haven’t tried a shared session ourselves."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",

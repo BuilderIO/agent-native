@@ -2,8 +2,8 @@
   "slug": "tinypng",
   "units": {
     "alt:tinypng:lead": {
-      "h": "7e23603c9bae",
-      "en": "A shop needs hundreds of small product photos and one sharp cover image. The challenge is **keeping the detail that sells the product** without slowing down the page."
+      "h": "3f3412caf021",
+      "en": "Can you replace TinyPNG and still **shrink a whole batch of product photos** or do you need to adjust the quality one picture at a time?"
     },
     "alt:tinypng:overview": {
       "h": "a9387df443bc",
@@ -246,12 +246,12 @@
       "en": "**Development looks stalled.** Squoosh’s main code hasn’t changed since August 2024, and one user notes it feels abandoned."
     },
     "alt:tinypng:app:squoosh.rev.q[0].text": {
-      "h": "e8c69a5f97e5",
-      "en": "I love squoosh! It’s been one of the few PWAs I have installed and actually use regularly."
+      "h": "dfd90e783304",
+      "en": "squoosh is quite good if you want to squeeze out the last bit or compare different formats"
     },
     "alt:tinypng:app:squoosh.rev.q[0].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
+      "h": "851acb668940",
+      "en": "Blocs Forum, 2025"
     },
     "alt:tinypng:app:squoosh.rev.q[1].text": {
       "h": "47b94da9e95a",

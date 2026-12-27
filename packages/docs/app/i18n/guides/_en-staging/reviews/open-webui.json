@@ -10,8 +10,8 @@
       "en": "Documentation reviewed December 2026"
     },
     "rev:open-webui:intro": {
-      "h": "fb4ab2ec9f86",
-      "en": "Open WebUI is a free chat app you run yourself, for people who want to choose their own model instead of using one provider’s. Run a model on your own computer and keep chats offline, or connect a hosted one."
+      "h": "1d3723450c65",
+      "en": "Open WebUI is a free chat app you run yourself, for people who want to choose their own model instead of using one provider’s. **Run a model on your own computer and keep chats offline**, or connect a hosted one."
     },
     "rev:open-webui:choice": {
       "h": "2b86dea2d16d",

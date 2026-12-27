@@ -10,8 +10,8 @@
       "en": "Tested December 2026 on the web, signed out"
     },
     "rev:stackedit:intro": {
-      "h": "4486d88c3dad",
-      "en": "StackEdit is a free Markdown editor in your browser, for short pieces you can finish in one tab. You write on the left while the finished page builds beside it, so mistakes are easy to spot."
+      "h": "fb34884a3b31",
+      "en": "StackEdit is a free Markdown editor in your browser, for short pieces you can finish in one tab. You write on the left while **the finished page builds beside it**, so mistakes are easy to spot."
     },
     "rev:stackedit:choice": {
       "h": "e1d290ea0a7f",

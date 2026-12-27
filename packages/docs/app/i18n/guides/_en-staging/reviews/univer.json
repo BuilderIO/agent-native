@@ -6,8 +6,8 @@
       "en": "Univer Sheets review: a free spreadsheet for your own app"
     },
     "rev:univer:edition": {
-      "h": "532711d6fbe5",
-      "en": "Reviewed December 2026 · Univer Sheets 1.6.3 · Compared with Microsoft Excel"
+      "h": "338911f7078b",
+      "en": "Reviewed December 2026 · Compared with Microsoft Excel"
     },
     "rev:univer:intro": {
       "h": "53eec498a36d",
@@ -18,8 +18,8 @@
       "en": "A free, open-source spreadsheet for developers"
     },
     "rev:univer:reason": {
-      "h": "dbd983688f45",
-      "en": "Univer Sheets puts a working spreadsheet inside your own web app, free for commercial use. Excel files, charts, PivotTables and live editing are commercial features."
+      "h": "607bddbad059",
+      "en": "**Put a spreadsheet inside your own app** for free, even if you sell it. Budget for a paid plan if customers need Excel files, charts, PivotTables or live editing."
     },
     "rev:univer:headline": {
       "h": "4e827d8f70cc",
@@ -42,12 +42,12 @@
       "en": "Features"
     },
     "rev:univer:tradeoff": {
-      "h": "27aa428cc752",
-      "en": "The free version of Univer Sheets covers **formulas, sorting, filtering, comments and color rules**. Excel files, charts and live editing are in the commercial version.\n\nDevelopers can write plugins for Univer, but it can’t run Excel macros. If you just need to open Excel files for free, try LibreOffice Calc, GenOffice Sheets or GridCraft."
+      "h": "fda74937bd9c",
+      "en": "**You can build a working price list for free.** Sort items, filter rows, add comments and use formulas or color rules. You’ll pay for charts, live editing and Excel files.\n\nDevelopers can write plugins, but Univer can’t run Excel macros. To open Excel files for free, try LibreOffice Calc, GenOffice Sheets or GridCraft."
     },
     "rev:univer:takeaway": {
-      "h": "f8a09f7fbbf0",
-      "en": "**Choose Univer Sheets if you’re building an app and people need to work with rows and numbers in it.** A quote form, a price list or an order sheet are good fits.\n\nBudget for a commercial plan if they need charts or want to open and save Excel files. Paid plans start at $99 a month.\n\n**Stay with Excel if you just need a spreadsheet.**\n\nIf you want to stop paying for Excel, start with our guide to Excel alternatives instead."
+      "h": "e161c50576e1",
+      "en": "**Choose Univer Sheets if you’re building an app** with a quote form, a price list or an order sheet. Budget for a paid plan from $99 a month if customers need charts or want to open and save Excel files.\n\n**Stay with Excel if you just need a spreadsheet.** If you want to stop paying for Excel, start with our guide to Excel alternatives."
     },
     "rev:univer:feedback": {
       "h": "b85965741210",
@@ -70,8 +70,8 @@
       "en": "**The core is free, even in a product you sell.** That covers formulas, sorting, filtering, comments and color rules."
     },
     "rev:univer:v.bad[0]": {
-      "h": "0dd18f6fb111",
-      "en": "**Univer lists Excel import and export as paid features** in a finished product. Its commercial plans start at $99 a month."
+      "h": "3eb0ea1b4c2d",
+      "en": "**You’ll need a paid plan to open and save Excel files** in a finished product. Plans start at $99 a month."
     },
     "rev:univer:v.bad[1]": {
       "h": "1a295d8c1980",
@@ -82,8 +82,8 @@
       "en": "**You need to write code to get the most from it.** One developer who uses it calls it very powerful but hard to use, with too little documentation."
     },
     "rev:univer:v.bad[3]": {
-      "h": "08aff48e8102",
-      "en": "**Saving is your job.** Univer Sheets doesn’t store anything until a developer adds that. The Agent-Native version does save your sheet, but only on that computer."
+      "h": "0d941f6f8d80",
+      "en": "**Decide where to save changes.** When you embed Univer, your developer has to add storage. In Agent-Native, your sheet saves only on that computer."
     },
     "rev:univer:method[0][0]": {
       "h": "866cd942744b",
@@ -126,8 +126,8 @@
       "en": "What you bring"
     },
     "rev:univer:compat.table.takeaway": {
-      "h": "36cd7a31c138",
-      "en": "Budget for the commercial version if people will bring Excel files."
+      "h": "3c4d556988c2",
+      "en": "**Budget for Excel support** if customers need to bring in their own workbooks."
     },
     "rev:univer:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -146,12 +146,12 @@
       "en": "Univer lists **Excel import and export as commercial features**, from $99 a month. We haven’t tried the commercial version."
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
+      "h": "f04ed59050fb",
+      "en": "Pasting cells unchecked"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "a71af021a140",
-      "en": "You can copy the cells, but check the result yourself."
+      "h": "9ac7839cbac3",
+      "en": "**Check pasted cells against the original.** We haven’t tried moving a list this way."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",

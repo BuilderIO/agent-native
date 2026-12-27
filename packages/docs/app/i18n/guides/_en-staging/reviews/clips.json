@@ -26,20 +26,20 @@
       "en": "As in Loom, **you record your screen, stop and send a link.**\n\n**Each recording has its own page** where people can react or leave a comment at a particular moment in the video."
     },
     "rev:clips:result": {
-      "h": "471fdf5c6d15",
-      "en": "You can trim and split recordings on the timeline for free. Storage and AI features can cost extra."
+      "h": "0244c9947af8",
+      "en": "**You can trim and split recordings on the timeline for free.** Storage and AI features can cost extra."
     },
     "rev:clips:snag": {
-      "h": "68c930ef2121",
-      "en": "We found no Clips phone app for recording your screen."
+      "h": "23bc2ffa8258",
+      "en": "**Keep Loom for phone demos.** We found no Clips phone app for recording your screen."
     },
     "rev:clips:comparison": {
       "h": "5697d03daef4",
       "en": "Features"
     },
     "rev:clips:tradeoff": {
-      "h": "9d63088e91db",
-      "en": "Loom stores your videos for you.\n\n**Clips lets you trim recordings and add passwords for free.**\n\nIts free Chrome extension can include browser logs in bug reports. Loom charges for those features.\n\nLoom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup."
+      "h": "1902245bf634",
+      "en": "Loom stores your videos for you.\n\n**Clips lets you trim recordings and add passwords for free.** Its free Chrome extension can include browser logs in bug reports. Loom charges for those features.\n\nLoom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup."
     },
     "rev:clips:takeaway": {
       "h": "8c5bc09b5741",
@@ -54,8 +54,8 @@
       "en": "Agent-Native Clips lets you trim screen recordings for free. See when it’s worth setting up your own storage and when to stick with Loom."
     },
     "rev:clips:v.intro": {
-      "h": "41f65d0fc057",
-      "en": "Loom charges for trimming and passwords. Agent-Native Clips, a screen recorder we make, gives you both for free, so **what do you have to take care of yourself instead?**"
+      "h": "18dd59661991",
+      "en": "Record your screen, trim off the fumbling at the start and send a link, all for free. Agent-Native Clips, which we make, doesn’t charge for trimming or passwords as Loom does, so **what do you have to take care of yourself instead?**"
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -134,8 +134,8 @@
       "en": "Check whether an imported Loom link copied the MP4 into your storage or only embedded a player before removing anything from Loom."
     },
     "rev:clips:compat.table.caption": {
-      "h": "ac8742d4b2c9",
-      "en": "Clips opened the ordinary MP4 screen recordings we tried, but none came from Loom. The Loom options above come from the documentation, and we haven’t tried them."
+      "h": "78a3cd0193e2",
+      "en": "Clips opened the ordinary MP4 screen recordings we tried, but none came from Loom. We haven’t tried the Loom options above."
     },
     "rev:clips:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -146,24 +146,24 @@
       "en": "What to expect"
     },
     "rev:clips:compat.table.row[0].c[0]": {
-      "h": "d168ccf21c47",
-      "en": "Documented, not tested"
+      "h": "51e3a01219f2",
+      "en": "Not tested"
     },
     "rev:clips:compat.table.row[0].c[1]": {
       "h": "1033f408ca53",
       "en": "Pasting a public Loom URL copies a downloadable MP4 into your connected storage."
     },
     "rev:clips:compat.table.row[1].c[0]": {
-      "h": "e5899ff42cd8",
-      "en": "Embeds only (documented)"
+      "h": "aaedd152d741",
+      "en": "Embeds only (not tested)"
     },
     "rev:clips:compat.table.row[1].c[1]": {
       "h": "519b29a6dd48",
       "en": "Plays the video from Loom instead of copying it, so **you can’t edit it in Clips**."
     },
     "rev:clips:compat.table.row[2].c[0]": {
-      "h": "d168ccf21c47",
-      "en": "Documented, not tested"
+      "h": "51e3a01219f2",
+      "en": "Not tested"
     },
     "rev:clips:compat.table.row[2].c[1]": {
       "h": "8db1eac2f209",
@@ -174,22 +174,18 @@
       "en": "Can I cut a mistake off the start or end?"
     },
     "rev:clips:story:fix-a-mistake.b[0].t[0]": {
-      "h": "11a3f54eef76",
-      "en": "**Yes, and trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back."
+      "h": "c5028de8927f",
+      "en": "**Yes, and unlike in Loom, trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back."
     },
     "rev:clips:story:fix-a-mistake.b[1].t[0]": {
-      "h": "a1c3e9925578",
-      "en": "Loom charges for trimming."
-    },
-    "rev:clips:story:fix-a-mistake.b[2].t[0]": {
       "h": "657f4b32ea5c",
       "en": "**A trim only changes what plays.** The cut parts are still in the original file, so if they show something private, export the edited video, check it and share a new upload of that."
     },
-    "rev:clips:story:fix-a-mistake.b[3].t[0]": {
+    "rev:clips:story:fix-a-mistake.b[2].t[0]": {
       "h": "375ad65be041",
       "en": "The editor is still a preview that you have to switch on."
     },
-    "rev:clips:story:fix-a-mistake.b[4].img[0].alt": {
+    "rev:clips:story:fix-a-mistake.b[3].img[0].alt": {
       "h": "1bfc7d95b343",
       "en": "The Agent-Native Clips editor with the first and last parts of a recording grayed out on the timeline"
     },
@@ -298,8 +294,8 @@
       "en": "Is there a limit on how long I can record?"
     },
     "rev:clips:qa[4][1]": {
-      "h": "55be72d803e2",
-      "en": "**We found no fixed limit, but your storage may have one.** Clips’ release notes mention recordings longer than five minutes.\n\nWe haven’t tried a long one, so test a full-length recording and download before you rely on it."
+      "h": "f95d2f7fc4d6",
+      "en": "**We found no fixed limit, but your storage may have one.** Clips can record for longer than the five minutes on Loom’s free plan.\n\nWe haven’t tried a long one, so test a full-length recording and download before you rely on it."
     },
     "rev:clips:qa[4][2]": {
       "h": "8b78c2dc025a",

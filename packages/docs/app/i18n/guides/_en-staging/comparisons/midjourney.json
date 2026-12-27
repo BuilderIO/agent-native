@@ -2,8 +2,8 @@
   "slug": "midjourney",
   "units": {
     "alt:midjourney:lead": {
-      "h": "c75f5ea2709b",
-      "en": "Midjourney can turn a few words into a new illustration. Making a whole series on your own computer means figuring out **how to repeat the look** across every picture."
+      "h": "85cbabe54dd0",
+      "en": "How do you **keep a series of illustrations looking consistent** if you leave Midjourney and generate the pictures on your own computer?"
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",
@@ -342,12 +342,12 @@
       "en": "Hacker News, 2025"
     },
     "alt:midjourney:app:comfyui.rev.q[4].text": {
-      "h": "947b8a139375",
-      "en": "On the hate side, ComfyUI is just so, so difficult to use on a normal size screen with a trackpad."
+      "h": "a647514b3392",
+      "en": "I am on an all AMD system with a 9070 (not XT ) I have been fighting Comfy UI for weeks…"
     },
     "alt:midjourney:app:comfyui.rev.q[4].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "7067f92c033f",
+      "en": "Level1Techs, 2025"
     },
     "alt:midjourney:app:comfyui.rev.qa[0].q": {
       "h": "e939cc15fe75",

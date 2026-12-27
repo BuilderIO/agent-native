@@ -6,8 +6,8 @@
       "en": "LightCraft review: Can it replace Lightroom in 2027?"
     },
     "rev:lightcraft:edition": {
-      "h": "7d2cefcb230d",
-      "en": "December 2026 · We tried versions 0.22.0 and 0.23.0 of the web edition and the Mac app."
+      "h": "28a5b0b0c715",
+      "en": "Reviewed December 2026 · Alpha"
     },
     "rev:lightcraft:intro": {
       "h": "20267da31f2b",
@@ -18,8 +18,8 @@
       "en": "A free, open-source alternative to Lightroom"
     },
     "rev:lightcraft:reason": {
-      "h": "39a649d61bea",
-      "en": "LightCraft works much like Lightroom, keeps your photos on your own computer and costs nothing. Its makers say it estimates RAW color for many cameras, so your photos may not match Lightroom’s."
+      "h": "c6c20c43c0d7",
+      "en": "LightCraft works much like Lightroom, keeps your photos on your own computer and costs nothing. LightCraft estimates RAW color for many cameras, so your photos may not match Lightroom’s."
     },
     "rev:lightcraft:headline": {
       "h": "254fb6981b14",
@@ -42,8 +42,8 @@
       "en": "Features"
     },
     "rev:lightcraft:tradeoff": {
-      "h": "4872391e64d6",
-      "en": "**Choose Lightroom for phone editing, cloud sync or shared web albums.** Our Features grade covers LightCraft’s desktop app, since we checked only some features in the web app."
+      "h": "2df9cd9e78b9",
+      "en": "**Choose Lightroom for phone editing, cloud sync or shared web albums.** LightCraft keeps a shoot on one computer, so you’ll need your own way to share it."
     },
     "rev:lightcraft:takeaway": {
       "h": "3c2fb23467d2",
@@ -66,20 +66,20 @@
       "en": "**Compare focus without losing your place.** On the Mac, zooming one shot zooms the other too, and you can rate your pick in the same view."
     },
     "rev:lightcraft:v.good[1]": {
-      "h": "bc25613c8b0b",
-      "en": "**The desktop app reads Lightroom presets, according to its makers.** Check the colors afterwards, especially if a preset needs a separate profile."
+      "h": "6d7e1f375b9a",
+      "en": "**The desktop app supports Lightroom presets.** Check the colors afterwards, especially if a preset needs a separate profile."
     },
     "rev:lightcraft:v.good[2]": {
-      "h": "0a46269af543",
-      "en": "**Your originals stay put.** LightCraft’s makers say the desktop app saves your edits separately on your computer."
+      "h": "0eef2fcc1151",
+      "en": "**Your originals stay put.** The desktop app saves your edits separately on your computer."
     },
     "rev:lightcraft:v.bad[0]": {
       "h": "f4f75632b461",
       "en": "We’ve paused Get because **large RAW exports crashed the app** without warning. Our edits survived, and smaller batches worked."
     },
     "rev:lightcraft:v.bad[1]": {
-      "h": "56a802829521",
-      "en": "**Check RAW colors against Lightroom.** LightCraft’s makers say it estimates color for many cameras from an embedded JPEG, so matching the sliders may give you a different picture."
+      "h": "33a204a98ac2",
+      "en": "**Check RAW colors against Lightroom.** LightCraft estimates color for many cameras from an embedded JPEG, so matching the sliders may give you a different picture."
     },
     "rev:lightcraft:v.bad[2]": {
       "h": "2702f6a212dd",
@@ -130,22 +130,26 @@
       "en": "**Lightroom Classic saved the most time on delivery.** Exporting the shoot as full-size JPEGs took about eight seconds in Lightroom Classic, twice as long in darktable and over a minute in RawTherapee.\n\nLightCraft took about six and a half minutes even with our fix for the export crash. The version from its makers lacks that fix.\n\nFor sorting, darktable and RawTherapee showed the photos almost immediately, though RawTherapee only opened the folder. LightCraft beat Lightroom Classic to the first full set of thumbnails, and darktable was quickest at brightening the batch."
     },
     "rev:lightcraft:method[0][0]": {
+      "h": "7efc2aa46403",
+      "en": "We used the web and Mac apps, versions 0.22.0 and 0.23.0. The Features grade covers the desktop app because we checked only some features on the web. Desktop catalog and preset support come from the documentation. The preset profile limitation applies to 0.23.0."
+    },
+    "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",
       "en": "For LightCraft 0.23.0, its makers verified files from 557 of the 1,446 camera models on Adobe’s list."
     },
-    "rev:lightcraft:method[1][0]": {
+    "rev:lightcraft:method[2][0]": {
       "h": "dfd8cc4ec574",
       "en": "We checked catalog import and RAW exports in the 0.23.0 web edition. Of five attempts with the separate batch of 20 large photos, one ran in a visible window on an M4 Mac mini with macOS 27.2 and four ran hidden."
     },
-    "rev:lightcraft:method[2][0]": {
+    "rev:lightcraft:method[3][0]": {
       "h": "ee21f6f4bf0b",
       "en": "In LightCraft 0.23.0 for Mac, our Canon RAW photos opened. We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We placed the gradient separately in each app, so the two pictures cover slightly different areas. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. We tried Sky and Subject in LightCraft’s web edition. There we drew a gradient over the sky on a lake photo and set Exposure to +2.34. On a JPEG of the northern lights, we set Noise Reduction to 58."
     },
-    "rev:lightcraft:method[3][0]": {
+    "rev:lightcraft:method[4][0]": {
       "h": "5c54986fb86f",
       "en": "For the star rating, we exported a JPEG from LightCraft 0.22.0 for Mac with Metadata set to All. The five stars were in its EXIF and XMP. We couldn’t find the Pick flag in either, and we haven’t opened that JPEG in Lightroom. "
     },
-    "rev:lightcraft:method[3][1]": {
+    "rev:lightcraft:method[4][1]": {
       "h": "6a91b2367555",
       "en": "How we checked the JPEG"
     },
@@ -158,20 +162,20 @@
       "en": "Will your RAW photos look right in LightCraft?"
     },
     "rev:lightcraft:compat.body": {
-      "h": "10611d43a43d",
-      "en": "**Allow time to redo the color if clients expect a consistent look.** The same slider settings gave our Canon RAW photos a different look in LightCraft and Lightroom.\n\nCheck whether LightCraft supports your camera before switching. Its makers say some Nikon, Olympus and OM System files open only as previews, so you can’t edit the full RAW."
+      "h": "e795fe003d29",
+      "en": "**Allow time to redo the color if clients expect a consistent look.** The same slider settings gave our Canon RAW photos a different look in LightCraft and Lightroom.\n\nCheck whether LightCraft supports your camera before switching. Some Nikon, Olympus and OM System files open only as previews, so you can’t edit the full RAW."
     },
     "rev:lightcraft:compat.evidence": {
-      "h": "6a7992a3fd0a",
-      "en": "What LightCraft's makers say about RAW files"
+      "h": "cf68d6ec810e",
+      "en": "Supported cameras and RAW limitations"
     },
     "rev:lightcraft:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "en": "What you bring"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "f4150ccb4af8",
-      "en": "Try exporting your own RAW photos one at a time first, and keep your Lightroom edits until you’re happy with the color."
+      "h": "2ca909ef4f4d",
+      "en": "Try exporting one RAW photo at full size before you start a batch. The export results below apply to the version offered here."
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -186,8 +190,8 @@
       "en": "Full size up to 42 MP"
     },
     "rev:lightcraft:compat.table.row[0].c[1]": {
-      "h": "32d32a9ca07f",
-      "en": "In LightCraft’s web edition 0.23.0, all five photos up to 42 megapixels exported individually at full size. **All four from 45 to 60 megapixels crashed** the app without warning. They came from a Nikon D850, Canon EOS R5, Fujifilm GFX 50R and Sony a7R IV."
+      "h": "b0544db24c77",
+      "en": "All five photos up to 42 megapixels exported individually at full size. **All four from 45 to 60 megapixels crashed** the app without warning. They came from a Nikon D850, Canon EOS R5, Fujifilm GFX 50R and Sony a7R IV."
     },
     "rev:lightcraft:compat.table.row[1].c[0]": {
       "h": "ee28f82fe6a1",
@@ -198,12 +202,12 @@
       "en": "Batches of 12 and 20 worked when no photo exceeded 30 megapixels. A batch of 14 smaller photos worked twice, but a separate batch of 20 large RAW photos **produced no files in five attempts**."
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "60288ffb87d5",
-      "en": "Read by the desktop app, per its makers"
+      "h": "a66e6bcca978",
+      "en": "Desktop support documented, untested"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "fd86e20b11d8",
-      "en": "The makers list both formats for the desktop app. In the web edition, Import Profiles & Presets never opened a file picker. Check colors after import, especially if the preset needs a separate profile."
+      "h": "aad423be4c75",
+      "en": "The desktop app supports both formats, but we couldn’t select a preset file in the version here. Check the colors if your preset needs a separate profile."
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "aa134ac7778a",
@@ -214,8 +218,8 @@
       "en": "**Yes, especially for comparing focus.** In LightCraft for Mac, two photos zoom together just as they do in Lightroom, making a soft shot easier to spot."
     },
     "rev:lightcraft:story:compare-shots.b[1].t[0]": {
-      "h": "0ba405847f8b",
-      "en": "LightCraft’s makers say it groups similar shots and spots blur, but it can’t detect closed eyes. Check every face in group portraits."
+      "h": "ec4a631b1f4a",
+      "en": "LightCraft groups similar shots and spots blur, but it can’t detect closed eyes. Check every face in group portraits."
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
       "h": "c6c603655a59",
@@ -314,8 +318,8 @@
       "en": "Can a developer automate photo exports?"
     },
     "rev:lightcraft:qa[0][1]": {
-      "h": "00f18fa59cc1",
-      "en": "LightCraft’s separate command-line app can run an MCP server so an AI assistant can develop and export photos without opening a window. We checked the code without running the server."
+      "h": "af62d87945e1",
+      "en": "**An AI assistant can develop and export photos** through the MCP server in LightCraft’s separate command-line app. We checked the code without running the server."
     },
     "rev:lightcraft:qa[0][2]": {
       "h": "9554575bfbf8",
@@ -326,8 +330,8 @@
       "en": "Is LightCraft really free?"
     },
     "rev:lightcraft:qa[1][1]": {
-      "h": "96ad92a67998",
-      "en": "Yes, LightCraft is open source and doesn’t require a subscription. Its makers sell optional plans for making AI pictures and video."
+      "h": "fc8d173b9dd9",
+      "en": "LightCraft is open source and **doesn’t require a subscription**. Its makers sell optional plans for making AI pictures and video."
     },
     "rev:lightcraft:qa[1][2]": {
       "h": "88cc977aa506",
@@ -338,8 +342,8 @@
       "en": "Can I move my Lightroom Classic library to LightCraft?"
     },
     "rev:lightcraft:qa[2][1]": {
-      "h": "8ff7f2f091c9",
-      "en": "LightCraft’s desktop guide says it reads your catalog without changing it and brings over ratings, flags, keywords, collections and supported edits. **Edits can look different**, and Smart Collections become ordinary albums.\n\nThe web app has no command for importing a catalog."
+      "h": "afc840f3ec3b",
+      "en": "**Edits can look different**, and Smart Collections become ordinary albums. The desktop app reads your catalog without changing it and brings over ratings, flags, keywords, collections and supported edits.\n\nThe web app has no command for importing a catalog."
     },
     "rev:lightcraft:qa[2][2]": {
       "h": "3b2e358c1e54",
@@ -350,8 +354,8 @@
       "en": "Will my Lightroom presets work in LightCraft?"
     },
     "rev:lightcraft:qa[3][1]": {
-      "h": "e910c2e5209a",
-      "en": "The makers say the desktop app reads Lightroom presets and substitutes its own version of Adobe Color. **A preset that needs a separate profile may have no visible effect in 0.23.0.**\n\nIn the web app, Import Profiles & Presets didn’t open a file picker."
+      "h": "1fd20665fe0b",
+      "en": "**A preset that needs a separate profile may have no visible effect.** The desktop app reads Lightroom presets and substitutes its own version of Adobe Color.\n\nIn the web app, Import Profiles & Presets didn’t open a file picker."
     },
     "rev:lightcraft:qa[3][2]": {
       "h": "381faac36c0f",
@@ -362,20 +366,20 @@
       "en": "Can LightCraft replace Pixelmator Pro?"
     },
     "rev:lightcraft:qa[4][1]": {
-      "h": "f6fd42b313fb",
-      "en": "Only for sorting and developing photos. **Keep Pixelmator Pro for posters, collages or cutouts** because LightCraft lacks layers and editable text, and its documentation says it opens Photoshop files as flat pictures."
+      "h": "a50e6099e421",
+      "en": "Only for sorting and developing photos. **Keep Pixelmator Pro for posters, collages or cutouts** because LightCraft lacks layers and editable text, and it opens Photoshop files as flat pictures."
     },
     "rev:lightcraft:qa[4][2]": {
       "h": "ef16e4557728",
       "en": "LightCraft next to Pixelmator Pro"
     },
     "rev:lightcraft:qa[5][0]": {
-      "h": "9ef90f8245d1",
-      "en": "How does LightCraft’s web edition differ from the Mac app?"
+      "h": "0c15338f88e1",
+      "en": "When do I need LightCraft for Mac?"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "356610f9edf0",
-      "en": "Download the Mac app from LightCraft’s makers if you need to bring over a Lightroom catalog. The web app couldn’t import a catalog or select a preset file, and large RAW exports repeatedly crashed.\n\nOur photos of the heath show the Mac app."
+      "h": "d34545dd4ed6",
+      "en": "**Use the Mac app to bring over a Lightroom catalog.** The web app couldn’t import a catalog or select a preset file, and large RAW exports repeatedly crashed.\n\nOur photos of the heath show the Mac app."
     },
     "rev:lightcraft:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -438,12 +442,12 @@
       "en": "Hacker News, 2026"
     },
     "rev:lightcraft:rep:fb[1].q[2].text": {
-      "h": "86bfc202cfee",
-      "en": "I thought LightCraft was cool until I tried masking. It was really bad."
+      "h": "ffdb036ffaa3",
+      "en": "Masking still needs some work - the auto generated mask for background is no where near as mature as Lightroom and some of the options require an AI to be connected up which I did not do."
     },
     "rev:lightcraft:rep:fb[1].q[2].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "66ed94fbf1cf",
+      "en": "Cameraderie, 2026"
     },
     "orig:lightroom:plans": {
       "h": "d91560664240",

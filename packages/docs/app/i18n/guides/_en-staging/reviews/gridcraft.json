@@ -26,20 +26,20 @@
       "en": "GridCraft keeps Excel’s layout and saves Excel files, so there’s little to relearn. It’s a young app that can’t run Excel macros, refresh Power Query or let two people edit at once."
     },
     "rev:gridcraft:headline": {
-      "h": "a0cfd06d96b2",
-      "en": "How much of your Excel habit carries over to GridCraft?"
+      "h": "4e4215929582",
+      "en": "Will GridCraft feel familiar after Excel?"
     },
     "rev:gridcraft:body": {
       "h": "b6992d02f528",
       "en": "**Excel users will recognize the ribbon, formula bar and sheet tabs.** Files stay on your computer, with no Copilot or OneDrive."
     },
     "rev:gridcraft:result": {
-      "h": "8824ba2bbe20",
-      "en": "The ribbon sits above the formula bar, with the sheet tabs along the bottom. The surprise comes when you open a carefully formatted report."
+      "h": "2ec70d73683f",
+      "en": "The first surprise may be a column of # signs where the sales figures should be."
     },
     "rev:gridcraft:snag": {
-      "h": "cb2085aa489c",
-      "en": "Fonts are the first thing you may notice. GridCraft often shows a substitute, so text gets wider and a narrow column can fill with # signs. Try widening the column before you change the value. The font list can also miss fonts you’ve installed."
+      "h": "ca66aa4a1ac5",
+      "en": "GridCraft can substitute a wider font, even when the original is installed. Widen the column before you change a value."
     },
     "rev:gridcraft:comparison": {
       "h": "5697d03daef4",
@@ -74,12 +74,12 @@
       "en": "**You can start working right away.** The tabs, the Name Box and the formula bar are in their Excel places, so most of what you know still applies."
     },
     "rev:gridcraft:v.good[1]": {
-      "h": "19a9689f5ede",
-      "en": "**You can summarize sales by region and month.** A PivotTable in GridCraft’s Mac app matched Excel’s totals. The documentation also lists Flash Fill to finish a column for you, and Goal Seek to work backward from an answer."
+      "h": "483a4862c783",
+      "en": "**Summarize sales by region and month.** Our PivotTable on Mac matched Excel’s totals."
     },
     "rev:gridcraft:v.good[2]": {
-      "h": "b49342ac4333",
-      "en": "**There’s no file to convert.** GridCraft opens and saves XLSX files, and the version Get installs downloads a copy when you save."
+      "h": "b17f4ade7323",
+      "en": "**Open Excel files without converting them.** When you save here, look in Downloads for a new XLSX copy."
     },
     "rev:gridcraft:v.good[3]": {
       "h": "a13307270dd8",
@@ -90,8 +90,8 @@
       "en": "**Deleting filtered rows can destroy data.** GridCraft’s makers say the hidden rows go too. Don’t delete rows while a filter is on."
     },
     "rev:gridcraft:v.bad[1]": {
-      "h": "89d0ba08dcd6",
-      "en": "**Keep the original and check formatting in Excel.** Most files failed our round trip, and one person reported being unable to save even with Save As."
+      "h": "2f7d44b086c1",
+      "en": "**Check the saved copy in Excel.** Most workbooks changed appearance or lost an edit, and one person couldn’t save a CSV file even with Save As."
     },
     "rev:gridcraft:v.bad[2]": {
       "h": "0e12f21870e3",
@@ -118,8 +118,8 @@
       "en": "The command-line tool kept the macros in six editable .xlsm files and refused the seventh because its sheet was protected. The web editor saved one calculator as .xlsx without its macros."
     },
     "rev:gridcraft:method[2][0]": {
-      "h": "f7ea2ceb7370",
-      "en": "The size reports describe a 74 MB file rejected because one sheet exceeded 512 MB unpacked, a 100 MB file that opened and a sheet with 8.4 million filled cells that opened. The date-field and filtered-row reports concern GridCraft 0.20.0."
+      "h": "15d8b58e2cb7",
+      "en": "The size reports describe a 74 MB file rejected because one sheet exceeded 512 MB unpacked, a 100 MB file that opened and a sheet with 8.4 million filled cells that opened. The PivotTable picture, date-field report and filtered-row report concern GridCraft 0.20.0. The picture shows the web editor. We checked the totals in the Mac app."
     },
     "rev:gridcraft:method[3][0]": {
       "h": "aa002ef2757e",
@@ -150,8 +150,8 @@
       "en": "Can GridCraft and Excel share the same files?"
     },
     "rev:gridcraft:compat.body": {
-      "h": "534f7cbdfa69",
-      "en": "One person saw **a repair prompt in Excel for a workbook with pictures**. In someone else’s test, Excel couldn’t open some files saved by an early version of GridCraft’s command-line tool.\n\nGridCraft’s documentation says it drops slicers and timelines when it saves."
+      "h": "71e197b5386b",
+      "en": "**Check pictures and filters in Excel before sending the file.** One person saw a repair prompt for a workbook with pictures.\n\nGridCraft says saving drops slicers and timelines. Excel also refused some files saved by an early command-line release in a separate study."
     },
     "rev:gridcraft:compat.evidence": {
       "h": "dab962d7769c",
@@ -178,40 +178,40 @@
       "en": "6 of 20 intact"
     },
     "rev:gridcraft:compat.table.row[0].c[1]": {
-      "h": "e0c4d7a4171f",
-      "en": "Six web-version copies kept our edit and looked right in both apps. A PivotTable we saved in the Mac app opened in Excel with the right totals but without its dollar signs."
+      "h": "5dfdf349e652",
+      "en": "Only six workbooks kept the edit and looked right in both apps. A PivotTable saved separately on Mac kept its totals in Excel but lost its dollar signs."
     },
     "rev:gridcraft:compat.table.row[1].c[0]": {
       "h": "d2975b6a34a9",
       "en": "Depends on the file format"
     },
     "rev:gridcraft:compat.table.row[1].c[1]": {
-      "h": "61c8d3df13fd",
-      "en": "Keep Excel for running macros. The web edition’s .xlsx copy of one calculator **lost its macros**. The command-line tool kept them in all six .xlsm files we could edit."
+      "h": "17f02a939a78",
+      "en": "Saving one calculator here as .xlsx **lost its macros**. All six .xlsm files edited with the separate command-line tool kept theirs."
     },
     "rev:gridcraft:compat.table.row[2].c[0]": {
       "h": "578e75647774",
       "en": "Opens; protection lost on save"
     },
     "rev:gridcraft:compat.table.row[2].c[1]": {
-      "h": "08249f980c77",
-      "en": "GridCraft’s documentation says a workbook opens with its password, but **the saved copy loses that protection**. Add the password again in Excel before sharing anything private."
+      "h": "cdeefaefb4e5",
+      "en": "GridCraft says you can open the file with its password, but **the saved copy loses that protection**. Add the password again in Excel before sharing it."
     },
     "rev:gridcraft:compat.table.row[3].c[0]": {
       "h": "e51bc6bfa42d",
       "en": "Opens with losses, saves as XLSX"
     },
     "rev:gridcraft:compat.table.row[3].c[1]": {
-      "h": "3b2bd341374e",
-      "en": "GridCraft’s documentation says charts, pictures and comments don’t come across."
+      "h": "fe497a4dbaf2",
+      "en": "GridCraft says charts, pictures and comments don’t come across."
     },
     "rev:gridcraft:story:formulas.heading": {
       "h": "62eff5abe43b",
       "en": "Do your formulas work in GridCraft?"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
-      "h": "409dd76d5ac3",
-      "en": "**XLOOKUP returned the same price in GridCraft’s Mac app and in Excel** on our small price list."
+      "h": "838fc74304f7",
+      "en": "**XLOOKUP found the same price as Excel** on a short price list in GridCraft for Mac."
     },
     "rev:gridcraft:story:formulas.b[1].img[0].alt": {
       "h": "c5526e476491",
@@ -226,152 +226,140 @@
       "en": "The same XLOOKUP formula in Microsoft Excel, with the same answer"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "331fc3170f11",
-      "en": "GridCraft’s documentation lists 505 of Excel’s 523 functions as working, including SUM, IF, COUNTIF, FILTER, UNIQUE and LET."
+      "h": "9c93b21abfe3",
+      "en": "GridCraft lists "
+    },
+    "rev:gridcraft:story:formulas.b[2].t[1]": {
+      "h": "8e62457b93b8",
+      "en": "505 of Excel’s 523 functions"
+    },
+    "rev:gridcraft:story:formulas.b[2].t[2]": {
+      "h": "17425e257739",
+      "en": " as working, including SUM, IF, COUNTIF, FILTER, UNIQUE and LET."
     },
     "rev:gridcraft:story:formulas.b[3].t[0]": {
-      "h": "2ad649141c82",
-      "en": "Most gaps involve outside data, such as STOCKHISTORY and WEBSERVICE. Python in Excel doesn’t run either."
+      "h": "e3ec406e823c",
+      "en": "GridCraft also lists Flash Fill to finish a column and Goal Seek to work backward from a result. Most gaps involve outside data, such as STOCKHISTORY and WEBSERVICE. Python in Excel doesn’t run either."
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
-      "h": "9999a9ded380",
-      "en": "**Check numbers and dates stored as text.** One person reported that GridCraft ignored regional settings without warning."
+      "h": "2cf819de7ae9",
+      "en": "**Check dates and decimal commas before you trust a total.** One user reported that GridCraft "
+    },
+    "rev:gridcraft:story:formulas.b[4].t[1]": {
+      "h": "5219da002398",
+      "en": "ignored regional settings"
+    },
+    "rev:gridcraft:story:formulas.b[4].t[2]": {
+      "h": "7149fefb2520",
+      "en": " without warning."
     },
     "rev:gridcraft:story:formulas.b[5].t[0]": {
-      "h": "a798c7c81d5f",
-      "en": "In that report, GridCraft read the German decimal 107,689 as a number a thousand times too large and took 1/4 to mean January 4 instead of April 1. Formula names work only in English, so use SUM even if you usually type SUMME."
-    },
-    "rev:gridcraft:story:formulas.credit[0]": {
-      "h": "949b2bad4e06",
-      "en": "Sources: "
-    },
-    "rev:gridcraft:story:formulas.credit[1]": {
-      "h": "1172f0e1e957",
-      "en": "GridCraft’s list of functions"
-    },
-    "rev:gridcraft:story:formulas.credit[2]": {
-      "h": "6201111b83a0",
-      "en": " and "
-    },
-    "rev:gridcraft:story:formulas.credit[3]": {
-      "h": "1501c9b5a177",
-      "en": "the report on European numbers and dates"
-    },
-    "rev:gridcraft:story:formulas.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "en": "."
+      "h": "5234c2877741",
+      "en": "In that report, GridCraft read 107,689 in German as a number a thousand times too large and took 1/4 to mean January 4 instead of April 1. Formula names must be in English, so type SUM even if you usually use SUMME."
     },
     "rev:gridcraft:story:macros.heading": {
       "h": "1c29db2033e6",
       "en": "Will my Excel macros still work?"
     },
     "rev:gridcraft:story:macros.b[0].t[0]": {
-      "h": "93ff7cb10315",
-      "en": "**Keep Excel if you rely on its macros.** GridCraft’s documentation says it can record simple macros of its own, but it can’t run Excel’s."
+      "h": "c6471a904d87",
+      "en": "**GridCraft can’t run Excel macros.** It offers "
+    },
+    "rev:gridcraft:story:macros.b[0].t[1]": {
+      "h": "65fd9c93826b",
+      "en": "a recorder for simple macros"
+    },
+    "rev:gridcraft:story:macros.b[0].t[2]": {
+      "h": "dcae6737083b",
+      "en": " of its own."
     },
     "rev:gridcraft:story:macros.b[1].t[0]": {
-      "h": "e4c26578e077",
-      "en": "Keep the original. The web edition saved our macro calculator as an .xlsx file without its macros."
+      "h": "e65810c61d82",
+      "en": "Saving our calculator here produced an "
+    },
+    "rev:gridcraft:story:macros.b[1].t[1]": {
+      "h": "5103585525ce",
+      "en": ".xlsx copy"
+    },
+    "rev:gridcraft:story:macros.b[1].t[2]": {
+      "h": "14cc392c2309",
+      "en": " without its macros. Keep the original .xlsm file."
     },
     "rev:gridcraft:story:macros.b[2].t[0]": {
-      "h": "8911ff0af55f",
-      "en": "The command-line tool preserved macros in the files we could edit but refused a protected sheet. We didn’t check whether the macros still ran in Excel or whether the desktop editor preserved them."
-    },
-    "rev:gridcraft:story:macros.credit[0]": {
-      "h": "949b2bad4e06",
-      "en": "Sources: "
-    },
-    "rev:gridcraft:story:macros.credit[1]": {
-      "h": "49c71de71f13",
-      "en": "GridCraft on file formats"
-    },
-    "rev:gridcraft:story:macros.credit[2]": {
-      "h": "6201111b83a0",
-      "en": " and "
-    },
-    "rev:gridcraft:story:macros.credit[3]": {
-      "h": "b967f55ad207",
-      "en": "on its own macros"
-    },
-    "rev:gridcraft:story:macros.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "en": "."
+      "h": "43cc1450c937",
+      "en": "For automated edits, GridCraft’s command-line tool kept the macros in six workbooks but refused a protected sheet. We didn’t check whether they still ran in Excel or whether GridCraft’s desktop app preserved them."
     },
     "rev:gridcraft:story:pivottables.heading": {
       "h": "759894ffa10d",
       "en": "Can GridCraft make PivotTables?"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "d63a3e0041d6",
-      "en": "**GridCraft can break down sales by month and region.** We checked the totals on Mac, while the picture shows the web layout."
+      "h": "6e92bf8fde24",
+      "en": "**Yes, but check how GridCraft groups dates.** Our sales totals on Mac matched Excel’s once we grouped the dates by hand."
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "4f1adba29c60",
-      "en": "GridCraft matched Excel’s totals, but we had to group dates by hand. Excel grouped them automatically while GridCraft initially added them like amounts."
+      "h": "aef5c858f6b4",
+      "en": "Excel grouped the sales by month automatically. GridCraft first added the dates as if they were amounts."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "76788e3c708f",
       "en": "A PivotTable in GridCraft’s web edition adding up sales by region and month, with the list of fields beside it"
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].detail": {
-      "h": "2895305bfa2a",
-      "en": "Web edition 0.20.0"
+      "h": "b836dd101247",
+      "en": "Web layout"
     },
     "rev:gridcraft:story:pivottables.b[3].t[0]": {
-      "h": "78389c5b36f8",
-      "en": "A separate report says dragging the date field didn’t work, so allow time to check how the table groups your sales."
+      "h": "08d151a31154",
+      "en": "One user "
+    },
+    "rev:gridcraft:story:pivottables.b[3].t[1]": {
+      "h": "f4f71e527a52",
+      "en": "couldn’t drag the date field"
+    },
+    "rev:gridcraft:story:pivottables.b[3].t[2]": {
+      "h": "e41ecd45dcdb",
+      "en": " into place. Allow time to set up the grouping before a deadline."
     },
     "rev:gridcraft:story:pivottables.b[4].img[0].alt": {
       "h": "dac857c879f6",
       "en": "Microsoft Excel showing sales by region and month for the 180 sales in our Mac comparison"
     },
     "rev:gridcraft:story:pivottables.b[5].t[0]": {
-      "h": "b3e9d71ef19f",
-      "en": "GridCraft’s documentation lists calculated fields and PivotCharts, but **no slicers for a PivotTable, calculated items or filters by value.**"
+      "h": "9c93b21abfe3",
+      "en": "GridCraft lists "
     },
-    "rev:gridcraft:story:pivottables.b[6].t[0]": {
-      "h": "4e45d5460b57",
-      "en": "**Check the file again in Excel.** The PivotTable we saved in GridCraft’s Mac app kept the right numbers but lost its dollar signs."
+    "rev:gridcraft:story:pivottables.b[5].t[1]": {
+      "h": "4cc939cc801b",
+      "en": "calculated fields"
     },
-    "rev:gridcraft:story:pivottables.b[7].t[0]": {
-      "h": "67ce0982915f",
-      "en": "Refreshing a Distinct Count in Excel turns it into a plain Count. The total can rise even when the underlying data hasn’t changed."
-    },
-    "rev:gridcraft:story:pivottables.credit[0]": {
-      "h": "949b2bad4e06",
-      "en": "Sources: "
-    },
-    "rev:gridcraft:story:pivottables.credit[1]": {
-      "h": "ccfadd78b3be",
-      "en": "what its PivotTables can do"
-    },
-    "rev:gridcraft:story:pivottables.credit[2]": {
-      "h": "d03502c43d74",
-      "en": ", "
-    },
-    "rev:gridcraft:story:pivottables.credit[3]": {
-      "h": "8ffec86c9136",
-      "en": "its PivotCharts"
-    },
-    "rev:gridcraft:story:pivottables.credit[4]": {
-      "h": "d03502c43d74",
-      "en": ", "
-    },
-    "rev:gridcraft:story:pivottables.credit[5]": {
-      "h": "40d111f6881a",
-      "en": "known problems"
-    },
-    "rev:gridcraft:story:pivottables.credit[6]": {
+    "rev:gridcraft:story:pivottables.b[5].t[2]": {
       "h": "6201111b83a0",
       "en": " and "
     },
-    "rev:gridcraft:story:pivottables.credit[7]": {
-      "h": "506d284d929c",
-      "en": "the Distinct Count code"
+    "rev:gridcraft:story:pivottables.b[5].t[3]": {
+      "h": "904369448307",
+      "en": "PivotCharts"
     },
-    "rev:gridcraft:story:pivottables.credit[8]": {
-      "h": "cdb4ee2aea69",
-      "en": "."
+    "rev:gridcraft:story:pivottables.b[5].t[4]": {
+      "h": "1dd5a506df2d",
+      "en": ". You can’t add slicers or calculated items to a PivotTable or filter it by value."
+    },
+    "rev:gridcraft:story:pivottables.b[6].t[0]": {
+      "h": "ec1b31835807",
+      "en": "**Check the totals and formatting back in Excel.** Our PivotTable from GridCraft for Mac kept the figures but lost its dollar signs."
+    },
+    "rev:gridcraft:story:pivottables.b[7].t[0]": {
+      "h": "c5388903b2b6",
+      "en": "Refreshing a "
+    },
+    "rev:gridcraft:story:pivottables.b[7].t[1]": {
+      "h": "da0434dad6e1",
+      "en": "Distinct Count"
+    },
+    "rev:gridcraft:story:pivottables.b[7].t[2]": {
+      "h": "c5819f7c9326",
+      "en": " in Excel turns it into a plain Count. The total can rise even when the underlying data hasn’t changed."
     },
     "rev:gridcraft:story:compare-and-reshape.heading": {
       "h": "63d8df8e1ba9",
@@ -386,8 +374,16 @@
       "en": "Are the charts ready for clients?"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
-      "h": "d6e9329536ef",
-      "en": "**Fine for your own numbers, but finish client charts in Excel.** Everyday column, line and pie charts work, and GridCraft’s documentation also lists treemaps, funnels and waterfalls."
+      "h": "64101fdbc845",
+      "en": "**Finish client charts in Excel if the scale matters.** GridCraft handles everyday column, line and pie charts and lists "
+    },
+    "rev:gridcraft:story:charts.b[0].t[1]": {
+      "h": "c51f3ffd43d0",
+      "en": "treemaps, funnels and waterfalls"
+    },
+    "rev:gridcraft:story:charts.b[0].t[2]": {
+      "h": "5d8dd6573731",
+      "en": " too."
     },
     "rev:gridcraft:story:charts.b[1].t[0]": {
       "h": "f5f02c3cd3a9",
@@ -397,57 +393,41 @@
       "h": "6257e6dd4f2c",
       "en": "A made-up Quarterly Sales Dashboard in GridCraft with a region table, data bars, sparklines, a column chart and a pie chart"
     },
-    "rev:gridcraft:story:charts.credit[0]": {
-      "h": "c707ee4ecc24",
-      "en": "Source: "
-    },
-    "rev:gridcraft:story:charts.credit[1]": {
-      "h": "c4a6000a1c30",
-      "en": "GridCraft’s chart documentation"
-    },
-    "rev:gridcraft:story:charts.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "en": "."
-    },
     "rev:gridcraft:story:big-files.heading": {
       "h": "c1b2e08ca1aa",
       "en": "Can GridCraft handle large workbooks?"
     },
     "rev:gridcraft:story:big-files.b[0].t[0]": {
-      "h": "34b6f812cc8f",
-      "en": "**Try your largest workbook before switching.** GridCraft’s makers warn that large or formula-heavy files can take minutes or fail to open."
+      "h": "700a5e54d2fb",
+      "en": "**Try your largest workbook before switching.** GridCraft warns that files with many formulas or large sheets can "
     },
-    "rev:gridcraft:story:big-files.b[1].t[0]": {
-      "h": "1bd5b8ff6b46",
-      "en": "File size alone won’t tell you what will open. A single sheet can exceed GridCraft’s limit when unpacked, even in a smaller workbook."
+    "rev:gridcraft:story:big-files.b[0].t[1]": {
+      "h": "335088a11863",
+      "en": "take minutes to open or fail to load"
     },
-    "rev:gridcraft:story:big-files.credit[0]": {
-      "h": "949b2bad4e06",
-      "en": "Sources: "
-    },
-    "rev:gridcraft:story:big-files.credit[1]": {
-      "h": "ea2ef654f714",
-      "en": "the 8.4-million-cell workbook"
-    },
-    "rev:gridcraft:story:big-files.credit[2]": {
-      "h": "d03502c43d74",
-      "en": ", "
-    },
-    "rev:gridcraft:story:big-files.credit[3]": {
-      "h": "52d0aae50cb5",
-      "en": "the size limit"
-    },
-    "rev:gridcraft:story:big-files.credit[4]": {
-      "h": "6201111b83a0",
-      "en": " and "
-    },
-    "rev:gridcraft:story:big-files.credit[5]": {
-      "h": "40d111f6881a",
-      "en": "known problems"
-    },
-    "rev:gridcraft:story:big-files.credit[6]": {
+    "rev:gridcraft:story:big-files.b[0].t[2]": {
       "h": "cdb4ee2aea69",
       "en": "."
+    },
+    "rev:gridcraft:story:big-files.b[1].t[0]": {
+      "h": "9f227da0a974",
+      "en": "File size alone won’t tell you what will open. One person opened a sheet with "
+    },
+    "rev:gridcraft:story:big-files.b[1].t[1]": {
+      "h": "be7fa91a1e40",
+      "en": "8.4 million filled cells"
+    },
+    "rev:gridcraft:story:big-files.b[1].t[2]": {
+      "h": "3333acb86904",
+      "en": ", while a 74 MB workbook hit the "
+    },
+    "rev:gridcraft:story:big-files.b[1].t[3]": {
+      "h": "40caef2f118c",
+      "en": "size limit"
+    },
+    "rev:gridcraft:story:big-files.b[1].t[4]": {
+      "h": "7d77f961fea8",
+      "en": " because one sheet expanded past 512 MB."
     },
     "rev:gridcraft:qa[0][0]": {
       "h": "ec4a5d53748f",
@@ -458,16 +438,16 @@
       "en": "**Clear the filter first.** GridCraft’s makers say it also deletes hidden rows between the ones you select. Excel leaves them alone. If you sort from GridCraft’s filter menu, check the order afterward. Sometimes it doesn’t change."
     },
     "rev:gridcraft:qa[0][2]": {
-      "h": "f5469cc93b09",
-      "en": "Known problems in GridCraft 0.20.0"
+      "h": "4e0612daa54e",
+      "en": "Known problems with filters and sorting"
     },
     "rev:gridcraft:qa[1][0]": {
       "h": "74e2fcff6c4a",
       "en": "Does GridCraft turn codes into dates?"
     },
     "rev:gridcraft:qa[1][1]": {
-      "h": "f92007afcce6",
-      "en": "**Sometimes.** When we typed codes in the web editor, 1-2 became a date, MAR1 stayed as text and 00123 lost its zeros. Starting with an apostrophe kept 1-2 and 00123 as typed. When we opened a CSV file with the same codes, GridCraft changed 1-2 and 00123 again."
+      "h": "758d4eeb104b",
+      "en": "**Yes, and leading zeros can disappear too.** Typing 1-2 here turned it into a date, 00123 lost its zeros and MAR1 stayed as text.\n\nA leading apostrophe protected both 1-2 and 00123 when typing. Opening a CSV changed both codes again."
     },
     "rev:gridcraft:qa[1][2]": {
       "h": "ca0525df069c",
@@ -490,8 +470,8 @@
       "en": "Can GridCraft open password-protected and old XLS files?"
     },
     "rev:gridcraft:qa[3][1]": {
-      "h": "0f4ebb011366",
-      "en": "**Yes, but the copy you save is different.** GridCraft’s documentation says you can open a workbook with its password, but the saved copy loses that protection. Add the password again in Excel before you share anything private. GridCraft’s documentation says an old XLS file opens without its charts, pictures and comments, and saves as XLSX."
+      "h": "8bbfa6168413",
+      "en": "**Yes, but a saved copy loses its password protection.** Add the password again in Excel before sharing anything private.\n\nGridCraft says older XLS files open without charts, pictures or comments. Your copy saves as XLSX."
     },
     "rev:gridcraft:qa[3][2]": {
       "h": "1ab0aa3479d6",
@@ -502,8 +482,8 @@
       "en": "Will I lose work if GridCraft crashes?"
     },
     "rev:gridcraft:qa[4][1]": {
-      "h": "3f18f3daae22",
-      "en": "**You could.** Save an XLSX copy first. In GridCraft’s web version, check your downloads for the saved file. In October, one person lost work when GridCraft closed without asking. We haven’t tested what it recovers after a crash, so save early and often."
+      "h": "9c168171cf44",
+      "en": "**Save a separate XLSX copy and check Downloads.** In October, one person lost work when GridCraft closed without asking. We haven’t checked what it recovers after a crash."
     },
     "rev:gridcraft:qa[4][2]": {
       "h": "209012f27ef1",
@@ -514,8 +494,8 @@
       "en": "Can I print a spreadsheet in GridCraft?"
     },
     "rev:gridcraft:qa[5][1]": {
-      "h": "090e4cf81f93",
-      "en": "**Print depends on the edition.** When we pressed Print in Agent-Native Desktop, nothing happened. The same web edition opened the print window in Chrome."
+      "h": "f80ad0321f88",
+      "en": "**Print opened a dialog in Chrome but did nothing in Agent-Native Desktop.** Both used the same version of GridCraft."
     },
     "rev:gridcraft:qa[5][2]": {
       "h": "4d78504ace44",
@@ -610,8 +590,8 @@
       "en": "Hacker News, 2025"
     },
     "rev:gridcraft:note:excel-macros": {
-      "h": "4f8f19abb559",
-      "en": "GridCraft can’t run Excel macros. Its command-line tool kept them in the files we edited."
+      "h": "39b48ddb8eeb",
+      "en": "GridCraft can’t run Excel macros. Saving our calculator as .xlsx removed them."
     },
     "rev:gridcraft:note:importing-and-cleaning-data-on-repeat": {
       "h": "ca971824075a",
@@ -626,8 +606,8 @@
       "en": "Our PivotTable in GridCraft’s Mac app matched Excel’s totals. When we opened the saved copy in Excel, the numbers were right but the dollar signs were gone."
     },
     "rev:gridcraft:note:charts-that-follow-your-data": {
-      "h": "e8791e00a7d4",
-      "en": "Both apps make ordinary charts. GridCraft’s documentation says you can’t add error bars or set the limits of an axis."
+      "h": "0a2432b049d0",
+      "en": "Both make ordinary charts. GridCraft lists no option to add error bars or set the ends of an axis."
     },
     "rev:gridcraft:note:opens-and-saves-excel-files": {
       "h": "ac3152377b00",

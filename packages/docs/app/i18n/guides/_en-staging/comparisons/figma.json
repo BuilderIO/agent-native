@@ -2,12 +2,12 @@
   "slug": "figma",
   "units": {
     "alt:figma:lead": {
-      "h": "1001023c76c6",
-      "en": "The prototype looks ready. Then a teammate asks for **an editable Figma file** and a button that updates across every screen."
+      "h": "8f04c37cc49b",
+      "en": "Your team’s buttons, layouts and prototypes are all in Figma. If you switch to a free design tool, **how much of that work comes with you?**"
     },
     "alt:figma:overview": {
-      "h": "d436e3ff24fc",
-      "en": "Agent-Native Design turns a description into a working web page. We haven’t tried building one for this guide."
+      "h": "3b33c0812f29",
+      "en": "FigCraft and OpenPencil let you start with a Figma file. Agent-Native Design starts with a description of the page you want to build."
     },
     "alt:figma:orig.intro": {
       "h": "7e776e904cc3",
@@ -208,6 +208,14 @@
     "alt:figma:app:figcraft.rev.q[0].source": {
       "h": "aa65f4bebea4",
       "en": "XDA Developers, 2026"
+    },
+    "alt:figma:app:figcraft.rev.q[1].text": {
+      "h": "e7a1273d7cf8",
+      "en": "…the paste arrives as flattened vector shapes with clip paths. Text, frames, auto layout, styles and components are lost."
+    },
+    "alt:figma:app:figcraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:figma:app:figcraft.rev.qa[0].q": {
       "h": "eeb584f5c920",
@@ -558,8 +566,8 @@
       "en": "Figma pulls ahead when a team **shares a library or relies on plugins**. All four apps support shapes, comments and auto layout, which resizes a design as its contents change.\n\nFor prototypes, FigCraft lets you link screens and play through a design. OpenPencil can’t link screens yet."
     },
     "cmp:figma:takeaway": {
-      "h": "da32fb47d013",
-      "en": "**Try FigCraft for offline prototypes** if you design on your own. Use OpenPencil for edits to a local Figma file and check the copy in Figma before sending it back.\n\nStay with Figma if your team edits together, shares a component library, depends on plugins or trades editable files every day."
+      "h": "fcc587316a89",
+      "en": "**Try FigCraft for offline prototypes** if you design on your own. Use OpenPencil for edits to a local Figma file and check the copy in Figma before sending it back.\n\n**Choose Agent-Native Design for an interactive web page** if you want to start from a description and don’t need to send a Figma file back.\n\n**Stay with Figma if your team edits together**, shares a component library, depends on plugins or trades editable files every day."
     },
     "cmp:figma:method": {
       "h": "7fe2e4acf5ff",
@@ -653,6 +661,10 @@
       "h": "9b8928f4f045",
       "en": "**A layout they already know.** One reviewer kept finding tools where Figma keeps them."
     },
+    "cmp:figma:fb[1].miss": {
+      "h": "baaf99e12ccd",
+      "en": "**Editable layers when pasting into Figma.** One user says that pasting a design from FigCraft into Figma turns text and components into flat shapes."
+    },
     "cmp:figma:fb[1].q[0].text": {
       "h": "66e65187e192",
       "en": "Most of my time so far spent in this tool was reaching for my regular tools and finding them where Figma keeps them."
@@ -660,6 +672,14 @@
     "cmp:figma:fb[1].q[0].source": {
       "h": "aa65f4bebea4",
       "en": "XDA Developers, 2026"
+    },
+    "cmp:figma:fb[1].q[1].text": {
+      "h": "e7a1273d7cf8",
+      "en": "…the paste arrives as flattened vector shapes with clip paths. Text, frames, auto layout, styles and components are lost."
+    },
+    "cmp:figma:fb[1].q[1].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "cmp:figma:fb[2].love": {
       "h": "ac4e0e12413c",

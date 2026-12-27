@@ -10,8 +10,8 @@
       "en": "Tested December 2026 on Mac and Linux"
     },
     "rev:zettlr:intro": {
-      "h": "3f4e8fe0dee4",
-      "en": "Zettlr is a free Markdown editor for longer work, for writers whose drafts grow into chapters with sources to cite. Citations, linked notes and whole-document export come built in; short pieces need less machinery."
+      "h": "efcf82582fb0",
+      "en": "Zettlr is a free Markdown editor for longer work, for writers whose **drafts grow into chapters with sources to cite**. Citations, linked notes and whole-document export come built in; short pieces need less machinery."
     },
     "rev:zettlr:speed": {
       "h": "6172178bc2a4",
@@ -66,8 +66,8 @@
       "en": "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the reference list from a Zotero library. Typora has no Zotero link of its own."
     },
     "rev:zettlr:v.good[1]": {
-      "h": "c2a219f04f04",
-      "en": "**Separate chapters become one document.** Its guide says you put them in a project, choose their order and save them all as one file."
+      "h": "51d6c6f0b427",
+      "en": "**Separate chapters become one document.** Put them in a project, choose their order and save them all as one file."
     },
     "rev:zettlr:v.good[2]": {
       "h": "9f9c087c3f99",
@@ -170,8 +170,8 @@
       "en": "Shown as code on Linux"
     },
     "rev:zettlr:compat.table.row[1].c[1]": {
-      "h": "e48565942078",
-      "en": "Zettlr’s guide says such code doesn’t work in a Word document or a PDF. **Rewrite it as an ordinary Markdown picture** and keep all pictures where they are beside your text."
+      "h": "8e8ee5fe6633",
+      "en": "Such code doesn’t work in a Word document or a PDF. **Rewrite it as an ordinary Markdown picture** and keep all pictures where they are beside your text."
     },
     "rev:zettlr:compat.table.row[2].c[0]": {
       "h": "d60c40f461cf",
@@ -186,8 +186,8 @@
       "en": "Does Zettlr work with Zotero?"
     },
     "rev:zettlr:story:citations-in-zettlr.body": {
-      "h": "a0e4b6e9c93f",
-      "en": "**Yes, and it’s a strong reason to choose Zettlr for a thesis.** Type @ and part of a name to bring up a book, then press Tab to add it.\n\nThe books you’ve cited are listed beside your page, and Zettlr’s guide says the finished list appears in your school’s or journal’s style when you export. Typora has no Zotero link of its own.\n\n**Zotero needs some setup first.** You save your library to a file, and a free Zotero add-on called Better BibTeX can keep that file up to date if you choose “Keep updated”.\n\nWe tried the suggestions with a small book file on Linux, not with Zotero itself, and citations look the same while you write, so export a page early to check the style."
+      "h": "d64777f88e4c",
+      "en": "**Yes, and it’s a strong reason to choose Zettlr for a thesis.** Type @ and part of a name to bring up a book, then press Tab to add it.\n\nThe books you’ve cited are listed beside your page, and the finished list appears in your school’s or journal’s style when you export. Typora has no Zotero link of its own.\n\n**Zotero needs some setup first.** You save your library to a file, and a free Zotero add-on called Better BibTeX can keep that file up to date if you choose “Keep updated”.\n\nWe tried the suggestions with a small book file on Linux, not with Zotero itself, and citations look the same while you write, so export a page early to check the style."
     },
     "rev:zettlr:story:citations-in-zettlr.img[0].alt": {
       "h": "26a94bbb8bcd",
@@ -206,8 +206,8 @@
       "en": "Can I link and search my notes in Zettlr?"
     },
     "rev:zettlr:story:notes-in-zettlr.body": {
-      "h": "ab6d302d402d",
-      "en": "**Yes, and it suits notes that refer to each other.** One search covers a whole folder and shows the words around each match.\n\nTypora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]], and its guide describes a map of how notes connect.\n\nThe guide also explains how to open an Obsidian folder.\n\n**Check linked names when you export.** Zettlr’s code shows that its default settings remove them completely, so a sentence that uses a note’s name can end up with a gap.\n\nA choice called “Unlink internal links” removes only the brackets, according to the code. We haven’t tried it.\n\n**Close a file before you change it anywhere else.** Changing a file in another program while it is open in Zettlr (Linux) leaves the old text on screen until it is reopened.\n\nOne person says Zettlr is “always crashing” when that happens."
+      "h": "52db1479c6f3",
+      "en": "**Yes, and it suits notes that refer to each other.** One search covers a whole folder and shows the words around each match.\n\nTypora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]], with a map of how notes connect.\n\nYou can also open an Obsidian folder.\n\n**Check linked names when you export.** By default Zettlr removes them completely, so a sentence that uses a note’s name can end up with a gap.\n\n“Unlink internal links” removes only the brackets. We haven’t tried it.\n\n**Close a file before you change it anywhere else.** Changing a file in another program while it is open in Zettlr (Linux) leaves the old text on screen until it is reopened.\n\nOne person says Zettlr is “always crashing” when that happens."
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
       "h": "7aa92377f0e7",
@@ -250,8 +250,8 @@
       "en": "Can Zettlr turn chapters into one document?"
     },
     "rev:zettlr:story:chapters-in-zettlr.body": {
-      "h": "20d17ea8e482",
-      "en": "**Zettlr’s guide describes how to make a book from a folder of chapters.** Choose the files and their order in a project.\n\nYou can leave out notes and earlier drafts even if they’re in the same folder. If you rename a chapter or add one, update the list yourself.\n\nWe looked at the export window on a Mac but didn’t export a finished book. Typora users have asked for a way to combine files, and the request is still open."
+      "h": "a98f9e1b7bbd",
+      "en": "**Chapters in separate files become one book.** Choose the files and their order in a project.\n\nYou can leave out notes and earlier drafts even if they’re in the same folder. If you rename a chapter or add one, update the list yourself.\n\nWe looked at the export window on a Mac but didn’t export a finished book. Typora users have asked for a way to combine files, and the request is still open."
     },
     "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
       "h": "6b5b7b1870dd",
@@ -398,16 +398,16 @@
       "en": "Typora needs a free helper called Pandoc. Zettlr has it built in."
     },
     "rev:zettlr:note:slides": {
-      "h": "c35bc5b6f914",
-      "en": "Zettlr’s guide describes slides that open in a browser. Typora needs Pandoc for this."
+      "h": "f070992a2fae",
+      "en": "Zettlr slides open in a browser. Typora needs Pandoc for this."
     },
     "rev:zettlr:note:format-in-place": {
       "h": "d129b5950821",
       "en": "Both format your writing as you type. Zettlr left some symbols visible and showed some tables as plain text on Linux."
     },
     "rev:zettlr:note:export-pdf": {
-      "h": "b4fe775b013f",
-      "en": "Zettlr’s guide says it makes a simple PDF on its own. A print layout usually requires LaTeX."
+      "h": "a483b959febb",
+      "en": "Zettlr makes a simple PDF on its own. A print layout usually requires LaTeX."
     },
     "rev:zettlr:note:themes": {
       "h": "3e4e2084e841",

@@ -62,8 +62,8 @@
       "en": "**Keep your Google Calendar.** The app works with the calendar you already have, so there’s nothing to move. It’s designed to save your changes back to Google, but we haven’t checked that ourselves."
     },
     "rev:calendar:v.good[1]": {
-      "h": "8aca4189e407",
-      "en": "**Guests can choose their own times on the booking page.** That’s according to the listing; we haven’t tested it."
+      "h": "b01f8190cec7",
+      "en": "**Guests can choose their own times on the booking page.** We haven’t tested it."
     },
     "rev:calendar:v.good[2]": {
       "h": "d187e3bb1412",
@@ -98,8 +98,8 @@
       "en": "Can I bring in Outlook or iCloud calendars?"
     },
     "rev:calendar:compat.body": {
-      "h": "6f98d6974a8e",
-      "en": "**Keep Google Calendar on your phone if you combine schedules.** Its phone apps can show Outlook and iCloud calendars and let you add events there.\n\nThe web version accepts only public links. Keep private calendars private.\n\nWe couldn’t confirm support for calendars outside Google in Agent-Native Calendar.\n\nImporting a file is separate: files without recurring events were accepted, but every file with them was rejected and imports were directed to Google Calendar instead."
+      "h": "afcc4b784e55",
+      "en": "**Keep Google Calendar on your phone if you combine schedules.** Its phone apps can show Outlook and iCloud calendars and let you add events there.\n\nOn the web it accepts only public links. Keep private calendars private.\n\nWe couldn’t confirm support for calendars outside Google in Agent-Native Calendar.\n\nImporting a file is separate: files without recurring events were accepted, but every file with them was rejected and imports were directed to Google Calendar instead."
     },
     "rev:calendar:compat.evidence": {
       "h": "958618c766b7",

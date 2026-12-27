@@ -54,8 +54,8 @@
       "en": "Mermaid Live Editor turns text into sequence diagrams, flowcharts and database diagrams that rearrange themselves as you type. See where manual layout still wins."
     },
     "rev:mermaid:v.intro": {
-      "h": "4bc9856ec821",
-      "en": "Mermaid Live Editor turns text into diagrams. When a process changes every week, **the time you spend rearranging boxes** can matter more than drawing the first version."
+      "h": "6544ab06046a",
+      "en": "Mermaid Live Editor turns a few lines of text into a flowchart. When the plan changes, **how much rearranging will you have to do?**"
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -158,8 +158,8 @@
       "en": "Can I move diagrams to and from Lucidchart?"
     },
     "rev:mermaid:compat.body": {
-      "h": "c8909ba77d93",
-      "en": "**Save the Mermaid text as well as the picture**, so the next person can update it. There’s no PDF export; send a PNG if a colleague can’t open the SVG."
+      "h": "d8ccde314389",
+      "en": "**Save the Mermaid text as well as the picture**, so the next person can update it. There’s no PDF export, so send a PNG if a colleague can’t open the SVG."
     },
     "rev:mermaid:compat.evidence": {
       "h": "0526692fcc5d",
@@ -210,8 +210,8 @@
       "en": "Can Mermaid show who does what, and when?"
     },
     "rev:mermaid:story:sequence.b[0].t[0]": {
-      "h": "69cc2f54ab98",
-      "en": "**Mermaid makes handoffs easy to follow because events appear in the order you write them.** When a flight runs late, the diagram shows who checks the crew’s hours and who tells the passengers."
+      "h": "a4e4836d5959",
+      "en": "**Each handoff appears in the order you write it.** When a flight runs late, the diagram shows who checks the crew’s hours and who tells the passengers."
     },
     "rev:mermaid:story:sequence.b[1].img[0].alt": {
       "h": "adae04593c3e",
@@ -242,8 +242,8 @@
       "en": "Can Mermaid draw a database diagram?"
     },
     "rev:mermaid:story:database.b[0].t[0]": {
-      "h": "2b1a1014512f",
-      "en": "**Mermaid works well when you can describe the tables, keys and links in text.** If you need the diagram built from the database itself, Lucidchart documents a direct way to do that."
+      "h": "92169c17de2e",
+      "en": "**Mermaid works well when you can describe the tables, keys and links in text.** Lucidchart can build the diagram directly from the database."
     },
     "rev:mermaid:story:database.b[1].img[0].alt": {
       "h": "4f2e203e3a1a",
@@ -354,8 +354,8 @@
       "en": "Is my diagram private?"
     },
     "rev:mermaid:qa[3][1]": {
-      "h": "7cd5e1f7d8fe",
-      "en": "**It stays in your browser and in the page’s address**, according to the editor’s own notice. Anyone who has that address can read the diagram. Some export buttons and the AI repair send it to other services, and the page marks those when you point at them."
+      "h": "d9bd8eb17591",
+      "en": "**Anyone with the page address can read your diagram.** The editor stores it in your browser and in the address itself.\n\nAI repair and some export options send your diagram to other services. Point at a button to check before you use it."
     },
     "rev:mermaid:qa[3][2]": {
       "h": "1e2894035a6d",

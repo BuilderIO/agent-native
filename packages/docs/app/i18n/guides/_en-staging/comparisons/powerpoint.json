@@ -2,8 +2,8 @@
   "slug": "powerpoint",
   "units": {
     "alt:powerpoint:lead": {
-      "h": "b73153c11997",
-      "en": "Your next talk starts with last year’s PowerPoint deck. Before switching editors, you need to know **which videos and animations will still play**."
+      "h": "967c7b2b3ad6",
+      "en": "What happens to **the videos and animations in your old PowerPoint slides** when you give your next talk from a different app?"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -262,8 +262,8 @@
       "en": "Open Slide makes most sense if you already work with Claude Code or Codex, and its AI side needs the terminal version, not the one Get installs."
     },
     "alt:powerpoint:app:openslide.rev.good[0]": {
-      "h": "654b6e26317c",
-      "en": "**You can hand over a list of edits at once.** Open Slide’s documentation says that in the terminal version you pin notes to slides and your agent works through them together."
+      "h": "310e9975be2b",
+      "en": "**You can hand over a list of edits at once.** In the terminal version, pin notes to the slides you want changed and your agent can work through them together."
     },
     "alt:powerpoint:app:openslide.rev.good[1]": {
       "h": "eceb66cd1ff8",

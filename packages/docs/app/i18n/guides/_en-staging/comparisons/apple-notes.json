@@ -66,8 +66,8 @@
       "en": "Can I try another app and still come back?"
     },
     "alt:apple-notes:orig.rev.qa[0].a": {
-      "h": "5309adafe7a8",
-      "en": "Yes. Leave your old notes where they are while you try it. Apple’s guide says Notes can import a folder of Markdown files and keep its subfolders. Check that all your notes arrived before deleting any copies."
+      "h": "bca831695fe3",
+      "en": "**Keep the originals while you try another app.** Apple Notes on a Mac can import a folder of Markdown files and keep its subfolders. Check that all your notes arrived before deleting any copies."
     },
     "alt:apple-notes:orig.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",

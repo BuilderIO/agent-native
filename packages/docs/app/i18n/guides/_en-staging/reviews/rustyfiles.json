@@ -38,8 +38,8 @@
       "en": "Features"
     },
     "rev:rustyfiles:tradeoff": {
-      "h": "9f4fd96a2d03",
-      "en": "**RustyFiles saves a step when you’re looking for a file in a ZIP.** Finder unpacks the whole archive when you open it. RustyFiles lets you browse first.\n\nIts public code also shows it can open existing Smart Folders. Its Mac version is still in beta, and a ZIP it creates can leave out linked files, so check what arrives before deleting originals."
+      "h": "6c3931900d1e",
+      "en": "**RustyFiles saves a step when you’re looking for a file in a ZIP.** Finder unpacks the whole archive when you open it. RustyFiles lets you browse first.\n\nIt can also open existing Smart Folders. Its Mac version is still in beta, and a ZIP it creates can leave out linked files, so check what arrives before deleting originals."
     },
     "rev:rustyfiles:takeaway": {
       "h": "abd9fffba4cd",
@@ -74,8 +74,8 @@
       "en": "**There’s nothing to move, and nothing to pay.** It shows the same folders and color tags as Finder, so you can go back at any time. It’s free and doesn’t need an account."
     },
     "rev:rustyfiles:v.bad[0]": {
-      "h": "12340fd33273",
-      "en": "**RustyFiles left a linked file out of our ZIP, and we saw no message.** These links point to other files or folders. Without them, an app or a code project can stop working.\n\nAn open report lists other actions that miss a file or stop partway. After a big copy, check the files at the destination before you delete the originals."
+      "h": "d319d2557b77",
+      "en": "**A ZIP made in RustyFiles left out a linked file, with no warning.** These links point to other files or folders. Without them, an app or a code project can stop working.\n\nAn open report lists other actions that miss a file or stop partway. After a big copy, check the files at the destination before you delete the originals."
     },
     "rev:rustyfiles:v.bad[1]": {
       "h": "bdc47343946f",
@@ -214,8 +214,8 @@
       "en": "What you bring"
     },
     "rev:rustyfiles:compat.table.takeaway": {
-      "h": "97d09cffd62c",
-      "en": "Check what arrived before deleting the originals."
+      "h": "d4d2cdc55023",
+      "en": "**Check what arrived before deleting the originals.**"
     },
     "rev:rustyfiles:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -286,8 +286,8 @@
       "en": "inside a ZIP without unpacking it"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[1].t[0]": {
-      "h": "a2f922dd5e03",
-      "en": "**Yes, so you can check a big download before you unpack it.** Double-click a ZIP and look around as if it were a folder. RustyFiles’ public code shows it can also copy out a single file."
+      "h": "f5c5e6115a1b",
+      "en": "**Yes, so you can check a big download before you unpack it.** Double-click a ZIP and look around as if it were a folder. You can also copy out a single file."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
       "h": "cdccebc9f35a",
@@ -334,16 +334,16 @@
       "en": "**Yes, for finding one big folder quickly.** RustyFiles draws a folder’s contents as blocks, and the biggest block takes up the most space."
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
-      "h": "769d7ed127a6",
-      "en": "**Don’t trust the total straight away.** RustyFiles’ public code shows it skips folders it can’t open, so check the count of skipped folders before you decide what to delete."
+      "h": "038c29714fba",
+      "en": "**Don’t trust the total straight away.** It skips folders it can’t open, so check the count of skipped folders before you decide what to delete."
     },
     "rev:rustyfiles:qa[0][0]": {
       "h": "a997689714e0",
       "en": "Is RustyFiles safe?"
     },
     "rev:rustyfiles:qa[0][1]": {
-      "h": "c9e1a2a9a898",
-      "en": "Its source is public and it doesn’t need an account. The Mac version is a beta, so keep a backup.\n\nDownload it only from Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner."
+      "h": "2bcc14b6de4e",
+      "en": "**Its source is public and it doesn’t need an account.** The Mac version is a beta, so keep a backup.\n\nDownload it only from Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner."
     },
     "rev:rustyfiles:qa[0][2]": {
       "h": "5b3be13b29bd",
@@ -354,8 +354,8 @@
       "en": "How do I install it?"
     },
     "rev:rustyfiles:qa[1][1]": {
-      "h": "c6900942ba0d",
-      "en": "Get it from Apps & Mods (called Store in older versions), or open the download and drag it to Applications, like any other Mac app. RustyFiles’ guide says its Mac download checks for updates.\n\nThe Agent-Native version disables those checks."
+      "h": "163fe2cc4838",
+      "en": "**Get it from Apps & Mods (called Store in older versions), or drag it to Applications like any other Mac app.** RustyFiles says its Mac download checks for updates.\n\nThe Agent-Native version disables those checks."
     },
     "rev:rustyfiles:qa[1][2]": {
       "h": "75f061af1310",
@@ -366,8 +366,8 @@
       "en": "Can I keep using Finder?"
     },
     "rev:rustyfiles:qa[2][1]": {
-      "h": "cf65a42e02e6",
-      "en": "Yes. Both apps show the same folders and color tags. You don’t have to import anything."
+      "h": "c87f1d329102",
+      "en": "**Yes. Both apps show the same folders and color tags.** You don’t have to import anything."
     },
     "rev:rustyfiles:qa[2][2]": {
       "h": "c91df2b7c053",
@@ -378,8 +378,8 @@
       "en": "Can I use RustyFiles on an older Mac?"
     },
     "rev:rustyfiles:qa[3][1]": {
-      "h": "3daf3069543c",
-      "en": "You need macOS 26 or later. Agent-Native offers RustyFiles on Macs with Apple silicon."
+      "h": "9958f2386578",
+      "en": "**You need macOS 26 or later.** Agent-Native offers RustyFiles on Macs with Apple silicon."
     },
     "rev:rustyfiles:qa[3][2]": {
       "h": "5ea563a13662",
@@ -390,8 +390,8 @@
       "en": "Does it work on Windows?"
     },
     "rev:rustyfiles:qa[4][1]": {
-      "h": "c6e325e4932c",
-      "en": "Yes. There’s a Windows version too. This page covers the Mac version."
+      "h": "9bbab9aaec63",
+      "en": "**Yes, there’s a Windows version too.** This page covers the Mac version."
     },
     "rev:rustyfiles:qa[4][2]": {
       "h": "c91df2b7c053",

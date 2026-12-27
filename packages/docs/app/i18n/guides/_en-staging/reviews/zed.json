@@ -38,8 +38,8 @@
       "en": "Features: can Zed replace VS Code?"
     },
     "rev:zed:tradeoff": {
-      "h": "afa9629a789c",
-      "en": "**Zed covers everyday editing, Git and debugging, but VS Code goes further for some projects.** VS Code can open a project in a container, for example, while Zed’s support is still in development. Zed’s guide describes running agents on your computer or one you connect to. Zed has its own extension catalog, so expect to rebuild part of a VS Code or Cursor setup."
+      "h": "d995ec0bef7a",
+      "en": "**Zed covers everyday editing, Git and debugging, but VS Code goes further for some projects.** VS Code can open a project in a container while Zed’s support is still in development. Zed says you can run agents on your computer or one you connect to."
     },
     "rev:zed:takeaway": {
       "h": "93970d015969",
@@ -62,8 +62,8 @@
       "en": "**You can start debugging without an extension.** Zed lists built-in debuggers for eight languages, including Python and TypeScript."
     },
     "rev:zed:v.good[1]": {
-      "h": "427e4bb0602a",
-      "en": "**You choose the AI, or none at all.** Zed’s guide lists Claude, Codex, Copilot and OpenCode as outside agents. One setting hides the AI tools."
+      "h": "f56ba069ec30",
+      "en": "**You choose the AI, or none at all.** Zed lists Claude, Codex, Copilot and OpenCode as outside agents you can connect. One setting hides the AI tools."
     },
     "rev:zed:v.good[2]": {
       "h": "01af526deaf7",
@@ -74,8 +74,8 @@
       "en": "**Check your extensions before you move.** Zed’s documented extension options don’t include custom panels such as a database browser."
     },
     "rev:zed:v.bad[1]": {
-      "h": "bfcda215f33c",
-      "en": "**There’s no full notebook editor.** Zed’s guide shows how to run code cells in an ordinary file. VS Code opens Jupyter notebooks with a free extension."
+      "h": "b8be6abd29b5",
+      "en": "**There’s no full notebook editor.** Zed says it can run code cells in an ordinary file and show the results. VS Code opens Jupyter notebooks with a free extension."
     },
     "rev:zed:v.bad[2]": {
       "h": "2566590df3db",
@@ -106,8 +106,8 @@
       "en": "Does your VS Code setup work in Zed?"
     },
     "rev:zed:compat.body": {
-      "h": "447e90db0f35",
-      "en": "Zed’s default setting leaves exactly one final newline when it saves, so a file gains at most a single trailing newline. That check doesn’t count toward the grade.\n\n**Search Zed’s catalog for the extensions you rely on before you move.** Try your formatter and debugger on a real project, too."
+      "h": "073aeac9bcbd",
+      "en": "**Search Zed’s catalog for the extensions you rely on before you move.** Try your formatter and debugger on a real project, too."
     },
     "rev:zed:compat.evidence": {
       "h": "033267ecf12b",
@@ -118,8 +118,8 @@
       "en": "What you bring"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "e728ae4e67ec",
-      "en": "Your project files stay usable in Zed. Edits made in Zed matched the originals almost exactly; one file gained a final newline."
+      "h": "2d1f2baff257",
+      "en": "**Your project files stay usable in Zed.** Edits matched the originals almost exactly; one file gained a final newline."
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -134,8 +134,8 @@
       "en": "Documented import"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "5d1d230abd33",
-      "en": "Zed’s guide says you can import these settings and use VS Code’s standard shortcuts. Zed also reads debug configurations saved in your project."
+      "h": "4f432f970eb6",
+      "en": "**Zed says you can import these settings and use VS Code’s standard shortcuts.** Zed also reads debug configurations saved in your project."
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",
@@ -158,8 +158,8 @@
       "en": "Can Zed use the AI you already pay for?"
     },
     "rev:zed:story:agents.b[0].t[0]": {
-      "h": "75759b04644d",
-      "en": "Zed’s guide lists Claude, Codex, Copilot and OpenCode as agents you can connect without a separate connection fee from Zed. Your provider handles sign-in and billing."
+      "h": "d6c31b22b1e6",
+      "en": "**You can connect Claude, Codex, Copilot or OpenCode, Zed says.** Your provider handles sign-in and billing, and Zed doesn’t charge a separate connection fee."
     },
     "rev:zed:story:agents.b[1].t[0]": {
       "h": "b953e8721acf",
@@ -422,8 +422,8 @@
       "en": "Does Zed support my programming language?"
     },
     "rev:zed:qa[3][1]": {
-      "h": "e5d71d47881d",
-      "en": "**Check the language guide for your project.** Zed lists Python, JavaScript, Go, Rust and C++ among the languages it supports out of the box. Other languages need an extension."
+      "h": "d8a3c9b5f330",
+      "en": "**Check Zed’s supported languages first.** Zed lists Python, JavaScript, Go, Rust and C++ among the languages it supports out of the box. Other languages need an extension."
     },
     "rev:zed:qa[3][2]": {
       "h": "d1ade182444f",
@@ -630,8 +630,8 @@
       "en": "In either editor, you can keep one change from an agent and discard the rest."
     },
     "rev:zed:note:agents": {
-      "h": "9b5be81a6ef1",
-      "en": "Claude Code and Codex work in both editors."
+      "h": "2c843abd4143",
+      "en": "Both editors list Claude Code and Codex."
     },
     "rev:zed:note:parallel": {
       "h": "c33376d0d134",

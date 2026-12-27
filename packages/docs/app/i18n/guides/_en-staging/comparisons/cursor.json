@@ -2,8 +2,8 @@
   "slug": "cursor",
   "units": {
     "alt:cursor:lead": {
-      "h": "914d43079785",
-      "en": "If you leave Cursor, **can you keep your coding agent and the shortcuts you use every day?** We compared Cursor, now called Grok Build, with two free, open-source editors, VS Code (OSS) and Zed."
+      "h": "3bb459f5c5c2",
+      "en": "If you leave Cursor, **can you keep your coding agent and the shortcuts you use every day?** VS Code (OSS) and Zed are the free editors here, and your extensions and settings would have to work in one of them."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

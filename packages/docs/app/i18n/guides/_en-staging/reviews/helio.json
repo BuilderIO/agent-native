@@ -26,12 +26,12 @@
       "en": "**Expect a different way of working.** Every part shares one large note grid, each in its own color, so you can see how a melody moves against the bass.\n\nUse another app to record audio, mix tracks or launch clips on stage."
     },
     "rev:helio:result": {
-      "h": "f2a58bb95092",
-      "en": "**You can write the tune here and finish it in another app.** When we exported a short melody as MIDI, the pitches and timing were just as we’d written them.\n\nThe notes came out very slightly softer, too little to matter for most songs. We haven’t opened the file in another app."
+      "h": "4f0e27f93edc",
+      "en": "**You can write the tune here and finish it in another app.** A short melody we exported as MIDI kept its pitches and timing, though the notes came out very slightly softer.\n\nWe haven’t opened the file in another app."
     },
     "rev:helio:snag": {
-      "h": "31d6569f8216",
-      "en": "The same note can have different names in two editors. Helio calls MIDI note 72 C5, so compare MIDI numbers before you transpose anything."
+      "h": "19984d24c4f7",
+      "en": "**The same note can have different names in two editors.** Helio calls MIDI note 72 C5, so compare MIDI numbers before you transpose anything."
     },
     "rev:helio:comparison": {
       "h": "5697d03daef4",
@@ -50,8 +50,8 @@
       "en": "Helio is a free app for writing melodies and chords on one shared note grid. Recording voices or guitar and mixing happen in another app."
     },
     "rev:helio:v.intro": {
-      "h": "7c1b26934dd9",
-      "en": "Helio is a free app for writing melodies and chords, with every part on one grid. It does much less than Ableton Live. **Would that help you finish the tune, or leave you stuck halfway through the song?**"
+      "h": "25049082af8d",
+      "en": "Name a scale in Helio and its notes light up across one big grid, so you can work out a melody and hear where it’s going. The app is free and does much less than Ableton Live. **Would that help you finish the tune, or leave you stuck halfway through the song?**"
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -142,8 +142,8 @@
       "en": "Helio opens MIDI files, so export the clip from Live as MIDI."
     },
     "rev:helio:compat.table.row[1].c[0]": {
-      "h": "ac55aeba9dea",
-      "en": "No .als loader in its code"
+      "h": "74e8477e28e0",
+      "en": "Not supported"
     },
     "rev:helio:compat.table.row[1].c[1]": {
       "h": "6505143bbd14",
@@ -154,8 +154,8 @@
       "en": "Pitches carry; velocity shifts"
     },
     "rev:helio:compat.table.row[2].c[1]": {
-      "h": "c069ef97fcbf",
-      "en": "In a short melody on a Mac, pitches and timing survived the export. Each note’s velocity went from 96 to 95."
+      "h": "0cb5602974f2",
+      "en": "In a short melody, pitches and timing survived the export. Each note came out very slightly softer."
     },
     "rev:helio:story:scales.heading": {
       "h": "be31add4f4cd",
@@ -190,8 +190,8 @@
       "en": "Can you go back to an earlier version?"
     },
     "rev:helio:story:saving.body": {
-      "h": "0951c897034f",
-      "en": "**Yes. You can save versions inside a project**, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies.\n\nYour current work is kept too. We changed a melody, quit Helio on a Mac, and the edit was still there when we came back.\n\nKeep a backup of the project somewhere else too."
+      "h": "868998ba471f",
+      "en": "**Yes. You can save versions inside a project**, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies.\n\nYour current work is kept too. When we changed a melody and quit Helio, the edit was still there when we came back.\n\nKeep a backup of the project somewhere else too."
     },
     "rev:helio:story:saving.img[0].alt": {
       "h": "787e7380f3fc",
@@ -202,8 +202,8 @@
       "en": "Is Helio really free?"
     },
     "rev:helio:qa[0][1]": {
-      "h": "5dd6dd1588bf",
-      "en": "Yes. Helio is free and open source.\n\nAbleton Live Intro normally costs $99 and allows up to 16 tracks."
+      "h": "8e4dc8388e93",
+      "en": "**Yes.** Helio is free and open source.\n\nAbleton Live Intro normally costs $99 and allows up to 16 tracks."
     },
     "rev:helio:qa[0][2]": {
       "h": "616de3ffaca3",
@@ -214,8 +214,8 @@
       "en": "Can Helio use my VST plug-ins?"
     },
     "rev:helio:qa[1][1]": {
-      "h": "2d4137edb670",
-      "en": "On a computer, yes. Try the instruments you rely on before moving a whole piece.\n\nOne musician reported that the VST version of Vital crashed Helio."
+      "h": "8a41666c52bf",
+      "en": "**On a computer, yes.** Try the instruments you rely on before moving a whole piece.\n\nOne musician reported that the VST version of Vital crashed Helio."
     },
     "rev:helio:qa[1][2]": {
       "h": "1c97ac5be326",
@@ -226,8 +226,8 @@
       "en": "Can Helio export a finished song?"
     },
     "rev:helio:qa[2][1]": {
-      "h": "38bfe965bca7",
-      "en": "Yes, as WAV, FLAC or OGG, and as MIDI if you’ll finish it elsewhere. We haven’t exported sound from Helio ourselves, so listen to the whole file before you share it."
+      "h": "8a03f7ce19c3",
+      "en": "**Yes, as WAV, FLAC or OGG**, and as MIDI if you’ll finish it elsewhere. We haven’t exported sound from Helio ourselves, so listen to the whole file before you share it."
     },
     "rev:helio:qa[2][2]": {
       "h": "1bd41fef4564",
@@ -238,8 +238,8 @@
       "en": "Can I write music on my phone with Helio?"
     },
     "rev:helio:qa[3][1]": {
-      "h": "82e88fb86696",
-      "en": "Yes. Helio has versions for iPhone, iPad and Android.\n\nYou’ll need to move the file yourself when you switch devices."
+      "h": "bea01ab93534",
+      "en": "**Yes.** Helio has versions for iPhone, iPad and Android.\n\nYou’ll need to move the file yourself when you switch devices."
     },
     "rev:helio:qa[3][2]": {
       "h": "1565c5abb206",
@@ -250,16 +250,16 @@
       "en": "Does Helio work with a MIDI keyboard?"
     },
     "rev:helio:qa[4][1]": {
-      "h": "26fb1afb576c",
-      "en": "Yes. Helio’s guide says to choose your keyboard in the audio settings and press F12 to record.\n\nThis records the notes you play. To capture the sound of the keyboard itself, use an audio recorder."
+      "h": "7253ae3e022a",
+      "en": "**Yes.** Choose your keyboard in the audio settings and press F12 to record. We haven’t tried it.\n\nThis records the notes you play. To capture the sound of the keyboard itself, use an audio recorder."
     },
     "rev:helio:qa[4][2]": {
       "h": "9aa5024fdad1",
       "en": "Helio’s guide"
     },
     "rev:helio:rep:fb[0].love": {
-      "h": "49bca77b56cc",
-      "en": "**One group changed how they write songs.** They try ideas in Session View and leave the order of the song until mixdown."
+      "h": "0323b3d9b751",
+      "en": "**One group changed how they write songs.** They try ideas in Session View and leave the order of the song until mixdown. Another musician enjoys its simplicity."
     },
     "rev:helio:rep:fb[0].miss": {
       "h": "98e3f98ff03b",
@@ -280,6 +280,14 @@
     "rev:helio:rep:fb[0].q[1].source": {
       "h": "c129f189b2ed",
       "en": "Hacker News, 2025"
+    },
+    "rev:helio:rep:fb[0].q[2].text": {
+      "h": "45ab05e0eb0a",
+      "en": "I recently bought an Akai MPK Mini IV and that's how I got into Ableton, which I really enjoy for its simplicity."
+    },
+    "rev:helio:rep:fb[0].q[2].source": {
+      "h": "6590e8673cb9",
+      "en": "HomeRecording, 2026"
     },
     "rev:helio:rep:fb[1].love": {
       "h": "a996785ba9cc",

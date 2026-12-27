@@ -9,10 +9,6 @@
       "h": "5b8f82afd649",
       "en": "Tested December 2026"
     },
-    "rev:dbeaver:intro": {
-      "h": "9b15c151d8ba",
-      "en": "DBeaver Community has room for two tables and the query that joins them. That’s one tab more than free TablePlus allows. If you’re switching from DataGrip, what happens when you need to rename a column across several queries?"
-    },
     "rev:dbeaver:choice": {
       "h": "eb14abe23100",
       "en": "A free, open-source alternative to DataGrip and TablePlus"
@@ -42,8 +38,8 @@
       "en": "Features"
     },
     "rev:dbeaver:tradeoff": {
-      "h": "7a0edddae977",
-      "en": "**DBeaver Community compares schemas for free.** To generate a script that makes them match or check whether two tables hold the same rows, you need Enterprise or Ultimate.\n\nDataGrip includes both tools."
+      "h": "0c564ae4d491",
+      "en": "**DBeaver Community shows where two database schemas differ.** To generate the SQL that makes them match, you need Enterprise or Ultimate.\n\nThose editions can also check whether two tables hold the same rows. DataGrip includes both tools."
     },
     "rev:dbeaver:takeaway": {
       "h": "6310a5f6dfd3",
@@ -58,8 +54,8 @@
       "en": "DBeaver Community is a free SQL editor that keeps several databases in one window. It draws links between tables and previews edits as SQL before they run. Renaming a column across queries needs care, and charts of query results are a paid extra."
     },
     "rev:dbeaver:v.intro": {
-      "h": "0be19a03fa00",
-      "en": "DBeaver Community is a free database editor. From editing a row to renaming a column, **can you see what will change before you save?**"
+      "h": "4b05f0547538",
+      "en": "DBeaver Community lets you explore tables, write SQL and edit rows in one window. Before you save, **can you tell exactly which data will change?**"
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -202,8 +198,8 @@
       "en": "Is DBeaver good for SQLite and DuckDB files?"
     },
     "rev:dbeaver:qa[2][1]": {
-      "h": "9533b81912b2",
-      "en": "**DBeaver Community opens both.** One user describes connecting to DuckDB to join CSV and Excel files with SQL. For SQLite, one user reports having to refresh the connection to see changes."
+      "h": "76251a853cab",
+      "en": "**DBeaver Community opens both.** One user joined CSV and Excel files through DuckDB, while another had to refresh a SQLite connection to see changes."
     },
     "rev:dbeaver:qa[2][2]": {
       "h": "c5e90b0c1539",
@@ -214,8 +210,8 @@
       "en": "Can I make DBeaver less cluttered?"
     },
     "rev:dbeaver:qa[3][1]": {
-      "h": "c4ba60e48e9a",
-      "en": "**Yes. You can hide toolbar buttons you don’t use.** Choose Customize Perspective in the Window menu."
+      "h": "4c0ab9dc7e23",
+      "en": "**Hide the toolbar buttons you don’t use.** Choose Customize Perspective in the Window menu."
     },
     "rev:dbeaver:qa[3][2]": {
       "h": "ad872c01678b",
@@ -350,8 +346,8 @@
       "en": "Can DBeaver handle everyday queries?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "676dedc7388d",
-      "en": "**You can read the results without leaving the SQL editor**. DBeaver can suggest table and column names as you type.\n\n**Filter large results before loading them.** When we raised the row limit, DBeaver paused on both PostgreSQL and SQLite before recovering on its own."
+      "h": "6b02bd873363",
+      "en": "**You can read the results without leaving the SQL editor.** DBeaver can suggest table and column names as you type.\n\n**Filter large results before loading them.** When we raised the row limit, DBeaver paused on both PostgreSQL and SQLite before recovering on its own."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -386,8 +382,8 @@
       "en": "Can I check a database edit before it goes live?"
     },
     "rev:dbeaver:st:fixing-data.body": {
-      "h": "c8d5df8d8eba",
-      "en": "**You can read the SQL behind a changed cell before you save it.** DataGrip and TablePlus also hold table edits until you submit them.\n\nCheck the connection type before editing live data. DBeaver’s guide says the Production setting marks the connection in red and asks you to confirm changes.\n\nOne person who works this way says, “I sorta stopped making unrecoverable mistakes.”"
+      "h": "b21233577cd8",
+      "en": "**You can read the SQL behind a changed cell before you save it.** DataGrip and TablePlus also hold table edits until you submit them.\n\nCheck the connection type before editing live data. DBeaver lists two safeguards for Production connections. It marks them in red and asks you to confirm changes.\n\nOne person who works this way says, “I sorta stopped making unrecoverable mistakes.”"
     },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",
@@ -474,8 +470,8 @@
       "en": "Can DBeaver tell me why a query is slow?"
     },
     "rev:dbeaver:st:slow-query.body": {
-      "h": "9450098a25cc",
-      "en": "**DBeaver shows which steps PostgreSQL expects to cost the most.** These are estimates, so the plan tells you where to investigate.\n\nDataGrip shows a similar tree, while a visual query plan is still an open request in TablePlus. DBeaver’s guide says SQL Server and ClickHouse plans require a paid edition."
+      "h": "af8135e51732",
+      "en": "**DBeaver shows which steps PostgreSQL expects to cost the most.** These are estimates, so the plan tells you where to investigate.\n\nDataGrip shows a similar tree, while a visual query plan is still an open request in TablePlus. DBeaver reserves SQL Server and ClickHouse plans for paid editions."
     },
     "rev:dbeaver:st:slow-query.img[0].alt": {
       "h": "b16871462549",

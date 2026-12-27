@@ -2,8 +2,8 @@
   "slug": "ableton-live",
   "units": {
     "alt:ableton-live:lead": {
-      "h": "d8969c578195",
-      "en": "Ableton Live lets you try ideas in any order, record them and play them on stage. openDAW and Helio are free, but each covers only some of that. **Which parts of your music could you move, and what would have to stay?**"
+      "h": "52e276982599",
+      "en": "If you left Ableton Live, **could you keep your plug-ins, your vocal takes and the way you build songs from clips?** openDAW and Helio are free, and each has its own way of writing music."
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",
@@ -42,8 +42,8 @@
       "en": "**Arrangement can wait until the parts click.** In Session View you can fire off a new bass line while the drums keep playing, and one group says they leave the song’s order until mixdown."
     },
     "alt:ableton-live:orig.rev.good[1]": {
-      "h": "855da9163ea7",
-      "en": "**Take comping is built in.** Ableton’s edition guide lists tools for piecing a vocal or performance together from several recordings."
+      "h": "829312f92dd1",
+      "en": "**Take comping is built in.** Live has tools for piecing a vocal or performance together from several recordings."
     },
     "alt:ableton-live:orig.rev.good[2]": {
       "h": "2132bec2a810",
@@ -122,8 +122,8 @@
       "en": "openDAW is a free music studio with a timeline, a mixer, a loop launcher and its own instruments. **It suits people who make beats and don’t own many plug-ins.**"
     },
     "alt:ableton-live:app:opendaw.unique": {
-      "h": "d934d0fe6a5c",
-      "en": "**Two people can work on the same song.** openDAW’s manual describes live rooms, where you share a project as you work. They’re only on its website, not in the edition Get installs."
+      "h": "d4b831352e25",
+      "en": "**Two people can work on the same song.** In a live room, you share a project as you work. Live rooms are only on openDAW’s website, and we haven’t tried one."
     },
     "alt:ableton-live:app:opendaw.good": {
       "h": "df5047cb6140",
@@ -142,8 +142,8 @@
       "en": "A made-up eight-note hi-hat pattern in openDAW Studio. Pressing play moves the playhead across the timeline and piano roll while the level meter rises, then playback stops and rewinds to bar one."
     },
     "alt:ableton-live:app:opendaw.rev.intro": {
-      "h": "f470e7eea9f1",
-      "en": "openDAW is the closer free match if you launch clips in Live and mix on a timeline. Use its website if you want to record or work with someone else, because the edition Get installs needs developer tools and leaves both out."
+      "h": "d1a8fba844c5",
+      "en": "openDAW is the closer free match if you launch clips in Live and mix on a timeline. Use its website if you want to record or work with someone else, because the edition you install with Get needs developer tools and leaves both out."
     },
     "alt:ableton-live:app:opendaw.rev.good[0]": {
       "h": "0939a5dad0d1",
@@ -158,8 +158,8 @@
       "en": "**Tempo isn’t locked.** Its manual covers tempo automation to speed up a chorus or slow down an ending."
     },
     "alt:ableton-live:app:opendaw.rev.bad[0]": {
-      "h": "3251019bff95",
-      "en": "**Your songs don’t follow you between editions.** The website and the edition Get installs keep separate copies. You can save a song as an .odb bundle, but we haven’t checked whether it opens with its sounds on another Mac."
+      "h": "8f9400b39f7d",
+      "en": "**Your songs don’t follow you between editions.** The website and the edition you install with Get keep separate copies. You can save a song as an .odb bundle, but we haven’t checked whether it opens with its sounds on another Mac."
     },
     "alt:ableton-live:app:opendaw.rev.bad[1]": {
       "h": "6ca4a262b68d",
@@ -210,8 +210,8 @@
       "en": "Does openDAW work on a phone?"
     },
     "alt:ableton-live:app:opendaw.rev.qa[1].a": {
-      "h": "56d9dac558a3",
-      "en": "**No, you’ll need a computer.** The phone warning in openDAW’s code says the studio needs a bigger screen."
+      "h": "9ebefa08559e",
+      "en": "**No, you’ll need a computer.** openDAW needs a bigger screen than a phone’s."
     },
     "alt:ableton-live:app:opendaw.rev.qa[1].sources[0]": {
       "h": "353c182273c2",
@@ -246,8 +246,8 @@
       "en": "Helio is a focused MIDI sketchpad for writing melodies and chords, not a full recording studio."
     },
     "alt:ableton-live:app:helio.rev.good[0]": {
-      "h": "89d1f24757a2",
-      "en": "**Trying a risky chorus is painless.** Its documentation describes built-in version history, so you can save a section, try another ending and go back if the first was better."
+      "h": "f8a27874a276",
+      "en": "**Trying a risky chorus is painless.** Helio keeps a version history inside the project, so you can save a section, try another ending and go back if the first was better."
     },
     "alt:ableton-live:app:helio.rev.good[1]": {
       "h": "48b74a6998f9",
@@ -330,8 +330,8 @@
       "en": "Will my songs sync between Helio on my phone and my computer?"
     },
     "alt:ableton-live:app:helio.rev.qa[1].a": {
-      "h": "a09739ca940f",
-      "en": "**Move the file yourself.** Helio’s guide describes working offline.\n\nIf you only want the notes on the other device, you can export them as MIDI."
+      "h": "80413f2905b9",
+      "en": "**Move the file yourself.** Helio works offline.\n\nIf you only want the notes on the other device, you can export them as MIDI."
     },
     "alt:ableton-live:app:helio.rev.qa[1].sources[0]": {
       "h": "6e44f5946d6f",
@@ -662,8 +662,8 @@
       "en": "Can I record vocals in openDAW or Helio?"
     },
     "cmp:ableton-live:qa[4][1]": {
-      "h": "9f33b225242f",
-      "en": "**On the openDAW website, yes. In Helio, no.**\n\nopenDAW’s website keeps every take on its own track, but the edition Get installs can’t record.\n\nHelio works with notes, not recordings."
+      "h": "8bbdbb77cb58",
+      "en": "**On the openDAW website, yes. In Helio, no.**\n\nopenDAW’s website keeps every take on its own track, but the edition you install with Get can’t record.\n\nHelio works with notes, not recordings."
     },
     "cmp:ableton-live:qa[4][2]": {
       "h": "e6e02cb6eae6",

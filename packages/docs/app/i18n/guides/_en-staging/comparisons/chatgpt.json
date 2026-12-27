@@ -2,8 +2,8 @@
   "slug": "chatgpt",
   "units": {
     "alt:chatgpt:lead": {
-      "h": "1969fc855654",
-      "en": "ChatGPT comes with a model ready to answer your first question. With Jan or Open WebUI you pick the model yourself, and **your own computer may have to do the thinking**."
+      "h": "96464d57e16a",
+      "en": "**Thinking of leaving ChatGPT, would you rather run a model on your own computer, or use one that is ready when you open the app?** Jan is a desktop app you download and open, with a model that runs locally. Open WebUI lets you choose the model too, once you set up a server and connect one."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",

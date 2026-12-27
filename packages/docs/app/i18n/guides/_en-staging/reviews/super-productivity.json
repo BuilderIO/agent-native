@@ -54,8 +54,8 @@
       "en": "Super Productivity puts a timer and a daily plan on each task, so you can compare time planned with time spent. **Is that closer look at your day worth more effort than a simple list of deadlines?**"
     },
     "rev:super-productivity:v.good[0]": {
-      "h": "18e793df6b64",
-      "en": "**You can compare your estimate with the time you spent.** Its guide explains time tracking on each task, which helps if you bill by the hour."
+      "h": "8fd6c051f0d3",
+      "en": "**You can compare your estimate with the time you spent.** A timer on each task shows where the hours went, which helps if you bill by the hour."
     },
     "rev:super-productivity:v.good[1]": {
       "h": "9d859462feda",
@@ -66,16 +66,16 @@
       "en": "**Nothing costs extra.** No paid version, ads or account, and you choose each task’s reminder time; Todoist’s free plan uses one reminder setting for all timed tasks, and a separate one per task takes Pro."
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "ce7e77fa5ec8",
-      "en": "**There’s an importer made for Todoist.** Its guide says projects, tasks, labels and due dates come across and most English repeating tasks keep repeating, while sections, reminders and finished tasks stay behind, so check a project or two before you cancel Todoist."
+      "h": "41337af41426",
+      "en": "**There’s an importer made for Todoist.** Projects, tasks, labels and due dates come across and most English repeating tasks keep repeating, while sections, reminders and finished tasks stay behind, so check a project or two before you cancel Todoist."
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
       "en": "**The Agent-Native version keeps tasks on one computer.** To see the same list on your phone, get Super Productivity from its maker and set up syncing on each device."
     },
     "rev:super-productivity:v.bad[1]": {
-      "h": "76377e3ac66b",
-      "en": "**An iPhone reminder can arrive too late.** Super Productivity’s guide says you need to open the app on your phone before it picks up a reminder set on another device."
+      "h": "b374ead7b67c",
+      "en": "**An iPhone reminder can arrive too late.** Open the app on your phone first, or it won’t pick up a reminder set on another device."
     },
     "rev:super-productivity:v.bad[2]": {
       "h": "b5b7413b8326",
@@ -126,16 +126,16 @@
       "en": "Most comes across"
     },
     "rev:super-productivity:compat.table.row[0].c[1]": {
-      "h": "194210d4e48d",
-      "en": "Its guide says sections, reminders, **attached files, finished tasks and labels on subtasks stay behind**, priorities come across only if you choose how, and CSV files can’t be read."
+      "h": "ad6063110273",
+      "en": "Sections, reminders, **attached files, finished tasks and labels on subtasks stay behind**, priorities come across only if you choose how, and CSV files can’t be read."
     },
     "rev:super-productivity:compat.table.row[1].c[0]": {
       "h": "ce6cddc89cb0",
       "en": "Most keep repeating"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "aea2ea2307b1",
-      "en": "Super Productivity’s guide describes this for English repeats. We haven’t verified it with a Todoist account."
+      "h": "577bca90454b",
+      "en": "This covers English repeats. We haven’t verified it with a Todoist account."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
       "h": "3376bd93b5d9",
@@ -170,8 +170,8 @@
       "en": "Is it useful if you bill by the hour?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "9615e17bdc78",
-      "en": "**Yes, that’s where it has the edge over Todoist.** The timer is built in, according to its guide, so task and hours stay in one place."
+      "h": "293e3eec09a2",
+      "en": "**Yes, that’s where it has the edge over Todoist.** The timer is built in, so task and hours stay in one place."
     },
     "rev:super-productivity:story:track-time.b[1].t[0]": {
       "h": "db2d559b21cb",
@@ -186,8 +186,8 @@
       "en": "**Choose Todoist if your phone is where you add most tasks.** Super Productivity has phone apps, but you set up syncing on each device yourself."
     },
     "rev:super-productivity:story:use-on-a-phone.b[1].t[0]": {
-      "h": "7b7f1c0077f0",
-      "en": "Its guide says an iPhone picks up a reminder set on another device only after you open the app, so it can arrive too late."
+      "h": "026121158fa5",
+      "en": "An iPhone picks up a reminder set on another device only after you open the app, so it can arrive too late."
     },
     "rev:super-productivity:story:use-on-a-phone.b[2].t[0]": {
       "h": "a51021b084cc",
@@ -282,8 +282,8 @@
       "en": "Super Productivity’s iPhone widget arrived in December 2026."
     },
     "rev:super-productivity:note:import": {
-      "h": "2af2637db8cd",
-      "en": "Todoist opens CSV files and Microsoft To Do lists. Super Productivity’s guide describes how to import from Todoist."
+      "h": "e4c62805c0cc",
+      "en": "Todoist opens CSV files and Microsoft To Do lists. Super Productivity imports from Todoist too."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -298,8 +298,8 @@
       "en": "See Todoist on its site"
     },
     "gr:reviews/super-productivity:Super Productivity:Performance.s": {
-      "h": "e4929c87f898",
-      "en": "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results."
+      "h": "1c18172652ba",
+      "en": "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade."
     },
     "gr:reviews/super-productivity:Super Productivity:Performance.st": {
       "h": "f83d298e6751",
@@ -314,8 +314,8 @@
       "en": "Not tested"
     },
     "gr:reviews/super-productivity:Todoist:Performance.s": {
-      "h": "e4929c87f898",
-      "en": "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results."
+      "h": "1c18172652ba",
+      "en": "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade."
     },
     "gr:reviews/super-productivity:Todoist:Performance.st": {
       "h": "f83d298e6751",

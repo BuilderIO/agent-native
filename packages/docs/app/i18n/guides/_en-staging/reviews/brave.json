@@ -42,8 +42,8 @@
       "en": "Features"
     },
     "rev:brave:tradeoff": {
-      "h": "96f89f9758e1",
-      "en": "**The biggest difference is what happens before you install an ad blocker.** Chrome filters out the most intrusive ads. Brave says Shields blocks third-party ads and trackers by default. Tabs and passwords sync through Brave on each device, not your Google Account, so install Brave on your phone too if you want them shared."
+      "h": "845b342f8901",
+      "en": "**The biggest difference is what happens before you install an ad blocker.** Chrome filters out only the most intrusive ads, while Brave says Shields blocks third-party ads and trackers by default."
     },
     "rev:brave:takeaway": {
       "h": "a095106f0021",
@@ -70,8 +70,8 @@
       "en": "**You can still use the full uBlock Origin.** Chrome no longer runs it, while Brave keeps its own copy in extension settings for finer control alongside the Chrome Web Store."
     },
     "rev:brave:v.good[2]": {
-      "h": "cb266c26f7c8",
-      "en": "**You can bring your bookmarks.** Brave’s documentation covers importing them from Chrome. Keep both browsers while you check the sites you depend on."
+      "h": "c805999c46a0",
+      "en": "**You can bring your bookmarks.** Brave says it imports them from Chrome. Keep both browsers while you check the sites you depend on."
     },
     "rev:brave:v.good[3]": {
       "h": "1a8ddc064137",
@@ -154,8 +154,8 @@
       "en": "Your Google Account won’t carry your passwords and tabs into Brave, so plan for that before you switch."
     },
     "rev:brave:compat.table.caption": {
-      "h": "fc2e13ed3652",
-      "en": "Based on Brave’s and Google Chrome’s documentation; we didn’t try moving a Chrome profile."
+      "h": "7490d038f7ea",
+      "en": "We didn’t try moving a Chrome profile."
     },
     "rev:brave:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -170,8 +170,8 @@
       "en": "Import documented"
     },
     "rev:brave:compat.table.row[0].c[1]": {
-      "h": "5c693c8c0f11",
-      "en": "Brave’s documentation says it imports Chrome bookmarks; we didn’t test importing them."
+      "h": "9dd9086ef9c6",
+      "en": "**Brave says it imports Chrome bookmarks.** We didn’t test importing them."
     },
     "rev:brave:compat.table.row[1].c[0]": {
       "h": "d168ccf21c47",
@@ -186,8 +186,8 @@
       "en": "Export from Chrome"
     },
     "rev:brave:compat.table.row[2].c[1]": {
-      "h": "4794c96a9eac",
-      "en": "Google’s guide explains how to export passwords from Chrome. Anyone who opens the file can read them, so delete it when you’re done."
+      "h": "a38a0a81d4cf",
+      "en": "Google explains how to export passwords from Chrome. **Anyone who opens the file can read them, so delete it when you’re done.**"
     },
     "rev:brave:compat.table.row[3].c[0]": {
       "h": "74e8477e28e0",
@@ -202,12 +202,12 @@
       "en": "Can I bring everything from Chrome?"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "704f0429bf6a",
-      "en": "Not everything. Brave’s documentation covers importing bookmarks and installing extensions from the Chrome Web Store."
+      "h": "787fbc608b80",
+      "en": "**You can move your bookmarks and extensions.** Brave says it imports Chrome bookmarks and lets you install extensions from the Chrome Web Store."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
-      "h": "fc07e3b73c56",
-      "en": "**Your Google Account won’t keep the two browsers in sync**, though. To share tabs and passwords with your phone, install Brave there and link your devices with a private sync code."
+      "h": "749371180074",
+      "en": "**Your Google Account won’t keep the two browsers in sync.** To share tabs and passwords with your phone, install Brave there and link your devices with a private sync code."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
       "h": "68785a721717",
@@ -262,8 +262,8 @@
       "en": "Do I have to use the crypto features?"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[0].t[0]": {
-      "h": "f4b6861fbb1d",
-      "en": "No. Brave says its wallet and rewards program stay off until you turn them on."
+      "h": "30605395428d",
+      "en": "**Brave says its wallet and rewards program stay off until you turn them on.**"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[0]": {
       "h": "cb34d10fc239",
@@ -318,8 +318,8 @@
       "en": "Does Brave sync through Google?"
     },
     "rev:brave:qa[0][1]": {
-      "h": "cfd7c3f61cde",
-      "en": "No. Brave uses its own sync for bookmarks, passwords and open tabs, linking devices with a private code instead of a Google Account."
+      "h": "208e8aed4921",
+      "en": "**No, Brave syncs its own way.** It links devices with a private code for bookmarks, passwords and open tabs, instead of a Google Account."
     },
     "rev:brave:qa[0][2]": {
       "h": "be1c23558fab",
@@ -330,8 +330,8 @@
       "en": "How do I move passwords saved in Chrome?"
     },
     "rev:brave:qa[1][1]": {
-      "h": "06bf2ae5f64a",
-      "en": "Export your saved passwords from Chrome’s Password Manager as a plain-text file, import them into Brave, then delete the file right away since anyone who opens it can read every password."
+      "h": "576b0570ad37",
+      "en": "**Export them from Chrome, import them into Brave, then delete the file.** Anyone who opens a plain-text password file can read every password in it."
     },
     "rev:brave:qa[1][2]": {
       "h": "a732a82b4c33",
@@ -342,8 +342,8 @@
       "en": "Which ads does Brave block?"
     },
     "rev:brave:qa[2][1]": {
-      "h": "ef7c4b4570e8",
-      "en": "Brave says Shields blocks third-party ads and trackers by default. Not every ad disappears: one user left Brave over ads on its start page."
+      "h": "0a1caf5a5191",
+      "en": "**Brave says Shields blocks third-party ads and trackers by default.** Not every ad disappears: one user left Brave over ads on its start page."
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -354,8 +354,8 @@
       "en": "Will my Chrome extensions work?"
     },
     "rev:brave:qa[3][1]": {
-      "h": "04c2f6bb8118",
-      "en": "**You can install them from the Chrome Web Store, according to Brave.** We didn’t test individual extensions. Check the ones you use for work, especially your password manager."
+      "h": "e19eb8d22830",
+      "en": "**You can install extensions from the Chrome Web Store, Brave says.** We didn’t test individual extensions. Check the ones you use for work, especially your password manager."
     },
     "rev:brave:qa[3][2]": {
       "h": "148dd6e284c7",
@@ -366,8 +366,8 @@
       "en": "Does Netflix work?"
     },
     "rev:brave:qa[4][1]": {
-      "h": "f13d4ea3627c",
-      "en": "Brave asks to install Widevine, the add-on that protected video needs. We didn’t test playback with a Netflix account."
+      "h": "eaf0ef88b43f",
+      "en": "**Brave asks you to install Widevine for protected video.** We didn’t test playback with a Netflix account."
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
@@ -438,8 +438,8 @@
       "en": "Hacker News, 2026"
     },
     "rev:brave:note:chrome-web-store-extensions": {
-      "h": "544ec56dffdd",
-      "en": "Brave lets you install extensions from the Chrome Web Store."
+      "h": "5a26d8657cfa",
+      "en": "Brave says you can install extensions from the Chrome Web Store."
     },
     "rev:brave:note:google-account-passwords-bookmarks-and-tabs": {
       "h": "d36aeeda95f6",

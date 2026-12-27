@@ -42,8 +42,8 @@
       "en": "**The edition Get installs turns schedules and chat apps off; OpenClaw’s own download includes both.** Manus documents editing slides and websites in the app, but no comparable editor appears in OpenClaw’s guide."
     },
     "rev:openclaw:takeaway": {
-      "h": "419d3e40a296",
-      "en": "**Choose the full version of OpenClaw if you want to manage recurring jobs yourself.** Try one routine and check the bill before adding others.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Its guide explains how tasks run in the cloud."
+      "h": "bc9de631cc84",
+      "en": "**Choose the full version of OpenClaw if you want to manage recurring jobs yourself.** Try one routine and check the bill before adding others.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Manus runs them in the cloud."
     },
     "rev:openclaw:feedback": {
       "h": "c82eea3608d0",
@@ -66,8 +66,8 @@
       "en": "**The full version can send updates to chat apps.** OpenClaw documents connections to WhatsApp, iMessage and Discord."
     },
     "rev:openclaw:v.good[1]": {
-      "h": "83442c2e0078",
-      "en": "**You choose where the model runs.** OpenClaw’s guide covers models on your own computer and ones a provider hosts for you."
+      "h": "b89af00ab0f0",
+      "en": "**You choose where the model runs.** Models can run on your own computer or at a provider you choose."
     },
     "rev:openclaw:v.good[2]": {
       "h": "45f59c2c2ca2",
@@ -170,8 +170,8 @@
       "en": "**It can gather the facts, but Manus is better for presenting them.** One example in OpenClaw’s documentation compares the cost of visiting two cities, then tracks the fares."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
-      "h": "983f0fd1a102",
-      "en": "Manus’s guide shows how to edit slides in the app, and we couldn’t find an editor like that in OpenClaw’s guide."
+      "h": "56a8fd8ab9f3",
+      "en": "Manus includes on-screen slide and website editors; we found no equivalent visual editor in OpenClaw."
     },
     "rev:openclaw:story:research.b[2].img[0].alt": {
       "h": "90cd7585fb80",
@@ -262,8 +262,8 @@
       "en": "With Full access, the assistant can change files and run commands without asking. **Choose “Read only” to restrict file tools to reading without edits.**"
     },
     "rev:openclaw:story:permissions.b[1].t[0]": {
-      "h": "ca0d99453d40",
-      "en": "**“Ask me” still allows some changes.** OpenClaw’s guide says it can edit files in the working folder and run commands you’ve already allowed."
+      "h": "015a8f7e7083",
+      "en": "**“Ask me” still allows some changes.** It can edit files in the working folder and run commands you’ve already allowed."
     },
     "rev:openclaw:story:permissions.b[2].t[0]": {
       "h": "c3438ddd3881",

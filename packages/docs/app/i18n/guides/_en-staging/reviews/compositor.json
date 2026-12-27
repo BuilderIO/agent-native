@@ -6,8 +6,8 @@
       "en": "Compositor review 2027: Can it replace Photoshop?"
     },
     "rev:compositor:edition": {
-      "h": "9aadc6b94d87",
-      "en": "Tested December 2026 · Compositor 2.1.1, with some checks from 1.9.5 · Apple silicon, macOS 26 or later"
+      "h": "eb94f945afd4",
+      "en": "Reviewed December 2026 · Apple silicon, macOS 26 or later"
     },
     "rev:compositor:intro": {
       "h": "bf8609b03ee3",
@@ -46,8 +46,8 @@
       "en": "Features"
     },
     "rev:compositor:tradeoff": {
-      "h": "6b2676564169",
-      "en": "Compositor covers type, layers, masks and color adjustments. **Keep the original project** because a Photoshop copy turns type into pixels and drops adjustment layers such as Curves."
+      "h": "27d77016764d",
+      "en": "**Keep the original project for revisions.** Compositor lets you edit type, layers, masks and color adjustments, but a Photoshop copy turns type into pixels and drops adjustment layers such as Curves."
     },
     "rev:compositor:takeaway": {
       "h": "8a48fb5243e0",
@@ -154,8 +154,8 @@
       "en": "Keep a native Compositor project for revisions, send PNGs for finished graphics, and check every PSD you import or send back to Photoshop."
     },
     "rev:compositor:compat.table.caption": {
-      "h": "787d5987eda5",
-      "en": "Template check (19 files) used Compositor 1.9.5; small-sample PSD checks (22 of 26) used 2.1.1. The small samples show whether single Photoshop features look right, not how large projects open."
+      "h": "0a0bf2aa3b9c",
+      "en": "Each of the 22 small PSDs isolates a single Photoshop feature. We excluded three 32-bit files and one artboard from the original 26."
     },
     "rev:compositor:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -170,32 +170,32 @@
       "en": "10 of 19 passed"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "c39c9b59f32e",
-      "en": "Ten of 19 templates looked right in Compositor 1.9.5 and back in Photoshop with our edit intact. **Seven lost texture or shading** and two changed color."
+      "h": "ff3413f9a6fd",
+      "en": "Ten of 19 templates looked right both in Compositor and back in Photoshop with our edit intact. **Seven lost texture or shading** and two changed color."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
       "en": "10 of 22 looked right"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
-      "h": "ce4371d64f9d",
-      "en": "Check color adjustments first. Compositor 2.1.1 skipped Brightness/Contrast, Exposure, Invert and Threshold layers. Curves made no visible difference. We excluded three 32-bit files and one artboard."
+      "h": "734af7edea46",
+      "en": "**Check color adjustments first.** Compositor skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference."
     },
     "rev:compositor:compat.table.row[2].c[0]": {
       "h": "d3405af2f065",
       "en": "9 of 10 looked right"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "cf83db56caa8",
-      "en": "After we added an empty layer in 2.1.1, nine of ten copies still looked right in Photoshop. Five of those nine were harder to edit. In a separate poster, version 1.9.5 **turned type into pixels**."
+      "h": "db41207192a8",
+      "en": "Nine of ten copies still looked right in Photoshop after we added an empty layer, but five of those nine were harder to edit. On a separate poster, Compositor **turned type into pixels**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
       "en": "Stays editable"
     },
     "rev:compositor:compat.table.row[3].c[1]": {
-      "h": "37126210040a",
-      "en": "Headlines and layers stayed editable after closing and reopening in 1.9.5."
+      "h": "e137d6ce385d",
+      "en": "We could still edit headlines and layers after reopening the project."
     },
     "rev:compositor:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
@@ -382,8 +382,8 @@
       "en": "**Check the last letter of every line before publishing.** Compositor showed NICE as NIC and LYON as LYO on screen and in the export, even with the font installed.\n\nPhotoshop and PhotoCraft showed both words in full. Try PhotoCraft first for posters with lots of type."
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "111b73c8d6d5",
-      "en": "If a letter is missing, drag the text box wider. That brought ours back, though the word then needed centering again. It’s a quick fix on one poster and a slow one across a set."
+      "h": "6e1fa292a121",
+      "en": "Widening the text box brought the missing letter back, but we had to center the word again. That’s a quick fix on one poster and a slow one across a set."
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",

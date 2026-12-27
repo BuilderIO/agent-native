@@ -38,8 +38,8 @@
       "en": "Features"
     },
     "rev:qcad:tradeoff": {
-      "h": "e10e70c212b1",
-      "en": "**The free edition covers a single drawing best.** You can trim edges, hatch a ring and rotate copies around a center.\n\nQCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy.\n\nMany of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first."
+      "h": "675223fa5c80",
+      "en": "**QCAD Community works best for a self-contained drawing.** You can trim edges, hatch a ring and rotate copies around a center.\n\nYou need Professional to link other drawings, save named dimension styles or add viewports to a sheet. If your plan depends on linked files, ask for a self-contained copy.\n\nMany of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first."
     },
     "rev:qcad:takeaway": {
       "h": "6fa355f90b72",
@@ -70,8 +70,8 @@
       "en": "**Share a plan at a fixed scale.** You can set the scale for a single PDF sheet rather than shrinking the drawing to fit."
     },
     "rev:qcad:v.bad[0]": {
-      "h": "39aa3d4787eb",
-      "en": "**Check the edition before accepting a client’s DWG.** QCAD lists DWG support under Professional, and Community couldn’t find a DWG importer."
+      "h": "f74de951c2ea",
+      "en": "**Ask for a DXF before accepting a job.** DWG support belongs to Professional and disappears when the trial ends."
     },
     "rev:qcad:v.bad[1]": {
       "h": "cf38ec59ca22",
@@ -254,8 +254,8 @@
       "en": "Can I draw precisely from the keyboard?"
     },
     "rev:qcad:story:keyboard-drafting.body": {
-      "h": "dfb7187685f1",
-      "en": "**Yes, you can set each corner of a straight run by typing coordinates, lengths and angles.** Wait for the intersection marker before adding a dimension or you can measure the wrong points."
+      "h": "88aedc3a0f69",
+      "en": "**Type coordinates, lengths and angles to position each corner.** Wait for the intersection marker before adding a dimension or you can measure the wrong points."
     },
     "rev:qcad:story:keyboard-drafting.img[0].alt": {
       "h": "037f87deb4d7",
@@ -334,8 +334,8 @@
       "en": "Does QCAD Community have a time limit?"
     },
     "rev:qcad:qa[0][1]": {
-      "h": "e64a81a9cc11",
-      "en": "**Community has no time limit.** QCAD says the usual download includes a timed Professional trial, so check which edition is running before you rely on a tool."
+      "h": "55fdc4953803",
+      "en": "**Community has no time limit.** The usual download includes a timed Professional trial, so check which tools you’ll keep before you commit to a project."
     },
     "rev:qcad:qa[0][2]": {
       "h": "354222fc98bc",
@@ -370,8 +370,8 @@
       "en": "Can I use my own symbols?"
     },
     "rev:qcad:qa[3][1]": {
-      "h": "646241e98925",
-      "en": "**Yes.** File, Import as Block brings in a DXF, and copies can be placed by typing their centers."
+      "h": "907e71090586",
+      "en": "**Import the DXF as a block.** You can place each copy by typing the coordinates of its center."
     },
     "rev:qcad:qa[3][2]": {
       "h": "ffd9d6322466",
@@ -382,8 +382,8 @@
       "en": "Can I recover a drawing after a crash?"
     },
     "rev:qcad:qa[4][1]": {
-      "h": "f571748269d2",
-      "en": "**Try opening the original drawing again.** With autosave set to one minute, the recovery prompt brings back unsaved inserts after QCAD is forced closed, and a new copy can be saved."
+      "h": "5a60b323fe04",
+      "en": "**Reopen the original drawing and look for the recovery prompt.** With autosave set to one minute, we recovered unsaved inserts after forcing QCAD to close and saved a new copy."
     },
     "rev:qcad:qa[4][2]": {
       "h": "34f4533103af",

@@ -2,8 +2,8 @@
   "slug": "lightroom",
   "units": {
     "alt:lightroom:lead": {
-      "h": "20b5a054cacb",
-      "en": "Your originals are only part of your photo library. Moving **years of ratings, edits and carefully matched colors** out of Lightroom is a different job."
+      "h": "00aa2c6d1e5d",
+      "en": "What happens to **years of ratings and edits** when you move your photos out of Lightroom?"
     },
     "alt:lightroom:overview": {
       "h": "e47e2a8f1ea3",
@@ -874,12 +874,12 @@
       "en": "Hacker News, 2026"
     },
     "cmp:lightroom:fb[1].q[1].text": {
-      "h": "86bfc202cfee",
-      "en": "I thought LightCraft was cool until I tried masking. It was really bad."
+      "h": "ffdb036ffaa3",
+      "en": "Masking still needs some work - the auto generated mask for background is no where near as mature as Lightroom and some of the options require an AI to be connected up which I did not do."
     },
     "cmp:lightroom:fb[1].q[1].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "66ed94fbf1cf",
+      "en": "Cameraderie, 2026"
     },
     "cmp:lightroom:trial.summary": {
       "h": "63b2390185d8",

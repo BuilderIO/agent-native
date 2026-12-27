@@ -6,8 +6,8 @@
       "en": "Squoosh review: Can it replace TinyPNG in 2027?"
     },
     "rev:squoosh:edition": {
-      "h": "3bcc34a5467d",
-      "en": "December 2026 · Squoosh web app"
+      "h": "72f2560678de",
+      "en": "Reviewed December 2026"
     },
     "rev:squoosh:intro": {
       "h": "ed720687c3e6",
@@ -42,8 +42,8 @@
       "en": "Features"
     },
     "rev:squoosh:tradeoff": {
-      "h": "eddbf5c70fe2",
-      "en": "Squoosh gives you control over quality, dimensions and format. **TinyPNG can also remove backgrounds and compress pictures as you add them to WordPress.**"
+      "h": "4f8e647d8d98",
+      "en": "**Squoosh lets you choose the trade-off between size and detail.** You can change the quality, dimensions and format while you compare both pictures.\n\nTinyPNG can also remove backgrounds and compress pictures as you add them to WordPress."
     },
     "rev:squoosh:takeaway": {
       "h": "41c217d5cdf8",
@@ -246,8 +246,8 @@
       "en": "Is Squoosh really free?"
     },
     "rev:squoosh:qa[0][1]": {
-      "h": "e1ecc7b16199",
-      "en": "Yes. The web app is free, the code is open source and you don’t need an account."
+      "h": "83e813f13788",
+      "en": "**Squoosh is free without an account.** Its code is open source."
     },
     "rev:squoosh:qa[0][2]": {
       "h": "a4556b38a168",
@@ -270,8 +270,8 @@
       "en": "Can I use Squoosh without internet?"
     },
     "rev:squoosh:qa[2][1]": {
-      "h": "9f93403a0fd4",
-      "en": "Yes, once you've used it online in that browser. You can also install it from your browser so it opens in its own window."
+      "h": "b775f16cb0df",
+      "en": "**Open Squoosh online once** in the browser you’ll use offline. You can also install it from your browser so it opens in its own window."
     },
     "rev:squoosh:qa[2][2]": {
       "h": "578f4c40513c",
@@ -282,8 +282,8 @@
       "en": "Is Squoosh still being updated?"
     },
     "rev:squoosh:qa[3][1]": {
-      "h": "1f33ed495043",
-      "en": "Squoosh’s main code last changed in August 2024. If you need a particular format, check that it works in your browser before you switch."
+      "h": "d1734a86cbe3",
+      "en": "Squoosh’s main code **last changed in August 2024**. If you need a particular format, check that it works in your browser before you switch."
     },
     "rev:squoosh:qa[3][2]": {
       "h": "33bf9b165093",
@@ -294,8 +294,8 @@
       "en": "Should I save my picture as WebP or AVIF?"
     },
     "rev:squoosh:qa[4][1]": {
-      "h": "2c911754f85e",
-      "en": "Compare WebP on one side with AVIF on the other. Check fine detail before choosing the smaller file."
+      "h": "0057f7c923ec",
+      "en": "**Compare WebP and AVIF side by side.** Check fine detail before choosing the smaller file."
     },
     "rev:squoosh:qa[4][2]": {
       "h": "5e5158a9ebb4",
@@ -330,12 +330,12 @@
       "en": "One user says **the number of settings can feel overwhelming**."
     },
     "rev:squoosh:rep:fb[1].q[0].text": {
-      "h": "e8c69a5f97e5",
-      "en": "I love squoosh! It’s been one of the few PWAs I have installed and actually use regularly."
+      "h": "dfd90e783304",
+      "en": "squoosh is quite good if you want to squeeze out the last bit or compare different formats"
     },
     "rev:squoosh:rep:fb[1].q[0].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
+      "h": "851acb668940",
+      "en": "Blocs Forum, 2025"
     },
     "rev:squoosh:rep:fb[1].q[1].text": {
       "h": "47b94da9e95a",

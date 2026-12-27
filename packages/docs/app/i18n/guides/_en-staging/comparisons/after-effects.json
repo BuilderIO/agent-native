@@ -2,8 +2,8 @@
   "slug": "after-effects",
   "units": {
     "alt:after-effects:lead": {
-      "h": "fe81662a6e6b",
-      "en": "After Effects keeps charging you between jobs. EffectCraft and HyperFrames are free and work in completely different ways. **Your old projects, your plug-ins and years of habit** may not all come with you."
+      "h": "09ab72dff92e",
+      "en": "If you cancel After Effects, **can you still open your old projects and use the plug-ins your work depends on?** EffectCraft and HyperFrames are free, and each asks you to animate in a very different way."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -154,8 +154,8 @@
       "en": "**It runs where After Effects won’t.** One person uses it because their macOS is too old for newer versions of After Effects."
     },
     "alt:after-effects:app:effectcraft.rev.bad[0]": {
-      "h": "0267b9a5b4ad",
-      "en": "**MP4 export may fail.** In the edition Get installs, every H.264 MP4 we tried failed. ProRes worked, but you’d need to convert that large file before posting it online."
+      "h": "713a0cbac242",
+      "en": "**MP4 export may fail.** In the edition you install with Get, every H.264 MP4 we tried failed. ProRes worked, but you’d need to convert that large file before posting it online."
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
       "h": "dc03f7eb9497",
@@ -250,8 +250,8 @@
       "en": "HyperFrames is less an After Effects replacement than a way to automate videos you make again and again."
     },
     "alt:after-effects:app:hyperframes.rev.good[0]": {
-      "h": "7a7fdd448a14",
-      "en": "**A weekly chart becomes one template.** HyperFrames’ documentation shows how to give a template new values, so the numbers change while the layout and motion stay."
+      "h": "dc3225ed7029",
+      "en": "**A weekly chart becomes one template.** You give a template new values, so the numbers change while the layout and motion stay."
     },
     "alt:after-effects:app:hyperframes.rev.good[1]": {
       "h": "790eadc475c4",
@@ -402,8 +402,8 @@
       "en": "HyperFrames can follow a hand and find a face, but it has no general tracker. EffectCraft can apply tracked movement to a layer."
     },
     "cmp:after-effects:row:keying.note": {
-      "h": "7fdcb3a87b9b",
-      "en": "HyperFrames can cut out people, but it has no color keyer of its own. Its guide sends you to FFmpeg."
+      "h": "499b60a7f6e8",
+      "en": "HyperFrames can cut out people, but it has no color keyer of its own. You’d use FFmpeg for that."
     },
     "cmp:after-effects:row:cameras.note": {
       "h": "365d77633c73",
@@ -414,8 +414,8 @@
       "en": "HyperFrames shows how to reveal a gradient through the shapes of letters using code. We couldn’t confirm that you can use another video track as the mask."
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "ca55c35ad62b",
-      "en": "EffectCraft lists MP4 export, but it failed for us in the edition Get installs. HyperFrames makes MP4s from the command line. In the editor Get installs, export failed on a Mac because it couldn’t find or download Chrome."
+      "h": "09b7e2e9c575",
+      "en": "EffectCraft lists MP4 export, but it failed for us in the edition you install with Get. HyperFrames makes MP4s from the command line. In the editor you install with Get, export failed on a Mac because it couldn’t find or download Chrome."
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",
@@ -514,8 +514,8 @@
       "en": "Can I send an EffectCraft project back to someone using After Effects?"
     },
     "cmp:after-effects:qa[1][1]": {
-      "h": "4eac6ca7fd91",
-      "en": "**You can save an .aep, but check it in After Effects before you send it.** In our tests, choosing missing clips again led to lost layers or color bars where the footage should be.\n\nIf you’re only changing a title, leave the missing clips alone. Every project we saved that way kept its videos."
+      "h": "7a97e8ae4ccf",
+      "en": "**You can save an .aep, but check it in After Effects before you send it.** When we chose missing clips again, it led to lost layers or color bars where the footage should be.\n\nIf you’re only changing a title, leave the missing clips alone. Every project we saved that way kept its videos."
     },
     "cmp:after-effects:qa[1][2]": {
       "h": "4626a8007a73",
@@ -538,8 +538,8 @@
       "en": "Which one can export a title with a transparent background?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "4ecf6015c2a1",
-      "en": "**All three can.** In EffectCraft, hide the background layers and export ProRes 4444. That worked with its command-line tool on a Mac, but we haven’t tried it in the edition Get installs.\n\nIn HyperFrames, its guide says to leave the background empty and export a MOV for a video editor or a WebM for a web page.\n\nUse those formats instead of the standard H.264 MP4 if you need transparency."
+      "h": "82352d743c50",
+      "en": "**All three can.** In EffectCraft, hide the background layers and export ProRes 4444. That worked from the command line on a Mac, but we haven’t tried it in the edition you install with Get.\n\nIn HyperFrames, leave the background empty and export a MOV for a video editor or a WebM for a web page.\n\nUse those formats instead of the standard H.264 MP4 if you need transparency."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

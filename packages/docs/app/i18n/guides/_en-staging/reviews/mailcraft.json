@@ -58,16 +58,16 @@
       "en": "MailCraft brings back the folders, reading pane and ribbon of classic Outlook for free. There are two versions, and **the one you pick decides whether you can open your real inbox**."
     },
     "rev:mailcraft:v.good[0]": {
-      "h": "a6a3aae34b46",
-      "en": "**The layout is familiar if you use classic Outlook.** MailCraft’s guide says you can shrink the ribbon to one row to leave more room for your mail."
+      "h": "8e7b1da014df",
+      "en": "**The layout is familiar if you use classic Outlook.** You can shrink the ribbon to one row to leave more room for your mail."
     },
     "rev:mailcraft:v.good[1]": {
       "h": "59b6a0169acf",
       "en": "**The desktop app can bring your old mail with you.** It imports mail, contacts, calendar entries, tasks and notes from an Outlook .pst file and keeps them on your computer, though notes have no screen to read yet and it can’t save a .pst back out."
     },
     "rev:mailcraft:v.good[2]": {
-      "h": "36f3832a18d5",
-      "en": "**The desktop app helps you plan meetings.** With a Microsoft 365 work account, MailCraft says you can check colleagues’ free times, invite them, add a Teams link, track replies and suggest another time, but you can’t book a room, so test one invitation first."
+      "h": "74e9508a8a38",
+      "en": "**The desktop app helps you plan meetings.** With a Microsoft 365 work account, you can check colleagues’ free times, invite them, add a Teams link, track replies and suggest another time, but you can’t book a room, so test one invitation first."
     },
     "rev:mailcraft:v.bad[0]": {
       "h": "e329d9657eb8",
@@ -118,8 +118,8 @@
       "en": "Does MailCraft work with Gmail and Outlook.com?"
     },
     "rev:mailcraft:compat.body": {
-      "h": "a6fa6373e3e9",
-      "en": "**With Microsoft 365, test an invitation before you rely on it.** With anything else, keep your meetings in the app you use now.\n\nMailCraft says iCloud, Fastmail and Nextcloud calendars can be shown but not changed."
+      "h": "ec818f3e68b6",
+      "en": "**With Microsoft 365, test an invitation before you rely on it.** With anything else, keep your meetings in the app you use now.\n\niCloud, Fastmail and Nextcloud calendars can be shown but not changed."
     },
     "rev:mailcraft:compat.evidence": {
       "h": "49af6c2c05ef",
@@ -162,8 +162,8 @@
       "en": "Described by its makers"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
-      "h": "91458aba38a9",
-      "en": "MailCraft says you get mail, a calendar and invitations, with free/busy checks, Teams links and reply tracking. Your employer may need to allow outside apps first, so try an invitation with a colleague."
+      "h": "a223d1edf053",
+      "en": "You get mail, a calendar and invitations, with free/busy checks, Teams links and reply tracking. Your employer may need to allow outside apps first, so try an invitation with a colleague."
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
       "h": "9712d240a3df",
@@ -178,8 +178,8 @@
       "en": "Can I bring years of old mail?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "c76dcd26a518",
-      "en": "**MailCraft’s desktop app can bring an old Outlook archive in, but the result stays a separate copy.** First check where the old mail lives.\n\nIf it’s still on the server, connect the account in MailCraft’s desktop app. If the only copy is an Outlook .pst file, MailCraft says the desktop app can import it and show what came across.\n\nIt can’t open an .ost file.\n\n**Keep the original archive.** The imported mail is a separate copy.\n\nChanges won’t carry back to Outlook, and MailCraft can’t save a new .pst file. We haven’t tried the desktop import.\n\nThe Agent-Native version’s import command says the browser can’t do it."
+      "h": "1d214748c7c6",
+      "en": "**MailCraft’s desktop app can bring an old Outlook archive in, but the result stays a separate copy.** First check where the old mail lives.\n\nIf it’s still on the server, connect the account in MailCraft’s desktop app. If the only copy is an Outlook .pst file, the desktop app can import it and show what came across.\n\nIt can’t open an .ost file.\n\n**Keep the original archive.** The imported mail is a separate copy.\n\nChanges won’t carry back to Outlook, and MailCraft can’t save a new .pst file. We haven’t tried the desktop import.\n\nThe Agent-Native version’s import command says the browser can’t do it."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "9d55ac04bb58",
@@ -194,16 +194,16 @@
       "en": "Can I run my meetings from it?"
     },
     "rev:mailcraft:story:meetings.b[0].t[0]": {
-      "h": "2a4b3b6128ed",
-      "en": "**It depends on the address you send invitations from.** With a Microsoft 365 work account, MailCraft’s desktop guide describes checking when colleagues are free, inviting them, adding a Teams link and tracking replies."
+      "h": "dbd4297d0e65",
+      "en": "**It depends on the address you send invitations from.** With a Microsoft 365 work account, the desktop app checks when colleagues are free, invites them, adds a Teams link and tracks replies."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
       "h": "b91b3d2b786c",
       "en": "The app asks before sending updates or cancellations. We haven’t tried this, so test one invitation with a colleague first."
     },
     "rev:mailcraft:story:meetings.b[2].t[0]": {
-      "h": "ee90329a22b6",
-      "en": "For a personal Outlook.com account, keep using Outlook. MailCraft’s makers warn that invitations, replies and cancellations may never arrive."
+      "h": "c67a989334b5",
+      "en": "For a personal Outlook.com account, keep using Outlook. Invitations, replies and cancellations may never arrive."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "b3f1efadee81",
@@ -214,8 +214,8 @@
       "en": "Can it keep newsletters away from real people?"
     },
     "rev:mailcraft:story:newsletters.body": {
-      "h": "c1d5562f1f97",
-      "en": "**Gmail users have a head start.** MailCraft’s guide says the desktop app shows Gmail’s own groups, including Promotions and Social.\n\nFor other accounts, the release notes describe starting a rule by right-clicking a newsletter.\n\nYou’ll still need to set up rules for your own mail in the desktop app."
+      "h": "491a31f74c83",
+      "en": "**Gmail users have a head start.** The desktop app shows Gmail’s own groups, including Promotions and Social.\n\nFor other accounts, you start a rule by right-clicking a newsletter.\n\nYou’ll still need to set up rules for your own mail in the desktop app."
     },
     "rev:mailcraft:qa[0][0]": {
       "h": "29ea1fa382f6",
@@ -386,8 +386,8 @@
       "en": "Can't test yet"
     },
     "gr:reviews/mailcraft:Microsoft Outlook:Performance.s": {
-      "h": "ada522ea7df9",
-      "en": "We haven’t timed Outlook. Our mail test used made-up messages with no account."
+      "h": "a2a1a628d6db",
+      "en": "We haven’t timed Outlook. Our mail test ran on Linux, and Microsoft makes its desktop Outlook app for Windows and Mac."
     },
     "gr:reviews/mailcraft:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",

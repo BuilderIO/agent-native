@@ -38,8 +38,8 @@
       "en": "Features"
     },
     "rev:posthog:tradeoff": {
-      "h": "ea84906a94ad",
-      "en": "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus.\n\nPostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see. Moving from Amplitude means rebuilding your saved charts and dashboards."
+      "h": "7a3c7a63cf96",
+      "en": "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus.\n\nPostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see."
     },
     "rev:posthog:takeaway": {
       "h": "bb1966e9644c",
@@ -86,8 +86,8 @@
       "en": "Can you bring your Amplitude history to PostHog?"
     },
     "rev:posthog:compat.body": {
-      "h": "7aab3ea48625",
-      "en": "**Run both services side by side before you compare totals.** PostHog’s guide says it filters out bots by default while Amplitude doesn’t, so visitor counts can differ."
+      "h": "2256d6d3e7e1",
+      "en": "**Run both services side by side before you compare totals.** PostHog says it filters out bots by default while Amplitude doesn’t, so visitor counts can differ."
     },
     "rev:posthog:compat.evidence": {
       "h": "68c27a499f3a",
@@ -98,8 +98,8 @@
       "en": "What you bring"
     },
     "rev:posthog:compat.table.takeaway": {
-      "h": "6bd7c6828549",
-      "en": "You’ll need a paid PostHog plan to bring over past events. Even then, you’ll have to rebuild charts, dashboards and saved groups."
+      "h": "0c8c7c386406",
+      "en": "**You’ll need a paid PostHog plan to bring over past events.** Even then, you’ll have to rebuild charts, dashboards and saved groups."
     },
     "rev:posthog:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -114,8 +114,8 @@
       "en": "Paid plan required"
     },
     "rev:posthog:compat.table.row[0].c[1]": {
-      "h": "14b4187fe8c0",
-      "en": "PostHog’s migration guide says the import itself is free and covers up to a year at a time. Large projects may need a manual export."
+      "h": "c6ec6306094a",
+      "en": "**PostHog says the import itself is free** and covers up to a year at a time. Large projects may need a manual export."
     },
     "rev:posthog:compat.table.row[1].c[0]": {
       "h": "5a57ad10221b",
@@ -142,28 +142,28 @@
       "en": "Can PostHog test a change before everyone gets it?"
     },
     "rev:posthog:story:experiments.b[0].t[0]": {
-      "h": "a13302be1542",
-      "en": "**Yes, and PostHog’s free plan is the easier place to start.** A feature flag shows a change to just some visitors, and "
+      "h": "74d30bd6d50f",
+      "en": "**Yes, and PostHog’s free plan is the easier place to start.** A feature flag shows a change to just some visitors, and PostHog shows "
     },
     "rev:posthog:story:experiments.b[0].t[1]": {
-      "h": "15f6fbedb8f8",
-      "en": "PostHog’s experiment guide"
+      "h": "1a3f70d23790",
+      "en": "how to compare the results"
     },
     "rev:posthog:story:experiments.b[0].t[2]": {
-      "h": "4f9994adbffa",
-      "en": " shows how to compare results. PostHog’s free allowance covers a million flag requests a month."
+      "h": "2a9091db5a8c",
+      "en": ". Its free allowance covers a million flag requests a month."
     },
     "rev:posthog:story:experiments.b[1].t[0]": {
-      "h": "d0c26d07ccb0",
-      "en": "Amplitude lists one active experiment at a time on Free and Plus. Its guide to experiment results and its "
+      "h": "28cd981cc66a",
+      "en": "Amplitude lists one active experiment at a time on Free and Plus. Its "
     },
     "rev:posthog:story:experiments.b[1].t[1]": {
       "h": "154baa9f9bc7",
       "en": "pricing page"
     },
     "rev:posthog:story:experiments.b[1].t[2]": {
-      "h": "a96572c6846b",
-      "en": " offer the results chart only on Growth and Enterprise. Check which results you’ll see before you move a test."
+      "h": "e0dc1e4a840e",
+      "en": " offers the results chart only on Growth and Enterprise. Check which results you’ll see before you move a test."
     },
     "rev:posthog:story:experiments.b[2].t[0]": {
       "h": "46f3f42f759a",
@@ -290,8 +290,8 @@
       "en": "One company got **the whole team using Amplitude**, from engineers to designers. Another user liked the generous free plan."
     },
     "rev:posthog:rep:fb[0].miss": {
-      "h": "fd3ba4e0c4f5",
-      "en": "One person found the **jump in price** steep. Another spent days trying to make a useful chart."
+      "h": "a007ae32033f",
+      "en": "One person found the **jump in price** steep. Another found partial name searches returning no results even when matches exist."
     },
     "rev:posthog:rep:fb[0].q[0].text": {
       "h": "604cdff3bf02",
@@ -310,12 +310,12 @@
       "en": "Hacker News, 2023"
     },
     "rev:posthog:rep:fb[0].q[2].text": {
-      "h": "1df8de8e4d12",
-      "en": "Literally spent days on Amplitude trying to get out a useful chart instead of working on my product"
+      "h": "e432079b8562",
+      "en": "Partial or prefix searches (e.g., first name or email prefix) return no results, even when matching users exist."
     },
     "rev:posthog:rep:fb[0].q[2].source": {
-      "h": "e8a31ec03d5c",
-      "en": "Hacker News, 2021"
+      "h": "bf8530c280ec",
+      "en": "Amplitude community, 2026, on finding a person"
     },
     "rev:posthog:rep:fb[1].love": {
       "h": "7d66d288fc23",

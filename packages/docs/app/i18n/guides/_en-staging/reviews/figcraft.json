@@ -6,8 +6,8 @@
       "en": "FigCraft review 2027: Can it replace Figma?"
     },
     "rev:figcraft:edition": {
-      "h": "7e475123c125",
-      "en": "Tested December 2026 · FigCraft web edition 0.20.0 · Alpha"
+      "h": "28a5b0b0c715",
+      "en": "Reviewed December 2026 · Alpha"
     },
     "rev:figcraft:intro": {
       "h": "0057b32632cc",
@@ -74,8 +74,8 @@
       "en": "**Start without an account.** Your designs are ordinary files on your own computer."
     },
     "rev:figcraft:v.bad[0]": {
-      "h": "b410c554a081",
-      "en": "**A Figma copy can lose part of the design.** Icons can disappear, and FigCraft says its Figma export leaves out comments, measurements, developer notes and pattern fills."
+      "h": "0573ea0b5c60",
+      "en": "**A Figma copy can lose part of the design.** Icons can disappear, and FigCraft’s Figma export leaves out comments, measurements, developer notes and pattern fills."
     },
     "rev:figcraft:v.bad[1]": {
       "h": "33953078468c",
@@ -214,16 +214,16 @@
       "en": "5 of 19 matched apart from our edit"
     },
     "rev:figcraft:compat.table.row[1].c[1]": {
-      "h": "607f0783f5f9",
-      "en": "Our heading stayed editable and read exactly as we wrote it in all 19 copies. FigCraft says it **leaves out comments, developer notes, measurements and pattern fills**."
+      "h": "6b87fd510704",
+      "en": "Our heading stayed editable and read exactly as we wrote it in all 19 copies. The export **leaves out comments, developer notes, measurements and pattern fills**."
     },
     "rev:figcraft:compat.table.row[2].c[0]": {
-      "h": "0dd41d0c03e7",
-      "en": "Listed in FigCraft’s guide"
+      "h": "b8fc38ebd99f",
+      "en": "Simpler than in Figma"
     },
     "rev:figcraft:compat.table.row[2].c[1]": {
-      "h": "67cbe52b03d0",
-      "en": "The guide says scrolling and overlays are left out of the exported version. We haven’t tried it."
+      "h": "19e53ba9b967",
+      "en": "Exported prototypes leave out scrolling and overlays. We haven’t tried it."
     },
     "rev:figcraft:story:back-in-figma.heading": {
       "h": "3332dad4e1bb",
@@ -342,8 +342,8 @@
       "en": "**FigCraft is good enough for checking the order of your screens.** Link a button to the screen it should open, then play the flow to find a missing step before development starts."
     },
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
-      "h": "50e1248576f2",
-      "en": "It’s a weaker choice for a prototype you send to someone else. FigCraft says the exported version leaves out scrolling and overlays, so stay with Figma if a client needs to try those."
+      "h": "20138b5ee994",
+      "en": "It’s a weaker choice for a prototype you send to someone else. Stay with Figma if a client needs to try scrolling or overlays, because FigCraft leaves both out of the export."
     },
     "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
       "h": "95a2a1fef4e8",
@@ -394,8 +394,8 @@
       "en": "What can I export from FigCraft?"
     },
     "rev:figcraft:qa[3][1]": {
-      "h": "c4cf433c7e55",
-      "en": "**FigCraft lists PNG, JPG, WebP, SVG and PDF.** PDFs keep selectable text, and SVGs can turn text into shapes if the recipient lacks the font."
+      "h": "b29a08cdb459",
+      "en": "**You can export PNG, JPG, WebP, SVG and PDF.** PDFs keep selectable text, and SVGs can turn text into shapes if the recipient lacks the font."
     },
     "rev:figcraft:qa[3][2]": {
       "h": "c9c49a7d521a",
@@ -426,8 +426,8 @@
       "en": "What FigCraft keeps in a Figma file"
     },
     "rev:figcraft:note:prototypes": {
-      "h": "38f9febf6ed7",
-      "en": "FigCraft’s guide describes linking screens and playing a prototype. The exported version leaves out scrolling and overlays."
+      "h": "0995645c0960",
+      "en": "Link screens in FigCraft to play through a prototype. The exported version leaves out scrolling and overlays."
     },
     "rev:figcraft:note:plugins": {
       "h": "4eb321b6a878",
@@ -438,12 +438,12 @@
       "en": "FigCraft supports libraries through a team server. The version Get installs blocks that connection, and we couldn’t attach a local library file."
     },
     "rev:figcraft:note:live-editing": {
-      "h": "fd0c1661bce8",
-      "en": "FigCraft says its web app can’t host a live session. The version Get installs also blocks connections to outside team servers."
+      "h": "3c927b554c26",
+      "en": "You can’t host a live session here or connect to an outside team server."
     },
     "rev:figcraft:note:version-history": {
-      "h": "7245e190c35c",
-      "en": "FigCraft says it keeps named versions inside its own files."
+      "h": "1375fa44742a",
+      "en": "You can name earlier versions and keep them in the same FigCraft file."
     },
     "rev:figcraft:note:handoff": {
       "h": "8c44853fdf7d",
@@ -466,8 +466,8 @@
       "en": "FigCraft can import a local Figma file. Keep the original so you can check the design alongside it."
     },
     "rev:figcraft:note:save-figma": {
-      "h": "0dad648fc72a",
-      "en": "FigCraft’s documentation says its Figma export leaves out comments, developer notes, measurements and pattern fills."
+      "h": "4961cf27bbcc",
+      "en": "FigCraft’s Figma export leaves out comments, developer notes, measurements and pattern fills."
     },
     "rev:figcraft:note:components": {
       "h": "65ec11eab954",
@@ -478,8 +478,8 @@
       "en": "Both can resize and space a design as its contents change."
     },
     "rev:figcraft:note:comments": {
-      "h": "8fc36f155c3d",
-      "en": "FigCraft’s documentation says you can pin a comment to a spot on the design, as in Figma."
+      "h": "79c3ca06bbde",
+      "en": "You can pin a comment to a spot on the design, as in Figma."
     },
     "rev:figcraft:note:shape-tools": {
       "h": "45187050f701",

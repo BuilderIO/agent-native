@@ -14,8 +14,8 @@
       "en": "A free, tidy word processor for everyday Word files"
     },
     "rev:onlyoffice:reason": {
-      "h": "9cacb8682016",
-      "en": "ONLYOFFICE works in Word’s own format, and 18 of the 22 published Word files we converted with its command-line tool kept their page count. ONLYOFFICE says you can edit together through its cloud, another service or your own server."
+      "h": "544c9ddc0dd3",
+      "en": "ONLYOFFICE opens and saves Word files offline. To edit the same draft together, connect it to a shared service or your own server."
     },
     "rev:onlyoffice:headline": {
       "h": "dbd4bf9438e4",
@@ -26,8 +26,8 @@
       "en": "**Word users will recognize Home, Insert and Layout.** Each document opens in its own tab, and tracked changes are under Collaboration."
     },
     "rev:onlyoffice:result": {
-      "h": "2ca0a6ce67af",
-      "en": "You get a free app that opens a Word file and saves it as a Word file, without an account. The same download also has spreadsheets and slides."
+      "h": "69e00083affa",
+      "en": "The same download opens spreadsheets and presentations. You can switch between documents without filling your desktop with windows."
     },
     "rev:onlyoffice:snag": {
       "h": "a8140ef29417",
@@ -58,24 +58,24 @@
       "en": "ONLYOFFICE is a free office suite that opens Word files offline. When two reviewers mark up a draft, **each comment needs to stay with the right passage**."
     },
     "rev:onlyoffice:v.good[0]": {
-      "h": "f2e042499aa8",
-      "en": "**Most documents kept their page count** when we compared PDFs from ONLYOFFICE’s command-line tool with the publishers’ Word PDFs. Lines can still move between pages."
+      "h": "5178c65ea000",
+      "en": "**You can work offline without an account.** Save your draft as a Word file and send it back without converting it."
     },
     "rev:onlyoffice:v.good[1]": {
-      "h": "37b84a6749d4",
-      "en": "**It’s calm to work in.** Each style shows as a sample of itself, and comments and headings open from a narrow strip on the left."
+      "h": "23918b467c4e",
+      "en": "**See a style before applying it.** The toolbar shows a sample of each style, and the left sidebar keeps headings and comments within reach."
     },
     "rev:onlyoffice:v.good[2]": {
-      "h": "8ec03a0d09bf",
-      "en": "**You can write together without Microsoft or Google.** Co-authoring is documented through ONLYOFFICE’s cloud, Nextcloud or your own server."
+      "h": "0629f94c55b4",
+      "en": "**Review edits one at a time.** Each reviewer gets a color, with Accept and Reject above the page."
     },
     "rev:onlyoffice:v.bad[0]": {
-      "h": "b9e322371435",
-      "en": "**Working together needs a shared online document.** Shared editing requires ONLYOFFICE’s cloud (free up to 2 GB), Nextcloud or your own server, which we didn’t test. Word requires OneDrive or SharePoint."
+      "h": "10a53c1241b4",
+      "en": "**Live editing needs a shared service.** ONLYOFFICE offers its own cloud with 2 GB free, or you can connect Nextcloud or your own server. We haven’t tried coauthoring."
     },
     "rev:onlyoffice:v.bad[1]": {
-      "h": "6c03780fbbe1",
-      "en": "**Some office jobs are missing on your computer.** Mail merge is documented only for online documents, and macros use JavaScript rather than Word’s VBA, so existing Word macros need rewriting."
+      "h": "866668be691b",
+      "en": "**Keep Word for local mail merge and VBA macros.** ONLYOFFICE lists mail merge for online documents only, and its macros use JavaScript."
     },
     "rev:onlyoffice:v.bad[2]": {
       "h": "b3e3bd9119c0",
@@ -150,8 +150,8 @@
       "en": "Can I send my edits back to Word?"
     },
     "rev:onlyoffice:compat.body": {
-      "h": "c534458611ae",
-      "en": "**Body text, tables and footnotes stayed intact** in published Word files saved from ONLYOFFICE’s desktop app, and one user reports editing a résumé in both apps without formatting changes."
+      "h": "20e3525832ca",
+      "en": "**Look for missing comments and run-together words in captions.** In a separate set of files, some hidden comments lost their links to the page, so Word may not show them.\n\nTracked changes sometimes split into smaller pieces. Body text, tables and footnotes stayed intact in the published files we saved, and one user saw no formatting changes when editing a résumé in both apps."
     },
     "rev:onlyoffice:compat.evidence": {
       "h": "4c1395947948",
@@ -162,8 +162,8 @@
       "en": "What you bring"
     },
     "rev:onlyoffice:compat.table.takeaway": {
-      "h": "9807146d3832",
-      "en": "Ask someone using Word to check your first edited copy, and keep the original if comments or tracked changes matter."
+      "h": "a02262b83aa1",
+      "en": "Keep the original until you’ve checked comments, captions and tracked changes in Word."
     },
     "rev:onlyoffice:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -178,8 +178,8 @@
       "en": "9 of 12 looked right"
     },
     "rev:onlyoffice:compat.table.row[0].c[1]": {
-      "h": "5a1636497373",
-      "en": "Nine of 12 documents looked right back in Word after editing in ONLYOFFICE’s desktop app. In one that didn’t, words were newly hyphenated throughout. We didn’t check the layout in ONLYOFFICE itself. In other files we saved, words ran together in some captions, tracked changes were split into smaller pieces and some hidden comments lost their links, so Word may not show them."
+      "h": "3e5d454f4aab",
+      "en": "One returned document picked up hyphens throughout. We checked the layout in Word only."
     },
     "rev:onlyoffice:compat.table.row[1].c[0]": {
       "h": "e18c3180e3d7",
@@ -202,8 +202,8 @@
       "en": "Will my PDF match Word’s page breaks?"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "85587b8fc988",
-      "en": "**Check the page numbers you give readers.** Most PDFs kept the original page count, but even a difference of one page could put half the words on a different page.\n\nWordCraft matched page counts just as often and kept more text close to its original position. Those results came from command-line tools, so they don’t tell you how the web editor handles your file.\n\nA separate comparison ranked ONLYOFFICE’s server edition first among these editors. Try a chapter with illustrations before committing to a long project."
+      "h": "fd12728039b7",
+      "en": "**Check page references even if the total page count matches.** In three documents that grew or shrank by just one page, at least half the words moved to another page.\n\nWordCraft matched page counts just as often and kept more text close to its original position. Both sets of PDFs came from command-line tools, so the comparison doesn’t tell you how a web editor handles your file.\n\nONLYOFFICE’s server edition placed first among these editors in a separate comparison. Try a chapter with illustrations before committing to a long project."
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -242,8 +242,8 @@
       "en": "How easy is it to review a draft?"
     },
     "rev:onlyoffice:story:reviewing.body": {
-      "h": "2a386a79dd68",
-      "en": "**It’s easy to work through a draft one comment at a time.** A list on the left pairs each note with its passage, much like Word’s comments list.\n\nEach reviewer gets a color, with Accept and Reject above the page.\n\nYou can also compare or combine two drafts.\n\n**Keep a copy before you combine edits.** In some files we saved, tracked changes split into smaller pieces and hidden comments lost their links to the page.\n\nOne person said their team left a couple of years ago after problems with changes and versions cost them several days of work."
+      "h": "97aaf43d89d7",
+      "en": "**Save a copy before combining edits.** You can compare or combine drafts, but tracked changes sometimes split into pieces and hidden comments lost their links to the page.\n\nFor everyday reviews, a list on the left pairs each comment with its passage, much like Word’s. Each reviewer gets a color, with Accept and Reject above the page.\n\nOne person said their team switched away after problems with changes and versions cost them several days of work."
     },
     "rev:onlyoffice:story:reviewing.img[0].alt": {
       "h": "d1918b57769c",
@@ -298,8 +298,8 @@
       "en": "Can it handle a thesis or long report?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "492ecd8b31e4",
-      "en": "**We’d use it for long reports.** A book-wide replacement and a refreshed contents list both came out right, though some text moved within pages in a budget PDF.\n\n**Try a chapter with citations first.** ONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley.\n\nOne person had trouble styling individual words. LibreOffice Writer includes a bibliography, and another person used it for a dissertation."
+      "h": "d5ed1f0af751",
+      "en": "**Try a chapter with citations and your usual styles.** A book-wide replacement and a refreshed contents list came out right, though some text moved within pages in a budget PDF.\n\nONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words.\n\nIf you prefer a built-in bibliography, LibreOffice Writer includes one. One person wrote a dissertation in it."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",
@@ -382,8 +382,8 @@
       "en": "Can AI help me write in ONLYOFFICE?"
     },
     "rev:onlyoffice:qa[4][1]": {
-      "h": "7bf7ed11c326",
-      "en": "**Yes, with your own AI service or local model.** Summarizing, translating and rewriting are documented once connected, though online providers may bill you. We didn’t test this."
+      "h": "2702de7f7cbc",
+      "en": "**Yes, if you connect an AI service or local model.** ONLYOFFICE lists summaries, translation and rewriting. We haven’t tried these tools, and online providers may charge for them."
     },
     "rev:onlyoffice:qa[4][2]": {
       "h": "97874136ff9c",

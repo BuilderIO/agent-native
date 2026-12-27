@@ -26,12 +26,12 @@
       "en": "**Expect to learn a new way of working, unless you already build web pages.** There’s a preview and a timeline, but the web page behind them is the real project.\n\nIf you don’t know HTML, an AI agent can make the changes.\n\n**HyperFrames fits videos you make again and again.** Compositing work stays in After Effects."
     },
     "rev:hyperframes:result": {
-      "h": "6fba847ebca0",
-      "en": "**Plan to export from the command line.** That made MP4s in our tests.\n\nIn the editor you install with Get, export failed on a Mac because it couldn’t find or download Chrome."
+      "h": "472537a9e94d",
+      "en": "**Plan to export from the command line.** That gave us working MP4s.\n\nIn the editor you install with Get, export failed on a Mac because it couldn’t find or download Chrome."
     },
     "rev:hyperframes:snag": {
-      "h": "a07f09ea3ec8",
-      "en": "You’ll also need FFmpeg and a browser for command-line exports. If you’ve never used a terminal, ask an AI agent to set them up."
+      "h": "aa9849435053",
+      "en": "**You’ll also need FFmpeg and a browser** for command-line exports. If you’ve never used a terminal, ask an AI agent to set them up."
     },
     "rev:hyperframes:comparison": {
       "h": "5697d03daef4",
@@ -54,20 +54,20 @@
       "en": "HyperFrames turns a web page into finished video, so the same animated template can be re-rendered with new words or numbers. Keep After Effects for compositing and .aep projects."
     },
     "rev:hyperframes:v.intro": {
-      "h": "d21e6627f65a",
-      "en": "HyperFrames builds videos from web pages instead of layers and keyframes. Next week’s chart could be a quick change of numbers, but **how much hands-on editing would you give up to get there?**"
+      "h": "dea4e6cc3751",
+      "en": "With HyperFrames, next week’s chart video can be this week’s with new numbers typed in. It builds each video from a web page instead of layers, so **how much hands-on editing would you give up to get there?**"
     },
     "rev:hyperframes:v.good[0]": {
-      "h": "6bb52864095d",
-      "en": "**Reuse a chart each week.** HyperFrames’ guide describes how to pass new values into a template. You can change the figures and keep the animation."
+      "h": "feac5e2f1229",
+      "en": "**Reuse a chart each week.** You pass new values into a template, so the figures change and the animation stays."
     },
     "rev:hyperframes:v.good[1]": {
       "h": "009e3c4b2cfa",
       "en": "**An agent can get you a long way in one go.** One person let theirs look around their app and asked for a demo video. It still needed a lot of polishing, but the first try did enough to make the video feel possible."
     },
     "rev:hyperframes:v.good[2]": {
-      "h": "86c9ad45a69f",
-      "en": "**You can stay on your own computer.** HeyGen says its open-source command line tool and the browser editor it opens are free to use without signing in. You’ll need an account for HyperFrames Studio, on HeyGen’s website or in the app, and for HeyGen’s voices and avatars."
+      "h": "8c2e1c21829d",
+      "en": "**You can stay on your own computer.** The open-source command line tool and the browser editor it opens are free to use without signing in. You’ll need an account for HyperFrames Studio, on HeyGen’s website or in the app, and for HeyGen’s voices and avatars."
     },
     "rev:hyperframes:v.bad[0]": {
       "h": "4eb10cb7c946",
@@ -182,12 +182,12 @@
       "en": "Can you make the same video again with new numbers?"
     },
     "rev:hyperframes:story:new-numbers.b[0].t[0]": {
-      "h": "710feb2ea861",
-      "en": "Yes, if you build the chart as a template that takes its numbers from data. Put in next year’s figures and the numbers, bars and year change."
+      "h": "90fb0088cb81",
+      "en": "**Yes, if you build the chart as a template that takes its numbers from data.** Put in next year’s figures and the numbers, bars and year change."
     },
     "rev:hyperframes:story:new-numbers.b[1].t[0]": {
-      "h": "cc878372cc5a",
-      "en": "**The layout stays put**, so you don’t have to build the chart again. An ordinary video won’t update this way."
+      "h": "609137a6ef41",
+      "en": "The layout stays put, so you don’t have to build the chart again. An ordinary video won’t update this way."
     },
     "rev:hyperframes:story:new-numbers.b[2].img[0].alt": {
       "h": "d2245d07ee33",
@@ -198,8 +198,8 @@
       "en": "The same bar chart with 2026 numbers, going from 520 in January to 870 in June"
     },
     "rev:hyperframes:story:new-numbers.b[3].t[0]": {
-      "h": "d9ea51097aea",
-      "en": "That suits a weekly sales report, or an intro you make for each person on a list. If you only need the video once, building a template is extra work."
+      "h": "3f9dba1c7913",
+      "en": "**That suits a weekly sales report**, or an intro you make for each person on a list. If you only need the video once, building a template is extra work."
     },
     "rev:hyperframes:story:new-numbers.credit[0]": {
       "h": "c707ee4ecc24",
@@ -218,12 +218,12 @@
       "en": "Can you change a title without touching the code?"
     },
     "rev:hyperframes:story:without-code.b[0].t[0]": {
-      "h": "21bce795a85c",
-      "en": "Yes, for simple changes to words and type."
+      "h": "9775d66d2c76",
+      "en": "**Yes, for simple changes to words and type.** Click the title in the preview, and its settings open on the right."
     },
     "rev:hyperframes:story:without-code.b[1].t[0]": {
-      "h": "02e68a98dc46",
-      "en": "**Click the title in the preview, and its settings open on the right.** You’ll find the words there, along with the font, size, weight and spacing."
+      "h": "2d0c1805ecfa",
+      "en": "You’ll find the words there, along with the font, size, weight and spacing."
     },
     "rev:hyperframes:story:without-code.b[2].img[0].alt": {
       "h": "303164d7c7c8",
@@ -286,8 +286,8 @@
       "en": "Can HyperFrames export a transparent title?"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "2221c702a982",
-      "en": "**HyperFrames’ rendering guide lists MOV and WebM for transparent video.** Leave the background empty, and choose MOV if it’s going into Premiere Pro, Final Cut Pro or DaVinci Resolve.\n\nAn MP4 fills the background in."
+      "h": "06644c8444ec",
+      "en": "**Yes, as MOV or WebM.** Leave the background empty, and choose MOV if it’s going into Premiere Pro, Final Cut Pro or DaVinci Resolve.\n\nAn MP4 fills the background in. We’ve only exported MP4s ourselves."
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -298,8 +298,8 @@
       "en": "What do I need before the first export?"
     },
     "rev:hyperframes:qa[4][1]": {
-      "h": "b1111bcf9c60",
-      "en": "**HyperFrames lists FFmpeg and a browser as requirements.** Try a short clip before you commit to a longer project."
+      "h": "4f60c7e4a9f9",
+      "en": "**FFmpeg and a browser.** Try a short clip before you commit to a longer project."
     },
     "rev:hyperframes:qa[4][2]": {
       "h": "1424141e62d1",
@@ -326,8 +326,8 @@
       "en": "HyperFrames can follow a hand and find a face. We found no general motion tracker."
     },
     "rev:hyperframes:note:titles": {
-      "h": "48a24dd37731",
-      "en": "HyperFrames animates text on a web page with a script."
+      "h": "68e6ad48137b",
+      "en": "HyperFrames animates text on a web page with code."
     },
     "rev:hyperframes:note:easing": {
       "h": "4679335249ef",

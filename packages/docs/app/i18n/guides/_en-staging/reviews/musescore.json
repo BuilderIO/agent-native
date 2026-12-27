@@ -22,16 +22,16 @@
       "en": "What is MuseScore Studio like if you know Sibelius?"
     },
     "rev:musescore:body": {
-      "h": "4018f21b7064",
-      "en": "**The keyboard shortcuts take some relearning.**\n\n**Press 4 for a quarter note, as you do in Sibelius, and MuseScore Studio gives you an eighth.** The quarter note is on 5.\n\nYou can reassign the keys if that drives you mad."
+      "h": "82fa1cc4e2fa",
+      "en": "**The keyboard shortcuts take some relearning.** Press 4 for a quarter note, as you do in Sibelius, and MuseScore Studio gives you an eighth.\n\nThe quarter note is on 5. You can reassign the keys if that drives you mad."
     },
     "rev:musescore:result": {
-      "h": "4fc9b384a438",
-      "en": "Each player gets a part in a tab of its own, linked to the full score. Check it there before you print.\n\nA good page turn in the full score tells you little about the turns in the cello part."
+      "h": "09a729d7ce49",
+      "en": "**Each player gets a part in a tab of its own**, linked to the full score. Check it there before you print.\n\nA good page turn in the full score tells you little about the turns in the cello part."
     },
     "rev:musescore:snag": {
-      "h": "32a02bb22a7d",
-      "en": "Zoom in on expression marks before you print an imported score. Words and dynamics can land on top of each other, and that’s easy to miss when the whole page is in view."
+      "h": "289f3905353f",
+      "en": "**Zoom in on expression marks before you print an imported score.** Words and dynamics can land on top of each other, and that’s easy to miss when the whole page is in view."
     },
     "rev:musescore:comparison": {
       "h": "5697d03daef4",
@@ -50,8 +50,8 @@
       "en": "MuseScore Studio writes full scores with linked parts you can print and export for free, at orchestra size. See how to move a Sibelius score and what to check before printing."
     },
     "rev:musescore:v.intro": {
-      "h": "0aa5b2cf345e",
-      "en": "MuseScore Studio is a free app for writing sheet music, from a single song to a full orchestral score. Before you leave Sibelius, find out **what would happen to your old scores and to the page turns your players rely on**."
+      "h": "8199425e703f",
+      "en": "With MuseScore Studio you can type in a tune, hear it back and print a part for every player, for free. Before you leave Sibelius for it, find out **what would happen to your old scores and to the page turns your players rely on**."
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -150,8 +150,8 @@
       "en": "No direct open"
     },
     "rev:musescore:compat.table.row[0].c[1]": {
-      "h": "7438e7e23dbe",
-      "en": "Export MusicXML from Sibelius Artist or Ultimate first. Avid says the free edition, Sibelius First, can’t export it."
+      "h": "5af2f014dc82",
+      "en": "Export MusicXML from Sibelius Artist or Ultimate first. The free edition, Sibelius First, can’t export it."
     },
     "rev:musescore:compat.table.row[1].c[0]": {
       "h": "5868a93f841a",
@@ -190,8 +190,8 @@
       "en": "Can MuseScore Studio fix bad page turns?"
     },
     "rev:musescore:story:page-turns.body": {
-      "h": "8ae28f73ce70",
-      "en": "**A mod can find them, but you move the breaks.** Run Check page turns on each player’s own part, not just the full score.\n\nJump to a flagged turn and move the break to a longer rest. Avid says Sibelius Ultimate can look for rests and place the breaks for you."
+      "h": "4ba7d59d4c8d",
+      "en": "**A mod can find them, but you move the breaks.** Run Check page turns on each player’s own part, not just the full score.\n\nJump to a flagged turn and move the break to a longer rest. Sibelius Ultimate can look for rests and place the breaks for you."
     },
     "rev:musescore:story:page-turns.img[0].alt": {
       "h": "467a86addeb2",

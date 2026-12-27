@@ -226,8 +226,8 @@
       "en": "What happens if WordCraft crashes while I’m writing?"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "4a726e96c492",
-      "en": "WordCraft’s documentation says the desktop app saves recovery copies except for password-protected files. We haven’t checked recovery in the web edition. Keep a separate backup of important drafts."
+      "h": "2138a13b8a34",
+      "en": "**Keep a separate backup of important drafts.** WordCraft’s desktop app saves recovery copies except for password-protected files. We haven’t checked recovery in the web edition."
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",

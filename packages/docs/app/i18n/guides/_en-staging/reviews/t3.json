@@ -62,8 +62,8 @@
       "en": "**T3 Code is a good fit if you juggle several coding jobs and want to know which one needs an answer.** A busy conversation drops out of the way and comes back when the agent finishes or has a question. If you’re moving from Conductor, check where each agent will edit files.\n\nT3 Code starts in your existing project unless you choose a separate copy."
     },
     "rev:t3:v.good[0]": {
-      "h": "669900c62486",
-      "en": "**You can change agents in the middle of a job.** T3 Code’s docs say you can start with Claude Code and hand the conversation to Codex. Long chats get shortened and attachments stay behind, so send any files the next agent needs."
+      "h": "724062b9a155",
+      "en": "**You can change agents in the middle of a job.** T3 Code says you can start with Claude Code and hand the conversation to Codex. Long chats get shortened and attachments stay behind, so send any files the next agent needs."
     },
     "rev:t3:v.good[1]": {
       "h": "834059bf8d71",
@@ -126,8 +126,8 @@
       "en": "What you bring"
     },
     "rev:t3:compat.table.takeaway": {
-      "h": "6d91af516fa9",
-      "en": "Save your changes on a branch, then open the same project in T3 Code."
+      "h": "d564853d1c9f",
+      "en": "**Save your changes on a branch, then open the same project in T3 Code.**"
     },
     "rev:t3:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -150,8 +150,8 @@
       "en": "Imports, attachments skipped"
     },
     "rev:t3:compat.table.row[1].c[1]": {
-      "h": "9132a14e74fa",
-      "en": "T3 Code’s guide says it can import them from your computer."
+      "h": "53ff9d8df9f6",
+      "en": "**T3 Code says it can import them from your computer.**"
     },
     "rev:t3:compat.table.row[2].c[0]": {
       "h": "d16948e73a68",
@@ -166,8 +166,8 @@
       "en": "Can T3 Code give every task its own copy of the project?"
     },
     "rev:t3:story:copies.b[0].t[0]": {
-      "h": "f492cad74386",
-      "en": "Yes, but you have to ask for it. Conductor gives each task its own copy automatically."
+      "h": "22988d4b343c",
+      "en": "**Yes, but you have to ask for it.** Conductor gives each task its own copy automatically."
     },
     "rev:t3:story:copies.b[1].t[0]": {
       "h": "a14b874a6dee",
@@ -238,8 +238,8 @@
       "en": "Can you carry on from your phone in T3 Code?"
     },
     "rev:t3:story:phone.b[0].t[0]": {
-      "h": "28eabcf4b28e",
-      "en": "Yes, as long as your computer stays on. **Your phone is a remote control.** You can start a task, read the changes and approve an agent’s next step while you’re out, but the work happens on your computer."
+      "h": "d77ca33808fb",
+      "en": "**Your phone is a remote control, as long as your computer stays on.** You can start a task, read the changes and approve an agent’s next step while you’re out, but the work happens on your computer."
     },
     "rev:t3:story:phone.b[1].t[0]": {
       "h": "a50cbb23cf82",
@@ -254,8 +254,8 @@
       "en": "T3 Connect links your phone to your computer when you sign in with the same account on both. You can reach up to three computers for free, and your phone doesn’t count toward that limit."
     },
     "rev:t3:story:phone.b[4].t[0]": {
-      "h": "1d6787a68b54",
-      "en": "Leave the computer awake. T3 Code’s guide says closing the last desktop window also ends the connection unless you’ve set up the background service."
+      "h": "42fdee5514fb",
+      "en": "**Closing the last desktop window ends the connection** unless you’ve set up the background service. Leave the computer awake."
     },
     "rev:t3:story:phone.credit[0]": {
       "h": "949b2bad4e06",
@@ -290,8 +290,8 @@
       "en": "Can T3 Code take a job all the way to a merge?"
     },
     "rev:t3:story:finish.b[0].t[0]": {
-      "h": "955b13288932",
-      "en": "Yes. You can comment on changed lines, send the comments back to the agent, then open and merge the pull request without leaving T3 Code."
+      "h": "e815aca22616",
+      "en": "**Yes. You can comment on changed lines, send the comments back to the agent, then open and merge the pull request without leaving T3 Code.**"
     },
     "rev:t3:story:finish.b[1].t[0]": {
       "h": "f917098b8b31",
@@ -306,8 +306,8 @@
       "en": "Conductor with workspaces on the left, a chat in the middle, and changed files under a green Merge button on the right"
     },
     "rev:t3:story:finish.b[4].t[0]": {
-      "h": "7d870f13adfe",
-      "en": "If your team doesn’t use GitHub, T3 Code’s docs also list GitLab, Bitbucket and Azure DevOps. Conductor supports other Git hosts on your Mac, but Conductor Cloud requires GitHub."
+      "h": "7618080cc480",
+      "en": "If your team doesn’t use GitHub, T3 Code also lists GitLab, Bitbucket and Azure DevOps. Conductor supports other Git hosts on your Mac, but Conductor Cloud requires GitHub."
     },
     "rev:t3:story:finish.credit[0]": {
       "h": "949b2bad4e06",

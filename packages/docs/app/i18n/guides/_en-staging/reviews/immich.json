@@ -6,8 +6,8 @@
       "en": "Immich review: Can it replace Google Photos in 2027?"
     },
     "rev:immich:edition": {
-      "h": "64afc787af5a",
-      "en": "December 2026 · Immich 4.0.1 · Full version, from its guides"
+      "h": "7f0732c3d57c",
+      "en": "Reviewed December 2026 · Self-hosted Immich"
     },
     "rev:immich:intro": {
       "h": "cff2bc48af16",
@@ -42,8 +42,8 @@
       "en": "Features"
     },
     "rev:immich:tradeoff": {
-      "h": "188adc0bf485",
-      "en": "Immich’s guides cover phone backup, search by description, face groups and shared albums. **Google Photos also lets you remove objects and, on supported phones, ask questions about pictures.**"
+      "h": "0cfab4d24c78",
+      "en": "**Google Photos gives you more editing tools**, including object removal, and lets you ask questions about pictures on supported phones. With your own Immich server, you get phone backups, search by description, face groups and shared albums."
     },
     "rev:immich:takeaway": {
       "h": "a91f5dbcf15d",
@@ -62,8 +62,8 @@
       "en": "Immich lets you keep your family’s photos on your own drives. When the whole family uses it, you’re also taking on **the job of keeping everyone’s backups running**."
     },
     "rev:immich:v.good[0]": {
-      "h": "0047c644a081",
-      "en": "**You can find a photo without remembering the date.** Immich’s guides describe how to name a face or search for a scene on your own server."
+      "h": "75473c53afd9",
+      "en": "**You can find a photo without remembering the date.** On your own server, name a face or search for a scene."
     },
     "rev:immich:v.good[1]": {
       "h": "d69bec1c420c",
@@ -98,10 +98,14 @@
       "en": "A lighthouse on a wooded headland open in Immich’s photo viewer"
     },
     "rev:immich:method[0][0]": {
+      "h": "3331a04c6315",
+      "en": "We used the guides for the full version of Immich 4.0.1. We haven’t tried moving a Google Photos library with immich-go, the separate command-line tool Immich recommends."
+    },
+    "rev:immich:method[1][0]": {
       "h": "2563d97d3ad6",
       "en": "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos."
     },
-    "rev:immich:method[1][0]": {
+    "rev:immich:method[2][0]": {
       "h": "63cff3f95dfd",
       "en": "Google Photos is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way."
     },
@@ -142,8 +146,8 @@
       "en": "Migration not tested"
     },
     "rev:immich:compat.table.row[0].c[1]": {
-      "h": "143981289a65",
-      "en": "Keep the extra files beside your photos. Google Takeout can put comments there. Immich recommends immich-go, a separate command-line tool that reads the export."
+      "h": "913198bb56a6",
+      "en": "Keep the extra files beside your photos because Google Takeout can put comments there. The separate importer immich-go reads those files."
     },
     "rev:immich:compat.table.row[1].c[0]": {
       "h": "51e3a01219f2",
@@ -158,12 +162,12 @@
       "en": "Can you search by person or scene?"
     },
     "rev:immich:story:find-a-photo.b[0].t[0]": {
-      "h": "7b7703c31334",
-      "en": "**The full version can find people and scenes.** Immich’s guides say you can name a face or search for a scene like “sunrise on the beach”."
+      "h": "20470c195475",
+      "en": "**The full version can find people and scenes.** You can name a face or search for a scene like “sunrise on the beach”."
     },
     "rev:immich:story:find-a-photo.b[1].t[0]": {
-      "h": "275e7ec10d4b",
-      "en": "The Agent-Native edition has both features turned off. On supported phones, Google’s Ask Photos can also answer questions like “Where did we eat in Lisbon?”"
+      "h": "fb683bdffe85",
+      "en": "Both searches are off in the version available here. On supported phones, Google’s Ask Photos can also answer questions like “Where did we eat in Lisbon?”"
     },
     "rev:immich:story:find-a-photo.b[2].img[0].alt": {
       "h": "b3dc0d448a93",
@@ -174,8 +178,8 @@
       "en": "Does phone backup run automatically?"
     },
     "rev:immich:story:phone-backup.b[0].t[0]": {
-      "h": "bddda964785f",
-      "en": "**Yes, but check that the latest photos have arrived before clearing your phone.** Immich’s guide says the app backs up selected albums when you open it and periodically in the background, over Wi-Fi by default."
+      "h": "0cd42807f024",
+      "en": "**Yes, but check that the latest photos have arrived before clearing your phone.** The app backs up selected albums when you open it and periodically in the background, over Wi-Fi by default."
     },
     "rev:immich:story:phone-backup.b[1].t[0]": {
       "h": "906928c7e390",
@@ -190,8 +194,8 @@
       "en": "How easy is album sharing?"
     },
     "rev:immich:story:share-an-album.b[0].t[0]": {
-      "h": "f2ca30f6bdae",
-      "en": "**Easy with people on your server, harder with everyone else.** Immich’s sharing guide says people with an account can add their own photos to an album. "
+      "h": "c3068162edb5",
+      "en": "**Easy with people on your server, harder with everyone else.** People with an account can add their own photos to an album. "
     },
     "rev:immich:story:share-an-album.b[1].t[0]": {
       "h": "b94572d9d66c",
@@ -210,8 +214,8 @@
       "en": "Is Immich really free?"
     },
     "rev:immich:qa[0][1]": {
-      "h": "6cf8899d851a",
-      "en": "Immich’s makers say the software is free and contributions are optional. You supply the computer, drives and electricity."
+      "h": "4ff3b0904a41",
+      "en": "**The software is free**, and contributions are optional. You supply the computer, drives and electricity."
     },
     "rev:immich:qa[0][2]": {
       "h": "d21407f28600",
@@ -222,8 +226,8 @@
       "en": "What kind of computer does Immich need?"
     },
     "rev:immich:qa[1][1]": {
-      "h": "5a28c53268f9",
-      "en": "Immich recommends Linux with 8 GB of memory and asks for at least 6 GB, though 4 GB can work without features such as face recognition. Docker on Mac or Windows is possible, but the makers discourage it and offer limited help."
+      "h": "23d31e428ce2",
+      "en": "Immich recommends **Linux with 8 GB of memory** and asks for at least 6 GB, though 4 GB can work without features such as face recognition. Docker on Mac or Windows is possible, but the makers discourage it and offer limited help."
     },
     "rev:immich:qa[1][2]": {
       "h": "ec0739761dd6",
@@ -258,8 +262,8 @@
       "en": "Can I use Immich when I'm away from home?"
     },
     "rev:immich:qa[4][1]": {
-      "h": "ade1c1ee0eae",
-      "en": "Immich describes setting up remote access through a private network such as Tailscale. **Friends also need a way to reach your server** to open a shared album."
+      "h": "35dcf5714d67",
+      "en": "You can set up remote access through a private network such as Tailscale. **Friends also need a way to reach your server** to open a shared album."
     },
     "rev:immich:qa[4][2]": {
       "h": "0be77e0d3a5c",
@@ -294,12 +298,12 @@
       "en": "Hacker News, 2024"
     },
     "rev:immich:rep:fb[0].q[1].text": {
-      "h": "649b447d7238",
-      "en": "on google photos I can scroll back all the way to 2007 when my digital photo collection started"
+      "h": "1277ecd302b4",
+      "en": "I’ve been syncing my photos to both Apple Photos and Google Photos for years. Google has better search but each has its strengths."
     },
     "rev:immich:rep:fb[0].q[1].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "d0e8975662cc",
+      "en": "Mac Power Users, 2023"
     },
     "rev:immich:rep:fb[0].q[2].text": {
       "h": "1c4974099ff5",

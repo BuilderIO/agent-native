@@ -2,8 +2,8 @@
   "slug": "audition",
   "units": {
     "alt:audition:lead": {
-      "h": "33183bca645d",
-      "en": "Audition repairs a bad recording and mixes the whole show in one app. Audacity and SoundCraft are free, but **could you split the job between them without losing something along the way?**"
+      "h": "000728fb6c0a",
+      "en": "**Could you cancel Audition and still rescue a noisy recording?** Audacity and SoundCraft are free, but your old sessions, plug-ins and batch jobs would all need a new home."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",
@@ -206,8 +206,8 @@
       "en": "Each SoundCraft track takes a chain of effects, with a compressor, limiter, de-esser and reverb included. After each export it tells you how loud the show came out, and **software instruments can play along beside the narration**."
     },
     "alt:audition:app:soundcraft.bad": {
-      "h": "4156b16c42cc",
-      "en": "**Record elsewhere first.** The edition Get installs can’t use a microphone, and SoundCraft has nothing that learns the sound of steady hiss and removes it. Its mix export also turned our mono recordings into quieter stereo ones."
+      "h": "d3eb2849f26b",
+      "en": "**Record elsewhere first.** The edition you install with Get can’t use a microphone, and SoundCraft has nothing that learns the sound of steady hiss and removes it. Its mix export also turned our mono recordings into quieter stereo ones."
     },
     "alt:audition:app:soundcraft.slides[0].alt": {
       "h": "8880404a6b22",
@@ -262,8 +262,8 @@
       "en": "**An AI agent can drive the controls.** One audio engineer reported that its MCP link worked smoothly in real workflows."
     },
     "alt:audition:app:soundcraft.rev.bad[0]": {
-      "h": "7f13cb1591ad",
-      "en": "**Record elsewhere first.** The edition Get installs can’t use a microphone. The desktop version from SoundCraft’s own site can."
+      "h": "8ada905bdf19",
+      "en": "**Record elsewhere first.** The edition you install with Get can’t use a microphone. The desktop version from SoundCraft’s own site can."
     },
     "alt:audition:app:soundcraft.rev.bad[1]": {
       "h": "90826c92524f",
@@ -606,8 +606,8 @@
       "en": "Can I use my VST plug-ins?"
     },
     "cmp:audition:qa[2][1]": {
-      "h": "d784667c6628",
-      "en": "**Audacity from its own site supports VST3.** The Agent-Native version of Audacity leaves out outside plug-ins.\n\nSoundCraft documents VST3 support in its desktop app. We haven’t tried plug-ins in the edition Get installs."
+      "h": "54cc81712370",
+      "en": "**Audacity from its own site supports VST3.** The Agent-Native version of Audacity leaves out outside plug-ins.\n\nSoundCraft’s desktop app should run VST3 too. We haven’t tried plug-ins in either SoundCraft edition."
     },
     "cmp:audition:qa[2][2]": {
       "h": "08f4c670bc1d",

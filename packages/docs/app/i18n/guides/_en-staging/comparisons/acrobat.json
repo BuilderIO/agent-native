@@ -2,8 +2,8 @@
   "slug": "acrobat",
   "units": {
     "alt:acrobat:lead": {
-      "h": "fbdac9c9e8b8",
-      "en": "You need to remove a client’s name from a PDF before you send it for signature. With a free editor, **can you be sure the name is gone**?"
+      "h": "a4cd65ea8bc8",
+      "en": "Can a free alternative to Acrobat **remove a client’s name from a PDF for good**, even from hidden picture descriptions?"
     },
     "alt:acrobat:overview": {
       "h": "c7ea2925d30b",
@@ -38,8 +38,8 @@
       "en": "**You can keep your place.** In Acrobat Pro, you can browse a book’s chapters in the bookmarks panel with the current page still in view."
     },
     "alt:acrobat:orig.rev.good[1]": {
-      "h": "2103e495998f",
-      "en": "**It’s careful with scans.** Adobe’s documentation says Acrobat reads many languages and points out the words it wasn’t sure of, so you can check those first."
+      "h": "0c5acb41315e",
+      "en": "**You can go straight to the words that need checking.** Acrobat recognizes text in scans in many languages and flags words it’s unsure about."
     },
     "alt:acrobat:orig.rev.good[2]": {
       "h": "235a85d26e1f",

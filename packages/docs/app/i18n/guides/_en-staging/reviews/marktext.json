@@ -10,8 +10,8 @@
       "en": "Tested December 2026 on Linux. Not opened on a Mac"
     },
     "rev:marktext:intro": {
-      "h": "9ba4c1a8ea64",
-      "en": "MarkText is a free Markdown editor that works much like Typora, for people who want that clean-page writing without paying. It is being updated again after a four-year gap."
+      "h": "c802f1f3b73d",
+      "en": "MarkText is a free Markdown editor that works much like Typora, for people who want **that clean-page writing without paying**. It is being updated again after a four-year gap."
     },
     "rev:marktext:speed": {
       "h": "ee97513ca36b",
@@ -338,8 +338,8 @@
       "en": "Hacker News, 2021"
     },
     "rev:marktext:note:mac-check": {
-      "h": "a84b0ebeae12",
-      "en": "A Mac’s own command-line check accepted Typora and rejected MarkText. MarkText’s release notes say the Mac build is unsigned."
+      "h": "f0f32b8beb83",
+      "en": "A Mac’s own command-line check accepted Typora and rejected MarkText. Its Mac build is unsigned."
     },
     "rev:marktext:note:slides": {
       "h": "e8d25286cf6f",
@@ -382,8 +382,8 @@
       "en": "MarkText sends one kind, PlantUML, to a server on the web to be drawn. You can choose the server."
     },
     "rev:marktext:note:themes": {
-      "h": "2d6f9869e158",
-      "en": "MarkText’s guide lists 33 themes."
+      "h": "e77593449800",
+      "en": "MarkText lists 33 themes."
     },
     "rev:marktext:note:phone": {
       "h": "948c037d1eb0",

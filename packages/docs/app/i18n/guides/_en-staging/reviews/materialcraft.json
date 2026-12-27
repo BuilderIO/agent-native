@@ -14,8 +14,8 @@
       "en": "A free, open-source Substance 3D Designer alternative"
     },
     "rev:materialcraft:reason": {
-      "h": "730c7bc53372",
-      "en": "**Build a surface once and change it with sliders.** Get installs the web edition of MaterialCraft, and anyone can open your project in a browser with no account."
+      "h": "9380e77eb1ab",
+      "en": "**Build a surface once and change it with sliders.** Anyone you share the project with can open it in a browser without an account."
     },
     "rev:materialcraft:headline": {
       "h": "5ff3b2d1aa32",
@@ -46,8 +46,8 @@
       "en": "**Choose MaterialCraft if your game or scene needs finished images.** If you already use Designer, try opening and returning copies of your most important projects first.\n\n**Stay with Designer if clients need adjustable SBSAR files.** It’s also safer on a tight deadline, since simplifying a pattern or reducing its size won’t always fix a failed render."
     },
     "rev:materialcraft:feedback": {
-      "h": "20894346976c",
-      "en": "The features grade checks Designer and MaterialCraft against the same 18 tools. Get installs MaterialCraft’s web edition."
+      "h": "5a622464285f",
+      "en": "Designer gives you more control over what happens after you share a material. Compare the 18 tools below, including which sliders still work in another app."
     },
     "rev:materialcraft:desc": {
       "h": "c009a38cdeaf",
@@ -182,8 +182,8 @@
       "en": "7 of 12 kept our change, 4 looked right"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "5d209a68e744",
-      "en": "All 12 projects opened in MaterialCraft’s web edition. Seven copies reopened in Designer without repair and kept our change. Both AI readers agreed that four of those seven looked right. The five that lost our change were metals built from the same blocks."
+      "h": "1f867fed6d61",
+      "en": "All 12 opened in MaterialCraft, but **five lost our edit on the way back**. Those five were metals built from the same blocks. Seven returned to Designer without repair, and both AI readers agreed that four of those seven looked right."
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -234,8 +234,8 @@
       "en": "**Share the MaterialCraft project to let teammates adjust it in a browser without an account.** To use its sliders in TextureCraft, they need both desktop apps installed."
     },
     "rev:materialcraft:story:share-a-material.b[1].t[0]": {
-      "h": "4745a9399f15",
-      "en": "This stone wall shows why you might want to share the project. Three of its sliders let a teammate adjust the number of stones across the wall, the surface grain and the gap between stones."
+      "h": "d2fc98073e7d",
+      "en": "A teammate can make the wall look rougher or change the spacing without rebuilding the pattern. Three of its sliders control the number of stones across the wall, the surface grain and the gap between stones."
     },
     "rev:materialcraft:story:share-a-material.b[2].img[0].alt": {
       "h": "748949bf1687",
@@ -334,16 +334,16 @@
       "en": "MaterialCraft uses a font saved with the project, but has no command to add one. If the font is missing, it normally substitutes Liberation Mono without warning."
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "94101ad8a3da",
-      "en": "We tried 12 Designer projects in MaterialCraft’s web edition. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers. MaterialCraft’s makers don’t promise you can take every change back, so keep the original and work on a copy."
+      "h": "d6fa6ced90fe",
+      "en": "Work on a copy. All 12 projects opened in MaterialCraft, but only seven kept our edit in Designer without repair. Both AI readers agreed that four of those seven looked right."
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",
       "en": "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s sliders work in TextureCraft’s desktop app if both apps are installed. Its web edition only displays them."
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "488a4285ac7a",
-      "en": "With MaterialCraft’s command-line tool on a Mac, 163 of 180 library items worked at 1024 pixels. The other 17 didn't."
+      "h": "d3f33da80b84",
+      "en": "At 1024 pixels, 163 of 180 library items rendered on Mac. Check the ones you need before building a material around them."
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",

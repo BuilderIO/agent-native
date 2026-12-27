@@ -34,12 +34,12 @@
       "en": "Some tools are marked “Ready” while others are grayed out. A familiar button doesn’t always mean the feature is available."
     },
     "rev:pdfcraft:comparison": {
-      "h": "a29d70e0a4bc",
-      "en": "Features: can PdfCraft replace Acrobat?"
+      "h": "de70d2f3109f",
+      "en": "Which Acrobat tools would I lose?"
     },
     "rev:pdfcraft:tradeoff": {
-      "h": "eeae212024fa",
-      "en": "PdfCraft covers reading, commenting and rearranging pages, **but can’t add a trusted signing timestamp** like Acrobat or scan directly from a paper scanner without a separate app."
+      "h": "4f75ef7e7ae8",
+      "en": "**Keep Acrobat for trusted signing timestamps.** PdfCraft covers reading, commenting and rearranging pages, but you’ll need a separate app to scan paper."
     },
     "rev:pdfcraft:takeaway": {
       "h": "d467a0732346",
@@ -58,28 +58,28 @@
       "en": "PdfCraft is a free editor for assembling PDFs and filling in forms. If you black out a name, **can someone still find it in the file**?"
     },
     "rev:pdfcraft:v.good[0]": {
-      "h": "7df1cbe888ac",
-      "en": "**Page thumbnails make long PDFs easy to navigate.** When you combine files with the command-line tool, each gets a bookmark with its original bookmarks underneath."
+      "h": "c331458b2852",
+      "en": "**Find a page by its thumbnail.** You can spot an upside-down scan or a duplicate in a long document without opening each page."
     },
     "rev:pdfcraft:v.good[1]": {
-      "h": "34991d41067b",
-      "en": "**You can fill in ordinary forms.** Answers saved with the command-line tool appeared in another reader, but check them in Acrobat if that’s what the recipient uses."
+      "h": "4083dad738aa",
+      "en": "**Fill in ordinary forms.** Three forms kept their answers in another reader after a command-line save. Check them in Acrobat if that’s what the recipient uses."
     },
     "rev:pdfcraft:v.good[2]": {
-      "h": "900918efc807",
-      "en": "**The desktop app works offline.** You don’t need an account, and the makers say they collect no usage data. There are versions for Mac, Windows and Linux."
+      "h": "6bdfd55e31c7",
+      "en": "**Work offline without an account.** The desktop app runs on Mac, Windows and Linux, and its makers say it collects no usage data."
     },
     "rev:pdfcraft:v.good[3]": {
-      "h": "bed4e0408191",
-      "en": "**The version Get installs leaves your original alone.** Save puts a copy in Downloads."
+      "h": "51b489c92cee",
+      "en": "**Save leaves your original alone here.** Look in Downloads for the edited copy."
     },
     "rev:pdfcraft:v.bad[0]": {
-      "h": "24b98188d08c",
-      "en": "**Don’t trust it with sensitive redactions.** Blacking out a label in the Mac app erased the photo behind it, while the command-line tool left the word in hidden descriptions that screen readers can read."
+      "h": "d469ddca5b66",
+      "en": "**Don’t rely on PdfCraft for sensitive redactions.** A blacked-out name can remain in a picture description that a screen reader reads aloud. On Mac, one redaction erased the photo behind the word."
     },
     "rev:pdfcraft:v.bad[1]": {
-      "h": "c5b956adabe1",
-      "en": "**A small edit can shift the layout.** Replacing one word with the command-line tool moved bullets and indents on the page. The makers also warn that Word export loses the layout."
+      "h": "f5b73cbcffa6",
+      "en": "**Changing one word can move a whole list.** Check bullets and indents after a text edit. PdfCraft also warns that Word export loses the layout."
     },
     "rev:pdfcraft:v.bad[2]": {
       "h": "459b8a6e62b9",
@@ -90,8 +90,8 @@
       "en": "**Check paper size and color.** Users have reported A3 instead of A4 and color pages with grayscale selected."
     },
     "rev:pdfcraft:v.bad[4]": {
-      "h": "af3bd532ee4b",
-      "en": "**Give the command-line tool a new filename.** By default it overwrites the original, as it did when we saved without one."
+      "h": "c68db2299255",
+      "en": "**Give the command-line tool a new filename.** It overwrites the original by default, as it did when we saved without a new name."
     },
     "rev:pdfcraft:win.alt": {
       "h": "9d671fbf382f",
@@ -170,8 +170,8 @@
       "en": "Get installs the web edition. We checked Save with PdfCraft 0.23.2 in Agent-Native Desktop 0.2.2099 and compared the interface in the Mac apps."
     },
     "rev:pdfcraft:method[1][0]": {
-      "h": "0a690eb74880",
-      "en": "Our 23 PDFs included three originals and 20 made from published presentations. Separately, we split a book into ten files and checked answers on three forms in MuPDF, not Acrobat."
+      "h": "13ca2f14b8f1",
+      "en": "Our 23 PDFs included three originals and 20 made from published presentations. Separately, we split a book into ten files and filled in three forms from the command line on Mac. We checked the answers in MuPDF, not Acrobat."
     },
     "rev:pdfcraft:method[2][0]": {
       "h": "587805e33202",
@@ -198,8 +198,8 @@
       "en": "What changes when you save a PDF in PdfCraft?"
     },
     "rev:pdfcraft:compat.body": {
-      "h": "674bfb3de2ee",
-      "en": "**Check the saved copy in your usual reader.** The file grade covers rotating and deleting pages only."
+      "h": "664c34cb15a0",
+      "en": "**Check the saved copy in your usual reader.** The file grade covers rotating and deleting pages only. It doesn’t tell you whether a form kept its answers or a name disappeared everywhere."
     },
     "rev:pdfcraft:compat.evidence": {
       "h": "9fdb26421f37",
@@ -210,8 +210,8 @@
       "en": "What you bring"
     },
     "rev:pdfcraft:compat.table.takeaway": {
-      "h": "e28a2730cc24",
-      "en": "Check saved pages visually after editing, keep signed originals intact, and verify text edits, forms and redactions separately."
+      "h": "134607ffe3d2",
+      "en": "Keep signed originals. Check forms, text edits and redactions separately before sharing a copy."
     },
     "rev:pdfcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -234,8 +234,8 @@
       "en": "Certification broken"
     },
     "rev:pdfcraft:compat.table.row[1].c[1]": {
-      "h": "0e848698de4f",
-      "en": "Make page changes before anyone signs. When we changed pages in one certified PDF with the command-line tool, **Acrobat marked the certification invalid**."
+      "h": "da786e7b1512",
+      "en": "Make changes before anyone signs. After a page edit from the command line in one certified PDF, **Acrobat marked the certification invalid**."
     },
     "rev:pdfcraft:compat.table.row[2].c[0]": {
       "h": "c195ff7084a2",
@@ -250,8 +250,8 @@
       "en": "Can PdfCraft combine, split and rearrange pages?"
     },
     "rev:pdfcraft:story:pages.body": {
-      "h": "b06f9ecb77ce",
-      "en": "**Thumbnails make it easy to spot a page that’s out of order.** When you combine PDFs with the command-line tool, bookmarks keep each document easy to find.\n\nXDA’s reviewer calls Organize pages “probably one of the tools I rely on most”. Our web copies kept both page edits, but some looked different and others were too close to call.\n\n**Check the text if people will search or copy it.** When we split a book with the command-line tool, the pages looked the same but a title went missing from the underlying text and a hyphen changed."
+      "h": "83e172ecdf02",
+      "en": "**You can spot pages that need moving in the thumbnail view.** All the copies we saved here kept the rotation and deletion, but some looked different and others were too close to call.\n\nXDA’s reviewer calls Organize pages “probably one of the tools I rely on most”.\n\nFor batch work from the command line, combining files gives each document a bookmark with its original bookmarks underneath. After splitting a book, the pages looked the same, but a title disappeared from the searchable text and a hyphen changed.\n\nTry searching for a heading and copying a passage before you distribute the chapters."
     },
     "rev:pdfcraft:story:pages.img[0].alt": {
       "h": "7b65abc66796",
@@ -286,8 +286,8 @@
       "en": "Can PdfCraft fill in and sign a form?"
     },
     "rev:pdfcraft:story:forms.body": {
-      "h": "9688fbaa74b7",
-      "en": "**For ordinary forms, yes.** MuPDF showed the answers we saved with the command-line tool, but we didn’t check them in Acrobat.\n\nPdfCraft’s makers warn that some older government forms have limited support. You can type a signature and date, but PdfCraft can’t add a trusted timestamp to confirm when you signed."
+      "h": "814a8809187d",
+      "en": "**Ordinary forms worked, but check the copy in the recipient’s reader.** MuPDF showed the answers in all three forms filled from the command line. We didn’t check them in Acrobat.\n\nPdfCraft warns that some older government forms have limited support. You can type a signature and date, but you can’t add a trusted timestamp to confirm when you signed."
     },
     "rev:pdfcraft:story:forms.img[0].alt": {
       "h": "5724f9b03b61",
@@ -306,8 +306,8 @@
       "en": "Can PdfCraft edit the text in a PDF?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "d2229689f975",
-      "en": "**If you have the original document, edit it there and make a fresh PDF.** Replacing just one word with PdfCraft’s command-line tool shifted bullets and indents on one page, even though the font stayed the same.\n\nIn PdfCraft for Mac, boxes show which text you can edit. The app uses only openly licensed fonts installed on your computer, so your new text may look different."
+      "h": "097f28868146",
+      "en": "**If you have the original document, edit it there and make a fresh PDF.** A one-word change from the command line shifted bullets and indents on one page, even though the font stayed the same.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -342,8 +342,8 @@
       "en": "Can PdfCraft black out private information?"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "b861d0f91989",
-      "en": "**Don’t rely on PdfCraft to remove sensitive information.** Blacking out one word in a NASA book with PdfCraft for Mac erased the entire photo behind it.\n\nAcrobat Pro kept the photo but removed nearby words on other pages.\n\n**The word can also survive where you can’t see it.** The Mac app warned us that it was still in bookmarks.\n\nIt stayed in hidden picture descriptions even after we used the command-line tool to remove hidden information.\n\nAcrobat Pro’s default cleanup cleared it everywhere we checked, but most pages lost selectable text."
+      "h": "86783eccb615",
+      "en": "**Use another tool for sensitive redactions.** On Mac, blacking out one word in a NASA book erased the entire photo behind it. Acrobat Pro kept the photo but removed nearby words on other pages.\n\nThe word also survived outside the page. PdfCraft warned that it was still in bookmarks, and even the command-line cleanup left it in hidden picture descriptions.\n\nAcrobat Pro’s default cleanup cleared the word everywhere we checked, but most pages lost selectable text."
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -382,8 +382,8 @@
       "en": "Is PdfCraft safe for private documents?"
     },
     "rev:pdfcraft:qa[1][1]": {
-      "h": "e5223a5c8a55",
-      "en": "**The desktop app works locally, and its makers say it collects no usage data.** However, redaction left hidden text intact in our tests, so it shouldn’t be relied on to scrub sensitive information before sharing."
+      "h": "21efbd494ef0",
+      "en": "**Working offline doesn’t make a redaction permanent.** PdfCraft’s makers say the desktop app collects no usage data. Hidden text survived redaction, so don’t rely on it to remove private details before sharing."
     },
     "rev:pdfcraft:qa[1][2]": {
       "h": "057a240dcad4",
@@ -394,8 +394,8 @@
       "en": "Can PdfCraft read a scanned document?"
     },
     "rev:pdfcraft:qa[2][1]": {
-      "h": "0e2382a1c961",
-      "en": "**It can make clean English print searchable.** The command-line tool recognized about 95 in every 100 words in our simulated scans.\n\nCheck names and numbers before copying them. Accents can come out as question marks."
+      "h": "f2dfab9836dd",
+      "en": "**Clean English print can become searchable.** PdfCraft recognized about 95 in every 100 words in simulated scans processed from the command line.\n\nCheck names and numbers before copying them. Accents can come out as question marks."
     },
     "rev:pdfcraft:qa[2][2]": {
       "h": "ac87d36371cc",
@@ -418,8 +418,8 @@
       "en": "Does PdfCraft work on Windows and Linux?"
     },
     "rev:pdfcraft:qa[4][1]": {
-      "h": "92cce2a04a52",
-      "en": "**Yes, as well as Mac.** We tested it on a Mac. Several of the printing complaints come from Windows."
+      "h": "a13a4cf2fb5b",
+      "en": "**Yes, and there’s a Mac app too.** Our results are from a Mac. Several printing complaints came from Windows users."
     },
     "rev:pdfcraft:qa[4][2]": {
       "h": "74d7a3749087",
@@ -474,8 +474,8 @@
       "en": "GitHub, 2026"
     },
     "rev:pdfcraft:note:sign-documents": {
-      "h": "6ad735c0b522",
-      "en": "We used PdfCraft’s command-line tool on a Mac for typed and certificate signatures. Its documentation lists drawn ones too."
+      "h": "3ab84350d519",
+      "en": "PdfCraft supports typed and certificate signatures from the command line on Mac. Its makers also list drawn signatures."
     },
     "orig:acrobat:plans": {
       "h": "f099735d2c81",

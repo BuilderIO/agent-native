@@ -2,8 +2,8 @@
   "slug": "dbdiagram-io",
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "af8343127b49",
-      "en": "A database diagram can look complete even when a key is missing. Before moving out of dbdiagram.io, you’ll want to know **which links survive an edit**."
+      "h": "3c42387a46fb",
+      "en": "If you move a design out of dbdiagram.io, **what happens to the links between tables** when you edit it and bring it back?"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

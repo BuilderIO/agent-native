@@ -22,8 +22,8 @@
       "en": "Does WordCraft feel like Microsoft Word?"
     },
     "rev:wordcraft:body": {
-      "h": "f920311e3934",
-      "en": "Word users will recognize the margin comments and heading list. **Coming from Google Docs, expect more buttons and a separate file for each draft.**"
+      "h": "213443fa3344",
+      "en": "**The heading list and margin comments will feel familiar after Word.** Coming from Google Docs, expect more buttons and a separate file for each draft."
     },
     "rev:wordcraft:result": {
       "h": "40a6c34832da",
@@ -38,8 +38,8 @@
       "en": "Features"
     },
     "rev:wordcraft:tradeoff": {
-      "h": "9c4e892ffc76",
-      "en": "**You can review changes offline and compare drafts in the desktop app**, according to WordCraft.\n\nIf you automate work in Word, keep a copy there. WordCraft says it preserves Word macros but runs only its own."
+      "h": "4f11585b45b0",
+      "en": "**WordCraft’s desktop app lets you review changes offline.** WordCraft says you also need that app to compare drafts when someone forgets to track edits.\n\nKeep Word for automation. WordCraft says it preserves Word macros but runs only its own."
     },
     "rev:wordcraft:takeaway": {
       "h": "578587c8710f",
@@ -58,16 +58,16 @@
       "en": "WordCraft is a free word processor with familiar Word tabs. If a report has tables and pictures, **will the page numbers still match** when a colleague opens it in Word?"
     },
     "rev:wordcraft:v.good[0]": {
-      "h": "793ff3470a98",
-      "en": "**Your Word habits still work.** Footnotes are under References, tracked changes are under Review and equations are under Insert, just as you’d expect. Google Docs users have more to learn, because there are far more buttons."
+      "h": "ce9bb7a76d4a",
+      "en": "**Word’s tools are where you expect them.** Look under References for footnotes, Review for tracked changes and Insert for equations."
     },
     "rev:wordcraft:v.good[1]": {
-      "h": "70439b4fb0f0",
-      "en": "**Most documents kept their page count** when we compared PDFs from WordCraft’s command-line tool with the authors’ PDFs from Word. Even then, a table can move to a different page."
+      "h": "b829b6368ac6",
+      "en": "**See who changed each passage.** Each reviewer gets a color, and you can accept or reject edits one at a time."
     },
     "rev:wordcraft:v.good[2]": {
-      "h": "9c79731218cb",
-      "en": "**You can organize a thesis by chapter.** WordCraft builds a contents list from your headings. Its documentation lists APA and MLA citations and support for Zotero. Try one chapter before moving a whole thesis."
+      "h": "3db52bb62ca8",
+      "en": "**Organize a thesis by chapter.** WordCraft builds a contents list from headings and lists support for Zotero citations."
     },
     "rev:wordcraft:v.bad[0]": {
       "h": "4cd5409c6f55",
@@ -194,20 +194,20 @@
       "en": "What does WordCraft keep when you save a Word file?"
     },
     "rev:wordcraft:compat.body": {
-      "h": "24234df83b57",
-      "en": "**We found the text, comments, footnotes, tables and tracked changes inside files saved by WordCraft’s command-line tool.** We didn’t open those files in Word.\n\nThat doesn’t guarantee the same layout.\n\nWordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place."
+      "h": "2c3448ce03ac",
+      "en": "**Check the fonts after changing a theme.** WordCraft replaced theme fonts with fixed ones, so the old typeface may stay in place.\n\nIn a separate check, files saved from the command line still contained the text, comments, footnotes, tables and tracked changes. We didn’t open those copies in Word."
     },
     "rev:wordcraft:compat.evidence": {
-      "h": "d5e1eb1794d6",
-      "en": "WordCraft’s own list of what it can’t do yet"
+      "h": "dcc34b85bee8",
+      "en": "Limits on editing and export"
     },
     "rev:wordcraft:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "en": "What you bring"
     },
     "rev:wordcraft:compat.table.takeaway": {
-      "h": "609ea0244dc0",
-      "en": "Check the page breaks before you print or share a WordCraft-saved file."
+      "h": "6c804b53a764",
+      "en": "Check page breaks before you print or share a document."
     },
     "rev:wordcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -222,8 +222,8 @@
       "en": "9 of 12 came back right"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "b660d1d3fde5",
-      "en": "After a small edit in WordCraft’s web edition, nine of 12 GOV.UK documents looked right back in Word. In one that didn’t, a table lost its black shading, so its white headings turned black on white."
+      "h": "a3b14dd26f85",
+      "en": "In one of the three documents that looked different, a table lost its black shading. White headings came back as black text on white."
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -238,16 +238,16 @@
       "en": "44 pages became 53"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "e8f646412afb",
-      "en": "A 44-page United Nations budget **became 53 pages** when WordCraft’s Mac command-line tool made the PDF. Check references to page numbers."
+      "h": "2d7125b265a0",
+      "en": "A 44-page United Nations budget **became 53 pages** in a PDF made from the command line on Mac. Check page references in long tables."
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
       "en": "Can WordCraft handle comments and tracked changes?"
     },
     "rev:wordcraft:story:reviewing.body": {
-      "h": "dbeb6624c412",
-      "en": "**Yes, for a contract or an essay with a few reviewers.** Each person’s edits get their own color, and you can accept or reject each change.\n\nCrowded documents are harder: one reviewer reported that comments covered the text, so it was hard to tell which passage each note referred to.\n\n**Reviewers have to take turns.** In Word or Google Docs, they can work in the same file together.\n\nWordCraft passes copies around, and it says you need its desktop app to compare two drafts if someone forgot to track their edits."
+      "h": "06bcb65672f8",
+      "en": "**Reviewers can take turns marking up a draft.** You can see each person’s edits in a different color and accept or reject them one by one.\n\nOn a crowded page, one reviewer saw comments cover the text and couldn’t tell which passage they belonged to.\n\nTo work in the same file at once, use Word or Google Docs. In WordCraft, comparing untracked edits requires the desktop app."
     },
     "rev:wordcraft:story:reviewing.img[0].alt": {
       "h": "b670e409c68a",
@@ -266,24 +266,24 @@
       "en": "."
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "4d8568c4146f",
-      "en": "Will my Word layout survive?"
+      "h": "c7d01bf7aa3d",
+      "en": "Can I trust the page numbers?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "b374623ef0e2",
-      "en": "**Open the saved copy in Word before you send it.** Most files we edited in the web version looked right back in Word, but only a minority looked right in both apps."
+      "h": "1ce3158721fd",
+      "en": "**Look up a table by its title if a colleague points you to a page.** Even when the page count matches, a table can move to the next page."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
-      "h": "f35a2e762da1",
-      "en": "Look at table shading and page breaks in particular. When we made PDFs with the command-line tools, long tables stretched a budget from 44 to 53 pages in WordCraft, while ONLYOFFICE kept it at 44."
+      "h": "f09a3c8c7885",
+      "en": "Most documents we edited here looked right when reopened in Word, but only a minority looked right in both apps. In a separate PDF comparison from the command line, long tables stretched a budget from 44 to 53 pages in WordCraft while ONLYOFFICE kept it at 44."
     },
     "rev:wordcraft:story:pictures-and-tables.heading": {
       "h": "a1e4868c95a7",
       "en": "Can WordCraft lay out pictures and tables?"
     },
     "rev:wordcraft:story:pictures-and-tables.body": {
-      "h": "ebc210e9cf19",
-      "en": "**WordCraft can handle a report or newsletter, but complex tables need a closer look.** You can merge cells, sort rows and repeat a table’s heading on each page.\n\nYou can put a wide photo above two columns of text.\n\nWordCraft’s documentation explains how to wrap text around a picture and says **you can view a chart from Word, but you can’t edit it**. People have reported trouble changing table styles and keeping column widths in place.\n\nIf brochures or forms are most of your work, build one real page in WordCraft before you cancel anything."
+      "h": "9c25e0775fc1",
+      "en": "**Try a page with your most complicated table.** You can merge cells, sort rows and repeat headings, but users reported trouble keeping column widths and changing table styles.\n\nA wide photo can sit above two columns of text. WordCraft lists text wrapping around pictures, but it can only display a Word chart, not edit it.\n\nIf you make brochures or forms, rebuild a page you use often before you switch."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
       "h": "d429b1d7cb0b",
@@ -318,8 +318,8 @@
       "en": "Can WordCraft handle a thesis or a long report?"
     },
     "rev:wordcraft:story:long-documents.body": {
-      "h": "f00ae3cadd70",
-      "en": "**It has the tools, but don’t move a nearly finished thesis.** WordCraft builds a contents list from your headings, numbers your footnotes and captions, and sets equations.\n\nIts documentation lists APA, MLA, Chicago and IEEE citation styles.\n\n**Check your reference manager first.** WordCraft says it works with Zotero, but not with EndNote or Mendeley.\n\nSize matters too, because one user reported that a book full of figures was too large to open.\n\nTry your longest chapter with its figures in place before you decide."
+      "h": "f7e40ac888b4",
+      "en": "**Try your longest chapter before moving a thesis.** WordCraft builds a contents list from headings, numbers footnotes and captions, and sets equations.\n\nCheck your reference manager first. WordCraft lists Zotero support and APA, MLA, Chicago and IEEE citations, but it doesn’t support EndNote or Mendeley.\n\nInclude your figures when you try a chapter. One user couldn’t open a book full of illustrations."
     },
     "rev:wordcraft:story:long-documents.img[0].alt": {
       "h": "d981cd7d2dcb",
@@ -362,8 +362,8 @@
       "en": "Is WordCraft safe for important documents?"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "4c373978ef58",
-      "en": "**Keep a separate copy of important work.** Its desktop app saves recovery copies except for password-protected files, by WordCraft’s documentation. Recovery in the web edition that Get installs is unchecked."
+      "h": "447f3b1769a3",
+      "en": "**Keep a separate copy of important work.** WordCraft says its desktop app saves recovery copies except for password-protected files. We haven’t checked recovery in the version you install here."
     },
     "rev:wordcraft:qa[1][2]": {
       "h": "c4666edef3b8",
@@ -386,8 +386,8 @@
       "en": "Can WordCraft do a mail merge?"
     },
     "rev:wordcraft:qa[3][1]": {
-      "h": "89ce5abb47b0",
-      "en": "**For letters, envelopes and labels, yes.** WordCraft’s documentation says it takes names from a spreadsheet, a CSV file or a list you type in. It can’t use Outlook contacts or send the results by email."
+      "h": "34722eb694fb",
+      "en": "**You can prepare letters, envelopes and labels.** WordCraft lists spreadsheets, CSV files and typed lists as sources for names.\n\nYou can’t pull contacts from Outlook or send the merged letters by email."
     },
     "rev:wordcraft:qa[3][2]": {
       "h": "cb611cce7906",
@@ -410,8 +410,8 @@
       "en": "Can AI help me write in WordCraft?"
     },
     "rev:wordcraft:qa[5][1]": {
-      "h": "7d079ac0cf4f",
-      "en": "**WordCraft has no built-in writing assistant.** Its documentation explains how to connect an outside AI agent. Google Docs offers Gemini on eligible plans."
+      "h": "037eb6751327",
+      "en": "**WordCraft has no built-in writing assistant.** It lists a way to connect an outside agent, while Google Docs offers Gemini on eligible plans."
     },
     "rev:wordcraft:qa[5][2]": {
       "h": "914cb2031548",
@@ -506,16 +506,16 @@
       "en": "In Word, several people can type in one shared document. In WordCraft, you take turns editing copies."
     },
     "rev:wordcraft:note:existing-word-macros": {
-      "h": "83452b0a66c9",
-      "en": "Desktop Word runs VBA macros. They are kept in the file, by WordCraft’s documentation, but only its own macros can run."
+      "h": "94e622b46348",
+      "en": "WordCraft says it keeps Word’s VBA macros in the file. You still need desktop Word to run them."
     },
     "rev:wordcraft:note:mail-merge": {
       "h": "f13cbd77259a",
       "en": "WordCraft can make personalized letters. You’ll need Word to send the merged letters by email."
     },
     "rev:wordcraft:note:ai-writing-help": {
-      "h": "023344700265",
-      "en": "WordCraft has no built-in writing assistant. Its documentation explains how to connect an outside one."
+      "h": "db9a5f1ec8bd",
+      "en": "WordCraft lists a connection to an outside agent but no built-in writing assistant."
     },
     "rev:wordcraft:note:spelling-and-grammar": {
       "h": "09b2961edccc",
@@ -534,8 +534,8 @@
       "en": "WordCraft offers a Linux desktop app."
     },
     "rev:wordcraft:note:citations": {
-      "h": "125ea23bcb29",
-      "en": "WordCraft’s documentation lists APA, MLA, Chicago and IEEE citation styles."
+      "h": "1994bb62b69f",
+      "en": "WordCraft lists APA, MLA, Chicago and IEEE citation styles."
     },
     "rev:wordcraft:note:tracked-changes": {
       "h": "c98f5cef2aaa",
@@ -590,8 +590,8 @@
       "en": "The desktop editions of Word and WordCraft let you write offline."
     },
     "rev:wordcraft:note:pdf-export": {
-      "h": "299962c3b867",
-      "en": "WordCraft’s Mac app exported a short document to PDF in our test. In the web edition, exporting to PDF did nothing, though saving as .docx worked."
+      "h": "1dbeaabe92a4",
+      "en": "Saving a Word copy worked here, but Export to PDF produced no file. WordCraft’s Mac app exported a short document to PDF."
     },
     "orig:word:plans": {
       "h": "5a5d338cf0bc",

@@ -2,8 +2,8 @@
   "slug": "manus",
   "units": {
     "alt:manus:lead": {
-      "h": "82fd755ea604",
-      "en": "Manus says it can keep working on a research job in the cloud while your laptop is closed. Hermes Agent and OpenClaw run on a computer you choose, so **you decide which machine stays on**."
+      "h": "bb6bb8e0609f",
+      "en": "**Thinking of leaving Manus: do you want it to keep working after you close your laptop, or would you rather choose the computer it runs on?** Manus keeps working on a research job in the cloud while your laptop is closed. Hermes Agent and OpenClaw run on a computer you choose, so that machine has to stay on."
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",

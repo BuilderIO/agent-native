@@ -6,8 +6,8 @@
       "en": "AppFlowy review: can you have Notion without the cloud?"
     },
     "rev:appflowy:edition": {
-      "h": "04ec6a7399fe",
-      "en": "Tested December 2026 · AppFlowy 0.15.3 on a Mac, without an account (also runs on Windows, Linux, iPhone, iPad, Android and in a browser)"
+      "h": "8334c556e206",
+      "en": "Reviewed December 2026 · Mac, without an account (also available on Windows, Linux, iPhone, iPad, Android and the web)"
     },
     "rev:appflowy:intro": {
       "h": "dc7fd1deb54f",
@@ -42,8 +42,8 @@
       "en": "Features"
     },
     "rev:appflowy:tradeoff": {
-      "h": "f8e80b7611b2",
-      "en": "**Decide who needs access before you move.** Notion’s free plan lets you invite up to ten guests.\n\nAppFlowy’s free cloud plan is for one person.\n\nIts separate free server allows up to three guests, but it doesn’t work with the desktop or mobile apps."
+      "h": "7b7fc98f6417",
+      "en": "**Decide who needs access before you move.** Notion’s free plan allows ten guests, while AppFlowy’s free cloud plan is for one person.\n\nAppFlowy’s separate free server allows up to three guests, but it doesn’t work with the desktop or mobile apps."
     },
     "rev:appflowy:takeaway": {
       "h": "c50b563ab81d",
@@ -66,8 +66,8 @@
       "en": "**One list can be a table, a board and a calendar.** A change to a task appears in all three views."
     },
     "rev:appflowy:v.good[2]": {
-      "h": "1a00e46ac5a8",
-      "en": "**AppFlowy recognizes more than text.** CSV imports pick out amounts, checkboxes and web links and turn repeated words into colored tags, though formulas arrive as plain results you’ll need to rebuild."
+      "h": "0ec9ddd2249b",
+      "en": "**A CSV can become a working task list.** AppFlowy recognizes amounts, checkboxes and links and turns repeated words into colored tags. You’ll need to rebuild formulas because only the results carry over."
     },
     "rev:appflowy:v.good[3]": {
       "h": "d0b445995692",
@@ -158,8 +158,8 @@
       "en": "What you bring"
     },
     "rev:appflowy:compat.table.takeaway": {
-      "h": "b80db96edae7",
-      "en": "Try one small project first. Check deadlines and pictures in AppFlowy, then open an exported page in Notion to see whether the formatting holds."
+      "h": "72ea76943630",
+      "en": "**Try one small project first.** Check deadlines and pictures in AppFlowy, then open an exported page in Notion to see whether the formatting holds."
     },
     "rev:appflowy:compat.table.caption": {
       "h": "3b99a1e3d32c",
@@ -202,8 +202,8 @@
       "en": "Cloud import documented"
     },
     "rev:appflowy:compat.table.row[3].c[1]": {
-      "h": "ad9eabff11fc",
-      "en": "AppFlowy’s guide describes a separate cloud import; we didn’t test it."
+      "h": "8d160d1e0668",
+      "en": "You can import a whole workspace through AppFlowy’s cloud. We haven’t tried that option."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
       "h": "6cfe0445cb29",
@@ -242,8 +242,8 @@
       "en": "Is AppFlowy good for planning a project?"
     },
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.body": {
-      "h": "590dcaf96e6b",
-      "en": "**It works well for tracking progress and deadlines together.** The board groups tasks by status, while the calendar shows when they’re due.\n\nBoth views use the same row, so you only have to update it once.\n\nWe could use both without an account. A timeline is a separate view that requires Pro in AppFlowy’s cloud."
+      "h": "962f361de44d",
+      "en": "**You can see what’s late and what’s still in progress.** Move a task on the board or change its date on the calendar and you’re editing the same row.\n\nBoth views work without an account. A timeline requires Pro in AppFlowy’s cloud."
     },
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.img[0].alt": {
       "h": "32cda113d190",
@@ -306,8 +306,8 @@
       "en": "Does AppFlowy have formulas and linked tables?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "4ee18ef91983",
-      "en": "AppFlowy lists both formulas and linked tables. We haven’t tried either."
+      "h": "c60a2611d1b4",
+      "en": "AppFlowy offers both formulas and linked tables. We haven’t tried either."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",

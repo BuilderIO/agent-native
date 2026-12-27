@@ -2,8 +2,8 @@
   "slug": "outlook",
   "units": {
     "alt:outlook:lead": {
-      "h": "ce9e6520a445",
-      "en": "Thunderbird is a free mail and calendar app for several accounts at once. MailCraft brings back the folders, reading pane and ribbon of classic Outlook.\n\n**Can Thunderbird or MailCraft handle your work mail and your old Outlook archives?**"
+      "h": "53a5b4d4851f",
+      "en": "**Thinking of leaving Outlook: can Thunderbird or MailCraft handle your work mail and your old Outlook archives?** Thunderbird is a free mail and calendar app for several accounts at once. MailCraft brings back the folders, reading pane and ribbon of classic Outlook."
     },
     "alt:outlook:overview": {
       "h": "2dbf0662e33c",
@@ -618,8 +618,8 @@
       "en": "Can't test yet"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.s": {
-      "h": "ada522ea7df9",
-      "en": "We haven’t timed Outlook. Our mail test used made-up messages with no account."
+      "h": "a2a1a628d6db",
+      "en": "We haven’t timed Outlook. Our mail test ran on Linux, and Microsoft makes its desktop Outlook app for Windows and Mac."
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",

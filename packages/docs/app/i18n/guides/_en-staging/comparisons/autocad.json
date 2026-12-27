@@ -2,8 +2,8 @@
   "slug": "autocad",
   "units": {
     "alt:autocad:lead": {
-      "h": "fbd53ea78d5d",
-      "en": "A client sends you a drawing and asks you to move one wall. The real test for a free drafting app is **sending the drawing back with everything else intact**."
+      "h": "3fd8c7739f15",
+      "en": "If you switch from AutoCAD, **can you send an edited drawing back** with its dimensions, units and sheet layouts intact?"
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",

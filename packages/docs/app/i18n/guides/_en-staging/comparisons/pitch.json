@@ -2,8 +2,8 @@
   "slug": "pitch",
   "units": {
     "alt:pitch:lead": {
-      "h": "779d648501ac",
-      "en": "Your team can spend days polishing a pitch deck before a client sees it. Once you send the link, you may want to know **which slides the client actually viewed**."
+      "h": "56b930cfa80d",
+      "en": "If you leave Pitch, can you still **send a client one link and see who opened the deck**?"
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -250,8 +250,8 @@
       "en": "**Your deck is yours as files.** The terminal version saves it as a folder, so you can keep earlier drafts and publish the one you like on your own site."
     },
     "alt:pitch:app:openslide.rev.good[1]": {
-      "h": "654b6e26317c",
-      "en": "**You can hand over a list of edits at once.** Open Slide’s documentation says that in the terminal version you pin notes to slides and your agent works through them together."
+      "h": "310e9975be2b",
+      "en": "**You can hand over a list of edits at once.** In the terminal version, pin notes to the slides you want changed and your agent can work through them together."
     },
     "alt:pitch:app:openslide.rev.good[2]": {
       "h": "e484e4972566",
@@ -310,8 +310,8 @@
       "en": "Can I keep my brand’s look in Open Slide?"
     },
     "alt:pitch:app:openslide.rev.qa[1].a": {
-      "h": "1ca0da03b250",
-      "en": "**Yes.** Open Slide’s documentation says that in the terminal version you can add your logo, pick fonts and colors for the whole deck, and save a theme for your agent to follow next time."
+      "h": "96174aef94ed",
+      "en": "**Save a theme for your next deck.** In the terminal version, you can add your logo and choose fonts and colors for the whole presentation. Your agent can reuse those choices next time."
     },
     "alt:pitch:app:openslide.rev.qa[1].sources[0]": {
       "h": "2ac7aabe8add",

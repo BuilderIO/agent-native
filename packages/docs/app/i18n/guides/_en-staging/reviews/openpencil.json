@@ -6,8 +6,8 @@
       "en": "OpenPencil review 2027: Can it replace Figma?"
     },
     "rev:openpencil:edition": {
-      "h": "c4815e2d0f82",
-      "en": "December 2026 · File checks in OpenPencil 0.18.0’s desktop app. Get installs a web edition inside Agent-Native."
+      "h": "72f2560678de",
+      "en": "Reviewed December 2026"
     },
     "rev:openpencil:intro": {
       "h": "8ff9cbc625f0",
@@ -30,8 +30,8 @@
       "en": "**The layers on the left and selection settings on the right will look familiar.** You can reuse existing styles and set variables for colors and sizes, but you can’t create new text or color styles."
     },
     "rev:openpencil:result": {
-      "h": "bbba2aaca188",
-      "en": "OpenPencil’s documentation lists code export for HTML, React and Vue."
+      "h": "2051408745b5",
+      "en": "Select a heading to see its size, line height and color. OpenPencil shows Design JSX where Figma shows CSS."
     },
     "rev:openpencil:snag": {
       "h": "399fa9787c01",
@@ -42,8 +42,8 @@
       "en": "Features"
     },
     "rev:openpencil:tradeoff": {
-      "h": "7b5d17a09034",
-      "en": "Auto layout, components and variables are documented, **but screen-to-screen prototype links aren’t supported yet.** The Agent-Native version also leaves out live rooms and hosted libraries."
+      "h": "526c019af43f",
+      "en": "**You can’t link screens into a prototype.** You can use auto layout, components and variables here, but live rooms and hosted libraries are unavailable."
     },
     "rev:openpencil:takeaway": {
       "h": "30ec72cf568c",
@@ -70,8 +70,8 @@
       "en": "**You can work offline.** Local designs can be edited without signing in."
     },
     "rev:openpencil:v.good[2]": {
-      "h": "f02c1a7063d4",
-      "en": "**AI is optional.** OpenPencil lists paid service keys and a desktop connection to ChatGPT, neither of which we tried."
+      "h": "851757b04a4d",
+      "en": "**AI is optional.** You can use a paid service key or connect the desktop app to ChatGPT. We haven’t tried either."
     },
     "rev:openpencil:v.bad[0]": {
       "h": "de9dfadb5c0e",
@@ -110,8 +110,8 @@
       "en": "Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
     "rev:openpencil:method[1][0]": {
-      "h": "b57c335eb446",
-      "en": "We tried 21 designs in OpenPencil 0.18.0’s desktop app and saved 20 copies on the Mac. One design timed out on Linux, and we didn’t count its repeat."
+      "h": "dbf546845db8",
+      "en": "Get installs the web app. We tried 21 designs in OpenPencil 0.18.0’s desktop app and saved 20 copies on the Mac. One design timed out on Linux, and we didn’t count its repeat."
     },
     "rev:openpencil:method[2][0]": {
       "h": "66a07647c154",
@@ -166,8 +166,8 @@
       "en": "Can a teammate pick up the file in Figma?"
     },
     "rev:openpencil:compat.body": {
-      "h": "931185351562",
-      "en": "OpenPencil’s guide warns that **colors, text and parts of components can change** in complex designs even if you didn’t edit them."
+      "h": "38701674b697",
+      "en": "**Colors, text and parts of components can change** in complex designs even if you didn’t edit them."
     },
     "rev:openpencil:compat.evidence": {
       "h": "e818ccb1977c",
@@ -194,24 +194,24 @@
       "en": "19 of 20 matched in Figma"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "c68932f9666b",
-      "en": "Figma opened all 20 copies from OpenPencil 0.18.0 on the Mac, and 19 matched apart from our edit. All 11 designs we could judge on opening looked different in OpenPencil, and another design timed out in the Linux app."
+      "h": "71d1cfb7c6e9",
+      "en": "Figma opened all 20 copies from OpenPencil on the Mac, and 19 matched apart from our edit. All 11 designs we could judge on opening looked different in OpenPencil, and another design timed out in the Linux app."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
       "en": "Styles stay, libraries don’t connect"
     },
     "rev:openpencil:compat.table.row[1].c[1]": {
-      "h": "855051e2baf1",
-      "en": "OpenPencil’s guide says existing styles still work, but you can’t create new text or color styles. For updates across a team, stay with Figma because OpenPencil **can’t connect to Figma’s shared libraries**."
+      "h": "9e309525727e",
+      "en": "Existing styles still work, but you can’t create new text or color styles. For updates across a team, stay with Figma because OpenPencil **can’t connect to Figma’s shared libraries**."
     },
     "rev:openpencil:compat.table.row[2].c[0]": {
       "h": "74e8477e28e0",
       "en": "Not supported"
     },
     "rev:openpencil:compat.table.row[2].c[1]": {
-      "h": "d2189e03d7f0",
-      "en": "**You can’t install Figma’s plugins**; someone who codes can run small Figma scripts instead."
+      "h": "dc6d0870f7fd",
+      "en": "**You can’t install Figma’s plugins.** Someone who codes can run small Figma scripts instead."
     },
     "rev:openpencil:story:edit-a-figma-file.heading": {
       "h": "e4ba303ef0d7",
@@ -254,8 +254,8 @@
       "en": "**Reusing a component is easier than running a team library.** The IT-Wallet header has options for Color, Navigation and User Status, but the same five font warnings still apply."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "8549fe492fd1",
-      "en": "OpenPencil says you can reuse styles but can’t create new text or color styles. Stay with Figma to publish a change across files because OpenPencil can’t connect to Figma’s shared libraries."
+      "h": "7574a905c754",
+      "en": "You can reuse styles but can’t create new text or color styles. Stay with Figma to publish a change across files because OpenPencil can’t connect to Figma’s shared libraries."
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -326,8 +326,8 @@
       "en": "Figma shows CSS, with the last line cut off here. OpenPencil shows Design JSX."
     },
     "rev:openpencil:story:developer-handoff.b[2].t[0]": {
-      "h": "46c4c16e81c9",
-      "en": "For measurements across a layout, Figma has a fuller inspect view, and full Dev Mode requires a Dev or Full seat. OpenPencil documents HTML, React and Vue export, but we haven’t tried reusing that code."
+      "h": "953be25eb75b",
+      "en": "For measurements across a layout, Figma has a fuller inspect view, and full Dev Mode requires a Dev or Full seat. OpenPencil offers HTML, React and Vue export, but we haven’t tried reusing that code."
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "08ffd4965008",
@@ -410,8 +410,8 @@
       "en": "What can I export from OpenPencil?"
     },
     "rev:openpencil:qa[4][1]": {
-      "h": "e632d4f0d160",
-      "en": "**PNG, JPG, WebP, SVG, PDF and PowerPoint**, according to its documentation."
+      "h": "659ac0497004",
+      "en": "You can export **PNG, JPG, WebP, SVG, PDF and PowerPoint**."
     },
     "rev:openpencil:qa[4][2]": {
       "h": "b40423d89f28",
@@ -446,8 +446,8 @@
       "en": "Can someone edit a file with me?"
     },
     "rev:openpencil:qa[7][1]": {
-      "h": "d4502527390b",
-      "en": "**The Agent-Native edition leaves live rooms out.** In the original app, OpenPencil says anyone with the link can edit without an account while someone with the file stays online."
+      "h": "39678d98e559",
+      "en": "**Live rooms aren’t available here.** In OpenPencil’s own app, anyone with the link can edit without an account while someone with the file stays online."
     },
     "rev:openpencil:qa[7][2]": {
       "h": "6e731bd2749a",
@@ -494,8 +494,8 @@
       "en": "OpenPencil works directly with local Figma files. Use Save As to keep the original."
     },
     "rev:openpencil:note:save-figma": {
-      "h": "5ac60adaa5e4",
-      "en": "OpenPencil’s guide recommends checking complex designs in Figma before you send them back."
+      "h": "8addeb8e626b",
+      "en": "Check complex designs in Figma before you send them back."
     },
     "rev:openpencil:note:components": {
       "h": "7ed32cc3e590",

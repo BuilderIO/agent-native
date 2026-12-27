@@ -2,8 +2,8 @@
   "slug": "google-calendar",
   "units": {
     "alt:google-calendar:lead": {
-      "h": "26f3d15255c4",
-      "en": "Google Calendar already lets people book time with you. Thunderbird is a free calendar app that can show your Google events on your computer.\n\nWe make Agent-Native Calendar, which works with those same calendars. **What do you gain by opening a second app, and when is Google Calendar enough?**"
+      "h": "a80a46659d0d",
+      "en": "**Thinking of opening a second calendar app: what would you gain that Google Calendar does not already give you?** Google Calendar lets people book time with you. Thunderbird is a free calendar app that can show your Google events on your computer, and Agent-Native Calendar, which we make, works with those same calendars."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
