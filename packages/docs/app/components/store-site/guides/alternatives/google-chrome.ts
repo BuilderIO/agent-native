@@ -315,6 +315,12 @@ export const googleChromeAlternatives: AlternativesGuide = {
           width: 2312,
           height: 1636,
         },
+        {
+          src: "/store-preview/guides/google-chrome/firefox-mars.webp",
+          alt: "Firefox on macOS with Earth and Mars tabs open on NASA's Mars page, with the science.nasa.gov address bar visible above a close-up photo of Mars and text calling it the fourth planet from the Sun",
+          width: 2312,
+          height: 1636,
+        },
       ],
       review: {
         intro:
