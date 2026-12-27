@@ -271,7 +271,7 @@ export const marktext: AppGuide = {
     "one-document":
       "People have asked for this in both apps, and the requests are still open.",
     "daily-count":
-      "Both count the words in a document. We found no daily total in MarkText’s code, and Typora has none built in either: its guide lists only document counts, and counting by day is a separate add-on from its makers.",
+      "Both count the words in a document. We found no daily total in MarkText’s code, and Typora has none built in either: its guide lists only document counts. Its makers’ Writing Stats add-on counts the words you write each day, but it needs the Typora 2.0 beta.",
     "format-in-place":
       "Both format your writing as you type. Some symbols stay visible, and others come back when you edit that part of the page.",
     tables:

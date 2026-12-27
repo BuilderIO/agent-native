@@ -159,10 +159,11 @@ export const typora: GuideData = {
         sources: [
           "https://support.typora.io/Word-Count/",
           "https://typora.io/releases/stable",
+          "https://extensions.typora.io/typora.writing-stats/",
           "https://github.com/marktext/marktext/blob/v0.24.0/packages/desktop/src/renderer/src/components/titleBar/documentStatistics.vue",
           "https://docs.zettlr.com/en/scientific-technical/writing-statistics.html",
         ],
-        note: "Typora and MarkText count the words in a document, but neither keeps a daily total. Typora’s guide lists only document counts, its release history adds no daily count, and counting by day is a separate add-on from its makers.",
+        note: "Typora and MarkText count the words in a document, but neither keeps a daily total. Typora’s guide lists only document counts, and its release history adds no daily count. Its makers’ Writing Stats add-on counts the words you write each day, but it needs the Typora 2.0 beta.",
         tested: [2],
       },
       {
