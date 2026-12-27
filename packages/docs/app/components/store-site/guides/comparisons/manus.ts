@@ -145,11 +145,12 @@ export const manus: GuideData = {
   feedback: [
     {
       name: "Manus",
-      love: "Exploring ideas and making reports. One person used it for that “for months”.",
-      miss: "A lower price. One person says it “ends up being expensive”.",
+      love: "**Exploring ideas and making reports.** One person used it for that “for months”.",
+      miss: "**A lower price.** One person says it “ends up being expensive”.",
       quotes: [
         {
           text: "used it for months for exploring ideas, making reports",
+          emphasis: "used it for months for exploring ideas",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48094286",
         },
@@ -163,8 +164,8 @@ export const manus: GuideData = {
     },
     {
       name: "OpenClaw",
-      love: "Small daily chores and a memory they own. One person uses it for to-do lists and Chinese vocabulary, and “now it uses about 25¢ per week”.\n\nAnother keeps it on an old MacBook for weekly summaries, and likes that you “send one message from my phone and it does something probably productive”.",
-      miss: "Reliability and restraint. One person who gave up on it and on Hermes, a similar agent, says “it seems to fall apart when you give it any real work”.\n\nOf a first day with an expensive model, another says “it costs me ~$500”.",
+      love: "**Small daily chores and a memory they own.** One person uses it for to-do lists and Chinese vocabulary, and “now it uses about 25¢ per week”.\n\nAnother keeps it on an old MacBook for weekly summaries, and likes that you “send one message from my phone and it does something probably productive”.",
+      miss: "**Reliability and restraint.** One person who gave up on it and on Hermes, a similar agent, says “it seems to fall apart when you give it any real work”.\n\nOf a first day with an expensive model, another says “it costs me ~$500”.",
       quotes: [
         {
           text: "now it uses about 25¢ per week",
@@ -196,37 +197,37 @@ export const manus: GuideData = {
   questions: [
     [
       "Is OpenClaw really free?",
-      "The app is free. A hosted model can charge by usage. Running a model on your own computer avoids that bill.",
+      "**The app is free.** A hosted model can charge by usage, while running a model on your own computer avoids that bill.",
       "OpenClaw’s documentation",
       "https://docs.openclaw.ai/",
     ],
     [
       "Is it safe to give OpenClaw my email?",
-      "Be careful. A web page or message can contain instructions meant to trick an AI. Start with a separate account that holds nothing important, and don’t give it a way to pay.",
+      "**Be careful.** A web page or message can contain instructions meant to trick an AI. Start with a separate account that holds nothing important, and don’t give it a way to pay.",
       "OpenClaw security",
       "https://docs.openclaw.ai/gateway/security",
     ],
     [
       "Is it safe to give Hermes Agent access to my computer?",
-      "Hermes Agent can run commands and edit files. A page or message could trick it into doing something you didn’t ask for. Keep command approvals on and limit access to the files the job needs.",
+      "**Keep command approvals on.** Hermes Agent can run commands and edit files, and a page or message could trick it. Limit access to the files the job needs.",
       "Hermes Agent on security",
       "https://github.com/NousResearch/hermes-agent/blob/ce69b19d5a112c46094d329e214268646cb4cf3d/apps/docs/content/en/user-guide/security.md",
     ],
     [
       "Can OpenClaw work while my laptop is asleep?",
-      "Not on that laptop. Run it on a computer or server that stays on.",
+      "**Not on that laptop.** Run it on a computer or server that stays on.",
       "Running OpenClaw on another machine",
       "https://docs.openclaw.ai/gateway/remote",
     ],
     [
       "Does OpenClaw use my own Chrome logins?",
-      "Only if you choose that. By default it uses its own separate browser. If you connect your own Chrome through the extension, it won’t ask each time.",
+      "**Only if you choose that.** By default it uses its own separate browser. If you connect your own Chrome through the extension, it won’t ask each time.",
       "OpenClaw browser profiles",
       "https://docs.openclaw.ai/tools/browser/profiles",
     ],
     [
       "Is Manus still owned by Meta?",
-      "No. Manus confirmed on September 1, 2026 that it’s an independent company again.",
+      "**No.** Manus confirmed on September 1, 2026 that it’s an independent company again.",
       "Manus’s announcement",
       "https://manus.im/blog/manus-resumes-independent-operations",
     ],
