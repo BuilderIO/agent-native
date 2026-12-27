@@ -9,8 +9,8 @@
       "t": "Stand: Dezember 2026"
     },
     "rev:squoosh:intro": {
-      "h": "ed720687c3e6",
-      "t": "Squoosh komprimiert Bilder direkt im Browser und zeigt das Original neben dem Ergebnis. **Wie klein lässt sich ein Foto machen**, bevor feine Details verloren gehen?"
+      "h": "b2c40a3dc687",
+      "t": "**Wie stark können Sie ein Foto verkleinern**, bevor feine Details verloren gehen, ohne es auf den Server eines anderen hochzuladen? Und lohnt es sich, jedes Bild von Hand anzupassen, wenn Sie dafür TinyPNGs Stapelverarbeitung aufgeben?"
     },
     "rev:squoosh:choice": {
       "h": "f772448a6e07",
@@ -57,8 +57,8 @@
       "t": "Mit Squoosh können Sie ein Foto im Browser verkleinern und sehen, wie viele Details dabei verloren gehen, bevor Sie es speichern. TinyPNG verarbeitet bis zu 20 Bilder pro kostenloser Sitzung."
     },
     "rev:squoosh:v.intro": {
-      "h": "ed720687c3e6",
-      "t": "Squoosh komprimiert Bilder direkt im Browser und zeigt das Original neben dem Ergebnis. **Wie klein lässt sich ein Foto machen**, bevor feine Details verloren gehen?"
+      "h": "b2c40a3dc687",
+      "t": "**Wie stark können Sie ein Foto verkleinern**, bevor feine Details verloren gehen, ohne es auf den Server eines anderen hochzuladen? Und lohnt es sich, jedes Bild von Hand anzupassen, wenn Sie dafür TinyPNGs Stapelverarbeitung aufgeben?"
     },
     "rev:squoosh:v.good[0]": {
       "h": "dbc449ba50f8",

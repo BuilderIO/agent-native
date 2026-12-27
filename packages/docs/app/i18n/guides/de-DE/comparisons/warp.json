@@ -9,8 +9,8 @@
       "t": "**Der Unterschied zeigt sich, wenn Sie zu einem alten Befehl zurückgehen.** Warp gibt jedem Ergebnis seine eigene Box, mit einem Menü, um es zu kopieren oder zu teilen. Mit Ghostty wählen Sie aus, was ein Befehl druckte. Mit iTerm2 können Sie einen Befehl anklicken und nur seine Ausgabe durchsuchen. "
     },
     "alt:warp:orig.intro": {
-      "h": "cd874de8d922",
-      "t": "Warp ist ein Terminal, das um Blöcke und einen Texteditor neu aufgebaut ist, mit einem integrierten Coding-Agenten."
+      "h": "52253da63095",
+      "t": "Warp ist ein Terminal mit **Befehlsblöcken und einem Texteditor**, in das ein Coding-Agent integriert ist."
     },
     "alt:warp:orig.slides[0].alt": {
       "h": "d71ec782ea31",

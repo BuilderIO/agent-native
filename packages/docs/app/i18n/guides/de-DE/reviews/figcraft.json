@@ -9,8 +9,8 @@
       "t": "Überprüft im Dezember 2026 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "0057b32632cc",
-      "t": "Mit FigCraft können Sie kostenlos und offline Websites gestalten und klickbare Prototypen erstellen. Schwierig wird es, wenn ein Team **denselben Button über mehrere Dateien hinweg synchron halten muss**."
+      "h": "139f8388c29a",
+      "t": "Ihr Team ändert die Farbe eines Buttons, der in einem Dutzend Designs verwendet wird. **Wird jede Kopie aktualisiert**, auch in einer anderen Datei?"
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -57,8 +57,8 @@
       "t": "FigCraft ist eine kostenlose Open-Source-Design-App, die offline funktioniert. Sie bietet Zeichenwerkzeuge, Prototypen und die Übergabe an Entwickler. Beim Export einer Figma-Datei können jedoch Notizen und Musterfüllungen verloren gehen."
     },
     "rev:figcraft:v.intro": {
-      "h": "0057b32632cc",
-      "t": "Mit FigCraft können Sie kostenlos und offline Websites gestalten und klickbare Prototypen erstellen. Schwierig wird es, wenn ein Team **denselben Button über mehrere Dateien hinweg synchron halten muss**."
+      "h": "139f8388c29a",
+      "t": "Ihr Team ändert die Farbe eines Buttons, der in einem Dutzend Designs verwendet wird. **Wird jede Kopie aktualisiert**, auch in einer anderen Datei?"
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",

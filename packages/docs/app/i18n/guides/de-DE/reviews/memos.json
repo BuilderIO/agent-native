@@ -53,8 +53,8 @@
       "t": "Memos ist ein privater Stream mit kurzen Notizen, Checklisten, Tabellen und Tags, den Sie auf einem Computer oder Server betreiben. Erfahren Sie, was ein Umzug von Apple Notes bedeutet."
     },
     "rev:memos:v.intro": {
-      "h": "7579e57ca0c7",
-      "t": "Memos sammelt kurze Notizen und Checklisten in einer durchsuchbaren Übersicht. Wenn Sie es selbst betreiben, haben Sie die Kontrolle darüber, **dass Ihre Notizen verfügbar und gesichert bleiben**."
+      "h": "329b036d5b8e",
+      "t": "Wenn Sie Ihren eigenen Notiz-Feed betreiben, sind Sie dafür verantwortlich, **dass jede Notiz verfügbar und gesichert bleibt**. Ihr Apple-Notes-Archiv wird außerdem nicht automatisch importiert, und gemeinsame Checklisten funktionieren anders."
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",

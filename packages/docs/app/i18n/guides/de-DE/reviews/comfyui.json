@@ -9,8 +9,8 @@
       "t": "Geprüft im Dezember 2026"
     },
     "rev:comfyui:intro": {
-      "h": "2bfdda45401f",
-      "t": "Mit ComfyUI können Sie die Schritte verbinden, mit denen aus einer Eingabeaufforderung ein Bild wird. Wenn das erste Produktfoto passt, wie viel Arbeit steckt dann darin, **die Bearbeitung auf einen ganzen Katalog zu übertragen**?"
+      "h": "ccdaec4f225b",
+      "t": "Sobald das erste Produktfoto passt, wie viel Aufwand ist nötig, um **dieselbe Bearbeitung auf einen ganzen Katalog anzuwenden**? Und reicht die Leistung Ihrer Hardware aus, wenn Sie die KI-Modelle selbst bereitstellen?"
     },
     "rev:comfyui:choice": {
       "h": "e0f3c0cf64d0",
@@ -57,8 +57,8 @@
       "t": "Mit ComfyUI können Sie die Schritte hinter einem Bild speichern und kostenlos wiederverwenden. Lohnt sich der zusätzliche Einrichtungsaufwand, wenn Sie in Midjourney einfach mit einem Satz loslegen können?"
     },
     "rev:comfyui:v.intro": {
-      "h": "2bfdda45401f",
-      "t": "Mit ComfyUI können Sie die Schritte verbinden, mit denen aus einer Eingabeaufforderung ein Bild wird. Wenn das erste Produktfoto passt, wie viel Arbeit steckt dann darin, **die Bearbeitung auf einen ganzen Katalog zu übertragen**?"
+      "h": "ccdaec4f225b",
+      "t": "Sobald das erste Produktfoto passt, wie viel Aufwand ist nötig, um **dieselbe Bearbeitung auf einen ganzen Katalog anzuwenden**? Und reicht die Leistung Ihrer Hardware aus, wenn Sie die KI-Modelle selbst bereitstellen?"
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",

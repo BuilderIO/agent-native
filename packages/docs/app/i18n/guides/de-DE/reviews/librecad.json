@@ -53,8 +53,8 @@
       "t": "LibreCAD erstellt 2D-Pläne und Bauteile, die Sie als DXF austauschen und als maßstabsgetreues PDF-Blatt drucken können. Erfahren Sie, wie gut Blätter, Einheiten und Texte beim Hin- und Herwechseln erhalten bleiben."
     },
     "rev:librecad:v.intro": {
-      "h": "a4598e0c4418",
-      "t": "Mit LibreCAD können Sie eine Wand verschieben, ihre Maße aktualisieren und einen Grundriss maßstabsgetreu drucken. **Sehen die Blätter noch richtig aus**, wenn Ihr Kunde die Zeichnung erneut öffnet?"
+      "h": "f4bbcf337f2c",
+      "t": "Sie verschieben eine Wand im Grundriss und schicken die Zeichnung an Ihren Kunden zurück. **Sind noch alle Pläne vorhanden**, wenn er die Datei in AutoCAD öffnet?"
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",

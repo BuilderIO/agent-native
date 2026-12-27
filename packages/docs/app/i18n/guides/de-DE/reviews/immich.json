@@ -9,8 +9,8 @@
       "t": "Stand: Dezember 2026 · Selbst gehostetes Immich"
     },
     "rev:immich:intro": {
-      "h": "cff2bc48af16",
-      "t": "Mit Immich können Sie die Fotos Ihrer Familie auf Ihren eigenen Laufwerken speichern. Wenn die ganze Familie die App nutzt, übernehmen Sie auch **die Aufgabe, die Backups für alle am Laufen zu halten**."
+      "h": "3c1cd0f25379",
+      "t": "Wenn ein Computer die Handys der ganzen Familie sichert, ist **der Schutz der Alben und Namen** genauso wichtig wie das Speichern der Fotos."
     },
     "rev:immich:choice": {
       "h": "4d72c5faaeaa",
@@ -57,8 +57,8 @@
       "t": "Die Vollversion von Immich sichert Fotos vom Smartphone auf einem Server, den Sie selbst betreiben. Außerdem können Sie sie nach Gesichtern oder Beschreibungen finden."
     },
     "rev:immich:v.intro": {
-      "h": "cff2bc48af16",
-      "t": "Mit Immich können Sie die Fotos Ihrer Familie auf Ihren eigenen Laufwerken speichern. Wenn die ganze Familie die App nutzt, übernehmen Sie auch **die Aufgabe, die Backups für alle am Laufen zu halten**."
+      "h": "3c1cd0f25379",
+      "t": "Wenn ein Computer die Handys der ganzen Familie sichert, ist **der Schutz der Alben und Namen** genauso wichtig wie das Speichern der Fotos."
     },
     "rev:immich:v.good[0]": {
       "h": "75473c53afd9",

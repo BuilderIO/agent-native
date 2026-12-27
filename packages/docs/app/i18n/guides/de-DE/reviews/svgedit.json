@@ -9,8 +9,8 @@
       "t": "Überprüft im Dezember 2026"
     },
     "rev:svgedit:intro": {
-      "h": "4048b5438a5b",
-      "t": "Mit SVG-Edit können Sie ein Symbol im Browser ändern oder den Code direkt bearbeiten. Selbst eine kleine Korrektur kann bedeuten, **jede Kurve und jeden Schatten** rund um den geänderten Bereich zu erhalten."
+      "h": "aca4f6e826ce",
+      "t": "Wenn Sie eine Farbe oder Beschriftung in einer Zeichnung ändern, bleiben dann **alle Kurven, Schriftarten und Schatten erhalten**, wenn sie wieder in Illustrator geöffnet oder an einen Entwickler weitergegeben wird?"
     },
     "rev:svgedit:choice": {
       "h": "200eb27d1fd8",
@@ -57,8 +57,8 @@
       "t": "Mit SVG-Edit können Sie Symbole und Logos schnell ändern. Erfahren Sie, wo die Grenzen bei eigenen Illustrationen, Illustrator-Dateien und Drucksachen liegen."
     },
     "rev:svgedit:v.intro": {
-      "h": "4048b5438a5b",
-      "t": "Mit SVG-Edit können Sie ein Symbol im Browser ändern oder den Code direkt bearbeiten. Selbst eine kleine Korrektur kann bedeuten, **jede Kurve und jeden Schatten** rund um den geänderten Bereich zu erhalten."
+      "h": "aca4f6e826ce",
+      "t": "Wenn Sie eine Farbe oder Beschriftung in einer Zeichnung ändern, bleiben dann **alle Kurven, Schriftarten und Schatten erhalten**, wenn sie wieder in Illustrator geöffnet oder an einen Entwickler weitergegeben wird?"
     },
     "rev:svgedit:v.good[0]": {
       "h": "bacccf70c78d",

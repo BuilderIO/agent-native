@@ -53,8 +53,8 @@
       "t": "DBeaver Community ist ein kostenloser SQL-Editor, der mehrere Datenbanken in einem Fenster vereint. Er zeigt Verknüpfungen zwischen Tabellen und eine Vorschau von Änderungen als SQL, bevor sie ausgeführt werden. Beim Umbenennen einer Spalte in mehreren Abfragen ist Vorsicht gefragt, und Diagramme aus Abfrageergebnissen gibt es nur gegen Aufpreis."
     },
     "rev:dbeaver:v.intro": {
-      "h": "4b05f0547538",
-      "t": "Mit DBeaver Community können Sie Tabellen durchsuchen, SQL schreiben und Zeilen in einem Fenster bearbeiten. **Können Sie vor dem Speichern genau erkennen, welche Daten sich ändern?**"
+      "h": "90634b1adca6",
+      "t": "Sie haben eine Zelle in einer Live-Datenbank geändert. Können Sie vor dem Speichern **das SQL prüfen, das DBeaver ausführt**?"
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",

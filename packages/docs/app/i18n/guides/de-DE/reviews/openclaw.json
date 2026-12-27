@@ -57,8 +57,8 @@
       "t": "OpenClaw führt einen KI-Assistenten auf einem Computer aus, den Sie verwalten. Welche Edition Sie wählen, entscheidet darüber, ob er nach einem Zeitplan arbeiten kann."
     },
     "rev:openclaw:v.intro": {
-      "h": "c224a34279e5",
-      "t": "OpenClaw ist ein kostenloser Assistent, der mit einem Modell deiner Wahl auf deinem eigenen Computer läuft. Wenn du jeden Morgen einen fertigen Bericht vorfinden möchtest, überlege, **was passiert, während dein Laptop im Ruhezustand ist**."
+      "h": "fa548ce36e1f",
+      "t": "Wenn morgens schon ein Bericht auf einen Assistenten warten soll, überlegen Sie, **was passiert, während Ihr Laptop im Ruhezustand ist**. Wenn Sie OpenClaw selbst betreiben, sind Sie außerdem für Modellkosten, Berechtigungen und die Version mit Zeitplänen verantwortlich."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
