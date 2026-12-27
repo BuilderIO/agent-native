@@ -572,14 +572,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:reviews/mermaid:Lucidchart:Performance.s": {
-      "h": "9922ce507d89",
-      "t": "添加表格可能是编辑文本，也可能是绘制形状，因此这些应用做的事情可能不同。"
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
     "rev:mermaid:compat.table.row[3].c[0]": {
       "h": "c72ec2682ba5",
       "t": "分享时的快照"

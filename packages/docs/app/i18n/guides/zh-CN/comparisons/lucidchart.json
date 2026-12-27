@@ -669,8 +669,8 @@
       "t": "如果你的图表源于对话，且速度比精美更重要，就切换到 Excalidraw。\n\n如果你的图表属于文档或代码且经常变化，就切换到 Mermaid Live Editor。\n\n如果你主要设计数据库，就切换到 drawDB。\n\n需要用模板构建正式图表时，请选择 draw.io。\n\n**如果你的团队共享着一个正式图表库**，需要其云图标和业务图标，或者需要交换 Visio 文件，请继续使用 Lucidchart。导出为 Visio 需要付费套餐。\n\n如果负担不起重建的成本，就保留原文件。"
     },
     "cmp:lucidchart:method": {
-      "h": "d1eb98808e65",
-      "t": "Lucid 的发布说明涵盖多个应用。我们无法确认 Lucidchart 本身在哪些月份有更新，因此没有给 Lucidchart 的开发情况评分。\n\n在 drawDB 中，我们使用了一个虚构的数据库。我们用鼠标添加了一张表，输入一张 crew 表，并将它连接到 flights 表。我们没有亲自使用过 Lucidchart，而是参考了 Lucid 的文档和用户反馈。\n\n我们根据 draw.io 的公开代码和文档检查了它的功能。我们尝试在网页版编辑器中打开 10 个 Lucidchart VSDX 文件和 10 个较早的 VDX 文件。只有 VSDX 测试计入评分。"
+      "h": "8180e093af0e",
+      "t": "Lucid 的发行说明涵盖多个应用。我们无法判断哪些月份 Lucidchart 本身有变更，因此 Lucidchart 的 Development 未评级。\n\n在 drawDB 中，我们使用了虚构的数据库。我们用鼠标添加一个表，输入一个机组表格并将其与航班表格关联。我们在网页上对 Lucidchart 进行计时。我们的功能说明也参考了 Lucid 的文档和使用者报告。\n\n我们通过 draw.io 的公开代码和文档核查了其功能。我们尝试在网页编辑器中打开 10 个 Lucidchart VSDX 文件和 10 个较旧的 VDX 文件。只有 VSDX 测试计入评分。"
     },
     "cmp:lucidchart:row:flowcharts.note": {
       "h": "48959d3ac42b",
@@ -869,20 +869,20 @@
       "t": "Hacker News，2025"
     },
     "cmp:lucidchart:trial.scope": {
-      "h": "289b1890d2c8",
-      "t": "八张座位表、三轮测试的总耗时中位数 · 2026 年 12 月 26 日"
+      "h": "2d40577dd474",
+      "t": "2026 年 12 月 27 日 · Mac"
     },
     "cmp:lucidchart:trial.summary": {
-      "h": "d4f91266d8ec",
-      "t": "Excalidraw 在三项任务中都更快。重新排列大型座位表时，**撤销操作带来的差异最大**。Excalidraw 每张表约耗时 0.17 秒，draw.io 约耗时 0.37 秒。"
+      "h": "501a415f7550",
+      "t": "Lucidchart 导出 PDF 的速度更快。draw.io 打开和导入图表的速度更快。本次测试中，Lucidchart 获 D 级，draw.io 获 C 级。12 月 26 日的座位图测试采用了不同的任务。"
     },
     "cmp:lucidchart:trial.method": {
-      "h": "5933354f771b",
-      "t": "2026 年 12 月 26 日，我们在自己的测试页面中离线运行了 draw.io 33.0.9 完整网页版编辑器和 Excalidraw 0.18.1 的本地副本。测试使用一台配备 10 核 CPU、16 GB 内存并运行 macOS 26.6.2 的 M4 Mac mini，搭配无头模式的 Chrome 159.0.8154.113。我们轮流让两个编辑器先运行。文中每项耗时均取三轮总耗时的中间值，每轮包含八张座位表。每张表相差不超过 100 ms 的成绩视为相同，因此只有撤销操作耗时让 draw.io 扣分。在一张有 3,240 个座位的表上，Excalidraw 打开图表快约 31 ms，移动所有座位快约 49 ms。第一轮中，Excalidraw 两次撤销各耗时约 0.4 秒。我们保留了这两次记录。每项操作的计时从开始到图表完成显示且页面恢复响应为止。拖动前，我们先选中了座位。打开图表的耗时包含 Chrome 询问是否离开已编辑的 draw.io 图表的时间。我们自动确认了提示；另行检查发现，每次提示约耗时 11 ms，且不会影响评分。此次测试没有包含 Lucidchart。测试结果不适用于托管服务、draw.io 桌面应用，也不适用于包含文字和连接线的图表。"
+      "h": "7bec33ba5ff3",
+      "t": "我们在同一台 M4 Mac 的 Chrome 上使用了同一个包含 80 个形状和 79 个连接器的虚构图表。两款应用都在线运行，计时包含连接时间。本次测试期间，我们没有记录 Mac 是否有其他程序在忙碌运行。导入 .drawio 文件对 draw.io 有利，因为这是该应用的自有格式。我们使用其标准文件输入框，并禁用了浏览器较新的文件选择器。对于 Lucidchart，我们将导入等待时间计入从点击“打开文档”到图表出现之间的等待时间，不包括点击之前的间隔。免费版在我们拥有超过三个文档后，将原始图表设为只能查看。我们在原始计时在绘图稳定前停止后，重新对 draw.io 导入计时。我们重复进行了一次点错的 PDF 菜单点击。免费版的限制阻止了两次更多的 Lucidchart PDF 运行，因此它共有五次。我们保留了全部七轮 draw.io PDF 测试，每轮耗时 3 到 4 秒或 9 到 11 秒。我们无法确定原因。draw.io 在 74.86 分时低于 B 级 0.14 分。每次去掉一轮后重新计算，draw.io 的分数为 71.9 到 83.3，Lucidchart 为 20.0 到 22.6，始终为 D 级。"
     },
     "cmp:lucidchart:trial.gn[draw.io]": {
-      "h": "0db3d86579e0",
-      "t": "draw.io 勉强拿到 A。去掉第一轮，它就会得 B。每次单独去掉一轮，得分范围为 89.9 到 93.0。我们用八张座位表对 draw.io 和 Excalidraw 进行评分，每张表有 3,240 个座位。两个编辑器都在本地离线运行。此次测试没有包含 Lucidchart。Excalidraw 的 A 级成绩来自与 tldraw 的另一项测试。"
+      "h": "4290c2267e00",
+      "t": "非常接近。draw.io 在 74.86 分时略低于 B 级。它在不到半秒内打开并导入了图表，但 PDF 导出时间在 3.3 到 11.1 秒之间波动。"
     },
     "cmp:lucidchart:qa[0][0]": {
       "h": "1004f8544c3c",
@@ -984,14 +984,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:alternatives/lucidchart:Lucidchart:Performance.s": {
-      "h": "6e07ce0cc0f1",
-      "t": "我们在本地副本上离线计时测试了 draw.io 和 Excalidraw。Lucidchart 在线运行且需要账号，因此没有纳入测试。"
-    },
-    "gr:alternatives/lucidchart:Lucidchart:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "cmp:lucidchart:speed[Excalidraw]": {
       "h": "ab4a110e76b5",
       "t": "Excalidraw 的速度评级来自我们与 tldraw 进行的座位图测试。两款编辑器均在我们自有的测试页面中离线运行，每张图有 3,240 个座位。Lucidchart 没有参与该测试。"
@@ -1023,6 +1015,38 @@
     "cmp:lucidchart:speed[Mermaid Live Editor]": {
       "h": "a328ba94802d",
       "t": "我们在 Linux 上对 Graphviz Online 和 Mermaid Live Editor 进行了计时对比。本次测试不包括 Lucidchart。"
+    },
+    "cmp:lucidchart:trial.metric": {
+      "h": "5c05fd0c9a94",
+      "t": "在 Mac 上打开、导入和导出图表"
+    },
+    "cmp:lucidchart:trial.gn[Lucidchart]": {
+      "h": "f01c5e0721ae",
+      "t": "Lucidchart 导入包含 80 个形状的图表耗时 7.4 秒，draw.io 为 0.3 秒。Lucidchart 导出 PDF 更快，用时 3.6 秒，draw.io 为 8.9 秒。"
+    },
+    "cmp:lucidchart:add[1].metric": {
+      "h": "9e7240a272cf",
+      "t": "离线制作八张座位图"
+    },
+    "cmp:lucidchart:add[1].gn[Lucidchart]": {
+      "h": "d4a40ec82380",
+      "t": "我们在 Chrome 中将 Lucidchart 与 draw.io 进行计时对比。表格中 draw.io 的等级来自与 Excalidraw 的单独对比测试。"
+    },
+    "cmp:lucidchart:add[1].scope": {
+      "h": "289b1890d2c8",
+      "t": "三轮测试中八张座位图的耗时中位数 · 2026年12月26日"
+    },
+    "cmp:lucidchart:add[1].summary": {
+      "h": "d4f91266d8ec",
+      "t": "Excalidraw 在三项任务中都更快。重新排布大型座位图时，**撤销操作带来的差异最大**。在 Excalidraw 中每张图约耗时 0.17 秒，在 draw.io 中约耗时 0.37 秒。"
+    },
+    "cmp:lucidchart:add[1].method": {
+      "h": "5933354f771b",
+      "t": "2026 年 12 月 26 日，我们在自己的测试页面中离线运行了 draw.io 33.0.9 完整网页版编辑器和 Excalidraw 0.18.1 的本地副本。测试使用一台配备 10 核 CPU、16 GB 内存并运行 macOS 26.6.2 的 M4 Mac mini，搭配无头模式的 Chrome 159.0.8154.113。我们轮流让两个编辑器先运行。文中每项耗时均取三轮总耗时的中间值，每轮包含八张座位表。每张表相差不超过 100 ms 的成绩视为相同，因此只有撤销操作耗时让 draw.io 扣分。在一张有 3,240 个座位的表上，Excalidraw 打开图表快约 31 ms，移动所有座位快约 49 ms。第一轮中，Excalidraw 两次撤销各耗时约 0.4 秒。我们保留了这两次记录。每项操作的计时从开始到图表完成显示且页面恢复响应为止。拖动前，我们先选中了座位。打开图表的耗时包含 Chrome 询问是否离开已编辑的 draw.io 图表的时间。我们自动确认了提示；另行检查发现，每次提示约耗时 11 ms，且不会影响评分。此次测试没有包含 Lucidchart。测试结果不适用于托管服务、draw.io 桌面应用，也不适用于包含文字和连接线的图表。"
+    },
+    "cmp:lucidchart:add[1].gn[draw.io]": {
+      "h": "0db3d86579e0",
+      "t": "draw.io 勉强拿到 A。去掉第一轮，它就会得 B。每次单独去掉一轮，得分范围为 89.9 到 93.0。我们用八张座位表对 draw.io 和 Excalidraw 进行评分，每张表有 3,240 个座位。两个编辑器都在本地离线运行。此次测试没有包含 Lucidchart。Excalidraw 的 A 级成绩来自与 tldraw 的另一项测试。"
     }
   }
 }

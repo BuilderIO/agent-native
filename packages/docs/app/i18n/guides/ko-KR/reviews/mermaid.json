@@ -572,14 +572,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/mermaid:Lucidchart:Performance.s": {
-      "h": "9922ce507d89",
-      "t": "표를 추가하는 작업은 텍스트 편집일 수도 있고 도형 그리기일 수도 있어 두 앱에서 같은 작업을 비교하기 어렵습니다."
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
     "rev:mermaid:compat.table.row[3].c[0]": {
       "h": "c72ec2682ba5",
       "t": "공유 시점의 스냅샷"

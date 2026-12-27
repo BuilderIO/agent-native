@@ -572,14 +572,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:reviews/mermaid:Lucidchart:Performance.s": {
-      "h": "9922ce507d89",
-      "t": "Eine Tabelle hinzuzufügen kann bedeuten, Text zu bearbeiten oder Formen zu zeichnen. Daher würden die Apps nicht dieselbe Aufgabe erfüllen."
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "rev:mermaid:compat.table.row[3].c[0]": {
       "h": "c72ec2682ba5",
       "t": "Momentaufnahme zur Freigabezeit"

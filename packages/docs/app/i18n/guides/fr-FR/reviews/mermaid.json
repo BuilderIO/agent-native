@@ -572,14 +572,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/mermaid:Lucidchart:Performance.s": {
-      "h": "9922ce507d89",
-      "t": "Ajouter un tableau peut consister à modifier du texte ou à dessiner des formes, les applications ne feraient donc pas le même travail."
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Pas encore testable"
-    },
     "rev:mermaid:compat.table.row[3].c[0]": {
       "h": "c72ec2682ba5",
       "t": "Instantané au moment du partage"
