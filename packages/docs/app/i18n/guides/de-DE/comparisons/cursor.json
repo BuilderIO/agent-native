@@ -871,6 +871,22 @@
     "cmp:cursor:trial.gn[Cursor]": {
       "h": "094c211b181d",
       "t": "Cursor brauchte 2,5 Sekunden, um 800.000 Zeilen zu sortieren und zu speichern. Zed brauchte 0,2. VS Code war bei allen drei Aufgaben mit großen Dateien etwa so langsam wie Cursor."
+    },
+    "cmp:cursor:add[0].scope": {
+      "h": "bbf1007bf70c",
+      "t": "Fünf Runden auf einem Mac · 27. Dezember 2026"
+    },
+    "cmp:cursor:add[0].metric": {
+      "h": "063ed07d8416",
+      "t": "Cursor und eigenständiger code-server"
+    },
+    "cmp:cursor:add[0].summary": {
+      "h": "8df52c0f08a6",
+      "t": "**Cursor war mit allen drei großen Änderungen früher fertig.** Eine ganze Datei in Großbuchstaben zu ändern dauerte in Cursor etwa halb so lange. Dieser Vergleich verwendet eigenständigen code-server. Die Bewertung für VS Code (OSS) in der Tabelle bezieht sich auf die in Agent-Native enthaltene Version."
+    },
+    "cmp:cursor:add[0].method": {
+      "h": "cb8df01baf99",
+      "t": "Cursor lief als die nicht angemeldete Grok Build 3.36.4 Desktop-App auf einem M4 Mac mit macOS 26.6.2. Wir haben code-server 4.150.0 (Code 1.150.0) direkt auf dem Mac ausgeführt, wobei Chrome ohne sichtbares Fenster lief. Beide starteten mit neuen Profilen. Eine Erweiterung hat jeden Befehl bis zum Speichern der Datei zeitlich erfasst. Wir haben den Text vorher ausgewählt und jede gespeicherte Datei anschließend überprüft. Wir haben zwei Runden hinzugefügt, weil die Großbuchstaben-Zeiten von Cursor um mehr als 15% variierten."
     }
   }
 }

@@ -871,6 +871,22 @@
     "cmp:cursor:trial.gn[Cursor]": {
       "h": "094c211b181d",
       "t": "Cursor 花了 2.5 秒排序 800,000 行並存檔。Zed 花了 0.2 秒。在三項大型檔案工作中，VS Code 的速度和 Cursor 大約一樣慢。"
+    },
+    "cmp:cursor:add[0].scope": {
+      "h": "bbf1007bf70c",
+      "t": "一台 Mac 上進行五輪測試 · 2026年12月27日"
+    },
+    "cmp:cursor:add[0].metric": {
+      "h": "063ed07d8416",
+      "t": "Cursor 和獨立版 code-server"
+    },
+    "cmp:cursor:add[0].summary": {
+      "h": "8df52c0f08a6",
+      "t": "**Cursor 更早完成全部三項大型編輯。** 將整個檔案改為大寫在 Cursor 中大約只花一半時間。此比較使用獨立版 code-server。表格中的 VS Code (OSS) 評級涵蓋 Agent-Native 內的版本。"
+    },
+    "cmp:cursor:add[0].method": {
+      "h": "cb8df01baf99",
+      "t": "Cursor 以未登入的 Grok Build 3.36.4 桌面應用程式形式，於配備 macOS 26.6.2 的 M4 Mac 上執行。我們直接在 Mac 上執行 code-server 4.150.0 (Code 1.150.0)，Chrome 在無可見視窗的情況下執行。兩者都從全新設定檔開始。擴充功能會為每項指令計時，直到檔案儲存為止。我們事先選取文字，並在之後檢查每個已儲存的檔案。我們增加了兩輪測試，因為 Cursor 的大寫轉換時間差異超過 15%。"
     }
   }
 }
