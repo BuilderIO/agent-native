@@ -25,12 +25,12 @@
       "t": "Lightroom과 비교하면 LightCraft는 어떤가요?"
     },
     "rev:lightcraft:body": {
-      "h": "3a1658eb720b",
-      "t": "**Lightroom 사용자라면 밝기, 색상, 효과, 디테일 조정 순서가 익숙하실 거예요.** Mac 앱은 아직 알파 버전이므로 다시 촬영할 수 없는 사진은 별도로 복사해 두세요."
+      "h": "38aff45384d6",
+      "t": "두 앱 모두 **필름스트립이 사진 아래에 있고 슬라이더가 오른쪽에 있습니다.** Mac 앱은 아직 알파 단계이므로, 다시 촬영할 수 없는 항목이 있다면 두 번째 복사본을 보관하세요."
     },
     "rev:lightcraft:result": {
-      "h": "e055f7e011de",
-      "t": "Mac에서 별점은 재시동 후에도 유지됐고 내보낸 JPEG에도 포함됐습니다."
+      "h": "591a5a54cff0",
+      "t": "Mac에서는 별점 평가가 재시작 후에도 유지되었고 내보낸 JPEG에도 그대로 남았습니다."
     },
     "rev:lightcraft:snag": {
       "h": "b69f3987a657",
@@ -93,32 +93,24 @@
       "t": "Mac용 LightCraft에서 연한 보라색 황야가 안개 낀 일출빛에 물든 모습. 아래에는 썸네일이 있고 오른쪽에는 빛과 색상 슬라이더가 있음"
     },
     "rev:lightcraft:slides[0].alt": {
-      "h": "2b9bfa61bf7e",
-      "t": "LightCraft에서 과일과 와인이 놓인 어두운 정물 사진. 밝은 타원이 유리잔과 잘린 사과에서 포도 쪽으로 이동한 다음 되돌아옴."
-    },
-    "rev:lightcraft:slides[0].clip.alt": {
-      "h": "2b9bfa61bf7e",
-      "t": "LightCraft에서 과일과 와인이 놓인 어두운 정물 사진. 밝은 타원이 유리잔과 잘린 사과에서 포도 쪽으로 이동한 다음 되돌아옴."
+      "h": "413757304d04",
+      "t": "Mac용 LightCraft에서 본 일출 무렵의 안개 낀 보라색 황무지, 아래에는 썸네일, 오른쪽에는 빛과 색상 슬라이더가 있습니다"
     },
     "rev:lightcraft:slides[1].alt": {
-      "h": "74cc23636793",
-      "t": "LightCraft에서 황야의 일출 사진 두 장이 나란히 있고 각 사진 아래에 별이 표시됨"
+      "h": "2b9bfa61bf7e",
+      "t": "LightCraft의 어두운 과일과 와인 정물 사진. 밝은 타원형이 잔과 자른 사과에서 포도 쪽으로 이동한 뒤 돌아옵니다."
     },
     "rev:lightcraft:slides[2].alt": {
-      "h": "bc8fb765869e",
-      "t": "LightCraft에서 바닷가의 흰 등대, 목조 주택, 바람에 휘어진 나무가 보임. 그라데이션이 사진을 따라 아래로 이동하며 하늘부터 울타리까지 어둡게 만든 다음 다시 위로 올라감."
-    },
-    "rev:lightcraft:slides[2].clip.alt": {
-      "h": "bc8fb765869e",
-      "t": "LightCraft에서 바닷가의 흰 등대, 목조 주택, 바람에 휘어진 나무가 보임. 그라데이션이 사진을 따라 아래로 이동하며 하늘부터 울타리까지 어둡게 만든 다음 다시 위로 올라감."
+      "h": "74cc23636793",
+      "t": "LightCraft에서 황무지의 일출 사진 두 장이 나란히 있고, 각 사진 아래에 별점이 표시되어 있습니다"
     },
     "rev:lightcraft:slides[3].alt": {
-      "h": "e0cd53414bd6",
-      "t": "LightCraft에서 기본 제공 샘플 풍경 LC01347을 연 모습. Exposure 슬라이더를 0.00에서 +2.34로 드래그하면 이미지가 밝아지고 히스토그램이 오른쪽으로 이동함. 슬라이더를 두 번 클릭하면 Exposure가 0.00으로 초기화됨."
+      "h": "bc8fb765869e",
+      "t": "LightCraft의 바다 풍경: 흰 등대, 나무집, 바람에 휜 나무. 그라디언트가 사진을 위에서 아래로 이동하며 하늘부터 울타리까지 사진이 어두워졌다가 다시 위로 이동합니다."
     },
     "rev:lightcraft:slides[3].clip.alt": {
-      "h": "e0cd53414bd6",
-      "t": "LightCraft에서 기본 제공 샘플 풍경 LC01347을 연 모습. Exposure 슬라이더를 0.00에서 +2.34로 드래그하면 이미지가 밝아지고 히스토그램이 오른쪽으로 이동함. 슬라이더를 두 번 클릭하면 Exposure가 0.00으로 초기화됨."
+      "h": "bc8fb765869e",
+      "t": "LightCraft의 바다 풍경: 흰 등대, 나무집, 바람에 휜 나무. 그라디언트가 사진을 위에서 아래로 이동하며 하늘부터 울타리까지 사진이 어두워졌다가 다시 위로 이동합니다."
     },
     "rev:lightcraft:clip.alt": {
       "h": "4b54470b166b",
@@ -257,8 +249,8 @@
       "t": "LightCraft에서 사진의 일부만 보정할 수 있나요?"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "16a6c6ea181d",
-      "t": "**하늘에는 그라데이션이 잘 맞습니다.** 빨간색 오버레이에서 효과가 지면에 닿기 전에 사라지는 범위를 확인할 수 있습니다.\n\n**자동 마스크를 적용하기 전에 선택 영역을 확인하세요.** 호수 사진에서 하늘을 선택했을 때 LightCraft 웹 앱은 산 일부까지 포함했습니다.\n\nLightroom에서는 특정 인물의 머리카락이나 피부를 선택할 수 있습니다. LightCraft에서는 해당 영역을 직접 브러시로 칠해야 하므로 촬영한 사진 전체에 적용하려면 시간이 걸립니다."
+      "h": "6f40c79f151a",
+      "t": "**땅을 어둡게 하지 않고 하늘을 어둡게 할 수 있습니다.** 빨간 오버레이는 그라디언트가 사라지는 위치를 보여 줍니다.\n\n자동 마스크를 적용하기 전에 확인하세요. 호수 위의 하늘을 선택했을 때 LightCraft 웹 앱은 산의 일부도 포함했습니다.\n\nLightroom은 한 사람의 머리카락이나 피부를 선택할 수 있습니다. LightCraft에서는 그런 영역을 직접 브러시로 칠해야 하며, 촬영 전체를 처리하려면 시간이 걸립니다."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -707,6 +699,30 @@
     "rev:lightcraft:note:edit-on-a-phone": {
       "h": "1d0009be8ba5",
       "t": "Lightroom에는 iPhone, iPad, Android용 앱이 있습니다. LightCraft는 컴퓨터용입니다."
+    },
+    "rev:lightcraft:slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "유럽우주국, NASA, 그리고 J. Hester (애리조나 주립대학교)"
+    },
+    "rev:lightcraft:slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:slides[1].clip.alt": {
+      "h": "2b9bfa61bf7e",
+      "t": "LightCraft의 어두운 과일과 와인 정물 사진. 밝은 타원형이 잔과 자른 사과에서 포도 쪽으로 이동한 뒤 돌아옵니다."
+    },
+    "rev:lightcraft:slides[4].alt": {
+      "h": "e0cd53414bd6",
+      "t": "내장 샘플 풍경 LC01347을 연 LightCraft. 노출 슬라이더를 0.00에서 +2.34로 드래그하면 이미지가 밝아지고 히스토그램이 오른쪽으로 이동하며, 슬라이더를 두 번 클릭하면 노출이 0.00으로 초기화됩니다."
+    },
+    "rev:lightcraft:slides[4].clip.alt": {
+      "h": "e0cd53414bd6",
+      "t": "내장 샘플 풍경 LC01347을 연 LightCraft. 노출 슬라이더를 0.00에서 +2.34로 드래그하면 이미지가 밝아지고 히스토그램이 오른쪽으로 이동하며, 슬라이더를 두 번 클릭하면 노출이 0.00으로 초기화됩니다."
     }
   }
 }

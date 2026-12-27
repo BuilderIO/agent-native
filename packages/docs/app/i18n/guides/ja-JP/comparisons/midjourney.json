@@ -537,8 +537,8 @@
       "t": "**本の表紙やスライド用のイラストなど、モデルの設定を省いて文章を入力するだけで手早くアイデアを形にしたい場合は、Midjourney を使いましょう。**\n\n**プロンプトから画像を作り、一部分ずつ修正するなら InvokeAI がおすすめです。** Generate パネルはフォーム形式で、Model Manager から最初のモデルをインストールできます。\n\n**同じ加工を施す商品写真をまとめて作るなら、ComfyUI を選びましょう。** 手順を保存して一部を変更し、再度実行できます。\n\nローカルモデルを用意し、十分なメモリがあれば、どちらのツールもクライアントの画像を自分のマシン内に保管できます（Mac では 16 GB 以上を推奨）。解約する前に、実際の画像を1枚作り直してみてください。"
     },
     "cmp:midjourney:method": {
-      "h": "6b91aaf2ad9f",
-      "t": "3つのアプリのドキュメントを確認し、実際に使った人の報告も読みました。Midjourney がどのコンピューターに対応しているかは確認できませんでした。InvokeAI の表の項目は、バージョン 7.0.1 のドキュメントに基づいています。アプリで画像を作りましたが、表に載せた機能はテストしていません。Midjourney のプランは購入しておらず、どのアプリについても、プロンプトや参照画像への忠実度はテストしていません。Midjourney で確認できなかったため、画像のバリエーション作成は機能表から除外しました。Get では ComfyUI 0.49.0 の改変版がインストールされますが、こちらはテストしていません。InvokeAI のやかんの画像は、2026年12月24日に、16 GB のメモリを搭載した Mac 上で、同じ Mac に保存したモデルを使って作成しました。完成した Midjourney の画像は、Dennis Sylvester Hurd と Chikorita が共有した作例です。\n\n最終更新日 2026年12月。"
+      "h": "1400b0d08d22",
+      "t": "3アプリすべてのドキュメントを確認し、現場の報告を読みました。2026年12月26日に ClickUp のハードウェア比較と Zapier の Midjourney ウェブアプリガイドを確認しました。個々のブラウザーやオペレーティングシステムはテストしていません。InvokeAI の行はバージョン7.0.1 ドキュメントから取得しました。アプリで画像を作りましたが、表の機能はテストしていません。Midjourney プランは購入しておらず、いずれかアプリがプロンプトや参照画像にどれだけ忠実かもテストしていません。画像のバリエーション作成は Midjourney で確認できなかったため、機能表から除外しました。Get はテストしていない ComfyUI 0.49.0 の改変コピーをインストールします。InvokeAI のやかん画像は2026年12月24日にメモリー16 GB の Mac で、同 Mac 上のモデルで作成しました。完成した Midjourney 画像は Dennis Sylvester Hurd と Chikorita が共有した例です。\n\n最終更新 2026年12月です。"
     },
     "cmp:midjourney:row:pictures-from-a-description.note": {
       "h": "4d684e8dd2cf",
@@ -589,8 +589,8 @@
       "t": "ComfyUI はスクリプトで操作できます。Midjourney の規約では自動入力が認められていないため、スクリプトに作業を任せることはできません。InvokeAI では、ワークフローを使ってコレクション内の各項目に同じ手順を繰り返せます。"
     },
     "cmp:midjourney:row:works-on-any-computer.note": {
-      "h": "41b4e2f5b290",
-      "t": "確認した Midjourney のヘルプページには、対応するコンピューターやブラウザーの記載がありません。ComfyUI の Mac デスクトップアプリは Apple チップと 8 GB 以上のメモリが必要で、16 GB 以上が推奨されています。InvokeAI は macOS 14 以降で動作し、Apple シリコン搭載 Mac ならどの機種でも使えます。メモリは 16 GB 以上が推奨されています。"
+      "h": "8b4e5e9f31b6",
+      "t": "Midjourney は自社サーバーで画像を作るため、強力なグラフィックスカードなしでウェブブラウザーを使えます。ComfyUI は Mac デスクトップアプリについてメモリー16 GB 以上を推奨します。これには Apple チップとメモリー8 GB 以上が必要です。InvokeAI は macOS 14 以降で動作し、メモリー16 GB 以上を推奨してすべての Apple silicon Mac が機能します。"
     },
     "cmp:midjourney:row:work-offline.note": {
       "h": "67e812d30e05",
@@ -755,22 +755,6 @@
     "gr:alternatives/midjourney:ComfyUI:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
-    },
-    "gr:alternatives/midjourney:Midjourney:Features.s": {
-      "h": "6a993cac6cf6",
-      "t": "比較する Midjourney の機能14件のうち5件を確認できなかったため、機能評価はありません。"
-    },
-    "gr:alternatives/midjourney:Midjourney:Features.st": {
-      "h": "f83d298e6751",
-      "t": "評価対象外"
-    },
-    "gr:alternatives/midjourney:Midjourney:Overall.s": {
-      "h": "6a993cac6cf6",
-      "t": "比較する Midjourney の機能14件のうち5件を確認できなかったため、機能評価はありません。"
-    },
-    "gr:alternatives/midjourney:Midjourney:Overall.st": {
-      "h": "f83d298e6751",
-      "t": "評価対象外"
     },
     "gr:alternatives/midjourney:Midjourney:Compatibility.s": {
       "h": "ddde4f8d3b4a",

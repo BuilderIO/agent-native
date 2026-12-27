@@ -353,8 +353,8 @@
       "t": "두 앱 모두 이 기능 요청이 있었으며 아직 미해결 상태입니다."
     },
     "rev:marktext:note:daily-count": {
-      "h": "26910e488abf",
-      "t": "두 앱 모두 문서의 단어 수를 셉니다. MarkText 코드에서는 일일 합계를 찾지 못했습니다. Typora 가이드에도 일일 합계가 언급되지 않았고 코드가 공개되어 있지 않아, 해당 기능이 없다고 단정할 수는 없습니다."
+      "h": "a8cc39ca9e80",
+      "t": "두 앱 모두 문서의 단어 수를 셉니다. MarkText 코드에서는 일일 총계를 찾지 못했고, Typora에도 내장된 일일 총계는 없습니다. Typora 가이드는 문서 단어 수만 나열합니다. 제작자의 Writing Stats 애드온은 매일 쓰는 단어 수를 세지만 Typora 2.0 베타가 필요합니다."
     },
     "rev:marktext:note:format-in-place": {
       "h": "7b0fef41cb4a",

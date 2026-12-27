@@ -599,6 +599,46 @@
     "rev:ghostty:note:mac-linux": {
       "h": "55a7ede4e62e",
       "t": "Warp 和 Ghostty 都有 Mac 和 Linux 版本。"
+    },
+    "hl:ghostty[0].text": {
+      "h": "03ae59fca62f",
+      "t": "我一天的大部分時間都活在終端機裡，而 Ghostty 就以最理想的方式，感覺快速、乾淨又不礙事。"
+    },
+    "hl:ghostty[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[1].text": {
+      "h": "e8c0856de87e",
+      "t": "剛查了一下，我日常使用的終端機設定組態檔只有 3 行長。"
+    },
+    "hl:ghostty[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[2].text": {
+      "h": "57d6ee6172fb",
+      "t": "我大概要離開 Ghostty 了，因為它在 Linux 上當機太多次"
+    },
+    "hl:ghostty[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[3].text": {
+      "h": "d0b4082617e1",
+      "t": "我不得不放棄 Ghostty，因為它的記憶體洩漏問題。"
+    },
+    "hl:ghostty[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[4].text": {
+      "h": "7320f10faccb",
+      "t": "我真的很喜歡 ghostty，但不得不換回 iTerm，因為（令我驚訝的是）ghostty 沒有持久的回捲記錄、沒有 tmux 支援，或（我想）沒有背景常駐程式讓 iTerm 的 UI 應用程式獨立於其 shell 工作階段，並讓重新啟動不具干擾性。"
+    },
+    "hl:ghostty[4].source": {
+      "h": "3de26845a16d",
+      "t": "Lobsters, 2026"
     }
   }
 }

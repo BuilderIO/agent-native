@@ -393,8 +393,32 @@
       "t": "Illustrator 支持在一个文件中使用多个画板。SVG-Edit 一次只能处理一个画布。"
     },
     "rev:svgedit:note:export-artwork": {
-      "h": "f7a692a65bf5",
-      "t": "SVG-Edit 可保存 SVG，并导出 PNG 或扁平 PDF。Illustrator 可导出 SVG 和 PDF；我们尚未确认 Illustrator 是否支持导出 PNG。"
+      "h": "1abfc72d9c33",
+      "t": "两款应用都能保存 SVG、PNG 和 PDF 文件。SVG-Edit 的 PDF 只是一张扁平的图片。"
+    },
+    "hl:svgedit[0].text": {
+      "h": "0c17bd058aec",
+      "t": "这是一个较老的项目，但当我需要绘制一些 SVG（不经常）时，它对我来说工作得很好。"
+    },
+    "hl:svgedit[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News，2015"
+    },
+    "hl:svgedit[1].text": {
+      "h": "d2928634b18a",
+      "t": "非常方便的在线矢量绘图工具。"
+    },
+    "hl:svgedit[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News，2013"
+    },
+    "hl:svgedit[2].text": {
+      "h": "b5723f06a676",
+      "t": "……SVG Edit 界面并不怎么友好。"
+    },
+    "hl:svgedit[2].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum，2023"
     }
   }
 }

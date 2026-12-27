@@ -21,8 +21,8 @@
       "t": "O WordCraft parece com o Microsoft Word?"
     },
     "rev:wordcraft:body": {
-      "h": "213443fa3344",
-      "t": "**A lista de títulos e os comentários nas margens vão parecer familiares para quem já usa o Word.** Se você vem do Google Docs, espere encontrar mais botões e um arquivo separado para cada rascunho."
+      "h": "64f09e4ceb44",
+      "t": "**Os dois apps colocam comentários ao lado do rascunho.** Os comentários aqui estão em um contrato no WordCraft e em um artigo no Word.\n\nA lista de títulos do WordCraft também funciona muito como a do Word. Vindos do Google Docs, espere mais botões e um arquivo separado para cada rascunho."
     },
     "rev:wordcraft:result": {
       "h": "40a6c34832da",
@@ -85,60 +85,48 @@
       "t": "Um relatório sobre Yosemite no WordCraft, com a guia Design aberta e uma foto de um vale acima do título"
     },
     "rev:wordcraft:slides[0].alt": {
-      "h": "53d14a76a0cf",
-      "t": "O modelo Open Studio Handbook no WordCraft. Ao arrastar sobre “share a studio?” no título e clicar em Italic, o trecho fica em itálico. Ao clicar em Italic novamente, ele volta ao texto normal."
-    },
-    "rev:wordcraft:slides[0].clip.alt": {
-      "h": "53d14a76a0cf",
-      "t": "O modelo Open Studio Handbook no WordCraft. Ao arrastar sobre “share a studio?” no título e clicar em Italic, o trecho fica em itálico. Ao clicar em Italic novamente, ele volta ao texto normal."
+      "h": "25801b1b2fb8",
+      "t": "Comentários de dois revisores ao lado de um contrato de fotografia no WordCraft."
     },
     "rev:wordcraft:slides[1].alt": {
-      "h": "7699e2e2189d",
-      "t": "O modelo Open Studio Handbook no WordCraft 0.21.0. Ao clicar no título Why share a studio? e escolher Center align, o título fica centralizado na página. Ao clicar em Left align, ele volta à margem esquerda. Um último clique coloca o cursor no título."
+      "h": "53d14a76a0cf",
+      "t": "O modelo Open Studio Handbook no WordCraft. Arrastar sobre “share a studio?” no título e clicar em Italic deixa a seleção inclinada, depois clicar em Italic de novo a devolve ao texto normal."
     },
     "rev:wordcraft:slides[1].clip.alt": {
-      "h": "7699e2e2189d",
-      "t": "O modelo Open Studio Handbook no WordCraft 0.21.0. Ao clicar no título Why share a studio? e escolher Center align, o título fica centralizado na página. Ao clicar em Left align, ele volta à margem esquerda. Um último clique coloca o cursor no título."
+      "h": "53d14a76a0cf",
+      "t": "O modelo Open Studio Handbook no WordCraft. Arrastar sobre “share a studio?” no título e clicar em Italic deixa a seleção inclinada, depois clicar em Italic de novo a devolve ao texto normal."
     },
     "rev:wordcraft:slides[2].alt": {
-      "h": "557798b1e2b6",
-      "t": "Um memorando fictício de quatro linhas com uma lista de verificação do Harbor no WordCraft 0.21.0. Ao selecionar as três linhas da lista e clicar em Bullets, elas viram uma lista com marcadores recuada. Ao clicar em Bullets novamente, voltam a ser linhas simples."
+      "h": "7699e2e2189d",
+      "t": "O modelo Open Studio Handbook no WordCraft 0.21.0. Clicar no título Why share a studio? e escolher Center align centraliza o título na página, depois clicar em Left align o devolve à margem esquerda. Um último clique coloca o cursor de volta no título."
     },
     "rev:wordcraft:slides[2].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Um memorando fictício de quatro linhas com uma lista de verificação do Harbor no WordCraft 0.21.0. Ao selecionar as três linhas da lista e clicar em Bullets, elas viram uma lista com marcadores recuada. Ao clicar em Bullets novamente, voltam a ser linhas simples."
+      "h": "7699e2e2189d",
+      "t": "O modelo Open Studio Handbook no WordCraft 0.21.0. Clicar no título Why share a studio? e escolher Center align centraliza o título na página, depois clicar em Left align o devolve à margem esquerda. Um último clique coloca o cursor de volta no título."
     },
     "rev:wordcraft:slides[3].alt": {
-      "h": "b026a4edce8d",
-      "t": "Um boletim informativo no WordCraft, com uma foto ampla e duas colunas de texto."
-    },
-    "rev:wordcraft:slides[3].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA, ESA, CSA e STScI"
+      "h": "557798b1e2b6",
+      "t": "Um memorando inventado de quatro linhas da lista de verificação Harbor no WordCraft 0.21.0. Selecionar as três linhas da lista e clicar em Bullets as transforma em uma lista com marcadores e recuo, depois clicar em Bullets de novo restaura as linhas simples."
     },
     "rev:wordcraft:slides[4].alt": {
-      "h": "bc31215f4be5",
-      "t": "Aplicação de estilos de título a um relatório fictício no WordCraft."
-    },
-    "rev:wordcraft:slides[4].clip.alt": {
-      "h": "bc31215f4be5",
-      "t": "Aplicação de estilos de título a um relatório fictício no WordCraft."
+      "h": "b026a4edce8d",
+      "t": "Um boletim informativo no WordCraft com uma foto panorâmica e duas colunas de texto."
     },
     "rev:wordcraft:slides[5].alt": {
-      "h": "24acbbe3d2bc",
-      "t": "Ampliação de uma coluna de tabela em um itinerário fictício no WordCraft."
+      "h": "bc31215f4be5",
+      "t": "Aplicando estilos de título a um relatório inventado no WordCraft."
     },
     "rev:wordcraft:slides[5].clip.alt": {
-      "h": "24acbbe3d2bc",
-      "t": "Ampliação de uma coluna de tabela em um itinerário fictício no WordCraft."
+      "h": "bc31215f4be5",
+      "t": "Aplicando estilos de título a um relatório inventado no WordCraft."
     },
     "rev:wordcraft:slides[6].alt": {
-      "h": "199c9fffb533",
-      "t": "Aplicação de negrito à linha da data em uma carta fictícia de três linhas no WordCraft."
+      "h": "24acbbe3d2bc",
+      "t": "Alargando uma coluna de tabela em um itinerário inventado no WordCraft."
     },
     "rev:wordcraft:slides[6].clip.alt": {
-      "h": "199c9fffb533",
-      "t": "Aplicação de negrito à linha da data em uma carta fictícia de três linhas no WordCraft."
+      "h": "24acbbe3d2bc",
+      "t": "Alargando uma coluna de tabela em um itinerário inventado no WordCraft."
     },
     "rev:wordcraft:perf": {
       "h": "bdb5695d0c5e",
@@ -157,8 +145,8 @@
       "t": "O Homebrew lista uma nova versão do Word para Mac em cada um dos 12 meses que verificamos."
     },
     "rev:wordcraft:method[3][0]": {
-      "h": "5b4e6fd5b1e5",
-      "t": "Testamos o Word 16.118 por conta própria em 23 de dezembro de 2026, verificando citações, o painel de escrita com IA, colunas de texto e localizar e substituir. Em 24 de dezembro, procuramos a opção de páginas nas janelas de impressão do Word, ONLYOFFICE 10.0.0 e GenOffice Docs 0.15.259, sem imprimir. No mesmo dia, tentamos imprimir pela versão web do WordCraft 0.21.0 no Agent-Native Desktop 0.2.2068 e no Chrome. Não conseguimos confirmar se o Word funciona no Linux. Isso vale zero, e qualquer uma das respostas mantém a mesma nota de Recursos."
+      "h": "910ce01d0df0",
+      "t": "Testamos o Word 16.118 nós mesmos em 23 de dezembro de 2026 para citações, seu painel de escrita com IA, colunas de texto e localizar e substituir. Em 24 de dezembro, procuramos a escolha de páginas nas janelas de impressão do Word, do ONLYOFFICE 10.0.0 e do GenOffice Docs 0.15.259, sem imprimir. No Chrome, o WordCraft imprimiu as páginas 2 e 3 em um PDF. Uma build assinada do Agent-Native abriu o PDF do WordCraft no Preview, mas não verificamos a impressão de páginas selecionadas a partir daí. O Word para desktop não tem versão para Linux da Microsoft, então Runs on Linux conta como zero para o Word e deixa sua letra em Features inalterada."
     },
     "rev:wordcraft:method[4][0]": {
       "h": "cdf54c1fec08",
@@ -173,12 +161,12 @@
       "t": "No próprio WordCraft, 5 dos 12 documentos originais tinham a mesma aparência que no Word. Desses cinco, quatro também ficaram corretos depois de salvos. Para essa verificação, usamos um comando do WordCraft que carrega as fontes instaladas no Mac. Você precisa adicioná-lo à barra de ferramentas por conta própria."
     },
     "rev:wordcraft:method[7][0]": {
-      "h": "16fac4e09317",
-      "t": "Em uma verificação anterior, alteramos e salvamos arquivos do Word publicados usando a ferramenta de linha de comando do WordCraft 0.21.0 em um Mac. Inspecionamos o conteúdo dos arquivos salvos, mas não os abrimos no Word. Testamos separadamente o menu Export da versão web. Também exportamos um documento curto para PDF no aplicativo para Mac, versão 0.21.0."
+      "h": "54e3a1ff0f98",
+      "t": "Em uma verificação anterior, alteramos e salvamos arquivos Word publicados com a ferramenta de linha de comando do WordCraft 0.21.0 em um Mac. Encontramos o texto, comentários, notas de rodapé, tabelas e alterações rastreadas dentro dos arquivos salvos. Não abrimos essas cópias no Word. Testamos o menu Export da edição web separadamente. Também exportamos um documento curto para PDF no app para Mac, versão 0.21.0."
     },
     "rev:wordcraft:method[8][0]": {
-      "h": "85393775c653",
-      "t": "Para verificar as quebras de página separadamente, comparamos os PDFs da ferramenta de linha de comando com PDFs que os autores fizeram no Word. Dos 22 documentos, 18 mantiveram a contagem de páginas. Não conseguimos combinar as fontes de outros dois arquivos, um em árabe e outro em chinês. Cada um ganhou uma página. Um "
+      "h": "a76bbb790e2e",
+      "t": "Para verificar as quebras de página separadamente, comparamos PDFs feitos com a ferramenta de linha de comando do WordCraft em um Mac com PDFs que os autores fizeram no Word. De 22 documentos, 18 mantiveram sua contagem de páginas. Tabelas longas esticaram um orçamento de 44 páginas das Nações Unidas para 53 páginas no PDF do WordCraft. O ONLYOFFICE o manteve em 44. Não conseguimos corresponder as fontes de dois arquivos adicionais, um em árabe e um em chinês. Cada um ganhou uma página. Um "
     },
     "rev:wordcraft:method[8][1]": {
       "h": "85c45dc10e8e",
@@ -193,8 +181,8 @@
       "t": "O que o WordCraft mantém ao salvar um arquivo do Word?"
     },
     "rev:wordcraft:compat.body": {
-      "h": "2c3448ce03ac",
-      "t": "**Confira as fontes depois de mudar um tema.** O WordCraft substituiu as fontes do tema por fontes fixas, então a tipografia antiga pode permanecer.\n\nEm uma verificação separada, os arquivos salvos pela linha de comando ainda continham o texto, os comentários, as notas de rodapé, as tabelas e as alterações controladas. Não abrimos essas cópias no Word."
+      "h": "213130b983c7",
+      "t": "**Confira as fontes depois de mudar um tema.** O WordCraft substituiu as fontes do tema por fontes fixas, então o tipo antigo pode permanecer no lugar."
     },
     "rev:wordcraft:compat.evidence": {
       "h": "dcc34b85bee8",
@@ -221,8 +209,8 @@
       "t": "9 de 12 ficaram corretos"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "a3b14dd26f85",
-      "t": "Em um dos três documentos que ficaram diferentes, uma tabela perdeu o preenchimento preto. Os títulos brancos voltaram como texto preto em fundo branco."
+      "h": "2cd7bf08ac98",
+      "t": "**Apenas 4 de 12 pareceram corretos nos dois apps.** É isso que a nota mede. Em um dos três que voltaram errados no Word, uma tabela perdeu seu sombreamento preto e seus títulos brancos ficaram pretos sobre branco."
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -237,8 +225,8 @@
       "t": "44 páginas viraram 53"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "2d7125b265a0",
-      "t": "Um orçamento de 44 páginas das Nações Unidas **passou a ter 53 páginas** em um PDF criado pela linha de comando no Mac. Confira as referências de página em tabelas longas."
+      "h": "29a72bba7883",
+      "t": "**Um orçamento de 44 páginas das Nações Unidas se tornou 53 páginas** no PDF do WordCraft. Confira as referências de página onde uma tabela longa ocupa várias páginas."
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
@@ -253,16 +241,8 @@
       "t": "Um contrato no WordCraft com alterações de dois revisores em cores diferentes e comentários na margem."
     },
     "rev:wordcraft:story:reviewing.credit[0]": {
-      "h": "3913f28852e8",
-      "t": "O problema com os comentários está em "
-    },
-    "rev:wordcraft:story:reviewing.credit[1]": {
-      "h": "3e61fa94d2e0",
-      "t": "um relato aberto"
-    },
-    "rev:wordcraft:story:reviewing.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
+      "h": "17ac877b3647",
+      "t": "Relatório de um revisor com comentários cobrindo o texto"
     },
     "rev:wordcraft:story:word-files.heading": {
       "h": "c7d01bf7aa3d",
@@ -273,8 +253,8 @@
       "t": "**Procure uma tabela pelo título se um colega indicar uma página.** Mesmo quando o total de páginas corresponde, uma tabela pode passar para a página seguinte."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
-      "h": "f09a3c8c7885",
-      "t": "A maioria dos documentos editados aqui parecia correta quando reaberta no Word, mas apenas uma minoria ficou correta nos dois apps. Em uma comparação separada de PDFs feita pela linha de comando, as tabelas longas aumentaram um orçamento de 44 para 53 páginas no WordCraft, enquanto o ONLYOFFICE o manteve com 44."
+      "h": "8a3e20665a64",
+      "t": "Um relatório pode parecer correto de volta no Word mesmo se quebrar entre páginas de forma diferente no WordCraft. Se você estiver enviando um PDF, confira onde tabelas longas começam e terminam."
     },
     "rev:wordcraft:story:pictures-and-tables.heading": {
       "h": "a1e4868c95a7",
@@ -529,8 +509,8 @@
       "t": "O Word pode traduzir um documento. O WordCraft não."
     },
     "rev:wordcraft:note:runs-on-linux": {
-      "h": "8ab88f305408",
-      "t": "O WordCraft oferece um app para desktop Linux. Não conseguimos confirmar se a Microsoft oferece uma versão atual do Word para Linux."
+      "h": "3d4c5b72fab5",
+      "t": "O WordCraft oferece um app para desktop no Linux. O Word para desktop roda apenas no Windows e no Mac, e não há versão para Linux da Microsoft. O Word na web é uma edição separada."
     },
     "rev:wordcraft:note:citations": {
       "h": "1994bb62b69f",
@@ -741,8 +721,48 @@
       "t": "Ambos podem abrir, editar e salvar arquivos .docx."
     },
     "rev:wordcraft:note:print": {
-      "h": "ee7f8a78391a",
-      "t": "No Chrome, o WordCraft imprimiu as páginas 2 e 3 em um PDF. No Agent-Native Desktop, pressionar Print não fez nada. O Word ofereceu a opção de escolher o intervalo de páginas, mas não imprimimos por ele."
+      "h": "a0e77757db06",
+      "t": "O Word permite escolher um intervalo de páginas. No Agent-Native, escolha Print no WordCraft e depois imprima a partir do seu visualizador de PDF. Para páginas selecionadas, use a caixa de diálogo de impressão do Chrome. Não verificamos intervalos de páginas por meio do Agent-Native."
+    },
+    "rev:wordcraft:slides[3].clip.alt": {
+      "h": "557798b1e2b6",
+      "t": "Um memorando inventado de quatro linhas da lista de verificação Harbor no WordCraft 0.21.0. Selecionar as três linhas da lista e clicar em Bullets as transforma em uma lista com marcadores e recuo, depois clicar em Bullets de novo restaura as linhas simples."
+    },
+    "rev:wordcraft:slides[4].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA e STScI"
+    },
+    "rev:wordcraft:slides[7].alt": {
+      "h": "199c9fffb533",
+      "t": "Colocando a linha da data em negrito em uma carta inventada de três linhas no WordCraft."
+    },
+    "rev:wordcraft:slides[7].clip.alt": {
+      "h": "199c9fffb533",
+      "t": "Colocando a linha da data em negrito em uma carta inventada de três linhas no WordCraft."
+    },
+    "hl:wordcraft[0].text": {
+      "h": "3c068a6a74db",
+      "t": "não travou para mim e já tem 90% dos recursos"
+    },
+    "hl:wordcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:wordcraft[1].text": {
+      "h": "3d9ddc5c7ead",
+      "t": "…mudar um texto para um título fazia ele simplesmente travar no meu MacBook M4, depois de deixá-lo MUITO lento e sem responder por 3 minutos."
+    },
+    "hl:wordcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:wordcraft[2].text": {
+      "h": "2664d17eb383",
+      "t": "Não consigo digitar vietnamita via ibus-unikey, m17n"
+    },
+    "hl:wordcraft[2].source": {
+      "h": "3b4cf2f27654",
+      "t": "Avaliações da loja de apps Linux, 2026"
     }
   }
 }

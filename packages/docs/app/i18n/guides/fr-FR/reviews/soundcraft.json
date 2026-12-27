@@ -25,8 +25,8 @@
       "t": "**Oui, si vous avez utilisé Pro Tools.** SoundCraft est organisé de la même façon, avec une timeline pour l’arrangement et une table de mixage distincte pour régler les niveaux.\n\nSi vous venez d’Audacity, prévoyez un temps d’adaptation. L’interface peut sembler intimidante jusqu’à ce que vous remarquiez que chaque voix et chaque morceau de musique ont la même piste, avec les mêmes quelques commandes."
     },
     "rev:soundcraft:result": {
-      "h": "984dd7efade6",
-      "t": "**Le maximiseur peut amener un passage calme au niveau sonore souhaité**. C’est la dernière étape pour la plupart des podcasts.\n\nSoundCraft n’affiche le niveau sonore qu’après l’export. Vérifiez-le à ce moment-là et ajustez-le si nécessaire."
+      "h": "6de6e1384ea7",
+      "t": "**Prévoyez une étape de plus si vous publiez un MP3.** SoundCraft enregistre en WAV, AIFF ou FLAC, donc il vous faudra une autre app pour le fichier final."
     },
     "rev:soundcraft:snag": {
       "h": "ba1a336365e5",
@@ -89,20 +89,12 @@
       "t": "SoundCraft avec six pistes de batterie, basse, claviers, nappes, mélodie principale et arpège sur la timeline"
     },
     "rev:soundcraft:slides[0].alt": {
-      "h": "8880404a6b22",
-      "t": "SoundCraft avec la session Midnight Groove et une piste d’arpège de port imaginaire. En zoomant sur la timeline, le son de la nouvelle piste apparaît sous forme d’onde lisse. En dézoomant, on retrouve la vue d’ensemble."
-    },
-    "rev:soundcraft:slides[0].clip.alt": {
-      "h": "8880404a6b22",
-      "t": "SoundCraft avec la session Midnight Groove et une piste d’arpège de port imaginaire. En zoomant sur la timeline, le son de la nouvelle piste apparaît sous forme d’onde lisse. En dézoomant, on retrouve la vue d’ensemble."
+      "h": "c93e5bac4b85",
+      "t": "Un épisode narré dans SoundCraft, avec des clips vocaux sur une piste et des lignes de volume qui plongent dessous sur deux pistes de musique"
     },
     "rev:soundcraft:slides[1].alt": {
-      "h": "c372ff394f42",
-      "t": "La console de mixage de SoundCraft avec les fenêtres de l’égaliseur, du compresseur et du maximiseur ouvertes"
-    },
-    "rev:soundcraft:slides[1].credit.text": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "8880404a6b22",
+      "t": "SoundCraft avec la session Midnight Groove et une piste d’arpège portuaire inventée. Zoomer sur la timeline montre le son de la nouvelle piste comme une onde douce, puis dézoomer revient à la vue plus large."
     },
     "rev:soundcraft:perf": {
       "h": "66a9a48f2774",
@@ -269,8 +261,8 @@
       "t": "SoundCraft peut-il gérer un enregistrement long ?"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "b07c0b1e778e",
-      "t": "**Oui, si la fréquence d’échantillonnage de la session correspond à celle de l’enregistrement.** Sinon, la fin risque de manquer sans avertissement.\n\nLes 22 dernières minutes de notre enregistrement de presque deux heures ont disparu dans une session réglée sur une autre fréquence. Avec des fréquences correspondantes, l’enregistrement était complet.\n\nVérifiez la fréquence avant d’importer une longue interview, puis vérifiez sa durée."
+      "h": "51d98dfed0ff",
+      "t": "**Oui, si la session correspond à la fréquence d’échantillonnage de l’enregistrement.** Sinon, la fin peut disparaître sans avertissement.\n\nNotre enregistrement de près de deux heures a perdu ses 22 dernières minutes dans une session réglée sur une autre fréquence. Avec les fréquences correspondantes, tout est entré, alors vérifiez la fréquence avant d’importer une longue interview et la longueur après."
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",
@@ -467,6 +459,22 @@
     "rev:soundcraft:note:recording": {
       "h": "7d6b6cfc5304",
       "t": "La version de SoundCraft que vous installez avec Get ne peut pas utiliser de microphone. La version de bureau téléchargée depuis son propre site peut enregistrer."
+    },
+    "rev:soundcraft:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:soundcraft:slides[1].clip.alt": {
+      "h": "8880404a6b22",
+      "t": "SoundCraft avec la session Midnight Groove et une piste d’arpège portuaire inventée. Zoomer sur la timeline montre le son de la nouvelle piste comme une onde douce, puis dézoomer revient à la vue plus large."
+    },
+    "rev:soundcraft:slides[2].alt": {
+      "h": "c372ff394f42",
+      "t": "La console SoundCraft avec les fenêtres EQ, compressor et maximizer ouvertes"
+    },
+    "rev:soundcraft:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

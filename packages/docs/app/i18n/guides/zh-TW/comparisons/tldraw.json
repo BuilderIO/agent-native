@@ -680,14 +680,6 @@
       "h": "2a68f7d87267",
       "t": "AFFiNE 工作區的運作方式"
     },
-    "gr:alternatives/tldraw:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "我們找到的有日期發布涵蓋了 Excalidraw 的圖畫圖書館與付費服務，免費網頁應用程式則沒有有日期的紀錄。"
-    },
-    "gr:alternatives/tldraw:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "沒有有日期的發布"
-    },
     "gr:alternatives/tldraw:tldraw:Compatibility.s": {
       "h": "d5deac8cfaf7",
       "t": "我們用 tldraw 自己的看板測試 Excalidraw，沒有對 tldraw 本身就這些看板進行評分。"
@@ -697,12 +689,12 @@
       "t": "尚未測試"
     },
     "gr:alternatives/tldraw:tldraw:Development.s": {
-      "h": "9d63f72d1652",
-      "t": "我們找到的發布說明涵蓋了給開發者的工具，無法告訴我們 tldraw 網頁應用程式何時有變更。"
+      "h": "57d1decf663c",
+      "t": "我們在八個月中確認了 tldraw 網頁應用程式的更新。其他四個月我們無法驗證變更何時到了網站上。"
     },
     "gr:alternatives/tldraw:tldraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "沒有有日期的發布"
+      "h": "5f1009f86533",
+      "t": "沒有公開記錄"
     },
     "gr:alternatives/tldraw:AFFiNE:Performance.s": {
       "h": "e12a24e15c53",

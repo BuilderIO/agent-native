@@ -168,10 +168,6 @@
       "h": "2f527b69d946",
       "t": "**Les images enregistrées à côté d’un fichier Markdown ne sont pas incluses** : vérifiez une page contenant des images avant de la partager."
     },
-    "rev:stackedit:story:preview-while-you-write.clip.alt": {
-      "h": "5e4505cae4b4",
-      "t": "StackEdit affiche des notes Markdown à gauche et la page mise en forme à droite. Les deux volets défilent ensemble jusqu’à une liste de tâches, dont un élément est complété par du texte et une coche. Les modifications sont ensuite annulées et la page revient en haut."
-    },
     "rev:stackedit:story:preview-in-stackedit.heading": {
       "h": "d9d47916fa32",
       "t": "StackEdit convient-il aux pages contenant des images et des diagrammes ?"
@@ -183,10 +179,6 @@
     "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
       "h": "6928161beaeb",
       "t": "Les diagrammes Mermaid peuvent s’afficher sous forme de code, comme les quatre dans l’un de nos fichiers. Vérifiez le mode lecture avant de partager une page. Si vous gardez des images à côté de votre texte, Typora vous conviendra mieux."
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "9d1bf655ef67",
-      "t": "Si vous conservez des images à côté de vos textes, Typora vous conviendra mieux."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -212,10 +204,6 @@
       "h": "92f41cce9358",
       "t": "Le menu affiche Google Drive, Dropbox, GitHub et GitLab. Certaines personnes ont signalé que Google bloquait l’accès à Drive. Ouvrez donc une courte note depuis la destination avant d’y déplacer davantage de travail."
     },
-    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
-      "h": "52506e6a9380",
-      "t": "Ouvrez une courte note depuis la destination avant d’y déplacer d’autres textes."
-    },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
       "t": "Mes notes seront-elles en sécurité dans StackEdit ?"
@@ -227,10 +215,6 @@
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
       "h": "e66f7b94a461",
       "t": "StackEdit conserve les notes dans le navigateur où vous les avez écrites. Enregistrez une copie Markdown ailleurs avant d’effacer les données du navigateur ou de changer d’ordinateur."
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[2].t[0]": {
-      "h": "e66f7b94a461",
-      "t": "StackEdit conserve les notes dans le navigateur où vous les avez rédigées. Enregistrez une copie Markdown ailleurs avant d’effacer les données du navigateur ou de changer d’ordinateur."
     },
     "rev:stackedit:qa[0][0]": {
       "h": "2fe508e79a04",
@@ -396,14 +380,6 @@
       "h": "fe8e421e0918",
       "t": "Comment configurer un projet dans Zettlr"
     },
-    "gr:reviews/stackedit:StackEdit:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "Nous n’avons pas évalué la vitesse de ces applications. Lors d’un essai avec un texte presque aussi long que la limite acceptée par StackEdit, nous n’avons pas pu chronométrer chaque tâche de façon équitable."
-    },
-    "gr:reviews/stackedit:StackEdit:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non évalué"
-    },
     "gr:reviews/stackedit:Typora:Development.s": {
       "h": "e6d09f6b428f",
       "t": "Typora a publié la version 1.13 en avril 2026 et la 1.14 en juillet, mais sa liste ne date pas certaines mises à jour."
@@ -411,14 +387,6 @@
     "gr:reviews/stackedit:Typora:Development.st": {
       "h": "5f1009f86533",
       "t": "Aucune information publique"
-    },
-    "gr:reviews/stackedit:Typora:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "Nous n’avons pas évalué la vitesse de ces applications. Lors d’un essai avec un texte presque aussi long que la limite acceptée par StackEdit, nous n’avons pas pu chronométrer chaque tâche de façon équitable."
-    },
-    "gr:reviews/stackedit:Typora:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non évalué"
     },
     "rev:stackedit:speed": {
       "h": "1919390e6960",

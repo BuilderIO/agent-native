@@ -651,66 +651,6 @@
     "gr:alternatives/photoshop:Compositor:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
-    },
-    "cmp:photoshop:qa[0][0]": {
-      "h": "3000c23fa363",
-      "t": "Kann ich eine PhotoCraft-PSD an jemanden zurücksenden, der Photoshop nutzt?"
-    },
-    "cmp:photoshop:qa[0][1]": {
-      "h": "3e98d5f3e3e2",
-      "t": "**Ja, für die von uns getestete Überarbeitung.** In der Mac-App von PhotoCraft haben wir den Städtenamen auf einem Plakat geändert und eine PSD gespeichert. Photoshop konnte den Text weiterhin bearbeiten. Wenn dein Kunde ein Foto in einem Smart-Objekt ersetzen muss, probiere das separat aus, bevor du dich für den Wechsel entscheidest."
-    },
-    "cmp:photoshop:qa[0][2]": {
-      "h": "c4a99c2c2b9e",
-      "t": "Lies unseren PhotoCraft-Test"
-    },
-    "cmp:photoshop:qa[1][0]": {
-      "h": "e24fd204a32f",
-      "t": "Gibt es einen kostenlosen Editor, der alles kann, was Photoshop kann?"
-    },
-    "cmp:photoshop:qa[1][1]": {
-      "h": "8c99ad23a86c",
-      "t": "**Weder PhotoCraft noch Compositor deckt jeden Photoshop-Workflow ab.** Zum Beispiel kann PhotoCraft keine UXP-Panels von Photoshop ausführen, und Compositor wandelt importierte Smart-Objekte in Pixel um. Wenn du auf ein bestimmtes Plug-in oder ein wiederverwendbares Mockup angewiesen bist, solltest du das als Erstes prüfen."
-    },
-    "cmp:photoshop:qa[1][2]": {
-      "h": "4ed20bc1fbf3",
-      "t": "Bearbeitungsfunktionen vergleichen"
-    },
-    "cmp:photoshop:qa[2][0]": {
-      "h": "7319fab13192",
-      "t": "Kann ich eine Compositor-Überschrift in Photoshop weiterbearbeiten?"
-    },
-    "cmp:photoshop:qa[2][1]": {
-      "h": "4e6d406cc7bd",
-      "t": "**Speichere das .comp-Projekt für zukünftige Überarbeitungen.** Compositor exportiert Text als Pixel in einer PSD. Wenn jemand in deinem Team die Überschrift in Photoshop umschreiben muss, behalte eine Photoshop-Version mit einer bearbeitbaren Textebene."
-    },
-    "cmp:photoshop:qa[2][2]": {
-      "h": "6e400aba60d1",
-      "t": "Lies unseren Compositor-Test"
-    },
-    "cmp:photoshop:qa[3][0]": {
-      "h": "4bb262245762",
-      "t": "Warum sieht meine PSD anders aus, obwohl alle Ebenen noch da sind?"
-    },
-    "cmp:photoshop:qa[3][1]": {
-      "h": "4c79f5279d5d",
-      "t": "Der Editor kann eine Ebene erhalten und dabei **ihre Effekte anders zeichnen**. Wir haben das bei Mustern und Farbkorrekturen gesehen. Vergleiche ein exportiertes PNG mit dem Original, bevor du eine Datei auf eine Ebene reduzierst oder in den Druck gibst."
-    },
-    "cmp:photoshop:qa[3][2]": {
-      "h": "3d0b3e78297c",
-      "t": "Pixelunterschiede prüfen"
-    },
-    "cmp:photoshop:qa[4][0]": {
-      "h": "65dfaedfe3ba",
-      "t": "Kann ich meine Photoshop-Aktionen in PhotoCraft wiederverwenden?"
-    },
-    "cmp:photoshop:qa[4][1]": {
-      "h": "ad973a4f6d36",
-      "t": "**Einige Aktionen müssen angepasst werden.** PhotoCraft stoppt bei einem Schritt, den es nicht ausführen kann, und benennt diesen Schritt. Probiere deine Aktion an der Kopie eines einzelnen Fotos aus, bevor du sie auf ein ganzes Shooting anwendest."
-    },
-    "cmp:photoshop:qa[4][2]": {
-      "h": "5e500dbb9da0",
-      "t": "Aktionsunterstützung prüfen"
     }
   }
 }

@@ -353,8 +353,8 @@
       "t": "As pessoas pediram isso nos dois apps, e os pedidos ainda estão abertos."
     },
     "rev:marktext:note:daily-count": {
-      "h": "26910e488abf",
-      "t": "Os dois contam as palavras de um documento. Não encontramos um total diário no código do MarkText. O guia do Typora não menciona esse recurso, e o código dele não é público, então não podemos descartá-lo."
+      "h": "a8cc39ca9e80",
+      "t": "Os dois contam as palavras em um documento. Não encontramos nenhum total diário no código do MarkText, e o Typora também não tem nenhum embutido: seu guia lista apenas contagens de documentos. O complemento Writing Stats dos seus criadores conta as palavras que você escreve a cada dia, mas precisa do beta do Typora 2.0."
     },
     "rev:marktext:note:format-in-place": {
       "h": "7b0fef41cb4a",

@@ -599,6 +599,46 @@
     "rev:ghostty:note:mac-linux": {
       "h": "55a7ede4e62e",
       "t": "Warp と Ghostty には、Mac 版と Linux 版があります。"
+    },
+    "hl:ghostty[0].text": {
+      "h": "03ae59fca62f",
+      "t": "1 日の多くはターミナルで過ごしますが、Ghostty は最良の意味で速く、きれいで、邪魔になりません。"
+    },
+    "hl:ghostty[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[1].text": {
+      "h": "e8c0856de87e",
+      "t": "確認したところ、日常用ターミナル設定の config ファイルは 3 行だけでした。"
+    },
+    "hl:ghostty[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[2].text": {
+      "h": "57d6ee6172fb",
+      "t": "Linux でクラッシュしすぎるので、Ghostty から離れることにしました"
+    },
+    "hl:ghostty[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[3].text": {
+      "h": "d0b4082617e1",
+      "t": "メモリリークの問題のため Ghostty を諦めなければなりませんでした。"
+    },
+    "hl:ghostty[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[4].text": {
+      "h": "7320f10faccb",
+      "t": "Ghostty は本当に気に入っていましたが、iTerm に戻らざるを得ませんでした。(驚いたことに) Ghostty には永続的な scrollback も、tmux サポートも、(おそらく) iTerm の UI アプリをシェルセッションから独立させ、再起動を妨げないようにするバックグラウンドデーモンもなかったためです。"
+    },
+    "hl:ghostty[4].source": {
+      "h": "3de26845a16d",
+      "t": "Lobsters, 2026"
     }
   }
 }

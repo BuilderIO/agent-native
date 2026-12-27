@@ -551,6 +551,38 @@
     "gr:reviews/brave:Google Chrome:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
+    },
+    "hl:brave[0].text": {
+      "h": "b24d82db8f8d",
+      "t": "速く、バッテリー消費が軽く、Brave を使い始めてから広告を見たことがありません。"
+    },
+    "hl:brave[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:brave[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "私が知る限り、UBlock Origin 向け Manifest V2 をサポートし続けている唯一の Chromium ベースブラウザが Brave で、私の用途には不可欠です。"
+    },
+    "hl:brave[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:brave[2].text": {
+      "h": "1c39317e3a7b",
+      "t": "2019 年頃から個人利用で Brave Browser を使っていて、今週ついに遅くなったことにうんざりして Firefox に移行しました。"
+    },
+    "hl:brave[2].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "hl:brave[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "スプラッシュスクリーンに広告を押し付け始めたため、Brave の使用をやめました。"
+    },
+    "hl:brave[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     }
   }
 }

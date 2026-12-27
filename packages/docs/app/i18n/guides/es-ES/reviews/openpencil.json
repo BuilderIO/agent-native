@@ -92,10 +92,6 @@
       "h": "8def77b8f98f",
       "t": "Texto seleccionado bajo el encabezado en IT-Wallet. OpenPencil advierte que cinco estilos tipográficos no están disponibles o han sido sustituidos."
     },
-    "rev:openpencil:slides[0].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "Una tarjeta inventada de un ferry de fin de semana en OpenPencil. Al seleccionar la insignia naranja Boarding y hacer clic en el signo más junto a Fill, se añade un relleno gris que tapa el naranja. Deshacer en el menú Edit devuelve el color naranja."
-    },
     "rev:openpencil:slides[1].alt": {
       "h": "0bf34024dfb1",
       "t": "Una tarjeta inventada de ferry Weekend en OpenPencil. Al seleccionar la insignia naranja Boarding y hacer clic en el signo más junto a Fill se añade un relleno gris que cubre el naranja. Deshacer en el menú Edición devuelve el naranja."
@@ -579,14 +575,6 @@
     "gr:reviews/openpencil:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "Verificamos menos de 10 opiniones de primera mano sobre el editor de diseño OpenPencil, así que no hemos puntuado las opiniones de los usuarios."
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Muy pocas opiniones"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
       "h": "14c0a670aa49",

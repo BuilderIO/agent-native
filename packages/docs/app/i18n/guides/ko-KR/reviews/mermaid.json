@@ -169,8 +169,8 @@
       "t": "가져올 항목"
     },
     "rev:mermaid:compat.table.takeaway": {
-      "h": "e55a69728eb0",
-      "t": "Mermaid 텍스트를 프로젝트와 함께 보관하고, 수정할 때마다 새 링크를 보내세요."
+      "h": "df1a50e1675f",
+      "t": "등급은 Mermaid 파일을 여는 것만 다룹니다. Lucidchart에서 옮길 때 무엇이 살아남는지는 아직 검증하지 않았습니다."
     },
     "rev:mermaid:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,28 +181,28 @@
       "t": "예상되는 동작"
     },
     "rev:mermaid:compat.table.row[0].c[0]": {
-      "h": "31eb0c2ec6ce",
-      "t": "문서에 설명되어 있지만 여기서 테스트하지 않음"
+      "h": "55c3b16c903d",
+      "t": "10개 중 10개 표시됨"
     },
     "rev:mermaid:compat.table.row[0].c[1]": {
-      "h": "ea9c1d37d93e",
-      "t": "Lucid에 따르면 유료 Lucidchart 사용자는 지원되는 Mermaid 텍스트를 붙여넣고 코드로 편집할 수 있습니다. “Disconnect from code”를 선택하면 다이어그램이 직접 이동할 수 있는 도형으로 바뀝니다. 스윔레인은 Lucid의 지원 목록에 없습니다. 직접 테스트하지는 않았습니다."
+      "h": "6c83190a8a64",
+      "t": "게시된 순서도 10개가 모두 Mermaid Live Editor에서 렌더링되었습니다. Lucidchart에서 온 것은 하나도 없습니다."
     },
     "rev:mermaid:compat.table.row[1].c[0]": {
-      "h": "4c3a2c0884d1",
-      "t": "Lucid MCP를 통해 가능하지만 테스트하지 않음"
+      "h": "31eb0c2ec6ce",
+      "t": "문서화됨, 여기서는 테스트하지 않음"
     },
     "rev:mermaid:compat.table.row[1].c[1]": {
-      "h": "90aee3934345",
-      "t": "Lucidchart의 내보내기 메뉴에는 Mermaid가 없습니다. Lucid의 MCP 서버로 기존 다이어그램을 Mermaid 코드로 내보내 .mmd로 저장할 수 있지만, 저희는 이 방법을 사용하지 않아 **어떤 요소가 유지되는지 확인하지 못했습니다**. 시작 단계는 잘 작동합니다. Open MMD file로 연 공개 .mmd 흐름도 10개가 모두 이 편집기에서 렌더링되었습니다."
+      "h": "ea9c1d37d93e",
+      "t": "Lucid는 유료 Lucidchart 사용자가 지원하는 Mermaid 텍스트를 붙여 넣고 코드로 편집할 수 있다고 말합니다. \"Disconnect from code\"는 다이어그램을 이동할 수 있는 도형으로 바꿉니다. Swimlane은 Lucid의 지원 목록에 없습니다. 이 내용은 테스트하지 않았습니다."
     },
     "rev:mermaid:compat.table.row[2].c[0]": {
-      "h": "c72ec2682ba5",
-      "t": "공유 시점의 스냅샷"
+      "h": "4c3a2c0884d1",
+      "t": "Lucid MCP를 통해, 테스트하지 않음"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "d68512ff1642",
-      "t": "편집기의 공유 안내에 따르면 **링크에는 공유 당시의 다이어그램이 담깁니다**."
+      "h": "aa72c7aece8e",
+      "t": "Lucidchart의 내보내기 메뉴에는 Mermaid가 나열되지 않습니다. Lucid의 MCP 서버는 다이어그램을 .mmd로 저장할 Mermaid 코드로 내보낼 수 있지만, 저희는 그 경로를 시도하지 않았습니다."
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",
@@ -589,12 +589,12 @@
       "t": "아직 테스트할 수 없음"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "Mermaid Live Editor 자체의 날짜가 표시된 릴리스 기록을, 이 편집기가 사용하는 다이어그램 언어의 기록과 따로 찾을 수 없었습니다."
+      "h": "4fd1573def43",
+      "t": "Mermaid Live Editor의 변경 사항을 7개월 동안 확인했습니다. 나머지 5개월의 편집기 자체 업데이트는 확인할 수 없었습니다."
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "날짜가 표시된 릴리스 없음"
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.s": {
       "h": "9922ce507d89",
@@ -603,6 +603,14 @@
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
+    },
+    "rev:mermaid:compat.table.row[3].c[0]": {
+      "h": "c72ec2682ba5",
+      "t": "공유 시점의 스냅샷"
+    },
+    "rev:mermaid:compat.table.row[3].c[1]": {
+      "h": "d68512ff1642",
+      "t": "편집기의 공유 노트에 따르면 **링크는 공유했을 때의 상태 그대로 다이어그램을 담고 있습니다.**"
     }
   }
 }

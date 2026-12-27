@@ -601,8 +601,8 @@
       "t": "Syncthing: 다른 개발자가 만들었습니다. Nextcloud: Android 앱을 직접 만들지만, 설명서에 따르면 Android 양방향 동기화는 아직 완전히 구현되지 않았습니다. Google Drive: Android 앱을 직접 만듭니다."
     },
     "cmp:dropbox:row:straight-across-your-home-or-office-network.note": {
-      "h": "e0e6cd250639",
-      "t": "Dropbox: Dropbox가 권장하는 Mac 버전에는 없습니다. Nextcloud: 컴퓨터는 서로 직접 연결되지 않고 서버와 동기화됩니다. 집에 서버를 두면 파일 전송이 집 안 네트워크에서 이뤄집니다. Google Drive가 네트워크 안의 컴퓨터끼리 직접 동기화되는지는 확인하지 못했습니다."
+      "h": "99b8bba6c443",
+      "t": "Dropbox: Dropbox가 권장하는 Mac 버전에는 없습니다. Nextcloud: 컴퓨터가 서로 직접이 아니라 서버와 동기화합니다. 집 서버는 그 전송을 네트워크 안에 유지합니다. Google Drive는 각 컴퓨터를 Google 클라우드와 동기화하므로 한 네트워크의 컴퓨터 둘이어도 Google 서버를 거칩니다."
     },
     "cmp:dropbox:row:no-storage-limit.note": {
       "h": "e64b4fe54bf9",

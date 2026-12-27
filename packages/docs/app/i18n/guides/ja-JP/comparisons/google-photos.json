@@ -717,18 +717,10 @@
       "t": "公開記録なし"
     },
     "gr:alternatives/google-photos:Google Photos:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "同じ写真ライブラリを両方に設定していないため、これら2つは計測していません。"
+      "h": "7965026c5cf9",
+      "t": "Google Photos はライブラリを Google のサーバーに保存しているため、計測時間にはそのサーバーと接続環境も一部反映されます。また、対象となる写真ライブラリがありませんでした。"
     },
     "gr:alternatives/google-photos:Google Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
-    "gr:alternatives/google-photos:Immich:Compatibility.s": {
-      "h": "ceeb718f9fb5",
-      "t": "Google Photosのインポートテスト用に、独立したImmichライブラリを設定できませんでした。"
-    },
-    "gr:alternatives/google-photos:Immich:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
@@ -739,14 +731,6 @@
     "gr:alternatives/google-photos:Immich:Performance.st": {
       "h": "f83d298e6751",
       "t": "評価なし"
-    },
-    "gr:alternatives/google-photos:Ente Photos:Compatibility.s": {
-      "h": "0ba97ad02c8c",
-      "t": "Ente Photosでサムネイルは確認できましたが、各写真のフルサイズ画像を確認する前にテスト用ライブラリが削除されました。"
-    },
-    "gr:alternatives/google-photos:Ente Photos:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.s": {
       "h": "2e58365efe0c",

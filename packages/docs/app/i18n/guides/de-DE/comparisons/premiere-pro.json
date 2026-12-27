@@ -140,10 +140,6 @@
       "h": "ec97d2b47e80",
       "t": "Kdenlive auf einem Mac mit einem Sonnenuntergangsclip und einem Leuchtturmclip auf zwei Videospuren. Der Abspielkopf bewegt sich entlang der Zeitleiste, während sich der Lichtstrahl des Leuchtturms in der Vorschau dreht, anhält und dann an seinen Ausgangspunkt zurückkehrt."
     },
-    "alt:premiere-pro:app:kdenlive.slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "alt:premiere-pro:app:kdenlive.slides[1].alt": {
       "h": "c66df5e9f252",
       "t": "Kdenlive mit geöffnetem Reisefilm über die Arktis in Norwegen"
@@ -163,14 +159,6 @@
     "alt:premiere-pro:app:kdenlive.slides[3].alt": {
       "h": "0cb422e6bed7",
       "t": "Kdenlive mit Untertiteln zu einer Szene aus Tears of Steel"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:kdenlive.rev.intro": {
       "h": "be3004a0acec",
@@ -901,8 +889,8 @@
       "t": "Spracherkennungseinstellungen von Shotcut"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobes öffentliche Entwicklerhinweise führen neue Premiere-Versionen ohne Veröffentlichungsdaten auf. Deshalb können wir die monatlichen Updates nicht zählen."
+      "h": "dc3402f52085",
+      "t": "Wir haben Premiere-Pro-Updates in fünf Monaten bestätigt: Januar, April, Juni, September und November 2026. Veröffentlichungsdaten für die anderen sieben konnten wir nicht finden."
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

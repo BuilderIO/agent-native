@@ -237,8 +237,8 @@
       "t": "DataGrip에서 DBeaver로 옮기는 것은 얼마나 쉬운가요?"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "388b79a61515",
-      "t": "**비밀번호만 있으면 연결은 쉽습니다.** File을 고른 뒤 Import를 선택하고 DataGrip 프로젝트 폴더를 고르세요. 비밀번호와 SSH 키는 넘어오지 않으니 챙겨 두세요."
+      "h": "e0d1dba09b2e",
+      "t": "**DataGrip 프로젝트 폴더를 보관하세요.** DBeaver은 거기서 연결을 가져오는 방법을 문서화하고 있습니다. 비밀번호와 SSH 키는 별도로 제공해야 합니다."
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",
@@ -385,8 +385,8 @@
       "t": "DBeaver 연결 가져오기 방식"
     },
     "alt:datagrip:compat.table.takeaway": {
-      "h": "c9cd6bcd6a51",
-      "t": "데이터는 데이터베이스에 남습니다. 바뀌는 것은 연결 처리와 무료 비교 기능입니다."
+      "h": "f092b33abaca",
+      "t": "DBeaver와 DbGate는 각각 공개된 SQL 파일 10개를 모두 열었습니다. 파일 등급은 쿼리 실행이나 연결 이동이 아니라 해당 파일을 여는 것을 다룹니다."
     },
     "alt:datagrip:compat.table.col[0]": {
       "h": "946497bec32e",
@@ -413,16 +413,16 @@
       "t": "이름 변경 전에 이름 변경이 닿는 쿼리를 나열하고 스키마 둘을 맞추는 스크립트를 씁니다. 유료 업무에는 구독이 필요합니다."
     },
     "alt:datagrip:compat.table.row[1].c[0]": {
-      "h": "f306840407b9",
-      "t": "둘 다 엽니다"
+      "h": "144d0bf265b7",
+      "t": "SQL이 열렸고 가져오기가 문서화되었습니다"
     },
     "alt:datagrip:compat.table.row[1].c[1]": {
       "h": "f3e7615e2f8e",
       "t": "구조는 무료로 나열"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "419bcf5b6747",
-      "t": "DataGrip 프로젝트 폴더를 가져오세요(File, 그다음 Import). **비밀번호와 SSH 키는 별도로 제공됩니다**. 스크립트 비교와 전체 테이블 데이터 비교에는 Enterprise 또는 Ultimate가 필요합니다."
+      "h": "20ec07a94166",
+      "t": "연결의 경우 DataGrip 프로젝트 폴더를 가져오고 **비밀번호와 SSH 키를 별도로 제공하세요**. 스키마를 일치시키는 스크립트 생성이나 전체 테이블 비교에는 Enterprise 또는 Ultimate가 필요합니다."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "8c3e12edb678",

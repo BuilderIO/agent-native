@@ -193,8 +193,8 @@
       "t": "**Es ist eine frühe Version.** Die Hersteller von WordCraft nennen es eine Alpha. Speichern Sie vor einer großen Bearbeitung eine Kopie, besonders wenn Sie gegen eine Frist arbeiten."
     },
     "alt:google-docs:app:wordcraft.rev.bad[1]": {
-      "h": "ce1bb135ba43",
-      "t": "**Prüfen Sie vor dem Drucken die Seitenumbrüche.** Lange Tabellen fügten einem Haushalt der Vereinten Nationen im PDF aus dem Kommandozeilenwerkzeug von WordCraft neun Seiten hinzu."
+      "h": "ebd7bed4b066",
+      "t": "**Prüfen Sie Seitenumbrüche vor dem Drucken.** Lange Tabellen fügten einem UNO-Haushalt in der PDF von WordCraft neun Seiten hinzu."
     },
     "alt:google-docs:app:wordcraft.rev.bad[2]": {
       "h": "c92c4202afb8",
@@ -493,24 +493,24 @@
       "t": "Die Hersteller von GenOffice Docs sagen, Sie können seinen Assistenten bitten, einen Abschnitt umzuschreiben. Es ist eine Desktop-App, also sind Ihre Dokumente Dateien auf Ihrem Computer und keine Links."
     },
     "alt:google-docs:app:genoffice-docs.rev.good[0]": {
-      "h": "332c6d5328eb",
-      "t": "**Die Bearbeitungen der KI kommen an wie die eines Kollegen.** Seine Hersteller sagen, bei eingeschaltetem Nachverfolgen von Änderungen erscheinen sie als nachverfolgte Änderungen, sehr wie Vorschläge in Docs. Sie akzeptieren die guten und werfen den Rest weg."
+      "h": "ccec8c311a4b",
+      "t": "**Die Bearbeitungen der KI kommen an wie die eines Kollegen.** GenOffice sagt, mit eingeschaltetem Änderungsverfolgen erscheinen Bearbeitungen als nachverfolgte Änderungen, sehr ähnlich wie Vorschläge in Docs, sodass Sie die guten annehmen und den Rest ablehnen."
     },
     "alt:google-docs:app:genoffice-docs.rev.good[1]": {
-      "h": "41b6f1e1f1ab",
-      "t": "**Sie wählen, wessen KI es ist.** Seine Hersteller sagen, Sie können sich mit Genspark anmelden, Ihren eigenen API-Schlüssel für OpenAI, Claude oder Gemini hinzufügen oder ein Modell verwenden, das auf Ihrem eigenen Computer läuft. In Docs ist es Gemini."
+      "h": "4ac786e5ddf5",
+      "t": "**Sie wählen, wessen KI es ist.** GenOffice sagt, Sie können sich mit Genspark anmelden, Ihren eigenen API-Schlüssel für OpenAI, Claude oder Gemini hinzufügen oder ein lokales Modell verwenden. In Docs ist es Gemini."
     },
     "alt:google-docs:app:genoffice-docs.rev.good[2]": {
-      "h": "e1078e85fab4",
-      "t": "**Sie können offline arbeiten.** Die Hersteller von GenOffice sagen, Sie können den Assistenten schließen und Dateien auf Ihrem Computer ohne Konto bearbeiten. Ein Online-Assistent braucht Zugriff auf den Text, an dem er arbeitet."
+      "h": "c68333c91811",
+      "t": "**Sie können offline arbeiten.** GenOffice sagt, Sie können den Assistenten schließen und Dateien auf Ihrem Computer ohne Account bearbeiten; nur ein Online-Assistent sendet Text hinaus."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
-      "h": "168b9c0bc942",
-      "t": "**Prüfen Sie den Briefkopf, bevor Sie ein PDF senden.** Mehrere Dokumente der Vereinten Nationen verloren ihren Briefkopf oder ihre besondere erste Seite, als sie mit dem Befehlszeilen-Tool von GenOffice konvertiert wurden."
+      "h": "d7ec15f3b64b",
+      "t": "**Prüfen Sie den Briefkopf, bevor Sie eine PDF senden.** Mehrere UNO-Dokumente verloren ihren Briefkopf oder ihre besondere erste Seite beim Export als PDF."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
-      "h": "6fb046b9c8ea",
-      "t": "**Ein Prüfer könnte Ihre Änderungen übersehen.** Das Befehlszeilen-Tool von GenOffice speicherte eine neue Änderung als gewöhnlichen Text, selbst bei eingeschaltetem Nachverfolgen."
+      "h": "e96f47712aed",
+      "t": "**Ein Prüfer könnte skriptgestützte Bearbeitungen übersehen.** Wenn ein Skript die Bearbeitung vornahm, speicherte GenOffice Docs sie als normalen Text, selbst mit eingeschaltetem Verfolgen. Wir haben Tippen im Fenster nicht geprüft."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -573,12 +573,12 @@
       "t": "Google zum Herunterladen eines Dokuments"
     },
     "alt:google-docs:compat.table.takeaway": {
-      "h": "c7511d3594cc",
-      "t": "Laden Sie das Dokument als Word-Datei herunter und prüfen Sie die Kopie, bevor Sie das Google-Original löschen."
+      "h": "c60e78dfe0e5",
+      "t": "**Laden Sie das Dokument als Word-Datei herunter** und prüfen Sie die Kopie, bevor Sie das Google-Original löschen."
     },
     "alt:google-docs:compat.table.caption": {
-      "h": "3decc57efda7",
-      "t": "Die Zählungen stammen aus 22 veröffentlichten Word-Dateien, die mit dem Befehlszeilen-Tool jeder App konvertiert wurden: GenOffice Docs schaffte 21, und die anderen schafften alle 22. Get installiert die Web-Edition von WordCraft, die nicht Teil dieser Zählung war."
+      "h": "8d6a6970f6f2",
+      "t": "Die Seitenzahlen der PDFs stammen aus 22 veröffentlichten Word-Dateien (GenOffice schloss 21 ab). Get installiert die Web-Edition von WordCraft, die in dieser Zählung nicht enthalten war."
     },
     "alt:google-docs:compat.table.col[0]": {
       "h": "55b63de0d742",
@@ -637,8 +637,8 @@
       "t": "Kann neue Bearbeitungen übersehen"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "2ca779749f7e",
-      "t": "Sie können nachverfolgte Änderungen annehmen oder ablehnen. Das Befehlszeilentool **speicherte eine neue Bearbeitung trotz aktivierter Änderungsverfolgung als gewöhnlichen Text**."
+      "h": "eaa34b6ab422",
+      "t": "Sie können nachverfolgte Änderungen annehmen oder ablehnen, aber **wenn ein Skript eine neue Bearbeitung vornahm, wurde sie als normaler Text gespeichert, selbst mit eingeschaltetem Verfolgen**. Wir haben Tippen im Fenster nicht geprüft."
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
@@ -717,8 +717,8 @@
       "t": "Für gemeinsame Entwürfe **benötigt ONLYOFFICE einen verbundenen Dienst, um die Bearbeitung in Echtzeit zu ermöglichen**. In WordCraft bearbeiten Prüfende abwechselnd Kopien."
     },
     "cmp:google-docs:takeaway": {
-      "h": "cc7e845f6c69",
-      "t": "**Bleiben Sie für die tägliche Zusammenarbeit bei Google Docs.** Probieren Sie ONLYOFFICE aus, wenn Ihr Team es mit einem gemeinsam genutzten Dienst verbinden kann.\n\nWenn Sie mehr Kontrolle über die gedruckte Seite möchten, probieren Sie LibreOffice Writer für lange Berichte oder WordCraft für vertraute Word-Werkzeuge. GenOffice Docs bietet einen KI-Assistenten, aber prüfen Sie, ob die Prüfer Ihre Änderungen sehen können."
+      "h": "6d5782bb1bbe",
+      "t": "**Bleiben Sie für die tägliche Zusammenarbeit bei Google Docs.** Probieren Sie ONLYOFFICE aus, wenn Ihr Team es mit einem gemeinsamen Dienst verbinden kann.\n\n**Für mehr Kontrolle über die gedruckte Seite** probieren Sie LibreOffice Writer für lange Berichte oder WordCraft für vertraute Word-Tools. GenOffice Docs fügt einen KI-Assistenten hinzu, aber prüfen Sie, ob Prüfer Ihre Bearbeitungen sehen können."
     },
     "cmp:google-docs:method": {
       "h": "d0c169b0dc33",
@@ -1067,14 +1067,6 @@
     "gr:alternatives/google-docs:Google Docs:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
-    },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.s": {
-      "h": "086ba879a6c0",
-      "t": "Wir haben das ursprüngliche Layout in ONLYOFFICEs Fenster nicht anhand derselben 12 Dokumente überprüft."
-    },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
     }
   }
 }

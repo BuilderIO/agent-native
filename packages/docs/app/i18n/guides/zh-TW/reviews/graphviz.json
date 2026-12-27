@@ -93,36 +93,32 @@
       "t": "左側是航空路線清單，右側是 Graphviz Online 根據相同路線畫出的城市圓環圖"
     },
     "rev:graphviz:slides[0].alt": {
-      "h": "3d344c28721d",
-      "t": "Graphviz Online 中虛構的渡輪路線清單。在 Engine 選單選擇 circo，地圖就會重新排版，讓 Harbor 位於中央，其他停靠點環繞四周。拖動地圖後再移回原位，接著選擇 dot，就會恢復最初的排版。"
-    },
-    "rev:graphviz:slides[0].clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Graphviz Online 中虛構的渡輪路線清單。在 Engine 選單選擇 circo，地圖就會重新排版，讓 Harbor 位於中央，其他停靠點環繞四周。拖動地圖後再移回原位，接著選擇 dot，就會恢復最初的排版。"
+      "h": "50cb75c3d48a",
+      "t": "Graphviz Online 中一份延遲的航班計畫，包含營運、機組人員和乘客的群組"
     },
     "rev:graphviz:slides[1].alt": {
-      "h": "a8b942d410af",
-      "t": "Graphviz Online 顯示兩個相連流程的範例圖表。圖表先向右下方移動，再移回原位。接著，第一組的標籤從 process #1 改成 process #1 revised，文字和圖表中的標籤都會更新，最後再改回原本的標籤。"
+      "h": "3d344c28721d",
+      "t": "Graphviz Online 中一份虛構的渡輪路線清單。在 Engine 選單中選 circo 會重新繪製地圖，Harbor 置於中間，其他停靠站圍繞在四周。地圖會被移動再放回去，接著 dot 會帶回第一種版面。"
     },
     "rev:graphviz:slides[1].clip.alt": {
-      "h": "a8b942d410af",
-      "t": "Graphviz Online 顯示兩個相連流程的範例圖表。圖表先向右下方移動，再移回原位。接著，第一組的標籤從 process #1 改成 process #1 revised，文字和圖表中的標籤都會更新，最後再改回原本的標籤。"
+      "h": "3d344c28721d",
+      "t": "Graphviz Online 中一份虛構的渡輪路線清單。在 Engine 選單中選 circo 會重新繪製地圖，Harbor 置於中間，其他停靠站圍繞在四周。地圖會被移動再放回去，接著 dot 會帶回第一種版面。"
     },
     "rev:graphviz:slides[2].alt": {
-      "h": "193ca7001e06",
-      "t": "在 Graphviz Online 中用 fdp 引擎將航空路線排成網絡圖，左側是 DOT 文字，右側是圖表。拖動時，整個網絡會在框內平移，再移回起始位置。"
+      "h": "a8b942d410af",
+      "t": "Graphviz Online 開啟其兩個相連流程的範例圖。圖表向下向右滑動，然後滑回。接著第一個群組的標籤從 process #1 變成 process #1 revised，文字和圖中都變更，然後再變回去。"
     },
     "rev:graphviz:slides[2].clip.alt": {
-      "h": "193ca7001e06",
-      "t": "在 Graphviz Online 中用 fdp 引擎將航空路線排成網絡圖，左側是 DOT 文字，右側是圖表。拖動時，整個網絡會在框內平移，再移回起始位置。"
+      "h": "a8b942d410af",
+      "t": "Graphviz Online 開啟其兩個相連流程的範例圖。圖表向下向右滑動，然後滑回。接著第一個群組的標籤從 process #1 變成 process #1 revised，文字和圖中都變更，然後再變回去。"
     },
     "rev:graphviz:slides[3].alt": {
-      "h": "df8afd79ba96",
-      "t": "Graphviz Online 中的相同城市，彼此拉開距離，讓圓圈不會互相碰到"
+      "h": "193ca7001e06",
+      "t": "在 Graphviz Online 中使用 fdp 引擎排成網路的航空路線，左側是 DOT 文字，右側是圖形。拖曳會在框內平移整個網路，然後移回起點。"
     },
     "rev:graphviz:slides[4].alt": {
-      "h": "50cb75c3d48a",
-      "t": "Graphviz Online 中一份航班延誤計畫，分成作業、機組人員和乘客幾組"
+      "h": "df8afd79ba96",
+      "t": "Graphviz Online 中的同樣的城市，間隔開來，沒有兩個圓圈相碰"
     },
     "rev:graphviz:slides[5].alt": {
       "h": "58300d39f7bf",
@@ -157,12 +153,12 @@
       "t": "我們使用相同的 18 個地點和 51 條路線比較了八種版面配置。Patchwork 顯示了全部 18 個地點，但沒有顯示任何路線。其他七種都顯示了所有路線。"
     },
     "rev:graphviz:compat.heading": {
-      "h": "bd90bcb10f29",
-      "t": "我可以將圖表移到 OmniGraffle 嗎？"
+      "h": "75fa7d4c15cf",
+      "t": "我可以在 Graphviz Online 和 OmniGraffle 之間移動圖表嗎？"
     },
     "rev:graphviz:compat.body": {
-      "h": "45eed1dbe4cf",
-      "t": "**Graphviz Online 無法開啟 OmniGraffle 圖表。**我們試用的兩個檔案都出現語法錯誤。OmniGraffle 沒有列出 DOT 匯出格式。"
+      "h": "9b94c9586fea",
+      "t": "OmniGraffle 沒有把 DOT 列為匯出格式。反過來說，**在把整張地圖搬過去之前，先在 OmniGraffle 試一份小型 DOT 檔案**。"
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -173,8 +169,8 @@
       "t": "你需要準備的內容"
     },
     "rev:graphviz:compat.table.takeaway": {
-      "h": "4dd50ca13bfc",
-      "t": "保留 DOT 檔案，並先在 OmniGraffle 中試用小型圖表，再移轉整張地圖。"
+      "h": "e8cc01e65eec",
+      "t": "我們試過的兩張 OmniGraffle 圖，Graphviz Online 一張也打不開。兩者都出現語法錯誤，因為編輯器預期的是 DOT 文字。"
     },
     "rev:graphviz:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -473,12 +469,12 @@
       "t": "Hacker News，2020"
     },
     "rev:graphviz:rep:fb[1].q[1].text": {
-      "h": "069c4716172f",
-      "t": "我也會用這個工具快速畫出圖表草稿"
+      "h": "f070eafb0155",
+      "t": "謝謝你的這款工具，我一直用它畫快速的圖表。"
     },
     "rev:graphviz:rep:fb[1].q[1].source": {
-      "h": "a19bd6d1c9ee",
-      "t": "Hacker News，2022"
+      "h": "12d20acc6218",
+      "t": "GitHub, 2024"
     },
     "rev:graphviz:note:from-text": {
       "h": "eb133029ad0e",
@@ -553,12 +549,12 @@
       "t": "適合製作線框圖和應用程式設計"
     },
     "gr:reviews/graphviz:Graphviz Online:Development.s": {
-      "h": "b57379e3c5fa",
-      "t": "我們找不到 Graphviz Online 本身的日期版本資訊。這裡評估的是所使用的網頁編輯器。"
+      "h": "2ca086dbfb2c",
+      "t": "我們確認 Graphviz Online 在三月有更新。其他十一個月網頁編輯器的更新，我們無法驗證。"
     },
     "gr:reviews/graphviz:Graphviz Online:Development.st": {
-      "h": "987258b91c64",
-      "t": "沒有日期版本資訊"
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
     },
     "gr:reviews/graphviz:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
@@ -569,8 +565,8 @@
       "t": "目前無法測試"
     },
     "gr:reviews/graphviz:Graphviz Online:User feedback.s": {
-      "h": "6faf9950de38",
-      "t": "我們找到一些關於 Graphviz 的回報，但沒有近期使用者分享這款網頁編輯器的使用經驗。"
+      "h": "e78565bbc1b0",
+      "t": "我們找到 3 份關於 Graphviz Online 的第一手報告。評級需要 10 份。"
     },
     "gr:reviews/graphviz:Graphviz Online:User feedback.st": {
       "h": "a1854e1350e4",
@@ -591,6 +587,10 @@
     "rev:graphviz:note:arrange": {
       "h": "de1774bb12ad",
       "t": "兩者使用相同的版面配置引擎。OmniGraffle 也能讓您手動調整結果。"
+    },
+    "rev:graphviz:slides[3].clip.alt": {
+      "h": "193ca7001e06",
+      "t": "在 Graphviz Online 中使用 fdp 引擎排成網路的航空路線，左側是 DOT 文字，右側是圖形。拖曳會在框內平移整個網路，然後移回起點。"
     }
   }
 }

@@ -369,8 +369,8 @@
       "t": "Un graphique des heures de clarté dans After Effects, avec l’Éditeur de graphiques ouvert en dessous"
     },
     "gr:reviews/hyperframes:Adobe After Effects:Development.s": {
-      "h": "6fd4aec0e81c",
-      "t": "La liste publique des fonctionnalités d’Adobe date les mises à jour d’After Effects de janvier, avril, juin et septembre 2026, mais elle a été modifiée pour la dernière fois en septembre. Nous ne pouvons donc pas comptabiliser toute l’année."
+      "h": "18116431e81a",
+      "t": "Nous avons confirmé des mises à jour d’After Effects dans cinq mois : janvier, avril, juin, septembre et novembre 2026. Nous n’avons pas trouvé de dates de sortie pour les sept autres."
     },
     "gr:reviews/hyperframes:Adobe After Effects:Development.st": {
       "h": "5f1009f86533",
@@ -403,6 +403,22 @@
     "rev:hyperframes:note:keyframes": {
       "h": "061fa94db4cd",
       "t": "Les deux peuvent animer par images clés la position, l’échelle, la rotation et l’opacité."
+    },
+    "hl:hyperframes[0].text": {
+      "h": "a9f0580528c3",
+      "t": "Il a fallu beaucoup de polissage ensuite, mais le départ était les 80% dont j’avais besoin pour rendre cela possible."
+    },
+    "hl:hyperframes[0].source": {
+      "h": "ecacd9ea577e",
+      "t": "Hacker News, 2026, à propos d’une vidéo pour leur propre app"
+    },
+    "hl:hyperframes[1].text": {
+      "h": "48c85652167a",
+      "t": "…l’édition dans la timeline est douloureusement lente - et c’est toujours utile pour de petites modifications, comme vous le savez."
+    },
+    "hl:hyperframes[1].source": {
+      "h": "c96148755742",
+      "t": "GitHub, 2026, sous Linux"
     }
   }
 }

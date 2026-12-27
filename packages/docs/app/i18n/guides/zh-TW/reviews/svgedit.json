@@ -393,8 +393,32 @@
       "t": "Illustrator 支援在一個檔案中使用多個畫板。SVG-Edit 一次只能處理一個畫布。"
     },
     "rev:svgedit:note:export-artwork": {
-      "h": "f7a692a65bf5",
-      "t": "SVG-Edit 可儲存 SVG，也可匯出 PNG 或扁平化的 PDF。Illustrator 可匯出 SVG 和 PDF；我們尚未確認 Illustrator 是否支援匯出 PNG。"
+      "h": "1abfc72d9c33",
+      "t": "兩款應用程式都能儲存 SVG、PNG 和 PDF 檔案。SVG-Edit 的 PDF 只是一張平面圖片。"
+    },
+    "hl:svgedit[0].text": {
+      "h": "0c17bd058aec",
+      "t": "這是一個較舊的專案，但當我需要繪製一些 SVG（不常需要）時，它對我來說運作得相當好。"
+    },
+    "hl:svgedit[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News, 2015"
+    },
+    "hl:svgedit[1].text": {
+      "h": "d2928634b18a",
+      "t": "非常方便的線上向量繪圖工具。"
+    },
+    "hl:svgedit[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News, 2013"
+    },
+    "hl:svgedit[2].text": {
+      "h": "b5723f06a676",
+      "t": "…SVG Edit 的介面不太親和易用。"
+    },
+    "hl:svgedit[2].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum, 2023"
     }
   }
 }

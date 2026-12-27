@@ -88,10 +88,6 @@
       "h": "e4c5037343b6",
       "t": "Una película de viajes abierta en Kdenlive, con sus clips arriba a la izquierda, un fiordo nevado en la vista previa y títulos, metraje y música en la línea de tiempo"
     },
-    "rev:kdenlive:slides[0].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "Línea de tiempo de Kdenlive con subtítulos sincronizados en un clip inventado de un ferry."
-    },
     "rev:kdenlive:slides[1].alt": {
       "h": "f0029c11d44a",
       "t": "Línea de tiempo de Kdenlive con subtítulos sincronizados en un clip inventado de un ferry."
@@ -104,29 +100,9 @@
       "h": "ec97d2b47e80",
       "t": "Kdenlive en un Mac con un clip de puesta de sol y un clip de un faro en dos pistas de vídeo. El cabezal de reproducción avanza por la línea de tiempo mientras el haz del faro gira en la vista previa, se detiene y luego vuelve al punto donde empezó."
     },
-    "rev:kdenlive:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:kdenlive:slides[3].alt": {
       "h": "b1a9adefe3ee",
       "t": "Kdenlive con su mezclador de audio abierto"
-    },
-    "rev:kdenlive:slides[3].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
-    },
-    "rev:kdenlive:slides[4].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "Kdenlive con el mezclador de audio abierto"
-    },
-    "rev:kdenlive:slides[4].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[4].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     },
     "rev:kdenlive:method[0][0]": {
       "h": "f362275f2191",
@@ -344,14 +320,6 @@
       "h": "f7bcead39194",
       "t": "**No dependas solo del autoguardado.** No hemos probado la recuperación tras un cierre inesperado. Guarda a menudo y copia el proyecto a otra unidad cuando termines por hoy."
     },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[3].t[0]": {
-      "h": "14d1b67bee89",
-      "t": "**No dependa solo del guardado automático.** No hemos probado la recuperación tras un fallo."
-    },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[4].t[0]": {
-      "h": "d8f6e9b83a6f",
-      "t": "Guarde a menudo y copie el proyecto en otra unidad cuando termine la jornada."
-    },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
       "h": "20cfaaf45ce3",
       "t": "¿Puede Kdenlive hacer un trabajo de color profesional?"
@@ -431,10 +399,6 @@
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
       "t": "Premiere Pro pudo contornear a una persona en un fotograma, pero no hemos probado seguirla a lo largo de un plano."
-    },
-    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[4].t[0]": {
-      "h": "db464b947f86",
-      "t": "Premiere Pro pudo delimitar a una persona en un fotograma, pero no hemos probado el seguimiento durante un plano."
     },
     "rev:kdenlive:qa[0][0]": {
       "h": "9b2f3f1b238b",
@@ -621,8 +585,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Las notas públicas para desarrolladores de Adobe enumeran las nuevas versiones de Premiere sin fechas de lanzamiento, así que no podemos contar sus actualizaciones mensuales."
+      "h": "dc3402f52085",
+      "t": "Confirmamos actualizaciones de Premiere Pro en cinco meses: enero, abril, junio, septiembre y noviembre de 2026. No encontramos fechas de lanzamiento para los otros siete."
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

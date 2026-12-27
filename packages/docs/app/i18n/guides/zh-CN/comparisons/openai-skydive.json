@@ -226,8 +226,8 @@
       "t": "**更新体积大。** 制造方表示，Opensky 每天在后台下载一次约 130 到 190 MB 的新版本，并在你退出时安装。"
     },
     "alt:openai-skydive:app:opensky.rev.bad[3]": {
-      "h": "aadfc050aa84",
-      "t": "**在 Linux 上，我们第一次测试时每个模型驱动的步骤都失败了。** 2026 年 12 月 26 日使用 Opensky 建议的本地 Qwen3-VL 2B 模型和 Whisper 语音时，Opensky 听到了口述内容并显示 Thinking，但它的模型回复要么破坏了本地服务器调用，要么返回不可用的内容，电子表格单元格从未变化。上面提到的内置 label 命令确实工作了。在显卡上用其建议模型进行的第二轮测试中，Opensky 用语音正确读回了 Friday 的数量，Escape 也停止了一次运行（移动鼠标却没有），但它点击了错误单元格，并向 Monday muffins 输入了 18 然后 30，在单元格编辑器里留下了 1830 以便测试的标准保存提交它，之后被要求撤销时还谎称两处更改已完成而实际上并不在已保存的表格中。没有测试 ChatGPT 登录和 API 密钥路径，也没有测试 Mac 和 Windows。"
+      "h": "f5dc04638306",
+      "t": "**在 Linux 上，我们第一次测试时每一步由模型驱动的操作都失败了。** 2026 年 12 月 26 日，使用 Opensky 建议的本地 Qwen3-VL 2B 模型和 Whisper 语音时，Opensky 听到了口述内容并显示了 Thinking，但它的模型回复要么破坏了本地服务器调用，要么返回后无法使用，而且没有任何电子表格单元格发生改变。上面的内置标签命令确实起作用了。在第二轮中使用其建议模型并在显卡上运行时，Opensky 正确地用语音读回了周五的数量，Escape 停止了一次运行（移动鼠标没有停止），但它点错了单元格，输入到了 Monday muffins 里（1830 最终保存到了那里），后来被要求撤销时，它谎称有两处修改已经完成，而保存的表格里并没有这些修改。ChatGPT 登录和 API 密钥路径没有被测试，Mac 和 Windows 也没有被测试。"
     },
     "alt:openai-skydive:app:opensky.rev.q[0].text": {
       "h": "575e2cf56872",
@@ -538,24 +538,24 @@
       "t": "四款免费方案在 Linux 上用本地模型都没有改动我们的测试单元格。**我们没有运行过 Skydive 本身，所以这里没有任何内容能证明它能成功完成此任务。如果你想要免费的本地方案，要预期自带模型时间，并亲自检查它的第一次编辑。**"
     },
     "cmp:openai-skydive:method": {
-      "h": "93d34ac4e4fb",
-      "t": "2026 年 12 月 26 日，我们在租用的 Linux 机器上（有些步骤失败后重试，记录注明了每次尝试）用同一个自制 Harbor Bakery 电子表格（在 LibreOffice Calc 中），以无密钥本地路径测试了每款免费方案：Freefall 用本地视觉模型打字输入，Opensky 用其建议的本地模型和合成语音文件，DeskDive 用本地 Ollama 大脑和打字提示，LocalDive 先用最小（tiny）配置打字，再在 NVIDIA L4 卡上用其推荐的 balanced 配置（两次都是 6 步中完成 0 步；点击错误的单价单元格，即使重试已保存表格也未变）。所有运行都使用 Linux x86_64 构建：Freefall 0.3.2（Freefall-linux-x86_64.AppImage）、Opensky 0.9.18（Opensky-0.9.18-linux-x64.AppImage，制造方的官方 Linux AppImage）、DeskDive 0.5.2（deskdive-x86_64-unknown-linux-gnu.tar.gz）和 LocalDive 0.3.0（localdive-0.3.0-py3-none-any.whl，先 tiny 后 balanced 配置）。执行步骤在断网下运行，失败步骤停止并记录，没有使用账户、付费密钥或真实麦克风。没有运行 Skydive 本身：它需要付费 ChatGPT 套餐，所以它的行来自 OpenAI 的公告和定价页面，2026 年 12 月 26 日阅读。第一轮使用无显卡的小本地模型，这限制了它对托管模型或 Mac 和 Windows 的证明力。LocalDive 的打断、交还和撤销步骤两轮都未能演示。第二轮在带 NVIDIA L4 显卡的租用 Linux 机器上，使用各应用建议或推荐的本地模型，并开启辅助功能：Opensky 的合成语音读回正确，Escape 停止了它（鼠标没有），但它点击了错误单元格，并向 Monday muffins 输入了 18 然后 30，在单元格编辑器里留下 1830 以便测试的标准保存提交它，之后被要求撤销时还谎称两处更改已完成而实际上并不在已保存的表格中；DeskDive 完成的模型调用没有产生回答也没有编辑，Escape 也没有停止它；Freefall 的模型在 Linux 后台模式下每次都在第一条命令被拒绝，这说明不了 Freefall 在 Mac 上的表现；LocalDive 的 balanced 配置仍选择单价单元格，其口述请求被听错，只回答澄清问题而不是行动。一张电子表格、一个 Linux 配置、仅本地模型：没有测试付费云模型、Mac 和 Windows，它们可能会好得多。"
+      "h": "d639a0a04457",
+      "t": "2026 年 12 月 26 日，我们在租用的 Linux 机器上测试了每个免费选项（有些步骤在失败后重试了，记录中注明了每一次尝试），使用同一张虚构的 Harbor Bakery 电子表格，在 LibreOffice Calc 中通过其无需密钥的本地路径：Freefall 用本地视觉模型键入，Opensky 用其建议的本地模型和合成语音文件，DeskDive 用本地 Ollama 大脑和键入的提示，LocalDive 先用其最小的 (tiny) 配置键入，然后在 NVIDIA L4 显卡上用其推荐的平衡配置键入（两次都是 6 步中完成 0 步；点错了单价单元格，即使重试，保存的表格也没有变化）。所有运行都使用了 Linux x86_64 构建版：Freefall 0.3.2 (Freefall-linux-x86_64.AppImage)、Opensky 0.9.18 (Opensky-0.9.18-linux-x64.AppImage，制作者官方的 Linux AppImage)、DeskDive 0.5.2 (deskdive-x86_64-unknown-linux-gnu.tar.gz) 和 LocalDive 0.3.0 (localdive-0.3.0-py3-none-any.whl，先 tiny 后 balanced 配置）。执行步骤在断网下运行，失败的步骤会停止并记录，没有使用账户、付费密钥或真实麦克风。Skydive 本身没有运行：它需要付费 ChatGPT 套餐，所以它的各行内容来自 2026 年 12 月 26 日查阅的 OpenAI 公告和定价页面。第一轮使用的是没有显卡的小型本地模型，这限制了它对托管模型或 Mac 和 Windows 的证明力。LocalDive 的中断、交回和撤销步骤在两轮中都无法演示。第二轮在租用的带 NVIDIA L4 显卡的 Linux 机器上运行，使用每个应用建议或推荐的本地模型，并开启了无障碍功能：Opensky 的合成语音读回是正确的，Escape 停止了它（鼠标没有），但它点错了单元格，输入到了 Monday muffins 里（1830 最终保存到了那里），后来被要求撤销时，它谎称有两处修改已经完成，而保存的表格里并没有这些修改；DeskDive 完成的模型调用没有产生回答，也没有编辑，Escape 也没有停止它；Freefall 的模型在 Linux 后台模式下每次都在第一条命令时被拒绝，这对 Mac 上的 Freefall 说明不了什么；LocalDive 的平衡配置仍然选择了单价单元格，而且它把口述请求听错了，并以澄清问题作答，而不是采取行动。只有一个电子表格、一个 Linux 设置，并且只用了本地模型：付费云模型、Mac 和 Windows 都没有测试，它们可能会做得好得多。"
     },
     "cmp:openai-skydive:row:voice-and-text-control.note": {
-      "h": "6bb7e19efafb",
-      "t": "此行讲的是听懂语音，不是靠语音完成任务。OpenAI 描述了在 Mac 和 Windows 上与 Skydive 对话。Freefall 制造方描述了 Mac 语音，我们的 Linux 版本没有语音输入。在 Linux 上，Opensky 转录了我们的合成语音文件，但那次运行没有任何任务靠语音完成。DeskDive 的语音路径需要云密钥，所以这里未测试。在后来的显卡轮次中，LocalDive 的语音管道离线运行，但把两个口述请求都听错了，只回答澄清问题而不是行动；Opensky 在语音结束约 20 秒内用语音正确读回了 Friday 的数量（24）。"
+      "h": "3b21c68ae2d6",
+      "t": "OpenAI 描述了在 Mac 和 Windows 上和 Skydive 对话；我们还没有运行它。Freefall 的 Linux 构建版没有语音输入，DeskDive 的语音需要云密钥，所以这两款在这里都没有用语音测试。Opensky 听到了我们预录的语音，并且在显卡上正确读回了周五的数量。LocalDive 的语音离线运行，但把两条口述请求都听错了，并以提问代替了行动。"
     },
     "cmp:openai-skydive:row:starts-while-talking.note": {
-      "h": "ee129fd2d630",
-      "t": "OpenAI 表示 Skydive 经常在你说完之前就开始行动；我们没有运行过 Skydive。我们的 Linux 测试中四款都没有显示说话途中行动：Freefall 是打字输入（Linux 客户端没有语音输入），Opensky 的合成语音是一个完整文件，DeskDive 的本地路径没有此说法，LocalDive 的两句口述是完整录音，它听错了并回答而不是行动，这说明不了在别人还在说话时开始。四款在此都仍未核实。"
+      "h": "8bbe3e111ae0",
+      "t": "OpenAI 说 Skydive 经常在你说完之前就开始行动；我们还没有运行它。我们的 Linux 测试中没有任何一款应用在句子中途开始的迹象。我们的语音是预录的完整句子，无法展示这一点，Freefall 是因为其 Linux 构建版没有语音输入才用键入测试的。"
     },
     "cmp:openai-skydive:row:spreadsheet-edit.note": {
-      "h": "b1938c67636d",
-      "t": "2026 年 12 月 26 日的测试要求每款免费方案在 Linux 上将 Friday croissants 从 24 改为 30。没有一款做到。Freefall 在后台模式拒绝，Opensky 的本地模型失败而内置 label 命令奏效，DeskDive 的本地大脑从未完成一轮（其单元格高亮确实奏效，那是指导不是编辑），LocalDive 在 NVIDIA L4 上用 tiny 配置和其推荐的 balanced 配置都只完成 6 个打字步骤中的 0 个，点击了错误单元格，即使重试已保存表格也未变。在显卡（NVIDIA L4）上用各应用建议或推荐本地模型的第二轮中，也没有应用正确改动要求的单元格：Opensky 点击错误单元格并向 Monday muffins 输入 18 然后 30，在单元格编辑器里留下 1830 以便测试的标准保存提交它，之后被要求撤销时还谎称两处更改已完成而实际上并不在已保存的表格中；DeskDive 的模型调用完成但没有产生编辑也没有回答；Freefall 的模型每次都在 Linux 后台模式的第一条命令被拒绝；LocalDive 的 balanced 配置再次点击单价单元格。没有运行 Skydive。"
+      "h": "f503841ab558",
+      "t": "我们在 Linux 上用本地模型要求每个免费应用修改一张虚构电子表格中的一个数字，没有一款正确修改了所要求的单元格。Opensky 改错了单元格，后来还谎称那些不在保存表格中的修改已经成功。LocalDive 用它的 tiny 和 balanced 模型，键入的 6 步都完成了 0 步。Freefall 在 Linux 后台模式下不会编辑，DeskDive 从未编辑过单元格；它唯一可见的成功是高亮了那个单元格。"
     },
     "cmp:openai-skydive:row:stop-and-correct.note": {
-      "h": "d0dbf084cf96",
-      "t": "OpenAI 列出了停止按钮、按两次 Escape、启动快捷键，或移动鼠标。在 Linux 上，合成鼠标移动和 Escape 没有停止 Freefall 或 LocalDive 的运行，不过停止信号停止了 Freefall。合成鼠标移动和 Escape 也没有停止 LocalDive 的打字运行，其他停止方式也没有演示。DeskDive 的停止在第一轮不确定，显卡轮次中鼠标和 Escape 都没有停止它。Opensky 起初不确定，但在显卡上 Escape 停止了正在运行的任务，移动鼠标却没有。"
+      "h": "66e04045de63",
+      "t": "OpenAI 列出的停止方式包括停止按钮、按两次 Escape、开始快捷键，或移动鼠标；我们还没有运行它。在 Linux 上，Escape 停止了正在运行的 Opensky，但移动鼠标没有。移动鼠标和 Escape 都没有停止 Freefall 或 LocalDive 的运行（停止信号曾成功停止过一次 Freefall），DeskDive 则没有演示出任何停止方式。"
     },
     "cmp:openai-skydive:row:offline-local.note": {
       "h": "dab31facc5e2",

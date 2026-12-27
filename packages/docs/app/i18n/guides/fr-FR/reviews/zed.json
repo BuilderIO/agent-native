@@ -843,6 +843,54 @@
     "rev:zed:note:open-source": {
       "h": "384c4e9dd500",
       "t": "Zed est entièrement open source. Le cœur de VS Code est open source, mais l’application téléchargée depuis Microsoft ajoute des composants propriétaires."
+    },
+    "hl:zed[0].text": {
+      "h": "043c1b6fb147",
+      "t": "Je suis passé à Zed il y a environ trois mois, et honnêtement, je l’adore. Ça fonctionne tout simplement, ça ne rame pas et ça ne mange pas toute ma RAM."
+    },
+    "hl:zed[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[1].text": {
+      "h": "95486f076a09",
+      "t": "J’utilise Zed au quotidien depuis la sortie Linux, après des années de Neovim - c’est aussi bon que ça."
+    },
+    "hl:zed[1].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
+    },
+    "hl:zed[2].text": {
+      "h": "fb432c0bdf93",
+      "t": "Le résultat multibuffer est tellement agréable pour la recherche et le remplacement « à la main »."
+    },
+    "hl:zed[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[3].text": {
+      "h": "ff433dfc95d3",
+      "t": "J’ai vraiment envie d’utiliser Zed, leur approche technique et leur design produit semblent excellents. Cependant, j’ai dû arrêter de l’utiliser après quelques mois parce que le LSP TypeScript était tout simplement insupportablement lent. Un ordre de grandeur plus lent que VSCode, souvent plus de 10 secondes pour vérifier un changement en typage."
+    },
+    "hl:zed[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[4].text": {
+      "h": "6de714499ab1",
+      "t": "Casse à chaque mise à jour, surtout à distance."
+    },
+    "hl:zed[4].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
+    },
+    "hl:zed[5].text": {
+      "h": "72440571602f",
+      "t": "Il faut peut-être que je m’y habitue, mais revoir le code avec l’intégration Git est juste difficile à suivre pour moi ; un seul gros éditeur avec chaque changement dedans est juste plus dur à comprendre pour moi que d’afficher chaque fichier un par un ; donc c’était fatigant de revoir les gros changements produits par les LLM."
+    },
+    "hl:zed[5].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

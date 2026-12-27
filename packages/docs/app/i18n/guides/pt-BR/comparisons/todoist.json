@@ -580,14 +580,6 @@
       "h": "94fe81705a67",
       "t": "Comparação do Vikunja com o Todoist"
     },
-    "gr:alternatives/todoist:Super Productivity:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "Com 300 tarefas na lista, os três aplicativos geralmente concluíram cada uma das nossas tarefas em menos de um segundo. É rápido demais para comparar os resultados de forma justa, então não há nota de velocidade."
-    },
-    "gr:alternatives/todoist:Super Productivity:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sem avaliação"
-    },
     "gr:alternatives/todoist:Todoist:Compatibility.s": {
       "h": "206d362d470f",
       "t": "Não avaliamos isso. Não testamos salvar e reabrir arquivos no Todoist."
@@ -611,14 +603,6 @@
     "gr:alternatives/todoist:Vikunja:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
-    },
-    "gr:alternatives/todoist:Vikunja:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "Com 300 tarefas na lista, os três aplicativos geralmente concluíram cada uma das nossas tarefas em menos de um segundo. É rápido demais para comparar os resultados de forma justa, então não há nota de velocidade."
-    },
-    "gr:alternatives/todoist:Vikunja:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sem avaliação"
     },
     "cmp:todoist:gridIntro": {
       "h": "abbb697e5b60",

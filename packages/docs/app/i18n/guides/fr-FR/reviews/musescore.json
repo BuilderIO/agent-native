@@ -21,12 +21,12 @@
       "t": "À quoi ressemble MuseScore Studio quand on connaît Sibelius ?"
     },
     "rev:musescore:body": {
-      "h": "82fa1cc4e2fa",
-      "t": "**Les raccourcis clavier demandent un temps d’adaptation.** Appuyez sur 4 pour une noire, comme dans Sibelius, et MuseScore Studio vous donne une croche.\n\nLa noire se trouve sur 5. Vous pouvez réattribuer les touches si cela vous rend fou."
+      "h": "ee7e0969ff68",
+      "t": "**Les raccourcis clavier demandent un réapprentissage.** Appuyez sur 4 pour une noire, comme dans Sibelius, et MuseScore Studio vous donne une croche. La noire est sur 5. Vous pouvez réassigner les touches si cela vous rend fou."
     },
     "rev:musescore:result": {
-      "h": "09a729d7ce49",
-      "t": "**Chaque instrumentiste a sa partie dans son propre onglet**, liée à la partition complète. Vérifiez-la avant d’imprimer.\n\nUn bon tour de page dans la partition complète ne vous dit pas grand-chose sur les tours de page de la partie de violoncelle."
+      "h": "0d0be938f539",
+      "t": "**Chaque musicien reçoit une partie dans son propre onglet**, liée à la partition complète. Vérifiez les tournages de page là avant d’imprimer, parce qu’un bon tournage dans la partition complète vous dit peu de choses sur la partie de violoncelle."
     },
     "rev:musescore:snag": {
       "h": "289f3905353f",
@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:musescore:tradeoff": {
-      "h": "1c04b8872e48",
-      "t": "**Vous pouvez écrire pour un orchestre complet et exporter gratuitement les parties des musiciens.** La version gratuite de Sibelius est limitée à huit portées.\n\nL’avantage de Sibelius Ultimate se voit au moment d’imprimer. Il peut placer les sauts de page sur les silences.\n\nDans MuseScore Studio, le mod Check page turns vous indique où regarder, et vous déplacez les sauts vous-même."
+      "h": "8ec80ec6a91e",
+      "t": "**Vous pouvez écrire pour un orchestre complet et exporter gratuitement les parties des musiciens.** Sibelius gratuit s’arrête à huit portées.\n\n**Sibelius Ultimate vous fait gagner du travail à l’impression.** Il peut placer les sauts de page aux silences, alors que dans MuseScore Studio vous les déplacez vous-même."
     },
     "rev:musescore:takeaway": {
       "h": "d3c7aa3022ff",
@@ -85,8 +85,8 @@
       "t": "Première page de la Grosse Fuge de Beethoven pour quatuor à cordes, ouverte dans MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio suit votre rythme pendant que vous modifiez la partition.** Il a ouvert une longue partition en environ une seconde et transposé le morceau entier en environ un tiers de seconde.\n\nLilyPond recalcule chaque page après une modification. Avec la même partition, la nouvelle tonalité a mis plus de dix secondes à apparaître. Attendez-vous donc à une pause chaque fois que vous voulez vérifier une correction.\n\nLes morceaux plus courts sont peut-être plus rapides, mais nous n’en avons pas chronométré. Nous n’avons pas chronométré Sibelius."
+      "h": "036e81867409",
+      "t": "**MuseScore Studio suit votre rythme pendant que vous modifiez.** Il a ouvert une partition de 240 mesures en environ une seconde, et changé la tonalité de tout le morceau en environ un tiers de seconde.\n\nLe graphique la montre à côté de LilyPond, un programme gratuit où vous tapez la musique comme du texte. LilyPond recalcule chaque page après un changement, donc la nouvelle tonalité a pris plus de dix secondes à apparaître.\n\nLes morceaux plus courts peuvent être plus rapides, mais nous n’en avons pas chronométré. Nous n’avons pas chronométré Sibelius."
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -201,8 +201,8 @@
       "t": "MuseScore Studio peut-il repérer les quintes et les octaves parallèles ?"
     },
     "rev:musescore:story:parallel-octaves.body": {
-      "h": "bb4e91b60896",
-      "t": "**Oui, avec le mod Find parallels.** Choisissez deux parties qui jouent une note à la fois.\n\nLe mod parcourt les intervalles correspondants et met les notes en évidence sans annoter la partition. Écoutez le passage avant de le modifier.\n\nUne octave parallèle peut être un choix délibéré."
+      "h": "32e2e2edd552",
+      "t": "**Oui, avec le mod Find parallels.** Choisissez deux parties qui jouent une note à la fois.\n\nLe mod parcourt les intervalles correspondants et surligne les notes sans annoter la partition. Écoutez le passage avant de le changer, parce qu’une octave parallèle peut être un choix délibéré."
     },
     "rev:musescore:story:parallel-octaves.img[0].alt": {
       "h": "6a3b03fe319e",
@@ -431,6 +431,22 @@
     "gr:reviews/musescore:Sibelius:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
+    },
+    "hl:musescore[0].text": {
+      "h": "435b7f99e9d3",
+      "t": "Je l’ai essayé d’abord et je me suis dit, eh bien, laisse-moi essayer les produits commerciaux, ils DOIVENT être meilleurs, non ? Mais pour ce dont j’ai besoin, j’aime en fait mieux MuseScore et je suis revenu à lui"
+    },
+    "hl:musescore[0].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "hl:musescore[1].text": {
+      "h": "daa4698185e5",
+      "t": "…MuseScore est incroyablement têtu pour s’assurer que vous avez exactement le nombre de notes et de durées dans chaque mesure."
+    },
+    "hl:musescore[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
     }
   }
 }

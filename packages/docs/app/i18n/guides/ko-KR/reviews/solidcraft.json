@@ -579,6 +579,30 @@
     "gr:reviews/solidcraft:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
+    },
+    "hl:solidcraft[0].text": {
+      "h": "4afb8e3a20a1",
+      "t": "stl 파일 편집은 대부분의 cad 프로그램에서 쉽지 않지만 solidcraft의 변환 옵션은 그나마 어느 정도 쉽게 만들어 준 처음입니다."
+    },
+    "hl:solidcraft[0].source": {
+      "h": "82ba6e847eec",
+      "t": "Family Woodworking, 2026년 11월 29일"
+    },
+    "hl:solidcraft[1].text": {
+      "h": "1f0fff9737e4",
+      "t": "연필 스케치 사진과 문단 하나를 줬더니 몇 분 뒤에 3D 모델을 얻었습니다."
+    },
+    "hl:solidcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:solidcraft[2].text": {
+      "h": "65f706c1050f",
+      "t": "최근 Solidcraft도 시도해 봤는데 인상적인 소프트웨어지만 매우 느리고 버그가 계속 생겨서 당분간은 FreeCAD가 여전히 이깁니다."
+    },
+    "hl:solidcraft[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

@@ -431,6 +431,38 @@
     "rev:helio:note:cut-clips": {
       "h": "17d64408c1fe",
       "t": "Mit Ableton Live können Sie Audio in der Zeitleiste teilen, kürzen und verschieben. Helio arbeitet mit Noten, nicht mit Aufnahmen."
+    },
+    "hl:helio[0].text": {
+      "h": "285936d831de",
+      "t": "Ich muss sagen, meine Lieblingsfunktion bisher ist das Akkordvorschlag-Rad (weiß nicht, ob diese Oberfläche einen Namen hat)."
+    },
+    "hl:helio[0].source": {
+      "h": "449545b8d69d",
+      "t": "Hacker News, 2017"
+    },
+    "hl:helio[1].text": {
+      "h": "40fb4d6ae3b2",
+      "t": "Ich mochte die UI dieser App wirklich. Sie fühlt sich sehr geschmeidig an und sieht fantastisch aus."
+    },
+    "hl:helio[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "hl:helio[2].text": {
+      "h": "cebc42bc5828",
+      "t": "Selbst mit all diesen esoterischen Funktionen gibt es so etwas wie Eb nicht. Es gibt nur D#."
+    },
+    "hl:helio[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:helio[3].text": {
+      "h": "79e8ac2974ea",
+      "t": "Ich versuche, Vital mit Helio zum Laufen zu bringen, aber das scheint die Anwendung abstürzen zu lassen, wenn ich die VST-Version des Plugins aus der App ausführen möchte"
+    },
+    "hl:helio[3].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
     }
   }
 }

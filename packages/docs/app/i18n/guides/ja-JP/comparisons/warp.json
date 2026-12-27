@@ -193,12 +193,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:warp:app:ghostty.rev.q[2].text": {
-      "h": "7c14d6207b81",
-      "t": "Ghostty を使いたいのですが、外部モニターでフォントがとても醜く描画されるので使うのが不可能です。"
+      "h": "7320f10faccb",
+      "t": "ghostty はとても気に入りましたが、（驚いたことに）ghostty には永続的なスクロールバック、tmux 対応、（たぶん）iTerm の UI アプリをシェルセッションから独立させて再起動を妨げないバックグラウンドデーモンがないため、iTerm に戻さざるを得ませんでした。"
     },
     "alt:warp:app:ghostty.rev.q[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "3de26845a16d",
+      "t": "Lobsters, 2026"
     },
     "alt:warp:app:ghostty.rev.qa[0].q": {
       "h": "f0c2509166df",
@@ -715,6 +715,22 @@
     "gr:alternatives/warp:iTerm2:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "レポート不足"
+    },
+    "alt:warp:app:ghostty.rev.q[3].text": {
+      "h": "7c14d6207b81",
+      "t": "Ghostty を使いたいのですが、外部モニターでのフォント描画が醜すぎて使うのが不可能です"
+    },
+    "alt:warp:app:ghostty.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:warp:fb[1].q[4].text": {
+      "h": "7320f10faccb",
+      "t": "ghostty はとても気に入りましたが、（驚いたことに）ghostty には永続的なスクロールバック、tmux 対応、（たぶん）iTerm の UI アプリをシェルセッションから独立させて再起動を妨げないバックグラウンドデーモンがないため、iTerm に戻さざるを得ませんでした。"
+    },
+    "cmp:warp:fb[1].q[4].source": {
+      "h": "3de26845a16d",
+      "t": "Lobsters, 2026"
     }
   }
 }

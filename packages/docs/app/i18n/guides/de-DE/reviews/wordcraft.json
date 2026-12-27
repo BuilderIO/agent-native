@@ -21,8 +21,8 @@
       "t": "Fühlt sich WordCraft wie Microsoft Word an?"
     },
     "rev:wordcraft:body": {
-      "h": "213443fa3344",
-      "t": "**Die Überschriftenliste und Randkommentare werden Ihnen nach Word vertraut vorkommen.** Wenn Sie von Google Docs wechseln, rechnen Sie mit mehr Schaltflächen und einer separaten Datei für jeden Entwurf."
+      "h": "64f09e4ceb44",
+      "t": "**Beide Apps platzieren Kommentare neben dem Entwurf.** Die Kommentare hier befinden sich auf einem Vertrag in WordCraft und einem Artikel in Word.\n\nDie Überschriftenliste von WordCraft arbeitet ebenfalls sehr ähnlich wie die von Word. Wenn Sie von Google Docs kommen, erwarten Sie mehr Schaltflächen und eine separate Datei für jeden Entwurf."
     },
     "rev:wordcraft:result": {
       "h": "40a6c34832da",
@@ -85,60 +85,48 @@
       "t": "Ein Bericht über Yosemite in WordCraft, mit geöffneter Registerkarte Design und einem Talbild über der Überschrift"
     },
     "rev:wordcraft:slides[0].alt": {
-      "h": "53d14a76a0cf",
-      "t": "Die Vorlage Open Studio Handbook in WordCraft. Wenn Sie „share a studio?“ in der Überschrift markieren und auf Italic klicken, wird die Auswahl kursiv. Ein weiterer Klick auf Italic stellt den aufrechten Text wieder her."
-    },
-    "rev:wordcraft:slides[0].clip.alt": {
-      "h": "53d14a76a0cf",
-      "t": "Die Vorlage Open Studio Handbook in WordCraft. Wenn Sie „share a studio?“ in der Überschrift markieren und auf Italic klicken, wird die Auswahl kursiv. Ein weiterer Klick auf Italic stellt den aufrechten Text wieder her."
+      "h": "25801b1b2fb8",
+      "t": "Zwei Kommentare von Reviewern neben einem Fotografievertrag in WordCraft."
     },
     "rev:wordcraft:slides[1].alt": {
-      "h": "7699e2e2189d",
-      "t": "Die Vorlage Open Studio Handbook in WordCraft 0.21.0. Wenn Sie auf die Überschrift Why share a studio? klicken und Center align wählen, wird sie mittig auf der Seite ausgerichtet. Mit einem Klick auf Left align rückt sie wieder an den linken Rand. Ein letzter Klick setzt den Cursor zurück in den Titel."
+      "h": "53d14a76a0cf",
+      "t": "Die Vorlage Open Studio Handbook in WordCraft. Das Ziehen über „share a studio?“ in der Überschrift und das Anklicken von Italic macht die Auswahl kursiv, dann stellt ein erneutes Anklicken von Italic den aufrechten Text wieder her."
     },
     "rev:wordcraft:slides[1].clip.alt": {
-      "h": "7699e2e2189d",
-      "t": "Die Vorlage Open Studio Handbook in WordCraft 0.21.0. Wenn Sie auf die Überschrift Why share a studio? klicken und Center align wählen, wird sie mittig auf der Seite ausgerichtet. Mit einem Klick auf Left align rückt sie wieder an den linken Rand. Ein letzter Klick setzt den Cursor zurück in den Titel."
+      "h": "53d14a76a0cf",
+      "t": "Die Vorlage Open Studio Handbook in WordCraft. Das Ziehen über „share a studio?“ in der Überschrift und das Anklicken von Italic macht die Auswahl kursiv, dann stellt ein erneutes Anklicken von Italic den aufrechten Text wieder her."
     },
     "rev:wordcraft:slides[2].alt": {
-      "h": "557798b1e2b6",
-      "t": "Ein erfundenes vierzeiliges Harbor-Checklisten-Memo in WordCraft 0.21.0. Wenn Sie die drei Checklistenpunkte markieren und auf Bullets klicken, werden sie zu einer eingerückten Aufzählung. Ein weiterer Klick auf Bullets stellt die einfachen Zeilen wieder her."
+      "h": "7699e2e2189d",
+      "t": "Die Vorlage Open Studio Handbook in WordCraft 0.21.0. Das Anklicken der Überschrift „Why share a studio?“ und die Auswahl von Center align zentriert die Überschrift auf der Seite, dann stellt ein Anklicken von Left align sie am linken Rand wieder her. Ein letzter Klick setzt den Cursor zurück in den Titel."
     },
     "rev:wordcraft:slides[2].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Ein erfundenes vierzeiliges Harbor-Checklisten-Memo in WordCraft 0.21.0. Wenn Sie die drei Checklistenpunkte markieren und auf Bullets klicken, werden sie zu einer eingerückten Aufzählung. Ein weiterer Klick auf Bullets stellt die einfachen Zeilen wieder her."
+      "h": "7699e2e2189d",
+      "t": "Die Vorlage Open Studio Handbook in WordCraft 0.21.0. Das Anklicken der Überschrift „Why share a studio?“ und die Auswahl von Center align zentriert die Überschrift auf der Seite, dann stellt ein Anklicken von Left align sie am linken Rand wieder her. Ein letzter Klick setzt den Cursor zurück in den Titel."
     },
     "rev:wordcraft:slides[3].alt": {
-      "h": "b026a4edce8d",
-      "t": "Ein Newsletter in WordCraft mit einem breiten Foto und zwei Textspalten."
-    },
-    "rev:wordcraft:slides[3].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA, ESA, CSA und STScI"
+      "h": "557798b1e2b6",
+      "t": "Ein erfundener vierzeiliger Harbor-Checklisten-Vermerk in WordCraft 0.21.0. Das Auswählen der drei Checklisten-Zeilen und Anklicken von Bullets verwandelt sie in eine eingerückte Aufzählungsliste, dann stellt erneutes Anklicken von Bullets die einfachen Zeilen wieder her."
     },
     "rev:wordcraft:slides[4].alt": {
-      "h": "bc31215f4be5",
-      "t": "Formatvorlagen auf einen erfundenen Bericht in WordCraft anwenden."
-    },
-    "rev:wordcraft:slides[4].clip.alt": {
-      "h": "bc31215f4be5",
-      "t": "Formatvorlagen auf einen erfundenen Bericht in WordCraft anwenden."
+      "h": "b026a4edce8d",
+      "t": "Ein Newsletter in WordCraft mit einem weiten Foto und zwei Textspalten."
     },
     "rev:wordcraft:slides[5].alt": {
-      "h": "24acbbe3d2bc",
-      "t": "Eine Tabellenspalte in einem erfundenen Reiseplan in WordCraft verbreitern."
+      "h": "bc31215f4be5",
+      "t": "Anwenden von Überschriftenformaten auf einen erfundenen Bericht in WordCraft."
     },
     "rev:wordcraft:slides[5].clip.alt": {
-      "h": "24acbbe3d2bc",
-      "t": "Eine Tabellenspalte in einem erfundenen Reiseplan in WordCraft verbreitern."
+      "h": "bc31215f4be5",
+      "t": "Anwenden von Überschriftenformaten auf einen erfundenen Bericht in WordCraft."
     },
     "rev:wordcraft:slides[6].alt": {
-      "h": "199c9fffb533",
-      "t": "Die Datumszeile in einem erfundenen dreizeiligen Brief fett formatieren."
+      "h": "24acbbe3d2bc",
+      "t": "Verbreitern einer Tabellenspalte in einer erfundenen Reiseroute in WordCraft."
     },
     "rev:wordcraft:slides[6].clip.alt": {
-      "h": "199c9fffb533",
-      "t": "Die Datumszeile in einem erfundenen dreizeiligen Brief fett formatieren."
+      "h": "24acbbe3d2bc",
+      "t": "Verbreitern einer Tabellenspalte in einer erfundenen Reiseroute in WordCraft."
     },
     "rev:wordcraft:perf": {
       "h": "bdb5695d0c5e",
@@ -157,8 +145,8 @@
       "t": "Homebrew listet in allen 12 geprüften Monaten eine neue Version von Word für Mac."
     },
     "rev:wordcraft:method[3][0]": {
-      "h": "5b4e6fd5b1e5",
-      "t": "Am 23. Dezember 2026 testeten wir Word 16.118 selbst: Zitate, das KI-Schreibfenster, Textspalten sowie Suchen und Ersetzen. Am 24. Dezember prüften wir in den Druckfenstern von Word, ONLYOFFICE 10.0.0 und GenOffice Docs 0.15.259, ob sich bestimmte Seiten auswählen lassen, ohne zu drucken. Am selben Tag versuchten wir, aus der Webversion von WordCraft 0.21.0 in Agent-Native Desktop 0.2.2068 und in Chrome zu drucken. Wir konnten nicht bestätigen, ob Word unter Linux läuft. Das zählt als null, und beide möglichen Antworten lassen die Buchstabennote für Funktionen unverändert."
+      "h": "910ce01d0df0",
+      "t": "Wir testeten Word 16.118 selbst am 23. Dezember 2026 für Zitate, sein KI-Schreibpanel, Textspalten und Suchen-und-Ersetzen. Am 24. Dezember suchten wir die Seitenauswahl in den Druckfenstern von Word, ONLYOFFICE 10.0.0 und GenOffice Docs 0.15.259, ohne zu drucken. In Chrome druckte WordCraft die Seiten 2 und 3 in ein PDF. Ein signierter Build von Agent-Native öffnete die PDF von WordCraft in Preview, aber wir haben das Drucken ausgewählter Seiten von dort nicht geprüft. Desktop Word hat keine Linux-Version von Microsoft, sodass Runs on Linux für Word als null zählt und seinen Features-Buchstaben unverändert lässt."
     },
     "rev:wordcraft:method[4][0]": {
       "h": "cdf54c1fec08",
@@ -173,12 +161,12 @@
       "t": "Direkt in WordCraft sahen 5 der 12 Originale so aus wie in Word. Von diesen fünf kamen vier auch korrekt zurück. Für diese Prüfung verwendeten wir einen WordCraft-Befehl, der die Schriftarten des Mac lädt. Sie müssen ihn selbst zur Symbolleiste hinzufügen."
     },
     "rev:wordcraft:method[7][0]": {
-      "h": "16fac4e09317",
-      "t": "In einer früheren Prüfung änderten und speicherten wir veröffentlichte Word-Dateien mit dem Befehlszeilentool von WordCraft 0.21.0 auf einem Mac. Wir untersuchten den Inhalt der gespeicherten Dateien, öffneten sie aber nicht in Word. Das Menü Export der Webversion testeten wir separat. Außerdem exportierten wir in der Mac-App, Version 0.21.0, ein kurzes Dokument als PDF."
+      "h": "54e3a1ff0f98",
+      "t": "In einer früheren Prüfung änderten und speicherten wir veröffentlichte Word-Dateien mit dem Befehlszeilenwerkzeug von WordCraft 0.21.0 auf einem Mac. Wir fanden den Text, Kommentare, Fußnoten, Tabellen und nachverfolgten Änderungen in den gespeicherten Dateien. Wir öffneten diese Kopien nicht in Word. Wir testeten das Exportmenü der Web-Edition separat. Wir exportierten außerdem ein kurzes Dokument in der Mac-App, Version 0.21.0, in PDF."
     },
     "rev:wordcraft:method[8][0]": {
-      "h": "85393775c653",
-      "t": "Um Seitenumbrüche separat zu prüfen, verglichen wir die PDFs des Befehlszeilentools mit PDFs, die die Autorinnen und Autoren in Word erstellt hatten. Von 22 Dokumenten behielten 18 ihre Seitenzahl. Bei zwei weiteren Dateien konnten wir die Schriftarten nicht abgleichen, eine auf Arabisch und eine auf Chinesisch. Beide erhielten eine zusätzliche Seite. Eine "
+      "h": "a76bbb790e2e",
+      "t": "Um Seitenumbrüche separat zu prüfen, verglichen wir PDFs, die mit dem Befehlszeilenwerkzeug von WordCraft auf einem Mac erstellt wurden, mit PDFs, die die Autoren in Word erstellt hatten. Von 22 Dokumenten behielten 18 ihre Seitenzahl. Lange Tabellen dehnten einen 44-seitigen Haushalt der Vereinten Nationen auf 53 Seiten in der PDF von WordCraft aus. ONLYOFFICE hielt ihn bei 44. Wir konnten die Schriftarten für zwei zusätzliche Dateien, eine arabische und eine chinesische, nicht zuordnen. Jede gewann eine Seite. Ein "
     },
     "rev:wordcraft:method[8][1]": {
       "h": "85c45dc10e8e",
@@ -193,8 +181,8 @@
       "t": "Was übernimmt WordCraft beim Speichern einer Word-Datei?"
     },
     "rev:wordcraft:compat.body": {
-      "h": "2c3448ce03ac",
-      "t": "**Prüfen Sie die Schriftarten, nachdem Sie ein Design geändert haben.** WordCraft hat die Design-Schriftarten durch feste Schriftarten ersetzt, sodass die alte Schriftart möglicherweise erhalten bleibt.\n\nBei einer separaten Prüfung enthielten die über die Befehlszeile gespeicherten Dateien weiterhin den Text, die Kommentare, Fußnoten, Tabellen und nachverfolgten Änderungen. Wir haben diese Kopien nicht in Word geöffnet."
+      "h": "213130b983c7",
+      "t": "**Prüfen Sie die Schriftarten nach dem Ändern eines Themas.** WordCraft ersetzte Themaschriftarten durch feste, sodass die alte Schriftart möglicherweise bestehen bleibt."
     },
     "rev:wordcraft:compat.evidence": {
       "h": "dcc34b85bee8",
@@ -221,8 +209,8 @@
       "t": "9 von 12 kamen korrekt zurück"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "a3b14dd26f85",
-      "t": "In einem der drei Dokumente, die anders aussahen, verlor eine Tabelle ihre schwarze Schattierung. Weiße Überschriften wurden wieder als schwarzer Text auf weißem Hintergrund angezeigt."
+      "h": "2cd7bf08ac98",
+      "t": "**Nur 4 von 12 sahen in beiden Apps richtig aus.** Das misst die Bewertung. In einer der drei, die falsch in Word zurückkamen, verlor eine Tabelle ihre schwarze Schattierung und ihre weißen Überschriften wurden schwarz auf weiß."
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -237,8 +225,8 @@
       "t": "Aus 44 Seiten wurden 53"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "2d7125b265a0",
-      "t": "Ein 44-seitiger Haushalt der Vereinten Nationen **umfasste 53 Seiten** in einem PDF, das auf dem Mac über die Befehlszeile erstellt wurde. Prüfen Sie bei langen Tabellen die Seitenverweise."
+      "h": "29a72bba7883",
+      "t": "Ein 44-seitiger Haushalt der Vereinten Nationen **wurde zu 53 Seiten** in der PDF von WordCraft. Prüfen Sie Seitenverweise überall dort, wo eine lange Tabelle mehrere Seiten überspannt."
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
@@ -253,16 +241,8 @@
       "t": "Ein Vertrag in WordCraft mit Änderungen zweier Prüfer in unterschiedlichen Farben und ihren Kommentaren am Rand."
     },
     "rev:wordcraft:story:reviewing.credit[0]": {
-      "h": "3913f28852e8",
-      "t": "Das Kommentarproblem ist "
-    },
-    "rev:wordcraft:story:reviewing.credit[1]": {
-      "h": "3e61fa94d2e0",
-      "t": "ein offener Bericht"
-    },
-    "rev:wordcraft:story:reviewing.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
+      "h": "17ac877b3647",
+      "t": "Ein Bericht eines Reviewers mit Kommentaren, die den Text abdecken"
     },
     "rev:wordcraft:story:word-files.heading": {
       "h": "c7d01bf7aa3d",
@@ -273,8 +253,8 @@
       "t": "**Suchen Sie eine Tabelle über ihren Titel, wenn eine Kollegin oder ein Kollege Sie auf eine Seite verweist.** Auch wenn die Seitenzahl stimmt, kann eine Tabelle auf die nächste Seite rutschen."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
-      "h": "f09a3c8c7885",
-      "t": "Die meisten Dokumente, die wir hier bearbeitet haben, sahen beim erneuten Öffnen in Word richtig aus. Nur bei einer Minderheit stimmte die Darstellung in beiden Apps. Bei einem separaten PDF-Vergleich über die Befehlszeile wuchsen lange Tabellen einen Haushalt in WordCraft von 44 auf 53 Seiten auf, während ONLYOFFICE bei 44 Seiten blieb."
+      "h": "8a3e20665a64",
+      "t": "Ein Bericht kann in Word richtig aussehen zurückkommen, selbst wenn er in WordCraft anders über Seiten bricht. Wenn Sie eine PDF senden, prüfen Sie, wo lange Tabellen beginnen und enden."
     },
     "rev:wordcraft:story:pictures-and-tables.heading": {
       "h": "a1e4868c95a7",
@@ -529,8 +509,8 @@
       "t": "Word kann ein Dokument übersetzen. WordCraft kann das nicht."
     },
     "rev:wordcraft:note:runs-on-linux": {
-      "h": "8ab88f305408",
-      "t": "WordCraft bietet eine Linux-Desktop-App. Wir konnten nicht bestätigen, ob Microsoft eine aktuelle Linux-Version von Word anbietet."
+      "h": "3d4c5b72fab5",
+      "t": "WordCraft bietet eine Linux-Desktop-App. Desktop Word läuft nur unter Windows und Mac, und es gibt keine Linux-Version von Microsoft. Word im Web ist eine separate Edition."
     },
     "rev:wordcraft:note:citations": {
       "h": "1994bb62b69f",
@@ -741,8 +721,48 @@
       "t": "Beide Apps können .docx-Dateien öffnen, bearbeiten und speichern."
     },
     "rev:wordcraft:note:print": {
-      "h": "ee7f8a78391a",
-      "t": "In Chrome druckte WordCraft die Seiten 2 und 3 als PDF. In Agent-Native Desktop geschah beim Drücken auf Print nichts. Word bot die Auswahl eines Seitenbereichs an, aber wir haben daraus nicht gedruckt."
+      "h": "a0e77757db06",
+      "t": "Word lässt Sie einen Seitenbereich wählen. Wählen Sie in Agent-Native Print in WordCraft und drucken Sie dann aus Ihrem PDF-Viewer. Für ausgewählte Seiten verwenden Sie den Druckdialog von Chrome. Wir haben Seitenbereiche über Agent-Native nicht verifiziert."
+    },
+    "rev:wordcraft:slides[3].clip.alt": {
+      "h": "557798b1e2b6",
+      "t": "Ein erfundener vierzeiliger Harbor-Checklisten-Vermerk in WordCraft 0.21.0. Das Auswählen der drei Checklisten-Zeilen und Anklicken von Bullets verwandelt sie in eine eingerückte Aufzählungsliste, dann stellt erneutes Anklicken von Bullets die einfachen Zeilen wieder her."
+    },
+    "rev:wordcraft:slides[4].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA und STScI"
+    },
+    "rev:wordcraft:slides[7].alt": {
+      "h": "199c9fffb533",
+      "t": "Fettschreiben der Datumszeile in einem erfundenen dreizeiligen Brief in WordCraft."
+    },
+    "rev:wordcraft:slides[7].clip.alt": {
+      "h": "199c9fffb533",
+      "t": "Fettschreiben der Datumszeile in einem erfundenen dreizeiligen Brief in WordCraft."
+    },
+    "hl:wordcraft[0].text": {
+      "h": "3c068a6a74db",
+      "t": "ist bei mir nicht abgestürzt und hat bereits 90% der Funktionen."
+    },
+    "hl:wordcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:wordcraft[1].text": {
+      "h": "3d9ddc5c7ead",
+      "t": "…das Ändern eines Textes in eine Überschrift ließ ihn auf meinem M4 MacBook einfach abstürzen, nachdem er 3 Minuten lang SEHR langsam und nicht reagierend geworden war."
+    },
+    "hl:wordcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:wordcraft[2].text": {
+      "h": "2664d17eb383",
+      "t": "Ich kann Vietnamesisch über ibus-unikey, m17n nicht eingeben"
+    },
+    "hl:wordcraft[2].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linux app store reviews, 2026"
     }
   }
 }

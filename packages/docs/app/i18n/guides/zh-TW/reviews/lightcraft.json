@@ -25,12 +25,12 @@
       "t": "LightCraft 用起來和 Lightroom 有什麼不同？"
     },
     "rev:lightcraft:body": {
-      "h": "3a1658eb720b",
-      "t": "**Lightroom 使用者會熟悉光線、色彩、效果和細節控制項的排列方式。**Mac 應用程式仍處於 alpha 階段，因此任何無法重拍的照片都請多留一份副本。"
+      "h": "38aff45384d6",
+      "t": "在這兩款應用程式中，**膠片條位於相片下方，滑桿位於右側**。Mac 版仍處於 alpha 階段，所以請為任何無法重拍的內容保留一份第二備份。"
     },
     "rev:lightcraft:result": {
-      "h": "e055f7e011de",
-      "t": "在 Mac 上，星級評分重新啟動後仍然保留，也隨匯出的 JPEG 一起保存。"
+      "h": "591a5a54cff0",
+      "t": "在 Mac 上，我們的星級評定在重新啟動後仍然保留，並留在匯出的 JPEG 中。"
     },
     "rev:lightcraft:snag": {
       "h": "b69f3987a657",
@@ -93,32 +93,24 @@
       "t": "Mac 版 LightCraft 中，日出時帶著薄霧的紫色荒原；下方有縮圖，右側有光線和色彩滑桿"
     },
     "rev:lightcraft:slides[0].alt": {
-      "h": "2b9bfa61bf7e",
-      "t": "LightCraft 中一幅昏暗的水果與酒瓶靜物照。明亮的橢圓形區域從酒杯和切開的蘋果移到葡萄上，再移回原處。"
-    },
-    "rev:lightcraft:slides[0].clip.alt": {
-      "h": "2b9bfa61bf7e",
-      "t": "LightCraft 中一幅昏暗的水果與酒瓶靜物照。明亮的橢圓形區域從酒杯和切開的蘋果移到葡萄上，再移回原處。"
+      "h": "413757304d04",
+      "t": "在 LightCraft for Mac 中，一片日出時帶著霧氣的紫色石楠荒原，下方有縮圖，右側有光線和色彩滑桿"
     },
     "rev:lightcraft:slides[1].alt": {
-      "h": "74cc23636793",
-      "t": "LightCraft 中兩張並排的荒原日出照片，每張下方都有星級評分"
+      "h": "2b9bfa61bf7e",
+      "t": "LightCraft 中一幅深色靜物，描繪水果與酒。一個明亮的橢圓從酒杯和切開的蘋果移到葡萄，然後再移回去。"
     },
     "rev:lightcraft:slides[2].alt": {
-      "h": "bc8fb765869e",
-      "t": "LightCraft 中海邊的白色燈塔、木屋和受風吹拂的樹。漸層往下移動，讓照片從天空到圍欄逐漸變暗，接著再往上移回。"
-    },
-    "rev:lightcraft:slides[2].clip.alt": {
-      "h": "bc8fb765869e",
-      "t": "LightCraft 中海邊的白色燈塔、木屋和受風吹拂的樹。漸層往下移動，讓照片從天空到圍欄逐漸變暗，接著再往上移回。"
+      "h": "74cc23636793",
+      "t": "LightCraft 中兩張並排的日出石楠荒原照片，每張下方都有星級標記"
     },
     "rev:lightcraft:slides[3].alt": {
-      "h": "e0cd53414bd6",
-      "t": "LightCraft 開啟內建的 LC01347 範例風景照。將 Exposure 滑桿從 0.00 拖到 +2.34，畫面變亮，直方圖也向右移；接著連按兩下滑桿，將 Exposure 重設為 0.00。"
+      "h": "bc8fb765869e",
+      "t": "LightCraft 中海邊的一座白色燈塔、一間木屋和一棵迎風的樹。漸層在照片中向下移動，讓照片從天空到籬笆逐漸變暗，然後再向上移回。"
     },
     "rev:lightcraft:slides[3].clip.alt": {
-      "h": "e0cd53414bd6",
-      "t": "LightCraft 開啟內建的 LC01347 範例風景照。將 Exposure 滑桿從 0.00 拖到 +2.34，畫面變亮，直方圖也向右移；接著連按兩下滑桿，將 Exposure 重設為 0.00。"
+      "h": "bc8fb765869e",
+      "t": "LightCraft 中海邊的一座白色燈塔、一間木屋和一棵迎風的樹。漸層在照片中向下移動，讓照片從天空到籬笆逐漸變暗，然後再向上移回。"
     },
     "rev:lightcraft:clip.alt": {
       "h": "4b54470b166b",
@@ -257,8 +249,8 @@
       "t": "可以在 LightCraft 中修整照片的局部嗎？"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "16a6c6ea181d",
-      "t": "**漸層很適合用在天空上。**紅色覆蓋區會顯示效果在到達地面前逐漸消退的位置。\n\n**套用自動遮色片前，請先檢查選取範圍。**我們在湖景上選取天空時，LightCraft 網頁版也選進了部分山景。\n\nLightroom 可以單獨選取某個人的頭髮或皮膚。在 LightCraft 中，您得手動刷過這些區域；若要處理整批照片，會花上不少時間。"
+      "h": "6f40c79f151a",
+      "t": "**你可以在不讓地面變暗的情況下，把天空變暗。**紅色覆蓋層顯示漸層淡出的位置。\n\n套用自動遮罩前，請先檢查。我們選取湖面上方的天空時，LightCraft 的網頁版把一部分山也包含進去了。\n\nLightroom 可以選取某個人的頭髮或皮膚。在 LightCraft 中，你得手動在這些區域上塗抹，拍攝一整場下來要花不少時間。"
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -707,6 +699,30 @@
     "rev:lightcraft:note:edit-on-a-phone": {
       "h": "1d0009be8ba5",
       "t": "Lightroom 有 iPhone、iPad 和 Android 應用程式。LightCraft 則是電腦版應用程式。"
+    },
+    "rev:lightcraft:slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "歐洲太空總署、NASA，以及 J. Hester（亞利桑那州立大學）"
+    },
+    "rev:lightcraft:slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA 與 Albert Zijlstra"
+    },
+    "rev:lightcraft:slides[1].clip.alt": {
+      "h": "2b9bfa61bf7e",
+      "t": "LightCraft 中一幅深色靜物，描繪水果與酒。一個明亮的橢圓從酒杯和切開的蘋果移到葡萄，然後再移回去。"
+    },
+    "rev:lightcraft:slides[4].alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft 開啟內建的 LC01347 範例風景。將 Exposure 滑桿從 0.00 拖到 +2.34，影像變亮，直方圖向右移；接著連按兩下滑桿，Exposure 重置為 0.00。"
+    },
+    "rev:lightcraft:slides[4].clip.alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft 開啟內建的 LC01347 範例風景。將 Exposure 滑桿從 0.00 拖到 +2.34，影像變亮，直方圖向右移；接著連按兩下滑桿，Exposure 重置為 0.00。"
     }
   }
 }

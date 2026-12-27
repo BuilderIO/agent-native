@@ -88,25 +88,13 @@
       "h": "63db6670c378",
       "t": "Un film de voyage ouvert dans Shotcut, avec un filtre de contraste à gauche, un fjord enneigé avec le titre Arctic Norway dans l'aperçu, et les titres, séquences et musique sur la timeline"
     },
-    "rev:shotcut:slides[0].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut suit un point dans l’aperçu d’un clip fictif d’inspection de ferry."
-    },
     "rev:shotcut:slides[1].alt": {
       "h": "97c5723802de",
       "t": "Shotcut avec ses outils de couleur à côté d'une cascade gelée"
     },
-    "rev:shotcut:slides[1].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "Export vertical de quinze secondes d’un clip fictif de ferry dans Shotcut."
-    },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
       "t": "Export vertical de quinze secondes dans Shotcut d'un clip fictif de ferry."
-    },
-    "rev:shotcut:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
     },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
@@ -268,10 +256,6 @@
       "h": "6afa7496c136",
       "t": "Pour effectuer des réparations détaillées sur un enregistrement, les créateurs de Shotcut vous orientent vers Audacity, un éditeur audio gratuit."
     },
-    "rev:shotcut:story:sound.b[6].t[0]": {
-      "h": "6afa7496c136",
-      "t": "Pour des retouches détaillées d’un enregistrement, les créateurs de Shotcut vous orientent vers Audacity, un éditeur audio gratuit."
-    },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -320,18 +304,6 @@
       "h": "986ec0077916",
       "t": "**Fermez votre projet avant de quitter**, car Shotcut a planté chaque fois que nous avons quitté l’application avec un projet ouvert. Notre travail enregistré était intact, mais conservez aussi une copie distincte de votre projet et de ses séquences."
     },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[4].t[0]": {
-      "h": "7d46fcdde177",
-      "t": "**Fermez votre projet avant de quitter l’application.** Shotcut a planté chaque fois que nous avons quitté l’application avec un projet ouvert."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[5].t[0]": {
-      "h": "b81d88db3ddf",
-      "t": "Notre travail enregistré était intact, et l’application n’a pas planté quand nous avons d’abord fermé le projet."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[6].t[0]": {
-      "h": "284de0fce980",
-      "t": "Conservez aussi une copie séparée de votre projet et de ses séquences."
-    },
     "rev:shotcut:story:vertical.heading": {
       "h": "bcf23f08bd5a",
       "t": "Shotcut peut-il transformer une vidéo large en vidéo pour TikTok ou Reels ?"
@@ -363,18 +335,6 @@
     "rev:shotcut:story:vertical.b[4].t[0]": {
       "h": "6a4d987dd21e",
       "t": "Reframe n’est pas disponible en mode Linear 10-bit GPU/CPU. Si vous avez seulement besoin d’une version verticale, commencez plutôt par un projet vertical."
-    },
-    "rev:shotcut:story:vertical.b[5].t[0]": {
-      "h": "17cd50281a4e",
-      "t": "Si vous avez seulement besoin d’une version verticale, commencez plutôt par un projet vertical."
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].alt": {
-      "h": "adc9f8c7b5fb",
-      "t": "Une vidéo verticale d’une aurore boréale dans Shotcut, avec les mots This is what aurora looks like from above"
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].detail": {
-      "h": "0d676b1c21f4",
-      "t": "un projet vertical, avec un clip au format large agrandi pour le remplir"
     },
     "rev:shotcut:story:vertical.credit[0]": {
       "h": "8c91b740e64f",
@@ -451,10 +411,6 @@
     "rev:shotcut:story:tracking.b[3].t[0]": {
       "h": "77b045b025d9",
       "t": "**Gardez les petits ajustements pour la fin.** Si vous ajustez le mouvement manuellement, puis rechargez le suivi, vos modifications sont perdues."
-    },
-    "rev:shotcut:story:tracking.b[4].t[0]": {
-      "h": "77b045b025d9",
-      "t": "**Gardez les petites corrections pour la fin.** Si vous ajustez le mouvement à la main, puis chargez de nouveau le suivi, vos corrections sont perdues."
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",
@@ -665,8 +621,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/shotcut:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Les notes publiques destinées aux développeurs d’Adobe répertorient les nouvelles versions de Premiere sans dates de sortie. Nous ne pouvons donc pas comptabiliser ses mises à jour mensuelles."
+      "h": "dc3402f52085",
+      "t": "Nous avons confirmé des mises à jour de Premiere Pro dans cinq mois : janvier, avril, juin, septembre et novembre 2026. Nous n’avons pas trouvé de dates de sortie pour les sept autres."
     },
     "gr:reviews/shotcut:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

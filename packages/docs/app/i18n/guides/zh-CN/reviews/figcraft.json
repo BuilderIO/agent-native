@@ -260,10 +260,6 @@
       "h": "dbb8e79acb58",
       "t": "**调整页面大小时，FigCraft 可以重新排列网格。**开启换行后，布局从四列变为两列时，前两个行程卡片会移到标题下方。"
     },
-    "rev:figcraft:story:trip-card-layout.b[1].t[0]": {
-      "h": "e1ed71a82982",
-      "t": "我们在 FigCraft 中制作的页面上试了这个功能。如果您要从 Figma 导入布局，请在计划使用的每种宽度下检查效果。"
-    },
     "rev:figcraft:story:trip-card-layout.clip.alt": {
       "h": "02ce8ded400f",
       "t": "FigCraft 中的旅行页面，包含一张标题卡片和六张行程卡片。页面变窄时，卡片换行并排列成较少的列；页面再次变宽时，布局也随之调整。"

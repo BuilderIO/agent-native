@@ -140,10 +140,6 @@
       "h": "ec97d2b47e80",
       "t": "Kdenlive em um Mac com um clipe do pôr do sol e um clipe de um farol em duas faixas de vídeo. O indicador de reprodução percorre a linha do tempo enquanto o feixe do farol gira na prévia, para e depois volta ao ponto inicial."
     },
-    "alt:premiere-pro:app:kdenlive.slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "alt:premiere-pro:app:kdenlive.slides[1].alt": {
       "h": "c66df5e9f252",
       "t": "Kdenlive aberto com o filme de viagem pela Noruega Ártica"
@@ -163,14 +159,6 @@
     "alt:premiere-pro:app:kdenlive.slides[3].alt": {
       "h": "0cb422e6bed7",
       "t": "Kdenlive com legendas em uma cena de Tears of Steel"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:kdenlive.rev.intro": {
       "h": "be3004a0acec",
@@ -901,8 +889,8 @@
       "t": "Configurações de reconhecimento de fala do Shotcut"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "As notas públicas para desenvolvedores da Adobe listam novas versões do Premiere sem datas de lançamento, então não podemos contabilizar as atualizações mensais."
+      "h": "dc3402f52085",
+      "t": "Confirmamos atualizações do Premiere Pro em cinco meses: janeiro, abril, junho, setembro e novembro de 2026. Não encontramos datas de lançamento para os outros sete."
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

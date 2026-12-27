@@ -545,8 +545,8 @@
       "t": "この評価はPNGの作業で決まります。これを除くと、SquooshはCの評価です。計測したのはsquoosh.appで、Getからインストールする少し変更されたコピーではありません。"
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
-      "h": "ce85ea6b5d5f",
-      "t": "この評価はPNGの作業で決まります。これを除くと、MAZANOKEはAの評価で、総合評価もDではなくCになります。"
+      "h": "22f0789b797e",
+      "t": "この評価を決めるのは PNG の作業です。これがなければ MAZANOKE は A を獲得します。"
     },
     "cmp:tinypng:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -671,14 +671,6 @@
     "gr:alternatives/tinypng:MAZANOKE:Compatibility.st": {
       "h": "9346653a9693",
       "t": "該当なし"
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.s": {
-      "h": "899123c1e5b4",
-      "t": "最近の実体験に基づく報告を5件見つけましたが、評価を付けるには少なすぎます。"
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告が少なすぎます"
     }
   }
 }

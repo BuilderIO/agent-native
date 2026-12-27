@@ -404,14 +404,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:reviews/vikunja:Vikunja:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "Bei 300 Aufgaben in der Liste haben alle drei Apps unsere einzelnen Vorgänge normalerweise in weniger als einer Sekunde abgeschlossen. Das ist für einen fairen Vergleich in unserem Test zu schnell, daher gibt es keine Geschwindigkeitsbewertung."
-    },
-    "gr:reviews/vikunja:Vikunja:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
-    },
     "rev:vikunja:perf": {
       "h": "d2a9df8ac372",
       "t": "**Super Productivity öffnete das Projekt in 1,2 Sekunden, verglichen mit 2,8 bei Vikunja.** Das Neuladen dauerte etwa 2 Sekunden in Super Productivity und 2,8 in Vikunja. Sobald das Projekt geöffnet war, dauerten die acht Suchen in beiden Apps insgesamt etwa 1,8 Sekunden. Todoist begrenzt jedes Projekt auf 300 offene Aufgaben, sodass wir es nicht einbeziehen konnten."

@@ -81,8 +81,8 @@
       "t": "**改一個字可能讓整份清單跑版。** 編輯文字後，請檢查項目符號和縮排。PdfCraft 也提醒，匯出成 Word 會失去原有版面。"
     },
     "rev:pdfcraft:v.bad[2]": {
-      "h": "459b8a6e62b9",
-      "t": "**需要紙本前，請先試著列印。**在 Chrome 中選擇 Print 會開啟對話框，但在 Agent-Native Desktop 中沒有任何動作。"
+      "h": "b13e80e2f59d",
+      "t": "**在 Agent-Native 中列印多一個步驟。**Print 會在你電腦的 PDF 檢視器中開啟一份 PDF。請在那裡選 Print，或在瀏覽器中使用 Chrome 的列印對話框。"
     },
     "rev:pdfcraft:v.bad[3]": {
       "h": "8f9be9c16ea0",
@@ -100,10 +100,6 @@
       "h": "9998b5e8c7fc",
       "t": "在 PdfCraft 中開啟 NASA 的《Earth at Night》，左側為工具清單，中間為雙頁跨頁檢視，右側為書籤"
     },
-    "rev:pdfcraft:slides[0].clip.alt": {
-      "h": "021490284b6d",
-      "t": "PdfCraft 的 Organize pages 畫面，顯示一份虛構的三頁 PDF。點選第二頁下方的旋轉按鈕，頁面會順時針旋轉四次，每次四分之一圈，最後回到正向。"
-    },
     "rev:pdfcraft:slides[1].alt": {
       "h": "021490284b6d",
       "t": "PdfCraft 的「整理頁面」檢視畫面，開啟一份虛構的三頁 PDF。點擊第二頁下方的旋轉按鈕會順時針旋轉，經過四次九十度旋轉後回到正向。"
@@ -116,25 +112,13 @@
       "h": "6454c9a4c2ff",
       "t": "PdfCraft 的「整理頁面」檢視畫面，開啟一份虛構的兩頁 PDF。點擊第 2 頁縮圖會選取該頁並將 Pages selected 從 1 變為 2，接著點擊第 1 頁則會重新選取第 1 頁。"
     },
-    "rev:pdfcraft:slides[2].caption": {
-      "h": "0f07397b7d54",
-      "t": "這是虛構頁面。"
-    },
     "rev:pdfcraft:slides[2].clip.alt": {
       "h": "6454c9a4c2ff",
       "t": "PdfCraft 的「整理頁面」檢視畫面，開啟一份虛構的兩頁 PDF。點擊第 2 頁縮圖會選取該頁並將 Pages selected 從 1 變為 2，接著點擊第 1 頁則會重新選取第 1 頁。"
     },
-    "rev:pdfcraft:slides[2].clip.caption": {
-      "h": "0f07397b7d54",
-      "t": "這是虛構頁面。"
-    },
     "rev:pdfcraft:slides[3].alt": {
       "h": "4636059a8485",
       "t": "PdfCraft 的文字校正檢視畫面，開啟一頁純圖片的虛構頁面。執行 OCR 會辨識出 Harbor ferry at nine 這行字，並在四個單字周圍各畫出一個框。"
-    },
-    "rev:pdfcraft:slides[3].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
     },
     "rev:pdfcraft:slides[4].alt": {
       "h": "05f1fb7959f0",
@@ -173,20 +157,20 @@
       "t": "我們測試了 23 份 PDF，其中包括三份原始檔案，以及 20 份由已發布簡報製作的檔案。另外，我們把一本書拆成十個檔案，並在 Mac 上透過命令列填寫了三份表單。我們用 MuPDF 檢查答案，沒有用 Acrobat。"
     },
     "rev:pdfcraft:method[2][0]": {
-      "h": "587805e33202",
-      "t": "2026 年 12 月 23 日，我們在 Acrobat Pro 26.003.22210 中測試文字編輯、匯出 Word 和填寫表單，三項功能都正常。我們無法確認簽署功能。這項計為零，無論答案為何，功能項目的評等都不變。"
+      "h": "f3f711156689",
+      "t": "2026 年 12 月 23 日，我們在 Acrobat Pro 26.003.22210 中試用了文字編輯、Word 匯出和表單填寫，三者都運作正常。我們無法驗證 Pro 中的憑證簽署。該列計為零，不改變其 Features 評級。"
     },
     "rev:pdfcraft:method[3][0]": {
-      "h": "3fa7b4612c15",
-      "t": "我們測試了 Mac 版 PdfCraft 0.23.2 和 Mac 版 Acrobat Pro 26.003.22210。我們在 Mac 上使用 PdfCraft 的命令列工具測試文字編輯、表單、簽名、註解和掃描文件閱讀，這些是獨立檢查，不列入檔案數量。我們在兩款 Mac app 和 PdfCraft 的命令列工具中測試資訊遮蔽。其他功能依據製作團隊的文件說明。PdfCraft 公開問題清單上的問題不影響評分。"
+      "h": "4f0d6062e04b",
+      "t": "2026 年 12 月 26 日，我們在未登入的狀態下，在免費的 Acrobat Reader 26.003.22210 for Mac 中簽署了一份測試 PDF。我們使用自己建立並儲存到檔案的憑證。"
     },
     "rev:pdfcraft:method[4][0]": {
-      "h": "24d4e56f60da",
-      "t": "測試相容性時，我們在 PdfCraft 網頁版中旋轉第一頁並刪除第二頁。23 份檔案都保留了兩項編輯。在 10 份檔案中，頁面看起來正確；六份失敗；另外七份則是 AI 閱讀器無法判斷頁面是否一致。這七份不算通過。16 份檔案有明確結果。先前給的 A 是針對 PdfCraft 命令列工具；現在我們改測網頁版，因此撤下該評等。我們將 886 頁中的 91 頁與原始檔案比較。PdfCraft 在部分頁面邊緣顯示一條最寬兩個像素的白線，Acrobat 則沒有。我們在計數前已決定，單憑這條線不判定頁面失敗。沒有檔案因這條線而通過，但有三份的結果從失敗改為「無法判斷」。我們選取每份文件的第一頁、第三頁、中間頁和最後一頁，最短的文件則選取三頁。AI 閱讀器比較 PdfCraft 和 Acrobat 中的原始文件，也比較原始文件與修改後的副本。PDF 是 Adobe 建立的格式，因此 Acrobat 的相容性計為 100。我們沒有另外測試相容性。"
+      "h": "099e6a84e4e3",
+      "t": "Reader 確認簽署後的副本自簽署以來未曾變更。時間來自 Mac 的時鐘，我們沒有檢查收件人是否會信任該簽名。"
     },
     "rev:pdfcraft:method[5][0]": {
-      "h": "7cc5f653725f",
-      "t": "掃描檢查時，我們在 Mac 上使用 PdfCraft 的命令列工具，讀取轉成圖片的十頁英文文件。我們計算相符的字詞數，不論順序。我們沒有測試手寫內容或掃描器。"
+      "h": "3fa7b4612c15",
+      "t": "我們試用了 Mac 版 PdfCraft 0.23.2 和 Mac 版 Acrobat Pro 26.003.22210。我們在 Mac 上用 PdfCraft 的命令列工具進行文字編輯、表單、簽名、留言和讀取掃描，這些是獨立檢查，不列入檔案計數。我們在兩款 Mac 應用程式和 PdfCraft 的命令列工具中測試了遮蔽處理。其他功能來自廠商文件。PdfCraft 公開議題清單上的問題不影響評級。"
     },
     "rev:pdfcraft:cred[0].text": {
       "h": "1a24c6a6758b",
@@ -269,14 +253,6 @@
       "t": " · "
     },
     "rev:pdfcraft:story:pages.credit[2]": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
-    "rev:pdfcraft:story:pages.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "rev:pdfcraft:story:pages.credit[4]": {
       "h": "06552eff6885",
       "t": "NASA"
     },
@@ -473,8 +449,8 @@
       "t": "GitHub，2026"
     },
     "rev:pdfcraft:note:sign-documents": {
-      "h": "b2dcbf885f94",
-      "t": "PdfCraft 在 Mac 上支援透過命令列進行輸入式與憑證簽章，其開發者也列出了手繪簽章。我們無法在 Acrobat Pro 中簽署該 PDF，因為建立數位 ID 需要密碼，而我們並未輸入密碼。"
+      "h": "83a15ff5fa6c",
+      "t": "PdfCraft 支援在 Mac 上透過命令列進行打字和憑證簽名。其廠商也列出手繪簽名。免費的 Acrobat Reader 讓我們在未登入時以憑證簽署 PDF。在同一台 Mac 上重新開啟副本時，Reader 顯示該簽名有效。在 Acrobat Pro 中，我們停在新數位 ID 的密碼步驟。"
     },
     "orig:acrobat:plans": {
       "h": "f099735d2c81",
@@ -631,6 +607,14 @@
     "rev:pdfcraft:slides[3].clip.caption": {
       "h": "0f07397b7d54",
       "t": "此頁面為虛構內容。"
+    },
+    "rev:pdfcraft:method[6][0]": {
+      "h": "24d4e56f60da",
+      "t": "在相容性方面，我們在 PdfCraft 網頁版中旋轉了第一頁，並刪除了第二頁。23 份都保留了兩項編輯。10 份頁面看起來正確，六份失敗，七份我們的 AI 讀者無法判斷頁面是否相符。那七份不列為通過。有明確結果的檔案有 16 份。先前的一個 A 被撤下，因為它針對的是 PdfCraft 的命令列工具，我們現在改測網頁版。我們把 886 頁中的 91 頁與原始檔比較。PdfCraft 在某些頁面邊緣顯示一道最寬兩像素的白線，Acrobat 則沒有。我們在計數之前就已決定，這道線本身不算頁面失敗。沒有檔案因為它而通過，但三份因此結為「無法判斷」而非失敗。我們選了每份文件第一、第三、中間和最後一頁，最短那份則選三頁。AI 讀者比較了 PdfCraft 和 Acrobat 中的原始檔，以及原始檔與變更後的副本。Adobe 建立了 PDF，所以我們把 Acrobat 的相容性計為 100。我們沒有單獨測試相容性。"
+    },
+    "rev:pdfcraft:method[7][0]": {
+      "h": "7cc5f653725f",
+      "t": "在掃描檢查方面，PdfCraft 的命令列工具在 Mac 上讀取了十頁轉為圖片的英文頁面。我們不計順序計算相符單字。我們沒有測試手寫字或掃描器。"
     }
   }
 }

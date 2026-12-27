@@ -555,6 +555,46 @@
     "rev:syncthing:note:straight-across-your-home-or-office-network": {
       "h": "9e2ed45cedcc",
       "t": "Dropbox : pas dans la version Mac recommandée par Dropbox. Syncthing : les ordinateurs se synchronisent directement entre eux."
+    },
+    "hl:syncthing[0].text": {
+      "h": "891960efcdfa",
+      "t": "La façon dont je l’utilise, c’est un remplacement 1:1 de la façon dont j’utilisais Dropbox : un répertoire de fichiers continuellement synchronisé entre différentes machines, avec une copie centrale durable qui reçoit des sauvegardes instantanées régulières."
+    },
+    "hl:syncthing[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:syncthing[1].text": {
+      "h": "e4ed1cfd4df6",
+      "t": "Je suis effectivement passé de Dropbox à Syncthing parce que j’ai trouvé Syncthing plus fiable, Dropbox générant parfois de faux conflits même entre mes appareils de bureau."
+    },
+    "hl:syncthing[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[2].text": {
+      "h": "8f229ad07d1b",
+      "t": "J’adore Syncthing, je l’utilise depuis plus d’un an pour sauvegarder tout mon travail sur mon serveur et je n’ai jamais eu de problèmes. Sauf quand j’ai essayé de l’exécuter sur mon stupide iPad"
+    },
+    "hl:syncthing[2].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:syncthing[3].text": {
+      "h": "b432264ff3c4",
+      "t": "J’ai beaucoup plus de conflits de synchronisation avec Syncthing qu’avec iCloud Drive."
+    },
+    "hl:syncthing[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[4].text": {
+      "h": "a2bfc878b2e4",
+      "t": "J’ai perdu mes sauvegardes de FFVI et de Symphony of the Night il y a une éternité à cause d’une mauvaise configuration Syncthing et je ne m’en suis pas vraiment remis mentalement"
+    },
+    "hl:syncthing[4].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     }
   }
 }

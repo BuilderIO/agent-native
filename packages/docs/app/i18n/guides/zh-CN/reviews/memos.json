@@ -449,8 +449,8 @@
       "t": "Hacker News，2024"
     },
     "rev:memos:rep:fb[0].q[3].text": {
-      "h": "cc7b66d00000",
-      "t": "Apple Notes 桌面端为什么会这样？如果你使用表格，最后几行就会开始逐渐消失。每条笔记中的每个表格都会出现这个问题。这个问题至少已经存在 4 年了。"
+      "h": "5bab58661b09",
+      "t": "如果你使用表格，最后几行会开始淡出。每条笔记中的每个表格都会出现这种情况。"
     },
     "rev:memos:rep:fb[0].q[3].source": {
       "h": "b56190a7aca7",
@@ -503,6 +503,46 @@
     "rev:memos:note:format-text": {
       "h": "b2783f07f8ea",
       "t": "两者都支持标题、粗体和列表。Memos 除了 Markdown，还提供格式工具栏和快捷键。"
+    },
+    "hl:memos[0].text": {
+      "h": "2dddb04b6d00",
+      "t": "这是我全面投入的第一款笔记应用，它似乎把时间作为一等公民功能。"
+    },
+    "hl:memos[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "hl:memos[1].text": {
+      "h": "325f0ad65820",
+      "t": "这就像个人推特，快速记录笔记和想法非常棒。"
+    },
+    "hl:memos[1].source": {
+      "h": "74ecb215a6cf",
+      "t": "Bluesky，2025 年 3 月"
+    },
+    "hl:memos[2].text": {
+      "h": "534ba9b99d7f",
+      "t": "过去 6 个月我一直在我的 Tailnet 上自托管 https://usememos.com/，运行一直很好，没有问题"
+    },
+    "hl:memos[2].source": {
+      "h": "093ff09c5db1",
+      "t": "Lemmy，2026 年 9 月"
+    },
+    "hl:memos[3].text": {
+      "h": "1dce1eeaab02",
+      "t": "我上次试用 usememos 时，搞不懂如何导出笔记，这让我感觉很不好"
+    },
+    "hl:memos[3].source": {
+      "h": "e37973a1dc15",
+      "t": "Lemmy，2025 年 8 月"
+    },
+    "hl:memos[4].text": {
+      "h": "971c46bbedec",
+      "t": "最近发现，我 memos 实例上的其他用户无法编辑我分享给他们的笔记。他们甚至无法勾选列表中的复选框"
+    },
+    "hl:memos[4].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     }
   }
 }

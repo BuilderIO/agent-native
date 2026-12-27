@@ -85,28 +85,16 @@
       "t": "ONLYOFFICE 中一份關於 Yosemite 的報告，頁面上方有短標籤和大型樣式範例。"
     },
     "rev:onlyoffice:slides[0].alt": {
-      "h": "230e5c0c14df",
-      "t": "ONLYOFFICE 文件開啟了內容窗格，內容是虛構的渡輪時刻表。"
-    },
-    "rev:onlyoffice:slides[0].clip.alt": {
-      "h": "230e5c0c14df",
-      "t": "ONLYOFFICE 文件開啟了內容窗格，內容是虛構的渡輪時刻表。"
+      "h": "9298dd1a8460",
+      "t": "ONLYOFFICE 中一份攝影合約左側有兩位審閱者的留言。"
     },
     "rev:onlyoffice:slides[1].alt": {
-      "h": "dde878268b88",
-      "t": "ONLYOFFICE 中的一份電子報，附有一張寬幅星雲照片。"
-    },
-    "rev:onlyoffice:slides[1].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA、ESA、CSA 和 STScI"
+      "h": "230e5c0c14df",
+      "t": "ONLYOFFICE 文件開啟其內容面板，顯示一份虛構的渡輪時刻表。"
     },
     "rev:onlyoffice:slides[2].alt": {
-      "h": "732869b4b85c",
-      "t": "ONLYOFFICE 試算表編輯器中的虛構渡輪時刻表。將剩餘自行車數從 6 改成 10 後，總數會從 23 更新為 27；接著復原會還原兩個數字。"
-    },
-    "rev:onlyoffice:slides[2].clip.alt": {
-      "h": "732869b4b85c",
-      "t": "ONLYOFFICE 試算表編輯器中的虛構渡輪時刻表。將剩餘自行車數從 6 改成 10 後，總數會從 23 更新為 27；接著復原會還原兩個數字。"
+      "h": "dde878268b88",
+      "t": "ONLYOFFICE 中一份帶有寬幅星雲照片的通訊。"
     },
     "rev:onlyoffice:perf": {
       "h": "bdb5695d0c5e",
@@ -141,8 +129,8 @@
       "t": "我們查閱的 12 個月份中，Homebrew 每個月都列出一個新版 Mac 版 Word。"
     },
     "rev:onlyoffice:method[7][0]": {
-      "h": "5b4e6fd5b1e5",
-      "t": "我們在 December 23, 2026 親自測試 Word 16.118 的引用功能、AI 寫作面板、文字欄和尋找及取代功能。December 24，我們查看 Word、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.15.259 列印視窗中的頁面選擇選項，沒有實際列印。同一天，我們也在 Agent-Native Desktop 0.2.2068 和 Chrome 中，試著透過 WordCraft 0.21.0 網頁版列印。我們無法確認 Word 是否能在 Linux 上執行，因此此項計為零；無論答案為何，Word 的功能評級都不會改變。"
+      "h": "910ce01d0df0",
+      "t": "我們在 2026 年 12 月 23 日親自測試 Word 16.118 的引用、其 AI 寫作面板、文字欄和尋找與取代。2026 年 12 月 24 日，我們在未實際列印的情況下，查看 Word、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.15.259 列印視窗中頁面的選擇方式。在 Chrome 中，WordCraft 把第 2 和第 3 頁列印為 PDF。Agent-Native 的簽署版本在 Preview 中開啟了 WordCraft 的 PDF，但我們尚未檢查從那裡列印選取的頁面。桌面版 Word 沒有 Microsoft 的 Linux 版本，因此「在 Linux 上執行」在 Word 上計為零，不改變其 Features 評級。"
     },
     "rev:onlyoffice:compat.heading": {
       "h": "c6fc9a768e38",
@@ -477,8 +465,8 @@
       "t": "Word 內建文件翻譯指令。ONLYOFFICE 的免費外掛可以翻譯您選取的文字。說明文件指出，連接 AI 後也能翻譯整份文件。"
     },
     "rev:onlyoffice:note:runs-on-linux": {
-      "h": "42829164375b",
-      "t": "ONLYOFFICE 提供 Linux 桌面應用程式。"
+      "h": "668deb19cea5",
+      "t": "ONLYOFFICE 提供 Linux 桌面應用程式。桌面版 Word 僅在 Windows 和 Mac 上執行，Microsoft 沒有 Linux 版本。網頁版 Word 是另一個版本。"
     },
     "rev:onlyoffice:note:live-coauthoring": {
       "h": "d4df2aaca663",
@@ -687,6 +675,22 @@
     "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "。"
+    },
+    "rev:onlyoffice:slides[1].clip.alt": {
+      "h": "230e5c0c14df",
+      "t": "ONLYOFFICE 文件開啟其內容面板，顯示一份虛構的渡輪時刻表。"
+    },
+    "rev:onlyoffice:slides[2].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA、ESA、CSA 與 STScI"
+    },
+    "rev:onlyoffice:slides[3].alt": {
+      "h": "732869b4b85c",
+      "t": "ONLYOFFICE 試算表編輯器中一份虛構的渡輪時刻表。把剩下的自行車從 6 改為 10，總數會從 23 更新到 27，復原則會還原兩者。"
+    },
+    "rev:onlyoffice:slides[3].clip.alt": {
+      "h": "732869b4b85c",
+      "t": "ONLYOFFICE 試算表編輯器中一份虛構的渡輪時刻表。把剩下的自行車從 6 改為 10，總數會從 23 更新到 27，復原則會還原兩者。"
     }
   }
 }

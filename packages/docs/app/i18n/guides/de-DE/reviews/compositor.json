@@ -101,8 +101,8 @@
       "t": "Compositor mit der Sonne, die hinter der Riviera-Küste nach links verschoben wurde"
     },
     "rev:compositor:perf": {
-      "h": "d0aa3c5b962d",
-      "t": "**Compositor war auf dem Mac bei allen drei Aufgaben schneller**, am deutlichsten beim Export einer PNG-Datei in voller Größe (etwa 1,6 Sekunden gegenüber 3,3 bei PhotoCraft). Beim Öffnen der 604 MB großen PSD war der Abstand geringer (etwa 2,6 Sekunden gegenüber 3,1), beim Speichern der PSD mit Ebenen noch kleiner (etwa 3,9 Sekunden gegenüber 4,2).\n\nPhotoCraft erreichte 74.66 Punkte und lag damit knapp unter der B-Note (75). Der kleine Notenunterschied ist also nicht besonders aussagekräftig. Bei Compositor war noch ein schwacher Rest des Öffnen-Dialogs zu sehen, als unsere Zeitmessung das Bild als bereit erfasste. Die gemessene Öffnungszeit könnte bis zu etwa 53 ms zu kurz sein. Dann könnte PhotoCraft eine B-Note erreichen.\n\nBeide Editoren ließen jedes Pixel in der PNG-Datei, der PSD-Vorschau und allen drei Rasterebenen unverändert. Es waren einfache Bildebenen. Der Test sagt daher nichts darüber aus, ob Text, Masken oder Effekte bearbeitbar bleiben.\n\nWir haben die Zeitmessung für Photoshop in diesem Vergleich noch nicht abgeschlossen."
+      "h": "ab4735a165b3",
+      "t": "**Compositor sparte bei PNG-Exporten in voller Größe am meisten Zeit** auf dem Mac. Eine PNG dauerte in Compositor etwa 1.6 Sekunden und in PhotoCraft 3.3 Sekunden.\n\nDas Öffnen der mehrlagigen PSD und das erneute Speichern lagen näher beieinander. Compositor beendete jeden Vorgang weniger als eine halbe Sekunde vor PhotoCraft."
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
@@ -683,6 +683,22 @@
     "gr:reviews/compositor:Compositor:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
+    },
+    "hl:compositor[0].text": {
+      "h": "624937724c76",
+      "t": "Ein erstaunliches Beispiel für die Kraft moderner Open-Source-Entwicklung: Ich bat um die Ergänzung von Filterebenen (wie Anpassungsebenen, aber für Unschärfe und Schärfe), und sie wurde innerhalb eines Tages zur App hinzugefügt."
+    },
+    "hl:compositor[0].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "hl:compositor[1].text": {
+      "h": "9671133bbd36",
+      "t": "Offenbar hat sich der Entwickler ausdrücklich entschieden, Sequoia OS 15.x nicht zu unterstützen, sodass Compositor derzeit nicht auf meinem M1 iMac läuft, obwohl es eine Universal Binary ist."
+    },
+    "hl:compositor[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily, 2026"
     }
   }
 }

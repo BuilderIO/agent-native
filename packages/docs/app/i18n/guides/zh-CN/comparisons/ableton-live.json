@@ -593,12 +593,12 @@
       "t": "我们没有为 Ableton Live 计时，因为没有已登录的副本。"
     },
     "cmp:ableton-live:trial.gn[Helio]": {
-      "h": "20e8f40d5419",
-      "t": "我们在没有显卡的 Linux 电脑上给 Helio 计时，使用的 SoundFont 与 openDAW 相同。本页大多数其他检查都在 Mac 上使用 Helio 完成。"
+      "h": "5e97c32044c8",
+      "t": "我们在没有显卡的 Linux 上用同一个 SoundFont 对 Helio 和 openDAW Studio 进行了计时。我们对 Helio 的大多数其他检查是在 Mac 上做的。打开音符编辑器计入 openDAW 的第一项任务中。"
     },
     "cmp:ableton-live:trial.gn[openDAW]": {
-      "h": "19221003b38a",
-      "t": "我们在没有显卡的 Linux 电脑上给 openDAW Studio 计时，使用的 SoundFont 与 Helio 相同。打开音符编辑器的时间计入第一项任务。"
+      "h": "5e97c32044c8",
+      "t": "我们在没有显卡的 Linux 上用同一个 SoundFont 对 Helio 和 openDAW Studio 进行了计时。我们对 Helio 的大多数其他检查是在 Mac 上做的。打开音符编辑器计入 openDAW 的第一项任务中。"
     },
     "cmp:ableton-live:trial.dn[Helio]": {
       "h": "e8f1a1898619",
@@ -685,8 +685,8 @@
       "t": "还无法测试"
     },
     "gr:alternatives/ableton-live:openDAW:Development.s": {
-      "h": "aa05e71d6d24",
-      "t": "openDAW 首批带日期的版本说明于 2026 年 11 月 30 日发布。我们没有找到此前带日期的应用版本发布记录。"
+      "h": "63a12c7d2401",
+      "t": "我们确认 openDAW 在七个月内有更新。我们无法确认其余五个月内有公开更新。"
     },
     "gr:alternatives/ableton-live:openDAW:Development.st": {
       "h": "5f1009f86533",

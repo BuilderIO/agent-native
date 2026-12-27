@@ -169,8 +169,8 @@
       "t": "O que você leva"
     },
     "rev:mermaid:compat.table.takeaway": {
-      "h": "e55a69728eb0",
-      "t": "Mantenha o texto Mermaid junto do projeto e envie um novo link depois de cada alteração."
+      "h": "df1a50e1675f",
+      "t": "A nota cobre apenas a abertura de arquivos Mermaid. Não verificamos o que sobrevive a uma mudança do Lucidchart."
     },
     "rev:mermaid:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,28 +181,28 @@
       "t": "O que esperar"
     },
     "rev:mermaid:compat.table.row[0].c[0]": {
-      "h": "31eb0c2ec6ce",
-      "t": "Documentado, mas não testado aqui"
+      "h": "55c3b16c903d",
+      "t": "10 de 10 exibidos"
     },
     "rev:mermaid:compat.table.row[0].c[1]": {
-      "h": "ea9c1d37d93e",
-      "t": "O Lucid diz que usuários pagos do Lucidchart podem colar texto Mermaid compatível e editá-lo como código. “Disconnect from code” transforma o diagrama em formas que podem ser movidas. As raias não estão na lista de itens compatíveis do Lucid. Não testamos isso."
+      "h": "6c83190a8a64",
+      "t": "Todos os dez fluxogramas publicados foram renderizados no Mermaid Live Editor. Nenhum veio do Lucidchart."
     },
     "rev:mermaid:compat.table.row[1].c[0]": {
-      "h": "4c3a2c0884d1",
-      "t": "Pelo Lucid MCP, não testado"
+      "h": "31eb0c2ec6ce",
+      "t": "Documentado, não testado aqui"
     },
     "rev:mermaid:compat.table.row[1].c[1]": {
-      "h": "90aee3934345",
-      "t": "O menu de exportação do Lucidchart não lista Mermaid. O servidor MCP do Lucid pode exportar um diagrama existente como código Mermaid para salvar como .mmd, mas não usamos esse caminho, então **não verificamos o que é preservado**. A etapa inicial funciona: todos os 10 fluxogramas .mmd publicados que abrimos com Open MMD file foram renderizados neste editor."
+      "h": "ea9c1d37d93e",
+      "t": "A Lucid diz que usuários pagos do Lucidchart podem colar texto Mermaid suportado e editá-lo como código. “Disconnect from code” transforma o diagrama em formas que eles podem mover. Swimlanes não estão na lista de suporte da Lucid. Não testamos isso."
     },
     "rev:mermaid:compat.table.row[2].c[0]": {
-      "h": "c72ec2682ba5",
-      "t": "Versão estática no momento do compartilhamento"
+      "h": "4c3a2c0884d1",
+      "t": "Via Lucid MCP, não testado"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "d68512ff1642",
-      "t": "As notas de compartilhamento do editor dizem que **um link mantém o diagrama como estava quando foi compartilhado**."
+      "h": "aa72c7aece8e",
+      "t": "O menu de exportação do Lucidchart não lista Mermaid. O servidor MCP da Lucid pode exportar um diagrama como código Mermaid para salvar como .mmd, mas não experimentamos esse caminho."
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",
@@ -589,12 +589,12 @@
       "t": "Ainda não é possível testar"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "Não encontramos lançamentos com data do próprio Mermaid Live Editor, separados da linguagem de diagramas que ele usa."
+      "h": "4fd1573def43",
+      "t": "Confirmamos alterações no Mermaid Live Editor em sete meses. Não conseguimos verificar atualizações do próprio editor nos outros cinco."
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "Sem lançamentos datados"
+      "h": "5f1009f86533",
+      "t": "Nenhum registro público"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.s": {
       "h": "9922ce507d89",
@@ -603,6 +603,14 @@
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Ainda não é possível testar"
+    },
+    "rev:mermaid:compat.table.row[3].c[0]": {
+      "h": "c72ec2682ba5",
+      "t": "Instantâneo no momento do compartilhamento"
+    },
+    "rev:mermaid:compat.table.row[3].c[1]": {
+      "h": "d68512ff1642",
+      "t": "As notas de compartilhamento do editor dizem que **um link guarda o diagrama como estava quando você o compartilhou**."
     }
   }
 }

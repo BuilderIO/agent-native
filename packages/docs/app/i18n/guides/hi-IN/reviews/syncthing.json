@@ -555,6 +555,46 @@
     "rev:syncthing:note:straight-across-your-home-or-office-network": {
       "h": "9e2ed45cedcc",
       "t": "Dropbox: Dropbox जिस Mac वर्शन की सलाह देता है, उसमें यह सुविधा नहीं है। Syncthing: कंप्यूटर सीधे एक-दूसरे के साथ सिंक होते हैं।"
+    },
+    "hl:syncthing[0].text": {
+      "h": "891960efcdfa",
+      "t": "जिस तरह मैं इसका उपयोग करता हूँ, यह Dropbox के उपयोग के तरीके का 1:1 प्रतिस्थापन है: विभिन्न मशीनों पर लगातार सिंक होती फ़ाइलों की एक निर्देशिका, नियमित स्नैपशॉट बैकअप वाली एक टिकाऊ केंद्रीय प्रति के साथ।"
+    },
+    "hl:syncthing[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:syncthing[1].text": {
+      "h": "e4ed1cfd4df6",
+      "t": "मैं सचमुच Dropbox से Syncthing पर चला गया क्योंकि मुझे Syncthing अधिक विश्वसनीय लगा, क्योंकि Dropbox कभी-कभी मेरे डेस्कटॉप उपकरणों के बीच भी नकली संघर्ष उत्पन्न कर देता था।"
+    },
+    "hl:syncthing[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[2].text": {
+      "h": "8f229ad07d1b",
+      "t": "मुझे syncthing पसंद है, मैं एक साल से अधिक समय से अपने सारे काम का बैकअप अपने सर्वर पर करने के लिए इसका उपयोग कर रहा हूँ और कभी कोई समस्या नहीं हुई। सिवाय तब जब मैंने इसे अपने बेवकूफ़ iPad पर चलाने की कोशिश की"
+    },
+    "hl:syncthing[2].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:syncthing[3].text": {
+      "h": "b432264ff3c4",
+      "t": "मुझे SyncThing के साथ iCloud Drive की तुलना में कहीं ज़्यादा सिंक संघर्ष मिलते हैं।"
+    },
+    "hl:syncthing[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[4].text": {
+      "h": "a2bfc878b2e4",
+      "t": "मैंने बहुत पहले एक ख़राब Syncthing सेटअप के कारण अपने FFVI और Symphony of the night सेव्स खो दिए और मैं उससे मानसिक रूप से सचमुच उबर नहीं पाया हूँ"
+    },
+    "hl:syncthing[4].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     }
   }
 }

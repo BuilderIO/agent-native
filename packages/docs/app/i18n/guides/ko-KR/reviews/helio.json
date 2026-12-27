@@ -431,6 +431,38 @@
     "rev:helio:note:cut-clips": {
       "h": "17d64408c1fe",
       "t": "Ableton Live에서는 타임라인에서 오디오를 나누고, 자르고, 옮길 수 있습니다. Helio에서는 녹음된 오디오가 아니라 음표를 다룹니다."
+    },
+    "hl:helio[0].text": {
+      "h": "285936d831de",
+      "t": "솔직히 지금까지 제가 가장 좋아하는 기능은 코드 제안 휠입니다 (이 인터페이스에 이름이 있는지 모르겠습니다)."
+    },
+    "hl:helio[0].source": {
+      "h": "449545b8d69d",
+      "t": "Hacker News, 2017"
+    },
+    "hl:helio[1].text": {
+      "h": "40fb4d6ae3b2",
+      "t": "이 앱의 UI를 정말 좋아했습니다. 매우 부드럽게 느껴지고 놀라울 정도로 멋집니다."
+    },
+    "hl:helio[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "hl:helio[2].text": {
+      "h": "cebc42bc5828",
+      "t": "이런 난해한 기능이 모두 있는데도 Eb 같은 것은 없습니다. D#만 있습니다."
+    },
+    "hl:helio[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:helio[3].text": {
+      "h": "79e8ac2974ea",
+      "t": "앱에서 플러그인의 VST 버전을 실행하려고 하면 애플리케이션이 충돌하는 것 같아 Helio에서 Vital을 작동시키려고 하고 있습니다"
+    },
+    "hl:helio[3].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
     }
   }
 }

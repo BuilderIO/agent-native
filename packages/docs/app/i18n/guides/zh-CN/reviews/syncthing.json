@@ -555,6 +555,46 @@
     "rev:syncthing:note:straight-across-your-home-or-office-network": {
       "h": "9e2ed45cedcc",
       "t": "Dropbox：Dropbox 推荐的 Mac 版本中没有此功能。Syncthing：电脑之间直接同步。"
+    },
+    "hl:syncthing[0].text": {
+      "h": "891960efcdfa",
+      "t": "我的用法是，它能 1:1 替代我以前用 Dropbox 的方式：一个目录在不同机器之间持续同步，带有一个持久的中心副本并定期快照备份。"
+    },
+    "hl:syncthing[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:syncthing[1].text": {
+      "h": "e4ed1cfd4df6",
+      "t": "我实际上从 Dropbox 迁移到了 Syncthing，因为我发现 Syncthing 更可靠，而 Dropbox 有时即使在我的桌面设备之间也会生成虚假冲突。"
+    },
+    "hl:syncthing[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "hl:syncthing[2].text": {
+      "h": "8f229ad07d1b",
+      "t": "我爱 syncthing，我用它一年多把所有工作备份到我的服务器上，从未遇到问题。除非在我愚蠢的 iPad 上运行"
+    },
+    "hl:syncthing[2].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky，2026"
+    },
+    "hl:syncthing[3].text": {
+      "h": "b432264ff3c4",
+      "t": "与 iCloud Drive 相比，我用 SyncThing 得到的同步冲突要多得多。"
+    },
+    "hl:syncthing[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "hl:syncthing[4].text": {
+      "h": "a2bfc878b2e4",
+      "t": "很久以前我因为 Syncthing 配置不当丢失了 FFVI 和 Symphony of the night 的存档，心理上真的还没缓过来"
+    },
+    "hl:syncthing[4].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky，2026"
     }
   }
 }

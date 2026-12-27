@@ -169,8 +169,8 @@
       "t": "用意するもの"
     },
     "rev:mermaid:compat.table.takeaway": {
-      "h": "e55a69728eb0",
-      "t": "Mermaid のテキストをプロジェクトと一緒に保存し、変更するたびに新しいリンクを送ってください。"
+      "h": "df1a50e1675f",
+      "t": "評価は Mermaid ファイルを開くことだけをカバーします。Lucidchart から移動したときに何が残るかは確認していません。"
     },
     "rev:mermaid:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,28 +181,28 @@
       "t": "想定される動作"
     },
     "rev:mermaid:compat.table.row[0].c[0]": {
-      "h": "31eb0c2ec6ce",
-      "t": "ドキュメントに記載あり、ここでは未検証"
+      "h": "55c3b16c903d",
+      "t": "10 件中 10 件が表示されました"
     },
     "rev:mermaid:compat.table.row[0].c[1]": {
-      "h": "ea9c1d37d93e",
-      "t": "Lucid によると、有料の Lucidchart ユーザーは、対応する Mermaid テキストを貼り付けてコードとして編集できます。「Disconnect from code」を選ぶと、図が移動可能な図形に変換されます。スイムレーンは Lucid の対応リストにありません。こちらではテストしていません。"
+      "h": "6c83190a8a64",
+      "t": "公開されたフローチャート 10 件すべてが Mermaid Live Editor で描画されました。Lucidchart から来たものはありません。"
     },
     "rev:mermaid:compat.table.row[1].c[0]": {
-      "h": "4c3a2c0884d1",
-      "t": "Lucid MCP 経由、未検証"
+      "h": "31eb0c2ec6ce",
+      "t": "文書化されていますが、ここではテストしていません"
     },
     "rev:mermaid:compat.table.row[1].c[1]": {
-      "h": "90aee3934345",
-      "t": "Lucidchart のエクスポートメニューには Mermaid がありません。Lucid の MCP サーバーを使うと、既存の図を Mermaid コードとしてエクスポートして .mmd として保存できますが、今回はその方法を使っていないため、**何が保持されるかは確認できていません**。最初の手順は問題なく動作します。公開されている .mmd フローチャートを 10 個すべて「Open MMD file」で開いたところ、このエディターで表示されました。"
+      "h": "ea9c1d37d93e",
+      "t": "Lucid によれば、有料の Lucidchart ユーザーはサポートされている Mermaid テキストを貼り付けてコードとして編集できます。「Disconnect from code」で図を移動可能な図形に変換します。Swimlanes は Lucid のサポートリストにありません。この点はテストしていません。"
     },
     "rev:mermaid:compat.table.row[2].c[0]": {
-      "h": "c72ec2682ba5",
-      "t": "共有時点のスナップショット"
+      "h": "4c3a2c0884d1",
+      "t": "Lucid MCP 経由、テストしていません"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "d68512ff1642",
-      "t": "エディターの共有に関する説明によると、**リンクには共有した時点の図が保存されます**。"
+      "h": "aa72c7aece8e",
+      "t": "Lucidchart のエクスポートメニューに Mermaid はありません。Lucid の MCP サーバーは図を Mermaid コードとしてエクスポートして .mmd として保存できますが、その経路は試していません。"
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",
@@ -589,12 +589,12 @@
       "t": "まだテストできません"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "Mermaid Live Editor 自体のリリース日は、使用している図の記述言語とは分けて確認できませんでした。"
+      "h": "4fd1573def43",
+      "t": "Mermaid Live Editor の変更を 7 か月で確認しました。他の 5 か月のエディタ自体の更新は確認できませんでした。"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "日付が確認できるリリース情報なし"
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.s": {
       "h": "9922ce507d89",
@@ -603,6 +603,14 @@
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
+    },
+    "rev:mermaid:compat.table.row[3].c[0]": {
+      "h": "c72ec2682ba5",
+      "t": "共有時点のスナップショット"
+    },
+    "rev:mermaid:compat.table.row[3].c[1]": {
+      "h": "d68512ff1642",
+      "t": "エディタの共有メモには **リンクは共有した時点の図を保持する** とあります。"
     }
   }
 }

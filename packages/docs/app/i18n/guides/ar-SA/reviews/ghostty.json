@@ -599,6 +599,46 @@
     "rev:ghostty:note:mac-linux": {
       "h": "55a7ede4e62e",
       "t": "يتوفر Warp وGhostty بنسختين لنظامي Mac وLinux."
+    },
+    "hl:ghostty[0].text": {
+      "h": "03ae59fca62f",
+      "t": "معظم يومي يعيش في الطرفيات، وGhostty يبدو سريعا ونظيفا وبعيدا عن الطريق بأفضل معنى ممكن."
+    },
+    "hl:ghostty[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:ghostty[1].text": {
+      "h": "e8c0856de87e",
+      "t": "تحققت للتو وملف التهيئة لإعداد طرفيتي اليومي طوله 3 أسطر."
+    },
+    "hl:ghostty[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:ghostty[2].text": {
+      "h": "57d6ee6172fb",
+      "t": "سأبتعد غالبا عن Ghostty لأنه ينهار كثيرا على Linux"
+    },
+    "hl:ghostty[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:ghostty[3].text": {
+      "h": "d0b4082617e1",
+      "t": "اضطررت إلى التخلي عن Ghostty بسبب مشكلة تسرب الذاكرة فيه."
+    },
+    "hl:ghostty[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:ghostty[4].text": {
+      "h": "7320f10faccb",
+      "t": "أعجبني Ghostty فعلا لكن اضطررت إلى العودة إلى iTerm لأن (لدهشتي) Ghostty لم يكن لديه تمرير محفوظ دائم، ولا دعم tmux، ولا (أظن) خدمة الخلفية التي تجعل واجهة iTerm مستقلة عن جلسات صدفتها وتجعل إعادة التشغيل غير معطلة."
+    },
+    "hl:ghostty[4].source": {
+      "h": "3de26845a16d",
+      "t": "Lobsters، 2026"
     }
   }
 }

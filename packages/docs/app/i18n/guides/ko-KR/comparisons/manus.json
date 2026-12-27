@@ -233,12 +233,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:manus:app:openclaw.rev.q[2].text": {
-      "h": "e619becf9268",
-      "t": "그래도 써 보고 싶지만, OpenClaw와 Opus를 처음 사용한 날 비용이 약 $500 들었어요..."
+      "h": "4566d9f1579d",
+      "t": "한 달 정도 OpenClaw 봇을 사용해 왔는데 꽤 만족합니다."
     },
     "alt:manus:app:openclaw.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, 2026년 3월"
     },
     "alt:manus:app:openclaw.rev.qa[0].q": {
       "h": "27419b8e5105",
@@ -397,8 +397,8 @@
       "t": "**직접 설치하고, 예약 작업과 채팅 앱을 처음부터 사용하고 싶거나, 내 컴퓨터의 모델을 쓰고 싶거나, 기존 OpenClaw 설정을 가져오려면 Hermes Agent로 전환하세요.**\n\n**소프트웨어 설정에 익숙하고, 저렴하게 반복 작업을 처리하거나, 모델과 파일을 내 컴퓨터에 보관하고 싶다면 OpenClaw로 전환하세요.** 저희가 제공하는 Agent-Native 버전은 더 간단하며 예약 작업과 채팅 앱이 꺼져 있습니다.\n\n**설정 없이 완성도 높은 보고서, 슬라이드, 웹사이트를 만들고 싶거나 노트북을 닫은 뒤에도 작업이 계속되길 원한다면 Manus를 계속 사용하세요.**\n\n주된 문제가 크레딧 부족이라면 취소하기 전에 Hermes Agent나 OpenClaw에서 저렴한 모델 또는 로컬 모델로 같은 작업을 해 보세요."
     },
     "cmp:manus:method": {
-      "h": "28aceda4f38c",
-      "t": "9to5Mac은 2026년 3월 17일 Manus 데스크톱 출시 소식을 보도했습니다. Homebrew에는 5월부터 11월까지 업데이트 기록이 있습니다. 그 밖의 네 달은 확인할 수 없어 개발 등급을 매기지 않았습니다.\n\n기능과 가격은 각 제작자의 자체 페이지에서 확인했고, Agent-Native 버전의 설정은 공개 코드에서 확인했습니다. Hermes Agent 항목은 제작자가 공개한 문서와 코드를 읽고 작성했습니다. 앱에서 작업 하나를 실행했지만 표에 있는 기능은 테스트하지 않았습니다. Manus와 OpenClaw 이미지는 각 제작자가 제공한 것입니다. Hermes Agent 이미지는 두 대의 Mac에서 2026년 12월 24일 버전 1.1.0을 사용해 직접 촬영했습니다. 요약에는 계정 없이 제작자가 무료로 호스팅하는 모델을 사용했습니다. 첫 두 번 요청할 때 파일 폴더를 첨부하지 않아 세 번 요청했습니다. 그 폴더의 파일에는 원하는 요약에 대한 설명이 있었으므로, 이 예시로는 그런 도움 없이 Hermes Agent가 얼마나 잘 작동하는지 알 수 없습니다.\n\n기능 점수. Manus는 12점 만점에 11점을 받았고, 확인하지 못한 항목은 점수를 받지 못했습니다. Hermes Agent는 11점, OpenClaw는 10점을 받았습니다. 저희가 제공하는 OpenClaw 버전에서는 예약 작업과 채팅 앱이 모두 꺼져 있어 해당 항목은 절반 점수만 받았습니다. Hermes Agent는 노트북을 닫은 상태에서도 작업을 이어 가는 기능과 편집 가능한 슬라이드 및 웹사이트 항목에서 절반 점수를 받았습니다. 계속 켜져 있는 컴퓨터가 필요하고 시각적인 슬라이드 편집기가 없기 때문입니다.\n\n사용자 피드백. Manus 관련 보고서 74건, OpenClaw 50건, Hermes Agent 138건을 집계했습니다. Manus와 OpenClaw의 댓글은 일부만 골라 표시합니다.\n\nOpenClaw는 최근 12개월 동안 매달 릴리스를 공개했습니다. Hermes Agent는 2026년 3월부터 11월까지 매달 안정 버전을 공개했습니다.\n\nClaude가 이 가이드 초안을 작성하고 GPT가 편집했으며, Gemini와 Muse가 사용자 보고서 분류를 도왔습니다. 이들의 제작사인 Anthropic, OpenAI, Google, Meta는 모두 Manus, OpenClaw, Hermes Agent와 경쟁하는 AI 어시스턴트를 제공합니다."
+      "h": "b391a681b566",
+      "t": "Manus 블로그와 Homebrew는 12개월 중 최소 11개월의 업데이트를 보여줍니다. 1월 업데이트가 모두에게 도달했는지는 확인할 수 없었습니다.\n\n각 제작자의 자체 페이지에서 기능과 가격을 확인하고, Agent-Native 버전의 설정은 공개 코드에서 확인했습니다. Hermes Agent의 행은 읽은 제작자 공개 문서와 코드에서 가져왔습니다. 앱에서 작업 하나를 실행해 보았지만 표의 기능은 테스트하지 않았습니다. Manus와 OpenClaw 그림은 제작자 자료입니다. Hermes Agent 그림 두 장은 2026년 12월 24일, 버전 1.1.0으로 Mac 두 대에서 직접 찍었습니다. 요약에는 계정 없이 제작자의 무료 호스팅 모델을 사용했습니다. 처음 두 번 파일 폴더를 첨부하는 것을 잊어 세 번의 요청이 필요했습니다. 그 폴더의 파일 하나가 원하는 요약을 설명했으므로, 이 예는 그 도움 없이 Hermes Agent가 얼마나 잘 작동하는지는 보여주지 않습니다.\n\n기능 점수. Manus는 확인할 수 없는 행에 점수 없이 12점 중 11점을 받았습니다. Hermes Agent는 11점, OpenClaw은 10점을 받았습니다. OpenClaw은 당사가 제공하는 판이 일정과 채팅 앱을 모두 끄므로 그 항목들에서 절반 점수를 받습니다. Hermes Agent는 노트북을 닫은 채 작업을 계속 진행하는 항목과 편집 가능한 슬라이드 및 웹사이트 항목에서 절반 점수를 받는데, 이는 켜져 있는 머신이 필요하고 시각 슬라이드 편집기가 없기 때문입니다.\n\n사용자 피드백. Manus 보고 74개, OpenClaw 보고 50개, Hermes Agent 보고 138개를 셈했습니다. Manus와 OpenClaw은 선별한 댓글을 표시합니다.\n\nOpenClaw은 지난 12개 전체 달마다 릴리스를 게시했습니다. Hermes Agent는 2026년 3월부터 11월까지 매달 안정 릴리스를 게시했습니다.\n\nClaude가 이 가이드를 초안 작성하고, GPT가 편집했으며, Gemini와 Muse가 사용자 보고 정리를 도왔습니다. 제작자인 Anthropic, OpenAI, Google, Meta는 모두 Manus, OpenClaw, Hermes Agent와 경쟁하는 AI 어시스턴트를 제공합니다."
     },
     "cmp:manus:row:research-many.note": {
       "h": "4fa58df26916",
@@ -445,8 +445,8 @@
       "t": "Manus에서는 베타 기능인 개발자 키를 직접 추가합니다. Hermes Agent에서는 명령어 하나로 모델과 제공업체를 바꿀 수 있습니다."
     },
     "cmp:manus:row:local-model.note": {
-      "h": "82f779583e6f",
-      "t": "Manus는 클라우드에서 실행됩니다. 내 컴퓨터에 있는 모델을 사용할 수 있는지는 확인하지 못했습니다."
+      "h": "050bf3675b66",
+      "t": "Manus는 관리형 서비스입니다. 제작자가 에이전트와 작업 환경을 실행하며, Manus Flex는 API 키로 제공업체 모델을 연결합니다. 읽을 수 있었던 Manus 페이지들은 자체 컴퓨터에서 모델을 실행할 수 있다고 말하지 않습니다."
     },
     "cmp:manus:fb[0].love": {
       "h": "6552cb359474",
@@ -604,14 +604,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/manus:Manus:Development.s": {
-      "h": "76616b6aff40",
-      "t": "9to5Mac은 3월 데스크톱 출시를 보도했고, Homebrew에는 5월부터 11월까지의 업데이트가 올라와 있습니다. 나머지 4개월은 확인하지 못했습니다."
-    },
-    "gr:alternatives/manus:Manus:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
-    },
     "gr:alternatives/manus:Manus:Performance.s": {
       "h": "0c259b1045f5",
       "t": "Manus는 클라우드에서 실행되고 OpenClaw는 사용자가 선택한 컴퓨터와 제공한 모델로 실행됩니다. 따라서 소요 시간은 앱이 아니라 컴퓨터와 모델의 성능을 나타내게 됩니다."
@@ -651,6 +643,30 @@
     "gr:alternatives/manus:Hermes Agent:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
+    },
+    "alt:manus:app:openclaw.rev.q[3].text": {
+      "h": "8acc02fc683e",
+      "t": "openclaw에서는 모델과의 싸움이 때로 지칩니다. 선택하는 주 모델은 지능과 비용의 균형입니다. 대체로 좋은 균형이지만, 항상 그런 것은 아닙니다."
+    },
+    "alt:manus:app:openclaw.rev.q[3].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, 2026년 3월"
+    },
+    "alt:manus:app:openclaw.rev.q[4].text": {
+      "h": "e619becf9268",
+      "t": "그래도 계속 쓰고 싶지만, openclaw + opus를 처음 써본 날 약 500달러가 들었습니다..."
+    },
+    "alt:manus:app:openclaw.rev.q[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:manus:fb[1].q[4].text": {
+      "h": "8acc02fc683e",
+      "t": "openclaw에서는 모델과의 싸움이 때로 지칩니다. 선택하는 주 모델은 지능과 비용의 균형입니다. 대체로 좋은 균형이지만, 항상 그런 것은 아닙니다."
+    },
+    "cmp:manus:fb[1].q[4].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, 2026년 3월"
     }
   }
 }

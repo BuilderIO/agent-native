@@ -49,12 +49,12 @@
       "t": "Conrad Askland，2021，四部音樂劇"
     },
     "alt:sibelius:orig.rev.q[1].text": {
-      "h": "d8b00174c014",
-      "t": "我發現 Sibelius 用起來容易多了…"
+      "h": "cd3bb0203a23",
+      "t": "試著在 Sibelius 中讀 Musescore 以 MusicXML 匯出的樂譜，或反過來，感覺比在 Microsoft Office 和其他號稱相容的格式之間切換還糟。"
     },
     "alt:sibelius:orig.rev.q[1].source": {
-      "h": "1cb2662a0b17",
-      "t": "Hacker News，2024，多年在 Finale 之後"
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
     },
     "alt:sibelius:orig.rev.link": {
       "h": "e2daa9970532",
@@ -125,12 +125,12 @@
       "t": "**換頁位置需要您留意。**Check page turns 模組會標出休止時間太短的地方，但您仍須在每份分譜中調整換頁位置。"
     },
     "alt:sibelius:app:musescore.rev.q[0].text": {
-      "h": "0b88937225ce",
-      "t": "我考慮過用 LilyPond，但我真的喜歡 MuseScore 的自動播放功能，還有放音符和看到結果之間沒有延遲。"
+      "h": "435b7f99e9d3",
+      "t": "我先試了它，然後說，好吧，讓我試試商業產品，它們一定更好，對吧？但以我需要來說，我其實更喜歡 MuseScore，所以回去了。"
     },
     "alt:sibelius:app:musescore.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "da41a55ad764",
+      "t": "Mastodon，2026"
     },
     "alt:sibelius:app:musescore.rev.q[1].text": {
       "h": "daa4698185e5",
@@ -607,6 +607,38 @@
     "cmp:sibelius:gridIntro": {
       "h": "1a41b1d10985",
       "t": "**這三款都涵蓋核心記譜功能、連結分譜和 PDF 匯出**，但 Sibelius 只在付費版本中提供 PDF、音訊、MIDI 和 MusicXML 匯出。\n\nMuseScore Studio 和 LilyPond 的免費版本都沒有八行譜表的限制，但兩者都無法直接開啟 Sibelius 原生檔案。"
+    },
+    "alt:sibelius:orig.rev.q[2].text": {
+      "h": "d8b00174c014",
+      "t": "我發現 Sibelius 好用多了…"
+    },
+    "alt:sibelius:orig.rev.q[2].source": {
+      "h": "1cb2662a0b17",
+      "t": "Hacker News，2024，用了多年 Finale 之後"
+    },
+    "alt:sibelius:app:musescore.rev.q[2].text": {
+      "h": "0b88937225ce",
+      "t": "我考慮過用 Lilypond，但我真的喜歡 Musescore 的自動播放功能，還有放下音符和看到結果之間沒有延遲。"
+    },
+    "alt:sibelius:app:musescore.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:sibelius:fb[1].q[0].text": {
+      "h": "435b7f99e9d3",
+      "t": "我先試了它，然後說，好吧，讓我試試商業產品，它們一定更好，對吧？但以我需要來說，我其實更喜歡 MuseScore，所以回去了。"
+    },
+    "cmp:sibelius:fb[1].q[0].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon，2026"
+    },
+    "cmp:sibelius:fb[1].q[1].text": {
+      "h": "daa4698185e5",
+      "t": "…muse score 對於確保每一小節的音符和時值數量剛好正確這件事，頑固得不得了。"
+    },
+    "cmp:sibelius:fb[1].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
     }
   }
 }

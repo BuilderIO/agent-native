@@ -597,8 +597,8 @@
       "t": "A seção no LibreCAD agora mostra 47, com lados inclinados onde o degrau antes era reto"
     },
     "cmp:autocad:gridIntro": {
-      "h": "3fbfa3b97d67",
-      "t": "Confira primeiro os formatos de arquivo. **CADCraft no Agent-Native não abre DWG nem carrega desenhos vinculados.** As pontuações para DWG, tabelas vinculadas e desenhos vinculados incluem o aplicativo para desktop. QCAD Community recebe metade dos pontos por cinco ferramentas que exigem QCAD Professional. Elas abrangem arquivos DWG, cópias ao longo de um caminho, estilos de cota, janelas de visualização nas folhas e desenhos vinculados. Essas linhas comparam cada aplicativo às ferramentas profissionais do AutoCAD. Para plantas 2D simples, comece pelas camadas, blocos, encaixes e DXF."
+      "h": "2dfdc9226930",
+      "t": "**O CADCraft no Agent-Native não pode abrir DWG nem carregar desenhos vinculados.** Suas pontuações para DWG, tabelas vinculadas e desenhos vinculados incluem o app de desktop separado.\n\nO QCAD Community recebe meio crédito por cinco ferramentas que exigem o QCAD Professional. Elas cobrem arquivos DWG, cópias ao longo de um caminho, estilos de cota, viewports de folha e desenhos vinculados.\n\nPara planos 2D simples, comece com camadas, blocos, snaps e DXF."
     },
     "cmp:autocad:takeaway": {
       "h": "1815748794c2",
@@ -769,8 +769,8 @@
       "t": "Em 26 de dezembro de 2026, executamos cada tarefa três vezes em um computador na nuvem com Ubuntu 24.04, 16 CPUs virtuais e uma NVIDIA L4. Compilamos o LibreCAD 2.2.1.7 e o QCAD Community 3.33.1 a partir do código público dos fabricantes. Ambos usaram Qt 5.15.13. Usamos o mesmo DXF de 28.8 MB com 300,000 objetos em seis camadas. Medimos o tempo de abertura até o desenho inteiro aparecer, incluindo o comando extra Zoom Auto do LibreCAD. Somamos quatro esperas para ajustar o desenho à tela a partir de visualizações aproximadas. Para a movimentação, somamos as esperas para selecionar tudo, escolher Move, inserir os pontos inicial e final e confirmar, incluindo a abertura do menu do LibreCAD. Movemos tudo 420 unidades para a direita e 297 para cima. Medimos até a última alteração visível após cada comando. Executamos CADCraft 0.21.0 no Chrome for Testing 159.0.8154.112 na mesma máquina Linux. QCAD e CADCraft mostraram o desenho inteiro ao abrir. Contamos as três rodadas. Esta medição se refere a um desenho grande."
     },
     "cmp:autocad:add[0].gn[CADCraft]": {
-      "h": "73c6e2130f71",
-      "t": "CADCraft recebe B aqui e A em sua própria página. Testamos CADCraft no Linux, no Chrome for Testing, comparando com LibreCAD e QCAD Community. No Mac, testamos o aplicativo em comparação com o AutoCAD, então as duas notas não são comparáveis."
+      "h": "73c2e9361c51",
+      "t": "O CADCraft ganhou um B no Linux contra LibreCAD e QCAD Community. Ganhou um A em um teste separado em um Mac contra o AutoCAD. As duas notas não são comparáveis."
     },
     "cmp:autocad:qa[0][0]": {
       "h": "1f17388fe4d1",

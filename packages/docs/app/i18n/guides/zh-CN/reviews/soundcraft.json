@@ -25,8 +25,8 @@
       "t": "**如果您用过 Pro Tools，就会觉得熟悉。** SoundCraft 的布局与它相同：用时间线编排内容，用独立的混音器调节平衡。\n\n如果您之前用的是 Audacity，可能需要一段时间适应。它看起来有些复杂，不过您会发现每个人声和每段音乐都有相同的音轨条，带着相同的几个控制项。"
     },
     "rev:soundcraft:result": {
-      "h": "984dd7efade6",
-      "t": "**Maximizer 可以把较安静的片段提升到设定的响度**，这通常是播客制作的最后一步。\n\nSoundCraft 只会在导出后显示响度，因此请在那里检查，必要时再进行调整。"
+      "h": "6de6e1384ea7",
+      "t": "**如果你要发布 MP3，请多规划一步。** SoundCraft 保存的是 WAV、AIFF 或 FLAC，因此最终文件还需要另一个应用。"
     },
     "rev:soundcraft:snag": {
       "h": "ba1a336365e5",
@@ -89,20 +89,12 @@
       "t": "SoundCraft 时间线上有鼓、贝斯、键盘、铺底音色、主音和琶音六条音轨"
     },
     "rev:soundcraft:slides[0].alt": {
-      "h": "8880404a6b22",
-      "t": "SoundCraft 中打开了 Midnight Groove 工程，并添加了一条虚构的港湾琶音音轨。放大时间线后，新音轨的声音显示为平滑波形；缩小后则回到较宽的视图。"
-    },
-    "rev:soundcraft:slides[0].clip.alt": {
-      "h": "8880404a6b22",
-      "t": "SoundCraft 中打开了 Midnight Groove 工程，并添加了一条虚构的港湾琶音音轨。放大时间线后，新音轨的声音显示为平滑波形；缩小后则回到较宽的视图。"
+      "h": "c93e5bac4b85",
+      "t": "SoundCraft 中的一期解说节目，一条轨道上是人声片段，两条音乐轨道下方有音量线起伏"
     },
     "rev:soundcraft:slides[1].alt": {
-      "h": "c372ff394f42",
-      "t": "SoundCraft 混音器，打开了 EQ、压缩器和最大化器窗口"
-    },
-    "rev:soundcraft:slides[1].credit.text": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "8880404a6b22",
+      "t": "SoundCraft 打开了 Midnight Groove 会话和一条虚构的港口琶音轨道。放大时间线可以看到新轨道的声音呈平滑波形，缩小后返回更宽的视图。"
     },
     "rev:soundcraft:perf": {
       "h": "66a9a48f2774",
@@ -269,8 +261,8 @@
       "t": "SoundCraft 能处理长录音吗？"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "b07c0b1e778e",
-      "t": "**可以，前提是工程采样率与录音相同。** 如果不相同，录音结尾可能会在没有提示的情况下丢失。\n\n我们有一段将近两小时的录音，在采样率不同的工程中丢失了最后 22 分钟。采样率一致时，录音则完整导入。\n\n导入较长访谈前请检查采样率，然后再检查录音时长。"
+      "h": "51d98dfed0ff",
+      "t": "**可以，前提是会话采样率与录音一致。** 如果不一致，结尾可能无警告地丢失。\n\n我们近两小时的录音在采样率不同的会话中丢失了最后 22 分钟。采样率匹配后，全部内容都导入了，因此导入长访谈前请检查采样率，导入后请检查时长。"
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",
@@ -467,6 +459,22 @@
     "rev:soundcraft:note:recording": {
       "h": "7d6b6cfc5304",
       "t": "通过 Get 安装的 SoundCraft 版本无法使用麦克风。从其官网获取的桌面版可以录音。"
+    },
+    "rev:soundcraft:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:soundcraft:slides[1].clip.alt": {
+      "h": "8880404a6b22",
+      "t": "SoundCraft 打开了 Midnight Groove 会话和一条虚构的港口琶音轨道。放大时间线可以看到新轨道的声音呈平滑波形，缩小后返回更宽的视图。"
+    },
+    "rev:soundcraft:slides[2].alt": {
+      "h": "c372ff394f42",
+      "t": "SoundCraft 调音台打开了 EQ、压缩器和最大化器窗口"
+    },
+    "rev:soundcraft:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

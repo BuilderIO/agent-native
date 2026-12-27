@@ -89,24 +89,12 @@
       "t": "リボンをすべて表示した MailCraft の受信トレイ。左側にフォルダ、右側にメッセージが表示されています"
     },
     "rev:mailcraft:slides[0].alt": {
-      "h": "574a3d03d394",
-      "t": "MailCraft のカレンダーに表示した、架空の会議が入った1週間"
+      "h": "fbf4ec8f5918",
+      "t": "スクロールされている MailCraft 0.17.1 の内蔵デモ受信トレイ。録画は高速化され、ポインタが表示されています。"
     },
     "rev:mailcraft:slides[1].alt": {
-      "h": "fbf4ec8f5918",
-      "t": "MailCraft 0.17.1 の内蔵デモ受信トレイをスクロールする様子。録画は早送りで、ポインターが表示されています。"
-    },
-    "rev:mailcraft:slides[1].caption": {
-      "h": "6af48e7875d6",
-      "t": "実際のメールボックスではなく、内蔵デモ受信トレイです。"
-    },
-    "rev:mailcraft:slides[1].clip.alt": {
-      "h": "fbf4ec8f5918",
-      "t": "MailCraft 0.17.1 の内蔵デモ受信トレイをスクロールする様子。録画は早送りで、ポインターが表示されています。"
-    },
-    "rev:mailcraft:slides[1].clip.caption": {
-      "h": "6af48e7875d6",
-      "t": "実際のメールボックスではなく、内蔵デモ受信トレイです。"
+      "h": "574a3d03d394",
+      "t": "MailCraft のカレンダー上の作り話の会議 1 週分"
     },
     "rev:mailcraft:perf": {
       "h": "37bb48823a12",
@@ -199,10 +187,6 @@
     "rev:mailcraft:story:meetings.b[1].t[0]": {
       "h": "b91b3d2b786c",
       "t": "更新やキャンセルを送信する前に、アプリで確認が表示されます。こちらでは試していないため、まず同僚への招待を1件試してみてください。"
-    },
-    "rev:mailcraft:story:meetings.b[2].t[0]": {
-      "h": "c67a989334b5",
-      "t": "個人用の Outlook.com アカウントでは、引き続き Outlook をお使いください。招待、返信、キャンセルが届かない場合があります。"
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -463,6 +447,18 @@
     "rev:mailcraft:note:linux": {
       "h": "2d77f7847038",
       "t": "Linux では、ブラウザーで Outlook をお使いください。非公式の Linux アプリはウェブ版を表示します。MailCraft には独自の Linux アプリがあります。"
+    },
+    "rev:mailcraft:slides[0].caption": {
+      "h": "6af48e7875d6",
+      "t": "内蔵デモ受信トレイであり、実際のメールボックスではありません。"
+    },
+    "rev:mailcraft:slides[0].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "スクロールされている MailCraft 0.17.1 の内蔵デモ受信トレイ。録画は高速化され、ポインタが表示されています。"
+    },
+    "rev:mailcraft:slides[0].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "内蔵デモ受信トレイであり、実際のメールボックスではありません。"
     }
   }
 }

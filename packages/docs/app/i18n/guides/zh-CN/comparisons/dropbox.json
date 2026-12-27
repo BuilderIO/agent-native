@@ -601,8 +601,8 @@
       "t": "Syncthing：由其他开发者开发。Nextcloud：它开发了 Android 应用，但其手册称 Android 上的双向同步尚未完全实现。Google Drive：它开发了 Android 应用。"
     },
     "cmp:dropbox:row:straight-across-your-home-or-office-network.note": {
-      "h": "e0e6cd250639",
-      "t": "Dropbox：Dropbox 推荐的 Mac 版本不支持。Nextcloud：电脑与您的服务器同步，而不是彼此直接同步。将服务器放在家里，可以让这些传输留在您的网络内。我们无法确认 Google Drive 是否会在您网络内的电脑之间直接同步。"
+      "h": "99b8bba6c443",
+      "t": "Dropbox：不在 Dropbox 推荐的 Mac 版本中。Nextcloud：计算机与你的服务器同步，而不是彼此直接同步。家里的服务器能让这些传输保持在你的网络内。Google Drive 把每台计算机与 Google 云同步，所以同一网络上的两台计算机也要经过 Google 服务器。"
     },
     "cmp:dropbox:row:no-storage-limit.note": {
       "h": "e64b4fe54bf9",

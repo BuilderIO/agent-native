@@ -655,6 +655,38 @@
     "rev:open-webui:note:local-model": {
       "h": "542afb1dd604",
       "t": "ChatGPT führt nur gehostete Modelle von OpenAI aus. Open WebUI verbindet sich mit lokalen Modellen oder gehosteten Anbietern."
+    },
+    "hl:open-webui[0].text": {
+      "h": "331ddcf0de52",
+      "t": "Ich nutze Open WebUI und bin überwältigt, es ist eine bessere ChatGPT-Oberfläche als ChatGPT!"
+    },
+    "hl:open-webui[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:open-webui[1].text": {
+      "h": "355a5a8b7469",
+      "t": "Es hat einen großartigen Funktionsumfang, gute Unterstützung für MCPs und ist leicht einzurichten und zu pflegen."
+    },
+    "hl:open-webui[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:open-webui[2].text": {
+      "h": "2e78a18a7abd",
+      "t": "Ollama + Open WebUI bietet Ihnen ein ChatGPT-ähnliches Erlebnis völlig offline, auf Verbrauchshardware. Für datenschutzsensitive Arbeit oder einfach zum Ausprobieren ohne API-Kosten ist das schwer zu schlagen."
+    },
+    "hl:open-webui[2].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, März 2026"
+    },
+    "hl:open-webui[3].text": {
+      "h": "5e23505469ea",
+      "t": "Ich nutze Open WebUI viel, aber es fehlt in einigen Aspekten (UI, riesige Docker-Images), und sein Fokus auf Kommerzialisierung motiviert mich nicht zur Mitarbeit."
+    },
+    "hl:open-webui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     }
   }
 }

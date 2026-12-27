@@ -655,6 +655,38 @@
     "rev:open-webui:note:local-model": {
       "h": "542afb1dd604",
       "t": "ChatGPT 只能运行 OpenAI 托管的模型。Open WebUI 可以连接本地模型或托管服务商。"
+    },
+    "hl:open-webui[0].text": {
+      "h": "331ddcf0de52",
+      "t": "我一直在用 Open WebUI，印象非常深刻，它比 ChatGPT 本身的界面还要好！"
+    },
+    "hl:open-webui[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "hl:open-webui[1].text": {
+      "h": "355a5a8b7469",
+      "t": "它功能丰富，对 MCP 支持良好，而且部署和维护都很简单。"
+    },
+    "hl:open-webui[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "hl:open-webui[2].text": {
+      "h": "2e78a18a7abd",
+      "t": "Ollama + Open WebUI 可以让你在消费级硬件上完全离线运行，获得类似 ChatGPT 的体验。对于涉及隐私的工作，或者只是想折腾又不想花 API 费用，这很难被超越。"
+    },
+    "hl:open-webui[2].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky，2026 年 3 月"
+    },
+    "hl:open-webui[3].text": {
+      "h": "5e23505469ea",
+      "t": "我经常使用 Open WebUI，但它在几个方面有所欠缺（界面、庞大的 Docker 镜像），而且它对商业化的侧重让我没有动力做贡献。"
+    },
+    "hl:open-webui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
     }
   }
 }

@@ -109,8 +109,8 @@
       "t": "**خصّص دقيقة على الأقل لكل صورة في أي من التطبيقين على جهاز Mac مثل جهازنا.** أنشأ InvokeAI الصورة الأولى قبل ComfyUI بنحو 13 ثانية، لكن تعديل صورة موجودة استغرق وقتًا متقاربًا في التطبيقين.\n\nقِسنا وقت إنشاء الصور وتعديلها، ولم نقس سرعة استجابة عناصر التحكم. لا تشمل المقارنة Midjourney ولا نسخة ComfyUI المعدّلة التي يثبّتها Get."
     },
     "rev:comfyui:method[0][0]": {
-      "h": "664ec112f2a0",
-      "t": "لم نتمكن من التأكد من أجهزة الكمبيوتر التي يدعمها Midjourney."
+      "h": "d6e2ecdb1236",
+      "t": "تحققنا من مقارنة عتاد ClickUp ودليل Zapier لتطبيق Midjourney الإلكتروني في 26 ديسمبر 2026. لم نختبر متصفحات أو أنظمة تشغيل فردية."
     },
     "rev:comfyui:method[1][0]": {
       "h": "b546599e090a",
@@ -195,10 +195,6 @@
     "rev:comfyui:story:boxes.b[1].img[0].alt": {
       "h": "055b97a5afbb",
       "t": "ثلاثة صناديق مترابطة في ComfyUI تفتح صورة فراشة وتغيّر مقاسها ثم تعرض النتيجة"
-    },
-    "rev:comfyui:story:boxes.b[1].img[0].detail": {
-      "h": "4c80b519de97",
-      "t": "0.49.0"
     },
     "rev:comfyui:story:boxes.b[2].t[0]": {
       "h": "3aad716c140f",
@@ -344,22 +340,6 @@
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
     },
-    "gr:reviews/comfyui:Midjourney:Features.s": {
-      "h": "6a993cac6cf6",
-      "t": "لم نتمكن من التحقق من خمس ميزات من أصل 14 ميزة في Midjourney نقارنها، لذا لم نمنحها تقييمًا للميزات."
-    },
-    "gr:reviews/comfyui:Midjourney:Features.st": {
-      "h": "f83d298e6751",
-      "t": "لم يُقيّم"
-    },
-    "gr:reviews/comfyui:Midjourney:Overall.s": {
-      "h": "6a993cac6cf6",
-      "t": "لم نتمكن من التحقق من خمس ميزات من أصل 14 ميزة في Midjourney نقارنها، لذا لم نمنحها تقييمًا للميزات."
-    },
-    "gr:reviews/comfyui:Midjourney:Overall.st": {
-      "h": "f83d298e6751",
-      "t": "لم يُقيّم"
-    },
     "gr:reviews/comfyui:Midjourney:Compatibility.s": {
       "h": "ddde4f8d3b4a",
       "t": "لا تحتوي صورة Midjourney النهائية على سير عمل ComfyUI. لم نختبر مدى نجاح نقل الأوامر النصية والصور المرجعية."
@@ -501,12 +481,52 @@
       "t": "يمكن تصدير عمليات سير العمل في ComfyUI بصيغة JSON وأتمتتها عبر API الخاص به. لا تسمح شروط Midjourney بالإدخال الآلي."
     },
     "rev:comfyui:note:works-on-any-computer": {
-      "h": "ddb73598d2d2",
-      "t": "لا توضّح صفحات المساعدة في Midjourney التي راجعناها أجهزة الكمبيوتر أو المتصفحات التي يدعمها موقعه. يتطلب ComfyUI Desktop جهاز Mac بمعالج Apple وذاكرة لا تقل عن 8 GB، ويوصى بـ 16 GB."
+      "h": "c835fe7728a7",
+      "t": "يصنع Midjourney صورا على خوادمه، لذا يمكنك استخدام متصفح ويب دون بطاقة رسوميات قوية. يتطلب ComfyUI Desktop شريحة Apple و8 GB ذاكرة على الأقل على Mac، مع التوصية بـ 16 GB."
     },
     "rev:comfyui:note:work-offline": {
       "h": "1e13dad68915",
       "t": "عند تنزيل النماذج إلى جهازك، يعمل ComfyUI دون اتصال بالإنترنت. ينشئ Midjourney الصور على خوادمه ويتطلب اتصالًا بالإنترنت."
+    },
+    "hl:comfyui[0].text": {
+      "h": "f872d1a0c12f",
+      "t": "…وجدته واجهة لطيفة بعد الاعتياد عليها. انسخ/الصق سير عمل للبدء إذا تاهت."
+    },
+    "hl:comfyui[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:comfyui[1].text": {
+      "h": "de0458251f0c",
+      "t": "كنت أستخدم ComfyUI مؤخرا وأخبرتني الوثائق بسحب لقطة شاشة لتهيئة عقدة لتحميلها. كنت مذهولا لكنه نجح."
+    },
+    "hl:comfyui[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "hl:comfyui[2].text": {
+      "h": "2dda1759d981",
+      "t": "أحب تشغيل Flux2 محليا عبر ComfyUI."
+    },
+    "hl:comfyui[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:comfyui[3].text": {
+      "h": "e4091a16e312",
+      "t": "في ComfyUI باستخدام سير عمل z-image الافتراضي، استغرق توليد صورة واحدة 399 ثانية، تجمّد خلالها الحاسوب وفقدت سماعات أذني الصوت."
+    },
+    "hl:comfyui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "hl:comfyui[4].text": {
+      "h": "a647514b3392",
+      "t": "أنا على نظام AMD بالكامل مع 9070 (ليس XT) أقاتل Comfy UI منذ أسابيع…"
+    },
+    "hl:comfyui[4].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs، 2025"
     }
   }
 }

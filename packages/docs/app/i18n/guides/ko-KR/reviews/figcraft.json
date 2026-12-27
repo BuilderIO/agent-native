@@ -260,10 +260,6 @@
       "h": "dbb8e79acb58",
       "t": "**페이지 크기를 조정하면 FigCraft가 그리드를 재배치할 수 있습니다.** 줄 바꿈을 켜면 4열에서 2열로 바뀔 때 처음 두 여행 카드가 제목 아래로 이동합니다."
     },
-    "rev:figcraft:story:trip-card-layout.b[1].t[0]": {
-      "h": "e1ed71a82982",
-      "t": "FigCraft에서 만든 페이지로 이 기능을 시험해 봤습니다. Figma에서 레이아웃을 가져온다면 사용할 각 너비에서 확인해 보세요."
-    },
     "rev:figcraft:story:trip-card-layout.clip.alt": {
       "h": "02ce8ded400f",
       "t": "제목 카드와 여행 카드 6개가 있는 FigCraft 여행 페이지입니다. 페이지가 좁아지면 카드가 줄 바꿈되어 열 수가 줄고, 다시 넓어집니다."

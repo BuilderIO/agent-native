@@ -49,12 +49,12 @@
       "t": "Conrad Askland, 2021, चार म्यूज़िकल पर"
     },
     "alt:sibelius:orig.rev.q[1].text": {
-      "h": "d8b00174c014",
-      "t": "मुझे Sibelius इस्तेमाल करना कहीं आसान लगा…"
+      "h": "cd3bb0203a23",
+      "t": "Musescore से MusicXML के रूप में एक्सपोर्ट किए गए स्कोर को Sibelius में पढ़ना या इसके विपरीत, Microsoft Office और अन्य कथित रूप से अनुकूल फॉर्मेट्स के बीच स्विच करने से भी बदतर लगता है।"
     },
     "alt:sibelius:orig.rev.q[1].source": {
-      "h": "1cb2662a0b17",
-      "t": "Hacker News, 2024, Finale के सालों बाद"
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
     },
     "alt:sibelius:orig.rev.link": {
       "h": "e2daa9970532",
@@ -125,12 +125,12 @@
       "t": "**पेज पलटने की जगहों पर आपको ध्यान देना होगा।** Check page turns मॉड छोटे विरामों की ओर इशारा करता है, लेकिन आपको हर पार्ट में ब्रेक की जगह खुद बदलनी होगी।"
     },
     "alt:sibelius:app:musescore.rev.q[0].text": {
-      "h": "0b88937225ce",
-      "t": "मैंने Lilypond इस्तेमाल करने पर विचार किया है, लेकिन मुझे Musescore में ऑटोप्ले सुविधा सचमुच पसंद है, साथ में नोट रखने और परिणाम देखने के बीच विलंब की कमी।"
+      "h": "435b7f99e9d3",
+      "t": "मैंने इसे पहले आज़माया और फिर कहा, ठीक है, मुझे व्यावसायिक उत्पाद आज़माने दें, वे बेहतर ही होंगे, है न? लेकिन मुझे जो चाहिए, उसके लिए मुझे MuseScore सच में अधिक पसंद है और मैं इसमें वापस चला गया।"
     },
     "alt:sibelius:app:musescore.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
     },
     "alt:sibelius:app:musescore.rev.q[1].text": {
       "h": "daa4698185e5",
@@ -607,6 +607,38 @@
     "cmp:sibelius:gridIntro": {
       "h": "1a41b1d10985",
       "t": "**तीनों में मुख्य नोटेशन, लिंक किए गए पार्ट्स और PDF एक्सपोर्ट की सुविधा है**, लेकिन Sibelius में PDF, ऑडियो, MIDI और MusicXML एक्सपोर्ट के लिए पेड एडिशन चाहिए।\n\nMuseScore Studio और LilyPond में मुफ़्त में आठ स्टेव की सीमा नहीं है, लेकिन इनमें से कोई भी Sibelius की मूल फ़ाइल सीधे नहीं खोल सकता।"
+    },
+    "alt:sibelius:orig.rev.q[2].text": {
+      "h": "d8b00174c014",
+      "t": "मुझे Sibelius उपयोग करना कहीं आसान लगा..."
+    },
+    "alt:sibelius:orig.rev.q[2].source": {
+      "h": "1cb2662a0b17",
+      "t": "Hacker News, 2024, Finale के साथ वर्षों बाद"
+    },
+    "alt:sibelius:app:musescore.rev.q[2].text": {
+      "h": "0b88937225ce",
+      "t": "मैंने Lilypond उपयोग करने पर विचार किया है, लेकिन मुझे MuseScore में ऑटोप्ले फीचर सच में पसंद है, साथ ही नोट्स रखने और परिणाम देखने के बीच देरी का अभाव भी पसंद है।"
+    },
+    "alt:sibelius:app:musescore.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:sibelius:fb[1].q[0].text": {
+      "h": "435b7f99e9d3",
+      "t": "मैंने इसे पहले आज़माया और फिर कहा, ठीक है, मुझे व्यावसायिक उत्पाद आज़माने दें, वे बेहतर ही होंगे, है न? लेकिन मुझे जो चाहिए, उसके लिए मुझे MuseScore सच में अधिक पसंद है और मैं इसमें वापस चला गया।"
+    },
+    "cmp:sibelius:fb[1].q[0].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "cmp:sibelius:fb[1].q[1].text": {
+      "h": "daa4698185e5",
+      "t": "...muse score इस बारे में अविश्वसनीय रूप से ज़िद्दी है कि हर बार में ठीक नोट्स और अवधि की संख्या हो।"
+    },
+    "cmp:sibelius:fb[1].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
     }
   }
 }

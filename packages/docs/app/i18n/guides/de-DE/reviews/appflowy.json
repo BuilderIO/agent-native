@@ -25,8 +25,8 @@
       "t": "Wie schlägt sich AppFlowy im Vergleich zu Notion?"
     },
     "rev:appflowy:body": {
-      "h": "92d073420cd7",
-      "t": "**Ein Projekt kann als Notizseite beginnen.** Erstellen Sie für jeden Teil der Arbeit eine Unterseite und fügen Sie neben einem Bild eine Checkliste ein, genau wie in Notion."
+      "h": "d18468b4563c",
+      "t": "**Sie können ein Projekt in beiden Apps auf einem Kalender planen.** Hier zeigt AppFlowy Ausstellungstermine und Notion zeigt eine Marketingkampagne.\n\nFür die Details verschachteln Sie eine Seite für jeden Teil der Arbeit und legen eine Checkliste neben ein Bild, genau wie in Notion."
     },
     "rev:appflowy:result": {
       "h": "2d4e2d150aa4",
@@ -97,20 +97,16 @@
       "t": "AppFlowy mit acht Hokusai-Drucken in einer Tabelle und farbigen Tags für Raum und Status"
     },
     "rev:appflowy:slides[0].alt": {
-      "h": "7b7a1f54bc94",
-      "t": "AppFlowy mit einem Ausschnitt aus Hokusais Großer Welle, einer Checkliste und einer Drucktabelle auf einer Seite"
+      "h": "e2e1d26dda4b",
+      "t": "Ausstellungstermine nach Datum im Kalender von AppFlowy."
     },
     "rev:appflowy:slides[1].alt": {
-      "h": "6b7fd5c528f1",
-      "t": "Das Importfenster von AppFlowy mit den Optionen Text & Markdown und CSV"
+      "h": "7b7a1f54bc94",
+      "t": "AppFlowy mit einem Teil von Hokusais Großer Welle, einer Checkliste und einer Tabelle mit Drucken auf einer Seite"
     },
     "rev:appflowy:slides[2].alt": {
-      "h": "6e6ad6bb7bc1",
-      "t": "Eine erfundene Checkliste der Harbor Crew in AppFlowy. „Check bikes on MV Alder“ wird abgehakt und anschließend wieder abgewählt."
-    },
-    "rev:appflowy:slides[2].clip.alt": {
-      "h": "6e6ad6bb7bc1",
-      "t": "Eine erfundene Checkliste der Harbor Crew in AppFlowy. „Check bikes on MV Alder“ wird abgehakt und anschließend wieder abgewählt."
+      "h": "6b7fd5c528f1",
+      "t": "Das Importfenster von AppFlowy mit zwei Optionen: Text & Markdown und CSV"
     },
     "rev:appflowy:perf": {
       "h": "51f63282ac1b",
@@ -443,6 +439,30 @@
     "rev:appflowy:note:format-pages": {
       "h": "9972eb490b37",
       "t": "Beide unterstützen Überschriften, Listen, Kontrollkästchen und Bilder. Die von uns verwendeten Notion-Seiten enthielten alle vier Elemente."
+    },
+    "rev:appflowy:slides[3].alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "Eine erfundene Harbor Crew-Checkliste in AppFlowy. „Fahrräder auf der MV Alder prüfen“ ist abgehakt, dann wieder deaktiviert."
+    },
+    "rev:appflowy:slides[3].clip.alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "Eine erfundene Harbor Crew-Checkliste in AppFlowy. „Fahrräder auf der MV Alder prüfen“ ist abgehakt, dann wieder deaktiviert."
+    },
+    "hl:appflowy[0].text": {
+      "h": "51e35c7e288b",
+      "t": "Gut zum Planen, für To-do-Listen, zum Organisieren von Projekten und so weiter."
+    },
+    "hl:appflowy[0].source": {
+      "h": "9ba3cbbb17ad",
+      "t": "Linux app store, 2024"
+    },
+    "hl:appflowy[1].text": {
+      "h": "da065c900e6a",
+      "t": "Es funktionierte früher gut, aber nach dem jüngsten Update ging es auf meinem System völlig kaputt, und ein Purge und eine Neuinstallation lösten das Problem nicht."
+    },
+    "hl:appflowy[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
     }
   }
 }

@@ -149,12 +149,12 @@
       "t": "L’export propose PNG et SVG, avec la possibilité d’inclure les données du dessin dans le PNG."
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
-      "h": "421cf21e99da",
-      "t": "Ouvre les organigrammes Miro .mmd"
+      "h": "b79c23205215",
+      "t": "10 sur 10 ouverts"
     },
     "rev:excalidraw:compat.table.row[1].c[1]": {
-      "h": "8f7f4b04a23e",
-      "t": "Miro exporte un diagramme Mermaid au format .mmd. Collez son texte dans l’outil Mermaid d’Excalidraw, puis cliquez sur Insert pour obtenir des cases et des flèches modifiables. Les 10 organigrammes .mmd publiés que nous avons essayés se sont ouverts ainsi. Ouverture uniquement : il n’est toujours pas possible d’importer un tableau Miro classique."
+      "h": "1c9738839365",
+      "t": "Collez le texte dans l’outil Mermaid d’Excalidraw pour obtenir des boîtes et des flèches modifiables. Nous avons utilisé des fichiers publiés au format exporté par Miro et n’avons pas testé le trajet retour."
     },
     "rev:excalidraw:compat.table.row[2].c[0]": {
       "h": "91d046eb5129",
@@ -492,14 +492,6 @@
       "h": "955d4c03e755",
       "t": "pour les équipes qui travaillent déjà dans Figma"
     },
-    "gr:reviews/excalidraw:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "Les versions datées que nous avons trouvées concernent la bibliothèque de dessin et le service payant d’Excalidraw. Nous n’avons trouvé aucune trace datée de l’application web gratuite."
-    },
-    "gr:reviews/excalidraw:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "Aucune version datée"
-    },
     "gr:reviews/excalidraw:Miro:Compatibility.s": {
       "h": "2eb83ebf38e7",
       "t": "Nous n’avons pas testé cette fonctionnalité. Elle nécessite un compte Miro."
@@ -523,6 +515,50 @@
     "gr:reviews/excalidraw:Mermaid Live Editor:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
+    },
+    "rev:excalidraw:compat.table.takeaway": {
+      "h": "fb2f8212d43b",
+      "t": "La note ne couvre que l’ouverture des organigrammes Mermaid. Vous pouvez importer un organigramme depuis Miro, mais vous ne pouvez pas importer un tableau entier."
+    },
+    "hl:excalidraw[0].text": {
+      "h": "06b62cede5f7",
+      "t": "Je peux faire des sessions de dessin au brouillon avec mes pairs en temps réel…"
+    },
+    "hl:excalidraw[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:excalidraw[1].text": {
+      "h": "f9f1c28a823a",
+      "t": "Aucune connexion requise, donc je l’ai beaucoup utilisé pour des entretiens d’embauche à distance."
+    },
+    "hl:excalidraw[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:excalidraw[2].text": {
+      "h": "17507e468d6e",
+      "t": "J’ai tendance à alterner entre différents tableaux numériques, et je trouve souvent qu’Excalidraw est mon option rapide de référence."
+    },
+    "hl:excalidraw[2].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk, 2025"
+    },
+    "hl:excalidraw[3].text": {
+      "h": "9e1a29021a2f",
+      "t": "Ouais, j’ai utilisé Excalidraw un moment, mais une fois que la nouveauté du style croquis passe, c’est vraiment un programme de dessin très basique."
+    },
+    "hl:excalidraw[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:excalidraw[4].text": {
+      "h": "9eb09db14953",
+      "t": "Cela aurait été formidable si Excalidraw facilitait la gestion de plusieurs scènes."
+    },
+    "hl:excalidraw[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

@@ -173,8 +173,8 @@
       "t": "**Salve um arquivo para cada quadro.** O Excalidraw gratuito mantém um desenho no navegador, e limpar seus dados pode apagá-lo. O Excalidraw lista pastas online no Plus."
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
-      "h": "abc72bf47e67",
-      "t": "**Use o mod Paste table** para transformar células de uma planilha em uma tabela editável no Agent-Native. O próprio Excalidraw ainda lista tabelas no roteiro de desenvolvimento. Sem o mod, você vai precisar de outro lugar para acompanhar responsáveis e prazos."
+      "h": "312da7966dae",
+      "t": "**Tabelas editáveis precisam de um mod.** No Agent-Native, use Colar tabela para trazer responsáveis e prazos de uma planilha. O Excalidraw lista tabelas embutidas no seu roteiro."
     },
     "alt:miro:app:excalidraw.rev.q[0].text": {
       "h": "f9f1c28a823a",
@@ -361,36 +361,36 @@
       "t": "Planos do Excalidraw para ferramentas de migração"
     },
     "alt:miro:compat.table.takeaway": {
-      "h": "e48288c3baa0",
-      "t": "Mantenha o original no Miro enquanto algo ainda precisar se mover; planeje reconstruir o quadro ao vivo."
+      "h": "5c1f59f0a80a",
+      "t": "Mantenha o original no Miro enquanto sua equipe ainda o edita. Nenhuma alternativa lista um jeito de importar um quadro inteiro do Miro."
     },
     "alt:miro:compat.table.caption": {
-      "h": "952bad1e0ae2",
-      "t": "Apenas abertura: testamos fluxogramas .mmd publicados, o formato que o Miro exporta para diagramas Mermaid, nos dois apps. Não exportamos quadros do próprio Miro nem verificamos o caminho de volta. Ainda não há uma ferramenta para transferir quadros gerais do Miro."
+      "h": "e180eaf4bf65",
+      "t": "Ambas as notas cobrem abrir os mesmos 10 fluxogramas publicados no formato .mmd que o Miro exporta para diagramas Mermaid. Não os exportamos do Miro nem testamos a volta."
     },
     "alt:miro:compat.table.col[0]": {
-      "h": "edbcf263ca62",
-      "t": "Quadro do Miro"
+      "h": "f1a1dbe53946",
+      "t": "Fluxogramas Mermaid"
     },
     "alt:miro:compat.table.col[1]": {
       "h": "7ef84dcd839c",
       "t": "O que esperar"
     },
     "alt:miro:compat.table.row[0].c[0]": {
-      "h": "421cf21e99da",
-      "t": "Abre fluxogramas .mmd do Miro"
+      "h": "a9608e1a7e4c",
+      "t": "10 de 10 editáveis"
     },
     "alt:miro:compat.table.row[0].c[1]": {
-      "h": "b1ab20914682",
-      "t": "O Miro exporta um diagrama Mermaid como arquivo .mmd. Cole o texto na ferramenta Mermaid do Excalidraw e selecione Insert para criar caixas e setas editáveis. Todos os 10 fluxogramas .mmd publicados que testamos abriram dessa forma."
+      "h": "57dcaa19628a",
+      "t": "Cole o texto do arquivo .mmd na ferramenta Mermaid do Excalidraw para obter caixas e setas editáveis."
     },
     "alt:miro:compat.table.row[1].c[0]": {
-      "h": "9ba6793284e7",
-      "t": "Abre arquivos .mmd"
+      "h": "55c3b16c903d",
+      "t": "10 de 10 exibidos"
     },
     "alt:miro:compat.table.row[1].c[1]": {
-      "h": "32691f8566e4",
-      "t": "Abra uma exportação .mmd do Miro com Open MMD file e o diagrama será renderizado para edição como texto. Todos os 10 fluxogramas .mmd publicados que testamos abriram assim. Um link ainda dá a cada pessoa **uma cópia separada para alterar por conta própria**."
+      "h": "ff18ed59c883",
+      "t": "Abra o arquivo .mmd e edite o texto para mudar o diagrama. Um link compartilhado dá a cada pessoa **uma cópia separada**."
     },
     "orig:miro:plans": {
       "h": "c16180f45e9a",
@@ -417,8 +417,8 @@
       "t": "**O Miro tem a maior variedade de ferramentas para workshops.** O Excalidraw é ideal para desenhar em grupo, enquanto o Mermaid mantém os diagramas editáveis como texto."
     },
     "cmp:miro:takeaway": {
-      "h": "71494d9b8f5b",
-      "t": "Troque pelo Excalidraw se você costuma desenhar, explicar e fazer brainstorming em pequenos grupos. Os convidados podem desenhar juntos gratuitamente.\n\nTroque pelo Mermaid Live Editor se seus diagramas ficam ao lado do código ou de documentos e mudam com frequência.\n\nUse os dois se você prefere pensar em voz alta primeiro e anotar depois. O Excalidraw pode abrir o texto do Mermaid.\n\n**Continue com o Miro se você organiza workshops**, convida muitos participantes ou mantém quadros duradouros dos quais toda a equipe depende. Os planos Starter e superiores incluem cronômetro e votação.\n\nAs alternativas gratuitas aqui não oferecem a mesma combinação de ferramentas para workshops, modelos e integrações com outros apps que o Miro."
+      "h": "914570298978",
+      "t": "Mude para o Excalidraw se você principalmente desenha, explica e faz brainstorm em grupos pequenos. Convidados podem desenhar juntos gratuitamente.\n\nMude para o Mermaid Live Editor se seus diagramas pertencem ao lado de código ou documentos e mudam com frequência.\n\nSe você já tem um fluxograma Mermaid, cole seu texto no Excalidraw para o grupo poder rearranjar as caixas junto. Mantenha o texto original porque mudanças no desenho não o atualizarão.\n\n**Fique no Miro se você conduz workshops**, convida muitos convidados ou mantém quadros duradouros dos quais uma equipe inteira depende. Planos Starter e superiores incluem timer e votação.\n\nAs alternativas gratuitas aqui não igualam a combinação do Miro de ferramentas de workshop, modelos e conexões com outros apps."
     },
     "cmp:miro:method": {
       "h": "4b9827e0baf2",
@@ -664,21 +664,13 @@
       "h": "6731602c2a75",
       "t": "Tudo nos planos do Miro"
     },
-    "gr:alternatives/miro:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "Os lançamentos datados que encontramos cobrem a biblioteca de desenhos e o serviço pago do Excalidraw, deixando sem registro datado o app web gratuito."
-    },
-    "gr:alternatives/miro:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "Sem lançamentos datados"
-    },
     "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "Não conseguimos encontrar lançamentos datados do próprio Mermaid Live Editor, separados da linguagem de diagramas que ele usa."
+      "h": "4fd1573def43",
+      "t": "Confirmamos mudanças no Mermaid Live Editor em sete meses. Não conseguimos verificar atualizações do próprio editor nos outros cinco."
     },
     "gr:alternatives/miro:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "Sem lançamentos datados"
+      "h": "5f1009f86533",
+      "t": "Nenhum registro público"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
       "h": "d40c2b15478e",

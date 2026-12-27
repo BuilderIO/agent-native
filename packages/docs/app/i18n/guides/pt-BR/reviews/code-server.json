@@ -859,6 +859,54 @@
     "gr:reviews/code-server:Cursor:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
+    },
+    "hl:code-server[0].text": {
+      "h": "74e1e14ee97f",
+      "t": "Se você transfere o computador para a nuvem e não precisa fazer nada graficamente intenso, usar um tablet fraco no dia a dia fica muito fácil."
+    },
+    "hl:code-server[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:code-server[1].text": {
+      "h": "8bcdfe04abc5",
+      "t": "Uso muito no meu tablet Boox com um teclado Bluetooth e funciona muito bem."
+    },
+    "hl:code-server[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[2].text": {
+      "h": "5358fe361f64",
+      "t": "…é praticamente a mesma experiência exata, não importa de onde eu esteja conectando."
+    },
+    "hl:code-server[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:code-server[3].text": {
+      "h": "e8821cd1cc16",
+      "t": "Infelizmente, tive muitos problemas com code-server, vscodium e coisas assim em relação a extensões proprietárias, e minha máquina de desenvolvimento real fica na nuvem, então dependo da extensão Remote Dev."
+    },
+    "hl:code-server[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[4].text": {
+      "h": "ad1c001b96d5",
+      "t": "Então, quando você troca do editor para a página web, ele frequentemente suspende seu editor, forçando-o a atualizar quando você volta para ele, e você perde a conexão ssh, o depurador ou qualquer outra coisa que esteja rodando."
+    },
+    "hl:code-server[4].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[5].text": {
+      "h": "caa57f1c883f",
+      "t": "Usei o code-server no meu celular como editor de verdade e encontrei um problema básico: o teclado na tela aparece no instante em que toco em qualquer lugar do editor."
+    },
+    "hl:code-server[5].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

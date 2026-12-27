@@ -168,10 +168,6 @@
       "h": "2f527b69d946",
       "t": "**Bilder, die neben einer Markdown-Datei gespeichert sind, werden nicht mit übernommen.** Prüfen Sie daher eine Seite mit Bildern, bevor Sie sie teilen."
     },
-    "rev:stackedit:story:preview-while-you-write.clip.alt": {
-      "h": "5e4505cae4b4",
-      "t": "StackEdit mit Markdown-Notizen links und der formatierten Seite rechts. Beide Seiten scrollen zu einer Checkliste, in der ein Eintrag um weiteren Text ergänzt und abgehakt wird. Dann werden die Änderungen rückgängig gemacht und die Seite scrollt wieder nach oben."
-    },
     "rev:stackedit:story:preview-in-stackedit.heading": {
       "h": "d9d47916fa32",
       "t": "Eignet sich StackEdit für Seiten mit Bildern und Diagrammen?"
@@ -183,10 +179,6 @@
     "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
       "h": "6928161beaeb",
       "t": "Mermaid-Diagramme können als Code erscheinen, wie es bei allen vier Diagrammen in einer unserer Dateien der Fall war. Prüfen Sie vor dem Teilen einer Seite die Leseansicht. Wenn Sie Bilder neben Ihrem Text aufbewahren, ist Typora besser für Sie geeignet."
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "9d1bf655ef67",
-      "t": "Wenn Sie Bilder neben Ihren Texten speichern, ist Typora besser für Sie geeignet."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -212,10 +204,6 @@
       "h": "92f41cce9358",
       "t": "Im Menü stehen Google Drive, Dropbox, GitHub und GitLab. Einige Nutzer berichteten, dass Google den Zugriff auf Drive blockiert hat. Öffnen Sie daher eine kurze Notiz am Zielort, bevor Sie weitere Arbeit verschieben."
     },
-    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
-      "h": "52506e6a9380",
-      "t": "Öffnen Sie eine kurze Notiz am Zielort, bevor Sie weitere Arbeit übertragen."
-    },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
       "t": "Sind meine Notizen in StackEdit sicher?"
@@ -225,10 +213,6 @@
       "t": "**Eine Sicherung hilft nur, wenn sie das ganze Dokument enthält.** Im öffentlichen Code von StackEdit ist eine Grenze von 250,000 Zeichen festgelegt. Vergleichen Sie daher den letzten Absatz mit dem Original, bevor Sie es ersetzen."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
-      "h": "e66f7b94a461",
-      "t": "StackEdit speichert Notizen im Browser, in dem Sie sie geschrieben haben. Speichern Sie eine Markdown-Kopie an einem anderen Ort, bevor Sie Browserdaten löschen oder den Computer wechseln."
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[2].t[0]": {
       "h": "e66f7b94a461",
       "t": "StackEdit speichert Notizen im Browser, in dem Sie sie geschrieben haben. Speichern Sie eine Markdown-Kopie an einem anderen Ort, bevor Sie Browserdaten löschen oder den Computer wechseln."
     },
@@ -396,14 +380,6 @@
       "h": "fe8e421e0918",
       "t": "So richten Sie ein Projekt in Zettlr ein"
     },
-    "gr:reviews/stackedit:StackEdit:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "Wir haben diese Apps nicht auf ihre Geschwindigkeit bewertet. Bei einem Test mit einem Text, der fast so lang war wie der längste von StackEdit unterstützte Text, konnten wir nicht jeden Vorgang fair messen."
-    },
-    "gr:reviews/stackedit:StackEdit:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
-    },
     "gr:reviews/stackedit:Typora:Development.s": {
       "h": "e6d09f6b428f",
       "t": "Typora hat im April 2026 Version 1.13 und im Juli Version 1.14 veröffentlicht, aber in der Liste sind einige Updates nicht datiert."
@@ -411,14 +387,6 @@
     "gr:reviews/stackedit:Typora:Development.st": {
       "h": "5f1009f86533",
       "t": "Keine öffentlichen Angaben"
-    },
-    "gr:reviews/stackedit:Typora:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "Wir haben diese Apps nicht auf ihre Geschwindigkeit bewertet. Bei einem Test mit einem Text, der fast so lang war wie der längste von StackEdit unterstützte Text, konnten wir nicht jeden Vorgang fair messen."
-    },
-    "gr:reviews/stackedit:Typora:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
     },
     "rev:stackedit:speed": {
       "h": "1919390e6960",

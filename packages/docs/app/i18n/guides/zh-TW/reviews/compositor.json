@@ -101,8 +101,8 @@
       "t": "Compositor 中的太陽已移到 Riviera 海岸線後方左側"
     },
     "rev:compositor:perf": {
-      "h": "d0aa3c5b962d",
-      "t": "**在 Mac 上，Compositor 做完這三項工作都比較快**，匯出完整尺寸 PNG 時差距最明顯（約 1.6 秒，PhotoCraft 則為 3.3 秒）。開啟 604 MB PSD 的時間較接近（約 2.6 秒，PhotoCraft 為 3.1 秒），儲存分層 PSD 的時間差距更小（約 3.9 秒，PhotoCraft 為 4.2 秒）。\n\nPhotoCraft 得分為 74.66，略低於 B（75），所以不必太在意字母評級的差距。Compositor 開啟檔案時，計時器判定圖片已就緒後，開啟對話框的淡淡殘影才完全消失。它的開啟時間可能少算了最多約 53 ms，而 PhotoCraft 的評級可能因此達到 B。\n\n兩款編輯器都完整保留了 PNG、PSD 預覽和全部三個點陣圖層中的每個像素。這些都是簡單的影像圖層，因此測試結果無法說明文字、遮色片或效果是否仍可編輯。\n\n我們還沒完成 Photoshop 的這項比較計時。"
+      "h": "ab4735a165b3",
+      "t": "**在 Mac 上匯出全尺寸 PNG 時，Compositor 省下的時間最多**。一張 PNG 在 Compositor 中約需 1.6 秒，在 PhotoCraft 中則需 3.3 秒。\n\n開啟圖層 PSD 並再次儲存時，兩者差距較小。每項工作的完成時間，Compositor 只比 PhotoCraft 快不到半秒。"
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
@@ -683,6 +683,22 @@
     "gr:reviews/compositor:Compositor:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報數量不足"
+    },
+    "hl:compositor[0].text": {
+      "h": "624937724c76",
+      "t": "現代開放原始碼開發力量的絕佳實例就是：我要求新增 Filter Layers（類似調整圖層，但用於模糊與銳化），不到一天就加入應用程式了。"
+    },
+    "hl:compositor[0].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "hl:compositor[1].text": {
+      "h": "9671133bbd36",
+      "t": "開發者似乎明確決定不支援 Sequoia OS 15.x，因此儘管 Compositor 是 Universal binary，它目前仍無法在我的 M1 iMac 上執行。"
+    },
+    "hl:compositor[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily, 2026"
     }
   }
 }

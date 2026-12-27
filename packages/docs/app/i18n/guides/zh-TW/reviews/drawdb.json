@@ -165,8 +165,8 @@
       "t": "匯入內容"
     },
     "rev:drawdb:compat.table.takeaway": {
-      "h": "9f020d9e3100",
-      "t": "在檢查匯回的設計前，請保留原始 DBML 的副本。"
+      "h": "213808c9b3d2",
+      "t": "保留你的原始 DBML。評級只計算在欄位更名後完整回來的已發佈設計。"
     },
     "rev:drawdb:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,16 +181,16 @@
       "t": "16 個中有 2 個完整"
     },
     "rev:drawdb:compat.table.row[0].c[1]": {
-      "h": "baafc0fbd3f5",
-      "t": "只有兩個匯出檔完整。以下問題可能重疊。16 個檔案中有 10 個無法在 drawDB 開啟。我們變更了另外 6 個檔案中的欄位名稱。**其中 3 個匯出檔無法在 drawDB 或 dbdiagram.io 重新開啟**，還有 1 個遺失了具名的複合鍵定義。兩個匯出檔中的索引仍使用舊的欄位名稱。"
+      "h": "fc5a3a31e085",
+      "t": "十份設計打不開。在我們編輯的六份中，**有三份匯出檔無法在 drawDB 或 dbdiagram.io 中重新開啟**。一份失去了其具名複合鍵定義，兩份在索引中保留了舊欄位名稱。有些匯出檔有多個問題。"
     },
     "rev:drawdb:compat.table.row[1].c[0]": {
       "h": "15781b751ca7",
       "t": "10 個中有 7 個成功開啟，且包含所有資料表"
     },
     "rev:drawdb:compat.table.row[1].c[1]": {
-      "h": "e462298ff04d",
-      "t": "ChartDB 成功開啟相同 10 個設計中的 4 個，而且所有資料表都完整保留。兩款編輯器都從一個有 56 個資料表的設計中漏掉一個資料表，drawDB 也無法開啟另外兩個檔案。"
+      "h": "f97463e23439",
+      "t": "在一次單獨的開啟測試中，drawDB 從一份 56 個表格的設計中刪掉了一個表格，並拒絕了另外兩個檔案。"
     },
     "rev:drawdb:compat.table.row[2].c[0]": {
       "h": "41d2998ef9bc",
@@ -597,8 +597,8 @@
       "t": "您可以免費編輯 dbdiagram.io 檔案，並更新圖表。drawDB 的付費連線可讓代理程式讀取圖表，但不能修改。"
     },
     "rev:drawdb:note:self-host": {
-      "h": "94c4d4977a68",
-      "t": "您可以使用 Docker 在自己的伺服器上執行 drawDB，無須付費功能。無法從 dbdiagram.io 的文件確認是否提供自架服務。"
+      "h": "c4d4ea5d5750",
+      "t": "你可以用 Docker 在自己的伺服器上執行 drawDB，不用它的付費功能。我們找到的公開程式碼只涵蓋 DBML 工具，因此無法確認你能否自行託管 dbdiagram.io。"
     },
     "rev:drawdb:note:no-account": {
       "h": "6a95c0482f3f",

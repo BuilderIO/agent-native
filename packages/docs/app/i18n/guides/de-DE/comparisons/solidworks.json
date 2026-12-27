@@ -381,12 +381,12 @@
       "t": "STEP rein; SLDPRT 0 von 10, nur Öffnen getestet"
     },
     "alt:solidworks:compat.table.row[2].c[1]": {
-      "h": "28ae589b7825",
-      "t": "17 von 20 Dateien bestanden"
+      "h": "7623f9aa891d",
+      "t": "STEP-Form, keine Skizzen"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "63872686bee4",
-      "t": "**17 von 20 Dateien behielten ihre Form**, als wir sie unter Linux in FreeCAD speicherten und erneut öffneten. Beide IGES-Dateien wurden als Oberflächen geöffnet, daher konnten wir sie nicht als Volumenteile bearbeiten."
+      "h": "424e8d28abc8",
+      "t": "In einer gesonderten Prüfung über sechs Formate **behielten 17 von 20 Dateien ihre Form**, nachdem ein Skript sie in FreeCAD unter Linux gespeichert und erneut geöffnet hatte. Beide IGES-Dateien öffneten sich als Flächen, sodass wir sie nicht als massive Teile bearbeiten konnten."
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",

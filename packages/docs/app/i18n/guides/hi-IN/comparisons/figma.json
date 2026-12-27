@@ -265,12 +265,12 @@
       "t": "OpenPencil के कैनवस पर तीन डिज़ाइन साथ-साथ हैं: एक प्रदर्शनी प्रोग्राम, एक पोस्टर और एक टिकट। तीनों पर माउंट फ़ूजी की होकुसाई की प्रिंट है। वैकल्पिक Export sets मॉड दाईं ओर PNG 1×, 2×, 3× और SVG बटन जोड़ता है।"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "1618cde744e9",
-      "t": "OpenPencil में बनाया Weekend ferry कार्ड। नारंगी Boarding बैज नीला हो जाता है और पूर्ववत करके नारंगी लौटता है, फिर बैज और उसका लेबल दाईं ओर खींचकर लौटाए जाते हैं।"
+      "h": "621c5cce1b39",
+      "t": "OpenPencil में काल्पनिक Weekend फ़ेरी कार्ड। नारंगी Boarding बैज और उसका लेबल Book seats बटन से आगे दाईं ओर खींचे जाते हैं, फिर अपने प्रारंभिक स्थान पर वापस।"
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "1618cde744e9",
-      "t": "OpenPencil में बनाया Weekend ferry कार्ड। नारंगी Boarding बैज नीला हो जाता है और पूर्ववत करके नारंगी लौटता है, फिर बैज और उसका लेबल दाईं ओर खींचकर लौटाए जाते हैं।"
+      "h": "621c5cce1b39",
+      "t": "OpenPencil में काल्पनिक Weekend फ़ेरी कार्ड। नारंगी Boarding बैज और उसका लेबल Book seats बटन से आगे दाईं ओर खींचे जाते हैं, फिर अपने प्रारंभिक स्थान पर वापस।"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
       "h": "0bf34024dfb1",
@@ -811,14 +811,6 @@
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "परखा नहीं गया"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "हमने OpenPencil डिज़ाइन एडिटर के बारे में 10 से कम पहली हाथ की राय सत्यापित की हैं, इसलिए उपयोगकर्ता प्रतिक्रिया का ग्रेड नहीं दिया है।"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्टें"
     }
   }
 }

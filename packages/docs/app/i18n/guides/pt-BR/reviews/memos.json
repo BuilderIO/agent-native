@@ -449,8 +449,8 @@
       "t": "Hacker News, 2024"
     },
     "rev:memos:rep:fb[0].q[3].text": {
-      "h": "cc7b66d00000",
-      "t": "Por que o Apple Notes faz isso no computador? Se você usa tabelas, as últimas linhas começam a desaparecer. Isso acontece em todas as tabelas de todas as notas. Esse problema existe há pelo menos 4 anos."
+      "h": "5bab58661b09",
+      "t": "Se você usa tabelas, as últimas linhas começam a desaparecer. Isso acontece em todas as tabelas usadas em todas as notas."
     },
     "rev:memos:rep:fb[0].q[3].source": {
       "h": "b56190a7aca7",
@@ -503,6 +503,46 @@
     "rev:memos:note:format-text": {
       "h": "b2783f07f8ea",
       "t": "Ambos oferecem títulos, texto em negrito e listas. O Memos tem uma barra de formatação e atalhos, além de Markdown."
+    },
+    "hl:memos[0].text": {
+      "h": "2dddb04b6d00",
+      "t": "É o primeiro app de anotações no qual apostei tudo que parece fazer do tempo um recurso de primeira classe"
+    },
+    "hl:memos[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:memos[1].text": {
+      "h": "325f0ad65820",
+      "t": "Isso é só um Twitter pessoal, o que é adorável para notas e pensamentos rápidos."
+    },
+    "hl:memos[1].source": {
+      "h": "74ecb215a6cf",
+      "t": "Bluesky, março de 2025"
+    },
+    "hl:memos[2].text": {
+      "h": "534ba9b99d7f",
+      "t": "Hospedo https://usememos.com/ por conta própria há 6 meses na minha Tailnet e tem funcionado muito bem, sem problemas"
+    },
+    "hl:memos[2].source": {
+      "h": "093ff09c5db1",
+      "t": "Lemmy, setembro de 2026"
+    },
+    "hl:memos[3].text": {
+      "h": "1dce1eeaab02",
+      "t": "Da última vez que experimentei o usememos, não consegui descobrir como exportar as notas, o que me deu uma sensação ruim"
+    },
+    "hl:memos[3].source": {
+      "h": "e37973a1dc15",
+      "t": "Lemmy, agosto de 2025"
+    },
+    "hl:memos[4].text": {
+      "h": "971c46bbedec",
+      "t": "Descobri recentemente que outros usuários na minha instância do memos não conseguem editar notas que compartilhei com eles. Eles nem conseguem marcar caixas de seleção em listas"
+    },
+    "hl:memos[4].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

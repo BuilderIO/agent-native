@@ -445,8 +445,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "58dbb925b9b4",
-      "t": "O Zen documenta a importação. Não a testamos."
+      "h": "7dba15ca39bf",
+      "t": "O Zen documenta a importação. Não experimentamos. Arc: isto é sobre sair do Arc, então não se aplica ao próprio Arc."
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -477,8 +477,8 @@
       "t": "O Zen também chama isso de Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "57e2160928bf",
-      "t": "A versão que avaliamos não reproduzia vídeos protegidos. O Zen diz que a versão 1.28b corrige isso, mas não testamos a correção. Isso não foi confirmado para o Arc."
+      "h": "c3004e830f1c",
+      "t": "O vídeo protegido não tocou no lançamento que revisamos. O Zen diz que a 1.28b corrige isso; não testamos isso. Se o Arc tocava vídeo protegido não está declarado nas páginas que conseguimos ler, e o Arc não está mais disponível para teste."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",
@@ -583,6 +583,46 @@
     "gr:reviews/zen:Zen:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
+    },
+    "hl:zen[0].text": {
+      "h": "8d4bd6b2db00",
+      "t": "Posso recomendar muito como uma substituição quase direta do Arc, embora construído sobre o Firefox."
+    },
+    "hl:zen[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[1].text": {
+      "h": "88ff53101eea",
+      "t": "Funciona fenomenalmente na minha máquina mais antiga (surpreendentemente). No início, torci o nariz para todos os mods, mas agora que experimentei alguns, viciei."
+    },
+    "hl:zen[1].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
+    },
+    "hl:zen[2].text": {
+      "h": "b80b16b55b99",
+      "t": "…mudei para o Zen e ele era quase completo em recursos para o que eu precisava e nunca olhei para trás."
+    },
+    "hl:zen[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[3].text": {
+      "h": "9dec1045ba05",
+      "t": "Eu realmente quero gostar do Zen, mas de vez em quando ele consome toda a minha RAM."
+    },
+    "hl:zen[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[4].text": {
+      "h": "fd93f86a5926",
+      "t": "O Zen tem uma UI muito legal e muitos recursos de qualidade de vida, mas infelizmente há alguns problemas com ele não usar decodificação por hardware e falta de suporte a codecs no Fedora (onde o Firefox comum parece obtê-los bem). Isso faz ele travar como louco em alguns sites."
+    },
+    "hl:zen[4].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
     }
   }
 }

@@ -329,8 +329,8 @@
       "t": "Como conferimos a compatibilidade de arquivos"
     },
     "alt:dbdiagram-io:compat.table.takeaway": {
-      "h": "40829b32e736",
-      "t": "Guarde seu DBML original até a cópia movida reabrir completa nos dois editores."
+      "h": "86153e871dae",
+      "t": "Mantenha seu DBML original. Avaliamos o drawDB no ciclo completo e o ChartDB apenas na abertura de arquivos, então as notas medem coisas diferentes."
     },
     "alt:dbdiagram-io:compat.table.col[0]": {
       "h": "8c11916bc824",
@@ -353,8 +353,8 @@
       "t": "Nada para converter"
     },
     "alt:dbdiagram-io:compat.table.row[0].c[2]": {
-      "h": "5b0cae78bf78",
-      "t": "Seus próprios arquivos são a referência aqui. Um assinante do Personal Pro pode convidar até quatro editores gratuitos para um diagrama."
+      "h": "7c09432e9428",
+      "t": "Mantenha uma cópia aqui para poder comparar links entre tabelas, valores padrão e índices depois de uma edição."
     },
     "alt:dbdiagram-io:compat.table.row[1].c[0]": {
       "h": "c60e912d610e",
@@ -365,20 +365,20 @@
       "t": "3 de 6 exportações reabriram"
     },
     "alt:dbdiagram-io:compat.table.row[1].c[2]": {
-      "h": "98ff7806a99b",
-      "t": "Entre os 16 projetos publicados em DBML que o dbdiagram.io conseguiu abrir, o drawDB não conseguiu abrir 10. Dos 6 exportados após renomear algo, **3 não abriram novamente em nenhum dos editores** e 1 perdeu definições de chave composta nomeadas. Entre 20 projetos de apps na versão instalada pelo Get, 5 não abriram, 2 não puderam ser abertos novamente, 12 perderam uma configuração que deixa alguns campos de texto vazios e apenas 1 foi recuperado por completo."
+      "h": "ac68566caa2a",
+      "t": "Dez dos 16 designs publicados não abriram no drawDB. Depois de renomear uma coluna, **3 exportações não reabriram em nenhum dos editores** e 1 perdeu definições de chaves compostas nomeadas."
     },
     "alt:dbdiagram-io:compat.table.row[2].c[0]": {
-      "h": "41d2998ef9bc",
-      "t": "1 de 20 completos"
+      "h": "1df6917bdf61",
+      "t": "4 de 10 abriram com todas as tabelas"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[1]": {
-      "h": "0b7e55ae1498",
-      "t": "Links não testados"
+      "h": "329342fea55b",
+      "t": "1 de 20 completo em um teste separado"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[2]": {
-      "h": "6ce3aa0111e5",
-      "t": "Em 20 projetos de apps, 7 não abriram no ChartDB, e 12 dos 13 que abriram **perderam uma configuração que deixa alguns campos de texto vazios**. Nenhum desses 13 tinha vínculos entre tabelas, então essa parte não foi testada."
+      "h": "0ee494c91367",
+      "t": "Em nosso teste separado com 20 designs dos nossos próprios apps, 7 não abriram e 12 **perderam um valor padrão de texto vazio**. Nenhum dos 13 que abriram tinha links entre tabelas, então não pudemos verificá-los. Reabrimos as cópias apenas no ChartDB."
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",
@@ -429,8 +429,8 @@
       "t": "Troque para o drawDB se você cria bancos de dados por conta própria escrevendo DBML, quer SQL sem se cadastrar ou prefere combinar a escrita com cliques. Ele redesenha enquanto você digita. **Mantenha seu DBML original até conferir as chaves e relações na sua cópia.** A maioria dos nossos diagramas perdeu algo após uma renomeação no drawDB.\n\nTroque para o ChartDB se você começa com arquivos SQL ou um banco de dados ativo e quer obter SQL no final. Ele importa arquivos SQL, DBML e o resultado de uma consulta no seu banco de dados, e gera SQL sem exigir uma conta. Alguns dos nossos projetos DBML não abriram. Você pode adicionar tabelas, áreas e observações com o mouse.\n\nContinue com o dbdiagram.io se você trabalha nos diagramas com alguns colegas, mantém arquivos DBML no VS Code ou publica documentação a partir do mesmo texto. Para um grupo pequeno, uma conta paga lá pode custar menos do que uma licença do drawDB para cada pessoa.\n\nEm dúvida? Importe um diagrama real para o drawDB ou o ChartDB. Você não precisa de uma conta em nenhum dos dois para conferir."
     },
     "cmp:dbdiagram-io:method": {
-      "h": "327ef3bcbeb8",
-      "t": "O dbdiagram.io é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral.\n\nAdicionamos tabelas a um banco de dados fictício no editor web do drawDB sem fazer login. Também importamos um arquivo PostgreSQL e salvamos um diagrama como PNG. Para avaliar os recursos do dbdiagram.io, consultamos a documentação, a página de preços e relatos de usuários, além de testar o layout automático. Não conseguimos confirmar se o dbdiagram.io pode ser executado no seu próprio servidor, então não demos ponto por isso. De qualquer forma, sua nota em Recursos é C.\n\nUsamos um script para converter 20 designs de banco de dados dos nossos próprios apps em SQL. Importamos cada arquivo SQL para o dbdiagram.io e salvamos o texto DBML do editor, porque o menu Export não oferece DBML. Verificamos se era possível importar o DBML para o drawDB, renomear uma coluna, exportar o DBML e reabri-lo nos dois editores sem perder mais nada da estrutura do banco de dados. Em um design, uma chave formada por três colunas voltou do drawDB escrita em cada coluna, em vez de em uma única linha. O dbdiagram.io continuou mostrando as mesmas três colunas da chave. Informamos a contagem sem uma letra porque esses arquivos vieram do nosso script.\n\nComeçamos com 24 designs publicados: 19 em SQL e 5 em DBML. Pegamos o DBML dos 16 designs que o dbdiagram.io abriu e tentamos importá-lo no drawDB. Nos 6 que abriram, renomeamos uma coluna, exportamos o DBML e tentamos reabrir cada exportação nos dois editores. Apenas 2 dos 16 voltaram completos. Só os designs publicados contam para a nota. Antes de carregar o dbdiagram.io, bloqueamos Sentry, Crisp e community.dbdiagram.io. Desses três, a página tentou entrar em contato apenas com o Sentry.\n\nRecursos disponíveis apenas em um plano pago valem meio ponto cada para drawDB e dbdiagram.io.\n\nO que dizemos sobre o ChartDB vem do código, da documentação, da lista de problemas e da página de preços, consultados em 24 de dezembro de 2026. Para as imagens, executamos a versão de código aberto 1.21.0, abrimos um banco de dados fictício de uma companhia aérea e o exportamos como SQL. Também executamos nossa própria cópia dessa versão para testar os arquivos. Colamos o texto DBML dos 20 designs de banco de dados dos nossos próprios apps, renomeamos uma coluna, recarregamos a página e copiamos o DBML de volta. Comparamos com o original e abrimos o resultado novamente no ChartDB, mas não no dbdiagram.io. Sete dos 20 designs não abriram. Em dois casos, o ChartDB informou que o texto estava correto, mas clicar em Import não fez nada. Os 13 que abriram mantiveram suas tabelas, campos, tipos e chaves. Doze perderam uma configuração que deixa alguns campos de texto vazios. Nenhum dos 13 tinha links entre tabelas, então não pudemos verificá-los.\n\nDois arquivos pararam nos blocos “Checks” escritos pelo dbdiagram.io, três em “<?”, o sinal que ele usa para alguns links entre tabelas, e dois em um índice que usa uma fórmula. Não testamos os outros recursos por conta própria. No plano Team hospedado, os criadores listam colaboração, migração, controle de versões e o assistente de IA, então essas linhas recebem pontuação parcial. O plano hospedado gratuito permite um banco de dados com até 10 tabelas. Executar sua própria cópia com Docker elimina esse limite."
+      "h": "335cd2831984",
+      "t": "O dbdiagram.io é a referência para o próprio formato, então não o testamos separadamente. Ele conta com nota máxima no quesito Geral.\n\nAdicionamos tabelas a um banco de dados inventado no editor web do drawDB sem entrar. Também importamos um arquivo PostgreSQL e salvamos um diagrama como PNG. Para os recursos do dbdiagram.io, usamos sua documentação, página de preços e relatos de usuários, e testamos seu layout automático nós mesmos. Não conseguimos verificar se o dbdiagram.io pode rodar no seu próprio servidor, então não demos ponto por isso. Sua nota de Recursos é um C de qualquer forma.\n\nUsamos um script para transformar 20 designs de banco de dados dos nossos próprios apps em SQL. Importamos cada arquivo SQL no dbdiagram.io e salvamos o texto DBML do seu editor, porque seu menu Exportar não oferece DBML. Verificamos se conseguíamos importar o DBML no drawDB, renomear uma coluna, exportar o DBML e reabri-lo nos dois editores sem perder nada mais da estrutura do banco de dados. Em um design, uma chave feita de três colunas voltou do drawDB escrita em cada coluna em vez de em uma linha. O dbdiagram.io ainda mostrava as mesmas três colunas de chave. Na edição do drawDB que o Get instala, 5 designs não abriram, 2 cópias não reabriram, 12 perderam um valor padrão de texto vazio e 1 voltou completa. Relatamos a contagem sem uma letra porque esses arquivos vieram do nosso script.\n\nComeçamos com 24 designs publicados, 19 em SQL e 5 em DBML. Pegamos o DBML dos 16 designs que o dbdiagram.io abriu e o testamos no drawDB. Para os 6 que abriram, renomeamos uma coluna, exportamos o DBML e tentamos reabrir cada exportação nos dois editores. Apenas 2 de 16 voltaram completos. Apenas os designs publicados contam para a nota. Antes de carregar o dbdiagram.io, bloqueamos Sentry, Crisp e community.dbdiagram.io. Desses três, a página tentou contatar apenas o Sentry.\n\nRecursos disponíveis apenas em um plano pago ganham meio ponto cada para drawDB e dbdiagram.io.\n\nPara a nota do ChartDB, verificamos se todas as tabelas apareciam ao abrirmos 10 arquivos DBML publicados no Linux. O ChartDB abriu 4 com todas as tabelas, descartou uma tabela de outro design e rejeitou 5 arquivos. No mesmo teste de abertura, o drawDB abriu 7 com todas as tabelas. Apenas o ciclo completo de 16 designs conta para o drawDB.\n\nLemos o código, a documentação, a lista de issues e a página de preços do ChartDB em 24 de dezembro de 2026. Para as imagens, executamos sua versão de código aberto 1.21.0, abrimos um banco de dados de companhia aérea inventado e o exportamos como SQL. Também executamos nossa própria cópia dessa versão para o teste de arquivos. Colamos o texto DBML dos 20 designs de banco de dados dos nossos próprios apps, renomeamos uma coluna, recarregamos a página e copiamos o DBML de volta. Comparamos com o original e o abrimos novamente no ChartDB, mas não no dbdiagram.io. Sete dos 20 designs não abriram. Em dois casos o ChartDB relatou que o texto estava correto, mas o Importar não fez nada. Os 13 que abriram mantiveram suas tabelas, campos, tipos e chaves. Doze perderam uma configuração que inicia alguns campos de texto vazios. Nenhum dos 13 tinha links entre tabelas, então não pudemos verificá-los.\n\nDois arquivos pararam nos blocos “Checks” que o dbdiagram.io escreve, três em “<?”, o sinal que ele usa para alguns links entre tabelas, e dois em um índice que usa uma fórmula. Ainda não testamos seus outros recursos nós mesmos. Seu plano Team hospedado é onde seus criadores listam colaboração, migração, versionamento e seu assistente de IA, então essas linhas são parciais. O plano hospedado gratuito permite um banco de dados com até 10 tabelas. Rodar sua própria cópia com Docker evita esse limite."
     },
     "cmp:dbdiagram-io:row:type-to-draw.note": {
       "h": "27f3bbc17f85",
@@ -529,8 +529,8 @@
       "t": "Um agente pode editar seu arquivo do dbdiagram.io e atualizar o diagrama de graça. A conexão paga do drawDB deixa um agente ler seus diagramas, mas não mudá-los. O ChartDB não tem conexão para agentes de código em seu código de código aberto."
     },
     "cmp:dbdiagram-io:row:self-host.note": {
-      "h": "dd2c3d2fcd69",
-      "t": "Você pode rodar o drawDB no seu próprio servidor com Docker, sem seus recursos pagos. Se o dbdiagram.io oferece hospedagem própria não pôde ser verificado a partir de sua documentação. Você também pode rodar o ChartDB no seu próprio servidor com Docker."
+      "h": "edbef0aef911",
+      "t": "Você pode rodar o drawDB no seu próprio servidor com Docker, sem seus recursos pagos. Não conseguimos confirmar se você pode hospedar o dbdiagram.io você mesmo porque o código público que encontramos cobre apenas as ferramentas DBML. Você também pode rodar o ChartDB no seu próprio servidor com Docker."
     },
     "cmp:dbdiagram-io:row:no-account.note": {
       "h": "141d43d09b0a",

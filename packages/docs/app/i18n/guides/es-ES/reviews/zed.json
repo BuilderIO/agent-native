@@ -843,6 +843,54 @@
     "rev:zed:note:open-source": {
       "h": "384c4e9dd500",
       "t": "Zed es completamente de código abierto. El núcleo de VS Code es de código abierto, pero la app que descargas de Microsoft añade componentes propietarios."
+    },
+    "hl:zed[0].text": {
+      "h": "043c1b6fb147",
+      "t": "Cambié a Zed hace unos tres meses y, sinceramente, me está encantando. Simplemente funciona, no se retrasa y no se come toda mi RAM."
+    },
+    "hl:zed[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[1].text": {
+      "h": "95486f076a09",
+      "t": "Llevo usando Zed a diario desde el lanzamiento en Linux después de años de Neovim - es que es así de bueno."
+    },
+    "hl:zed[1].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
+    },
+    "hl:zed[2].text": {
+      "h": "fb432c0bdf93",
+      "t": "El resultado del multibúfer es muy agradable para la búsqueda y sustitución \"directa\"."
+    },
+    "hl:zed[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[3].text": {
+      "h": "ff433dfc95d3",
+      "t": "Tengo muchas ganas de usar Zed, su enfoque técnico y el diseño del producto parecen geniales. Sin embargo, tuve que dejar de usarlo después de unos meses porque el LSP de Typescript era simplemente insoportablemente lento. Un orden de magnitud más lento que VSCode, a menudo más de 10 segundos para comprobar los tipos de un cambio."
+    },
+    "hl:zed[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[4].text": {
+      "h": "6de714499ab1",
+      "t": "Se rompe con cada actualización, especialmente en remoto."
+    },
+    "hl:zed[4].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
+    },
+    "hl:zed[5].text": {
+      "h": "72440571602f",
+      "t": "Quizá solo necesito acostumbrarme, pero revisar código con la integración de git me resulta simplemente difícil de seguir; un editor gigante con todos los cambios me resulta simplemente más difícil de entender que mostrar cada archivo uno por uno; así que era agotador revisar los grandes cambios producidos por los LLM."
+    },
+    "hl:zed[5].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

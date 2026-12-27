@@ -25,12 +25,12 @@
       "t": "Que vaut LightCraft face à Lightroom ?"
     },
     "rev:lightcraft:body": {
-      "h": "3a1658eb720b",
-      "t": "**Les utilisateurs de Lightroom retrouveront le même ordre pour les réglages de lumière, de couleur, d’effets et de détails.** L’application Mac est encore en version alpha : gardez une deuxième copie de tout ce que vous ne pouvez pas refaire."
+      "h": "38aff45384d6",
+      "t": "Dans les deux applications, **la pellicule se trouve sous la photo et les curseurs à droite**. L’application Mac est toujours en alpha, alors gardez une seconde copie de tout ce que vous ne pouvez pas refaire."
     },
     "rev:lightcraft:result": {
-      "h": "e055f7e011de",
-      "t": "Sur Mac, les notes en étoiles ont été conservées après le redémarrage et figuraient dans le JPEG exporté."
+      "h": "591a5a54cff0",
+      "t": "Sur Mac, nos notes en étoiles ont survécu à un redémarrage et sont restées dans le JPEG exporté."
     },
     "rev:lightcraft:snag": {
       "h": "b69f3987a657",
@@ -93,32 +93,24 @@
       "t": "Une lande brumeuse aux teintes violettes au lever du soleil dans LightCraft pour Mac, avec des miniatures en dessous et des curseurs de lumière et de couleur à droite"
     },
     "rev:lightcraft:slides[0].alt": {
-      "h": "2b9bfa61bf7e",
-      "t": "Une nature morte sombre avec des fruits et du vin dans LightCraft. Un ovale lumineux se déplace du verre et de la pomme coupée vers les raisins, puis revient."
-    },
-    "rev:lightcraft:slides[0].clip.alt": {
-      "h": "2b9bfa61bf7e",
-      "t": "Une nature morte sombre avec des fruits et du vin dans LightCraft. Un ovale lumineux se déplace du verre et de la pomme coupée vers les raisins, puis revient."
+      "h": "413757304d04",
+      "t": "Une lande violette brumeuse au lever du soleil dans LightCraft pour Mac, avec des vignettes en dessous et des curseurs de lumière et de couleur à droite"
     },
     "rev:lightcraft:slides[1].alt": {
-      "h": "74cc23636793",
-      "t": "Deux photos de lande au lever du soleil côte à côte dans LightCraft, avec des étoiles sous chacune"
+      "h": "2b9bfa61bf7e",
+      "t": "Une nature morte sombre de fruits et de vin dans LightCraft. Un ovale lumineux se déplace du verre et de la pomme coupée vers les raisins, puis revient en arrière."
     },
     "rev:lightcraft:slides[2].alt": {
-      "h": "bc8fb765869e",
-      "t": "Un phare blanc, une maison en bois et un arbre battu par le vent au bord de la mer dans LightCraft. Un dégradé descend sur la photo et l’assombrit du ciel jusqu’à la clôture, puis remonte."
-    },
-    "rev:lightcraft:slides[2].clip.alt": {
-      "h": "bc8fb765869e",
-      "t": "Un phare blanc, une maison en bois et un arbre battu par le vent au bord de la mer dans LightCraft. Un dégradé descend sur la photo et l’assombrit du ciel jusqu’à la clôture, puis remonte."
+      "h": "74cc23636793",
+      "t": "Deux photos au lever du soleil d’une lande côte à côte dans LightCraft avec des étoiles sous chacune"
     },
     "rev:lightcraft:slides[3].alt": {
-      "h": "e0cd53414bd6",
-      "t": "LightCraft avec son exemple de paysage LC01347 intégré ouvert. Faire glisser le curseur Exposure de 0.00 à +2.34 éclaircit l’image et déplace l’histogramme vers la droite. Un double-clic sur le curseur réinitialise Exposure à 0.00."
+      "h": "bc8fb765869e",
+      "t": "Un phare blanc, une maison en bois et un arbre balayé par le vent au bord de la mer dans LightCraft. Un dégradé descend sur la photo et l’assombrit du ciel jusqu’à la clôture, puis remonte."
     },
     "rev:lightcraft:slides[3].clip.alt": {
-      "h": "e0cd53414bd6",
-      "t": "LightCraft avec son exemple de paysage LC01347 intégré ouvert. Faire glisser le curseur Exposure de 0.00 à +2.34 éclaircit l’image et déplace l’histogramme vers la droite. Un double-clic sur le curseur réinitialise Exposure à 0.00."
+      "h": "bc8fb765869e",
+      "t": "Un phare blanc, une maison en bois et un arbre balayé par le vent au bord de la mer dans LightCraft. Un dégradé descend sur la photo et l’assombrit du ciel jusqu’à la clôture, puis remonte."
     },
     "rev:lightcraft:clip.alt": {
       "h": "4b54470b166b",
@@ -257,8 +249,8 @@
       "t": "Peut-on retoucher une seule partie d’une photo dans LightCraft ?"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "16a6c6ea181d",
-      "t": "**Un dégradé fonctionne bien pour le ciel.** Le voile rouge indique où l’effet s’estompe avant d’atteindre le sol.\n\n**Vérifiez les masques automatiques avant de les appliquer.** Dans l’application web de LightCraft, la sélection du ciel au-dessus d’un lac incluait une partie des montagnes.\n\nLightroom peut sélectionner les cheveux ou la peau d’une personne. Dans LightCraft, vous devez peindre ces zones à la main, ce qui prend du temps sur toute une séance."
+      "h": "6f40c79f151a",
+      "t": "**Vous pouvez assombrir le ciel sans assombrir le sol.** La superposition rouge montre où le dégradé s’estompe.\n\nVérifiez les masques automatiques avant de les appliquer. L’application web de LightCraft incluait une partie des montagnes quand nous avons sélectionné le ciel au-dessus d’un lac.\n\nLightroom peut sélectionner les cheveux ou la peau d’une personne. Dans LightCraft, il faudrait peindre ces zones à la main, ce qui prend du temps sur toute une séance."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -707,6 +699,30 @@
     "rev:lightcraft:note:edit-on-a-phone": {
       "h": "1d0009be8ba5",
       "t": "Lightroom propose des applications pour iPhone, iPad et Android. LightCraft est conçu pour les ordinateurs."
+    },
+    "rev:lightcraft:slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA et J. Hester (Arizona State University)"
+    },
+    "rev:lightcraft:slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:slides[1].clip.alt": {
+      "h": "2b9bfa61bf7e",
+      "t": "Une nature morte sombre de fruits et de vin dans LightCraft. Un ovale lumineux se déplace du verre et de la pomme coupée vers les raisins, puis revient en arrière."
+    },
+    "rev:lightcraft:slides[4].alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft avec son paysage d’exemple intégré LC01347 ouvert. Faire glisser le curseur Exposure de 0.00 à +2.34 éclaircit l’image et décale l’histogramme vers la droite, puis un double-clic sur le curseur remet Exposure à 0.00."
+    },
+    "rev:lightcraft:slides[4].clip.alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft avec son paysage d’exemple intégré LC01347 ouvert. Faire glisser le curseur Exposure de 0.00 à +2.34 éclaircit l’image et décale l’histogramme vers la droite, puis un double-clic sur le curseur remet Exposure à 0.00."
     }
   }
 }

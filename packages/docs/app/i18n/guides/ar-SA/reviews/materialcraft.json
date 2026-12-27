@@ -431,6 +431,10 @@
     "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
+    },
+    "rev:materialcraft:slides[0].alt": {
+      "h": "748949bf1687",
+      "t": "جدار حجري على أسطوانة وفي معاينة مسطحة بجانب الرسم، مع Stones across معدّة إلى 11، وSurface grain إلى 0.55، وGap width إلى 2.50"
     }
   }
 }

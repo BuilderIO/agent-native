@@ -21,12 +21,12 @@
       "t": "Wie ist MuseScore Studio, wenn Sie Sibelius kennen?"
     },
     "rev:musescore:body": {
-      "h": "82fa1cc4e2fa",
-      "t": "**An die Tastenkürzel müssen Sie sich erst wieder gewöhnen.** Drücken Sie wie in Sibelius die 4 für eine Viertelnote, und MuseScore Studio gibt eine Achtelnote ein.\n\nDie Viertelnote liegt auf der 5. Wenn Sie das wahnsinnig macht, können Sie die Tasten neu belegen."
+      "h": "ee7e0969ff68",
+      "t": "**Die Tastaturkürzel erfordern etwas Umlernen.** Drücken Sie 4 für eine Viertelnote, wie Sie es in Sibelius tun, und MuseScore Studio gibt Ihnen eine Achtelnote. Die Viertelnote liegt auf 5. Sie können die Tasten neu belegen, wenn Sie das wahnsinnig macht."
     },
     "rev:musescore:result": {
-      "h": "09a729d7ce49",
-      "t": "**Für jeden Spieler gibt es einen eigenen Tab mit seiner Stimme**, die mit der Partitur verknüpft ist. Prüfen Sie sie dort, bevor Sie drucken.\n\nEin guter Seitenumbruch in der Partitur sagt wenig über die Umblätterstellen in der Cellostimme aus."
+      "h": "0d0be938f539",
+      "t": "**Jeder Spieler erhält eine eigene Stimme in einem eigenen Tab**, verknüpft mit der vollständigen Partitur. Prüfen Sie dort die Seitenumblätter, bevor Sie drucken, weil ein guter Umbruch in der vollständigen Partitur wenig über die Cello-Stimme aussagt."
     },
     "rev:musescore:snag": {
       "h": "289f3905353f",
@@ -37,8 +37,8 @@
       "t": "Funktionen"
     },
     "rev:musescore:tradeoff": {
-      "h": "1c04b8872e48",
-      "t": "**Sie können für ein ganzes Orchester schreiben und die Stimmen kostenlos exportieren.** Beim kostenlosen Sibelius ist bei acht Notensystemen Schluss.\n\nSibelius Ultimate spielt seine Stärke beim Drucken aus. Es kann Seitenumbrüche bei Pausen setzen.\n\nIn MuseScore Studio zeigt Ihnen der Mod Check page turns, wo Sie nachsehen sollten. Die Umbrüche setzen Sie selbst."
+      "h": "8ec80ec6a91e",
+      "t": "**Sie können für ein volles Orchester schreiben und die Stimmen der Spieler kostenlos exportieren.** Die kostenlose Version von Sibelius stoppt bei acht Notensystemen.\n\nSibelius Ultimate erspart Ihnen Arbeit zur Druckzeit. Es kann Seitenumbrüche an Pausen platzieren, während Sie sie in MuseScore Studio selbst verschieben."
     },
     "rev:musescore:takeaway": {
       "h": "d3c7aa3022ff",
@@ -85,8 +85,8 @@
       "t": "Die erste Seite von Beethovens Großer Fuge für Streichquartett in MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio hält beim Bearbeiten mit Ihnen Schritt.** Eine lange Partitur wurde in etwa einer Sekunde geöffnet, und die Tonart des ganzen Stücks wurde in etwa einem Drittel einer Sekunde geändert.\n\nLilyPond berechnet nach einer Änderung jede Seite neu. Bei derselben Partitur dauerte es mehr als zehn Sekunden, bis die neue Tonart erschien. Rechnen Sie also mit einer Pause, wenn Sie eine Korrektur prüfen möchten.\n\nKürzere Stücke gehen vielleicht schneller, aber wir haben keins gemessen. Sibelius haben wir nicht gemessen."
+      "h": "036e81867409",
+      "t": "**MuseScore Studio hält mit Ihnen Schritt, während Sie bearbeiten.** Es öffnete eine Partitur mit 240 Takten in etwa einer Sekunde und änderte die Tonart des gesamten Stücks in etwa einem Drittel einer Sekunde.\n\nDas Diagramm zeigt es neben LilyPond, einem kostenlosen Programm, bei dem Sie die Musik als Text tippen. LilyPond berechnet jede Seite nach einer Änderung erneut, sodass die neue Tonart mehr als zehn Sekunden brauchte, um zu erscheinen.\n\nKürzere Stücke können schneller sein, aber wir haben keines getimt. Wir haben Sibelius nicht getimt."
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -201,8 +201,8 @@
       "t": "Kann MuseScore Studio parallele Quinten und Oktaven prüfen?"
     },
     "rev:musescore:story:parallel-octaves.body": {
-      "h": "bb4e91b60896",
-      "t": "**Ja, mit dem Mod Find parallels.** Wählen Sie zwei Stimmen aus, die jeweils nur eine Note gleichzeitig spielen.\n\nDer Mod geht passende Intervalle durch und hebt die Noten hervor, ohne die Partitur zu verändern. Hören Sie sich die Stelle an, bevor Sie etwas ändern.\n\nEine Oktavparallele kann beabsichtigt sein."
+      "h": "32e2e2edd552",
+      "t": "**Ja, mit dem Find parallels-Mod.** Wählen Sie zwei Stimmen, die jeweils eine Note zur Zeit spielen.\n\nDer Mod durchläuft übereinstimmende Intervalle und hebt die Noten hervor, ohne die Partitur zu markieren. Hören Sie sich die Passage an, bevor Sie sie ändern, weil eine parallele Oktave eine bewusste Entscheidung sein kann."
     },
     "rev:musescore:story:parallel-octaves.img[0].alt": {
       "h": "6a3b03fe319e",
@@ -431,6 +431,22 @@
     "gr:reviews/musescore:Sibelius:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
+    },
+    "hl:musescore[0].text": {
+      "h": "435b7f99e9d3",
+      "t": "Ich habe es zuerst ausprobiert und dann gesagt, nun ja, ich probiere die kommerziellen Produkte, sie MÜSSEN besser sein, richtig? Aber für das, was ich brauche, mag ich MuseScore tatsächlich lieber und bin dazu zurückgekehrt"
+    },
+    "hl:musescore[0].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "hl:musescore[1].text": {
+      "h": "daa4698185e5",
+      "t": "…MuseScore ist unglaublich stur, um sicherzustellen, dass Sie genau die Anzahl von Noten und Dauern in jedem Takt haben."
+    },
+    "hl:musescore[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
     }
   }
 }

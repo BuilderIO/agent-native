@@ -37,8 +37,8 @@
       "t": "Funktionen"
     },
     "rev:concat:tradeoff": {
-      "h": "1d6f2780f300",
-      "t": "**Eine Beschriftung folgt einer Person nicht von selbst.** CapCut erledigt das automatisch. In Concat müssen Sie die Position selbst mit Keyframes festlegen. Sonst bleibt die Beschriftung stehen, während sich das Motiv entfernt.\n\nDie Einstellung Tracking unter Text ändert nur den Abstand zwischen den Buchstaben."
+      "h": "fd6a2ed9c6cf",
+      "t": "**Eine Beschriftung folgt einer Person nicht von selbst.** CapCut kann das automatisch, aber in Concat setzen Sie die Position selbst per Keyframe, andernfalls bleibt die Beschriftung stehen, während sich das Motiv entfernt. Lassen Sie sich nicht von der Tracking-Einstellung unter Text irreführen, die nur den Abstand zwischen Buchstaben ändert."
     },
     "rev:concat:takeaway": {
       "h": "2394d551d11f",
@@ -353,8 +353,8 @@
       "t": "Können Sie in Concat ein Bild über Ihr Video legen?"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "059be5e541fa",
-      "t": "**Ja, für ein einfaches Bild im Bild.** Mit einer Maske lässt sich ein Foto kreisförmig zuschneiden und über die Aufnahme legen.\n\nNach erneutem Öffnen des Projekts war unsere Maske noch vorhanden. Wir haben sie nicht mit einem zweiten Video ausprobiert, etwa einer Webcam-Aufnahme.\n\n**Verlassen Sie sich nicht darauf, dass Concat einen ungleichmäßigen Hintergrund ersetzt.** Ein Großteil des blauen Himmels wurde entfernt, aber um die Starttürme blieben Streifen zurück.\n\nEinen echten Greenscreen oder die automatische Freistellung von Personen haben wir nicht getestet."
+      "h": "a1f0e1d3d173",
+      "t": "**Ja, für ein einfaches Inset.** Eine Maske kann ein Foto auf einen Kreis zuschneiden und es über die Aufnahme legen. Unseres blieb an Ort und Stelle, nachdem wir das Projekt erneut öffneten. Wir haben es nicht mit einem zweiten Video ausprobiert, etwa einer Webcam-Aufnahme.\n\n**Verlassen Sie sich nicht darauf, dass Concat einen unebenen Hintergrund ersetzt.** Es entfernte den größten Teil eines blauen Himmels, aber Schlieren blieben um die Starttürme. Wir testeten weder eine echte Green Screen noch ihren automatischen Ausschnitt für Personen."
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",
@@ -411,18 +411,6 @@
     "rev:concat:qa[3][2]": {
       "h": "284a6c61cab8",
       "t": "Systemanforderungen für Concat"
-    },
-    "rev:concat:qa[4][0]": {
-      "h": "4c6cdc53bbb9",
-      "t": "Läuft Concat auf meinem Smartphone oder Computer?"
-    },
-    "rev:concat:qa[4][1]": {
-      "h": "370704e9fd24",
-      "t": "**Ja, außer auf einem iPhone.** Concat gibt es für Windows, Mac, Linux und Android, derzeit aber nicht für iPhone."
-    },
-    "rev:concat:qa[4][2]": {
-      "h": "284a6c61cab8",
-      "t": "Concat-Systemanforderungen"
     },
     "rev:concat:rep:fb[0].love": {
       "h": "ba885aa28d7b",
@@ -592,14 +580,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:reviews/concat:CapCut:Performance.s": {
-      "h": "5f0597073f3f",
-      "t": "CapCut hat in unserem CapCut-Vergleich eine Geschwindigkeitsnote. Wir vergleichen die beiden hier nach zwei weiteren Durchläufen mit Concat, da dessen Zeiten in den ersten drei Durchläufen zu stark schwankten."
-    },
-    "gr:reviews/concat:CapCut:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "Nicht verglichen"
-    },
     "gr:reviews/concat:Concat:Compatibility.s": {
       "h": "29e951f6f47c",
       "t": "Wir haben ein Projekt getestet, das wir selbst in CapCut erstellt haben. Für eine Bewertung brauchen wir 10 von anderen veröffentlichte Projekte mit ihrem Originalmaterial."
@@ -609,8 +589,8 @@
       "t": "Nicht bewertet"
     },
     "gr:reviews/concat:Concat:Performance.s": {
-      "h": "01720f4893db",
-      "t": "In unseren ersten drei Durchläufen schwankten die Zeiten von Concat beim Öffnen eines Projekts und Importieren von Clips zu stark. Wir führen zwei weitere Durchläufe durch, bevor wir die Geschwindigkeit bewerten."
+      "h": "50630e63673a",
+      "t": "Wir bewerteten die Geschwindigkeit von Concat in unserem [CapCut-Vergleich](/apps/alternatives/capcut/#performance)."
     },
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",

@@ -173,8 +173,8 @@
       "t": "**보드마다 파일을 저장하세요.** 무료 Excalidraw는 그림 하나를 브라우저에 보관하고, 데이터를 지우면 지워질 수 있습니다. Excalidraw는 Plus 아래에 온라인 폴더를 제공합니다."
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
-      "h": "abc72bf47e67",
-      "t": "**Paste table 모드를 사용하면** 스프레드시트 셀을 Agent-Native에서 편집할 수 있는 표로 바꿀 수 있습니다. Excalidraw 자체의 로드맵에는 아직 표 기능이 있으므로, 모드를 사용하지 않으면 담당자와 마감일을 다른 곳에서 관리해야 합니다."
+      "h": "312da7966dae",
+      "t": "**편집 가능한 표에는 모드가 필요합니다.** Agent-Native에서는 Paste table을 사용해 스프레드시트에서 담당자와 마감일을 가져오세요. Excalidraw는 로드맵에 내장 표를 나열하고 있습니다."
     },
     "alt:miro:app:excalidraw.rev.q[0].text": {
       "h": "f9f1c28a823a",
@@ -361,36 +361,36 @@
       "t": "마이그레이션 도구에 대한 Excalidraw 계획"
     },
     "alt:miro:compat.table.takeaway": {
-      "h": "e48288c3baa0",
-      "t": "옮길 것이 남아 있는 동안 원본은 Miro에 두고, 실시간 보드는 다시 그릴 계획으로 세우세요."
+      "h": "5c1f59f0a80a",
+      "t": "팀이 아직 편집하는 동안에는 원본을 Miro에 보관하세요. 어느 대안도 Miro 보드 전체를 가져오는 방법을 나열하지 않습니다."
     },
     "alt:miro:compat.table.caption": {
-      "h": "952bad1e0ae2",
-      "t": "열기만 테스트했습니다. Miro에서 Mermaid 다이어그램용으로 내보내는 형식인 게시된 .mmd 순서도를 두 앱에서 확인했습니다. Miro 자체에서 보드를 내보내지는 않았고, 다시 가져오는 과정도 확인하지 않았습니다. 일반 Miro 보드를 옮기는 도구는 여전히 없습니다."
+      "h": "e180eaf4bf65",
+      "t": "두 등급 모두 Miro가 Mermaid 다이어그램용으로 내보내는 .mmd 형식의 같은 공개 흐름도 10개를 여는 것을 다룹니다. Miro에서 내보내거나 돌아오는 여정은 테스트하지 않았습니다."
     },
     "alt:miro:compat.table.col[0]": {
-      "h": "edbcf263ca62",
-      "t": "Miro 보드"
+      "h": "f1a1dbe53946",
+      "t": "Mermaid 흐름도"
     },
     "alt:miro:compat.table.col[1]": {
       "h": "7ef84dcd839c",
       "t": "기대할 수 있는 것"
     },
     "alt:miro:compat.table.row[0].c[0]": {
-      "h": "421cf21e99da",
-      "t": "Miro .mmd 순서도 열기"
+      "h": "a9608e1a7e4c",
+      "t": "10개 중 10개를 편집 가능"
     },
     "alt:miro:compat.table.row[0].c[1]": {
-      "h": "b1ab20914682",
-      "t": "Miro에서는 Mermaid 다이어그램을 .mmd 파일로 내보냅니다. 텍스트를 Excalidraw의 Mermaid 도구에 붙여넣고 Insert를 선택하면 편집할 수 있는 상자와 화살표가 만들어집니다. 테스트한 게시된 .mmd 순서도 10개가 모두 이런 방식으로 열렸습니다."
+      "h": "57dcaa19628a",
+      "t": ".mmd 파일의 텍스트를 Excalidraw의 Mermaid 도구에 붙여넣으면 편집 가능한 상자와 화살표를 얻을 수 있습니다."
     },
     "alt:miro:compat.table.row[1].c[0]": {
-      "h": "9ba6793284e7",
-      "t": ".mmd 파일 열기"
+      "h": "55c3b16c903d",
+      "t": "10개 중 10개가 표시됨"
     },
     "alt:miro:compat.table.row[1].c[1]": {
-      "h": "32691f8566e4",
-      "t": "Miro에서 내보낸 .mmd 파일을 Open MMD file로 열면 다이어그램이 표시되고 텍스트로 편집할 수 있습니다. 테스트한 공개 .mmd 순서도 10개가 모두 이렇게 열렸습니다. 링크로 공유하면 각자 **혼자 수정할 별도의 사본을 받습니다**."
+      "h": "ff18ed59c883",
+      "t": ".mmd 파일을 열고 텍스트를 편집해 다이어그램을 바꾸세요. 공유 링크는 각 사람에게 **별도 사본**을 제공합니다."
     },
     "orig:miro:plans": {
       "h": "c16180f45e9a",
@@ -417,8 +417,8 @@
       "t": "**Miro에는 가장 다양한 워크숍 도구가 있습니다.** Excalidraw는 함께 스케치하기 좋고, Mermaid에서는 다이어그램을 텍스트로 편집할 수 있습니다."
     },
     "cmp:miro:takeaway": {
-      "h": "71494d9b8f5b",
-      "t": "주로 소규모 그룹에서 스케치하고 설명하고 아이디어를 나눈다면 Excalidraw로 전환하세요. 게스트와 무료로 함께 스케치할 수 있습니다.\n\n다이어그램을 코드나 문서 옆에 두고 자주 수정한다면 Mermaid Live Editor로 전환하세요.\n\n먼저 생각을 자유롭게 나눈 뒤 나중에 기록한다면 두 도구를 모두 사용하세요. Excalidraw에서 Mermaid 텍스트를 열 수 있습니다.\n\n워크숍을 진행하거나 **많은 게스트를 초대하거나**, 팀 전체가 의지하는 보드를 오래 유지한다면 Miro를 계속 사용하세요. Starter 이상 플랜에는 타이머와 투표 기능이 포함됩니다.\n\n여기 소개한 무료 대안은 워크숍 도구, 템플릿, 다른 앱과의 연결 기능을 함께 제공하는 Miro의 조합을 따라가지 못합니다."
+      "h": "914570298978",
+      "t": "주로 작은 그룹에서 스케치하고 설명하고 브레인스토밍한다면 Excalidraw로 전환하세요. 게스트도 무료로 함께 스케치할 수 있습니다.\n\n다이어그램이 코드나 문서 옆에 있어야 하고 자주 바뀐다면 Mermaid Live Editor로 전환하세요.\n\n이미 Mermaid 흐름도가 있다면 그룹이 상자를 함께 재배열할 수 있도록 그 텍스트를 Excalidraw에 붙여넣으세요. 다이어그램을 바꿔도 원본 텍스트는 업데이트되지 않으므로 원본 텍스트를 보관하세요.\n\n**워크숍을 운영한다면**, 게스트를 많이 초대한다면, 또는 전체 팀이 의지하는 오래가는 보드를 유지한다면 Miro에 머무르세요. Starter 이상 요금제에는 타이머와 투표가 포함됩니다.\n\n여기의 무료 대안들은 워크숍 도구, 템플릿, 다른 앱과의 연결이라는 Miro의 조합에 맞지 않습니다."
     },
     "cmp:miro:method": {
       "h": "4b9827e0baf2",
@@ -664,21 +664,13 @@
       "h": "6731602c2a75",
       "t": "Miro 요금제의 모든 것"
     },
-    "gr:alternatives/miro:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "찾은 날짜 있는 출시들은 Excalidraw 그리기 라이브러리와 유료 서비스를 다루고 있어 무료 웹 앱에 대한 날짜 기록은 없습니다."
-    },
-    "gr:alternatives/miro:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "날짜 있는 출시 없음"
-    },
     "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "사용하는 다이어그램 언어와 별도로 Mermaid Live Editor 자체의 날짜 있는 출시는 찾지 못했습니다."
+      "h": "4fd1573def43",
+      "t": "7개 달 동안 Mermaid Live Editor의 변경을 확인했습니다. 나머지 다섯 달 동안 편집기 자체의 업데이트는 확인할 수 없었습니다."
     },
     "gr:alternatives/miro:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "날짜 있는 출시 없음"
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
       "h": "d40c2b15478e",

@@ -431,6 +431,10 @@
     "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트 안 함"
+    },
+    "rev:materialcraft:slides[0].alt": {
+      "h": "748949bf1687",
+      "t": "원통 위의 돌벽과 그래프 옆 평면 미리보기로, Stones across는 11, Surface grain은 0.55, Gap width는 2.50으로 설정되어 있습니다"
     }
   }
 }

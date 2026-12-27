@@ -580,14 +580,6 @@
       "h": "94fe81705a67",
       "t": "مقارنة Vikunja مع Todoist"
     },
-    "gr:alternatives/todoist:Super Productivity:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "مع وجود 300 مهمة في القائمة، أنجزت التطبيقات الثلاثة عادةً كل مهمة في أقل من ثانية. هذه مدة قصيرة جدًا لتمكين اختبارنا من المقارنة العادلة، لذا لا توجد درجة للسرعة."
-    },
-    "gr:alternatives/todoist:Super Productivity:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "لم يُقيّم"
-    },
     "gr:alternatives/todoist:Todoist:Compatibility.s": {
       "h": "206d362d470f",
       "t": "لم نقيم هذا. لم نختبر حفظ الملفات في Todoist وإعادة فتحها."
@@ -611,14 +603,6 @@
     "gr:alternatives/todoist:Vikunja:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "لم يتم اختباره بعد"
-    },
-    "gr:alternatives/todoist:Vikunja:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "مع وجود 300 مهمة في القائمة، أنجزت التطبيقات الثلاثة عادةً كل مهمة في أقل من ثانية. هذه مدة قصيرة جدًا لتمكين اختبارنا من المقارنة العادلة، لذا لا توجد درجة للسرعة."
-    },
-    "gr:alternatives/todoist:Vikunja:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "لم يُقيّم"
     },
     "cmp:todoist:gridIntro": {
       "h": "abbb697e5b60",

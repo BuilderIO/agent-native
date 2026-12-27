@@ -88,10 +88,6 @@
       "h": "e4c5037343b6",
       "t": "在 Kdenlive 中開啟的旅遊影片，左上方為素材片段，預覽畫面為雪白峽灣，時間軸上則有標題、影片與音樂"
     },
-    "rev:kdenlive:slides[0].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "Kdenlive 時間軸，虛構渡輪片段搭配定時字幕。"
-    },
     "rev:kdenlive:slides[1].alt": {
       "h": "f0029c11d44a",
       "t": "Kdenlive 時間軸，在自製的渡輪片段上帶有定時字幕。"
@@ -104,29 +100,9 @@
       "h": "ec97d2b47e80",
       "t": "Mac 上的 Kdenlive，兩個視訊軌上分別放有日落片段與燈塔片段。播放頭沿著時間軸移動時，預覽畫面中的燈塔光束隨之轉動、停止，然後回到起點。"
     },
-    "rev:kdenlive:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:kdenlive:slides[3].alt": {
       "h": "b1a9adefe3ee",
       "t": "開啟混音器的 Kdenlive 畫面"
-    },
-    "rev:kdenlive:slides[3].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
-    },
-    "rev:kdenlive:slides[4].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "Kdenlive 開啟音訊混音器"
-    },
-    "rev:kdenlive:slides[4].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[4].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     },
     "rev:kdenlive:method[0][0]": {
       "h": "f362275f2191",
@@ -344,14 +320,6 @@
       "h": "f7bcead39194",
       "t": "**不要只依賴自動存檔。**我們尚未測試當機復原功能。請時常存檔，並在每天結束工作時將專案複製到另一顆硬碟。"
     },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[3].t[0]": {
-      "h": "14d1b67bee89",
-      "t": "**別只依賴自動儲存。** 我們沒有測試當機後的復原功能。"
-    },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[4].t[0]": {
-      "h": "d8f6e9b83a6f",
-      "t": "請經常儲存，並在當天停止工作時將專案複製到另一個磁碟機。"
-    },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
       "h": "20cfaaf45ce3",
       "t": "Kdenlive 能做專業的調色嗎？"
@@ -431,10 +399,6 @@
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
       "t": "Premiere Pro 可以在單一影格上框出人物輪廓，但我們尚未測試在整個鏡頭中追蹤人物。"
-    },
-    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[4].t[0]": {
-      "h": "db464b947f86",
-      "t": "Premiere Pro 能在單一畫格勾勒出人物輪廓，但我們沒有測試它能否在整個鏡頭中追蹤人物。"
     },
     "rev:kdenlive:qa[0][0]": {
       "h": "9b2f3f1b238b",
@@ -621,8 +585,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobe 公開的開發者說明列出了新版 Premiere，但沒有發布日期，因此我們無法計算它每月更新的次數。"
+      "h": "dc3402f52085",
+      "t": "我們確認 Premiere Pro 在五個月有更新：2026 年 1 月、4 月、6 月、9 月和 11 月。其他七個月的發布日期我們找不到。"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

@@ -265,12 +265,12 @@
       "t": "OpenPencil mit drei nebeneinander auf der Arbeitsfläche angeordneten Designs: einem Ausstellungsprogramm, einem Poster und einer Eintrittskarte, alle mit Hokusais Druck des Fuji. Das optionale Mod Export sets fügt rechts die Schaltflächen PNG 1×, 2×, 3× und SVG hinzu."
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "1618cde744e9",
-      "t": "Eine erfundene Weekend-Ferry-Karte in OpenPencil. Das orange Boarding-Abzeichen wird blau und geht per Rückgängig zurück zu Orange, dann werden Abzeichen und seine Beschriftung nach rechts und zurück gezogen."
+      "h": "621c5cce1b39",
+      "t": "Eine erfundene Wochenend-Fährkarte in OpenPencil. Das orange „Boarding“-Abzeichen und seine Beschriftung werden nach rechts an der Schaltfläche „Plätze buchen“ vorbeigezogen, dann zurück an ihren Ausgangsort."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "1618cde744e9",
-      "t": "Eine erfundene Weekend-Ferry-Karte in OpenPencil. Das orange Boarding-Abzeichen wird blau und geht per Rückgängig zurück zu Orange, dann werden Abzeichen und seine Beschriftung nach rechts und zurück gezogen."
+      "h": "621c5cce1b39",
+      "t": "Eine erfundene Wochenend-Fährkarte in OpenPencil. Das orange „Boarding“-Abzeichen und seine Beschriftung werden nach rechts an der Schaltfläche „Plätze buchen“ vorbeigezogen, dann zurück an ihren Ausgangsort."
     },
     "alt:figma:app:openpencil.slides[2].alt": {
       "h": "0bf34024dfb1",
@@ -811,14 +811,6 @@
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "Wir haben weniger als 10 Erfahrungsberichte über den OpenPencil-Desigeditor verifiziert und deshalb das Nutzer-Feedback nicht bewertet."
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Berichte"
     }
   }
 }

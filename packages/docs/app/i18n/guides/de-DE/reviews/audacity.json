@@ -37,12 +37,12 @@
       "t": "Funktionen"
     },
     "rev:audacity:tradeoff": {
-      "h": "5722535e67d2",
-      "t": "**Audacity bietet die nötigen Funktionen zum Bereinigen und Schneiden der meisten Sprachaufnahmen.**\n\n**Für große Stapel oder komplizierte Mischungen ist Audition weiterhin die bessere Wahl.** Es kann dieselbe Effektfolge auf einen Ordner mit Dateien anwenden. Audacity 4 hat noch keine Makros.\n\nAußerdem gibt es kein Mischpultfenster. Sie passen die Spuren daher einzeln neben der Zeitleiste an."
+      "h": "5c1cbc4aa77f",
+      "t": "**Audacity deckt die Bereinigung und das Schneiden ab, die die meiste Spracharbeit braucht.** Audition ist immer noch der bessere Ort für einen großen Stapel oder einen komplizierten Mix. Es kann dieselbe Reihe von Effekten über einen Ordner von Dateien laufen lassen, und Audacity 4 hat noch keine Makros."
     },
     "rev:audacity:takeaway": {
-      "h": "e63e6449e77a",
-      "t": "**Wählen Sie Audacity, wenn Sie Gespräche aufnehmen und nicht mehr für Audition bezahlen möchten.** Bereinigen und schneiden Sie darin zuerst eine echte Folge, bevor Sie kündigen.\n\n**Bleiben Sie bei Audition, wenn Sie Dateien ordnerweise bearbeiten**, lange Sendungen aus vielen Spuren in einem vollwertigen Mixer zusammenstellen oder Sessions mit anderen austauschen, die Audition nutzen. Sind Sie mit Audacity 3 bereits zufrieden?\n\nSie müssen sich nicht beeilen. Version 4.1 steht bevor und bringt Makros zurück. Ihre eigenen Makros müssen Sie allerdings neu erstellen."
+      "h": "b353ab98aaf4",
+      "t": "**Wählen Sie Audacity, wenn Sie Menschen beim Sprechen aufnehmen und nicht mehr für Audition zahlen möchten.** Bereinigen und schneiden Sie eine echte Episode darin, bevor Sie kündigen.\n\n**Bleiben Sie bei Audition, wenn Sie Dateien ordnerweise verarbeiten**, lange Shows aus vielen Spuren in einem vollständigen Mixer aufbauen oder Sitzungen mit anderen austauschen, die es verwenden.\n\n**Schon glücklich in Audacity 3? Es hat keine Eile.** Version 4.1 ist unterwegs und bringt Makros zurück, auch wenn Sie Ihre eigenen neu aufbauen müssen."
     },
     "rev:audacity:desc": {
       "h": "b4d2ab3e24c3",
@@ -81,20 +81,8 @@
       "t": "Eine gesprochene Folge in Audacity 4, mit je einer farbigen Spur für die erzählende Stimme, das Titelthema, die Hintergrundmusik und die Abschlussmusik"
     },
     "rev:audacity:slides[0].alt": {
-      "h": "a83f4a770119",
-      "t": "Rauschreduzierung in Audacity 4.0.2 mit einer Auswahl nur des Rauschprofils bei synthetischem Test-Audio."
-    },
-    "rev:audacity:slides[0].caption": {
-      "h": "85bbe9e64092",
-      "t": "Synthetisches Test-Audio. Pausen gekürzt; läuft schneller als in Echtzeit."
-    },
-    "rev:audacity:slides[0].clip.alt": {
-      "h": "a83f4a770119",
-      "t": "Rauschreduzierung in Audacity 4.0.2 mit einer Auswahl nur des Rauschprofils bei synthetischem Test-Audio."
-    },
-    "rev:audacity:slides[0].clip.caption": {
-      "h": "85bbe9e64092",
-      "t": "Synthetisches Test-Audio. Pausen gekürzt; läuft schneller als in Echtzeit."
+      "h": "8b090cb3aba5",
+      "t": "Eine vertonte Episode in Audacity 4, mit einer farbigen Spur jeweils für Erzähler, Titelmusik, Hintergrundmusik und Schlussmusik"
     },
     "rev:audacity:perf": {
       "h": "66a9a48f2774",
@@ -121,8 +109,8 @@
       "t": "KI-Modelle bewerteten Bilder der Wellenformen, nicht den Ton, und niemand hörte sich die Dateien an. Eine Datei bestand mit zwei von drei Stimmen. Das leise Rauschen, das Audacity hinzufügte, trat bei Kopien, die auf dieselbe Weise in SoundCraft bearbeitet wurden, nicht auf."
     },
     "rev:audacity:method[5][0]": {
-      "h": "73a7fab832d6",
-      "t": "Die Abbildungen zur Rauschreduzierung und zum Signalton zeigen Audacity 4.0.2 für Mac."
+      "h": "2bd18b8e6589",
+      "t": "Die Bilder zu Rauschunterdrückung, Piep und Signalton zeigen Audacity 4.0.2 für Mac. Der Satz, den wir piepten, wurde von einer Computerstimme gelesen."
     },
     "rev:audacity:cred[0].text": {
       "h": "cba01306d651",
@@ -225,20 +213,16 @@
       "t": "Kann ich in Audacity eine Stimme mit Musik mischen?"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "15c3688e3036",
-      "t": "**Ja, mit einer Spur für die Stimme und je einer für jedes Musikstück.** In der Folge, die oben auf dieser Seite abgebildet ist, haben Erzählerstimme, Titelmusik, Hintergrundmusik und Schlussmusik jeweils eine eigene Farbe."
+      "h": "fcea55285095",
+      "t": "**Ja, mit einer Spur für die Stimme und einer für jedes Musikstück.** In der Episode im Bild unter „How does Audacity feel next to Adobe Audition?“ haben Erzähler, Titelmusik, Hintergrund und Schlussmusik jeweils eine Farbe."
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
       "h": "0cd1f8e9545e",
       "t": "**Sie können die Musik direkt im Clip unter der Stimme leiser stellen** und wieder lauter machen, wenn nicht gesprochen wird."
     },
     "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "9de35ab54b76",
-      "t": "**Es gibt kein Mischpultfenster**, daher stellen Sie Lautstärke und Effekte Spur für Spur ein. Für ein Interview reicht das aus."
-    },
-    "rev:audacity:story:voice-and-music.b[3].t[0]": {
-      "h": "1454dac2b045",
-      "t": "Bei einer Sendung mit zwanzig Spuren ist Audition einfacher zu verwalten."
+      "h": "c28cbebe6481",
+      "t": "**Es gibt kein Mixer-Fenster**, sodass Sie Lautstärke und Effekte Spur für Spur einstellen. Das ist für ein Interview in Ordnung. Für eine Show mit zwanzig Spuren lässt sich Audition leichter verwalten."
     },
     "rev:audacity:story:beep.heading": {
       "h": "a9b88a627273",
@@ -261,12 +245,8 @@
       "t": "Spectral Delete tool"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "91eade7e5311",
-      "t": " entfernt den Klang. Diesen Schritt haben wir nicht ausprobiert."
-    },
-    "rev:audacity:story:beep.b[3].t[0]": {
-      "h": "45c688c702ed",
-      "t": "Wenn ein Signalton einen Teil eines Wortes auf derselben Tonhöhe überdeckt, verlieren Sie möglicherweise auch einen Teil des Wortes."
+      "h": "d73e29d3f32e",
+      "t": " nimmt den Ton heraus. Wir haben diesen Schritt nicht ausprobiert. Wenn ein Signalton einen Teil eines Wortes bei gleicher Tonhöhe abdeckt, kann ein Teil des Wortes ebenfalls verloren gehen."
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -483,6 +463,70 @@
     "rev:audacity:note:loudness": {
       "h": "4ead3e5f8da2",
       "t": "Audition gleicht die Lautstärke mehrerer Clips gleichzeitig an. Audacity setzt das ausgewählte Audio auf einen Lautstärkezielwert. Sie müssen die Clips also einzeln anpassen."
+    },
+    "rev:audacity:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:audacity:slides[1].alt": {
+      "h": "a83f4a770119",
+      "t": "Noise Reduction läuft in Audacity 4.0.2 auf synthetischem Bench-Audio mit einer reinen Rauschprofil-Auswahl."
+    },
+    "rev:audacity:slides[1].caption": {
+      "h": "85bbe9e64092",
+      "t": "Synthetisches Bench-Audio. Pausen gekürzt; spielt schneller als Echtzeit ab."
+    },
+    "rev:audacity:slides[1].clip.alt": {
+      "h": "a83f4a770119",
+      "t": "Noise Reduction läuft in Audacity 4.0.2 auf synthetischem Bench-Audio mit einer reinen Rauschprofil-Auswahl."
+    },
+    "rev:audacity:slides[1].clip.caption": {
+      "h": "85bbe9e64092",
+      "t": "Synthetisches Bench-Audio. Pausen gekürzt; spielt schneller als Echtzeit ab."
+    },
+    "rev:audacity:story:bleep-word.heading": {
+      "h": "1bbc2b968903",
+      "t": "Kann man in Audacity ein Wort auspiepsen?"
+    },
+    "rev:audacity:story:bleep-word.b[0].t[0]": {
+      "h": "868e38403740",
+      "t": "**Ja. Wählen Sie das Wort aus und wählen Sie dann Generate > Tone.** Der Ton füllt genau den von Ihnen ausgewählten Teil, sodass der Rest des Satzes dort bleibt, wo er war."
+    },
+    "rev:audacity:story:bleep-word.b[1].img[0].alt": {
+      "h": "c85c0c86a36e",
+      "t": "Die Wellenform eines gesprochenen Satzes in Audacity 4, mit dem ausgewählten Wort Tuesday"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[0].detail": {
+      "h": "cf21dbcf13fc",
+      "t": "Audacity"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[1].alt": {
+      "h": "0de747a306ca",
+      "t": "Derselbe Satz mit einem durchgehenden Tonblock dort, wo das Wort war, und der Sprache auf beiden Seiten unverändert"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[1].detail": {
+      "h": "cf21dbcf13fc",
+      "t": "Audacity"
+    },
+    "rev:audacity:story:bleep-word.b[2].t[0]": {
+      "h": "db54e7cf0ff2",
+      "t": "Bei der von uns verwendeten Lautstärke (0.8) war der Ton höher als die Sprache um ihn herum, **wählen Sie also eine niedrigere Amplitude und hören Sie zurück**, bevor Sie veröffentlichen. Rückgängig bringt das Wort zurück."
+    },
+    "hl:audacity[0].text": {
+      "h": "fabc83c8c527",
+      "t": "Ich nutze REAPER für die meisten Dinge, aber Audacity hat eine nette kleine Nische gefunden, wenn es um das Aufnehmen von Sprachclips geht, weil es das einfach mit weniger Aufwand tut."
+    },
+    "hl:audacity[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:audacity[1].text": {
+      "h": "8dd1f6ff3722",
+      "t": "Ich bin von Audacity 4.0 extrem enttäuscht und habe beschlossen, diese Version nicht mehr zu nutzen, weil ihre zahlreichen Probleme selbst grundlegendes Audio-Editing unnötig schwierig machen."
+    },
+    "hl:audacity[1].source": {
+      "h": "0a1dccdc95a6",
+      "t": "Audacity Forum, 2026"
     }
   }
 }

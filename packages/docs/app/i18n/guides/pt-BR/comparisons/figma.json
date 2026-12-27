@@ -265,12 +265,12 @@
       "t": "OpenPencil com três designs lado a lado na tela: um programa de exposição, um pôster e um ingresso, todos exibindo a gravura de Hokusai do Monte Fuji. O mod opcional Export sets adiciona à direita o botão PNG 1×, 2×, 3× e SVG."
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "1618cde744e9",
-      "t": "Um cartão Weekend ferry inventado no OpenPencil. O distintivo laranja Boarding fica azul e desfaz de volta para laranja, depois o distintivo e seu rótulo são arrastados para a direita e de volta."
+      "h": "621c5cce1b39",
+      "t": "Um cartão Weekend ferry inventado no OpenPencil. O selo laranja Boarding e seu rótulo são arrastados para a direita, passando pelo botão Book seats, e de volta ao seu lugar inicial."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "1618cde744e9",
-      "t": "Um cartão Weekend ferry inventado no OpenPencil. O distintivo laranja Boarding fica azul e desfaz de volta para laranja, depois o distintivo e seu rótulo são arrastados para a direita e de volta."
+      "h": "621c5cce1b39",
+      "t": "Um cartão Weekend ferry inventado no OpenPencil. O selo laranja Boarding e seu rótulo são arrastados para a direita, passando pelo botão Book seats, e de volta ao seu lugar inicial."
     },
     "alt:figma:app:openpencil.slides[2].alt": {
       "h": "0bf34024dfb1",
@@ -811,14 +811,6 @@
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "Verificamos menos de 10 opiniões em primeira mão sobre o editor de design OpenPencil, então não atribuímos nota ao feedback dos usuários."
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Relatos insuficientes"
     }
   }
 }

@@ -843,6 +843,54 @@
     "rev:zed:note:open-source": {
       "h": "384c4e9dd500",
       "t": "Zed 完全開源。VS Code 的核心是開源的，但從 Microsoft 下載的應用程式還加入了專有部分。"
+    },
+    "hl:zed[0].text": {
+      "h": "043c1b6fb147",
+      "t": "我大約三個月前轉用 Zed，老實說，我愛上了。它就是能用，不會卡，也不吃光我的 RAM。"
+    },
+    "hl:zed[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[1].text": {
+      "h": "95486f076a09",
+      "t": "用了多年 Neovim 之後，自從 Linux 版發布以來我一直把 Zed 當日常使用 - 它就是這麼好。"
+    },
+    "hl:zed[1].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
+    },
+    "hl:zed[2].text": {
+      "h": "fb432c0bdf93",
+      "t": "多重緩衝區的結果對於「動手」搜尋與取代來說太好用了。"
+    },
+    "hl:zed[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[3].text": {
+      "h": "ff433dfc95d3",
+      "t": "我真的很想用 Zed，它們的技術方法和產品設計看起來都很棒。但是幾個月後我不得不停用，因為 Typescript LSP 慢到無法忍受。比 VSCode 慢一個數量級，常常變更一次就要超過 10 秒才能完成型別檢查。"
+    },
+    "hl:zed[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[4].text": {
+      "h": "6de714499ab1",
+      "t": "每次更新都會壞掉，遠端尤其如此。"
+    },
+    "hl:zed[4].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
+    },
+    "hl:zed[5].text": {
+      "h": "72440571602f",
+      "t": "也許我只是需要習慣，但用 git 整合審查程式碼對我來說很難跟上；一個塞滿所有變更的巨大編輯器，比逐一顯示每個檔案更難讓我理解；所以審查 LLM 產生的大型變更令人疲憊。"
+    },
+    "hl:zed[5].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

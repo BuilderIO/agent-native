@@ -525,12 +525,12 @@
       "t": "Wir haben nur AppFlowy und AFFiNE gemessen. Notion war bei diesem Test nicht dabei und hat deshalb keine Geschwindigkeitsbewertung."
     },
     "cmp:notion:trial.gn[AppFlowy]": {
-      "h": "f6d272bcfc78",
-      "t": "Diese Bewertung vergleicht nur AppFlowy mit AFFiNE anhand von Seiten mit etwa 90.000 Wörtern. Notion war bei diesem Test nicht dabei."
+      "h": "9d895e7d6762",
+      "t": "Diese Note vergleicht nur AppFlowy und AFFiNE, auf Seiten von etwa 90,000 Wörtern. Kurze Seiten können sich viel näher anfühlen. Notion war in diesem Test nicht enthalten."
     },
     "cmp:notion:trial.gn[AFFiNE]": {
-      "h": "28440454f972",
-      "t": "Diese Bewertung vergleicht nur AFFiNE mit AppFlowy anhand von Seiten mit etwa 90.000 Wörtern. Kurze Seiten können sich deutlich ähnlicher anfühlen. Notion war bei diesem Test nicht dabei."
+      "h": "9d895e7d6762",
+      "t": "Diese Note vergleicht nur AppFlowy und AFFiNE, auf Seiten von etwa 90,000 Wörtern. Kurze Seiten können sich viel näher anfühlen. Notion war in diesem Test nicht enthalten."
     },
     "cmp:notion:qa[0][0]": {
       "h": "210a60751104",

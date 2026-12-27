@@ -21,12 +21,12 @@
       "t": "Les utilisateurs de PowerPoint s’y sentiront-ils chez eux ?"
     },
     "rev:deckcraft:body": {
-      "h": "01a420b4ac25",
-      "t": "**Le trieur de diapositives et le volet des notes fonctionnent comme dans PowerPoint.** Faites glisser une diapositive à l’endroit voulu, puis cliquez sur son titre pour le modifier."
+      "h": "b24e021fb6d8",
+      "t": "**Le trieur de diapositives fonctionne presque comme celui de PowerPoint.** Faites glisser les diapositives dans l’ordre, puis ouvrez une diapositive pour modifier son titre ou ajouter des notes du présentateur en dessous."
     },
     "rev:deckcraft:result": {
-      "h": "4de137bf3d89",
-      "t": "Pour raccourcir une présentation, vous pouvez masquer une diapositive sans la supprimer. Conservez l’explication plus longue dans les notes sous la diapositive."
+      "h": "d5d76af82f34",
+      "t": "Si vous avez dix minutes au lieu de vingt, masquez les diapositives que vous pouvez sauter. Elles resteront dans le deck pour l’exposé plus long."
     },
     "rev:deckcraft:snag": {
       "h": "994278ce693d",
@@ -41,8 +41,8 @@
       "t": "**Répétez les diapositives qui se construisent étape par étape.** DeckCraft ne prend en charge que certaines animations PowerPoint.\n\nDeckCraft propose un serveur MCP qui permet à un agent de programmation de modifier des diapositives. Pour les macros PowerPoint, vous aurez toujours besoin de PowerPoint, car DeckCraft ne peut pas ouvrir les fichiers .pptm."
     },
     "rev:deckcraft:takeaway": {
-      "h": "485ef25e7b56",
-      "t": "**Choisissez DeckCraft pour les présentations que vous créez vous-même** si vous pouvez répéter sur l’ordinateur utilisé pour la présentation. Pour utiliser une police d’entreprise, servez-vous de l’application Mac avec la police installée.\n\n**Gardez PowerPoint pour les vidéos, les animations complexes ou les graphiques qu’un collègue doit pouvoir modifier.** Une répétition vous dira si une vidéo se lance, mais pas si les données d’un graphique sont toujours disponibles."
+      "h": "36beaf61a365",
+      "t": "DeckCraft convient aux exposés que vous écrivez vous-même si vous pouvez répéter sur l’ordinateur de présentation. Pour une police d’entreprise, utilisez l’application Mac avec la police installée.\n\n**Gardez PowerPoint pour la vidéo, les animations complexes ou les graphiques qu’un collègue doit mettre à jour.** Une répétition peut révéler une vidéo cassée, mais un graphique peut sembler correct après avoir perdu ses données."
     },
     "rev:deckcraft:feedback": {
       "h": "615e661943df",
@@ -89,16 +89,12 @@
       "t": "Un diaporama de voyage dans DeckCraft, avec les miniatures des diapositives à gauche et la diapositive de titre ouverte au centre"
     },
     "rev:deckcraft:slides[0].alt": {
-      "h": "c2d15887bf5c",
-      "t": "Le trieur de DeckCraft réorganise des diapositives fictives sur les ferries."
-    },
-    "rev:deckcraft:slides[0].clip.alt": {
-      "h": "c2d15887bf5c",
-      "t": "Le trieur de DeckCraft réorganise des diapositives fictives sur les ferries."
+      "h": "4ffa4094d973",
+      "t": "La diapositive de couverture NASA dans DeckCraft."
     },
     "rev:deckcraft:slides[1].alt": {
-      "h": "4ffa4094d973",
-      "t": "La diapositive de couverture de la NASA dans DeckCraft."
+      "h": "c2d15887bf5c",
+      "t": "Le trieur de DeckCraft réordonne des diapositives de ferry inventées dans un nouvel ordre."
     },
     "rev:deckcraft:method[0][0]": {
       "h": "25590f3466af",
@@ -153,36 +149,36 @@
       "t": "À quoi s’attendre"
     },
     "rev:deckcraft:compat.table.row[0].c[0]": {
-      "h": "c8795a37c27d",
-      "t": "12 fichiers sur 19 avaient un rendu correct"
+      "h": "5481e0f8ba0f",
+      "t": "12 sur 19 semblaient corrects dans les deux applications"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "4085844008bd",
-      "t": "Nous avons vérifié cinq diapositives par présentation. Les 19 présentations ont conservé nos modifications dans PowerPoint et 18 s’y affichaient correctement."
+      "h": "d5fdd31d9c28",
+      "t": "Les 19 ont tous conservé la modification et 18 semblaient corrects au retour dans PowerPoint. La note compte aussi l’apparence des mêmes cinq diapositives par deck dans l’éditeur web de DeckCraft."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
-      "h": "0b44a98dd0f8",
-      "t": "Les propres tests de DeckCraft : des données peuvent être perdues"
+      "h": "c0a3d0212a5c",
+      "t": "Les données du graphique peuvent être perdues"
     },
     "rev:deckcraft:compat.table.row[1].c[1]": {
-      "h": "92b2ec67fec7",
-      "t": "La modification du graphique peut **supprimer le classeur Excel associé**, et les données ne seront alors plus modifiables."
+      "h": "02f330649228",
+      "t": "Dans les propres tests de DeckCraft, modifier un graphique pouvait **supprimer le classeur Excel intégré**, laissant les collègues incapables de changer les chiffres."
     },
     "rev:deckcraft:compat.table.row[2].c[0]": {
       "h": "9c6a87fea701",
       "t": "S’ouvre avec des pertes"
     },
     "rev:deckcraft:compat.table.row[2].c[1]": {
-      "h": "307af0b1dd60",
-      "t": "**Les animations et les liens peuvent être perdus**. Convertissez d’abord les éléments importants dans PowerPoint."
+      "h": "7107d74f860e",
+      "t": "**Les animations et les liens peuvent être perdus.** Convertissez d’abord les fichiers .ppt importants en .pptx dans PowerPoint."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.heading": {
       "h": "6f8886d84190",
       "t": "Puis-je compter sur DeckCraft pour une présentation en direct ?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "ea1975355531",
-      "t": "**Répétez avec l’écran destiné au public connecté.** DeckCraft ouvre vos notes dans une fenêtre séparée, mais un présentateur a vu cette fenêtre apparaître aussi sur l’écran partagé.\n\nDéplacez vos notes sur votre propre écran et vérifiez ce que voit le public. Vous pouvez prévoir des transitions simples comme dans PowerPoint.\n\nDeckCraft répertorie 64 effets d’animation et ne prend pas en charge les vidéos WMV. Des utilisateurs ont signalé un plantage sur un MacBook Pro avec Touch Bar et une vidéo qui ne se lançait pas sous Linux."
+      "h": "1cbb2267113c",
+      "t": "**Répétez les changements de diapositives sur l’ordinateur depuis lequel vous présenterez.** Les deux applications placent les effets entre les diapositives sur l’onglet Transitions, mais certains effets sont différents dans DeckCraft.\n\nDeckCraft ouvre les notes du présentateur dans une fenêtre séparée. Gardez-la sur votre propre écran et vérifiez l’écran du public, car un présentateur a vu les notes là aussi.\n\nDeckCraft liste 64 effets d’animation et ne prend pas en charge la vidéo WMV. Des utilisateurs ont signalé un plantage sur un MacBook Pro avec Touch Bar et une vidéo qui ne démarrait pas sur Linux."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -357,8 +353,8 @@
       "t": "Un utilisateur apprécie le fonctionnement de DeckCraft sur un ordinateur portable peu puissant. Un autre apprécie de pouvoir le scripter."
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "00e89386db36",
-      "t": "La fenêtre des notes d’un présentateur s’est aussi affichée sur l’écran partagé. Ce signalement provient du suivi des problèmes de DeckCraft. Ce signalement GitHub n’est pas inclus dans le décompte ci-dessus."
+      "h": "8080524bff9a",
+      "t": "Un présentateur a signalé que le public pouvait voir ses notes du présentateur. Ce problème GitHub n’est pas inclus dans le décompte ci-dessus."
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -507,6 +503,10 @@
     "rev:deckcraft:note:tables": {
       "h": "20f5fdd98d9f",
       "t": "Les deux permettent d’insérer un tableau et de modifier directement ses cellules sur la diapositive."
+    },
+    "rev:deckcraft:slides[1].clip.alt": {
+      "h": "c2d15887bf5c",
+      "t": "Le trieur de DeckCraft réordonne des diapositives de ferry inventées dans un nouvel ordre."
     }
   }
 }

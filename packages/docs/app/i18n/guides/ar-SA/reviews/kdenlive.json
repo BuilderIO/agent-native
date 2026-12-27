@@ -88,10 +88,6 @@
       "h": "e4c5037343b6",
       "t": "فيلم سفر مفتوح في Kdenlive، مع مقاطعه في أعلى اليسار، ومضيق ثلجي في المعاينة، وعناوين ولقطات وموسيقى على المخطط الزمني"
     },
-    "rev:kdenlive:slides[0].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "الجدول الزمني في Kdenlive مع ترجمات متزامنة على مقطع عبّارة متخيّل."
-    },
     "rev:kdenlive:slides[1].alt": {
       "h": "f0029c11d44a",
       "t": "المخطط الزمني في Kdenlive مع ترجمات موقوتة على مقطع عبارة مختلق."
@@ -104,29 +100,9 @@
       "h": "ec97d2b47e80",
       "t": "Kdenlive على جهاز Mac مع مقطع غروب شمس ومقطع منارة على مساري فيديو. يتحرك مؤشر التشغيل على طول المخطط الزمني بينما يدور شعاع المنارة في المعاينة، ويتوقف، ثم يعود إلى حيث بدأ."
     },
-    "rev:kdenlive:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:kdenlive:slides[3].alt": {
       "h": "b1a9adefe3ee",
       "t": "Kdenlive مع فتح مازج الصوت الخاص به"
-    },
-    "rev:kdenlive:slides[3].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
-    },
-    "rev:kdenlive:slides[4].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "Kdenlive مع فتح أداة مزج الصوت"
-    },
-    "rev:kdenlive:slides[4].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[4].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     },
     "rev:kdenlive:method[0][0]": {
       "h": "f362275f2191",
@@ -344,14 +320,6 @@
       "h": "f7bcead39194",
       "t": "**لا تعتمد على الحفظ التلقائي وحده.** لم نختبر الاسترداد بعد الأعطال. احفظ باستمرار، وانسخ المشروع إلى قرص آخر عندما تتوقف لليوم."
     },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[3].t[0]": {
-      "h": "14d1b67bee89",
-      "t": "**لا تعتمد على الحفظ التلقائي وحده.** لم نختبر استعادة العمل بعد التعطل."
-    },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[4].t[0]": {
-      "h": "d8f6e9b83a6f",
-      "t": "احفظ عملك باستمرار، وانسخ المشروع إلى قرص آخر عند التوقف في نهاية اليوم."
-    },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
       "h": "20cfaaf45ce3",
       "t": "هل يستطيع Kdenlive إجراء تصحيح ألوان احترافي؟"
@@ -431,10 +399,6 @@
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
       "t": "يمكن لـ Premiere Pro تحديد شخص في إطار واحد، لكننا لم نجرب تتبعه خلال لقطة كاملة."
-    },
-    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[4].t[0]": {
-      "h": "db464b947f86",
-      "t": "تمكن Premiere Pro من تحديد محيط شخص في إطار واحد، لكننا لم نجرّب تتبعه خلال اللقطة."
     },
     "rev:kdenlive:qa[0][0]": {
       "h": "9b2f3f1b238b",
@@ -621,8 +585,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "تسرد ملاحظات المطورين العامة من Adobe إصدارات Premiere الجديدة من دون تواريخ إصدار، لذلك لا يمكننا احتساب تحديثاته الشهرية."
+      "h": "dc3402f52085",
+      "t": "أكدنا تحديثات Premiere Pro في خمسة أشهر: يناير وأبريل ويونيو وسبتمبر ونوفمبر 2026. ولم نجد تواريخ إصدار للسبعة الأخرى."
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

@@ -431,6 +431,38 @@
     "rev:helio:note:cut-clips": {
       "h": "17d64408c1fe",
       "t": "Ableton Live 可让您在时间轴上拆分、修剪和移动音频。Helio 处理的是音符，而不是录音。"
+    },
+    "hl:helio[0].text": {
+      "h": "285936d831de",
+      "t": "必须说，到目前为止我最喜欢的功能是和弦建议轮盘（不知道这个界面叫什么）。"
+    },
+    "hl:helio[0].source": {
+      "h": "449545b8d69d",
+      "t": "Hacker News，2017"
+    },
+    "hl:helio[1].text": {
+      "h": "40fb4d6ae3b2",
+      "t": "我真的很喜欢这款应用的界面。感觉非常流畅，看起来很棒。"
+    },
+    "hl:helio[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "hl:helio[2].text": {
+      "h": "cebc42bc5828",
+      "t": "即使有这么多深奥功能，也不存在 Eb 这样的音。只存在 D#。"
+    },
+    "hl:helio[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "hl:helio[3].text": {
+      "h": "79e8ac2974ea",
+      "t": "我试图让 Vital 与 Helio 一起工作，但当我尝试从应用中运行该插件的 VST 版本时，似乎导致应用崩溃"
+    },
+    "hl:helio[3].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub，2025"
     }
   }
 }

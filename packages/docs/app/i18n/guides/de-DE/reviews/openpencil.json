@@ -92,10 +92,6 @@
       "h": "8def77b8f98f",
       "t": "Ausgewählter Text unter der Überschrift in IT-Wallet. OpenPencil warnt, dass fünf Schriftschnitte nicht verfügbar sind oder ersetzt wurden."
     },
-    "rev:openpencil:slides[0].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "Eine frei erfundene Wochenend-Fährkarte in OpenPencil. Wenn Sie das orange Boarding-Abzeichen auswählen und neben Fill auf das Plus klicken, wird eine graue Füllung hinzugefügt, die das Orange verdeckt. Mit Undo im Menü Edit kommt das Orange zurück."
-    },
     "rev:openpencil:slides[1].alt": {
       "h": "0bf34024dfb1",
       "t": "Eine fiktive Weekend-Fährkarte in OpenPencil. Wenn man das orangefarbene Boarding-Badge auswählt und auf das Plus neben Fill klickt, wird eine graue Füllung hinzugefügt, die das Orange überdeckt. Rückgängig im Menü Bearbeiten bringt das Orange zurück."
@@ -579,14 +575,6 @@
     "gr:reviews/openpencil:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "Wir haben weniger als 10 Meinungen aus erster Hand zum OpenPencil-Designeditor gefunden. Deshalb haben wir das Nutzer-Feedback nicht bewertet."
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Berichte"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
       "h": "14c0a670aa49",

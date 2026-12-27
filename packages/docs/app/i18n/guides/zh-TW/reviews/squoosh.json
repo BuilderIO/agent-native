@@ -535,6 +535,30 @@
     "rev:squoosh:note:convert-to-jpeg-xl": {
       "h": "7f9a7d047200",
       "t": "兩者都能轉換成 JPEG XL。Squoosh 仍將 JPEG XL 標示為測試版，因此請保留一份 JPEG，以便在較舊的瀏覽器中使用。"
+    },
+    "hl:squoosh[0].text": {
+      "h": "347604a87c15",
+      "t": "預設選項 - 75% 品質的 MozJPEG - 把圖片大小減到一半以下，降至 2.24MB，即使在高倍縮放下也看不出品質損失。"
+    },
+    "hl:squoosh[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "hl:squoosh[1].text": {
+      "h": "dfd90e783304",
+      "t": "如果你想壓榨到最後一點容量，或比較不同格式，squoosh 真的相當不錯"
+    },
+    "hl:squoosh[1].source": {
+      "h": "851acb668940",
+      "t": "Blocs Forum, 2025"
+    },
+    "hl:squoosh[2].text": {
+      "h": "bd565eac4631",
+      "t": "他們離開 Google 之後，CLI 專案就被棄置了，感覺網頁版也一樣。"
+    },
+    "hl:squoosh[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     }
   }
 }

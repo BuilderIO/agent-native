@@ -168,10 +168,6 @@
       "h": "2f527b69d946",
       "t": "**Markdown 파일 옆에 저장한 그림은 함께 가져오지 않습니다.** 그림이 있는 페이지를 공유하기 전에 확인하세요."
     },
-    "rev:stackedit:story:preview-while-you-write.clip.alt": {
-      "h": "5e4505cae4b4",
-      "t": "왼쪽에는 Markdown 메모, 오른쪽에는 서식이 적용된 페이지가 표시된 StackEdit 화면. 체크리스트까지 양쪽을 함께 스크롤하면 항목에 내용과 체크 표시가 추가됩니다. 그런 다음 편집 내용을 되돌리고 페이지를 맨 위로 스크롤합니다."
-    },
     "rev:stackedit:story:preview-in-stackedit.heading": {
       "h": "d9d47916fa32",
       "t": "StackEdit은 이미지와 다이어그램이 있는 페이지에 적합한가요?"
@@ -183,10 +179,6 @@
     "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
       "h": "6928161beaeb",
       "t": "Mermaid 다이어그램은 코드로 표시될 수 있습니다. 저희가 확인한 파일 하나에서는 네 개가 모두 코드로 나왔습니다. 페이지를 공유하기 전에 읽기 화면을 확인하세요. 글 옆에 그림을 두고 쓴다면 Typora가 더 잘 맞습니다."
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "9d1bf655ef67",
-      "t": "글 옆에 그림을 보관한다면 Typora가 더 잘 맞습니다."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -212,10 +204,6 @@
       "h": "92f41cce9358",
       "t": "메뉴에는 Google Drive, Dropbox, GitHub, GitLab이 표시됩니다. 일부 사용자는 Google이 Drive 접근을 차단했다고 보고했습니다. 작업을 더 옮기기 전에 대상 위치에서 짧은 메모 하나를 열어 보세요."
     },
-    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
-      "h": "52506e6a9380",
-      "t": "작업을 더 옮기기 전에 대상 위치에서 짧은 메모를 열어 보세요."
-    },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
       "t": "StackEdit에서 메모를 안전하게 보관할 수 있나요?"
@@ -227,10 +215,6 @@
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
       "h": "e66f7b94a461",
       "t": "StackEdit은 메모를 작성한 브라우저에 저장합니다. 브라우저 데이터를 지우거나 컴퓨터를 바꾸기 전에 Markdown 사본을 다른 곳에 저장하세요."
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[2].t[0]": {
-      "h": "e66f7b94a461",
-      "t": "StackEdit은 작성한 브라우저에 메모를 보관합니다. 브라우저 데이터를 지우거나 컴퓨터를 바꾸기 전에 Markdown 사본을 다른 곳에 저장하세요."
     },
     "rev:stackedit:qa[0][0]": {
       "h": "2fe508e79a04",
@@ -396,14 +380,6 @@
       "h": "fe8e421e0918",
       "t": "Zettlr에서 프로젝트 설정하는 방법"
     },
-    "gr:reviews/stackedit:StackEdit:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "이 앱들의 속도는 등급을 매기지 않았습니다. StackEdit에서 허용하는 최대 길이에 가까운 글로 시험해 봤지만, 모든 작업 시간을 공정하게 측정할 수 없었습니다."
-    },
-    "gr:reviews/stackedit:StackEdit:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 미산정"
-    },
     "gr:reviews/stackedit:Typora:Development.s": {
       "h": "e6d09f6b428f",
       "t": "Typora는 2026년 4월에 버전 1.13을, 7월에 1.14를 공개했지만 업데이트 목록 중 일부에는 날짜가 없습니다."
@@ -411,14 +387,6 @@
     "gr:reviews/stackedit:Typora:Development.st": {
       "h": "5f1009f86533",
       "t": "공개된 기록 없음"
-    },
-    "gr:reviews/stackedit:Typora:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "이 앱들의 속도는 등급을 매기지 않았습니다. StackEdit에서 허용하는 최대 길이에 가까운 글로 시험해 봤지만, 모든 작업 시간을 공정하게 측정할 수 없었습니다."
-    },
-    "gr:reviews/stackedit:Typora:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 미산정"
     },
     "rev:stackedit:speed": {
       "h": "1919390e6960",

@@ -193,12 +193,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:warp:app:ghostty.rev.q[2].text": {
-      "h": "7c14d6207b81",
-      "t": "أود استخدام Ghostty لكنه يعرض الخطوط قبيحة جدًا على شاشات خارجية يستحيل استخدامه"
+      "h": "7320f10faccb",
+      "t": "أعجبني Ghostty حقًا لكنني اضطررت للعودة إلى iTerm لأنه (لمفاجأتي) لم يكن لدى Ghostty تمرير محفوظ دائم، ولا دعم لـ tmux، ولا (أظن) برنامج الخلفية الذي يُبقي تطبيق واجهة iTerm مستقلًا عن جلسات صدفته ويجعل إعادة التشغيل غير معطلة."
     },
     "alt:warp:app:ghostty.rev.q[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "3de26845a16d",
+      "t": "Lobsters، 2026"
     },
     "alt:warp:app:ghostty.rev.qa[0].q": {
       "h": "f0c2509166df",
@@ -715,6 +715,22 @@
     "gr:alternatives/warp:iTerm2:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "تقارير قليلة جدًا"
+    },
+    "alt:warp:app:ghostty.rev.q[3].text": {
+      "h": "7c14d6207b81",
+      "t": "أود أن أستخدم Ghostty لكنه يعرض الخطوط بشكل بشع جدًا على الشاشات الخارجية بحيث يستحيل استخدامه."
+    },
+    "alt:warp:app:ghostty.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "cmp:warp:fb[1].q[4].text": {
+      "h": "7320f10faccb",
+      "t": "أعجبني Ghostty حقًا لكنني اضطررت للعودة إلى iTerm لأنه (لمفاجأتي) لم يكن لدى Ghostty تمرير محفوظ دائم، ولا دعم لـ tmux، ولا (أظن) برنامج الخلفية الذي يُبقي تطبيق واجهة iTerm مستقلًا عن جلسات صدفته ويجعل إعادة التشغيل غير معطلة."
+    },
+    "cmp:warp:fb[1].q[4].source": {
+      "h": "3de26845a16d",
+      "t": "Lobsters، 2026"
     }
   }
 }

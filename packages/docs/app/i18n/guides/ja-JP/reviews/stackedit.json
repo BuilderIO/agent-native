@@ -168,10 +168,6 @@
       "h": "2f527b69d946",
       "t": "**Markdown ファイルの隣に保存した画像は引き継がれない**ため、共有する前に画像入りのページを確認してください。"
     },
-    "rev:stackedit:story:preview-while-you-write.clip.alt": {
-      "h": "5e4505cae4b4",
-      "t": "左側に Markdown のメモ、右側に書式設定済みのページを表示した StackEdit。チェックリストまで両側がスクロールし、項目に文章とチェックマークが追加されます。その後、変更が取り消され、ページが先頭まで戻ります。"
-    },
     "rev:stackedit:story:preview-in-stackedit.heading": {
       "h": "d9d47916fa32",
       "t": "StackEdit は画像や図のあるページに向いていますか？"
@@ -183,10 +179,6 @@
     "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
       "h": "6928161beaeb",
       "t": "Mermaid の図はコードのまま表示されることがあります。実際に使ったファイルの1つでは、4つすべてがコードとして表示されました。ページを共有する前に閲覧表示を確認してください。文章の横に画像を置いて使うなら、Typora のほうが向いています。"
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "9d1bf655ef67",
-      "t": "文章の隣に画像を置いて管理しているなら、Typora のほうが向いています。"
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -212,10 +204,6 @@
       "h": "92f41cce9358",
       "t": "メニューには Google Drive、Dropbox、GitHub、GitLab が表示されます。Google が Drive へのアクセスをブロックしたという報告があるため、多くの作業を移す前に、移行先から短いメモを開けるか確認してください。"
     },
-    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
-      "h": "52506e6a9380",
-      "t": "作業を移す前に、移行先から短いメモを開いて確認してください。"
-    },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
       "t": "StackEdit にメモを保存しても大丈夫ですか？"
@@ -227,10 +215,6 @@
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
       "h": "e66f7b94a461",
       "t": "StackEdit は、メモを書いたブラウザにメモを保存します。ブラウザのデータを消去したり、別のパソコンに切り替えたりする前に、Markdown のコピーを別の場所に保存してください。"
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[2].t[0]": {
-      "h": "e66f7b94a461",
-      "t": "StackEdit は、書き込んだブラウザーにメモを保存します。ブラウザーのデータを消去したり、別のコンピューターに切り替えたりする前に、Markdown のコピーを別の場所に保存してください。"
     },
     "rev:stackedit:qa[0][0]": {
       "h": "2fe508e79a04",
@@ -396,14 +380,6 @@
       "h": "fe8e421e0918",
       "t": "Zettlr でプロジェクトを設定する方法"
     },
-    "gr:reviews/stackedit:StackEdit:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "これらのアプリの速度は評価していません。StackEdit が扱える文字数の上限に近い長文で試しましたが、すべての作業を公平に計測できませんでした。"
-    },
-    "gr:reviews/stackedit:StackEdit:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "評価対象外"
-    },
     "gr:reviews/stackedit:Typora:Development.s": {
       "h": "e6d09f6b428f",
       "t": "Typora は2026年4月にバージョン 1.13、7月に 1.14 を公開しましたが、更新履歴の一部には日付が記載されていません。"
@@ -411,14 +387,6 @@
     "gr:reviews/stackedit:Typora:Development.st": {
       "h": "5f1009f86533",
       "t": "公開情報なし"
-    },
-    "gr:reviews/stackedit:Typora:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "これらのアプリの速度は評価していません。StackEdit が扱える文字数の上限に近い長文で試しましたが、すべての作業を公平に計測できませんでした。"
-    },
-    "gr:reviews/stackedit:Typora:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "評価対象外"
     },
     "rev:stackedit:speed": {
       "h": "1919390e6960",

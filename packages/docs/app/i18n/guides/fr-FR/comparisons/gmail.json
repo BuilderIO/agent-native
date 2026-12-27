@@ -269,8 +269,8 @@
       "t": "**Essayez d’abord Thunderbird si vous cherchez une application de bureau gratuite pour votre compte Gmail.** Elle fonctionne hors ligne et regroupe vos comptes.\n\n**Essayez Agent-Native Mail si vous souhaitez consulter la même boîte de réception dans une interface web différente.** Restez sur Gmail si vous utilisez ses applications mobiles."
     },
     "cmp:gmail:method": {
-      "h": "03d9d08dcf4e",
-      "t": "Nous avons retiré la note de Développement de Gmail, car les articles de blog, les mises à jour mobiles et un déploiement limité ne donnent pas un historique complet des versions web.\n\nLes informations sur Gmail viennent des pages d’aide de Google. Cette page porte sur la nouvelle application web Agent-Native Mail. Nous avons utilisé sa fiche dans Apps & Mods et les images de mods publiées. Les éléments que nous n’avons pas pu confirmer sont indiqués comme inconnus. Nous créons Agent-Native Mail.\n\nLes informations sur Thunderbird viennent de son code public et des dates de sortie. Pour les images, nous avons ouvert Thunderbird 153.9, sa version à support prolongé, sous Linux avec des messages et des événements fictifs. Nous n’avons connecté aucun compte ni testé ses fonctionnalités.\n\nLa compatibilité ne s’applique pas ici. Les trois applications ouvrent la même boîte mail, et aucune n’utilise son propre format de fichier qu’une autre application pourrait ouvrir.\n\nUn modèle Gemini a aidé à trier les avis des utilisateurs sur cette page. Google, qui l’a créé, crée aussi Gmail.\n\nGmail est une marque déposée de Google LLC. Ce guide n’est ni approuvé par Google ni affilié à Google de quelque manière que ce soit."
+      "h": "4dc4b2464539",
+      "t": "Nous avons retiré la note Développement de Gmail parce que les articles de blog, les mises à jour mobiles et un déploiement limité ne donnent pas un enregistrement complet des versions web.\n\nLes réponses de Gmail viennent des pages d’aide de Google. Cette page couvre la nouvelle application web Agent-Native Mail. Nous avons utilisé sa fiche dans Apps & Mods et des images de mods publiées. Tout ce que nous n’avons pas pu confirmer est marqué inconnu. Nous créons Agent-Native Mail.\n\nLes réponses de Thunderbird viennent de son code public et de ses dates de version. Pour les images, nous avons ouvert Thunderbird 153.9, sa version à long terme, sous Linux avec des courriels et événements inventés. Nous n’avons connecté aucun compte ni testé ses fonctionnalités.\n\nLa compatibilité ici signifie l’ouverture de fichiers de courriel enregistrés (.eml et .mbox). Les trois applications fonctionnent avec votre boîte Gmail, donc elle ne compte que si vous conservez vos courriels comme fichiers.\n\nUn modèle Gemini a aidé à trier les avis des utilisateurs sur cette page. Son créateur, Google, produit aussi Gmail.\n\nGmail est une marque déposée de Google LLC. Ce guide n’est approuvé ni affilié à Google d’aucune façon."
     },
     "cmp:gmail:row:accounts.note": {
       "h": "a4ba24ad75c3",
@@ -441,16 +441,16 @@
       "t": "Pas encore testable"
     },
     "gr:alternatives/gmail:Agent-Native Mail:Performance.s": {
-      "h": "7994323d4ef4",
-      "t": "Nous ne les avons pas chronométrés, car nous n'avons pas de boîte de test avec assez de messages pour une comparaison équitable."
+      "h": "495485d3b95b",
+      "t": "Agent-Native Mail ouvre le courrier de votre compte Gmail, donc les deux applications dépendent des serveurs de Google. Nous n’avions pas non plus de boîte de test avec assez de courrier pour les chronométrer équitablement."
     },
     "gr:alternatives/gmail:Agent-Native Mail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
-      "h": "66cf4d9d547e",
-      "t": "Nous n’avons pas vérifié les 10 avis de première main nécessaires pour noter les avis des utilisateurs sur Agent-Native Mail."
+      "h": "512665d5a966",
+      "t": "Nous n’avons trouvé aucun rapport récent de première main sur Agent-Native Mail de personnes hors de l’équipe Agent-Native. Une note en requiert 10."
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -473,8 +473,8 @@
       "t": "Aucun historique public"
     },
     "gr:alternatives/gmail:Gmail:Performance.s": {
-      "h": "7994323d4ef4",
-      "t": "Nous ne les avons pas chronométrés, car nous n'avons pas de boîte de test avec assez de messages pour une comparaison équitable."
+      "h": "495485d3b95b",
+      "t": "Agent-Native Mail ouvre le courrier de votre compte Gmail, donc les deux applications dépendent des serveurs de Google. Nous n’avions pas non plus de boîte de test avec assez de courrier pour les chronométrer équitablement."
     },
     "gr:alternatives/gmail:Gmail:Performance.st": {
       "h": "51e3a01219f2",
