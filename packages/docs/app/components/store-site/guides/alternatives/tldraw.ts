@@ -18,14 +18,14 @@ export const tldrawAlternatives: AlternativesGuide = {
           app: "Excalidraw",
           cells: [
             { status: "missing", text: "Shapes lost" },
-            "All 20 boards we pasted from tldraw **arrived as plain text only**. You’ll need to redraw the boxes and arrows in Excalidraw.",
+            "Pasting a tldraw board **brings across plain text only** (none of our 20 pasted boards kept shapes). You’ll need to redraw the boxes and arrows in Excalidraw.",
           ],
         },
         {
           app: "AFFiNE",
           cells: [
             { status: "missing", text: "Can’t open tldraw files" },
-            "AFFiNE’s Import menu **doesn’t list tldraw**, and trying a .tldr file through Markdown import failed without creating a document.",
+            "AFFiNE’s Import menu **doesn’t list tldraw**, and importing a .tldr file creates no document.",
           ],
         },
       ],
@@ -136,14 +136,14 @@ export const tldrawAlternatives: AlternativesGuide = {
       review: {
         intro: "",
         good: [
-          "**You can rearrange a flowchart without reconnecting the arrows.** When we moved the middle box in a flowchart, both arrows stayed attached.",
+          "**You can rearrange a flowchart without reconnecting the arrows.** Drag a box to a new spot and its attached arrows follow.",
           "**Excalidraw says it can’t read a live session.** Live drawings are encrypted end to end.",
           "**You can put the editor in your own product.** Excalidraw uses the MIT license, while tldraw requires a license key for live products, including hobby projects.",
         ],
         bad: [
           "**Free Excalidraw keeps one drawing at a time with no pages.** Plus adds a saved list of boards, so otherwise saving files is your job.",
           "**Labels have fewer formatting options.** tldraw supports bold text, lists and links within a label, while Excalidraw can’t bold a single word.",
-          "**Keep editing existing boards in tldraw.** We lost the boxes and arrows when we pasted the boards into Excalidraw.",
+          "**Keep editing existing boards in tldraw.** Pasting a tldraw board into Excalidraw drops the boxes and arrows, leaving plain text.",
         ],
         quotes: [
           {
