@@ -684,7 +684,8 @@ const koKR = {
     },
     listing: {
       meetily: {
-        overview: "Meetily Community는 Apple silicon Mac이 필요합니다. Get을 클릭하면 Desktop은 Zackriya Solutions에서 앱(48.1 MB)을 다운로드하고 Hugging Face에서 모델 파일 5개(총 3.41 GB)를 다운로드하기 전에 확인합니다. Parakeet는 녹음을 텍스트로 변환하고 Qwen은 Mac에서 요약을 만듭니다.\n\nDownloads나 Desktop에 있는 녹음은 먼저 Meetily를 열어 주세요. Agent-Native에서 “Copy recording to Meetily”를 선택한 다음, 복사본을 Meetily로 가져오세요.\n\n메모를 공유하기 전에 텍스트와 대조하여 이름과 마감일을 확인하세요. 사진은 Linux 버전을 보여줍니다.",
+        overview:
+          "Meetily Community는 Apple silicon Mac이 필요합니다. Get을 클릭하면 Desktop은 Zackriya Solutions에서 앱(48.1 MB)을 다운로드하고 Hugging Face에서 모델 파일 5개(총 3.41 GB)를 다운로드하기 전에 확인합니다. Parakeet는 녹음을 텍스트로 변환하고 Qwen은 Mac에서 요약을 만듭니다.\n\nDownloads나 Desktop에 있는 녹음은 먼저 Meetily를 열어 주세요. Agent-Native에서 “Copy recording to Meetily”를 선택한 다음, 복사본을 Meetily로 가져오세요.\n\n메모를 공유하기 전에 텍스트와 대조하여 이름과 마감일을 확인하세요. 사진은 Linux 버전을 보여줍니다.",
         features: {
           "0": "녹음된 회의를 텍스트로 변환하기",
           "1": "텍스트 검색하기",
