@@ -644,7 +644,7 @@ const messages = {
     listing: {
       hex: {
         overview:
-          "在執行 macOS 15 或更高版本的 Apple silicon Mac 上口述訊息或草稿。Hex 會在首次啟動時自動下載語音模型，然後離線轉錄。\n\n示範顯示 Linux 上的 Hex。",
+          "在執行 macOS 15 或更高版本的 Apple silicon Mac 上口述訊息或草稿。\n\n第一次開啟 Hex 時，它會自動下載超過 730 MB 的語音和文字清理模型。49.8 MB 的應用程式是獨立的。模型準備好後，您可以離線口述。\n\n演示展示了 Linux 上的 Hex。",
         features: {
           "0": "將口述文字貼到游標處",
           "1": "刪除填充詞",

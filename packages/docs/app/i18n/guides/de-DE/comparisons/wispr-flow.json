@@ -138,8 +138,8 @@
       "t": "**Ein gesprochenes New paragraph bleibt Worte.** „New paragraph“ wurde eingetippt, statt einen neuen Absatz zu beginnen."
     },
     "alt:wispr-flow:app:hex.rev.bad[2]": {
-      "h": "ff45bb6f272f",
-      "t": "**Der erste Lauf lädt 731 MB ohne zu fragen herunter.** Hex lud Parakeet Unified English beim ersten Start herunter, 734 MB mit seinen Erkennungs- und Bereinigungsdateien."
+      "h": "96a3c6d60ea0",
+      "t": "**Wenn du Hex zum ersten Mal öffnest, werden automatisch mehr als 730 MB an Modellen zur Sprach- und Textbereinigung heruntergeladen.**"
     },
     "alt:wispr-flow:app:hex.rev.bad[3]": {
       "h": "d9cbac461c9b",
@@ -382,8 +382,8 @@
       "t": "passt zu Ihnen, wenn Sie Offline-Diktat wollen, das an Ihrem Cursor mit entfernten Füllwörtern einfügt; prüfen Sie die Namen, die es schreibt, auch solche, die Sie zu seinem Vokabular hinzugefügt haben"
     },
     "orig:wispr-flow:ch[0].free": {
-      "h": "9d9424c10453",
-      "t": "Kostenlos und quelloffen (MIT). Der erste Lauf lädt ein 731 MB Sprachmodell herunter."
+      "h": "2c3d57d5721c",
+      "t": "Kostenlos und Open Source (MIT). Hex lädt Modelle zur Sprach- und Textbereinigung beim ersten Öffnen automatisch herunter."
     },
     "orig:wispr-flow:ch[0].src": {
       "h": "426df2a93f3e",
@@ -474,8 +474,8 @@
       "t": "**Es fügte am Cursor ein und entfernte unsere Füllwörter.** In unserem Linux-Test lieferte Hex Text in einem leeren Dokument und einem nicht gesendeten Entwurf, entfernte „um“ und „you know“ und arbeitete offline genauso weiter."
     },
     "cmp:wispr-flow:fb[1].miss": {
-      "h": "9a571ada5d0a",
-      "t": "**Es verstand den Namen jedes Mal falsch, und der erste Lauf lädt 731 MB herunter.** Unsere synthetische Stimme sagt Priya als pree-ya, das Hinzufügen des Namens zu seinem Vokabular änderte nichts, und ein gesprochenes New paragraph blieb Worte."
+      "h": "c77743198fda",
+      "t": "**Auf Linux wurde der Name jedes Mal falsch geschrieben.** Unsere synthetische Stimme sagt Priya als pree-ya, das Hinzufügen des Namens zu ihrem Wortschatz änderte nichts, und ein gesprochenes neues Absatz blieb als Wörter stehen."
     },
     "cmp:wispr-flow:fb[1].take": {
       "h": "515195e5670c",
@@ -498,8 +498,8 @@
       "t": "**Es fügte offline am Cursor ein, mit während des Sprechens sichtbaren Wörtern.** In unserem Linux-Test lieferte OpenWhispr Text in einem leeren Dokument und einem nicht gesendeten Entwurf auf seiner On-Device-Route und arbeitete offline genauso weiter."
     },
     "cmp:wispr-flow:fb[3].miss": {
-      "h": "78c497f7977c",
-      "t": "**Bereinigung ist standardmäßig aus, und sein Wörterbuch kann das Standardmodell nicht führen.** Füllwörter blieben in unserem Test, der Name kam jedes Mal falsch heraus, und gesprochene Formatierung blieb Worte."
+      "h": "d1bf8d983543",
+      "t": "**Die Bereinigung ist standardmäßig deaktiviert, und sein Wörterbuch kann das Standardmodell nicht steuern.** Füllwörter blieben in unserem Test bestehen, der Name kam bei jedem Versuch falsch heraus, und die gesprochene Formatierung blieb als Wörter stehen. Prüfe die Untertitelzeitangaben gegen das Audio. Als wir einen 10.7 Sekunden langen Clip mit Ribbon importierten, exportierte OpenWhispr 1.12.8 eine einzelne SRT-Untertitelspur, die nur die ersten drei Sekunden abdeckte."
     },
     "cmp:wispr-flow:fb[3].take": {
       "h": "9a92125c838b",
@@ -564,6 +564,10 @@
     "cmp:wispr-flow:qa[4][2]": {
       "h": "4f3971a8c233",
       "t": "Wispr Flow Preise"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
+      "h": "d9cd975794a8",
+      "t": "**Prüfe die Untertitelzeitangaben gegen das Audio.** Als wir einen 10.7 Sekunden langen Clip mit Ribbon importierten, exportierte OpenWhispr 1.12.8 eine einzelne SRT-Untertitelspur, die nur die ersten drei Sekunden abdeckte."
     }
   }
 }
