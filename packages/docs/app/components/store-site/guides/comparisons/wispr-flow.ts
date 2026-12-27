@@ -42,7 +42,7 @@ export const wisprFlow: GuideData = {
           "https://github.com/cjpais/Handy",
           "https://github.com/OpenWhispr/openwhispr",
         ],
-        note: "Wispr Flow formats with the app and textbox around your words. Hex removed \"um\" and \"you know\" when dictating on Linux and turned \"one thousand two hundred forty dollars\" into $1,240, but a spoken new-paragraph instruction stayed as words; in a Mac file test the same fillers stayed. OpenWhispr documents an AI cleanup pass. Handy's maker describes plain transcription, and its Mac file test returned the same words as Hex on the same script. Our Linux dictation test for Handy and OpenWhispr is still to come.",
+        note: 'Wispr Flow formats with the app and textbox around your words. Hex removed "um" and "you know" when dictating on Linux and turned "one thousand two hundred forty dollars" into $1,240, but a spoken new-paragraph instruction stayed as words; in a Mac file test the same fillers stayed. OpenWhispr documents an AI cleanup pass. Handy\'s maker describes plain transcription, and its Mac file test returned the same words as Hex on the same script. Our Linux dictation test for Handy and OpenWhispr is still to come.',
         tested: [1],
       },
       {
@@ -122,7 +122,7 @@ export const wisprFlow: GuideData = {
     },
     {
       name: "Hex",
-      love: "**It pasted at the cursor and removed our filler words.** In our Linux test Hex delivered text in a blank document and an unsent draft, took out \"um\" and \"you know\", and kept working the same offline.",
+      love: '**It pasted at the cursor and removed our filler words.** In our Linux test Hex delivered text in a blank document and an unsent draft, took out "um" and "you know", and kept working the same offline.',
       miss: "**It got the name wrong every time, and the first run downloads 731 MB.** Our synthetic voice says Priya as pree-ya, adding the name to its vocabulary changed nothing, and a spoken new paragraph stayed as words.",
       takeaway:
         "Choose Hex if you want local dictation with cleanup steps you control, and can check names it gets wrong. There is no phone app.",
