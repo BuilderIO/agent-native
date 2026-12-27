@@ -417,11 +417,6 @@ export const gradeReasons: Partial<
       },
     },
     muCommander: {
-      Compatibility: {
-        sentence:
-          "All ten file copies we tried in muCommander stopped partway. We don’t know why, so we haven’t graded it.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.twoRecent,
         status: "Too few reports",

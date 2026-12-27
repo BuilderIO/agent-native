@@ -220,9 +220,9 @@ export const finderAlternatives: AlternativesGuide = {
           "**You can browse a ZIP before unpacking it.** muCommander opens a ZIP as a folder, and it can also make a ZIP from the files you mark.",
         ],
         bad: [
-          "**File copies stopped partway in our tests.** We don’t know why, so we haven’t graded it.",
+          "**File permissions changed in all 10 folders.** muCommander finished every copy from the read-only disk image and kept the file contents intact.",
           "**The space bar marks the file instead of previewing it.** muCommander’s shortcut list gives Space to marking a file and F3 to its viewer.",
-          "**You set color tags in Finder.** muCommander’s code shows that it can copy existing Mac color tags, but you still set them in Finder.",
+          "**Tags and comments can disappear.** muCommander lost both in all 10 copies from the read-only disk image. It kept both when we copied the same folders from writable storage.",
           "**It has a folders tree, not Finder columns.** The tree shows your folder hierarchy beside the list instead.",
         ],
         questions: [
@@ -235,7 +235,7 @@ export const finderAlternatives: AlternativesGuide = {
           },
           {
             q: "Which Finder habits will you have to relearn?",
-            a: "**A few keys, mainly.** The space bar marks a file rather than previewing it, so press F3 to open the viewer instead. You still set color tags in Finder, and muCommander’s code shows that it can copy existing tags.",
+            a: "**A few keys, mainly.** The space bar marks a file rather than previewing it, so press F3 to open the viewer instead. You still set color tags in Finder. If you copy from a read-only disk image, check the tags afterward.",
             sources: [
               [
                 "muCommander’s shortcut for View",
