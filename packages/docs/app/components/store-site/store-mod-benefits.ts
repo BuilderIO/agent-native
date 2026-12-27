@@ -1191,13 +1191,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "helio-custom-scale": {
     intro:
-      "**Add a scale of your own to Helio’s scale picker**, starting from an editable blues scale.",
+      "**Add a scale of your own to Helio’s scale picker**, starting from Studio Blues.",
     points: [
-      "You can tune the starting blues scale into the scale you actually need.",
+      "Give it your own name and step pattern to match the music you write.",
       "If you already have custom scales in Helio, turn this mod off to keep using them.",
     ],
     howTo:
-      "Turn on Custom scale to add an editable blues scale to the scale picker, then adjust it.",
+      "Turn on Custom scale, then customize the scale and reopen Helio from the Store to see your changes in the picker.",
   },
   "syncthing-sync-help": {
     intro:
