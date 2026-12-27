@@ -1,7 +1,6 @@
 import {
   clipSlide,
   excalidrawMermaid,
-  excalidrawPlan,
   excalidrawStroke,
 } from "../clips";
 import type { AppGuide } from "../types";
@@ -190,8 +189,18 @@ export const excalidraw: AppGuide = {
             "**Move a step in a flowchart without reconnecting the arrows.** Miro is a better fit if the team also needs to track the resulting tasks on the board.",
           ],
         },
+        {
+          images: [
+            {
+              label: "Excalidraw",
+              src: "/store-preview/samples/excalidraw-moved.png",
+              alt: "A three-step bug triage flowchart in Excalidraw after dragging the Triage box upward, with the arrows from File report and to Ship fix still attached",
+              width: 2400,
+              height: 1380,
+            },
+          ],
+        },
       ],
-      clip: excalidrawPlan,
     },
     {
       kind: "story",

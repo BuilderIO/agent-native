@@ -85,7 +85,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         },
         {
           q: "Will OmniGraffle run on my older Mac?",
-          a: "You need macOS 14 or newer on a Mac, or version 16 or newer on an iPhone or iPad. Try the free 14-day trial before you pay.",
+          a: "You need macOS 14 or newer on a Mac, or version 16 or newer on an iPhone or iPad. Omni Group offers a free 14-day trial.",
           sources: [
             [
               "OmniGraffle’s prices",

@@ -341,7 +341,7 @@ export const omnigraffle: GuideData = {
     ],
     [
       "Which one opens Visio files?",
-      "**Only OmniGraffle, with Pro.** Check the text and shapes after you import a file.",
+      "**Only OmniGraffle, with Pro.** Omni Group lists Visio import as a Pro feature; we haven’t tested a Visio file here.",
       "Opening files in OmniGraffle",
       "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/opening-and-importing-files-in-omnigraffle/",
     ],
