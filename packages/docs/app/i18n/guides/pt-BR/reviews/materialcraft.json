@@ -213,16 +213,12 @@
       "t": "Como ficará o acabamento em uma quina?"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3df4f1f48621",
-      "t": "**A prévia 3D facilita avaliar o brilho ao longo de uma borda.** Observe a luz refletindo nos cantos enquanto o cubo gira e depois compare o acabamento com a visualização plana."
+      "h": "3bacc7aaf39d",
+      "t": "**A prévia em 3D facilita avaliar o brilho ao longo de uma borda.** Conforme o cubo gira, os reflexos se movem pelos cantos e revelam o quanto a superfície é brilhante."
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
       "h": "c22e2bbeeb19",
       "t": "A vista plana facilita identificar repetições de tiling, enquanto a prévia 3D usa sua própria iluminação em vez da da sua cena final."
-    },
-    "rev:materialcraft:story:check-the-finish.clip.alt": {
-      "h": "73148ce02f05",
-      "t": "O gráfico de nós Atomic integrado ao MaterialCraft, com o cubo 3D Rounded e a prévia 2D abertos. Arrastar na visualização 3D gira o cubo sombreado; arrastar de volta restaura o ângulo inicial."
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",

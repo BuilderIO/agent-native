@@ -57,8 +57,8 @@
       "t": "**Le travail rémunéré nécessite un abonnement.** Un particulier paie $109 pour la première année. DBeaver Community est gratuit pour le même travail."
     },
     "alt:datagrip:orig.rev.bad[2]": {
-      "h": "b9d70d6409f5",
-      "t": "**La prise en charge varie selon la base de données.** JetBrains répertorie Firebird et Teradata sous prise en charge de base. Vérifiez l'aide SQL sur laquelle vous comptez avant de déplacer l'une ou l'autre vers DataGrip."
+      "h": "b0ad5c89f35c",
+      "t": "**La prise en charge varie selon la base de données.** JetBrains classe Firebird et Teradata dans la prise en charge de base, de sorte que le travail sur ces bases ne repose que sur l’aide SQL de base."
     },
     "alt:datagrip:orig.rev.q[0].text": {
       "h": "29c2c6b51325",

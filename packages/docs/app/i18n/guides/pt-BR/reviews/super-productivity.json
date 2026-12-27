@@ -109,8 +109,8 @@
       "t": "O que é importado"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "1c228903bfd7",
-      "t": "Experimente primeiro com um projeto. Confira as datas recorrentes e configure os lembretes novamente antes de parar de usar o Todoist."
+      "h": "ea7077a3312d",
+      "t": "Seções, lembretes, arquivos anexados, tarefas concluídas e rótulos de subtarefas ficam de fora na importação, e arquivos CSV do Todoist não podem ser lidos."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

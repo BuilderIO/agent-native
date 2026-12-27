@@ -241,8 +241,8 @@
       "t": "Notes de version de drawDB"
     },
     "alt:dbdiagram-io:app:chartdb.intro": {
-      "h": "8ce06d361c81",
-      "t": "ChartDB est un éditeur de diagrammes open source pour les personnes qui **partent de SQL et veulent réexporter en SQL**. Vérifiez attentivement le DBML importé."
+      "h": "e190adc49974",
+      "t": "ChartDB est un éditeur de diagrammes open source pour celles et ceux qui **partent du SQL et veulent exporter à nouveau en SQL**."
     },
     "alt:dbdiagram-io:app:chartdb.slides[0].alt": {
       "h": "10d5b3df212c",
@@ -413,8 +413,8 @@
       "t": "Que peut-on perdre même si le diagramme s’ouvre ?"
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.body": {
-      "h": "be1eb07cf7ff",
-      "t": "**Une chaîne vide et l’absence de valeur par défaut sont deux paramètres différents.** Dans notre fichier DBML d’exemple, l’édition de drawDB installée par Agent-Native a supprimé une valeur par défaut vide sur une colonne de texte. Elle a conservé une valeur non vide dans une deuxième copie. Vérifiez les paramètres de la colonne avant d’utiliser le diagramme."
+      "h": "66be53fd99de",
+      "t": "**Une chaîne vide et l’absence de valeur par défaut sont des réglages différents.** Dans notre fichier DBML d’exemple, l’édition drawDB installée par Agent-Native a supprimé une valeur par défaut vide sur une colonne de texte. Elle a conservé une valeur non vide dans une seconde copie."
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
       "h": "df51fd741ffd",
@@ -605,8 +605,8 @@
       "t": "ChartDB peut-il ouvrir mon diagramme dbdiagram.io ?"
     },
     "cmp:dbdiagram-io:qa[0][1]": {
-      "h": "6ea3070d609b",
-      "t": "**Pas de façon fiable.** ChartDB acceptait parfois le texte DBML, mais ne faisait rien lorsque nous choisissions Import. Vérifiez les valeurs par défaut des champs texte, même si le diagramme s’ouvre."
+      "h": "9daa8b58df15",
+      "t": "**ChartDB peut accepter le DBML et ne rien faire à l’importation.** Les valeurs par défaut des champs texte peuvent être fausses même sur des diagrammes qui s’ouvrent."
     },
     "cmp:dbdiagram-io:qa[0][2]": {
       "h": "cd112c165a26",

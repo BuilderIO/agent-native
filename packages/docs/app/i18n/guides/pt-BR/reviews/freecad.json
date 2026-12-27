@@ -65,8 +65,8 @@
       "t": "**Mostre a alguém como as peças se encaixam.** Salve uma vista com as peças afastadas e você poderá restaurá-la depois de fechar a montagem."
     },
     "rev:freecad:v.good[2]": {
-      "h": "b79bb6fa755b",
-      "t": "**Confira o percurso da ferramenta antes de cortar.** A simulação de fresagem pode revelar material que a ferramenta deixará para trás."
+      "h": "fb3764425b9e",
+      "t": "**Identifique material não cortado antes da fresagem.** A simulação de fresagem pode revelar o material que a fresa deixará para trás."
     },
     "rev:freecad:v.bad[0]": {
       "h": "5c278df83099",
@@ -309,8 +309,8 @@
       "t": "Por que uma dimensão volta ao valor anterior quando a edito?"
     },
     "rev:freecad:qa[1][1]": {
-      "h": "1ba1ed181258",
-      "t": "**Verifique se uma fórmula define o comprimento.** Em uma verificação com script em um suporte de eixo, duas edições diretas no comprimento da extrusão foram revertidas, mas alterar a célula da planilha funcionou até depois de reabrir o arquivo."
+      "h": "8171b867a972",
+      "t": "**Uma fórmula ou célula de planilha pode substituir o valor direto.** Quando duas edições diretas no comprimento de um bloco reverteram no nosso teste, editar a célula vinculada da planilha persistiu após reabrir."
     },
     "rev:freecad:qa[1][2]": {
       "h": "5973af43b466",

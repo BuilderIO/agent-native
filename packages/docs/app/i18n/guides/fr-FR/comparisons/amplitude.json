@@ -141,8 +141,8 @@
       "t": "**Les menus peuvent gêner.** Un utilisateur a eu du mal à trouver les bons outils et a demandé à Claude de faire des changements via la connexion MCP de PostHog."
     },
     "alt:amplitude:app:posthog.rev.bad[1]": {
-      "h": "f70b00186a71",
-      "t": "**Une limite peut laisser des trous dans vos graphiques.** PostHog dit qu'il supprime les données au-delà de votre limite de dépenses après un court délai de grâce. Vérifiez ce que vous collectez avant de la fixer."
+      "h": "bb856af917c4",
+      "t": "**Une limite peut laisser des trous dans vos graphiques.** PostHog indique qu’elle supprime les données au-delà de votre limite de dépenses après un court délai de grâce."
     },
     "alt:amplitude:app:posthog.rev.bad[2]": {
       "h": "d1e8bf8ba0c9",
@@ -473,8 +473,8 @@
       "t": "Amplitude montre les erreurs dans une visite enregistrée et dans les graphiques. PostHog a un suivi d'erreurs séparé, avec 100 000 erreurs par mois gratuites. Umami regroupe les erreurs en problèmes que vous pouvez marquer comme résolus ou ignorés, une fois la collecte d'erreurs activée."
     },
     "cmp:amplitude:row:replay-masking.note": {
-      "h": "10875c984683",
-      "t": "Vérifiez séparément le texte et les champs de formulaire avant d'enregistrer un formulaire. Umami masque tous les champs de formulaire par défaut, et son niveau strict masque aussi tous les textes de la page."
+      "h": "ea627e1b00cc",
+      "t": "**Umami masque tous les champs de formulaire par défaut.** Son niveau strict masque aussi tout le texte de la page."
     },
     "cmp:amplitude:row:self-hosting.note": {
       "h": "003cc079578a",
@@ -605,8 +605,8 @@
       "t": "PostHog et Umami peuvent-ils cacher des informations privées dans les enregistrements ?"
     },
     "cmp:amplitude:qa[5][1]": {
-      "h": "539d3d3fa944",
-      "t": "**Oui, les deux peuvent cacher le texte et les champs de formulaire.** Vérifiez ces paramètres avant d'activer l'enregistrement. Amplitude a aussi des paramètres de confidentialité pour les enregistrements."
+      "h": "459fd6df2366",
+      "t": "**Oui, les deux peuvent masquer le texte et les champs de formulaire.** Amplitude propose aussi des réglages de confidentialité pour les enregistrements."
     },
     "cmp:amplitude:qa[5][2]": {
       "h": "accac8226051",

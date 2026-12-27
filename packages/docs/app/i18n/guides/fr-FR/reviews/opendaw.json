@@ -25,8 +25,8 @@
       "t": "**Si vous lancez des clips dans Ableton Live, openDAW vous sera familier.** Comme dans Session View, vous lancez plusieurs groupes de clips ensemble. Vous pouvez ainsi essayer deux lignes de basse sur la même batterie avant de choisir celle du refrain."
     },
     "rev:opendaw:result": {
-      "h": "953cadb54097",
-      "t": "**Quand le morceau est prêt, vous pouvez exporter le mixage en audio.** Gardez aussi le projet openDAW, car c’est là que vous pourrez encore modifier les notes et le tempo."
+      "h": "cce083c82b0d",
+      "t": "**Quand le morceau est terminé, vous pouvez exporter le mixage en audio.** Les modifications de notes et de tempo restent à l’intérieur du projet openDAW lui-même."
     },
     "rev:opendaw:snag": {
       "h": "b412c6a6fe60",
@@ -105,8 +105,8 @@
       "t": "Ce que vous importez"
     },
     "rev:opendaw:compat.table.takeaway": {
-      "h": "a248f37686bc",
-      "t": "Gardez votre Set Ableton Live et transférez les parties sous forme de MIDI et de pistes audio alignées."
+      "h": "9b2d621af2a8",
+      "t": "**openDAW ne peut pas ouvrir les Ableton Live Sets (.als).** Déplacez les parties en MIDI pour des notes modifiables et les pistes audio alignées pour les sons finis."
     },
     "rev:opendaw:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "Sans dossier de projet, les deux éditions conservent des copies séparées. Un morceau commencé dans l’une n’apparaîtra donc pas dans l’autre."
     },
     "rev:opendaw:story:saving.b[2].t[0]": {
-      "h": "1ad6e6f2d328",
-      "t": "Nous n’avons pas vérifié si un dossier de projet s’ouvre avec ses sons sur un autre Mac. Enregistrez donc aussi un mixage audio final."
+      "h": "2cea0379926a",
+      "t": "Nous n’avons pas vérifié si un bundle s’ouvre avec ses sons sur un autre ordinateur."
     },
     "rev:opendaw:story:vst-instruments.heading": {
       "h": "f4e97b8afc2d",

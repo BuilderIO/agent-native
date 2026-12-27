@@ -213,16 +213,12 @@
       "t": "角の仕上がりはどう見えますか？"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3df4f1f48621",
-      "t": "**3Dプレビューなら、縁の光沢を簡単に確認できます。**キューブが回転するときに光が角に当たる様子を見てから、平面表示と仕上がりを比べましょう。"
+      "h": "3bacc7aaf39d",
+      "t": "**3D プレビューにより、縁に沿った輝きを判断しやすい。** キューブが回転すると、ハイライトが角を移動し、表面の光沢の強さが分かる。"
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
       "h": "c22e2bbeeb19",
       "t": "平面表示の方がタイリングの繰り返しに気づきやすいのに対し、3Dプレビューは最終的なシーンのライティングではなく、独自のライティングを使います。"
-    },
-    "rev:materialcraft:story:check-the-finish.clip.alt": {
-      "h": "73148ce02f05",
-      "t": "MaterialCraft の組み込み Atomic ノードグラフ。3D Rounded cube と2Dプレビューを表示しています。3Dビューをドラッグすると、陰影のついた立方体が回転し、もう一度ドラッグすると最初の角度に戻ります。"
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",

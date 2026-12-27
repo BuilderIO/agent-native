@@ -248,10 +248,6 @@
       "h": "aa62c1d75920",
       "t": "**Verschieben Sie einen Schritt im Flussdiagramm, ohne die Pfeile neu zu verbinden.** Miro eignet sich besser, wenn das Team auch die daraus entstehenden Aufgaben auf dem Board nachverfolgen muss."
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Ein Einführungsplan in Excalidraw. Die Box „Build“ wird nach rechts und zurück gezogen, die Pfeile bleiben verbunden."
-    },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
       "t": "Wo sollten Sie eine Sammlung von Zeichnungen aufbewahren?"
@@ -559,6 +555,10 @@
     "hl:excalidraw[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
+      "h": "b3c6bdc555c6",
+      "t": "Ein dreistufiges Ablaufdiagramm zur Fehler-Triage in Excalidraw, nachdem die Box Triage nach oben gezogen wurde, wobei die Pfeile von File report und zu Ship fix weiterhin verbunden sind"
     }
   }
 }

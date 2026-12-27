@@ -85,8 +85,8 @@
       "t": "**离线前请先保存 PNG 或 SVG**，因为没有网络连接时，编辑器无法重新加载。这里没有 PDF 选项，之后编辑还需要 DOT 文本。"
     },
     "rev:graphviz:v.bad[3]": {
-      "h": "7363071f9e9d",
-      "t": "**先试试大型地图的一部分。**有用户在 2022 年反映，大型图表无法在网页编辑器中打开。"
+      "h": "7e39f6df81ed",
+      "t": "**超大的图表可能在浏览器中失败。** 一位用户在 2022 年报告，大型图表在网页编辑器中加载失败。"
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -225,8 +225,8 @@
       "t": "Graphviz Online 中的同一组城市，彼此拉开间距，圆圈之间互不接触"
     },
     "rev:graphviz:story:arrange.b[2].t[0]": {
-      "h": "a943b481d385",
-      "t": "继续之前可以先试几种布局。您可以在不编辑清单的情况下切换布局。"
+      "h": "3fd358830aad",
+      "t": "你可以在 Engine 菜单中切换布局，而无需编辑 DOT 列表。"
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
       "h": "08d1a4661784",
@@ -275,10 +275,6 @@
     "rev:graphviz:story:exact.b[0].t[0]": {
       "h": "5994d54ef318",
       "t": "**如果您需要标尺、参考线和绘图比例，请选择 OmniGraffle。**Graphviz Online 不支持拖动图形来调整位置，不过 Graphviz 文档介绍了如何在某些布局中使用坐标固定图形。"
-    },
-    "rev:graphviz:story:exact.b[1].img[0].alt": {
-      "h": "2486a80c1d9f",
-      "t": "OmniGraffle 侧边栏的自带图片，显示徽标旁的单位、比例、网格和自动布局设置"
     },
     "rev:graphviz:story:exact.credit[0]": {
       "h": "c707ee4ecc24",
@@ -583,6 +579,10 @@
     "rev:graphviz:slides[3].clip.alt": {
       "h": "193ca7001e06",
       "t": "Graphviz Online 中用 fdp 引擎布局为网络的航线，左侧是 DOT 文本，右侧是图。拖动可平移框架内的整个网络，然后移回起始位置。"
+    },
+    "rev:graphviz:story:exact.clip.alt": {
+      "h": "3d344c28721d",
+      "t": "Graphviz Online 中一份虚构的渡轮路线列表。在 Engine 菜单中选择 circo，会以 Harbor 为中心、其他停靠点环绕四周重绘地图。地图被移动又放回，然后 dot 恢复了最初布局。"
     }
   }
 }

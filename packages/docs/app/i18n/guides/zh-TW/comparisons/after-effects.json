@@ -117,16 +117,12 @@
       "t": "**EffectCraft 的開發者表示它仍處於 alpha 階段，目前不建議用於付費客戶專案。**它無法執行 After Effects 外掛，也無法載入 .ffx 預設，因此若作品風格仰賴付費外掛或預設集，就得重新製作。長時間算繪也需要大量記憶體。"
     },
     "alt:after-effects:app:effectcraft.slides[0].alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft 顯示自製的開場標題。將播放頭往前拖，字母、圓環和標語會逐一出現；往回拖時，可以看到它們還在逐漸顯現。"
-    },
-    "alt:after-effects:app:effectcraft.slides[0].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft 顯示自製的開場標題。將播放頭往前拖，字母、圓環和標語會逐一出現；往回拖時，可以看到它們還在逐漸顯現。"
-    },
-    "alt:after-effects:app:effectcraft.slides[1].alt": {
       "h": "93de3a771f7d",
       "t": "EffectCraft 顯示 Signal Sweep 動畫，下方開啟了速度圖表和速度控制點"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft 顯示自製的開場標題。將播放頭往前拖，字母、圓環和標語會逐一出現；往回拖時，可以看到它們還在逐漸顯現。"
     },
     "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "95daf58e058b",
@@ -643,6 +639,14 @@
     "cmp:after-effects:trial.gn[EffectCraft]": {
       "h": "cbd5adbac5c6",
       "t": "這個速度評級只比較 After Effects 和 EffectCraft。HyperFrames 不在這次測試中。"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft 顯示自製的開場標題。將播放頭往前拖，字母、圓環和標語會逐一出現；往回拖時，可以看到它們還在逐漸顯現。"
+    },
+    "alt:after-effects:app:effectcraft.slides[0].caption": {
+      "h": "af17052bd769",
+      "t": "時間軸下方開啟的速度圖表。"
     }
   }
 }

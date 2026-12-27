@@ -217,8 +217,8 @@
       "t": "¿Un bloque rosa brillante en MaterialCraft es error mío?"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].a": {
-      "h": "13cd5daccb81",
-      "t": "**No, significa que el bloque falló.** Algunos ruidos chocan con un límite integrado. Una persona informó de que Dirt 4 funcionó a 512 píxeles y falló a 1024. Prueba un tamaño menor o un ruido distinto."
+      "h": "a60def8ce0fe",
+      "t": "**No, significa que el bloque chocó con un límite integrado.** Un usuario informó de que Dirt 4 funcionaba a 512 píxeles y fallaba a 1024, así que bajar el tamaño o cambiar los ruidos puede evitar el error."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].sources[0]": {
       "h": "d788b854fea3",

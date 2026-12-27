@@ -117,8 +117,8 @@
       "t": "Loom 동영상을 Agent-Native Clips로 옮길 수 있나요?"
     },
     "rev:clips:compat.body": {
-      "h": "d77a8b4b1544",
-      "t": "Clips가 MP4를 저장소에 복사하지 않고 Loom 동영상만 삽입할 수 있다면 **원본 동영상은 Loom에 보관하세요.**"
+      "h": "600e86d2c324",
+      "t": "**Clips는 MP4를 저장소로 복사하지 않고 Loom 동영상을 삽입할 수 있습니다.**"
     },
     "rev:clips:compat.evidence": {
       "h": "f7f318181c2e",
@@ -129,8 +129,8 @@
       "t": "가져오는 항목"
     },
     "rev:clips:compat.table.takeaway": {
-      "h": "8156762732b0",
-      "t": "Loom에서 항목을 삭제하기 전에 가져온 Loom 링크가 MP4를 저장소에 복사했는지, 아니면 플레이어만 삽입했는지 확인하세요."
+      "h": "862c3c7cd180",
+      "t": "**가져온 Loom 링크는 플레이어만 삽입할 수 있으며, MP4는 저장소로 복사하지 않습니다.**"
     },
     "rev:clips:compat.table.caption": {
       "h": "78a3cd0193e2",
@@ -219,10 +219,6 @@
     "rev:clips:story:comments.b[1].t[0]": {
       "h": "9eddce7efb28",
       "t": "타임라인의 표시로 댓글이 달린 시점을 확인할 수 있으며 댓글마다 해결됨으로 표시할 수 있습니다. 댓글을 직접 달아 보지는 않았습니다."
-    },
-    "rev:clips:story:comments.b[2].img[0].alt": {
-      "h": "45fe5ce1736e",
-      "t": "Agent-Native Clips에서 재생 중인 결제 안내 영상. 동영상 아래에는 챕터 목록이 있고 옆에는 댓글 두 개가 표시되어 있습니다"
     },
     "rev:clips:qa[0][0]": {
       "h": "8e912913775e",

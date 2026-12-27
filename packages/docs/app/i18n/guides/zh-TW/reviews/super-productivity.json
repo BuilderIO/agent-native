@@ -109,8 +109,8 @@
       "t": "匯入內容"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "1c228903bfd7",
-      "t": "先試試匯入一個專案。停止使用 Todoist 前，請檢查重複任務的日期並重新設定提醒。"
+      "h": "ea7077a3312d",
+      "t": "區段、提醒、附加檔案、已完成任務和子任務標籤不會隨匯入一起過來，而且無法讀取 Todoist CSV 檔案。"
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

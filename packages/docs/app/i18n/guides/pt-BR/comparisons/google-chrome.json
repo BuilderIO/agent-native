@@ -141,8 +141,8 @@
       "t": "**O Brave tem sua própria sincronização.** Se você quer suas abas no celular, vai precisar do Brave lá também. Uma pessoa também relata ver mais verificações de que é humano."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "24924880501c",
-      "t": "Brave com o painel Shields aberto sobre a página local da Larkhollow Journal, mostrando Shields ativado e 0 rastreadores, anúncios e outros itens bloqueados"
+      "h": "8d8b2c6a7a82",
+      "t": "Brave com o painel Shields aberto sobre uma página de agenda local, mostrando Shields ativado, 5 rastreadores, anúncios e mais bloqueados, e as opções avançadas expandidas"
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -284,14 +284,6 @@
       "h": "23a3bd8b5611",
       "t": "NASA/Bill Anders"
     },
-    "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Uma página inicial Harbor inventada no Zen, com as abas em uma barra lateral à esquerda. A página rola para baixo por notas numeradas, pausa e depois volta ao topo."
-    },
-    "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Uma página inicial Harbor inventada no Zen, com as abas em uma barra lateral à esquerda. A página rola para baixo por notas numeradas, pausa e depois volta ao topo."
-    },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
       "t": "**O Zen coloca suas abas em uma barra lateral e dá a cada projeto seu próprio espaço de trabalho.** Você pode alternar entre trabalho e casa sem procurar entre várias abas pequenas, mas precisará das versões para Firefox das extensões que usa."
@@ -317,8 +309,8 @@
       "t": "**Não existe aplicativo do Zen para celular.** Você pode usar o Firefox no celular com a mesma conta Mozilla."
     },
     "alt:google-chrome:app:zen.rev.bad[2]": {
-      "h": "89bee1b7cd6e",
-      "t": "**Experimente primeiro seus sites do dia a dia.** Uma pessoa diz que sites interativos pareciam errados no Zen. Outra diz que ele às vezes consome toda a memória dela."
+      "h": "fe236be93f16",
+      "t": "**Sites interativos pareceram errados no Zen para uma pessoa, e o Zen às vezes consome memória para outra.**"
     },
     "alt:google-chrome:app:zen.rev.q[0].text": {
       "h": "ebf48108fc57",

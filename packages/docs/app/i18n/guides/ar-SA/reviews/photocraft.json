@@ -60,22 +60,6 @@
       "h": "0d9b4467aa8f",
       "t": "مشهد ميناء خيالي مفتوح في PhotoCraft مع طبقة تعديل Brightness and Contrast. يؤدي سحب Brightness من 0 إلى 64 إلى تفتيح الصورة، ثم إعادته إلى 0 يعيدها إلى حالتها الأصلية."
     },
-    "rev:photocraft:slides[1].alt": {
-      "h": "71c70eb396e8",
-      "t": "حلقات بزوايا ظاهرة فوق موجة ناعمة في PhotoCraft"
-    },
-    "rev:photocraft:slides[2].alt": {
-      "h": "06dad348b9e9",
-      "t": "بومة لا تزال معظم خلفيتها ظاهرة في PhotoCraft"
-    },
-    "rev:photocraft:slides[3].alt": {
-      "h": "315eff785501",
-      "t": "تلوين شكل ورقة في دراسة حبر مبتكرة باستخدام PhotoCraft."
-    },
-    "rev:photocraft:slides[3].clip.alt": {
-      "h": "315eff785501",
-      "t": "تلوين شكل ورقة في دراسة حبر مبتكرة باستخدام PhotoCraft."
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "ملصق فضائي متعدد الطبقات مفتوح في PhotoCraft مع ظهور لوحة Layers"
@@ -85,12 +69,12 @@
       "t": "الملصق الفضائي متعدد الطبقات نفسه مفتوح في Photoshop"
     },
     "rev:photocraft:ps[0].alt": {
-      "h": "71c70eb396e8",
-      "t": "حلقات بزوايا ظاهرة فوق موجة ناعمة في PhotoCraft"
+      "h": "cde75b703f3f",
+      "t": "احتفظ PhotoCraft بكثير من الخلفية حول البومة بعد نقرة واحدة"
     },
     "rev:photocraft:ps[1].alt": {
-      "h": "f06e94cf71f2",
-      "t": "حلقات ناعمة فوق موجة ناعمة في Photoshop"
+      "h": "41b5f4c2f84b",
+      "t": "أزال Photoshop الخلفية حول البومة بنقرة واحدة"
     },
     "rev:photocraft:headline": {
       "h": "7cb207ee3157",
@@ -199,22 +183,6 @@
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
       "h": "9f86671ec5e0",
       "t": "**منحت الفرش الناعمة الكبيرة ضربات سلسة، لكن المنحنيات السريعة بفرشاة صلبة صغيرة جاءت بزوايا حادة.** استخدمنا الفأرة فقط."
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
-      "h": "a3deba6c417a",
-      "t": "ضربة ناعمة بثلاث حلقات فوق موجة ناعمة في Photoshop"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[1].alt": {
-      "h": "893b52e96699",
-      "t": "الحلقات نفسها بزوايا ظاهرة فوق موجة ناعمة بالقدر نفسه في PhotoCraft"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].alt": {
-      "h": "d41af8499c65",
-      "t": "لقطة مقرّبة لحلقات PhotoCraft المكوّنة من مقاطع مستقيمة قصيرة"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].detail": {
-      "h": "949eb4bfafb9",
-      "t": "عن قرب"
     },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
@@ -613,26 +581,10 @@
       "t": "، وهو محرر مجاني أزال معظم الخلفية خلف البومة نفسها."
     },
     "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "16c3c03b2ac5",
-      "t": "قُصّت البومة بنظافة في Photoshop، مع ظهور قناع طبقتها في لوحة Properties"
+      "h": "69afae2c877d",
+      "t": "البومة في PhotoCraft بعد رسم مربع حولها، مع بقاء الخلفية خلف الرأس وبين خصلات الأذنين"
     },
     "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "26613805c34c",
-      "t": "نقرة واحدة"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].alt": {
-      "h": "1f98bc2940c9",
-      "t": "البومة نفسها في PhotoCraft بعد نقرة واحدة، مع بقاء معظم الخلفية ملتصقة بها"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].detail": {
-      "h": "26613805c34c",
-      "t": "نقرة واحدة"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].alt": {
-      "h": "69afae2c877d",
-      "t": "البومة في PhotoCraft بعد رسم مربع حولها، مع بقاء الخلفية خلف الرأس وبين الأذنين"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].detail": {
       "h": "498b3f19aa47",
       "t": "باستخدام مربع"
     },
@@ -787,6 +739,14 @@
     "orig:photoshop:st:compositor-removing-objects.credit[2]": {
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
+    },
+    "rev:photocraft:ps[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:photocraft:ps[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     }
   }
 }

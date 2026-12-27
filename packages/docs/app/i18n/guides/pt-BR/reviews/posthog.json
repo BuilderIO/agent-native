@@ -129,8 +129,8 @@
       "t": "O PostHog mostra onde as pessoas desistem?"
     },
     "rev:posthog:story:funnels.body": {
-      "h": "98998e3d4b8a",
-      "t": "**Sim, e você pode ir do abandono a uma gravação do que aconteceu.** O PostHog conecta um funil, como visualização do produto, carrinho e checkout, às gravações de sessão das pessoas que desistiram. No gráfico do próprio PostHog da página inicial ao cadastro (dados de amostra), 403 pessoas visualizaram a página inicial, 42 chegaram à página de cadastro e 21 se cadastraram, então a maior queda aparece antes de alguém abrir uma gravação.\n\nAssim, o engenheiro não precisa adivinhar qual página deve conferir.\n\n**Não espere que os números correspondam aos do Amplitude logo de início.** O PostHog ignora etapas concluídas depois da data final do gráfico, então um cadastro feito na sexta-feira e convertido no sábado some de um gráfico que termina na sexta-feira. Confira o período antes de alguém relatar uma queda nos cadastros."
+      "h": "207b03d407a3",
+      "t": "**Sim, e você pode ir da desistência para uma gravação do que aconteceu.** O PostHog vincula um funil, como visualização do produto para carrinho para checkout, às gravações de sessão das pessoas que saíram. No gráfico próprio do PostHog da página inicial ao cadastro (dados de amostra), 403 pessoas visualizaram a página inicial, 42 chegaram à página de cadastro e 21 se cadastraram, então a maior queda fica visível antes que alguém abra uma gravação.\n\nIsso evita que um engenheiro precise adivinhar em qual página olhar.\n\n**Não espere que seus números coincidam com os do Amplitude no início.** O PostHog ignora etapas concluídas após a data final do gráfico, então um cadastro na sexta-feira que converte no sábado sai de um gráfico que termina na sexta-feira."
     },
     "rev:posthog:story:funnels.img[0].alt": {
       "h": "560c111a679d",
@@ -161,8 +161,8 @@
       "t": "página de preços"
     },
     "rev:posthog:story:experiments.b[1].t[2]": {
-      "h": "e0dc1e4a840e",
-      "t": " oferece o gráfico de resultados apenas nos planos Growth e Enterprise. Confira quais resultados estarão disponíveis antes de transferir um teste."
+      "h": "707683ce82d8",
+      "t": " oferece o gráfico de resultados apenas nos planos Growth e Enterprise."
     },
     "rev:posthog:story:experiments.b[2].t[0]": {
       "h": "a42be145a714",
@@ -205,8 +205,8 @@
       "t": "O PostHog custa menos que o Amplitude?"
     },
     "rev:posthog:qa[1][1]": {
-      "h": "fa064d28e0b4",
-      "t": "**Confira quantos eventos estão associados a uma pessoa.** Com 5 million eventos por mês, as tarifas publicadas pelo PostHog dão cerca de $153 se todos forem anônimos ou $560 se todos forem identificados. Por padrão, os eventos do servidor contam como identificados.\n\nO Amplitude informa $281 por mês para o mesmo volume, ou $225 por mês com cobrança anual."
+      "h": "2468dd240d10",
+      "t": "**Eventos identificados custam mais que os anônimos.** Com 5 milhões de eventos por mês, as taxas publicadas do PostHog ficam em cerca de $153 se todos forem anônimos ou $560 se todos forem identificados. Eventos de servidor contam como identificados por padrão.\n\nO Amplitude lista $281 por mês para o mesmo volume, ou $225 por mês no plano anual."
     },
     "rev:posthog:qa[1][2]": {
       "h": "3c4c5396b77a",
@@ -461,8 +461,8 @@
       "t": "O Amplitude e o PostHog incluem sinalizadores de recursos nos planos gratuitos."
     },
     "rev:posthog:note:replay-masking": {
-      "h": "7f5511f36779",
-      "t": "Confira o texto e os campos de formulário separadamente antes de gravar um formulário. Por padrão, tanto o PostHog quanto o Amplitude ocultam o que as pessoas digitam nos formulários, mas outros textos da página ainda podem aparecer."
+      "h": "c2eb4e240fc5",
+      "t": "**Os campos de formulário são mascarados por padrão; outros textos da página podem aparecer.** Tanto o PostHog quanto o Amplitude mascaram por padrão o que as pessoas digitam em formulários, enquanto outros textos na página ainda podem aparecer."
     },
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",
@@ -515,6 +515,14 @@
     "rev:posthog:slides[0].caption": {
       "h": "3507fcad4a93",
       "t": "Painel de métricas principais (dados de exemplo)."
+    },
+    "rev:posthog:win.alt": {
+      "h": "6f508b5e3d25",
+      "t": "Painel de documentação HogFlix do PostHog com espectadores ativos, tendências de visualização e um funil de teste gratuito (dados de exemplo)"
+    },
+    "rev:posthog:win.caption": {
+      "h": "144ef691967f",
+      "t": "Painel de documentação do PostHog (dados de exemplo)."
     }
   }
 }

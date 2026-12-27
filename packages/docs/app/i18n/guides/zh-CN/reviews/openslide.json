@@ -220,10 +220,6 @@
       "h": "3d77cf52fdb3",
       "t": "**简单的文字幻灯片导出给 PowerPoint 时文字保持可编辑，但表格和动画没有检查。**"
     },
-    "rev:openslide:story:share-the-deck.b[2].t[0]": {
-      "h": "57ca394b6d31",
-      "t": "两位用户反馈动画丢失，另一位用户遇到了表格编辑问题。如果客户需要在 PPTX 中保留这些元素，请用 PowerPoint 制作演示文稿。"
-    },
     "rev:openslide:qa[0][0]": {
       "h": "f3e9b810e3f7",
       "t": "可以导出可编辑的 PowerPoint 幻灯片吗？"
@@ -443,6 +439,14 @@
     "rev:openslide:note:tables": {
       "h": "612bb79aef77",
       "t": "PowerPoint 可以插入可编辑的表格。Open Slide 没有添加表格的按钮，但您或编程代理可以在幻灯片代码中编写表格。"
+    },
+    "rev:openslide:story:share-the-deck.b[3].t[0]": {
+      "h": "57ca394b6d31",
+      "t": "两位用户反馈动画丢失，另一位用户遇到了表格编辑问题。如果客户需要在 PPTX 中保留这些元素，请用 PowerPoint 制作演示文稿。"
+    },
+    "rev:openslide:story:share-the-deck.b[2].img[0].alt": {
+      "h": "1b6b90bba488",
+      "t": "Open Slide 导出的演示文稿，在 PowerPoint 中打开，SCIENCE 文本框被选中进行编辑"
     }
   }
 }

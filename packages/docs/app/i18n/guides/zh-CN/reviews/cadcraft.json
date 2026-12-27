@@ -81,8 +81,8 @@
       "t": "**把图纸发回使用 AutoCAD 的办公室存在风险。**即使看起来正确的图纸，返回时也可能出现更改。"
     },
     "rev:cadcraft:win.alt": {
-      "h": "0f927c5b575b",
-      "t": "CADCraft 中的样板示例，左侧圆形已选中，Properties 显示半径为 49、直径为 98"
+      "h": "08b01e2a4e94",
+      "t": "青色斜线填满 CADCraft 中的 Jubilee 背板，孔和槽保持清晰"
     },
     "rev:cadcraft:slides[0].alt": {
       "h": "76be905536fe",
@@ -225,12 +225,8 @@
       "t": "**您可以布置重复孔位、调整孔距，并标出孔周围的材料。**CADCraft 支持捕捉到中心点和交点，您还可以更改网格或圆形阵列中的间距或数量。"
     },
     "rev:cadcraft:story:draft-a-panel.b[1].t[0]": {
-      "h": "7c9d73e397b0",
-      "t": "我们的填充避开了孔洞，重新打开 DXF 后仍可编辑。图案在 PDF 上以黑色打印，但 CADCraft 无法导入 AutoCAD 的二进制打印样式来设置线宽。"
-    },
-    "rev:cadcraft:story:draft-a-panel.b[2].t[0]": {
-      "h": "7340baa51d6b",
-      "t": "如果某个详图需要不同比例，可以在图纸上放一个缩放视图，零件本身保持原尺寸。"
+      "h": "7b30debfcf44",
+      "t": "青色剖面线让孔保持清晰，重新打开 DXF 后仍可编辑。它在单色 PDF 中以黑色打印，不过 CADCraft 无法导入 AutoCAD 用于线宽的二进制绘图样式。"
     },
     "rev:cadcraft:story:check-a-hole.heading": {
       "h": "e1caf5850297",
@@ -241,12 +237,8 @@
       "t": "**选中圆即可读取其直径。**属性中同时显示半径和直径。"
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a277d78ee4d2",
-      "t": "左侧孔的测量值为 98 个绘图单位。只有当图纸使用毫米时，这才等于 98 mm。"
-    },
-    "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
-      "h": "7b3962586c36",
-      "t": "CADCraft 中选中了一块双通风口样板左侧的圆形，Properties 显示 Diameter 98.0000 和 Radius 49"
+      "h": "a6c2228c0abf",
+      "t": "在另一块双通风口板上，左侧孔的测量结果为 98 个绘图单位。只有当图纸使用毫米时，这才等于 98 mm。"
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
@@ -519,6 +511,30 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "LibreCAD 中的该部分现在显示为 47，台阶原本方正的肩部变成了斜边"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[3].t[0]": {
+      "h": "7340baa51d6b",
+      "t": "如果某个详图需要不同比例，可以在图纸上放一个缩放视图，零件本身保持原尺寸。"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[1]": {
+      "h": "32ebb1abcc1c",
+      "t": "（"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[2].img[0].alt": {
+      "h": "08b01e2a4e94",
+      "t": "青色斜线填满 CADCraft 中的 Jubilee 背板，孔和槽保持清晰"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[0]": {
+      "h": "bf6a4e981522",
+      "t": "Joshua Vasquez 制作的 Jubilee 背板"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[3]": {
+      "h": "75d0c45c6c13",
+      "t": "）。我们添加了剖面线。"
     }
   }
 }

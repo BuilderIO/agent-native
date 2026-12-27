@@ -133,12 +133,12 @@
       "t": "Excalidraw 是免費白板，可邀請來賓一起畫圖。他們**不用註冊，只要點連結就能加入**。"
     },
     "alt:miro:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 裡的上市計畫。Build 方塊被拖到右邊再拖回，箭頭保持附著。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
     },
     "alt:miro:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 裡的上市計畫。Build 方塊被拖到右邊再拖回，箭頭保持附著。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
     },
     "alt:miro:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -353,16 +353,16 @@
       "t": "改用後還能繼續編輯 Miro 看板嗎？"
     },
     "alt:miro:compat.body": {
-      "h": "2724d92c9035",
-      "t": "**存一份完成看板的副本來分享**，再在新工具裡重新開始即時作畫。"
+      "h": "a84369702ccb",
+      "t": "**整份 Miro 看板無法以可編輯檔案轉移。** Excalidraw 與 Mermaid Live Editor 都無法匯入 Miro 看板，因此新的即時繪圖需要在那裡從頭開始。"
     },
     "alt:miro:compat.evidence": {
       "h": "95d2e04f236c",
       "t": "Excalidraw 的移轉工具計畫"
     },
     "alt:miro:compat.table.takeaway": {
-      "h": "5c1f59f0a80a",
-      "t": "團隊還在編輯時，把原本放在 Miro 裡。兩個替代方案都沒有列出匯入整塊 Miro 白板的方法。"
+      "h": "bd3fce736b47",
+      "t": "**兩種替代方案都無法匯入整份 Miro 看板。** 只有 Mermaid 流程圖 (.mmd) 能以可編輯圖表形式移轉過來。"
     },
     "alt:miro:compat.table.caption": {
       "h": "e180eaf4bf65",

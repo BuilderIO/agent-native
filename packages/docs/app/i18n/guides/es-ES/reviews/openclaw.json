@@ -41,8 +41,8 @@
       "t": "**La edición que instala Get desactiva las tareas programadas y las apps de chat; la descarga propia de OpenClaw incluye ambas.** Manus explica cómo editar presentaciones y sitios web en la app, pero en la guía de OpenClaw no aparece un editor comparable."
     },
     "rev:openclaw:takeaway": {
-      "h": "bc9de631cc84",
-      "t": "**Elige la versión completa de OpenClaw si quieres gestionar tú mismo las tareas recurrentes.** Prueba una rutina y revisa la factura antes de añadir otras.\n\n**Quédate con Manus si necesitas que el trabajo continúe mientras el portátil está en reposo** y no tienes otro ordenador encendido. Manus las ejecuta en la nube."
+      "h": "b2c948461aa5",
+      "t": "**Elige la versión completa de OpenClaw si quieres gestionar tú mismo las tareas recurrentes.** Los costes de los modelos alojados varían mucho según el modelo, desde unos 25¢ a la semana con un modelo económico hasta unos $500 en el primer día de un usuario con un modelo caro.\n\n**Quédate con Manus si necesitas que el trabajo continúe mientras tu portátil está en suspensión** y no tienes otro ordenador que dejar encendido. Manus los ejecuta en la nube."
     },
     "rev:openclaw:feedback": {
       "h": "39d7f9a65e2e",
@@ -77,8 +77,8 @@
       "t": "**La edición de aquí es limitada.** La edición de Agent-Native tiene desactivadas las tareas programadas y las aplicaciones de chat. Pagas los costes de uso del modelo y decides a qué puede acceder el asistente."
     },
     "rev:openclaw:v.bad[1]": {
-      "h": "ce18ab5235ce",
-      "t": "**«Pregúntame» sigue permitiendo editar la carpeta de trabajo.** Puede modificar archivos allí, y las tareas programadas necesitan comprobaciones de permisos independientes."
+      "h": "7f6cfc6da40c",
+      "t": "**“Ask me” sigue permitiendo editar la carpeta de trabajo.** Puede modificar archivos allí, y las tareas programadas tienen permisos separados."
     },
     "rev:openclaw:v.bad[2]": {
       "h": "f2c369c8f737",
@@ -109,8 +109,8 @@
       "t": "¿Puede llevarse su trabajo de Manus?"
     },
     "rev:openclaw:compat.body": {
-      "h": "575d1fd338a3",
-      "t": "**Comprueba los permisos y lee cualquier skill de terceros** antes de activarla. Prueba una rutina recurrente antes de trasladar las demás."
+      "h": "11628d40169a",
+      "t": "**Las skills de terceros las publican los usuarios y se ejecutan con los accesos de tu asistente.** La propia documentación de OpenClaw advierte de que incluso “Ask me” permite editar dentro de la carpeta de trabajo, mientras que las tareas programadas se ejecutan con permisos separados."
     },
     "rev:openclaw:compat.evidence": {
       "h": "5c208aef75eb",
@@ -141,12 +141,12 @@
       "t": "Descargue los archivos de Manus en la carpeta de trabajo de OpenClaw. Un informe terminado no incluye la tarea que lo creó."
     },
     "rev:openclaw:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Documentado, no probado"
+      "h": "8df539ea23b8",
+      "t": "8 de 10 coincidieron exactamente"
     },
     "rev:openclaw:compat.table.row[1].c[1]": {
-      "h": "5f3f1545804a",
-      "t": "Ambos fabricantes documentan el mismo formato. No hemos probado a trasladar habilidades de una herramienta a la otra. Cuente con tener que editar las que usan una herramienta de Manus."
+      "h": "fe51cd8699b1",
+      "t": "OpenClaw leyó los 10 archivos locales de skills de Anthropic. Omitió el salto de línea final en dos descripciones, pero conservó todas las instrucciones. No ejecutamos las skills ni las movimos desde Manus."
     },
     "rev:openclaw:compat.table.row[2].c[0]": {
       "h": "5a57ad10221b",
@@ -177,8 +177,8 @@
       "t": "Si quieres recibir las alertas posteriores sobre las tarifas en una app de chat, necesitarás la descarga propia de OpenClaw y un ordenador que permanezca encendido."
     },
     "rev:openclaw:story:research.b[4].t[0]": {
-      "h": "813e21fa8f13",
-      "t": "La calidad depende del modelo que conectes. Comprueba los precios por tu cuenta antes de reservar."
+      "h": "73b27ac8c97f",
+      "t": "La calidad y la velocidad de la investigación dependen del modelo que conectes."
     },
     "rev:openclaw:story:research.credit[0]": {
       "h": "949b2bad4e06",
@@ -261,8 +261,8 @@
       "t": "**«Pregúntame» sigue permitiendo algunos cambios.** Puede editar archivos de la carpeta de trabajo y ejecutar comandos que ya hayas permitido."
     },
     "rev:openclaw:story:permissions.b[3].t[0]": {
-      "h": "c3438ddd3881",
-      "t": "Comprueba las tareas programadas por separado. Una persona propietaria contó que el asistente gastó un presupuesto de marketing en seguidores falsos en cuestión de minutos."
+      "h": "dbbb8135b55f",
+      "t": "**Las tareas programadas tienen sus propios permisos.** Un propietario dijo que el asistente gastó un presupuesto de marketing en seguidores falsos en pocos minutos."
     },
     "rev:openclaw:story:permissions.credit[0]": {
       "h": "949b2bad4e06",
@@ -341,8 +341,8 @@
       "t": "¿Es seguro OpenClaw?"
     },
     "rev:openclaw:qa[0][1]": {
-      "h": "67defb40448a",
-      "t": "**Usa un ordenador o una cuenta de usuario independientes y dale acceso solo a los archivos que necesita.** Está documentado que «Solo lectura» bloquea la edición de archivos y los comandos en ese chat, mientras que las tareas programadas requieren comprobaciones aparte."
+      "h": "66f3b810f349",
+      "t": "**Usa un ordenador o una cuenta de usuario separados y expón solo los archivos que necesita.** Está documentado que “Read only” bloquea la edición de archivos y los comandos en ese chat, mientras que las tareas programadas usan permisos separados."
     },
     "rev:openclaw:qa[0][2]": {
       "h": "6acd1f1ad09b",
@@ -353,8 +353,8 @@
       "t": "¿OpenClaw cuesta algo?"
     },
     "rev:openclaw:qa[1][1]": {
-      "h": "d6d6a5a713a1",
-      "t": "**La aplicación es gratis, pero los modelos alojados pueden cobrar por uso.** Una persona contó que pagaba unos 25¢ a la semana por tareas sencillas, después de gastar unos $10 en configurarlo; otra gastó unos $500 el primer día. Prueba una tarea y revisa la factura antes de programarla."
+      "h": "200f1842a3c9",
+      "t": "**La aplicación es gratuita, pero los modelos alojados cobran por uso.** Una persona informó de unos 25¢ a la semana por tareas pequeñas tras pagar unos $10 de configuración, mientras que otra gastó unos $500 el primer día con un modelo caro."
     },
     "rev:openclaw:qa[1][2]": {
       "h": "1936ea27ee84",
@@ -451,14 +451,6 @@
     "gr:reviews/openclaw:Manus:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
-    },
-    "gr:reviews/openclaw:OpenClaw:Compatibility.s": {
-      "h": "eb69c6b95a4d",
-      "t": "OpenClaw 2026.12.21 leyó los nombres, descripciones e instrucciones en 10 de 10 archivos de habilidades locales en cada una de tres ejecuciones. Escribimos los archivos nosotros, así que no hay calificación. No ejecutamos las habilidades ni transferimos chats desde Manus."
-    },
-    "gr:reviews/openclaw:OpenClaw:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
     },
     "gr:reviews/openclaw:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",

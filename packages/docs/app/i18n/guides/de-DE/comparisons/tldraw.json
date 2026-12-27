@@ -121,12 +121,12 @@
       "t": "Excalidraw ist ein kostenloses Whiteboard, mit dem Sie **ohne Konten gemeinsam skizzieren** können. Bewahren Sie vorhandene Boards in tldraw auf, da Excalidraw dessen Dateien nicht öffnen kann."
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Ein Startplan in Excalidraw. Die Build-Box wird nach rechts und zurück gezogen, und ihre Pfeile bleiben angehängt."
+      "h": "b73d1aee06a2",
+      "t": "Ein Zugriffs-Flussdiagramm mit geteiltem Link in Excalidraw. Die Raute „Has access?“ wird nach unten gezogen, alle drei verbundenen Pfeile folgen, dann wird alles auf den Anfang zurückgesetzt."
     },
     "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Ein Startplan in Excalidraw. Die Build-Box wird nach rechts und zurück gezogen, und ihre Pfeile bleiben angehängt."
+      "h": "b73d1aee06a2",
+      "t": "Ein Zugriffs-Flussdiagramm mit geteiltem Link in Excalidraw. Die Raute „Has access?“ wird nach unten gezogen, alle drei verbundenen Pfeile folgen, dann wird alles auf den Anfang zurückgesetzt."
     },
     "alt:tldraw:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -731,6 +731,10 @@
     "cmp:tldraw:trial.gn[AFFiNE]": {
       "h": "7ba1c703a94c",
       "t": "Diese Note stammt von einer Tafel mit 560 Bildern in den Web-Apps, offline nach dem Laden."
+    },
+    "alt:tldraw:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "Eine Seite namens Spring catalogue plan in AFFiNE mit einer Checkliste, einer kleinen Preistabelle und einem Foto eines alten Busses"
     }
   }
 }

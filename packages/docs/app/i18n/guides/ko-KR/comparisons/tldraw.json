@@ -121,12 +121,12 @@
       "t": "Excalidraw는 **계정 없이 함께 스케치할 수 있는** 무료 화이트보드입니다. Excalidraw는 tldraw 파일을 열 수 없으므로 기존 보드는 tldraw에 보관하세요."
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw의 출시 계획. Build 상자가 오른쪽으로 끌려갔다 돌아오고 화살표는 붙어 남습니다."
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw에서 공유 링크 액세스 흐름도를 보여준다. Has access? 마름모를 아래로 끌면 연결된 화살표 세 개가 모두 따라오고, 이후 실행 취소로 처음 위치로 돌아온다."
     },
     "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw의 출시 계획. Build 상자가 오른쪽으로 끌려갔다 돌아오고 화살표는 붙어 남습니다."
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw에서 공유 링크 액세스 흐름도를 보여준다. Has access? 마름모를 아래로 끌면 연결된 화살표 세 개가 모두 따라오고, 이후 실행 취소로 처음 위치로 돌아온다."
     },
     "alt:tldraw:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -731,6 +731,10 @@
     "cmp:tldraw:trial.gn[AFFiNE]": {
       "h": "7ba1c703a94c",
       "t": "이 등급은 로딩 후 오프라인 상태의 웹 앱에서 그림 560개가 있는 보드 하나로 측정한 것입니다."
+    },
+    "alt:tldraw:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "체크리스트, 작은 가격 표, 낡은 버스 사진이 있는 AFFiNE의 Spring catalogue plan 페이지"
     }
   }
 }

@@ -109,16 +109,12 @@
       "t": "SolidCraft 是免費的開源建模工具，並提供**可回頭查看的編輯時間軸**，可在瀏覽器中使用。"
     },
     "alt:solidworks:app:solidcraft.slides[0].alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft 中的灰色板件，上方有凸起的圓柱和兩個孔。拖曳時，視角繞著零件轉過約三分之一圈，再回到起始位置。"
-    },
-    "alt:solidworks:app:solidcraft.slides[0].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft 中的灰色板件，上方有凸起的圓柱和兩個孔。拖曳時，視角繞著零件轉過約三分之一圈，再回到起始位置。"
-    },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
       "h": "5fece645ebce",
       "t": "SolidCraft 中剖開的零件，可看見內部，剖切面以剖面線標示"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].alt": {
+      "h": "bc379eb6efb9",
+      "t": "SolidCraft 中的灰色板件，上方有凸起的圓柱和兩個孔。拖曳時，視角繞著零件轉過約三分之一圈，再回到起始位置。"
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "875e54cc893a",
@@ -461,12 +457,12 @@
       "t": "FreeCAD 中，孔內螺旋螺紋的近距離畫面"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
-      "h": "63fed8b55d21",
-      "t": "將工程圖送到工廠前，應該檢查哪些項目？"
+      "h": "d662a2760e1c",
+      "t": "FreeCAD 施工圖還缺少什麼？"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "87841f775c1f",
-      "t": "我們的 FreeCAD 工程圖在 PDF 中保留了全部四個視圖和六個尺寸。送出前請**檢查標題欄中的範例材料和公差值**。我們的圖面仍需要補上孔位標註和凹槽深度。在另一個支架上，我們檢查了兩個零件是否重疊。藍色月牙形區域標示它們在該位置會互相碰撞的地方。我們沒有測試完整的移動範圍。"
+      "h": "176e5059e2c5",
+      "t": "**FreeCAD 的圖紙範本在標題列中預設填了佔位用的材質和公差數值。**我們匯出的 PDF 保留了全部四個視圖和六個尺寸，但仍缺少孔位標註和凹袋深度。\n\nFreeCAD 也能標示兩個選取零件在固定位置的重疊處，如圖中的藍色新月形所示。我們沒有測試在完整運動範圍內的碰撞偵測。"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
@@ -791,6 +787,14 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
+      "h": "bc379eb6efb9",
+      "t": "SolidCraft 中的灰色板件，上方有凸起的圓柱和兩個孔。拖曳時，視角繞著零件轉過約三分之一圈，再回到起始位置。"
+    },
+    "alt:solidworks:app:solidcraft.slides[0].caption": {
+      "h": "05c4669b86cc",
+      "t": "一個零件被剖開以顯示其內部。"
     }
   }
 }

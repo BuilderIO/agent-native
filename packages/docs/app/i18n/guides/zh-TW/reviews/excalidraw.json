@@ -248,10 +248,6 @@
       "h": "aa62c1d75920",
       "t": "**在流程圖中移動一個步驟，不必重新連接箭頭。** 如果團隊也需要在白板上追蹤後續任務，Miro 會更合適。"
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 上的上線計畫。將「Build」方框拖到右側再拖回來，箭頭仍會連在方框上。"
-    },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
       "t": "要在哪裡保存一系列繪圖？"
@@ -559,6 +555,10 @@
     "hl:excalidraw[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
+      "h": "b3c6bdc555c6",
+      "t": "在 Excalidraw 中將 Triage 方塊往上拖曳後的三步驟錯誤分類流程圖，從 File report 和到 Ship fix 的箭頭仍保持連接"
     }
   }
 }

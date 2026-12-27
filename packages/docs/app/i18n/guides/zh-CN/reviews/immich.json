@@ -117,8 +117,8 @@
       "t": "可以把 Google Photos 照片库迁移到 Immich 吗？"
     },
     "rev:immich:compat.body": {
-      "h": "2603f26eb509",
-      "t": "**删除任何内容前，请检查所有 Takeout 下载文件。** 大型照片库可能分散在多个文件中，因此请核对已编辑照片的日期和说明，并找出您不想丢失的旧照片。"
+      "h": "8d5ab79008c4",
+      "t": "**Google Takeout 导出可能需要多个下载文件。** 一位 Google Photos 用户反映，Takeout 漏掉了部分照片。"
     },
     "rev:immich:compat.evidence": {
       "h": "b8373b0a951a",
@@ -129,8 +129,8 @@
       "t": "迁移内容"
     },
     "rev:immich:compat.table.takeaway": {
-      "h": "f0e19e03f2b4",
-      "t": "确认照片、相册和说明都已迁移后，再停用 Google Photos。我们尚未测试迁移过程。"
+      "h": "4fa580356668",
+      "t": "**我们尚未测试 Google Photos 的迁移。** 我们不确定每张照片、相册和说明文字是否都能迁移到 Immich。"
     },
     "rev:immich:compat.table.col[0]": {
       "h": "6e7d50e84f47",

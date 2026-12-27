@@ -109,8 +109,8 @@
       "t": "Ce que vous transférez"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "1c228903bfd7",
-      "t": "Essayez d’abord avec un seul projet. Vérifiez les dates récurrentes et configurez à nouveau les rappels avant d’arrêter d’utiliser Todoist."
+      "h": "ea7077a3312d",
+      "t": "Les sections, les rappels, les fichiers joints, les tâches terminées et les libellés de sous-tâches restent en arrière lors de l’import, et les fichiers CSV Todoist ne peuvent pas être lus."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

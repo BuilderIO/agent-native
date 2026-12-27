@@ -141,8 +141,8 @@
       "t": "**Brave には独自の同期があります。** タブを電話で見たい場合、そこにも Brave が必要です。人間であることの確認を多く見るようになったと報告する人もいます。"
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "24924880501c",
-      "t": "ローカルの Larkhollow Journal ページの上に Shields パネルが開いた Brave で、Shields がオン、ブロックされたトラッカー、広告などを示しています (0件)"
+      "h": "8d8b2c6a7a82",
+      "t": "Shields パネルをローカルのスケジュール ページの上に開いた Brave で、Shields が有効で、トラッカー 5 件、広告、その他がブロックされていることと、展開した詳細オプションが表示されています。"
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -284,14 +284,6 @@
       "h": "23a3bd8b5611",
       "t": "NASA／ビル・アンダース"
     },
-    "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Zen での架空の Harbor Home ページで、左にサイドバーのタブがあります。ページが番号付きメモを下にスクロールし、止まり、上に戻ります。"
-    },
-    "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Zen での架空の Harbor Home ページで、左にサイドバーのタブがあります。ページが番号付きメモを下にスクロールし、止まり、上に戻ります。"
-    },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
       "t": "**Zen はタブをサイドバーにまとめ、プロジェクトごとにワークスペースを用意します。**小さなタブが並ぶ列を探し回らずに仕事用から自宅用へ切り替えられますが、必要な拡張機能の Firefox 版が必要です。"
@@ -317,8 +309,8 @@
       "t": "**Zen の電話アプリはありません。** 電話では同じ Mozilla アカウントで Firefox を使えます。"
     },
     "alt:google-chrome:app:zen.rev.bad[2]": {
-      "h": "89bee1b7cd6e",
-      "t": "**まず日常のサイトを試してください。** インタラクティブなサイトが Zen で見た目が間違っていたと言います。メモリを使うことがあると言います。"
+      "h": "fe236be93f16",
+      "t": "**ある人については Zen でインタラクティブなサイトの見え方がおかしく、別の人については Zen がメモリを消費することがありました。**"
     },
     "alt:google-chrome:app:zen.rev.q[0].text": {
       "h": "ebf48108fc57",

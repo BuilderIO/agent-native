@@ -141,8 +141,8 @@
       "t": "**Brave hat seine eigene Synchronisierung.** Wenn Sie Ihre Tabs auf dem Telefon wollen, brauchen Sie Brave dort auch. Eine Person berichtet außerdem von mehr Prüfungen, ob sie ein Mensch ist."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "24924880501c",
-      "t": "Brave mit offenem Shields-Panel über der lokalen Larkhollow-Journal-Seite. Es zeigt Shields aktiv und 0 blockierte Tracker, Werbeanzeigen und mehr"
+      "h": "8d8b2c6a7a82",
+      "t": "Brave mit geöffnetem Shields-Panel über einer lokalen Zeitplanseite, mit aktiviertem Shields, 5 blockierten Trackern, Anzeigen und mehr sowie den aufgeklappten erweiterten Optionen"
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -284,14 +284,6 @@
       "h": "23a3bd8b5611",
       "t": "NASA/Bill Anders"
     },
-    "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Eine erfundene Harbor-Home-Seite in Zen mit den Tabs in einer Seitenleiste links. Die Seite scrollt durch nummerierte Notizen nach unten, hält an und kehrt dann nach oben zurück."
-    },
-    "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Eine erfundene Harbor-Home-Seite in Zen mit den Tabs in einer Seitenleiste links. Die Seite scrollt durch nummerierte Notizen nach unten, hält an und kehrt dann nach oben zurück."
-    },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
       "t": "**Zen zeigt Ihre Tabs in einer Seitenleiste an und bietet jedem Projekt einen eigenen Arbeitsbereich.** Sie können zwischen Arbeit und Zuhause wechseln, ohne eine Reihe winziger Tabs durchsuchen zu müssen. Für Ihre wichtigen Erweiterungen benötigen Sie jedoch Firefox-Versionen."
@@ -317,8 +309,8 @@
       "t": "**Es gibt keine Zen-Telefon-App.** Sie können Firefox auf Ihrem Telefon mit demselben Mozilla-Konto nutzen."
     },
     "alt:google-chrome:app:zen.rev.bad[2]": {
-      "h": "89bee1b7cd6e",
-      "t": "**Testen Sie zuerst Ihre alltäglichen Seiten.** Eine Person sagt, interaktive Seiten sahen in Zen falsch aus. Eine andere sagt, Zen verbraucht manchmal ihren Speicher."
+      "h": "fe236be93f16",
+      "t": "**Interaktive Seiten sahen für eine Person in Zen falsch aus, und Zen verbraucht für eine andere manchmal viel Speicher.**"
     },
     "alt:google-chrome:app:zen.rev.q[0].text": {
       "h": "ebf48108fc57",

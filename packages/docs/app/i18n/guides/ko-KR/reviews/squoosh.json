@@ -29,8 +29,8 @@
       "t": "**두 앱 모두 사진을 끌어다 놓을 수 있지만, 설정은 TinyPNG가 선택합니다.** Squoosh에서는 품질을 조정하면서 압축된 사진과 원본을 비교할 수 있습니다."
     },
     "rev:squoosh:result": {
-      "h": "6f4eacaeedca",
-      "t": "사진이 페이지에 필요한 것보다 넓다면 화질을 낮추기 전에 크기를 조정하세요. 사람들이 실제로 보게 될 크기에서 세부 표현을 확인하고, 출력 파일 크기도 살펴보세요. 화질을 100%로 높이면 원본보다 파일이 커질 수 있습니다."
+      "h": "f75a80488744",
+      "t": "화질을 낮추기 전에 넓은 사진을 리사이즈하면 흐림이 덜하면서 용량을 더 줄이는 경우가 많습니다. 화질을 100%까지 올리면 원본보다 파일이 더 커질 수 있습니다."
     },
     "rev:squoosh:snag": {
       "h": "235c2f0a007e",
@@ -121,8 +121,8 @@
       "t": "준비할 항목"
     },
     "rev:squoosh:compat.table.takeaway": {
-      "h": "6984d7ccd61f",
-      "t": "원본은 보관하고, 사진이 열리지 않으면 먼저 JPEG 사본으로 내보내세요."
+      "h": "5213e58a46ac",
+      "t": "**HEIC 지원은 브라우저에 따라 달라지며, SVG는 평면 픽셀로 저장됩니다.** 먼저 JPEG 복사본으로 내보내면 Chrome의 HEIC 제한을 우회할 수 있습니다."
     },
     "rev:squoosh:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "OxiPNG/WebP는 투명도를 유지합니다"
     },
     "rev:squoosh:compat.table.row[2].c[1]": {
-      "h": "f88e31f0e954",
-      "t": "**JPEG는 투명한 배경을 유지할 수 없습니다**. Reduce palette가 켜져 있다면 저장하기 전에 가장자리와 색상을 확인하세요."
+      "h": "700b9b86b7f3",
+      "t": "**JPEG는 투명 배경을 유지할 수 없습니다.** Reduce palette를 켜면 색상이 줄고 부드러운 가장자리에 밴딩이 생길 수 있습니다."
     },
     "rev:squoosh:story:quality.heading": {
       "h": "1e5ec8d296b9",
@@ -177,8 +177,8 @@
       "t": "로고의 투명도가 유지될까요?"
     },
     "rev:squoosh:story:transparent.b[0].t[0]": {
-      "h": "fc0a6fe8a757",
-      "t": "**투명한 배경을 유지하려면 OxiPNG 또는 WebP를 사용하세요.** JPEG는 투명도를 저장할 수 없고, Reduce palette를 켜면 부드러운 그림자나 그라데이션에 띠가 생길 수 있으니, 저장하기 전에 전체 크기로 가장자리를 확인하세요. 저희가 만든 투명한 로고는 OxiPNG로 저장하면 46.8 kB에서 21.3 kB로, 무손실 WebP로 저장하면 18.1 kB로 줄었고, 모든 픽셀의 투명도는 원본과 같았습니다."
+      "h": "97568a4f75c8",
+      "t": "**OxiPNG와 무손실 WebP는 모든 픽셀에서 동일한 투명도를 유지했습니다** (46.8 kB 로고를 21.3 kB와 18.1 kB로 줄였습니다). JPEG는 투명도를 버리고, Reduce palette를 켜면 부드러운 그림자나 그라디언트에 밴딩이 생길 수 있습니다."
     },
     "rev:squoosh:story:many-images.heading": {
       "h": "7d1b5f3479af",
@@ -425,8 +425,8 @@
       "t": "Google은 Google LLC의 상표입니다. 이 리뷰는 Google의 보증을 받지 않으며 Google과 아무런 제휴 관계가 없습니다."
     },
     "rev:squoosh:compat.body": {
-      "h": "697c1db2c301",
-      "t": "**AVIF나 JPEG XL로 변환하기 전에 사본을 보관하세요.** Squoosh는 아직 JPEG XL을 베타로 표시하며, Android 사용자 한 명은 AVIF로 전환할 때 메모리 오류가 났다고 전했습니다."
+      "h": "02b225b4d8ff",
+      "t": "**AVIF와 JPEG XL은 Squoosh에서 아직 다듬어지지 않은 부분이 있습니다.** Squoosh는 여전히 JPEG XL을 베타로 표시하고 있으며, Android 사용자 한 명은 AVIF로 전환할 때 메모리 오류를 보고했습니다."
     },
     "rev:squoosh:compat.table.row[3].c[0]": {
       "h": "b4a94b7abf29",
@@ -529,8 +529,8 @@
       "t": "TinyPNG 무료 웹사이트는 5 MB까지 지원하지만, 개발자 도구는 최대 500 MB까지 처리할 수 있습니다(무료 사진 월 500장). Squoosh에는 제한이 없지만, 휴대전화에서는 AVIF를 대용량으로 내보낼 때 메모리 제한에 걸릴 수 있습니다."
     },
     "rev:squoosh:note:convert-to-jpeg-xl": {
-      "h": "7f9a7d047200",
-      "t": "둘 다 JPEG XL로 변환할 수 있습니다. Squoosh는 아직 JPEG XL을 베타로 표시하므로 오래된 브라우저용 JPEG 사본을 보관하세요."
+      "h": "feb0aea19551",
+      "t": "둘 다 JPEG XL로 변환됩니다. Squoosh는 여전히 JPEG XL을 베타로 표시하고 있으며, 오래된 브라우저에서는 열리지 않을 수 있습니다."
     },
     "hl:squoosh[0].text": {
       "h": "347604a87c15",
@@ -569,8 +569,8 @@
       "t": " 모드입니다. 이 파란색 배경은 모드의 미리보기 합성이지, Squoosh의 기본 투명도 내보내기는 아닙니다."
     },
     "rev:squoosh:story:transparent.b[3].t[0]": {
-      "h": "2f9cd12a12ce",
-      "t": "사이트에서 투명한 로고를 JPEG로 요구하는 경우, Agent-Native의 선택 기능인 Choose background 모드를 사용하면 내보내기 전에 로고를 정확한 16진수 색상 위에 합성할 수 있습니다. SVG를 가져왔다면 원본 SVG를 보관하세요. Squoosh는 편집 가능한 벡터 대신 픽셀 이미지를 저장합니다."
+      "h": "a2beb1d78c91",
+      "t": "사이트에서 투명 로고에 JPEG를 요구한다면, Agent-Native의 선택 사항인 Choose background 모드가 내보내기 전에 로고를 정확한 헥스 색상에 합성합니다. Squoosh는 가져온 SVG를 편집 가능한 벡터가 아니라 평면 픽셀 이미지로 저장합니다."
     },
     "rev:squoosh:story:transparent.b[4].img[0].alt": {
       "h": "2b5004d340bf",

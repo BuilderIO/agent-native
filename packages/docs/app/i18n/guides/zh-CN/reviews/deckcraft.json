@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:deckcraft:tradeoff": {
-      "h": "d136f5ac6c2d",
-      "t": "**请排练那些逐步呈现内容的幻灯片。**DeckCraft 仅支持部分 PowerPoint 动画。\n\nDeckCraft 列出了一个 MCP 服务器，可让编程代理编辑幻灯片。若要使用 PowerPoint 宏，您仍需使用 PowerPoint，因为 DeckCraft 无法打开 .pptm 文件。"
+      "h": "c2a1af7cec2b",
+      "t": "**DeckCraft 只支持部分 PowerPoint 动画。** 逐级构建的幻灯片可能会丢失步骤。\n\nDeckCraft 列出了一个 MCP 服务器，可以让编程智能体编辑幻灯片。PowerPoint 宏仍需要 PowerPoint，因为 DeckCraft 无法打开 .pptm 文件。"
     },
     "rev:deckcraft:takeaway": {
       "h": "ecb440232039",
@@ -73,12 +73,12 @@
       "t": "**公司字体可能会变化。**您在这里安装的版本无法使用电脑上的字体。Mac 版 DeckCraft 可以使用。"
     },
     "rev:deckcraft:v.bad[1]": {
-      "h": "cdfb3c8c5c5d",
-      "t": "**请备份包含嵌入数据的图表。**DeckCraft 自己的测试显示，编辑图表可能会移除其 Excel 工作簿。"
+      "h": "03d9d9b64fe4",
+      "t": "**编辑嵌入数据的图表可能会删除其 Excel 工作簿。** DeckCraft 自家测试发现，编辑图表后嵌入数据就消失了。"
     },
     "rev:deckcraft:v.bad[2]": {
-      "h": "852166af73e8",
-      "t": "**连接好演示屏幕后进行彩排。**有人报告过应用崩溃、视频无法播放，以及演讲者备注显示在观众屏幕上的问题。"
+      "h": "951d4365636e",
+      "t": "**已有崩溃、视频无法播放和演讲者备注出现在观众屏幕上的报告。**"
     },
     "rev:deckcraft:v.bad[3]": {
       "h": "252e6cb76583",
@@ -137,8 +137,8 @@
       "t": "您提供的材料"
     },
     "rev:deckcraft:compat.table.takeaway": {
-      "h": "c89931274b3b",
-      "t": "请保留原文件，直到同事确认仍能编辑图表数据。"
+      "h": "195ac04782c2",
+      "t": "**编辑图表可能会删除其链接的 Excel 工作簿。**"
     },
     "rev:deckcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -381,8 +381,8 @@
       "t": "GitHub，2026 年"
     },
     "rev:deckcraft:note:editable-pptx-files": {
-      "h": "fde81b151fe7",
-      "t": "DeckCraft 可以打开和保存 PPTX 文件。如需将修改内容发回，请在副本上操作。"
+      "h": "943ecd89c86e",
+      "t": "DeckCraft 可以打开和保存 PPTX 文件，但编辑可能会丢失嵌入的图表数据和部分动画。"
     },
     "rev:deckcraft:note:live-editing": {
       "h": "8bea2a5a4be1",
@@ -417,8 +417,8 @@
       "t": "在 DeckCraft 的幻灯片上发表评论。"
     },
     "rev:deckcraft:note:slide-transitions": {
-      "h": "44859928df1a",
-      "t": "**有些效果在 DeckCraft 中看起来不同。**"
+      "h": "66b2b0c29ef1",
+      "t": "某些效果在 DeckCraft 中看起来不一样。"
     },
     "rev:deckcraft:note:font-replacement": {
       "h": "f419f559bfe9",

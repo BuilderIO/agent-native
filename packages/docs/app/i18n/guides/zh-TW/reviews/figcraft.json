@@ -449,8 +449,8 @@
       "t": "Figma 的 AI 有使用額度限制。只有 FigCraft 桌面應用程式有 Agent 分頁，可使用您自己的 AI 帳戶；我們尚未測試這項功能。"
     },
     "rev:figcraft:note:own-ai": {
-      "h": "149a59b321fc",
-      "t": "Figma 列出了 AI 模型與額度限制，但我們查閱的頁面並未說明是否能連結自己的 AI 帳號。只有 FigCraft 的桌面版應用程式可讓您連結自己的帳號，但我們尚未實際測試過。"
+      "h": "8c0781e9bc04",
+      "t": "你可以連接外部 AI 代理來編輯 Figma 設計。我們無法確認你是否能以自己的帳戶使用 Figma 內建的 AI。在 FigCraft 中，只有桌面應用程式能讓你連接自己的帳戶。我們尚未試過那種連接。"
     },
     "rev:figcraft:note:own-files": {
       "h": "2292cab23512",

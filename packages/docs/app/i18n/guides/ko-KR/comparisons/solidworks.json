@@ -109,16 +109,12 @@
       "t": "SolidCraft는 브라우저에서 **다시 살펴볼 수 있는 편집 기록**을 제공하는 무료 오픈소스 모델링 프로그램입니다."
     },
     "alt:solidworks:app:solidcraft.slides[0].alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft의 회색 판에 솟아 있는 원통 하나와 구멍 두 개가 있습니다. 드래그하면 부품을 중심으로 시점이 약 3분의 1바퀴 돌아간 뒤 처음 위치로 돌아옵니다."
-    },
-    "alt:solidworks:app:solidcraft.slides[0].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft의 회색 판에 솟아 있는 원통 하나와 구멍 두 개가 있습니다. 드래그하면 부품을 중심으로 시점이 약 3분의 1바퀴 돌아간 뒤 처음 위치로 돌아옵니다."
-    },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
       "h": "5fece645ebce",
       "t": "내부를 보여 주도록 절단한 SolidCraft 부품. 절단면에는 해칭이 표시되어 있습니다."
+    },
+    "alt:solidworks:app:solidcraft.slides[1].alt": {
+      "h": "bc379eb6efb9",
+      "t": "SolidCraft의 회색 판에 솟아 있는 원통 하나와 구멍 두 개가 있습니다. 드래그하면 부품을 중심으로 시점이 약 3분의 1바퀴 돌아간 뒤 처음 위치로 돌아옵니다."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "875e54cc893a",
@@ -461,12 +457,12 @@
       "t": "FreeCAD에서 구멍 안의 나사산을 가까이서 본 모습"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
-      "h": "63fed8b55d21",
-      "t": "도면을 작업장에 보내기 전에 무엇을 확인해야 하나요?"
+      "h": "d662a2760e1c",
+      "t": "FreeCAD 제작 도면에는 아직 무엇이 필요할까요?"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "87841f775c1f",
-      "t": "FreeCAD 도면을 PDF로 내보내니 네 가지 뷰와 치수 여섯 개가 모두 남았습니다. 보내기 전에 **표제란의 예시 재료와 공차 값을 확인하세요**. 저희 도면에는 구멍 주석과 포켓 깊이도 추가해야 했습니다. 별도의 브래킷에서는 두 부품이 겹치는지 확인했습니다. 파란 초승달 모양은 해당 위치에서 부품끼리 충돌하는 부분을 보여 줍니다. 전체 가동 범위는 테스트하지 않았습니다."
+      "h": "176e5059e2c5",
+      "t": "**FreeCAD 도면 템플릿은 제목 블록에 자리 표시자 재질 및 공차 값과 함께 제공됩니다.** 내보낸 PDF에는 네 개의 뷰와 여섯 개의 치수가 모두 유지되었지만, 구멍 주석과 포켓 깊이는 여전히 필요했습니다.\n\nFreeCAD는 고정 위치에서 두 개의 선택한 부품이 겹치는 부분을 강조 표시할 수도 있습니다. 여기서는 파란색 초승달 모양으로 표시됩니다. 전체 동작 범위에 걸친 충돌 감지는 테스트하지 않았습니다."
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
@@ -791,6 +787,14 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
+      "h": "bc379eb6efb9",
+      "t": "SolidCraft의 회색 판에 솟아 있는 원통 하나와 구멍 두 개가 있습니다. 드래그하면 부품을 중심으로 시점이 약 3분의 1바퀴 돌아간 뒤 처음 위치로 돌아옵니다."
+    },
+    "alt:solidworks:app:solidcraft.slides[0].caption": {
+      "h": "05c4669b86cc",
+      "t": "내부를 보여주도록 잘라낸 부품."
     }
   }
 }

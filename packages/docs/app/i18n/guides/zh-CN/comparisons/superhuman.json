@@ -117,8 +117,8 @@
       "t": "**稍后发送不是一个钟。** Send Later 按钮把消息存着稍后发，而不是现在发。我们在内置应用里没找到挑时间选项。"
     },
     "alt:superhuman:app:thunderbird.rev.bad[2]": {
-      "h": "89e475ee70af",
-      "t": "**依赖工作账户前先确认。** 设置时能找到 Microsoft Exchange 和 Office 365 服务器，雇主仍可能需要允许另一个邮件应用。"
+      "h": "f84c8cf8c056",
+      "t": "**设置时能找到 Exchange 和 Office 365 服务器。** 你的雇主可能仍需允许使用其他邮件应用。"
     },
     "alt:superhuman:app:thunderbird.rev.qa[0].q": {
       "h": "a9591a1709d5",
@@ -177,8 +177,8 @@
       "t": "**您可以用键盘整理邮件。** 它的代码将 J 和 K 或方向键设为浏览对话，将 E 设为归档，将 R 设为回复。"
     },
     "alt:superhuman:app:mail.rev.bad[0]": {
-      "h": "f678ec09a031",
-      "t": "**先确认您的工作邮箱在哪里。** Agent-Native Mail 仅连接 Gmail。如果您使用 Microsoft 365，可以选择 Thunderbird 或继续使用 Superhuman。"
+      "h": "430aa631c26a",
+      "t": "**Agent-Native Mail 只能连接 Gmail。** Microsoft 365 邮件需要使用 Thunderbird 或 Superhuman。"
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
       "h": "d885432ae24e",

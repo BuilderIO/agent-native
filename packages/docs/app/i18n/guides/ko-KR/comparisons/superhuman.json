@@ -117,8 +117,8 @@
       "t": "**나중에 보내기는 시계가 아닙니다.** 나중에 보내기 버튼은 지금 보내지 않고 나중에 보내도록 메시지를 저장합니다. 내장 앱에서는 시간을 지정해 보내는 옵션을 찾지 못했습니다."
     },
     "alt:superhuman:app:thunderbird.rev.bad[2]": {
-      "h": "89e475ee70af",
-      "t": "**업무 계정을 쓰기 전에 확인하세요.** 설정 과정에서 Microsoft Exchange와 Office 365 서버를 찾을 수 있지만, 고용주가 다른 메일 앱을 여전히 허용해야 할 수 있습니다."
+      "h": "f84c8cf8c056",
+      "t": "**설정 과정에서 Exchange와 Office 365 서버를 찾는다.** 고용주가 다른 메일 앱을 여전히 허용해야 할 수도 있다."
     },
     "alt:superhuman:app:thunderbird.rev.qa[0].q": {
       "h": "a9591a1709d5",
@@ -177,8 +177,8 @@
       "t": "**키보드로 메일을 분류할 수 있습니다.** 코드에서 J와 K 또는 화살표 키로 대화 사이를 이동하고, E로 보관하며, R로 답장하도록 설정되어 있습니다."
     },
     "alt:superhuman:app:mail.rev.bad[0]": {
-      "h": "f678ec09a031",
-      "t": "**업무용 메일이 어디에 있는지 확인하세요.** Agent-Native Mail은 Gmail에만 연결됩니다. Microsoft 365를 사용한다면 Thunderbird를 선택하거나 Superhuman을 계속 사용하세요."
+      "h": "430aa631c26a",
+      "t": "**Agent-Native Mail은 Gmail에만 연결된다.** Microsoft 365 메일은 Thunderbird나 Superhuman이 필요하다."
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
       "h": "d885432ae24e",

@@ -81,8 +81,8 @@
       "t": "**別指望能快速修好。** StackEdit 從 2025 年 12 月到 2026 年 11 月沒有發布任何版本；使用者在 2025 年回報筆記遺失，並於 2026 年回報字母重複及空格消失。"
     },
     "rev:stackedit:v.bad[3]": {
-      "h": "be2139443bd4",
-      "t": "**請確認備份可正常使用。**有人回報 Google 封鎖了雲端硬碟的存取權。請先試著同步一則即使遺失也無妨的短筆記，再確認能否開啟副本。"
+      "h": "9f429f15a3c5",
+      "t": "**Google 已封鎖部分使用者的 Drive 存取權。**你的筆記同步取決於該存取權保持開啟。"
     },
     "rev:stackedit:method[0][0]": {
       "h": "f81823856a7f",
@@ -105,8 +105,8 @@
       "t": "匯入內容"
     },
     "rev:stackedit:compat.table.takeaway": {
-      "h": "dfb3f699491d",
-      "t": "先試著匯入單頁副本，並將工作中的檔案保存在瀏覽器以外的地方。"
+      "h": "ca06fc58c727",
+      "t": "**長檔案會在 250,000 字元處截斷，存放在檔案旁的圖片也不會跟著過來。**"
     },
     "rev:stackedit:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -129,8 +129,8 @@
       "t": "在 250,000 個字元處截斷"
     },
     "rev:stackedit:compat.table.row[1].c[1]": {
-      "h": "617de684a99c",
-      "t": "未登入時，長檔案只會保留前 250,000 個字元。**取代原始檔案前，請先檢查結尾**。"
+      "h": "6f3d66e28686",
+      "t": "登出時，長檔案只會保留前 250,000 字元，所以長檔案的結尾根本不存在。"
     },
     "rev:stackedit:compat.table.row[2].c[0]": {
       "h": "3a574e3ebd11",
@@ -185,8 +185,8 @@
       "t": "StackEdit 能和 Google 雲端硬碟或 Dropbox 同步嗎？"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "3d5c57b7c227",
-      "t": "**StackEdit 列出兩者，但依賴同步前請先檢查第一份副本。**開啟 Synchronize 查看可新增哪些帳戶。我們未連接任何帳戶，也未測試傳輸。"
+      "h": "4e6ee797eefc",
+      "t": "**StackEdit 列出 Google Drive 和 Dropbox 同步，但我們沒有連接帳戶，也沒有測試傳輸。**"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
@@ -445,16 +445,12 @@
       "t": "**存放在 Markdown 檔案旁邊的圖片不會一起帶過去**，因此分享前請檢查含圖片的頁面。"
     },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "6928161beaeb",
-      "t": "Mermaid 圖表可能會以程式碼形式顯示，我們其中一個檔案的四個圖表都是如此。分享頁面前請先檢查閱讀檢視畫面。如果您會把圖片放在文章旁邊，Typora 會更適合您。"
+      "h": "4b5028654a38",
+      "t": "Mermaid 圖表可能會顯示成程式碼，我們一個檔案中的四個全都這樣。如果文字旁的圖片對你很重要，Typora 更適合你。"
     },
     "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
       "h": "580754cc258e",
       "t": "一個公式可能被錯誤訊息取代。一位使用者還回報，在一個方程式中定義的快捷方式，在下一個方程式中無法運作。"
-    },
-    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
-      "h": "92f41cce9358",
-      "t": "選單列出 Google Drive、Dropbox、GitHub 和 GitLab。有些使用者回報 Google 封鎖了 Drive 存取權，因此請先從目的地開啟一則簡短筆記，再移動更多工作內容。"
     },
     "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
       "h": "b5ec70e6da8d",
@@ -488,13 +484,13 @@
       "h": "37c41163c42a",
       "t": "StackEdit 託管網頁編輯器，在 Linux 上測試，未登入狀態，日期為 2026 年 12 月 27 日。內容是我們虛構的筆記，未連結任何帳戶。"
     },
-    "rev:stackedit:story:sync-in-stackedit.b[1].img[0].alt": {
-      "h": "20a6a0ef434c",
-      "t": "StackEdit 的 Synchronize 面板旁是我們虛構的屋頂花園筆記，提供新增 Dropbox、GitHub、GitLab 或 Google Drive 帳戶的選項，目前尚未新增任何帳戶"
-    },
     "rev:stackedit:story:sync-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
       "t": "StackEdit 託管網頁編輯器，在 Linux 上測試，未登入狀態，日期為 2026 年 12 月 27 日。內容是我們虛構的筆記，未連結任何帳戶。"
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
+      "h": "e700307df32d",
+      "t": "選單列出 Google Drive、Dropbox、GitHub 和 GitLab。部分使用者回報，Google 封鎖了他們的 Drive 存取權。"
     }
   }
 }

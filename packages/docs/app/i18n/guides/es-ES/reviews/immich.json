@@ -117,8 +117,8 @@
       "t": "¿Puedes trasladar tu biblioteca de Google Fotos a Immich?"
     },
     "rev:immich:compat.body": {
-      "h": "2603f26eb509",
-      "t": "**Revise todas las descargas de Takeout antes de borrar nada.** Las bibliotecas grandes pueden ocupar varios archivos, así que compare las fechas y los pies de foto de las imágenes editadas y busque fotos antiguas que no querría perder."
+      "h": "8d5ab79008c4",
+      "t": "**Una exportación de Google Takeout puede ocupar varias descargas.** Un usuario de Google Photos informó de que Takeout dejó fuera algunas fotos."
     },
     "rev:immich:compat.evidence": {
       "h": "b8373b0a951a",
@@ -129,8 +129,8 @@
       "t": "Qué se transfiere"
     },
     "rev:immich:compat.table.takeaway": {
-      "h": "f0e19e03f2b4",
-      "t": "Conserva Google Fotos hasta comprobar que se hayan transferido tus imágenes, álbumes y pies de foto. No hemos probado la transferencia."
+      "h": "4fa580356668",
+      "t": "**No hemos probado una migración desde Google Photos.** No sabemos si todas las imágenes, álbumes y pies de foto se transfieren a Immich."
     },
     "rev:immich:compat.table.col[0]": {
       "h": "6e7d50e84f47",

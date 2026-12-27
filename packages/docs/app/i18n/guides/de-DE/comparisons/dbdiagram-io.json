@@ -241,8 +241,8 @@
       "t": "Versionshinweise von drawDB"
     },
     "alt:dbdiagram-io:app:chartdb.intro": {
-      "h": "8ce06d361c81",
-      "t": "ChartDB ist ein Open-Source-Diagrammeditor für alle, die **mit SQL beginnen und wieder SQL exportieren möchten**. Prüfen Sie importiertes DBML sorgfältig."
+      "h": "e190adc49974",
+      "t": "ChartDB ist ein Open-Source-Diagrammeditor für alle, die **mit SQL beginnen und wieder SQL exportieren wollen**."
     },
     "alt:dbdiagram-io:app:chartdb.slides[0].alt": {
       "h": "10d5b3df212c",
@@ -413,8 +413,8 @@
       "t": "Was kann verloren gehen, obwohl sich das Diagramm öffnen lässt?"
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.body": {
-      "h": "be1eb07cf7ff",
-      "t": "**Eine leere Zeichenfolge und kein Standardwert sind unterschiedliche Einstellungen.** In unserer Beispieldatei mit DBML entfernte die drawDB-Version, die Agent-Native installiert, einen leeren Standardwert aus einer Textspalte. Einen nicht leeren Wert in einer zweiten Kopie behielt sie bei. Prüfen Sie die Spalteneinstellungen, bevor Sie das Diagramm verwenden."
+      "h": "66be53fd99de",
+      "t": "**Ein leerer String und kein Standardwert sind zwei verschiedene Einstellungen.** In unserer Beispiel-DBML-Datei hat die von Agent-Native installierte drawDB-Edition einen leeren Standardwert in einer Textspalte verworfen. In einer zweiten Kopie blieb ein nicht leerer Wert erhalten."
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
       "h": "df51fd741ffd",
@@ -605,8 +605,8 @@
       "t": "Kann ChartDB mein dbdiagram.io-Diagramm öffnen?"
     },
     "cmp:dbdiagram-io:qa[0][1]": {
-      "h": "6ea3070d609b",
-      "t": "**Nicht zuverlässig.** ChartDB nahm den DBML-Text manchmal an, tat aber nichts, wenn wir Import auswählten. Prüfen Sie die Vorgaben für Textfelder auch dann, wenn sich das Diagramm öffnen lässt."
+      "h": "9daa8b58df15",
+      "t": "**ChartDB kann DBML annehmen und beim Import trotzdem nichts tun.** Standardwerte für Textfelder können selbst in Diagrammen falsch sein, die sich öffnen lassen."
     },
     "cmp:dbdiagram-io:qa[0][2]": {
       "h": "cd112c165a26",

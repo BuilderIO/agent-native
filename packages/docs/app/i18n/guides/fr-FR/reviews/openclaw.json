@@ -41,8 +41,8 @@
       "t": "**L’édition installée par Get désactive les tâches planifiées et les applications de chat ; le téléchargement d’OpenClaw inclut les deux.** Manus explique comment modifier des présentations et des sites web dans l’application, mais le guide d’OpenClaw ne présente pas d’éditeur comparable."
     },
     "rev:openclaw:takeaway": {
-      "h": "bc9de631cc84",
-      "t": "**Choisissez la version complète d’OpenClaw si vous souhaitez gérer vous-même les tâches récurrentes.** Essayez une routine et vérifiez la facture avant d’en ajouter d’autres.\n\n**Restez sur Manus si vous avez besoin que le travail continue pendant que votre ordinateur portable est en veille** et que vous n’avez pas d’autre ordinateur allumé. Manus les exécute dans le cloud."
+      "h": "b2c948461aa5",
+      "t": "**Choisissez la version complète d’OpenClaw si vous voulez gérer vous-même les tâches récurrentes.** Les coûts des modèles hébergés varient fortement selon le modèle, d’environ 25¢ par semaine avec un modèle économique à environ $500 le premier jour pour un utilisateur avec un modèle coûteux.\n\n**Restez avec Manus si votre travail doit continuer pendant que votre ordinateur portable dort** et que vous n’avez aucun autre ordinateur à laisser allumé. Manus les exécute dans le cloud."
     },
     "rev:openclaw:feedback": {
       "h": "39d7f9a65e2e",
@@ -77,8 +77,8 @@
       "t": "**L’édition présentée ici est limitée.** L’édition d’Agent-Native désactive les tâches planifiées et les applications de chat. Vous payez les frais d’utilisation du modèle et décidez de ce à quoi l’assistant peut accéder."
     },
     "rev:openclaw:v.bad[1]": {
-      "h": "ce18ab5235ce",
-      "t": "**« Ask me » permet toujours de modifier les fichiers du dossier de travail.** L’assistant peut y modifier des fichiers, et les tâches planifiées nécessitent des vérifications d’autorisation distinctes."
+      "h": "7f6cfc6da40c",
+      "t": "**« Ask me » autorise toujours les modifications dans le dossier de travail.** Cette option peut modifier les fichiers qui s’y trouvent, et les tâches planifiées ont des autorisations distinctes."
     },
     "rev:openclaw:v.bad[2]": {
       "h": "f2c369c8f737",
@@ -109,8 +109,8 @@
       "t": "Pouvez-vous récupérer votre travail depuis Manus ?"
     },
     "rev:openclaw:compat.body": {
-      "h": "575d1fd338a3",
-      "t": "**Vérifiez les autorisations et lisez les compétences tierces** avant de les activer, puis testez une routine récurrente avant de transférer les autres."
+      "h": "11628d40169a",
+      "t": "**Les compétences tierces sont publiées par des utilisateurs et s’exécutent avec les accès de votre assistant.** La documentation d’OpenClaw elle-même avertit que même « Ask me » autorise des modifications dans le dossier de travail, tandis que les tâches planifiées s’exécutent avec des autorisations distinctes."
     },
     "rev:openclaw:compat.evidence": {
       "h": "5c208aef75eb",
@@ -141,12 +141,12 @@
       "t": "Téléchargez les fichiers de Manus dans le dossier de travail d’OpenClaw. Un rapport terminé ne comprend pas la tâche qui l’a créé."
     },
     "rev:openclaw:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Documenté, non testé"
+      "h": "8df539ea23b8",
+      "t": "8 sur 10 ont correspondu exactement"
     },
     "rev:openclaw:compat.table.row[1].c[1]": {
-      "h": "5f3f1545804a",
-      "t": "Les deux éditeurs documentent le même format. Nous n’avons pas testé le transfert de compétences entre les deux. Prévoyez de modifier celles qui utilisent un outil Manus."
+      "h": "fe51cd8699b1",
+      "t": "OpenClaw a lu les 10 fichiers de compétences locaux d’Anthropic. Il a omis le saut de ligne final dans deux descriptions, mais a conservé toutes les instructions. Nous n’avons pas exécuté les compétences ni les avons déplacées depuis Manus."
     },
     "rev:openclaw:compat.table.row[2].c[0]": {
       "h": "5a57ad10221b",
@@ -177,8 +177,8 @@
       "t": "Pour recevoir les alertes de baisse des tarifs dans une application de chat, vous aurez besoin du téléchargement d’OpenClaw et d’un ordinateur qui reste allumé."
     },
     "rev:openclaw:story:research.b[4].t[0]": {
-      "h": "813e21fa8f13",
-      "t": "La qualité dépend du modèle que vous connectez. Vérifiez les prix vous-même avant de réserver."
+      "h": "73b27ac8c97f",
+      "t": "La qualité et la rapidité de la recherche dépendent du modèle que vous connectez."
     },
     "rev:openclaw:story:research.credit[0]": {
       "h": "949b2bad4e06",
@@ -261,8 +261,8 @@
       "t": "**« Ask me » autorise tout de même certaines modifications.** Il peut modifier des fichiers dans le dossier de travail et exécuter les commandes que vous avez déjà autorisées."
     },
     "rev:openclaw:story:permissions.b[3].t[0]": {
-      "h": "c3438ddd3881",
-      "t": "Vérifiez séparément les tâches planifiées. Une personne qui utilise l’application a déclaré que l’assistant avait dépensé un budget marketing en faux abonnés en quelques minutes."
+      "h": "dbbb8135b55f",
+      "t": "**Les tâches planifiées ont leurs propres autorisations.** Un propriétaire a raconté que l’assistant avait dépensé un budget marketing pour de faux abonnés en quelques minutes."
     },
     "rev:openclaw:story:permissions.credit[0]": {
       "h": "949b2bad4e06",
@@ -341,8 +341,8 @@
       "t": "OpenClaw est-il sûr ?"
     },
     "rev:openclaw:qa[0][1]": {
-      "h": "67defb40448a",
-      "t": "**Utilisez un ordinateur ou un compte utilisateur distinct et ne lui donnez accès qu’aux fichiers dont il a besoin.** La documentation indique que le mode « Read only » bloque les modifications de fichiers et les commandes dans cette conversation, tandis que les tâches programmées nécessitent des vérifications distinctes."
+      "h": "66f3b810f349",
+      "t": "**Utilisez un ordinateur ou un compte utilisateur distinct et n’exposez que les fichiers dont il a besoin.** « Read only » est documenté comme bloquant les modifications de fichiers et les commandes dans cette discussion, tandis que les tâches planifiées utilisent des autorisations distinctes."
     },
     "rev:openclaw:qa[0][2]": {
       "h": "6acd1f1ad09b",
@@ -353,8 +353,8 @@
       "t": "OpenClaw est-il payant ?"
     },
     "rev:openclaw:qa[1][1]": {
-      "h": "d6d6a5a713a1",
-      "t": "**L’application est gratuite, mais les modèles hébergés peuvent être facturés à l’usage.** Une personne a indiqué payer environ 25¢ par semaine pour de petites tâches, après avoir dépensé environ $10 pour la configuration. Une autre a dépensé environ $500 le premier jour. Essayez une tâche et vérifiez la facture avant d’en programmer."
+      "h": "200f1842a3c9",
+      "t": "**L’application est gratuite, mais les modèles hébergés sont facturés à l’usage.** Une personne a signalé environ 25¢ par semaine pour de petites tâches après environ $10 d’installation, tandis qu’une autre a dépensé environ $500 le premier jour avec un modèle coûteux."
     },
     "rev:openclaw:qa[1][2]": {
       "h": "1936ea27ee84",
@@ -451,14 +451,6 @@
     "gr:reviews/openclaw:Manus:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Pas encore testable"
-    },
-    "gr:reviews/openclaw:OpenClaw:Compatibility.s": {
-      "h": "eb69c6b95a4d",
-      "t": "OpenClaw 2026.12.21 a lu les noms, descriptions et instructions de 10 fichiers de skills locaux sur 10 lors de chacun des trois passages. Nous avons écrit les fichiers nous-mêmes, il n'y a donc pas de note. Nous n'avons ni exécuté les skills ni transféré de chats depuis Manus."
-    },
-    "gr:reviews/openclaw:OpenClaw:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
     },
     "gr:reviews/openclaw:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",

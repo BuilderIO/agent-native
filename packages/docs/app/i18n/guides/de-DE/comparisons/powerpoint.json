@@ -97,16 +97,16 @@
       "t": "**DeckCraft öffnet und speichert PowerPoint-Dateien**, mit den Registerkarten, Miniaturansichten und Sprechernotizen dort, wo PowerPoint-Nutzer sie erwarten."
     },
     "alt:powerpoint:app:deckcraft.slides[0].alt": {
+      "h": "781b4750a7c8",
+      "t": "Ein ausgewähltes Textfeld auf einer NASA-Folie in DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[1].alt": {
       "h": "c0a95797c71f",
       "t": "DeckCraft, geöffnet auf einer Reiseslideshow, mit Miniaturen links und der Titelfolie in der Mitte."
     },
-    "alt:powerpoint:app:deckcraft.slides[1].alt": {
+    "alt:powerpoint:app:deckcraft.slides[2].alt": {
       "h": "4ffa4094d973",
       "t": "Die NASA-Coverfolie in DeckCraft."
-    },
-    "alt:powerpoint:app:deckcraft.slides[2].alt": {
-      "h": "781b4750a7c8",
-      "t": "Ein ausgewähltes Textfeld auf einer NASA-Folie in DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.slides[3].alt": {
       "h": "f443db4604c4",

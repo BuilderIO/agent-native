@@ -96,22 +96,6 @@
       "h": "0d9b4467aa8f",
       "t": "PhotoCraft में खुला एक काल्पनिक बंदरगाह का दृश्य, जिसमें Brightness and Contrast एडजस्टमेंट लेयर है। Brightness को 0 से 64 तक खींचने पर तस्वीर हल्की होती है। फिर इसे वापस 0 पर खींचने से तस्वीर पहले जैसी हो जाती है।"
     },
-    "rev:photocraft:slides[1].alt": {
-      "h": "71c70eb396e8",
-      "t": "PhotoCraft में चिकनी लहर के ऊपर कोनों वाले लूप"
-    },
-    "rev:photocraft:slides[2].alt": {
-      "h": "06dad348b9e9",
-      "t": "PhotoCraft में उल्लू, जिसके आसपास बैकग्राउंड का बड़ा हिस्सा अभी भी दिख रहा है"
-    },
-    "rev:photocraft:slides[3].alt": {
-      "h": "315eff785501",
-      "t": "PhotoCraft में एक कल्पित इंक स्टडी पर पत्ती के आकार को भरना।"
-    },
-    "rev:photocraft:slides[3].clip.alt": {
-      "h": "315eff785501",
-      "t": "PhotoCraft में एक कल्पित इंक स्टडी पर पत्ती के आकार को भरना।"
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "PhotoCraft में खुला लेयर वाला अंतरिक्ष पोस्टर, Layers पैनल दिख रहा है"
@@ -121,12 +105,12 @@
       "t": "Photoshop में खुला वही लेयर वाला अंतरिक्ष पोस्टर"
     },
     "rev:photocraft:ps[0].alt": {
-      "h": "71c70eb396e8",
-      "t": "PhotoCraft में चिकनी लहर के ऊपर कोनों वाले लूप"
+      "h": "cde75b703f3f",
+      "t": "एक क्लिक के बाद PhotoCraft ने उल्लू के आसपास की ज़्यादातर पृष्ठभूमि बरकरार रखी"
     },
     "rev:photocraft:ps[1].alt": {
-      "h": "f06e94cf71f2",
-      "t": "Photoshop में मुलायम लहर के ऊपर चिकने लूप"
+      "h": "41b5f4c2f84b",
+      "t": "Photoshop ने एक क्लिक में उल्लू के आसपास की पृष्ठभूमि हटा दी"
     },
     "rev:photocraft:perf": {
       "h": "562314cf48bf",
@@ -240,22 +224,6 @@
       "h": "9f86671ec5e0",
       "t": "**बड़े मुलायम ब्रशों से हमें चिकने स्ट्रोक मिले, लेकिन छोटे कड़े ब्रश से तेज़ घुमाव कोणदार बने।** हमने केवल माउस का उपयोग किया।"
     },
-    "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
-      "h": "a3deba6c417a",
-      "t": "Photoshop में मुलायम लहर के ऊपर तीन लूप वाला चिकना स्ट्रोक"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[1].alt": {
-      "h": "893b52e96699",
-      "t": "PhotoCraft में उतनी ही मुलायम लहर के ऊपर वही लूप, लेकिन उनके कोने दिख रहे हैं"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].alt": {
-      "h": "d41af8499c65",
-      "t": "छोटे सीधे हिस्सों से बने PhotoCraft के लूप का क्लोज़-अप"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].detail": {
-      "h": "949eb4bfafb9",
-      "t": "नज़दीक से"
-    },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
       "t": "ज़्यादा पोज़िशन भेजने वाला माउस या पेन ज़्यादा स्मूद कर्व बना सकता है।"
@@ -281,26 +249,10 @@
       "t": " आज़माएँ। यह एक मुफ़्त एडिटर है जिसने उसी उल्लू के पीछे का लगभग पूरा बैकग्राउंड हटा दिया।"
     },
     "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "16c3c03b2ac5",
-      "t": "Photoshop में साफ़ कटआउट किया हुआ उल्लू, Properties पैनल में दिखता उसका लेयर मास्क"
+      "h": "69afae2c877d",
+      "t": "PhotoCraft में उल्लू के चारों ओर बॉक्स बनाने के बाद की तस्वीर। सिर के पीछे और कानों के बीच बैकग्राउंड बचा हुआ है"
     },
     "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "26613805c34c",
-      "t": "एक क्लिक"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].alt": {
-      "h": "1f98bc2940c9",
-      "t": "PhotoCraft में एक क्लिक के बाद वही उल्लू, जिसके साथ ज़्यादातर बैकग्राउंड अब भी जुड़ा है"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].detail": {
-      "h": "26613805c34c",
-      "t": "एक क्लिक"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].alt": {
-      "h": "69afae2c877d",
-      "t": "PhotoCraft में उल्लू के चारों ओर बॉक्स बनाने के बाद, सिर के पीछे और कानों के बीच बैकग्राउंड बचा हुआ"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].detail": {
       "h": "498b3f19aa47",
       "t": "बॉक्स के साथ"
     },
@@ -787,6 +739,14 @@
     "hl:photocraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:photocraft:ps[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:photocraft:ps[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     }
   }
 }

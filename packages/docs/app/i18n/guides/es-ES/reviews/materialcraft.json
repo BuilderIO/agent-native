@@ -213,16 +213,12 @@
       "t": "¿Cómo se verá el acabado en una esquina?"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3df4f1f48621",
-      "t": "**La vista previa 3D facilita valorar el brillo en los bordes.** Observa cómo la luz ilumina las esquinas mientras gira el cubo y compara el acabado con la vista plana."
+      "h": "3bacc7aaf39d",
+      "t": "**La vista previa 3D facilita juzgar el brillo a lo largo de un borde.** Cuando el cubo gira, los reflejos se desplazan por las esquinas y revelan lo brillante que es la superficie."
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
       "h": "c22e2bbeeb19",
       "t": "La vista plana facilita detectar repeticiones del mosaico, mientras que la vista previa 3D usa su propia iluminación en lugar de la de tu escena final."
-    },
-    "rev:materialcraft:story:check-the-finish.clip.alt": {
-      "h": "73148ce02f05",
-      "t": "El gráfico de nodos Atomic integrado en MaterialCraft, con el cubo redondeado 3D y la vista previa 2D abiertos. Al arrastrar en la vista 3D, el cubo sombreado gira; al arrastrar de nuevo, vuelve al ángulo inicial."
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",

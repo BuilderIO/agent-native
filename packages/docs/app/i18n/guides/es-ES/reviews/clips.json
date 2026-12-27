@@ -117,8 +117,8 @@
       "t": "¿Puedo trasladar mis vídeos de Loom a Agent-Native Clips?"
     },
     "rev:clips:compat.body": {
-      "h": "d77a8b4b1544",
-      "t": "**Conserva el vídeo original en Loom** siempre que Clips solo pueda insertarlo, en vez de copiar un MP4 a tu almacenamiento."
+      "h": "600e86d2c324",
+      "t": "**Clips puede incrustar un vídeo de Loom sin copiar su MP4 en tu almacenamiento.**"
     },
     "rev:clips:compat.evidence": {
       "h": "f7f318181c2e",
@@ -129,8 +129,8 @@
       "t": "Qué puedes importar"
     },
     "rev:clips:compat.table.takeaway": {
-      "h": "8156762732b0",
-      "t": "Antes de borrar nada de Loom, comprueba si el enlace de Loom importado copió el MP4 a tu almacenamiento o solo insertó un reproductor."
+      "h": "862c3c7cd180",
+      "t": "**Un enlace de Loom importado puede incrustar solo un reproductor, sin copiar el MP4 en tu almacenamiento.**"
     },
     "rev:clips:compat.table.caption": {
       "h": "78a3cd0193e2",
@@ -219,10 +219,6 @@
     "rev:clips:story:comments.b[1].t[0]": {
       "h": "9eddce7efb28",
       "t": "Los marcadores de la línea de tiempo indican dónde están los comentarios, y puedes marcar cada uno como resuelto. No hemos probado a añadir comentarios."
-    },
-    "rev:clips:story:comments.b[2].img[0].alt": {
-      "h": "45fe5ce1736e",
-      "t": "Un recorrido por el proceso de pago en Agent-Native Clips, con una lista de capítulos debajo del vídeo y dos comentarios al lado"
     },
     "rev:clips:qa[0][0]": {
       "h": "8e912913775e",

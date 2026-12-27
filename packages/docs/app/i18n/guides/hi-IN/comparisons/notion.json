@@ -381,8 +381,8 @@
       "t": "तारीखों और तस्वीरों का क्या होता है?"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.body": {
-      "h": "bc6021549218",
-      "t": "**अपना कैलेंडर बदलने से पहले डेडलाइन जाँच लें।** US Pacific समय में AppFlowy ने 4 मार्च के लोन को 3 मार्च पढ़ा और एक्सपोर्ट करते समय भी वही तारीख रखी।\n\n**तस्वीरों की फ़ाइलें अपने पास रखें।** Markdown पेजों के साथ रखी तस्वीरें “Loading image…” पर अटकी रहीं, जब तक हमने उनके पूरे पाथ नहीं दिए।"
+      "h": "c30cb46c5e57",
+      "t": "**AppFlowy ने 4 मार्च के ऋण को US Pacific समय पर 3 मार्च के रूप में पढ़ा, और निर्यात पर वही तारीख़ बनाए रखी।**\n\n**Markdown पेजों के बगल वाली तस्वीरें “Loading image…” पर अटकी रहीं जब तक कि पूरे फ़ाइल पथ न दिए गए।**"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",

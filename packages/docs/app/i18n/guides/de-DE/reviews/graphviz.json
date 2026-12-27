@@ -85,8 +85,8 @@
       "t": "**Speichern Sie vor dem Offlinegehen eine PNG- oder SVG-Datei**, denn ohne Verbindung ließ sich der Editor nicht erneut laden. Eine PDF-Option gibt es nicht, und für spätere Änderungen benötigen Sie den DOT-Text."
     },
     "rev:graphviz:v.bad[3]": {
-      "h": "7363071f9e9d",
-      "t": "**Probieren Sie zuerst einen Teil einer großen Karte aus.** Eine Person berichtete 2022, dass ein großes Diagramm im Webeditor fehlschlug."
+      "h": "7e39f6df81ed",
+      "t": "**Sehr große Karten können im Browser fehlschlagen.** Eine Person berichtete 2022, ein großes Diagramm sei im Web-Editor fehlgeschlagen."
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -225,8 +225,8 @@
       "t": "Dieselben Städte in Graphviz Online, mit genügend Abstand, sodass sich keine zwei Kreise berühren"
     },
     "rev:graphviz:story:arrange.b[2].t[0]": {
-      "h": "a943b481d385",
-      "t": "Probieren Sie ein paar Layouts aus, bevor Sie weitermachen. Sie können zwischen ihnen wechseln, ohne die Liste zu bearbeiten."
+      "h": "3fd358830aad",
+      "t": "Sie können im Menü Engine zwischen Layouts wechseln, ohne die DOT-Liste zu bearbeiten."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
       "h": "08d1a4661784",
@@ -275,10 +275,6 @@
     "rev:graphviz:story:exact.b[0].t[0]": {
       "h": "5994d54ef318",
       "t": "**Wählen Sie OmniGraffle, wenn Sie Lineale, Hilfslinien und einen Maßstab benötigen.** In Graphviz Online können Sie Formen nicht an die gewünschte Stelle ziehen. Die Graphviz-Dokumentation erklärt jedoch, wie Sie sie in einigen Layouts mit Koordinaten fixieren."
-    },
-    "rev:graphviz:story:exact.b[1].img[0].alt": {
-      "h": "2486a80c1d9f",
-      "t": "OmniGraffles eigene Darstellung der Seitenleiste mit Einheiten, Maßstab, Raster und Einstellungen für das automatische Layout neben einem Logo"
     },
     "rev:graphviz:story:exact.credit[0]": {
       "h": "c707ee4ecc24",
@@ -583,6 +579,10 @@
     "rev:graphviz:slides[3].clip.alt": {
       "h": "193ca7001e06",
       "t": "Flugrouten, die als Netzwerk mit der fdp-Engine in Graphviz Online angeordnet sind, mit dem DOT-Text links und dem Graphen rechts. Ziehen verschiebt das gesamte Netzwerk im Rahmen, dann zurück an den Ausgangspunkt."
+    },
+    "rev:graphviz:story:exact.clip.alt": {
+      "h": "3d344c28721d",
+      "t": "Eine erfundene Liste von Fährrouten in Graphviz Online. Die Auswahl von circo im Engine-Menü zeichnet die Karte mit Harbor in der Mitte und den anderen Haltestellen darum neu. Die Karte wird verschoben und zurückgesetzt, dann stellt dot das erste Layout wieder her."
     }
   }
 }

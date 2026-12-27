@@ -992,14 +992,6 @@
       "h": "c243f4e31c79",
       "t": "Colaboração no Zed"
     },
-    "gr:alternatives/vs-code:Cursor:Compatibility.s": {
-      "h": "96f33e0ca916",
-      "t": "Ao abrir o Cursor sem uma conta, vimos apenas a tela de login. Não conseguimos verificar se ele salvou nossa edição nos 10 projetos."
-    },
-    "gr:alternatives/vs-code:Cursor:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "gr:alternatives/vs-code:Cursor:Development.s": {
       "h": "baf003860a22",
       "t": "Verificamos versões de desktop em sete meses, incluindo a atualização de janeiro com subagentes, mas não conseguimos confirmar os outros cinco meses."

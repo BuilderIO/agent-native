@@ -117,8 +117,8 @@
       "t": "**Enviar depois não é um relógio.** O botão Enviar depois salva uma mensagem para envio posterior em vez de enviá-la agora. Não encontramos opção de escolher o horário no app integrado."
     },
     "alt:superhuman:app:thunderbird.rev.bad[2]": {
-      "h": "89e475ee70af",
-      "t": "**Confira uma conta de trabalho antes de confiar nela.** A configuração pode encontrar servidores Microsoft Exchange e Office 365, e seu empregador ainda pode precisar permitir outro app de e-mail."
+      "h": "f84c8cf8c056",
+      "t": "**A configuração encontra servidores Exchange e Office 365.** Seu empregador ainda pode precisar permitir outro app de e-mail."
     },
     "alt:superhuman:app:thunderbird.rev.qa[0].q": {
       "h": "a9591a1709d5",
@@ -177,8 +177,8 @@
       "t": "**Você pode organizar os e-mails usando o teclado.** No código, as teclas J e K ou as setas servem para percorrer as conversas, E arquiva e R responde."
     },
     "alt:superhuman:app:mail.rev.bad[0]": {
-      "h": "f678ec09a031",
-      "t": "**Confira onde está seu e-mail de trabalho.** O Agent-Native Mail se conecta apenas ao Gmail. Se você usa Microsoft 365, escolha o Thunderbird ou continue com o Superhuman."
+      "h": "430aa631c26a",
+      "t": "**O Agent-Native Mail conecta somente ao Gmail.** E-mails do Microsoft 365 precisam do Thunderbird ou do Superhuman."
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
       "h": "d885432ae24e",

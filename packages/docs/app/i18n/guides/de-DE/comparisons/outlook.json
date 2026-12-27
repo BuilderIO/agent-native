@@ -109,8 +109,8 @@
       "t": "**Es kostet nichts und braucht kein neues Konto.** Die App ist kostenlos. Sie brauchen nur die E-Mail- und Kalenderkonten, die Sie bereits haben."
     },
     "alt:outlook:app:thunderbird.rev.bad[0]": {
-      "h": "341e0477e79d",
-      "t": "**Eine alte .pst-Datei reicht nicht aus.** Thunderbird importiert E-Mails aus Outlook nur über Outlook selbst auf demselben Windows-Computer. Behalten Sie die Originaldatei, bis Sie die Kopie geprüft haben."
+      "h": "5f2e3978ec6f",
+      "t": "**Eine alte .pst-Datei reicht nicht.** Thunderbird importiert Outlook-Mail nur über Outlook selbst auf demselben Windows-Computer. Eine .pst-Datei allein bringt nichts herein."
     },
     "alt:outlook:app:thunderbird.rev.bad[1]": {
       "h": "962853f86be7",
@@ -201,8 +201,8 @@
       "t": "**Ihr Unternehmen lässt es möglicherweise nicht zu.** Das Arbeitskonto einer Person wurde abgewiesen, weil ihr Arbeitgeber externe Apps nicht erlaubt. Fragen Sie zuerst Ihr IT-Team."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "6626c434ee7f",
-      "t": "**Prüfen Sie, ob Sie sowohl E-Mails senden als auch empfangen können.** Die Entwickler von MailCraft warnen, dass ausgehende E-Mails bei manchen Outlook.com-Konten im Postausgang hängen bleiben können. Senden Sie deshalb über die Desktop-App eine Testnachricht an sich selbst, bevor Sie wechseln."
+      "h": "8317456cf415",
+      "t": "**Manche Outlook.com-Konten lassen ausgehende Mail im Postausgang stecken.** Die Hersteller von MailCraft warnen davor."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
       "h": "5c948ee38f15",
@@ -285,8 +285,8 @@
       "t": "Dokumentation von MailCraft"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "54ed1e2fad78",
-      "t": "Bewahren Sie die Original-.pst-Datei auf, bis Sie die Kopie geprüft haben, und **testen Sie den E-Mail-Versand, bevor Sie sich auf ein Arbeitskonto verlassen**."
+      "h": "a0d211dc77de",
+      "t": "**Ein altes .pst-Archiv braucht Outlook selbst unter Windows, um übertragen zu werden.**"
     },
     "alt:outlook:compat.table.caption": {
       "h": "0522e5c60099",
@@ -433,8 +433,8 @@
       "t": "Die Desktop-App von MailCraft kann sich damit verbinden, allerdings muss Ihr Unternehmen dies möglicherweise zuerst genehmigen. Die Browser-Edition hier kann das nicht. Sie können ein Microsoft 365-Konto in Thunderbird einrichten. Dass das Senden funktioniert, haben wir nicht bestätigt - prüfen Sie das also, bevor Sie sich bei der Arbeit darauf verlassen."
     },
     "cmp:outlook:row:outlook-com.note": {
-      "h": "dbd2374a1458",
-      "t": "MailCraft kann diese E-Mails empfangen. Bei vielen neueren Konten hat Microsoft das Senden aus anderen Apps deaktiviert, sodass Nachrichten im Postausgang warten. Von Ihnen gesendete Besprechungseinladungen und -antworten kommen möglicherweise nicht an. Thunderbird kann sich mit der Microsoft-Anmeldung bei Outlook.com- und Hotmail-Konten anmelden. Prüfen Sie, ob das Senden mit Ihrem Konto funktioniert, bevor Sie sich darauf verlassen."
+      "h": "789c74f2058f",
+      "t": "MailCraft kann diese Mail empfangen. Bei vielen neueren Konten hat Microsoft das Senden aus anderen Apps abgeschaltet, sodass Nachrichten im Postausgang warten. Besprechungseinladungen und Antworten, die du sendest, kommen möglicherweise nicht an. Thunderbird kann sich mit der Microsoft-Anmeldung bei Outlook.com- und Hotmail-Konten anmelden."
     },
     "cmp:outlook:row:phone.note": {
       "h": "135640f155b4",
@@ -585,8 +585,8 @@
       "t": "Werden meine E-Mails gelöscht, wenn ich Outlook nicht mehr verwende?"
     },
     "cmp:outlook:qa[5][1]": {
-      "h": "46c1f04f67eb",
-      "t": "**Prüfen Sie, ob Sie Ihre E-Mails in MailCraft sehen können, bevor Sie Outlook entfernen.** Sichern Sie alles, was nur auf Ihrem Computer gespeichert ist."
+      "h": "a4fd5dbd7ad7",
+      "t": "**Outlook lässt sich erst entfernen, nachdem MailCraft dieselbe Mail zeigt.** Alles, was nur auf deinem Computer gespeichert ist, existiert sonst nirgends."
     },
     "cmp:outlook:qa[5][2]": {
       "h": "e0fe5948aef3",

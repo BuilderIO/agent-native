@@ -65,8 +65,8 @@
       "t": "**Zeigen Sie jemandem, wie die Teile zusammengebaut werden.** Speichern Sie eine Ansicht mit auseinandergezogenen Teilen. Dann können Sie sie auch nach dem Schließen der Baugruppe wieder aufrufen."
     },
     "rev:freecad:v.good[2]": {
-      "h": "b79bb6fa755b",
-      "t": "**Prüfen Sie den Werkzeugweg vor dem Fräsen.** In der Frässimulation sehen Sie, ob Material stehen bleibt, das der Fräser abtragen sollte."
+      "h": "fb3764425b9e",
+      "t": "**Erkennen Sie ungeschnittenes Material vor dem Fräsen.** Die Frässimulation kann Material zeigen, das der Fräser zurücklassen wird."
     },
     "rev:freecad:v.bad[0]": {
       "h": "5c278df83099",
@@ -309,8 +309,8 @@
       "t": "Warum springt ein Maß zurück, wenn ich es bearbeite?"
     },
     "rev:freecad:qa[1][1]": {
-      "h": "1ba1ed181258",
-      "t": "**Prüfen Sie, ob eine Formel die Länge festlegt.** Bei einer skriptgesteuerten Prüfung an einer Wellenstütze wurden zwei direkte Änderungen der Pad-Länge zurückgesetzt. Eine Änderung der Tabellenzelle funktionierte jedoch auch nach dem erneuten Öffnen."
+      "h": "8171b867a972",
+      "t": "**Eine Formel oder eine Tabellenkalkulationszelle kann den direkten Wert überschreiben.** Als zwei direkte Änderungen an einer Pad-Länge bei unserer Prüfung zurückgesetzt wurden, blieb die Bearbeitung der verknüpften Tabellenkalkulationszelle nach dem erneuten Öffnen bestehen."
     },
     "rev:freecad:qa[1][2]": {
       "h": "5973af43b466",

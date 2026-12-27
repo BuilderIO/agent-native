@@ -93,12 +93,8 @@
       "t": "**메모리 사용량과 사이트 표시 문제 때문에 불편을 겪는 사용자도 있습니다.** 한 사용자는 메모리를 많이 사용한다고 했습니다. 또 다른 사용자는 인터랙티브 사이트가 제대로 표시되지 않아 Arc로 돌아갔습니다.\n\n계속 사용하기 전에 평소처럼 탭을 열어 두고 Zen을 사용해 보세요."
     },
     "rev:zen:slides[0].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "왼쪽 사이드바에 탭이 표시된 Zen의 가상 Harbor Home 페이지입니다. 페이지가 아래로 스크롤되며 번호가 매겨진 메모를 보여준 뒤 잠시 멈추고 맨 위로 돌아옵니다."
-    },
-    "rev:zen:slides[0].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "왼쪽 사이드바에 탭이 표시된 Zen의 가상 Harbor Home 페이지입니다. 페이지가 아래로 스크롤되며 번호가 매겨진 메모를 보여준 뒤 잠시 멈추고 맨 위로 돌아옵니다."
+      "h": "a5115b13e8f0",
+      "t": "지구 전체 사진 페이지 하나와 달 위 지구 페이지 하나가 나란히 있고 왼쪽 사이드바에 탭이 있는 Zen의 두 페이지 화면"
     },
     "rev:zen:perf": {
       "h": "a56643c261a0",
@@ -544,14 +540,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/zen:Arc:Development.s": {
-      "h": "2f877c021dc4",
-      "t": "Arc는 2026년 12월 22일 Mac과 Windows에서 작동을 멈췄습니다."
-    },
-    "gr:reviews/zen:Arc:Development.st": {
-      "h": "4bc7f76d36ad",
-      "t": "더 이상 사용할 수 없음"
-    },
     "gr:reviews/zen:Arc:Features.s": {
       "h": "2f877c021dc4",
       "t": "Arc는 2026년 12월 22일 Mac과 Windows에서 작동을 멈췄습니다."
@@ -623,6 +611,18 @@
     "hl:zen[4].source": {
       "h": "54a0ad7979dc",
       "t": "Flathub, 2026"
+    },
+    "rev:zen:win.alt": {
+      "h": "a5115b13e8f0",
+      "t": "지구 전체 사진 페이지 하나와 달 위 지구 페이지 하나가 나란히 있고 왼쪽 사이드바에 탭이 있는 Zen의 두 페이지 화면"
+    },
+    "rev:zen:slides[0].credit[0]": {
+      "h": "0ab9772f2aab",
+      "t": "NASA/Apollo 17 승무원"
+    },
+    "rev:zen:slides[0].credit[1]": {
+      "h": "23a3bd8b5611",
+      "t": "NASA/Bill Anders"
     }
   }
 }

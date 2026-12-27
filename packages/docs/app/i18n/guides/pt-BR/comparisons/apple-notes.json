@@ -65,8 +65,8 @@
       "t": "Posso testar outro app e ainda voltar?"
     },
     "alt:apple-notes:orig.rev.qa[0].a": {
-      "h": "4cc563b83bad",
-      "t": "**Mantenha os originais enquanto experimenta outro app.** O Apple Notes no Mac pode importar uma pasta de arquivos Markdown com suas subpastas, então confira se tudo chegou antes de apagar as cópias."
+      "h": "ccba376d2f5e",
+      "t": "**Sim: uma importação de pasta traz suas subpastas junto.** O Apple Notes em um Mac importa uma pasta de arquivos Markdown com suas subpastas, então seus originais ficam onde estão enquanto você experimenta outro app."
     },
     "alt:apple-notes:orig.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -109,8 +109,8 @@
       "t": "Posso levar meu Apple Notes para o AFFiNE?"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "828a8eabd8cb",
-      "t": "**Mantenha os originais no Apple Notes.** No Mac, você pode salvar as notas uma por uma como Markdown, mas nenhuma das nossas funcionou intacta nos dois sentidos.\n\nEm um caso, o AFFiNE não criou nenhum documento. Teste algumas notas antes de transferir mais."
+      "h": "f5189992bf28",
+      "t": "**Nenhuma das nossas notas passou intacta nos dois sentidos.** Você pode salvar notas uma a uma como Markdown em um Mac.\n\nEm um caso, o AFFiNE não criou documento algum."
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -265,8 +265,8 @@
       "t": "Você pode levar seu Apple Notes com você?"
     },
     "alt:apple-notes:compat.body": {
-      "h": "fe2038677666",
-      "t": "**Mantenha seus originais no Apple Notes.** Compare o texto, as listas e as imagens em uma ou duas cópias antes de mover o restante."
+      "h": "da89ac314d3c",
+      "t": "**Nossas cópias movidas perderam texto, listas ou imagens.** Os originais no Apple Notes permanecem como estão."
     },
     "alt:apple-notes:compat.evidence": {
       "h": "5153565476aa",

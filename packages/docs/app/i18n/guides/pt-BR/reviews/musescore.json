@@ -173,8 +173,8 @@
       "t": "O MuseScore Studio pode abrir partituras de outros aplicativos?"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "19766866504b",
-      "t": "**Sim, via MusicXML, embora marcas sobrepostas possam aparecer.** No quarteto de Beethoven abaixo, ligaduras e dinâmicas vieram junto, enquanto “sempre” caiu sobre “pp”.\n\nEssa partitura veio de uma versão anterior do MuseScore, então uma exportação do Sibelius pode se comportar de forma diferente. Cada músico ainda recebe sua própria aba de parte vinculada, como na parte de violoncelo abaixo."
+      "h": "be9be8bf17f1",
+      "t": "**Sim, via MusicXML, embora marcas sobrepostas possam aparecer.** No quarteto de Beethoven abaixo, ligaduras e dinâmicas foram transferidas, enquanto “sempre” caiu sobre “pp”.\n\nEssa partitura veio de uma versão anterior do MuseScore, então uma exportação do Sibelius pode se comportar de forma diferente."
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -448,9 +448,21 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
     },
-    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+    "rev:musescore:story:notation-and-parts.img[0].alt": {
       "h": "c2c9d8d327e7",
       "t": "A parte do violoncelo da Grosse Fuge no MuseScore Studio, com uma aba para cada um dos quatro músicos"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "4b482646aba2",
+      "t": "Uma partitura para piano chamada Harbor Prelude Study no MuseScore Studio. Uma linha azul atravessa os primeiros compassos durante a reprodução e depois a execução volta ao início."
+    },
+    "rev:musescore:story:notation-and-parts.heading": {
+      "h": "1296fa99565c",
+      "t": "O MuseScore Studio consegue escrever, reproduzir e separar partes para um conjunto?"
+    },
+    "rev:musescore:story:notation-and-parts.body": {
+      "h": "6db3af79c34b",
+      "t": "**Sim, com partes vinculadas e reprodução ao vivo em qualquer tamanho de conjunto.** Os valores das notas ficam ao longo da barra de ferramentas superior ao lado de paletas de dinâmicas e articulações, e a reprodução acompanha a partitura compasso a compasso no estudo de piano abaixo.\n\nCada instrumentista também recebe uma aba de parte vinculada, como na parte de Violoncello da Grosse Fuge de Beethoven abaixo, pronta para exportar como PDFs separados, áudio ou MusicXML sem uma edição paga."
     }
   }
 }

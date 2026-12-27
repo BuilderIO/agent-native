@@ -117,16 +117,12 @@
       "t": "**EffectCraftの開発元はアルファ版と説明しており、現時点では有料のクライアント案件には勧めていません。** After Effectsのプラグインや.ffxプリセットは使えないため、有料プラグインやプリセット集に頼った表現は作り直す必要があります。長時間のレンダリングには多くのメモリも必要です。"
     },
     "alt:after-effects:app:effectcraft.slides[0].alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraftで自作のイントロタイトルを表示しています。再生ヘッドを先に進めると文字、リング、タグラインが現れ、戻すとまだ表示途中であることがわかります。"
-    },
-    "alt:after-effects:app:effectcraft.slides[0].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraftで自作のイントロタイトルを表示しています。再生ヘッドを先に進めると文字、リング、タグラインが現れ、戻すとまだ表示途中であることがわかります。"
-    },
-    "alt:after-effects:app:effectcraft.slides[1].alt": {
       "h": "93de3a771f7d",
       "t": "EffectCraftでSignal Sweepアニメーションを表示し、タイムラインの下に速度グラフと速度ハンドルを開いた画面"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraftで自作のイントロタイトルを表示しています。再生ヘッドを先に進めると文字、リング、タグラインが現れ、戻すとまだ表示途中であることがわかります。"
     },
     "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "95daf58e058b",
@@ -643,6 +639,14 @@
     "cmp:after-effects:trial.gn[EffectCraft]": {
       "h": "cbd5adbac5c6",
       "t": "この速度グレードは After Effects と EffectCraft のみを比較します。HyperFrames はこのテストには含まれていませんでした。"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraftで自作のイントロタイトルを表示しています。再生ヘッドを先に進めると文字、リング、タグラインが現れ、戻すとまだ表示途中であることがわかります。"
+    },
+    "alt:after-effects:app:effectcraft.slides[0].caption": {
+      "h": "af17052bd769",
+      "t": "タイムラインの下に Speed グラフが開いています。"
     }
   }
 }

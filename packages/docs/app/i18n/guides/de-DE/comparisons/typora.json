@@ -141,8 +141,8 @@
       "t": "**Es kann Tabellentext ohne Warnung verlieren.** Speichern nach einer Titeländerung kann zusätzliche Zellen in Zeilen, die breiter als ihre Überschriften sind, endgültig löschen, und Undo bringt sie nicht zurück; die Bearbeitung in der Quellansicht (Ctrl+E) zuerst behielt den Text."
     },
     "alt:typora:app:marktext.rev.bad[1]": {
-      "h": "0039b8d44777",
-      "t": "**Prüfen Sie eine Webseite vor der Veröffentlichung.** Eine exportierte Seite kann auf ein Bild verweisen, das nur auf Ihrem eigenen Computer vorhanden ist. Wer die Seite anderswo öffnet, sieht das Bild dann nicht."
+      "h": "3b99167ace28",
+      "t": "**Eine exportierte Webseite kann auf ein Bild auf deinem eigenen Computer verlinken.** Wer sie anderswo öffnet, dem würde das Bild fehlen."
     },
     "alt:typora:app:marktext.rev.bad[2]": {
       "h": "18c25f219acd",
@@ -317,8 +317,8 @@
       "t": "Kann ich meinen Typora-Ordner in MarkText oder Zettlr öffnen?"
     },
     "alt:typora:compat.body": {
-      "h": "b8e5630ab6b4",
-      "t": "Das Speichern einer Word-Datei aus MarkText erfordert zusätzliche Einrichtung: Installieren Sie Pandoc und aktivieren Sie das Menü in den Einstellungen. **Arbeiten Sie bei breiten Tabellen zuerst mit Kopien.**"
+      "h": "7c87c37a5fb3",
+      "t": "Eine Word-Datei aus MarkText zu speichern erfordert zusätzliche Einrichtung: Installiere Pandoc und aktiviere sein Menü in den Einstellungen. **Breite Tabellen können beim Speichern zusätzliche Zellen verlieren.**"
     },
     "alt:typora:compat.evidence": {
       "h": "1c601622487f",
@@ -365,8 +365,8 @@
       "t": "Manche Tabellen sehen wie Code aus"
     },
     "alt:typora:compat.table.row[1].c[2]": {
-      "h": "b18d7fec5123",
-      "t": "Unter Linux blieb beim Ändern einer Überschrift der Rest der Datei erhalten. **Testen Sie vor dem Wechsel ein Kapitel mit Bildern und Tabellen**."
+      "h": "ccfef4c86375",
+      "t": "Unter Linux blieb der Rest der Datei beim Ändern einer Überschrift intakt, aber manche Tabellen wurden als Klartext angezeigt."
     },
     "orig:typora:plans": {
       "h": "fd15f2ce8c29",

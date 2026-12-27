@@ -152,14 +152,6 @@
       "h": "23a3bd8b5611",
       "t": "NASA/Bill Anders"
     },
-    "alt:arc:app:zen.slides[1].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Zen 中虛構的 Harbor Home 頁面，分頁位於左側側邊欄。頁面向下捲動，依序經過編號筆記，停頓後再回到頂端。"
-    },
-    "alt:arc:app:zen.slides[1].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Zen 中虛構的 Harbor Home 頁面，分頁位於左側側邊欄。頁面向下捲動，依序經過編號筆記，停頓後再回到頂端。"
-    },
     "alt:arc:app:zen.rev.intro": {
       "h": "2c4b17eac71a",
       "t": "**Zen 是目前仍可安裝、最接近 Arc 的選擇**，前提是您能接受無法使用 Chrome 擴充功能。"
@@ -281,8 +273,8 @@
       "t": "Brave 左側欄有五個分頁，畫面顯示虛構的雜誌 Larkhollow Journal，包含湖泊、山峰和海岸燈塔的照片"
     },
     "alt:arc:app:brave.slides[1].alt": {
-      "h": "24924880501c",
-      "t": "Brave 在本機的 Larkhollow Journal 頁面上開啟 Shields 面板，顯示 Shields 已啟用，並封鎖了 0 個追蹤器、廣告等內容"
+      "h": "8d8b2c6a7a82",
+      "t": "Brave 開啟了 Shields 面板，顯示在本地排程頁面上方，顯示 Shields 已啟用、攔截了 5 個追蹤器、廣告等更多項目，以及展開的進階選項"
     },
     "alt:arc:app:brave.slides[2].alt": {
       "h": "46833aaba8a3",
@@ -759,14 +751,6 @@
     "gr:alternatives/arc:Arc:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
-    },
-    "gr:alternatives/arc:Arc:Development.s": {
-      "h": "2f877c021dc4",
-      "t": "Arc 已於 2026 年 12 月 22 日在 Mac 和 Windows 上停止運作。"
-    },
-    "gr:alternatives/arc:Arc:Development.st": {
-      "h": "4bc7f76d36ad",
-      "t": "已無法使用"
     },
     "gr:alternatives/arc:Arc:Features.s": {
       "h": "2f877c021dc4",

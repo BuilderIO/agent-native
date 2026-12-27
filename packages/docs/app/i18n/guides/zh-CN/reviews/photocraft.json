@@ -96,22 +96,6 @@
       "h": "0d9b4467aa8f",
       "t": "PhotoCraft 中打开的虚构港口场景，带有“亮度/对比度”调整图层。将亮度从 0 拖到 64 会让图像变亮，再拖回 0 即可恢复原样。"
     },
-    "rev:photocraft:slides[1].alt": {
-      "h": "71c70eb396e8",
-      "t": "PhotoCraft 中柔和波浪上方带有明显转角的环形线条"
-    },
-    "rev:photocraft:slides[2].alt": {
-      "h": "06dad348b9e9",
-      "t": "PhotoCraft 中背景仍清晰可见的猫头鹰"
-    },
-    "rev:photocraft:slides[3].alt": {
-      "h": "315eff785501",
-      "t": "在 PhotoCraft 中填充一幅虚构墨水习作里的叶片形状。"
-    },
-    "rev:photocraft:slides[3].clip.alt": {
-      "h": "315eff785501",
-      "t": "在 PhotoCraft 中填充一幅虚构墨水习作里的叶片形状。"
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "PhotoCraft 中打开的分层太空海报，图层面板清晰可见"
@@ -121,12 +105,12 @@
       "t": "Photoshop 中打开的同一张分层太空海报"
     },
     "rev:photocraft:ps[0].alt": {
-      "h": "71c70eb396e8",
-      "t": "PhotoCraft 中柔和波浪上方带有明显转角的环形线条"
+      "h": "cde75b703f3f",
+      "t": "单击后，PhotoCraft 在猫头鹰周围保留了大部分背景"
     },
     "rev:photocraft:ps[1].alt": {
-      "h": "f06e94cf71f2",
-      "t": "Photoshop 中柔和波浪上方的平滑环形线条"
+      "h": "41b5f4c2f84b",
+      "t": "单击一次，Photoshop 就去除了猫头鹰周围的背景"
     },
     "rev:photocraft:perf": {
       "h": "562314cf48bf",
@@ -240,22 +224,6 @@
       "h": "9f86671ec5e0",
       "t": "**大号柔边笔刷画出的笔触很顺滑，但用小号硬笔刷快速画曲线时，转折会显得生硬。** 我们只用了鼠标。"
     },
-    "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
-      "h": "a3deba6c417a",
-      "t": "Photoshop 中柔和波浪上方带有三个环形线条的平滑笔画"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[1].alt": {
-      "h": "893b52e96699",
-      "t": "PhotoCraft 中柔和程度相同的波浪上方带有明显转角的同一组环形线条"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].alt": {
-      "h": "d41af8499c65",
-      "t": "PhotoCraft 循环图案的近景，由短直线段组成"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].detail": {
-      "h": "949eb4bfafb9",
-      "t": "近距离"
-    },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
       "t": "能够发送更多位置数据的鼠标或手写笔，可能画出更平滑的曲线。"
@@ -281,26 +249,10 @@
       "t": "，这款免费编辑器几乎能去除同一只猫头鹰背后的全部背景。"
     },
     "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "16c3c03b2ac5",
-      "t": "在 Photoshop 中抠图干净的猫头鹰，图层蒙版显示在 Properties 面板中"
+      "h": "69afae2c877d",
+      "t": "PhotoCraft 中的猫头鹰：在它周围画框后，头部后方和耳羽之间仍残留背景"
     },
     "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "26613805c34c",
-      "t": "单击一次"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].alt": {
-      "h": "1f98bc2940c9",
-      "t": "在 PhotoCraft 中单击一次后的同一只猫头鹰，大部分背景仍然保留"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].detail": {
-      "h": "26613805c34c",
-      "t": "单击一次"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].alt": {
-      "h": "69afae2c877d",
-      "t": "在 PhotoCraft 中围着猫头鹰画框后的效果，头后方和两只耳朵之间仍留有背景"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].detail": {
       "h": "498b3f19aa47",
       "t": "围框后"
     },
@@ -787,6 +739,14 @@
     "hl:photocraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub，2026"
+    },
+    "rev:photocraft:ps[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:photocraft:ps[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     }
   }
 }

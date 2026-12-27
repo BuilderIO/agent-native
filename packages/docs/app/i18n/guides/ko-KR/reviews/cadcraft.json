@@ -81,8 +81,8 @@
       "t": "**도면을 AutoCAD를 사용하는 사무실로 보내는 건 위험할 수 있어요.** 처음에는 제대로 보였던 도면도 변경된 상태로 돌아왔어요."
     },
     "rev:cadcraft:win.alt": {
-      "h": "0f927c5b575b",
-      "t": "CADCraft에서 왼쪽 원을 선택한 샘플 플레이트. 속성에 반지름 49, 지름 98이 표시되어 있습니다"
+      "h": "08b01e2a4e94",
+      "t": "CADCraft의 Jubilee 후면 패널을 청록색 대각선이 채우며 구멍과 슬롯은 비어 있습니다"
     },
     "rev:cadcraft:slides[0].alt": {
       "h": "76be905536fe",
@@ -225,12 +225,8 @@
       "t": "**반복되는 구멍을 배치하고 간격을 바꾸며, 주변 재료를 표시할 수 있어요.** CADCraft는 중심점과 교차점에 스냅하는 기능을 지원하고, 격자나 원형 배열에서 간격이나 개수를 바꿀 수 있어요."
     },
     "rev:cadcraft:story:draft-a-panel.b[1].t[0]": {
-      "h": "7c9d73e397b0",
-      "t": "저희 해치는 구멍을 비워 둔 채로 남았고, DXF를 다시 연 뒤에도 편집할 수 있었습니다. 패턴은 PDF에 검은색으로 인쇄되었지만, CADCraft는 선 두께용 AutoCAD binary plot styles를 가져올 수 없습니다."
-    },
-    "rev:cadcraft:story:draft-a-panel.b[2].t[0]": {
-      "h": "7340baa51d6b",
-      "t": "다른 축척의 디테일이 필요하면 축척 뷰를 시트에 배치하고 부품은 실치수로 두세요."
+      "h": "7b30debfcf44",
+      "t": "청록색 해칭은 구멍을 비워 두었고 DXF를 다시 열어도 편집 가능하게 유지되었습니다. 흑백 PDF에서는 검은색으로 인쇄되었지만, CADCraft는 선 두께용 AutoCAD 바이너리 플롯 스타일을 가져올 수 없습니다."
     },
     "rev:cadcraft:story:check-a-hole.heading": {
       "h": "e1caf5850297",
@@ -241,12 +237,8 @@
       "t": "**지름을 읽으려면 원을 선택하세요.** Properties에는 반지름과 지름이 모두 표시됩니다."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a277d78ee4d2",
-      "t": "왼쪽 구멍은 98 도면 단위로 측정됩니다. 도면에서 밀리미터를 사용하는 경우에만 98 mm를 뜻합니다."
-    },
-    "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
-      "h": "7b3962586c36",
-      "t": "CADCraft에서 두 개의 통풍구가 있는 플레이트의 왼쪽 원을 선택한 모습. Properties에 Diameter 98.0000, Radius 49가 표시되어 있습니다"
+      "h": "a6c2228c0abf",
+      "t": "별도의 통풍구 두 개짜리 플레이트에서는 왼쪽 구멍이 98 도면 단위로 측정되었습니다. 도면에서 밀리미터를 사용하는 경우에만 98 mm를 의미합니다."
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
@@ -519,6 +511,30 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "LibreCAD의 단면 치수가 이제 47로 표시되며, 꺾인 부분이 있던 곳의 어깨 부분이 기울어져 있습니다"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[3].t[0]": {
+      "h": "7340baa51d6b",
+      "t": "다른 축척의 디테일이 필요하면 축척 뷰를 시트에 배치하고 부품은 실치수로 두세요."
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[1]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[2].img[0].alt": {
+      "h": "08b01e2a4e94",
+      "t": "CADCraft의 Jubilee 후면 패널을 청록색 대각선이 채우며 구멍과 슬롯은 비어 있습니다"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[0]": {
+      "h": "bf6a4e981522",
+      "t": "Joshua Vasquez의 Jubilee 후면 패널"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[3]": {
+      "h": "75d0c45c6c13",
+      "t": "). 해칭은 저희가 추가했습니다."
     }
   }
 }
