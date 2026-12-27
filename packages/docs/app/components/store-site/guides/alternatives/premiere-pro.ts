@@ -1,4 +1,4 @@
-import { clipSlide, filmcraftDesktop } from "../clips";
+import { clipSlide, filmcraftDesktop, kdenlivePlay } from "../clips";
 import { filmcraftHighlights } from "../highlights/filmcraft";
 import { kdenliveHighlights } from "../highlights/kdenlive";
 import { shotcutHighlights } from "../highlights/shotcut";
@@ -135,6 +135,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       intro:
         "Kdenlive is **a free editor for big projects you start fresh**, such as an interview or a documentary. You can edit with lighter copies of large clips, but it wouldn’t open our Premiere projects.",
       slides: [
+        clipSlide(kdenlivePlay),
         {
           src: "/store-preview/guides/premiere-pro/main-kdenlive.webp",
           alt: "Kdenlive open with the Arctic Norway travel film",
