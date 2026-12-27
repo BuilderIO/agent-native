@@ -541,8 +541,8 @@
       "t": "2026年12月26日，我们在 Chrome 159 中本地运行了 FigCraft 0.20.0 和 Agent-Native Design（a1d352b14d74），并把 OpenPencil 0.18.0 作为 Mac 应用运行。三款都在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上离线运行。我们单独加入了 Design 导出 PNG 所需的浏览器组件。计时不包括加载网页应用。\n\n这是一个设计，共有 9,704 个图层和 36 张图片。较小的设计感觉可能接近得多。每项工作取三次的中间值，每项允许一成秒。Figma 没有参加这次测试。\n\n打开是从交出文件到全部 70 个可见对象都能看清为止。我们包括了等 Design 的 Fit 适应的时间、在 FigCraft 里关闭导入报告的时间，以及在 OpenPencil 里隐藏面板的时间。图片在 FigCraft 打开过程中最晚相隔 0.84 秒才出现。按最早可能完成的时刻算，三款等级不变。\n\n复制方面，我们先移除了五个隐藏对象并解锁其余的。我们给 Cmd+D 计时，直到副本画好可用，然后检查了保存的文件。Design 移动了视图，有些副本落到屏幕外。把画板以 2% 缩放重新打开时，有些对象看起来是空白的，直到我们选中全部 140 个。之前两个本地测试中，Design 构建 7b3da0bac267 只保存了 70 个副本中的 58 个和 57 个。新构建每次都保存了全部 70 个。Design 画完副本时就已经保存了全部 70 个；之后手动保存，FigCraft 又花了 7.5 秒，OpenPencil 花了 14.2 秒，包括我们在保存窗口里的操作。\n\n导出方面，我们加上了等导出窗口的时间和等成品 PNG 的时间。OpenPencil 报告有五个缺失或替换的字重。FigCraft 近似处理了一些线型和滤镜，没有画出导出框架外的两个小光晕。"
     },
     "orig:figma:perf.limits": {
-      "h": "15537813d92d",
-      "t": "我们在一台 Mac 上测试了一个设计。FigCraft 和 Agent-Native Design 在 Chrome 中本地运行，OpenPencil 则作为 Mac 应用运行。Figma 的单独测试仅涵盖查看。"
+      "h": "f606ce34fe2e",
+      "t": "我们在一台 Mac 上测试了一个设计。FigCraft 和 Agent-Native Design 在 Chrome 中本地运行，OpenPencil 则作为 Mac 应用运行。Figma 的评分仅针对查看。"
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -825,16 +825,16 @@
       "t": "仅查看 · 在一台 Mac 上进行三轮测试 · 2026 年 12 月 27 日"
     },
     "cmp:figma:add[0].summary": {
-      "h": "108ae2d22962",
-      "t": "FigCraft 打开同一份 59 页设计用了 1.92 秒，Figma 则用了 4.80 秒。Figma 以未登录状态运行其在线 Community 预览，因此打开时间包含网络等待。FigCraft 运行在测试用的 Mac 本身。我们的测试仅测量查看。"
+      "h": "5413790fe7c0",
+      "t": "FigCraft 打开同一份 59 页设计用了 1.92 秒，Figma 则用了 4.80 秒。Figma 以未登录状态运行其在线 Community 预览，因此打开时间包含网络等待。FigCraft 运行在测试用的 Mac 本身。该评分仅针对查看。\n\n登录后的编辑（不评分）：在 M2 Pro 芯片的 Mac mini 上，用键盘移动画框七次，Figma 更快（2.71 秒，FigCraft 为 4.96 秒）。缩放七次两者持平（2.36 秒和 2.43 秒）。打开已保存的设计，FigCraft 用时 0.66 秒，Figma 用时 2.41 秒，部分原因是 FigCraft 的文件就在 Mac 上且编辑器已加载，而 Figma 要从云端加载。"
     },
     "cmp:figma:add[0].method": {
       "h": "7cf2d4129ffa",
       "t": "我们在一台配备 16 GB 内存的 M4 Mac 上使用 Chrome 159 测试。我们在关闭浏览器缓存的情况下打开了 USWDS Design Kit Beta。在 FigCraft 0.20.0 中，我们放入本地文件并忽略了导入报告。我们在四个匹配页面之间切换了 20 次，并在同一组色卡上放大、缩小了五次。我们对 20 次页面切换和 10 次缩放操作进行了计时，直到画布更新为止。Figma 得分为 74.89，只是略低于 B 级。每次去掉一轮，结果在 74.28 到 75.31 之间，为 C 级或 B 级。两款应用对页面的适配方式不同。FigCraft 的页面切换时间在各轮之间相差 36%。我们保留了全部三轮结果。"
     },
     "cmp:figma:add[0].gn[Figma]": {
-      "h": "c3d079113b73",
-      "t": "我们测量了在 Figma 未登录的在线预览和测试 Mac 上的 FigCraft 中查看同一份 59 页文件的时间。Figma 的打开时间包含网络等待。我们没有测量在 Figma 中编辑的时间。"
+      "h": "317fd94d50d9",
+      "t": "我们测量了在 Figma 未登录的在线预览和测试 Mac 上的 FigCraft 中查看同一份 59 页文件的时间。Figma 的打开时间包含网络等待。其登录后的编辑时间不计入此评分。"
     },
     "cmp:figma:add[0].gn[FigCraft]": {
       "h": "9d04688ddc8a",
