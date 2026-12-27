@@ -706,6 +706,14 @@
     "total": 10,
     "passed": {},
     "separate": {
+      "Jan": {
+        "method": "open",
+        "sampleLabel": "Markdown files, indexing only",
+        "passed": 10,
+        "total": 10,
+        "label": "Markdown files indexed with their full text",
+        "detail": "We added 10 published Markdown files from Anthropic’s Theme Factory to each of three new projects in Jan 0.8.8 on a Mac. Jan indexed every filename and the full text of all 10 files in each project. We didn’t test answers about the files or import chats from ChatGPT."
+      },
       "Open WebUI": {
         "method": "open",
         "sampleLabel": "chats, JSON import only",

@@ -184,11 +184,6 @@ export const gradeReasons: Partial<
       },
     },
     Jan: {
-      Compatibility: {
-        sentence:
-          "Jan 0.8.8 indexed the text of all 10 files in each of three new projects on a Mac. We wrote the files ourselves, so there’s no grade. We didn’t test answers about the files or import past chats from ChatGPT.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Jan.",
