@@ -3271,3 +3271,7 @@ guides/indesign/open-o-meter.png
   https://creativecommons.org/licenses/by-sa/4.0/
   Based on the original Open-o-meter by Jérémy Bonvoisin et al., Open!/Technische Universität Berlin, CC BY 4.0.
   https://creativecommons.org/licenses/by/4.0/
+
+guides/loom-alternatives/cap-harbor-export.webp
+  Cap 0.7.1 on macOS (https://cap.so/), Export window only.
+  Our recording of a fictional Harbor Market page recreated locally in Safari.
