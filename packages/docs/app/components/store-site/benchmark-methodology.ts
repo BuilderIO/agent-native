@@ -64,7 +64,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Opening only",
         explanation:
-          "When we can’t bring copies back, we check only whether the contents open correctly. We label the grade “opening only” and never mix those results with files we could send back.",
+          "When we can’t bring copies back, we check only whether the contents open correctly. We label the grade “opening only” and never add those files to the same count as files we could send back. The grade counts toward Overall, unless we mark it as a separate test.",
         sources: [],
       },
       {
