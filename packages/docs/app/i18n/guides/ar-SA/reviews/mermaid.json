@@ -169,8 +169,8 @@
       "t": "ما الذي تقدمه"
     },
     "rev:mermaid:compat.table.takeaway": {
-      "h": "df1a50e1675f",
-      "t": "تغطي الدرجة فتح ملفات Mermaid فقط. لم نتحقق مما ينجو من انتقال من Lucidchart."
+      "h": "a561470ad070",
+      "t": "تغطي الدرجة فتح ملفات Mermaid فقط. ولم نجد طريقة مباشرة لنقل مخطط من Lucidchart إلى هنا."
     },
     "rev:mermaid:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -201,8 +201,8 @@
       "t": "عبر Lucid MCP، لم يُختبر"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "aa72c7aece8e",
-      "t": "قائمة تصدير Lucidchart لا تدرج Mermaid. يمكن لخادم MCP في Lucid تصدير مخطط ككود Mermaid لحفظه كـ .mmd، لكننا لم نجرّب ذلك الطريق."
+      "h": "f08c755a8abc",
+      "t": "قائمة التصدير في Lucidchart لا تتضمن Mermaid، ولم يكن في اختبارنا أي ملف يستطيع هذا المحرر فتحه. يمكن لخادم MCP في Lucid تصدير مخطط ككود Mermaid لحفظه كـ .mmd، لكننا لم نجرّب ذلك الطريق."
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",

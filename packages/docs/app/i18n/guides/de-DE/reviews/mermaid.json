@@ -169,8 +169,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:mermaid:compat.table.takeaway": {
-      "h": "df1a50e1675f",
-      "t": "Die Bewertung betrifft nur das Öffnen von Mermaid-Dateien. Wir haben nicht verifiziert, was bei einem Umzug aus Lucidchart überlebt."
+      "h": "a561470ad070",
+      "t": "Die Bewertung betrifft nur das Öffnen von Mermaid-Dateien. Wir haben keinen direkten Weg gefunden, ein Diagramm aus Lucidchart hierher zu übernehmen."
     },
     "rev:mermaid:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -201,8 +201,8 @@
       "t": "Über Lucid MCP, nicht getestet"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "aa72c7aece8e",
-      "t": "Das Exportmenü von Lucidchart führt Mermaid nicht auf. Der MCP-Server von Lucid kann ein Diagramm als Mermaid-Code exportieren, um es als .mmd zu speichern, aber wir haben diesen Weg nicht ausprobiert."
+      "h": "f08c755a8abc",
+      "t": "Das Exportmenü von Lucidchart führt Mermaid nicht auf, und in unserem Test gab es keine Datei, die dieser Editor öffnen konnte. Der MCP-Server von Lucid kann ein Diagramm als Mermaid-Code exportieren, um es als .mmd zu speichern, aber wir haben diesen Weg nicht ausprobiert."
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",

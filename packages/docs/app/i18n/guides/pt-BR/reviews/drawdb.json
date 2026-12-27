@@ -365,8 +365,8 @@
       "t": "O drawDB é melhor que o Lucidchart para bancos de dados?"
     },
     "rev:drawdb:qa[5][1]": {
-      "h": "aad7ec8dae40",
-      "t": "**Escolha o drawDB se você começa com SQL ou DBML.** O Lucidchart também oferece fluxogramas e organogramas. Se você mover um diagrama de banco de dados do Lucidchart, guarde a imagem como referência. A página de ajuda do Lucid informa que a exportação de SQL não inclui os vínculos entre as tabelas."
+      "h": "3580208c30b0",
+      "t": "**Escolha o drawDB se você começa com SQL ou DBML.** O Lucidchart também oferece fluxogramas e organogramas. Se você mover um diagrama de banco de dados do Lucidchart, guarde a imagem como referência. A página de ajuda do Lucid informa que a exportação de SQL não inclui os vínculos entre as tabelas. Além disso, nossa conta gratuita não gerou nenhum arquivo SQL que o drawDB pudesse usar."
     },
     "rev:drawdb:qa[5][2]": {
       "h": "2f97d16b1e01",

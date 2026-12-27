@@ -345,7 +345,7 @@ export const drawdb: AppGuide = {
     ],
     [
       "Is drawDB better than Lucidchart for databases?",
-      "**Choose drawDB if you start with SQL or DBML.** Lucidchart also covers flowcharts and org charts. If you move a database diagram from Lucidchart, keep the picture for reference. Lucid’s help page says its SQL export leaves out the links between tables.",
+      "**Choose drawDB if you start with SQL or DBML.** Lucidchart also covers flowcharts and org charts. If you move a database diagram from Lucidchart, keep the picture for reference. Lucid’s help page says its SQL export leaves out the links between tables, and our free account gave no SQL file drawDB could use.",
       "What Lucidchart’s database export covers",
       "https://help.lucid.co/hc/en-us/articles/16471565238292-Create-an-Entity-Relationship-Diagram-in-Lucidchart",
     ],
