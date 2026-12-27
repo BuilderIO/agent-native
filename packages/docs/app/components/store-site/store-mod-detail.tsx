@@ -1,5 +1,4 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
-import { IconArrowUpRight } from "@tabler/icons-react";
 import { type ReactNode, useState } from "react";
 import { Link } from "react-router";
 
@@ -14,13 +13,11 @@ import {
   isListableCommunityMod,
   type CommunityMod,
 } from "./store-community-mods";
-import { ReportCommunityMod } from "./store-community-report";
 import {
-  CommunityChecks,
+  CommunityActions,
   CommunityHostLink,
   CommunityHostWarning,
   CommunityOrigin,
-  ShareCommunityMod,
 } from "./store-community-ui";
 import { apps, withdrawnMods } from "./store-content";
 import { Highlights } from "./store-highlights";
@@ -201,34 +198,7 @@ function CommunityModDetailBody({ mod }: { mod: CommunityMod }) {
       {listed && (
         <div className="mt-2 flex w-full flex-col gap-2 border-t border-solid border-[var(--b-border-subtle)] pt-4 text-sm text-[var(--b-text-secondary)]">
           <CommunityHostWarning mod={mod} />
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <CommunityChecks mod={mod} />
-            <ReportCommunityMod mod={mod} />
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            {mod.sourceUrl && (
-              <a
-                href={mod.sourceUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 hover:underline"
-              >
-                {t("store.community.source")}
-                <IconArrowUpRight size={14} aria-hidden />
-              </a>
-            )}
-            {mod.homepage && (
-              <a
-                href={mod.homepage}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:underline"
-              >
-                {t("store.community.homepage")}
-              </a>
-            )}
-            <ShareCommunityMod slug={mod.slug} />
-          </div>
+          <CommunityActions mod={mod} />
         </div>
       )}
     </section>

@@ -45,6 +45,7 @@ export interface CommunityMod {
   sourceUrl?: string | undefined;
   baseRevision: string;
   instructions: string;
+  patch: string;
   /** Curated for Discover. Featuring is separate from passing checks. */
   featured: boolean;
   checks: { basic: CheckStatus; aiScan: CheckStatus };
@@ -221,6 +222,10 @@ function normalizeItem(raw: unknown): CommunityMod | undefined {
     path: validPath,
     sourceUrl,
     baseRevision: text(pkg.base, 120) ?? "",
+    patch:
+      typeof pkg.patch === "string" && pkg.patch.length <= 2 * 1024 * 1024
+        ? pkg.patch
+        : "",
     instructions: text(pkg.instructions, 4000) ?? "",
     featured: featuredCommunityIds.has(id),
     checks: { basic, aiScan },

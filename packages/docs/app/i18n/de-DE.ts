@@ -1324,7 +1324,8 @@ const deDE = {
       aiFailed: "KI-Scan von Agent-Native fand Probleme",
       aiPending: "KI-Scan von Agent-Native ausstehend",
       aiNotRun: "Keine KI-Prüfung durchgeführt.",
-      howChecksWork: "So funktionieren die Prüfungen",
+      securityChecks: "Sicherheitsprüfungen",
+      viewChanges: "Codeänderungen ansehen",
       howChecksBody:
         "Prüfungen können schädlichen Code übersehen. Ein Mod kann dieselben Dateien, Konten und Werkzeuge wie die App nutzen. Entfernen macht frühere Aktionen nicht rückgängig.",
       t3Access:
@@ -1342,7 +1343,7 @@ const deDE = {
       copyFailed: "Kopiere den Link aus deiner Adressleiste.",
       inspect: "Im Terminal prüfen",
       homepage: "Homepage des Erstellers",
-      source: "Quellcode ansehen",
+      source: "Quellcode auf GitHub ansehen",
     },
     report: {
       button: "Melden",

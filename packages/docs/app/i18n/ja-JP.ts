@@ -1301,7 +1301,8 @@ const jaJP = {
       aiFailed: "Agent-Native AI スキャンで問題が見つかりました",
       aiPending: "Agent-Native AI スキャン保留中",
       aiNotRun: "AI による確認は行われていません。",
-      howChecksWork: "チェックの仕組み",
+      securityChecks: "セキュリティチェック",
+      viewChanges: "コードの変更を表示",
       howChecksBody:
         "チェックで有害なコードを見落とす場合があります。Mod はアプリと同じファイル、アカウント、ツールを使用できます。削除しても実行済みの操作は元に戻りません。",
       t3Access:
@@ -1319,7 +1320,7 @@ const jaJP = {
       copyFailed: "アドレスバーからリンクをコピーしてください。",
       inspect: "ターミナルで確認",
       homepage: "作成者のホームページ",
-      source: "ソースを表示",
+      source: "GitHub でソースを表示",
     },
     report: {
       button: "報告",

@@ -1321,7 +1321,8 @@ const esES = {
       aiFailed: "El escaneo con IA de Agent-Native encontró problemas",
       aiPending: "Escaneo con IA de Agent-Native pendiente",
       aiNotRun: "No se ha revisado con IA.",
-      howChecksWork: "Cómo funcionan las comprobaciones",
+      securityChecks: "Controles de seguridad",
+      viewChanges: "Ver cambios en el código",
       howChecksBody:
         "Los controles pueden pasar por alto código malicioso. Un mod puede usar los mismos archivos, cuentas y herramientas que la aplicación. Eliminarlo no deshace las acciones que ya realizó.",
       t3Access:
@@ -1339,7 +1340,7 @@ const esES = {
       copyFailed: "Copia el enlace desde la barra de direcciones.",
       inspect: "Revisar en la terminal",
       homepage: "Página del creador",
-      source: "Ver código fuente",
+      source: "Ver código fuente en GitHub",
     },
     report: {
       button: "Informar",

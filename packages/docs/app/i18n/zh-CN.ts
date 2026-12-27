@@ -1180,7 +1180,8 @@ const zhCN = {
       aiFailed: "Agent-Native AI 扫描发现问题",
       aiPending: "Agent-Native AI 扫描待处理",
       aiNotRun: "未进行 AI 审查。",
-      howChecksWork: "检查如何工作",
+      securityChecks: "安全检查",
+      viewChanges: "查看代码更改",
       howChecksBody:
         "检查可能会漏掉有害代码。模组可以使用与应用相同的文件、账户和工具。移除模组无法撤销它已执行的操作。",
       t3Access: "此模组可以访问你在 T3 Code 中的聊天、文件和智能体工具。",
@@ -1196,7 +1197,7 @@ const zhCN = {
       copyFailed: "请从地址栏复制链接。",
       inspect: "在终端中检查",
       homepage: "作者主页",
-      source: "查看源代码",
+      source: "在 GitHub 上查看源码",
     },
     report: {
       button: "举报",

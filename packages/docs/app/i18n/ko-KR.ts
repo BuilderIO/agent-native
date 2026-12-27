@@ -1298,7 +1298,8 @@ const koKR = {
       aiFailed: "Agent-Native AI 스캔에서 문제가 발견됨",
       aiPending: "Agent-Native AI 스캔 보류 중",
       aiNotRun: "AI 검토를 실행하지 않았습니다.",
-      howChecksWork: "검사 작동 방식",
+      securityChecks: "보안 검사",
+      viewChanges: "코드 변경 사항 보기",
       howChecksBody:
         "검사에서 유해한 코드를 놓칠 수 있습니다. 모드는 앱과 동일한 파일, 계정 및 도구를 사용할 수 있습니다. 삭제해도 이미 수행한 작업은 취소되지 않습니다.",
       t3Access:
@@ -1317,7 +1318,7 @@ const koKR = {
       copyFailed: "주소 표시줄에서 링크를 복사하세요.",
       inspect: "터미널에서 확인",
       homepage: "제작자 홈페이지",
-      source: "소스 보기",
+      source: "GitHub에서 소스 보기",
     },
     report: {
       button: "신고",

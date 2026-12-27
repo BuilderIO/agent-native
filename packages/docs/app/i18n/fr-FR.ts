@@ -1329,7 +1329,8 @@ const frFR = {
       aiFailed: "L’analyse IA Agent-Native a trouvé des problèmes",
       aiPending: "Analyse IA Agent-Native en attente",
       aiNotRun: "Aucune vérification par IA.",
-      howChecksWork: "Comment fonctionnent les vérifications",
+      securityChecks: "Contrôles de sécurité",
+      viewChanges: "Voir les modifications du code",
       howChecksBody:
         "Les contrôles peuvent manquer du code malveillant. Un mod peut utiliser les mêmes fichiers, comptes et outils que son application. Le supprimer n’annule pas ses actions passées.",
       t3Access:
@@ -1347,7 +1348,7 @@ const frFR = {
       copyFailed: "Copiez le lien depuis votre barre d’adresse.",
       inspect: "Vérifier dans le terminal",
       homepage: "Page du créateur",
-      source: "Voir le code source",
+      source: "Voir le code source sur GitHub",
     },
     report: {
       button: "Signaler",

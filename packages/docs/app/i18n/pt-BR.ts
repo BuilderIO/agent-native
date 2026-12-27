@@ -1317,7 +1317,8 @@ const ptBR = {
       aiFailed: "A verificação com IA do Agent-Native encontrou problemas",
       aiPending: "Verificação com IA do Agent-Native pendente",
       aiNotRun: "Nenhuma revisão por IA foi feita.",
-      howChecksWork: "Como funcionam as verificações",
+      securityChecks: "Verificações de segurança",
+      viewChanges: "Ver alterações no código",
       howChecksBody:
         "As verificações podem não detectar código malicioso. Um mod pode usar os mesmos arquivos, contas e ferramentas do aplicativo. Removê-lo não desfaz ações anteriores.",
       t3Access:
@@ -1335,7 +1336,7 @@ const ptBR = {
       copyFailed: "Copie o link da barra de endereços.",
       inspect: "Verificar no terminal",
       homepage: "Página do criador",
-      source: "Ver código-fonte",
+      source: "Ver código-fonte no GitHub",
     },
     report: {
       button: "Denunciar",

@@ -1304,7 +1304,8 @@ const enUS = {
       aiFailed: "Agent-Native AI scan found problems",
       aiPending: "Agent-Native AI scan pending",
       aiNotRun: "No AI review was run.",
-      howChecksWork: "How checks work",
+      securityChecks: "Security checks",
+      viewChanges: "View code changes",
       howChecksBody:
         "Checks can miss harmful code. A mod can use the same files, accounts and tools as its app. Removing it cannot undo actions it already took.",
       t3Access:
@@ -1322,7 +1323,7 @@ const enUS = {
       copyFailed: "Copy the link from your address bar.",
       inspect: "Inspect in the terminal",
       homepage: "Creator homepage",
-      source: "View source",
+      source: "View source on GitHub",
     },
     report: {
       button: "Report",

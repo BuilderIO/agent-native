@@ -1193,7 +1193,8 @@ const messages = {
       aiFailed: "Agent-Native AI 掃描發現問題",
       aiPending: "Agent-Native AI 掃描待處理",
       aiNotRun: "未進行 AI 審查。",
-      howChecksWork: "檢查如何運作",
+      securityChecks: "安全性檢查",
+      viewChanges: "檢視程式碼變更",
       howChecksBody:
         "檢查可能會漏掉有害程式碼。模組可使用與應用程式相同的檔案、帳號和工具。移除模組無法復原已執行的操作。",
       t3Access: "此模組可以存取你在 T3 Code 中的聊天、檔案和代理程式工具。",
@@ -1209,7 +1210,7 @@ const messages = {
       copyFailed: "請從網址列複製連結。",
       inspect: "在終端機中檢查",
       homepage: "作者主頁",
-      source: "查看原始碼",
+      source: "在 GitHub 上檢視原始碼",
     },
     report: {
       button: "檢舉",

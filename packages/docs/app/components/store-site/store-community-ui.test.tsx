@@ -210,9 +210,15 @@ describe("community mod detail in the shared template", () => {
     ).toBeTruthy();
     expect(screen.getByText(/Basic checks passed/)).toBeTruthy();
     expect(screen.getByText(/No AI review was run/)).toBeTruthy();
+    const checks = screen.getByRole("button", { name: "Security checks" });
+    expect(checks.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(checks);
+    expect(checks.getAttribute("aria-expanded")).toBe("true");
     expect(
-      screen.getByText(/No AI review was run/).closest("details")?.open,
-    ).toBe(false);
+      screen.getByText(/Basic checks passed/).closest("[hidden]"),
+    ).toBeNull();
+    fireEvent.click(checks);
+    expect(screen.getByRole("button", { name: "Copy link" })).toBeTruthy();
     const creator = screen.getByRole("link", { name: /By .Maya/ });
     expect(creator.getAttribute("href")?.toLowerCase()).toBe(
       "https://github.com/maya",
@@ -237,7 +243,9 @@ describe("community mod detail in the shared template", () => {
     fireEvent.click(screen.getByRole("button", { name: "Send report" }));
     expect(await screen.findByText("Thanks for reporting")).toBeTruthy();
     const calls = vi.mocked(fetch).mock.calls;
-    const reportCall = calls.find(([url]) => String(url).endsWith("/report"));
+    const reportCall = calls.find(
+      ([url]) => typeof url === "string" && url.endsWith("/report"),
+    );
     expect(reportCall).toBeDefined();
     const body = reportCall?.[1]?.body;
     if (typeof body !== "string") throw new Error("missing report");
@@ -246,6 +254,39 @@ describe("community mod detail in the shared template", () => {
       revision: mod.revision,
       reason: "It hid my pinned chats.",
     });
+  });
+
+  it("pages the published change as inert text and keeps the GitHub link separate", async () => {
+    const mod = fixtureMod();
+    const patch =
+      [
+        "diff --git a/x b/x",
+        ...Array.from({ length: 249 }, (_, i) => "+line " + i),
+        "-<script>sample()</script>",
+      ].join("\n") + "\n";
+    render(
+      <MemoryRouter>
+        <SnackbarProvider>
+          <StoreModDetail community={{ ...mod, patch }} />
+        </SnackbarProvider>
+      </MemoryRouter>,
+    );
+    const source = screen.getByRole("link", { name: "View source on GitHub" });
+    expect(source.getAttribute("target")).toBe("_blank");
+    expect(source.getAttribute("href")).toBe(mod.sourceUrl);
+    fireEvent.click(screen.getByRole("button", { name: "View code changes" }));
+    const dialog = await screen.findByRole("dialog", { name: mod.name });
+    expect(dialog.querySelectorAll("pre span")).toHaveLength(250);
+    expect(dialog.textContent).not.toContain("sample()");
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(dialog.querySelector("pre")?.textContent).toBe(
+      "-<script>sample()</script>",
+    );
+    expect(dialog.querySelector("script")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Previous" }));
+    expect(dialog.querySelector("pre")?.textContent).toContain("+line 248");
+    fireEvent.click(screen.getByRole("button", { name: "close" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
   it("keeps an unchecked revision unavailable with no install or report", () => {
@@ -261,6 +302,9 @@ describe("community mod detail in the shared template", () => {
       screen.getAllByText(/isn’t available to install right now/).length,
     ).toBeGreaterThan(0);
     expect(screen.queryByRole("button", { name: "Report" })).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: "View code changes" }),
+    ).toBeNull();
     expect(screen.queryByText(/This mod can access/)).toBeNull();
   });
 });

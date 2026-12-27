@@ -1,6 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconFlag, IconX } from "@tabler/icons-react";
-import { useId, useState, type FormEvent } from "react";
+import { IconX } from "@tabler/icons-react";
+import { useId, useState, type FormEvent, type ReactElement } from "react";
 
 import {
   Dialog,
@@ -19,7 +19,13 @@ const maxReason = 500;
  * Reports one community revision to the same Labs service that listed it.
  * The form collects only the reason text; nothing else leaves the browser.
  */
-export function ReportCommunityMod({ mod }: { mod: CommunityMod }) {
+export function ReportCommunityMod({
+  mod,
+  children,
+}: {
+  mod: CommunityMod;
+  children: ReactElement;
+}) {
   const t = useT();
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -48,10 +54,7 @@ export function ReportCommunityMod({ mod }: { mod: CommunityMod }) {
         if (!next && status !== "sending") setStatus("idle");
       }}
     >
-      <DialogTrigger className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-sm font-medium text-[var(--b-text-secondary)] underline-offset-4 hover:text-[var(--b-text-primary)] hover:underline sm:min-h-0">
-        <IconFlag size={15} aria-hidden />
-        {t("store.report.button", { defaultValue: "Report" })}
-      </DialogTrigger>
+      <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="builder-brand-tokens max-h-[90dvh] overflow-y-auto rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-6 py-6 text-[var(--b-text-primary)] shadow-xl">
         <DialogClose
           aria-label={t("store.report.cancel", { defaultValue: "Cancel" })}
