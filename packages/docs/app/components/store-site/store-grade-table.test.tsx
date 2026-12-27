@@ -566,17 +566,24 @@ it("gives a file count without a letter no weight", () => {
   assert.isDefined(guide);
   const item = guideScores(guide).rows.find(({ id }) => id === "onlyoffice");
   assert.isDefined(item);
+  // oracle-change: ONLYOFFICE now has a grade. Keep the count-only case explicit.
+  const ungraded = {
+    ...item,
+    compatibility: { passed: 0, total: 0, label: "", note: "23 of 23 PDFs." },
+  };
   const without = fitScore({ ...item, compatibility: undefined }, defaults);
-  const counted = fitScore(
-    {
-      ...item,
-      compatibility: { passed: 0, total: 0, label: "", note: "23 of 23 PDFs." },
-    },
-    defaults,
-  );
+  const counted = fitScore(ungraded, defaults);
   expect(counted.score).not.toBeNull();
   expect(counted.score).toBe(without.score);
-  expect(guideScore(item).score).toBe(without.score);
+  expect(guideScore(ungraded).score).toBe(without.score);
+});
+
+it("counts ONLYOFFICE PDFs against Pro originals with Reader returns", () => {
+  expect(fileGrade("acrobat", "ONLYOFFICE Document Editor")).toMatchObject({
+    passed: 21,
+    total: 23,
+    detail: expect.stringContaining("reopened the saved copies in Reader only"),
+  });
 });
 
 it("shows separate file grades without changing Overall or file-only rankings", () => {
