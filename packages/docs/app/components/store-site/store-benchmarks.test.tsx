@@ -556,10 +556,13 @@ function ranking(view: ReturnType<typeof show>) {
       })
   );
 }
+// Not a role query: that names every link in the large table on each call.
 const chart = (view: ReturnType<typeof show>) =>
-  view
-    .queryAllByRole("link", { name: / · [\d.]+$/ })
-    .map((link) => link.getAttribute("aria-label")?.split(" · ")[0]);
+  Array.from(view.container.querySelectorAll('a[aria-label*=" · "]'), (link) =>
+    link.getAttribute("aria-label"),
+  )
+    .filter((label) => / · [\d.]+$/.test(label ?? ""))
+    .map((label) => label?.split(" · ")[0]);
 
 it("filters the ranking and the chart, and links to the methodology", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
@@ -1094,16 +1097,15 @@ it("lists apps we’re still testing after the ranked ones, with a score and no 
 
 it("turns the chart through every app with a score, apart from the table", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
-  const all = ranking(view).map(({ app }) => app);
-  const placed = ranking(view)
-    .filter(({ rank }) => rank)
-    .map(({ app }) => app);
+  const listed = ranking(view);
+  const all = listed.map(({ app }) => app);
+  const placed = listed.filter(({ rank }) => rank).map(({ app }) => app);
   const next = view.getByRole("button", { name: "Next apps in the chart" });
   expect(blocked(view, "Previous apps in the chart")).toBe(true);
   next.focus();
   const seen = chart(view);
-  while (!blocked(view, "Next apps in the chart")) {
-    press(view, "Next apps in the chart");
+  while (next.getAttribute("aria-disabled") !== "true") {
+    fireEvent.click(next);
     seen.push(...chart(view));
   }
   expect(seen).toEqual(placed);
