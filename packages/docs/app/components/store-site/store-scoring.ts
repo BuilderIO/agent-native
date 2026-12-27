@@ -32,6 +32,8 @@ export type FileResult = {
   separate?: boolean;
   format?: string;
   sampleLabel?: string;
+  /** A separate check that opened other files than the apps beside it. */
+  otherFiles?: boolean;
   total: number;
   label: string;
   /** What the count leaves out. Always shown with it. */
@@ -735,7 +737,10 @@ export const fileSample = ({
   sampleLabel,
   separate,
   instead,
+  otherFiles,
 }: FileResult) => {
+  if (otherFiles)
+    return `${passed} of ${total} different ${format ? `${format} ` : ""}files, opening only`;
   if (separate && sampleLabel) return `${passed} of ${total} ${sampleLabel}`;
   return instead
     ? openingOnly

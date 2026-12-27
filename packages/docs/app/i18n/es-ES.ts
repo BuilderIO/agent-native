@@ -4663,6 +4663,8 @@ const esES = {
     gradeWeight: "{{n}}% de la nota",
     scoreWeight: "{{n}}% de la puntuación",
     openingCount: "{{passed}} de {{total}} archivos · Solo apertura",
+    otherFilesCount:
+      "{{passed}} de {{total}} archivos distintos · Solo apertura",
     fileCount: "{{passed}} de {{total}} archivos",
     notYetGraded: "Aún sin nota",
     noLongerAvailable: "Ya no está disponible",

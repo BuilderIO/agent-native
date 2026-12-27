@@ -4567,6 +4567,7 @@ const koKR = {
     gradeWeight: "등급의 {{n}}%",
     scoreWeight: "점수의 {{n}}%",
     openingCount: "파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
+    otherFilesCount: "다른 파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     fileCount: "파일 {{total}}개 중 {{passed}}개",
     notYetGraded: "아직 등급 없음",
     noLongerAvailable: "더 이상 사용할 수 없음",

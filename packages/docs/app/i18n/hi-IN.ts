@@ -4527,6 +4527,7 @@ const hiIN = {
     gradeWeight: "ग्रेड का {{n}}%",
     scoreWeight: "स्कोर का {{n}}%",
     openingCount: "{{total}} में से {{passed}} फ़ाइलें · सिर्फ़ खोलना",
+    otherFilesCount: "{{total}} अलग फ़ाइलों में से {{passed}} · सिर्फ़ खोलना",
     fileCount: "{{total}} में से {{passed}} फ़ाइलें",
     notYetGraded: "अभी ग्रेड नहीं दिया गया",
     noLongerAvailable: "अब उपलब्ध नहीं",

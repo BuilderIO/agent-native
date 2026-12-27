@@ -4679,6 +4679,7 @@ const deDE = {
     gradeWeight: "{{n}} % der Note",
     scoreWeight: "{{n}} % der Punktzahl",
     openingCount: "{{passed}} von {{total}} Dateien · Nur Öffnen",
+    otherFilesCount: "{{passed}} von {{total}} anderen Dateien · Nur Öffnen",
     fileCount: "{{passed}} von {{total}} Dateien",
     notYetGraded: "Noch nicht bewertet",
     noLongerAvailable: "Nicht mehr verfügbar",

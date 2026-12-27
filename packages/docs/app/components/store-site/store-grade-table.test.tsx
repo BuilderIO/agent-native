@@ -645,7 +645,22 @@ it("shows separate file grades without changing Overall or file-only rankings", 
   expect(fileSample(saved)).toBe("9 of 10 projects, save fidelity only");
   const scores = fileGrade("sibelius", "MuseScore Studio");
   assert(scores);
-  expect(fileSample(scores)).toBe("8 of 12 · opening MusicXML files only");
+  // oracle-change: MuseScore opened other scores than the apps beside it, so its label says so.
+  expect(fileSample(scores)).toBe(
+    "8 of 12 different MusicXML files, opening only",
+  );
+  for (const [slug, app, passed, total] of [
+    ["photoshop", "GIMP", 6, 12],
+    ["powerpoint", "Google Slides", 11, 11],
+    ["illustrator", "Inkscape", 11, 12],
+    ["dbdiagram-io", "ChartDB", 4, 10],
+  ] as const) {
+    const other = fileGrade(slug, app);
+    assert(other);
+    expect(fileSample(other)).toBe(
+      `${passed} of ${total} different files, opening only`,
+    );
+  }
   expect(scores.note).toContain("Karen Desmond, CC BY 3.0 US");
   const themes = fileGrade("warp", "iTerm2");
   assert(themes);
