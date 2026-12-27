@@ -100,7 +100,14 @@ export async function loader({
         const { original, window, opensWithClip, pairs, slides } = review;
         const catalog = loadGuideI18n(locale, "review", id);
         media[id] = walkAppGuide(
-          { id, original, window, opensWithClip, pairs, slides },
+          {
+            id,
+            original,
+            slides,
+            ...(window ? { window } : {}),
+            ...(opensWithClip !== undefined ? { opensWithClip } : {}),
+            ...(pairs ? { pairs } : {}),
+          },
           (key, source) => resolveUnit(catalog, key, source) ?? source,
         );
       }
