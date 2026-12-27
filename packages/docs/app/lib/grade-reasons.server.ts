@@ -313,7 +313,7 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Performance: {
         sentence:
-          "We haven’t timed T3 Code and Emdash against each other. We couldn’t get one set of steps to work the same way in both apps, so we stopped before any timed rounds.",
+          "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare.",
         status: "Not tested",
       },
     },
@@ -325,7 +325,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed T3 Code and Emdash against each other. We couldn’t get one set of steps to work the same way in both apps, so we stopped before any timed rounds.",
+          "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2773,7 +2773,7 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Performance: {
         sentence:
-          "We haven’t timed T3 Code and Emdash against each other. We couldn’t get one set of steps to work the same way in both apps, so we stopped before any timed rounds.",
+          "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare.",
         status: "Not tested",
       },
     },
