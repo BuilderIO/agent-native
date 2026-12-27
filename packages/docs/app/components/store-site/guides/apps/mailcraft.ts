@@ -212,7 +212,7 @@ export const mailcraft: AppGuide = {
       kind: "images",
       id: "daily-triage",
       heading: "How much of my Outlook inbox will feel familiar?",
-      body: "MailCraft keeps Outlook’s three-pane layout and offers a single-row ribbon to leave more room for mail. You can pin, flag or color-code messages and combine accounts under All Inboxes.\n\n**Automatic sorting takes more manual setup than Outlook.** Gmail accounts keep Gmail’s Promotions and Social groups, while for other accounts you build rules by right-clicking a sender.",
+      body: "MailCraft keeps Outlook’s three-pane layout and offers a single-row ribbon to leave more room for mail. You can pin, flag or color-code messages and combine accounts under All Inboxes.\n\n**Gmail keeps its Promotions and Social groups.** For other accounts, right-click a sender to create your own sorting rules.",
       images: [
         {
           label: "MailCraft",
@@ -227,8 +227,8 @@ export const mailcraft: AppGuide = {
     {
       kind: "images",
       id: "old-mail",
-      heading: "Can I bring old Outlook archives or a browser mailbox across?",
-      body: "When we chose the .pst import command in the browser, MailCraft said it couldn’t import the file. **Outlook archives need the desktop app.**\n\nMailCraft says the desktop app imports a .pst as a separate local copy. It can’t open .ost files or save a new .pst, and we haven’t tested the desktop import, so keep the original archive.\n\nOn a Mac, you can copy up to 32 MB per mailbox while leaving your browser mailbox and mods intact. Save open drafts, quit the Mac edition and choose Bring my mail.",
+      heading: "Can I open an old Outlook archive in MailCraft?",
+      body: "**You need the desktop app to import an Outlook .pst archive.** The browser edition stopped us before we could even choose a file.\n\nMailCraft says the desktop app makes a separate local copy. It can’t open .ost files or save a new .pst. We haven’t tested the desktop import.",
       images: [
         {
           label: "MailCraft",
@@ -238,7 +238,6 @@ export const mailcraft: AppGuide = {
           height: 1800,
         },
       ],
-      credit: ["Use the desktop app to import your own."],
     },
     {
       kind: "story",
@@ -247,12 +246,12 @@ export const mailcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "MailCraft says **a Microsoft 365 work account supports meeting invitations and Teams links.** The desktop app can also check when colleagues are free and track their replies.",
+            "**Use a Microsoft 365 work account for invitations and Teams links.** MailCraft says its desktop app can check when colleagues are free and track their replies.",
           ],
         },
         {
           text: [
-            "The app asks before sending updates or cancellations. We haven’t tried this.",
+            "MailCraft says it asks before sending updates or cancellations. We haven’t sent invitations ourselves.",
           ],
         },
         {
