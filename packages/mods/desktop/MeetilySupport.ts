@@ -59,6 +59,17 @@ const files = [
   ],
 ] as const;
 
+// A missing model may be downloaded. Other filesystem errors must reach the caller.
+export async function meetilyModelStat(path: string) {
+  try {
+    return await NodeFSP.lstat(path);
+  } catch (cause) {
+    if (cause instanceof Error && "code" in cause && cause.code === "ENOENT")
+      return null;
+    throw cause;
+  }
+}
+
 // No first-run network exception. Models are separate from the publisher's application.
 export async function verifyMeetilyModels(
   profile: string,
@@ -88,12 +99,7 @@ export async function verifyMeetilyModels(
         if (stat.uid !== process.getuid?.() || (stat.mode & 0o022) !== 0)
           throw new Error("The model directory is writable by another user.");
       }
-      const existing = await NodeFSP.lstat(path).catch(
-        (cause: NodeJS.ErrnoException) => {
-          if (cause.code !== "ENOENT") throw cause;
-          return null;
-        },
-      );
+      const existing = await meetilyModelStat(path);
       if (!existing) await downloadModel(download, path, relative, bytes, sha);
     }
     if ((await NodeFSP.realpath(path)) !== path)
@@ -208,7 +214,7 @@ async function downloadModel(
     await NodeFSP.link(temp, path);
   } finally {
     await output.close();
-    const check = await NodeFSP.lstat(temp).catch(() => null);
+    const check = await meetilyModelStat(temp);
     if (check?.dev === initial.dev && check.ino === initial.ino)
       await NodeFSP.unlink(temp);
   }
