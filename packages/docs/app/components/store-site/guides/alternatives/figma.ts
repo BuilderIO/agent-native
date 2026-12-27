@@ -198,6 +198,13 @@ export const figmaAlternatives: AlternativesGuide = {
       intro:
         "**OpenPencil suits quick changes** to a heading or a button in a local .fig file.",
       slides: [
+        {
+          lead: true,
+          src: "/store-preview/apps/openpencil.webp",
+          width: 1600,
+          height: 1039,
+          alt: "OpenPencil with the album cover selected beside the library and settings screens of the Lumen music player",
+        },
         clipSlide(openpencilBadge),
         clipSlide(openpencilCard),
         {
