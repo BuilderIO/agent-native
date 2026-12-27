@@ -687,6 +687,14 @@
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "एक वर्टिकल प्रोजेक्ट, जिसमें चौड़ी क्लिप को बड़ा करके पूरा प्रोजेक्ट भरा गया है"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
+      "h": "d09c46d31616",
+      "t": "macOS पर Shotcut 26.11.15, टाइमलाइन पर ग्रेड किया गया तट रेखा शीर्षक कार्ड और Jobs पैनल में जांचा गया पूरा एक्सपोर्ट दिखा रहा है"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
+      "h": "62ea870beeee",
+      "t": "Jobs पैनल में पूरा एक्सपोर्ट"
     }
   }
 }

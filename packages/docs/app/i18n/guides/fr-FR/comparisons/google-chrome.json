@@ -851,6 +851,10 @@
     "alt:google-chrome:orig.slides[1].alt": {
       "h": "3bd08af3bb3b",
       "t": "Google Chrome avec des onglets le long de la barre latérale gauche, affichant la page NASA Earth Observatory"
+    },
+    "alt:google-chrome:app:firefox.slides[0].alt": {
+      "h": "9e0136c0c178",
+      "t": "Firefox sur macOS ouvert sur la page Earth de la NASA, avec l'onglet Earth et la barre d'adresse science.nasa.gov visibles au-dessus d'une photo de la Terre vue de l'espace, à côté des mots Earth, Your home. Our mission."
     }
   }
 }

@@ -687,6 +687,14 @@
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "세로 프로젝트에 화면을 채우도록 확대된 가로 클립"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
+      "h": "d09c46d31616",
+      "t": "macOS에서 Shotcut 26.11.15가 타임라인에 등급이 조정된 해안선 타이틀 카드를 표시하고 있으며, Jobs 패널에서는 완료된 내보내기를 확인하고 있다."
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
+      "h": "62ea870beeee",
+      "t": "Jobs 패널에 표시된 완료된 내보내기"
     }
   }
 }

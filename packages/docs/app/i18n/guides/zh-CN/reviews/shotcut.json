@@ -687,6 +687,14 @@
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "一个竖屏项目，宽画面片段放大后铺满画面"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
+      "h": "d09c46d31616",
+      "t": "macOS 上运行的 Shotcut 26.11.15，时间线上显示一张已调色的海岸线标题卡，Jobs 面板中显示已检查的已完成导出"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
+      "h": "62ea870beeee",
+      "t": "Jobs 面板中的已完成导出"
     }
   }
 }

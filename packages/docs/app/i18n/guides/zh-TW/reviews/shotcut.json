@@ -687,6 +687,14 @@
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "一個直式專案，其中放大了一段橫式片段，讓畫面填滿專案"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
+      "h": "d09c46d31616",
+      "t": "macOS 版 Shotcut 26.11.15，時間軸上顯示已調色的海岸標題卡，並在 Jobs 面板中檢查已完成的匯出"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
+      "h": "62ea870beeee",
+      "t": "Jobs 面板中已完成的匯出"
     }
   }
 }

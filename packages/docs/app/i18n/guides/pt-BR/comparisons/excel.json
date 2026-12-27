@@ -849,20 +849,20 @@
       "t": "Cronometramos o GridCraft para Mac. O Get instala a versão web, que não cronometramos."
     },
     "cmp:excel:add[0].scope": {
-      "h": "ac2dd7ee5b18",
-      "t": "Três rodadas em um computador Linux, 26 de dezembro de 2026"
+      "h": "da91f3222bcc",
+      "t": "Três rodadas em um Mac · 27 de dezembro de 2026"
     },
     "cmp:excel:add[0].metric": {
-      "h": "1ec9fb1b5a56",
-      "t": "Abertura, busca e salvamento no Linux"
+      "h": "757953630159",
+      "t": "Abertura, colagem e salvamento em um Mac"
     },
     "cmp:excel:add[0].summary": {
-      "h": "ad6dfbdfac1f",
-      "t": "**No Linux, o Calc encontrou todas as ocorrências em menos da metade do tempo que o GenOffice Sheets levou.** O GenOffice salvou uma cópia um pouco mais rápido, e abrir a pasta de trabalho levou cerca do mesmo tempo nos dois.\n\nAs notas do Linux cobrem apenas aquelas três tarefas e não são comparáveis às notas de Mac. Na pasta de trabalho de teste do Excel, o GenOffice falhou ao recalcular, ordenar ou atualizar uma Tabela Dinâmica."
+      "h": "96dcf4a49d45",
+      "t": "**O GenOffice Sheets abriu a pasta de trabalho do Excel mais rápido. O GridCraft abriu o CSV, colou 20,001 linhas e salvou uma cópia mais rápido.** Essas notas comparam apenas esses dois aplicativos para Mac. A nota do GridCraft na tabela principal vem do teste do Excel."
     },
     "cmp:excel:add[0].method": {
-      "h": "0cf24f9e2ade",
-      "t": "Executamos os dois apps offline no mesmo computador Ubuntu. Cronometramos a abertura do arquivo em um app em execução e o salto para a última célula com Ctrl+End, encontrar todas as 120 correspondências e salvar um novo arquivo XLSX após alterar uma célula. Fizemos a edição antes de iniciar o cronômetro do salvamento. Ctrl+Down a partir do topo parou na linha 111 nas três verificações do GenOffice, embora o arquivo contivesse todas as 120,000 linhas. Ctrl+End alcançou a última linha nos dois apps. Verificamos cada célula salva e cada formato de número. Os tempos são a mediana de três execuções, alternando qual app começava primeiro."
+      "h": "8a01036fb79d",
+      "t": "Alternamos qual aplicativo ia primeiro, usando cópias novas no GenOffice Sheets 0.15.893 e no GridCraft 0.20.0. Cronometramos cada abertura até conseguirmos ler a última linha. Na colagem, verificamos a última célula dos dados colados. Usamos a caixa de diálogo Save As no GenOffice e o comando de salvar no GridCraft, depois verificamos as duas cópias e analisamos amostras de suas células. Mantivemos as três primeiras medições de uma rodada interrompida e repetimos apenas o salvamento que faltava naquele aplicativo. Usamos o tempo mediano para cada tarefa."
     },
     "cmp:excel:qa[0][0]": {
       "h": "d2a2eb006c31",
@@ -993,20 +993,20 @@
       "t": "Relatos insuficientes"
     },
     "cmp:excel:add[1].scope": {
-      "h": "27393e853a84",
-      "t": "Cronometramos iniciar cada app e abrir a pasta de trabalho, mas esses tempos não contam para a nota."
+      "h": "ac2dd7ee5b18",
+      "t": "Três rodadas em um computador Linux, 26 de dezembro de 2026"
     },
     "cmp:excel:add[1].metric": {
-      "h": "a5adaaed7521",
-      "t": "Iniciar o app e abrir uma pasta de trabalho grande"
+      "h": "1ec9fb1b5a56",
+      "t": "Abertura, busca e salvamento no Linux"
     },
     "cmp:excel:add[1].summary": {
-      "h": "c998d82bae65",
-      "t": "Ao iniciar com o aplicativo fechado, o Excel abriu a pasta de trabalho cerca de um segundo e meio antes do GridCraft."
+      "h": "ad6dfbdfac1f",
+      "t": "**No Linux, o Calc encontrou todas as ocorrências em menos da metade do tempo que o GenOffice Sheets levou.** O GenOffice salvou uma cópia um pouco mais rápido, e abrir a pasta de trabalho levou cerca do mesmo tempo nos dois.\n\nAs notas do Linux cobrem apenas aquelas três tarefas e não são comparáveis às notas de Mac. Na pasta de trabalho de teste do Excel, o GenOffice falhou ao recalcular, ordenar ou atualizar uma Tabela Dinâmica."
     },
     "cmp:excel:add[1].method": {
-      "h": "251d558a2375",
-      "t": "Também cronometramos iniciar cada app e abrir a pasta de trabalho, mas esses tempos não contam para a nota, porque cada app abriu em seu próprio tamanho de janela. Para os outros cinco trabalhos, todas as janelas tinham o mesmo tamanho. Até 23 de dezembro, os tempos de abertura contavam. Deixá-los de fora mudou a pontuação do Excel de 63.9 para 58.4, a do GridCraft de 34.3 para 29.0 e a do LibreOffice Calc de 75.7 para 77.0. Nenhuma letra mudou."
+      "h": "0cf24f9e2ade",
+      "t": "Executamos os dois apps offline no mesmo computador Ubuntu. Cronometramos a abertura do arquivo em um app em execução e o salto para a última célula com Ctrl+End, encontrar todas as 120 correspondências e salvar um novo arquivo XLSX após alterar uma célula. Fizemos a edição antes de iniciar o cronômetro do salvamento. Ctrl+Down a partir do topo parou na linha 111 nas três verificações do GenOffice, embora o arquivo contivesse todas as 120,000 linhas. Ctrl+End alcançou a última linha nos dois apps. Verificamos cada célula salva e cada formato de número. Os tempos são a mediana de três execuções, alternando qual app começava primeiro."
     },
     "alt:excel:compat.table.takeaway": {
       "h": "7c470c257162",
@@ -1015,10 +1015,6 @@
     "orig:excel:slides[1].alt": {
       "h": "2de4cbce5949",
       "t": "O XLOOKUP encontra o preço de $95 de um suporte de monitor no Excel."
-    },
-    "cmp:excel:add[0].dn[GenOffice Sheets]": {
-      "h": "3434eb1c4f3f",
-      "t": "O GenOffice Sheets 0.15.893 ganhou um B e o LibreOffice Calc 24.2.7 do Ubuntu ganhou um A. Deixamos de fora fórmulas e Tabelas Dinâmicas porque em 22 de dezembro o GenOffice não recalculou a pasta de trabalho do Excel e se recusou a ordená-la ou atualizar sua Tabela Dinâmica."
     },
     "alt:excel:app:libreoffice.slides[1].alt": {
       "h": "c6d2d6db6c48",
@@ -1031,6 +1027,30 @@
     "alt:excel:cred[1].text": {
       "h": "705aa41cbe8e",
       "t": "Imagem do recálculo no LibreOffice Calc: nossa pasta de trabalho de teste no Calc, dezembro de 2026, recortada para a janela do Calc a partir de uma captura de tela maior."
+    },
+    "cmp:excel:add[0].gn[GenOffice Sheets]": {
+      "h": "565411e74f82",
+      "t": "Em uma verificação separada na pasta de trabalho do Excel importada com 120,000 linhas, alterar B2 de 1 para 1.1 manteve H5 em 2,471.6 em vez de 2,718.76, mesmo após recalcular e salvar. O GenOffice também afirmou que esse arquivo era grande demais para ser ordenado. Uma fórmula simples em uma nova pasta de trabalho do GenOffice foi atualizada corretamente."
+    },
+    "cmp:excel:add[1].dn[GenOffice Sheets]": {
+      "h": "3434eb1c4f3f",
+      "t": "O GenOffice Sheets 0.15.893 ganhou um B e o LibreOffice Calc 24.2.7 do Ubuntu ganhou um A. Deixamos de fora fórmulas e Tabelas Dinâmicas porque em 22 de dezembro o GenOffice não recalculou a pasta de trabalho do Excel e se recusou a ordená-la ou atualizar sua Tabela Dinâmica."
+    },
+    "cmp:excel:add[2].scope": {
+      "h": "27393e853a84",
+      "t": "Cronometramos iniciar cada app e abrir a pasta de trabalho, mas esses tempos não contam para a nota."
+    },
+    "cmp:excel:add[2].metric": {
+      "h": "a5adaaed7521",
+      "t": "Iniciar o app e abrir uma pasta de trabalho grande"
+    },
+    "cmp:excel:add[2].summary": {
+      "h": "c998d82bae65",
+      "t": "Ao iniciar com o aplicativo fechado, o Excel abriu a pasta de trabalho cerca de um segundo e meio antes do GridCraft."
+    },
+    "cmp:excel:add[2].method": {
+      "h": "251d558a2375",
+      "t": "Também cronometramos iniciar cada app e abrir a pasta de trabalho, mas esses tempos não contam para a nota, porque cada app abriu em seu próprio tamanho de janela. Para os outros cinco trabalhos, todas as janelas tinham o mesmo tamanho. Até 23 de dezembro, os tempos de abertura contavam. Deixá-los de fora mudou a pontuação do Excel de 63.9 para 58.4, a do GridCraft de 34.3 para 29.0 e a do LibreOffice Calc de 75.7 para 77.0. Nenhuma letra mudou."
     }
   }
 }

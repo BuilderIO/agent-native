@@ -687,6 +687,14 @@
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "ein vertikales Projekt, in dem ein breiter Clip vergrößert wurde, bis er den ganzen Bildausschnitt ausfüllt"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
+      "h": "d09c46d31616",
+      "t": "Shotcut 26.11.15 unter macOS zeigt eine mit Farbkorrektur versehene Titelkarte mit Küstenlinie auf der Timeline und einen abgeschlossenen Export, geprüft im Jobs-Panel"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
+      "h": "62ea870beeee",
+      "t": "abgeschlossener Export im Jobs-Panel"
     }
   }
 }
