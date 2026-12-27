@@ -306,6 +306,12 @@ export const photoshopAlternatives: AlternativesGuide = {
           width: 1900,
           height: 962,
         },
+        {
+          src: "/store-preview/guides/photoshop/gimp-saturn-detail.webp",
+          alt: "GIMP with the Hue-Saturation dialog open over the Saturn poster, split view showing a purple hue shift on the left against the original colors on the right, with the Saturn layer selected in the Layers panel",
+          width: 1900,
+          height: 960,
+        },
       ],
       review: {
         intro:
