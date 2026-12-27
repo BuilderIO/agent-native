@@ -669,6 +669,14 @@ export const shotcutVertical: StudyClip = {
   alt: "Shotcut fifteen-second vertical export of an invented ferry clip.",
 };
 
+export const qcadMove: StudyClip = {
+  src: "/store-preview/guides/qcad-review/qcad-move-clip.mp4?v=7295403dd0",
+  poster: "/store-preview/guides/qcad-review/qcad-move-clip.webp?v=aa1fe798b3",
+  width: 1280,
+  height: 800,
+  alt: "In QCAD, 14 selected parts of a bracket move 120 units to the right with @120,0. Undo returns them to the starting position.",
+};
+
 export const zettlrSearchClip: StudyClip = {
   src: "/store-preview/guides/zettlr/zettlr-search-clip.mp4?v=a7e208a069",
   poster: "/store-preview/guides/zettlr/zettlr-search-clip.webp?v=bbfc76bd88",
