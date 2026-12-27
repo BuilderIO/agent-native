@@ -3,7 +3,7 @@ const summary =
   "Hermes Agent listed skills and opened help faster. OpenClaw returned to the last message in a long conversation faster. We measured local commands without asking an AI model for an answer.";
 const scope = "Median of three rounds per job on one Mac · December 27, 2026";
 const method =
-  "We timed OpenClaw 2026.12.22 and Hermes Agent 0.23.5. Both listed one local test skill, showed the result of /help after launch and reopened a saved conversation of 4,800 messages. OpenClaw used a local gateway. Hermes pointed to a local address with no model running. We started each clock when we launched the command. We stopped when the list finished, help appeared or the last message was visible. OpenClaw went first for the first list, Hermes for the next two. The other jobs alternated. We kept every round. The range divided by the median was 134% for opening help in Hermes and 140% for reopening its conversation. For OpenClaw it was 44% for reopening the conversation. The skill list in Hermes varied by 18%.";
+  "We timed OpenClaw 2026.12.22 and Hermes Agent 0.23.5. Both listed one local test skill, showed the result of /help after launch and reopened a saved conversation of 4,800 messages. OpenClaw used a local gateway. Hermes pointed to a local address with no model running. We started each clock when we launched the command. We stopped when the list finished, help appeared or the last message was visible. For the skills list, OpenClaw went first in round one and Hermes in rounds two and three. OpenClaw went first in every launch and resume round. Hermes took more than twice as long in the first round as in either later round for both jobs. The range divided by the median was 132% for launching Hermes and showing help, 151% for resuming a conversation in Hermes and 32% for resuming in OpenClaw. The skills list in Hermes varied by 18%.";
 const limits =
   "We measured local commands. No AI model generated an answer, and Manus required sign-in.";
 const evidence = "How we timed the commands and all nine runs per app";
@@ -32,12 +32,12 @@ export const manusTrial: Trial = {
         },
         {
           task: "Launch and show help",
-          ms: [2400.3, 2395, 2383.2],
+          ms: [2432.8, 2352.8, 2359.9],
           rounds: [1, 2, 3],
         },
         {
           task: "Reopen a saved conversation",
-          ms: [1463.7, 1029.3, 1013.7],
+          ms: [1330.1, 1015.4, 1008.2],
           rounds: [1, 2, 3],
         },
       ],
@@ -52,12 +52,12 @@ export const manusTrial: Trial = {
         },
         {
           task: "Launch and show help",
-          ms: [4374.4, 1876.1, 1858.7],
+          ms: [4418.2, 1914.7, 1895.6],
           rounds: [1, 2, 3],
         },
         {
           task: "Reopen a saved conversation",
-          ms: [4794.8, 2013.2, 1975.8],
+          ms: [4976.6, 1986.3, 1974.8],
           rounds: [1, 2, 3],
         },
       ],
