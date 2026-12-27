@@ -53,8 +53,8 @@
       "t": "MailCraft ist eine kostenlose Mail- und Kalender-App im Stil des klassischen Outlook. Die Desktop-App kann .pst-Dateien importieren, aber nicht wieder exportieren."
     },
     "rev:mailcraft:v.intro": {
-      "h": "e023942baf54",
-      "t": "MailCraft bringt die Ordner, den Lesebereich und das Menüband des klassischen Outlook kostenlos zurück. Es gibt zwei Versionen, und **die von Ihnen gewählte Version entscheidet, ob Sie Ihren echten Posteingang öffnen können**."
+      "h": "5e230f026091",
+      "t": "**Es gibt zwei Versionen, und die, die du wählst, entscheidet darüber, ob du deinen echten Posteingang öffnen kannst.** Get installiert diejenige, die Beispiel-Mails sowie gespeicherte .eml- und .mbox-Dateien öffnet; die Desktop-App verbindet sich mit deinem Konto."
     },
     "rev:mailcraft:v.good[0]": {
       "h": "8e7b1da014df",

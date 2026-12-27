@@ -5,8 +5,8 @@
       "t": "무료 편집기로 다음 포스터를 만들거나 사진을 보정할 수 있습니다. **Pixelmator Pro에 이미 저장해 둔 프로젝트는 어떻게 될까요?**"
     },
     "alt:pixelmator:overview": {
-      "h": "c22116e08e81",
-      "t": "두 대안 모두 Pixelmator Pro 파일을 열지 못했습니다. 원본은 보관하고, Photoshop으로 복사본을 만들었다면 텍스트와 색상을 확인하세요."
+      "h": "1bbcd6d89d08",
+      "t": "Compositor는 간단한 보정과 포스터 작업에 적합한 Mac의 간편한 사용감을 유지하고, PhotoCraft는 Photoshop 스타일 패널을 Mac, Windows, Linux에서 제공합니다."
     },
     "alt:pixelmator:orig.intro": {
       "h": "f04bd1eaf28c",
@@ -45,8 +45,8 @@
       "t": "Pixelmator Pro 5.0의 나비 사진. 오른쪽에 색조, 채도, 생동감 조정 도구가 열려 있습니다."
     },
     "alt:pixelmator:orig.rev.good[0]": {
-      "h": "22f1215b71c0",
-      "t": "**구독 앱은 섬세한 부분을 잘 처리했습니다.** 올빼미의 깃털을 대부분 보존했고 버스를 가장 깔끔하게 지웠지만, 바위 더미가 하나 더 남았습니다."
+      "h": "06dfc7836f85",
+      "t": "**누끼 따기와 정리 기능은 꽤 괜찮습니다.** 구독형 앱은 올빼미의 섬세한 깃털 대부분을 살렸고 버스를 가장 깔끔하게 제거했지만, 바위 더미가 하나 더 남았습니다."
     },
     "alt:pixelmator:orig.rev.good[1]": {
       "h": "f93430ca5177",
@@ -145,8 +145,8 @@
       "t": "Compositor의 리비에라 여행 포스터. 레이어 5개가 표시되어 있습니다."
     },
     "alt:pixelmator:app:compositor.rev.intro": {
-      "h": "d7bee7a7243e",
-      "t": "사진 작업에 방해받지 않는 점이 Pixelmator Pro의 장점이었다면, Compositor가 더 비슷한 느낌입니다."
+      "h": "44a658bd8b71",
+      "t": "**사진 작업에 방해받지 않는 점 때문에 Pixelmator Pro가 마음에 들었다면, Compositor가 더 비슷한 사용감을 줍니다.**"
     },
     "alt:pixelmator:app:compositor.rev.good[0]": {
       "h": "5cef52128906",
@@ -233,8 +233,8 @@
       "t": "Compositor 설명서"
     },
     "alt:pixelmator:app:photocraft.intro": {
-      "h": "c55dfef9d557",
-      "t": "**PhotoCraft의 Photoshop 스타일 패널은 레이어 작업에 적합합니다.** 개발자는 별도 명령줄 앱을 통해 MCP로 문서를 살펴볼 수 있습니다."
+      "h": "34ba4bf9de06",
+      "t": "**PhotoCraft의 Photoshop 스타일 패널은 레이어 작업에 잘 맞습니다.** 개발자는 별도의 명령줄 앱을 사용해 MCP를 통해 문서를 살펴볼 수 있습니다."
     },
     "alt:pixelmator:app:photocraft.unique": {
       "h": "b5f91726c76b",
@@ -261,8 +261,8 @@
       "t": "PhotoCraftでフクロウの周りに枠を描いた後の画像。頭の後ろと耳の間に背景が残っています"
     },
     "alt:pixelmator:app:photocraft.rev.intro": {
-      "h": "79c56b801c4e",
-      "t": "Photoshopを使っていれば、PhotoCraftのパネルにもなじみがあるでしょう。Macでポスター編集と切り抜きを試しました。GetからインストールされるのはWebアプリです。"
+      "h": "f50ad89adb4b",
+      "t": "**Photoshop을 사용한다면 PhotoCraft의 패널이 익숙하게 느껴질 것입니다.** Mac 앱에서 포스터 편집과 누끼 따기를 확인했고, Get을 선택하면 웹 버전이 설치됩니다."
     },
     "alt:pixelmator:app:photocraft.rev.good[0]": {
       "h": "7ceb7c1f95ad",
@@ -345,8 +345,8 @@
       "t": "無料アプリでPixelmatorのファイルを開けますか？"
     },
     "alt:pixelmator:compat.body": {
-      "h": "e3b983cdc502",
-      "t": "PSDを開く前に、Compositorの読み込み一覧を確認してください。何が変わるか、何が読み込まれないかがわかります。テンプレートではスマートオブジェクトが通常の画像になりました。移動はできますが、元ファイルとのリンクは失われます。"
+      "h": "773b7d2dfe10",
+      "t": "**오래된 .pxd 프로젝트를 위해 Pixelmator Pro를 계속 보관하세요.** 두 무료 앱 모두 이 파일을 열 수 없습니다. PSD를 열기 전에 Compositor의 가져오기 목록을 확인하세요. Smart Objects가 일반 이미지로 바뀌고 원본과의 연결이 끊깁니다."
     },
     "alt:pixelmator:compat.evidence": {
       "h": "978e6f6f5c72",
@@ -381,8 +381,8 @@
       "t": "1.9.5で19件中10件に合格"
     },
     "alt:pixelmator:compat.table.row[0].c[2]": {
-      "h": "84d4c9fd2c48",
-      "t": "Compositor 2.1.1은 PXD 파일 10개를 모두 읽지 못했습니다. 1.9.5에서 열렸던 PSD 10개는 모두 **편집할 수 있는 부분이 줄어든 상태로 열렸습니다**. 2.1.1에서는 이 테스트를 다시 하지 않았습니다."
+      "h": "c4e0b2e64ddd",
+      "t": "**Compositor는 PXD 파일 10개를 모두 열지 못했습니다.** 대신 Pixelmator Pro에서 PSD 사본을 내보내세요. 1.9.5에서 열렸던 PSD 10개는 모두 편집하기 어려운 상태로 돌아왔습니다(2.1.1에서는 테스트하지 않음)."
     },
     "alt:pixelmator:compat.table.row[1].c[0]": {
       "h": "864952095595",
@@ -393,8 +393,8 @@
       "t": "19件中16件に合格（Web版）"
     },
     "alt:pixelmator:compat.table.row[1].c[2]": {
-      "h": "145d28c3f3bc",
-      "t": "PhotoCraft는 PXD 파일 10개를 모두 읽지 못했습니다. Mac에서 편집한 포스터와 PSD 템플릿을 따로 확인했습니다."
+      "h": "7b472e55f209",
+      "t": "**PhotoCraft는 PXD 파일 10개를 모두 열지 못했습니다.** PSD 사본으로 작업을 옮기고, 레이어가 있는 템플릿을 사용하기 전에 확인하세요."
     },
     "alt:pixelmator:cred[0].text": {
       "h": "8addad66a108",
@@ -497,8 +497,8 @@
       "t": "**미리 만들어진 템플릿을 제공하는 앱은 Pixelmator Pro뿐**이며, 구독 버전에는 AI 확대 기능도 있습니다. 세 앱 모두 레이어, 마스크, 텍스트, 색상 변경, PNG 내보내기를 지원합니다.\n\nPhotoCraft는 CMYK 파일을 직접 편집하며, 여기에서 다룬 앱 중 공식 Windows 및 Linux 버전이 있는 유일한 앱입니다."
     },
     "cmp:pixelmator:takeaway": {
-      "h": "1d92ad8d4217",
-      "t": "**프로젝트를 다시 열 수 있도록 Pixelmator Pro를 유지하세요.** 두 무료 편집기 모두 PXD 파일을 열지 못했고 Pixelmator Pro의 미리 만들어진 템플릿도 제공하지 않습니다.\n\n이미 한 번 구매했고 필요한 작업을 해내는 앱이라면 계속 사용하세요. Warp 기능만 필요하다면 두 무료 앱 모두 대안이 될 수 있습니다.\n\nApple silicon Mac에서 macOS 26 이상을 사용해 빠르게 보정하거나 포스터와 표지를 만들려면 Compositor를 선택하세요. 익혀야 할 패널이 적지만, PSD에서는 텍스트가 픽셀로 변하므로 원본 프로젝트를 보관하세요.\n\nPhotoshop 파일을 주고받거나 Windows 또는 Linux도 사용한다면 PhotoCraft를 선택하세요. PhotoCraft Mac 앱에서 편집한 포스터에서는 새 텍스트가 Photoshop에서도 편집 가능한 상태로 유지되었습니다.\n\nMac 앱에서는 올빼미 깃털 주변에 배경이 남았으므로 배경을 제거한 결과를 꼼꼼히 확인하세요. PhotoCraft는 아직 초기 알파 버전이므로 백업을 보관하세요."
+      "h": "82ed8c55b140",
+      "t": "**오래된 .pxd 프로젝트를 다시 열거나 Pixelmator Pro의 기본 제공 템플릿을 써야 한다면 Pixelmator Pro를 계속 사용하세요.** 두 무료 편집기 모두 Pixelmator Pro 파일을 직접 열 수 없습니다.\n\n이미 한 번 구매했고 필요한 작업을 할 수 있다면 계속 사용하세요. Warp만 필요하다면 두 무료 앱 모두 무료로 이용할 수 있습니다.\n\n**Apple silicon Mac에서 macOS 26 이상을 사용한다면, 간단한 보정과 포스터, 표지 작업에는 Compositor를 선택하세요.** 익혀야 할 패널이 적습니다. 다만 PSD에서는 텍스트가 픽셀로 바뀌므로 원본 프로젝트를 보관하세요.\n\n**Photoshop 파일을 주고받거나 Windows 또는 Linux도 사용한다면 PhotoCraft를 선택하세요.** PhotoCraft Mac 앱에서는 텍스트를 편집 가능한 상태로 유지했지만, 누끼는 손질이 필요했습니다. 개발사에서 아직 초기 알파 버전이라고 안내하므로 백업을 보관하세요."
     },
     "cmp:pixelmator:method": {
       "h": "be909e1bc326",
@@ -629,12 +629,12 @@
       "t": "사용자들은 **저장과 실행 취소를 더 매끄럽게** 하고, 편집 도구와 구형 macOS 지원을 늘려 달라고 요청합니다."
     },
     "cmp:pixelmator:fb[1].q[0].text": {
-      "h": "946d81c4af0e",
-      "t": "Apple Silicon에서 기본 앱처럼 자연스럽게 작동하는 점, 비파괴 편집 방식, 레이어 기반 편집, 그리고 전반적으로 Photoshop과 비슷한 방식이 특히 마음에 듭니다."
+      "h": "624937724c76",
+      "t": "현대 오픈소스 개발의 놀라운 사례입니다. 블러와 선명도 조정용 필터 레이어를 추가해 달라고 요청했는데, 조정 레이어와 비슷한 이 기능이 하루 만에 앱에 추가됐습니다."
     },
     "cmp:pixelmator:fb[1].q[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
     },
     "cmp:pixelmator:fb[1].q[1].text": {
       "h": "b833b3b6eb19",
@@ -649,12 +649,12 @@
       "t": "사람들은 **익숙하고 가벼운 느낌**과 일상적인 편집을 무료로 할 수 있다는 점을 좋아합니다."
     },
     "cmp:pixelmator:fb[2].miss": {
-      "h": "20716e15571d",
-      "t": "다른 사용자들은 **브러시가 매끄럽지 않고, 텍스트 편집이 불편하며**, 기능이 부족하다고 했습니다."
+      "h": "2bce3f2ab004",
+      "t": "다른 사용자들은 **충돌, 다루기 불편한 브러시, 번거로운 텍스트 편집**과 기능 누락을 겪었습니다."
     },
     "cmp:pixelmator:fb[2].q[0].text": {
-      "h": "04afe5899e7e",
-      "t": "PhotoCraft를 내려받았는데… 그 뒤로 다른 앱을 찾지 않았습니다. 무료이고 익숙하며, 제가 필요한 기능은 다 있습니다."
+      "h": "0e6a6dd56e5a",
+      "t": "…PhotoCraft를 다운로드한 뒤로 다른 앱은 돌아보지 않았습니다. 무료이고 익숙하며, 제게 필요한 기능을 모두 제공합니다."
     },
     "cmp:pixelmator:fb[2].q[0].source": {
       "h": "dd17cd69c905",
@@ -721,8 +721,8 @@
       "t": "주로 RAW 사진을 편집한다면 어떻게 해야 하나요?"
     },
     "cmp:pixelmator:qa[4][1]": {
-      "h": "edfd01a9cf99",
-      "t": "**대신 LightCraft의 Mac 앱을 살펴보세요.** 사진을 정리하고 편집하는 무료 앱입니다. 여기 소개한 편집 앱은 사진 한 장씩 작업하도록 만들어졌습니다. LightCraft 0.23.0 웹 버전에서는 42메가픽셀 RAW 사진이 포함된 배치 8개 중 6개가 오류로 종료됐습니다. 45메가픽셀 이상의 RAW 사진 한 장을 내보내는 작업도 모두 오류로 종료됐습니다."
+      "h": "1ed390308f75",
+      "t": "**대신 LightCraft의 Mac 앱을 살펴보세요.** 사진을 정리하고 편집하는 무료 앱입니다. 여기 소개한 편집기들은 한 장의 사진을 다루는 용도로 만들어졌습니다.\n\nLightCraft 웹 버전에서는 42메가픽셀 RAW 사진으로 진행한 배치 작업 8개 중 6개가 충돌했고, 45메가픽셀 이상으로 내보낼 때는 모두 실패했습니다."
     },
     "cmp:pixelmator:qa[4][2]": {
       "h": "ee8612879576",
@@ -743,6 +743,26 @@
     "gr:alternatives/pixelmator:PhotoCraft:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
+    },
+    "alt:pixelmator:orig.rev.intro": {
+      "h": "edecaeb65dec",
+      "t": "**Pixelmator Pro는 사진 편집, 누끼 따기, 포스터 템플릿을 하나의 Mac 앱에 담았습니다.** 앱을 한 번 구매하거나 Apple Creator Studio를 통해 구독할 수 있습니다."
+    },
+    "alt:pixelmator:app:photocraft.rev.q[1].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraft는 매우 불안정해서 작업 중에 예기치 않게 종료됩니다. 레이어 두 개를 선택해 병합할 때 가장 자주 발생합니다."
+    },
+    "alt:pixelmator:app:photocraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:pixelmator:fb[2].q[1].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraft는 매우 불안정해서 작업 중에 예기치 않게 종료됩니다. 레이어 두 개를 선택해 병합할 때 가장 자주 발생합니다."
+    },
+    "cmp:pixelmator:fb[2].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

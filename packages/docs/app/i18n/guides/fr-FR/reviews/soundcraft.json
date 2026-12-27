@@ -451,6 +451,22 @@
     "gr:reviews/soundcraft:Adobe Audition:Development.st": {
       "h": "5f1009f86533",
       "t": "Aucune trace publique"
+    },
+    "rev:soundcraft:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "Les deux permettent de couper, raccourcir et déplacer des parties d’un enregistrement."
+    },
+    "rev:soundcraft:note:fades": {
+      "h": "0327f07d2270",
+      "t": "Les deux permettent de faire apparaître et disparaître progressivement un clip et de faire un fondu enchaîné entre deux clips à leur jonction. SoundCraft dessine les fondus depuis les coins du clip, selon cinq formes."
+    },
+    "rev:soundcraft:note:loudness": {
+      "h": "2c96cf0996d6",
+      "t": "Audition égalise le niveau sonore de plusieurs clips à la fois. Dans SoundCraft, une seule utilisation de Normalize a amené deux clips au même niveau de crête visible."
+    },
+    "rev:soundcraft:note:recording": {
+      "h": "7d6b6cfc5304",
+      "t": "La version de SoundCraft que vous installez avec Get ne peut pas utiliser de microphone. La version de bureau téléchargée depuis son propre site peut enregistrer."
     }
   }
 }

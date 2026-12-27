@@ -451,6 +451,22 @@
     "gr:reviews/soundcraft:Adobe Audition:Development.st": {
       "h": "5f1009f86533",
       "t": "Kein öffentlicher Nachweis"
+    },
+    "rev:soundcraft:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "In beiden Programmen können Sie Teile einer Aufnahme schneiden, kürzen und verschieben."
+    },
+    "rev:soundcraft:note:fades": {
+      "h": "0327f07d2270",
+      "t": "Beide blenden einen Clip ein und aus und überblenden zwei Clips an ihrer Schnittstelle. In SoundCraft zeichnen Sie Überblendungen an den Clip-Ecken in fünf Formen."
+    },
+    "rev:soundcraft:note:loudness": {
+      "h": "2c96cf0996d6",
+      "t": "Audition gleicht die Lautstärke mehrerer Clips auf einmal an. In SoundCraft brachte eine Anwendung von Normalize zwei Clips auf denselben sichtbaren Spitzenpegel."
+    },
+    "rev:soundcraft:note:recording": {
+      "h": "7d6b6cfc5304",
+      "t": "Die SoundCraft-Version, die Sie über Get installieren, kann kein Mikrofon verwenden. Mit der Desktop-Version von der eigenen Website können Sie aufnehmen."
     }
   }
 }

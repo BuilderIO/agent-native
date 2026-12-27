@@ -491,6 +491,22 @@
     "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",
       "t": "Non évalué"
+    },
+    "rev:deckcraft:note:pictures-and-charts": {
+      "h": "0cacb717c7c9",
+      "t": "Les deux permettent d’ajouter des images et des graphiques. Dans PowerPoint pour Mac, modifier les chiffres a mis le graphique à jour. DeckCraft ne prend que partiellement en charge la modification des données sous-jacentes."
+    },
+    "rev:deckcraft:note:themes": {
+      "h": "9a98cd4c6b9c",
+      "t": "Les deux permettent d’appliquer des couleurs, des polices et des mises en page à l’ensemble d’une présentation avec un thème ou un masque des diapositives."
+    },
+    "rev:deckcraft:note:shapes": {
+      "h": "41fab018db41",
+      "t": "Les deux permettent de saisir du texte dans les formes, de les aligner et de choisir laquelle passe au premier plan."
+    },
+    "rev:deckcraft:note:tables": {
+      "h": "20f5fdd98d9f",
+      "t": "Les deux permettent d’insérer un tableau et de modifier directement ses cellules sur la diapositive."
     }
   }
 }

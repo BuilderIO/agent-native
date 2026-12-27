@@ -105,24 +105,24 @@
       "t": "**瀏覽資料時 DataGrip 較快，匯出時 DBeaver 較快。**DataGrip 顯示大型 PostgreSQL 查詢結果的速度快了約 19 秒。DBeaver 匯出大型 CSV 的速度快了約 16 秒。"
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "569d8151eb0f",
-      "t": "我們將列數上限從 200 調高後，檢查 26.3.1 版如何顯示 50,000 列。我們在 PostgreSQL 測量了一次停頓，在 SQLite 測量了兩次。\n\n使用 PostgreSQL 時等待約 20 秒，使用 SQLite 時則約 8 秒。"
+      "h": "2260fb37924a",
+      "t": "我們在 Linux 上的 DBeaver Community 26.3.1 中開啟了 10 個已公開的 SQL 檔案，並檢查了編輯器分頁與開檔日誌。"
     },
     "rev:dbeaver:method[1][0]": {
-      "h": "af662a5db26c",
-      "t": "功能比較以 DataGrip 為參照。DBeaver 的使用者回饋大多來自 Hacker News。"
+      "h": "569d8151eb0f",
+      "t": "我們將顯示上限從 200 筆調高後，檢查了 26.3.1 版顯示 50,000 筆資料的表現。我們測量了一次 PostgreSQL 與兩次 SQLite 的停頓時間。\n\nPostgreSQL 的等待時間約為 20 秒，SQLite 則約為 8 秒。"
     },
     "rev:dbeaver:method[2][0]": {
-      "h": "4a2958369d36",
-      "t": "DBeaver 付費版本限定的每項功能，都為 DBeaver Community 得半分。"
+      "h": "af662a5db26c",
+      "t": "功能比較以 DataGrip 作為基準。DBeaver 的多數使用者回饋來自 Hacker News。"
     },
     "rev:dbeaver:compat.heading": {
-      "h": "ccd7053c9a42",
-      "t": "我可以匯入現有的資料庫連線嗎？"
+      "h": "e5932ece5e4e",
+      "t": "我可以將現有的 SQL 檔案和連線匯入過來嗎？"
     },
     "rev:dbeaver:compat.body": {
-      "h": "ec0c5152bdc0",
-      "t": "保留專案資料夾，就能**將 DataGrip 專案匯入 DBeaver**。"
+      "h": "052f23e01385",
+      "t": "如果您想匯入連線設定，請**保留您的 DataGrip 專案資料夾**。"
     },
     "rev:dbeaver:compat.evidence": {
       "h": "e5783224508d",
@@ -133,8 +133,8 @@
       "t": "匯入內容"
     },
     "rev:dbeaver:compat.table.takeaway": {
-      "h": "131e030bb62d",
-      "t": "你的資料會留在資料庫中，因此可以在設定好連線前，讓 DBeaver 與目前使用的應用程式並行運作。"
+      "h": "b68f886ba9bc",
+      "t": "此評等僅涵蓋開啟 SQL 檔案的表現。您在 DBeaver 中設定連線的同時，仍可繼續使用原本的應用程式。"
     },
     "rev:dbeaver:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -145,28 +145,28 @@
       "t": "預期情況"
     },
     "rev:dbeaver:compat.table.row[0].c[0]": {
-      "h": "e872bdd3db14",
-      "t": "列於 DBeaver 的匯入指南"
+      "h": "b79c23205215",
+      "t": "10 個檔案全數開啟"
     },
     "rev:dbeaver:compat.table.row[0].c[1]": {
-      "h": "f44c15460015",
-      "t": "指南涵蓋連線設定。您需要**另外提供密碼和 SSH 金鑰**。我們尚未試用匯入功能。"
+      "h": "07f913ad1dcc",
+      "t": "DBeaver 在編輯器分頁中開啟了全部 10 個檔案。我們並未連線至資料庫或執行這些 SQL。"
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
-      "h": "7623b3d1fa6b",
-      "t": "未列於匯入清單"
+      "h": "e872bdd3db14",
+      "t": "已列於 DBeaver 的匯入指南中"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "ad7154e5d23e",
-      "t": "請預留時間在 DBeaver 中重新設定這些連線。"
+      "h": "f44c15460015",
+      "t": "該指南涵蓋了連線設定，但您仍需**另外提供密碼與 SSH 金鑰**。我們尚未實際測試過匯入流程。"
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "找不到受影響查詢清單"
+      "h": "7623b3d1fa6b",
+      "t": "未列於匯入清單中"
     },
     "rev:dbeaver:compat.table.row[2].c[1]": {
-      "h": "14ad532811cc",
-      "t": "請自行在已儲存的 SQL 中**搜尋舊名稱**。"
+      "h": "ad7154e5d23e",
+      "t": "請準備在 DBeaver 中重新設定這些連線。"
     },
     "rev:dbeaver:qa[0][0]": {
       "h": "554cbe80a9a0",
@@ -759,6 +759,170 @@
     "gr:reviews/dbeaver:DataGrip:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
+    },
+    "rev:dbeaver:note:browse-tables": {
+      "h": "acb0ac66ab29",
+      "t": "兩者都能讓您不寫 SQL 就進行排序與篩選。在 DataGrip 中，您可以使用標頭的箭頭排序，並透過儲存格的 Filter by 選單搜尋整張資料表。標頭篩選只會搜尋已載入的資料列，在我們的範例中即為 500 筆。"
+    },
+    "rev:dbeaver:note:completion": {
+      "h": "b6bcf05c51b3",
+      "t": "DataGrip 與 DBeaver 都會建議資料表、欄位與關鍵字。"
+    },
+    "rev:dbeaver:note:pending-edits": {
+      "h": "3034fb9a1b63",
+      "t": "兩者都能讓您在儲存前，先檢視儲存格編輯背後的 SQL 語法。"
+    },
+    "rev:dbeaver:note:manual-commit": {
+      "h": "1d9a70f2fed9",
+      "t": "DataGrip 與 DBeaver 都提供手動模式，讓變更保持開啟狀態，直到您選擇提交或復原。"
+    },
+    "rev:dbeaver:note:protect-production": {
+      "h": "d915b7d6a4b0",
+      "t": "DataGrip 與 DBeaver 都能將連線設為唯讀。DBeaver 還能在每次變更前先行詢問。"
+    },
+    "rev:dbeaver:note:common-databases": {
+      "h": "7ac50790ea04",
+      "t": "DataGrip 與 DBeaver 都能連線至這六種資料庫，而 DBeaver 是免費提供。"
+    },
+    "rev:dbeaver:note:import-csv": {
+      "h": "b9284d0704af",
+      "t": "DataGrip 與 DBeaver 都能將 CSV 匯入資料表中。"
+    },
+    "rev:dbeaver:note:export-text": {
+      "h": "f3aae4c231c7",
+      "t": "DataGrip 與 DBeaver 都能匯出資料表或查詢結果。"
+    },
+    "rev:dbeaver:note:safe-rename": {
+      "h": "0112bbf8dd3f",
+      "t": "DataGrip 會在更新參照前，先顯示舊名稱出現的所有位置。在已儲存的腳本中全面重新命名別名，對 DBeaver 而言仍是尚未實現的功能請求。"
+    },
+    "rev:dbeaver:note:join-completion": {
+      "h": "16b4e3c89a18",
+      "t": "DataGrip 與 DBeaver 都能根據資料表之間的關聯，自動寫出 join 的對應欄位。"
+    },
+    "rev:dbeaver:note:diagrams": {
+      "h": "5ee8dcf3cb57",
+      "t": "DataGrip 與 DBeaver 都能繪製資料表及其關聯圖，且兩者都支援匯出圖片。"
+    },
+    "rev:dbeaver:note:query-plans": {
+      "h": "134904a32522",
+      "t": "DataGrip 與 DBeaver 都會顯示附帶成本的樹狀圖，DataGrip 還能繪製圖表。免費版 DBeaver 缺少部分資料庫的執行計畫，包含 SQL Server 與 ClickHouse。"
+    },
+    "rev:dbeaver:note:compare-data": {
+      "h": "067e928f3f83",
+      "t": "比較整張資料表需要 DBeaver Enterprise 或 Ultimate 版。在免費版 DBeaver 中，Compare results 模組可比對兩個已開啟的結果，但僅限於已載入的資料列。"
+    },
+    "rev:dbeaver:note:compare-structure": {
+      "h": "56ac37be3cf0",
+      "t": "DataGrip 與 DBeaver 都會列出差異。DataGrip 還會自動產生讓兩者一致的腳本，而 DBeaver 將此功能保留給 Enterprise 與 Ultimate 版。"
+    },
+    "rev:dbeaver:note:result-charts": {
+      "h": "1afddbe398d7",
+      "t": "DBeaver 的查詢結果圖表功能從付費的 Lite 版開始提供。"
+    },
+    "rev:dbeaver:note:export-excel": {
+      "h": "8152e9a7f4c5",
+      "t": "DataGrip 與 DBeaver 都能將資料表或查詢結果儲存為 Excel 檔案，而 DBeaver 免費支援此功能。"
+    },
+    "rev:dbeaver:note:copy-tables": {
+      "h": "be9c0a007971",
+      "t": "DataGrip 與 DBeaver 都能在兩個連線之間複製資料。"
+    },
+    "rev:dbeaver:note:ssh": {
+      "h": "aba12f702bac",
+      "t": "DataGrip 與 DBeaver 都能透過 SSH 通道連線至私有資料庫。"
+    },
+    "rev:dbeaver:note:backups": {
+      "h": "e925c1ab6306",
+      "t": "DataGrip 支援 PostgreSQL 與 MySQL，並使用它們各自的備份工具。DBeaver 則有自己的一套支援資料庫清單。"
+    },
+    "rev:dbeaver:note:git": {
+      "h": "330777a82173",
+      "t": "免費版 DBeaver 需要安裝擴充功能才能使用 Git，DataGrip 則已內建。"
+    },
+    "rev:dbeaver:note:visual-query-builder": {
+      "h": "34042c3a50fb",
+      "t": "這是 DataGrip 長期以來的許願功能。DBeaver 在 Lite 及更高版本中皆有提供。"
+    },
+    "rev:dbeaver:note:plugins": {
+      "h": "82db2d35b362",
+      "t": "DataGrip 與 DBeaver 都支援外掛程式。DBeaver 的外掛程式來自 Eclipse 生態系。"
+    },
+    "rev:dbeaver:note:scheduled-tasks": {
+      "h": "0ff8dc24d53e",
+      "t": "DataGrip 沒有內建的查詢排程器。DBeaver 則將排程器保留給 Enterprise 與 Ultimate 版。"
+    },
+    "rev:dbeaver:note:ai-chat": {
+      "h": "5d08a73a81fa",
+      "t": "DataGrip 的助手是一個外掛程式，需要 JetBrains AI 方案、您自己的 AI 金鑰或本機電腦上的模型。免費版 DBeaver 的聊天功能可搭配 OpenAI、GitHub Copilot，或透過 Ollama 連線至您電腦上的模型。"
+    },
+    "rev:dbeaver:note:coding-agents": {
+      "h": "05ca72cd1b46",
+      "t": "DataGrip 可讓 Claude Code 等代理人透過它運作。免費版 DBeaver 則是透過需要登入的線上服務 DataDam 來執行；若要在您自己的電腦上執行，則屬於付費功能。"
+    },
+    "rev:dbeaver:note:mongodb": {
+      "h": "ca6ff08934a6",
+      "t": "DBeaver 在 Lite 及更高版本中支援連線至 MongoDB。"
+    },
+    "rev:dbeaver:note:less-common-databases": {
+      "h": "8b01b3d8e6cc",
+      "t": "DataGrip 對兩者提供基本連線支援，免費版 DBeaver 則兩者皆有列出。"
+    },
+    "rev:dbeaver:note:postgres-debugger": {
+      "h": "f50c2e0a200c",
+      "t": "DataGrip 沒有 PostgreSQL 除錯器。免費版 DBeaver 需要安裝擴充功能，且您的伺服器端也必須安裝對應的擴充套件。"
+    },
+    "rev:dbeaver:method[3][0]": {
+      "h": "4a2958369d36",
+      "t": "每項僅在 DBeaver 付費版中提供的功能，會為 DBeaver Community 計入半分。"
+    },
+    "rev:dbeaver:compat.table.row[3].c[0]": {
+      "h": "3c906fe83e60",
+      "t": "未提供受影響查詢的清單"
+    },
+    "rev:dbeaver:compat.table.row[3].c[1]": {
+      "h": "14ad532811cc",
+      "t": "請自行**在已儲存的 SQL 中搜尋舊名稱**。"
+    },
+    "hl:dbeaver[0].text": {
+      "h": "9bcf86b83e30",
+      "t": "在 dbeaver 中使用 duckdb 工作階段，我可以直接對磁碟上的檔案進行 select、project 和 join，就像它們是資料表一樣。這省下了超多時間與麻煩。"
+    },
+    "hl:dbeaver[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:dbeaver[1].text": {
+      "h": "2175fe278c1e",
+      "t": "DBeaver 可以顯示資料表之間的關聯圖，這是我當初會用它的最主要原因。"
+    },
+    "hl:dbeaver[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:dbeaver[2].text": {
+      "h": "6bad4233cc9c",
+      "t": "它幾乎有你能想到的所有功能，而且整理得相當不錯。"
+    },
+    "hl:dbeaver[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:dbeaver[3].text": {
+      "h": "ec525f810602",
+      "t": "…光是要看到資料就得在樹狀結構裡點進 3 到 4 層，真的蠻煩人的…"
+    },
+    "hl:dbeaver[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:dbeaver[4].text": {
+      "h": "f11b7d214504",
+      "t": "我用了 DBeaver 幾年，直到受不了它吃掉我電腦 50% 的資源，後來改用 TablePlus，一直用得很開心。"
+    },
+    "hl:dbeaver[4].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
     }
   }
 }

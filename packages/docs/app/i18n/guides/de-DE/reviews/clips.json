@@ -399,6 +399,50 @@
     "gr:reviews/clips:Cap:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
+    },
+    "rev:clips:note:trim": {
+      "h": "6503883fbe13",
+      "t": "Dafür benötigen Sie den Loom-Tarif Business. Mit Clips können Sie kostenlos auf einer Zeitleiste kürzen."
+    },
+    "rev:clips:note:transcripts": {
+      "h": "4718234c6e5f",
+      "t": "Loom erstellt Transkripte in allen Tarifen. Clips versucht zuerst, direkt auf Ihrem Gerät zu transkribieren. Falls das nicht klappt, kann Clips KI-Credits verwenden."
+    },
+    "rev:clips:note:ai": {
+      "h": "f049e4e53768",
+      "t": "Für Zusammenfassungen und Kapitel in Loom benötigen Sie den Tarif Business + AI. In Clips werden dafür KI-Credits verwendet. Bei Builder.io sind einige kostenlos enthalten."
+    },
+    "rev:clips:note:download": {
+      "h": "f9f0f085d651",
+      "t": "Im kostenlosen Loom-Tarif Starter sind keine Downloads enthalten. Clips erstellt die MP4-Datei in Ihrem Browser. Dabei kann der Arbeitsspeicher knapp werden, wenn das bearbeitete Video länger als zehn Minuten ist."
+    },
+    "rev:clips:note:join": {
+      "h": "b07162ed82c6",
+      "t": "Dafür benötigen Sie den Loom-Tarif Business. Clips fügt Aufnahmen zu einem Video mit bis zu 2 GB zusammen. Mit langen Videos haben wir es allerdings nicht getestet."
+    },
+    "rev:clips:note:cleanup": {
+      "h": "c7adcd54b4c7",
+      "t": "Dafür benötigen Sie den Loom-Tarif Business + AI. In Clips übernimmt ein KI-Assistent die Aufgabe, daher benötigen Sie ein KI-Konto."
+    },
+    "rev:clips:note:hide": {
+      "h": "cd39e9577639",
+      "t": "Mit Loom können Sie Teile einer Webseite vor der Aufnahme unkenntlich machen. Dafür benötigen Sie einen kostenpflichtigen Tarif und die Chrome-Erweiterung. In Clips zeichnen Sie nach der Aufnahme einen Rahmen. Versteckt wird der Bereich erst, wenn Sie Burn in wählen. Dabei wird das Original unwiderruflich gelöscht. Sehen Sie sich das ganze Video an, bevor Sie es teilen."
+    },
+    "rev:clips:note:password": {
+      "h": "c52a2b06e9a0",
+      "t": "Dafür benötigen Sie einen kostenpflichtigen Loom-Tarif. In Clips fügen Sie beim Teilen ein Wasserzeichen hinzu."
+    },
+    "rev:clips:note:storage": {
+      "h": "186e88017023",
+      "t": "Loom speichert Ihre Videos für Sie. In Clips verbinden Sie Builder.io mit einem kostenlosen Tarif oder Ihren eigenen Speicher."
+    },
+    "rev:clips:note:logs": {
+      "h": "d331ac432c73",
+      "t": "Dafür benötigen Sie Loom im Tarif Business + AI oder Enterprise sowie die Chrome-Erweiterung. Für Clips brauchen Sie die kostenlose Chrome-Erweiterung."
+    },
+    "rev:clips:note:phone": {
+      "h": "817cc209eef2",
+      "t": "Loom bietet Apps für iPhone und Android. Für Clips konnten wir keine App zum Installieren auf einem Smartphone finden."
     }
   }
 }

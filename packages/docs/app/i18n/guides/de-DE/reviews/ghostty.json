@@ -57,8 +57,8 @@
       "t": "Ghostty ist ein kostenloses Terminal mit Tabs, geteilten Bereichen und Suche. Erfahren Sie, wie es sich bei alltäglichen Befehlen und Team-Workflows mit Warp vergleicht."
     },
     "rev:ghostty:v.intro": {
-      "h": "1c9d5f94148f",
-      "t": "Ghostty eignet sich für **Menschen, die ihre Shell bereits kennen** und sofort mit einem Terminal loslegen möchten. Warp hilft stärker beim Schreiben von Befehlen und beim Teilen der Ergebnisse mit dem Team."
+      "h": "082c5656ceaf",
+      "t": "**Wenn ein Befehl in einem langen Log fehlschlägt, wie findest du ihn und gibst ihn weiter?** Warp bietet mehr Hilfe beim Schreiben von Befehlen und beim Teilen der Ergebnisse mit Teamkollegen."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -547,6 +547,58 @@
     "gr:reviews/ghostty:Warp:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
+    },
+    "rev:ghostty:note:edit-commands": {
+      "h": "8e0e6dd5da67",
+      "t": "In Ghostty bewegt ein einfacher Klick den Cursor in Fish 4.1 oder neuer sowie in Nushell 0.111 oder neuer direkt an die angeklickte Stelle. In anderen Shells hängt das von der Shell-Integration von Ghostty ab."
+    },
+    "rev:ghostty:note:suggestions": {
+      "h": "ec60338f9841",
+      "t": "Warp schlägt beim Tippen Befehle vor und vervollständigt sie. Ghostty selbst kann das nicht. Eine Shell wie Fish kann in beiden Terminals Befehle vorschlagen."
+    },
+    "rev:ghostty:note:command-blocks": {
+      "h": "d0d8cc767242",
+      "t": "Warp fasst jeden Befehl mit seiner Ausgabe in einem Block zusammen, den du filtern oder teilen kannst. In Ghostty kannst du die Ausgabe eines einzelnen Befehls auswählen. Blöcke zum Filtern oder Teilen gibt es dort nicht."
+    },
+    "rev:ghostty:note:search-output": {
+      "h": "78ab4ae0d6b5",
+      "t": "Warp kann außerdem innerhalb eines einzelnen Blocks suchen. Ghostty hat eine integrierte Suche in der Ausgabe."
+    },
+    "rev:ghostty:note:split-panes": {
+      "h": "b7dbcffcf069",
+      "t": "Warp und Ghostty können ein Fenster horizontal oder vertikal teilen."
+    },
+    "rev:ghostty:note:plain-english": {
+      "h": "fea5cce6cad1",
+      "t": "Der Agent von Warp kann eine Anfrage in einfachem Englisch in einen Befehl umwandeln. In Ghostty übernimmt das der Mod Suggest commands, allerdings nur auf dem Mac."
+    },
+    "rev:ghostty:note:command-palette": {
+      "h": "3ad1b03ddf23",
+      "t": "Warp und Ghostty haben eine Befehlspalette."
+    },
+    "rev:ghostty:note:finish-alerts": {
+      "h": "5eeb23e31e62",
+      "t": "In Ghostty aktivierst du das in der Einstellungsdatei."
+    },
+    "rev:ghostty:note:any-shell": {
+      "h": "7f573da14509",
+      "t": "Warp führt bash, zsh, fish und PowerShell aus und wechselt zu einer dieser Shells, wenn du eine andere verwendest. Ghostty öffnet sich direkt in deiner Shell."
+    },
+    "rev:ghostty:note:share-output": {
+      "h": "02c3b4d7b5c5",
+      "t": "Stattdessen kann Ghostty die Ausgabe in einer Datei speichern."
+    },
+    "rev:ghostty:note:hotkey-window": {
+      "h": "408b6d3888cc",
+      "t": "Ghostty nennt das quick terminal. Die Tastenkombination kannst du selbst festlegen. Unter Linux funktioniert es nicht mit GNOME oder X11. Bei Warp gibt es auf manchen Linux-Desktops Einschränkungen."
+    },
+    "rev:ghostty:note:windows": {
+      "h": "7ba61c4b8c8a",
+      "t": "Die Entwickler von Ghostty haben ihre Pläne für eine Windows-Version verworfen."
+    },
+    "rev:ghostty:note:mac-linux": {
+      "h": "55a7ede4e62e",
+      "t": "Warp und Ghostty gibt es für Mac und Linux."
     }
   }
 }

@@ -13,8 +13,8 @@
       "t": "O NoteCraft permite organizar textos, imagens e esboços em qualquer lugar de uma página de caderno. Você consegue **manter uma cópia que possa ler fora do aplicativo**?"
     },
     "rev:notecraft:choice": {
-      "h": "aafafb1f0acb",
-      "t": "Um bloco de anotações gratuito e de código aberto, bem parecido com o OneNote"
+      "h": "3116c5574e6c",
+      "t": "Uma alternativa gratuita e de código aberto ao Microsoft OneNote"
     },
     "rev:notecraft:reason": {
       "h": "97637a842a15",
@@ -97,32 +97,32 @@
       "t": "NoteCraft com duas gravuras de Hokusai, anotações digitadas e “pendure mais alto” escrito com caneta vermelha em uma página"
     },
     "rev:notecraft:slides[0].alt": {
-      "h": "cb40366ef979",
-      "t": "Lista de tarefas do NoteCraft com tarefas inventadas para o lançamento de uma balsa."
+      "h": "102422f4a771",
+      "t": "Uma seta e uma anotação manuscritas ao lado de uma gravura de Hokusai no NoteCraft."
     },
     "rev:notecraft:slides[0].clip.alt": {
       "h": "cb40366ef979",
       "t": "Lista de tarefas do NoteCraft com tarefas inventadas para o lançamento de uma balsa."
     },
     "rev:notecraft:slides[1].alt": {
-      "h": "85041ae6079e",
-      "t": "NoteCraft com uma lista de tarefas, A Grande Onda de Hokusai e uma tabela de gravuras"
+      "h": "cb40366ef979",
+      "t": "Lista de verificação do NoteCraft com tarefas fictícias de lançamento de balsa."
     },
     "rev:notecraft:method[0][0]": {
-      "h": "55dcd0265d3a",
-      "t": "O menu File funcionou na versão web 0.0.42. No Agent-Native Desktop 0.2.2099, o NoteCraft 0.0.34 travou quando abrimos File, e o Send Page apresentou um erro de exportação."
+      "h": "8be1b7dfed6b",
+      "t": "Para a nota de arquivos, verificamos o texto que o importador de linha de comando do NoteCraft 0.0.44 extraiu no Linux de nove seções .one e um pacote de caderno .onepkg em coleções de teste publicadas. Todos os dez passaram. Não enviamos cópias de volta ao OneNote."
     },
     "rev:notecraft:method[1][0]": {
-      "h": "95b2a67b849d",
-      "t": "Usamos guias e documentação universitários para importar blocos de notas do OneNote. Não conseguimos confirmar se é possível iniciar a versão atual sem uma conta."
+      "h": "7b83a35117ec",
+      "t": "Em uma verificação separada no Mac, dois dos cinco cadernos de curso continham mais de 1.000 imagens cada. Verificamos o posicionamento da caneta em duas páginas de um caderno."
     },
     "rev:notecraft:method[2][0]": {
-      "h": "167830bcaf85",
-      "t": "O Homebrew lista uma nova versão do OneNote para Mac em cada um dos 12 meses que verificamos."
+      "h": "55dcd0265d3a",
+      "t": "O menu File funcionou na versão web 0.0.42. No Agent-Native Desktop 0.2.2099, o NoteCraft 0.0.34 travou quando abrimos File e Send Page deu um erro de exportação."
     },
     "rev:notecraft:method[3][0]": {
-      "h": "ae8e694cd403",
-      "t": "Para outros formatos de arquivo, veja "
+      "h": "95b2a67b849d",
+      "t": "Usamos guias universitários e documentação para importar cadernos do OneNote. Não conseguimos confirmar se é possível iniciar a versão atual sem uma conta."
     },
     "rev:notecraft:method[3][1]": {
       "h": "e9ef3b8c4c4c",
@@ -133,8 +133,8 @@
       "t": "."
     },
     "rev:notecraft:method[4][0]": {
-      "h": "348e87f7b6f5",
-      "t": "Usamos o NoteCraft 0.0.42 em um Mac em dezembro de 2026, com anotações próprias. Também executamos a ferramenta de importação em cinco blocos de notas de cursos compartilhados publicamente por estudantes e abrimos um deles no NoteCraft. Em 24 de dezembro de 2026, testamos o NoteCraft 0.0.34 no Agent-Native Desktop 0.2.2099 em um Mac. Fechamos e reabrimos o aplicativo, clicamos em File e tentamos exportar um bloco de notas. Não entramos na conta do OneNote."
+      "h": "167830bcaf85",
+      "t": "O Homebrew lista uma nova versão do OneNote for Mac em cada um dos 12 meses que verificamos."
     },
     "rev:notecraft:compat.heading": {
       "h": "71e076d9887b",
@@ -153,8 +153,8 @@
       "t": "O que você importa"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "084477145b95",
-      "t": "**Confira as imagens e a escrita à mão** nas páginas de que você depende antes de guardar os originais."
+      "h": "295e3cc969c0",
+      "t": "**A nota A cobre o texto importado.** Todos os dez arquivos passaram nessa verificação no Linux. Verifique imagens e escrita à mão separadamente antes de guardar os originais."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "5 de 5 convertidos"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "029708ba6d49",
-      "t": "Confira as imagens e marcas de caneta após a importação. A ferramenta para Mac sinalizou **imagens ou arquivos ausentes** em dois de cinco cadernos. Dois cadernos tinham mais de 1,000 imagens cada. Abrimos um caderno no aplicativo para Mac. Nas duas páginas que conferimos, as marcas de caneta estavam cerca de duas linhas acima do lugar certo."
+      "h": "c6b01fd8ac3c",
+      "t": "Em uma verificação separada, o importador do Mac sinalizou **imagens ou arquivos ausentes** em dois de cinco cadernos. Nas duas páginas que inspecionamos em um caderno, os traços de caneta ficaram cerca de duas linhas acima do esperado."
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -189,12 +189,12 @@
       "t": "Não encontramos **uma forma de enviar de volta para o OneNote um caderno editável**. O aplicativo de desktop do NoteCraft para Mac mantém cada página em uma pasta local."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.heading": {
-      "h": "4bff04b83c06",
-      "t": "Posso fazer um esboço e adicionar legendas a uma planta?"
+      "h": "4d7d8d0fbc16",
+      "t": "Posso colocar anotações ao lado de imagens?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "0f50fe9e2f0f",
-      "t": "**Você pode mover uma etiqueta sem mover a imagem que está por baixo.** No Agent-Native, nossas anotações digitadas continuaram no lugar mesmo depois de reiniciar."
+      "h": "b720e56801ca",
+      "t": "**Você pode mover um rótulo sem mover a imagem.** Isso deixa espaço para uma legenda abaixo de uma gravura e um comentário ao lado de outra.\n\nNo Agent-Native, nossas notas digitadas permaneceram onde as colocamos mesmo após reiniciar."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -229,8 +229,8 @@
       "t": "O NoteCraft consegue encontrar minhas anotações de novo?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "c032821f64e9",
-      "t": "**A pesquisa mantém os resultados ao lado da página aberta.** Você pode conferir várias páginas sem começar de novo. Todas as páginas com o termo pesquisado apareceram nos resultados.\n\nDepois da configuração, o NoteCraft também oferece pesquisa de palavras impressas com letras latinas dentro de imagens. Não testamos esse recurso."
+      "h": "ea046034c364",
+      "t": "**A pesquisa mantém suas correspondências ao lado da página aberta.** Você pode navegar entre os resultados sem recomeçar. Todas as páginas com a palavra pesquisada apareceram na lista.\n\nCom configuração extra, os criadores do NoteCraft dizem que também é possível encontrar palavras impressas em letras latinas dentro de imagens. Não testamos isso."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -345,28 +345,52 @@
       "t": "Não testado"
     },
     "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
-      "h": "d449fa7bcba4",
-      "t": "Não medimos o tempo porque não temos o mesmo caderno configurado em cada aplicativo."
+      "h": "0521e4c9d91f",
+      "t": "Não fizemos login no OneNote, portanto não tínhamos nenhum caderno lá para cronometrar."
     },
     "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não é possível testar"
+      "h": "51e3a01219f2",
+      "t": "Não testado"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
       "h": "d0d1e73f7f79",
       "t": "Colamos um guia de cerca de 176.000 palavras no NoteCraft em um Mac. Todo o texto apareceu, mas a página continuou no topo, então o cronômetro não conseguiu mostrar quando a colagem terminou."
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não é possível testar"
+      "h": "f83d298e6751",
+      "t": "Sem nota"
     },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
-      "h": "566b62c448fb",
-      "t": "Ainda não verificamos as 10 opiniões em primeira mão necessárias para avaliar o feedback dos usuários sobre o NoteCraft."
+      "h": "1e63d9eb63dd",
+      "t": "Não encontramos relatos recentes em primeira mão sobre o NoteCraft. Uma nota exige 10."
     },
     "gr:reviews/notecraft:NoteCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Poucos relatos"
+    },
+    "rev:notecraft:slides[1].clip.alt": {
+      "h": "cb40366ef979",
+      "t": "Lista de verificação do NoteCraft com tarefas fictícias de lançamento de balsa."
+    },
+    "rev:notecraft:slides[2].alt": {
+      "h": "85041ae6079e",
+      "t": "NoteCraft com uma lista de verificação, A Grande Onda de Hokusai e uma tabela de gravuras"
+    },
+    "rev:notecraft:method[5][0]": {
+      "h": "ae8e694cd403",
+      "t": "Para outros formatos de arquivo, veja "
+    },
+    "rev:notecraft:method[5][1]": {
+      "h": "e9ef3b8c4c4c",
+      "t": "o que o NoteCraft consegue exportar"
+    },
+    "rev:notecraft:method[5][2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:notecraft:method[6][0]": {
+      "h": "348e87f7b6f5",
+      "t": "Usamos o NoteCraft 0.0.42 em um Mac em dezembro de 2026 com anotações próprias. Também executamos sua ferramenta de importação em cinco cadernos de curso que estudantes compartilharam publicamente e abrimos um deles no NoteCraft. Em 24 de dezembro de 2026, testamos o NoteCraft 0.0.34 no Agent-Native Desktop 0.2.2099 em um Mac. Nós o fechamos e reabrimos, clicamos em File e tentamos exportar um caderno. Não fizemos login no OneNote."
     }
   }
 }

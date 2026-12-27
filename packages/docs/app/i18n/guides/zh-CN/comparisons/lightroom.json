@@ -509,8 +509,8 @@
       "t": "**先迁移一组已完成编辑的照片**，并保留 Lightroom 图库，直到副本确认无误。"
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "2a1d37db23f6",
-      "t": "目录和 XMP 的读取情况来自开发者文档，未经测试。RAW 处理结果经过了实际测试。在 LightCraft 中，部分 Nikon、Olympus 和 OM System 文件只能作为预览打开。"
+      "h": "12287c6962b9",
+      "t": "我们打开过 RAW 文件，但没有测试目录或 XMP 导入。LightCraft 只能将部分 Nikon、Olympus 和 OM System 文件作为预览打开。"
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -541,24 +541,24 @@
       "t": "桌面版可导入 Classic 目录"
     },
     "alt:lightroom:compat.table.row[1].c[1]": {
-      "h": "03503d5da6ad",
-      "t": "大文件会导致网页版崩溃"
+      "h": "ff2a53a068aa",
+      "t": "在网页应用中导出大型 RAW 文件时发生了崩溃"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
       "h": "2231e90d98dc",
       "t": "智能收藏集会变成普通相册。5 张单独照片（最高 42 MP）全部以原尺寸导出。**4 张 45 至 60 MP 的照片全部导致网页应用崩溃**，8 组包含 42 MP 照片的批量导出中也有 6 组崩溃。"
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "e5326f9e8e28",
-      "t": "目录迁移情况未知"
+      "h": "fadeeb627d97",
+      "t": "没有确认支持导入目录"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",
       "t": "20/20 个已打开"
     },
     "alt:lightroom:compat.table.row[2].c[2]": {
-      "h": "29f9de769d99",
-      "t": "RawTherapee 从文件夹打开了 20 张 RAW 照片，应用曝光调整后，将 20 张全部导出为完整尺寸的 JPEG。目录和编辑设置的迁移情况尚未测试。"
+      "h": "540614a1f0cd",
+      "t": "RawTherapee 从文件夹中打开了 20 张 RAW 照片，调整曝光后**将全部 20 张导出为原尺寸 JPEG**。我们没有尝试迁移目录或编辑内容。"
     },
     "alt:lightroom:cred[0].text": {
       "h": "a27a4e22587f",

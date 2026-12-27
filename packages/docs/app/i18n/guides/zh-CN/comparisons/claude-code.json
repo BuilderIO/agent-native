@@ -21,8 +21,8 @@
       "t": "终端中的 Claude Code：一个会话等待输入，一个正在运行，另外两个已完成"
     },
     "alt:claude-code:orig.rev.intro": {
-      "h": "430172c5aa50",
-      "t": "同时运行多个任务时，很容易错过需要你回答的任务。Claude Code 的终端视图会把这些问题集中显示。"
+      "h": "43efdb793d9c",
+      "t": "**多个任务同时运行时，需要回答的问题会集中显示。** Claude Code 的终端视图会把它们放在同一处。"
     },
     "alt:claude-code:orig.rev.good[0]": {
       "h": "3e391bab178c",
@@ -93,8 +93,8 @@
       "t": "Claude Code 可以在编辑文件前询问我吗？"
     },
     "alt:claude-code:orig.rev.qa[0].a": {
-      "h": "87f03381b3b6",
-      "t": "可以。Anthropic 表示，按 Shift+Tab，直到看到 Manual。Claude Code 会在大多数编辑、命令和网页请求前询问你。"
+      "h": "2196d2660811",
+      "t": "**可以。** Anthropic 表示，按 Shift+Tab，直到看到 Manual。Claude Code 会在大多数编辑、命令和网页请求执行前征求你的同意。"
     },
     "alt:claude-code:orig.rev.qa[0].sources[0]": {
       "h": "fa5d5ecc4af1",
@@ -105,8 +105,8 @@
       "t": "已经付费订阅，为什么还会被收费？"
     },
     "alt:claude-code:orig.rev.qa[1].a": {
-      "h": "c3c753de0a63",
-      "t": "登录方式决定费用如何结算：Anthropic 表示，保存的 API 密钥可能会让用量计入单独账单；购买的额外用量额度则可在套餐限额之外继续使用。"
+      "h": "7cdb5d28be8e",
+      "t": "**登录方式决定费用。** Anthropic 表示，保存的 API 密钥可能会产生单独账单；付费用量额度还能让你在超出套餐限额后继续使用。"
     },
     "alt:claude-code:orig.rev.qa[1].sources[0]": {
       "h": "214f80dd4e9b",
@@ -121,16 +121,16 @@
       "t": "达到限额后必须停止使用吗？"
     },
     "alt:claude-code:orig.rev.qa[2].a": {
-      "h": "23dba806d6ab",
-      "t": "你可以等额度重置。Anthropic 也允许你购买额外用量，或升级到更高档套餐。"
+      "h": "f100631fc494",
+      "t": "**你可以等用量额度重置。** Anthropic 也允许你购买额外用量或升级到更高套餐。"
     },
     "alt:claude-code:orig.rev.qa[2].sources[0]": {
       "h": "8fa7812aa025",
       "t": "Claude 的使用限额"
     },
     "alt:claude-code:app:opencode.intro": {
-      "h": "831784a04475",
-      "t": "OpenCode 可让你在项目中直接切换模型。"
+      "h": "0b19bd39515a",
+      "t": "**OpenCode 允许你在项目中直接切换模型。**"
     },
     "alt:claude-code:app:opencode.slides[0].alt": {
       "h": "2b768e9867c7",
@@ -141,8 +141,8 @@
       "t": "OpenCode 桌面应用：左侧显示已完成的深色模式请求，右侧显示新代码"
     },
     "alt:claude-code:app:opencode.rev.intro": {
-      "h": "e5f855c969e4",
-      "t": "切换模型后，你可以继续在同一项目中工作。一位开发者会根据任务和各套餐的限额切换模型。"
+      "h": "549d370f0882",
+      "t": "**更换模型后，你可以继续在同一个项目中工作。** 一位开发者会根据任务和各套餐的限制切换模型。"
     },
     "alt:claude-code:app:opencode.rev.good[0]": {
       "h": "4475acb5b29c",
@@ -153,8 +153,8 @@
       "t": "**你可以在自己的电脑上使用模型。**一位开发者表示，他们用 OpenCode 搭配 Ollama 实现了这一点。在让新模型处理更大的任务前，先用你熟悉的任务试试。"
     },
     "alt:claude-code:app:opencode.rev.good[2]": {
-      "h": "07c94d57881d",
-      "t": "**你可以保留项目指令。**OpenCode 指南称，如果文件夹中没有 AGENTS.md，它通常会读取 CLAUDE.md。其 Claude Agent 模式会跳过 Claude Code 的这些指令。"
+      "h": "9346041ed610",
+      "t": "**你可以保留项目说明。** OpenCode 表示，如果文件夹中没有 AGENTS.md，它通常会读取 CLAUDE.md。它的 Claude Agent 模式会跳过这些 Claude Code 说明。"
     },
     "alt:claude-code:app:opencode.rev.bad[0]": {
       "h": "ec0765e76646",
@@ -165,8 +165,8 @@
       "t": "**免费模型的条款各不相同。**OpenCode 列出了各服务商如何使用你发送的内容。打开客户项目之前，请先查看相关条款。"
     },
     "alt:claude-code:app:opencode.rev.bad[2]": {
-      "h": "fb4be3aeda9e",
-      "t": "**夜间任务需要电脑持续开机。**OpenCode 的文档和代码说明了如何在另一台机器上运行其服务器。那台机器需要由你自行维护。"
+      "h": "cc9ebac0e135",
+      "t": "**夜间任务需要一台持续开机的电脑。** OpenCode 说明了如何在另一台机器上运行服务器。那台机器需要你自行维护。"
     },
     "alt:claude-code:app:opencode.rev.q[0].text": {
       "h": "7e4c9a4bf4d4",
@@ -205,8 +205,8 @@
       "t": "可以在 OpenCode 中使用 ChatGPT 套餐吗？"
     },
     "alt:claude-code:app:opencode.rev.qa[0].a": {
-      "h": "27a60d5602c0",
-      "t": "OpenCode 将 ChatGPT Plus 和 Pro 列为可选登录方式。你可以使用套餐包含的模型，无需另行设置 API 计费。"
+      "h": "6de04b9bf614",
+      "t": "**OpenCode 将 ChatGPT Plus 和 Pro 列为登录选项。** 你可以使用套餐包含的模型，无需单独设置 API 账单。"
     },
     "alt:claude-code:app:opencode.rev.qa[0].sources[0]": {
       "h": "adb7ba9de145",
@@ -217,8 +217,8 @@
       "t": "可以让 OpenCode 在编辑文件前先询问吗？"
     },
     "alt:claude-code:app:opencode.rev.qa[1].a": {
-      "h": "10acfba509c3",
-      "t": "可以。OpenCode 指南称，你可以分别要求编辑和命令操作先获得批准。请留意规则的顺序，因为最后匹配的规则会生效。"
+      "h": "6630c04f808a",
+      "t": "**可以。** OpenCode 表示，你可以分别要求在编辑和执行命令前获得批准。请检查规则顺序，因为最后一条匹配的规则会生效。"
     },
     "alt:claude-code:app:opencode.rev.qa[1].sources[0]": {
       "h": "4cd239e79765",
@@ -229,8 +229,8 @@
       "t": "笔记本电脑合上后，OpenCode 还能运行定时任务吗？"
     },
     "alt:claude-code:app:opencode.rev.qa[2].a": {
-      "h": "4a51f558850e",
-      "t": "可以。OpenCode 的文档和代码说明了如何在另一台可访问项目的电脑上运行其服务器。你可以在那里让代理安排任务，并使用 /automation 管理任务。"
+      "h": "e4f113c2c5f9",
+      "t": "**可以。** OpenCode 说明了如何在另一台能访问你项目的电脑上运行服务器。你可以让那里的代理安排任务，并用 /automation 管理任务。"
     },
     "alt:claude-code:app:opencode.rev.qa[2].sources[0]": {
       "h": "058c7e8ff5dd",
@@ -249,8 +249,8 @@
       "t": "终端中的 Codex CLI：收到测试货币函数的请求，八项测试通过，并给出简短回答"
     },
     "alt:claude-code:app:codex-cli.slides[0].caption": {
-      "h": "eeccffb2c86f",
-      "t": "之前的尝试都失败了，还有一次把代码弄坏了。"
+      "h": "66261a8c2ebe",
+      "t": "Codex CLI 对一个货币函数运行了 8 项测试，全部通过。"
     },
     "alt:claude-code:app:codex-cli.slides[1].alt": {
       "h": "2a4b9877dd11",
@@ -261,8 +261,8 @@
       "t": "修改尚未应用。"
     },
     "alt:claude-code:app:codex-cli.rev.intro": {
-      "h": "4907582c5ecf",
-      "t": "开发者表示，Codex CLI 在你的电脑上本地运行。你可以用 ChatGPT 登录，或使用 OpenAI API 密钥来调用 OpenAI 模型；也可以将它连接到你自己电脑上的模型服务器。"
+      "h": "27ab4c136eed",
+      "t": "**其开发者表示，Codex CLI 在你的电脑本地运行。** 你可以用 ChatGPT 登录或使用 API 密钥来调用 OpenAI 模型，也可以连接到自己电脑上的模型服务器。"
     },
     "alt:claude-code:app:codex-cli.rev.good[0]": {
       "h": "83240088b5f9",
@@ -277,8 +277,8 @@
       "t": "**部分熟悉的控制方式可以沿用。**它会读取项目说明文件 AGENTS.md，让你选择审批和沙盒设置，并在终端中列出技能、辅助代理、已连接的工具、钩子和插件。"
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "b159d31c68d5",
-      "t": "**文件修改无法撤销。**连按两次 Esc 可以在聊天中退回上一步，但不会还原文件。要还原文件修改，需要使用 Git。"
+      "h": "e5154504d3b6",
+      "t": "**文件编辑没有撤销功能。** 连按两次 Esc 可以在聊天中退回一步，但不会还原文件。在我们的测试中，小型本地模型的早期尝试都失败了，其中一次还破坏了代码，之后测试才通过。因此请用 Git 保存工作，并在接受每项更改前仔细查看。"
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",
@@ -305,8 +305,8 @@
       "t": "电脑关机时，Codex CLI 还能运行任务吗？"
     },
     "alt:claude-code:app:codex-cli.rev.qa[1].a": {
-      "h": "3717dce24aec",
-      "t": "云端会话可以。开发者表示，云端模式会在 Codex Cloud 上开启会话。在你自己电脑上运行的会话仍需要电脑保持开机。"
+      "h": "32664a6142e6",
+      "t": "**云端会话可以。** 其开发者表示，云端选项会在 Codex Cloud 中打开会话。在你自己的电脑上运行的会话仍然需要电脑保持开机。"
     },
     "alt:claude-code:app:codex-cli.rev.qa[1].sources[0]": {
       "h": "ae4d29907e1d",
@@ -329,8 +329,8 @@
       "t": "Claude Code 的权限模式"
     },
     "alt:claude-code:compat.table.takeaway": {
-      "h": "63a3c0f56cee",
-      "t": "尽可能将说明保留为 AGENTS.md，并用 Git 管理回退。"
+      "h": "fc575e696510",
+      "t": "**尽量将说明放在 AGENTS.md 中随项目携带，** 并用 Git 进行撤销。"
     },
     "alt:claude-code:compat.table.caption": {
       "h": "9fd529a051f7",
@@ -625,8 +625,8 @@
       "t": "OpenCode 真的免费吗？"
     },
     "cmp:claude-code:qa[0][1]": {
-      "h": "e8da38943578",
-      "t": "应用本身免费。你只需为选择使用的模型付费，其中有些模型也是免费的。"
+      "h": "34101754548a",
+      "t": "**可以，这款应用本身免费。** 你只需为自己选择的模型付费，其中一些模型也免费。"
     },
     "cmp:claude-code:qa[0][2]": {
       "h": "8b75519c5f1e",
@@ -637,8 +637,8 @@
       "t": "我可以在 OpenCode 中使用 Claude 套餐吗？"
     },
     "cmp:claude-code:qa[1][1]": {
-      "h": "ede81bc6a971",
-      "t": "可以。OpenCode 的指南建议先安装 Claude Code 并登录。它的 Claude Agent 模式会在你的电脑上运行 Claude Code，但会跳过 Claude Code 的设置、CLAUDE.md、hooks、skills、MCP 服务器和记忆。"
+      "h": "defd24281f83",
+      "t": "**可以。** OpenCode 表示，请先安装 Claude Code 并登录。它的 Claude Agent 模式会在你的电脑上运行 Claude Code，但会跳过 Claude Code 的设置、CLAUDE.md、钩子、技能、MCP 服务器和记忆。"
     },
     "cmp:claude-code:qa[1][2]": {
       "h": "18bdf2bf097a",
@@ -649,8 +649,8 @@
       "t": "我必须重写 CLAUDE.md 吗？"
     },
     "cmp:claude-code:qa[2][1]": {
-      "h": "9cde8879df45",
-      "t": "通常不用，可以继续使用。OpenCode 的指南说明，如果两个文件位于同一文件夹，AGENTS.md 的优先级更高。如果使用 Claude Agent，它会跳过 Claude Code 的指令。"
+      "h": "35c71303cb0a",
+      "t": "**通常可以保留。** OpenCode 表示，如果两个文件在同一文件夹中，AGENTS.md 的优先级更高。如果你使用 Claude Agent，它会跳过 Claude Code 的说明。"
     },
     "cmp:claude-code:qa[2][2]": {
       "h": "4297a56f5ed5",
@@ -661,8 +661,8 @@
       "t": "我的代码会留在电脑上吗？"
     },
     "cmp:claude-code:qa[3][1]": {
-      "h": "fc49d5ec6cba",
-      "t": "OpenCode 支持在本地运行模型。如果你使用托管模型，服务商会收到你发送给它的代码。使用私有代码前，请单独检查所有已连接的工具。"
+      "h": "fd3991e0a03c",
+      "t": "**OpenCode 可以在本地运行模型。** 如果使用托管模型，你发送的代码会交给模型提供商处理。使用私人代码前，请单独检查已连接的工具。"
     },
     "cmp:claude-code:qa[3][2]": {
       "h": "adb7ba9de145",
@@ -673,8 +673,8 @@
       "t": "它能在 Windows 上运行吗？"
     },
     "cmp:claude-code:qa[4][1]": {
-      "h": "ae3ad3dcf6fa",
-      "t": "三款工具都可以在 Windows 上运行，包括终端版和桌面应用版。"
+      "h": "2292344a8a3b",
+      "t": "**这三款应用都支持，** 可以在终端中使用，也可以作为桌面应用使用。"
     },
     "cmp:claude-code:qa[4][2]": {
       "h": "41bfff3aa2ce",
@@ -685,8 +685,8 @@
       "t": "不使用 OpenAI 账户也能用 Codex CLI 吗？"
     },
     "cmp:claude-code:qa[5][1]": {
-      "h": "d5bf9212821b",
-      "t": "可以，使用你自己电脑上的模型即可。Codex CLI 的开发者表示，--oss 使用本地 Ollama 或 LM Studio 服务器，需要由你自行启动。使用 OpenAI 的模型仍需登录 ChatGPT 或提供 API 密钥。"
+      "h": "84f93dcaafd2",
+      "t": "**可以，前提是使用你自己电脑上的模型。** Codex CLI 的开发者表示，--oss 使用本地 Ollama 或 LM Studio 服务器，需要你自行启动。使用 OpenAI 模型仍需要 ChatGPT 登录或 API 密钥。"
     },
     "cmp:claude-code:qa[5][2]": {
       "h": "4f874d72b9c7",
@@ -697,8 +697,8 @@
       "t": "Codex CLI 会读取我的 CLAUDE.md 吗？"
     },
     "cmp:claude-code:qa[6][1]": {
-      "h": "d3785b786c27",
-      "t": "默认不会。它会读取 AGENTS.md 项目指令。如果你希望在找不到 AGENTS.md 时读取 CLAUDE.md，可以将 CLAUDE.md 添加到它的备用文件名设置中。"
+      "h": "7cd90fa95e5b",
+      "t": "**默认不会。** 它会读取 AGENTS.md 项目说明。如果 AGENTS.md 不存在，而你希望它读取 CLAUDE.md，可以将 CLAUDE.md 添加到备用文件名设置中。"
     },
     "cmp:claude-code:qa[6][2]": {
       "h": "74898c4e6b75",
@@ -709,8 +709,8 @@
       "t": "可以保留现有的项目设置吗？"
     },
     "cmp:claude-code:qa[7][1]": {
-      "h": "0212fc6db6da",
-      "t": "OpenCode 通常会在你的 .claude 文件夹中查找 skills。**请单独检查权限。**OpenCode 的指南说明，最后匹配的规则会生效。如果你通过 Claude Agent 连接，还需要留意该模式会跳过的设置和 skills。"
+      "h": "bf77f399d6f0",
+      "t": "**OpenCode 通常会在你的 .claude 文件夹中查找技能。** **请单独检查权限。** OpenCode 表示，最后一条匹配的规则会生效。如果你通过 Claude Agent 连接，还需要考虑该模式跳过的设置和技能。"
     },
     "cmp:claude-code:qa[7][2]": {
       "h": "4cd239e79765",

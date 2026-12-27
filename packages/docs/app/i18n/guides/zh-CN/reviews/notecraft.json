@@ -13,8 +13,8 @@
       "t": "NoteCraft 可让您在笔记本页面的任意位置排布文字、图片和草图。您能否**保留一份可在应用外阅读的副本**？"
     },
     "rev:notecraft:choice": {
-      "h": "aafafb1f0acb",
-      "t": "一款与 OneNote 类似的免费开源笔记本应用"
+      "h": "3116c5574e6c",
+      "t": "一款免费开源的 Microsoft OneNote 替代品"
     },
     "rev:notecraft:reason": {
       "h": "97637a842a15",
@@ -97,32 +97,32 @@
       "t": "NoteCraft 页面展示了两幅 Hokusai 版画、打字笔记，以及用红笔写的“挂高一点”"
     },
     "rev:notecraft:slides[0].alt": {
-      "h": "cb40366ef979",
-      "t": "NoteCraft 清单：虚构的渡轮启航任务。"
+      "h": "102422f4a771",
+      "t": "NoteCraft 中葛饰北斋版画旁边的手写箭头和批注。"
     },
     "rev:notecraft:slides[0].clip.alt": {
       "h": "cb40366ef979",
       "t": "NoteCraft 清单：虚构的渡轮启航任务。"
     },
     "rev:notecraft:slides[1].alt": {
-      "h": "85041ae6079e",
-      "t": "NoteCraft 页面展示了清单、Hokusai 的《神奈川冲浪里》和一张版画表格"
+      "h": "cb40366ef979",
+      "t": "NoteCraft 中带有虚构渡轮启航任务的待办清单。"
     },
     "rev:notecraft:method[0][0]": {
-      "h": "55dcd0265d3a",
-      "t": "在网页版本 0.0.42 中，“文件”菜单可以正常使用。在 Agent-Native Desktop 0.2.2099 中，打开“文件”菜单时 NoteCraft 0.0.34 会卡住，“发送页面”也会报导出错误。"
+      "h": "8be1b7dfed6b",
+      "t": "在文件兼容性评分中，我们在 Linux 上测试了 NoteCraft 0.0.44 命令行导入器从公开测试集中的 9 个 .one 分区和 1 个 .onepkg 笔记本包提取文本的效果。全部 10 个文件均通过测试。我们没有将副本导回 OneNote。"
     },
     "rev:notecraft:method[1][0]": {
-      "h": "95b2a67b849d",
-      "t": "我们参考了大学指南和文档来了解如何导入 OneNote 笔记本。我们无法确认当前版本是否可以在不登录账号的情况下启动。"
+      "h": "7b83a35117ec",
+      "t": "在另一项 Mac 测试中，5 个课程笔记本里有 2 个各自包含超过 1,000 张图片。我们检查了其中一个笔记本中两页的笔迹位置。"
     },
     "rev:notecraft:method[2][0]": {
-      "h": "167830bcaf85",
-      "t": "我们检查的 12 个月里，Homebrew 每个月都列出了新版 OneNote for Mac。"
+      "h": "55dcd0265d3a",
+      "t": "在网页版 0.0.42 中，“文件”菜单可以正常工作。在 Agent-Native Desktop 0.2.2099 中，NoteCraft 0.0.34 在打开“文件”菜单时卡死，点击“发送页面”则报导出错误。"
     },
     "rev:notecraft:method[3][0]": {
-      "h": "ae8e694cd403",
-      "t": "其他文件格式请参阅"
+      "h": "95b2a67b849d",
+      "t": "我们参考了高校指南和官方文档来了解如何导入 OneNote 笔记本。我们无法确认当前版本是否支持不登录账号直接启动。"
     },
     "rev:notecraft:method[3][1]": {
       "h": "e9ef3b8c4c4c",
@@ -133,8 +133,8 @@
       "t": "。"
     },
     "rev:notecraft:method[4][0]": {
-      "h": "348e87f7b6f5",
-      "t": "2026 年 12 月，我们在 Mac 上使用 NoteCraft 0.0.42 和自己创建的笔记进行测试。我们还用其导入工具处理了五本由学生公开分享的课程笔记本，并在 NoteCraft 中打开了其中一本。2026 年 12 月 24 日，我们在 Mac 上通过 Agent-Native Desktop 0.2.2099 试用了 NoteCraft 0.0.34。我们退出后重新打开应用，点击“文件”并尝试导出笔记本。我们没有登录 OneNote。"
+      "h": "167830bcaf85",
+      "t": "在我们检查的 12 个月里，Homebrew 每个月都列出了 OneNote for Mac 的新版本。"
     },
     "rev:notecraft:compat.heading": {
       "h": "71e076d9887b",
@@ -153,8 +153,8 @@
       "t": "导入内容"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "084477145b95",
-      "t": "**请检查您常用页面上的图片和手写内容**，再收起原件。"
+      "h": "295e3cc969c0",
+      "t": "**A 级评分仅针对导入的文本。** 在 Linux 上，全部 10 个文件都通过了文本提取检查。收起原文件前，请单独核对图片和手写笔记。"
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "5 个中有 5 个成功转换"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "029708ba6d49",
-      "t": "导入后请检查图片和笔迹。Mac 工具在五本笔记本中的两本里标出了**图片或文件缺失**。其中两本各有 1,000 多张图片。我们在 Mac 应用中打开了一本笔记本。检查的两个页面上，笔迹都高出了约两行。"
+      "h": "c6b01fd8ac3c",
+      "t": "在另一项检查中，Mac 导入器提示 5 个笔记本中有 2 个存在**图片或文件缺失**。在我们检查的其中一个笔记本的两页里，手写笔迹位置比原文偏高了约两行。"
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -189,12 +189,12 @@
       "t": "我们没有找到**将可编辑笔记本发送回 OneNote 的方法**。NoteCraft 的 Mac 桌面应用会将每个页面保存在本地文件夹中。"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.heading": {
-      "h": "4bff04b83c06",
-      "t": "我可以画草图并添加标签吗？"
+      "h": "4d7d8d0fbc16",
+      "t": "我可以在图片旁边记笔记吗？"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "0f50fe9e2f0f",
-      "t": "**移动标签时，下面的图片不会跟着移动。**在 Agent-Native 中，我们输入的笔记重启后仍留在原处。"
+      "h": "b720e56801ca",
+      "t": "**你可以单独移动文字标签，而不必移动图片。** 这样就能在一张版画下方留出图注空间，在另一张旁边写上批注。\n\n在 Agent-Native 中，即使重启应用，我们输入的笔记依然留在原位。"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -229,8 +229,8 @@
       "t": "NoteCraft 能帮我再次找到笔记吗？"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "c032821f64e9",
-      "t": "**搜索结果会显示在当前打开的页面旁边。**您可以查看多个页面，无需重新开始。包含我们搜索词的每个页面都会出现在结果中。\n\n设置完成后，NoteCraft 还可以搜索图片中用拉丁字母印刷的文字。我们尚未试用此功能。"
+      "h": "ea046034c364",
+      "t": "**搜索会将匹配结果保留在当前打开页面的旁边。** 你可以直接在不同结果之间切换，不用重新搜索。所有包含搜索词的页面都出现在了列表里。\n\nNoteCraft 的开发者表示，经过额外配置后，它还能识别图片中的拉丁字母印刷文字。我们尚未测试该功能。"
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -345,28 +345,52 @@
       "t": "未测试"
     },
     "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
-      "h": "d449fa7bcba4",
-      "t": "我们没有计时，因为各应用中没有设置相同的笔记本。"
+      "h": "0521e4c9d91f",
+      "t": "我们没有登录 OneNote，因此里面没有可用于计时的笔记本。"
     },
     "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
+      "h": "51e3a01219f2",
+      "t": "未测试"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
       "h": "d0d1e73f7f79",
       "t": "我们把一篇约 176,000 字的指南粘贴到 Mac 上的 NoteCraft 中。所有文字都粘贴进去了，但页面一直停留在顶部，因此我们的计时器无法判断粘贴何时完成。"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
+      "h": "f83d298e6751",
+      "t": "未评分"
     },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
-      "h": "566b62c448fb",
-      "t": "我们尚未核实足够的 10 条第一手意见，无法为 NoteCraft 的用户反馈评分。"
+      "h": "1e63d9eb63dd",
+      "t": "我们没有找到关于 NoteCraft 的近期一手用户反馈。评分至少需要 10 条。"
     },
     "gr:reviews/notecraft:NoteCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "报告数量不足"
+    },
+    "rev:notecraft:slides[1].clip.alt": {
+      "h": "cb40366ef979",
+      "t": "NoteCraft 中带有虚构渡轮启航任务的待办清单。"
+    },
+    "rev:notecraft:slides[2].alt": {
+      "h": "85041ae6079e",
+      "t": "NoteCraft 页面，包含待办清单、葛饰北斋的《神奈川冲浪里》以及版画表格"
+    },
+    "rev:notecraft:method[5][0]": {
+      "h": "ae8e694cd403",
+      "t": "其他文件格式请参见"
+    },
+    "rev:notecraft:method[5][1]": {
+      "h": "e9ef3b8c4c4c",
+      "t": "NoteCraft 支持导出的格式"
+    },
+    "rev:notecraft:method[5][2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:notecraft:method[6][0]": {
+      "h": "348e87f7b6f5",
+      "t": "2026 年 12 月，我们在 Mac 上使用 NoteCraft 0.0.42 记录了自己的笔记。我们还在学生公开分享的 5 个课程笔记本上运行了导入工具，并在 NoteCraft 中打开了其中一个。2026 年 12 月 24 日，我们在 Mac 上的 Agent-Native Desktop 0.2.2099 中试用了 NoteCraft 0.0.34。我们退出并重新打开了它，点击“文件”并尝试导出笔记本。我们没有登录 OneNote。"
     }
   }
 }

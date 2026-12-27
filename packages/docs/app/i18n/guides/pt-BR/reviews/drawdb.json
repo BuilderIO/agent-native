@@ -499,6 +499,110 @@
     "gr:reviews/drawdb:drawDB:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Poucos relatos"
+    },
+    "rev:drawdb:note:type-to-draw": {
+      "h": "60fba2f191f4",
+      "t": "O dbdiagram.io explica como escrever tabelas em DBML. No drawDB, o diagrama é atualizado enquanto você digita o mesmo texto."
+    },
+    "rev:drawdb:note:relationships": {
+      "h": "58e2e13df84b",
+      "t": "Nos dois, você pode vincular duas colunas e mostrar como as tabelas se relacionam, por exemplo, quando um cliente tem vários pedidos."
+    },
+    "rev:drawdb:note:mouse": {
+      "h": "008f962e3357",
+      "t": "Você pode desenhar vínculos com o mouse nos dois editores. Para adicionar uma tabela, clique no drawDB ou digite a definição no dbdiagram.io."
+    },
+    "rev:drawdb:note:import-sql": {
+      "h": "e585cede3a07",
+      "t": "Os dois editores transformam instruções SQL que criam tabelas em um diagrama."
+    },
+    "rev:drawdb:note:import-database": {
+      "h": "9ec7f45bd584",
+      "t": "O dbdiagram.io se conecta pela extensão do VS Code. O drawDB fornece uma consulta para você executar e depois colar o resultado."
+    },
+    "rev:drawdb:note:export-sql": {
+      "h": "0b85ac241d94",
+      "t": "Os planos gratuitos do dbdiagram.io e do drawDB incluem exportação SQL. O código de exportação para PostgreSQL do drawDB cria chaves estrangeiras para os vínculos entre tabelas."
+    },
+    "rev:drawdb:note:export-image": {
+      "h": "169def4a045d",
+      "t": "Os planos gratuitos do dbdiagram.io e do drawDB incluem exportação em PNG, SVG e PDF."
+    },
+    "rev:drawdb:note:auto-arrange": {
+      "h": "a930e0d3b124",
+      "t": "O drawDB pode organizar tabelas vinculadas em camadas. No dbdiagram.io, o layout Left-right reorganizou um diagrama de quatro tabelas sem exigir login. Não verificamos diagramas maiores."
+    },
+    "rev:drawdb:note:groups": {
+      "h": "d6a403a6595b",
+      "t": "O dbdiagram.io exige o Personal Pro para usar grupos. No drawDB, eles são gratuitos e chamados de áreas temáticas."
+    },
+    "rev:drawdb:note:notes": {
+      "h": "caaf45c88c4c",
+      "t": "O dbdiagram.io exige o Personal Pro para usar notas adesivas. No drawDB, elas são gratuitas."
+    },
+    "rev:drawdb:note:colors": {
+      "h": "1e4e80e1177f",
+      "t": "O dbdiagram.io exige o Personal Pro para usar cores nas tabelas. No drawDB, elas são gratuitas."
+    },
+    "rev:drawdb:note:sql-views": {
+      "h": "42a85df76974",
+      "t": "Essa é uma visualização salva no próprio banco de dados. Há uma solicitação aberta para o formato de texto do dbdiagram.io. O drawDB cria uma a partir de junções e colunas."
+    },
+    "rev:drawdb:note:sample-data": {
+      "h": "7cec11878275",
+      "t": "O dbdiagram.io pode mostrar linhas de exemplo e transformá-las em SQL. O drawDB serve apenas para projetar as tabelas."
+    },
+    "rev:drawdb:note:migrations": {
+      "h": "559515880d33",
+      "t": "O drawDB escreve o SQL que atualiza um banco de dados de uma versão salva para a seguinte. Ele lista versões salvas no plano pago Solo Pro. O formato de texto do dbdiagram.io não tem SQL de migração."
+    },
+    "rev:drawdb:note:history": {
+      "h": "3d586eb88333",
+      "t": "O histórico de versões exige o Solo Pro no drawDB ou o Personal Pro no dbdiagram.io."
+    },
+    "rev:drawdb:note:live-editing": {
+      "h": "624783eb01c6",
+      "t": "Cada editor precisa de uma licença Team Pro no drawDB. No dbdiagram.io, uma pessoa assinante do Personal Pro pode convidar até quatro editores convidados para um diagrama."
+    },
+    "rev:drawdb:note:export-mermaid": {
+      "h": "ef485d75e28e",
+      "t": "O código de exportação do drawDB inclui Mermaid. O dbdiagram.io lista SQL, PDF, PNG e SVG."
+    },
+    "rev:drawdb:note:password": {
+      "h": "562a640aedb3",
+      "t": "O dbdiagram.io exige o Personal Pro. O Team Pro do drawDB define quem pode abrir cada diagrama, mas os planos não mencionam senhas."
+    },
+    "rev:drawdb:note:embed": {
+      "h": "1fe1ba68e488",
+      "t": "No drawDB, você configura isso na janela Share, que coloca uma cópia do diagrama online. A página de preços lista o compartilhamento no Solo Pro, embora o editor gratuito também permita fazer isso."
+    },
+    "rev:drawdb:note:docs-site": {
+      "h": "78f54c808fc2",
+      "t": "O site parceiro do dbdiagram.io, dbdocs, publica páginas a partir do mesmo texto. O drawDB exporta um arquivo Markdown para você hospedar."
+    },
+    "rev:drawdb:note:vs-code": {
+      "h": "893327d6a844",
+      "t": "A extensão do dbdiagram.io mostra o diagrama atualizado ao lado do arquivo. O drawDB não tem extensão para VS Code."
+    },
+    "rev:drawdb:note:command-line": {
+      "h": "62154dc7e5c1",
+      "t": "A ferramenta do dbdiagram.io mantém um diagrama sincronizado com um arquivo do seu projeto. Há uma solicitação aberta para o drawDB."
+    },
+    "rev:drawdb:note:ai-chat": {
+      "h": "dd4819f1c1a5",
+      "t": "Para projetar um banco de dados por chat, é preciso ter o Solo Pro no drawDB ou o Personal Pro no dbdiagram.io."
+    },
+    "rev:drawdb:note:coding-agents": {
+      "h": "658aa73c2ee5",
+      "t": "Um agente pode editar seu arquivo do dbdiagram.io e atualizar o diagrama gratuitamente. A conexão paga do drawDB permite que um agente leia seus diagramas, mas não os altere."
+    },
+    "rev:drawdb:note:self-host": {
+      "h": "94c4d4977a68",
+      "t": "Você pode executar o drawDB no seu próprio servidor com Docker, sem os recursos pagos. Não foi possível verificar na documentação se o dbdiagram.io oferece hospedagem própria."
+    },
+    "rev:drawdb:note:no-account": {
+      "h": "6a95c0482f3f",
+      "t": "Uma pessoa usuária do dbdiagram.io relata que precisou fazer login para exportar. O drawDB salvou um PNG sem conta."
     }
   }
 }

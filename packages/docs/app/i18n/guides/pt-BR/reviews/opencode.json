@@ -57,8 +57,8 @@
       "t": "O OpenCode permite alternar entre modelos de IA locais e hospedados no terminal ou no aplicativo para desktop. Confira quais instruções do projeto ele lê antes de deixar o Claude Code."
     },
     "rev:opencode:v.intro": {
-      "h": "35e814571c86",
-      "t": "**A escolha de modelos é o melhor motivo para trocar para o OpenCode.** Antes de atribuir uma tarefa, confira as instruções do projeto. Se uma pasta tiver CLAUDE.md e AGENTS.md, o Claude Code dá prioridade ao CLAUDE.md.\n\nO OpenCode dá prioridade ao AGENTS.md."
+      "h": "0f18fa721b4f",
+      "t": "**O OpenCode consegue pegar seu projeto do Claude Code com todas as instruções?** Verifique as instruções do seu projeto antes de dar uma tarefa a ele. Se uma pasta tiver tanto CLAUDE.md quanto AGENTS.md, o Claude Code dá prioridade ao CLAUDE.md.\n\nO OpenCode dá prioridade ao AGENTS.md."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -599,6 +599,50 @@
     "gr:reviews/opencode:OpenCode:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
+    },
+    "rev:opencode:note:project-instructions": {
+      "h": "8c425f26d863",
+      "t": "O Claude Code lê CLAUDE.md ou AGENTS.md em um projeto que não tenha CLAUDE.md. O OpenCode lê os dois tipos e usa AGENTS.md quando uma pasta tem ambos."
+    },
+    "rev:opencode:note:permissions": {
+      "h": "2f7da3397026",
+      "t": "As regras funcionam de formas diferentes. No OpenCode, vale a última regra correspondente."
+    },
+    "rev:opencode:note:undo": {
+      "h": "5f8aea7b6fce",
+      "t": "O Claude Code não consegue desfazer alterações em um arquivo feitas apenas por um comando do shell nem a maioria das alterações feitas por agentes auxiliares. O OpenCode precisa de um projeto Git e ignora arquivos excluídos pelo Git e arquivos novos com mais de 2 MB."
+    },
+    "rev:opencode:note:model-choice": {
+      "h": "7746b746b247",
+      "t": "O Claude Code pode acessar outros modelos por meio de um gateway, mas a Anthropic não oferece suporte a isso. O OpenCode funciona com mais de 200 provedores e com modelos no seu próprio computador."
+    },
+    "rev:opencode:note:skills": {
+      "h": "e637acdc4dac",
+      "t": "O OpenCode também encontra as skills na sua pasta .claude."
+    },
+    "rev:opencode:note:helper-agents": {
+      "h": "85051ed77b21",
+      "t": "O OpenCode pode atribuir um modelo próprio a cada agente auxiliar."
+    },
+    "rev:opencode:note:scripts-plugins": {
+      "h": "10a313d5b5af",
+      "t": "O Claude Code executa seus scripts por meio de hooks. O OpenCode usa plugins."
+    },
+    "rev:opencode:note:scheduled-cloud": {
+      "h": "20dfbd405c75",
+      "t": "As tarefas agendadas na nuvem são executadas na infraestrutura da Anthropic quando seu computador está desligado. Os agendamentos do desktop e /loop precisam da sua máquina. A Anthropic chama as tarefas na nuvem de prévia de pesquisa. No OpenCode, as tarefas agendadas podem ser executadas quando seu computador está desligado, se você configurar e mantiver um servidor OpenCode separado que fique sempre ligado."
+    },
+    "rev:opencode:note:phone": {
+      "h": "9a00f7dbbb26",
+      "t": "O Claude Code funciona pelo app Claude para celular. O OpenCode tem apps próprios para iPhone e Android."
+    },
+    "rev:opencode:note:mcp": {
+      "h": "df041dece89a",
+      "t": "Os dois se conectam a servidores MCP, ferramentas extras que o agente pode usar."
+    },
+    "rev:opencode:note:desktop-app": {
+      "h": "f75e4c2bf7f0",
+      "t": "Os dois têm apps para desktop, então você também pode trabalhar fora do terminal."
     }
   }
 }

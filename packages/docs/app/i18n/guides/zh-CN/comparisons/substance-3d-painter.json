@@ -25,8 +25,8 @@
       "t": "Substance 3D Painter 里一台绿色涂装机，旁边有颜料罐，左侧是材质，右侧是图层"
     },
     "alt:substance-3d-painter:orig.rev.intro": {
-      "h": "17fb066d68fa",
-      "t": "使用 Substance 3D Painter，你可以转动模型，**直接在模型上绘画**。给机器人加上锈蚀金属材质，锈迹就会自动出现在边缘。你可以像在 Photoshop 中那样叠加图层，不同的是，每个图层还可以带有光泽、粗糙或凸起效果。Steam 上的一次性购买包含 Painter 2026。"
+      "h": "dcfaa375a7c0",
+      "t": "Substance 3D Painter 可让你通过图层**直接在 3D 模型上绘画**，控制颜色、粗糙度、光泽和高度。边缘磨损和污垢遮罩会自动适配每个道具。"
     },
     "alt:substance-3d-painter:orig.rev.good[0]": {
       "h": "6c2e4679d53f",
@@ -101,8 +101,8 @@
       "t": "TextureCraft 渲染的一台复古相机，黑色皮革、缎面金属和 棕褐色背带"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[0]": {
-      "h": "bad6da6b3299",
-      "t": "**磨损能沿着边缘。** 在一个相机模型上，TextureCraft 的命令行工具把镜头环周围露出了金属。"
+      "h": "dd4e185485f3",
+      "t": "**磨损效果可以沿着边缘分布。**在一个相机模型上，TextureCraft 的边缘磨损生成器让镜头边缘露出了金属。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[1]": {
       "h": "19bea17948c5",
@@ -117,8 +117,8 @@
       "t": "**如果模型打不开，请试试 File > New Project。**在 Mac 上，有个 OBJ 文件无法直接在 TextureCraft 中打开，用这个方法就能打开。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
-      "h": "fc37fe987b90",
-      "t": "**给大文件留空间。** 一位用户报告，一个含四张大纹理瓦片和几层图层的 TextureCraft 0.3 项目占了 1 GB 以上。"
+      "h": "a9855e976d14",
+      "t": "**大型文件要预留足够空间。**一位用户报告说，一个包含四块大型纹理瓦片和几层图层的 TextureCraft 项目占用了超过 1 GB。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.q[0].text": {
       "h": "f413b47801d5",
@@ -325,8 +325,8 @@
       "t": "TextureCraft 对 Painter 文件的计划"
     },
     "alt:substance-3d-painter:compat.table.takeaway": {
-      "h": "eb003bd1829f",
-      "t": "在 Painter 里做完 SPP 项目，把 SPP 文件留作可编辑原件。"
+      "h": "50f1a772251c",
+      "t": "**在 Painter 中完成 SPP 项目**，并将 SPP 文件保留为可编辑的原始文件。"
     },
     "alt:substance-3d-painter:compat.table.col[0]": {
       "h": "900711459e7b",
@@ -441,36 +441,36 @@
       "t": "**TextureCraft 列出了涂装师大部分日常工具。** ArmorPaint 有基础功能，从蒙版到烘焙再到游戏导出。Material Maker 让你在同一个应用里搭一个重复图案并用它涂。"
     },
     "cmp:substance-3d-painter:takeaway": {
-      "h": "f97acb6d64eb",
-      "t": "**如果你要和团队共享项目，或需要继续完成旧项目，就继续使用 Substance 3D Painter**。这些替代品都无法打开我们的 SPP 项目。\n\n如果你能接受早期版本，可以试试 TextureCraft；它在新道具上提供熟悉的图层和蒙版功能。请保留工作副本，因为它的文件格式可能还会变化。\n\n如果你更愿意一次性支付少量费用，购买一款已超过 1.0 版本的应用，可以看看 ArmorPaint。在 Linux 上制作边缘磨损效果时，我们用烘焙贴图作为蒙版。\n\n如果你喜欢构建材质，只偶尔需要绘画，可以看看 Material Maker。"
+      "h": "692fc5480a5d",
+      "t": "**如果您需要与团队共享项目，或需要完成旧项目，请继续使用 Substance 3D Painter。**这些替代应用都无法打开我们的 SPP 项目。\n\n**如果您能接受早期版本，可以试试 TextureCraft，用熟悉的图层和蒙版绘制新道具。**请保留工作副本，因为它的文件格式可能还会变化。\n\n**如果您更愿意一次性付费购买 1.0 以上版本的应用，可以看看 ArmorPaint；**如果您喜欢构建材质，且只是偶尔绘画，**可以选择 Material Maker。**"
     },
     "cmp:substance-3d-painter:method": {
-      "h": "170d30f14b1b",
-      "t": "检查 Mac 上的另外四款工具（包括贴图烘焙和边缘磨损）后，我们将 Material Maker 的功能评级定为 D。\n\nSubstance 3D Painter 的功能信息来自 Adobe 文档。Painter 是 SPP 文件的参考应用。\n\n我们在 Linux 上使用 TextureCraft 0.7.3 命令行工具、从 26.11 标签源码构建的 ArmorPaint，以及 Material Maker 1.8，尝试打开同样的 12 个公开项目。没有一款能够打开。\n\n我们没有在 TextureCraft 网页版中测试 SPP 文件。“Get”会安装 TextureCraft 网页版（0.7.3）。\n\n我们使用 TextureCraft 0.7.4 的命令行工具导入一个相机模型、进行烘焙、添加带有蒙版和边缘磨损效果的皮革、金属和玻璃材质，并进行渲染。这涵盖了 16 项中的 4 项：图层和蒙版、边缘磨损材质、从模型烘焙贴图，以及逼真预览。其余 12 项来自开发者的文档和源代码。我们还在 Mac 应用中打开了完成的相机模型，并在 Mac 上使用 TextureCraft 0.7.3 验证 OBJ 变通方法。\n\nArmorPaint 于 2026 年达到 1.0 版本。我们在 Linux 上从源代码构建了 ArmorPaint 1.1，并测试了图层、蒙版、烘焙、导出和纹理瓦片。我们没有购买 $19 的应用。\n\n我们在 Linux 和 Mac 上检查了 Material Maker 1.8。在 Linux 上，我们测试了蒙版、为平面布局中的一个部分填充颜色，以及弯曲图像以贴合表面。在 Mac 上，我们检查了烘焙、边缘磨损、工作室颜色设置和逼真预览。它的 Load 窗口和项目读取器只接受 .ptex 和 .mmpp 文件。每一项都会注明我们的测试内容，其余信息来自各应用的手册和源代码。\n\n我们会计算两次功能得分：第一次跳过未知项，第二次将未知项视为缺失项。如果两次字母评级一致，就采用较低的分数。如果字母评级不同，或超过五分之一的功能未知，则不评级。功能评级涵盖 16 种工具：完全支持计 1 分，部分支持计 0.5 分，每种工具权重相同。我们没有将直接在模型上绘画列入功能表，因为无法在 Substance 3D Painter 中测试这一项。我们使用 NVIDIA L4 GPU，在同一个 65,536 三角面网格和 4K 任务上计时：TextureCraft 0.7.4 和 Material Maker 1.8 各测试五轮；我们在 Linux 上使用 26.11 标签的源代码自行构建 ArmorPaint 1.1，未修改代码，在同类型的第二台 Linux 机器上测试三轮，并通过 Material Maker 验证，差异在 0.7% 以内。Substance 3D Painter 需要登录 Adobe 账号，因此没有纳入这次 Linux 测试。相机模型为 Rajil Jose Macatangay 创作、来自 Poly Haven 的 Camera 01。最后更新于 2026 年 12 月。"
+      "h": "fd5df6cca723",
+      "t": "我们在 Mac 上又检查了四种工具，包括贴图烘焙和边缘磨损，因此 Material Maker 的功能等级评为 D。\n\nSubstance 3D Painter 的功能信息来自 Adobe 文档。Painter 是 SPP 文件的参考应用。\n\n我们在 Linux 上用 TextureCraft 的 0.7.3 命令行工具、从源代码构建的 ArmorPaint（标签 26.11）和 Material Maker 1.8，试用了相同的 12 个已发布项目。没有一个能打开这些项目。\n\n我们没有在 TextureCraft 网页版中测试 SPP 文件。Get 会安装 TextureCraft 网页版（0.7.3）。\n\n我们使用 TextureCraft 0.7.4 的命令行工具导入一个相机模型，为它烘焙贴图，添加带遮罩和边缘磨损效果的皮革、金属和玻璃，然后进行渲染。这涵盖了 16 项中的 4 项：图层和遮罩、边缘磨损材质、从模型烘焙贴图，以及逼真预览。其余 12 项来自开发者文档和源代码。我们还在 Mac 应用中打开了最终相机模型。对于 OBJ 变通方案，我们在 Mac 上使用了 TextureCraft 0.7.3。TextureCraft 0.7.3 的发行说明新增了 Mac 和 Linux 的压感支持，并停用了一个疑似导致 Windows 启动崩溃的内存检查；该崩溃问题曾出现在 0.7.0 到 0.7.2 版本。关于包含四块大型纹理瓦片的项目超过 1 GB 的用户报告来自 TextureCraft 0.3。\n\nArmorPaint 于 2026 年达到 1.0。我们在 Linux 上从源代码构建了 ArmorPaint 1.1，并试用了它的图层、遮罩、烘焙、导出和纹理瓦片功能。我们没有购买这款 $19 应用。\n\n我们在 Linux 和 Mac 上检查了 Material Maker 1.8。在 Linux 上，我们试用了遮罩、填充平面布局中的一个部分，以及让图像弯曲贴合表面。在 Mac 上，我们检查了烘焙、边缘磨损、工作室颜色设置和逼真预览。它的 Load 窗口和项目读取器只接受 .ptex 和 .mmpp 文件。每一行都会说明我们试过什么，其余信息来自各应用的手册和源代码。\n\n我们会计算两次功能评分：先跳过未知项，再将未知项计为缺失。如果两次等级字母一致，就采用较低的分数。如果等级字母不同，或超过五分之一的功能未知，我们就不给等级。功能等级涵盖 16 项工具：完全支持计 1 分，部分支持计 0.5 分，每项权重相同。我们没有将直接在模型上绘画纳入功能表，因为无法在 Substance 3D Painter 中试用。我们在 Linux 上用相同的 65,536 三角面网格和 4K 任务对 TextureCraft 0.7.4 和 Material Maker 1.8 进行了计时（五轮），并对我们自行构建且没有修改代码的 Linux 版 ArmorPaint 1.1（标签 26.11）进行了计时（三轮；在另一台同类型的 Linux 机器上复核，Material Maker 的结果误差在 0.7% 以内）。测试使用 NVIDIA L4 GPU；Substance 3D Painter 需要登录 Adobe 账号，因此没有参加这次 Linux 测试。相机模型为 Rajil Jose Macatangay 创作、来自 Poly Haven 的 Camera 01。最后更新于 2026 年 12 月。"
     },
     "cmp:substance-3d-painter:row:painter-projects.note": {
       "h": "c961f374982e",
       "t": "TextureCraft 的路线图说它没有读 Painter .spp 文件的读取器。ArmorPaint 没有列 .spp 文件。Material Maker 的 Load 窗口只提供自家项目格式。"
     },
     "cmp:substance-3d-painter:row:layer-masks.note": {
-      "h": "95f2d50dbae6",
-      "t": "用蒙版把一层限制到模型的一部分。在 TextureCraft 命令行工具里，一个蒙版让皮革留在相机金属顶部以下。在 Linux 上一个蒙版遮住了 ArmorPaint 里一双鞋上的金色扣件，Material Maker 里加了蒙版层。"
+      "h": "788b767559a0",
+      "t": "使用遮罩将图层限制在模型的一部分。在 TextureCraft 中，遮罩让皮革只出现在相机金属顶盖以下的位置。在 Linux 上，ArmorPaint 中的遮罩隐藏了鞋上的金色扣件；Material Maker 中也添加了遮罩图层。"
     },
     "cmp:substance-3d-painter:row:mesh-map-baking.note": {
-      "h": "c1ebd5439344",
-      "t": "烘焙会记录表面曲率这类细节，好让蒙版沿边缘跟随。相机模型用 TextureCraft 命令行工具烘焙过。ArmorPaint 自带的插件在 Linux 上烘了一双鞋的三张贴图。在 Mac 上用 Material Maker 1.8，一个测试模型烘得很干净。另一个无警告地给了一张空白贴图，所以涂之前先看结果。"
+      "h": "646bd2addf63",
+      "t": "烘焙会记录表面曲率等细节，让遮罩能够沿着边缘变化。TextureCraft 为我们的相机模型烘焙了贴图；在 Linux 上，ArmorPaint 自带的插件为一只鞋烘焙了三张贴图。在 Mac 上，Material Maker 为一个测试模型顺利完成了烘焙；另一个模型则生成空白贴图，且没有警告，因此绘画前请检查结果。"
     },
     "cmp:substance-3d-painter:row:export-presets.note": {
       "h": "a8b9f639866b",
       "t": "Adobe 和 TextureCraft 列出了给 Unreal、Unity 和 Roblox 的预置。TextureCraft 还列了 Godot 4。Linux 上用 ArmorPaint 的 Unreal 和 Unity 预置导出，金属和粗糙度信息都留在了预期通道。我们没有运行任一引擎。Material Maker 列出了 Unreal、Unity 和 Godot。"
     },
     "cmp:substance-3d-painter:row:pen-pressure.note": {
-      "h": "02f6dbb8010a",
-      "t": "Adobe 文档记录了笔刷大小和流量的压力。TextureCraft 的发布说明说 0.7.3 版加了 Mac 和 Linux 支持。其指南仍把桌面浏览器列为不支持。ArmorPaint 和 Material Maker 能把压力用于大小、不透明度和硬度。我们还没试过笔。"
+      "h": "ce79827558f0",
+      "t": "Adobe 的文档列出了笔刷大小和流量的压感控制。TextureCraft 的发行说明列出了 Mac 和 Linux 支持，但其指南仍将桌面浏览器列为不支持。ArmorPaint 和 Material Maker 可以用压感控制大小、不透明度和硬度。我们还没有试过数位笔。"
     },
     "cmp:substance-3d-painter:row:smart-materials.note": {
-      "h": "b870cff1c9f7",
-      "t": "Adobe 文档记录了一个 Metal Edge Wear 生成器。TextureCraft 命令行工具用边缘磨损蒙版在镜边露出了镍。Linux 上的 ArmorPaint 从用作蒙版的烘焙贴图里得到了亮边缘，这是一个变通办法。Mac 上的 Material Maker 只从应用外连接的手工蒙版得到了磨旧边缘。"
+      "h": "da57a78ffa42",
+      "t": "Adobe 的文档列出了 Metal Edge Wear 生成器。TextureCraft 使用边缘磨损遮罩，让相机镜头周围露出镍金属。Linux 版 ArmorPaint 通过把烘焙贴图用作遮罩，做出了明亮的边缘，这是一种变通方法。Mac 版 Material Maker 只有通过手动制作遮罩并在应用外连接，才能做出磨损边缘。"
     },
     "cmp:substance-3d-painter:row:udim-tiles.note": {
       "h": "123963d2ba69",
@@ -501,8 +501,8 @@
       "t": "Painter 和 TextureCraft 让你在自由旋转和保持水平的相机之间切换。ArmorPaint 的相机能翻到倒下，但不能 roll。Material Maker 没有自由模式。"
     },
     "cmp:substance-3d-painter:row:path-tracing.note": {
-      "h": "9679e746e168",
-      "t": "Adobe 文档记录了 Iray 渲染器。TextureCraft 命令行工具渲染了相机。ArmorPaint 的渲染器需要光线追踪显卡或 Apple silicon，我们还没跑过它。在 Mac 上的 Material Maker 里没找到路径追踪预览。"
+      "h": "fb4cd981ce06",
+      "t": "Adobe 的文档列出了 Iray 渲染器。TextureCraft 将相机模型渲染得很干净。ArmorPaint 的渲染器需要支持光线追踪的显卡或 Apple 芯片，我们还没有运行过。在 Mac 版 Material Maker 中，没有找到路径追踪预览。"
     },
     "cmp:substance-3d-painter:row:alembic-models.note": {
       "h": "ac93bc912fea",
@@ -513,8 +513,8 @@
       "t": "TextureCraft 会显示 OpenColorIO 设置，但无法应用。ArmorPaint 可以加载颜色查找表，但我们无法确认它是否支持 OpenColorIO 设置。在 Mac 版 Material Maker 中没有找到 OpenColorIO 设置。"
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "af2140b8bcc8",
-      "t": "一人说 0.7.0 到 0.7.2 版在他们的 PC 上启动就关闭。0.7.3 版关掉了一个被怀疑导致那些崩溃的内存检查。"
+      "h": "22d8b4dc0e3a",
+      "t": "**早期版本仍有不够成熟的地方。**一位用户觉得一些关键笔刷控件很难找到，另一位用户则遇到 Windows 启动崩溃；后续更新移除了一个疑似相关的内存检查。"
     },
     "cmp:substance-3d-painter:trial.summary": {
       "h": "be6f7b96f4ea",
@@ -545,8 +545,8 @@
       "t": "TextureCraft 支持笔压吗？"
     },
     "cmp:substance-3d-painter:qa[0][1]": {
-      "h": "68813086842e",
-      "t": "TextureCraft 的指南排除了桌面浏览器里的笔压。其发布说明列出了 Mac 和 Linux 应用里的支持。我们还没试过笔。如果压力对你重要，先试试你自己的笔。"
+      "h": "bb3bf5da295e",
+      "t": "**据 TextureCraft 的发行说明和指南，压感支持 Mac 和 Linux 桌面应用，但桌面浏览器不支持。**我们还没试过数位笔；如果压感对你很重要，请先测试自己的设备。"
     },
     "cmp:substance-3d-painter:qa[0][2]": {
       "h": "24da7b2577c3",
@@ -557,8 +557,8 @@
       "t": "不用 Painter 能打开 SPP 文件吗？"
     },
     "cmp:substance-3d-painter:qa[1][1]": {
-      "h": "f9c6337bd0e0",
-      "t": "这些替代应用都无法打开我们的 SPP 文件。请在仍能使用 Painter 时导出纹理贴图，并保留采用原始 UV 布局的模型。"
+      "h": "c537f573e90f",
+      "t": "**不行，这些替代品都无法打开我们的 SPP 文件。**趁你还能使用 Painter 时导出纹理贴图，并保留采用原始 UV 布局的模型。"
     },
     "cmp:substance-3d-painter:qa[1][2]": {
       "h": "0701ea698cdf",
@@ -569,8 +569,8 @@
       "t": "需要 Designer 加上 Painter 一起用吗？"
     },
     "cmp:substance-3d-painter:qa[2][1]": {
-      "h": "50942ccdcedf",
-      "t": "只有想从零搭材质时才需要。Adobe 的 $59.99 Substance 3D Collection 两样都有，Steam 上的 $24.99 Indie 套餐也都有。"
+      "h": "dca6c6222451",
+      "t": "**只有在你想从头搭建材质时才需要。**Adobe 的 $59.99 Substance 3D Collection 套装包含这两款应用，Steam 上的 $24.99 Indie 计划也包含它们。"
     },
     "cmp:substance-3d-painter:qa[2][2]": {
       "h": "9c80b93b316c",
@@ -581,8 +581,8 @@
       "t": "如何把涂好的模型发给没有 TextureCraft 的人？"
     },
     "cmp:substance-3d-painter:qa[3][1]": {
-      "h": "181a40ba70f3",
-      "t": "导出一个 GLB 文件，它把模型和纹理放在一起。在他们会用的查看器里核查一下。"
+      "h": "b21a2e16e646",
+      "t": "**导出 GLB 文件**，它会将模型和纹理放在一起，然后用对方将使用的查看器检查文件。"
     },
     "cmp:substance-3d-painter:qa[3][2]": {
       "h": "51e4acb14b28",
@@ -593,8 +593,8 @@
       "t": "我能在 TextureCraft 里改 MaterialCraft 材质吗？"
     },
     "cmp:substance-3d-painter:qa[4][1]": {
-      "h": "c52e6384da5e",
-      "t": "TextureCraft 的指南说，如果也装了 MaterialCraft，桌面应用里能调整一个已链接的材质。在浏览器里这些控制是只读的。"
+      "h": "a5b874c502a5",
+      "t": "**如果也安装了 MaterialCraft，就可以在桌面应用中使用**，TextureCraft 表示如此。浏览器中的控件为只读。"
     },
     "cmp:substance-3d-painter:qa[4][2]": {
       "h": "cd50762d7034",
@@ -605,8 +605,8 @@
       "t": "它在我的游戏里看起来会正确吗？"
     },
     "cmp:substance-3d-painter:qa[5][1]": {
-      "h": "9ed7241301a2",
-      "t": "**先看纹理设置，再怪涂装。** 引擎把光泽和金属打进不同的颜色通道，一个错误的选择能把整个道具变成铬。TextureCraft 和 Material Maker 列出了导出到 Unreal、Unity 和 Godot 的选项，ArmorPaint 列了 Unreal 和 Unity。Painter 让工作室保存自己的导出模板。做其余的之前，先在引擎里看结果。"
+      "h": "9c6768149b9c",
+      "t": "**先检查纹理设置，再判断是不是绘画的问题。**各引擎会将光泽和金属度打包到不同的颜色通道中，选错一项就可能让整个道具变成铬色。\n\nTextureCraft 和 Material Maker 都列出了 Unreal、Unity 和 Godot 的导出功能；ArmorPaint 则列出了 Unreal 和 Unity。继续制作其他纹理前，请先在你的引擎中检查效果。"
     },
     "cmp:substance-3d-painter:qa[5][2]": {
       "h": "65ef2dabf683",
@@ -617,8 +617,8 @@
       "t": "我能改它怎么工作吗？"
     },
     "cmp:substance-3d-painter:qa[6][1]": {
-      "h": "b54dec1947ab",
-      "t": "**三款替代都能。** 它们都是开源的，所以任何人都能改应用本身。在“应用和模组”里，TextureCraft 还有模组，就是估算纹理会用多少内存、或检查平铺纹理边缘是否对得上的小附加功能。"
+      "h": "7e1998b2dec0",
+      "t": "**可以，这三款替代品都支持。**它们都是开源软件；TextureCraft 还在 Apps & Mods 中提供了用于估算纹理内存或检查平铺边缘的模组。"
     },
     "cmp:substance-3d-painter:qa[6][2]": {
       "h": "06b335fd52c4",
@@ -639,6 +639,46 @@
     "gr:alternatives/substance-3d-painter:TextureCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "报告太少"
+    },
+    "alt:substance-3d-painter:orig.rev.q[1].text": {
+      "h": "7f88a0703c18",
+      "t": "我有 16GB 内存，用 Substance Painter 处理多个 4K 纹理集时，显存很容易用完，速度也会明显变慢。"
+    },
+    "alt:substance-3d-painter:orig.rev.q[1].source": {
+      "h": "99221d419390",
+      "t": "Hacker News，2022 年 9 月 21 日"
+    },
+    "cmp:substance-3d-painter:fb[0].love": {
+      "h": "ae0a8b2452cb",
+      "t": "艺术家仍将 Painter 视为**3D 纹理处理的标杆**。"
+    },
+    "cmp:substance-3d-painter:fb[0].miss": {
+      "h": "cd0e63a62f92",
+      "t": "大型 4K 项目可能会**耗尽显存并导致运行变慢**。"
+    },
+    "cmp:substance-3d-painter:fb[0].q[0].text": {
+      "h": "a2600f9b173c",
+      "t": "Substance Painter 实在太好用了。"
+    },
+    "cmp:substance-3d-painter:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025 年"
+    },
+    "cmp:substance-3d-painter:fb[0].q[1].text": {
+      "h": "7f88a0703c18",
+      "t": "我有 16GB 内存，用 Substance Painter 处理多个 4K 纹理集时，显存很容易用完，速度也会明显变慢。"
+    },
+    "cmp:substance-3d-painter:fb[0].q[1].source": {
+      "h": "99221d419390",
+      "t": "Hacker News，2022 年 9 月 21 日"
+    },
+    "cmp:substance-3d-painter:fb[1].q[0].text": {
+      "h": "f413b47801d5",
+      "t": "TextureCraft 已提供几种强大的笔刷调整方式，但一些最实用的控件不容易找到，也很难精确调整。"
+    },
+    "cmp:substance-3d-painter:fb[1].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026 年"
     }
   }
 }
