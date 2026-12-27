@@ -55,7 +55,7 @@ export const notecraft: AppGuide = {
   body: "**OneNote users will recognize the sections, pages and movable text boxes.** You can label a picture, move the label later and work without an account.",
   result:
     "On a Mac, colored sections separate the pages. Search results stay beside the open page so you can follow a topic across notebooks.",
-  snag: "In Agent-Native, exporting a notebook failed, the File menu froze, and deleting a page or section brought up a recycle bin error. The File menu worked in the newer web version.",
+  snag: "Keep a backup outside Agent-Native. Exporting a notebook failed, the File menu froze, and deleting a page or section brought up a recycle bin error. The File menu works in the newer web version.",
   comparison: "Features",
   tradeoff:
     "**A shared folder works if you take turns.** NoteCraft’s desktop app can’t combine simultaneous edits.\n\n**Stay with OneNote if you share a notebook through OneDrive or write on an iPad.** NoteCraft has no iPhone or iPad app.",
@@ -65,7 +65,7 @@ export const notecraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**The A covers imported text only.** All ten files passed that check; pictures and handwriting aren’t part of that grade.",
+        "**The A covers imported text.** All ten files passed that check. Check pictures and handwriting separately before you put the originals away.",
       columns: ["Result", "What to expect"],
       rows: [
         {

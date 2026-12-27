@@ -7,7 +7,7 @@
     },
     "note": "Checked on copies of 10 folders with tags, comments, links, a Finder alias and an app bundle.",
     "notes": {
-      "RustyFiles": "In all 10 folders we copied, RustyFiles matched Finder on contents, names, dates, permissions, tags, comments, link and alias targets, and app bundles."
+      "RustyFiles": "RustyFiles copies match Finder’s. Contents, names, dates, permissions, tags, comments, links and app bundles all matched in 10 folders."
     }
   },
   "warp": {
@@ -18,7 +18,7 @@
     },
     "note": "Graded on 20 small, published color themes. We checked the color settings, not how they looked on screen.",
     "notes": {
-      "Ghostty": "All 20 themes we tried kept their text color and all 16 terminal colors in Ghostty’s saved settings after changing the background color and reloading. We didn’t test importing Warp settings."
+      "Ghostty": "Your themes survive a settings change in Ghostty. All 20 themes kept their text color and all 16 terminal colors after a new background color was saved and settings were reloaded. We didn’t test importing Warp settings."
     },
     "separate": {
       "iTerm2": {
@@ -27,7 +27,7 @@
         "passed": 20,
         "total": 20,
         "label": "Themes that kept all 18 colors",
-        "detail": "All 20 theme pairs we imported into iTerm2 kept their background, text and 16 terminal colors in the saved settings. We didn’t test how they looked on screen or transfer from Warp."
+        "detail": "Your themes survive a background change in iTerm2. Both copies of all 20 themes kept their background, text and terminal colors in the saved settings. We didn’t test how they looked on screen or transfer from Warp."
       }
     }
   },
@@ -556,7 +556,7 @@
     },
     "note": "We checked the page content in nine .one sections and one .onepkg notebook package from published test collections. We used NoteCraft 0.0.44 and AFFiNE 0.27.4 on Linux. We didn’t send copies back to OneNote.",
     "notes": {
-      "AFFiNE": "AFFiNE rejected one section as malformed, found no documents in the notebook package, and imported a handwritten page empty. Two other files kept text while losing ink, and one showed clipped text.",
+      "AFFiNE": "AFFiNE can reject a OneNote section as malformed and find no documents in a notebook package; a handwritten page can come through empty. Text can survive while ink is lost, and some text can appear clipped.",
       "NoteCraft": "The file grade comes from its command-line importer’s extracted text, not from opening files in the app."
     }
   },
@@ -904,14 +904,14 @@
         "passed": 9,
         "total": 10,
         "label": "Projects that kept the edit with no other byte changes",
-        "detail": "After a one-word edit in 10 npm projects, 9 came back byte for byte in Zed and one gained a final newline in package.json. The other 64 files were unchanged."
+        "detail": "Your edits stay yours in Zed. Nine of 10 projects came back exactly after a one-word edit. One gained a final newline in package.json. The other 64 files were unchanged."
       },
       "VS Code (OSS)": {
         "method": "save",
         "passed": 10,
         "total": 10,
         "label": "Projects that kept the edit with no other byte changes",
-        "detail": "After a one-word edit in the same 10 npm projects, all 10 came back byte for byte in VS Code (OSS), and the other 64 files were unchanged."
+        "detail": "Your edits stay yours in VS Code (OSS). All 10 projects came back exactly after a one-word edit, and the other 64 files were unchanged."
       }
     }
   }

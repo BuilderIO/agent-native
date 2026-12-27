@@ -328,7 +328,7 @@ export const codeServer: AppGuide = {
           app: "VS Code extensions",
           cells: [
             { status: "partial", text: "36 of 50 listed" },
-            "Open VSX listed 36 of the 50 most installed VS Code extensions we checked (including GitLens, Prettier and ESLint); **Pylance, Live Share, Remote SSH, Dev Containers and Microsoft C#/C++ were missing.**",
+            "**Only 36 of the 50 most installed VS Code extensions are listed in Open VSX.** Pylance, Live Share, Remote SSH, Dev Containers and Microsoft C#/C++ are missing, so check your own extensions there before you switch.",
           ],
         },
       ],
@@ -342,7 +342,7 @@ export const codeServer: AppGuide = {
     },
   },
   takeaway:
-    "**Try VS Code (OSS) if you want to customize the editor inside Agent-Native.**\n\n**Keep VS Code if you rely on Pylance or Microsoft’s C# or C++ tools.** To use one project from a laptop and a tablet, you can host code-server yourself.",
+    "**Try VS Code (OSS) if you want to customize the editor inside Agent-Native.** Check your five most-used extensions in Open VSX first.\n\n**Keep VS Code if you rely on Pylance or Microsoft’s C# or C++ tools.** To use one project from a laptop and a tablet, you can host code-server yourself.",
   feedback:
     "We checked the projects’ documentation, public code and Open VSX listings. We didn’t sign in to any AI service.\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026.",
   method: [
