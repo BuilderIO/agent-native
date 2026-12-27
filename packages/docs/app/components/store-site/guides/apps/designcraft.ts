@@ -36,6 +36,7 @@ export const designcraft: AppGuide = {
       "**Check gradients before printing.** One user saw gray or brown bands in blue gradients in a PDF/X-1a file.",
     ],
   },
+  hideOriginalGallery: true,
   slides: [clipSlide(designcraftMagazine)],
   headline: "How does DesignCraft feel next to InDesign?",
   body: "If you use InDesign, **the text frames and paragraph styles will feel familiar**. Draw a frame for each column and apply a style to keep the type consistent across the spread.",
