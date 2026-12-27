@@ -269,8 +269,8 @@
       "t": "**如果您想找一款可搭配 Gmail 帳戶使用的免費桌面應用程式，請先試試 Thunderbird。**它可離線使用，也能整合多個帳戶。\n\n**如果您想用不同的網頁介面查看同一個收件匣，請試試 Agent-Native Mail。**如果您常用 Gmail 手機應用程式，則繼續使用 Gmail。"
     },
     "cmp:gmail:method": {
-      "h": "4dc4b2464539",
-      "t": "我們移除了 Gmail 的開發等級，因為部落格文章、行動版更新和有限的推出沒有給出完整的網頁發行記錄。\n\nGmail 的回答來自 Google 的說明頁面。本頁面涵蓋的是較新的 Agent-Native Mail 網頁應用程式。我們用了它在 Apps & Mods 中的資訊和已發表的 mod 圖片。任何無法確認的都標為 unknown。Agent-Native Mail 是我們做的。\n\nThunderbird 的回答來自它的公開程式碼和發行日期。圖片方面，我們在 Linux 上用虛構的郵件和事件開啟了 Thunderbird 153.9，它的長期發行版。我們沒有連接帳號，也沒有測試它的功能。\n\n這裡的相容性指的是開啟已儲存的郵件檔案（.eml 和 .mbox）。三個應用程式都可以與你的 Gmail 信箱配合，所以只在你把郵件存成檔案時才重要。\n\n一個 Gemini 模型協助分類了本頁的使用者評論。它的開發者 Google 也製作 Gmail。\n\nGmail 是 Google LLC 的商標。本指南不以任何方式獲得 Google 的背書，也與 Google 無關。"
+      "h": "d48df25fa9e4",
+      "t": "我們確認 Gmail 網頁版在五個月內推出更新。Google 的公告沒有說明每次推播何時完成。\n\nGmail 的答案來自 Google 的說明頁面。本頁面涵蓋較新的 Agent-Native Mail 網頁應用程式。我們使用了它在 Apps & Mods 中的上架資訊和已發布的模組圖片。任何無法確認的內容都標示為未知。Agent-Native Mail 由我們製作。\n\nThunderbird 的答案來自其公開程式碼和發行日期。拍攝圖片時，我們在 Linux 上以虛構郵件和行程開啟了長期發行版本 Thunderbird 153.9。我們沒有連接帳戶，也沒有測試其功能。\n\n這裡的相容性指的是開啟已儲存的郵件檔案 (.eml 和 .mbox)。三款應用程式都能處理你的 Gmail 信箱，因此僅當你以檔案形式保留郵件時才重要。\n\nGemini 模型協助在此頁面分類使用者評論。其廠商 Google 也是 Gmail 的廠商。\n\nGmail 是 Google LLC 的商標。本指南未獲得 Google 以任何方式背書或與其有附屬關係。"
     },
     "cmp:gmail:row:accounts.note": {
       "h": "a4ba24ad75c3",
@@ -464,14 +464,6 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:alternatives/gmail:Gmail:Development.s": {
-      "h": "2cb908aa5fc8",
-      "t": "行動更新與逐步推送的公告，沒有給我們 Gmail 網頁發布的完整紀錄。"
-    },
-    "gr:alternatives/gmail:Gmail:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
-    },
     "gr:alternatives/gmail:Gmail:Performance.s": {
       "h": "495485d3b95b",
       "t": "Agent-Native Mail 會開啟你 Gmail 帳號中的郵件，所以兩個應用程式都倚賴 Google 的伺服器。我們也沒有郵件足夠多的測試信箱可以公平計時。"
@@ -489,8 +481,8 @@
       "t": "回報太少"
     },
     "alt:gmail:app:mail.rev.bad[1]": {
-      "h": "9ef6f9cfcc00",
-      "t": "**它可能無法取代你手機上的 Gmail 應用程式。**我們尚未確認是否有手機應用程式、離線郵件，或是在同一個清單中管理多個帳戶的功能。"
+      "h": "c7ae89c45b55",
+      "t": "**你需要連線。** Agent-Native Mail 沒有自己的離線模式或手機應用程式。"
     },
     "cmp:gmail:speed[Thunderbird]": {
       "h": "e9a55cb8c91f",

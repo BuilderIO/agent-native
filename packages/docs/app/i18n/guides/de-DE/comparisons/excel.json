@@ -41,8 +41,8 @@
       "t": "**Die Desktop-App kostet Geld.** Microsoft 365 Personal kostet $9.99 pro Monat. Sie können Excel im Web kostenlos nutzen."
     },
     "alt:excel:orig.rev.bad[2]": {
-      "h": "8e6a235714a2",
-      "t": "**Prüfen Sie Windows-Makros auf einem Mac.** Ein Excel-Nutzer sagt, eine Arbeitsmappe, die unter Windows lief, habe sich auf dem Mac geöffnet, ohne ihre Makros auszuführen oder einen Fehler zu zeigen."
+      "h": "1d5aadfa54e3",
+      "t": "**Makros können auf einem Mac still fehlschlagen.** Ein Excel-Nutzer sagt, eine Arbeitsmappe, die unter Windows lief, öffnete sich auf dem Mac, ohne ihre Makros auszuführen oder einen Fehler zu zeigen."
     },
     "alt:excel:orig.rev.q[0].text": {
       "h": "0d2c445c4069",
@@ -101,8 +101,8 @@
       "t": "**Es macht weniger bereitwillig Datumsangaben daraus.** In unserem Test blieb die Teilenummer 1-2 in Calc als Text stehen. Excel für Mac und GenOffice Sheets behandelten sie als Datum."
     },
     "alt:excel:app:libreoffice.rev.bad[0]": {
-      "h": "abd76588c6a2",
-      "t": "**Behalten Sie das Original und prüfen Sie Ihre Kopie in Excel.** Bei den meisten Arbeitsmappen blieben Bearbeitung und Layout in beiden Apps nicht erhalten."
+      "h": "6e66719c94e0",
+      "t": "**Nur sieben von 20 Arbeitsmappen** behielten unsere Bearbeitung und sahen sowohl in Calc als auch in Excel richtig aus."
     },
     "alt:excel:app:libreoffice.rev.bad[1]": {
       "h": "e3c19b2ce735",
@@ -145,8 +145,8 @@
       "t": "Laufen Excel-Makros wirklich in LibreOffice Calc?"
     },
     "alt:excel:app:libreoffice.rev.qa[1].a": {
-      "h": "8ac0d7a6a5ea",
-      "t": "**Bei manchen schon.** LibreOffice zufolge wird ein Teil der Excel-Makrosprache unterstützt. Welche Makros ausgeführt werden können, hängt von Ihren Sicherheitseinstellungen ab.\n\nIn der einzigen Arbeitsmappe, die ein Skript in LibreOffice geändert und gespeichert hat, waren die Makros noch vorhanden. LibreOffice hatte diesen Teil der Datei jedoch umgeschrieben. Behalten Sie das Original, denn wir haben nicht geprüft, ob die Makros in Excel weiterhin laufen."
+      "h": "a24300dd90d1",
+      "t": "**Manche schon.** LibreOffice sagt, es unterstütze einen Teil der Makrosprache von Excel, und deine Sicherheitseinstellungen bestimmen, was laufen darf.\n\nIn der einen Arbeitsmappe, die ein Skript in LibreOffice änderte und speicherte, waren die Makros noch da, aber LibreOffice hatte diesen Teil der Datei neu geschrieben. Wir haben noch nicht geprüft, ob sie in Excel noch laufen."
     },
     "alt:excel:app:libreoffice.rev.qa[1].sources[0]": {
       "h": "b7a72b8b24d8",
@@ -233,8 +233,8 @@
       "t": "**Sie können Ergänzen, was fehlt.** Wählen Sie einen fertigen Mod oder beschreiben Sie eine Änderung und lassen Sie einen Agenten sie bauen."
     },
     "alt:excel:app:gridcraft.rev.bad[0]": {
-      "h": "7fa84a2923b4",
-      "t": "**Prüfen Sie Bilder und PivotTable-Felder in Excel.** Alle 20 Arbeitsmappen behielten unsere Änderung bei, aber nur sechs sahen in beiden Apps richtig aus. Ein Nutzer sah bei einer Arbeitsmappe mit Bildern eine Aufforderung zur Reparatur."
+      "h": "6d29e59d51da",
+      "t": "Alle 20 Arbeitsmappen behielten unsere Bearbeitung, aber **nur sechs sahen in beiden Apps richtig aus**. Ein Nutzer sah eine Reparaturaufforderung für eine Arbeitsmappe mit Bildern."
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
       "h": "616b88f02b0c",
@@ -285,8 +285,8 @@
       "t": "Werden meine eigenen Schriftarten in GridCraft erscheinen?"
     },
     "alt:excel:app:gridcraft.rev.qa[0].a": {
-      "h": "61cc8953b766",
-      "t": "Vielleicht noch nicht. Personen unter Windows und Linux sagen, die Schriftartenliste zeige nur einen kurzen Satz gängiger Schriftarten, egal wie viele sie installiert haben. Wenn Ihre Arbeitsmappe eine Firmenschriftart verwendet, versuchen Sie es zuerst mit einer Kopie."
+      "h": "804f079841e1",
+      "t": "Vielleicht noch nicht. Menschen unter Windows und Linux sagen, die Schriftliste zeige nur einen kurzen Satz gängiger Schriften, egal wie viele sie installiert haben."
     },
     "alt:excel:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "43c4e94b4507",
@@ -305,8 +305,8 @@
       "t": "Behält GridCraft die Makros in meiner Datei?"
     },
     "alt:excel:app:gridcraft.rev.qa[1].a": {
-      "h": "c150c94f1dfa",
-      "t": "**Behalten Sie die Originalarbeitsmappe.** Der Webeditor speicherte unseren Rechner als .xlsx-Datei ohne Makros.\n\nDas Befehlszeilenwerkzeug behielt Makros in den Dateien, die wir bearbeiten konnten, verweigerte aber den Zugriff auf ein geschütztes Blatt. Wir haben weder das Desktopfenster geprüft noch die gespeicherten Makros in Excel ausgeführt."
+      "h": "ba89a22ceb7d",
+      "t": "Der Web-Editor speicherte unseren Rechner als .xlsx-Datei **ohne seine Makros**.\n\nDas Befehlszeilenwerkzeug behielt Makros in den Dateien, die wir bearbeiten konnten, lehnte aber ein geschütztes Blatt ab. Wir haben das Desktop-Fenster nicht geprüft und die gespeicherten Makros nicht in Excel ausgeführt."
     },
     "alt:excel:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -317,8 +317,8 @@
       "t": "Welche Excel-Funktionen überleben ein Speichern in GridCraft nicht?"
     },
     "alt:excel:app:gridcraft.rev.qa[2].a": {
-      "h": "dc64e87bed46",
-      "t": "**Arbeiten Sie mit einer Kopie, wenn Sie Datenschnitte oder Zeitachsen verwenden.** GridCraft übernimmt beides beim Speichern nicht. Auch einige Farbskalen, Symbolgruppen, Einstellungen für Datenbalken und Diagrammeinstellungen können verloren gehen.\n\nIn manchen Dateien bleiben die Power-Pivot-Daten erhalten, aber Sie können sie in GridCraft weder bearbeiten noch aktualisieren."
+      "h": "c2a4f4dc7ea8",
+      "t": "**GridCraft verwirft Slicer und Zeitachsen**, wenn es speichert. Es kann außerdem manche Farbskalen, Symbol-Sätze, Datenbalken-Einstellungen und Diagrammeinstellungen verwerfen.\n\nManche Dateien behalten ihre Power-Pivot-Daten, aber du kannst sie in GridCraft nicht bearbeiten oder aktualisieren."
     },
     "alt:excel:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "021f8f355112",
@@ -349,8 +349,8 @@
       "t": "Ein Verkaufs-Dashboard mit Diagrammen und Datenbalken, geöffnet in GenOffice Sheets"
     },
     "alt:excel:app:genoffice.rev.intro": {
-      "h": "aec7bb76a941",
-      "t": "GenOffice Sheets verbindet ein vertrautes Excel-Layout mit einem KI-Assistenten. Es ist erst Monate alt, also behalten Sie ein Backup."
+      "h": "0c3b56e8f2e0",
+      "t": "GenOffice Sheets verbindet ein vertrautes Excel-Layout mit einem KI-Assistenten. Es ist erst wenige Monate alt."
     },
     "alt:excel:app:genoffice.rev.good[0]": {
       "h": "fd9db1234f11",
@@ -361,8 +361,8 @@
       "t": "**Es geht sorgfältig mit Codes in einer CSV-Datei um.** 1-2 blieb, wie es war, und 00123 behielt seine Nullen. Beim Tippen ist das anders: 1-2 wird zu einem Datum und 00123 verliert seine Nullen."
     },
     "alt:excel:app:genoffice.rev.bad[0]": {
-      "h": "5714e362f128",
-      "t": "**Prüfen Sie die Kopie in Excel.** Die meisten gespeicherten Kopien sahen zurück in Excel richtig aus, obwohl weniger als die Hälfte in GenOffice Sheets selbst richtig aussah."
+      "h": "1342fd87ad41",
+      "t": "Die meisten gespeicherten Kopien sahen in Excel richtig aus zurück, aber **weniger als die Hälfte sah in GenOffice Sheets selbst richtig aus**."
     },
     "alt:excel:app:genoffice.rev.bad[1]": {
       "h": "84e51c22b020",
@@ -565,8 +565,8 @@
       "t": "Microsofts Vorlage „Project Planner“ in Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "db43eeb5f8e6",
-      "t": "**GridCraft und Calc senkten die Wartezeit für eine große Sortierung von knapp zehn Sekunden in Excel auf unter drei.** Calc berechnete und filterte außerdem am schnellsten.\n\nExcel speicherte die Arbeitsmappe und aktualisierte eine PivotTable am schnellsten."
+      "h": "df7001cf8c6e",
+      "t": "**GridCraft und Calc sortierten eine große Arbeitsmappe deutlich schneller als Excel.** Calc berechnete und filterte außerdem am schnellsten.\n\nExcel speicherte die Arbeitsmappe und aktualisierte eine PivotTable am schnellsten."
     },
     "orig:excel:perf.scope": {
       "h": "4f06e3783db3",
@@ -613,8 +613,8 @@
       "t": "Sieht Ihre Excel-Arbeitsmappe noch genauso aus?"
     },
     "orig:excel:st:project-planner.body": {
-      "h": "698fd15d8c7e",
-      "t": "**Prüfen Sie die Arbeitsmappe, bei der die Formatierung am wichtigsten ist.** In Microsofts „Project Planner“ behielt Calc die Fortschrittsbalken bei, füllte aber die gestreiften Balken aus.\n\nGenOffice Sheets behielt die Zahlen bei, verlor aber alle Balken, und die Auswahl für den Zeitraum wurde schwarz. Die meisten Kopien, die mit dem Befehlszeilentool gespeichert wurden, sahen in Excel richtig aus. Öffnen Sie die Datei dort also erneut, bevor Sie annehmen, dass die Formatierung verloren ist."
+      "h": "089d2e505aad",
+      "t": "**Fortschrittsbalken können sich ändern oder verschwinden.** In Microsofts Project Planner behielt Calc die Fortschrittsbalken, füllte aber die gestreiften aus.\n\nGenOffice Sheets behielt die Zahlen, verlor aber jeden Balken, und der Periodenauswähler wurde schwarz. Die meisten mit seinem Befehlszeilenwerkzeug gespeicherten Kopien sahen in Excel richtig aus."
     },
     "orig:excel:st:project-planner.img[0].alt": {
       "h": "bd913c8b50ae",
@@ -653,8 +653,8 @@
       "t": "Können Sie weiterhin eine PivotTable erstellen?"
     },
     "orig:excel:st:pivottable-totals.body": {
-      "h": "3dcbe6ea5210",
-      "t": "**GridCraft stimmte bei den Verkaufssummen nach Region und Monat unter Mac mit Excel überein.** Das Bild zeigt den Webeditor, den Get installiert.\n\nExcel hat die Daten automatisch gruppiert. Ziehe in GridCraft das Datum in den Bereich Columns und wähle Group by Months.\n\n**Öffne die Kopie erneut, bevor du sie teilst.** Unsere PivotTable von der Mac-Version behielt die Zahlen in Excel bei, verlor aber die Dollarzeichen.\n\nCalc hat unsere PivotTable aktualisiert. Am 22. Dezember hat GenOffice Sheets die Aktualisierung verweigert, weil die Arbeitsmappe mit 120,000 Zeilen zu groß war, um sie vollständig zu laden. Der kostenlose Mod Quick pivot von Univer erstellt eine einmalige Zusammenfassung."
+      "h": "19d19257727c",
+      "t": "**GridCraft stimmte mit den Verkaufssummen von Excel nach Region und Monat auf dem Mac überein.** Das Bild zeigt den Web-Editor, den Get installiert.\n\nExcel gruppierte die Daten automatisch. Bewege in GridCraft das Datum nach Columns und wähle „Group by Months“.\n\nUnsere Mac-PivotTable behielt die Zahlen in Excel, aber **verlor ihre Dollarzeichen**.\n\nCalc aktualisierte unsere PivotTable. Am 22. Dezember weigerte sich GenOffice Sheets, sie zu aktualisieren, weil die Arbeitsmappe mit 120,000 Zeilen zu groß war, um vollständig geladen zu werden.\n\nDer kostenlose Quick-pivot-Mod von Univer erstellt eine einmalige Zusammenfassung."
     },
     "orig:excel:st:pivottable-totals.img[0].alt": {
       "h": "0503b3f38118",
@@ -869,8 +869,8 @@
       "t": "Was ist die beste kostenlose Alternative zu Excel?"
     },
     "cmp:excel:qa[0][1]": {
-      "h": "cb9d6a141f8a",
-      "t": "**LibreOffice Calc deckt die meisten Excel-Funktionen ab**, während GridCraft am meisten wie Excel aussieht und funktioniert. Wenn Sie Arbeitsmappen hin und her senden, prüfen Sie zuerst eine gespeicherte Kopie in Excel."
+      "h": "dfb7247a0b7c",
+      "t": "**LibreOffice Calc deckt die meisten Excel-Funktionen ab**, während GridCraft am meisten wie Excel aussieht und arbeitet. Bei jedem der drei von uns ausprobierten Editoren behielt weniger als die Hälfte der Arbeitsmappen unsere Bearbeitung und sah in beiden Apps richtig aus."
     },
     "cmp:excel:qa[0][2]": {
       "h": "27c882d05cdd",
@@ -881,8 +881,8 @@
       "t": "Kann ich meine Excel-Makros behalten?"
     },
     "cmp:excel:qa[1][1]": {
-      "h": "7048489b0028",
-      "t": "**Behalten Sie die ursprüngliche Arbeitsmappe, wenn Sie auf Makros angewiesen sind.** LibreOffice Calc führt einige Excel-Makros aus, während GenOffice Sheets und GridCraft sie nicht ausführen können (obwohl gespeicherte Kopien den Makrocode in unserer Prüfung behielten)."
+      "h": "a2c63a6ef9c8",
+      "t": "**Calc kann manche Excel-Makros ausführen.** GenOffice Sheets und GridCraft können das nicht.\n\nBeide Befehlszeilenwerkzeuge bewahrten den Makrocode in den von ihnen gespeicherten .xlsm-Dateien. Der Web-Editor von GridCraft speicherte unseren Rechner als .xlsx und entfernte seine Makros."
     },
     "cmp:excel:qa[1][2]": {
       "h": "48640bc5c6d2",
@@ -917,8 +917,8 @@
       "t": "Kann ich eine Datei an jemanden mit Excel zurücksenden?"
     },
     "cmp:excel:qa[4][1]": {
-      "h": "389a1ca98428",
-      "t": "**Prüfe die Kopie in Excel, bevor du sie verschickst.** Die Tabelle zeigt, wie viele Kopien unsere Änderung behalten haben und in beiden Apps richtig aussahen. Die Kopien stammten aus der Webversion von GridCraft, einem Skript in Calc und dem Befehlszeilentool von GenOffice Sheets. Für den Linux-Geschwindigkeitstest haben wir zum Speichern einer anderen Arbeitsmappe das Fenster von GenOffice Sheets verwendet. Univer führt den Excel-Export als kostenpflichtige Funktion auf."
+      "h": "fb39436f8e69",
+      "t": "**Eine gespeicherte Datei kann sich in Excel mit anderem Layout öffnen.** Die Tabelle zählt Kopien, die unsere Bearbeitung behielten und in beiden Apps richtig aussahen.\n\nDie Kopien stammten aus der Web-Version von GridCraft, einem Skript in Calc und dem Befehlszeilenwerkzeug von GenOffice Sheets. Wir haben das Fenster von GenOffice Sheets benutzt, um eine andere Arbeitsmappe im Linux-Geschwindigkeitstest zu speichern.\n\nUniver führt den Excel-Export als kostenpflichtige Funktion."
     },
     "cmp:excel:qa[4][2]": {
       "h": "b5c5a862d815",
@@ -1009,8 +1009,8 @@
       "t": "Wir haben auch das Starten jeder App und das Öffnen der Arbeitsmappe zeitlich gemessen, aber diese Zeiten zählen nicht für die Note, weil jede App in ihrer eigenen Fenstergröße geöffnet wurde. Bei den anderen fünf Aufgaben hatten alle Fenster dieselbe Größe. Bis zum 23. Dezember zählten die Öffnungszeiten. Ihr Weglassen änderte Excels Punktzahl von 63.9 auf 58.4, die von GridCraft von 34.3 auf 29.0 und die von LibreOffice Calc von 75.7 auf 77.0. Kein Buchstabe änderte sich."
     },
     "alt:excel:compat.table.takeaway": {
-      "h": "6103a1ac5e86",
-      "t": "**Prüfen Sie die gespeicherte Kopie in Excel, bevor Sie sie senden**, weil selbst eine Bearbeitung einer einzelnen Zelle die ganze Arbeitsmappe erneut speichert."
+      "h": "7c470c257162",
+      "t": "**Selbst eine Bearbeitung einer einzigen Zelle speichert die ganze Arbeitsmappe neu.** Das Layout kann sich anderswo ändern."
     },
     "orig:excel:slides[1].alt": {
       "h": "2de4cbce5949",
@@ -1019,6 +1019,18 @@
     "cmp:excel:add[0].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893 erhielt ein B und LibreOffice Calc 24.2.7 von Ubuntu ein A. Wir ließen Formeln und PivotTables aus, weil GenOffice am 22. Dezember die Excel-Arbeitsmappe nicht neu berechnete und sich weigerte, sie zu sortieren oder ihre PivotTable zu aktualisieren."
+    },
+    "alt:excel:app:libreoffice.slides[1].alt": {
+      "h": "c6d2d6db6c48",
+      "t": "LibreOffice Calc mit unserer Margin-Arbeitsmappe nach der Änderung des Wechselkurses auf 1.1: Die Formeln Total margin und Visible net wurden neu berechnet"
+    },
+    "alt:excel:app:libreoffice.slides[1].caption": {
+      "h": "0a7e3815cb1a",
+      "t": "Calc nach der Änderung des Wechselkurses auf 1.1, mit neu berechneten Summen."
+    },
+    "alt:excel:cred[1].text": {
+      "h": "705aa41cbe8e",
+      "t": "Bild der Neuberechnung in LibreOffice Calc: unsere Test-Arbeitsmappe in Calc, Dezember 2026, zugeschnitten auf das Calc-Fenster aus einem größeren Screenshot."
     }
   }
 }

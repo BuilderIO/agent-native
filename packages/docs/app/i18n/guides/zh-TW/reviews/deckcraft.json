@@ -29,20 +29,20 @@
       "t": "如果你只有十分鐘而不是二十分鐘，請隱藏可以跳過的投影片。它們仍會留在簡報中，供較長的演講使用。"
     },
     "rev:deckcraft:snag": {
-      "h": "994278ce693d",
-      "t": "請在要用來簡報的電腦上檢查版面配置。這裡有些投影片看起來不一樣，但修改內容仍有保留在 PowerPoint 中。"
+      "h": "89cf60aa50c8",
+      "t": "**有些投影片在簡報電腦上看起來不同，即使編輯內容已經回到 PowerPoint。**"
     },
     "rev:deckcraft:comparison": {
       "h": "5697d03daef4",
       "t": "功能"
     },
     "rev:deckcraft:tradeoff": {
-      "h": "d136f5ac6c2d",
-      "t": "**請排練會逐步呈現內容的投影片。**DeckCraft 僅支援部分 PowerPoint 動畫。\n\nDeckCraft 列出一個 MCP 伺服器，可讓程式設計代理編輯投影片。若要使用 PowerPoint 巨集，仍需要 PowerPoint，因為 DeckCraft 無法開啟 .pptm 檔案。"
+      "h": "c2a1af7cec2b",
+      "t": "**DeckCraft 只支援部分 PowerPoint 動畫。**逐步建構的投影片可能會遺失步驟。\n\nDeckCraft 列出一個 MCP server，讓編碼代理可以編輯投影片。若要使用 PowerPoint 巨集，你仍需要 PowerPoint，因為 DeckCraft 無法開啟 .pptm 檔案。"
     },
     "rev:deckcraft:takeaway": {
-      "h": "36beaf61a365",
-      "t": "如果你能在簡報用的電腦上演練，DeckCraft 適合你自己寫的演講。需要公司字體時，請用已安裝該字體的 Mac 版應用程式。\n\n**若涉及影片、複雜動畫，或同事需要更新的圖表，請保留 PowerPoint。**演練可以揭露壞掉的影片，但圖表在失去其資料之後看起來可能還完好無缺。"
+      "h": "ecb440232039",
+      "t": "DeckCraft 適合你自己撰寫的演講。若使用公司字體，請使用已安裝該字體的 Mac 應用程式。\n\n**若涉及影片、複雜動畫，或同事需要更新的圖表，就應保留 PowerPoint。** 圖表即使已經遺失資料，看起來仍可能沒有問題。"
     },
     "rev:deckcraft:feedback": {
       "h": "615e661943df",
@@ -73,12 +73,12 @@
       "t": "**公司字型可能會改變。**您在這裡安裝的版本無法使用電腦上的字型。Mac 版 DeckCraft 可以。"
     },
     "rev:deckcraft:v.bad[1]": {
-      "h": "cdfb3c8c5c5d",
-      "t": "**請為含有內嵌資料的圖表留一份副本。**DeckCraft 自己的測試顯示，編輯圖表可能會移除其 Excel 活頁簿。"
+      "h": "03d9d9b64fe4",
+      "t": "**編輯內嵌資料的圖表可能移除它的 Excel 活頁簿。**DeckCraft 自己的測試發現，編輯圖表後內嵌資料就不見了。"
     },
     "rev:deckcraft:v.bad[2]": {
-      "h": "852166af73e8",
-      "t": "**請連接簡報螢幕後再彩排。**有人回報應用程式當機、影片無法播放，以及講者備註出現在觀眾螢幕上。"
+      "h": "951d4365636e",
+      "t": "**已有當機、無法播放的影片，以及出現在觀眾畫面上的演講者備註等回報。**"
     },
     "rev:deckcraft:v.bad[3]": {
       "h": "252e6cb76583",
@@ -137,8 +137,8 @@
       "t": "你提供的內容"
     },
     "rev:deckcraft:compat.table.takeaway": {
-      "h": "c89931274b3b",
-      "t": "請保留原始檔，直到同事確認仍能編輯圖表資料。"
+      "h": "195ac04782c2",
+      "t": "**編輯圖表可能移除它連結的 Excel 活頁簿。**"
     },
     "rev:deckcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "19 張中有 12 張在兩款應用程式中看起來正確"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "21dafe30a82f",
-      "t": "每個檔案都保留了你的編輯，而且 19 份中有 18 份在 PowerPoint 中看起來正確。有些投影片在 DeckCraft 本身看起來可能不同，所以寄出前請兩邊都檢查。"
+      "h": "8f0ffaa2ecb7",
+      "t": "19 份簡報全部保留了我們的編輯，而且有 18 份回到 PowerPoint 時外觀正確。在 19 份中，有七份在 DeckCraft 的網頁編輯器本身就看起來不同。"
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",
@@ -177,8 +177,8 @@
       "t": "DeckCraft 適合現場簡報嗎？"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "1cbb2267113c",
-      "t": "**請在你簡報用的電腦上演練投影片切換。**兩款應用程式都把投影片之間的特效放在 Transitions 分頁，但有些特效在 DeckCraft 中看起來不同。\n\nDeckCraft 在單獨視窗中開啟講者備註。請讓它停在自己的螢幕上，並檢查觀眾顯示畫面，因為有一位簡報者發現備註也出現在那裡。\n\nDeckCraft 列出 64 種動畫特效，不支援 WMV 影片。使用者回報，在 MacBook Pro（配 Touch Bar）上會當機，在 Linux 上影片無法啟動。"
+      "h": "a956153d9d23",
+      "t": "**效果在 DeckCraft 中可能看起來不同，而且演講者備註可能會出現在觀眾顯示器上。** 兩個應用程式都把投影片之間的切換效果放在 Transitions 分頁，但有些效果在 DeckCraft 中看起來不同。\n\nDeckCraft 會在獨立視窗中開啟演講者備註。請讓它停留在你自己的畫面上，因為有一位簡報者發現備註同時出現在觀眾顯示器上。\n\nDeckCraft 列出了 64 種動畫效果，而且不支援 WMV 影片。使用者回報，在配備 Touch Bar 的 MacBook Pro 上會當機，而且在 Linux 上影片無法開始播放。"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -381,8 +381,8 @@
       "t": "GitHub，2026"
     },
     "rev:deckcraft:note:editable-pptx-files": {
-      "h": "fde81b151fe7",
-      "t": "DeckCraft 可以開啟和儲存 PPTX 檔案。若要把修改後的內容傳回去，請在副本上操作。"
+      "h": "943ecd89c86e",
+      "t": "DeckCraft 能開啟和儲存 PPTX 檔案，但編輯可能會遺失內嵌圖表資料和部分動畫。"
     },
     "rev:deckcraft:note:live-editing": {
       "h": "8bea2a5a4be1",
@@ -417,12 +417,12 @@
       "t": "在 DeckCraft 的投影片上留言。"
     },
     "rev:deckcraft:note:slide-transitions": {
-      "h": "e0c18ba317c2",
-      "t": "有些效果在 DeckCraft 中看起來會不一樣。請先演練重要的效果。"
+      "h": "66b2b0c29ef1",
+      "t": "部分特效在 DeckCraft 中的外觀不同。"
     },
     "rev:deckcraft:note:font-replacement": {
-      "h": "27370831538c",
-      "t": "DeckCraft 一次只會更改一種字型。每次更改後，請檢查較小的標籤。"
+      "h": "f419f559bfe9",
+      "t": "DeckCraft 一次更改一種字體，因此小標籤需要另外逐一更改。"
     },
     "orig:powerpoint:plans": {
       "h": "5a9830b3be3d",

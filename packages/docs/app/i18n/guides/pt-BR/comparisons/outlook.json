@@ -109,8 +109,8 @@
       "t": "**Não custa nada e não precisa de nova conta.** O app é gratuito. Você só precisa das contas de e-mail e calendário que já tem."
     },
     "alt:outlook:app:thunderbird.rev.bad[0]": {
-      "h": "341e0477e79d",
-      "t": "**Um arquivo .pst antigo não basta.** O Thunderbird importa e-mails do Outlook apenas pelo próprio Outlook, no mesmo computador Windows. Guarde o arquivo original até conferir a cópia."
+      "h": "5f2e3978ec6f",
+      "t": "**Um arquivo .pst antigo não é suficiente.** O Thunderbird importa e-mails do Outlook somente pelo próprio Outlook, no mesmo computador Windows. Um arquivo .pst sozinho não traz nada."
     },
     "alt:outlook:app:thunderbird.rev.bad[1]": {
       "h": "962853f86be7",
@@ -201,8 +201,8 @@
       "t": "**Sua empresa pode não deixá-lo entrar.** A conta de trabalho de uma pessoa o recusou porque o empregador dela não permite apps externos. Pergunte primeiro à sua equipe de TI."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "6626c434ee7f",
-      "t": "**Confira se você consegue enviar e também receber mensagens.** Os criadores do MailCraft alertam que, em algumas contas do Outlook.com, os e-mails enviados podem ficar presos na Caixa de saída. Então, antes de trocar, envie uma mensagem de teste para você mesmo pelo aplicativo para desktop."
+      "h": "8317456cf415",
+      "t": "**Algumas contas do Outlook.com deixam os e-mails enviados presos na Caixa de saída.** Os criadores do MailCraft alertam sobre isso."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
       "h": "5c948ee38f15",
@@ -285,8 +285,8 @@
       "t": "Documentação do MailCraft"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "54ed1e2fad78",
-      "t": "Mantenha o .pst original até conferir a cópia e **teste o envio antes de confiar em uma conta de trabalho**."
+      "h": "a0d211dc77de",
+      "t": "**Um arquivo .pst antigo precisa do próprio Outlook no Windows para ser movido.**"
     },
     "alt:outlook:compat.table.caption": {
       "h": "0522e5c60099",
@@ -433,8 +433,8 @@
       "t": "O app para desktop do MailCraft consegue se conectar a ela, embora sua empresa possa precisar aprovar isso antes. A edição para navegador aqui não consegue. Você pode configurar uma conta Microsoft 365 no Thunderbird. Não confirmamos que o envio funciona, então verifique isso antes de depender dele para o trabalho."
     },
     "cmp:outlook:row:outlook-com.note": {
-      "h": "dbd2374a1458",
-      "t": "O MailCraft pode receber esse e-mail. Para muitas contas mais novas, a Microsoft desligou o envio a partir de outros apps, então as mensagens esperam na Outbox. Convites de reunião e respostas que você envia podem não chegar. O Thunderbird pode entrar em contas do Outlook.com e do Hotmail com o login da Microsoft. Confira se o envio funciona com a sua conta antes de depender dele."
+      "h": "789c74f2058f",
+      "t": "O MailCraft pode receber esses e-mails. Para muitas contas mais recentes, a Microsoft desativou o envio a partir de outros apps, então as mensagens aguardam na Caixa de saída. Convites de reunião e respostas que você envia podem não chegar. O Thunderbird pode entrar em contas do Outlook.com e do Hotmail com acesso Microsoft."
     },
     "cmp:outlook:row:phone.note": {
       "h": "135640f155b4",
@@ -585,8 +585,8 @@
       "t": "Se eu deixar de usar o Outlook, meus e-mails serão apagados?"
     },
     "cmp:outlook:qa[5][1]": {
-      "h": "46c1f04f67eb",
-      "t": "**Confira se consegue ver seus e-mails no MailCraft antes de remover o Outlook.** Faça backup de tudo que estiver armazenado somente no seu computador."
+      "h": "a4fd5dbd7ad7",
+      "t": "**O Outlook só pode ser removido depois que o MailCraft mostrar os mesmos e-mails.** Qualquer coisa armazenada apenas no seu computador não existe em nenhum outro lugar."
     },
     "cmp:outlook:qa[5][2]": {
       "h": "e0fe5948aef3",

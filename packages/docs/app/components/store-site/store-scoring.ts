@@ -200,11 +200,9 @@ export function fitScore(row: RankedApp, weights: Weights) {
 const shownScore = ({ score }: { score: number | null }) =>
   score === null ? -1 : Number(display(score));
 
-/**
- * Every app with a Features grade has a place. Equal scores share a rank, with
- * the better tested one listed first. An app the weights leave nothing for goes
- * last without one.
- */
+export const rankedFrom = 80;
+export const testingNote = `We’ve tested less than ${rankedFrom}% of the grade for these apps, so they have a score but no rank yet.`;
+
 export function rankApps(
   rows: readonly RankedApp[],
   weights: Weights = defaults,
@@ -214,8 +212,10 @@ export function rankApps(
     .sort((a, b) => a.app.localeCompare(b.app, "en"));
   const ranked = scored
     .filter(({ counted }) => counted.length > 0)
+    .map((row) => ({ ...row, testing: row.measured < rankedFrom }))
     .sort(
       (a, b) =>
+        Number(a.testing) - Number(b.testing) ||
         shownScore(b) - shownScore(a) ||
         b.measured - a.measured ||
         (b.score ?? 0) - (a.score ?? 0),
@@ -224,7 +224,10 @@ export function rankApps(
   return {
     ranked: ranked.map((row, i) => ({
       ...row,
-      rank: row.score === null ? null : shown.indexOf(shown[i] ?? "") + 1,
+      rank:
+        row.testing || row.score === null
+          ? null
+          : shown.indexOf(shown[i] ?? "") + 1,
     })),
     ungraded: scored
       .filter(({ counted }) => counted.length === 0)
@@ -391,7 +394,7 @@ export function originalValues(
     gone ? null : (scores?.features ?? null),
     files,
     scores?.performance ?? scores?.overallPerformance ?? null,
-    gone ? null : (scores?.development ?? null),
+    scores?.development ?? null,
     scores?.feedback ?? null,
   ];
   const result = overallGrade(values, weights, {
@@ -402,7 +405,7 @@ export function originalValues(
     {
       name: scores?.name,
       original: true,
-      overall: result.score,
+      overall: gone ? null : result.score,
       // A product nobody can get any more isn’t waiting for grades.
       pending: gone ? undefined : pendingFor(result),
       measured: result.score === null ? undefined : result.measured,
@@ -534,7 +537,7 @@ export const weightsText = () =>
       ),
     ),
   ).replace(" for ", " count for ") +
-  ". An app needs a features grade to get a score. Missing grades share their weight among the available grades. The original app gets 100 for Compatibility on its own page when there’s no measured result. That credit doesn’t count toward the percentage tested. Ranked apps never get this credit. Arc gets no credit because it shut down. A score can still change when a missing grade comes in. “70% tested” means the grades we have make up 70% of the full weight. A file count without a letter doesn’t count. A starts at 90, B at 75 and C at 50. Lower scores get D, except that a Compatibility score of exactly zero gets F.";
+  ". An app needs a features grade to get a score. Missing grades share their weight among the available grades. The original app gets 100 for Compatibility on its own page when there’s no measured result. That credit doesn’t count toward the percentage tested. Ranked apps never get this credit. Arc gets no credit because it shut down. A score can still change when a missing grade comes in. “70% tested” means the grades we have make up 70% of the full weight. A file count without a letter doesn’t count. A starts at 90, B at 75 and C at 50. Lower scores get D, and a score of exactly zero gets F.";
 
 /** Why an app's Features score can differ between pages. A review names the app it replaces. */
 export const featuresText = (original?: string) =>
@@ -547,7 +550,7 @@ const soFarNote =
   "When a grade is missing, the others share its weight, and the overall score can still change.";
 /** What to know before reading the ranking, while some scores are unfinished. */
 export const rankingNote = ({ ranked }: ReturnType<typeof rankApps>) =>
-  ranked.some((row) => row.rank !== null && !row.complete)
+  ranked.some((row) => row.score !== null && !row.complete)
     ? soFarNote
     : undefined;
 
@@ -716,7 +719,6 @@ export function fileNotes(products: ProductGrades[]) {
   );
 }
 
-/** What the dash in the table means. The web page has it in the reader’s language. */
 export const referenceNote =
   "The original app sets the standard for compatibility, so it gets full credit in Overall. We didn’t test it separately, so it doesn’t count toward the percentage tested.";
 
@@ -807,7 +809,6 @@ export function gradeCoverage(products: ProductGrades[]) {
   ];
   return {
     shown,
-    /** Whether a grade on show is the reference app’s dash. */
     reference: products.some((product) =>
       everyGrade(product).some(
         ({ value, standard }, i) => shown[i] && value != null && standard,
@@ -853,7 +854,8 @@ export function gradeText(
     if (!tally) return status;
     return (copy ? tally.replace(" of ", "/") : tally) + " · " + status;
   }
-  if (value != null && standard) return copy?.reference ?? referenceApp;
+  if (value != null && standard)
+    return "A · " + (copy?.reference ?? referenceApp);
   return value == null
     ? gone
       ? (copy?.discontinued ?? discontinued)

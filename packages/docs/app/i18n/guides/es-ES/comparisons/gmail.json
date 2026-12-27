@@ -269,8 +269,8 @@
       "t": "**Pruebe primero Thunderbird si quiere una aplicación de escritorio gratuita para su cuenta de Gmail.** Funciona sin conexión y reúne varias cuentas.\n\n**Pruebe Agent-Native Mail si quiere otra vista web de la misma bandeja de entrada.** Siga usando Gmail si depende de sus aplicaciones para el móvil."
     },
     "cmp:gmail:method": {
-      "h": "4dc4b2464539",
-      "t": "Eliminamos la nota de Desarrollo de Gmail porque las publicaciones en blogs, las actualizaciones móviles y un despliegue limitado no dan un registro completo de versiones web.\n\nLas respuestas de Gmail proceden de las páginas de ayuda de Google. Esta página cubre la app web más reciente Agent-Native Mail. Usamos su ficha en Apps & Mods e imágenes de mods publicadas. Todo lo que no pudimos confirmar se marca como desconocido. Nosotros creamos Agent-Native Mail.\n\nLas respuestas de Thunderbird proceden de su código público y fechas de versión. Para las imágenes, abrimos Thunderbird 153.9, su versión de soporte prolongado, en Linux con correo y eventos inventados. No conectamos ninguna cuenta ni probamos sus funciones.\n\nCompatibilidad aquí significa abrir archivos de correo guardados (.eml y .mbox). Las tres apps funcionan con tu buzón de Gmail, así que solo importa si conservas el correo como archivos.\n\nUn modelo Gemini ayudó a ordenar las reseñas de usuarios de esta página. Su creador, Google, también crea Gmail.\n\nGmail es una marca comercial de Google LLC. Esta guía no está avalada ni afiliada a Google en modo alguno."
+      "h": "d48df25fa9e4",
+      "t": "Confirmamos actualizaciones de Gmail en la web en cinco meses. Las notas de la versión de Google no nos dicen cuándo terminó cada despliegue.\n\nLas respuestas de Gmail proceden de las páginas de ayuda de Google. Esta página abarca la aplicación web más reciente Agent-Native Mail. Usamos su ficha en Apps & Mods y las imágenes publicadas del mod. Todo lo que no pudimos confirmar aparece como desconocido. Nosotros creamos Agent-Native Mail.\n\nLas respuestas de Thunderbird proceden de su código público y sus fechas de versión. Para las imágenes, abrimos Thunderbird 153.9, su versión de larga duración, en Linux con correo y eventos inventados. No conectamos ninguna cuenta ni probamos sus funciones.\n\nLa compatibilidad aquí significa abrir archivos de correo guardados (.eml y .mbox). Las tres aplicaciones funcionan con tu buzón de Gmail, así que solo importa si guardas el correo como archivos.\n\nUn modelo Gemini ayudó a ordenar las reseñas de los usuarios de esta página. Su creador, Google, también crea Gmail.\n\nGmail es una marca comercial de Google LLC. Esta guía no está respaldada por Google ni afiliada a Google en modo alguno."
     },
     "cmp:gmail:row:accounts.note": {
       "h": "a4ba24ad75c3",
@@ -464,14 +464,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:alternatives/gmail:Gmail:Development.s": {
-      "h": "2cb908aa5fc8",
-      "t": "Las actualizaciones móviles y los anuncios de lanzamientos graduales no nos dan un registro completo de las versiones de Gmail en la web."
-    },
-    "gr:alternatives/gmail:Gmail:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sin registro público"
-    },
     "gr:alternatives/gmail:Gmail:Performance.s": {
       "h": "495485d3b95b",
       "t": "Agent-Native Mail abre el correo de tu cuenta de Gmail, así que ambas apps dependen de los servidores de Google. Además, no teníamos ningún buzón de prueba con correo suficiente para cronometrarlas con equidad."
@@ -489,8 +481,8 @@
       "t": "Pocos informes"
     },
     "alt:gmail:app:mail.rev.bad[1]": {
-      "h": "9ef6f9cfcc00",
-      "t": "**Puede que no sustituya a la app de Gmail de tu teléfono.** No hemos confirmado que haya una app para el teléfono, correo sin conexión o varias cuentas en una sola lista."
+      "h": "c7ae89c45b55",
+      "t": "**Necesitas una conexión.** Agent-Native Mail no tiene modo sin conexión ni una app de teléfono propia."
     },
     "cmp:gmail:speed[Thunderbird]": {
       "h": "e9a55cb8c91f",

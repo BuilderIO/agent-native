@@ -1,4 +1,4 @@
-import { clipSlide, gridcraftFill } from "../clips";
+import { clipSlide, gridcraftPivot, gridcraftFill } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -28,7 +28,7 @@ export const gridcraft: AppGuide = {
     ],
     bad: [
       "**Deleting filtered rows can destroy data.** GridCraft’s makers say the hidden rows go too. Don’t delete rows while a filter is on.",
-      "**Check the saved copy in Excel.** Most workbooks changed appearance even though the edit survived. One user also couldn’t save a CSV file, even with Save As.",
+      "**Most workbooks changed appearance** even though the edit survived. One user also couldn’t save a CSV file, even with Save As.",
       "**Keep team workbooks in Excel.** GridCraft can’t run Excel macros, refresh Power Query or let two people type in one file.",
     ],
   },
@@ -97,7 +97,7 @@ export const gridcraft: AppGuide = {
         },
         {
           text: [
-            "**Check dates and decimal commas before you trust a total.** One user reported that GridCraft ",
+            "**Dates and decimal commas can be misread.** One user reported that GridCraft ",
             {
               text: "ignored regional settings",
               href: "https://github.com/storytold/gridcraft/issues/889",
@@ -129,7 +129,7 @@ export const gridcraft: AppGuide = {
         },
         {
           text: [
-            "Keep the original .xlsm file. Saving our calculator as an ",
+            "Saving our calculator as an ",
             {
               text: ".xlsx copy",
               href: "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
@@ -139,7 +139,7 @@ export const gridcraft: AppGuide = {
         },
         {
           text: [
-            "If you automate edits to .xlsm files, check that your macros still run in Excel. We haven’t verified that they run after saving or that the desktop app preserves them.",
+            "GridCraft’s command-line tool kept the macro code in six editable .xlsm files. We haven’t verified that the macros still run in Excel or that the desktop app preserves them.",
           ],
         },
       ],
@@ -151,7 +151,7 @@ export const gridcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, but check how GridCraft groups dates.** It can add them up as amounts instead of grouping sales by month.",
+            "**Yes, but dates can end up in the totals.** GridCraft initially added our dates as amounts instead of grouping sales by month.",
           ],
         },
         {
@@ -164,10 +164,9 @@ export const gridcraft: AppGuide = {
             {
               label: "GridCraft",
               detail: "Web layout",
-              src: "/store-preview/guides/gridcraft/pivot-gridcraft.webp?v=71e189e418",
-              alt: "A PivotTable in GridCraft’s web edition adding up sales by region and month, with the list of fields beside it",
-              width: 1440,
-              height: 900,
+              ...clipSlide(gridcraftPivot),
+              width: gridcraftPivot.width,
+              height: gridcraftPivot.height,
             },
           ],
         },
@@ -209,7 +208,7 @@ export const gridcraft: AppGuide = {
         },
         {
           text: [
-            "**Check currency formatting back in Excel.** Our PivotTable kept the totals but lost the dollar signs.",
+            "**The dollar signs disappeared** when we reopened the PivotTable in Excel. The totals stayed the same.",
           ],
         },
         {
@@ -276,7 +275,7 @@ export const gridcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Try your largest workbook before switching.** GridCraft warns that files with many formulas or large sheets can ",
+            "**Large workbooks can stall.** GridCraft warns that files with many formulas or large sheets can ",
             {
               text: "take minutes to open or fail to load",
               href: "https://github.com/storytold/gridcraft/issues/4903",
@@ -311,7 +310,7 @@ export const gridcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep the Excel original, and check a saved copy in Excel before sending it on.",
+        "A workbook can keep your edit and still look different in Excel.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -325,7 +324,7 @@ export const gridcraft: AppGuide = {
           app: "Excel macros in an edited file",
           cells: [
             { status: "partial", text: "Depends on the file format" },
-            "**Keep the original .xlsm file.** Saving as .xlsx can strip out its macros even if you change just one cell.",
+            "**Saving as .xlsx strips out macros**, even if you change only one cell.",
           ],
         },
         {
@@ -344,14 +343,14 @@ export const gridcraft: AppGuide = {
         },
       ],
     },
-    body: "**Check pictures and filters in Excel before sending the file.** One person saw a repair prompt for a workbook with pictures. GridCraft says saving drops slicers and timelines.",
+    body: "**Saving drops slicers and timelines**, according to GridCraft. One person saw a repair prompt in Excel for a workbook with pictures.",
     evidence: {
       label: "How we checked the workbooks",
       href: "#scoring",
     },
   },
   takeaway:
-    "**Choose GridCraft for a spreadsheet you manage yourself.** Try a copy of your largest workbook and check the figures and layout back in Excel.\n\n**Keep Excel for shared reports** if colleagues refresh data with Power Query, run macros or edit the same file together. LibreOffice Calc supports some Excel macros, but GridCraft’s layout is closer to Excel’s.",
+    "**Choose GridCraft for a spreadsheet you manage yourself.** Large files can fail to open, and the layout can change in Excel.\n\n**Keep Excel for shared reports** if colleagues refresh data with Power Query, run macros or edit the same file together. LibreOffice Calc supports some Excel macros, but GridCraft’s layout is closer to Excel’s.",
   feedback:
     "GridCraft’s user feedback sources are listed with its reports. Bug reports and its makers’ own Reddit community don’t count, because each leans one way.",
   method: [
@@ -380,14 +379,13 @@ export const gridcraft: AppGuide = {
     ],
   ],
   credits: [{ text: "Excel template: Microsoft" }],
-  activity:
-    "GridCraft first came out in October 2026. **Check the release notes before you update** in the middle of important work.",
+  activity: "GridCraft first came out in October 2026.",
   original: "excel",
   studies: {},
   notes: {
     "print-sheet":
       "Excel lets you choose the area, orientation and scale. In Chrome, GridCraft lets you print a selection, use landscape orientation and fit a sheet on one page. GridCraft can cut off text that spills into an empty neighboring column. Widen the column containing the text first. In Agent-Native, Print opens a PDF. Print it from your PDF viewer.",
-    csv: "Both open CSV files in editable columns. GridCraft guesses the separator and text encoding, so check that the columns and characters look right.",
+    csv: "Both open CSV files in editable columns. GridCraft guesses the separator and text encoding.",
     tables:
       "Both can add a total row. In GridCraft, typing directly below a table didn’t extend it to include the new row.",
     "split-column":
@@ -414,11 +412,11 @@ export const gridcraft: AppGuide = {
     "several-people-editing-at-once":
       "Excel shows everyone’s changes as they type. In GridCraft, one person works on the file at a time.",
     pivottables:
-      "You can group sales by month in both apps. In GridCraft, check that the dates are grouped before you use the totals.",
+      "You can group sales by month in both apps. Excel grouped our dates automatically, while GridCraft needed manual grouping.",
     "charts-that-follow-your-data":
       "Both make ordinary charts. GridCraft lists no option to add error bars or set the ends of an axis.",
     "opens-and-saves-excel-files":
-      "GridCraft opens and saves XLSX files. Check currency formatting in Excel before you send a report. Our PivotTable lost its dollar signs even though the totals stayed the same.",
+      "GridCraft opens and saves XLSX files. Our PivotTable lost its dollar signs in Excel even though the totals stayed the same.",
     "sorting-and-filtering":
       "Both apps sort and filter rows. Clear the filter before deleting rows in GridCraft. Its makers say the hidden rows get deleted too.",
     "cell-formulas":
@@ -427,7 +425,7 @@ export const gridcraft: AppGuide = {
   questions: [
     [
       "Is it safe to delete rows in a filtered list?",
-      "**Clear the filter first.** GridCraft’s makers say it also deletes hidden rows between the ones you select. Excel leaves them alone. If you sort from GridCraft’s filter menu, check the order afterward. Sometimes it doesn’t change.",
+      "**Clear the filter first.** GridCraft’s makers say it also deletes hidden rows between the ones you select. Excel leaves them alone.\n\nSorting from GridCraft’s filter menu sometimes leaves the order unchanged.",
       "Known problems with filters and sorting",
       "https://github.com/storytold/gridcraft/issues/4903",
     ],
@@ -451,7 +449,7 @@ export const gridcraft: AppGuide = {
     ],
     [
       "Will I lose work if GridCraft crashes?",
-      "**Save a separate XLSX copy and check Downloads.** In October, one person lost work when GridCraft closed without asking. We haven’t checked what it recovers after a crash.",
+      "**One person lost work when GridCraft closed without asking to save.** We haven’t checked what it recovers after a crash.",
       "The lost work report",
       "https://github.com/storytold/gridcraft/issues/2074",
     ],

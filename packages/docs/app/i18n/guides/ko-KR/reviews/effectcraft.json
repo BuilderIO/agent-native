@@ -29,8 +29,8 @@
       "t": "각 레이어의 타이밍을 키프레임으로 조절하는 **애니메이션 타이틀과 레이어 그래픽에 잘 맞습니다**."
     },
     "rev:effectcraft:snag": {
-      "h": "5fbf8daaef78",
-      "t": "**긴 렌더링에는 메모리를 넉넉히 확보하세요.** 그래픽 카드 없이 1분 분량의 영상을 렌더링했을 때 메모리 사용량이 최대 약 8 GB에 달했어요. 8 GB 노트북에서는 다른 앱을 실행할 여유가 거의 없어요."
+      "h": "282c7fa5e1cd",
+      "t": "**긴 렌더링에는 메모리가 많이 필요합니다.** 그래픽 카드가 없으면 1분짜리 영화가 최대 약 8 GB를 사용해서, 8 GB 노트북에서는 다른 앱을 위한 여지가 거의 없습니다."
     },
     "rev:effectcraft:comparison": {
       "h": "5697d03daef4",
@@ -69,8 +69,8 @@
       "t": "**제목은 투명한 배경을 유지할 수 있습니다.** 커맨드라인에서 내보낸 ProRes 4444는 다른 클립 위에서도 투명하게 유지될 수 있지만, Get이 설치하는 에디션에서는 시험하지 않았습니다."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "099b87de96bd",
-      "t": "**MP4 내보내기에 실패했습니다.** Get이 설치하는 에디션에서는 시도할 때마다 H.264 내보내기에 실패했고, ProRes는 작동했으므로 그에 맞춰 계획하세요."
+      "h": "fc09fcd6b6dc",
+      "t": "**MP4 내보내기가 실패했습니다.** Get이 설치하는 에디션에서는 시도할 때마다 H.264 내보내기가 실패했고, ProRes는 작동했지만 파일이 훨씬 커집니다."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",
@@ -153,8 +153,8 @@
       "t": "EffectCraft와 After Effects 간에 프로젝트를 주고받을 수 있나요?"
     },
     "rev:effectcraft:compat.body": {
-      "h": "82739a9fa65f",
-      "t": "**After Effects에 컬러 바가 보이면 클립을 프로젝트와 같은 폴더에 넣어 보세요.** 테스트한 프로젝트 한 개에서는 영상이 다시 표시됐어요.\n\nEffectCraft의 Arial 제목은 After Effects보다 약간 넓어 보일 수 있지만, 저장한 파일에도 Arial 서체가 유지됐어요."
+      "h": "6a8df2a0d3f7",
+      "t": "**After Effects에 컬러 바가 표시되면 클립을 프로젝트와 같은 폴더에 넣는 방법이 도움이 될 수 있습니다.** 저희가 시도한 프로젝트 1개에서는 그 방법으로 비디오가 돌아왔습니다.\n\nArial 제목은 EffectCraft에서 After Effects보다 약간 넓게 보일 수 있지만, 저장한 파일에는 Arial이 유지되었습니다."
     },
     "rev:effectcraft:compat.evidence": {
       "h": "115f27adba93",
@@ -165,8 +165,8 @@
       "t": "가져온 항목"
     },
     "rev:effectcraft:compat.table.takeaway": {
-      "h": "be7056e78d0f",
-      "t": "타이틀만 편집하려면 누락된 클립은 그대로 두고, 먼저 저장한 사본을 After Effects에서 확인하세요."
+      "h": "672ba400674e",
+      "t": "누락된 클립을 다시 연결하고 저장하니 저희 프로젝트 20개 모두에서 비디오가 깨졌고, 제목만 편집할 때 누락된 클립을 그대로 두니 비디오는 그대로 유지되었습니다."
     },
     "rev:effectcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -221,8 +221,8 @@
       "t": "**작은 타이틀 수정은 비교적 안전합니다.** 누락된 클립은 건드리지 않고 타이틀과 키프레임 하나만 편집했을 때는 After Effects에서도 모든 영상이 그대로 표시되었습니다."
     },
     "rev:effectcraft:story:back-to-after-effects.b[2].t[0]": {
-      "h": "2c0b9eb9252f",
-      "t": "**EffectCraft는 사본에서 제외되거나 변경될 항목을 목록으로 보여줍니다.** 내보내기 전에 꼭 읽어보세요. 이 영상에서는 효과 2개와 텍스트 레이어 12개가 목록에 표시되었습니다."
+      "h": "e957ecb57ac7",
+      "t": "**EffectCraft는 내보내기 전에 사본에서 빠지거나 변경될 항목을 나열합니다.** 이 영화에서는 효과 2개와 텍스트 레이어 12개를 지목했습니다."
     },
     "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
       "h": "9f419f3f1b5a",
@@ -289,8 +289,8 @@
       "t": "**네, 시작할 수 있는 샘플 장면도 있습니다.** 평면 패널들 사이에 타이틀이 서 있고 조명이 모든 패널에 그림자를 드리웁니다. 카메라, 조명, 각 패널은 타임라인에 저마다의 행을 가집니다."
     },
     "rev:effectcraft:story:three-d.b[1].t[0]": {
-      "h": "fa2930d92692",
-      "t": "직접 장면을 구성하기 전에 샘플을 열어 카메라를 움직여 보세요. 처음부터 새로 장면을 만들어 보지는 않았습니다."
+      "h": "7beaadba0fb6",
+      "t": "저희는 샘플 장면만 살펴봤고, 3D 장면을 처음부터 만든 적은 없습니다."
     },
     "rev:effectcraft:story:three-d.credit[0]": {
       "h": "c707ee4ecc24",
@@ -345,8 +345,8 @@
       "t": "EffectCraft는 정말 무료인가요?"
     },
     "rev:effectcraft:qa[0][1]": {
-      "h": "796fecd67bb1",
-      "t": "**네.** EffectCraft는 오픈 소스예요.\n\n제작자들은 알파 버전이라고 안내하고 있으니, 마감 작업에 사용하기 전에 개인 프로젝트로 먼저 시험해 보세요."
+      "h": "a93a2694ef80",
+      "t": "**네.** EffectCraft는 오픈 소스입니다.\n\n개발팀은 이를 alpha라고 부르며, 아직 클라이언트 작업이나 일정이 촉박한 작업에는 권장하지 않습니다."
     },
     "rev:effectcraft:qa[0][2]": {
       "h": "c908845869b0",
@@ -357,8 +357,8 @@
       "t": "EffectCraft는 브라우저에서 작동하나요?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "d4fa376dd798",
-      "t": "**네. 브라우저 버전이 Get에서 설치하는 버전이에요.** 긴 프로젝트를 시작하기 전에 필요한 형식을 지원하는지 확인하세요."
+      "h": "7123e8b8105d",
+      "t": "**네. 브라우저 에디션이 Get이 설치하는 것입니다.** 거기서 시도할 때마다 H.264 MP4 내보내기가 실패했고, ProRes는 작동했습니다."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -369,8 +369,8 @@
       "t": "After Effects 표현식을 계속 사용할 수 있나요?"
     },
     "rev:effectcraft:qa[2][1]": {
-      "h": "d39abd21ec4a",
-      "t": "**대부분 사용할 수 있지만, 하나씩 확인해 보세요.** EffectCraft는 wiggle과 loopOut 같은 JavaScript 표현식을 실행해요.\n\n한 리뷰어가 처음 사용한 wiggle은 레이어를 깨뜨렸어요. EffectCraft가 문제를 알려 줘서 표현식을 다시 작성해야 했어요."
+      "h": "0ef1af72ed22",
+      "t": "**많은 표현식이 작동해야 하지만, 일부는 레이어를 깨뜨릴 수 있습니다.** EffectCraft는 wiggle, loopOut과 같은 JavaScript expressions를 실행합니다.\n\n한 리뷰어의 첫 wiggle은 레이어를 깨뜨렸고, EffectCraft가 이를 표시해서 다시 작성해야 했습니다."
     },
     "rev:effectcraft:qa[2][2]": {
       "h": "ba94591c8442",
@@ -405,8 +405,8 @@
       "t": "EffectCraft에는 움직임의 속도를 조절하는 Easy Ease와 Graph Editor가 있습니다."
     },
     "rev:effectcraft:note:expressions": {
-      "h": "1bf4bef5af69",
-      "t": "EffectCraft는 wiggle, loopOut 같은 JavaScript 표현식을 지원합니다. 레이어마다 결과를 확인하세요."
+      "h": "16aa64fab317",
+      "t": "EffectCraft는 wiggle, loopOut과 같은 JavaScript expressions를 지원하지만, 한 리뷰어의 첫 wiggle은 레이어를 깨뜨려 다시 작성해야 했습니다."
     },
     "rev:effectcraft:note:cameras": {
       "h": "8bc8aa9156c8",
@@ -459,14 +459,6 @@
     "orig:after-effects:slides[1].alt": {
       "h": "8e04af012eb0",
       "t": "아래에 Graph Editor가 열린 After Effects의 일조 시간 차트"
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
-      "h": "18116431e81a",
-      "t": "After Effects 업데이트가 다섯 달 동안 있었다는 것을 확인했습니다. 2026년 1월, 4월, 6월, 9월, 11월입니다. 나머지 일곱 달의 릴리스 날짜는 찾지 못했습니다."
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
     },
     "rev:effectcraft:note:keyframes": {
       "h": "061fa94db4cd",

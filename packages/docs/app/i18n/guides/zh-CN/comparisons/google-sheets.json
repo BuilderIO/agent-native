@@ -37,8 +37,8 @@
       "t": "**它是为联网使用而设计的。**完成一些设置后，才能在 Chrome 或 Microsoft Edge 中离线编辑，而且不能在无痕窗口中使用。"
     },
     "alt:google-sheets:orig.rev.bad[2]": {
-      "h": "faca2367dc2b",
-      "t": "**部分 AI 功能需要额外付费。**Google 的部分 Gemini 工具仅供付费方案使用。使用前请核对答案。"
+      "h": "7031a30daed6",
+      "t": "**部分 AI 功能需额外付费。** Google 将部分 Gemini 工具限定在付费套餐中。"
     },
     "alt:google-sheets:orig.rev.q[0].text": {
       "h": "622cc9b97037",
@@ -81,8 +81,8 @@
       "t": "为什么我的 Google Sheet 这么慢？"
     },
     "alt:google-sheets:orig.rev.qa[0].a": {
-      "h": "c167a278896d",
-      "t": "大型表格可能会变慢，尤其是 IMPORTRANGE 等公式从其他文件提取数据时。可以把旧行移到另一个文件中，并将已完成的结果粘贴为纯值，这样就不会反复重新计算。"
+      "h": "c3394c7a33f7",
+      "t": "大型表格可能变慢，尤其当 IMPORTRANGE 等公式从其他文件拉取数据时。"
     },
     "alt:google-sheets:orig.rev.qa[0].sources[0]": {
       "h": "fd60df0b216e",
@@ -145,8 +145,8 @@
       "t": "GridCraft 网页版中的数据透视表，显示四个地区的虚构销售额。将 Month 从 Rows 移到 Columns 后，长列表变成每个月各占一列的小表格，随后 Month 又移回原处。"
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "88102f3d5d4e",
-      "t": "**请检查依赖 Google 公式的总计。** 这些结果涵盖对一个仿照 Sheets 下载文件建模的示例工作簿的自动编辑。"
+      "h": "f570d5da2478",
+      "t": "**GridCraft 可能在无警告的情况下给出错误总计。** 我们在对一份仿 Sheets 下载文件的工作簿进行自动化编辑后发现了这一问题。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
@@ -157,8 +157,8 @@
       "t": "**简单的总计仍能更新。** SUM 和单条件 FILTER 都给出了正确答案。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[2]": {
-      "h": "35b3f5bfc4aa",
-      "t": "**用数据透视表用数据透视表按地区或月份汇总销售。** 在 Mac 上，总计与 Excel 的相符。"
+      "h": "625e433366c9",
+      "t": "**用数据透视表按地区或月份汇总销售额**。在 GridCraft 的独立 Mac 应用中，总计与 Excel 一致。"
     },
     "alt:google-sheets:app:gridcraft.rev.bad[0]": {
       "h": "282de1a276af",
@@ -169,8 +169,8 @@
       "t": "**一次只能供一个人使用。**点击 Save 会下载一个副本，因此使用原始 Google Sheets 链接的人看不到你的更改，而且多个人的副本需要手动合并。"
     },
     "alt:google-sheets:app:gridcraft.rev.bad[2]": {
-      "h": "4c440ff73ef6",
-      "t": "**没有版本历史可供恢复。**进行重大更改前先保存副本，以便需要时恢复。"
+      "h": "aaca862dc3ed",
+      "t": "**没有版本历史记录**可以恢复早期草稿。"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].text": {
       "h": "783e323325be",
@@ -193,8 +193,8 @@
       "t": "Google 公式还会继续更新吗？"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "94de29a0f2e5",
-      "t": "**重写需要保持实时更新的公式。**当数值变化后，QUERY 仍保留旧结果，GridCraft 也提示 IMPORTRANGE 可能会出现同样情况。\n\n同时请检查 FILTER 和 SORT：双条件筛选给出了错误的总计，而从高到低排序则返回了错误。"
+      "h": "c7500170d9b3",
+      "t": "**部分公式可能显示旧结果。** 值发生变化后，QUERY 仍保留旧答案，GridCraft 也警告 IMPORTRANGE 可能出现同样情况。\n\n带两个条件的 FILTER 在无警告的情况下给出了错误总计。SORT 从大到小排序时返回错误。"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",
@@ -209,8 +209,8 @@
       "t": "如何将 Google Sheet 转移到 GridCraft？"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[1].a": {
-      "h": "d3cad1a01502",
-      "t": "在 Google Sheets 中依次选择 File、Download 和 Microsoft Excel，然后在 GridCraft 中打开该文件。一位 Windows 用户报告公式缺失，因此请检查总数并保留原文件。"
+      "h": "ad9489a24219",
+      "t": "在 Google Sheets 中，依次选择 File、Download 和 Microsoft Excel，再在 GridCraft 中打开该文件。一位 Windows 用户报告公式丢失。"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "6f15281d3e63",
@@ -321,8 +321,8 @@
       "t": "Univer 的价格"
     },
     "alt:google-sheets:app:libreoffice.intro": {
-      "h": "4d7f1047a7ab",
-      "t": "LibreOffice Calc 是一款免费的电子表格应用，可在您的电脑上打开 Excel 文件。Calc 的文件兼容性和速度评分来自我们的 Excel 测试。我们没有在 Calc 中试用 Google Sheets 下载的文件，因此**切换前请核对总数**。"
+      "h": "81978b3ad30a",
+      "t": "LibreOffice Calc 是一款免费电子表格应用，可以在你的电脑上打开 Excel 文件。\n\n**Calc 的文件和速度评分来自 Excel 工作簿。** 我们尚未在 Calc 中试用 Google Sheets 的下载文件。"
     },
     "alt:google-sheets:app:libreoffice.slides[0].alt": {
       "h": "2f79dc43ed50",
@@ -349,8 +349,8 @@
       "t": "**它没有类似 Google Sheets 的共享链接。**多人可以编辑共享文件，但只有每个人保存后更改才会合并，而且使用 Google 链接的人看不到您的副本。"
     },
     "alt:google-sheets:app:libreoffice.rev.bad[1]": {
-      "h": "86c3564e685d",
-      "t": "**请检查以零开头的代码。** Calc 把 00123 变成了 123。"
+      "h": "03ef07728328",
+      "t": "**前导零可能消失。** 当我们输入 00123 时，Calc 将其变成了 123。"
     },
     "alt:google-sheets:app:libreoffice.rev.bad[2]": {
       "h": "fd7ea7d033de",
@@ -377,8 +377,8 @@
       "t": "如何将 Google 表格移到 LibreOffice Calc？"
     },
     "alt:google-sheets:app:libreoffice.rev.qa[0].a": {
-      "h": "979d215342b5",
-      "t": "在 Google Sheets 中，选择 File，然后选择 Download，再选择 Microsoft Excel，然后在 Calc 中打开该文件。请保留 Google 原表，直到核对完总数，因为共享、版本历史记录和 Apps Script 都仍在原表中。"
+      "h": "5819adf6c85b",
+      "t": "在 Google Sheets 中，依次选择 File、Download 和 Microsoft Excel，再在 Calc 中打开该文件。共享、版本历史记录和 Apps Script 仍保留在 Google 原文件中。"
     },
     "alt:google-sheets:app:libreoffice.rev.qa[0].sources[0]": {
       "h": "6f15281d3e63",
@@ -425,16 +425,16 @@
       "t": "下载后哪些内容还能保留？"
     },
     "alt:google-sheets:compat.body": {
-      "h": "705a791ce4e5",
-      "t": "**检查完总计之后再搬个人表格。** Excel 下载会把共享、版本历史和 Apps Script 宏留在 Google 那里。\n\n文件等级说明不了你的 Google Sheets 公式是否还会更新。"
+      "h": "7f1d2fbf3820",
+      "t": "Excel 下载文件会把**共享、版本历史记录和 Apps Script 宏**留在 Google 那边。文件评分来自 Excel 工作簿，也无法告诉你 Google Sheets 公式此后是否还会更新。"
     },
     "alt:google-sheets:compat.evidence": {
       "h": "6f15281d3e63",
       "t": "Google 关于下载表格的说明"
     },
     "alt:google-sheets:compat.table.takeaway": {
-      "h": "d13d7a5bb22a",
-      "t": "在删除 Google 原文件前，**请先核对副本中的总计数值**。"
+      "h": "a639e637aa41",
+      "t": "**数字变化后，下载文件仍可能显示旧总计**。"
     },
     "alt:google-sheets:compat.table.caption": {
       "h": "9b20742fdf80",
@@ -461,8 +461,8 @@
       "t": "不支持实时编辑"
     },
     "alt:google-sheets:compat.table.row[0].c[2]": {
-      "h": "c2c50c3a95b0",
-      "t": "**自动编辑后请核对总计。** QUERY、ARRAYFORMULA 和 SPLIT 可能仍显示旧结果。\n\n一个带两个条件的 FILTER 给出了错误总计，且没有发出任何警告。用 SORT 从高到低排序时返回了错误。"
+      "h": "19a5387d07f9",
+      "t": "**部分 Google Sheets 公式给出了错误或过时的答案。** 值发生变化后，QUERY、ARRAYFORMULA 和 SPLIT 仍保留旧结果。\n\n带两个条件的 FILTER 在无警告的情况下给出了错误总计。SORT 从大到小排序时返回错误。"
     },
     "alt:google-sheets:compat.table.row[1].c[0]": {
       "h": "f743ef6fa94d",
@@ -505,8 +505,8 @@
       "t": "价格查找结果可靠吗？"
     },
     "orig:google-sheets:st:gridcraft-formulas.body": {
-      "h": "2bd1d5bb057b",
-      "t": "**在一份较短的列表中，GridCraft 和 Excel 使用 XLOOKUP 查到的价格相同。**我们比较的是 Mac 应用，因此在用于下单前，请先用您自己的下载文件核对几项价格。"
+      "h": "198a73b98834",
+      "t": "**在 Mac 应用中，GridCraft 和 Excel 用 XLOOKUP 对一份短清单算出的价格一致**。"
     },
     "orig:google-sheets:st:gridcraft-formulas.img[0].alt": {
       "h": "c5526e476491",
@@ -537,8 +537,8 @@
       "t": "**个人电子表格可在本地电脑上尝试 GridCraft 或 LibreOffice Calc。****共享链接、权限管理和版本历史记录则建议继续使用 Google Sheets。**\n\n如果共享预算表依赖 IMPORTRANGE 从其他文件更新价格或总计，请继续留在 Sheets 中。"
     },
     "cmp:google-sheets:method": {
-      "h": "1b6bf10402f2",
-      "t": "Univer Sheets 的图片展示的是我们的测试页面；“Apps & Mods”里的版本看起来稍有不同。Google 的发布说明并不总是会说明某次更新何时覆盖所有用户，因此我们无法确认 Google Sheets 完整的发布日期，无法覆盖整整一年。\n\n关于 Google Sheets 的打印，我们查阅了 Google 的帮助文档和 Spreadsheet Point 2021年2月27日的指南。我们在2026年12月26日核对了这两个来源。我们在 GridCraft 的 Mac 应用中制作了一个数据透视表（PivotTable）。我们用 GridCraft 的命令行工具核对了公式。我们用脚本在浏览器中检查了 Univer Sheets 1.6.3 的公式、排序和筛选。2026年12月24日，我们在 Get 安装的版本中设置了日期、货币、颜色和边框。在 Chrome 中，GridCraft 可以打印选定区域、使用横向方向，并将工作表缩放到一页。在 Agent-Native 中，PDF 能在“预览”中打开，但延伸到空列中的文字可能会被截断。其他功能来自文档。Univer 将 Excel 导入和导出列为付费功能。得分是某款应用在清单中覆盖的比例，部分支持或通过模组（mod）支持均计为一半。90分及以上为 A，75分及以上为 B，50分及以上为 C。我们现在为其厂商在付费商业版中销售的功能计半分，因此 Univer Sheets 的功能评级从 D 变成了 C。免费版没有变化。\n\nGridCraft 于2026年10月首次发布。其开发评级涵盖一个完整的月份。\n\n我们用其厂商提供的免费软件包组装了 Univer Sheets 1.6.3，并打开了每个菜单。其中没有任何一项能打开或保存 Excel 文件，包括从 Google Sheets 下载的文件。我们检查了两轮，因为第一轮漏看了四个小箭头。我们没有尝试键盘快捷键、侧边栏，也没有尝试把文件拖到工作表上。用 Get 安装的版本多出四个免费组件。我们没有在那个版本中尝试 Excel 文件，但我们搜索了其厂商为同一版本发布的代码，没有找到打开或保存 Excel 文件的方法。\n\nLibreOffice Calc 的兼容性评级和速度评级来自我们的 Excel 对比。用脚本在 Calc 中编辑并保存了20个已发布的 Excel 工作簿。其中7个在 Calc 中看起来正确，再回到 Excel 后我们的编辑也完好保留。我们在一个有120,000行的工作簿上，将 Calc 与 Excel 和 GridCraft 进行了计时对比。我们没有对 Google Sheets 计时，也没有测试在 Calc 中打开 Google Sheets 下载的文件。\n\n对于 GridCraft 的打开评级，我们在测试前挑选了其他人发布的10个 Excel 工作簿。其中8个打开后工作表名称和单元格内容都正确。\n\n我们在 Linux 上未登录地使用了 GridCraft 0.20.0 的命令行工具。它与 Get 安装的网页版共用同一引擎和文件读取器。\n\n我们比较了显示值，并考虑了货币、百分比、日期和会计格式，同时用该工具自带的检查重新计算了公式。我们跳过了基于当天日期或随机数的公式，因为它们每次的结果都可能变化。\n\nPersonal Scorecard 在数百个单元格中存在差异。Interactive Dashboard 在7个公式单元格中显示了 #REF!。\n\n我们没有比较图表、图片、颜色或页面布局。我们没有测试保存回 Google Sheets，因为那需要 Google 账号。\n\n对于公式检查，我们制作了一个小工作簿，其中公式的存储方式与 Google Sheets 在 Excel 下载文件中的存储方式相同。我们用 GridCraft 的命令行工具打开该工作簿，修改一个数字并保存。SUM 和带一个条件的 FILTER 给出了新答案。QUERY 和 ARRAYFORMULA 本应也随之变化，却保留了旧答案。在第二个文件中，SPLIT 保留了旧答案，带两个条件的 FILTER 给出了错误总计，用 SORT 从高到低排序时显示错误。GridCraft 对公式冻结和总计错误均未发出警告。我们没有测试线上 IMPORTRANGE。GridCraft 的文档说，此类公式会保留保存时的值。关于缺少警告的一份报告在0.20.0版发布后于2026年12月17日关闭，因此后续版本可能会提醒你。\n\n我们统计有应用发布记录的完整月份所占的比例，最多统计最近12个月。我们需要完整的记录。运行时间不足六个完整月份的应用，还需要在首次发布之后至少有两次相隔至少两周的公开更新。Univer Sheets 按其所属项目计入。图表展示的是代码变化，不影响得分。\n\n每款应用的用户反馈来源都列在其报告旁边。评级是正面反馈所占的比例，混合评价计为一半。我们不计 Google Sheets 的 iPhone 和 iPad 应用的评价。用户在 GitHub 上反馈问题，因此他们在那里说的话可能出现在引用中，但永远不计入评级。\n\n一个 Gemini 模型帮助我们整理了本页的用户评价。其开发者 Google 也开发了 Google Sheets。\n\nGoogle Sheets 是 Google LLC 的商标。本指南不以任何方式获得 Google 的背书，也不与 Google 有隶属关系。"
+      "h": "3d553790d59d",
+      "t": "Univer Sheets 的图片显示的是我们的测试页面；Apps & Mods 中的版本看起来略有不同。Google 的发布说明并不总是说明更新何时覆盖所有用户，因此我们无法确认 Google Sheets 完整的全年发布日期。\n\n关于 Google Sheets 的打印，我们阅读了 Google 的帮助页面和 Spreadsheet Point 于 2021年2月27日发布的指南。我们于 2026年12月26日核查了这两个来源。我们在 GridCraft 的 Mac 应用中创建了一个数据透视表。我们用 GridCraft 的命令行工具核查了公式。我们在浏览器脚本中用 Univer Sheets 1.6.3 核查了公式、排序和筛选。2026年12月24日，我们在 Get 安装的版本中设置了日期、货币、颜色和边框格式。在 Chrome 中，GridCraft 可以打印选区、使用横向方向并把一张工作表 缩放到一页。在 Agent-Native 中，PDF 会在 Preview 中打开，但延伸到空列中的文本可能被截断。其他功能来自文档。Univer 将 Excel 的导入和导出列为付费功能。评分是应用覆盖清单的比例，部分支持或通过模组支持按二分之一计。A 为 90 分以上，B 为 75 分以上，C 为 50 分以上。Univer Sheets 的功能评分从 D 升至 C，因为我们现在对开发方在付费商业版中销售的功能给半分。免费版没有变化。\n\nGridCraft 于 2026年10月首次发布。其开发评分涵盖一个完整月份。\n\n我们用开发方的免费包拼装了 Univer Sheets 1.6.3，并打开了每个菜单。其中没有任何功能可以打开或保存 Excel 文件，包括从 Google Sheets 下载的文件。我们检查了两遍，因为第一遍漏掉了四个小箭头。我们没有试用键盘快捷键、侧边面板或把文件拖到工作表上。用 Get 安装的版本多出四个免费部分。我们没有在那个版本中试用 Excel 文件，但我们搜索了开发方为同一版本发布的代码，没有找到在此打开或保存 Excel 文件的方法。\n\nLibreOffice Calc 的兼容性和速度评分来自我们的 Excel 对比。一个脚本在 Calc 中编辑并保存了 20 份已发布的 Excel 工作簿。其中七份在 Calc 中看起来正确，在 Excel 中再次打开时我们的编辑也完好保留。我们用一份有 120,000 行的工作簿对 Calc、Excel 和 GridCraft 计了时。我们没有对 Google Sheets 计时，也没有在 Calc 中测试 Google Sheets 下载文件。\n\n为了 GridCraft 的打开评分，我们在测试前挑选了他人发布的 10 份 Excel 工作簿。八份打开后工作表名称和单元格内容正确。\n\n我们在 Linux 上未登录使用 GridCraft 0.20.0 的命令行工具。它与 Get 安装的网页版共用引擎和文件读取器。\n\n我们比较了显示值，并考虑了货币、百分比、日期和会计格式，还用工具自带的检查重新计算了公式。我们跳过了基于当日日期或随机数的公式，因为它们的结果每次都可能变化。\n\nPersonal Scorecard 有数百个单元格不同。Interactive Dashboard 在七个公式单元格中显示了 #REF!。\n\n我们没有比较图表、图片、颜色或页面布局。由于需要 Google 账户，我们没有测试传回保存到 Google Sheets。\n\n为了公式检查，我们制作了一份小工作簿，其中公式的存储方式与 Google Sheets 在 Excel 下载文件中存储的方式一致。我们用 GridCraft 的命令行工具打开该工作簿，改了一个数字并保存。SUM 和带一个条件的 FILTER 给出了新答案。QUERY 和 ARRAYFORMULA 本应也改变，却保留了旧答案。在第二份文件中，SPLIT 保留了旧答案，带两个条件的 FILTER 给出了错误总计，SORT 从大到小排序显示错误。GridCraft 没有对冻结的公式或错误总计给出任何警告。我们没有测试实时 IMPORTRANGE。GridCraft 文档称这类公式会保留已保存的值。关于缺少警告的报告在 0.20.0 版本发布后，于 2026年12月17日关闭，因此后续版本可能会提示你。\n\n我们统计过去 12 个月中带日期应用发布的完整月份所占比例。如果缺少的月份可能改变等级字母，我们就留空评分。完整月份少于六个月的应用还需要在首次发布后有两次公开更新，且间隔至少两周。Univer Sheets 通过其所属项目计数。图表显示代码变化，不影响评分。\n\n每款应用的用户反馈来源列在各自报告旁边。评分是正面报告所占比例，混合报告按二分之一计。我们不计 Google Sheets 的 iPhone 和 iPad 应用评价。人们在 GitHub 上报告问题，因此他们在那里说的话可以出现在引用中，但从不计入评分。\n\n一个 Gemini 模型协助整理了本页的用户评价。它的制作者 Google 同时也是 Google Sheets 的制作者。\n\nGoogle Sheets 是 Google LLC 的商标。本指南与 Google 没有任何背书或隶属关系。"
     },
     "cmp:google-sheets:row:cell-formulas.note": {
       "h": "df76749627bd",
@@ -701,8 +701,8 @@
       "t": "Google Sheets 最好的免费替代品是什么？"
     },
     "cmp:google-sheets:qa[0][1]": {
-      "h": "3a7df5ba22a8",
-      "t": "**如果您独自工作，可以选 GridCraft。** 请检查迁移过来的每份电子表格，因为 GridCraft 可能会改变它们的显示效果。团队使用的话，Google Sheets 本身就是免费的，而且很难替代。开发自己工具的开发者可以看看 Univer Sheets。"
+      "h": "2f178ca04764",
+      "t": "**GridCraft 适合个人使用**，不过电子表格外观可能变化。Google Sheets 已经可供团队免费使用。\n\nUniver Sheets 让开发者可以在自己的应用中嵌入电子表格。"
     },
     "cmp:google-sheets:qa[0][2]": {
       "h": "bebed331b4f3",
@@ -788,14 +788,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:alternatives/google-sheets:Google Sheets:Development.s": {
-      "h": "6604a4deca69",
-      "t": "我们无法在网上找到 Google Sheets 完整且带日期的更新记录。"
-    },
-    "gr:alternatives/google-sheets:Google Sheets:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
-    },
     "gr:alternatives/google-sheets:Google Sheets:Performance.s": {
       "h": "ca2f4ed89c41",
       "t": "我们没找到公平比较这些应用运行时间的方法。Google Sheets 需要连接 Google 的服务器，因此测试时间也会受到网络连接影响。"
@@ -823,6 +815,18 @@
     "cmp:google-sheets:speed[GridCraft]": {
       "h": "dd7876a92631",
       "t": "GridCraft 的速度评级来自我们与 Excel 的测试。Google Sheets 没有参与该测试。我们对适用于 Mac 的 GridCraft 进行了计时。通过 Get 安装的是网页版，我们尚未对其计时。"
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].alt": {
+      "h": "39ac72f3ca9c",
+      "t": "LibreOffice Calc 数据透视表：Margin 工作簿中按 Region 划分的每个产品的 Margin 总和"
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].caption": {
+      "h": "cf678f42ba60",
+      "t": "一个 Calc 数据透视表：每个产品按区域划分的利润。"
+    },
+    "alt:google-sheets:cred[1].text": {
+      "h": "ebe1e68e44c5",
+      "t": "LibreOffice Calc 数据透视表图片：我们的测试工作簿透视表在 Calc 中，时间为 2026 年 12 月，图片是从更大的截图中裁剪出的 Calc 窗口部分。"
     }
   }
 }

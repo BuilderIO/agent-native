@@ -85,8 +85,8 @@
       "t": "**Kennen Sie Painter, übertragen sich die Ideen.** Sie arbeiten mit Layers und Masken, und ein Generator kann Abnutzung entlang der Kanten eines Modells hinzufügen."
     },
     "alt:substance-3d-painter:app:texturecraft.bad": {
-      "h": "d2d7dcdd66b3",
-      "t": "**Es ist eine frühe Version.** Seine Hersteller nennen es eine Alpha und sagen, das Projektformat könne sich ändern. Behalten Sie eine separate Kopie Ihrer fertigen Texturen."
+      "h": "c5d0bdc3f79a",
+      "t": "**Es ist eine frühe Version.** Seine Hersteller nennen es eine Alpha und sagen, das Projektformat könne sich ändern, sodass gespeicherte Projekte nicht garantiert lesbar bleiben."
     },
     "alt:substance-3d-painter:app:texturecraft.slides[0].alt": {
       "h": "41cca8e36994",
@@ -117,8 +117,8 @@
       "t": "**Probieren Sie Datei > Neues Projekt, wenn sich eine OBJ-Datei nicht direkt öffnet.** Das funktionierte, als das direkte Öffnen eines Modells fehlschlug."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
-      "h": "a9855e976d14",
-      "t": "**Planen Sie genug Platz für große Dateien ein.** Ein Nutzer berichtete, dass ein TextureCraft-Projekt mit vier großen Texturkacheln und ein paar Ebenen mehr als 1 GB groß war."
+      "h": "3f9400890478",
+      "t": "**Projektdateien können über 1 GB wachsen.** Ein Nutzer meldete, ein TextureCraft-Projekt mit vier großen Textur-Kacheln und ein paar Ebenen habe 1 GB überschritten."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.q[0].text": {
       "h": "f413b47801d5",
@@ -317,8 +317,8 @@
       "t": "Kann ich an meinen Painter-Projekten weiterarbeiten?"
     },
     "alt:substance-3d-painter:compat.body": {
-      "h": "1c92a9ebdb54",
-      "t": "**Exportieren Sie unterwegs weiter Texturen** mit TextureCraft und behalten Sie eine separate Kopie fertiger Arbeit, solange sich ihr Format noch ändern kann. Behalten Sie die SPP und eine Kopie von Painter."
+      "h": "db862d159d3f",
+      "t": "**Das eigene Projektformat von TextureCraft ist noch nicht final.** Seine Hersteller nennen es eine Alpha, und keine dieser Alternativen kann ein SPP-Projekt öffnen."
     },
     "alt:substance-3d-painter:compat.evidence": {
       "h": "4ff818425c5c",
@@ -441,8 +441,8 @@
       "t": "**TextureCraft nennt die meisten Alltagswerkzeuge eines Malers.** ArmorPaint hat die Grundlagen, von Masken bis zum Backen und Spiel-Exporten. Material Maker lässt Sie ein sich wiederholendes Muster bauen und in derselben App mit ihm malen."
     },
     "cmp:substance-3d-painter:takeaway": {
-      "h": "692fc5480a5d",
-      "t": "**Bleiben Sie bei Substance 3D Painter, wenn Sie Projekte im Team teilen** oder alte Projekte fertigstellen müssen. Keine dieser Alternativen konnte unsere SPP-Projekte öffnen.\n\n**Probieren Sie TextureCraft für vertraute Ebenen und Masken** auf neuen Objekten aus, wenn Sie mit einer frühen Version zurechtkommen. Bewahren Sie Kopien Ihrer Arbeit auf, denn das Dateiformat kann sich noch ändern.\n\n**Sehen Sie sich ArmorPaint an, wenn Sie lieber einmalig für eine App nach Version 1.0 zahlen möchten**, oder **wählen Sie Material Maker**, wenn Sie gern Materialien erstellen und nur gelegentlich malen."
+      "h": "d368c6e7f45c",
+      "t": "**Bleibe bei Substance 3D Painter, wenn du Projekte mit einem Team teilst** oder alte Projekte zu fertigstellen hast. Keine dieser Alternativen öffnete unsere SPP-Projekte.\n\n**Probiere TextureCraft für vertraute Ebenen und Masken** bei neuen Requisiten, wenn du mit einer frühen Version leben kannst. Sein Projektformat ist noch in Alpha und kann sich ändern.\n\n**Sieh dir ArmorPaint an, wenn du lieber einmal zahlen willst** für eine App jenseits von 1.0, oder **wähle Material Maker**, wenn du gerne Materialien baust und nur manchmal malst."
     },
     "cmp:substance-3d-painter:method": {
       "h": "a5c11e40902c",
@@ -533,8 +533,8 @@
       "t": "Unterstützt TextureCraft Stiftdruck?"
     },
     "cmp:substance-3d-painter:qa[0][1]": {
-      "h": "bb3bf5da295e",
-      "t": "**Laut den Versionshinweisen und der Anleitung von TextureCraft in Desktop-Apps auf Mac und Linux, aber nicht in Desktop-Browsern.** Einen Stift haben wir nicht ausprobiert. Testen Sie Ihren deshalb zuerst, wenn Ihnen Druckempfindlichkeit wichtig ist."
+      "h": "d62009d8fb8c",
+      "t": "**Auf Mac- und Linux-Desktop-Apps, nicht in Desktop-Browsern**, laut den Versionshinweisen und der Anleitung von TextureCraft. Wir haben kein Stift-Tablet getestet."
     },
     "cmp:substance-3d-painter:qa[0][2]": {
       "h": "24da7b2577c3",
@@ -569,8 +569,8 @@
       "t": "Wie sende ich ein bemaltes Modell an jemanden ohne TextureCraft?"
     },
     "cmp:substance-3d-painter:qa[3][1]": {
-      "h": "b21a2e16e646",
-      "t": "**Exportieren Sie eine GLB-Datei**, die Modell und Texturen zusammen enthält. Prüfen Sie sie anschließend im Viewer, den die anderen verwenden werden."
+      "h": "7b778a201f10",
+      "t": "**Exportiere eine GLB-Datei**, die Modell und Texturen zusammen bündelt."
     },
     "cmp:substance-3d-painter:qa[3][2]": {
       "h": "51e4acb14b28",
@@ -593,8 +593,8 @@
       "t": "Wird es in meinem Spiel richtig aussehen?"
     },
     "cmp:substance-3d-painter:qa[5][1]": {
-      "h": "9c6768149b9c",
-      "t": "**Prüfen Sie die Textureinstellungen, bevor Sie die Farbe verdächtigen.** Engines speichern Glanz und Metall in unterschiedlichen Farbkanälen. Eine falsche Einstellung kann ein ganzes Objekt in Chrom verwandeln.\n\nTextureCraft und Material Maker führen Exporte für Unreal, Unity und Godot auf, ArmorPaint für Unreal und Unity. Prüfen Sie das Ergebnis in Ihrer Engine, bevor Sie die restlichen Texturen erstellen."
+      "h": "61c737b90ccf",
+      "t": "**Export-Voreinstellungen entsprechen dem Kanal-Packing jeder Engine.** Engines packen Glanz und Metall in unterschiedliche Farbkanäle, sodass die falsche Voreinstellung ein Requisit zu Chrom machen kann.\n\nTextureCraft und Material Maker führen Exporte für Unreal, Unity und Godot auf, und ArmorPaint für Unreal und Unity, auch wenn wir sie innerhalb einer Spiele-Engine nicht getestet haben."
     },
     "cmp:substance-3d-painter:qa[5][2]": {
       "h": "65ef2dabf683",

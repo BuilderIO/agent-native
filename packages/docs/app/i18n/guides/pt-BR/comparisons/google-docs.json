@@ -57,8 +57,8 @@
       "t": "**Layouts rígidos podem expulsar você.** Uma pessoa rascunhou a maior parte de uma dissertação no Docs, depois mudou para o Word por causa das regras de formatação do departamento. Isso foi em 2015. Em 2020, outra disse que exporta regularmente para um pacote para desktop para formatar documentos."
     },
     "alt:google-docs:orig.rev.bad[1]": {
-      "h": "b3ebee93863f",
-      "t": "**Seus rascunhos vivem no Google Drive.** Você precisa de uma Conta do Google para criar um documento. Baixe uma cópia antes de mudar para outro editor."
+      "h": "0380060db8b1",
+      "t": "**Seus rascunhos ficam no Google Drive.** Você precisa de uma conta Google para criar um documento."
     },
     "alt:google-docs:orig.rev.bad[2]": {
       "h": "ca27f5f20712",
@@ -117,8 +117,8 @@
       "t": "Se eu baixar meus documentos, eles somem do Google?"
     },
     "alt:google-docs:orig.rev.qa[2].a": {
-      "h": "c0e4443eff65",
-      "t": "Não. Baixar cria cópias e deixa os originais onde estão. Confira se as cópias abrem no seu novo app antes de excluir qualquer coisa."
+      "h": "3a161cd82c70",
+      "t": "Não. Baixar cria cópias e deixa os originais onde estão."
     },
     "alt:google-docs:orig.rev.qa[2].sources[0]": {
       "h": "8eef8af50958",
@@ -189,16 +189,16 @@
       "t": "**Você pode criar uma bibliografia a partir de uma biblioteca do Zotero.** O WordCraft oferece estilos de citação como APA e MLA."
     },
     "alt:google-docs:app:wordcraft.rev.bad[0]": {
-      "h": "ea06453819b3",
-      "t": "**É um lançamento inicial.** Os fabricantes do WordCraft o chamam de alfa. Salve uma cópia antes de uma grande edição, especialmente se você trabalha com um prazo."
+      "h": "5e4b581c8777",
+      "t": "**O WordCraft ainda está em alpha**, segundo seus criadores."
     },
     "alt:google-docs:app:wordcraft.rev.bad[1]": {
-      "h": "ebd7bed4b066",
-      "t": "**Verifique as quebras de página antes de imprimir.** Tabelas longas adicionaram nove páginas a um orçamento das Nações Unidas no PDF do WordCraft."
+      "h": "56b51786fda9",
+      "t": "**Tabelas longas podem mudar quebras de página.** Elas adicionaram nove páginas a um orçamento das Nações Unidas no PDF do WordCraft."
     },
     "alt:google-docs:app:wordcraft.rev.bad[2]": {
-      "h": "c92c4202afb8",
-      "t": "**Você perde as duas redes de segurança do Docs.** Duas pessoas não podem digitar em um documento, e não há histórico de versões para voltar. Salve cópias datadas."
+      "h": "3274c107b3a7",
+      "t": "**Você perde as duas redes de segurança do Docs.** Duas pessoas não podem digitar em um documento, e não há histórico de versões para voltar."
     },
     "alt:google-docs:app:wordcraft.rev.q[0].text": {
       "h": "3c068a6a74db",
@@ -229,8 +229,8 @@
       "t": "O que acontece se o WordCraft travar enquanto escrevo?"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "2138a13b8a34",
-      "t": "**Mantenha um backup separado dos rascunhos importantes.** O aplicativo de desktop WordCraft salva cópias de recuperação, exceto para arquivos protegidos por senha. Não verificamos a recuperação na versão web."
+      "h": "866d0f38671b",
+      "t": "O WordCraft diz que seu aplicativo de desktop **salva cópias de recuperação, exceto para arquivos protegidos por senha**. Não verificamos a recuperação na edição web."
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -281,8 +281,8 @@
       "t": "**Ele se sustenta por centenas de páginas.** Uma pessoa escreveu uma dissertação inteira nele, e outra chama escrever um romance lá de um prazer. Mude um estilo de título e cada capítulo acompanha."
     },
     "alt:google-docs:app:libreoffice-writer.rev.good[1]": {
-      "h": "e30d35d202a4",
-      "t": "**O Writer pode personalizar várias cartas de uma só vez.** Ele preencheu nomes e endereços da nossa lista, mas confira a ordem dos endereços antes de imprimir."
+      "h": "7290f55ea3d3",
+      "t": "**O Writer pode personalizar um lote de cartas.** Ele preencheu nomes e endereços da nossa lista."
     },
     "alt:google-docs:app:libreoffice-writer.rev.good[2]": {
       "h": "03db54a40c49",
@@ -297,8 +297,8 @@
       "t": "**Ele parece cheio depois do Docs.** Os botões são pequenos e há muitos. Espere caçar no início."
     },
     "alt:google-docs:app:libreoffice-writer.rev.bad[2]": {
-      "h": "242ad22938c1",
-      "t": "**Confira as configurações de revisão.** O Writer identificou erros de ortografia, mas não percebeu erros gramaticais. A ajuda explica como ativar o LanguageTool para verificar a gramática."
+      "h": "c3f01c4532b3",
+      "t": "O Writer detectou erros de ortografia, mas **perdeu erros de gramática**. Sua ajuda explica como ativar o LanguageTool para verificações gramaticais."
     },
     "alt:google-docs:app:libreoffice-writer.rev.q[0].text": {
       "h": "1a4af8dce540",
@@ -405,12 +405,12 @@
       "t": "**Compartilhar não é mais um clique.** Todos precisam de acesso ao mesmo serviço em nuvem, ou alguém tem que cuidar de um servidor. No Docs, você enviaria um link."
     },
     "alt:google-docs:app:onlyoffice.rev.bad[1]": {
-      "h": "6ed51443b03d",
-      "t": "**Confira legendas e comentários depois de salvar.** As palavras podem se juntar nas legendas, e comentários ocultos podem perder seu vínculo com o trecho."
+      "h": "b03d6cf130e1",
+      "t": "**Arquivos salvos podem perder espaços em legendas de imagens.** Em alguns arquivos, comentários ocultos também perderam seus links com o texto."
     },
     "alt:google-docs:app:onlyoffice.rev.bad[2]": {
-      "h": "9d813d3c008a",
-      "t": "**Uma equipe perdeu dias de trabalho.** Eles saíram dele depois de erros em como ele controlava mudanças em um arquivo. Guarde um backup antes de combinar vários rascunhos."
+      "h": "6307b3710cc1",
+      "t": "**Uma equipe perdeu dias de trabalho.** Eles trocaram de editor depois de problemas com alterações registradas e versões de arquivos."
     },
     "alt:google-docs:app:onlyoffice.rev.q[0].text": {
       "h": "5951a45a634f",
@@ -505,8 +505,8 @@
       "t": "**Você pode trabalhar offline.** O GenOffice diz que você pode fechar o assistente e editar arquivos no seu computador sem conta; apenas um assistente online envia texto para fora."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
-      "h": "55803461004b",
-      "t": "**Confira a primeira página antes de enviar um PDF.** Exportações automatizadas podem perder o papel timbrado ou uma primeira página personalizada."
+      "h": "7648343f5203",
+      "t": "**Exportações automatizadas para PDF podem perder o layout da primeira página.** Vários documentos das Nações Unidas perderam seu papel timbrado ou página inicial personalizada."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
       "h": "fa9d508984c6",
@@ -573,8 +573,8 @@
       "t": "Google sobre baixar um documento"
     },
     "alt:google-docs:compat.table.takeaway": {
-      "h": "c60e78dfe0e5",
-      "t": "**Baixe o documento como arquivo do Word** e verifique a cópia antes de excluir o original do Google."
+      "h": "e58ffccbb179",
+      "t": "**Um download em Word deixa o original no Google Drive.**"
     },
     "alt:google-docs:compat.table.caption": {
       "h": "8d6a6970f6f2",
@@ -601,8 +601,8 @@
       "t": "Aceite ou rejeite cada uma"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "a376be2a8f25",
-      "t": "**Guarde uma cópia em Word.** O editor web salvou nosso rascunho como .docx, mas não gerou PDF."
+      "h": "0bf448d16e73",
+      "t": "**A exportação para PDF não produziu nenhum arquivo** no editor web. O mesmo rascunho foi salvo como .docx."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -685,8 +685,8 @@
       "t": "O WordCraft dá conta de uma tese?"
     },
     "orig:google-docs:st:wordcraft-long-documents.body": {
-      "h": "1593308e674f",
-      "t": "**Confira primeiro seu gerenciador de referências.** O WordCraft informa que é compatível com o Zotero, mas não com o EndNote nem com o Mendeley.\n\nVocê pode criar um sumário a partir dos títulos e numerar as notas de rodapé. Teste um capítulo com as imagens já inseridas, pois um leitor relatou que não conseguiu abrir um livro com figuras demais."
+      "h": "a5b2080018de",
+      "t": "O WordCraft lista **suporte ao Zotero**, mas exclui o EndNote e o Mendeley.\n\nVocê pode montar uma lista de conteúdo a partir de títulos e numerar notas de rodapé. Um leitor não conseguiu abrir um livro cheio de ilustrações."
     },
     "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
       "h": "d981cd7d2dcb",
@@ -813,8 +813,8 @@
       "t": "Google Docs, WordCraft e LibreOffice Writer têm ferramentas de citação integradas. O ONLYOFFICE depende de plugins para Zotero ou Mendeley. O GenOffice Docs funciona com o Zotero."
     },
     "cmp:google-docs:row:equations.note": {
-      "h": "5752555f00b2",
-      "t": "Os cinco têm um editor de equações. O GenOffice Docs abre equações do Word, mas confira os símbolos. Em nosso artigo de pesquisa, a barra sobre um y estava fora do lugar."
+      "h": "7ac54eeb0a5e",
+      "t": "Todos os cinco têm um editor de equações. O GenOffice Docs abre equações do Word.\n\nNo nosso artigo de pesquisa, a barra sobre um y estava fora do lugar."
     },
     "cmp:google-docs:row:ai-writing-help.note": {
       "h": "1d92e9c684fb",
@@ -1051,14 +1051,6 @@
     "gr:alternatives/google-docs:Google Docs:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Não avaliada"
-    },
-    "gr:alternatives/google-docs:Google Docs:Development.s": {
-      "h": "8cdf31fc3d95",
-      "t": "Não pudemos verificar cada mês de atualizações do Google Docs na web a partir dos anúncios do Google."
-    },
-    "gr:alternatives/google-docs:Google Docs:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sem registro público"
     },
     "gr:alternatives/google-docs:Google Docs:Performance.s": {
       "h": "36f321eeb748",

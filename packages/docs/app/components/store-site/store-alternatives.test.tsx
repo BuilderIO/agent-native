@@ -158,20 +158,21 @@ it("keeps app links and visible switching advice in the generated guides", async
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
-  // oracle-change: Both Mac apps show the same Bug Nebula edit.
-  const hero = html
+  // oracle-change: The opening switch compares the same layered poster in both editors.
+  const opening = html.split('id="interface"')[0] ?? "";
+  const hero = opening
     .split(">")
     .find((image) =>
       image.includes(
-        'src="/store-preview/guides/photocraft/photocraft-color-off.webp"',
+        'src="/store-preview/guides/photocraft/window-photocraft.webp"',
       ),
     );
   expect(hero).toContain('loading="eager"');
   // The note under the pictures says they come from the Mac app.
   expect(html.split('id="interface"')[0]).not.toContain("<video");
   expect(html).toContain("lake-compositor.webp");
-  // oracle-change: The four-editor guide pairs the lake in Compositor with the Photoshop window.
-  expect(html).toContain("lake-photoshop-window.webp");
+  expect(opening).toContain("window-photoshop.webp");
+  expect(opening).not.toContain("photocraft-color-off.webp");
   // oracle-change: A three-way comparison offers both reviews without a single-app hero.
   expect(html).toContain('href="/apps/reviews/photocraft/"');
   expect(html).toContain('href="/apps/reviews/compositor/"');
@@ -1055,7 +1056,9 @@ it("gives every English comparison a table and sourced questions that start clos
       expect([section].join("").includes("Get " + name)).toBe(isReleased(id));
     }
     expect(html).toContain('id="prices"');
-    expect(html.includes("position in all six trials")).toBe(slug === "miro");
+    expect(html.includes("returned to the diagram’s original position")).toBe(
+      slug === "miro",
+    );
     if (slug === "photoshop") {
       assert.include(html, "If you keep that plan for Lightroom");
       assert.include(
@@ -1182,13 +1185,12 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
       html.matchAll(/<[i]mg\s[^>]*loading="eager"[^>]*>/g),
       (match) => match[0],
     );
-    // oracle-change: Mermaid opens the Miro guide. Mermaid and drawDB open the Lucidchart guide.
-    // oracle-change: MAZANOKE opens the TinyPNG guide. Neither TinyPNG nor Squoosh has a cleared opening picture.
+    // oracle-change: Excalidraw and Squoosh show the cleared clips from their own sections, so the first app opens each guide.
     // oracle-change: Thunderbird adds a third screenshot to the Outlook guide.
-    const count = { tinypng: 1, lucidchart: 2, miro: 1, outlook: 3 }[slug];
+    const count = { tinypng: 3, lucidchart: 3, miro: 2, outlook: 3 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
-    // oracle-change: Mermaid opens both guides with the first picture of its new clip.
-    expect(Boolean(screenshots[0]?.includes("/mermaid-clip"))).toBe(
+    // oracle-change: Excalidraw opens both guides with the first picture of its clip.
+    expect(Boolean(screenshots[0]?.includes("/excalidraw-clip"))).toBe(
       slug === "miro" || slug === "lucidchart",
     );
     for (const screenshot of screenshots) {

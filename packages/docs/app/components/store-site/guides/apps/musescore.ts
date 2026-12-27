@@ -7,7 +7,7 @@ export const musescore: AppGuide = {
   path: "/apps/reviews/musescore/",
   title: "MuseScore Studio review: Can it replace Sibelius in 2027?",
   description:
-    "MuseScore Studio writes full scores with linked parts you can print and export for free, at orchestra size. See how to move a Sibelius score and what to check before printing.",
+    "MuseScore Studio writes full scores with linked parts you can print and export for free, at orchestra size. See what survives a move from Sibelius and where layout shifts.",
   edition:
     "Tested December 2026 · MuseScore Studio 4.7.8 on a Mac with Apple silicon",
   choice: "A free, open-source Sibelius alternative for ensembles of any size",
@@ -34,7 +34,7 @@ export const musescore: AppGuide = {
       "**It runs on Linux as well as Windows and Mac.** A school or choir can put the same app on every computer it has. Sibelius isn’t available for Linux.",
     ],
     bad: [
-      "**You can’t open a .sib file directly.** Export MusicXML from Sibelius Artist or Ultimate while you have access. Save the printed parts too, so you can check the new layout.",
+      "**You can’t open a .sib file directly.** Moving a score requires exporting MusicXML from Sibelius Artist or Ultimate while you still have access, since Sibelius First can’t export it.",
       "**Page turns are yours to fix.** Sibelius Ultimate can break pages at rests for you. MuseScore Studio needs a mod to point out the bad turns, and you move them yourself.",
       "**Sketching can feel rigid.** One musician found it hard to jot down an idea while keeping the right number of beats in every bar.",
     ],
@@ -43,8 +43,8 @@ export const musescore: AppGuide = {
   headline: "What is MuseScore Studio like if you know Sibelius?",
   body: "**The keyboard shortcuts take some relearning.** Press 4 for a quarter note, as you do in Sibelius, and MuseScore Studio gives you an eighth. The quarter note is on 5. You can reassign the keys if that drives you mad.",
   result:
-    "**Each player gets a part in a tab of its own**, linked to the full score. Check the page turns there before you print, because a good turn in the full score tells you little about the cello part.",
-  snag: "**Zoom in on expression marks before you print an imported score.** Words and dynamics can land on top of each other, and that’s easy to miss when the whole page is in view.",
+    "**Each player gets a part in a tab of its own**, linked to the full score. Good page turns in the full score don’t guarantee clean turns in an individual part.",
+  snag: "**Imported words and dynamics can land on top of each other.** Overlapping marks are easy to miss when viewing a full page.",
   comparison: "Features",
   tradeoff:
     "**You can write for a full orchestra and export the players’ parts for free.** The free Sibelius stops at eight staves.\n\n**Sibelius Ultimate saves you work at print time.** It can place page breaks at rests, while in MuseScore Studio you move them yourself.",
@@ -67,7 +67,7 @@ export const musescore: AppGuide = {
           app: "MusicXML opened in MuseScore Studio",
           cells: [
             { status: "partial", text: "8 of 12 scores matched" },
-            "Some imported scores can lose lyrics or **require ignoring score warnings**, which can alter note lengths. Compare notes and lyrics against the original before rehearsal.",
+            "Some imported scores can lose lyrics or **require ignoring score warnings**, which can alter note lengths (in our 12 Sibelius scores, one lost two lyrics and three needed warnings ignored, with note lengths changed and 24 lyrics dropped in one).",
           ],
         },
         {
@@ -79,7 +79,7 @@ export const musescore: AppGuide = {
         },
       ],
     },
-    body: "**Keep the .sib file and a printout of each part.** When you open the MusicXML, compare notes, expression marks and page turns against the printout before handing out copies.",
+    body: "**MusicXML carries notes and parts, not guaranteed page layout.** Imported fonts and spacing can shift page turns and stack expression marks, so original .sib files and printed parts remain the layout reference.",
     evidence: {
       label: "What MuseScore Studio keeps from a MusicXML file",
       href: "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",
@@ -119,9 +119,25 @@ export const musescore: AppGuide = {
   stories: [
     {
       kind: "images",
+      id: "notation-and-parts",
+      heading:
+        "Can MuseScore Studio write, play back and split parts for an ensemble?",
+      body: "**Yes, with linked parts and playback.** Note values sit along the top toolbar beside palettes for dynamics and articulations, and playback follows the score bar by bar in the opening clip.\n\nEach player also gets a linked part tab, as in the Violoncello part of Beethoven’s Grosse Fuge below, ready to export as separate PDFs, audio or MusicXML without a paid edition.",
+      images: [
+        {
+          label: "MuseScore Studio, cello part",
+          src: "/store-preview/guides/sibelius-alternatives/musescore-parts.webp",
+          alt: "The cello part of the Grosse Fuge in MuseScore Studio, with a tab for each of the four players",
+          width: 3456,
+          height: 2168,
+        },
+      ],
+    },
+    {
+      kind: "images",
       id: "opening-an-imported-score",
       heading: "Can MuseScore Studio open scores from other apps?",
-      body: "**Yes, through MusicXML, but proofread the result.** In the Beethoven quartet below, slurs and dynamics came across, while “sempre” landed on top of “pp”.\n\nThat score came from an earlier version of MuseScore, so a Sibelius export may behave differently. Each player still gets their own linked part tab, as in the cello part below; **check markings in each part at full size before printing.**",
+      body: "**Yes, through MusicXML, though overlapping marks can show up.** In the Beethoven quartet below, slurs and dynamics came across, while “sempre” landed on top of “pp”.\n\nThat score came from an earlier version of MuseScore, so a Sibelius export may behave differently.",
       images: [
         {
           label: "MuseScore Studio, page one",
@@ -132,13 +148,6 @@ export const musescore: AppGuide = {
           label: "MuseScore Studio, close up",
           src: "/store-preview/guides/musescore/overlap-musescore.webp",
           alt: "Overlapping sempre and pp markings in MuseScore Studio",
-        },
-        {
-          label: "MuseScore Studio, cello part",
-          src: "/store-preview/guides/sibelius-alternatives/musescore-parts.webp",
-          alt: "The cello part of the Grosse Fuge in MuseScore Studio, with a tab for each of the four players",
-          width: 3456,
-          height: 2168,
         },
       ],
     },
@@ -188,11 +197,11 @@ export const musescore: AppGuide = {
     transpose:
       "Sibelius transposes a selection or the whole score, by key or by interval. MuseScore Studio transposes a selection, or the whole score if nothing is selected.",
     musicxml:
-      "Sibelius First opens MusicXML. Artist and Ultimate can export it too. Check the notes, spacing and page turns after import.",
+      "Sibelius First opens MusicXML, while Artist and Ultimate also export it. Notes, spacing and page turns can shift on import.",
     parts:
       "MuseScore Studio creates a part for every instrument by itself. Sibelius Ultimate has the fullest set of controls for splitting and managing them.",
     "pdf-parts":
-      "MuseScore Studio can export each part to a separate PDF in one pass. Sibelius First can’t export a PDF. Avid’s pages disagree about Artist, so check before buying it.",
+      "MuseScore Studio exports each part to a separate PDF in one pass. Sibelius First can’t export a PDF, and Avid’s own pages disagree on whether Artist can.",
     "midi-export": "Sibelius does this in its paid editions.",
     "audio-export": "Sibelius does this in its paid editions.",
     "sib-files":
@@ -214,7 +223,7 @@ export const musescore: AppGuide = {
     ],
     [
       "Why does MuseScore Studio say my file is corrupted?",
-      "**One possible cause is a bar with too many or too few beats.** If the message names a bar and staff, compare that passage with the original or a backup before saving any changes.",
+      "**One possible cause is a bar with too many or too few beats.** When MuseScore Studio flags a bar and staff, ignoring the warning can alter note lengths in that passage.",
       "What MuseScore Studio checks when it opens a score",
       "https://github.com/musescore/MuseScore/blob/v4.7.8/src/engraving/dom/check.cpp#L190-L224",
     ],

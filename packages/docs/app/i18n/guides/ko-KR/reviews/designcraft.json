@@ -29,8 +29,8 @@
       "t": "InDesign을 사용한다면 **텍스트 프레임과 문단 스타일이 익숙하게 느껴질 것입니다.** 열마다 프레임을 그리고 스타일을 적용해 스프레드 전체에서 글꼴이 일관되게 유지되도록 하세요."
     },
     "rev:designcraft:result": {
-      "h": "db74585c6fb1",
-      "t": "프레임을 연결하면 뒤늦은 편집 내용이 다음 열로 흘러 들어갈 수 있습니다. 그림을 페이지 이리저리 옮기며 텍스트가 그림을 감싸는 모습도 확인할 수 있습니다."
+      "h": "1e8e2ea27b8c",
+      "t": "프레임들을 연결하면 나중의 편집이 스프레드를 가로질러 다음 단으로 바로 이어집니다."
     },
     "rev:designcraft:snag": {
       "h": "7bf8a991be11",
@@ -81,12 +81,12 @@
       "t": "**InDesign으로 넘길 때 결과가 불안정합니다.** 16개 레이아웃 중 5개만 손상 없이 InDesign으로 돌아왔습니다."
     },
     "rev:designcraft:v.bad[2]": {
-      "h": "9c6795c24aef",
-      "t": "**인쇄 전에 그라데이션을 확인하세요.** 한 사용자는 PDF/X-1a 파일의 파란색 그라데이션에 회색 또는 갈색 띠가 나타났다고 했습니다."
+      "h": "e1a97b05c534",
+      "t": "**파란색 그라디언트는 PDF/X-1a에서 줄무늬가 생길 수 있습니다.** 한 사용자는 PDF/X-1a로 내보낸 파란색 그라디언트에서 회색이나 갈색 줄무늬가 생겼다고 보고했습니다."
     },
     "rev:designcraft:win.alt": {
-      "h": "5438e662bd48",
-      "t": "정물화와 그 주변을 감싸는 텍스트 단이 있는 DesignCraft 잡지 페이지. 제목은 Ripe at last입니다."
+      "h": "628393c9275c",
+      "t": "DesignCraft에서 Notes on the Grid라는 제목의 2페이지 매거진 스프레드, 연결된 텍스트 단, 풀 쿼트, 오른쪽의 Text Frame 설정"
     },
     "rev:designcraft:slides[0].alt": {
       "h": "7107a9ec2b5b",
@@ -129,8 +129,8 @@
       "t": "준비할 파일"
     },
     "rev:designcraft:compat.table.takeaway": {
-      "h": "1429931733b3",
-      "t": "편집 가능한 파일을 넘길 때는 동료가 페이지 모양을 정확히 확인할 수 있도록 PDF와 샘플을 함께 보내세요."
+      "h": "e4614c12c0bf",
+      "t": "**돌려받은 IDML 레이아웃 16개 중 InDesign과 일치한 것은 5개뿐이었고**, 연결된 이미지가 있는 아홉 개 중에서는 하나도 통과하지 못했습니다."
     },
     "rev:designcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "프레임을 연결해 두면 페이지 사이에서 문단을 잘라 붙이지 않아도 됩니다. 맨 위에 한 줄을 추가했을 때 남은 텍스트가 다음 프레임으로 바로 이어졌습니다."
     },
     "rev:designcraft:story:missing-text.b[2].t[0]": {
-      "h": "6fdd14104389",
-      "t": "마지막 프레임 끝에서 기사가 공간을 다 쓸 수도 있습니다. 크게 수정한 뒤에는 마지막 문장을 확인하세요. 페이지 수가 정해져 있을 때 특히 중요합니다."
+      "h": "dbd69370202f",
+      "t": "페이지 수가 고정된 경우, 기사는 마지막 프레임 끝에서 공간이 모자라 결말이 잘릴 수 있습니다."
     },
     "rev:designcraft:story:missing-text.clip.alt": {
       "h": "045617fba3c2",
@@ -181,16 +181,16 @@
       "t": "오래된 InDesign 레이아웃을 다시 사용할 수 있나요?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "c557f8e3788c",
-      "t": "**누락된 텍스트를 수리할 것으로 예상하세요.** DesignCraft의 별도 가져오기 도구는 .indd 파일을 열 수 있지만, 저희가 시도한 모든 파일에서 텍스트를 잃었습니다."
+      "h": "e6396b78187c",
+      "t": "**가져온 .indd 파일은 텍스트를 잃었습니다.** DesignCraft의 별도 가져오기 도구는 시도한 네 개를 모두 열었지만, 모든 파일에서 텍스트가 누락됐습니다."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "bca7b9802a8e",
-      "t": "누락된 글꼴은 널리 텍스트 넘침을 일으키고, 원본 글꼴과 사진을 설치해도 프레임이 여전히 텍스트를 잘라낼 수 있습니다."
+      "h": "a367b6a2c21f",
+      "t": "폰트가 없으면 텍스트가 널리 넘칠 수 있고, 원본 폰트와 이미지를 설치한 경우에도 프레임이 텍스트를 자를 수 있습니다."
     },
     "rev:designcraft:story:open-indd.b[2].t[0]": {
-      "h": "fc7d9cac4066",
-      "t": "InDesign을 더 이상 사용할 수 없게 되기 전에 PDF를 저장해 각 페이지를 확인하세요. DesignCraft가 알림 없이 누락하는 미주도 별도로 보관하세요."
+      "h": "9d65bd36ba64",
+      "t": "DesignCraft는 경고 없이 미주를 제거하기도 하며, .indd로 다시 저장할 수 없습니다."
     },
     "rev:designcraft:story:open-indd.b[3].t[0]": {
       "h": "0e238a86cb4d",
@@ -217,8 +217,8 @@
       "t": "반복해서 사용하는 로고나 페이지 번호는 부모 페이지에 넣으세요. 한 번 옮기면 해당 레이아웃을 사용하는 모든 페이지에 변경 사항이 적용됩니다."
     },
     "rev:designcraft:story:styles.b[4].t[0]": {
-      "h": "5d6eed8693ea",
-      "t": "스타일을 바꾼 뒤에는 여유 공간을 확인하세요. 제목이 커지면 그림이나 첫 문단이 들어갈 공간이 줄어들 수 있습니다."
+      "h": "042e18c28564",
+      "t": "더 큰 제목 스타일은 텍스트를 프레임 밖으로 밀어내거나 이미지 옆 공간을 줄일 수 있습니다."
     },
     "rev:designcraft:story:data-merge.heading": {
       "h": "8c3287592cb2",
@@ -229,20 +229,20 @@
       "t": "**개인화된 편지나 초대장을 만들려면 InDesign을 계속 사용하세요.** DesignCraft의 Data Merge에서 주소 목록을 선택할 수 없어 개별 사본을 만들지 못했습니다."
     },
     "rev:designcraft:story:data-merge.b[1].t[0]": {
-      "h": "dac0d03a4abe",
-      "t": "별도 데스크톱 앱이 있다면 주소 몇 개로 먼저 시험해 보세요. CSV 가져오기 기능은 표시되지만, 전체 발송이 완료되는지는 확인하지 못했습니다."
+      "h": "699983f561d9",
+      "t": "DesignCraft의 별도 데스크톱 앱에는 CSV 가져오기가 안내돼 있지만, 우편 발송을 완료하는지는 확인하지 못했습니다."
     },
     "rev:designcraft:story:print-pdf.heading": {
       "h": "2304fc9fe75e",
       "t": "DesignCraft로 인쇄소에 보낼 PDF를 만들 수 있나요?"
     },
     "rev:designcraft:story:print-pdf.b[0].t[0]": {
-      "h": "227567725e3c",
-      "t": "**가능합니다. 다만 어떤 PDF 표준을 사용할 수 있는지 인쇄소에 문의하세요.** Commercial Printing 사전 설정을 사용해도 PDF/X-1a 또는 PDF/X-4를 직접 선택해야 합니다."
+      "h": "33eab6c21876",
+      "t": "**네, 가능합니다. 다만 PDF/X-1a나 PDF/X-4는 직접 선택해야 합니다.** Commercial Printing 프리셋은 PDF/X 표준을 자동으로 선택하지 않습니다."
     },
     "rev:designcraft:story:print-pdf.b[1].t[0]": {
-      "h": "ee9528a05f19",
-      "t": "배치한 PDF나 RGB 색상을 사용하는 레이아웃은 PDF/X-4 검사를 통과하지 못할 수 있습니다. PDF/X-1a를 사용한다면 먼저 교정 인쇄를 주문하세요. 하늘이나 다른 부드러운 그라데이션이 있을 때는 특히 중요합니다."
+      "h": "46d16c132f37",
+      "t": "레이아웃에 배치한 PDF나 RGB 색상은 PDF/X-4 검사를 통과하지 못할 수 있습니다. PDF/X-1a는 RGB를 자동으로 변환하지만, 한 사용자는 파란색 그라디언트에서 회색이나 갈색 줄무늬가 생겼다고 보고했습니다."
     },
     "rev:designcraft:qa[0][0]": {
       "h": "64a65ac7793f",
@@ -273,8 +273,8 @@
       "t": "DesignCraft로 유료 인쇄 작업을 해도 되나요?"
     },
     "rev:designcraft:qa[2][1]": {
-      "h": "1ccf1496d62a",
-      "t": "**DesignCraft는 아직 프리알파 단계입니다.** 전체 인쇄를 맡기기 전에 작은 작업부터 시작하고 인쇄 교정본을 확인하세요."
+      "h": "50d02b6d8402",
+      "t": "**DesignCraft는 아직 pre-alpha 단계입니다.** IDML로 주고받은 16개 중 온전히 돌아온 것은 5개뿐이었고, RGB 색상은 PDF/X-4 검사를 통과하지 못할 수 있으며, PDF/X-1a에는 그라디언트 줄무늬 버그가 보고돼 있습니다."
     },
     "rev:designcraft:qa[2][2]": {
       "h": "f7b8528380d0",
@@ -285,8 +285,8 @@
       "t": "InDesign을 해지한 뒤에도 기존 레이아웃을 DesignCraft에서 열 수 있나요?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "4d2203cd20fd",
-      "t": "**구독을 취소하기 전에 PDF 사본을 저장해 두세요.** 누락된 텍스트나 달라진 줄바꿈을 확인할 수 있습니다. 별도의 가져오기 도구는 InDesign을 설치하지 않아도 .indd 파일을 읽을 수 있지만, 여기서 제공하는 앱에서 파일을 여는 것은 시도하지 않았습니다."
+      "h": "9059bda8f7ab",
+      "t": "**가져온 .indd 파일은 모두 텍스트를 잃었고**, DesignCraft는 경고 없이 미주를 제거합니다. 별도 가져오기 도구는 InDesign을 설치하지 않아도 .indd를 읽지만, 이곳에서 제공하는 버전에서는 .indd 가져오기를 시도하지 않았습니다."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -309,8 +309,8 @@
       "t": "DesignCraft는 작업을 안정적으로 저장하나요?"
     },
     "rev:designcraft:qa[5][1]": {
-      "h": "9c895db1d697",
-      "t": "**긴 프로젝트를 진행하기 전에 직접 저장하고 사본을 다시 열어 확인하세요.** 여기서 사용할 수 있는 앱은 저장하지 않은 수정 사항을 잃을 수 있으며, 한 사용자는 긴 문서가 열리기는 하지만 저장되지 않았다고 했습니다."
+      "h": "02940ffc857e",
+      "t": "**여기서 제공하는 앱에서는 저장하지 않은 편집 내용이 사라집니다.** 한 사용자는 길게 열린 문서는 열렸지만 저장할 수 없었다고 보고했습니다."
     },
     "rev:designcraft:qa[5][2]": {
       "h": "039cf9db6f6d",
@@ -377,16 +377,16 @@
       "t": "GitHub, 2026"
     },
     "rev:designcraft:note:open-and-save-idml": {
-      "h": "03837a09836c",
-      "t": "두 앱은 IDML을 통해 레이아웃을 주고받을 수 있습니다. DesignCraft가 가져오는 과정에서 미주를 삭제하므로 별도 사본을 보관하세요."
+      "h": "8e38faccae10",
+      "t": "두 앱 모두 IDML로 레이아웃을 주고받습니다. 다만 DesignCraft는 가져오기 과정에서 경고 없이 미주를 제거합니다."
     },
     "rev:designcraft:note:text-that-flows-from-frame-to-frame": {
       "h": "f57cbb111a2b",
       "t": "두 앱 모두 연결된 프레임 사이에서 텍스트를 이어 줍니다. DesignCraft에서는 불필요한 페이지가 생기지 않도록 직접 연결하세요."
     },
     "rev:designcraft:note:pdf-x-files-for-printers": {
-      "h": "e70ca7f9bdbe",
-      "t": "DesignCraft는 PDF/X-4 파일에서 RGB 색상을 표시할 수 있습니다. 대량 인쇄를 주문하기 전에 인쇄 교정본에서 그라데이션을 확인하세요."
+      "h": "8e73f9c8eaba",
+      "t": "DesignCraft는 PDF/X-4 파일에서 RGB 색상을 표시할 수 있고, 한 사용자는 PDF/X-1a의 파란색 그라디언트에서 줄무늬가 생겼다고 보고했습니다."
     },
     "orig:indesign:plans": {
       "h": "bc85f6774933",
@@ -469,8 +469,8 @@
       "t": "두 앱 모두 별색을 포함해 잉크 색상을 하나씩 미리 볼 수 있습니다."
     },
     "rev:designcraft:note:epub-books": {
-      "h": "8c3ae2c1a4f1",
-      "t": "두 앱 모두 EPUB으로 내보낼 수 있습니다. DesignCraft에서는 제목을 h1로 지정하고 Split Document를 켠 다음 내보내기 태그 기준으로 분할하자 두 장이 목차에 모두 표시됐습니다. DesignCraft에서는 고정 페이지가 그림으로 변환되므로 읽기 순서를 따로 확인하세요."
+      "h": "71465deef666",
+      "t": "두 앱 모두 EPUB으로 내보낼 수 있습니다. DesignCraft에서는 제목을 h1로 표시하고 Split Document를 켠 뒤 export tags 기준으로 나누자 두 챕터 모두 목차에 나타났습니다. DesignCraft에서는 고정 페이지는 실시간 텍스트가 아닌 이미지로 내보내집니다."
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
       "h": "047787fbad0d",

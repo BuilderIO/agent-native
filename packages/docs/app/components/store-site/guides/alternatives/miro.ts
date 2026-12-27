@@ -12,7 +12,7 @@ export const miroAlternatives: AlternativesGuide = {
     heading: "Can I keep editing a Miro board if I switch?",
     table: {
       takeaway:
-        "Keep the original in Miro while your team still edits it. Neither alternative lists a way to import a whole Miro board.",
+        "**Neither alternative imports a whole Miro board.** Only Mermaid flowcharts (.mmd) come across as editable diagrams.",
       columns: ["Mermaid flowcharts", "What to expect"],
       rows: [
         {
@@ -33,7 +33,7 @@ export const miroAlternatives: AlternativesGuide = {
       caption:
         "Both grades cover opening the same 10 published flowcharts in the .mmd format Miro exports for Mermaid diagrams. We didn’t export them from Miro or test the return trip.",
     },
-    body: "**Save a copy of the finished board for sharing**, then start the live drawing again in the new tool.",
+    body: "**Whole Miro boards don’t transfer as editable files.** Neither Excalidraw nor Mermaid Live Editor imports a Miro board, so new live drawings start from scratch there.",
     evidence: {
       label: "Excalidraw’s plans for migration tools",
       href: "https://plus.excalidraw.com/roadmap",
@@ -51,9 +51,9 @@ export const miroAlternatives: AlternativesGuide = {
         "**People can vote where the ideas are.** Miro lists voting and a timer from Starter up. You can give everyone a few minutes to choose which suggestions to discuss.",
       ],
       bad: [
-        "**Inviting a team member can add to your bill.** Miro charges for member seats on paid plans. Check whether a visitor link will do before adding a client to your team.",
+        "**Inviting a team member can add to your bill.** Miro charges for member seats on paid plans, even when a visitor link would be enough for a client.",
         "**Finding an old idea can take longer.** One Miro user says it takes them longer to find a teammate’s drawing on the board than to find text in a document.",
-        "**Visitors can only look on Free.** Miro lists visitor editing from Starter up. Check your plan before inviting clients to add ideas to a board.",
+        "**Visitors can only look on Free.** Miro lists visitor editing from Starter up, so clients can’t add ideas to a board on the free plan.",
       ],
       quotes: [
         {
@@ -140,7 +140,7 @@ export const miroAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**You’ll run the workshop yourself.** Excalidraw’s free plan doesn’t list voting or a timer, so you count hands and watch the clock.",
-          "**Save a file for each board.** Free Excalidraw keeps one drawing in the browser, and clearing its data can erase it. Excalidraw lists online folders under Plus.",
+          "**Free Excalidraw keeps only one drawing in the browser.** Clearing browser data can erase it; Excalidraw lists online folders under Plus.",
           "**Editable tables need a mod.** In Agent-Native, use Paste table to bring in owners and deadlines from a spreadsheet. Excalidraw lists built-in tables on its roadmap.",
         ],
         quotes: [

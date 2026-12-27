@@ -81,12 +81,12 @@
       "t": "**Ne comptez pas sur une correction rapide.** StackEdit n’a publié aucune version de décembre 2025 à novembre 2026, et des utilisateurs ont signalé des notes perdues en 2025 ainsi que des lettres en double et des espaces manquants en 2026."
     },
     "rev:stackedit:v.bad[3]": {
-      "h": "be2139443bd4",
-      "t": "**Vérifiez que votre sauvegarde fonctionne.** Des utilisateurs ont signalé que Google bloquait l’accès à Drive. Essayez de synchroniser une courte note que vous pouvez vous permettre de perdre, puis vérifiez que vous pouvez ouvrir la copie."
+      "h": "9f429f15a3c5",
+      "t": "**Google a bloqué l’accès Drive de certaines personnes.** La synchronisation de vos notes dépend du maintien de cet accès."
     },
     "rev:stackedit:method[0][0]": {
-      "h": "82f9cdbce512",
-      "t": "Un script a fait passer des fichiers Markdown par la version hébergée sur stackedit.io en décembre 2026, dans un navigateur automatisé sans fenêtre visible, sur un Mac. Nous ne savons pas quel numéro de version le site exécutait. Les exports dans un navigateur visible correspondaient aux copies scriptées. La note de StackEdit couvre 20 fichiers publics de projets open source. Ce n'est pas le même ensemble que celui utilisé pour MarkText, Zettlr et Typora. Leurs comptes proviennent de 18 de ces fichiers, sans les deux ajoutés plus tard. Les deux ont remplacé des traductions chinoise et arabe d'un autre fichier, une introduction à Vue, et ont été choisis sans connaître aucun résultat. L'un des 20 n'est qu'un court échantillon de note de bas de page. Un fichier réussissait si la vue de lecture de StackEdit l'affichait correctement, si la copie enregistrée contenait notre modification et aucun autre changement à ce que la page dit ou montre, et si cette copie paraissait aussi bonne dans Typora 1.14.18 que l'original là-bas. Dans StackEdit, nous avons compté les défauts visibles comme le texte, les tableaux, les liens et le code manquants ou erronés, même lorsque Typora montre les mêmes. Nous n'avons pas compté des choses comme les différences de polices, de couleurs ou d'espacement, les images non fournies avec le fichier ou impossibles à charger en ligne, les réglages d'image comme {width=200px}, ou les marques propres aux sites comme les boîtes :::, que GitHub affiche aussi en texte brut. Deux modèles d'IA différents ont jugé des images de chaque fichier. Là où ils n'étaient pas d'accord, un troisième modèle ou nos règles écrites ont décidé. Pour la plupart des fichiers, les modèles ont aussi comparé le texte enregistré avec l'original. Pour deux très longs fichiers, nos relevés n'incluent ni une lecture IA de la propre vue de StackEdit ni un contrôle complet du texte. Pour les copies enregistrées dans Typora, deux modèles ont vu des images de cinq endroits et aucun fichier texte, et les deux ont échoué car StackEdit les avait tronquées après 250,000 caractères. Nous avons traité les deux fichiers ajoutés différemment. Nous avons changé un mot dans chacun, tandis que les 18 autres ont reçu des mots supplémentaires dans un titre. Pour ces deux-là, nous avons bloqué le réseau une fois StackEdit chargé, pour que les images du web ne puissent pas y apparaître. Dans Typora, le réseau n'était pas bloqué, nous avons donc ouvert des copies de consultation de l'original et du fichier enregistré avec les adresses d'images remplacées de la même façon. Pour ces deux fichiers, les deux modèles qui ont comparé les copies enregistrées avec les originaux dans Typora provenaient de la même entreprise. Ils avaient toutes les images et le texte des deux versions. Nous avons arrêté certains détails de nos règles de notation après avoir vu des résultats précoces. Les problèmes partagés par Typora avaient été manqués au premier passage, nous avons donc vérifié les fichiers à nouveau. Pour le compte de Typora, nous n'avons utilisé que les 18 fichiers plus anciens, avec un changement de titre enregistré et rouvert dans l'essai gratuit de Typora 1.14.18."
+      "h": "f81823856a7f",
+      "t": "Un script a soumis des fichiers Markdown à la version hébergée sur stackedit.io en décembre 2026, dans un navigateur automatisé sans fenêtre visible, sur un Mac. Nous ne savons pas quel numéro de version le site exécutait. Trois exportations répétées dans une fenêtre de navigateur visible correspondaient octet pour octet aux copies réalisées par script. La note de StackEdit couvre 20 fichiers publics issus de projets open source. Ce n’est pas le même ensemble que celui utilisé pour MarkText, Zettlr et Typora. Leurs comptages proviennent de 18 de ces fichiers, sans les deux ajoutés plus tard. Ces deux fichiers remplaçaient les traductions chinoise et arabe d’un autre fichier, une introduction à Vue, et ont été choisis sans connaître aucun résultat. L’un des 20 n’est qu’un court échantillon de note de bas de page. Un fichier réussissait si la vue de lecture de StackEdit l’affichait correctement, si la copie enregistrée contenait notre modification et aucune autre modification de ce que la page dit ou montre, et si cette copie semblait aussi bonne dans Typora 1.14.18 que l’original là-bas. Dans StackEdit, nous comptions les défauts visibles tels que du texte manquant ou erroné, des tableaux, des liens et du code, même lorsque Typora affiche les mêmes. Nous ne comptions pas les différences de polices, de couleurs ou d’espacement, les images non fournies avec le fichier ou impossibles à charger en ligne, les réglages d’image tels que {width=200px}, ni les marques propres à certains sites telles que les encadrés :::, que GitHub affiche aussi comme du texte brut. Deux modèles d’IA différents ont jugé des images de chaque fichier. Lorsqu’ils étaient en désaccord, un troisième modèle ou nos règles écrites tranchaient. Pour la plupart des fichiers, les modèles ont aussi comparé le texte enregistré à l’original. Pour deux fichiers très longs, nos archives ne comprennent ni une lecture par IA de la vue propre à StackEdit ni une vérification complète du texte. Pour les copies enregistrées dans Typora, deux modèles ont vu des images de cinq endroits et aucun fichier texte, et les deux ont échoué parce que StackEdit les tronquait après 250,000 caractères. Nous avons traité les deux fichiers ajoutés différemment. Nous avons changé un mot dans chacun, tandis que les 18 autres ont reçu des mots supplémentaires dans un titre. Pour ces deux fichiers, nous avons bloqué le réseau une fois StackEdit chargé, si bien que les images du web ne pouvaient pas y apparaître. Dans Typora, le réseau n’était pas bloqué, si bien que nous avons ouvert des copies de visualisation de l’original et du fichier enregistré, avec les adresses des images remplacées de la même façon. Pour ces deux fichiers, les deux modèles qui ont comparé les copies enregistrées aux originaux dans Typora provenaient de la même entreprise. Ils avaient toutes les images et le texte des deux versions. Nous avons arrêté certains détails de nos règles de notation après avoir vu les premiers résultats. Les problèmes partagés par Typora avaient été manqués au premier passage, si bien que nous avons revérifié les fichiers. Pour le comptage de Typora, nous n’avons utilisé que les 18 fichiers les plus anciens, avec un changement de titre enregistré et rouvert dans l’essai gratuit de Typora 1.14.18."
     },
     "rev:stackedit:method[1][0]": {
       "h": "df7484b42ae0",
@@ -105,8 +105,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:stackedit:compat.table.takeaway": {
-      "h": "dfb3f699491d",
-      "t": "Essayez d’abord une copie d’une page et gardez votre version de travail en dehors du navigateur."
+      "h": "ca06fc58c727",
+      "t": "**Les longs fichiers sont tronqués à 250,000 caractères, et les images stockées à côté d’un fichier ne suivent pas.**"
     },
     "rev:stackedit:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -129,8 +129,8 @@
       "t": "Tronqués à 250,000 caractères"
     },
     "rev:stackedit:compat.table.row[1].c[1]": {
-      "h": "617de684a99c",
-      "t": "Les fichiers longs ne conservent que les 250 000 premiers caractères lorsque vous êtes déconnecté. **Vérifiez la fin avant de remplacer l’original**."
+      "h": "6f3d66e28686",
+      "t": "Les longs fichiers ne conservent que les 250,000 premiers caractères lorsque vous êtes déconnecté, si bien que la fin d’un long fichier est tout simplement absente."
     },
     "rev:stackedit:compat.table.row[2].c[0]": {
       "h": "3a574e3ebd11",
@@ -185,8 +185,8 @@
       "t": "StackEdit se synchronise-t-il avec Google Drive ou Dropbox ?"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "3d5c57b7c227",
-      "t": "**StackEdit liste les deux options, mais vérifiez la première copie avant de compter sur la synchronisation.** Ouvrez Synchronize pour voir les comptes que vous pouvez ajouter. Nous n’avons connecté aucun compte ni testé de transfert."
+      "h": "4e6ee797eefc",
+      "t": "**StackEdit annonce la synchronisation Google Drive et Dropbox, mais nous n’avons connecté aucun compte ni testé de transfert.**"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
@@ -445,16 +445,12 @@
       "t": "**Les images enregistrées à côté d’un fichier Markdown ne sont pas incluses** : vérifiez une page contenant des images avant de la partager."
     },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "6928161beaeb",
-      "t": "Les diagrammes Mermaid peuvent s’afficher sous forme de code, comme les quatre dans l’un de nos fichiers. Vérifiez le mode lecture avant de partager une page. Si vous gardez des images à côté de votre texte, Typora vous conviendra mieux."
+      "h": "4b5028654a38",
+      "t": "Les diagrammes Mermaid peuvent s’afficher sous forme de code, comme les quatre dans l’un de nos fichiers. Si les images à côté de votre texte comptent, Typora vous conviendra mieux."
     },
     "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
       "h": "580754cc258e",
       "t": "Une formule peut être remplacée par un message d'erreur. Un utilisateur a aussi signalé qu'un raccourci défini dans une équation ne fonctionnait pas dans la suivante."
-    },
-    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
-      "h": "92f41cce9358",
-      "t": "Le menu affiche Google Drive, Dropbox, GitHub et GitLab. Certaines personnes ont signalé que Google bloquait l’accès à Drive. Ouvrez donc une courte note depuis la destination avant d’y déplacer davantage de travail."
     },
     "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
       "h": "b5ec70e6da8d",
@@ -488,13 +484,13 @@
       "h": "37c41163c42a",
       "t": "Éditeur web hébergé StackEdit sur Linux, sans être connecté, le 27 décembre 2026. Nos notes fictives ; aucun compte lié."
     },
-    "rev:stackedit:story:sync-in-stackedit.b[1].img[0].alt": {
-      "h": "20a6a0ef434c",
-      "t": "Panneau Synchronize de StackEdit à côté de nos notes fictives sur un jardin sur le toit, proposant d’ajouter des comptes Dropbox, GitHub, GitLab ou Google Drive, sans aucun compte ajouté"
-    },
     "rev:stackedit:story:sync-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
       "t": "Éditeur web hébergé StackEdit sur Linux, sans être connecté, le 27 décembre 2026. Nos notes fictives ; aucun compte lié."
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
+      "h": "e700307df32d",
+      "t": "Le menu répertorie Google Drive, Dropbox, GitHub et GitLab. Certains utilisateurs ont signalé que Google bloquait leur accès Drive."
     }
   }
 }

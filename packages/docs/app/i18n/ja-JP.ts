@@ -1253,6 +1253,9 @@ const jaJP = {
     photocraftIntro:
       "レイヤーとマスクを使って写真を編集できます。Agent-Native で PhotoCraft に仕切り線を追加すると、線をドラッグして編集中の写真を以前のバージョンと見比べられます。",
     modDetail: {
+      modRequest:
+        "エージェントに「{{app}} に {{mod}} モッドを追加して」と頼めます。",
+      customizeQuestion: "アプリをカスタマイズできますか？",
       about: "{{app}} について",
       more: "{{app}} のその他の Mod",
       alternativeInfo:
@@ -1967,6 +1970,10 @@ const jaJP = {
     viewAllApps: "すべてのアプリを見る",
   },
   homepage: {
+    apps: {
+      title: "Agent-Native で作られたアプリ",
+      compare: "Next.js、Remix、Astro と比較",
+    },
     hero: {
       title: "一人ひとりに合わせて変わるアプリのためのフレームワーク",
       bodyLine1:
@@ -4130,7 +4137,6 @@ const jaJP = {
   nav: {
     mods: "Mod",
     cli: "CLI",
-    customFrontend: "カスタム画面",
     legacyApps: "旧アプリ",
     headlessApps: "画面のないアプリ",
     modStart: "クイックスタート",
@@ -4287,7 +4293,7 @@ const jaJP = {
     workspaceGovernance: "Workspace ガバナンス",
     recurringJobs: "定期ジョブ",
     automations: "自動化",
-    modYourApp: "自分のアプリを Mod する",
+    compareFrameworks: "フレームワークを比較",
     dataPrograms: "データプログラム",
     multiAppWorkspaces: "マルチアプリ Workspaces",
     onboardingApiKeys: "オンボーディングと API キー",
@@ -4460,8 +4466,6 @@ const jaJP = {
     sourceLink: "無料のオープンソース",
   },
   speed: {
-    imageShrinkersTimed:
-      "SquooshとMAZANOKEの速度は5,100万画素の写真で計測し、どちらのグレードもPNGの作業で決まりました。Squooshは約2秒、MAZANOKEは約1分45秒でしたが、Squooshはすべてのピクセルを保ち、MAZANOKEは色数を減らします。この作業を除くと、SquooshはC、MAZANOKEはAになります。計測したのはsquoosh.appで、当サイトの「入手」ボタンでインストールされる、少し変更された版ではありません。TinyPNGはこのテストに含まれていません。",
     pictureAppsTimed:
       "InvokeAIとComfyUIの速度のグレードは、同じMacで同じモデルを使い、この2つのアプリだけを比べたものです。それでも、どちらのアプリでも1枚につき少なくとも1分かかりました。計測したのは、開発元が公開している2026年12月16日時点のコードのComfyUIで、当サイトの「入手」ボタンでインストールされる変更版ではありません。Midjourneyはこのテストに含まれていません。",
     separateTests:

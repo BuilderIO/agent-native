@@ -113,8 +113,8 @@
       "t": "在 Audacity 的频谱图中，您可以像在 Audition 中一样，把一声哔音从人声中单独选出来。**Audacity 4 支持同时选中多个片段，并一起移动、剪辑或拉伸**，编排整档节目时会更方便。"
     },
     "alt:audition:app:audacity.bad": {
-      "h": "9de3abb367e4",
-      "t": "**Audacity 改版后有些工具不见了。** Audacity 4 缺少批量宏、混音器面板和 MIDI 音轨，升级前请先检查每周处理整个文件夹的工作流程。Agent-Native 版本也不支持外部插件。"
+      "h": "a900b35bf5fd",
+      "t": "**Audacity 改版后落下了一些工具。** Audacity 4 缺少批处理宏、混音器面板和 MIDI 轨道，Agent-Native 版本还省略了外部插件。"
     },
     "alt:audition:app:audacity.slides[0].alt": {
       "h": "8b090cb3aba5",
@@ -157,8 +157,8 @@
       "t": "**多通道麦克风可能会遇到限制。**一位使用 8 通道麦克风的用户在 4 版中只能选择一个或两个通道。"
     },
     "alt:audition:app:audacity.rev.bad[2]": {
-      "h": "2a976081f07d",
-      "t": "**稳定性问题经常被提到。**用户反映应用会崩溃、工作成果会丢失，因此处理长录音时请保存备份。"
+      "h": "ba11c0bbe5ad",
+      "t": "**稳定性问题反复出现。** 用户报告崩溃和工作丢失，Audacity 4 尚无自动崩溃恢复功能。"
     },
     "alt:audition:app:audacity.rev.q[0].text": {
       "h": "fabc83c8c527",
@@ -245,8 +245,8 @@
       "t": "放大显示一段完整的、虚构的 6 秒录音，这段录音是在 SoundCraft 中制作的。"
     },
     "alt:audition:app:soundcraft.rev.intro": {
-      "h": "a9694af72133",
-      "t": "**SoundCraft 是一款免费的多轨混音器**，适合录音已经干净的节目和歌曲。请在其他地方录音和清理，并保留原始文件，因为开发者仍将其称为 alpha 前期版本。"
+      "h": "c686b025292e",
+      "t": "**SoundCraft 是免费的多轨道混音器**，适合录音已经干净的演出和歌曲。开发方仍称其为 pre-alpha 版本，录音或降噪清理需要使用其他应用完成。"
     },
     "alt:audition:app:soundcraft.rev.good[0]": {
       "h": "e55d4b4678cf",
@@ -265,8 +265,8 @@
       "t": "**先用其他软件录音。** 通过 Get 安装的版本无法使用麦克风。SoundCraft 官网提供的桌面版可以使用麦克风。"
     },
     "alt:audition:app:soundcraft.rev.bad[1]": {
-      "h": "90826c92524f",
-      "t": "**长录音的结尾可能会悄无声息地丢失。**当录音和会话的采样率不同时，我们遇到了这个问题。请确保两者采样率一致，并在导入后检查时长。"
+      "h": "976179bd919e",
+      "t": "**长录音可能悄无声息地丢失结尾。** 当录音和会话采样率不同时，我们的录音丢失了最后 22 分钟；将会话设为与录音相同的采样率后，完整文件得以保留。"
     },
     "alt:audition:app:soundcraft.rev.bad[2]": {
       "h": "d80f69f8d7b2",
@@ -337,8 +337,8 @@
       "t": "从 Audition 导出"
     },
     "alt:audition:compat.table.takeaway": {
-      "h": "2d3ca1c11cec",
-      "t": "每条音轨分别导出为 WAV，**并对照参考混音检查时间是否对齐**。"
+      "h": "f63455b79f36",
+      "t": "**多轨道会话无法直接迁移。** 请从同一起点为每条轨道导出一份 WAV；我们尚未尝试将 Audition 会话导入任何一款应用。"
     },
     "alt:audition:compat.table.caption": {
       "h": "64be95f2af6b",
@@ -377,8 +377,8 @@
       "t": "未测试"
     },
     "alt:audition:compat.table.row[1].c[2]": {
-      "h": "1b1d61505c2f",
-      "t": "短小的单声道 WAV 编辑能完整传回，不过 SoundCraft 会把16位文件保存为24位，因此副本更占空间。请核对长录音的长度：当采样率不一致时，我们的那份**在导入时丢失了最后22分钟**。"
+      "h": "a67a58621dab",
+      "t": "短小的单声道 WAV 编辑能完整返回，不过 SoundCraft 会把 16 位文件存为 24 位，因此副本更大。当采样率不一致时，我们近两小时的录音**在导入时丢失了最后 22 分钟**，且没有任何警告。"
     },
     "alt:audition:cred[0].text": {
       "h": "ccb21f20e016",
@@ -413,8 +413,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "c162f16bf8b6",
-      "t": "**长录音准备好导出时，Audition 和 Audacity 让你等的时间更少。** 限幅并保存半小时录音，在这两款中都只需几秒，而 SoundCraft 接近一分钟，每次重新导出你都会感到这段停顿。\n\n打开长录音和混十几条短音轨，在三款里都足够快，不会决定优劣。其他编辑任务和效果未计时。"
+      "h": "cdf73527ec31",
+      "t": "**长录音待导出时，Audition 和 Audacity 的等待时间更短。** 对半小时录音做限幅并保存，在两款应用中都只需几秒，而 SoundCraft 接近一分钟，每次重新导出你都会感受到这段时间。\n\n打开长录音和混几条短轨道在三款应用中都足够快，不会成为决定因素。其他编辑工作和效果未计时。"
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -569,8 +569,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:audition:trial.summary": {
-      "h": "c162f16bf8b6",
-      "t": "**长录音准备好导出时，Audition 和 Audacity 让你等的时间更少。** 限幅并保存半小时录音，在这两款中都只需几秒，而 SoundCraft 接近一分钟，每次重新导出你都会感到这段停顿。\n\n打开长录音和混十几条短音轨，在三款里都足够快，不会决定优劣。其他编辑任务和效果未计时。"
+      "h": "cdf73527ec31",
+      "t": "**长录音待导出时，Audition 和 Audacity 的等待时间更短。** 对半小时录音做限幅并保存，在两款应用中都只需几秒，而 SoundCraft 接近一分钟，每次重新导出你都会感受到这段时间。\n\n打开长录音和混几条短轨道在三款应用中都足够快，不会成为决定因素。其他编辑工作和效果未计时。"
     },
     "cmp:audition:trial.method": {
       "h": "93a0c54b5a04",
@@ -635,14 +635,6 @@
     "cmp:audition:qa[4][2]": {
       "h": "6790adaa0263",
       "t": "从 Audacity 导出"
-    },
-    "gr:alternatives/audition:Adobe Audition:Development.s": {
-      "h": "34df1488d852",
-      "t": "我们无法打开 Adobe 的发行说明，也没有找到其他记录能列出 Adobe Audition 每次更新的日期。"
-    },
-    "gr:alternatives/audition:Adobe Audition:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
     },
     "cmp:audition:gridIntro": {
       "h": "e1ece926be71",

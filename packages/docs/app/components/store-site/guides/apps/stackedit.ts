@@ -24,7 +24,7 @@ export const stackedit: AppGuide = {
       "**Long files can lose their endings.** Documents are limited to 250,000 characters, so check the last paragraph before you replace the original, and a saved copy won’t bring the missing text back.",
       "**Diagrams, formulas and some links can come out wrong.** Compare each file with the original before you rely on the copy.",
       "**Don’t count on a quick fix.** StackEdit published no releases from December 2025 through November 2026, and users reported lost notes in 2025 and doubled letters with missing spaces in 2026.",
-      "**Check that your backup works.** People have reported Google blocking access to Drive. Try syncing a short note you can afford to lose and check that you can open the copy.",
+      "**Google has blocked some people’s Drive access.** Syncing your notes depends on that access staying open.",
     ],
   },
   edition: "Tested December 2026 on the web, signed out",
@@ -50,7 +50,7 @@ export const stackedit: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Try a copy of one page first, and keep your working copy outside the browser.",
+        "**Long files are cut at 250,000 characters, and pictures stored beside a file don’t come along.**",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -64,7 +64,7 @@ export const stackedit: AppGuide = {
           app: "Long Markdown file in",
           cells: [
             { status: "partial", text: "Cut at 250,000 characters" },
-            "Long files keep only the first 250,000 characters when signed out. **Check the end before replacing the original**.",
+            "Long files keep only the first 250,000 characters when signed out, so the end of a long file is simply not there.",
           ],
         },
         {
@@ -98,7 +98,7 @@ export const stackedit: AppGuide = {
   },
   method: [
     [
-      "A script put Markdown files through the version hosted at stackedit.io in December 2026, in an automated browser with no visible window, on a Mac. We don’t know which version number the site was running. Exports in a visible browser window matched the scripted copies. StackEdit’s grade covers 20 public files from open-source projects. This isn’t the same set we used for MarkText, Zettlr and Typora. Their counts come from 18 of these files, without the two we added later. The two replaced Chinese and Arabic translations of another file, an introduction to Vue, and were chosen without knowing any results. One of the 20 is only a short footnote sample. A file passed if StackEdit’s reading view showed it correctly, the saved copy had our edit and no other change to what the page says or shows, and that copy looked as good in Typora 1.14.18 as the original does there. In StackEdit, we counted visible faults such as missing or wrong text, tables, links and code, even when Typora shows the same ones. We didn’t count things like differences in fonts, colors or spacing, pictures that weren’t supplied with the file or couldn’t load online, picture settings such as {width=200px}, or website-specific marks such as ::: boxes, which GitHub also shows as plain text. Two different AI models judged pictures of every file. Where they disagreed, a third model or our written rules decided. For most files, the models also compared the saved text with the original. For two very long files, our records don’t include an AI reading of StackEdit’s own view or a full text check. For the saved copies in Typora, two models saw pictures of five places and no text files, and both failed because StackEdit cut them off after 250,000 characters. We handled the two added files differently. We changed one word in each, while the other 18 got extra words in a heading. For those two, we blocked the network once StackEdit had loaded, so pictures from the web couldn’t appear there. In Typora the network wasn’t blocked, so we opened viewing copies of both the original and saved file with picture addresses replaced the same way. For those two files, the two models that compared the saved copies with the originals in Typora came from the same company. They had all the pictures and the text of both versions. We settled some details of our grading rules after seeing early results. Problems Typora shares were missed on the first pass, so we checked the files again. For Typora’s count, we used only the 18 older files, with a heading change saved and reopened in Typora 1.14.18’s free trial.",
+      "A script put Markdown files through the version hosted at stackedit.io in December 2026, in an automated browser with no visible window, on a Mac. We don’t know which version number the site was running. Three exports repeated in a visible browser window matched the scripted copies byte for byte. StackEdit’s grade covers 20 public files from open-source projects. This isn’t the same set we used for MarkText, Zettlr and Typora. Their counts come from 18 of these files, without the two we added later. The two replaced Chinese and Arabic translations of another file, an introduction to Vue, and were chosen without knowing any results. One of the 20 is only a short footnote sample. A file passed if StackEdit’s reading view showed it correctly, the saved copy had our edit and no other change to what the page says or shows, and that copy looked as good in Typora 1.14.18 as the original does there. In StackEdit, we counted visible faults such as missing or wrong text, tables, links and code, even when Typora shows the same ones. We didn’t count things like differences in fonts, colors or spacing, pictures that weren’t supplied with the file or couldn’t load online, picture settings such as {width=200px}, or website-specific marks such as ::: boxes, which GitHub also shows as plain text. Two different AI models judged pictures of every file. Where they disagreed, a third model or our written rules decided. For most files, the models also compared the saved text with the original. For two very long files, our records don’t include an AI reading of StackEdit’s own view or a full text check. For the saved copies in Typora, two models saw pictures of five places and no text files, and both failed because StackEdit cut them off after 250,000 characters. We handled the two added files differently. We changed one word in each, while the other 18 got extra words in a heading. For those two, we blocked the network once StackEdit had loaded, so pictures from the web couldn’t appear there. In Typora the network wasn’t blocked, so we opened viewing copies of both the original and saved file with picture addresses replaced the same way. For those two files, the two models that compared the saved copies with the originals in Typora came from the same company. They had all the pictures and the text of both versions. We settled some details of our grading rules after seeing early results. Problems Typora shares were missed on the first pass, so we checked the files again. For Typora’s count, we used only the 18 older files, with a heading change saved and reopened in Typora 1.14.18’s free trial.",
     ],
     [
       "On December 23 we checked two of the 18 older files again in StackEdit’s reading view in a Chrome window on a Mac, signed out. For the feature table we used StackEdit’s public code, website and issue tracker. We didn’t verify whether the site runs that exact code.",
@@ -168,7 +168,7 @@ export const stackedit: AppGuide = {
         },
         {
           text: [
-            "Mermaid diagrams can show up as code, as all four did in one of our files. Check the reading view before you share a page, and if you keep pictures next to your writing, Typora suits you better.",
+            "Mermaid diagrams can show up as code, as all four did in one of our files. If pictures next to your writing matter, Typora suits you better.",
           ],
         },
       ],
@@ -219,23 +219,12 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**StackEdit lists both, but check the first copy before relying on sync.** Open Synchronize to see which accounts you can add. We didn’t connect an account or test a transfer.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "StackEdit",
-              src: "/store-preview/guides/stackedit/sync-stackedit.webp",
-              alt: "StackEdit's Synchronize panel beside our fictional rooftop garden notes, offering to add Dropbox, GitHub, GitLab or Google Drive accounts, with no account added",
-              width: 2560,
-              height: 1600,
-            },
+            "**StackEdit lists Google Drive and Dropbox sync, but we didn’t connect an account or test a transfer.**",
           ],
         },
         {
           text: [
-            "The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported that Google blocked Drive access, so open a short note from the destination before moving more work.",
+            "The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported Google blocking their Drive access.",
           ],
         },
       ],

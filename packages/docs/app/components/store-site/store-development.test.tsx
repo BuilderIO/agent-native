@@ -71,14 +71,11 @@ it("shows the verified minimum when missing months could change the letter", () 
   expect(required("Manus").score).toBeCloseTo(91.67, 2);
   // oracle-change: Graphviz Online shipped share and presentation changes in December and March.
   expect(required("Graphviz Online").score).toBeCloseTo((100 * 2) / 12, 2);
-  // oracle-change: These deployment records establish minimums, but the missing months could change the letter.
+  expect(required("Gemini").score).toBe(100);
+  // oracle-change: These records establish minimums, but the missing months could change the letter.
   for (const [name, active, missing] of [
     ["openDAW", 9, 3],
     ["Mermaid Live Editor", 7, 3],
-    ["tldraw", 8, 4],
-    ["Sibelius", 8, 4],
-    ["Adobe After Effects", 5, 7],
-    ["Premiere Pro", 5, 7],
   ] as const) {
     const item = required(name);
     expect(item.score).toBeNull();
@@ -86,6 +83,76 @@ it("shows the verified minimum when missing months could change the letter", () 
       `At least ${active} of the last 12 months had a dated release. We couldn’t find release dates for ${active + missing === 12 ? "the other " : ""}${missing} months.`,
     );
   }
+});
+
+it("uses a dated update for supported commercial products without changing the month counts", () => {
+  for (const name of [
+    "Google Photos",
+    "Lucidchart",
+    "Granola",
+    "Wispr Flow",
+    "Pixelmator Pro",
+    "TinyPNG",
+    "Apple Notes",
+    "Finder",
+    "tldraw",
+    "Midjourney",
+    "AutoCAD",
+    "Skydive",
+    "Ableton Live",
+    "Final Cut Pro",
+    "Notion",
+    "Pitch",
+    "Typora",
+    "dbdiagram.io",
+    "OmniGraffle",
+    "Loom",
+    "SOLIDWORKS",
+    "Sibelius",
+    "Google Docs",
+    "Google Sheets",
+    "Gmail",
+    "Google Slides",
+    "Google Calendar",
+    "Adobe After Effects",
+    "Adobe Audition",
+    "Premiere Pro",
+    "Adobe Illustrator",
+    "Adobe InDesign",
+    "Adobe Lightroom",
+    "Substance 3D Designer",
+  ]) {
+    const item = required(name);
+    expect(item.score).toBe(100);
+    expect(item.status).toBeUndefined();
+    expect(item.releases?.source).toMatch(/^https:/);
+    expect(releaseSummary(item)).toContain(
+      name === "Skydive"
+        ? "a mode of ChatGPT for Mac"
+        : "Established commercial product, still updated regularly.",
+    );
+  }
+  expect(required("Sibelius").releases).toMatchObject({
+    released: 8,
+    unknown: 4,
+  });
+  const record = {
+    counted: 12,
+    released: 4,
+    source: "https://example.org",
+    commercialRelease: "2026-09-27",
+  };
+  expect(releaseScore(record)).toBe(100);
+  // oracle-change: An established product with continued support can have an annual release.
+  expect(releaseScore({ ...record, commercialRelease: "2026-03-25" })).toBe(
+    100,
+  );
+  expect(releaseSummary(required("AutoCAD"))).toContain("March 25, 2026");
+  expect(releaseSummary(required("TinyPNG"))).toContain("WordPress plugin");
+  expect(releaseSummary(required("Finder"))).toContain("part of macOS");
+  expect(required("Midjourney").releases?.unknown).toBe(9);
+  expect(releaseScore({ ...record, discontinued: true })).toBeCloseTo(33.33, 2);
+  expect(releaseScore({ ...record, source: "" })).toBeCloseTo(33.33, 2);
 });
 
 it("grades originals and alternatives by the same rule, under either name", () => {
@@ -102,8 +169,8 @@ it("grades originals and alternatives by the same rule, under either name", () =
     "Microsoft Outlook",
   ])
     expect(required(name).score).toBe(100);
-  expect(required("Adobe InDesign").score).toBeCloseTo(83.3, 1);
-  expect(required("Adobe Illustrator").score).toBe(75);
+  expect(required("Adobe InDesign").releases?.released).toBe(10);
+  expect(required("Adobe Illustrator").releases?.released).toBe(9);
   // oracle-change: Only dated app releases count, and one rule applies to every maker.
   expect(required("SVG-Edit").score).toBe(0);
   // oracle-change: Eleven public deployments and November’s 1.9.0 release cover the whole year.
@@ -112,9 +179,10 @@ it("grades originals and alternatives by the same rule, under either name", () =
   expect(required("Helio").score).toBeCloseTo(16.7, 1);
   // oracle-change: Dated stable versions cover CapCut in all twelve months.
   expect(required("CapCut").score).toBe(100);
-  // oracle-change: Sibelius has dates for eight months, and four unknown months rule out a grade.
-  expect(required("Sibelius").status).toBe("No public record");
-  expect(required("Arc").status).toBe("No longer available");
+  // oracle-change: Sibelius has a verified commercial update in November.
+  expect(required("Sibelius").releases?.commercialRelease).toBe("2026-11-19");
+  // oracle-change: Arc shipped in all twelve months before it shut down.
+  expect(required("Arc").score).toBe(100);
   // oracle-change: Cursor also has dated stable versions in all twelve months.
   expect(required("Cursor").score).toBe(100);
   // oracle-change: Successful production deployments show changes to the editor in all twelve months.
@@ -140,9 +208,8 @@ it("grades originals and alternatives by the same rule, under either name", () =
   expect(releaseSummary(required("Photoshop"))).toBe(
     "public releases in 11 of the last 12 months. Adobe calls 27.11 its September release, but it came out on October 5.",
   );
-  expect(releaseSummary(required("Notion"))).toBe(
-    "public releases in 10 of the last 12 months",
-  );
+  // oracle-change: Notion’s December update qualifies without changing the historical count.
+  expect(required("Notion").releases?.released).toBe(10);
 });
 
 it("says when an app with a short record came out", () => {
@@ -281,10 +348,10 @@ it("shows the evidence straight away when there is nothing to chart", () => {
 });
 
 it("gives the reason for a missing grade in place of the status, on the page and in Markdown", () => {
-  // oracle-change: Lucidchart still has only suite-wide notes.
-  const name = "Lucidchart";
+  // oracle-change: MaterialCraft has no full month of releases yet.
+  const name = "MaterialCraft";
   const reason =
-    "The notes cover several apps, so we couldn’t date Lucidchart updates.";
+    "MaterialCraft first came out in November 2026, so it has no full month of releases to check yet.";
   const reasons = new Map([[name, reason]]);
   expect(development(name)?.score).toBeNull();
   const view = render(<Development names={[name]} reasons={reasons} />);

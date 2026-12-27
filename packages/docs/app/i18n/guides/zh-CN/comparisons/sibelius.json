@@ -245,16 +245,16 @@
       "t": "别的 app 能打开我的 Sibelius 谱子吗？"
     },
     "alt:sibelius:compat.body": {
-      "h": "4e7789f23d45",
-      "t": "**请将每份分谱与原始打印件逐一对照。**导入的分页可能会因字体和间距变化而移动，原本落在休止处的翻页位置可能会跑到乐句中间。\n\n检查每份分谱中被标出的过短休止。"
+      "h": "227bf194d573",
+      "t": "**导入的翻页位置可能会在乐句中间移位。** 字体和间距不同会让分页离开休止符，MuseScore Studio 的 Check page turns 模块会标记出留下的短休止符。"
     },
     "alt:sibelius:compat.evidence": {
       "h": "d0656f67dd64",
       "t": "MuseScore Studio 的 MusicXML 指南"
     },
     "alt:sibelius:compat.table.takeaway": {
-      "h": "92ee93fa58a1",
-      "t": "付费版 Sibelius 到期前，请**导出 MusicXML 和 PDF 参考文件**，并先用一份真实乐谱进行测试。"
+      "h": "ed1c7c194da8",
+      "t": "**两款免费应用都打不开 .sib 文件。** 趁你还有付费 Sibelius 版本时导出 MusicXML，因为 Sibelius First 无法导出它。"
     },
     "alt:sibelius:compat.table.col[0]": {
       "h": "304cf500a52e",
@@ -289,8 +289,8 @@
       "t": "标签页里关联的分谱"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "549deef1a834",
-      "t": "大多数导入的 Sibelius 乐谱保留了声部、音符和歌词，不过有些丢了词，或者**需要忽略乐谱警告**，音符时值因此改变。请对照打印稿核对音符、词和翻页。"
+      "h": "344fb19c87c8",
+      "t": "导入的 12 份 Sibelius 乐谱中，8 份保留了声部、音符和歌词；一份丢失了两句歌词，**三份只有在忽略警告时才能打开**，并改变了某些音符的长度。"
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "1c0def104f41",
@@ -353,8 +353,8 @@
       "t": "打印分谱前需要检查什么？"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.body": {
-      "h": "0dc4330a06d8",
-      "t": "**放大检查歌词和力度记号。**MusicXML 导入 MuseScore Studio 后，连线和力度记号都保留了，但“sempre”与“pp”重叠了。这份乐谱来自较早版本的 MuseScore。我们还没有测试过 Sibelius 导出的乐谱。"
+      "h": "b0ccd1ed4bf3",
+      "t": "**导入的文字和力度标记可能会重叠。** 在这个把 MusicXML 导入 MuseScore Studio 的例子中，连音线和力度标记都保留了下来，但“sempre”压在了“pp”上面（文件来自较早的 MuseScore 版本；我们在这里还没有试过 Sibelius 导出）。"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -397,8 +397,8 @@
       "t": "三款都能加反复小节、第一和第二结束段、排练标记。"
     },
     "cmp:sibelius:row:pdf-parts.note": {
-      "h": "8e0ef630b503",
-      "t": "MuseScore Studio 一次能把每份分谱导出成独立文件。Sibelius 免费版不能导出 PDF。Avid 自己页面对 Sibelius Artist 能不能导出说法不一致，所以买之前先确认。LilyPond 文件可以把总谱和每份分谱放在不同的 books 里，每个 book 印成自己的 PDF。"
+      "h": "9710a581137d",
+      "t": "MuseScore Studio 可以一次导出每个声部为单独文件。Sibelius First 无法导出 PDF，Avid 自己的页面对 Artist 是否能导出说法不一。LilyPond 在每个声部都单独设置为一本书时，会打印出单独的 PDF。"
     },
     "cmp:sibelius:row:transpose.note": {
       "h": "4979d51b8052",
@@ -413,8 +413,8 @@
       "t": "在 Sibelius 里这需要付费版本。在谱子里包含 MIDI 输出后，LilyPond 能生成 MIDI 文件。"
     },
     "cmp:sibelius:row:musicxml.note": {
-      "h": "ba548d41d556",
-      "t": "导入后请检查音符、间距和翻页位置。在 Sibelius 中，您需要付费版才能导出 MusicXML，免费版只能打开它。我们导入 LilyPond 的大多数乐谱都需要修复，而且 Frescobaldi 的 MusicXML 导出仍属实验性功能。"
+      "h": "2afd8a084a33",
+      "t": "只有付费 Sibelius 版本能导出 MusicXML；Sibelius First 只能打开它。导入的音符、间距和翻页位置可能会移位，大多数移入 LilyPond 的乐谱需要修复，Frescobaldi 的 MusicXML 导出是实验性的。"
     },
     "cmp:sibelius:row:page-turns.note": {
       "h": "86e28937413e",
@@ -517,8 +517,8 @@
       "t": "为什么我的分谱搬完多了一页？"
     },
     "cmp:sibelius:qa[3][1]": {
-      "h": "35c897d0d9f8",
-      "t": "**先检查间距。** 即使把 MusicXML 里的分页带进来，不同字体和间距也能把一行推到新页面。先和旧打印件对比，再调整谱表间距或加你自己的分页。"
+      "h": "ef63cb0891ed",
+      "t": "**不同的字体和间距会把乐谱推到额外的页面上**，即使 MusicXML 保留了你的分页。调整五线谱间距或手动放置分页符可以把版式拉回来。"
     },
     "cmp:sibelius:qa[3][2]": {
       "h": "55da71e0a8a4",
@@ -565,8 +565,8 @@
       "t": "搬家后我的 Sibelius 谱子还能用吗？"
     },
     "cmp:sibelius:qa[7][1]": {
-      "h": "caa533d1e479",
-      "t": "**排练前请检查分谱。**从 Sibelius 付费版导出 MusicXML，再用 MuseScore Studio 打开。请将音符和间距与原稿对照，因为原本落在休止处的翻页位置可能会跑到乐句中间。\n\n不要在演出前一周转换软件。已经进入排练的作品，请继续使用 Sibelius 打印的分谱。\n\n一位尝试过双向转换的用户表示效果不理想，因此请先用一份实际乐谱进行测试，再决定是否转换。"
+      "h": "a4f9d1917434",
+      "t": "**大多数音符都能保留下来，但间距和某些歌词或节奏可能会移位。** 在我们 12 份 Sibelius MusicXML 乐谱中，8 份在 MuseScore Studio 中匹配，一份丢失了两句歌词，三份在忽略警告后改变了音符长度。\n\n不同的字体还可能把翻页移离休止符，一位在 Sibelius 和 MuseScore 之间往返转换的音乐家几乎没有成功。"
     },
     "cmp:sibelius:qa[7][2]": {
       "h": "80cb2865f5d8",
@@ -587,14 +587,6 @@
     "cmp:sibelius:link[3]": {
       "h": "1a721b262acd",
       "t": "Sibelius：连音线指南"
-    },
-    "gr:alternatives/sibelius:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "Scoring Notes 记录了我们所查 12 个月中有 8 个月发布了 Sibelius 更新，但无法排除其余四个月发布过小型补丁的可能，因此不给评分。"
-    },
-    "gr:alternatives/sibelius:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "无公开记录"
     },
     "gr:alternatives/sibelius:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",

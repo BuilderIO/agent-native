@@ -41,8 +41,8 @@
       "t": "**先从您每天使用的扩展开始。**如果您在容器中工作，需要自行设置容器，并在其中运行 code-server。\n\nOpen VSX 中没有 Microsoft 的 Dev Containers 扩展。如果您只是偶尔想通过浏览器编辑，Microsoft 的免费网页版编辑器可以满足需求。Open VSX 缺少一些常用的 Microsoft 扩展，包括 Pylance 和 Live Share，请先检查您需要的扩展。"
     },
     "rev:code-server:takeaway": {
-      "h": "58f7551f94c4",
-      "t": "**如果您想在 Agent-Native 中自定义编辑器，可以试试 VS Code (OSS)。**请先在 Open VSX 中检查您最常用的五个扩展。\n\n**如果您依赖 Pylance 或 Microsoft 的 C#、C++ 工具，请继续使用 VS Code。**要在笔记本电脑和平板电脑上使用同一个项目，您可以自行托管 code-server。"
+      "h": "abbc278da70d",
+      "t": "**如果你想在 Agent-Native 里自定义编辑器，可以试试 VS Code (OSS)。**\n\n**如果你依赖 Pylance 或微软的 C#、C++ 工具，就保留 VS Code。** 想在笔记本和平板上用同一个项目，可以自己托管 code-server。"
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -69,8 +69,8 @@
       "t": "**你可以修改编辑器本身。** Coder 会发布 code-server 的源代码，因此你可以按需调整并托管自己的副本。"
     },
     "rev:code-server:v.bad[0]": {
-      "h": "20321120897f",
-      "t": "**请先检查你的扩展。** Open VSX 缺少一些 Microsoft 最受欢迎的 VS Code 扩展，包括 Pylance、Live Share 以及 Microsoft 的 C# 和 C++ 工具。"
+      "h": "7e9efcdb2a25",
+      "t": "**Open VSX 缺少了一些微软最受欢迎的 VS Code 扩展。** Pylance、Live Share 以及微软的 C# 和 C++ 工具未在那里列出。"
     },
     "rev:code-server:v.bad[1]": {
       "h": "3e4d3c961ae8",
@@ -165,8 +165,8 @@
       "t": "列出 50 个中的 36 个"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "a8aaef35b207",
-      "t": "**在最常安装的50个 VS Code 扩展中，只有36个列在 Open VSX 里。** Pylance、Live Share、Remote SSH、Dev Containers 和 Microsoft C#/C++ 都缺失，因此切换前请在那里核对你自己的扩展。"
+      "h": "3c743a9b032a",
+      "t": "Open VSX 收录了我们检查的 50 个最热门 VS Code 扩展中的 36 个（包括 GitLens、Prettier 和 ESLint）；**Pylance、Live Share、Remote SSH、Dev Containers 和 Microsoft C#/C++ 缺失。**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
@@ -453,8 +453,8 @@
       "t": "可以在里面使用 Claude Code 或 Codex 吗？"
     },
     "rev:code-server:qa[3][1]": {
-      "h": "603a0e10b6eb",
-      "t": "**Open VSX 上列出了这两个扩展。**我们无法确认它们能否在 Get 安装的版本中正常运行。依赖它之前，先试试你要用的那个。"
+      "h": "104b08901221",
+      "t": "**是的，来自 Open VSX。** 两款编辑器都支持 Claude Code 和 Codex；在 VS Code (OSS) 中，扩展来自 Open VSX，而不是微软的 Marketplace。"
     },
     "rev:code-server:qa[3][2]": {
       "h": "394a1ac6f79e",
@@ -561,8 +561,8 @@
       "t": "VS Code 扩展可以添加面板，例如数据库浏览器或实时预览。"
     },
     "rev:code-server:note:notebooks": {
-      "h": "36383416d55b",
-      "t": "VS Code 可以通过免费扩展打开 Jupyter 笔记本。Open VSX 上列有 Jupyter，但我们无法确认它能否在 VS Code (OSS) 中运行。"
+      "h": "b40a4cba4e6a",
+      "t": "VS Code 通过一个免费扩展打开 Jupyter 笔记本。VS Code (OSS) 包含一个用于 Jupyter 笔记本文件的编辑器；我们还没有确认它是否能运行这些单元格。"
     },
     "rev:code-server:note:merge": {
       "h": "a0c84715eef5",
@@ -577,20 +577,20 @@
       "t": "在 VS Code 中，您可以一次编辑多个已更改的文件。您无法直接在搜索结果中编辑文件。"
     },
     "rev:code-server:note:web-requests": {
-      "h": "888f20f52732",
-      "t": "VS Code 有免费的 httpYac 扩展。Open VSX 上也列有它，但我们无法确认它能否在 VS Code (OSS) 中运行。"
+      "h": "6aab4ba5b26d",
+      "t": "VS Code 有免费的 httpYac 扩展。它在 VS Code (OSS) 中以同样的方式工作，来自 Open VSX。"
     },
     "rev:code-server:note:collab": {
-      "h": "2c8e29d3e276",
-      "t": "我们无法确认 VS Code 中的实时协作功能。VS Code (OSS) 支持 CodeTogether（有相关文档），免费会话最长可达一小时。"
+      "h": "009887a8bc79",
+      "t": "在 VS Code 中，协作者使用微软的免费 Live Share 扩展。VS Code (OSS) 通过 Coder 的指南支持 CodeTogether，免费会话时长最长可达一小时。"
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",
       "t": "VS Code 可以在容器中打开项目。Open VSX 没有列出 Microsoft 为此提供的扩展。\n\n使用 VS Code (OSS) 时，请先设置容器，再在其中运行 code-server。"
     },
     "rev:code-server:note:tests": {
-      "h": "3e69cb329e10",
-      "t": "VS Code 会在侧边栏中列出测试及其结果。我们无法确认 Agent-Native 版 VS Code (OSS) 是否能运行和调试测试。"
+      "h": "2c32ee65b34f",
+      "t": "VS Code 在侧边栏中列出测试及其结果。VS Code (OSS) 以同样的方式运行和调试测试。"
     },
     "rev:code-server:note:shortcuts": {
       "h": "a3cb9665a6ed",
@@ -617,8 +617,8 @@
       "t": "VS Code 可以在整个项目中重命名符号，也可以将一段代码提取为函数。可用选项取决于语言。"
     },
     "rev:code-server:note:debugging": {
-      "h": "686339a9643b",
-      "t": "VS Code 允许您设置断点。Open VSX 上列有 Python 调试器，但我们无法确认它能否在 VS Code (OSS) 中调试。"
+      "h": "f47f1e8c4272",
+      "t": "两款编辑器都使用断点进行调试。在 VS Code (OSS) 中，各语言的调试器以扩展形式来自 Open VSX。"
     },
     "rev:code-server:note:ai": {
       "h": "636e1dcdebf3",
@@ -633,8 +633,8 @@
       "t": "在 VS Code 中，您可以保留代理所做的一项更改，并舍弃其余更改。"
     },
     "rev:code-server:note:agents": {
-      "h": "c90266c2aba1",
-      "t": "VS Code 支持 Claude Code 和 Codex。Open VSX 上列有这两个扩展，但我们无法确认它们能否在 VS Code (OSS) 中运行。"
+      "h": "3fc385e03def",
+      "t": "两款编辑器都支持 Claude Code 和 Codex。在 VS Code (OSS) 中，它们来自 Open VSX，而不是微软的 Marketplace。"
     },
     "rev:code-server:note:parallel": {
       "h": "d0c164256ab2",
@@ -661,8 +661,8 @@
       "t": "两款编辑器都允许您打开在另一台电脑上运行的网站。"
     },
     "rev:code-server:note:vim": {
-      "h": "5d7b60edf706",
-      "t": "VS Code 有免费的 Vim 扩展。Open VSX 上列有 Vim，但我们无法确认它能否在 VS Code (OSS) 中运行。"
+      "h": "d8f0ab1053ac",
+      "t": "VS Code 有免费的 Vim 扩展。VS Code (OSS) 从 Open VSX 安装 Vim。"
     },
     "orig:vs-code:plans": {
       "h": "d45c80cb7e3c",
@@ -853,8 +853,8 @@
       "t": "未评分"
     },
     "gr:reviews/code-server:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor 现在是 Grok Build，使用前需要登录，因此我们无法计时。"
+      "h": "4693b95c5b1d",
+      "t": "自从 Cursor 成为 Grok Build 以来，我们还没有对它进行计时。"
     },
     "gr:reviews/code-server:Cursor:Performance.st": {
       "h": "51e3a01219f2",

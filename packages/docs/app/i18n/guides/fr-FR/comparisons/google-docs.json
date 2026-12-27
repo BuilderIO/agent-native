@@ -57,8 +57,8 @@
       "t": "**Des mises en page strictes peuvent vous pousser dehors.** Une personne a rédigé l’essentiel d’une thèse dans Docs, puis est passée à Word pour les règles de mise en forme du département. C’était en 2015. En 2020, une autre a dit exporter régulièrement vers une suite de bureau pour mettre les documents en forme."
     },
     "alt:google-docs:orig.rev.bad[1]": {
-      "h": "b3ebee93863f",
-      "t": "**Vos brouillons vivent dans Google Drive.** Vous avez besoin d’un compte Google pour créer un document. Téléchargez une copie avant de passer à un autre éditeur."
+      "h": "0380060db8b1",
+      "t": "**Vos brouillons vivent dans Google Drive.** Vous avez besoin d'un compte Google pour créer un document."
     },
     "alt:google-docs:orig.rev.bad[2]": {
       "h": "ca27f5f20712",
@@ -117,8 +117,8 @@
       "t": "Si je télécharge mes documents, disparaissent-ils de Google ?"
     },
     "alt:google-docs:orig.rev.qa[2].a": {
-      "h": "c0e4443eff65",
-      "t": "Non. Le téléchargement crée des copies et laisse les originaux où ils sont. Vérifiez que les copies s’ouvrent dans votre nouvelle application avant de supprimer quoi que ce soit."
+      "h": "3a161cd82c70",
+      "t": "Non. Le téléchargement crée des copies et laisse les originaux où ils sont."
     },
     "alt:google-docs:orig.rev.qa[2].sources[0]": {
       "h": "8eef8af50958",
@@ -189,16 +189,16 @@
       "t": "**Vous pouvez créer une bibliographie à partir d’une bibliothèque Zotero.** WordCraft propose des styles de citation comme APA et MLA."
     },
     "alt:google-docs:app:wordcraft.rev.bad[0]": {
-      "h": "ea06453819b3",
-      "t": "**C’est une version précoce.** Les créateurs de WordCraft l’appellent alpha. Enregistrez une copie avant une grosse modification, surtout si vous travaillez dans un délai."
+      "h": "5e4b581c8777",
+      "t": "**WordCraft est encore en alpha**, selon ses créateurs."
     },
     "alt:google-docs:app:wordcraft.rev.bad[1]": {
-      "h": "ebd7bed4b066",
-      "t": "**Vérifiez les sauts de page avant d’imprimer.** De longs tableaux ont ajouté neuf pages à un budget des Nations Unies dans le PDF de WordCraft."
+      "h": "56b51786fda9",
+      "t": "**Les longs tableaux peuvent modifier les coupures de page.** Ils ont ajouté neuf pages à un budget des Nations Unies dans le PDF de WordCraft."
     },
     "alt:google-docs:app:wordcraft.rev.bad[2]": {
-      "h": "c92c4202afb8",
-      "t": "**Vous perdez les deux filets de sécurité de Docs.** Deux personnes ne peuvent pas taper dans un même document, et il n’y a aucun historique de versions pour revenir en arrière. Enregistrez des copies datées."
+      "h": "3274c107b3a7",
+      "t": "**Vous perdez les deux filets de sécurité de Docs.** Deux personnes ne peuvent pas taper dans un même document, et il n'y a pas d'historique de versions pour revenir en arrière."
     },
     "alt:google-docs:app:wordcraft.rev.q[0].text": {
       "h": "3c068a6a74db",
@@ -229,8 +229,8 @@
       "t": "Que se passe-t-il si WordCraft plante pendant que j’écris ?"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "2138a13b8a34",
-      "t": "**Conservez une sauvegarde distincte de vos brouillons importants.** L’application de bureau WordCraft enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe. Nous n’avons pas vérifié la récupération dans la version Web."
+      "h": "866d0f38671b",
+      "t": "WordCraft indique que son application de bureau **enregistre des copies de récupération sauf pour les fichiers protégés par mot de passe**. Nous n'avons pas vérifié la récupération dans l'édition web."
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -281,8 +281,8 @@
       "t": "**Il tient sur des centaines de pages.** Une personne y a écrit toute une thèse, et une autre dit qu’écrire un roman là est un plaisir. Changez un style de titre et chaque chapitre suit."
     },
     "alt:google-docs:app:libreoffice-writer.rev.good[1]": {
-      "h": "e30d35d202a4",
-      "t": "**Writer peut personnaliser une série de lettres.** Il a renseigné les noms et adresses à partir de notre liste, mais vérifiez l’ordre des adresses avant d’imprimer."
+      "h": "7290f55ea3d3",
+      "t": "**Writer peut personnaliser un lot de lettres.** Il a rempli des noms et adresses depuis notre liste."
     },
     "alt:google-docs:app:libreoffice-writer.rev.good[2]": {
       "h": "03db54a40c49",
@@ -297,8 +297,8 @@
       "t": "**Il semble chargé après Docs.** Les boutons sont petits et nombreux. Attendez-vous à chercher au début."
     },
     "alt:google-docs:app:libreoffice-writer.rev.bad[2]": {
-      "h": "242ad22938c1",
-      "t": "**Vérifiez les paramètres de correction.** Writer a repéré les fautes d’orthographe, mais pas les erreurs de grammaire. Son aide explique comment activer LanguageTool pour vérifier la grammaire."
+      "h": "c3f01c4532b3",
+      "t": "Writer a détecté des fautes d'orthographe, mais **a manqué des erreurs de grammaire**. Son aide explique comment activer LanguageTool pour les vérifications grammaticales."
     },
     "alt:google-docs:app:libreoffice-writer.rev.q[0].text": {
       "h": "1a4af8dce540",
@@ -405,12 +405,12 @@
       "t": "**Le partage n’est plus en un clic.** Tout le monde a besoin d’accéder au même service cloud, ou quelqu’un doit s’occuper d’un serveur. Dans Docs, vous enverriez un lien."
     },
     "alt:google-docs:app:onlyoffice.rev.bad[1]": {
-      "h": "6ed51443b03d",
-      "t": "**Vérifiez les légendes et les commentaires après l’enregistrement.** Les mots peuvent se coller dans les légendes, et les commentaires cachés peuvent perdre leur lien avec le passage."
+      "h": "b03d6cf130e1",
+      "t": "**Les fichiers enregistrés peuvent perdre des espaces dans les légendes d'images.** Dans certains fichiers, les commentaires masqués ont aussi perdu leurs liens avec le texte."
     },
     "alt:google-docs:app:onlyoffice.rev.bad[2]": {
-      "h": "9d813d3c008a",
-      "t": "**Une équipe a perdu des jours de travail.** Elle l’a quitté après des bogues dans la façon dont il suivait les changements d’un fichier. Gardez une sauvegarde avant de combiner plusieurs brouillons."
+      "h": "6307b3710cc1",
+      "t": "**Une équipe a perdu des jours de travail.** Elle a changé d'éditeur après des problèmes avec le suivi des modifications et les versions de fichiers."
     },
     "alt:google-docs:app:onlyoffice.rev.q[0].text": {
       "h": "5951a45a634f",
@@ -505,8 +505,8 @@
       "t": "**Vous pouvez travailler hors ligne.** GenOffice dit que vous pouvez fermer l’assistant et modifier des fichiers sur votre ordinateur sans compte ; seul un assistant en ligne envoie du texte à l’extérieur."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
-      "h": "55803461004b",
-      "t": "**Vérifiez la première page avant d’envoyer un PDF.** Les exports automatisés peuvent perdre l’en-tête ou une première page personnalisée."
+      "h": "7648343f5203",
+      "t": "**Les exports PDF automatisés peuvent perdre la mise en page de première page.** Plusieurs documents des Nations Unies ont perdu leur en-tête ou leur première page personnalisée."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
       "h": "fa9d508984c6",
@@ -573,8 +573,8 @@
       "t": "Google et le téléchargement d’un document"
     },
     "alt:google-docs:compat.table.takeaway": {
-      "h": "c60e78dfe0e5",
-      "t": "**Téléchargez le document comme fichier Word** et vérifiez la copie avant de supprimer l’original Google."
+      "h": "e58ffccbb179",
+      "t": "**Un téléchargement Word laisse l'original dans Google Drive.**"
     },
     "alt:google-docs:compat.table.caption": {
       "h": "8d6a6970f6f2",
@@ -601,8 +601,8 @@
       "t": "Acceptez ou rejetez chacun"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "a376be2a8f25",
-      "t": "**Gardez une copie Word.** L’éditeur web a enregistré notre brouillon en .docx mais n’a produit aucun PDF."
+      "h": "0bf448d16e73",
+      "t": "**L'export PDF n'a produit aucun fichier** dans l'éditeur web. Le même brouillon a été enregistré en .docx."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -685,8 +685,8 @@
       "t": "WordCraft convient-il à une thèse ?"
     },
     "orig:google-docs:st:wordcraft-long-documents.body": {
-      "h": "1593308e674f",
-      "t": "**Vérifiez d’abord votre gestionnaire de références.** WordCraft indique prendre en charge Zotero, mais pas EndNote ni Mendeley.\n\nVous pouvez créer une table des matières à partir des titres et numéroter les notes de bas de page. Essayez avec un chapitre contenant déjà les images, car un lecteur a signalé qu’un livre avec trop d’illustrations ne s’ouvrait pas."
+      "h": "a5b2080018de",
+      "t": "WordCraft annonce **la prise en charge de Zotero** mais exclut EndNote et Mendeley.\n\nVous pouvez créer une table des matières à partir des titres et numéroter les notes de bas de page. Un lecteur n'a pas pu ouvrir un livre plein d'illustrations."
     },
     "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
       "h": "d981cd7d2dcb",
@@ -813,8 +813,8 @@
       "t": "Google Docs, WordCraft et LibreOffice Writer ont des outils de citation intégrés. ONLYOFFICE s’appuie sur des plugins pour Zotero ou Mendeley. GenOffice Docs fonctionne avec Zotero."
     },
     "cmp:google-docs:row:equations.note": {
-      "h": "5752555f00b2",
-      "t": "Les cinq ont un éditeur d’équations. GenOffice Docs ouvre les équations de Word, mais vérifiez les symboles. Dans notre article de recherche, la barre au-dessus d’un y était mal placée."
+      "h": "7ac54eeb0a5e",
+      "t": "Les cinq disposent d'un éditeur d'équations. GenOffice Docs ouvre les équations de Word.\n\nDans notre article de recherche, la barre au-dessus d'un y était déplacée."
     },
     "cmp:google-docs:row:ai-writing-help.note": {
       "h": "1d92e9c684fb",
@@ -1051,14 +1051,6 @@
     "gr:alternatives/google-docs:Google Docs:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Non noté"
-    },
-    "gr:alternatives/google-docs:Google Docs:Development.s": {
-      "h": "8cdf31fc3d95",
-      "t": "Nous n’avons pas pu vérifier chaque mois de mises à jour de Google Docs sur le web à partir des annonces de Google."
-    },
-    "gr:alternatives/google-docs:Google Docs:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucun historique public"
     },
     "gr:alternatives/google-docs:Google Docs:Performance.s": {
       "h": "36f321eeb748",

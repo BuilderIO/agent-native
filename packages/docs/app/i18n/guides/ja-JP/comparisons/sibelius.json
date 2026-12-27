@@ -245,16 +245,16 @@
       "t": "別のアプリでSibeliusの楽譜を開けますか？"
     },
     "alt:sibelius:compat.body": {
-      "h": "4e7789f23d45",
-      "t": "**印刷した元の楽譜とパートを一つずつ照らし合わせてください。**フォントや間隔が変わると、読み込んだ改ページ位置もずれることがあります。休符の後にあったページめくりが、フレーズの途中に来る場合もあります。\n\n各パートで、印が付いた短い休符を確認してください。"
+      "h": "227bf194d573",
+      "t": "**インポートしたページ送りがフレーズの途中でずれることがあります。** フォントや間隔が異なることで区切りが休符から離れ、残された短い休符をMuseScore StudioのCheck page turnsモッドが知らせます。"
     },
     "alt:sibelius:compat.evidence": {
       "h": "d0656f67dd64",
       "t": "MuseScore StudioのMusicXMLガイド"
     },
     "alt:sibelius:compat.table.takeaway": {
-      "h": "92ee93fa58a1",
-      "t": "有料の Sibelius エディションの期限が切れる前に、**MusicXML と参照用 PDF を書き出し**、まず実際のスコア1つで試してください。"
+      "h": "ed1c7c194da8",
+      "t": "**無料アプリのどちらも.sibファイルを開けません。** 有料のSibelius版があるうちにMusicXMLを書き出してください。Sibelius Firstでは書き出せません。"
     },
     "alt:sibelius:compat.table.col[0]": {
       "h": "304cf500a52e",
@@ -289,8 +289,8 @@
       "t": "タブでパートを切り替え"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "549deef1a834",
-      "t": "インポートしたSibelius楽譜のほとんどはパート、音符、歌詞を保持しましたが、一部は語が失われたり、**楽譜の警告を無視する必要があったりし**、音符の長さが変わりました。音符、言葉、ページめくりを印刷物と照合してください。"
+      "h": "344fb19c87c8",
+      "t": "インポートしたSibelius楽譜12件のうち8件はパート、音符、歌詞を保持しました。1件は歌詞を2つ失い、**3件は警告を無視したときだけ開き**、一部の音符の長さが変わりました。"
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "1c0def104f41",
@@ -353,8 +353,8 @@
       "t": "パート譜を印刷する前に何を確認すればよいですか？"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.body": {
-      "h": "0dc4330a06d8",
-      "t": "**歌詞と強弱記号を拡大して確認してください。** MuseScore StudioにMusicXMLを読み込んだ際、スラーと強弱記号は保たれましたが、「sempre」が「pp」に重なりました。この楽譜は以前のバージョンのMuseScoreで作られたものです。Sibeliusで作成した楽譜は試していません。"
+      "h": "b0ccd1ed4bf3",
+      "t": "**インポートした言葉やダイナミクスが重なることがあります。** MuseScore StudioへのこのMusicXMLインポートでは、スラーやダイナミクスは引き継がれましたが、「sempre」が「pp」の上に載りました（ファイルは旧バージョンのMuseScoreから来たもので、ここではSibeliusの書き出しは試していません）。"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -397,8 +397,8 @@
       "t": "3つとも反復小節線、1番括弧と2番括弧、リハーサルマークを追加できます。"
     },
     "cmp:sibelius:row:pdf-parts.note": {
-      "h": "8e0ef630b503",
-      "t": "MuseScore Studioでは、すべてのパートを一度の操作で個別のファイルに書き出せます。Sibeliusの無料版ではPDFを書き出せません。Sibelius Artistで書き出せるかどうかについては、Avidの公式ページの説明が一致していないため、購入前に確認してください。LilyPondでは1つのファイルに総譜と各パートを別々のブックとしてまとめられ、それぞれを個別のPDFとして印刷できます。"
+      "h": "9710a581137d",
+      "t": "MuseScore Studioはすべてのパートを1回の操作でそれぞれ独自のファイルとして書き出せます。Sibelius FirstはPDFを書き出せず、Artistで書き出せるかどうかについてはAvid自身のページ同士が食い違っています。LilyPondは各パートを独自のbookとして設定すると個別のPDFを印刷します。"
     },
     "cmp:sibelius:row:transpose.note": {
       "h": "4979d51b8052",
@@ -413,8 +413,8 @@
       "t": "Sibeliusでは有料版が必要です。LilyPondでは、楽譜にMIDI出力を含めるとMIDIファイルを作成できます。"
     },
     "cmp:sibelius:row:musicxml.note": {
-      "h": "ba548d41d556",
-      "t": "読み込んだ後に音符、間隔、ページめくりを確認してください。SibeliusでMusicXMLを書き出すには有料版が必要です。無料版では読み込みのみできます。LilyPondに移した楽譜の多くは修正が必要で、FrescobaldiのMusicXML書き出し機能は試験段階です。"
+      "h": "2afd8a084a33",
+      "t": "MusicXMLを書き出せるのは有料のSibelius版だけです。Sibelius Firstは開くことしかできません。インポートした音符、間隔、ページ送りはずれることがあり、LilyPondへ移動した楽譜のほとんどには手直しが必要で、FrescobaldiのMusicXML書き出しは実験的です。"
     },
     "cmp:sibelius:row:page-turns.note": {
       "h": "86e28937413e",
@@ -517,8 +517,8 @@
       "t": "移行した後、パートにページが1枚増えるのはなぜですか？"
     },
     "cmp:sibelius:qa[3][1]": {
-      "h": "35c897d0d9f8",
-      "t": "**まず間隔を確認してください。**MusicXMLから改ページを読み込んでも、フォントや間隔が違うと1行が次のページに移ることがあります。以前の印刷物と比べてから、段間を調整するか、改ページを追加してください。"
+      "h": "ef63cb0891ed",
+      "t": "**フォントや間隔が異なると行が余分なページに押し出されます**。MusicXMLがページ区切りを保持していても同様です。段の間隔を調整したり手動区切りを配置したりすると、レイアウトが戻ります。"
     },
     "cmp:sibelius:qa[3][2]": {
       "h": "55da71e0a8a4",
@@ -565,8 +565,8 @@
       "t": "Sibeliusのスコアを移行後も使えますか？"
     },
     "cmp:sibelius:qa[7][1]": {
-      "h": "caa533d1e479",
-      "t": "**リハーサルの前にパートを確認してください。**有料版のSibeliusからMusicXMLを書き出し、MuseScore Studioで開きます。元のスコアと音符や譜面の間隔を比べてください。休符の位置にあったページめくりが、フレーズの途中に来ることがあります。\n\n公演の1週間前に移行するのは避けてください。すでにリハーサル中の曲には、印刷済みのSibeliusのパートを使い続けてください。\n\n両方の方向で試した人の一人は、あまりうまくいかなかったそうです。移行を決める前に、実際のスコアを1つ使って試してください。"
+      "h": "a4f9d1917434",
+      "t": "**音符のほとんどは引き継がれますが、間隔や一部の歌詞、リズムはずれることがあります。** 私たちの12件のSibelius MusicXML楽譜では、MuseScore Studioで8件が一致し、1件は歌詞を2つ失い、3件は警告を無視した後に音符の長さが変わりました。\n\nフォントが異なるとページ送りが休符からずれることもあり、SibeliusとMuseScoreの間で往復を試した音楽家1人はほとんど成功しませんでした。"
     },
     "cmp:sibelius:qa[7][2]": {
       "h": "80cb2865f5d8",
@@ -587,14 +587,6 @@
     "cmp:sibelius:link[3]": {
       "h": "1a721b262acd",
       "t": "Sibelius：スラーガイド"
-    },
-    "gr:alternatives/sibelius:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "Scoring Notesでは、確認した12か月のうち8か月でSibeliusのアップデートが記録されています。残りの4か月に小規模なパッチがなかったとは確認できないため、評価は付けていません。"
-    },
-    "gr:alternatives/sibelius:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開記録なし"
     },
     "gr:alternatives/sibelius:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",

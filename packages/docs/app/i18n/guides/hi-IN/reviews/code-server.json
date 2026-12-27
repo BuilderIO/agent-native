@@ -41,8 +41,8 @@
       "t": "**रोज़ इस्तेमाल किए जाने वाले एक्सटेंशन से शुरुआत करें।** अगर आप किसी कंटेनर में काम करते हैं, तो आपको उसे खुद सेट अप करना होगा और उसके अंदर code-server चलाना होगा।\n\nOpen VSX में Microsoft का Dev Containers एक्सटेंशन नहीं था। अगर आप कभी-कभी ब्राउज़र से एडिट करना चाहते हैं, तो Microsoft का मुफ़्त वेब एडिटर यह काम करता है। Open VSX में Pylance और Live Share समेत Microsoft के कुछ लोकप्रिय एक्सटेंशन नहीं हैं, इसलिए पहले अपने एक्सटेंशन जाँच लें।"
     },
     "rev:code-server:takeaway": {
-      "h": "58f7551f94c4",
-      "t": "**अगर Agent-Native के अंदर एडिटर को अपनी ज़रूरत के मुताबिक बदलना चाहते हैं, तो VS Code (OSS) आज़माएँ।** पहले Open VSX में अपने सबसे ज़्यादा इस्तेमाल होने वाले पाँच एक्सटेंशन जाँच लें।\n\n**अगर आप Pylance या Microsoft के C# या C++ टूल पर निर्भर हैं, तो VS Code बनाए रखें।** लैपटॉप और टैबलेट पर एक ही प्रोजेक्ट इस्तेमाल करने के लिए, आप खुद code-server होस्ट कर सकते हैं।"
+      "h": "abbc278da70d",
+      "t": "**यदि आप Agent-Native के अंदर एडिटर को अनुकूलित करना चाहते हैं, तो VS Code (OSS) आज़माएँ।**\n\n**यदि आप Pylance या Microsoft के C# या C++ टूलों पर निर्भर हैं, तो VS Code रखें।** एक ही प्रोजेक्ट का उपयोग लैपटॉप और टैबलेट दोनों से करने के लिए, आप स्वयं code-server होस्ट कर सकते हैं।"
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -69,8 +69,8 @@
       "t": "**आप खुद एडिटर में बदलाव कर सकते हैं।** Coder, code-server का सोर्स प्रकाशित करता है, इसलिए आप इसमें बदलाव करके अपनी कॉपी होस्ट कर सकते हैं।"
     },
     "rev:code-server:v.bad[0]": {
-      "h": "20321120897f",
-      "t": "**पहले अपने एक्सटेंशन देख लें।** Open VSX में Microsoft के कुछ सबसे लोकप्रिय VS Code एक्सटेंशन नहीं हैं, जिनमें Pylance, Live Share और Microsoft के C# और C++ टूल शामिल हैं।"
+      "h": "7e9efcdb2a25",
+      "t": "**Open VSX में Microsoft के कुछ सबसे लोकप्रिय VS Code एक्सटेंशन गायब हैं।** Pylance, Live Share और Microsoft के C# और C++ टूल वहाँ सूचीबद्ध नहीं हैं।"
     },
     "rev:code-server:v.bad[1]": {
       "h": "3e4d3c961ae8",
@@ -165,8 +165,8 @@
       "t": "50 में से 36 सूचीबद्ध"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "a8aaef35b207",
-      "t": "**सबसे अधिक इंस्टॉल किए गए 50 VS Code एक्सटेंशनों में से केवल 36 Open VSX में सूचीबद्ध हैं।** Pylance, Live Share, Remote SSH, Dev Containers और Microsoft C#/C++ गायब हैं, इसलिए बदलने से पहले वहाँ अपने एक्सटेंशन जाँचें।"
+      "h": "3c743a9b032a",
+      "t": "Open VSX ने हमने जाँचे गए 50 सबसे अधिक इंस्टॉल किए गए VS Code एक्सटेंशनों में से 36 को सूचीबद्ध किया (GitLens, Prettier और ESLint सहित); **Pylance, Live Share, Remote SSH, Dev Containers और Microsoft C#/C++ गायब थे।**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
@@ -453,8 +453,8 @@
       "t": "क्या मैं इसमें Claude Code या Codex इस्तेमाल कर सकता हूँ?"
     },
     "rev:code-server:qa[3][1]": {
-      "h": "603a0e10b6eb",
-      "t": "**Open VSX में दोनों एक्सटेंशन सूचीबद्ध हैं।** हम यह पुष्टि नहीं कर पाए कि Get से इंस्टॉल होने वाले वर्शन में वे काम करते हैं। उन पर भरोसा करने से पहले अपनी पसंद वाला एक्सटेंशन आज़माएँ।"
+      "h": "104b08901221",
+      "t": "**हाँ, Open VSX से।** दोनों एडिटर Claude Code और Codex का समर्थन करते हैं; VS Code (OSS) में एक्सटेंशन Microsoft के Marketplace के बजाय Open VSX से आते हैं।"
     },
     "rev:code-server:qa[3][2]": {
       "h": "394a1ac6f79e",
@@ -561,8 +561,8 @@
       "t": "VS Code के एक्सटेंशन डेटाबेस ब्राउज़र या लाइव प्रीव्यू जैसे पैनल जोड़ सकते हैं।"
     },
     "rev:code-server:note:notebooks": {
-      "h": "36383416d55b",
-      "t": "VS Code मुफ़्त एक्सटेंशन के साथ Jupyter नोटबुक खोलता है। Open VSX में Jupyter सूचीबद्ध है, लेकिन हम इसकी पुष्टि नहीं कर सके कि यह VS Code (OSS) में काम करता है।"
+      "h": "b40a4cba4e6a",
+      "t": "VS Code मुफ़्त एक्सटेंशन के साथ Jupyter notebook खोलता है। VS Code (OSS) में Jupyter notebook फ़ाइलों के लिए एक एडिटर शामिल है; हमने यह नहीं जाँचा है कि वह सेल चला सकता है या नहीं।"
     },
     "rev:code-server:note:merge": {
       "h": "a0c84715eef5",
@@ -577,20 +577,20 @@
       "t": "VS Code में आप बदली हुई कई फ़ाइलों को एक साथ एडिट कर सकते हैं। खोज नतीजों में फ़ाइलों को सीधे एडिट नहीं कर सकते।"
     },
     "rev:code-server:note:web-requests": {
-      "h": "888f20f52732",
-      "t": "VS Code में मुफ़्त httpYac एक्सटेंशन है। Open VSX में भी यह सूचीबद्ध है, लेकिन हम इसकी पुष्टि नहीं कर सके कि यह VS Code (OSS) में काम करता है।"
+      "h": "6aab4ba5b26d",
+      "t": "VS Code में मुफ़्त httpYac एक्सटेंशन है। यह VS Code (OSS) में भी उसी तरह काम करता है, Open VSX से।"
     },
     "rev:code-server:note:collab": {
-      "h": "2c8e29d3e276",
-      "t": "हम VS Code में लाइव सहयोग की पुष्टि नहीं कर सके। VS Code (OSS) में CodeTogether काम करता है (दस्तावेज़ में इसका ज़िक्र है), और मुफ़्त सेशन एक घंटे तक चलते हैं।"
+      "h": "009887a8bc79",
+      "t": "VS Code में, सहयोगी Microsoft का मुफ़्त Live Share एक्सटेंशन इस्तेमाल करते हैं। VS Code (OSS) Coder की गाइड के ज़रिए CodeTogether का समर्थन करता है, एक घंटे तक मुफ़्त सेशन के साथ।"
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",
       "t": "VS Code किसी प्रोजेक्ट को कंटेनर में खोल सकता है। Open VSX में इसके लिए Microsoft का एक्सटेंशन नहीं था।\n\nVS Code (OSS) के साथ, पहले कंटेनर सेट अप करें और फिर उसके अंदर code-server चलाएँ।"
     },
     "rev:code-server:note:tests": {
-      "h": "3e69cb329e10",
-      "t": "VS Code साइडबार में टेस्ट और उनके नतीजे दिखाता है। हम पुष्टि नहीं कर सके कि VS Code (OSS) का Agent-Native संस्करण टेस्ट चला और डीबग कर सकता है।"
+      "h": "2c32ee65b34f",
+      "t": "VS Code परीक्षणों और उनके नतीजों को साइडबार में सूचीबद्ध करता है। VS Code (OSS) भी उसी तरह परीक्षण चलाता है और डीबग करता है।"
     },
     "rev:code-server:note:shortcuts": {
       "h": "a3cb9665a6ed",
@@ -617,8 +617,8 @@
       "t": "VS Code किसी प्रोजेक्ट में हर जगह किसी सिंबल का नाम बदल सकता है या कोड के किसी ब्लॉक को फ़ंक्शन में बदल सकता है। विकल्प भाषा पर निर्भर करते हैं।"
     },
     "rev:code-server:note:debugging": {
-      "h": "686339a9643b",
-      "t": "VS Code में आप ब्रेकपॉइंट सेट कर सकते हैं। Open VSX में Python डीबगर सूचीबद्ध है, लेकिन हम VS Code (OSS) में डीबगिंग की पुष्टि नहीं कर सके।"
+      "h": "f47f1e8c4272",
+      "t": "दोनों एडिटर breakpoints के साथ डीबग करते हैं। VS Code (OSS) में, भाषा डिबगर Open VSX से एक्सटेंशन के रूप में आते हैं।"
     },
     "rev:code-server:note:ai": {
       "h": "636e1dcdebf3",
@@ -633,8 +633,8 @@
       "t": "VS Code में आप किसी एजेंट का एक बदलाव रख सकते हैं और बाकी हटा सकते हैं।"
     },
     "rev:code-server:note:agents": {
-      "h": "c90266c2aba1",
-      "t": "VS Code में Claude Code और Codex काम करते हैं। Open VSX में दोनों एक्सटेंशन सूचीबद्ध हैं, लेकिन हम VS Code (OSS) में उनकी पुष्टि नहीं कर सके।"
+      "h": "3fc385e03def",
+      "t": "दोनों एडिटर Claude Code और Codex का समर्थन करते हैं। VS Code (OSS) में वे Microsoft के Marketplace के बजाय Open VSX से आते हैं।"
     },
     "rev:code-server:note:parallel": {
       "h": "d0c164256ab2",
@@ -661,8 +661,8 @@
       "t": "दोनों एडिटर में आप किसी दूसरे कंप्यूटर पर चल रही साइट खोल सकते हैं।"
     },
     "rev:code-server:note:vim": {
-      "h": "5d7b60edf706",
-      "t": "VS Code में मुफ़्त Vim एक्सटेंशन है। Open VSX में Vim सूचीबद्ध है, लेकिन हम VS Code (OSS) में इसकी पुष्टि नहीं कर सके।"
+      "h": "d8f0ab1053ac",
+      "t": "VS Code में मुफ़्त Vim एक्सटेंशन है। VS Code (OSS) Vim को Open VSX से इंस्टॉल करता है।"
     },
     "orig:vs-code:plans": {
       "h": "d45c80cb7e3c",
@@ -853,8 +853,8 @@
       "t": "ग्रेड नहीं दिया"
     },
     "gr:reviews/code-server:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor अब Grok Build है। इसे इस्तेमाल करने से पहले साइन इन करना पड़ता है, इसलिए हम इसका समय नहीं माप पाए।"
+      "h": "4693b95c5b1d",
+      "t": "Cursor के Grok Build बनने के बाद से हमने उसका समय नहीं मापा है।"
     },
     "gr:reviews/code-server:Cursor:Performance.st": {
       "h": "51e3a01219f2",

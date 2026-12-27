@@ -45,12 +45,12 @@
       "t": "Funktionen"
     },
     "rev:photocraft:tradeoff": {
-      "h": "46b07b247503",
-      "t": "**Prüfen Sie Ihre Retusche-Aktionen, bevor Sie wechseln.** Kurven, Masken und Mischmodi decken die alltägliche Farbbearbeitung ab. Photoshop-Plug-ins lassen sich jedoch nicht laden, und ein nicht unterstützter Befehl kann eine Aktion stoppen."
+      "h": "52752550e80d",
+      "t": "**Ein nicht unterstützter Befehl kann eine Photoshop-Aktion stoppen.** PhotoCraft deckt tägliche Farbarbeit mit Curves, Masken und Mischmodi ab, aber Photoshop-Plugins laden nicht."
     },
     "rev:photocraft:takeaway": {
-      "h": "1a6b71f8d763",
-      "t": "**Probieren Sie PhotoCraft für persönliche Projekte oder als zweiten PSD-Editor.** Es ist in früher Alpha, speichern Sie also oft, behalten Sie Ihre Originale und prüfen Sie die Ergebnisse, bevor Sie teilen.\n\n**Behalten Sie Photoshop für Plug-ins, saubere Freistellungen, Generative Füllung oder verzerrte Smart Objects.** Unser Ersatzbild verlor die Verzerrung und kam flach heraus."
+      "h": "e226c31f420f",
+      "t": "**PhotoCraft funktioniert gut als zweiter PSD-Editor für persönliche Projekte.** Es befindet sich in früher Alpha, und Nutzer melden Abstürze beim Bearbeiten.\n\n**Behalte Photoshop für Plugins, saubere Freistellungen, Generative Fill oder verzerrte Smart Objects.** Unser Ersatzbild verlor die Verzerrung und kam flach heraus."
     },
     "rev:photocraft:activity": {
       "h": "fe7af1f4f9a4",
@@ -73,8 +73,8 @@
       "t": "**PhotoCraft ist kostenlos und Open Source, ein Konto ist nicht erforderlich.** Sie können offline auf Mac, Windows und Linux arbeiten."
     },
     "rev:photocraft:v.bad[0]": {
-      "h": "0a15607b97bf",
-      "t": "**Speichern Sie regelmäßig und behalten Sie das Original.** Nutzer berichten von Abstürzen während der Bearbeitung, unter anderem beim Zusammenführen von Ebenen, sowie von Verzögerungen in Menüs und bei Anpassungen."
+      "h": "ccb9eae94774",
+      "t": "**Nutzer melden Abstürze beim Bearbeiten**, auch beim Zusammenführen von Ebenen. Manche melden außerdem langsame Menüs und Anpassungen."
     },
     "rev:photocraft:v.bad[1]": {
       "h": "88bfb781e9a4",
@@ -96,22 +96,6 @@
       "h": "0d9b4467aa8f",
       "t": "Eine erfundene Hafenszene in PhotoCraft mit einer Einstellungsebene für Helligkeit und Kontrast. Wenn Sie den Wert für Helligkeit von 0 auf 64 ziehen, wird das Bild heller. Ziehen Sie ihn wieder auf 0, erscheint der Ausgangszustand."
     },
-    "rev:photocraft:slides[1].alt": {
-      "h": "71c70eb396e8",
-      "t": "Schleifen mit sichtbaren Ecken über einer glatten Welle in PhotoCraft"
-    },
-    "rev:photocraft:slides[2].alt": {
-      "h": "06dad348b9e9",
-      "t": "Eine Eule, deren Hintergrund in PhotoCraft größtenteils noch sichtbar ist"
-    },
-    "rev:photocraft:slides[3].alt": {
-      "h": "315eff785501",
-      "t": "Eine Blattform in einer erfundenen Tuschezeichnung in PhotoCraft ausfüllen."
-    },
-    "rev:photocraft:slides[3].clip.alt": {
-      "h": "315eff785501",
-      "t": "Eine Blattform in einer erfundenen Tuschezeichnung in PhotoCraft ausfüllen."
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "Ein geschichtetes Weltraumplakat in PhotoCraft mit sichtbarem Ebenenbedienfeld"
@@ -121,20 +105,20 @@
       "t": "Dasselbe geschichtete Weltraumplakat in Photoshop"
     },
     "rev:photocraft:ps[0].alt": {
-      "h": "71c70eb396e8",
-      "t": "Schleifen mit sichtbaren Ecken über einer glatten Welle in PhotoCraft"
+      "h": "cde75b703f3f",
+      "t": "PhotoCraft behielt nach einem Klick viel vom Hintergrund rund um die Eule"
     },
     "rev:photocraft:ps[1].alt": {
-      "h": "f06e94cf71f2",
-      "t": "Glatte Schleifen über einer weichen Welle in Photoshop"
+      "h": "41b5f4c2f84b",
+      "t": "Photoshop entfernte den Hintergrund rund um die Eule mit einem Klick"
     },
     "rev:photocraft:perf": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit**, die PhotoCraft auf demselben Mac brauchte. Beim Öffnen und Speichern einer mehrlagigen PSD betrug der Unterschied in beide Richtungen weniger als eine halbe Sekunde."
+      "h": "562314cf48bf",
+      "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit**, die PhotoCraft auf demselben Mac brauchte. Compositor öffnete und speicherte außerdem eine geschichtete PSD schneller, um weniger als eine halbe Sekunde pro Aufgabe."
     },
     "rev:photocraft:method[0][0]": {
-      "h": "36e156d1f184",
-      "t": "Bei einem Jahresabo in den USA kostet Photoshop allein $22.99 pro Monat oder zusammen mit Lightroom $19.99 pro Monat. Wenn PhotoCraft langsam wirkt, prüfen Sie die Einstellungen für Grafikkarte und Arbeitsspeicher."
+      "h": "8eb67fccb978",
+      "t": "Auf einem jährlichen US-Tarif kostet Photoshop $22.99 pro Monat allein oder $19.99 pro Monat mit Lightroom."
     },
     "rev:photocraft:method[1][0]": {
       "h": "1c48a9b2eb7d",
@@ -225,8 +209,8 @@
       "t": "Sehen Ihre alten PSD-Dateien genauso aus?"
     },
     "rev:photocraft:compat.body": {
-      "h": "8ffc532706db",
-      "t": "**Text, Tonwerte und Kurven sahen in unseren kleinen Mac-Beispieldateien korrekt aus.** Prüfen Sie vor dem Wechsel Masken, Musterfüllungen, Ebenen für Farbton/Sättigung, Schnittmasken mit Füllmethoden, 32-Bit-Dateien und Zeichenflächen."
+      "h": "515b848a9d2e",
+      "t": "**Text, Ebenen und Kurven sahen in unseren kleinen Mac-Stichproben richtig aus.** Masken, Muster, Farbton/Sättigung und das Freistellen mit Mischmodi zeigten Unterschiede.\n\nDer Farbvergleich schließt 32-Bit-Dateien und Zeichenflächen aus."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -237,24 +221,8 @@
       "t": "Sind die Pinselstriche glatt?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "75717288d7a7",
-      "t": "**Mit großen weichen Pinseln gelangen uns glatte Striche, mit einem kleinen harten Pinsel wurden schnell gezeichnete Kurven jedoch kantig.** Wenn Sie tuschen oder von Hand beschriften, probieren Sie zuerst Ihren Stift aus. Wir haben nur eine Maus verwendet."
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
-      "h": "a3deba6c417a",
-      "t": "Ein glatter Strich mit drei Schleifen über einer weichen Welle in Photoshop"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[1].alt": {
-      "h": "893b52e96699",
-      "t": "Dieselben Schleifen mit sichtbaren Ecken über einer ebenso weichen Welle in PhotoCraft"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].alt": {
-      "h": "d41af8499c65",
-      "t": "Nahaufnahme der PhotoCraft-Schleifen aus kurzen geraden Segmenten"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].detail": {
-      "h": "949eb4bfafb9",
-      "t": "in Nahaufnahme"
+      "h": "9f86671ec5e0",
+      "t": "**Große weiche Pinsel lieferten glatte Striche, aber schnelle Kurven mit einem kleinen harten Pinsel wurden eckig.** Wir haben nur eine Maus verwendet."
     },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
@@ -281,26 +249,10 @@
       "t": " ausprobieren, einen kostenlosen Editor, der fast den gesamten Hintergrund hinter derselben Eule entfernte."
     },
     "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "16c3c03b2ac5",
-      "t": "Eine in Photoshop sauber freigestellte Eule, deren Ebenenmaske im Eigenschaftenfenster angezeigt wird"
+      "h": "69afae2c877d",
+      "t": "Die Eule in PhotoCraft, nachdem ein Rahmen um sie gezogen wurde. Hintergrund ist noch hinter dem Kopf und zwischen den Ohren zu sehen."
     },
     "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "26613805c34c",
-      "t": "ein Klick"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].alt": {
-      "h": "1f98bc2940c9",
-      "t": "Dieselbe Eule in PhotoCraft nach einem Klick, mit dem größten Teil des Hintergrunds noch vorhanden"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].detail": {
-      "h": "26613805c34c",
-      "t": "ein Klick"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].alt": {
-      "h": "69afae2c877d",
-      "t": "Die Eule in PhotoCraft nach dem Ziehen eines Rahmens um sie herum, mit Hintergrundresten hinter dem Kopf und zwischen den Ohren"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].detail": {
       "h": "498b3f19aa47",
       "t": "mit einem Rahmen"
     },
@@ -501,8 +453,8 @@
       "t": "Sieht eine Farbanpassung in Photoshop genauso aus?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "4f677ffdb0cf",
-      "t": "**Prüfen Sie die Einstellungsebenen, bevor Sie eine PSD-Datei zurückgeben.** In den Mac-Apps sah eine Farbton/Sättigung-Anpassung fast identisch aus. Bei einer anderen Datei war jedoch ein sichtbarer Farbunterschied zu erkennen."
+      "h": "0f8bc585bfda",
+      "t": "**Anpassungsebenen können die Farbe beim Import verändern.** In den Mac-Apps sah eine Farbton/Sättigung-Anpassung fast identisch aus, aber eine andere Datei zeigte einen sichtbaren Farbunterschied."
     },
     "rev:photocraft:st:color-adjustments.img[0].alt": {
       "h": "d849865cbf24",
@@ -787,6 +739,14 @@
     "hl:photocraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:photocraft:ps[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:photocraft:ps[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     }
   }
 }

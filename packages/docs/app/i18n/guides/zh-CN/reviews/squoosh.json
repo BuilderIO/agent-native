@@ -29,8 +29,8 @@
       "t": "**您可以把照片拖进这两款应用，但由 TinyPNG 选择设置。** 使用 Squoosh 调整画质时，您可以对比压缩后的图片和原图。"
     },
     "rev:squoosh:result": {
-      "h": "6f4eacaeedca",
-      "t": "如果照片比页面所需的尺寸更宽，请先调整尺寸，再降低画质。请按用户实际看到的尺寸检查细节，并留意输出文件大小，因为将画质调到 100% 可能会让文件比原图更大。"
+      "h": "f75a80488744",
+      "t": "先缩小宽照片的尺寸再降低质量，通常能以更少的模糊减少更多字节。将质量推到 100% 可能会让文件比原文件更大。"
     },
     "rev:squoosh:snag": {
       "h": "235c2f0a007e",
@@ -93,8 +93,8 @@
       "t": "在 Squoosh 中打开一张虚构的 harbor-photo.png 图片。启用 Resize 并将 Width 从 640 改为 320 后，Height 会更新为 240，输出文件也会从 3.83 kB 缩小到 1.91 kB；随后关闭 Resize，恢复原始设置。"
     },
     "rev:squoosh:perf": {
-      "h": "204652e09133",
-      "t": "**WebP 方面 MAZANOKE 更快，大 PNG 方面 Squoosh 的 Browser PNG 快得多。** Squoosh 保留每个像素，而 MAZANOKE 减少颜色，生成只有三分之一大小的文件。\n\n如果 OxiPNG 在大图上停滞，请试试 Browser PNG（我们就停滞了）。缓慢的 PNG 导出拉低了 MAZANOKE 的评级，TinyPNG 在自己的服务器上运行，未计时。"
+      "h": "d0bfb86c0695",
+      "t": "MAZANOKE 在三个任务中完成速度最快。它把 JPEG 压缩用时 1.1 秒，相比之下 Squoosh 用了 3.2 秒，TinyPNG 用了 25.1 秒。在 PNG 任务上，TinyPNG 以 5.3 秒胜过 Squoosh 的 6.8 秒。较早的测试只测了转换，没有包含 TinyPNG，并因 MAZANOKE 的 PNG 导出较慢而给它较低的分级。"
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -121,8 +121,8 @@
       "t": "您需要准备什么"
     },
     "rev:squoosh:compat.table.takeaway": {
-      "h": "6984d7ccd61f",
-      "t": "请保留原图；如果照片无法打开，请先导出一份 JPEG 副本。"
+      "h": "5213e58a46ac",
+      "t": "**HEIC 支持取决于你的浏览器，而且 SVG 会保存为平面像素图。** 先导出一份 JPEG 副本可以绕过 Chrome 的 HEIC 缺陷。"
     },
     "rev:squoosh:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "OxiPNG/WebP 可保留透明效果"
     },
     "rev:squoosh:compat.table.row[2].c[1]": {
-      "h": "f88e31f0e954",
-      "t": "**JPEG 无法保留透明背景**。如果启用了 Reduce palette，请在保存前检查边缘和颜色。"
+      "h": "700b9b86b7f3",
+      "t": "**JPEG 无法保留透明背景。** 开启 Reduce palette 会减少颜色，并可能让柔和边缘出现色带。"
     },
     "rev:squoosh:story:quality.heading": {
       "h": "1e5ec8d296b9",
@@ -177,8 +177,8 @@
       "t": "Logo 能保留透明背景吗？"
     },
     "rev:squoosh:story:transparent.b[0].t[0]": {
-      "h": "fc0a6fe8a757",
-      "t": "**需要保留透明背景时，请使用 OxiPNG 或 WebP。** JPEG 无法保存透明度；启用 Reduce palette 可能会让柔和阴影或渐变出现色带，因此保存前请按原尺寸检查边缘。我们虚构的透明徽标以 OxiPNG 保存时从 46.8 kB 变为 21.3 kB，以无损 WebP 保存时为 18.1 kB，每个像素的透明度都与原图相同。"
+      "h": "97568a4f75c8",
+      "t": "**OxiPNG 和无损 WebP 在每个像素上都保留了相同的透明度**（将我们的 46.8 kB 标志缩小到 21.3 kB 和 18.1 kB）。JPEG 会丢失透明度，开启 Reduce palette 可能让柔和阴影或渐变出现色带。"
     },
     "rev:squoosh:story:many-images.heading": {
       "h": "7d1b5f3479af",
@@ -412,21 +412,13 @@
       "h": "5f1009f86533",
       "t": "没有公开记录"
     },
-    "gr:reviews/squoosh:TinyPNG:Performance.s": {
-      "h": "76f15527305c",
-      "t": "TinyPNG 会上传图片进行压缩，而 Squoosh 在浏览器中处理图片，因此对比时只有 TinyPNG 需要计算上传时间。"
-    },
-    "gr:reviews/squoosh:TinyPNG:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
     "rev:squoosh:method[3][0]": {
       "h": "3265412cc73b",
       "t": "Google 是 Google LLC 的商标。本评测未经 Google 认可，也与 Google 没有任何关联。"
     },
     "rev:squoosh:compat.body": {
-      "h": "697c1db2c301",
-      "t": "**转换为 AVIF 或 JPEG XL 前，请先保留一份副本。**Squoosh 仍将 JPEG XL 标为测试版；一位 Android 用户也报告称，切换到 AVIF 时遇到了内存错误。"
+      "h": "02b225b4d8ff",
+      "t": "**AVIF 和 JPEG XL 在 Squoosh 中还不够完善。** Squoosh 仍将 JPEG XL 标为 beta，一位 Android 用户报告切换到 AVIF 时出现内存错误。"
     },
     "rev:squoosh:compat.table.row[3].c[0]": {
       "h": "b4a94b7abf29",
@@ -529,8 +521,8 @@
       "t": "TinyPNG 免费网站的文件大小上限为 5 MB；开发者工具可处理最大 500 MB 的文件（每月免费处理 500 张图片）。Squoosh 没有大小限制，不过在手机上导出大型 AVIF 文件可能会遇到内存限制。"
     },
     "rev:squoosh:note:convert-to-jpeg-xl": {
-      "h": "7f9a7d047200",
-      "t": "两者都能转换为 JPEG XL。Squoosh 仍将 JPEG XL 标为测试版，因此请保留一份 JPEG 副本，以便兼容较旧的浏览器。"
+      "h": "feb0aea19551",
+      "t": "两者都能转换为 JPEG XL。Squoosh 仍将 JPEG XL 标为 beta，旧版浏览器可能无法打开它。"
     },
     "hl:squoosh[0].text": {
       "h": "347604a87c15",
@@ -569,8 +561,8 @@
       "t": " 模组。蓝色衬底是该模组生成的预览合成图，并非 Squoosh 原生的透明导出。"
     },
     "rev:squoosh:story:transparent.b[3].t[0]": {
-      "h": "2f9cd12a12ce",
-      "t": "如果网站要求透明徽标使用 JPEG，可用 Agent-Native 的可选 Choose background 模组在导出前将徽标合成到指定的十六进制颜色背景上。如果导入了 SVG，请保留原始 SVG，因为 Squoosh 保存的是像素图，不能编辑矢量内容。"
+      "h": "a2beb1d78c91",
+      "t": "如果某个站点要求透明标志使用 JPEG，Agent-Native 中可选的 Choose background 模组会在导出前将标志合成到精确的十六进制颜色上。Squoosh 会将导入的 SVG 保存为平面像素图，而不是可编辑的矢量图。"
     },
     "rev:squoosh:story:transparent.b[4].img[0].alt": {
       "h": "2b5004d340bf",

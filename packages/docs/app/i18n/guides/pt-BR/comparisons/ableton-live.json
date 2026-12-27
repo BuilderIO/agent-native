@@ -21,8 +21,8 @@
       "t": "O Ableton Live permite experimentar novas combinações de clips enquanto o ritmo continua. Gravação, instrumentos, efeitos e automação estão todos aqui, e **você pode comprá-lo uma vez em vez de alugá-lo**. Você também pode usar plug-ins VST."
     },
     "alt:ableton-live:orig.bad": {
-      "h": "b0e4991f0b62",
-      "t": "**O Live Intro para em 16 trilhas.** Conte a bateria, vocais de apoio e outras partes que você quer mixar separadamente antes de comprá-lo."
+      "h": "af7a4df4f0c5",
+      "t": "**O Live Intro para em 16 faixas.** Faixas separadas para bateria, vocais de apoio e sintetizadores preenchem esse limite rapidamente."
     },
     "alt:ableton-live:orig.slides[0].alt": {
       "h": "67ecce9ea9c8",
@@ -53,8 +53,8 @@
       "t": "**A edição básica tem um limite baixo de trilhas.** O Live Intro para em 16 trilhas, que enchem rápido se você mixa bateria e vozes separadamente."
     },
     "alt:ableton-live:orig.rev.bad[1]": {
-      "h": "3241edb95590",
-      "t": "**A latência do Live pode pegar executantes de surpresa.** Um guitarrista ouviu atraso suficiente pelo Live para voltar aos pedais, então teste sua interface antes de um show."
+      "h": "e3d2f691265d",
+      "t": "**A latência no Live pode pegar os intérpretes de surpresa.** Um guitarrista ouviu atraso suficiente pelo Live para voltar aos pedais."
     },
     "alt:ableton-live:orig.rev.q[0].text": {
       "h": "45ab05e0eb0a",
@@ -81,8 +81,8 @@
       "t": "O Ableton Live trava muito?"
     },
     "alt:ableton-live:orig.rev.qa[0].a": {
-      "h": "51a2511d7b9d",
-      "t": "**Um relato não permite saber com que frequência o Live trava.** Um músico relata travamentos em quase todas as sessões.\n\nTeste um projeto exigente com seus próprios plug-ins antes de confiar no Live no palco."
+      "h": "4db75e754c16",
+      "t": "**Um relato não pode dizer com que frequência o Live trava.** Um músico relata travamentos em quase todas as sessões, embora não tenhamos executado um teste de estabilidade no Live."
     },
     "alt:ableton-live:orig.rev.qa[0].sources[0]": {
       "h": "26a2664722ef",
@@ -197,8 +197,8 @@
       "t": "Posso começar uma música no openDAW e terminá-la no Ableton Live?"
     },
     "alt:ableton-live:app:opendaw.rev.qa[0].a": {
-      "h": "c1a400a4aa2d",
-      "t": "**Leve uma mixagem para o Live como áudio.** Você pode gravar um vocal por cima dela no Live.\n\nGuarde o projeto do openDAW se quiser mudar as notas ou ajustar o equilíbrio dos instrumentos."
+      "h": "e9b925a574d7",
+      "t": "**Traga uma mixagem para o Live como áudio.** Você pode gravar um vocal sobre ela no Live.\n\nExportações de áudio fixam a mixagem, então edições de notas e rebalanceamento permanecem no projeto do openDAW."
     },
     "alt:ableton-live:app:opendaw.rev.qa[0].sources[0]": {
       "h": "4980b1d0e033",
@@ -349,8 +349,8 @@
       "t": "Exportando do Ableton Live"
     },
     "alt:ableton-live:compat.table.takeaway": {
-      "h": "34178b4b28fb",
-      "t": "Mantenha o Live Set **até que o áudio e o MIDI exportados estejam alinhados compasso por compasso**."
+      "h": "a02c765af7df",
+      "t": "**Nenhum dos apps gratuitos abre Live Sets (.als).** Exporte áudio para sons prontos e MIDI para partes que você quer reescrever."
     },
     "alt:ableton-live:compat.table.caption": {
       "h": "d9ea629efe59",
@@ -437,8 +437,8 @@
       "t": "Um acorde sustentado pode virar um padrão de notas individuais?"
     },
     "orig:ableton-live:st:helio-arpeggios.body": {
-      "h": "fd961ce53eb8",
-      "t": "O Live inclui um arpejador. **No Helio, você precisa primeiro de um padrão.** Você pode criar um a partir das notas selecionadas ou adicionar cinco com o mod Arpeggio patterns. Experimente em um acorde de pelo menos três notas. Desfazer restaura o acorde."
+      "h": "03f447d56503",
+      "t": "O Live inclui um arpejador, enquanto **o Helio precisa primeiro de um padrão.** Você pode criar um a partir de notas selecionadas ou adicionar cinco com o mod Arpeggio patterns.\n\nCada padrão se aplica a um acorde de pelo menos três notas, e Desfazer restaura o acorde original."
     },
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",

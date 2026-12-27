@@ -49,7 +49,15 @@ export function PictureCredit({ src }: { src: string }) {
   if (!filed) return null;
   return (
     <span className={creditText}>
-      {filed.note && t(filed.note) + " "}
+      {filed.note && (
+        <span
+          className={
+            filed.note === "store.modDetail.spedUp" ? "sr-only" : undefined
+          }
+        >
+          {t(filed.note) + " "}
+        </span>
+      )}
       <CreditLine credits={filed.credits} />
     </span>
   );

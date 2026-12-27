@@ -137,8 +137,8 @@
       "t": "**O VS Code (OSS) é a opção mais fácil para manter seus atalhos e extensões**, mas planeje adicionar suas próprias ferramentas de IA em vez de esperar encontrar as do Cursor."
     },
     "alt:cursor:app:code-server.rev.good[0]": {
-      "h": "05a5d296bcb5",
-      "t": "**O catálogo de extensões é familiar.** Cursor e code-server usam o Open VSX, então procure suas extensões lá primeiro. Confira se elas funcionam no VS Code (OSS) antes de mudar."
+      "h": "e9a9214d28cb",
+      "t": "**O catálogo de extensões é familiar.** O Cursor e o code-server usam o Open VSX, e uma extensão listada lá ainda pode não funcionar no VS Code (OSS)."
     },
     "alt:cursor:app:code-server.rev.good[1]": {
       "h": "f2fe1228b532",
@@ -361,8 +361,8 @@
       "t": "Zed sobre atalhos"
     },
     "alt:cursor:compat.table.takeaway": {
-      "h": "ce5818d753c3",
-      "t": "**Confira primeiro as extensões no Open VSX** e mantenha o editor antigo até encontrar as ferramentas de que precisa."
+      "h": "62260cb19a67",
+      "t": "**O Open VSX não lista todas as extensões da Microsoft.** Pylance, Live Share e as ferramentas C# e C++ da Microsoft não estão listadas lá."
     },
     "alt:cursor:compat.table.caption": {
       "h": "ae921d6f28a4",
@@ -837,8 +837,8 @@
       "t": "Sem registro público"
     },
     "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor agora é Grok Build, que pede que você entre na conta antes de usar o aplicativo, então não conseguimos cronometrá-lo."
+      "h": "4693b95c5b1d",
+      "t": "Não cronometramos o Cursor desde que ele se tornou o Grok Build."
     },
     "gr:alternatives/cursor:Cursor:Performance.st": {
       "h": "51e3a01219f2",

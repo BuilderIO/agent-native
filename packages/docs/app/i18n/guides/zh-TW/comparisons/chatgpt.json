@@ -125,12 +125,8 @@
       "t": "Open WebUI 是你自己執行的聊天應用程式，模型可在你的電腦上，或花錢請服務商替你執行。"
     },
     "alt:chatgpt:app:open-webui.slides[0].alt": {
-      "h": "12c057196ac9",
-      "t": "離線測試中的 Open WebUI 聊天，上方附上一張 James Webb 望遠鏡圖片，下方是模型的圖庫標籤回答"
-    },
-    "alt:chatgpt:app:open-webui.slides[0].caption": {
-      "h": "cb33b7966cd3",
-      "t": "我們的測試（Open WebUI 0.14.3，離線）：提示上方附上一張望遠鏡圖片，並以圖庫標籤回答。"
+      "h": "ce1985862b1a",
+      "t": "Open WebUI 的一個回答，開啟著「Suggest a change」選單，顯示 Try Again、Add Details 和 More Concise"
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
       "h": "a84c6d3eecf5",
@@ -238,7 +234,7 @@
     },
     "alt:chatgpt:app:jan.rev.good[0]": {
       "h": "ab8dd2a8d6a2",
-      "t": "**它能開啟並運作。**它自己的 2.8 GB 模型會下載，回答不需要伺服器、帳號或金鑰。"
+      "t": "**開啟即可運作。** Jan 會下載自身的 2.8 GB 模型，無需伺服器、帳號或金鑰即可獲得回答。"
     },
     "alt:chatgpt:app:jan.rev.good[1]": {
       "h": "40b3d71a9e44",
@@ -277,8 +273,8 @@
       "t": "Jan 能幫你搜網頁嗎？"
     },
     "alt:chatgpt:app:jan.rev.qa[1].a": {
-      "h": "e9cf50cbafa9",
-      "t": "**用入門模型不可靠。**Jan 的指南說，內建網頁搜尋默認開啟，使用不用金鑰的免費服務，搭配能用工具的模型。在 16 GB Mac 上，入門模型沒空間回答就先耗盡了。若發生這種情況，從聊天工具列關掉搜尋，自己核實事實。"
+      "h": "f2175d3828cb",
+      "t": "**用入門模型並不可靠。** Jan 指南指出內建網頁搜尋預設開啟，使用無需金鑰的免費服務，並搭配能使用工具的模型。在 16 GB Mac 上，入門模型沒空間回答而耗盡了；在聊天工具列關閉搜尋可避免這種情況。"
     },
     "alt:chatgpt:app:jan.rev.qa[1].sources[0]": {
       "h": "ac32132d9752",
@@ -469,8 +465,8 @@
       "t": "**換用 Open WebUI，**如果你想要 ChatGPT 大多數日常工具，在你執行的伺服器上，包括語音、跨聊天記憶和排程提示，或給家庭或團隊的聊天。\n\n**換用 Jan，**如果你想下載應用程式，用自己電腦上的模型聊天，不用執行伺服器。它自己模型的聊天留在你的電腦上，但那個模型小，請核實它給的事實。\n\n**留在 ChatGPT，**如果你想要隨開隨用的模型，或依賴圖片製作、即時視訊或手機應用程式。\n\n你也可以用 ChatGPT 的內建工具，並用本地模型執行 Open WebUI 或 Jan，處理你想留在電腦上的聊天。"
     },
     "cmp:chatgpt:method": {
-      "h": "d87cb461c72f",
-      "t": "我們查閱了 OpenAI、Open WebUI、Jan 和 Google 的文件，確認功能與限制。功能表涵蓋完整版本的 Open WebUI，以及穩定版 Jan 桌面應用程式。我們也在一台配備 16 GB 記憶體的 Mac mini 上，試用了搭配自有模型的 Jan 0.8.8。\n\n使用者回饋。每個應用程式的資料來源都列在其使用者回饋項目中。正面回饋計 1 分，褒貶不一的回饋計 0.5 分。\n\n開發情況以應用程式有日期記錄的發布月份計算。我們無法確認 Google 在哪些月份向所有人發布 Gemini 更新。\n\n圖片。ChatGPT 的圖片來自 OpenAI 的 App Store 頁面。Jan 的兩張圖片都是我們拍的。\n\nOpenAI 開發了 ChatGPT 和用來編輯本指南的 GPT 模型。Anthropic 的 Claude 負責起草本指南，另外兩個競爭對手 Google 的 Gemini 和 Meta 的 Muse 則協助整理使用者回饋。"
+      "h": "4259e516f203",
+      "t": "我們在 OpenAI、Open WebUI、Jan 和 Google 的文件中查核功能與限制。功能表涵蓋 Open WebUI 完整版和 Jan 穩定版桌面應用程式。我們也在配備 16 GB 記憶體的 Mac mini 上，以 Jan 0.8.8 及其自帶模型進行測試。\n\n使用者回饋。每款應用程式的來源都列在其報告旁。正向報告為 1 分，混合報告為 0.5 分。\n\n開發以應用程式有帶日期版本的月份計數。Google 的版本說明和 Workspace 公告顯示 Gemini 網頁版在全部 12 個月都有更新。\n\n圖片。ChatGPT 的圖片是 OpenAI 自家的，來自其 App Store 頁面。Jan 的兩張圖片是我們的。\n\nOpenAI 製作 ChatGPT 和編輯本指南的 GPT 模型。Anthropic 的 Claude 起草本指南，另兩款競品助手 Google 的 Gemini 和 Meta 的 Muse 協助整理使用者報告。"
     },
     "cmp:chatgpt:row:web-search.note": {
       "h": "e8807c43fc7b",
@@ -700,14 +696,6 @@
       "h": "6cd49c0652e4",
       "t": "尚無法測試"
     },
-    "gr:alternatives/chatgpt:Open WebUI:Performance.s": {
-      "h": "89796262c4e4",
-      "t": "ChatGPT 的回答來自 OpenAI 的伺服器，而 Open WebUI 會等你連接模型，因此測量所需時間反映的是模型速度，而非應用程式本身。"
-    },
-    "gr:alternatives/chatgpt:Open WebUI:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "尚無法測試"
-    },
     "gr:alternatives/chatgpt:Gemini:Compatibility.s": {
       "h": "a25e00e4b2bb",
       "t": "我們沒有確認過去的聊天記錄是否會延續。Gemini 需要 Google 帳戶。"
@@ -715,14 +703,6 @@
     "gr:alternatives/chatgpt:Gemini:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
-    },
-    "gr:alternatives/chatgpt:Gemini:Development.s": {
-      "h": "81694126b5e3",
-      "t": "我們無法確認 Google 在哪些月份向所有人發布 Gemini 更新。"
-    },
-    "gr:alternatives/chatgpt:Gemini:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
     },
     "gr:alternatives/chatgpt:Gemini:Performance.s": {
       "h": "c8f8fea7ec23",
@@ -732,22 +712,6 @@
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
     },
-    "gr:alternatives/chatgpt:Jan:Compatibility.s": {
-      "h": "cd7a4fa83da1",
-      "t": "Jan 0.8.8 在 Mac 上為三個新專案各自的全部 10 個檔案建立了文字索引。這些檔案由我們自行撰寫，因此不評分。我們未測試針對檔案內容的問答，也未測試從 ChatGPT 匯入過往對話。"
-    },
-    "gr:alternatives/chatgpt:Jan:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "未評級"
-    },
-    "gr:alternatives/chatgpt:Jan:Performance.s": {
-      "h": "e5b8095568df",
-      "t": "ChatGPT 在 OpenAI 伺服器上執行、Jan 用本地模型時，我們大多只是在計時模型和硬體。"
-    },
-    "gr:alternatives/chatgpt:Jan:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "gr:alternatives/chatgpt:Jan:User feedback.s": {
       "h": "cbe8195fa1c4",
       "t": "我們尚未確認 Jan 有足夠的 10 則第一手意見可供評估使用者回饋。"
@@ -755,6 +719,46 @@
     "gr:alternatives/chatgpt:Jan:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報過少"
+    },
+    "orig:chatgpt:perf.summary": {
+      "h": "8e3ccacf37b7",
+      "t": "速度衡量你能多快開始使用這個應用程式。它不衡量 AI 回覆到達的速度。我們計時從開啟應用程式到可以輸入、開啟一段很長的已儲存對話，以及切換到另一段很長的對話。我們在同一台 Mac 上使用相同的合成對話，並取三次執行時間的中間值。我們啟動 Chrome 時，Open WebUI 的本機伺服器已經在執行了。若把啟動伺服器也算進去，它的中位啟動時間來到 5.51 秒。"
+    },
+    "orig:chatgpt:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "每項工作三輪的中位數 · Mac · December 27, 2026"
+    },
+    "orig:chatgpt:perf.method": {
+      "h": "9b612fa1c468",
+      "t": "在一台執行 macOS 27.2.1 的 M4 Mac 上，我們交替測試 Chrome 161 中的 Open WebUI 0.14.3 和桌面版的 Jan 0.8.8，先測 Open WebUI。我們計時從啟動開始，直到輸入框能接受一個字元為止。我們從一個有 2,000 段對話的資料庫中，開啟一段有 600 則訊息和 300 個表格的對話，接著切換到另一段有 300 個程式碼區塊和一個 512 列表格的對話。每段對話我們都在最後一行出現時停止計時。"
+    },
+    "orig:chatgpt:perf.limits": {
+      "h": "f48f5925702a",
+      "t": "Open WebUI 在伺服器停止時的另一次啟動花了 5.4 至 6.6 秒。這個時間不計入評級。我們沒有對 ChatGPT 或 Gemini 計時。"
+    },
+    "cmp:chatgpt:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "每項工作三輪的中位數 · Mac · December 27, 2026"
+    },
+    "cmp:chatgpt:trial.summary": {
+      "h": "8e3ccacf37b7",
+      "t": "速度衡量你能多快開始使用這個應用程式。它不衡量 AI 回覆到達的速度。我們計時從開啟應用程式到可以輸入、開啟一段很長的已儲存對話，以及切換到另一段很長的對話。我們在同一台 Mac 上使用相同的合成對話，並取三次執行時間的中間值。我們啟動 Chrome 時，Open WebUI 的本機伺服器已經在執行了。若把啟動伺服器也算進去，它的中位啟動時間來到 5.51 秒。"
+    },
+    "cmp:chatgpt:trial.method": {
+      "h": "14c63b2449e2",
+      "t": "在一台執行 macOS 27.2.1 的 M4 Mac 上，我們交替測試 Chrome 161 中的 Open WebUI 0.14.3 和桌面版的 Jan 0.8.8，先測 Open WebUI。我們計時從啟動開始，直到輸入框能接受一個字元為止。我們從一個有 2,000 段對話的資料庫中，開啟一段有 600 則訊息和 300 個表格的對話，接著切換到另一段有 300 個程式碼區塊和一個 512 列表格的對話。每段對話我們都在最後一行出現時停止計時。Open WebUI 在伺服器停止時的另一次啟動花了 5.4 至 6.6 秒。這個時間不計入評級。我們沒有對 ChatGPT 或 Gemini 計時。"
+    },
+    "cmp:chatgpt:trial.gn[Open WebUI]": {
+      "h": "63589b14e41c",
+      "t": "本機伺服器當時已經在執行了。這些時間衡量的是介面，不是 AI 回覆。"
+    },
+    "cmp:chatgpt:trial.gn[Jan]": {
+      "h": "825570c0d09d",
+      "t": "我們計時桌面應用程式的啟動，以及開啟已儲存對話的時間。我們沒有對 AI 回覆計時。"
+    },
+    "orig:chatgpt:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
     }
   }
 }

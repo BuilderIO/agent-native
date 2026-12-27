@@ -45,8 +45,8 @@
       "t": "Zen incluye espacios, carpetas, vista dividida y vistas previas de enlaces. **Necesitarás complementos de Firefox en lugar de extensiones de Chrome.** El vídeo protegido no se reproducía en la versión que revisamos, aunque Zen afirma que una versión posterior lo corrige. No hemos probado la corrección."
     },
     "rev:zen:takeaway": {
-      "h": "329a124f7b5e",
-      "t": "**Prueba Zen si quieres recuperar la barra lateral de Arc.** Empieza con un proyecto y comprueba los sitios y los inicios de sesión que necesitas para él.\n\nSi ves vídeo protegido, comprueba primero tus servicios después de actualizar. No hemos probado la corrección que Zen describe para ello. Conserva un segundo navegador si necesitas una extensión de Chrome sin equivalente en Firefox.\n\nSi quieres el mismo navegador en el teléfono y en el ordenador, prueba Brave en su lugar."
+      "h": "354aeb0e47d1",
+      "t": "**Prueba Zen si quieres recuperar tu barra lateral de Arc.**\n\nEl video protegido no se reprodujo en Mac ni en Windows en la versión que revisamos; Zen afirma que una versión posterior lo corrige, aunque no hemos probado la corrección. Conserva un segundo navegador si necesitas una extensión de Chrome sin equivalente en Firefox.\n\nSi quieres el mismo navegador en tu teléfono y tu ordenador, prueba Brave en su lugar."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -77,8 +77,8 @@
       "t": "**Puede empezar con un bloqueador de anuncios.** Zen ofrece instalar uBlock Origin completo durante la configuración. Viene preseleccionado cuando está disponible, pero puede rechazarlo."
     },
     "rev:zen:v.bad[0]": {
-      "h": "9735b057bcd1",
-      "t": "**Comprueba el streaming tras actualizar.** Netflix, Disney+, Prime Video y el reproductor web de Spotify no se reproducían en Mac ni en Windows en la versión que revisamos. Zen afirma que una versión posterior corrige el vídeo protegido. No hemos probado la corrección."
+      "h": "c499812f97bc",
+      "t": "**El video protegido no se reprodujo en la versión que revisamos.** Netflix, Disney+, Prime Video y el reproductor web de Spotify fallaron en Mac y Windows. Zen afirma que una versión posterior corrige el video protegido, aunque no hemos probado la corrección."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -89,16 +89,12 @@
       "t": "**Zen no tiene aplicación para móviles.** Zen indica que Firefox en su teléfono puede compartir marcadores, contraseñas e historial con Zen mediante una cuenta de Mozilla."
     },
     "rev:zen:v.bad[3]": {
-      "h": "ca6f67f662ec",
-      "t": "**El uso de memoria y los fallos en algunos sitios pueden echar para atrás a algunas personas.** Un usuario informa de un consumo elevado de memoria. Otra persona volvió a Arc porque algunos sitios interactivos no se veían bien.\n\nPrueba Zen con las pestañas que sueles tener abiertas en un día normal antes de decidirte."
+      "h": "88bfa3b3f0c8",
+      "t": "**Los fallos de memoria y en los sitios web disuaden a algunas personas.** Un usuario habla de un uso alto de memoria. Otro volvió a Arc porque los sitios interactivos se veían mal."
     },
     "rev:zen:slides[0].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Una página inventada de Harbor Home en Zen, con las pestañas en una barra lateral a la izquierda. La página se desplaza hacia abajo por notas numeradas, se detiene y luego vuelve al principio."
-    },
-    "rev:zen:slides[0].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Una página inventada de Harbor Home en Zen, con las pestañas en una barra lateral a la izquierda. La página se desplaza hacia abajo por notas numeradas, se detiene y luego vuelve al principio."
+      "h": "a5115b13e8f0",
+      "t": "Dos páginas una junto a la otra en Zen, una con una foto de toda la Tierra y otra con la Tierra sobre la Luna, y las pestañas en una barra lateral a la izquierda"
     },
     "rev:zen:perf": {
       "h": "a56643c261a0",
@@ -261,8 +257,8 @@
       "t": "**Netflix no se reproducía en Mac ni en Windows en la versión que revisamos.** Zen afirma que una versión posterior corrige el vídeo protegido, y no hemos probado esa corrección."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "ba213f0a83e2",
-      "t": "Comprueba tus sitios de streaming después de actualizar."
+      "h": "808574d30b4a",
+      "t": "No se ha probado la corrección, así que el video protegido puede seguir fallando."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -325,8 +321,8 @@
       "t": "¿Cómo recupero las pestañas que no fijé en Arc?"
     },
     "rev:zen:qa[0][1]": {
-      "h": "4df55a0af800",
-      "t": "**Abre Arc y exporta la lista de enlaces desde la pantalla sin iniciar sesión.** Conserva la lista mientras compruebas tus nuevos espacios.\n\nNo incluye las contraseñas, así que comprueba también que puedes iniciar sesión en los sitios que necesitas."
+      "h": "8c24b924a532",
+      "t": "**Abre Arc y exporta la lista de enlaces desde la pantalla sin sesión iniciada.** Conserva la lista mientras revisas tus nuevos espacios.\n\nOmite las contraseñas, y los inicios de sesión no se trasladan con la lista."
     },
     "rev:zen:qa[0][2]": {
       "h": "cd8666522215",
@@ -361,8 +357,8 @@
       "t": "¿Puedo usar mis extensiones de Chrome?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "c2d450f4531e",
-      "t": "**No, Zen usa complementos de Firefox.** Antes de cambiarte, comprueba tu gestor de contraseñas y las extensiones que necesitas para trabajar."
+      "h": "0f5a8b10e3c5",
+      "t": "**No, Zen usa complementos de Firefox.** Las extensiones de Chrome no se trasladan, incluidos los gestores de contraseñas."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",
@@ -544,14 +540,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:reviews/zen:Arc:Development.s": {
-      "h": "2f877c021dc4",
-      "t": "Arc dejó de funcionar en Mac y Windows el 22 de diciembre de 2026."
-    },
-    "gr:reviews/zen:Arc:Development.st": {
-      "h": "4bc7f76d36ad",
-      "t": "Ya no disponible"
-    },
     "gr:reviews/zen:Arc:Features.s": {
       "h": "2f877c021dc4",
       "t": "Arc dejó de funcionar en Mac y Windows el 22 de diciembre de 2026."
@@ -623,6 +611,18 @@
     "hl:zen[4].source": {
       "h": "54a0ad7979dc",
       "t": "Flathub, 2026"
+    },
+    "rev:zen:win.alt": {
+      "h": "a5115b13e8f0",
+      "t": "Dos páginas una junto a la otra en Zen, una con una foto de toda la Tierra y otra con la Tierra sobre la Luna, y las pestañas en una barra lateral a la izquierda"
+    },
+    "rev:zen:slides[0].credit[0]": {
+      "h": "0ab9772f2aab",
+      "t": "Tripulación del Apolo 17 de la NASA"
+    },
+    "rev:zen:slides[0].credit[1]": {
+      "h": "23a3bd8b5611",
+      "t": "Bill Anders, NASA"
     }
   }
 }

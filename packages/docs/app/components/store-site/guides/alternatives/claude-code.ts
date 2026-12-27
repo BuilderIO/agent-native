@@ -141,12 +141,12 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           "**You can keep working in the same project when you change models.** One developer switches models depending on the task and the limits of each plan.",
         good: [
           "**You can start for free.** OpenCode offers free models, and its maker lists more than 200 model providers. One developer says they’ve built working products with those and an occasional paid subscription.",
-          "**You can use a model on your own computer.** One developer reports using OpenCode with Ollama for this. Try a task you know well before trusting a new model with a bigger job.",
+          "**You can use a model on your own computer.** One developer reports using OpenCode with Ollama for this.",
           "**You can keep project instructions.** OpenCode says it normally reads CLAUDE.md if the folder has no AGENTS.md. Its Claude Agent mode skips those Claude Code instructions.",
         ],
         bad: [
-          "**A local model can struggle.** One developer says their model stopped in the middle of jobs, so check the changes and run your tests before you move on.",
-          "**Free models have different terms.** OpenCode lists how each provider can use what you send. Check before you open a client’s project.",
+          "**A local model can struggle.** One developer says their model stopped in the middle of jobs.",
+          "**Free models have different terms.** OpenCode lists how each provider can use what you send.",
           "**Overnight jobs need a computer that stays on.** OpenCode shows how to run its server on another machine. You have to look after that machine yourself.",
         ],
         quotes: [
@@ -189,7 +189,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you make OpenCode ask before it edits files?",
-            a: "**Yes.** OpenCode says you can require approval for edits and commands separately. Check the order of your rules because the last match wins.",
+            a: "**Yes.** OpenCode says you can require approval for edits and commands separately. The last matching rule wins.",
             sources: [
               [
                 "OpenCode’s permissions",
@@ -302,7 +302,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       caption:
         "All three work directly on your code, so there’s no project file to convert. Each app has its own way to set up permissions, skills and hooks.",
     },
-    body: "**Check permission rules after moving.** In OpenCode the last matching rule wins. **Overnight jobs differ:** Claude cloud tasks and Codex Cloud sessions run while your computer is off, and OpenCode needs a machine you keep on.",
+    body: "**In OpenCode the last matching permission rule wins.** **Overnight jobs differ:** Claude cloud tasks and Codex Cloud sessions run while your computer is off, and OpenCode needs a machine you keep on.",
     evidence: {
       label: "Claude Code’s permission modes",
       href: "https://code.claude.com/docs/en/permission-modes",

@@ -1,30 +1,48 @@
 ---
 title: "用模組自訂應用程式"
-description: "尋找一個模組，改變應用程式的外觀或運作方式，之後可以移除它，或向 AI 代理描述你自己的變更。"
+description: "尋找能改變應用程式外觀或功能的模組，之後可以移除，也可以向 AI 代理描述你想要的變更。"
 ---
 
 # 用模組自訂應用程式 {#customize-an-app-with-mods}
 
-模組會改變應用程式的外觀或運作方式。你可以[瀏覽現有模組](/apps/mods/)，或請 AI 代理為你製作一個。
+模組會改變應用程式的外觀或功能。[瀏覽模組](/apps/mods/)，或請 AI 代理幫你製作一個。
 
 ## 安裝模組 {#install-a-mod}
 
 1. [取得應用程式](/docs/desktop#local-apps-from-the-store)。
 2. 打開 **Apps & Mods → Mods**，搜尋你的應用程式。
-3. 按一下模組旁的 **Get**，如果系統提示，請連接 AI 帳號。
+3. 按模組上的 **Get**，如有要求，請連接 AI 帳號。
 
-![Mods 分頁中的 FigCraft Classic UI 模組，旁邊有 Get 按鈕。](/screenshots/mods-classic-ui.webp)
+![Mods 分頁列出 Excalidraw 模組，每個都有 Get 按鈕。](/screenshots/desktop-mods.webp)
 
-當 **Get** 變成 **Manage** 時，從 **My Apps** 開啟應用程式。例如，**Classic UI** 會把 FigCraft 的繪圖工具從視窗底部移到頂端。
+當 **Get** 變成 **Manage** 時，從 **My Apps** 開啟應用程式。例如，**Code window** 會在 Excalidraw 畫布上繪製語法上色的程式碼。
 
-![安裝 Classic UI 後，FigCraft 的繪圖工具位於頂端。](/store-preview/mods/figcraft-classic-tools.webp)
+![Excalidraw 畫板上的程式碼視窗，旁邊是打包清單和一張照片。](/store-preview/mods/excalidraw-code-window-result.webp)
 
-## 管理模組 {#manage-your-mods}
-
-打開 **Apps & Mods → Mods → Manage installed mods**。在模組旁選擇 **Manage**，再選擇 **Pause**（如果有）或 **Uninstall mod**。**Resume** 會重新啟用已暫停的模組。
+若要暫停或移除模組，請選擇 **Manage installed mods**，再選模組旁的 **Manage**。
 
 ## 製作自己的模組 {#make-your-own-mod}
 
-選擇 **Apps & Mods → Mods → Make a mod**，選取你的應用程式，並描述你想要的變更。例如，「在縮放比例旁新增一個按鈕，按一下就能將畫布重設為 100%。」
+選擇 **Make a mod**，挑一個應用程式並描述變更。例如，「在縮放比例旁新增一個按鈕，按一下就能將畫布重設為 100%。」
 
-在你的應用程式中試用它。若要調整，請要求另一項變更。若要還原，請在較早的版本上選擇 **App options → History → Restore**。這也會復原之後的變更。
+![Make a mod 選單列出可選擇的應用程式。](/screenshots/desktop-make-mod.webp)
+
+若要還原，請在較早的版本上選擇 **App options → History → Restore**。這也會復原之後的變更。
+
+## 儲存自己應用程式中的變更 {#your-own-app}
+
+這適用於你自己開發的應用程式，即使它不在 Apps & Mods 中。你需要以 Git 管理並連接 GitHub 的程式碼、一個程式設計代理，以及[模組技能](/docs/skills#skills)。請代理做一項變更，試用後說：
+
+```text
+Use an-mod to save that change as a mod called count-words.
+```
+
+之後可以請它把模組加到另一份副本，或將它移除。指令請見[建立與發布模組](/docs/mod-cli-publish/)和[尋找與疊加模組](/docs/mod-cli-stack/)。
+
+## 使用自訂前端 {#custom-frontend}
+
+你可以載入自己建置的桌面應用程式介面。連線、設定和執行中的代理都會保留。內建前端的程式碼未公開，因此主要適用於拿到建置版本的人。
+
+選擇 **View → Use Custom Frontend…**（在 Windows 和 Linux 上按 **Alt** 顯示選單），再選擇資料夾或伺服器位址。若要切回，請選擇 **View → Restore Bundled Frontend**。
+
+只使用你信任的程式碼。自訂前端能讀取你的對話、存取已連接的電腦並執行指令，之後對它的任何變更也一樣。

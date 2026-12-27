@@ -21,8 +21,8 @@
       "t": "**元の uBlock Origin はもう動作しません。** Chrome は最も侵入度の高い広告だけを自動で取り除くため、残りには新しく制限されたブロッカーが必要です。"
     },
     "alt:google-chrome:orig.slides[0].alt": {
-      "h": "e9cbf3c155aa",
-      "t": "上にタブ5つがあり、そのうち3つが青い Winter trip タブグループにある Google Chrome で、架空の Larkhollow Journal 記事と海岸の灯台の写真を表示しています"
+      "h": "2957cef5e71a",
+      "t": "2 つの NASA ページを並べた Google Chrome。ザンベジ川デルタのそばにレナデルタの航空写真。"
     },
     "alt:google-chrome:orig.rev.intro": {
       "h": "8faca5ee22f0",
@@ -141,20 +141,16 @@
       "t": "**Brave には独自の同期があります。** タブを電話で見たい場合、そこにも Brave が必要です。人間であることの確認を多く見るようになったと報告する人もいます。"
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
+      "h": "8d8b2c6a7a82",
+      "t": "Shields パネルをローカルのスケジュール ページの上に開いた Brave で、Shields が有効で、トラッカー 5 件、広告、その他がブロックされていることと、展開した詳細オプションが表示されています。"
+    },
+    "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
       "t": "左サイドバーにタブ5つがあり、架空の雑誌 Larkhollow Journal と、湖、山の頂上、海岸の灯台の写真を表示する Brave"
     },
-    "alt:google-chrome:app:brave.slides[1].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave での架空の Harbor picnic ノートページ。ページが色付きカードを過ぎて下にスクロールし、止まり、また上に戻ります。"
-    },
-    "alt:google-chrome:app:brave.slides[1].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave での架空の Harbor picnic ノートページ。ページが色付きカードを過ぎて下にスクロールし、止まり、また上に戻ります。"
-    },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "24924880501c",
-      "t": "ローカルの Larkhollow Journal ページの上に Shields パネルが開いた Brave で、Shields がオン、ブロックされたトラッカー、広告などを示しています (0件)"
+      "h": "77c9ffa1c576",
+      "t": "Brave での架空の Harbor picnic ノートページ。ページが色付きカードを過ぎて下にスクロールし、止まり、また上に戻ります。"
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -185,8 +181,8 @@
       "t": "**一部のサイトは追加の確認を求めます。** 以前は問題なく訪問していたサイトが、人間であることを証明するよう求め始めたと言います。"
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "988d5ed2e1a5",
-      "t": "**切り替える前に保存したパスワードを確認してください。** Brave から必要なサイトにサインインできるようになるまで、Chrome を使える状態にしておいてください。"
+      "h": "9cac81773b86",
+      "t": "**保存したパスワードは Chrome から Brave へ移りません。** Brave から必要なサイトにサインインできるようになるまで、Chrome を使える状態にしておいてください。"
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",
@@ -273,8 +269,8 @@
       "t": "**各プロジェクトに独自のタブ一式があります。** 1つのウィンドウに最大4ページを置いたり、場所を失わずにリンクをのぞいたりできます。"
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "098ab001d359",
-      "t": "**まず拡張機能と動画配信サイトを確認してください。**Zen には Firefox アドオンが必要で、スマートフォンアプリはありません。確認したリリースでは動画配信に問題がありました。Zen によると、バージョン 1.28b で保護された動画に関する問題が修正されています。"
+      "h": "4f6b46a15eab",
+      "t": "**Zen では Chrome 拡張機能ではなく Firefox アドオンが必要で、モバイルアプリはありません。** レビューしたリリースではストリーミングに問題がありました。Zen は、後続リリースで保護付き動画を修正するとしています。"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -287,14 +283,6 @@
     "alt:google-chrome:app:zen.slides[0].credit[1]": {
       "h": "23a3bd8b5611",
       "t": "NASA／ビル・アンダース"
-    },
-    "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Zen での架空の Harbor Home ページで、左にサイドバーのタブがあります。ページが番号付きメモを下にスクロールし、止まり、上に戻ります。"
-    },
-    "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Zen での架空の Harbor Home ページで、左にサイドバーのタブがあります。ページが番号付きメモを下にスクロールし、止まり、上に戻ります。"
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
@@ -313,16 +301,16 @@
       "t": "**場所を失わずにリンクを確認できます。** Glance は今いるページの上に開きます。閉じるか、タブとして保持します。最大4ページも並べられます。"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "33df6f3de8a5",
-      "t": "**アップデート後はストリーミングサイトを確認してください。** Zen はバージョン 1.28b で、再生できなかった保護された動画と音楽を修正したと言っています。私たちは 1.27.1b をレビューしており、その修正はテストしていません。"
+      "h": "ffc2afcea0cc",
+      "t": "**レビューしたリリースでは保護付き動画と音楽が再生されませんでした。** Zen は後続リリースで修正するとしていますが、その修正はテストしていません。"
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**Zen の電話アプリはありません。** 電話では同じ Mozilla アカウントで Firefox を使えます。"
     },
     "alt:google-chrome:app:zen.rev.bad[2]": {
-      "h": "89bee1b7cd6e",
-      "t": "**まず日常のサイトを試してください。** インタラクティブなサイトが Zen で見た目が間違っていたと言います。メモリを使うことがあると言います。"
+      "h": "fe236be93f16",
+      "t": "**ある人については Zen でインタラクティブなサイトの見え方がおかしく、別の人については Zen がメモリを消費することがありました。**"
     },
     "alt:google-chrome:app:zen.rev.q[0].text": {
       "h": "ebf48108fc57",
@@ -449,8 +437,8 @@
       "t": "パスワードをエクスポートする Google の手順"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "b0e74f03dda3",
-      "t": "**Brave、Zen、Firefox では Chrome のブックマークをインポートできます。**まず拡張機能とパスワードを確認してください。"
+      "h": "8452f4c8a55a",
+      "t": "**Brave、Zen、Firefox は Chrome のブックマークをインポートします。** 拡張機能とパスワードは一緒に移りません。"
     },
     "alt:google-chrome:compat.table.caption": {
       "h": "08c088797943",
@@ -509,8 +497,8 @@
       "t": "米国議会図書館、キャロル・M・ハイスミス・アーカイブ"
     },
     "alt:google-chrome:cred[1].text": {
-      "h": "2a3cf956b3d0",
-      "t": "これは自分たちのテストページなので、Brave の Shields パネルにはブロック数が 0 と表示されています。"
+      "h": "6c5b14f942db",
+      "t": "当社の2つのサンプルページでは、BraveのShieldsパネルがHarbor Ferriesでブロックされたアイテムを5個、Larkhollow Journalで0個と表示しています。"
     },
     "orig:google-chrome:plans": {
       "h": "97939fb1a9be",
@@ -561,8 +549,8 @@
       "t": "Brave は Chrome の主な機能を備え、Chrome にないブロック機能も追加しています。**Google アカウントとの連携は再現できません。**\n\nZen はタブ整理に強い、ひと味違うブラウザですが、スマートフォンアプリはありません。Firefox は Mozilla のアドオンと同期機能を備え、インターフェースは異なります。"
     },
     "cmp:google-chrome:takeaway": {
-      "h": "dcce3998f39e",
-      "t": "パスワードやスマートフォン、仕事用ツールを Google アカウントでまとめて管理している場合や、職場がブラウザーを管理している場合は、**Chrome を使い続けましょう**。\n\n広告をできるだけ表示させたくないなら、Brave に切り替えましょう。**Chrome ウェブストアの拡張機能をインストールできます**。Chrome もインストールしたままにして、よく使うサイトが問題なく使えるか確認できます。\n\nタブを開きすぎてしまうことが主な悩みで、主にパソコンで作業するなら、Zen に切り替えましょう。ブラウザーで動画を視聴する場合は、まずバージョン 1.28b 以降で利用するサービスを確認してください。"
+      "h": "71d55a84afb1",
+      "t": "**Chrome を使い続けてください**。パスワードも携帯電話も仕事もすべて Google アカウントを通っている場合、または雇用主がブラウザを管理している場合に適しています。\n\n広告をなくしたいだけなら Brave へ移行してください。**Chrome Web Store から拡張機能をインストールできます**。依存しているサイトを確認する間は Chrome をインストールしたままにしておけます。\n\n本当の問題がタブが多すぎることであり、主にコンピューターで作業するなら Zen へ移行してください。レビューしたリリースでは保護付き動画と音楽が再生されませんでしたが、Zen は後続リリースで修正するとしています。"
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -847,6 +835,22 @@
     "gr:alternatives/google-chrome:Zen:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
+    },
+    "alt:google-chrome:orig.slides[2].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "上にタブ5つがあり、そのうち3つが青い Winter trip タブグループにある Google Chrome で、架空の Larkhollow Journal 記事と海岸の灯台の写真を表示しています"
+    },
+    "alt:google-chrome:app:brave.slides[2].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "Brave での架空の Harbor picnic ノートページ。ページが色付きカードを過ぎて下にスクロールし、止まり、また上に戻ります。"
+    },
+    "orig:google-chrome:win.alt": {
+      "h": "e9cbf3c155aa",
+      "t": "上にタブ5つがあり、そのうち3つが青い Winter trip タブグループにある Google Chrome で、架空の Larkhollow Journal 記事と海岸の灯台の写真を表示しています"
+    },
+    "alt:google-chrome:orig.slides[1].alt": {
+      "h": "3bd08af3bb3b",
+      "t": "左サイドバーにタブが並び、NASA Earth Observatory ページを表示した Google Chrome"
     }
   }
 }

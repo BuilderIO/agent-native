@@ -13,6 +13,10 @@ export function attachVideo(
   update: (paused: boolean) => void,
   /** The browser wants a tap first. The clip's address is in `video.src`. */
   refused?: () => void,
+  join?: (
+    video: HTMLVideoElement,
+    select: (active: boolean) => void,
+  ) => { claim(): void; leave(): void },
 ) {
   if (!("IntersectionObserver" in window) || !("matchMedia" in window)) return;
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -21,6 +25,7 @@ export function attachVideo(
     .connection;
   let near = false;
   let visible = false;
+  let selected = !join;
   let stopped = false;
   let failed = false;
   let disposed = false;
@@ -75,7 +80,13 @@ export function attachVideo(
         }, error);
       }
     }
-    if (!visible || document.hidden || stopped || !video.hasAttribute("src")) {
+    if (
+      !selected ||
+      !visible ||
+      document.hidden ||
+      stopped ||
+      !video.hasAttribute("src")
+    ) {
       video.pause();
       return;
     }
@@ -111,12 +122,19 @@ export function attachVideo(
     },
     { threshold: [0, 0.001] },
   );
+  const group = join?.(video, (active) => {
+    selected = active;
+    sync();
+  });
   const toggle = (event: MouseEvent) => {
     event.preventDefault();
     event.stopPropagation();
     stopped = !video.paused;
     // Pressing play skips the wait for a clip that just came into view.
-    if (!stopped) chosen = near = true;
+    if (!stopped) {
+      group?.claim();
+      chosen = near = true;
+    }
     sync();
   };
   const show = () => {
@@ -160,6 +178,7 @@ export function attachVideo(
   playing.observe(video);
   return () => {
     disposed = true;
+    group?.leave();
     ready();
     window.clearTimeout(retry);
     window.clearTimeout(settle);

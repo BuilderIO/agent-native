@@ -29,8 +29,8 @@
       "t": "Si vous utilisez InDesign, **les cadres de texte et les styles de paragraphe vous sembleront familiers**. Dessinez un cadre pour chaque colonne et appliquez un style pour garder une typographie cohérente sur toute la double page."
     },
     "rev:designcraft:result": {
-      "h": "db74585c6fb1",
-      "t": "Reliez les cadres et une modification tardive peut couler dans la colonne suivante. Vous pouvez aussi déplacer une image sur la page et regarder le texte s’adapter autour d’elle."
+      "h": "1e8e2ea27b8c",
+      "t": "Reliez les cadres et une modification tardive se propage directement dans la colonne suivante à travers la double page."
     },
     "rev:designcraft:snag": {
       "h": "7bf8a991be11",
@@ -81,12 +81,12 @@
       "t": "**Transfert vers InDesign peu fiable.** Seulement 5 mises en page sur 16 ont été récupérées intactes dans InDesign."
     },
     "rev:designcraft:v.bad[2]": {
-      "h": "9c6795c24aef",
-      "t": "**Vérifiez les dégradés avant l’impression.** Un utilisateur a vu apparaître des bandes grises ou brunes dans des dégradés bleus d’un fichier PDF/X-1a."
+      "h": "e1a97b05c534",
+      "t": "**Les dégradés bleus peuvent présenter des bandes en PDF/X-1a.** Un utilisateur a signalé des bandes grises ou brunes dans des dégradés bleus exportés en PDF/X-1a."
     },
     "rev:designcraft:win.alt": {
-      "h": "5438e662bd48",
-      "t": "Une page de magazine intitulée Ripe at last dans DesignCraft, avec une nature morte peinte et des colonnes de texte disposées autour"
+      "h": "628393c9275c",
+      "t": "Double page d’un magazine intitulée Notes on the Grid dans DesignCraft, avec des colonnes de texte liées, une citation en exergue et les paramètres Text Frame à droite"
     },
     "rev:designcraft:slides[0].alt": {
       "h": "7107a9ec2b5b",
@@ -129,8 +129,8 @@
       "t": "Ce que vous fournissez"
     },
     "rev:designcraft:compat.table.takeaway": {
-      "h": "1429931733b3",
-      "t": "Pour transférer une version modifiable, envoyez un exemple accompagné d’un PDF afin que votre collègue puisse voir exactement à quoi les pages doivent ressembler."
+      "h": "e4614c12c0bf",
+      "t": "**Seules 5 mises en page IDML retournées sur 16 correspondaient dans InDesign**, et aucune des neuf comportant des images liées n’a réussi."
     },
     "rev:designcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "Les blocs liés vous évitent de couper et coller des paragraphes entre les pages. Quand nous avons ajouté une ligne en haut, le texte supplémentaire a continué directement dans le bloc suivant."
     },
     "rev:designcraft:story:missing-text.b[2].t[0]": {
-      "h": "6fdd14104389",
-      "t": "Un article peut quand même manquer de place à la fin du dernier bloc. Après une modification importante, vérifiez la dernière phrase, surtout si le nombre de pages est fixé."
+      "h": "dbd69370202f",
+      "t": "Un article peut toujours manquer de place à la fin du dernier bloc lorsque le nombre de pages est fixe, ce qui coupe la fin."
     },
     "rev:designcraft:story:missing-text.clip.alt": {
       "h": "045617fba3c2",
@@ -181,16 +181,16 @@
       "t": "Puis-je réutiliser une ancienne mise en page InDesign ?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "c557f8e3788c",
-      "t": "**Attendez-vous à réparer du texte manquant.** L'outil d'import séparé de DesignCraft peut ouvrir les fichiers .indd, mais chacun de ceux essayés a perdu du texte."
+      "h": "e6396b78187c",
+      "t": "**Les fichiers .indd importés perdaient du texte.** L’outil d’importation séparé de DesignCraft a ouvert les quatre fichiers que nous avons essayés, et chacun a perdu du texte."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "bca7b9802a8e",
-      "t": "Les polices manquantes provoquent un débordement de texte répandu, et les cadres peuvent toujours tronquer le texte même lorsque les polices et images originales sont installées."
+      "h": "a367b6a2c21f",
+      "t": "Des polices manquantes peuvent provoquer un débordement de texte généralisé, et les blocs peuvent toujours couper le texte même lorsque les polices et les images d’origine sont installées."
     },
     "rev:designcraft:story:open-indd.b[2].t[0]": {
-      "h": "fc7d9cac4066",
-      "t": "Enregistrez un PDF avant de perdre l’accès à InDesign afin de pouvoir vérifier chaque page. Gardez une copie séparée de toutes les notes de fin, que DesignCraft supprime sans avertissement."
+      "h": "9d65bd36ba64",
+      "t": "DesignCraft supprime aussi les notes de fin sans avertissement, et il ne peut pas enregistrer à nouveau en .indd."
     },
     "rev:designcraft:story:open-indd.b[3].t[0]": {
       "h": "0e238a86cb4d",
@@ -217,8 +217,8 @@
       "t": "Pour un logo ou un numéro de page récurrent, placez-le sur une page parente. Déplacez-le une fois et la modification s’applique à toutes les pages qui utilisent cette mise en page."
     },
     "rev:designcraft:story:styles.b[4].t[0]": {
-      "h": "5d6eed8693ea",
-      "t": "Vérifiez l’ajustement après avoir changé un style. Un titre plus grand peut laisser moins de place à l’image ou au paragraphe d’ouverture."
+      "h": "042e18c28564",
+      "t": "Un style de titre plus grand peut pousser le texte hors de son bloc ou laisser moins de place à côté d’une image."
     },
     "rev:designcraft:story:data-merge.heading": {
       "h": "8c3287592cb2",
@@ -229,20 +229,20 @@
       "t": "**Pour les lettres ou les invitations personnalisées, continuez à utiliser InDesign.** Nous n’avons pas pu sélectionner notre liste d’adresses dans la fusion de données de DesignCraft, et donc pas produire les exemplaires individuels."
     },
     "rev:designcraft:story:data-merge.b[1].t[0]": {
-      "h": "dac0d03a4abe",
-      "t": "Si vous avez l’application de bureau distincte, commencez par tester quelques adresses. L’importation CSV est indiquée, mais nous n’avons pas vérifié qu’elle permet d’envoyer un courrier complet."
+      "h": "699983f561d9",
+      "t": "L’application de bureau séparée de DesignCraft indique l’importation CSV, même si nous n’avons pas vérifié qu’elle permet de mener un publipostage à terme."
     },
     "rev:designcraft:story:print-pdf.heading": {
       "h": "2304fc9fe75e",
       "t": "DesignCraft peut-il créer un PDF pour une imprimerie ?"
     },
     "rev:designcraft:story:print-pdf.b[0].t[0]": {
-      "h": "227567725e3c",
-      "t": "**Oui, mais demandez à l’imprimeur quel standard PDF il accepte.** Vous devez choisir vous-même PDF/X-1a ou PDF/X-4, même avec le préréglage Impression commerciale."
+      "h": "33eab6c21876",
+      "t": "**Oui, même si vous devez sélectionner vous-même PDF/X-1a ou PDF/X-4.** Le préréglage Commercial Printing ne choisit pas automatiquement une norme PDF/X."
     },
     "rev:designcraft:story:print-pdf.b[1].t[0]": {
-      "h": "ee9528a05f19",
-      "t": "Un PDF importé ou une mise en page avec des couleurs RVB peut échouer au contrôle PDF/X-4. Si vous utilisez PDF/X-1a, commandez d’abord une épreuve, surtout pour les ciels ou les autres dégradés doux."
+      "h": "46d16c132f37",
+      "t": "Un PDF placé ou des couleurs RGB dans la mise en page peuvent échouer au contrôle PDF/X-4. PDF/X-1a convertit automatiquement le RGB, même si un utilisateur a signalé des bandes grises ou brunes dans des dégradés bleus."
     },
     "rev:designcraft:qa[0][0]": {
       "h": "64a65ac7793f",
@@ -273,8 +273,8 @@
       "t": "DesignCraft est-il prêt pour des travaux d’impression payants ?"
     },
     "rev:designcraft:qa[2][1]": {
-      "h": "1ccf1496d62a",
-      "t": "**DesignCraft est encore en préalpha.** Commencez par un petit projet et vérifiez une épreuve imprimée avant de lancer un tirage complet."
+      "h": "50d02b6d8402",
+      "t": "**DesignCraft est toujours en pré-alpha.** Seuls 5 échanges IDML sur 16 sont revenus intacts, les couleurs RGB peuvent échouer aux contrôles PDF/X-4, et PDF/X-1a présente un bug signalé de bandes dans les dégradés."
     },
     "rev:designcraft:qa[2][2]": {
       "h": "f7b8528380d0",
@@ -285,8 +285,8 @@
       "t": "Puis-je ouvrir mes anciennes mises en page dans DesignCraft après avoir résilié InDesign ?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "4d2203cd20fd",
-      "t": "**Enregistrez des copies PDF avant d’annuler** pour repérer les textes manquants ou les sauts de ligne modifiés. L’outil d’importation distinct peut lire les fichiers .indd sans qu’InDesign soit installé, mais nous n’avons pas essayé de les ouvrir dans l’application disponible ici."
+      "h": "9059bda8f7ab",
+      "t": "**Chaque fichier .indd que nous avons importé a perdu du texte**, et DesignCraft supprime les notes de fin sans avertissement. Son outil d’importation séparé lit les .indd sans InDesign installé, même si nous n’avons pas essayé l’importation .indd dans la version disponible ici."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -309,8 +309,8 @@
       "t": "DesignCraft enregistre-t-il mon travail de façon fiable ?"
     },
     "rev:designcraft:qa[5][1]": {
-      "h": "9c895db1d697",
-      "t": "**Enregistrez manuellement et rouvrez une copie avant de vous lancer dans un long projet.** L’application disponible ici perd les modifications non enregistrées, et un utilisateur a signalé qu’un long document s’ouvrait, mais ne pouvait pas être enregistré."
+      "h": "02940ffc857e",
+      "t": "**Les modifications non enregistrées sont perdues dans l’application disponible ici**, et un utilisateur a signalé un long document qui s’ouvrait mais ne voulait pas s’enregistrer."
     },
     "rev:designcraft:qa[5][2]": {
       "h": "039cf9db6f6d",
@@ -377,16 +377,16 @@
       "t": "GitHub, 2026"
     },
     "rev:designcraft:note:open-and-save-idml": {
-      "h": "03837a09836c",
-      "t": "Les deux applications échangent des mises en page au format IDML. Gardez une copie séparée de vos notes de fin, car DesignCraft les supprime lors de l’importation."
+      "h": "8e38faccae10",
+      "t": "Les deux applications échangent des mises en page via IDML, même si DesignCraft supprime les notes de fin à l’importation sans avertissement."
     },
     "rev:designcraft:note:text-that-flows-from-frame-to-frame": {
       "h": "f57cbb111a2b",
       "t": "Les deux applications font passer le texte d’un bloc lié à l’autre. Dans DesignCraft, reliez-les manuellement pour éviter les pages en trop."
     },
     "rev:designcraft:note:pdf-x-files-for-printers": {
-      "h": "e70ca7f9bdbe",
-      "t": "DesignCraft peut signaler les couleurs RGB dans les fichiers PDF/X-4. Vérifiez les dégradés sur une épreuve imprimée avant de lancer un tirage complet."
+      "h": "8e73f9c8eaba",
+      "t": "DesignCraft peut signaler les couleurs RGB dans les fichiers PDF/X-4, et un utilisateur a signalé des bandes dans les dégradés bleus avec PDF/X-1a."
     },
     "orig:indesign:plans": {
       "h": "bc85f6774933",
@@ -469,8 +469,8 @@
       "t": "Les deux applications permettent de prévisualiser une couleur d’impression à la fois, y compris les tons directs."
     },
     "rev:designcraft:note:epub-books": {
-      "h": "8c3ae2c1a4f1",
-      "t": "Les deux applications exportent au format EPUB. Dans DesignCraft, les deux chapitres sont apparus dans le sommaire après avoir marqué les titres comme h1, activé Split Document et effectué la séparation par balises d’exportation. Dans DesignCraft, les pages à mise en page fixe deviennent des images. Vérifiez donc séparément l’ordre de lecture."
+      "h": "71465deef666",
+      "t": "Les deux applications exportent en EPUB. Dans DesignCraft, les deux chapitres sont apparus dans la table des matières une fois que nous avons marqué les titres comme h1, activé Split Document et divisé selon les balises d’exportation. Dans DesignCraft, les pages fixes s’exportent sous forme d’images plutôt que de texte actif."
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
       "h": "047787fbad0d",

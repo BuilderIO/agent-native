@@ -1234,6 +1234,8 @@ const arSA = {
     photocraftIntro:
       "حرّر الصور باستخدام الطبقات والأقنعة. أضف إلى PhotoCraft عبر Agent-Native فاصلًا يمكنك سحبه لمقارنة تعديلاتك بإصدار سابق.",
     modDetail: {
+      modRequest: "اطلب من وكيلك «أضف تعديل {{mod}} إلى {{app}}».",
+      customizeQuestion: "هل يمكنني تخصيص التطبيق؟",
       about: "حول {{app}}",
       more: "تعديلات أخرى لتطبيق {{app}}",
       alternativeInfo:
@@ -1521,11 +1523,12 @@ const arSA = {
     evidence: "اقرأ التعليقات",
     love: "يحبّ المستخدمون",
     miss: "يفتقد المستخدمون",
-    countedOne: "تعليق من شخص واحد. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
+    countedOne:
+      "تجربة واحدة من مستخدم واحد. الحد الأدنى للتقييم هو {{reportsNeeded}} من تجارب المستخدمين.",
     countedMany:
-      "{{count}} من التعليقات عن تجربة فعلية. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
-    reportsCount: "{{total}} من التعليقات",
-    reportsCountOne: "{{total}} تعليق",
+      "عدد التجارب المباشرة {{count}}. الحد الأدنى للتقييم هو {{reportsNeeded}} من تجارب المستخدمين.",
+    reportsCount: "{{total}} من تجارب المستخدمين",
+    reportsCountOne: "تجربة مستخدم واحد ({{total}})",
     twoRecent:
       "وجدنا تجربتين حديثتين فقط من مستخدمين فعليين، وهذا لا يكفي لمنح تقييم.",
     mobileReports:
@@ -1945,6 +1948,10 @@ const arSA = {
     viewAllApps: "عرض جميع التطبيقات",
   },
   homepage: {
+    apps: {
+      title: "تطبيقات مبنية باستخدام Agent-Native",
+      compare: "قارن مع Next.js وRemix وAstro",
+    },
     hero: {
       title: "إطار العمل للتطبيقات التي تتكيّف مع كل مستخدم",
       bodyLine1: "يمكن لأي شخص تخصيص أي جزء من تطبيقك بالتعديلات.",
@@ -4079,7 +4086,6 @@ const arSA = {
   nav: {
     mods: "التعديلات",
     cli: "CLI",
-    customFrontend: "واجهة مخصصة",
     legacyApps: "التطبيقات القديمة",
     headlessApps: "تطبيقات بلا واجهة",
     modStart: "البدء السريع",
@@ -4236,7 +4242,7 @@ const arSA = {
     workspaceGovernance: "حوكمة مساحة العمل",
     recurringJobs: "وظائف متكررة",
     automations: "الأتمتة",
-    modYourApp: "تعديل تطبيقك الخاص",
+    compareFrameworks: "مقارنة أطر العمل",
     dataPrograms: "برامج البيانات",
     multiAppWorkspaces: "مساحات عمل متعددة التطبيقات",
     onboardingApiKeys: "Onboarding ومفاتيح API",
@@ -4407,8 +4413,6 @@ const arSA = {
     sourceLink: "مجاني ومفتوح المصدر",
   },
   speed: {
-    imageShrinkersTimed:
-      "قِسنا سرعة Squoosh وMAZANOKE بصورة دقتها 51 ميغابكسل، ومهمة PNG هي التي تحدد درجتَي السرعة. استغرق Squoosh نحو ثانيتين وMAZANOKE نحو دقيقة و45 ثانية، لكن Squoosh يحافظ على كل بكسل، بينما يقلل MAZANOKE عدد الألوان. من دون هذه المهمة سيحصل Squoosh على C وMAZANOKE على A. قِسنا سرعة squoosh.app، وليس النسخة المعدّلة قليلًا التي يثبّتها زر «احصل عليه» لدينا. لم يكن TinyPNG ضمن هذا الاختبار.",
     pictureAppsTimed:
       "تقارن درجات السرعة لتطبيقَي InvokeAI وComfyUI بين هذين التطبيقين فقط، باستخدام النموذج نفسه على جهاز Mac نفسه. ومع ذلك استغرقت كل صورة دقيقة واحدة على الأقل في كليهما. قِسنا سرعة ComfyUI من الشيفرة العامة التي نشرها مطوّره بتاريخ 16 ديسمبر 2026، وليس النسخة المعدّلة التي يثبّتها زر «احصل عليه» لدينا. لم يكن Midjourney ضمن هذا الاختبار.",
     separateTests:

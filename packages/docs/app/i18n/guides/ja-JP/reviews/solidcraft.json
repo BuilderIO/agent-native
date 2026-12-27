@@ -37,12 +37,12 @@
       "t": "機能"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "6a9e84a5a616",
-      "t": "**移行する前にSTEPコピーを依頼してください。** SolidCraftはSOLIDWORKSのネイティブ部品ファイルを開けませんでした。STEPなら形状は編集できますが、元のスケッチとメイトは失われます。"
+      "h": "f515a54282f9",
+      "t": "**ネイティブのSOLIDWORKSパーツは開けませんでした。** STEPコピーを使えばSolidCraftで形状を編集できますが、元のスケッチとメイトは引き継がれません。"
     },
     "rev:solidcraft:takeaway": {
-      "h": "efaf5797362c",
-      "t": "**印刷する新しいパーツの設計に、SolidCraft を試してみましょう。** ケースやブラケットから始めて、寸法を変更し、外部に送る前に図面を確認してください。\n\n趣味のプロジェクトには、SOLIDWORKS の年額 $48 の Makers エディションもあります。商用版の SOLIDWORKS では、ネイティブ形式の Makers ファイルを開けません。\n\n**取引先がスケッチやアセンブリを修正する必要がある場合は、SOLIDWORKS を使い続けましょう。** STEP 形式のコピーには設計履歴が引き継がれません。\n\nフライス加工の切削計画が必要な場合、SOLIDWORKS はサブスクリプションで基本的なフライス加工に対応しています。FreeCAD も無料で使える選択肢です。"
+      "h": "24026ddb1091",
+      "t": "**印刷する予定の新しいパーツには、SolidCraftが向いています。** スケッチは編集可能なままで、STL、3MF、マルチビュー図面をエクスポートできますが、メッシュのエクスポート自体は私たちはテストしていません。\n\nホビー用途では、SOLIDWORKSから年額$48のMakersエディションも提供されています。商用版SOLIDWORKSでは、ネイティブのMakersファイルを開けません。\n\n**顧客があなたのスケッチやアセンブリを修正する必要がある場合は、SOLIDWORKSを使い続けてください。** STEPコピーでは設計履歴は引き継がれません。\n\nフライス盤の切削を計画する必要がある場合、SOLIDWORKSにはサブスクリプションに基本的なミリング機能が含まれます。FreeCADはその用途の無料選択肢です。"
     },
     "rev:solidcraft:feedback": {
       "h": "9008acde0202",
@@ -81,8 +81,8 @@
       "t": "**フライス加工には別のツールが必要です。** SOLIDWORKS はサブスクリプションで基本的なフライス加工に対応していますが、SolidCraft では加工機能は開発ロードマップに記載されています。"
     },
     "rev:solidcraft:perf": {
-      "h": "c5a1f6fb5075",
-      "t": "**重いSTEPアセンブリを開くときと書き出すとき、SolidCraftのほうがFreeCADよりはるかに軽快に感じられます。** モデル全体を拡大縮小するときはFreeCADのほうがわずかに速く感じられることがありますが、私たちがリサイズ中にクラッシュしたことがあるため、まず保存してください。\n\nSOLIDWORKSはWindowsでのみ動作するためここでは測定しておらず、速度は他のモデルで異なる場合があります。"
+      "h": "0b4ca7e3b9b6",
+      "t": "**重いSTEPアセンブリを開いてエクスポートするとき、SolidCraftはFreeCADよりもはるかに軽快に感じられます。** モデル全体をスケールするときはFreeCADの方がわずかに速かったものの、その作業中に1回クラッシュしました。\n\nSOLIDWORKSはWindowsでしか動作しないためここでは計測しておらず、速度は他のモデルで異なる場合があります。"
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -113,8 +113,8 @@
       "t": "SOLIDWORKS のパーツを取り込めますか？"
     },
     "rev:solidcraft:compat.body": {
-      "h": "984f11d2b284",
-      "t": "**読み込んだパーツに開いた面がないか確認してください。** SolidCraft によると、干渉チェックでは開いた面は対象外です。"
+      "h": "971247300d04",
+      "t": "**干渉チェックでは開いたサーフェスがスキップされます。** SolidCraftのSTEPガイドによれば、重なりのチェック対象は閉じたソリッドのみです。"
     },
     "rev:solidcraft:compat.evidence": {
       "h": "f004e6185d29",
@@ -141,8 +141,8 @@
       "t": "10件中0件の部品が開けました"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "d5e0b546d6ec",
-      "t": "ネイティブ部品（.sldprt）は開けず（10件中0件）、ネイティブアセンブリ（.sldasm）もサポートされていません。SOLIDWORKSを使えるうちに**STEPコピーを保存してください**。"
+      "h": "f516a85473ce",
+      "t": "ネイティブ・パーツ（.sldprt）は開けませんでした（10件中0件）。また、SolidCraftにはネイティブ・アセンブリ（.sldasm）の公式サポートはありません。代わりにSOLIDWORKSからの**STEPコピーが必要です**。"
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -157,16 +157,16 @@
       "t": "ドキュメントに記載された書き出し形式"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "d18b4c25d64e",
-      "t": "プリントする前に、スライサーでサイズを確認してください。どちらの書き出しもテストしていません。"
+      "h": "cfb8e2b8a7b1",
+      "t": "SolidCraftのファイル・ガイドに記載されていますが、STLや3MFのエクスポートをスライサーでテストしたことはありません。"
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
       "t": "ソリッドボディとして再度開けます"
     },
     "rev:solidcraft:compat.table.row[3].c[1]": {
-      "h": "46c631519583",
-      "t": "Agent-Nativeでは、⌘SはSolidCraft内に保存します。ローカルに .sc コピーを残すにはDownload designを使ってください。ダウンロードした .sc ファイルを再オープンしてもソリッド本体はそのままでした。"
+      "h": "b406bbfa044e",
+      "t": "Agent-Nativeでは、⌘SはSolidCraft内に保存するため、ローカルに.scコピーを残したい場合はDownload designを使ってください。私たちのファイルを再び開くと、ソリッド・ボディはそのまま保持されていました。"
     },
     "rev:solidcraft:story:revise-a-part.heading": {
       "h": "7a39147eb2f0",
@@ -189,8 +189,8 @@
       "t": "、面に厚みを付けてソリッドにしたりできます。複数サイズのブラケットを販売する場合は、1つのデザインに異なる寸法セットを保存できます。"
     },
     "rev:solidcraft:story:revise-a-part.b[2].t[0]": {
-      "h": "9f1c0635469c",
-      "t": "**アセンブリでは、部品同士の動きを確認しましょう。** STEP形式のコピーにはスケッチや拘束が含まれず、形状だけが保存されます。部品の固定を解除し、スライドまたは回転させたい箇所にジョイントを追加してください。"
+      "h": "bf1659871c70",
+      "t": "**インポートしたSTEPアセンブリは、ロックされた状態で始まります。** スケッチやメイトなしで読み込まれるため、Unlock Contentsを使って、パーツをスライドさせたり回転させたりすべき箇所にジョイントを追加してください。"
     },
     "rev:solidcraft:story:inspect-a-section.heading": {
       "h": "ea11a31f849f",
@@ -229,16 +229,16 @@
       "t": "。1回のリクエストで加えた変更は、まとめて元に戻せます。"
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "ffeedd6f3458",
-      "t": "アシスタントはまだ試していません。部品を作る前に寸法を確認してください。"
+      "h": "2c42576571fe",
+      "t": "私たちはアシスタント自体を試していないため、その寸法の正確さは確認していません。"
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
       "t": "プリントする部品を準備するにはどうすればよいですか？"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "bcb34b3b274d",
-      "t": "**書き出す前に、プリントしたい部品がすべて選択されていることを確認してください。** STLまたは3MFファイルを保存し、スライサーで寸法を確認します。"
+      "h": "76d9340bbb17",
+      "t": "**エクスポートには選択したボディのみが含まれます。** SolidCraftはスライサー向けにSTLまたは3MFファイルを保存します。"
     },
     "rev:solidcraft:story:3d-printing.b[1].t[0]": {
       "h": "85bb7b15b487",
@@ -413,8 +413,8 @@
       "t": "SOLIDWORKSでは、VisualizeはProfessionalとPremiumに含まれますが、Standardプランには含まれません。SolidCraftには、Renderワークスペースが組み込まれていると説明されています。"
     },
     "rev:solidcraft:note:interference": {
-      "h": "9d6428018cc1",
-      "t": "SolidCraftのSTEPガイドによると、干渉チェックでは開いた面は対象外です。まず読み込んだパーツに隙間がないか確認してください。"
+      "h": "6db2d171a595",
+      "t": "SolidCraftのSTEPガイドによれば、干渉チェックでは開いたサーフェスがスキップされるため、チェック対象は閉じたソリッドのみです。"
     },
     "rev:solidcraft:note:glb-export": {
       "h": "435326df8a4b",
@@ -465,8 +465,8 @@
       "t": "どちらもメッシュモデルを読み込み、作業の出発点にできます。"
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "f1ad16632eeb",
-      "t": "プリントする前に、スライサーで配置を確認してください。"
+      "h": "aa7cfa978fdb",
+      "t": "3Dプリンティング向けのエクスポートとして記載されていますが、スライサーでテストしたことはありません。"
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",
@@ -555,14 +555,6 @@
     "orig:solidworks:st:milling-simulation.img[0].alt": {
       "h": "b0f73bb1ab83",
       "t": "FreeCAD のシミュレーション画面。工具がポケットの上に上がり、角に細い帯状の削り残しが見えます"
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "2026年11月までの12か月のうち、SOLIDWORKSの更新日を確認できたのは2月、4月、7月、9月、11月の5か月でした。残りの7か月は確認できなかったため、評価はありません。"
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開情報なし"
     },
     "gr:reviews/solidcraft:SOLIDWORKS:Performance.s": {
       "h": "6dbfc791ce67",

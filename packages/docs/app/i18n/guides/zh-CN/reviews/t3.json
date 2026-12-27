@@ -216,10 +216,6 @@
       "h": "5f410d0f28cf",
       "t": "**可以。在 Git 项目中，打开新对话的模型选择器，然后按住 Shift 并点击多个模型。** 每个模型都会在自己的对话和项目副本中处理同一个提示，你可以自行比较结果。"
     },
-    "rev:t3:story:several-models.b[1].img[0].alt": {
-      "h": "621d21b9375e",
-      "t": "T3 Code 左侧显示对话列表，其中一个请求正由 Claude、Codex、Muse 和 Gemini 处理"
-    },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",
       "t": "来源："

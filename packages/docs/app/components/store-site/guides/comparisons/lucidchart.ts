@@ -337,7 +337,7 @@ export const lucidchart: GuideData = {
     ],
   },
   gridIntro:
-    "**Check how you’ll send diagrams back.** Lucidchart offers Visio export on paid plans. In draw.io that export requires the Atlassian edition.",
+    "**Visio export sits on paid plans.** Lucidchart offers it on paid plans, and in draw.io it requires the Atlassian edition.",
   feedback: [
     {
       name: "Lucidchart",
@@ -433,7 +433,7 @@ export const lucidchart: GuideData = {
     ],
     [
       "Can I open my Lucidchart files in a free app?",
-      "**draw.io can import Lucidchart JSON, but that file can be hard to get.** Its makers recommend copying and pasting the diagram with keyboard shortcuts. Check the connectors afterwards. Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Mermaid Live Editor or Excalidraw. We haven’t tested copying into draw.io or converting diagrams to Mermaid. Otherwise, save finished diagrams as PDF or SVG and redraw the ones you still change. Lucidchart exports SQL without relationships and drawDB reads SQL, but we haven’t verified the transfer.",
+      "**draw.io can import Lucidchart JSON, but that file can be hard to get.** Its makers recommend copying and pasting the diagram with keyboard shortcuts. Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Mermaid Live Editor or Excalidraw. We haven’t tested copying into draw.io or converting diagrams to Mermaid. Otherwise, save finished diagrams as PDF or SVG and redraw the ones you still change. Lucidchart exports SQL without relationships and drawDB reads SQL, but we haven’t verified the transfer.",
       "How to move Lucidchart diagrams to draw.io",
       "https://www.drawio.com/docs/manual/import/lucidchart-import/",
     ],
@@ -463,7 +463,7 @@ export const lucidchart: GuideData = {
     ],
   ],
   takeaway:
-    "Switch to Excalidraw if your diagrams start as conversations and speed matters more than polish.\n\nSwitch to Mermaid Live Editor if your diagrams belong in documents or code and change often.\n\nSwitch to drawDB if you mostly design databases.\n\nChoose draw.io for formal diagrams built from templates. Check imported labels before sharing.\n\n**Stay with Lucidchart if your team shares a library of formal diagrams**, needs its cloud and business icons, or trades Visio files. Visio export requires a paid plan.\n\nKeep the originals if you can’t afford to rebuild them.",
+    "Switch to Excalidraw if your diagrams start as conversations and speed matters more than polish.\n\nSwitch to Mermaid Live Editor if your diagrams belong in documents or code and change often.\n\nSwitch to drawDB if you mostly design databases.\n\nChoose draw.io for formal diagrams built from templates.\n\n**Stay with Lucidchart if your team shares a library of formal diagrams**, needs its cloud and business icons, or trades Visio files. Visio export requires a paid plan.\n\nKeep the originals if you can’t afford to rebuild them.",
   links: [
     {
       label: "Lucidchart export options",

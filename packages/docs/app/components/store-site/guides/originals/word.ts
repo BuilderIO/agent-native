@@ -40,7 +40,7 @@ export const word: OriginalGuide = {
       kind: "images",
       id: "word-file-layout",
       heading: "Will your Word files look the same?",
-      body: "**Check where the pages break.** WordCraft most often kept words near their original positions in the PDFs we compared with Word.\n\nLibreOffice Writer moved a first line to the previous page in one document. Some GenOffice Docs PDFs lost their letterhead, so check the first page too.\n\n**Keep the original when exchanging edits.** In a document saved by Writer, the footnotes started at 8 instead of 1.\n\nIn some ONLYOFFICE files, hidden comments lost their links to the page and words ran together in picture captions.",
+      body: "**WordCraft most often kept words near their original positions** in the PDFs we compared with Word.\n\nLibreOffice Writer moved a first line to the previous page in one document. Some GenOffice Docs PDFs lost their letterhead.\n\nIn a document saved by Writer, **the footnotes started at 8 instead of 1**.\n\nIn some ONLYOFFICE files, hidden comments lost their links to the page and words ran together in picture captions.",
       images: [
         {
           label: "Microsoft Word",
@@ -76,8 +76,8 @@ export const word: OriginalGuide = {
     {
       kind: "images",
       id: "wordcraft-pictures-and-tables",
-      heading: "What should you check in a WordCraft table?",
-      body: "WordCraft can repeat a heading on each page, merge cells and sort rows. **Check the column widths before sending a report.** People have reported widths shifting and trouble changing table styles.",
+      heading: "Can WordCraft keep a table’s layout?",
+      body: "WordCraft can repeat a heading on each page, merge cells and sort rows. People have reported **shifting column widths** and trouble changing table styles.",
       images: [
         {
           label: "WordCraft",

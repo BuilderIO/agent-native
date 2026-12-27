@@ -189,8 +189,8 @@
       "t": "**Los invitados pueden elegir una hora.** Pueden elegir entre las horas disponibles en Agent-Native Calendar."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "66238042b524",
-      "t": "**Comprueba las opciones antes de aceptar reservas de pago.** No pudimos confirmar si Agent-Native Calendar permite cobrar ni hacer preguntas personalizadas a los invitados."
+      "h": "32ac46b937d4",
+      "t": "**El cobro de pagos y las preguntas personalizadas no están confirmados.** No pudimos confirmar si Agent-Native Calendar te permite cobrar pagos o hacer a los invitados tus propias preguntas."
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -480,14 +480,6 @@
       "h": "f83d298e6751",
       "t": "Sin nota"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "Los anuncios de Google no indican qué actualizaciones llegaron a Calendar en la web durante cada uno de los meses que comprobamos."
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sin registro público"
-    },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
       "h": "ae8725e99c92",
       "t": "Preparamos una prueba con 5,000 eventos inventados para ambas apps, pero se detuvo en Google Calendar antes de que pudiéramos cronometrar la primera tarea. Así que aún no tenemos tiempos que comparar."
@@ -515,6 +507,14 @@
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "La imagen de Agent-Native Calendar se muestra con nuestro mod opcional Focus Blocks, no como una función integrada."
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "b1905f1a3ccb",
+      "t": "El mod Conflict Preview destaca la 1 PM como primera opción para cambiar Design Critique y evitar que coincida con una reunión sobre el presupuesto. La segunda opción es la 2 PM."
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "83af58472a77",
+      "t": "Se muestra con nuestro mod Conflict Preview."
     }
   }
 }

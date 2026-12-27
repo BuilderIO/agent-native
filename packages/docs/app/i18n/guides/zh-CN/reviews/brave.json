@@ -29,8 +29,8 @@
       "t": "**您的标签页组在 Brave 中看起来可以和 Chrome 差不多。**和 Chrome 一样，您可以为标签页组命名、将标签页移到侧边栏，或并排显示两个页面。"
     },
     "rev:brave:result": {
-      "h": "d9b705a72b16",
-      "t": "Brave 表示，您可以从 Chrome Web Store 安装扩展程序。迁移整个配置前，先试试您常用的扩展。"
+      "h": "5a26d8657cfa",
+      "t": "Brave 表示，您可以从 Chrome 网上应用店安装扩展程序。"
     },
     "rev:brave:snag": {
       "h": "2297df2ec097",
@@ -45,8 +45,8 @@
       "t": "**最大的区别在于安装广告拦截器之前会发生什么。**Chrome 只会过滤最烦人的广告，而 Brave 表示，Shields 默认会拦截第三方广告和跟踪器。"
     },
     "rev:brave:takeaway": {
-      "h": "a095106f0021",
-      "t": "**如果你喜欢 Chrome 的布局，又想少看广告，可以试试 Brave。**检查登录状态和工作中常用的网站时，先保留 Chrome。\n\n如果公司管理着你的 Chrome，或者你希望手机和电脑继续通过 Google 共享标签页，就继续使用 Chrome。\n\n如果你想为每个项目使用独立空间，而且可以使用 Firefox 附加组件，可以试试 Zen。"
+      "h": "b0eff4959ca5",
+      "t": "**喜欢 Chrome 版式又想少看广告，可以试试 Brave。** 密码不会从 Chrome 迁移到 Brave，所以刚开始登录还是留着 Chrome。\n\n若雇主统一管理 Chrome，或你希望手机与电脑继续通过 Google 共享标签页，就继续用 Chrome。\n\n若你想每个项目有独立空间并能使用 Firefox 加载项，可以试试 Zen。"
     },
     "rev:brave:feedback": {
       "h": "2f465d2421f3",
@@ -85,8 +85,8 @@
       "t": "**有些网站会要求额外验证。**一位用户表示，以前能直接打开的网站现在会要求他们证明自己不是机器人。"
     },
     "rev:brave:v.bad[2]": {
-      "h": "0e63101752b2",
-      "t": "**您的 Google Account 无法让两个浏览器保持同步。**将 Brave 设为主浏览器前，请确认您能登录工作中使用的网站。"
+      "h": "2f36037dbd38",
+      "t": "**你的 Google 账户不会让两个浏览器保持同步。** 密码和标签页不会通过它迁移。"
     },
     "rev:brave:v.bad[3]": {
       "h": "c0305b399838",
@@ -125,8 +125,8 @@
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "rev:brave:cred[1].text": {
-      "h": "2a3cf956b3d0",
-      "t": "Brave 的 Shields 面板显示拦截数为 0，因为这是我们自己的测试页面。"
+      "h": "6c5b14f942db",
+      "t": "在我们两个样例页面上，Brave 的 Shields 面板显示：Harbor Ferries 上有 5 项被拦截，Larkhollow Journal 上有 0 项。"
     },
     "rev:brave:cred[2].text": {
       "h": "bc6c3b1dbe24",
@@ -149,8 +149,8 @@
       "t": "迁移内容"
     },
     "rev:brave:compat.table.takeaway": {
-      "h": "69253ca8f5ac",
-      "t": "您的 Google Account 不会将密码和标签页带到 Brave，因此切换前请做好准备。"
+      "h": "710aa442d03f",
+      "t": "你的 Google 账户不会把密码和标签页带进 Brave。"
     },
     "rev:brave:compat.table.caption": {
       "h": "7490d038f7ea",
@@ -225,8 +225,8 @@
       "t": "你仍可能在 Brave 自带的起始页上看到广告。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "24924880501c",
-      "t": "Brave 打开了 Shields 面板，覆盖在本地 Larkhollow Journal 页面上，显示 Shields 已开启，并显示已拦截 0 个跟踪器、广告等内容"
+      "h": "8d8b2c6a7a82",
+      "t": "Brave 在本地日程页面上打开 Shields 面板，显示 Shields 已开启，已阻止 5 个跟踪器、广告等，并展开了高级选项"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
@@ -353,8 +353,8 @@
       "t": "我的 Chrome 扩展程序能用吗？"
     },
     "rev:brave:qa[3][1]": {
-      "h": "e19eb8d22830",
-      "t": "**Brave 表示，您可以从 Chrome 网上应用店安装扩展程序。**我们没有测试具体的扩展程序。请检查您工作中使用的扩展程序，尤其是密码管理器。"
+      "h": "9c7d4963e9d7",
+      "t": "**Brave 可以从 Chrome Web Store 安装扩展。** 单个扩展没有测试过，所以密码管理器在那里可能用不了。"
     },
     "rev:brave:qa[3][2]": {
       "h": "148dd6e284c7",

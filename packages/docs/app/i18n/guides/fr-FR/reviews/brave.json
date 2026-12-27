@@ -29,8 +29,8 @@
       "t": "**Vos groupes d’onglets peuvent avoir presque le même aspect dans Brave.** Comme dans Chrome, vous pouvez nommer un groupe, déplacer vos onglets dans une barre latérale ou afficher deux pages côte à côte."
     },
     "rev:brave:result": {
-      "h": "d9b705a72b16",
-      "t": "Brave indique que vous pouvez installer des extensions depuis le Chrome Web Store. Essayez celles dont vous dépendez avant de transférer toute votre configuration."
+      "h": "5a26d8657cfa",
+      "t": "Brave indique que vous pouvez installer des extensions depuis le Chrome Web Store."
     },
     "rev:brave:snag": {
       "h": "2297df2ec097",
@@ -45,8 +45,8 @@
       "t": "**La principale différence, c’est ce qui se passe avant même d’installer un bloqueur de publicités.** Chrome filtre uniquement les publicités les plus intrusives, tandis que Brave indique que Shields bloque par défaut les publicités et les traqueurs tiers."
     },
     "rev:brave:takeaway": {
-      "h": "a095106f0021",
-      "t": "**Essayez Brave si vous aimez l’interface de Chrome et souhaitez voir moins de publicités.** Gardez Chrome installé pendant que vous vérifiez vos connexions et les sites que vous utilisez au travail.\n\nRestez sur Chrome si votre employeur le gère ou si vous souhaitez continuer à partager vos onglets entre votre téléphone et votre ordinateur via Google.\n\nEssayez Zen si vous souhaitez un espace distinct pour chaque projet et que vous pouvez utiliser des modules complémentaires Firefox."
+      "h": "b0eff4959ca5",
+      "t": "**Essayez Brave si vous aimez la mise en page de Chrome et voulez moins de publicités.** Les mots de passe ne passent pas de Chrome à Brave, si bien que gardez Chrome pour les connexions au début.\n\nRestez avec Chrome si votre employeur le gère ou si vous voulez que votre téléphone et votre ordinateur continuent à partager les onglets via Google.\n\nEssayez Zen si vous voulez un espace séparé pour chaque projet et pouvez utiliser les extensions Firefox."
     },
     "rev:brave:feedback": {
       "h": "2f465d2421f3",
@@ -85,8 +85,8 @@
       "t": "**Certains sites demandent des vérifications supplémentaires.** Une personne indique que des sites qui s’ouvraient immédiatement lui demandent maintenant de prouver qu’elle est humaine."
     },
     "rev:brave:v.bad[2]": {
-      "h": "0e63101752b2",
-      "t": "**Votre compte Google ne synchronisera pas les deux navigateurs.** Vérifiez que vous pouvez vous connecter aux sites de votre travail avant de faire de Brave votre navigateur principal."
+      "h": "2f36037dbd38",
+      "t": "**Votre compte Google ne maintiendra pas la synchronisation entre les deux navigateurs.** Les mots de passe et les onglets ne passent pas par lui."
     },
     "rev:brave:v.bad[3]": {
       "h": "c0305b399838",
@@ -125,8 +125,8 @@
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "rev:brave:cred[1].text": {
-      "h": "2a3cf956b3d0",
-      "t": "Le panneau Shields de Brave indique 0 élément bloqué, car il s’agit de notre propre page de test."
+      "h": "6c5b14f942db",
+      "t": "Sur nos deux pages témoins, le panneau Shields de Brave indique 5 éléments bloqués sur Harbor Ferries et 0 sur Larkhollow Journal."
     },
     "rev:brave:cred[2].text": {
       "h": "bc6c3b1dbe24",
@@ -149,8 +149,8 @@
       "t": "Ce que vous pouvez transférer"
     },
     "rev:brave:compat.table.takeaway": {
-      "h": "69253ca8f5ac",
-      "t": "Votre compte Google ne transférera pas vos mots de passe ni vos onglets vers Brave. Pensez-y avant de changer de navigateur."
+      "h": "710aa442d03f",
+      "t": "Votre compte Google ne transportera pas vos mots de passe et vos onglets dans Brave."
     },
     "rev:brave:compat.table.caption": {
       "h": "7490d038f7ea",
@@ -225,8 +225,8 @@
       "t": "Vous pouvez tout de même voir des publicités sur la page de démarrage de Brave."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "24924880501c",
-      "t": "Brave avec le panneau Shields ouvert sur la page locale de Larkhollow Journal, indiquant que Shields est activé et que 0 traqueur, publicité et autre élément ont été bloqués"
+      "h": "8d8b2c6a7a82",
+      "t": "Brave avec le panneau Shields ouvert sur une page d’horaire locale, montrant Shields activé, 5 traceurs, des publicités et plus encore bloqués, et les options avancées développées"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
@@ -353,8 +353,8 @@
       "t": "Mes extensions Chrome fonctionneront-elles ?"
     },
     "rev:brave:qa[3][1]": {
-      "h": "e19eb8d22830",
-      "t": "**Brave indique que vous pouvez installer des extensions depuis le Chrome Web Store.** Nous n’avons pas testé les extensions une par une. Vérifiez celles que vous utilisez pour le travail, en particulier votre gestionnaire de mots de passe."
+      "h": "9c7d4963e9d7",
+      "t": "**Brave installe des extensions depuis le Chrome Web Store.** Les extensions individuelles n’ont pas été testées, si bien qu’un gestionnaire de mots de passe peut ne pas y fonctionner."
     },
     "rev:brave:qa[3][2]": {
       "h": "148dd6e284c7",

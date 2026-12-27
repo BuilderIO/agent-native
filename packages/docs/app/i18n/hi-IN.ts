@@ -1216,6 +1216,8 @@ const hiIN = {
     photocraftIntro:
       "लेयर और मास्क से फ़ोटो संपादित करें। Agent-Native की मदद से PhotoCraft में एक डिवाइडर जोड़ें जिसे खींचकर आप अपने बदलावों की तुलना पुराने वर्शन से कर सकते हैं।",
     modDetail: {
+      modRequest: "अपने एजेंट से कहें, “{{app}} में {{mod}} मॉड जोड़ें।”",
+      customizeQuestion: "क्या मैं ऐप को अपने हिसाब से बदल सकता हूँ?",
       about: "{{app}} के बारे में",
       more: "{{app}} के लिए और मॉड",
       alternativeInfo:
@@ -1920,6 +1922,10 @@ const hiIN = {
     viewAllApps: "सभी ऐप्स देखें",
   },
   homepage: {
+    apps: {
+      title: "Agent-Native से बने ऐप",
+      compare: "Next.js, Remix और Astro से तुलना करें",
+    },
     hero: {
       title: "हर उपयोगकर्ता के हिसाब से ढलने वाले ऐप्स का फ्रेमवर्क",
       bodyLine1: "लोग मॉड से आपके ऐप के किसी भी हिस्से को अपने हिसाब से ढाल सकते हैं।",
@@ -4056,7 +4062,6 @@ const hiIN = {
   nav: {
     mods: "मॉड",
     cli: "CLI",
-    customFrontend: "कस्टम इंटरफ़ेस",
     legacyApps: "पुराने ऐप",
     headlessApps: "बिना इंटरफ़ेस वाले ऐप",
     modStart: "त्वरित शुरुआत",
@@ -4213,7 +4218,7 @@ const hiIN = {
     workspaceGovernance: "Workspace governance",
     recurringJobs: "आवर्ती नौकरियाँ",
     automations: "स्वचालन",
-    modYourApp: "अपने ऐप के लिए मॉड बनाएँ",
+    compareFrameworks: "फ़्रेमवर्क की तुलना",
     dataPrograms: "डेटा प्रोग्राम",
     multiAppWorkspaces: "Multi-app workspaces",
     onboardingApiKeys: "Onboarding और API Keys",
@@ -4384,8 +4389,6 @@ const hiIN = {
     sourceLink: "मुफ़्त और ओपन सोर्स",
   },
   speed: {
-    imageShrinkersTimed:
-      "हमने Squoosh और MAZANOKE का समय 51 मेगापिक्सल की एक फ़ोटो से मापा, और दोनों के गति ग्रेड PNG वाले काम से तय होते हैं। Squoosh को करीब 2 सेकंड लगे और MAZANOKE को करीब 1 मिनट 45 सेकंड, लेकिन Squoosh हर पिक्सल बनाए रखता है, जबकि MAZANOKE रंगों की संख्या घटाता है। इस काम के बिना Squoosh को C और MAZANOKE को A मिलता। हमने squoosh.app का समय मापा, न कि उस थोड़ी बदली हुई कॉपी का जो हमारे “पाएँ” बटन से इंस्टॉल होती है। TinyPNG इस टेस्ट में शामिल नहीं था।",
     pictureAppsTimed:
       "InvokeAI और ComfyUI के गति ग्रेड सिर्फ़ इन्हीं दो ऐप की तुलना करते हैं, एक ही Mac पर एक ही मॉडल के साथ। फिर भी दोनों में हर तस्वीर में कम से कम एक मिनट लगा। हमने ComfyUI का समय उसके निर्माता के 16 दिसंबर 2026 के सार्वजनिक कोड से मापा, न कि उस बदली हुई कॉपी का जो हमारे “पाएँ” बटन से इंस्टॉल होती है। Midjourney इस टेस्ट में शामिल नहीं था।",
     separateTests:

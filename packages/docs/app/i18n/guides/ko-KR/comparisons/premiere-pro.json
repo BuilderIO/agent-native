@@ -69,8 +69,8 @@
       "t": "**작업이 없는 기간에도 계속 비용을 내야 합니다.** Adobe의 미국 개인 요금제는 1년 약정에 월별 결제 방식으로 월 $22.99입니다."
     },
     "alt:premiere-pro:orig.rev.bad[1]": {
-      "h": "32dac2cfb9a6",
-      "t": "**Premiere 자체 내보내기조차 작업을 잃습니다.** 색상 조정은 OpenTimelineIO와 AAF 파일에서 사라질 수 있으므로 원본 프로젝트를 보관하세요."
+      "h": "38f88cf327a3",
+      "t": "**Premiere 자체 내보내기조차 작업을 잃는다.** Premiere가 자체 OpenTimelineIO와 AAF 파일을 다시 열었을 때 색상 조정이 사라졌다."
     },
     "alt:premiere-pro:orig.rev.q[0].text": {
       "h": "7e895d32b4ab",
@@ -113,8 +113,8 @@
       "t": "Premiere가 없는 사람에게 편집본을 보낼 수 있나요?"
     },
     "alt:premiere-pro:orig.rev.qa[0].a": {
-      "h": "8c3d461caab5",
-      "t": "**Final Cut Pro XML, AAF 또는 OpenTimelineIO 형식이라면 가능합니다.** 상대 편집자가 어떤 형식을 받을 수 있는지 확인하고 미디어 파일과 참고용 영상도 함께 보내세요."
+      "h": "2b1349fa238c",
+      "t": "**그렇다. Final Cut Pro XML, AAF, OpenTimelineIO로 가능하다.** Premiere가 자체 AAF와 OpenTimelineIO 파일을 다시 열었을 때 색상 조정이 사라졌다."
     },
     "alt:premiere-pro:orig.rev.qa[0].sources[0]": {
       "h": "b141594ec515",
@@ -213,8 +213,8 @@
       "t": "Kdenlive 편집본을 FilmCraft로 보낼 때 제목을 유지할 수 있나요?"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[0].a": {
-      "h": "1aaad0a88c89",
-      "t": "**다시 만들 계획을 세우세요.** 컷과 음악은 제목 없이 도착할 수 있으므로 완성된 영화도 함께 보내세요."
+      "h": "4b32c3da76c8",
+      "t": "**저희가 시도한 영화에서는 아니다.** FilmCraft는 저희 Kdenlive 내보내기의 컷과 음악을 유지했지만 타이틀은 없었다."
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[0].sources[0]": {
       "h": "81deb1a70197",
@@ -305,8 +305,8 @@
       "t": "**아직 자동 자막은 없습니다.** FilmCraft는 음성을 텍스트로 변환할 수 없습니다. 자동 전사는 이후 테스트 빌드에서만 제공됩니다."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[2]": {
-      "h": "04a52f875d88",
-      "t": "**플러그인이 필요한 효과는 가져올 수 없습니다.** FilmCraft는 VST3, Audio Units, OpenFX 플러그인을 불러올 수 없으므로, 플러그인에 의존하는 장면은 완성본을 따로 보관하세요."
+      "h": "3f6424d4aa97",
+      "t": "**플러그인에 의존하는 효과는 남는다.** FilmCraft는 VST3, Audio Units, OpenFX 플러그인을 불러올 수 없다."
     },
     "alt:premiere-pro:app:filmcraft.rev.q[0].text": {
       "h": "59e0fe01512f",
@@ -489,16 +489,16 @@
       "t": "Premiere 프로젝트를 열 수 있나요?"
     },
     "alt:premiere-pro:compat.body": {
-      "h": "2ec94d1b7dc5",
-      "t": "**여기의 무료 에디터 중 어느 것도 진행 중인 Premiere 편집본을 이어받을 수 없습니다.** Kdenlive와 FilmCraft는 내보낸 타임라인으로 일부를 도와주고, Shotcut은 완성된 영화에서 시작합니다.\n\nFilmCraft에서 내보내는 무엇이든 완성된 영화 사본도 보관하세요. 제목이 XML과 AAF 파일에서 사라질 수 있고, AAF는 속도 변경, 줌, 색상도 떨어뜨릴 수 있습니다."
+      "h": "0122f440604d",
+      "t": "**여기 무료 편집기 중 어느 것도 진행 중인 Premiere 편집을 이어받을 수 없다.** Kdenlive와 FilmCraft는 내보낸 타임라인으로 일부까지만 가고, Shotcut은 완성된 영화에서 시작한다.\n\n**FilmCraft 자체 내보내기도 작업을 잃을 수 있다.** 편집을 XML이나 AAF로 저장하고 다시 열었을 때 타이틀이 사라졌고, AAF는 속도 변경, 줌, 색상 조정도 잃었다."
     },
     "alt:premiere-pro:compat.evidence": {
       "h": "9dea34fb3229",
       "t": "FilmCraft에서 열 수 있는 형식"
     },
     "alt:premiere-pro:compat.table.takeaway": {
-      "h": "c05099ccf46d",
-      "t": "편집이 끝나지 않은 작업을 옮기기 전에 원본 미디어와 참고용 영상을 저장하세요."
+      "h": "941acb230314",
+      "t": "**세 앱 중 어느 것도 저희 Premiere 프로젝트를 열지 못했다.** 내보낸 타임라인도 온전히 넘어오지 않았다."
     },
     "alt:premiere-pro:compat.table.col[0]": {
       "h": "3b102762240a",
@@ -521,8 +521,8 @@
       "t": "12개 중 온전히 열린 파일 0개"
     },
     "alt:premiere-pro:compat.table.row[0].c[2]": {
-      "h": "318a6f52b3ca",
-      "t": "수리가 필요할 것으로 예상하세요. **제목이나 페이드가 사라질 수 있고**, 샷 크기가 잘못될 수 있는데, 편집본이 Premiere로 돌아온 뒤에야 드러나기도 합니다."
+      "h": "0925a49a8f56",
+      "t": "저희 것 중 아홉 개는 **타이틀 누락, 페이드 누락**이나 잘못된 크기나 위치의 그림으로 열렸다. 나머지 세 개는 샷이 작아진 채로 Premiere로 돌아왔다."
     },
     "alt:premiere-pro:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
@@ -533,8 +533,8 @@
       "t": "12개 중 온전히 열린 파일 0개"
     },
     "alt:premiere-pro:compat.table.row[1].c[2]": {
-      "h": "fada77b0a733",
-      "t": "컷은 도착하지만 **저희 것에서는 모든 샷이 누락됐습니다**. 수동으로 교체할 계획을 세우세요."
+      "h": "37eccdabcb4a",
+      "t": "컷은 도착했지만, Premiere에서 내보낸 타임라인 12개 모두에서 **모든 샷이 누락됐다**."
     },
     "alt:premiere-pro:compat.table.row[2].c[0]": {
       "h": "4beec00edd4a",
@@ -545,8 +545,8 @@
       "t": "Linux에서 편집 작업으로 열리지 않음"
     },
     "alt:premiere-pro:compat.table.row[2].c[2]": {
-      "h": "e41c9104a5cb",
-      "t": "완성된 영상은 자를 수 있습니다. 개별 장면을 바꾸려면 편집을 다시 구성해야 합니다."
+      "h": "8120f48c42e0",
+      "t": "완성된 영화를 트리밍할 수는 있지만 개별 샷을 바꾸려면 편집을 다시 만들어야 한다."
     },
     "alt:premiere-pro:cred[0].text": {
       "h": "4af16dbcf78f",
@@ -617,8 +617,8 @@
       "t": "타이틀과 피사체가 휴대폰 화면에 모두 들어갈까요?"
     },
     "orig:premiere-pro:st:filmcraft-vertical.body": {
-      "h": "91355b06c92b",
-      "t": "**가로로 찍은 장면을 세로 화면에 맞추면 너비의 약 3분의 2가 잘립니다.** FilmCraft의 세로 작업 공간에서 타이틀이 계속 화면에 들어오는지 확인할 수 있습니다. 제작사는 자동 리프레이밍이 대략적인 기능이라고 하므로, 영상 전체에서 피사체가 계속 보이는지 확인하세요."
+      "h": "07fa547fb770",
+      "t": "**넓은 샷으로 세로 프레임을 채우면 너비의 약 3분의 2가 잘려 나간다.** FilmCraft의 Vertical 워크스페이스에서는 타이틀이 여전히 들어가는지 보여준다. 개발사는 자동 리프레이밍을 대략적이라고 부른다."
     },
     "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
       "h": "f67b3716fdb5",
@@ -637,12 +637,12 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "cmp:premiere-pro:takeaway": {
-      "h": "a21d223f496a",
-      "t": "**고객이 편집 가능한 프로젝트를 돌려받길 기대하거나 After Effects에서 그래픽을 계속 수정한다면 Premiere Pro를 유지하세요.** 옮기기로 했다면 고객 수정 작업 도중이 아니라 프로젝트를 새로 시작할 때 전환하세요.\n\n**직접 마무리할 새 인터뷰나 다큐멘터리에는 Kdenlive를 선택하세요.** 색상 휠과 스코프를 나란히 두고 색보정할 수 있지만, 음성 인식 설정에 시간을 들여야 합니다.\n\n**Premiere 레이아웃이 익숙하고 짧은 영상을 만든다면 FilmCraft를 사용해 보세요.** 마감이 걸린 작업에 맡기기 전에 직접 촬영한 영상으로 완성본 전체를 확인하세요.\n\n**다양한 영상을 간단히 편집하려면 Shotcut을 선택하세요.** 편집 목록이 넘기기에 충분하지 않으므로 완성된 영상으로 전달할 계획을 세우세요."
+      "h": "73b5f1245e2e",
+      "t": "**고객이 편집 가능한 프로젝트 반환을 기대하거나 After Effects에서 그래픽을 계속 수정한다면 Premiere Pro를 유지하라**. 진행 중인 편집은 온전히 넘어가지 않는다.\n\n**본인이 마무리할 새 인터뷰나 다큐멘터리에는 Kdenlive를 선택하라.** 컬러 휠과 스코프를 나란히 놓고 그레이딩할 수 있지만 음성 인식에는 추가 설정이 필요하다.\n\n**Premiere 레이아웃을 알고 짧은 비디오를 만든다면 FilmCraft를 시도해 보라**. 개발사는 여전히 이를 알파라고 부르며, 저희 4K 내보내기 중 하나는 파일도 남기지 않고 멈췄다.\n\n**여러 푸티지로 만드는 간단한 컷에는 Shotcut을 선택하라.** 편집 목록이 인계하기에는 너무 얇으므로 다른 사람은 완성된 비디오를 받게 된다."
     },
     "cmp:premiere-pro:method": {
-      "h": "913b7d206381",
-      "t": "스크립트로 만든 같은 편집본들을 Mac에서 Premiere Pro 27.0.1, Kdenlive 26.12, 독립 FilmCraft 0.21.1 Mac 앱, Shotcut 26.11.15로 열었습니다. 화면은 영화 자체 자막을 사용하고, FilmCraft 클립과 사진은 Mac 앱을 보여줍니다.\n\nNone으로 재설정된 캡션 설정은 Mac 앱에 있었습니다. Linux에서만 Shotcut으로 Premiere 프로젝트를 시도했고, 가져오기 기능은 없습니다.\n\nPremiere에서는 음성 전사, SRT 파일, 색상 컨트롤, 키프레임, 단일 프레임 마스크를, Kdenlive에서는 색상 컨트롤을, 독립 FilmCraft Mac 앱에서는 SRT 편집과 내보내기를 시도했습니다. Get은 FilmCraft 0.21.1의 웹 에디션을 설치합니다.\n\n데스크톱 앱 바깥에서 Mac의 Chrome으로 실행했습니다. FilmCraft 호환성 등급은 네이티브 Premiere 프로젝트를 다룹니다.\n\n웹 버전 0.21.1의 가져오기 기능을 확인했고 macOS 26.6.2에서 공개 .prproj 파일 세 개를 시도했습니다. 이 형식은 지원되지 않으며, 클립이 나타나기 전에 앱이 세 파일 모두를 거부했습니다.\n\nKdenlive 등급도 네이티브 Premiere 프로젝트를 다룹니다. Kdenlive 26.12.0은 macOS 26.6.2에서 같은 종류의 파일을 거부했습니다. 저희가 만든 대체 영상과 함께 파일 변환용으로 공개된 프로젝트 세 개였습니다.\n\nKdenlive 프로젝트와 영화는 모두 정상적으로 열렸습니다. 아래 타임라인 전송은 호환성에 반영되지 않습니다.\n\n공개 비디오 클립으로 서로 다른 타임라인 20개를 계획하고 스크립트로 만들었습니다. 미리 정한 순서로 Premiere Pro에서 타임라인을 내보냈고 처음 12개를 테스트했습니다.\n\nFilmCraft와 Kdenlive는 같은 12개를 받았습니다. 다른 사람들이 다운로드한 프로젝트가 아닙니다.\n\n12개 중 어느 것도 FilmCraft 웹 에디션에서 제대로 열리지 않았습니다. 타임라인은 열렸지만 클립은 계속 누락됐고, FilmCraft의 Locate 명령으로 찾은 뒤에도 마찬가지였습니다. 누락된 샷은 하나씩 수동으로 교체할 수 있습니다.\n\nFilmCraft에는 이를 위한 명령이 두 개 있고, From Bin은 한 프로젝트의 세 번째 샷을 16초가 아닌 클립 시작 지점에서 시작시켰으며, Match Frame은 앱에서 각 위치를 설정한 뒤 샷 네 개 모두를 맞혔습니다. Kdenlive에서는 타임라인이 열리자마자 Premiere 화면과 비교했습니다.\n\n아홉 개는 이미 잘못 보여서 실패로 셌고 Premiere에서 다시 열지 않았습니다. 나머지에서는 Mac의 Kdenlive 창에서 컷 하나를 이동하고, 타임라인을 내보내고, Premiere에서 다시 열었습니다.\n\n거기서 다른 변화가 보이면 실패로 셉니다. 파일 내부에서만 찾을 수 있는 차이는 세지 않습니다.\n\nAI 모델이 화면을 비교했습니다. Kdenlive 파일 세 개를 Premiere로 가져갔습니다.\n\nKdenlive 파일의 클립 위치는 만든 Mac에서도 통하지 않아 Premiere에서 클립을 다시 지정해야 했습니다. 이는 실패로 세지 않았습니다.\n\n이것은 저희 타임라인 12개로 Kdenlive 26.12.0에서 OpenTimelineIO를 가져오고 내보낸 것입니다. Premiere에서 내보낸 타임라인 12개 중 어느 것 하나도 Kdenlive에서 작은 편집을 거친 뒤 제대로 돌아오지 않았습니다.\n\n아홉 개는 Kdenlive가 열었을 때 이미 잘못 보였습니다. 다섯 개는 제목이 없었고, 세 개는 잘못된 크기나 위치에 더 작은 화면을 표시했으며, 하나는 페이드가 없었습니다.\n\n나머지 세 개는 Kdenlive에서 제대로 보였고, 샷과 타이밍, 저희 작은 편집이 제대로 돌아왔습니다. 그러나 Premiere로 돌아오면 샷이 Premiere 자체 버전보다 작았습니다. 타임라인 두 개에서는 모두, 세 번째에서는 일부가 그랬습니다.\n\nPremiere에서 클립을 지정한 것이 원인이었는지 확인했습니다. 그렇지 않았습니다. 처음부터 클립이 발견된 상태에서는 화면이 동일했습니다.\n\nFilmCraft에는 타임라인 교환에 절반 점수를 줬습니다. Mac에서의 스크립트 검사에서는 저희가 직접 만든 8초 OpenTimelineIO 파일을 가져왔습니다.\n\nFilmCraft는 4초 컷을 유지했지만 두 클립을 연결하지 못했고, 먼저 불러온 뒤에도 마찬가지였습니다. 이 검사에서는 Premiere로의 왕복은 테스트하지 않았습니다.\n\n그 절반 점수 때문에(전점 대신) FilmCraft의 여기서 기능 등급이 B에서 C로 떨어졌습니다. FilmCraft는 SRT 캡션을 가져와 별도 SRT 파일로 저장할 수 있습니다.\n\n웹 에디션에서는 내보낸 MP4와 MOV가 캡션과 소리를 모두 유지했습니다. 다른 기능은 메뉴와 문서에서 확인했습니다.\n\nFilmCraft와 Shotcut에서는 스코프를 보고 컬러 휠에 대해 읽었습니다.\n\nPremiere는 스크립트로 만든 XML 파일을 가져왔고 자체 AAF 및 OpenTimelineIO 내보내기를 다시 열었습니다. FilmCraft의 명령줄 도구로 Kdenlive에서 OpenTimelineIO로 내보낸 짧은 영화 하나를 열었습니다.\n\n누락된 제목을 보고했고 인식하지 못한 트랜지션 세 개를 크로스페이드로 취급했습니다. Kdenlive는 색상 조정을 파일에 넣지 않았었습니다.\n\n별도로 같은 도구로 FilmCraft 편집본 하나를 XML과 AAF로 내보내고 두 파일을 다시 열었습니다. 제목은 둘 다에서 없었고, AAF는 속도 변경, 줌, 색상 조정도 잃었습니다. Premiere Pro는 자기 형식의 기준이므로 별도로 테스트하지 않았습니다.\n\nOverall에서 만점으로 셉니다.\n\n개발은 출시 이후 공개 릴리스가 있는 만료 개월의 비율을 최근 12개월까지 셉니다. FilmCraft는 만 1개월이 기록돼 있습니다.\n\nPremiere Pro의 완전한 릴리스 이력은 검증하지 못했습니다. Kdenlive에는 코드 변경 차트가 없는데, GitHub에서 읽은 공개 사본이 미러이기 때문입니다."
+      "h": "072b8425b53b",
+      "t": "스크립트로 만든 같은 편집을 Mac에서 Premiere Pro 27.0.1, Kdenlive 26.12, 단독 FilmCraft 0.21.1 Mac 앱, Shotcut 26.11.15로 열었습니다. 사진은 영화 자체 자막을 사용하고, FilmCraft 클립과 사진은 Mac 앱을 보여 줍니다.\n\nNone으로 초기화되는 캡션 설정은 Mac 앱에 있었습니다. Premiere 프로젝트는 Linux의 Shotcut에서만 시험했고, Shotcut에는 Premiere용 가져오기가 없습니다.\n\nPremiere에서는 음성 전사, SRT 파일, 색상 컨트롤, 키프레임, 단일 프레임 마스크를 시험했고, Kdenlive에서는 색상 컨트롤을, 단독 FilmCraft Mac 앱에서는 SRT 편집과 내보내기를 시험했습니다. Get은 FilmCraft 0.21.1 웹 에디션을 설치합니다.\n\n데스크톱 앱 밖의 Mac에서 Chrome으로 실행했습니다. FilmCraft의 호환성 등급은 네이티브 Premiere 프로젝트를 다룹니다.\n\n웹 버전 0.21.1의 가져오기를 확인하고 macOS 26.6.2에서 공개 .prproj 파일 세 개를 시험했습니다. 이 형식은 지원되지 않으며, 클립이 나타나기 전에 앱이 세 파일 모두를 거부했습니다.\n\nKdenlive 등급도 네이티브 Premiere 프로젝트를 다룹니다. Kdenlive 26.12.0은 macOS 26.6.2에서 같은 종류의 파일을 거부했습니다: 파일 변환기용으로 공개된 프로젝트 세 개에 본인 대체 영상을 넣은 것입니다.\n\nKdenlive 프로젝트와 영화는 모두 정상적으로 열렸습니다. 아래 타임라인 전송은 호환성에 세지 않습니다.\n\n공개 비디오 클립을 사용해 서로 다른 타임라인 스무 개를 계획하고 스크립트로 만들었습니다. 미리 정한 순서로 Premiere Pro에서 타임라인을 내보내 첫 열두 개를 시험했습니다.\n\nFilmCraft와 Kdenlive는 같은 열두 개를 받았습니다. 다른 사람에게서 내려받은 프로젝트가 아닙니다.\n\n열두 개 중 어느 것도 FilmCraft 웹 에디션에서 제대로 열리지 않았습니다: 타임라인은 열렸지만 클립은 계속 누락됐고, FilmCraft의 Locate 명령으로 찾은 뒤에도 마찬가지였습니다. 누락된 샷은 손으로 하나씩 교체할 수 있습니다.\n\nFilmCraft에는 이를 위한 명령이 두 가지가 있습니다. From Bin은 한 프로젝트의 세 번째 샷을 클립 시작 지점에서 시작하게 했고 16초 지점에서 시작하지 않았으며, Match Frame은 앱에서 각 위치를 설정한 뒤 샷 네 개 모두를 제대로 맞췄습니다. Kdenlive에서는 열리자마자 각 타임라인을 Premiere 사진과 비교했습니다.\n\n아홉 개는 이미 잘못 보여서 실패했고 Premiere에서 다시 열지 않았습니다. 나머지에서는 Mac의 Kdenlive 창에서 컷 하나를 옮기고 타임라인을 내보낸 뒤 Premiere에서 다시 열었습니다.\n\n거기서 다른 변화가 보이면 실패였습니다. 파일 안에서만 찾을 수 있는 차이는 세지 않았습니다.\n\nAI 모델이 사진들을 비교했습니다. Kdenlive 파일 세 개를 Premiere로 되돌려 갔습니다.\n\nKdenlive 파일의 클립 위치는 만든 Mac에서도 작동하지 않아서 Premiere가 클립을 다시 가리키도록 해야 했습니다. 이를 실패로 세지 않았습니다.\n\n이것은 Kdenlive 26.12.0에서 타임라인 열두 개로 한 OpenTimelineIO 가져오기와 내보내기입니다. Premiere에서 내보낸 타임라인 열두 개 중 어느 것도 Kdenlive에서 작은 편집 뒤에 제대로 돌아오지 않았습니다.\n\n아홉 개는 Kdenlive가 열 때 이미 잘못 보였습니다. 다섯 개는 제목이 누락됐고, 세 개는 더 작은 사진이 잘못된 크기나 위치에 나타났고, 하나는 페이드가 누락됐습니다.\n\n나머지 세 개는 Kdenlive에서는 제대로 보였고 샷, 타이밍, 작은 편집이 제대로 돌아왔습니다. 하지만 Premiere로 돌아가면 샷이 Premiere 자체 버전보다 작았습니다: 타임라인 두 개에서는 모두, 세 번째에서는 일부가 그랬습니다.\n\nPremiere가 클립을 가리키게 한 것이 그 원인인지 확인했습니다. 아니었습니다: 처음부터 클립을 찾으면 사진은 동일했습니다.\n\nFilmCraft에 타임라인 교환으로 절반을 줬습니다. Mac에서 스크립트로 한 검사에서는 본인이 만든 8초 OpenTimelineIO 파일을 가져왔습니다.\n\nFilmCraft는 4초 지점의 컷은 유지했지만 클립 두 개를 연결하지 못했고, 먼저 불러온 뒤에도 마찬가지였습니다. 이 검사에서는 Premiere로 왕복하는 것은 시험하지 않았습니다.\n\n그 절반, 즉 만점이 아닌 점 때문에 FilmCraft의 기능 등급이 여기서 B에서 C로 떨어졌습니다. FilmCraft는 SRT 캡션을 가져와 별도 SRT 파일로 저장할 수 있습니다.\n\n웹 에디션에서는 내보낸 MP4와 MOV가 캡션과 소리를 모두 유지했습니다. 다른 기능은 메뉴와 문서에서 확인했습니다.\n\nFilmCraft와 Shotcut에서는 스코프를 보고 색상 휠에 대해 읽었습니다.\n\nPremiere는 스크립트로 만든 XML 파일을 가져왔고 자체 AAF 및 OpenTimelineIO 내보내기를 다시 열었습니다. FilmCraft 명령줄 도구로 Kdenlive에서 OpenTimelineIO로 내보낸 짧은 영화 하나를 열었습니다.\n\n제목이 누락됐다고 보고했고 인식하지 못한 전환 세 개를 크로스페이드로 처리했습니다. Kdenlive는 파일에서 색상 조정을 제외해 뒀습니다.\n\n따로 같은 도구로 FilmCraft 편집 하나를 XML과 AAF로 내보내고 두 파일 모두 다시 열었습니다. 제목은 둘 다에서 누락됐고, AAF는 속도 변경, 줌, 색상 조정도 잃었습니다. Premiere Pro는 자체 포맷의 기준이므로 별도로 시험하지 않았습니다.\n\nOverall에서 만점으로 셉니다.\n\nDevelopment는 출시 이후 공개 릴리스가 있는 전체 달의 비율을 최근 12개월까지 셉니다. FilmCraft는 전체 한 달이 기록에 있습니다.\n\nPremiere Pro의 공개 데스크톱 릴리스를 베타를 제외하고 열 달에서 셉니다. Kdenlive에는 코드 변화 차트가 없습니다. GitHub에서 읽은 공개 사본이 미러이기 때문입니다."
     },
     "cmp:premiere-pro:row:multicam.note": {
       "h": "798784fe5ecd",
@@ -657,8 +657,8 @@
       "t": "Premiere의 Object Mask는 한 프레임에서 사람의 윤곽을 잡았습니다. 장면 전체에서 추적되는지는 테스트하지 않았습니다. Kdenlive의 기능은 Python과 별도 다운로드가 필요합니다. FilmCraft에는 이와 같은 도구가 없습니다. Shotcut에서는 자동 오려내기 필터를 찾지 못했습니다."
     },
     "cmp:premiere-pro:row:steady.note": {
-      "h": "9d2cf8b90f22",
-      "t": "FilmCraft의 흔들림 보정 기능은 2차원 보정만 지원합니다. 이 기능에 의존하기 전에 직접 촬영한 핸드헬드 영상으로 테스트해 보세요."
+      "h": "2002347433a4",
+      "t": "FilmCraft 스태빌라이저는 두 차원에서만 보정한다. 저희는 핸드헬드 푸티지에서 시도하지 않았다."
     },
     "cmp:premiere-pro:row:loudness.note": {
       "h": "59b573b2c034",
@@ -841,8 +841,8 @@
       "t": "Premiere를 취소하기 전에 무엇을 저장해야 하나요?"
     },
     "cmp:premiere-pro:qa[1][1]": {
-      "h": "af1baf4c10a8",
-      "t": "**프로젝트, 원본 미디어, 자막 파일을 보관하세요.** 나중에 수정할 수 있는 각 시퀀스를 내보내고, 참고용으로 완성 영상을 렌더링하세요. Premiere로 돌아갈 수 있을 때 새 편집기에서 내보낸 시퀀스를 열어 보세요."
+      "h": "74ce4217d5aa",
+      "t": "**프로젝트, 원본 미디어, 자막 파일을 보관하라.** 수정할 수 있는 시퀀스마다 내보내고, 참고용으로 완성된 비디오를 렌더링하라."
     },
     "cmp:premiere-pro:qa[1][2]": {
       "h": "fc3f5d54e2ba",
@@ -853,8 +853,8 @@
       "t": "편집 내용을 옮긴 뒤에도 제대로 유지됐는지 어떻게 확인할 수 있나요?"
     },
     "cmp:premiere-pro:qa[2][1]": {
-      "h": "4e7e9d90673c",
-      "t": "**각 컷마다 새 타임라인을 참고 영상과 비교하세요.** 타이틀, 전환, 색상, 속도 변화, 음악 음량을 확인하세요. 클라이언트가 편집해야 한다면 전환하기 전에 클라이언트가 사본을 다시 열어 보게 하세요."
+      "h": "e7c5560e6302",
+      "t": "**저희 것에서 깨진 것은 타이틀, 페이드, 그림 크기였다.** 타임라인 12개 중 아홉 개는 Kdenlive가 열자마자 잘못돼 보였고, FilmCraft는 어느 것에서도 클립을 찾지 못했다."
     },
     "cmp:premiere-pro:qa[2][2]": {
       "h": "f45c18b9eaf6",
@@ -883,22 +883,6 @@
     "cmp:premiere-pro:qa[4][2]": {
       "h": "7c261a6d3ed5",
       "t": "Shotcut의 음성 인식 설정"
-    },
-    "gr:alternatives/premiere-pro:Premiere Pro:Development.s": {
-      "h": "dc3402f52085",
-      "t": "다섯 달에 Premiere Pro 업데이트를 확인했습니다. 2026년 1월, 4월, 6월, 9월, 11월. 나머지 일곱 달의 릴리스 날짜는 찾지 못했습니다."
-    },
-    "gr:alternatives/premiere-pro:Premiere Pro:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
-    },
-    "gr:alternatives/premiere-pro:Premiere Pro:Performance.s": {
-      "h": "83a8b7a185cb",
-      "t": "Premiere Pro 27.0.1은 Documents, Desktop, Downloads 폴더 접근 권한을 거부한 후 실행되지 않았습니다. 이전 테스트에서는 작은 단계 두 가지만 측정했고, 등급을 매기려면 공통 작업 세 가지가 필요합니다."
-    },
-    "gr:alternatives/premiere-pro:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
     },
     "alt:premiere-pro:app:kdenlive.slides[0].clip.alt": {
       "h": "ec97d2b47e80",
@@ -932,18 +916,6 @@
       "h": "90018ef24921",
       "t": "또 다른 사용자는 FilmCraft가 자매 앱인 PhotoCraft만큼 **완성도가 높지 않아** DaVinci Resolve Studio에 남기로 했습니다."
     },
-    "cmp:premiere-pro:speed[FilmCraft]": {
-      "h": "80bf16a84ca5",
-      "t": "FilmCraft는 CapCut과의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Premiere Pro가 포함되지 않았습니다. 저희는 Get이 설치하는 웹 에디션이 아닌 FilmCraft의 Mac 앱의 시간을 측정했습니다. CapCut은 홈 화면에서 시작해 편집기를 만들어야 합니다. FilmCraft, Shotcut, Kdenlive는 이미 열린 빈 편집기로 시작합니다."
-    },
-    "cmp:premiere-pro:speed[Kdenlive]": {
-      "h": "1749257d0029",
-      "t": "Kdenlive는 CapCut과의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Premiere Pro가 포함되지 않았습니다."
-    },
-    "cmp:premiere-pro:speed[Shotcut]": {
-      "h": "50b9061410ab",
-      "t": "Shotcut은 CapCut과의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Premiere Pro가 포함되지 않았습니다. Shotcut의 열기 시간에는 프로젝트가 나타난 뒤 몇 초 동안 계속 표시되는 “Opening” 메시지가 포함됩니다. 그 메시지가 없었다면 Shotcut은 23.9점이 아닌 45.1점을 받았을 것이고, 여전히 D 등급이었을 것입니다."
-    },
     "cmp:premiere-pro:trial.scope": {
       "h": "eeb2145dde0d",
       "t": "Premiere Pro는 다섯 라운드, 나머지 세 편집기는 각각 세 라운드를 진행했습니다. 등급에는 중간 시간을 씁니다."
@@ -960,17 +932,53 @@
       "h": "e47f44791987",
       "t": "Kdenlive의 열기 시간과 가져오기 시간에는 모두 불러온 뒤 사라지는 Kdenlive 자체의 작은 메시지가 포함됩니다. 이를 빼면 Kdenlive의 등급은 D(30.1)입니다."
     },
-    "cmp:premiere-pro:speed[Premiere Pro]": {
-      "h": "0a671a6c3c2e",
-      "t": "Premiere Pro의 속도 등급은 FilmCraft, Kdenlive, Shotcut과 함께한 별도 테스트에서 나왔습니다. Premiere Pro의 ‘Progress Dashboard’ 아이콘은 프로젝트가 열리고 약 5초 뒤에 한 번 더 바뀝니다. 이 두 번째 변화는 시간에 넣지 않았습니다. 넣으면 Premiere Pro의 등급은 D(38.1)입니다."
-    },
     "cmp:premiere-pro:trial.summary": {
-      "h": "9812225ab8f5",
-      "t": "2026년 12월 27일에 같은 Mac에서 같은 클립으로 네 편집기의 시간을 쟀습니다. 시간을 보지 않은 AI 모델이 각 단계가 어디서 끝났는지 확인했습니다. Premiere Pro의 네 번째 라운드는 시간을 재는 마지막 단계가 끝난 뒤 멈췄고, 그 시간은 그대로 사용했습니다. Premiere Pro는 다섯 라운드, 나머지 세 편집기는 각각 세 라운드를 진행했습니다. 등급에는 중간 시간을 씁니다. Premiere Pro가 프로젝트를 여는 데 두 라운드에서는 약 1.5초, 나머지 세 라운드에서는 약 6초가 걸렸습니다. 처음 세 라운드만 계산하면 C(62.0)를 받습니다. Premiere Pro의 ‘Progress Dashboard’ 아이콘은 프로젝트가 열리고 약 5초 뒤에 한 번 더 바뀝니다. 이 두 번째 변화는 시간에 넣지 않았습니다. 넣으면 Premiere Pro의 등급은 D(38.1)입니다. Kdenlive의 열기 시간과 가져오기 시간에는 모두 불러온 뒤 사라지는 Kdenlive 자체의 작은 메시지가 포함됩니다. 이를 빼면 Kdenlive의 등급은 D(30.1)입니다."
+      "h": "6edfcfd71ff1",
+      "t": "2026년 12월 27일에 같은 Mac에서 같은 클립으로 네 편집기의 시간을 쟀습니다. 시간을 보지 않은 AI 모델이 각 단계가 어디서 끝났는지 확인했습니다. Premiere Pro의 네 번째 라운드는 시간을 재는 마지막 단계가 끝난 뒤 멈췄고, 그 시간은 그대로 사용했습니다. Premiere Pro는 다섯 라운드, 나머지 세 편집기는 각각 세 라운드를 진행했습니다. 등급에는 중간 시간을 씁니다. Premiere Pro가 프로젝트를 여는 데 두 라운드에서는 약 1.5초, 나머지 세 라운드에서는 약 6초가 걸렸습니다. 처음 세 라운드만 계산하면 C(62.0)를 받습니다. Premiere Pro의 ‘Progress Dashboard’ 아이콘은 프로젝트가 열리고 약 5초 뒤에 한 번 더 바뀝니다. 이 두 번째 변화는 시간에 넣지 않았습니다. 넣으면 Premiere Pro의 등급은 D(38.1)입니다. Kdenlive의 열기 시간과 가져오기 시간에는 모두 불러온 뒤 사라지는 Kdenlive 자체의 작은 메시지가 포함됩니다. 이를 빼면 Kdenlive의 등급은 D(30.1)입니다. 여기서는 Premiere Pro를 포함한 편집기 4개를 테스트한 결과로 평가했습니다. FilmCraft, Kdenlive, Shotcut 리뷰에는 비교 대상이 다른 이전 CapCut 테스트 결과를 사용했습니다."
     },
     "cmp:premiere-pro:trial.gn[FilmCraft]": {
       "h": "7beb122bac78",
       "t": "저희는 Get이 설치하는 웹 에디션이 아닌 FilmCraft의 Mac 앱의 시간을 측정했습니다."
+    },
+    "orig:premiere-pro:perf.summary": {
+      "h": "af5cc4a454eb",
+      "t": "FilmCraft가 네 가지 작업을 전체적으로 가장 빨리 끝냈습니다. 저희는 Mac 앱의 시간을 측정했습니다. Get은 웹 에디션을 설치합니다."
+    },
+    "orig:premiere-pro:perf.limits": {
+      "h": "b0c8521db851",
+      "t": "각 편집기에서 동일한 클립과 프로젝트 설정을 사용했습니다."
+    },
+    "orig:premiere-pro:perf.scope": {
+      "h": "eeb2145dde0d",
+      "t": "Premiere Pro는 다섯 라운드, 나머지 세 편집기는 각각 세 라운드를 진행했습니다. 등급에는 중간 시간을 씁니다."
+    },
+    "orig:premiere-pro:perf.method": {
+      "h": "f02f551d60e1",
+      "t": "2026년 12월 27일에 같은 Mac에서 같은 클립으로 네 편집기의 시간을 쟀습니다. 시간을 보지 않은 AI 모델이 각 단계가 어디서 끝났는지 확인했습니다. Premiere Pro의 네 번째 라운드는 시간을 재는 마지막 단계가 끝난 뒤 멈췄고, 그 시간은 그대로 사용했습니다. Premiere Pro가 프로젝트를 여는 데 두 라운드에서는 약 1.5초, 나머지 세 라운드에서는 약 6초가 걸렸습니다. 처음 세 라운드만 계산하면 C(62.0)를 받습니다."
+    },
+    "orig:premiere-pro:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방식과 모든 실행 결과"
+    },
+    "cmp:premiere-pro:speed[Premiere Pro]": {
+      "h": "0a671a6c3c2e",
+      "t": "Premiere Pro의 속도 등급은 FilmCraft, Kdenlive, Shotcut과 함께 진행한 별도 테스트에서 나왔습니다. Premiere Pro의 Progress Dashboard 아이콘은 프로젝트가 열린 뒤 약 5초 후에 두 번째로 바뀝니다. 저희는 그 두 번째 변경을 제외했습니다. 포함했다면 Premiere Pro는 D (38.1)를 받았을 것입니다."
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "Kdenlive의 속도 등급은 CapCut과 함께 진행한 저희 테스트에서 나왔습니다. Premiere Pro는 그 테스트에 포함되지 않았습니다."
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "Shotcut의 속도 등급은 CapCut과 함께 진행한 저희 테스트에서 나왔습니다. Premiere Pro는 그 테스트에 포함되지 않았습니다. Shotcut의 실행 시간에는 “Opening” 메시지도 포함되며, 이 메시지는 프로젝트가 나타난 뒤에도 몇 초 동안 화면에 남아 있습니다. 이 메시지가 없었다면 Shotcut은 23.9점이 아닌 45.1점을 받았을 것이고, 그래도 D였습니다."
+    },
+    "cmp:premiere-pro:speed[filmcraft:Premiere Pro]": {
+      "h": "6cb86d5e0bc7",
+      "t": "Premiere Pro의 속도 등급은 FilmCraft, Kdenlive, Shotcut과 함께 진행한 별도 테스트에서 나왔습니다. 그 테스트에서 FilmCraft는 A를 받았습니다. Premiere Pro의 Progress Dashboard 아이콘은 프로젝트가 열린 뒤 약 5초 후에 두 번째로 바뀝니다. 저희는 그 두 번째 변경을 제외했습니다. 포함했다면 Premiere Pro는 D (38.1)를 받았을 것입니다."
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "FilmCraft의 속도 등급은 CapCut과 함께 진행한 저희 테스트에서 나왔습니다. Premiere Pro는 그 테스트에 포함되지 않았습니다. 저희는 Get이 설치하는 웹 버전이 아닌 FilmCraft의 Mac 앱을 측정했습니다. CapCut은 홈 화면에서 시작해 편집기를 만들어야 합니다. FilmCraft, Shotcut, Kdenlive는 빈 편집기가 이미 열린 상태로 시작합니다."
     }
   }
 }

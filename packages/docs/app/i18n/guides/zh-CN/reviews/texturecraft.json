@@ -41,8 +41,8 @@
       "t": "**如果您的工作室会共享 SPP 项目，或会调整 Designer 中的 SBSAR 材质，请继续使用 Painter。**TextureCraft 使用自己的项目格式。\n\nPainter 还支持 OpenColorIO 颜色设置。TextureCraft 会显示该设置，但无法启用。"
     },
     "rev:texturecraft:takeaway": {
-      "h": "c2e84cc34c53",
-      "t": "**如果想免费绘制和遮罩材质，可以先用 TextureCraft 处理一个新道具**。它仍处于 alpha 阶段，建议选择一个可以重做的项目。\n\n使用与你平时处理的模型大小相近的模型，重新打开保存的项目，并在目标应用中检查导出效果。\n\n**如果你的团队会交换 SPP 文件、调整 SBSAR 材质或依赖 OpenColorIO，请继续使用 Painter**。导出的图片文件夹无法提供这些编辑功能。"
+      "h": "381a432c19be",
+      "t": "**TextureCraft 适合新道具**，尤其当你想免费使用熟悉的图层和蒙版时。它仍是 alpha，项目格式还可能变化，所以成品纹理比只依赖保存的项目更稳妥。\n\n**如果团队要交换 SPP 文件、调整 SBSAR 材质或依赖 OpenColorIO，请继续使用 Painter**。一文件夹导出的图片给你不了那些编辑控制。"
     },
     "rev:texturecraft:feedback": {
       "h": "be52d520875c",
@@ -69,16 +69,16 @@
       "t": "**先在浏览器中试用。**Get 安装的就是这个版本，独立桌面应用也免费。"
     },
     "rev:texturecraft:v.bad[0]": {
-      "h": "3e9409e72336",
-      "t": "**确认它能在您的 PC 上启动。**一位 Windows 用户报告说，早期版本启动时会崩溃；之后开发者停用了他们怀疑有问题的内存检查。"
+      "h": "fae53cf9af98",
+      "t": "**早期 Windows 版本有启动崩溃问题。** 一位 Windows 用户报告，开发方停用一个他们怀疑有问题的内存检查之前，应用会在启动时崩溃。"
     },
     "rev:texturecraft:v.bad[1]": {
       "h": "fe9a2c1131f3",
       "t": "**保留 Painter 来管理你的材质库。**我们没有找到导入 Adobe 可调节 SBSAR 材质的官方说明。"
     },
     "rev:texturecraft:v.bad[2]": {
-      "h": "55d2a9881297",
-      "t": "**它自己的项目文件格式可能会变化。**TextureCraft 的开发者称它仍处于 alpha 阶段，格式也尚未定稿。完成纹理后，除了保存项目，也请导出纹理。"
+      "h": "ffa4b1b6c58d",
+      "t": "**它自己的项目文件格式还可能变化。** TextureCraft 的开发方称其为 alpha，格式还没有定型，所以保存的项目不保证一直可读。"
     },
     "rev:texturecraft:win.alt": {
       "h": "5c4487945461",
@@ -257,16 +257,12 @@
       "t": "我能直接在模型上手绘吗？"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "803b01c35bfa",
-      "t": "**标记落点很好用，但依赖前请先试试你自己的压感笔。**你可以在平面纹理上绘制，并看到笔触在模型上的落点。\n\n画在平面纹理上的标记会传递到导出的颜色和粗糙度贴图。TextureCraft 还支持直接在模型上跨接缝绘制，不会在背面留下标记。\n\n**压感笔支持比 Painter 更新。**TextureCraft 的发行说明描述了 Mac 和 Linux 上的压感支持，但其使用指南在桌面浏览器中排除了这一功能。\n\n有人说，用压感笔很难只改笔刷大小而不改硬度。Adobe 在 Painter 中记录了大小与流量都支持压感。\n\n我们没有在任一应用中测试过数位板。"
+      "h": "5ae344f504d9",
+      "t": "**在平面纹理上标记位置很好用，不过我们还没有测试过手绘板。** 你可以在平面纹理上涂抹，并看到笔触落在模型哪里。\n\n我们在平面纹理上画的一个标记传到了导出的颜色图和粗糙度图里。TextureCraft 还说可以直接在模型上跨接缝涂抹，不会在背面留痕。\n\n**压感支持比 Painter 的更新。** TextureCraft 的发行说明提到 Mac 和 Linux 上支持压感，但它的指南说桌面浏览器里不支持。\n\n有人说，用手写笔改变笔刷大小时很难不连带改变硬度。Adobe 的文档说明 Painter 里压感控制的是大小和流量。\n\n我们没有在任何一个应用里测试过手绘板。"
     },
     "rev:texturecraft:story:painting-by-hand.img[0].alt": {
       "h": "cf92c8009750",
       "t": "TextureCraft 中电视侧面画着红绿蜡笔花朵"
-    },
-    "rev:texturecraft:story:painting-by-hand.img[1].alt": {
-      "h": "84b1a8d5dacd",
-      "t": "Substance 3D Painter 中绿色绘画机上的彩色泼溅"
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
@@ -301,8 +297,8 @@
       "t": "如果 TextureCraft 崩溃，我会丢失作品吗？"
     },
     "rev:texturecraft:qa[1][1]": {
-      "h": "b849d06157ae",
-      "t": "**请在制作过程中保存副本。**0.7.4 发行说明中介绍的恢复选项比 Get 安装的版本更新，我们还没有测试这些选项。"
+      "h": "b79823352f52",
+      "t": "**这里没有验证崩溃恢复。** 0.7.4 发行说明里描述的恢复选项比 Get 安装的版本更新，我们还没有测试。"
     },
     "rev:texturecraft:qa[1][2]": {
       "h": "66c7115e5999",
@@ -337,8 +333,8 @@
       "t": "TextureCraft 项目会占多大空间？"
     },
     "rev:texturecraft:qa[4][1]": {
-      "h": "71f465a7e341",
-      "t": "**请为项目文件和导出的图像都预留空间。**一位用户报告称，在 TextureCraft 0.3 中，一个包含四张大型纹理图块和几个图层的项目超过了 1 GB。我们尚未测量当前版本的项目大小。"
+      "h": "e0427018979e",
+      "t": "**项目文件可以超过 1 GB。** 一位用户报告，在 TextureCraft 0.3 里，一个带 4 张大纹理分块和几个图层的项目超过了 1 GB，我们还没有测当前版本的项目大小。"
     },
     "rev:texturecraft:qa[4][2]": {
       "h": "0fe293652dc2",

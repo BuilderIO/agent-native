@@ -33,8 +33,8 @@
       "t": "**导出可能需要账户。** 一位用户报告导出图时必须登录。"
     },
     "alt:dbdiagram-io:orig.rev.bad[1]": {
-      "h": "3a7789497259",
-      "t": "**展示前先检查布局。** 一位用户报告 dbdiagram.io 有时会移动他们的表格。"
+      "h": "2923c9ce3938",
+      "t": "**一位用户报告，在展示期间 dbdiagram.io 移动了他们的表格。**"
     },
     "alt:dbdiagram-io:orig.rev.bad[2]": {
       "h": "644da45445e1",
@@ -241,8 +241,8 @@
       "t": "drawDB 发行说明"
     },
     "alt:dbdiagram-io:app:chartdb.intro": {
-      "h": "8ce06d361c81",
-      "t": "ChartDB 是一款开源图表编辑器，适合**从 SQL 开始，并希望最后再次导出 SQL**的用户。请仔细检查导入的 DBML。"
+      "h": "e190adc49974",
+      "t": "ChartDB 是一款开源图表编辑器，专为**从 SQL 出发，又想再次导出为 SQL** 的人设计。"
     },
     "alt:dbdiagram-io:app:chartdb.slides[0].alt": {
       "h": "10d5b3df212c",
@@ -321,16 +321,16 @@
       "t": "能在 drawDB 或 ChartDB 里编辑图，再带回 dbdiagram.io 吗？"
     },
     "alt:dbdiagram-io:compat.body": {
-      "h": "d32cc3ba4c7f",
-      "t": "**迁移 DBML 文件后，请核对列默认值和索引。** 在 drawDB 里，空字符串默认值可能会消失，文本默认值却能保留。它的 DBML 导出包含表和列的备注，但区域和便利贴不在其中。"
+      "h": "abfadd5e4f0b",
+      "t": "**移动 DBML 文件时，列默认值和索引可能会损坏。** 在 drawDB 中，空字符串默认值可能会消失，而文本默认值仍能保留；重命名列后，我们导出的两个文件中，索引仍指向旧的列名。其 DBML 导出包含表格和列的注释，但不包含区域和便签。"
     },
     "alt:dbdiagram-io:compat.evidence": {
       "h": "18d162c64365",
       "t": "我们如何检查文件兼容性"
     },
     "alt:dbdiagram-io:compat.table.takeaway": {
-      "h": "86153e871dae",
-      "t": "保留你的原始 DBML。我们按往返测试给 drawDB 评级，只按打开文件给 ChartDB 评级，所以这些评级衡量的是不同的事情。"
+      "h": "2282060a6ef7",
+      "t": "评分衡量的内容不同：drawDB 按往返转换评分，ChartDB 仅按打开文件评分。请把你的原始 DBML 放在你移动的任何副本旁边。"
     },
     "alt:dbdiagram-io:compat.table.col[0]": {
       "h": "8c11916bc824",
@@ -377,8 +377,8 @@
       "t": "20 个中有 1 个完整保留"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[2]": {
-      "h": "9f3854113b19",
-      "t": "很多设计可能打不开，空文本默认值也可能会丢。表与表之间的链接我们没有检查，因为打开的副本里一个都没有。"
+      "h": "bbec8a849ab8",
+      "t": "许多设计可能打不开，空文本默认值可能会丢失。表格之间的链接未能检查，因为我们打开的副本里都没有链接，而且我们只在 ChartDB 中重新打开副本，没有在 dbdiagram.io 中重新打开。"
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",
@@ -413,8 +413,8 @@
       "t": "图表能打开时，哪些内容仍可能丢失？"
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.body": {
-      "h": "be1eb07cf7ff",
-      "t": "**空字符串和没有默认值是两种不同的设置。**在我们的 DBML 示例文件中，通过 Agent-Native 安装的 drawDB 版本丢弃了文本列上的空默认值，但保留了第二份副本中的非空值。使用图表前，请检查列设置。"
+      "h": "66be53fd99de",
+      "t": "**空字符串和没有默认值是两个不同的设置。** 在我们的示例 DBML 文件中，Agent-Native 安装的 drawDB 版本丢弃了文本列的空默认值，却保留了第二个副本中的非空值。"
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
       "h": "df51fd741ffd",
@@ -425,8 +425,8 @@
       "t": "**两款免费编辑器都支持对表格分组。** dbdiagram.io 将分组功能放在付费方案中，但对于一起编辑的小团队来说，费用可能更低。"
     },
     "cmp:dbdiagram-io:takeaway": {
-      "h": "c5b9de5bc027",
-      "t": "如果你独自通过输入 DBML 设计数据库、想要 SQL 且不想注册账号，或喜欢结合输入和点击操作，可以切换到 drawDB。输入时它会重新绘制图表。在副本中检查键和关联之前，**请保留原始 DBML 文件。**我们的大多数图表在 drawDB 中重命名后都有内容丢失。\n\n如果你从 SQL 文件或实时数据库开始，并希望最后导出 SQL，可以切换到 ChartDB。它支持导入 SQL 文件、DBML 和数据库中单个查询的结果，也能在无需账号的情况下导出 SQL。我们的一些 DBML 设计完全无法打开。你可以用鼠标添加表格、区域和备注。\n\n如果你与几位同事协作处理图表、将 DBML 文件保存在 VS Code 中，或想用同一份文本发布文档，可以继续使用 dbdiagram.io。对于小团队，在那里购买一个付费账号的费用可能低于为每个人购买 drawDB 席位的费用。\n\n还不确定？把一张真实图表导入 drawDB 或 ChartDB 试试。两者都无需账号即可体验。"
+      "h": "a19a2eaa4c5a",
+      "t": "如果你自己动手输入 DBML 来设计数据库，想不注册就能得到 SQL，或者喜欢输入和点击结合使用，可以改用 drawDB。它会随你输入实时重绘。**我们的大多数图形在重命名后都丢失了某些内容，所以请把原始 DBML 放在副本旁边。**\n\n如果你从 SQL 文件或实时数据库开始，并希望最后得到 SQL，可以改用 ChartDB。它可以导入 SQL 文件、DBML 以及你数据库中一次查询的结果，无需账户就能写回 SQL。我们有些 DBML 设计根本打不开。你可以用鼠标添加表格、区域和注释。\n\n如果你与几位同事共同编辑图形，在 VS Code 中保留 DBML 文件，或者用同一份文本发布文档，就继续用 dbdiagram.io。对小团队来说，那里一个付费账户可能比每人都买一个 drawDB 席位更便宜。\n\n不确定？把一份真实图形导入 drawDB 或 ChartDB 试试。两者都不需要账户就能让你试出来。"
     },
     "cmp:dbdiagram-io:method": {
       "h": "335cd2831984",
@@ -605,8 +605,8 @@
       "t": "ChartDB 能打开我的 dbdiagram.io 图表吗？"
     },
     "cmp:dbdiagram-io:qa[0][1]": {
-      "h": "6ea3070d609b",
-      "t": "**不太可靠。** ChartDB 有时会接受 DBML 文本，但选择 Import 后没有任何反应。即使图表能打开，也请检查文本字段的默认值。"
+      "h": "9daa8b58df15",
+      "t": "**ChartDB 可以接受 DBML，却在点击 Import 时毫无反应。** 即使图表能打开，文本字段的默认值也可能出错。"
     },
     "cmp:dbdiagram-io:qa[0][2]": {
       "h": "cd112c165a26",
@@ -617,8 +617,8 @@
       "t": "drawDB 能打开我的 dbdiagram.io 图表吗？"
     },
     "cmp:dbdiagram-io:qa[1][1]": {
-      "h": "e807b8a221d1",
-      "t": "**请保留原始 DBML。** 在 drawDB 中重命名后，有些副本无法重新打开，另一个副本则丢失了键定义。切换前请检查键和列的默认值。"
+      "h": "6410b5ce3a04",
+      "t": "**drawDB 中重命名可能会破坏重新打开并丢失键。** 有些副本无法重新打开，另一个副本丢失了键定义；请把原始 DBML 放在你移动的副本旁边。"
     },
     "cmp:dbdiagram-io:qa[1][2]": {
       "h": "28617e55a868",
@@ -711,6 +711,10 @@
     "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "报告太少"
+    },
+    "orig:dbdiagram-io:win.alt": {
+      "h": "1f6d9d62d313",
+      "t": "dbdiagram.io 将数据库模式以代码形式展示在其所描述的关联表旁边"
     }
   }
 }

@@ -141,8 +141,8 @@
       "t": "**Les menus peuvent gêner.** Un utilisateur a eu du mal à trouver les bons outils et a demandé à Claude de faire des changements via la connexion MCP de PostHog."
     },
     "alt:amplitude:app:posthog.rev.bad[1]": {
-      "h": "f70b00186a71",
-      "t": "**Une limite peut laisser des trous dans vos graphiques.** PostHog dit qu'il supprime les données au-delà de votre limite de dépenses après un court délai de grâce. Vérifiez ce que vous collectez avant de la fixer."
+      "h": "bb856af917c4",
+      "t": "**Une limite peut laisser des trous dans vos graphiques.** PostHog indique qu’elle supprime les données au-delà de votre limite de dépenses après un court délai de grâce."
     },
     "alt:amplitude:app:posthog.rev.bad[2]": {
       "h": "d1e8bf8ba0c9",
@@ -473,8 +473,8 @@
       "t": "Amplitude montre les erreurs dans une visite enregistrée et dans les graphiques. PostHog a un suivi d'erreurs séparé, avec 100 000 erreurs par mois gratuites. Umami regroupe les erreurs en problèmes que vous pouvez marquer comme résolus ou ignorés, une fois la collecte d'erreurs activée."
     },
     "cmp:amplitude:row:replay-masking.note": {
-      "h": "10875c984683",
-      "t": "Vérifiez séparément le texte et les champs de formulaire avant d'enregistrer un formulaire. Umami masque tous les champs de formulaire par défaut, et son niveau strict masque aussi tous les textes de la page."
+      "h": "ea627e1b00cc",
+      "t": "**Umami masque tous les champs de formulaire par défaut.** Son niveau strict masque aussi tout le texte de la page."
     },
     "cmp:amplitude:row:self-hosting.note": {
       "h": "003cc079578a",
@@ -605,8 +605,8 @@
       "t": "PostHog et Umami peuvent-ils cacher des informations privées dans les enregistrements ?"
     },
     "cmp:amplitude:qa[5][1]": {
-      "h": "539d3d3fa944",
-      "t": "**Oui, les deux peuvent cacher le texte et les champs de formulaire.** Vérifiez ces paramètres avant d'activer l'enregistrement. Amplitude a aussi des paramètres de confidentialité pour les enregistrements."
+      "h": "459fd6df2366",
+      "t": "**Oui, les deux peuvent masquer le texte et les champs de formulaire.** Amplitude propose aussi des réglages de confidentialité pour les enregistrements."
     },
     "cmp:amplitude:qa[5][2]": {
       "h": "accac8226051",
@@ -619,14 +619,6 @@
     "gr:alternatives/amplitude:Amplitude:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
-    },
-    "gr:alternatives/amplitude:Amplitude:Performance.s": {
-      "h": "7f80c4798cba",
-      "t": "Amplitude ne fonctionne que dans un compte en ligne auquel vous êtes connecté. Nous ne l’avons donc pas chronométré par rapport à PostHog."
-    },
-    "gr:alternatives/amplitude:Amplitude:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Pas encore testable"
     },
     "gr:alternatives/amplitude:Amplitude:User feedback.s": {
       "h": "addbaad9f29b",
@@ -657,16 +649,16 @@
       "t": "Captures d’écran d’Umami : données d’exemple d’un magasin de meubles fictif."
     },
     "orig:amplitude:perf.summary": {
-      "h": "df4adbd0eccf",
-      "t": "**Umami a affiché les comptages de pages plus tôt, mais nous avons attendu environ 91 secondes pour son entonnoir d’inscription.** PostHog a rouvert le même entonnoir en 1.2 secondes. Cela compte si vous vérifiez régulièrement où les gens abandonnent pendant l’inscription.\n\nPostHog a réutilisé un résultat enregistré. Umami a recalculé l’entonnoir. Nous avons chronométré des versions auto-hébergées avec 78,750 vues de pages inventées. Nous n’avons pas pu chronométrer Amplitude, car nous n’avions pas accès à un compte."
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud a ouvert les rapports de tendances et de rétention en environ 1,8 seconde chacun. Amplitude a mis environ 3,3 secondes pour chacun. L'entonnoir en trois étapes a pris environ 1,5 seconde dans Amplitude et 1,8 seconde dans PostHog Cloud."
     },
     "orig:amplitude:perf.scope": {
-      "h": "13fb39e56416",
-      "t": "Attente médiane sur trois manches · 26 décembre 2026"
+      "h": "d63962c323e7",
+      "t": "Médiane de trois passages par tâche · Mac · 27 décembre 2026"
     },
     "orig:amplitude:perf.method": {
-      "h": "554c803572fc",
-      "t": "Nous avons lancé PostHog build 91bf421c et Umami 3.5.1 sur un seul serveur Linux hors ligne avec 16 cœurs de processeur virtuels et 61 GiB de mémoire. Nous avons utilisé Chromium 156 sans fenêtre visible. Ces résultats ne mesurent pas les services cloud.\n\nNous avons ouvert un tableau de vues de pages sur 90 jours, changé la date de début huit fois et ouvert un entonnoir d’inscription en trois étapes. Umami a été plus rapide pour le tableau et les huit changements. Nous avons additionné les huit attentes, en laissant de côté le temps passé à choisir les dates. Umami a arrondi ses comptages d’entonnoir à l’écran. Nous avons vérifié les totaux exacts dans la réponse du rapport.\n\nDans le premier test, un changement de date a pris moins d’une seconde dans les deux applications. Il ne restait que deux tâches qui comptaient. Nous avons choisi huit changements pour le deuxième test et chronométré de nouveau les trois tâches. Un réviseur IA qui ne pouvait pas voir les temps a repéré que notre chronomètre attendait une icône de téléchargement après que le tableau d’Umami était prêt. Nous avons revérifié chaque enregistrement et nous nous sommes arrêtés au rapport terminé.\n\nNous avons aussi mesuré trois calculs frais pour chaque rapport. PostHog a pris 218 ms pour le tableau, 2.31 secondes pour les huit plages et 296 ms pour l’entonnoir. Umami a pris 426 ms, 2.76 secondes et 90.56 secondes. Nous avons cliqué sur Refresh dans un rapport PostHog ouvert et ouvert une nouvelle page dans Umami, donc seuls les temps d’Umami incluent le chargement de la page. Ces contrôles séparés ne comptent pas pour les notes."
+      "h": "a6872b8fcbf1",
+      "t": "Nous avons chargé les mêmes 16 060 événements fictifs pour 4 200 utilisateurs dans les deux services. Dans un navigateur Chrome 159 déjà ouvert et connecté sur un Mac M4, nous avons cliqué sur le lien d'un rapport enregistré et chronométré le temps nécessaire pour que les résultats et le graphique attendus apparaissent. Les temps incluent le travail du réseau et du serveur. Notre connexion mesurait 763 Mbps en réception et 810 Mbps en envoi. Les temps ont varié considérablement. Un rapport de rétention PostHog a pris 15 secondes. Nous l'avons conservé et avons utilisé le temps médian des trois exécutions. Nous avons remplacé une série précédente parce qu'une autre application s'est ouverte pendant son exécution. Les deux séries ont donné les mêmes lettres. Un transfert de fichier local d'environ 576 Ko a pu se superposer à la première série, mais le rapport lent se trouvait dans la troisième."
     },
     "orig:amplitude:perf.limits": {
       "h": "9ea3338ecaf7",
@@ -677,18 +669,42 @@
       "t": "Comment nous l’avons chronométré, et chaque exécution"
     },
     "cmp:amplitude:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "Médiane de trois passages par tâche · Mac · 27 décembre 2026"
+    },
+    "cmp:amplitude:trial.summary": {
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud a ouvert les rapports de tendances et de rétention en environ 1,8 seconde chacun. Amplitude a mis environ 3,3 secondes pour chacun. L'entonnoir en trois étapes a pris environ 1,5 seconde dans Amplitude et 1,8 seconde dans PostHog Cloud."
+    },
+    "cmp:amplitude:trial.method": {
+      "h": "d42dcc712ce8",
+      "t": "Nous avons chargé les mêmes 16 060 événements fictifs pour 4 200 utilisateurs dans les deux services. Dans un navigateur Chrome 159 déjà ouvert et connecté sur un Mac M4, nous avons cliqué sur le lien d'un rapport enregistré et chronométré le temps nécessaire pour que les résultats et le graphique attendus apparaissent. Les temps incluent le travail du réseau et du serveur. Notre connexion mesurait 763 Mbps en réception et 810 Mbps en envoi. Les temps ont varié considérablement. Un rapport de rétention PostHog a pris 15 secondes. Nous l'avons conservé et avons utilisé le temps médian des trois exécutions. Nous avons remplacé une série précédente parce qu'une autre application s'est ouverte pendant son exécution. Les deux séries ont donné les mêmes lettres. Un transfert de fichier local d'environ 576 Ko a pu se superposer à la première série, mais le rapport lent se trouvait dans la troisième. L'un ou l'autre service peut réutiliser des résultats enregistrés. Seuls Amplitude et PostHog Cloud ont passé ce test. Nous avons chronométré PostHog auto-hébergé et Umami séparément sur Linux."
+    },
+    "cmp:amplitude:trial.gn[PostHog]": {
+      "h": "4aef42267541",
+      "t": "Cette note concerne PostHog Cloud face à Amplitude. Le test auto-hébergé utilisait des rapports différents."
+    },
+    "cmp:amplitude:trial.gn[Amplitude]": {
+      "h": "b79dafc5a539",
+      "t": "Nous avons ouvert des rapports enregistrés alors que nous étions connectés. Les temps incluent le travail du réseau et du serveur."
+    },
+    "cmp:amplitude:trial.gn[Umami]": {
+      "h": "273a6884dcd6",
+      "t": "Nous avons chronométré Umami face à PostHog auto-hébergé sur Linux, séparément du test cloud."
+    },
+    "cmp:amplitude:add[0].scope": {
       "h": "13fb39e56416",
       "t": "Attente médiane sur trois manches · 26 décembre 2026"
     },
-    "cmp:amplitude:trial.summary": {
+    "cmp:amplitude:add[0].summary": {
       "h": "df4adbd0eccf",
       "t": "**Umami a affiché les comptages de pages plus tôt, mais nous avons attendu environ 91 secondes pour son entonnoir d’inscription.** PostHog a rouvert le même entonnoir en 1.2 secondes. Cela compte si vous vérifiez régulièrement où les gens abandonnent pendant l’inscription.\n\nPostHog a réutilisé un résultat enregistré. Umami a recalculé l’entonnoir. Nous avons chronométré des versions auto-hébergées avec 78,750 vues de pages inventées. Nous n’avons pas pu chronométrer Amplitude, car nous n’avions pas accès à un compte."
     },
-    "cmp:amplitude:trial.method": {
+    "cmp:amplitude:add[0].method": {
       "h": "554c803572fc",
       "t": "Nous avons lancé PostHog build 91bf421c et Umami 3.5.1 sur un seul serveur Linux hors ligne avec 16 cœurs de processeur virtuels et 61 GiB de mémoire. Nous avons utilisé Chromium 156 sans fenêtre visible. Ces résultats ne mesurent pas les services cloud.\n\nNous avons ouvert un tableau de vues de pages sur 90 jours, changé la date de début huit fois et ouvert un entonnoir d’inscription en trois étapes. Umami a été plus rapide pour le tableau et les huit changements. Nous avons additionné les huit attentes, en laissant de côté le temps passé à choisir les dates. Umami a arrondi ses comptages d’entonnoir à l’écran. Nous avons vérifié les totaux exacts dans la réponse du rapport.\n\nDans le premier test, un changement de date a pris moins d’une seconde dans les deux applications. Il ne restait que deux tâches qui comptaient. Nous avons choisi huit changements pour le deuxième test et chronométré de nouveau les trois tâches. Un réviseur IA qui ne pouvait pas voir les temps a repéré que notre chronomètre attendait une icône de téléchargement après que le tableau d’Umami était prêt. Nous avons revérifié chaque enregistrement et nous nous sommes arrêtés au rapport terminé.\n\nNous avons aussi mesuré trois calculs frais pour chaque rapport. PostHog a pris 218 ms pour le tableau, 2.31 secondes pour les huit plages et 296 ms pour l’entonnoir. Umami a pris 426 ms, 2.76 secondes et 90.56 secondes. Nous avons cliqué sur Refresh dans un rapport PostHog ouvert et ouvert une nouvelle page dans Umami, donc seuls les temps d’Umami incluent le chargement de la page. Ces contrôles séparés ne comptent pas pour les notes."
     },
-    "cmp:amplitude:trial.gn[PostHog]": {
+    "cmp:amplitude:add[0].gn[PostHog]": {
       "h": "ddd5eb50fc5a",
       "t": "Nous avons chronométré PostHog auto-hébergé. Le Store se connecte à PostHog Cloud."
     }

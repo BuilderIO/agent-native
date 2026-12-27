@@ -437,13 +437,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "lightcraft-focus-peaking": {
-    src: "/store-preview/mods/lightcraft-focus-peaking.mp4?v=9ff8b21391",
+    src: "/store-preview/mods/lightcraft-focus-peaking.mp4?v=31be20db76",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/lightcraft-focus-peaking-result.webp?v=2854ca91ca",
-      alt: "A Heceta Head Lighthouse coastal cliffs photo open in LightCraft’s Loupe view. A smooth wipe reveals Focus Peaking marking sharp cliff, tree, and water edges in amber while keeping the smooth sky clean.",
+        "/store-preview/mods/lightcraft-focus-peaking-result.webp?v=151e468b44",
+      alt: "A Heceta Head Lighthouse coastal cliffs photo zoomed to 100% in LightCraft’s Loupe view. Turning on Focus Peaking highlights sharp lighthouse, cliff, and treeline edges in amber while Exposure shifts up and resets back to 0.00.",
     },
   },
   "graphviz-shortest-route": {
@@ -1042,13 +1042,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "materialcraft-find-dead-ends": {
-    src: "/store-preview/mods/materialcraft-find-dead-ends.mp4?v=be74a5805e",
+    src: "/store-preview/mods/materialcraft-find-dead-ends.mp4?v=b2bf0430e0",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/materialcraft-find-dead-ends-result.webp?v=707ae91079",
-      alt: "A sample node graph and shaded cube preview in MaterialCraft. Find dead ends opens a panel in the top right confirming every branch reaches an output, then closes.",
+        "/store-preview/mods/materialcraft-find-dead-ends-result.webp?v=5672ef82e7",
+      alt: "A node graph in MaterialCraft with two unlinked Directional blur nodes. Find dead ends opens in the top right showing 1 of 2 and frames the disconnected node, then closes back to the full graph.",
     },
   },
   "opendaw-select-alternates": {

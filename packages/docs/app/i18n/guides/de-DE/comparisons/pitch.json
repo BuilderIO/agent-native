@@ -97,8 +97,8 @@
       "t": "Werden meine PowerPoint-Decks sauber in Pitch importiert?"
     },
     "alt:pitch:orig.rev.qa[2].a": {
-      "h": "9909d77d1e4a",
-      "t": "**Prüfen Sie die Bilder selbst in einem Breitbild-Deck.** Pitch ließ das Teleskopfoto von unserem NASA-Cover fallen und änderte den Hintergrund von Schwarz zu Creme. Pitch warnt auch, Animationen und eingebettete Videos würden nicht übertragen."
+      "h": "8b6f5384ef20",
+      "t": "**Bilder können selbst in einem Breitbild-Deck verschwinden.** Pitch ließ das Teleskopfoto von unserem NASA-Cover fallen und änderte den Hintergrund von Schwarz zu Creme. Pitch warnt auch, dass Animationen und eingebettete Videos nicht mitkommen werden."
     },
     "alt:pitch:orig.rev.qa[2].sources[0]": {
       "h": "87704a6dc0f3",
@@ -109,12 +109,12 @@
       "t": "DeckCraft ist ein kostenloser Editor für bestehende PowerPoint-Präsentationen. Die Version, die Get installiert, **kann die Schriftarten Ihres Computers nicht verwenden**. Prüfen Sie daher Unternehmensvorlagen sorgfältig."
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
-      "h": "c0a95797c71f",
-      "t": "DeckCraft, geöffnet auf einer Reiseslideshow, mit Miniaturen links und der Titelfolie in der Mitte."
-    },
-    "alt:pitch:app:deckcraft.slides[1].alt": {
       "h": "781b4750a7c8",
       "t": "Ein ausgewähltes Textfeld auf einer NASA-Folie in DeckCraft."
+    },
+    "alt:pitch:app:deckcraft.slides[1].alt": {
+      "h": "c0a95797c71f",
+      "t": "DeckCraft, geöffnet auf einer Reiseslideshow, mit Miniaturen links und der Titelfolie in der Mitte."
     },
     "alt:pitch:app:deckcraft.rev.good[0]": {
       "h": "22c692b399f9",
@@ -137,8 +137,8 @@
       "t": "**Teammitglieder geben sich die Datei weiter.** DeckCraft hat noch keine gemeinsame Live-Bearbeitung, obwohl seine Hersteller daran arbeiten."
     },
     "alt:pitch:app:deckcraft.rev.bad[2]": {
-      "h": "d32ad48eba7c",
-      "t": "**Es ist eine Alpha-Software, probieren Sie also die Show.** Personen haben berichtet, private Notizen seien auf einem geteilten Bildschirm sichtbar gewesen."
+      "h": "12ac8f978ae8",
+      "t": "**Es ist Alpha-Software, und private Notizen wurden als sichtbar auf einem geteilten Bildschirm gemeldet.**"
     },
     "alt:pitch:app:deckcraft.rev.q[0].text": {
       "h": "a4e787752aaf",
@@ -337,8 +337,8 @@
       "t": "Werden Ihre Pitch-Decks sich öffnen?"
     },
     "alt:pitch:compat.body": {
-      "h": "0b712c523289",
-      "t": "**Behalten Sie das Original in Pitch.** Ein kostenpflichtiger Pitch-Tarif kann eine PowerPoint-Datei für DeckCraft exportieren, aber wir haben diese Übertragung nicht getestet.\n\nRechnen Sie damit, Animationen neu zu erstellen und hochgeladene Videos zu ersetzen, die zu Standbildern werden. Open Slide kann die exportierte Präsentation nicht importieren."
+      "h": "d5d592e5bc46",
+      "t": "**Eine exportierte PowerPoint-Kopie ist ungetestet.** Ein kostenpflichtiger Pitch-Plan kann eine PowerPoint-Datei für DeckCraft exportieren, aber wir haben diese Übertragung nicht getestet.\n\n**Animationen und hochgeladene Videos überstehen den Export nicht.** Videos werden zu Standbildern, und Open Slide kann das exportierte Deck nicht importieren."
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",
@@ -373,8 +373,8 @@
       "t": "Nicht ausprobiert"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "94838db90aab",
-      "t": "**Prüfen Sie ein übertragenes Deck, bevor Sie es in Pitch öffnen.** 12 von 19 PowerPoint-Dateien sahen in DeckCraft und zurück in PowerPoint mit Ihrer intakten Bearbeitung richtig aus. Ein aus Pitch exportiertes Deck wurde nicht ausprobiert."
+      "h": "f935cc9fcaf5",
+      "t": "Von 19 PowerPoint-Dateien **sahen 12 in DeckCraft und zurück in PowerPoint richtig aus** mit unserer intakten Bearbeitung. Wir haben kein aus Pitch exportiertes Deck probiert."
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

@@ -25,8 +25,8 @@
       "t": "Que vaut LightCraft face à Lightroom ?"
     },
     "rev:lightcraft:body": {
-      "h": "38aff45384d6",
-      "t": "Dans les deux applications, **la pellicule se trouve sous la photo et les curseurs à droite**. L’application Mac est toujours en alpha, alors gardez une seconde copie de tout ce que vous ne pouvez pas refaire."
+      "h": "65e0fa09f81b",
+      "t": "Dans les deux applications, **la bande de vignettes se trouve sous la photo et les curseurs se trouvent à droite**. L’application Mac est toujours en alpha et ne conserve aucune sauvegarde dans le cloud."
     },
     "rev:lightcraft:result": {
       "h": "62ba512381bd",
@@ -45,8 +45,8 @@
       "t": "**Choisissez Lightroom pour retoucher vos photos sur téléphone, les synchroniser dans le cloud ou créer des albums web partagés.** LightCraft conserve une séance photo sur un seul ordinateur ; vous devrez donc trouver vous-même un moyen de la partager."
     },
     "rev:lightcraft:takeaway": {
-      "h": "3c2fb23467d2",
-      "t": "**Essayez l’application autonome sur une copie d’une séance photo terminée** si vous retouchez sur un seul ordinateur. Comparez les couleurs avec Lightroom et exportez en pleine taille avant de déplacer votre photothèque.\n\nNous avons suspendu le bouton Get, car les exports de fichiers RAW volumineux faisaient planter la version proposée ici. Gardez Lightroom si vous retouchez sur votre téléphone, partagez des albums en ligne ou avez besoin que vos retouches effectuées au fil des ans conservent le même aspect."
+      "h": "03497e78f217",
+      "t": "**L’application autonome convient à l’édition sur un seul ordinateur si vous acceptez les limites de l’alpha et des couleurs RAW différentes.** Nous avons mis Get en pause parce que les grandes exportations RAW faisaient planter la version web proposée ici.\n\nGardez Lightroom si vous modifiez sur votre téléphone, partagez des albums web ou avez besoin que des modifications terminées il y a des années conservent la même apparence."
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
@@ -65,8 +65,8 @@
       "t": "**Comparez la mise au point sans perdre votre repère.** Sur Mac, le zoom d’une photo s’applique aussi à l’autre, et vous pouvez noter votre choix dans la même vue."
     },
     "rev:lightcraft:v.good[1]": {
-      "h": "6d7e1f375b9a",
-      "t": "**L’application de bureau prend en charge les préréglages Lightroom.** Vérifiez les couleurs ensuite, surtout si un préréglage nécessite un profil distinct."
+      "h": "be4bb8375ee8",
+      "t": "**L’application de bureau prend en charge les préréglages Lightroom.** Les préréglages qui nécessitent un profil de couleur Adobe séparé peuvent sembler différents ou n’avoir aucun effet visible."
     },
     "rev:lightcraft:v.good[2]": {
       "h": "0eef2fcc1151",
@@ -77,16 +77,16 @@
       "t": "Nous avons suspendu le bouton Get, car **les exports de fichiers RAW volumineux faisaient planter l’application** sans avertissement. Nos retouches ont été conservées et les petits lots ont fonctionné."
     },
     "rev:lightcraft:v.bad[1]": {
-      "h": "33a204a98ac2",
-      "t": "**Comparez les couleurs RAW avec celles de Lightroom.** LightCraft estime les couleurs de nombreux appareils photo à partir d’un JPEG intégré. Les mêmes réglages peuvent donc donner une image différente."
+      "h": "f92bfc77cfd8",
+      "t": "**Les couleurs RAW peuvent ne pas correspondre à Lightroom.** LightCraft estime la couleur pour de nombreux appareils photo à partir d’un JPEG intégré, si bien que reproduire les curseurs peut vous donner une image différente."
     },
     "rev:lightcraft:v.bad[2]": {
-      "h": "0abe113c9024",
-      "t": "**Vérifiez les masques automatiques avant de les garder.** Sky et Subject suivent des règles simples sans modèle d'IA, ils peuvent donc déborder sur l'arrière-plan ou manquer le sujet (le nôtre a aspiré des montagnes dans un masque de ciel)."
+      "h": "a4ea315b07ea",
+      "t": "**Les masques automatiques peuvent déborder sur l’arrière-plan ou manquer le sujet.** Sky et Subject suivent des règles simples sans modèle d’IA (le nôtre a inclus des montagnes dans un masque du ciel et a choisi une zone douce au centre pour Subject)."
     },
     "rev:lightcraft:v.bad[3]": {
-      "h": "17caa44036f0",
-      "t": "**Prévoyez votre propre sauvegarde.** Sans bibliothèque cloud ni albums web partagés, vous ne pouvez pas commencer une retouche sur votre téléphone et la terminer sur votre ordinateur portable."
+      "h": "a2e26dd2b2e5",
+      "t": "**Il n’y a ni bibliothèque cloud ni application mobile.** Les photos restent sur un seul ordinateur, sans sauvegarde en ligne ni albums web partagés."
     },
     "rev:lightcraft:win.alt": {
       "h": "413757304d04",
@@ -153,8 +153,8 @@
       "t": "Vos photos RAW auront-elles un bon rendu dans LightCraft ?"
     },
     "rev:lightcraft:compat.body": {
-      "h": "e795fe003d29",
-      "t": "**Prévoyez du temps pour reprendre les couleurs si vos clients s’attendent à un rendu cohérent.** Les mêmes réglages ont donné un rendu différent à nos photos RAW Canon dans LightCraft et Lightroom.\n\nVérifiez que LightCraft prend en charge votre appareil photo avant de changer d’outil. Certains fichiers Nikon, Olympus et OM System ne s’ouvrent qu’en aperçu ; vous ne pouvez donc pas retoucher le fichier RAW complet."
+      "h": "38ce5df6a32a",
+      "t": "**Les mêmes réglages de curseurs donnaient à nos photos RAW Canon un rendu différent de Lightroom.** Pour une couleur client cohérente, il peut falloir rééditer les photos.\n\nCertains fichiers Nikon, Olympus et OM System ne s’ouvrent que sous forme d’aperçus JPEG intégrés, si bien que vous ne pouvez pas éditer le RAW complet."
     },
     "rev:lightcraft:compat.evidence": {
       "h": "cf68d6ec810e",
@@ -165,8 +165,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "2ca909ef4f4d",
-      "t": "Essayez d’exporter une photo RAW en taille réelle avant de lancer un traitement par lots. Les résultats d’exportation ci-dessous concernent la version proposée ici."
+      "h": "78c307cc3a3a",
+      "t": "Les résultats d’exportation ci-dessous concernent la version web proposée ici, où **les fichiers de 45 à 60 mégapixels et les lots de 42 mégapixels plantaient**."
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,16 +189,16 @@
       "t": "6 lots sur 8 contenant une photo de 42 MP ont fait planter l’application"
     },
     "rev:lightcraft:compat.table.row[1].c[1]": {
-      "h": "52db2d47df4d",
-      "t": "Les petits lots RAW (jusqu'à 30 megapixels) se sont exportés proprement. **Les lots contenant une photo de 42 megapixels ou plus ont planté à répétition sans produire de fichier**, testez donc d'abord un petit lot."
+      "h": "5c01d286fc9a",
+      "t": "Les petits lots RAW (jusqu’à 30 mégapixels) s’exportaient sans problème. **Les lots contenant une photo de 42 mégapixels ou plus plantaient à répétition et ne produisaient aucun fichier.**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
       "h": "a66e6bcca978",
       "t": "Prise en charge sur ordinateur documentée, non testée"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "85c11ac31429",
-      "t": "L'import de préréglages est documenté pour l'application bureau (nous ne l'avons pas testé là), tandis que le sélecteur de préréglages ne s'est pas ouvert dans la version proposée ici. Vérifiez les couleurs si un préréglage nécessite un profil Adobe séparé."
+      "h": "bb4f930c9cd7",
+      "t": "L’importation de préréglages est documentée pour l’application de bureau (nous ne l’avons pas testée là-bas), tandis que le sélecteur de préréglages ne s’ouvrait pas dans la version proposée ici. LightCraft ne peut pas lire les fichiers de profil de couleur séparés d’Adobe, si bien que les préréglages qui en dépendent peuvent sembler différents ou n’avoir aucun effet visible."
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "aa134ac7778a",
@@ -209,48 +209,40 @@
       "t": "**Oui, surtout pour comparer la mise au point.** Dans LightCraft pour Mac, deux photos zooment ensemble, comme dans Lightroom, ce qui facilite le repérage d’une image floue."
     },
     "rev:lightcraft:story:compare-shots.b[1].t[0]": {
-      "h": "ec4a631b1f4a",
-      "t": "LightCraft regroupe les prises de vue similaires et repère le flou, mais ne détecte pas les yeux fermés. Vérifiez chaque visage dans les portraits de groupe."
+      "h": "11a978071d77",
+      "t": "LightCraft regroupe les prises de vue similaires et repère le flou, mais il ne peut pas détecter les yeux fermés dans les portraits de groupe."
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
       "h": "74321863edf4",
       "t": "Utilisez des étoiles si vous voulez qu'une note voyage avec un JPEG. Un drapeau Pick peut être supprimé à l'export (le nôtre l'a été, tandis que les étoiles sont restées)."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
-      "h": "6dbc35e35014",
-      "t": "Le marquage d’une photo peut laisser les deux sélectionnées. Sélectionnez donc seulement votre préférée avant l’export. Le mod Blink Compare facultatif dans Agent-Native alterne entre deux photos avec le même zoom."
+      "h": "4e5b46eb5a68",
+      "t": "Signaler une photo comme favorite peut laisser les deux sélectionnées, alors sélectionnez uniquement votre préférée avant l'exportation. Le mod optionnel "
     },
     "rev:lightcraft:story:compare-shots.b[4].img[0].alt": {
       "h": "5e2a3361dd84",
       "t": "Deux photos du lever de soleil sur une lande, côte à côte dans LightCraft, avec des étoiles sous chacune"
     },
-    "rev:lightcraft:story:compare-shots.b[4].img[1].alt": {
-      "h": "5a06ca0d7073",
-      "t": "Une photo de fleur occupe la fenêtre de LightCraft, tandis que le mod Blink Compare affiche la deuxième de deux versions"
-    },
-    "rev:lightcraft:story:compare-shots.b[4].img[1].detail": {
-      "h": "be84b228bb08",
-      "t": "Mod Blink Compare"
-    },
     "rev:lightcraft:story:compare-shots.credit[0]": {
-      "h": "91ba5444f5a8",
-      "t": "Illustré avec notre "
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     },
     "rev:lightcraft:story:compare-shots.credit[1]": {
-      "h": "b86bf4d55870",
-      "t": "Blink Compare"
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:lightcraft:story:compare-shots.credit[2]": {
-      "h": "ee51623ea85c",
-      "t": " mod."
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
     },
     "rev:lightcraft:story:darken-the-sky.heading": {
       "h": "d74ac2afb0f2",
       "t": "Peut-on retoucher une seule partie d’une photo dans LightCraft ?"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "509eb9c3dd8a",
-      "t": "**Vous pouvez assombrir le ciel sans assombrir le sol.** La superposition rouge montre où le dégradé s'estompe.\n\nVérifiez les masques automatiques avant de les appliquer. Sky et Subject suivent des règles simples sans modèle d'IA, un masque de ciel peut donc déborder sur les collines ou bâtiments voisins (le nôtre a englobé une partie des montagnes).\n\nLightroom peut sélectionner les cheveux ou la peau d'une personne. Dans LightCraft, vous brosseriez ces zones à la main, ce qui prend du temps sur une séance entière."
+      "h": "89c1f64ecd12",
+      "t": "**Vous pouvez assombrir le ciel sans assombrir le sol.** La superposition rouge montre où le dégradé s'estompe, et le clip ci-dessous montre un dégradé linéaire qui assombrit un ciel côtier.\n\nSky et Subject suivent des règles simples sans modèle d'IA, un masque de ciel peut donc déborder sur les collines ou les bâtiments voisins (le nôtre a pris une partie des montagnes).\n\nLightroom peut sélectionner les cheveux ou la peau d'une personne. Dans LightCraft, vous peindriez ces zones à la main, ce qui prend du temps sur une séance entière."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -581,8 +573,8 @@
       "t": "Non testé"
     },
     "rev:lightcraft:note:open-raw-photos": {
-      "h": "4a5a376c73db",
-      "t": "LightCraft prend en charge la plupart des fichiers Canon, Nikon, Sony, Fujifilm et Panasonic. Pour les fichiers Olympus et OM System compressés, les fichiers Nikon High Efficiency et certains fichiers Nikon non compressés, LightCraft n'ouvre que l'aperçu JPEG, vérifiez donc votre appareil avant de déplacer une séance. Dans l'application web, les exports RAW individuels jusqu'à 42 megapixels ont fonctionné, tandis que les fichiers individuels de 45+ megapixels et les lots avec une photo de 42 megapixels ont planté à répétition (les modifications ont survécu à la réouverture)."
+      "h": "02cd9cd55400",
+      "t": "LightCraft prend en charge la plupart des fichiers Canon, Nikon, Sony, Fujifilm et Panasonic. Les fichiers Olympus et OM System compressés, les fichiers Nikon High Efficiency et certains fichiers Nikon non compressés ne s’ouvrent que sous forme d’aperçu JPEG intégré. Dans l’application web, les exportations RAW uniques jusqu’à 42 mégapixels fonctionnaient, tandis que les fichiers uniques de 45 à 60 mégapixels que nous avons essayés et les lots avec une photo de 42 mégapixels plantaient à répétition (les modifications survivaient à la réouverture)."
     },
     "rev:lightcraft:note:import-photos": {
       "h": "6ea6b512e215",
@@ -605,12 +597,12 @@
       "t": "Adobe Lightroom et LightCraft proposent tous deux le recadrage et des curseurs pour redresser les murs inclinés. Le redressement automatique de LightCraft peut se tromper sur de vrais bâtiments ; vous devrez peut-être utiliser les curseurs."
     },
     "rev:lightcraft:note:bring-lightroom-presets": {
-      "h": "d4d261fadb9f",
-      "t": "L’application de bureau LightCraft les importe, mais ne peut pas lire les fichiers de profil colorimétrique d’Adobe. Vérifiez-en quelques-uns avant de vous fier à cette fonction."
+      "h": "48ba1790c4df",
+      "t": "L’application de bureau de LightCraft les importe, mais elle ne peut pas lire les fichiers de profil de couleur propres à Adobe, si bien que les préréglages qui en dépendent peuvent sembler différents ou n’avoir aucun effet visible."
     },
     "rev:lightcraft:note:export-photo": {
-      "h": "e755797ef1c4",
-      "t": "Les deux applications peuvent redimensionner les JPEG et ajuster leur qualité. L'application web de LightCraft a exporté des photos RAW individuelles jusqu'à 42 megapixels en plein format, mais a planté sur les exports individuels de 45+ megapixels et à répétition sur les lots avec une photo de 42 megapixels."
+      "h": "7d77e010c5a8",
+      "t": "Les deux applications peuvent redimensionner les JPEG et ajuster leur qualité. L’application web de LightCraft exportait les photos RAW uniques jusqu’à 42 mégapixels en pleine taille, mais plantait sur les exportations uniques de 45 à 60 mégapixels que nous avons essayées et à répétition sur les lots avec une photo de 42 mégapixels."
     },
     "rev:lightcraft:note:ratings-and-flags": {
       "h": "79a58c93c374",
@@ -723,6 +715,122 @@
     "rev:lightcraft:slides[4].clip.alt": {
       "h": "e0cd53414bd6",
       "t": "LightCraft avec son paysage d’exemple intégré LC01347 ouvert. Faire glisser le curseur Exposure de 0.00 à +2.34 éclaircit l’image et décale l’histogramme vers la droite, puis un double-clic sur le curseur remet Exposure à 0.00."
+    },
+    "rev:lightcraft:story:develop-and-export.heading": {
+      "h": "63901cccd502",
+      "t": "Comment se présentent les retouches RAW et les exportations dans LightCraft ?"
+    },
+    "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
+      "h": "742ddf27e575",
+      "t": "**Aligner les curseurs de Lightroom sur la même photo RAW peut tout de même donner un rendu différent.** Avec des réglages Exposure, Highlights, Shadows et Vibrance identiques sur une prise RAW Canon de la lande, LightCraft pour Mac a produit un lever de soleil plus froid et plus plat que Lightroom."
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
+      "h": "f7b0968eb698",
+      "t": "**Les grandes exportations RAW ont fait planter l'édition web.** Des photos uniques jusqu'à 42 mégapixels et des lots jusqu'à 30 mégapixels sont sortis en pleine résolution, mais les quatre fichiers de 45 à 60 mégapixels et six des huit lots contenant une photo de 42 mégapixels ont fait planter le programme."
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "Une lande violette brumeuse au lever du soleil dans LightCraft pour Mac avec Exposure à 0,5, Highlights à -60, Shadows à 40 et Vibrance à 20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "RAW Canon, mêmes curseurs"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "La même lande violette brumeuse dans Adobe Lightroom avec Exposure à +0,50, Highlights à -60, Shadows à +40 et Vibrance à +20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "RAW Canon, mêmes curseurs"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[2]": {
+      "h": "3ea029f10eff",
+      "t": " dans Agent-Native permet de basculer entre deux vues au même zoom."
+    },
+    "rev:lightcraft:story:develop-and-export.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "Agence spatiale européenne, NASA et J. Hester (université d’État de l’Arizona)"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[1]": {
+      "h": "b86bf4d55870",
+      "t": "Blink Compare"
+    },
+    "rev:lightcraft:story:compare-shots.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "Agence spatiale européenne, NASA et J. Hester (université d’État de l’Arizona)"
+    },
+    "rev:lightcraft:story:compare-shots.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:compare-shots.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:story:compare-shots.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:compare-shots.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.clip.alt": {
+      "h": "bc8fb765869e",
+      "t": "Un phare blanc, une maison en bois et un arbre battu par le vent au bord de la mer dans LightCraft. Un dégradé descend sur la photo et l'assombrit du ciel à la clôture, puis remonte."
     }
   }
 }

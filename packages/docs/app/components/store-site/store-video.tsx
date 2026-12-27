@@ -9,6 +9,8 @@ import {
   attachVideo,
   type StoreClip,
 } from "../../../../mods/desktop/store/videoPlayback";
+import { pictureCredit } from "./guides/picture-credits";
+import { joinPlayback } from "./store-demo-playback";
 import { pictureCopies } from "./store-picture-copies";
 
 /** Up to a full-width picture. Smaller places name their own size. */
@@ -80,6 +82,10 @@ export function StoreVideo({
   decoding?: "async" | "sync";
 }) {
   const t = useT();
+  const speedNote =
+    pictureCredit(src)?.note === "store.modDetail.spedUp"
+      ? t("store.modDetail.spedUp")
+      : undefined;
   const video = useRef<HTMLVideoElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const [paused, setPaused] = useState(true);
@@ -110,6 +116,7 @@ export function StoreVideo({
           element.requestVideoFrameCallback(() => setCovered(!element.paused));
       },
       () => setPicture(element.src),
+      element.closest("[data-guide-motion]") ? joinPlayback : undefined,
     );
     return () => {
       detach?.();
@@ -187,6 +194,8 @@ export function StoreVideo({
           </span>
           <button
             ref={button}
+            title={speedNote}
+            aria-description={speedNote}
             hidden
             type="button"
             aria-label={t(

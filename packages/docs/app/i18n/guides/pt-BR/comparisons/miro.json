@@ -29,16 +29,16 @@
       "t": "**As pessoas podem votar onde estão as ideias.** O Miro lista votação e um cronômetro a partir do Starter. Você pode dar a todos alguns minutos para escolher quais sugestões discutir."
     },
     "alt:miro:orig.rev.bad[0]": {
-      "h": "7d7c2f03581b",
-      "t": "**Convidar um membro da equipe pode aumentar sua conta.** O Miro cobra por assentos de membros em planos pagos. Confira se um link de visitante resolve antes de adicionar um cliente à sua equipe."
+      "h": "b534d1b8f60d",
+      "t": "**Convidar um membro da equipe pode aumentar sua conta.** O Miro cobra por assentos de membros nos planos pagos, mesmo quando um link de visitante seria suficiente para um cliente."
     },
     "alt:miro:orig.rev.bad[1]": {
       "h": "593474d22db4",
       "t": "**Encontrar uma ideia antiga pode demorar mais.** Um usuário do Miro diz que leva mais tempo para encontrar o desenho de um colega no quadro do que para encontrar texto em um documento."
     },
     "alt:miro:orig.rev.bad[2]": {
-      "h": "ed901ea00f94",
-      "t": "**Visitantes só podem olhar no Free.** O Miro lista edição de visitantes a partir do Starter. Confira seu plano antes de convidar clientes a adicionar ideias a um quadro."
+      "h": "2642a9f14a47",
+      "t": "**Visitantes só podem olhar no Free.** O Miro lista edição de visitantes a partir do Starter, então clientes não podem adicionar ideias a um quadro no plano gratuito."
     },
     "alt:miro:orig.rev.q[0].text": {
       "h": "1453930b6b09",
@@ -133,20 +133,20 @@
       "t": "O Excalidraw é um quadro branco gratuito para desenhar com convidados. Eles podem **participar pelo link sem criar uma conta**."
     },
     "alt:miro:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Um plano de lançamento no Excalidraw. A caixa Build é arrastada para a direita e de volta, e suas setas ficam presas."
+      "h": "b73d1aee06a2",
+      "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "alt:miro:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Um plano de lançamento no Excalidraw. A caixa Build é arrastada para a direita e de volta, e suas setas ficam presas."
+      "h": "b73d1aee06a2",
+      "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "alt:miro:app:excalidraw.slides[1].alt": {
-      "h": "9eff4aec2802",
-      "t": "Duas caixas arredondadas selecionadas no Excalidraw. Clicar na amostra azul de traço deixa os dois contornos azuis, depois clicar em preto os volta."
+      "h": "e49c9b436257",
+      "t": "Duas caixas de componentes rotuladas (Share dialog e Access check) ligadas por uma seta no Excalidraw. Ao selecionar as duas e inserir uma cor azul suave em formato hex, os contornos e os rótulos de ambas ficam azuis; em seguida, desfazer restaura a cor cinza-carvão."
     },
     "alt:miro:app:excalidraw.slides[1].clip.alt": {
-      "h": "9eff4aec2802",
-      "t": "Duas caixas arredondadas selecionadas no Excalidraw. Clicar na amostra azul de traço deixa os dois contornos azuis, depois clicar em preto os volta."
+      "h": "e49c9b436257",
+      "t": "Duas caixas de componentes rotuladas (Share dialog e Access check) ligadas por uma seta no Excalidraw. Ao selecionar as duas e inserir uma cor azul suave em formato hex, os contornos e os rótulos de ambas ficam azuis; em seguida, desfazer restaura a cor cinza-carvão."
     },
     "alt:miro:app:excalidraw.rev.intro": {
       "h": "c26b1a897e47",
@@ -169,8 +169,8 @@
       "t": "**Você vai conduzir o workshop sozinho.** O plano gratuito do Excalidraw não lista votação nem cronômetro, então você conta mãos e olha o relógio."
     },
     "alt:miro:app:excalidraw.rev.bad[1]": {
-      "h": "d00946a3d2c7",
-      "t": "**Salve um arquivo para cada quadro.** O Excalidraw gratuito mantém um desenho no navegador, e limpar seus dados pode apagá-lo. O Excalidraw lista pastas online no Plus."
+      "h": "226fcad381ee",
+      "t": "**O Excalidraw gratuito mantém apenas um desenho no navegador.** Limpar os dados do navegador pode apagá-lo; o Excalidraw lista pastas online no Plus."
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
       "h": "312da7966dae",
@@ -353,16 +353,16 @@
       "t": "Posso continuar editando um quadro do Miro se eu trocar?"
     },
     "alt:miro:compat.body": {
-      "h": "2724d92c9035",
-      "t": "**Salve uma cópia do quadro finalizado para compartilhar**, depois comece o desenho ao vivo de novo na nova ferramenta."
+      "h": "a84369702ccb",
+      "t": "**Quadros inteiros do Miro não são transferidos como arquivos editáveis.** Nem o Excalidraw nem o Mermaid Live Editor importa um quadro do Miro, então novos desenhos ao vivo começam do zero neles."
     },
     "alt:miro:compat.evidence": {
       "h": "95d2e04f236c",
       "t": "Planos do Excalidraw para ferramentas de migração"
     },
     "alt:miro:compat.table.takeaway": {
-      "h": "5c1f59f0a80a",
-      "t": "Mantenha o original no Miro enquanto sua equipe ainda o edita. Nenhuma alternativa lista um jeito de importar um quadro inteiro do Miro."
+      "h": "bd3fce736b47",
+      "t": "**Nenhuma das alternativas importa um quadro inteiro do Miro.** Somente fluxogramas Mermaid (.mmd) são transferidos como diagramas editáveis."
     },
     "alt:miro:compat.table.caption": {
       "h": "e180eaf4bf65",

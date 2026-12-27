@@ -109,16 +109,12 @@
       "t": "SolidCraft 是一款免费开源的建模工具，可在浏览器中查看**可回溯的编辑时间线**。"
     },
     "alt:solidworks:app:solidcraft.slides[0].alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft 中的灰色板件，带有凸起圆柱和两个孔。拖动后，视图绕零件旋转约三分之一圈，再回到起始位置。"
-    },
-    "alt:solidworks:app:solidcraft.slides[0].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft 中的灰色板件，带有凸起圆柱和两个孔。拖动后，视图绕零件旋转约三分之一圈，再回到起始位置。"
-    },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
       "h": "5fece645ebce",
       "t": "SolidCraft 中剖开的零件，可看到内部结构，剖切面带有剖面线"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].alt": {
+      "h": "bc379eb6efb9",
+      "t": "SolidCraft 中的灰色板件，带有凸起圆柱和两个孔。拖动后，视图绕零件旋转约三分之一圈，再回到起始位置。"
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "875e54cc893a",
@@ -133,8 +129,8 @@
       "t": "**使用您自己的切片软件。** SolidCraft 支持导出 STL 和 3MF 文件，不过我们没有亲自测试这些导出文件。"
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
-      "h": "14738d7cc72d",
-      "t": "**在 Mac 上留一份副本。** 我们重新打开下载的设计时，实体仍然完整。"
+      "h": "e959a73bed36",
+      "t": "**浏览器中设计会下载为本地 .sc 文件。** 重新打开我们下载的文件，实体部分保持完好。"
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
       "h": "603c4bd2ce39",
@@ -249,12 +245,12 @@
       "t": "**包含装配体、螺纹和工程图。** 它能处理分解后的销钉视图、建模螺纹和工程图图纸，但我们的工程图仍需补上孔标注和凹槽深度。"
     },
     "alt:solidworks:app:freecad.rev.bad[0]": {
-      "h": "e3772c07f24a",
-      "t": "**趁还能使用 SOLIDWORKS，先导出一份 STEP 文件。** 两款免费应用都能打开我们的 STEP 文件，但都打不开任何原生零件文件。"
+      "h": "52bd435d8d22",
+      "t": "**原生 SOLIDWORKS 零件打不开。** 两款免费应用都能打开我们的 STEP 文件，但我们 10 个原生 .sldprt 零件没有一个能打开。"
     },
     "alt:solidworks:app:freecad.rev.bad[1]": {
-      "h": "dc6df0a9916e",
-      "t": "**调整尺寸后检查圆角边缘。** 我们的电机支架保留了新尺寸，但有一条圆角边缘失去了参照。"
+      "h": "ac29eade3311",
+      "t": "**调整零件尺寸可能损坏圆角边。** 我们的电机支架保留了新尺寸，但一条圆角边失去了引用。"
     },
     "alt:solidworks:app:freecad.rev.bad[2]": {
       "h": "6bf8862cc3ce",
@@ -421,8 +417,8 @@
       "t": "需要 Premium 套餐。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "c5a1f6fb5075",
-      "t": "**打开和导出沉重的 STEP 装配时，SolidCraft 的感觉比 FreeCAD 灵敏得多。** 缩放整个模型时 FreeCAD 可能稍快一点，但请先保存，因为我们缩放时它崩溃过一次。\n\n这里没有对 SOLIDWORKS 计时，因为它只能在 Windows 上运行，在其他机型上速度可能不同。"
+      "h": "0b4ca7e3b9b6",
+      "t": "**打开和导出沉重的 STEP 装配体时，SolidCraft 感觉比 FreeCAD 利落很多。** 缩放整个模型时 FreeCAD 稍快一些，不过那项任务中它崩溃过一次。\n\nSOLIDWORKS 在这里不计时间，因为它只能在 Windows 上运行，不同机型的速度也可能不同。"
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -461,12 +457,12 @@
       "t": "FreeCAD 中孔内螺旋螺纹的近景"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
-      "h": "63fed8b55d21",
-      "t": "将工程图交给车间前，应该检查什么？"
+      "h": "d662a2760e1c",
+      "t": "FreeCAD 车间图纸还需要什么？"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "87841f775c1f",
-      "t": "我们的 FreeCAD 工程图在 PDF 中保留了全部四个视图和六个尺寸。**发送前请检查标题栏中的示例材料和公差值**。我们的图纸还需要补上孔标注和凹槽深度。在另一个支架上，我们检查了两个零件是否重叠。蓝色弧形标出了它们处于该位置时会发生碰撞的区域。我们没有测试完整的运动范围。"
+      "h": "176e5059e2c5",
+      "t": "**FreeCAD 的图纸模板标题栏里自带占位用的材料和公差数值。** 我们导出的 PDF 保留了全部四个视图和六个尺寸，但仍缺少孔标注和型腔深度。\n\nFreeCAD 还可以高亮显示两个选中零件在固定位置的重叠区域，图中用蓝色月牙形表示。我们没有测试全运动范围内的碰撞检测。"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
@@ -493,8 +489,8 @@
       "t": "**SolidCraft 涵盖了设计 3D 打印零件的基本功能。** FreeCAD 还可以帮助您规划铣削加工的切割路径。\n\n如果您需要编辑草图或装配配合，请保留原始 SOLIDWORKS 文件。STEP 副本不包含这些内容。"
     },
     "cmp:solidworks:takeaway": {
-      "h": "fa26dd8e6037",
-      "t": "**如果客户需要拿到可编辑的装配体，请继续使用 SOLIDWORKS。** 您还可以更改一张草图，并将改动应用到现有设计中。\n\n**如果要设计新的 3D 打印零件，可以试试 SolidCraft。** 从熟悉的零件开始，并在切片软件中检查尺寸。\n\n**如果您想在一款免费的桌面应用中完成零件建模和加工规划，可以试试 FreeCAD。** 在承诺提供展开图之前，先测试钣金设置。"
+      "h": "8206f02247d9",
+      "t": "**如果客户需要可编辑的装配体返回，请继续使用 SOLIDWORKS。** 你还可以修改一个草图，并把改动带入现有设计。\n\n**打算 3D 打印的新零件，可以试试 SolidCraft。** 它能导出 STL 和 3MF 给切片软件，不过我们尚未测试这两种导出。\n\n**想在一款免费桌面应用里既建模又规划机加工，可以试试 FreeCAD。** 钣金需要单独的 SheetMetal 附加组件和一个 Python 依赖。"
     },
     "cmp:solidworks:method": {
       "h": "1a9449157107",
@@ -681,8 +677,8 @@
       "t": "Hacker News，2025，谈的是 1.0 版本"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "c5a1f6fb5075",
-      "t": "**打开和导出沉重的 STEP 装配时，SolidCraft 的感觉比 FreeCAD 灵敏得多。** 缩放整个模型时 FreeCAD 可能稍快一点，但请先保存，因为我们缩放时它崩溃过一次。\n\n这里没有对 SOLIDWORKS 计时，因为它只能在 Windows 上运行，在其他机型上速度可能不同。"
+      "h": "0b4ca7e3b9b6",
+      "t": "**打开和导出沉重的 STEP 装配体时，SolidCraft 感觉比 FreeCAD 利落很多。** 缩放整个模型时 FreeCAD 稍快一些，不过那项任务中它崩溃过一次。\n\nSOLIDWORKS 在这里不计时间，因为它只能在 Windows 上运行，不同机型的速度也可能不同。"
     },
     "cmp:solidworks:trial.method": {
       "h": "94da5623872d",
@@ -729,8 +725,8 @@
       "t": "SolidCraft 能保留 FreeCAD 草图的可编辑性吗？"
     },
     "cmp:solidworks:qa[2][1]": {
-      "h": "5c2524619980",
-      "t": "SolidCraft 的文件指南列出了它能从 FCStd 文件读取的草图、拉伸、凹槽等特征。有些零件导入后会成为实体和草图。迁移项目前，请先确认您仍能修改所需尺寸。"
+      "h": "979b559651ba",
+      "t": "SolidCraft 的文件指南列出了它能从 FCStd 文件读取的草图、凸台、凹槽等功能。有些零件只能以实体和草图形式过来，没有完整的特征历史。"
     },
     "cmp:solidworks:qa[2][2]": {
       "h": "9fbf51d0bbe3",
@@ -753,8 +749,8 @@
       "t": "STEP 装配体的干涉检查能找出所有重叠吗？"
     },
     "cmp:solidworks:qa[4][1]": {
-      "h": "a529f89bab25",
-      "t": "SolidCraft 的 STEP 指南指出，干涉检查会跳过开放曲面。依赖检查结果之前，请确认需要比较的零件都已作为实体导入。"
+      "h": "ddb83f16b9f7",
+      "t": "**不能。** SolidCraft 的 STEP 指南称干涉检查会跳过开放曲面，因此只比较封闭实体。"
     },
     "cmp:solidworks:qa[4][2]": {
       "h": "a5657fb25820",
@@ -767,14 +763,6 @@
     "gr:alternatives/solidworks:FreeCAD:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
-    },
-    "gr:alternatives/solidworks:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "截至2026年11月的十二个月里，我们在五个月份找到了有日期的 SOLIDWORKS 更新：2月、4月、7月、9月和11月。其余七个月的更新情况无法确认，因此没有评分。"
-    },
-    "gr:alternatives/solidworks:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
     },
     "gr:alternatives/solidworks:SOLIDWORKS:Performance.s": {
       "h": "9026c8614ae5",
@@ -791,6 +779,14 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
+      "h": "bc379eb6efb9",
+      "t": "SolidCraft 中的灰色板件，带有凸起圆柱和两个孔。拖动后，视图绕零件旋转约三分之一圈，再回到起始位置。"
+    },
+    "alt:solidworks:app:solidcraft.slides[0].caption": {
+      "h": "05c4669b86cc",
+      "t": "一个剖开显示内部的零件。"
     }
   }
 }

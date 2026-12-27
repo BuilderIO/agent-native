@@ -25,12 +25,12 @@
       "t": "**Puede seguir escribiendo comandos y dibujando a tamaño completo.** También puede organizar un plano por capas, pero la aplicación disponible aquí necesita archivos DXF en lugar de DWG."
     },
     "rev:cadcraft:result": {
-      "h": "29d06b0780eb",
-      "t": "CADCraft ofrece DXF 2000 a 2018 como opciones para guardar, así que necesitarás otra herramienta si el taller exige R12. Pide un PDF de cada hoja para comprobar la escala y la ubicación de las notas."
+      "h": "1c8b5f410622",
+      "t": "CADCraft enumera DXF 2000 a 2018 como opciones de guardado, así que necesitarás otra herramienta si el taller requiere R12."
     },
     "rev:cadcraft:snag": {
-      "h": "ca84d16e43f8",
-      "t": "**Revise las notas que apuntan a varios lugares.** Las flechas separadas que llevan a la misma nota pueden unirse."
+      "h": "180349daff8a",
+      "t": "**Las flechas que apuntan a la misma nota pueden fusionarse.**"
     },
     "rev:cadcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**Quédese con AutoCAD si gestiona planos entre varios dibujos.** CADCraft admite vistas a escala en planos individuales, pero carece de Sheet Set Manager y eTransmit de AutoCAD para recopilar archivos vinculados.\n\nLas puntuaciones de DWG, tablas vinculadas y dibujos vinculados incluyen la aplicación de escritorio de CADCraft. La aplicación disponible aquí no puede adjuntar dibujos vinculados."
     },
     "rev:cadcraft:takeaway": {
-      "h": "9ef531d704e2",
-      "t": "**Considere CADCraft para planos 2D personales que no necesite volver a abrir en AutoCAD.** Pida un DXF para editarlo y envíe un PDF si el destinatario solo necesita imprimirlo.\n\nLa versión inicial que instala Agent-Native no puede abrir DWG ni adjuntar dibujos vinculados. No hay guardado automático, así que guarde a menudo y conserve una copia de seguridad.\n\n**Siga con AutoCAD para DWG de clientes, modelado 3D o conjuntos de hojas con varios dibujos.** CADCraft tiene limitaciones de compatibilidad con Visual LISP y no puede importar los estilos de trazado binarios de AutoCAD."
+      "h": "4ffe39f6dc97",
+      "t": "**Considera CADCraft para planos 2D personales que no necesitan volver a AutoCAD.** Puedes editar un DXF y enviar un PDF para imprimir.\n\nLa versión temprana que instala Agent-Native no puede abrir DWG ni adjuntar dibujos vinculados. No hay autoguardado, así que cerrar una pestaña puede perder ediciones sin guardar.\n\n**Conserva AutoCAD para DWG de clientes, modelado 3D o conjuntos de láminas con varios dibujos.** CADCraft tiene carencias en la compatibilidad con Visual LISP y no puede importar los estilos de ploteo binarios de AutoCAD."
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -69,8 +69,8 @@
       "t": "**Puede preparar un dibujo a escala.** Cambie la escala de la vista en la hoja y mantenga el modelo a tamaño completo."
     },
     "rev:cadcraft:v.bad[0]": {
-      "h": "aa2c6b72ebc7",
-      "t": "**Pide un solo DXF con el fondo incluido.** La aplicación de escritorio independiente admite DWG y dibujos vinculados, pero al guardar un DWG pueden perderse objetos."
+      "h": "4b9fda81ae1a",
+      "t": "**Los dibujos vinculados no aparecerán en el plano aquí.** La app de escritorio separada admite DWG y dibujos vinculados, pero guardar un DWG puede perder objetos."
     },
     "rev:cadcraft:v.bad[1]": {
       "h": "931218d46c92",
@@ -81,8 +81,8 @@
       "t": "**Devolver un dibujo a una oficina que usa AutoCAD entraña riesgos.** Incluso algunos dibujos que parecían correctos volvieron con cambios."
     },
     "rev:cadcraft:win.alt": {
-      "h": "0f927c5b575b",
-      "t": "Nuestra placa de muestra en CADCraft, con el círculo de la izquierda seleccionado y Propiedades mostrando un radio de 49 y un diámetro de 98"
+      "h": "08b01e2a4e94",
+      "t": "Líneas diagonales cian llenan el panel trasero Jubilee en CADCraft, dejando libres los agujeros y las ranuras"
     },
     "rev:cadcraft:slides[0].alt": {
       "h": "76be905536fe",
@@ -157,8 +157,8 @@
       "t": "¿Puede un compañero seguir trabajando en AutoCAD?"
     },
     "rev:cadcraft:compat.body": {
-      "h": "96a71ce65411",
-      "t": "**Compruebe los diseños también en la versión de escritorio.** Un usuario indicó que un DWG guardado por la app de escritorio de CADCraft se abrió en AutoCAD, pero solo le permitió cambiar de diseño una vez."
+      "h": "86dcf11c1e73",
+      "t": "**Un usuario solo pudo cambiar de diseño una vez** en AutoCAD tras abrir un DWG guardado por la app de escritorio de CADCraft."
     },
     "rev:cadcraft:compat.evidence": {
       "h": "a64636727e44",
@@ -169,8 +169,8 @@
       "t": "Lo que aportas"
     },
     "rev:cadcraft:compat.table.takeaway": {
-      "h": "dca5324ea2ab",
-      "t": "Conserve el DWG original y pida a sus compañeros que prueben en AutoCAD un DXF de muestra, una edición y todas las pestañas de plano antes de confiar en el archivo."
+      "h": "f75de0432d4c",
+      "t": "**Incluso un DXF puede volver cambiado.** Dos líneas bajo las notas de taladrado volvieron cortas en un dibujo."
     },
     "rev:cadcraft:compat.table.caption": {
       "h": "d4dfcd7e0820",
@@ -197,8 +197,8 @@
       "t": "0 de 20 superaron la prueba"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "ad6c44ad7425",
-      "t": "**AutoCAD no pudo abrir una copia guardada.** Comprueba también las líneas alrededor de las notas de perforación, ya que dos volvieron cortas en un dibujo."
+      "h": "40cf319e53b2",
+      "t": "**AutoCAD no pudo abrir una copia guardada.** CADCraft recortó dos líneas bajo las notas de taladrado en un dibujo y añadió una capa vacía a 17 de 18 copias."
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
@@ -213,8 +213,8 @@
       "t": "Aquí no se admiten dibujos vinculados"
     },
     "rev:cadcraft:compat.table.row[3].c[1]": {
-      "h": "6a5d846b330d",
-      "t": "Pide un plano autocontenido, porque el DXF vinculado se abrió en una pestaña aparte. La app de escritorio admite vínculos, pero olvida cuáles habías descargado al cerrar el archivo."
+      "h": "43096be7f52a",
+      "t": "**El DXF vinculado se abrió en una pestaña separada** en lugar de aparecer en el plano. La app de escritorio admite vínculos pero olvida cuáles descargaste cuando cierras el archivo."
     },
     "rev:cadcraft:story:draft-a-panel.heading": {
       "h": "1488a5368bdf",
@@ -225,12 +225,8 @@
       "t": "**Puedes distribuir agujeros repetidos, cambiar la distancia entre ellos y marcar el material que los rodea.** CADCraft permite ajustar a centros e intersecciones, y puedes cambiar la distancia o la cantidad en una matriz rectangular o circular."
     },
     "rev:cadcraft:story:draft-a-panel.b[1].t[0]": {
-      "h": "962c297b6642",
-      "t": "El sombreado dejó despejados los agujeros y siguió siendo editable después de volver a abrir el DXF. El patrón se imprimió en negro en el PDF, pero si el taller usa estilos de trazado de AutoCAD, comprueba tú mismo los grosores de línea."
-    },
-    "rev:cadcraft:story:draft-a-panel.b[2].t[0]": {
-      "h": "90ca7c1fc607",
-      "t": "Para mostrar un detalle a otra escala, coloca una vista a escala en la hoja y deja la pieza a tamaño real. Comprueba el PDF con una dimensión conocida antes de que alguien corte el material."
+      "h": "7b30debfcf44",
+      "t": "El tramado cian dejó los agujeros libres y siguió siendo editable cuando volvimos a abrir el DXF. Se imprimió en negro en el PDF monocromo, aunque CADCraft no puede importar los estilos de trazado binarios de AutoCAD para los grosores de línea."
     },
     "rev:cadcraft:story:check-a-hole.heading": {
       "h": "e1caf5850297",
@@ -241,12 +237,8 @@
       "t": "**Selecciona el círculo para leer su diámetro.** Properties muestra tanto el radio como el diámetro."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a277d78ee4d2",
-      "t": "El agujero de la izquierda mide 98 unidades de dibujo. Eso solo significa 98 mm si el dibujo usa milímetros."
-    },
-    "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
-      "h": "7b3962586c36",
-      "t": "El círculo izquierdo de una placa con dos orificios de ventilación, seleccionado en CADCraft, con Diámetro 98.0000 y Radio 49 en Propiedades"
+      "h": "a6c2228c0abf",
+      "t": "En una placa aparte con dos ventilaciones, el agujero izquierdo midió 98 unidades de dibujo. Eso significa 98 mm solo si el dibujo usa milímetros."
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
@@ -281,8 +273,8 @@
       "t": "¿CADCraft funciona en Linux?"
     },
     "rev:cadcraft:qa[1][1]": {
-      "h": "c07668b808d2",
-      "t": "**Puede descargar CADCraft para Linux.** Si trabaja desde un navegador, pida una copia DXF de cualquier DWG que reciba."
+      "h": "9f5f3c28bbd2",
+      "t": "**CADCraft está disponible para Linux.** La versión de navegador necesita una copia DXF de un DWG."
     },
     "rev:cadcraft:qa[1][2]": {
       "h": "723b7163f2c8",
@@ -293,8 +285,8 @@
       "t": "¿Puedo usar mis fuentes de AutoCAD en CADCraft?"
     },
     "rev:cadcraft:qa[2][1]": {
-      "h": "f86845fbec54",
-      "t": "**Compruebe si faltan fuentes.** CADCraft indica que su app de escritorio puede cargar fuentes SHX guardadas junto al dibujo. Compare las etiquetas con un PDF de referencia antes de imprimir."
+      "h": "d093b778223d",
+      "t": "**La app de escritorio puede cargar fuentes SHX** guardadas junto al dibujo, según CADCraft."
     },
     "rev:cadcraft:qa[2][2]": {
       "h": "f38a4769ca25",
@@ -465,8 +457,8 @@
       "t": "Ambos permiten cambiar la cantidad y el espaciado de las copias en matriz y circulares."
     },
     "rev:cadcraft:note:drawing-comparison": {
-      "h": "4b29bef0e661",
-      "t": "AutoCAD compara el espacio modelo; CADCraft compara la pestaña actual, así que revisa cada presentación por separado."
+      "h": "e1cdd8d6536b",
+      "t": "AutoCAD compara el espacio del modelo. CADCraft compara solo la pestaña actual."
     },
     "orig:autocad:plans": {
       "h": "c61dafb50eab",
@@ -519,6 +511,30 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "La sección en LibreCAD ahora indica 47, con los lados inclinados donde antes el escalón formaba un ángulo recto"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[3].t[0]": {
+      "h": "7340baa51d6b",
+      "t": "Para un detalle a otra escala, coloca una vista escalada en la lámina y deja la pieza a tamaño completo."
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[1]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[2].img[0].alt": {
+      "h": "08b01e2a4e94",
+      "t": "Líneas diagonales cian llenan el panel trasero Jubilee en CADCraft, dejando libres los agujeros y las ranuras"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[0]": {
+      "h": "bf6a4e981522",
+      "t": "Panel trasero Jubilee de Joshua Vasquez"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[3]": {
+      "h": "75d0c45c6c13",
+      "t": "). Añadimos el tramado."
     }
   }
 }

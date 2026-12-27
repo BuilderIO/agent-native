@@ -37,12 +37,12 @@
       "t": "Recursos"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "6a9e84a5a616",
-      "t": "**Peça uma cópia STEP antes de migrar.** O SolidCraft não conseguiu abrir arquivos de peças nativas do SOLIDWORKS. Com STEP você pode editar a forma, mas perde os esboços e acoplamentos originais."
+      "h": "f515a54282f9",
+      "t": "**Peças nativas do SOLIDWORKS não abriram.** Uma cópia STEP permite editar a forma no SolidCraft, mas deixa os esboços e mates originais para trás."
     },
     "rev:solidcraft:takeaway": {
-      "h": "efaf5797362c",
-      "t": "**Experimente o SolidCraft para criar peças novas que você pretende imprimir.** Comece com uma caixa ou um suporte, altere uma dimensão e confira o desenho antes de enviá-lo.\n\nPara projetos de hobby, o SOLIDWORKS também oferece a edição Makers por $48 ao ano. O SOLIDWORKS comercial não consegue abrir arquivos nativos do Makers.\n\n**Mantenha o SOLIDWORKS se os clientes precisarem revisar seus esboços ou montagens.** Uma cópia STEP não inclui o histórico do projeto.\n\nSe você precisa planejar cortes para uma fresadora, o SOLIDWORKS inclui fresamento básico com uma assinatura. O FreeCAD é uma opção gratuita para esse trabalho."
+      "h": "24026ddb1091",
+      "t": "**O SolidCraft serve para peças novas que você planeja imprimir.** Os esboços permanecem editáveis e ele exporta STL, 3MF e desenhos com várias vistas, embora não tenhamos testado as exportações de malha nós mesmos.\n\nPara projetos hobby, o SOLIDWORKS também oferece uma edição Makers anual de $48. O SOLIDWORKS comercial não consegue abrir arquivos nativos do Makers.\n\n**Mantenha o SOLIDWORKS se os clientes precisam revisar seus esboços ou montagens.** Uma cópia STEP deixa o histórico de design para trás.\n\nSe você precisa planejar cortes para uma fresadora, o SOLIDWORKS inclui fresamento básico em uma assinatura. O FreeCAD é uma opção gratuita para essa tarefa."
     },
     "rev:solidcraft:feedback": {
       "h": "9008acde0202",
@@ -81,8 +81,8 @@
       "t": "**Você precisará de outra ferramenta para fresamento.** O SOLIDWORKS inclui fresamento básico com uma assinatura, enquanto o SolidCraft lista usinagem no roteiro de desenvolvimento."
     },
     "rev:solidcraft:perf": {
-      "h": "c5a1f6fb5075",
-      "t": "**O SolidCraft parece muito mais ágil que o FreeCAD** ao abrir e exportar um conjunto STEP pesado. O FreeCAD pode parecer um pouco mais rápido ao escalonar o modelo inteiro, mas salve antes porque o nosso travou uma vez ao redimensionar.\n\nO SOLIDWORKS não é cronometrado aqui porque só roda no Windows, e as velocidades podem diferir em outros modelos."
+      "h": "0b4ca7e3b9b6",
+      "t": "**O SolidCraft parece bem mais ágil que o FreeCAD** ao abrir e exportar uma montagem STEP pesada. O FreeCAD foi um pouco mais rápido ao escalonar o modelo inteiro, embora tenha travado uma vez nessa tarefa.\n\nO SOLIDWORKS não é cronometrado aqui porque só roda no Windows, e as velocidades podem diferir em outros modelos."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -113,8 +113,8 @@
       "t": "Posso levar minhas peças do SOLIDWORKS para o SolidCraft?"
     },
     "rev:solidcraft:compat.body": {
-      "h": "984f11d2b284",
-      "t": "**Confira se as peças importadas têm superfícies abertas.** O SolidCraft diz que as verificações de interferência as ignoram."
+      "h": "971247300d04",
+      "t": "**Verificações de interferência ignoram superfícies abertas.** O guia STEP do SolidCraft afirma que apenas sólidos fechados são verificados quanto a sobreposições."
     },
     "rev:solidcraft:compat.evidence": {
       "h": "f004e6185d29",
@@ -141,8 +141,8 @@
       "t": "0 de 10 peças abriram"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "d5e0b546d6ec",
-      "t": "Peças nativas (.sldprt) não abriram (0 de 10), e conjuntos nativos (.sldasm) não têm suporte. **Salve uma cópia STEP** enquanto você ainda tiver o SOLIDWORKS."
+      "h": "f516a85473ce",
+      "t": "Peças nativas (.sldprt) não abriram (0 de 10), e o SolidCraft não documenta suporte a montagens nativas (.sldasm). **Você precisa de uma cópia STEP** do SOLIDWORKS."
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -157,16 +157,16 @@
       "t": "Exportação documentada"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "d18b4c25d64e",
-      "t": "Confira o tamanho no seu fatiador antes de imprimir. Não testamos nenhuma das exportações."
+      "h": "cfb8e2b8a7b1",
+      "t": "Documentado no guia de arquivos do SolidCraft, embora não tenhamos testado exportações STL ou 3MF em um fatiador."
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
       "t": "Reabre como corpo sólido"
     },
     "rev:solidcraft:compat.table.row[3].c[1]": {
-      "h": "46c631519583",
-      "t": "No Agent-Native, ⌘S salva dentro do SolidCraft, então use Baixar design para manter uma cópia local .sc. Reabrir um arquivo .sc baixado manteve o corpo sólido intacto."
+      "h": "b406bbfa044e",
+      "t": "No Agent-Native, ⌘S salva dentro do SolidCraft, então use Download design para manter uma cópia local .sc. Reabrir a nossa manteve o corpo sólido intacto."
     },
     "rev:solidcraft:story:revise-a-part.heading": {
       "h": "7a39147eb2f0",
@@ -189,8 +189,8 @@
       "t": " ou dar espessura a uma superfície para criar um sólido. Se você vende um suporte em vários tamanhos, pode manter diferentes conjuntos de dimensões em um único design."
     },
     "rev:solidcraft:story:revise-a-part.b[2].t[0]": {
-      "h": "9f1c0635469c",
-      "t": "**Em uma montagem, confira como as peças se movimentam juntas.** Uma cópia STEP fornece as formas sem os esboços ou vínculos, então destrave as peças e adicione juntas onde elas devem deslizar ou girar."
+      "h": "bf1659871c70",
+      "t": "**Montagens STEP importadas começam travadas juntas.** Elas chegam sem esboços ou mates, então use Unlock Contents e adicione juntas onde as peças devem deslizar ou girar."
     },
     "rev:solidcraft:story:inspect-a-section.heading": {
       "h": "ea11a31f849f",
@@ -229,16 +229,16 @@
       "t": ". Você pode desfazer todas as alterações de uma solicitação."
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "ffeedd6f3458",
-      "t": "Ainda não testamos o assistente. Confira as dimensões antes de fabricar a peça."
+      "h": "2c42576571fe",
+      "t": "Não testamos o assistente nós mesmos, então não verificamos a precisão das suas dimensões."
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
       "t": "Como preparo uma peça para impressão?"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "bcb34b3b274d",
-      "t": "**Antes de exportar, confira se todas as peças que você quer imprimir estão selecionadas.** Salve um arquivo STL ou 3MF e confira as dimensões no seu fatiador."
+      "h": "76d9340bbb17",
+      "t": "**A exportação inclui apenas os corpos selecionados.** O SolidCraft salva arquivos STL ou 3MF para o seu fatiador."
     },
     "rev:solidcraft:story:3d-printing.b[1].t[0]": {
       "h": "85bb7b15b487",
@@ -413,8 +413,8 @@
       "t": "O SOLIDWORKS inclui o Visualize nos planos Professional e Premium, mas não no Standard. O SolidCraft descreve um espaço de trabalho Render integrado."
     },
     "rev:solidcraft:note:interference": {
-      "h": "9d6428018cc1",
-      "t": "O guia de STEP do SolidCraft diz que as verificações de interferência ignoram superfícies abertas. Primeiro, confira se há espaços entre as peças importadas."
+      "h": "6db2d171a595",
+      "t": "O guia STEP do SolidCraft afirma que verificações de interferência ignoram superfícies abertas, então apenas sólidos fechados são verificados."
     },
     "rev:solidcraft:note:glb-export": {
       "h": "435326df8a4b",
@@ -465,8 +465,8 @@
       "t": "Ambos importam modelos de malha para servir de ponto de partida."
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "f1ad16632eeb",
-      "t": "Confira o arranjo no seu fatiador antes de imprimir."
+      "h": "aa7cfa978fdb",
+      "t": "Exportação documentada para impressão 3D; não testamos em um fatiador."
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",
@@ -555,14 +555,6 @@
     "orig:solidworks:st:milling-simulation.img[0].alt": {
       "h": "b0f73bb1ab83",
       "t": "Simulação do FreeCAD com a ferramenta levantada acima do rebaixo e tiras estreitas nos cantos"
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "Encontramos atualizações do SOLIDWORKS com data em cinco dos doze meses até novembro de 2026: fevereiro, abril, julho, setembro e novembro. Não conseguimos confirmar os outros sete meses, então não há nota."
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Nenhum registro público"
     },
     "gr:reviews/solidcraft:SOLIDWORKS:Performance.s": {
       "h": "6dbfc791ce67",

@@ -25,12 +25,12 @@
       "t": "**鍵盤快捷鍵要費一番工夫重新學習。**按 4 輸入四分音符，正如你在 Sibelius 中做的那樣，MuseScore Studio 卻給你八分音符。四分音符在 5 鍵。你可以重新指派按鍵，若這讓你抓狂的話。"
     },
     "rev:musescore:result": {
-      "h": "0d0be938f539",
-      "t": "**每位演奏者都有自己分頁中的樂譜**，與完整總譜連結。列印前請在那裡檢查換頁，因為總譜換頁順利對大提琴樂譜幾乎說明不了什麼。"
+      "h": "7fd8a197639b",
+      "t": "**每位演奏者都會在自己的分頁中取得一份樂譜**，並與完整總譜連結。完整總譜翻頁順利，並不保證個人樂譜翻頁也乾淨。"
     },
     "rev:musescore:snag": {
-      "h": "289f3905353f",
-      "t": "**列印匯入的樂譜前，請放大檢查表情記號。**文字和力度記號可能會重疊，整頁檢視時很容易沒發現。"
+      "h": "123b804c4ea8",
+      "t": "**匯入的文字和力度記號可能會彼此重疊。** 查看完整頁面時，很容易忽略重疊的記號。"
     },
     "rev:musescore:comparison": {
       "h": "5697d03daef4",
@@ -45,8 +45,8 @@
       "t": "**如果您是教師、為學校、教會或社區團體編曲，或正要開始新計畫，請選擇 MuseScore Studio。**無論規模大小，連動分譜和列印都免費。\n\n若要匯入 Sibelius 樂譜，您需要從付費版 Sibelius 匯出 MusicXML。\n\n**如果出版商或謄譜師需要 Sibelius 檔案**、您仰賴它的自動頁面配置，或音樂會將近且分譜已經放上譜架，請繼續使用 Sibelius。如果您有一整架舊樂譜，可以先同時保留兩套軟體，等下次需要時再逐首移轉。"
     },
     "rev:musescore:desc": {
-      "h": "32b526e76d3f",
-      "t": "MuseScore Studio 可免費編寫完整樂譜，並製作連動分譜，供您列印及匯出，規模再大的管弦樂團也適用。看看如何轉移 Sibelius 樂譜，以及列印前要檢查哪些項目。"
+      "h": "c90c000afb17",
+      "t": "MuseScore Studio 可免費以管弦樂團規模編寫附有連結樂譜的完整總譜，並可列印和匯出。看看從 Sibelius 移轉後哪些內容保留下來，以及版面在何處改變。"
     },
     "rev:musescore:v.intro": {
       "h": "7246e88e8739",
@@ -65,8 +65,8 @@
       "t": "**除了 Windows 和 Mac，也能在 Linux 上執行。** 學校或合唱團可以在所有電腦上安裝同一款應用程式。Sibelius 沒有 Linux 版本。"
     },
     "rev:musescore:v.bad[0]": {
-      "h": "fb1c60d78700",
-      "t": "**無法直接開啟 .sib 檔案。** 請在還能使用 Sibelius Artist 或 Ultimate 時匯出 MusicXML。也請保留列印的分譜，以便檢查新的版面。"
+      "h": "6f70315f5db7",
+      "t": "**你無法直接開啟 .sib 檔案。** 移轉樂譜需要在你還有存取權限時，從 Sibelius Artist 或 Ultimate 匯出 MusicXML，因為 Sibelius First 無法匯出。"
     },
     "rev:musescore:v.bad[1]": {
       "h": "a88aee258818",
@@ -121,8 +121,8 @@
       "t": "可以把 Sibelius 樂譜轉過來嗎？"
     },
     "rev:musescore:compat.body": {
-      "h": "ad7f5bb11496",
-      "t": "**請保留 .sib 檔案和每個分譜的列印稿。** 開啟 MusicXML 後，請依照列印稿檢查音符、表情記號和分頁位置，再分發副本。"
+      "h": "478e27bf3735",
+      "t": "**MusicXML 會帶來音符和聲部，但不保證頁面版面。** 匯入的字型和間距可能改變翻頁位置，並讓表情記號堆疊，所以原始 .sib 檔案和列印出來的樂譜仍是版面參考依據。"
     },
     "rev:musescore:compat.evidence": {
       "h": "e992bc0478d4",
@@ -157,8 +157,8 @@
       "t": "12 份樂譜中有 8 份相符"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "eb846cefbba9",
-      "t": "有些匯入的樂譜可能會遺失歌詞，或**需要忽略樂譜警告**，而這可能會改變音符時值。排練前，請對照原始樂譜檢查音符和歌詞。"
+      "h": "50b31b9f9d14",
+      "t": "有些匯入的樂譜可能會遺失歌詞，或**需要忽略樂譜警告**，而這可能改變音符長度（在我們的 12 份 Sibelius 樂譜中，一份遺失了兩行歌詞，三份需要忽略警告，其中一份的音符長度改變，歌詞也被刪掉了 24 行）。"
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -173,8 +173,8 @@
       "t": "MuseScore Studio 可以開啟其他應用程式的樂譜嗎？"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "6259554cc8f2",
-      "t": "**可以，透過 MusicXML，但請校對結果。** 下方貝多芬四重奏中，連音線和力度都傳過來了，而「sempre」落在「pp」上方。\n\n那份樂譜來自較早的 MuseScore 版本，所以 Sibelius 的匯出可能表現不同。每位演奏者仍有自己連結的分譜分頁，如下方的大提琴譜；**列印前請以全尺寸檢查每個分譜的標記。**"
+      "h": "be9be8bf17f1",
+      "t": "**可以，透過 MusicXML，不過重疊符號可能會出現。**在下方 Beethoven 弦樂四重奏中，連音符和力度都完整過來，只有「sempre」落在「pp」上方。\n\n那份樂譜來自較早版本的 MuseScore，所以 Sibelius 匯出的表現可能不同。"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -229,8 +229,8 @@
       "t": "為什麼 MuseScore Studio 說我的檔案已損毀？"
     },
     "rev:musescore:qa[1][1]": {
-      "h": "5ea01b32596f",
-      "t": "**一個可能的原因是某小節的拍數過多或不足。** 如果訊息指出小節和譜表，請先對照原稿或備份檢查該段，再儲存任何變更。"
+      "h": "b64f50560acd",
+      "t": "**一個可能的原因是小節的節拍數太多或太少。** 當 MuseScore Studio 標記某個小節和五線譜時，忽略警告可能會改變該段落的音符長度。"
     },
     "rev:musescore:qa[1][2]": {
       "h": "3f9da244642b",
@@ -329,16 +329,16 @@
       "t": "Sibelius 可依調性或音程移調選取範圍或整份樂譜。MuseScore Studio 可移調選取範圍；若未選取任何內容，則會移調整份樂譜。"
     },
     "rev:musescore:note:musicxml": {
-      "h": "5f0d21f38a43",
-      "t": "Sibelius First 可以開啟 MusicXML。Artist 和 Ultimate 也能匯出 MusicXML。匯入後請檢查音符、間距和翻頁位置。"
+      "h": "4e906c864eff",
+      "t": "Sibelius First 可開啟 MusicXML，Artist 和 Ultimate 也能匯出。匯入時，音符、間距和翻頁位置可能會改變。"
     },
     "rev:musescore:note:parts": {
       "h": "3d49f7462f5d",
       "t": "MuseScore Studio 會自動為每種樂器建立分譜。Sibelius Ultimate 提供最完整的分譜拆分與管理控制項。"
     },
     "rev:musescore:note:pdf-parts": {
-      "h": "e16479030eb5",
-      "t": "MuseScore Studio 可一次將每份分譜匯出為獨立的 PDF。Sibelius First 無法匯出 PDF。Avid 的網頁對 Artist 的說明不一致，購買前請先確認。"
+      "h": "3b3062cd5bef",
+      "t": "MuseScore Studio 一次就可將每個聲部匯出為獨立的 PDF。Sibelius First 無法匯出 PDF，而 Avid 自己的頁面對於 Artist 是否能匯出，說法不一致。"
     },
     "rev:musescore:note:midi-export": {
       "h": "805aa46b3c8a",
@@ -416,14 +416,6 @@
       "h": "b09095de626c",
       "t": "MuseScore Studio 中重疊的 sempre 和 pp 記號"
     },
-    "gr:reviews/musescore:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "我們檢查的 12 個月份中，Scoring Notes 有 8 個月記錄了 Sibelius 更新；但無法排除其他 4 個月有小型修補程式，因此不評分。"
-    },
-    "gr:reviews/musescore:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
-    },
     "gr:reviews/musescore:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",
       "t": "由於試用版在我們的環境中無法啟用，因此無法測試 Sibelius。"
@@ -448,9 +440,17 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
     },
-    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+    "rev:musescore:story:notation-and-parts.img[0].alt": {
       "h": "c2c9d8d327e7",
       "t": "MuseScore Studio 裡的《Grosse Fuge》大提琴分譜，四位演奏者各有一個分頁"
+    },
+    "rev:musescore:story:notation-and-parts.heading": {
+      "h": "1296fa99565c",
+      "t": "MuseScore Studio 能為樂團寫譜、播放和拆分分譜嗎？"
+    },
+    "rev:musescore:story:notation-and-parts.body": {
+      "h": "62a383eb145d",
+      "t": "**可以，並有連結的分譜和播放功能。** 音值沿著頂部工具列排列，旁邊是強弱記號和演奏法記號的面板，在開頭片段中，播放會逐小節跟隨樂譜。\n\n每位演奏者也會得到一個連結的分譜頁籤，例如下方 Beethoven 的 Grosse Fuge 中的 Violoncello 分譜，可以匯出為個別的 PDF、音訊或 MusicXML，無需付費版本。"
     }
   }
 }

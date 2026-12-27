@@ -83,7 +83,7 @@ export const pitchAlternatives: AlternativesGuide = {
         },
         {
           q: "Will my PowerPoint decks import cleanly into Pitch?",
-          a: "**Check the pictures even in a widescreen deck.** Pitch dropped the telescope photo from our NASA cover and changed the background from black to cream. Pitch also warns that animations and embedded videos won’t come across.",
+          a: "**Pictures can go missing even in a widescreen deck.** Pitch dropped the telescope photo from our NASA cover and changed the background from black to cream. Pitch also warns that animations and embedded videos won’t come across.",
           sources: [
             [
               "Pitch on importing",
@@ -101,12 +101,12 @@ export const pitchAlternatives: AlternativesGuide = {
         "DeckCraft is a free editor for existing PowerPoint decks. The version Get installs **can’t use your computer’s fonts**, so check company templates carefully.",
       slides: [
         {
-          src: "/store-preview/apps/deckcraft-clip.webp",
-          alt: "DeckCraft open on a travel slideshow, with thumbnails on the left and the title slide in the middle.",
-        },
-        {
           src: "/store-preview/guides/powerpoint/edit-deckcraft.webp",
           alt: "A text box selected on a NASA slide in DeckCraft.",
+        },
+        {
+          src: "/store-preview/apps/deckcraft-clip.webp",
+          alt: "DeckCraft open on a travel slideshow, with thumbnails on the left and the title slide in the middle.",
         },
       ],
       review: {
@@ -119,7 +119,7 @@ export const pitchAlternatives: AlternativesGuide = {
         bad: [
           "**You won’t know who read your deck.** There’s no hosted link, so you send a file or a PDF. That’s the biggest thing you give up from Pitch.",
           "**Teammates take turns with the file.** DeckCraft has no live editing yet, though its makers are working on it.",
-          "**It’s alpha software, so rehearse the show.** People have reported private notes visible in a shared screen.",
+          "**It is alpha software, and private notes have been reported visible in a shared screen.**",
         ],
         quotes: [
           {
@@ -298,7 +298,7 @@ export const pitchAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "12 of 19 passed" },
             { status: "unknown", text: "Not tried" },
-            "**Check a transferred deck before opening it in Pitch.** 12 of 19 PowerPoint files looked right in DeckCraft and back in PowerPoint with your edit intact. A deck exported from Pitch has not been tried.",
+            "Of 19 PowerPoint files, **12 looked right in DeckCraft and back in PowerPoint** with our edit intact. We haven’t tried a deck exported from Pitch.",
           ],
         },
         {
@@ -313,7 +313,7 @@ export const pitchAlternatives: AlternativesGuide = {
       caption:
         "Pitch itself imports widescreen PPTX files only, and parts can go missing: our NASA cover lost its telescope picture and its black background turned cream.",
     },
-    body: "**Keep the original in Pitch.** A paid Pitch plan can export a PowerPoint file for DeckCraft, but we haven’t tested that transfer.\n\nExpect to redo animations and replace uploaded videos, which become still pictures. Open Slide can’t import the exported deck.",
+    body: "**An exported PowerPoint copy is untested.** A paid Pitch plan can export a PowerPoint file for DeckCraft, but we haven’t tested that transfer.\n\n**Animations and uploaded videos don't survive the export.** Videos become still pictures, and Open Slide can’t import the exported deck.",
     evidence: {
       label: "Pitch on PowerPoint export",
       href: "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",

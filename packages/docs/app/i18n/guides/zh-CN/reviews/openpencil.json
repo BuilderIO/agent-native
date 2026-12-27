@@ -45,8 +45,8 @@
       "t": "**无法将屏幕连接成原型。**您可以在这里使用自动布局、组件和变量，但无法使用实时协作空间和托管库。"
     },
     "rev:openpencil:takeaway": {
-      "h": "30ec72cf568c",
-      "t": "**选择 OpenPencil 来编辑本地 Figma 文件并导出，无需账号**。发送回 Figma 前，请检查其中的文案。\n\n原型、插件和共享库继续使用 Figma。"
+      "h": "7c3fdfde82ec",
+      "t": "**无需账户，从本地 Figma 文件做小改动和导出，选 OpenPencil**，不过复杂设计仍可能移位。\n\n原型、插件和共享库保留 Figma。"
     },
     "rev:openpencil:feedback": {
       "h": "8d80afced0d4",
@@ -77,8 +77,8 @@
       "t": "**客户无法点击浏览整个流程。**预览中可以响应开关和菜单，也可以展示幻灯片；但要链接整个屏幕，请使用 Figma 或 FigCraft。"
     },
     "rev:openpencil:v.bad[1]": {
-      "h": "f0fe77ad58ae",
-      "t": "**定稿前请在 Figma 中检查设计。**有些文件在 OpenPencil 中看起来不一样，但回到 Figma 后又显示正常。"
+      "h": "edc560eeea5c",
+      "t": "**即便保存文件没问题，OpenPencil 自己的视图也可能看起来不对。** 我们能判断的全部 11 个文件在 OpenPencil 里看起来都不同，而返回的 20 份副本中有 19 份在 Figma 中一致。"
     },
     "rev:openpencil:v.bad[2]": {
       "h": "fc3eb113b37c",
@@ -173,8 +173,8 @@
       "t": "你需要做的"
     },
     "rev:openpencil:compat.table.takeaway": {
-      "h": "8bbbd44a8061",
-      "t": "使用 Save As，并在把复杂的 .fig 文件发给队友前，先在 Figma 中检查。"
+      "h": "fd66507ffbee",
+      "t": "**返回的 20 份副本中有 19 份在 Figma 中一致**，尽管我们能判断的每个设计在 OpenPencil 自身中看起来都不同。"
     },
     "rev:openpencil:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,8 +189,8 @@
       "t": "20 份中有 19 份在 Figma 中一致"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "c2e47da98fd2",
-      "t": "Figma 干净地重新打开了全部 20 份副本，其中**19 份在修改之外完全一致**。文件在 OpenPencil 内部常常看起来不同，而大型设计在 Linux 上可能会超时。"
+      "h": "53dcbc3360cf",
+      "t": "Figma 干净地重新打开了全部 20 份副本，**其中 19 份除编辑外一致**。我们能在打开时判断的每个设计在 OpenPencil 自身中看起来都不同，有一个在 Linux 上超时了。"
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -213,12 +213,12 @@
       "t": "可以更改 Figma 文件中的文本吗？"
     },
     "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
-      "h": "f4ac1bb4b1d8",
-      "t": "**OpenPencil 很适合快速修改文字。**文件返回 Figma 后，文字修改仍可编辑。"
+      "h": "5d3aa07b6f4c",
+      "t": "**OpenPencil 很适合快速修改文案。** 我们把副本传回 Figma 后，每个修改过的标题都仍然可以编辑。"
     },
     "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
-      "h": "4d1493af8f17",
-      "t": "请在 Figma 中检查最终布局，因为文件在 OpenPencil 中可能看起来不同。缺失或被替换的字体（下图中有五个）会改变换行位置。"
+      "h": "789857b12bcc",
+      "t": "同一文件在 OpenPencil 里看起来可能和在 Figma 里不一样，缺失或被替换的字体还会导致换行位置变化。"
     },
     "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
       "h": "8def77b8f98f",
@@ -269,42 +269,6 @@
       "t": "，"
     },
     "rev:openpencil:story:design-system.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
-    "rev:openpencil:story:spacing.heading": {
-      "h": "d3aaf5cc0b3a",
-      "t": "间距控件在哪里？"
-    },
-    "rev:openpencil:story:spacing.b[0].t[0]": {
-      "h": "51666d4582eb",
-      "t": "**Figma 会标注项目之间的间距和周围的内边距。**OpenPencil 用图标表示这两项，刚开始使用时可能会让操作变慢。"
-    },
-    "rev:openpencil:story:spacing.b[1].t[0]": {
-      "h": "3908ac710daf",
-      "t": "我们尚未检查改变间距数值是否会在两个应用中产生相同的布局。"
-    },
-    "rev:openpencil:story:spacing.b[2].img[0].alt": {
-      "h": "8b1c8c6a051e",
-      "t": "Figma 的自动布局面板标注了 Gap 和 Padding。两者都设为零。"
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].alt": {
-      "h": "2395c3f46ce4",
-      "t": "OpenPencil 的 Mac 应用在间距字段旁显示图标，所有数值都设为零。"
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].detail": {
-      "h": "8b3795aa2539",
-      "t": "Mac"
-    },
-    "rev:openpencil:story:spacing.credit[0]": {
-      "h": "4d0b5206c28b",
-      "t": "Designers Italia 的 IT-Wallet"
-    },
-    "rev:openpencil:story:spacing.credit[1]": {
-      "h": "d03502c43d74",
-      "t": "，"
-    },
-    "rev:openpencil:story:spacing.credit[2]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
@@ -461,8 +425,8 @@
       "t": "Figma 的 AI 有额度限制。OpenPencil 的文档提到了 AI 聊天功能，我们尚未试用。"
     },
     "rev:openpencil:note:own-ai": {
-      "h": "eba281177578",
-      "t": "OpenPencil 支持使用你自己的付费 AI 账号，或在桌面端应用中使用你的 ChatGPT 套餐。Figma 列出了 AI 模型和额度限制，但我们查看的页面并未说明是否可以连接你自己的 AI 账号。"
+      "h": "7ac86d30afe1",
+      "t": "OpenPencil 可以使用你自己的付费 AI 账户，或者在桌面应用中使用你的 ChatGPT 套餐。你可以连接外部 AI 智能体来编辑 Figma 设计。我们无法确认你能否用自己的账户使用 Figma 内置 AI。"
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",
@@ -473,8 +437,8 @@
       "t": "OpenPencil 可直接处理本地 Figma 文件。使用 Save As 保留原文件。"
     },
     "rev:openpencil:note:save-figma": {
-      "h": "8addeb8e626b",
-      "t": "发送复杂设计前，请先在 Figma 中检查。"
+      "h": "c144b637cab1",
+      "t": "在复杂的设计中，颜色、文本和组件的部分内容可能会发生变化。"
     },
     "rev:openpencil:note:components": {
       "h": "7ed32cc3e590",
@@ -603,6 +567,46 @@
     "rev:openpencil:story:developer-handoff.b[4].t[0]": {
       "h": "08ffd4965008",
       "t": "**OpenPencil 需要单独设置 MCP。**Figma 和 OpenPencil 都提供 MCP 服务器，可以将设计传递给 AI 编程助手。"
+    },
+    "rev:openpencil:story:returned-to-figma.heading": {
+      "h": "b6500210c9e4",
+      "t": "编辑过的文件回到 Figma 后还能完整无损吗？"
+    },
+    "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
+      "h": "c89ef18ca23a",
+      "t": "**在 OpenPencil 内部看起来不一样的文件，回到 Figma 后常常又恢复正常。**Figma 打开了我们保存的全部 20 份副本，标题仍可编辑，其中 19 份除编辑之外与原稿一致。"
+    },
+    "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
+      "h": "7f076ae13f39",
+      "t": "OpenPencil 自身的视图是短板。我们能判断的全部 11 份设计在打开时看起来都不一样，问题包括灰色方块、缺少标志，以及骑行者变成黑色剪影。"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
+      "h": "454c605c5baa",
+      "t": "在 Figma 中打开的原始 IT-Wallet 页面，带有蓝色页眉、标题和三个按钮"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].detail": {
+      "h": "0682c5f2076f",
+      "t": "原稿"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].alt": {
+      "h": "17a5d0497544",
+      "t": "在 Figma 中重新打开的 OpenPencil 保存的 IT-Wallet 副本，带有相同的页眉、标题、按钮和开发者备注"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].detail": {
+      "h": "b17e613b4ae2",
+      "t": "已在 Figma 中重新打开的副本"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "Designers Italia 制作的 IT-Wallet"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
     }
   }
 }

@@ -41,7 +41,7 @@ export const warp: OriginalGuide = {
       kind: "images",
       id: "ghostty-output",
       heading: "Can a teammate read the result without running the command?",
-      body: "**Warp can put one command and its output on a page anyone with the link can read.** Check the output for private details first. In Ghostty, shell integration lets you select and copy a command’s output to send yourself.",
+      body: "**Warp can put one command and its output on a page anyone with the link can read, private details included.** In Ghostty, shell integration lets you select and copy a command’s output to send yourself.",
       images: [
         {
           label: "Ghostty",

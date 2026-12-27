@@ -189,8 +189,8 @@
       "t": "**ゲストは日時を選べます。** Agent-Native Calendar の予約可能時間から選びます。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "66238042b524",
-      "t": "**有料予約を受け付ける前に確認してください。** Agent-Native Calendar で支払いを受け取れるか、ゲストに独自の質問ができるかは確認できませんでした。"
+      "h": "32ac46b937d4",
+      "t": "**支払いの回収とカスタム質問は確認できていません。** Agent-Native Calendar で支払いを回収したり、ゲストに独自の質問をしたりできるかどうかは確認できませんでした。"
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -480,14 +480,6 @@
       "h": "f83d298e6751",
       "t": "評価なし"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "Google の発表だけでは、確認した各月にウェブ版 Calendar へどの更新が反映されたか分かりません。"
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開情報なし"
-    },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
       "h": "ae8725e99c92",
       "t": "両アプリ用に架空イベント5,000件のテストを用意しましたが、最初の作業を計測する前に Google Calendar で停止しました。そのため比較できる時間はまだありません。"
@@ -515,6 +507,14 @@
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "Agent-Native Calendar の画像は、任意の Focus Blocks Mod を使用して表示されています。組み込み機能ではありません。"
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "b1905f1a3ccb",
+      "t": "Conflict Preview Mod は、予算会議と重なる Design Critique の移動先として、最初の候補に 1 PM を表示しています。2つ目の候補は 2 PM です。"
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "83af58472a77",
+      "t": "Conflict Preview Mod を使用した画面です。"
     }
   }
 }

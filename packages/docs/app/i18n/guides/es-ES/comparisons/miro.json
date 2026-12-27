@@ -29,16 +29,16 @@
       "t": "**La gente puede votar donde están las ideas.** Miro enumera la votación y un temporizador desde Starter. Puedes dar a todos unos minutos para elegir qué sugerencias debatir."
     },
     "alt:miro:orig.rev.bad[0]": {
-      "h": "7d7c2f03581b",
-      "t": "**Invitar a un compañero puede subir tu factura.** Miro cobra por los asientos de miembro en los planes de pago. Comprueba si un enlace de visitante basta antes de añadir un cliente a tu equipo."
+      "h": "b534d1b8f60d",
+      "t": "**Invitar a un miembro del equipo puede aumentar tu factura.** Miro cobra por los puestos de miembro en los planes de pago, incluso cuando un enlace para visitantes bastaría para un cliente."
     },
     "alt:miro:orig.rev.bad[1]": {
       "h": "593474d22db4",
       "t": "**Encontrar una idea vieja puede llevar más.** Un usuario de Miro dice que tarda más en encontrar el dibujo de un compañero en el tablero que en encontrar texto en un documento."
     },
     "alt:miro:orig.rev.bad[2]": {
-      "h": "ed901ea00f94",
-      "t": "**Los visitantes solo pueden mirar en Free.** Miro enumera la edición de visitantes desde Starter. Comprueba tu plan antes de invitar clientes a añadir ideas a un tablero."
+      "h": "2642a9f14a47",
+      "t": "**Los visitantes solo pueden mirar en Free.** Miro enumera la edición para visitantes desde Starter en adelante, por lo que los clientes no pueden añadir ideas a un tablero en el plan gratuito."
     },
     "alt:miro:orig.rev.q[0].text": {
       "h": "1453930b6b09",
@@ -133,20 +133,20 @@
       "t": "Excalidraw es una pizarra gratuita para dibujar con invitados. Pueden **unirse mediante un enlace sin registrarse**."
     },
     "alt:miro:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lanzamiento en Excalidraw. El cuadro Build se arrastra a la derecha y de vuelta, y sus flechas permanecen unidas."
+      "h": "b73d1aee06a2",
+      "t": "Un diagrama de flujo de acceso con enlace compartido en Excalidraw. El rombo «Has access?» se arrastra hacia abajo y las tres flechas vinculadas lo siguen, y luego se deshace el movimiento hasta volver al inicio."
     },
     "alt:miro:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lanzamiento en Excalidraw. El cuadro Build se arrastra a la derecha y de vuelta, y sus flechas permanecen unidas."
+      "h": "b73d1aee06a2",
+      "t": "Un diagrama de flujo de acceso con enlace compartido en Excalidraw. El rombo «Has access?» se arrastra hacia abajo y las tres flechas vinculadas lo siguen, y luego se deshace el movimiento hasta volver al inicio."
     },
     "alt:miro:app:excalidraw.slides[1].alt": {
-      "h": "9eff4aec2802",
-      "t": "Dos cuadros redondeados seleccionados en Excalidraw. Pulsar la muestra azul de trazo vuelve azules ambos contornos, y luego pulsar negro los devuelve."
+      "h": "e49c9b436257",
+      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
     },
     "alt:miro:app:excalidraw.slides[1].clip.alt": {
-      "h": "9eff4aec2802",
-      "t": "Dos cuadros redondeados seleccionados en Excalidraw. Pulsar la muestra azul de trazo vuelve azules ambos contornos, y luego pulsar negro los devuelve."
+      "h": "e49c9b436257",
+      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
     },
     "alt:miro:app:excalidraw.rev.intro": {
       "h": "c26b1a897e47",
@@ -169,8 +169,8 @@
       "t": "**Dirigirás el taller tú.** El plan gratuito de Excalidraw no enumera votación ni temporizador, así que cuentas las manos y vigilas el reloj."
     },
     "alt:miro:app:excalidraw.rev.bad[1]": {
-      "h": "d00946a3d2c7",
-      "t": "**Guarda un archivo por tablero.** Excalidraw gratuito guarda un dibujo en el navegador, y borrar sus datos puede borrarlo. Excalidraw enumera las carpetas en línea bajo Plus."
+      "h": "226fcad381ee",
+      "t": "**Excalidraw gratuito conserva solo un dibujo en el navegador.** Borrar los datos del navegador puede eliminarlo; Excalidraw enumera las carpetas en línea en Plus."
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
       "h": "312da7966dae",
@@ -353,16 +353,16 @@
       "t": "¿Puedo seguir editando un tablero de Miro si me cambio?"
     },
     "alt:miro:compat.body": {
-      "h": "2724d92c9035",
-      "t": "**Guarda una copia del tablero terminado para compartir**, y luego empieza el dibujo en vivo de nuevo en la herramienta nueva."
+      "h": "a84369702ccb",
+      "t": "**Los tableros enteros de Miro no se trasladan como archivos editables.** Ni Excalidraw ni Mermaid Live Editor importa un tablero de Miro, así que los nuevos dibujos en vivo empiezan desde cero allí."
     },
     "alt:miro:compat.evidence": {
       "h": "95d2e04f236c",
       "t": "Los planes de Excalidraw para herramientas de migración"
     },
     "alt:miro:compat.table.takeaway": {
-      "h": "5c1f59f0a80a",
-      "t": "Conserva el original en Miro mientras tu equipo siga editándolo. Ninguna de las alternativas enumera una forma de importar un tablero de Miro completo."
+      "h": "bd3fce736b47",
+      "t": "**Ninguna de las alternativas importa un tablero entero de Miro.** Solo los diagramas de flujo de Mermaid (.mmd) llegan como diagramas editables."
     },
     "alt:miro:compat.table.caption": {
       "h": "e180eaf4bf65",

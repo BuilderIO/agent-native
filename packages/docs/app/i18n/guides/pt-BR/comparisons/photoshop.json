@@ -65,8 +65,8 @@
       "t": "Há uma taxa para cancelar o Photoshop antes do prazo?"
     },
     "alt:photoshop:orig.rev.qa[0].a": {
-      "h": "202c02b4793f",
-      "t": "Em um plano anual nos EUA pago mensalmente, a Adobe informa que o cancelamento após 14 dias pode custar metade do saldo restante. Com três meses restantes a $22.99, seriam cerca de $34.\n\nConfira a taxa antes de confirmar, pois os termos variam na Califórnia e fora dos EUA."
+      "h": "19f1596c839d",
+      "t": "Em um plano anual dos EUA pago mensalmente, a Adobe diz que cancelar após 14 dias pode custar metade do saldo restante. Com três meses restantes a $22.99, isso é cerca de $34.\n\nOs termos variam na Califórnia e fora dos EUA."
     },
     "alt:photoshop:orig.rev.qa[0].sources[0]": {
       "h": "ad19cc3e52b1",
@@ -141,12 +141,12 @@
       "t": "**Você pode refinar um recorte depois.** A máscara em nosso projeto salvo ainda era editável quando o reabrimos."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "cb445aa97342",
-      "t": "**Salve com frequência e mantenha o original.** Há relatos de travamentos, e uma pessoa esperou vários segundos para os menus abrirem."
+      "h": "564d5af29c83",
+      "t": "**Usuários relatam travamentos e menus lentos.** Uma pessoa esperou segundos para os menus abrirem."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "60c0b077238f",
-      "t": "**Teste seus pincéis antes de trocar.** Um movimento rápido do mouse com um pincel pequeno e duro se dividiu em linhas curtas e retas."
+      "h": "797221f1aee2",
+      "t": "**Traços rápidos de pincel podem parecer angulares.** Um traço rápido com o mouse e um pincel duro pequeno se quebrou em linhas retas curtas."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "a2f1520a5e0c",
@@ -193,8 +193,8 @@
       "t": "Posso importar meus pincéis do Photoshop para o PhotoCraft?"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].a": {
-      "h": "0941e0bed831",
-      "t": "Você pode carregar um arquivo ABR usando Import Brushes no painel Brushes. Não comparamos os traços, então experimente primeiro os seus favoritos."
+      "h": "f14be4041b57",
+      "t": "Você pode carregar um arquivo ABR com Import Brushes no painel Brushes. Não comparamos os traços com os do Photoshop."
     },
     "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
       "h": "5d1da77c6790",
@@ -209,8 +209,8 @@
       "t": "O PhotoCraft funciona com uma mesa digitalizadora?"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].a": {
-      "h": "88bd1c452a20",
-      "t": "Não testamos uma mesa digitalizadora, mas o PhotoCraft informa que oferece suporte à pressão no Mac, Windows e Linux. No Windows, a inclinação exige uma mesa compatível e a ativação do WinTab.\n\nUma pessoa usuária do Windows relatou saltos repentinos na pressão, e outro relato descreve botões da mesa que não funcionam na versão 0.24.6. Teste primeiro sua própria mesa."
+      "h": "a84325712bf8",
+      "t": "Não tentamos um tablet, mas o PhotoCraft lista suporte a pressão em Mac, Windows e Linux. No Windows, inclinação exige um tablet compatível e a ativação do WinTab.\n\nUm usuário do Windows relatou saltos repentinos na pressão, e outro relatório descreve botões do tablet falhando na versão 0.24.6."
     },
     "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
       "h": "73501bcb3d0f",
@@ -273,12 +273,12 @@
       "t": "**Os pedidos viram recursos.** As opções de aparar e exportar PSD em camadas foram solicitadas no GitHub e já estão no app."
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "cb68bf3afeba",
-      "t": "**Confira cores e tipografia antes de imprimir.** Sombras verdes viraram amarelas em nossa foto do Hubble, e um nome de cidade perdeu a última letra."
+      "h": "3cae72f0a8bf",
+      "t": "**As cores podem mudar e letras podem desaparecer.** Sombras verdes viraram amarelas na nossa foto Hubble, e o nome de uma cidade perdeu a última letra tanto na tela quanto na imagem exportada."
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
-      "h": "6e75c6260eec",
-      "t": "**Guarde o projeto original para revisões.** Um PSD exportado pode perder ajustes e transformar formas ou texto em pixels, deixando você redigitar um título."
+      "h": "afaa7de36f15",
+      "t": "**Uma exportação em PSD pode deixar você digitando um título de novo.** O Compositor pode remover ajustes e transformar formas ou texto em pixels."
     },
     "alt:photoshop:app:compositor.rev.bad[2]": {
       "h": "7f47506fb417",
@@ -381,12 +381,12 @@
       "t": "**Prepare-se para reaprender algumas edições conhecidas.** Mesmo depois de anos de uso, uma pessoa acostumada ao Photoshop ainda achou difíceis tarefas básicas no GIMP."
     },
     "alt:photoshop:app:gimp.rev.bad[1]": {
-      "h": "17fea27961b9",
-      "t": "**Confira suas automações do Photoshop antes.** Não conseguimos testar ações nem painéis do Photoshop no GIMP."
+      "h": "cb77a23a6ae9",
+      "t": "**A automação do Photoshop é uma pergunta aberta.** Não conseguimos testar ações ou painéis do Photoshop no GIMP."
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "26edf95486a7",
-      "t": "**Guarde seu PSD original.** Nossas camadas e máscara sobreviveram, mas a camada Curves estava vazia e o texto virou pixels tanto na importação quanto na exportação."
+      "h": "7aa63cc83a22",
+      "t": "**Nosso PSD perdeu texto editável e seu ajuste Curves.** As camadas e a máscara sobreviveram, mas a camada Curves estava vazia e o texto virou pixels tanto na importação quanto na exportação."
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -413,8 +413,8 @@
       "t": "O GIMP ainda recebe lançamentos ou é um software antigo?"
     },
     "alt:photoshop:app:gimp.rev.qa[1].a": {
-      "h": "97add5fc4414",
-      "t": "**O GIMP continua recebendo atualizações.** A série 3.2, em 2026, incluiu correções para Mac e Windows. Confira os downloads do projeto para encontrar a versão do seu sistema."
+      "h": "274b02455f97",
+      "t": "**O GIMP ainda recebe atualizações.** A série 3.2 em 2026 incluiu correções para Mac e Windows."
     },
     "alt:photoshop:app:gimp.rev.qa[1].sources[0]": {
       "h": "cf313684d75f",
@@ -457,8 +457,8 @@
       "t": "para desenhar e fazer pintura digital"
     },
     "orig:photoshop:perf.summary": {
-      "h": "0e1ad4bacdb3",
-      "t": "**O Compositor exportou um PNG em tamanho real em cerca de metade do tempo** que o PhotoCraft levou no mesmo Mac. Para abrir e salvar um PSD em camadas, a diferença foi menor que meio segundo nos dois sentidos."
+      "h": "562314cf48bf",
+      "t": "**O Compositor exportou um PNG em tamanho total em cerca de metade do tempo** que o PhotoCraft levou no mesmo Mac. O Compositor também abriu e salvou um PSD em camadas mais rápido, por menos de meio segundo por tarefa."
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
@@ -605,8 +605,8 @@
       "t": "Quanto trabalho resta depois de remover um objeto grande?"
     },
     "orig:photoshop:st:compositor-removing-objects.body": {
-      "h": "8b5ce7ca9384",
-      "t": "**Veja a encosta atrás do ônibus.** O deserto do Photoshop parece convincente na maior parte. O Compositor cortou a encosta com uma borda nítida e borrifou o céu. O PhotoCraft repetiu trechos de rocha e deixou um contorno para limpar. As três versões para Mac removeram bem pequenas estrelas brilhantes sobre um fundo suave."
+      "h": "6b345e7be323",
+      "t": "**A colina atrás do ônibus denunciou a edição** nos dois apps gratuitos. O Compositor cortou a colina de forma brusca e borrou o céu, enquanto o PhotoCraft repetiu trechos de pedra e deixou um contorno.\n\nO deserto no Photoshop pareceu plausível na maior parte. Os três apps para Mac removeram estrelas pequenas e brilhantes de forma limpa sobre um fundo suave."
     },
     "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
       "h": "04a1b65e6e11",
@@ -653,8 +653,8 @@
       "t": "Poucos relatos"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "0e1ad4bacdb3",
-      "t": "**O Compositor exportou um PNG em tamanho real em cerca de metade do tempo** que o PhotoCraft levou no mesmo Mac. Para abrir e salvar um PSD em camadas, a diferença foi menor que meio segundo nos dois sentidos."
+      "h": "562314cf48bf",
+      "t": "**O Compositor exportou um PNG em tamanho total em cerca de metade do tempo** que o PhotoCraft levou no mesmo Mac. O Compositor também abriu e salvou um PSD em camadas mais rápido, por menos de meio segundo por tarefa."
     },
     "cmp:photoshop:trial.method": {
       "h": "6d8f76062226",

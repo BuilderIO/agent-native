@@ -117,8 +117,8 @@
       "t": "**Enviar más tarde no es un reloj.** Su botón Send Later guarda un mensaje para enviarlo más tarde en lugar de enviarlo ahora. No encontramos ninguna opción para elegir la hora en la aplicación integrada."
     },
     "alt:superhuman:app:thunderbird.rev.bad[2]": {
-      "h": "89e475ee70af",
-      "t": "**Comprueba una cuenta de trabajo antes de depender de ella.** La configuración puede encontrar servidores de Microsoft Exchange y Office 365, y tu empresa podría necesitar permitir otra aplicación de correo."
+      "h": "f84c8cf8c056",
+      "t": "**La configuración encuentra los servidores de Exchange y Office 365.** Tu empleador aún puede necesitar permitir otra aplicación de correo."
     },
     "alt:superhuman:app:thunderbird.rev.qa[0].q": {
       "h": "a9591a1709d5",
@@ -177,8 +177,8 @@
       "t": "**Puede gestionar el correo con el teclado.** Su código asigna J y K o las teclas de flecha para recorrer las conversaciones, E para archivar y R para responder."
     },
     "alt:superhuman:app:mail.rev.bad[0]": {
-      "h": "f678ec09a031",
-      "t": "**Compruebe dónde tiene el correo del trabajo.** Agent-Native Mail solo se conecta a Gmail. Si usa Microsoft 365, elija Thunderbird o siga con Superhuman."
+      "h": "430aa631c26a",
+      "t": "**Agent-Native Mail solo se conecta a Gmail.** El correo de Microsoft 365 necesita Thunderbird o Superhuman."
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
       "h": "d885432ae24e",

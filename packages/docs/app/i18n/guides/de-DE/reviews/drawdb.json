@@ -29,8 +29,8 @@
       "t": "Sie können eine neue Tabelle mit der Maus hinzufügen oder als DBML eingeben und sie anschließend mit den zugehörigen Tabellen verknüpfen."
     },
     "rev:drawdb:snag": {
-      "h": "58aee90a7ad9",
-      "t": "Prüfen Sie nach einem Import Ihre Tabellengruppen und Haftnotizen. In unserem DBML-Beispiel wurden sie nicht übernommen."
+      "h": "e243f51ff89d",
+      "t": "**Tabellengruppen und Haftnotizen können beim Import verloren gehen.** Sie kamen aus dem DBML-Export von drawDB nicht durch."
     },
     "rev:drawdb:comparison": {
       "h": "5697d03daef4",
@@ -81,12 +81,12 @@
       "t": "**Kostenlose Diagramme bleiben in einem Browser.** Wenn Sie dessen Daten löschen, kann Ihre Arbeit verloren gehen. Bewahren Sie eine eigene Projektdatei auf und bearbeiten Sie dasselbe Diagramm nicht in zwei Tabs gleichzeitig."
     },
     "rev:drawdb:v.bad[3]": {
-      "h": "c76c73fee3b5",
-      "t": "**Prüfen Sie, ob Tabellen oder Views fehlen.** Viele DBML-Dateien ließen sich nicht öffnen, und unsere PostgreSQL-Tabellen wurden ohne ihre View übernommen."
+      "h": "246ba1d71130",
+      "t": "**Importe können Tabellen und Ansichten verlieren.** Viele DBML-Dateien ließen sich nicht öffnen, und die Tabellen einer PostgreSQL-Datei kamen ohne die Ansicht durch."
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "70add3c3f7ea",
-      "t": "**Warten Sie mit der Bearbeitung eines großen Imports.** Nachdem das Diagramm erschienen war, reagierte die öffentliche App eine Weile nicht und erholte sich dann wieder. Wir haben nicht geprüft, ob diese Pause auch in der Version auftritt, die Get installiert."
+      "h": "9a4f24ae52cd",
+      "t": "**Große Importe können die Seite einfrieren.** Die öffentliche App reagierte nicht mehr, nachdem das Diagramm erschienen war, und erholte sich dann; wir haben diese Pause in der Version, die Get installiert, nicht geprüft."
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -153,8 +153,8 @@
       "t": "Kann ich meinen Entwurf wieder in dbdiagram.io verwenden?"
     },
     "rev:drawdb:compat.body": {
-      "h": "a9491989d062",
-      "t": "**Prüfen Sie jede Verknüpfung anhand des Originals.** Keiner der verknüpften Entwürfe aus unseren eigenen Apps ließ sich öffnen. Daher konnten wir nicht feststellen, ob drawDB diese Verknüpfungen erhält."
+      "h": "d7d5bd954c6e",
+      "t": "**Verknüpfungen zwischen Tabellen wurden in drawDB nicht geprüft.** Keine der verknüpften Entwürfe aus unseren eigenen Apps ließ sich öffnen, daher ist unbekannt, ob drawDB sie bewahrt."
     },
     "rev:drawdb:compat.evidence": {
       "h": "26dec76967c4",
@@ -165,8 +165,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:drawdb:compat.table.takeaway": {
-      "h": "213808c9b3d2",
-      "t": "Bewahren Sie Ihr ursprüngliches DBML auf. Die Bewertung zählt nur veröffentlichte Entwürfe, die nach einer Spaltenumbenennung unverändert zurückkamen."
+      "h": "b50c6c27cfae",
+      "t": "Nur veröffentlichte Entwürfe, die nach einer Umbenennung einer Spalte intakt zurückkamen, zählen für die Note. Behalte dein ursprüngliches DBML neben jeder Kopie, die du verschiebst."
     },
     "rev:drawdb:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "1 von 20 vollständig"
     },
     "rev:drawdb:compat.table.row[2].c[1]": {
-      "h": "e2e448b19134",
-      "t": "Five ließ sich in der von Get installierten Edition nicht öffnen, drawDB konnte 2 weitere eigene Kopien nicht erneut öffnen, und bei 12 ging die Einstellung verloren, mit der einige Textfelder leer beginnen."
+      "h": "6bb89f72ec17",
+      "t": "Die meisten Entwürfe ließen sich in der Edition, die Get installiert, nicht öffnen, ließen sich nach dem Speichern nicht erneut öffnen oder verloren Standards für leeren Text (5 ließen sich nicht öffnen, 2 ließen sich nicht erneut öffnen und 12 verloren Standards für leeren Text)."
     },
     "rev:drawdb:compat.table.row[3].c[0]": {
       "h": "8a66a4e99f95",
@@ -225,12 +225,12 @@
       "t": "Behält drawDB meine Datenbankstruktur bei?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "2f2680f41055",
-      "t": "**Achten Sie nach dem Import auf fehlende Views.** Die Tabellen können ankommen, während die View, eine gespeicherte Abfrage, fehlt. Ein SQLite-Nutzer meldete dasselbe Problem."
+      "h": "6b337008839d",
+      "t": "**SQL-Importe können Ansichten ohne Warnung entfernen.** Die Tabellen können durchkommen, während die Ansicht, eine gespeicherte Abfrage, fehlt (wie bei unserer PostgreSQL-Datei; ein SQLite-Nutzer berichtete dasselbe Problem)."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
-      "h": "71411677e724",
-      "t": "Eine Person berichtete von MySQL-Fehlern, nachdem sie mit einer DBML-Datei begonnen hatte. Testen Sie das SQL in einer leeren Datenbank und prüfen Sie Spaltentypen, Standardwerte und Indizes, bevor Sie es mit Live-Daten verwenden."
+      "h": "dec27a92c91f",
+      "t": "Eine Person berichtete von MySQL-Fehlern, nachdem sie mit einer DBML-Datei begonnen hatte. Wenn Sie das SQL zuerst auf einer leeren Datenbank testen, werden sie sichtbar, ohne Live-Daten anzurühren."
     },
     "rev:drawdb:story:sql.credit[0]": {
       "h": "ff360e203514",

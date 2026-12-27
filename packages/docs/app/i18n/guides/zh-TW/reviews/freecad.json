@@ -41,8 +41,8 @@
       "t": "**FreeCAD 能讓新設計從草圖延伸到更多工作。**您可以建立可動接頭、繪製零件工程圖，並規劃銑削切削。\n\nSOLIDWORKS 訂閱版包含基本銑削功能。處理既有作品時，較大的差異在於：您能不能回到草圖，修正孔位畫錯的問題。"
     },
     "rev:freecad:takeaway": {
-      "h": "5158b517a3b5",
-      "t": "**我們會用 FreeCAD 製作新的自有零件。**FreeCAD 讓我們能修改同一個零件、將它放到圖紙上，並查看刀具會留下哪些材料。移轉較舊的 FreeCAD 設計前，先試著修改一個尺寸，並檢查所有依賴該尺寸的功能。\n\n**如果客戶會寄回原生零件檔讓我們修改，我們會繼續使用 SOLIDWORKS。**請先確認 STEP 實體是否足夠。如果下一位使用者需要編輯草圖來移動孔的位置，請將原始設計保留在 SOLIDWORKS 中。"
+      "h": "5a21e3179488",
+      "t": "**對於我們自己製作的新零件，我們會改用 FreeCAD。** FreeCAD 讓我們能修改同一個零件、把它放到圖紙上，並看到刀具會留下的痕跡，不過調整大小弄壞了其中一個舊設計的圓角邊緣，另一個設計則無法轉換。\n\n**如果客戶會把原生零件傳回來要求修改，我們會保留 SOLIDWORKS。** 先問 STEP 實體是否足夠。如果下一個人需要透過編輯你的草圖來移動孔位，請將原始設計保留在 SOLIDWORKS 中。"
     },
     "rev:freecad:feedback": {
       "h": "78c295fe01f5",
@@ -65,12 +65,12 @@
       "t": "**向別人展示零件如何組裝。**將零件分開的視圖儲存起來，關閉組合件後仍可再次開啟。"
     },
     "rev:freecad:v.good[2]": {
-      "h": "b79bb6fa755b",
-      "t": "**切削前先檢查刀具路徑。**銑削模擬可以顯示刀具會留下哪些未切除的材料。"
+      "h": "fb3764425b9e",
+      "t": "**在銑削前找出尚未切除的材料。**銑削模擬可以顯示刀具會留下的材料。"
     },
     "rev:freecad:v.bad[0]": {
-      "h": "0517fe8e5952",
-      "t": "**請索取 STEP，並檢查幾何。** FreeCAD 無法開啟 SOLIDWORKS 原生零件，而且重新開啟的 STEP 組件可能通過 FreeCAD 的有效性檢查，卻仍回報不可能的負體積。"
+      "h": "5c278df83099",
+      "t": "**原生 SOLIDWORKS 零件打不開，STEP 幾何形狀還可能無聲損壞。** 我們的 10 個 SOLIDWORKS 零件沒有一個能開啟，而重新開啟的 STEP 組件通過了 FreeCAD 的有效性檢查，卻回報了不可能的負體積。"
     },
     "rev:freecad:v.bad[1]": {
       "h": "5d8fe707e3ab",
@@ -81,8 +81,8 @@
       "t": "**鈑金需要額外設定。** 你需要 SheetMetal 附加元件和一個 Python 相依套件，當 FreeCAD 內建目錄無法載入時，它必須手動安裝。"
     },
     "rev:freecad:v.bad[3]": {
-      "h": "889f4a2721a8",
-      "t": "**調整大型模型大小之前請先儲存。** FreeCAD 在縮放重型模型時當機過一次，不過重新開啟並重試後就成功了。"
+      "h": "5668eb6df57e",
+      "t": "**FreeCAD 在縮放大型模型時當機。** 它在我們四次計時執行中有一次當機，在更早的一次嘗試中也當機過，不過重試後成功了。"
     },
     "rev:freecad:win.alt": {
       "h": "363fb836fc74",
@@ -121,8 +121,8 @@
       "t": "FreeCAD 中的灰色支架有兩個孔。視圖從斜角轉為正上方，再轉回來。"
     },
     "rev:freecad:perf": {
-      "h": "c5a1f6fb5075",
-      "t": "**開啟和匯出大型 STEP 組件時，SolidCraft 的反應比 FreeCAD 俐落得多**。縮放整個模型時，FreeCAD 可能感覺稍快一些，但請先儲存，因為我們在調整大小時當機過一次。\n\nSOLIDWORKS 只在 Windows 上執行，所以這裡沒有計時，其他模型的速度可能不同。"
+      "h": "0b4ca7e3b9b6",
+      "t": "**開啟和匯出大型 STEP 組件時，SolidCraft 感覺比 FreeCAD 靈敏得多。** FreeCAD 縮放整個模型時略快一點，不過在該任務中當機過一次。\n\nSOLIDWORKS 只在 Windows 上執行，所以這裡沒有計時，其他機型上的速度也可能不同。"
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -169,8 +169,8 @@
       "t": "我可以把編輯過的零件交回給 SOLIDWORKS 使用者嗎？"
     },
     "rev:freecad:compat.body": {
-      "h": "4d57c3d6a6df",
-      "t": "我們尚未在 SOLIDWORKS 中開啟以 FreeCAD 儲存的副本，因此在依賴它之前，**請對方先檢查自己的檔案**。"
+      "h": "47d725c4c302",
+      "t": "**傳回 SOLIDWORKS 的往返尚未測試。** 我們只在 FreeCAD 中重新開啟 FreeCAD 儲存的副本，沒有在 SOLIDWORKS 中開啟。"
     },
     "rev:freecad:compat.evidence": {
       "h": "d789da2fc069",
@@ -181,8 +181,8 @@
       "t": "您提供的檔案"
     },
     "rev:freecad:compat.table.takeaway": {
-      "h": "e0f6fee796de",
-      "t": "請索取 STEP 檔、保留 SOLIDWORKS 原始檔，並在傳送 STEP 檔前確認一個已知尺寸。我們尚未測試將修改過的零件寄回 SOLIDWORKS。"
+      "h": "de4e69d03231",
+      "t": "**原生 SOLIDWORKS 零件打不開（0/10），而我們尚未測試將 FreeCAD 的 STEP 副本傳回 SOLIDWORKS。** STEP 會帶來不含草圖或組合關係的實體形狀。"
     },
     "rev:freecad:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "嘗試的 10 個檔案全部無法開啟"
     },
     "rev:freecad:compat.table.row[0].c[1]": {
-      "h": "4001b9f8e0b6",
-      "t": "**請對方提供 STEP 副本。**我們的原生零件檔都無法開啟，也沒有測試原生組合件。"
+      "h": "4bff94d17c35",
+      "t": "**我們的 10 個原生零件沒有一個能開啟**，我們也沒有嘗試原生組件。請改用 STEP 副本。"
     },
     "rev:freecad:compat.table.row[1].c[0]": {
       "h": "bec9d8cd1e0b",
@@ -221,8 +221,8 @@
       "t": "已匯出平面展開圖和孔位"
     },
     "rev:freecad:compat.table.row[3].c[1]": {
-      "h": "465ef27b792d",
-      "t": "展開彎折零件會匯出包含完整孔位鏤空的平面 DXF。我們還沒有實際彎折過零件，切割之前請先與你的工廠確認彎折餘量。"
+      "h": "4d8b23d37282",
+      "t": "展開彎曲零件時可以匯出孔洞挖除完整的平面 DXF（我們的保留了全部五個），不過我們沒有彎折實體零件來驗證折彎餘量。"
     },
     "rev:freecad:story:resize-a-part.heading": {
       "h": "2f179b8c53ff",
@@ -269,8 +269,8 @@
       "t": "我可以為鈑金工廠取得展開圖嗎？"
     },
     "rev:freecad:story:flat-pattern.body": {
-      "h": "2a7ac586fee1",
-      "t": "**可以，搭配免費的 SheetMetal 附加元件即可。**您可以展開彎折零件，並將平面 DXF 檔交給加工廠。\n\n我們的支架保留了全部五個孔，但沒有實際折彎零件。切割前，請先與加工廠確認折彎補償值。"
+      "h": "4d27cf484277",
+      "t": "**可以，使用免費的 SheetMetal 附加元件。** 你可以展開彎曲零件，並將平面 DXF 傳送給店家。\n\n我們的支架平面 DXF 保留了全部五個孔，儘管我們尚未彎折實體零件來驗證折彎餘量。"
     },
     "rev:freecad:story:flat-pattern.img[0].alt": {
       "h": "c8dc95b2fd04",
@@ -281,8 +281,8 @@
       "t": "我可以規劃 CNC 銑床的切削路徑嗎？"
     },
     "rev:freecad:story:milling.body": {
-      "h": "d1b37eec21c3",
-      "t": "**FreeCAD 能幫助你在切割前發現問題。** 模擬顯示角落留下兩條薄片狀的殘料。\n\n請為凹槽、外輪廓和螺紋孔分別規劃加工操作，並先設定你的機台設定檔。我們尚未在實體銑床上驗證 FreeCAD 的 G 代碼。"
+      "h": "3c519bdbe7f6",
+      "t": "**在切割前發現問題，FreeCAD 很管用。** 模擬顯示角落裡留下了兩小片殘料。\n\n我們的 GRBL 程式只涵蓋口袋和外輪廓，螺紋孔留待另一道工序處理，FreeCAD 也警告找不到機台。我們尚未在實體銑床上驗證 FreeCAD 的 G-code。"
     },
     "rev:freecad:story:milling.img[0].alt": {
       "h": "b11c9ad41eef",
@@ -309,8 +309,8 @@
       "t": "為什麼我編輯尺寸後，它又變回原來的值？"
     },
     "rev:freecad:qa[1][1]": {
-      "h": "1ba1ed181258",
-      "t": "**請檢查長度是否由公式控制。**在一個軸承座的指令碼檢查中，直接修改墊高長度兩次都被還原；但修改試算表儲存格後，即使重新開啟也能保留。"
+      "h": "8171b867a972",
+      "t": "**公式或試算表儲存格可能會覆寫直接輸入的值。**我們的檢查中，兩次直接編輯墊片長度都被還原，但編輯連結的試算表儲存格後，重新開啟仍能保留。"
     },
     "rev:freecad:qa[1][2]": {
       "h": "5973af43b466",
@@ -321,8 +321,8 @@
       "t": "我可以用 FreeCAD 製作圖面交給加工廠嗎？"
     },
     "rev:freecad:qa[2][1]": {
-      "h": "a695168151d6",
-      "t": "**使用含標題欄的 TechDraw 範本。**我們在應用程式中放置視圖和尺寸，然後匯出 PDF。寄出前請檢查範本中的材料範例和公差值，並補上缺少的尺寸。"
+      "h": "029a2e9dea3a",
+      "t": "**使用含標題欄的 TechDraw 範本。** 範本附有範例材料和公差值，孔的螺紋和口袋深度仍須手動加入。"
     },
     "rev:freecad:qa[2][2]": {
       "h": "7b6ef58ce78b",
@@ -587,14 +587,6 @@
     "gr:reviews/freecad:FreeCAD:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
-    },
-    "gr:reviews/freecad:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "截至 2026 年 11 月的十二個月中，我們在五個月份找到 SOLIDWORKS 更新紀錄：2 月、4 月、7 月、9 月和 11 月。其餘七個月的更新情況無法確認，因此不予評分。"
-    },
-    "gr:reviews/freecad:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
     },
     "gr:reviews/freecad:SOLIDWORKS:Performance.s": {
       "h": "5da366f0cba4",

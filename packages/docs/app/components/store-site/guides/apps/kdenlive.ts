@@ -14,7 +14,7 @@ export const kdenlive: AppGuide = {
     "December 2026 · Kdenlive 26.12 · Seen on a Mac, also for Windows and Linux",
   choice: "A free, open-source Adobe Premiere Pro alternative",
   reason:
-    "Kdenlive gives you color wheels, scopes and captions without a subscription, on Mac, Windows and Linux. Some editors report crashes, so keep a second copy of your project.",
+    "Kdenlive gives you color wheels, scopes and captions without a subscription, on Mac, Windows and Linux. Some editors report crashes.",
   window: {
     src: "/store-preview/guides/kdenlive/main-kdenlive.webp",
     width: 3200,
@@ -48,7 +48,7 @@ export const kdenlive: AppGuide = {
       "**It’s looked after.** Kdenlive published a release every month from December 2025 through November 2026.",
     ],
     bad: [
-      "**Keep your own backup.** Some editors report crashes or choppy previews when they add effects. Kdenlive keeps older copies of your project, but keep one of your own somewhere else too.",
+      "**Some editors report crashes or choppy previews** when they add effects. Kdenlive keeps older copies of your project that you can go back to.",
       "**It’s a poor fit for shared projects.** Kdenlive wouldn’t open our Premiere Pro projects, and none of the timelines we moved between the two came back intact. Its own timelines can also lose titles and color in other editors.",
       "**Two of its cleverest tools need setting up.** Before Kdenlive can turn speech into captions or cut a person out of a shot, you install Python, a free programming tool, and then download more on top. On a Mac you’ll have to work out the Python part yourself.",
     ],
@@ -57,7 +57,7 @@ export const kdenlive: AppGuide = {
   body: "**Like Premiere Pro, Kdenlive has separate workspaces for different jobs.** You can move from sorting footage to cutting, mixing sound and grading color within the same project.",
   result:
     "**The tools you reach for all day are here:** ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences.\n\nTo cut between cameras, you click a picture or press a number while the footage plays. We haven’t tried that ourselves.\n\nJumping around a long edit takes patience. There can be a noticeable pause before each new picture.",
-  snag: "**Older tutorials can send you to the wrong place**, because Kdenlive reorganized its menus in December 2025. Look for one made since then.\n\nIf you’re coming from Final Cut Pro, remember that titles and music won’t follow a shot unless you group them with it first.",
+  snag: "**Older tutorials can send you to the wrong place**, because Kdenlive reorganized its menus in December 2025.\n\nIf you’re coming from Final Cut Pro, remember that titles and music won’t follow a shot unless you group them with it first.",
   comparison: "Features",
   tradeoff:
     "**On paper, Kdenlive matches Premiere Pro on most of the everyday list**, including multicam, proxies and steadying a shaky shot. Captions made from speech and cutting out a person are there too, but you have to set them up first.\n\n**Sound is where you’ll notice gaps.** The mixer lets you set each track’s volume, but we found no way to record fader moves. Kdenlive can set a mix to the broadcast loudness standard, though we found no loudness meter to check it.",
@@ -65,7 +65,7 @@ export const kdenlive: AppGuide = {
     prproj:
       "Kdenlive refused the three Premiere Pro projects we tried on a Mac.",
     exchange:
-      "None of the 12 timelines we exported from Premiere survived a small edit in Kdenlive intact. Nine already looked wrong when Kdenlive opened them, and the other three came back to Premiere with smaller shots. Check a short sequence before moving a whole project.",
+      "None of the 12 timelines we exported from Premiere survived a small edit in Kdenlive intact. Nine already looked wrong when Kdenlive opened them, and the other three came back to Premiere with smaller shots.",
     multicam:
       "You can switch cameras while the footage plays. We haven’t tried switching angles.",
     nest: "Kdenlive lets you use one sequence as a clip inside another.",
@@ -85,14 +85,14 @@ export const kdenlive: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Try a short scene first and check cuts, titles and sound against a reference movie before moving a whole project.",
+        "**None of the 12 timelines we exported from Premiere came back intact.** Kdenlive didn’t open our Premiere projects or our Final Cut Pro test project either.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Premiere Pro project (.prproj)",
           cells: [
             { status: "missing", text: "Not supported on Mac" },
-            "Ours wouldn’t open. Export a timeline from Premiere first, and expect to repair it.",
+            "Ours wouldn’t open. Moving an edit takes an exported timeline, and none of our 12 came back intact.",
           ],
         },
         {
@@ -106,33 +106,33 @@ export const kdenlive: AppGuide = {
           app: "Final Cut Pro timeline (FCPXML)",
           cells: [
             { status: "missing", text: "Doesn’t open" },
-            "Ours wouldn’t open. Start from the original footage or a finished movie.",
+            "Our FCPXML project wouldn’t open. The original footage or a finished movie is what you can bring.",
           ],
         },
         {
           app: "Premiere timelines exported as OpenTimelineIO",
           cells: [
             { status: "missing", text: "0 of 12 intact" },
-            "Expect repairs. **A title or fade can go missing**, and shots can end up the wrong size, sometimes only once the edit is back in Premiere.",
+            "Nine of ours opened with **a missing title, a missing fade** or a picture at the wrong size or place. The other three came back to Premiere with smaller shots.",
           ],
         },
         {
           app: "Kdenlive edit as OpenTimelineIO, opened in FilmCraft",
           cells: [
             { status: "partial", text: "Titles and color lost" },
-            "Ours kept its clips and music, but **the titles were empty** and the color was gone. Some transitions also turned into crossfades, so send a finished movie too.",
+            "Ours kept its clips and music, but **the titles were empty** and the color adjustments were gone. Three transitions also turned into crossfades.",
           ],
         },
       ],
     },
-    body: "**Keep the original project and footage.** Premiere Pro can export a timeline as OpenTimelineIO and Kdenlive can open it, but none of ours survived the trip.\n\nFor a client, send the finished video as well.",
+    body: "**An exported timeline only gets you part of the way.** Premiere Pro can export a timeline as OpenTimelineIO and Kdenlive can open it, but none of ours survived the trip.",
     evidence: {
       label: "How Kdenlive opens and saves timelines",
       href: "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
     },
   },
   takeaway:
-    "**Choose Kdenlive if you make your own videos from start to finish** and want to stop renting an editor. It’s also the natural next step when a simple editor starts to feel small.\n\nMake one real video in it before you cancel anything.\n\n**Stay with Premiere Pro if clients or coworkers send you its projects**, or if your work leans on After Effects. Edits don’t travel safely between the two.\n\n**Stay with Final Cut Pro if you love its magnetic timeline**, because Kdenlive has nothing like it.\n\n**Stay with CapCut if you edit on your phone** or start from its ready-made videos.",
+    "**Choose Kdenlive if you make your own videos from start to finish** and want to stop renting an editor. It’s also the natural next step when a simple editor starts to feel small.\n\n**Stay with Premiere Pro if clients or coworkers send you its projects**, or if your work leans on After Effects. Edits don’t travel safely between the two.\n\n**Stay with Final Cut Pro if you love its magnetic timeline**, because Kdenlive has nothing like it.\n\n**Stay with CapCut if you edit on your phone** or start from its ready-made videos.",
   feedback: "Each app’s user feedback sources are listed with its reports.",
   original: "premiere-pro",
   studies: {},
@@ -258,7 +258,7 @@ export const kdenlive: AppGuide = {
       blocks: [
         {
           text: [
-            "**It depends whom you ask, so keep a backup you can open.** One editor has made documentaries in Kdenlive for seven years, and another reported losing work less often than in Premiere Pro. A third reported crashes in earlier versions.",
+            "**It depends whom you ask.** One editor has made documentaries in Kdenlive for seven years, and another reported losing work less often than in Premiere Pro. A third reported crashes in earlier versions.",
           ],
         },
         {
@@ -268,7 +268,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "**Don’t rely on autosave alone.** We haven’t tested crash recovery. Save often, and copy the project to another drive when you stop for the day.",
+            "**We haven’t tested crash recovery**, so we can’t say how much of an edit you’d get back.",
           ],
         },
       ],
@@ -291,7 +291,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "**Yes, for most videos, but be careful with 10-bit footage.** Separate wheels change the shadows, midtones and highlights, and the scopes show what each move does to the picture.",
+            "**Yes, for most videos, but 10-bit footage can lose its extra depth.** Separate wheels change the shadows, midtones and highlights, and the scopes show what each move does to the picture.",
           ],
         },
         {
@@ -306,7 +306,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "**Think twice if you film in 10-bit so you can push the color later.** A finished video ",
+            "**Filming in 10-bit to push the color later may not pay off.** A finished video ",
             {
               text: "keeps that extra depth",
               href: "https://docs.kdenlive.org/en/exporting/render.html",
@@ -324,7 +324,7 @@ export const kdenlive: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, with a tool called Object Mask.** You click the person, or draw a box around them, and Kdenlive makes a mask for that part of the clip. We haven’t tried it, so test it on your own footage before you plan a shoot around it.",
+            "**Yes, with a tool called Object Mask.** You click the person, or draw a box around them, and Kdenlive makes a mask for that part of the clip. We haven’t tried it.",
           ],
         },
         {
@@ -360,13 +360,13 @@ export const kdenlive: AppGuide = {
     ],
     [
       "Can Kdenlive edit HDR video?",
-      "**Don’t promise it to a client yet.** Many effects and transitions drop 10-bit color, and we haven’t tested HDR.\n\nCheck a short export first.",
+      "**We can’t say it’s ready for that.** Many effects and transitions drop 10-bit color, and we haven’t tested HDR.",
       "What the manual says about 10-bit video",
       "https://docs.kdenlive.org/en/exporting/render.html",
     ],
     [
       "Is Kdenlive a good replacement for Final Cut Pro?",
-      "**It is if you’re leaving the Mac or want something free.** You’ll miss the magnetic timeline, finding a shot by describing it, and automatic framing for vertical video.\n\nYou keep color wheels, multicam editing and object tracking. Exports took more than twice as long as in Final Cut Pro on our Mac.",
+      "**It is if you’re leaving the Mac or want something free.** You’ll miss the magnetic timeline, finding a shot by describing it, and automatic framing for vertical video.\n\nYou keep color wheels, multicam editing and object tracking. A five-minute film took more than twice as long to export as in Final Cut Pro on our Mac.",
       "How editing works in Kdenlive",
       "https://docs.kdenlive.org/en/cutting_and_assembling/editing.html",
     ],

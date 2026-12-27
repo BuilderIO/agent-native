@@ -29,8 +29,8 @@
       "t": "**탭 그룹은 Brave에서도 Chrome과 비슷하게 사용할 수 있습니다.** Chrome처럼 그룹에 이름을 붙이고 탭을 사이드바로 옮기거나 두 페이지를 나란히 표시할 수 있습니다."
     },
     "rev:brave:result": {
-      "h": "d9b705a72b16",
-      "t": "Brave에 따르면 Chrome 웹 스토어에서 확장 프로그램을 설치할 수 있습니다. 전체 설정을 옮기기 전에 자주 쓰는 확장 프로그램을 확인해 보세요."
+      "h": "5a26d8657cfa",
+      "t": "Brave에 따르면 Chrome 웹 스토어에서 확장 프로그램을 설치할 수 있습니다."
     },
     "rev:brave:snag": {
       "h": "2297df2ec097",
@@ -45,8 +45,8 @@
       "t": "**가장 큰 차이는 광고 차단기를 설치하기 전부터 나타납니다.** Chrome은 가장 거슬리는 광고만 걸러내지만, Brave는 Shields가 기본적으로 제3자 광고와 추적기를 차단한다고 안내합니다."
     },
     "rev:brave:takeaway": {
-      "h": "a095106f0021",
-      "t": "**Chrome의 화면 구성이 마음에 들고 광고를 줄이고 싶다면 Brave를 사용해 보세요.** 로그인 상태와 업무에 사용하는 사이트를 확인하는 동안 Chrome도 설치된 상태로 두세요.\n\n회사에서 Chrome을 관리하거나 휴대폰과 컴퓨터 간에 Google을 통해 탭을 공유하고 싶다면 Chrome을 계속 사용하세요.\n\n프로젝트마다 별도의 공간을 원하고 Firefox 부가 기능을 사용할 수 있다면 Zen을 사용해 보세요."
+      "h": "b0eff4959ca5",
+      "t": "**Chrome 레이아웃을 좋아하고 광고를 줄이고 싶다면 Brave를 사용해 보세요.** 비밀번호는 Chrome에서 Brave로 이동하지 않으므로, 처음에는 로그인용으로 Chrome을 유지하세요.\n\n직장에서 Chrome을 관리하거나 휴대폰과 컴퓨터가 Google을 통해 탭을 계속 공유하기를 원한다면 Chrome을 유지하세요.\n\n프로젝트마다 별도 공간을 원하고 Firefox 확장 부가 기능을 사용할 수 있다면 Zen을 사용해 보세요."
     },
     "rev:brave:feedback": {
       "h": "2f465d2421f3",
@@ -85,8 +85,8 @@
       "t": "**일부 사이트에서 추가 확인을 요구할 수 있습니다.** 한 사용자는 예전에는 바로 열리던 사이트에서 이제 사람인지 확인하라는 요청을 받는다고 합니다."
     },
     "rev:brave:v.bad[2]": {
-      "h": "0e63101752b2",
-      "t": "**Google 계정으로 두 브라우저를 동기화할 수 없습니다.** Brave를 기본 브라우저로 바꾸기 전에 업무용 사이트에 로그인할 수 있는지 확인하세요."
+      "h": "2f36037dbd38",
+      "t": "**Google 계정으로는 두 브라우저를 동기화 상태로 유지할 수 없습니다.** 비밀번호와 탭은 이를 통해 이동하지 않습니다."
     },
     "rev:brave:v.bad[3]": {
       "h": "c0305b399838",
@@ -125,8 +125,8 @@
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "rev:brave:cred[1].text": {
-      "h": "2a3cf956b3d0",
-      "t": "테스트용 자체 페이지라 Brave의 Shields 패널에는 차단된 항목이 0개로 표시됩니다."
+      "h": "6c5b14f942db",
+      "t": "저희의 두 샘플 페이지에서는 Brave의 Shields 패널이 Harbor Ferries에서 차단된 항목 5개와 Larkhollow Journal에서 0개를 보여 줍니다."
     },
     "rev:brave:cred[2].text": {
       "h": "bc6c3b1dbe24",
@@ -149,8 +149,8 @@
       "t": "가져올 수 있는 항목"
     },
     "rev:brave:compat.table.takeaway": {
-      "h": "69253ca8f5ac",
-      "t": "Google 계정은 비밀번호와 탭을 Brave로 가져오지 않으므로 전환 전에 대비하세요."
+      "h": "710aa442d03f",
+      "t": "Google 계정은 비밀번호와 탭을 Brave로 옮겨 주지 않습니다."
     },
     "rev:brave:compat.table.caption": {
       "h": "7490d038f7ea",
@@ -225,8 +225,8 @@
       "t": "Brave의 자체 시작 페이지에는 광고가 계속 표시될 수 있습니다."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "24924880501c",
-      "t": "로컬 Larkhollow Journal 페이지 위에 Shields 패널을 연 Brave 화면. Shields가 켜져 있고 차단된 추적기, 광고 등이 0개로 표시됨"
+      "h": "8d8b2c6a7a82",
+      "t": "로컬 일정 페이지 위에 Shields 패널이 열려 있는 Brave, Shields가 켜져 있고 트래커 5개, 광고 등이 차단된 모습과 확장된 고급 옵션을 보여 줍니다"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
@@ -353,8 +353,8 @@
       "t": "Chrome 확장 프로그램을 사용할 수 있나요?"
     },
     "rev:brave:qa[3][1]": {
-      "h": "e19eb8d22830",
-      "t": "**Brave에 따르면 Chrome 웹 스토어에서 확장 프로그램을 설치할 수 있습니다.** 개별 확장 프로그램은 테스트하지 않았습니다. 업무에 사용하는 확장 프로그램, 특히 비밀번호 관리자를 확인해 보세요."
+      "h": "9c7d4963e9d7",
+      "t": "**Brave는 Chrome Web Store에서 확장 부가 기능을 설치합니다.** 개별 확장 부가 기능은 테스트하지 않았으므로 비밀번호 관리자가 그곳에서 동작하지 않을 수 있습니다."
     },
     "rev:brave:qa[3][2]": {
       "h": "148dd6e284c7",

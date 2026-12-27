@@ -95,7 +95,7 @@ export const outlookAlternatives: AlternativesGuide = {
           "**It costs nothing and needs no new account.** The app is free. You only need the mail and calendar accounts you already have.",
         ],
         bad: [
-          "**An old .pst file is not enough.** Thunderbird imports Outlook mail only through Outlook itself, on the same Windows computer. Keep the original file until you have checked the copy.",
+          "**An old .pst file is not enough.** Thunderbird imports Outlook mail only through Outlook itself, on the same Windows computer. A .pst file on its own brings nothing in.",
           "**Sorting mail is up to you.** Thunderbird has filters you set yourself. We found no automatic Focused Inbox like Outlook’s, and we found no snooze for a message.",
           "**Your phone still needs help.** Thunderbird has an Android app, but its iPhone app is still being built. Keep phone calendar alerts set up in another app too.",
         ],
@@ -155,7 +155,7 @@ export const outlookAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Your company may not let it in.** One person’s work account refused it because their employer doesn’t allow outside apps. Ask your IT team first.",
-          "**Check that you can send as well as receive.** MailCraft’s makers warn outgoing mail can get stuck in the Outbox on some Outlook.com accounts, so send yourself a test message from the desktop app before you switch.",
+          "**Some Outlook.com accounts leave outgoing mail stuck in the Outbox.** MailCraft’s makers warn of this.",
           "**Some everyday tools are missing.** There’s no Snooze button, Quick Steps or Focused Inbox, and it can’t save your mail back out as a .pst.",
         ],
         quotes: [
@@ -221,7 +221,7 @@ export const outlookAlternatives: AlternativesGuide = {
     heading: "Can you move your Outlook mail and archives?",
     table: {
       takeaway:
-        "Keep the original .pst until the copy is checked, and **test sending before you rely on a work account**.",
+        "**An old .pst archive needs Outlook itself on Windows to move.**",
       columns: [
         "Old .pst archive",
         "Server mail (Microsoft 365 / Gmail)",

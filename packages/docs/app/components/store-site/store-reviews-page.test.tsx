@@ -188,7 +188,9 @@ it("lists the credits its pictures need under the reviews, by app", () => {
   }
   expect(text("LibreCAD")).toContain("floorplan-suite contributors");
   // oracle-change: The card shows the ferry recording. The app gallery credits the query data.
-  expect(text("DBeaver")).toContain("Recording sped up.");
+  expect(
+    lines.get("DBeaver")?.querySelector(".sr-only")?.textContent,
+  ).toContain("Recording sped up.");
   // oracle-change: Cards whose picture needs no credit have no line.
   expect(lines.has("Audacity")).toBe(false);
   expect(lines.has("Graphviz Online")).toBe(false);

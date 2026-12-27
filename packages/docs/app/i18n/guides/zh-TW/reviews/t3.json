@@ -216,10 +216,6 @@
       "h": "5f410d0f28cf",
       "t": "**可以。在 Git 專案的新對話中，於模型選擇器按住 Shift 並點選，即可選擇多個模型。** 每個模型都會在自己的對話和專案副本中處理相同的提示，結果由你自行比較。"
     },
-    "rev:t3:story:several-models.b[1].img[0].alt": {
-      "h": "621d21b9375e",
-      "t": "T3 Code 左側顯示對話清單，其中一項請求正由 Claude、Codex、Muse 和 Gemini 處理"
-    },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",
       "t": "來源："

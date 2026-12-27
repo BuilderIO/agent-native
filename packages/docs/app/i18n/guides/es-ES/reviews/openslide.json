@@ -77,8 +77,8 @@
       "t": "**En la versión de terminal, su agente añade diapositivas, cuadros de texto y formas.** Puede duplicar y editar diapositivas existentes a mano."
     },
     "rev:openslide:v.bad[2]": {
-      "h": "92bd76c12abe",
-      "t": "**Comprueba las animaciones y las tablas en PowerPoint.** Dos usuarios dijeron que perdieron animaciones al exportar y otro tuvo dificultades para editar las tablas."
+      "h": "22051881ea01",
+      "t": "**Las animaciones y las tablas pueden romperse en PowerPoint.** Dos usuarios informaron de perder animaciones al exportar y otro encontró las tablas difíciles de editar."
     },
     "rev:openslide:v.bad[3]": {
       "h": "749208a8f112",
@@ -145,16 +145,16 @@
       "t": "Solo se comprobó el texto"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "8ef181c2f643",
-      "t": "**Los cuadros de texto siguen siendo editables, pero las diapositivas complejas no se han probado.** Nueve cuadros de texto siguieron siendo editables en tres diapositivas en PowerPoint. Eso nos dice poco sobre diseños complejos, tablas o animaciones."
+      "h": "6fe02545807c",
+      "t": "**Los cuadros de texto sencillos se mantuvieron editables, pero las diapositivas complejas no se han probado.** Los nueve cuadros de texto en tres diapositivas se mantuvieron editables en PowerPoint, lo que nos dice poco sobre diseños complejos, tablas o animaciones."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
       "t": "¿Cuánto diseño puedo dejar en manos de la IA?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "15b913fee371",
-      "t": "**Un agente puede preparar diapositivas y revisar el diseño a partir de una petición en lenguaje sencillo.** Con Claude Code o Codex iniciada la sesión desde el terminal, puedes pedirle una portada más cálida, como se muestra aquí.\n\nNo hemos probado a generar diapositivas de esta manera. Comprueba que el texto encaje, sobre todo si tu agente no puede abrir un navegador para revisar el diseño."
+      "h": "8ef7a276de4a",
+      "t": "**Un agente puede redactar diapositivas y revisar el diseño a partir de una solicitud en lenguaje sencillo.** Con Claude Code o Codex con sesión iniciada desde la terminal, puedes pedir una portada más cálida, como se muestra aquí.\n\nNo hemos probado a generar diapositivas así. Un agente que no puede abrir un navegador no puede inspeccionar el diseño para comprobar el ajuste."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",
@@ -217,20 +217,16 @@
       "t": "**Para que la vea, envíe una página web o un PDF.** La guía de Open Slide recomienda usar Chrome para crear el PDF, ya que Safari no puede hacerlo."
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "7a58d0232135",
-      "t": "**Para editar en PowerPoint, comprueba el archivo antes de entregarlo.** Las diapositivas de texto se abrieron con texto editable, pero no se comprobaron las tablas ni las animaciones."
-    },
-    "rev:openslide:story:share-the-deck.b[2].t[0]": {
-      "h": "57ca394b6d31",
-      "t": "Dos usuarios informaron de que faltaban animaciones y otro tuvo problemas para editar las tablas. Si un cliente necesita esos elementos en un PPTX, cree la presentación en PowerPoint."
+      "h": "3d77cf52fdb3",
+      "t": "**Las diapositivas de texto sencillas se exportaron con texto editable para PowerPoint, pero las tablas y las animaciones no se comprobaron.**"
     },
     "rev:openslide:qa[0][0]": {
       "h": "f3e9b810e3f7",
       "t": "¿Puedo exportar diapositivas de PowerPoint editables?"
     },
     "rev:openslide:qa[0][1]": {
-      "h": "9c829c4dc47d",
-      "t": "**Sí, en el caso del texto.** Pudimos editar todos los cuadros de texto exportados en PowerPoint.\n\nCompruebe las tablas y las animaciones antes de enviar la presentación. Algunos usuarios han informado de que se pierden animaciones y de que resulta difícil editar las tablas."
+      "h": "d70a1e434c88",
+      "t": "**Sí, para el texto.** Los cuadros de texto que exportamos se mantuvieron editables en PowerPoint. Las tablas y las animaciones no se comprobaron en PowerPoint; los usuarios han informado de animaciones perdidas y tablas difíciles de editar."
     },
     "rev:openslide:qa[0][2]": {
       "h": "b4533821b7d8",
@@ -443,6 +439,14 @@
     "rev:openslide:note:tables": {
       "h": "612bb79aef77",
       "t": "PowerPoint inserta una tabla editable. Open Slide no tiene ningún botón para añadirla, pero tú o un agente de programación podéis escribir una tabla en el código de la diapositiva."
+    },
+    "rev:openslide:story:share-the-deck.b[3].t[0]": {
+      "h": "57ca394b6d31",
+      "t": "Dos usuarios informaron de que faltaban animaciones y otro tuvo problemas para editar las tablas. Si un cliente necesita esos elementos en un PPTX, cree la presentación en PowerPoint."
+    },
+    "rev:openslide:story:share-the-deck.b[2].img[0].alt": {
+      "h": "1b6b90bba488",
+      "t": "La presentación que exportó Open Slide, abierta en PowerPoint con su cuadro de texto SCIENCE seleccionado para editar"
     }
   }
 }

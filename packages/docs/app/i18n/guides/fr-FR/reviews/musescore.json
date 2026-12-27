@@ -25,12 +25,12 @@
       "t": "**Les raccourcis clavier demandent un réapprentissage.** Appuyez sur 4 pour une noire, comme dans Sibelius, et MuseScore Studio vous donne une croche. La noire est sur 5. Vous pouvez réassigner les touches si cela vous rend fou."
     },
     "rev:musescore:result": {
-      "h": "0d0be938f539",
-      "t": "**Chaque musicien reçoit une partie dans son propre onglet**, liée à la partition complète. Vérifiez les tournages de page là avant d’imprimer, parce qu’un bon tournage dans la partition complète vous dit peu de choses sur la partie de violoncelle."
+      "h": "7fd8a197639b",
+      "t": "**Chaque instrumentiste reçoit une partie dans son propre onglet**, liée à la partition complète. De bons tournages de page dans la partition complète ne garantissent pas des tournages propres dans une partie individuelle."
     },
     "rev:musescore:snag": {
-      "h": "289f3905353f",
-      "t": "**Zoomez sur les indications d’expression avant d’imprimer une partition importée.** Les mots et les nuances peuvent se chevaucher, et c’est facile à manquer quand la page entière est affichée."
+      "h": "123b804c4ea8",
+      "t": "**Les paroles et les nuances importées peuvent se superposer.** Des marques qui se chevauchent sont faciles à manquer sur une page entière."
     },
     "rev:musescore:comparison": {
       "h": "5697d03daef4",
@@ -45,8 +45,8 @@
       "t": "**Choisissez MuseScore Studio si vous enseignez, faites des arrangements pour une école, une église ou un groupe associatif, ou si vous démarrez un nouveau projet.** Les parties liées et l’impression sont gratuites, quelle que soit la taille du projet.\n\nPour importer une partition Sibelius, vous aurez besoin d’un export MusicXML depuis une version payante de Sibelius.\n\n**Restez sur Sibelius si un éditeur ou un copiste attend des fichiers Sibelius**, si vous comptez sur sa mise en page automatique ou si un concert approche et que les parties sont déjà sur les pupitres. Si vous avez toute une étagère de vieilles partitions, gardez les deux outils quelque temps et transférez chaque pièce la prochaine fois que vous en aurez besoin."
     },
     "rev:musescore:desc": {
-      "h": "32b526e76d3f",
-      "t": "MuseScore Studio permet d’écrire des partitions complètes avec des parties liées, de les imprimer et de les exporter gratuitement, même pour un orchestre. Découvrez comment importer une partition Sibelius et quoi vérifier avant l’impression."
+      "h": "c90c000afb17",
+      "t": "MuseScore Studio écrit des partitions complètes avec des parties liées que vous pouvez imprimer et exporter gratuitement, au format orchestre. Voyez ce qui survit à un transfert depuis Sibelius et où la mise en page se décale."
     },
     "rev:musescore:v.intro": {
       "h": "7246e88e8739",
@@ -65,8 +65,8 @@
       "t": "**L’application fonctionne sous Linux, ainsi que sous Windows et Mac.** Une école ou une chorale peut l’installer sur tous ses ordinateurs. Sibelius n’est pas disponible sous Linux."
     },
     "rev:musescore:v.bad[0]": {
-      "h": "fb1c60d78700",
-      "t": "**Vous ne pouvez pas ouvrir directement un fichier .sib.** Exportez-le au format MusicXML depuis Sibelius Artist ou Ultimate tant que vous y avez accès. Gardez aussi une copie imprimée des parties pour vérifier la nouvelle mise en page."
+      "h": "6f70315f5db7",
+      "t": "**Vous ne pouvez pas ouvrir directement un fichier .sib.** Déplacer une partition demande d'exporter le MusicXML depuis Sibelius Artist ou Ultimate tant que vous y avez accès, car Sibelius First ne peut pas l'exporter."
     },
     "rev:musescore:v.bad[1]": {
       "h": "a88aee258818",
@@ -121,8 +121,8 @@
       "t": "Puis-je importer mes partitions Sibelius ?"
     },
     "rev:musescore:compat.body": {
-      "h": "ad7f5bb11496",
-      "t": "**Gardez le fichier .sib et une copie imprimée de chaque partie.** Après avoir ouvert le fichier MusicXML, comparez les notes, les indications d’expression et les tournes avec la copie imprimée avant de distribuer les exemplaires."
+      "h": "478e27bf3735",
+      "t": "**Le MusicXML transporte les notes et les parties, pas une mise en page garantie.** Les polices et l'espacement importés peuvent décaler les tournages de page et empiler les marques d'expression, donc les fichiers .sib originaux et les parties imprimées restent la référence de mise en page."
     },
     "rev:musescore:compat.evidence": {
       "h": "e992bc0478d4",
@@ -157,8 +157,8 @@
       "t": "8 partitions sur 12 correspondaient"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "eb846cefbba9",
-      "t": "Certaines partitions importées peuvent perdre des paroles ou **exiger d'ignorer les avertissements de la partition**, ce qui peut altérer les durées de notes. Comparez notes et paroles à l'original avant la répétition."
+      "h": "50b31b9f9d14",
+      "t": "Certaines partitions importées peuvent perdre des paroles ou **exiger d'ignorer les avertissements de partition**, ce qui peut modifier la durée des notes (dans nos 12 partitions Sibelius, une a perdu deux paroles et trois ont nécessité d'ignorer des avertissements, avec des durées de notes modifiées et 24 paroles supprimées dans l'une)."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -173,8 +173,8 @@
       "t": "MuseScore Studio peut-il ouvrir des partitions provenant d’autres applications ?"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "6259554cc8f2",
-      "t": "**Oui, via MusicXML, mais relisez le résultat.** Dans le quatuor de Beethoven ci-dessous, les liaisons et nuances sont passées, tandis que « sempre » a atterri par-dessus « pp ».\n\nCette partition provenait d'une version antérieure de MuseScore, un export Sibelius peut donc se comporter différemment. Chaque musicien reçoit toujours son propre onglet de partie liée, comme dans la partie de violoncelle ci-dessous ; **vérifiez les indications dans chaque partie en pleine taille avant d'imprimer.**"
+      "h": "be9be8bf17f1",
+      "t": "**Oui, via MusicXML, bien que des marques qui se chevauchent puissent apparaître.** Dans le quatuor de Beethoven ci-dessous, les liaisons et les nuances ont été transférées, tandis que « sempre » a atterri par-dessus « pp ».\n\nCette partition provenait d’une version antérieure de MuseScore, si bien qu’un export Sibelius peut se comporter différemment."
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -229,8 +229,8 @@
       "t": "Pourquoi MuseScore Studio indique-t-il que mon fichier est corrompu ?"
     },
     "rev:musescore:qa[1][1]": {
-      "h": "5ea01b32596f",
-      "t": "**Une mesure avec trop ou pas assez de temps peut en être la cause.** Si le message indique une mesure et une portée, comparez ce passage avec l’original ou une sauvegarde avant d’enregistrer des modifications."
+      "h": "b64f50560acd",
+      "t": "**Une cause possible est une mesure avec trop ou trop peu de temps.** Lorsque MuseScore Studio signale une mesure et une portée, ignorer l'avertissement peut modifier la durée des notes dans ce passage."
     },
     "rev:musescore:qa[1][2]": {
       "h": "3f9da244642b",
@@ -329,16 +329,16 @@
       "t": "Sibelius transpose une sélection ou toute la partition, par tonalité ou par intervalle. MuseScore Studio transpose une sélection, ou toute la partition si rien n’est sélectionné."
     },
     "rev:musescore:note:musicxml": {
-      "h": "5f0d21f38a43",
-      "t": "Sibelius First ouvre les fichiers MusicXML. Artist et Ultimate peuvent aussi les exporter. Après l’importation, vérifiez les notes, l’espacement et les tournes de page."
+      "h": "4e906c864eff",
+      "t": "Sibelius First ouvre le MusicXML, tandis qu'Artist et Ultimate l'exportent aussi. Les notes, l'espacement et les tournages de page peuvent se décaler à l'importation."
     },
     "rev:musescore:note:parts": {
       "h": "3d49f7462f5d",
       "t": "MuseScore Studio crée automatiquement une partie pour chaque instrument. Sibelius Ultimate propose les commandes les plus complètes pour les séparer et les gérer."
     },
     "rev:musescore:note:pdf-parts": {
-      "h": "e16479030eb5",
-      "t": "MuseScore Studio peut exporter chaque partie dans un PDF distinct en une seule opération. Sibelius First ne peut pas exporter de PDF. Les pages d’Avid se contredisent au sujet d’Artist, alors vérifiez avant de l’acheter."
+      "h": "3b3062cd5bef",
+      "t": "MuseScore Studio exporte chaque partie dans un PDF séparé en une seule passe. Sibelius First ne peut pas exporter de PDF, et les pages d'Avid se contredisent sur la possibilité pour Artist de le faire."
     },
     "rev:musescore:note:midi-export": {
       "h": "805aa46b3c8a",
@@ -416,14 +416,6 @@
       "h": "b09095de626c",
       "t": "Indications sempre et pp qui se chevauchent dans MuseScore Studio"
     },
-    "gr:reviews/musescore:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "Scoring Notes date les mises à jour de Sibelius dans huit des 12 mois que nous avons vérifiés, mais nous n’avons pas pu exclure une petite mise à jour pendant les quatre autres mois. Nous ne lui attribuons donc pas de note."
-    },
-    "gr:reviews/musescore:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucune trace publique"
-    },
     "gr:reviews/musescore:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",
       "t": "Nous n’avons pas pu chronométrer Sibelius, car la version d’essai ne s’est pas activée dans notre configuration."
@@ -448,9 +440,17 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
     },
-    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+    "rev:musescore:story:notation-and-parts.img[0].alt": {
       "h": "c2c9d8d327e7",
       "t": "La partie de violoncelle de la Grosse Fuge dans MuseScore Studio, avec un onglet pour chacun des quatre instrumentistes"
+    },
+    "rev:musescore:story:notation-and-parts.heading": {
+      "h": "1296fa99565c",
+      "t": "MuseScore Studio peut-il écrire, lire et séparer les parties pour un ensemble ?"
+    },
+    "rev:musescore:story:notation-and-parts.body": {
+      "h": "62a383eb145d",
+      "t": "**Oui, avec des parties liées et la lecture.** Les valeurs de notes se trouvent le long de la barre d’outils supérieure, à côté des palettes pour les nuances et les articulations, et la lecture suit la partition mesure par mesure dans le clip d’ouverture.\n\nChaque musicien reçoit aussi un onglet de partie liée, comme dans la partie Violoncello de la Grosse Fuge de Beethoven ci-dessous, prête à être exportée en PDF distincts, en audio ou en MusicXML sans édition payante."
     }
   }
 }

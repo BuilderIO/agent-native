@@ -105,8 +105,8 @@
       "t": "OmniGraffle fonctionnera-t-il sur mon ancien Mac ?"
     },
     "alt:omnigraffle:orig.rev.qa[1].a": {
-      "h": "93623f87199a",
-      "t": "Sur Mac, il vous faut macOS 14 ou une version ultérieure. Sur iPhone ou iPad, il vous faut la version 16 ou une version ultérieure. Essayez la période d’essai gratuite de 14 jours avant de payer."
+      "h": "95c7be72c54e",
+      "t": "Vous avez besoin de macOS 14 ou plus récent sur un Mac, ou de la version 16 ou plus récente sur un iPhone ou un iPad. Omni Group offre un essai gratuit de 14 jours."
     },
     "alt:omnigraffle:orig.rev.qa[1].sources[0]": {
       "h": "0f2947f6762e",
@@ -137,12 +137,12 @@
       "t": "Excalidraw est un tableau blanc gratuit pour dessiner avec vos collègues. Ils peuvent **participer dans un navigateur sans créer de compte**."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lancement dans Excalidraw. La boîte Build est déplacée vers la droite puis ramenée, et ses flèches restent attachées."
+      "h": "c17b522a4a40",
+      "t": "Dans un diagramme de flux créé à partir de Mermaid, la boîte Request access descend et sa flèche No la suit. Annuler ramène la boîte à sa position d'origine."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lancement dans Excalidraw. La boîte Build est déplacée vers la droite puis ramenée, et ses flèches restent attachées."
+      "h": "c17b522a4a40",
+      "t": "Dans un diagramme de flux créé à partir de Mermaid, la boîte Request access descend et sa flèche No la suit. Annuler ramène la boîte à sa position d'origine."
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",
@@ -165,8 +165,8 @@
       "t": "**Il n’y a ni échelle de dessin ni finition professionnelle.** Vous n’avez pas de règles ni d’unités réelles pour les plans d’étage, et un utilisateur prévient que son aspect esquissé donne une impression peu professionnelle aux diagrammes destinés aux clients."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "1dfc25dec9ca",
-      "t": "**Les dessins OmniGraffle existants ne passent pas.** Excalidraw ne peut pas ouvrir les fichiers OmniGraffle, et un SVG exporté arrive comme une seule image plate et non modifiable."
+      "h": "d55917223d36",
+      "t": "**Les dessins OmniGraffle existants ne sont pas repris.** Excalidraw ne peut pas ouvrir les fichiers OmniGraffle, et un SVG exporté peut arriver sous forme d'une seule image plate non modifiable (le nôtre l'a fait)."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -305,8 +305,8 @@
       "t": "**Vous ne pouvez pas écarter une ligne d’un glissement.** Les organigrammes peuvent finir avec de longs détours, et vos seuls réglages sont le style DOT ou le changement de mise en page."
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
-      "h": "42f8c0ba161e",
-      "t": "**Les très grands réseaux peuvent échouer dans le navigateur.** Un utilisateur a signalé qu’un grand schéma ne fonctionnait pas dans l’éditeur Web. Essayez d’abord avec une partie du schéma."
+      "h": "0aeb1cf416fb",
+      "t": "**Les très grands réseaux peuvent échouer dans le navigateur.** Un utilisateur a signalé qu'un grand diagramme échouait dans l'éditeur web."
     },
     "alt:omnigraffle:app:graphviz.rev.q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -397,8 +397,8 @@
       "t": "Impossible d’ouvrir les fichiers OmniGraffle"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "26dc4727d649",
-      "t": "Le SVG s’ouvre comme une seule image plate"
+      "h": "2055b6e8c2d9",
+      "t": "Le SVG peut s'ouvrir sous forme d'une seule image plate"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",
@@ -697,8 +697,8 @@
       "t": "Lequel peut ouvrir des fichiers Visio ?"
     },
     "cmp:omnigraffle:qa[4][1]": {
-      "h": "79e6af68cffb",
-      "t": "**OmniGraffle uniquement, avec Pro.** Vérifiez le texte et les formes après l’importation d’un fichier."
+      "h": "f5f38ce681f0",
+      "t": "**Seulement OmniGraffle, avec Pro.** Omni Group présente l’importation Visio comme une fonctionnalité Pro ; nous n’avons pas testé de fichier Visio ici."
     },
     "cmp:omnigraffle:qa[4][2]": {
       "h": "8b2748fcd748",

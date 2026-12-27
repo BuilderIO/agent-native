@@ -33,24 +33,13 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/after-effects": {
-    "Adobe After Effects": {
-      Development: {
-        sentence:
-          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
-    },
+    "Adobe After Effects": {},
     EffectCraft: {},
     HyperFrames: {
       Compatibility: {
         sentence:
           "We didn’t have the paid Bodymovin add-on to export animations from After Effects for testing in HyperFrames.",
         status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed this, because we don’t have one project that the apps all open.",
-        status: "Not tested",
       },
     },
   },
@@ -60,11 +49,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested how well past events, charts and settings move between these tools.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
-        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
@@ -92,11 +76,6 @@ export const gradeReasons: Partial<
           "We didn’t grade Apple Notes here, because our test checked how its notes came through AFFiNE and back.",
         status: "Not graded",
       },
-      Development: {
-        sentence:
-          "Apple’s security updates give dates for macOS, but they don’t tell us when Apple Notes changed.",
-        status: "No public record",
-      },
       Features: {
         sentence:
           "We couldn't confirm enough of its features to give a fair grade.",
@@ -115,11 +94,6 @@ export const gradeReasons: Partial<
         sentence:
           "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026.",
-        status: "No longer available",
       },
       Features: {
         sentence:
@@ -153,13 +127,7 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/audition": {
-    "Adobe Audition": {
-      Development: {
-        sentence:
-          "We couldn’t open Adobe’s release notes and found no other list that dates every Adobe Audition update.",
-        status: "No public record",
-      },
-    },
+    "Adobe Audition": {},
   },
   "alternatives/autocad": {
     AutoCAD: {},
@@ -197,23 +165,12 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    "Open WebUI": {
-      Performance: {
-        sentence:
-          "ChatGPT’s answers come from OpenAI’s servers, while Open WebUI waits for a model you connect, so a time would measure that model, not the app.",
-        status: "Can't test yet",
-      },
-    },
+    "Open WebUI": {},
     Gemini: {
       Compatibility: {
         sentence:
           "We didn’t check whether past chats carry over. Gemini needs a Google account.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "We couldn’t confirm which months Google released Gemini updates to everyone.",
-        status: "No public record",
       },
       Performance: {
         sentence:
@@ -222,16 +179,6 @@ export const gradeReasons: Partial<
       },
     },
     Jan: {
-      Compatibility: {
-        sentence:
-          "Jan 0.8.8 indexed the text of all 10 files in each of three new projects on a Mac. We wrote the files ourselves, so there’s no grade. We didn’t test answers about the files or import past chats from ChatGPT.",
-        status: "Not graded",
-      },
-      Performance: {
-        sentence:
-          "With ChatGPT running on OpenAI’s servers and Jan using a local model, we’d mostly be timing the models and the hardware.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Jan.",
@@ -308,8 +255,7 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
+        sentence: "We haven’t timed Cursor since it became Grok Build.",
         status: "Not tested",
       },
     },
@@ -387,11 +333,6 @@ export const gradeReasons: Partial<
           "Dropbox’s release notes include changes to its website and admin tools, so we couldn’t verify a full year of updates to its desktop sync app.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "Dropbox sends files through its servers while Syncthing can send them directly between devices, so the network route affects the result.",
-        status: "Can't test yet",
-      },
     },
     Syncthing: {
       Compatibility: {
@@ -412,13 +353,7 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
-    "Google Drive": {
-      Performance: {
-        sentence:
-          "Google Drive syncs through Google’s servers, so a sync time would mostly measure those servers and your connection.",
-        status: "Can't test yet",
-      },
-    },
+    "Google Drive": {},
   },
   "alternatives/excel": {
     "GenOffice Sheets": {
@@ -467,11 +402,6 @@ export const gradeReasons: Partial<
         sentence:
           "All three work with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "We confirmed Finder updates in three months and none in four others. We couldn’t tell whether Finder changed in the remaining five.",
-        status: "No public record",
       },
     },
     RustyFiles: {
@@ -537,11 +467,6 @@ export const gradeReasons: Partial<
           "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "Mobile updates and announcements of gradual rollouts don’t give us a complete record of Gmail releases on the web.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
@@ -594,11 +519,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
         status: "Not graded",
-      },
-      Development: {
-        sentence:
-          "Google’s announcements don’t tell us which updates reached Calendar on the web in every month we checked.",
-        status: "No public record",
       },
       Performance: {
         sentence:
@@ -656,11 +576,6 @@ export const gradeReasons: Partial<
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not graded",
       },
-      Development: {
-        sentence:
-          "We couldn’t verify every month of Google Docs updates on the web from Google’s announcements.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We couldn’t find a fair way to time these apps against each other. Google Docs works with Google’s servers, so our times would partly measure the internet connection.",
@@ -678,11 +593,6 @@ export const gradeReasons: Partial<
           "We haven’t checked whether Google Photos keeps dates and captions when exported photos are added back.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "Mobile release dates don’t tell us when Google Photos changed on the web, and we couldn’t verify a complete web history.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
@@ -696,11 +606,6 @@ export const gradeReasons: Partial<
         sentence:
           "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "We couldn’t read a complete dated record of Google Sheets updates on the web.",
-        status: "No public record",
       },
       Performance: {
         sentence:
@@ -726,11 +631,6 @@ export const gradeReasons: Partial<
       "User feedback": {
         sentence: "We haven’t counted firsthand opinions about Granola yet.",
         status: "Too few reports",
-      },
-      Development: {
-        sentence:
-          "Granola’s updates page announces new features, not every release of the app, so we can’t count its months.",
-        status: "No dated releases",
       },
     },
     Meetily: {
@@ -875,11 +775,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t tested this. It needs a Lucidchart account.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "The release notes cover several Lucid apps, so we couldn’t verify which months brought updates to Lucidchart.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We timed draw.io and Excalidraw offline on local copies. Lucidchart runs online and needs an account, so it wasn’t in that test.",
@@ -920,11 +815,6 @@ export const gradeReasons: Partial<
       },
     },
     OpenClaw: {
-      Compatibility: {
-        sentence:
-          "OpenClaw 2026.12.21 read the names, descriptions and instructions in 10 of 10 local skill files in each of three runs. We wrote the files ourselves, so there’s no grade. We didn’t run the skills or transfer chats from Manus.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
@@ -932,11 +822,6 @@ export const gradeReasons: Partial<
       },
     },
     "Hermes Agent": {
-      Compatibility: {
-        sentence:
-          "Hermes Agent 0.23.5 read the names, descriptions and instructions in 10 of 10 local skill files in each of three runs. We wrote the files ourselves, so there’s no grade. We didn’t run the skills or transfer chats from Manus.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "Manus and Hermes Agent can take different steps each time they tackle a task, and how long they take also depends on the AI model used.",
@@ -957,11 +842,6 @@ export const gradeReasons: Partial<
         sentence:
           "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "We couldn’t read a complete dated record of updates to the Midjourney app.",
-        status: "No public record",
       },
       Performance: {
         sentence:
@@ -1173,11 +1053,6 @@ export const gradeReasons: Partial<
           "We didn’t open the PowerPoint files in Google Slides, which needs a Google account.",
         status: "Can't test yet",
       },
-      Development: {
-        sentence:
-          "Google’s announcements don’t show when Slides updates reached everyone in each of the 12 months.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We couldn’t find a fair way to time Google Slides against the other apps here. It works with Google’s servers, so our times would partly measure the internet connection.",
@@ -1199,22 +1074,9 @@ export const gradeReasons: Partial<
       },
     },
   },
-  "alternatives/premiere-pro": {
-    "Premiere Pro": {
-      Development: {
-        sentence:
-          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
-    },
-  },
+  "alternatives/premiere-pro": {},
   "alternatives/sibelius": {
     Sibelius: {
-      Development: {
-        sentence:
-          "Scoring Notes dates Sibelius updates in eight of the 12 months we checked, but we couldn’t rule out a small patch in the other four, so there’s no grade.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We couldn’t time Sibelius because the trial didn’t activate in our setup.",
@@ -1231,11 +1093,6 @@ export const gradeReasons: Partial<
       },
     },
     SOLIDWORKS: {
-      Development: {
-        sentence:
-          "We found dated SOLIDWORKS updates in five of the twelve months through November 2026: February, April, July, September and November. We couldn’t confirm the other seven, so there’s no grade.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
@@ -1371,16 +1228,6 @@ export const gradeReasons: Partial<
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
         status: "Doesn't apply",
       },
-      Development: {
-        sentence:
-          "We found posts about changes to TinyPNG but no complete dated release history for the web compressor.",
-        status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "TinyPNG uploads pictures for compression while Squoosh and MAZANOKE work in your browser, so the comparison would include upload time for only one app.",
-        status: "Can't test yet",
-      },
     },
     MAZANOKE: {
       Compatibility: {
@@ -1396,11 +1243,6 @@ export const gradeReasons: Partial<
         sentence:
           "We used tldraw’s own boards to test Excalidraw and haven’t graded tldraw itself on them.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "We confirmed updates to tldraw’s web app in eight months. We couldn’t verify when changes reached the site in the other four.",
-        status: "No public record",
       },
     },
   },
@@ -1433,29 +1275,16 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    Typora: {
-      Development: {
-        sentence:
-          "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
-        status: "No public record",
-      },
-    },
   },
   "alternatives/vs-code": {
     Cursor: {
-      Compatibility: {
-        sentence:
-          "When we opened Cursor without an account, we saw only the sign-in screen. We couldn’t check whether it saved our edit in the 10 projects.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
+        sentence: "We haven’t timed Cursor since it became Grok Build.",
         status: "Not tested",
       },
     },
@@ -1530,13 +1359,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/audacity": {
-    "Adobe Audition": {
-      Development: {
-        sentence:
-          "We couldn’t open Adobe’s release notes and found no other list that dates every Adobe Audition update.",
-        status: "No public record",
-      },
-    },
+    "Adobe Audition": {},
   },
   "reviews/brave": {
     Brave: {
@@ -1595,11 +1418,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
         status: "Not graded",
-      },
-      Development: {
-        sentence:
-          "Google’s announcements don’t tell us which updates reached Calendar on the web in every month we checked.",
-        status: "No public record",
       },
       Performance: {
         sentence:
@@ -1662,8 +1480,7 @@ export const gradeReasons: Partial<
     },
     Cursor: {
       Performance: {
-        sentence:
-          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
+        sentence: "We haven’t timed Cursor since it became Grok Build.",
         status: "Not tested",
       },
     },
@@ -1681,11 +1498,6 @@ export const gradeReasons: Partial<
         sentence:
           "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "We couldn’t read a complete dated record of updates to the Midjourney app.",
-        status: "No public record",
       },
       Performance: {
         sentence:
@@ -1805,13 +1617,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/effectcraft": {
-    "Adobe After Effects": {
-      Development: {
-        sentence:
-          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
-    },
+    "Adobe After Effects": {},
     EffectCraft: {},
   },
   "reviews/excalidraw": {
@@ -1851,13 +1657,6 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    "Premiere Pro": {
-      Development: {
-        sentence:
-          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
-    },
   },
   "reviews/freecad": {
     FreeCAD: {
@@ -1868,11 +1667,6 @@ export const gradeReasons: Partial<
       },
     },
     SOLIDWORKS: {
-      Development: {
-        sentence:
-          "We found dated SOLIDWORKS updates in five of the twelve months through November 2026: February, April, July, September and November. We couldn’t confirm the other seven, so there’s no grade.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD.",
@@ -1927,28 +1721,12 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/hyperframes": {
-    "Adobe After Effects": {
-      Development: {
-        sentence:
-          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed this, because we don’t have one project that both apps open.",
-        status: "Not tested",
-      },
-    },
+    "Adobe After Effects": {},
     HyperFrames: {
       Compatibility: {
         sentence:
           "We didn’t have the paid Bodymovin add-on to export animations from After Effects for testing in HyperFrames.",
         status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed this, because we don’t have one project that both apps open.",
-        status: "Not tested",
       },
     },
   },
@@ -1959,11 +1737,6 @@ export const gradeReasons: Partial<
           "We haven’t checked whether Google Photos keeps dates and captions when exported photos are added back.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "Mobile release dates don’t tell us when Google Photos changed on the web, and we couldn’t verify a complete web history.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
@@ -1972,13 +1745,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/kdenlive": {
-    "Premiere Pro": {
-      Development: {
-        sentence:
-          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
-    },
     Kdenlive: {
       Performance: {
         sentence:
@@ -2042,11 +1808,6 @@ export const gradeReasons: Partial<
           "Both open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "Mobile updates and announcements of gradual rollouts don’t give us a complete record of Gmail releases on the web.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
@@ -2087,11 +1848,6 @@ export const gradeReasons: Partial<
           "Typora wasn’t in this test. We timed MarkText and Zettlr on Linux, three rounds each, and MarkText exported HTML and PDF much faster.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
-        status: "No public record",
-      },
     },
   },
   "reviews/materialcraft": {
@@ -2121,11 +1877,6 @@ export const gradeReasons: Partial<
           "We didn’t grade Apple Notes here, because our test checked how its notes came through AFFiNE and back.",
         status: "Not graded",
       },
-      Development: {
-        sentence:
-          "Apple’s security updates give dates for macOS, but they don’t tell us when Apple Notes changed.",
-        status: "No public record",
-      },
       Features: {
         sentence:
           "We couldn't confirm enough of its features to give a fair grade.",
@@ -2143,11 +1894,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence: "We haven’t tested this. It needs a Lucidchart account.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "The release notes cover several Lucid apps, so we couldn’t verify which months brought updates to Lucidchart.",
-        status: "No public record",
       },
       Performance: {
         sentence:
@@ -2170,11 +1916,6 @@ export const gradeReasons: Partial<
   },
   "reviews/musescore": {
     Sibelius: {
-      Development: {
-        sentence:
-          "Scoring Notes dates Sibelius updates in eight of the 12 months we checked, but we couldn’t rule out a small patch in the other four, so there’s no grade.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We couldn’t time Sibelius because the trial didn’t activate in our setup.",
@@ -2219,20 +1960,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    "Open WebUI": {
-      Performance: {
-        sentence:
-          "ChatGPT’s answers come from OpenAI’s servers, while Open WebUI waits for a model you connect, so a time would measure that model, not the app.",
-        status: "Can't test yet",
-      },
-    },
-    Jan: {
-      Performance: {
-        sentence:
-          "With ChatGPT running on OpenAI’s servers and Jan using a local model, we’d mostly be timing the models and the hardware.",
-        status: "Not tested",
-      },
-    },
+    "Open WebUI": {},
+    Jan: {},
     Gemini: {
       Performance: {
         sentence:
@@ -2255,11 +1984,6 @@ export const gradeReasons: Partial<
       },
     },
     OpenClaw: {
-      Compatibility: {
-        sentence:
-          "OpenClaw 2026.12.21 read the names, descriptions and instructions in 10 of 10 local skill files in each of three runs. We wrote the files ourselves, so there’s no grade. We didn’t run the skills or transfer chats from Manus.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
@@ -2351,11 +2075,6 @@ export const gradeReasons: Partial<
           "We haven’t tested how well past events, charts and settings move between these tools.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence:
           "We couldn’t verify the 10 firsthand opinions about Amplitude needed for a user feedback grade.",
@@ -2369,11 +2088,6 @@ export const gradeReasons: Partial<
         sentence:
           "Both work with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "We confirmed Finder updates in three months and none in four others. We couldn’t tell whether Finder changed in the remaining five.",
-        status: "No public record",
       },
     },
     RustyFiles: {
@@ -2390,13 +2104,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/shotcut": {
-    "Premiere Pro": {
-      Development: {
-        sentence:
-          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
-    },
     Shotcut: {
       Performance: {
         sentence:
@@ -2407,11 +2114,6 @@ export const gradeReasons: Partial<
   },
   "reviews/solidcraft": {
     SOLIDWORKS: {
-      Development: {
-        sentence:
-          "We found dated SOLIDWORKS updates in five of the twelve months through November 2026: February, April, July, September and November. We couldn’t confirm the other seven, so there’s no grade.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as SolidCraft.",
@@ -2427,13 +2129,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/soundcraft": {
-    "Adobe Audition": {
-      Development: {
-        sentence:
-          "We couldn’t open Adobe’s release notes and found no other list that dates every Adobe Audition update.",
-        status: "No public record",
-      },
-    },
+    "Adobe Audition": {},
   },
   "reviews/squoosh": {
     Squoosh: {
@@ -2449,27 +2145,9 @@ export const gradeReasons: Partial<
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
         status: "Doesn't apply",
       },
-      Development: {
-        sentence:
-          "We found posts about changes to TinyPNG but no complete dated release history for the web compressor.",
-        status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "TinyPNG uploads pictures for compression while Squoosh works in your browser, so the comparison would include upload time for only one app.",
-        status: "Can't test yet",
-      },
     },
   },
-  "reviews/stackedit": {
-    Typora: {
-      Development: {
-        sentence:
-          "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
-        status: "No public record",
-      },
-    },
-  },
+  "reviews/stackedit": {},
   "reviews/super-productivity": {
     Todoist: {
       Compatibility: {
@@ -2504,11 +2182,6 @@ export const gradeReasons: Partial<
           "Dropbox’s release notes include changes to its website and admin tools, so we couldn’t verify a full year of updates to its desktop sync app.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "Dropbox sends files through its servers while Syncthing can send them directly between devices, so the network route affects the result.",
-        status: "Can't test yet",
-      },
     },
     Syncthing: {
       Compatibility: {
@@ -2517,13 +2190,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    "Google Drive": {
-      Performance: {
-        sentence:
-          "Google Drive syncs through Google’s servers, so a sync time would mostly measure those servers and your connection.",
-        status: "Can't test yet",
-      },
-    },
+    "Google Drive": {},
   },
   "reviews/t3": {
     Conductor: {
@@ -2612,8 +2279,7 @@ export const gradeReasons: Partial<
     },
     Cursor: {
       Performance: {
-        sentence:
-          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
+        sentence: "We haven’t timed Cursor since it became Grok Build.",
         status: "Not tested",
       },
     },
@@ -2624,11 +2290,6 @@ export const gradeReasons: Partial<
         sentence:
           "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026.",
-        status: "No longer available",
       },
       Features: {
         sentence:
@@ -2654,13 +2315,5 @@ export const gradeReasons: Partial<
       },
     },
   },
-  "reviews/zettlr": {
-    Typora: {
-      Development: {
-        sentence:
-          "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
-        status: "No public record",
-      },
-    },
-  },
+  "reviews/zettlr": {},
 };

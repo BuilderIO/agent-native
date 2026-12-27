@@ -105,8 +105,8 @@
       "t": "古い Mac でも OmniGraffle は動きますか？"
     },
     "alt:omnigraffle:orig.rev.qa[1].a": {
-      "h": "93623f87199a",
-      "t": "Mac では macOS 14 以降、iPhone または iPad ではバージョン 16 以降が必要です。購入前に14日間の無料トライアルをお試しください。"
+      "h": "95c7be72c54e",
+      "t": "Mac では macOS 14 以降、iPhone または iPad ではバージョン 16 以降が必要です。Omni Group は 14 日間の無料トライアルを提供しています。"
     },
     "alt:omnigraffle:orig.rev.qa[1].sources[0]": {
       "h": "0f2947f6762e",
@@ -137,12 +137,12 @@
       "t": "Excalidraw は、同僚とスケッチを共有できる無料のホワイトボードです。同僚は**アカウントを作成せずにブラウザーから参加できます**。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw で作成したローンチ計画。Build ボックスを右へ動かして戻しても、矢印はつながったままです。"
+      "h": "c17b522a4a40",
+      "t": "Mermaid から作成したフローチャートで、Request access ボックスが下に移動し、それに追随して No の矢印も移動します。元に戻すと、ボックスは元の位置に戻ります。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw で作成したローンチ計画。Build ボックスを右へ動かして戻しても、矢印はつながったままです。"
+      "h": "c17b522a4a40",
+      "t": "Mermaid から作成したフローチャートで、Request access ボックスが下に移動し、それに追随して No の矢印も移動します。元に戻すと、ボックスは元の位置に戻ります。"
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",
@@ -165,8 +165,8 @@
       "t": "**縮尺設定やかっちりした仕上がりには対応していません。** 間取り図向けのルーラーや実寸単位はなく、スケッチ風の見た目は顧客向けの図にはプロらしさが足りないと指摘するユーザーもいます。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "1dfc25dec9ca",
-      "t": "**既存のOmniGraffle図面は引き継がれません。** ExcalidrawはOmniGraffleファイルを開けず、書き出したSVGは編集できない平らな画像1枚として届きます。"
+      "h": "d55917223d36",
+      "t": "**既存のOmniGraffle描画は持ち込めません。** ExcalidrawはOmniGraffleファイルを開けず、書き出したSVGが編集できない平らな画像1枚として届くことがあります（私たちのはそうなりました）。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -305,8 +305,8 @@
       "t": "**線を邪魔にならない位置へドラッグすることはできません。** フローチャートでは長い迂回が生じることがあり、調整手段はDOTのスタイル設定かレイアウトの切り替えのみです。"
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
-      "h": "42f8c0ba161e",
-      "t": "**非常に大きなネットワークはブラウザーで表示できないことがあります。** ウェブエディターで大きな図を表示できなかったという報告があるため、まず一部で試してください。"
+      "h": "0aeb1cf416fb",
+      "t": "**非常に大きなネットワークはブラウザーで失敗することがあります。** 大きな図がウェブエディターで失敗したとユーザーが1人報告しています。"
     },
     "alt:omnigraffle:app:graphviz.rev.q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -397,8 +397,8 @@
       "t": "OmniGraffle ファイルを開けない"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "26dc4727d649",
-      "t": "SVGは平らな画像1枚として開きます"
+      "h": "2055b6e8c2d9",
+      "t": "SVGは平らな画像1枚として開けることがあります"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",
@@ -697,8 +697,8 @@
       "t": "Visio ファイルを開けるのはどれですか？"
     },
     "cmp:omnigraffle:qa[4][1]": {
-      "h": "79e6af68cffb",
-      "t": "**Pro 版の OmniGraffle だけです。** ファイルの読み込み後に、テキストや図形を確認してください。"
+      "h": "f5f38ce681f0",
+      "t": "**Pro 付きの OmniGraffle のみ可能です。** Omni Group は Visio のインポートを Pro 機能として挙げていますが、ここでは Visio ファイルをテストしていません。"
     },
     "cmp:omnigraffle:qa[4][2]": {
       "h": "8b2748fcd748",

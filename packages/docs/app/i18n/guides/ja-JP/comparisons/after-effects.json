@@ -81,8 +81,8 @@
       "t": "DaVinci ResolveでAfter Effectsを置き換えられますか？"
     },
     "alt:after-effects:orig.rev.qa[0].a": {
-      "h": "623d1b25a989",
-      "t": "**エフェクトにどれだけ頼っているかによります。** 多くの競合アプリを調べたある人は、ResolveでPremiereは置き換えられそうだと考えていますが、After Effectsの代わりはまだ見つかっていません。\n\n解約する前に、いつものショットを1つ作り直してみましょう。"
+      "h": "1ca99929217f",
+      "t": "**エフェクトへの依存度によります。** 多くのライバルを見てきたある人は、Resolve が Premiere の代わりにはなっても、After Effects の代替はまだ見つかっていないと考えています。"
     },
     "alt:after-effects:orig.rev.qa[0].sources[0]": {
       "h": "5eb1ff08c44d",
@@ -105,8 +105,8 @@
       "t": "EffectCraftは、タイトル、モーショングラフィックス、エフェクトショットを作れる無料のオープンソースアプリです。After Effectsを使ったことがあれば、**レイヤー、キーフレーム、グラフエディターに親しみを感じるでしょう**。"
     },
     "alt:after-effects:app:effectcraft.unique": {
-      "h": "234867f40e85",
-      "t": "**2つの無料アプリのうち、After Effectsのプロジェクトを開けるのはEffectCraftだけです。** 古いプロジェクトの中身を確認する用途に使い、仕上げには使わないでください。不足しているクリップを再リンクして保存したところ、映像素材が消えました。完成ショットは先にAfter Effectsでレンダリングしましょう。"
+      "h": "f3281887a0bb",
+      "t": "**After Effects プロジェクトを開けるのは、無料アプリ 2 つのうち EffectCraft だけです。** 欠けたクリップの再リンクや保存で、私たちのプロジェクトでは動画レイヤーが落ちたりカラーバーが残ったりしたため、完成したショットは依然として After Effects でレンダリングする必要があります。"
     },
     "alt:after-effects:app:effectcraft.good": {
       "h": "2c7670166edd",
@@ -117,16 +117,12 @@
       "t": "**EffectCraftの開発元はアルファ版と説明しており、現時点では有料のクライアント案件には勧めていません。** After Effectsのプラグインや.ffxプリセットは使えないため、有料プラグインやプリセット集に頼った表現は作り直す必要があります。長時間のレンダリングには多くのメモリも必要です。"
     },
     "alt:after-effects:app:effectcraft.slides[0].alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraftで自作のイントロタイトルを表示しています。再生ヘッドを先に進めると文字、リング、タグラインが現れ、戻すとまだ表示途中であることがわかります。"
-    },
-    "alt:after-effects:app:effectcraft.slides[0].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraftで自作のイントロタイトルを表示しています。再生ヘッドを先に進めると文字、リング、タグラインが現れ、戻すとまだ表示途中であることがわかります。"
-    },
-    "alt:after-effects:app:effectcraft.slides[1].alt": {
       "h": "93de3a771f7d",
       "t": "EffectCraftでSignal Sweepアニメーションを表示し、タイムラインの下に速度グラフと速度ハンドルを開いた画面"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraftで自作のイントロタイトルを表示しています。再生ヘッドを先に進めると文字、リング、タグラインが現れ、戻すとまだ表示途中であることがわかります。"
     },
     "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "95daf58e058b",
@@ -157,8 +153,8 @@
       "t": "**MP4 エクスポートが失敗することがあります。** Get がインストールする版では H.264 MP4 エクスポートが試すたびに失敗しました。ProRes は動作しましたが、オンラインに投稿する前にその大きなファイルを変換する必要があります。"
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
-      "h": "7b0cf5018f39",
-      "t": "**長いレンダリングには十分なメモリが必要です。** グラフィックスカードがない場合、1 分の映像で約 8 GB を使用しました。そのため、メモリの少ないコンピュータでは短い区間に分けてエクスポートしてください。"
+      "h": "8db4fe722e51",
+      "t": "**長いレンダリングには十分なメモリーが必要です。** グラフィックスカードがない場合、1 分の映像でピーク時に約 8 GB を使い、8 GB のコンピューターではほかのアプリの余裕がほとんど残りませんでした。"
     },
     "alt:after-effects:app:effectcraft.rev.bad[2]": {
       "h": "f66ebd5fd17d",
@@ -289,8 +285,8 @@
       "t": "HyperFramesで動画をまるごと編集できますか？"
     },
     "alt:after-effects:app:hyperframes.rev.qa[0].a": {
-      "h": "87a58cf25ff6",
-      "t": "**できますが、まず自分の映像で試してみてください。** HyperFramesで動画を1本仕上げた人もいましたが、Linuxではタイムラインがひどく遅いと感じたそうです。"
+      "h": "3e21c820ef33",
+      "t": "**はい、ただしタイムライン編集が遅く感じられることがあります。** ある人は HyperFrames で動画全体を完成させましたが、Linux ではタイムラインが非常にもどかしいほど遅いと感じました。"
     },
     "alt:after-effects:app:hyperframes.rev.qa[0].sources[0]": {
       "h": "98985d8348fd",
@@ -325,8 +321,8 @@
       "t": "EffectCraftがAfter Effectsのプロジェクトから読み込む内容"
     },
     "alt:after-effects:compat.table.takeaway": {
-      "h": "bc8d724f1c28",
-      "t": "未完成のプロジェクトを移す前に、完成したショットをAfter Effectsでレンダリングしてください。"
+      "h": "c619a5fe37ba",
+      "t": "どちらの無料アプリも完成済み動画プロジェクトをきれいに引き継げません。先に After Effects で完成ショットをレンダリングしてください。"
     },
     "alt:after-effects:compat.table.caption": {
       "h": "1da021f2ba39",
@@ -345,8 +341,8 @@
       "t": "16件中13件は開けました"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "b4c8d5bd74b7",
-      "t": "プロジェクトは開きますが、元のものと異なる場合があり、ビデオクリップの再リンクが必要です。再リンク後に保存すると **ビデオレイヤーが削除されたり、After Effects で当社のプロジェクトにカラーバーが表示されたりしました**。クリップをプロジェクトと同じフォルダに置くとビデオが戻ることがあります。"
+      "h": "9009208bc20a",
+      "t": "プロジェクトは開きますが、一部が異なり、動画クリップは再リンクが必要です。再リンク後に保存すると**私たちのプロジェクトでは動画レイヤーが落ちたり、After Effects にカラーバーが表示されたりしました**。After Effects にカラーバーが表示された場合、試したプロジェクト 1 件では、クリップをプロジェクトと同じフォルダーに入れると動画が戻りました。"
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -377,8 +373,8 @@
       "t": "After Effects でグラフエディターを下に開いた、日照時間のグラフ"
     },
     "cmp:after-effects:takeaway": {
-      "h": "329c967ecda0",
-      "t": "月額料金を抑えたい人が自分のチャンネル向けにタイトル、ローワーサード、レイヤー付きのグラフィックを作るなら、**EffectCraft を選びましょう**。新しい制作から始め、納期のある案件はそのまま使い続けてください。\n\n新しい文字や数字に変えて同じ動画を何度も作る人や、コーディングエージェントをすでに使っている人には、**HyperFrames がおすすめです**。\n\nクライアントから .aep ファイルが届く人、有料プラグインに作品の見た目を頼っている人、納期遅れの損失がサブスクリプション料金を上回る人は、**After Effects を使い続けましょう**。どちらの無料アプリも After Effects のプラグインは動作せず、クライアント案件を仕上げる用途には頼れません。"
+      "h": "6e709bf75258",
+      "t": "**自分のチャンネル向けにタイトル、下部スーパー、レイヤーグラフィックを作る場合は EffectCraft を選んでください**。月額料金の支払いに疲れた場合に適しています。開発元は依然としてアルファと呼んでおり、締め切りのある仕事にはまだ推奨していません。\n\n**同じ動画を新しい言葉や数字で何度も作る場合や、すでにコーディングエージェントと作業している場合は HyperFrames を選んでください。**\n\n**クライアントから .aep ファイルが送られてくる場合、見た目が有料プラグインに依存する場合、納期遅延のコストがサブスクリプションより高い場合は After Effects を使い続けてください。** どちらの無料アプリも After Effects プラグインを実行できず、クライアントのプロジェクトを最後まで仕上げる信頼性もありません。"
     },
     "cmp:after-effects:method": {
       "h": "0dce4f63ba16",
@@ -433,8 +429,8 @@
       "t": "HyperFramesでは、オンにするまで無効になっています。"
     },
     "cmp:after-effects:row:open-aep.note": {
-      "h": "fac0ad69e312",
-      "t": "EffectCraftはファイルを開き、未対応の項目を先に一覧表示しますが、保存する前に結果を確認してください。HyperFramesでは開けないため、必要な部分をレンダリングするか、アニメーションを作り直してください。"
+      "h": "fe87d52e1319",
+      "t": "EffectCraft はプロジェクトを開き、サポートしていないものを一覧表示しますが、開くときに一部が異なり、動画の再リンクで保存したプロジェクト 20 件すべてが壊れました。HyperFrames は .aep ファイルを開けないため、完成ショットをレンダリングするか、アニメーションを作り直す必要があります。"
     },
     "cmp:after-effects:row:plug-ins.note": {
       "h": "5ef2ca8f2b1f",
@@ -501,8 +497,8 @@
       "t": "After Effectsの料金はいくらですか？"
     },
     "cmp:after-effects:qa[0][1]": {
-      "h": "b7b6fd880583",
-      "t": "**Adobeのサブスクリプションに含まれており、買い切り価格はありません。** Adobeはプランやキャンペーンを頻繁に変更するため、決める前に公式ページをご確認ください。EffectCraftとHyperFramesは無料です。"
+      "h": "09d138521ae0",
+      "t": "**Adobe サブスクリプションに含まれており、買い切り価格はありません。** Adobe はプランやオファーを頻繁に変更しますが、EffectCraft と HyperFrames は無料です。"
     },
     "cmp:after-effects:qa[0][2]": {
       "h": "b1dc79ebdd44",
@@ -513,8 +509,8 @@
       "t": "EffectCraftのプロジェクトをAfter Effectsを使っている人に渡せますか？"
     },
     "cmp:after-effects:qa[1][1]": {
-      "h": "7a97e8ae4ccf",
-      "t": "**.aep を保存できますが、送る前に After Effects で確認してください。** 不足しているクリップを再度選択したところ、レイヤーが失われたり、映像が表示されるはずの場所にカラーバーが表示されたりしました。\n\nタイトルだけを変更する場合は、不足しているクリップには触れないでください。そのまま保存したプロジェクトは、すべて動画が保持されていました。"
+      "h": "44d21c38e7d1",
+      "t": "**動画が含まれている場合は安全ではありません。** 欠けたクリップを再接続して保存すると、プロジェクト 20 件すべてで After Effects に戻したときに動画レイヤーが落ちたりカラーバーが残ったりしました。\n\nタイトルだけの変更については、欠けたクリップをそのままにしておくと、20 件すべてのプロジェクトで動画が保持されました。"
     },
     "cmp:after-effects:qa[1][2]": {
       "h": "4626a8007a73",
@@ -537,8 +533,8 @@
       "t": "透明な背景付きのタイトルを書き出せるのはどれですか？"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "82352d743c50",
-      "t": "**3つともできます。** EffectCraft では背景レイヤーを非表示にして、ProRes 4444 で書き出します。Mac のコマンドラインではうまくいきましたが、Get からインストールする版ではまだ試していません。\n\nHyperFrames では背景を空のままにして、動画編集ソフト用には MOV、Web ページ用には WebM で書き出します。\n\n透明度が必要な場合は、標準の H.264 MP4 ではなく、これらの形式を使ってください。"
+      "h": "0134a80d8473",
+      "t": "**3 つすべてできます。** EffectCraft では背景レイヤーを非表示にして ProRes 4444 をエクスポートしてください。Mac のコマンドラインからは動作しましたが、Get がインストールする版では試していません。\n\nHyperFrames では背景を空のままにして、動画エディター向けに MOV を、Web ページ向けに WebM をエクスポートしてください。\n\n透明性が必要な場合は、標準の H.264 MP4 の代わりにこれらの形式を使ってください。"
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -561,20 +557,12 @@
       "t": ".aep以外に、クライアントに何を依頼すればよいですか？"
     },
     "cmp:after-effects:qa[5][1]": {
-      "h": "6d33ca8f18b5",
-      "t": "**映像素材、フォント、参考用の動画です。** After EffectsでFile > Dependencies > Collect Filesを使うと、プロジェクトと映像素材をまとめられます。文字の不足やレイヤーのずれを確認できるよう、フォント名と動画は別途依頼してください。"
+      "h": "ff1dee7b1ab5",
+      "t": "**素材、フォント、リファレンスムービーが必要です。** After Effects では File > Dependencies > Collect Files を使ってプロジェクトと素材を集め、フォント名とリファレンスムービーは別に依頼して、欠けた書体やずれたレイヤーを見つけてください。"
     },
     "cmp:after-effects:qa[5][2]": {
       "h": "71ff76f06b0d",
       "t": "ファイルの収集に関するAdobeのガイド"
-    },
-    "gr:alternatives/after-effects:Adobe After Effects:Development.s": {
-      "h": "18116431e81a",
-      "t": "After Effects の更新を5か月分確認しました。2026年1月、4月、6月、9月、11月です。他の7か月についてはリリース日を見つけられませんでした。"
-    },
-    "gr:alternatives/after-effects:Adobe After Effects:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開記録なし"
     },
     "gr:alternatives/after-effects:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
@@ -583,14 +571,6 @@
     "gr:alternatives/after-effects:HyperFrames:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
-    },
-    "gr:alternatives/after-effects:HyperFrames:Performance.s": {
-      "h": "de69814f1c83",
-      "t": "すべてのアプリで開ける共通のプロジェクトがないため、時間を計測していません。"
-    },
-    "gr:alternatives/after-effects:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
     },
     "cmp:after-effects:gridIntro": {
       "h": "3631a5766bc2",
@@ -651,6 +631,38 @@
     "cmp:after-effects:trial.gn[EffectCraft]": {
       "h": "cbd5adbac5c6",
       "t": "この速度グレードは After Effects と EffectCraft のみを比較します。HyperFrames はこのテストには含まれていませんでした。"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraftで自作のイントロタイトルを表示しています。再生ヘッドを先に進めると文字、リング、タグラインが現れ、戻すとまだ表示途中であることがわかります。"
+    },
+    "alt:after-effects:app:effectcraft.slides[0].caption": {
+      "h": "af17052bd769",
+      "t": "タイムラインの下に Speed グラフが開いています。"
+    },
+    "cmp:after-effects:trial.gn[HyperFrames]": {
+      "h": "68a6b232ced3",
+      "t": "LinuxでEffectCraftに対してレンダリングを計測しました。After Effectsはそのテストには含まれていませんでした。"
+    },
+    "cmp:after-effects:add[0].scope": {
+      "h": "8fec63f40577",
+      "t": "作業ごとに3ラウンドの中央値 · Linux · 2026年12月27日"
+    },
+    "cmp:after-effects:add[0].summary": {
+      "h": "050b70189613",
+      "t": "NVIDIA L4を搭載したLinuxでの別なレンダリングテストでは、EffectCraftは各動画を4.6秒から6.8秒で完了しました。HyperFramesは8秒から9.6秒かかりました。各アプリはそれぞれのデフォルト品質を使用したため、ファイルサイズは大きく異なりました。画像付きの動画はEffectCraftで9.2 MB、HyperFramesで3.4 MBでした。"
+    },
+    "cmp:after-effects:add[0].method": {
+      "h": "e01628a632c6",
+      "t": "各アプリで同じ、音声のない10秒間のシーンを3つ作成しました。各レンダリングは、処理を開始してからH.264ファイルへの最後の書き込みまでを計測しました。最初に実行するアプリを交互にし、EffectCraftから始めました。18本すべての動画に、1920 × 1080、25フレーム/秒で250フレームが含まれていました。EffectCraftはテキストにプロセッサを、他の2つの作業にグラフィックスカードを選択しました。これらのグレードはレンダリングのみを対象としています。After Effectsに対するEffectCraftのグレードは、別なMacテストに基づいています。"
+    },
+    "cmp:after-effects:add[0].gn[HyperFrames]": {
+      "h": "e4088674f7ad",
+      "t": "レンダリングのみを、NVIDIA L4を搭載したLinuxでEffectCraftに対して計測しました。各アプリは異なる品質設定を使用しました。"
+    },
+    "cmp:after-effects:add[0].gn[EffectCraft]": {
+      "h": "8f130b80446b",
+      "t": "このレンダリングのグレードは、After Effectsに対するMacテストとは別です。"
     }
   }
 }

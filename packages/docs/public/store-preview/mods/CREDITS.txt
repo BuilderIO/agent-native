@@ -578,7 +578,7 @@ excalidraw-export-grid-result-800.webp
 lightcraft-focus-peaking.mp4
 lightcraft-focus-peaking-result.webp
 lightcraft-focus-peaking-result-800.webp
-  Recorded in LightCraft 0.23.0 (MIT or Apache-2.0), Agent-Native web edition, with our Focus peaking mod. Smooth wipe between matched before and after captures.
+  Recorded in LightCraft (MIT or Apache-2.0) web edition running the Focus Peaking mod on the Heceta Head Lighthouse photo (Carol M. Highsmith Archive, Library of Congress). We captured it frame by frame and sped it up.
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
   https://www.loc.gov/item/2011630340/
 
@@ -845,7 +845,7 @@ gridcraft-compare-sheets-result-800.webp
 materialcraft-find-dead-ends.mp4
 materialcraft-find-dead-ends-result.webp
 materialcraft-find-dead-ends-result-800.webp
-  Recorded in MaterialCraft 0.5.0 (MIT or Apache-2.0) with the Find dead ends mod, using the built-in Atomic sample. The Trace impact mod is also listed in the Tools menu. We trimmed static pauses, sped it up and added the pointer.
+  Recorded in MaterialCraft 0.5.0 (MIT or Apache-2.0) web edition running the Find dead ends mod on the built-in Atomic sample graph. We captured it frame by frame and sped it up.
 
 opendaw-select-alternates.mp4
 opendaw-select-alternates-result.webp

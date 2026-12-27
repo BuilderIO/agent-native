@@ -105,8 +105,8 @@
       "t": "OmniGraffle 能在我的旧款 Mac 上运行吗？"
     },
     "alt:omnigraffle:orig.rev.qa[1].a": {
-      "h": "93623f87199a",
-      "t": "你需要在 Mac 上使用 macOS 14 或更新版本，或在 iPhone、iPad 上使用 16 或更新版本。付费前可以试用 14 天。"
+      "h": "95c7be72c54e",
+      "t": "在 Mac 上需要 macOS 14 或更高版本，在 iPhone 或 iPad 上需要 16 或更高版本。Omni Group 提供 14 天免费试用。"
     },
     "alt:omnigraffle:orig.rev.qa[1].sources[0]": {
       "h": "0f2947f6762e",
@@ -137,12 +137,12 @@
       "t": "Excalidraw 是一款免费白板，可与同事一起绘图。他们可以**在浏览器中加入，无需创建账号**。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 中的发布计划。将 Build 方框向右拖动再拖回来，箭头仍与方框相连。"
+      "h": "c17b522a4a40",
+      "t": "在用 Mermaid 创建的流程图中，Request access 框下移，其 No 箭头随之移动。撤销后，该框会返回原来的位置。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 中的发布计划。将 Build 方框向右拖动再拖回来，箭头仍与方框相连。"
+      "h": "c17b522a4a40",
+      "t": "在用 Mermaid 创建的流程图中，Request access 框下移，其 No 箭头随之移动。撤销后，该框会返回原来的位置。"
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",
@@ -165,8 +165,8 @@
       "t": "**没有绘图比例或正式的精致效果。** 你无法使用标尺或真实单位绘制平面图；一位用户提醒，它的草图风格用于面向客户的图表时显得不够专业。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "1dfc25dec9ca",
-      "t": "**已有的 OmniGraffle 图纸过不来。** Excalidraw 打不开 OmniGraffle 文件，导出的 SVG 也会变成一张不可编辑的扁平图片。"
+      "h": "d55917223d36",
+      "t": "**现有的 OmniGraffle 图形无法迁移过来。** Excalidraw 无法打开 OmniGraffle 文件，导出的 SVG 可能变成一张扁平、不可编辑的图片（我们的就是这样）。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -305,8 +305,8 @@
       "t": "**你没法拖动一条线让开路。** 流程图可能会绕很长的弯，你只能控制 DOT 样式或更换布局。"
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
-      "h": "42f8c0ba161e",
-      "t": "**大型网络可能无法在浏览器中处理。**有用户反映大型图表在网页编辑器中加载失败，因此建议先测试一部分。"
+      "h": "0aeb1cf416fb",
+      "t": "**非常大的网络图可能会在浏览器中失败。** 一位用户报告，一个大型图形在网页编辑器中加载失败。"
     },
     "alt:omnigraffle:app:graphviz.rev.q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -397,8 +397,8 @@
       "t": "无法打开 OmniGraffle 文件"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "26dc4727d649",
-      "t": "SVG 打开后是一张扁平图片"
+      "h": "2055b6e8c2d9",
+      "t": "SVG 可能打开为一张扁平图片"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",
@@ -697,8 +697,8 @@
       "t": "哪款应用可以打开 Visio 文件？"
     },
     "cmp:omnigraffle:qa[4][1]": {
-      "h": "79e6af68cffb",
-      "t": "**只有 OmniGraffle 的 Pro 版本可以。**导入文件后，请检查文字和形状。"
+      "h": "f5f38ce681f0",
+      "t": "**只有带 Pro 的 OmniGraffle 可以。** Omni Group 将 Visio 导入列为 Pro 功能，我们在这里没有测试 Visio 文件。"
     },
     "cmp:omnigraffle:qa[4][2]": {
       "h": "8b2748fcd748",

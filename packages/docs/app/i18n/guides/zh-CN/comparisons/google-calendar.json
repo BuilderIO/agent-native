@@ -189,8 +189,8 @@
       "t": "**受邀者可以选择时间。**他们可以在 Agent-Native Calendar 中，从你开放预约的时段里选择。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "66238042b524",
-      "t": "**接受付费预约前请先确认。**我们无法确认 Agent-Native Calendar 是否支持收款或向访客提出自定义问题。"
+      "h": "32ac46b937d4",
+      "t": "**收款和自定义问题尚未确认。** 我们无法确认 Agent-Native Calendar 是否可以收款，或向访客提出你自己的问题。"
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -480,14 +480,6 @@
       "h": "f83d298e6751",
       "t": "未评级"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "Google 发布的公告无法告诉我们，在检查的每个月里，哪些更新已应用到网页版 Calendar。"
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
-    },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
       "h": "ae8725e99c92",
       "t": "我们为两款应用准备了一个有 5,000 个虚构事件的测试，但在我们计时第一项任务之前，它在 Google Calendar 里就停了。所以我们还没有可供比较的时间。"
@@ -515,6 +507,14 @@
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "画面中的 Agent-Native Calendar 配有我们的可选 Focus Blocks 模组，并非内置功能。"
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "b1905f1a3ccb",
+      "t": "Conflict Preview 模组将下午 1 点标为把 Design Critique 改到其他时间的首选，以避开预算会议。第二个选项是下午 2 点。"
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "83af58472a77",
+      "t": "此处展示了我们的 Conflict Preview 模组。"
     }
   }
 }

@@ -53,6 +53,7 @@ export type Trial = {
   /** Said about the original’s speed grade in reviews of apps we didn’t time. */
   untimedReviewNote?: string;
   originalReviewNote?: string;
+  originalReviewExtra?: Record<string, string>;
   /** Apps whose times we show without a grade. Their times still count as the fastest. */
   timesOnly?: readonly string[];
   /** Apps timed in a session of their own, so their rounds have their own numbers. */
@@ -248,11 +249,12 @@ const gradedTrials = (trial: Trial, extras: readonly Trial[]) => [
   ...extras.filter((extra) => extra.graded),
 ];
 
-/** A graded extra test is scored apart only when it brings an app the main test lacks. Otherwise its jobs join the main test. */
 export function separateTestExtras(trial: Trial, extras: readonly Trial[]) {
   const main = new Set(trial.runs.map((run) => run.app));
   return extras.filter(
-    (extra) => extra.graded && extra.runs.some((run) => !main.has(run.app)),
+    (extra) =>
+      extra.graded &&
+      (extra.apart || extra.runs.some((run) => !main.has(run.app))),
   );
 }
 
@@ -483,8 +485,8 @@ const platformPhrase: Record<
 };
 
 export function separateTests(trial: Trial, extras: Trial[]) {
-  const graded = separateTestExtras(trial, extras);
-  if (!graded.length) return null;
+  const separate = separateTestExtras(trial, extras);
+  if (!separate.length) return null;
   if (trial.separateGradeSources) {
     const { shared, other, extra, sentence } = trial.separateGradeSources;
     return {
@@ -496,6 +498,12 @@ export function separateTests(trial: Trial, extras: Trial[]) {
         `We graded ${extra} for speed against ${shared}. ${shared} keeps its grade from the ${other} test. The two grades can’t be compared directly.`,
     };
   }
+  const graded = separate.filter(
+    (extra) =>
+      !extra.apart ||
+      extra.runs.some(({ app }) => trial.runs.some((run) => run.app === app)),
+  );
+  if (!graded.length) return null;
   const mainApps = trial.runs
     .map((r) => r.app)
     .filter((app) => !trial.timesOnly?.includes(app));

@@ -130,17 +130,6 @@ export const t3: AppGuide = {
             "**Yes. In a Git project, choose several models with Shift-click in a new thread’s model picker.** Each one works on the same prompt in its own thread and its own copy of the project, and you compare the results yourself.",
           ],
         },
-        {
-          images: [
-            {
-              label: "T3 Code",
-              src: "/store-preview/guides/conductor/t3-thread.webp",
-              alt: "T3 Code with a list of conversations on the left, and one request being worked on by Claude, Codex, Muse and Gemini",
-              width: 2880,
-              height: 1800,
-            },
-          ],
-        },
       ],
       credit: [
         "Sources: ",

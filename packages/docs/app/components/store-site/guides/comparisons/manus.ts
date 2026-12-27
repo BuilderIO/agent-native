@@ -130,10 +130,10 @@ export const manus: GuideData = {
       {
         id: "local-model",
         name: "Run on a model on your own computer",
-        values: ["unknown", "verified", "verified"],
-        note: "Manus is a managed service: its makers run the agent and its work environments, and Manus Flex connects a provider’s model by API key. The Manus pages we could read don’t say you can run a model on your own computer.",
+        values: ["missing", "verified", "verified"],
+        note: "Manus can work on local files, but it plans tasks in the cloud. Manus Flex lets you choose a supported provider, not a model running on your computer.",
         sources: [
-          "https://manus.im/blog/introducing-manus-flex",
+          "https://manus.im/docs/models/manus-flex",
           "https://docs.openclaw.ai/",
           "https://github.com/NousResearch/hermes-agent/blob/ce69b19d5a112c46094d329e214268646cb4cf3d/apps/docs/content/en/user-guide/local-models.md",
         ],
@@ -209,13 +209,13 @@ export const manus: GuideData = {
     ],
     [
       "Is it safe to give OpenClaw my email?",
-      "**Be careful.** A web page or message can contain instructions meant to trick an AI. Start with a separate account that holds nothing important, and don’t give it a way to pay.",
+      "**It carries real risk.** A web page or email can contain hidden instructions meant to trick an AI into acting on your inbox or connected accounts, and OpenClaw’s security docs warn against giving it access to sensitive accounts or payment methods.",
       "OpenClaw security",
       "https://docs.openclaw.ai/gateway/security",
     ],
     [
       "Is it safe to give Hermes Agent access to my computer?",
-      "**Keep command approvals on.** Hermes Agent can run commands and edit files, and a page or message could trick it. Limit access to the files the job needs.",
+      "**Only with command approvals on and limited folder access.** Hermes Agent can run commands and edit files, and a web page or message could trick it into unintended actions.",
       "Hermes Agent on security",
       "https://github.com/NousResearch/hermes-agent/blob/ce69b19d5a112c46094d329e214268646cb4cf3d/apps/docs/content/en/user-guide/security.md",
     ],
@@ -245,7 +245,7 @@ export const manus: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to Hermes Agent first** if you want to install it yourself and have schedules and chat apps included from the start, a model on your own computer, or a way to import an existing OpenClaw setup.\n\n**Switch to OpenClaw** if you’re comfortable setting up software, want small recurring chores done cheaply, or need the model and files to stay on your own machine. The Agent-Native version we offer is simpler, with schedules and chat apps turned off.\n\n**Stay with Manus** if you want polished reports, slides or websites with no setup, or work that carries on after you close your laptop.\n\nIf your main problem is running out of credits, try the same job in Hermes Agent or OpenClaw with a low-cost or local model before you cancel.",
+    "**Switch to Hermes Agent first** if you want to install it yourself and have schedules and chat apps included from the start, a model on your own computer, or a way to import an existing OpenClaw setup.\n\n**Switch to OpenClaw** if you’re comfortable setting up software, want small recurring chores done cheaply, or need the model and files to stay on your own machine. The Agent-Native version we offer is simpler, with schedules and chat apps turned off.\n\n**Stay with Manus** if you want polished reports, slides or websites with no setup, or work that carries on after you close your laptop.\n\n**Both self-run options avoid Manus’s credit system**, letting you pay a model provider directly or run an open model locally with no per-request fee.",
   method:
-    "Manus’s blog and Homebrew show updates in at least 11 of the 12 months. We couldn’t confirm that January’s update reached everyone.\n\nWe checked features and prices on each maker’s own pages and checked the Agent-Native version’s settings in its public code. Hermes Agent’s rows come from its makers’ published documentation and code, which we read. We ran one job in the app, but didn’t test the features in the table. The pictures of Manus and OpenClaw come from their makers. We took both Hermes Agent pictures on December 24, 2026, with version 1.1.0 on two Macs. For the summary, we used its makers’ free hosted model without an account. It took three requests, because we forgot to attach the folder of files to the first two. A file in that folder described the summary we wanted, so the example doesn’t show how well Hermes Agent works without that help.\n\nFeature score. Manus earned 11 of 12 points, with none for the row we couldn’t confirm. Hermes Agent earned 11, and OpenClaw earned 10. OpenClaw gets half credit for schedules and chat apps because the edition we offer turns both off. Hermes Agent gets half credit for keeping work going with the laptop closed and for editable slides and websites, because it needs a machine that stays on and has no visual slide editor.\n\nUser feedback. We counted 74 reports for Manus, 50 for OpenClaw and 138 for Hermes Agent. We show selected comments for Manus and OpenClaw.\n\nOpenClaw published a release in each of the last 12 full months. Hermes Agent published stable releases in every month from March to November 2026.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort user reports. Their makers, Anthropic, OpenAI, Google and Meta, all offer AI assistants that compete with Manus, OpenClaw and Hermes Agent.",
+    "Manus’s blog and Homebrew show updates in at least 11 of the 12 months. We couldn’t confirm that January’s update reached everyone.\n\nWe checked features and prices on each maker’s own pages and checked the Agent-Native version’s settings in its public code. Hermes Agent’s rows come from its makers’ published documentation and code, which we read. We ran one job in the app, but didn’t test the features in the table. The pictures of Manus and OpenClaw come from their makers. We took both Hermes Agent pictures on December 24, 2026, with version 1.1.0 on two Macs. For the summary, we used its makers’ free hosted model without an account. It took three requests, because we forgot to attach the folder of files to the first two. A file in that folder described the summary we wanted, so the example doesn’t show how well Hermes Agent works without that help.\n\nFeature score. Manus earned 11 of 12 points, losing one point because it can’t use a local model. Hermes Agent earned 11, and OpenClaw earned 10. OpenClaw gets half credit for schedules and chat apps because the edition we offer turns both off. Hermes Agent gets half credit for keeping work going with the laptop closed and for editable slides and websites, because it needs a machine that stays on and has no visual slide editor.\n\nCompatibility. We sorted Anthropic’s published skills by folder name and opened the first 10 SKILL.md files with the local skill readers in OpenClaw and Hermes Agent on a Mac. Each app had to list the skill by name and match its description and complete file exactly in all three runs. We didn’t run the skills or test a transfer from Manus.\n\nUser feedback. We counted 74 reports for Manus, 50 for OpenClaw and 138 for Hermes Agent. We show selected comments for Manus and OpenClaw.\n\nOpenClaw published a release in each of the last 12 full months. Hermes Agent published stable releases in every month from March to November 2026.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort user reports. Their makers, Anthropic, OpenAI, Google and Meta, all offer AI assistants that compete with Manus, OpenClaw and Hermes Agent.",
 };

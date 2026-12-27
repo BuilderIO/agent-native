@@ -85,8 +85,8 @@
       "t": "**Enregistrez un PNG ou un SVG avant de passer hors ligne**, car l’éditeur ne se rechargeait pas sans connexion. Il n’y a pas d’option PDF, et vous aurez besoin du texte DOT pour effectuer des modifications ultérieurement."
     },
     "rev:graphviz:v.bad[3]": {
-      "h": "7363071f9e9d",
-      "t": "**Essayez d’abord une partie d’un grand plan.** En 2022, une personne a signalé qu’un grand diagramme ne s’affichait pas dans l’éditeur web."
+      "h": "7e39f6df81ed",
+      "t": "**Les très grandes cartes peuvent échouer dans le navigateur.** Une personne a signalé en 2022 qu’un grand diagramme avait échoué dans l’éditeur web."
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -157,8 +157,8 @@
       "t": "Puis-je déplacer des diagrammes entre Graphviz Online et OmniGraffle ?"
     },
     "rev:graphviz:compat.body": {
-      "h": "9b94c9586fea",
-      "t": "OmniGraffle ne liste pas DOT comme format d’export. Dans l’autre sens, **essayez un petit fichier DOT dans OmniGraffle** avant de déplacer toute la carte."
+      "h": "4359ee24dd95",
+      "t": "OmniGraffle ne liste pas DOT comme format d’exportation. Dans l’autre sens, **OmniGraffle indique une prise en charge partielle de DOT**, et le seul fichier DOT que nous avons essayé sans compte Omni ne s’ouvrait pas."
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -193,8 +193,8 @@
       "t": "Notre fichier ne s’est pas ouvert"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "50c83a8dbaa0",
-      "t": "OmniGraffle annonce une prise en charge d'une partie seulement du langage DOT. Notre fichier DOT ne s'y est pas ouvert, testez donc un petit échantillon avant de déplacer une carte entière."
+      "h": "6919558da9d8",
+      "t": "OmniGraffle indique une prise en charge d’une partie seulement du langage DOT. Le seul fichier DOT que nous avons essayé sans compte Omni ne s’ouvrait pas, et nous n’avons pas pu savoir pourquoi."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -225,8 +225,8 @@
       "t": "Les mêmes villes dans Graphviz Online, espacées de sorte qu’aucun cercle ne touche un autre"
     },
     "rev:graphviz:story:arrange.b[2].t[0]": {
-      "h": "a943b481d385",
-      "t": "Essayez plusieurs dispositions avant de continuer. Vous pouvez passer de l’une à l’autre sans modifier la liste."
+      "h": "3fd358830aad",
+      "t": "Vous pouvez changer de disposition depuis le menu Engine sans modifier la liste DOT."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
       "h": "08d1a4661784",
@@ -249,8 +249,8 @@
       "t": "Graphviz Online peut-il dessiner un bon organigramme ?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "a09223a552aa",
-      "t": "**Vérifiez chaque chemin avant de partager un organigramme.** Les lignes peuvent traverser un titre ou faire un long détour. Placer les cases à la main peut donc clarifier le passage de relais entre les équipes."
+      "h": "74c6a23e861c",
+      "t": "**Les lignes peuvent traverser un titre ou faire un long détour.** Placer les boîtes à la main dans un éditeur manuel peut rendre un organigramme transmis entre équipes plus clair."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -276,10 +276,6 @@
       "h": "5994d54ef318",
       "t": "**Choisissez OmniGraffle si vous avez besoin de règles, de repères et d’une échelle de dessin.** Graphviz Online ne vous permet pas de déplacer les formes à la souris, mais la documentation de Graphviz explique comment les fixer à l’aide de coordonnées dans certaines dispositions."
     },
-    "rev:graphviz:story:exact.b[1].img[0].alt": {
-      "h": "2486a80c1d9f",
-      "t": "Image du panneau latéral d’OmniGraffle, avec les unités, l’échelle, la grille et les réglages de mise en page automatique à côté d’un logo"
-    },
     "rev:graphviz:story:exact.credit[0]": {
       "h": "c707ee4ecc24",
       "t": "Source : "
@@ -301,8 +297,8 @@
       "t": "**Vous pouvez masquer le texte DOT et afficher la carte en plein écran.** La disposition circulaire permet de suivre facilement les itinéraires depuis une ville située sur le pourtour."
     },
     "rev:graphviz:story:share.b[1].img[0].alt": {
-      "h": "b9ee7d6b174f",
-      "t": "Graphviz Online avec le texte masqué, montrant un cercle de villes et leurs itinéraires aériens qui remplissent la fenêtre"
+      "h": "58300d39f7bf",
+      "t": "Graphviz Online avec le texte masqué, montrant un cercle de villes et leurs itinéraires aériens. Le format passe de SVG à PNG, ce qui affiche l’image en beaucoup plus grand, puis revient à SVG."
     },
     "rev:graphviz:story:share.b[2].t[0]": {
       "h": "dc1678180944",
@@ -393,8 +389,8 @@
       "t": "Que faire si mon diagramme est très grand ?"
     },
     "rev:graphviz:qa[4][1]": {
-      "h": "aad11f3ff2fd",
-      "t": "**Essayez d’abord avec une partie.** En 2022, une personne a signalé qu’un grand diagramme ne fonctionnait pas dans l’éditeur web."
+      "h": "3626b0e570ab",
+      "t": "**Les très grands diagrammes peuvent échouer dans le navigateur.** Une personne a signalé en 2022 qu’un grand diagramme échouait dans l’éditeur web."
     },
     "rev:graphviz:qa[4][2]": {
       "h": "735292d5db0b",
@@ -405,8 +401,8 @@
       "t": "Graphviz Online utilise-t-il toujours la dernière version de Graphviz ?"
     },
     "rev:graphviz:qa[5][1]": {
-      "h": "01d399713245",
-      "t": "**L’éditeur web inclut sa propre copie de Graphviz.** Une nouvelle version du moteur de rendu ne changera pas le site tant que l’éditeur n’aura pas mis à jour sa copie. Vérifiez à nouveau la mise en page si vous passez de l’éditeur web à une version installée."
+      "h": "6623e90a77e7",
+      "t": "**L’éditeur web inclut sa propre copie de Graphviz.** Une nouvelle version du moteur de dessin ne changera pas le site tant que l’éditeur n’aura pas mis à jour sa copie, si bien que les mises en page peuvent différer entre l’éditeur web et une version installée."
     },
     "rev:graphviz:qa[5][2]": {
       "h": "3491e4c88e9f",
@@ -583,6 +579,10 @@
     "rev:graphviz:slides[3].clip.alt": {
       "h": "193ca7001e06",
       "t": "Des lignes aériennes disposées en réseau avec le moteur fdp dans Graphviz Online, avec le texte DOT à gauche et le graphe à droite. Faire glisser déplace tout le réseau dans le cadre, puis le ramène à son point de départ."
+    },
+    "rev:graphviz:story:exact.clip.alt": {
+      "h": "3d344c28721d",
+      "t": "Une liste inventée de lignes de ferry dans Graphviz Online. Choisir circo dans le menu Engine redessine la carte avec Harbor au centre et les autres arrêts autour. La carte est déplacée puis remise en place, puis dot ramène la première disposition."
     }
   }
 }

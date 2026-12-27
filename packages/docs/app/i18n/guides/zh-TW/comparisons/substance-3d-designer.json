@@ -161,8 +161,8 @@
       "t": "**你在 Designer 的習慣可以直接沿用。**MaterialCraft 的指南說明如何搜尋區塊、連接區塊，並在右側面板中調整。"
     },
     "alt:substance-3d-designer:app:materialcraft.bad": {
-      "h": "70c15fa08204",
-      "t": "**使用圖案前，先以完整尺寸測試。** 預覽效果不錯的節點，在您需要更精細的材質時可能會失敗。"
+      "h": "3b1718346e8b",
+      "t": "**部分區塊在較高解析度下會失敗。** 一個在小尺寸下預覽良好的圖案，在提高解析度時可能因錯誤而停止。"
     },
     "alt:substance-3d-designer:app:materialcraft.slides[0].alt": {
       "h": "58ef3c1b6bab",
@@ -181,8 +181,8 @@
       "t": "MaterialCraft 渲染的預覽球上的釉面綠色磁磚材質"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.intro": {
-      "h": "a2527d92882b",
-      "t": "請備份 Designer 專案。即使檔案能開啟，轉回去時也可能遺失您的修改。"
+      "h": "4e18f5cb339a",
+      "t": "即使能在 MaterialCraft 中開啟的 Designer 專案，在存回時也可能遺失你的編輯並封鎖連接。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
       "h": "5ee48c1623d9",
@@ -201,8 +201,8 @@
       "t": "**有些現成噪聲在較大尺寸時會出問題。**在小預覽中看起來正確的圖案，提高解析度時可能失敗。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.bad[1]": {
-      "h": "783da9306930",
-      "t": "**專案頁面顯示的是較舊的函式庫。**在依賴某個特定材質之前，先確認目前的清單。"
+      "h": "c46582aafe22",
+      "t": "**專案頁面顯示的是較早的資料庫。** 其清單沒有跟上目前的材質組合。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.q[0].text": {
       "h": "081c4f63b2c1",
@@ -217,8 +217,8 @@
       "t": "MaterialCraft 中出現亮粉紅色區塊是我的錯嗎？"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].a": {
-      "h": "13cd5daccb81",
-      "t": "**不是，它表示該區塊失敗了。**有些噪聲碰到了內建上限。一位使用者回報 Dirt 4 在 512 像素時可用，在 1024 時失敗。請試較小尺寸或不同的噪聲。"
+      "h": "a60def8ce0fe",
+      "t": "**不，它表示該區塊撞到了內建限制。** 一位使用者回報 Dirt 4 在 512 像素時可運作，在 1024 時失敗，因此降低大小或切換噪聲可以避開錯誤。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].sources[0]": {
       "h": "d788b854fea3",
@@ -253,16 +253,16 @@
       "t": "我可以帶入我的 Designer 專案嗎？"
     },
     "alt:substance-3d-designer:compat.body": {
-      "h": "786ef481f616",
-      "t": "**請在副本上作業，並保留原始 SBS 檔案及其資源資料夾。** 在 Designer 中重新開啟專案時，請檢查材質的解析度，因為 MaterialCraft 儲存的預設大小可能比原稿大。"
+      "h": "7bd6f33e0d15",
+      "t": "**MaterialCraft 可提高已儲存紋理的解析度。** 我們的兩個複本回到 Designer 時細節更精細，因為 MaterialCraft 在原始檔案未設定尺寸時儲存了 1024 像素 (Designer 預設為 256 像素)。"
     },
     "alt:substance-3d-designer:compat.evidence": {
       "h": "681317bd2c7b",
       "t": "Adobe 的 SBSAR 檔案說明"
     },
     "alt:substance-3d-designer:compat.table.takeaway": {
-      "h": "130a4d9cedab",
-      "t": "**先將一份副本移到新應用程式，再移回來**，確認後再搬移圖庫。"
+      "h": "26ab3c2b2e6f",
+      "t": "**12 個 Designer 專案中，只有 4 個自 MaterialCraft 存回後外觀正確。** 五個遺失了編輯和區塊連接，Material Maker 則無法開啟 SBS 檔案。"
     },
     "alt:substance-3d-designer:compat.table.col[0]": {
       "h": "d10f2545fa08",
@@ -349,8 +349,8 @@
       "t": "MaterialCraft 有大部分日常會用到的工具，也有大型圖案庫。**Designer 的 SBSAR 檔案能將滑桿設定帶到其他應用程式。** Material Maker 也有大部分建材質的工具，但它列出的專案類型中沒有 SBS。"
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "12b67fef1e2c",
-      "t": "**如果其他人透過 SBSAR 檔案在 Painter 中調整你的材質，或你依賴它的資料庫，請繼續使用 Substance 3D Designer。**\n\n**如果你為遊戲（Unity、Unreal 或 Godot）製作材質，且沒有來自 Designer 的專案要帶入，請考慮 Material Maker。** 一開始請頻繁儲存：我們作業時它當機過一次，不過重新開啟專案後即可運作。\n\n**如果你想用類似 Designer 的版面建立材質，且只需要成品圖像，請試試 MaterialCraft。**"
+      "h": "58fb405db16d",
+      "t": "**若其他人透過 SBSAR 檔案在 Painter 中調整你的材質**，或你依賴其資料庫，請繼續使用 Substance 3D Designer。\n\n**若你想為遊戲 (Unity、Unreal 或 Godot) 製作材質**，且沒有 Designer 專案需要一併帶入，可查看 Material Maker。它曾在重試前當機一次。\n\n**若想以類似 Designer 的版面建立材質**，且只需要完成的圖片，可試用 MaterialCraft。"
     },
     "cmp:substance-3d-designer:method": {
       "h": "55ccc6622471",
@@ -365,8 +365,8 @@
       "t": "三款都會在工作時在模型上顯示材質。在 Linux 上重新開啟一個 Material Maker 專案時，模型變成粉紅色，平面影像卻保持正確。我們不知道原因。"
     },
     "cmp:substance-3d-designer:row:sbs-projects.note": {
-      "h": "5c04a88dd4c3",
-      "t": "請在副本上作業，並保留原稿。全部 12 個 Designer 專案都在 MaterialCraft 中開啟，7 個帶著編輯完好地傳回 Designer，4 個與原稿外觀相符。MaterialCraft 的製造商沒有承諾每一項變更都能傳回。SBS 不是 Material Maker 所列的專案類型之一。"
+      "h": "0fb8a6b9cf73",
+      "t": "12 個 Designer 專案全部在 MaterialCraft 中開啟，7 個存回 Designer 時編輯完整，4 個與原始外觀一致 (五個遺失了編輯和區塊連接)。MaterialCraft 的開發團隊不保證每項更改都能存回。Material Maker 列出的專案類型中不包含 SBS。"
     },
     "cmp:substance-3d-designer:row:ready-made-blocks.note": {
       "h": "eea2da0ace02",

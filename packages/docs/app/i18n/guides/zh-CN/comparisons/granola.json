@@ -6,8 +6,8 @@
       "t": "通话进行到一半，Jon 改了截止日期，Maya 把一项工作交给 Sam。**哪款免费应用仍能把每个人的待办事项写对？**"
     },
     "alt:granola:overview": {
-      "h": "c84353044b5e",
-      "t": "先试试 Meetily。**每次我们给它虚构的通话时，它的第一份摘要都把每一项工作和最终截止日期写对了**，不过它也添加了没人说过的细节。\n\nYogurt 评级最高是因为它功能更多。评级不计算每个应用跟随我们通话的好坏，所以也要读每个应用的那一节。如果你用手机记笔记，就留在 Granola。"
+      "h": "974a6a8a7bdf",
+      "t": "先试 Meetily。**每次我们给它编造的通话，它的第一次摘要都把每一项工作和最终截止日期写对了**，不过它也加了一些没人说过的细节。三个应用起初都把我们的 Jon 听成了“John”，我们没有把这算作错误。\n\nYogurt 的分级最高，因为它功能更多。分级不考虑每个应用跟进通话的程度。如果你用手机记笔记，就继续用 Granola。"
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -78,20 +78,20 @@
       "t": "来自 Linux 上三次实时通话中的第一次。其中的下一步行动全部正确。"
     },
     "alt:granola:app:yogurt.slides[1].alt": {
+      "h": "f0f3a25f1ea7",
+      "t": "Yogurt 摘要的特写。下一步：John 须在 1 月 15 日星期五前测试预订表单，Sam 须在 1 月 12 日星期二前发送照片授权，Priya 须在 1 月 14 日星期四前撰写发布邮件"
+    },
+    "alt:granola:app:yogurt.slides[1].caption": {
+      "h": "a94b817e4ef8",
+      "t": "在 Linux 上的第一次通话后，Yogurt 为每项任务都指定了负责人和日期。它接下来的两份摘要出现了错误。"
+    },
+    "alt:granola:app:yogurt.slides[2].alt": {
       "h": "a84d7c760ce6",
       "t": "Yogurt 对虚构通话的转录，一位发言人的话在右侧，另一位在左侧 Them 之下"
     },
-    "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "fa51e181af47",
-      "t": "你自己的发言在右侧。另一个人是 Them。"
-    },
-    "alt:granola:app:yogurt.slides[2].alt": {
-      "h": "4494dbf9daac",
-      "t": "录音中的 Yogurt 会议，My notes 下有打字笔记“ask Priya about the old logo”"
-    },
     "alt:granola:app:yogurt.rev.intro": {
-      "h": "626de31c07af",
-      "t": "Yogurt 在 Linux 上的三次实时通话中都跟上了两处计划变更，但**只有第一份摘要里的人名和日期全都正确**。第二份把 Jon 称为“Client”（客户），还丢了邮件的截止日期。第三份把发布日放错了星期几。"
+      "h": "51f941a6c32e",
+      "t": "Yogurt 在 Linux 上的三次实况通话里都跟上了两次计划变化，但**只有第一次摘要的“下一步”给每个人列对了工作和截止日期**。第二次把 Jon 叫成了“Client”，还漏掉了邮件的截止日期。第三次在那里只列了 Jon 的工作。"
     },
     "alt:granola:app:yogurt.rev.good[0]": {
       "h": "8928871796a6",
@@ -106,16 +106,16 @@
       "t": "**它也能找到你自己的笔记。** 搜索一个我们只打过字的词，找出了全部三场会议。"
     },
     "alt:granola:app:yogurt.rev.bad[0]": {
-      "h": "669c16e98ac0",
-      "t": "**核对人名和日期。** Yogurt 在 Linux 上的三次实时通话中都跟上了两处计划变更，但只有第一份摘要里的人名和日期全都正确。第二份把 Jon 称为“Client”（客户），还丢了邮件的截止日期。第三份把发布日放错了星期几。"
+      "h": "996875e8482d",
+      "t": "**它的三次实况摘要里有两次把人物或日期写错了。**第二次没有说 Jon 是测试人员，也没说邮件何时到期。第三次把发布日期放到了错误的一天。"
     },
     "alt:granola:app:yogurt.rev.bad[1]": {
-      "h": "1629933f0367",
-      "t": "**它非常新。** 项目 2026 年 11 月公开，更新频繁，所以请为重要笔记保留副本。"
+      "h": "9368cc57f4f3",
+      "t": "**它非常新。** 该项目于 2026 年 11 月公开，并经常更新。"
     },
     "alt:granola:app:yogurt.rev.bad[2]": {
-      "h": "6a952fe11bba",
-      "t": "**核对每项工作由谁负责。** 在另一项测试中，我们在 Mac 上上传了这次通话的一段录音，并要求生成三份摘要。文字转录里写的是 Maya 的工作转给了 Sam，三份摘要都提到了 Sam。但下一步行动里，这项工作两次还是给了 Maya，一次给了他们两个人。"
+      "h": "b54cff95f927",
+      "t": "**它可能会把工作分配给错误的人。** 我们在一台 Mac 上上传了这通通话的一段录音，转录把 Maya 的工作写成了 Sam 的。在三份摘要中，“Next steps” 一栏两次把这项工作给了 Maya，一次给了他们两人。"
     },
     "alt:granola:app:yogurt.rev.bad[3]": {
       "h": "6e9e5f6925c9",
@@ -127,7 +127,7 @@
     },
     "alt:granola:app:yogurt.rev.bad[5]": {
       "h": "b07568be962e",
-      "t": "**第一次启动时要下载很多东西。** 在我们内存为 16 GB 的 Mac 上，Yogurt 0.3.126 在我们回答第一个设置问题之前就下载了 6.8 GB 模型。对于一台内存为 48 GB、默认英文设置的 Apple silicon Mac，我们根据其设置代码估算约 21 GB，其中包括一次模型升级。我们内存为 60 GB 的 Linux 电脑上，模型一开始占用了 19 GB 存储，之后占用 14 GB。"
+      "t": "**首次启动需要下载大量文件。** 在我们配备 16 GB 内存的 Mac 上，Yogurt 0.3.126 在我们回答第一个设置问题之前就下载了 6.8 GB 的模型。对于配备 48 GB 内存、采用默认英文设置的 Apple silicon Mac，我们根据其设置代码估算约为 21 GB，其中包含一次模型升级。在我们配备 60 GB 内存的 Linux 电脑上，这些模型最初占用了 19 GB 磁盘空间，之后占用 14 GB。"
     },
     "alt:granola:app:yogurt.rev.q[0].text": {
       "h": "f06763b9ea18",
@@ -174,12 +174,12 @@
       "t": "Anarlog 把你自己的笔记、摘要和转录并排放在一起。**它适合想选择哪个 AI 读自己会议的人。** 它以前叫 Hyprnote。"
     },
     "alt:granola:app:anarlog.slides[0].alt": {
-      "h": "9bd4085bdb16",
-      "t": "Anarlog 对虚构通话的转录，每一行都标为 You 或 Speaker 1"
+      "h": "b99daa44f48f",
+      "t": "录制期间 Anarlog 笔记的特写，上面打字写着“ask Priya about the old logo”"
     },
     "alt:granola:app:anarlog.slides[0].caption": {
-      "h": "a1be053ff6a0",
-      "t": "这份转录保留了 January 15。接下来的两份写成 January 5。"
+      "h": "9783100da9d4",
+      "t": "这是我们通话期间打的，Anarlog 逐字逐句保存了下来。"
     },
     "alt:granola:app:anarlog.slides[1].alt": {
       "h": "a1a842dc030d",
@@ -190,8 +190,8 @@
       "t": "使用 Llama 3.2 时，Next Steps 漏掉了全部三项工作。"
     },
     "alt:granola:app:anarlog.slides[2].alt": {
-      "h": "42ccd699d5e9",
-      "t": "录音中的 Anarlog 笔记，有打字笔记“ask Priya about the old logo”和一个 Listening 按钮"
+      "h": "9bd4085bdb16",
+      "t": "Anarlog 对虚构通话的转录，每一行都标为 You 或 Speaker 1"
     },
     "alt:granola:app:anarlog.rev.intro": {
       "h": "b7d7d15449a2",
@@ -210,8 +210,8 @@
       "t": "**它保存的文件类型最多。** 可导出 PDF、文本、Markdown 或 Org，包括你的笔记、摘要、转录或三者全部。"
     },
     "alt:granola:app:anarlog.rev.bad[0]": {
-      "h": "96d262aa8380",
-      "t": "**请核查日期。** 三份转录中有两份把 January 15 变成了 January 5，摘要重复了这个错误。先修复转录，再要求生成新摘要。"
+      "h": "4ecbc4244d49",
+      "t": "**它的三份转录中有两份弄错了截止日期。** 它们把 1 月 15 日写成了 1 月 5 日，摘要也重复了这个错误。你可以在要求生成新摘要之前先更正转录。"
     },
     "alt:granola:app:anarlog.rev.bad[1]": {
       "h": "8080af77e97c",
@@ -262,24 +262,24 @@
       "t": "Meetily 在你自己的电脑上转录和摘要通话，可选择 AI 模型。**它适合主要想要私密转录和摘要的人。**"
     },
     "alt:granola:app:meetily.slides[0].alt": {
+      "h": "d1466c01bb30",
+      "t": "Meetily 行动项的特写。John 须在 1 月 15 日星期五前测试预订表单，Sam 须在 1 月 12 日星期二前发送照片授权，Priya 须在 1 月 14 日星期四前撰写发布邮件。"
+    },
+    "alt:granola:app:meetily.slides[0].caption": {
+      "h": "2a2202048c15",
+      "t": "每项任务都有正确的负责人和截止日期。"
+    },
+    "alt:granola:app:meetily.slides[1].alt": {
       "h": "77687f04fb9c",
       "t": "Meetily 对虚构通话的摘要旁边是其转录。一张表格显示 John 在 January 15 前完成预订表，Sam 在 January 12 前完成照片授权，Priya 在 January 14 前完成发布邮件"
     },
-    "alt:granola:app:meetily.slides[0].caption": {
+    "alt:granola:app:meetily.slides[1].caption": {
       "h": "617423caa4aa",
       "t": "表格是对的。第一句话错误地把网站交给了 Cedar 团队。"
     },
-    "alt:granola:app:meetily.slides[1].alt": {
-      "h": "45005ee4460a",
-      "t": "录音中的 Meetily，转录逐行填入"
-    },
-    "alt:granola:app:meetily.slides[1].caption": {
-      "h": "9b3621036814",
-      "t": "每一行都有时间，但没有名字。"
-    },
     "alt:granola:app:meetily.rev.intro": {
-      "h": "f8eb08483d31",
-      "t": "Meetily **在我们虚构通话的全部三段录音中都把每一项工作和最终截止日期写对了**，即使通话中有两处更正。分享摘要前请先读一遍，因为每份摘要还添加了没人说过的内容。"
+      "h": "c979b29085ca",
+      "t": "Meetily **在我们自编通话的三段录音中，每项工作和最终截止日期都完全正确**，即使经过两次更正也是如此。每份摘要还会添加一些没人说过的内容。"
     },
     "alt:granola:app:meetily.rev.good[0]": {
       "h": "7ed4c557bc41",
@@ -378,8 +378,8 @@
       "t": "Granola 的 CSV 文件或直接连接"
     },
     "alt:granola:compat.table.row[0].c[2]": {
-      "h": "4142039ba1aa",
-      "t": "可以预期 CSV 中的标题、日期、笔记、摘要和发言人都会保留。如需直接导入，请先更新 Yogurt，导入后数一数会议数量，因为 2026 年 12 月修复的一个 bug 会让它漏掉较早的会议。"
+      "h": "2d48218ded36",
+      "t": "从 CSV 中可以得到标题、日期、笔记、摘要和说话人。在直接导入之前，请先更新 Yogurt，因为 2026 年 12 月修复的一个 bug 导致它遗漏了较早的会议。"
     },
     "alt:granola:compat.table.row[1].c[0]": {
       "h": "82a27b7d522d",
@@ -390,8 +390,8 @@
       "t": "Granola 的 CSV 文件。只有安装了 Granola 应用后，这个选项才会出现。"
     },
     "alt:granola:compat.table.row[1].c[2]": {
-      "h": "285daac0d204",
-      "t": "笔记、摘要和转录稿都迁移过来了，但**每场会议都以文件名命名，而且没有日期**。请保留 CSV 文件，这样才能区分它们。"
+      "h": "fd268e7f3651",
+      "t": "笔记、摘要和转录都迁移过来了，但 **每场会议都以文件命名，并且没有日期**。CSV 中两者都还有。"
     },
     "alt:granola:compat.table.row[2].c[0]": {
       "h": "66d2c65a4ede",
@@ -434,8 +434,8 @@
       "t": "**三款免费应用都可以在你自己的电脑上写摘要**，这是 Granola 做不到的。如果你用手机记笔记，或希望摘要围绕你打的字构建，Granola 仍然领先。"
     },
     "cmp:granola:takeaway": {
-      "h": "1fd9d49b364e",
-      "t": "**如果你主要需要知道谁在何时完成什么，就从 Meetily 开始。** 它每次的第一份摘要都准确列出了所有工作和截止日期，而且不需要注册账号，也不需要搭配第二个程序。它也会加上没人说过的细节，所以发送前请通读一遍。\n\n**如果你想看到谁说了什么，就选 Yogurt**，或者想上传旧录音、导入你的 Granola 历史记录。它的评级最高，是因为它提供的功能更多。评级并不考量每款应用跟进我们这次通话的实际表现，所以请对照文字转录，核对人名、日期，以及每项工作由谁负责。\n\n**如果你已经在运行自己的 AI，就选 Anarlog**，前提是你想自己修改文字转录。\n\n**如果你在手机上记笔记，就继续使用 Granola**，或者需要与团队共享笔记。这三款应用没有一款的手机应用像 Granola 一样容易安装。"
+      "h": "62c39571c716",
+      "t": "**如果你主要需要知道谁在何时完成什么，就从 Meetily 开始。**它的第一次摘要每次都把每项工作和截止日期写对，而且不需要账号或第二个程序。它也加了一些没人说过的细节。\n\n**如果你想看到谁说了什么，就选 Yogurt**，可以上传旧录音，或带入你的 Granola 历史记录。它的分级最高，因为它功能更多。分级不考虑每个应用跟进通话的程度，而且它的三次实况摘要里有两次把人物或日期写错了。\n\n**如果你已经在运行自己的 AI，就选 Anarlog**，并想自己修正转写。\n\n**如果你用手机记笔记就继续用 Granola**，或与团队共享笔记。这三个应用里没有一个的手机应用安装起来同样容易。"
     },
     "cmp:granola:method": {
       "h": "77b13912c286",
@@ -462,8 +462,8 @@
       "t": "在 Anarlog 中，停止录音并选择转录上方铅笔。我们的更正和 Jon 的名字在重启后都还在。我们没有在 Yogurt 或 Meetily 中找到这样做的方法，其用户自 2026 年 3 月以来一直在要求此功能。Granola 帮助页面表示你可以复制或删除转录的一部分，但没有提及更改一个词的功能。"
     },
     "cmp:granola:row:edit-summary.note": {
-      "h": "7b3ce234f162",
-      "t": "要求生成新摘要前，请复制你手动改过的任何内容。三款免费应用中，新摘要都替换了我们的编辑。Yogurt 会先警告你。"
+      "h": "2e070d07d584",
+      "t": "在这三款免费应用中，要求生成新摘要会替换掉我们已经编辑过的那份。Yogurt 会先提醒你。"
     },
     "cmp:granola:row:search.note": {
       "h": "7e3cb09a054e",
@@ -676,6 +676,30 @@
     "gr:alternatives/granola:Yogurt:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "报告太少"
+    },
+    "alt:granola:app:yogurt.slides[2].caption": {
+      "h": "fa51e181af47",
+      "t": "你自己的发言在右侧。另一个人是 Them。"
+    },
+    "alt:granola:app:yogurt.slides[3].alt": {
+      "h": "4494dbf9daac",
+      "t": "录音中的 Yogurt 会议，My notes 下有打字笔记“ask Priya about the old logo”"
+    },
+    "alt:granola:app:anarlog.slides[2].caption": {
+      "h": "9b2578168f79",
+      "t": "它在这里抓住了两处变化，但把 Priya 听成了“PREA”。接下来的两个转写把 1 月 15 日写成了 1 月 5 日。"
+    },
+    "alt:granola:app:anarlog.slides[3].alt": {
+      "h": "42ccd699d5e9",
+      "t": "录音中的 Anarlog 笔记，有打字笔记“ask Priya about the old logo”和一个 Listening 按钮"
+    },
+    "alt:granola:app:meetily.slides[2].alt": {
+      "h": "45005ee4460a",
+      "t": "录音中的 Meetily，转录逐行填入"
+    },
+    "alt:granola:app:meetily.slides[2].caption": {
+      "h": "9b3621036814",
+      "t": "每一行都有时间，但没有名字。"
     }
   }
 }

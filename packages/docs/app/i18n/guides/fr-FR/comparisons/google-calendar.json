@@ -189,8 +189,8 @@
       "t": "**Les invités peuvent choisir un horaire.** Ils choisissent parmi vos plages disponibles dans Agent-Native Calendar."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "66238042b524",
-      "t": "**Vérifiez avant d’accepter des réservations payantes.** Nous n’avons pas pu confirmer si Agent-Native Calendar permet d’encaisser des paiements ou de poser vos propres questions aux invités."
+      "h": "32ac46b937d4",
+      "t": "**L’encaissement des paiements et les questions personnalisées ne sont pas confirmés.** Nous n’avons pas pu confirmer si Agent-Native Calendar permet d’encaisser des paiements ou de poser vos propres questions aux invités."
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -480,14 +480,6 @@
       "h": "f83d298e6751",
       "t": "Non noté"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "Les annonces de Google ne nous indiquent pas quelles mises à jour ont été déployées dans Calendar sur le Web pour chaque mois vérifié."
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucune trace publique"
-    },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
       "h": "ae8725e99c92",
       "t": "Nous avons préparé un test avec 5,000 événements inventés pour les deux applications, mais il s’est arrêté dans Google Calendar avant que nous puissions chronométrer la première tâche. Nous n’avons donc pas encore de temps à comparer."
@@ -515,6 +507,14 @@
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "L'image d'Agent-Native Calendar est affichée avec notre mod optionnel Focus Blocks, et non comme une fonctionnalité intégrée."
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "b1905f1a3ccb",
+      "t": "Le mod Conflict Preview met en évidence 1 PM comme premier choix pour déplacer Design Critique afin d’éviter le chevauchement avec une réunion sur le budget. Le deuxième choix est 2 PM."
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "83af58472a77",
+      "t": "Présenté avec notre mod Conflict Preview."
     }
   }
 }

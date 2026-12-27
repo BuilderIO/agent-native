@@ -21,8 +21,8 @@
       "t": "**原版 uBlock Origin 不再在里面运行。** Chrome 本身只去掉最干扰人的广告，其余需要新型、更受限的屏蔽器。"
     },
     "alt:google-chrome:orig.slides[0].alt": {
-      "h": "e9cbf3c155aa",
-      "t": "Google Chrome，顶部五个标签页，其中三个在蓝色 Winter trip 标签组里，显示一篇虚构的 Larkhollow Journal 文章和海岸灯塔照片"
+      "h": "2957cef5e71a",
+      "t": "Google Chrome 中并排显示两个 NASA 页面，赞比西河三角洲紧挨着勒拿河三角洲的航拍图"
     },
     "alt:google-chrome:orig.rev.intro": {
       "h": "8faca5ee22f0",
@@ -141,20 +141,16 @@
       "t": "**Brave 有自己的同步。** 如果你想在手机上看标签页，那里也要装 Brave。一位用户还报告看到更多“你是人类吗”验证。"
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
+      "h": "8d8b2c6a7a82",
+      "t": "Brave 在本地日程页面上方打开了 Shields 面板，显示 Shields 已开启，拦截了 5 个跟踪器、广告等，并展开了高级选项。"
+    },
+    "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
       "t": "Brave 左侧栏五个标签页，显示虚构杂志 Larkhollow Journal，里面有湖、山峰和海岸灯塔的照片"
     },
-    "alt:google-chrome:app:brave.slides[1].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中虚构的 Harbor 野餐笔记页面。页面往下滚过彩色卡片，停顿，再滚回顶部。"
-    },
-    "alt:google-chrome:app:brave.slides[1].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中虚构的 Harbor 野餐笔记页面。页面往下滚过彩色卡片，停顿，再滚回顶部。"
-    },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "24924880501c",
-      "t": "Brave 打开 Shields 面板盖在本地 Larkhollow Journal 页面上，显示 Shields 打开，0 个追踪器、广告等被屏蔽"
+      "h": "77c9ffa1c576",
+      "t": "Brave 中虚构的 Harbor 野餐笔记页面。页面往下滚过彩色卡片，停顿，再滚回顶部。"
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -185,8 +181,8 @@
       "t": "**有些网站要求额外验证。** 有人说以前没麻烦访问的网站开始要求证明他们是人类。"
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "988d5ed2e1a5",
-      "t": "**切换前核对已保存的密码。** 在你能从 Brave 登录必需站点前，请保留 Chrome。"
+      "h": "9cac81773b86",
+      "t": "**已保存的密码不会从 Chrome 迁移到 Brave。** 在你能在 Brave 中登录所需的网站之前，请保留 Chrome 可用。"
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",
@@ -273,8 +269,8 @@
       "t": "**每个项目有自己的一组标签页。** 一个窗口最多放四页，或瞥一眼链接而不丢位置。"
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "098ab001d359",
-      "t": "**先检查您使用的扩展和流媒体网站。**Zen 需要 Firefox 附加组件，也没有手机应用。我们评测的版本在播放流媒体时遇到了问题。Zen 表示，1.28b 版本已修复受保护视频播放问题。"
+      "h": "4f6b46a15eab",
+      "t": "**Zen 需要 Firefox 附加组件而非 Chrome 扩展，并且没有手机应用。** 我们评测的版本中流媒体播放出现问题。Zen 表示后续版本已修复受保护视频问题。"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -287,14 +283,6 @@
     "alt:google-chrome:app:zen.slides[0].credit[1]": {
       "h": "23a3bd8b5611",
       "t": "NASA/Bill Anders"
-    },
-    "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Zen 中虚构的 Harbor Home 页面，标签页在左侧栏。页面往下滚过编号笔记，停顿，再回到顶部。"
-    },
-    "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Zen 中虚构的 Harbor Home 页面，标签页在左侧栏。页面往下滚过编号笔记，停顿，再回到顶部。"
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
@@ -313,16 +301,16 @@
       "t": "**不丢位置也能看链接。** Glance 在你当前页上方打开它。关掉它，或留作标签页。最多四页也能并排坐。"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "33df6f3de8a5",
-      "t": "**更新后检查你的流媒体站。** Zen 说 1.28b 修好了播不了的受保护视频和音乐。我们评测了 1.27.1b，没测试修复。"
+      "h": "ffc2afcea0cc",
+      "t": "**我们评测的版本中受保护的视频和音乐无法播放。** Zen 表示后续版本已修复，但我们尚未测试该修复。"
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**没有 Zen 手机应用。** 你可以用同一 Mozilla 账户在手机上用 Firefox。"
     },
     "alt:google-chrome:app:zen.rev.bad[2]": {
-      "h": "89bee1b7cd6e",
-      "t": "**先试你日常的网站。** 有人说交互网站在 Zen 里看起来不对。另一人说它有时吃掉他的内存。"
+      "h": "fe236be93f16",
+      "t": "**在 Zen 中，交互式网站对一位用户来说显示不正确，另一位用户则遇到 Zen 有时占用大量内存的问题。**"
     },
     "alt:google-chrome:app:zen.rev.q[0].text": {
       "h": "ebf48108fc57",
@@ -449,8 +437,8 @@
       "t": "Google 导出密码的步骤"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "b0e74f03dda3",
-      "t": "**Brave、Zen 和 Firefox 都可以导入 Chrome 书签，**所以请先检查您的扩展和密码。"
+      "h": "8452f4c8a55a",
+      "t": "**Brave、Zen 和 Firefox 可以导入 Chrome 书签。** 扩展和密码不会随之迁移。"
     },
     "alt:google-chrome:compat.table.caption": {
       "h": "08c088797943",
@@ -509,8 +497,8 @@
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "alt:google-chrome:cred[1].text": {
-      "h": "2a3cf956b3d0",
-      "t": "Brave 的 Shields 面板显示拦截数为 0，因为这是我们自己的测试页面。"
+      "h": "6c5b14f942db",
+      "t": "在我们两个样例页面上，Brave 的 Shields 面板显示：Harbor Ferries 上有 5 项被拦截，Larkhollow Journal 上有 0 项。"
     },
     "orig:google-chrome:plans": {
       "h": "97939fb1a9be",
@@ -561,8 +549,8 @@
       "t": "Brave 涵盖了 Chrome 的大部分功能，还加入了 Chrome 所缺少的拦截功能。**它无法复制的是 Google 账号。**\n\nZen 是另一种类型的浏览器：擅长整理标签页，但没有手机应用。Firefox 提供 Mozilla 的附加组件和同步功能，界面则有所不同。"
     },
     "cmp:google-chrome:takeaway": {
-      "h": "dcce3998f39e",
-      "t": "如果您的密码、手机和工作都离不开 Google 账号，或者浏览器由雇主管理，**请继续使用 Chrome**。\n\n如果您主要是想去掉广告，可以改用 Brave。**它支持从 Chrome 网上应用店安装扩展程序**，您也可以在检查常用网站是否正常使用时保留 Chrome。\n\n如果您真正的问题是标签页太多，而且主要在电脑上工作，可以改用 Zen。如果您会在浏览器中播放流媒体视频，请先确认您的服务在 1.28b 或更高版本中是否可用。"
+      "h": "71d55a84afb1",
+      "t": "**继续使用 Chrome**，如果你的密码、手机和工作都通过 Google 账户运行，或者你的雇主管理着你的浏览器。\n\n如果你主要想去掉广告，可以切换到 Brave。**它可以从 Chrome Web Store 安装扩展**，你也可以保留 Chrome 的安装，在检查你依赖的网站时继续使用它。\n\n如果你真正的问题是标签页太多，且主要在电脑前工作，可以切换到 Zen。我们评测的版本中受保护的视频和音乐无法播放，不过 Zen 表示后续版本已修复此问题。"
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -847,6 +835,22 @@
     "gr:alternatives/google-chrome:Zen:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
+    },
+    "alt:google-chrome:orig.slides[2].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome，顶部五个标签页，其中三个在蓝色 Winter trip 标签组里，显示一篇虚构的 Larkhollow Journal 文章和海岸灯塔照片"
+    },
+    "alt:google-chrome:app:brave.slides[2].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "Brave 中虚构的 Harbor 野餐笔记页面。页面往下滚过彩色卡片，停顿，再滚回顶部。"
+    },
+    "orig:google-chrome:win.alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome，顶部五个标签页，其中三个在蓝色 Winter trip 标签组里，显示一篇虚构的 Larkhollow Journal 文章和海岸灯塔照片"
+    },
+    "alt:google-chrome:orig.slides[1].alt": {
+      "h": "3bd08af3bb3b",
+      "t": "Google Chrome 左侧边栏竖排显示标签页，页面内容为 NASA Earth Observatory"
     }
   }
 }

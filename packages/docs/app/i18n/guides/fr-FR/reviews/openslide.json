@@ -77,8 +77,8 @@
       "t": "**Dans l’édition terminal, votre agent ajoute des diapositives, des zones de texte et des formes.** Vous pouvez dupliquer et modifier les diapositives existantes à la main."
     },
     "rev:openslide:v.bad[2]": {
-      "h": "92bd76c12abe",
-      "t": "**Vérifiez les animations et les tableaux dans PowerPoint.** Deux utilisateurs ont signalé la perte d’animations à l’export, et un autre a trouvé les tableaux difficiles à modifier."
+      "h": "22051881ea01",
+      "t": "**Les animations et les tableaux peuvent se casser dans PowerPoint.** Deux utilisateurs ont signalé la perte d’animations à l’exportation et un autre a trouvé les tableaux difficiles à modifier."
     },
     "rev:openslide:v.bad[3]": {
       "h": "749208a8f112",
@@ -145,16 +145,16 @@
       "t": "Seul le texte a été vérifié"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "8ef181c2f643",
-      "t": "**Les zones de texte restent modifiables, mais les diapositives complexes n'ont pas été testées.** Neuf zones de texte sont restées modifiables sur trois diapositives dans PowerPoint. Cela nous en dit peu sur les mises en page complexes, les tableaux ou les animations."
+      "h": "6fe02545807c",
+      "t": "**Les zones de texte simples sont restées modifiables, mais les diapositives complexes n’ont pas été testées.** Les neuf zones de texte réparties sur trois diapositives sont restées modifiables dans PowerPoint, ce qui nous dit peu de chose sur les mises en page complexes, les tableaux ou les animations."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
       "t": "Quelle part de la conception puis-je confier à l’IA ?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "15b913fee371",
-      "t": "**Un agent peut créer une première version de diapositives et revoir leur design à partir d’une demande en langage courant.** Une fois connecté à Claude Code ou Codex dans le terminal, vous pouvez demander une page de couverture plus chaleureuse, comme ici.\n\nNous n’avons pas essayé de générer des diapositives de cette façon. Vérifiez que le texte tient dans les zones, surtout si votre agent ne peut pas ouvrir de navigateur pour examiner la mise en page."
+      "h": "8ef7a276de4a",
+      "t": "**Un agent peut rédiger des diapositives et réviser le design à partir d’une demande en langage clair.** Avec Claude Code ou Codex connecté via le terminal, vous pouvez demander une couverture plus chaleureuse, comme montré ici.\n\nNous n’avons pas essayé de générer des diapositives de cette façon. Un agent qui ne peut pas ouvrir de navigateur ne peut pas inspecter la mise en page pour vérifier l’ajustement."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",
@@ -217,20 +217,16 @@
       "t": "**Pour la consultation, envoyez une page Web ou un PDF.** Le guide d’Open Slide recommande Chrome pour créer le PDF, car Safari ne le permet pas."
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "7a58d0232135",
-      "t": "**Pour modifier dans PowerPoint, vérifiez le fichier avant de le remettre.** Les diapositives de texte se sont ouvertes avec un texte modifiable, mais les tableaux et les animations n'ont pas été vérifiés."
-    },
-    "rev:openslide:story:share-the-deck.b[2].t[0]": {
-      "h": "57ca394b6d31",
-      "t": "Deux utilisateurs ont signalé des animations manquantes, et un autre a eu du mal à modifier les tableaux. Si un client a besoin de ces éléments dans un PPTX, créez la présentation dans PowerPoint."
+      "h": "3d77cf52fdb3",
+      "t": "**Les diapositives de texte simples s’exportaient avec un texte modifiable pour PowerPoint, mais les tableaux et les animations n’ont pas été vérifiés.**"
     },
     "rev:openslide:qa[0][0]": {
       "h": "f3e9b810e3f7",
       "t": "Peut-on exporter des diapositives PowerPoint modifiables ?"
     },
     "rev:openslide:qa[0][1]": {
-      "h": "9c829c4dc47d",
-      "t": "**Oui, pour le texte.** Nous avons pu modifier dans PowerPoint chaque zone de texte exportée.\n\nVérifiez les tableaux et les animations avant d’envoyer la présentation. Des utilisateurs ont signalé des animations perdues et des tableaux difficiles à modifier."
+      "h": "d70a1e434c88",
+      "t": "**Oui, pour le texte.** Les zones de texte que nous avons exportées sont restées modifiables dans PowerPoint. Les tableaux et les animations n’ont pas été vérifiés dans PowerPoint ; les utilisateurs ont signalé des animations perdues et des tableaux difficiles à modifier."
     },
     "rev:openslide:qa[0][2]": {
       "h": "b4533821b7d8",
@@ -443,6 +439,14 @@
     "rev:openslide:note:tables": {
       "h": "612bb79aef77",
       "t": "PowerPoint insère un tableau modifiable. Open Slide n’a pas de bouton pour en ajouter un, mais vous ou un agent de programmation pouvez écrire un tableau dans le code de la diapositive."
+    },
+    "rev:openslide:story:share-the-deck.b[3].t[0]": {
+      "h": "57ca394b6d31",
+      "t": "Deux utilisateurs ont signalé des animations manquantes, et un autre a eu du mal à modifier les tableaux. Si un client a besoin de ces éléments dans un PPTX, créez la présentation dans PowerPoint."
+    },
+    "rev:openslide:story:share-the-deck.b[2].img[0].alt": {
+      "h": "1b6b90bba488",
+      "t": "La présentation exportée par Open Slide, ouverte dans PowerPoint avec sa zone de texte SCIENCE sélectionnée pour modification"
     }
   }
 }

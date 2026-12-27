@@ -13,8 +13,8 @@
       "t": "Microsoft Word 的免費替代方案"
     },
     "rev:wordcraft:reason": {
-      "h": "a74ffdd2399b",
-      "t": "WordCraft 將 Word 的索引標籤、樣式和校閱工具放進免費應用程式。**適合能在分享完成的草稿前檢查分頁的個人寫作者。**"
+      "h": "9b60b8cb38a2",
+      "t": "WordCraft 把 Word 的分頁、樣式和審閱工具放進免費應用程式中。**它適合不需要精確分頁位置的個人寫作者。**"
     },
     "rev:wordcraft:headline": {
       "h": "6bbd98744e2b",
@@ -41,8 +41,8 @@
       "t": "**WordCraft 桌面應用程式可讓您離線檢閱變更。** WordCraft 表示，如果有人忘了追蹤編輯，您也需要使用該應用程式來比較草稿。\n\n自動化工作請繼續使用 Word。WordCraft 表示，它會保留 Word 巨集，但只能執行自家的巨集。"
     },
     "rev:wordcraft:takeaway": {
-      "h": "578587c8710f",
-      "t": "**如果您喜歡 Word 的版面，並想使用免費桌面應用程式（包括 Linux 版），可選擇 WordCraft 進行個人寫作。** 試著使用一份熟悉文件的副本，並檢查讀者會參照的頁面。\n\n**如果您需要精確的頁碼參照或 Word 巨集，請繼續使用 Word。** 如果多人每天都要編輯同一份草稿，**Google Docs 更方便**，不必來回傳送副本。"
+      "h": "68afb040964b",
+      "t": "**若你喜歡 Word 的版面，而且想要免費的桌面應用程式（包括 Linux），可以選 WordCraft 進行個人寫作。**\n\n**若需要精確的頁面參照或 Word 巨集，請保留 Word。** 若多個人每天在同一份草稿中寫作，**Google Docs 會比相互傳遞副本更容易**。"
     },
     "rev:wordcraft:feedback": {
       "h": "6afcbc811e4f",
@@ -77,8 +77,8 @@
       "t": "**一次只能由一位作者使用。**如果您需要共同編輯或執行 Word 巨集，請保留 Word。"
     },
     "rev:wordcraft:v.bad[2]": {
-      "h": "79d0f51c49ac",
-      "t": "**列印前請檢查頁碼參照。**長表格曾讓一份預算文件多出好幾頁，所以如果同事指引您查看第 12 頁，請搜尋表格標題。"
+      "h": "234b618dbc1b",
+      "t": "**頁碼可能與 Word 不同。** 很長的表格讓一份預算增加了好幾頁。"
     },
     "rev:wordcraft:win.alt": {
       "h": "334940d2daa0",
@@ -181,8 +181,8 @@
       "t": "將 Word 檔案儲存時，WordCraft 會保留哪些內容？"
     },
     "rev:wordcraft:compat.body": {
-      "h": "213130b983c7",
-      "t": "**變更主題後，請檢查字體。**WordCraft 用固定字體取代了主題字體，所以舊字型可能會留在原地。"
+      "h": "6479ddb72f04",
+      "t": "**變更主題可能會讓舊字體留存下來。** WordCraft 以固定字體取代了主題字體。"
     },
     "rev:wordcraft:compat.evidence": {
       "h": "dcc34b85bee8",
@@ -193,8 +193,8 @@
       "t": "使用方式"
     },
     "rev:wordcraft:compat.table.takeaway": {
-      "h": "6c804b53a764",
-      "t": "列印或分享文件前，請先檢查分頁位置。"
+      "h": "3bcbd40fb330",
+      "t": "即使頁數相同，分頁位置也可能移動。"
     },
     "rev:wordcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -225,8 +225,8 @@
       "t": "44 頁變成 53 頁"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "91c563ba4ebd",
-      "t": "**長表格可能會把文字擠到後面的頁面。** 分享 PDF 前，請檢查頁面參照。"
+      "h": "f15b18d669ce",
+      "t": "**長表格可能把文字推到後面的頁面。** 一份 44 頁的預算在 WordCraft 的 PDF 中變成了 53 頁。"
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
@@ -253,16 +253,16 @@
       "t": "**同事若告訴您頁碼，請改用表格標題查找。** 即使頁數相同，表格也可能移到下一頁。"
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
-      "h": "8a3e20665a64",
-      "t": "即使報告在 WordCraft 中跨頁方式不同，放回 Word 時可能看起來正確。如果你要寄 PDF，請檢查長表格的起訖位置。"
+      "h": "af90dcdd77aa",
+      "t": "報告即使在 WordCraft 中跨頁方式不同，回到 Word 時仍可能看起來正確。"
     },
     "rev:wordcraft:story:pictures-and-tables.heading": {
       "h": "a1e4868c95a7",
       "t": "WordCraft 能排版圖片和表格嗎？"
     },
     "rev:wordcraft:story:pictures-and-tables.body": {
-      "h": "9c25e0775fc1",
-      "t": "**試試看您最複雜表格所在的頁面。** 您可以合併儲存格、排序列和重複標題，但使用者回報欄寬不易維持，表格樣式也不易更改。\n\n寬幅照片可以放在兩欄文字上方。WordCraft 列出圖片文字環繞功能，但只能顯示 Word 圖表，無法編輯。\n\n如果您會製作型錄或表單，請先重建一個常用頁面，再決定是否轉換。"
+      "h": "1f06334a4031",
+      "t": "你可以合併儲存格、排序列並重複標題。使用者回報**欄寬移位，以及難以變更表格樣式**。\n\n寬照片可以放在兩欄文字上方。WordCraft 列出了圖片周圍的文字繞排，但它只能顯示 Word 圖表，無法編輯。"
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
       "h": "d429b1d7cb0b",
@@ -297,8 +297,8 @@
       "t": "WordCraft 能處理論文或長篇報告嗎？"
     },
     "rev:wordcraft:story:long-documents.body": {
-      "h": "f7e40ac888b4",
-      "t": "**移轉論文前，先試試最長的章節。** WordCraft 會根據標題建立目錄、編號註腳和圖說，也能設定方程式。\n\n請先確認您的文獻管理工具。WordCraft 列出 Zotero 支援，以及 APA、MLA、Chicago 和 IEEE 引用格式，但不支援 EndNote 或 Mendeley。\n\n試做章節時，請一併加入圖表。有位使用者無法開啟一本滿是插圖的書。"
+      "h": "1e010be3858d",
+      "t": "WordCraft **會依標題建立目錄清單**，為腳註和圖說編號，並設定方程式。\n\nWordCraft 列出了 Zotero 支援，以及 APA、MLA、Chicago 和 IEEE 引文，但不支援 EndNote 或 Mendeley。\n\n一名使用者無法開啟一本滿是插圖的書。"
     },
     "rev:wordcraft:story:long-documents.img[0].alt": {
       "h": "d981cd7d2dcb",
@@ -341,8 +341,8 @@
       "t": "WordCraft 適合用來處理重要文件嗎？"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "447f3b1769a3",
-      "t": "**重要作品請另外保留一份副本。** WordCraft 表示，除了受密碼保護的檔案外，其桌面應用程式會儲存復原副本。我們尚未確認您在此安裝的版本是否能復原檔案。"
+      "h": "290e6fb8ca88",
+      "t": "WordCraft 表示，其桌面應用程式**會儲存復原副本，但密碼保護的檔案除外**。我們尚未檢查這裡安裝版本的復原功能。"
     },
     "rev:wordcraft:qa[1][2]": {
       "h": "c4666edef3b8",
@@ -353,8 +353,8 @@
       "t": "我可以在 Linux 上複製和貼上嗎？"
     },
     "rev:wordcraft:qa[2][1]": {
-      "h": "19db7d11f340",
-      "t": "**切換前先試試複製和貼上。**有位使用者回報，在 Wayland 上使用 Linux Flatpak 時剪貼簿有問題。試著在瀏覽器和 WordCraft 之間移動文字。"
+      "h": "76265577a04e",
+      "t": "一名使用者回報，在 Wayland 上的 Linux Flatpak 中**複製和貼上遇到困難**。"
     },
     "rev:wordcraft:qa[2][2]": {
       "h": "036651a3fb60",
@@ -377,8 +377,8 @@
       "t": "WordCraft 能檢查我使用的語言拼字嗎？"
     },
     "rev:wordcraft:qa[4][1]": {
-      "h": "aebe080653b1",
-      "t": "**內建英文拼字檢查。**WordCraft 也列有其他語言的字典和語言套件。\n\n阿拉伯文和中文文件也請檢查分頁符號。我們的範例無法使用原本的字型。"
+      "h": "b5c4db4be772",
+      "t": "**英文拼字檢查功能已經內建。** WordCraft 列出了其他語言的字典和語言套件。\n\n我們無法配合原始字體時，我們的阿拉伯文和中文文件都各增加了一頁。"
     },
     "rev:wordcraft:qa[4][2]": {
       "h": "64c4134575a4",

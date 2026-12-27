@@ -368,22 +368,6 @@
       "h": "8e04af012eb0",
       "t": "Un gráfico de las horas de luz en After Effects, con el Editor de gráficos abierto debajo"
     },
-    "gr:reviews/hyperframes:Adobe After Effects:Development.s": {
-      "h": "18116431e81a",
-      "t": "Confirmamos actualizaciones de After Effects en cinco meses: enero, abril, junio, septiembre y noviembre de 2026. No encontramos fechas de lanzamiento para los otros siete."
-    },
-    "gr:reviews/hyperframes:Adobe After Effects:Development.st": {
-      "h": "5f1009f86533",
-      "t": "No hay datos públicos"
-    },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "No lo hemos cronometrado porque no tenemos un proyecto que puedan abrir ambas aplicaciones."
-    },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "gr:reviews/hyperframes:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
       "t": "No teníamos el complemento de pago Bodymovin para exportar animaciones de After Effects y probarlas en HyperFrames."
@@ -391,14 +375,6 @@
     "gr:reviews/hyperframes:HyperFrames:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "No lo hemos cronometrado porque no tenemos un proyecto que puedan abrir ambas aplicaciones."
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
     },
     "rev:hyperframes:note:keyframes": {
       "h": "061fa94db4cd",
@@ -419,6 +395,30 @@
     "hl:hyperframes[1].source": {
       "h": "c96148755742",
       "t": "GitHub, 2026, en Linux"
+    },
+    "rev:hyperframes:perf": {
+      "h": "050b70189613",
+      "t": "En una prueba de renderizado independiente en Linux con una NVIDIA L4, EffectCraft terminó cada vídeo en 4.6 a 6.8 segundos. HyperFrames tardó de 8 a 9.6 segundos. Cada app usó su calidad predeterminada, así que los tamaños de archivo difirieron mucho. El vídeo con imágenes ocupó 9.2 MB en EffectCraft y 3.4 MB en HyperFrames."
+    },
+    "rev:hyperframes:perfText.summary": {
+      "h": "050b70189613",
+      "t": "En una prueba de renderizado independiente en Linux con una NVIDIA L4, EffectCraft terminó cada vídeo en 4.6 a 6.8 segundos. HyperFrames tardó de 8 a 9.6 segundos. Cada app usó su calidad predeterminada, así que los tamaños de archivo difirieron mucho. El vídeo con imágenes ocupó 9.2 MB en EffectCraft y 3.4 MB en HyperFrames."
+    },
+    "rev:hyperframes:perfText.scope": {
+      "h": "8fec63f40577",
+      "t": "Mediana de tres rondas por tarea · Linux · 27 de diciembre de 2026"
+    },
+    "rev:hyperframes:perfText.method": {
+      "h": "50b4e7b474b3",
+      "t": "Creamos las mismas tres escenas silenciosas de diez segundos en cada app. Cronometramos cada renderizado desde que empezaba el proceso hasta la última escritura en el archivo H.264. Alternamos qué app se ejecutaba primero, empezando por EffectCraft. Los 18 vídeos contenían 250 fotogramas a 1920 × 1080 y 25 fotogramas por segundo. EffectCraft eligió el procesador para el texto y la tarjeta gráfica para los otros dos trabajos."
+    },
+    "rev:hyperframes:perfText.limits": {
+      "h": "f930884a7127",
+      "t": "Estas calificaciones cubren solo el renderizado. La calificación de EffectCraft frente a After Effects procede de la prueba independiente en Mac."
+    },
+    "rev:hyperframes:perfText.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo lo medimos y cada prueba"
     }
   }
 }

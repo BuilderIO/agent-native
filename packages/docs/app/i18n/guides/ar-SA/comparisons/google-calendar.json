@@ -189,8 +189,8 @@
       "t": "**يمكن للضيوف اختيار موعد.** يختارون من الأوقات المتاحة للحجز في Agent-Native Calendar."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "66238042b524",
-      "t": "**تحقق قبل قبول حجوزات مدفوعة.** لم نتمكن من التأكد مما إذا كان Agent-Native Calendar يتيح لك تحصيل المدفوعات أو طرح أسئلتك الخاصة على الضيوف."
+      "h": "32ac46b937d4",
+      "t": "**جمع المدفوعات والأسئلة المخصصة غير مؤكد.** لم نتمكن من تأكيد ما إذا كان Agent-Native Calendar يتيح لك جمع المدفوعات أو طرح أسئلتك الخاصة على الضيوف."
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -480,14 +480,6 @@
       "h": "f83d298e6751",
       "t": "لم يُقيّم"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "لا توضح إعلانات Google التحديثات التي وصلت إلى Calendar على الويب في كل شهر تحققنا منه."
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Development.st": {
-      "h": "5f1009f86533",
-      "t": "لا يوجد سجل علني"
-    },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
       "h": "ae8725e99c92",
       "t": "جهّزنا اختبارًا بـ 5,000 حدث مختلق لكلا التطبيقين، لكنه توقف في Google Calendar قبل أن نستطيع قياس العمل الأول. لذا لا توجد لدينا أوقات للمقارنة بعد."
@@ -515,6 +507,14 @@
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "صورة Agent-Native Calendar معروضة مع التعديل الاختياري Focus Blocks الذي أنشأناه، وليست ميزة مدمجة."
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "b1905f1a3ccb",
+      "t": "يبرز تعديل Conflict Preview الساعة 1 PM كأول خيار لنقل Design Critique بعيدًا عن اجتماع الميزانية. والخيار الثاني هو الساعة 2 PM."
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "83af58472a77",
+      "t": "معروض باستخدام تعديل Conflict Preview الخاص بنا."
     }
   }
 }

@@ -73,8 +73,8 @@
       "t": "**Retoma el trabajo donde lo dejaste.** Un cuadro movido y sus flechas conectadas permanecieron en su sitio después de recargar la página."
     },
     "rev:excalidraw:v.bad[0]": {
-      "h": "78159516ed22",
-      "t": "**Guarda un archivo antes de empezar otro tablero.** La versión gratuita de Excalidraw guarda un dibujo en el navegador, y borrar los datos del navegador puede eliminarlo. Excalidraw ofrece carpetas en línea con Plus."
+      "h": "762f7a76d504",
+      "t": "**Excalidraw gratuito conserva solo un dibujo en el navegador.** Borrar los datos del navegador puede eliminarlo, y las carpetas en línea requieren Plus."
     },
     "rev:excalidraw:v.bad[1]": {
       "h": "98212befda3b",
@@ -89,20 +89,20 @@
       "t": "**Conserva tus originales de Miro.** Si aún necesitas modificar un tablero, mantenlo en Miro y empieza tu próximo boceto en Excalidraw."
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "67bcebf83586",
-      "t": "El texto de Mermaid que escribes en Excalidraw se convierte en un diagrama de flujo para organizar un evento. El cuadro «Book the hall» se mueve y cambia de nombre a «Reserve the hall», y las flechas siguen conectadas."
+      "h": "c17b522a4a40",
+      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
     },
     "rev:excalidraw:slides[0].clip.alt": {
-      "h": "67bcebf83586",
-      "t": "El texto de Mermaid que escribes en Excalidraw se convierte en un diagrama de flujo para organizar un evento. El cuadro «Book the hall» se mueve y cambia de nombre a «Reserve the hall», y las flechas siguen conectadas."
+      "h": "c17b522a4a40",
+      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "9eff4aec2802",
-      "t": "Dos cuadros redondeados seleccionados en Excalidraw. Al hacer clic en la muestra azul del trazo, los dos contornos se vuelven azules; al hacer clic en la negra, vuelven a su color."
+      "h": "e49c9b436257",
+      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "9eff4aec2802",
-      "t": "Dos cuadros redondeados seleccionados en Excalidraw. Al hacer clic en la muestra azul del trazo, los dos contornos se vuelven azules; al hacer clic en la negra, vuelven a su color."
+      "h": "e49c9b436257",
+      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -161,8 +161,8 @@
       "t": "El texto de origen no se actualizó"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "c28fb3c4f53d",
-      "t": "**Mantén al día el texto de Mermaid por separado.** Editar un diagrama convertido en el lienzo no actualiza el texto fuente original de Mermaid."
+      "h": "6df8382c1420",
+      "t": "**Mantén el texto de Mermaid actualizado por separado.** Editar un diagrama convertido no actualizará el texto Mermaid original (en nuestra comprobación con la biblioteca de conversión de Excalidraw, cambiar una etiqueta dejó el texto fuente sin cambios)."
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -197,8 +197,8 @@
       "t": "Para una presentación, puedes terminar el diagrama en el lienzo. Si el diagrama va a formar parte de un documento, conserva el texto de Mermaid como copia maestra."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "7c4e2ffcc405",
-      "t": "Si cambias el plan, actualiza ese texto y conviértelo otra vez, porque las ediciones en el lienzo no fluyen de vuelta al código fuente de Mermaid."
+      "h": "a5328cdc6c9a",
+      "t": "Si cambias el plan, actualiza ese texto y conviértelo de nuevo, porque las ediciones en el lienzo no vuelven al código fuente de Mermaid (cambiar una etiqueta en la biblioteca de conversión de Excalidraw dejó el nuestro sin cambios)."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -213,8 +213,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "67bcebf83586",
-      "t": "El texto de Mermaid escrito en Excalidraw se convierte en un diagrama de flujo para planificar un evento. El cuadro Book the hall se mueve y se renombra como Reserve the hall, y sus flechas siguen conectadas."
+      "h": "c17b522a4a40",
+      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",
@@ -248,17 +248,13 @@
       "h": "aa62c1d75920",
       "t": "**Mueva un paso de un diagrama de flujo sin volver a conectar las flechas.** Miro encaja mejor si el equipo también necesita hacer un seguimiento de las tareas resultantes en el tablero."
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lanzamiento en Excalidraw. El cuadro Build se arrastra a la derecha y luego se devuelve a su sitio, y las flechas siguen conectadas."
-    },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
       "t": "¿Dónde conviene guardar una colección de dibujos?"
     },
     "rev:excalidraw:story:many-drawings.b[0].t[0]": {
-      "h": "26e6e85131f8",
-      "t": "**El plan gratuito de Miro permite editar tres tableros, por lo que es más fácil volver a ellos cada semana.** La versión gratuita de Excalidraw recuerda un dibujo en el navegador, así que guarda un archivo por proyecto o usa Plus para tener carpetas en línea."
+      "h": "28e6a815f064",
+      "t": "**El plan gratuito de Miro mantiene tres tableros editables, lo que facilita revisarlos cada semana.** Excalidraw gratuito recuerda solo un dibujo en el navegador, mientras que Plus añade carpetas en línea."
     },
     "rev:excalidraw:story:many-drawings.credit[0]": {
       "h": "949b2bad4e06",
@@ -309,8 +305,8 @@
       "t": "¿Puedo perder mi trabajo en Excalidraw?"
     },
     "rev:excalidraw:qa[2][1]": {
-      "h": "dd10a51d5475",
-      "t": "**Sí, si dependes solo del navegador.** Si borras los datos del navegador, puedes perder el dibujo que se guardó allí. Guarda un archivo cuando termines algo que te importe."
+      "h": "db5c3c0ea83a",
+      "t": "**Sí, si dependes solo del navegador.** Borrar los datos de tu navegador puede eliminar el único dibujo que conserva."
     },
     "rev:excalidraw:qa[2][2]": {
       "h": "9097373b4ebc",
@@ -333,8 +329,8 @@
       "t": "¿Excalidraw funciona sin conexión?"
     },
     "rev:excalidraw:qa[4][1]": {
-      "h": "6a2c2e829bc2",
-      "t": "**Excalidraw indica compatibilidad sin conexión para su app web**, aunque no hemos probado la recarga sin conexión. Guarda un archivo local si vas a trabajar sin conexión."
+      "h": "6153e1e226b3",
+      "t": "**Excalidraw indica soporte sin conexión para su app web.** Nuestro dibujo sobrevivió a una recarga con conexión, aunque no hemos probado recargar sin conexión."
     },
     "rev:excalidraw:qa[4][2]": {
       "h": "b263ba30e2c9",
@@ -559,6 +555,10 @@
     "hl:excalidraw[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
+      "h": "b3c6bdc555c6",
+      "t": "Un diagrama de flujo de clasificación de errores en tres pasos en Excalidraw después de arrastrar el cuadro Triage hacia arriba, con las flechas desde File report y hacia Ship fix todavía conectadas"
     }
   }
 }

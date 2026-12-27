@@ -189,8 +189,8 @@
       "t": "**मेहमान समय चुन सकते हैं।** वे Agent-Native Calendar में आपके उपलब्ध समय में से चुनते हैं।"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "66238042b524",
-      "t": "**सशुल्क बुकिंग लेने से पहले जाँच लें।** हम पुष्टि नहीं कर पाए कि Agent-Native Calendar से आप भुगतान ले सकते हैं या मेहमानों से अपने सवाल पूछ सकते हैं।"
+      "h": "32ac46b937d4",
+      "t": "**भुगतान संग्रह और कस्टम सवालों की पुष्टि नहीं हुई है।** हम पुष्टि नहीं कर सके कि Agent-Native Calendar आपको भुगतान लेने या मेहमानों से अपने स्वयं के सवाल पूछने देता है या नहीं।"
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -480,14 +480,6 @@
       "h": "f83d298e6751",
       "t": "ग्रेड नहीं दिया"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "Google की घोषणाओं से यह पता नहीं चलता कि हमने जिन महीनों की जाँच की, उनमें से हर महीने वेब पर Calendar तक कौन से अपडेट पहुँचे।"
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Development.st": {
-      "h": "5f1009f86533",
-      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
-    },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
       "h": "ae8725e99c92",
       "t": "हमने दोनों ऐप्स के लिए 5,000 काल्पनिक इवेंट्स के साथ परीक्षण तैयार किया, लेकिन पहला काम समय माप पाने से पहले यह Google Calendar में रुक गया। इसलिए हमारे पास अभी तुलना के लिए समय नहीं हैं।"
@@ -515,6 +507,14 @@
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "Agent-Native Calendar का चित्र हमारे वैकल्पिक Focus Blocks मॉड के साथ दिखाया गया है, किसी अंतर्निहित सुविधा के रूप में नहीं।"
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "b1905f1a3ccb",
+      "t": "Conflict Preview मॉड बजट मीटिंग से Design Critique को हटाने के लिए पहला विकल्प दोपहर 1 बजे दिखाता है। दूसरा विकल्प दोपहर 2 बजे है।"
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "83af58472a77",
+      "t": "हमारे Conflict Preview मॉड के साथ दिखाया गया है।"
     }
   }
 }

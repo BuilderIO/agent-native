@@ -245,16 +245,16 @@
       "t": "다른 앱이 제 Sibelius 악보를 열 수 있나요?"
     },
     "alt:sibelius:compat.body": {
-      "h": "4e7789f23d45",
-      "t": "**각 파트를 인쇄된 원본과 비교하세요.** 글꼴과 간격이 달라지면 가져온 페이지 나누기가 이동할 수 있어, 쉼표에 맞춰진 넘김 위치가 프레이즈 중간에 올 수 있습니다.\n\n각 파트에서 표시된 짧은 쉼표를 확인하세요."
+      "h": "227bf194d573",
+      "t": "**가져온 페이지 넘김은 문구 중간에서 밀릴 수 있습니다.** 글꼴과 간격이 다르면 휴지부에서 줄 바꿈이 멀어지고, MuseScore Studio의 Check page turns 모드는 남은 짧은 휴지부를 표시합니다."
     },
     "alt:sibelius:compat.evidence": {
       "h": "d0656f67dd64",
       "t": "MuseScore Studio MusicXML 가이드"
     },
     "alt:sibelius:compat.table.takeaway": {
-      "h": "92ee93fa58a1",
-      "t": "유료 Sibelius 버전이 끝나기 전에 **MusicXML과 참고용 PDF를 내보내고**, 실제 악보 하나로 먼저 시험해 보세요."
+      "h": "ed1c7c194da8",
+      "t": "**무료 앱 어느 것도 .sib 파일을 열지 못합니다.** 유료 Sibelius 에디션이 있을 때 MusicXML로 내보내세요. Sibelius First는 MusicXML을 내보낼 수 없습니다."
     },
     "alt:sibelius:compat.table.col[0]": {
       "h": "304cf500a52e",
@@ -289,8 +289,8 @@
       "t": "탭에 연결된 파트"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "549deef1a834",
-      "t": "가져온 Sibelius 악보 대부분은 악기 파트, 음표, 가사를 유지했지만, 일부는 단어를 잃거나 **악보 경고를 무시해야 했고** 음표 길이가 바뀌었습니다. 인쇄본과 비교해 음표, 단어, 페이지 넘김을 확인하세요."
+      "h": "344fb19c87c8",
+      "t": "가져온 Sibelius 악보 12개 중 8개는 파트, 음표와 가사를 유지했고, 하나는 가사 두 개를 잃었으며 **세 개는 경고를 무시했을 때만 열려** 일부 음표 길이가 바뀌었습니다."
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "1c0def104f41",
@@ -353,8 +353,8 @@
       "t": "파트를 인쇄하기 전에 무엇을 확인해야 하나요?"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.body": {
-      "h": "0dc4330a06d8",
-      "t": "**가사와 셈여림표를 확대해 확인하세요.** MuseScore Studio로 MusicXML을 가져왔을 때 이음줄과 셈여림표는 유지됐지만, “sempre”가 “pp” 위에 겹쳐 표시됐습니다. 이 악보는 이전 버전의 MuseScore에서 만든 것입니다. Sibelius에서 만든 악보는 아직 시험해 보지 않았습니다."
+      "h": "b0ccd1ed4bf3",
+      "t": "**가져온 단어와 강약 기호가 겹칠 수 있습니다.** MuseScore Studio로 MusicXML을 가져오자 슬러와 강약 기호는 넘어왔지만 “sempre”가 “pp” 위에 놓였습니다(파일은 더 이른 MuseScore 버전에서 왔고, 여기서 Sibelius 내보내기는 시도하지 않았습니다)."
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -397,8 +397,8 @@
       "t": "세 앱 모두 반복 마디, 첫째와 둘째 결말, 리허설 표시를 더합니다."
     },
     "cmp:sibelius:row:pdf-parts.note": {
-      "h": "8e0ef630b503",
-      "t": "MuseScore Studio는 모든 파트를 한 번에 각각 파일로 내보낼 수 있습니다. Sibelius 무료 버전은 PDF를 내보내지 못합니다. Sibelius Artist가 가능한지는 Avid 자체 페이지가 서로 달라 사기 전에 확인하세요. LilyPond 파일은 악보와 각 파트를 별도 책으로 담을 수 있고 각 책은 자체 PDF로 인쇄됩니다."
+      "h": "9710a581137d",
+      "t": "MuseScore Studio는 모든 파트를 한 번에 각각의 파일로 내보낼 수 있습니다. Sibelius First는 PDF를 내보낼 수 없고, Avid 자체 페이지들은 Artist가 가능한지를 두고 의견이 갈립니다. LilyPond는 각 파트를 자체 책으로 설정하면 별도 PDF를 인쇄합니다."
     },
     "cmp:sibelius:row:transpose.note": {
       "h": "4979d51b8052",
@@ -413,8 +413,8 @@
       "t": "Sibelius에서는 유료 버전이 필요합니다. LilyPond는 MIDI 출력을 포함하면 악보에서 MIDI 파일을 만듭니다."
     },
     "cmp:sibelius:row:musicxml.note": {
-      "h": "ba548d41d556",
-      "t": "가져온 뒤 음표, 간격, 페이지 넘김을 확인하세요. Sibelius에서 MusicXML을 내보내려면 유료 에디션이 필요합니다. 무료 에디션에서는 파일을 열기만 할 수 있습니다. LilyPond로 옮긴 악보 대부분은 손봐야 했고, Frescobaldi의 MusicXML 내보내기는 실험 단계입니다."
+      "h": "2afd8a084a33",
+      "t": "MusicXML을 내보내는 것은 유료 Sibelius 에디션뿐이며 Sibelius First는 열기만 합니다. 가져온 음표, 간격과 페이지 넘김은 밀릴 수 있고 LilyPond로 옮긴 악보 대부분은 수리가 필요했으며, Frescobaldi의 MusicXML 내보내기는 실험적입니다."
     },
     "cmp:sibelius:row:page-turns.note": {
       "h": "86e28937413e",
@@ -517,8 +517,8 @@
       "t": "옮긴 뒤 제 파트에 왜 페이지가 하나 더 필요한가요?"
     },
     "cmp:sibelius:qa[3][1]": {
-      "h": "35c897d0d9f8",
-      "t": "**먼저 간격을 확인하세요.** MusicXML에서 가져온 페이지 나누기가 있어도 글꼴과 간격이 달라 줄이 새 페이지로 밀릴 수 있습니다. 옛 인쇄물과 비교한 뒤 스태프 간격을 조정하거나 자기 나누기를 더하세요."
+      "h": "ef63cb0891ed",
+      "t": "**글꼴과 간격이 다르면 줄이 여분 페이지로 밀려납니다**. MusicXML이 페이지 줄 바꿈을 유지해도 마찬가지입니다. 오선 간격을 조정하거나 수동 줄 바꿈을 배치하면 레이아웃을 되돌릴 수 있습니다."
     },
     "cmp:sibelius:qa[3][2]": {
       "h": "55da71e0a8a4",
@@ -565,8 +565,8 @@
       "t": "제 Sibelius 악보는 옮긴 뒤에도 남을까요?"
     },
     "cmp:sibelius:qa[7][1]": {
-      "h": "caa533d1e479",
-      "t": "**리허설 전에 파트를 확인하세요.** 유료 Sibelius 에디션에서 MusicXML로 내보내 MuseScore Studio에서 여세요. 페이지 넘김이 쉼표에 맞춰져 있다가 프레이즈 중간으로 옮겨질 수 있으므로 음표와 간격을 원본과 비교하세요.\n\n공연 일주일 전에 옮기지는 마세요. 이미 리허설 중인 곡에는 인쇄된 Sibelius 파트를 사용하세요.\n\n양방향으로 옮겨 본 한 사람은 잘되지 않았다고 했으므로, 전환을 결정하기 전에 실제 악보 하나로 시험하세요."
+      "h": "a4f9d1917434",
+      "t": "**대부분의 음표는 넘어오지만 간격과 일부 가사나 리듬은 밀릴 수 있습니다.** Sibelius MusicXML 악보 12개 중 8개가 MuseScore Studio에서 일치했고, 하나는 가사 두 개를 잃었으며, 세 개는 경고를 무시한 뒤 음표 길이가 바뀌었습니다.\n\n글꼴이 다르면 페이지 넘김이 휴지부에서 멀어질 수도 있고, Sibelius와 MuseScore 사이를 왕복해 본 한 음악가는 거의 성공하지 못했습니다."
     },
     "cmp:sibelius:qa[7][2]": {
       "h": "80cb2865f5d8",
@@ -587,14 +587,6 @@
     "cmp:sibelius:link[3]": {
       "h": "1a721b262acd",
       "t": "Sibelius: 슬러 가이드"
-    },
-    "gr:alternatives/sibelius:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "Scoring Notes에 따르면 확인한 12개월 중 8개월에 Sibelius 업데이트가 있었습니다. 나머지 네 달에 소규모 패치가 있었는지는 확인할 수 없어 등급을 매기지 않았습니다."
-    },
-    "gr:alternatives/sibelius:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
     },
     "gr:alternatives/sibelius:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",

@@ -85,8 +85,8 @@
       "t": "**請在離線前儲存 PNG 或 SVG**，因為沒有網路連線時，編輯器無法重新載入。它沒有 PDF 選項，日後編輯時也需要 DOT 文字。"
     },
     "rev:graphviz:v.bad[3]": {
-      "h": "7363071f9e9d",
-      "t": "**大型圖表先試畫一部分。**有位使用者在 2022 年回報，大型圖表無法在網頁編輯器中開啟。"
+      "h": "7e39f6df81ed",
+      "t": "**非常大的地圖可能在瀏覽器中失敗。**一個人在 2022 年回報，大型圖表在網頁編輯器中無法開啟。"
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -157,8 +157,8 @@
       "t": "我可以在 Graphviz Online 和 OmniGraffle 之間移動圖表嗎？"
     },
     "rev:graphviz:compat.body": {
-      "h": "9b94c9586fea",
-      "t": "OmniGraffle 沒有把 DOT 列為匯出格式。反過來說，**在把整張地圖搬過去之前，先在 OmniGraffle 試一份小型 DOT 檔案**。"
+      "h": "4359ee24dd95",
+      "t": "OmniGraffle 沒有把 DOT 列為匯出格式。反過來說，**OmniGraffle 表示部分支援 DOT**，而我們在沒有 Omni 帳戶的情況下試用的那一個 DOT 檔案無法開啟。"
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -193,8 +193,8 @@
       "t": "我們的檔案無法開啟"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "50c83a8dbaa0",
-      "t": "OmniGraffle 只列出部分 DOT 語言的支援。我們的 DOT 檔案在那裡無法開啟，因此搬移整張地圖前，請先測試一個小範例。"
+      "h": "6919558da9d8",
+      "t": "OmniGraffle 表示只支援 DOT 語言的一部分。我們在沒有 Omni 帳戶的情況下試用的那一個 DOT 檔案無法開啟，而且我們無法判斷原因。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -225,8 +225,8 @@
       "t": "Graphviz Online 中的相同城市，彼此拉開距離，讓圓圈不會互相碰到"
     },
     "rev:graphviz:story:arrange.b[2].t[0]": {
-      "h": "a943b481d385",
-      "t": "繼續之前，不妨試試幾種版面配置。您可以切換版面配置，不必編輯清單。"
+      "h": "3fd358830aad",
+      "t": "你可以從 Engine 選單切換版面配置，不必編輯 DOT 清單。"
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
       "h": "08d1a4661784",
@@ -249,8 +249,8 @@
       "t": "Graphviz Online 能畫出好用的流程圖嗎？"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "a09223a552aa",
-      "t": "**分享流程圖前，請檢查每條路徑。**線條可能穿過標題或繞遠路，因此手動擺放方框，能讓團隊間的交接更清楚。"
+      "h": "74c6a23e861c",
+      "t": "**線條可能會穿過標題，或繞很遠的路。** 在手動編輯器中手動擺放方塊，可以讓團隊之間的流程圖交付更清楚。"
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -276,10 +276,6 @@
       "h": "5994d54ef318",
       "t": "**如果您需要尺規、參考線和繪圖比例，請選擇 OmniGraffle。** Graphviz Online 不允許您拖曳圖形來定位，不過 Graphviz 文件說明了如何在某些版面配置中用座標固定位置。"
     },
-    "rev:graphviz:story:exact.b[1].img[0].alt": {
-      "h": "2486a80c1d9f",
-      "t": "OmniGraffle 自己展示的側邊面板圖片，標誌旁有單位、比例、格線和自動版面設定"
-    },
     "rev:graphviz:story:exact.credit[0]": {
       "h": "c707ee4ecc24",
       "t": "來源："
@@ -301,8 +297,8 @@
       "t": "**您可以隱藏 DOT 文字，讓地圖佔滿整個視窗。** 圓形版面配置方便您從外圍城市沿著路線追蹤。"
     },
     "rev:graphviz:story:share.b[1].img[0].alt": {
-      "h": "b9ee7d6b174f",
-      "t": "Graphviz Online 隱藏文字後的畫面，城市圍成一圈，航空路線填滿視窗"
+      "h": "58300d39f7bf",
+      "t": "Graphviz Online 隱藏文字後，顯示城市圓環圖和航空路線。格式從 SVG 切換成 PNG，圖片變得大很多，再切回原本格式。"
     },
     "rev:graphviz:story:share.b[2].t[0]": {
       "h": "dc1678180944",
@@ -393,8 +389,8 @@
       "t": "如果我的圖表很大呢？"
     },
     "rev:graphviz:qa[4][1]": {
-      "h": "aad11f3ff2fd",
-      "t": "**先試試其中一部分。**有人在 2022 年回報，大型圖表無法在網頁編輯器中載入。"
+      "h": "3626b0e570ab",
+      "t": "**非常大的圖表可能會在瀏覽器中失敗。** 一名使用者在 2022 年回報，一張大型圖表在網頁編輯器中無法運作。"
     },
     "rev:graphviz:qa[4][2]": {
       "h": "735292d5db0b",
@@ -405,8 +401,8 @@
       "t": "Graphviz Online 一定會使用最新版的 Graphviz 嗎？"
     },
     "rev:graphviz:qa[5][1]": {
-      "h": "01d399713245",
-      "t": "**網頁編輯器內含自己的 Graphviz 副本。**繪圖引擎推出新版本後，網站不會自動更新，必須等編輯器更新內含的副本。如果您在網頁編輯器和安裝版之間切換，請再次檢查版面。"
+      "h": "6623e90a77e7",
+      "t": "**網頁編輯器內含 Graphviz 的一份副本。** 繪圖引擎的新版本不會改變網站，直到編輯器更新其副本為止，因此網頁編輯器和已安裝版本之間的版面可能不同。"
     },
     "rev:graphviz:qa[5][2]": {
       "h": "3491e4c88e9f",
@@ -583,6 +579,10 @@
     "rev:graphviz:slides[3].clip.alt": {
       "h": "193ca7001e06",
       "t": "在 Graphviz Online 中使用 fdp 引擎排成網路的航空路線，左側是 DOT 文字，右側是圖形。拖曳會在框內平移整個網路，然後移回起點。"
+    },
+    "rev:graphviz:story:exact.clip.alt": {
+      "h": "3d344c28721d",
+      "t": "Graphviz Online 中一份虛構的渡輪路線清單。在 Engine 選單中選 circo 會重新繪製地圖，Harbor 置於中間，其他停靠站圍繞在四周。地圖會被移動再放回去，接著 dot 會帶回第一種版面。"
     }
   }
 }

@@ -1,6 +1,5 @@
-import { clipSlide, zenScroll } from "../clips";
 import type { AlternativesGuide } from "../types";
-import { libraryOfCongress, works } from "../works";
+import { libraryOfCongress } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const arcAlternatives: AlternativesGuide = {
@@ -8,7 +7,7 @@ export const arcAlternatives: AlternativesGuide = {
   credits: [
     libraryOfCongress("https://www.loc.gov/item/2011630340/"),
     {
-      text: "Brave’s Shields panel shows 0 blocked because this is our own test page.",
+      text: "On our two sample pages, Brave’s Shields panel shows 5 items blocked on Harbor Ferries and 0 on Larkhollow Journal.",
     },
   ],
   lead: "Arc no longer opens websites on a Mac or Windows PC, but you may have years of tabs on your computer. **Can Zen or Brave bring back the way you worked?**",
@@ -19,15 +18,7 @@ export const arcAlternatives: AlternativesGuide = {
       "Arc put tabs in a sidebar and sorted them into spaces. **The Mac and Windows apps have stopped working.**",
     good: "**It made a tab something you keep or let go.** Pinned tabs stayed, the rest cleared themselves away, and each part of your life had its own space.",
     bad: "**It needed an account, and its maker moved on.** Active development stopped long before the end. A few people never got past the sign-up screen.",
-    slides: [
-      {
-        src: "/store-preview/guides/arc/arc-library.webp",
-        alt: "Arc’s Library with Downloads selected and Easels, Spaces and Boosts in the sidebar",
-        source: "https://arc.net/",
-        width: 2568,
-        height: 1824,
-      },
-    ],
+    slides: [],
     review: {
       intro:
         "**Arc’s self-tidying sidebar and spaces are what people miss**, and with the apps shut down, the job now is getting your tabs out.",
@@ -75,7 +66,7 @@ export const arcAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can you rescue the passwords you saved in Arc?",
-          a: "**Possibly, but not from Arc’s list of links, which leaves them out.** The Browser Company says Dia can import them from an installed copy of Arc. Zen’s import code also covers passwords, but we haven’t tried that import. Check your sign-ins before you remove Arc.",
+          a: "**Possibly, but not from Arc’s list of links, which leaves them out.** The Browser Company says Dia can import them from an installed copy of Arc. Zen’s import code also covers passwords, but that import hasn’t been tried, so sign-ins may not come with you.",
           sources: [
             ["Arc’s farewell page", "https://arc.net/"],
             [
@@ -103,33 +94,32 @@ export const arcAlternatives: AlternativesGuide = {
   },
   apps: {
     zen: {
+      keepsWindow: true,
       intro:
         "An open-source browser built on Firefox with **a sidebar, spaces and link previews** that Arc users will recognize.",
       good: "**Your projects can keep their spaces.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. Zen says you can give each space its own sign-ins and open a link over the page you’re reading.",
       bad: "**Your Chrome extensions stay behind.** Zen uses Firefox add-ons and has no phone app. Zen says protected video such as Netflix won’t play in the Mac and Windows release we reviewed.",
       slides: [
         {
-          src: "/store-preview/apps/zen.webp",
-          alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
-          width: 2176,
-          height: 1360,
-          credit: [works.blueMarble, works.earthrise],
+          src: "/store-preview/guides/arc/zen-spaces.webp",
+          alt: "Zen’s Manage Spaces screen, showing a Personal space and a Work space with different tabs open in each",
+          width: 1440,
+          height: 900,
         },
-        clipSlide(zenScroll),
       ],
       review: {
         intro:
           "**Zen is the closest thing to Arc you can still install**, as long as you can live without your Chrome extensions.",
         good: [
-          "**Your pinned tabs can come with you.** Zen’s release notes and code describe an import for spaces, pinned tabs, folders and tab names, though we couldn’t try it ourselves.",
+          "**Your pinned tabs can come with you.** Zen says it imports Arc spaces, pinned tabs, folders and tab names, though that import hasn’t been tried.",
           "**Links still go where they belong.** Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control.",
           "**You can still peek at a link.** In a pinned tab, a link to another site opens over the page. Close the panel to return to what you were reading.",
           "**You can start with an ad blocker.** The full uBlock Origin can be installed during setup, preselected when available.",
         ],
         bad: [
           "**Your Chrome extensions stay behind.** Many have a Firefox version, but not all. One person who moved and stayed says the extensions are sometimes worse.",
-          "**Keep a second browser for Netflix.** Zen says Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the Mac and Windows release we reviewed. Its notes put the fix in the preview version.",
-          "**Check the sites you use every day.** One person went back to Arc because interactive sites looked wrong in Zen. Another says Zen sometimes uses up their memory.",
+          "**Netflix needs another browser.** Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the Mac and Windows release we reviewed, and Zen’s notes put the fix in the preview version.",
+          "**Interactive sites looked wrong in Zen for one person who went back to Arc, and Zen sometimes uses up memory for another.**",
         ],
         quotes: [
           {
@@ -209,10 +199,10 @@ export const arcAlternatives: AlternativesGuide = {
           height: 900,
         },
         {
-          src: "/store-preview/guides/google-chrome/brave-shields.webp",
-          alt: "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked",
-          width: 1440,
-          height: 900,
+          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=6cf9374530",
+          alt: "Brave with the Shields panel open over a local schedule page, showing Shields up, 5 trackers, ads, and more blocked, and the expanded advanced options",
+          width: 1280,
+          height: 800,
         },
         {
           src: "/store-preview/guides/google-chrome/brave-shields-options.webp",
@@ -230,7 +220,7 @@ export const arcAlternatives: AlternativesGuide = {
           "**You don’t need an extension to block ads.** Brave says Shields blocks third-party ads and trackers by default.",
         ],
         bad: [
-          "**Check how you open work links.** Brave can send a link to a container, but only after you turn on its experimental “Enable Traffic Control” flag, which is off by default.",
+          "**Work links open in containers only behind an experimental flag.** Brave can send a link to a container, but “Enable Traffic Control” is off by default, so you turn it on first.",
           "**Arc spaces don’t come across.** Arc’s list of links is the way back to the pages you need, rebuilt into Brave tab groups.",
           "**You may still see ads on the start page.** One person says that was enough to make them leave.",
         ],

@@ -45,12 +45,12 @@
       "t": "Recursos"
     },
     "rev:photocraft:tradeoff": {
-      "h": "46b07b247503",
-      "t": "**Confira suas ações de retoque antes de trocar.** Curvas, máscaras e modos de mesclagem atendem às tarefas diárias de ajuste de cor, mas os plug-ins do Photoshop não carregam e um comando incompatível pode interromper uma ação."
+      "h": "52752550e80d",
+      "t": "**Um comando não suportado pode parar uma ação do Photoshop.** O PhotoCraft cobre o trabalho diário de cor com Curves, máscaras e modos de mesclagem, mas plug-ins do Photoshop não carregam."
     },
     "rev:photocraft:takeaway": {
-      "h": "1a6b71f8d763",
-      "t": "**Experimente o PhotoCraft para projetos pessoais ou como um segundo editor de PSD.** Ele está em alfa inicial, então salve com frequência, guarde seus originais e confira os resultados antes de compartilhar.\n\n**Mantenha o Photoshop para plug-ins, recortes limpos, Generative Fill ou Smart Objects deformados.** Nossa imagem substituta perdeu a deformação e saiu plana."
+      "h": "e226c31f420f",
+      "t": "**O PhotoCraft funciona bem como segundo editor de PSD para projetos pessoais.** Ele está em alfa inicial, e usuários relatam travamentos durante a edição.\n\n**Mantenha o Photoshop para plug-ins, recortes limpos, Generative Fill ou Smart Objects deformados.** Nossa imagem substituta perdeu a deformação e saiu plana."
     },
     "rev:photocraft:activity": {
       "h": "fe7af1f4f9a4",
@@ -73,8 +73,8 @@
       "t": "**PhotoCraft é gratuito e de código aberto, sem necessidade de conta.** Você pode trabalhar offline no Mac, Windows e Linux."
     },
     "rev:photocraft:v.bad[0]": {
-      "h": "0a15607b97bf",
-      "t": "**Salve com frequência e mantenha o original.** Há relatos de travamentos durante a edição, inclusive ao mesclar camadas, e de lentidão nos menus e ajustes."
+      "h": "ccb9eae94774",
+      "t": "**Usuários relatam travamentos durante a edição**, inclusive ao mesclar camadas. Alguns também relatam menus e ajustes lentos."
     },
     "rev:photocraft:v.bad[1]": {
       "h": "88bfb781e9a4",
@@ -96,22 +96,6 @@
       "h": "0d9b4467aa8f",
       "t": "Uma cena inventada de porto aberta no PhotoCraft com uma camada de ajuste de Brilho e Contraste. Arrastar Brilho de 0 para 64 clareia a imagem; depois, arrastá-lo de volta para 0 restaura o estado inicial."
     },
-    "rev:photocraft:slides[1].alt": {
-      "h": "71c70eb396e8",
-      "t": "Traços com cantos visíveis acima de uma onda suave no PhotoCraft"
-    },
-    "rev:photocraft:slides[2].alt": {
-      "h": "06dad348b9e9",
-      "t": "Uma coruja com boa parte do fundo ainda visível no PhotoCraft"
-    },
-    "rev:photocraft:slides[3].alt": {
-      "h": "315eff785501",
-      "t": "Preenchimento de uma forma de folha em um estudo de tinta inventado no PhotoCraft."
-    },
-    "rev:photocraft:slides[3].clip.alt": {
-      "h": "315eff785501",
-      "t": "Preenchimento de uma forma de folha em um estudo de tinta inventado no PhotoCraft."
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "Um cartaz espacial em camadas aberto no PhotoCraft com o painel Camadas visível"
@@ -121,20 +105,20 @@
       "t": "O mesmo cartaz espacial em camadas aberto no Photoshop"
     },
     "rev:photocraft:ps[0].alt": {
-      "h": "71c70eb396e8",
-      "t": "Traços com cantos visíveis acima de uma onda suave no PhotoCraft"
+      "h": "cde75b703f3f",
+      "t": "O PhotoCraft manteve grande parte do fundo ao redor da coruja depois de um clique"
     },
     "rev:photocraft:ps[1].alt": {
-      "h": "f06e94cf71f2",
-      "t": "Traços suaves acima de uma onda suave no Photoshop"
+      "h": "41b5f4c2f84b",
+      "t": "O Photoshop removeu o fundo ao redor da coruja com um clique"
     },
     "rev:photocraft:perf": {
-      "h": "0e1ad4bacdb3",
-      "t": "**O Compositor exportou um PNG em tamanho real em cerca de metade do tempo** que o PhotoCraft levou no mesmo Mac. Para abrir e salvar um PSD em camadas, a diferença foi de menos de meio segundo para os dois lados."
+      "h": "562314cf48bf",
+      "t": "**O Compositor exportou um PNG em tamanho completo em cerca de metade do tempo** que o PhotoCraft levou no mesmo Mac. O Compositor também abriu e salvou um PSD em camadas mais rápido, por menos de meio segundo por tarefa."
     },
     "rev:photocraft:method[0][0]": {
-      "h": "36e156d1f184",
-      "t": "Em um plano anual nos EUA, o Photoshop custa $22.99 por mês sozinho ou $19.99 por mês com o Lightroom. Se o PhotoCraft parecer lento, confira as configurações da placa de vídeo e da memória."
+      "h": "8eb67fccb978",
+      "t": "Em um plano anual nos EUA, o Photoshop custa $22.99 por mês sozinho ou $19.99 por mês com o Lightroom."
     },
     "rev:photocraft:method[1][0]": {
       "h": "1c48a9b2eb7d",
@@ -225,8 +209,8 @@
       "t": "Seus PSDs antigos vão ficar iguais?"
     },
     "rev:photocraft:compat.body": {
-      "h": "8ffc532706db",
-      "t": "**Texto, Níveis e Curvas ficaram corretos em nossas amostras pequenas para Mac.** Confira máscaras, preenchimentos de padrão, camadas de Matiz/Saturação, recortes com modos de mesclagem, arquivos de 32 bits e pranchetas antes de trocar."
+      "h": "515b848a9d2e",
+      "t": "**Texto, Níveis e Curvas pareceram corretos em nossas pequenas amostras no Mac.** Máscaras, padrões, Matiz/Saturação e clipping com modos de mesclagem apresentaram diferenças.\n\nA comparação de cores exclui arquivos de 32 bits e pranchetas."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -237,24 +221,8 @@
       "t": "Os traços de pincel ficam suaves?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "75717288d7a7",
-      "t": "**Pincéis grandes e macios produziram traços suaves, mas curvas rápidas feitas com um pincel pequeno e duro ficaram angulares.** Se você faz traços ou letras à mão, experimente sua caneta primeiro, pois usamos apenas um mouse."
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
-      "h": "a3deba6c417a",
-      "t": "Um traço suave com três voltas acima de uma onda suave no Photoshop"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[1].alt": {
-      "h": "893b52e96699",
-      "t": "As mesmas voltas com cantos visíveis acima de uma onda igualmente suave no PhotoCraft"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].alt": {
-      "h": "d41af8499c65",
-      "t": "Uma visão aproximada dos traços do PhotoCraft, feitos de pequenos segmentos retos"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].detail": {
-      "h": "949eb4bfafb9",
-      "t": "de perto"
+      "h": "9f86671ec5e0",
+      "t": "**Pincéis grandes e macios produziram traços suaves, mas curvas rápidas com um pincel pequeno e duro saíram angulosas.** Usamos apenas um mouse."
     },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
@@ -281,26 +249,10 @@
       "t": ", um editor gratuito que removeu quase todo o fundo atrás da mesma coruja."
     },
     "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "16c3c03b2ac5",
-      "t": "Uma coruja recortada com precisão no Photoshop, com a máscara da camada visível no painel Propriedades"
+      "h": "69afae2c877d",
+      "t": "A coruja no PhotoCraft depois de desenhar uma caixa ao redor dela, com partes do fundo ainda visíveis atrás da cabeça e entre as orelhas"
     },
     "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "26613805c34c",
-      "t": "um clique"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].alt": {
-      "h": "1f98bc2940c9",
-      "t": "A mesma coruja no PhotoCraft após um clique, com a maior parte do fundo ainda junto"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].detail": {
-      "h": "26613805c34c",
-      "t": "um clique"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].alt": {
-      "h": "69afae2c877d",
-      "t": "A coruja no PhotoCraft após desenhar uma caixa ao redor dela, com o fundo ainda atrás da cabeça e entre as orelhas"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].detail": {
       "h": "498b3f19aa47",
       "t": "com uma caixa"
     },
@@ -501,8 +453,8 @@
       "t": "Um ajuste de cor vai ficar igual no Photoshop?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "4f677ffdb0cf",
-      "t": "**Confira as camadas de ajuste antes de devolver um PSD.** Nos apps para Mac, um ajuste de Matiz/Saturação ficou quase idêntico, mas outro arquivo apresentou uma diferença de cor visível."
+      "h": "0f8bc585bfda",
+      "t": "**Camadas de ajuste podem alterar a cor na importação.** Nos apps para Mac, um ajuste de Matiz/Saturação ficou quase idêntico, mas outro arquivo apresentou uma diferença de cor visível."
     },
     "rev:photocraft:st:color-adjustments.img[0].alt": {
       "h": "d849865cbf24",
@@ -787,6 +739,14 @@
     "hl:photocraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:photocraft:ps[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:photocraft:ps[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     }
   }
 }

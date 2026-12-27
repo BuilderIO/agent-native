@@ -29,8 +29,8 @@
       "t": "**どちらのアプリにも写真をドロップできますが、設定はTinyPNGが自動で選びます。** Squooshでは、画質を調整しながら圧縮後の画像と元の画像を比べられます。"
     },
     "rev:squoosh:result": {
-      "h": "6f4eacaeedca",
-      "t": "写真がページに必要なサイズより大きい場合は、画質を下げる前にサイズを変更してください。細部は実際に表示されるサイズで確認し、出力サイズにも注意しましょう。画質を100%にすると、元のファイルより大きくなることがあります。"
+      "h": "f75a80488744",
+      "t": "画質を下げる前に横長写真をリサイズすると、ぼやけを少なくしてバイト数を大きく減らせることが多い。画質を 100% に上げると、元のファイルより大きくなることがある。"
     },
     "rev:squoosh:snag": {
       "h": "235c2f0a007e",
@@ -93,8 +93,8 @@
       "t": "Squooshで架空の画像 harbor-photo.png を開いています。ResizeをオンにしてWidthを640から320に変更すると、Heightが240に更新され、出力サイズが3.83 kBから1.91 kBに減ります。次にResizeをオフにすると、最初の状態に戻ります。"
     },
     "rev:squoosh:perf": {
-      "h": "204652e09133",
-      "t": "**WebP は MAZANOKE が速く、大きな PNG では Squoosh の Browser PNG がはるかに速いです。** Squoosh はすべてのピクセルを保持しますが、MAZANOKE は色を減らし、サイズが 3 分の 1 のファイルにします。\n\nOxiPNG が大きな画像で止まる場合は Browser PNG を試してください（当社では止まりました）。遅い PNG エクスポートが MAZANOKE のグレードを下げました。TinyPNG は自社サーバーで動作するため計測していません。"
+      "h": "d0bfb86c0695",
+      "t": "MAZANOKEが3つの処理をすべて最速で完了しました。JPEGの圧縮は1.1秒で、Squooshの3.2秒、TinyPNGの25.1秒と比べてはるかに速いものでした。PNGではTinyPNGがSquooshを上回り、5.3秒対6.8秒でした。以前のテストでは変換のみを対象とし、TinyPNGは除外されていたため、PNGの書き出しが遅かったMAZANOKEの評価は低くなっていました。"
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -121,8 +121,8 @@
       "t": "用意するもの"
     },
     "rev:squoosh:compat.table.takeaway": {
-      "h": "6984d7ccd61f",
-      "t": "元の写真は残しておき、開けない場合は先にJPEG形式のコピーを書き出してください。"
+      "h": "5213e58a46ac",
+      "t": "**HEIC のサポートはブラウザーに依存し、SVG は平たいピクセルとして保存される。** 先に JPEG のコピーをエクスポートすると、Chrome の HEIC の欠落を回避できる。"
     },
     "rev:squoosh:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "OxiPNG/WebPなら透明度を保持"
     },
     "rev:squoosh:compat.table.row[2].c[1]": {
-      "h": "f88e31f0e954",
-      "t": "**JPEG では透明な背景を保持できません**。「Reduce palette」がオンの場合は、保存する前に輪郭と色を確認してください。"
+      "h": "700b9b86b7f3",
+      "t": "**JPEG では透明な背景を保持できない。** Reduce palette をオンにすると色数が減り、柔らかい縁にバンディングが出ることがある。"
     },
     "rev:squoosh:story:quality.heading": {
       "h": "1e5ec8d296b9",
@@ -177,8 +177,8 @@
       "t": "ロゴの透明な背景は保てますか？"
     },
     "rev:squoosh:story:transparent.b[0].t[0]": {
-      "h": "fc0a6fe8a757",
-      "t": "**透過背景を保つには OxiPNG または WebP を使いましょう。** JPEG は透過を保存できません。「Reduce palette」をオンにすると、なめらかな影やグラデーションに縞模様が出ることがあるため、保存前に実寸で端を確認してください。私たちが作った透過ロゴは、OxiPNG では 46.8 kB から 21.3 kB に、ロスレス WebP では 18.1 kB になり、すべてのピクセルで元の透過度が保たれていました。"
+      "h": "97568a4f75c8",
+      "t": "**OxiPNG とロスレス WebP はすべてのピクセルで同じ透明度を保持した**（46.8 kB のロゴを 21.3 kB と 18.1 kB に圧縮）。JPEG は透明度を失い、Reduce palette をオンにすると柔らかい影やグラデーションにバンディングが出ることがある。"
     },
     "rev:squoosh:story:many-images.heading": {
       "h": "7d1b5f3479af",
@@ -412,21 +412,13 @@
       "h": "5f1009f86533",
       "t": "公開記録なし"
     },
-    "gr:reviews/squoosh:TinyPNG:Performance.s": {
-      "h": "76f15527305c",
-      "t": "TinyPNG は圧縮のために写真をアップロードしますが、Squoosh はブラウザ内で処理します。そのため、比較では一方のアプリだけにアップロード時間が加わります。"
-    },
-    "gr:reviews/squoosh:TinyPNG:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
     "rev:squoosh:method[3][0]": {
       "h": "3265412cc73b",
       "t": "Google は Google LLC の商標です。このレビューは Google の推奨を受けておらず、Google との提携関係もありません。"
     },
     "rev:squoosh:compat.body": {
-      "h": "697c1db2c301",
-      "t": "**AVIF または JPEG XL に変換する前に、コピーを保存しておきましょう。** Squoosh では JPEG XL が現在もベータ版と表示されています。また、AVIF に切り替えた際にメモリエラーが出たという Android ユーザーの報告もあります。"
+      "h": "02b225b4d8ff",
+      "t": "**AVIF と JPEG XL には Squoosh での粗い部分がある。** Squoosh では JPEG XL はまだベータと表示されており、Android ユーザー1人が AVIF に切り替えた際にメモリエラーを報告した。"
     },
     "rev:squoosh:compat.table.row[3].c[0]": {
       "h": "b4a94b7abf29",
@@ -529,8 +521,8 @@
       "t": "TinyPNG の無料ウェブサイトは 5 MB までですが、開発者向けツールでは最大 500 MB まで処理できます（月500枚まで無料）。Squoosh に上限はありませんが、スマートフォンでは大きな AVIF の書き出しがメモリ制限に達することがあります。"
     },
     "rev:squoosh:note:convert-to-jpeg-xl": {
-      "h": "7f9a7d047200",
-      "t": "どちらも JPEG XL に変換できます。Squoosh では JPEG XL が現在もベータ版と表示されているため、古いブラウザー向けに JPEG のコピーを残しておきましょう。"
+      "h": "feb0aea19551",
+      "t": "どちらも JPEG XL に変換できる。Squoosh では JPEG XL はまだベータと表示されており、古いブラウザーでは開けないことがある。"
     },
     "hl:squoosh[0].text": {
       "h": "347604a87c15",
@@ -569,8 +561,8 @@
       "t": " Mod。青い背景は Mod によるプレビュー合成で、Squoosh の標準的な透過書き出しではありません。"
     },
     "rev:squoosh:story:transparent.b[3].t[0]": {
-      "h": "2f9cd12a12ce",
-      "t": "透過ロゴを JPEG で使う必要があるサイトでは、Agent-Native の任意の Choose background Mod を使うと、書き出し前に指定した16進カラーの背景にロゴを合成できます。Squoosh はピクセル画像として保存し、編集可能なベクターは保持しないため、SVG を取り込んだ場合は元のファイルを残しておきましょう。"
+      "h": "a2beb1d78c91",
+      "t": "サイトで透明なロゴに JPEG が必要な場合、Agent-Native のオプションの Choose background mod で、エクスポート前にロゴを正確な16進数カラーに合成できる。Squoosh はインポートした SVG を編集可能なベクターではなく、平たいピクセル画像として保存する。"
     },
     "rev:squoosh:story:transparent.b[4].img[0].alt": {
       "h": "2b5004d340bf",

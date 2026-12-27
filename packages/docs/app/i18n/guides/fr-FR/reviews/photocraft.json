@@ -45,12 +45,12 @@
       "t": "Fonctionnalités"
     },
     "rev:photocraft:tradeoff": {
-      "h": "46b07b247503",
-      "t": "**Vérifiez vos retouches avant de changer d’outil.** Les courbes, les masques et les modes de fusion couvrent les retouches couleur courantes, mais les plug-ins Photoshop ne se chargent pas et une commande non prise en charge peut interrompre une action."
+      "h": "52752550e80d",
+      "t": "**Une commande non prise en charge peut arrêter une action Photoshop.** PhotoCraft couvre le travail couleur quotidien avec Curves, les masques et les modes de fusion, mais les plugins Photoshop ne se chargeront pas."
     },
     "rev:photocraft:takeaway": {
-      "h": "1a6b71f8d763",
-      "t": "**Essayez PhotoCraft pour des projets personnels ou comme second éditeur PSD.** Il est en alpha précoce, enregistrez donc souvent, gardez vos originaux et vérifiez les résultats avant de partager.\n\n**Gardez Photoshop pour les plug-ins, les détourtages propres, Generative Fill ou les Smart Objects déformés.** Notre image de remplacement a perdu la déformation et est sortie plate."
+      "h": "e226c31f420f",
+      "t": "**PhotoCraft fonctionne bien comme second éditeur PSD pour des projets personnels.** Il est en alpha précoce, et les utilisateurs signalent des plantages pendant l’édition.\n\n**Gardez Photoshop pour les plugins, des détourages propres, Generative Fill ou des objets dynamiques déformés.** Notre image de remplacement a perdu la déformation et est ressortie plate."
     },
     "rev:photocraft:activity": {
       "h": "fe7af1f4f9a4",
@@ -73,8 +73,8 @@
       "t": "**PhotoCraft est gratuit et open source, sans compte requis.** Vous pouvez l’utiliser hors ligne sur Mac, Windows et Linux."
     },
     "rev:photocraft:v.bad[0]": {
-      "h": "0a15607b97bf",
-      "t": "**Enregistrez souvent et gardez l’original.** Des utilisateurs signalent des plantages pendant la retouche, notamment lors de la fusion de calques, ainsi que des ralentissements dans les menus et les réglages."
+      "h": "ccb9eae94774",
+      "t": "**Les utilisateurs signalent des plantages pendant l’édition**, y compris lors de la fusion de calques. Certains signalent aussi des menus et des réglages lents."
     },
     "rev:photocraft:v.bad[1]": {
       "h": "88bfb781e9a4",
@@ -96,22 +96,6 @@
       "h": "0d9b4467aa8f",
       "t": "Une scène de port fictive ouverte dans PhotoCraft avec un calque de réglage Luminosité et contraste. Faire passer Luminosité de 0 à 64 éclaircit l’image, puis la ramener à 0 rétablit l’image de départ."
     },
-    "rev:photocraft:slides[1].alt": {
-      "h": "71c70eb396e8",
-      "t": "Des boucles aux angles visibles au-dessus d’une vague lisse dans PhotoCraft"
-    },
-    "rev:photocraft:slides[2].alt": {
-      "h": "06dad348b9e9",
-      "t": "Un hibou dont le fond reste largement visible dans PhotoCraft"
-    },
-    "rev:photocraft:slides[3].alt": {
-      "h": "315eff785501",
-      "t": "Remplissage d’une forme de feuille dans une étude d’encre fictive dans PhotoCraft."
-    },
-    "rev:photocraft:slides[3].clip.alt": {
-      "h": "315eff785501",
-      "t": "Remplissage d’une forme de feuille dans une étude d’encre fictive dans PhotoCraft."
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "Une affiche spatiale avec calques ouverte dans PhotoCraft, panneau Calques visible"
@@ -121,20 +105,20 @@
       "t": "La même affiche spatiale avec calques ouverte dans Photoshop"
     },
     "rev:photocraft:ps[0].alt": {
-      "h": "71c70eb396e8",
-      "t": "Des boucles aux angles visibles au-dessus d’une vague lisse dans PhotoCraft"
+      "h": "cde75b703f3f",
+      "t": "PhotoCraft a conservé une grande partie de l’arrière-plan autour du hibou après un seul clic"
     },
     "rev:photocraft:ps[1].alt": {
-      "h": "f06e94cf71f2",
-      "t": "Des boucles lisses au-dessus d’une vague douce dans Photoshop"
+      "h": "41b5f4c2f84b",
+      "t": "Photoshop a supprimé l’arrière-plan autour du hibou en un seul clic"
     },
     "rev:photocraft:perf": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor a exporté un PNG plein format en environ la moitié du temps** de PhotoCraft sur le même Mac. Pour ouvrir et enregistrer un PSD en calques, la différence était de moins d'une demi-seconde dans chaque sens."
+      "h": "562314cf48bf",
+      "t": "**Compositor a exporté un PNG pleine taille en environ la moitié du temps** de PhotoCraft sur le même Mac. Compositor a aussi ouvert et enregistré un PSD en calques plus vite, de moins d’une demi-seconde par tâche."
     },
     "rev:photocraft:method[0][0]": {
-      "h": "36e156d1f184",
-      "t": "Avec un abonnement annuel aux États-Unis, Photoshop coûte $22.99 par mois seul ou $19.99 par mois avec Lightroom. Si PhotoCraft vous semble lent, vérifiez les réglages de carte graphique et de mémoire."
+      "h": "8eb67fccb978",
+      "t": "Avec une formule annuelle US, Photoshop coûte $22.99 par mois seul ou $19.99 par mois avec Lightroom."
     },
     "rev:photocraft:method[1][0]": {
       "h": "1c48a9b2eb7d",
@@ -225,8 +209,8 @@
       "t": "Vos anciens PSD auront-ils le même rendu ?"
     },
     "rev:photocraft:compat.body": {
-      "h": "8ffc532706db",
-      "t": "**Le texte, les niveaux et les courbes avaient l’apparence attendue dans nos petits exemples Mac.** Vérifiez les masques, les remplissages de motifs, les calques Teinte/Saturation, l’écrêtage avec les modes de fusion, les fichiers 32 bits et les plans de travail avant de changer d’application."
+      "h": "515b848a9d2e",
+      "t": "**Text, Levels et Curves semblaient corrects dans nos petits échantillons sur Mac.** Les masques, les motifs, Hue/Saturation et le clipping avec les blend modes présentaient des différences.\n\nLa comparaison des couleurs exclut les fichiers 32-bit et les artboards."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -237,24 +221,8 @@
       "t": "Les traits de pinceau sont-ils lisses ?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "75717288d7a7",
-      "t": "**Les grands pinceaux doux ont produit des traits lisses, mais les courbes tracées rapidement avec un petit pinceau dur étaient anguleuses.** Si vous encrez ou écrivez à la main, essayez d’abord votre stylet, car nous n’avons utilisé qu’une souris."
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
-      "h": "a3deba6c417a",
-      "t": "Un trait lisse avec trois boucles au-dessus d’une vague douce dans Photoshop"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[1].alt": {
-      "h": "893b52e96699",
-      "t": "Les mêmes boucles avec des angles visibles au-dessus d’une vague tout aussi douce dans PhotoCraft"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].alt": {
-      "h": "d41af8499c65",
-      "t": "Gros plan sur les boucles PhotoCraft, formées de petits segments droits"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].detail": {
-      "h": "949eb4bfafb9",
-      "t": "en gros plan"
+      "h": "9f86671ec5e0",
+      "t": "**Les gros pinceaux doux donnaient des traits lisses, mais les courbes rapides avec un petit pinceau dur sortaient anguleuses.** Nous avons utilisé uniquement une souris."
     },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
@@ -281,26 +249,10 @@
       "t": ", un éditeur gratuit qui a supprimé presque tout l’arrière-plan de la même chouette."
     },
     "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "16c3c03b2ac5",
-      "t": "Une chouette détourée proprement dans Photoshop, avec son masque de calque affiché dans le panneau Propriétés"
+      "h": "69afae2c877d",
+      "t": "La chouette dans PhotoCraft après avoir tracé un rectangle autour d’elle : l’arrière-plan reste autour de la tête et entre les aigrettes"
     },
     "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "26613805c34c",
-      "t": "un clic"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].alt": {
-      "h": "1f98bc2940c9",
-      "t": "La même chouette dans PhotoCraft après un clic, avec la majeure partie de l’arrière-plan encore présente"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].detail": {
-      "h": "26613805c34c",
-      "t": "un clic"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].alt": {
-      "h": "69afae2c877d",
-      "t": "La chouette dans PhotoCraft après avoir tracé un rectangle autour, avec de l’arrière-plan derrière la tête et entre les oreilles"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].detail": {
       "h": "498b3f19aa47",
       "t": "avec un rectangle"
     },
@@ -501,8 +453,8 @@
       "t": "Un réglage de couleur aura-t-il le même rendu dans Photoshop ?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "4f677ffdb0cf",
-      "t": "**Vérifiez les calques de réglage avant de renvoyer un PSD.** Dans les applications Mac, un réglage Teinte/Saturation donnait un résultat presque identique, mais un autre fichier présentait une différence de couleur visible."
+      "h": "0f8bc585bfda",
+      "t": "**Les calques de réglage peuvent modifier la couleur à l’importation.** Dans les applications Mac, un réglage Hue/Saturation semblait presque identique, mais un autre fichier présentait une différence de couleur visible."
     },
     "rev:photocraft:st:color-adjustments.img[0].alt": {
       "h": "d849865cbf24",
@@ -787,6 +739,14 @@
     "hl:photocraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:photocraft:ps[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:photocraft:ps[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     }
   }
 }

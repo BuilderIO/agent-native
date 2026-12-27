@@ -216,10 +216,6 @@
       "h": "5f410d0f28cf",
       "t": "**Sim. Em um projeto Git, escolha vários modelos com Shift-clique no seletor de modelos de uma nova conversa.** Cada modelo trabalha no mesmo comando em uma conversa própria e em uma cópia própria do projeto. Depois, você compara os resultados."
     },
-    "rev:t3:story:several-models.b[1].img[0].alt": {
-      "h": "621d21b9375e",
-      "t": "T3 Code com uma lista de conversas à esquerda e uma solicitação sendo atendida por Claude, Codex, Muse e Gemini"
-    },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",
       "t": "Fontes: "

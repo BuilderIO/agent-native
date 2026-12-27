@@ -6,14 +6,16 @@ import { display, gradeStatusLabel, letterGrade } from "./store-grade";
 export const { months } = snapshot;
 export const developmentTitle = "Active development";
 export const developmentRule =
-  "We count the share of full months with at least one dated release in the past year, starting when the app came out. If records are missing, we check the letter both with and without updates in every unknown month. We show the lower score only if both letters agree. Otherwise we show the minimum number of months with updates and leave the grade blank. An app with fewer than six full months also needs at least two public updates after its first release, two weeks or more apart. Every grade counts toward Overall. Short records are less certain.";
+  "Established commercial products still sold and supported get an A when we verify a dated release and continued support. For other apps, we count the share of full months with at least one dated release in the past year, starting when the app came out. If records are missing, we check the letter both with and without updates in every unknown month. We show the lower score only if both letters agree. Otherwise we show the minimum number of months with updates and leave the grade blank. An app with fewer than six full months also needs at least two public updates after its first release, two weeks or more apart. Every grade counts toward Overall. Short records are less certain.";
 export const developmentLimits =
-  "We use the maker’s dated release notes for the app, with or without version numbers, including Mac App Store histories for Mac apps. When we can’t read the maker’s notes, we also accept public version histories such as Homebrew’s and dated news reports of a release. For web apps, we also count a successful public deployment when we can show that it changed something people see in the app. We exclude undated announcements, partial rollouts, previews, nightly builds, phone and tablet updates, community roundups, code changes alone and releases of a library or package alone.";
+  "We use the maker’s dated release notes for the app, with or without version numbers, including Mac App Store histories for Mac apps. When we can’t read the maker’s notes, we also accept public version histories such as Homebrew’s and dated news reports of a release. For web apps, we also count a successful public deployment when we can show that it changed something people see in the app. For established products, updates to the mobile app, operating system or official plugin can show continued support. For monthly counts we exclude undated announcements, partial rollouts, previews, nightly builds, phone and tablet updates, community roundups, code changes alone and releases of a library or package alone.";
 
 type Releases = {
+  commercialRelease?: string;
   source?: string;
   secondSource?: string;
   discontinued?: boolean;
+  historicalPeriod?: string;
   first?: string;
   /** Two public updates after the first release. Records under six full months need them. */
   updates?: string[];
@@ -47,8 +49,19 @@ function steady({ first, updates = [] }: Releases) {
   );
 }
 
+function currentCommercialRelease(record?: Releases) {
+  const date = record?.commercialRelease;
+  return Boolean(
+    date &&
+    record.source &&
+    !record.discontinued &&
+    /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+    date <= "2026-12-27",
+  );
+}
+
 function releaseStatus(record: Releases | undefined) {
-  if (record?.discontinued) return "No longer available";
+  if (currentCommercialRelease(record)) return undefined;
   if (record?.unversioned) return "No dated releases";
   if (record && (!record.counted || (record.counted < 6 && !steady(record))))
     return "New";
@@ -66,6 +79,7 @@ function releaseStatus(record: Releases | undefined) {
 }
 
 export function releaseScore(record: Releases) {
+  if (currentCommercialRelease(record)) return 100;
   return releaseStatus(record)
     ? null
     : (100 * record.released) / record.counted;
@@ -145,6 +159,7 @@ export function releaseLine(
 
 /** When an app with a short record came out, and how short the record is. */
 export function newSince({ releases, score }: ProductDevelopment) {
+  if (currentCommercialRelease(releases)) return;
   if (!releases?.first || releases.counted >= fullRecord) return;
   const { first, counted, released } = releases;
   const day = new Date(first + "T00:00:00Z").toLocaleDateString("en-US", {
@@ -167,13 +182,8 @@ export function newSince({ releases, score }: ProductDevelopment) {
 }
 
 export function partialReleaseNote(record?: Releases) {
-  if (
-    !record?.unknown ||
-    !record.released ||
-    record.discontinued ||
-    record.unversioned
-  )
-    return;
+  if (currentCommercialRelease(record)) return;
+  if (!record?.unknown || !record.released || record.unversioned) return;
   const { counted, released, unknown } = record;
   const missing =
     released + unknown === counted && unknown > 1 ? "the other " : "";
@@ -181,6 +191,7 @@ export function partialReleaseNote(record?: Releases) {
 }
 
 export function releaseMonths(project: ProductDevelopment | undefined) {
+  if (currentCommercialRelease(project?.releases)) return;
   if (!project?.releases || project.score === null) return;
   const { counted, released, unknown } = project.releases;
   if (unknown) return `at least ${released} of ${counted} months`;
@@ -190,6 +201,7 @@ export function releaseMonths(project: ProductDevelopment | undefined) {
 }
 
 export const releaseGradeNotes: Partial<Record<string, string>> = {
+  Arc: "Arc had a release every month from December 2025 to November 2026. It shut down on December 22, 2026.",
   "SVG-Edit":
     "SVG-Edit’s release list shows nothing between December 2025 and November 2026. Version 7.5.0 followed on December 7, 2026.",
 };
@@ -207,6 +219,31 @@ export function releaseSummary(
   { name, score, releases, status }: ProductDevelopment,
   reasons?: DevelopmentReasons,
 ) {
+  if (currentCommercialRelease(releases)) {
+    const summary = "Established commercial product, still updated regularly.";
+    if (name === "Apple Notes" || name === "Finder")
+      return (
+        summary +
+        " " +
+        name +
+        " is part of macOS, which Apple updated on December 21, 2026."
+      );
+    if (name === "TinyPNG")
+      return (
+        summary +
+        " TinyPNG updated its WordPress plugin to 3.9.1 on December 10, 2026."
+      );
+    if (name === "AutoCAD")
+      return (
+        summary +
+        " Autodesk released AutoCAD 2027 on March 25, 2026 and has since announced 2027.1."
+      );
+    if (name === "Skydive")
+      return "Skydive is a mode of ChatGPT for Mac. The grade covers ChatGPT, whose new desktop app came out on July 9, 2026. OpenAI added Skydive on December 14.";
+    return summary;
+  }
+  const historical = releases?.discontinued && releaseGradeNotes[name];
+  if (historical && score !== null) return historical;
   const partial = partialReleaseNote(releases);
   if (partial) return partial;
   if (score === null || !releases)

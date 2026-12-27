@@ -29,8 +29,8 @@
       "t": "**Seus grupos de abas podem ficar bem parecidos no Brave.** Assim como no Chrome, você pode nomear um grupo, mover suas abas para uma barra lateral ou colocar duas páginas lado a lado."
     },
     "rev:brave:result": {
-      "h": "d9b705a72b16",
-      "t": "O Brave informa que você pode instalar extensões da Chrome Web Store. Experimente as que você usa antes de transferir toda a sua configuração."
+      "h": "5a26d8657cfa",
+      "t": "O Brave diz que você pode instalar extensões da Chrome Web Store."
     },
     "rev:brave:snag": {
       "h": "2297df2ec097",
@@ -45,8 +45,8 @@
       "t": "**A maior diferença está no que acontece antes de você instalar um bloqueador de anúncios.** O Chrome filtra apenas os anúncios mais invasivos, enquanto o Brave diz que o Shields bloqueia anúncios e rastreadores de terceiros por padrão."
     },
     "rev:brave:takeaway": {
-      "h": "a095106f0021",
-      "t": "**Experimente o Brave se você gosta do layout do Chrome e quer ver menos anúncios.** Mantenha o Chrome instalado enquanto confere seus logins e os sites que usa no trabalho.\n\nContinue com o Chrome se sua empresa gerencia o navegador ou se você quer que o celular e o computador continuem compartilhando abas pelo Google.\n\nExperimente o Zen se você quer um espaço separado para cada projeto e pode usar complementos do Firefox."
+      "h": "b0eff4959ca5",
+      "t": "**Experimente o Brave se você gosta do layout do Chrome e quer menos anúncios.** Senhas não migram do Chrome para o Brave, então mantenha o Chrome para acessos no início.\n\nContinue com o Chrome se seu empregador o gerencia ou se você quer que celular e computador continuem compartilhando abas pelo Google.\n\nExperimente o Zen se você quer um espaço separado para cada projeto e pode usar complementos do Firefox."
     },
     "rev:brave:feedback": {
       "h": "2f465d2421f3",
@@ -85,8 +85,8 @@
       "t": "**Alguns sites pedem verificações extras.** Uma pessoa diz que sites que antes abriam direto agora pedem que ela prove que é humana."
     },
     "rev:brave:v.bad[2]": {
-      "h": "0e63101752b2",
-      "t": "**Sua Conta do Google não vai sincronizar os dois navegadores.** Antes de definir o Brave como navegador principal, confirme que consegue entrar nos sites de trabalho."
+      "h": "2f36037dbd38",
+      "t": "**Sua Conta do Google não manterá os dois navegadores sincronizados.** Senhas e abas não são transferidas por meio dela."
     },
     "rev:brave:v.bad[3]": {
       "h": "c0305b399838",
@@ -125,8 +125,8 @@
       "t": "Arquivo Carol M. Highsmith, Biblioteca do Congresso"
     },
     "rev:brave:cred[1].text": {
-      "h": "2a3cf956b3d0",
-      "t": "O painel do Shields do Brave mostra 0 bloqueados porque esta é nossa própria página de teste."
+      "h": "6c5b14f942db",
+      "t": "Nas nossas duas páginas de exemplo, o painel Shields do Brave mostra 5 itens bloqueados no Harbor Ferries e 0 no Larkhollow Journal."
     },
     "rev:brave:cred[2].text": {
       "h": "bc6c3b1dbe24",
@@ -149,8 +149,8 @@
       "t": "O que você pode levar"
     },
     "rev:brave:compat.table.takeaway": {
-      "h": "69253ca8f5ac",
-      "t": "Sua Conta do Google não vai transferir suas senhas e abas para o Brave. Planeje como lidar com isso antes de trocar de navegador."
+      "h": "710aa442d03f",
+      "t": "Sua Conta do Google não levará suas senhas e abas para o Brave."
     },
     "rev:brave:compat.table.caption": {
       "h": "7490d038f7ea",
@@ -225,8 +225,8 @@
       "t": "Você ainda pode ver anúncios na página inicial do próprio Brave."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "24924880501c",
-      "t": "Brave com o painel do Shields aberto sobre a página local do Larkhollow Journal, mostrando o Shields ativado e 0 rastreadores, anúncios e outros itens bloqueados"
+      "h": "8d8b2c6a7a82",
+      "t": "Brave com o painel Shields aberto sobre uma página de agenda local, mostrando Shields ativado, 5 rastreadores, anúncios e mais bloqueados, e as opções avançadas expandidas"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
@@ -353,8 +353,8 @@
       "t": "Minhas extensões do Chrome vão funcionar?"
     },
     "rev:brave:qa[3][1]": {
-      "h": "e19eb8d22830",
-      "t": "**Segundo o Brave, você pode instalar extensões da Chrome Web Store.** Não testamos extensões específicas. Confira as que você usa no trabalho, especialmente seu gerenciador de senhas."
+      "h": "9c7d4963e9d7",
+      "t": "**O Brave instala extensões da Chrome Web Store.** Extensões individuais não foram testadas, então um gerenciador de senhas pode não funcionar lá."
     },
     "rev:brave:qa[3][2]": {
       "h": "148dd6e284c7",

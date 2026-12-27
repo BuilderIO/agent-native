@@ -45,8 +45,8 @@
       "t": "**画面をつないでプロトタイプを作ることはできません。**ここでは自動レイアウト、コンポーネント、変数を使えますが、ライブルームやホスト型ライブラリは利用できません。"
     },
     "rev:openpencil:takeaway": {
-      "h": "30ec72cf568c",
-      "t": "アカウントなしでローカルのFigmaファイルを少し編集したり書き出したりするなら、**OpenPencilを選びましょう**。ファイルを戻す前に、Figmaで内容を確認してください。\n\nプロトタイプやプラグイン、共有ライブラリにはFigmaを使いましょう。"
+      "h": "7c3fdfde82ec",
+      "t": "**アカウントなしで、ローカル Figma ファイルからの小さな編集と書き出しには OpenPencil をお選びください**。ただし、複雑なデザインは依然としてずれることがあります。\n\nプロトタイプ、プラグイン、共有ライブラリには Figma をお使いください。"
     },
     "rev:openpencil:feedback": {
       "h": "8d80afced0d4",
@@ -77,8 +77,8 @@
       "t": "**クライアントはフローをクリックして操作できません。** プレビューではスイッチやメニューが反応し、スライドのプレゼンもできますが、画面全体をリンクするにはFigmaかFigCraftを使いましょう。"
     },
     "rev:openpencil:v.bad[1]": {
-      "h": "f0fe77ad58ae",
-      "t": "**最終確認の前に、Figmaでデザインを確認しましょう。** OpenPencilで表示が違っていたファイルも、Figmaで開き直すと正しく表示されることがよくありました。"
+      "h": "edc560eeea5c",
+      "t": "**保存されたファイルが問題なくても、OpenPencil 自身の表示は間違って見えることがあります。** 判定できたファイル11件すべてが OpenPencil 内では異なる見え方でしたが、戻ってきたコピー20件中19件は Figma で一致しました。"
     },
     "rev:openpencil:v.bad[2]": {
       "h": "fc3eb113b37c",
@@ -173,8 +173,8 @@
       "t": "元のデータ"
     },
     "rev:openpencil:compat.table.takeaway": {
-      "h": "8bbbd44a8061",
-      "t": "Save As で保存し、複雑な .fig ファイルはチームメンバーに送る前に Figma で確認してください。"
+      "h": "fd66507ffbee",
+      "t": "**戻ってきたコピー20件中19件が Figma で一致しました**。ただし、判定できたすべてのデザインは OpenPencil 自体では異なる見え方でした。"
     },
     "rev:openpencil:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,8 +189,8 @@
       "t": "Figma で20件中19件が一致"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "c2e47da98fd2",
-      "t": "Figmaは20件すべてのコピーを問題なく再オープンし、**19件は編集内容以外で一致しました**。ファイルはOpenPencil内では見た目が異なることが多く、大きなデザインはLinuxでタイムアウトすることがあります。"
+      "h": "53dcbc3360cf",
+      "t": "Figma はコピー20件すべてを問題なく再び開き、**編集内容以外は19件が一致しました**。開く時点で判定できたすべてのデザインは OpenPencil 自体でも異なる見え方で、1件は Linux でタイムアウトしました。"
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -213,12 +213,12 @@
       "t": "Figmaファイルのテキストは変更できますか？"
     },
     "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
-      "h": "f4ac1bb4b1d8",
-      "t": "**OpenPencilは素早い言い回しの変更に適しています。** ファイルをFigmaに戻してもテキスト編集は編集可能なままです。"
+      "h": "5d3aa07b6f4c",
+      "t": "**OpenPencilは、ちょっとした文言の変更にうまく使えます。** 私たちが作ったコピーをFigmaに戻しても、変更した見出しはすべて編集可能なままでした。"
     },
     "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
-      "h": "4d1493af8f17",
-      "t": "ファイルはOpenPencilで見た目が異なることがあるため、最終的なレイアウトはFigmaで確認してください。欠けているフォントや置き換わったフォント（下の画面で5件）により改行位置がずれることがあります。"
+      "h": "789857b12bcc",
+      "t": "同じファイルでも、OpenPencilとFigmaでは見え方が違うことがあります。フォントが見つからなかったり、代替フォントに置き換わったりすると、改行位置がずれることがあります。"
     },
     "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
       "h": "8def77b8f98f",
@@ -269,42 +269,6 @@
       "t": ", "
     },
     "rev:openpencil:story:design-system.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
-    "rev:openpencil:story:spacing.heading": {
-      "h": "d3aaf5cc0b3a",
-      "t": "間隔の設定はどこにありますか？"
-    },
-    "rev:openpencil:story:spacing.b[0].t[0]": {
-      "h": "51666d4582eb",
-      "t": "**Figmaでは、アイテム間の間隔と周囲のパディングに名前が付いています。** OpenPencilではどちらもアイコンで表示されるため、操作に慣れるまでは時間がかかることがあります。"
-    },
-    "rev:openpencil:story:spacing.b[1].t[0]": {
-      "h": "3908ac710daf",
-      "t": "間隔の値を変更しても両アプリで同じレイアウトになるかどうかは確認していません。"
-    },
-    "rev:openpencil:story:spacing.b[2].img[0].alt": {
-      "h": "8b1c8c6a051e",
-      "t": "FigmaのオートレイアウトパネルではGapとPaddingと表示されています。どちらもゼロに設定されています。"
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].alt": {
-      "h": "2395c3f46ce4",
-      "t": "OpenPencilのMacアプリでは、間隔の入力欄の横にアイコンが表示され、すべてゼロに設定されています。"
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].detail": {
-      "h": "8b3795aa2539",
-      "t": "Mac"
-    },
-    "rev:openpencil:story:spacing.credit[0]": {
-      "h": "4d0b5206c28b",
-      "t": "Designers ItaliaによるIT-Wallet"
-    },
-    "rev:openpencil:story:spacing.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:openpencil:story:spacing.credit[2]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
@@ -461,8 +425,8 @@
       "t": "FigmaのAIにはクレジットの上限があります。OpenPencilはAIチャットに対応していると説明していますが、まだ試していません。"
     },
     "rev:openpencil:note:own-ai": {
-      "h": "eba281177578",
-      "t": "OpenPencilは自分の有料AIアカウント、またはデスクトップアプリ内のChatGPTプランで利用できます。FigmaはAIモデルとクレジット上限を記載していますが、確認したページには自分のAIアカウントを接続できるかどうかの記載がありませんでした。"
+      "h": "7ac86d30afe1",
+      "t": "OpenPencil は、自分の有料 AI アカウント、またはデスクトップアプリの ChatGPT プランで動作する。外部の AI エージェントを接続し、Figma デザインを編集できる。Figma 標準の AI で自分アカウントを使えるかどうかは確認できなかった。"
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",
@@ -473,8 +437,8 @@
       "t": "OpenPencil はローカルの Figma ファイルを直接開けます。元のファイルを残すには、Save As を使ってください。"
     },
     "rev:openpencil:note:save-figma": {
-      "h": "8addeb8e626b",
-      "t": "複雑なデザインは、送り返す前にFigmaで確認してください。"
+      "h": "c144b637cab1",
+      "t": "複雑なデザインでは、色、テキスト、コンポーネントの一部が変わることがあります。"
     },
     "rev:openpencil:note:components": {
       "h": "7ed32cc3e590",
@@ -603,6 +567,46 @@
     "rev:openpencil:story:developer-handoff.b[4].t[0]": {
       "h": "08ffd4965008",
       "t": "**OpenPencilでMCPを使うには、別途セットアップが必要です。** FigmaとOpenPencilにはどちらもMCPサーバーがあり、デザインをAIコーディングアシスタントに渡せます。"
+    },
+    "rev:openpencil:story:returned-to-figma.heading": {
+      "h": "b6500210c9e4",
+      "t": "編集されたファイルはFigmaにそのまま戻ってきますか？"
+    },
+    "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
+      "h": "c89ef18ca23a",
+      "t": "**OpenPencilの中で見た目が異なって見えるファイルも、Figmaに戻すと元のような見た目になることがよくあります。** Figmaは当社の保存したコピー20件すべてを、見出しを編集可能なまま開き、19件は編集箇所を除いて元のものと一致しました。"
+    },
+    "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
+      "h": "7f076ae13f39",
+      "t": "OpenPencil自体のビューが弱点です。判断できたデザイン11件すべてが開くときに異なって見え、灰色のボックス、不足しているロゴ、自転車乗りが黒いシルエットになるといった問題がありました。"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
+      "h": "454c605c5baa",
+      "t": "Figmaで開かれた元のIT-Walletページ。青いヘッダー、見出し、3つのボタンがあります"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].detail": {
+      "h": "0682c5f2076f",
+      "t": "オリジナル"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].alt": {
+      "h": "17a5d0497544",
+      "t": "Figmaで再度開かれた、IT-WalletのOpenPencil保存コピー。同じヘッダー、見出し、ボタン、開発者メモがあります"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].detail": {
+      "h": "b17e613b4ae2",
+      "t": "Figmaで再度開かれたコピー"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "Designers Italia の IT-Wallet"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
     }
   }
 }

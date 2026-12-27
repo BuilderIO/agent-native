@@ -65,8 +65,8 @@
       "t": "提早取消 Photoshop 需要付費嗎？"
     },
     "alt:photoshop:orig.rev.qa[0].a": {
-      "h": "202c02b4793f",
-      "t": "Adobe 表示，美國按月付款的年繳方案若在 14 天後取消，可能須支付剩餘金額的一半。若還剩三個月、每月 22.99 美元，費用約為 34 美元。\n\n確認前請先查看費用；加州和美國以外地區的條款可能不同。"
+      "h": "19f1596c839d",
+      "t": "若是美國按月繳費的年方案，Adobe 表示在 14 天後取消可能需支付剩餘金額的一半。若剩三個月、每月 $22.99，約為 $34。\n\n加州和美國以外地區的條款不同。"
     },
     "alt:photoshop:orig.rev.qa[0].sources[0]": {
       "h": "ad19cc3e52b1",
@@ -141,12 +141,12 @@
       "t": "**之後可以再精修剪出來的物件。** 重新開啟儲存的專案時，遮罩仍可編輯。"
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "cb445aa97342",
-      "t": "**請常常儲存，並保留原始檔。**有人回報程式當機，也有人表示開啟選單要等好幾秒。"
+      "h": "564d5af29c83",
+      "t": "**使用者回報當機和選單反應慢。** 一名使用者等了好幾秒選單才打開。"
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "60c0b077238f",
-      "t": "**切換前先試試你的筆刷。**用小型硬筆刷快速拖曳滑鼠時，筆畫會斷成短短的直線。"
+      "h": "797221f1aee2",
+      "t": "**快速筆觸會顯得有稜角。** 用小號硬筆刷的快速滑鼠筆觸會斷成短直線。"
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "a2f1520a5e0c",
@@ -193,8 +193,8 @@
       "t": "可以把 Photoshop 筆刷匯入 PhotoCraft 嗎？"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].a": {
-      "h": "0941e0bed831",
-      "t": "您可以在 Brushes 面板中使用 Import Brushes 載入 ABR 檔案。我們還沒比較筆刷效果，建議先試試您常用的筆刷。"
+      "h": "f14be4041b57",
+      "t": "可在 Brushes panel 以 Import Brushes 載入 ABR 檔案。我們尚未將筆觸與 Photoshop 比較。"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
       "h": "5d1da77c6790",
@@ -209,8 +209,8 @@
       "t": "PhotoCraft 能搭配繪圖板使用嗎？"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].a": {
-      "h": "88bd1c452a20",
-      "t": "我們還沒試用繪圖板，但 PhotoCraft 列出 Mac、Windows 和 Linux 的筆壓支援。Windows 上若要使用傾斜感應，需要相容的繪圖板並啟用 WinTab。\n\n有一位 Windows 使用者回報筆壓會突然跳動，另一則回報提到在 0.24.6 版繪圖板按鈕失效。建議先試試自己的繪圖板。"
+      "h": "a84325712bf8",
+      "t": "我們尚未試過手寫板，但 PhotoCraft 列出 Mac、Windows 和 Linux 都支援壓力感應。在 Windows 上，傾斜需要相容的手寫板並啟用 WinTab。\n\n一名 Windows 使用者回報壓力感應突然跳動，另一份回報描述 0.24.6 中手寫板按鍵失效。"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
       "h": "73501bcb3d0f",
@@ -273,12 +273,12 @@
       "t": "**使用者提出的功能確實會實作。**有人在 GitHub 上要求裁切和分層 PSD 匯出，這兩項功能現在都已加入應用程式。"
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "cb68bf3afeba",
-      "t": "**列印前請檢查色彩與字體。** 在我們的 Hubble 照片中，綠色陰影變黃，城市名稱還少了最後一個字母。"
+      "h": "3cae72f0a8bf",
+      "t": "**色彩會偏移，文字會消失。** 在我們的 Hubble 照片中，綠色陰影變成黃色，城市名稱在畫面和匯出圖片中都少了最後一個字母。"
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
-      "h": "6e75c6260eec",
-      "t": "**修改時請保留原始專案。** 匯出的 PSD 可能遺失調整，並將圖形或文字轉成像素，逼你重新輸入標題。"
+      "h": "afaa7de36f15",
+      "t": "**匯出 PSD 可能讓你必須重新打標題。** Compositor 可能捨棄調整，並把形狀或文字轉成像素。"
     },
     "alt:photoshop:app:compositor.rev.bad[2]": {
       "h": "7f47506fb417",
@@ -381,12 +381,12 @@
       "t": "**熟悉的編輯方式可能需要重新學習。**一位 Photoshop 使用者表示，即使用了多年 GIMP，仍覺得基本操作很困難。"
     },
     "alt:photoshop:app:gimp.rev.bad[1]": {
-      "h": "17fea27961b9",
-      "t": "**請先確認您的 Photoshop 自動化功能。**我們無法測試 GIMP 是否支援 Photoshop 動作或面板。"
+      "h": "cb77a23a6ae9",
+      "t": "**Photoshop 自動化仍是未知數。** 我們無法在 GIMP 中測試 Photoshop 動作或面板。"
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "26edf95486a7",
-      "t": "**請保留你的原始 PSD。** 我們的圖層與遮罩留存下來，但 Curves 圖層是空的，文字在匯入與匯出時都變成了像素。"
+      "h": "7aa63cc83a22",
+      "t": "**我們的 PSD 遺失了可編輯文字和 Curves 調整。** 圖層和遮罩保留了，但 Curves 圖層是空的，文字在匯入和匯出時都變成像素。"
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -413,8 +413,8 @@
       "t": "GIMP 還有持續推出新版本嗎？還是已經是老舊軟體？"
     },
     "alt:photoshop:app:gimp.rev.qa[1].a": {
-      "h": "97add5fc4414",
-      "t": "**GIMP 仍持續更新。**2026 年的 3.2 系列包含 Mac 和 Windows 的修正項目，請到專案的下載頁面查看適用於您系統的版本。"
+      "h": "274b02455f97",
+      "t": "**GIMP 仍有更新。** 2026 年的 3.2 系列包含 Mac 和 Windows 的修復。"
     },
     "alt:photoshop:app:gimp.rev.qa[1].sources[0]": {
       "h": "cf313684d75f",
@@ -457,8 +457,8 @@
       "t": "適合繪圖和數位繪畫"
     },
     "orig:photoshop:perf.summary": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor 在同一台 Mac 上匯出全尺寸 PNG 的時間約是 PhotoCraft 的一半。** 開啟與儲存圖層 PSD 的差異，來回都不到半秒。"
+      "h": "562314cf48bf",
+      "t": "**Compositor 匯出全尺寸 PNG 的用時約只有 PhotoCraft 的一半**（在同一台 Mac 上）。Compositor 開啟和儲存圖層 PSD 也更快，每項工作少於半秒。"
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
@@ -605,8 +605,8 @@
       "t": "移除大型物件後還要花多少工夫？"
     },
     "orig:photoshop:st:compositor-removing-objects.body": {
-      "h": "8b5ce7ca9384",
-      "t": "**看看巴士後方的山坡。**Photoshop 中的沙漠大致看起來自然。Compositor 把山坡切得很生硬，天空也變得模糊。PhotoCraft 重複了岩石紋理，還留下需要清理的輪廓。三款 Mac 應用程式都能乾淨地移除柔和背景上的小亮星。"
+      "h": "6b345e7be323",
+      "t": "**公車後方的山坡洩露了編輯痕跡**，在兩款免費應用程式中都看得出來。Compositor 把山坡切得界線分明，還把天空抹糊了；PhotoCraft 則重複出現了岩石斑塊，並留下輪廓。\n\nPhotoshop 處理的沙漠看起來大多可信。三款 Mac 應用程式都能在柔和背景下乾淨移除小型明亮的星點。"
     },
     "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
       "h": "04a1b65e6e11",
@@ -653,8 +653,8 @@
       "t": "回報數量不足"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor 在同一台 Mac 上匯出全尺寸 PNG 的時間約是 PhotoCraft 的一半。** 開啟與儲存圖層 PSD 的差異，來回都不到半秒。"
+      "h": "562314cf48bf",
+      "t": "**Compositor 匯出全尺寸 PNG 的用時約只有 PhotoCraft 的一半**（在同一台 Mac 上）。Compositor 開啟和儲存圖層 PSD 也更快，每項工作少於半秒。"
     },
     "cmp:photoshop:trial.method": {
       "h": "6d8f76062226",

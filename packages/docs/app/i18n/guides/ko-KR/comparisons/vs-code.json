@@ -145,8 +145,8 @@
       "t": "**원격 접속을 설정해야 합니다.** code-server를 직접 호스팅하려면 해당 컴퓨터를 켜 두고 접속할 수 있는 사용자를 관리해야 합니다."
     },
     "alt:vs-code:app:code-server.rev.bad[1]": {
-      "h": "e3833415a4be",
-      "t": "**먼저 확장 프로그램을 확인해 보세요.** Open VSX에서 Python과 Jupyter는 찾았지만 Pylance, Live Share, Microsoft의 C# 및 C++ 도구는 없었습니다."
+      "h": "4b691a356557",
+      "t": "**Open VSX에는 Microsoft의 인기 확장 중 일부가 없습니다.** Pylance, Live Share, Microsoft의 C# 및 C++ 도구는 거기에 등록되어 있지 않습니다. Python과 Jupyter는 등록되어 있습니다."
     },
     "alt:vs-code:app:code-server.rev.bad[2]": {
       "h": "24cdcf774c58",
@@ -277,8 +277,8 @@
       "t": "**VS Code 확장 프로그램은 가져올 수 없습니다.** Zed에서는 사용자 지정 패널을 추가할 수 없어서 일부 확장 프로그램은 아예 다시 만들 수 없습니다."
     },
     "alt:vs-code:app:zed.rev.bad[1]": {
-      "h": "621d48399c34",
-      "t": "**전환하기 전에 직접 프로젝트를 사용해 보세요.** Python 개발자 한 명은 계속 PyCharm으로 돌아갔습니다. 또 다른 사용자는 대규모 TypeScript 프로젝트에서 VS Code가 더 잘 작동한다고 느꼈습니다."
+      "h": "37a144aaed54",
+      "t": "**PyCharm에서 넘어온 사람들은 자주 다시 돌아갑니다.** Python 개발자 한 명은 계속 PyCharm으로 돌아갔습니다. 또 다른 개발자는 VS Code가 대규모 TypeScript 프로젝트를 더 잘 처리한다고 느꼈습니다."
     },
     "alt:vs-code:app:zed.rev.bad[2]": {
       "h": "661f39694cfc",
@@ -325,8 +325,8 @@
       "t": "Zed는 Python 작업에 쓸 만한가요?"
     },
     "alt:vs-code:app:zed.rev.qa[1].a": {
-      "h": "ea854557a46a",
-      "t": "**Zed는 Python 오류 확인, 서식 지정, 디버깅을 지원합니다.** 전환하기 전에 프로젝트의 가상 환경을 사용해 보고 테스트를 실행해 보세요."
+      "h": "638d9d34d878",
+      "t": "**Zed는 Python의 오류 검사, 서식 지정, 디버깅을 지원합니다.**"
     },
     "alt:vs-code:app:zed.rev.qa[1].sources[0]": {
       "h": "37e25a587ac7",
@@ -473,8 +473,8 @@
       "t": "VS Code 설정을 가져올 수 있나요?"
     },
     "alt:vs-code:compat.body": {
-      "h": "7af93199bf9e",
-      "t": "**전환하기 전에 꼭 필요한 확장 프로그램이 있는지 확인하세요.** 익숙한 화면보다 사용할 수 없는 도구 몇 가지가 더 큰 영향을 줄 수 있습니다."
+      "h": "d2348d920b08",
+      "t": "**익숙한 레이아웃보다 빠져 있는 몇몇 도구가 더 중요합니다.**"
     },
     "alt:vs-code:compat.evidence": {
       "h": "10edbe83cfcf",
@@ -992,14 +992,6 @@
       "h": "c243f4e31c79",
       "t": "Zed에서 협업하기"
     },
-    "gr:alternatives/vs-code:Cursor:Compatibility.s": {
-      "h": "96f33e0ca916",
-      "t": "Cursor를 계정 없이 열었을 때 로그인 화면만 표시됐습니다. 10개 프로젝트에서 편집 내용을 저장하는지 확인할 수 없었습니다."
-    },
-    "gr:alternatives/vs-code:Cursor:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "gr:alternatives/vs-code:Cursor:Development.s": {
       "h": "baf003860a22",
       "t": "서브에이전트가 포함된 1월 업데이트를 비롯해 7개월 동안 데스크톱 릴리스가 있는 것을 확인했지만, 나머지 5개월은 확인하지 못했습니다."
@@ -1009,8 +1001,8 @@
       "t": "공개 기록 없음"
     },
     "gr:alternatives/vs-code:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor는 이제 Grok Build로 이름이 바뀌었으며, 사용하려면 로그인이 필요해 측정할 수 없었습니다."
+      "h": "4693b95c5b1d",
+      "t": "Cursor가 Grok Build가 된 이후로는 속도를 측정해 보지 않았습니다."
     },
     "gr:alternatives/vs-code:Cursor:Performance.st": {
       "h": "51e3a01219f2",

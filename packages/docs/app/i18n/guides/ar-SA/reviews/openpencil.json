@@ -45,8 +45,8 @@
       "t": "**لا يمكنك ربط الشاشات في نموذج أولي تفاعلي.** يمكنك استخدام التخطيط التلقائي والمكوّنات والمتغيرات هنا، لكن الغرف المباشرة والمكتبات المستضافة غير متاحة."
     },
     "rev:openpencil:takeaway": {
-      "h": "30ec72cf568c",
-      "t": "**اختر OpenPencil لإجراء تعديلات صغيرة وتصدير ملفات Figma المحلية** دون حساب. راجع النسخة في Figma قبل إعادتها.\n\nاستخدم Figma للنماذج الأولية والإضافات والمكتبات المشتركة."
+      "h": "7c3fdfde82ec",
+      "t": "**اختر OpenPencil للتعديلات الصغيرة والتصديرات** من ملفات Figma المحلية دون حساب، رغم أن التصاميم المعقدة قد تنزاح.\n\nاحتفظ بـ Figma للنماذج الأولية والإضافات والمكتبات المشتركة."
     },
     "rev:openpencil:feedback": {
       "h": "8d80afced0d4",
@@ -77,8 +77,8 @@
       "t": "**لا يمكن للعملاء النقر للتنقل بين الشاشات.** يمكن أن تستجيب أزرار التبديل والقوائم في المعاينة، ويمكنك عرض الشرائح، لكن استخدم Figma أو FigCraft لربط الشاشات كاملة."
     },
     "rev:openpencil:v.bad[1]": {
-      "h": "f0fe77ad58ae",
-      "t": "**تحقّق من التصميم في Figma قبل اعتماده.** غالبًا ما بدت الملفات التي اختلف مظهرها في OpenPencil صحيحة مجددًا في Figma."
+      "h": "edc560eeea5c",
+      "t": "**قد يبدو عرض OpenPencil نفسه خاطئًا حتى عندما يكون الملف المحفوظ سليمًا.** بدت الملفات الـ 11 التي استطعنا الحكم عليها كلها مختلفة داخل OpenPencil، بينما طابقت 19 من 20 نسخًا عائدة في Figma."
     },
     "rev:openpencil:v.bad[2]": {
       "h": "fc3eb113b37c",
@@ -173,8 +173,8 @@
       "t": "ما الذي ترفقه؟"
     },
     "rev:openpencil:compat.table.takeaway": {
-      "h": "8bbbd44a8061",
-      "t": "استخدم Save As، ثم تحقّق من أي ملف .fig معقد في Figma قبل إرساله إلى زميل في الفريق."
+      "h": "fd66507ffbee",
+      "t": "**طابقت 19 من 20 نسخًا عائدة في Figma**، رغم أن كل تصميم استطعنا الحكم عليه بدا مختلفًا داخل OpenPencil نفسه."
     },
     "rev:openpencil:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,8 +189,8 @@
       "t": "تطابقت 19 من أصل 20 في Figma"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "c2e47da98fd2",
-      "t": "أعاد Figma فتح النسخ الـ 20 كلها بنجاح، و**19 تطابقت باستثناء التعديل**. غالبا ما تبدو الملفات مختلفة داخل OpenPencil نفسه، وقد ينتهي وقت تصميم كبير على Linux."
+      "h": "53dcbc3360cf",
+      "t": "أعاد Figma فتح النسخ الـ 20 كلها بنظافة، و**طابقت 19 باستثناء التعديل**. بدا كل تصميم استطعنا الحكم عليه عند الفتح مختلفًا داخل OpenPencil نفسه، وانتهت مهلة أحدهم على Linux."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -213,12 +213,12 @@
       "t": "هل يمكنك تغيير النص في ملف Figma؟"
     },
     "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
-      "h": "f4ac1bb4b1d8",
-      "t": "**يعمل OpenPencil جيدا لتغييرات الصياغة السريعة.** تبقى تعديلات النص قابلة للتحرير عند عودة الملف إلى Figma."
+      "h": "5d3aa07b6f4c",
+      "t": "**يعمل OpenPencil بشكل جيد للتعديلات السريعة على الصياغة.** ظل كل عنوان تم تغييره قابلًا للتحرير عند إعادة نسخنا إلى Figma."
     },
     "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
-      "h": "4d1493af8f17",
-      "t": "تحقق من التخطيط النهائي في Figma لأن الملفات قد تبدو مختلفة في OpenPencil. الخطوط المفقودة أو المستبدلة (خمسة في الشاشة أدناه) قد تحول فواصل الأسطر."
+      "h": "789857b12bcc",
+      "t": "قد تبدو الملفات مختلفة في OpenPencil عنها في Figma، وقد تؤدي الخطوط المفقودة أو المستبدلة إلى تغيير فواصل الأسطر."
     },
     "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
       "h": "8def77b8f98f",
@@ -269,42 +269,6 @@
       "t": "، "
     },
     "rev:openpencil:story:design-system.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
-    "rev:openpencil:story:spacing.heading": {
-      "h": "d3aaf5cc0b3a",
-      "t": "أين توجد أدوات ضبط التباعد؟"
-    },
-    "rev:openpencil:story:spacing.b[0].t[0]": {
-      "h": "51666d4582eb",
-      "t": "**يسمّي Figma المسافة بين العناصر والهوامش الداخلية حولها.** أما OpenPencil فيستخدم رموزًا لكليهما، ما قد يبطئك أثناء التعلّم."
-    },
-    "rev:openpencil:story:spacing.b[1].t[0]": {
-      "h": "3908ac710daf",
-      "t": "لم نتحقق مما إذا كان تغيير قيم التباعد ينتج التخطيط نفسه في كلا التطبيقين."
-    },
-    "rev:openpencil:story:spacing.b[2].img[0].alt": {
-      "h": "8b1c8c6a051e",
-      "t": "تسمّي لوحة التخطيط التلقائي في Figma الخيارين Gap وPadding. وكلاهما مضبوط على صفر."
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].alt": {
-      "h": "2395c3f46ce4",
-      "t": "يعرض تطبيق OpenPencil على Mac رموزًا بجانب حقول التباعد، وجميعها مضبوطة على صفر."
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].detail": {
-      "h": "8b3795aa2539",
-      "t": "Mac"
-    },
-    "rev:openpencil:story:spacing.credit[0]": {
-      "h": "4d0b5206c28b",
-      "t": "IT-Wallet من Designers Italia"
-    },
-    "rev:openpencil:story:spacing.credit[1]": {
-      "h": "d03502c43d74",
-      "t": "، "
-    },
-    "rev:openpencil:story:spacing.credit[2]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
@@ -461,8 +425,8 @@
       "t": "لذكاء Figma الاصطناعي حدّ للأرصدة. يوثّق OpenPencil دردشة للذكاء الاصطناعي، لكننا لم نجرّبها."
     },
     "rev:openpencil:note:own-ai": {
-      "h": "eba281177578",
-      "t": "يعمل OpenPencil مع حساب ذكاء اصطناعي مدفوع خاص بك، أو خطة ChatGPT الخاصة بك في تطبيق سطح المكتب. يسرد Figma نماذج الذكاء الاصطناعي وحدود الرصيد، لكن الصفحات التي فحصناها لا توضح ما إذا كان يمكنك ربط حساب الذكاء الاصطناعي الخاص بك."
+      "h": "7ac86d30afe1",
+      "t": "يعمل OpenPencil مع حساب ذكاء اصطناعي مدفوع خاص بك، أو خطة ChatGPT الخاصة بك في تطبيق سطح المكتب. يمكنك توصيل وكيل ذكاء اصطناعي خارجي لتحرير تصاميم Figma. لم نتمكن من تأكيد إمكانية استخدام حسابك الخاص مع ذكاء Figma الاصطناعي المدمج."
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",
@@ -473,8 +437,8 @@
       "t": "يعمل OpenPencil مباشرةً مع ملفات Figma المحلية. استخدم Save As للاحتفاظ بالملف الأصلي."
     },
     "rev:openpencil:note:save-figma": {
-      "h": "8addeb8e626b",
-      "t": "تحقّق من التصاميم المعقدة في Figma قبل إرسالها."
+      "h": "c144b637cab1",
+      "t": "قد تتغير الألوان والنصوص وأجزاء من المكونات في التصاميم المعقدة."
     },
     "rev:openpencil:note:components": {
       "h": "7ed32cc3e590",
@@ -603,6 +567,46 @@
     "rev:openpencil:story:developer-handoff.b[4].t[0]": {
       "h": "08ffd4965008",
       "t": "**يتطلب OpenPencil إعدادًا منفصلًا لـ MCP.** يوفّر كل من Figma وOpenPencil خوادم MCP يمكنها تمرير التصميم إلى مساعد برمجة يعمل بالذكاء الاصطناعي."
+    },
+    "rev:openpencil:story:returned-to-figma.heading": {
+      "h": "b6500210c9e4",
+      "t": "هل يعود الملف المعدل سليما في Figma؟"
+    },
+    "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
+      "h": "c89ef18ca23a",
+      "t": "**غالبا ما تبدو الملفات التي تبدو مختلفة داخل OpenPencil صحيحة مرة أخرى عند العودة إلى Figma.** فتح Figma النسخ المحفوظة الـ20 كلها لدينا مع بقاء عناوينها قابلة للتحرير، وتطابقت 19 منها مع الأصل باستثناء التعديل."
+    },
+    "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
+      "h": "7f076ae13f39",
+      "t": "تعد طريقة عرض OpenPencil نفسها هي نقطة الضعف. وبدت التصميمات الـ11 كلها التي أمكننا الحكم عليها مختلفة عند الفتح، مع مشكلات مثل الصناديق الرمادية والشعار المفقود والدراجين وقد تحولوا إلى ظلال سوداء."
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
+      "h": "454c605c5baa",
+      "t": "صفحة IT-Wallet الأصلية مفتوحة في Figma، مع الرأس الأزرق والعنوان وثلاثة أزرار"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].detail": {
+      "h": "0682c5f2076f",
+      "t": "الأصل"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].alt": {
+      "h": "17a5d0497544",
+      "t": "النسخة المحفوظة من IT-Wallet في OpenPencil أُعيد فتحها في Figma، مع الرأس والعنوان والأزرار وملاحظة المطور نفسها"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].detail": {
+      "h": "b17e613b4ae2",
+      "t": "نسخة أُعيد فتحها في Figma"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "IT-Wallet من Designers Italia"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:openpencil:story:returned-to-figma.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
     }
   }
 }

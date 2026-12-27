@@ -57,8 +57,8 @@
       "t": "**Leer un plan de consulta cuesta más trabajo.** Un plan visual sigue siendo una petición en TablePlus. En PostgreSQL puedes ejecutar EXPLAIN tú mismo y leer el texto que devuelve."
     },
     "alt:tableplus:orig.rev.bad[2]": {
-      "h": "3e368d571c9d",
-      "t": "**Revisa antes tu base de datos.** TablePlus no incluye Firebird ni Teradata entre sus bases de datos compatibles. DBeaver Community sí incluye ambas."
+      "h": "d07b644a05f8",
+      "t": "**TablePlus no enumera Firebird ni Teradata.** DBeaver Community enumera ambas."
     },
     "alt:tableplus:orig.rev.q[0].text": {
       "h": "b1c36d994d3c",
@@ -109,8 +109,8 @@
       "t": "¿Cómo aguanta la licencia de pago único de TablePlus?"
     },
     "alt:tableplus:orig.rev.qa[0].a": {
-      "h": "120cb87b5521",
-      "t": "**Te quedas la app, no las actualizaciones nuevas.** Una licencia de escritorio de pago único te deja quedarte con la última versión cubierta por tu año de actualizaciones, aunque un usuario de TablePlus cree que la app se actualizó más allá de lo que cubría su licencia. Revisa las condiciones de renovación por separado si estás en un plan de equipo anual."
+      "h": "476396086f88",
+      "t": "**Conservas la aplicación, no las actualizaciones más recientes.** Una licencia de escritorio de pago único te permite conservar la última versión cubierta por tu año de actualizaciones, aunque un usuario de TablePlus cree que la aplicación se actualizó más allá de lo que cubría su licencia."
     },
     "alt:tableplus:orig.rev.qa[0].sources[0]": {
       "h": "265a92ad3e89",

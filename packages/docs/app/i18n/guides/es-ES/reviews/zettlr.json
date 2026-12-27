@@ -37,8 +37,8 @@
       "t": "El esquema resulta útil cuando necesita saltar entre secciones de un capítulo largo. Para una sola página, quizá prefiera la vista más sencilla de Typora."
     },
     "rev:zettlr:snag": {
-      "h": "2c1e9bc09201",
-      "t": "Compruebe una página con una tabla complicada antes de trasladar una carpeta entera. Zettlr puede conservar el archivo intacto y aun así dificultar su lectura."
+      "h": "4606918779a2",
+      "t": "Zettlr puede dejar intacto el archivo de una tabla complicada y aun así hacerla difícil de leer."
     },
     "rev:zettlr:comparison": {
       "h": "5697d03daef4",
@@ -101,14 +101,10 @@
       "t": "Zettlr buscando en unas notas inventadas de Mountain Lakes el término \"mountain\". La lista de resultados muestra coincidencias en varios capítulos, y al elegir una se abre ese capítulo justo en la coincidencia."
     },
     "rev:zettlr:slides[1].alt": {
-      "h": "7aa92377f0e7",
-      "t": "Zettlr con una búsqueda de la palabra mountain, que muestra seis coincidencias en cuatro capítulos"
-    },
-    "rev:zettlr:slides[2].alt": {
       "h": "594e11fde203",
       "t": "Zettlr con un capítulo abierto, que muestra una tabla de niveles de agua en cinco lugares"
     },
-    "rev:zettlr:slides[3].alt": {
+    "rev:zettlr:slides[2].alt": {
       "h": "e6ffe88f1eeb",
       "t": "Zettlr con un dibujo, un diagrama y un anillo que muestra 46 de 50 palabras escritas"
     },
@@ -133,8 +129,8 @@
       "t": "¿Puede Zettlr abrir mis archivos de Typora?"
     },
     "rev:zettlr:compat.body": {
-      "h": "c417056ca4d5",
-      "t": "**Revise sus imágenes, tablas, fórmulas y diagramas antes de cambiarse.** En Linux, Zettlr mostró algunas tablas como texto sin formato y, en un archivo, también faltaba un diagrama o aparecía dibujado encima del de al lado.\n\nNinguna de las dos apps sincroniza por sí sola, así que guarde su carpeta en Dropbox o iCloud si usa dos ordenadores."
+      "h": "4c79e11a358a",
+      "t": "En Linux, Zettlr mostró algunas tablas como texto plano, y en un archivo un diagrama también faltaba o estaba dibujado sobre su vecino.\n\nNinguna de las dos aplicaciones sincroniza por sí sola, así que guarda tu carpeta en Dropbox o iCloud si usas dos ordenadores."
     },
     "rev:zettlr:compat.evidence": {
       "h": "5f308f9e2c37",
@@ -205,12 +201,12 @@
       "t": "¿Puedo enlazar y buscar mis notas en Zettlr?"
     },
     "rev:zettlr:story:notes-in-zettlr.body": {
-      "h": "a51495d2f67c",
-      "t": "**Sí, y es ideal para notas relacionadas entre sí.** Una sola búsqueda abarca toda una carpeta y muestra las palabras que rodean cada coincidencia.\n\nTypora también busca en una carpeta. Zettlr añade etiquetas, una lista de notas relacionadas y enlaces escritos como [[note name]], con un mapa de las conexiones entre las notas. También puede abrir una carpeta de Obsidian.\n\n**Compruebe los nombres enlazados al exportar.** De forma predeterminada, Zettlr los elimina por completo, así que una frase que use el nombre de una nota puede quedar con un hueco.\n\n“Unlink internal links” solo elimina los corchetes. No lo hemos probado.\n\n**Cierre un archivo antes de modificarlo en otro sitio.** Si cambia un archivo en otro programa mientras está abierto en Zettlr (Linux), el texto antiguo permanece en pantalla hasta que vuelva a abrirlo. Una persona comenta que Zettlr “siempre se bloquea” cuando ocurre esto."
+      "h": "b1a9774812ff",
+      "t": "**Sí, y le van bien las notas que se refieren unas a otras.** Una búsqueda abarca toda una carpeta y muestra las palabras alrededor de cada coincidencia.\n\nTypora también busca en una carpeta. Zettlr añade etiquetas, una lista de notas relacionadas y enlaces escritos como [[note name]], con un mapa de cómo se conectan las notas, y también puedes abrir una carpeta de Obsidian.\n\n**La exportación elimina los nombres de las notas vinculadas por defecto.** Una frase que usa el nombre de una nota puede acabar con un hueco.\n\n“Unlink internal links” elimina solo los corchetes. No lo hemos probado.\n\n**Cierra un archivo antes de cambiarlo en otro lugar.** Cambiar un archivo en otro programa mientras está abierto en Zettlr (Linux) deja el texto antiguo en pantalla hasta que se vuelve a abrir, y una persona dice que Zettlr “siempre se cierra inesperadamente” cuando ocurre eso."
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
-      "h": "7aa92377f0e7",
-      "t": "Zettlr con una búsqueda de la palabra mountain, que muestra seis coincidencias en cuatro capítulos"
+      "h": "82f38e67c792",
+      "t": "Zettlr buscando en unas notas inventadas de Mountain Lakes el término \"mountain\". La lista de resultados muestra coincidencias en varios capítulos, y al elegir una se abre ese capítulo justo en la coincidencia."
     },
     "rev:zettlr:story:notes-in-zettlr.credit[0]": {
       "h": "600974f68c2a",
@@ -249,8 +245,8 @@
       "t": "¿Puede Zettlr convertir los capítulos en un solo documento?"
     },
     "rev:zettlr:story:chapters-in-zettlr.body": {
-      "h": "5afecb1bb77f",
-      "t": "**Los capítulos en archivos separados se convierten en un solo libro.** Elige los archivos y su orden en un proyecto.\n\nPuedes dejar fuera notas y borradores anteriores aunque estén en la misma carpeta. Si renombras un capítulo o añades uno, actualiza tú mismo la lista.\n\nNo hemos exportado un libro terminado desde ahí, así que prueba un capítulo en la ventana de exportación antes de confiar en él. Los usuarios de Typora han pedido una forma de combinar archivos, y la solicitud sigue abierta.\n"
+      "h": "b9343b28fcd9",
+      "t": "**Los capítulos en archivos separados se convierten en un solo libro.** Elige los archivos y su orden en un proyecto.\n\nPuedes dejar fuera notas y borradores anteriores aunque estén en la misma carpeta. Si renombras un capítulo o añades uno, actualiza la lista tú mismo.\n\nNo hemos exportado un libro terminado desde ahí. Los usuarios de Typora han pedido una forma de combinar archivos, y la solicitud sigue abierta."
     },
     "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
       "h": "6b5b7b1870dd",
@@ -265,8 +261,8 @@
       "t": "¿Qué debería configurar antes de empezar un borrador largo?"
     },
     "rev:zettlr:story:learning-zettlr.body": {
-      "h": "311a1c02edcc",
-      "t": "**Activa primero el guardado automático.** Viene desactivado y, en dos ocasiones en Linux, perdimos una frase nueva al forzar el cierre de Zettlr.\n\nNo se cerró solo mientras lo usábamos. Un usuario de Mac informó de nueve cierres inesperados en las versiones 4.7 y 4.8, algunos en los 15 minutos posteriores a abrir la app.\n\nLos dos últimos, en octubre de 2026, ocurrieron mientras escribía en un capítulo con unas 300 imágenes. Ese informe sigue abierto.\n\n**Prueba un capítulo en el formato que vayas a entregar.** Una página web, un documento de Word o un PDF sencillo no necesitan software adicional.\n\nPara un PDF con el diseño de un artículo impreso, normalmente necesitarás un programa gratuito llamado LaTeX."
+      "h": "fcc1e5216650",
+      "t": "**Activa primero el guardado automático.** Está desactivado al principio, y en Linux perdimos dos veces una frase nueva cuando forzamos el cierre de Zettlr.\n\nNo se cerró solo mientras lo usábamos. Un usuario de Mac informó de nueve cierres en las versiones 4.7 y 4.8, algunos en los 15 minutos posteriores a abrir la aplicación.\n\nLos dos últimos, en octubre de 2026, ocurrieron mientras escribía en un capítulo con unas 300 imágenes. Ese informe sigue abierto.\n\nUna página web, un documento de Word o un PDF sencillo no necesitan software adicional.\n\nPara un PDF con el diseño de un artículo impreso, normalmente necesitarás un programa gratuito llamado LaTeX."
     },
     "rev:zettlr:story:learning-zettlr.img[0].alt": {
       "h": "73aebc2b5b4d",

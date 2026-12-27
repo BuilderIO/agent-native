@@ -45,8 +45,8 @@
       "t": "**Choisissez PostHog si les ingénieurs cherchent à résoudre des problèmes dans votre parcours d’inscription.** Ils peuvent consulter les enregistrements, attribuer les erreurs et tester une correction avec un indicateur de fonctionnalité.\n\nAvant de changer d’outil, estimez le coût en fonction de la part d’événements liés à des personnes identifiées.\n\n**Gardez Amplitude si l’équipe s’appuie déjà sur ses tableaux de bord** et si l’offre gratuite répond à vos besoins. Vous pouvez enregistrer davantage de visites gratuitement et vous n’aurez pas à recréer ces graphiques."
     },
     "rev:posthog:feedback": {
-      "h": "01a5f8a71b39",
-      "t": "Nous avons utilisé la documentation des éditeurs pour les fonctionnalités, les prix et les limites de migration de PostHog Cloud et d’Amplitude. Amplitude a publié l’illustration de l’enregistrement utilisée ici ; l’image de l’entonnoir PostHog est une capture réalisée sur notre propre serveur exécutant le projet de démonstration de PostHog avec des données d’exemple.\n\nLes avis des utilisateurs excluent les suivis de bogues. Dernière mise à jour : décembre 2026."
+      "h": "6b2495cac1ac",
+      "t": "Nous avons utilisé la documentation des créateurs pour les fonctionnalités, les prix et les limites de migration de PostHog Cloud et d’Amplitude. Les images de replay et de funnel sont des captures provenant de notre propre serveur exécutant le projet de démonstration de PostHog avec des données d’exemple.\n\nLes retours d’utilisateurs excluent les traqueurs de bogues. Dernière mise à jour : décembre 2026."
     },
     "rev:posthog:desc": {
       "h": "4702869fd8d3",
@@ -129,8 +129,8 @@
       "t": "PostHog peut-il me montrer où les personnes abandonnent ?"
     },
     "rev:posthog:story:funnels.body": {
-      "h": "98998e3d4b8a",
-      "t": "**Oui, et vous pouvez passer d’un abandon à l’enregistrement de ce qui s’est passé.** PostHog relie un entonnoir, par exemple consultation du produit, ajout au panier puis paiement, aux enregistrements de session des personnes qui ont abandonné. Dans le graphique de la page d’accueil à l’inscription de PostHog lui-même (données d’exemple), 403 personnes ont consulté la page d’accueil, 42 ont atteint la page d’inscription et 21 se sont inscrites, si bien que l’abandon le plus important est visible avant même l’ouverture d’un enregistrement.\n\nCela évite à un ingénieur de devoir deviner quelle page examiner.\n\n**Ne vous attendez pas à ce que vos chiffres correspondent d’emblée à ceux d’Amplitude.** PostHog ignore les étapes terminées après la date de fin du graphique, si bien qu’une inscription commencée le vendredi et convertie le samedi disparaît d’un graphique se terminant le vendredi. Vérifiez la période avant que quiconque ne signale une baisse des inscriptions."
+      "h": "207b03d407a3",
+      "t": "**Oui, et vous pouvez aller de l’abandon à un enregistrement de ce qui s’est passé.** PostHog relie un entonnoir, comme la vue produit vers le panier vers le paiement, aux enregistrements de session des personnes qui sont parties. Dans le propre graphique page d’accueil vers inscription de PostHog (données d’échantillon), 403 personnes ont vu la page d’accueil, 42 ont atteint la page d’inscription et 21 se sont inscrites, si bien que la plus grande chute est visible avant même d’ouvrir un enregistrement.\n\nCela évite à un ingénieur de deviner quelle page regarder.\n\n**Ne vous attendez pas à ce que vos chiffres correspondent à ceux d’Amplitude au début.** PostHog ignore les étapes terminées après la date de fin du graphique, si bien qu’une inscription du vendredi qui se convertit le samedi sort d’un graphique se terminant le vendredi."
     },
     "rev:posthog:story:funnels.img[0].alt": {
       "h": "560c111a679d",
@@ -161,8 +161,8 @@
       "t": "page des prix"
     },
     "rev:posthog:story:experiments.b[1].t[2]": {
-      "h": "e0dc1e4a840e",
-      "t": " ne propose le graphique des résultats que dans les offres Growth et Enterprise. Vérifiez quels résultats vous pourrez consulter avant de déplacer un test."
+      "h": "707683ce82d8",
+      "t": " propose le graphique de résultats uniquement sur Growth et Enterprise."
     },
     "rev:posthog:story:experiments.b[2].t[0]": {
       "h": "a42be145a714",
@@ -181,12 +181,12 @@
       "t": "PostHog peut-il me montrer ce qui n’a pas fonctionné ?"
     },
     "rev:posthog:story:session-replay.body": {
-      "h": "21db62d41b7a",
-      "t": "**Oui, mais vérifiez ce qui est enregistré avant de l’activer pour vos clients.** Un enregistrement se lit à côté d’une liste chronologique d’événements, ce qui vous permet de voir ce qu’une personne a fait juste avant une erreur.\n\nPar défaut, PostHog et Amplitude masquent ce que les personnes saisissent dans les formulaires, tandis que le reste du texte de la page peut toujours apparaître.\n\nEssayez d’abord sur une page de test avec des données fictives. L’image présentée ici est l’illustration de relecture d’Amplitude elle-même, et non un écran de PostHog ; considérez-la comme une indication de la forme de la fonctionnalité plutôt que de la marque."
+      "h": "3cbf16c6728e",
+      "t": "**Oui, et PostHog rejoue la visite avec ses clics marqués sur la chronologie.** La liste des enregistrements se trouve à côté de la lecture, et la chronologie orange indique où les clics ont eu lieu, pour que vous puissiez sauter à un moment au lieu de regarder toute la visite.\n\nPostHog et Amplitude masquent tous deux par défaut ce que les personnes saisissent dans les formulaires, tandis que d’autres textes de la page peuvent toujours apparaître.\n\nL’image montre l’écran de relecture de session de PostHog lui-même, exécuté en local avec des données de démonstration inventées : une visite d’un gestionnaire de fichiers à 00:04 sur 00:11, avec le curseur sur un fichier qu’il a ouvert. Elle illustre l’écran, pas un vrai client."
     },
     "rev:posthog:story:session-replay.img[0].alt": {
-      "h": "302749f4e56e",
-      "t": "Illustration d’Amplitude montrant un paiement enregistré à côté d’une liste d’événements horodatés."
+      "h": "efe2338f7aa5",
+      "t": "Relecture de session PostHog d’une visite inventée du gestionnaire de fichiers Hedgebox, à côté de la liste des enregistrements, en pause à 00:04 sur 00:11 avec des marques de clic sur la chronologie (données d’exemple)"
     },
     "rev:posthog:qa[0][0]": {
       "h": "659c9e3bff82",
@@ -205,8 +205,8 @@
       "t": "PostHog coûtera-t-il moins cher qu’Amplitude ?"
     },
     "rev:posthog:qa[1][1]": {
-      "h": "fa064d28e0b4",
-      "t": "**Vérifiez combien d’événements sont associés à une personne.** Pour 5 millions d’événements par mois, les tarifs publiés par PostHog reviennent à environ $153 si tous les événements sont anonymes ou $560 s’ils sont tous associés à des personnes identifiées. Par défaut, les événements serveur sont considérés comme identifiés.\n\nAmplitude affiche $281 par mois pour le même volume, ou $225 par mois avec une facturation annuelle."
+      "h": "2468dd240d10",
+      "t": "**Les événements identifiés coûtent plus cher que les événements anonymes.** À 5 millions d’événements par mois, les tarifs publiés de PostHog reviennent à environ $153 si tous sont anonymes ou $560 si tous sont identifiés. Les événements serveur comptent comme identifiés par défaut.\n\nAmplitude affiche $281 par mois pour le même volume, ou $225 par mois en facturation annuelle."
     },
     "rev:posthog:qa[1][2]": {
       "h": "3c4c5396b77a",
@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/posthog:Amplitude:Performance.s": {
-      "h": "7f80c4798cba",
-      "t": "Amplitude ne fonctionne qu’avec un compte en ligne auquel vous êtes connecté. Nous ne l’avons donc pas comparé à PostHog en matière de rapidité."
-    },
-    "gr:reviews/posthog:Amplitude:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Pas encore testable"
-    },
     "gr:reviews/posthog:Amplitude:User feedback.s": {
       "h": "addbaad9f29b",
       "t": "Nous n’avons pas pu vérifier les 10 avis de première main sur Amplitude nécessaires pour attribuer une note aux avis des utilisateurs."
@@ -461,16 +453,16 @@
       "t": "Amplitude et PostHog incluent des indicateurs de fonctionnalité dans leurs offres gratuites."
     },
     "rev:posthog:note:replay-masking": {
-      "h": "7f5511f36779",
-      "t": "Vérifiez séparément le texte et les champs de formulaire avant d’enregistrer un formulaire. PostHog et Amplitude masquent par défaut ce que les personnes saisissent dans les formulaires, mais le reste du texte de la page peut toujours apparaître."
+      "h": "751eb493f03a",
+      "t": "PostHog et Amplitude masquent tous deux par défaut ce que les personnes saisissent dans les formulaires, tandis que d’autres textes de la page peuvent toujours apparaître."
     },
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",
       "t": "Les deux permettent d’ouvrir le profil d’une personne et d’afficher ses événements. Amplitude les regroupe par session, du plus récent au plus ancien. PostHog permet aussi de les rechercher et de les filtrer."
     },
     "rev:posthog:perf": {
-      "h": "df4adbd0eccf",
-      "t": "**Umami a montré les nombres de pages plus tôt, mais nous avons attendu environ 91 secondes pour son tunnel d’inscription.** PostHog a rouvert le même tunnel en 1.2 seconde. Cela compte si vous vérifiez régulièrement où les gens abandonnent pendant l’inscription.\n\nPostHog a réutilisé un résultat enregistré. Umami a recalculé le tunnel. Nous avons chronométré des versions auto-hébergées avec 78,750 vues de pages inventées. Nous n’avons pas pu chronométrer Amplitude parce que nous n’avions pas accès à un compte."
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud a ouvert les rapports de tendances et de rétention en environ 1,8 seconde chacun. Amplitude a mis environ 3,3 secondes pour chacun. L'entonnoir en trois étapes a pris environ 1,5 seconde dans Amplitude et 1,8 seconde dans PostHog Cloud."
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",
@@ -515,6 +507,14 @@
     "rev:posthog:slides[0].caption": {
       "h": "3507fcad4a93",
       "t": "Tableau de bord des indicateurs clés (données d'exemple)."
+    },
+    "rev:posthog:win.alt": {
+      "h": "6f508b5e3d25",
+      "t": "Tableau de bord de la documentation HogFlix de PostHog avec des spectateurs actifs, les tendances de visionnage et un entonnoir d’essai gratuit (données d’exemple)"
+    },
+    "rev:posthog:win.caption": {
+      "h": "144ef691967f",
+      "t": "Tableau de bord de la documentation de PostHog (données d’exemple)."
     }
   }
 }

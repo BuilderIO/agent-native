@@ -41,8 +41,8 @@
       "t": "**ابدأ بالإضافات التي تستخدمها يوميًا.** إذا كنت تعمل داخل حاوية، فستحتاج إلى إعدادها بنفسك وتشغيل code-server داخلها.\n\nلم يعرض Open VSX إضافة Dev Containers من Microsoft. إذا كنت تريد فقط التعديل من المتصفح من حين إلى آخر، فيمكنك استخدام محرر الويب المجاني من Microsoft. تنقص Open VSX بعض إضافات Microsoft الشائعة، ومنها Pylance وLive Share، لذا تحقّق من إضافاتك أولًا."
     },
     "rev:code-server:takeaway": {
-      "h": "58f7551f94c4",
-      "t": "**جرّب VS Code (OSS) إذا كنت تريد تخصيص المحرر داخل Agent-Native.** تحقّق أولًا من إضافاتك الخمس الأكثر استخدامًا في Open VSX.\n\n**احتفظ بـ VS Code إذا كنت تعتمد على Pylance أو أدوات Microsoft للغتين C# أو C++.** لاستخدام المشروع نفسه على كمبيوتر محمول وجهاز لوحي، يمكنك استضافة code-server بنفسك."
+      "h": "abbc278da70d",
+      "t": "**جرّب VS Code (OSS) إذا أردت تخصيص المحرر داخل Agent-Native.**\n\n**احتفظ بـ VS Code إذا اعتمدت على Pylance أو أدوات Microsoft لـ C# أو C++.** لاستخدام مشروع واحد من حاسوب محمول وجهاز لوحي، يمكنك استضافة code-server بنفسك."
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -69,8 +69,8 @@
       "t": "**يمكنك تعديل المحرر نفسه.** تنشر Coder الشيفرة المصدرية لـ code-server، لذا يمكنك تعديلها واستضافة نسختك الخاصة."
     },
     "rev:code-server:v.bad[0]": {
-      "h": "20321120897f",
-      "t": "**تحقّق من إضافاتك أولًا.** لا يضم Open VSX بعض إضافات VS Code الأكثر رواجًا لدى Microsoft، ومنها Pylance وLive Share وأدوات Microsoft لـ C# وC++."
+      "h": "7e9efcdb2a25",
+      "t": "**يفتقد Open VSX بعضًا من أشهر إضافات VS Code من Microsoft.** لا تُدرج هناك إضافات Pylance وLive Share وأدوات C# وC++ من Microsoft."
     },
     "rev:code-server:v.bad[1]": {
       "h": "3e4d3c961ae8",
@@ -165,8 +165,8 @@
       "t": "36 من أصل 50 مدرجة"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "a8aaef35b207",
-      "t": "**36 فقط من إضافات VS Code الخمسين الأكثر تثبيتًا مدرجة في Open VSX.** غابت Pylance وLive Share وRemote SSH وDev Containers وMicrosoft C#/C++، لذا تحقق من إضافاتك الخاصة هناك قبل التبديل."
+      "h": "3c743a9b032a",
+      "t": "ذكر Open VSX وجود 36 من أكثر 50 إضافة VS Code تثبيتًا التي تحققنا منها (بما فيها GitLens و Prettier و ESLint)؛ **وغابت Pylance و Live Share و Remote SSH و Dev Containers و Microsoft C#/C++.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
@@ -453,8 +453,8 @@
       "t": "هل يمكنني استخدام Claude Code أو Codex فيه؟"
     },
     "rev:code-server:qa[3][1]": {
-      "h": "603a0e10b6eb",
-      "t": "**يعرض Open VSX كلا الملحقين.** لم نتمكن من التحقق من عملهما في الإصدار الذي يثبّته Get. جرّب الملحق الذي تستخدمه قبل الاعتماد عليه."
+      "h": "104b08901221",
+      "t": "**نعم، من Open VSX.** يدعم المحرران كلاهما Claude Code وCodex؛ وفي VS Code (OSS) تأتي الإضافات من Open VSX بدلًا من Marketplace الخاص بـ Microsoft."
     },
     "rev:code-server:qa[3][2]": {
       "h": "394a1ac6f79e",
@@ -557,8 +557,8 @@
       "t": "يمكن لإضافات VS Code إضافة لوحات، مثل متصفح قواعد بيانات أو معاينة مباشرة."
     },
     "rev:code-server:note:notebooks": {
-      "h": "36383416d55b",
-      "t": "يفتح VS Code دفاتر Jupyter بإضافة مجانية. يعرض Open VSX إضافة Jupyter، لكن لم نتمكن من التحقق من عملها في VS Code (OSS)."
+      "h": "b40a4cba4e6a",
+      "t": "يفتح VS Code دفاتر Jupyter باستخدام إضافة مجانية. ويتضمن VS Code (OSS) محررًا لملفات دفتر Jupyter؛ ولم نتحقق مما إذا كان يمكنه تشغيل الخلايا."
     },
     "rev:code-server:note:merge": {
       "h": "a0c84715eef5",
@@ -573,20 +573,20 @@
       "t": "في VS Code يمكنك تحرير عدة ملفات معدّلة معًا. لا يمكنك تحرير الملفات مباشرةً في نتائج البحث."
     },
     "rev:code-server:note:web-requests": {
-      "h": "888f20f52732",
-      "t": "يتوفر في VS Code إضافة httpYac مجانية. يعرضها Open VSX أيضًا، لكن لم نتمكن من التحقق من عملها في VS Code (OSS)."
+      "h": "6aab4ba5b26d",
+      "t": "يحتوي VS Code على إضافة httpYac المجانية. وتعمل بالطريقة نفسها في VS Code (OSS)، من Open VSX."
     },
     "rev:code-server:note:collab": {
-      "h": "2c8e29d3e276",
-      "t": "لم نتمكن من التحقق من التعاون المباشر في VS Code. يدعم VS Code (OSS) إضافة CodeTogether (وفقًا للوثائق)، مع جلسات مجانية تصل مدتها إلى ساعة."
+      "h": "009887a8bc79",
+      "t": "في VS Code، يستخدم المتعاونون إضافة Live Share المجانية من Microsoft. ويدعم VS Code (OSS) CodeTogether عبر دليل Coder، مع جلسات مجانية تصل مدتها إلى ساعة."
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",
       "t": "يمكن لـ VS Code فتح مشروع داخل حاوية. لم يعرض Open VSX إضافة Microsoft لهذا الغرض.\n\nفي VS Code (OSS)، أعدّ الحاوية أولًا ثم شغّل code-server داخلها."
     },
     "rev:code-server:note:tests": {
-      "h": "3e69cb329e10",
-      "t": "يعرض VS Code الاختبارات ونتائجها في شريط جانبي. لم نتمكن من التأكد من أن إصدار Agent-Native من VS Code (OSS) يستطيع تشغيل الاختبارات وتصحيح أخطائها."
+      "h": "2c32ee65b34f",
+      "t": "يسرد VS Code الاختبارات ونتائجها في شريط جانبي. ويشغّل VS Code (OSS) الاختبارات ويصحح أخطاءها بالطريقة نفسها."
     },
     "rev:code-server:note:shortcuts": {
       "h": "a3cb9665a6ed",
@@ -613,8 +613,8 @@
       "t": "يمكن لـ VS Code إعادة تسمية رمز في المشروع كله أو تحويل كتلة من التعليمات البرمجية إلى دالة. وتعتمد الخيارات على اللغة."
     },
     "rev:code-server:note:debugging": {
-      "h": "686339a9643b",
-      "t": "يتيح لك VS Code تعيين نقاط توقف. يعرض Open VSX مصحح أخطاء Python، لكن لم نتمكن من التحقق من تصحيح الأخطاء في VS Code (OSS)."
+      "h": "f47f1e8c4272",
+      "t": "يصحح المحرران الأخطاء باستخدام نقاط التوقف. وفي VS Code (OSS)، تأتي مصححات أخطاء اللغات على هيئة إضافات من Open VSX."
     },
     "rev:code-server:note:ai": {
       "h": "636e1dcdebf3",
@@ -629,8 +629,8 @@
       "t": "في VS Code، يمكنك الاحتفاظ بتغيير واحد من وكيل والتراجع عن بقية التغييرات."
     },
     "rev:code-server:note:agents": {
-      "h": "c90266c2aba1",
-      "t": "يدعم VS Code كلًا من Claude Code وCodex. يعرض Open VSX الإضافتين، لكن لم نتمكن من التحقق منهما في VS Code (OSS)."
+      "h": "3fc385e03def",
+      "t": "يدعم المحرران كلاهما Claude Code وCodex. وفي VS Code (OSS) يأتيان من Open VSX بدلًا من Marketplace الخاص بـ Microsoft."
     },
     "rev:code-server:note:parallel": {
       "h": "d0c164256ab2",
@@ -657,8 +657,8 @@
       "t": "يتيح لك كلا المحررين فتح موقع يعمل على كمبيوتر آخر."
     },
     "rev:code-server:note:vim": {
-      "h": "5d7b60edf706",
-      "t": "يتوفر في VS Code إضافة Vim مجانية. يعرض Open VSX إضافة Vim، لكن لم نتمكن من التحقق من عملها في VS Code (OSS)."
+      "h": "d8f0ab1053ac",
+      "t": "يحتوي VS Code على إضافة Vim مجانية. ويثبّت VS Code (OSS) Vim من Open VSX."
     },
     "orig:vs-code:plans": {
       "h": "d45c80cb7e3c",
@@ -849,8 +849,8 @@
       "t": "لم يُقيَّم"
     },
     "gr:reviews/code-server:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "أصبح Cursor الآن Grok Build، الذي يطلب منك تسجيل الدخول قبل استخدامه، لذا لم نتمكن من قياس وقته."
+      "h": "4693b95c5b1d",
+      "t": "لم نقم بقياس زمن Cursor منذ أن أصبح Grok Build."
     },
     "gr:reviews/code-server:Cursor:Performance.st": {
       "h": "51e3a01219f2",

@@ -37,12 +37,12 @@
       "t": "기능"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "6a9e84a5a616",
-      "t": "**전환하기 전에 STEP 사본을 요청하세요.** SolidCraft는 네이티브 SOLIDWORKS 파트 파일을 열지 못했습니다. STEP이 있으면 모양은 편집할 수 있지만 원래 스케치와 메이트는 잃습니다."
+      "h": "f515a54282f9",
+      "t": "**SOLIDWORKS 네이티브 파트는 열리지 않았습니다.** STEP 사본이면 SolidCraft에서 모양을 편집할 수 있지만, 원본 스케치와 mate는 남지 않습니다."
     },
     "rev:solidcraft:takeaway": {
-      "h": "efaf5797362c",
-      "t": "**출력할 새 부품을 설계한다면 SolidCraft를 사용해 보세요.** 케이스나 브래킷부터 시작해 치수를 바꾸고, 외부로 보내기 전에 도면을 확인하세요.\n\n취미 프로젝트에는 SOLIDWORKS의 연간 $48 Makers 에디션도 있습니다. 상용 SOLIDWORKS에서는 기본 Makers 파일을 열 수 없습니다.\n\n**고객이 스케치나 어셈블리를 수정해야 한다면 SOLIDWORKS를 계속 사용하세요.** STEP 사본에는 설계 이력이 남지 않습니다.\n\n밀링용 절삭 계획이 필요하다면 SOLIDWORKS에서 구독 시 기본 밀링 기능을 제공합니다. FreeCAD는 이 작업에 사용할 수 있는 무료 옵션입니다."
+      "h": "24026ddb1091",
+      "t": "**인쇄할 계획인 새 부품에는 SolidCraft가 맞습니다.** 스케치는 편집 가능한 상태로 남고 STL, 3MF, 다중 뷰 도면을 내보내지만, 저희가 mesh 내보내기를 직접 테스트한 것은 아닙니다.\n\n취미 프로젝트에는 SOLIDWORKS에서 연 $48 Makers edition도 제공합니다. Commercial SOLIDWORKS는 네이티브 Makers 파일을 열 수 없습니다.\n\n**고객이 스케치나 어셈블리를 수정해야 한다면 SOLIDWORKS를 계속 사용하세요.** STEP 사본은 설계 이력을 남기지 않습니다.\n\n밀링 머신 절단을 계획해야 한다면 SOLIDWORKS는 구독에 기본 밀링을 포함합니다. FreeCAD는 그 작업에 쓸 수 있는 무료 옵션입니다."
     },
     "rev:solidcraft:feedback": {
       "h": "9008acde0202",
@@ -81,8 +81,8 @@
       "t": "**밀링에는 다른 도구가 필요합니다.** SOLIDWORKS는 구독 시 기본 밀링 기능을 제공하지만, SolidCraft는 가공 기능을 로드맵에 포함하고 있습니다."
     },
     "rev:solidcraft:perf": {
-      "h": "c5a1f6fb5075",
-      "t": "**SolidCraft는 무거운 STEP 어셈블리를 열고 내보낼 때 FreeCAD보다 훨씬 경쾌하게 느껴집니다.** 모델 전체를 확대/축소할 때는 FreeCAD가 약간 더 빠르게 느껴질 수도 있지만, 저희는 크기를 바꾸는 중에 한 번 충돌했으므로 먼저 저장하세요.\n\nSOLIDWORKS는 Windows에서만 실행되므로 여기서는 시간을 측정하지 않았고, 다른 모델에서는 속도가 달라질 수 있습니다."
+      "h": "0b4ca7e3b9b6",
+      "t": "무거운 STEP 어셈블리를 열고 내보낼 때 **SolidCraft가 FreeCAD보다 훨씬 빠르게 느껴집니다**. 모델 전체를 축척 조정할 때는 FreeCAD가 약간 더 빨랐지만, 그 작업 중 한 번 충돌했습니다.\n\nSOLIDWORKS는 Windows에서만 실행되므로 여기서는 시간을 재지 않았고, 다른 모델에서는 속도가 다를 수 있습니다."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -113,8 +113,8 @@
       "t": "SOLIDWORKS 부품을 가져와서 사용할 수 있나요?"
     },
     "rev:solidcraft:compat.body": {
-      "h": "984f11d2b284",
-      "t": "**가져온 부품의 열린 표면을 확인하세요.** SolidCraft에 따르면 간섭 검사는 열린 표면을 건너뜁니다."
+      "h": "971247300d04",
+      "t": "**간섭 검사는 열린 면을 건너뜁니다.** SolidCraft의 STEP 가이드에서는 닫힌 솔리드만 겹침을 검사한다고 말합니다."
     },
     "rev:solidcraft:compat.evidence": {
       "h": "f004e6185d29",
@@ -141,8 +141,8 @@
       "t": "파트 10개 중 0개가 열렸습니다"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "d5e0b546d6ec",
-      "t": "네이티브 파트(.sldprt)는 열리지 않았고(10개 중 0개), 네이티브 어셈블리(.sldasm)는 지원되지 않습니다. SOLIDWORKS가 있을 때 **STEP 사본을 저장하세요**."
+      "h": "f516a85473ce",
+      "t": "네이티브 파트(.sldprt)는 열리지 않았고(10개 중 0개), SolidCraft는 네이티브 어셈블리(.sldasm)에 대한 문서화된 지원이 없습니다. 대신 SOLIDWORKS에서 **STEP 사본이 필요합니다**."
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -157,16 +157,16 @@
       "t": "문서에 안내된 내보내기"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "d18b4c25d64e",
-      "t": "출력하기 전에 슬라이서에서 크기를 확인하세요. 두 내보내기 형식 모두 테스트하지 않았습니다."
+      "h": "cfb8e2b8a7b1",
+      "t": "SolidCraft의 파일 가이드에 문서화되어 있지만, 저희는 STL이나 3MF 내보내기를 슬라이서에서 테스트하지 않았습니다."
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
       "t": "다시 열면 솔리드 바디로 표시"
     },
     "rev:solidcraft:compat.table.row[3].c[1]": {
-      "h": "46c631519583",
-      "t": "Agent-Native에서는 ⌘S가 SolidCraft 안에 저장하므로, 로컬 .sc 사본을 보관하려면 Download design을 사용하세요. 다운로드한 .sc 파일을 다시 열었을 때 솔리드 바디가 온전히 유지됐습니다."
+      "h": "b406bbfa044e",
+      "t": "Agent-Native에서는 ⌘S가 SolidCraft 내부에 저장하므로, 로컬 .sc 사본을 보관하려면 Download design을 사용하세요. 저희 사본을 다시 여니 솔리드 바디가 그대로 유지되었습니다."
     },
     "rev:solidcraft:story:revise-a-part.heading": {
       "h": "7a39147eb2f0",
@@ -189,8 +189,8 @@
       "t": " 표면에 두께를 더해 솔리드로 만들 수 있습니다. 브래킷을 여러 크기로 판매한다면 하나의 디자인에 치수 세트를 여러 개 보관할 수 있습니다."
     },
     "rev:solidcraft:story:revise-a-part.b[2].t[0]": {
-      "h": "9f1c0635469c",
-      "t": "**어셈블리에서는 부품들이 서로 어떻게 움직이는지 확인하세요.** STEP 사본에는 스케치나 메이트 없이 형상만 포함되므로, 부품을 잠금 해제하고 미끄러지거나 회전해야 하는 곳에 조인트를 추가하세요."
+      "h": "bf1659871c70",
+      "t": "**가져온 STEP 어셈블리는 서로 잠긴 채로 시작합니다.** 스케치나 mate 없이 도착하므로, Unlock Contents를 사용하고 부품이 미끄러지거나 회전해야 하는 곳마다 조인트를 추가하세요."
     },
     "rev:solidcraft:story:inspect-a-section.heading": {
       "h": "ea11a31f849f",
@@ -229,16 +229,16 @@
       "t": ". 요청 한 번으로 적용한 변경 사항은 모두 실행 취소할 수 있습니다."
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "ffeedd6f3458",
-      "t": "저희는 어시스턴트를 직접 사용해 보지 않았습니다. 부품을 만들기 전에 치수를 확인하세요."
+      "h": "2c42576571fe",
+      "t": "저희는 assistant를 직접 시도하지 않았으므로, 그 치수의 정확성을 확인하지 못했습니다."
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
       "t": "출력할 부품은 어떻게 준비하나요?"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "bcb34b3b274d",
-      "t": "**내보내기 전에 인쇄할 부품이 모두 선택되어 있는지 확인하세요.** STL 또는 3MF 파일로 저장한 다음 슬라이서에서 치수를 확인하세요."
+      "h": "76d9340bbb17",
+      "t": "**내보내기에는 선택한 바디만 포함됩니다.** SolidCraft는 슬라이서용 STL 또는 3MF 파일을 저장합니다."
     },
     "rev:solidcraft:story:3d-printing.b[1].t[0]": {
       "h": "85bb7b15b487",
@@ -413,8 +413,8 @@
       "t": "SOLIDWORKS는 Professional과 Premium에 Visualize를 포함하지만 Standard 플랜에는 포함하지 않습니다. SolidCraft는 기본 제공 Render 작업 공간을 안내합니다."
     },
     "rev:solidcraft:note:interference": {
-      "h": "9d6428018cc1",
-      "t": "SolidCraft의 STEP 안내에 따르면 간섭 검사는 열린 표면을 건너뜁니다. 먼저 가져온 부품에 틈이 있는지 확인하세요."
+      "h": "6db2d171a595",
+      "t": "SolidCraft의 STEP 가이드에서는 간섭 검사가 열린 면을 건너뛰어 닫힌 솔리드만 검사한다고 말합니다."
     },
     "rev:solidcraft:note:glb-export": {
       "h": "435326df8a4b",
@@ -465,8 +465,8 @@
       "t": "두 앱 모두 메시 모델을 시작점으로 가져올 수 있습니다."
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "f1ad16632eeb",
-      "t": "출력하기 전에 슬라이서에서 배치를 확인하세요."
+      "h": "aa7cfa978fdb",
+      "t": "3D 프린팅용으로 문서화된 내보내기이며, 저희는 슬라이서에서 테스트하지 않았습니다."
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",
@@ -555,14 +555,6 @@
     "orig:solidworks:st:milling-simulation.img[0].alt": {
       "h": "b0f73bb1ab83",
       "t": "포켓 위로 공구가 올라가 있고 모서리에 좁은 띠가 남은 FreeCAD 시뮬레이션"
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "2026년 11월까지 12개월 중 5개월인 2월, 4월, 7월, 9월, 11월에 SOLIDWORKS 업데이트 날짜를 확인했습니다. 나머지 7개월은 확인할 수 없어 등급을 매기지 않았습니다."
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
     },
     "gr:reviews/solidcraft:SOLIDWORKS:Performance.s": {
       "h": "6dbfc791ce67",

@@ -435,13 +435,20 @@ it("gives every released mod the way into Desktop that fits it", () => {
   // oracle-change: Desktop 0.2.2233 opens Smooth brush v2 directly.
   expect(kinds.mod).toContain("photocraft-keep-the-warp");
   expect(kinds.mod).toContain("photocraft-smooth-brush");
+  expect(kinds.mod).not.toContain("figcraft-explode-layers");
+  expect(kinds.mod).toEqual(
+    expect.arrayContaining([
+      "notecraft-show-backlinks",
+      "notecraft-find-broken-links",
+      "excalidraw-run-diagram",
+    ]),
+  );
   expect(
     Object.fromEntries(
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    // oracle-change: Find duplicate pages, Find and replace layer names and Copy all text open directly in Desktop.
-    mod: 163,
+    mod: 166,
     app: 27,
     search: 6,
     terminal: terminal.length,

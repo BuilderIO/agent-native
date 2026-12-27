@@ -181,20 +181,20 @@
       "t": "Overview 地圖會顯示對話從哪裡分支。"
     },
     "rev:open-webui:story:another-try.b[2].img[0].alt": {
-      "h": "eb697c6f9058",
-      "t": "Open WebUI 的「Suggest a change」選單，列出 Try Again、Add Details 和 More Concise"
+      "h": "ce1985862b1a",
+      "t": "Open WebUI 的一個回答，開啟著「Suggest a change」選單，顯示 Try Again、Add Details 和 More Concise"
     },
     "rev:open-webui:story:another-try.b[2].img[0].detail": {
       "h": "172254a8e41e",
       "t": "「Suggest a change」選單"
     },
     "rev:open-webui:story:another-try.b[2].img[1].alt": {
-      "h": "ce3056acc2a7",
-      "t": "Open WebUI 第二個回答下方，兩個箭頭之間顯示 2/2 計數；畫面未顯示第一個回答"
+      "h": "4d40a7788c7f",
+      "t": "在 Open WebUI 中，對同一個提示重新改寫的第二個回答，下方兩個箭頭之間有一個 2/2 計數器"
     },
     "rev:open-webui:story:another-try.b[2].img[1].detail": {
-      "h": "6f5250f7c779",
-      "t": "2/2 計數"
+      "h": "83c0c1cf45c0",
+      "t": "附有 2/2 計數器的改寫回覆"
     },
     "rev:open-webui:story:another-try.b[3].t[0]": {
       "h": "ecae76fc5fae",
@@ -237,8 +237,8 @@
       "t": "在完整版中，您可以附加檔案並詢問相關問題，也可以將常用文件放在一起組成可重複使用的集合，並跨文件搜尋。在我們的測試中，附加在提示詞上方的望遠鏡圖片收到了畫廊標籤和一個表格。Settings 中也列出 Import Chats，以及管理已上傳檔案的檔案管理員。"
     },
     "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "3c03a36d2380",
-      "t": "**優點：** 內嵌引用會連回來源段落，方便您核對回答。"
+      "h": "33b78a977ef8",
+      "t": "**要注意的是：** 搜尋可能會漏掉長篇檔案中的段落。若要傳送整份文件，必須啟用 Preload files，而且全文仍須能放進模型的記憶體。"
     },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
@@ -347,22 +347,6 @@
     "gr:reviews/open-webui:ChatGPT:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
-    },
-    "gr:reviews/open-webui:Open WebUI:Performance.s": {
-      "h": "89796262c4e4",
-      "t": "ChatGPT 的回答來自 OpenAI 伺服器，而 Open WebUI 會等待您連接的模型，因此測得的時間反映的是模型，而非應用程式。"
-    },
-    "gr:reviews/open-webui:Open WebUI:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
-    "gr:reviews/open-webui:Jan:Performance.s": {
-      "h": "e5b8095568df",
-      "t": "ChatGPT 在 OpenAI 伺服器上執行，而 Jan 使用本機模型，因此測量結果主要反映模型和硬體的速度。"
-    },
-    "gr:reviews/open-webui:Jan:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
     },
     "gr:reviews/open-webui:Gemini:Performance.s": {
       "h": "c8f8fea7ec23",
@@ -684,17 +668,17 @@
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
     },
-    "rev:open-webui:story:documents.b[4].t[0]": {
-      "h": "33b78a977ef8",
-      "t": "**要注意的是：** 搜尋可能會漏掉長篇檔案中的段落。若要傳送整份文件，必須啟用 Preload files，而且全文仍須能放進模型的記憶體。"
+    "rev:open-webui:story:documents.b[2].t[0]": {
+      "h": "3c03a36d2380",
+      "t": "**優點：** 內嵌引用會連回來源段落，方便您核對回答。"
     },
-    "rev:open-webui:story:documents.b[2].img[0].alt": {
-      "h": "07b99d73284e",
-      "t": "Open WebUI 聊天畫面，提示詞上方附加了一張 James Webb 望遠鏡圖片，下方是模型的畫廊標籤回答"
+    "rev:open-webui:win.alt": {
+      "h": "f12fc7585d69",
+      "t": "Open WebUI 中附在聊天上的望遠鏡影像，以及模型建議的圖庫標籤"
     },
-    "rev:open-webui:story:documents.b[2].img[0].detail": {
-      "h": "7ad67173c95b",
-      "t": "提示詞上方"
+    "rev:open-webui:perf": {
+      "h": "8e3ccacf37b7",
+      "t": "速度衡量你能多快開始使用這個應用程式。它不衡量 AI 回覆到達的速度。我們計時從開啟應用程式到可以輸入、開啟一段很長的已儲存對話，以及切換到另一段很長的對話。我們在同一台 Mac 上使用相同的合成對話，並取三次執行時間的中間值。我們啟動 Chrome 時，Open WebUI 的本機伺服器已經在執行了。若把啟動伺服器也算進去，它的中位啟動時間來到 5.51 秒。"
     }
   }
 }

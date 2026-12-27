@@ -1,4 +1,4 @@
-import { signupSpeed } from "../amplitude-performance";
+import { cloudPerformance } from "../amplitude-cloud";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -14,6 +14,13 @@ export const posthog: AppGuide = {
   choice: "A mostly open source Amplitude alternative for engineering teams",
   reason:
     "PostHog is an analytics service for engineering teams: charts, session recordings, error tracking and feature flags in one place. It suits teams whose engineers investigate problems in their signup flow, because a funnel step links straight to the recording of someone who left. Moving from Amplitude means rebuilding your saved charts and dashboards.",
+  window: {
+    src: "/store-preview/apps/posthog.webp",
+    width: 1644,
+    height: 1164,
+    alt: "PostHog’s HogFlix documentation dashboard with active viewers, viewing trends and a free-trial funnel (example data)",
+    caption: "PostHog’s documentation dashboard (example data).",
+  },
   slides: [
     {
       src: "/store-preview/guides/posthog/dashboard-posthog.webp?v=8ba03473d9ed",
@@ -46,7 +53,7 @@ export const posthog: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus.\n\nPostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see.",
-  performance: signupSpeed,
+  performance: cloudPerformance.summary,
   compatibility: {
     heading: "Can you bring your Amplitude history to PostHog?",
     table: {
@@ -80,7 +87,7 @@ export const posthog: AppGuide = {
   takeaway:
     "**Choose PostHog if engineers investigate problems in your signup flow.** They can check recordings, assign errors and try a fix with a feature flag.\n\nBefore switching, estimate the bill using the share of events tied to identified people.\n\n**Stay with Amplitude if the team already relies on its dashboards** and the free plan covers your needs. You can record more visits for free, and you won’t have to rebuild those charts.",
   feedback:
-    "We used the makers’ documentation for PostHog Cloud and Amplitude features, prices and migration limits. Amplitude published the replay illustration used here; the PostHog funnel picture is a capture from our own server running PostHog's demo project with sample data.\n\nUser feedback excludes bug trackers. Last updated December 2026.",
+    "We used the makers’ documentation for PostHog Cloud and Amplitude features, prices and migration limits. The replay and funnel pictures are captures from our own server running PostHog's demo project with sample data.\n\nUser feedback excludes bug trackers. Last updated December 2026.",
   original: "amplitude",
   studies: {},
   stories: [
@@ -88,7 +95,7 @@ export const posthog: AppGuide = {
       kind: "images",
       id: "funnels",
       heading: "Can PostHog show me where people give up?",
-      body: "**Yes, and you can go from the drop-off to a recording of what happened.** PostHog links a funnel, such as product view to cart to checkout, to session recordings of the people who left. In PostHog's own homepage-to-signup chart (sample data), 403 people viewed the homepage, 42 reached the signup page and 21 signed up, so the biggest drop is visible before anyone opens a recording.\n\nThat saves an engineer from guessing which page to look at.\n\n**Don’t expect your numbers to match Amplitude’s at first.** PostHog ignores steps completed after the chart’s end date, so a Friday signup that converts on Saturday drops out of a chart ending Friday. Check the date range before anyone reports a fall in signups.",
+      body: "**Yes, and you can go from the drop-off to a recording of what happened.** PostHog links a funnel, such as product view to cart to checkout, to session recordings of the people who left. In PostHog's own homepage-to-signup chart (sample data), 403 people viewed the homepage, 42 reached the signup page and 21 signed up, so the biggest drop is visible before anyone opens a recording.\n\nThat saves an engineer from guessing which page to look at.\n\n**Don’t expect your numbers to match Amplitude’s at first.** PostHog ignores steps completed after the chart’s end date, so a Friday signup that converts on Saturday drops out of a chart ending Friday.",
       images: [
         {
           label: "PostHog",
@@ -119,7 +126,7 @@ export const posthog: AppGuide = {
           text: [
             "Amplitude lists one active experiment at a time on Free and Plus. Its ",
             { text: "pricing page", href: "https://amplitude.com/pricing" },
-            " offers the results chart only on Growth and Enterprise. Check which results you’ll see before you move a test.",
+            " offers the results chart only on Growth and Enterprise.",
           ],
         },
         {
@@ -145,12 +152,12 @@ export const posthog: AppGuide = {
       kind: "images",
       id: "session-replay",
       heading: "Can PostHog show me what went wrong?",
-      body: "**Yes, but check what it records before you turn it on for customers.** A recording plays beside a timed list of events, so you can see what someone did just before an error.\n\nBoth PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.\n\nTry it on a test page with made-up data first. The picture here is Amplitude's own replay illustration, not PostHog's screen, so read it for the shape of the feature rather than the branding.",
+      body: "**Yes, and PostHog plays the visit back with its clicks marked on the timeline.** The recordings list sits beside the playback, and the orange timeline shows where clicks happened, so you can jump to a moment instead of watching the whole visit.\n\nBoth PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.\n\nThe picture shows PostHog's own session replay screen, running locally on made-up demo data: a file-manager visit at 00:04 of 00:11, with the cursor on a file it opened. It illustrates the screen, not a real customer.",
       images: [
         {
-          label: "Amplitude",
-          src: "/store-preview/guides/posthog/replay-amplitude.webp",
-          alt: "Amplitude’s illustration of a recorded checkout beside a timed list of events.",
+          label: "PostHog",
+          src: "/store-preview/guides/posthog/replay-posthog.webp",
+          alt: "PostHog session replay of a made-up Hedgebox file-manager visit beside the recordings list, paused at 00:04 of 00:11 with click marks on the timeline (sample data)",
         },
       ],
     },
@@ -164,7 +171,7 @@ export const posthog: AppGuide = {
     ],
     [
       "Will PostHog cost less than Amplitude?",
-      "**Check how many events are tied to a person.** At 5 million events a month, PostHog’s published rates work out to about $153 if all are anonymous or $560 if all are identified. Server events count as identified by default.\n\nAmplitude lists $281 per month for the same volume, or $225 a month billed yearly.",
+      "**Identified events cost more than anonymous ones.** At 5 million events a month, PostHog’s published rates work out to about $153 if all are anonymous or $560 if all are identified. Server events count as identified by default.\n\nAmplitude lists $281 per month for the same volume, or $225 a month billed yearly.",
       "PostHog’s event rates",
       "https://posthog.com/product-analytics/pricing",
     ],
@@ -222,7 +229,7 @@ export const posthog: AppGuide = {
     "feature-flags":
       "Amplitude and PostHog include feature flags on their free plans.",
     "replay-masking":
-      "Check text and form fields separately before you record a form. Both PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.",
+      "Both PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.",
     "behavioral-cohorts":
       "Amplitude leaves saved behavioral cohorts out of its free plan. Plus includes 20.",
     "error-tracking":

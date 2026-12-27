@@ -21,8 +21,8 @@
       "t": "**원본 uBlock Origin은 더는 거기서 실행되지 않습니다.** Chrome은 가장 방해되는 광고만 스스로 제거하니 나머지를 위해서는 더 새롭고 더 제한적인 차단기가 필요합니다."
     },
     "alt:google-chrome:orig.slides[0].alt": {
-      "h": "e9cbf3c155aa",
-      "t": "위쪽에 탭 다섯 개가 있고 그중 셋이 파란 Winter trip 탭 그룹에 있으며 해안 등대 사진과 함께 가상 Larkhollow Journal 기사를 보여 주는 Google Chrome 화면"
+      "h": "2957cef5e71a",
+      "t": "Google Chrome에서 NASA 페이지 두 개를 나란히 띄운 모습. Zambezi River Delta 옆에 Lena Delta의 항공 사진이 있습니다."
     },
     "alt:google-chrome:orig.rev.intro": {
       "h": "8faca5ee22f0",
@@ -141,20 +141,16 @@
       "t": "**Brave에는 자체 동기화가 있습니다.** 탭을 휴대폰에 담으려면 거기에도 Brave가 필요합니다. 사람 한 사람은 자신이 인간인지 확인하는 것을 더 많이 본다고도 보고합니다."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
+      "h": "8d8b2c6a7a82",
+      "t": "로컬 일정 페이지 위에 Shields 패널이 열린 Brave 화면으로, Shields가 켜져 있고 트래커 5개, 광고 등이 더 차단됐으며 확장된 고급 옵션을 보여준다"
+    },
+    "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
       "t": "왼쪽 사이드바 아래에 탭 다섯 개가 있고 호수, 산봉우리, 해안 등대 사진을 담은 가상 잡지 Larkhollow Journal을 보여 주는 Brave 화면"
     },
-    "alt:google-chrome:app:brave.slides[1].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave의 가상 Harbor 피크닉 노트 페이지. 페이지가 색상 카드들을 지나 아래로 스크롤하고 멈춘 뒤 위로 다시 스크롤합니다."
-    },
-    "alt:google-chrome:app:brave.slides[1].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave의 가상 Harbor 피크닉 노트 페이지. 페이지가 색상 카드들을 지나 아래로 스크롤하고 멈춘 뒤 위로 다시 스크롤합니다."
-    },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "24924880501c",
-      "t": "로컬 Larkhollow Journal 페이지 위에 Shields 패널이 열려 있고 Shields 켜짐과 차단한 트래커, 광고 등이 0개라고 보여 주는 Brave 화면"
+      "h": "77c9ffa1c576",
+      "t": "Brave의 가상 Harbor 피크닉 노트 페이지. 페이지가 색상 카드들을 지나 아래로 스크롤하고 멈춘 뒤 위로 다시 스크롤합니다."
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -185,8 +181,8 @@
       "t": "**일부 사이트는 추가 확인을 요구합니다.** 사람 한 사람은 문제없이 방문하던 사이트가 인간인지 증명해 달라고 하기 시작했다고 말합니다."
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "988d5ed2e1a5",
-      "t": "**전환하기 전에 저장한 비밀번호를 확인하세요.** Brave에서 필요한 사이트에 로그인할 수 있을 때까지 Chrome을 쓸 수 있게 두세요."
+      "h": "9cac81773b86",
+      "t": "**저장한 비밀번호는 Chrome에서 Brave로 옮겨지지 않습니다.** Brave에서 필요한 사이트에 로그인할 수 있을 때까지는 Chrome을 사용할 수 있게 두세요."
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",
@@ -273,8 +269,8 @@
       "t": "**프로젝트마다 자체 탭 집합이 있습니다.** 창 하나에 페이지 최대 네 개를 두거나 자리를 잃지 않고 링크를 엿볼 수 있습니다."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "098ab001d359",
-      "t": "**먼저 확장 프로그램과 스트리밍 사이트를 확인하세요.** Zen에는 Firefox 추가 기능이 필요하고 휴대폰 앱이 없습니다. 검토한 릴리스에서는 스트리밍에 문제가 있었습니다. Zen은 버전 1.28b에서 보호된 동영상 문제가 해결된다고 합니다."
+      "h": "4f6b46a15eab",
+      "t": "**Zen은 Chrome 확장 프로그램 대신 Firefox 애드온이 필요하고, 휴대폰 앱이 없습니다.** 검토한 버전에서는 스트리밍에 문제가 있었습니다. Zen에 따르면 이후 버전에서 보호 비디오를 수정한다고 합니다."
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -287,14 +283,6 @@
     "alt:google-chrome:app:zen.slides[0].credit[1]": {
       "h": "23a3bd8b5611",
       "t": "NASA/Bill Anders"
-    },
-    "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "왼쪽 사이드바에 탭이 있는 Zen의 가상 Harbor Home 페이지. 페이지가 번호 붙은 노트를 지나 아래로 스크롤하고 멈춘 뒤 위로 돌아갑니다."
-    },
-    "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "왼쪽 사이드바에 탭이 있는 Zen의 가상 Harbor Home 페이지. 페이지가 번호 붙은 노트를 지나 아래로 스크롤하고 멈춘 뒤 위로 돌아갑니다."
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
@@ -313,16 +301,16 @@
       "t": "**자리를 잃지 않고 링크를 확인할 수 있습니다.** Glance는 지금 페이지 위에 엽니다. 닫거나 탭으로 유지하세요. 페이지 최대 네 개도 나란히 앉을 수 있습니다."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "33df6f3de8a5",
-      "t": "**업데이트 뒤 스트리밍 사이트를 확인하세요.** Zen은 버전 1.28b가 재생되지 않던 보호 영상과 음악을 고쳤다고 말합니다. 저희는 1.27.1b를 검토했고 수정은 시험하지 않았습니다."
+      "h": "ffc2afcea0cc",
+      "t": "**검토한 버전에서는 보호 비디오와 음악이 재생되지 않았습니다.** Zen에 따르면 이후 버전에서 수정한다고 하지만, 수정 사항은 시험해 보지 않았습니다."
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**Zen 휴대폰 앱이 없습니다.** 같은 Mozilla 계정으로 휴대폰에서 Firefox를 쓸 수 있습니다."
     },
     "alt:google-chrome:app:zen.rev.bad[2]": {
-      "h": "89bee1b7cd6e",
-      "t": "**일상 사이트를 먼저 시험해 보세요.** 사람 한 사람은 Zen에서 인터랙티브 사이트가 잘못 보였다고 말합니다. 다른 한 사람은 때때로 메모리를 다 쓰는 것 같다고 말합니다."
+      "h": "fe236be93f16",
+      "t": "**한 사용자에게 Zen에서는 인터랙티브 사이트가 잘못 표시됐고, 다른 사용자에게는 Zen이 때때로 메모리를 과도하게 썼다.**"
     },
     "alt:google-chrome:app:zen.rev.q[0].text": {
       "h": "ebf48108fc57",
@@ -449,8 +437,8 @@
       "t": "비밀번호 내보내기 Google 단계"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "b0e74f03dda3",
-      "t": "**Brave, Zen, Firefox는 Chrome 북마크를 가져옵니다.** 먼저 확장 프로그램과 비밀번호를 확인하세요."
+      "h": "8452f4c8a55a",
+      "t": "**Brave, Zen, Firefox는 Chrome 북마크를 가져옵니다.** 확장 프로그램과 비밀번호는 함께 옮겨지지 않습니다."
     },
     "alt:google-chrome:compat.table.caption": {
       "h": "08c088797943",
@@ -509,8 +497,8 @@
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "alt:google-chrome:cred[1].text": {
-      "h": "2a3cf956b3d0",
-      "t": "Brave의 Shields 패널에 차단된 항목이 0으로 표시되는 것은 자체 테스트 페이지이기 때문입니다."
+      "h": "6c5b14f942db",
+      "t": "저희의 두 샘플 페이지에서는 Brave의 Shields 패널이 Harbor Ferries에서 차단된 항목 5개와 Larkhollow Journal에서 0개를 보여 줍니다."
     },
     "orig:google-chrome:plans": {
       "h": "97939fb1a9be",
@@ -561,8 +549,8 @@
       "t": "Brave는 Chrome의 주요 기능을 대부분 제공하며, Chrome에 없는 차단 기능도 추가합니다. **Google 계정은 그대로 가져올 수 없습니다.**\n\nZen은 탭 정리에 강점을 둔 색다른 브라우저지만 휴대전화용 앱은 없습니다. Firefox는 Mozilla의 부가 기능과 동기화를 제공하며 인터페이스는 다릅니다."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "dcce3998f39e",
-      "t": "비밀번호, 휴대폰, 업무가 모두 Google 계정을 중심으로 돌아가거나 회사에서 브라우저를 관리한다면 **Chrome을 계속 사용하세요**.\n\n주로 광고를 없애고 싶다면 Brave로 바꿔 보세요. **Chrome 웹 스토어에서 확장 프로그램을 설치할 수 있고**, 의존하는 사이트를 확인하는 동안 Chrome도 계속 설치해 둘 수 있습니다.\n\n실제 고민이 너무 많은 탭이고 주로 컴퓨터를 사용한다면 Zen으로 바꿔 보세요. 브라우저에서 동영상을 스트리밍한다면 먼저 버전 1.28b 이상에서 이용 중인 서비스를 확인하세요."
+      "h": "71d55a84afb1",
+      "t": "비밀번호, 휴대폰, 업무가 모두 Google 계정을 통해 돌아간다면 **Chrome을 계속 사용하세요**. 직장에서 브라우저를 관리하는 경우도 마찬가지입니다.\n\n광고만 사라지면 된다고 생각한다면 Brave로 전환하세요. **Chrome 웹 스토어에서 확장 프로그램을 설치할 수 있고**, 의존하는 사이트를 확인하는 동안 Chrome을 설치한 상태로 둘 수 있습니다.\n\n탭이 너무 많은 것이 진짜 문제이고 주로 컴퓨터에서 작업한다면 Zen으로 전환하세요. 검토한 버전에서는 보호 비디오와 음악이 재생되지 않았지만, Zen에 따르면 이후 버전에서 수정한다고 합니다."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -847,6 +835,22 @@
     "gr:alternatives/google-chrome:Zen:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "시험하지 않음"
+    },
+    "alt:google-chrome:orig.slides[2].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "위쪽에 탭 다섯 개가 있고 그중 셋이 파란 Winter trip 탭 그룹에 있으며 해안 등대 사진과 함께 가상 Larkhollow Journal 기사를 보여 주는 Google Chrome 화면"
+    },
+    "alt:google-chrome:app:brave.slides[2].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "Brave의 가상 Harbor 피크닉 노트 페이지. 페이지가 색상 카드들을 지나 아래로 스크롤하고 멈춘 뒤 위로 다시 스크롤합니다."
+    },
+    "orig:google-chrome:win.alt": {
+      "h": "e9cbf3c155aa",
+      "t": "위쪽에 탭 다섯 개가 있고 그중 셋이 파란 Winter trip 탭 그룹에 있으며 해안 등대 사진과 함께 가상 Larkhollow Journal 기사를 보여 주는 Google Chrome 화면"
+    },
+    "alt:google-chrome:orig.slides[1].alt": {
+      "h": "3bd08af3bb3b",
+      "t": "NASA Earth Observatory 페이지를 보여 주며 왼쪽 사이드바에 탭이 내려가는 Google Chrome 화면"
     }
   }
 }

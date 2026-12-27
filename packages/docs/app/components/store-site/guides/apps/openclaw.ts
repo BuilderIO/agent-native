@@ -22,7 +22,7 @@ export const openclaw: AppGuide = {
     ],
     bad: [
       "**The edition here is cut down.** Agent-Native’s edition has schedules and chat apps turned off. You pay any model usage charges, and you decide what the assistant can reach.",
-      "**“Ask me” still allows working-folder edits.** It can modify files there, and scheduled jobs need separate permission checks.",
+      "**“Ask me” still allows working-folder edits.** It can modify files there, and scheduled jobs have separate permissions.",
       "**You maintain the machine and updates.** Scheduled jobs need a computer that stays on, and one user who gave up reported “every update something broke.”",
       "**You do the finishing yourself.** Manus includes on-screen slide and website editors, while we found no equivalent visual editor in OpenClaw’s documentation.",
     ],
@@ -61,8 +61,8 @@ export const openclaw: AppGuide = {
         {
           app: "Skills (SKILL.md)",
           cells: [
-            { status: "unknown", text: "Documented, not tested" },
-            "Both makers document the same format. We haven’t tested moving skills between the two. Expect to edit any that use a Manus tool.",
+            { status: "partial", text: "8 of 10 matched exactly" },
+            "OpenClaw read all 10 local skill files from Anthropic. It left off the final line break in two descriptions but kept all the instructions. We didn’t run the skills or move them from Manus.",
           ],
         },
         {
@@ -74,14 +74,14 @@ export const openclaw: AppGuide = {
         },
       ],
     },
-    body: "**Check permissions and read any third-party skill** before turning it on, and test one recurring routine before moving the rest.",
+    body: "**Third-party skills are user-published and run with your assistant’s access.** OpenClaw’s own docs warn that even “Ask me” allows edits inside the working folder, while scheduled jobs run under separate permissions.",
     evidence: {
       label: "How OpenClaw skills work",
       href: "https://docs.openclaw.ai/tools/skills",
     },
   },
   takeaway:
-    "**Choose the full version of OpenClaw if you want to manage recurring jobs yourself.** Try one routine and check the bill before adding others.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Manus runs them in the cloud.",
+    "**Choose the full version of OpenClaw if you want to manage recurring jobs yourself.** Hosted model costs vary sharply by model, from about 25¢ a week on a low-cost model to about $500 in one user’s first day on an expensive one.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Manus runs them in the cloud.",
   feedback:
     "The feature table draws on both makers’ documentation and the public settings for the Agent-Native version of OpenClaw. The invoice and trip chats are OpenClaw’s examples. The Manus pictures come from its guides.",
   activity:
@@ -153,9 +153,7 @@ export const openclaw: AppGuide = {
           ],
         },
         {
-          text: [
-            "Quality depends on the model you connect. Check prices yourself before you book.",
-          ],
+          text: ["Research quality and speed depend on the model you connect."],
         },
       ],
       credit: [
@@ -298,7 +296,7 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "Check scheduled jobs separately. One owner said the assistant spent a marketing budget on fake followers within minutes.",
+            "**Scheduled jobs have their own permissions.** One owner said the assistant spent a marketing budget on fake followers within minutes.",
           ],
         },
         {
@@ -387,13 +385,13 @@ export const openclaw: AppGuide = {
   questions: [
     [
       "Is OpenClaw safe?",
-      "**Use a separate computer or user account and expose only the files it needs.** “Read only” is documented to block file edits and commands in that chat, while scheduled jobs require separate checks.",
+      "**Use a separate computer or user account and expose only the files it needs.** “Read only” is documented to block file edits and commands in that chat, while scheduled jobs use separate permissions.",
       "OpenClaw security",
       "https://docs.openclaw.ai/gateway/security",
     ],
     [
       "Does OpenClaw cost anything?",
-      "**The app is free, but hosted models can charge by use.** One person reported about 25¢ a week for small chores after about $10 to set up, another about $500 on the first day, so try one job and check the bill before scheduling it.",
+      "**The app is free, but hosted models charge by use.** One person reported about 25¢ a week for small chores after about $10 to set up, while another spent about $500 on the first day with an expensive model.",
       "The 25¢ a week report",
       "https://news.ycombinator.com/item?id=50891691",
     ],

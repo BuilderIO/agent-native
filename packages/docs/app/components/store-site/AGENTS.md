@@ -55,3 +55,14 @@ These apply when writing or checking listings, mods, reviews, comparisons, ranki
 - Spread illustrated sections among the text-only ones where the order still makes sense, such as first and third of five. Keep a sequence that builds on itself, and keep each picture with the text it supports.
 - Leave out notes that don’t help a reader decide, such as which build a picture came from. Keep warnings, sources, dates and required credits. If a picture shows something a mod adds, name the mod where you describe that feature.
 - Fix a missing icon in the shared data and an uneven layout in the shared component. Check the layout with full, partial and missing data, such as when only one app has user quotes.
+
+
+## Choosing what to show
+
+- On the Store, keep category filters with their results. Open a listing with its icon, name, purpose, available action and gallery. Give the reader a concrete reason to try it before listing features and related mods. Show the host and the actual change on a mod page. Keep Get off retired items.
+- Show both apps at the top when you have real, useful views. The gallery below can have fewer columns. Compare the same task at the same scale. Use a different view in the opening, the gallery, each workflow and the mod examples. Check visible frames as well as filenames.
+- Keep the owl cutout and layered space poster for photo editors. Retire the brush loops and waves. Prefer the same sales workbook, newsletter, captioned film or code project on both sides of a comparison. Choose a legible work diagram for a whiteboard.
+- Record at about 1280 pixels wide for a half-page example. Frame the changing area closely enough to read at 390 pixels. Start still, make one change and hold the result. Use a matching poster and a smooth return. Prefer four to eight seconds when the task fits. Preserve pause, reduced motion and data saving. Keep text and side-by-side results still. Put playback details in the controls or folded evidence, and keep required credit.
+- Show one useful, available mod early when a recording demonstrates it. Make it clear what the mod adds. Keep other choices discoverable without repeating the clip.
+- Give measurements their actual weight and explain missing evidence in the grade details. A measured zero and a missing observation are different. Use the shared calculator for rankings, reviews and text exports. Keep evidence dates and sources with the evidence.
+- After a template change, check every affected page for the same defect. Inspect examples on a phone and desktop, including pages with little evidence. Check the visible result, the text version and translated pages. Update tests that preserve superseded behavior.

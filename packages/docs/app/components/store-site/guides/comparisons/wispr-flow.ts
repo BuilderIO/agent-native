@@ -125,7 +125,7 @@ export const wisprFlow: GuideData = {
       love: '**It pasted at the cursor and removed our filler words.** In our Linux test Hex delivered text in a blank document and an unsent draft, took out "um" and "you know", and kept working the same offline.',
       miss: "**It got the name wrong every time on Linux.** Our synthetic voice says Priya as pree-ya, adding the name to its vocabulary changed nothing, and a spoken new paragraph stayed as words.",
       takeaway:
-        "Choose Hex if you want local dictation with cleanup steps you control, and can check names it gets wrong. There is no phone app.",
+        "Choose Hex if you want local dictation with cleanup steps you control. It got the name in our Linux test wrong every time, and there is no phone app.",
       quotes: [],
     },
     {
@@ -133,15 +133,15 @@ export const wisprFlow: GuideData = {
       love: '**It pasted at the cursor and worked completely offline.** In our Linux test Handy delivered text in a blank document and an unsent draft, removed "um", and kept working the same offline.',
       miss: '**Its punctuation wavered and names came out wrong.** The same recording got different punctuation between tries, final full stops were missing, "you know" stayed, and adding Priya Nair to its custom words changed nothing.',
       takeaway:
-        "Choose Handy if you want free, completely offline dictation and do not need cleanup steps. Check its punctuation and names.",
+        "Choose Handy if you want free, completely offline dictation and do not need cleanup steps. Its punctuation varied between tries in our Linux test, and it got the name wrong.",
       quotes: [],
     },
     {
       name: "OpenWhispr",
       love: "**It pasted at the cursor offline, with words showing as you talk.** In our Linux test OpenWhispr delivered text in a blank document and an unsent draft on its on-device route, and kept working the same offline.",
-      miss: "**Cleanup is off by default, and its dictionary cannot guide the default model.** Fillers stayed in our test, the name came out wrong every try, and spoken formatting stayed as words. Check subtitle timing against the audio. When we imported a 10.7-second clip with Ribbon, OpenWhispr 1.12.8 exported a single SRT caption covering only the first three seconds.",
+      miss: "**Cleanup is off by default, and its dictionary cannot guide the default model.** Fillers stayed in our test, the name came out wrong every try, and spoken formatting stayed as words. When we imported a 10.7-second clip with Ribbon, OpenWhispr 1.12.8 exported a single SRT caption covering only the first three seconds.",
       takeaway:
-        "Choose OpenWhispr if you want cleanup, translation and an assistant, with local models or your own provider key. Turn cleanup on yourself and check names.",
+        "Choose OpenWhispr if you want cleanup, translation and an assistant, with local models or your own provider key. Cleanup is off until you turn it on, and it got the name in our test wrong every time.",
       quotes: [],
     },
   ],

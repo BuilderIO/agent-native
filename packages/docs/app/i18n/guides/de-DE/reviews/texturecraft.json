@@ -41,8 +41,8 @@
       "t": "**Behalten Sie Painter, wenn Ihr Studio SPP-Projekte oder anpassbare SBSAR-Materialien aus Designer gemeinsam nutzt.** TextureCraft verwendet ein eigenes Projektformat.\n\nPainter unterstützt außerdem OpenColorIO-Farbeinstellungen. TextureCraft zeigt die Einstellung an, lässt sie aber deaktiviert."
     },
     "rev:texturecraft:takeaway": {
-      "h": "c2e84cc34c53",
-      "t": "**Testen Sie TextureCraft mit einem neuen Requisit**, wenn Sie Materialien kostenlos bemalen und maskieren möchten. Die App befindet sich noch in der Alpha-Phase. Wählen Sie daher etwas, das Sie erneut erstellen können.\n\nVerwenden Sie ein Modell in der Größe, mit der Sie normalerweise arbeiten, öffnen Sie das gespeicherte Projekt erneut und prüfen Sie einen Export in Ihrer Ziel-App.\n\n**Bleiben Sie bei Painter**, wenn Ihr Team SPP-Dateien austauscht, SBSAR-Materialien anpasst oder auf OpenColorIO angewiesen ist. Ein Ordner mit exportierten Bildern bietet diese Bearbeitungsmöglichkeiten nicht."
+      "h": "381a432c19be",
+      "t": "**TextureCraft passt zu neuen Props**, wenn du vertraute Ebenen und Masken kostenlos willst. Es ist noch in der Alpha-Phase und sein Projektformat kann sich ändern, daher sind fertige Texturen sicherer, als dich allein auf gespeicherte Projekte zu verlassen.\n\n**Bleib bei Painter**, wenn dein Team SPP-Dateien austauscht, SBSAR-Materialien anpasst oder auf OpenColorIO angewiesen ist. Ein Ordner mit exportierten Bildern kann dir diese Bearbeitungssteuerung nicht geben."
     },
     "rev:texturecraft:feedback": {
       "h": "be52d520875c",
@@ -69,16 +69,16 @@
       "t": "**Probieren Sie die App zuerst im Browser aus.** Get installiert diese Edition. Auch die separaten Desktop-Apps sind kostenlos."
     },
     "rev:texturecraft:v.bad[0]": {
-      "h": "3e9409e72336",
-      "t": "**Prüfen Sie, ob die App auf Ihrem PC startet.** Ein Windows-Nutzer berichtete von Abstürzen beim Start in früheren Versionen. Danach deaktivierten die Entwickler eine Speicherprüfung, die sie als Ursache vermuteten."
+      "h": "fae53cf9af98",
+      "t": "**Frühere Windows-Versionen litten unter Abstürzen beim Start.** Ein Windows-Nutzer berichtete von Abstürzen beim Start, bevor die Entwickler eine verdächtige Speicherprüfung deaktivierten."
     },
     "rev:texturecraft:v.bad[1]": {
       "h": "fe9a2c1131f3",
       "t": "**Behalten Sie Painter für Ihre Materialbibliothek.** Wir haben keine dokumentierte Möglichkeit gefunden, anpassbare SBSAR-Materialien von Adobe zu importieren."
     },
     "rev:texturecraft:v.bad[2]": {
-      "h": "55d2a9881297",
-      "t": "**Das eigene Projektformat kann sich noch ändern.** Die Entwickler von TextureCraft bezeichnen die App als Alpha und haben das Format noch nicht festgelegt. Exportieren Sie Ihre fertigen Texturen zusätzlich zum Speichern des Projekts."
+      "h": "ffa4b1b6c58d",
+      "t": "**Seine eigenen Projektdateien können sich ändern.** Die Entwickler von TextureCraft bezeichnen es als Alpha und haben das Format noch nicht festgelegt, daher ist nicht garantiert, dass gespeicherte Projekte lesbar bleiben."
     },
     "rev:texturecraft:win.alt": {
       "h": "5c4487945461",
@@ -257,16 +257,12 @@
       "t": "Kann ich von Hand auf dem Modell malen?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "803b01c35bfa",
-      "t": "**Gut zum Platzieren von Markierungen, aber probieren Sie Ihren eigenen Stift aus, bevor Sie sich darauf verlassen.** Sie können auf die flache Textur malen und sehen, wo der Strich auf dem Modell landet.\n\nAuf der flachen Textur gemalte Markierungen werden in exportierte Farb- und Rauigkeits-Maps übernommen. TextureCraft unterstützt auch das Malen über Nähte direkt auf dem Modell, ohne die Rückseite zu markieren.\n\n**Die Stiftunterstützung ist neuer als die von Painter.** TextureCrafts Versionshinweise beschreiben Druckunterstützung auf Mac und Linux, aber sein Handbuch schließt sie in Desktop-Browsern aus.\n\nEine Person sagt, es sei schwer, die Pinselgröße mit einem Stift zu ändern, ohne auch die Härte zu ändern. Adobe dokumentiert Druck für Größe und Fluss in Painter.\n\nWir haben in keiner der beiden Apps ein Tablet getestet."
+      "h": "5ae344f504d9",
+      "t": "**Gut zum Setzen von Markierungen auf der flachen Textur, wobei wir kein Pen-Tablet getestet haben.** Du kannst auf der flachen Textur malen und sehen, wo der Strich auf dem Modell landet.\n\nEine auf der flachen Textur gemalte Markierung übertrug sich auf exportierte Farb- und Rauigkeitskarten. TextureCraft beschreibt außerdem das Malen über Nähte hinweg direkt auf dem Modell, ohne die Rückseite zu markieren.\n\n**Die Stiftunterstützung ist neuer als die von Painter.** Die Versionshinweise von TextureCraft beschreiben Druckunterstützung auf Mac und Linux, aber die Anleitung schließt sie in Desktop-Browsern aus.\n\nEine Person sagt, es sei schwer, mit einem Stift die Pinselgröße zu ändern, ohne auch die Härte zu ändern. Adobe dokumentiert Druck für Größe und Fluss in Painter.\n\nWir haben in keiner der beiden Apps ein Tablet getestet."
     },
     "rev:texturecraft:story:painting-by-hand.img[0].alt": {
       "h": "cf92c8009750",
       "t": "Eine rot-grüne Wachsmalblume, die auf die Seite eines Fernsehers in TextureCraft gemalt wurde"
-    },
-    "rev:texturecraft:story:painting-by-hand.img[1].alt": {
-      "h": "84b1a8d5dacd",
-      "t": "Farbspritzer auf einer grünen Malmaschine in Substance 3D Painter"
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
@@ -301,8 +297,8 @@
       "t": "Verliere ich meine Arbeit, wenn TextureCraft abstürzt?"
     },
     "rev:texturecraft:qa[1][1]": {
-      "h": "b849d06157ae",
-      "t": "**Speichern Sie während der Arbeit regelmäßig Kopien.** Die in den Versionshinweisen zu 0.7.4 beschriebenen Wiederherstellungsoptionen sind neuer als die Edition, die Get installiert. Wir haben sie nicht getestet."
+      "h": "b79823352f52",
+      "t": "**Die Wiederherstellung nach einem Absturz ist hier nicht überprüft.** Die in den Versionshinweisen zu 0.7.4 beschriebenen Wiederherstellungsoptionen sind neuer als die von Get installierte Edition, und wir haben sie nicht getestet."
     },
     "rev:texturecraft:qa[1][2]": {
       "h": "66c7115e5999",
@@ -337,8 +333,8 @@
       "t": "Wie groß werden TextureCraft-Projekte?"
     },
     "rev:texturecraft:qa[4][1]": {
-      "h": "71f465a7e341",
-      "t": "**Planen Sie Platz für Projektdateien und exportierte Bilder ein.** Ein Nutzer berichtete, dass ein Projekt mit vier großen Texturkacheln und ein paar Ebenen in TextureCraft 0.3 mehr als 1 GB belegte. Die Projektgrößen der aktuellen Version haben wir nicht gemessen."
+      "h": "e0427018979e",
+      "t": "**Projektdateien können über 1 GB groß werden.** Ein Nutzer berichtete von einem Projekt mit vier großen Texturkacheln und ein paar Ebenen, das in TextureCraft 0.3 über 1 GB groß war, und wir haben die Projektgrößen in der aktuellen Version nicht gemessen."
     },
     "rev:texturecraft:qa[4][2]": {
       "h": "0fe293652dc2",

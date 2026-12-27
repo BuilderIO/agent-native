@@ -5,8 +5,8 @@
       "t": "Análisis de Syncthing 2027: ¿Puede sustituir a Dropbox?"
     },
     "rev:syncthing:edition": {
-      "h": "546290e07983",
-      "t": "Syncthing 2.2.0 en Mac, velocidad probada en Linux · diciembre de 2026"
+      "h": "ff2bd041bfde",
+      "t": "Syncthing 2.2.0 en Mac · diciembre de 2026"
     },
     "rev:syncthing:intro": {
       "h": "3b52e28264f3",
@@ -105,8 +105,8 @@
       "t": "Patrones de exclusión de la carpeta Earth from Above, con /Archive y *.tmp en líneas separadas"
     },
     "rev:syncthing:perf": {
-      "h": "b371377cac72",
-      "t": "Syncthing movió 400 archivos pequeños a una segunda carpeta mucho más rápido que Nextcloud, y un archivo de 1 GiB llegó en mucho menos de la mitad del tiempo. Cambiar una parte pequeña de ese archivo llevó casi tanto tiempo como enviarlo entero en ambas, así que las ediciones pequeñas apenas te ahorran tiempo."
+      "h": "5ffed6bd6b3f",
+      "t": "Syncthing fue la más rápida con 400 archivos pequeños. Dropbox fue la más rápida con un archivo grande y con una edición de ese archivo. Google Drive fue la más lenta en los tres trabajos. Syncthing bajó de A (100) a B (76.6) porque la prueba anterior solo la comparaba con Nextcloud, mientras que esta la compara con Dropbox y Google Drive."
     },
     "rev:syncthing:method[0][0]": {
       "h": "c5e06adece35",
@@ -349,8 +349,8 @@
       "t": "¿Funciona en un teléfono?"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "6d46e850fdad",
-      "t": "**Syncthing incluye aplicaciones comunitarias para Android y iPhone.** No las hemos probado, así que pruebe a sincronizar una carpeta en su teléfono antes de cambiarse."
+      "h": "279cde65ed54",
+      "t": "**Syncthing enumera apps comunitarias para Android e iPhone, sin probar aquí.** No se probó la sincronización en el teléfono, así que esas apps pueden comportarse de forma distinta a las de escritorio."
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",
@@ -508,14 +508,6 @@
       "h": "5f1009f86533",
       "t": "Sin historial público"
     },
-    "gr:reviews/syncthing:Dropbox:Performance.s": {
-      "h": "648f5c34cbce",
-      "t": "Dropbox envía los archivos a través de sus servidores, mientras que Syncthing puede enviarlos directamente entre dispositivos. Por eso, la ruta de red influye en el resultado."
-    },
-    "gr:reviews/syncthing:Dropbox:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
-    },
     "gr:reviews/syncthing:Syncthing:Compatibility.s": {
       "h": "5fce415a8fff",
       "t": "Ambos sincronizan tus archivos actuales. No hemos probado cómo se transfieren los enlaces compartidos, las versiones anteriores y la configuración."
@@ -523,14 +515,6 @@
     "gr:reviews/syncthing:Syncthing:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
-    },
-    "gr:reviews/syncthing:Google Drive:Performance.s": {
-      "h": "3c227610b22c",
-      "t": "Google Drive sincroniza a través de los servidores de Google, así que el tiempo de sincronización mediría principalmente esos servidores y su conexión."
-    },
-    "gr:reviews/syncthing:Google Drive:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
     },
     "rev:syncthing:note:earlier-versions-and-deleted-files": {
       "h": "152a221262d5",

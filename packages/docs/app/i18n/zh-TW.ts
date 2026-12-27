@@ -1147,6 +1147,8 @@ const messages = {
     photocraftIntro:
       "使用圖層和遮色片編輯相片。透過 Agent-Native 為 PhotoCraft 加入可拖曳的分隔線，拖曳分隔線就能比對編輯後的相片和先前的版本。",
     modDetail: {
+      modRequest: "可以對代理程式說：「幫我在 {{app}} 加入 {{mod}} 模組。」",
+      customizeQuestion: "我可以自訂這個應用程式嗎？",
       about: "關於 {{app}}",
       more: "更多 {{app}} 模組",
       alternativeInfo:
@@ -1420,11 +1422,12 @@ const messages = {
     barPositive: "正面",
     barMixed: "正面與負面混合",
     barNegative: "負面",
-    countedOne: "1 位使用者的貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
+    countedOne:
+      "只有 1 則親身使用心得。至少需要 {{reportsNeeded}} 則才能評分。",
     countedMany:
-      "{{count}} 則親身使用貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
-    reportsCount: "{{total}} 則使用者貼文",
-    reportsCountOne: "{{total}} 則使用者貼文",
+      "共有 {{count}} 則親身使用心得。至少需要 {{reportsNeeded}} 則才能評分。",
+    reportsCount: "{{total}} 則使用心得",
+    reportsCountOne: "{{total}} 則使用心得",
     twoRecent: "我們只找到兩則近期的親身使用心得，不足以評分。",
     mobileReports:
       "這 {{total}} 則心得中有 {{mobile}} 則來自 iPhone 和 iPad 版使用者。",
@@ -1837,6 +1840,10 @@ const messages = {
     viewAllApps: "查看所有應用",
   },
   homepage: {
+    apps: {
+      title: "使用 Agent-Native 打造的應用程式",
+      compare: "與 Next.js、Remix 和 Astro 比較",
+    },
     hero: {
       title: "讓應用程式適應每一位使用者的框架",
       bodyLine1: "大家可以用模組，把你應用程式的任何部分改成自己喜歡的樣子。",
@@ -3919,7 +3926,6 @@ const messages = {
   nav: {
     mods: "模組",
     cli: "CLI",
-    customFrontend: "自訂介面",
     legacyApps: "舊版應用程式",
     headlessApps: "無介面應用程式",
     modStart: "快速入門",
@@ -4076,7 +4082,7 @@ const messages = {
     workspaceGovernance: "工作區治理",
     recurringJobs: "定期工作",
     automations: "自動化",
-    modYourApp: "為自己的應用程式製作模組",
+    compareFrameworks: "框架比較",
     dataPrograms: "資料程式",
     multiAppWorkspaces: "多應用工作區",
     onboardingApiKeys: "入門與 API 金鑰",
@@ -4243,8 +4249,6 @@ const messages = {
     sourceLink: "免費且開源",
   },
   speed: {
-    imageShrinkersTimed:
-      "我們用一張 5100 萬像素的相片測試了 Squoosh 和 MAZANOKE 的速度，PNG 這一項決定了兩款應用程式的速度評分。Squoosh 花了約 2 秒，MAZANOKE 花了約 1 分 45 秒，但 Squoosh 保留每一個像素，而 MAZANOKE 會減少顏色數量。如果不算這一項，Squoosh 會得 C，MAZANOKE 會得 A。我們測試的是 squoosh.app，而不是點選我們的「取得」按鈕後安裝的略有改動的版本。TinyPNG 沒有參加這項測試。",
     pictureAppsTimed:
       "InvokeAI 和 ComfyUI 的速度評分只比較這兩款應用程式，測試時在同一台 Mac 上使用同一個模型。即便如此，兩款應用程式產生每張圖片都至少花了一分鐘。我們測試的 ComfyUI 來自其開發者 2026 年 12 月 16 日的公開程式碼，而不是點選我們的「取得」按鈕後安裝的修改版。Midjourney 沒有參加這項測試。",
     separateTests:

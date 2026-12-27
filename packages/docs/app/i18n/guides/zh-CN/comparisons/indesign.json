@@ -12,10 +12,6 @@
       "h": "9133cd2b0b08",
       "t": "InDesign 将**长文档、印前准备和客户审阅整合**在一个应用中。"
     },
-    "alt:indesign:orig.slides[0].alt": {
-      "h": "d07c8f27b90e",
-      "t": "InDesign 中的一页彩色圆形和方形，其中一个方形处于选中状态，右侧显示其设置"
-    },
     "alt:indesign:orig.rev.intro": {
       "h": "69d96e88f9ae",
       "t": "InDesign 让您更轻松地保持全书各章节风格统一，也能集中收集评论，无需来回传文件。"
@@ -37,8 +33,8 @@
       "t": "**停止订阅后，您将无法在 InDesign 中编辑。**取消订阅前，请保存一份用于印刷的 PDF 和一份供其他排版应用使用的 IDML 文件。"
     },
     "alt:indesign:orig.rev.bad[1]": {
-      "h": "a33618efa78c",
-      "t": "**按月付款也可能意味着签订一年合约。**如果您只需要用 InDesign 完成一个项目，请先确认套餐期限。"
+      "h": "9a5d41714dcd",
+      "t": "**按月付费仍可能意味着一年的合约。** 如果你只需要用 InDesign 做一个项目，按月付费的年付套餐提前取消要收违约费。"
     },
     "alt:indesign:orig.rev.q[0].text": {
       "h": "0f902a7be43a",
@@ -77,8 +73,8 @@
       "t": "提前取消 InDesign 要付费吗？"
     },
     "alt:indesign:orig.rev.qa[1].a": {
-      "h": "3ca3d6ff7316",
-      "t": "即使按月付款，也可能需要承诺使用一年。有人为单个项目注册后才发现这一点。订阅前请查看取消条款。"
+      "h": "20f24777d7f6",
+      "t": "即使按月付费，也可能被绑定一年，并收取提前取消费。一位用户就是在为单个项目注册后才发现这一点。"
     },
     "alt:indesign:orig.rev.qa[1].sources[0]": {
       "h": "a200603147ef",
@@ -141,8 +137,8 @@
       "t": "**在整本书中重复使用版式。**Scribus 支持父页面、文本样式、链接文本框、带合并单元格的表格和目录。"
     },
     "alt:indesign:app:scribus.rev.bad[0]": {
-      "h": "7714d30f5a17",
-      "t": "**导入 InDesign 文件后，可能需要修复。**Scribus 需要 IDML 副本；我们遇到过字体错误、红色图形，甚至版面空白的情况。"
+      "h": "80d79e2aca06",
+      "t": "**导入的 InDesign 文件通常会损坏。** Scribus 需要 IDML 副本，20 个版式中有 19 个导入后字体错误、出现红色图形或空白页。"
     },
     "alt:indesign:app:scribus.rev.bad[1]": {
       "h": "d81ff4dbe8a0",
@@ -169,8 +165,8 @@
       "t": "Scribus 适合用于付费印刷项目吗？"
     },
     "alt:indesign:app:scribus.rev.qa[1].a": {
-      "h": "4891bf75c5bc",
-      "t": "开发者建议几乎所有正式项目都使用稳定版。请询问印刷厂接受哪种 PDF/X，并检查打印样张。"
+      "h": "37f4f84f668b",
+      "t": "其开发者建议几乎所有正式制作工作都用稳定版。它可以导出 PDF/X-1a、PDF/X-3 和 PDF/X-4，具体取决于你的印厂接受哪种标准。"
     },
     "alt:indesign:app:scribus.rev.qa[1].sources[0]": {
       "h": "e879f679c915",
@@ -257,8 +253,8 @@
       "t": "**它仍处于预 Alpha 阶段。**开发者提醒，部分已安装字体可能不会显示，而且 Windows 和 Linux 上的测试很少。"
     },
     "alt:indesign:app:designcraft.rev.bad[2]": {
-      "h": "3dd3d282c695",
-      "t": "**它无法保存 .indd 文件。**它只能保存为自己的格式或 IDML，因此继续使用 InDesign 的同事仍需检查导出的 IDML 副本。"
+      "h": "618f0307dddf",
+      "t": "**它无法保存 .indd 文件。** 它只能为 InDesign 导出 IDML，而且返回的 16 个版式中只有 5 个完好无损。"
     },
     "alt:indesign:app:designcraft.rev.q[0].text": {
       "h": "6df9d67b3deb",
@@ -289,8 +285,8 @@
       "t": "我的 InDesign 版式在 DesignCraft 中看起来会一样吗？"
     },
     "alt:indesign:app:designcraft.rev.qa[0].a": {
-      "h": "e077e9e98543",
-      "t": "**请逐页与 PDF 对照检查**，因为即使用了原始字体，我们小册子里的大多数页面看起来也不一样。带尾注的作品请继续留在 InDesign 中，因为 DesignCraft 会在不作提示的情况下跳过尾注。"
+      "h": "c839af8b1cbf",
+      "t": "**即使装了原字体，我们小册子的大多数页面看起来还是不一样**，还有三个文本框把文字截断了。DesignCraft 还会在没有警告的情况下丢弃尾注。"
     },
     "alt:indesign:app:designcraft.rev.qa[0].sources[0]": {
       "h": "baaecab196d8",
@@ -301,8 +297,8 @@
       "t": "我可以把 DesignCraft PDF 发给专业印刷厂吗？"
     },
     "alt:indesign:app:designcraft.rev.qa[1].a": {
-      "h": "394443c699ea",
-      "t": "请询问印刷厂应使用哪种 PDF/X 标准，并在下整批印刷订单前索取校样。仅使用 Commercial Printing 预设不会选择 PDF/X-1a 或 PDF/X-4。"
+      "h": "2360d5baed2b",
+      "t": "**Commercial Printing 预设本身并不会选中 PDF/X-1a 或 PDF/X-4。** 请选择你的印厂接受的 PDF/X 标准，并注意有报告称 PDF/X-1a 在蓝色渐变中存在色带问题。"
     },
     "alt:indesign:app:designcraft.rev.qa[1].sources[0]": {
       "h": "f7b8528380d0",
@@ -313,8 +309,8 @@
       "t": "我可以在 Linux 上打开旧的 InDesign 文件吗？"
     },
     "alt:indesign:app:designcraft.rev.qa[2].a": {
-      "h": "849720557385",
-      "t": "DesignCraft 在 Linux 上支持导入 .indd 文件，但 Linux 版本测试较少。请保留原文件，并逐页检查副本。"
+      "h": "35e54fe4d25e",
+      "t": "DesignCraft 声称可在 Linux 上导入 .indd，但其开发者警告说 Linux 版测试很少，我们也没有在那里测试过。"
     },
     "alt:indesign:app:designcraft.rev.qa[2].sources[0]": {
       "h": "938c2f89ebe5",
@@ -333,16 +329,16 @@
       "t": "你的 InDesign 文件能打开吗？"
     },
     "alt:indesign:compat.body": {
-      "h": "6414a25469b7",
-      "t": "在迁移整个项目之前，先把一个样本文件发回 InDesign 检查。封面页消失了，换行发生变化，文本框也移动了，还有些文本丢失了斜体或间距。\n\n有个文件在 InDesign 重新打开时导致应用崩溃。丢失色彩配置文件的文件出现了颜色偏移，但我们无法确定原因。\n\n请保留原始图稿。在 DesignCraft 的 Links 面板中选择图片所在文件夹后，缺失的图片就恢复并嵌入了，但 EPS 图稿仍然缺失。\n\n安装原始字体后，请检查每个文本框的最后一行。尾注请继续留在 InDesign 中，因为 DesignCraft 会在不作提示的情况下删除它们。"
+      "h": "8497c04be9e1",
+      "t": "**返回的 IDML 文件丢失了首页，文本框位置移位，换行也变了**，有些文字还丢失了斜体或段落间距。一个导出文件重新打开时导致 InDesign 崩溃，三个文件在丢失色彩配置后颜色发生偏移。\n\n在 DesignCraft 的 Links 面板中选择图片所在文件夹，可以通过嵌入方式找回缺失的图片，不过 EPS 图稿仍然缺失。即使安装了原字体，文本框还是会截断文字，而且 DesignCraft 会在没有警告的情况下丢弃尾注。"
     },
     "alt:indesign:compat.evidence": {
       "h": "6e8cc8039d9e",
       "t": "关于尾注的公开报告"
     },
     "alt:indesign:compat.table.takeaway": {
-      "h": "73b9b394162a",
-      "t": "**请在版式旁边保留一份 InDesign 导出的 PDF**，无论你用哪个应用打开版式。"
+      "h": "6665293b28f9",
+      "t": "**大多数 InDesign 版式在导入或返回时都会改变**，DesignCraft 有 16 个中的 5 个通过，Scribus 只有 20 个中的 1 个能干净打开。"
     },
     "alt:indesign:compat.table.caption": {
       "h": "9c3a44249aa8",
@@ -441,16 +437,16 @@
       "t": "**长书、大表格和团队审阅方面，InDesign 占优。** 三款都能应付日常排版工作。\n\n对于 DesignCraft，Get 安装的版本没有测试过 .indd 导入和 PDF/X，只有它单独的命令行工具测试过。"
     },
     "cmp:indesign:takeaway": {
-      "h": "588421388731",
-      "t": "**如果客户需要可编辑的 .indd 文件，请继续使用 InDesign。**它处理长篇书籍、目录和团队审阅的工具也让它成为日常制作中更稳妥的选择。\n\n新做印刷品可选 Scribus。它支持印刷厂常用的三种 PDF/X 标准。\n\n如果您想用熟悉的方式排版文章、制作简单的电子书，或挽救旧 .indd 文件，可以试试 DesignCraft。它仍处于预 Alpha 阶段，导入的文字可能会丢失，请保留原文件。"
+      "h": "379800b596d2",
+      "t": "**如果客户需要把可编辑的 .indd 文件传回，就保留 InDesign。** 它处理长篇书籍、目录和团队审阅的工具也让它成为日常制作的更稳妥选择。\n\n做新的印刷作品可选用 Scribus。它支持印厂常用的三种 PDF/X 标准。\n\n想用熟悉的方式排版文章、制作简单电子书或恢复旧 .indd 文件，可以试试 DesignCraft，不过它仍是 pre-alpha 版本，导入的文字可能会丢失。"
     },
     "cmp:indesign:method": {
       "h": "7464cacd6a0b",
       "t": "InDesign 是其自身格式的参考标准，因此我们没有单独测试它。在总体评分中，它按满分计算。\n\n我们通过命令行在 DesignCraft 0.23.0 中检查了 .indd 导入和 PDF/X。Get 会安装 0.22.0 网页版，我们在其中试用了链接文本框、样式、数据合并和 EPUB。如果某项功能只有制作方的桌面应用支持，则按部分支持计算。\n\n我们使用 DesignCraft 0.23.0 的命令行工具打开了四份 InDesign 文档，页数从 1 页到 28 页不等。四份都成功打开。对于 28 页的小册子，我们使用了原始字体和图片，并将所有内容与 InDesign 制作的 PDF 进行比较。差异最大的一页有 6.8% 的像素不同。典型页面的差异在 2% 到 3% 之间。另外三份文件打开时没有使用原始字体，四份文件都丢失了部分文字。DesignCraft 使用的转换器是基于同一公开资源库中的文件开发的，因此您的文件可能会出现更严重的问题。我们使用 DesignCraft 的命令行工具和网页版导出了 EPUB。我们还没有试过导出 PowerPoint 幻灯片。\n\n我们按过去一年内有日期记录的正式版本发布次数计算月份。如果应用的正式版本发布记录不到六个月，还需要在首次发布后有两次公开更新，且更新间隔至少两周。\n\n评估功能时，完全支持计 1 分，部分支持计 0.5 分，不支持计 0 分。\n\n每款应用的用户反馈来源都列在其报告中。只有反馈总数至少达到 10 条时，产品才会获得评级。我们不会把公开漏洞列表纳入评分，因为用户通常在那里报告问题。\n\n统计版面通过数量时，我们在 DesignCraft 0.22.0 网页版中打开 InDesign 的 IDML 交换文件，在每个文件中按计划修改一处文字，再次保存为 IDML。InDesign 通过脚本打开文件；我们没有手动打开。我们将结果与 InDesign 自行重新打开的副本进行比较，因此不会把 InDesign 自己造成的变化算在 DesignCraft 头上。16 个版面中有 5 个通过。我们选择了 20 个版面，但有四个没有结果。其中三个版面在 InDesign 自行重新打开的副本中，有超过半页被遮挡，或超过一半的文字被截断，因此无法公平比较。第四个版面不允许我们拍照。我们在这四个版面得出结果前就将它们排除。DesignCraft 的评级基于 16 个版面。Scribus 的得分基于其 20 个版面。11 个未通过的版面中，有一个是因为每次打开 DesignCraft 保存的文件时，InDesign 都崩溃了。\n\n对于 Scribus，功能信息来自其制作方为 1.6.7 版本提供的手册和功能列表。图片中的新闻简报是我们用脚本在 Linux 上通过 1.6.3 版本制作的。\n\n我们还在 Linux 上用 Debian 软件包中的 Scribus 1.6.3 打开了 InDesign 的 IDML 文件，该版本不是最新版本。我们统计了 20 个版面，全部由其他人制作，且都包含其可见文字所用的字体。我们先选了 20 个并进行了测试，但有六个需要 Linux 系统没有的字体，所以将它们排除。我们另选了六个替代版面，并在 Scribus 打开它们之前就确定了选择。由于没有 InDesign 生成的 PDF，我们直接将页面、文字、字体、文本框、图片和颜色与 IDML 文件本身比较。与 DesignCraft 测试不同，这项测试只检查文件能否打开，因为 Scribus 无法保存 IDML。20 个版面中有一个打开后没有错误，18 个有错误，还有一个是空白的。15 个版面中的文字使用了错误字体，尽管系统已安装正确字体。即使不考虑字体问题，通过的版面也太少，无法获得高于 D 的评级。有些版面丢失了文字或文字被截断，其中有些问题在 InDesign 中也可能发生。有四个版面中的形状变成了红色。三个版面中，父页面的文字被印在页面上方，或直接缺失。这个 D 评级针对的是打开 InDesign 版面的表现，不代表用 Scribus 制作的内容质量。\n\nScribus 1.6 一次只能在一个链接文本中搜索和替换，因此无法替换我们 Mac 上那本 112 页的书中 52 个独立标签。我们在另一项 Linux 测试中比较了 Scribus 1.6.1 和 DesignCraft 0.22.0，使用的是一本 240 页的 IDML 书籍，文字通过一个链接文本串排布。"
     },
     "cmp:indesign:row:open-indd-files.note": {
-      "h": "41e5c14dfa8a",
-      "t": "DesignCraft 会在打开文件时转换文件。我们打开的 4 个文件都丢失了文本，其中 3 个缺少字体。尾注会在不作提示的情况下被删除。Scribus 无法打开 .indd 文件。请先从 InDesign 导出 IDML，并逐页检查。20 个版式中有 19 个打开后有错误或内容为空。"
+      "h": "1dd8a554dd01",
+      "t": "DesignCraft 打开时会转换 .indd 文件；我们打开的四个文件全部丢失了文字（其中三个缺失字体），尾注也会在没有警告的情况下被丢弃。Scribus 无法打开 .indd 文件，20 个 IDML 版式中有 19 个导入后有错误或为空白。"
     },
     "cmp:indesign:row:text-that-flows-from-frame-to-frame.note": {
       "h": "11622d77559e",
@@ -473,8 +469,8 @@
       "t": "InDesign 和 DesignCraft 都会列出缺失字体、缺失图片和溢出文本，并能将所有内容收集到一个文件夹中。Scribus 会在打印或导出前提醒你有图片缺失或文本溢出，也能将所有内容收集到一个文件夹中。"
     },
     "cmp:indesign:row:pdf-x-files-for-printers.note": {
-      "h": "7cceefba741d",
-      "t": "普通照片可以通过 DesignCraft 的 PDF/X-4 检查。你在版式中选择的 RGB（屏幕）颜色，或置入 PDF 中的 RGB 颜色，可能无法通过检查。较旧的 PDF/X-1a 会为你转换 RGB，但一份公开报告提到，带蓝色渐变的图片会出现灰色或棕色条带。请询问印刷厂接受哪种标准，并检查打样。Scribus 支持导出 PDF/X-1a、PDF/X-3 和 PDF/X-4。"
+      "h": "52770e03cc0d",
+      "t": "普通照片在 DesignCraft 的 PDF/X-4 中可以通过，但版式中的 RGB 颜色或置入的 PDF 可能会导致检查失败。较旧的 PDF/X-1a 会自动转换 RGB，不过有一份公开报告描述称其蓝色渐变中出现了灰色或棕色色带。Scribus 可以导出 PDF/X-1a、PDF/X-3 和 PDF/X-4。"
     },
     "cmp:indesign:row:spelling-and-hyphenation-in-many-languages.note": {
       "h": "19fd2266fcb5",
@@ -493,8 +489,8 @@
       "t": "这三款应用都能逐一显示油墨，包括专色。Scribus 可以在屏幕上显示 CMYK 和专色，你也可以单独切换任意一种油墨的显示状态。"
     },
     "cmp:indesign:row:epub-books.note": {
-      "h": "3ea67f87a022",
-      "t": "InDesign 和 DesignCraft 都能制作电子书。在 DesignCraft 网页版中，我们将标题样式设为导出为 h1，在该样式中启用 Split Document，并按导出标签拆分书籍后，两个章节都出现在电子书目录中。如果需要固定页面，DesignCraft 会将每页保存为图片。请单独检查电子书的阅读顺序，不要只参考印刷版。Scribus 可导出 PDF、PostScript 和 XPS。其导出列表中没有 EPUB。"
+      "h": "378b69e0e078",
+      "t": "InDesign 和 DesignCraft 都可以制作电子书。在 DesignCraft 的网页版中，把标题样式设置为导出为 h1，在该样式中打开 Split Document，并按导出标签拆分书籍后，两个章节都出现在电子书目录中。如果你需要固定页面，DesignCraft 会把每一页保存为图片，而不是活动文字。Scribus 导出 PDF、PostScript 和 XPS，没有 EPUB 导出。"
     },
     "cmp:indesign:row:open-and-save-idml.note": {
       "h": "1ca4d81f60b7",
@@ -577,8 +573,8 @@
       "t": "我能把作品发回给使用 InDesign 的人吗？"
     },
     "cmp:indesign:qa[1][1]": {
-      "h": "fa2a878376c5",
-      "t": "只能用 IDML 格式，而且要做好出问题的准备：16 个版面中只有 5 个在 InDesign 中恢复正常。DesignCraft 无法保存为 .indd 文件，所以请保留原文件。"
+      "h": "a5c55691745f",
+      "t": "只能以 IDML 形式返回，因为 DesignCraft 无法保存 .indd，而且返回的 16 个版式中只有 5 个在 InDesign 中完好无损。"
     },
     "cmp:indesign:qa[1][2]": {
       "h": "3036c55cc8bb",

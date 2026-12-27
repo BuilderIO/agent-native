@@ -37,12 +37,12 @@
       "t": "功能"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "6a9e84a5a616",
-      "t": "**切換之前請索取 STEP 副本。** SolidCraft 無法開啟 SOLIDWORKS 原生零件檔。有了 STEP，你可以編輯形狀，但會遺失原始草圖和配合關係。"
+      "h": "f515a54282f9",
+      "t": "**原生 SOLIDWORKS 零件打不開。** STEP 副本能讓你在 SolidCraft 中編輯形狀，但會留下原始草圖和組合關係。"
     },
     "rev:solidcraft:takeaway": {
-      "h": "efaf5797362c",
-      "t": "**如果您要設計列印用的新零件，可以試試 SolidCraft。** 先從外殼或支架開始，修改尺寸，並在送出前檢查工程圖。\n\n對於個人興趣專案，SOLIDWORKS 也提供每年 $48 的 Makers 版本。商用 SOLIDWORKS 無法開啟原生 Makers 檔案。\n\n**如果客戶需要修改您的草圖或組合件，請繼續使用 SOLIDWORKS。** STEP 副本會遺失設計歷程。\n\n如果您需要規劃銑床切削，SOLIDWORKS 訂閱方案包含基本銑削功能。FreeCAD 是這類工作的免費選項。"
+      "h": "24026ddb1091",
+      "t": "**SolidCraft 適合你打算列印的新零件。** 草圖保持可編輯，它也能匯出 STL、3MF 和多檢視圖面，儘管我們自己尚未測試網格匯出。\n\n對於愛好專案，SOLIDWORKS 也提供每年 48 美元的 Makers 版本。商用 SOLIDWORKS 無法開啟原生 Makers 檔案。\n\n**如果客戶需要修改你的草圖或組件，請保留 SOLIDWORKS。** STEP 副本會留下設計歷史。\n\n如果你需要為銑床規劃切割，SOLIDWORKS 的訂閱包含基本銑削功能。FreeCAD 是這項工作的免費選項。"
     },
     "rev:solidcraft:feedback": {
       "h": "9008acde0202",
@@ -81,8 +81,8 @@
       "t": "**銑削需要另一套工具。** SOLIDWORKS 訂閱方案包含基本銑削功能，而 SolidCraft 將加工功能列在開發規劃中。"
     },
     "rev:solidcraft:perf": {
-      "h": "c5a1f6fb5075",
-      "t": "**開啟和匯出大型 STEP 組件時，SolidCraft 的反應比 FreeCAD 俐落得多**。縮放整個模型時，FreeCAD 可能感覺稍快一些，但請先儲存，因為我們在調整大小時當機過一次。\n\nSOLIDWORKS 只在 Windows 上執行，所以這裡沒有計時，其他模型的速度可能不同。"
+      "h": "0b4ca7e3b9b6",
+      "t": "**開啟和匯出大型 STEP 組件時，SolidCraft 感覺比 FreeCAD 靈敏得多。** FreeCAD 縮放整個模型時略快一點，不過在該任務中當機過一次。\n\nSOLIDWORKS 只在 Windows 上執行，所以這裡沒有計時，其他機型上的速度也可能不同。"
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -113,8 +113,8 @@
       "t": "我可以把 SOLIDWORKS 零件帶過來使用嗎？"
     },
     "rev:solidcraft:compat.body": {
-      "h": "984f11d2b284",
-      "t": "**請檢查匯入的零件是否有開放曲面。** SolidCraft 表示，干涉檢查會略過這些曲面。"
+      "h": "971247300d04",
+      "t": "**干涉檢查會跳過開放曲面。** SolidCraft 的 STEP 指南表示，只有封閉實體才會檢查是否重疊。"
     },
     "rev:solidcraft:compat.evidence": {
       "h": "f004e6185d29",
@@ -141,8 +141,8 @@
       "t": "10 份零件中有 0 份開啟"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "d5e0b546d6ec",
-      "t": "原生零件（.sldprt）無法開啟（10 份中有 0 份），原生組件（.sldasm）也不支援。**請在你還有 SOLIDWORKS 時儲存一份 STEP 副本**。"
+      "h": "f516a85473ce",
+      "t": "原生零件（.sldprt）打不開（0/10），SolidCraft 也沒有文件記載支援原生組件（.sldasm）。**你需要改用 SOLIDWORKS 的 STEP 副本**。"
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -157,16 +157,16 @@
       "t": "文件列出的匯出格式"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "d18b4c25d64e",
-      "t": "列印前，請在切片軟體中確認尺寸。我們尚未測試這兩種匯出格式。"
+      "h": "cfb8e2b8a7b1",
+      "t": "SolidCraft 的檔案指南有記載，不過我們尚未在切片軟體中測試 STL 或 3MF 匯出。"
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
       "t": "重新開啟後仍是實體"
     },
     "rev:solidcraft:compat.table.row[3].c[1]": {
-      "h": "46c631519583",
-      "t": "在 Agent-Native 中，⌘S 會儲存在 SolidCraft 內部，所以請使用 Download design 保留本機的 .sc 副本。重新開啟下載的 .sc 檔案後，實體本體保持完整。"
+      "h": "b406bbfa044e",
+      "t": "在 Agent-Native 中，按 ⌘S 會在 SolidCraft 內儲存，所以請使用「Download design」保留本機的 .sc 副本。重新開啟我們的檔案時，實體本體保持完整。"
     },
     "rev:solidcraft:story:revise-a-part.heading": {
       "h": "7a39147eb2f0",
@@ -189,8 +189,8 @@
       "t": "，也可以為曲面增加厚度，將它變成實體。如果您要販售多種尺寸的支架，可以在同一份設計中保留不同的尺寸組合。"
     },
     "rev:solidcraft:story:revise-a-part.b[2].t[0]": {
-      "h": "9f1c0635469c",
-      "t": "**使用組合件時，請檢查零件之間的運動方式。**STEP 副本只會保留形狀，不含草圖或配合關係，因此請解除零件鎖定，並在需要滑動或轉動的位置加入接合。"
+      "h": "bf1659871c70",
+      "t": "**匯入的 STEP 組件一開始會鎖在一起。** 它們沒有草圖或組合關係就到來了，所以請使用 Unlock Contents，並在零件應該滑動或轉動的位置加上接頭。"
     },
     "rev:solidcraft:story:inspect-a-section.heading": {
       "h": "ea11a31f849f",
@@ -229,16 +229,16 @@
       "t": "。您可以復原單次請求所做的所有變更。"
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "ffeedd6f3458",
-      "t": "我們沒有親自試用這項助理功能。製作零件前請先檢查尺寸。"
+      "h": "2c42576571fe",
+      "t": "我們自己尚未嘗試這個助理，所以還沒有驗證它尺寸的準確性。"
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
       "t": "如何準備要列印的零件？"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "bcb34b3b274d",
-      "t": "**匯出前，請確認已選取所有要列印的零件。** 儲存為 STL 或 3MF 檔案，並在切片軟體中檢查尺寸。"
+      "h": "76d9340bbb17",
+      "t": "**匯出只包含選取的實體。** SolidCraft 會為你的切片軟體儲存 STL 或 3MF 檔案。"
     },
     "rev:solidcraft:story:3d-printing.b[1].t[0]": {
       "h": "85bb7b15b487",
@@ -413,8 +413,8 @@
       "t": "SOLIDWORKS 的 Professional 和 Premium 方案包含 Visualize，Standard 方案則不包含。SolidCraft 表示內建 Render 工作區。"
     },
     "rev:solidcraft:note:interference": {
-      "h": "9d6428018cc1",
-      "t": "SolidCraft 的 STEP 指南指出，干涉檢查會略過開放曲面。請先檢查匯入零件是否有間隙。"
+      "h": "6db2d171a595",
+      "t": "SolidCraft 的 STEP 指南表示，干涉檢查會跳過開放曲面，所以只檢查封閉實體。"
     },
     "rev:solidcraft:note:glb-export": {
       "h": "435326df8a4b",
@@ -465,8 +465,8 @@
       "t": "兩者都能匯入網格模型作為起點。"
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "f1ad16632eeb",
-      "t": "列印前，請先在切片軟體中檢查排列方式。"
+      "h": "aa7cfa978fdb",
+      "t": "這是用於 3D 列印的文件記載匯出；我們尚未在切片軟體中測試。"
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",
@@ -555,14 +555,6 @@
     "orig:solidworks:st:milling-simulation.img[0].alt": {
       "h": "b0f73bb1ab83",
       "t": "FreeCAD 的模擬畫面，刀具抬高在凹槽上方，角落留有細長條"
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "截至 2026 年 11 月，十二個月中有五個月找到 SOLIDWORKS 的更新日期：2 月、4 月、7 月、9 月和 11 月。其餘七個月的日期無法確認，因此不予評分。"
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
     },
     "gr:reviews/solidcraft:SOLIDWORKS:Performance.s": {
       "h": "6dbfc791ce67",

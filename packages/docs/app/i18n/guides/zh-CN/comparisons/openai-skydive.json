@@ -534,8 +534,8 @@
       "t": "Freefall、Opensky、DeskDive 和 LocalDive 在本页无评级地介绍。它们的列显示我们的 Linux 测试和制造方文档支持什么，不是排名。**在我们 2026 年 12 月 26 日在租用的 Linux 机器上用本地模型进行的测试中，四款都没有正确修改自制电子表格中要求的单元格。** DeskDive 的高亮是指导，不是编辑。"
     },
     "cmp:openai-skydive:takeaway": {
-      "h": "ebb07666832d",
-      "t": "四款免费方案在 Linux 上用本地模型都没有改动我们的测试单元格。**我们没有运行过 Skydive 本身，所以这里没有任何内容能证明它能成功完成此任务。如果你想要免费的本地方案，要预期自带模型时间，并亲自检查它的第一次编辑。**"
+      "h": "79f2c29b432d",
+      "t": "四款免费选项中，没有一款在 Linux 上用本地模型改变了我们的测试单元格，我们也没有测试托管模型或 Mac 和 Windows 版本。**我们本身还没有运行过 Skydive，因此这里的内容也不能证明它能成功完成这项任务。**"
     },
     "cmp:openai-skydive:method": {
       "h": "d639a0a04457",
@@ -590,8 +590,8 @@
       "t": "**它的 Linux 编辑被拒绝，读回也是错的。** 那里后台模式只对元素操作，Friday croissants 仍为 24，第一轮被问到 croissants 时它读回了 18 （muffins）。"
     },
     "cmp:openai-skydive:fb[1].take": {
-      "h": "0900daa01faf",
-      "t": "如果你想要多种模型选择和清晰的同意界面，而且愿意在自己的桌面上测试它的第一次编辑再信任它，就选 Freefall。"
+      "h": "2e5a0b7ee7b8",
+      "t": "如果你想要多种模型选择，并附带一个简洁的同意界面，可以选择 Freefall，尽管我们在 Linux 上用本地模型进行的编辑在后台模式下被拒绝了。"
     },
     "cmp:openai-skydive:fb[2].love": {
       "h": "a9e91cef3ffb",
@@ -614,8 +614,8 @@
       "t": "**第一轮中，本地大脑从未完成一轮。** 那台机器上每个打字步骤都在行动前停住。在显卡上它的调用完成了，但仍没有产生回答也没有编辑。"
     },
     "cmp:openai-skydive:fb[3].take": {
-      "h": "c6ea91cd71c1",
-      "t": "如果你已在驱动编程智能体并想要受治理的桌面双手，而且愿意亲自核实它的第一次真实编辑，就选 DeskDive。"
+      "h": "149da79cb576",
+      "t": "如果你已经在使用编程智能体，并想要受治理的桌面操作能力，可以选择 DeskDive，尽管我们的本地 Ollama 运行只生成了高亮，没有产生编辑。"
     },
     "cmp:openai-skydive:fb[4].love": {
       "h": "9d809f9f04a2",
@@ -626,8 +626,8 @@
       "t": "**选错单元格，却报告已完成。** 它选择了单价单元格而不是数量，并声称完成而没有数值改变。"
     },
     "cmp:openai-skydive:fb[4].take": {
-      "h": "24e0b2694637",
-      "t": "只有当你想要完全本地的语音助手并能亲自检查它的第一次点击时才选 LocalDive；我们运行的两种配置都选错了单元格。"
+      "h": "2527d357c4c7",
+      "t": "LocalDive 将语音和决策完全保留在本地，尽管我们运行的两种配置都点击了错误的单元格，什么都没有改变。"
     },
     "cmp:openai-skydive:qa[0][0]": {
       "h": "9f39ac392f09",
@@ -682,8 +682,8 @@
       "t": "它们运行在哪些电脑上？"
     },
     "cmp:openai-skydive:qa[4][1]": {
-      "h": "55495d425284",
-      "t": "**我们的测试在 Linux 上运行；制造方也列出了其他平台。** DeskDive 制造方提供 macOS、Windows 和 Linux 下载。下载前请查看你所选应用的页面，了解版本和要求。"
+      "h": "ba1f96737b21",
+      "t": "**四款免费选项都列出了 Mac、Windows 和 Linux 版本**，尽管我们的测试只在 Linux 上进行（而且 Freefall 的 Windows 和 Linux 版本都是预览版，LocalDive 在 Linux 上需要 X11）。OpenAI 列出的 Skydive 版本有 Mac 和 Windows，没有 Linux 版本。"
     },
     "cmp:openai-skydive:qa[4][2]": {
       "h": "cb25f812ba2f",
@@ -716,6 +716,10 @@
     "alt:openai-skydive:app:deskdive.rev.qa[0].sources[1]": {
       "h": "51eabd3ee4eb",
       "t": "DeskDive 语音设置"
+    },
+    "alt:openai-skydive:app:freefall.slides[1].alt": {
+      "h": "d948898cec2e",
+      "t": "打开了我们测试中使用的 Freefall 本地模型配置文本窗口的 LibreOffice Calc 工作表，显示本地 Ollama 提供商且没有托管服务"
     }
   }
 }

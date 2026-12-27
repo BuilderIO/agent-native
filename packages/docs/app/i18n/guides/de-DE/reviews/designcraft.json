@@ -29,8 +29,8 @@
       "t": "Wenn Sie InDesign verwenden, **werden Ihnen die Textrahmen und Absatzformate vertraut vorkommen**. Zeichnen Sie für jede Spalte einen Rahmen und wenden Sie ein Format an, um die Typografie auf der Doppelseite einheitlich zu halten."
     },
     "rev:designcraft:result": {
-      "h": "db74585c6fb1",
-      "t": "Verknüpfen Sie die Rahmen, und eine späte Bearbeitung kann in die nächste Spalte fließen. Sie können auch ein Bild über die Seite verschieben und beobachten, wie der Text es umfließt."
+      "h": "1e8e2ea27b8c",
+      "t": "Verbinden Sie die Rahmen, und eine späte Bearbeitung fließt direkt in die nächste Spalte der Doppelseite."
     },
     "rev:designcraft:snag": {
       "h": "7bf8a991be11",
@@ -81,12 +81,12 @@
       "t": "**Unzuverlässige Übergaben an InDesign.** Nur 5 von 16 Layouts ließen sich unversehrt in InDesign öffnen."
     },
     "rev:designcraft:v.bad[2]": {
-      "h": "9c6795c24aef",
-      "t": "**Prüfen Sie Farbverläufe vor dem Druck.** Ein Nutzer sah graue oder braune Streifen in blauen Farbverläufen einer PDF/X-1a-Datei."
+      "h": "e1a97b05c534",
+      "t": "**Blaue Farbverläufe können in PDF/X-1a banding-artige Streifen bekommen.** Ein Nutzer berichtete von grauen oder braunen Streifen in blauen Farbverläufen, die nach PDF/X-1a exportiert wurden."
     },
     "rev:designcraft:win.alt": {
-      "h": "5438e662bd48",
-      "t": "Eine Magazinseite namens Ripe at last in DesignCraft mit einem Stillleben und darum herumfließenden Textspalten"
+      "h": "628393c9275c",
+      "t": "Eine zweiseitige Zeitschriften-Doppelseite mit dem Titel Notes on the Grid in DesignCraft, mit verknüpften Textspalten, einem Pull-Quote und den Text Frame-Einstellungen rechts"
     },
     "rev:designcraft:slides[0].alt": {
       "h": "7107a9ec2b5b",
@@ -129,8 +129,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:designcraft:compat.table.takeaway": {
-      "h": "1429931733b3",
-      "t": "Für eine bearbeitbare Übergabe schicken Sie ein Beispiel zusammen mit einem PDF, damit Ihre Kollegin oder Ihr Kollege genau sieht, wie die Seiten aussehen sollen."
+      "h": "e4614c12c0bf",
+      "t": "**Nur 5 von 16 zurückgegebenen IDML-Layouts stimmten in InDesign überein**, und keines der neun mit verknüpften Bildern bestand den Test."
     },
     "rev:designcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "Verknüpfte Rahmen ersparen Ihnen das Ausschneiden und Einfügen von Absätzen zwischen Seiten. Als wir oben eine Zeile hinzufügten, floss der zusätzliche Text direkt in den nächsten Rahmen weiter."
     },
     "rev:designcraft:story:missing-text.b[2].t[0]": {
-      "h": "6fdd14104389",
-      "t": "Ein Artikel kann am Ende des letzten Rahmens trotzdem überlaufen. Prüfen Sie nach einer größeren Änderung den letzten Satz, besonders wenn die Seitenzahl feststeht."
+      "h": "dbd69370202f",
+      "t": "Ein Artikel kann am Ende des letzten Rahmens trotzdem keinen Platz mehr haben, wenn die Seitenzahl festgelegt ist, sodass das Ende abgeschnitten wird."
     },
     "rev:designcraft:story:missing-text.clip.alt": {
       "h": "045617fba3c2",
@@ -181,16 +181,16 @@
       "t": "Kann ich ein altes InDesign-Layout wiederverwenden?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "c557f8e3788c",
-      "t": "**Erwarten Sie, fehlenden Text zu reparieren.** Das separate Importwerkzeug von DesignCraft kann .indd-Dateien öffnen, aber jede, die wir versuchten, verlor Text."
+      "h": "e6396b78187c",
+      "t": "**Importierte .indd-Dateien verloren Text.** Das separate Importwerkzeug von DesignCraft öffnete alle vier, die wir probiert haben, und jede verlor Text."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "bca7b9802a8e",
-      "t": "Fehlende Schriften verursachen häufigen Textüberlauf, und Rahmen können Text weiterhin abschneiden, selbst wenn die ursprünglichen Schriften und Bilder installiert sind."
+      "h": "a367b6a2c21f",
+      "t": "Fehlende Schriften können zu weit verbreitetem Textüberlauf führen, und Rahmen können Text trotzdem abschneiden, selbst wenn die ursprünglichen Schriften und Bilder installiert sind."
     },
     "rev:designcraft:story:open-indd.b[2].t[0]": {
-      "h": "fc7d9cac4066",
-      "t": "Speichern Sie ein PDF, bevor Sie den Zugriff auf InDesign aufgeben, damit Sie jede Seite prüfen können. Bewahren Sie Endnoten in einer separaten Kopie auf, denn DesignCraft lässt sie ohne Warnung aus."
+      "h": "9d65bd36ba64",
+      "t": "DesignCraft entfernt außerdem Endnoten ohne Warnung und kann nicht zurück nach .indd speichern."
     },
     "rev:designcraft:story:open-indd.b[3].t[0]": {
       "h": "0e238a86cb4d",
@@ -217,8 +217,8 @@
       "t": "Für ein wiederkehrendes Logo oder eine Seitenzahl platzieren Sie das Element auf einer Musterseite. Verschieben Sie es einmal, und die Änderung wird auf allen Seiten mit diesem Layout übernommen."
     },
     "rev:designcraft:story:styles.b[4].t[0]": {
-      "h": "5d6eed8693ea",
-      "t": "Prüfen Sie die Passung nach dem Ändern eines Formats. Eine größere Überschrift kann weniger Platz für das Bild oder den ersten Absatz lassen."
+      "h": "042e18c28564",
+      "t": "Ein größerer Überschriftenstil kann Text aus seinem Rahmen schieben oder weniger Platz neben einem Bild lassen."
     },
     "rev:designcraft:story:data-merge.heading": {
       "h": "8c3287592cb2",
@@ -229,20 +229,20 @@
       "t": "**Für personalisierte Briefe oder Einladungen sollten Sie weiterhin InDesign verwenden.** In DesignCrafts Datenzusammenführung konnten wir unsere Adressliste nicht auswählen und deshalb keine individuellen Exemplare erstellen."
     },
     "rev:designcraft:story:data-merge.b[1].t[0]": {
-      "h": "dac0d03a4abe",
-      "t": "Wenn Sie die separate Desktop-App haben, probieren Sie zuerst ein paar Adressen aus. CSV-Import wird aufgeführt, aber wir haben nicht geprüft, ob sich damit ein Versand abschließen lässt."
+      "h": "699983f561d9",
+      "t": "Die separate Desktop-App von DesignCraft führt einen CSV-Import auf, aber wir haben nicht überprüft, ob sie einen Versand abschließt."
     },
     "rev:designcraft:story:print-pdf.heading": {
       "h": "2304fc9fe75e",
       "t": "Kann DesignCraft ein PDF für eine Druckerei erstellen?"
     },
     "rev:designcraft:story:print-pdf.b[0].t[0]": {
-      "h": "227567725e3c",
-      "t": "**Ja, aber fragen Sie die Druckerei, welchen PDF-Standard sie akzeptiert.** Auch mit der Vorgabe Commercial Printing müssen Sie PDF/X-1a oder PDF/X-4 selbst auswählen."
+      "h": "33eab6c21876",
+      "t": "**Ja, aber du musst PDF/X-1a oder PDF/X-4 selbst auswählen.** Die Voreinstellung Commercial Printing wählt keinen PDF/X-Standard automatisch."
     },
     "rev:designcraft:story:print-pdf.b[1].t[0]": {
-      "h": "ee9528a05f19",
-      "t": "Ein platziertes PDF oder ein Layout mit RGB-Farben kann die PDF/X-4-Prüfung nicht bestehen. Wenn Sie PDF/X-1a verwenden, bestellen Sie zuerst einen Korrekturabzug, besonders bei Himmel oder anderen weichen Farbverläufen."
+      "h": "46d16c132f37",
+      "t": "Ein platziertes PDF oder RGB-Farben im Layout können die Prüfung auf PDF/X-4 nicht bestehen. PDF/X-1a wandelt RGB automatisch um, allerdings berichtete ein Nutzer von grauen oder braunen Streifen in blauen Farbverläufen."
     },
     "rev:designcraft:qa[0][0]": {
       "h": "64a65ac7793f",
@@ -273,8 +273,8 @@
       "t": "Ist DesignCraft für bezahlte Druckaufträge geeignet?"
     },
     "rev:designcraft:qa[2][1]": {
-      "h": "1ccf1496d62a",
-      "t": "**DesignCraft befindet sich noch in der Pre-Alpha-Phase.** Beginnen Sie mit einem kleinen Auftrag und prüfen Sie einen gedruckten Korrekturabzug, bevor Sie eine ganze Auflage in Auftrag geben."
+      "h": "50d02b6d8402",
+      "t": "**DesignCraft ist noch in der Pre-Alpha-Phase.** Nur 5 von 16 IDML-Übergaben kamen intakt zurück, RGB-Farben können Prüfungen auf PDF/X-4 nicht bestehen, und für PDF/X-1a wurde ein Fehler mit Farbverlaufsstreifen berichtet."
     },
     "rev:designcraft:qa[2][2]": {
       "h": "f7b8528380d0",
@@ -285,8 +285,8 @@
       "t": "Kann ich meine alten Layouts in DesignCraft öffnen, nachdem ich InDesign gekündigt habe?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "4d2203cd20fd",
-      "t": "**Speichern Sie PDF-Kopien, bevor Sie kündigen**, damit Sie fehlenden Text oder geänderte Zeilenumbrüche erkennen können. Das separate Importtool kann .indd-Dateien auch ohne installiertes InDesign lesen. Wir haben jedoch nicht ausprobiert, sie in der hier verfügbaren App zu öffnen."
+      "h": "9059bda8f7ab",
+      "t": "**Jede .indd-Datei, die wir importierten, verlor Text**, und DesignCraft entfernt Endnoten ohne Warnung. Sein separates Importwerkzeug liest .indd ohne installiertes InDesign, aber wir haben den .indd-Import in der hier verfügbaren Version nicht ausprobiert."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -309,8 +309,8 @@
       "t": "Speichert DesignCraft meine Arbeit zuverlässig?"
     },
     "rev:designcraft:qa[5][1]": {
-      "h": "9c895db1d697",
-      "t": "**Speichern Sie manuell und öffnen Sie eine Kopie erneut, bevor Sie sich auf ein längeres Projekt festlegen.** Die hier verfügbare App verliert nicht gespeicherte Änderungen. Ein Nutzer berichtete außerdem von einem langen Dokument, das sich zwar öffnen, aber nicht speichern ließ."
+      "h": "02940ffc857e",
+      "t": "**Nicht gespeicherte Änderungen gehen in der hier verfügbaren App verloren**, und ein Nutzer berichtete von einem langen Dokument, das sich öffnete, aber nicht speichern ließ."
     },
     "rev:designcraft:qa[5][2]": {
       "h": "039cf9db6f6d",
@@ -377,16 +377,16 @@
       "t": "GitHub, 2026"
     },
     "rev:designcraft:note:open-and-save-idml": {
-      "h": "03837a09836c",
-      "t": "Beide Apps tauschen Layouts über IDML aus. Bewahren Sie Ihre Endnoten in einer separaten Kopie auf, denn DesignCraft lässt sie beim Import aus."
+      "h": "8e38faccae10",
+      "t": "Beide Apps tauschen Layouts über IDML aus, allerdings entfernt DesignCraft Endnoten beim Import ohne Warnung."
     },
     "rev:designcraft:note:text-that-flows-from-frame-to-frame": {
       "h": "f57cbb111a2b",
       "t": "Beide Apps übernehmen Text in verknüpften Rahmen. Verknüpfen Sie sie in DesignCraft von Hand, um zusätzliche Seiten zu vermeiden."
     },
     "rev:designcraft:note:pdf-x-files-for-printers": {
-      "h": "e70ca7f9bdbe",
-      "t": "DesignCraft kann RGB-Farben in PDF/X-4-Dateien markieren. Prüfen Sie Farbverläufe auf einem Druckproof, bevor Sie eine vollständige Auflage bestellen."
+      "h": "8e73f9c8eaba",
+      "t": "DesignCraft kann RGB-Farben in PDF/X-4-Dateien kennzeichnen, und ein Nutzer berichtete von Streifen in blauen Farbverläufen mit PDF/X-1a."
     },
     "orig:indesign:plans": {
       "h": "bc85f6774933",
@@ -469,8 +469,8 @@
       "t": "In beiden Apps kannst du die Druckfarben einzeln in der Vorschau prüfen, auch Sonderfarben."
     },
     "rev:designcraft:note:epub-books": {
-      "h": "8c3ae2c1a4f1",
-      "t": "Beide Apps können EPUB exportieren. In DesignCraft wurden beide Kapitel im Inhaltsverzeichnis angezeigt, nachdem wir Überschriften als h1 markiert, Split Document aktiviert und nach Export-Tags aufgeteilt hatten. In DesignCraft werden feste Seiten zu Bildern. Prüfe deshalb die Lesereihenfolge separat."
+      "h": "71465deef666",
+      "t": "Beide Apps exportieren EPUB. In DesignCraft erschienen beide Kapitel im Inhaltsverzeichnis, sobald wir Überschriften als h1 markierten, Split Document aktivierten und nach Export-Tags aufteilten. In DesignCraft werden feste Seiten als Bilder exportiert, nicht als lebender Text."
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
       "h": "047787fbad0d",

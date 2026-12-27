@@ -81,8 +81,8 @@
       "t": "**請選擇您信任的伺服器。** 即使是標記為私人內容的筆記，伺服器營運者也能讀取；自行架設則需要管理更新和備份。"
     },
     "rev:memos:v.bad[2]": {
-      "h": "946deb57979b",
-      "t": "**目前先保留 Apple Notes。**我們在 Memos 的匯入頁面找不到匯入 Apple Notes 的方法。搬移整個筆記庫之前，先用新筆記試試看。"
+      "h": "e2ba5e96b6cc",
+      "t": "**Apple Notes 封存檔無路可入。**Memos 的匯入頁面只接受它自己的 ZIP 備份，並拒絕了我們的 Apple Notes Markdown 檔案。"
     },
     "rev:memos:perf": {
       "h": "7fbe86993c7d",
@@ -93,8 +93,8 @@
       "t": "標示出來的搜尋結果來自 Agent-Native。在 Linux 上，Memos 拒絕匯入 Apple Notes 公開的十篇 Markdown 筆記，因為它的匯入工具需要 Memos ZIP 檔案。"
     },
     "rev:memos:method[1][0]": {
-      "h": "735d8e034a69",
-      "t": "我們移除了 Apple Notes 的開發評分，因為 Apple 的安全性更新只標示 macOS 版本，沒有說明 Notes 何時有所變更。"
+      "h": "ff4365ad3c3d",
+      "t": "我們在 Mac 上確認了兩次 Apple Notes 更新，但無法判斷其他五個月裡 Notes 是否有變化。"
     },
     "rev:memos:method[2][0]": {
       "h": "4ffd84393340",
@@ -125,8 +125,8 @@
       "t": "搬移內容"
     },
     "rev:memos:compat.table.takeaway": {
-      "h": "75633ba39c0a",
-      "t": "**從新備忘錄開始。**將 Apple Notes 的備忘錄留在原處。"
+      "h": "37361dcebee2",
+      "t": "**Apple Notes 封存檔只能留在 Apple Notes。**Memos 只接受它自己的 ZIP 備份。"
     },
     "rev:memos:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -201,12 +201,12 @@
       "t": "**更新前請先備份資料庫和附件。** 一般匯出不會包含帳號和設定。"
     },
     "rev:memos:story:look-after-memos.b[2].t[0]": {
-      "h": "ba2ae9381902",
-      "t": "跳過某個版本前，請先閱讀升級指南。一位使用者漏裝了必要版本後，無法開啟 Memos。"
+      "h": "8ad4993f8605",
+      "t": "一位使用者錯過必要版本後，無法開啟 Memos。"
     },
     "rev:memos:story:look-after-memos.b[3].t[0]": {
-      "h": "cd45be2c59a9",
-      "t": "Agent-Native 版本不需要設定，但筆記只會保存在一台 Mac 上。如果您匯出筆記，請確認檔案確實已下載。"
+      "h": "49c1077798a8",
+      "t": "Agent-Native 版本省去了這道設定，但你的筆記只會留在一台 Mac 上。匯出也可能無法送達。"
     },
     "rev:memos:story:share-a-list.heading": {
       "h": "894d1120b76a",
@@ -215,14 +215,6 @@
     "rev:memos:story:share-a-list.b[0].t[0]": {
       "h": "f123df76aea9",
       "t": "**共用的行李清單請留在 Apple Notes。**Memos 適合記自己的待辦事項，但家人需要知道其他人已經收拾了哪些東西。"
-    },
-    "rev:memos:story:share-a-list.b[1].img[0].alt": {
-      "h": "cb6c18b819ae",
-      "t": "Mac 上的 Apple Notes 顯示一份檢查清單，其中兩個項目已勾選，清單上方有一張燈塔照片"
-    },
-    "rev:memos:story:share-a-list.b[2].t[0]": {
-      "h": "ca8922e6de56",
-      "t": "有位 Memos 使用者表示，獲分享檢查清單的人無法勾選項目。如果家人只需要查看清單，使用連結會更方便。您可以將連結設定成一天、一週或一個月後失效。"
     },
     "rev:memos:qa[0][0]": {
       "h": "e5003c81a339",
@@ -265,8 +257,8 @@
       "t": "Memos 更新順利嗎？"
     },
     "rev:memos:qa[3][1]": {
-      "h": "792565db5282",
-      "t": "**請先查看升級指南。** 有人跳過必要版本後，無法開啟 Memos。\n\n更新前請先備份資料庫和附件。單靠匯出不會包含帳號和設定。"
+      "h": "f946a6ef8ab9",
+      "t": "**跳過必要版本讓一個人無法開啟 Memos。**\n\n更新前請先備份資料庫和附件。單靠匯出會漏掉帳戶和設定。"
     },
     "rev:memos:qa[3][2]": {
       "h": "e9f3f4d9597e",
@@ -357,8 +349,8 @@
       "t": "未評分"
     },
     "gr:reviews/memos:Apple Notes:Development.s": {
-      "h": "fda59cbf897b",
-      "t": "Apple 的安全性更新會列出 macOS 的日期，但沒有說明 Apple Notes 何時變更。"
+      "h": "ff4365ad3c3d",
+      "t": "我們在 Mac 上確認了兩次 Apple Notes 更新，但無法判斷其他五個月裡 Notes 是否有變化。"
     },
     "gr:reviews/memos:Apple Notes:Development.st": {
       "h": "5f1009f86533",
@@ -543,6 +535,10 @@
     "hl:memos[4].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:memos:story:share-a-list.b[1].t[0]": {
+      "h": "ca8922e6de56",
+      "t": "有位 Memos 使用者表示，獲分享檢查清單的人無法勾選項目。如果家人只需要查看清單，使用連結會更方便。您可以將連結設定成一天、一週或一個月後失效。"
     }
   }
 }

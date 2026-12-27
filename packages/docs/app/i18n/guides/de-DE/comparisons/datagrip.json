@@ -57,8 +57,8 @@
       "t": "**Bezahlte Arbeit braucht ein Abo.** Eine Privatperson zahlt $109 für das erste Jahr. DBeaver Community ist für dieselbe Arbeit kostenlos."
     },
     "alt:datagrip:orig.rev.bad[2]": {
-      "h": "b9d70d6409f5",
-      "t": "**Die Unterstützung unterscheidet sich je nach Datenbank.** JetBrains führt Firebird und Teradata unter Basisunterstützung. Prüfen Sie die SQL-Hilfe, auf die Sie sich verlassen, bevor Sie eine der beiden Datenbanken zu DataGrip verschieben."
+      "h": "b0ad5c89f35c",
+      "t": "**Der Support hängt von der Datenbank ab.** JetBrains führt Firebird und Teradata unter Basis-Support, sodass die Arbeit mit diesen Datenbanken nur auf einfacher SQL-Hilfe beruht."
     },
     "alt:datagrip:orig.rev.q[0].text": {
       "h": "29c2c6b51325",
@@ -881,8 +881,8 @@
       "t": "24. Dezember 2026 · Wir haben vier Aufgaben auf derselben PostgreSQL-16.4-Datenbank gemessen: einen Join ausführen, 50,000 Zeilen laden, 2,000,000 Zeilen nach CSV exportieren und 5,000 Tabellen auflisten. Wir haben das Starten der Apps, das Eintippen von Abfragen, das Bearbeiten von Daten oder andere Datenbanken nicht gemessen. DataGrip 2026.3.2 und DBeaver 26.3.1 liefen auf einem MacBook Pro mit M2 Pro, 16 GB, macOS 26.5.2. Fünf Runden, abwechselnd zuerst. Jede Zeit läuft von unserem Klick oder Tastendruck bis zum Ergebnis auf dem Bildschirm und beim Export bis zur fertigen Datei. DataGrip lud beim Join zunächst 500 Zeilen und DBeaver bis zu 50,000. Für die Aufgabe mit 50,000 Zeilen waren beide auf 50,000 eingestellt. Das Auflisten von 5,000 Tabellen umfasst in beiden Apps das Verbinden mit der Datenbank. Die Wahl der Exportoptionen und das Eintippen des Dateinamens sind nicht in den Zeiten enthalten. Das ließ etwa 8 Sekunden pro Export in DataGrip und etwa 14 in DBeaver aus, einschließlich unserer eigenen Prüfungen. Der Export endet, wenn die Datei fertig ist, nicht wenn die App ihre Meldung zeigt. Die beiden Dateien unterscheiden sich um etwa 3% in der Größe, weil DataGrip Zeiten mit sechs Dezimalstellen schreibt und DBeaver mit drei. Beide hatten die richtigen 2,000,000 Zeilen. Das mitgelieferte KI-Plugin von DataGrip war ausgeschaltet. Nach drei Runden lag DBeavers langsamster Export 17% (1.0 Sekunden) über seinem schnellsten. Bei über 15% und über 0.25 Sekunden verlangt unsere Regel zwei weitere Runden. Alle fünf zählen. Wir ordneten die zwei zusätzlichen Runden an, nachdem wir die Zeiten der ersten drei Runden gesehen hatten. Die Regel selbst wurde vor Runde 1 geschrieben. Zwischen Runde 3 und 4 führten wir einen weiteren Datenbanktest auf demselben Mac aus. Zwei frühere Runden stoppten wegen eines Fehlers in unserem eigenen Testaufbau. Wir ließen beide für beide Apps fallen, ohne ihre Zeiten anzusehen. Eine Abdeckung in unseren Prüfbildern verdeckte einen kleinen Teil der Ergebnisse von DBeaver. Die Bildleser akzeptierten trotzdem alle 40 Bilder. Wir prüften während eines Schritts nur einmal."
     },
     "cmp:datagrip:add[0].summary": {
-      "h": "98c9d9114f2c",
-      "t": "DbGate schlug DataGrip bei den von uns zeitlich gemessenen Aufgaben, am deutlichsten bei großen CSV-Exporten. **Große Exporte sparten am meisten Zeit**, etwa 13 Sekunden in unserem Test."
+      "h": "d7af4ff3062d",
+      "t": "DbGate schlug DataGrip bei allen vier PostgreSQL-Aufgaben. **Große CSV-Exporte sparten am meisten Zeit.**"
     },
     "cmp:datagrip:add[0].method": {
       "h": "1ecf5765c3f7",

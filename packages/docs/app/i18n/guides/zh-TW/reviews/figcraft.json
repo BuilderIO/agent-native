@@ -33,8 +33,8 @@
       "t": "分享作品需要比使用 Figma 更多規劃。互相傳送檔案時，請先約定好誰持有最新版本。"
     },
     "rev:figcraft:snag": {
-      "h": "33b1d4071c95",
-      "t": "FigCraft 仍處於 Alpha 階段。請備份客戶正在等候的任何檔案。"
+      "h": "2b10404cfe2b",
+      "t": "FigCraft 仍是 alpha 版本，複雜的 Figma 檔案匯入時可能導致它當機。"
     },
     "rev:figcraft:comparison": {
       "h": "5697d03daef4",
@@ -81,8 +81,8 @@
       "t": "**請安排輪流編輯。**這裡無法即時共同編輯畫布，因此請先確認由誰持有最新版本。"
     },
     "rev:figcraft:v.bad[2]": {
-      "h": "e0aa99369b10",
-      "t": "**Figma 外掛無法執行。**切換之前，先確認你會如何處理目前靠外掛完成的工作。"
+      "h": "ec6d063601b2",
+      "t": "**Figma 的外掛無法執行。** FigCraft 只有一小套自己的外掛系統。"
     },
     "rev:figcraft:slides[0].alt": {
       "h": "02ce8ded400f",
@@ -189,8 +189,8 @@
       "t": "你需要準備什麼"
     },
     "rev:figcraft:compat.table.takeaway": {
-      "h": "82b5efc5237b",
-      "t": "請將 .figcraft 原始檔與傳送出去的 Figma 副本一起保留。"
+      "h": "76ba4cc3df2c",
+      "t": "**匯出為 .fig 會捨棄備註、量測和圖案填充**，而且大多數返回的版面在視覺上會移位（19 個中只有 5 個在 Figma 中相符）。"
     },
     "rev:figcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -449,16 +449,16 @@
       "t": "Figma 的 AI 有使用額度限制。只有 FigCraft 桌面應用程式有 Agent 分頁，可使用您自己的 AI 帳戶；我們尚未測試這項功能。"
     },
     "rev:figcraft:note:own-ai": {
-      "h": "149a59b321fc",
-      "t": "Figma 列出了 AI 模型與額度限制，但我們查閱的頁面並未說明是否能連結自己的 AI 帳號。只有 FigCraft 的桌面版應用程式可讓您連結自己的帳號，但我們尚未實際測試過。"
+      "h": "8c0781e9bc04",
+      "t": "你可以連接外部 AI 代理來編輯 Figma 設計。我們無法確認你是否能以自己的帳戶使用 Figma 內建的 AI。在 FigCraft 中，只有桌面應用程式能讓你連接自己的帳戶。我們尚未試過那種連接。"
     },
     "rev:figcraft:note:own-files": {
       "h": "2292cab23512",
       "t": "Figma 會將檔案保存在自己的伺服器上，您也可以儲存副本。FigCraft 則會將一般檔案保存在您的電腦上。"
     },
     "rev:figcraft:note:open-figma": {
-      "h": "57fbdd2b6499",
-      "t": "FigCraft 可以匯入本機 Figma 檔案。請保留原始檔，方便對照設計。"
+      "h": "1decec300af7",
+      "t": "FigCraft 可以匯入本機的 Figma 檔案，不過版面開啟時可能看起來不同。"
     },
     "rev:figcraft:note:save-figma": {
       "h": "4961cf27bbcc",
@@ -557,8 +557,8 @@
       "t": "FigCraft"
     },
     "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
-      "h": "90f0c2a7295d",
-      "t": "我們還沒有測試從 Figma 匯入的版面在不同寬度下的換行情況，所以請在你打算使用的每個寬度下檢查匯入的頁面。"
+      "h": "7c0966b93ac3",
+      "t": "我們尚未測試從 Figma 匯入的版面中文字如何換行。"
     },
     "hl:figcraft[0].text": {
       "h": "1b2cfd173f24",

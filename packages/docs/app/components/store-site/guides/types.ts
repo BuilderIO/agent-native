@@ -9,6 +9,7 @@ import type { GuideData, GuideFeedback } from "./comparisons/types";
 export type Inline = string | { text: string; href: string };
 
 export type GuideImage = {
+  clip?: StudyClip;
   label: string;
   detail?: string;
   src: string;
@@ -132,6 +133,7 @@ export type StudyText = Partial<
 >;
 
 export type GuideWindow = {
+  clip?: StudyClip;
   src: string;
   width: number;
   height: number;

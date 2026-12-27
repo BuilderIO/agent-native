@@ -25,8 +25,8 @@
       "t": "**Ableton Live에서 클립을 실행해 본 적이 있다면 openDAW도 익숙하게 느껴질 거예요.** Session View처럼 클립 그룹을 함께 시작할 수 있어서, 후렴에 쓸 것을 고르기 전에 같은 드럼에 베이스 라인 두 가지를 맞춰 들어볼 수 있어요."
     },
     "rev:opendaw:result": {
-      "h": "953cadb54097",
-      "t": "**곡을 완성하면 믹스를 오디오 파일로 내보낼 수 있습니다.** 음표와 템포를 계속 바꿀 수 있도록 openDAW 프로젝트도 보관하세요."
+      "h": "cce083c82b0d",
+      "t": "**곡이 완성되면 믹스를 오디오로 내보낼 수 있습니다.** 음표와 템포 편집은 openDAW 프로젝트 안에 머무릅니다."
     },
     "rev:opendaw:snag": {
       "h": "b412c6a6fe60",
@@ -105,8 +105,8 @@
       "t": "가져올 수 있는 항목"
     },
     "rev:opendaw:compat.table.takeaway": {
-      "h": "a248f37686bc",
-      "t": "Ableton Live Set은 그대로 두고, 파트를 MIDI와 시작점을 맞춘 오디오 트랙으로 옮기세요."
+      "h": "9b2d621af2a8",
+      "t": "**openDAW는 Ableton Live Sets (.als)를 열 수 없습니다.** 편집 가능한 음표는 MIDI로, 완성된 사운드는 정렬된 오디오 트랙으로 옮기세요."
     },
     "rev:opendaw:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "번들로 저장하지 않으면 두 버전이 별도 사본을 사용하므로, 한쪽에서 시작한 곡이 다른 쪽에는 나타나지 않아요."
     },
     "rev:opendaw:story:saving.b[2].t[0]": {
-      "h": "1ad6e6f2d328",
-      "t": "다른 Mac에서 번들을 사운드까지 포함해 열 수 있는지는 확인하지 않았으니, 완성한 오디오 믹스도 저장하세요."
+      "h": "2cea0379926a",
+      "t": "번들을 다른 컴퓨터에서 열 때 사운드가 함께 열리는지는 확인하지 않았습니다."
     },
     "rev:opendaw:story:vst-instruments.heading": {
       "h": "f4e97b8afc2d",

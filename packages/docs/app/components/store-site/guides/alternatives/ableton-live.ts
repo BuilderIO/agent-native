@@ -18,7 +18,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
     unique:
       "Ableton Live lets you write, perform and record in the same place. **Play with the grid until something clicks, then record the performance straight into a finished arrangement.**",
     good: "Ableton Live lets you try new combinations of clips while the beat keeps going. Recording, instruments, effects and automation are all here, and **you can buy it once instead of renting it**. You can use VST plug-ins too.",
-    bad: "**Live Intro stops at 16 tracks.** Count the drums, backing vocals and other parts you want to mix separately before you buy it.",
+    bad: "**Live Intro stops at 16 tracks.** Separate tracks for drums, backing vocals and synths fill that limit quickly.",
     slides: [
       {
         src: "/store-preview/guides/ableton-live/ableton-live-main.webp",
@@ -38,7 +38,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**The entry edition has a low track limit.** Live Intro stops at 16 tracks, which fills up fast if you mix drums and voices separately.",
-        "**Live latency can catch performers out.** One guitarist heard enough delay through Live to go back to pedals, so test your interface before a show.",
+        "**Live latency can catch performers out.** One guitarist heard enough delay through Live to go back to pedals.",
       ],
       quotes: [
         {
@@ -60,7 +60,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Does Ableton Live crash a lot?",
-          a: "**One report can’t tell you how often Live crashes.** A musician reports crashes in almost every session.\n\nTry a demanding set with your own plug-ins before you rely on Live on stage.",
+          a: "**One report can’t tell you how often Live crashes.** One musician reports crashes in almost every session, though we haven’t run a stability test on Live.",
           sources: [
             [
               "A user on Live crashing",
@@ -141,7 +141,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I start a song in openDAW and finish it in Ableton Live?",
-            a: "**Bring a mix into Live as audio.** You can record a vocal over it in Live.\n\nKeep the openDAW project if you want to change the notes or rebalance the instruments.",
+            a: "**Bring a mix into Live as audio.** You can record a vocal over it in Live.\n\nAudio exports lock in the mix, so note edits and rebalancing stay in the openDAW project.",
             sources: [["openDAW’s manual", "https://opendaw.studio/manuals/"]],
           },
           {
@@ -252,7 +252,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
     heading: "Can I finish my Live projects in another app?",
     table: {
       takeaway:
-        "Keep the Live Set **until exported audio and MIDI line up bar for bar**.",
+        "**Neither free app opens Live Sets (.als).** Export audio for finished sounds and MIDI for parts you want to rewrite.",
       columns: ["Live Set (.als)", "Exported audio or MIDI", "What to expect"],
       rows: [
         {

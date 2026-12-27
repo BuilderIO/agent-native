@@ -49,16 +49,16 @@
       "t": "**GridCraft는 직접 관리하는 통합 문서에 필요한 수식, 필터, 차트, 피벗 테이블을 지원합니다.** 매주 Power Query로 데이터를 새로 고치거나, 동료와 실시간으로 함께 편집하거나, Excel 매크로를 실행한다면 Excel을 계속 사용하세요."
     },
     "rev:gridcraft:takeaway": {
-      "h": "7e37ce624e12",
-      "t": "**직접 관리하는 스프레드시트에는 GridCraft를 선택하세요.** 가장 큰 통계 문서의 복사본으로 시험해 보고, Excel에서 수치와 레이아웃이 그대로인지 확인하세요.\n\n동료들이 Power Query로 데이터를 새로고침하거나 매크로를 실행하거나 같은 파일을 함께 편집한다면 **공유 보고서에는 Excel을 계속 사용하세요**. LibreOffice Calc는 일부 Excel 매크로를 지원하지만, GridCraft의 레이아웃은 Excel과 더 비슷합니다."
+      "h": "f181357f310e",
+      "t": "**스스로 관리하는 스프레드시트에는 GridCraft를 선택하세요.** 큰 파일은 열리지 않을 수 있고, 레이아웃은 Excel에서 달라질 수 있습니다.\n\n동료와 Power Query로 데이터를 새로 고치거나, 매크로를 실행하거나, 같은 파일을 함께 편집하는 공유 보고서에는 **Excel을 계속 사용하세요**. LibreOffice Calc은 일부 Excel 매크로를 지원하지만, GridCraft의 레이아웃이 Excel에 더 가깝습니다."
     },
     "rev:gridcraft:feedback": {
       "h": "cf585d6ccc5b",
       "t": "GridCraft의 사용자 피드백 출처는 보고서에 나와 있습니다. 버그 보고서와 개발팀 자체 Reddit 커뮤니티는 한쪽으로 치우칠 수 있어 포함하지 않았습니다."
     },
     "rev:gridcraft:activity": {
-      "h": "6e9d2131b70f",
-      "t": "GridCraft는 2026년 10월에 처음 출시되었습니다. 중요한 작업을 하는 도중에 업데이트하기 전에 **릴리스 노트를 확인하세요**."
+      "h": "763dd3c5f477",
+      "t": "GridCraft는 2026년 10월에 처음 출시되었습니다."
     },
     "rev:gridcraft:desc": {
       "h": "c3a6bae4d909",
@@ -89,8 +89,8 @@
       "t": "**필터링된 행을 삭제하면 데이터가 사라질 수 있습니다.** GridCraft 개발팀에 따르면 숨겨진 행도 함께 삭제됩니다. 필터가 켜져 있을 때는 행을 삭제하지 마세요."
     },
     "rev:gridcraft:v.bad[1]": {
-      "h": "0e238dd917e7",
-      "t": "**Excel에서 저장된 복사본을 확인하세요.** 대부분의 통합 문서는 편집 내용이 살아남았음에도 모양이 바뀌었습니다. 한 사용자는 다른 이름으로 저장해도 CSV 파일을 저장할 수 없었습니다."
+      "h": "523105374ee9",
+      "t": "**대부분의 통합 문서는 편집 내용이 유지되었음에도 외형이 바뀌었습니다.** 한 사용자는 Save As로도 CSV 파일을 저장할 수 없었습니다."
     },
     "rev:gridcraft:v.bad[2]": {
       "h": "0e12f21870e3",
@@ -145,8 +145,8 @@
       "t": "GridCraft와 Excel에서 같은 파일을 사용할 수 있나요?"
     },
     "rev:gridcraft:compat.body": {
-      "h": "3eb79ce9e8e3",
-      "t": "**파일을 보내기 전에 Excel에서 그림과 필터를 확인하세요.** 한 사람은 그림이 있는 통합 문서에 대해 복구 프롬프트를 봤습니다. GridCraft는 저장하면 슬라이서와 타임라인이 사라진다고 말합니다."
+      "h": "b1dca35aa61e",
+      "t": "**저장하면 슬라이서와 타임라인이 사라집니다**, GridCraft에 따르면 그렇습니다. 한 사람은 그림이 들어 있는 통합 문서에서 Excel의 복구 안내를 보았습니다."
     },
     "rev:gridcraft:compat.evidence": {
       "h": "dab962d7769c",
@@ -157,8 +157,8 @@
       "t": "가져올 파일"
     },
     "rev:gridcraft:compat.table.takeaway": {
-      "h": "866b68619f1e",
-      "t": "Excel 원본을 보관하고, 저장한 사본을 Excel에서 확인한 다음 전달하세요."
+      "h": "b86d18b78575",
+      "t": "통합 문서는 편집 내용을 유지한 채 Excel에서는 다르게 보일 수 있습니다."
     },
     "rev:gridcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "파일 형식에 따라 다름"
     },
     "rev:gridcraft:compat.table.row[1].c[1]": {
-      "h": "22bb658a1958",
-      "t": "**원본 .xlsm 파일은 그대로 유지하세요.** 셀 하나만 바꿔도 .xlsx로 저장하면 매크로가 제거될 수 있습니다."
+      "h": "1f101aae9012",
+      "t": "**.xlsx로 저장하면 매크로가 제거됩니다**, 셀 하나만 변경해도 마찬가지입니다."
     },
     "rev:gridcraft:compat.table.row[2].c[0]": {
       "h": "578e75647774",
@@ -237,8 +237,8 @@
       "t": "GridCraft에는 열의 나머지 항목을 채우는 Flash Fill과 결과에서 역으로 계산하는 Goal Seek도 있다고 나와 있어요. 대부분의 미지원 기능은 STOCKHISTORY와 WEBSERVICE 같은 외부 데이터 관련 기능이에요. Excel의 Python도 실행되지 않아요."
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
-      "h": "2cf819de7ae9",
-      "t": "**합계를 신뢰하기 전에 날짜와 소수점 쉼표를 확인하세요.** 한 사용자는 GridCraft가 경고 없이 "
+      "h": "f59a0189a8f5",
+      "t": "**날짜와 소수점 쉼표를 잘못 읽을 수 있습니다.** 한 사용자는 GridCraft가 "
     },
     "rev:gridcraft:story:formulas.b[4].t[1]": {
       "h": "5219da002398",
@@ -269,8 +269,8 @@
       "t": " 제공해요."
     },
     "rev:gridcraft:story:macros.b[1].t[0]": {
-      "h": "22a3e6435026",
-      "t": "원본 .xlsm 파일을 유지하세요. 계산기를 "
+      "h": "1be6ac1d8e65",
+      "t": "저희 계산기를 다음과 같이 저장하면 "
     },
     "rev:gridcraft:story:macros.b[1].t[1]": {
       "h": "5103585525ce",
@@ -281,24 +281,24 @@
       "t": "로 저장하면 매크로는 제거됩니다."
     },
     "rev:gridcraft:story:macros.b[2].t[0]": {
-      "h": "204ecb577b2a",
-      "t": ".xlsm 파일 편집을 자동화한다면 매크로가 여전히 Excel에서 실행되는지 확인하세요. 저장한 뒤에 실행되는지와 데스크톱 앱이 매크로를 유지하는지는 검증하지 않았습니다."
+      "h": "8a2afc08bc19",
+      "t": "GridCraft의 명령줄 도구는 편집 가능한 .xlsm 파일 6개에 매크로 코드를 유지했습니다. 매크로가 Excel에서 여전히 실행되는지, 데스크톱 앱이 매크로를 보존하는지는 확인하지 않았습니다."
     },
     "rev:gridcraft:story:pivottables.heading": {
       "h": "759894ffa10d",
       "t": "GridCraft에서 피벗 테이블을 만들 수 있나요?"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "62e36c6c0280",
-      "t": "**예, 하지만 GridCraft가 날짜를 어떻게 그룹화하는지는 확인하세요.** 날짜를 월별 매출로 그룹화하는 대신 금액으로 합산할 수 있습니다."
+      "h": "0d7ba3841548",
+      "t": "**네, 하지만 날짜가 합계에 들어갈 수 있습니다.** GridCraft는 처음에 날짜를 월별 매출로 묶는 대신 금액으로 더했습니다."
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
       "h": "6275b74c7a81",
       "t": "Excel은 날짜를 자동으로 그룹화했습니다. Mac에서 GridCraft로 월별로 그룹화했더니 합계가 같았습니다."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
-      "h": "76788e3c708f",
-      "t": "지역과 월별 판매 합계를 보여 주는 GridCraft 웹 버전의 피벗 테이블과 옆에 표시된 필드 목록"
+      "h": "84fff51e4b12",
+      "t": "지역 4곳의 만든 매출이 있는 GridCraft 웹 에디션의 피벗 테이블. Month를 행에서 열로 옮기면 긴 목록이 월별 열 하나씩인 작은 표로 바뀌고, Month는 다시 돌아가요."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].detail": {
       "h": "b836dd101247",
@@ -341,8 +341,8 @@
       "t": "가 있다고 나와 있어요. 피벗 테이블에 슬라이서나 계산 항목을 추가할 수 없고, 값 기준으로 필터링할 수도 없어요."
     },
     "rev:gridcraft:story:pivottables.b[6].t[0]": {
-      "h": "9c6a487b89a1",
-      "t": "**Excel로 돌아가서 통화 서식을 확인하세요.** 저희 피벗테이블은 합계는 유지됐지만 달러 기호는 사라졌습니다."
+      "h": "25ea3ece6556",
+      "t": "Excel에서 PivotTable을 다시 열었을 때 **달러 기호가 사라졌습니다**. 합계는 그대로였습니다."
     },
     "rev:gridcraft:story:pivottables.b[7].t[0]": {
       "h": "c5388903b2b6",
@@ -393,8 +393,8 @@
       "t": "GridCraft에서 대용량 통합 문서를 처리할 수 있나요?"
     },
     "rev:gridcraft:story:big-files.b[0].t[0]": {
-      "h": "700a5e54d2fb",
-      "t": "**전환하기 전에 가장 큰 통합 문서를 열어 보세요.** GridCraft는 수식이 많거나 시트가 크면 "
+      "h": "fe1427f03d38",
+      "t": "**큰 통합 문서는 멈출 수 있습니다.** GridCraft는 수식이 많거나 시트가 큰 파일은 "
     },
     "rev:gridcraft:story:big-files.b[0].t[1]": {
       "h": "335088a11863",
@@ -429,8 +429,8 @@
       "t": "필터가 적용된 목록에서 행을 삭제해도 괜찮나요?"
     },
     "rev:gridcraft:qa[0][1]": {
-      "h": "430e8ee88e3e",
-      "t": "**먼저 필터를 해제하세요.** GridCraft 제작사에 따르면 선택한 행 사이에 숨겨진 행도 삭제됩니다. Excel은 숨겨진 행을 그대로 둡니다. GridCraft의 필터 메뉴에서 정렬했다면 정렬 순서를 확인하세요. 정렬이 적용되지 않을 때가 있습니다."
+      "h": "ae8dfb9b6b66",
+      "t": "**먼저 필터를 지우세요.** GridCraft 개발팀은 선택한 행 사이의 숨겨진 행도 함께 삭제된다고 말합니다. Excel은 그대로 둡니다.\n\nGridCraft의 필터 메뉴에서 정렬하면 순서가 그대로인 경우가 가끔 있습니다."
     },
     "rev:gridcraft:qa[0][2]": {
       "h": "4e0612daa54e",
@@ -477,8 +477,8 @@
       "t": "GridCraft가 갑자기 종료되면 작업을 잃게 되나요?"
     },
     "rev:gridcraft:qa[4][1]": {
-      "h": "9c168171cf44",
-      "t": "**별도의 XLSX 사본으로 저장하고 Downloads를 확인하세요.** 10월에 한 사용자는 GridCraft가 묻지 않고 종료되어 작업 내용을 잃었어요. 충돌 후 무엇을 복구하는지는 확인하지 않았어요."
+      "h": "ce06f8c0a58f",
+      "t": "**한 사람은 GridCraft가 저장 여부를 묻지 않고 종료되었을 때 작업을 잃었습니다.** 충돌 후 어떤 내용이 복구되는지는 확인하지 않았습니다."
     },
     "rev:gridcraft:qa[4][2]": {
       "h": "209012f27ef1",
@@ -597,16 +597,16 @@
       "t": "Excel은 입력하는 동안 모든 사람의 변경 내용을 보여줍니다. GridCraft에서는 한 번에 한 사람만 파일을 작업합니다."
     },
     "rev:gridcraft:note:pivottables": {
-      "h": "24880f3e1f8b",
-      "t": "두 앱 모두에서 판매를 월별로 그룹화할 수 있습니다. GridCraft에서는 합계를 사용하기 전에 날짜가 그룹화되었는지 확인하세요."
+      "h": "e17c7f74209f",
+      "t": "두 앱 모두에서 매출을 월별로 묶을 수 있습니다. Excel은 날짜를 자동으로 묶었지만, GridCraft는 수동으로 묶어야 했습니다."
     },
     "rev:gridcraft:note:charts-that-follow-your-data": {
       "h": "0a2432b049d0",
       "t": "どちらも一般的なグラフを作成できます。GridCraftには、エラーバーを追加したり、軸の範囲を設定したりする項目はありません。"
     },
     "rev:gridcraft:note:opens-and-saves-excel-files": {
-      "h": "a342bfb474f2",
-      "t": "GridCraft는 XLSX 파일을 열고 저장합니다. 보고서를 보내기 전에 Excel에서 통화 서식을 확인하세요. 저희 PivotTable은 합계가 같았음에도 달러 기호를 잃었습니다."
+      "h": "485ee6c9d486",
+      "t": "GridCraft는 XLSX 파일을 열고 저장합니다. 저희 PivotTable은 합계가 그대로였음에도 Excel에서 달러 기호를 잃었습니다."
     },
     "rev:gridcraft:note:sorting-and-filtering": {
       "h": "49cc29b87d09",
@@ -737,8 +737,8 @@
       "t": "Excel에서는 영역, 방향, 배율을 선택할 수 있습니다. Chrome에서 GridCraft는 선택 영역 인쇄, 가로 방향, 시트를 한 페이지에 맞추기를 사용할 수 있습니다. GridCraft는 빈 인접 열로 흘러넘친 텍스트를 잘라낼 수 있습니다. 먼저 텍스트가 있는 열의 너비를 넓히세요. Agent-Native에서는 Print가 PDF를 엽니다. PDF 뷰어에서 인쇄하세요."
     },
     "rev:gridcraft:note:csv": {
-      "h": "19677e747083",
-      "t": "두 앱 모두 CSV 파일을 편집할 수 있는 열로 엽니다. GridCraft는 구분 기호와 텍스트 인코딩을 추정하므로 열과 문자가 제대로 표시되는지 확인하세요."
+      "h": "b93e27430cc7",
+      "t": "둘 다 CSV 파일을 편집 가능한 열로 엽니다. GridCraft는 구분 기호와 텍스트 인코딩을 추정합니다."
     },
     "rev:gridcraft:note:tables": {
       "h": "2d2f7b40f16c",

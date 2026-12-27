@@ -29,8 +29,8 @@
       "t": "Para una pared sencilla o una superficie pintada, MaterialCraft cubre todo el proceso. Puedes crear el patrón, verlo en un modelo, ajustarlo con controles deslizantes y guardar las imágenes que necesita un juego o una app 3D."
     },
     "rev:materialcraft:snag": {
-      "h": "fe17f93aa054",
-      "t": "Prueba un patrón detallado al tamaño que necesitas antes de crear el resto del material. Algunos bloques de la biblioteca no se pudieron renderizar."
+      "h": "fbbce48c1f08",
+      "t": "**Algunos bloques de biblioteca fallan a resoluciones mayores.** 17 de 180 elementos de biblioteca no se renderizaron a 1024 píxeles."
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**Elige Designer si necesitas ajustar un material en otra aplicación.** Sus archivos SBSAR incluyen los controles deslizantes.\n\nMaterialCraft cubre lo básico con una amplia biblioteca de elementos listos para usar. Designer te da más libertad con las fuentes."
     },
     "rev:materialcraft:takeaway": {
-      "h": "65e2ce228af0",
-      "t": "**Elige MaterialCraft si tu juego o escena necesita imágenes terminadas.** Si ya usas Designer, prueba primero a abrir y volver a guardar copias de tus proyectos más importantes.\n\n**Sigue con Designer si los clientes necesitan archivos SBSAR ajustables.** También es más seguro cuando tienes un plazo ajustado, ya que simplificar un patrón o reducir su tamaño no siempre soluciona un error de renderizado."
+      "h": "481a4ffc9244",
+      "t": "**Elige MaterialCraft si tu juego o escena necesita imágenes terminadas.** Solo 4 de 12 proyectos de Designer volvieron con buen aspecto, así que no es un editor seguro de ida y vuelta para bibliotecas SBS existentes.\n\n**Quédate con Designer si los clientes necesitan archivos SBSAR ajustables.** También es más seguro con un plazo ajustado, ya que simplificar un patrón o reducir su tamaño no siempre arregla un render fallido."
     },
     "rev:materialcraft:feedback": {
       "h": "5a622464285f",
@@ -73,8 +73,8 @@
       "t": "**Los materiales detallados pueden detenerse con un error.** Algunos bloques fallan cuando el patrón es demasiado fino, y una persona que revisó el código no encontró ninguna opción para aumentar el límite."
     },
     "rev:materialcraft:v.bad[1]": {
-      "h": "718440b45aa4",
-      "t": "**Conserva el original de Designer.** Algunos proyectos perdieron nuestros cambios al volver y otros se veían distintos aunque el cambio se hubiera guardado."
+      "h": "9888d12aba72",
+      "t": "**Las idas y vueltas con Designer no son fiables.** Cinco de 12 proyectos perdieron ediciones y conexiones de bloques al volver, y tres más se vieron distintos aunque las ediciones se conservaron."
     },
     "rev:materialcraft:win.alt": {
       "h": "2217bb9b3095",
@@ -153,8 +153,8 @@
       "t": "¿Puede abrir mis proyectos de Designer?"
     },
     "rev:materialcraft:compat.body": {
-      "h": "c7336cc582ce",
-      "t": "**Compara la copia editada con el original en Designer.** Los creadores de MaterialCraft no garantizan que todos los cambios se transfieran al volver, y algunas copias mostraban más detalle que los originales."
+      "h": "e4f9006f668b",
+      "t": "**MaterialCraft puede cambiar la resolución de un proyecto al guardar.** Sus creadores no prometen que cada edición vuelva, y dos de nuestras copias regresaron con más detalle porque MaterialCraft guardó 1024 píxeles donde los originales no establecían ninguna."
     },
     "rev:materialcraft:compat.evidence": {
       "h": "f34447b469e4",
@@ -165,8 +165,8 @@
       "t": "Lo que debes traer"
     },
     "rev:materialcraft:compat.table.takeaway": {
-      "h": "6c93ad5d4228",
-      "t": "Mantén juntos el proyecto .sbs original y su carpeta de recursos, y comprueba una copia de nuevo en Designer."
+      "h": "e0741c9ec256",
+      "t": "**Los 12 proyectos de Designer se abrieron, pero solo 4 volvieron con buen aspecto.** Cinco perdieron ediciones y conexiones de bloques, y un archivo .sbs sigue necesitando su carpeta de recursos separada."
     },
     "rev:materialcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "¿Tengo que dibujar cada mosaico a mano?"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "4281623192c5",
-      "t": "**Crea un azulejo y deja que el patrón se repita.** En este patrón esmaltado, un bloque cambia el color de todos los azulejos y otro suaviza los bordes.\n\nPara empezar más rápido, prueba un patrón de la biblioteca. Renderízalo al tamaño que piensas usar antes de decidirte."
+      "h": "861e940c7a4a",
+      "t": "**Crea una pieza y deja que el patrón se repita.** En este patrón esmaltado, un bloque cambia el color de cada pieza y otro suaviza los bordes.\n\nTambién puedes partir de un patrón de biblioteca ya hecho, aunque 17 de 180 no se renderizaron a 1024 píxeles."
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -213,16 +213,12 @@
       "t": "¿Cómo se verá el acabado en una esquina?"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3df4f1f48621",
-      "t": "**La vista previa 3D facilita valorar el brillo en los bordes.** Observa cómo la luz ilumina las esquinas mientras gira el cubo y compara el acabado con la vista plana."
+      "h": "3bacc7aaf39d",
+      "t": "**La vista previa 3D facilita juzgar el brillo a lo largo de un borde.** Cuando el cubo gira, los reflejos se desplazan por las esquinas y revelan lo brillante que es la superficie."
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
-      "h": "8fe7c1f1d65e",
-      "t": "La vista en plano es mejor para revisar el patrón. Para tomar una decisión final, pruebe el acabado en su propio modelo con la iluminación de su escena."
-    },
-    "rev:materialcraft:story:check-the-finish.clip.alt": {
-      "h": "73148ce02f05",
-      "t": "El gráfico de nodos Atomic integrado en MaterialCraft, con el cubo redondeado 3D y la vista previa 2D abiertos. Al arrastrar en la vista 3D, el cubo sombreado gira; al arrastrar de nuevo, vuelve al ángulo inicial."
+      "h": "c22e2bbeeb19",
+      "t": "La vista plana facilita detectar repeticiones del mosaico, mientras que la vista previa 3D usa su propia iluminación en lugar de la de tu escena final."
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",
@@ -333,16 +329,16 @@
       "t": "MaterialCraft usa una fuente guardada con el proyecto, pero no tiene ningún comando para añadir fuentes. Si falta la fuente, normalmente la sustituye por Liberation Mono sin avisar."
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "4f118f5c28d6",
-      "t": "Trabaja en una copia. Los 12 proyectos se abrieron, 7 volvieron a Designer con las ediciones intactas y 4 coincidieron con el aspecto original."
+      "h": "9877ebca1a56",
+      "t": "Los 12 proyectos se abrieron, 7 volvieron a Designer con las ediciones intactas, y 4 coincidieron con el aspecto original (cinco perdieron ediciones y conexiones de bloques)."
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",
       "t": "Los controles deslizantes de Designer funcionan en Substance 3D Painter. Los de MaterialCraft funcionan en la aplicación de escritorio de TextureCraft si tienes ambas aplicaciones instaladas. La edición web solo los muestra."
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "d3f33da80b84",
-      "t": "A 1024 píxeles, se renderizaron 163 de los 180 elementos de la biblioteca en Mac. Compruebe los que necesite antes de crear un material basado en ellos."
+      "h": "bd5d1a5ede35",
+      "t": "163 de 180 elementos de biblioteca se renderizaron correctamente a 1024 píxeles, y 17 fallaron."
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",

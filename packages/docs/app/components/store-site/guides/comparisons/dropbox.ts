@@ -1,10 +1,12 @@
 import { dropboxTrial } from "../dropbox-performance";
+import { syncTrial } from "../dropbox-sync";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dropbox: GuideData = {
   slug: "dropbox",
-  trial: dropboxTrial,
+  trial: syncTrial,
+  additionalTrials: [dropboxTrial],
   gridIntro:
     "Dropbox, Syncthing and Nextcloud all keep files matched across computers and work offline. **Nextcloud is the closest match to Dropbox for links and an online copy**, but you must run a server or pay a hosting company to hold it.\n\nSyncthing pulls ahead on privacy and space, with no server to run. Google Drive matches Dropbox on links and an online copy, inside Google’s own storage limits.",
   grid: {
@@ -255,13 +257,13 @@ export const dropbox: GuideData = {
     ],
     [
       "What happens in Syncthing if I edit the same file on two devices?",
-      "Syncthing keeps both copies and puts “sync-conflict” in one filename. Compare the two and decide which changes to keep.",
+      "**Syncthing keeps both copies** and puts “sync-conflict” in one filename. It leaves you to decide which edits to keep.",
       "How Syncthing handles conflicts",
       "https://docs.syncthing.net/users/syncing.html",
     ],
     [
       "How do I move to Syncthing?",
-      "Try one folder first. Make it available offline, copy it out of your Dropbox folder, share that copy with Syncthing between two computers, and use it for a week before you cancel anything. To move to Nextcloud instead, put a copy in a folder on your server and share from there.",
+      "**Make the Dropbox folder available offline**, then copy it outside Dropbox. Share that copy through Syncthing and accept it on the other computer.\n\nFor Nextcloud, put a copy in a folder on your server and share it from there.",
       "Syncthing’s documentation",
       "https://docs.syncthing.net/",
     ],

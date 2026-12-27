@@ -109,8 +109,8 @@
       "t": "**它免費，而且不需要新帳戶。**這款應用程式是免費的。你只需要你已有的郵件和行事曆帳戶。"
     },
     "alt:outlook:app:thunderbird.rev.bad[0]": {
-      "h": "341e0477e79d",
-      "t": "**舊的 .pst 檔案還不夠。**Thunderbird 只能透過 Outlook 本身，在同一台 Windows 電腦上匯入 Outlook 郵件。副本確認無誤前，請保留原檔。"
+      "h": "5f2e3978ec6f",
+      "t": "**舊的 .pst 檔案並不夠。** Thunderbird 僅能透過 Outlook 本身，在同一台 Windows 電腦上匯入 Outlook 郵件。單獨的 .pst 檔案什麼都帶不進來。"
     },
     "alt:outlook:app:thunderbird.rev.bad[1]": {
       "h": "962853f86be7",
@@ -201,8 +201,8 @@
       "t": "**你的公司可能不讓它進來。**有一人的工作帳戶拒絕了它，因為雇主不允許外部應用程式。請先問 IT 團隊。"
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "6626c434ee7f",
-      "t": "**請確認您既能寄信，也能收信。** MailCraft 的開發者提醒，某些 Outlook.com 帳戶的寄出郵件可能會卡在寄件匣，因此切換前請先用桌面應用程式寄一封測試郵件給自己。"
+      "h": "8317456cf415",
+      "t": "**有些 Outlook.com 帳戶會讓寄出郵件卡在寄件匣中。** MailCraft 的開發商警告會有此情況。"
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
       "h": "5c948ee38f15",
@@ -285,8 +285,8 @@
       "t": "MailCraft 的文件"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "54ed1e2fad78",
-      "t": "請保留原始 .pst，直到確認副本無誤，並且**在依賴工作帳戶之前先測試寄信**。"
+      "h": "a0d211dc77de",
+      "t": "**舊的 .pst 封存檔需要 Windows 上的 Outlook 本身才能移轉。**"
     },
     "alt:outlook:compat.table.caption": {
       "h": "0522e5c60099",
@@ -433,8 +433,8 @@
       "t": "MailCraft 的桌面應用程式可以連接 Microsoft 365，但你的公司可能需要先核准。在這裡，瀏覽器版無法連接。你可以在 Thunderbird 中設定 Microsoft 365 帳號。我們尚未確認寄信功能是否正常運作，因此在依賴它處理工作之前，請先檢查這一點。"
     },
     "cmp:outlook:row:outlook-com.note": {
-      "h": "dbd2374a1458",
-      "t": "MailCraft 可以接收這類郵件。對於許多較新的帳戶，Microsoft 已關閉其他應用程式的寄送功能，所以郵件會停留在寄件匣裡。你寄出的會議邀請和回覆可能送不到。Thunderbird 可以使用 Microsoft 登入方式登入 Outlook.com 和 Hotmail 帳戶。將它用於你的帳戶前，請先確認寄送是否可行。"
+      "h": "789c74f2058f",
+      "t": "MailCraft 可以接收這類郵件。對許多較新的帳戶，Microsoft 已關閉其他應用程式的寄送功能，因此郵件會等待在寄件匣中。你寄出的會議邀請與回覆可能無法送達。Thunderbird 可以使用 Microsoft 登入登入 Outlook.com 與 Hotmail 帳戶。"
     },
     "cmp:outlook:row:phone.note": {
       "h": "135640f155b4",
@@ -585,8 +585,8 @@
       "t": "離開 Outlook 會刪除我的郵件嗎？"
     },
     "cmp:outlook:qa[5][1]": {
-      "h": "46c1f04f67eb",
-      "t": "**移除 Outlook 前，請先確認您能在 MailCraft 中看到郵件。** 請備份僅儲存在電腦上的內容。"
+      "h": "a4fd5dbd7ad7",
+      "t": "**只有在 MailCraft 顯示相同郵件之後，才能移除 Outlook。** 任何僅存放在你電腦上的內容，其他地方都沒有副本。"
     },
     "cmp:outlook:qa[5][2]": {
       "h": "e0fe5948aef3",

@@ -29,8 +29,8 @@
       "t": "**Sie können in beide Apps ein Foto ziehen, aber TinyPNG wählt die Einstellungen.** In Squoosh können Sie das komprimierte Bild beim Anpassen der Qualität mit dem Original vergleichen."
     },
     "rev:squoosh:result": {
-      "h": "6f4eacaeedca",
-      "t": "Wenn ein Foto breiter ist als nötig, verkleinern Sie es, bevor Sie die Qualität senken. Prüfen Sie feine Details in der Größe, in der das Bild angezeigt wird, und behalten Sie die Dateigröße im Blick: Bei 100% Qualität kann die Datei größer werden als das Original."
+      "h": "f75a80488744",
+      "t": "Wenn Sie ein breites Foto vor dem Senken der Qualität verkleinern, sparen Sie oft mehr Bytes bei weniger Unschärfe. Wenn Sie die Qualität auf 100% hochdrehen, kann die Datei größer werden als das Original."
     },
     "rev:squoosh:snag": {
       "h": "235c2f0a007e",
@@ -93,8 +93,8 @@
       "t": "Ein erfundenes Bild namens harbor-photo.png ist in Squoosh geöffnet. Wenn Sie Resize aktivieren und Width von 640 auf 320 ändern, wird Height auf 240 angepasst und die Ausgabedatei von 3.83 kB auf 1.91 kB verkleinert. Wenn Sie Resize anschließend deaktivieren, wird der Ausgangszustand wiederhergestellt."
     },
     "rev:squoosh:perf": {
-      "h": "204652e09133",
-      "t": "**MAZANOKE ist für WebP schneller, während Squooshes Browser PNG für große PNGs weit schneller ist.** Squoosh behält jedes Pixel, während MAZANOKE die Farben reduziert und eine Datei mit einem Drittel der Größe speichert.\n\nProbieren Sie Browser PNG, wenn OxiPNG bei einem großen Bild hängt (bei uns hing es). Der langsame PNG-Export zog MAZANOKES Bewertung herunter, und TinyPNG wurde nicht gemessen, weil es auf seinen eigenen Servern läuft."
+      "h": "d0bfb86c0695",
+      "t": "MAZANOKE hat alle drei Aufgaben am schnellsten erledigt. Das JPEG hat es in 1,1 Sekunden komprimiert, verglichen mit 3,2 Sekunden bei Squoosh und 25,1 Sekunden bei TinyPNG. Bei der PNG war TinyPNG schneller als Squoosh, 5,3 Sekunden zu 6,8. Der frühere Test umfasste nur die Konvertierung, ließ TinyPNG aus und gab MAZANOKE wegen seines langsamen PNG-Exports eine schlechtere Note."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -121,8 +121,8 @@
       "t": "Was Sie brauchen"
     },
     "rev:squoosh:compat.table.takeaway": {
-      "h": "6984d7ccd61f",
-      "t": "Behalten Sie das Original und exportieren Sie zuerst eine JPEG-Kopie, wenn sich ein Foto nicht öffnen lässt."
+      "h": "5213e58a46ac",
+      "t": "**Die HEIC-Unterstützung hängt von Ihrem Browser ab, und SVGs werden als flache Pixel gespeichert.** Wenn Sie zuerst eine JPEG-Kopie exportieren, umgehen Sie die HEIC-Lücke in Chrome."
     },
     "rev:squoosh:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "OxiPNG/WebP behalten Transparenz bei"
     },
     "rev:squoosh:compat.table.row[2].c[1]": {
-      "h": "f88e31f0e954",
-      "t": "**JPEG kann keinen transparenten Hintergrund erhalten**. Wenn Reduce palette aktiviert ist, prüfen Sie vor dem Speichern die Kanten und Farben."
+      "h": "700b9b86b7f3",
+      "t": "**JPEG kann keinen transparenten Hintergrund behalten.** Wenn Sie Reduce palette aktivieren, werden Farben reduziert, und weiche Kanten können streifig wirken."
     },
     "rev:squoosh:story:quality.heading": {
       "h": "1e5ec8d296b9",
@@ -177,8 +177,8 @@
       "t": "Bleibt ein Logo transparent?"
     },
     "rev:squoosh:story:transparent.b[0].t[0]": {
-      "h": "fc0a6fe8a757",
-      "t": "**Verwenden Sie OxiPNG oder WebP, um einen transparenten Hintergrund zu erhalten.** JPEG kann keine Transparenz speichern, und wenn Sie Reduce palette aktivieren, können in weichen Schatten oder Farbverläufen Streifen entstehen. Prüfen Sie die Kanten daher vor dem Speichern in voller Größe. Unser erfundenes transparentes Logo wurde von 46.8 kB auf 21.3 kB als OxiPNG und auf 18.1 kB als verlustfreies WebP verkleinert, bei gleicher Transparenz in jedem Pixel."
+      "h": "97568a4f75c8",
+      "t": "**OxiPNG und verlustfreies WebP behielten dieselbe Transparenz an jedem Pixel** (unser 46.8 kB großes Logo schrumpfte dabei auf 21.3 kB und 18.1 kB). JPEG verwirft Transparenz, und wenn Sie Reduce palette aktivieren, können weiche Schatten oder Verläufe streifig wirken."
     },
     "rev:squoosh:story:many-images.heading": {
       "h": "7d1b5f3479af",
@@ -412,21 +412,13 @@
       "h": "5f1009f86533",
       "t": "Keine öffentlichen Angaben"
     },
-    "gr:reviews/squoosh:TinyPNG:Performance.s": {
-      "h": "76f15527305c",
-      "t": "TinyPNG lädt Bilder zur Komprimierung hoch, während Squoosh im Browser arbeitet. Beim Vergleich würde daher nur bei einer App die Upload-Zeit einfließen."
-    },
-    "gr:reviews/squoosh:TinyPNG:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "rev:squoosh:method[3][0]": {
       "h": "3265412cc73b",
       "t": "Google ist eine Marke von Google LLC. Diese Bewertung wird weder von Google unterstützt noch besteht eine Verbindung zu Google."
     },
     "rev:squoosh:compat.body": {
-      "h": "697c1db2c301",
-      "t": "**Bewahren Sie eine Kopie auf, bevor Sie in AVIF oder JPEG XL umwandeln.** Squoosh kennzeichnet JPEG XL weiterhin als Beta. Ein Android-Nutzer berichtete außerdem von einem Speicherfehler beim Wechsel zu AVIF."
+      "h": "02b225b4d8ff",
+      "t": "**AVIF und JPEG XL haben in Squoosh noch Ecken und Kanten.** Squoosh kennzeichnet JPEG XL weiterhin als Beta, und ein Android-Nutzer meldete einen Speicherfehler beim Wechsel zu AVIF."
     },
     "rev:squoosh:compat.table.row[3].c[0]": {
       "h": "b4a94b7abf29",
@@ -529,8 +521,8 @@
       "t": "Die kostenlose Website von TinyPNG akzeptiert Dateien bis zu 5 MB. Die Entwicklertools verarbeiten Dateien bis zu 500 MB; 500 Bilder pro Monat sind kostenlos. Squoosh hat keine Größenbegrenzung. Bei großen AVIF-Exporten können Smartphones jedoch an Speichergrenzen stoßen."
     },
     "rev:squoosh:note:convert-to-jpeg-xl": {
-      "h": "7f9a7d047200",
-      "t": "Beide können in JPEG XL umwandeln. Squoosh kennzeichnet JPEG XL weiterhin als Beta. Bewahren Sie daher eine JPEG-Kopie für ältere Browser auf."
+      "h": "feb0aea19551",
+      "t": "Beide konvertieren zu JPEG XL. Squoosh kennzeichnet JPEG XL weiterhin als Beta, und ältere Browser öffnen es möglicherweise nicht."
     },
     "hl:squoosh[0].text": {
       "h": "347604a87c15",
@@ -569,8 +561,8 @@
       "t": " Mod. Die blaue Matte ist eine Vorschau-Zusammensetzung des Mods, kein nativer Squoosh-Transparenzexport."
     },
     "rev:squoosh:story:transparent.b[3].t[0]": {
-      "h": "2f9cd12a12ce",
-      "t": "Wenn eine Website ein transparentes Logo als JPEG verlangt, fügt der optionale Mod Choose background in Agent-Native das Logo vor dem Export mit einer exakten Hex-Farbe zu einem Bild zusammen. Behalten Sie das ursprüngliche SVG, falls Sie eines importiert haben, denn Squoosh speichert Pixelbilder statt bearbeitbarer Vektorgrafiken."
+      "h": "a2beb1d78c91",
+      "t": "Wenn eine Website JPEG für ein transparentes Logo verlangt, setzt die optionale Mod Choose background in Agent-Native das Logo vor dem Export auf eine genaue Hex-Farbe. Squoosh speichert importierte SVGs als flache Pixelbilder statt als bearbeitbare Vektoren."
     },
     "rev:squoosh:story:transparent.b[4].img[0].alt": {
       "h": "2b5004d340bf",

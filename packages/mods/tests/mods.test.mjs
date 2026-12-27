@@ -811,6 +811,9 @@ test("the public catalog distinguishes aliases, source mods and Desktop listings
   );
   assert.equal(listing(data, "ghostty-fix-this-error").status, "desktop");
   assert.equal(listing(data, "ghostty-tag-agent").status, "source");
+  // oracle-change: Explode layers was withdrawn from the source catalog.
+  assert.equal(listing(data, "figcraft-explode-layers").status, "desktop");
+  assert.equal(listing(data, "figcraft-explode-layers").source, undefined);
   assert.throws(() =>
     catalogData({ ...data, mods: [...data.mods, data.mods[0]] }),
   );
@@ -3372,7 +3375,7 @@ void test("bundled Excalidraw, Ghostty, VS Code, Zed and FigCraft mods plan offl
     ["vscode", "vscode-pr-map", "microsoft/vscode"],
     ["zed", "zed-test-screenshot", "zed-industries/zed"],
     ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],
-    ["figcraft", "figcraft-explode-layers", "storytold/figcraft"],
+    ["figcraft", "figcraft-merge-shades", "storytold/figcraft"],
   ]) {
     const { source } = listing(data, id);
     assert.ok(source);

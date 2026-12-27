@@ -29,8 +29,8 @@
       "t": "Vous pouvez ajouter une nouvelle table avec la souris ou la saisir en DBML, puis la relier aux tables associées."
     },
     "rev:drawdb:snag": {
-      "h": "58aee90a7ad9",
-      "t": "Après un import, vérifiez vos groupes de tables et vos notes autocollantes. Ils n’ont pas été importés dans notre exemple DBML."
+      "h": "e243f51ff89d",
+      "t": "**Les groupes de tables et les notes autocollantes peuvent être perdus à l’importation.** Ils ne sont pas passés depuis l’exportation DBML de drawDB."
     },
     "rev:drawdb:comparison": {
       "h": "5697d03daef4",
@@ -81,12 +81,12 @@
       "t": "**Les diagrammes gratuits restent dans un seul navigateur.** Effacer ses données peut supprimer votre travail. Gardez votre propre fichier de projet et évitez de modifier le même diagramme dans deux onglets."
     },
     "rev:drawdb:v.bad[3]": {
-      "h": "c76c73fee3b5",
-      "t": "**Vérifiez qu’il ne manque pas de tables ni de vues.** De nombreux fichiers DBML ne se sont pas ouverts, et nos tables PostgreSQL ont été importées sans leur vue."
+      "h": "246ba1d71130",
+      "t": "**Les importations peuvent perdre des tables et des vues.** De nombreux fichiers DBML ne s’ouvraient pas, et les tables d’un fichier PostgreSQL sont arrivées sans la vue."
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "70add3c3f7ea",
-      "t": "**Attendez avant de modifier un import volumineux.** L’application publique a cessé de répondre après l’apparition du diagramme, puis a repris. Nous n’avons pas vérifié si cette pause se produit dans la version installée avec Get."
+      "h": "9a4f24ae52cd",
+      "t": "**Les grandes importations peuvent figer la page.** L’application publique a cessé de répondre après l’apparition du diagramme, puis s’est rétablie ; nous n’avons pas vérifié cette pause dans la version installée par Get."
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -153,8 +153,8 @@
       "t": "Puis-je réimporter mon projet dans dbdiagram.io ?"
     },
     "rev:drawdb:compat.body": {
-      "h": "a9491989d062",
-      "t": "**Vérifiez chaque lien en le comparant à l’original.** Aucun des projets avec des liens issus de nos applications ne s’est ouvert, donc nous n’avons pas pu savoir si drawDB les conserve."
+      "h": "d7d5bd954c6e",
+      "t": "**Les liens entre tables n’ont pas été vérifiés dans drawDB.** Aucun des designs liés provenant de nos propres applications ne s’est ouvert, si bien que l’on ignore si drawDB les préserve."
     },
     "rev:drawdb:compat.evidence": {
       "h": "26dec76967c4",
@@ -165,8 +165,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:drawdb:compat.table.takeaway": {
-      "h": "213808c9b3d2",
-      "t": "Gardez votre DBML d’origine. La note ne compte que les designs publiés qui sont revenus intacts après un renommage de colonne."
+      "h": "b50c6c27cfae",
+      "t": "Seuls les designs publiés revenus intacts après un renommage de colonne comptent pour la note. Gardez votre DBML d’origine à côté de toute copie que vous déplacez."
     },
     "rev:drawdb:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "1 complet sur 20"
     },
     "rev:drawdb:compat.table.row[2].c[1]": {
-      "h": "e2e448b19134",
-      "t": "5 ne se sont pas ouvertes dans l’édition installée par Get, drawDB n’a pas pu rouvrir sa propre copie de 2 autres, et 12 ont perdu le réglage qui laisse certains champs de texte vides au départ."
+      "h": "6bb89f72ec17",
+      "t": "La plupart des designs ne s’ouvraient pas dans l’édition installée par Get, ne se rouvraient pas après enregistrement, ou perdaient les valeurs par défaut de texte vide (5 ne se sont pas ouverts, 2 ne se sont pas rouverts et 12 ont perdu les valeurs par défaut de texte vide)."
     },
     "rev:drawdb:compat.table.row[3].c[0]": {
       "h": "8a66a4e99f95",
@@ -225,12 +225,12 @@
       "t": "drawDB préserve-t-il la structure de ma base de données ?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "2f2680f41055",
-      "t": "**Vérifiez les vues manquantes après l'import.** Les tables peuvent passer alors que la vue, une requête enregistrée, manque. Un utilisateur SQLite a signalé le même problème."
+      "h": "6b337008839d",
+      "t": "**Les importations SQL peuvent supprimer des vues sans avertissement.** Les tables peuvent arriver alors que la vue, une requête enregistrée, est manquante (comme avec notre fichier PostgreSQL ; un utilisateur SQLite a signalé le même problème)."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
-      "h": "71411677e724",
-      "t": "Une personne a signalé des erreurs MySQL après avoir commencé avec un fichier DBML. Essayez le SQL sur une base de données vide et vérifiez les types de colonnes, les valeurs par défaut et les index avant de l’utiliser sur des données réelles."
+      "h": "dec27a92c91f",
+      "t": "Une personne a signalé des erreurs MySQL après avoir commencé avec un fichier DBML. Essayer d’abord le SQL sur une base de données vide permet de les faire apparaître sans toucher aux données en production."
     },
     "rev:drawdb:story:sql.credit[0]": {
       "h": "ff360e203514",

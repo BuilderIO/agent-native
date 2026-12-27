@@ -85,8 +85,8 @@
       "t": "如何傳送 DWG 和它連結的圖？"
     },
     "alt:autocad:orig.rev.qa[1].a": {
-      "h": "cd40d266d659",
-      "t": "**使用 eTransmit。**Autodesk 說它會把圖和依賴項收進一個套件。請檢查檔案清單，確認收件者需要的測量和其他參照都在裡面。"
+      "h": "676954e69cd5",
+      "t": "**eTransmit 會將圖面連同其相依項目一起打包**，包括連結的參照。"
     },
     "alt:autocad:orig.rev.qa[1].sources[0]": {
       "h": "a98e30f143ce",
@@ -117,8 +117,8 @@
       "t": "**以比例顯示計畫。**CADCraft 的指南說明如何把圖的縮放檢視放在圖紙上。"
     },
     "alt:autocad:app:cadcraft.bad": {
-      "h": "064055adef65",
-      "t": "**Agent-Native 版無法開啟 DWG。**請改要 DXF。網頁應用程式也沒有自動存檔，所以未存的分頁工作會遺失。"
+      "h": "d91eb9341d58",
+      "t": "**此處取得的版本需要使用 DXF 處理 AutoCAD 圖面。** 它無法開啟 DWG，也沒有自動儲存，因此關閉分頁可能遺失未儲存的工作。"
     },
     "alt:autocad:app:cadcraft.slides[0].alt": {
       "h": "3bd69a56820d",
@@ -149,16 +149,16 @@
       "t": "**填滿面板時，不要遮住孔洞。** 我們面板上的圖案以黑色列印，並在儲存的 DXF 中保持可編輯。"
     },
     "alt:autocad:app:cadcraft.rev.bad[0]": {
-      "h": "b2d45f8e6be5",
-      "t": "**Agent-Native 版無法開啟 DWG。**請改要 DXF。網頁應用程式沒有自動存檔，所以請常存檔。"
+      "h": "d91eb9341d58",
+      "t": "**此處取得的版本需要使用 DXF 處理 AutoCAD 圖面。** 它無法開啟 DWG，也沒有自動儲存，因此關閉分頁可能遺失未儲存的工作。"
     },
     "alt:autocad:app:cadcraft.rev.bad[1]": {
-      "h": "874de971bc2e",
-      "t": "**請要自含圖。**CADCraft 只為桌面應用程式記錄連結圖。網頁應用程式拒絕 DWG 附件、偏好 DXF，連結的 DXF 改在另一個分頁開啟。"
+      "h": "f7c73f1d03b6",
+      "t": "**連結的圖面需要使用桌面應用程式。** 網頁應用程式拒絕了 DWG 附件，並在另一個分頁中開啟連結的 DXF，而非在平面圖中顯示它。"
     },
     "alt:autocad:app:cadcraft.rev.bad[2]": {
-      "h": "90bba9a7b28a",
-      "t": "**保留一份印出設定副本。**CADCraft 說它無法讀取控制紙上線條外觀的 AutoCAD 二進位 CTB 或 STB 檔案。"
+      "h": "5a8bdf22aa2e",
+      "t": "**AutoCAD 繪圖樣式無法延續。** CADCraft 無法讀取二進位 CTB 或 STB 檔案，而這些檔案控制線條在紙上的外觀。"
     },
     "alt:autocad:app:cadcraft.rev.q[0].text": {
       "h": "01a433e00a87",
@@ -213,8 +213,8 @@
       "t": "我的 AutoLISP 程式能在 CADCraft 執行嗎？"
     },
     "alt:autocad:app:cadcraft.rev.qa[1].a": {
-      "h": "eb49d4aec5fc",
-      "t": "**檢查你的程式用哪些命令。**CADCraft 的路線圖列出 Visual LISP、用 DCL 寫的自訂對話框和反應器尚未完成。切換前請試你辦公室依賴的程式。"
+      "h": "5f61e2e0ed59",
+      "t": "**部分 AutoLISP 例程可能需要修改。** CADCraft 的路線圖將 Visual LISP、以 DCL 撰寫的自訂對話框和反應器列為尚未完成。"
     },
     "alt:autocad:app:cadcraft.rev.qa[1].sources[0]": {
       "h": "6e95123e96bd",
@@ -225,8 +225,8 @@
       "t": "CADCraft 取代 DWG 前會備份嗎？"
     },
     "alt:autocad:app:cadcraft.rev.qa[2].a": {
-      "h": "fd8ac015e06a",
-      "t": "**會，桌面快速存檔時。**CADCraft 的說明說 QSAVE 在取代 DWG 前會詢問，並把舊檔案留作 .bak 副本。也請保留你自己的原始檔。"
+      "h": "9c9a2f04868d",
+      "t": "**可以，但這指的是桌面版快速儲存。** CADCraft 的說明表示，QSAVE 在取代 DWG 前會先詢問，並將舊檔案保留為 .bak 複本。"
     },
     "alt:autocad:app:cadcraft.rev.qa[2].sources[0]": {
       "h": "ed43fd0d0b7a",
@@ -241,8 +241,8 @@
       "t": "**使用 DXF 來處理個別圖層。** 我們的房屋平面圖保留了獨立的玻璃圖層。"
     },
     "alt:autocad:app:librecad.bad": {
-      "h": "6c560c170aaa",
-      "t": "**開始前先索取一份 DXF。** LibreCAD 的基本 DWG 匯入器無法開啟我們的五個檔案中的任何一個。"
+      "h": "3c5779aa4e98",
+      "t": "**我們的五個 DWG 沒有一個能在 LibreCAD 的基本匯入器中開啟**，包括兩張較舊的 R14 圖面。"
     },
     "alt:autocad:app:librecad.slides[0].alt": {
       "h": "96644ed64e72",
@@ -269,12 +269,12 @@
       "t": "**編輯一次符號，即可更新每一份副本。** 我們植物符號的三份副本在儲存的圖面中都保留了新的圓環。"
     },
     "alt:autocad:app:librecad.rev.bad[0]": {
-      "h": "6c560c170aaa",
-      "t": "**開始前先索取一份 DXF。** LibreCAD 的基本 DWG 匯入器無法開啟我們的五個檔案中的任何一個。"
+      "h": "3c5779aa4e98",
+      "t": "**我們的五個 DWG 沒有一個能在 LibreCAD 的基本匯入器中開啟**，包括兩張較舊的 R14 圖面。"
     },
     "alt:autocad:app:librecad.rev.bad[1]": {
-      "h": "5f95c7aed1d3",
-      "t": "**請為每一張圖面保留一份 PDF。** 在 LibreCAD 中儲存，將我們圖面中的兩張具名圖面替換為一張空白版面。"
+      "h": "8a0643c4b74c",
+      "t": "**兩張具名工作表都消失了。** LibreCAD 保留了平面圖，卻以一個空白版面取代了這些工作表。"
     },
     "alt:autocad:app:librecad.rev.q[0].text": {
       "h": "44f15dd0b33c",
@@ -313,8 +313,8 @@
       "t": "LibreCAD 開不了的 DWG 我能用嗎？"
     },
     "alt:autocad:app:librecad.rev.qa[0].a": {
-      "h": "41332a29a44b",
-      "t": "**試 DXF 副本。**LibreCAD 的 FAQ 建議匯入失敗時轉換圖。若你也用 QCAD Community，請寄件人給 DXF 2000。"
+      "h": "38081332b849",
+      "t": "**LibreCAD 建議在匯入失敗時轉換圖面。** DXF 2000 也是 QCAD Community 能儲存的格式。"
     },
     "alt:autocad:app:librecad.rev.qa[0].sources[0]": {
       "h": "38b0be5427cf",
@@ -341,8 +341,8 @@
       "t": "我能在 LibreCAD 按比例列印嗎？"
     },
     "alt:autocad:app:librecad.rev.qa[2].a": {
-      "h": "ab24f839845f",
-      "t": "**可以，印成 PDF。**先設定圖單位，在列印預覽選如 1:50 的比例，然後匯出。在印出上量已知長度檢查比例。"
+      "h": "2aa71e98ba18",
+      "t": "**可以，匯出為 PDF。** 在圖面單位設定正確的情況下，我們的 1:50 PDF 精確到最接近的毫米。\n\n我們沒有量測紙本印出品。"
     },
     "alt:autocad:app:librecad.rev.qa[2].sources[0]": {
       "h": "e4c00d2e6f2a",
@@ -357,8 +357,8 @@
       "t": "**畫圖時保護圖層。**鎖定玻璃圖層就不會誤選它。你也能隱藏它再帶回來。"
     },
     "alt:autocad:app:qcad.bad": {
-      "h": "1852358b04d1",
-      "t": "**在試用到期前，先儲存一份 DXF 副本。** DWG 支援只提供到 Professional 試用版結束為止。"
+      "h": "bb718b8bbaeb",
+      "t": "**DWG 匯入需要使用 QCAD Professional。** 我們的 R14 圖面在 Community 版中無法開啟。"
     },
     "alt:autocad:app:qcad.slides[0].alt": {
       "h": "f0f7287d8f08",
@@ -401,12 +401,12 @@
       "t": "**用兩個字母啟動工具。** 使用 Trim 來縮短一條線，因為 TR 在 QCAD 中是啟動矩形選取。"
     },
     "alt:autocad:app:qcad.rev.bad[0]": {
-      "h": "1852358b04d1",
-      "t": "**在試用到期前，先儲存一份 DXF 副本。** DWG 支援只提供到 Professional 試用版結束為止。"
+      "h": "4cb3091b4cd2",
+      "t": "**Professional 試用期結束時，DWG 匯入便會消失。** 我們的三張 R14 圖面沒有一張能在 Community 版中開啟。"
     },
     "alt:autocad:app:qcad.rev.bad[1]": {
-      "h": "b2a13df0cf69",
-      "t": "**請為每一張圖面保留一份 PDF。** 我們儲存的 DXF 中，兩張圖面的平面圖都遺失了。圖面檢視埠和連結圖面需要 QCAD Professional。"
+      "h": "eaecbc9dd664",
+      "t": "**已儲存 DXF 中的兩張工作表都遺失了平面圖影像。** 工作表視口和連結圖面需要使用 QCAD Professional。"
     },
     "alt:autocad:app:qcad.rev.q[0].text": {
       "h": "eb76f137959c",
@@ -429,8 +429,8 @@
       "t": "QCAD 試用版中的檔案能在 Community 開啟嗎？"
     },
     "alt:autocad:app:qcad.rev.qa[0].a": {
-      "h": "ede60b2cbebe",
-      "t": "**試用版包含 Professional 的 DWG 匯入工具。**QCAD Community 沒有這項功能。Community 能開啟部分 DXF 2018 檔案，但只能存成 DXF 2000 (R15)。如果您需要較新的格式，請保留原始檔。"
+      "h": "b1a999657e45",
+      "t": "**Professional 試用版包含 DWG 匯入器。** Community 版未包含此功能。\n\nCommunity 版能開啟部分 DXF 2018 檔案，但只能儲存 DXF 2000 (R15)。"
     },
     "alt:autocad:app:qcad.rev.qa[0].sources[0]": {
       "h": "5d671adf56c4",
@@ -457,8 +457,8 @@
       "t": "DWG 檔案該選 QCAD Community 還是 LibreCAD？"
     },
     "alt:autocad:app:qcad.rev.qa[2].a": {
-      "h": "5ef341e9503b",
-      "t": "**請改為索取 DXF。** LibreCAD 和 QCAD Community 都無法開啟我們的 DWG。如果對方需要收到 DWG，您就得使用其他應用程式，例如 AutoCAD。"
+      "h": "18b9d1b4811d",
+      "t": "**LibreCAD 和 QCAD Community 都無法開啟我們的 DWG 檔案。** 存回 DWG 需要使用其他應用程式，例如 AutoCAD。"
     },
     "alt:autocad:app:qcad.rev.qa[2].sources[0]": {
       "h": "efd84f76d98e",
@@ -481,16 +481,16 @@
       "t": "我能把圖傳回使用 AutoCAD 的人嗎？"
     },
     "alt:autocad:compat.body": {
-      "h": "0a61915b7c73",
-      "t": "**請保留原始 DWG 檔。**如果客戶接受 DXF，請複製一份並修改一處，再請客戶用 AutoCAD 編輯、切換配置並檢查連結的圖面。\n\n這裡提供的 CADCraft 應用程式需要使用 DXF。開發者提醒，另一款獨立桌面應用程式儲存 DWG 時可能會遺失物件。有位使用者回報，CADCraft 儲存的 DWG 能在 AutoCAD 中開啟，但只能切換配置一次。"
+      "h": "fcf9cc69e7b3",
+      "t": "**CADCraft 在此處需要使用 DXF。** 其開發團隊警告，獨立的桌面應用程式在儲存 DWG 時可能會遺失物件。\n\n一位使用者回報，CADCraft 儲存的 DWG 在 AutoCAD 中開啟後，只能切換一次版面配置。"
     },
     "alt:autocad:compat.evidence": {
       "h": "5c86c40bcca3",
       "t": "閱讀 CADCraft 版面報告"
     },
     "alt:autocad:compat.table.takeaway": {
-      "h": "4eac82d5aa0a",
-      "t": "先約好傳回格式，並隨 DXF 附上每張圖紙的 PDF。"
+      "h": "48c988a1c172",
+      "t": "**編輯過的 DXF 可能外觀正確，卻仍遺失資料。** 我們的測試集中，三款免費應用程式都沒有完整無缺地存回全部圖面細節。"
     },
     "alt:autocad:compat.table.caption": {
       "h": "340ba39e68b0",
@@ -517,8 +517,8 @@
       "t": "20 份圖中有 18 份開啟"
     },
     "alt:autocad:compat.table.row[0].c[2]": {
-      "h": "e04484921709",
-      "t": "**請查核鑽孔註解周圍的線條。** 在一張圖面中有兩條傳回來時變短了，AutoCAD 無法開啟一份儲存副本。"
+      "h": "40cf319e53b2",
+      "t": "**AutoCAD 無法開啟一個已儲存的複本。** CADCraft 在一張圖面的鑽孔註解下方將兩條短線截短，並在 18 個複本中的 17 個加上了空白圖層。"
     },
     "alt:autocad:compat.table.row[1].c[0]": {
       "h": "15bf4a1d94b3",
@@ -529,8 +529,8 @@
       "t": "20 份圖中有 18 份開啟"
     },
     "alt:autocad:compat.table.row[1].c[2]": {
-      "h": "00f06a056500",
-      "t": "**請查核單位和頁面分頁。** 三張看起來正確的圖面變更了單位，四張遺失了頁面分頁，AutoCAD 無法開啟一份副本。"
+      "h": "e7aa02d1fc73",
+      "t": "**三張外觀正確的圖面改變了單位**，四個複本遺失了頁面分頁。全部 18 個複本都增加了未使用的線型，其中一個複本 AutoCAD 無法開啟。"
     },
     "alt:autocad:compat.table.row[2].c[0]": {
       "h": "15bf4a1d94b3",
@@ -541,8 +541,8 @@
       "t": "20 份圖中有 18 份開啟"
     },
     "alt:autocad:compat.table.row[2].c[2]": {
-      "h": "ee42f9f022be",
-      "t": "**請查核頁面分頁和線型。** QCAD 新增了空白分頁和未使用的線型，AutoCAD 無法開啟一份儲存副本。"
+      "h": "69c36fc64170",
+      "t": "**AutoCAD 無法開啟一個已儲存的複本。** QCAD 在 18 個複本中的 14 個加上了空白頁面分頁，並在其中 17 個加上了未使用的線型。"
     },
     "orig:autocad:plans": {
       "h": "c61dafb50eab",
@@ -585,8 +585,8 @@
       "t": "修改尺寸後，這個部分還合得上嗎？"
     },
     "orig:autocad:st:librecad-stretch-dimensions.body": {
-      "h": "41b6fed6cbdd",
-      "t": "**除了數字，也要檢查外框。**我們第一次在 LibreCAD 拉伸時，舊尺寸仍留在原處。接著尺寸從 37 改成 47，但直立邊線變成了斜線。選取要拉伸的部分時，也要選到用來定義尺寸的點。"
+      "h": "0241eeea2a4a",
+      "t": "**尺寸更新了，但零件形狀改變了。** 我們在 LibreCAD 中的第一次拉伸留下了舊的測量值。\n\n當我們納入尺寸點時，測量值從 37 變成 47，但直立的邊緣開始傾斜。"
     },
     "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -601,8 +601,8 @@
       "t": "**Agent-Native 中的 CADCraft 無法開啟 DWG 或載入連結圖面。** 它在 DWG、連結表格和連結圖面上的分數包含獨立的桌面應用程式。\n\nQCAD 對 DWG 檔案、沿路徑複製、標註樣式、圖面檢視埠和連結圖面都需要 Professional。這五項工具計為半分。\n\n對於簡單的 2D 平面圖，請從圖層、區塊、捕捉和 DXF 開始。"
     },
     "cmp:autocad:takeaway": {
-      "h": "69a29474c5a7",
-      "t": "**如果客戶期望可編輯的 DWG，請保留 AutoCAD**，你以 3D 建模，或你跨圖面管理圖面。即使是看起來正確的 DXF，傳回來時也可能單位變了、多出圖層，或遺失頁面分頁。\n\n如果你的個人 2D 平面圖不需要傳回 AutoCAD，請試試 CADCraft。DXF 檔案是從瀏覽器進入的方式，而網頁應用程式沒有自動儲存，因此經常儲存很重要。\n\n如果進行單張圖面的 DXF 工作，尤其是你會重複使用符號或需要縮放 PDF，請試試 LibreCAD。請保留原始版面的副本。\n\n如果你接受 DXF 2000，並想用鍵盤製圖，請試試 QCAD Community。若收到較新的圖面，請保留原稿，並在儲存後查核圖面。"
+      "h": "890fe60cf91a",
+      "t": "**若客戶需要可編輯的 DWG 檔案**，你以 3D 建模，或你需要跨圖面管理圖紙，請保留 AutoCAD。即使外觀正確的 DXF 存回後也可能單位改變、多出圖層，或缺少頁面分頁。\n\n若只是個人 2D 平面圖且不需要存回 AutoCAD，可試用 CADCraft。從瀏覽器匯入需使用 DXF 檔案，由於沒有自動儲存功能，關閉分頁可能會遺失未儲存的編輯。\n\n若只需單張圖面的 DXF 工作，尤其是會重複使用符號或需要縮放後的 PDF，可試用 LibreCAD。我們的平面圖中，兩張具名工作表都被一個空白版面取代。\n\n若團隊接受 DXF 2000，且你喜歡以鍵盤製圖，可試用 QCAD Community。我們的已儲存 DXF 中，兩張工作表的平面圖影像都遺失了。"
     },
     "cmp:autocad:method": {
       "h": "1866e2b14afe",
@@ -669,8 +669,8 @@
       "t": "CADCraft 能排個別圖紙，但缺 AutoCAD 用來組織多張圖的 Sheet Set Manager。LibreCAD 和 QCAD Community 也沒有圖紙集工具。"
     },
     "cmp:autocad:row:drawing-comparison.note": {
-      "h": "ae82c1b27783",
-      "t": "AutoCAD 和 CADCraft 標亮變化。AutoCAD 只比較模型空間。CADCraft 比較目前分頁，所以請逐一檢查每個版面。LibreCAD 和 QCAD Community 沒有這個工具。"
+      "h": "18b2c8869eab",
+      "t": "AutoCAD 會在模型空間中標示變更，CADCraft 只會比對目前分頁。LibreCAD 和 QCAD Community 沒有此工具。"
     },
     "cmp:autocad:row:trace-overlays.note": {
       "h": "bf9e3c73a0ee",
@@ -777,8 +777,8 @@
       "t": "CADCraft 的 Agent-Native 版能開啟 DWG 嗎？"
     },
     "cmp:autocad:qa[0][1]": {
-      "h": "8a72a085e9da",
-      "t": "不能。Agent-Native 使用 CADCraft 的瀏覽器版。請要 DXF 副本，或在 CADCraft 桌面應用程式中開啟 DWG 副本。"
+      "h": "a6ec678a2e2e",
+      "t": "不行。CADCraft 在此處需要 DXF，不過其獨立桌面應用程式支援 DWG。"
     },
     "cmp:autocad:qa[0][2]": {
       "h": "ac34635230d9",
@@ -801,8 +801,8 @@
       "t": "我們用不同繪圖應用程式時，該要哪種 DXF？"
     },
     "cmp:autocad:qa[2][1]": {
-      "h": "eb57bfbc5db6",
-      "t": "先試 DXF 2000（R15）。LibreCAD 列出它，CADCraft 能存它。Linux 上的 QCAD Community 開啟了部分較新 DXF，但只存 R15。請收件者檢查尺寸、圖層和圖紙。"
+      "h": "642668e0c9ab",
+      "t": "三款都共通使用 DXF 2000 (R15)。LibreCAD 列出了此格式，CADCraft 可儲存此格式，Linux 上的 QCAD Community 能開啟部分較新的 DXF，但只能儲存 R15。"
     },
     "cmp:autocad:qa[2][2]": {
       "h": "03d6c2669edf",
@@ -825,8 +825,8 @@
       "t": "CADCraft 可以用在客戶工作嗎？"
     },
     "cmp:autocad:qa[4][1]": {
-      "h": "0ff915c2b285",
-      "t": "製作者仍稱它 pre-alpha。請保留原始 DWG，在副本上工作，並在向客戶承諾可編輯檔案前，先在 AutoCAD 中檢查結果。"
+      "h": "24ca4726b43f",
+      "t": "其開發團隊仍將它稱為 pre-alpha 版本。AutoCAD 無法開啟我們儲存的其中一個 DXF 複本，且桌面應用程式在儲存 DWG 時可能會捨棄物件。"
     },
     "cmp:autocad:qa[4][2]": {
       "h": "6e95123e96bd",

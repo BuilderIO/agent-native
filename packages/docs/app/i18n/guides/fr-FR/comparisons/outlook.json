@@ -109,8 +109,8 @@
       "t": "**Cela ne coûte rien et ne nécessite aucun nouveau compte.** L'application est gratuite. Vous n'avez besoin que des comptes de messagerie et de calendrier que vous possédez déjà."
     },
     "alt:outlook:app:thunderbird.rev.bad[0]": {
-      "h": "341e0477e79d",
-      "t": "**Un ancien fichier .pst ne suffit pas.** Thunderbird importe le courrier Outlook uniquement via Outlook lui-même, sur le même ordinateur Windows. Conservez le fichier original jusqu'à ce que vous ayez vérifié la copie."
+      "h": "5f2e3978ec6f",
+      "t": "**Un ancien fichier .pst ne suffit pas.** Thunderbird importe la messagerie Outlook uniquement via Outlook lui-même, sur le même ordinateur Windows. Un fichier .pst seul n’importe rien."
     },
     "alt:outlook:app:thunderbird.rev.bad[1]": {
       "h": "962853f86be7",
@@ -201,8 +201,8 @@
       "t": "**Votre entreprise ne peut pas l'autoriser.** Le compte professionnel d'une personne l'a refusé parce que son employeur n'autorise pas les applications externes. Demandez d’abord à votre équipe informatique."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "6626c434ee7f",
-      "t": "**Vérifiez que vous pouvez envoyer des messages, en plus d’en recevoir.** Les créateurs de MailCraft préviennent que les messages sortants peuvent rester bloqués dans la boîte d’envoi avec certains comptes Outlook.com. Envoyez-vous donc un message test depuis l’application de bureau avant de changer d’outil."
+      "h": "8317456cf415",
+      "t": "**Certains comptes Outlook.com laissent le courrier sortant bloqué dans l’Outbox.** Les créateurs de MailCraft mettent en garde contre ce problème."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
       "h": "5c948ee38f15",
@@ -285,8 +285,8 @@
       "t": "Documentation de MailCraft"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "54ed1e2fad78",
-      "t": "Conservez le fichier .pst d’origine jusqu’à ce que la copie soit vérifiée et **testez l’envoi de messages avant de compter sur un compte professionnel**."
+      "h": "a0d211dc77de",
+      "t": "**Une ancienne archive .pst requiert Outlook lui-même sous Windows pour être déplacée.**"
     },
     "alt:outlook:compat.table.caption": {
       "h": "0522e5c60099",
@@ -433,8 +433,8 @@
       "t": "L'application de bureau de MailCraft peut s'y connecter, même si votre entreprise doit probablement l'approuver au préalable. L'édition navigateur ici ne le peut pas. Vous pouvez configurer un compte Microsoft 365 dans Thunderbird. Nous n'avons pas confirmé que l'envoi fonctionne, alors vérifiez ce point avant de vous y fier pour votre travail."
     },
     "cmp:outlook:row:outlook-com.note": {
-      "h": "dbd2374a1458",
-      "t": "MailCraft peut recevoir ce courrier. Pour de nombreux comptes plus récents, Microsoft a désactivé l'envoi à partir d'autres applications, de sorte que les messages attendent dans la boîte d'envoi. Les invitations aux réunions et les réponses que vous envoyez peuvent ne pas arriver. Thunderbird peut se connecter aux comptes Outlook.com et Hotmail avec la connexion Microsoft. Vérifiez que l'envoi fonctionne avec votre compte avant de vous y fier."
+      "h": "789c74f2058f",
+      "t": "MailCraft peut recevoir ce courrier. Pour de nombreux comptes plus récents, Microsoft a désactivé l’envoi depuis d’autres apps, donc les messages attendent dans l’Outbox. Les invitations à des réunions et les réponses que vous envoyez peuvent ne pas arriver. Thunderbird peut se connecter aux comptes Outlook.com et Hotmail avec la connexion Microsoft."
     },
     "cmp:outlook:row:phone.note": {
       "h": "135640f155b4",
@@ -585,8 +585,8 @@
       "t": "Mes messages seront-ils supprimés si je quitte Outlook ?"
     },
     "cmp:outlook:qa[5][1]": {
-      "h": "46c1f04f67eb",
-      "t": "**Vérifiez que vous voyez vos messages dans MailCraft avant de supprimer Outlook.** Sauvegardez tout ce qui est stocké uniquement sur votre ordinateur."
+      "h": "a4fd5dbd7ad7",
+      "t": "**Outlook ne peut être supprimé qu’après que MailCraft affiche les mêmes courriers.** Tout ce qui est stocké uniquement sur votre ordinateur n’existe nulle part ailleurs."
     },
     "cmp:outlook:qa[5][2]": {
       "h": "e0fe5948aef3",

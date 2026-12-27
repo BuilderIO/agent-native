@@ -13,8 +13,8 @@
       "t": "Uma alternativa gratuita e de código aberto ao Adobe Premiere Pro"
     },
     "rev:kdenlive:reason": {
-      "h": "50f52871a1e2",
-      "t": "O Kdenlive oferece rodas de cores, escopos e legendas sem assinatura, no Mac, Windows e Linux. Alguns editores relatam travamentos, então mantenha uma segunda cópia do projeto."
+      "h": "cd03e67aecb3",
+      "t": "O Kdenlive oferece rodas de cores, escopos e legendas sem assinatura, no Mac, no Windows e no Linux. Alguns editores relatam travamentos."
     },
     "rev:kdenlive:headline": {
       "h": "cc338ef7d0ce",
@@ -29,8 +29,8 @@
       "t": "**As ferramentas que você usa o dia todo estão aqui:** cortes ripple e slip, crossfades, movimento animado e sequências que você pode colocar dentro de outras sequências.\n\nPara cortar entre câmeras, você clica em uma imagem ou pressiona um número enquanto a filmagem é reproduzida. Não tentamos isso nós mesmos.\n\nPular ao redor de uma edição longa exige paciência. Pode haver uma pausa perceptível antes de cada nova imagem."
     },
     "rev:kdenlive:snag": {
-      "h": "e4d6c1710293",
-      "t": "**Tutoriais antigos podem levar você ao lugar errado**, porque o Kdenlive reorganizou os menus em dezembro de 2025. Procure um tutorial feito depois disso.\n\nSe você está vindo do Final Cut Pro, lembre-se de que títulos e músicas não acompanham um clipe a menos que você os agrupe com ele primeiro."
+      "h": "f65dd9165d79",
+      "t": "**Tutoriais mais antigos podem levar você ao lugar errado**, porque o Kdenlive reorganizou seus menus em dezembro de 2025.\n\nSe você está vindo do Final Cut Pro, lembre-se de que títulos e música não seguirão um plano a menos que você os agrupe com ele primeiro."
     },
     "rev:kdenlive:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**No papel, o Kdenlive se equipara ao Premiere Pro na maior parte da lista do dia a dia**, incluindo multicam, proxies e estabilização de imagem tremida. Legendas geradas a partir de fala e recorte de pessoas também estão lá, mas você precisa configurá-los primeiro.\n\n**O som é onde você notará lacunas.** O mixer permite definir o volume de cada faixa, mas não encontramos uma maneira de gravar movimentos dos faders. O Kdenlive pode ajustar uma mixagem para o padrão de volume de transmissão, embora não tenhamos encontrado um medidor de volume para conferir."
     },
     "rev:kdenlive:takeaway": {
-      "h": "e20eb6289399",
-      "t": "**Escolha o Kdenlive se você cria seus próprios vídeos do começo ao fim** e quer deixar de pagar aluguel por um editor. Ele também é o próximo passo natural quando um editor simples começa a parecer limitado.\n\nFaça um vídeo de verdade nele antes de cancelar qualquer coisa.\n\n**Continue com o Premiere Pro se clientes ou colegas enviarem projetos feitos nele** ou se seu trabalho depender do After Effects. As edições não são transferidas com segurança entre os dois.\n\n**Continue com o Final Cut Pro se você adora a linha do tempo magnética**, porque o Kdenlive não tem nada parecido.\n\n**Continue com o CapCut se você edita no celular** ou começa com os vídeos prontos dele."
+      "h": "10edcb756c99",
+      "t": "**Escolha o Kdenlive se você cria seus próprios vídeos do início ao fim** e quer parar de alugar um editor. Ele também é o próximo passo natural quando um editor simples começa a ficar pequeno.\n\n**Fique com o Premiere Pro se clientes ou colegas enviarem projetos dele para você**, ou se seu trabalho depende do After Effects. Edições não são transferidas com segurança entre os dois.\n\n**Fique com o Final Cut Pro se você ama sua linha do tempo magnética**, porque o Kdenlive não tem nada parecido.\n\n**Fique com o CapCut se você edita no celular** ou começa a partir dos vídeos prontos dele."
     },
     "rev:kdenlive:feedback": {
       "h": "45ad372ac0f9",
@@ -69,8 +69,8 @@
       "t": "**Ele recebe atualizações regularmente.** O Kdenlive lançou uma versão por mês de dezembro de 2025 a novembro de 2026."
     },
     "rev:kdenlive:v.bad[0]": {
-      "h": "898ee08af67f",
-      "t": "**Mantenha seu próprio backup.** Alguns editores relatam falhas ou prévias travadas ao adicionar efeitos. O Kdenlive guarda versões anteriores do projeto, mas mantenha também uma cópia sua em outro lugar."
+      "h": "ccea7cf56809",
+      "t": "**Alguns editores relatam travamentos ou prévias travadas** ao adicionar efeitos. O Kdenlive mantém cópias mais antigas do seu projeto para você voltar a elas."
     },
     "rev:kdenlive:v.bad[1]": {
       "h": "669ce68b7168",
@@ -193,8 +193,8 @@
       "t": "Posso trazer meus projetos do Premiere Pro ou do Final Cut Pro para o Kdenlive?"
     },
     "rev:kdenlive:compat.body": {
-      "h": "0e8eaf618fac",
-      "t": "**Mantenha o projeto original e os arquivos de vídeo.** O Premiere Pro pode exportar uma linha do tempo como OpenTimelineIO, que o Kdenlive consegue abrir, mas nenhum dos nossos projetos chegou intacto.\n\nPara um cliente, envie também o vídeo final."
+      "h": "38513e7a781d",
+      "t": "**Uma linha do tempo exportada só resolve parte do caminho.** O Premiere Pro pode exportar uma linha do tempo como OpenTimelineIO e o Kdenlive pode abri-la, mas nenhuma das nossas sobreviveu à transferência."
     },
     "rev:kdenlive:compat.evidence": {
       "h": "3b47e28dd47e",
@@ -205,8 +205,8 @@
       "t": "O que você traz"
     },
     "rev:kdenlive:compat.table.takeaway": {
-      "h": "28c18e8744dd",
-      "t": "Experimente primeiro com uma cena curta e confira os cortes, títulos e sons com base em um vídeo de referência antes de transferir o projeto inteiro."
+      "h": "927a64c2f418",
+      "t": "**Nenhuma das 12 linhas do tempo que exportamos do Premiere voltou intacta.** O Kdenlive também não abriu nossos projetos do Premiere nem nosso projeto de teste do Final Cut Pro."
     },
     "rev:kdenlive:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -221,8 +221,8 @@
       "t": "Não compatível com Mac"
     },
     "rev:kdenlive:compat.table.row[0].c[1]": {
-      "h": "5411a06ec704",
-      "t": "O nosso não abriu. Exporte uma linha do tempo do Premiere primeiro e espere precisar repará-la."
+      "h": "f7f0d38760a6",
+      "t": "Os nossos não abriram. Mover uma edição exige uma linha do tempo exportada, e nenhuma das nossas 12 voltou intacta."
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
       "h": "b7d31ce7540c",
@@ -237,24 +237,24 @@
       "t": "Não abre"
     },
     "rev:kdenlive:compat.table.row[2].c[1]": {
-      "h": "927a9be8d49b",
-      "t": "O nosso não abriu. Comece pela filmagem original ou por um filme pronto."
+      "h": "3801e5fcac08",
+      "t": "Nosso projeto FCPXML não abriu. Você pode trazer apenas a metragem original ou um filme finalizado."
     },
     "rev:kdenlive:compat.table.row[3].c[0]": {
       "h": "13c94cdae329",
       "t": "0 de 12 intactas"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "318a6f52b3ca",
-      "t": "Espere reparos. **Um título ou fade pode sumir**, e as tomadas podem acabar no tamanho errado, às vezes apenas quando a edição volta ao Premiere."
+      "h": "0925a49a8f56",
+      "t": "Nove dos nossos abriram com **um título faltando, um fade faltando** ou uma imagem no tamanho ou lugar errado. Os outros três voltaram ao Premiere com planos menores."
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
       "t": "Títulos e cores perdidos"
     },
     "rev:kdenlive:compat.table.row[4].c[1]": {
-      "h": "5b855fd3df79",
-      "t": "O nosso manteve os clipes e a música, mas **os títulos estavam vazios** e a cor tinha sumido. Algumas transições também viraram crossfades, então envie um filme pronto junto."
+      "h": "28b125be5fb0",
+      "t": "Os nossos mantiveram clipes e música, mas **os títulos estavam vazios** e os ajustes de cor tinham sumido. Três transições também viraram crossfades."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.heading": {
       "h": "29a463a50421",
@@ -305,16 +305,16 @@
       "t": "Você pode confiar um projeto importante ao Kdenlive?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "82d71dc9bffa",
-      "t": "**Depende de para quem você perguntar, então mantenha um backup que você consiga abrir.** Um editor faz documentários no Kdenlive há sete anos, e outro relatou perder trabalho com menos frequência do que no Premiere Pro. Um terceiro relatou travamentos em versões anteriores."
+      "h": "4bbf3b27973b",
+      "t": "**Depende de quem você pergunta.** Um editor faz documentários no Kdenlive há sete anos, e outro relatou perder trabalho com menos frequência do que no Premiere Pro. Um terceiro relatou travamentos em versões anteriores."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
       "h": "03042d27fcb6",
       "t": "**Você pode voltar para um salvamento anterior.** O Kdenlive faz um backup toda vez que você salva e mantém os mais antigos da última hora, dia e semana. Escolha Open Backup File no menu File para abrir um."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
-      "h": "f7bcead39194",
-      "t": "**Não confie apenas no salvamento automático.** Não testamos a recuperação após travamento. Salve com frequência e copie o projeto para outro disco quando encerrar o dia."
+      "h": "37e520525b62",
+      "t": "**Não testamos a recuperação após travamentos**, então não podemos dizer quanto de uma edição você recuperaria."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
       "h": "20cfaaf45ce3",
@@ -325,8 +325,8 @@
       "t": "O layout de cores do Kdenlive, com medidores de vermelho, verde e azul e um vetorscópio ao lado de uma cachoeira congelada, e três rodas de cor à direita"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[1].t[0]": {
-      "h": "484b6aee2d94",
-      "t": "**Sim, para a maioria dos vídeos, mas tenha cuidado com gravações em 10-bit.** Rodas separadas ajustam sombras, tons médios e realces, e os escopos mostram o efeito de cada ajuste na imagem."
+      "h": "55844aa1427c",
+      "t": "**Sim, para a maioria dos vídeos, mas metragem em 10-bit pode perder sua profundidade extra.** Rodas separadas alteram sombras, meios-tons e realces, e os escopos mostram o que cada ajuste faz à imagem."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[2].t[0]": {
       "h": "633ceedbdb38",
@@ -337,8 +337,8 @@
       "t": "**Você pode comparar dois clipes usando os monitores de escopo, sem precisar adivinhar.** Também pode carregar um visual pronto, chamado LUT."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[0]": {
-      "h": "57939bc73430",
-      "t": "**Pense bem se você grava em 10-bit para ajustar as cores depois.** Um vídeo final "
+      "h": "a159adb09cb8",
+      "t": "**Filmar em 10-bit para ajustar a cor depois pode não valer a pena.** Um vídeo finalizado "
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[1]": {
       "h": "b96dc6c96435",
@@ -381,8 +381,8 @@
       "t": "O Kdenlive consegue recortar uma pessoa sem tela verde?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "b20af7ed0cba",
-      "t": "**Sim, com uma ferramenta chamada Object Mask.** Você clica na pessoa ou desenha uma caixa ao redor dela, e o Kdenlive cria uma máscara para essa parte do clipe. Não testamos isso, então faça um teste na sua própria gravação antes de planejar uma filmagem em torno disso."
+      "h": "49b5d982b09d",
+      "t": "**Sim, com uma ferramenta chamada Object Mask.** Você clica na pessoa, ou desenha uma caixa ao redor dela, e o Kdenlive cria uma máscara para aquela parte do clipe. Não testamos isso."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",
@@ -425,8 +425,8 @@
       "t": "O Kdenlive edita vídeos HDR?"
     },
     "rev:kdenlive:qa[2][1]": {
-      "h": "548a08c03957",
-      "t": "**Ainda não prometa isso a um cliente.** Muitos efeitos e transições reduzem a cor de 10-bit, e não testamos HDR.\n\nFaça primeiro um teste exportando um clipe curto."
+      "h": "a91065ad35f6",
+      "t": "**Não podemos dizer que ele está pronto para isso.** Muitos efeitos e transições perdem a cor em 10-bit, e não testamos HDR."
     },
     "rev:kdenlive:qa[2][2]": {
       "h": "e59c9136fddd",
@@ -437,8 +437,8 @@
       "t": "O Kdenlive é um bom substituto para o Final Cut Pro?"
     },
     "rev:kdenlive:qa[3][1]": {
-      "h": "a5ecb3d467a4",
-      "t": "**Vale a pena se você vai deixar o Mac ou quer algo gratuito.** Você sentirá falta da linha do tempo magnética, de encontrar um clipe descrevendo-o e do enquadramento automático para vídeo vertical.\n\nVocê mantém as rodas de cor, a edição multicâmera e o rastreamento de objetos. No nosso Mac, as exportações levaram mais que o dobro do tempo do que no Final Cut Pro."
+      "h": "6cf052e594ff",
+      "t": "**É, se você está deixando o Mac ou quer algo gratuito.** Você sentirá falta da linha do tempo magnética, de encontrar um plano descrevendo-o e do enquadramento automático para vídeo vertical.\n\nVocê mantém rodas de cores, edição multicâmera e rastreamento de objetos. Um filme de cinco minutos levou mais do que o dobro do tempo para exportar no nosso Mac em comparação com o Final Cut Pro."
     },
     "rev:kdenlive:qa[3][2]": {
       "h": "53f703dd9dd4",
@@ -473,8 +473,8 @@
       "t": "O Kdenlive recusou os três projetos do Premiere Pro que testamos em um Mac."
     },
     "rev:kdenlive:note:exchange": {
-      "h": "0a1206322e6e",
-      "t": "Nenhuma das 12 linhas do tempo que exportamos do Premiere ficou intacta após uma pequena edição no Kdenlive. Nove já apareceram com problemas ao serem abertas no Kdenlive, e as outras três voltaram ao Premiere com planos menores. Confira uma sequência curta antes de transferir um projeto inteiro."
+      "h": "bc5d33127496",
+      "t": "Nenhuma das 12 linhas do tempo que exportamos do Premiere sobreviveu intacta a uma pequena edição no Kdenlive. Nove já pareciam erradas quando o Kdenlive as abriu, e as outras três voltaram ao Premiere com planos menores."
     },
     "rev:kdenlive:note:multicam": {
       "h": "6b7469f433fa",
@@ -579,22 +579,6 @@
     "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
-    },
-    "gr:reviews/kdenlive:Premiere Pro:Development.s": {
-      "h": "dc3402f52085",
-      "t": "Confirmamos atualizações do Premiere Pro em cinco meses: janeiro, abril, junho, setembro e novembro de 2026. Não conseguimos encontrar datas de lançamento dos outros sete."
-    },
-    "gr:reviews/kdenlive:Premiere Pro:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Nenhum registro público"
-    },
-    "gr:reviews/kdenlive:Premiere Pro:Performance.s": {
-      "h": "83a8b7a185cb",
-      "t": "O Premiere Pro 27.0.1 não iniciava depois que negamos acesso às pastas Documents, Desktop e Downloads. Em um teste anterior, cronometramos apenas duas etapas pequenas, e uma nota exige três tarefas compartilhadas."
-    },
-    "gr:reviews/kdenlive:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sem nota"
     },
     "gr:reviews/kdenlive:Kdenlive:Performance.s": {
       "h": "1bcd84994b19",

@@ -181,20 +181,20 @@
       "t": "O mapa Overview mostra onde a conversa se ramificou."
     },
     "rev:open-webui:story:another-try.b[2].img[0].alt": {
-      "h": "eb697c6f9058",
-      "t": "menu ‘Suggest a change’ do Open WebUI, com as opções Try Again, Add Details e More Concise"
+      "h": "ce1985862b1a",
+      "t": "Uma resposta do Open WebUI com o menu Suggest a change aberto, mostrando Try Again, Add Details e More Concise"
     },
     "rev:open-webui:story:another-try.b[2].img[0].detail": {
       "h": "172254a8e41e",
       "t": "o menu Suggest a change"
     },
     "rev:open-webui:story:another-try.b[2].img[1].alt": {
-      "h": "ce3056acc2a7",
-      "t": "um contador 2/2 entre duas setas abaixo da segunda resposta no Open WebUI; a primeira resposta não está visível"
+      "h": "4d40a7788c7f",
+      "t": "A segunda resposta reescrita para o mesmo prompt no Open WebUI, com um contador 2/2 entre duas setas abaixo dela"
     },
     "rev:open-webui:story:another-try.b[2].img[1].detail": {
-      "h": "6f5250f7c779",
-      "t": "o contador 2/2"
+      "h": "83c0c1cf45c0",
+      "t": "resposta reescrita com o contador 2/2"
     },
     "rev:open-webui:story:another-try.b[3].t[0]": {
       "h": "ecae76fc5fae",
@@ -237,8 +237,8 @@
       "t": "Na versão completa, você pode anexar um arquivo e fazer perguntas sobre ele ou reunir documentos que usa com frequência em uma coleção reutilizável e pesquisar neles. No nosso teste, uma imagem de telescópio anexada acima do prompt recebeu um rótulo de galeria e uma tabela. Settings também lista Import Chats e um gerenciador de arquivos para os arquivos enviados."
     },
     "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "3c03a36d2380",
-      "t": "**Vantagem:** As citações no texto levam ao trecho da fonte para você conferir as respostas."
+      "h": "33b78a977ef8",
+      "t": "**O porém:** A busca pode não encontrar trechos em arquivos longos. Para enviar o documento inteiro, é preciso ativar Preload files, e todo o texto ainda precisa caber na memória do modelo."
     },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
@@ -347,22 +347,6 @@
     "gr:reviews/open-webui:ChatGPT:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Ainda não é possível testar"
-    },
-    "gr:reviews/open-webui:Open WebUI:Performance.s": {
-      "h": "89796262c4e4",
-      "t": "As respostas do ChatGPT vêm dos servidores da OpenAI, enquanto o Open WebUI depende do modelo que você conectar. Por isso, o tempo medido refletiria o modelo, não o app."
-    },
-    "gr:reviews/open-webui:Open WebUI:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não é possível testar"
-    },
-    "gr:reviews/open-webui:Jan:Performance.s": {
-      "h": "e5b8095568df",
-      "t": "Com o ChatGPT rodando nos servidores da OpenAI e o Jan usando um modelo local, estaríamos medindo principalmente os modelos e o hardware."
-    },
-    "gr:reviews/open-webui:Jan:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
     },
     "gr:reviews/open-webui:Gemini:Performance.s": {
       "h": "c8f8fea7ec23",
@@ -684,17 +668,17 @@
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
     },
-    "rev:open-webui:story:documents.b[4].t[0]": {
-      "h": "33b78a977ef8",
-      "t": "**O porém:** A busca pode não encontrar trechos em arquivos longos. Para enviar o documento inteiro, é preciso ativar Preload files, e todo o texto ainda precisa caber na memória do modelo."
+    "rev:open-webui:story:documents.b[2].t[0]": {
+      "h": "3c03a36d2380",
+      "t": "**Vantagem:** As citações no texto levam ao trecho da fonte para você conferir as respostas."
     },
-    "rev:open-webui:story:documents.b[2].img[0].alt": {
-      "h": "07b99d73284e",
-      "t": "Chat do Open WebUI com uma imagem do telescópio James Webb anexada acima do prompt e a resposta do modelo com o rótulo de galeria abaixo"
+    "rev:open-webui:win.alt": {
+      "h": "f12fc7585d69",
+      "t": "Open WebUI com uma imagem de telescópio anexada a um chat e o rótulo de galeria sugerido pelo modelo"
     },
-    "rev:open-webui:story:documents.b[2].img[0].detail": {
-      "h": "7ad67173c95b",
-      "t": "acima do prompt"
+    "rev:open-webui:perf": {
+      "h": "8e3ccacf37b7",
+      "t": "A velocidade mede com que rapidez você pode usar o app. Ela não mede com que rapidez as respostas da IA chegam. Cronometramos a abertura do app até poder digitar, a abertura de um chat longo salvo e a troca para outro chat longo. Usamos as mesmas conversas sintéticas em um único Mac e pegamos o tempo do meio entre três execuções. O servidor local do Open WebUI já estava em execução quando iniciamos o Chrome. Iniciar o servidor também elevou o tempo mediano de abertura dele para 5.51 segundos."
     }
   }
 }

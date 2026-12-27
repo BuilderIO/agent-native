@@ -57,8 +57,8 @@
       "t": "**엄격한 레이아웃이 밀어낼 수 있어요.** 한 분은 Docs에서 논문 대부분을 초안 쓴 뒤 학과 서식 규칙 때문에 Word로 옮겼어요. 그건 2015년이었어요. 2020년에는 다른 분이 문서를 서식 지정하려고 데스크톱 제품군으로 정기적으로 내보낸다고 말했어요."
     },
     "alt:google-docs:orig.rev.bad[1]": {
-      "h": "b3ebee93863f",
-      "t": "**초안이 Google Drive에 살아요.** 문서를 만들려면 Google 계정이 필요해요. 다른 에디터로 옮기기 전에 사본을 다운로드하세요."
+      "h": "0380060db8b1",
+      "t": "**초안은 Google Drive에 있습니다.** 문서를 만들려면 Google 계정이 필요합니다."
     },
     "alt:google-docs:orig.rev.bad[2]": {
       "h": "ca27f5f20712",
@@ -117,8 +117,8 @@
       "t": "문서를 다운로드하면 Google에서 사라지나요?"
     },
     "alt:google-docs:orig.rev.qa[2].a": {
-      "h": "c0e4443eff65",
-      "t": "아니요. 다운로드는 사본을 만들고 원본은 그대로 둬요. 무엇인가 지우기 전에 사본이 새 앱에서 열리는지 확인하세요."
+      "h": "3a161cd82c70",
+      "t": "아니요. 다운로드하면 사본이 생기고 원본은 그대로 둡니다."
     },
     "alt:google-docs:orig.rev.qa[2].sources[0]": {
       "h": "8eef8af50958",
@@ -189,16 +189,16 @@
       "t": "**Zotero 라이브러리에서 참고 문헌 목록을 만들 수 있습니다.** WordCraft에는 APA와 MLA를 비롯한 인용 스타일이 있습니다."
     },
     "alt:google-docs:app:wordcraft.rev.bad[0]": {
-      "h": "ea06453819b3",
-      "t": "**초기 릴리스예요.** WordCraft 제작자는 알파라고 불러요. 큰 편집 전에 사본을 저장하세요. 특히 마감에 맞춰 일한다면요."
+      "h": "5e4b581c8777",
+      "t": "**WordCraft는 여전히 알파 단계입니다**. 제작자가 그렇게 말합니다."
     },
     "alt:google-docs:app:wordcraft.rev.bad[1]": {
-      "h": "ebd7bed4b066",
-      "t": "**인쇄 전에 페이지 나누기를 확인하세요.** WordCraft의 PDF에서는 긴 표가 United Nations 예산에 아홉 페이지를 추가했습니다."
+      "h": "56b51786fda9",
+      "t": "**긴 테이블은 페이지 줄 바꿈을 바꿀 수 있습니다.** WordCraft PDF에서는 United Nations 예산에 페이지가 아홉 페이지 늘어났습니다."
     },
     "alt:google-docs:app:wordcraft.rev.bad[2]": {
-      "h": "c92c4202afb8",
-      "t": "**Docs 안전망 둘 다 잃어요.** 두 사람이 문서 1개에 입력할 수 없고, 돌아갈 버전 히스토리가 없어요. 날짜 붙은 사본을 저장하세요."
+      "h": "3274c107b3a7",
+      "t": "**Docs의 안전장치 두 가지를 모두 잃습니다.** 두 사람은 한 문서에 입력할 수 없고, 돌아갈 버전 기록도 없습니다."
     },
     "alt:google-docs:app:wordcraft.rev.q[0].text": {
       "h": "3c068a6a74db",
@@ -229,8 +229,8 @@
       "t": "쓰는 도중 WordCraft가 충돌하면 어떻게 되나요?"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "2138a13b8a34",
-      "t": "**중요한 초안은 별도로 백업해 두세요.** WordCraft 데스크톱 앱은 암호로 보호된 파일을 제외하고 복구용 사본을 저장합니다. 웹 버전에서 복구가 되는지는 확인하지 않았습니다."
+      "h": "866d0f38671b",
+      "t": "WordCraft는 데스크톱 앱이 **암호로 보호된 파일을 제외하고 복구 사본을 저장한다**고 말합니다. 웹 에디션에서는 복구를 확인하지 않았습니다."
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -281,8 +281,8 @@
       "t": "**수백 페이지에서도 버텨요.** 한 분은 통째로 논문을 썼고, 다른 분은 소설 쓰기가 즐겁다고 해요. 제목 스타일 하나를 바꾸면 모든 챕터가 따라가요."
     },
     "alt:google-docs:app:libreoffice-writer.rev.good[1]": {
-      "h": "e30d35d202a4",
-      "t": "**Writer는 여러 편지의 내용을 개인화할 수 있습니다.** 목록에 있는 이름과 주소를 입력했지만, 인쇄하기 전에 주소 순서를 확인하세요."
+      "h": "7290f55ea3d3",
+      "t": "**Writer는 편지 일괄 작업을 맞춤 설정할 수 있습니다.** 저희 목록에서 이름과 주소를 채웠습니다."
     },
     "alt:google-docs:app:libreoffice-writer.rev.good[2]": {
       "h": "03db54a40c49",
@@ -297,8 +297,8 @@
       "t": "**Docs 뒤에는 붐벼 보여요.** 버튼이 작고 많아요. 처음에는 찾을 거예요."
     },
     "alt:google-docs:app:libreoffice-writer.rev.bad[2]": {
-      "h": "242ad22938c1",
-      "t": "**교정 설정을 확인하세요.** Writer는 맞춤법 오류는 찾아냈지만 문법 오류는 놓쳤습니다. 도움말에서 문법 검사를 위해 LanguageTool을 켜는 방법을 안내합니다."
+      "h": "c3f01c4532b3",
+      "t": "Writer는 철자 오류를 잡았지만 **문법 실수는 놓쳤습니다**. 도움말에서는 문법 검사를 위해 LanguageTool을 켜는 방법을 설명합니다."
     },
     "alt:google-docs:app:libreoffice-writer.rev.q[0].text": {
       "h": "1a4af8dce540",
@@ -405,12 +405,12 @@
       "t": "**공유는 더 이상 클릭 한 번이 아니에요.** 모두 같은 클라우드 서비스에 액세스하거나 누군가 서버를 돌봐야 해요. Docs에서는 링크를 보내면 됐어요."
     },
     "alt:google-docs:app:onlyoffice.rev.bad[1]": {
-      "h": "6ed51443b03d",
-      "t": "**저장한 뒤 캡션과 댓글을 확인하세요.** 캡션에서는 단어가 붙어 버릴 수 있고, 숨겨진 댓글은 본문과의 연결을 잃을 수 있습니다."
+      "h": "b03d6cf130e1",
+      "t": "**저장한 파일은 사진 설명의 공백을 잃을 수 있습니다.** 일부 파일에서는 숨은 댓글도 텍스트와의 연결을 잃었습니다."
     },
     "alt:google-docs:app:onlyoffice.rev.bad[2]": {
-      "h": "9d813d3c008a",
-      "t": "**팀 하나는 며칠 작업을 잃었어요.** 파일 변경 추적 버그 때문에 옮겼다고 해요. 여러 초안을 합치기 전에 백업을 보관하세요."
+      "h": "6307b3710cc1",
+      "t": "**한 팀은 며칠치 작업을 잃었습니다.** 변경 추적과 파일 버전 문제 뒤 편집기를 바꿨습니다."
     },
     "alt:google-docs:app:onlyoffice.rev.q[0].text": {
       "h": "5951a45a634f",
@@ -505,8 +505,8 @@
       "t": "**오프라인으로 작업할 수 있습니다.** GenOffice에 따르면 어시스턴트를 닫고 계정 없이 컴퓨터의 파일을 편집할 수 있습니다. 온라인 어시스턴트만 텍스트를 밖으로 보냅니다."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
-      "h": "55803461004b",
-      "t": "**PDF를 보내기 전에 첫 페이지를 확인하세요.** 자동 내보내기는 레터헤드나 사용자 지정 첫 페이지를 잃을 수 있습니다."
+      "h": "7648343f5203",
+      "t": "**자동 PDF 내보내기는 첫 페이지 레이아웃을 잃을 수 있습니다.** United Nations 문서 여러 개가 레터헤드나 맞춤 첫 페이지를 잃었습니다."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
       "h": "fa9d508984c6",
@@ -573,8 +573,8 @@
       "t": "문서 다운로드에 관한 Google 안내"
     },
     "alt:google-docs:compat.table.takeaway": {
-      "h": "c60e78dfe0e5",
-      "t": "문서를 Word 파일로 다운로드하고 Google 원본을 삭제하기 전에 사본을 확인하세요."
+      "h": "e58ffccbb179",
+      "t": "**Word 다운로드 후에도 원본은 Google Drive에 남습니다.**"
     },
     "alt:google-docs:compat.table.caption": {
       "h": "8d6a6970f6f2",
@@ -601,8 +601,8 @@
       "t": "각각 수락 또는 거부"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "a376be2a8f25",
-      "t": "**Word 사본을 보관하세요.** 웹 편집기는 초안을 .docx로 저장했지만 PDF는 만들지 않았습니다."
+      "h": "0bf448d16e73",
+      "t": "**PDF 내보내기는 웹 편집기에서 파일을 만들지 못했습니다.** 같은 초안은 .docx로 저장됐습니다."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -685,8 +685,8 @@
       "t": "WordCraft로 논문을 작성할 수 있나요?"
     },
     "orig:google-docs:st:wordcraft-long-documents.body": {
-      "h": "1593308e674f",
-      "t": "**먼저 참고 문헌 관리 프로그램을 확인하세요.** WordCraft는 Zotero를 지원한다고 안내하지만 EndNote와 Mendeley는 지원하지 않습니다.\n\n제목을 바탕으로 목차를 만들고 각주에 번호를 매길 수 있습니다. 그림을 넣은 상태로 장 하나를 시험해 보세요. 한 사용자는 그림이 너무 많은 책 파일을 열 수 없었다고 합니다."
+      "h": "a5b2080018de",
+      "t": "WordCraft는 **Zotero 지원을 명시하지만** EndNote와 Mendeley는 제외합니다.\n\n제목에서 목차 목록을 만들고 각주를 번호 매길 수 있습니다. 한 독자는 삽화가 가득한 책을 열 수 없었습니다."
     },
     "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
       "h": "d981cd7d2dcb",
@@ -813,8 +813,8 @@
       "t": "Google Docs, WordCraft, LibreOffice Writer에는 인용 도구가 내장돼 있어요. ONLYOFFICE는 Zotero나 Mendeley용 플러그인에 의존해요. GenOffice Docs는 Zotero와 함께 작동해요."
     },
     "cmp:google-docs:row:equations.note": {
-      "h": "5752555f00b2",
-      "t": "다섯 모두 수식 에디터가 있어요. GenOffice Docs는 Word 수식을 열지만 기호를 확인하세요. 저희 연구 논문에서는 y 1개 위 막대가 제자리에 없었어요."
+      "h": "7ac54eeb0a5e",
+      "t": "다섯 가지 모두 수식 편집기가 있습니다. GenOffice Docs는 Word 수식을 엽니다.\n\n저희 연구 논문에서는 y 위에 있는 막대가 제자리에 있지 않았습니다."
     },
     "cmp:google-docs:row:ai-writing-help.note": {
       "h": "1d92e9c684fb",
@@ -1051,14 +1051,6 @@
     "gr:alternatives/google-docs:Google Docs:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "채점하지 않음"
-    },
-    "gr:alternatives/google-docs:Google Docs:Development.s": {
-      "h": "8cdf31fc3d95",
-      "t": "Google 발표로 Google Docs 웹 업데이트의 모든 달을 검증하지 못했어요."
-    },
-    "gr:alternatives/google-docs:Google Docs:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
     },
     "gr:alternatives/google-docs:Google Docs:Performance.s": {
       "h": "36f321eeb748",

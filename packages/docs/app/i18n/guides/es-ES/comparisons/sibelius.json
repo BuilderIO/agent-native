@@ -245,16 +245,16 @@
       "t": "¿Puede otra app abrir mi partitura de Sibelius?"
     },
     "alt:sibelius:compat.body": {
-      "h": "4e7789f23d45",
-      "t": "**Compara cada parte con el original impreso.** Los saltos importados pueden cambiar al usar otras fuentes y espaciados, así que un cambio de página que caía en un silencio puede acabar en mitad de una frase.\n\nRevisa los silencios breves señalados en cada parte."
+      "h": "227bf194d573",
+      "t": "**Los cambios de página importados pueden desplazarse en mitad de una frase.** Las fuentes y el espaciado distintos alejan los saltos de los silencios, y la comprobación Check page turns de MuseScore Studio marca los silencios cortos que quedan atrás."
     },
     "alt:sibelius:compat.evidence": {
       "h": "d0656f67dd64",
       "t": "La guía MusicXML de MuseScore Studio"
     },
     "alt:sibelius:compat.table.takeaway": {
-      "h": "92ee93fa58a1",
-      "t": "**Exporta MusicXML y un PDF de referencia** antes de que termine tu licencia de pago de Sibelius, y prueba primero con una partitura real."
+      "h": "ed1c7c194da8",
+      "t": "**Ninguna de las dos aplicaciones gratuitas abre archivos .sib.** Exporta a MusicXML mientras aún tengas una edición de pago de Sibelius, ya que Sibelius First no puede exportarlo."
     },
     "alt:sibelius:compat.table.col[0]": {
       "h": "304cf500a52e",
@@ -289,8 +289,8 @@
       "t": "Partes enlazadas en pestañas"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "549deef1a834",
-      "t": "La mayoría de las partituras de Sibelius importadas conservaron sus partes, notas y letras, aunque algunas perdieron palabras o **necesitaron ignorar avisos de la partitura**, lo que cambió la duración de las notas. Comprueba las notas, las palabras y los cambios de página frente a una impresión."
+      "h": "344fb19c87c8",
+      "t": "8 de 12 partituras importadas de Sibelius conservaron sus partes, notas y letras; una perdió dos letras, y **tres solo se abrieron cuando se ignoraron las advertencias**, cambiando la duración de algunas notas."
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "1c0def104f41",
@@ -353,8 +353,8 @@
       "t": "¿Qué hay que comprobar antes de imprimir una particella?"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.body": {
-      "h": "0dc4330a06d8",
-      "t": "**Amplíe las palabras y los matices.** Las ligaduras y los matices se conservaron al importar un archivo MusicXML en MuseScore Studio, pero la palabra “sempre” quedó encima de “pp”. Esa partitura procedía de una versión anterior de MuseScore. No hemos probado una de Sibelius."
+      "h": "b0ccd1ed4bf3",
+      "t": "**Las palabras y las dinámicas importadas pueden solaparse.** En esta importación MusicXML a MuseScore Studio, las ligaduras y las dinámicas se trasladaron, pero “sempre” aterrizó sobre “pp” (el archivo procedía de una versión anterior de MuseScore; no hemos probado aquí una exportación de Sibelius)."
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -397,8 +397,8 @@
       "t": "Las tres añaden barras de repetición, finales primero y segundo y marcas de ensayo."
     },
     "cmp:sibelius:row:pdf-parts.note": {
-      "h": "8e0ef630b503",
-      "t": "MuseScore Studio puede exportar cada parte como su propio archivo en una pasada. La edición gratuita de Sibelius no puede exportar un PDF. Las propias páginas de Avid no se ponen de acuerdo sobre si Sibelius Artist puede, así que compruébalo antes de comprarlo. Un archivo de LilyPond puede contener la partitura y cada parte como libros separados, y cada libro se imprime como su propio PDF."
+      "h": "9710a581137d",
+      "t": "MuseScore Studio puede exportar cada parte como su propio archivo en una sola pasada. Sibelius First no puede exportar un PDF, y las páginas propias de Avid no coinciden sobre si Artist puede hacerlo. LilyPond imprime PDF separados cuando cada parte está configurada como su propio libro."
     },
     "cmp:sibelius:row:transpose.note": {
       "h": "4979d51b8052",
@@ -413,8 +413,8 @@
       "t": "En Sibelius esto requiere una edición de pago. LilyPond produce un archivo MIDI desde una partitura cuando incluyes la salida MIDI en ella."
     },
     "cmp:sibelius:row:musicxml.note": {
-      "h": "ba548d41d556",
-      "t": "Después de importar, compruebe las notas, el espaciado y los cambios de página. En Sibelius necesita una edición de pago para exportar a MusicXML. La edición gratuita solo permite abrirlo. La mayoría de las partituras que importamos a LilyPond necesitaron correcciones, y la exportación de MusicXML de Frescobaldi es experimental."
+      "h": "2afd8a084a33",
+      "t": "Solo las ediciones de pago de Sibelius exportan MusicXML; Sibelius First solo lo abre. Las notas, el espaciado y los cambios de página importados pueden desplazarse, la mayoría de las partituras trasladadas a LilyPond necesitaron reparaciones, y la exportación a MusicXML de Frescobaldi es experimental."
     },
     "cmp:sibelius:row:page-turns.note": {
       "h": "86e28937413e",
@@ -517,8 +517,8 @@
       "t": "¿Por qué mi parte necesita una página extra tras moverla?"
     },
     "cmp:sibelius:qa[3][1]": {
-      "h": "35c897d0d9f8",
-      "t": "**Comprueba primero el espaciado.** Aunque importes los saltos de página desde MusicXML, fuentes y espaciados distintos pueden empujar una línea a una página nueva. Compáralo con la copia impresa antigua, y luego ajusta el espaciado del pentagrama o añade tus propios saltos."
+      "h": "ef63cb0891ed",
+      "t": "**Las fuentes y el espaciado distintos empujan líneas a páginas extra**, incluso cuando MusicXML conserva tus saltos de página. Ajustar el espaciado del pentagrama o colocar saltos manuales devuelve la maquetación a su sitio."
     },
     "cmp:sibelius:qa[3][2]": {
       "h": "55da71e0a8a4",
@@ -565,8 +565,8 @@
       "t": "¿Sobrevivirán mis partituras de Sibelius al cambio?"
     },
     "cmp:sibelius:qa[7][1]": {
-      "h": "caa533d1e479",
-      "t": "**Revise las partes antes del ensayo.** Exporte MusicXML desde una edición de pago de Sibelius y abra el archivo en MuseScore Studio. Compare las notas y el espaciado con el original, porque un cambio de página que antes caía durante un silencio puede quedar en mitad de una frase.\n\nNo cambie de aplicación la semana antes de un concierto. Conserve las partes impresas de Sibelius para cualquier obra que ya esté en ensayo.\n\nUna persona que lo ha probado en ambos sentidos tuvo poco éxito, así que pruebe una partitura real antes de comprometerse."
+      "h": "a4f9d1917434",
+      "t": "**La mayoría de las notas se traslada, pero el espaciado y algunas letras o ritmos pueden desplazarse.** En nuestras 12 partituras MusicXML de Sibelius, 8 coincidieron en MuseScore Studio, una perdió dos letras, y tres alteraron la duración de las notas tras ignorar las advertencias.\n\nLas fuentes distintas también pueden desplazar los cambios de página fuera de los silencios, y un músico que probó el viaje de ida y vuelta entre Sibelius y MuseScore tuvo poco éxito."
     },
     "cmp:sibelius:qa[7][2]": {
       "h": "80cb2865f5d8",
@@ -587,14 +587,6 @@
     "cmp:sibelius:link[3]": {
       "h": "1a721b262acd",
       "t": "Sibelius: guía de ligaduras"
-    },
-    "gr:alternatives/sibelius:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "Scoring Notes registra actualizaciones de Sibelius en ocho de los 12 meses que comprobamos, pero no pudimos descartar que hubiera una pequeña actualización en los otros cuatro, así que no le asignamos nota."
-    },
-    "gr:alternatives/sibelius:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sin registro público"
     },
     "gr:alternatives/sibelius:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",

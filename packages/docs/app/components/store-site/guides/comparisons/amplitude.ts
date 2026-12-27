@@ -1,10 +1,12 @@
+import { cloudTrial } from "../amplitude-cloud";
 import { amplitudeTrial } from "../amplitude-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const amplitude: GuideData = {
   slug: "amplitude",
-  trial: amplitudeTrial,
+  trial: cloudTrial,
+  additionalTrials: [{ ...amplitudeTrial, apart: true, graded: true }],
   gridIntro:
     "All three cover event charts, dashboards, conversion funnels and session replays with privacy masking. **PostHog matches Amplitude most closely**, adding built-in feature flags and a separate error tracker.\n\nUmami includes funnels, error issues and replays for free on your own server, though it leaves out feature flags and only tracks daily retention after a first visit.",
   grid: {
@@ -135,7 +137,7 @@ export const amplitude: GuideData = {
         id: "replay-masking",
         name: "Hide private details in replays",
         values: ["verified", "verified", "verified"],
-        note: "Check text and form fields separately before you record a form. Umami masks all form fields by default, and its strict level masks all page text too.",
+        note: "**Umami masks all form fields by default.** Its strict level masks all page text too.",
         sources: [
           "https://amplitude.com/docs/session-replay/manage-privacy-settings-for-session-replay",
           "https://posthog.com/docs/session-replay/privacy",
@@ -245,7 +247,7 @@ export const amplitude: GuideData = {
     ],
     [
       "Can PostHog and Umami hide private information in recordings?",
-      "**Yes, both can hide text and form fields.** Check those settings before you turn recording on. Amplitude has privacy settings for recordings too.",
+      "**Yes, both can hide text and form fields.** Amplitude has privacy settings for recordings too.",
       "PostHog’s replay privacy settings",
       "https://posthog.com/docs/session-replay/privacy",
     ],

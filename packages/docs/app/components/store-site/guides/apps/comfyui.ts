@@ -102,7 +102,7 @@ export const comfyui: AppGuide = {
     },
   },
   takeaway:
-    "**Choose ComfyUI if you repeat the same edits across a catalog** or need client pictures to stay on your computer. Try setting up one product shot and reusing the steps on another.\n\n**Keep Midjourney if you’d rather explore ideas from a prompt than choose models.** Before canceling the $10 monthly Basic plan, check that your computer can make the pictures you need.\n\nIf you want local generation with a simpler form and a guided starter model, InvokeAI is another free option.",
+    "**Choose ComfyUI if you repeat the same edits across a catalog** or need client pictures to stay on your computer. Saved workflows let you reuse the same steps across every shot.\n\n**Keep Midjourney if you’d rather explore ideas from a prompt than choose models.** Local generation needs Apple silicon and enough memory (16 GB recommended on a Mac) instead of Midjourney’s $10 monthly Basic plan.\n\nIf you want local generation with a simpler form and a guided starter model, InvokeAI is another free option.",
   feedback:
     "People like being able to save a recipe and change one step the next time they use it. The hard parts are learning how the boxes fit together and finding a model their computer can handle.",
   method: [
@@ -184,7 +184,7 @@ export const comfyui: AppGuide = {
         },
         {
           text: [
-            "Keep the original photo, models and add-ons alongside the PNG, since the workflow only tells ComfyUI which files to use. Strip the metadata from shared copies if you want your prompts and settings to stay private.",
+            "The saved PNG stores only the workflow graph, not the source photo, models or add-ons it points to. Strip the metadata from shared copies if you want your prompts and settings to stay private.",
           ],
         },
         {
@@ -206,7 +206,7 @@ export const comfyui: AppGuide = {
         },
         {
           text: [
-            "Check the results before posting them because a square crop that suits shoes might cut the handles off a handbag. On a 16 GB Mac, generating four images in a row can take over six minutes, so plan around your hardware speed.",
+            "A square crop that suits shoes can cut the handles off a handbag. On a 16 GB Mac, generating four images in a row can take over six minutes.",
           ],
         },
       ],
@@ -278,7 +278,7 @@ export const comfyui: AppGuide = {
     ],
     [
       "Can I sell pictures I make in ComfyUI?",
-      "**ComfyUI itself is open source, so the model’s license decides.** Some open models restrict commercial use, so check the terms of each model you download. For Midjourney, read its current terms before selling anything.",
+      "**ComfyUI itself is open source, so the model’s license decides.** Some open models restrict commercial use, and Midjourney sets its commercial rules in its terms.",
       "Midjourney's terms",
       "https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service",
     ],
@@ -300,7 +300,7 @@ export const comfyui: AppGuide = {
     ],
     bad: [
       "**Templates still take setup.** A missing model can mean downloading several gigabytes.",
-      "**Try a short clip before planning a video project.** One user ran out of graphics memory just loading a video.",
+      "**Video generation demands heavy graphics memory.** One user ran out of graphics memory just loading a video, and another spent over an hour making nine seconds on a 64 GB MacBook Pro.",
       "**Comfy Cloud costs extra.** Compare its price with your Midjourney subscription if your computer can’t handle the job.",
       "**Avoid updates just before a deadline.** A Windows user reported problems after updating ComfyUI.",
     ],

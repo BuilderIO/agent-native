@@ -45,8 +45,8 @@
       "t": "**No puedes vincular pantallas en un prototipo.** Puedes usar auto layout, componentes y variables, pero las salas en directo y las bibliotecas alojadas no están disponibles."
     },
     "rev:openpencil:takeaway": {
-      "h": "30ec72cf568c",
-      "t": "**Elige OpenPencil para hacer pequeños cambios y exportar** archivos locales de Figma sin tener una cuenta. Revisa el texto en Figma antes de volver a enviarlo.\n\nSigue usando Figma para crear prototipos, usar plugins y compartir bibliotecas."
+      "h": "7c3fdfde82ec",
+      "t": "**Elige OpenPencil para ediciones pequeñas y exportaciones** desde archivos Figma locales sin una cuenta, aunque los diseños complejos aún pueden cambiar.\n\nQuédate con Figma para prototipos, complementos y bibliotecas compartidas."
     },
     "rev:openpencil:feedback": {
       "h": "8d80afced0d4",
@@ -77,8 +77,8 @@
       "t": "**Los clientes no pueden hacer clic para recorrer un flujo.** Los botones y menús pueden responder en una vista previa y puedes presentar diapositivas, pero para enlazar pantallas completas usa Figma o FigCraft."
     },
     "rev:openpencil:v.bad[1]": {
-      "h": "f0fe77ad58ae",
-      "t": "**Revisa el diseño en Figma antes de darlo por bueno.** Los archivos que se veían distintos en OpenPencil a menudo volvían a verse bien en Figma."
+      "h": "edc560eeea5c",
+      "t": "**La vista propia de OpenPencil puede verse mal aunque el archivo guardado esté bien.** Los 11 archivos que pudimos juzgar se veían diferentes dentro de OpenPencil, mientras que 19 de 20 copias devueltas coincidieron al volver a Figma."
     },
     "rev:openpencil:v.bad[2]": {
       "h": "fc3eb113b37c",
@@ -173,8 +173,8 @@
       "t": "Qué debe hacer"
     },
     "rev:openpencil:compat.table.takeaway": {
-      "h": "8bbbd44a8061",
-      "t": "Use Guardar como y vuelva a comprobar en Figma cualquier archivo .fig complejo antes de enviárselo a un compañero."
+      "h": "fd66507ffbee",
+      "t": "**19 de 20 copias devueltas coincidieron en Figma**, aunque todo diseño que pudimos juzgar se veía diferente dentro de OpenPencil."
     },
     "rev:openpencil:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,8 +189,8 @@
       "t": "19 de 20 coincidían en Figma"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "c2e47da98fd2",
-      "t": "Figma volvió a abrir las 20 copias sin problemas, y **19 coincidieron aparte de la edición**. Los archivos suelen verse distintos dentro de la propia OpenPencil, y un diseño grande puede agotar el tiempo en Linux."
+      "h": "53dcbc3360cf",
+      "t": "Figma reabrió las 20 copias sin problemas, y **19 coincidieron aparte de la edición**. Todo diseño que pudimos juzgar al abrir se veía diferente dentro de OpenPencil, y uno agotó el tiempo en Linux."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -213,12 +213,12 @@
       "t": "¿Se puede cambiar el texto de un archivo de Figma?"
     },
     "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
-      "h": "f4ac1bb4b1d8",
-      "t": "**OpenPencil funciona bien para cambios rápidos de texto.** Las ediciones de texto siguen siendo editables cuando el archivo vuelve a Figma."
+      "h": "5d3aa07b6f4c",
+      "t": "**OpenPencil funciona bien para cambios rápidos de texto.** Cada título modificado siguió siendo editable cuando nuestras copias volvieron a Figma."
     },
     "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
-      "h": "4d1493af8f17",
-      "t": "Comprueba el diseño final en Figma, porque los archivos pueden verse distintos en OpenPencil. Las fuentes ausentes o sustituidas (cinco en la pantalla de abajo) pueden desplazar los saltos de línea."
+      "h": "789857b12bcc",
+      "t": "Los archivos pueden verse distintos en OpenPencil que en Figma, y las fuentes faltantes o sustituidas pueden alterar los saltos de línea."
     },
     "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
       "h": "8def77b8f98f",
@@ -269,42 +269,6 @@
       "t": ", "
     },
     "rev:openpencil:story:design-system.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
-    "rev:openpencil:story:spacing.heading": {
-      "h": "d3aaf5cc0b3a",
-      "t": "¿Dónde están los controles de espaciado?"
-    },
-    "rev:openpencil:story:spacing.b[0].t[0]": {
-      "h": "51666d4582eb",
-      "t": "**Figma indica el espacio entre elementos y el margen interior que los rodea.** OpenPencil usa iconos para ambos, lo que puede ralentizarte mientras aprendes a usarlo."
-    },
-    "rev:openpencil:story:spacing.b[1].t[0]": {
-      "h": "3908ac710daf",
-      "t": "No hemos comprobado si cambiar los valores de espaciado produce el mismo diseño en ambas apps."
-    },
-    "rev:openpencil:story:spacing.b[2].img[0].alt": {
-      "h": "8b1c8c6a051e",
-      "t": "El panel de diseño automático de Figma etiqueta Gap y Padding. Ambos están a cero."
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].alt": {
-      "h": "2395c3f46ce4",
-      "t": "La aplicación para Mac de OpenPencil muestra iconos junto a los campos de espaciado, todos a cero."
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].detail": {
-      "h": "8b3795aa2539",
-      "t": "Mac"
-    },
-    "rev:openpencil:story:spacing.credit[0]": {
-      "h": "4d0b5206c28b",
-      "t": "IT-Wallet de Designers Italia"
-    },
-    "rev:openpencil:story:spacing.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:openpencil:story:spacing.credit[2]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
@@ -461,8 +425,8 @@
       "t": "La IA de Figma tiene un límite de créditos. OpenPencil documenta un chat con IA que no hemos probado."
     },
     "rev:openpencil:note:own-ai": {
-      "h": "eba281177578",
-      "t": "OpenPencil funciona con una cuenta de IA de pago propia, o con tu plan de ChatGPT en la aplicación de escritorio. Figma enumera modelos de IA y límites de créditos, pero las páginas que revisamos no dicen si puedes conectar tu propia cuenta de IA."
+      "h": "7ac86d30afe1",
+      "t": "OpenPencil funciona con una cuenta de IA de pago propia, o con tu plan de ChatGPT en la aplicación de escritorio. Puedes conectar un agente de IA externa para editar diseños de Figma. No pudimos confirmar que puedas usar tu propia cuenta con la IA integrada de Figma."
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",
@@ -473,8 +437,8 @@
       "t": "OpenPencil funciona directamente con archivos locales de Figma. Use Guardar como para conservar el original."
     },
     "rev:openpencil:note:save-figma": {
-      "h": "8addeb8e626b",
-      "t": "Revisa los diseños complejos en Figma antes de enviarlos de vuelta."
+      "h": "c144b637cab1",
+      "t": "Los colores, el texto y partes de los componentes pueden cambiar en diseños complejos."
     },
     "rev:openpencil:note:components": {
       "h": "7ed32cc3e590",
@@ -603,6 +567,46 @@
     "rev:openpencil:story:developer-handoff.b[4].t[0]": {
       "h": "08ffd4965008",
       "t": "**OpenPencil necesita una configuración aparte para MCP.** Tanto Figma como OpenPencil ofrecen servidores MCP que pueden enviar un diseño a un asistente de programación con IA."
+    },
+    "rev:openpencil:story:returned-to-figma.heading": {
+      "h": "b6500210c9e4",
+      "t": "¿Vuelve intacto un archivo editado a Figma?"
+    },
+    "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
+      "h": "c89ef18ca23a",
+      "t": "**Los archivos que se ven distintos dentro de OpenPencil a menudo vuelven a verse bien en Figma.** Figma abrió nuestras 20 copias guardadas con los encabezados aún editables, y 19 coincidían con el original aparte de la edición."
+    },
+    "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
+      "h": "7f076ae13f39",
+      "t": "La vista propia de OpenPencil es su punto débil. Los 11 diseños que pudimos valorar se veían distintos al abrirlos, con problemas como cuadros grises, un logotipo ausente y ciclistas convertidos en siluetas negras."
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
+      "h": "454c605c5baa",
+      "t": "La página original de IT-Wallet abierta en Figma, con el encabezado azul, el título y tres botones"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].detail": {
+      "h": "0682c5f2076f",
+      "t": "original"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].alt": {
+      "h": "17a5d0497544",
+      "t": "La copia guardada de IT-Wallet en OpenPencil reabierta en Figma, con el mismo encabezado, título, botones y nota para desarrolladores"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].detail": {
+      "h": "b17e613b4ae2",
+      "t": "copia reabierta en Figma"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "IT-Wallet de Designers Italia"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openpencil:story:returned-to-figma.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
     }
   }
 }

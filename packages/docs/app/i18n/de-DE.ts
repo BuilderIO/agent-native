@@ -1276,6 +1276,9 @@ const deDE = {
     photocraftIntro:
       "Bearbeite Fotos mit Ebenen und Masken. Ergänze PhotoCraft in Agent-Native um eine verschiebbare Trennlinie, um deine Änderungen mit einer früheren Version zu vergleichen.",
     modDetail: {
+      modRequest:
+        "Bitten Sie Ihren Agenten: „Füge die Mod {{mod}} zu {{app}} hinzu.“",
+      customizeQuestion: "Kann ich die App anpassen?",
       about: "Über {{app}}",
       more: "Weitere Mods für {{app}}",
       alternativeInfo:
@@ -2014,6 +2017,10 @@ const deDE = {
     viewAllApps: "Alle Apps anzeigen",
   },
   homepage: {
+    apps: {
+      title: "Mit Agent-Native gebaute Apps",
+      compare: "Vergleich mit Next.js, Remix und Astro",
+    },
     hero: {
       title: "Das Framework für Apps, die sich jedem Nutzer anpassen",
       bodyLine1:
@@ -4204,7 +4211,6 @@ const deDE = {
   nav: {
     mods: "Mods",
     cli: "CLI",
-    customFrontend: "Eigene Oberfläche",
     legacyApps: "Alte Apps",
     headlessApps: "Apps ohne Oberfläche",
     modStart: "Schnellstart",
@@ -4361,7 +4367,7 @@ const deDE = {
     workspaceGovernance: "Workspace-Governance",
     recurringJobs: "Wiederkehrende Jobs",
     automations: "Automatisierungen",
-    modYourApp: "Eigene App modden",
+    compareFrameworks: "Frameworks vergleichen",
     dataPrograms: "Datenprogramme",
     multiAppWorkspaces: "Multi-App-Workspaces",
     onboardingApiKeys: "Onboarding und API-Schlüssel",
@@ -4533,8 +4539,6 @@ const deDE = {
     sourceLink: "kostenlos und Open Source",
   },
   speed: {
-    imageShrinkersTimed:
-      "Wir haben Squoosh und MAZANOKE mit einem 51-Megapixel-Foto gemessen, und die PNG-Aufgabe entscheidet über beide Geschwindigkeitsnoten. Squoosh brauchte etwa 2 Sekunden und MAZANOKE etwa 1 Minute und 45 Sekunden, aber Squoosh behält jeden Bildpunkt, während MAZANOKE die Farben reduziert. Ohne diese Aufgabe bekäme Squoosh ein C und MAZANOKE ein A. Gemessen haben wir squoosh.app, nicht die leicht angepasste Kopie, die unser „Holen“-Button installiert. TinyPNG war nicht Teil dieses Tests.",
     pictureAppsTimed:
       "Unsere Bewertungen für die Geschwindigkeit von InvokeAI und ComfyUI vergleichen nur diese beiden Apps, mit demselben Modell auf demselben Mac. Jedes Bild dauerte in beiden trotzdem mindestens eine Minute. Gemessen haben wir ComfyUI aus dem öffentlichen Code des Herstellers vom 16. Dezember 2026, nicht die angepasste Kopie, die unser „Holen“-Button installiert. Midjourney war nicht Teil dieses Tests.",
     separateTests:

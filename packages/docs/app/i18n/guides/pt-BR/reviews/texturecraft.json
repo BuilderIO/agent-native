@@ -41,8 +41,8 @@
       "t": "**Mantenha o Painter se seu estúdio compartilha projetos SPP ou materiais SBSAR ajustáveis do Designer.** O TextureCraft usa seu próprio formato de projeto.\n\nO Painter também aceita configurações de cor OpenColorIO. O TextureCraft mostra a configuração, mas a deixa desativada."
     },
     "rev:texturecraft:takeaway": {
-      "h": "c2e84cc34c53",
-      "t": "**Experimente o TextureCraft em um novo objeto** se quiser pintar e mascarar materiais de graça. Ele ainda está em fase alfa, então escolha algo que você possa refazer.\n\nUse um modelo do tamanho com que você costuma trabalhar, reabra o projeto salvo e confira uma exportação no aplicativo que você usa.\n\n**Continue com o Painter** se sua equipe troca arquivos SPP, ajusta materiais SBSAR ou depende do OpenColorIO. Uma pasta de imagens exportadas não oferece esses controles de edição."
+      "h": "381a432c19be",
+      "t": "**O TextureCraft serve para props novos** quando você quer camadas e máscaras familiares de graça. Ele ainda está em alfa e seu formato de projeto pode mudar, então texturas finalizadas são mais seguras do que depender apenas de projetos salvos.\n\n**Continue com o Painter** se sua equipe troca arquivos SPP, ajusta materiais SBSAR ou depende do OpenColorIO. Uma pasta de imagens exportadas não pode dar esses controles de edição a você."
     },
     "rev:texturecraft:feedback": {
       "h": "be52d520875c",
@@ -69,16 +69,16 @@
       "t": "**Experimente primeiro no navegador.** Essa é a edição instalada pelo Get, e os apps separados para desktop também são gratuitos."
     },
     "rev:texturecraft:v.bad[0]": {
-      "h": "3e9409e72336",
-      "t": "**Confira se ele inicia no seu PC.** Um usuário do Windows relatou falhas ao iniciar em versões anteriores, antes de os desenvolvedores desativarem uma verificação de memória que suspeitavam ser a causa."
+      "h": "fae53cf9af98",
+      "t": "**Versões anteriores para Windows tiveram travamentos na inicialização.** Um usuário do Windows relatou travamentos ao iniciar antes de os desenvolvedores desativarem uma verificação de memória que eles suspeitavam."
     },
     "rev:texturecraft:v.bad[1]": {
       "h": "fe9a2c1131f3",
       "t": "**Mantenha o Painter para sua biblioteca de materiais.** Não encontramos nenhuma forma documentada de importar os materiais SBSAR ajustáveis da Adobe."
     },
     "rev:texturecraft:v.bad[2]": {
-      "h": "55d2a9881297",
-      "t": "**Os arquivos de projeto próprios do app podem mudar.** Quem desenvolve o TextureCraft o descreve como alfa e ainda não definiu o formato. Exporte as texturas finalizadas além de salvar o projeto."
+      "h": "ffa4b1b6c58d",
+      "t": "**Os próprios arquivos de projeto podem mudar.** Os desenvolvedores do TextureCraft o chamam de alfa e ainda não definiram o formato, então projetos salvos não têm garantia de continuar legíveis."
     },
     "rev:texturecraft:win.alt": {
       "h": "5c4487945461",
@@ -257,16 +257,12 @@
       "t": "Posso pintar à mão diretamente no modelo?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "803b01c35bfa",
-      "t": "**Bom para colocar marcas, mas experimente sua própria caneta antes de depender disso.** Você pode pintar na textura plana e ver onde o traço cai no modelo.\n\nMarcas pintadas na textura plana passam para os mapas exportados de cor e rugosidade. O TextureCraft também suporta pintar através das emendas diretamente no modelo sem marcar o verso.\n\n**O suporte à caneta é mais novo que o do Painter.** As notas de lançamento do TextureCraft descrevem suporte à pressão no Mac e no Linux, mas seu guia o exclui em navegadores para desktop.\n\nUma pessoa diz que é difícil mudar o tamanho do pincel com uma caneta sem também mudar a dureza. A Adobe documenta pressão para tamanho e fluxo no Painter.\n\nNão testamos uma mesa digitalizadora em nenhum dos apps."
+      "h": "5ae344f504d9",
+      "t": "**Bom para colocar marcas na textura plana, embora não tenhamos testado uma mesa digitalizadora.** Você pode pintar na textura plana e ver onde o traço cai no modelo.\n\nUma marca que pintamos na textura plana foi transferida para os mapas de cor e rugosidade exportados. O TextureCraft também descreve pintar diretamente no modelo através das seams sem marcar o verso.\n\n**O suporte a caneta é mais novo que o do Painter.** As notas de versão do TextureCraft descrevem suporte a pressão no Mac e Linux, mas seu guia o exclui em navegadores de desktop.\n\nUma pessoa afirma que é difícil mudar o tamanho do pincel com uma caneta sem também mudar a dureza. A Adobe documenta pressão para tamanho e fluxo no Painter.\n\nNão testamos uma mesa digitalizadora em nenhum dos apps."
     },
     "rev:texturecraft:story:painting-by-hand.img[0].alt": {
       "h": "cf92c8009750",
       "t": "Uma flor de giz de cera vermelha e verde pintada na lateral de uma TV no TextureCraft"
-    },
-    "rev:texturecraft:story:painting-by-hand.img[1].alt": {
-      "h": "84b1a8d5dacd",
-      "t": "Respingos de cor em uma máquina de pintura verde no Substance 3D Painter"
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
@@ -301,8 +297,8 @@
       "t": "Vou perder meu trabalho se o TextureCraft travar?"
     },
     "rev:texturecraft:qa[1][1]": {
-      "h": "b849d06157ae",
-      "t": "**Salve cópias enquanto trabalha.** As opções de recuperação descritas nas notas de versão do 0.7.4 são mais recentes que a edição instalada pelo Get, e não as testamos."
+      "h": "b79823352f52",
+      "t": "**A recuperação após falha não foi verificada aqui.** As opções de recuperação descritas nas notas de versão da 0.7.4 são mais novas que a edição que o Get instala, e não as testamos."
     },
     "rev:texturecraft:qa[1][2]": {
       "h": "66c7115e5999",
@@ -337,8 +333,8 @@
       "t": "Qual é o tamanho dos projetos do TextureCraft?"
     },
     "rev:texturecraft:qa[4][1]": {
-      "h": "71f465a7e341",
-      "t": "**Reserve espaço para os arquivos do projeto e também para as imagens exportadas.** Um usuário relatou que um projeto com quatro grandes blocos de textura e algumas camadas ultrapassou 1 GB no TextureCraft 0.3. Não medimos o tamanho dos projetos na versão atual."
+      "h": "e0427018979e",
+      "t": "**Arquivos de projeto podem passar de 1 GB.** Um usuário relatou um projeto com quatro tiles grandes de textura e algumas camadas que passou de 1 GB no TextureCraft 0.3, e não medimos tamanhos de projeto na versão atual."
     },
     "rev:texturecraft:qa[4][2]": {
       "h": "0fe293652dc2",

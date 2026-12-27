@@ -41,8 +41,8 @@
       "t": "**桌面應用程式要錢。**Microsoft 365 Personal 每月 $9.99。你能免費在網頁使用 Excel。"
     },
     "alt:excel:orig.rev.bad[2]": {
-      "h": "8e6a235714a2",
-      "t": "**在 Mac 上檢查 Windows 巨集。**一位 Excel 使用者說，一本在 Windows 上能執行的工作簿，在 Mac 上開啟後巨集沒有執行，也沒有錯誤。"
+      "h": "1d5aadfa54e3",
+      "t": "**巨集在 Mac 上可能會無聲失敗。** 一位 Excel 使用者表示，一個在 Windows 上可執行的工作簿在 Mac 上開啟後，巨集沒有執行，也沒有顯示錯誤。"
     },
     "alt:excel:orig.rev.q[0].text": {
       "h": "0d2c445c4069",
@@ -101,8 +101,8 @@
       "t": "**它不那麼急著變成日期。**測試中零件號 1-2 在 Calc 中仍是文字。Mac 版 Excel 和 GenOffice Sheets 則把它當日期。"
     },
     "alt:excel:app:libreoffice.rev.bad[0]": {
-      "h": "abd76588c6a2",
-      "t": "**請保留原始檔，並在 Excel 中檢查副本。**大多數活頁簿在兩個應用程式中都無法同時保留編輯內容和版面配置。"
+      "h": "6e66719c94e0",
+      "t": "**20 份工作簿中只有七份**在 Calc 和 Excel 中都保留了我們的編輯且外觀正確。"
     },
     "alt:excel:app:libreoffice.rev.bad[1]": {
       "h": "e3c19b2ce735",
@@ -145,8 +145,8 @@
       "t": "LibreOffice Calc 真的能執行 Excel 巨集嗎？"
     },
     "alt:excel:app:libreoffice.rev.qa[1].a": {
-      "h": "8ac0d7a6a5ea",
-      "t": "**有些可以。**LibreOffice 表示支援部分 Excel 巨集語言，而哪些內容可以執行則取決於您的安全性設定。\n\n在我們測試的一個活頁簿中，指令碼在 LibreOffice 修改並儲存檔案後，巨集仍然存在，但 LibreOffice 重寫了檔案中存放巨集的部分。請保留原始檔，因為我們尚未確認這些巨集在 Excel 中仍可執行。"
+      "h": "a24300dd90d1",
+      "t": "**有些可以。** LibreOffice 表示它支援部分 Excel 巨集語言，你的安全設定決定了哪些內容可以執行。\n\n在指令碼於 LibreOffice 中修改並儲存的一份工作簿中，巨集還在，但 LibreOffice 已重寫檔案的該部分。我們尚未檢查它們在 Excel 中是否仍能執行。"
     },
     "alt:excel:app:libreoffice.rev.qa[1].sources[0]": {
       "h": "b7a72b8b24d8",
@@ -233,8 +233,8 @@
       "t": "**你可以補上缺少的東西。**挑現成模組，或描述一項修改，請代理程式替你建立。"
     },
     "alt:excel:app:gridcraft.rev.bad[0]": {
-      "h": "7fa84a2923b4",
-      "t": "**請在 Excel 中檢查圖片和樞紐分析表欄位。**我們編輯的 20 個活頁簿都保留了修改內容，但只有 6 個在兩款應用程式中看起來都正常。有位使用者遇到活頁簿修復提示，該活頁簿含有圖片。"
+      "h": "6d29e59d51da",
+      "t": "全部 20 份工作簿都保留了我們的編輯，但 **只有六份在兩款應用程式中都外觀正確**。一位使用者看到一份含圖片的工作簿出現修復提示。"
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
       "h": "616b88f02b0c",
@@ -285,8 +285,8 @@
       "t": "我自己的字型會出現在 GridCraft 中嗎？"
     },
     "alt:excel:app:gridcraft.rev.qa[0].a": {
-      "h": "61cc8953b766",
-      "t": "可能還不會。Windows 和 Linux 上的人說，無論裝多少字型，字型清單只顯示一小組常見字型。若你的工作簿用了公司字型，請先試副本。"
+      "h": "804f079841e1",
+      "t": "也許還不行。Windows 和 Linux 使用者表示，無論安裝了多少字型，字型清單都只顯示一小組常見字型。"
     },
     "alt:excel:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "43c4e94b4507",
@@ -305,8 +305,8 @@
       "t": "GridCraft 會保留我檔案中的巨集嗎？"
     },
     "alt:excel:app:gridcraft.rev.qa[1].a": {
-      "h": "c150c94f1dfa",
-      "t": "**請保留原始活頁簿。**網頁編輯器將我們的計算器儲存為 .xlsx 檔案，但沒有保留巨集。\n\n命令列工具在可編輯的檔案中保留了巨集，但遇到受保護的工作表就無法繼續。我們沒有檢查桌面視窗，也沒有在 Excel 中執行儲存後的巨集。"
+      "h": "ba89a22ceb7d",
+      "t": "網頁編輯器將我們的計算機儲存為 .xlsx 檔案時 **並未包含其巨集**。\n\n命令列工具在我們能編輯的檔案中保留了巨集，但拒絕存取受保護的工作表。我們沒有檢查桌面視窗，也沒有在 Excel 中執行儲存的巨集。"
     },
     "alt:excel:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -317,8 +317,8 @@
       "t": "哪些 Excel 功能在 GridCraft 保存後不保留？"
     },
     "alt:excel:app:gridcraft.rev.qa[2].a": {
-      "h": "dc64e87bed46",
-      "t": "**如果您會用切片器或時間表，請先使用副本。** GridCraft 儲存時會移除這兩項功能，也可能移除部分色階、圖示集、資料橫條設定和圖表設定。\n\n有些檔案會保留 Power Pivot 資料，但您無法在 GridCraft 中編輯或重新整理這些資料。"
+      "h": "c2a4f4dc7ea8",
+      "t": "**GridCraft 儲存時會捨棄切片器和時間軸。** 它也可能捨棄部分色彩分級、圖示集、資料列設定和圖表設定。\n\n部分檔案保留了 Power Pivot 資料，但你無法在 GridCraft 中編輯或重新整理它。"
     },
     "alt:excel:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "021f8f355112",
@@ -349,8 +349,8 @@
       "t": "GenOffice Sheets 中開啟的銷售儀表板，包含圖表和資料條"
     },
     "alt:excel:app:genoffice.rev.intro": {
-      "h": "aec7bb76a941",
-      "t": "GenOffice Sheets 把熟悉的 Excel 版面與 AI 助理配在一起。它才推出幾個月，所以請備份。"
+      "h": "0c3b56e8f2e0",
+      "t": "GenOffice Sheets 將熟悉的 Excel 版面與 AI 助理結合在一起。它推出才幾個月。"
     },
     "alt:excel:app:genoffice.rev.good[0]": {
       "h": "fd9db1234f11",
@@ -361,8 +361,8 @@
       "t": "**它小心處理 CSV 檔案中的代碼。**1-2 保持原樣，00123 保住了零。手動輸入不同：1-2 會變成日期，00123 失去零。"
     },
     "alt:excel:app:genoffice.rev.bad[0]": {
-      "h": "5714e362f128",
-      "t": "**在 Excel 中檢查副本。** 大多數儲存的副本在 Excel 中看起來正確回來，不過少於一半在 GenOffice Sheets 本身看起來正確。"
+      "h": "1342fd87ad41",
+      "t": "大多數儲存的複本存回 Excel 後外觀正確，但 **不到一半在 GenOffice Sheets 本身中看起來正確**。"
     },
     "alt:excel:app:genoffice.rev.bad[1]": {
       "h": "84e51c22b020",
@@ -565,8 +565,8 @@
       "t": "在 Microsoft Excel 中開啟的 Microsoft Project Planner 範本"
     },
     "orig:excel:perf.summary": {
-      "h": "db43eeb5f8e6",
-      "t": "**GridCraft 與 Calc 將等待大型排序的時間從 Excel 的近十秒縮短到三秒以下。** Calc 重新計算與篩選也最快。\n\nExcel 儲存活頁簿與重新整理樞紐分析表最快。"
+      "h": "df7001cf8c6e",
+      "t": "**GridCraft 和 Calc 對大型工作簿的排序速度遠比 Excel 快。** Calc 的重新計算和篩選也最快。\n\nExcel 儲存工作簿和重新整理 PivotTable 的速度最快。"
     },
     "orig:excel:perf.scope": {
       "h": "4f06e3783db3",
@@ -613,8 +613,8 @@
       "t": "您的 Excel 活頁簿看起來會一樣嗎？"
     },
     "orig:excel:st:project-planner.body": {
-      "h": "698fd15d8c7e",
-      "t": "**請檢查最依賴格式設定的活頁簿。** 在 Microsoft 的 Project Planner 中，Calc 保留了進度橫條，但把有條紋的橫條填滿了。\n\nGenOffice Sheets 保留數字，卻遺失了所有橫條，期間選取器也變成黑色。用它的命令列工具儲存的大多數副本，在 Excel 中看起來都正常；請先在 Excel 中重新開啟檔案，再確認格式是否真的遺失。"
+      "h": "089d2e505aad",
+      "t": "**進度列可能會改變或消失。** 在 Microsoft 的 Project Planner 中，Calc 保留了進度列，但將斜紋進度列填滿了。\n\nGenOffice Sheets 保留了數字，卻遺失了所有進度列，期間選擇器還變成了黑色。透過其命令列工具儲存的大多數複本在 Excel 中外觀正確。"
     },
     "orig:excel:st:project-planner.img[0].alt": {
       "h": "bd913c8b50ae",
@@ -653,8 +653,8 @@
       "t": "還能建立樞紐分析表嗎？"
     },
     "orig:excel:st:pivottable-totals.body": {
-      "h": "3dcbe6ea5210",
-      "t": "**GridCraft 在 Mac 上與 Excel 按區域和月份計算的銷售總額相符。** 圖片顯示 Get 安裝的網頁編輯器。\n\nExcel 會自動把日期分組。在 GridCraft 裡，把日期移至「欄」並選擇 Group by Months（依月份分組）。\n\n**分享之前，請重新打開副本。** 我們的 Mac PivotTable 在 Excel 中保留了數字，但遺失了美元符號。\n\nCalc 重新整理並更新了我們的 PivotTable。12 月 22 日，GenOffice Sheets 拒絕重新整理它，因為有 120,000 列的工作簿太大，無法完整載入。Univer 的免費 Quick pivot 模組可以建立一次性的彙總。"
+      "h": "19d19257727c",
+      "t": "**GridCraft 在 Mac 上與 Excel 在各區域和月份的銷售總額一致。** 圖中顯示的是 Get 安裝的網頁編輯器。\n\nExcel 會自動將日期分組。在 GridCraft 中，請將日期移至 Columns，並選擇 Group by Months。\n\n我們的 Mac PivotTable 在 Excel 中保留了數字，卻 **遺失了美元符號**。\n\nCalc 重新整理了我們的 PivotTable。12 月 22 日，GenOffice Sheets 拒絕重新整理它，因為有 120,000 列的工作簿太大，無法完整載入。\n\nUniver 的免費 Quick pivot 模組可製作一次性摘要。"
     },
     "orig:excel:st:pivottable-totals.img[0].alt": {
       "h": "0503b3f38118",
@@ -869,8 +869,8 @@
       "t": "Excel 最好的免費替代品是什麼？"
     },
     "cmp:excel:qa[0][1]": {
-      "h": "cb9d6a141f8a",
-      "t": "**LibreOffice Calc 涵蓋了最多 Excel 功能**，GridCraft 則看起來、用起來最像 Excel。若你來回寄工作簿，先在 Excel 中檢查一份儲存的副本。"
+      "h": "dfb7247a0b7c",
+      "t": "**LibreOffice Calc 涵蓋的 Excel 功能最多**，而 GridCraft 的外觀與操作方式最像 Excel。我們試用的三款編輯器中，每款都有不到一半的工作簿同時保留我們的編輯，並在兩款應用程式中都外觀正確。"
     },
     "cmp:excel:qa[0][2]": {
       "h": "27c882d05cdd",
@@ -881,8 +881,8 @@
       "t": "我能保留我的 Excel 巨集嗎？"
     },
     "cmp:excel:qa[1][1]": {
-      "h": "7048489b0028",
-      "t": "**若你倚賴巨集，就保留原本的工作簿。** LibreOffice Calc 可以運行某些 Excel 巨集，GenOffice Sheets 和 GridCraft 無法運行它們（不過在我們的檢查中，儲存的副本保留了巨集程式碼）。"
+      "h": "a2c63a6ef9c8",
+      "t": "**Calc 可以執行部分 Excel 巨集。** GenOffice Sheets 和 GridCraft 無法執行巨集。\n\n兩款命令列工具在儲存的 .xlsm 檔案中都保留了巨集程式碼。GridCraft 的網頁編輯器將我們的計算機儲存為 .xlsx，並移除了其中的巨集。"
     },
     "cmp:excel:qa[1][2]": {
       "h": "48640bc5c6d2",
@@ -917,8 +917,8 @@
       "t": "我能把檔案傳回 Excel 使用者嗎？"
     },
     "cmp:excel:qa[4][1]": {
-      "h": "389a1ca98428",
-      "t": "**寄出之前，請先在 Excel 裡檢查副本。** 表格顯示有多少副本保留了我們的修改，而且在兩個應用程式裡看起來都正確。這些副本來自 GridCraft 網頁版、在 Calc 裡用指令碼建立的版本，以及 GenOffice Sheets 的命令列工具。Linux 速度測試中，我們用 GenOffice Sheets 的視窗儲存另一個工作簿。Univer 將 Excel 匯出列為付費功能。"
+      "h": "fb39436f8e69",
+      "t": "**儲存的檔案在 Excel 中開啟時，版面可能會不同。** 表格計算的是同時保留我們的編輯，並在兩款應用程式中都外觀正確的複本數量。\n\n這些複本來自 GridCraft 網頁版、Calc 中的指令碼，以及 GenOffice Sheets 的命令列工具。我們在 Linux 速度測試中使用 GenOffice Sheets 的視窗儲存了另一份工作簿。\n\nUniver 將 Excel 匯出列為付費功能。"
     },
     "cmp:excel:qa[4][2]": {
       "h": "b5c5a862d815",
@@ -1009,8 +1009,8 @@
       "t": "我們也計了啟動每款應用程式和開啟工作簿，但那些時間不計入評級，因為每款在自己的視窗尺寸開啟。其餘五項工作，全部視窗同尺寸。直到 12 月 23 日，開啟時間還計入。排除後 Excel 分數從 63.9 變 58.4，GridCraft 從 34.3 變 29.0，LibreOffice Calc 從 75.7 變 77.0。沒有字母改變。"
     },
     "alt:excel:compat.table.takeaway": {
-      "h": "6103a1ac5e86",
-      "t": "**寄出之前先在 Excel 中檢查儲存的副本**，因為即使改一個儲存格，也會重新儲存整個工作簿。"
+      "h": "7c470c257162",
+      "t": "**即使只修改一個儲存格，也會重新儲存整個工作簿。** 其他地方的版面可能會改變。"
     },
     "orig:excel:slides[1].alt": {
       "h": "2de4cbce5949",
@@ -1019,6 +1019,18 @@
     "cmp:excel:add[0].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893 得到 B，Ubuntu 的 LibreOffice Calc 24.2.7 得到 A。我們排除了公式與樞紐分析表，因為 12 月 22 日 GenOffice 沒有重新計算 Excel 活頁簿，也拒絕排序或重新整理其樞紐分析表。"
+    },
+    "alt:excel:app:libreoffice.slides[1].alt": {
+      "h": "c6d2d6db6c48",
+      "t": "LibreOffice Calc 與我們的 Margin 工作簿，匯率變更為 1.1 之後：Total margin 與 Visible net 公式已重新計算"
+    },
+    "alt:excel:app:libreoffice.slides[1].caption": {
+      "h": "0a7e3815cb1a",
+      "t": "匯率變更為 1.1 之後的 Calc，總計已重新計算。"
+    },
+    "alt:excel:cred[1].text": {
+      "h": "705aa41cbe8e",
+      "t": "LibreOffice Calc 重新計算圖片：我們的測試工作簿在 Calc 中的畫面，2026 年 12 月，從較大的截圖裁切至 Calc 視窗範圍。"
     }
   }
 }

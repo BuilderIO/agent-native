@@ -21,8 +21,8 @@
       "t": "Ableton Live lässt Sie neue Kombinationen von Clips ausprobieren, während der Beat weiterläuft. Aufnehmen, Instrumente, Effekte und Automation sind alle hier, und **Sie können es kaufen, statt es zu mieten**. Sie können auch VST-Plugins verwenden."
     },
     "alt:ableton-live:orig.bad": {
-      "h": "b0e4991f0b62",
-      "t": "**Live Intro stoppt bei 16 Tracks.** Zählen Sie Schlagzeug, Hintergrundgesang und andere Teile, die Sie gesondert mischen möchten, bevor Sie es kaufen."
+      "h": "af7a4df4f0c5",
+      "t": "**Live Intro endet bei 16 Spuren.** Separate Spuren für Schlagzeug, Hintergrundgesang und Synths füllen dieses Limit schnell."
     },
     "alt:ableton-live:orig.slides[0].alt": {
       "h": "67ecce9ea9c8",
@@ -53,8 +53,8 @@
       "t": "**Die Einstiegs-Edition hat eine niedrige Track-Grenze.** Live Intro stoppt bei 16 Tracks, was schnell voll wird, wenn Sie Schlagzeug und Stimmen gesondert mischen."
     },
     "alt:ableton-live:orig.rev.bad[1]": {
-      "h": "3241edb95590",
-      "t": "**Live-Latenz kann Ausführende überraschen.** Ein Gitarrist hörte genug Verzögerung durch Live, um zu Pedalen zurückzukehren, testen Sie Ihr Interface also vor einer Show."
+      "h": "e3d2f691265d",
+      "t": "**Die Latenz in Live kann Musiker überraschen.** Ein Gitarrist hörte über Live genug Verzögerung, um zu Pedalen zurückzukehren."
     },
     "alt:ableton-live:orig.rev.q[0].text": {
       "h": "45ab05e0eb0a",
@@ -81,8 +81,8 @@
       "t": "Stürzt Ableton Live oft ab?"
     },
     "alt:ableton-live:orig.rev.qa[0].a": {
-      "h": "51a2511d7b9d",
-      "t": "**Ein einzelner Bericht sagt Ihnen nicht, wie oft Live abstürzt.** Ein Musiker berichtet, dass Live in fast jeder Session abstürzt.\n\nTesten Sie ein anspruchsvolles Set mit Ihren eigenen Plug-ins, bevor Sie sich auf der Bühne auf Live verlassen."
+      "h": "4db75e754c16",
+      "t": "**Ein einzelner Bericht sagt dir nicht, wie oft Live abstürzt.** Ein Musiker berichtet von Abstürzen in fast jeder Session, auch wenn wir keinen Stabilitätstest mit Live durchgeführt haben."
     },
     "alt:ableton-live:orig.rev.qa[0].sources[0]": {
       "h": "26a2664722ef",
@@ -197,8 +197,8 @@
       "t": "Kann ich einen Song in openDAW beginnen und ihn in Ableton Live fertigstellen?"
     },
     "alt:ableton-live:app:opendaw.rev.qa[0].a": {
-      "h": "c1a400a4aa2d",
-      "t": "**Importieren Sie einen Mix als Audiodatei in Live.** Sie können in Live Gesang darüber aufnehmen.\n\nBehalten Sie das openDAW-Projekt, wenn Sie die Noten ändern oder die Instrumente neu ausbalancieren möchten."
+      "h": "e9b925a574d7",
+      "t": "**Bringe einen Mix als Audio in Live.** Du kannst in Live einen Gesang darüber aufnehmen.\n\nAudioexporte fixieren den Mix, sodass Notenänderungen und Neuabmischungen im openDAW-Projekt bleiben."
     },
     "alt:ableton-live:app:opendaw.rev.qa[0].sources[0]": {
       "h": "4980b1d0e033",
@@ -349,8 +349,8 @@
       "t": "Aus Ableton Live exportieren"
     },
     "alt:ableton-live:compat.table.takeaway": {
-      "h": "34178b4b28fb",
-      "t": "Behalten Sie das Live Set **bis exportiertes Audio und MIDI Takt für Takt übereinstimmen**."
+      "h": "a02c765af7df",
+      "t": "**Keine der kostenlosen Apps öffnet Live Sets (.als).** Exportiere Audio für fertige Sounds und MIDI für Teile, die du neu schreiben willst."
     },
     "alt:ableton-live:compat.table.caption": {
       "h": "d9ea629efe59",
@@ -437,8 +437,8 @@
       "t": "Kann aus einem gehaltenen Akkord ein Muster aus einzelnen Noten werden?"
     },
     "orig:ableton-live:st:helio-arpeggios.body": {
-      "h": "fd961ce53eb8",
-      "t": "Live enthält einen Arpeggiator. **Helio braucht zuerst ein Muster.** Sie können eines aus ausgewählten Noten erstellen oder mit dem Mod Arpeggio patterns fünf hinzufügen. Probieren Sie es mit einem Akkord aus mindestens drei Noten aus. Mit Rückgängig wird der Akkord wiederhergestellt."
+      "h": "03f447d56503",
+      "t": "Live enthält einen Arpeggiator, während **Helio zuerst ein Muster braucht.** Du kannst eines aus ausgewählten Noten erstellen oder fünf mit der Mod Arpeggio patterns hinzufügen.\n\nJedes Muster gilt für einen Akkord aus mindestens drei Noten, und Undo stellt den ursprünglichen Akkord wieder her."
     },
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",

@@ -29,16 +29,16 @@
       "t": "**人们可以在想法所在的地方投票。** Miro 从 Starter 版起提供投票和计时器。你可以给大家几分钟，选出要讨论哪些建议。"
     },
     "alt:miro:orig.rev.bad[0]": {
-      "h": "7d7c2f03581b",
-      "t": "**邀请团队成员可能会涨你的账单。** Miro 的付费套餐按成员席位收费。把客户加进团队之前，先看看访客链接够不够用。"
+      "h": "b534d1b8f60d",
+      "t": "**邀请团队成员可能会让你的账单增加。** Miro 在付费套餐中按成员席位收费，即使对客户来说访客链接就够用。"
     },
     "alt:miro:orig.rev.bad[1]": {
       "h": "593474d22db4",
       "t": "**找旧想法可能要花更久。** 一位 Miro 用户说，在白板上找队友的画，比在文档里找文字要慢得多。"
     },
     "alt:miro:orig.rev.bad[2]": {
-      "h": "ed901ea00f94",
-      "t": "**免费版访客只能看，不能改。** Miro 从 Starter 版起才提供访客编辑。邀请客户往白板上加想法之前，先确认你的套餐。"
+      "h": "2642a9f14a47",
+      "t": "**访客在免费版只能查看。** Miro 声称从 Starter 起才支持访客编辑，所以在免费套餐中客户无法给画布添加想法。"
     },
     "alt:miro:orig.rev.q[0].text": {
       "h": "1453930b6b09",
@@ -133,20 +133,20 @@
       "t": "Excalidraw 是一款免费的白板工具，可与访客一起绘图。访客**无需注册，点击链接即可加入**。"
     },
     "alt:miro:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 里的一份发布计划。Build 方框被拖到右边又拖回来，箭头始终连着它。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中一个共享链接访问流程图。“Has access?” 菱形被向下拖动，与之绑定的三条箭头随之移动，随后撤销回到起点。"
     },
     "alt:miro:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 里的一份发布计划。Build 方框被拖到右边又拖回来，箭头始终连着它。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中一个共享链接访问流程图。“Has access?” 菱形被向下拖动，与之绑定的三条箭头随之移动，随后撤销回到起点。"
     },
     "alt:miro:app:excalidraw.slides[1].alt": {
-      "h": "9eff4aec2802",
-      "t": "Excalidraw 里两个被选中的圆角方框。点击蓝色描边色块，两个描边都变蓝；再点击黑色，又变回黑色。"
+      "h": "e49c9b436257",
+      "t": "Excalidraw 中两个带标签的组件框（共享对话框和权限检查）由一个箭头连接。选中两者并输入柔和的蓝色十六进制颜色值后，两者的轮廓和标签都会变为蓝色，随后撤销操作会恢复为炭灰色。"
     },
     "alt:miro:app:excalidraw.slides[1].clip.alt": {
-      "h": "9eff4aec2802",
-      "t": "Excalidraw 里两个被选中的圆角方框。点击蓝色描边色块，两个描边都变蓝；再点击黑色，又变回黑色。"
+      "h": "e49c9b436257",
+      "t": "Excalidraw 中两个带标签的组件框（共享对话框和权限检查）由一个箭头连接。选中两者并输入柔和的蓝色十六进制颜色值后，两者的轮廓和标签都会变为蓝色，随后撤销操作会恢复为炭灰色。"
     },
     "alt:miro:app:excalidraw.rev.intro": {
       "h": "c26b1a897e47",
@@ -169,8 +169,8 @@
       "t": "**工作坊得你自己主持。** Excalidraw 免费套餐没有投票或计时器，所以举手和看钟都得你自己来。"
     },
     "alt:miro:app:excalidraw.rev.bad[1]": {
-      "h": "d00946a3d2c7",
-      "t": "**每块白板存一个文件。** 免费版 Excalidraw 只在浏览器里保留一张图，清掉浏览器数据就可能把它删掉。Excalidraw 把在线文件夹放在 Plus 套餐里。"
+      "h": "226fcad381ee",
+      "t": "**Excalidraw 免费版在浏览器中只保留一份图形。** 清除浏览器数据可能会把它删掉；Excalidraw 把在线文件夹列在 Plus 中。"
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
       "h": "312da7966dae",
@@ -353,16 +353,16 @@
       "t": "换工具后，我还能继续编辑 Miro 白板吗？"
     },
     "alt:miro:compat.body": {
-      "h": "2724d92c9035",
-      "t": "**把做完的白板存一份副本用于分享**，然后在新工具里重新开始现场绘制。"
+      "h": "a84369702ccb",
+      "t": "**整个 Miro 画板不能以可编辑文件的形式转移。** Excalidraw 和 Mermaid Live Editor 都无法导入 Miro 画板，因此新的实时绘图只能在那里从头开始。"
     },
     "alt:miro:compat.evidence": {
       "h": "95d2e04f236c",
       "t": "Excalidraw 关于迁移工具的套餐说明"
     },
     "alt:miro:compat.table.takeaway": {
-      "h": "5c1f59f0a80a",
-      "t": "只要你的团队还在编辑原稿，就把原稿留在 Miro 里。两种替代方案都没有列出导入整个 Miro 白板的方法。"
+      "h": "bd3fce736b47",
+      "t": "**两种替代方案都无法导入完整的 Miro 画板。** 只有 Mermaid 流程图 (.mmd) 可以作为可编辑图表迁移过来。"
     },
     "alt:miro:compat.table.caption": {
       "h": "e180eaf4bf65",

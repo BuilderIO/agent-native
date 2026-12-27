@@ -29,8 +29,8 @@
       "t": "**如果你要发布 MP3，请多规划一步。** SoundCraft 保存的是 WAV、AIFF 或 FLAC，因此最终文件还需要另一个应用。"
     },
     "rev:soundcraft:snag": {
-      "h": "ba1a336365e5",
-      "t": "**请将工程的采样率设为与录音相同**，否则较长录音的结尾可能会丢失。开始编辑前请检查录音时长。"
+      "h": "128004bef9bd",
+      "t": "**长录音可能悄无声息地丢失结尾。** 把会话采样率设为录音的采样率后，我们的完整录音得以保留。"
     },
     "rev:soundcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**SoundCraft 更擅长混音，而不是修复音频。**它有去齿音器和噪声门，但没有能识别风扇声或嗡嗡声并将其消除的功能。\n\nAgent-Native 版本也无法通过麦克风录音，因此请在其他地方录音和清理音频。"
     },
     "rev:soundcraft:takeaway": {
-      "h": "2934548b9793",
-      "t": "**如果人声录音已经干净，而且您想充分掌控混音，又不想每月付费，就选 SoundCraft。** 请保留原始录音，因为开发者仍将它称为预发布 Alpha 版。\n\n如果您需要修复有噪音的录音，或要把工程交给使用 Adobe 应用的团队，请继续使用 Audition。"
+      "h": "b680a7cceebc",
+      "t": "**如果你的录音本身很干净，并且想每月不付费也能真正掌控混音，可以选择 SoundCraft。** 它的开发方仍称其为 pre-alpha。\n\n如果你要抢救噪音录音，或者要把会话交给使用 Adobe 应用的团队，请继续使用 Audition。"
     },
     "rev:soundcraft:desc": {
       "h": "028c6a363336",
@@ -65,24 +65,24 @@
       "t": "**繁琐的部分可以交给 AI 智能体处理。** SoundCraft 可以由您已经在使用的智能体控制。一位音频工程师表示，这在实际工作中运行得非常顺畅。"
     },
     "rev:soundcraft:v.bad[0]": {
-      "h": "fdfd66a01ecd",
-      "t": "**请检查长录音是否完整。**如果会话采样率与录音不一致，SoundCraft 可能会不发出警告就截断结尾（我们丢失了 22 分钟）。导入前请将会话设为录音的采样率，通常是 44.1 kHz。"
+      "h": "f938533697b1",
+      "t": "**长录音可能悄无声息地丢失结尾。** 我们的录音在会话采样率不匹配时丢了最后 22 分钟，而在导入前把会话设为录音的采样率，就能保住完整文件。"
     },
     "rev:soundcraft:v.bad[1]": {
       "h": "121be2b124fc",
       "t": "**导出较长内容前，请新建一个工程。** 我们有一次在已用于其他工作的工程中导出较长内容时，遇到了内存不足。新建工程后就成功导出了。"
     },
     "rev:soundcraft:v.bad[2]": {
-      "h": "0889f3629b2b",
-      "t": "**请检查单声道人声的音量。** Bounce Mix 将我们的单声道录音转成了立体声，并降低了左右声道的音量。如果您想要不带混音器效果的片段，请改用 Export Clips as Files。"
+      "h": "b25f815de5d2",
+      "t": "**Bounce Mix 会把单声道人声变成双声道并降低音量。** 在我们的单声道片段里，每边都低了 3 dB；不需要混音器效果时，用 Export Clips as Files 可以避免这一点。"
     },
     "rev:soundcraft:v.bad[3]": {
       "h": "08ed4c6b2cc2",
       "t": "**修复录音还需要另一个应用。** 噪声门可以压低字词之间的空白处，但这里没有能识别风扇声或嗡嗡声并将其去除的功能。先在 Audacity 中清理人声，再以 WAV 格式导入。"
     },
     "rev:soundcraft:v.bad[4]": {
-      "h": "4d2a1517e5b4",
-      "t": "**您只能自己摸索。** 一位熟悉 Audacity 的新用户找不到任何帮助文件，还觉得菜单令人困惑。开发者称它为预发布 Alpha 版，因此请保留原始录音。"
+      "h": "93676a672bf5",
+      "t": "**你只能自己摸索。** 一位熟悉 Audacity 的新用户找不到帮助文件，觉得菜单很难懂，而且它的开发方仍称其为 pre-alpha。"
     },
     "rev:soundcraft:win.alt": {
       "h": "0b3415852dd3",
@@ -97,8 +97,8 @@
       "t": "SoundCraft 打开了 Midnight Groove 会话和一条虚构的港口琶音轨道。放大时间线可以看到新轨道的声音呈平滑波形，缩小后返回更宽的视图。"
     },
     "rev:soundcraft:perf": {
-      "h": "c162f16bf8b6",
-      "t": "**长录音准备导出时，Audition 和 Audacity 让你的等待更少。**半小时录音的限幅和保存在这两个应用中都只需几秒，而 SoundCraft 接近一分钟，重新导出时你每次都会感受到这段停顿。\n\n打开长录音和混音几条短轨道在三款应用中都足够快，不会成为决定因素。其他编辑任务和效果未经计时。"
+      "h": "cdf73527ec31",
+      "t": "**长录音准备导出时，Audition 和 Audacity 的等待时间更短。** 对一段半小时的录音做限幅并保存，两个应用都只需几秒，而 SoundCraft 接近一分钟，每次重新导出你都会感觉到这段等待。\n\n打开长录音和混 12 条短轨道在三个应用里都足够快，不会成为决定因素。其他编辑操作和效果没有计时。"
     },
     "rev:soundcraft:method[0][0]": {
       "h": "e4a17394e0c9",
@@ -165,8 +165,8 @@
       "t": "导入内容"
     },
     "rev:soundcraft:compat.table.takeaway": {
-      "h": "36f51a835910",
-      "t": "保留 Audition 工程和原始文件；每次迁移后都检查时间位置和时长。"
+      "h": "79687a66a445",
+      "t": "**Audition 会话不能直接在 SoundCraft 里打开。** 简单的 WAV 编辑在 Audition 里能完整还原，而采样率不匹配会让长录音被截短。"
     },
     "rev:soundcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "迁移尚未测试"
     },
     "rev:soundcraft:compat.table.row[0].c[1]": {
-      "h": "062294a7a87e",
-      "t": "请保留 Audition 会话，以便编辑剪辑、淡入淡出和效果。从相同的起点将每条音轨导出为 WAV，然后在 SoundCraft 中检查时间是否一致。我们尚未测试这种迁移方式。"
+      "h": "fe26fdbd9ac5",
+      "t": "SoundCraft 打不开 Audition 会话，所以可编辑的剪辑、淡入淡出和效果只能留在 Audition 里。迁移轨道需要从相同起点把每条导出为 WAV，我们还没有试过。"
     },
     "rev:soundcraft:compat.table.row[1].c[0]": {
       "h": "61391fa3ea30",
@@ -237,12 +237,12 @@
       "t": "SoundCraft 能把播客调整到合适的响度吗？"
     },
     "rev:soundcraft:story:podcast-loudness.body": {
-      "h": "5fcdfbb6bd67",
-      "t": "**可以，但需要您自己检查。** 将最大化器添加到主音轨，并降低它的阈值，就能提高节目音量。\n\nSoundCraft 会在导出后显示响度，因此请检查完成的混音，并在需要时再次调整。"
+      "h": "b199902997de",
+      "t": "**可以，不过响度只能在导出后才能看到。** 把 maximizer 放在主轨道上，降低它的阈值来提高电平。\n\n由于混音时没有实时的响度读数，要达到目标需要先导出一次，再视情况调整。"
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
-      "h": "2618d6e9b2c5",
-      "t": "SoundCraft 主音轨上的最大化器，阈值设为 -5.5 dB"
+      "h": "1c60271b5cac",
+      "t": "SoundCraft 网页版中有十个声道的混音器。在主声道的 Maximizer 中，阈值从 0 拖到 −17 dB，然后再拖回 0。"
     },
     "rev:soundcraft:story:podcast-loudness.credit[0]": {
       "h": "ccb21f20e016",
@@ -261,8 +261,8 @@
       "t": "SoundCraft 能处理长录音吗？"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "5dd2600d7cdc",
-      "t": "**可以，但前提是会话采样率与录音一致。**采样率不一致时，结尾可能不发出警告就消失，就如下方 48 kHz 会话中的情况。\n\n导入长访谈前，请将会话设为录音的采样率，并在导入后检查时长。"
+      "h": "3b50e85c973b",
+      "t": "**可以，但前提是会话采样率与录音匹配。** 采样率不匹配时，结尾可能无声无息消失：我们近 2 小时的录音在下面 48 kHz 会话里丢了最后 22 分钟。\n\n导入前把会话设为录音的 44.1 kHz，完整录音就能导入进来。"
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",
@@ -301,8 +301,8 @@
       "t": "SoundCraft 能运行我的插件吗？"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "60e36dde275a",
-      "t": "**从其官网获取的桌面应用应该支持 VST3、CLAP 和 Audio Units。**我们尚未在该应用或 Agent-Native 版本中测试任何插件。\n\n在依赖插件之前，请检查播放效果并进行一次简短导出。"
+      "h": "a5809452470c",
+      "t": "**其官网桌面应用列出了 VST3、CLAP 和 Audio Units 支持。** 我们还没有在那里或在 Agent-Native 版本里试过任何插件。"
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
@@ -435,14 +435,6 @@
     "orig:audition:st:soundcraft-music-under-voice.credit[2]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
-    },
-    "gr:reviews/soundcraft:Adobe Audition:Development.s": {
-      "h": "34df1488d852",
-      "t": "我们无法打开 Adobe 的发行说明，也没有找到其他列出每次 Adobe Audition 更新日期的清单。"
-    },
-    "gr:reviews/soundcraft:Adobe Audition:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
     },
     "rev:soundcraft:note:cut-clips": {
       "h": "578a71944aa8",

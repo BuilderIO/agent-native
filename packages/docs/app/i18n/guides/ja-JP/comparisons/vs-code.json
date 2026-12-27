@@ -145,8 +145,8 @@
       "t": "**リモートアクセスには準備が必要です。**code-server を自分でホストする場合は、そのパソコンを起動したままにし、接続できる人を管理する必要があります。"
     },
     "alt:vs-code:app:code-server.rev.bad[1]": {
-      "h": "e3833415a4be",
-      "t": "**まず拡張機能を確認しましょう。**Open VSX には Python と Jupyter がありましたが、Pylance、Live Share、Microsoft の C# および C++ ツールは見つかりませんでした。"
+      "h": "4b691a356557",
+      "t": "**Open VSX には Microsoft の人気拡張機能の一部がありません。** Pylance、Live Share、および Microsoft の C# と C++ ツールはそこに掲載されていません。Python と Jupyter は掲載されています。"
     },
     "alt:vs-code:app:code-server.rev.bad[2]": {
       "h": "24cdcf774c58",
@@ -277,8 +277,8 @@
       "t": "**VS Codeの拡張機能は引き継がれません。** Zedでは独自のパネルを追加できないため、移植できない拡張機能もあります。"
     },
     "alt:vs-code:app:zed.rev.bad[1]": {
-      "h": "621d48399c34",
-      "t": "**乗り換える前に、自分のプロジェクトで試しましょう。** Python開発者の一人は、結局PyCharmに戻りました。別の人は、大規模なTypeScriptプロジェクトではVS Codeのほうがうまく動くと感じました。"
+      "h": "37a144aaed54",
+      "t": "**PyCharm から移ってきた人は、戻ってしまうことがよくあります。** ある Python 開発者は PyCharm に戻り続けました。別の開発者は、VS Code の方が大きな TypeScript プロジェクトをうまく扱えると感じました。"
     },
     "alt:vs-code:app:zed.rev.bad[2]": {
       "h": "661f39694cfc",
@@ -325,8 +325,8 @@
       "t": "ZedはPython開発に使えますか？"
     },
     "alt:vs-code:app:zed.rev.qa[1].a": {
-      "h": "ea854557a46a",
-      "t": "**Zed は Python のエラーチェック、書式設定、デバッグに対応しています。** 切り替える前に、プロジェクトの仮想環境を試し、テストを実行してください。"
+      "h": "638d9d34d878",
+      "t": "**Zed は Python のエラー チェック、フォーマット、デバッグに対応しています。**"
     },
     "alt:vs-code:app:zed.rev.qa[1].sources[0]": {
       "h": "37e25a587ac7",
@@ -473,8 +473,8 @@
       "t": "VS Codeの設定を引き継げますか？"
     },
     "alt:vs-code:compat.body": {
-      "h": "7af93199bf9e",
-      "t": "**乗り換える前に、必須の拡張機能を確認しましょう。** 使い慣れたレイアウトより、必要なツールが使えないことのほうが大きな問題になる場合があります。"
+      "h": "d2348d920b08",
+      "t": "**不足しているいくつかのツールの方が、見覚えのあるレイアウトより重要です。**"
     },
     "alt:vs-code:compat.evidence": {
       "h": "10edbe83cfcf",
@@ -992,14 +992,6 @@
       "h": "c243f4e31c79",
       "t": "Zed での共同作業"
     },
-    "gr:alternatives/vs-code:Cursor:Compatibility.s": {
-      "h": "96f33e0ca916",
-      "t": "アカウントなしで Cursor を開くと、サインイン画面だけが表示されました。10個のプロジェクトで編集内容が保存されるかどうかは確認できませんでした。"
-    },
-    "gr:alternatives/vs-code:Cursor:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "gr:alternatives/vs-code:Cursor:Development.s": {
       "h": "baf003860a22",
       "t": "サブエージェントを含む1月のアップデートなど、7か月分のデスクトップ版リリースを確認しましたが、残り5か月分は確認できませんでした。"
@@ -1009,8 +1001,8 @@
       "t": "公開記録なし"
     },
     "gr:alternatives/vs-code:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor は現在 Grok Build となっており、使用前にサインインが必要なため、計測できませんでした。"
+      "h": "4693b95c5b1d",
+      "t": "Cursor が Grok Build になってからは、計測していません。"
     },
     "gr:alternatives/vs-code:Cursor:Performance.st": {
       "h": "51e3a01219f2",

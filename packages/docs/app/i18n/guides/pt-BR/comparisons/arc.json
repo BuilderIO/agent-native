@@ -20,10 +20,6 @@
       "h": "ca3d25420063",
       "t": "**Era preciso ter uma conta, e a empresa que o criou seguiu em frente.** O desenvolvimento ativo parou muito antes do fim. Algumas pessoas nem conseguiram passar da tela de cadastro."
     },
-    "alt:arc:orig.slides[0].alt": {
-      "h": "e56aea1988b0",
-      "t": "Biblioteca do Arc com Downloads selecionado e Easels, Spaces e Boosts na barra lateral"
-    },
     "alt:arc:orig.rev.intro": {
       "h": "a4b9cf39f32e",
       "t": "**A barra lateral que se organiza sozinha e os espaços do Arc são o que as pessoas sentem falta**, e, com os apps desativados, agora é hora de tirar suas abas de lá."
@@ -93,8 +89,8 @@
       "t": "É possível recuperar as senhas que você salvou no Arc?"
     },
     "alt:arc:orig.rev.qa[0].a": {
-      "h": "59347e28bc85",
-      "t": "**Talvez, mas não pela lista de links do Arc, que não inclui senhas.** A The Browser Company diz que o Dia pode importá-las de uma cópia do Arc instalada. O código de importação do Zen também inclui senhas, mas não testamos essa importação. Confira seus acessos antes de remover o Arc."
+      "h": "a24b569c70a8",
+      "t": "**Possivelmente, mas não pela lista de links do Arc, que os deixa de fora.** A Browser Company diz que o Dia pode importá-los de uma cópia instalada do Arc. O código de importação do Zen também cobre senhas, mas essa importação não foi testada, então os logins podem não acompanhar você."
     },
     "alt:arc:orig.rev.qa[0].sources[0]": {
       "h": "7fa7125cb937",
@@ -145,32 +141,16 @@
       "t": "**Suas extensões do Chrome ficam para trás.** O Zen usa complementos do Firefox e não tem aplicativo para celular. Segundo o Zen, vídeos protegidos, como os da Netflix, não funcionam na versão para Mac e Windows que avaliamos."
     },
     "alt:arc:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Duas páginas lado a lado no Zen, uma com uma foto da Terra inteira e outra com a Terra vista acima da Lua, e as abas em uma barra lateral à esquerda"
-    },
-    "alt:arc:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "Equipe da Apollo 17 da NASA"
-    },
-    "alt:arc:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "Bill Anders/NASA"
-    },
-    "alt:arc:app:zen.slides[1].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Uma página inicial fictícia do Harbor Home no Zen, com as abas em uma barra lateral à esquerda. A página rola para baixo por notas numeradas, faz uma pausa e depois volta ao topo."
-    },
-    "alt:arc:app:zen.slides[1].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Uma página inicial fictícia do Harbor Home no Zen, com as abas em uma barra lateral à esquerda. A página rola para baixo por notas numeradas, faz uma pausa e depois volta ao topo."
+      "h": "15ca3e86dae9",
+      "t": "Tela Manage Spaces do Zen, mostrando um espaço Personal e um espaço Work, cada um com abas diferentes abertas"
     },
     "alt:arc:app:zen.rev.intro": {
       "h": "2c4b17eac71a",
       "t": "**O Zen é o mais parecido com o Arc que você ainda pode instalar**, desde que consiga ficar sem suas extensões do Chrome."
     },
     "alt:arc:app:zen.rev.good[0]": {
-      "h": "124cbbeef774",
-      "t": "**Suas abas fixadas podem acompanhar você.** As notas de versão e o código do Zen descrevem uma importação de espaços, abas fixadas, pastas e nomes de abas, embora não tenhamos conseguido testá-la."
+      "h": "17d49d6925f8",
+      "t": "**Suas guias fixadas podem acompanhar você.** O Zen diz que importa espaços, guias fixadas, pastas e nomes de guias do Arc, embora essa importação não tenha sido testada."
     },
     "alt:arc:app:zen.rev.good[1]": {
       "h": "785411d6fadc",
@@ -189,12 +169,12 @@
       "t": "**Suas extensões do Chrome ficam para trás.** Muitas têm uma versão para Firefox, mas nem todas. Uma pessoa que migrou e continuou usando o Zen diz que às vezes as extensões são piores."
     },
     "alt:arc:app:zen.rev.bad[1]": {
-      "h": "d44aa1be3e37",
-      "t": "**Mantenha um segundo navegador para a Netflix.** Segundo o Zen, Netflix, Disney+, Prime Video e o player web do Spotify não funcionam na versão para Mac e Windows que avaliamos. As notas dizem que a correção está na versão de prévia."
+      "h": "63524743a41f",
+      "t": "**O Netflix precisa de outro navegador.** Netflix, Disney+, Prime Video e o player web do Spotify não funcionam na versão para Mac e Windows que avaliamos, e as notas do Zen colocam a correção na versão de prévia."
     },
     "alt:arc:app:zen.rev.bad[2]": {
-      "h": "06bbaf6b1ce2",
-      "t": "**Confira os sites que você usa todos os dias.** Uma pessoa voltou para o Arc porque sites interativos não apareciam corretamente no Zen. Outra diz que às vezes o Zen consome toda a memória."
+      "h": "3d515abb0cb3",
+      "t": "**Sites interativos pareceram errados no Zen para uma pessoa que voltou ao Arc, e o Zen às vezes consome muita memória para outra.**"
     },
     "alt:arc:app:zen.rev.q[0].text": {
       "h": "8d4bd6b2db00",
@@ -285,8 +265,8 @@
       "t": "Brave com cinco abas na barra lateral esquerda, mostrando uma revista fictícia chamada Larkhollow Journal, com fotos de um lago, um pico de montanha e um farol no litoral"
     },
     "alt:arc:app:brave.slides[1].alt": {
-      "h": "24924880501c",
-      "t": "Brave com o painel Shields aberto sobre a página local do Larkhollow Journal, mostrando o Shields ativado e 0 rastreadores, anúncios e outros itens bloqueados"
+      "h": "8d8b2c6a7a82",
+      "t": "Brave com o painel Shields aberto sobre uma página de agenda local, mostrando Shields ativado, 5 rastreadores, anúncios e mais bloqueados, e as opções avançadas expandidas"
     },
     "alt:arc:app:brave.slides[2].alt": {
       "h": "46833aaba8a3",
@@ -309,8 +289,8 @@
       "t": "**Você não precisa de uma extensão para bloquear anúncios.** O Brave diz que o Shields bloqueia anúncios e rastreadores de terceiros por padrão."
     },
     "alt:arc:app:brave.rev.bad[0]": {
-      "h": "ee7585caecbd",
-      "t": "**Confira como você abre links de trabalho.** O Brave pode enviar um link para um contêiner, mas só depois que você ativar a opção experimental “Enable Traffic Control”, desativada por padrão."
+      "h": "e8f9351d05a7",
+      "t": "**Links de trabalho só abrem em contêineres com um recurso experimental ativado.** O Brave pode enviar um link para um contêiner, mas \"Enable Traffic Control\" vem desativado por padrão, então você primeiro o ativa."
     },
     "alt:arc:app:brave.rev.bad[1]": {
       "h": "227a38a4af9c",
@@ -441,8 +421,8 @@
       "t": "Arquivo Carol M. Highsmith, Biblioteca do Congresso"
     },
     "alt:arc:cred[1].text": {
-      "h": "2a3cf956b3d0",
-      "t": "O painel Shields do Brave mostra 0 itens bloqueados porque esta é nossa própria página de teste."
+      "h": "6c5b14f942db",
+      "t": "Nas nossas duas páginas de exemplo, o painel Shields do Brave mostra 5 itens bloqueados no Harbor Ferries e 0 no Larkhollow Journal."
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",
@@ -505,8 +485,8 @@
       "t": "**Escolha o Zen primeiro** se os espaços, as abas fixadas e as prévias de links eram o motivo de você usar o Arc.\n\n**Escolha o Brave** se você depende de uma extensão do Chrome ou quer usar o mesmo navegador no celular.\n\n**Escolha o Dia** se quiser trazer senhas e extensões do Arc e preferir continuar com a mesma empresa."
     },
     "cmp:arc:method": {
-      "h": "5be7b1a37c4f",
-      "t": "Última atualização: dezembro de 2026. A tabela de recursos abrange Arc, Zen e Brave. As respostas vêm dos sites dos fabricantes, da documentação, das notas de lançamento e do código público, além de relatos publicados sobre o Arc. Testamos o Brave 1.101.68 em 23 de dezembro de 2026 para verificar abas antigas, prévias de links e a abertura de links em um espaço escolhido. Também testamos o Glance do Zen 1.27.1b em 23 de dezembro de 2026: Shift-clique abriu nosso link de teste sobre a página. As regras de roteamento entre espaços do Zen e a correção para vídeos protegidos vêm das notas de lançamento da versão 1.28b, posterior à versão 1.27.1b que avaliamos. Todas as informações sobre o encerramento do Arc vêm do site do fabricante, consultado no dia em que ele foi encerrado. Não pudemos usar o Arc nem testar a importação para o Zen, porque o Arc já havia sido encerrado. Excluímos favoritos e sincronização entre computadores da tabela de recursos, pois não pudemos verificá-los no Arc. O que o Zen importa vem das notas de lançamento e do código-fonte. A lista representa o que alguns usuários do Arc querem, como trazer os espaços do Arc, por isso estas notas diferem das da nossa página sobre o Chrome. A resposta sobre vídeos do Zen vale para Mac e Windows. A resposta negativa do Brave sobre espaços do Arc vem do código de importação para Mac na versão 1.101.67. Um dos 13 recursos acima ainda é desconhecido para o Brave e conta como zero até sabermos."
+      "h": "c62b52b8efb1",
+      "t": "Última atualização em dezembro de 2026. A tabela de recursos cobre Arc, Zen e Brave. As respostas vêm dos sites, da documentação, das notas de lançamento e do código público dos fabricantes, e de relatórios publicados sobre o Arc. Testamos o Brave 1.101.68 nós mesmos em 23 de dezembro de 2026 para guias antigas, prévias de links e abertura de links em um espaço escolhido. Tentamos o Glance do Zen no Zen 1.27.1b nós mesmos em 23 de dezembro de 2026: Shift-clique abriu nosso link de teste sobre a página. As regras de roteamento de espaços do Zen e a correção de vídeo protegido vêm das notas de lançamento 1.28b, posteriores à versão 1.27.1b que avaliamos. Tudo sobre o encerramento do Arc vem do site do fabricante, lido no dia do encerramento. Não pudemos usar o Arc nem tentar importar para o Zen, porque o Arc já tinha encerrado. Deixamos marcadores e sincronização entre computadores fora da tabela de recursos, porque não pudemos verificá-los no Arc. O que o Zen importa vem de suas notas de lançamento e do código-fonte. A lista reflete o que alguns usuários do Arc querem, como trazer os espaços do Arc, por isso essas notas diferem das da nossa página do Chrome. A resposta do Zen sobre vídeo vale para Mac e Windows. O não do Brave para espaços do Arc vem do código de importação para Mac na versão 1.101.67. Duas linhas dão zero ponto ao Arc. Não pudemos verificar a reprodução no Netflix, e importar espaços do Arc só se aplica aos navegadores para os quais você muda."
     },
     "cmp:arc:row:a-space-for-each-project.note": {
       "h": "7954db48262c",
@@ -763,14 +743,6 @@
     "gr:alternatives/arc:Arc:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
-    },
-    "gr:alternatives/arc:Arc:Development.s": {
-      "h": "2f877c021dc4",
-      "t": "O Arc parou de funcionar no Mac e no Windows em 22 de dezembro de 2026."
-    },
-    "gr:alternatives/arc:Arc:Development.st": {
-      "h": "4bc7f76d36ad",
-      "t": "Não está mais disponível"
     },
     "gr:alternatives/arc:Arc:Features.s": {
       "h": "2f877c021dc4",

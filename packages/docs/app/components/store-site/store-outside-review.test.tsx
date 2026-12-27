@@ -106,22 +106,20 @@ it("sends readers to the website of an app that isn't in the Store", () => {
 });
 
 it("gives the only app with pictures the full width", () => {
-  const app = { ...stackeditWithoutCloseups(), hideOriginalGallery: false };
+  // oracle-change: The first picture is the review's opening, so the gallery shows the second. The original's gallery needs one beside it.
+  const app = {
+    ...stackeditWithoutCloseups(),
+    slides: ["opening", "gallery"].map((name) => ({
+      src: `/made-up-${name}.webp`,
+      alt: `A made-up ${name} window`,
+    })),
+  };
   const section = (review: AppGuide) =>
     render(review).split('id="interface"').at(1)?.split("</section>").at(0);
-  const alone = section({ ...app, slides: [] });
+  const alone = section({ ...app, hideOriginalGallery: true });
   expect(alone?.match(/<figure/g)).toHaveLength(1);
   expect(alone).not.toContain("md:grid-cols-2");
-  const both = section({
-    ...app,
-    slides: [
-      {
-        src: "/made-up.webp",
-        alt: "A made-up window",
-        caption: "A made-up caption.",
-      },
-    ],
-  });
+  const both = section({ ...app, hideOriginalGallery: false });
   expect(both?.match(/<figure/g)).toHaveLength(2);
   expect(both).toContain("md:grid-cols-2");
 });
