@@ -248,9 +248,10 @@
     "released": 11
   },
   "Excalidraw": {
-    "source": "https://api.github.com/repos/excalidraw/excalidraw/deployments?environment=Production%20%E2%80%93%20excalidraw&per_page=100",
+    "source": "https://github.com/excalidraw/excalidraw/releases",
     "counted": 12,
-    "released": 12
+    "released": 0,
+    "unversioned": true
   },
   "FigCraft": {
     "source": "https://github.com/storytold/figcraft/releases",
@@ -371,10 +372,10 @@
     "unknown": 12
   },
   "Graphviz Online": {
-    "source": "https://api.github.com/repos/dreampuf/GraphvizOnline/deployments?environment=github-pages&per_page=100",
+    "source": "https://github.com/dreampuf/GraphvizOnline/releases",
     "counted": 12,
-    "released": 1,
-    "unknown": 11
+    "released": 0,
+    "unversioned": true
   },
   "GridCraft": {
     "source": "https://github.com/storytold/gridcraft/releases",
@@ -511,10 +512,10 @@
     "released": 9
   },
   "Mermaid Live Editor": {
-    "source": "https://github.com/mermaid-js/mermaid-live-editor/actions/workflows/deploy.yml?query=branch%3Amaster+is%3Asuccess",
+    "source": "https://github.com/mermaid-js/mermaid-live-editor/releases",
     "counted": 12,
-    "released": 7,
-    "unknown": 5
+    "released": 0,
+    "unversioned": true
   },
   "Microsoft Excel": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-excel.rb",
@@ -615,10 +616,9 @@
   },
   "openDAW": {
     "source": "https://github.com/andremichelle/openDAW/blob/main/releases/1.1.md",
-    "secondSource": "https://github.com/andremichelle/openDAW/actions/workflows/deploy.yml?query=branch%3Amain+is%3Asuccess",
     "counted": 12,
-    "released": 7,
-    "unknown": 5
+    "released": 1,
+    "unknown": 11
   },
   "OpenPencil": {
     "source": "https://github.com/open-pencil/open-pencil/releases",
@@ -791,10 +791,10 @@
     "unknown": 12
   },
   "tldraw": {
-    "source": "https://github.com/tldraw/tldraw/actions/workflows/deploy-dotcom.yml?query=branch%3Aproduction+is%3Asuccess",
+    "source": "https://tldraw.dev/releases",
     "counted": 12,
-    "released": 8,
-    "unknown": 4
+    "released": 0,
+    "unversioned": true
   },
   "Todoist": {
     "source": "https://todoist.com/changelog",
