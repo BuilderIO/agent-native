@@ -6,7 +6,6 @@ const capcutNote =
 const shotcutNote =
   "Shotcut’s time to open includes its “Opening” message, which stays up for several seconds after the project appears. Without that message, Shotcut would score 45.1 instead of 23.9, still a D.";
 
-// Only the CapCut comparison and Concat’s review show this note.
 export const concatWindowNote =
   " FilmCraft’s B, where it had an A before Concat joined, comes only from Concat opening the project faster: 0.11 against 0.29 seconds. Concat’s window was smaller than the areas we watched in the other editors, and we didn’t measure how much that helped.";
 
@@ -20,7 +19,6 @@ export const concatNote =
 export const startScreens =
   "CapCut starts on its home screen and has to build its editor. FilmCraft, Shotcut and Kdenlive start with an empty editor already open.";
 
-// We ran five Concat rounds. A round named in leftOut stays here and doesn’t count.
 const concatRounds = (leftOut: number[], ms: number[]) => ({
   ms: ms.filter((_, i) => !leftOut.includes(i + 1)),
   rounds: [1, 2, 3, 4, 5].filter((round) => !leftOut.includes(round)),
@@ -35,7 +33,6 @@ export const capcutTrial: Trial = {
     FilmCraft: filmcraftNote + concatWindowNote,
     Concat: concatNote,
   },
-  // Concat stays here: its rounds differ from the other apps’.
   ownSession: ["Kdenlive", "FilmCraft", "Concat"],
   scope:
     "Median times for four jobs, three rounds each in CapCut, Shotcut, Kdenlive and FilmCraft and five in Concat · December 24 to 26, 2026",
