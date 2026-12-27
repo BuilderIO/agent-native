@@ -1,8 +1,10 @@
-import { expect, it } from "vitest";
+import { assert, expect, it, vi } from "vitest";
 
 import { alternatives } from "../components/store-site/store-alternatives-data";
+import { loader } from "../routes/apps.alternatives.$slug";
 import { comparisonBundleInput } from "./comparison-bundle.server";
 import { walkGuideData } from "./guides-i18n-walk";
+import * as bundles from "./guides-i18n.server";
 import { guideScores } from "./store-report.server";
 
 it("extracts the trials and speed explanations that each comparison uses", () => {
@@ -29,4 +31,41 @@ it("extracts the trials and speed explanations that each comparison uses", () =>
     ].filter((text): text is string => Boolean(text?.trim()));
     expect(required.filter((text) => !units.has(text))).toEqual([]);
   }
+});
+
+it("requires a current local explanation for a grade borrowed from another comparison", async () => {
+  const slug = "miro";
+  const locale = "de-DE";
+  const source = bundles.loadGuideI18n(locale, "comparison", slug);
+  assert(source);
+  const key = "cmp:miro:speed[Excalidraw]";
+  const note = comparisonBundleInput(slug).speedNotes.Excalidraw;
+  assert(note);
+  const translated = "Der Test verglich Excalidraw mit tldraw.";
+  async function read(h: string) {
+    const spy = vi.spyOn(bundles, "loadGuideI18n").mockReturnValueOnce({
+      ...source,
+      [key]: { h, t: translated },
+    });
+    try {
+      const page = await loader({
+        params: { slug, locale },
+        request: new Request(
+          "https://www.agent-native.com/de-de/apps/alternatives/miro/",
+        ),
+      });
+      assert("title" in page);
+      const row = page.scores?.find((item) => item.id === "excalidraw");
+      assert(row);
+      return { row, notes: page.translatedSpeedNotes };
+    } finally {
+      spy.mockRestore();
+    }
+  }
+  const visible = await read(bundles.sourceHash(note));
+  expect(visible.row.performance).toBe(100);
+  expect(visible.notes).toContain("Excalidraw: " + translated);
+  const hidden = await read("stale");
+  expect(hidden.row.performance).toBeNull();
+  expect(hidden.notes).not.toContain("Excalidraw: " + translated);
 });
