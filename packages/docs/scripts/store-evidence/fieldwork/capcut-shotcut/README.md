@@ -252,3 +252,23 @@ Concat opens its preview at half quality. We left it there for opening, importin
 - **Why we replaced it:** We replaced it on December 26, after we had seen this result and the times of the first set. At Half, Concat draws more pixels than its preview area shows, and more than FilmCraft draws at Full. Since then we judge the size of the picture an editor draws, not the name of its setting. The counted rounds came after that.
 - **What it does not make equal:** enough pixels does not mean equal work. An editor that draws 1920 × 1080 does more than one that draws 720 × 405.
 - **FilmCraft:** The screen in our test has one real pixel for each point. FilmCraft draws stopped pictures at its Paused setting, Full, which in our 628 × 353 point preview area is 720 × 405 pixels, at least as many as the area has on the screen. Playback is Half by default and no counted job plays the video.
+
+## Premiere Pro speed test
+
+We timed Premiere Pro, Kdenlive, FilmCraft and Shotcut on the same Mac on December 27, 2026, with the same clips and the same four jobs. FilmCraft is our own app. Each time runs from the click or key press to the last change in the watched part of the window. The export ends when the video file is complete. The grade uses each job's middle time.
+
+- **Rounds:** Premiere Pro ran five, the other three editors ran three each. Under our rule, an editor whose times for any job vary by more than 15% runs two more rounds. Only Premiere Pro's time for opening varied that much: rounds 1 and 3 took about 1.5 seconds, rounds 2, 4 and 5 about 6, because the timeline was still filling in. We don't know why. With its first three rounds alone, Premiere Pro would get C (62.0) instead of D (44.4). We decided to count all five before anyone saw a time.
+- **Order:** Kdenlive 1, Premiere Pro 1, Kdenlive 2, Premiere Pro 2, Premiere Pro 3, Kdenlive 3, Premiere Pro 4, FilmCraft and Shotcut 1, Premiere Pro 5, FilmCraft and Shotcut 2, FilmCraft and Shotcut 3. We had planned a fixed order and gave it up because some runs stopped and because only one Adobe app could be open at a time. Nobody had seen a time when we changed it.
+- **Starting point:** Before each job we restored the same saved project, settings and cache. We opened and closed Kdenlive, FilmCraft and Shotcut once before each of their later turns, without timing it. Premiere Pro didn't get that extra start.
+- **Premiere Pro's status icon:** The Progress Dashboard icon changes a second time about five seconds after the project has opened, right where our clock stops waiting. We left that second change out, so chance doesn't decide whether it counts. With it, Premiere Pro would get D (38.1). We set this rule before any counted Premiere Pro round.
+- **Kdenlive’s own messages:** In Kdenlive, the last change when opening is a small time label disappearing from the preview, and when importing it is the message “Loading done” disappearing. Both count, like the messages of the other editors. Without them, Kdenlive would get D (30.1).
+- **Premiere Pro's fourth round:** After the timed steps, its Home window was still empty when our check compared the picture. We kept the round. The record of other programs' load is missing for it, and Adobe's background helpers were busier than in the earlier rounds. Our test program had stopped that round and we first treated it as void. We let it in because the fault came after the last timed step. Nobody had seen a time from any round at that point.
+- **Checking the pictures:** AI models that saw no times checked where each step ended. They confirmed 182 of 199 steps. We looked at the other 17 ourselves and kept them all: nine ended on a small message of Kdenlive's or Shotcut's own, six on a change that our partly covered pictures did not show, with the import window already complete, and in two the models misread a Premiere Pro panel that hadn't changed. We made these decisions before we saw a time.
+- **What the exports differ in:** The files weren't the same size. FilmCraft wrote 19.8 Mbit/s, Shotcut and Kdenlive 19.0 and Premiere Pro 18.0.
+
+| App          | Open   | Import | Jumps  | Export | Speed      |
+| ------------ | ------ | ------ | ------ | ------ | ---------- |
+| Premiere Pro | 5.91 s | 1.60 s | 0.56 s | 7.25 s | D (44.38)  |
+| Kdenlive     | 4.31 s | 8.63 s | 4.79 s | 9.11 s | D (21.75)  |
+| FilmCraft    | 0.27 s | 0.97 s | 0.69 s | 6.64 s | A (100.00) |
+| Shotcut      | 5.01 s | 2.44 s | 3.22 s | 8.85 s | D (31.95)  |

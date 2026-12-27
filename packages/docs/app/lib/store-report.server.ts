@@ -335,12 +335,18 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       source: "capcut",
       note: `${name} got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. The letter covers several jobs, and the export times on this page are a separate measurement.`,
     };
-  if (slug === "premiere-pro" && (name === "Kdenlive" || name === "Shotcut"))
+  // The Premiere Pro comparison takes all four letters from its own test. Its
+  // reviews keep each editor’s letter from the CapCut test.
+  if (
+    slug === "premiere-pro" &&
+    reviewId &&
+    (name === "Kdenlive" || name === "Shotcut")
+  )
     return {
       source: "capcut",
       note: `${name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
     };
-  if (slug === "premiere-pro" && name === "FilmCraft")
+  if (slug === "premiere-pro" && reviewId && name === "FilmCraft")
     return {
       source: "capcut",
       note: `FilmCraft got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. ${filmcraftNote} ${startScreens}`,
@@ -476,7 +482,11 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         ? [shared.note, sourceNote].filter(Boolean).join(" ")
         : index === original && review && !participants.includes(review.name)
           ? (trial?.untimedReviewNote ?? trial?.gradeNotes?.[timed])
-          : trial?.gradeNotes?.[timed]);
+          : index === original && review && trial?.originalReviewNote
+            ? [trial.originalReviewNote, trial.gradeNotes?.[timed]]
+                .filter(Boolean)
+                .join(" ")
+            : trial?.gradeNotes?.[timed]);
     return {
       ...(result &&
         shared?.note && {

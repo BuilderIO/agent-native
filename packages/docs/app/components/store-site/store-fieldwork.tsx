@@ -52,6 +52,8 @@ export type Trial = {
   translatedNotes?: readonly string[];
   /** Said about the original’s speed grade in reviews of apps we didn’t time. */
   untimedReviewNote?: string;
+  /** Said before the original’s grade note in reviews, when the review’s own app has a letter from another test. */
+  originalReviewNote?: string;
   /** Apps whose times we show without a grade. Their times still count as the fastest. */
   timesOnly?: readonly string[];
   /** Apps timed in a session of their own, so their rounds have their own numbers. */

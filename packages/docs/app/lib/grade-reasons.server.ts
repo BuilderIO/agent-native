@@ -1206,11 +1206,6 @@ export const gradeReasons: Partial<
           "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
-      },
     },
   },
   "alternatives/sibelius": {
@@ -1862,11 +1857,6 @@ export const gradeReasons: Partial<
           "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
-      },
     },
   },
   "reviews/freecad": {
@@ -1987,11 +1977,6 @@ export const gradeReasons: Partial<
         sentence:
           "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
       },
     },
     Kdenlive: {
@@ -2410,11 +2395,6 @@ export const gradeReasons: Partial<
         sentence:
           "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
       },
     },
     Shotcut: {
