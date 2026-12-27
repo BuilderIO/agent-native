@@ -1,10 +1,11 @@
-import { pitchTrial } from "../pitch-performance";
+import { pitchLongDeckTrial, pitchTrial } from "../pitch-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pitch: GuideData = {
   slug: "pitch",
   trial: pitchTrial,
+  additionalTrials: [pitchLongDeckTrial],
   links: [
     {
       label: "Pitch: edit chart data",

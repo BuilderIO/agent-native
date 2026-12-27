@@ -861,7 +861,13 @@ it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", 
 it("grades Pitch, Open Slide and DeckCraft on one 93-slide deck", () => {
   const guide = alternatives.find((page) => page.slug === "pitch");
   assert(guide);
-  const { originalScores, rows } = guideScores(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  // oracle-change: The 465-slide test has its own grades and leaves the table’s alone.
+  const long = fieldwork?.additionalTrials?.[0];
+  assert(long?.apart);
+  const scores = speedScores(["Pitch", "DeckCraft"], long);
+  expect(scores[0]?.score).toBeCloseTo(37.6, 1);
+  expect(scores[1]?.score).toBeCloseTo(96.5, 1);
   expect(originalScores.performance).toBeCloseTo(19.46, 2);
   const timed = rows.filter((row) => row.performance !== null);
   // The rows are in order of their overall scores.
