@@ -198,7 +198,7 @@
     },
     "alt:lightroom:app:darktable.rev.bad[2]": {
       "h": "9e843d19dd08",
-      "t": "**As ferramentas de IA precisam ser configuradas.** Cada tarefa exige o download de um modelo, seja para selecionar um assunto, reduzir ruído ou ampliar uma foto, e não há um botão específico para Céu ou Assunto."
+      "t": "**As ferramentas de IA precisam ser configuradas.** Cada tarefa exige o download de um modelo, seja para selecionar o objeto principal da foto, reduzir ruído ou ampliar uma foto, e não há um botão específico para Sky ou Subject."
     },
     "alt:lightroom:app:darktable.rev.bad[3]": {
       "h": "014030289380",
@@ -774,7 +774,7 @@
     },
     "cmp:lightroom:row:select-sky-or-subject.note": {
       "h": "4848f70fae96",
-      "t": "Na maioria das fotos, os botões Sky e Subject do LightCraft seguem regras simples em vez de usar um modelo de IA, então uma máscara de céu pode invadir colinas ou prédios próximos (a nossa pegou parte das montanhas). Seu app para desktop também pode selecionar o que você clica ou descreve, depois que você configura um modelo grande de IA por conta própria. O darktable tem uma máscara de objeto com IA por clique assim que você ativa os recursos de IA e baixa um modelo, embora não tenha botões Sky ou Subject com um clique. No RawTherapee, você posiciona o ajuste por conta própria; não encontramos um seletor de céu ou assunto com um clique."
+      "t": "Na maioria das fotos, os botões Sky e Subject do LightCraft seguem regras simples em vez de usar um modelo de IA, então uma máscara de céu pode invadir colinas ou prédios próximos (a nossa pegou parte das montanhas). Seu app para desktop também pode selecionar o que você clica ou descreve, depois que você configura um modelo grande de IA por conta própria. O darktable tem uma máscara de objeto com IA por clique assim que você ativa os recursos de IA e baixa um modelo, embora não tenha botões Sky ou Subject com um clique. No RawTherapee, você posiciona o ajuste por conta própria; não encontramos um seletor de céu ou de objeto principal com um clique."
     },
     "cmp:lightroom:row:select-parts-of-a-person.note": {
       "h": "20e8a1275621",

@@ -52,6 +52,8 @@ export type Trial = {
   translatedNotes?: readonly string[];
   /** Said about the original’s speed grade in reviews of apps we didn’t time. */
   untimedReviewNote?: string;
+  /** Said before the original’s grade note in reviews, when the review’s own app has a letter from another test. */
+  originalReviewNote?: string;
   /** Apps whose times we show without a grade. Their times still count as the fastest. */
   timesOnly?: readonly string[];
   /** Apps timed in a session of their own, so their rounds have their own numbers. */
@@ -482,8 +484,8 @@ const platformPhrase: Record<
 };
 
 export function separateTests(trial: Trial, extras: Trial[]) {
-  const graded = separateTestExtras(trial, extras);
-  if (!graded.length) return null;
+  const separate = separateTestExtras(trial, extras);
+  if (!separate.length) return null;
   if (trial.separateGradeSources) {
     const { shared, other, extra, sentence } = trial.separateGradeSources;
     return {
@@ -495,6 +497,14 @@ export function separateTests(trial: Trial, extras: Trial[]) {
         `We graded ${extra} for speed against ${shared}. ${shared} keeps its grade from the ${other} test. The two grades can’t be compared directly.`,
     };
   }
+  // A test apart that shares no app with the main one puts no grade in the
+  // table. Its grades and their note sit under its own results.
+  const graded = separate.filter(
+    (extra) =>
+      !extra.apart ||
+      extra.runs.some(({ app }) => trial.runs.some((run) => run.app === app)),
+  );
+  if (!graded.length) return null;
   const mainApps = trial.runs
     .map((r) => r.app)
     .filter((app) => !trial.timesOnly?.includes(app));

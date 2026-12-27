@@ -583,7 +583,9 @@ it("counts ONLYOFFICE PDFs against Pro originals with Reader returns", () => {
   expect(fileGrade("acrobat", "ONLYOFFICE Document Editor")).toMatchObject({
     passed: 21,
     total: 23,
-    detail: expect.stringContaining("reopened the saved copies in Reader only"),
+    detail: expect.stringContaining(
+      "checked in Acrobat Reader rather than Pro",
+    ),
   });
 });
 
@@ -932,9 +934,11 @@ it("calls the original the reference for its own file format, without a letter",
   expect(gradeNotesMarkdown(gradeCoverage(other))).not.toContain(referenceNote);
   cleanup();
   const french = render(<GradeTable products={products} />, "fr-FR");
-  expect(await french.findByText(/^Application de référence \(—\)/)).toBe(
-    document.querySelector("details p"),
-  );
+  expect(
+    await french.findByText(
+      /sert de référence pour la compatibilité.*ne compte pas dans le pourcentage testé/,
+    ),
+  ).toBe(document.querySelector("details p"));
 });
 
 // oracle-change: Since December 26, free originals and originals with shared export formats qualify too.
@@ -1385,6 +1389,33 @@ it("shows Compatibility when only the original has a grade in it", () => {
   const tested = gradeCoverage([original, graded({})]);
   expect(tested.shown[2]).toBe(true);
   expect(tested.note ?? "").not.toContain("Only Figma");
+});
+
+it("dates Arc’s historical A without giving it an Overall grade or a rank", () => {
+  const guide = alternatives.find((item) => item.slug === "arc");
+  assert.isDefined(guide);
+  const arc = originalGrades(
+    "Arc",
+    "Arc",
+    "/arc.svg",
+    guideScores(guide).originalScores,
+    "reports",
+  );
+  const view = render(<GradeTable products={[arc]} />);
+  const cell = view
+    .getByText("12/2025–11/2026 · No longer available")
+    .closest("td");
+  expect(cell?.textContent).toContain("A");
+  expect(gradesMarkdown(arc, [true, true, true, true, true, true])).toContain(
+    "- Development · A · 100/100. Arc had a release every month from December 2025 to November 2026. It shut down on December 22, 2026.",
+  );
+  expect(arc.overall).toBeNull();
+  expect(overallLine(arc)).toBe("- Overall · No longer available");
+  expect(
+    rankApps(benchmarkRows().map(guideScore)).ranked.some(
+      (row) => row.app === "Arc",
+    ),
+  ).toBe(false);
 });
 
 it("doesn’t wait for grades of a product that’s no longer available", () => {
@@ -1924,6 +1955,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Scribus was tested on Linux, Adobe InDesign and DesignCraft on a Mac. DesignCraft ran in both, and its grade comes from the Mac.",
     autocad:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. LibreCAD and QCAD Community were tested on Linux, AutoCAD and CADCraft on a Mac. CADCraft ran in both, and its grade comes from the Mac.",
+    // oracle-change: Lucidchart has no note. Graphviz Online and Mermaid Live Editor show their grades only under Performance.
     warp: "Speed grades here come from two separate tests, so they can’t all be compared with each other. Warp appears in both tests; its grade comes from the one with Ghostty.",
     "google-chrome":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Firefox was tested on Linux, Google Chrome, Brave and Zen on a Mac. Brave and Zen ran in both, and their grades come from the Mac.",
@@ -1961,7 +1993,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     );
     const table = view.container.querySelector("table");
     assert(table && noticeEl);
-    expect(noticeEl.closest("details")).toBeNull();
+    expect(
+      noticeEl.closest("details")?.querySelector("summary")?.textContent,
+    ).toContain("About these grades");
   }
   expect(actualBySlug).toEqual(expectedBySlug);
 

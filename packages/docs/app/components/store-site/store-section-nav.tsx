@@ -118,7 +118,7 @@ export function StoreSectionNav({
               scrollToSection(id);
             }}
             className={
-              "cursor-pointer whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium no-underline transition-colors hover:no-underline " +
+              "cursor-pointer whitespace-nowrap rounded-[var(--b-radius)] px-4 py-1.5 text-sm font-medium no-underline transition-colors hover:no-underline " +
               (active === id
                 ? "bg-[var(--b-text-primary)] text-[var(--b-bg-page)]"
                 : "text-[var(--b-text-secondary)] hover:bg-[var(--b-bg-raised)] hover:text-[var(--b-text-primary)]")

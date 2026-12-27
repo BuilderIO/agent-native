@@ -1420,11 +1420,12 @@ const messages = {
     barPositive: "正面",
     barMixed: "正面與負面混合",
     barNegative: "負面",
-    countedOne: "1 位使用者的貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
+    countedOne:
+      "只有 1 則親身使用心得。至少需要 {{reportsNeeded}} 則才能評分。",
     countedMany:
-      "{{count}} 則親身使用貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
-    reportsCount: "{{total}} 則使用者貼文",
-    reportsCountOne: "{{total}} 則使用者貼文",
+      "共有 {{count}} 則親身使用心得。至少需要 {{reportsNeeded}} 則才能評分。",
+    reportsCount: "{{total}} 則使用心得",
+    reportsCountOne: "{{total}} 則使用心得",
     twoRecent: "我們只找到兩則近期的親身使用心得，不足以評分。",
     mobileReports:
       "這 {{total}} 則心得中有 {{mobile}} 則來自 iPhone 和 iPad 版使用者。",
@@ -4282,7 +4283,7 @@ const messages = {
     levelFullSource: "完整原始碼",
     levelExtensions: "擴充功能",
     levelSettings: "設定",
-    noImport: "僅測試開啟 · 不支援匯入",
+    noImport: "僅測試開啟 · 未匯入",
     overallBreakdown: "{{app}} 綜合評級的計算方式",
     scoreBreakdown: "{{app}} 目前得分的計算方式",
     gradeWeight: "佔評級的 {{n}}%",
@@ -4294,7 +4295,7 @@ const messages = {
     doesNotApply: "不適用",
     reference: "基準應用程式",
     referenceNote:
-      "基準應用程式（—）：它在「相容性」一項的 100 分會計入「整體」，但這不是測試結果，也不計入已測試的百分比。",
+      "原版應用程式是相容性的評比基準，因此計算整體評分時，相容性以滿分計。我們沒有另外測試它的相容性，所以這一項不列入已測試的百分比。",
     borderline: "臨界",
     borderlineNote:
       "{{column}}（{{app}}）：這項評分處於臨界。略去一輪後，分數介於 {{low}} 至 {{high}} 之間。",

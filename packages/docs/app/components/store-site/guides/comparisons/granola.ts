@@ -148,7 +148,7 @@ export const granola: GuideData = {
       {
         id: "import-granola",
         name: "Bring your Granola notes",
-        values: ["verified", "missing", "verified", "verified"],
+        values: ["verified", "missing", "partial", "verified"],
         tested: [2, 3],
         note: "Yogurt kept everything in our made-up Granola CSV, including titles, dates and speakers. Anarlog kept the notes, summaries and transcripts, but named every meeting after the file and left out the date. We found no Granola import in Meetily. We haven’t tried a real Granola export.",
         sources: [

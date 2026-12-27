@@ -720,7 +720,7 @@ it("grades the five timed apps on CapCut and names the different starting screen
   expect(view.getByText(new RegExp(startScreens))).toBeTruthy();
 });
 
-it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut Pro pages", () => {
+it("shares FilmCraft’s CapCut speed grade with the Final Cut Pro page and its review", () => {
   const capcut = alternatives.find((page) => page.slug === "capcut");
   assert(capcut);
   const source = guideScores(capcut).rows.find(
@@ -730,17 +730,23 @@ it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut 
   const macApp =
     "We timed FilmCraft’s Mac app, not the web edition that Get installs.";
   expect(source.performanceNote).toBe(macApp + concatWindowNote);
-  for (const slug of ["premiere-pro", "final-cut-pro"]) {
-    const guide = alternatives.find((page) => page.slug === slug);
-    assert(guide);
-    const row = guideScores(guide).rows.find(
-      (item) => item.app === "FilmCraft",
-    );
-    expect(row?.performance).toBe(source.performance);
-    expect(row?.performanceNote).toContain(startScreens);
-    expect(row?.performanceNote?.split(macApp)).toHaveLength(2);
-    expect(row?.performanceNote).not.toContain("Concat");
-  }
+  const finalCut = alternatives.find((page) => page.slug === "final-cut-pro");
+  assert(finalCut);
+  const shared = guideScores(finalCut).rows.find(
+    (item) => item.app === "FilmCraft",
+  );
+  expect(shared?.performance).toBe(source.performance);
+  expect(shared?.performanceNote).toContain(startScreens);
+  expect(shared?.performanceNote?.split(macApp)).toHaveLength(2);
+  expect(shared?.performanceNote).not.toContain("Concat");
+  // oracle-change: The Premiere Pro comparison now takes every letter from its own speed test.
+  const premiere = alternatives.find((page) => page.slug === "premiere-pro");
+  assert(premiere);
+  const own = guideScores(premiere).rows.find(
+    (item) => item.app === "FilmCraft",
+  );
+  expect(own?.performanceNote).toBe(macApp);
+  expect(own && "performanceHref" in own && own.performanceHref).toBeFalsy();
   const review = reviews.find((item) => item.id === "filmcraft");
   assert(review);
   const { score } = reviewReport(review);
@@ -748,6 +754,9 @@ it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut 
   expect(score.performanceNote).toContain(startScreens);
   expect(score.performanceNote?.split(macApp)).toHaveLength(2);
   expect(score.performanceNote).not.toContain("Concat");
+  expect(reviewReport(review).originalScores.performanceNote).toContain(
+    "Premiere Pro’s speed grade comes from a separate test with FilmCraft, Kdenlive and Shotcut.",
+  );
 });
 
 it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", () => {

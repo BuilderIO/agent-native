@@ -4572,7 +4572,7 @@ const deDE = {
     levelFullSource: "Voller Quellcode",
     levelExtensions: "Erweiterungen",
     levelSettings: "Einstellungen",
-    noImport: "Nur Öffnen · Kein Import möglich",
+    noImport: "Nur geöffnet · kein Import",
     overallBreakdown: "So setzt sich die Gesamtnote von {{app}} zusammen",
     scoreBreakdown:
       "So setzt sich der aktuelle Punktestand von {{app}} zusammen",
@@ -4585,7 +4585,7 @@ const deDE = {
     doesNotApply: "Entfällt",
     reference: "Referenz-App",
     referenceNote:
-      "Referenz-App (—): Ihre 100 Punkte bei Kompatibilität zählen in „Gesamt“ mit. Sie sind aber kein Testergebnis und zählen nicht zum getesteten Anteil in Prozent.",
+      "Die Original-App ist der Maßstab für die Kompatibilität und erhält dafür die volle Punktzahl in der Gesamtnote. Da wir die Kompatibilität nicht gesondert getestet haben, zählt sie nicht zum getesteten Anteil.",
     borderline: "Grenzfall",
     borderlineNote:
       "{{column}} ({{app}}): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen {{low}} und {{high}}.",

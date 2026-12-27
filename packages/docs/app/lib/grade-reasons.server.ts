@@ -110,11 +110,6 @@ export const gradeReasons: Partial<
           "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026.",
-        status: "No longer available",
-      },
       Features: {
         sentence:
           "Arc stopped working on Mac and Windows on December 22, 2026.",
@@ -903,11 +898,6 @@ export const gradeReasons: Partial<
       },
     },
     OpenClaw: {
-      Compatibility: {
-        sentence:
-          "OpenClaw 2026.12.21 read the names, descriptions and instructions in 10 of 10 local skill files in each of three runs. We wrote the files ourselves, so there’s no grade. We didn’t run the skills or transfer chats from Manus.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
@@ -915,11 +905,6 @@ export const gradeReasons: Partial<
       },
     },
     "Hermes Agent": {
-      Compatibility: {
-        sentence:
-          "Hermes Agent 0.23.5 read the names, descriptions and instructions in 10 of 10 local skill files in each of three runs. We wrote the files ourselves, so there’s no grade. We didn’t run the skills or transfer chats from Manus.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "Manus and Hermes Agent can take different steps each time they tackle a task, and how long they take also depends on the AI model used.",
@@ -1182,15 +1167,7 @@ export const gradeReasons: Partial<
       },
     },
   },
-  "alternatives/premiere-pro": {
-    "Premiere Pro": {
-      Performance: {
-        sentence:
-          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
-      },
-    },
-  },
+  "alternatives/premiere-pro": {},
   "alternatives/sibelius": {
     Sibelius: {
       Development: {
@@ -1426,11 +1403,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/vs-code": {
     Cursor: {
-      Compatibility: {
-        sentence:
-          "When we opened Cursor without an account, we saw only the sign-in screen. We couldn’t check whether it saved our edit in the 10 projects.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",
@@ -1822,13 +1794,6 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    "Premiere Pro": {
-      Performance: {
-        sentence:
-          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
-      },
-    },
   },
   "reviews/freecad": {
     FreeCAD: {
@@ -1938,13 +1903,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/kdenlive": {
-    "Premiere Pro": {
-      Performance: {
-        sentence:
-          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
-      },
-    },
     Kdenlive: {
       Performance: {
         sentence:
@@ -2221,11 +2179,6 @@ export const gradeReasons: Partial<
       },
     },
     OpenClaw: {
-      Compatibility: {
-        sentence:
-          "OpenClaw 2026.12.21 read the names, descriptions and instructions in 10 of 10 local skill files in each of three runs. We wrote the files ourselves, so there’s no grade. We didn’t run the skills or transfer chats from Manus.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
@@ -2356,13 +2309,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/shotcut": {
-    "Premiere Pro": {
-      Performance: {
-        sentence:
-          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
-      },
-    },
     Shotcut: {
       Performance: {
         sentence:
@@ -2584,11 +2530,6 @@ export const gradeReasons: Partial<
         sentence:
           "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026.",
-        status: "No longer available",
       },
       Features: {
         sentence:

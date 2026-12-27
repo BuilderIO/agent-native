@@ -88,7 +88,7 @@ it("matches each listing to its review and the dated release record", () => {
     )?.markdown;
     expect(markdown).toContain(reviewSampleCopy.more(review.name));
     expect(markdown).toContain(review.path + "#feature-table");
-    const { chart, releases, note } = sample;
+    const { chart, note } = sample;
     const reports =
       note?.heading === "What users say"
         ? feedbackFor(report, review.name)
@@ -106,25 +106,31 @@ it("matches each listing to its review and the dated release record", () => {
         ? [counts.map((n, i) => n + " " + reportKinds[i]).join(", ")]
         : []),
       ...(note ? [note.heading, note.text] : []),
-      ...(releases ? [reviewSampleCopy.count(releases)] : []),
       ...(chart ? [chart.label] : []),
     ];
     for (const caption of captions) expect(markdown).toContain(caption);
   }
 });
 
-// oracle-change: Only individual release dates support a sparkline.
-// A monthly proportion gives way to feedback or advice from the verdict.
-it("keeps only dated release charts and uses one compact note elsewhere", () => {
-  expect(samples.filter((id) => sampleOf(id).releases).sort()).toEqual([
-    "figcraft",
-    "photocraft",
-  ]);
+it.each(["figcraft", "photocraft"])(
+  "links to user reports instead of release dates for %s",
+  (id) => {
+    open(id);
+    expect(
+      screen
+        .getByRole("link", { name: "Read more from users" })
+        .getAttribute("href"),
+    ).toContain("#reports-" + id);
+    expect(
+      screen.getByRole("heading", { name: "What users say" }),
+    ).toBeTruthy();
+  },
+);
+it("uses review evidence for each short note", () => {
   const notes = samples.filter((id) => sampleOf(id).note);
-  expect(notes).toHaveLength(51);
+  expect(notes).toHaveLength(53);
   for (const id of notes) {
-    const { note, releases } = sampleOf(id);
-    expect(releases).toBeUndefined();
+    const { note } = sampleOf(id);
     const review = reviewFor(id);
     const source =
       note?.heading === "What users say"
@@ -142,7 +148,7 @@ it.each([
   expect(screen.getByRole("heading", { name: heading })).toBeTruthy();
   expect(screen.getByText(new RegExp(detail))).toBeTruthy();
   expect(
-    screen.queryByRole("heading", { name: reviewSampleCopy.development }),
+    screen.queryByRole("heading", { name: "Active development" }),
   ).toBeNull();
 });
 
@@ -225,9 +231,9 @@ it.each(simple)("matches the reported fraction for %s", (id) => {
 });
 
 it("shows all four rejected calendar imports", () => {
-  // oracle-change: The review names the rejected kind of file and the chart gives the count.
+  // oracle-change: The review and the chart both give the count.
   expect(reviewFor("calendar")?.snag).toContain(
-    "rejects calendar files with repeating events",
+    "rejected all four repeating-event files we tried",
   );
   expect(chartOf("calendar").bars.map((bar) => bar.value)).toEqual([0, 4]);
 });

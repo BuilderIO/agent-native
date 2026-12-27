@@ -391,7 +391,7 @@ export function originalValues(
     gone ? null : (scores?.features ?? null),
     files,
     scores?.performance ?? scores?.overallPerformance ?? null,
-    gone ? null : (scores?.development ?? null),
+    scores?.development ?? null,
     scores?.feedback ?? null,
   ];
   const result = overallGrade(values, weights, {
@@ -402,7 +402,7 @@ export function originalValues(
     {
       name: scores?.name,
       original: true,
-      overall: result.score,
+      overall: gone ? null : result.score,
       // A product nobody can get any more isn’t waiting for grades.
       pending: gone ? undefined : pendingFor(result),
       measured: result.score === null ? undefined : result.measured,
@@ -718,7 +718,7 @@ export function fileNotes(products: ProductGrades[]) {
 
 /** What the dash in the table means. The web page has it in the reader’s language. */
 export const referenceNote =
-  "Reference app (—). This credit counts toward Overall but not toward the percentage tested.";
+  "The original app sets the standard for compatibility, so it gets full credit in Overall. We didn’t test it separately, so it doesn’t count toward the percentage tested.";
 
 export function gradeNotesMarkdown({
   files,

@@ -83,10 +83,12 @@
     "unknown": 5
   },
   "Arc": {
-    "source": "https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect",
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/master/Casks/a/arc.rb",
+    "secondSource": "https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect",
     "counted": 12,
-    "released": 0,
-    "discontinued": true
+    "released": 12,
+    "discontinued": true,
+    "historicalPeriod": "12/2025–11/2026"
   },
   "ArmorPaint": {
     "source": "https://github.com/armory3d/armory/releases",

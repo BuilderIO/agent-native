@@ -80,7 +80,7 @@ export const figcraft: AppGuide = {
       "FigCraft has measurements, notes and code, but not every Dev Mode tool. Figma’s full Dev Mode needs a Dev or Full seat.",
     ai: "Figma’s AI has a credit limit. Only FigCraft’s desktop app has the Agent tab for your own AI account, which we haven’t tried.",
     "own-ai":
-      "Figma lists AI models and credit limits, but the pages we checked don’t say whether you can connect your own AI account. Only FigCraft’s desktop app lets you connect your own, and we haven’t tried it.",
+      "You can connect an outside AI agent to edit Figma designs. We couldn’t confirm that you can use your own account with Figma’s built-in AI. In FigCraft, only the desktop app lets you connect your own account. We haven’t tried that connection.",
     "own-files":
       "Figma keeps your files on its servers, and you can save copies. FigCraft keeps ordinary files on your computer.",
     "open-figma":
@@ -235,9 +235,7 @@ export const figcraft: AppGuide = {
           ],
         },
         {
-          text: [
-            "We haven’t tested wrapping on a layout imported from Figma.",
-          ],
+          text: ["We haven’t tested wrapping on a layout imported from Figma."],
         },
       ],
       clip: figcraftCards,

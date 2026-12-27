@@ -256,8 +256,7 @@ export const deckcraft: AppGuide = {
     "print-handouts":
       "Choose a layout and finish printing in the viewer that opens.",
     "slide-comments": "Leave a comment on a slide in DeckCraft.",
-    "slide-transitions":
-      "**Some effects look different in DeckCraft.**",
+    "slide-transitions": "Some effects look different in DeckCraft.",
     "font-replacement":
       "DeckCraft changes one typeface at a time, so small labels need a separate change.",
   },

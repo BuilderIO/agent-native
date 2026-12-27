@@ -300,7 +300,7 @@ export const finalCutPro: GuideData = {
   method:
     "In FilmCraft 0.21.1’s web edition, a clip set to slow from 100% to 25% over eight seconds played at normal speed in both the preview and the exported MOV. The same edition imported two captions and saved both in a new SRT file. It also read the 11 FCPXML files.\n\nThe FilmCraft clip and pictures show the Mac app.\n\nWe opened the same script-built projects in Kdenlive, the standalone FilmCraft Mac app and Shotcut on a Mac. The subtitles came from the film.\n\nWe saw Kdenlive’s color wheels and scopes together. In FilmCraft and Shotcut we saw the scopes and checked the wheels in the documentation.\n\nWe also looked through the three editors’ menus and tools for missing features. Get installs FilmCraft 0.21.1’s web edition.\n\nWe ran it outside the desktop app in Chrome 159.0.8154.113 on macOS 26.6.2. FilmCraft can import SRT captions and save them as a separate SRT file.\n\nIn the web edition, the exported MP4 and MOV kept both the captions and the sound. The other feature checks come from the makers’ documentation and public source code.\n\nWe used FilmCraft’s command-line tool to export one FilmCraft edit as FCPXML and reopen it in FilmCraft. We used Final Cut Pro 13.0.1 only for the speed test and for pictures of the same edits, and we haven’t opened a project from it in FilmCraft.\n\nWe also haven’t tried transcription in Shotcut or Kdenlive, or cutting out a person in Kdenlive. Final Cut Pro is the reference for its own format, so we didn’t test it separately.\n\nIt counts as full marks in Overall. We tried one public sample FCPXML file in Shotcut 26.11.15 on Linux, and it didn’t open.\n\nWe tried our own FCPXML 1.13 test project in Kdenlive 26.12.0 through Open, OpenTimelineIO import, Add Clip and drag and drop, and none of them opened it. Kdenlive’s manual lists Open for .kdenlive projects and OpenTimelineIO import as a separate choice.\n\nFinal Cut Pro’s feature details come from Apple, and the user comments come from linked reports. Kdenlive has no chart of code changes, because the public copy we read on GitHub is a mirror.\n\nOn December 24, 2026, we couldn’t finish a fair speed test of Final Cut Pro and Kdenlive. We threw out three sets of rounds before anyone looked at their times.\n\nKdenlive then quit for the second time during setup while we were preparing the next set. Under our rule, two quits before the timed rounds mean no speed grade.\n\nKdenlive quit three times on December 24, never during a timed job. The first time we were cleaning up after a set we had thrown out and had its export presets open.\n\nThat one doesn’t count toward the limit, because the set was already over. The second time we were setting up a new set and opening our first test project.\n\nThe third time we were in its Open window, about to type the folder of a test project, with no project open. Shotcut quit twice on the same day while we were setting up, both times opening our second test project while the first was still open.\n\nWe don’t know why either app quit. Our test tools read an app’s windows from outside, and we can’t rule out that this played a part.\n\nThe December 22 export and opening times above are a separate, completed test and still stand. December 2026.",
   takeaway:
-    "**Stay with Final Cut Pro if you need to revise existing libraries** or rely on the way connected clips move with a scene. None of the free editors opened a Final Cut Pro edit intact, so keep access to a Mac until you’ve checked an entire project in the new editor.\n\n**Look at Kdenlive if you film with several cameras on Windows or Linux.** It can cut between angles during playback, but we haven’t tried it.\n\n**Choose Shotcut for a single-camera edit with captions.** You can import an SRT file or download a speech model in the app, which we haven’t tried.\n\n**Try FilmCraft on a copy of a short edit** if you know Premiere Pro’s layout. Its makers call it an alpha, and we haven’t opened its files in Final Cut Pro.",
+    "**Stay with Final Cut Pro if you need to revise existing libraries** or rely on the way connected clips move with a scene. None of the free editors opened a Final Cut Pro XML file intact in our tests.\n\n**Look at Kdenlive if you film with several cameras on Windows or Linux.** It can cut between angles during playback, but we haven’t tried it.\n\n**Choose Shotcut for a single-camera edit with captions.** You can import an SRT file or download a speech model in the app, which we haven’t tried.\n\n**Try FilmCraft on a copy of a short edit** if you know Premiere Pro’s layout. Its makers call it an alpha, and we haven’t opened its files in Final Cut Pro.",
   questions: [
     [
       "Is there a free editor with a magnetic timeline?",
@@ -310,13 +310,13 @@ export const finalCutPro: GuideData = {
     ],
     [
       "Can Kdenlive open a Final Cut Pro project?",
-      "**No.** Kdenlive didn’t open our Final Cut Pro XML test project any way we tried. Start from the original footage or a finished movie.",
+      "**No.** Kdenlive didn’t open our Final Cut Pro XML test project any way we tried. The original footage or a finished movie is what you can bring.",
       "Kdenlive’s File menu",
       "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
     ],
     [
       "Can Shotcut open a Final Cut Pro project?",
-      "**No.** The Final Cut Pro XML file we tried didn’t open, and Shotcut’s code has no importer for Final Cut Pro projects. Finish open projects in Final Cut Pro first.",
+      "**No.** The Final Cut Pro XML file we tried didn’t open, and Shotcut’s code has no importer for Final Cut Pro projects.",
       "The file types Shotcut’s video engine recognizes",
       "https://github.com/mltframework/mlt/blob/2a51ed9cca0b7edca5f1c34749bad67b76b0051a/src/modules/core/loader.dict",
     ],
@@ -334,17 +334,17 @@ export const finalCutPro: GuideData = {
     ],
     [
       "Which editor should I use for a YouTube interview?",
-      "**Kdenlive for several cameras, Shotcut for quick captions.** Kdenlive can switch angles during playback, and Shotcut can download speech recognition from inside the app.\n\nWe haven’t tried either, so test your own interview on a short clip before you commit to one.",
+      "**Kdenlive for several cameras, Shotcut for quick captions.** Kdenlive can switch angles during playback, and Shotcut can download speech recognition from inside the app.\n\nWe haven’t tried either.",
       "Kdenlive’s multicam tool",
       "https://docs.kdenlive.org/en/cutting_and_assembling/editing.html",
     ],
     [
       "Can I send an editable cut back to a Final Cut Pro editor?",
-      "**Try a short scene together first.** FilmCraft can export FCPXML, but we haven’t opened its files in Final Cut Pro. Ask the other editor to change a cut and check the titles, sound and timing against your finished movie before you commit to the full project.",
+      "**We can’t confirm it.** FilmCraft can export FCPXML, but a title was gone when it reopened its own file, and we haven’t opened one in Final Cut Pro.",
       "FilmCraft’s exchange formats",
       "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md#interchange",
     ],
   ],
   gridIntro:
-    "Apple’s Magnetic Timeline keeps connected clips with a shot by default. In the three track-based editors, **check what moves with the shot** before you rearrange a scene. All four document SRT captions, so you can bring a subtitle file even if you change how you edit.",
+    "Apple’s Magnetic Timeline keeps connected clips with a shot by default. **We found no equivalent in the three track-based editors.** All four document SRT captions, so you can bring a subtitle file even if you change how you edit.",
 };

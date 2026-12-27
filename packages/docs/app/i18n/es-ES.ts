@@ -1577,11 +1577,11 @@ const esES = {
     barMixed: "mixtos",
     barNegative: "negativos",
     countedOne:
-      "La publicación de una persona. Una nota necesita {{reportsNeeded}} publicaciones.",
+      "Una persona compartió su experiencia. Para dar una nota hacen falta {{reportsNeeded}} testimonios.",
     countedMany:
-      "{{count}} publicaciones de primera mano. Una nota necesita {{reportsNeeded}} publicaciones.",
-    reportsCount: "{{total}} publicaciones",
-    reportsCountOne: "{{total}} publicación",
+      "{{count}} testimonios de primera mano. Para dar una nota hacen falta {{reportsNeeded}}.",
+    reportsCount: "{{total}} testimonios",
+    reportsCountOne: "{{total}} testimonio",
     twoRecent:
       "Encontramos dos testimonios recientes de primera mano, insuficientes para dar una nota.",
     mobileReports:
@@ -4557,7 +4557,7 @@ const esES = {
     levelFullSource: "Código fuente completo",
     levelExtensions: "Extensiones",
     levelSettings: "Ajustes",
-    noImport: "Solo apertura · Sin importación",
+    noImport: "Solo apertura · sin importación",
     overallBreakdown: "Cómo se calcula la nota general de {{app}}",
     scoreBreakdown: "Cómo se calcula por ahora la puntuación de {{app}}",
     gradeWeight: "{{n}}% de la nota",
@@ -4569,7 +4569,7 @@ const esES = {
     doesNotApply: "No se aplica",
     reference: "App de referencia",
     referenceNote:
-      "App de referencia (—): Sus 100 puntos en Compatibilidad cuentan en General, pero no son el resultado de una prueba y no cuentan en el porcentaje probado.",
+      "La aplicación original es la referencia de compatibilidad y recibe todos los puntos de esta categoría en la nota general. Como no evaluamos su compatibilidad por separado, esta categoría no cuenta para el porcentaje evaluado.",
     borderline: "en el límite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está en el límite. La puntuación va de {{low}} a {{high}} con una ronda omitida.",
