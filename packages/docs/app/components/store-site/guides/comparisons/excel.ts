@@ -377,6 +377,77 @@ export const excel: GuideData = {
     {
       graded: true,
       apart: true,
+      platform: "mac",
+      fullGroup: true,
+      metric: "Opening, pasting and saving on a Mac",
+      scope: "Three rounds on one Mac · December 27, 2026",
+      summary:
+        "**GenOffice Sheets opened the Excel workbook faster. GridCraft opened the CSV, pasted 20,001 rows and saved a copy faster.** These grades compare just these two Mac apps. GridCraft’s grade in the main table comes from the Excel test.",
+      method:
+        "We alternated which app went first, using fresh copies in GenOffice Sheets 0.15.893 and GridCraft 0.20.0. We timed each launch until we could read the last row. For the paste, we checked the last cell of the pasted data. We used the Save As dialog in GenOffice and the save command in GridCraft, then checked both copies and sampled their cells. We kept the first three measurements from an interrupted round and repeated only the missing save for that app. We used the middle time for each job.",
+      gradeNotes: {
+        "GenOffice Sheets":
+          "In a separate check on the imported 120,000-row Excel workbook, changing B2 from 1 to 1.1 left H5 at 2,471.6 instead of 2,718.76, even after recalculating and saving. GenOffice also said this file was too large to sort. A simple formula in a new GenOffice workbook updated correctly.",
+      },
+      source:
+        "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/mac-sheets.md",
+      images: [],
+      runs: [
+        {
+          app: "GenOffice Sheets",
+          tasks: [
+            {
+              task: "Open an Excel workbook with 120,000 rows",
+              ms: [1947, 1928, 1945],
+              rounds: [1, 2, 3],
+            },
+            {
+              task: "Open a CSV with 120,000 rows",
+              ms: [4662, 4670, 4667],
+              rounds: [1, 2, 3],
+            },
+            {
+              task: "Paste 20,001 rows",
+              ms: [7361, 7467, 7460],
+              rounds: [1, 2, 3],
+            },
+            {
+              task: "Save an Excel copy",
+              ms: [5011, 5012, 5015],
+              rounds: [1, 2, 3],
+            },
+          ],
+        },
+        {
+          app: "GridCraft",
+          tasks: [
+            {
+              task: "Open an Excel workbook with 120,000 rows",
+              ms: [3961, 4044, 4050],
+              rounds: [1, 2, 3],
+            },
+            {
+              task: "Open a CSV with 120,000 rows",
+              ms: [557, 588, 595],
+              rounds: [1, 2, 3],
+            },
+            {
+              task: "Paste 20,001 rows",
+              ms: [131, 136, 132],
+              rounds: [1, 2, 3],
+            },
+            {
+              task: "Save an Excel copy",
+              ms: [2226, 2211, 2236],
+              rounds: [1, 2, 3],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      graded: true,
+      apart: true,
       platform: "linux",
       fullGroup: true,
       metric: "Opening, searching and saving on Linux",

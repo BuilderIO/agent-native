@@ -3248,3 +3248,7 @@ Clip on the Chrome DevTools app page, recorded by us on Dec 27, 2026. The poster
 Clip on the Excalidraw guide, recorded by us on Dec 27, 2026. The poster is the clip's first frame.
   /store-preview/guides/excalidraw/excalidraw-stroke-clip.mp4, excalidraw-stroke-clip.webp
   Recorded in Excalidraw (MIT) web edition applying a muted blue stroke to two selected boxes with a custom hex color. We captured it frame by frame and sped it up.
+
+Agent-Native Calendar and Mail reviews, captured by us in the hosted web apps on December 27, 2026 with a test account.
+  /store-preview/guides/calendar/calendar-week.jpg shows a fictional schedule in two time zones.
+  /store-preview/guides/mail/workshop-draft.webp is a close crop of the unsent workshop agenda in hosted-mail2.jpg. No message was sent.
