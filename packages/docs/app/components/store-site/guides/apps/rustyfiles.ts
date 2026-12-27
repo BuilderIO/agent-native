@@ -50,13 +50,13 @@ export const rustyfiles: AppGuide = {
   snag: "Watch the Return key. RustyFiles’ Mac keyboard shortcuts list Return for opening a file. In Finder it starts a rename.",
   comparison: "Features",
   tradeoff:
-    "**RustyFiles saves a step when you’re looking for a file in a ZIP.** Finder unpacks the whole archive when you open it. RustyFiles lets you browse first.\n\nIts public code also shows it can open existing Smart Folders. Its Mac version is still in beta, and a ZIP it creates can leave out linked files, so check what arrives before deleting originals.",
+    "**RustyFiles saves a step when you’re looking for a file in a ZIP.** Finder unpacks the whole archive when you open it. RustyFiles lets you browse first.\n\nIt can also open existing Smart Folders. Its Mac version is still in beta, and a ZIP it creates can leave out linked files, so check what arrives before deleting originals.",
   performance: finderPerformance.summary,
   compatibility: {
     heading: "Using it beside Finder",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Check what arrived before deleting the originals.",
+      takeaway: "**Check what arrived before deleting the originals.**",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -169,7 +169,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "**Yes, so you can check a big download before you unpack it.** Double-click a ZIP and look around as if it were a folder. RustyFiles’ public code shows it can also copy out a single file.",
+            "**Yes, so you can check a big download before you unpack it.** Double-click a ZIP and look around as if it were a folder. You can also copy out a single file.",
           ],
         },
         {
@@ -237,7 +237,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "**Don’t trust the total straight away.** RustyFiles’ public code shows it skips folders it can’t open, so check the count of skipped folders before you decide what to delete.",
+            "**Don’t trust the total straight away.** It skips folders it can’t open, so check the count of skipped folders before you decide what to delete.",
           ],
         },
       ],
@@ -246,31 +246,31 @@ export const rustyfiles: AppGuide = {
   questions: [
     [
       "Is RustyFiles safe?",
-      "Its source is public and it doesn’t need an account. The Mac version is a beta, so keep a backup.\n\nDownload it only from Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner.",
+      "**Its source is public and it doesn’t need an account.** The Mac version is a beta, so keep a backup.\n\nDownload it only from Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner.",
       "The maker’s warning about the lookalike site",
       "https://github.com/gelenmedya/rustyfiles/issues/1204",
     ],
     [
       "How do I install it?",
-      "Get it from Apps & Mods (called Store in older versions), or open the download and drag it to Applications, like any other Mac app. RustyFiles’ guide says its Mac download checks for updates.\n\nThe Agent-Native version disables those checks.",
+      "**Get it from Apps & Mods (called Store in older versions), or drag it to Applications like any other Mac app.** RustyFiles says its Mac download checks for updates.\n\nThe Agent-Native version disables those checks.",
       "How Agent-Native starts RustyFiles",
       "https://github.com/BuilderIO/agent-native/tree/main/mods/rustyfiles",
     ],
     [
       "Can I keep using Finder?",
-      "Yes. Both apps show the same folders and color tags. You don’t have to import anything.",
+      "**Yes. Both apps show the same folders and color tags.** You don’t have to import anything.",
       "RustyFiles’ documentation",
       "https://github.com/gelenmedya/rustyfiles#readme",
     ],
     [
       "Can I use RustyFiles on an older Mac?",
-      "You need macOS 26 or later. Agent-Native offers RustyFiles on Macs with Apple silicon.",
+      "**You need macOS 26 or later.** Agent-Native offers RustyFiles on Macs with Apple silicon.",
       "Mac requirements for the Agent-Native version",
       "https://github.com/BuilderIO/agent-native/tree/main/mods/rustyfiles",
     ],
     [
       "Does it work on Windows?",
-      "Yes. There’s a Windows version too. This page covers the Mac version.",
+      "**Yes, there’s a Windows version too.** This page covers the Mac version.",
       "RustyFiles’ documentation",
       "https://github.com/gelenmedya/rustyfiles#readme",
     ],
@@ -283,11 +283,13 @@ export const rustyfiles: AppGuide = {
       quotes: [
         {
           text: "I opened one of my photo folders, and the thumbnails appeared almost instantly as I scrolled through the large collection.",
+          emphasis: "the thumbnails appeared almost instantly as I scrolled",
           source: "How-To Geek, 2026, on Windows",
           href: "https://www.howtogeek.com/windows-file-explorer-boring-switching-to-free-open-source-file-manager/",
         },
         {
           text: "Initiating a drag operation on files or folders intermittently fails.",
+          emphasis: "a drag operation on files or folders intermittently fails",
           source: "GitHub, 2026, on Windows 11",
           href: "https://github.com/gelenmedya/rustyfiles/issues/1067",
         },
@@ -300,21 +302,25 @@ export const rustyfiles: AppGuide = {
       quotes: [
         {
           text: "Finder does have Miller columns, which to me is the best way to manage and explore files.",
+          emphasis: "the best way to manage and explore files",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46040004",
         },
         {
           text: "it's consistent, and works the way macOS works",
+          emphasis: "it's consistent, and works the way macOS works",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49657058",
         },
         {
           text: "Search in Finder sucks",
+          emphasis: "Search in Finder sucks",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48382281",
         },
         {
           text: "Until the day when I can right-click on a folder and create a folder inside that folder, I'll consider the Finder inferior to the Windows 98 explorer.",
+          emphasis: "consider the Finder inferior to the Windows 98 explorer",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45260959",
         },
@@ -332,7 +338,7 @@ export const rustyfiles: AppGuide = {
       "**There’s nothing to move, and nothing to pay.** It shows the same folders and color tags as Finder, so you can go back at any time. It’s free and doesn’t need an account.",
     ],
     bad: [
-      "**RustyFiles left a linked file out of our ZIP, and we saw no message.** These links point to other files or folders. Without them, an app or a code project can stop working.\n\nAn open report lists other actions that miss a file or stop partway. After a big copy, check the files at the destination before you delete the originals.",
+      "**A ZIP made in RustyFiles left out a linked file, with no warning.** These links point to other files or folders. Without them, an app or a code project can stop working.\n\nAn open report lists other actions that miss a file or stop partway. After a big copy, check the files at the destination before you delete the originals.",
       "**The Mac app is still in beta.** It needs macOS 26 or later.",
       "**AirDrop lives in Finder here.** The Agent-Native version turns off nearby sharing. In the maker’s Mac download, AirDrop shows under Send with Ferry when you right-click a file.\n\nWe didn’t try sending a file.",
       "**Be careful where you download it.** Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner. Use Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists.\n\nCheck Apps & Mods (called Store in older versions) for updates.",
