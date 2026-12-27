@@ -697,7 +697,7 @@ const enUS = {
     listing: {
       hex: {
         overview:
-          "Dictate a message or a draft on an Apple silicon Mac running macOS 15 or later. Hex automatically downloads speech models on first launch, then transcribes offline.\n\nThe demo shows Hex on Linux.",
+          "Dictate a message or a draft on an Apple silicon Mac running macOS 15 or later. Hex automatically downloads its speech and text cleanup models the first time you open it.\n\nThe publisher’s Mac model files total about 763 MB, separate from the 49.8 MB app. Once the models are ready, you can dictate offline.\n\nThe demo shows Hex on Linux.",
         features: {
           "0": "Paste dictated text at the cursor",
           "1": "Remove filler words",

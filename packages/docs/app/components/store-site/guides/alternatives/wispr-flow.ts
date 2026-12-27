@@ -148,7 +148,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         bad: [
           '**It got the name wrong every time.** Our synthetic voice says Priya as pree-ya, and Hex wrote variants of "Prior" in every try. Adding Priya Nair to its vocabulary list did not change the retest. Some words also got odd capitals.',
           '**A spoken new paragraph stays words.** "New paragraph" was typed out instead of starting a new paragraph.',
-          "**The first run downloads 731 MB without asking.** Hex downloaded Parakeet Unified English on first start, 734 MB with its detection and cleanup files.",
+          "**Hex downloads models automatically the first time you open it.** On Linux, we downloaded 734 MB in total, including the 731 MB speech model. The publisher’s Mac files for speech and text cleanup total about 763 MB, separate from the app.",
           '**There is no phone app, and Linux calls itself beta.** Hex is for Mac, Windows and Linux desktop, and its command line calls the Linux version "Linux beta".',
         ],
         questions: [
