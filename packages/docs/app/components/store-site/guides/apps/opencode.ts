@@ -194,7 +194,7 @@ export const opencode: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, and the two desktop apps are alike here. Both makers say their apps show changed files beside the chat, let you comment on a line for the agent to fix, and include a browser.",
+            "**Yes, and the two desktop apps are alike here.** Both makers say their apps show changed files beside the chat, let you comment on a line for the agent to fix, and include a browser.",
           ],
         },
         {
@@ -273,28 +273,28 @@ export const opencode: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "OpenCode normally reads CLAUDE.md when there’s no AGENTS.md in the same folder. If you sign in through Claude Agent mode, it skips CLAUDE.md altogether.",
+        "**OpenCode says it normally reads CLAUDE.md** when there’s no AGENTS.md in the same folder. Sign in through Claude Agent mode and it skips CLAUDE.md altogether.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Project files, CLAUDE.md & .claude skills",
           cells: [
             { status: "unknown", text: "Documented, untested" },
-            "OpenCode’s guide says it reads CLAUDE.md (unless AGENTS.md is in the same folder) and can find skills in your .claude folder.",
+            "**OpenCode says it reads CLAUDE.md** unless AGENTS.md is in the same folder, and can find skills in your .claude folder.",
           ],
         },
         {
           app: "Claude plan via Claude Agent mode",
           cells: [
             { status: "partial", text: "Skips Claude Code setup" },
-            "OpenCode’s guide says Claude Agent runs Claude Code after sign-in, but skips your Claude Code settings, CLAUDE.md, hooks, skills, memory and MCP servers.",
+            "**OpenCode says Claude Agent runs Claude Code after sign-in** but skips your settings, CLAUDE.md, hooks, skills, memory and MCP servers.",
           ],
         },
         {
           app: "Overnight scheduled jobs",
           cells: [
             { status: "partial", text: "Needs a computer left on" },
-            "OpenCode’s guide explains how to run its server on a computer that stays on. Anthropic runs Claude Code’s cloud jobs for you.",
+            "**OpenCode says to run its server on a computer that stays on** for overnight jobs. Anthropic runs Claude Code’s cloud jobs for you.",
           ],
         },
       ],
@@ -367,7 +367,7 @@ export const opencode: AppGuide = {
     ],
     [
       "Does OpenCode work inside VS Code?",
-      "OpenCode’s extension listing describes a chat panel for VS Code. It’s in beta, so check that it supports the way you work before switching.",
+      "**OpenCode lists a chat panel for VS Code, and it’s in beta.** Check that it supports the way you work before switching.",
       "OpenCode’s chat panel for VS Code",
       "https://marketplace.visualstudio.com/items?itemName=sst-dev.opencode-v2",
     ],
