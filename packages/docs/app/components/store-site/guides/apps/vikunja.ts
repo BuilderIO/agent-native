@@ -23,7 +23,7 @@ export const vikunja: AppGuide = {
     bad: [
       "**Someone has to run it.** Host it yourself and you handle updates, backups and keeping it online; or pay Vikunja to host it, €4 a month for one person or €10 for a household of up to five.",
       "**The phone apps aren’t ready.** Android has a test version and the iPhone app isn’t out yet, so if your to-do list lives on your phone, stay with Todoist.",
-      "**Check your dates.** It can’t repeat on a rule like the first Tuesday of the month, and a CSV import can drop recurring rules like “every Friday” with no date, no repeat and no warning.",
+      "**Repeating dates have limits and can vanish on CSV import.** Vikunja can’t repeat on a rule like the first Tuesday of the month, and our CSV import dropped “every Friday” with no date, no repeat and no warning.",
     ],
   },
   edition:
@@ -60,7 +60,7 @@ export const vikunja: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Check every imported task before you delete anything in Todoist.",
+        "Neither direct Todoist import nor a real Todoist CSV export was tested here, and our two-row CSV dropped a repeating date without warning.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -74,7 +74,7 @@ export const vikunja: AppGuide = {
           app: "CSV in Todoist’s layout",
           cells: [
             { status: "partial", text: "Works after column mapping" },
-            "Map the title and due-date columns yourself (leaving priority unmapped) so names and plain dates import cleanly. Labels in the title stay as plain text, and **repeating dates like “every Friday” can arrive with no date, no repeat and no warning**.",
+            "Set the title and due-date columns yourself (in our two-row CSV, leaving priority unmapped brought across both names and the plain date, while a label like @Rooms stayed in the title). **Repeating dates like “every Friday” can arrive with no date, no repeat and no warning**.",
           ],
         },
       ],
@@ -96,7 +96,7 @@ export const vikunja: AppGuide = {
       kind: "images",
       id: "sharing-in-vikunja",
       heading: "Can I share a project in Vikunja?",
-      body: "**Yes, but Todoist’s free sharing may already be enough.** Todoist lets up to five people into each of five personal projects, with five team projects on top.\n\nVikunja makes sense when you outgrow that, or want the tasks on your own server, where sharing is free for any number of people. We haven’t shared a project ourselves.\n\nYou can share with a person, with a team, or by a link that works without an account. You decide whether each one can only look or can add tasks too, and you can put a password on a link or delete it to end access. On our self-hosted Linux instance, the panel showed empty user and team lists and one link-share button; we created no link and shared nothing.\n\n**Check the plan if you’d use its paid hosting.** The €4 plan shares only by link.\n\nSharing between accounts starts at €10 a month for up to five people.",
+      body: "**Yes, but Todoist’s free sharing may already be enough.** Todoist lets up to five people into each of five personal projects, with five team projects on top.\n\nVikunja makes sense when you outgrow that, or want the tasks on your own server, where sharing is free for any number of people. We haven’t shared a project ourselves.\n\nYou can share with a person, with a team, or by a link that works without an account. You decide whether each one can only look or can add tasks too, and you can put a password on a link or delete it to end access. On our self-hosted Linux instance, the panel showed empty user and team lists and one link-share button; we created no link and shared nothing.\n\n**Paid hosting splits sharing by plan.** The €4 plan shares only by link, while sharing between accounts starts at €10 a month for up to five people.",
       images: [
         {
           label: "Vikunja",
@@ -181,7 +181,7 @@ export const vikunja: AppGuide = {
       kind: "images",
       id: "repeating-in-vikunja",
       heading: "Can Vikunja repeat tasks and remind me?",
-      body: "**Fine for “every 2 weeks”, but not for “every third Friday”.** Check the due date afterwards, because “every 2 weeks” also sets it to today.\n\nA task can repeat on the same day each month, but more complicated rules aren’t supported yet. Stay with Todoist if you rely on those.\n\n**Reminders are free, but email takes setup.** You can add several to a task, and they appear in the app.\n\nFor email, the server has to be set up to send it. Its Android test version reminds you on your phone too.\n\nIn Todoist, a separate reminder for one task needs a paid plan.",
+      body: "**Fine for “every 2 weeks”, but not for “every third Friday”.** Typing “every 2 weeks” also sets the due date to today.\n\nA task can repeat on the same day each month, but more complicated rules aren’t supported yet. Stay with Todoist if you rely on those.\n\n**Reminders are free, but email takes setup.** You can add several to a task, and they appear in the app.\n\nFor email, the server has to be set up to send it. Its Android test version reminds you on your phone too.\n\nIn Todoist, a separate reminder for one task needs a paid plan.",
       images: [
         {
           label: "Vikunja, a repeating task",
