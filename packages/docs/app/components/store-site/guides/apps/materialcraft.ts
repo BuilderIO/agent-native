@@ -17,7 +17,7 @@ export const materialcraft: AppGuide = {
     "**Build a surface once and change it with sliders.** Anyone you share the project with can open it in a browser without an account.",
   verdict: {
     intro:
-      "Game artists can build a surface in MaterialCraft and vary it with sliders. **Can a teammate still adjust the finish** once it leaves your hands?",
+      "Your teammate likes the stone wall but wants narrower gaps. **Can they adjust the spacing themselves**, or do you need to send another set of textures?",
     good: [
       "**You don’t have to build every part yourself.** MaterialCraft comes with a big library of ready-made parts to connect and adjust.",
       "**A slider can change a whole wall.** Make the stones smaller and the pattern updates on the model.",

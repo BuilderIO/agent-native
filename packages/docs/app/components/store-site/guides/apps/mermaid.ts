@@ -16,7 +16,7 @@ export const mermaid: AppGuide = {
     "For diagrams that keep changing, **edit a line of text and the whole picture rearranges itself.** Save the text with your documentation so the next person can update it.",
   verdict: {
     intro:
-      "Mermaid Live Editor turns a few lines of text into a flowchart. When the plan changes, **how much rearranging will you have to do?**",
+      "Add a step in the middle of a flowchart and the arrows around it may need to move. **How much rearranging can you leave to Mermaid?**",
     good: [
       "**It’s at its best showing who does what, and when.** List the messages in order and the layout takes care of itself. Numbered steps, notes and “either this or that” boxes take a short line each.",
       "**Start with a working diagram.** Load a sample from the sidebar and replace its labels with your own. The picture changes as you type.",
