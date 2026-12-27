@@ -172,7 +172,9 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
-      credit: ["StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked."],
+      credit: [
+        "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked.",
+      ],
     },
     {
       kind: "story",
@@ -206,7 +208,9 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
-      credit: ["StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked."],
+      credit: [
+        "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked.",
+      ],
     },
     {
       kind: "story",
@@ -215,7 +219,7 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**StackEdit lists both, but check the first copy before relying on sync.** Its welcome page says to choose “Save on” for each document.",
+            "**StackEdit lists both, but check the first copy before relying on sync.** Open Synchronize to see which accounts you can add. We didn’t connect an account or test a transfer.",
           ],
         },
         {
@@ -235,7 +239,9 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
-      credit: ["StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked."],
+      credit: [
+        "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked.",
+      ],
     },
     {
       kind: "story",
