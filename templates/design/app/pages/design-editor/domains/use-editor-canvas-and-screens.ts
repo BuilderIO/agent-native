@@ -189,6 +189,7 @@ export function useEditorCanvasAndScreens({
     historyFilesRef,
     pendingLocalFileContentsRef,
     sourceLoader,
+    leaseSources,
     createFileMutation,
     createFileAsync,
     currentPageId,
@@ -544,6 +545,14 @@ export function useEditorCanvasAndScreens({
           duplicateRecoveryRef,
           displayedCanvasFrameGeometryById,
           files,
+          loadSource: async (fileId) => {
+            const release = await leaseSources([fileId]);
+            try {
+              return historyFilesRef.current.find((file) => file.id === fileId);
+            } finally {
+              release();
+            }
+          },
           getCurrentScreenContentForDuplicate: (targetScreenId) =>
             historySourceReaderRef.current(targetScreenId),
           focusCreatedScreen,
@@ -572,6 +581,8 @@ export function useEditorCanvasAndScreens({
       displayedCanvasFrameGeometryById,
       designSourceType,
       files,
+      historyFilesRef,
+      leaseSources,
       focusCreatedScreen,
       recordFileCreationHistoryEntry,
       id,

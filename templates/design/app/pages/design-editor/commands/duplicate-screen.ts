@@ -357,6 +357,7 @@ export interface DuplicateScreenArgs {
   duplicateRecoveryRef: RefObject<Map<string, DuplicateScreenRecoveryEntry>>;
   displayedCanvasFrameGeometryById?: CanvasFrameGeometryById;
   files: DesignFile[];
+  loadSource?: (id: string) => Promise<DesignFile | undefined>;
   getCurrentScreenContentForDuplicate?: (
     screenId: string,
   ) => string | undefined;
@@ -397,7 +398,7 @@ export interface DuplicateScreenArgs {
   ) => void;
 }
 
-export function runDuplicateScreen(
+export async function runDuplicateScreen(
   {
     canEditDesign,
     widgetEmbed,
@@ -407,6 +408,7 @@ export function runDuplicateScreen(
     duplicateRecoveryRef,
     displayedCanvasFrameGeometryById,
     files,
+    loadSource,
     getCurrentScreenContentForDuplicate,
     focusCreatedScreen,
     id,
@@ -432,9 +434,48 @@ export function runDuplicateScreen(
     historyBatchId?: string;
   },
 ) {
-  if (!id || !canEditDesign) return Promise.resolve(undefined);
-  const source = files.find((file) => file.id === screenId);
-  if (!source) return Promise.resolve(undefined);
+  if (!id || !canEditDesign) return undefined;
+  const duplicateStackSourceIds = request?.duplicateStackSourceIds ?? [
+    screenId,
+  ];
+  const duplicateBatch = duplicateBatchState(
+    pendingDuplicateGeometriesRef.current,
+    request?.historyBatchId,
+    duplicateStackSourceIds,
+  );
+  const reportMissing = (filename: string, message: string) => {
+    if (!duplicateBatch || duplicateBatch.sourceIds.size === 1) {
+      toast.add({ type: "error", title: message });
+      return;
+    }
+    const failed = duplicateBatch.failedFilenames;
+    failed.push(filename);
+    duplicateBatch.toastId = toast.add({
+      id: duplicateBatch.toastId,
+      type: "error",
+      title: `${t("designEditor.toasts.screenDuplicateError")} (${failed.length}/${duplicateBatch.sourceIds.size})`,
+      description: failed.join(", "),
+    });
+  };
+  // A frame can be selected before its preview has fetched the file body.
+  // coercion-ok: missing and rejected reads both report the named failure below.
+  const source =
+    files.find((file) => file.id === screenId) ??
+    (await loadSource?.(screenId).catch(() => undefined));
+  if (!source) {
+    const screen = overviewScreens.find((item) => item.id === screenId);
+    reportMissing(
+      screen?.filename ?? screenId,
+      t("designEditor.sourceLoadFailed"),
+    );
+    settleDuplicateBatchSource(
+      pendingDuplicateGeometriesRef.current,
+      request?.historyBatchId,
+      duplicateBatch,
+      screenId,
+    );
+    return undefined;
+  }
   const canvasFrameGeometryById = {
     ...displayedCanvasFrameGeometryById,
     ...request?.canvasFrameGeometryById,
@@ -497,7 +538,7 @@ export function runDuplicateScreen(
   const recoveredFileId = recoveryEntry?.[1].fileId;
   if (!recoveryEntry) pendingFilenames.add(filename);
   if (duplicateInFlightRef.current.has(filename)) {
-    return Promise.resolve(undefined);
+    return undefined;
   }
   duplicateInFlightRef.current.add(filename);
   const content =
@@ -553,14 +594,6 @@ export function runDuplicateScreen(
     ...sourceGeometry,
     z: persistedGeometry[screenId]?.z ?? sourceGeometry.z,
   };
-  const duplicateStackSourceIds = request?.duplicateStackSourceIds ?? [
-    screenId,
-  ];
-  const duplicateBatch = duplicateBatchState(
-    pendingDuplicateGeometriesRef.current,
-    request?.historyBatchId,
-    duplicateStackSourceIds,
-  );
   const batchCopyIds = duplicateBatch?.copyIds ?? new Set<string>();
   const stackScreens = new Map(
     overviewScreens
@@ -1157,20 +1190,8 @@ export function runDuplicateScreen(
       await queryClient.invalidateQueries({
         queryKey: ["action", "get-design"],
       });
-      if (
-        duplicateBatch &&
-        duplicateBatch.sourceIds.size > 1 &&
-        !survivingFileId &&
-        (duplicateFileId || !createMayHaveSaved(error))
-      ) {
-        const failed = duplicateBatch.failedFilenames;
-        failed.push(filename);
-        duplicateBatch.toastId = toast.add({
-          id: duplicateBatch.toastId,
-          type: "error",
-          title: `${t("designEditor.toasts.screenDuplicateError")} (${failed.length}/${duplicateBatch.sourceIds.size})`,
-          description: failed.join(", "),
-        });
+      if (!survivingFileId && (duplicateFileId || !createMayHaveSaved(error))) {
+        reportMissing(filename, errorMessage);
       } else {
         toast.add({ type: "error", title: errorMessage });
       }

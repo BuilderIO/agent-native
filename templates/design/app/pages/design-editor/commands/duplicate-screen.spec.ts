@@ -875,6 +875,23 @@ describe("runDuplicateScreen", () => {
     );
   });
 
+  it("loads a selected frame before duplicating its content", async () => {
+    const args = duplicateArgs();
+    const [source] = args.files;
+    args.files = [];
+    args.loadSource = vi.fn().mockResolvedValue(source);
+
+    await runDuplicateScreen(args, "source", { mode: "cmd-d" });
+
+    // oracle-change: a selected frame still loading must produce a real copy.
+    expect(args.createFileAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        duplicateSourceFileId: "source",
+        content: "<main></main>",
+      }),
+    );
+  });
+
   it("groups only confirmed missing copies in the batch notification", async () => {
     const args = duplicateArgsWithOccupiedFrame({
       x: 700,
