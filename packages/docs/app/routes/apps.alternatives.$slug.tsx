@@ -94,7 +94,7 @@ export async function loader({
       localizedRowNotes = applied.cmp?.speedNotes;
       // Some windows and gallery slides belong to the app review, which has its own catalog.
       const media: Record<string, ComparisonMedia> = {};
-      for (const { id } of [...guide.apps, ...(applied.alt?.outside ?? [])]) {
+      for (const { id } of [...guide.apps, ...(applied.alt.outside ?? [])]) {
         const review = reviewFor(id);
         if (!review) continue;
         const { original, window, opensWithClip, pairs, slides } = review;
