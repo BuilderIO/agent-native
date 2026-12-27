@@ -541,8 +541,8 @@
       "t": "Le 26 déc. 2026, nous avons lancé FigCraft 0.20.0 et Agent-Native Design (a1d352b14d74) en local dans Chrome 159 et OpenPencil 0.18.0 comme application Mac. Les trois ont tourné hors ligne sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2). Nous avons ajouté séparément le composant de navigateur requis par Design pour l’export PNG. Les temps n’incluent pas le chargement de l’application web.\n\nC’était un design avec 9 704 calques et 36 images. Les petits fichiers peuvent sembler bien plus proches. Nous avons retenu le temps médian sur trois essais pour chaque tâche et accordé un dixième de seconde par tâche. Figma ne faisait pas partie de ce test.\n\nL’ouverture allait de la remise du fichier jusqu’à ce que les 70 objets visibles soient tous visibles. Nous avons inclus l’attente de Fit dans Design, la fermeture du rapport d’import dans FigCraft et le masquage des panneaux dans OpenPencil. Les images de FigCraft sont apparues à jusqu’à 0,84 seconde d’intervalle pendant l’ouverture. Compter la fin possible la plus tôt laissait les trois notes inchangées.\n\nPour la copie, nous avons d’abord supprimé cinq objets cachés et déverrouillé le reste. Nous avons chronométré Cmd+D jusqu’à ce que les copies soient dessinées et utilisables, puis vérifié les fichiers enregistrés. Design a déplacé la vue, laissant certaines copies hors écran. Lorsque nous avons rouvert le tableau à un zoom de 2 %, certains objets semblaient vierges jusqu’à ce que nous sélectionnions les 140. Lors de deux tests locaux antérieurs, la version 7b3da0bac267 de Design n’en avait enregistré que 58 et 57 sur 70 copies. La nouvelle version les a toutes enregistrées à chaque fois. Design avait déjà enregistré les 70 copies lorsqu’il a fini de les dessiner ; les enregistrer à la main ensuite a pris 7,5 secondes supplémentaires dans FigCraft et 14,2 dans OpenPencil, y compris nos choix dans la fenêtre d’enregistrement.\n\nPour l’export, nous avons ajouté l’attente de la fenêtre d’export et celle du PNG fini. OpenPencil a signalé cinq graisses de police manquantes ou substituées. FigCraft a approximé certains styles de ligne et filtres et n’a pas dessiné deux petits halos hors du cadre exporté."
     },
     "orig:figma:perf.limits": {
-      "h": "eef2ac39e4b0",
-      "t": "Nous avons testé un seul design sur un Mac. FigCraft et Agent-Native Design ont fonctionné localement dans Chrome, et OpenPencil comme application Mac. Nous n'avons pas chronométré Figma."
+      "h": "15537813d92d",
+      "t": "Nous avons testé un seul design sur un Mac. FigCraft et Agent-Native Design ont fonctionné localement dans Chrome, et OpenPencil comme application Mac. Le test séparé de Figma ne couvre que la consultation."
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -784,14 +784,6 @@
       "h": "a1854e1350e4",
       "t": "Trop peu d'avis"
     },
-    "gr:alternatives/figma:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "Nous avons chronométré FigCraft, OpenPencil et Agent-Native Design sans connexion Internet. Figma enregistre ses fichiers en ligne, son temps inclurait donc ses serveurs et votre connexion."
-    },
-    "gr:alternatives/figma:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "alt:figma:app:openpencil.slides[3].alt": {
       "h": "541823f5d23f",
       "t": "Texte sélectionné sous le titre dans le design IT-Wallet dans OpenPencil, qui avertit que cinq polices sont indisponibles ou substituées"
@@ -827,6 +819,26 @@
     "alt:figma:app:openpencil.slides[4].credit.text": {
       "h": "261c3ed0efc9",
       "t": "Designers Italia"
+    },
+    "cmp:figma:add[0].scope": {
+      "h": "df4e1ff1bc75",
+      "t": "Consultation uniquement · Trois séries sur un seul Mac · 27 décembre 2026"
+    },
+    "cmp:figma:add[0].summary": {
+      "h": "108ae2d22962",
+      "t": "FigCraft a ouvert le même design de 59 pages en 1,92 seconde contre 4,80 secondes pour Figma. Figma a fonctionné sans compte dans son aperçu communautaire en ligne, donc l’ouverture a inclus l’attente du réseau. FigCraft a fonctionné sur le Mac de test lui-même. Nous avons mesuré uniquement la consultation."
+    },
+    "cmp:figma:add[0].method": {
+      "h": "e0b79434f549",
+      "t": "Nous avons utilisé Chrome 159 sur un Mac M4 avec 16 GB de mémoire. Nous avons ouvert le USWDS Design Kit Beta avec le cache du navigateur désactivé. Dans FigCraft 0.20.0, nous avons déposé le fichier local et fermé le rapport d’import. Nous avons basculé entre quatre pages correspondantes 20 fois et zoomé cinq fois en avant et en arrière sur les mêmes échantillons de couleur. Nous avons compté chaque attente jusqu’à ce que le canevas se mette à jour. Les applications ont adapté les pages différemment. Le changement de page dans FigCraft a varié de 36 % entre les séries. Nous avons conservé les trois."
+    },
+    "cmp:figma:add[0].gn[Figma]": {
+      "h": "c3d079113b73",
+      "t": "Nous avons chronométré la consultation du même fichier de 59 pages dans l’aperçu en ligne sans compte de Figma et dans FigCraft sur le Mac de test. Le temps d’ouverture de Figma inclut le réseau. Nous n’avons pas chronométré l’édition dans Figma."
+    },
+    "cmp:figma:add[0].gn[FigCraft]": {
+      "h": "9d04688ddc8a",
+      "t": "FigCraft conserve sa note du test d’édition séparé."
     }
   }
 }

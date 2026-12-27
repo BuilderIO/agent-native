@@ -540,14 +540,6 @@
       "h": "807d499e54d6",
       "t": "طريقة قياسنا وكل جولة"
     },
-    "gr:reviews/figcraft:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "قسنا توقيت FigCraft و OpenPencil و Agent-Native Design دون اتصال بالإنترنت. ويحفظ Figma ملفاته عبر الإنترنت، لذا سيشمل زمنه خوادمه واتصالك."
-    },
-    "gr:reviews/figcraft:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
-    },
     "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
       "h": "e7bd1411c2fd",
       "t": "صفحة السفر Weekends outside في FigCraft معروضة جنباً إلى جنب بعرض واسع من أربعة أعمدة وعرض ضيق ملتف من عمودين"

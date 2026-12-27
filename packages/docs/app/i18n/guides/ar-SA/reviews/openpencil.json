@@ -516,14 +516,6 @@
       "h": "807d499e54d6",
       "t": "طريقة القياس وكل جولة"
     },
-    "gr:reviews/openpencil:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "قسنا توقيت FigCraft و OpenPencil و Agent-Native Design دون اتصال بالإنترنت. ويحفظ Figma ملفاته عبر الإنترنت، لذا سيشمل زمنه خوادمه واتصالك."
-    },
-    "gr:reviews/openpencil:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
-    },
     "rev:openpencil:slides[0].credit.text": {
       "h": "4d0b5206c28b",
       "t": "IT-Wallet من Designers Italia"

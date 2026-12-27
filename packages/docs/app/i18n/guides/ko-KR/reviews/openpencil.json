@@ -516,14 +516,6 @@
       "h": "807d499e54d6",
       "t": "측정 방법과 전체 측정 결과"
     },
-    "gr:reviews/openpencil:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "FigCraft, OpenPencil, Agent-Native Design은 인터넷 연결 없이 시간을 측정했습니다. Figma는 파일을 온라인에 저장하므로 측정 시간에 서버와 사용자의 연결 상태가 포함됩니다."
-    },
-    "gr:reviews/openpencil:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "rev:openpencil:slides[0].credit.text": {
       "h": "4d0b5206c28b",
       "t": "IT-Wallet (Designers Italia 제작)"
