@@ -6,14 +6,14 @@ We compared the self-hosted web apps on December 26–27, 2026. Immich was faste
 
 Times are in milliseconds, rounded here to three decimal places. The [guide data](../../../../app/components/store-site/guides/google-photos-performance.ts) retains the unrounded times. The last three columns show the earlier upload bound, time spent opening the album during preview checks, and time spent typing or clicking after the first sign-in step. Opening is included. Typing and clicking are excluded.
 
-| Round | App | Upload | First sign-in | Download | Earlier bound | Opening | Input |
-| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | Immich | 24784.423 | 550.737 | 936.982 | 11033.919 | 295.333 | 0.000 |
-| 1 | Ente Photos | 112691.676 | 5864.927 | 13676.972 | 102656.969 | 6559.539 | 51.392 |
-| 2 | Immich | 24767.583 | 562.635 | 946.456 | 11117.303 | 326.226 | 0.000 |
-| 2 | Ente Photos | 113121.988 | 5728.292 | 13916.765 | 103253.318 | 6353.455 | 37.720 |
-| 4 | Immich | 24764.798 | 541.409 | 999.679 | 10997.572 | 316.959 | 0.000 |
-| 4 | Ente Photos | 112926.110 | 5715.649 | 13754.502 | 102857.696 | 6568.002 | 34.346 |
+| Round | App         |     Upload | First sign-in |  Download | Earlier bound |  Opening |  Input |
+| ----: | ----------- | ---------: | ------------: | --------: | ------------: | -------: | -----: |
+|     1 | Immich      |  24784.423 |       550.737 |   936.982 |     11033.919 |  295.333 |  0.000 |
+|     1 | Ente Photos | 112691.676 |      5864.927 | 13676.972 |    102656.969 | 6559.539 | 51.392 |
+|     2 | Immich      |  24767.583 |       562.635 |   946.456 |     11117.303 |  326.226 |  0.000 |
+|     2 | Ente Photos | 113121.988 |      5728.292 | 13916.765 |    103253.318 | 6353.455 | 37.720 |
+|     4 | Immich      |  24764.798 |       541.409 |   999.679 |     10997.572 |  316.959 |  0.000 |
+|     4 | Ente Photos | 112926.110 |      5715.649 | 13754.502 |    102857.696 | 6568.002 | 34.346 |
 
 Immich’s median waits were 24.77, 0.55 and 0.95 seconds. Ente’s were 112.93, 5.73 and 13.75 seconds. The largest spread within any one job and app was 6.63%.
 
@@ -44,11 +44,11 @@ Processor readings include the apps’ own work. Uploads used 25–26% in Immich
 
 Each job counted once. For each app we divided its median by the fastest median plus 100 milliseconds, with a minimum ratio of one. We divided 100 by the geometric mean of the three ratios. Each job still took at least one app a second when we left out any matched round.
 
-| Check | Immich | Ente Photos |
-| --- | ---: | ---: |
-| Measured | 100 A | 12.39 D |
-| Exclude album opening | 100 A | 12.59 D |
-| Leave out each round in turn | 100 A | 12.35–12.48 D |
-| Vary each upload between the earlier bound and the observed result | 100 A | 9.48–12.78 D |
+| Check                                                              | Immich |   Ente Photos |
+| ------------------------------------------------------------------ | -----: | ------------: |
+| Measured                                                           |  100 A |       12.39 D |
+| Exclude album opening                                              |  100 A |       12.59 D |
+| Leave out each round in turn                                       |  100 A | 12.35–12.48 D |
+| Vary each upload between the earlier bound and the observed result |  100 A |  9.48–12.78 D |
 
 An independent calculation confirmed the grades. No check changed a letter.
