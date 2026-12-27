@@ -1213,7 +1213,7 @@ export const gradeReasons: Partial<
     PhotoCraft: {
       Performance: {
         sentence:
-          "We timed PhotoCraft’s web edition against Compositor on one Mac. The Pixelmator Pro test used two separate Macs and didn’t include PhotoCraft, so we can’t compare those times directly.",
+          "PhotoCraft’s web edition couldn’t open the PSD we used to time Pixelmator Pro, so we couldn’t time the same jobs. It reported “PSD import needs an estimated 2835595296 bytes of pixel memory; limit is 2147483648 bytes”.",
         status: "Not tested",
       },
     },
