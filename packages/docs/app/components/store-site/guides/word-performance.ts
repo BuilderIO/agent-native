@@ -11,7 +11,15 @@ const limits =
   "The test says nothing about how well formatting survives. In LibreOffice the new word was on the page after about half a second. Our timer waited longer because LibreOffice then drew its red spell-check line under it, and we count until the last visible change. Counted to the new word alone, LibreOffice would get an A and WordCraft a C, so both B grades are close calls.";
 
 export const wordTrial: Trial = {
+  timesOnly: ["GenOffice Docs"],
   fullGroup: true,
+  separateGradeSources: {
+    shared: "LibreOffice Writer",
+    other: "Microsoft Word",
+    extra: "GenOffice Docs",
+    sentence:
+      "The table uses the illustrated Word test. We graded GenOffice Docs separately against LibreOffice Writer on a 2,400-page document. Writer keeps its Word test grade here.",
+  },
   summary,
   method: note + " " + method + " " + limits,
   source:
@@ -117,4 +125,62 @@ export const wordPerformance = {
     "Save a 418,000-word document as .docx":
       "Save a new .docx file\n418,000 words · 25 images",
   },
+};
+
+export const genOfficeDocsTrial: Trial = {
+  graded: true,
+  apart: true,
+  platform: "mac",
+  fullGroup: true,
+  metric: "Editing a 2,400-page Word document",
+  scope: "Three rounds on one Mac, December 26 and 27, 2026",
+  summary:
+    "**LibreOffice Writer took 2.74 seconds to open the document and edit the last line. GenOffice Docs took 34.92 seconds.** Text appeared sooner in GenOffice, but we needed the last page. About 33 seconds went into waiting for all 2,400 pages to load. Shorter documents may feel different.\n\nGenOffice’s three opening times ranged from 32.26 to 46.86 seconds, a spread of 42% of the median. We stopped after three rounds because the variation couldn’t change either grade. Even if we subtract the loading wait from each run in both apps, GenOffice still gets a D (20.6 points).\n\nGenOffice Docs earned a D and LibreOffice Writer an A. We used different files and jobs in the illustrated Word test, so the grades aren’t comparable across tests.",
+  method:
+    "We restarted each app for each turn on the same Mac and used the middle of three times. We opened a short file first, then timed opening an 837,604-word document through the file chooser, jumping to the end and deleting the last digit. We also timed deleting that digit and saving a fresh copy in place, and replacing “sluice” with “floodgate” 2,743 times.\n\nIn both PDF exports of our three-page test file, GenOffice split one line between the bottom of page 2 and the top of page 3, cutting through the letters. Writer exported it correctly. We chose Replace All instead of PDF export before timing. After round one, before anyone read the times, we switched from Save As to Save in both apps because our timer kept rejecting the save window. After a practice run failed, we raised the longest allowed gap between file checks from 10 to 50 milliseconds.\n\nBoth apps ran signed out with network access. GenOffice made automatic connections at startup and between jobs. We tested GenOffice 0.15.259 and LibreOffice 26.8.4.1. GenOffice offered 0.15.893 and we left it uninstalled.",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md",
+  images: [],
+  runs: [
+    {
+      app: "GenOffice Docs",
+      tasks: [
+        {
+          task: "Open and edit the last line",
+          ms: [34920.87037497759, 46855.90754160285, 32261.131541609764],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Edit the last line and save",
+          ms: [2300.4112499952316, 2327.3566666841507, 2326.87283334136],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Replace 2,743 matches",
+          ms: [8062.641499996185, 7788.006458342075, 7851.401958346367],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "LibreOffice Writer",
+      tasks: [
+        {
+          task: "Open and edit the last line",
+          ms: [2735.574000030756, 2712.1331249773502, 2820.0876249969006],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Edit the last line and save",
+          ms: [532.5812500417233, 519.6885417103767, 515.4070416986942],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Replace 2,743 matches",
+          ms: [180.53412500023842, 134.30291664600372, 157.05674999952316],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+  ],
 };
