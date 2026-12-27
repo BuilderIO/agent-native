@@ -220,7 +220,6 @@ export const figcraft: AppGuide = {
           ],
         },
         {
-          wide: true,
           images: [
             {
               label: "Wide and narrow",
