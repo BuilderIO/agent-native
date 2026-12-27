@@ -147,7 +147,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Blink compare alternates your Select and Candidate in one pane at the same pan and zoom, so small differences catch your eye.",
     heading: "Judge focus at 100% while the shots alternate", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Choose View → Zoom 100% and watch one rocky edge. If it looks soft in only one of the shots, the label tells you which one. The Select here is a black-and-white copy of the same photo. Judge the edge by its detail, because the shots also differ in color.",
+      "Choose View → Zoom 100% (or double-click the photo) and watch one rocky edge. Because the Select here is a black-and-white copy of the same photo, judge the edge by its crispness rather than the color shift.",
   },
   "lightcraft-focus-peaking": {
     intro:

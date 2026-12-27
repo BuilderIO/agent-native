@@ -315,9 +315,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Spot small differences in focus or exposure** by alternating two photos in the same spot.",
     points: [
       "Both photos share the same zoom and position, so you can compare one edge without moving your eyes.",
-      "A label tells you whether you’re looking at the Select or the Candidate.",
+      "A label tells you whether you’re looking at the Select or the Candidate, and clicks won’t rate, flag or edit either photo while it runs.",
     ],
-    howTo: "In Compare, choose View → Before/After → Blink Compare.",
+    howTo:
+      "In Compare, choose View → Before/After → Blink Compare. Press Escape to return to the side-by-side view.",
   },
   "dbeaver-copy-mermaid": {
     intro:
