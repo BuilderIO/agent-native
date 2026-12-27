@@ -418,8 +418,8 @@
       "en": "**People like how it handles Word files.** One person edits a résumé in both apps without seeing a difference in formatting."
     },
     "rev:onlyoffice:rep:fb[1].miss": {
-      "h": "d5c649c24b75",
-      "en": "**Reliable change tracking matters.** One person says their team left after losing several days of work a few years ago."
+      "h": "46d084d6680a",
+      "en": "**Reliable change tracking matters.** One person says their team left after losing several days of work a few years ago. Another noticed a lag while typing."
     },
     "rev:onlyoffice:rep:fb[1].q[0].text": {
       "h": "6f61e63a9cee",
@@ -436,6 +436,14 @@
     "rev:onlyoffice:rep:fb[1].q[1].source": {
       "h": "dd17cd69c905",
       "en": "Hacker News, 2026"
+    },
+    "rev:onlyoffice:rep:fb[1].q[2].text": {
+      "h": "f153abc16674",
+      "en": "when typing there is a lag, while it is not very huge lag, but coming from using ms word, this is really noticeable and puts me off from using only office."
+    },
+    "rev:onlyoffice:rep:fb[1].q[2].source": {
+      "h": "82debee20cbd",
+      "en": "ONLYOFFICE Forum, 2026"
     },
     "rev:onlyoffice:note:word-files": {
       "h": "99224435edcc",

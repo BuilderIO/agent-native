@@ -58,8 +58,8 @@
       "en": "MarkText is a free, open-source Markdown editor that formats your writing in place, like Typora. It suits simple notes, but check tables before you save, and its Mac download is rejected by Mac checks."
     },
     "rev:marktext:v.intro": {
-      "h": "37d23c5e6805",
-      "en": "MarkText is free and shows your Markdown as a finished page while you write, much like Typora. Before you open your own notes in it, **find out what it can do to a wide table**."
+      "h": "b908acb0375a",
+      "en": "**Before you open your own notes in it, find out what it can do to a wide table.** MarkText shows your Markdown as a finished page while you write."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -314,20 +314,20 @@
       "en": "MarkText on GitHub"
     },
     "rev:marktext:rep:fb[0].love": {
-      "h": "55b82afb0ae3",
-      "en": "**Writing in MarkText.** One person who switches between VS Code and MarkText says it does the job perfectly."
+      "h": "12cba7792bb2",
+      "en": "**Writing in MarkText.** One person uses it daily for notes in a folder synced with Git."
     },
     "rev:marktext:rep:fb[0].miss": {
       "h": "d9e1b4d33618",
       "en": "In 2021 one person called MarkText “rather buggy” and said it had lost their data. The older complaint that nobody was updating it no longer holds."
     },
     "rev:marktext:rep:fb[0].q[0].text": {
-      "h": "375ee4c74466",
-      "en": "I switch between VS Code and MarkText. It does the job perfectly."
+      "h": "857efd17d06e",
+      "en": "MarkText 0.21.1 is a huge step forward, thank you! I use it daily for note-taking on a Git-synced folder of Markdown files."
     },
     "rev:marktext:rep:fb[0].q[0].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "rev:marktext:rep:fb[0].q[1].text": {
       "h": "f4decbe04d70",
