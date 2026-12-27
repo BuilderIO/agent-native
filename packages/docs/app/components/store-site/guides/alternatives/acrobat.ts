@@ -126,7 +126,11 @@ export const acrobatAlternatives: AlternativesGuide = {
           alt: "The cover of Earth at Night in PdfCraft.",
         },
         clipSlide(acrobatOrganize),
-        clipSlide(acrobatRedaction),
+        {
+          ...clipSlide(acrobatRedaction),
+          caption:
+            "PdfCraft marks text cleanly on a text-only page, but in our Earth at Night test blacking out text erased a photo on the same page.",
+        },
       ],
       review: {
         intro:
