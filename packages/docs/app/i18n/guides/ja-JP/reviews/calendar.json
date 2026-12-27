@@ -21,8 +21,8 @@
       "t": "Agent-Native Calendar の画面はどんな感じですか？"
     },
     "rev:calendar:body": {
-      "h": "b7761728b8b2",
-      "t": "週表示のグリッドには、Google Calendar とよく似た色付きのブロックが並びます。**その下に表示されるおすすめの時間は、任意で追加できる Mod「Focus Blocks」によるものです。**"
+      "h": "95b64ff10023",
+      "t": "週間グリッドは Google Calendar と同様に色付きブロックを使います。**下部の重なりパネルは Conflict Preview から来て、上部の提案時間は Focus Blocks から来ます**。どちらも任意の Mod です。"
     },
     "rev:calendar:result": {
       "h": "173ce84fffb8",
@@ -139,10 +139,6 @@
     "rev:calendar:story:focus-time.body": {
       "h": "1d88f3465839",
       "t": "**1時間半の空きを見つけるより、その時間を空けたままにするほうが難しいものです。** 任意の Mod「Focus Blocks」は、週の予定から90分の空き時間を提案するよう設計されています。\n\n試していないため、Agent-Native Calendar が招待を自動で辞退できるかも確認できていません。Google のフォーカスタイムでは、対象となる職場または学校のアカウントで招待を自動辞退できます。"
-    },
-    "rev:calendar:story:focus-time.img[0].alt": {
-      "h": "f00538e19e98",
-      "t": "Agent-Native Calendar の週表示。下部におすすめのフォーカスブロックが3つ表示されています"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -277,16 +273,16 @@
       "t": "評価なし"
     },
     "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "これらのアプリはまだ計測していません。Google CalendarはGoogleのサーバーと連携するため、公平にテストするには、インターネット接続が結果を左右しないようにする必要があります。"
+      "h": "ae8725e99c92",
+      "t": "両アプリ向けに 5,000 件の作り話イベントを用いたテストを用意しましたが、最初のジョブを計測する前に Google Calendar で停止しました。そのため、まだ比較できる時間はありません。"
     },
     "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
-      "h": "7d54035ebbb5",
-      "t": "Agent-Native Calendarのユーザーからの評価を付けるのに必要な、実際に使った人の意見10件を確認できていません。"
+      "h": "0e5dbb37b3a8",
+      "t": "Agent-Native チーム以外の人からの Agent-Native Calendar に関する最近の直接報告は見つかりませんでした。評価には 10 件が必要です。"
     },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.st": {
       "h": "a1854e1350e4",
@@ -309,8 +305,8 @@
       "t": "公開情報なし"
     },
     "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "これらのアプリはまだ計測していません。Google CalendarはGoogleのサーバーと連携するため、公平にテストするには、インターネット接続が結果を左右しないようにする必要があります。"
+      "h": "ae8725e99c92",
+      "t": "両アプリ向けに 5,000 件の作り話イベントを用いたテストを用意しましたが、最初のジョブを計測する前に Google Calendar で停止しました。そのため、まだ比較できる時間はありません。"
     },
     "gr:reviews/calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
@@ -409,8 +405,8 @@
       "t": "Agent-Native Calendarに不足しているツールを追加できますか？"
     },
     "rev:calendar:qa[6][1]": {
-      "h": "712b6520eec6",
-      "t": "**Conflict Preview、Focus Blocks、Meeting BriefsはModとしてすぐに使えます。**予定の重複を別の時間とともに知らせたり、空いている60〜120分の集中時間を下書きとして提案したり、非公開の会議概要を作成したりできますが、実際にはテストしていません。"
+      "h": "ba2eb441959f",
+      "t": "**Conflict Preview、Focus Blocks、Pre-Meeting Briefs は Mod としてそのまま使えます。**代替時間付きで重なるイベントをフラグ立てし、60 分から 120 分の空き時間をドラフトとして提案し、プライベートな会議ブリーフを作成しますが、ライブではテストしていません。"
     },
     "rev:calendar:qa[6][2]": {
       "h": "545a1701f224",

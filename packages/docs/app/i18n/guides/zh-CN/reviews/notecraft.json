@@ -100,10 +100,6 @@
       "h": "102422f4a771",
       "t": "NoteCraft 中葛饰北斋版画旁边的手写箭头和批注。"
     },
-    "rev:notecraft:slides[0].clip.alt": {
-      "h": "cb40366ef979",
-      "t": "NoteCraft 清单：虚构的渡轮启航任务。"
-    },
     "rev:notecraft:slides[1].alt": {
       "h": "cb40366ef979",
       "t": "NoteCraft 中带有虚构渡轮启航任务的待办清单。"
@@ -121,20 +117,12 @@
       "t": "在网页版 0.0.42 中，“文件”菜单可以正常工作。在 Agent-Native Desktop 0.2.2099 中，NoteCraft 0.0.34 在打开“文件”菜单时卡死，点击“发送页面”则报导出错误。"
     },
     "rev:notecraft:method[3][0]": {
-      "h": "95b2a67b849d",
-      "t": "我们参考了高校指南和官方文档来了解如何导入 OneNote 笔记本。我们无法确认当前版本是否支持不登录账号直接启动。"
-    },
-    "rev:notecraft:method[3][1]": {
-      "h": "e9ef3b8c4c4c",
-      "t": "NoteCraft 可以导出的内容"
-    },
-    "rev:notecraft:method[3][2]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
+      "h": "b8e757bb181c",
+      "t": "我们使用了大学指南和文档来导入 OneNote 笔记本。"
     },
     "rev:notecraft:method[4][0]": {
-      "h": "167830bcaf85",
-      "t": "在我们检查的 12 个月里，Homebrew 每个月都列出了 OneNote for Mac 的新版本。"
+      "h": "266547f16d13",
+      "t": "2026 年 12 月 26 日，我们在未登录状态下打开了新安装的 OneNote 16.118.1 for Mac。欢迎界面仅提供了“Sign up for free”和“Sign in”。"
     },
     "rev:notecraft:compat.heading": {
       "h": "71e076d9887b",
@@ -352,14 +340,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "59acbcd60cdf",
-      "t": "NoteCraft 保存了我们完整的 176,271 词笔记，但将其复制为纯文本时，表格中的 1,332 个词丢失了。这导致只剩下两项任务可供对比，而速度评级需要三项。"
-    },
-    "gr:reviews/notecraft:NoteCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
       "h": "1e63d9eb63dd",
       "t": "我们没有找到关于 NoteCraft 的近期一手用户反馈。评分至少需要 10 条。"
@@ -377,20 +357,32 @@
       "t": "NoteCraft 页面，包含待办清单、葛饰北斋的《神奈川冲浪里》以及版画表格"
     },
     "rev:notecraft:method[5][0]": {
+      "h": "0eff7e0c0e7d",
+      "t": "打开或创建笔记本以及添加页面的命令均被禁用。我们就此止步，因此没有检查笔记的保存或重新打开。"
+    },
+    "rev:notecraft:method[6][0]": {
+      "h": "167830bcaf85",
+      "t": "Homebrew 显示，在我们核查的 12 个月中，每个月都有 OneNote for Mac 的新版本。"
+    },
+    "rev:notecraft:perf": {
+      "h": "12d35024d955",
+      "t": "**NoteCraft 打开笔记约需四分之一秒。AFFiNE 用了 17.5 秒。** 两款应用都在最后一行找到了该词，并导出了每个单词，包括表格。我们只在一篇约 176,000 词的虚构笔记上比较了 NoteCraft 和 AFFiNE。较短的笔记差距可能小得多。NoteCraft 保存了整篇笔记，但其纯文本副本遗漏了表格中的全部 1,332 个词。我们改为对 HTML 导出计时。"
+    },
+    "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
-      "t": "其他文件格式请参见"
+      "t": "其他文件格式，请参阅 "
     },
-    "rev:notecraft:method[5][1]": {
+    "rev:notecraft:method[7][1]": {
       "h": "e9ef3b8c4c4c",
-      "t": "NoteCraft 支持导出的格式"
+      "t": "NoteCraft 可以导出哪些内容"
     },
-    "rev:notecraft:method[5][2]": {
+    "rev:notecraft:method[7][2]": {
       "h": "cdb4ee2aea69",
       "t": "。"
     },
-    "rev:notecraft:method[6][0]": {
-      "h": "348e87f7b6f5",
-      "t": "2026 年 12 月，我们在 Mac 上使用 NoteCraft 0.0.42 记录了自己的笔记。我们还在学生公开分享的 5 个课程笔记本上运行了导入工具，并在 NoteCraft 中打开了其中一个。2026 年 12 月 24 日，我们在 Mac 上的 Agent-Native Desktop 0.2.2099 中试用了 NoteCraft 0.0.34。我们退出并重新打开了它，点击“文件”并尝试导出笔记本。我们没有登录 OneNote。"
+    "rev:notecraft:method[8][0]": {
+      "h": "1fab4e12c2bd",
+      "t": "我们在 2026 年 12 月于 Mac 上使用了我们自己的笔记测试 NoteCraft 0.0.42。我们还对其导入工具运行了五本学生公开分享的课程笔记本，并在一本在 NoteCraft 中打开。2026 年 12 月 24 日，我们在 Mac 上的 Agent-Native Desktop 0.2.2099 中试用了 NoteCraft 0.0.34。我们退出并重新打开它，点击 File 并尝试导出一本笔记本。"
     }
   }
 }

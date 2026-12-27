@@ -21,8 +21,8 @@
       "t": "¿Qué tal resulta LibreCAD después de AutoCAD?"
     },
     "rev:librecad:body": {
-      "h": "9358543af2b6",
-      "t": "**Las capas y las referencias se parecen a las de otros programas, pero los atajos cambian.** Puede seguir introduciendo un punto en relación con el anterior con @."
+      "h": "974e29901491",
+      "t": "**Las capas y los ajustes magnéticos resultan familiares, pero los atajos cambian.** Aún puedes introducir un punto relativo al anterior con @. Para inspeccionar un detalle, Window Zoom encuadra la isla de cocina de 2,410 mm, y Auto Zoom vuelve al plano completo."
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -85,16 +85,12 @@
       "t": "Vivienda de tres dormitorios con estancias etiquetadas y cochera en LibreCAD, con los acristalamientos resaltados en el Árbol de capas"
     },
     "rev:librecad:slides[0].alt": {
-      "h": "96644ed64e72",
-      "t": "Vivienda de tres dormitorios con estancias etiquetadas y cochera en LibreCAD, con los acristalamientos resaltados en el Árbol de capas"
-    },
-    "rev:librecad:slides[0].credit.text": {
-      "h": "7b8bbbfa72ce",
-      "t": "colaboradores de floorplan-suite"
-    },
-    "rev:librecad:slides[1].alt": {
       "h": "bec412a1564f",
       "t": "LibreCAD muestra en verde y cian el plano amueblado de River House, junto al Árbol de capas"
+    },
+    "rev:librecad:slides[1].alt": {
+      "h": "96644ed64e72",
+      "t": "Una casa de tres dormitorios con habitaciones etiquetadas y una cochera en LibreCAD, con el acristalamiento resaltado en el Árbol de capas"
     },
     "rev:librecad:perf": {
       "h": "cc57d1195ccc",
@@ -575,6 +571,18 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "La sección en LibreCAD ahora marca 47, con lados inclinados donde antes el escalón tenía ángulos rectos"
+    },
+    "rev:librecad:slides[2].alt": {
+      "h": "308c89b95d4c",
+      "t": "Plano de planta de LibreCAD de un estudio inventado. Window Zoom encuadra la isla de cocina y muestra su cota 2410, y luego Auto Zoom vuelve al plano completo."
+    },
+    "rev:librecad:slides[2].clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "Plano de planta de LibreCAD de un estudio inventado. Window Zoom encuadra la isla de cocina y muestra su cota 2410, y luego Auto Zoom vuelve al plano completo."
+    },
+    "rev:librecad:slides[1].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "contribuyentes de floorplan-suite"
     }
   }
 }

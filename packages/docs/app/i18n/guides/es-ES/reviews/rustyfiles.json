@@ -161,8 +161,8 @@
       "t": "Antes de la primera prueba, varios intentos de práctica se detuvieron antes de cronometrar ninguna ronda. Uno fue porque macOS estaba ocupado con actividad de actualización de Apple, que nuestra comprobación de estabilidad considera motivo para detenerse. Esos intentos no generaron tiempos."
     },
     "rev:rustyfiles:method[7][0]": {
-      "h": "f6c020920deb",
-      "t": "Quitamos la nota de Desarrollo de Finder porque las actualizaciones de seguridad de Apple indican las fechas de las versiones de macOS, pero no cuándo cambió Finder."
+      "h": "5e2f34e528fe",
+      "t": "Dejamos la nota de Desarrollo de Finder en blanco. Confirmamos actualizaciones de Finder en tres de los 12 meses (febrero, septiembre y octubre de 2026) y ninguna en otros cuatro (enero, abril, junio y noviembre). No pudimos determinar si Finder cambió en los cinco restantes."
     },
     "rev:rustyfiles:method[8][0]": {
       "h": "a4c6b7062419",
@@ -509,8 +509,8 @@
       "t": "Sin probar"
     },
     "gr:reviews/rustyfiles:Finder:Development.s": {
-      "h": "1bc7f1d73168",
-      "t": "Las actualizaciones de seguridad de Apple indican las fechas de macOS, pero no nos dicen cuándo cambió Finder."
+      "h": "8fc0fbb827a3",
+      "t": "Confirmamos actualizaciones de Finder en tres meses y ninguna en otros cuatro. No pudimos determinar si Finder cambió en los cinco restantes."
     },
     "gr:reviews/rustyfiles:Finder:Development.st": {
       "h": "5f1009f86533",

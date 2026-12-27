@@ -145,8 +145,8 @@
       "t": "Microsoft 365용 Thunderbird 계정 설정"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "c8276d2c6df9",
-      "t": "MailCraft는 무료 오픈 소스 메일 및 캘린더 앱입니다. 앱 및 모드에서 클래식 Outlook 레이아웃을 살펴볼 수 있습니다.\n\n개인 메일함을 연결하려면 MailCraft 데스크톱 앱을 다운로드하세요."
+      "h": "d6cc6cbf9cca",
+      "t": "MailCraft는 무료 오픈소스 메일 및 캘린더 앱입니다. Apps & Mods에서 고전적인 Outlook 레이아웃을 살펴볼 수 있습니다. Mac에서는 Get이 Mac edition을 빌드합니다.\n\n본인의 사서함을 연결하려면 MailCraft에서 데스크톱 앱을 다운로드해 직접 확인하세요. Mac edition에서는 실제 계정을 테스트하지 않았습니다."
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
@@ -289,8 +289,8 @@
       "t": "사본을 확인할 때까지 원본 .pst를 보관하고, **회사 계정에 의존하기 전에 메일을 보내 보세요**."
     },
     "alt:outlook:compat.table.caption": {
-      "h": "3d56ce53e34a",
-      "t": "MailCraft 데스크톱 .pst 가져오기는 시험하지 않았습니다. Agent-Native 버전은 표본 받은편지함을 엽니다. 자신의 .pst를 가져오려면 데스크톱 앱이 필요합니다."
+      "h": "0522e5c60099",
+      "t": "MailCraft의 데스크톱 .pst 가져오기는 시도하지 않았습니다. browser edition은 샘플 받은편지함을 엽니다. 본인의 .pst를 가져오려면 데스크톱 앱이 필요합니다."
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -377,8 +377,8 @@
       "t": "여러 계정에서 사용할 무료 메일 및 캘린더 앱을 찾는다면 **먼저 Thunderbird를 사용해 보세요**.\n\n클래식 Outlook이 그립거나 예전 .pst 파일을 열어야 한다면 **MailCraft 데스크톱 앱을 사용해 보세요**. 사용하는 동안 Outlook도 계속 보관하세요.\n\n회사에서 다른 메일 앱을 허용하지 않는다면 Outlook을 계속 사용하세요."
     },
     "cmp:outlook:method": {
-      "h": "c08876f2f34e",
-      "t": "Microsoft 도움말 페이지와 MailCraft 문서, 릴리스 노트, 알려진 문제 목록을 비교했습니다. Outlook for Mac 16.118에서는 앱 파일에서 영어 메뉴 명령과 계정 선택지를 확인했습니다. 메일함에 연결하거나 메시지를 보내거나 회의실을 예약하지는 않았습니다. Agent-Native 버전 0.17.1에서는 .pst 가져오기 명령을 선택했습니다. MailCraft에서는 브라우저가 파일을 가져올 수 없다고 안내했습니다. 파일을 선택하거나 계정을 연결하지는 않았습니다. 로그인, 메일 보내기, 회의 예약에 대해서는 문서와 사용자 피드백을 참고했습니다. Thunderbird 관련 내용은 현재 안정 버전에 포함된 제작사의 코드를 바탕으로 했습니다. 이미지는 Linux에서 Thunderbird 153.9 장기 지원 버전을 열고, 임의로 만든 메일과 일정으로 확인했습니다. 계정을 연결하거나 해당 버전의 기능을 시험하지는 않았습니다. 두 무료 앱은 Linux에서 각각 따로 시간을 측정했습니다. 기능 비교에는 메일 검색과 파일 첨부가 포함되지 않습니다."
+      "h": "b18ffec51245",
+      "t": "Microsoft 도움말 페이지와 MailCraft 문서, 릴리스 노트, 알려진 부족 사항 목록을 비교했습니다. Outlook for Mac 16.118의 경우 앱 파일에서 영어 메뉴 명령과 계정 선택 항목을 확인했습니다. 사서함을 연결하거나 메시지를 보내거나 방을 예약하지 않았습니다. 브라우저 에디션 0.17.1에서는 .pst 가져오기 명령을 선택했습니다. MailCraft는 브라우저가 파일을 가져올 수 없다고 말했습니다. 파일을 선택하거나 계정을 연결하지 않았습니다. 로그인, 메일 보내기, 회의 준비에 대해서는 문서와 사용자 보고서에 의존했습니다. Thunderbird의 답변은 현재 안정 릴리스에서 제작자의 코드에서 나옵니다. 사진을 위해 Linux에서 만든 메일과 이벤트로 Thunderbird 153.9, 장기 릴리스를 열었습니다. 거기에서는 계정을 연결하거나 기능을 테스트하지 않았습니다. 두 무료 앱은 Linux에서 따로 시간을 측정했습니다. 기능 비교에는 메일 검색이나 파일 첨부가 포함되지 않습니다."
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -401,8 +401,8 @@
       "t": "Mac의 Outlook에서는 원하는 시간에 메시지를 받은 편지함으로 다시 가져올 수 있습니다. MailCraft에는 아직 다시 알림 버튼이 없지만 메시지에 알림을 설정할 수 있습니다. Thunderbird에서는 메시지 다시 알림 기능을 찾지 못했습니다. 메시지를 보관하거나 읽지 않은 상태로 둘 수 있습니다."
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "85ea2e968b11",
-      "t": "Outlook for Mac에서는 이 기능을 Schedule Send라고 합니다. MailCraft는 예약 시간이 될 때까지 메시지를 컴퓨터에 보관합니다. 그때 앱이 닫혀 있으면 MailCraft를 다음에 열 때 메시지가 늦게 발송됩니다. Thunderbird의 Send Later는 메시지를 바로 보내지 않고 나중에 보내도록 저장합니다. 기본 앱에서는 시간을 직접 선택하는 옵션을 찾지 못했습니다."
+      "h": "8b78d209106a",
+      "t": "Outlook for Mac에서는 이를 Schedule Send라고 부릅니다. MailCraft는 예정 시각이 될 때까지 메시지를 컴퓨터에 보관합니다. 그때 앱이 닫혀 있으면 다음에 MailCraft를 열 때 메시지가 늦게 발송됩니다. Thunderbird의 Send Later는 지금 보내지 않고 나중에 보낼 메시지를 저장합니다. 여기 browser edition에서는 발송 시각을 선택하는 옵션을 찾지 못했습니다."
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",
@@ -425,12 +425,12 @@
       "t": "Outlook for Mac은 인증서를 사용한 S/MIME을 지원합니다. MailCraft 데스크톱 앱에서는 메일에 서명하고 암호화할 수 있지만, 암호화된 메시지에 첨부된 파일은 아직 열거나 저장할 수 없습니다. Thunderbird에서도 메일에 서명하고 암호화할 수 있습니다. 먼저 직접 키나 인증서를 설정해야 합니다."
     },
     "cmp:outlook:row:pst.note": {
-      "h": "105adee04cda",
-      "t": "Outlook for Mac에는 Windows .pst 보관 파일을 가져오는 명령이 있습니다. MailCraft 데스크톱 앱에서는 파일을 가져올 수 있지만 저장할 수는 없습니다. Agent-Native 버전에서는 가져올 수 없습니다. Thunderbird에서는 같은 Windows 컴퓨터에서 Outlook을 통해 가져옵니다. .pst 파일만으로는 가져올 수 없습니다."
+      "h": "dfa910bc614e",
+      "t": "Outlook for Mac은 Windows .pst 보관 파일을 가져오는 명령을 제공합니다. MailCraft의 데스크톱 앱은 파일을 가져올 수 있지만 저장할 수는 없습니다. 여기 browser edition은 가져올 수 없습니다. Thunderbird는 같은 Windows 컴퓨터에서 Outlook 자체를 통해 가져옵니다. .pst 파일만으로는 충분하지 않습니다."
     },
     "cmp:outlook:row:m365.note": {
-      "h": "86cff8cd373b",
-      "t": "MailCraft 데스크톱 앱은 연결할 수 있지만 회사가 먼저 승인해야 할 수 있습니다. Agent-Native 버전은 할 수 없습니다. Thunderbird에서는 Microsoft 365 계정을 설정할 수 있습니다. 보내기가 동작하는지는 확인하지 못했으니 업무에 의존하기 전에 확인하세요."
+      "h": "0a52dcf350be",
+      "t": "MailCraft의 데스크톱 앱은 연결할 수 있지만 회사의 승인이 먼저 필요할 수 있습니다. 여기 browser edition은 연결할 수 없습니다. Thunderbird에서는 Microsoft 365 계정을 설정할 수 있습니다. 발송이 되는지 확인하지 않았으므로 업무에 사용하기 전에 직접 확인하세요."
     },
     "cmp:outlook:row:outlook-com.note": {
       "h": "dbd2374a1458",
@@ -513,12 +513,12 @@
       "t": "2026년 12월 26일, 같은 Linux 가상 컴퓨터(프로세서 코어 8개, Ubuntu 24.04, 물리 화면 없음)에서 MailCraft 0.19.0과 Thunderbird 162.0을 실행했습니다. 두 앱에 계정이나 메일 서버 없이 똑같이 만든 메시지 100,000개를 넣었습니다. Get에서 설치되는 웹 버전이 아니라 MailCraft 데스크톱 앱을 측정했습니다. 각 앱에서 모든 작업을 번갈아 가며 세 번씩 수행했고, 가운데 값을 기준으로 삼았습니다. 작업당 0.1초까지는 감점하지 않았습니다. MailCraft에서 메시지를 직접 가져왔습니다. Thunderbird에서는 비어 있는 피드 항목에 연결된 로컬 폴더에 메일 파일을 넣었습니다. Thunderbird의 전체 검색은 이런 폴더를 검색하지 않으므로, 열린 폴더를 검색하는 Quick Filter를 사용했습니다. 각 측정은 마지막으로 클릭하거나 붙여넣은 시점부터 메시지 목록이 멈출 때까지입니다. Thunderbird 시간을 한 번 측정한 뒤 이 기준을 추가했습니다. 첫 결과가 나타날 때까지만 계산해도 등급은 같습니다. 0.05초 간격으로 찍은 화면을 바탕으로 측정했으므로, MailCraft에서 폴더를 여는 데 걸린 0.05초는 다음 화면을 찍을 때쯤 준비가 끝났다는 뜻일 뿐입니다. Mac이나 Windows에서, 실제 계정으로, 또는 메일을 다운로드하는 동안 두 앱을 시험하지는 않았습니다."
     },
     "cmp:outlook:trial.gn[MailCraft]": {
-      "h": "9dba5c1cde26",
-      "t": "Linux에서 MailCraft 데스크톱 앱을 측정했으며, Get에서 설치되는 웹 버전은 측정하지 않았습니다. 등급은 메시지 100,000개를 임의로 만든 폴더에서 Thunderbird와 비교한 결과입니다."
+      "h": "cac83bd421fe",
+      "t": "Linux에서 가상의 메시지 100,000개 로컬 폴더로 MailCraft와 Thunderbird를 서로만 대조해 측정했습니다. Get이 설치하는 웹판이 아닌 MailCraft 데스크톱 앱을 측정했습니다. Thunderbird 검색은 Quick Filter였습니다. 결과가 처음 나타날 때까지만 세면 Thunderbird는 여전히 D를 받았을 것입니다."
     },
     "cmp:outlook:trial.gn[Thunderbird]": {
-      "h": "6f1bc2d04965",
-      "t": "Linux의 로컬 폴더에 임의로 만든 메시지 100,000개를 넣고 Thunderbird를 측정했으며, MailCraft와만 비교했습니다. 검색에는 Quick Filter를 사용했습니다. 첫 결과가 나타날 때까지만 계산해도 Thunderbird 등급은 D입니다."
+      "h": "cac83bd421fe",
+      "t": "Linux에서 가상의 메시지 100,000개 로컬 폴더로 MailCraft와 Thunderbird를 서로만 대조해 측정했습니다. Get이 설치하는 웹판이 아닌 MailCraft 데스크톱 앱을 측정했습니다. Thunderbird 검색은 Quick Filter였습니다. 결과가 처음 나타날 때까지만 세면 Thunderbird는 여전히 D를 받았을 것입니다."
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",
@@ -561,8 +561,8 @@
       "t": "MailCraft의 Agent-Native 버전은 내 이메일과 연동되나요?"
     },
     "cmp:outlook:qa[3][1]": {
-      "h": "2825e4b222b2",
-      "t": "**샘플 메일을 열 수 있고, 이 컴퓨터에 저장한 메일도 읽을 수 있습니다.** 로컬 .eml 또는 .mbox 파일을 가져와 여기서 읽을 수 있습니다. 실시간 받은 편지함에 연결하거나 메일을 보내고 받을 수 없으며 .pst 파일도 열 수 없습니다. 실시간 계정을 사용하려면 무료 MailCraft 데스크톱 앱을 다운로드하세요."
+      "h": "4108cf6a0478",
+      "t": "**샘플 메일을 열고 이 컴퓨터에 저장된 메일을 읽을 수 있습니다.** 로컬 .eml 또는 .mbox 파일을 가져와 여기서 읽을 수 있습니다. 실시간 받은편지함에 연결하거나 메일을 보내고 받거나 .pst 파일을 열 수는 없습니다. Mac에서는 대신 Get이 Mac edition을 빌드합니다. Mac edition에서는 실제 계정을 테스트하지 않았으므로 실시간 계정은 무료 데스크톱 앱을 직접 확인하세요."
     },
     "cmp:outlook:qa[3][2]": {
       "h": "b41f2610de6c",

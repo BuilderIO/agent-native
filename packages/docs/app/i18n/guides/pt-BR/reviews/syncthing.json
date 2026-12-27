@@ -555,6 +555,46 @@
     "rev:syncthing:note:straight-across-your-home-or-office-network": {
       "h": "9e2ed45cedcc",
       "t": "Dropbox: não na versão para Mac recomendada pelo Dropbox. Syncthing: os computadores sincronizam diretamente entre si."
+    },
+    "hl:syncthing[0].text": {
+      "h": "891960efcdfa",
+      "t": "Do jeito que eu uso, é uma substituição 1:1 do jeito que eu usava o Dropbox: um diretório de arquivos sincronizados continuamente entre máquinas diferentes, com uma cópia central durável que recebe backups com snapshots regulares."
+    },
+    "hl:syncthing[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:syncthing[1].text": {
+      "h": "e4ed1cfd4df6",
+      "t": "Na verdade, mudei do Dropbox para o Syncthing porque achei o Syncthing mais confiável, já que o Dropbox às vezes gerava conflitos espúrios mesmo entre meus dispositivos desktop."
+    },
+    "hl:syncthing[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[2].text": {
+      "h": "8f229ad07d1b",
+      "t": "Adoro o Syncthing, uso há mais de um ano para fazer backup de todo o meu trabalho no meu servidor e nunca tive problemas. Exceto quando tentei rodá-lo no meu iPad idiota"
+    },
+    "hl:syncthing[2].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:syncthing[3].text": {
+      "h": "b432264ff3c4",
+      "t": "Tenho muito mais conflitos de sincronização com o SyncThing do que com o iCloud Drive."
+    },
+    "hl:syncthing[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[4].text": {
+      "h": "a2bfc878b2e4",
+      "t": "Perdi meus salvamentos de FFVI e Symphony of the Night há muito tempo devido a uma configuração ruim do Syncthing e não me recuperei mentalmente disso, sério"
+    },
+    "hl:syncthing[4].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     }
   }
 }

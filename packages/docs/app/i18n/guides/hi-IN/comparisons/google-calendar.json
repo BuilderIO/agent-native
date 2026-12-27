@@ -100,10 +100,6 @@
       "h": "b7021eff9ee4",
       "t": "Thunderbird कैलेंडर में काम का एक सप्ताह, तीन कैलेंडर के इवेंट तीन रंगों में"
     },
-    "alt:google-calendar:app:thunderbird.slides[1].alt": {
-      "h": "1e0045b3a19c",
-      "t": "Thunderbird में बाईं ओर फ़ोल्डर, बीच में ऑर्डर की सूची और दाईं ओर खुला हुआ एक ऑर्डर"
-    },
     "alt:google-calendar:app:thunderbird.rev.intro": {
       "h": "21ce742ff5c0",
       "t": "Thunderbird कैलेंडर में दिन, सप्ताह और महीने के दृश्य हैं। इसके साथ कामों की सूची भी है। इस समीक्षा में इसी बिल्ट-इन कैलेंडर के बारे में बताया गया है।\n\nThunderbird का डेस्कटॉप कैलेंडर और उसके निर्माताओं की अलग Appointment बुकिंग सेवा, दोनों में अलग-अलग सुविधाएँ हैं।"
@@ -469,16 +465,16 @@
       "t": "ग्रेड नहीं दिया"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "हमने अभी इन ऐप्स का समय नहीं मापा है। Google Calendar, Google के सर्वर के साथ काम करता है, इसलिए निष्पक्ष परीक्षण में इंटरनेट कनेक्शन को नतीजे पर असर नहीं डालने देना होगा।"
+      "h": "ae8725e99c92",
+      "t": "हमने दोनों ऐप्स के लिए 5,000 काल्पनिक इवेंट्स के साथ परीक्षण तैयार किया, लेकिन पहला काम समय माप पाने से पहले यह Google Calendar में रुक गया। इसलिए हमारे पास अभी तुलना के लिए समय नहीं हैं।"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.st": {
       "h": "51e3a01219f2",
       "t": "परीक्षण नहीं किया"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
-      "h": "7d54035ebbb5",
-      "t": "Agent-Native Calendar की उपयोगकर्ता प्रतिक्रिया को ग्रेड देने के लिए ज़रूरी 10 प्रत्यक्ष राय की हमने पुष्टि नहीं की है।"
+      "h": "0e5dbb37b3a8",
+      "t": "हमें Agent-Native टीम के बाहर के लोगों से Agent-Native Calendar के बारे में कोई हालिया प्रत्यक्ष रिपोर्ट नहीं मिली। ग्रेड के लिए 10 चाहिए।"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.st": {
       "h": "a1854e1350e4",
@@ -501,8 +497,8 @@
       "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "हमने अभी इन ऐप्स का समय नहीं मापा है। Google Calendar, Google के सर्वर के साथ काम करता है, इसलिए निष्पक्ष परीक्षण में इंटरनेट कनेक्शन को नतीजे पर असर नहीं डालने देना होगा।"
+      "h": "ae8725e99c92",
+      "t": "हमने दोनों ऐप्स के लिए 5,000 काल्पनिक इवेंट्स के साथ परीक्षण तैयार किया, लेकिन पहला काम समय माप पाने से पहले यह Google Calendar में रुक गया। इसलिए हमारे पास अभी तुलना के लिए समय नहीं हैं।"
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
@@ -523,6 +519,10 @@
     "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "बहुत कम रिपोर्टें"
+    },
+    "alt:google-calendar:heroNote": {
+      "h": "a5817ea35b99",
+      "t": "Agent-Native Calendar का चित्र हमारे वैकल्पिक Focus Blocks मॉड के साथ दिखाया गया है, किसी अंतर्निहित सुविधा के रूप में नहीं।"
     }
   }
 }

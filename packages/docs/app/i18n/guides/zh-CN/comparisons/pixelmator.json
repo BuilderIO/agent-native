@@ -501,16 +501,16 @@
       "t": "**如果您还需要重新打开旧的 .pxd 项目**或依赖 Pixelmator Pro 自带模板，请继续保留 Pixelmator Pro。这两款免费编辑器都无法直接打开 Pixelmator Pro 文件。\n\n如果您已经付过一次费，而且这款应用能满足您的需求，就继续用它。只需要 Warp 功能的话，两款免费应用都提供免费选项。\n\n**如果您使用搭载 Apple 芯片、运行 macOS 26 或更高版本的 Mac，想快速修图、制作海报和封面，可以选择 Compositor。**它需要熟悉的面板更少，不过请保留原始项目文件，因为导出为 PSD 时，文字会变成像素。\n\n**如果您经常处理 Photoshop 文件，**或者也使用 Windows 或 Linux，可以选择 PhotoCraft。在 PhotoCraft 的 Mac 应用中，文字仍可编辑，不过抠图需要清理，而且开发者仍称它为早期 alpha 版，因此请保留备份。"
     },
     "cmp:pixelmator:method": {
-      "h": "be909e1bc326",
-      "t": "功能信息来自各应用的文档和实际使用。评分表示应用支持的功能占列表总数的比例，部分支持按一半计算。90 分或以上为 A，75 分或以上为 B，50 分或以上为 C，低于 50 分为 D。\n\n我们评估的是 Pixelmator Pro 5.0，也就是 Apple Creator Studio 中的订阅版。我们没有测试售价 $49.99 的一次性购买版，因此它可能缺少其中一些功能。在 5.0 版中，我们打开了一个分层 PSD，但没有编辑；对猫头鹰照片使用了一次“移除背景”，对公交车照片使用了一次“修复选区”。公交车周围的轮廓与我们在免费应用中使用的一样。我们不计入更早的一次尝试，那次使用了宽画笔，覆盖了照片中更大的区域，效果也更差。两位 AI 评审在不知道每张公交车图片由哪个应用制作的情况下进行了评判。两人都认为 Compositor 部分支持。对于 Pixelmator Pro，他们意见不一：一人认为支持，另一人认为部分支持。我们事先决定，如果出现这种情况就按部分支持计算。对于 PhotoCraft，他们也意见不一：一人认为部分支持，另一人认为不支持。我们同样按部分支持计算。我们还在 5.0 版中用示例文件测试了另外九项功能：用钢笔工具绘图、编辑 SVG、剪裁视频、导出为网页格式、以 CMYK 保存、Warp、仿制图章工具、超分辨率，以及根据描述生成图片。最后一项我们只打开了输入描述的窗口。Pixelmator Pro 其余项目的数据来自 Apple 用户指南、产品页面和 App Store 列表。无法确认的功能标为未知。我们在 Pixelmator Pro 5.0 中打开了一张蝴蝶照片，用来展示颜色控件。\n\nPixelmator Pro 的 23 项功能中，有三项我们无法确认：裁剪和拉直、根据描述生成图片，以及在 iPad 上编辑。在功能评分中，这三项都按不支持计算。PhotoCraft 的 RAW 照片功能得一半分。Get 安装的网页版成功处理并保存了我们尝试的一张照片，但预览一直是空白。\n\nPhotoCraft 版本为 0.24.6。我们在其 Mac 应用中编辑了分层 PSD，并进行了抠图和移除对象测试。我们用其命令行工具处理了十个 RAW 文件，并在网页版中处理了一个。Get 安装的是网页版，版本同为 0.24.6。PhotoCraft 的其他功能信息来自其文档。Compositor 版本为 2.1.1。我们在其 Mac 应用中对相同照片进行了抠图和移除对象测试。PSD 测试使用的是 1.9.5 版。有两个文件结果不正确，因此我们在 2.1.1 版中重新测试，结果仍不正确。在 2.1.1 测试副本中，我们关闭了网络访问、更新检查，以及对 AI 编程工具所用文件夹的访问，没有更改其他设置。Compositor 的其他功能信息来自其文档和代码。\n\nPixelmator Pro 是其自身格式的参照，因此我们没有单独测试它。在总体评分中，它按满分计算。我们在 Mac 上分别用 Compositor 2.1.1 和 PhotoCraft 网页版 0.24.6 测试了同一批 10 个已发布的 .pxd 文件。两个应用都无法打开其中任何一个。各应用评测中的 PSD 文件数量指的是 Photoshop 测试结果，不是 Pixelmator Pro。\n\n我们统计过去完整 12 个月内有正式版本发布的月份；对于发布时间较短的应用，则统计自发布以来经过的完整月份。如果应用发布后不足六个月，还必须在首次发布后有两次公开更新，且两次更新间隔至少两周。Pixelmator Pro 的 Mac 两个版本都计入统计。\n\n每款应用的用户反馈来源都列在相应的用户反馈部分。评分表示正面反馈所占比例，褒贬参半的反馈按一半计算；应用至少需要 10 条反馈才能获得评分。GitHub 评论一律不计，因为用户去那里是为了报告问题。"
+      "h": "a5f461219e08",
+      "t": "功能来自每款应用的文档以及亲自使用这些应用。得分是该应用涵盖清单的份额，部分支持算一半。A 级是 90 或以上，B 级是 75 或以上，C 级是 50 或以上，更低就是 D 级。\n\n我们对 Pixelmator Pro 5.0 进行了评级，即 Apple Creator Studio 的订阅版。我们没有运行过 $49.99 的一次买断版，所以它可能缺少这里的一些功能。在 5.0 中，我们打开了一个分层 PSD 但没有编辑它，对一张猫头鹰照片用了一次 Remove Background，对一张公共汽车照片用了一次 Repair Selection。公共汽车周围的轮廓和我们在免费应用中用的是同一个。我们不计之前用宽笔刷试的那一次，那次覆盖了照片的大部分，效果更差。两位 AI 审阅者在不知道哪款应用制作了哪张的情况下评判了三张公共汽车图片。两者对 Compositor 都说部分符合。他们对 Pixelmator Pro 意见不一致：一个说符合，一个说部分符合。我们事先决定如果发生这种情况就用部分符合。他们对 PhotoCraft 也意见不一致：一个说部分符合，一个说不符合。我们在那里也用了部分符合。我们还在 5.0 中用样本文件试了另外八项功能：用钢笔工具绘图、编辑 SVG、裁剪视频、为网页导出、以 CMYK 保存、Warp、克隆工具和 Super Resolution。我们在 Pixelmator Pro 5.0 中打开了一张蝴蝶照片来展示色彩控件。\n\n我们打开了图像说明框，但没有生成图片。我们在 2026 年 12 月 26 日查阅 Apple 文档，确认了图像生成、裁剪和拉直，以及 iPad 编辑。其余功能来自 Apple 的用户指南、产品页面和 App Store 介绍。\n\nPhotoCraft 在 RAW 照片上得一半分。它的网页版，也就是 Get 安装的版本，开发并保存了我们试的那一张，但预览始终空白。\n\nPhotoCraft 是 0.24.6 版本。我们在它的 Mac 应用中编辑了分层 PSD，并运行了抠图和移除对象检查。我们用其命令行工具开发了十个 RAW 文件，用网页版开发了一个。Get 安装的是网页版，也是 0.24.6 版本。PhotoCraft 的其他功能来自其文档。Compositor 是 2.1.1 版本。在它的 Mac 应用中，我们对同样的照片运行了抠图和移除对象检查。我们在 1.9.5 版本中运行了 PSD 检查。两个结果错了，所以我们在 2.1.1 中重做了一遍。两个仍然错了。在我们的 2.1.1 测试副本中，我们关闭了互联网访问、更新检查和对 AI 编码工具所用文件夹的访问，没有改其他设置。Compositor 的其他功能来自其文档和代码。\n\nPixelmator Pro 是其自身格式的参照标准，所以我们没有单独测试它。它在总评中计为满分。我们在 Mac 上的 Compositor 2.1.1 和 PhotoCraft 网页版 0.24.6 中试了相同的 10 个已发布的 .pxd 文件。两者都没有打开一个。它们各自评论中 PSD 文件的计数是针对 Photoshop 的，不是 Pixelmator Pro。\n\n我们统计过去 12 个完整月份（对于较新的应用，则是自发布以来的完整月份）中有标注日期发布月份数。一款应用如果少于六个月，还需要在第一次发布之后至少间隔两周有两次公开更新。对于 Pixelmator Pro，我们把两个 Mac 版本都计入。\n\n每个应用的用户反馈来源都随其报告一起列出。评级是正面报告的占比，混合报告算一半，一款应用总共至少需要 10 份报告才能获得评级。GitHub 的评论从不计入，因为人们去那里是报告问题。"
     },
     "cmp:pixelmator:row:layers-and-groups.note": {
       "h": "cf8878e4f686",
       "t": "三款应用都可以将图层编组并一起移动。"
     },
     "cmp:pixelmator:row:crop.note": {
-      "h": "24f3007819e3",
-      "t": "PhotoCraft 可以裁剪照片，也可以小幅旋转。在 Compositor 中，您需要先用 Transform 旋转照片，再进行裁剪。我们尚未确认 Pixelmator Pro 是否支持这一点。"
+      "h": "8bd9004f5f9f",
+      "t": "Pixelmator Pro 可以建议裁剪并自动拉直水平线。PhotoCraft 让你按小角度裁剪和旋转。在 Compositor 里，先用 Transform 旋转，再裁剪。"
     },
     "cmp:pixelmator:row:adjustment-layers.note": {
       "h": "94788ef171f1",
@@ -565,8 +565,8 @@
       "t": "Pixelmator Pro 订阅版中的超分辨率功能，将一张 600 × 338 的照片放大到 1800 × 1014 像素。雪地边缘和树枝看起来更清晰，但细小的岩石纹理变得平滑。免费应用可以调整照片尺寸，但都不会用 AI 补充细节。"
     },
     "cmp:pixelmator:row:make-images-from-text.note": {
-      "h": "b04975a9a6ca",
-      "t": "Pixelmator Pro 的订阅版有一个可填写描述的框，但我们没有用它制作图片。这两款免费应用都做不到这一点。"
+      "h": "d3f565aaa96d",
+      "t": "Pixelmator Pro 可以从说明生成图片。在 Mac 上，你需要 Apple silicon、macOS 26 或更高版本，以及启用了 iCloud 的 Apple Account。两款免费应用都不提供这个功能。"
     },
     "cmp:pixelmator:row:templates-and-mockups.note": {
       "h": "4a2887792d68",
@@ -589,8 +589,8 @@
       "t": "在 Pixelmator Pro 的订阅版中，我们将一段 10 秒的视频剪短到 6 秒，调成灰度并播放查看。我们没有导出视频，也没有检查声音。Compositor 可以在设计中放置并播放 MP4 和 MOV 视频。根据其发行说明，2.2 版还可以将视频导出为 MOV，并保留您的颜色调整和声音。我们在发行说明中没有找到剪短视频的相关信息，也没有亲自试过。PhotoCraft 可以读取 GIF 和 WebP 动图，但不支持视频。"
     },
     "cmp:pixelmator:row:ipad.note": {
-      "h": "f3f3cdbdbf7c",
-      "t": "Apple 提供了 Pixelmator Pro 的 iPad 用户指南。我们只运行了 Mac 应用，也无法确认订阅是否包含 iPad 版。"
+      "h": "4abde546757a",
+      "t": "Apple Creator Studio 包含适用于 iPad 和 Mac 的 Pixelmator Pro。一次性买断的 Mac 版本不涵盖 iPad 编辑。"
     },
     "cmp:pixelmator:row:windows-or-linux.note": {
       "h": "22b7101589d1",
@@ -737,12 +737,12 @@
       "t": "反馈数量太少"
     },
     "gr:alternatives/pixelmator:PhotoCraft:Performance.s": {
-      "h": "35b3dec635ae",
-      "t": "PhotoCraft 没有参与我们的 Pixelmator Pro 速度测试。"
+      "h": "91092744a816",
+      "t": "PhotoCraft 的网页版无法打开这次比较中那个大 PSD。我们无法用一个较小的 604 MB PSD 给 Pixelmator Pro 计时，因为它在我们的测试 Mac 上要求付费套餐。在[用那个文件的单独测试](/apps/reviews/photocraft/#performance)中，PhotoCraft 得了 C 级，Compositor 得了 A 级。"
     },
     "gr:alternatives/pixelmator:PhotoCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "f83d298e6751",
+      "t": "未评级"
     },
     "alt:pixelmator:orig.rev.intro": {
       "h": "edecaeb65dec",

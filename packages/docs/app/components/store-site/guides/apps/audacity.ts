@@ -113,7 +113,9 @@ export const audacity: AppGuide = {
     [
       "AI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes. The faint noise Audacity added didn’t appear in copies edited the same way in SoundCraft.",
     ],
-    ["The noise reduction and beep pictures show Audacity 4.0.2 for Mac."],
+    [
+      "The noise reduction, bleep and beep pictures show Audacity 4.0.2 for Mac. The sentence we bleeped was read by a computer voice.",
+    ],
   ],
   credits: [works.esc50, works.macleod],
   original: "audition",
@@ -177,6 +179,43 @@ export const audacity: AppGuide = {
         {
           text: [
             "**There’s no mixer window**, so you set the volume and effects one track at a time. That’s fine for an interview. For a show with twenty tracks, Audition is easier to manage.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "bleep-word",
+      heading: "Can you bleep out a word in Audacity?",
+      blocks: [
+        {
+          text: [
+            "**Yes. Select the word, then choose Generate > Tone.** The tone fills exactly the part you selected, so the rest of the sentence stays where it was.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Before",
+              detail: "Audacity",
+              src: "/store-preview/guides/audacity/audacity-bleep-before.webp",
+              alt: "The waveform of a spoken sentence in Audacity 4, with the word Tuesday selected",
+              width: 1280,
+              height: 480,
+            },
+            {
+              label: "After",
+              detail: "Audacity",
+              src: "/store-preview/guides/audacity/audacity-bleep-after.webp",
+              alt: "The same sentence with a solid block of tone where the word was and the speech on either side unchanged",
+              width: 1280,
+              height: 480,
+            },
+          ],
+        },
+        {
+          text: [
+            "At the volume we used (0.8), the tone was taller than the speech around it, so **choose a lower amplitude and listen back** before you publish. Undo brings the word back.",
           ],
         },
       ],

@@ -21,8 +21,8 @@
       "t": "Agent-Native Calendar 看起来怎么样？"
     },
     "rev:calendar:body": {
-      "h": "b7761728b8b2",
-      "t": "周视图网格使用了与 Google Calendar 类似的彩色时间块。**下方的建议时间来自 Focus Blocks**，这是一个可选模组。"
+      "h": "95b64ff10023",
+      "t": "周视图网格使用彩色区块，很像 Google Calendar。**下方的重叠面板来自 Conflict Preview，上方的建议时间来自 Focus Blocks**，这两者都是可选 mods。"
     },
     "rev:calendar:result": {
       "h": "173ce84fffb8",
@@ -139,10 +139,6 @@
     "rev:calendar:story:focus-time.body": {
       "h": "1d88f3465839",
       "t": "**找到一个半小时的空档，比确保这段时间不被占用容易。**可选的 Focus Blocks 模组旨在为您建议每周 90 分钟的空档。\n\n我们还没有试用它，也无法确认 Agent-Native Calendar 是否能替您拒绝邀请。符合条件的工作和学校账号可以使用 Google 的专注时间功能来拒绝邀请。"
-    },
-    "rev:calendar:story:focus-time.img[0].alt": {
-      "h": "f00538e19e98",
-      "t": "Agent-Native Calendar 中的一周日程，底部列有三个建议的专注时间段"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -277,16 +273,16 @@
       "t": "未评级"
     },
     "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "我们还没有对这些应用进行计时测试。Google Calendar 使用 Google 的服务器，因此公平的测试必须避免让网络连接决定结果。"
+      "h": "ae8725e99c92",
+      "t": "我们为两款应用准备了包含 5,000 个虚构事件的测试，但在计时第一项任务之前在 Google Calendar 中停滞了。因此我们还没有可比较的计时结果。"
     },
     "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
     },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
-      "h": "7d54035ebbb5",
-      "t": "我们尚未核实足够的第一手评价，无法达到给 Agent-Native Calendar 的用户反馈评分所需的 10 条。"
+      "h": "0e5dbb37b3a8",
+      "t": "我们没有找到 Agent-Native 团队之外的人关于 Agent-Native Calendar 的近期一手报告。定级需要 10 份。"
     },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.st": {
       "h": "a1854e1350e4",
@@ -309,8 +305,8 @@
       "t": "没有公开记录"
     },
     "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "我们还没有对这些应用进行计时测试。Google Calendar 使用 Google 的服务器，因此公平的测试必须避免让网络连接决定结果。"
+      "h": "ae8725e99c92",
+      "t": "我们为两款应用准备了包含 5,000 个虚构事件的测试，但在计时第一项任务之前在 Google Calendar 中停滞了。因此我们还没有可比较的计时结果。"
     },
     "gr:reviews/calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
@@ -409,8 +405,8 @@
       "t": "我可以给 Agent-Native Calendar 添加缺少的工具吗？"
     },
     "rev:calendar:qa[6][1]": {
-      "h": "712b6520eec6",
-      "t": "**Conflict Preview、Focus Blocks 和 Meeting Briefs 都是可直接使用的模组。**它们可以标出重叠的活动并提供备选时间、将空闲的 60 到 120 分钟时段建议为专注时间草稿，以及准备私人会议简报，但我们没有实际测试这些模组。"
+      "h": "ba2eb441959f",
+      "t": "**Conflict Preview、Focus Blocks 和 Pre-Meeting Briefs 已可作为 mods 使用。** 它们会标记重叠事件并提供替代时间，建议将 60 到 120 分钟的空档作为专注时间草稿，还会准备私密会议简报，尽管我们尚未实测。"
     },
     "rev:calendar:qa[6][2]": {
       "h": "545a1701f224",

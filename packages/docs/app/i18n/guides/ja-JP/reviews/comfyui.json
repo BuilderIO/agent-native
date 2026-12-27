@@ -96,21 +96,13 @@
       "h": "681f53b233c3",
       "t": "小さくした蝶の写真と並べたComfyUIのサイズ変更手順"
     },
-    "rev:comfyui:slides[0].alt": {
-      "h": "681f53b233c3",
-      "t": "小さくした蝶の写真と並べたComfyUIのサイズ変更手順"
-    },
-    "rev:comfyui:slides[0].caption": {
-      "h": "d72a97fc6381",
-      "t": "AIモデルは使用していません。"
-    },
     "rev:comfyui:perf": {
       "h": "76e28c65c12a",
       "t": "**当方と同程度の Mac では、どちらのアプリでも画像1枚につき少なくとも1分かかると見込んでください。** InvokeAI は ComfyUI より約13秒早く最初の画像を生成しましたが、既存画像の編集時間はほぼ同じでした。\n\n操作への応答速度ではなく、画像の生成と編集にかかる時間を計測しました。この比較には Midjourney と、Get からインストールされる改変版 ComfyUI は含まれていません。"
     },
     "rev:comfyui:method[0][0]": {
-      "h": "664ec112f2a0",
-      "t": "Midjourneyが対応するパソコンを確認できませんでした。"
+      "h": "d6e2ecdb1236",
+      "t": "2026 年 12 月 26 日に ClickUp のハードウェア比較と Zapier の Midjourney Web アプリガイドを確認しました。個別のブラウザや OS はテストしていません。"
     },
     "rev:comfyui:method[1][0]": {
       "h": "b546599e090a",
@@ -196,10 +188,6 @@
       "h": "055b97a5afbb",
       "t": "ComfyUIで蝶の写真を開き、サイズを変更して結果を表示する、3つの接続されたボックス"
     },
-    "rev:comfyui:story:boxes.b[1].img[0].detail": {
-      "h": "4c80b519de97",
-      "t": "0.49.0"
-    },
     "rev:comfyui:story:boxes.b[2].t[0]": {
       "h": "3aad716c140f",
       "t": "グラフが動作したら、"
@@ -209,8 +197,8 @@
       "t": "以前のワークフローを開き直せますか？"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "f25d1d2aee04",
-      "t": "**ComfyUI の PNG をキャンバスにドラッグすると、ワークフローを復元できます。** ただし、ファイルにメタデータが残っている必要があります。あるユーザーは、ドキュメントにあるスクリーンショットをエディターにドラッグするだけで、レイアウト全体を読み込めたと報告しています。"
+      "h": "58f98eee4cde",
+      "t": "**ComfyUI の PNG をキャンバスにドラッグすると、ワークフローを復元できます。** ただし、ファイルにメタデータが残っている必要があります。あるユーザーは、ドキュメントにあるスクリーンショットをエディターにドラッグするだけで、レイアウト全体を読み込めたと報告しています。保存した PNG を空白のキャンバスにドロップしたところ、6つのボックスすべてが設定と一緒に復元され、結果のボックスは Run するまで空でした。"
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "e421f94f429c",
@@ -344,22 +332,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:reviews/comfyui:Midjourney:Features.s": {
-      "h": "6a993cac6cf6",
-      "t": "比較するMidjourneyの14機能のうち5つを確認できなかったため、機能の評価はありません。"
-    },
-    "gr:reviews/comfyui:Midjourney:Features.st": {
-      "h": "f83d298e6751",
-      "t": "評価なし"
-    },
-    "gr:reviews/comfyui:Midjourney:Overall.s": {
-      "h": "6a993cac6cf6",
-      "t": "比較するMidjourneyの14機能のうち5つを確認できなかったため、機能の評価はありません。"
-    },
-    "gr:reviews/comfyui:Midjourney:Overall.st": {
-      "h": "f83d298e6751",
-      "t": "評価なし"
-    },
     "gr:reviews/comfyui:Midjourney:Compatibility.s": {
       "h": "ddde4f8d3b4a",
       "t": "完成したMidjourneyの画像にはComfyUIのワークフローが含まれません。プロンプトや参照画像をどの程度引き継げるかはテストしていません。"
@@ -396,13 +368,9 @@
       "h": "9cf53fde9ae0",
       "t": "この小さな例では写真のサイズを変えるだけなので、AI モデルは必要ありません。言葉から画像を作るには、さらに多くのボックスと数 GB のモデルファイルが必要です。"
     },
-    "rev:comfyui:story:recipe-in-picture.b[1].t[0]": {
+    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
       "h": "b8f4283aff36",
       "t": "ワークフローが ComfyUI に使用するファイルを指定するだけなので、元の写真、モデル、アドオンも PNG と一緒に保管してください。プロンプトや設定を非公開にしたい場合は、共有用のコピーからメタデータを削除しましょう。"
-    },
-    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
-      "h": "d380f4f30f7d",
-      "t": "ワークフローを埋め込んだ PNG を再度開くテストは行っていません。ワークフローを JSON として書き出して共有したり、変更を追跡したりすることもできます。"
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
       "h": "0a1b1ee01fe1",
@@ -501,12 +469,60 @@
       "t": "ComfyUI のワークフローは JSON として書き出し、API で自動化できます。Midjourney の規約では自動入力が認められていません。"
     },
     "rev:comfyui:note:works-on-any-computer": {
-      "h": "ddb73598d2d2",
-      "t": "確認した Midjourney のヘルプページには、ウェブサイトが対応するパソコンやブラウザーについての記載がありません。ComfyUI Desktop は Mac の Apple チップと 8 GB 以上のメモリが必要で、16 GB が推奨されています。"
+      "h": "c835fe7728a7",
+      "t": "Midjourney はサーバー上で画像を作成するため、強力なグラフィックスカードがなくても Web ブラウザで使えます。ComfyUI Desktop は Mac では Apple チップと少なくとも 8 GB のメモリが必要で、16 GB が推奨されます。"
     },
     "rev:comfyui:note:work-offline": {
       "h": "1e13dad68915",
       "t": "モデルをパソコンにダウンロードすれば、ComfyUI はオフラインで使えます。Midjourney は独自のサーバーで画像を生成するため、インターネット接続が必要です。"
+    },
+    "hl:comfyui[0].text": {
+      "h": "f872d1a0c12f",
+      "t": "…慣れれば素敵なインターフェースだとわかりました。迷ったらワークフローをコピー/ペーストして始めましょう。"
+    },
+    "hl:comfyui[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:comfyui[1].text": {
+      "h": "de0458251f0c",
+      "t": "最近 ComfyUI を使っていて、ドキュメントではノード設定のスクリーンショットをドラッグして読み込むよう指示されました。信じられませんでしたが、機能しました。"
+    },
+    "hl:comfyui[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:comfyui[2].text": {
+      "h": "2dda1759d981",
+      "t": "ComfyUI 経由で Flux2 をローカルで実行するのが大好きです。"
+    },
+    "hl:comfyui[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:comfyui[3].text": {
+      "h": "e4091a16e312",
+      "t": "デフォルトの z-image ワークフローで ComfyUI を使い、画像 1 枚の生成に 399 秒かかり、その間コンピュータがフリーズし、AirPods の音声が失われました。"
+    },
+    "hl:comfyui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:comfyui[4].text": {
+      "h": "a647514b3392",
+      "t": "9070 (XT ではない) を搭載した AMD システム全体で、数週間 Comfy UI と戦っています…"
+    },
+    "hl:comfyui[4].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[1].img[0].alt": {
+      "h": "048c287a5fac",
+      "t": "保存した蝶の PNG をドロップした後の ComfyUI。設定と一緒に復元された6つのボックスと、Run するまで空の結果ボックスが表示されています"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
+      "h": "99d424e17670",
+      "t": "ワークフローを JSON として書き出して共有したり、変更を追跡したりすることもできます。"
     }
   }
 }

@@ -859,6 +859,54 @@
     "gr:reviews/code-server:Cursor:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
+    },
+    "hl:code-server[0].text": {
+      "h": "74e1e14ee97f",
+      "t": "如果你把電腦的工作卸載到雲端，又不需要做任何圖形密集的工作，它會讓日常使用低效能平板變得非常容易。"
+    },
+    "hl:code-server[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:code-server[1].text": {
+      "h": "8bcdfe04abc5",
+      "t": "我經常在我的 Boox 平板上搭配藍牙鍵盤使用它，運作得很好。"
+    },
+    "hl:code-server[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[2].text": {
+      "h": "5358fe361f64",
+      "t": "…基本上無論我從哪裡連線，體驗都完全一樣。"
+    },
+    "hl:code-server[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:code-server[3].text": {
+      "h": "e8821cd1cc16",
+      "t": "很不幸，我在講求專有擴充功能時，code-server、vscodium 之類的問題太多，而我實際的開發機在雲端，所以我仰賴 Remote Dev 擴充功能。"
+    },
+    "hl:code-server[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[4].text": {
+      "h": "ad1c001b96d5",
+      "t": "因此當你從編輯器切換到網頁時，它常會暫停你的編輯器，迫使你切回去時重新整理，而你會失去 ssh 連線、除錯器，或其他正在執行的任何東西。"
+    },
+    "hl:code-server[4].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[5].text": {
+      "h": "caa57f1c883f",
+      "t": "我曾在手機上用 code-server 當真正的編輯器，遇到一個基本問題：我一碰編輯器中的任何地方，螢幕鍵盤就立刻跳出來。"
+    },
+    "hl:code-server[5].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

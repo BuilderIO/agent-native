@@ -85,28 +85,16 @@
       "t": "ONLYOFFICE에서 만든 요세미티 보고서. 페이지 위쪽에 짧은 탭과 큰 스타일 미리보기가 보입니다."
     },
     "rev:onlyoffice:slides[0].alt": {
-      "h": "230e5c0c14df",
-      "t": "가상의 페리 운항 일정에서 목차 패널을 연 ONLYOFFICE 문서."
-    },
-    "rev:onlyoffice:slides[0].clip.alt": {
-      "h": "230e5c0c14df",
-      "t": "가상의 페리 운항 일정에서 목차 패널을 연 ONLYOFFICE 문서."
+      "h": "9298dd1a8460",
+      "t": "ONLYOFFICE의 사진 계약 왼쪽에 있는 리뷰어 두 명의 댓글."
     },
     "rev:onlyoffice:slides[1].alt": {
-      "h": "dde878268b88",
-      "t": "ONLYOFFICE에서 성운 사진을 크게 넣은 뉴스레터."
-    },
-    "rev:onlyoffice:slides[1].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA, ESA, CSA 및 STScI"
+      "h": "230e5c0c14df",
+      "t": "내용 패널을 연 ONLYOFFICE 문서로, 가상의 페리 시간표가 보입니다."
     },
     "rev:onlyoffice:slides[2].alt": {
-      "h": "732869b4b85c",
-      "t": "ONLYOFFICE 스프레드시트 편집기의 가상 페리 운항 일정. 남은 자전거 수를 6에서 10으로 바꾸면 합계가 23에서 27로 바뀌고, 실행 취소를 누르면 두 값이 모두 복원됩니다."
-    },
-    "rev:onlyoffice:slides[2].clip.alt": {
-      "h": "732869b4b85c",
-      "t": "ONLYOFFICE 스프레드시트 편집기의 가상 페리 운항 일정. 남은 자전거 수를 6에서 10으로 바꾸면 합계가 23에서 27로 바뀌고, 실행 취소를 누르면 두 값이 모두 복원됩니다."
+      "h": "dde878268b88",
+      "t": "ONLYOFFICE의 넓은 성운 사진이 있는 뉴스레터."
     },
     "rev:onlyoffice:perf": {
       "h": "bdb5695d0c5e",
@@ -141,8 +129,8 @@
       "t": "확인한 12개월 동안 Homebrew에는 매달 새 Mac용 Word 버전이 등록되어 있습니다."
     },
     "rev:onlyoffice:method[7][0]": {
-      "h": "5b4e6fd5b1e5",
-      "t": "인용, AI 글쓰기 패널, 텍스트 열, 찾기 및 바꾸기를 2026년 12월 23일 Word 16.118에서 직접 테스트했습니다. 12월 24일에는 인쇄하지 않고 Word, ONLYOFFICE 10.0.0, GenOffice Docs 0.15.259의 인쇄 창에서 페이지 선택 항목을 확인했습니다. 같은 날 Agent-Native Desktop 0.2.2068과 Chrome에서 WordCraft 0.21.0 웹 버전으로 인쇄를 시도했습니다. Word가 Linux에서 실행되는지는 확인할 수 없었습니다. 이 항목은 0점으로 계산했으며, 어느 쪽이든 기능 등급은 같습니다."
+      "h": "910ce01d0df0",
+      "t": "저희는 2026년 12월 23일 Word 16.118을 직접 테스트해 인용, AI 글쓰기 패널, 텍스트 열, 찾기 및 바꾸기를 확인했습니다. 12월 24일에는 인쇄하지 않고 Word, ONLYOFFICE 10.0.0, GenOffice Docs 0.15.259의 인쇄 창에서 페이지 선택 옵션을 찾았습니다. Chrome에서 WordCraft는 2페이지와 3페이지를 PDF로 인쇄했습니다. 서명된 Agent-Native 빌드는 WordCraft의 PDF를 Preview에서 열었지만, 거기서 선택한 페이지를 인쇄하는 것은 확인하지 않았습니다. Desktop Word는 Microsoft의 Linux 버전이 없으므로 Runs on Linux는 Word에 대해 0으로 셉니다. 그리고 Features 등급 문자는 바뀌지 않습니다."
     },
     "rev:onlyoffice:compat.heading": {
       "h": "c6fc9a768e38",
@@ -477,8 +465,8 @@
       "t": "Word에는 문서 번역 명령이 내장되어 있습니다. ONLYOFFICE의 무료 플러그인은 선택한 텍스트를 번역합니다. 도움말에는 AI를 연결하면 문서 전체도 번역할 수 있다고 나와 있습니다."
     },
     "rev:onlyoffice:note:runs-on-linux": {
-      "h": "42829164375b",
-      "t": "ONLYOFFICE는 Linux 데스크톱 앱을 제공합니다."
+      "h": "668deb19cea5",
+      "t": "ONLYOFFICE는 Linux 데스크톱 앱을 제공합니다. Desktop Word는 Windows와 Mac에서만 실행되고 Microsoft의 Linux 버전은 없습니다. 웹용 Word는 별도 에디션입니다."
     },
     "rev:onlyoffice:note:live-coauthoring": {
       "h": "d4df2aaca663",
@@ -687,6 +675,22 @@
     "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:onlyoffice:slides[1].clip.alt": {
+      "h": "230e5c0c14df",
+      "t": "내용 패널을 연 ONLYOFFICE 문서로, 가상의 페리 시간표가 보입니다."
+    },
+    "rev:onlyoffice:slides[2].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA 및 STScI"
+    },
+    "rev:onlyoffice:slides[3].alt": {
+      "h": "732869b4b85c",
+      "t": "ONLYOFFICE 스프레드시트 편집기의 만들어낸 페리 시간표. 남은 자전거를 6대에서 10대로 바꾸면 합계가 23대에서 27대로 업데이트되고, 실행 취소하면 둘 다 복원됩니다."
+    },
+    "rev:onlyoffice:slides[3].clip.alt": {
+      "h": "732869b4b85c",
+      "t": "ONLYOFFICE 스프레드시트 편집기의 만들어낸 페리 시간표. 남은 자전거를 6대에서 10대로 바꾸면 합계가 23대에서 27대로 업데이트되고, 실행 취소하면 둘 다 복원됩니다."
     }
   }
 }

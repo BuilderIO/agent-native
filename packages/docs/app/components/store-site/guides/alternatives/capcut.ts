@@ -35,7 +35,7 @@ export const capcutAlternatives: AlternativesGuide = {
       good: [
         "**Start with a template on your phone.** Replace the photos and clips in an existing design with your own.",
         "**Add captions wherever you edit.** CapCut has automatic captions on phones, computers and the web. On desktop and web you can also import a subtitle file.",
-        "**Exports finish quickly.** A one-minute video took 4.8 seconds on a Mac, the fastest of the four editors we timed.",
+        "**Exports finish quickly.** A one-minute video took 4.8 seconds on a Mac, the fastest of the five editors we timed.",
       ],
       bad: [
         "**A single Pro effect can hold up an export.** You can try paid tools while editing, but you must remove or replace them, or upgrade, before exporting. Some automatic caption options also require Pro.",
@@ -410,7 +410,7 @@ export const capcutAlternatives: AlternativesGuide = {
         intro:
           "FilmCraft suits **short videos you’ll finish yourself**. Its makers call it an alpha, so check a complete export before you rely on it.",
         good: [
-          "**Drag along the timeline and the picture follows.** Of the four editors we timed, FilmCraft’s Mac app was also the quickest to open a project and bring in footage. We haven’t timed the web edition Get installs.",
+          "**Drag along the timeline and the picture follows.** Of the five editors we timed, FilmCraft’s Mac app was by our clock the quickest to bring in footage and second only to Concat at opening a project. We haven’t timed the web edition Get installs.",
           "**Keep captions editable.** We corrected an imported subtitle and could still edit it after reopening the project. You can burn the words into the video or save a separate subtitle file.",
         ],
         bad: [

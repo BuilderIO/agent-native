@@ -593,12 +593,12 @@
       "t": "로그인된 사본이 없어 Ableton Live는 시간을 측정하지 않았습니다."
     },
     "cmp:ableton-live:trial.gn[Helio]": {
-      "h": "20e8f40d5419",
-      "t": "그래픽 카드가 없는 Linux에서 openDAW와 같은 SoundFont를 사용해 Helio의 시간을 측정했습니다. 이 페이지의 다른 확인 대부분은 Mac에서 Helio를 사용했습니다."
+      "h": "5e97c32044c8",
+      "t": "그래픽 카드 없이 같은 SoundFont로 Linux에서 Helio와 openDAW Studio를 측정했습니다. 다른 Helio 검사 대부분은 Mac에서였습니다. 음표 편집기 열기는 openDAW 첫 작업에 포함됩니다."
     },
     "cmp:ableton-live:trial.gn[openDAW]": {
-      "h": "19221003b38a",
-      "t": "그래픽 카드가 없는 Linux에서 Helio와 같은 SoundFont를 사용해 openDAW Studio의 시간을 측정했습니다. 첫 번째 작업에는 음표 편집기를 여는 시간이 포함됩니다."
+      "h": "5e97c32044c8",
+      "t": "그래픽 카드 없이 같은 SoundFont로 Linux에서 Helio와 openDAW Studio를 측정했습니다. 다른 Helio 검사 대부분은 Mac에서였습니다. 음표 편집기 열기는 openDAW 첫 작업에 포함됩니다."
     },
     "cmp:ableton-live:trial.dn[Helio]": {
       "h": "e8f1a1898619",
@@ -685,8 +685,8 @@
       "t": "아직 테스트 못함"
     },
     "gr:alternatives/ableton-live:openDAW:Development.s": {
-      "h": "aa05e71d6d24",
-      "t": "openDAW의 날짜가 표시된 첫 출시 노트는 2026년 11월 30일에 나왔으며, 그보다 앞선 날짜의 앱 릴리스는 찾지 못했습니다."
+      "h": "63a12c7d2401",
+      "t": "일곱 달에 openDAW 업데이트를 확인했습니다. 나머지 다섯 달의 공개 업데이트는 확인할 수 없었습니다."
     },
     "gr:alternatives/ableton-live:openDAW:Development.st": {
       "h": "5f1009f86533",

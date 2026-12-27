@@ -96,7 +96,7 @@ export const rustyfiles: AppGuide = {
   method: [
     ...finderNotes.map((note) => [note]),
     [
-      "We removed Finder’s Development grade because Apple’s security updates date macOS releases without saying when Finder changed.",
+      "We left Finder’s Development grade blank. We confirmed Finder updates in three of the 12 months (February, September and October 2026) and none in four others (January, April, June and November). We couldn’t tell whether Finder changed in the remaining five.",
     ],
     [
       "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. Agent-Native installs 1.3.0.\n\nIn 1.3.3, we copied, moved, renamed and compressed files, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and our Finder notes draw on Apple’s Mac User Guide and reports from Mac users.\n\nWe also tried four things ourselves in Finder 26.3 on macOS 26.3.1: sorting folders by size, opening nested folders in columns, giving a file a color tag, and previewing a file on the desktop and moving it into a new folder. On December 24, 2026, in Finder 27.3, we moved a file to the Trash and found another by its name and by a word inside it. We also typed a server’s address into Connect to Server, but didn’t connect. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as ",

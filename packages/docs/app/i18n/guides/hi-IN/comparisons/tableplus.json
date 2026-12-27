@@ -951,6 +951,10 @@
     "alt:tableplus:app:dbeaver.slides[5].alt": {
       "h": "92b9c0aebd29",
       "t": "DBeaver में लागत के साथ ट्री के रूप में दिखाया गया क्वेरी प्लान।"
+    },
+    "cmp:tableplus:speed[DbGate]": {
+      "h": "32da4ce4c3ab",
+      "t": "DbGate को DataGrip के साथ हमारे परीक्षण में उसका गति अक्षर मिला। TablePlus उस परीक्षण में शामिल नहीं था।"
     }
   }
 }

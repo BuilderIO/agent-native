@@ -161,8 +161,8 @@
       "t": "Kann Helio mir helfen, in einer Tonleiter zu schreiben, die ich nicht kenne?"
     },
     "rev:helio:story:scales.body": {
-      "h": "65f440d2aefe",
-      "t": "**Ja. Helio hebt die Zeilen hervor, die zu Ihrer Tonleiter gehören**, damit Sie leichter erkennen, wenn eine Note nicht passt.\n\nEine Melodie kann zwischendurch die Tonleiter wechseln. Dann ändern sich auch die helleren Zeilen. Der Custom scale-Mod fügt Studio Blues hinzu, eine Tonleiter, die Sie selbst bearbeiten können.\n\nHören Sie sich die Passage nach dem Ändern der Tonleiter noch einmal an, denn einige Noten können sich verschieben."
+      "h": "00b0c4965da2",
+      "t": "**Ja. Helio hebt die Zeilen hervor, die zu Ihrer Tonleiter gehören**, damit Sie leichter erkennen, wenn eine Note nicht passt.\n\nEine Melodie kann zwischendurch die Tonleiter wechseln. Dann ändern sich auch die helleren Zeilen. Der Custom scale-Mod fügt Studio Blues hinzu, eine Tonleiter, die Sie selbst bearbeiten können. Im Clip wechselt Morning Tune von C Ionian zu C Phrygian, wenn C Phrygian gewählt und Apply gedrückt wird, sodass ein anderer Satz von Zeilen aufleuchtet. Mit Undo kommt C Ionian dann zurück. Diese eingebaute Änderung ist getrennt von Studio Blues, der weiterhin daneben steht.\n\nHören Sie sich die Passage nach dem Ändern der Tonleiter noch einmal an, denn einige Noten können sich verschieben."
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -189,12 +189,12 @@
       "t": "Können Sie zu einer früheren Version zurückkehren?"
     },
     "rev:helio:story:saving.body": {
-      "h": "868998ba471f",
-      "t": "**Ja. Sie können Versionen in einem Projekt speichern**, sodass Sie beim Ausprobieren einer neuen Idee weder die alte verlieren noch einen Ordner voller Kopien behalten müssen.\n\nAuch Ihre aktuelle Arbeit bleibt erhalten. Als wir eine Melodie änderten und Helio beendeten, war die Bearbeitung noch da, als wir zurückkamen.\n\nBewahren Sie zusätzlich eine Sicherungskopie des Projekts an einem anderen Ort auf."
+      "h": "36948f3968ab",
+      "t": "**Ja. Sie können Versionen innerhalb eines Projekts speichern**, sodass Sie mit einer neuen Idee nicht die alte verlieren oder einen Ordner voller Kopien behalten müssen. Die Seite Versions listet die Project changes links, Spur für Spur, mit einem Revision tree rechts, der bei Project start beginnt.\n\nIhre aktuelle Arbeit bleibt auch erhalten. Als wir eine Melodie geändert und Helio beendet haben, war die Bearbeitung noch da, als wir zurückkamen.\n\nBewahren Sie auch irgendwo anders eine Sicherung des Projekts auf."
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "787e7380f3fc",
-      "t": "Eine Melodie mit sechzehn Noten in Helio, bei der die höchste Note angehoben und ausgewählt ist"
+      "h": "c291c2dbc26a",
+      "t": "Die Seite Versions von Helio mit einer Liste Project changes links und einem Revision tree rechts, der Project start zeigt"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",
@@ -431,6 +431,46 @@
     "rev:helio:note:cut-clips": {
       "h": "17d64408c1fe",
       "t": "Mit Ableton Live können Sie Audio in der Zeitleiste teilen, kürzen und verschieben. Helio arbeitet mit Noten, nicht mit Aufnahmen."
+    },
+    "hl:helio[0].text": {
+      "h": "285936d831de",
+      "t": "Ich muss sagen, meine Lieblingsfunktion bisher ist das Akkordvorschlag-Rad (weiß nicht, ob diese Oberfläche einen Namen hat)."
+    },
+    "hl:helio[0].source": {
+      "h": "449545b8d69d",
+      "t": "Hacker News, 2017"
+    },
+    "hl:helio[1].text": {
+      "h": "40fb4d6ae3b2",
+      "t": "Ich mochte die UI dieser App wirklich. Sie fühlt sich sehr geschmeidig an und sieht fantastisch aus."
+    },
+    "hl:helio[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "hl:helio[2].text": {
+      "h": "cebc42bc5828",
+      "t": "Selbst mit all diesen esoterischen Funktionen gibt es so etwas wie Eb nicht. Es gibt nur D#."
+    },
+    "hl:helio[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:helio[3].text": {
+      "h": "79e8ac2974ea",
+      "t": "Ich versuche, Vital mit Helio zum Laufen zu bringen, aber das scheint die Anwendung abstürzen zu lassen, wenn ich die VST-Version des Plugins aus der App ausführen möchte"
+    },
+    "hl:helio[3].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
+    },
+    "rev:helio:cred[1].text": {
+      "h": "0022098b395c",
+      "t": "Originale Bildschirmaufnahme von Helio 3.18 unter Ubuntu 24.04 mit einem erfundenen dreispurigen MIDI-Projekt namens Morning Tune."
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "f27ea9599673",
+      "t": "In Morning Tune ändern sich durch die Wahl von C Phrygian die hervorgehobenen Zeilen in der Piano-Rolle von Helio. Apply schließt den Dialog und Undo stellt C Ionian wieder her."
     }
   }
 }

@@ -257,12 +257,12 @@
       "t": "FilmCraft 是一款免费的轨道式编辑器，布局类似 Premiere Pro。**它可以读取部分 Final Cut Pro XML，但会跳过标题**，其开发者仍将它称为 alpha 版本。"
     },
     "alt:final-cut-pro:app:filmcraft.slides[0].alt": {
-      "h": "338b69e00516",
-      "t": "Mac 版 FilmCraft 0.21.1，附带内置 Demo Project。拖动播放头时，预览画面会从海上日落切换到极光，然后再回到日落。"
+      "h": "56b74a853c7b",
+      "t": "FilmCraft 时间线中打开着它的内置 Demo Project。平滑擦除显示选中了 Neon_Loop 镜头，右侧打开着其属性，并且从右边边缘裁短，横跨视频轨道 V1 和音频轨道 A1。"
     },
     "alt:final-cut-pro:app:filmcraft.slides[0].clip.alt": {
-      "h": "338b69e00516",
-      "t": "Mac 版 FilmCraft 0.21.1，附带内置 Demo Project。拖动播放头时，预览画面会从海上日落切换到极光，然后再回到日落。"
+      "h": "56b74a853c7b",
+      "t": "FilmCraft 时间线中打开着它的内置 Demo Project。平滑擦除显示选中了 Neon_Loop 镜头，右侧打开着其属性，并且从右边边缘裁短，横跨视频轨道 V1 和音频轨道 A1。"
     },
     "alt:final-cut-pro:app:filmcraft.slides[1].alt": {
       "h": "3e57a138fa6b",
@@ -975,6 +975,14 @@
     "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
       "h": "0a462e9669c3",
       "t": "**观看时录制混音。**混音器可以在播放时录下推子操作，之后你还能在时间轴上调整。我们没有录制混音。"
+    },
+    "cmp:final-cut-pro:speed[FilmCraft]": {
+      "h": "2d4f13a445b5",
+      "t": "FilmCraft 的速度评级来自我们与 CapCut 的测试。Final Cut Pro 没有参与该测试。我们计时的是 FilmCraft 的 Mac 应用，而不是通过 Get 安装的网页版。在准备另一项测试时，该网页版在使用 4K 文件时两次停止工作。CapCut 从主屏幕启动，需要构建其编辑器。FilmCraft、Shotcut 和 Kdenlive 启动时直接打开一个空的编辑器。"
+    },
+    "cmp:final-cut-pro:speed[Shotcut]": {
+      "h": "513c992f88fc",
+      "t": "Shotcut 的速度评级来自我们与 CapCut 的测试。Final Cut Pro 没有参与该测试。该评级涵盖多项任务，本页的导出时间是单独的测量结果。Shotcut 的打开时间包括其“Opening”提示，该提示在项目出现后仍会停留几秒。如果没有该提示，Shotcut 的分数将是 45.1 而不是 23.9，但仍为 D。"
     }
   }
 }

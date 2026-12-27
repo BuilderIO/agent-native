@@ -25,8 +25,8 @@
       "t": "**Vai, se você já usou o Pro Tools.** O SoundCraft tem uma organização parecida, com uma linha do tempo para montar o projeto e um mixer separado para equilibrar os níveis.\n\nSe você vem do Audacity, espere uma curva de aprendizado. A interface parece intimidadora até você perceber que cada voz e cada trecho de música têm a mesma faixa, com os mesmos poucos controles."
     },
     "rev:soundcraft:result": {
-      "h": "984dd7efade6",
-      "t": "**O maximizador pode elevar um episódio com volume baixo até um nível definido**, o que costuma ser a última etapa na maioria dos podcasts.\n\nO SoundCraft só mostra o volume depois da exportação. Confira o resultado e ajuste novamente, se precisar."
+      "h": "6de6e1384ea7",
+      "t": "**Planeje uma etapa a mais se você publicar um MP3.** O SoundCraft salva WAV, AIFF ou FLAC, então você precisará de outro app para o arquivo final."
     },
     "rev:soundcraft:snag": {
       "h": "ba1a336365e5",
@@ -89,20 +89,12 @@
       "t": "SoundCraft com seis faixas de bateria, baixo, teclas, pads, lead e arp na linha do tempo"
     },
     "rev:soundcraft:slides[0].alt": {
-      "h": "8880404a6b22",
-      "t": "SoundCraft com a sessão Midnight Groove e uma faixa fictícia de arpejo de porto. Ao ampliar a linha do tempo, o som da nova faixa aparece como uma onda suave. Ao reduzir a ampliação, a visualização volta a mostrar uma área maior."
-    },
-    "rev:soundcraft:slides[0].clip.alt": {
-      "h": "8880404a6b22",
-      "t": "SoundCraft com a sessão Midnight Groove e uma faixa fictícia de arpejo de porto. Ao ampliar a linha do tempo, o som da nova faixa aparece como uma onda suave. Ao reduzir a ampliação, a visualização volta a mostrar uma área maior."
+      "h": "c93e5bac4b85",
+      "t": "Um episódio narrado no SoundCraft, com clipes de voz em uma faixa e linhas de volume caindo sob eles em duas faixas de música"
     },
     "rev:soundcraft:slides[1].alt": {
-      "h": "c372ff394f42",
-      "t": "O mixer do SoundCraft com as janelas de EQ, compressor e maximizador abertas"
-    },
-    "rev:soundcraft:slides[1].credit.text": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "8880404a6b22",
+      "t": "SoundCraft com a sessão Midnight Groove e uma faixa inventada de arpejo de porto. Ampliar a linha do tempo mostra o som da nova faixa como uma onda suave, depois voltar ao zoom mostra a visão mais ampla."
     },
     "rev:soundcraft:perf": {
       "h": "66a9a48f2774",
@@ -269,8 +261,8 @@
       "t": "O SoundCraft consegue lidar com uma gravação longa?"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "b07c0b1e778e",
-      "t": "**Sim, se a sessão estiver na mesma taxa de amostragem da gravação.** Se não estiver, o final pode desaparecer sem aviso.\n\nNossa gravação de quase duas horas perdeu os últimos 22 minutos em uma sessão configurada com outra taxa. Com as taxas iguais, o arquivo foi importado por inteiro.\n\nConfira a taxa antes de importar uma entrevista longa e depois confira a duração."
+      "h": "51d98dfed0ff",
+      "t": "**Sim, se a sessão corresponder à taxa de amostragem da gravação.** Se não corresponder, o final pode sumir sem aviso.\n\nNossa gravação de quase duas horas perdeu seus últimos 22 minutos em uma sessão definida com uma taxa diferente. Com as taxas correspondentes, tudo veio, então confira a taxa antes de importar uma entrevista longa e a duração depois."
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",
@@ -467,6 +459,22 @@
     "rev:soundcraft:note:recording": {
       "h": "7d6b6cfc5304",
       "t": "A edição do SoundCraft instalada com Get não consegue usar um microfone. A versão para desktop no site oficial pode gravar."
+    },
+    "rev:soundcraft:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:soundcraft:slides[1].clip.alt": {
+      "h": "8880404a6b22",
+      "t": "SoundCraft com a sessão Midnight Groove e uma faixa inventada de arpejo de porto. Ampliar a linha do tempo mostra o som da nova faixa como uma onda suave, depois voltar ao zoom mostra a visão mais ampla."
+    },
+    "rev:soundcraft:slides[2].alt": {
+      "h": "c372ff394f42",
+      "t": "O mixer do SoundCraft com janelas de EQ, compressor e maximizer abertas"
+    },
+    "rev:soundcraft:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

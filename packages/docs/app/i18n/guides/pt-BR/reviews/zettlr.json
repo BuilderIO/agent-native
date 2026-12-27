@@ -13,8 +13,8 @@
       "t": "O Zettlr é um editor de Markdown gratuito para trabalhos mais longos, ideal para quem escreve e cujos **rascunhos viram capítulos com fontes para citar**. Citações, notas vinculadas e exportação do documento inteiro já vêm incluídas. Textos curtos precisam de menos recursos."
     },
     "rev:zettlr:speed": {
-      "h": "6172178bc2a4",
-      "t": "Cronometrado no Linux em comparação com o MarkText, com três rodadas para cada um. O Typora não fez parte deste teste."
+      "h": "86cf6a5c6a88",
+      "t": "Cronometrado em um Mac contra o Typora, seis rodadas cada um. No Linux contra o MarkText, o Zettlr recebeu um D (34.4), porque o MarkText exporta muito mais rápido."
     },
     "rev:zettlr:choice": {
       "h": "644461021962",
@@ -93,12 +93,12 @@
       "t": "Zettlr com um capítulo sobre Hokusai aberto, os arquivos à esquerda e os títulos à direita"
     },
     "rev:zettlr:slides[0].alt": {
-      "h": "a24591b47481",
-      "t": "Busca do Zettlr em notas fictícias sobre balsas, com os resultados listados."
+      "h": "82f38e67c792",
+      "t": "Zettlr pesquisando notas inventadas de Mountain Lakes por \"mountain\". A lista de resultados mostra correspondências em vários capítulos, e selecionar uma abre esse capítulo na correspondência."
     },
     "rev:zettlr:slides[0].clip.alt": {
-      "h": "a24591b47481",
-      "t": "Busca do Zettlr em notas fictícias sobre balsas, com os resultados listados."
+      "h": "82f38e67c792",
+      "t": "Zettlr pesquisando notas inventadas de Mountain Lakes por \"mountain\". A lista de resultados mostra correspondências em vários capítulos, e selecionar uma abre esse capítulo na correspondência."
     },
     "rev:zettlr:slides[1].alt": {
       "h": "7aa92377f0e7",
@@ -113,8 +113,8 @@
       "t": "Zettlr com um desenho, um diagrama e um círculo que mostra 46 de 50 palavras escritas"
     },
     "rev:zettlr:perf": {
-      "h": "79745814533c",
-      "t": "**O Zettlr cortou o livro inteiro e salvou em cerca de 0.3 segundos, mas as exportações para HTML e PDF levaram cerca de 4.6 e 5.7 segundos.** O MarkText exportou para HTML em menos de meio segundo e para PDF em cerca de 1.8 segundos. Cortar e salvar levou cerca de 3.6 segundos. Cronometramos os dois no Linux; o Typora não fez parte deste teste."
+      "h": "55cfabb91cb0",
+      "t": "**Em um Mac, o Zettlr salvou um livro inteiro como PDF em cerca de 3.7 segundos, e o Typora levou cerca de 6.2.** Cortar quase todo o livro e salvar levou cerca de 0.24 segundos no Zettlr e 1.86 no Typora. O Typora foi mais rápido ao salvar o livro como página web (HTML), em cerca de 1.9 segundos contra 2.8. Em um teste separado no Linux contra o MarkText, o Zettlr recebeu um D (34.4), porque o MarkText exporta muito mais rápido. Esse teste está na nossa análise do MarkText."
     },
     "rev:zettlr:method[0][0]": {
       "h": "e0f24061c343",
@@ -389,8 +389,8 @@
       "t": "No Zettlr, uma pasta pode se tornar um projeto. Usuários já pediram esse recurso para o Typora, e a solicitação continua em aberto."
     },
     "rev:zettlr:note:daily-count": {
-      "h": "613e4b77bc05",
-      "t": "O Typora conta as palavras de um documento. O guia não menciona um total diário e o código não é público, então não podemos descartar essa possibilidade."
+      "h": "3fe8896b317c",
+      "t": "O Typora conta as palavras em um documento. Não há total diário no próprio Typora. O complemento Writing Stats dos seus criadores conta as palavras que você escreve a cada dia, mas precisa do beta do Typora 2.0."
     },
     "rev:zettlr:note:export-word": {
       "h": "05d8b24d0bef",
@@ -479,14 +479,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "Como configurar um projeto no Zettlr"
-    },
-    "gr:reviews/zettlr:Typora:Performance.s": {
-      "h": "540d487adeea",
-      "t": "Não cronometramos o Typora para dar uma nota. Em uma verificação pontual com um livro de 1.8 MB, conferimos cerca de 1.25 segundos depois de cada comando. Até esse momento, os dois editores já tinham inserido o texto e substituído uma palavra no livro inteiro. O Zettlr também já tinha cortado todo o texto. O Typora ainda estava trabalhando nessa etapa. O Typora não abriu nosso arquivo de 3.7 MB."
-    },
-    "gr:reviews/zettlr:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
     },
     "gr:reviews/zettlr:Typora:Development.s": {
       "h": "e6d09f6b428f",

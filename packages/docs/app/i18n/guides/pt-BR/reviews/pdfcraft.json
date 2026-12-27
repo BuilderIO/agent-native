@@ -81,8 +81,8 @@
       "t": "**Alterar uma palavra pode deslocar uma lista inteira.** Confira os marcadores e recuos depois de editar o texto. O PdfCraft também avisa que a exportação para Word perde o layout."
     },
     "rev:pdfcraft:v.bad[2]": {
-      "h": "459b8a6e62b9",
-      "t": "**Experimente imprimir antes de precisar de uma cópia em papel.** A opção Print abriu uma caixa de diálogo no Chrome, mas não fez nada no Agent-Native Desktop."
+      "h": "b13e80e2f59d",
+      "t": "**Imprimir exige uma etapa extra no Agent-Native.** Print abre um PDF no visualizador de PDF do seu computador. Escolha Print lá, ou use a caixa de diálogo de impressão do Chrome se estiver trabalhando no navegador."
     },
     "rev:pdfcraft:v.bad[3]": {
       "h": "8f9be9c16ea0",
@@ -100,10 +100,6 @@
       "h": "9998b5e8c7fc",
       "t": "Earth at Night da NASA aberto no PdfCraft, com uma lista de ferramentas à esquerda, páginas duplas no meio e marcadores à direita"
     },
-    "rev:pdfcraft:slides[0].clip.alt": {
-      "h": "021490284b6d",
-      "t": "Visualização Organize pages do PdfCraft com um PDF fictício de três páginas. Clicar no botão de girar abaixo da página dois a gira no sentido horário em quatro quartos de volta, até retornar à posição vertical."
-    },
     "rev:pdfcraft:slides[1].alt": {
       "h": "021490284b6d",
       "t": "Visualização Organize pages do PdfCraft com um PDF fictício de três páginas. Clicar no botão de girar abaixo da página dois a gira no sentido horário por quatro quartos de volta até voltar à posição vertical."
@@ -116,25 +112,13 @@
       "h": "6454c9a4c2ff",
       "t": "Visualização Organize pages do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e altera Pages selected de 1 para 2; depois, clicar na página 1 seleciona essa página novamente."
     },
-    "rev:pdfcraft:slides[2].caption": {
-      "h": "0f07397b7d54",
-      "t": "A página é fictícia."
-    },
     "rev:pdfcraft:slides[2].clip.alt": {
       "h": "6454c9a4c2ff",
       "t": "Visualização Organize pages do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e altera Pages selected de 1 para 2; depois, clicar na página 1 seleciona essa página novamente."
     },
-    "rev:pdfcraft:slides[2].clip.caption": {
-      "h": "0f07397b7d54",
-      "t": "A página é fictícia."
-    },
     "rev:pdfcraft:slides[3].alt": {
       "h": "4636059a8485",
       "t": "Visualização de correção de texto do PdfCraft com uma página fictícia que é apenas uma imagem. Executar o OCR lê a linha Harbor ferry at nine e desenha uma caixa ao redor de cada uma das quatro palavras."
-    },
-    "rev:pdfcraft:slides[3].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
     },
     "rev:pdfcraft:slides[4].alt": {
       "h": "05f1fb7959f0",
@@ -173,20 +157,20 @@
       "t": "Nossos 23 PDFs incluíam três originais e 20 criados a partir de apresentações publicadas. Separadamente, dividimos um livro em dez arquivos e preenchemos três formulários pela linha de comando no Mac. Conferimos as respostas no MuPDF, não no Acrobat."
     },
     "rev:pdfcraft:method[2][0]": {
-      "h": "587805e33202",
-      "t": "Em 23 de dezembro de 2026, testamos edição de texto, exportação para Word e preenchimento de formulários no Acrobat Pro 26.003.22210, e os três funcionaram. Não conseguimos confirmar a assinatura. Ela conta como zero, e qualquer uma das respostas mantém a mesma nota de Recursos."
+      "h": "f3f711156689",
+      "t": "Em 23 de dezembro de 2026, experimentamos edição de texto, exportação para Word e preenchimento de formulários no Acrobat Pro 26.003.22210, e os três funcionaram. Não conseguimos verificar a assinatura com certificado no Pro. Contar essa linha como zero deixa sua letra em Features inalterada."
     },
     "rev:pdfcraft:method[3][0]": {
-      "h": "3fa7b4612c15",
-      "t": "Testamos o PdfCraft 0.23.2 para Mac e o Acrobat Pro 26.003.22210 para Mac. Usamos a ferramenta de linha de comando do PdfCraft em um Mac para editar texto, preencher formulários, assinar, comentar e ler digitalizações, como verificações separadas que não fazem parte da contagem de arquivos. Testamos a ocultação de informações nos dois apps para Mac e com a ferramenta de linha de comando do PdfCraft. Os outros recursos vêm da documentação dos criadores. Problemas na lista pública de solicitações do PdfCraft não afetam a nota."
+      "h": "4f0d6062e04b",
+      "t": "Em 26 de dezembro de 2026, assinamos um PDF de teste no Acrobat Reader 26.003.22210 gratuito para Mac sem fazer login. Usamos um certificado que criamos e salvamos em um arquivo."
     },
     "rev:pdfcraft:method[4][0]": {
-      "h": "24d4e56f60da",
-      "t": "Para avaliar a compatibilidade, giramos a primeira página e excluímos a segunda na versão web do PdfCraft. Todos os 23 arquivos mantiveram as duas alterações. Em 10, as páginas pareciam corretas; seis falharam; e, em sete, nossos leitores de IA não conseguiram dizer se as páginas correspondiam. Esses sete não contam como aprovados. 16 arquivos tiveram resultados claros. Uma nota A anterior foi retirada porque era da ferramenta de linha de comando do PdfCraft; agora testamos a versão web. Comparamos 91 das 886 páginas com os originais. O PdfCraft mostrou uma linha branca de até dois pixels de largura na borda de algumas páginas, e o Acrobat não. Antes de contar, decidimos que essa linha, sozinha, não reprovaria uma página. Nenhum arquivo foi aprovado por causa dela, mas três terminaram como “não foi possível determinar” em vez de reprovados. Escolhemos a primeira, a terceira, a do meio e a última página de cada documento, além de três páginas do documento mais curto. Leitores de IA compararam os originais no PdfCraft e no Acrobat, e os originais com as cópias alteradas. Como a Adobe criou o PDF, consideramos a Compatibilidade do Acrobat igual a 100. Não testamos a compatibilidade separadamente."
+      "h": "099e6a84e4e3",
+      "t": "O Reader confirmou que a cópia assinada não tinha mudado desde a assinatura. A hora veio do relógio do Mac, e não verificamos se um destinatário confiaria na assinatura."
     },
     "rev:pdfcraft:method[5][0]": {
-      "h": "7cc5f653725f",
-      "t": "Para verificar a leitura de digitalizações, a ferramenta de linha de comando do PdfCraft em um Mac leu dez páginas em inglês convertidas em imagens. Contamos as palavras correspondentes, independentemente da ordem. Não testamos escrita à mão nem um scanner."
+      "h": "3fa7b4612c15",
+      "t": "Experimentamos o PdfCraft 0.23.2 para Mac e o Acrobat Pro 26.003.22210 para Mac. Usamos a ferramenta de linha de comando do PdfCraft em um Mac para edições de texto, formulários, assinaturas, comentários e leitura de digitalizações, como verificações separadas que não fazem parte da contagem de arquivos. Testamos a redação nos dois apps para Mac e com a ferramenta de linha de comando do PdfCraft. Outros recursos vêm da documentação dos criadores. Problemas na lista pública de problemas do PdfCraft não afetam uma nota."
     },
     "rev:pdfcraft:cred[0].text": {
       "h": "1a24c6a6758b",
@@ -269,14 +253,6 @@
       "t": " · "
     },
     "rev:pdfcraft:story:pages.credit[2]": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
-    "rev:pdfcraft:story:pages.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "rev:pdfcraft:story:pages.credit[4]": {
       "h": "06552eff6885",
       "t": "NASA"
     },
@@ -473,8 +449,8 @@
       "t": "GitHub, 2026"
     },
     "rev:pdfcraft:note:sign-documents": {
-      "h": "b2dcbf885f94",
-      "t": "O PdfCraft oferece suporte a assinaturas digitadas e por certificado pela linha de comando no Mac. Seus criadores também listam assinaturas desenhadas. Não conseguimos assinar o PDF no Acrobat Pro porque criar uma ID digital exigia uma senha, que não inserimos."
+      "h": "83a15ff5fa6c",
+      "t": "O PdfCraft suporta assinaturas digitadas e com certificado pela linha de comando no Mac. Seus criadores também listam assinaturas desenhadas. O Acrobat Reader gratuito nos permitiu assinar um PDF com um certificado sem estar conectado. O Reader mostrou a assinatura como válida quando reabrimos a cópia no mesmo Mac. No Acrobat Pro, paramos na etapa da senha para um novo ID digital."
     },
     "orig:acrobat:plans": {
       "h": "f099735d2c81",
@@ -631,6 +607,14 @@
     "rev:pdfcraft:slides[3].clip.caption": {
       "h": "0f07397b7d54",
       "t": "A página é fictícia."
+    },
+    "rev:pdfcraft:method[6][0]": {
+      "h": "24d4e56f60da",
+      "t": "Para compatibilidade, giramos a primeira página e excluímos a segunda na edição web do PdfCraft. Todos os 23 mantiveram as duas edições. Em 10 as páginas pareceram corretas, seis falharam, e em sete nossos leitores de IA não conseguiram dizer se as páginas correspondiam. Esses sete não contam como aprovados. 16 arquivos tiveram resultados claros. Um A anterior foi removido porque era para a ferramenta de linha de comando do PdfCraft, e agora testamos a edição web. Comparamos 91 das 886 páginas com os originais. O PdfCraft mostrou uma linha branca de até dois pixels de largura na borda de algumas páginas, e o Acrobat não. Tínhamos decidido antes da contagem que essa linha sozinha não reprova uma página. Nenhum arquivo foi aprovado por causa disso, mas três terminaram como “não foi possível dizer” em vez de reprovar. Escolhemos a primeira, terceira, do meio e a última página de cada documento, e três páginas do documento mais curto. Leitores de IA compararam os originais no PdfCraft e no Acrobat, e os originais com as cópias alteradas. A Adobe criou o PDF, então contamos a Compatibilidade do Acrobat como 100. Não testamos a compatibilidade separadamente."
+    },
+    "rev:pdfcraft:method[7][0]": {
+      "h": "7cc5f653725f",
+      "t": "Para a verificação de digitalizações, a ferramenta de linha de comando do PdfCraft em um Mac leu dez páginas em inglês convertidas em imagens. Contamos as palavras correspondentes independentemente da ordem. Não testamos escrita à mão nem um scanner."
     }
   }
 }

@@ -11,9 +11,10 @@
   },
   "Adobe After Effects": {
     "source": "https://github.com/AdobeDocs/after-effects-feature-history",
+    "secondSource": "https://www.provideocoalition.com/tag/after-effects/",
     "counted": 12,
-    "released": 4,
-    "unknown": 8
+    "released": 5,
+    "unknown": 7
   },
   "Adobe Audition": {
     "source": "https://helpx.adobe.com/audition/kb/fixed-issues.html",
@@ -219,11 +220,11 @@
     "released": 12
   },
   "drawDB": {
-    "source": "https://github.com/drawdb-io/drawdb/releases",
+    "source": "https://api.github.com/repos/drawdb-io/drawdb/deployments?environment=Production&per_page=100",
     "secondSource": "https://github.com/drawdb-io/drawdb/releases/tag/v1.9.0",
     "first": "2024-04-09",
     "counted": 12,
-    "released": 1
+    "released": 12
   },
   "Dropbox": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/d/dropbox.rb",
@@ -278,11 +279,11 @@
     "released": 5
   },
   "Finder": {
-    "source": "https://en.wikipedia.org/wiki/MacOS_Tahoe",
-    "secondSource": "https://en.wikipedia.org/wiki/MacOS_Golden_Gate",
+    "source": "https://eclecticlight.co/system-updates/",
+    "secondSource": "https://github.com/blacktop/ipsw-diffs",
     "counted": 12,
-    "released": 7,
-    "unknown": 4
+    "released": 3,
+    "unknown": 5
   },
   "Firefox": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/f/firefox.rb",
@@ -663,10 +664,11 @@
     "released": 12
   },
   "Premiere Pro": {
-    "source": "https://blog.adobe.com/en/publish/2026/01/20/new-ai-powered-video-editing-tools-premiere-major-motion-design-upgrades-after-effects",
+    "source": "https://www.provideocoalition.com/tag/premiere-pro/",
+    "secondSource": "https://postperspective.com/tag/adobe/",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 5,
+    "unknown": 7
   },
   "QCAD Community": {
     "source": "https://qcad.org/en/changelog/",

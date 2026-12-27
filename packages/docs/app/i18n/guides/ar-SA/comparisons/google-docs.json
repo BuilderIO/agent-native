@@ -193,8 +193,8 @@
       "t": "**إنه إصدار مبكر.** يسميه صانعو WordCraft alpha. احفظ نسخة قبل تحرير كبير، خاصة إذا كنت تعمل بموعد نهائي."
     },
     "alt:google-docs:app:wordcraft.rev.bad[1]": {
-      "h": "ce1bb135ba43",
-      "t": "**تحقّق من فواصل الصفحات قبل الطباعة.** أضافت الجداول الطويلة تسع صفحات إلى ميزانية الأمم المتحدة في ملف PDF الناتج عن أداة سطر الأوامر في WordCraft."
+      "h": "ebd7bed4b066",
+      "t": "**تحقق من فواصل الصفحات قبل الطباعة.** أضافت الجداول الطويلة تسع صفحات إلى ميزانية الأمم المتحدة في ملف PDF الخاص بـ WordCraft."
     },
     "alt:google-docs:app:wordcraft.rev.bad[2]": {
       "h": "c92c4202afb8",
@@ -493,24 +493,24 @@
       "t": "يقول صانعو GenOffice Docs يمكنك أن تطلب من مساعده إعادة كتابة قسم. إنه تطبيق سطح مكتب، لذا مستنداتك ملفات على حاسوبك لا روابط."
     },
     "alt:google-docs:app:genoffice-docs.rev.good[0]": {
-      "h": "332c6d5328eb",
-      "t": "**تأتي تحريرات الذكاء الاصطناعي كتحريرات زميل.** يقول صانعوه إنه مع تشغيل Track Changes، تظهر كتغييرات متتبعة، كثيرًا كاقتراحات في Docs. تقبل الجيدة وترمي الباقي."
+      "h": "ccec8c311a4b",
+      "t": "**تصل تعديلات الذكاء الاصطناعي كما لو كانت من زميل.** يقول GenOffice إنه مع تفعيل Track Changes، تظهر التعديلات كتغييرات متعقبة، تمامًا مثل الاقتراحات في Docs، فتقبل الجيدة وترفض الباقي."
     },
     "alt:google-docs:app:genoffice-docs.rev.good[1]": {
-      "h": "41b6f1e1f1ab",
-      "t": "**أنت تختار ذكاء أي شخص هو.** يقول صانعوه يمكنك تسجيل الدخول بـ Genspark أو إضافة مفتاح API خاص بك لـ OpenAI أو Claude أو Gemini، أو استخدام نموذج يعمل على حاسوبك الخاص. في Docs، هو Gemini."
+      "h": "4ac786e5ddf5",
+      "t": "**أنت تختار ذكاءً اصطناعيًا لمن.** يقول GenOffice إنك تستطيع تسجيل الدخول بـ Genspark، أو إضافة مفتاح API الخاص بك لـ OpenAI أو Claude أو Gemini، أو استخدام نموذج محلي. وفي Docs، هو Gemini."
     },
     "alt:google-docs:app:genoffice-docs.rev.good[2]": {
-      "h": "e1078e85fab4",
-      "t": "**يمكنك العمل دون اتصال.** يقول صانعو GenOffice يمكنك إغلاق المساعد وتحرير الملفات على حاسوبك دون حساب. مساعد عبر الإنترنت يحتاج وصولًا للنص الذي يعمل عليه."
+      "h": "c68333c91811",
+      "t": "**يمكنك العمل دون اتصال.** يقول GenOffice إنك تستطيع إغلاق المساعد وتحرير الملفات على حاسوبك دون حساب؛ والمساعد المتصل فقط يرسل النصوص إلى الخارج."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
-      "h": "168b9c0bc942",
-      "t": "**تحقق من الترويسة قبل إرسال PDF.** فقدت عدة مستندات للأمم المتحدة ترويستها أو صفحتها الأولى الخاصة عندما حُوّلت بأداة سطر أوامر GenOffice."
+      "h": "d7ec15f3b64b",
+      "t": "**تحقق من الترويسة قبل إرسال ملف PDF.** فقدت عدة مستندات للأمم المتحدة ترويستها أو صفحتها الأولى الخاصة عند تصديرها إلى PDF."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
-      "h": "6fb046b9c8ea",
-      "t": "**قد يفوت مراجع تغييراتك.** حفظت أداة سطر أوامر GenOffice تحريرًا جديدًا كنص عادي حتى مع تشغيل التتبع."
+      "h": "e96f47712aed",
+      "t": "**قد يفوّت مراجع تعديلات نصية برمجية.** عندما أجرى نص برمجي التعديل، حفظه GenOffice Docs كنص عادي حتى مع تفعيل التعقب. ولم نتحقق من الكتابة في النافذة."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -573,12 +573,12 @@
       "t": "Google حول تنزيل مستند"
     },
     "alt:google-docs:compat.table.takeaway": {
-      "h": "c7511d3594cc",
-      "t": "نزّل المستند كملف Word وتحقق من النسخة قبل حذف أصل Google."
+      "h": "c60e78dfe0e5",
+      "t": "**نزّل المستند كملف Word** وتحقق من النسخة قبل حذف أصل Google."
     },
     "alt:google-docs:compat.table.caption": {
-      "h": "3decc57efda7",
-      "t": "تأتي الأعداد من 22 ملف Word منشورًا حُوّلت بأداة سطر أوامر كل تطبيق: أنهى GenOffice Docs عدد 21، وأنهى الآخرون الـ 22 كلها. يثبّت Get الطبعة الإلكترونية من WordCraft، التي لم تكن جزءًا من ذلك العدد."
+      "h": "8d6a6970f6f2",
+      "t": "تأتي أعداد صفحات PDF من 22 ملف Word منشورًا (أنهى GenOffice ‏21). ويُثبّت Get نسخة الويب من WordCraft، التي لم تكن في ذلك العدد."
     },
     "alt:google-docs:compat.table.col[0]": {
       "h": "55b63de0d742",
@@ -637,8 +637,8 @@
       "t": "قد يفوت تحريرات جديدة"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "2ca779749f7e",
-      "t": "يمكنك قبول التغييرات المتعقبة أو رفضها. **حفظت أداة سطر الأوامر تعديلًا جديدًا كنص عادي رغم تفعيل التعقب**."
+      "h": "eaa34b6ab422",
+      "t": "يمكنك قبول التغييرات المتعقبة أو رفضها، لكن **عندما أجرى نص برمجي تعديلًا جديدًا حُفظ كنص عادي حتى مع تفعيل التعقب**. ولم نتحقق من الكتابة في النافذة."
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
@@ -717,8 +717,8 @@
       "t": "لتحرير مسودة مشتركة، **يحتاج ONLYOFFICE إلى خدمة متصلة للتحرير المباشر**. في WordCraft، يتناوب المراجعون على تحرير النسخ."
     },
     "cmp:google-docs:takeaway": {
-      "h": "cc7e845f6c69",
-      "t": "**واصل استخدام Google Docs للتعاون اليومي.** جرّب ONLYOFFICE إذا كان بإمكان فريقك ربطه بخدمة مشتركة.\n\nلمزيد من التحكم في الصفحة المطبوعة، جرّب LibreOffice Writer للتقارير الطويلة أو WordCraft لأدوات Word المألوفة. يضيف GenOffice Docs مساعدًا بالذكاء الاصطناعي، لكن تحقّق من أن بإمكان المراجعين رؤية تعديلاتك."
+      "h": "6d5782bb1bbe",
+      "t": "**ابقَ مع Google Docs للتعاون اليومي.** جرّب ONLYOFFICE إذا استطاع فريقك توصيله بخدمة مشتركة.\n\n**لتحكم أكبر في الصفحة المطبوعة**، جرّب LibreOffice Writer للتقارير الطويلة أو WordCraft لأدوات Word المألوفة. ويضيف GenOffice Docs مساعد ذكاء اصطناعي، لكن تحقق أن المراجعين يستطيعون رؤية تعديلاتك."
     },
     "cmp:google-docs:method": {
       "h": "d0c169b0dc33",
@@ -1037,12 +1037,12 @@
       "t": "ما يتضمنه Google Docs"
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "543232642982",
-      "t": "استبعدنا GenOffice Docs من اختبار السرعة لأننا لم نتمكن من قياس وقت أي من المهام الثلاث بشكل موثوق في الاستخدام الفعلي."
+      "h": "a1726b606be0",
+      "t": "لم يدعم أداة التوقيت لدينا GenOffice Docs في المهام الثلاث في اختبار Word الموضح. في [اختبار منفصل على مستند من 2,400 صفحة](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md)، حصل GenOffice Docs على درجة D وحصل LibreOffice Writer على درجة A."
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يتم اختباره بعد"
+      "h": "f83d298e6751",
+      "t": "لم يتم التقييم"
     },
     "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
       "h": "81dca15370a6",
@@ -1068,13 +1068,17 @@
       "h": "6cd49c0652e4",
       "t": "يتعذّر الاختبار حاليًا"
     },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.s": {
-      "h": "086ba879a6c0",
-      "t": "لم نتحقق من التنسيق الأصلي في نافذة ONLYOFFICE للمستندات الـ 12 نفسها."
+    "cmp:google-docs:speed[LibreOffice Writer]": {
+      "h": "47d9630aac39",
+      "t": "حصل LibreOffice Writer على درجة السرعة الخاصة به في اختبارنا مع Microsoft Word. لم يكن Google Docs مشاركاً في ذلك الاختبار."
     },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "غير مُقيّم"
+    "cmp:google-docs:speed[WordCraft]": {
+      "h": "7961b418f9b0",
+      "t": "حصل WordCraft على درجة السرعة الخاصة به في اختبارنا مع Microsoft Word. لم يكن Google Docs مشاركاً في ذلك الاختبار."
+    },
+    "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
+      "h": "44e6e0bb622e",
+      "t": "حصل ONLYOFFICE Document Editor على درجة السرعة الخاصة به في اختبارنا مع Microsoft Word. لم يكن Google Docs مشاركاً في ذلك الاختبار."
     }
   }
 }

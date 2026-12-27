@@ -36,7 +36,7 @@ const messages = {
       "google-docs":
         "在 WordCraft 中開啟副本，使用追蹤修訂功能審閱文件。如果團隊需要即時共同編輯，請先確認這項功能再轉移。",
       outlook:
-        "MailCraft 會開啟離線範例收件匣。無須使用真實帳號即可試讀和整理郵件。",
+        "MailCraft 將郵件、行程、聯絡人和工作事項集中在一個視窗。瀏覽器版會開啟離線的範例收件匣，讓你無需連接帳號即可探索版面配置。在 Mac 上，Get 會建立 Mac 版。",
       figma:
         "用 OpenPencil 開啟現有的 Figma 檔案。轉移共用元件庫前，先在 FigCraft 中連結兩個畫面，製作可點擊的原型。",
       "google-photos": "在 Linux x64 上建立相簿，檢查時間軸和喜好項目。",
@@ -642,6 +642,23 @@ const messages = {
       },
     },
     listing: {
+      meetily: {
+        overview: "Meetily Community 需要 Apple silicon Mac。當你點擊 Get 時，Desktop 會在從 Zackriya Solutions 下載應用程式 (48.1 MB) 以及從 Hugging Face 下載五個模型檔案 (總計 3.41 GB) 之前先徵求確認。Parakeet 轉錄錄音，Qwen 在你的 Mac 上產生摘要。\n\n對於存放在 Downloads 或 Desktop 中的錄音，請先開啟 Meetily。在 Agent-Native 中選擇「Copy recording to Meetily」，然後將副本匯入 Meetily。\n\n分享筆記前，請對照文字記錄核對姓名和截止日期。圖片展示的是 Linux 版本。",
+        features: {
+          "0": "轉錄已錄製的會議",
+          "1": "搜尋文字記錄",
+          "2": "在本機總結通話",
+        },
+      },
+      hex: {
+        overview:
+          "在執行 macOS 15 或更新版本的 Apple silicon Mac 上口述訊息或草稿。\n\n在我們的 Mac 上，Hex 第一次開啟時自動下載了約 733 MB 的語音模型檔案。該應用程式本身為 49.8 MB，與模型分開下載。模型準備就緒後，你即可離線口述。\n\n示範影片展示的是 Linux 上的 Hex。",
+        features: {
+          "0": "將口述文字貼到游標處",
+          "1": "刪除填充詞",
+          "2": "將名稱加入你的詞彙表",
+        },
+      },
       opendesign: {
         overview: "在本機版 OpenDesign 中檢閱原型，針對個別元素提出問題。",
         features: {
@@ -852,7 +869,7 @@ const messages = {
       "notecraft-find-broken-links":
         "在筆記本的目前搜尋範圍內，找出指向遺失頁面的連結。",
       "mailcraft-split-inbox":
-        "在 MailCraft 範例收件匣中試用 Direct 和 Lists 分頁。你可以匯入已儲存的 .eml 和 .mbox 檔案，但無法在此連線即時收件匣。",
+        "試試 MailCraft 範例收件匣中的 Direct 和 Lists 分頁。在 Mac 上，新增這個模組之前請先結束 MailCraft；它會重新建立應用程式。你可以在瀏覽器版中匯入已儲存的 .eml 和 .mbox 檔案，但無法在此連接即時收件匣。",
       "mailcraft-check-audience":
         "在全部回復時醒目標示顯示自上次回復以來新增的收件人，並同時呈現外部和仿冒地址檢查結果。",
       "figcraft-explode-layers":
@@ -1214,6 +1231,8 @@ const messages = {
     scrollMod: "讓捲軸更容易拖曳。",
     craftTagline: "{{product}} 的開放原始碼替代方案",
     summaries: {
+      meetily: "將會議錄音轉換為文字記錄和摘要。",
+      hex: "使用 Hex 將語音離線轉換為文字。",
       opendesign: "在原型的特定部分標註意見。",
       pireel: "修剪片段、加上字幕並匯出 MP4。",
       presenton: "手動草擬投影片，或使用你選擇的 AI 模型。",
@@ -1259,7 +1278,8 @@ const messages = {
       materialcraft: "用模組為 3D 模型製作可重複拼接的紋理。",
       solidcraft: "根據標註尺寸的草圖設計 3D 列印零件。",
       notecraft: "記筆記，畫草圖。頁面會保留在應用程式內。",
-      mailcraft: "試用範例郵件，或匯入已儲存的 .eml 和 .mbox 檔案。",
+      mailcraft:
+        "試用範例郵件，或匯入已儲存的 .eml 和 .mbox 檔案。在 Mac 上，Get 會建立 Mac 版。",
       artcraft: "用 AI 產生圖片和影片。",
       anicraft: "製作二維向量動畫。",
       fontcraft: "比較和管理字型。",
@@ -4234,7 +4254,7 @@ const messages = {
     lightroomClassicGrade:
       "darktable 的評分是 C，Lightroom Classic、RawTherapee 和 LightCraft 的評分都是 D。調亮照片時 darktable 最快，匯出照片時 Lightroom Classic 最快。顯示新資料夾時 Lightroom Classic 花的時間最長，調亮照片時 RawTherapee 花的時間最長，而匯出照片時 LightCraft 花的時間遠遠最長。",
     designAppsTimed:
-      "FigCraft 和 OpenPencil 的速度評分只比較這兩款應用程式，測試用的是一個有 9,704 個圖層的大型設計檔案。如果檔案較小，兩者的差距可能會小得多。FigCraft 在瀏覽器中執行，使用的是一台 Mac 上的副本，因此它的時間不包括載入網頁應用程式的時間。Figma 和 Agent-Native Design 沒有參加這項測試。",
+      "我們用一份含 9,704 個圖層的設計稿測試了 FigCraft、OpenPencil 和我們開發的 Agent-Native Design。檔案較小時，速度差距可能會縮小。兩款網頁應用程式都在本機執行，計時不含載入應用程式本身的時間。我們沒有測試 Figma 的速度。",
     taskAppsTimed:
       "我們在同一台 Mac 上用 Chrome 測試了 Super Productivity 和 Vikunja 處理 3,000 項工作的速度。Todoist 每個專案最多只能有 300 項未完成的工作。",
     whiteboardAppsTimed:
@@ -4246,7 +4266,7 @@ const messages = {
     databaseAppsTimed:
       "drawDB 和 ChartDB 的速度評分只比較這兩款應用程式，測試用的是一個虛構的、有 2,000 張資料表的資料庫。兩者都在瀏覽器中執行，使用的是一台 Mac 上的副本。dbdiagram.io 沒有參加這項測試。",
     mailAppsTimed:
-      "MailCraft 和 Thunderbird 的速度評分僅比較這兩款應用程式，測試在 Linux 上進行，使用了 100,000 封虛構郵件。我們測試的是 MailCraft 的桌面應用程式，而不是從這裡安裝的網頁版。Outlook 未參與該測試。",
+      "我們對 MailCraft 和 Thunderbird 的速度等級僅比較這兩款應用程式，在 Linux 上進行測試，並使用 100,000 封虛構郵件。我們在 Linux 上計時測量了 MailCraft 的桌面應用程式。Outlook 沒有參與該測試。",
     noteAppsTimed:
       "AppFlowy 和 AFFiNE 的速度評分只比較這兩款應用程式，測試時在同一台 Mac 上使用虛構的長文件。Notion 沒有參加這項測試。",
   },

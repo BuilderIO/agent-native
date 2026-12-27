@@ -425,12 +425,12 @@
       "t": "DeckCraft 文件"
     },
     "alt:powerpoint:compat.table.takeaway": {
-      "h": "94bf35520031",
-      "t": "DeckCraft 副本開啟並檢查好之前，保留你的 PowerPoint 原始檔。"
+      "h": "d3b60921ef0c",
+      "t": "**保留你的 PowerPoint 原本**，直到 DeckCraft 的副本已開啟並檢查完畢。"
     },
     "alt:powerpoint:compat.table.caption": {
-      "h": "96c4760e2321",
-      "t": "DeckCraft 網頁版無法使用你電腦的字型。在另一項用其命令列工具的比較中，26 份簡報中有 25 份文字相符，26 份演講者備註都相符。全部 1,108 個動畫保留，但檔案在五份簡報中以不同方式儲存了其中部分動畫。"
+      "h": "08054822035c",
+      "t": "DeckCraft 網頁版無法使用你電腦的字型。在 26 份簡報的獨立檢查中，演講者註釋在 26 份中都相符，文字相符的是 25 份。"
     },
     "alt:powerpoint:compat.table.col[0]": {
       "h": "7dbd312626e6",
@@ -484,10 +484,6 @@
       "h": "5d7631a1b57c",
       "t": "星系圖片：NASA 和 STScI"
     },
-    "alt:powerpoint:cred[1].text": {
-      "h": "d2cff8144ba1",
-      "t": "Open Slide 圖片：我們的 Agent-Native 版本。"
-    },
     "orig:powerpoint:plans": {
       "h": "5a9830b3be3d",
       "t": "Microsoft 365 Personal 每月 $9.99 或每年 $99.99，包含桌面版 PowerPoint。**PowerPoint 網頁版免費。**資料查核於 2026 年 12 月。"
@@ -529,16 +525,16 @@
       "t": "適合在 Mac、iPhone 或 iPad 上製作精緻簡報的人"
     },
     "cmp:powerpoint:gridIntro": {
-      "h": "077e1532dfd4",
-      "t": "DeckCraft 保留熟悉的 PowerPoint 工具，Google Slides 則讓團隊在同一份檔案中協作。Google 的功能評分來自其說明頁面。\n\n**Open Slide 沒有 PowerPoint 匯入工具。**請從空白簡報開始，或使用程式碼代理程式以程式碼撰寫投影片。"
+      "h": "129ed60678db",
+      "t": "DeckCraft 保留了熟悉的 PowerPoint 工具，Google Slides 則讓團隊在一個檔案中工作。\n\n**Open Slide 沒有 PowerPoint 匯入器。** 從空白簡報開始，或從你的程式碼代理寫成程式碼的簡報開始。"
     },
     "cmp:powerpoint:takeaway": {
-      "h": "c85396617e66",
-      "t": "如果您需要影片或複雜動畫，請繼續使用 PowerPoint。偶爾才做簡報的話，可以先試試免費網頁版。\n\n**如果您會在自己的電腦上編輯現有簡報，請選 DeckCraft。**請先彩排，因為有些投影片的符號會消失或版面會改變。\n\n如果需要共同編輯草稿，請選 Google Slides。切換前請檢查內嵌圖表和影片。\n\n如果要製作新簡報，且已在使用程式碼代理程式，也不需要匯入舊投影片，請選 Open Slide。"
+      "h": "b122036520a3",
+      "t": "**若你倚賴視訊或複雜動畫，就繼續用 PowerPoint。** 偶爾演講時，先試免費網頁版。\n\n**你要在自己電腦上編輯既有簡報，就選 DeckCraft**，而且先排練一次，因為有些簡報遺失了符號或改變了版面。\n\n**共用草稿選 Google Slides**，新演講若你已經用程式碼代理、又不需要匯入舊簡報，就**選 Open Slide**。"
     },
     "cmp:powerpoint:method": {
-      "h": "78e6fe759111",
-      "t": "我們在 Google Slides 中分別開啟了另一組 11 份 PowerPoint 簡報，並確認每份都能到達最後一張投影片。我們沒有比較版面，也沒有在 PowerPoint 中重新開啟編輯後的副本。\n\nGoogle 的版本資訊不一定會標明更新何時推送給所有人，因此我們無法確認 Google Slides 在整整 12 個月內的發版日期。\n\nPowerPoint 是其自有格式的參考標準，因此我們沒有另外測試。整體評分給予滿分。\n\n2026 年 12 月 23 日，我們在 PowerPoint for Mac 16.118 中測試了巨集、更換字型和列印講義。12 月 24 日，我們在其中新增了圖片和圖表。Google 與 PowerPoint 的比較資料指出，使用者可以透過 SharePoint 或 OneDrive 共同編輯簡報。我們沒有親自測試這項功能。\n\n我們找不到將 PowerPoint 檔案匯入 Open Slide 的方法，因此相容性評分為零，整體評等為 D。\n\n在我們檢查的 12 個月份中，Homebrew 每個月都有列出 PowerPoint for Mac 的新版本。\n\nAgent-Native 安裝的是 DeckCraft 網頁版，版本為 0.20.0。我們在 Chrome 中用 19 份已發布的 PowerPoint 檔案進行測試：12 份通過。只有在 DeckCraft 中顯示正常、PowerPoint 能開啟 DeckCraft 儲存的副本且保留我們的編輯，以及該副本在 PowerPoint 中顯示正常，檔案才算通過。分項結果如下：19 份中有 12 份在 DeckCraft 中顯示正常，19 份都能在 PowerPoint 中開啟並保留編輯，19 份中有 18 份在 PowerPoint 中顯示正常。所有未通過的簡報都在第一項檢查時失敗。最常見的問題是文字多換了幾行並與其他內容重疊，以及符號顯示成空白方框。單純字型不同不算問題。即使字型已安裝，網頁版仍會替換部分字型，例如 Arial；我們測試時，按下 Rescan Installed Fonts 按鈕也沒有載入任何字型。我們沒有證明字型是造成失敗的原因。兩個 AI 模型各自判斷每份簡報中的五張投影片圖片，而不是檢查所有投影片。若兩者意見不同，就由第三個模型裁定。七份未通過的簡報中，有兩份只因其中一張圖片未通過，而該判定以 2 比 1 通過。我們原本計畫測試 20 份簡報，但通過圖片使用權和私人資訊檢查的檔案太少。合併兩組結果時，已有 8 份先前測試的簡報結果，其中 4 份使用了較早的編輯清單。有一份簡報是在第二台 Mac 上執行。\n\n我們先前另行測試過 DeckCraft 0.20.0 的命令列工具：用它儲存 26 份 PowerPoint 簡報，並比較儲存前後的內容。這項測試沒有涵蓋網頁版，因此不計入評分。簡報來自 NASA 和公開的 GitHub 專案，內容包括課程、研討會簡報和中文投影片。25 份簡報的文字相符，26 份的備忘稿都相符，1,108 個動畫也都保留了，不過其中 5 份有些動畫內部內容改變了。從 DeckCraft 視窗重新儲存的 3 份簡報，與工具產生的檔案完全相同。接著我們在 PowerPoint for Mac 中開啟全部 26 份，並仔細查看其中一份簡報的幾張投影片。在 24 份簡報中，我們也修改一個詞、儲存後再重新開啟；其中 23 份成功。在一份中文簡報中，PowerPoint 移除了無法讀取的內容。這些總數未納入另外測試的 4 份簡報，因為我們無法分享那些檔案。我們在 Open Slide 的 2.6.0 原始碼中找不到 PowerPoint 匯入工具。我們在 Agent-Native 版本中用 Chrome 試開了一份檔案。我們尚未評估 AI 代理程式撰寫的投影片。\n\n各應用程式的使用者回饋來源列在各自的報告中。我們也引用 GitHub 問題來說明使用上的困擾，但不計入評分。價格已在各家官網查核。"
+      "h": "c251238a8974",
+      "t": "Open Slide 的圖片展示的是我們的 Agent-Native 版本。Google Slides 的功能評級來自 Google 的說明頁面。我們在 Google Slides 中開啟了一組另外的 11 份 PowerPoint 簡報，並到達了每份的最後一張。我們沒有比較版面，也沒有在 PowerPoint 中重新開啟編輯過的副本。\n\nGoogle 的發行說明不一定會說更新何時到了每個人那裡，所以我們無法確認 Google Slides 完整一年的發行日期。\n\nPowerPoint 是自家格式的基準，所以我們沒有另外測試它。它在總分中計為滿分。\n\n2026 年 12 月 23 日，我們在 PowerPoint for Mac 16.118 中嘗試了巨集、更改字型和列印講義。12 月 24 日，我們在那裡加了一張圖片和一個圖表。Google 與 PowerPoint 的比較確認人們可以在 SharePoint 或 OneDrive 上共同編輯簡報。我們沒有自己試那個。\n\n我們找不到把 PowerPoint 檔案匯入 Open Slide 的方法，所以相容性給它零分，總分是 D。\n\nHomebrew 在我們檢查的 12 個月中，每個月都列出了一款新的 PowerPoint for Mac 版本。\n\nAgent-Native 安裝的是 DeckCraft 網頁版 0.20.0。我們在 Chrome 中用 19 個已發表的 PowerPoint 檔案測試它：12 個通過。一個檔案通過的條件是：它在 DeckCraft 中看起來正確，PowerPoint 以我們的編輯在內開啟了 DeckCraft 儲存的副本，而且那個副本在 PowerPoint 中看起來正確。分步驟看，DeckCraft 中看起來正確的有 19 個中的 12 個，19 個全部在 PowerPoint 中以編輯在內開啟，副本在 PowerPoint 中看起來正確的有 19 個中的 18 個。每份失敗的簡報都在第一步失敗。最常見的瑕疵是文字換行到額外的行並與其他東西重疊，以及符號顯示成空方塊。單獨的字型不同不算瑕疵。網頁版即使字型已安裝，也會替換有些字型，例如 Arial，它重新掃描已安裝字型的按鈕在我們的測試中什麼都載不進來。我們沒有證明任何失敗是字型造成的。兩個 AI 模型各判了每份簡報五張簡報的圖片，不是每一張。意見不一致的地方由第三個模型決定。七份失敗簡報中有兩份，各只因一張以 2 比 1 決定的圖片而失敗。我們原本規劃 20 份簡報，但通過我們的圖片權利和隱私細節檢查的太少了。兩組合併時，8 份較早簡報的結果已經知道了，其中四份用的是較舊的編輯清單。有一份簡報在第二台 Mac 上執行。\n\n在較早的一項獨立檢查中，我們用 DeckCraft 0.20.0 的命令列工具儲存了 26 份 PowerPoint 簡報，並比較了它們儲存前後的內容。它沒有測試網頁版，所以不計入等級。這些簡報來自 NASA 和公開的 GitHub 專案，包括講座、會議演講和中文簡報。文字相符的有 25 份，註釋在 26 份中都相符，全部 1,108 個動畫都還在，不過五份簡報中有些在內部改變了。三份從 DeckCraft 視窗再次儲存的簡報，與工具的檔案完全一致。然後我們在 PowerPoint for Mac 中開啟全部 26 份，並仔細看了一份簡報的幾張簡報。24 份中我們也改了一個字，儲存，再重新開啟簡報。那在 23 份中成功了。在一份中文簡報中，PowerPoint 移除了它讀不了的內容。這些總數沒有算我們也跑過的其他四份簡報，因為我們不能分享那些檔案。我們在 Open Slide 的 2.6.0 原始碼中找不到 PowerPoint 匯入器。我們在 Chrome 中用 Agent-Native 版本試了一個檔案。我們還沒有評定 AI 代理寫的簡報。\n\n每個應用程式的使用者意見回饋來源都列在它的回報旁。我們也引用 GitHub 問題來說明問題，但它們不計入等級。價格是在每家開發者的網站上檢查的。"
     },
     "cmp:powerpoint:row:slide-layouts.note": {
       "h": "da2b700a8d64",
@@ -815,6 +811,14 @@
     "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報過少"
+    },
+    "cmp:powerpoint:speed[DeckCraft]": {
+      "h": "c46adb987371",
+      "t": "DeckCraft 網頁版的速度評級來自我們與 Pitch 和 Open Slide 的測試。PowerPoint 未包含在該測試中，此評級也不涵蓋 Mac 版 DeckCraft。DeckCraft 的 D 與 C 很接近。如果我們的計時器在開啟時以及 Open Slide 每次切換圖片時都早停了 57 毫秒，但 DeckCraft 沒有早停，DeckCraft 就會得到 C。"
+    },
+    "cmp:powerpoint:speed[Open Slide]": {
+      "h": "0cb16adf0536",
+      "t": "Open Slide 的速度評級來自我們與 Pitch 和 DeckCraft 的測試。PowerPoint 未包含在該測試中。我們事先計畫的一項檢查本會讓 Open Slide 得到 C。我們並未採用，因為它扣除的時間比某些等待時間還長。"
     }
   }
 }

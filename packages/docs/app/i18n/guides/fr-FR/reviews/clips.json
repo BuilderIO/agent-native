@@ -21,24 +21,24 @@
       "t": "Agent-Native Clips ressemble-t-il à Loom ?"
     },
     "rev:clips:body": {
-      "h": "0ea870454c77",
-      "t": "Comme dans Loom, **vous enregistrez votre écran, arrêtez l’enregistrement et envoyez un lien.**\n\n**Chaque enregistrement a sa propre page**, où chacun peut réagir ou laisser un commentaire à un moment précis de la vidéo."
+      "h": "7f1acacee100",
+      "t": "**Vous enregistrez votre écran, vous arrêtez et vous envoyez un lien**, exactement comme dans Loom. Chaque enregistrement a sa propre page où les gens peuvent réagir ou laisser un commentaire à un moment précis de la vidéo."
     },
     "rev:clips:result": {
       "h": "0244c9947af8",
       "t": "**Vous pouvez raccourcir et scinder des enregistrements sur la timeline gratuitement.** Le stockage et les fonctionnalités d’IA peuvent coûter plus cher."
     },
     "rev:clips:snag": {
-      "h": "23bc2ffa8258",
-      "t": "**Gardez Loom pour les démos sur téléphone.** Nous n’avons trouvé aucune application Clips pour téléphone permettant d’enregistrer l’écran."
+      "h": "4fdc8a692cda",
+      "t": "**Vous devez d’abord activer l’éditeur**, parce qu’il est toujours en aperçu."
     },
     "rev:clips:comparison": {
       "h": "5697d03daef4",
       "t": "Fonctionnalités"
     },
     "rev:clips:tradeoff": {
-      "h": "1902245bf634",
-      "t": "Loom stocke vos vidéos pour vous.\n\n**Clips vous permet de raccourcir les enregistrements et d’ajouter des mots de passe gratuitement.** Son extension Chrome gratuite peut inclure les journaux du navigateur dans les rapports de bugs. Loom facture ces fonctionnalités.\n\nLoom génère des transcriptions avec toutes ses offres. Clips essaie d’abord de transcrire sur votre appareil et peut utiliser des crédits d’IA en solution de secours."
+      "h": "99172e9c352a",
+      "t": "**Clips vous permet de rogner les enregistrements et d’ajouter des mots de passe gratuitement.** Son extension Chrome gratuite peut inclure les journaux du navigateur dans les rapports de bug. Loom facture ces fonctionnalités.\n\n**Loom stocke vos vidéos pour vous** et écrit des transcriptions sur chaque plan. Clips essaie d’abord de transcrire sur votre appareil et peut utiliser des crédits IA en secours."
     },
     "rev:clips:takeaway": {
       "h": "8c5bc09b5741",
@@ -180,14 +180,6 @@
       "h": "657f4b32ea5c",
       "t": "**Le raccourcissement modifie uniquement la lecture.** Les parties coupées sont toujours dans le fichier d’origine. Si elles montrent quelque chose de privé, exportez la vidéo modifiée, vérifiez-la puis partagez-en une nouvelle version téléversée."
     },
-    "rev:clips:story:fix-a-mistake.b[2].t[0]": {
-      "h": "375ad65be041",
-      "t": "L’éditeur est encore en version préliminaire et doit être activé."
-    },
-    "rev:clips:story:fix-a-mistake.b[3].img[0].alt": {
-      "h": "1bfc7d95b343",
-      "t": "L’éditeur Agent-Native Clips, avec les première et dernière parties d’un enregistrement grisées sur la timeline"
-    },
     "rev:clips:story:hide-private-details.heading": {
       "h": "7300bf7f996b",
       "t": "Puis-je masquer une adresse e-mail dans un enregistrement ?"
@@ -197,16 +189,8 @@
       "t": "**Vous pouvez dessiner un rectangle flouté par-dessus, mais cela ne suffit pas.** Tant que vous n’avez pas incrusté le rectangle, la vidéo montre toujours tout, et Clips vous en avertit."
     },
     "rev:clips:story:hide-private-details.b[1].t[0]": {
-      "h": "fd633a4ba625",
-      "t": "L’incrustation crée une nouvelle vidéo et supprime définitivement l’original. Vérifiez donc d’abord que le rectangle couvre toutes les adresses. Regardez la vidéo finale avant de la partager."
-    },
-    "rev:clips:story:hide-private-details.b[2].t[0]": {
-      "h": "33443883e01e",
-      "t": "Dans la mesure du possible, masquez les informations privées avant d’enregistrer."
-    },
-    "rev:clips:story:hide-private-details.b[3].img[0].alt": {
-      "h": "498306d267c1",
-      "t": "L’éditeur Agent-Native Clips, avec un rectangle flouté sur trois adresses e-mail et un avertissement indiquant que la vidéo montre toujours tout tant que le rectangle n’est pas incrusté"
+      "h": "1502281b6c26",
+      "t": "L’incruster définitivement crée une nouvelle vidéo et supprime l’original pour de bon, alors vérifiez que le cadre couvre chaque adresse d’abord. Regardez la vidéo terminée avant de la partager. Si vous le pouvez, masquez les détails privés avant d’enregistrer."
     },
     "rev:clips:story:who-can-watch.heading": {
       "h": "00a260dd1407",
@@ -443,6 +427,18 @@
     "rev:clips:note:phone": {
       "h": "817cc209eef2",
       "t": "Loom propose des applications pour iPhone et Android. Nous n’avons pas trouvé d’application Clips à installer sur un téléphone."
+    },
+    "rev:clips:story:fix-a-mistake.b[2].img[0].alt": {
+      "h": "1bfc7d95b343",
+      "t": "L’éditeur Agent-Native Clips avec les première et dernière parties d’un enregistrement grisées sur la timeline"
+    },
+    "rev:clips:story:hide-private-details.b[2].img[0].alt": {
+      "h": "498306d267c1",
+      "t": "L’éditeur Agent-Native Clips avec un cadre flouté sur trois adresses e-mail, et un avertissement indiquant que la vidéo montre toujours tout jusqu’à ce que le cadre soit incrusté définitivement"
+    },
+    "rev:clips:rep:fb[0].miss": {
+      "h": "466c8bd293f1",
+      "t": "**La lecture depuis votre propre stockage a échoué pour une personne.** C’est un rapport de bug sur GitHub, maintenant fermé, et nous ne les comptons pas comme des critiques."
     }
   }
 }

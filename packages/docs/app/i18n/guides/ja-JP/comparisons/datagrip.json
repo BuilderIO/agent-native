@@ -237,8 +237,8 @@
       "t": "DataGrip から DBeaver への移動はどれくらい簡単ですか？"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "388b79a61515",
-      "t": "**パスワードがあれば、接続については簡単です。** File を選んで Import を選び、DataGrip プロジェクトフォルダーを選択してください。パスワードと SSH キーは引き継がれないので、手元に用意してください。"
+      "h": "e0d1dba09b2e",
+      "t": "**DataGrip プロジェクトフォルダーは保持してください。** DBeaver はそこから接続をインポートする方法を文書化しています。パスワードと SSH キーは別途用意する必要があります。"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",
@@ -385,8 +385,8 @@
       "t": "DBeaver が接続をインポートする方法"
     },
     "alt:datagrip:compat.table.takeaway": {
-      "h": "c9cd6bcd6a51",
-      "t": "データはデータベースに残ります。変わるのは接続の扱いと、どの比較機能が無料かです。"
+      "h": "f092b33abaca",
+      "t": "DBeaver と DbGate はいずれも公開されている SQL ファイル10件すべてを開けました。ファイル評価はクエリの実行や接続の移行ではなく、それらのファイルを開くことを対象とします。"
     },
     "alt:datagrip:compat.table.col[0]": {
       "h": "946497bec32e",
@@ -413,16 +413,16 @@
       "t": "リネーム前に、リネームが触れるクエリを挙げ、2つのスキーマを揃えるスクリプトを書きます。有料業務にはサブスクリプションが必要です。"
     },
     "alt:datagrip:compat.table.row[1].c[0]": {
-      "h": "f306840407b9",
-      "t": "どちらも開きます"
+      "h": "144d0bf265b7",
+      "t": "SQL を開け、インポート方法が文書化されています"
     },
     "alt:datagrip:compat.table.row[1].c[1]": {
       "h": "f3e7615e2f8e",
       "t": "構造は無料で一覧されます"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "419bcf5b6747",
-      "t": "DataGrip のプロジェクトフォルダをインポートします（「File」から「Import」）。**パスワードと SSH キーは別途必要です**。スクリプトの比較とテーブル全体のデータ比較には Enterprise または Ultimate が必要です。"
+      "h": "20ec07a94166",
+      "t": "接続については、DataGrip プロジェクトフォルダーをインポートし、**パスワードと SSH キーは別途用意してください**。スキーマに合わせたスクリプト生成やテーブル全体の比較には Enterprise または Ultimate が必要です。"
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "8c3e12edb678",

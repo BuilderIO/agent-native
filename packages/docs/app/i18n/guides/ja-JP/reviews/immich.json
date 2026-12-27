@@ -25,8 +25,8 @@
       "t": "Immich の利用に必要なものは？"
     },
     "rev:immich:body": {
-      "h": "088f5ad3e5d0",
-      "t": "**タイムラインやアルバムの見た目はなじみがありますが、サーバーは自分で運用します。** Agent-Native版は、1台のLinuxコンピューターに保存した写真だけを扱うため、よりシンプルです。"
+      "h": "514ece683d98",
+      "t": "**タイムラインとアルバムは見覚えがありますが、サーバーは自分で運用します。**クリップでは、テスト用の Landscapes アルバムの 1 枚目が全画面で開き、次の 2 枚の写真へ進み、閉じてグリッドに戻ります。Agent-Native 版は、コピーを Linux コンピュータ 1 台に限ることで、よりシンプルな構成になっています。"
     },
     "rev:immich:result": {
       "h": "5ac7aac23bbb",
@@ -177,16 +177,12 @@
       "t": "スマートフォンのバックアップは自動で実行されますか？"
     },
     "rev:immich:story:phone-backup.b[0].t[0]": {
-      "h": "0cd42807f024",
-      "t": "**はい。ただし、スマートフォンから写真を削除する前に、最新の写真が届いているか確認してください。**アプリを開いたときと、バックグラウンドで定期的に、選択したアルバムをバックアップします。初期設定では Wi-Fi 経由です。"
+      "h": "0eb8f479df67",
+      "t": "**自動のスマートフォンバックアップにはフル版の Immich サーバーが必要です。**ここで入手できるコピーにはスマートフォンから接続できません。"
     },
     "rev:immich:story:phone-backup.b[1].t[0]": {
-      "h": "906928c7e390",
-      "t": "iPhoneでは、バックグラウンドのアプリをいつ実行するかが制御されます。また、一部のAndroidスマートフォンでは、節電のためにアプリが停止されます。旅行から戻ったらImmichを開き、バックアップ件数を確認しましょう。"
-    },
-    "rev:immich:story:phone-backup.b[2].img[0].alt": {
-      "h": "a05ffe85b937",
-      "t": "Immichのスマートフォン画面3枚。写真のタイムライン、1枚の写真、すべての写真がバックアップ済みと表示されたバックアップ画面"
+      "h": "c177a1a86002",
+      "t": "スマートフォンアプリは、開いたときとバックグラウンドで定期的に、デフォルトでは Wi-Fi 経由で選択したアルバムをバックアップします。iPhone はバックグラウンドアプリの実行タイミングを決め、一部の Android スマートフォンは省電力のためにそれらを中断します。"
     },
     "rev:immich:story:share-an-album.heading": {
       "h": "43a8e9055d8e",
@@ -405,36 +401,12 @@
       "t": "公開記録なし"
     },
     "gr:reviews/immich:Google Photos:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "両方に同じ写真ライブラリを用意できないため、この2つの所要時間は計測していません。"
+      "h": "7965026c5cf9",
+      "t": "Google Photos はライブラリを Google のサーバーに置くため、私たちの計測時間にはそのサーバーと接続も部分的に反映されます。また、そこには対応する写真ライブラリがありませんでした。"
     },
     "gr:reviews/immich:Google Photos:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未検証"
-    },
-    "gr:reviews/immich:Immich:Compatibility.s": {
-      "h": "ceeb718f9fb5",
-      "t": "Google Photos からのインポートテスト用に、独立した Immich ライブラリを設定できませんでした。"
-    },
-    "gr:reviews/immich:Immich:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未検証"
-    },
-    "gr:reviews/immich:Immich:Performance.s": {
-      "h": "d3cc1a521557",
-      "t": "写真300枚を使ったテストでは、ImmichもEnteも1秒未満でライブラリを再読み込みしました。テストで公平に比較するには速すぎたため、速度評価に必要な3つの作業のうち、確認できたのは2つだけでした。"
-    },
-    "gr:reviews/immich:Immich:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "評価対象外"
-    },
-    "gr:reviews/immich:Ente Photos:Performance.s": {
-      "h": "2e58365efe0c",
-      "t": "セルフホスト版Enteサーバーでは、初期設定のレート制限により、520枚の写真をまとめて送信したところ、受け付けられたのは400枚だけでした。そのため、300枚でテストしました。この枚数では、EnteもImmichも1秒未満でライブラリを再読み込みしました。テストで公平に比較するには速すぎたため、速度評価に必要な3つの作業のうち、確認できたのは2つだけでした。"
-    },
-    "gr:reviews/immich:Ente Photos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "評価対象外"
     },
     "rev:immich:note:automatic-phone-backup": {
       "h": "6b1dcade3a9b",
@@ -499,6 +471,70 @@
     "rev:immich:note:works-without-looking-after-a-server": {
       "h": "4e29c42f5e03",
       "t": "Immich では、あなたか信頼できる人がアップデートをインストールし、バックアップを作成します。"
+    },
+    "rev:immich:story:phone-backup.b[2].t[0]": {
+      "h": "a3cc9d421c69",
+      "t": "旅行の後は Immich を開き、スマートフォンを消去する前に最新の写真が届いたことを確認してください。"
+    },
+    "rev:immich:story:phone-backup.b[3].img[0].alt": {
+      "h": "a05ffe85b937",
+      "t": "Immich のスマートフォン画面 3 つ:写真のタイムライン、1 枚の写真、そしてすべての写真がバックアップ済みであることを示すバックアップページ"
+    },
+    "hl:immich[0].text": {
+      "h": "5032ee64c954",
+      "t": "NAS にバックアップでき、15GB の無料ストレージをやりくりしたり (Google に追加料金を払ったり) しなくて済む安心感は素晴らしいです。"
+    },
+    "hl:immich[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[1].text": {
+      "h": "4d21181f5ade",
+      "t": "Immich で発見した最もクールなことの一つは、友人グループにアルバムリンクを共有でき、相手はアカウントを作らなくてもそのアルバムに写真をアップロードしたりダウンロードしたりできることです。"
+    },
+    "hl:immich[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[2].text": {
+      "h": "2ecad0b52cb8",
+      "t": "Immich のネイティブアプリは問題なく私の写真を同期しています。"
+    },
+    "hl:immich[2].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
+    },
+    "hl:immich[3].text": {
+      "h": "bf7dbceaf35f",
+      "t": "そうですね、共有は Immich の大きな問題の一つです。共有リンクを公開するにはインスタンス全体を公開するか (ユーザーアカウントを 2FA で保護する方法はありません)、共有したい人にユーザーアカウントを作ってもらう必要があります…"
+    },
+    "hl:immich[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[4].text": {
+      "h": "90791c865f94",
+      "t": "Synology Photos は数時間で初回同期を終えましたが、Immich は数日かかりました。"
+    },
+    "hl:immich[4].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:immich:perf": {
+      "h": "0cbd18b2c1ab",
+      "t": "ライブラリにすでに 3,900 枚の写真がある状態で、**Immich はさらに 300 枚を追加してすべてのプレビューを表示するまでに 25 秒かかりました**。Ente Photos は 1 分 53 秒かかりました。同じアルバムのダウンロードは、Immich では 0.95 秒、Ente では 13.75 秒でした。\n\n新しいブラウザでの初回サインインは、Immich では 0.55 秒、Ente では 5.73 秒でした。実際に試したところ、どちらのアプリも開いているライブラリの再読み込みは 1 秒未満で終わったため、この日常的な作業の代わりに初回サインインを測定しました。"
+    },
+    "rev:immich:slides[3].alt": {
+      "h": "eff54c48bc1d",
+      "t": "グリッドに 13 枚の写真が並ぶ Immich の Landscapes アルバム。1 枚目（緑の海岸の上に立つ白い家々）は全画面で開き、次に夕暮れの谷と霧の荒野へ進み、グリッドに戻ります。"
+    },
+    "rev:immich:slides[3].clip.alt": {
+      "h": "eff54c48bc1d",
+      "t": "グリッドに 13 枚の写真が並ぶ Immich の Landscapes アルバム。1 枚目（緑の海岸の上に立つ白い家々）は全画面で開き、次に夕暮れの谷と霧の荒野へ進み、グリッドに戻ります。"
+    },
+    "rev:immich:win.alt": {
+      "h": "6824363fc8da",
+      "t": "日ごとにグループ化された灯台と砂漠の写真がある Immich の Travel highlights アルバム。"
     }
   }
 }

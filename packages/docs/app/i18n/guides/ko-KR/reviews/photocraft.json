@@ -129,8 +129,8 @@
       "t": "Photoshop에서 부드러운 물결 위에 매끄럽게 그린 고리들"
     },
     "rev:photocraft:perf": {
-      "h": "d0aa3c5b962d",
-      "t": "**Mac에서 세 가지 작업 모두 Compositor가 더 빨랐습니다.** 차이가 가장 컸던 작업은 전체 크기 PNG 내보내기로, PhotoCraft의 약 3.3초에 비해 약 1.6초가 걸렸습니다. 604 MB PSD를 여는 시간은 차이가 더 작았고(약 2.6초 대 3.1초), 레이어가 있는 PSD를 저장하는 시간은 차이가 더 작았습니다(약 3.9초 대 4.2초).\n\nPhotoCraft는 74.66점을 받아 B(75점)에 조금 못 미쳤습니다. 따라서 등급 차이에 큰 의미를 두지 마세요. Compositor에서는 타이머가 그림이 준비됐다고 기록했을 때 열기 대화상자의 희미한 흔적이 아직 사라지는 중이었습니다. 실제 열기 시간은 최대 약 53 ms 더 걸릴 수 있으며, 그렇다면 PhotoCraft의 등급은 B가 될 수 있습니다.\n\n두 편집기 모두 PNG, PSD 미리보기, 세 개의 래스터 레이어에서 모든 픽셀을 그대로 유지했습니다. 단순한 이미지 레이어로 진행한 테스트이므로 텍스트, 마스크, 효과를 편집 가능한 상태로 유지하는지는 확인하지 않았습니다.\n\n이 비교를 위한 Photoshop 시간 측정은 아직 끝나지 않았습니다."
+      "h": "ab4735a165b3",
+      "t": "**Mac에서는 Compositor가 전체 크기 PNG 내보내기에서 시간을 가장 많이 절약했습니다.** PNG 하나를 내보내는 데 Compositor에서는 약 1.6초, PhotoCraft에서는 3.3초가 걸렸습니다.\n\n레이어 PSD를 열고 다시 저장하는 작업은 더 비슷했습니다. Compositor가 각 작업을 PhotoCraft보다 반 초도 안 되는 차이로 먼저 마쳤습니다."
     },
     "rev:photocraft:method[0][0]": {
       "h": "36e156d1f184",
@@ -771,6 +771,22 @@
     "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트되지 않음"
+    },
+    "hl:photocraft[0].text": {
+      "h": "0e6a6dd56e5a",
+      "t": "…PhotoCraft를 다운로드했는데… 그 뒤로 돌아본 적이 없습니다. 무료이고, 익숙하고, 필요한 모든 기능을 갖추고 있습니다."
+    },
+    "hl:photocraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:photocraft[1].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraft는 매우 불안정해서 작업 중에 예기치 않게 종료됩니다. 레이어 두 개를 선택해 병합할 때 가장 자주 발생합니다."
+    },
+    "hl:photocraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

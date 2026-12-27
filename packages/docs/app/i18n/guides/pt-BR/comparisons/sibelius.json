@@ -49,12 +49,12 @@
       "t": "Conrad Askland, 2021, sobre quatro musicais"
     },
     "alt:sibelius:orig.rev.q[1].text": {
-      "h": "d8b00174c014",
-      "t": "Achei o Sibelius muito mais fácil de usar..."
+      "h": "cd3bb0203a23",
+      "t": "Tentar ler uma partitura exportada do Musescore como MusicXML no Sibelius ou vice-versa parece pior do que alternar entre o Microsoft Office e outros formatos supostamente compatíveis."
     },
     "alt:sibelius:orig.rev.q[1].source": {
-      "h": "1cb2662a0b17",
-      "t": "Hacker News, 2024, depois de anos com o Finale"
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
     },
     "alt:sibelius:orig.rev.link": {
       "h": "e2daa9970532",
@@ -89,8 +89,8 @@
       "t": "Um usuário que se arrepende de ter escolhido o Sibelius"
     },
     "alt:sibelius:app:musescore.intro": {
-      "h": "56c2e191a333",
-      "t": "O MuseScore Studio é um app gratuito e de código aberto para escrever partituras. **Não há limite de oito pautas**, então uma banda escolar e uma sinfônica têm acesso às mesmas ferramentas."
+      "h": "15072442b5a6",
+      "t": "O MuseScore Studio é um app gratuito e de código aberto para escrever partituras. **Não há limite de oito pautas**, então uma banda escolar e uma orquestra sinfônica têm as mesmas ferramentas. No clipe, a linha azul acompanha os primeiros compassos de um estudo para piano e depois volta ao início."
     },
     "alt:sibelius:app:musescore.slides[0].alt": {
       "h": "c6f892327bd5",
@@ -125,12 +125,12 @@
       "t": "**As viradas de página exigem sua atenção.** O mod Check page turns aponta pausas curtas, mas você ainda precisa ajustar as quebras em cada parte."
     },
     "alt:sibelius:app:musescore.rev.q[0].text": {
-      "h": "0b88937225ce",
-      "t": "Considerei usar o Lilypond, mas gosto muito do recurso de reprodução automática do Musescore, além da falta de atraso entre colocar as notas e ver o resultado."
+      "h": "435b7f99e9d3",
+      "t": "Eu testei primeiro e depois pensei, bem, deixe-me testar os produtos comerciais, eles DEVEM ser melhores, certo? Mas para o que eu preciso, na verdade gosto mais do MuseScore e voltei para ele"
     },
     "alt:sibelius:app:musescore.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
     },
     "alt:sibelius:app:musescore.rev.q[1].text": {
       "h": "daa4698185e5",
@@ -607,6 +607,42 @@
     "cmp:sibelius:gridIntro": {
       "h": "1a41b1d10985",
       "t": "**Os três incluem os recursos básicos de notação, partes vinculadas e exportação em PDF**, embora o Sibelius reserve a exportação em PDF, áudio, MIDI e MusicXML para as edições pagas.\n\nO MuseScore Studio e o LilyPond removem de graça o limite de oito pautas, mas nenhum deles abre diretamente um arquivo nativo do Sibelius."
+    },
+    "alt:sibelius:orig.rev.q[2].text": {
+      "h": "d8b00174c014",
+      "t": "Acho o Sibelius muito mais fácil de usar…"
+    },
+    "alt:sibelius:orig.rev.q[2].source": {
+      "h": "1cb2662a0b17",
+      "t": "Hacker News, 2024, depois de anos com o Finale"
+    },
+    "alt:sibelius:app:musescore.rev.q[2].text": {
+      "h": "0b88937225ce",
+      "t": "Considerei usar o Lilypond, mas realmente gosto do recurso de reprodução automática no Musescore, assim como da falta de atraso entre colocar notas e ver o resultado."
+    },
+    "alt:sibelius:app:musescore.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:sibelius:fb[1].q[0].text": {
+      "h": "435b7f99e9d3",
+      "t": "Eu testei primeiro e depois pensei, bem, deixe-me testar os produtos comerciais, eles DEVEM ser melhores, certo? Mas para o que eu preciso, na verdade gosto mais do MuseScore e voltei para ele"
+    },
+    "cmp:sibelius:fb[1].q[0].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "cmp:sibelius:fb[1].q[1].text": {
+      "h": "daa4698185e5",
+      "t": "…o muse score é incrivelmente teimoso em garantir que você tenha exatamente o número de notas e durações em cada compasso."
+    },
+    "cmp:sibelius:fb[1].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:sibelius:app:musescore.rev.clip.alt": {
+      "h": "4b482646aba2",
+      "t": "Uma partitura para piano chamada Harbor Prelude Study no MuseScore Studio. Uma linha azul atravessa os primeiros compassos durante a reprodução e depois a execução volta ao início."
     }
   }
 }

@@ -551,6 +551,38 @@
     "gr:reviews/brave:Google Chrome:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "尚未測試"
+    },
+    "hl:brave[0].text": {
+      "h": "b24d82db8f8d",
+      "t": "快速、耗電量低，我使用 Brave 以來完全沒看過廣告。"
+    },
+    "hl:brave[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:brave[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "Brave 是我知道的唯一一款持續支援 Manifest V2（給 UBlock Origin）的 Chromium 系瀏覽器，這對我的用途至關重要。"
+    },
+    "hl:brave[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:brave[2].text": {
+      "h": "1c39317e3a7b",
+      "t": "我大概從 2019 年起就用 Brave Browser 個人使用，直到這週終於受不了它變得這麼慢，改用 Firefox。"
+    },
+    "hl:brave[2].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "hl:brave[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "他們開始把廣告硬塞進啟動畫面之後，我就不再用 Brave 了。"
+    },
+    "hl:brave[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     }
   }
 }

@@ -3121,8 +3121,8 @@
       "t": "Abra a busca do caderno, escolha a área a verificar e selecione Find broken links."
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "85504a9566ce",
-      "t": "Na caixa de entrada de exemplo do MailCraft, você pode ler mensagens pessoais separadas de newsletters. Você pode importar arquivos .eml e .mbox salvos, mas não pode conectar uma caixa de entrada ao vivo aqui."
+      "h": "567b9abcb70c",
+      "t": "Na caixa de entrada de exemplo da edição para navegador, **você pode ler mensagens pessoais separadas das newsletters**. Em um Mac, feche o MailCraft antes de adicionar este mod; ele reconstrói o app. Ative Split inbox no menu de ordenação toda vez que reabrir o MailCraft."
     },
     "mod:mailcraft-split-inbox:points.0": {
       "h": "15eb36bb5962",
@@ -3137,8 +3137,8 @@
       "t": "Pressione Esc para ver todas as mensagens de exemplo juntas novamente sem movê-las."
     },
     "mod:mailcraft-split-inbox:howTo": {
-      "h": "8f7fe447b8d9",
-      "t": "Na caixa de entrada de exemplo, abra o menu By Date e escolha Split inbox. Alterne entre Direct e Lists acima das mensagens."
+      "h": "841b8ec010a7",
+      "t": "Na caixa de entrada de exemplo, abra o menu By Date e escolha Split inbox. Alterne entre Direct e Lists acima das mensagens. Em um Mac, feche o MailCraft primeiro, pois adicionar o mod o reconstrói; o macOS pode pedir novamente permissão para usar senhas de e-mail salvas após um mod ou atualização."
     },
     "mod:mailcraft-check-audience:intro": {
       "h": "496ee8015078",
@@ -3157,8 +3157,8 @@
       "t": "Feche a faixa ou pressione Esc para dispensar a verificação e voltar à barra de composição normal."
     },
     "mod:mailcraft-check-audience:howTo": {
-      "h": "9f67796a02be",
-      "t": "Em um rascunho de resposta a todos, clique em Check audience na barra de composição antes de enviar."
+      "h": "1b183b63daf5",
+      "t": "Em um rascunho de Reply All, clique em Check audience na barra de composição antes de enviar. Em um Mac, feche o MailCraft antes de adicionar este mod; ele reconstrói o app, e os dois mods podem funcionar juntos."
     },
     "mod:vectorcraft-compare-gaps:intro": {
       "h": "258b1e05c8d4",

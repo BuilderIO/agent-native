@@ -164,14 +164,6 @@
       "h": "6be08438c2e0",
       "t": "**Ja, und beide Bereiche scrollen gemeinsam.** Sie tippen links Markdown, während rechts die fertige Seite aktualisiert wird."
     },
-    "rev:stackedit:story:preview-while-you-write.b[1].t[0]": {
-      "h": "2f527b69d946",
-      "t": "**Bilder, die neben einer Markdown-Datei gespeichert sind, werden nicht mit übernommen.** Prüfen Sie daher eine Seite mit Bildern, bevor Sie sie teilen."
-    },
-    "rev:stackedit:story:preview-while-you-write.clip.alt": {
-      "h": "5e4505cae4b4",
-      "t": "StackEdit mit Markdown-Notizen links und der formatierten Seite rechts. Beide Seiten scrollen zu einer Checkliste, in der ein Eintrag um weiteren Text ergänzt und abgehakt wird. Dann werden die Änderungen rückgängig gemacht und die Seite scrollt wieder nach oben."
-    },
     "rev:stackedit:story:preview-in-stackedit.heading": {
       "h": "d9d47916fa32",
       "t": "Eignet sich StackEdit für Seiten mit Bildern und Diagrammen?"
@@ -179,14 +171,6 @@
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
       "h": "bad9ea488712",
       "t": "**Nicht, wenn sie für die fertige Seite wichtig sind.** StackEdit importiert jeweils eine Markdown-Datei, jedoch keine daneben gespeicherten Bilder."
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
-      "h": "6928161beaeb",
-      "t": "Mermaid-Diagramme können als Code erscheinen, wie es bei allen vier Diagrammen in einer unserer Dateien der Fall war. Prüfen Sie vor dem Teilen einer Seite die Leseansicht. Wenn Sie Bilder neben Ihrem Text aufbewahren, ist Typora besser für Sie geeignet."
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "9d1bf655ef67",
-      "t": "Wenn Sie Bilder neben Ihren Texten speichern, ist Typora besser für Sie geeignet."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -196,25 +180,13 @@
       "h": "7c4f331bdc81",
       "t": "**Ja, aber prüfen Sie das Ergebnis, bevor Sie eine Seite mit Mathematik teilen.** Die Mathematik-Erweiterung von StackEdit wandelt LaTeX-Befehle neben Ihrem Text in Formeln um."
     },
-    "rev:stackedit:story:math-in-stackedit.b[1].t[0]": {
-      "h": "e44fb01c4e81",
-      "t": "In einer Datei erschien anstelle einer Formel eine Fehlermeldung. Ein Nutzer berichtete außerdem, dass eine in einer Gleichung definierte Tastenkombination in der nächsten nicht funktionierte."
-    },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
       "t": "Synchronisiert StackEdit mit Google Drive oder Dropbox?"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "fee31b75371c",
-      "t": "**StackEdit führt beide auf, aber prüfen Sie die erste Kopie, bevor Sie sich auf die Synchronisierung verlassen.** Auf der Willkommensseite steht, dass Sie für jedes Dokument „Save on“ auswählen sollen."
-    },
-    "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "92f41cce9358",
-      "t": "Im Menü stehen Google Drive, Dropbox, GitHub und GitLab. Einige Nutzer berichteten, dass Google den Zugriff auf Drive blockiert hat. Öffnen Sie daher eine kurze Notiz am Zielort, bevor Sie weitere Arbeit verschieben."
-    },
-    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
-      "h": "52506e6a9380",
-      "t": "Öffnen Sie eine kurze Notiz am Zielort, bevor Sie weitere Arbeit übertragen."
+      "h": "3d5c57b7c227",
+      "t": "**StackEdit führt beide auf, aber prüfen Sie die erste Kopie, bevor Sie sich auf die Synchronisierung verlassen.** Öffnen Sie Synchronize, um zu sehen, welche Konten Sie hinzufügen können. Wir haben kein Konto verbunden oder eine Übertragung getestet."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
@@ -225,10 +197,6 @@
       "t": "**Eine Sicherung hilft nur, wenn sie das ganze Dokument enthält.** Im öffentlichen Code von StackEdit ist eine Grenze von 250,000 Zeichen festgelegt. Vergleichen Sie daher den letzten Absatz mit dem Original, bevor Sie es ersetzen."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
-      "h": "e66f7b94a461",
-      "t": "StackEdit speichert Notizen im Browser, in dem Sie sie geschrieben haben. Speichern Sie eine Markdown-Kopie an einem anderen Ort, bevor Sie Browserdaten löschen oder den Computer wechseln."
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[2].t[0]": {
       "h": "e66f7b94a461",
       "t": "StackEdit speichert Notizen im Browser, in dem Sie sie geschrieben haben. Speichern Sie eine Markdown-Kopie an einem anderen Ort, bevor Sie Browserdaten löschen oder den Computer wechseln."
     },
@@ -396,14 +364,6 @@
       "h": "fe8e421e0918",
       "t": "So richten Sie ein Projekt in Zettlr ein"
     },
-    "gr:reviews/stackedit:StackEdit:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "Wir haben diese Apps nicht auf ihre Geschwindigkeit bewertet. Bei einem Test mit einem Text, der fast so lang war wie der längste von StackEdit unterstützte Text, konnten wir nicht jeden Vorgang fair messen."
-    },
-    "gr:reviews/stackedit:StackEdit:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
-    },
     "gr:reviews/stackedit:Typora:Development.s": {
       "h": "e6d09f6b428f",
       "t": "Typora hat im April 2026 Version 1.13 und im Juli Version 1.14 veröffentlicht, aber in der Liste sind einige Updates nicht datiert."
@@ -411,14 +371,6 @@
     "gr:reviews/stackedit:Typora:Development.st": {
       "h": "5f1009f86533",
       "t": "Keine öffentlichen Angaben"
-    },
-    "gr:reviews/stackedit:Typora:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "Wir haben diese Apps nicht auf ihre Geschwindigkeit bewertet. Bei einem Test mit einem Text, der fast so lang war wie der längste von StackEdit unterstützte Text, konnten wir nicht jeden Vorgang fair messen."
-    },
-    "gr:reviews/stackedit:Typora:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
     },
     "rev:stackedit:speed": {
       "h": "1919390e6960",
@@ -487,6 +439,62 @@
     "hl:stackedit[4].source": {
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
+    },
+    "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
+      "h": "2f527b69d946",
+      "t": "**Bilder, die neben einer Markdown-Datei gespeichert sind, werden nicht mit übernommen.** Prüfen Sie daher eine Seite mit Bildern, bevor Sie sie teilen."
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
+      "h": "6928161beaeb",
+      "t": "Mermaid-Diagramme können als Code erscheinen, wie es bei allen vier Diagrammen in einer unserer Dateien der Fall war. Prüfen Sie vor dem Teilen einer Seite die Leseansicht. Wenn Sie Bilder neben Ihrem Text aufbewahren, ist Typora besser für Sie geeignet."
+    },
+    "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
+      "h": "e44fb01c4e81",
+      "t": "In einer Datei erschien anstelle einer Formel eine Fehlermeldung. Ein Nutzer berichtete außerdem, dass eine in einer Gleichung definierte Tastenkombination in der nächsten nicht funktionierte."
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
+      "h": "92f41cce9358",
+      "t": "Im Menü stehen Google Drive, Dropbox, GitHub und GitLab. Einige Nutzer berichteten, dass Google den Zugriff auf Drive blockiert hat. Öffnen Sie daher eine kurze Notiz am Zielort, bevor Sie weitere Arbeit verschieben."
+    },
+    "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
+      "h": "b5ec70e6da8d",
+      "t": "StackEdit mit unseren fiktiven Dachgarten-Notizen in Markdown links und der formatierten Seite rechts, mit denselben Überschriften, derselben Aufzählungsliste und derselben Pflanztabelle"
+    },
+    "rev:stackedit:story:preview-while-you-write.credit[0]": {
+      "h": "c02af16aea52",
+      "t": "StackEdit, gehosteter Web-Editor unter Linux, nicht angemeldet, 27. Dezember 2026. Unsere fiktiven Dachgarten-Notizen; kein Konto verknüpft."
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[1].img[0].alt": {
+      "h": "feca3792df29",
+      "t": "StackEdit zeigt unsere fiktiven Notizen zur Sämlingspflege, mit einem einfachen Mermaid-Diagramm, das in der Vorschau neben seiner Markdown-Quelle als Verzweigungsdiagramm dargestellt wird"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
+      "h": "15de4518bac5",
+      "t": "In einem einfachen Beispiel, das wir im gehosteten Editor eingegeben haben, wurde ein kleines Mermaid-Diagramm neben seiner Quelle als Verzweigungsdiagramm dargestellt. Das belegt keine Unterstützung für jedes Diagramm in einer früher importierten Datei."
+    },
+    "rev:stackedit:story:preview-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "StackEdit, gehosteter Web-Editor unter Linux, nicht angemeldet, 27. Dezember 2026. Unsere fiktiven Notizen; kein Konto verknüpft."
+    },
+    "rev:stackedit:story:math-in-stackedit.b[1].img[0].alt": {
+      "h": "2b7bf7d37af9",
+      "t": "StackEdit zeigt unsere fiktiven Gartenmessungen, mit LaTeX-Formeln im Inline- und Blockformat, die in der Vorschau neben ihrer Markdown-Quelle dargestellt werden"
+    },
+    "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
+      "h": "8987f8bf028d",
+      "t": "Unsere einfachen Gartenmessungen, mit Inline- und Blockformeln, die neben der Quelle dargestellt werden."
+    },
+    "rev:stackedit:story:math-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "StackEdit, gehosteter Web-Editor unter Linux, nicht angemeldet, 27. Dezember 2026. Unsere fiktiven Notizen; kein Konto verknüpft."
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[1].img[0].alt": {
+      "h": "20a6a0ef434c",
+      "t": "Das Synchronize-Panel von StackEdit neben unseren fiktiven Dachgarten-Notizen, das das Hinzufügen von Dropbox-, GitHub-, GitLab- oder Google-Drive-Konten anbietet, ohne dass ein Konto hinzugefügt wurde"
+    },
+    "rev:stackedit:story:sync-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "StackEdit, gehosteter Web-Editor unter Linux, nicht angemeldet, 27. Dezember 2026. Unsere fiktiven Notizen; kein Konto verknüpft."
     }
   }
 }

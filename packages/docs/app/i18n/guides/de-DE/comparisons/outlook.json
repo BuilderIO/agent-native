@@ -145,8 +145,8 @@
       "t": "Einrichtung eines Microsoft 365 Kontos in Thunderbird"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "c8276d2c6df9",
-      "t": "MailCraft ist eine kostenlose Open-Source-App für E-Mail und Kalender. In Apps & Mods können Sie das klassische Outlook-Layout ausprobieren.\n\nUm Ihr eigenes Postfach zu verbinden, laden Sie die Desktop-App von MailCraft herunter."
+      "h": "d6cc6cbf9cca",
+      "t": "MailCraft ist eine kostenlose Open-Source-App für E-Mail und Kalender. Sie können sich das klassische Outlook-Layout unter \"Apps und Mods\" ansehen. Auf einem Mac baut \"Get\" die Mac-Edition.\n\nUm Ihr eigenes Postfach zu verbinden, laden Sie die Desktop-App von MailCraft herunter und überprüfen Sie sie selbst; ein echtes Konto haben wir in der Mac-Edition nicht getestet."
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
@@ -289,8 +289,8 @@
       "t": "Bewahren Sie die Original-.pst-Datei auf, bis Sie die Kopie geprüft haben, und **testen Sie den E-Mail-Versand, bevor Sie sich auf ein Arbeitskonto verlassen**."
     },
     "alt:outlook:compat.table.caption": {
-      "h": "3d56ce53e34a",
-      "t": "Wir haben den .pst-Import der MailCraft Desktop-App nicht ausprobiert. Die Agent-Native-Version öffnet einen Beispielposteingang; für den Import Ihrer eigenen .pst benötigen Sie die Desktop-App."
+      "h": "0522e5c60099",
+      "t": "Wir haben den .pst-Import der Desktop-Version von MailCraft nicht ausprobiert. Die Browser-Edition öffnet ein Beispielpostfach; für den Import Ihrer eigenen .pst-Datei benötigen Sie die Desktop-App."
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -377,8 +377,8 @@
       "t": "**Probieren Sie zuerst Thunderbird aus**, wenn Sie eine kostenlose E-Mail- und Kalender-App für mehrere Konten suchen.\n\n**Probieren Sie die Desktop-App von MailCraft aus**, wenn Sie das klassische Outlook vermissen oder eine alte .pst-Datei öffnen müssen. Verwenden Sie Outlook währenddessen weiter.\n\nBleiben Sie bei Outlook, wenn Ihr Arbeitgeber keine andere E-Mail-App genehmigt."
     },
     "cmp:outlook:method": {
-      "h": "c08876f2f34e",
-      "t": "Wir verglichen die Hilfeseiten von Microsoft mit der Dokumentation, den Versionshinweisen und der Liste bekannter Einschränkungen von MailCraft. Für Outlook für Mac 16.118 prüften wir die englischen Menübefehle und Kontooptionen in den App-Dateien. Wir haben kein Postfach verbunden, keine Nachrichten gesendet und keine Räume gebucht. In der Agent-Native-Version 0.17.1 wählten wir den .pst-Importbefehl. MailCraft meldete, dass der Browser die Datei nicht importieren könne. Wir wählten keine Datei aus und verbanden kein Konto. Für die Anmeldung, den E-Mail-Versand und die Planung von Besprechungen stützten wir uns auf Dokumentation und Nutzerberichte. Die Angaben zu Thunderbird stammen aus dem Code der Entwickler in der aktuellen stabilen Version. Für die Abbildungen öffneten wir Thunderbird 153.9, die Version mit Langzeitunterstützung, unter Linux mit erfundenen E-Mails und Terminen. Wir verbanden kein Konto und testeten dort keine Funktionen. Die beiden kostenlosen Apps haben wir getrennt unter Linux gemessen. Der Funktionsvergleich umfasst weder die Suche in E-Mails noch das Anhängen von Dateien."
+      "h": "b18ffec51245",
+      "t": "Wir verglichen die Hilfeseiten von Microsoft mit der Dokumentation, den Versionshinweisen und der Liste bekannter Lücken von MailCraft. Für Outlook for Mac 16.118 prüften wir die englischen Menübefehle und Kontooptionen in den Dateien der App. Wir verbanden kein Postfach, sendeten keine Nachrichten und buchten keine Räume. In der Browser-Edition, 0.17.1, wählten wir den Befehl zum Importieren von .pst. MailCraft sagte, der Browser könne die Datei nicht importieren. Wir wählten keine Datei aus und verbanden kein Konto. Für Anmeldung, Senden von E-Mails und Anordnen von Besprechungen verließen wir uns auf Dokumentation und Nutzerberichte. Die Antworten von Thunderbird stammen aus dem Code seiner Entwickler in der aktuellen stabilen Version. Für die Bilder öffneten wir Thunderbird 153.9, seine Version mit langfristiger Unterstützung, auf Linux mit erfundenen E-Mails und Terminen. Wir verbanden dort kein Konto und testeten seine Funktionen dort nicht. Wir maßen die Zeiten der beiden kostenlosen Apps getrennt, auf Linux. Der Funktionsvergleich umfasst keine Suche in E-Mails und kein Anhängen von Dateien."
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -401,8 +401,8 @@
       "t": "Auf dem Mac kann Outlook eine Nachricht zu einem von Ihnen gewählten Zeitpunkt zurück in den Posteingang legen. MailCraft hat noch keine Schlummerfunktion, aber Sie können eine Erinnerung für eine Nachricht festlegen. In Thunderbird haben wir keine Schlummerfunktion für Nachrichten gefunden. Sie können sie archivieren oder als ungelesen markieren."
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "85ea2e968b11",
-      "t": "In Outlook for Mac heißt diese Funktion Schedule Send. MailCraft speichert die Nachricht bis zum geplanten Zeitpunkt auf Ihrem Computer. Ist die App dann geschlossen, wird die Nachricht erst gesendet, wenn Sie MailCraft das nächste Mal öffnen. Thunderbird speichert mit Send Later eine Nachricht zum späteren Senden, statt sie sofort zu senden. In der integrierten App haben wir keine Möglichkeit gefunden, eine Uhrzeit auszuwählen."
+      "h": "8b78d209106a",
+      "t": "Outlook für Mac nennt dies \"Schedule Send\" (später senden). MailCraft behält die Nachricht auf Ihrem Computer, bis sie fällig ist. Ist die App dann geschlossen, geht die Nachricht erst beim nächsten Öffnen von MailCraft los, also verspätet. Thunderbirds \"Send Later\" speichert eine Nachricht, um sie später zu senden, statt sie jetzt zu verschicken. In der Browser-Edition hier haben wir keine Option gefunden, eine Uhrzeit auszuwählen."
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",
@@ -425,12 +425,12 @@
       "t": "Outlook for Mac unterstützt S/MIME mit einem Zertifikat. Die Desktop-App von MailCraft kann E-Mails signieren und verschlüsseln, aber Dateien in verschlüsselten Nachrichten lassen sich noch nicht öffnen oder speichern. Thunderbird kann E-Mails signieren und verschlüsseln. Dazu müssen Sie zuerst Ihren eigenen Schlüssel oder Ihr eigenes Zertifikat einrichten."
     },
     "cmp:outlook:row:pst.note": {
-      "h": "105adee04cda",
-      "t": "Outlook for Mac bietet einen Importbefehl für Windows-.pst-Archive. Die Desktop-App von MailCraft importiert die Datei, kann aber keine .pst-Datei speichern. Die Agent-Native-Version kann sie nicht importieren. Thunderbird importiert über Outlook selbst auf demselben Windows-Computer. Eine .pst-Datei allein reicht nicht aus."
+      "h": "dfa910bc614e",
+      "t": "Outlook für Mac bietet einen Importbefehl für Windows-.pst-Archive. Die Desktop-App von MailCraft importiert die Datei, kann aber keine speichern. Die Browser-Edition hier kann sie nicht importieren. Thunderbird importiert über Outlook selbst, auf demselben Windows-Computer. Eine .pst-Datei allein reicht nicht."
     },
     "cmp:outlook:row:m365.note": {
-      "h": "86cff8cd373b",
-      "t": "Die Desktop-App von MailCraft kann sich damit verbinden, auch wenn Ihr Unternehmen dies möglicherweise zuerst genehmigen muss. Die Agent-Native-Version kann das nicht. Sie können ein Microsoft 365 Konto in Thunderbird einrichten. Wir haben nicht bestätigt, dass das Senden funktioniert, prüfen Sie dies also, bevor Sie sich für die Arbeit darauf verlassen."
+      "h": "0a52dcf350be",
+      "t": "Die Desktop-App von MailCraft kann sich damit verbinden, allerdings muss Ihr Unternehmen dies möglicherweise zuerst genehmigen. Die Browser-Edition hier kann das nicht. Sie können ein Microsoft 365-Konto in Thunderbird einrichten. Dass das Senden funktioniert, haben wir nicht bestätigt - prüfen Sie das also, bevor Sie sich bei der Arbeit darauf verlassen."
     },
     "cmp:outlook:row:outlook-com.note": {
       "h": "dbd2374a1458",
@@ -513,12 +513,12 @@
       "t": "Am 26. Dezember 2026 haben wir MailCraft 0.19.0 und Thunderbird 162.0 auf demselben virtuellen Linux-Computer ausgeführt (8 Prozessorkerne, Ubuntu 24.04, kein physischer Bildschirm). Beide enthielten dieselben 100,000 erfundenen Nachrichten, ohne Konto oder Mailserver. Gemessen haben wir die Desktop-App von MailCraft, nicht die Webversion, die Get installiert. Jede App führte jede Aufgabe abwechselnd dreimal aus; gewertet wurde die mittlere Zeit. Jede App erhält pro Aufgabe eine Zehntelsekunde, ohne Punkte zu verlieren. MailCraft importierte die Nachrichten selbst. Für Thunderbird legten wir die Mail-Datei in einen lokalen Ordner, der zu einem leeren Feed-Eintrag gehört. Die vollständige Suche erfasst diesen Ordnertyp nicht, daher verwendeten wir Quick Filter, das den geöffneten Ordner durchsucht. Jede Messung beginnt mit dem letzten Klick oder Einfügen und endet, sobald sich die Nachrichtenliste nicht mehr ändert. Diese Regel ergänzten wir, nachdem wir eine Zeit für Thunderbird gesehen hatten. Misst man nur bis zum ersten Erscheinen der Ergebnisse, bleiben die Noten gleich. Wir maßen anhand von Bildern, die im Abstand von 0.05 Sekunden aufgenommen wurden. MailCrafts 0.05 Sekunden zum Öffnen des Ordners bedeuten daher nur, dass die App beim nächsten Bild bereit war. Wir haben keine der beiden Apps auf einem Mac oder Windows, mit einem aktiven Konto oder während des Herunterladens von E-Mails getestet."
     },
     "cmp:outlook:trial.gn[MailCraft]": {
-      "h": "9dba5c1cde26",
-      "t": "Wir haben die Desktop-App von MailCraft unter Linux gemessen, nicht die Webversion, die Get installiert. Die Note vergleicht MailCraft ausschließlich mit Thunderbird in einem Ordner mit 100,000 erfundenen Nachrichten."
+      "h": "cac83bd421fe",
+      "t": "Wir haben MailCraft und Thunderbird unter Linux gestoppt, nur gegeneinander, mit 100,000 erfundenen Nachrichten in einem lokalen Ordner. Wir haben die Desktop-App von MailCraft gestoppt, nicht die Web-Edition, die Get installiert. Die Suche von Thunderbird war sein Schnellfilter. Nur bis zum ersten Erscheinen von Ergebnissen gezählt würde Thunderbird immer noch ein D erhalten."
     },
     "cmp:outlook:trial.gn[Thunderbird]": {
-      "h": "6f1bc2d04965",
-      "t": "Wir haben Thunderbird unter Linux ausschließlich mit MailCraft verglichen, in einem lokalen Ordner mit 100,000 erfundenen Nachrichten. Für die Suche verwendeten wir Quick Filter. Misst man nur bis zum ersten Erscheinen der Ergebnisse, erhielte Thunderbird weiterhin die Note D."
+      "h": "cac83bd421fe",
+      "t": "Wir haben MailCraft und Thunderbird unter Linux gestoppt, nur gegeneinander, mit 100,000 erfundenen Nachrichten in einem lokalen Ordner. Wir haben die Desktop-App von MailCraft gestoppt, nicht die Web-Edition, die Get installiert. Die Suche von Thunderbird war sein Schnellfilter. Nur bis zum ersten Erscheinen von Ergebnissen gezählt würde Thunderbird immer noch ein D erhalten."
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",
@@ -561,8 +561,8 @@
       "t": "Funktioniert die Agent-Native-Version von MailCraft mit meiner E-Mail?"
     },
     "cmp:outlook:qa[3][1]": {
-      "h": "2825e4b222b2",
-      "t": "**Sie öffnet Beispiel-E-Mails und kann auf diesem Computer gespeicherte E-Mails lesen.** Sie können lokale .eml- oder .mbox-Dateien importieren und hier lesen. Sie kann keine Verbindung zu einem aktiven Postfach herstellen, keine E-Mails senden oder empfangen und keine .pst-Dateien öffnen. Für ein aktives Konto laden Sie die kostenlose MailCraft-Desktop-App herunter."
+      "h": "4108cf6a0478",
+      "t": "**Sie öffnet Beispiel-E-Mails und kann auf diesem Computer gespeicherte E-Mails lesen.** Sie können lokale .eml- oder .mbox-Dateien importieren, um sie hier zu lesen. Sie kann sich nicht mit einem Live-Postfach verbinden, keine E-Mails senden oder empfangen und keine .pst-Dateien öffnen. Auf einem Mac baut \"Get\" stattdessen die Mac-Edition; ein echtes Konto haben wir darin nicht getestet - prüfen Sie für ein Live-Konto also selbst die kostenlose Desktop-App."
     },
     "cmp:outlook:qa[3][2]": {
       "h": "b41f2610de6c",

@@ -84,10 +84,6 @@
       "h": "0c3fd987c16f",
       "t": "فيلم عن شمال النرويج القطبي مفتوح في EffectCraft، مع إعدادات تأثير التوهج على اليسار، والعنوان فوق نهر ثلجي، والطبقات على طول الجزء السفلي"
     },
-    "rev:effectcraft:slides[0].clip.alt": {
-      "h": "d80aa2aa22d1",
-      "t": "تكبير طبقة عنوان Harbor Nights من ابتكارنا في EffectCraft من 72px إلى 92px."
-    },
     "rev:effectcraft:method[0][0]": {
       "h": "b9f27fe36549",
       "t": "يُعد After Effects المرجع لتنسيقه الخاص، لذلك لم نختبره على حدة. ويُحتسب له التقييم الكامل في «الإجمالي»."
@@ -232,14 +228,6 @@
       "h": "9f419f3f1b5a",
       "t": "إذا كان العملاء يتوقعون استعادة المشروع، فابق مع After Effects، لأنه يفتح ملفاته الخاصة دون هذا التحويل."
     },
-    "rev:effectcraft:story:back-to-after-effects.b[4].t[0]": {
-      "h": "9f419f3f1b5a",
-      "t": "إذا كان العملاء يتوقعون استلام المشروع مجددًا، فابقَ على After Effects، لأنه يفتح ملفاته من دون هذا التحويل."
-    },
-    "rev:effectcraft:story:back-to-after-effects.b[5].img[0].alt": {
-      "h": "183b8faec48e",
-      "t": "قائمة EffectCraft بما سيُحذف أو يتغير عند نسخ المشروع إلى After Effects"
-    },
     "rev:effectcraft:story:back-to-after-effects.credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -303,10 +291,6 @@
     "rev:effectcraft:story:three-d.b[1].t[0]": {
       "h": "fa2930d92692",
       "t": "افتح النموذج وحرك الكاميرا قبل أن تخطط لمشهد خاص بك. لم نبنِ مشهداً من الصفر."
-    },
-    "rev:effectcraft:story:three-d.b[2].t[0]": {
-      "h": "fa2930d92692",
-      "t": "افتح المشهد التجريبي وحرّك الكاميرا قبل أن تخطط لمشهدك الخاص. لم ننشئ مشهدًا من الصفر."
     },
     "rev:effectcraft:story:three-d.credit[0]": {
       "h": "c707ee4ecc24",
@@ -477,28 +461,12 @@
       "t": "مخطط لساعات ضوء النهار في After Effects مع فتح محرر الرسم البياني أسفله"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
-      "h": "6fd4aec0e81c",
-      "t": "تؤرخ قائمة ميزات Adobe العامة تحديثات After Effects في يناير وأبريل ويونيو وسبتمبر 2026، لكن آخر تعديل لها كان في سبتمبر، لذلك لا يمكننا احتساب السنة كاملة."
+      "h": "18116431e81a",
+      "t": "أكدنا تحديثات After Effects في خمسة أشهر: يناير وأبريل ويونيو وسبتمبر ونوفمبر 2026. ولم نجد تواريخ إصدار للسبعة الأخرى."
     },
     "gr:reviews/effectcraft:Adobe After Effects:Development.st": {
       "h": "5f1009f86533",
       "t": "لا يوجد سجل عام"
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "عرض After Effects وEffectCraft مشروعنا التجريبي المكوّن من 69 طبقة بالطريقة نفسها في الإطارات الثمانية التي فحصناها. لم ننتهِ من قياس الوقت بعد، لذا لا توجد درجة للسرعة حتى الآن."
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "لم تُجرَ مقارنة"
-    },
-    "gr:reviews/effectcraft:EffectCraft:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "عرض After Effects وEffectCraft مشروعنا التجريبي المكوّن من 69 طبقة بالطريقة نفسها في الإطارات الثمانية التي فحصناها. لم ننتهِ من قياس الوقت بعد، لذا لا توجد درجة للسرعة حتى الآن."
-    },
-    "gr:reviews/effectcraft:EffectCraft:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "لم تُجرَ مقارنة"
     },
     "rev:effectcraft:note:keyframes": {
       "h": "061fa94db4cd",

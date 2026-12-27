@@ -81,8 +81,8 @@
       "t": "Superhuman 网站"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "961811936345",
-      "t": "Thunderbird 是 Mozilla 推出的一款免费桌面邮件应用，**支持 Gmail 和 Microsoft 365，并可离线保存副本**。"
+      "h": "12ef13b151f9",
+      "t": "Thunderbird 是 Mozilla 出品的一款免费桌面邮件应用，**兼容 Gmail 和 Microsoft 365，并可离线保留副本**。在片段中，Order 已经在 Quick Filter 中，并选中了 24 封虚构邮件，Tag 1 Important 可以手动把选中行变成红色。Remove All Tags 随后会清除选区上的所有标签，这只是整理邮件的辅助功能，不是自动规则。"
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -208,10 +208,6 @@
       "h": "a60452741c15",
       "t": "Superhuman 网站"
     },
-    "alt:superhuman:app:mail.rev.qa[1].sources[1]": {
-      "h": "59ff769a3501",
-      "t": "Agent-Native 隐私政策"
-    },
     "alt:superhuman:out:thunderbird.action": {
       "h": "1f8ceab721eb",
       "t": "访问 Thunderbird"
@@ -245,8 +241,8 @@
       "t": "**如果您想要一款支持离线使用、能将多个账户放进一个收件箱的免费桌面应用，或需要连接 Microsoft 365，请先试试 Thunderbird。**\n\n**如果您使用 Gmail，想在浏览器中使用键盘整理、分栏标签页、稍后提醒和 AI 摘要，且不想支付月费，可以在当前应用之外试试 Agent-Native Mail。**\n\n**如果您离不开 Superhuman 的速度、跟进提醒、已读回执，或希望在一个地方同时获得 iPhone 支持和离线功能，请继续使用 Superhuman。**"
     },
     "cmp:superhuman:method": {
-      "h": "ee8673ca8f82",
-      "t": "关于 Superhuman 的信息来自其套餐说明、帮助页面和社区论坛；我们没有实际使用过它。本页介绍的是较新的 Agent-Native Mail 网页应用。我们查看了它在 templates/mail 中的公开代码、在“应用和模组”中的条目以及已发布的模组图片。无法确认的内容均标记为未知。如果未知项可能影响应用评分，我们就不会评定其功能。我们开发了 Agent-Native Mail。Thunderbird 的信息来自其公开代码和发布日期。为了查看图片，我们在 Linux 上打开了长期支持版 Thunderbird 153.9，并使用虚构的邮件和日程。我们没有连接账户或测试其功能。每款应用的用户反馈来源都列在其相关报告中。用户反馈评分至少需要 10 条报告。兼容性在这里不适用。这三款应用都能打开同一个邮箱，而且它们都没有供其他应用打开的专属文件格式。我们没有把邮件搜索和附件功能列入功能表，因为无法在 Superhuman 中核实这些功能。"
+      "h": "ff3c01b412b3",
+      "t": "Superhuman 的答案来自它的套餐和帮助页面及其社区论坛，我们还没有用过它。本页涵盖的是较新的 Agent-Native Mail 网页应用。我们查看了它在 templates/mail 中的公开代码、它在 Apps & Mods 中的介绍和已发布的 mod 图片。任何我们无法确认的内容都标记为未知。只要未知项可能改变一款应用的评级，我们就不会给它的功能评级。我们制作了 Agent-Native Mail。Thunderbird 的答案来自其公开代码和发布日期。图片方面，我们在 Linux 上用虚构邮件和事件打开了 Thunderbird 153.9，即其长期发布版。我们没有连接账户，也没有测试它的功能。每个应用的用户反馈来源都随其报告一起列出。用户反馈评级需要 10 份报告。这里兼容性指的是打开已保存的邮件文件 (.eml 和 .mbox)。三款应用都能处理同一个 Gmail 邮箱，所以只有当你把邮件存成文件时它才重要。我们把搜索邮件和附加文件排除在功能表之外，因为我们无法在 Superhuman 中检查它们。"
     },
     "cmp:superhuman:row:accounts.note": {
       "h": "0e247720e8b3",
@@ -449,8 +445,8 @@
       "t": "未测试"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
-      "h": "66cf4d9d547e",
-      "t": "我们尚未核实 Agent-Native Mail 所需的 10 份亲身体验评价，因此无法评定其用户反馈。"
+      "h": "512665d5a966",
+      "t": "我们没有找到来自 Agent-Native 团队之外的人关于 Agent-Native Mail 的近期第一手报告。评级需要 10 份。"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -563,6 +559,18 @@
     "cmp:superhuman:qa[5][2]": {
       "h": "d2c7840ab219",
       "t": "Superhuman 社区讨论帖"
+    },
+    "cmp:superhuman:speed[Thunderbird]": {
+      "h": "a5953d12c308",
+      "t": "Thunderbird 的速度评级来自我们与 MailCraft 的测试。Superhuman 没有参与该测试。我们仅在 Linux 上对 MailCraft 和 Thunderbird 进行了对比计时，本地文件夹中有 100,000 封虚构的邮件。我们计时的是 MailCraft 的桌面应用，而不是通过 Get 安装的网页版。Thunderbird 的搜索使用其 Quick Filter。如果只计时到结果首次出现为止，Thunderbird 仍会得到 D。"
+    },
+    "alt:superhuman:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "Thunderbird 中有一个虚构的 Orders 文件夹。Order 已经在 Quick Filter 中，并选中了 24 封邮件。Tag 1 Important 把选中行变成红色，随后 Remove All Tags 会清除选区上的所有标签，并恢复蓝色行。"
+    },
+    "alt:superhuman:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Thunderbird 片段：这是我们录制的一个虚构 Orders 文件夹，没有真实邮件。"
     }
   }
 }

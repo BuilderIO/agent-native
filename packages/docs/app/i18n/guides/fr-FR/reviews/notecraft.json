@@ -100,10 +100,6 @@
       "h": "102422f4a771",
       "t": "Une flèche et une note manuscrites à côté d'une estampe de Hokusai dans NoteCraft."
     },
-    "rev:notecraft:slides[0].clip.alt": {
-      "h": "cb40366ef979",
-      "t": "Liste de tâches fictives pour le lancement d’un ferry dans NoteCraft."
-    },
     "rev:notecraft:slides[1].alt": {
       "h": "cb40366ef979",
       "t": "Liste de contrôle NoteCraft avec des tâches fictives de lancement de ferry."
@@ -121,20 +117,12 @@
       "t": "Le menu File fonctionnait dans la version web 0.0.42. Dans Agent-Native Desktop 0.2.2099, NoteCraft 0.0.34 s'est figé lorsque nous avons ouvert File, et Send Page a renvoyé une erreur d'exportation."
     },
     "rev:notecraft:method[3][0]": {
-      "h": "95b2a67b849d",
-      "t": "Nous avons utilisé des guides universitaires et la documentation pour l'importation de blocs-notes OneNote. Nous n'avons pas pu confirmer s'il est possible de démarrer la version actuelle sans compte."
-    },
-    "rev:notecraft:method[3][1]": {
-      "h": "e9ef3b8c4c4c",
-      "t": "ce que NoteCraft peut exporter"
-    },
-    "rev:notecraft:method[3][2]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
+      "h": "b8e757bb181c",
+      "t": "Nous avons utilisé des guides universitaires et la documentation pour importer des classeurs OneNote."
     },
     "rev:notecraft:method[4][0]": {
-      "h": "167830bcaf85",
-      "t": "Homebrew répertorie une nouvelle version de OneNote pour Mac pour chacun des 12 mois vérifiés."
+      "h": "266547f16d13",
+      "t": "Le 26 décembre 2026, nous avons ouvert une installation fraîche de OneNote 16.118.1 pour Mac en étant déconnecté. L’écran de bienvenue ne proposait que « Sign up for free » et « Sign in »."
     },
     "rev:notecraft:compat.heading": {
       "h": "71e076d9887b",
@@ -352,14 +340,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "59acbcd60cdf",
-      "t": "NoteCraft a enregistré toute notre note de 176 271 mots, mais lorsque nous l’avons copiée en texte brut, les 1 332 mots de ses tableaux avaient disparu. Cela ne laissait que deux tâches à comparer, alors qu’une note de vitesse en exige trois."
-    },
-    "gr:reviews/notecraft:NoteCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
-    },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
       "h": "1e63d9eb63dd",
       "t": "Nous n'avons trouvé aucun retour direct récent sur NoteCraft. Une note nécessite 10 avis."
@@ -377,20 +357,32 @@
       "t": "NoteCraft avec une liste de contrôle, La Grande Vague de Hokusai et un tableau d'estampes"
     },
     "rev:notecraft:method[5][0]": {
+      "h": "0eff7e0c0e7d",
+      "t": "Les commandes pour ouvrir ou créer un classeur et ajouter une page étaient désactivées. Nous nous sommes arrêtés là, donc nous n’avons pas vérifié l’enregistrement ni la réouverture des notes."
+    },
+    "rev:notecraft:method[6][0]": {
+      "h": "167830bcaf85",
+      "t": "Homebrew liste une nouvelle version de OneNote pour Mac dans chacun des 12 mois que nous avons vérifiés."
+    },
+    "rev:notecraft:perf": {
+      "h": "12d35024d955",
+      "t": "**NoteCraft a ouvert la note en environ un quart de seconde. AFFiNE a pris 17.5 secondes.** Les deux applications ont trouvé le mot dans la dernière ligne et exporté chaque mot, y compris les tableaux. Nous n’avons comparé que NoteCraft et AFFiNE sur une seule note inventée d’environ 176,000 mots. Les notes plus courtes peuvent sembler beaucoup plus proches. NoteCraft a enregistré la note entière, mais sa copie en texte brut a omis les 1,332 mots des tableaux. Nous avons chronométré l’export HTML à la place."
+    },
+    "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
       "t": "Pour les autres formats de fichiers, voir "
     },
-    "rev:notecraft:method[5][1]": {
+    "rev:notecraft:method[7][1]": {
       "h": "e9ef3b8c4c4c",
       "t": "ce que NoteCraft peut exporter"
     },
-    "rev:notecraft:method[5][2]": {
+    "rev:notecraft:method[7][2]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:notecraft:method[6][0]": {
-      "h": "348e87f7b6f5",
-      "t": "Nous avons utilisé NoteCraft 0.0.42 sur Mac en décembre 2026 avec nos propres notes. Nous avons également exécuté son outil d'importation sur cinq blocs-notes de cours partagés publiquement par des étudiants, et ouvert l'un d'eux dans NoteCraft. Le 24 décembre 2026, nous avons essayé NoteCraft 0.0.34 dans Agent-Native Desktop 0.2.2099 sur Mac. Nous l'avons quitté et rouvert, cliqué sur File et tenté d'exporter un bloc-notes. Nous ne nous sommes pas connectés à OneNote."
+    "rev:notecraft:method[8][0]": {
+      "h": "1fab4e12c2bd",
+      "t": "Nous avons utilisé NoteCraft 0.0.42 sur un Mac en décembre 2026 avec nos propres notes. Nous avons aussi exécuté son outil d’import sur cinq classeurs de cours que des étudiants avaient partagés publiquement, et ouvert l’un d’eux dans NoteCraft. Le 24 décembre 2026, nous avons essayé NoteCraft 0.0.34 dans Agent-Native Desktop 0.2.2099 sur un Mac. Nous l’avons quitté et rouvert, cliqué sur File et essayé d’exporter un classeur."
     }
   }
 }

@@ -369,8 +369,8 @@
       "t": "Ein Diagramm zu den Tageslichtstunden in After Effects, darunter ist der Graph Editor geöffnet"
     },
     "gr:reviews/hyperframes:Adobe After Effects:Development.s": {
-      "h": "6fd4aec0e81c",
-      "t": "Adobes öffentliche Funktionsliste führt After Effects-Updates für Januar, April, Juni und September 2026 auf, wurde aber zuletzt im September geändert. Daher können wir nicht das ganze Jahr berücksichtigen."
+      "h": "18116431e81a",
+      "t": "Wir bestätigten After Effects-Updates in fünf Monaten: Januar, April, Juni, September und November 2026. Wir konnten keine Veröffentlichungsdaten für die anderen sieben finden."
     },
     "gr:reviews/hyperframes:Adobe After Effects:Development.st": {
       "h": "5f1009f86533",
@@ -403,6 +403,22 @@
     "rev:hyperframes:note:keyframes": {
       "h": "061fa94db4cd",
       "t": "Beide können Position, Skalierung, Drehung und Deckkraft mit Keyframes versehen."
+    },
+    "hl:hyperframes[0].text": {
+      "h": "a9f0580528c3",
+      "t": "Es brauchte danach viel Feinschliff, aber der Anfang waren die 80%, die ich brauchte, um dies möglich erscheinen zu lassen."
+    },
+    "hl:hyperframes[0].source": {
+      "h": "ecacd9ea577e",
+      "t": "Hacker News, 2026, zu einem Video für ihre eigene App"
+    },
+    "hl:hyperframes[1].text": {
+      "h": "48c85652167a",
+      "t": "…das Bearbeiten in der Zeitleiste ist schmerzhaft langsam - und es ist, wie Sie wissen, immer noch nützlich für kleine Bearbeitungen."
+    },
+    "hl:hyperframes[1].source": {
+      "h": "c96148755742",
+      "t": "GitHub, 2026, unter Linux"
     }
   }
 }

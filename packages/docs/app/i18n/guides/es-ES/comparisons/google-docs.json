@@ -193,8 +193,8 @@
       "t": "**Es una versión temprana.** Los creadores de WordCraft la llaman alfa. Guarda una copia antes de una edición grande, sobre todo si trabajas con un plazo."
     },
     "alt:google-docs:app:wordcraft.rev.bad[1]": {
-      "h": "ce1bb135ba43",
-      "t": "**Comprueba los saltos de página antes de imprimir.** Las tablas largas añadieron nueve páginas al presupuesto de las Naciones Unidas en el PDF generado con la herramienta de línea de comandos de WordCraft."
+      "h": "ebd7bed4b066",
+      "t": "**Comprueba los saltos de página antes de imprimir.** Las tablas largas añadieron nueve páginas a un presupuesto de Naciones Unidas en el PDF de WordCraft."
     },
     "alt:google-docs:app:wordcraft.rev.bad[2]": {
       "h": "c92c4202afb8",
@@ -493,24 +493,24 @@
       "t": "Los creadores de GenOffice Docs dicen que puedes pedir a su asistente que reescriba una sección. Es una app de escritorio, así que tus documentos son archivos en tu ordenador y no enlaces."
     },
     "alt:google-docs:app:genoffice-docs.rev.good[0]": {
-      "h": "332c6d5328eb",
-      "t": "**Las ediciones de la IA llegan como las de una colega.** Sus creadores dicen que, con Control de cambios activado, aparecen como cambios registrados, muy parecido a las sugerencias en Docs. Aceptas las buenas y descartas el resto."
+      "h": "ccec8c311a4b",
+      "t": "**Las ediciones de la IA llegan como las de un colega.** GenOffice dice que, con Track Changes activado, las ediciones aparecen como cambios registrados, muy parecido a las sugerencias en Docs, así que aceptas las buenas y rechazas el resto."
     },
     "alt:google-docs:app:genoffice-docs.rev.good[1]": {
-      "h": "41b6f1e1f1ab",
-      "t": "**Tú eliges de quién es la IA.** Sus creadores dicen que puedes iniciar sesión con Genspark, añadir tu propia clave de API para OpenAI, Claude o Gemini, o usar un modelo que se ejecuta en tu propio ordenador. En Docs, es Gemini."
+      "h": "4ac786e5ddf5",
+      "t": "**Tú eliges de quién es la IA.** GenOffice dice que puedes iniciar sesión con Genspark, añadir tu propia clave de API para OpenAI, Claude o Gemini, o usar un modelo local. En Docs, es Gemini."
     },
     "alt:google-docs:app:genoffice-docs.rev.good[2]": {
-      "h": "e1078e85fab4",
-      "t": "**Puedes trabajar sin conexión.** Los creadores de GenOffice dicen que puedes cerrar el asistente y editar archivos en tu ordenador sin una cuenta. Un asistente en línea necesita acceso al texto en el que trabaja."
+      "h": "c68333c91811",
+      "t": "**Puedes trabajar sin conexión.** GenOffice dice que puedes cerrar el asistente y editar archivos en tu ordenador sin una cuenta; solo un asistente en línea envía texto fuera."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
-      "h": "168b9c0bc942",
-      "t": "**Comprueba el membrete antes de enviar un PDF.** Varios documentos de las Naciones Unidas perdieron su membrete o su primera página especial al convertirse con la herramienta de línea de comandos de GenOffice."
+      "h": "d7ec15f3b64b",
+      "t": "**Comprueba el membrete antes de enviar un PDF.** Varios documentos de Naciones Unidas perdieron su membrete o su primera página especial al exportarse a PDF."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
-      "h": "6fb046b9c8ea",
-      "t": "**Una revisora podría no ver tus cambios.** La herramienta de línea de comandos de GenOffice guardó una edición nueva como texto normal incluso con el control activado."
+      "h": "e96f47712aed",
+      "t": "**Un revisor podría pasar por alto ediciones hechas por script.** Cuando un script hizo la edición, GenOffice Docs la guardó como texto ordinario incluso con el seguimiento activado. No hemos comprobado escribir en la ventana."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -573,12 +573,12 @@
       "t": "Google sobre descargar un documento"
     },
     "alt:google-docs:compat.table.takeaway": {
-      "h": "c7511d3594cc",
-      "t": "Descarga el documento como un archivo de Word y comprueba la copia antes de eliminar el original de Google."
+      "h": "c60e78dfe0e5",
+      "t": "**Descarga el documento como archivo de Word** y comprueba la copia antes de eliminar el original de Google."
     },
     "alt:google-docs:compat.table.caption": {
-      "h": "3decc57efda7",
-      "t": "Los recuentos proceden de 22 archivos de Word publicados convertidos con la herramienta de línea de comandos de cada app: GenOffice Docs terminó 21, y las demás terminaron los 22. Get instala la edición web de WordCraft, que no formó parte de ese recuento."
+      "h": "8d6a6970f6f2",
+      "t": "Los recuentos de páginas PDF proceden de 22 archivos Word publicados (GenOffice terminó 21). Get instala la edición web de WordCraft, que no estaba en ese recuento."
     },
     "alt:google-docs:compat.table.col[0]": {
       "h": "55b63de0d742",
@@ -637,8 +637,8 @@
       "t": "Puede perder ediciones nuevas"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "2ca779749f7e",
-      "t": "Puedes aceptar o rechazar los cambios registrados. La herramienta de línea de comandos **guardó una edición nueva como texto normal aunque el seguimiento de cambios estaba activado**."
+      "h": "eaa34b6ab422",
+      "t": "Puedes aceptar o rechazar cambios registrados, pero **cuando un script hizo una nueva edición se guardó como texto ordinario incluso con el seguimiento activado**. No hemos comprobado escribir en la ventana."
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
@@ -717,8 +717,8 @@
       "t": "Para editar un borrador compartido en tiempo real, **ONLYOFFICE necesita un servicio conectado**. En WordCraft, los revisores se turnan para editar copias."
     },
     "cmp:google-docs:takeaway": {
-      "h": "cc7e845f6c69",
-      "t": "**Siga usando Google Docs para colaborar a diario.** Pruebe ONLYOFFICE si su equipo puede conectarlo a un servicio compartido.\n\nPara controlar mejor la página impresa, pruebe LibreOffice Writer con informes largos o WordCraft si prefiere las herramientas habituales de Word. GenOffice Docs incorpora un asistente de IA, pero compruebe que los revisores puedan ver sus cambios."
+      "h": "6d5782bb1bbe",
+      "t": "**Quédate en Google Docs para la colaboración diaria.** Prueba ONLYOFFICE si tu equipo puede conectarlo a un servicio compartido.\n\n**Para tener más control sobre la página impresa**, prueba LibreOffice Writer para informes largos o WordCraft por las herramientas familiares de Word. GenOffice Docs añade un asistente de IA, pero comprueba que los revisores puedan ver tus ediciones."
     },
     "cmp:google-docs:method": {
       "h": "d0c169b0dc33",
@@ -1037,12 +1037,12 @@
       "t": "Qué incluye Google Docs"
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "543232642982",
-      "t": "Excluimos GenOffice Docs de la prueba de velocidad porque no pudimos medir con fiabilidad ninguno de los tres trabajos en la práctica."
+      "h": "a1726b606be0",
+      "t": "Nuestra herramienta de tiempos no era compatible con GenOffice Docs para las tres tareas de la prueba de Word ilustrada. En una [prueba independiente con un documento de 2,400 páginas](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), GenOffice Docs obtuvo una D y LibreOffice Writer una A."
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "f83d298e6751",
+      "t": "Sin nota"
     },
     "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
       "h": "81dca15370a6",
@@ -1068,13 +1068,17 @@
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
     },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.s": {
-      "h": "086ba879a6c0",
-      "t": "No verificamos el formato original en la ventana de ONLYOFFICE con los mismos 12 documentos."
+    "cmp:google-docs:speed[LibreOffice Writer]": {
+      "h": "47d9630aac39",
+      "t": "LibreOffice Writer obtuvo su calificación de velocidad en nuestra prueba con Microsoft Word. Google Docs no participó en esa prueba."
     },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Sin calificar"
+    "cmp:google-docs:speed[WordCraft]": {
+      "h": "7961b418f9b0",
+      "t": "WordCraft obtuvo su calificación de velocidad en nuestra prueba con Microsoft Word. Google Docs no participó en esa prueba."
+    },
+    "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
+      "h": "44e6e0bb622e",
+      "t": "ONLYOFFICE Document Editor obtuvo su calificación de velocidad en nuestra prueba con Microsoft Word. Google Docs no participó en esa prueba."
     }
   }
 }

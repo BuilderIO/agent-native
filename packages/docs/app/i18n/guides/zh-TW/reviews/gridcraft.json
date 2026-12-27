@@ -73,8 +73,8 @@
       "t": "**您可以馬上開始使用。** 工作表標籤、名稱方塊和公式列都在 Excel 熟悉的位置，因此您大多能沿用原本的使用方式。"
     },
     "rev:gridcraft:v.good[1]": {
-      "h": "483a4862c783",
-      "t": "**依地區和月份彙整銷售額。** 我們在 Mac 上建立的樞紐分析表，總計與 Excel 相符。"
+      "h": "aeee28f410ba",
+      "t": "**按區域和月份彙總銷售。**PivotTable 可以顯示每個區域賣了多少，不需要為每個月寫單獨公式。"
     },
     "rev:gridcraft:v.good[2]": {
       "h": "b17f4ade7323",
@@ -89,32 +89,28 @@
       "t": "**刪除篩選後的資料列可能會讓資料消失。** GridCraft 的開發者表示，隱藏的資料列也會一起刪除。篩選器開啟時，請勿刪除資料列。"
     },
     "rev:gridcraft:v.bad[1]": {
-      "h": "2f7d44b086c1",
-      "t": "**請在 Excel 中檢查儲存的副本。** 大多數活頁簿的外觀都有變化或遺失了編輯內容；還有一位使用者即使選了 Save As，也無法儲存 CSV 檔案。"
+      "h": "0e238dd917e7",
+      "t": "**請在 Excel 中檢查儲存後的副本。**即使編輯保留，大多數工作簿外觀都變了。有一位使用者甚至用「另存新檔」也無法儲存 CSV 檔案。"
     },
     "rev:gridcraft:v.bad[2]": {
       "h": "0e12f21870e3",
       "t": "**團隊共用的活頁簿請繼續使用 Excel。** GridCraft 無法執行 Excel 巨集、重新整理 Power Query，也不支援兩人同時編輯同一個檔案。"
     },
     "rev:gridcraft:slides[0].alt": {
-      "h": "a1c2fdb507c4",
-      "t": "GridCraft 網頁版顯示一份虛構的月份與行程表。選取儲存格 A1 和 B1，並在 Fill Color 中選擇黃色，就會標示標題列。接著選擇 No Fill 即可清除底色。"
-    },
-    "rev:gridcraft:slides[0].clip.alt": {
-      "h": "a1c2fdb507c4",
-      "t": "GridCraft 網頁版顯示一份虛構的月份與行程表。選取儲存格 A1 和 B1，並在 Fill Color 中選擇黃色，就會標示標題列。接著選擇 No Fill 即可清除底色。"
+      "h": "d3fd1ebdf58a",
+      "t": "XLOOKUP 在 GridCraft for Mac 中找到顯示器支架的 $95 售價。"
     },
     "rev:gridcraft:perf": {
       "h": "3b7812ace01b",
       "t": "**GridCraft 在不到三秒內就完成大型活頁簿的排序，Excel 則花了將近十秒。**變更費率、篩選清單、重新整理樞紐分析表或儲存檔案時，Excel 等待的時間較短。"
     },
     "rev:gridcraft:method[0][0]": {
-      "h": "13b98939eddd",
-      "t": "在網頁版中，20 個活頁簿有 6 個保留了我們的修改，而且在兩個應用程式中看起來都正確。我們在 Mac 上建立的樞紐分析表使用了 180 筆銷售資料，總額與 Excel 的 $147,567 相同。"
+      "h": "576c42297c54",
+      "t": "我們在 GridCraft 的網頁編輯器中編輯並儲存了 20 份工作簿。20 份都保留了我們的編輯，11 份放回 Excel 後看起來正確，6 份在兩款應用程式中看起來都正確。在 Mac 上的一項單獨檢查中，我們手動把 180 筆銷售按月分組。PivotTable 與 Excel 的總數 $147,567 相符。在 Excel 中重新開啟時，它保留了數字但失去了美元符號。"
     },
     "rev:gridcraft:method[1][0]": {
-      "h": "d0d1dcf7099d",
-      "t": "命令列工具保留了 6 個可編輯 .xlsm 檔案中的巨集；第 7 個檔案的工作表受到保護，因此工具無法處理。網頁編輯器將一個計算器儲存為不含巨集的 .xlsx 檔案。"
+      "h": "e88c776dff37",
+      "t": "GridCraft 的命令列工具保留了六份可編輯 .xlsm 檔案中的巨集，因為其工作表受保護而拒絕第七份。我們沒有檢查巨集在 Excel 中是否能執行，或 GridCraft 桌面版是否保留它們。網頁編輯器把一台計算機存為 .xlsx 時去掉了巨集。"
     },
     "rev:gridcraft:method[2][0]": {
       "h": "15d8b58e2cb7",
@@ -149,8 +145,8 @@
       "t": "GridCraft 和 Excel 可以共用相同的檔案嗎？"
     },
     "rev:gridcraft:compat.body": {
-      "h": "71e197b5386b",
-      "t": "**傳送檔案前，請在 Excel 中檢查圖片和篩選條件。** 有位使用者的活頁簿含有圖片，開啟時出現修復提示。\n\nGridCraft 表示，儲存時會移除交叉分析篩選器和時間表。另一項獨立研究也發現，Excel 無法開啟部分由早期命令列版本儲存的檔案。"
+      "h": "3eb79ce9e8e3",
+      "t": "**傳送檔案前，請在 Excel 中檢查圖片和篩選器。**有人看到附有圖片的工作簿跳出修復提示。GridCraft 表示儲存會丟掉切片器和時間軸。"
     },
     "rev:gridcraft:compat.evidence": {
       "h": "dab962d7769c",
@@ -177,16 +173,16 @@
       "t": "20 份中有 6 份完整保留"
     },
     "rev:gridcraft:compat.table.row[0].c[1]": {
-      "h": "5dfdf349e652",
-      "t": "只有六個活頁簿保留了編輯內容，且在兩個 App 中看起來都正確。Mac 上另存的一個樞紐分析表在 Excel 中保留了總計，但遺失了貨幣符號。"
+      "h": "9eaca521e9fd",
+      "t": "20 份工作簿都保留了我們的編輯。11 份放回 Excel 後看起來正確，但**只有 6 份在兩款應用程式中看起來正確**。"
     },
     "rev:gridcraft:compat.table.row[1].c[0]": {
       "h": "d2975b6a34a9",
       "t": "視檔案格式而定"
     },
     "rev:gridcraft:compat.table.row[1].c[1]": {
-      "h": "17f02a939a78",
-      "t": "將一個計算器檔案儲存為 .xlsx 時，**巨集遺失了**。使用獨立命令列工具編輯的六個 .xlsm 檔案則都保留了巨集。"
+      "h": "42ad092ad188",
+      "t": "把我們的計算機存為 .xlsx **移除了它的巨集**。即使你只改一個儲存格，也請保留原始 .xlsm 檔案。"
     },
     "rev:gridcraft:compat.table.row[2].c[0]": {
       "h": "578e75647774",
@@ -209,8 +205,8 @@
       "t": "您的公式在 GridCraft 中能正常運作嗎？"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
-      "h": "838fc74304f7",
-      "t": "在 Mac 版 GridCraft 的短價格清單中，**XLOOKUP 找到的價格與 Excel 相同**。"
+      "h": "8814168e7976",
+      "t": "**XLOOKUP 在短小的價目表上，兩款應用程式找到相同的售價**。"
     },
     "rev:gridcraft:story:formulas.b[1].img[0].alt": {
       "h": "c5526e476491",
@@ -285,16 +281,16 @@
       "t": "，但不含巨集。請保留原始的 .xlsm 檔案。"
     },
     "rev:gridcraft:story:macros.b[2].t[0]": {
-      "h": "43cc1450c937",
-      "t": "使用 GridCraft 命令列工具自動編輯時，六個活頁簿都保留了巨集，但受保護的工作表無法處理。我們沒有檢查這些巨集在 Excel 中是否仍可執行，也沒有確認 GridCraft 桌面 App 是否能保留它們。"
+      "h": "204ecb577b2a",
+      "t": "如果你自動化編輯 .xlsm 檔案，請檢查你的巨集在 Excel 中是否還能執行。我們尚未驗證它們在儲存後是否能執行，或桌面版是否保留它們。"
     },
     "rev:gridcraft:story:pivottables.heading": {
       "h": "759894ffa10d",
       "t": "GridCraft 可以建立樞紐分析表嗎？"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "6e92bf8fde24",
-      "t": "**可以，但請檢查 GridCraft 如何彙整日期。** 我們在 Mac 上手動依日期分組後，銷售總計就與 Excel 相符。"
+      "h": "34e5bf809a73",
+      "t": "**是的，但你可能需要手動分組日期。**手動分組之後，我們的每月銷售總數與 Excel 的相符。"
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
       "h": "aef5c858f6b4",
@@ -345,8 +341,8 @@
       "t": "。您無法在樞紐分析表中新增交叉分析篩選器或計算項目，也無法依值篩選。"
     },
     "rev:gridcraft:story:pivottables.b[6].t[0]": {
-      "h": "ec1b31835807",
-      "t": "**請在 Excel 中再次檢查總計和格式。** 我們在 Mac 版 GridCraft 建立的樞紐分析表保留了數字，但遺失了貨幣符號。"
+      "h": "79990ee170ae",
+      "t": "**請回頭在 Excel 中檢查總數和格式。**總數正確，但美元符號不見了。"
     },
     "rev:gridcraft:story:pivottables.b[7].t[0]": {
       "h": "c5388903b2b6",
@@ -493,12 +489,12 @@
       "t": "可以用 GridCraft 列印試算表嗎？"
     },
     "rev:gridcraft:qa[5][1]": {
-      "h": "f80ad0321f88",
-      "t": "**在 Chrome 中按「列印」會開啟對話框，但在 Agent-Native Desktop 中沒有任何反應。** 兩者使用的 GridCraft 版本相同。"
+      "h": "677312ec68ef",
+      "t": "**是的。在 Agent-Native 中，Print 會開啟一份 PDF。**請從你電腦的 PDF 檢視器列印。溢出到隔壁空欄位的文字可能會被切掉。列印前請加寬包含文字的欄位。"
     },
     "rev:gridcraft:qa[5][2]": {
-      "h": "4d78504ace44",
-      "t": "我們的列印測試"
+      "h": "5202a022fd6a",
+      "t": "Agent-Native 如何開啟列印預覽"
     },
     "rev:gridcraft:qa[6][0]": {
       "h": "f970d825e7f6",
@@ -601,24 +597,24 @@
       "t": "Excel 會在大家輸入內容時顯示彼此的變更。GridCraft 則一次只能有一個人處理檔案。"
     },
     "rev:gridcraft:note:pivottables": {
-      "h": "2aa241bf6878",
-      "t": "我們在 GridCraft 的 Mac 應用程式中建立的樞紐分析表，總計和 Excel 相符。將儲存的副本用 Excel 開啟時，數字正確，但美元符號不見了。"
+      "h": "24880f3e1f8b",
+      "t": "兩款應用程式都能把銷售按月分組。在 GridCraft 中，使用總數之前，請先確認日期已分組。"
     },
     "rev:gridcraft:note:charts-that-follow-your-data": {
       "h": "0a2432b049d0",
       "t": "兩者都能製作一般圖表。GridCraft 沒有列出新增誤差線或設定座標軸端點的選項。"
     },
     "rev:gridcraft:note:opens-and-saves-excel-files": {
-      "h": "ac3152377b00",
-      "t": "GridCraft 可以開啟和儲存 XLSX 檔案。我們用 GridCraft 的 Mac 應用程式建立的樞紐分析表，在 Excel 中開啟時總計正確，但美元符號不見了。"
+      "h": "a342bfb474f2",
+      "t": "GridCraft 能開啟和儲存 XLSX 檔案。傳送報告前，請在 Excel 中檢查貨幣格式。我們的 PivotTable 雖然總數不變，卻失去了美元符號。"
     },
     "rev:gridcraft:note:sorting-and-filtering": {
       "h": "49cc29b87d09",
       "t": "兩款應用程式都能排序和篩選列。在 GridCraft 中刪除列之前，請先清除篩選條件。開發團隊表示，隱藏的列也會一併刪除。"
     },
     "rev:gridcraft:note:cell-formulas": {
-      "h": "6262492a9240",
-      "t": "兩款應用程式都能計算日常會用到的公式。在 GridCraft 的 Mac 應用程式和 Excel 中，XLOOKUP 找到的價格相同。"
+      "h": "960c3910217a",
+      "t": "兩款應用程式都能計算日常公式。XLOOKUP 在兩款中回傳相同的售價。"
     },
     "orig:excel:plans": {
       "h": "20a08142575a",
@@ -737,8 +733,8 @@
       "t": "GridCraft 網頁版中的同一個樞紐分析表，總計同樣為 $147,567"
     },
     "rev:gridcraft:note:print-sheet": {
-      "h": "8e512f16b964",
-      "t": "Excel 可讓您選擇範圍、方向和縮放比例。在 Chrome 中，GridCraft 可以列印選取範圍、使用橫向版面，並將工作表縮放至一頁。Agent-Native Desktop 中按下 Print 沒有反應。"
+      "h": "c47b38ed4244",
+      "t": "Excel 讓你選擇區域、方向和縮放比例。在 Chrome 中，GridCraft 讓你列印選取範圍、使用橫向，以及把一張工作表印在一頁上。GridCraft 可能會切掉溢出到隔壁空欄位的文字。請先加寬包含文字的欄位。在 Agent-Native 中，Print 會開啟一份 PDF。請從你的 PDF 檢視器列印。"
     },
     "rev:gridcraft:note:csv": {
       "h": "19677e747083",
@@ -783,6 +779,38 @@
     "rev:gridcraft:note:named-ranges": {
       "h": "a5c61d010d00",
       "t": "兩款應用程式都能讓您為範圍命名，之後在公式中使用這個名稱。"
+    },
+    "rev:gridcraft:slides[1].alt": {
+      "h": "a1c2fdb507c4",
+      "t": "GridCraft 的網頁版顯示一份虛構的 Month 和 Trips 表格。已選取儲存格 A1 和 B1，在 Fill Color 下選黃色會標亮標題列。再選 No Fill 就清除它。"
+    },
+    "rev:gridcraft:slides[1].clip.alt": {
+      "h": "a1c2fdb507c4",
+      "t": "GridCraft 的網頁版顯示一份虛構的 Month 和 Trips 表格。已選取儲存格 A1 和 B1，在 Fill Color 下選黃色會標亮標題列。再選 No Fill 就清除它。"
+    },
+    "hl:gridcraft[0].text": {
+      "h": "783e323325be",
+      "t": "非常快的應用程式，比 LibreOffice 好得多"
+    },
+    "hl:gridcraft[0].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linux app store reviews, 2026"
+    },
+    "hl:gridcraft[1].text": {
+      "h": "c603babde309",
+      "t": "Ubuntu 26.04。應用程式開啟是黑畫面，然後…什麼都沒有。"
+    },
+    "hl:gridcraft[1].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linux app store reviews, 2026"
+    },
+    "hl:gridcraft[2].text": {
+      "h": "ba6509e88d7f",
+      "t": "我確實注意到在較大試算表中瀏覽時有些微延遲，選取儲存格時尤其如此。"
+    },
+    "hl:gridcraft[2].source": {
+      "h": "2c40a23d08c2",
+      "t": "MakeUseOf, 2026"
     }
   }
 }

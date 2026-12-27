@@ -25,8 +25,8 @@
       "t": "运行 Immich 需要什么？"
     },
     "rev:immich:body": {
-      "h": "088f5ad3e5d0",
-      "t": "**时间轴和相册看起来很熟悉，但服务器需要您自己运行。** Agent-Native 版本更简单，仅限于在一台 Linux 电脑上查看照片副本。"
+      "h": "514ece683d98",
+      "t": "**时间线和相册看起来很熟悉，但服务器由你自己运行。** 在片段中，我们的 Landscapes 测试相册中的第一张照片全屏打开，并依次切换到接下来的两张照片，然后关闭返回网格视图。Agent-Native 版更简单，只把副本限制在一台 Linux 电脑上。"
     },
     "rev:immich:result": {
       "h": "5ac7aac23bbb",
@@ -177,16 +177,12 @@
       "t": "手机备份会自动运行吗？"
     },
     "rev:immich:story:phone-backup.b[0].t[0]": {
-      "h": "0cd42807f024",
-      "t": "**可以，但清理手机前，请确认最新照片已上传。**默认情况下，您打开应用时，它会备份选定的相册，并定期通过 Wi-Fi 在后台备份。"
+      "h": "0eb8f479df67",
+      "t": "**手机自动备份需要完整的 Immich 服务器。** 你的手机无法连接到这里提供的副本。"
     },
     "rev:immich:story:phone-backup.b[1].t[0]": {
-      "h": "906928c7e390",
-      "t": "iPhone 会决定后台应用何时可以运行，有些 Android 手机也会为了省电而暂停后台应用。旅行结束后打开 Immich，检查备份数量。"
-    },
-    "rev:immich:story:phone-backup.b[2].img[0].alt": {
-      "h": "a05ffe85b937",
-      "t": "三张 Immich 手机界面截图：照片时间轴、单张照片，以及显示所有照片均已备份的备份页面"
+      "h": "c177a1a86002",
+      "t": "打开手机应用时，以及在后台定期运行时，手机应用会备份选定的相册，默认通过 Wi-Fi 进行。iPhone 决定后台应用何时可以运行，而一些 Android 手机会暂停后台应用以节省电量。"
     },
     "rev:immich:story:share-an-album.heading": {
       "h": "43a8e9055d8e",
@@ -405,36 +401,12 @@
       "t": "没有公开记录"
     },
     "gr:reviews/immich:Google Photos:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "我们没有在这两个应用中设置相同的照片库，因此尚未为它们计时。"
+      "h": "7965026c5cf9",
+      "t": "Google Photos 会将你的图库保存在 Google 的服务器上，因此我们的计时结果在一定程度上衡量的是那些服务器和你的网络连接。我们在其中也没有可匹配的照片图库。"
     },
     "gr:reviews/immich:Google Photos:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
-    },
-    "gr:reviews/immich:Immich:Compatibility.s": {
-      "h": "ceeb718f9fb5",
-      "t": "我们无法为 Google Photos 导入测试设置独立的 Immich 照片库。"
-    },
-    "gr:reviews/immich:Immich:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
-    "gr:reviews/immich:Immich:Performance.s": {
-      "h": "d3cc1a521557",
-      "t": "在一次包含 300 张照片的试用中，Immich 和 Ente 重新加载照片库都不到一秒。速度太快，我们的测试无法进行公平比较，因此评定速度等级所需的三项测试中，我们只完成了两项。"
-    },
-    "gr:reviews/immich:Immich:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评级"
-    },
-    "gr:reviews/immich:Ente Photos:Performance.s": {
-      "h": "2e58365efe0c",
-      "t": "自托管的 Ente 服务器使用默认速率限制时，一批 520 张照片中只接收了 400 张，因此我们用 300 张照片进行了试用。在这个规模下，Ente 和 Immich 重新加载照片库都不到一秒。速度太快，我们的测试无法进行公平比较，因此评定速度等级所需的三项测试中，我们只完成了两项。"
-    },
-    "gr:reviews/immich:Ente Photos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评级"
     },
     "rev:immich:note:automatic-phone-backup": {
       "h": "6b1dcade3a9b",
@@ -499,6 +471,70 @@
     "rev:immich:note:works-without-looking-after-a-server": {
       "h": "4e29c42f5e03",
       "t": "使用 Immich 时，由您或您信任的人安装更新并创建备份。"
+    },
+    "rev:immich:story:phone-backup.b[2].t[0]": {
+      "h": "a3cc9d421c69",
+      "t": "旅行结束后，打开 Immich，确认最新照片已经到达，再清空手机。"
+    },
+    "rev:immich:story:phone-backup.b[3].img[0].alt": {
+      "h": "a05ffe85b937",
+      "t": "三个 Immich 手机界面：照片时间线、一张照片，以及所有照片均已备份的备份页面"
+    },
+    "hl:immich[0].text": {
+      "h": "5032ee64c954",
+      "t": "把照片备份到我的 NAS 并摆脱 15GB 免费存储空间的限制（或为更多空间向 Google 付费），这种安心感真是太棒了。"
+    },
+    "hl:immich[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:immich[1].text": {
+      "h": "4d21181f5ade",
+      "t": "我发现 Immich 最酷的一点之一是，你可以与一群朋友分享相册链接，他们都可以上传和下载该相册的照片，无需创建账户。"
+    },
+    "hl:immich[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:immich[2].text": {
+      "h": "2ecad0b52cb8",
+      "t": "Immich 原生应用正在顺畅地同步我的照片。"
+    },
+    "hl:immich[2].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs，2025"
+    },
+    "hl:immich[3].text": {
+      "h": "bf7dbceaf35f",
+      "t": "分享确实是 Immich 的一大难题。你要么需要将整个实例公开以便共享链接可以公开访问（而且无法用 2FA 保护用户账户），要么为你想分享的人创建用户账户……"
+    },
+    "hl:immich[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:immich[4].text": {
+      "h": "90791c865f94",
+      "t": "Synology Photos 在几小时内完成了初始同步，而 Immich 花了好几天。"
+    },
+    "hl:immich[4].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:immich:perf": {
+      "h": "0cbd18b2c1ab",
+      "t": "图库中已有 3,900 张照片的情况下，**Immich 新增 300 张并显示全部预览用了 25 秒**。Ente Photos 用了 1 分 53 秒。下载同一相册时，Immich 用了 0.95 秒，Ente 用了 13.75 秒。\n\n在新浏览器中首次登录时，Immich 用了 0.55 秒，Ente 用了 5.73 秒。实际操作中，两款应用重新加载已打开的图库都不到一秒，因此我们用首次登录替代了这项日常任务。"
+    },
+    "rev:immich:slides[3].alt": {
+      "h": "eff54c48bc1d",
+      "t": "Immich 的 Landscapes 相册以网格形式显示 13 张照片。第一张照片是绿色海岸上方的白色房屋，全屏打开后，依次切换到暮色中的山谷和雾气弥漫的荒原，然后返回网格视图。"
+    },
+    "rev:immich:slides[3].clip.alt": {
+      "h": "eff54c48bc1d",
+      "t": "Immich 的 Landscapes 相册以网格形式显示 13 张照片。第一张照片是绿色海岸上方的白色房屋，全屏打开后，依次切换到暮色中的山谷和雾气弥漫的荒原，然后返回网格视图。"
+    },
+    "rev:immich:win.alt": {
+      "h": "6824363fc8da",
+      "t": "Immich 里一个“旅行精选”相册，按天分组的灯塔和沙漠照片"
     }
   }
 }

@@ -85,28 +85,16 @@
       "t": "Shotcut में खुली यात्रा फ़िल्म, बाईं ओर कॉन्ट्रास्ट फ़िल्टर, प्रीव्यू में Arctic Norway शीर्षक के साथ बर्फ़ीला फ़्योर्ड, और टाइमलाइन पर शीर्षक, फ़ुटेज और संगीत"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "63db6670c378",
-      "t": "Shotcut में खुली एक ट्रैवल फ़िल्म, जिसके बाईं ओर कॉन्ट्रास्ट फ़िल्टर है, प्रीव्यू में Arctic Norway टाइटल के साथ एक बर्फीला फ़्योर्ड है, और टाइमलाइन पर टाइटल, फुटेज और संगीत हैं"
-    },
-    "rev:shotcut:slides[0].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut एक काल्पनिक फ़ेरी सर्वे क्लिप में प्रीव्यू के दौरान एक बिंदु को ट्रैक कर रहा है।"
+      "h": "97c5723802de",
+      "t": "Shotcut अपने रंग उपकरणों के साथ जमे झरने के बगल में"
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "97c5723802de",
-      "t": "जमे हुए झरने के बगल में अपने कलर टूल्स के साथ Shotcut"
-    },
-    "rev:shotcut:slides[1].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "Shotcut में काल्पनिक फ़ेरी क्लिप का पंद्रह सेकंड का वर्टिकल एक्सपोर्ट।"
+      "h": "63db6670c378",
+      "t": "Shotcut में खुली यात्रा फ़िल्म, बाईं ओर कॉन्ट्रास्ट फ़िल्टर, प्रीव्यू में Arctic Norway शीर्षक के साथ बर्फ़ीला फ़्योर्ड, और टाइमलाइन पर शीर्षक, फ़ुटेज और संगीत"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
       "t": "एक काल्पनिक फ़ेरी क्लिप का Shotcut पंद्रह-सेकंड का वर्टिकल एक्सपोर्ट।"
-    },
-    "rev:shotcut:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "एक और नज़ारा"
     },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
@@ -268,10 +256,6 @@
       "h": "6afa7496c136",
       "t": "रिकॉर्डिंग की बारीकी से मरम्मत करने के लिए, Shotcut बनाने वाले Audacity इस्तेमाल करने का सुझाव देते हैं, जो मुफ़्त साउंड एडिटर है।"
     },
-    "rev:shotcut:story:sound.b[6].t[0]": {
-      "h": "6afa7496c136",
-      "t": "रिकॉर्डिंग की बारीक मरम्मत के लिए, Shotcut के डेवलपर आपको Audacity इस्तेमाल करने को कहते हैं, जो एक मुफ़्त साउंड एडिटर है।"
-    },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -320,18 +304,6 @@
       "h": "986ec0077916",
       "t": "**बंद करने से पहले अपना प्रोजेक्ट बंद करें**, क्योंकि खुला प्रोजेक्ट छोड़कर Shotcut बंद करने पर हर बार क्रैश हुआ। हमारा सेव किया हुआ काम सुरक्षित था, फिर भी प्रोजेक्ट और उसकी फुटेज की अलग कॉपी रखें।"
     },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[4].t[0]": {
-      "h": "7d46fcdde177",
-      "t": "**बाहर निकलने से पहले अपना प्रोजेक्ट बंद करें।** खुला प्रोजेक्ट छोड़कर बाहर निकलने पर Shotcut हर बार क्रैश हुआ।"
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[5].t[0]": {
-      "h": "b81d88db3ddf",
-      "t": "हमारा सहेजा हुआ काम ठीक था और प्रोजेक्ट पहले बंद करने पर यह क्रैश नहीं हुआ।"
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[6].t[0]": {
-      "h": "284de0fce980",
-      "t": "अपने प्रोजेक्ट और उसके फुटेज की एक अलग कॉपी भी रखें।"
-    },
     "rev:shotcut:story:vertical.heading": {
       "h": "bcf23f08bd5a",
       "t": "क्या Shotcut चौड़े वीडियो को TikTok या Reels के लिए बना सकता है?"
@@ -363,18 +335,6 @@
     "rev:shotcut:story:vertical.b[4].t[0]": {
       "h": "6a4d987dd21e",
       "t": "Linear 10-bit GPU/CPU मोड में Reframe उपलब्ध नहीं है। अगर आपको सिर्फ़ वर्टिकल वर्शन चाहिए, तो वर्टिकल प्रोजेक्ट से शुरू करें।"
-    },
-    "rev:shotcut:story:vertical.b[5].t[0]": {
-      "h": "17cd50281a4e",
-      "t": "अगर आपको सिर्फ़ वर्टिकल वर्शन चाहिए, तो वर्टिकल प्रोजेक्ट से शुरू करें।"
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].alt": {
-      "h": "adc9f8c7b5fb",
-      "t": "Shotcut में ऑरोरा का एक लंबा वीडियो, जिस पर लिखा है This is what aurora looks like from above"
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].detail": {
-      "h": "0d676b1c21f4",
-      "t": "एक वर्टिकल प्रोजेक्ट, जिसमें चौड़ी क्लिप को बड़ा करके फ़्रेम पूरा भरा गया है"
     },
     "rev:shotcut:story:vertical.credit[0]": {
       "h": "8c91b740e64f",
@@ -451,10 +411,6 @@
     "rev:shotcut:story:tracking.b[3].t[0]": {
       "h": "77b045b025d9",
       "t": "**छोटे सुधार आखिर के लिए छोड़ें।** अगर आप हाथ से गति ठीक करते हैं और फिर ट्रैक दोबारा लोड करते हैं, तो आपके किए सुधार मिट जाते हैं।"
-    },
-    "rev:shotcut:story:tracking.b[4].t[0]": {
-      "h": "77b045b025d9",
-      "t": "**छोटे सुधार आखिर में करें।** अगर आप मूवमेंट को हाथ से ठीक करने के बाद ट्रैक फिर से लोड करते हैं, तो आपके बदलाव मिट जाएँगे।"
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",
@@ -665,8 +621,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/shotcut:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobe के सार्वजनिक डेवलपर नोट्स में Premiere के नए वर्शन की सूची है, लेकिन रिलीज़ की तारीखें नहीं दी गई हैं, इसलिए हम इसके मासिक अपडेट नहीं गिन सकते।"
+      "h": "dc3402f52085",
+      "t": "हमने पाँच महीनों में Premiere Pro अपडेट की पुष्टि की: जनवरी, अप्रैल, जून, सितंबर और नवंबर 2026। हम अन्य सात की रिलीज़ तिथियाँ नहीं खोज सके।"
     },
     "gr:reviews/shotcut:Premiere Pro:Development.st": {
       "h": "5f1009f86533",
@@ -695,18 +651,6 @@
     "rev:shotcut:story:vertical.b[5].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "एक वर्टिकल प्रोजेक्ट, जिसमें चौड़ी क्लिप को बड़ा करके पूरा प्रोजेक्ट भरा गया है"
-    },
-    "rev:shotcut:slides[0].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[0].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "rev:shotcut:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
     },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
@@ -751,6 +695,18 @@
     "hl:shotcut[3].source": {
       "h": "7d4eb243f324",
       "t": "Linux ऐप स्टोर, मई 2026"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

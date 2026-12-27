@@ -38,7 +38,7 @@ const koKR = {
       "google-docs":
         "WordCraft에서 변경 내용 추적을 켜고 사본을 검토하세요. 팀에서 실시간 공동 편집을 사용한다면 전환 전에 해당 기능을 확인하세요.",
       outlook:
-        "MailCraft는 오프라인 예시 받은편지함을 엽니다. 실제 계정 없이 메일 읽기와 정리를 체험하세요.",
+        "MailCraft는 메일, 약속, 연락처, 작업을 한 창에 모았습니다. browser edition은 오프라인 샘플 받은편지함을 열므로 계정을 연결하지 않고도 레이아웃을 살펴볼 수 있습니다. Mac에서는 Get이 Mac edition을 빌드합니다.",
       figma:
         "기존 Figma 파일을 OpenPencil에서 여세요. 공유 라이브러리를 옮기기 전에 FigCraft에서 화면 두 개를 연결해 클릭할 수 있는 프로토타입을 만드세요.",
       "google-photos":
@@ -683,6 +683,23 @@ const koKR = {
       },
     },
     listing: {
+      meetily: {
+        overview: "Meetily Community는 Apple silicon Mac이 필요합니다. Get을 클릭하면 Desktop은 Zackriya Solutions에서 앱(48.1 MB)을 다운로드하고 Hugging Face에서 모델 파일 5개(총 3.41 GB)를 다운로드하기 전에 확인합니다. Parakeet는 녹음을 텍스트로 변환하고 Qwen은 Mac에서 요약을 만듭니다.\n\nDownloads나 Desktop에 있는 녹음은 먼저 Meetily를 열어 주세요. Agent-Native에서 “Copy recording to Meetily”를 선택한 다음, 복사본을 Meetily로 가져오세요.\n\n메모를 공유하기 전에 텍스트와 대조하여 이름과 마감일을 확인하세요. 사진은 Linux 버전을 보여줍니다.",
+        features: {
+          "0": "녹음된 회의를 텍스트로 변환하기",
+          "1": "텍스트 검색하기",
+          "2": "통화를 로컬에서 요약하기",
+        },
+      },
+      hex: {
+        overview:
+          "macOS 15 이상을 실행하는 Apple silicon Mac에서 메시지나 초안을 받아쓰세요.\n\n저희 Mac에서는 Hex를 처음 열었을 때 음성 모델 파일 약 733 MB를 자동으로 다운로드했습니다. 49.8 MB 앱은 별도입니다. 모델이 준비되면 오프라인으로 받아쓸 수 있습니다.\n\n데모에서는 Linux에서 실행되는 Hex를 보여줍니다.",
+        features: {
+          "0": "받아쓴 텍스트를 커서 위치에 붙여넣기",
+          "1": "군더더기 단어 제거",
+          "2": "어휘에 이름 추가",
+        },
+      },
       opendesign: {
         overview:
           "로컬 버전의 OpenDesign에서 프로토타입을 검토하고 각 요소에 질문을 남길 수 있습니다.",
@@ -912,7 +929,7 @@ const koKR = {
       "notecraft-find-broken-links":
         "노트북의 현재 검색 범위에서 존재하지 않는 페이지로 연결되는 링크를 찾으세요.",
       "mailcraft-split-inbox":
-        "MailCraft 샘플 받은편지함에서 Direct 및 Lists 탭을 사용해 보세요. 저장된 .eml 및 .mbox 파일을 가져올 수 있지만 여기서는 실시간 받은편지함을 연결할 수 없습니다.",
+        "MailCraft의 샘플 받은편지함에서 Direct 및 Lists 탭을 사용해 보세요. Mac에서는 이 모드를 추가하기 전에 MailCraft를 종료하세요. 앱이 다시 빌드됩니다. browser edition에서는 저장된 .eml 및 .mbox 파일을 가져올 수 있지만 여기서 실시간 받은편지함에는 연결할 수 없습니다.",
       "mailcraft-check-audience":
         "전체 회신 시 이전 답장 이후 추가된 수신자를 외부 및 유사 주소 검사와 함께 강조 표시합니다.",
       "figcraft-explode-layers":
@@ -1318,6 +1335,8 @@ const koKR = {
     scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
     craftTagline: "{{product}}의 오픈 소스 대안",
     summaries: {
+      meetily: "회의 녹음을 텍스트와 요약으로 변환합니다.",
+      hex: "Hex를 사용해 음성을 오프라인 텍스트로 변환하세요.",
       opendesign: "프로토타입의 특정 부분에 의견을 남기세요.",
       pireel: "클립을 다듬고 자막을 넣어 MP4로 내보내세요.",
       presenton: "직접 또는 원하는 AI 모델로 슬라이드 초안을 만드세요.",
@@ -1366,7 +1385,7 @@ const koKR = {
       solidcraft: "치수를 넣은 스케치로 3D 프린팅용 부품을 설계하세요.",
       notecraft: "노트를 쓰고 스케치하세요. 페이지는 앱 안에 남습니다.",
       mailcraft:
-        "예제 메일을 살펴보거나 저장해 둔 .eml 및 .mbox 파일을 가져오세요.",
+        "샘플 메일을 사용해 보거나 저장된 .eml 및 .mbox 파일을 가져오세요. Mac에서는 Get이 Mac edition을 빌드합니다.",
       artcraft: "AI로 이미지와 동영상 생성.",
       anicraft: "2D 벡터 애니메이션 제작.",
       fontcraft: "글꼴 비교 및 관리.",
@@ -4414,7 +4433,7 @@ const koKR = {
     lightroomClassicGrade:
       "darktable은 C, Lightroom Classic, RawTherapee, LightCraft는 D를 받았습니다. 사진을 밝게 하는 작업은 darktable이, 내보내기는 Lightroom Classic이 가장 빨랐습니다. 새 폴더를 표시하는 데는 Lightroom Classic이, 사진을 밝게 하는 데는 RawTherapee가 가장 오래 걸렸고, 내보내는 데는 LightCraft가 압도적으로 오래 걸렸습니다.",
     designAppsTimed:
-      "FigCraft와 OpenPencil의 속도 등급은 레이어가 9,704개인 큰 디자인 하나로 이 두 앱만 비교한 결과입니다. 작은 파일에서는 차이가 훨씬 작게 느껴질 수 있습니다. FigCraft는 Mac에 둔 사본을 브라우저에서 실행했으므로, 측정 시간에 웹 앱을 불러오는 시간은 포함되지 않습니다. Figma와 Agent-Native Design은 이 테스트에 포함되지 않았습니다.",
+      "레이어 9,704개로 구성된 디자인 하나로 FigCraft, OpenPencil, 자체 개발한 Agent-Native Design의 작업 시간을 측정했습니다. 파일이 작으면 차이가 줄어들 수 있습니다. 두 웹 앱은 로컬에서 실행했고 앱 자체의 로딩 시간은 제외했습니다. Figma는 측정하지 않았습니다.",
     taskAppsTimed:
       "같은 Mac의 Chrome에서 작업 3,000개로 Super Productivity와 Vikunja의 처리 시간을 측정했습니다. Todoist는 프로젝트당 미완료 작업을 300개로 제한합니다.",
     whiteboardAppsTimed:
@@ -4426,7 +4445,7 @@ const koKR = {
     databaseAppsTimed:
       "drawDB와 ChartDB의 속도 등급은 테이블이 2,000개인 가상의 데이터베이스 하나로 이 두 앱만 비교한 결과입니다. 두 앱 모두 Mac에 둔 사본을 브라우저에서 실행했습니다. dbdiagram.io는 이 테스트에 포함되지 않았습니다.",
     mailAppsTimed:
-      "MailCraft와 Thunderbird의 속도 등급은 Linux에서 가상의 메일 100,000통으로 이 두 앱만 비교한 결과입니다. 여기서 설치되는 웹 버전이 아니라 MailCraft 데스크톱 앱을 측정했습니다. Outlook은 이 테스트에 포함되지 않았습니다.",
+      "MailCraft와 Thunderbird에 대한 속도 등급은 Linux에서 가상의 메시지 100,000개로 두 앱만 비교한 것입니다. MailCraft의 데스크톱 앱을 Linux에서 측정했습니다. Outlook은 해당 테스트에 포함되지 않았습니다.",
     noteAppsTimed:
       "AppFlowy와 AFFiNE의 속도 등급은 같은 Mac에서 가상의 긴 문서로 이 두 앱만 비교한 결과입니다. Notion은 이 테스트에 포함되지 않았습니다.",
   },

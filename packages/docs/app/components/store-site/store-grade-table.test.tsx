@@ -470,11 +470,12 @@ it("counts the twelve verified Office release months on guides and their reviews
   expect(checked).toBe(13);
 });
 
-it("keeps a checked zero and its release note beside the grade", () => {
+it("shows Development grades with a release note only when needed", () => {
   for (const [app, expected] of [
     // oracle-change: The release note uses a typographic apostrophe.
     ["SVG-Edit", "D · 0/100. SVG-Edit’s release list"],
-    ["drawDB", "D · 8.3/100. November 2026"],
+    // oracle-change: drawDB shipped public updates in all twelve months.
+    ["drawDB", "Development · A · 100/100"],
   ] as const) {
     const product = graded({ app });
     expect(product.cells.at(-1)?.reason).toBeUndefined();
@@ -565,17 +566,25 @@ it("gives a file count without a letter no weight", () => {
   assert.isDefined(guide);
   const item = guideScores(guide).rows.find(({ id }) => id === "onlyoffice");
   assert.isDefined(item);
-  const without = fitScore({ ...item, compatibility: undefined }, defaults);
-  const counted = fitScore(
-    {
-      ...item,
-      compatibility: { passed: 0, total: 0, label: "", note: "23 of 23 PDFs." },
-    },
-    defaults,
-  );
+  // oracle-change: Use an uncatalogued name to avoid the real ONLYOFFICE grade.
+  const ungraded = {
+    ...item,
+    app: "Sample PDF editor",
+    compatibility: { passed: 0, total: 0, label: "", note: "23 of 23 PDFs." },
+  };
+  const without = fitScore({ ...ungraded, compatibility: undefined }, defaults);
+  const counted = fitScore(ungraded, defaults);
   expect(counted.score).not.toBeNull();
   expect(counted.score).toBe(without.score);
-  expect(guideScore(item).score).toBe(without.score);
+  expect(guideScore(ungraded).score).toBe(without.score);
+});
+
+it("counts ONLYOFFICE PDFs against Pro originals with Reader returns", () => {
+  expect(fileGrade("acrobat", "ONLYOFFICE Document Editor")).toMatchObject({
+    passed: 21,
+    total: 23,
+    detail: expect.stringContaining("reopened the saved copies in Reader only"),
+  });
 });
 
 it("shows separate file grades without changing Overall or file-only rankings", () => {
@@ -675,7 +684,7 @@ it("gives the same page data the same Overall in the ranking and on the page", (
       .filter((entry) => entry !== undefined)
       // oracle-change: These pages show a grade from the paired CapCut test that the ranking leaves out.
       .map((entry) =>
-        ["FilmCraft", "Kdenlive", "Shotcut"].includes(row.app)
+        ["Concat", "FilmCraft", "Kdenlive", "Shotcut"].includes(row.app)
           ? { ...entry, performance: null }
           : // oracle-change: The ranking keeps MarkText's Linux grade, which the Typora guide leaves out.
             row.app === "MarkText" && entry.performance === null
@@ -709,8 +718,8 @@ it("counts a category that doesn’t apply as complete, not as missing", () => {
     });
 });
 
-// oracle-change: An empty column is left out until the first alternative has a grade in it. The original’s own grade is enough only for Overall and User feedback.
-it("shows a column once one of the alternatives has a grade in it", () => {
+// oracle-change: The original’s speed contributes to Overall even when no alternative was timed.
+it("shows the original’s speed beside an untimed alternative", () => {
   const headers = (view: ReturnType<typeof render>) =>
     view
       .getAllByRole("columnheader")
@@ -756,36 +765,19 @@ it("shows a column once one of the alternatives has a grade in it", () => {
   // oracle-change: Overall is there as soon as one app has a score, “so far” or not.
   // oracle-change: Photoshop’s user feedback grade is enough to show that column.
   // oracle-change: Compatibility shows with only the original’s grade in it.
-  expect(headers(empty)).toEqual([
-    "Overall",
-    "Features",
-    "Compatibility",
-    "User feedback",
-    "Development",
-  ]);
-  // oracle-change: The User feedback column is on show, so PhotoCraft says it has no grade there.
-  expect(cells(empty, "PhotoCraft").slice(2, 4)).toEqual([
+  expect(headers(empty)).toEqual([...gradeColumns]);
+  expect(cells(empty, "PhotoCraft").slice(2, 5)).toEqual([
+    "Not tested",
     "Not tested",
     "Not tested",
   ]);
-  expect(
-    empty.getByText(
-      // oracle-change: Some of these tests aren’t planned, so the line no longer says “yet”.
-      // oracle-change: PhotoCraft has a score “so far”, so Overall isn’t in this list.
-      // oracle-change: Compatibility and User feedback have columns now, so only the hidden Performance grade is named.
-      // oracle-change: User feedback counts now, so nothing is left to say about it.
-      "Only Adobe Photoshop has a performance grade.",
-    ),
-  ).toBeTruthy();
+  expect(cells(empty, "Adobe Photoshop")[3]).toContain("90");
+  expect(empty.container.textContent).not.toContain(
+    "Only Adobe Photoshop has a performance grade.",
+  );
   cleanup();
-  // Each column comes back with its first grade.
   expect(headers(table({ performance: null, feedback: null }))).toEqual([
-    "Overall",
-    "Features",
-    "Compatibility",
-    // oracle-change: Photoshop’s user feedback grade is enough to show that column.
-    "User feedback",
-    "Development",
+    ...gradeColumns,
   ]);
   cleanup();
   const all = table({});
@@ -1561,9 +1553,9 @@ it("keeps the opening-only label with the sample in the table and text edition",
   expect(gradesMarkdown(product, Array(6).fill(true))).toContain(
     "- Compatibility · B · 80/100 · " + sample,
   );
-  expect(
-    render(<GradeTable products={[product]} />).getByText(sample),
-  ).toBeTruthy();
+  const label = render(<GradeTable products={[product]} />).getByText(sample);
+  expect(label.closest(".sr-only, [hidden]")).toBeNull();
+  expect(label.closest("td")?.textContent).toContain("80");
 });
 
 it("says once which files a letter comes from", () => {
@@ -1913,6 +1905,14 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   const expectedBySlug: Record<string, string> = {
+    // oracle-change: Only the separate 2,400-page test grades GenOffice Docs.
+    word: "The table uses the illustrated Word test. We graded GenOffice Docs separately against LibreOffice Writer on a 2,400-page document. Writer keeps its Word test grade here.",
+    // oracle-change: The separate PDF jobs have their own grades outside the Acrobat table.
+    acrobat:
+      "The table uses the Acrobat test. We show ONLYOFFICE’s speed grade only in the separate test against PdfCraft.",
+    // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
+    excel:
+      "The table compares apps on a Mac. GenOffice Sheets and LibreOffice Calc also have separate Linux grades under Performance. Calc’s grade here comes from the Mac test.",
     // oracle-change: Univer was graded against GridCraft on Linux. GridCraft and LibreOffice Calc keep their Excel (Mac) grades, so the note names both Mac tests and the Linux one.
     "google-sheets":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Univer Sheets was tested on Linux, GridCraft and LibreOffice Calc on a Mac. GridCraft ran in both, and its grade comes from the Mac.",

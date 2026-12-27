@@ -5,8 +5,8 @@
       "t": "Vikunja im Test: Ist es 2027 eine gute Todoist-Alternative?"
     },
     "rev:vikunja:edition": {
-      "h": "26f0f3043e2c",
-      "t": "Im Dezember 2026 in einem Browser auf einem Mac getestet"
+      "h": "795bee6bb713",
+      "t": "Im Dezember 2026 in einem Browser auf einem Mac getestet. Das Freigabepanel wurde in einer selbst gehosteten Vikunja 2.9.1-Instanz unter Linux mit erfundenen lokalen Konten angesehen; es wurde kein Projekt freigegeben."
     },
     "rev:vikunja:intro": {
       "h": "5c7458b4abde",
@@ -145,20 +145,20 @@
       "t": "Kann ich ein Projekt in Vikunja teilen?"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "0e7e35a10708",
-      "t": "**Ja, aber die kostenlose Freigabe von Todoist reicht Ihnen vielleicht schon.** Bei Todoist können bis zu fünf Personen auf jedes von fünf persönlichen Projekten zugreifen. Zusätzlich gibt es fünf Teamprojekte.\n\nVikunja ist sinnvoll, wenn Ihnen das nicht mehr reicht oder Sie Ihre Aufgaben auf Ihrem eigenen Server verwalten möchten. Dort ist die Freigabe für beliebig viele Personen kostenlos. Wir selbst haben kein Projekt freigegeben.\n\nSie können Projekte für eine Person, ein Team oder über einen Link freigeben, der auch ohne Konto funktioniert. Sie entscheiden für jede Freigabe, ob die Person nur ansehen oder auch Aufgaben hinzufügen kann. Einen Link können Sie mit einem Passwort schützen oder löschen, um den Zugriff zu beenden.\n\n**Prüfen Sie den Tarif, wenn Sie das kostenpflichtige Hosting nutzen würden.** Mit dem €4-Tarif ist die Freigabe nur per Link möglich.\n\nDie Freigabe zwischen Konten gibt es ab €10 pro Monat für bis zu fünf Personen."
+      "h": "06d3cfeaffa7",
+      "t": "**Ja, aber die kostenlose Freigabe von Todoist reicht Ihnen vielleicht schon.** Bei Todoist können bis zu fünf Personen auf jedes von fünf persönlichen Projekten zugreifen, zusätzlich gibt es fünf Teamprojekte.\n\nVikunja ist sinnvoll, wenn Sie darüber hinauswachsen oder Ihre Aufgaben auf Ihrem eigenen Server haben möchten, wo die Freigabe für beliebig viele Personen kostenlos ist. Wir selbst haben kein Projekt freigegeben.\n\nSie können mit einer Person, mit einem Team oder über einen Link freigeben, der auch ohne Konto funktioniert. Sie entscheiden für jede Freigabe, ob die jeweilige Person nur ansehen kann oder auch Aufgaben hinzufügen kann, und Sie können einen Link mit einem Passwort schützen oder ihn löschen, um den Zugriff zu beenden. In unserer selbst gehosteten Linux-Instanz zeigte das Panel leere Benutzer- und Teamlisten und eine Schaltfläche zum Teilen per Link; wir haben keinen Link erstellt und nichts freigegeben.\n\n**Prüfen Sie den Tarif, wenn Sie das kostenpflichtige Hosting nutzen würden.** Mit dem €4-Tarif ist die Freigabe nur per Link möglich.\n\nDie Freigabe zwischen Konten gibt es ab €10 pro Monat für bis zu fünf Personen."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
+      "h": "a2d53a534aab",
+      "t": "Selbst gehostetes Vikunja 2.9.1 unter Linux, nur das Panel. Unser erfundenes „Seed swap“-Projekt; es wurde kein Projekt freigegeben."
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
       "h": "90f93832aaad",
       "t": "So funktioniert das Teilen"
     },
-    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
+    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
       "h": "9e5ff86cd85c",
       "t": "Die Limits von Todoist"
-    },
-    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
-      "h": "30564db99b42",
-      "t": "Die Preise von Vikunja"
     },
     "rev:vikunja:story:timeline-in-vikunja.heading": {
       "h": "19774c0b6c25",
@@ -404,14 +404,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:reviews/vikunja:Vikunja:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "Bei 300 Aufgaben in der Liste haben alle drei Apps unsere einzelnen Vorgänge normalerweise in weniger als einer Sekunde abgeschlossen. Das ist für einen fairen Vergleich in unserem Test zu schnell, daher gibt es keine Geschwindigkeitsbewertung."
-    },
-    "gr:reviews/vikunja:Vikunja:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
-    },
     "rev:vikunja:perf": {
       "h": "d2a9df8ac372",
       "t": "**Super Productivity öffnete das Projekt in 1,2 Sekunden, verglichen mit 2,8 bei Vikunja.** Das Neuladen dauerte etwa 2 Sekunden in Super Productivity und 2,8 in Vikunja. Sobald das Projekt geöffnet war, dauerten die acht Suchen in beiden Apps insgesamt etwa 1,8 Sekunden. Todoist begrenzt jedes Projekt auf 300 offene Aufgaben, sodass wir es nicht einbeziehen konnten."
@@ -435,6 +427,18 @@
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
       "t": "Wie wir die Aufgaben und jeden Durchgang gemessen haben"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[3]": {
+      "h": "30564db99b42",
+      "t": "Die Preise von Vikunja"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
+      "h": "85b25bb9b9ea",
+      "t": "Das Panel „Share this project“ von Vikunja für unser erfundenes „Seed swap“-Projekt, mit leeren Benutzer- und Teamlisten und einer Schaltfläche „Create a link share“"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.img[1].alt": {
+      "h": "eb537961d095",
+      "t": "Vikunjas Formular zur Link-Freigabe mit dem geöffneten Menü „Permission“ auf „Read only“, wobei auch „Read & write“ und „Admin“ zur Auswahl stehen, und ein leeres optionales Passwortfeld"
     }
   }
 }

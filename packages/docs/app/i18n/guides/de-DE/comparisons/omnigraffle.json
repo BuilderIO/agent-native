@@ -728,21 +728,13 @@
       "h": "00ce8159e51f",
       "t": "Alles zu OmniGraffle Standard und Pro"
     },
-    "gr:alternatives/omnigraffle:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "Die datierten Veröffentlichungen, die wir gefunden haben, betreffen Excalidraws Zeichenbibliothek und kostenpflichtigen Dienst. Für die kostenlose Web-App gibt es keine datierten Einträge."
-    },
-    "gr:alternatives/omnigraffle:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "Keine datierten Veröffentlichungen"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:Development.s": {
-      "h": "b57379e3c5fa",
-      "t": "Wir haben keine datierten Veröffentlichungen für Graphviz Online selbst gefunden, den hier verwendeten Web-Editor."
+      "h": "2ca086dbfb2c",
+      "t": "Wir haben ein März-Update von Graphviz Online bestätigt. Aktualisierungen des Web-Editors konnten wir in den anderen elf Monaten nicht verifizieren."
     },
     "gr:alternatives/omnigraffle:Graphviz Online:Development.st": {
-      "h": "987258b91c64",
-      "t": "Keine datierten Veröffentlichungen"
+      "h": "5f1009f86533",
+      "t": "Kein öffentlicher Eintrag"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
@@ -753,8 +745,8 @@
       "t": "Noch nicht testbar"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
-      "h": "6faf9950de38",
-      "t": "Wir haben Berichte zu Graphviz gefunden, aber keine aktuellen Erfahrungsberichte zum hier verwendeten Web-Editor."
+      "h": "e78565bbc1b0",
+      "t": "Wir haben 3 Berichte aus erster Hand über Graphviz Online gefunden. Eine Note braucht 10."
     },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.st": {
       "h": "a1854e1350e4",
@@ -775,6 +767,10 @@
     "cmp:omnigraffle:fb[1].q[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "cmp:omnigraffle:speed[Excalidraw]": {
+      "h": "9b19e8f36645",
+      "t": "Die Geschwindigkeitsnote von Excalidraw stammt aus unserem Sitzplan-Test mit tldraw. Beide Editoren liefen offline auf unseren eigenen Testseiten mit jeweils 3.240 Plätzen pro Diagramm. OmniGraffle war in diesem Test nicht dabei."
     }
   }
 }

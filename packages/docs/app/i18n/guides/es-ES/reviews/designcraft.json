@@ -25,16 +25,16 @@
       "t": "¿Qué tal se compara DesignCraft con InDesign?"
     },
     "rev:designcraft:body": {
-      "h": "600791bcc80e",
-      "t": "**La página resulta familiar en cuanto empiezas a colocar texto e imágenes.** Como en InDesign, dibujas marcos para decidir dónde va cada artículo y usas estilos de párrafo para mantener una tipografía uniforme."
+      "h": "458e4c2b1212",
+      "t": "Si usas InDesign, **los marcos de texto y los estilos de párrafo te resultarán familiares**. Dibuja un marco para cada columna y aplica un estilo para mantener el texto uniforme en toda la doble página."
     },
     "rev:designcraft:result": {
-      "h": "a3571e481d18",
-      "t": "Es fácil incorporar un cambio de última hora a una doble página. Vincula las columnas, añade un párrafo al principio y las últimas líneas pasarán solas a la columna siguiente."
+      "h": "db74585c6fb1",
+      "t": "Enlaza los marcos y una edición tardía puede fluir a la columna siguiente. También puedes mover una imagen por la página y ver cómo el texto se adapta a su alrededor."
     },
     "rev:designcraft:snag": {
-      "h": "07ec953fb9d1",
-      "t": "**Los libros requieren más atención.** Vincule los marcos a mano si tiene un número fijo de páginas. Puede ser difícil eliminar las páginas que DesignCraft añade automáticamente."
+      "h": "7bf8a991be11",
+      "t": "Para un libro con un número fijo de páginas, enlaza los marcos a mano. Las páginas que DesignCraft añade automáticamente pueden ser difíciles de eliminar."
     },
     "rev:designcraft:comparison": {
       "h": "5697d03daef4",
@@ -217,8 +217,8 @@
       "t": "Para un logotipo o un número de página que se repita, colócalo en una página principal. Muévelo una vez y el cambio se aplicará a todas las páginas que usen esa maquetación."
     },
     "rev:designcraft:story:styles.b[4].t[0]": {
-      "h": "737daa4e34fe",
-      "t": "**Lo que lleva tiempo es comprobar que todo encaje.** Si aumentas el tamaño de un titular, quizá tengas que mover una imagen o acortar el párrafo inicial para mantener el equilibrio de la primera página."
+      "h": "5d6eed8693ea",
+      "t": "Comprueba el ajuste después de cambiar un estilo. Un titular más grande puede dejar menos espacio para la imagen o el párrafo inicial."
     },
     "rev:designcraft:story:data-merge.heading": {
       "h": "8c3287592cb2",

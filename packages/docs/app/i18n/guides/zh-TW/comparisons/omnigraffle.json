@@ -728,21 +728,13 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard 和 Pro 的所有內容"
     },
-    "gr:alternatives/omnigraffle:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "我們找到的 Excalidraw 有日期的版本更新涵蓋繪圖程式庫和付費服務，但沒有免費網頁版的有日期紀錄。"
-    },
-    "gr:alternatives/omnigraffle:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "沒有有日期的版本更新"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:Development.s": {
-      "h": "b57379e3c5fa",
-      "t": "我們找不到 Graphviz Online 本身，也就是這裡使用的網頁編輯器，有日期的版本更新。"
+      "h": "2ca086dbfb2c",
+      "t": "我們確認了 Graphviz Online 在 3 月有更新。其他十一個月我們無法驗證網頁編輯器的更新。"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:Development.st": {
-      "h": "987258b91c64",
-      "t": "沒有有日期的版本更新"
+      "h": "5f1009f86533",
+      "t": "沒有公開記錄"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
@@ -753,8 +745,8 @@
       "t": "目前還無法測試"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
-      "h": "6faf9950de38",
-      "t": "我們找到一些關於 Graphviz 的使用心得，但沒有近期使用者描述這款網頁編輯器的體驗。"
+      "h": "e78565bbc1b0",
+      "t": "我們找到 3 份關於 Graphviz Online 的第一手回報。評級需要 10 份。"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.st": {
       "h": "a1854e1350e4",
@@ -775,6 +767,10 @@
     "cmp:omnigraffle:fb[1].q[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
+    },
+    "cmp:omnigraffle:speed[Excalidraw]": {
+      "h": "9b19e8f36645",
+      "t": "Excalidraw 的速度評級來自我們與 tldraw 進行的座位圖測試。兩款編輯器都是在我們自製的測試頁面中離線運行，每張圖表有 3,240 個座位。OmniGraffle 未包含在該測試中。"
     }
   }
 }

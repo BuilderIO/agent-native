@@ -265,12 +265,12 @@
       "t": "OpenPencil com três designs lado a lado na tela: um programa de exposição, um pôster e um ingresso, todos exibindo a gravura de Hokusai do Monte Fuji. O mod opcional Export sets adiciona à direita o botão PNG 1×, 2×, 3× e SVG."
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "1618cde744e9",
-      "t": "Um cartão Weekend ferry inventado no OpenPencil. O distintivo laranja Boarding fica azul e desfaz de volta para laranja, depois o distintivo e seu rótulo são arrastados para a direita e de volta."
+      "h": "621c5cce1b39",
+      "t": "Um cartão Weekend ferry inventado no OpenPencil. O selo laranja Boarding e seu rótulo são arrastados para a direita, passando pelo botão Book seats, e de volta ao seu lugar inicial."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "1618cde744e9",
-      "t": "Um cartão Weekend ferry inventado no OpenPencil. O distintivo laranja Boarding fica azul e desfaz de volta para laranja, depois o distintivo e seu rótulo são arrastados para a direita e de volta."
+      "h": "621c5cce1b39",
+      "t": "Um cartão Weekend ferry inventado no OpenPencil. O selo laranja Boarding e seu rótulo são arrastados para a direita, passando pelo botão Book seats, e de volta ao seu lugar inicial."
     },
     "alt:figma:app:openpencil.slides[2].alt": {
       "h": "0bf34024dfb1",
@@ -541,20 +541,20 @@
       "t": "para equipes que querem um servidor de design de código aberto e protótipos"
     },
     "orig:figma:perf.summary": {
-      "h": "366dd32ef431",
-      "t": "Se você alterna entre arquivos grandes o dia todo, **o FigCraft economiza mais tempo ao abri-los**. Nosso design abriu em cerca de 1.5 segundos no FigCraft e 12.6 no OpenPencil.\n\nO FigCraft também copiou a página mais rápido, mas a diferença foi menor na exportação para PNG. O Figma e o Agent-Native Design não participaram deste teste."
+      "h": "6799b1c35d63",
+      "t": "**O FigCraft foi o mais rápido nas três tarefas.** Abrir o design levou 1.6 segundos no FigCraft, 8.6 no Agent-Native Design e 12.7 no OpenPencil.\n\nCopiar 70 objetos levou 0.6 segundos no FigCraft, 4.5 no OpenPencil e 21.8 no Agent-Native Design, que nós fazemos. Exportar um PNG foi mais próximo, de 1.3 a 2 segundos.\n\nO Design já tinha salvado todas as 70 cópias quando terminou de desenhá-las. Salvar manualmente depois levou mais 7.5 segundos no FigCraft e 14.2 no OpenPencil, incluindo nossas escolhas na janela de salvar."
     },
     "orig:figma:perf.scope": {
-      "h": "4caf44f3fb55",
-      "t": "Tempos medianos para três tarefas em um design · 25 de dezembro de 2026"
+      "h": "a79e53c3fd9d",
+      "t": "Tempos medianos para três tarefas em um design · 26 de dezembro de 2026"
     },
     "orig:figma:perf.method": {
-      "h": "c44c71bc7fdc",
-      "t": "Cronometramos o OpenPencil 0.18.0 (seu aplicativo para Mac) e o FigCraft 0.20.0 (no Chrome 159) em 25 de dezembro de 2026, no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2), sem conexão com a internet. Usamos um design com 9,704 camadas e 36 imagens, então arquivos pequenos podem parecer mais próximos. O FigCraft foi executado a partir de uma cópia local, por isso os tempos não incluem o carregamento do aplicativo da web. Cada aplicativo realizou cada tarefa três vezes. Os tempos de abertura do OpenPencil foram bem diferentes entre si, então ambos os aplicativos abriram o design mais duas vezes. Consideramos o tempo do meio. Cada aplicativo recebe um décimo de segundo por tarefa, sem dedução."
+      "h": "e28a55358de8",
+      "t": "Em 26 de dezembro de 2026, executamos o FigCraft 0.20.0 e o Agent-Native Design (a1d352b14d74) localmente no Chrome 159 e o OpenPencil 0.18.0 como um app para Mac. Os três rodaram offline no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Adicionamos separadamente o componente de navegador de que o Design precisa para exportar PNG. Os tempos não incluem o carregamento do app web.\n\nEste era um design com 9,704 camadas e 36 imagens. Arquivos pequenos podem parecer muito mais próximos. Usamos o tempo do meio entre três medições para cada tarefa e permitimos um décimo de segundo por tarefa. O Figma não estava neste teste.\n\nA abertura foi do momento em que entregamos o arquivo até todos os 70 objetos visíveis poderem ser vistos. Incluímos a espera pelo Fit no Design, o fechamento do relatório de importação no FigCraft e a ocultação dos painéis no OpenPencil. As imagens do FigCraft apareceram com até 0.84 segundos de intervalo durante a abertura. Contar o término mais cedo possível não mudou nenhuma das três notas.\n\nPara copiar, removemos cinco objetos ocultos e desbloqueamos o restante primeiro. Cronometramos o Cmd+D até as cópias serem desenhadas e utilizáveis, e depois conferimos os arquivos salvos. O Design moveu a visualização, deixando algumas cópias fora da tela. Quando reabrimos o quadro com zoom de 2%, alguns objetos pareciam em branco até selecionarmos todos os 140. Em dois testes locais anteriores, a versão 7b3da0bac267 do Design salvou apenas 58 e 57 das 70 cópias. A nova versão salvou todas as 70 cópias todas as vezes.\n\nPara exportar, adicionamos a espera pela janela de exportação e a espera pelo PNG finalizado. O OpenPencil relatou cinco faces de fonte ausentes ou substituídas. O FigCraft aproximou alguns estilos de linha e filtros e não desenhou dois pequenos brilhos fora do quadro exportado."
     },
     "orig:figma:perf.limits": {
-      "h": "3a7538203c91",
-      "t": "A abertura começa quando entregamos o arquivo (19.6 MB, 36 imagens) e termina quando a página está completamente desenhada. A duplicação começa ao pressionar Cmd+D e termina quando as duas cópias estão desenhadas e nada mais muda na janela. A exportação soma duas esperas: do clique em Export até a janela de exportação do aplicativo aparecer e do clique para salvar até o arquivo ser gravado. A primeira abertura do OpenPencil levou 15.8 segundos; as quatro seguintes, de 12.4 a 12.7. O OpenPencil substituiu cinco fontes que não estavam no Mac. O FigCraft aproximou alguns estilos de linha vetorial e filtros de imagem. Cinco dos 75 objetos do design estão ocultos. O OpenPencil também os duplica; o FigCraft não os inclui. O FigCraft também teria ignorado 23 objetos bloqueados, então os desbloqueamos antes, fora do tempo cronometrado. Uma pessoa avaliou imagens da página inteira e de cinco quadros nos dois aplicativos, sem saber os tempos. Pelas imagens, nada estava faltando. Cronometramos usando imagens da janela. As imagens do FigCraft apareceram com até 0.9 segundos de diferença durante a abertura do arquivo, então talvez ele tenha terminado um pouco antes do tempo registrado. Considerando o primeiro momento possível, as duas letras continuam iguais. Seja qual for a única rodada que excluímos, o FigCraft é mais rápido nas três tarefas e as duas letras continuam iguais. Conferimos se o aplicativo estava em primeiro plano antes das nossas ações, mas não gravamos a tela durante todo o processo, então uma interrupção breve pode ter passado despercebida."
+      "h": "eef2ac39e4b0",
+      "t": "Testamos um design em um Mac. O FigCraft e o Agent-Native Design rodaram localmente no Chrome, e o OpenPencil rodou como um app para Mac. Não cronometramos o Figma."
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -705,12 +705,12 @@
       "t": "Fórum Open Source Design, 2026"
     },
     "cmp:figma:trial.summary": {
-      "h": "366dd32ef431",
-      "t": "Se você alterna entre arquivos grandes o dia todo, **o FigCraft economiza mais tempo ao abri-los**. Nosso design abriu em cerca de 1.5 segundo no FigCraft e 12.6 no OpenPencil.\n\nO FigCraft também copiou a página mais rápido, mas a diferença foi menor na exportação PNG. O Figma e o Agent-Native Design não fizeram parte deste teste."
+      "h": "6799b1c35d63",
+      "t": "**O FigCraft foi o mais rápido nas três tarefas.** Abrir o design levou 1.6 segundos no FigCraft, 8.6 no Agent-Native Design e 12.7 no OpenPencil.\n\nCopiar 70 objetos levou 0.6 segundos no FigCraft, 4.5 no OpenPencil e 21.8 no Agent-Native Design, que nós fazemos. Exportar um PNG foi mais próximo, de 1.3 a 2 segundos.\n\nO Design já tinha salvado todas as 70 cópias quando terminou de desenhá-las. Salvar manualmente depois levou mais 7.5 segundos no FigCraft e 14.2 no OpenPencil, incluindo nossas escolhas na janela de salvar."
     },
     "cmp:figma:trial.method": {
-      "h": "b529d4143ca6",
-      "t": "Cronometramos o OpenPencil 0.18.0 (seu app para Mac) e o FigCraft 0.20.0 (no Chrome 159) em Dec 25, 2026, no mesmo Mac mini (M4, 10 cores, 16 GB de memória, macOS 26.6.2), sem conexão com a internet. Usamos um design com 9,704 camadas e 36 imagens, então arquivos pequenos podem ter tempos mais próximos. O FigCraft foi executado a partir de uma cópia local, por isso os tempos não incluem o carregamento do app web. Cada app executou cada tarefa três vezes. Os tempos de abertura do OpenPencil variaram bastante, então os dois apps abriram o design mais duas vezes. Consideramos o tempo intermediário. Cada app recebe um décimo de segundo por tarefa, sem desconto. A abertura começa ao entregar o arquivo (19.6 MB, 36 imagens) e termina quando a página está completamente desenhada. A duplicação começa em Cmd+D e termina quando as duas cópias estão desenhadas e nada mais muda na janela. A exportação soma duas esperas: de Export até a janela de exportação aparecer e do clique em salvar até o arquivo ser gravado. A primeira abertura do OpenPencil levou 15.8 segundos; as quatro seguintes, de 12.4 a 12.7. O OpenPencil substituiu cinco fontes que não estavam no Mac. O FigCraft aproximou alguns estilos de linha vetorial e filtros de imagem. Cinco dos 75 objetos do design estão ocultos. O OpenPencil também os duplica; o FigCraft os exclui. O FigCraft também teria ignorado 23 objetos bloqueados, então os desbloqueamos antes, fora do período cronometrado. Uma pessoa avaliou imagens da página inteira e de cinco quadros nos dois apps, sem saber os tempos. Pelo que mostram as imagens, nada estava faltando. Cronometramos usando imagens da janela. As imagens do FigCraft apareceram com até 0.9 segundo de diferença durante a abertura do arquivo, então talvez ele tenha terminado um pouco antes do que o tempo indica. Considerando o primeiro momento possível, as duas letras continuam iguais. Independentemente de qual rodada única excluirmos, o FigCraft é mais rápido nas três tarefas e as duas letras continuam iguais. Confirmamos que o app estava em primeiro plano antes das ações, mas não gravamos a tela durante todo o processo, então uma breve interrupção pode ter passado despercebida."
+      "h": "e28a55358de8",
+      "t": "Em 26 de dezembro de 2026, executamos o FigCraft 0.20.0 e o Agent-Native Design (a1d352b14d74) localmente no Chrome 159 e o OpenPencil 0.18.0 como um app para Mac. Os três rodaram offline no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Adicionamos separadamente o componente de navegador de que o Design precisa para exportar PNG. Os tempos não incluem o carregamento do app web.\n\nEste era um design com 9,704 camadas e 36 imagens. Arquivos pequenos podem parecer muito mais próximos. Usamos o tempo do meio entre três medições para cada tarefa e permitimos um décimo de segundo por tarefa. O Figma não estava neste teste.\n\nA abertura foi do momento em que entregamos o arquivo até todos os 70 objetos visíveis poderem ser vistos. Incluímos a espera pelo Fit no Design, o fechamento do relatório de importação no FigCraft e a ocultação dos painéis no OpenPencil. As imagens do FigCraft apareceram com até 0.84 segundos de intervalo durante a abertura. Contar o término mais cedo possível não mudou nenhuma das três notas.\n\nPara copiar, removemos cinco objetos ocultos e desbloqueamos o restante primeiro. Cronometramos o Cmd+D até as cópias serem desenhadas e utilizáveis, e depois conferimos os arquivos salvos. O Design moveu a visualização, deixando algumas cópias fora da tela. Quando reabrimos o quadro com zoom de 2%, alguns objetos pareciam em branco até selecionarmos todos os 140. Em dois testes locais anteriores, a versão 7b3da0bac267 do Design salvou apenas 58 e 57 das 70 cópias. A nova versão salvou todas as 70 cópias todas as vezes.\n\nPara exportar, adicionamos a espera pela janela de exportação e a espera pelo PNG finalizado. O OpenPencil relatou cinco faces de fonte ausentes ou substituídas. O FigCraft aproximou alguns estilos de linha e filtros e não desenhou dois pequenos brilhos fora do quadro exportado."
     },
     "cmp:figma:qa[0][0]": {
       "h": "a02f05531b88",
@@ -788,14 +788,6 @@
       "h": "feb3d9a7b8e6",
       "t": "Servidor MCP local do OpenPencil"
     },
-    "gr:alternatives/figma:Agent-Native Design:Performance.s": {
-      "h": "14c0a670aa49",
-      "t": "O Agent-Native Design exportou nossa imagem de teste, mas quando duplicou 70 objetos, algumas cópias não foram salvas (58 de 70 na primeira tentativa, 57 na segunda). Isso deixou apenas duas tarefas para comparar, e uma nota de velocidade precisa de três."
-    },
-    "gr:alternatives/figma:Agent-Native Design:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sem nota"
-    },
     "gr:alternatives/figma:Agent-Native Design:User feedback.s": {
       "h": "6c055688d199",
       "t": "Não encontramos relatos recentes em primeira mão de pessoas de fora da equipe do Agent-Native."
@@ -805,20 +797,12 @@
       "t": "Relatos insuficientes"
     },
     "gr:alternatives/figma:Figma:Performance.s": {
-      "h": "98bfb9f72a50",
-      "t": "Cronometramos o FigCraft e o OpenPencil sem conexão com a internet. O Figma salva arquivos online, então o tempo dele incluiria os servidores e sua conexão."
+      "h": "75492a9ac3b9",
+      "t": "Cronometramos o FigCraft, o OpenPencil e o Agent-Native Design sem conexão com a internet. O Figma salva seus arquivos online, então seu tempo incluiria seus servidores e sua conexão."
     },
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "Verificamos menos de 10 opiniões em primeira mão sobre o editor de design OpenPencil, então não atribuímos nota ao feedback dos usuários."
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Relatos insuficientes"
     }
   }
 }

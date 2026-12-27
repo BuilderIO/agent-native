@@ -9,6 +9,15 @@ export const clipSlide = (clip: StudyClip): GuideSlide => ({
   clip,
 });
 
+export const hexDictation: StudyClip = {
+  src: "/store-preview/guides/wispr-flow/hex-dictation-clip.mp4?v=3d05269104",
+  poster:
+    "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=cde852495f",
+  width: 1280,
+  height: 800,
+  alt: "Hex dictating the test passage into a blank document on Linux.",
+};
+
 export const excalidrawPlan: StudyClip = {
   src: "/store-preview/apps/excalidraw-clip.mp4?v=9d0694b9b6",
   poster: "/store-preview/apps/excalidraw-clip.webp?v=cdcca68efa",
@@ -235,11 +244,11 @@ export const memosExplore: StudyClip = {
 };
 
 export const openpencilCard: StudyClip = {
-  src: "/store-preview/apps/openpencil-clip.mp4?v=3aa80ade7c",
-  poster: "/store-preview/apps/openpencil-clip.webp?v=6342b06744",
+  src: "/store-preview/apps/openpencil-clip.mp4?v=2ab7108c8b",
+  poster: "/store-preview/apps/openpencil-clip.webp?v=7b78c6fb3c",
   width: 1280,
   height: 800,
-  alt: "A made-up Weekend ferry card in OpenPencil. The orange Boarding badge turns blue and undoes back to orange, then the badge and its label are dragged to the right and back.",
+  alt: "A made-up Weekend ferry card in OpenPencil. The orange Boarding badge and its label are dragged to the right past the Book seats button, then back to their starting place.",
 };
 
 export const markmapTree: StudyClip = {
@@ -465,11 +474,11 @@ export const t3Compose: StudyClip = {
 };
 
 export const audacityPlay: StudyClip = {
-  src: "/store-preview/apps/audacity-clip.mp4?v=04329ee938",
-  poster: "/store-preview/apps/audacity-clip.webp?v=6f58f0a182",
+  src: "/store-preview/apps/audacity-clip.mp4?v=4f5295cda0",
+  poster: "/store-preview/apps/audacity-clip.webp?v=d3126ebffd",
   width: 1280,
   height: 800,
-  alt: "A track of short made-up tones in Audacity. The playhead moves across the zoomed waveform while the level meter rises, then playback stops and returns to the start.",
+  alt: "A spoken sentence in Audacity 4 with one word highlighted from 1.18 to 1.74 seconds. A smooth wipe replaces the selected word with a solid 1,000 Hz sine tone block, then restores the spoken waveform. Cropped.",
 };
 
 export const braveScroll: StudyClip = {
@@ -625,6 +634,31 @@ export const svgeditCampground: StudyClip = {
   alt: "A made-up campsite drawing in SVG-Edit 7.5.0. The large green tent is selected and moves right, toward the lake, then back to its place.",
 };
 
+export const opencodeMention: StudyClip = {
+  src: "/store-preview/apps/opencode-clip.mp4?v=490c6cecb3",
+  poster: "/store-preview/apps/opencode-clip.webp?v=5776948e92",
+  width: 1280,
+  height: 800,
+  alt: "OpenCode desktop app with a made-up ferry project open. Typing @src in the message box opens a picker listing the src folder and two made-up TypeScript files.",
+};
+
+export const thunderbirdOrders: StudyClip = {
+  src: "/store-preview/guides/thunderbird/thunderbird-orders-clip.mp4?v=5bd87fda67",
+  poster:
+    "/store-preview/guides/thunderbird/thunderbird-orders-clip.webp?v=475f28645f",
+  width: 1280,
+  height: 800,
+  alt: "Thunderbird with an invented Orders folder. Order is already in the Quick Filter and 24 messages are selected. Tag 1 Important turns the selected rows red, then Remove All Tags clears every tag on the selection and restores the blue rows.",
+};
+
+export const helioScale: StudyClip = {
+  src: "/store-preview/guides/helio/helio-scale-clip.mp4?v=59dd660e50",
+  poster: "/store-preview/guides/helio/helio-scale-clip.webp?v=6abd81f879",
+  width: 1280,
+  height: 800,
+  alt: "In Morning Tune, choosing C Phrygian changes the highlighted rows on Helio's piano roll. Apply closes the dialog and Undo restores C Ionian.",
+};
+
 export const shotcutTracking: StudyClip = {
   src: "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4?v=fac3e84cf4",
   poster:
@@ -643,12 +677,29 @@ export const shotcutVertical: StudyClip = {
   alt: "Shotcut fifteen-second vertical export of an invented ferry clip.",
 };
 
+export const qcadMove: StudyClip = {
+  src: "/store-preview/guides/qcad-review/qcad-move-clip.mp4?v=7295403dd0",
+  poster: "/store-preview/guides/qcad-review/qcad-move-clip.webp?v=aa1fe798b3",
+  width: 1280,
+  height: 800,
+  alt: "In QCAD, 14 selected parts of a bracket move 120 units to the right with @120,0. Undo returns them to the starting position.",
+};
+
+export const marktextHandle: StudyClip = {
+  src: "/store-preview/guides/marktext/marktext-handle-clip.mp4?v=1f93cfe560",
+  poster:
+    "/store-preview/guides/marktext/marktext-handle-clip.webp?v=1870c0101d",
+  width: 1280,
+  height: 800,
+  alt: "In MarkText, the right-edge handle moves Menu cards above Poster run and back, with Bluefin Cafe and 120 prints following the row.",
+};
+
 export const zettlrSearchClip: StudyClip = {
   src: "/store-preview/guides/zettlr/zettlr-search-clip.mp4?v=a7e208a069",
   poster: "/store-preview/guides/zettlr/zettlr-search-clip.webp?v=bbfc76bd88",
   width: 1280,
   height: 800,
-  alt: "Zettlr search across invented ferry notes with results listed.",
+  alt: "Zettlr searching invented Mountain Lakes notes for mountain. The results list matches across chapters, and picking one opens that chapter at the match.",
 };
 
 export const ghosttySearchClip: StudyClip = {
@@ -978,4 +1029,22 @@ export const effectcraftTilt3d: StudyClip = {
   width: 1280,
   height: 800,
   alt: "EffectCraft’s 3D Showcase sample with its camera, lights and cards listed in the timeline. The title, reading Classic 3D, tips fifteen degrees on its X axis and back.",
+};
+
+export const immichLandscapes: StudyClip = {
+  src: "/store-preview/guides/immich/immich-landscapes-clip.mp4?v=2e01c9779c",
+  poster:
+    "/store-preview/guides/immich/immich-landscapes-clip.webp?v=0be8033941",
+  width: 1280,
+  height: 800,
+  alt: "Immich's Landscapes album with 13 photos in a grid. The first photo, white houses above a green coast, opens full-screen, then steps to a dusky valley and a misty heath before returning to the grid.",
+};
+
+export const librecadIsland: StudyClip = {
+  src: "/store-preview/guides/librecad/librecad-island-clip.mp4?v=c8f67ee3ad",
+  poster:
+    "/store-preview/guides/librecad/librecad-island-clip.webp?v=decf111c91",
+  width: 1280,
+  height: 800,
+  alt: "LibreCAD floor plan of a made-up studio. Window Zoom boxes the kitchen island, showing its 2410 dimension, then Auto Zoom returns to the full plan.",
 };

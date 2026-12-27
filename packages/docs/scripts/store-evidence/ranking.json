@@ -45,6 +45,7 @@
     }
   ],
   "speedGrades": [
+    "amplitude",
     "todoist",
     "apple-notes",
     "photoshop",
@@ -78,10 +79,12 @@
     "substance-3d-designer",
     "lucidchart",
     "notion",
+    "onenote",
     "substance-3d-painter",
     "final-cut-pro",
     "sibelius",
     "dropbox",
+    "google-photos",
     "outlook",
     "typora",
     "after-effects",

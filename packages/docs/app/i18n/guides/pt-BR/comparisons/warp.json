@@ -193,12 +193,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:warp:app:ghostty.rev.q[2].text": {
-      "h": "7c14d6207b81",
-      "t": "Eu adoraria usar o Ghostty, mas ele renderiza fontes tão feias em monitores externos que é impossível de usar"
+      "h": "7320f10faccb",
+      "t": "Eu gostava muito do ghostty, mas tive que voltar para o iTerm porque (para minha surpresa) o ghostty não tinha scrollback persistente, nem suporte a tmux, nem (acho) o daemon em segundo plano que mantém o app de UI do iTerm independente das suas sessões de shell e torna a reinicialização não disruptiva."
     },
     "alt:warp:app:ghostty.rev.q[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "3de26845a16d",
+      "t": "Lobsters, 2026"
     },
     "alt:warp:app:ghostty.rev.qa[0].q": {
       "h": "f0c2509166df",
@@ -715,6 +715,22 @@
     "gr:alternatives/warp:iTerm2:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Relatos insuficientes"
+    },
+    "alt:warp:app:ghostty.rev.q[3].text": {
+      "h": "7c14d6207b81",
+      "t": "Eu adoraria usar o Ghostty, mas ele renderiza fontes de um jeito tão feio em monitores externos que é impossível de usar"
+    },
+    "alt:warp:app:ghostty.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:warp:fb[1].q[4].text": {
+      "h": "7320f10faccb",
+      "t": "Eu gostava muito do ghostty, mas tive que voltar para o iTerm porque (para minha surpresa) o ghostty não tinha scrollback persistente, nem suporte a tmux, nem (acho) o daemon em segundo plano que mantém o app de UI do iTerm independente das suas sessões de shell e torna a reinicialização não disruptiva."
+    },
+    "cmp:warp:fb[1].q[4].source": {
+      "h": "3de26845a16d",
+      "t": "Lobsters, 2026"
     }
   }
 }

@@ -35,7 +35,7 @@ const enUS = {
       "google-docs":
         "Use WordCraft for tracked changes when reviewers take turns. Version 0.21.0 has no live coauthoring, so keep Google Docs if you write together in real time.",
       outlook:
-        "MailCraft brings mail, appointments, contacts and tasks into one window. This edition opens an offline sample inbox, so you can explore the layout without connecting your account.",
+        "MailCraft brings mail, appointments, contacts and tasks into one window. The browser edition opens an offline sample inbox, so you can explore the layout without connecting your account. On a Mac, Get builds the Mac edition.",
       figma:
         "Open an existing Figma file in OpenPencil. Use FigCraft to link two screens into a clickable prototype before moving a shared library.",
       "google-photos":
@@ -695,6 +695,24 @@ const enUS = {
       },
     },
     listing: {
+      hex: {
+        overview:
+          "Dictate a message or a draft on an Apple silicon Mac running macOS 15 or later.\n\nOn our Mac, Hex automatically downloaded about 733 MB of speech model files the first time we opened it. The 49.8 MB app is separate. Once the models are ready, you can dictate offline.\n\nThe demo shows Hex on Linux.",
+        features: {
+          "0": "Paste dictated text at the cursor",
+          "1": "Remove filler words",
+          "2": "Add names to your vocabulary",
+        },
+      },
+      meetily: {
+        overview:
+          "Meetily Community requires an Apple silicon Mac. When you click Get, Desktop asks before downloading the app (48.1 MB) from Zackriya Solutions and five model files (3.41 GB total) from Hugging Face. Parakeet transcribes recordings and Qwen creates summaries on your Mac.\n\nFor a recording in Downloads or on your Desktop, open Meetily first. In Agent-Native, choose “Copy recording to Meetily”, then import the copy in Meetily.\n\nCheck names and deadlines against the transcript before sharing your notes. The pictures show the Linux edition.",
+        features: {
+          "0": "Transcribe recorded meetings",
+          "1": "Search the transcript",
+          "2": "Summarize a call locally",
+        },
+      },
       opendesign: {
         overview:
           "Review a prototype in a local build of OpenDesign and leave questions on individual elements.",
@@ -924,7 +942,7 @@ const enUS = {
       "notecraft-find-broken-links":
         "Find links to missing pages in the part of your notebook you’re searching.",
       "mailcraft-split-inbox":
-        "Try Direct and Lists tabs in MailCraft’s sample inbox. You can import saved .eml and .mbox files, but you can’t connect a live inbox here.",
+        "Try Direct and Lists tabs in MailCraft’s sample inbox. On a Mac, quit MailCraft before adding this mod; it rebuilds the app. You can import saved .eml and .mbox files in the browser edition, but you can’t connect a live inbox here.",
       "mailcraft-check-audience":
         "Highlight recipients added since the previous reply alongside external and lookalike checks on Reply All.",
       "figcraft-explode-layers":
@@ -1325,6 +1343,8 @@ const enUS = {
     scrollMod: "Make scrollbars easier to grab.",
     craftTagline: "Open source {{product}} alternative",
     summaries: {
+      hex: "Turn speech into text offline with Hex.",
+      meetily: "Turn a meeting recording into a transcript and summary.",
       opendesign: "Pin feedback to individual parts of a prototype.",
       pireel: "Trim clips, add captions and export an MP4.",
       presenton: "Draft slides by hand or with an AI model you choose.",
@@ -1371,7 +1391,8 @@ const enUS = {
       materialcraft: "Build repeating textures for 3D models with blocks.",
       solidcraft: "Design parts for 3D printing from measured sketches.",
       notecraft: "Take notes and sketch. Your pages stay inside the app.",
-      mailcraft: "Try sample mail, or import saved .eml and .mbox files.",
+      mailcraft:
+        "Try sample mail, or import saved .eml and .mbox files. On a Mac, Get builds the Mac edition.",
       artcraft: "Create images and video with AI.",
       anicraft: "Animate 2D vector artwork.",
       fontcraft: "Browse, compare and organize fonts.",
@@ -4433,7 +4454,7 @@ const enUS = {
     lightroomClassicGrade:
       "darktable earned a C, and Lightroom Classic, RawTherapee and LightCraft a D. darktable was quickest at brightening the photos, and Lightroom Classic at exporting them. Lightroom Classic took the longest to show a new folder, RawTherapee the longest to brighten the photos, and LightCraft by far the longest to export them.",
     designAppsTimed:
-      "Our speed grades for FigCraft and OpenPencil compare those two apps only, with one large design of 9,704 layers. With a small file, they may feel much closer. FigCraft ran in the browser from a copy on a Mac, so its times don’t include loading the web app. Figma and Agent-Native Design weren’t in that test.",
+      "We timed FigCraft, OpenPencil and our own Agent-Native Design on one design with 9,704 layers. Smaller files may feel much closer. We ran both web apps locally, so their times exclude loading the apps. We didn’t time Figma.",
     taskAppsTimed:
       "We timed Super Productivity and Vikunja in Chrome on the same Mac with 3,000 tasks. Todoist limits each project to 300 open tasks.",
     whiteboardAppsTimed:
@@ -4445,7 +4466,7 @@ const enUS = {
     databaseAppsTimed:
       "Our speed grades for drawDB and ChartDB compare those two apps only, with one made-up database of 2,000 tables. Both ran in the browser from copies on a Mac. dbdiagram.io wasn’t in that test.",
     mailAppsTimed:
-      "Our speed grades for MailCraft and Thunderbird compare those two apps only, on Linux, with 100,000 made-up messages. We timed MailCraft’s desktop app, not the web edition that Get installs. Outlook wasn’t in that test.",
+      "Our speed grades for MailCraft and Thunderbird compare those two apps only, on Linux, with 100,000 made-up messages. We timed MailCraft’s desktop app on Linux. Outlook wasn’t in that test.",
     noteAppsTimed:
       "Our speed grades for AppFlowy and AFFiNE compare those two apps only, with long made-up documents on the same Mac. Notion wasn’t in that test.",
   },

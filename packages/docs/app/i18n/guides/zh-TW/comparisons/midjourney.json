@@ -537,8 +537,8 @@
       "t": "**想快速發想時，請使用 Midjourney**，例如製作書封或投影片插圖，只要輸入一句話，不必設定模型。\n\n**想根據提示製圖，並逐步修整局部時，請選擇 InvokeAI。** 它的 Generate 面板以表單呈現，Model Manager 也會幫您安裝入門模型。\n\n**如果要為一系列產品照片套用相同處理方式，請選擇 ComfyUI。** 您可以儲存處理步驟、修改其中一個部分，然後再次執行。\n\n只要您提供本機模型和足夠的記憶體（Mac 建議至少 16 GB），這兩款本機工具都會將客戶照片留在您的電腦上。取消前，請先重做一張實際使用的圖片。"
     },
     "cmp:midjourney:method": {
-      "h": "6b91aaf2ad9f",
-      "t": "我們檢查了三款應用程式的文件，也閱讀了使用者的親身經驗。我們無法確認 Midjourney 支援哪些電腦。InvokeAI 的項目取自其 7.0.1 版文件。我們用該應用程式生成了圖片，但沒有測試表格中的功能。我們沒有購買 Midjourney 方案，也沒有測試任何應用程式遵循提示詞或參考圖片的程度。由於無法在 Midjourney 中確認圖片變化功能，我們沒有將它列入功能表。Get 會安裝經修改的 ComfyUI 0.49.0 版本，我們沒有測試這個版本。我們在 2026 年 12 月 24 日，使用配備 16 GB 記憶體的 Mac，並在同一台 Mac 上執行模型，生成了 InvokeAI 的水壺圖片。完成的 Midjourney 圖片是 Dennis Sylvester Hurd 和 Chikorita 分享的範例。\n\n最後更新於 2026 年 12 月。"
+      "h": "1400b0d08d22",
+      "t": "我們檢查了三個應用程式的文件，並閱讀了第一手說明。2026 年 12 月 26 日，我們檢查了 ClickUp 的硬體比較和 Zapier 的 Midjourney 網頁應用程式指南。我們沒有測試個別的瀏覽器或作業系統。InvokeAI 的各列來自它的 7.0.1 版文件。我們用這個應用程式做了圖片，但沒有測試表格中的功能。我們沒有買 Midjourney 方案，也沒有測試任何應用程式多緊貼提示或參考圖片。對一張圖片做變體，我們留在了功能表格之外，因為我們無法在 Midjourney 中檢查這一點。Get 安裝的是我們沒有測試過的 ComfyUI 0.49.0 修改副本。2026 年 12 月 24 日，我們在配備 16 GB 記憶體的 Mac 上，用同一台 Mac 上的模型做了 InvokeAI 的水壺圖片。完成的 Midjourney 圖片是 Dennis Sylvester Hurd 和 Chikorita 分享的範例。\n\n最後更新 2026 年 12 月。"
     },
     "cmp:midjourney:row:pictures-from-a-description.note": {
       "h": "4d684e8dd2cf",
@@ -589,8 +589,8 @@
       "t": "ComfyUI 可以透過指令碼操作。Midjourney 的條款不允許自動輸入，因此指令碼無法代您操作。在 InvokeAI 中，工作流程可以為集合中的每個項目重複相同步驟。"
     },
     "cmp:midjourney:row:works-on-any-computer.note": {
-      "h": "41b4e2f5b290",
-      "t": "我們查閱的 Midjourney 說明頁面沒有說明其網站支援哪些電腦或瀏覽器。ComfyUI 建議 Mac 桌面應用程式至少配備 16 GB 記憶體；該應用程式需要 Apple 晶片，且至少要有 8 GB 記憶體。InvokeAI 可在 macOS 14 或更新版本上執行，所有配備 Apple 晶片的 Mac 都能使用，建議配備至少 16 GB 記憶體。"
+      "h": "8b4e5e9f31b6",
+      "t": "Midjourney 在它的伺服器上製作圖片，所以你可以用沒有強大顯示卡的網頁瀏覽器。ComfyUI 為它的 Mac 桌面應用程式建議至少 16 GB 記憶體，該程式需要 Apple 晶片和至少 8 GB。InvokeAI 在 macOS 14 或更新版上運行，全部 Apple silicon Mac 都可以，建議 16 GB 以上記憶體。"
     },
     "cmp:midjourney:row:work-offline.note": {
       "h": "67e812d30e05",
@@ -755,22 +755,6 @@
     "gr:alternatives/midjourney:ComfyUI:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
-    },
-    "gr:alternatives/midjourney:Midjourney:Features.s": {
-      "h": "6a993cac6cf6",
-      "t": "我們比較的 14 項 Midjourney 功能中有五項無法確認，所以它沒有功能評級。"
-    },
-    "gr:alternatives/midjourney:Midjourney:Features.st": {
-      "h": "f83d298e6751",
-      "t": "未評級"
-    },
-    "gr:alternatives/midjourney:Midjourney:Overall.s": {
-      "h": "6a993cac6cf6",
-      "t": "我們比較的 14 項 Midjourney 功能中有五項無法確認，所以它沒有功能評級。"
-    },
-    "gr:alternatives/midjourney:Midjourney:Overall.st": {
-      "h": "f83d298e6751",
-      "t": "未評級"
     },
     "gr:alternatives/midjourney:Midjourney:Compatibility.s": {
       "h": "ddde4f8d3b4a",

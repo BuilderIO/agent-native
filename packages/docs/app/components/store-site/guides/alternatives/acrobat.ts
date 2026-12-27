@@ -179,8 +179,12 @@ export const acrobatAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does printing work in PdfCraft?",
-            a: "**It depends on where you run it.** The web edition opened Chrome’s print dialog, but nothing happened when we pressed Print in Agent-Native Desktop.\n\nOne person also got color with grayscale switched on until they chose mono in the printer’s own settings, so print two real pages first.",
+            a: "**Yes. In Agent-Native, Print opens a PDF in your computer’s PDF viewer.** Choose Print there. In Chrome, use the browser’s print dialog.\n\nOne person also got color with grayscale switched on until they chose mono in the printer’s own settings, so print two real pages first.",
             sources: [
+              [
+                "How Agent-Native opens print previews",
+                "https://github.com/BuilderIO/agent-native-desktop/pull/3723",
+              ],
               [
                 "A bug report about grayscale printing",
                 "https://github.com/storytold/pdfcraft/issues/9275",
@@ -313,11 +317,14 @@ export const acrobatAlternatives: AlternativesGuide = {
         "How we saved it",
       ],
       graded: 2,
-      rows: [{ app: "PdfCraft", cells: [23, 23, 10, "Web edition"] }],
+      rows: [
+        { app: "PdfCraft", cells: [23, 23, 10, "Web edition"] },
+        { app: "ONLYOFFICE", cells: [23, 23, 21, "Mac app"] },
+      ],
       caption:
-        "Each column covers the same 23 files edited in PdfCraft’s web edition. Three started as PDFs and 20 came from published presentations we saved as PDFs. We compared pictures of 91 of the 886 pages. A file had to pass all three checks to count.",
+        "We checked the same 91 pages from 23 files in both editors. Three were PDFs and 20 came from published presentations. We compared the originals with Acrobat Pro and reopened PdfCraft’s copies in Pro and ONLYOFFICE’s in Acrobat Reader. A file had to pass all three checks.",
     },
-    body: "Every PDF kept our rotation and page deletion, but some pages looked different and others were too close to call.\n\n**Make changes before anyone signs and keep the signed original.** Acrobat marked a document’s certification invalid after we changed its pages. Check text changes, forms and redactions separately.",
+    body: "Both editors kept the rotation and page deletion in every file. In ONLYOFFICE, a form control and a table divider already looked different before editing. PdfCraft had six failures and seven files we couldn’t judge.\n\n**Make changes before anyone signs and keep the signed original.** Acrobat marked a document’s certification invalid after we changed its pages. Check text changes, forms and redactions separately.",
     evidence: {
       label: "How the Government Publishing Office signs its PDFs",
       href: "https://www.govinfo.gov/about/authentication",

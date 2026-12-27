@@ -96,21 +96,13 @@
       "h": "681f53b233c3",
       "t": "El paso de redimensionado de ComfyUI junto a la foto más pequeña de la mariposa"
     },
-    "rev:comfyui:slides[0].alt": {
-      "h": "681f53b233c3",
-      "t": "El paso de redimensionado de ComfyUI junto a la foto más pequeña de la mariposa"
-    },
-    "rev:comfyui:slides[0].caption": {
-      "h": "d72a97fc6381",
-      "t": "No se ha usado ningún modelo de IA."
-    },
     "rev:comfyui:perf": {
       "h": "76e28c65c12a",
       "t": "**Reserva al menos un minuto por imagen en cualquiera de las dos apps, en un Mac como el nuestro.** InvokeAI creó la primera imagen unos 13 segundos antes que ComfyUI, pero editar una imagen existente llevó más o menos lo mismo en ambas.\n\nMedimos el tiempo de generación y edición de imágenes, no la rapidez de respuesta de los controles. La comparación excluye Midjourney y la copia modificada de ComfyUI que instala Get."
     },
     "rev:comfyui:method[0][0]": {
-      "h": "664ec112f2a0",
-      "t": "No pudimos confirmar qué ordenadores son compatibles con Midjourney."
+      "h": "d6e2ecdb1236",
+      "t": "Comprobamos la comparación de hardware de ClickUp y la guía de Zapier sobre la aplicación web de Midjourney el 26 de diciembre de 2026. No probamos navegadores ni sistemas operativos individuales."
     },
     "rev:comfyui:method[1][0]": {
       "h": "b546599e090a",
@@ -196,10 +188,6 @@
       "h": "055b97a5afbb",
       "t": "Tres recuadros conectados en ComfyUI que abren una foto de una mariposa, la redimensionan y muestran el resultado"
     },
-    "rev:comfyui:story:boxes.b[1].img[0].detail": {
-      "h": "4c80b519de97",
-      "t": "0.49.0"
-    },
     "rev:comfyui:story:boxes.b[2].t[0]": {
       "h": "3aad716c140f",
       "t": "Cuando tengas un grafo que funcione, "
@@ -209,8 +197,8 @@
       "t": "¿Puedes volver a abrir un flujo de trabajo antiguo?"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "f25d1d2aee04",
-      "t": "**Sí, al arrastrar un PNG de ComfyUI al lienzo se restaura su flujo de trabajo**, siempre que los metadatos sigan en el archivo. Un usuario contó que cargó un diseño completo con solo arrastrar al editor una captura de pantalla de la documentación."
+      "h": "58f98eee4cde",
+      "t": "**Sí, al arrastrar un PNG de ComfyUI al lienzo se restaura su flujo de trabajo**, siempre que los metadatos sigan en el archivo. Un usuario contó que cargó un diseño completo con solo arrastrar al editor una captura de pantalla de la documentación. Soltamos un PNG guardado sobre un lienzo en blanco y volvieron a aparecer los seis cuadros con sus ajustes, con los cuadros de resultado vacíos hasta ejecutar Run."
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "e421f94f429c",
@@ -344,22 +332,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:reviews/comfyui:Midjourney:Features.s": {
-      "h": "6a993cac6cf6",
-      "t": "No pudimos confirmar cinco de las 14 funciones de Midjourney que comparamos, así que no tiene nota de funciones."
-    },
-    "gr:reviews/comfyui:Midjourney:Features.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
-    },
-    "gr:reviews/comfyui:Midjourney:Overall.s": {
-      "h": "6a993cac6cf6",
-      "t": "No pudimos confirmar cinco de las 14 funciones de Midjourney que comparamos, así que no tiene nota de funciones."
-    },
-    "gr:reviews/comfyui:Midjourney:Overall.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
-    },
     "gr:reviews/comfyui:Midjourney:Compatibility.s": {
       "h": "ddde4f8d3b4a",
       "t": "Una imagen terminada de Midjourney no incluye un flujo de trabajo de ComfyUI. No hemos probado hasta qué punto se conservan los prompts y las imágenes de referencia."
@@ -396,13 +368,9 @@
       "h": "9cf53fde9ae0",
       "t": "Este pequeño ejemplo solo cambia el tamaño de una foto, así que no necesita un modelo de IA. Para crear una imagen a partir de palabras hacen falta más nodos y un archivo de modelo de varios gigabytes."
     },
-    "rev:comfyui:story:recipe-in-picture.b[1].t[0]": {
+    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
       "h": "b8f4283aff36",
       "t": "Guarda la foto original, los modelos y los complementos junto al PNG, ya que el flujo de trabajo solo indica a ComfyUI qué archivos debe usar. Elimina los metadatos de las copias que compartas si quieres mantener privados tus textos y ajustes."
-    },
-    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
-      "h": "d380f4f30f7d",
-      "t": "No hemos probado por nuestra cuenta a volver a abrir un PNG de flujo de trabajo. También puedes exportar un flujo de trabajo como JSON para compartirlo o llevar un registro de los cambios."
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
       "h": "0a1b1ee01fe1",
@@ -501,12 +469,60 @@
       "t": "Los flujos de trabajo de ComfyUI se exportan como JSON y pueden automatizarse mediante su API. Las condiciones de Midjourney no permiten la entrada automatizada."
     },
     "rev:comfyui:note:works-on-any-computer": {
-      "h": "ddb73598d2d2",
-      "t": "Las páginas de ayuda de Midjourney que consultamos no indican qué ordenadores o navegadores admite su sitio web. ComfyUI Desktop necesita un chip de Apple y al menos 8 GB de memoria en un Mac. Se recomiendan 16 GB."
+      "h": "c835fe7728a7",
+      "t": "Midjourney crea imágenes en sus servidores, así que puedes usar un navegador web sin una tarjeta gráfica potente. ComfyUI Desktop requiere un chip de Apple y al menos 8 GB de memoria en un Mac, con 16 GB recomendados."
     },
     "rev:comfyui:note:work-offline": {
       "h": "1e13dad68915",
       "t": "Con los modelos descargados en tu ordenador, ComfyUI funciona sin conexión. Midjourney genera las imágenes en sus propios servidores y requiere conexión a Internet."
+    },
+    "hl:comfyui[0].text": {
+      "h": "f872d1a0c12f",
+      "t": "…me ha parecido una interfaz agradable una vez que te acostumbras a ella. Copia y pega un flujo de trabajo para empezar si estás perdido."
+    },
+    "hl:comfyui[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:comfyui[1].text": {
+      "h": "de0458251f0c",
+      "t": "Estaba usando ComfyUI recientemente y la documentación me dijo que arrastrara una captura de pantalla de la configuración de un nodo para cargarla. No me lo creía, pero funcionó."
+    },
+    "hl:comfyui[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:comfyui[2].text": {
+      "h": "2dda1759d981",
+      "t": "Me encanta ejecutar Flux2 localmente a través de ComfyUI."
+    },
+    "hl:comfyui[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:comfyui[3].text": {
+      "h": "e4091a16e312",
+      "t": "En ComfyUI usando el flujo de trabajo predeterminado z-image, generar una sola imagen me llevó simplemente 399 segundos, durante los cuales el ordenador se congeló y mis AirPods perdieron el audio."
+    },
+    "hl:comfyui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:comfyui[4].text": {
+      "h": "a647514b3392",
+      "t": "Estoy en un sistema todo AMD con una 9070 (no XT) He estado luchando con Comfy UI durante semanas…"
+    },
+    "hl:comfyui[4].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[1].img[0].alt": {
+      "h": "048c287a5fac",
+      "t": "ComfyUI después de soltar el PNG guardado de la mariposa: seis cuadros restaurados con sus ajustes y los cuadros de resultado vacíos hasta ejecutar Run"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
+      "h": "99d424e17670",
+      "t": "También puedes exportar un flujo de trabajo como JSON para compartirlo o llevar un registro de los cambios."
     }
   }
 }

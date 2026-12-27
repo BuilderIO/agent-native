@@ -21,12 +21,12 @@
       "t": "PowerPoint 사용자도 익숙하게 느낄까요?"
     },
     "rev:deckcraft:body": {
-      "h": "01a420b4ac25",
-      "t": "**슬라이드 정렬 보기와 노트 창은 PowerPoint와 비슷하게 작동합니다.** 슬라이드를 원하는 위치로 끌어 놓은 다음 제목을 클릭해 내용을 다시 작성하세요."
+      "h": "b24e021fb6d8",
+      "t": "**슬라이드 정렬기는 PowerPoint와 매우 비슷하게 작동합니다.** 슬라이드를 순서대로 드래그한 뒤 슬라이드를 열어 제목을 편집하거나 아래에 발표자 노트를 추가하세요."
     },
     "rev:deckcraft:result": {
-      "h": "4de137bf3d89",
-      "t": "발표 시간을 줄이려면 슬라이드를 삭제하지 않고 숨길 수 있습니다. 더 자세한 설명은 슬라이드 아래 노트에 남겨 두세요."
+      "h": "d5d76af82f34",
+      "t": "20분이 아니라 10분밖에 없다면 건너뛸 수 있는 슬라이드를 숨기세요. 더 긴 발표를 위해 덱에는 여전히 남아 있을 것입니다."
     },
     "rev:deckcraft:snag": {
       "h": "994278ce693d",
@@ -41,8 +41,8 @@
       "t": "**단계별로 차례로 나타나는 슬라이드는 리허설해 보세요.** DeckCraft는 PowerPoint 애니메이션 중 일부만 지원합니다.\n\nDeckCraft에는 코딩 에이전트가 슬라이드를 편집할 수 있는 MCP 서버가 안내되어 있습니다. PowerPoint 매크로를 사용하려면 PowerPoint가 필요합니다. DeckCraft는 .pptm 파일을 열 수 없습니다."
     },
     "rev:deckcraft:takeaway": {
-      "h": "485ef25e7b56",
-      "t": "발표 자료를 직접 만들고 발표할 컴퓨터에서 리허설할 수 있다면 **DeckCraft를 선택하세요.** 회사 서체를 사용하려면 해당 글꼴을 설치한 Mac 앱을 사용하세요.\n\n**동영상, 복잡한 애니메이션 또는 동료가 수정해야 하는 차트에는 PowerPoint를 계속 사용하세요.** 리허설하면 동영상이 재생되는지는 확인할 수 있지만, 차트의 데이터가 그대로 있는지는 알 수 없습니다."
+      "h": "36beaf61a365",
+      "t": "발표용 컴퓨터에서 리허설할 수 있다면 직접 쓰는 발표에 DeckCraft가 어울립니다. 회사 서체라면 해당 서체가 설치된 Mac 앱을 사용하세요.\n\n**비디오, 복잡한 애니메이션, 동료가 업데이트해야 하는 차트에는 PowerPoint를 유지하세요.** 리허설로 깨진 비디오를 발견할 수는 있지만, 차트는 데이터를 잃은 뒤에도 멀쩡해 보일 수 있습니다."
     },
     "rev:deckcraft:feedback": {
       "h": "615e661943df",
@@ -89,16 +89,12 @@
       "t": "DeckCraft의 여행 슬라이드쇼. 왼쪽에 슬라이드 미리 보기가 있고 가운데에는 제목 슬라이드가 열려 있습니다"
     },
     "rev:deckcraft:slides[0].alt": {
-      "h": "c2d15887bf5c",
-      "t": "DeckCraft 정렬기에서 가상의 페리 슬라이드 순서를 바꾸는 모습."
-    },
-    "rev:deckcraft:slides[0].clip.alt": {
-      "h": "c2d15887bf5c",
-      "t": "DeckCraft 정렬기에서 가상의 페리 슬라이드 순서를 바꾸는 모습."
-    },
-    "rev:deckcraft:slides[1].alt": {
       "h": "4ffa4094d973",
       "t": "DeckCraft의 NASA 표지 슬라이드."
+    },
+    "rev:deckcraft:slides[1].alt": {
+      "h": "c2d15887bf5c",
+      "t": "새 순서로 꾸민 가상의 페리 슬라이드들을 정렬하는 DeckCraft 정렬기."
     },
     "rev:deckcraft:method[0][0]": {
       "h": "25590f3466af",
@@ -153,36 +149,36 @@
       "t": "예상되는 사항"
     },
     "rev:deckcraft:compat.table.row[0].c[0]": {
-      "h": "c8795a37c27d",
-      "t": "파일 19개 중 12개가 제대로 표시됨"
+      "h": "5481e0f8ba0f",
+      "t": "두 앱 모두 19개 중 12개가 제대로 보였습니다"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "4085844008bd",
-      "t": "덱마다 슬라이드 5개를 확인했습니다. 19개 덱 모두 PowerPoint에서 편집 내용이 유지됐고, 18개는 그곳에서 제대로 보였습니다."
+      "h": "d5fdd31d9c28",
+      "t": "19개 모두 편집 내용이 유지되었고 18개는 PowerPoint로 돌아가도 제대로 보였습니다. 등급은 같은 덱의 슬라이드 5장이 DeckCraft 웹 편집기에서 어떻게 보였는지도 셉니다."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
-      "h": "0b44a98dd0f8",
-      "t": "DeckCraft 자체 테스트: 데이터가 사라질 수 있음"
+      "h": "c0a3d0212a5c",
+      "t": "차트 데이터가 사라질 수 있음"
     },
     "rev:deckcraft:compat.table.row[1].c[1]": {
-      "h": "92b2ec67fec7",
-      "t": "차트를 편집하면 차트 뒤에 있는 Excel 통합 문서가 **삭제되어** 데이터를 더 이상 수정할 수 없게 될 수 있습니다."
+      "h": "02f330649228",
+      "t": "DeckCraft 자체 테스트에서 차트를 편집하면 **내장된 Excel 통합 문서가 제거될 수 있어서** 동료들이 숫자를 바꿀 수 없게 됩니다."
     },
     "rev:deckcraft:compat.table.row[2].c[0]": {
       "h": "9c6a87fea701",
       "t": "일부 내용이 손실된 채 열림"
     },
     "rev:deckcraft:compat.table.row[2].c[1]": {
-      "h": "307af0b1dd60",
-      "t": "**애니메이션과 링크가 손실될 수 있습니다.** 중요한 항목은 먼저 PowerPoint에서 변환하세요."
+      "h": "7107d74f860e",
+      "t": "**애니메이션과 링크가 사라질 수 있습니다.** 중요한 .ppt 파일은 먼저 PowerPoint에서 .pptx로 변환하세요."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.heading": {
       "h": "6f8886d84190",
       "t": "실제 발표에 DeckCraft를 믿고 사용해도 될까요?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "ea1975355531",
-      "t": "**관객 화면을 연결한 상태로 리허설하세요.** DeckCraft는 노트를 별도 창으로 열지만, 발표자 한 명은 그 창도 공유 화면에 나타나는 것을 확인했습니다.\n\n노트를 본인 화면으로 옮기고 관객에게 무엇이 보이는지 확인하세요. PowerPoint에서처럼 간단한 전환 효과를 계획할 수 있습니다.\n\nDeckCraft에는 애니메이션 효과 64개가 안내되어 있으며 WMV 동영상은 지원하지 않습니다. 사용자는 Touch Bar가 있는 MacBook Pro에서 앱이 충돌한 사례와 Linux에서 동영상이 시작되지 않은 사례를 보고했습니다."
+      "h": "1cbb2267113c",
+      "t": "**발표할 컴퓨터에서 슬라이드 변경을 리허설하세요.** 두 앱 모두 슬라이드 사이의 효과를 Transitions 탭에 두지만, DeckCraft에서는 효과가 다르게 보일 수 있는 것도 있습니다.\n\nDeckCraft는 발표자 노트를 별도 창에서 엽니다. 발표자 한 명이 노트도 그곳에서 봤다고 해서, 자신의 화면에 노트를 두고 청중 화면을 확인하세요.\n\nDeckCraft는 애니메이션 효과 64개를 나열하고 WMV 비디오를 지원하지 않습니다. 사용자들은 Touch Bar가 있는 MacBook Pro에서 충돌이 발생했고 Linux에서는 비디오가 재생되지 않았다고 보고했습니다."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -357,8 +353,8 @@
       "t": "한 사용자는 성능이 낮은 노트북에서도 DeckCraft가 잘 실행된다고 합니다. 다른 사용자는 스크립트를 작성할 수 있는 점을 높이 평가합니다."
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "00e89386db36",
-      "t": "한 발표자는 발표자 노트 창도 공유 화면에 표시됐다고 합니다. 이 내용은 DeckCraft 이슈 트래커에 등록된 신고입니다. 이 GitHub 신고는 위 집계에 포함되지 않았습니다."
+      "h": "8080524bff9a",
+      "t": "발표자 한 명이 청중이 자신의 발표자 노트를 볼 수 있었다고 보고했습니다. 이 GitHub 이슈는 위의 개수에 포함되지 않습니다."
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -507,6 +503,10 @@
     "rev:deckcraft:note:tables": {
       "h": "20f5fdd98d9f",
       "t": "두 앱 모두 슬라이드에 표를 삽입하고 셀을 직접 편집할 수 있습니다."
+    },
+    "rev:deckcraft:slides[1].clip.alt": {
+      "h": "c2d15887bf5c",
+      "t": "새 순서로 꾸민 가상의 페리 슬라이드들을 정렬하는 DeckCraft 정렬기."
     }
   }
 }

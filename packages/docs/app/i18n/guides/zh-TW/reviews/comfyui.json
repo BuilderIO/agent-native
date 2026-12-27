@@ -96,21 +96,13 @@
       "h": "681f53b233c3",
       "t": "ComfyUI 的調整尺寸步驟與縮小後的蝴蝶照片"
     },
-    "rev:comfyui:slides[0].alt": {
-      "h": "681f53b233c3",
-      "t": "ComfyUI 的調整尺寸步驟與縮小後的蝴蝶照片"
-    },
-    "rev:comfyui:slides[0].caption": {
-      "h": "d72a97fc6381",
-      "t": "未使用 AI 模型。"
-    },
     "rev:comfyui:perf": {
       "h": "76e28c65c12a",
       "t": "**在像我們這樣的 Mac 上，使用任一款應用程式，每張圖片至少要預留一分鐘。**InvokeAI 生成第一張圖片約快了 ComfyUI 13 秒，但兩者編輯現有圖片所花的時間差不多。\n\n我們測量的是圖片生成和編輯時間，不是控制項的反應速度。比較中不包含 Midjourney，也不包含 Get 安裝的修改版 ComfyUI。"
     },
     "rev:comfyui:method[0][0]": {
-      "h": "664ec112f2a0",
-      "t": "我們無法確認 Midjourney 支援哪些電腦。"
+      "h": "d6e2ecdb1236",
+      "t": "我們在 2026 年 12 月 26 日查閱了 ClickUp 的硬體比較和 Zapier 的 Midjourney 網頁版指南。我們沒有測試個別瀏覽器或作業系統。"
     },
     "rev:comfyui:method[1][0]": {
       "h": "b546599e090a",
@@ -196,10 +188,6 @@
       "h": "055b97a5afbb",
       "t": "ComfyUI 中三個相連的方框，用來開啟蝴蝶照片、調整尺寸並顯示結果"
     },
-    "rev:comfyui:story:boxes.b[1].img[0].detail": {
-      "h": "4c80b519de97",
-      "t": "0.49.0"
-    },
     "rev:comfyui:story:boxes.b[2].t[0]": {
       "h": "3aad716c140f",
       "t": "工作流程圖設定好後，"
@@ -209,8 +197,8 @@
       "t": "可以重新開啟舊的工作流程嗎？"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "f25d1d2aee04",
-      "t": "**是的，只要 PNG 中仍保留中繼資料，將 ComfyUI PNG 拖到畫布上就能還原工作流程**。有位使用者表示，只要將文件中的截圖拖進編輯器，就能載入完整的版面配置。"
+      "h": "58f98eee4cde",
+      "t": "**是的，將 ComfyUI PNG 拖到畫布上就能還原工作流程**，前提是中繼資料仍保留在檔案中。有位使用者表示，只要將文件中的截圖拖進編輯器，就能載入完整的版面配置。我們將已儲存的 PNG 放到空白畫布上，六個方框全都帶著原有設定回來了，結果方框會保持空白，直到執行 Run 為止。"
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "e421f94f429c",
@@ -344,22 +332,6 @@
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },
-    "gr:reviews/comfyui:Midjourney:Features.s": {
-      "h": "6a993cac6cf6",
-      "t": "我們無法確認所比較的 14 項 Midjourney 功能中有 5 項，因此沒有給它功能評分。"
-    },
-    "gr:reviews/comfyui:Midjourney:Features.st": {
-      "h": "f83d298e6751",
-      "t": "未評分"
-    },
-    "gr:reviews/comfyui:Midjourney:Overall.s": {
-      "h": "6a993cac6cf6",
-      "t": "我們無法確認所比較的 14 項 Midjourney 功能中有 5 項，因此沒有給它功能評分。"
-    },
-    "gr:reviews/comfyui:Midjourney:Overall.st": {
-      "h": "f83d298e6751",
-      "t": "未評分"
-    },
     "gr:reviews/comfyui:Midjourney:Compatibility.s": {
       "h": "ddde4f8d3b4a",
       "t": "Midjourney 完成的圖片不包含 ComfyUI 工作流程。我們尚未測試提示詞和參考圖片能否順利轉用。"
@@ -396,13 +368,9 @@
       "h": "9cf53fde9ae0",
       "t": "這個簡單範例只會調整照片尺寸，因此不需要 AI 模型。要從文字生成圖片，則需要更多方塊和數 GB 大小的模型檔案。"
     },
-    "rev:comfyui:story:recipe-in-picture.b[1].t[0]": {
+    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
       "h": "b8f4283aff36",
       "t": "請將原始照片、模型和附加元件與 PNG 放在一起，因為工作流程只會告訴 ComfyUI 要使用哪些檔案。如果想保護提示詞和設定的隱私，分享副本前請移除中繼資料。"
-    },
-    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
-      "h": "d380f4f30f7d",
-      "t": "我們尚未親自測試重新開啟工作流程 PNG。您也可以將工作流程匯出為 JSON，以便分享或追蹤變更。"
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
       "h": "0a1b1ee01fe1",
@@ -501,12 +469,60 @@
       "t": "ComfyUI 工作流程可匯出為 JSON，並透過其 API 自動處理。Midjourney 的條款不允許自動輸入。"
     },
     "rev:comfyui:note:works-on-any-computer": {
-      "h": "ddb73598d2d2",
-      "t": "我們查看的 Midjourney 說明頁面沒有說明其網站支援哪些電腦或瀏覽器。ComfyUI Desktop 需要搭載 Apple 晶片的 Mac，並配備至少 8 GB 記憶體，建議使用 16 GB。"
+      "h": "c835fe7728a7",
+      "t": "Midjourney 在其伺服器上製作圖片，所以你可以用沒有強大顯示卡的網頁瀏覽器。ComfyUI Desktop 在 Mac 上需要 Apple 晶片和至少 8 GB 記憶體，建議 16 GB。"
     },
     "rev:comfyui:note:work-offline": {
       "h": "1e13dad68915",
       "t": "將模型下載到電腦後，ComfyUI 就能離線使用。Midjourney 會在自己的伺服器上生成圖片，因此需要連上網際網路。"
+    },
+    "hl:comfyui[0].text": {
+      "h": "f872d1a0c12f",
+      "t": "…一旦習慣了，我發現它介面不錯。如果不知從何下手，可以複製貼上一個工作流程開始。"
+    },
+    "hl:comfyui[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:comfyui[1].text": {
+      "h": "de0458251f0c",
+      "t": "我最近在用 ComfyUI，文件告訴我要拖曳一張節點組態的截圖來載入。我看傻眼了，但它真的能用。"
+    },
+    "hl:comfyui[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:comfyui[2].text": {
+      "h": "2dda1759d981",
+      "t": "我愛透過 ComfyUI 在本機跑 Flux2。"
+    },
+    "hl:comfyui[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:comfyui[3].text": {
+      "h": "e4091a16e312",
+      "t": "在 ComfyUI 中使用預設的 z-image 工作流程，只生成一張圖片就花了我 399 秒，期間電腦凍結，我的 AirPods 失去聲音。"
+    },
+    "hl:comfyui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:comfyui[4].text": {
+      "h": "a647514b3392",
+      "t": "我用的是全 AMD 系統，配 9070（不是 XT），我跟 Comfy UI 搏鬥了好幾週…"
+    },
+    "hl:comfyui[4].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[1].img[0].alt": {
+      "h": "048c287a5fac",
+      "t": "放下已儲存的蝴蝶 PNG 之後的 ComfyUI 畫面：六個已還原的方框帶著原有設定，結果方框保持空白，直到執行 Run 為止"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
+      "h": "99d424e17670",
+      "t": "您也可以將工作流程匯出為 JSON，以便分享或追蹤變更。"
     }
   }
 }

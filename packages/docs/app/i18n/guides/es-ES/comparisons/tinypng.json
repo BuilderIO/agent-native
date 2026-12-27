@@ -545,8 +545,8 @@
       "t": "La tarea PNG determina esta nota. Sin ella, Squoosh sacaría una C. Medimos squoosh.app, no la copia con ligeros cambios que instala Get."
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
-      "h": "ce85ea6b5d5f",
-      "t": "La tarea PNG determina esta nota. Sin ella, MAZANOKE sacaría una A y su nota General sería una C en lugar de una D."
+      "h": "22f0789b797e",
+      "t": "La tarea PNG decide esta nota. Sin ella, MAZANOKE obtendría una A."
     },
     "cmp:tinypng:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -671,14 +671,6 @@
     "gr:alternatives/tinypng:MAZANOKE:Compatibility.st": {
       "h": "9346653a9693",
       "t": "No se aplica"
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.s": {
-      "h": "899123c1e5b4",
-      "t": "Encontramos cinco opiniones recientes de primera mano, muy pocas para poner una nota."
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Muy pocas opiniones"
     }
   }
 }

@@ -268,6 +268,12 @@ describe("docs agent web generation", () => {
         "- Open an 836,000-word document · " + app + " · ",
       );
     expect(word).not.toContain("can’t be compared across apps");
+    // oracle-change: The long document is a separate comparison alongside the illustrated test.
+    expect(word).toContain(
+      "GenOffice Docs earned a D and LibreOffice Writer an A",
+    );
+    for (const app of ["GenOffice Docs", "LibreOffice Writer"])
+      expect(word).toContain("- Replace 2,743 matches · " + app + " · ");
     const excel = pages.find(
       ({ path }) => path === "/apps/alternatives/excel/",
     )?.markdown;
@@ -276,8 +282,23 @@ describe("docs agent web generation", () => {
     expect(excel).not.toContain("can’t be compared across apps");
     // oracle-change: The speed grades are back, so the Excel page no longer says they were removed.
     expect(excel).not.toContain("we’ve removed their speed grades for now");
-    // oracle-change: Univer has a separate Linux timing on the Sheets guide.
-    expect(excel).toContain("No timing available for GenOffice Sheets.");
+    // oracle-change: The separate Linux test now times GenOffice and Calc, without adding GenOffice to the Mac ranking.
+    expect(excel).not.toContain("No timing available for GenOffice Sheets.");
+    expect(excel).not.toContain(
+      "- Sort by three columns · GenOffice Sheets · ",
+    );
+    expect(excel).toContain("GenOffice Sheets 0.15.893 earned a B");
+    expect(excel).toContain("LibreOffice Calc 24.2.7 earned an A");
+    for (const app of ["GenOffice Sheets", "LibreOffice Calc"])
+      expect(excel).toContain("- Find all 120 matches · " + app + " · ");
+    // oracle-change: ONLYOFFICE has separate PDF timings outside the Acrobat test.
+    const acrobat = pages.find(
+      ({ path }) => path === "/apps/alternatives/acrobat/",
+    )?.markdown;
+    expect(acrobat).toContain("ONLYOFFICE earned a C and PdfCraft an A");
+    expect(acrobat).not.toContain("We haven’t timed ONLYOFFICE");
+    for (const app of ["ONLYOFFICE Document Editor", "PdfCraft"])
+      expect(acrobat).toContain("- Jump to eight pages · " + app + " · ");
     const sheets = pages.find(
       ({ path }) => path === "/apps/alternatives/google-sheets/",
     )?.markdown;

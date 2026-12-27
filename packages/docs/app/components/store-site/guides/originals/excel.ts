@@ -88,7 +88,7 @@ export const excel: OriginalGuide = {
       kind: "images",
       id: "pivottable-totals",
       heading: "Can you still make a PivotTable?",
-      body: "**GridCraft matched Excel’s sales totals by region and month on Mac.** The picture shows the web editor that Get installs.\n\nExcel grouped the dates automatically. In GridCraft, move the date to Columns and choose Group by Months.\n\n**Reopen the copy before sharing it.** Our Mac PivotTable kept the numbers in Excel but lost its dollar signs.\n\nCalc refreshed a PivotTable in our speed test, and we haven’t tried one in GenOffice Sheets. Univer’s free Quick pivot mod makes a one-time summary.",
+      body: "**GridCraft matched Excel’s sales totals by region and month on Mac.** The picture shows the web editor that Get installs.\n\nExcel grouped the dates automatically. In GridCraft, move the date to Columns and choose Group by Months.\n\n**Reopen the copy before sharing it.** Our Mac PivotTable kept the numbers in Excel but lost its dollar signs.\n\nCalc refreshed our PivotTable. On December 22, GenOffice Sheets refused to refresh it because the 120,000-row workbook was too large to load in full. Univer’s free Quick pivot mod makes a one-time summary.",
       pairs: true,
       images: [
         {

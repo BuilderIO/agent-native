@@ -21,12 +21,12 @@
       "t": "¿Qué tal es MuseScore Studio si ya conoce Sibelius?"
     },
     "rev:musescore:body": {
-      "h": "82fa1cc4e2fa",
-      "t": "**Los atajos de teclado requieren un poco de práctica.** Pulse 4 para escribir una negra, como en Sibelius, y MuseScore Studio le dará una corchea.\n\nLa negra está en la tecla 5. Puede reasignar las teclas si eso le resulta muy molesto."
+      "h": "ee7e0969ff68",
+      "t": "**Los atajos de teclado requieren volver a aprenderlos.** Pulsa 4 para una negra, como haces en Sibelius, y MuseScore Studio te da una corchea. La negra está en el 5. Puedes reasignar las teclas si eso te vuelve loco."
     },
     "rev:musescore:result": {
-      "h": "09a729d7ce49",
-      "t": "**Cada intérprete tiene su propia parte en una pestaña**, vinculada a la partitura completa. Revísela allí antes de imprimir.\n\nQue haya un buen paso de página en la partitura completa no dice mucho sobre los pasos de página de la parte de violonchelo."
+      "h": "0d0be938f539",
+      "t": "**Cada músico recibe una parte en su propia pestaña**, enlazada con la partitura completa. Comprueba allí los cambios de página antes de imprimir, porque un buen cambio en la partitura completa dice poco sobre la parte de violonchelo."
     },
     "rev:musescore:snag": {
       "h": "289f3905353f",
@@ -37,8 +37,8 @@
       "t": "Funciones"
     },
     "rev:musescore:tradeoff": {
-      "h": "1c04b8872e48",
-      "t": "**Puedes escribir para una orquesta completa y exportar gratis las partes de los músicos.** La versión gratuita de Sibelius tiene un límite de ocho pentagramas.\n\nSibelius Ultimate ofrece una ventaja al imprimir: puede colocar los saltos de página en los silencios.\n\nEn MuseScore Studio, el mod Check page turns te indica dónde mirar, y tú mueves los saltos."
+      "h": "8ec80ec6a91e",
+      "t": "**Puedes escribir para una orquesta completa y exportar las partes de los músicos gratis.** Sibelius gratuito se detiene en ocho pentagramas.\n\n**Sibelius Ultimate te ahorra trabajo al imprimir.** Puede colocar los saltos de página en los silencios, mientras que en MuseScore Studio los mueves tú mismo."
     },
     "rev:musescore:takeaway": {
       "h": "d3c7aa3022ff",
@@ -85,8 +85,8 @@
       "t": "Primera página de la Grosse Fuge de Beethoven para cuarteto de cuerda abierta en MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio sigue el ritmo mientras editas.** Abrió una partitura larga en aproximadamente un segundo y cambió la tonalidad de toda la pieza en cerca de un tercio de segundo.\n\nLilyPond vuelve a calcular todas las páginas después de cada cambio. Con la misma partitura, la nueva tonalidad tardó más de diez segundos en aparecer, así que cuenta con una pausa cada vez que quieras comprobar una corrección.\n\nLas piezas más cortas pueden tardar menos, pero no cronometramos ninguna. Tampoco cronometramos Sibelius."
+      "h": "036e81867409",
+      "t": "**MuseScore Studio te sigue el ritmo mientras editas.** Abrió una partitura de 240 compases en aproximadamente un segundo y cambió la tonalidad de toda la pieza en aproximadamente un tercio de segundo.\n\nEl gráfico lo muestra junto a LilyPond, un programa gratuito en el que escribes la música como texto. LilyPond vuelve a calcular cada página después de un cambio, así que la nueva tonalidad tardó más de diez segundos en aparecer.\n\nLas piezas más cortas pueden ser más rápidas, pero no cronometramos ninguna. No cronometramos Sibelius."
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -173,8 +173,8 @@
       "t": "¿Puede MuseScore Studio abrir partituras de otras apps?"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "7d154e0b5503",
-      "t": "**Sí, mediante MusicXML, pero revisa bien el resultado.** Las ligaduras y las indicaciones dinámicas se conservaron en el cuarteto de Beethoven que importamos, pero la palabra “sempre” quedó encima de “pp”.\n\nEsa partitura se creó en una versión anterior de MuseScore, así que una exportación de Sibelius podría dar problemas distintos.\n\n**Revisa las indicaciones en la parte de cada músico al tamaño real antes de imprimir.**"
+      "h": "72c50a676997",
+      "t": "**Sí, mediante MusicXML, pero revisa bien el resultado.** Las ligaduras y las indicaciones dinámicas se conservaron en el cuarteto de Beethoven que importamos, pero la palabra “sempre” quedó encima de “pp”.\n\nEsa partitura se creó en una versión anterior de MuseScore, así que una exportación de Sibelius podría dar problemas distintos.\n\nCada músico recibe su propio documento de parte: la tercera imagen muestra la parte de Violoncello del cuarteto de Beethoven importado, con una pestaña para cada uno de los cuatro músicos. **Revisa las indicaciones en la parte de cada músico al tamaño real antes de imprimir.**"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -201,8 +201,8 @@
       "t": "¿Puede MuseScore Studio detectar quintas y octavas paralelas?"
     },
     "rev:musescore:story:parallel-octaves.body": {
-      "h": "bb4e91b60896",
-      "t": "**Sí, con el mod Find parallels.** Elige dos partes que toquen una sola nota a la vez.\n\nEl mod recorre los intervalos coincidentes y resalta las notas sin marcar la partitura. Escucha el pasaje antes de cambiarlo.\n\nUna octava paralela puede ser intencional."
+      "h": "32e2e2edd552",
+      "t": "**Sí, con el mod Find parallels.** Elige dos partes que toquen una nota cada vez.\n\nEl mod recorre intervalos coincidentes y resalta las notas sin marcar la partitura. Escucha el pasaje antes de cambiarlo, porque una octava paralela puede ser una elección deliberada."
     },
     "rev:musescore:story:parallel-octaves.img[0].alt": {
       "h": "6a3b03fe319e",
@@ -431,6 +431,26 @@
     "gr:reviews/musescore:Sibelius:Performance.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
+    },
+    "hl:musescore[0].text": {
+      "h": "435b7f99e9d3",
+      "t": "Lo probé primero y luego dije, bueno, déjame probar los productos comerciales, deben ser mejores, ¿verdad? Pero para lo que necesito, en realidad me gusta más MuseScore y volví a él"
+    },
+    "hl:musescore[0].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "hl:musescore[1].text": {
+      "h": "daa4698185e5",
+      "t": "…muse score es increíblemente terco en asegurarse de que tienes exactamente el número de notas y duraciones en cada compás."
+    },
+    "hl:musescore[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+      "h": "c2c9d8d327e7",
+      "t": "La parte de violonchelo de la Grosse Fuge en MuseScore Studio, con una pestaña para cada uno de los cuatro intérpretes"
     }
   }
 }

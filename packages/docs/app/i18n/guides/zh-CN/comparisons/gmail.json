@@ -77,8 +77,8 @@
       "t": "Google 的帮助页面"
     },
     "alt:gmail:app:thunderbird.intro": {
-      "h": "79443fcd5bd6",
-      "t": "Thunderbird 是 Mozilla 出品的免费桌面邮件应用，可连接你已有的账户，并把邮件副本保存在电脑上。"
+      "h": "b23212dfb72f",
+      "t": "Thunderbird 是 Mozilla 出品的一款免费桌面邮件应用，可以连接你现有的账户，并把邮件副本保存在你的电脑上。在片段中，Order 已经在 Quick Filter 中，并选中了 24 封虚构邮件，Tag 1 Important 可以手动把选中行变成红色。Remove All Tags 随后会清除选区上的所有标签，这只是整理邮件的辅助功能，不是自动规则。"
     },
     "alt:gmail:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -269,8 +269,8 @@
       "t": "**如果你想为 Gmail 账号使用一款免费的桌面应用，可以先试试 Thunderbird。**它支持离线使用，还能汇总多个账号。\n\n**如果你想用不同的网页界面查看同一个收件箱，可以试试 Agent-Native Mail。**如果你常用 Gmail 手机应用，可以继续使用 Gmail。"
     },
     "cmp:gmail:method": {
-      "h": "03d9d08dcf4e",
-      "t": "我们移除了 Gmail 的开发评分，因为博客文章、移动版更新和有限范围的推出记录，无法完整反映网页版本的发布情况。\n\n关于 Gmail 的信息来自 Google 帮助页面。本页介绍较新的 Agent-Native Mail 网页应用。我们参考了“应用和模组”中的应用条目和已发布的模组图片。无法确认的信息均标记为未知。Agent-Native Mail 由我们制作。\n\n关于 Thunderbird 的信息来自其公开代码和发布日期。为了制作图片，我们在 Linux 上打开了长期支持版本 Thunderbird 153.9，并使用虚构的邮件和日程。我们没有连接账号，也没有测试其功能。\n\n这里不适用兼容性。三个应用都能打开同一个邮箱，而且它们都没有供其他应用打开的自有文件格式。\n\n本页的用户评价由 Gemini 模型协助分类。其开发者 Google 也开发了 Gmail。\n\nGmail 是 Google LLC 的商标。本指南未获 Google 认可，也与 Google 没有任何关联。"
+      "h": "4dc4b2464539",
+      "t": "我们去掉了 Gmail 的 Development 评级，因为博客文章、移动更新和有限推送并不能构成完整的网页发布记录。\n\nGmail 的答案来自 Google 的帮助页面。本页涵盖的是较新的 Agent-Native Mail 网页应用。我们使用了它在 Apps & Mods 中的介绍和已发布的 mod 图片。任何我们无法确认的内容都标记为未知。我们制作了 Agent-Native Mail。\n\nThunderbird 的答案来自其公开代码和发布日期。图片方面，我们在 Linux 上用虚构邮件和事件打开了 Thunderbird 153.9，即其长期发布版。我们没有连接账户，也没有测试它的功能。\n\n这里兼容性指的是打开已保存的邮件文件 (.eml 和 .mbox)。三款应用都能处理你的 Gmail 邮箱，所以只有当你把邮件存成文件时它才重要。\n\n一个 Gemini 模型协助整理了本页的用户评论。它的制作者 Google 也制作 Gmail。\n\nGmail 是 Google LLC 的商标。本指南不以任何方式获得 Google 的背书或与其关联。"
     },
     "cmp:gmail:row:accounts.note": {
       "h": "a4ba24ad75c3",
@@ -441,16 +441,16 @@
       "t": "还无法测试"
     },
     "gr:alternatives/gmail:Agent-Native Mail:Performance.s": {
-      "h": "7994323d4ef4",
-      "t": "我们没有对这两款计时，因为手头没有足够邮件的测试邮箱，无法公平对比。"
+      "h": "495485d3b95b",
+      "t": "Agent-Native Mail 打开你 Gmail 账户中的邮件，所以两款应用都依赖 Google 的服务器。我们也没有一个邮件足够多的测试邮箱，可以公平地给它们计时。"
     },
     "gr:alternatives/gmail:Agent-Native Mail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
-      "h": "66cf4d9d547e",
-      "t": "我们尚未核实足以为 Agent-Native Mail 用户反馈评分所需的 10 条亲身体验评价。"
+      "h": "512665d5a966",
+      "t": "我们没有找到来自 Agent-Native 团队之外的人关于 Agent-Native Mail 的近期第一手报告。评级需要 10 份。"
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -473,8 +473,8 @@
       "t": "无公开记录"
     },
     "gr:alternatives/gmail:Gmail:Performance.s": {
-      "h": "7994323d4ef4",
-      "t": "我们没有对这两款计时，因为手头没有足够邮件的测试邮箱，无法公平对比。"
+      "h": "495485d3b95b",
+      "t": "Agent-Native Mail 打开你 Gmail 账户中的邮件，所以两款应用都依赖 Google 的服务器。我们也没有一个邮件足够多的测试邮箱，可以公平地给它们计时。"
     },
     "gr:alternatives/gmail:Gmail:Performance.st": {
       "h": "51e3a01219f2",
@@ -491,6 +491,18 @@
     "alt:gmail:app:mail.rev.bad[1]": {
       "h": "9ef6f9cfcc00",
       "t": "**它可能无法取代你手机上的 Gmail 应用。**我们还没有确认它是否有手机应用、离线邮件功能，或在同一个列表中管理多个账号的功能。"
+    },
+    "cmp:gmail:speed[Thunderbird]": {
+      "h": "f6add060af12",
+      "t": "Thunderbird 的速度评级来自我们与 MailCraft 的测试。Gmail 没有参与该测试。我们仅在 Linux 上对 MailCraft 和 Thunderbird 进行了对比计时，本地文件夹中有 100,000 封虚构的邮件。我们计时的是 MailCraft 的桌面应用，而不是通过 Get 安装的网页版。Thunderbird 的搜索使用其 Quick Filter。如果只计时到结果首次出现为止，Thunderbird 仍会得到 D。"
+    },
+    "alt:gmail:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "Thunderbird 中有一个虚构的 Orders 文件夹。Order 已经在 Quick Filter 中，并选中了 24 封邮件。Tag 1 Important 把选中行变成红色，随后 Remove All Tags 会清除选区上的所有标签，并恢复蓝色行。"
+    },
+    "alt:gmail:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Thunderbird 片段：这是我们录制的一个虚构 Orders 文件夹，没有真实邮件。"
     }
   }
 }

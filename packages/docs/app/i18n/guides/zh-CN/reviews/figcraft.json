@@ -117,8 +117,8 @@
       "t": "FigCraft 中的矩形会随圆角半径变化，在直角和圆角之间切换。"
     },
     "rev:figcraft:perf": {
-      "h": "366dd32ef431",
-      "t": "如果您整天在大型文件之间切换，**FigCraft 在打开文件时最省时间**。我们的设计在 FigCraft 中约 1.5 秒打开，在 OpenPencil 中则需要 12.6 秒。\n\nFigCraft 复制页面也更快，但导出 PNG 时差距较小。本次测试未包含 Figma 和 Agent-Native Design。"
+      "h": "6799b1c35d63",
+      "t": "**FigCraft 在三项操作中都是最快的。** 打开该设计时，FigCraft 用了 1.6 秒，Agent-Native Design 用了 8.6 秒，OpenPencil 用了 12.7 秒。\n\n复制 70 个对象时，FigCraft 用了 0.6 秒，OpenPencil 用了 4.5 秒，我们开发的 Agent-Native Design 用了 21.8 秒。导出 PNG 则比较接近，在 1.3 秒到 2 秒之间。\n\nDesign 在绘制副本时就已经保存了全部 70 个副本。之后手工保存又用了 7.5 秒（FigCraft）和 14.2 秒（OpenPencil），其中包括我们在保存窗口中的选择。"
     },
     "rev:figcraft:method[0][0]": {
       "h": "30bef1721906",
@@ -259,10 +259,6 @@
     "rev:figcraft:story:trip-card-layout.b[0].t[0]": {
       "h": "dbb8e79acb58",
       "t": "**调整页面大小时，FigCraft 可以重新排列网格。**开启换行后，布局从四列变为两列时，前两个行程卡片会移到标题下方。"
-    },
-    "rev:figcraft:story:trip-card-layout.b[1].t[0]": {
-      "h": "e1ed71a82982",
-      "t": "我们在 FigCraft 中制作的页面上试了这个功能。如果您要从 Figma 导入布局，请在计划使用的每种宽度下检查效果。"
     },
     "rev:figcraft:story:trip-card-layout.clip.alt": {
       "h": "02ce8ded400f",
@@ -545,20 +541,12 @@
       "t": "计时方法和每次测试结果"
     },
     "gr:reviews/figcraft:Figma:Performance.s": {
-      "h": "98bfb9f72a50",
-      "t": "我们在未连接互联网的情况下测试了 FigCraft 和 OpenPencil。Figma 在线保存文件，因此它的用时会包括服务器和网络连接的耗时。"
+      "h": "75492a9ac3b9",
+      "t": "我们在无网络连接的情况下为 FigCraft、OpenPencil 和 Agent-Native Design 计时。Figma 在线保存文件，所以它的耗时会包含其服务器和你的连接时间。"
     },
     "gr:reviews/figcraft:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
-    },
-    "gr:reviews/figcraft:Agent-Native Design:Performance.s": {
-      "h": "14c0a670aa49",
-      "t": "Agent-Native Design 导出了我们的测试图片，但在复制 70 个对象时，部分副本未能保存（第一次尝试保存了 70 个中的 58 个，第二次保存了 57 个）。这导致只剩下两项任务可供对比，而速度评分需要三项。"
-    },
-    "gr:reviews/figcraft:Agent-Native Design:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
     },
     "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
       "h": "e7bd1411c2fd",

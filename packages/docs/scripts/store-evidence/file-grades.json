@@ -200,14 +200,13 @@
     "total": 10,
     "openingOnly": true,
     "passed": {
-      "Agent-Native Clips": 10
-    },
-    "counts": {
-      "Cap": "Cap 0.7.1 opened the one MP4 we tried on a Mac without asking us to sign in. The dimensions, duration and three video frames matched the original within our tolerances. We couldn’t verify export because our test tools couldn’t reach the Export button. One recording is too few for a grade."
+      "Agent-Native Clips": 10,
+      "Cap": 10
     },
     "note": "Graded on 10 published MP4 screen recordings from Microsoft’s Visual Studio Code documentation (vscode-docs, Code Basics, CC BY 3.0 US). We checked local opening only. We didn’t test audio, uploads, Loom links or sending edited files back.",
     "notes": {
-      "Agent-Native Clips": "In Chrome 159 on Ubuntu 24.04, the Clips beta file reader (bb9dbbb4) read every video’s dimensions and duration correctly. Three preview frames per video matched FFmpeg within our tolerance. In a separate check, 11 of 12 recordings we made passed. One preview frame differed. Those recordings don’t count toward the grade."
+      "Agent-Native Clips": "In Chrome 159 on Ubuntu 24.04, the Clips beta file reader (bb9dbbb4) read every video’s dimensions and duration correctly. Three preview frames per video matched FFmpeg within our tolerance. In a separate check, 11 of 12 recordings we made passed. One preview frame differed. Those recordings don’t count toward the grade.",
+      "Cap": "Cap 0.7.1 opened all 10 recordings on a Mac without a sign-in. Each kept its dimensions, and the duration and three frames matched within our tolerances. We also exported all 10 as local MP4s. Cap’s default settings resized every video, but the durations and sampled frames still passed. Export didn’t count toward the grade."
     }
   },
   "capcut": {
@@ -264,13 +263,12 @@
     "label": "PDFs that kept their page changes and looked right in the app and in Acrobat",
     "total": 23,
     "passed": {
-      "PdfCraft": 10
-    },
-    "counts": {
-      "ONLYOFFICE Document Editor": "In our test on the same 23 PDFs, ONLYOFFICE’s saved copies all kept both page changes. The remaining pages matched the originals in two other programs. We give no letter, because we looked only at the first page and the small page previews in ONLYOFFICE and didn’t open the copies in Acrobat. PdfCraft’s copies were compared in both."
+      "PdfCraft": 10,
+      "ONLYOFFICE Document Editor": 21
     },
     "notes": {
-      "PdfCraft": "10 of 23 documents passed with PdfCraft. 16 files had clear results. All 23 kept both page changes. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell. Three were already PDFs, and we saved the other 20 as PDFs from their published presentations. All 23 were published by other people."
+      "PdfCraft": "10 of 23 documents passed with PdfCraft. 16 files had clear results. All 23 kept both page changes. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell. Three were already PDFs, and we saved the other 20 as PDFs from their published presentations. All 23 were published by other people.",
+      "ONLYOFFICE Document Editor": "21 of 23 PDFs passed. All 23 kept both edits. In each app, the saved pages matched the originals apart from the edits. We used Acrobat Pro as the reference for the originals. Before editing, ONLYOFFICE showed a smaller dropdown arrow on Form I-9 and split a thick table divider into two lines on a slide. Reader also showed the smaller arrow on the original form. We reopened the saved copies in Reader only."
     }
   },
   "tldraw": {
@@ -457,6 +455,20 @@
     },
     "instead": {
       "Univer Sheets": "The free edition can’t open or save Excel files. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
+    }
+  },
+  "google-photos": {
+    "label": "Full-size JPEGs, opening only",
+    "total": 13,
+    "openingOnly": true,
+    "passed": {
+      "Immich": 13,
+      "Ente Photos": 13
+    },
+    "note": "We imported 13 different public JPEGs from Wikimedia Commons and PIXLS.US, all released under CC0. We downloaded the originals and checked every byte, the dimensions and every pixel at full size. We didn’t test Google Takeout, album transfers or sending edits back to Google Photos.",
+    "notes": {
+      "Immich": "We imported the photos through Immich 4.0.1’s web app on our own server. Our first attempt stopped when we tried to read the album, and we couldn’t tell why. In a fresh library, we used the local API to find the photos by metadata and download each original from the server. All 13 files matched byte for byte, and every pixel matched at full size.",
+      "Ente Photos": "We ran Ente Photos on our own server, reloaded the web app and downloaded the album. All 13 files matched byte for byte, and every pixel matched. An earlier check of 18 thumbnails didn’t count toward the grade."
     }
   },
   "google-sheets": {

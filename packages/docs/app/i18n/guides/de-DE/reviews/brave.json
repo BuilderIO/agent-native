@@ -551,6 +551,38 @@
     "gr:reviews/brave:Google Chrome:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
+    },
+    "hl:brave[0].text": {
+      "h": "b24d82db8f8d",
+      "t": "Schnell, läuft sparsam mit dem Akku, ich habe seit der Nutzung von Brave null Werbung gesehen."
+    },
+    "hl:brave[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:brave[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "Brave ist der einzige Chromium-basierte Browser, von dem ich weiß, der Manifest V2 für UBlock Origin weiterhin unterstützt, was für meinen Anwendungsfall entscheidend ist."
+    },
+    "hl:brave[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:brave[2].text": {
+      "h": "1c39317e3a7b",
+      "t": "Ich nutze Brave Browser für den persönlichen Gebrauch vielleicht seit 2019, und diese Woche wurde ich endlich davon genervt, wie langsam er geworden ist, und bin zu Firefox gewechselt."
+    },
+    "hl:brave[2].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "hl:brave[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "Ich habe aufgehört, Brave zu nutzen, nachdem sie begannen, Werbung in den Startbildschirm zu schieben."
+    },
+    "hl:brave[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     }
   }
 }

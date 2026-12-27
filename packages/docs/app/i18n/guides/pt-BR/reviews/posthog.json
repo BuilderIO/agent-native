@@ -5,8 +5,8 @@
       "t": "Análise do PostHog: ele pode substituir o Amplitude?"
     },
     "rev:posthog:edition": {
-      "h": "5c8213bc34a7",
-      "t": "Análise feita em dezembro de 2026 · PostHog Cloud · Documentação e relatos de usuários"
+      "h": "12e67aa229a8",
+      "t": "Revisado em dezembro de 2026 · PostHog Cloud · Documentação, relatórios de usuários e testes de velocidade auto-hospedados"
     },
     "rev:posthog:choice": {
       "h": "116a38119d08",
@@ -45,8 +45,8 @@
       "t": "**Escolha o PostHog se os engenheiros investigam problemas no fluxo de cadastro.** Eles podem conferir gravações, atribuir erros e testar uma correção com um sinalizador de recurso.\n\nAntes de trocar, estime o custo com base na proporção de eventos associados a pessoas identificadas.\n\n**Continue com o Amplitude se a equipe já depende dos painéis dele** e o plano gratuito atende às suas necessidades. Você pode gravar mais visitas de graça e não precisa recriar esses gráficos."
     },
     "rev:posthog:feedback": {
-      "h": "e783d2ab1f00",
-      "t": "Consultamos a documentação dos desenvolvedores para conferir os recursos, preços e limites de migração do PostHog Cloud e do Amplitude. As ilustrações do funil e do checkout foram publicadas pelo Amplitude.\n\nO feedback dos usuários não inclui rastreadores de bugs. Última atualização: dezembro de 2026."
+      "h": "01a5f8a71b39",
+      "t": "Consultamos a documentação dos desenvolvedores para conferir os recursos, preços e limites de migração do PostHog Cloud e do Amplitude. O Amplitude publicou a ilustração da gravação usada aqui; a imagem do funil do PostHog é uma captura do nosso próprio servidor executando o projeto de demonstração do PostHog com dados de amostra.\n\nO feedback dos usuários não inclui rastreadores de bugs. Última atualização: dezembro de 2026."
     },
     "rev:posthog:desc": {
       "h": "4702869fd8d3",
@@ -129,12 +129,12 @@
       "t": "O PostHog mostra onde as pessoas desistem?"
     },
     "rev:posthog:story:funnels.body": {
-      "h": "9602585cbac9",
-      "t": "**Sim, e você pode ir do abandono a uma gravação do que aconteceu.** O PostHog conecta um funil, como visualização do produto, carrinho e checkout, às gravações de sessão das pessoas que desistiram.\n\nAssim, o engenheiro não precisa adivinhar qual página deve conferir.\n\n**Não espere que os números correspondam aos do Amplitude logo de início.** O PostHog ignora etapas concluídas depois da data final do gráfico. Assim, um cadastro feito na sexta-feira e convertido no sábado não aparece em um gráfico que termina na sexta. Confira o período antes de alguém relatar uma queda nos cadastros."
+      "h": "98998e3d4b8a",
+      "t": "**Sim, e você pode ir do abandono a uma gravação do que aconteceu.** O PostHog conecta um funil, como visualização do produto, carrinho e checkout, às gravações de sessão das pessoas que desistiram. No gráfico do próprio PostHog da página inicial ao cadastro (dados de amostra), 403 pessoas visualizaram a página inicial, 42 chegaram à página de cadastro e 21 se cadastraram, então a maior queda aparece antes de alguém abrir uma gravação.\n\nAssim, o engenheiro não precisa adivinhar qual página deve conferir.\n\n**Não espere que os números correspondam aos do Amplitude logo de início.** O PostHog ignora etapas concluídas depois da data final do gráfico, então um cadastro feito na sexta-feira e convertido no sábado some de um gráfico que termina na sexta-feira. Confira o período antes de alguém relatar uma queda nos cadastros."
     },
     "rev:posthog:story:funnels.img[0].alt": {
-      "h": "a9f5c4554728",
-      "t": "Ilustração do Amplitude de um funil de conversão, da página de boas-vindas até um upgrade."
+      "h": "560c111a679d",
+      "t": "Um gráfico do PostHog de quantas pessoas foram da página inicial para a página de cadastro e depois se cadastraram"
     },
     "rev:posthog:story:experiments.heading": {
       "h": "ef58d47ad43e",
@@ -165,8 +165,8 @@
       "t": " oferece o gráfico de resultados apenas nos planos Growth e Enterprise. Confira quais resultados estarão disponíveis antes de transferir um teste."
     },
     "rev:posthog:story:experiments.b[2].t[0]": {
-      "h": "46f3f42f759a",
-      "t": "A imagem abaixo mostra a tela de resultados do próprio PostHog, executada localmente com dados de exemplo fictícios: o checkout original teve conversão de 25.00%, a versão de uma etapa, 32.95%, e a versão expressa, 29.55%. Os números ilustram a tela, não representam compradores reais."
+      "h": "a42be145a714",
+      "t": "A imagem mostra a própria tela de resultados do PostHog, rodando localmente com dados de exemplo inventados: o checkout original converteu a 25.00%, uma variante de uma etapa a 32.95% e uma variante expressa a 29.55%. Os valores ilustram a tela, não compradores reais."
     },
     "rev:posthog:story:experiments.b[3].img[0].alt": {
       "h": "63c43b2b368f",
@@ -181,8 +181,8 @@
       "t": "O PostHog mostra o que deu errado?"
     },
     "rev:posthog:story:session-replay.body": {
-      "h": "ee256c0d9b32",
-      "t": "**Sim, mas confira o que é gravado antes de ativar o recurso para os clientes.** A gravação aparece ao lado de uma lista de eventos com horários, para você ver o que alguém fez logo antes de um erro.\n\nPor padrão, tanto o PostHog quanto o Amplitude ocultam o que as pessoas digitam nos formulários, mas outros textos da página ainda podem aparecer.\n\nPrimeiro, teste em uma página de teste com dados fictícios."
+      "h": "21db62d41b7a",
+      "t": "**Sim, mas confira o que é gravado antes de ativar o recurso para os clientes.** A gravação aparece ao lado de uma lista de eventos com horários, para você ver o que alguém fez logo antes de um erro.\n\nPor padrão, tanto o PostHog quanto o Amplitude ocultam o que as pessoas digitam nos formulários, mas outros textos da página ainda podem aparecer.\n\nPrimeiro, teste em uma página de teste com dados fictícios. A imagem aqui é a própria ilustração da gravação do Amplitude, não a tela do PostHog, então interprete-a pelo formato do recurso, e não pela marca."
     },
     "rev:posthog:story:session-replay.img[0].alt": {
       "h": "302749f4e56e",
@@ -428,22 +428,6 @@
       "h": "a1854e1350e4",
       "t": "Poucos relatos"
     },
-    "gr:reviews/posthog:PostHog:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "Medimos o tempo do PostHog e do Umami no Linux. Apenas duas tarefas demoraram o bastante para serem contabilizadas. Precisamos de três para dar uma nota de velocidade."
-    },
-    "gr:reviews/posthog:PostHog:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sem nota"
-    },
-    "gr:reviews/posthog:Umami:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "Medimos o tempo do PostHog e do Umami no Linux. Apenas duas tarefas demoraram o bastante para serem contabilizadas. Precisamos de três para dar uma nota de velocidade."
-    },
-    "gr:reviews/posthog:Umami:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sem nota"
-    },
     "rev:posthog:note:event-charts": {
       "h": "367b8654bfad",
       "t": "O Amplitude e o PostHog mostram em gráficos a frequência de um evento ao longo do tempo e permitem detalhar os dados por uma propriedade. O plano gratuito do Amplitude salva até dez gráficos."
@@ -483,6 +467,46 @@
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",
       "t": "Ambos abrem o perfil de uma pessoa e listam os eventos dela. O Amplitude os agrupa por sessão, começando pelos mais recentes. O PostHog também permite pesquisar e filtrar os eventos."
+    },
+    "rev:posthog:perf": {
+      "h": "df4adbd0eccf",
+      "t": "**O Umami mostrou as contagens de páginas mais cedo, mas esperamos cerca de 91 segundos pelo funil de cadastro dele.** O PostHog reabriu o mesmo funil em 1.2 segundos. Isso importa se você verifica regularmente onde as pessoas saem durante o cadastro.\n\nO PostHog reutilizou um resultado salvo. O Umami calculou o funil de novo. Cronometramos versões auto-hospedadas com 78,750 visualizações de página inventadas. Não conseguimos cronometrar o Amplitude porque não tínhamos acesso a uma conta."
+    },
+    "hl:posthog[0].text": {
+      "h": "aeebf4557278",
+      "t": "Posso fazer uma pergunta sobre o produto, pedir para fatiar e analisar dados, etc., e ele faz um trabalho muito bom ao vasculhar meus eventos, fazer análise, construir dashboards, etc."
+    },
+    "hl:posthog[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:posthog[1].text": {
+      "h": "cbb274e2300d",
+      "t": "Adoro o PostHog (e usá-lo em quase todos os nossos ativos/produtos web), mas ele é excessivo para a maioria dos usos, especialmente projetos, sites e apps pequenos e pessoais."
+    },
+    "hl:posthog[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:posthog[2].text": {
+      "h": "89c8e9fab6af",
+      "t": "Tipo, até as consultas mais simples podem levar uma dúzia de segundos ou mais. Além disso, parece que estou perdendo muita gravação de tela de tráfego que não é de bots."
+    },
+    "hl:posthog[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:posthog[3].text": {
+      "h": "888eb63e97ea",
+      "t": "Recentemente tive que desligar o PostHog no meu app, ele estava coletando tanta informação desnecessária que estava deixando meu app inutilmente lento."
+    },
+    "hl:posthog[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:posthog:story:funnels.img[0].detail": {
+      "h": "dfc7cec91641",
+      "t": "Funil da página inicial ao cadastro (dados de amostra)"
     }
   }
 }

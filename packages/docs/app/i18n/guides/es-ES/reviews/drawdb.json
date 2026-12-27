@@ -165,8 +165,8 @@
       "t": "Lo que debe aportar"
     },
     "rev:drawdb:compat.table.takeaway": {
-      "h": "9f020d9e3100",
-      "t": "Guarde una copia del DBML original hasta que haya revisado el diseño que le devuelven."
+      "h": "213808c9b3d2",
+      "t": "Conserva tu DBML original. La nota solo cuenta los diseños publicados que volvieron intactos después de renombrar una columna."
     },
     "rev:drawdb:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,16 +181,16 @@
       "t": "2 de 16 completos"
     },
     "rev:drawdb:compat.table.row[0].c[1]": {
-      "h": "baafc0fbd3f5",
-      "t": "Solo se completaron dos exportaciones. Los problemas de abajo pueden solaparse. 10 de las 16 no se abrieron en drawDB. Cambiamos el nombre de una columna en las otras 6. **Tres de esas exportaciones no se pudieron volver a abrir** en drawDB ni en dbdiagram.io, y una perdió las definiciones de sus claves compuestas con nombre. En dos exportaciones, un índice seguía usando el nombre antiguo de la columna."
+      "h": "fc5a3a31e085",
+      "t": "Diez diseños no se abrieron. De los seis que editamos, **tres exportaciones no volvieron a abrirse** en drawDB ni en dbdiagram.io. Una perdió sus definiciones de clave compuesta con nombre y dos mantuvieron el antiguo nombre de columna en un índice. Algunas exportaciones tenían varios problemas."
     },
     "rev:drawdb:compat.table.row[1].c[0]": {
       "h": "15781b751ca7",
       "t": "7 de 10 se abrieron con todas las tablas"
     },
     "rev:drawdb:compat.table.row[1].c[1]": {
-      "h": "e462298ff04d",
-      "t": "ChartDB abrió 4 de los mismos 10 diseños con todas las tablas intactas. Ambos editores eliminaron una tabla de un diseño de 56 tablas, y drawDB rechazó otros dos archivos."
+      "h": "f97463e23439",
+      "t": "En una prueba de apertura separada, drawDB eliminó una tabla de un diseño de 56 tablas y rechazó otros dos archivos."
     },
     "rev:drawdb:compat.table.row[2].c[0]": {
       "h": "41d2998ef9bc",
@@ -597,8 +597,8 @@
       "t": "Un agente puede editar gratis tu archivo de dbdiagram.io y actualizar el diagrama. La conexión de pago de drawDB permite que un agente lea tus diagramas, pero no que los modifique."
     },
     "rev:drawdb:note:self-host": {
-      "h": "94c4d4977a68",
-      "t": "Puedes ejecutar drawDB en tu propio servidor con Docker, sin sus funciones de pago. No pudimos verificar en la documentación si dbdiagram.io ofrece alojamiento propio."
+      "h": "c4d4ea5d5750",
+      "t": "Puedes ejecutar drawDB en tu propio servidor con Docker, sin sus funciones de pago. No pudimos confirmar si puedes alojar dbdiagram.io tú mismo, porque el código público que encontramos solo cubre las herramientas DBML."
     },
     "rev:drawdb:note:no-account": {
       "h": "6a95c0482f3f",

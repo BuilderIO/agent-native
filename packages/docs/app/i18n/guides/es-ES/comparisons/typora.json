@@ -153,12 +153,12 @@
       "t": "**Tu Mac puede bloquear MarkText al principio.** Una comprobación de línea de comandos en un Mac rechazó la descarga de MarkText, así que probamos MarkText en Linux."
     },
     "alt:typora:app:marktext.rev.q[0].text": {
-      "h": "375ee4c74466",
-      "t": "Cambio entre VS Code y MarkText. Hace el trabajo perfectamente."
+      "h": "857efd17d06e",
+      "t": "MarkText 0.21.1 es un enorme paso adelante, ¡gracias! Lo uso a diario para tomar notas en una carpeta de archivos Markdown sincronizada con Git."
     },
     "alt:typora:app:marktext.rev.q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:typora:app:marktext.rev.q[1].text": {
       "h": "f4decbe04d70",
@@ -201,8 +201,8 @@
       "t": "La guía de MarkText"
     },
     "alt:typora:app:zettlr.intro": {
-      "h": "eae52b75405a",
-      "t": "Zettlr es un editor de Markdown gratuito para **escribir con fuentes, notas al pie y fechas límite**."
+      "h": "acc3d761485a",
+      "t": "Zettlr es un editor de Markdown gratuito para **escribir con fuentes, notas al pie y plazos**. La búsqueda en todos los archivos muestra cada coincidencia en tus capítulos, y al elegir un resultado se abre ese capítulo justo en la coincidencia."
     },
     "alt:typora:app:zettlr.slides[0].alt": {
       "h": "e180f52445a1",
@@ -261,12 +261,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:typora:app:zettlr.rev.q[2].text": {
-      "h": "1979d4cf6d53",
-      "t": "En conjunto creo que es una herramienta realmente buena para tomar notas científicas o como Zettelkasten, aunque la uso menos estos días desde que dejé mi doctorado."
+      "h": "079b6a7c29a0",
+      "t": "Mi única queja era no poder abrir otros directorios que no fueran /Documents. Pero aprendí que se puede dar acceso con Flatseal."
     },
     "alt:typora:app:zettlr.rev.q[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
+      "h": "1c9d72f0579f",
+      "t": "Flathub, 2025"
     },
     "alt:typora:app:zettlr.rev.qa[0].q": {
       "h": "85e62a7c5ad0",
@@ -397,20 +397,20 @@
       "t": "para notas enlazadas, si el código abierto no le importa"
     },
     "orig:typora:perf.summary": {
-      "h": "a2fe9e31d281",
-      "t": "En Linux, **Zettlr recortó y guardó el libro más rápido, mientras que MarkText exportó HTML y PDF más rápido.** Zettlr recortó y guardó en unos 0.3 segundos, frente a unos 3.6 en MarkText. MarkText exportó HTML en menos de medio segundo, frente a unos 4.6 en Zettlr, y PDF en unos 1.8 segundos, frente a unos 5.7 en Zettlr. En ambas exportaciones, las dos apps conservaron todas las letras del libro; después de recortarlo, solo quedó la última línea, como estaba previsto."
+      "h": "cec9c8690a37",
+      "t": "En un Mac, **Zettlr fue más rápida cortando casi un libro entero y guardándolo como PDF, y Typora fue más rápida guardándolo como página web.** El corte tardó unos 1.86 segundos en Typora y 0.24 en Zettlr. El PDF tardó unos 6.2 segundos en Typora y 3.7 en Zettlr, y la página web (HTML) unos 1.9 en Typora y 2.8 en Zettlr. Ambas apps conservaron cada letra del libro en ambas exportaciones."
     },
     "orig:typora:perf.scope": {
-      "h": "8d71b070db9f",
-      "t": "MarkText y Zettlr en Linux, tres rondas cada uno. Typora no se incluyó en esta prueba."
+      "h": "741bb8d2cbe8",
+      "t": "Typora y Zettlr en un Mac, seis rondas cada una. MarkText no estaba en esta prueba."
     },
     "orig:typora:perf.method": {
-      "h": "d70f8a9354c1",
-      "t": "El 26 de diciembre de 2026, medimos el tiempo de MarkText 0.24.0 y Zettlr 4.11.1 en un ordenador Linux (Ubuntu 24.04, 8 CPUs virtuales, 16 GB de memoria). Ambos ejecutaron versiones oficiales para Linux, sin cuenta ni inicio de sesión. Zettlr usó Pandoc, que viene incluido, y MarkText necesitó una biblioteca de sistema adicional para iniciarse. Usamos el mismo libro Markdown en ambas apps: el texto de Moby-Dick con dos líneas añadidas, 1,828,228 bytes, y tres rondas en cada una, alternando la app inicial en cada ronda. Para cada tarea cuenta el tiempo intermedio, con una décima de segundo por tarea sin penalización; solo se cuenta una tarea si al menos una app tardó un segundo o más. Para recortar, se selecciona todo menos una línea final End, y luego se recorta y se guarda, con la misma pausa fija de 230 ms entre las teclas de recortar y guardar en ambas apps; al descontar esa pausa, las letras son las mismas. La exportación HTML usa la función de exportación HTML propia de cada app, y para PDF se usa el perfil Simple PDF de Zettlr y la exportación PDF de MarkText. El cronómetro de cada exportación empieza al hacer clic por última vez. Después espera un segundo más para confirmar que el archivo terminado ha dejado de cambiar; ese segundo se resta de cada tiempo de exportación. El cronómetro primero buscó el archivo 0.3 segundos después del clic, así que incluso una exportación más corta habría registrado al menos ese tiempo; por eso, el tiempo de HTML de MarkText podría ser inferior al indicado. Comprobamos el contenido de cada archivo exportado con el del libro: todas las letras en orden, incluido el número del capítulo que Pandoc escribe como numeración de lista."
+      "h": "15c2a61813ae",
+      "t": "El 26 de diciembre de 2026, cronometramos Typora 1.14.18 y Zettlr 4.11.1 en un Mac mini con un chip Apple M4 y 16 GB de memoria, con macOS 26.6.2. Usamos el mismo libro en Markdown en ambas apps, el texto de Moby-Dick con dos líneas añadidas, 1,828,228 bytes, y una línea final End para la tarea de corte, con seis rondas cada una y cada app yendo primero en tres de ellas. Cuenta el tiempo intermedio para cada tarea, con una décima de segundo por tarea sin deducción, y una tarea solo cuenta si al menos una app necesitó un segundo o más, también con cualquier ronda individual excluida. Cortar selecciona todo excepto una línea final End, luego corta y guarda, con la misma pausa fija de 230 ms entre las teclas de cortar y guardar en ambas apps; esa pausa forma parte de ambos tiempos de corte, y sin ella Typora obtendría 34.7, seguiría siendo una D. La exportación HTML usa la exportación HTML propia de cada app, y el PDF usa la exportación PDF de Typora y el perfil Simple PDF de Zettlr. Cada reloj de exportación empieza en el último clic, y se detiene cuando el archivo terminado está completo y correcto. Comprobamos el contenido de cada archivo exportado frente al libro: cada letra en orden, incluido el numeral del capítulo que el HTML de Zettlr escribe como numeración de lista. En las tres primeras rondas, el servicio de notificaciones de macOS estaba activo en segundo plano; no vimos ningún aviso sobre las apps, pero miramos antes y después de cada tarea, no durante ella. También cronometramos las mismas tareas pequeñas una y otra vez para ver lo estable que era este Mac. Los tiempos variaron un 5.1% en la primera comprobación, justo por encima de nuestro límite del 5%, y un 4.5% en una segunda. Un cambio del 5.1% en los tiempos de una app podría hacer que Zettlr fuera una B. Si los tiempos de ambas apps cambiaran tanto en direcciones opuestas, Typora podría obtener una C."
     },
     "orig:typora:perf.limits": {
-      "h": "eec15df004dc",
-      "t": "Solo se midieron MarkText y Zettlr, en Linux. Typora no se incluyó en esta prueba, así que no tiene nota de velocidad."
+      "h": "9b2514c40996",
+      "t": "Solo se cronometraron Typora y Zettlr, en un Mac. MarkText no estaba en esta prueba, así que no tiene nota de velocidad aquí. Esto cubre un libro largo en Markdown de texto plano en un Mac, en las dos versiones nombradas, y el perfil Simple PDF de Zettlr en lugar de una compilación LaTeX. Los libros con muchas imágenes o los PDF en LaTeX pueden dar resultados diferentes."
     },
     "orig:typora:perf.evidence": {
       "h": "807d499e54d6",
@@ -473,8 +473,8 @@
       "t": "Las diapositivas de Zettlr se abren en un navegador. Typora necesita Pandoc para esto."
     },
     "cmp:typora:row:daily-count.note": {
-      "h": "601470b5443b",
-      "t": "Typora y MarkText cuentan las palabras de un documento. No encontramos un total diario en el código de MarkText. La guía de Typora no lo menciona y su código no es público, así que no podemos descartarlo."
+      "h": "d7900a703644",
+      "t": "Typora y MarkText cuentan las palabras de un documento, pero ninguno mantiene un total diario. La guía de Typora enumera solo recuentos de documentos, y su historial de versiones no añade ningún recuento diario. El complemento Writing Stats de sus creadores cuenta las palabras que escribes cada día, pero necesita la beta de Typora 2.0."
     },
     "cmp:typora:row:phone.note": {
       "h": "97e34693087d",
@@ -564,14 +564,6 @@
       "h": "bbbc057c39df",
       "t": "Dónde funciona Typora"
     },
-    "gr:alternatives/typora:Typora:Performance.s": {
-      "h": "540d487adeea",
-      "t": "No hemos medido Typora para asignarle una nota. En una comprobación puntual con un libro de 1.8 MB, miramos unos 1.25 segundos después de cada comando. Para entonces, ambos editores habían insertado el texto y sustituido una palabra en todo el libro. Zettlr también había recortado todo el texto. Typora seguía trabajando en ese paso. Typora no abrió nuestro archivo de 3.7 MB."
-    },
-    "gr:alternatives/typora:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "gr:alternatives/typora:Typora:Development.s": {
       "h": "e6d09f6b428f",
       "t": "Typora publicó la versión 1.13 en abril de 2026 y la 1.14 en julio, pero su lista deja algunas actualizaciones sin fecha."
@@ -619,6 +611,70 @@
     "cmp:typora:fb[1].q[1].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "alt:typora:app:zettlr.rev.q[3].text": {
+      "h": "1979d4cf6d53",
+      "t": "En general creo que es una herramienta realmente buena para tomar notas científicas o como Zettelkasten, aunque la uso menos estos días desde que abandoné mi doctorado."
+    },
+    "alt:typora:app:zettlr.rev.q[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:typora:fb[1].q[2].text": {
+      "h": "079b6a7c29a0",
+      "t": "Mi única queja era no poder abrir otros directorios que no fueran /Documents. Pero aprendí que se puede dar acceso con Flatseal."
+    },
+    "cmp:typora:fb[1].q[2].source": {
+      "h": "1c9d72f0579f",
+      "t": "Flathub, 2025"
+    },
+    "cmp:typora:link[0]": {
+      "h": "aadbd1a95d29",
+      "t": "Guía de recuento de palabras de Typora"
+    },
+    "cmp:typora:link[1]": {
+      "h": "db20c231ef01",
+      "t": "Historial de versiones de Typora"
+    },
+    "gr:alternatives/typora:MarkText:Performance.s": {
+      "h": "2e47387a4838",
+      "t": "Cronometramos MarkText solo frente a Zettlr, en Linux, tres rondas cada una. Consulta [nuestra prueba de MarkText y Zettlr en Linux](/apps/reviews/marktext/#performance)."
+    },
+    "gr:alternatives/typora:MarkText:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Sin probar"
+    },
+    "cmp:typora:trial.summary": {
+      "h": "cec9c8690a37",
+      "t": "En un Mac, **Zettlr fue más rápida cortando casi un libro entero y guardándolo como PDF, y Typora fue más rápida guardándolo como página web.** El corte tardó unos 1.86 segundos en Typora y 0.24 en Zettlr. El PDF tardó unos 6.2 segundos en Typora y 3.7 en Zettlr, y la página web (HTML) unos 1.9 en Typora y 2.8 en Zettlr. Ambas apps conservaron cada letra del libro en ambas exportaciones."
+    },
+    "cmp:typora:trial.method": {
+      "h": "15c2a61813ae",
+      "t": "El 26 de diciembre de 2026, cronometramos Typora 1.14.18 y Zettlr 4.11.1 en un Mac mini con un chip Apple M4 y 16 GB de memoria, con macOS 26.6.2. Usamos el mismo libro en Markdown en ambas apps, el texto de Moby-Dick con dos líneas añadidas, 1,828,228 bytes, y una línea final End para la tarea de corte, con seis rondas cada una y cada app yendo primero en tres de ellas. Cuenta el tiempo intermedio para cada tarea, con una décima de segundo por tarea sin deducción, y una tarea solo cuenta si al menos una app necesitó un segundo o más, también con cualquier ronda individual excluida. Cortar selecciona todo excepto una línea final End, luego corta y guarda, con la misma pausa fija de 230 ms entre las teclas de cortar y guardar en ambas apps; esa pausa forma parte de ambos tiempos de corte, y sin ella Typora obtendría 34.7, seguiría siendo una D. La exportación HTML usa la exportación HTML propia de cada app, y el PDF usa la exportación PDF de Typora y el perfil Simple PDF de Zettlr. Cada reloj de exportación empieza en el último clic, y se detiene cuando el archivo terminado está completo y correcto. Comprobamos el contenido de cada archivo exportado frente al libro: cada letra en orden, incluido el numeral del capítulo que el HTML de Zettlr escribe como numeración de lista. En las tres primeras rondas, el servicio de notificaciones de macOS estaba activo en segundo plano; no vimos ningún aviso sobre las apps, pero miramos antes y después de cada tarea, no durante ella. También cronometramos las mismas tareas pequeñas una y otra vez para ver lo estable que era este Mac. Los tiempos variaron un 5.1% en la primera comprobación, justo por encima de nuestro límite del 5%, y un 4.5% en una segunda. Un cambio del 5.1% en los tiempos de una app podría hacer que Zettlr fuera una B. Si los tiempos de ambas apps cambiaran tanto en direcciones opuestas, Typora podría obtener una C."
+    },
+    "cmp:typora:trial.metric": {
+      "h": "f788a0471c3a",
+      "t": "Typora y Zettlr en un Mac"
+    },
+    "cmp:typora:trial.gn[Typora]": {
+      "h": "db212d36fb42",
+      "t": "Cronometramos Typora frente a Zettlr en un Mac, seis rondas cada uno. Los tiempos en este Mac variaron hasta un 5.1%. Si los tiempos de ambas aplicaciones cambiaran esa cantidad en direcciones opuestas, Typora podría obtener una C."
+    },
+    "cmp:typora:trial.gn[Zettlr]": {
+      "h": "8d41433fa5ed",
+      "t": "Muy ajustado: los tiempos en este Mac variaron hasta un 5.1%, y un cambio de ese tamaño podría hacer que Zettlr obtuviera una B. Lo cronometramos frente a Typora en un Mac, seis rondas cada uno."
+    },
+    "cmp:typora:speed[stackedit:StackEdit]": {
+      "h": "1919390e6960",
+      "t": "Cronometramos StackEdit frente a Zettlr en un Mac. Typora no estuvo en esta prueba."
+    },
+    "cmp:typora:speed[marktext:MarkText]": {
+      "h": "e614adea2cf2",
+      "t": "Cronometramos MarkText frente a Zettlr en Linux, tres rondas cada uno. Typora no estaba en esta prueba."
+    },
+    "alt:typora:app:zettlr.rev.clip.alt": {
+      "h": "82f38e67c792",
+      "t": "Zettlr buscando en unas notas inventadas de Mountain Lakes el término \"mountain\". La lista de resultados muestra coincidencias en varios capítulos, y al elegir una se abre ese capítulo justo en la coincidencia."
     }
   }
 }

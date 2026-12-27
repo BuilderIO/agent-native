@@ -545,8 +545,8 @@
       "t": "PNG 工作決定了這項評分。若不計這項工作，Squoosh 會拿到 C。我們測量的是 squoosh.app，不是 Get 安裝的略有不同的版本。"
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
-      "h": "ce85ea6b5d5f",
-      "t": "PNG 工作決定了這項評分。若不計這項工作，MAZANOKE 會拿到 A，整體評分則會是 C，而不是 D。"
+      "h": "22f0789b797e",
+      "t": "PNG 工作決定了這個等級。沒有它，MAZANOKE 會得到 A。"
     },
     "cmp:tinypng:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -671,14 +671,6 @@
     "gr:alternatives/tinypng:MAZANOKE:Compatibility.st": {
       "h": "9346653a9693",
       "t": "不適用"
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.s": {
-      "h": "899123c1e5b4",
-      "t": "我們找到五篇近期的親身使用心得，數量不足以評分。"
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "心得太少"
     }
   }
 }

@@ -85,48 +85,20 @@
       "t": "Ein Reisevideo in Kdenlive: Clips oben links, ein verschneiter Fjord in der Vorschau und Titel, Videomaterial und Musik in der Timeline"
     },
     "rev:kdenlive:slides[0].alt": {
-      "h": "e4c5037343b6",
-      "t": "Ein Reisefilm in Kdenlive mit Clips oben links, einem verschneiten Fjord in der Vorschau sowie Titeln, Filmmaterial und Musik auf der Zeitleiste"
-    },
-    "rev:kdenlive:slides[0].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "Kdenlive-Timeline mit zeitlich abgestimmten Untertiteln in einem erfundenen Fährvideo."
+      "h": "b1a9adefe3ee",
+      "t": "Kdenlive mit geöffnetem Audiomixer"
     },
     "rev:kdenlive:slides[1].alt": {
-      "h": "f0029c11d44a",
-      "t": "Kdenlive-Zeitleiste mit zeitgesteuerten Untertiteln auf einem fiktiven Fähren-Clip."
-    },
-    "rev:kdenlive:slides[1].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "Kdenlive-Zeitleiste mit zeitgesteuerten Untertiteln auf einem fiktiven Fähren-Clip."
+      "h": "e4c5037343b6",
+      "t": "Ein Reisevideo in Kdenlive: Clips oben links, ein verschneiter Fjord in der Vorschau und Titel, Videomaterial und Musik in der Timeline"
     },
     "rev:kdenlive:slides[2].alt": {
-      "h": "ec97d2b47e80",
-      "t": "Kdenlive auf einem Mac mit einem Sonnenuntergangs-Clip und einem Leuchtturm-Clip auf zwei Videospuren. Der Abspielkopf läuft über die Zeitleiste, während sich der Lichtstrahl des Leuchtturms in der Vorschau dreht, anhält und dann zum Ausgangspunkt zurückkehrt."
-    },
-    "rev:kdenlive:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
+      "h": "f0029c11d44a",
+      "t": "Kdenlive-Zeitleiste mit zeitgesteuerten Untertiteln auf einem fiktiven Fähren-Clip."
     },
     "rev:kdenlive:slides[3].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "Kdenlive mit geöffnetem Audiomixer"
-    },
-    "rev:kdenlive:slides[3].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
-    },
-    "rev:kdenlive:slides[4].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "Kdenlive mit geöffnetem Audiomixer"
-    },
-    "rev:kdenlive:slides[4].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[4].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "ec97d2b47e80",
+      "t": "Kdenlive auf einem Mac mit einem Sonnenuntergangsclip und einem Leuchtturmclip auf zwei Videospuren. Der Abspielkopf bewegt sich entlang der Zeitleiste, während sich der Lichtstrahl des Leuchtturms in der Vorschau dreht, anhält und dann an seinen Ausgangspunkt zurückkehrt."
     },
     "rev:kdenlive:method[0][0]": {
       "h": "f362275f2191",
@@ -344,14 +316,6 @@
       "h": "f7bcead39194",
       "t": "**Verlasse dich nicht allein auf die automatische Speicherung.** Wir haben die Absturzwiederherstellung nicht getestet. Speichere regelmäßig und kopiere das Projekt am Ende des Tages auf ein anderes Laufwerk."
     },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[3].t[0]": {
-      "h": "14d1b67bee89",
-      "t": "**Verlassen Sie sich nicht allein auf das automatische Speichern.** Die Wiederherstellung nach einem Absturz haben wir nicht getestet."
-    },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[4].t[0]": {
-      "h": "d8f6e9b83a6f",
-      "t": "Speichern Sie regelmäßig und kopieren Sie das Projekt auf ein anderes Laufwerk, wenn Sie für den Tag aufhören."
-    },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
       "h": "20cfaaf45ce3",
       "t": "Kann Kdenlive professionelle Farbkorrekturen?"
@@ -431,10 +395,6 @@
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
       "t": "Premiere Pro konnte eine Person in einem Einzelbild umreißen, aber wir haben nicht versucht, sie durch eine Einstellung zu verfolgen."
-    },
-    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[4].t[0]": {
-      "h": "db464b947f86",
-      "t": "Premiere Pro konnte eine Person in einem einzelnen Bild umranden. Das Verfolgen der Person durch eine Aufnahme haben wir nicht ausprobiert."
     },
     "rev:kdenlive:qa[0][0]": {
       "h": "9b2f3f1b238b",
@@ -621,8 +581,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobes öffentliche Entwicklerhinweise führen neue Premiere-Versionen ohne Veröffentlichungsdaten auf. Deshalb können wir die monatlichen Updates nicht zählen."
+      "h": "dc3402f52085",
+      "t": "Wir bestätigten Premiere Pro-Updates in fünf Monaten: Januar, April, Juni, September und November 2026. Wir konnten keine Veröffentlichungsdaten für die anderen sieben finden."
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.st": {
       "h": "5f1009f86533",
@@ -644,21 +604,9 @@
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
     },
-    "rev:kdenlive:slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:kdenlive:slides[2].clip.alt": {
-      "h": "ec97d2b47e80",
-      "t": "Kdenlive auf einem Mac mit einem Sonnenuntergangs-Clip und einem Leuchtturm-Clip auf zwei Videospuren. Der Abspielkopf läuft über die Zeitleiste, während sich der Lichtstrahl des Leuchtturms in der Vorschau dreht, anhält und dann zum Ausgangspunkt zurückkehrt."
-    },
-    "rev:kdenlive:slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "f0029c11d44a",
+      "t": "Kdenlive-Zeitleiste mit zeitgesteuerten Untertiteln auf einem fiktiven Fähren-Clip."
     },
     "hl:kdenlive[0].text": {
       "h": "c94c2a300795",
@@ -683,6 +631,22 @@
     "hl:kdenlive[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:kdenlive:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:kdenlive:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Kdenlive auf einem Mac mit einem Sonnenuntergangsclip und einem Leuchtturmclip auf zwei Videospuren. Der Abspielkopf bewegt sich entlang der Zeitleiste, während sich der Lichtstrahl des Leuchtturms in der Vorschau dreht, anhält und dann an seinen Ausgangspunkt zurückkehrt."
     }
   }
 }

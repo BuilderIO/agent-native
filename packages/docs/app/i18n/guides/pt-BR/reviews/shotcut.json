@@ -85,28 +85,16 @@
       "t": "Um filme de viagem aberto no Shotcut, com um filtro de contraste à esquerda, um fiorde nevado com o título Arctic Norway na prévia e títulos, filmagens e música na linha do tempo"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "63db6670c378",
-      "t": "Um filme de viagem aberto no Shotcut, com um filtro de contraste à esquerda, um fiorde nevado com o título Arctic Norway na pré-visualização e títulos, imagens e música na linha do tempo"
-    },
-    "rev:shotcut:slides[0].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "O Shotcut rastreia um ponto em um clipe fictício de inspeção de balsa na prévia."
-    },
-    "rev:shotcut:slides[1].alt": {
       "h": "97c5723802de",
       "t": "Shotcut com suas ferramentas de cor ao lado de uma cachoeira congelada"
     },
-    "rev:shotcut:slides[1].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "Exportação vertical de quinze segundos de um clipe fictício de balsa no Shotcut."
+    "rev:shotcut:slides[1].alt": {
+      "h": "63db6670c378",
+      "t": "Um filme de viagem aberto no Shotcut, com um filtro de contraste à esquerda, um fiorde nevado com o título Arctic Norway na prévia e títulos, filmagens e música na linha do tempo"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
       "t": "Exportação vertical de quinze segundos no Shotcut de um clipe fictício de balsa."
-    },
-    "rev:shotcut:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
     },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
@@ -268,10 +256,6 @@
       "h": "6afa7496c136",
       "t": "Para reparos detalhados em uma gravação, os próprios criadores do Shotcut recomendam o Audacity, um editor de áudio gratuito."
     },
-    "rev:shotcut:story:sound.b[6].t[0]": {
-      "h": "6afa7496c136",
-      "t": "Para fazer ajustes detalhados em uma gravação, os próprios desenvolvedores do Shotcut indicam o Audacity, um editor de áudio gratuito."
-    },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -320,18 +304,6 @@
       "h": "986ec0077916",
       "t": "**Feche o projeto antes de sair**, porque o Shotcut travou todas as vezes que saímos com um projeto aberto. Nosso trabalho salvo estava intacto, mas mantenha também uma cópia separada do projeto e das gravações."
     },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[4].t[0]": {
-      "h": "7d46fcdde177",
-      "t": "**Feche o projeto antes de sair.** O Shotcut travou todas as vezes que saímos com um projeto aberto."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[5].t[0]": {
-      "h": "b81d88db3ddf",
-      "t": "Nosso trabalho salvo estava intacto, e o aplicativo não travou quando fechamos o projeto primeiro."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[6].t[0]": {
-      "h": "284de0fce980",
-      "t": "Mantenha também uma cópia separada do projeto e das filmagens."
-    },
     "rev:shotcut:story:vertical.heading": {
       "h": "bcf23f08bd5a",
       "t": "O Shotcut consegue transformar um vídeo horizontal em um vídeo para TikTok ou Reels?"
@@ -363,18 +335,6 @@
     "rev:shotcut:story:vertical.b[4].t[0]": {
       "h": "6a4d987dd21e",
       "t": "O recurso Reframe não está disponível no modo Linear 10-bit GPU/CPU. Se você só precisa de uma versão vertical, comece com um projeto vertical."
-    },
-    "rev:shotcut:story:vertical.b[5].t[0]": {
-      "h": "17cd50281a4e",
-      "t": "Se você só precisa de uma versão vertical, comece com um projeto vertical."
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].alt": {
-      "h": "adc9f8c7b5fb",
-      "t": "Um vídeo vertical de uma aurora boreal no Shotcut, com as palavras Esta é a aparência de uma aurora vista de cima"
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].detail": {
-      "h": "0d676b1c21f4",
-      "t": "um projeto vertical, com um clipe horizontal ampliado para preenchê-lo"
     },
     "rev:shotcut:story:vertical.credit[0]": {
       "h": "8c91b740e64f",
@@ -451,10 +411,6 @@
     "rev:shotcut:story:tracking.b[3].t[0]": {
       "h": "77b045b025d9",
       "t": "**Deixe os pequenos ajustes para o final.** Se você ajustar o movimento manualmente e depois carregar a faixa novamente, seus ajustes serão perdidos."
-    },
-    "rev:shotcut:story:tracking.b[4].t[0]": {
-      "h": "77b045b025d9",
-      "t": "**Deixe os pequenos ajustes para o final.** Se você ajustar o movimento manualmente e depois carregar o rastreamento de novo, seus ajustes serão perdidos."
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",
@@ -665,8 +621,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/shotcut:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "As notas públicas para desenvolvedores da Adobe listam novas versões do Premiere sem datas de lançamento, então não podemos contabilizar as atualizações mensais."
+      "h": "dc3402f52085",
+      "t": "Confirmamos atualizações do Premiere Pro em cinco meses: janeiro, abril, junho, setembro e novembro de 2026. Não conseguimos encontrar datas de lançamento dos outros sete."
     },
     "gr:reviews/shotcut:Premiere Pro:Development.st": {
       "h": "5f1009f86533",
@@ -695,18 +651,6 @@
     "rev:shotcut:story:vertical.b[5].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "um projeto vertical, com um clipe horizontal ampliado para preenchê-lo"
-    },
-    "rev:shotcut:slides[0].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[0].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "rev:shotcut:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
     },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
@@ -751,6 +695,18 @@
     "hl:shotcut[3].source": {
       "h": "7d4eb243f324",
       "t": "Loja de apps do Linux, maio de 2026"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

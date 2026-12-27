@@ -728,21 +728,13 @@
       "h": "00ce8159e51f",
       "t": "Todo lo que hay en OmniGraffle Standard y Pro"
     },
-    "gr:alternatives/omnigraffle:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "Las versiones fechadas que encontramos cubren la biblioteca de dibujo de Excalidraw y su servicio de pago, pero no hay registros fechados de la aplicación web gratuita."
-    },
-    "gr:alternatives/omnigraffle:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "No hay versiones fechadas"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:Development.s": {
-      "h": "b57379e3c5fa",
-      "t": "No encontramos versiones fechadas del propio Graphviz Online, el editor web que analizamos aquí."
+      "h": "2ca086dbfb2c",
+      "t": "Confirmamos una actualización de Graphviz Online en marzo. No pudimos verificar actualizaciones del editor web en los otros once meses."
     },
     "gr:alternatives/omnigraffle:Graphviz Online:Development.st": {
-      "h": "987258b91c64",
-      "t": "No hay versiones fechadas"
+      "h": "5f1009f86533",
+      "t": "Sin registro público"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
@@ -753,8 +745,8 @@
       "t": "Aún no se puede probar"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
-      "h": "6faf9950de38",
-      "t": "Encontramos opiniones sobre Graphviz, pero ninguna de usuarios recientes que describa su experiencia con este editor web."
+      "h": "e78565bbc1b0",
+      "t": "Encontramos 3 informes de primera mano sobre Graphviz Online. Una nota necesita 10."
     },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.st": {
       "h": "a1854e1350e4",
@@ -775,6 +767,10 @@
     "cmp:omnigraffle:fb[1].q[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "cmp:omnigraffle:speed[Excalidraw]": {
+      "h": "9b19e8f36645",
+      "t": "La calificación de velocidad de Excalidraw procede de nuestra prueba de gráfico de asientos con tldraw. Ambos editores funcionaron sin conexión en nuestras propias páginas de prueba con 3,240 asientos por gráfico. OmniGraffle no participó en esa prueba."
     }
   }
 }

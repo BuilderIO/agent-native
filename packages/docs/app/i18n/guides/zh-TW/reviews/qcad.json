@@ -85,24 +85,12 @@
       "t": "QCAD Community 中開啟的 Garden House 平面圖，圖層清單中選取了玻璃圖層"
     },
     "rev:qcad:slides[0].alt": {
-      "h": "f0f7287d8f08",
-      "t": "QCAD Community 中開啟的 Garden House 平面圖，圖層清單中選取了玻璃圖層"
-    },
-    "rev:qcad:slides[0].credit.text": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "ceee1c461c78",
+      "t": "QCAD Community 中一個鍵盤底板，開關孔上方有橙色邊緣"
     },
     "rev:qcad:slides[1].alt": {
-      "h": "ceee1c461c78",
-      "t": "QCAD Community 中的鍵盤定位板，開關孔上方有一條橘色邊線"
-    },
-    "rev:qcad:slides[1].credit[0]": {
-      "h": "9b8abd0b7fbf",
-      "t": "OLKB"
-    },
-    "rev:qcad:slides[1].credit[1]": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "f0f7287d8f08",
+      "t": "QCAD Community 中開啟的 Garden House 平面圖，圖層清單中選定玻璃圖層"
     },
     "rev:qcad:perf": {
       "h": "cc57d1195ccc",
@@ -253,8 +241,8 @@
       "t": "我可以用鍵盤精確繪圖嗎？"
     },
     "rev:qcad:story:keyboard-drafting.body": {
-      "h": "88aedc3a0f69",
-      "t": "**輸入座標、長度和角度來定位每個角點。**新增標註前，請等候交點標記出現，否則可能會量錯點。"
+      "h": "ef76b42c110d",
+      "t": "**輸入座標、長度和角度，為每個角落定位。** 在加入標註前，請等待交點標記出現，否則可能會量到錯誤的點。選取 14 個元素後，輸入 @120,0（向右 120 個單位，向上或向下 0 個單位），確認移動，然後從工具列按 Undo 即可將它們移回。"
     },
     "rev:qcad:story:keyboard-drafting.img[0].alt": {
       "h": "037f87deb4d7",
@@ -575,6 +563,22 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "LibreCAD 中的部分現在顯示 47，原本方正的階梯處變成了斜肩"
+    },
+    "rev:qcad:story:keyboard-drafting.clip.alt": {
+      "h": "ffd2557f2428",
+      "t": "在 QCAD 中，支架的 14 個選取部分會使用 @120,0 向右移動 120 個單位。Undo 會將它們移回起始位置。"
+    },
+    "rev:qcad:slides[0].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "t": "OLKB"
+    },
+    "rev:qcad:slides[0].credit[1]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:slides[1].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
     }
   }
 }

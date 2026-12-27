@@ -13,24 +13,24 @@
       "t": "이메일과 캘린더를 위한 무료 Microsoft Outlook 대안"
     },
     "rev:mailcraft:reason": {
-      "h": "b4cb95f04064",
-      "t": "**앱 및 모드에서 클래식 Outlook 레이아웃을 사용해 보세요.** .pst 파일을 열거나 Microsoft 365 회사 계정을 연결하려면 MailCraft 데스크톱 앱을 다운로드하고 로그인 및 메일 전송이 되는지 확인하세요."
+      "h": "cd30eca1adc9",
+      "t": "**Apps & Mods에서 고전적인 Outlook 레이아웃을 사용해 보세요.** Mac에서는 Get이 Mac edition을 빌드하며 선택하면 browser mailbox를 복사할 수 있습니다. Microsoft 365 업무 계정을 연결하려면 MailCraft의 데스크톱 앱을 다운로드해 로그인 및 발송을 직접 확인하세요. Mac edition에서는 실제 계정을 테스트하지 않았습니다."
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
       "t": "MailCraft는 Outlook처럼 느껴지나요?"
     },
     "rev:mailcraft:body": {
-      "h": "a7fd006a645a",
-      "t": "**클래식 Outlook을 사용해 본 사람이라면 익숙하게 느낄 화면을 MailCraft 제작자가 보여 줍니다.** Agent-Native 버전은 이런 레이아웃으로 샘플 메일함을 열어 화면 구성을 살펴볼 수 있게 합니다.\n\n.eml 또는 .mbox 파일로 저장한 메일도 열 수 있습니다."
+      "h": "9364ac94bfb8",
+      "t": "**MailCraft 제작진은 고전적인 Outlook을 사용한 사람에게 익숙한 화면을 제공합니다.** browser edition은 그 레이아웃으로 샘플 사서함을 열므로 배치를 사용해 볼 수 있습니다.\n\n.eml 또는 .mbox 파일로 저장된 메일도 여기서 열 수 있습니다. Mac에서 기존 사용자는 browser mail을 그대로 유지하고 Desktop에서 **Get MailCraft for Mac**을 선택합니다. 사서함을 복사하려면 **Bring my mail**을 선택하기 전에 열려 있는 초안을 저장하고 Mac edition을 종료하세요 (사서함당 32 MB)."
     },
     "rev:mailcraft:result": {
       "h": "554ea232c79c",
       "t": "**MailCraft는 무료이며, 이메일 주소와 이용 중인 서비스 제공업체를 그대로 사용할 수 있습니다.** MailCraft for Business는 조직을 위한 유료 배포 및 지원을 제공하며, 기존에 내던 메일함 요금은 계속 부과됩니다."
     },
     "rev:mailcraft:snag": {
-      "h": "5fc73cb9046b",
-      "t": "Get에서 설치하는 버전은 샘플 메일과 .eml 또는 .mbox 파일만 엽니다. 실제 계정을 사용하려면 데스크톱 앱을 다운로드하세요."
+      "h": "576da1dbd71d",
+      "t": "Mac에서는 Get이 Mac edition을 빌드합니다. Mac edition에서는 실제 계정을 테스트하지 않았습니다. 다른 환경에서는 Get이 browser edition을 설치하며 샘플 메일과 .eml 또는 .mbox 파일만 엽니다."
     },
     "rev:mailcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,20 +41,20 @@
       "t": "**MailCraft의 데스크톱 앱은 Linux에서 여러 받은편지함을 관리하는 데 강점이 있어 보입니다.** 개발사에 따르면 메일을 한곳에 모아 볼 수 있고, 규칙을 설정하고 Outlook 보관 파일을 가져올 수 있습니다.\n\n회사 계정을 옮기기 전에 두 가지를 확인하세요. MailCraft는 암호화된 메시지의 첨부 파일을 열거나 저장할 수 없고, 회의실도 예약할 수 없습니다."
     },
     "rev:mailcraft:takeaway": {
-      "h": "baa8258b07c6",
-      "t": "**클래식 Outlook이 그립거나 Linux에서 데스크톱 메일 앱을 원한다면 MailCraft를 사용해 보세요.** MailCraft 데스크톱 앱에서 계정 하나를 연결하고 자신에게 메시지를 보내 보세요.\n\nMicrosoft 365를 사용한다면 회의 초대에도 답해 보세요. 계정이 제대로 작동하는지 확인하는 동안 Outlook은 설치된 상태로 두세요.\n\n**Quick Steps에 의존하거나 회사에서 다른 메일 앱 사용을 승인하지 않는다면 Outlook을 계속 사용하세요.**"
+      "h": "6bcb7557fd6b",
+      "t": "**고전적인 Outlook이 그립거나 Linux용 데스크톱 메일 앱을 원한다면 MailCraft를 사용해 보세요.** Mac에서는 Get이 Mac edition을 빌드합니다. browser mailbox를 Mac edition으로 복사하기 전에 열려 있는 초안을 저장하세요. MailCraft의 데스크톱 앱에서는 계정 하나로 시작해 본인에게 메시지를 보내 보세요.\n\nMicrosoft 365를 사용한다면 회의 초대에도 답장해 보세요. 계정이 제대로 작동하는지 확인하는 동안 Outlook을 설치된 상태로 두세요.\n\n**Quick Steps에 의존하거나 고용주가 다른 메일 앱을 승인하지 않는다면 Outlook을 계속 사용하세요.**"
     },
     "rev:mailcraft:feedback": {
-      "h": "8e7de82b07d4",
-      "t": "MailCraft 문서와 릴리스 노트, 알려진 제한 사항 목록, 실제 사용자들의 제보를 참고했습니다. Agent-Native 버전 0.17.1에서는 .pst 가져오기 명령을 선택했습니다. MailCraft에서는 브라우저가 파일을 가져올 수 없다고 안내했습니다. 파일을 선택하거나 계정을 연결하지는 않았습니다.\n\nLinux에서 시간을 측정한 속도 테스트를 제외하면, 데스크톱 앱에 관한 정보는 MailCraft 문서에서 가져왔습니다. Outlook은 2026년 12월 21일까지 기록된 Microsoft 페이지를 참고했습니다. Outlook for Mac 16.118에서는 앱 파일에 있는 영어 메뉴 명령과 계정 선택 항목을 확인했습니다. 메일함을 연결하거나 메시지를 보내거나 회의실을 예약하지는 않았습니다. MailCraft 자체 문제 추적기에 올라온 제보는 등급에 반영하지 않았습니다. 문제가 생겼을 때 주로 찾는 곳이기 때문입니다. MailCraft 제작자는 저희와 독립적이지만, 저희가 MailCraft용 모드 두 개를 만들었습니다. 여기에 표시된 GitHub 이슈 인용문은 사용자 제보 수에 포함되지 않습니다."
+      "h": "17f979e51df5",
+      "t": "MailCraft의 문서, 릴리스 노트, 알려진 격차 목록과 사용자의 보고를 사용했습니다. browser edition 0.17.1에서는 .pst 가져오기 명령을 선택했습니다. MailCraft는 브라우저가 파일을 가져올 수 없다고 했습니다. 파일을 선택하거나 계정을 연결하지는 않았습니다.\n\nLinux에서 측정한 속도를 제외하면 데스크톱 앱에 대한 정보는 MailCraft의 문서에서 가져왔습니다. Outlook에 대해서는 December 21, 2026까지 기록된 Microsoft 페이지를 사용했습니다. Outlook for Mac 16.118에 대해서는 앱 파일에서 영어 메뉴 명령과 계정 선택 항목을 확인했습니다. 사서함을 연결하거나 메시지를 보내거나 회의실을 예약하지는 않았습니다. MailCraft 자체 문제 추적기의 보고는 등급에 포함되지 않습니다. 문제가 생겼을 때 사람들이 그곳에 글을 남기기 때문입니다. MailCraft 제작진은 저희와 독립적이지만 저희가 MailCraft용 모드 두 개를 만들었습니다. 여기에 표시된 GitHub 이슈 인용문은 사용자 보고 수에 포함되지 않습니다."
     },
     "rev:mailcraft:desc": {
       "h": "0f149eabaa79",
       "t": "MailCraft는 클래식 Outlook과 비슷한 무료 메일 및 캘린더 앱입니다. 데스크톱 앱에서 .pst 파일을 가져올 수 있지만, 다시 내보낼 수는 없습니다."
     },
     "rev:mailcraft:v.intro": {
-      "h": "5e230f026091",
-      "t": "**두 가지 버전이 있으며, 어떤 버전을 선택하느냐에 따라 실제 받은편지함을 열 수 있는지 결정됩니다.** Get을 누르면 샘플 메일과 저장된 .eml 및 .mbox 파일을 여는 버전이 설치되고, 데스크톱 앱은 계정에 직접 연결됩니다."
+      "h": "f456aca784b0",
+      "t": "**MailCraft는 고전적인 Outlook 레이아웃을 무료로 되살립니다.** 더 중요한 질문은 본인의 메일과 업무 계정을 처리할 수 있는지입니다."
     },
     "rev:mailcraft:v.good[0]": {
       "h": "8e7b1da014df",
@@ -69,8 +69,8 @@
       "t": "**데스크톱 앱으로 회의를 계획할 수 있습니다.** Microsoft 365 회사 계정이 있으면 동료의 일정 가능 시간을 확인하고, 초대하고, Teams 링크를 추가하고, 답변을 추적하고, 다른 시간을 제안할 수 있습니다. 회의실은 예약할 수 없으니 먼저 초대장을 하나 보내 보세요."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "e329d9657eb8",
-      "t": "**버전은 두 가지입니다.** Get에서 설치하는 버전은 예시 메일과 이 컴퓨터에 저장된 .eml 또는 .mbox 파일을 열 수 있지만, 실제 받은 편지함에 연결하거나 메일을 보낼 수는 없습니다. 데스크톱 앱은 Outlook 보관 파일과 Microsoft 365 회사 계정을 지원합니다."
+      "h": "68caf366adbf",
+      "t": "**Mac에서는 Get이 네이티브 에디션을 빌드하고 다른 환경에서는 browser edition입니다.** browser edition은 샘플 메일과 이 컴퓨터에 저장된 .eml 또는 .mbox 파일을 열지만 실시간 받은편지함에 연결하거나 메일을 보낼 수는 없습니다. Mac edition에서는 실제 계정을 테스트하지 않았고 Mac edition을 제거하면 Mac에 저장된 메일이 삭제됩니다."
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "1dfdcb75a09d",
@@ -89,24 +89,12 @@
       "t": "리본 전체가 열린 MailCraft 받은 편지함. 왼쪽에는 폴더가 있고 오른쪽에는 메시지가 표시됩니다"
     },
     "rev:mailcraft:slides[0].alt": {
-      "h": "574a3d03d394",
-      "t": "MailCraft 일정에 입력한 가상의 일주일 회의 일정"
+      "h": "fbf4ec8f5918",
+      "t": "스크롤 중인 MailCraft 0.17.1의 내장 데모 받은편지함. 녹화 속도가 빨라졌고 포인터가 보입니다."
     },
     "rev:mailcraft:slides[1].alt": {
-      "h": "fbf4ec8f5918",
-      "t": "MailCraft 0.17.1의 내장 데모 받은 편지함을 스크롤하는 모습입니다. 녹화 영상은 빠르게 재생되며 포인터가 보입니다."
-    },
-    "rev:mailcraft:slides[1].caption": {
-      "h": "6af48e7875d6",
-      "t": "실제 메일함이 아닌 내장 데모 받은 편지함입니다."
-    },
-    "rev:mailcraft:slides[1].clip.alt": {
-      "h": "fbf4ec8f5918",
-      "t": "MailCraft 0.17.1의 내장 데모 받은 편지함을 스크롤하는 모습입니다. 녹화 영상은 빠르게 재생되며 포인터가 보입니다."
-    },
-    "rev:mailcraft:slides[1].clip.caption": {
-      "h": "6af48e7875d6",
-      "t": "실제 메일함이 아닌 내장 데모 받은 편지함입니다."
+      "h": "574a3d03d394",
+      "t": "MailCraft 캘린더의 가상의 회의 일주일"
     },
     "rev:mailcraft:perf": {
       "h": "37bb48823a12",
@@ -145,8 +133,8 @@
       "t": "로컬 파일만 지원"
     },
     "rev:mailcraft:compat.table.row[0].c[1]": {
-      "h": "bfb84d73dc97",
-      "t": "Agent-Native 버전은 이 컴퓨터에 저장된 .eml 및 .mbox 메일 파일을 열 수 있습니다. **실제 받은 편지함에 연결하거나 메일을 보내고 받을 수 없으며**, .pst 파일도 열 수 없습니다. 이러한 기능에는 데스크톱 앱이 필요합니다."
+      "h": "c39aa5f75bf8",
+      "t": "browser edition은 이 컴퓨터에 저장된 .eml 및 .mbox 메일 파일을 열 수 있습니다. **실시간 받은편지함에 연결하거나 메일을 보내고 받을 수 없으며** .pst 파일도 열 수 없습니다. 이런 기능에는 데스크톱 앱이 필요합니다."
     },
     "rev:mailcraft:compat.table.row[1].c[0]": {
       "h": "050c33dcf070",
@@ -199,10 +187,6 @@
     "rev:mailcraft:story:meetings.b[1].t[0]": {
       "h": "b91b3d2b786c",
       "t": "앱은 업데이트나 취소 내용을 보내기 전에 확인을 요청합니다. 이 기능은 직접 사용해 보지 않았으니 동료에게 초대장을 하나 보내 먼저 확인하세요."
-    },
-    "rev:mailcraft:story:meetings.b[2].t[0]": {
-      "h": "c67a989334b5",
-      "t": "개인 Outlook.com 계정을 사용한다면 Outlook을 계속 사용하세요. 초대장과 답변, 취소 알림이 도착하지 않을 수 있습니다."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -445,12 +429,12 @@
       "t": "Mac용 Outlook은 인증서를 사용한 S/MIME을 지원합니다. MailCraft 데스크톱 앱에서는 메일에 서명하고 암호화할 수 있지만, 암호화된 메시지에 첨부된 파일은 아직 열거나 저장할 수 없습니다."
     },
     "rev:mailcraft:note:pst": {
-      "h": "fd18eb3ce22f",
-      "t": "Mac용 Outlook에는 Windows .pst 보관 파일을 가져오는 명령이 있습니다. MailCraft 데스크톱 앱에서는 파일을 가져올 수 있지만 저장할 수는 없습니다. Agent-Native 버전에서는 가져올 수 없습니다."
+      "h": "8c32a0e6e498",
+      "t": "Outlook for Mac은 Windows .pst 보관 파일을 가져오는 명령을 제공합니다. MailCraft의 데스크톱 앱은 파일을 가져올 수 있지만 저장할 수는 없습니다. browser edition은 가져올 수 없습니다."
     },
     "rev:mailcraft:note:m365": {
-      "h": "2498b3e33ec8",
-      "t": "MailCraft 데스크톱 앱에서는 연결할 수 있지만, 회사의 승인이 먼저 필요할 수 있습니다. Agent-Native 버전에서는 연결할 수 없습니다."
+      "h": "3ced2d55aa3e",
+      "t": "MailCraft의 데스크톱 앱은 연결할 수 있지만 회사의 승인이 먼저 필요할 수 있습니다. browser edition은 연결할 수 없습니다."
     },
     "rev:mailcraft:note:outlook-com": {
       "h": "aca136cb2fb1",
@@ -463,6 +447,18 @@
     "rev:mailcraft:note:linux": {
       "h": "2d77f7847038",
       "t": "Linux에서는 브라우저로 Outlook을 사용하세요. 비공식 Linux 앱은 웹 버전을 감싸서 제공합니다. MailCraft에는 자체 Linux 앱이 있습니다."
+    },
+    "rev:mailcraft:slides[0].caption": {
+      "h": "6af48e7875d6",
+      "t": "내장 데모 받은편지함으로, 실제 사서함이 아닙니다."
+    },
+    "rev:mailcraft:slides[0].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "스크롤 중인 MailCraft 0.17.1의 내장 데모 받은편지함. 녹화 속도가 빨라졌고 포인터가 보입니다."
+    },
+    "rev:mailcraft:slides[0].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "내장 데모 받은편지함으로, 실제 사서함이 아닙니다."
     }
   }
 }

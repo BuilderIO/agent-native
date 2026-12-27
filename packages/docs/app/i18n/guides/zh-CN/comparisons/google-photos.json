@@ -253,8 +253,8 @@
       "t": "Ente Photos 关于 Google Takeout 元数据"
     },
     "alt:google-photos:app:immich.intro": {
-      "h": "d60ed0ab77f1",
-      "t": "immich.app 提供的完整版支持**在自己的服务器上进行手机备份、人脸搜索和共享相册**。Agent-Native 版本可在一台安装 Docker 的 Intel 或 AMD Linux 电脑上运行，不支持人脸分组、地图或按描述搜索。"
+      "h": "87104ae1922e",
+      "t": "immich.app 的完整版提供 **在你自己的服务器上进行手机备份、人脸搜索和共享相册**。Agent-Native 版可以在一台 Intel 或 AMD Linux 电脑上运行 Docker，没有人脸分组、地图，也不能按描述搜索。手动找照片只能靠浏览：打开 Landscapes 相册，打开一张照片，在相册中逐张翻看，然后返回网格视图。"
     },
     "alt:google-photos:app:immich.slides[0].alt": {
       "h": "1a77d108cf62",
@@ -717,44 +717,12 @@
       "t": "无公开记录"
     },
     "gr:alternatives/google-photos:Google Photos:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "我们没有给两者计时，因为同一套图库没有装进两个应用里。"
+      "h": "7965026c5cf9",
+      "t": "Google Photos 将你的图库保存在 Google 的服务器上，所以我们的计时会部分测到那些服务器和你的网络连接。我们在其中也没有可匹配的照片图库。"
     },
     "gr:alternatives/google-photos:Google Photos:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
-    },
-    "gr:alternatives/google-photos:Immich:Compatibility.s": {
-      "h": "ceeb718f9fb5",
-      "t": "我们无法为 Google Photos 导入测试搭建独立的 Immich 照片库。"
-    },
-    "gr:alternatives/google-photos:Immich:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
-    "gr:alternatives/google-photos:Immich:Performance.s": {
-      "h": "d3cc1a521557",
-      "t": "我们用 300 张照片进行试用时，Immich 和 Ente 都在不到一秒内重新载入了图库。速度太快，无法通过这项测试公平比较，因此我们所需的三项速度评分任务只完成了两项。"
-    },
-    "gr:alternatives/google-photos:Immich:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
-    "gr:alternatives/google-photos:Ente Photos:Compatibility.s": {
-      "h": "0ba97ad02c8c",
-      "t": "我们在 Ente Photos 中看到了缩略图，但测试照片库在我们逐张检查原尺寸照片前就被删除了。"
-    },
-    "gr:alternatives/google-photos:Ente Photos:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
-    "gr:alternatives/google-photos:Ente Photos:Performance.s": {
-      "h": "2e58365efe0c",
-      "t": "使用默认速率限制的自托管 Ente 服务器，在一次批量上传中只接收了 520 张照片中的 400 张，因此我们改用 300 张进行试用。在这个数量下，Ente 和 Immich 都在不到一秒内重新载入了图库。速度太快，无法通过这项测试公平比较，因此我们所需的三项速度评分任务只完成了两项。"
-    },
-    "gr:alternatives/google-photos:Ente Photos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
     },
     "alt:google-photos:orig.rev.q[4].text": {
       "h": "b54d4819cb22",
@@ -763,6 +731,66 @@
     "alt:google-photos:orig.rev.q[4].source": {
       "h": "6c28bd25fb65",
       "t": "Hacker News，2023"
+    },
+    "orig:google-photos:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次运行的结果"
+    },
+    "orig:google-photos:perf.summary": {
+      "h": "0cbd18b2c1ab",
+      "t": "图库中已有 3,900 张照片的情况下，**Immich 新增 300 张并显示全部预览用了 25 秒**。Ente Photos 用了 1 分 53 秒。下载同一相册时，Immich 用了 0.95 秒，Ente 用了 13.75 秒。\n\n在新浏览器中首次登录时，Immich 用了 0.55 秒，Ente 用了 5.73 秒。实际操作中，两款应用重新加载已打开的图库都不到一秒，因此我们用首次登录替代了这项日常任务。"
+    },
+    "orig:google-photos:perf.scope": {
+      "h": "1e8edd03bca7",
+      "t": "在一台 Linux 计算机上进行三轮测试的中位数 · 2026年12月26日至27日"
+    },
+    "orig:google-photos:perf.method": {
+      "h": "6671b4b127b0",
+      "t": "我们在同一台 Linux 计算机上用 Chromium 逐一运行这两款自托管 Web 应用。我们通过更改日期和文件名，用 13 张照片生成了 4,200 个不同的文件。每次上传后，我们立即检查全部 300 张预览图，并在之后每 10 秒检查一次，直到预览全部就绪。我们将登录计时到首屏清晰为止。两款应用都返回了一个 ZIP 文件。计时结束后，我们逐字节核对了每个原文件。"
+    },
+    "orig:google-photos:perf.limits": {
+      "h": "40265e2ad216",
+      "t": "Ente 的计时包括加密和解密。其可选的城市列表无法离线加载。在此前的实际操作中，Ente 的默认限制为每批最多 400 个文件（共 520 个）。我们保留了默认限制不变，并使用每批 300 个文件。我们没有测试手机备份、网络连接或 Google Photos。"
+    },
+    "orig:google-photos:perf.note": {
+      "h": "a6b2ff65d9d4",
+      "t": "第 1 轮由 Immich 先运行，第 2 轮和第 4 轮由 Ente 先运行。由于 Ente 中有两帧的到达顺序颠倒（包括唯一的一次重试），我们放弃了两款应用的第 3 轮。由第 4 轮替代。处理器读数包含应用本身，因此我们无法单独比较后台占用。"
+    },
+    "orig:google-photos:perf.short[c14af7083c40]": {
+      "h": "865e89de78d9",
+      "t": "上传"
+    },
+    "orig:google-photos:perf.short[3c5cbd28599d]": {
+      "h": "636cfa13531d",
+      "t": "首次登录"
+    },
+    "orig:google-photos:perf.short[d29bf05af23b]": {
+      "h": "d6eafe823591",
+      "t": "下载"
+    },
+    "cmp:google-photos:trial.scope": {
+      "h": "1e8edd03bca7",
+      "t": "在一台 Linux 计算机上进行三轮测试的中位数 · 2026年12月26日至27日"
+    },
+    "cmp:google-photos:trial.summary": {
+      "h": "0cbd18b2c1ab",
+      "t": "图库中已有 3,900 张照片的情况下，**Immich 新增 300 张并显示全部预览用了 25 秒**。Ente Photos 用了 1 分 53 秒。下载同一相册时，Immich 用了 0.95 秒，Ente 用了 13.75 秒。\n\n在新浏览器中首次登录时，Immich 用了 0.55 秒，Ente 用了 5.73 秒。实际操作中，两款应用重新加载已打开的图库都不到一秒，因此我们用首次登录替代了这项日常任务。"
+    },
+    "cmp:google-photos:trial.method": {
+      "h": "67ba25901824",
+      "t": "我们在同一台 Linux 计算机上用 Chromium 逐一运行这两款自托管 Web 应用。我们通过更改日期和文件名，用 13 张照片生成了 4,200 个不同的文件。每次上传后，我们立即检查全部 300 张预览图，并在之后每 10 秒检查一次，直到预览全部就绪。我们将登录计时到首屏清晰为止。两款应用都返回了一个 ZIP 文件。计时结束后，我们逐字节核对了每个原文件。Ente 的计时包括加密和解密。其可选的城市列表无法离线加载。在此前的实际操作中，Ente 的默认限制为每批最多 400 个文件（共 520 个）。我们保留了默认限制不变，并使用每批 300 个文件。我们没有测试手机备份、网络连接或 Google Photos。第 1 轮由 Immich 先运行，第 2 轮和第 4 轮由 Ente 先运行。由于 Ente 中有两帧的到达顺序颠倒（包括唯一的一次重试），我们放弃了两款应用的第 3 轮。由第 4 轮替代。处理器读数包含应用本身，因此我们无法单独比较后台占用。"
+    },
+    "cmp:google-photos:trial.gn[Immich]": {
+      "h": "f668a8c46b35",
+      "t": "我们在一台 Linux 计算机上为自托管 Web 应用计时。在新浏览器中首次登录的计时包括等待预览变清晰的时间。Ente 还会在浏览器中加密和解密照片。"
+    },
+    "cmp:google-photos:trial.gn[Ente Photos]": {
+      "h": "f668a8c46b35",
+      "t": "我们在一台 Linux 计算机上为自托管 Web 应用计时。在新浏览器中首次登录的计时包括等待预览变清晰的时间。Ente 还会在浏览器中加密和解密照片。"
+    },
+    "alt:google-photos:app:immich.rev.clip.alt": {
+      "h": "eff54c48bc1d",
+      "t": "Immich 的 Landscapes 相册以网格形式显示 13 张照片。第一张照片是绿色海岸上方的白色房屋，全屏打开后，依次切换到暮色中的山谷和雾气弥漫的荒原，然后返回网格视图。"
     }
   }
 }

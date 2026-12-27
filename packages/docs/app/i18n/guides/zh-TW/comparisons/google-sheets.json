@@ -492,10 +492,6 @@
       "h": "ca0584aff9a2",
       "t": "Excel 範本：Microsoft"
     },
-    "alt:google-sheets:cred[1].text": {
-      "h": "ca0584aff9a2",
-      "t": "Excel 範本：Microsoft"
-    },
     "orig:google-sheets:plans": {
       "h": "23ff96ea8310",
       "t": "您**在家使用 Google 試算表不必付費**。"
@@ -541,8 +537,8 @@
       "t": "**若要在自己電腦上處理個人試算表，可以試試 GridCraft 或 LibreOffice Calc。** **若需要共用連結、權限控管與版本紀錄，請繼續使用 Google 試算表。**\n\n如果共用預算表依賴 IMPORTRANGE 從其他檔案更新價格或總計，請將其保留在 Google 試算表中。"
     },
     "cmp:google-sheets:method": {
-      "h": "cc420a9fc701",
-      "t": "Univer Sheets 圖片顯示的是我們的測試頁面；Apps & Mods 中的版本看起來略有不同。Google 的版本說明並非總是註明更新何時推送給所有人，因此我們無法確認 Google 試算表完整一年的發布日期。\n\n功能清單來自各專案的文件與實際使用。我們在 GridCraft 的 Mac 應用程式中建立了樞紐分析表，使用 GridCraft 的命令列工具檢查公式，並在瀏覽器中透過腳本檢查 Univer Sheets 1.6.3 的公式、排序與篩選功能。2026 年 12 月 24 日，我們在透過 Get 安裝的版本中設定了日期、貨幣、顏色與框線格式；同一天，我們也在 Agent-Native Desktop 0.2.2068 與 Chrome 中測試了 GridCraft 0.20.0 網頁版的列印功能。其他功能資訊來自官方文件。Univer 將 Excel 匯入與匯出列為付費功能。分數為應用程式涵蓋清單的比例，部分支援或透過模組支援計為半分。90 分以上為 A，75 分以上為 B，50 分以上為 C。Univer Sheets 的功能評等從 D 升為 C，是因為我們現在會為其開發商在付費商業版本中提供的功能給予半分；免費版本本身並未改變。\n\nGridCraft 於 2026 年 10 月首次推出，其「開發」評等涵蓋一個完整月份。\n\n我們使用開發商提供的免費套件組裝了 Univer Sheets 1.6.3 並開啟了每一個選單。其中沒有任何選項可以開啟或儲存 Excel 檔案，包含從 Google 試算表下載的檔案。我們共執行了兩次檢查，因為第一次漏掉了四個小箭頭。我們沒有測試鍵盤快捷鍵、側邊面板或將檔案拖放到試算表上。透過 Get 安裝的版本多包含四個免費元件；我們沒有在該版本中測試 Excel 檔案，但搜尋了開發商為同一版本發布的程式碼，確認其中沒有開啟或儲存 Excel 檔案的功能。\n\nLibreOffice Calc 的相容性與速度評等來自我們的 Excel 比較測試。腳本在 Calc 中編輯並儲存了 20 份已發布的 Excel 活頁簿，其中 7 份在 Calc 與 Excel 中再次開啟時外觀正確且保留了我們的編輯。我們在包含 120,000 列的活頁簿上比較了 Calc、Excel 與 GridCraft 的耗時，但未測試 Google 試算表，也未在 Calc 中測試 Google 試算表下載檔。\n\nGridCraft 此處的相容性評等僅涵蓋開啟檔案。其命令列工具開啟了 10 份已發布的 Excel 活頁簿中的 8 份，且工作表名稱與儲存格內容皆正確。我們未測試將複本存回 Google 試算表。\n\n在公式檢查中，我們建立了一個小型活頁簿，以 Google 試算表在 Excel 下載檔中儲存公式的方式來存放公式。我們使用 GridCraft 的命令列工具開啟活頁簿、更改一個數字並存檔。SUM 與單條件的 FILTER 皆得出新答案，但 QUERY 與 ARRAYFORMULA 應隨之改變卻保留了舊答案。在第二個檔案中，SPLIT 保留了舊答案，雙條件的 FILTER 得出錯誤總計，而由高到低排序的 SORT 則顯示錯誤。GridCraft 並未對凍結的公式或錯誤的總計發出警告。我們未測試即時的 IMPORTRANGE；GridCraft 文件指出這類公式會保留已儲存的值。關於缺少警告的回報已於 2026 年 12 月 17 日（0.20.0 版發布後）關閉，因此較新版本可能會顯示警告。\n\n我們計算過去最多 12 個月內有明確發布日期的應用程式更新月份比例，且需要完整紀錄。少於六個完整月份的應用程式，在首次發布後還必須有兩次公開更新，且兩次至少相隔兩週。Univer Sheets 透過其所屬專案計算。圖表顯示程式碼的變更情形，不影響分數。\n\n各應用程式的使用者回饋來源皆列於其報告中。評等為正面回饋的比例，混合評價計為半分。我們不計入 Google 試算表 iPhone 與 iPad 應用程式的評論。由於使用者會利用 GitHub 回報問題，因此上面的發言可能會出現在引述中，但絕不計入評等。\n\n本頁面上的使用者評論由 Gemini 模型協助分類。其開發商 Google 同時也是 Google 試算表的開發商。\n\nGoogle Sheets 是 Google LLC 的商標。本指南未獲得 Google 任何形式的背書，亦與其無關聯。"
+      "h": "cc0408a418e1",
+      "t": "Univer Sheets 的圖片展示的是我們的測試頁面；Apps & Mods 中的版本看起來略有不同。Google 的發行說明不一定會說更新何時到了每個人那裡，所以我們無法確認 Google Sheets 完整一年的發行日期。\n\nGoogle Sheets 列印方面，我們讀了 Google 的說明和 Spreadsheet Point 2021 年 2 月 27 日的指南。2026 年 12 月 26 日我們檢查了兩個來源。我們在 GridCraft 的 Mac 應用程式中做了一個 PivotTable。我們用 GridCraft 的命令列工具檢查了公式。我們在瀏覽器中用指令碼檢查了 Univer Sheets 1.6.3 中的公式、排序和篩選。2026 年 12 月 24 日，我們在 Get 安裝的版本中格式化了日期、貨幣、顏色和邊框。在 Chrome 中，GridCraft 可以列印選取範圍、使用橫向，以及把工作表印在一頁上。在 Agent-Native 中，PDF 在 Preview 中開啟，但延伸到空欄位的文字可能會被截斷。其他功能來自文件。Univer 把 Excel 匯入和匯出列為付費功能。分數是一個應用程式涵蓋清單的比例，部分支援或透過 mod 支援算一半。A 是 90 以上，B 是 75 以上，C 是 50 以上。Univer Sheets 的功能等級從 D 變成 C，因為我們現在對開發者在付費商業版中販售的功能給 0.5 分。免費版沒有改變。\n\nGridCraft 首次發行於 2026 年 10 月。它的開發等級涵蓋一個完整月。\n\n我們用開發者的免費套件組裝了 Univer Sheets 1.6.3，並開啟了每個選單。那裡沒有東西開啟或儲存 Excel 檔案，包括從 Google Sheets 下載的。我們檢查了兩輪，因為第一輪漏掉了四個小箭頭。我們沒有試鍵盤快捷鍵、側邊面板或把檔案拖到工作表上。Get 安裝的版本有四個更多的免費部分。我們沒有在那個版本中試 Excel 檔案，但我們搜尋了開發者為同一個版本發表的程式碼，在那裡沒有找到開啟或儲存 Excel 檔案的方法。\n\nLibreOffice Calc 的相容性和速度等級來自我們的 Excel 比較。一個指令碼在 Calc 中編輯並儲存了 20 本已發表的 Excel 工作簿。七本在 Calc 中看起來正確，在 Excel 中再次開啟時我們的編輯也完好。我們在一本有 120,000 列的工作簿上，針對 Excel 和 GridCraft 對 Calc 計時。Google Sheets 我們沒有計時，也沒有在 Calc 中測試 Google Sheets 下載。\n\nGridCraft 在這裡的相容性等級只涵蓋開啟檔案。它的命令列工具開啟了 10 本已發表 Excel 工作簿中的 8 本，工作表名稱和儲存格內容正確。我們沒有測試把副本存回 Google Sheets。\n\n公式檢查方面，我們做了一本小工作簿，公式以 Google Sheets 在 Excel 下載中儲存它們的方式儲存。我們用 GridCraft 的命令列工具開啟工作簿，改了一個數字並儲存。SUM 和帶一個條件的 FILTER 給了新答案。QUERY 和 ARRAYFORMULA 本來也應該改變，卻保留了舊答案。在第二個檔案中，SPLIT 保留了舊答案，帶兩個條件的 FILTER 給了錯誤總計，SORT 由高到低顯示了錯誤。GridCraft 對凍結的公式或錯誤總計沒有給出任何警告。我們沒有測試即時的 IMPORTRANGE。GridCraft 的文件說那類公式會保留它已儲存的值。一份關於缺少警告的回報，在 0.20.0 版發行後於 2026 年 12 月 17 日關閉，所以較新的版本可能會提醒你。\n\n我們計算有帶日期應用程式發行的完整月所佔比例，最多算過去 12 個月。我們需要完整記錄。少於六個完整月的應用程式還需要在首次發行之後有兩次公開更新，至少相隔兩週。Univer Sheets 是透過它所屬的專案計算的。圖表展示程式碼的變更，不影響分數。\n\n每個應用程式的使用者意見回饋來源都列在它的回報旁。等級是正面比例，混合回報算一半。Google Sheets 的 iPhone 和 iPad 應用程式評論我們不算。人們用 GitHub 回報問題，所以他們在那裡的說法可以出現在引文之中，但永遠不計入等級。\n\n一個 Gemini 模型協助分類了本頁的使用者評論。它的開發者 Google 也製作 Google Sheets。\n\nGoogle Sheets 是 Google LLC 的商標。本指南不以任何方式獲得 Google 的背書，也與 Google 無關。"
     },
     "cmp:google-sheets:row:cell-formulas.note": {
       "h": "df76749627bd",
@@ -585,8 +581,8 @@
       "t": "Google Sheets 會在大家輸入時顯示編輯內容。Univer Sheets 只有付費商業版支援這項功能。在 Calc 中，多人可以一起編輯共用檔案，但變更會在儲存時合併。"
     },
     "cmp:google-sheets:row:print-sheet.note": {
-      "h": "c2d6697f2b84",
-      "t": "GridCraft 列出了列印範圍、方向與縮放比例。在 Agent-Native Desktop 中按下「列印」時沒有任何反應，但同一網頁版在 Chrome 中能順利開啟列印視窗。Univer Sheets 僅在付費版本中提供列印功能。Google 的列印說明涵蓋了列印範圍與方向，但未說明是否能透過縮放將工作表調整至單頁。"
+      "h": "10c1f0ec49ae",
+      "t": "在 Google Sheets 中，選 Current sheet，設定方向，並選 Scale → Fit to page，就能把整個工作表印在一頁上。GridCraft 列出列印區域、方向和縮放。GridCraft 會截斷溢入相鄰空欄位的文字。先加寬含有文字的欄位。在 Agent-Native 中，Print 會開啟一個 PDF。從你的 PDF 檢視器列印。Univer Sheets 的列印只在付費版中提供。"
     },
     "cmp:google-sheets:row:cell-comments.note": {
       "h": "138fa1b0f77d",
@@ -773,16 +769,16 @@
       "t": "取得 Univer Sheets"
     },
     "cmp:google-sheets:link[0]": {
-      "h": "f50a1f14f39f",
-      "t": "Google Sheets：試算表操作"
+      "h": "2994089e97ee",
+      "t": "Google Sheets：列印區域與方向"
     },
     "cmp:google-sheets:link[1]": {
-      "h": "1425f7cd4ac3",
-      "t": "Google Sheets：公式說明"
+      "h": "f50a1f14f39f",
+      "t": "Google Sheets：工作表操作"
     },
     "cmp:google-sheets:link[2]": {
-      "h": "618c6229acd1",
-      "t": "Univer Sheets：凍結選取範圍指令"
+      "h": "1425f7cd4ac3",
+      "t": "Google Sheets：公式說明"
     },
     "gr:alternatives/google-sheets:Google Sheets:Compatibility.s": {
       "h": "a3729e13b5f4",
@@ -815,6 +811,18 @@
     "gr:alternatives/google-sheets:Univer Sheets:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回饋太少"
+    },
+    "cmp:google-sheets:link[3]": {
+      "h": "618c6229acd1",
+      "t": "Univer Sheets：凍結選取範圍指令"
+    },
+    "cmp:google-sheets:speed[LibreOffice Calc]": {
+      "h": "e29dee6f9cab",
+      "t": "LibreOffice Calc 的速度評級來自我們與 Excel 的測試。Google Sheets 未包含在該測試中。"
+    },
+    "cmp:google-sheets:speed[GridCraft]": {
+      "h": "dd7876a92631",
+      "t": "GridCraft 的速度評級來自我們與 Excel 的測試。Google Sheets 未包含在該測試中。我們測試的是 Mac 版 GridCraft。Get 安裝的是網頁版，我們尚未對其計時。"
     }
   }
 }

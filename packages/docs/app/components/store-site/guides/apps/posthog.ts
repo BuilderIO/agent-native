@@ -1,3 +1,4 @@
+import { signupSpeed } from "../amplitude-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -9,7 +10,7 @@ export const posthog: AppGuide = {
   description:
     "PostHog helps engineers trace a drop in signups from a chart to a recorded visit and assign an error to a teammate.",
   edition:
-    "Reviewed December 2026 · PostHog Cloud · Documentation and user reports",
+    "Reviewed December 2026 · PostHog Cloud · Documentation, user reports and self-hosted speed tests",
   choice: "A mostly open source Amplitude alternative for engineering teams",
   reason:
     "PostHog is an analytics service for engineering teams: charts, session recordings, error tracking and feature flags in one place. It suits teams whose engineers investigate problems in their signup flow, because a funnel step links straight to the recording of someone who left. Moving from Amplitude means rebuilding your saved charts and dashboards.",
@@ -37,6 +38,7 @@ export const posthog: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus.\n\nPostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see.",
+  performance: signupSpeed,
   compatibility: {
     heading: "Can you bring your Amplitude history to PostHog?",
     table: {
@@ -70,7 +72,7 @@ export const posthog: AppGuide = {
   takeaway:
     "**Choose PostHog if engineers investigate problems in your signup flow.** They can check recordings, assign errors and try a fix with a feature flag.\n\nBefore switching, estimate the bill using the share of events tied to identified people.\n\n**Stay with Amplitude if the team already relies on its dashboards** and the free plan covers your needs. You can record more visits for free, and you won’t have to rebuild those charts.",
   feedback:
-    "We used the makers’ documentation for PostHog Cloud and Amplitude features, prices and migration limits. Amplitude published the funnel and checkout illustrations.\n\nUser feedback excludes bug trackers. Last updated December 2026.",
+    "We used the makers’ documentation for PostHog Cloud and Amplitude features, prices and migration limits. Amplitude published the replay illustration used here; the PostHog funnel picture is a capture from our own server running PostHog's demo project with sample data.\n\nUser feedback excludes bug trackers. Last updated December 2026.",
   original: "amplitude",
   studies: {},
   stories: [
@@ -78,12 +80,15 @@ export const posthog: AppGuide = {
       kind: "images",
       id: "funnels",
       heading: "Can PostHog show me where people give up?",
-      body: "**Yes, and you can go from the drop-off to a recording of what happened.** PostHog links a funnel, such as product view to cart to checkout, to session recordings of the people who left.\n\nThat saves an engineer from guessing which page to look at.\n\n**Don’t expect your numbers to match Amplitude’s at first.** PostHog ignores steps completed after the chart’s end date, so a Friday signup that converts on Saturday drops out of a chart ending Friday. Check the date range before anyone reports a fall in signups.",
+      body: "**Yes, and you can go from the drop-off to a recording of what happened.** PostHog links a funnel, such as product view to cart to checkout, to session recordings of the people who left. In PostHog's own homepage-to-signup chart (sample data), 403 people viewed the homepage, 42 reached the signup page and 21 signed up, so the biggest drop is visible before anyone opens a recording.\n\nThat saves an engineer from guessing which page to look at.\n\n**Don’t expect your numbers to match Amplitude’s at first.** PostHog ignores steps completed after the chart’s end date, so a Friday signup that converts on Saturday drops out of a chart ending Friday. Check the date range before anyone reports a fall in signups.",
       images: [
         {
-          label: "Amplitude",
-          src: "/store-preview/guides/posthog/funnel-amplitude.webp",
-          alt: "Amplitude’s illustration of a conversion funnel from a welcome page to an upgrade.",
+          label: "PostHog",
+          detail: "Homepage to signup funnel (sample data)",
+          src: "/store-preview/guides/amplitude/funnel-posthog.webp?v=9e04fce4cda8",
+          alt: "A PostHog chart of how many people went from the homepage to the signup page and then signed up",
+          width: 1624,
+          height: 928,
         },
       ],
     },
@@ -132,7 +137,7 @@ export const posthog: AppGuide = {
       kind: "images",
       id: "session-replay",
       heading: "Can PostHog show me what went wrong?",
-      body: "**Yes, but check what it records before you turn it on for customers.** A recording plays beside a timed list of events, so you can see what someone did just before an error.\n\nBoth PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.\n\nTry it on a test page with made-up data first.",
+      body: "**Yes, but check what it records before you turn it on for customers.** A recording plays beside a timed list of events, so you can see what someone did just before an error.\n\nBoth PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.\n\nTry it on a test page with made-up data first. The picture here is Amplitude's own replay illustration, not PostHog's screen, so read it for the shape of the feature rather than the branding.",
       images: [
         {
           label: "Amplitude",

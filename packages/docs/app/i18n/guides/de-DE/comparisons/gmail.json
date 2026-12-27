@@ -77,8 +77,8 @@
       "t": "Googles Hilfeseite"
     },
     "alt:gmail:app:thunderbird.intro": {
-      "h": "79443fcd5bd6",
-      "t": "Thunderbird ist eine kostenlose Desktop-E-Mail-App von Mozilla, die sich mit Ihren vorhandenen Konten verbindet und Kopien Ihrer E-Mails auf Ihrem Computer speichert."
+      "h": "b23212dfb72f",
+      "t": "Thunderbird ist eine kostenlose Desktop-Mail-App von Mozilla, die sich mit Ihren bestehenden Konten verbindet und Kopien Ihrer Mails auf Ihrem Computer behält. Im Clip steht Order bereits im Quick Filter, 24 erfundene Nachrichten sind ausgewählt, und Tag 1 Important färbt die ausgewählten Zeilen manuell rot. Remove All Tags entfernt dann alle Tags aus der Auswahl - eine Hilfe beim Sortieren, keine automatische Regel."
     },
     "alt:gmail:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -269,8 +269,8 @@
       "t": "**Probieren Sie zuerst Thunderbird aus, wenn Sie eine kostenlose Desktop-App für Ihr Gmail-Konto möchten.** Sie funktioniert offline und führt mehrere Konten zusammen.\n\n**Probieren Sie Agent-Native Mail aus, wenn Sie eine andere Webansicht desselben Posteingangs möchten.** Bleiben Sie bei Gmail, wenn Sie auf die Smartphone-Apps angewiesen sind."
     },
     "cmp:gmail:method": {
-      "h": "03d9d08dcf4e",
-      "t": "Wir haben die Entwicklungsbewertung für Gmail entfernt, weil Blogbeiträge, mobile Updates und eine begrenzte Einführung keinen vollständigen Überblick über die Web-Version bieten.\n\nDie Informationen zu Gmail stammen aus den Google-Hilfeseiten. Auf dieser Seite geht es um die neuere Web-App Agent-Native Mail. Wir haben den Eintrag unter Apps & Mods und veröffentlichte Mod-Bilder verwendet. Alles, was wir nicht bestätigen konnten, ist als unbekannt gekennzeichnet. Wir entwickeln Agent-Native Mail.\n\nDie Informationen zu Thunderbird stammen aus dem öffentlichen Code und den Veröffentlichungsdaten. Für die Bilder haben wir Thunderbird 153.9, die Langzeitversion, unter Linux mit erfundenen E-Mails und Terminen geöffnet. Wir haben kein Konto verbunden und keine Funktionen getestet.\n\nKompatibilität ist hier nicht relevant. Alle drei Apps öffnen dasselbe Postfach, und keine hat ein eigenes Dateiformat, das eine andere App öffnen müsste.\n\nEin Gemini-Modell hat dabei geholfen, die Nutzerbewertungen auf dieser Seite zu sortieren. Google, der Hersteller des Modells, entwickelt auch Gmail.\n\nGmail ist eine Marke von Google LLC. Dieser Ratgeber wird nicht von Google unterstützt und steht in keiner Verbindung zu Google."
+      "h": "4dc4b2464539",
+      "t": "Wir haben die Entwicklungsnote von Gmail entfernt, weil Blog-Beiträge, mobile Updates und eine begrenzte Einführung keine vollständige Aufzeichnung zu Web-Veröffentlichungen ergeben.\n\nDie Antworten von Gmail stammen von den Hilfeseiten von Google. Diese Seite behandelt die neuere Agent-Native-Mail-Web-App. Wir haben ihren Eintrag in Apps & Mods und veröffentlichte Mod-Bilder verwendet. Alles, was wir nicht bestätigen konnten, ist als unbekannt markiert. Wir erstellen Agent-Native Mail.\n\nDie Antworten von Thunderbird stammen aus seinem öffentlichen Code und seinen Veröffentlichungsdaten. Für die Bilder haben wir Thunderbird 153.9, seine Langzeitversion, unter Linux mit erfundenen Mails und Ereignissen geöffnet. Wir haben keinen Account verbunden oder seine Funktionen getestet.\n\nKompatibilität bedeutet hier das Öffnen gespeicherter Mail-Dateien (.eml und .mbox). Alle drei Apps arbeiten mit Ihrem Gmail-Postfach, daher zählt dies nur, wenn Sie Mails als Dateien aufbewahren.\n\nEin Gemini-Modell half, die Benutzerbewertungen auf dieser Seite zu sortieren. Sein Hersteller, Google, stellt auch Gmail her.\n\nGmail ist eine Marke von Google LLC. Dieser Guide wird in keiner Weise von Google unterstützt oder ist mit Google verbunden."
     },
     "cmp:gmail:row:accounts.note": {
       "h": "a4ba24ad75c3",
@@ -441,16 +441,16 @@
       "t": "Noch nicht testbar"
     },
     "gr:alternatives/gmail:Agent-Native Mail:Performance.s": {
-      "h": "7994323d4ef4",
-      "t": "Wir haben diese beiden nicht zeitlich gemessen, weil wir kein Test-Postfach mit genug E-Mails für einen fairen Vergleich haben."
+      "h": "495485d3b95b",
+      "t": "Agent-Native Mail öffnet die Mails in Ihrem Gmail-Account, sodass beide Apps von den Servern von Google abhängen. Wir hatten auch kein Test-Postfach mit genug Mails, um sie fair zu stoppen."
     },
     "gr:alternatives/gmail:Agent-Native Mail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
-      "h": "66cf4d9d547e",
-      "t": "Wir haben nicht die 10 Erfahrungsberichte überprüft, die für eine Bewertung des Nutzer-Feedbacks zu Agent-Native Mail erforderlich sind."
+      "h": "512665d5a966",
+      "t": "Wir haben keine aktuellen Berichte aus erster Hand über Agent-Native Mail von Menschen außerhalb des Agent-Native-Teams gefunden. Eine Note braucht 10."
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -473,8 +473,8 @@
       "t": "Keine öffentliche Aufzeichnung"
     },
     "gr:alternatives/gmail:Gmail:Performance.s": {
-      "h": "7994323d4ef4",
-      "t": "Wir haben diese beiden nicht zeitlich gemessen, weil wir kein Test-Postfach mit genug E-Mails für einen fairen Vergleich haben."
+      "h": "495485d3b95b",
+      "t": "Agent-Native Mail öffnet die Mails in Ihrem Gmail-Account, sodass beide Apps von den Servern von Google abhängen. Wir hatten auch kein Test-Postfach mit genug Mails, um sie fair zu stoppen."
     },
     "gr:alternatives/gmail:Gmail:Performance.st": {
       "h": "51e3a01219f2",
@@ -491,6 +491,18 @@
     "alt:gmail:app:mail.rev.bad[1]": {
       "h": "9ef6f9cfcc00",
       "t": "**Möglicherweise ersetzt die App nicht Gmail auf Ihrem Smartphone.** Wir konnten eine Smartphone-App, E-Mails ohne Internetverbindung oder mehrere Konten in einer Liste nicht bestätigen."
+    },
+    "cmp:gmail:speed[Thunderbird]": {
+      "h": "f6add060af12",
+      "t": "Thunderbird erhielt seine Geschwindigkeitsnote in unserem Test mit MailCraft. Gmail war in diesem Test nicht dabei. Wir haben MailCraft und Thunderbird unter Linux gemessen, nur gegeneinander, mit 100.000 fiktiven Nachrichten in einem lokalen Ordner. Wir haben die Desktop-App von MailCraft gemessen, nicht die Webedition, die Get installiert. Die Suche von Thunderbird war sein Quick Filter. Wenn nur bis zum ersten Erscheinen der Ergebnisse gezählt würde, würde Thunderbird weiterhin ein D erhalten."
+    },
+    "alt:gmail:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "Thunderbird mit einem erfundenen Orders-Ordner. Order steht bereits im Quick Filter und 24 Nachrichten sind ausgewählt. Tag 1 Important färbt die ausgewählten Zeilen rot, dann entfernt Remove All Tags alle Tags aus der Auswahl und stellt die blauen Zeilen wieder her."
+    },
+    "alt:gmail:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Thunderbird-Clip: unsere Aufnahme eines erfundenen Orders-Ordners - keine echten Nachrichten."
     }
   }
 }

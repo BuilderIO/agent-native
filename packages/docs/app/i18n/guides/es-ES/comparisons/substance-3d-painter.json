@@ -509,8 +509,8 @@
       "t": "Adobe documenta la importación de mallas Alembic. Painter y TextureCraft traen un solo fotograma. TextureCraft descarta archivos HDF5 antiguos. Se desconoce si Painter abre ese formato antiguo. ArmorPaint rechazó un cubo Alembic en Linux, y el manual de Material Maker no enumera el formato."
     },
     "cmp:substance-3d-painter:row:studio-color.note": {
-      "h": "4b57bcada033",
-      "t": "TextureCraft muestra el ajuste de OpenColorIO, pero no permite usarlo. ArmorPaint puede cargar una tabla de consulta de color, pero no pudimos verificar la compatibilidad con los ajustes de OpenColorIO. No encontramos ajustes de OpenColorIO en Material Maker para Mac."
+      "h": "eecee7a571fb",
+      "t": "TextureCraft muestra el ajuste OpenColorIO pero no te deja usarlo. ArmorPaint puede aplicar una tabla de búsqueda .cube a la vista previa, pero no puede cargar la configuración OpenColorIO de un estudio. No se encontraron ajustes OpenColorIO en Material Maker en Mac."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
       "h": "22d8b4dc0e3a",

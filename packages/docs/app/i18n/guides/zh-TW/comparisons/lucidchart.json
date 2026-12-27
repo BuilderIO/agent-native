@@ -605,12 +605,12 @@
       "t": "10 個 VSDX 檔案中有 8 個通過"
     },
     "alt:lucidchart:compat.table.row[3].c[1]": {
-      "h": "d16948e73a68",
-      "t": "未檢查"
+      "h": "1214e6708013",
+      "t": "網頁編輯器可以匯入 SQL，但無法匯出"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "b07513f8abfc",
-      "t": "10 個 VSDX 檔案都能開啟，但 draw.io 將其中 2 個檔案的直撇號改成了質數符號。另行測試時，**10 個較舊的 VDX 檔案中有 0 個能開啟**。我們沒有測試複製貼上或 JSON。"
+      "h": "aad1de4bce57",
+      "t": "10 個 VSDX 檔案全都開啟了，但 draw.io 在其中兩個檔案中把直的撇號改成了主引號符號。在一項獨立測試中，**10 個較舊的 VDX 檔案中 0 個開啟**。我們沒有嘗試複製貼上、匯入 JSON，或把 Lucidchart 的 SQL 搬到 draw.io。"
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -737,8 +737,8 @@
       "t": "Lucidchart 需要 Team 方案，drawDB 則將此功能列在 Solo Pro 方案中。Mermaid Live Editor 會在瀏覽器中保存歷程。在 Excalidraw 中，如果您在修改前儲存了連結，就可以重新開啟當時的快照。在 draw.io 中，Google Drive 會保留舊版本。"
     },
     "cmp:lucidchart:row:sql.note": {
-      "h": "fe042a18de92",
-      "t": "Lucidchart 匯出的 SQL 不包含資料表之間的連結。drawDB 的 PostgreSQL 匯出程式碼會為資料表之間的連結寫入外部索引鍵。draw.io 可以將 SQL 轉成圖表，但我們無法確認它是否能反向轉換。"
+      "h": "b96e0a304e96",
+      "t": "Lucidchart 的 SQL 會漏掉資料表之間的連結。drawDB 的 PostgreSQL 匯出程式碼會為資料表連結寫入外來鍵。標準的 draw.io 網頁編輯器可以匯入 SQL，但沒有匯出圖表為 SQL 的選項。"
     },
     "cmp:lucidchart:row:visio.note": {
       "h": "6b470ed1578d",
@@ -976,14 +976,6 @@
       "h": "77002ef9953b",
       "t": "draw.io 33.0.9 的 Visio 檔案處理方式"
     },
-    "gr:alternatives/lucidchart:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "我們找到的日期明確版本，涵蓋 Excalidraw 的繪圖程式庫和付費服務，但沒有免費網頁應用程式的日期紀錄。"
-    },
-    "gr:alternatives/lucidchart:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "沒有日期明確的版本紀錄"
-    },
     "gr:alternatives/lucidchart:Lucidchart:Compatibility.s": {
       "h": "715958059c56",
       "t": "我們尚未測試這項功能。需要 Lucidchart 帳戶。"
@@ -1009,12 +1001,12 @@
       "t": "尚未測試"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "我們找不到 Mermaid Live Editor 本身的發行日期，只有它使用的圖表語言有發行日期。"
+      "h": "4fd1573def43",
+      "t": "我們在七個月中確認了 Mermaid Live Editor 的變更。其他五個月我們無法驗證編輯器本身的更新。"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "沒有發行日期"
+      "h": "5f1009f86533",
+      "t": "沒有公開記錄"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.s": {
       "h": "b233c296bfc6",
@@ -1031,6 +1023,14 @@
     "gr:alternatives/lucidchart:drawDB:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報太少"
+    },
+    "cmp:lucidchart:speed[Excalidraw]": {
+      "h": "ab4a110e76b5",
+      "t": "Excalidraw 的速度評級來自我們與 tldraw 進行的座位圖測試。兩款編輯器都是在我們自製的測試頁面中離線運行，每張圖表有 3,240 個座位。Lucidchart 未包含在該測試中。"
+    },
+    "cmp:lucidchart:speed[drawDB]": {
+      "h": "89f102a4bbb4",
+      "t": "drawDB 的速度評級來自我們與 ChartDB 的測試。Lucidchart 未包含在該測試中。兩者的速度評級都很接近，我們在測試後更改了一項規則。最初，我們在圖表出現且頁面第一次做出反應時就停止計時。後來我們發現，drawDB 的頁面在匯入後會再次停止反應，持續約 22 秒。我們確認即使不錄影，這種情況也會發生。現在，只有在兩款應用程式的三項工作中，接下來 2 秒內都沒有長時間凍結時，計時才會停止。一個不了解這些應用程式也不知道計時結果的 AI 模型推薦了這項規則。按照第一項規則，drawDB 會得到 A，ChartDB 會得到 D。如果我們只等待 1 秒就判定沒有再次凍結，drawDB 會得到 A，ChartDB 會得到 C。"
     }
   }
 }

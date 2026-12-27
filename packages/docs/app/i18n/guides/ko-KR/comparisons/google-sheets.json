@@ -492,10 +492,6 @@
       "h": "ca0584aff9a2",
       "t": "Excel 템플릿: Microsoft"
     },
-    "alt:google-sheets:cred[1].text": {
-      "h": "ca0584aff9a2",
-      "t": "Excel 템플릿: Microsoft"
-    },
     "orig:google-sheets:plans": {
       "h": "23ff96ea8310",
       "t": "집에서는 **Google Sheets를 무료로 사용할 수 있습니다**."
@@ -541,8 +537,8 @@
       "t": "내 컴퓨터에서 쓰는 **개인용 스프레드시트라면 GridCraft나 LibreOffice Calc를 사용해 보세요.** **공유 링크, 권한 설정, 버전 기록이 필요하다면 Google Sheets를 계속 사용하세요.**\n\n다른 파일에서 가격이나 합계를 업데이트하기 위해 IMPORTRANGE에 의존하는 공유 예산 시트라면 Sheets에 그대로 두는 것이 좋습니다."
     },
     "cmp:google-sheets:method": {
-      "h": "cc420a9fc701",
-      "t": "Univer Sheets 이미지는 우리의 테스트 페이지를 보여주며, Apps & Mods에 있는 버전은 조금 다르게 보입니다. Google의 릴리스 노트는 업데이트가 모든 사용자에게 언제 적용되었는지 항상 밝히지 않기 때문에 Google Sheets의 1년 전체 출시 날짜를 확인할 수 없었습니다.\n\n기능 목록은 각 프로젝트의 문서와 실제 앱 사용을 통해 확인했습니다. GridCraft의 Mac 앱에서는 PivotTable을 만들어 보았고, GridCraft 명령줄 도구로 수식을 확인했습니다. Univer Sheets 1.6.3에서는 브라우저 스크립트로 수식, 정렬, 필터링을 확인했습니다. 2026년 12월 24일에는 Get으로 설치되는 버전에서 날짜, 통화, 색상, 테두리 서식을 적용해 보았습니다. 같은 날 Agent-Native Desktop 0.2.2068과 Chrome에서 GridCraft 0.20.0 웹 버전의 인쇄 기능도 시험했습니다. 그 외 기능은 문서를 참고했습니다. Univer는 Excel 가져오기 및 내보내기를 유료 기능으로 안내하고 있습니다. 점수는 목록의 기능을 얼마나 지원하는지에 따라 계산하며, 부분 지원이나 모드를 통한 지원은 절반으로 칩니다. A는 90 이상, B는 75 이상, C는 50 이상입니다. Univer Sheets의 기능 등급이 D에서 C로 오른 이유는 제작사가 유료 상용 버전에서 판매하는 기능에 이제 0.5점을 부여하기 때문입니다. 무료 버전 자체는 바뀌지 않았습니다.\n\nGridCraft는 2026년 10월에 처음 출시되었습니다. 개발 등급은 1개월 전체 기록을 기준으로 합니다.\n\n제작사의 무료 패키지로 Univer Sheets 1.6.3을 구성해 모든 메뉴를 열어 보았습니다. 거기에는 Google Sheets에서 다운로드한 파일을 포함해 Excel 파일을 열거나 저장하는 기능이 전혀 없었습니다. 첫 번째 실행에서 작은 화살표 4개를 놓쳤기 때문에 두 번에 걸쳐 확인했습니다. 키보드 단축키, 사이드 패널, 시트 위에 파일 끌어다 놓기는 시험하지 않았습니다. Get으로 설치하는 버전에는 무료 구성 요소가 4개 더 있습니다. 그 버전에서 Excel 파일을 직접 시험하지는 않았지만, 제작사가 같은 버전에 대해 공개한 코드를 검색한 결과 Excel 파일을 열거나 저장하는 방법이 없음을 확인했습니다.\n\nLibreOffice Calc의 호환성 및 속도 등급은 우리의 Excel 비교에서 가져왔습니다. 스크립트로 공개된 Excel 통합 문서 20개를 Calc에서 편집하고 저장했습니다. 그중 7개가 Calc에서 제대로 보였고, 우리의 수정 사항이 유지된 채 Excel에서도 다시 제대로 열렸습니다. 120,000행이 들어 있는 통합 문서로 Calc, Excel, GridCraft의 속도를 측정했습니다. Google Sheets의 속도를 측정하거나 Calc에서 Google Sheets 다운로드 파일을 테스트하지는 않았습니다.\n\n여기서 GridCraft의 호환성 등급은 파일 열기만 다룹니다. 명령줄 도구로 공개된 Excel 통합 문서 10개 중 8개를 올바른 시트 이름과 셀 내용으로 열었습니다. 사본을 다시 Google Sheets로 저장하는 테스트는 하지 않았습니다.\n\n수식 확인을 위해 Google Sheets가 Excel 다운로드 파일에 수식을 저장하는 방식과 동일하게 작은 통합 문서를 만들었습니다. GridCraft 명령줄 도구로 통합 문서를 열고 숫자 하나를 바꾼 뒤 저장했습니다. SUM과 단일 조건 FILTER는 새 값을 반환했습니다. QUERY와 ARRAYFORMULA도 바뀌어야 했지만 이전 값을 유지했습니다. 두 번째 파일에서는 SPLIT이 이전 값을 유지했고, 두 조건 FILTER는 잘못된 합계를 냈으며, 내림차순 SORT는 오류를 표시했습니다. GridCraft는 값이 고정된 수식이나 잘못된 합계에 대해 아무런 경고를 표시하지 않았습니다. 실시간 IMPORTRANGE는 테스트하지 않았습니다. GridCraft 문서에 따르면 이와 같은 수식은 저장된 값을 유지합니다. 경고 누락에 대한 리포트는 0.20.0 버전 출시 후인 2026년 12월 17일에 종료되었으므로 이후 버전에서는 안내를 표시할 수 있습니다.\n\n개발 활동은 최근 최대 12개월 중 날짜가 명시된 앱 릴리스가 있는 전체 월의 비율로 계산합니다. 전체 기록이 필요하며, 6개월 미만인 앱은 첫 출시 이후 최소 2주 간격으로 공개 업데이트가 2회 이상 있어야 합니다. Univer Sheets는 소속 프로젝트를 기준으로 집계합니다. 차트는 코드 변경 사항을 보여주며 점수에는 영향을 주지 않습니다.\n\n각 앱의 사용자 피드백 출처는 해당 리포트와 함께 표시됩니다. 등급은 긍정적 반응의 비율이며, 혼합된 평가는 절반으로 계산합니다. Google Sheets iPhone 및 iPad 앱 리뷰는 집계하지 않습니다. 사람들은 GitHub를 문제 신고 용도로 사용하므로 거기서 나온 의견이 인용문에는 포함될 수 있지만 등급에는 절대 반영되지 않습니다.\n\n이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델의 도움을 받았습니다. Gemini를 만든 Google은 Google Sheets도 만듭니다.\n\nGoogle Sheets는 Google LLC의 상표입니다. 이 가이드는 Google의 보증을 받거나 Google과 제휴한 것이 아닙니다."
+      "h": "cc0408a418e1",
+      "t": "Univer Sheets 그림은 당사 테스트 페이지를 보여줍니다. Apps & Mods 버전은 조금 다르게 보입니다. Google 릴리스 노트는 업데이트가 모두에게 도달한 때를 항상 말하지 않으므로 Google Sheets에 대한 온전한 1년 릴리스 날짜는 확인할 수 없었습니다.\n\nGoogle Sheets 인쇄는 Google 도움말과 Spreadsheet Point의 2021년 2월 27일 가이드를 읽었습니다. 두 출처 모두 2026년 12월 26일에 확인했습니다. GridCraft Mac 앱에서 PivotTable을 만들었습니다. GridCraft 명령줄 도구로 수식을 확인했습니다. 브라우저 스크립트로 Univer Sheets 1.6.3의 수식, 정렬, 필터링을 확인했습니다. 2026년 12월 24일 Get이 설치하는 판에서 날짜, 통화, 색상, 테두리를 서식했습니다. Chrome에서는 GridCraft가 선택 영역 인쇄, 가로 방향 사용, 시트 한 페이지 맞추기를 할 수 있었습니다. Agent-Native에서는 PDF가 Preview에서 열렸지만 빈 열로 확장된 텍스트는 잘릴 수 있었습니다. 다른 기능은 문서에서 가져왔습니다. Univer는 Excel 가져오기와 내보내기를 유료 기능으로 나열합니다. 점수는 앱이 다루는 목록 비율이며 부분 지원이나 모드를 통한 지원도 절반으로 셉니다. A는 90 이상, B는 75 이상, C는 50 이상입니다. Univer Sheets 기능 등급은 D에서 C로 올랐는데, 제작자가 유료 상용판에서 판매하는 기능에 이제 0.5점을 주기 때문입니다. 무료 버전은 바뀌지 않았습니다.\n\nGridCraft는 2026년 10월 처음 출시됐습니다. Development 등급은 온전한 달 하나를 다룹니다.\n\n제작자 무료 패키지로 Univer Sheets 1.6.3을 조립해 모든 메뉴를 열었습니다. Google Sheets에서 다운로드한 파일을 포함해 거기서 Excel 파일을 열거나 저장하는 것은 없습니다. 작은 화살표 네 개를 첫 실행이 놓쳐 두 번 실행으로 확인했습니다. 키보드 단축키, 사이드 패널, 시트에 파일 떨어뜨리기는 시도하지 않았습니다. Get으로 설치하는 버전에는 무료 부품이 네 개 더 있습니다. 그 버전에서는 Excel 파일을 시도하지 않았지만, 제작자가 공개한 같은 버전 코드를 검색했고 Excel 파일을 열고 저장하는 방법이 거기 없음을 찾았습니다.\n\nLibreOffice Calc 호환성과 속도 등급은 당사 Excel 비교에서 나옵니다. 스크립트가 공개 Excel 통합 문서 20개를 Calc에서 편집해 저장했습니다. 일곱 개가 Calc에서 제대로 보였고 편집이 그대로인 Excel에서도 다시 그렇게 보였습니다. 행 120,000개 통합 문서에서 Calc를 Excel, GridCraft와 대조해 측정했습니다. Google Sheets는 측정하지 않았고 Calc에서 Google Sheets 다운로드를 테스트하지 않았습니다.\n\n여기서 GridCraft 호환성 등급은 파일 열기만 다룹니다. 명령줄 도구가 공개 Excel 통합 문서 10개 중 8개를 올바른 시트 이름과 셀 내용으로 열었습니다. Google Sheets로 사본을 다시 저장하는 것은 테스트하지 않았습니다.\n\n수식 검사를 위해 Google Sheets가 Excel 다운로드에 저장하는 것처럼 수식을 저장한 작은 통합 문서를 만들었습니다. GridCraft 명령줄 도구로 통합 문서를 열고 숫자 하나를 바꿔 저장했습니다. SUM과 조건 하나 FILTER는 새 답을 냈습니다. QUERY와 ARRAYFORMULA도 바뀌어야 했지만 옛 답을 유지했습니다. 두 번째 파일에서는 SPLIT이 옛 답을 유지했고 조건 두 개 FILTER는 잘못된 합계를 냈고, 높은 것부터 낮은 순 SORT는 오류를 표시했습니다. GridCraft는 동결된 수식이나 잘못된 합계에 대해 경고하지 않았습니다. 실시간 IMPORTRANGE는 테스트하지 않았습니다. GridCraft 문서는 그런 수식이 저장된 값을 유지한다고 말합니다. 누락된 경고에 대한 보고는 버전 0.20.0 출시 후인 2026년 12월 17일에 닫혔으므로 이후 버전이 알려 줄 수 있습니다.\n\n날짜가 있는 앱 릴리스가 있는 온전한 달 비율을 지난 12개월까지 셉니다. 완전한 기록이 필요합니다. 온전한 달 여섯 개 미만의 앱은 첫 릴리스 후 최소 두 주 간격 공개 업데이트 두 개도 필요합니다. Univer Sheets는 속한 프로젝트를 통해 셉니다. 차트는 코드 변경을 보여 주며 점수에 영향을 주지 않습니다.\n\n각 앱의 사용자 피드백 출처는 보고와 함께 나열됩니다. 등급은 긍정적인 비율이며 혼합 보고는 절반으로 셉니다. Google Sheets iPhone 및 iPad 앱 리뷰는 세지 않습니다. 사람들은 GitHub를 문제 보고에 사용하므로 거기 말이 인용에 나타날 수는 있지만 등급에는 절대 세지 않습니다.\n\nGemini 모델이 이 페이지의 사용자 리뷰 정리를 도왔습니다. 그 제작자인 Google은 Google Sheets도 만듭니다.\n\nGoogle Sheets는 Google LLC의 상표입니다. 이 가이드는 어떤 방식으로도 Google의 지지나 제휴가 아닙니다."
     },
     "cmp:google-sheets:row:cell-formulas.note": {
       "h": "df76749627bd",
@@ -585,8 +581,8 @@
       "t": "Google Sheets에서는 사람들이 입력하는 동안 수정 내용이 표시됩니다. Univer Sheets는 유료 상용 버전에서만 이 기능을 제공합니다. Calc에서는 여러 사람이 공유 파일을 함께 편집할 수 있지만, 수정 내용은 저장할 때 합쳐집니다."
     },
     "cmp:google-sheets:row:print-sheet.note": {
-      "h": "c2d6697f2b84",
-      "t": "GridCraft는 인쇄 영역, 방향, 배율 옵션을 제공합니다. Agent-Native Desktop에서는 Print를 눌렀을 때 아무 일도 일어나지 않았지만, 같은 웹 버전이 Chrome에서는 인쇄 창을 열었습니다. Univer Sheets는 유료 버전에서만 인쇄를 지원합니다. Google의 인쇄 안내에는 인쇄 영역과 방향은 나와 있지만 배율을 조절해 한 페이지에 맞출 수 있는지는 나와 있지 않습니다."
+      "h": "10c1f0ec49ae",
+      "t": "Google Sheets에서는 Current sheet를 선택하고 방향을 설정한 뒤 Scale → Fit to page를 선택해 시트 전체를 한 페이지에 인쇄하세요. GridCraft는 인쇄 영역, 방향, 배율을 나열합니다. GridCraft는 빈 이웃 열로 흘러넘친 텍스트를 잘라낼 수 있습니다. 먼저 텍스트가 든 열을 넓히세요. Agent-Native에서는 Print가 PDF를 엽니다. PDF 뷰어에서 인쇄하세요. Univer Sheets는 유료판에서만 인쇄할 수 있습니다."
     },
     "cmp:google-sheets:row:cell-comments.note": {
       "h": "138fa1b0f77d",
@@ -773,16 +769,16 @@
       "t": "Univer Sheets 다운로드"
     },
     "cmp:google-sheets:link[0]": {
+      "h": "2994089e97ee",
+      "t": "Google Sheets: 인쇄 영역과 방향"
+    },
+    "cmp:google-sheets:link[1]": {
       "h": "f50a1f14f39f",
       "t": "Google Sheets: 시트 작업"
     },
-    "cmp:google-sheets:link[1]": {
+    "cmp:google-sheets:link[2]": {
       "h": "1425f7cd4ac3",
       "t": "Google Sheets: 수식 안내"
-    },
-    "cmp:google-sheets:link[2]": {
-      "h": "618c6229acd1",
-      "t": "Univer Sheets: 선택 영역 고정 명령"
     },
     "gr:alternatives/google-sheets:Google Sheets:Compatibility.s": {
       "h": "a3729e13b5f4",
@@ -815,6 +811,18 @@
     "gr:alternatives/google-sheets:Univer Sheets:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "후기가 너무 적음"
+    },
+    "cmp:google-sheets:link[3]": {
+      "h": "618c6229acd1",
+      "t": "Univer Sheets: 선택 영역 고정 명령"
+    },
+    "cmp:google-sheets:speed[LibreOffice Calc]": {
+      "h": "e29dee6f9cab",
+      "t": "LibreOffice Calc의 속도 등급은 Excel과의 테스트에서 나왔습니다. 그 테스트에는 Google Sheets가 포함되지 않았습니다."
+    },
+    "cmp:google-sheets:speed[GridCraft]": {
+      "h": "dd7876a92631",
+      "t": "GridCraft의 속도 등급은 Excel과의 테스트에서 나왔습니다. 그 테스트에는 Google Sheets가 포함되지 않았습니다. 저희는 Mac용 GridCraft의 시간을 측정했습니다. Get은 저희가 시간을 측정하지 않은 웹 에디션을 설치합니다."
     }
   }
 }

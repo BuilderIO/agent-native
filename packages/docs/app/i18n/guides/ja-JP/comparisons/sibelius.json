@@ -49,12 +49,12 @@
       "t": "Conrad Askland、2021年、ミュージカル4作品について"
     },
     "alt:sibelius:orig.rev.q[1].text": {
-      "h": "d8b00174c014",
-      "t": "Sibelius のほうがずっと使いやすいと感じました…"
+      "h": "cd3bb0203a23",
+      "t": "Musescore から MusicXML として書き出した楽譜を Sibelius で読むことやその逆は、Microsoft Office と他の一見互換性のある形式を切り替えるより悪く感じます。"
     },
     "alt:sibelius:orig.rev.q[1].source": {
-      "h": "1cb2662a0b17",
-      "t": "Hacker News、2024年、Finale を長年使った後の感想"
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
     },
     "alt:sibelius:orig.rev.link": {
       "h": "e2daa9970532",
@@ -89,8 +89,8 @@
       "t": "Sibelius を選んだことを後悔しているユーザー"
     },
     "alt:sibelius:app:musescore.intro": {
-      "h": "56c2e191a333",
-      "t": "MuseScore Studio は、楽譜作成用の無料オープンソースアプリです。**8段までという制限はありません。**学校の吹奏楽部でも交響楽団でも、同じ機能を使えます。"
+      "h": "15072442b5a6",
+      "t": "MuseScore Studio は楽譜を作成するための無料のオープンソースアプリです。**五線譜は 8 つまでに制限されません**ので、学校の吹奏楽団でも交響楽団でも同じツールを使えます。クリップでは、青い線がピアノ練習曲の最初の数小節をたどり、その後開始位置に戻ります。"
     },
     "alt:sibelius:app:musescore.slides[0].alt": {
       "h": "c6f892327bd5",
@@ -125,12 +125,12 @@
       "t": "**譜めくりには注意が必要です。**Check page turns Mod は短い休符を見つけてくれますが、各パートの改ページは自分で移動する必要があります。"
     },
     "alt:sibelius:app:musescore.rev.q[0].text": {
-      "h": "0b88937225ce",
-      "t": "Lilypond を使うことも考えましたが、Musescore の自動再生機能がとても気に入っています。音符を置いてから結果が表示されるまでの遅れがないのもいいですね。"
+      "h": "435b7f99e9d3",
+      "t": "最初に試してみてから、商用製品を試してみよう、市販品の方が必ず優れているはずだ、と思いました。でも必要な用途については MuseScore の方が実際に好きで、戻りました"
     },
     "alt:sibelius:app:musescore.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
     },
     "alt:sibelius:app:musescore.rev.q[1].text": {
       "h": "daa4698185e5",
@@ -607,6 +607,42 @@
     "cmp:sibelius:gridIntro": {
       "h": "1a41b1d10985",
       "t": "**3つとも基本的な記譜、パートの連携、PDF 書き出しに対応しています**が、Sibelius で PDF、オーディオ、MIDI、MusicXML を書き出すには有料版が必要です。\n\nMuseScore Studio と LilyPond は無料で8段の制限がなく、どちらも Sibelius の専用ファイルを直接開くことはできません。"
+    },
+    "alt:sibelius:orig.rev.q[2].text": {
+      "h": "d8b00174c014",
+      "t": "Sibelius の方がずっと使いやすいと分かりました…"
+    },
+    "alt:sibelius:orig.rev.q[2].source": {
+      "h": "1cb2662a0b17",
+      "t": "Hacker News, 2024、Finale を何年も使った後"
+    },
+    "alt:sibelius:app:musescore.rev.q[2].text": {
+      "h": "0b88937225ce",
+      "t": "Lilypond の使用も考えましたが、Musescore の自動再生機能と、音符を置いてから結果を見るまでの遅延のなさがとても気に入っています。"
+    },
+    "alt:sibelius:app:musescore.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:sibelius:fb[1].q[0].text": {
+      "h": "435b7f99e9d3",
+      "t": "最初に試してみてから、商用製品を試してみよう、市販品の方が必ず優れているはずだ、と思いました。でも必要な用途については MuseScore の方が実際に好きで、戻りました"
+    },
+    "cmp:sibelius:fb[1].q[0].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "cmp:sibelius:fb[1].q[1].text": {
+      "h": "daa4698185e5",
+      "t": "…MuseScore は各小節で正確に音符と音価の数が合っていることを徹底することに驚くほど頑固です。"
+    },
+    "cmp:sibelius:fb[1].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:sibelius:app:musescore.rev.clip.alt": {
+      "h": "4b482646aba2",
+      "t": "MuseScore Studio で「Harbor Prelude Study」というピアノ楽譜。再生に合わせて青い線が最初の小節を進み、その後再生位置が開始位置に戻ります。"
     }
   }
 }

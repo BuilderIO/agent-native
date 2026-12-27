@@ -129,8 +129,8 @@
       "t": "Claude 的使用額度限制"
     },
     "alt:claude-code:app:opencode.intro": {
-      "h": "0b19bd39515a",
-      "t": "**OpenCode 讓您無須離開專案就能切換模型。**"
+      "h": "97900d6f6889",
+      "t": "**OpenCode 讓你不用離開專案就能切換模型。** 若要加入重要的專案檔案，請在訊息框中輸入 @，再從開啟的清單中選取。輸入 @src 會列出 src 資料夾及其 TypeScript 檔案，讓你把正確的程式碼帶入請求，而不用描述內容。"
     },
     "alt:claude-code:app:opencode.slides[0].alt": {
       "h": "2b768e9867c7",
@@ -751,6 +751,10 @@
     "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回饋太少"
+    },
+    "alt:claude-code:app:opencode.rev.clip.alt": {
+      "h": "472092ce1934",
+      "t": "OpenCode 桌面應用程式開啟了一個虛構的渡輪專案。在訊息框中輸入 @src 會開啟一個選取器，列出 src 資料夾和兩個虛構的 TypeScript 檔案。"
     }
   }
 }

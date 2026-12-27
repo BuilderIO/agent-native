@@ -173,8 +173,8 @@
       "t": "**每塊看板存一個檔案。** 免費 Excalidraw 在瀏覽器留一份圖，清除它的資料可能把它抹掉。Excalidraw 把線上資料夾列在 Plus 底下。"
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
-      "h": "abc72bf47e67",
-      "t": "**使用 Paste 表格模組**，就能在 Agent-Native 中把試算表儲存格轉成可編輯表格。Excalidraw 仍將表格列在開發路線圖上，因此不使用模組的話，你需要在其他地方追蹤負責人和截止日期。"
+      "h": "312da7966dae",
+      "t": "**可編輯的資料表需要 mod。** 在 Agent-Native 中，用 Paste table 把負責人和截止日期從試算表帶進來。Excalidraw 在路線圖上列出了內建資料表。"
     },
     "alt:miro:app:excalidraw.rev.q[0].text": {
       "h": "f9f1c28a823a",
@@ -361,36 +361,36 @@
       "t": "Excalidraw 的移轉工具計畫"
     },
     "alt:miro:compat.table.takeaway": {
-      "h": "e48288c3baa0",
-      "t": "任何東西還需要移動時，原檔留在 Miro，預備重建即時看板。"
+      "h": "5c1f59f0a80a",
+      "t": "團隊還在編輯時，把原本放在 Miro 裡。兩個替代方案都沒有列出匯入整塊 Miro 白板的方法。"
     },
     "alt:miro:compat.table.caption": {
-      "h": "952bad1e0ae2",
-      "t": "僅測試開啟：我們在兩款應用程式中測試了已發布的 .mmd 流程圖，也就是 Miro 匯出 Mermaid 圖表時使用的格式。我們沒有從 Miro 本身匯出白板，也沒有測試匯回的流程。一般的 Miro 白板仍沒有可用的轉移工具。"
+      "h": "e180eaf4bf65",
+      "t": "兩個等級涵蓋的都是開啟同一批 10 個已發表流程圖，使用 Miro 為 Mermaid 圖表匯出的 .mmd 格式。我們沒有從 Miro 匯出它們，也沒有測試回程。"
     },
     "alt:miro:compat.table.col[0]": {
-      "h": "edbcf263ca62",
-      "t": "Miro 看板"
+      "h": "f1a1dbe53946",
+      "t": "Mermaid 流程圖"
     },
     "alt:miro:compat.table.col[1]": {
       "h": "7ef84dcd839c",
       "t": "預期情況"
     },
     "alt:miro:compat.table.row[0].c[0]": {
-      "h": "421cf21e99da",
-      "t": "可開啟 Miro 的 .mmd 流程圖"
+      "h": "a9608e1a7e4c",
+      "t": "10 個中有 10 個可編輯"
     },
     "alt:miro:compat.table.row[0].c[1]": {
-      "h": "b1ab20914682",
-      "t": "Miro 會將 Mermaid 圖表匯出為 .mmd 檔案。將檔案中的文字貼到 Excalidraw 的 Mermaid 工具，再點選 Insert，就會產生可編輯的方框和箭頭。我們測試的 10 個已發布 .mmd 流程圖都能這樣開啟。"
+      "h": "57dcaa19628a",
+      "t": "把 .mmd 檔案的文字貼到 Excalidraw 的 Mermaid 工具，就能得到可編輯的方塊和箭頭。"
     },
     "alt:miro:compat.table.row[1].c[0]": {
-      "h": "9ba6793284e7",
-      "t": "可開啟 .mmd 檔案"
+      "h": "55c3b16c903d",
+      "t": "10 個中有 10 個顯示出來"
     },
     "alt:miro:compat.table.row[1].c[1]": {
-      "h": "32691f8566e4",
-      "t": "用 Open MMD file 開啟 Miro 的 .mmd 匯出檔，圖表就會以可編輯的文字形式呈現。我們測試的 10 個已發布 .mmd 流程圖都能用這種方式開啟。使用連結時，每個人仍會取得**各自的副本，只能自行修改**。"
+      "h": "ff18ed59c883",
+      "t": "開啟 .mmd 檔案，編輯文字來改變圖表。共用連結讓每個人得到**一份獨立副本**。"
     },
     "orig:miro:plans": {
       "h": "c16180f45e9a",
@@ -417,8 +417,8 @@
       "t": "**Miro 提供最豐富的工作坊工具。** Excalidraw 適合一起繪圖，Mermaid 則能讓圖表以文字形式保持可編輯。"
     },
     "cmp:miro:takeaway": {
-      "h": "71494d9b8f5b",
-      "t": "如果您主要是在小團體中畫草圖、說明和腦力激盪，可以改用 Excalidraw。來賓可以免費一起畫圖。\n\n如果您的圖表常常變動，而且需要放在程式碼或文件旁邊，可以改用 Mermaid Live Editor。\n\n如果您習慣先口頭整理想法，再把內容寫下來，兩者都可以使用。Excalidraw 可以開啟 Mermaid 的文字。\n\n**如果您會舉辦工作坊**、邀請許多來賓，或維護整個團隊都仰賴的長期白板，就繼續使用 Miro。Starter 及更高階方案都包含計時器和投票功能。\n\n這裡介紹的免費替代方案，無法兼具 Miro 的工作坊工具、範本和其他應用程式連結功能。"
+      "h": "914570298978",
+      "t": "如果你的工作主要是自己素描、講解，在小團體中腦力激盪，就改用 Excalidraw。來賓可以免費一起素描。\n\n如果你的圖表屬於程式碼或文件旁邊，而且經常變動，就改用 Mermaid Live Editor。\n\n你已經有 Mermaid 流程圖的話，把它的文字貼到 Excalidraw，讓大家一起重新排列方塊。保留原本的文字，因為圖稿的變更不會更新它。\n\n**如果你主持研討會**，就繼續用 Miro：邀請許多來賓，或保留整個團隊倚賴的長壽白板。Starter 以上方案包含計時器和投票。\n\n這裡的免費替代方案，功能組合比不上 Miro 的研討工具、範本和與其他應用程式的連繫。"
     },
     "cmp:miro:method": {
       "h": "4b9827e0baf2",
@@ -664,21 +664,13 @@
       "h": "6731602c2a75",
       "t": "Miro 方案的一切"
     },
-    "gr:alternatives/miro:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "我們找到的具日期發布涵蓋 Excalidraw 的繪圖圖庫與付費服務，免費網頁應用程式沒有具日期紀錄。"
-    },
-    "gr:alternatives/miro:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "沒有具日期發布"
-    },
     "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "與它所用圖表語言分開來看，我們找不到 Mermaid Live Editor 本身具日期的發布。"
+      "h": "4fd1573def43",
+      "t": "我們在七個月中確認了 Mermaid Live Editor 的變更。其他五個月我們無法驗證編輯器本身的更新。"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "沒有具日期發布"
+      "h": "5f1009f86533",
+      "t": "沒有公開記錄"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
       "h": "d40c2b15478e",
@@ -703,6 +695,10 @@
     "gr:alternatives/miro:Miro:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
+    },
+    "cmp:miro:speed[Excalidraw]": {
+      "h": "d6b324697c9f",
+      "t": "Excalidraw 的速度評級來自我們與 tldraw 進行的座位圖測試。兩款編輯器都是在我們自製的測試頁面中離線運行，每張圖表有 3,240 個座位。Miro 未包含在該測試中。"
     }
   }
 }

@@ -233,16 +233,12 @@
       "t": "**Nur die vollständige Version kann Ihre Dateien durchsuchen.** Bei der Version von Agent-Native, die Get installiert, fehlt die Dokumentensuche."
     },
     "rev:open-webui:story:documents.b[1].t[0]": {
-      "h": "0519834b1ec9",
-      "t": "In der vollständigen Version können Sie eine Datei anhängen und dazu Fragen stellen. Oder Sie können häufig verwendete Dokumente in einer wiederverwendbaren Sammlung zusammenfassen und darin suchen."
-    },
-    "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "3c03a36d2380",
-      "t": "**Der Vorteil:** Inline-Zitate führen zurück zur entsprechenden Stelle in der Quelle, damit Sie Antworten überprüfen können."
+      "h": "0a4550e64bc4",
+      "t": "In der vollständigen Version können Sie eine Datei anhängen und dazu Fragen stellen oder häufig verwendete Dokumente in einer wiederverwendbaren Sammlung zusammenfassen und darin suchen. In unserem Test erhielt ein Teleskopbild, das über dem Prompt angehängt wurde, eine Galeriebezeichnung und eine Tabelle. Unter Settings ist auch Import Chats aufgeführt, dazu ein Dateimanager für hochgeladene Dateien."
     },
     "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "33b78a977ef8",
-      "t": "**Der Haken:** Bei langen Dateien kann die Suche relevante Passagen übersehen. Um das gesamte Dokument zu senden, müssen Sie Preload files aktivieren. Außerdem muss der vollständige Text in den Speicher des Modells passen."
+      "h": "3c03a36d2380",
+      "t": "**Der Vorteil:** Inline-Zitate führen zurück zur entsprechenden Stelle in der Quelle, damit Sie Antworten überprüfen können."
     },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
@@ -655,6 +651,50 @@
     "rev:open-webui:note:local-model": {
       "h": "542afb1dd604",
       "t": "ChatGPT führt nur gehostete Modelle von OpenAI aus. Open WebUI verbindet sich mit lokalen Modellen oder gehosteten Anbietern."
+    },
+    "hl:open-webui[0].text": {
+      "h": "331ddcf0de52",
+      "t": "Ich nutze Open WebUI und bin überwältigt, es ist eine bessere ChatGPT-Oberfläche als ChatGPT!"
+    },
+    "hl:open-webui[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:open-webui[1].text": {
+      "h": "355a5a8b7469",
+      "t": "Es hat einen großartigen Funktionsumfang, gute Unterstützung für MCPs und ist leicht einzurichten und zu pflegen."
+    },
+    "hl:open-webui[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:open-webui[2].text": {
+      "h": "2e78a18a7abd",
+      "t": "Ollama + Open WebUI bietet Ihnen ein ChatGPT-ähnliches Erlebnis völlig offline, auf Verbrauchshardware. Für datenschutzsensitive Arbeit oder einfach zum Ausprobieren ohne API-Kosten ist das schwer zu schlagen."
+    },
+    "hl:open-webui[2].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, März 2026"
+    },
+    "hl:open-webui[3].text": {
+      "h": "5e23505469ea",
+      "t": "Ich nutze Open WebUI viel, aber es fehlt in einigen Aspekten (UI, riesige Docker-Images), und sein Fokus auf Kommerzialisierung motiviert mich nicht zur Mitarbeit."
+    },
+    "hl:open-webui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:open-webui:story:documents.b[4].t[0]": {
+      "h": "33b78a977ef8",
+      "t": "**Der Haken:** Bei langen Dateien kann die Suche relevante Passagen übersehen. Um das gesamte Dokument zu senden, müssen Sie Preload files aktivieren. Außerdem muss der vollständige Text in den Speicher des Modells passen."
+    },
+    "rev:open-webui:story:documents.b[2].img[0].alt": {
+      "h": "07b99d73284e",
+      "t": "Open WebUI-Chat mit einem James-Webb-Teleskopbild, das über dem Prompt angehängt ist, und der Antwort des Modells mit der Galeriebezeichnung darunter"
+    },
+    "rev:open-webui:story:documents.b[2].img[0].detail": {
+      "h": "7ad67173c95b",
+      "t": "über dem Prompt"
     }
   }
 }

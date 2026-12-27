@@ -257,12 +257,12 @@
       "t": "FilmCraft는 Premiere Pro와 비슷한 구성의 무료 트랙 기반 편집기입니다. **일부 Final Cut Pro XML을 읽지만 타이틀은 건너뜁니다.** 제작자들은 아직 알파 버전이라고 안내하고 있습니다."
     },
     "alt:final-cut-pro:app:filmcraft.slides[0].alt": {
-      "h": "338b69e00516",
-      "t": "내장 Demo Project를 연 Mac용 FilmCraft 0.21.1입니다. 재생 헤드를 드래그하면 미리보기가 바다의 석양에서 오로라로 바뀌었다가 다시 석양으로 돌아옵니다."
+      "h": "56b74a853c7b",
+      "t": "타임라인에 내장 Demo Project가 열린 FilmCraft입니다. 부드러운 와이프가 오른쪽에 속성이 열려 선택된 Neon_Loop 숏을 보여 주며, 비디오 트랙 V1과 오디오 트랙 A1에 걸쳐 오른쪽 가장자리에서 더 짧게 다듬어져 있습니다."
     },
     "alt:final-cut-pro:app:filmcraft.slides[0].clip.alt": {
-      "h": "338b69e00516",
-      "t": "내장 Demo Project를 연 Mac용 FilmCraft 0.21.1입니다. 재생 헤드를 드래그하면 미리보기가 바다의 석양에서 오로라로 바뀌었다가 다시 석양으로 돌아옵니다."
+      "h": "56b74a853c7b",
+      "t": "타임라인에 내장 Demo Project가 열린 FilmCraft입니다. 부드러운 와이프가 오른쪽에 속성이 열려 선택된 Neon_Loop 숏을 보여 주며, 비디오 트랙 V1과 오디오 트랙 A1에 걸쳐 오른쪽 가장자리에서 더 짧게 다듬어져 있습니다."
     },
     "alt:final-cut-pro:app:filmcraft.slides[1].alt": {
       "h": "3e57a138fa6b",
@@ -975,6 +975,14 @@
     "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
       "h": "0a462e9669c3",
       "t": "**영상을 보면서 믹스를 녹음하세요.** 믹서는 재생 중 페이더 조작을 녹음할 수 있고, 이후 타임라인에서 조정할 수 있어요. 믹스 녹음은 테스트하지 않았어요."
+    },
+    "cmp:final-cut-pro:speed[FilmCraft]": {
+      "h": "2d4f13a445b5",
+      "t": "FilmCraft는 CapCut과의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Final Cut Pro가 포함되지 않았습니다. 저희는 Get이 설치하는 웹 에디션이 아닌 FilmCraft의 Mac 앱의 시간을 측정했습니다. 해당 웹 에디션은 다른 테스트를 준비하는 동안 4K 파일에서 두 차례 작동을 멈췄습니다. CapCut은 홈 화면에서 시작해 편집기를 만들어야 합니다. FilmCraft, Shotcut, Kdenlive는 이미 열린 빈 편집기로 시작합니다."
+    },
+    "cmp:final-cut-pro:speed[Shotcut]": {
+      "h": "513c992f88fc",
+      "t": "Shotcut은 CapCut과의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Final Cut Pro가 포함되지 않았습니다. 등급은 여러 작업을 포괄하며, 이 페이지의 내보내기 시간은 별도 측정입니다. Shotcut의 열기 시간에는 프로젝트가 나타난 뒤 몇 초 동안 계속 표시되는 “Opening” 메시지가 포함됩니다. 그 메시지가 없었다면 Shotcut은 23.9점이 아닌 45.1점을 받았을 것이고, 여전히 D 등급이었을 것입니다."
     }
   }
 }

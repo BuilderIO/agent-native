@@ -21,12 +21,12 @@
       "t": "如果您熟悉 Sibelius，MuseScore Studio 用起来怎么样？"
     },
     "rev:musescore:body": {
-      "h": "82fa1cc4e2fa",
-      "t": "**键盘快捷键需要重新适应。**和在 Sibelius 中一样，按 4 输入四分音符，但 MuseScore Studio 会输入八分音符。\n\n四分音符对应的是 5。如果这让您很恼火，可以重新设置按键。"
+      "h": "ee7e0969ff68",
+      "t": "**快捷键需要重新学习。** 按 4 得到四分音符，就像在 Sibelius 中一样，而 MuseScore Studio 给你的是八分音符。四分音符在 5 键上。如果你快被逼疯了，可以重新分配按键。"
     },
     "rev:musescore:result": {
-      "h": "09a729d7ce49",
-      "t": "**每位演奏者都有自己的分谱标签页**，并与总谱关联。打印前，请在这里检查分谱。\n\n总谱中翻页顺畅，并不能说明大提琴分谱中的翻页也顺畅。"
+      "h": "0d0be938f539",
+      "t": "**每位演奏者都有自己标签页中的分谱**，与完整总谱关联。打印前请在那里检查翻页，因为总谱中翻页顺畅并不意味着大提琴分谱也同样顺畅。"
     },
     "rev:musescore:snag": {
       "h": "289f3905353f",
@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:musescore:tradeoff": {
-      "h": "1c04b8872e48",
-      "t": "**您可以免费为完整管弦乐队写曲，并导出演奏者的分谱。**免费的 Sibelius 最多支持八个谱表。\n\nSibelius Ultimate 的优势在打印时才会显现。它可以把分页符放在休止处。\n\n在 MuseScore Studio 中，“Check page turns”模组会指出需要检查的位置，分页符则要由您手动移动。"
+      "h": "8ec80ec6a91e",
+      "t": "**你可以为完整管弦乐队写作，并免费导出演奏者分谱。** 免费版 Sibelius 最多只能到八行谱表。\n\n**Sibelius Ultimate 能在打印时省去你的工作。** 它可以将分页放在休止符处，而在 MuseScore Studio 中你需要自己移动分页。"
     },
     "rev:musescore:takeaway": {
       "h": "d3c7aa3022ff",
@@ -85,8 +85,8 @@
       "t": "MuseScore Studio 中打开的贝多芬《大赋格》弦乐四重奏第一页"
     },
     "rev:musescore:perf": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio 编辑响应很快。**它大约一秒就打开了长篇乐谱，约三分之一秒就改好了整首曲子的调性。\n\nLilyPond 每次修改后都会重新计算所有页面。处理同一份乐谱时，新调性花了十多秒才显示出来，因此每次检查修改结果时都要等一会儿。\n\n较短的曲子可能更快，但我们没有计时。我们也没有测试 Sibelius。"
+      "h": "036e81867409",
+      "t": "**MuseScore Studio 能跟上你的编辑速度。** 它在约一秒内打开了一份 240 小节的总谱，并将整首乐曲调性更改约需三分之一秒。\n\n图表把它与 LilyPond 放在一起，LilyPond 是一款以文本输入乐谱的免费程序。LilyPond 在每次更改后都要重新计算每一页，因此新调性花了十多秒才出现。\n\n较短的作品可能更快，但我们没有对其计时。我们没有对 Sibelius 计时。"
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -173,8 +173,8 @@
       "t": "MuseScore Studio 可以打开其他应用中的乐谱吗？"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "7d154e0b5503",
-      "t": "**可以通过 MusicXML 导入，但请仔细校对结果。**我们导入的贝多芬四重奏中，连线和力度记号都成功导入了，但“sempre”与“pp”重叠在一起。\n\n这份乐谱是在较早版本的 MuseScore 中制作的，因此 Sibelius 导出的文件可能会出现不同的问题。\n\n**打印前，请放大检查每位演奏者分谱中的所有记号。**"
+      "h": "72c50a676997",
+      "t": "**可以通过 MusicXML 导入，但请仔细校对结果。**我们导入的贝多芬四重奏中，连线和力度记号都成功导入了，但“sempre”与“pp”重叠在一起。\n\n这份乐谱是在较早版本的 MuseScore 中制作的，因此 Sibelius 导出的文件可能会出现不同的问题。\n\n每位演奏者都有自己的一份分谱文档：第三张图片显示导入的 Beethoven 四重奏中 Violoncello 的分谱，四个演奏者各有一个标签页。 **打印前，请放大检查每位演奏者分谱中的所有记号。**"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -201,8 +201,8 @@
       "t": "MuseScore Studio 能检查平行五度和平行八度吗？"
     },
     "rev:musescore:story:parallel-octaves.body": {
-      "h": "bb4e91b60896",
-      "t": "**可以，使用 Find parallels 模组即可。**请选择两个每次只演奏一个音符的声部。\n\n该模组会逐个查看相符的音程，并突出显示音符，不会在乐谱上添加标记。修改前请先听一遍这段音乐。\n\n平行八度也可能是有意写出的。"
+      "h": "32e2e2edd552",
+      "t": "**可以，用 Find parallels mod。** 选择两个每次只演奏一个音符的声部。\n\n该 mod 会逐一检查相匹配的音程，并高亮这些音符，不会在总谱上做标记。更改前请先试听该段落，因为平行八度可能是有意为之的选择。"
     },
     "rev:musescore:story:parallel-octaves.img[0].alt": {
       "h": "6a3b03fe319e",
@@ -431,6 +431,26 @@
     "gr:reviews/musescore:Sibelius:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
+    },
+    "hl:musescore[0].text": {
+      "h": "435b7f99e9d3",
+      "t": "我先试了它，然后说，好吧，让我试试商业产品，它们肯定更好，对吧？但对我的需求来说，我实际上更喜欢 MuseScore，又回到了它。"
+    },
+    "hl:musescore[0].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon，2026"
+    },
+    "hl:musescore[1].text": {
+      "h": "daa4698185e5",
+      "t": "……muse score 在确保每小节音符数量和时值完全精确这一方面非常固执。"
+    },
+    "hl:musescore[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+      "h": "c2c9d8d327e7",
+      "t": "MuseScore Studio 里的《Grosse Fuge》大提琴分谱，四位演奏者各有一个标签页"
     }
   }
 }

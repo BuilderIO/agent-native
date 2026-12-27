@@ -859,6 +859,54 @@
     "gr:reviews/code-server:Cursor:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
+    },
+    "hl:code-server[0].text": {
+      "h": "74e1e14ee97f",
+      "t": "Si vous déportez l’ordinateur dans le cloud et que vous n’avez rien de graphiquement intense à faire, cela rend l’utilisation quotidienne d’une tablette peu puissante très facile."
+    },
+    "hl:code-server[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:code-server[1].text": {
+      "h": "8bcdfe04abc5",
+      "t": "Je l’utilise beaucoup sur ma tablette Boox avec un clavier Bluetooth et cela fonctionne très bien."
+    },
+    "hl:code-server[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[2].text": {
+      "h": "5358fe361f64",
+      "t": "…c’est pratiquement exactement la même expérience, peu importe d’où je me connecte."
+    },
+    "hl:code-server[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:code-server[3].text": {
+      "h": "e8821cd1cc16",
+      "t": "Malheureusement, j’ai eu trop de problèmes avec code-server et VSCodium et ce genre de choses pour les extensions propriétaires, et ma vraie machine de développement est dans le cloud, donc je dépends de l’extension Remote Dev."
+    },
+    "hl:code-server[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[4].text": {
+      "h": "ad1c001b96d5",
+      "t": "Donc quand vous passez de l’éditeur à une page web, il suspend souvent votre éditeur, vous forçant à actualiser quand vous y revenez, et vous perdez la connexion SSH, le débogueur ou tout ce qui tournait."
+    },
+    "hl:code-server[4].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[5].text": {
+      "h": "caa57f1c883f",
+      "t": "J’ai utilisé code-server sur mon téléphone comme éditeur à part entière et je suis tombé sur un problème de base : le clavier à l’écran apparaît dès que je touche n’importe où dans l’éditeur."
+    },
+    "hl:code-server[5].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

@@ -233,16 +233,12 @@
       "t": "**Só a versão completa pode buscar nos seus arquivos.** A versão instalada pelo Get não inclui busca em documentos."
     },
     "rev:open-webui:story:documents.b[1].t[0]": {
-      "h": "0519834b1ec9",
-      "t": "Na versão completa, você pode anexar um arquivo e fazer perguntas sobre ele ou reunir documentos que usa com frequência em uma coleção reutilizável e pesquisar neles."
-    },
-    "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "3c03a36d2380",
-      "t": "**Vantagem:** As citações no texto levam ao trecho da fonte para você conferir as respostas."
+      "h": "0a4550e64bc4",
+      "t": "Na versão completa, você pode anexar um arquivo e fazer perguntas sobre ele ou reunir documentos que usa com frequência em uma coleção reutilizável e pesquisar neles. No nosso teste, uma imagem de telescópio anexada acima do prompt recebeu um rótulo de galeria e uma tabela. Settings também lista Import Chats e um gerenciador de arquivos para os arquivos enviados."
     },
     "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "33b78a977ef8",
-      "t": "**O porém:** A busca pode não encontrar trechos em arquivos longos. Para enviar o documento inteiro, é preciso ativar Preload files, e todo o texto ainda precisa caber na memória do modelo."
+      "h": "3c03a36d2380",
+      "t": "**Vantagem:** As citações no texto levam ao trecho da fonte para você conferir as respostas."
     },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
@@ -655,6 +651,50 @@
     "rev:open-webui:note:local-model": {
       "h": "542afb1dd604",
       "t": "O ChatGPT executa apenas os modelos hospedados da OpenAI. O Open WebUI se conecta a modelos locais ou provedores hospedados."
+    },
+    "hl:open-webui[0].text": {
+      "h": "331ddcf0de52",
+      "t": "Uso o Open WebUI e fiquei impressionado, é uma interface melhor que o ChatGPT!"
+    },
+    "hl:open-webui[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:open-webui[1].text": {
+      "h": "355a5a8b7469",
+      "t": "Ele tem um ótimo conjunto de recursos, bom suporte a MCPs e é fácil de colocar no ar e manter."
+    },
+    "hl:open-webui[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:open-webui[2].text": {
+      "h": "2e78a18a7abd",
+      "t": "Ollama + Open WebUI oferece uma experiência parecida com o ChatGPT, completamente offline, rodando em hardware comum. Para trabalho sensível à privacidade ou só para brincar sem custos de API, é difícil de superar."
+    },
+    "hl:open-webui[2].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, março de 2026"
+    },
+    "hl:open-webui[3].text": {
+      "h": "5e23505469ea",
+      "t": "Uso muito o Open WebUI, mas ele deixa a desejar em alguns aspectos (UI, imagens Docker enormes), e seu foco em comercialização não me motiva a contribuir."
+    },
+    "hl:open-webui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:open-webui:story:documents.b[4].t[0]": {
+      "h": "33b78a977ef8",
+      "t": "**O porém:** A busca pode não encontrar trechos em arquivos longos. Para enviar o documento inteiro, é preciso ativar Preload files, e todo o texto ainda precisa caber na memória do modelo."
+    },
+    "rev:open-webui:story:documents.b[2].img[0].alt": {
+      "h": "07b99d73284e",
+      "t": "Chat do Open WebUI com uma imagem do telescópio James Webb anexada acima do prompt e a resposta do modelo com o rótulo de galeria abaixo"
+    },
+    "rev:open-webui:story:documents.b[2].img[0].detail": {
+      "h": "7ad67173c95b",
+      "t": "acima do prompt"
     }
   }
 }

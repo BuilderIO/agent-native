@@ -85,28 +85,16 @@
       "t": "Shotcut で旅行動画を開いた画面。左側にコントラストフィルターがあり、プレビューには「Arctic Norway」というタイトル付きの雪に覆われたフィヨルドが表示され、タイムラインにはタイトル、映像、音楽が並んでいます"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "63db6670c378",
-      "t": "Shotcutで開いた旅行映像。左にコントラストフィルタ、プレビューに「Arctic Norway」のタイトルが入った雪のフィヨルド、タイムラインにタイトル・映像・音楽が並んでいます"
-    },
-    "rev:shotcut:slides[0].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "架空のフェリー調査動画のプレビュー上で、Shotcut がポイントを追跡している画面。"
+      "h": "97c5723802de",
+      "t": "凍った滝のそばでカラーツールがある Shotcut"
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "97c5723802de",
-      "t": "凍結した滝の横にカラーツールを表示したShotcut"
-    },
-    "rev:shotcut:slides[1].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "架空のフェリー動画を Shotcut で15秒の縦型動画に書き出したもの。"
+      "h": "63db6670c378",
+      "t": "Shotcut で旅行動画を開いた画面。左側にコントラストフィルターがあり、プレビューには「Arctic Norway」というタイトル付きの雪に覆われたフィヨルドが表示され、タイムラインにはタイトル、映像、音楽が並んでいます"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
       "t": "架空のフェリークリップをShotcutで15秒の縦型動画として書き出した映像。"
-    },
-    "rev:shotcut:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
     },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
@@ -268,10 +256,6 @@
       "h": "6afa7496c136",
       "t": "録音の細かな修復については、Shotcut の開発元も無料の音声編集ソフト Audacity を案内しています。"
     },
-    "rev:shotcut:story:sound.b[6].t[0]": {
-      "h": "6afa7496c136",
-      "t": "録音した音声を細かく修正する場合、Shotcutの開発者は無料の音声編集ソフトAudacityを案内しています。"
-    },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -320,18 +304,6 @@
       "h": "986ec0077916",
       "t": "**終了する前にプロジェクトを閉じてください。**プロジェクトを開いたまま終了すると、Shotcut は毎回クラッシュしました。保存した作業内容は無事でしたが、プロジェクトと映像素材のコピーも別に保管してください。"
     },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[4].t[0]": {
-      "h": "7d46fcdde177",
-      "t": "**終了する前にプロジェクトを閉じましょう。** プロジェクトを開いたまま終了すると、Shotcutは毎回クラッシュしました。"
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[5].t[0]": {
-      "h": "b81d88db3ddf",
-      "t": "保存した作業内容は残っており、先にプロジェクトを閉じるとクラッシュしませんでした。"
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[6].t[0]": {
-      "h": "284de0fce980",
-      "t": "プロジェクトと映像素材は、別の場所にもコピーを保存しておきましょう。"
-    },
     "rev:shotcut:story:vertical.heading": {
       "h": "bcf23f08bd5a",
       "t": "Shotcut で横長の動画を TikTok や Reels 用にできますか？"
@@ -363,18 +335,6 @@
     "rev:shotcut:story:vertical.b[4].t[0]": {
       "h": "6a4d987dd21e",
       "t": "Linear 10-bit GPU/CPU モードでは Reframe を使えません。縦向きの動画だけが必要なら、最初から縦向きのプロジェクトを作成してください。"
-    },
-    "rev:shotcut:story:vertical.b[5].t[0]": {
-      "h": "17cd50281a4e",
-      "t": "縦長版だけが必要なら、最初から縦長のプロジェクトで始めましょう。"
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].alt": {
-      "h": "adc9f8c7b5fb",
-      "t": "Shotcutでオーロラを映した縦長動画。「上空から見るオーロラはこんな感じ」という文字が入っています"
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].detail": {
-      "h": "0d676b1c21f4",
-      "t": "縦長のプロジェクトに、画面いっぱいになるよう拡大した横長クリップを配置"
     },
     "rev:shotcut:story:vertical.credit[0]": {
       "h": "8c91b740e64f",
@@ -451,10 +411,6 @@
     "rev:shotcut:story:tracking.b[3].t[0]": {
       "h": "77b045b025d9",
       "t": "**細かな修正は最後に行ってください。**動きを手動で調整した後にトラックを読み込み直すと、調整内容が失われます。"
-    },
-    "rev:shotcut:story:tracking.b[4].t[0]": {
-      "h": "77b045b025d9",
-      "t": "**細かな調整は最後にしましょう。** 動きを手動で調整した後にトラックを再読み込みすると、調整内容が失われます。"
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",
@@ -665,8 +621,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/shotcut:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobe の公開開発者向け情報には新しい Premiere のバージョンが掲載されていますが、リリース日はありません。そのため、月ごとのアップデート回数は数えられません。"
+      "h": "dc3402f52085",
+      "t": "Premiere Pro の更新を 5 か月で確認しました: 2026 年 1 月、4 月、6 月、9 月、11 月。他の 7 か月のリリース日は見つけられませんでした。"
     },
     "gr:reviews/shotcut:Premiere Pro:Development.st": {
       "h": "5f1009f86533",
@@ -695,18 +651,6 @@
     "rev:shotcut:story:vertical.b[5].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "縦向きのプロジェクトに、拡大して画面いっぱいに表示した横長クリップ"
-    },
-    "rev:shotcut:slides[0].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[0].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "rev:shotcut:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
     },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
@@ -751,6 +695,18 @@
     "hl:shotcut[3].source": {
       "h": "7d4eb243f324",
       "t": "Linux app store, May 2026"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

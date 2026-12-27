@@ -85,48 +85,20 @@
       "t": "Um filme de viagem aberto no Kdenlive, com os clipes no canto superior esquerdo, um fiorde nevado na prévia e títulos, imagens e música na linha do tempo"
     },
     "rev:kdenlive:slides[0].alt": {
-      "h": "e4c5037343b6",
-      "t": "Um filme de viagem aberto no Kdenlive, com seus clipes no canto superior esquerdo, um fiorde nevado na pré-visualização e títulos, imagens e música na linha do tempo"
-    },
-    "rev:kdenlive:slides[0].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "Linha do tempo do Kdenlive com legendas sincronizadas em um clipe fictício de balsa."
-    },
-    "rev:kdenlive:slides[1].alt": {
-      "h": "f0029c11d44a",
-      "t": "Linha do tempo do Kdenlive com legendas cronometradas em um clipe fictício de balsa."
-    },
-    "rev:kdenlive:slides[1].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "Linha do tempo do Kdenlive com legendas cronometradas em um clipe fictício de balsa."
-    },
-    "rev:kdenlive:slides[2].alt": {
-      "h": "ec97d2b47e80",
-      "t": "Kdenlive em um Mac com um clipe de pôr do sol e um clipe de farol em duas faixas de vídeo. O indicador de reprodução percorre a linha do tempo enquanto o feixe do farol gira na pré-visualização, para e depois volta para onde começou."
-    },
-    "rev:kdenlive:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[3].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "Kdenlive com seu mixer de áudio aberto"
-    },
-    "rev:kdenlive:slides[3].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
-    },
-    "rev:kdenlive:slides[4].alt": {
       "h": "b1a9adefe3ee",
       "t": "Kdenlive com o mixer de áudio aberto"
     },
-    "rev:kdenlive:slides[4].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
+    "rev:kdenlive:slides[1].alt": {
+      "h": "e4c5037343b6",
+      "t": "Um filme de viagem aberto no Kdenlive, com os clipes no canto superior esquerdo, um fiorde nevado na prévia e títulos, imagens e música na linha do tempo"
     },
-    "rev:kdenlive:slides[4].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+    "rev:kdenlive:slides[2].alt": {
+      "h": "f0029c11d44a",
+      "t": "Linha do tempo do Kdenlive com legendas cronometradas em um clipe fictício de balsa."
+    },
+    "rev:kdenlive:slides[3].alt": {
+      "h": "ec97d2b47e80",
+      "t": "Kdenlive em um Mac com um clipe do pôr do sol e um clipe de um farol em duas faixas de vídeo. O indicador de reprodução percorre a linha do tempo enquanto o feixe do farol gira na prévia, para e depois volta ao ponto inicial."
     },
     "rev:kdenlive:method[0][0]": {
       "h": "f362275f2191",
@@ -344,14 +316,6 @@
       "h": "f7bcead39194",
       "t": "**Não confie apenas no salvamento automático.** Não testamos a recuperação após travamento. Salve com frequência e copie o projeto para outro disco quando encerrar o dia."
     },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[3].t[0]": {
-      "h": "14d1b67bee89",
-      "t": "**Não confie apenas no salvamento automático.** Não testamos a recuperação após falhas."
-    },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[4].t[0]": {
-      "h": "d8f6e9b83a6f",
-      "t": "Salve com frequência e copie o projeto para outra unidade quando encerrar o dia."
-    },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
       "h": "20cfaaf45ce3",
       "t": "O Kdenlive permite fazer um trabalho profissional de cor?"
@@ -431,10 +395,6 @@
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
       "t": "O Premiere Pro conseguiu contornar uma pessoa em um quadro, mas não testamos o rastreamento dela ao longo de uma tomada."
-    },
-    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[4].t[0]": {
-      "h": "db464b947f86",
-      "t": "O Premiere Pro conseguiu contornar uma pessoa em um quadro, mas ainda não testamos o rastreamento dela ao longo de uma cena."
     },
     "rev:kdenlive:qa[0][0]": {
       "h": "9b2f3f1b238b",
@@ -621,8 +581,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "As notas públicas para desenvolvedores da Adobe listam novas versões do Premiere sem datas de lançamento, então não podemos contabilizar as atualizações mensais."
+      "h": "dc3402f52085",
+      "t": "Confirmamos atualizações do Premiere Pro em cinco meses: janeiro, abril, junho, setembro e novembro de 2026. Não conseguimos encontrar datas de lançamento dos outros sete."
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.st": {
       "h": "5f1009f86533",
@@ -644,21 +604,9 @@
       "h": "f83d298e6751",
       "t": "Não avaliado"
     },
-    "rev:kdenlive:slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:kdenlive:slides[2].clip.alt": {
-      "h": "ec97d2b47e80",
-      "t": "Kdenlive em um Mac com um clipe de pôr do sol e um clipe de farol em duas faixas de vídeo. O indicador de reprodução percorre a linha do tempo enquanto o feixe do farol gira na pré-visualização, para e depois volta para onde começou."
-    },
-    "rev:kdenlive:slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "f0029c11d44a",
+      "t": "Linha do tempo do Kdenlive com legendas cronometradas em um clipe fictício de balsa."
     },
     "hl:kdenlive[0].text": {
       "h": "c94c2a300795",
@@ -683,6 +631,22 @@
     "hl:kdenlive[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:kdenlive:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:kdenlive:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Kdenlive em um Mac com um clipe do pôr do sol e um clipe de um farol em duas faixas de vídeo. O indicador de reprodução percorre a linha do tempo enquanto o feixe do farol gira na prévia, para e depois volta ao ponto inicial."
     }
   }
 }

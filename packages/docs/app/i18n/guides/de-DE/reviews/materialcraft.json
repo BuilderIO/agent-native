@@ -431,6 +431,10 @@
     "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
+    },
+    "rev:materialcraft:slides[0].alt": {
+      "h": "748949bf1687",
+      "t": "Steinmauer auf einem Zylinder und in einer flachen Vorschau neben dem Graphen, mit Stones across auf 11, Surface grain auf 0.55 und Gap width auf 2.50"
     }
   }
 }

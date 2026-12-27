@@ -605,12 +605,12 @@
       "t": "Se abrieron 8 de 10 archivos VSDX"
     },
     "alt:lucidchart:compat.table.row[3].c[1]": {
-      "h": "d16948e73a68",
-      "t": "Sin comprobar"
+      "h": "1214e6708013",
+      "t": "El editor web importa SQL pero no puede exportarlo"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "b07513f8abfc",
-      "t": "Los 10 archivos VSDX se abrieron, pero draw.io cambió los apóstrofos rectos por símbolos de prima en dos de ellos. En una prueba aparte, **0 de 10 archivos VDX antiguos se abrieron**. No probamos copiar y pegar ni JSON."
+      "h": "aad1de4bce57",
+      "t": "Los 10 archivos VSDX se abrieron todos, pero draw.io cambió las comillas simples por signos de prima en dos de ellos. En una prueba independiente, **0 de 10 archivos VDX más antiguos se abrieron**. No intentamos copiar y pegar, importar JSON ni mover SQL de Lucidchart a draw.io."
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -737,8 +737,8 @@
       "t": "Lucidchart requiere el plan Team, y drawDB lo incluye en Solo Pro. Mermaid Live Editor tiene un historial en el navegador. En Excalidraw, puede volver a abrir una captura si guardó un enlace antes de hacer cambios. En draw.io, Google Drive conserva las versiones anteriores."
     },
     "cmp:lucidchart:row:sql.note": {
-      "h": "fe042a18de92",
-      "t": "El SQL de Lucidchart omite los vínculos entre tablas. El código de exportación PostgreSQL de drawDB escribe claves externas para los vínculos entre tablas. draw.io puede convertir SQL en un diagrama, pero no pudimos verificar si puede hacer lo contrario."
+      "h": "b96e0a304e96",
+      "t": "El SQL de Lucidchart omite los enlaces entre tablas. El código de exportación PostgreSQL de drawDB escribe claves externas para los enlaces entre tablas. El editor web estándar de draw.io importa SQL pero no tiene opción para exportar el diagrama como SQL."
     },
     "cmp:lucidchart:row:visio.note": {
       "h": "6b470ed1578d",
@@ -976,14 +976,6 @@
       "h": "77002ef9953b",
       "t": "Gestión de archivos de Visio en draw.io 33.0.9"
     },
-    "gr:alternatives/lucidchart:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "Las versiones fechadas que encontramos corresponden a la biblioteca de dibujo y al servicio de pago de Excalidraw. No hay registros fechados de la app web gratuita."
-    },
-    "gr:alternatives/lucidchart:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "Sin versiones fechadas"
-    },
     "gr:alternatives/lucidchart:Lucidchart:Compatibility.s": {
       "h": "715958059c56",
       "t": "No lo hemos probado. Necesita una cuenta de Lucidchart."
@@ -1009,12 +1001,12 @@
       "t": "No probado"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "No encontramos versiones con fecha de Mermaid Live Editor, aparte del lenguaje de diagramas que utiliza."
+      "h": "4fd1573def43",
+      "t": "Confirmamos cambios en Mermaid Live Editor en siete meses. No pudimos verificar actualizaciones del editor en los otros cinco."
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "No hay versiones con fecha"
+      "h": "5f1009f86533",
+      "t": "Sin registro público"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.s": {
       "h": "b233c296bfc6",
@@ -1031,6 +1023,14 @@
     "gr:alternatives/lucidchart:drawDB:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Muy pocas opiniones"
+    },
+    "cmp:lucidchart:speed[Excalidraw]": {
+      "h": "ab4a110e76b5",
+      "t": "La calificación de velocidad de Excalidraw procede de nuestra prueba de gráfico de asientos con tldraw. Ambos editores funcionaron sin conexión en nuestras propias páginas de prueba con 3,240 asientos por gráfico. Lucidchart no participó en esa prueba."
+    },
+    "cmp:lucidchart:speed[drawDB]": {
+      "h": "89f102a4bbb4",
+      "t": "drawDB obtuvo su calificación de velocidad en nuestra prueba con ChartDB. Lucidchart no participó en esa prueba. Ambas calificaciones de velocidad están muy ajustadas, y cambiamos una regla después de la prueba. Al principio deteníamos el cronómetro cuando el diagrama ya estaba y la página respondía por primera vez. Después vimos que la página de drawDB deja de responder de nuevo tras una importación, durante unos 22 segundos. Comprobamos que esto también ocurre sin nuestra grabación. Ahora el cronómetro se detiene solo cuando no sigue ningún bloqueo largo en los dos segundos siguientes, en ambas aplicaciones y en las tres tareas. Un modelo de IA que no conocía ninguna de las dos aplicaciones ni los tiempos recomendó esa regla. Con la primera regla, drawDB obtendría una A y ChartDB una D. Si esperáramos solo un segundo ante otro bloqueo, drawDB obtendría una A y ChartDB una C."
     }
   }
 }

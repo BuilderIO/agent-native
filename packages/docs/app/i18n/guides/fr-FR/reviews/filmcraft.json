@@ -84,17 +84,9 @@
       "h": "5177af3cbfb4",
       "t": "FilmCraft avec les réglages de mouvement d’un plan à côté du film de voyage en Arctique norvégien, au-dessus des séquences et de la timeline"
     },
-    "rev:filmcraft:slides[0].clip.alt": {
-      "h": "07e19a6aa281",
-      "t": "Les réglages colorimétriques de FilmCraft appliqués à un clip fictif de ferry."
-    },
     "rev:filmcraft:slides[1].alt": {
       "h": "fcaa9982435d",
       "t": "Espace de travail Color Grading de FilmCraft, réglage de Basic Correction Temperature (-55.2) sur le plan de paysage montagneux Dawn.mp4, avec les scopes RGB Parade en direct."
-    },
-    "rev:filmcraft:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
     },
     "rev:filmcraft:slides[2].alt": {
       "h": "3e57a138fa6b",
@@ -593,8 +585,8 @@
       "t": "Non noté"
     },
     "gr:reviews/filmcraft:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Les notes publiques des développeurs d’Adobe répertorient les nouvelles versions de Premiere sans dates de sortie. Nous ne pouvons donc pas comptabiliser ses mises à jour mensuelles."
+      "h": "dc3402f52085",
+      "t": "Nous avons confirmé des mises à jour de Premiere Pro dans cinq mois : janvier, avril, juin, septembre et novembre 2026. Nous n’avons pas trouvé de dates de sortie pour les sept autres."
     },
     "gr:reviews/filmcraft:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

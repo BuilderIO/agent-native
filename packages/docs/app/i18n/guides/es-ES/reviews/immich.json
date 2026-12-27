@@ -25,8 +25,8 @@
       "t": "¿Qué necesitas para usar Immich?"
     },
     "rev:immich:body": {
-      "h": "088f5ad3e5d0",
-      "t": "**La cronología y los álbumes resultan familiares, pero usted se encarga del servidor.** La versión Agent-Native lo simplifica al limitarle a copias en un solo ordenador Linux."
+      "h": "514ece683d98",
+      "t": "**La línea de tiempo y los álbumes resultan familiares, pero tú ejecutas el servidor.** En el clip, la primera foto de nuestro álbum de prueba Landscapes se abre a pantalla completa y pasa a las dos fotos siguientes antes de cerrarse y volver a la cuadrícula. La versión de Agent-Native simplifica las cosas al limitarte a copias en un solo ordenador Linux."
     },
     "rev:immich:result": {
       "h": "5ac7aac23bbb",
@@ -177,16 +177,12 @@
       "t": "¿La copia de seguridad del teléfono se hace automáticamente?"
     },
     "rev:immich:story:phone-backup.b[0].t[0]": {
-      "h": "0cd42807f024",
-      "t": "**Sí, pero comprueba que hayan llegado las fotos más recientes antes de borrar las del teléfono.** La aplicación hace copias de seguridad de los álbumes seleccionados cuando la abres y periódicamente en segundo plano, por Wi-Fi de forma predeterminada."
+      "h": "0eb8f479df67",
+      "t": "**La copia de seguridad automática del teléfono necesita el servidor completo de Immich.** Tu teléfono no puede conectarse a la copia que obtienes aquí."
     },
     "rev:immich:story:phone-backup.b[1].t[0]": {
-      "h": "906928c7e390",
-      "t": "El iPhone decide cuándo pueden ejecutarse las aplicaciones en segundo plano, y algunos teléfonos Android las suspenden para ahorrar batería. Abra Immich después de un viaje y compruebe el número de fotos copiadas."
-    },
-    "rev:immich:story:phone-backup.b[2].img[0].alt": {
-      "h": "a05ffe85b937",
-      "t": "Tres pantallas de Immich en un teléfono: la cronología de fotos, una foto y la página de copias de seguridad con todas las fotos copiadas"
+      "h": "c177a1a86002",
+      "t": "La aplicación para teléfono hace copia de seguridad de los álbumes elegidos cuando la abres y periódicamente en segundo plano, por Wi-Fi de forma predeterminada. Un iPhone decide cuándo pueden ejecutarse las aplicaciones en segundo plano, y algunos teléfonos Android las suspenden para ahorrar energía."
     },
     "rev:immich:story:share-an-album.heading": {
       "h": "43a8e9055d8e",
@@ -405,36 +401,12 @@
       "t": "Sin registro público"
     },
     "gr:reviews/immich:Google Photos:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "No hemos cronometrado estas dos aplicaciones porque no tenemos la misma biblioteca de fotos configurada en ambas."
+      "h": "7965026c5cf9",
+      "t": "Google Photos guarda tu biblioteca en los servidores de Google, así que nuestros tiempos medirían en parte esos servidores y tu conexión. Tampoco teníamos una biblioteca de fotos equivalente en ese servicio."
     },
     "gr:reviews/immich:Google Photos:Performance.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
-    },
-    "gr:reviews/immich:Immich:Compatibility.s": {
-      "h": "ceeb718f9fb5",
-      "t": "No pudimos configurar una biblioteca de Immich aislada para la prueba de importación de Google Photos."
-    },
-    "gr:reviews/immich:Immich:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
-    "gr:reviews/immich:Immich:Performance.s": {
-      "h": "d3cc1a521557",
-      "t": "En una prueba con 300 fotos, Immich y Ente volvieron a cargar la biblioteca en menos de un segundo. Es demasiado rápido para que nuestra prueba permita compararlos de forma justa, así que solo pudimos evaluar dos de las tres tareas necesarias para obtener una nota de velocidad."
-    },
-    "gr:reviews/immich:Immich:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin calificar"
-    },
-    "gr:reviews/immich:Ente Photos:Performance.s": {
-      "h": "2e58365efe0c",
-      "t": "Un servidor de Ente alojado por cuenta propia con el límite de velocidad predeterminado solo aceptó 400 de las 520 fotos de un lote, así que hicimos la prueba con 300. Con esa cantidad, Ente e Immich volvieron a cargar la biblioteca en menos de un segundo. Es demasiado rápido para que nuestra prueba permita compararlos de forma justa, así que solo pudimos evaluar dos de las tres tareas necesarias para obtener una nota de velocidad."
-    },
-    "gr:reviews/immich:Ente Photos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin calificar"
     },
     "rev:immich:note:automatic-phone-backup": {
       "h": "6b1dcade3a9b",
@@ -499,6 +471,70 @@
     "rev:immich:note:works-without-looking-after-a-server": {
       "h": "4e29c42f5e03",
       "t": "Con Immich, tú o alguien de tu confianza instala las actualizaciones y hace las copias de seguridad."
+    },
+    "rev:immich:story:phone-backup.b[2].t[0]": {
+      "h": "a3cc9d421c69",
+      "t": "Después de un viaje, abre Immich y comprueba que las fotos más recientes han llegado antes de borrar tu teléfono."
+    },
+    "rev:immich:story:phone-backup.b[3].img[0].alt": {
+      "h": "a05ffe85b937",
+      "t": "Tres pantallas de Immich en el teléfono: la cronología de fotos, una foto y la página de copia de seguridad con todas las fotos respaldadas"
+    },
+    "hl:immich[0].text": {
+      "h": "5032ee64c954",
+      "t": "La tranquilidad de hacer copias de seguridad en mi NAS y no tener que lidiar con mis 15GB de almacenamiento gratuito (o pagar a Google por más) es asombrosa."
+    },
+    "hl:immich[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[1].text": {
+      "h": "4d21181f5ade",
+      "t": "Una de las cosas más geniales que he descubierto con Immich es que puedes compartir un enlace a un álbum con un grupo de amigos y todos pueden subir y descargar fotos desde ese álbum sin crear una cuenta."
+    },
+    "hl:immich[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[2].text": {
+      "h": "2ecad0b52cb8",
+      "t": "La aplicación nativa de Immich está sincronizando mis fotos sin problemas."
+    },
+    "hl:immich[2].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
+    },
+    "hl:immich[3].text": {
+      "h": "bf7dbceaf35f",
+      "t": "Sí, compartir es uno de los grandes problemas de Immich. O necesitas exponer toda tu instancia para que los enlaces para compartir sean accesibles públicamente (y no hay forma de proteger las cuentas de usuario con 2FA), o crear cuentas de usuario para las personas con las que quieres compartir…"
+    },
+    "hl:immich[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[4].text": {
+      "h": "90791c865f94",
+      "t": "Synology Photos completó la sincronización inicial en unas horas, mientras que Immich tardó varios días."
+    },
+    "hl:immich[4].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:immich:perf": {
+      "h": "0cbd18b2c1ab",
+      "t": "Con 3,900 fotos ya en la biblioteca, **Immich tardó 25 segundos en añadir 300 más y mostrar todas las vistas previas**. Ente Photos tardó 1 minuto y 53 segundos. Descargar el mismo álbum llevó 0.95 segundos en Immich y 13.75 segundos en Ente.\n\nEl primer inicio de sesión en un navegador nuevo llevó 0.55 segundos en Immich y 5.73 segundos en Ente. En la práctica, ambas aplicaciones recargaron una biblioteca abierta en menos de un segundo, así que sustituimos esa tarea cotidiana por el primer inicio de sesión."
+    },
+    "rev:immich:slides[3].alt": {
+      "h": "eff54c48bc1d",
+      "t": "El álbum Landscapes de Immich con 13 fotos en una cuadrícula. La primera foto, casas blancas sobre una costa verde, se abre a pantalla completa, luego pasa a un valle crepuscular y a un páramo brumoso antes de volver a la cuadrícula."
+    },
+    "rev:immich:slides[3].clip.alt": {
+      "h": "eff54c48bc1d",
+      "t": "El álbum Landscapes de Immich con 13 fotos en una cuadrícula. La primera foto, casas blancas sobre una costa verde, se abre a pantalla completa, luego pasa a un valle crepuscular y a un páramo brumoso antes de volver a la cuadrícula."
+    },
+    "rev:immich:win.alt": {
+      "h": "6824363fc8da",
+      "t": "Un álbum de destacados de viajes en Immich con fotos de faros y desierto agrupadas por día"
     }
   }
 }

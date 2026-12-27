@@ -100,10 +100,6 @@
       "h": "b7021eff9ee4",
       "t": "3つのカレンダーの予定を3色で表示した、Thunderbird カレンダーの週間表示"
     },
-    "alt:google-calendar:app:thunderbird.slides[1].alt": {
-      "h": "1e0045b3a19c",
-      "t": "左にフォルダ、中央に注文一覧、右に開いた注文が表示された Thunderbird"
-    },
     "alt:google-calendar:app:thunderbird.rev.intro": {
       "h": "21ce742ff5c0",
       "t": "Thunderbird のカレンダーには日、週、月の表示があり、横にタスクリストも表示できます。このレビューでは、標準搭載のカレンダーを取り上げます。\n\nThunderbird のデスクトップカレンダーと、開発元が別に提供する予約サービス Appointment は、機能が異なります。"
@@ -469,16 +465,16 @@
       "t": "評価なし"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "これらのアプリの計測はまだ行っていません。Google Calendar は Google のサーバーと連携するため、公平に比較するには、インターネット接続が結果を左右しないようにする必要があります。"
+      "h": "ae8725e99c92",
+      "t": "両アプリ用に架空イベント5,000件のテストを用意しましたが、最初の作業を計測する前に Google Calendar で停止しました。そのため比較できる時間はまだありません。"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
-      "h": "7d54035ebbb5",
-      "t": "Agent-Native Calendar のユーザー評価を付けるために必要な、実際の利用者10人分の意見を確認できていません。"
+      "h": "0e5dbb37b3a8",
+      "t": "Agent-Native チーム外の人々による Agent-Native Calendar の最近の現場報告は見つかりませんでした。評価には10件が必要です。"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.st": {
       "h": "a1854e1350e4",
@@ -501,8 +497,8 @@
       "t": "公開情報なし"
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "これらのアプリの計測はまだ行っていません。Google Calendar は Google のサーバーと連携するため、公平に比較するには、インターネット接続が結果を左右しないようにする必要があります。"
+      "h": "ae8725e99c92",
+      "t": "両アプリ用に架空イベント5,000件のテストを用意しましたが、最初の作業を計測する前に Google Calendar で停止しました。そのため比較できる時間はまだありません。"
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
@@ -523,6 +519,10 @@
     "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "報告が少なすぎます"
+    },
+    "alt:google-calendar:heroNote": {
+      "h": "a5817ea35b99",
+      "t": "Agent-Native Calendar の画像は、任意の Focus Blocks Mod を使用して表示されています。組み込み機能ではありません。"
     }
   }
 }

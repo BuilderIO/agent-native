@@ -233,16 +233,12 @@
       "t": "**只有完整版本才能搜索您的文件。**通过 Get 安装的 Agent-Native 版本不包含文档搜索。"
     },
     "rev:open-webui:story:documents.b[1].t[0]": {
-      "h": "0519834b1ec9",
-      "t": "在完整版本中，您可以附加文件并针对文件提问，也可以将常用文档放进可重复使用的集合中，方便一起搜索。"
-    },
-    "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "3c03a36d2380",
-      "t": "**优点：**行内引用会链接回来源段落，方便您核实回答。"
+      "h": "0a4550e64bc4",
+      "t": "在完整版本中，您可以附加文件并针对文件提问，也可以将常用文档放在一起，组成一个可重复使用的集合，方便跨文档搜索。在我们的测试中，附加在提示词上方的望远镜图片得到了一个图库标签和一个表格。设置中还列出了 Import Chats，以及用于已上传文件的文件管理器。"
     },
     "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "33b78a977ef8",
-      "t": "**需要留意：**检索可能会漏掉长文件中的段落。若要发送整份文档，需要启用 Preload files，而且全文仍需能放进模型的内存中。"
+      "h": "3c03a36d2380",
+      "t": "**优点：**行内引用会链接回来源段落，方便您核实回答。"
     },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
@@ -655,6 +651,50 @@
     "rev:open-webui:note:local-model": {
       "h": "542afb1dd604",
       "t": "ChatGPT 只能运行 OpenAI 托管的模型。Open WebUI 可以连接本地模型或托管服务商。"
+    },
+    "hl:open-webui[0].text": {
+      "h": "331ddcf0de52",
+      "t": "我一直在用 Open WebUI，印象非常深刻，它比 ChatGPT 本身的界面还要好！"
+    },
+    "hl:open-webui[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "hl:open-webui[1].text": {
+      "h": "355a5a8b7469",
+      "t": "它功能丰富，对 MCP 支持良好，而且部署和维护都很简单。"
+    },
+    "hl:open-webui[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "hl:open-webui[2].text": {
+      "h": "2e78a18a7abd",
+      "t": "Ollama + Open WebUI 可以让你在消费级硬件上完全离线运行，获得类似 ChatGPT 的体验。对于涉及隐私的工作，或者只是想折腾又不想花 API 费用，这很难被超越。"
+    },
+    "hl:open-webui[2].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky，2026 年 3 月"
+    },
+    "hl:open-webui[3].text": {
+      "h": "5e23505469ea",
+      "t": "我经常使用 Open WebUI，但它在几个方面有所欠缺（界面、庞大的 Docker 镜像），而且它对商业化的侧重让我没有动力做贡献。"
+    },
+    "hl:open-webui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:open-webui:story:documents.b[4].t[0]": {
+      "h": "33b78a977ef8",
+      "t": "**需要留意：**检索可能会漏掉长文件中的段落。若要发送整份文档，需要启用 Preload files，而且全文仍需能放进模型的内存中。"
+    },
+    "rev:open-webui:story:documents.b[2].img[0].alt": {
+      "h": "07b99d73284e",
+      "t": "Open WebUI 聊天，詹姆斯·韦伯望远镜图片附加在提示词上方，下方是模型的图库标签回答"
+    },
+    "rev:open-webui:story:documents.b[2].img[0].detail": {
+      "h": "7ad67173c95b",
+      "t": "提示词上方"
     }
   }
 }

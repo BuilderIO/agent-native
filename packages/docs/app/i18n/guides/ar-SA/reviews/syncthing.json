@@ -555,6 +555,46 @@
     "rev:syncthing:note:straight-across-your-home-or-office-network": {
       "h": "9e2ed45cedcc",
       "t": "Dropbox: غير متاح في إصدار Mac الذي توصي به Dropbox. Syncthing: تتزامن أجهزة الكمبيوتر مباشرةً مع بعضها."
+    },
+    "hl:syncthing[0].text": {
+      "h": "891960efcdfa",
+      "t": "الطريقة التي أستخدمه بها، إنه بديل 1:1 للطريقة التي استخدمت بها Dropbox: مجلد ملفات يُزامن باستمرار عبر أجهزة مختلفة، مع نسخة مركزية دائمة تحصل على نسخ احتياطية لقطية منتظمة."
+    },
+    "hl:syncthing[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:syncthing[1].text": {
+      "h": "e4ed1cfd4df6",
+      "t": "انتقلت فعلا من Dropbox إلى Syncthing لوجدته أكثر موثوقية، إذ كان Dropbox أحيانا يولّد تعارضات زائفة حتى بين أجهزتي المكتبية."
+    },
+    "hl:syncthing[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News، 2023"
+    },
+    "hl:syncthing[2].text": {
+      "h": "8f229ad07d1b",
+      "t": "أحب syncthing، أستخدمه منذ أكثر من سنة لنسخ كل عملي احتياطيا إلى خادمي ولم أواجه مشكلات أبدا. إلا عندما حاولت تشغيله على iPad الغبي الخاص بي"
+    },
+    "hl:syncthing[2].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky، 2026"
+    },
+    "hl:syncthing[3].text": {
+      "h": "b432264ff3c4",
+      "t": "أحصل على تعارضات مزامنة أكثر بكثير مع SyncThing مما أحصل عليه مع iCloud Drive."
+    },
+    "hl:syncthing[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News، 2023"
+    },
+    "hl:syncthing[4].text": {
+      "h": "a2bfc878b2e4",
+      "t": "فقدت حفظات FFVI وSymphony of the night منذ زمن بسبب إعداد Syncthing سيء ولم أتعافَ ذهنيا من ذلك فعلا"
+    },
+    "hl:syncthing[4].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky، 2026"
     }
   }
 }

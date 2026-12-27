@@ -21,12 +21,12 @@
       "t": "PowerPoint 使用者會覺得熟悉嗎？"
     },
     "rev:deckcraft:body": {
-      "h": "01a420b4ac25",
-      "t": "**投影片排序器和備忘稿窗格的操作方式和 PowerPoint 很像。**將投影片拖曳到適當位置，再點選標題來改寫。"
+      "h": "b24e021fb6d8",
+      "t": "**投影片排序器的工作方式與 PowerPoint 很像。**把投影片拖到正確順序，然後開啟一張投影片編輯標題，或在下方新增講者備註。"
     },
     "rev:deckcraft:result": {
-      "h": "4de137bf3d89",
-      "t": "為了控制簡報時間而刪減內容時，你可以隱藏投影片，不必刪除。較長的說明可以留在投影片下方的備忘稿中。"
+      "h": "d5d76af82f34",
+      "t": "如果你只有十分鐘而不是二十分鐘，請隱藏可以跳過的投影片。它們仍會留在簡報中，供較長的演講使用。"
     },
     "rev:deckcraft:snag": {
       "h": "994278ce693d",
@@ -41,8 +41,8 @@
       "t": "**請排練會逐步呈現內容的投影片。**DeckCraft 僅支援部分 PowerPoint 動畫。\n\nDeckCraft 列出一個 MCP 伺服器，可讓程式設計代理編輯投影片。若要使用 PowerPoint 巨集，仍需要 PowerPoint，因為 DeckCraft 無法開啟 .pptm 檔案。"
     },
     "rev:deckcraft:takeaway": {
-      "h": "485ef25e7b56",
-      "t": "**如果您能在簡報用的電腦上排練，可以選擇 DeckCraft 自行製作簡報。**若要使用公司字型，請在已安裝該字型的 Mac 上使用 Mac 版應用程式。\n\n**若同事需要更新影片、複雜動畫或圖表，請繼續使用 PowerPoint。**排練能確認影片是否播放，但無法確認圖表背後的資料是否仍在。"
+      "h": "36beaf61a365",
+      "t": "如果你能在簡報用的電腦上演練，DeckCraft 適合你自己寫的演講。需要公司字體時，請用已安裝該字體的 Mac 版應用程式。\n\n**若涉及影片、複雜動畫，或同事需要更新的圖表，請保留 PowerPoint。**演練可以揭露壞掉的影片，但圖表在失去其資料之後看起來可能還完好無缺。"
     },
     "rev:deckcraft:feedback": {
       "h": "615e661943df",
@@ -89,16 +89,12 @@
       "t": "DeckCraft 中的旅行投影片，左側顯示投影片縮圖，中間開啟標題投影片"
     },
     "rev:deckcraft:slides[0].alt": {
-      "h": "c2d15887bf5c",
-      "t": "DeckCraft 排序檢視正在重新排列虛構的渡輪投影片。"
-    },
-    "rev:deckcraft:slides[0].clip.alt": {
-      "h": "c2d15887bf5c",
-      "t": "DeckCraft 排序檢視正在重新排列虛構的渡輪投影片。"
-    },
-    "rev:deckcraft:slides[1].alt": {
       "h": "4ffa4094d973",
       "t": "DeckCraft 中的 NASA 封面投影片。"
+    },
+    "rev:deckcraft:slides[1].alt": {
+      "h": "c2d15887bf5c",
+      "t": "DeckCraft 排序器把虛構的渡輪投影片排成新順序。"
     },
     "rev:deckcraft:method[0][0]": {
       "h": "25590f3466af",
@@ -153,36 +149,36 @@
       "t": "預期狀況"
     },
     "rev:deckcraft:compat.table.row[0].c[0]": {
-      "h": "c8795a37c27d",
-      "t": "19 份檔案中有 12 份顯示正常"
+      "h": "5481e0f8ba0f",
+      "t": "19 張中有 12 張在兩款應用程式中看起來正確"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "4085844008bd",
-      "t": "我們檢查了每份簡報的五張投影片。19 份簡報中，全部都能在 PowerPoint 中保留我們的修改，其中 18 份顯示正常。"
+      "h": "d5fdd31d9c28",
+      "t": "19 張全部保留了編輯，18 張放回 PowerPoint 後看起來正確。評級也計算同樣的每份簡報五張投影片在 DeckCraft 網頁編輯器中的外觀。"
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
-      "h": "0b44a98dd0f8",
-      "t": "DeckCraft 自家的測試：資料可能遺失"
+      "h": "c0a3d0212a5c",
+      "t": "圖表資料可能會遺失"
     },
     "rev:deckcraft:compat.table.row[1].c[1]": {
-      "h": "92b2ec67fec7",
-      "t": "編輯圖表可能會**移除圖表背後的 Excel 活頁簿**，讓資料無法再編輯。"
+      "h": "02f330649228",
+      "t": "在 DeckCraft 自家測試中，編輯圖表可能會**移除內嵌的 Excel 工作簿**，讓同事無法變更數字。"
     },
     "rev:deckcraft:compat.table.row[2].c[0]": {
       "h": "9c6a87fea701",
       "t": "開啟後會有內容遺失"
     },
     "rev:deckcraft:compat.table.row[2].c[1]": {
-      "h": "307af0b1dd60",
-      "t": "**動畫和連結可能會遺失**。請先在 PowerPoint 中轉換重要項目。"
+      "h": "7107d74f860e",
+      "t": "**動畫和連結可能會遺失。**請先在 PowerPoint 中把重要的 .ppt 檔案轉為 .pptx。"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.heading": {
       "h": "6f8886d84190",
       "t": "DeckCraft 適合現場簡報嗎？"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "ea1975355531",
-      "t": "**請連接觀眾看到的螢幕進行排練。**DeckCraft 會在獨立視窗中開啟備忘稿，但有位簡報者發現該視窗也出現在分享的螢幕上。\n\n請將備忘稿移到自己的螢幕，並確認觀眾看到的畫面。您可以像在 PowerPoint 中一樣安排簡單的轉場。\n\nDeckCraft 列出 64 種動畫效果，並指出不支援 WMV 影片。使用者回報在配備 Touch Bar 的 MacBook Pro 上發生當機，也有人回報 Linux 上的影片無法播放。"
+      "h": "1cbb2267113c",
+      "t": "**請在你簡報用的電腦上演練投影片切換。**兩款應用程式都把投影片之間的特效放在 Transitions 分頁，但有些特效在 DeckCraft 中看起來不同。\n\nDeckCraft 在單獨視窗中開啟講者備註。請讓它停在自己的螢幕上，並檢查觀眾顯示畫面，因為有一位簡報者發現備註也出現在那裡。\n\nDeckCraft 列出 64 種動畫特效，不支援 WMV 影片。使用者回報，在 MacBook Pro（配 Touch Bar）上會當機，在 Linux 上影片無法啟動。"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -357,8 +353,8 @@
       "t": "一位使用者喜歡 DeckCraft 在效能較弱的筆電上也能順暢執行。另一位則很欣賞可以用程式碼操作。"
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "00e89386db36",
-      "t": "也有一位簡報者回報，講者備忘稿視窗出現在共享畫面上。這則回報來自 DeckCraft 的問題追蹤系統。上方統計數字不包含這則 GitHub 回報。"
+      "h": "8080524bff9a",
+      "t": "一位簡報者回報，觀眾能看到他的講者備註。這份 GitHub 議題不列入上方計數。"
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -507,6 +503,10 @@
     "rev:deckcraft:note:tables": {
       "h": "20f5fdd98d9f",
       "t": "兩者都能插入表格，並直接在投影片上編輯儲存格。"
+    },
+    "rev:deckcraft:slides[1].clip.alt": {
+      "h": "c2d15887bf5c",
+      "t": "DeckCraft 排序器把虛構的渡輪投影片排成新順序。"
     }
   }
 }

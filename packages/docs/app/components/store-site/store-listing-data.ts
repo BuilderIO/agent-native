@@ -2,6 +2,16 @@ import enUS from "../../i18n/en-US";
 import type { Listing } from "./store-listing-copy";
 
 export const listings: Readonly<Record<string, Listing | undefined>> = {
+  hex: {
+    alternative: "Wispr Flow",
+    overview: enUS.store.listing.hex.overview,
+    features: Object.values(enUS.store.listing.hex.features),
+  },
+  meetily: {
+    alternative: "Granola",
+    overview: enUS.store.listing.meetily.overview,
+    features: Object.values(enUS.store.listing.meetily.features),
+  },
   opendesign: {
     overview: enUS.store.listing.opendesign.overview,
     features: Object.values(enUS.store.listing.opendesign.features),
@@ -369,7 +379,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   mailcraft: {
     alternative: "Microsoft Outlook",
     overview:
-      "MailCraft opens with sample mail, appointments, contacts and tasks, and you can import mail saved as .eml or .mbox files. This version can’t connect to a live Gmail or Outlook account. MailCraft’s separate desktop app can.",
+      "On a Mac, Get builds the Mac edition of MailCraft on your computer. Elsewhere, Get opens the browser edition with sample mail, appointments, contacts and tasks, and mail saved as .eml or .mbox files to import. The browser edition can’t connect to a live Gmail or Outlook account.",
     features: [
       "Browse messages in a familiar folder and reading pane",
       "Keep appointments, contacts and tasks in one window",

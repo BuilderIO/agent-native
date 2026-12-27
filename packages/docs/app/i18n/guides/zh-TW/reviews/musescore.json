@@ -21,12 +21,12 @@
       "t": "熟悉 Sibelius 的話，MuseScore Studio 用起來如何？"
     },
     "rev:musescore:body": {
-      "h": "82fa1cc4e2fa",
-      "t": "**鍵盤快捷鍵需要重新適應一下。**和在 Sibelius 一樣，按 4 輸入四分音符，MuseScore Studio 卻會輸入八分音符。\n\n四分音符的快捷鍵是 5。如果讓您很抓狂，也可以重新指定按鍵。"
+      "h": "ee7e0969ff68",
+      "t": "**鍵盤快捷鍵要費一番工夫重新學習。**按 4 輸入四分音符，正如你在 Sibelius 中做的那樣，MuseScore Studio 卻給你八分音符。四分音符在 5 鍵。你可以重新指派按鍵，若這讓你抓狂的話。"
     },
     "rev:musescore:result": {
-      "h": "09a729d7ce49",
-      "t": "**每位演奏者都會在自己的分頁中有一份分譜**，並與總譜連動。列印前請先在那裡檢查。\n\n總譜上的翻頁位置安排得再好，也不代表大提琴分譜的翻頁位置合適。"
+      "h": "0d0be938f539",
+      "t": "**每位演奏者都有自己分頁中的樂譜**，與完整總譜連結。列印前請在那裡檢查換頁，因為總譜換頁順利對大提琴樂譜幾乎說明不了什麼。"
     },
     "rev:musescore:snag": {
       "h": "289f3905353f",
@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:musescore:tradeoff": {
-      "h": "1c04b8872e48",
-      "t": "**您可以免費為完整管弦樂團作曲，並匯出演奏者的分譜。**免費版 Sibelius 最多只能使用八個譜表。\n\nSibelius Ultimate 的優勢在列印時才看得出來。它可以把分頁符號放在休止處。\n\n在 MuseScore Studio 中，Check page turns 模組會指出需要檢查的位置，您再自行移動分頁符號。"
+      "h": "8ec80ec6a91e",
+      "t": "**你可以為完整管弦樂團譜曲，並免費匯出演奏者的樂譜。**免費版 Sibelius 停在八行五線譜。\n\n**Sibelius Ultimate 在列印時幫你省工。**它可以把換頁放在休止符處，在 MuseScore Studio 中你得自己移動換頁。"
     },
     "rev:musescore:takeaway": {
       "h": "d3c7aa3022ff",
@@ -85,8 +85,8 @@
       "t": "MuseScore Studio 開啟貝多芬弦樂四重奏作品《大賦格》第一頁"
     },
     "rev:musescore:perf": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio 編輯時反應迅速。**開啟一份長總譜約花一秒鐘，將整首曲子移調約花三分之一秒。\n\nLilyPond 每次修改後都會重新計算每一頁。同一份總譜要等十多秒才會顯示新調，因此每次想檢查修改結果，都要預留等待時間。\n\n較短的曲子可能會快一些，但我們沒有計時。Sibelius 也沒有計時。"
+      "h": "036e81867409",
+      "t": "**編輯時 MuseScore Studio 跟得上你。**它在約一秒內開啟一份 240 小節的總譜，並在約三分之一秒內把整首曲子的調性變更。\n\n圖表將它與 LilyPond 並排，LilyPond 是免費程式，你以文字輸入音樂。LilyPond 在每次變更後都要重算每一頁，所以新調性花超過十秒才出現。\n\n較短的作品可能更快，但我們沒有計時。我們沒有為 Sibelius 計時。"
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -173,8 +173,8 @@
       "t": "MuseScore Studio 可以開啟其他應用程式的樂譜嗎？"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "7d154e0b5503",
-      "t": "**可以透過 MusicXML 匯入，但請仔細校對結果。**我們匯入的 Beethoven 四重奏中，圓滑線和力度記號都有保留，但「sempre」卻疊在「pp」上方。\n\n那份樂譜是用較早版本的 MuseScore 製作，因此 Sibelius 匯出的檔案可能會遇到不同問題。\n\n**列印前，請以實際尺寸檢查每位演奏者分譜上的記號。**"
+      "h": "72c50a676997",
+      "t": "**可以透過 MusicXML 匯入，但請仔細校對結果。**我們匯入的 Beethoven 四重奏中，圓滑線和力度記號都有保留，但「sempre」卻疊在「pp」上方。\n\n那份樂譜是用較早版本的 MuseScore 製作，因此 Sibelius 匯出的檔案可能會遇到不同問題。\n\n每位演奏者都有自己的分譜文件：第三張圖片顯示匯入的 Beethoven 四重奏中 Violoncello 的分譜，四位演奏者各有一個分頁。 **列印前，請以實際尺寸檢查每位演奏者分譜上的記號。**"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -201,8 +201,8 @@
       "t": "MuseScore Studio 可以檢查平行五度和八度嗎？"
     },
     "rev:musescore:story:parallel-octaves.body": {
-      "h": "bb4e91b60896",
-      "t": "**可以，使用 Find parallels 模組即可。**請選擇兩個一次演奏一個音符的聲部。\n\n模組會逐一檢查相同的音程，並標出音符，不會在總譜上加記號。修改前請先聆聽該段音樂。\n\n平行八度也可能是刻意安排的。"
+      "h": "32e2e2edd552",
+      "t": "**可以，用 Find parallels mod。**選兩個一次演奏一個音符的聲部。\n\n該 mod 會逐步走過相符的音程，並標亮音符，不會在總譜上做記號。變更前請先聽那一段，因為平行八度可能是刻意的選擇。"
     },
     "rev:musescore:story:parallel-octaves.img[0].alt": {
       "h": "6a3b03fe319e",
@@ -431,6 +431,26 @@
     "gr:reviews/musescore:Sibelius:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
+    },
+    "hl:musescore[0].text": {
+      "h": "435b7f99e9d3",
+      "t": "我先試了它，然後說，嗯，讓我試試商業產品，它們一定更好對吧？但就我需要的來說，我其實更喜歡 MuseScore，回去用了"
+    },
+    "hl:musescore[0].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "hl:musescore[1].text": {
+      "h": "daa4698185e5",
+      "t": "…muse score 對於確保每一小節音符和時值數量精確這件事固執到不可思議。"
+    },
+    "hl:musescore[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+      "h": "c2c9d8d327e7",
+      "t": "MuseScore Studio 裡的《Grosse Fuge》大提琴分譜，四位演奏者各有一個分頁"
     }
   }
 }

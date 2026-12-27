@@ -140,10 +140,6 @@
       "h": "ec97d2b47e80",
       "t": "Mac에서 Kdenlive로 작업하는 화면입니다. 두 비디오 트랙에 노을 클립과 등대 클립이 있습니다. 재생 헤드가 타임라인을 따라 움직이는 동안 미리보기에서 등대 불빛이 회전했다가 멈추고 시작 위치로 돌아갑니다."
     },
-    "alt:premiere-pro:app:kdenlive.slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "alt:premiere-pro:app:kdenlive.slides[1].alt": {
       "h": "c66df5e9f252",
       "t": "북극 노르웨이 여행 영상이 열린 Kdenlive"
@@ -163,14 +159,6 @@
     "alt:premiere-pro:app:kdenlive.slides[3].alt": {
       "h": "0cb422e6bed7",
       "t": "Tears of Steel 장면에 자막이 표시된 Kdenlive"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:kdenlive.rev.intro": {
       "h": "be3004a0acec",
@@ -901,8 +889,8 @@
       "t": "Shotcut의 음성 인식 설정"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobe의 공개 개발자 안내에는 새 Premiere 버전이 출시 날짜 없이 나와 있어 월별 업데이트를 집계할 수 없습니다."
+      "h": "dc3402f52085",
+      "t": "다섯 달에 Premiere Pro 업데이트를 확인했습니다. 2026년 1월, 4월, 6월, 9월, 11월. 나머지 일곱 달의 릴리스 날짜는 찾지 못했습니다."
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.st": {
       "h": "5f1009f86533",
@@ -947,6 +935,18 @@
     "cmp:premiere-pro:fb[2].miss": {
       "h": "90018ef24921",
       "t": "또 다른 사용자는 FilmCraft가 자매 앱인 PhotoCraft만큼 **완성도가 높지 않아** DaVinci Resolve Studio에 남기로 했습니다."
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "FilmCraft는 CapCut과의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Premiere Pro가 포함되지 않았습니다. 저희는 Get이 설치하는 웹 에디션이 아닌 FilmCraft의 Mac 앱의 시간을 측정했습니다. CapCut은 홈 화면에서 시작해 편집기를 만들어야 합니다. FilmCraft, Shotcut, Kdenlive는 이미 열린 빈 편집기로 시작합니다."
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "Kdenlive는 CapCut과의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Premiere Pro가 포함되지 않았습니다."
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "Shotcut은 CapCut과의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Premiere Pro가 포함되지 않았습니다. Shotcut의 열기 시간에는 프로젝트가 나타난 뒤 몇 초 동안 계속 표시되는 “Opening” 메시지가 포함됩니다. 그 메시지가 없었다면 Shotcut은 23.9점이 아닌 45.1점을 받았을 것이고, 여전히 D 등급이었을 것입니다."
     }
   }
 }

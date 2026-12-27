@@ -393,8 +393,32 @@
       "t": "O Illustrator permite várias pranchetas em um arquivo. O SVG-Edit trabalha com uma tela por vez."
     },
     "rev:svgedit:note:export-artwork": {
-      "h": "f7a692a65bf5",
-      "t": "O SVG-Edit salva em SVG e exporta para PNG ou PDF plano. O Illustrator exporta para SVG e PDF; ainda não confirmamos a exportação para PNG no Illustrator."
+      "h": "1abfc72d9c33",
+      "t": "Os dois apps podem salvar arquivos SVG, PNG e PDF. O PDF do SVG-Edit é uma imagem plana."
+    },
+    "hl:svgedit[0].text": {
+      "h": "0c17bd058aec",
+      "t": "É um projeto mais antigo, mas funciona muito bem para mim quando preciso desenhar algum SVG (não com muita frequência)."
+    },
+    "hl:svgedit[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News, 2015"
+    },
+    "hl:svgedit[1].text": {
+      "h": "d2928634b18a",
+      "t": "Ferramenta online muito útil para desenho vetorial."
+    },
+    "hl:svgedit[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News, 2013"
+    },
+    "hl:svgedit[2].text": {
+      "h": "b5723f06a676",
+      "t": "…a interface do SVG Edit não é muito amigável."
+    },
+    "hl:svgedit[2].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum, 2023"
     }
   }
 }

@@ -85,28 +85,16 @@
       "t": "Shotcut 中打开的一段旅行影片：左侧显示对比度滤镜，预览区是带有 Arctic Norway 标题的雪景峡湾，时间线上有标题、素材和音乐"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "63db6670c378",
-      "t": "在 Shotcut 中打开的旅行影片，左侧为对比度滤镜，预览窗口中是带有 Arctic Norway 标题的雪山峡湾，时间线上包含字幕、画面和音乐"
-    },
-    "rev:shotcut:slides[0].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut 正在预览区跟踪一段虚构渡轮调查片段中的一个点。"
+      "h": "97c5723802de",
+      "t": "Shotcut 的调色工具旁边是一个结冰的瀑布"
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "97c5723802de",
-      "t": "Shotcut 界面，冰冻瀑布旁显示着调色工具"
-    },
-    "rev:shotcut:slides[1].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "Shotcut 导出的一段虚构渡轮片段，竖屏格式，时长 15 秒。"
+      "h": "63db6670c378",
+      "t": "Shotcut 中打开的一段旅行影片：左侧显示对比度滤镜，预览区是带有 Arctic Norway 标题的雪景峡湾，时间线上有标题、素材和音乐"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
       "t": "Shotcut 导出的 15 秒竖屏虚构渡轮片段。"
-    },
-    "rev:shotcut:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
     },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
@@ -268,10 +256,6 @@
       "h": "6afa7496c136",
       "t": "如果要细致修复录音，Shotcut 的开发者建议使用 Audacity，这是一款免费的音频编辑器。"
     },
-    "rev:shotcut:story:sound.b[6].t[0]": {
-      "h": "6afa7496c136",
-      "t": "如果要详细修复录音，Shotcut 的开发者建议您使用 Audacity，这是一款免费的音频编辑器。"
-    },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -320,18 +304,6 @@
       "h": "986ec0077916",
       "t": "**退出前请先关闭项目**，因为我们每次在项目仍打开时退出，Shotcut 都会崩溃。已保存的工作没有受影响，但也请另外备份项目和素材。"
     },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[4].t[0]": {
-      "h": "7d46fcdde177",
-      "t": "**退出前先关闭项目。** 只要项目还开着，我们每次退出 Shotcut 时都会遇到崩溃。"
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[5].t[0]": {
-      "h": "b81d88db3ddf",
-      "t": "我们保存的作品完好无损；先关闭项目再退出时，软件也没有崩溃。"
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[6].t[0]": {
-      "h": "284de0fce980",
-      "t": "也请单独备份项目和素材。"
-    },
     "rev:shotcut:story:vertical.heading": {
       "h": "bcf23f08bd5a",
       "t": "Shotcut 能把宽屏视频改成适合 TikTok 或 Reels 的竖屏视频吗？"
@@ -363,18 +335,6 @@
     "rev:shotcut:story:vertical.b[4].t[0]": {
       "h": "6a4d987dd21e",
       "t": "Linear 10-bit GPU/CPU 模式下无法使用 Reframe。如果您只需要竖屏版本，可以直接创建竖屏项目。"
-    },
-    "rev:shotcut:story:vertical.b[5].t[0]": {
-      "h": "17cd50281a4e",
-      "t": "如果您只需要竖屏版本，可以直接创建竖屏项目。"
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].alt": {
-      "h": "adc9f8c7b5fb",
-      "t": "Shotcut 中一段极光的竖屏视频，配有文字 This is what aurora looks like from above"
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].detail": {
-      "h": "0d676b1c21f4",
-      "t": "一个竖屏项目，横屏片段放大后填满画面"
     },
     "rev:shotcut:story:vertical.credit[0]": {
       "h": "8c91b740e64f",
@@ -451,10 +411,6 @@
     "rev:shotcut:story:tracking.b[3].t[0]": {
       "h": "77b045b025d9",
       "t": "**把小调整留到最后。**如果您手动调整运动后又重新加载跟踪数据，之前的调整就会丢失。"
-    },
-    "rev:shotcut:story:tracking.b[4].t[0]": {
-      "h": "77b045b025d9",
-      "t": "**最后再做细微调整。** 如果您手动调整了运动，然后重新载入跟踪结果，之前的调整就会丢失。"
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",
@@ -665,8 +621,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/shotcut:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobe 的公开开发者说明列出了新的 Premiere 版本，但没有发布日期，因此我们无法统计其月度更新次数。"
+      "h": "dc3402f52085",
+      "t": "我们确认 Premiere Pro 在五个月有更新：2026 年 1 月、4 月、6 月、9 月和 11 月。我们无法找到其余七个月的发布日期。"
     },
     "gr:reviews/shotcut:Premiere Pro:Development.st": {
       "h": "5f1009f86533",
@@ -695,18 +651,6 @@
     "rev:shotcut:story:vertical.b[5].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "一个竖屏项目，宽画面片段放大后铺满画面"
-    },
-    "rev:shotcut:slides[0].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[0].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "rev:shotcut:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
     },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
@@ -751,6 +695,18 @@
     "hl:shotcut[3].source": {
       "h": "7d4eb243f324",
       "t": "Linux 应用商店，2026 年 5 月"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

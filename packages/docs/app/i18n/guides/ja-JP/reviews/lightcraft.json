@@ -25,12 +25,12 @@
       "t": "LightCraft の使い心地は Lightroom と比べてどう？"
     },
     "rev:lightcraft:body": {
-      "h": "3a1658eb720b",
-      "t": "**光、色、効果、ディテールの調整項目の並びは、Lightroomユーザーならすぐにわかります。** Macアプリはまだアルファ版なので、撮り直せない写真は必ず別の場所にもコピーしておきましょう。"
+      "h": "38aff45384d6",
+      "t": "どちらのアプリでも、**フィルムストリップは写真の下にあり、スライダーは右側にあります**。Mac アプリはまだ alpha 版なので、再撮影できないものは 2 つ目のコピーを保持してください。"
     },
     "rev:lightcraft:result": {
-      "h": "e055f7e011de",
-      "t": "Macでは、星評価は再起動後も残り、書き出したJPEGにも引き継がれました。"
+      "h": "591a5a54cff0",
+      "t": "Mac では、星評価は再起動後も残り、エクスポートした JPEG にも残っていました。"
     },
     "rev:lightcraft:snag": {
       "h": "b69f3987a657",
@@ -93,32 +93,24 @@
       "t": "Mac 版 LightCraft で、日の出に照らされた霧のかかる紫色のヒース。下部にサムネイル、右側に明るさと色のスライダーが表示されています"
     },
     "rev:lightcraft:slides[0].alt": {
-      "h": "2b9bfa61bf7e",
-      "t": "LightCraft に表示された、果物とワインの暗い静物写真。明るい楕円形がグラスと切ったリンゴからブドウへ移動し、また戻ります。"
-    },
-    "rev:lightcraft:slides[0].clip.alt": {
-      "h": "2b9bfa61bf7e",
-      "t": "LightCraft に表示された、果物とワインの暗い静物写真。明るい楕円形がグラスと切ったリンゴからブドウへ移動し、また戻ります。"
+      "h": "413757304d04",
+      "t": "LightCraft for Mac の日の出時の霞がかった紫のヒース。サムネイルは下にあり、明るさと色のスライダーは右側にあります"
     },
     "rev:lightcraft:slides[1].alt": {
-      "h": "74cc23636793",
-      "t": "LightCraft で並べて表示された、日の出のヒースの写真2枚。それぞれの下に星が付いています"
+      "h": "2b9bfa61bf7e",
+      "t": "LightCraft の果物とワインの暗い静物。明るい楕円がグラスとカットしたリンゴからブドウまで移動し、戻ります。"
     },
     "rev:lightcraft:slides[2].alt": {
-      "h": "bc8fb765869e",
-      "t": "LightCraft に表示された、海辺の白い灯台、木造の家、風に吹かれる木。グラデーションが写真の上から下へ移動し、空から柵まで暗くしてから、上へ戻ります。"
-    },
-    "rev:lightcraft:slides[2].clip.alt": {
-      "h": "bc8fb765869e",
-      "t": "LightCraft に表示された、海辺の白い灯台、木造の家、風に吹かれる木。グラデーションが写真の上から下へ移動し、空から柵まで暗くしてから、上へ戻ります。"
+      "h": "74cc23636793",
+      "t": "LightCraft で並んだ 2 枚の日の出写真。ヒースが写り、各写真の下に星があります"
     },
     "rev:lightcraft:slides[3].alt": {
-      "h": "e0cd53414bd6",
-      "t": "LightCraft で、内蔵サンプル画像 LC01347 の風景を開いています。露出スライダーを 0.00 から +2.34 に動かすと画像が明るくなり、ヒストグラムが右に移動します。スライダーをダブルクリックすると露出が 0.00 に戻ります。"
+      "h": "bc8fb765869e",
+      "t": "LightCraft で海辺の白い灯台、木造の家、強風でなびく木。グラデーションが写真を下方向に移動し、空からフェンスまで暗くしてから上に戻ります。"
     },
     "rev:lightcraft:slides[3].clip.alt": {
-      "h": "e0cd53414bd6",
-      "t": "LightCraft で、内蔵サンプル画像 LC01347 の風景を開いています。露出スライダーを 0.00 から +2.34 に動かすと画像が明るくなり、ヒストグラムが右に移動します。スライダーをダブルクリックすると露出が 0.00 に戻ります。"
+      "h": "bc8fb765869e",
+      "t": "LightCraft で海辺の白い灯台、木造の家、強風でなびく木。グラデーションが写真を下方向に移動し、空からフェンスまで暗くしてから上に戻ります。"
     },
     "rev:lightcraft:clip.alt": {
       "h": "4b54470b166b",
@@ -257,8 +249,8 @@
       "t": "LightCraft で写真の一部だけを修正できますか？"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "16a6c6ea181d",
-      "t": "**空にはグラデーションがよく合います。** 赤いオーバーレイで、効果が地面に届く前にどこから薄くなるかを確認できます。\n\n**適用する前に自動マスクを確認しましょう。** 湖の上空を選択したとき、LightCraftのウェブアプリでは山の一部も選択されました。\n\nLightroomでは人物ごとに髪や肌を選択できます。LightCraftではその部分を手作業でブラシ塗りする必要があり、撮影データ全体では時間がかかります。"
+      "h": "6f40c79f151a",
+      "t": "**地面を暗くせずに空を暗くできます。**赤いオーバーレイでグラデーションがフェードする場所がわかります。\n\n自動マスクは適用前に確認してください。湖の上の空を選択したとき、LightCraft の Web アプリは山の一部も含めていました。\n\nLightroom は 1 人の髪や肌を選択できます。LightCraft では手動でブラシをかける必要があり、撮影全体を通すと時間がかかります。"
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -707,6 +699,30 @@
     "rev:lightcraft:note:edit-on-a-phone": {
       "h": "1d0009be8ba5",
       "t": "Lightroom には iPhone、iPad、Android 向けのアプリがあります。LightCraft はパソコン向けです。"
+    },
+    "rev:lightcraft:slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency、NASA、および J. Hester (Arizona State University)"
+    },
+    "rev:lightcraft:slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:slides[1].clip.alt": {
+      "h": "2b9bfa61bf7e",
+      "t": "LightCraft の果物とワインの暗い静物。明るい楕円がグラスとカットしたリンゴからブドウまで移動し、戻ります。"
+    },
+    "rev:lightcraft:slides[4].alt": {
+      "h": "e0cd53414bd6",
+      "t": "内蔵サンプル風景 LC01347 を開いた LightCraft。Exposure スライダーを 0.00 から +2.34 へドラッグすると画像が明るくなり、ヒストグラムが右へ移動します。その後スライダーをダブルクリックすると Exposure が 0.00 にリセットされます。"
+    },
+    "rev:lightcraft:slides[4].clip.alt": {
+      "h": "e0cd53414bd6",
+      "t": "内蔵サンプル風景 LC01347 を開いた LightCraft。Exposure スライダーを 0.00 から +2.34 へドラッグすると画像が明るくなり、ヒストグラムが右へ移動します。その後スライダーをダブルクリックすると Exposure が 0.00 にリセットされます。"
     }
   }
 }

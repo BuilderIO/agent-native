@@ -85,24 +85,12 @@
       "t": "레이어 목록에서 유리창 레이어를 선택한 상태로 QCAD Community에서 연 Garden House 평면도"
     },
     "rev:qcad:slides[0].alt": {
-      "h": "f0f7287d8f08",
-      "t": "레이어 목록에서 유리창 레이어를 선택한 상태로 QCAD Community에서 연 Garden House 평면도"
-    },
-    "rev:qcad:slides[0].credit.text": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "ceee1c461c78",
+      "t": "스위치 개구부 위에 주황색 가장자리가 있는 QCAD Community의 키보드 플레이트"
     },
     "rev:qcad:slides[1].alt": {
-      "h": "ceee1c461c78",
-      "t": "스위치 구멍 위쪽 가장자리가 주황색으로 표시된 QCAD Community의 키보드 플레이트"
-    },
-    "rev:qcad:slides[1].credit[0]": {
-      "h": "9b8abd0b7fbf",
-      "t": "OLKB"
-    },
-    "rev:qcad:slides[1].credit[1]": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "f0f7287d8f08",
+      "t": "QCAD Community에서 열린 Garden House 평면도. 레이어 목록에서 유리 레이어가 선택돼 있어요."
     },
     "rev:qcad:perf": {
       "h": "cc57d1195ccc",
@@ -253,8 +241,8 @@
       "t": "키보드로 정밀하게 그릴 수 있나요?"
     },
     "rev:qcad:story:keyboard-drafting.body": {
-      "h": "88aedc3a0f69",
-      "t": "**좌표, 길이, 각도를 입력해 각 모서리의 위치를 지정하세요.** 치수를 추가하기 전에 교차점 표시가 나타날 때까지 기다리세요. 그렇지 않으면 잘못된 점을 측정할 수 있습니다."
+      "h": "ef76b42c110d",
+      "t": "**각 모서리 위치는 좌표, 길이, 각도를 입력해 지정하세요.** 치수를 추가하기 전에는 교차 표시가 나타날 때까지 기다리세요. 그렇지 않으면 잘못된 지점을 측정할 수 있습니다. @120,0을 입력해 선택한 요소 14개를 오른쪽으로 120 단위, 위아래로는 0만큼 이동하고 이동을 확인한 뒤, 도구 모음의 Undo를 실행하면 원래대로 돌아갑니다."
     },
     "rev:qcad:story:keyboard-drafting.img[0].alt": {
       "h": "037f87deb4d7",
@@ -575,6 +563,22 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "LibreCAD의 해당 부분 치수가 이제 47로 표시되며, 단차가 있던 곳의 어깨 부분이 직각이 아닌 기울어진 모양입니다"
+    },
+    "rev:qcad:story:keyboard-drafting.clip.alt": {
+      "h": "ffd2557f2428",
+      "t": "QCAD에서 브라켓 부품 14개가 @120,0으로 오른쪽으로 120 단위 이동합니다. Undo를 실행하면 시작 위치로 돌아갑니다."
+    },
+    "rev:qcad:slides[0].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "t": "OLKB"
+    },
+    "rev:qcad:slides[0].credit[1]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:slides[1].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
     }
   }
 }

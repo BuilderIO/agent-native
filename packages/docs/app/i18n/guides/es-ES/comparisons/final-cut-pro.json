@@ -257,12 +257,12 @@
       "t": "FilmCraft es un editor gratuito basado en pistas, con una disposición similar a Premiere Pro. **Lee algunos archivos XML de Final Cut Pro, pero omite los títulos**, y sus creadores aún lo consideran una versión alfa."
     },
     "alt:final-cut-pro:app:filmcraft.slides[0].alt": {
-      "h": "338b69e00516",
-      "t": "FilmCraft 0.21.1 para Mac con su Demo Project integrado. Al arrastrar el cabezal de reproducción, la vista previa pasa de una puesta de sol sobre el océano a una aurora y vuelve a la puesta de sol."
+      "h": "56b74a853c7b",
+      "t": "FilmCraft con su Demo Project integrado abierto en una línea de tiempo. Un barrido suave muestra la toma Neon_Loop seleccionada con sus propiedades abiertas a la derecha y recortada más corta desde el borde derecho en la pista de vídeo V1 y la pista de audio A1."
     },
     "alt:final-cut-pro:app:filmcraft.slides[0].clip.alt": {
-      "h": "338b69e00516",
-      "t": "FilmCraft 0.21.1 para Mac con su Demo Project integrado. Al arrastrar el cabezal de reproducción, la vista previa pasa de una puesta de sol sobre el océano a una aurora y vuelve a la puesta de sol."
+      "h": "56b74a853c7b",
+      "t": "FilmCraft con su Demo Project integrado abierto en una línea de tiempo. Un barrido suave muestra la toma Neon_Loop seleccionada con sus propiedades abiertas a la derecha y recortada más corta desde el borde derecho en la pista de vídeo V1 y la pista de audio A1."
     },
     "alt:final-cut-pro:app:filmcraft.slides[1].alt": {
       "h": "3e57a138fa6b",
@@ -975,6 +975,14 @@
     "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
       "h": "0a462e9669c3",
       "t": "**Graba una mezcla mientras la ves.** El mezclador puede grabar los movimientos de los deslizadores durante la reproducción, y después puedes ajustarlos en la línea de tiempo. No hemos grabado una mezcla."
+    },
+    "cmp:final-cut-pro:speed[FilmCraft]": {
+      "h": "2d4f13a445b5",
+      "t": "FilmCraft obtuvo su calificación de velocidad en nuestra prueba con CapCut. Final Cut Pro no participó en esa prueba. Cronometramos la aplicación para Mac de FilmCraft, no la edición web que instala Get. Esa edición web dejó de funcionar dos veces con archivos 4K mientras preparábamos otra prueba. CapCut se inicia en su pantalla principal y tiene que construir su editor. FilmCraft, Shotcut y Kdenlive se inician con un editor vacío ya abierto."
+    },
+    "cmp:final-cut-pro:speed[Shotcut]": {
+      "h": "513c992f88fc",
+      "t": "Shotcut obtuvo su calificación de velocidad en nuestra prueba con CapCut. Final Cut Pro no participó en esa prueba. La calificación abarca varias tareas, y los tiempos de exportación de esta página son una medición aparte. El tiempo de apertura de Shotcut incluye su mensaje «Opening», que permanece visible varios segundos después de que aparece el proyecto. Sin ese mensaje, Shotcut obtendría 45.1 en lugar de 23.9, y seguiría siendo una D."
     }
   }
 }

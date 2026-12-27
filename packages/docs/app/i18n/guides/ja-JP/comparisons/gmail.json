@@ -77,8 +77,8 @@
       "t": "Google のヘルプページ"
     },
     "alt:gmail:app:thunderbird.intro": {
-      "h": "79443fcd5bd6",
-      "t": "Thunderbird は Mozilla の無料デスクトップメールアプリです。既存のアカウントに接続し、メールのコピーをパソコンに保存します。"
+      "h": "b23212dfb72f",
+      "t": "Thunderbird は Mozilla が提供する無料のデスクトップメールアプリで、既存のアカウントに接続し、メールのコピーをコンピュータに保持します。クリップでは、架空のメッセージ 24 件が選択された状態で Order がすでに Quick Filter に入っており、Tag 1 Important を使うと選択した行を手動で赤くできます。Remove All Tags を使うと選択範囲のすべてのタグが解除されます。これは自動規則ではなく、整理を助ける機能です。"
     },
     "alt:gmail:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -269,8 +269,8 @@
       "t": "**Gmail アカウント用の無料デスクトップアプリを使いたいなら、まず Thunderbird を試してみてください。**オフラインで使え、複数のアカウントをまとめられます。\n\n**同じ受信トレイを別の Web 画面で見たいなら、Agent-Native Mail を試してみてください。**スマートフォンアプリをよく使うなら、Gmail を使い続けるのがおすすめです。"
     },
     "cmp:gmail:method": {
-      "h": "03d9d08dcf4e",
-      "t": "ブログ記事、モバイル版の更新、限定的な公開だけでは、Web 版のリリース履歴を十分に確認できないため、Gmail の開発評価を削除しました。\n\nGmail に関する回答は Google のヘルプページに基づいています。このページでは、新しい Agent-Native Mail の Web アプリを取り上げています。「アプリと Mod」の掲載情報と公開されている Mod の画像を使用しました。確認できなかった内容は不明と記載しています。Agent-Native Mail は私たちが開発しています。\n\nThunderbird に関する回答は、公開されているコードとリリース日をもとにしています。画像の撮影には、長期サポート版の Thunderbird 153.9 を Linux で起動し、架空のメールと予定を使いました。アカウントには接続せず、機能の動作確認もしていません。\n\nここでは互換性の評価は該当しません。3つのアプリはすべて同じメールボックスを開き、ほかのアプリで開ける独自のファイル形式を持っていません。\n\nこのページのユーザーレビューの振り分けには Gemini モデルを使用しました。Gemini の開発元である Google は Gmail も提供しています。\n\nGmail は Google LLC の商標です。このガイドは Google の承認を受けたものではなく、Google との提携関係もありません。"
+      "h": "4dc4b2464539",
+      "t": "Gmail の Development 評価は削除しました。ブログ投稿、モバイル更新、限定的展開では完全なウェブリリース記録が得られないためです。\n\nGmail の回答は Google のヘルプページから取得しました。このページは新しい Agent-Native Mail ウェブアプリを対象とします。その Apps & Mods 一覧と公開 mod 画像を用いました。確認できなかったものは不明とマークします。当方は Agent-Native Mail を作っています。\n\nThunderbird の回答はその公開コードとリリース日から取得しました。画像については長期版 Thunderbird 153.9 を Linux で架空メールとイベントとともに開きました。アカウント接続や機能テストはしませんでした。\n\nここでの互換性は保存メールファイル（.eml と .mbox）を開くことを意味します。3アプリすべてが Gmail メールボックスと機能するため、ファイルとしてメールを保持する場合のみ重要です。\n\nGemini モデルがこのページのユーザーレビュー整理を助けました。その製作者 Google は Gmail も作っています。\n\nGmail は Google LLC の商標です。このガイドは Google によって推奨や提携は一切ありません。"
     },
     "cmp:gmail:row:accounts.note": {
       "h": "a4ba24ad75c3",
@@ -441,16 +441,16 @@
       "t": "まだ検証できません"
     },
     "gr:alternatives/gmail:Agent-Native Mail:Performance.s": {
-      "h": "7994323d4ef4",
-      "t": "公平に比較できるだけのメールが入ったテスト用メールボックスがないため、この2つの計測は行っていません。"
+      "h": "495485d3b95b",
+      "t": "Agent-Native Mail は Gmail アカウントのメールを開くため、どちらのアプリも Google のサーバーに依存します。また、公平に計測できる十分なメールのテストメールボックスはありませんでした。"
     },
     "gr:alternatives/gmail:Agent-Native Mail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未検証"
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
-      "h": "66cf4d9d547e",
-      "t": "Agent-Native Mail のユーザーからの評価を採点するために必要な、実体験に基づく10件の意見を確認できていません。"
+      "h": "512665d5a966",
+      "t": "Agent-Native チーム外の人々による Agent-Native Mail の最近の現場報告は見つかりませんでした。評価には10件が必要です。"
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -473,8 +473,8 @@
       "t": "公開記録なし"
     },
     "gr:alternatives/gmail:Gmail:Performance.s": {
-      "h": "7994323d4ef4",
-      "t": "公平に比較できるだけのメールが入ったテスト用メールボックスがないため、この2つの計測は行っていません。"
+      "h": "495485d3b95b",
+      "t": "Agent-Native Mail は Gmail アカウントのメールを開くため、どちらのアプリも Google のサーバーに依存します。また、公平に計測できる十分なメールのテストメールボックスはありませんでした。"
     },
     "gr:alternatives/gmail:Gmail:Performance.st": {
       "h": "51e3a01219f2",
@@ -491,6 +491,18 @@
     "alt:gmail:app:mail.rev.bad[1]": {
       "h": "9ef6f9cfcc00",
       "t": "**スマートフォンの Gmail アプリを置き換えられない場合があります。** スマートフォン向けアプリ、オフラインメール、複数アカウントを1つのリストで表示できるかは確認できていません。"
+    },
+    "cmp:gmail:speed[Thunderbird]": {
+      "h": "f6add060af12",
+      "t": "Thunderbird の速度評価は MailCraft とのテストで得たものです。Gmail はそのテストには含まれていません。MailCraft と Thunderbird を Linux で、ローカルフォルダー内の架空のメッセージ 100,000 件を用いて相互にのみ計測しました。計測したのは MailCraft のデスクトップアプリで、Get からインストールされる Web 版ではありません。Thunderbird の検索は Quick Filter を使用しました。結果が初めて表示される時点までで計測しても、Thunderbird は D のままです。"
+    },
+    "alt:gmail:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "架空の Orders フォルダを開いた Thunderbird。Order はすでに Quick Filter に入っており、メッセージ 24 件が選択されています。Tag 1 Important を使うと選択した行が赤くなり、その後 Remove All Tags を使うと選択範囲のすべてのタグが解除され、行が青に戻ります。"
+    },
+    "alt:gmail:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Thunderbird のクリップ: 架空の Orders フォルダを収録したものです。実際のメッセージは含まれていません。"
     }
   }
 }

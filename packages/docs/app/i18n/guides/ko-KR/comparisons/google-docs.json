@@ -193,8 +193,8 @@
       "t": "**초기 릴리스예요.** WordCraft 제작자는 알파라고 불러요. 큰 편집 전에 사본을 저장하세요. 특히 마감에 맞춰 일한다면요."
     },
     "alt:google-docs:app:wordcraft.rev.bad[1]": {
-      "h": "ce1bb135ba43",
-      "t": "**인쇄하기 전에 페이지 나누기를 확인하세요.** WordCraft 명령줄 도구로 만든 PDF에서는 긴 표 때문에 유엔 예산 문서가 9페이지 늘어났습니다."
+      "h": "ebd7bed4b066",
+      "t": "**인쇄 전에 페이지 나누기를 확인하세요.** WordCraft의 PDF에서는 긴 표가 United Nations 예산에 아홉 페이지를 추가했습니다."
     },
     "alt:google-docs:app:wordcraft.rev.bad[2]": {
       "h": "c92c4202afb8",
@@ -493,24 +493,24 @@
       "t": "GenOffice Docs 제작자는 어시스턴트에게 섹션을 다시 쓰라고 요청할 수 있다고 해요. 데스크톱 앱이라 문서는 링크가 아니라 컴퓨터 파일이에요."
     },
     "alt:google-docs:app:genoffice-docs.rev.good[0]": {
-      "h": "332c6d5328eb",
-      "t": "**AI 편집이 동료처럼 도착해요.** 제작자는 변경 추적을 켜면 Docs 제안처럼 추적 변경으로 나타난다고 해요. 좋은 것은 받아들이고 나머지는 버리세요."
+      "h": "ccec8c311a4b",
+      "t": "**AI 편집은 동료의 편집처럼 도착합니다.** GenOffice에 따르면 Track Changes가 켜져 있으면 편집이 Docs의 제안처럼 추적 변경으로 나타나므로, 좋은 것은 수락하고 나머지는 거부할 수 있습니다."
     },
     "alt:google-docs:app:genoffice-docs.rev.good[1]": {
-      "h": "41b6f1e1f1ab",
-      "t": "**AI 주인을 고를 수 있어요.** 제작자는 Genspark로 로그인하거나, OpenAI, Claude, Gemini용 자기 API 키를 더하거나, 자기 컴퓨터에서 실행되는 모델을 쓸 수 있다고 해요. Docs에서는 Gemini예요."
+      "h": "4ac786e5ddf5",
+      "t": "**AI가 누구의 것인지 선택할 수 있습니다.** GenOffice에 따르면 Genspark로 로그인하거나, OpenAI, Claude, Gemini용 자체 API 키를 추가하거나, 로컬 모델을 사용할 수 있습니다. Docs에서는 Gemini입니다."
     },
     "alt:google-docs:app:genoffice-docs.rev.good[2]": {
-      "h": "e1078e85fab4",
-      "t": "**오프라인으로 작업할 수 있어요.** GenOffice 제작자는 어시스턴트를 닫고 계정 없이 컴퓨터 파일을 편집할 수 있다고 해요. 온라인 어시스턴트는 작업할 텍스트에 액세스해야 해요."
+      "h": "c68333c91811",
+      "t": "**오프라인으로 작업할 수 있습니다.** GenOffice에 따르면 어시스턴트를 닫고 계정 없이 컴퓨터의 파일을 편집할 수 있습니다. 온라인 어시스턴트만 텍스트를 밖으로 보냅니다."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
-      "h": "168b9c0bc942",
-      "t": "**PDF 보내기 전에 레터헤드를 확인하세요.** 유엔 문서 여러 개가 GenOffice 명령줄 도구로 변환할 때 레터헤드나 특수 첫 페이지를 잃었어요."
+      "h": "d7ec15f3b64b",
+      "t": "**PDF를 보내기 전에 레터헤드를 확인하세요.** United Nations 문서 여러 개가 PDF로 내보낼 때 레터헤드나 첫 페이지 특수 서식을 잃었습니다."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
-      "h": "6fb046b9c8ea",
-      "t": "**검토자가 변경을 놓칠 수 있어요.** GenOffice 명령줄 도구는 추적을 켜도 새 편집을 일반 텍스트로 저장했어요."
+      "h": "e96f47712aed",
+      "t": "**검토자가 스크립트 편집을 놓칠 수 있습니다.** 스크립트가 편집을 했을 때 GenOffice Docs는 추적이 켜져 있어도 보통 텍스트로 저장했습니다. 창에서 타이핑하는 것은 확인하지 않았습니다."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -573,12 +573,12 @@
       "t": "문서 다운로드에 관한 Google 안내"
     },
     "alt:google-docs:compat.table.takeaway": {
-      "h": "c7511d3594cc",
-      "t": "문서를 Word 파일로 다운로드하고 Google 원본을 지우기 전에 사본을 확인하세요."
+      "h": "c60e78dfe0e5",
+      "t": "문서를 Word 파일로 다운로드하고 Google 원본을 삭제하기 전에 사본을 확인하세요."
     },
     "alt:google-docs:compat.table.caption": {
-      "h": "3decc57efda7",
-      "t": "수치는 각 앱 명령줄 도구로 변환한 공개 Word 파일 22개에서 왔어요. GenOffice Docs는 21개를 마쳤고 나머지는 22개 모두를 마쳤어요. Get은 그 수치에 포함되지 않은 WordCraft 웹 에디션을 설치해요."
+      "h": "8d6a6970f6f2",
+      "t": "PDF 페이지 수는 공개된 Word 파일 22개에서 나옵니다(GenOffice는 21개를 완성했습니다). Get은 그 개수에 포함되지 않은 WordCraft의 웹판을 설치합니다."
     },
     "alt:google-docs:compat.table.col[0]": {
       "h": "55b63de0d742",
@@ -637,8 +637,8 @@
       "t": "새 편집을 놓칠 수 있음"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "2ca779749f7e",
-      "t": "변경 내용 추적을 적용한 수정 사항을 수락하거나 거부할 수 있습니다. 명령줄 도구는 변경 내용 추적을 켜 둔 상태에서도 **새 수정 사항을 일반 텍스트로 저장했습니다**."
+      "h": "eaa34b6ab422",
+      "t": "추적 변경을 수락하거나 거부할 수 있지만, **스크립트가 새 편집을 했을 때는 추적이 켜져 있어도 보통 텍스트로 저장되었습니다**. 창에서 타이핑하는 것은 확인하지 않았습니다."
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
@@ -717,8 +717,8 @@
       "t": "공유 초안을 편집하려면 **ONLYOFFICE에서 실시간 편집을 위해 서비스를 연결해야 합니다.** WordCraft에서는 검토자들이 사본을 번갈아 편집합니다."
     },
     "cmp:google-docs:takeaway": {
-      "h": "cc7e845f6c69",
-      "t": "**일상적인 공동 작업에는 Google Docs를 계속 사용하세요.** 팀에서 공유 서비스에 연결할 수 있다면 ONLYOFFICE를 사용해 보세요.\n\n인쇄 페이지를 더 세밀하게 조정하려면 긴 보고서에는 LibreOffice Writer를, 익숙한 Word 도구를 원한다면 WordCraft를 사용해 보세요. GenOffice Docs에는 AI 도우미가 있지만, 검토자가 수정 사항을 볼 수 있는지 확인하세요."
+      "h": "6d5782bb1bbe",
+      "t": "**일상 협업에는 Google Docs에 머무르세요.** 팀이 공유 서비스에 연결할 수 있다면 ONLYOFFICE를 시도하세요.\n\n**인쇄 페이지에 대한 통제력이 더 필요하면**, 긴 보고서에는 LibreOffice Writer를, 익숙한 Word 도구에는 WordCraft를 시도하세요. GenOffice Docs에는 AI 어시스턴트가 있지만, 검토자가 편집을 볼 수 있는지 확인하세요."
     },
     "cmp:google-docs:method": {
       "h": "d0c169b0dc33",
@@ -1037,12 +1037,12 @@
       "t": "Google Docs에 포함된 것"
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "543232642982",
-      "t": "실제로 세 작업 중 어느 것도 안정적으로 시간을 측정할 수 없어 GenOffice Docs는 속도 테스트에서 제외했습니다."
+      "h": "a1726b606be0",
+      "t": "저희 타이밍 도구는 그림으로 설명된 Word 테스트의 세 가지 작업에서 GenOffice Docs를 지원하지 않았습니다. [2,400페이지 문서에 대한 별도의 테스트](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md)에서 GenOffice Docs는 D를, LibreOffice Writer는 A를 받았습니다."
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     },
     "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
       "h": "81dca15370a6",
@@ -1068,13 +1068,17 @@
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
     },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.s": {
-      "h": "086ba879a6c0",
-      "t": "동일한 문서 12개에서 ONLYOFFICE 창의 원본 레이아웃을 확인하지 못했습니다."
+    "cmp:google-docs:speed[LibreOffice Writer]": {
+      "h": "47d9630aac39",
+      "t": "LibreOffice Writer는 Microsoft Word와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Google Docs가 포함되지 않았습니다."
     },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "채점하지 않음"
+    "cmp:google-docs:speed[WordCraft]": {
+      "h": "7961b418f9b0",
+      "t": "WordCraft는 Microsoft Word와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Google Docs가 포함되지 않았습니다."
+    },
+    "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
+      "h": "44e6e0bb622e",
+      "t": "ONLYOFFICE Document Editor는 Microsoft Word와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Google Docs가 포함되지 않았습니다."
     }
   }
 }

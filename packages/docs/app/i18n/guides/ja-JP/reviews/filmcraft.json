@@ -84,17 +84,9 @@
       "h": "5177af3cbfb4",
       "t": "FilmCraft でクリップのモーション設定を表示。上部にはノルウェー北極圏の旅行映像があり、その下に素材とタイムラインが表示されています"
     },
-    "rev:filmcraft:slides[0].clip.alt": {
-      "h": "07e19a6aa281",
-      "t": "架空のフェリー映像の色を調整するFilmCraftのカラーコントロール。"
-    },
     "rev:filmcraft:slides[1].alt": {
       "h": "fcaa9982435d",
       "t": "FilmCraft のカラーグレーディングワークスペースで、山の風景を映した Dawn.mp4 の「Basic Correction Temperature (-55.2)」を調整。リアルタイムの RGB Parade スコープも表示されています。"
-    },
-    "rev:filmcraft:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
     },
     "rev:filmcraft:slides[2].alt": {
       "h": "3e57a138fa6b",
@@ -593,8 +585,8 @@
       "t": "評価なし"
     },
     "gr:reviews/filmcraft:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobeの公開開発者向け情報には、新しいPremiereのバージョンがリリース日なしで掲載されているため、月ごとの更新回数は数えられません。"
+      "h": "dc3402f52085",
+      "t": "Premiere Pro の更新を 5 か月で確認しました: 2026 年 1 月、4 月、6 月、9 月、11 月。他の 7 か月のリリース日は見つけられませんでした。"
     },
     "gr:reviews/filmcraft:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

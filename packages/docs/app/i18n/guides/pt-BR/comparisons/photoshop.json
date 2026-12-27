@@ -652,13 +652,49 @@
       "h": "a1854e1350e4",
       "t": "Poucos relatos"
     },
+    "cmp:photoshop:trial.summary": {
+      "h": "ab4735a165b3",
+      "t": "**O Compositor economizou mais tempo em exportações PNG em tamanho real** no Mac. Um PNG levou cerca de 1,6 segundo no Compositor e 3,3 no PhotoCraft.\n\nAbrir o PSD em camadas e salvá-lo novamente foram mais próximos. O Compositor terminou cada tarefa menos de meio segundo à frente do PhotoCraft."
+    },
+    "cmp:photoshop:trial.method": {
+      "h": "6d8f76062226",
+      "t": "Em 26 de dezembro de 2026, executamos o Compositor 1.9.5 (compilação 91) como um app para Mac e o PhotoCraft 0.24.6 para web no Google Chrome 159.0.8154.113 no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2, tela 1920 × 1080). Ambos os apps rodaram offline em sessões separadas no mesmo Mac, sem alternar. Ainda não cronometramos o Compositor 2.1.1, a versão usada para algumas verificações de recursos nesta página. Após a prática, cada app executou três rodadas contadas em um PSD RGB sintético não compactado de 8192 × 6144 (604 MB) com três camadas raster opacas de 8 bits, e o tempo mediano conta para cada tarefa. Definimos a janela Folder para o mesmo estado inicial antes de cada rodada do PhotoCraft. A abertura começou desde a confirmação do arquivo no seletor até o último redesenho visível da tela e um clique na camada do meio para confirmar que o editor respondeu, incluindo o aviso de confirmação de memória do PhotoCraft. O PhotoCraft marcou 74,66, logo abaixo do limite de 75 para B. No Compositor, um leve traço da caixa de diálogo de abertura ainda estava desaparecendo quando nosso cronômetro contou a imagem como pronta. Seu tempo de abertura pode ser até cerca de 53 ms menor, e a nota do PhotoCraft poderia então ser B. A exportação de PNG e o salvamento de PSD em camadas ocorreram do comando até a última alteração do arquivo, excluindo a entrada do caminho e a verificação de estabilidade de cinco segundos. Inspecionamos cada imagem finalizada pessoalmente antes de abrir os tempos e verificamos cada pixel no PNG, na pré-visualização do PSD e em todas as três camadas. Eram camadas de imagem simples, portanto o teste não diz nada sobre manter texto, máscaras ou efeitos editáveis. Ainda não terminamos de cronometrar o Photoshop para esta comparação."
+    },
+    "cmp:photoshop:trial.metric": {
+      "h": "684529e354f6",
+      "t": "Compositor e PhotoCraft em um Mac"
+    },
+    "cmp:photoshop:trial.gn[Compositor]": {
+      "h": "f912486ba18a",
+      "t": "Cronometramos o Compositor em comparação com a versão web do PhotoCraft em um Mac. O Photoshop não participou deste teste."
+    },
+    "cmp:photoshop:trial.gn[PhotoCraft]": {
+      "h": "f912486ba18a",
+      "t": "Cronometramos o Compositor em comparação com a versão web do PhotoCraft em um Mac. O Photoshop não participou deste teste."
+    },
+    "cmp:photoshop:add[0].metric": {
+      "h": "c97e9d7f75cd",
+      "t": "GIMP e PhotoCraft no Linux"
+    },
+    "cmp:photoshop:add[0].summary": {
+      "h": "269ff2de5918",
+      "t": "**O GIMP foi mais rápido nas três tarefas no Linux.** Se você salva arquivos em camadas com frequência, a maior diferença foi a gravação de um PSD, cerca de nove segundos no GIMP contra 19 no PhotoCraft.\n\nAmbos mantiveram a imagem intacta em PNG e PSD. Eram camadas de imagem simples, então o resultado não diz nada sobre editar texto ou efeitos depois."
+    },
+    "cmp:photoshop:add[0].method": {
+      "h": "e227e061788d",
+      "t": "Em 26 de dezembro de 2026, executamos o GIMP 3.2.2 e o PhotoCraft 0.24.6 para a web no Chromium 156.0.8078.159 em um computador Linux com uma NVIDIA L4. Todos os pixels corresponderam no PNG, na prévia do PSD e nas três camadas raster. Depois de dois treinos para cada um, alternamos qual aplicativo ia primeiro em três rodadas e pegamos o tempo mediano de cada tarefa. Cronometramos a abertura do botão Abrir até a última atualização da tela, incluindo o aviso de memória do PhotoCraft. Cronometramos cada exportação do comando até a última alteração no arquivo, incluindo as caixas de diálogo. O GIMP informou que seu carregador de imagens Glycin foi executado sem seu próprio sandbox durante a exportação. Isso pode ter economizado algum tempo do GIMP. Ambos os aplicativos foram executados offline."
+    },
+    "cmp:photoshop:add[0].gn[GIMP]": {
+      "h": "dabc93224daa",
+      "t": "Cronometramos o GIMP em comparação com a versão web do PhotoCraft no Linux. O Photoshop não participou deste teste."
+    },
     "cmp:photoshop:qa[0][0]": {
       "h": "3000c23fa363",
-      "t": "Posso enviar um PSD do PhotoCraft de volta para alguém usando o Photoshop?"
+      "t": "Posso enviar um PSD do PhotoCraft de volta para alguém que usa o Photoshop?"
     },
     "cmp:photoshop:qa[0][1]": {
       "h": "3e98d5f3e3e2",
-      "t": "**Sim, para a revisão que testamos.** No app para Mac do PhotoCraft, alteramos o nome da cidade em um pôster e salvamos um PSD. O Photoshop ainda conseguiu editar o texto. Se seu cliente precisar substituir uma foto dentro de um Objeto Inteligente, teste isso separadamente antes de decidir pela troca."
+      "t": "**Sim, para a revisão que testamos.** No aplicativo do PhotoCraft para Mac, mudamos o nome da cidade em um cartaz e salvamos um PSD. O Photoshop ainda conseguia editar o texto. Se o seu cliente precisar substituir uma foto dentro de um Smart Object, teste isso separadamente antes de migrar de vez."
     },
     "cmp:photoshop:qa[0][2]": {
       "h": "c4a99c2c2b9e",
@@ -670,7 +706,7 @@
     },
     "cmp:photoshop:qa[1][1]": {
       "h": "8c99ad23a86c",
-      "t": "**Nem o PhotoCraft nem o Compositor cobrem todos os fluxos de trabalho do Photoshop.** Por exemplo, o PhotoCraft não consegue executar painéis UXP do Photoshop, e o Compositor transforma Objetos Inteligentes importados em pixels. Se você depende de um plug-in específico ou de um mockup reutilizável, essa é a primeira coisa a verificar."
+      "t": "**Nem o PhotoCraft nem o Compositor cobrem todos os fluxos de trabalho do Photoshop.** Por exemplo, o PhotoCraft não consegue executar os painéis UXP do Photoshop, e o Compositor transforma Smart Objects importados em pixels. Se você depende de um plug-in específico ou de um mockup reutilizável, é isso que deve verificar primeiro."
     },
     "cmp:photoshop:qa[1][2]": {
       "h": "4ed20bc1fbf3",
@@ -682,7 +718,7 @@
     },
     "cmp:photoshop:qa[2][1]": {
       "h": "4e6d406cc7bd",
-      "t": "**Salve o projeto .comp para revisões futuras.** O Compositor exporta texto como pixels em um PSD. Se alguém da sua equipe precisar reescrever o título no Photoshop, mantenha uma versão do Photoshop com uma camada de texto editável."
+      "t": "**Salve o projeto .comp para revisões futuras.** O Compositor exporta o texto como pixels em um PSD. Se alguém da sua equipe precisar reescrever o título no Photoshop, mantenha uma versão no Photoshop com uma camada de texto editável."
     },
     "cmp:photoshop:qa[2][2]": {
       "h": "6e400aba60d1",
@@ -698,7 +734,7 @@
     },
     "cmp:photoshop:qa[3][2]": {
       "h": "3d0b3e78297c",
-      "t": "Inspecione as diferenças de pixels"
+      "t": "Examine as diferenças de pixel"
     },
     "cmp:photoshop:qa[4][0]": {
       "h": "65dfaedfe3ba",
@@ -706,7 +742,7 @@
     },
     "cmp:photoshop:qa[4][1]": {
       "h": "ad973a4f6d36",
-      "t": "**Algumas ações precisam de ajustes.** O PhotoCraft para em uma etapa que não consegue executar e informa o nome dessa etapa. Teste sua ação em uma cópia de uma foto antes de aplicá-la a um ensaio inteiro."
+      "t": "**Algumas ações precisam de ajustes.** O PhotoCraft para na etapa que não consegue executar e nomeia essa etapa. Teste sua ação em uma cópia de uma foto antes de aplicá-la a um ensaio inteiro."
     },
     "cmp:photoshop:qa[4][2]": {
       "h": "5e500dbb9da0",

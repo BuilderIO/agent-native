@@ -81,8 +81,8 @@
       "t": "El sitio web de Superhuman"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "961811936345",
-      "t": "Thunderbird es una aplicación de correo gratuita para ordenador de Mozilla que **funciona con Gmail y Microsoft 365 y guarda copias sin conexión**."
+      "h": "12ef13b151f9",
+      "t": "Thunderbird es una aplicación gratuita de correo para escritorio, de Mozilla, que **funciona con Gmail y Microsoft 365 y guarda copias sin conexión**. En el clip, Order ya está en Quick Filter con 24 mensajes inventados seleccionados, y Tag 1 Important tiñe de rojo a mano las filas seleccionadas. Remove All Tags borra entonces todas las etiquetas de la selección: es una ayuda para ordenar, no una regla automática."
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -208,10 +208,6 @@
       "h": "a60452741c15",
       "t": "Sitio web de Superhuman"
     },
-    "alt:superhuman:app:mail.rev.qa[1].sources[1]": {
-      "h": "59ff769a3501",
-      "t": "La política de privacidad de Agent-Native"
-    },
     "alt:superhuman:out:thunderbird.action": {
       "h": "1f8ceab721eb",
       "t": "Visita Thunderbird"
@@ -245,8 +241,8 @@
       "t": "**Pruebe primero Thunderbird** si quiere una aplicación gratuita para ordenador que funcione sin conexión, reúna varias cuentas en una sola bandeja de entrada o tenga que conectarse a Microsoft 365.\n\n**Pruebe Agent-Native Mail junto con su aplicación actual** si usa Gmail y quiere gestionar el correo con el teclado, usar pestañas divididas, posponer y obtener resúmenes de IA en un navegador sin pagar una cuota mensual.\n\n**Siga con Superhuman** si depende de su rapidez, los recordatorios de seguimiento, las confirmaciones de lectura o la compatibilidad con iPhone y el modo sin conexión en un mismo lugar."
     },
     "cmp:superhuman:method": {
-      "h": "ee8673ca8f82",
-      "t": "La información sobre Superhuman procede de sus planes, páginas de ayuda y foro de la comunidad; no la hemos usado. Esta página trata sobre la nueva aplicación web Agent-Native Mail. Revisamos su código público en templates/mail, su ficha en Apps & Mods y las imágenes publicadas de sus mods. Marcamos como desconocido todo lo que no pudimos confirmar. No puntuamos las funciones de una aplicación cuando las incógnitas podrían cambiar su nota. Creamos Agent-Native Mail. La información sobre Thunderbird procede de su código público y sus fechas de lanzamiento. Para las imágenes, abrimos Thunderbird 153.9, su versión de soporte a largo plazo, en Linux con correos y eventos ficticios. No conectamos ninguna cuenta ni probamos sus funciones. Las fuentes de las opiniones de los usuarios de cada aplicación se indican junto a sus informes. Para obtener una nota de opiniones de los usuarios hacen falta 10 informes. La compatibilidad no se aplica aquí. Las tres aplicaciones abren el mismo buzón y ninguna tiene un formato de archivo propio que otra aplicación pueda abrir. Excluimos la búsqueda de correo y los archivos adjuntos de la tabla de funciones porque no pudimos comprobarlos en Superhuman."
+      "h": "ff3c01b412b3",
+      "t": "Las respuestas de Superhuman proceden de sus planes y páginas de ayuda y su foro de comunidad, y no la hemos usado. Esta página cubre la app web más reciente Agent-Native Mail. Comprobamos su código público en templates/mail, su ficha en Apps & Mods e imágenes de mods publicadas. Todo lo que no pudimos confirmar se marca como desconocido. No calificamos las funciones de una app mientras las desconocidas puedan cambiar su nota. Nosotros creamos Agent-Native Mail. Las respuestas de Thunderbird proceden de su código público y fechas de versión. Para las imágenes, abrimos Thunderbird 153.9, su versión de soporte prolongado, en Linux con correo y eventos inventados. No conectamos ninguna cuenta ni probamos sus funciones. Las fuentes de comentarios de usuarios de cada app se enumeran con sus informes. Una nota de comentarios de usuarios necesita 10 informes. Compatibilidad aquí significa abrir archivos de correo guardados (.eml y .mbox). Las tres apps pueden funcionar con el mismo buzón de Gmail, así que solo importa si conservas el correo como archivos. Dejamos fuera de la tabla de funciones buscar correo y adjuntar archivos, porque no pudimos comprobarlo en Superhuman."
     },
     "cmp:superhuman:row:accounts.note": {
       "h": "0e247720e8b3",
@@ -449,8 +445,8 @@
       "t": "No probado"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
-      "h": "66cf4d9d547e",
-      "t": "No hemos verificado las 10 opiniones de primera mano necesarias para puntuar las opiniones de los usuarios de Agent-Native Mail."
+      "h": "512665d5a966",
+      "t": "No encontramos ningún informe reciente de primera mano sobre Agent-Native Mail de personas ajenas al equipo de Agent-Native. Una nota necesita 10."
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -563,6 +559,18 @@
     "cmp:superhuman:qa[5][2]": {
       "h": "d2c7840ab219",
       "t": "Hilo de la comunidad de Superhuman"
+    },
+    "cmp:superhuman:speed[Thunderbird]": {
+      "h": "a5953d12c308",
+      "t": "Thunderbird obtuvo su calificación de velocidad en nuestra prueba con MailCraft. Superhuman no participó en esa prueba. Cronometramos MailCraft y Thunderbird en Linux, solo el uno frente al otro, con 100,000 mensajes inventados en una carpeta local. Cronometramos la aplicación de escritorio de MailCraft, no la edición web que instala Get. La búsqueda de Thunderbird fue su Filtro rápido. Si contáramos solo hasta que aparecen los resultados por primera vez, Thunderbird seguiría obteniendo una D."
+    },
+    "alt:superhuman:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "Thunderbird con una carpeta inventada llamada Orders. Order ya está en Quick Filter y hay 24 mensajes seleccionados. Tag 1 Important tiñe de rojo las filas seleccionadas, y luego Remove All Tags borra todas las etiquetas de la selección y restaura las filas azules."
+    },
+    "alt:superhuman:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Clip de Thunderbird: nuestra grabación de una carpeta inventada llamada Orders, sin mensajes reales."
     }
   }
 }

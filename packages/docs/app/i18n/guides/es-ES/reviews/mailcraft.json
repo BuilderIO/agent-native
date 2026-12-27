@@ -13,24 +13,24 @@
       "t": "Una alternativa gratuita a Microsoft Outlook para correo y calendarios"
     },
     "rev:mailcraft:reason": {
-      "h": "b4cb95f04064",
-      "t": "**Pruebe el diseño clásico de Outlook en Apps & Mods.** Para abrir un archivo .pst o conectar su cuenta de trabajo de Microsoft 365, descargue la app de escritorio de MailCraft y compruebe que puede iniciar sesión y enviar correo."
+      "h": "cd30eca1adc9",
+      "t": "**Prueba el diseño clásico de Outlook en Apps & Mods.** En un Mac, Get crea la edición para Mac, que puede copiar tu buzón del navegador cuando tú lo eliges. Para conectar una cuenta laboral de Microsoft 365, descarga la aplicación de escritorio de MailCraft y comprueba tú mismo el inicio de sesión y el envío; no hemos probado una cuenta real en la edición para Mac."
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
       "t": "¿MailCraft se parece a Outlook?"
     },
     "rev:mailcraft:body": {
-      "h": "a7fd006a645a",
-      "t": "**Los creadores de MailCraft muestran una vista familiar para quienes hayan usado el Outlook clásico.** La versión de Agent-Native abre un buzón de muestra con esa disposición para que puedas probarla.\n\nTambién puedes abrir correos guardados como archivos .eml o .mbox."
+      "h": "9364ac94bfb8",
+      "t": "**Los creadores de MailCraft muestran una vista familiar para cualquiera que haya usado Outlook clásico.** La edición para navegador abre un buzón de ejemplo con ese diseño, para que puedas probar la organización.\n\nEl correo guardado como archivos .eml o .mbox también se abre en ella. En un Mac, los usuarios actuales conservan su correo del navegador y eligen **Get MailCraft for Mac** en Desktop. Guarda los borradores abiertos y sal de la edición para Mac antes de elegir **Bring my mail** para copiar un buzón (32 MB por buzón)."
     },
     "rev:mailcraft:result": {
       "h": "554ea232c79c",
       "t": "**MailCraft es gratis y puedes conservar tu dirección y tu proveedor.** MailCraft for Business ofrece implementación de pago y asistencia para organizaciones. Si ya pagas por el buzón, seguirás pagando lo mismo."
     },
     "rev:mailcraft:snag": {
-      "h": "5fc73cb9046b",
-      "t": "La versión que se instala con Get solo abre correos de muestra y archivos .eml o .mbox. Para usar tu propia cuenta, descarga la aplicación de escritorio."
+      "h": "576da1dbd71d",
+      "t": "En un Mac, Get crea la edición para Mac; no hemos probado cuentas reales en ella. En otros casos, Get instala la edición para navegador, que solo abre correo de ejemplo y archivos .eml o .mbox."
     },
     "rev:mailcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,20 +41,20 @@
       "t": "**La aplicación de escritorio de MailCraft parece especialmente útil para gestionar varias bandejas de entrada en Linux.** Sus creadores describen una lista combinada, reglas e importación de archivos de Outlook.\n\nAntes de pasar una cuenta del trabajo, comprueba dos cosas. MailCraft no puede abrir ni guardar archivos adjuntos de mensajes cifrados y tampoco puede reservar salas de reuniones."
     },
     "rev:mailcraft:takeaway": {
-      "h": "baa8258b07c6",
-      "t": "**Prueba MailCraft si echas de menos el Outlook clásico o quieres una aplicación de correo de escritorio para Linux.** En la aplicación de escritorio de MailCraft, empieza con una cuenta y envíate un mensaje.\n\nSi usas Microsoft 365, responde también a una invitación a una reunión. Mantén Outlook instalado mientras compruebas que tu cuenta funciona.\n\n**Sigue con Outlook si dependes de Quick Steps o tu empresa no aprueba otra aplicación de correo.**"
+      "h": "6bcb7557fd6b",
+      "t": "**Prueba MailCraft si echas de menos Outlook clásico o quieres una aplicación de correo de escritorio en Linux.** En un Mac, Get crea la edición para Mac; guarda los borradores abiertos antes de copiar tu buzón del navegador en ella. En la aplicación de escritorio de MailCraft, empieza con una cuenta y envíate un mensaje.\n\nSi usas Microsoft 365, responde también a una invitación a una reunión. Mantén Outlook instalado mientras compruebas que tu cuenta funciona.\n\n**Quédate con Outlook si dependes de Quick Steps o si tu empresa no aprueba otra aplicación de correo.**"
     },
     "rev:mailcraft:feedback": {
-      "h": "8e7de82b07d4",
-      "t": "Usamos la documentación de MailCraft, las notas de publicación y la lista de problemas conocidos, junto con informes de personas que lo usan. En la versión 0.17.1 de Agent-Native, elegimos el comando de importación de .pst. MailCraft indicó que el navegador no podía importar el archivo. No seleccionamos ningún archivo ni conectamos ninguna cuenta.\n\nAparte de la velocidad, que medimos en Linux, nuestra información sobre la aplicación de escritorio procede de la documentación de MailCraft. Para Outlook, usamos páginas de Microsoft registradas hasta el 21 de diciembre de 2026. En Outlook para Mac 16.118, comprobamos los comandos de menú en inglés y las opciones de cuenta en los archivos de la aplicación. No conectamos ningún buzón, enviamos mensajes ni reservamos salas. Los informes del propio gestor de problemas de MailCraft no cuentan para la nota, porque la gente acude allí cuando algo falla. Quienes crean MailCraft son independientes de nosotros, pero hicimos los dos mods para la aplicación. Las citas de incidencias de GitHub que se muestran aquí no se incluyen en el recuento de informes de usuarios."
+      "h": "17f979e51df5",
+      "t": "Usamos la documentación de MailCraft, sus notas de versión y su lista de problemas conocidos, junto con informes de personas que lo utilizan. En la edición para navegador, 0.17.1, elegimos el comando de importación de .pst. MailCraft dijo que el navegador no podía importar el archivo. No seleccionamos ningún archivo ni conectamos ninguna cuenta.\n\nAparte de su velocidad, que cronometramos en Linux, nuestra información sobre la aplicación de escritorio procede de la documentación de MailCraft. Usamos páginas de Microsoft registradas hasta el 21 de diciembre de 2026 para Outlook. Para Outlook para Mac 16.118, comprobamos los comandos de menú en inglés y las opciones de cuenta en los archivos de la aplicación. No conectamos ningún buzón, enviamos mensajes ni reservamos salas. Los informes del propio registro de problemas de MailCraft no cuentan para ninguna nota, porque la gente acude allí cuando algo se rompe. Los creadores de MailCraft son independientes de nosotros, pero hicimos los dos mods para ella. Las citas de issues de GitHub que se muestran aquí no están incluidas en el recuento de informes de usuarios."
     },
     "rev:mailcraft:desc": {
       "h": "0f149eabaa79",
       "t": "MailCraft es una aplicación gratuita de correo y calendario con el aspecto del Outlook clásico. La aplicación de escritorio puede importar archivos .pst, pero no puede volver a exportarlos."
     },
     "rev:mailcraft:v.intro": {
-      "h": "5e230f026091",
-      "t": "**Hay dos versiones, y la que elijas decide si puedes abrir tu bandeja de entrada real.** Get instala la que abre correo de muestra y archivos .eml y .mbox guardados; la aplicación de escritorio se conecta a tu cuenta."
+      "h": "f456aca784b0",
+      "t": "**MailCraft trae de vuelta el diseño clásico de Outlook, gratis.** La pregunta más importante es si puede gestionar tu propio correo y tu cuenta laboral."
     },
     "rev:mailcraft:v.good[0]": {
       "h": "8e7b1da014df",
@@ -69,8 +69,8 @@
       "t": "**La aplicación de escritorio le ayuda a organizar reuniones.** Con una cuenta de trabajo de Microsoft 365, puede consultar cuándo están disponibles sus compañeros, invitarlos, añadir un enlace de Teams, hacer seguimiento de las respuestas y proponer otra hora, pero no puede reservar una sala, así que pruebe primero con una invitación."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "e329d9657eb8",
-      "t": "**Hay dos versiones.** La versión que instala Get abre correos de muestra y archivos .eml o .mbox guardados en este ordenador, pero no puede conectarse a una bandeja de entrada activa ni enviar correo. La aplicación de escritorio es compatible con archivos de Outlook y cuentas profesionales de Microsoft 365."
+      "h": "68caf366adbf",
+      "t": "**En un Mac, Get crea una edición nativa; en otros casos es la de navegador.** La edición para navegador abre correo de ejemplo y archivos .eml o .mbox guardados en este ordenador, pero no puede conectarse a una bandeja de entrada activa ni enviar correo. No hemos probado cuentas reales en la edición para Mac, y desinstalarla elimina el correo que guarda en tu Mac."
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "1dfdcb75a09d",
@@ -89,24 +89,12 @@
       "t": "La bandeja de entrada de MailCraft con la cinta completa abierta, las carpetas a la izquierda y un mensaje a la derecha"
     },
     "rev:mailcraft:slides[0].alt": {
-      "h": "574a3d03d394",
-      "t": "Una semana de reuniones ficticias en el calendario de MailCraft"
+      "h": "fbf4ec8f5918",
+      "t": "Se está desplazando la bandeja de entrada de demostración integrada de MailCraft 0.17.1. La grabación está acelerada y muestra un puntero."
     },
     "rev:mailcraft:slides[1].alt": {
-      "h": "fbf4ec8f5918",
-      "t": "Bandeja de entrada de demostración integrada de MailCraft 0.17.1 mientras se desplaza. La grabación está acelerada y muestra un puntero."
-    },
-    "rev:mailcraft:slides[1].caption": {
-      "h": "6af48e7875d6",
-      "t": "La bandeja de entrada de demostración integrada, no un buzón real."
-    },
-    "rev:mailcraft:slides[1].clip.alt": {
-      "h": "fbf4ec8f5918",
-      "t": "Bandeja de entrada de demostración integrada de MailCraft 0.17.1 mientras se desplaza. La grabación está acelerada y muestra un puntero."
-    },
-    "rev:mailcraft:slides[1].clip.caption": {
-      "h": "6af48e7875d6",
-      "t": "La bandeja de entrada de demostración integrada, no un buzón real."
+      "h": "574a3d03d394",
+      "t": "Una semana de reuniones inventadas en el calendario de MailCraft"
     },
     "rev:mailcraft:perf": {
       "h": "37bb48823a12",
@@ -145,8 +133,8 @@
       "t": "Solo archivos locales"
     },
     "rev:mailcraft:compat.table.row[0].c[1]": {
-      "h": "bfb84d73dc97",
-      "t": "La versión de Agent-Native puede abrir archivos de correo .eml y .mbox guardados en este ordenador. **No puede conectarse a una bandeja de entrada activa, enviar ni recibir correo**, ni abrir archivos .pst; para eso necesita la aplicación de escritorio."
+      "h": "c39aa5f75bf8",
+      "t": "La edición para navegador puede abrir archivos de correo .eml y .mbox guardados en este ordenador. **No puede conectarse a una bandeja de entrada activa, enviar ni recibir correo** ni abrir archivos .pst; para eso hace falta la aplicación de escritorio."
     },
     "rev:mailcraft:compat.table.row[1].c[0]": {
       "h": "050c33dcf070",
@@ -199,10 +187,6 @@
     "rev:mailcraft:story:meetings.b[1].t[0]": {
       "h": "b91b3d2b786c",
       "t": "La aplicación te pregunta antes de enviar actualizaciones o cancelaciones. No lo hemos probado, así que primero haz la prueba con una invitación a un compañero."
-    },
-    "rev:mailcraft:story:meetings.b[2].t[0]": {
-      "h": "c67a989334b5",
-      "t": "Si tiene una cuenta personal de Outlook.com, siga usando Outlook. Es posible que las invitaciones, las respuestas y las cancelaciones nunca lleguen."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -445,12 +429,12 @@
       "t": "Outlook para Mac admite S/MIME con un certificado. La aplicación de escritorio de MailCraft puede firmar y cifrar el correo, pero todavía no puede abrir ni guardar los archivos adjuntos de un mensaje cifrado."
     },
     "rev:mailcraft:note:pst": {
-      "h": "fd18eb3ce22f",
-      "t": "Outlook para Mac ofrece un comando de importación para archivos .pst de Windows. La aplicación de escritorio de MailCraft importa el archivo, pero no puede guardar uno. La versión Agent-Native no puede importarlo."
+      "h": "8c32a0e6e498",
+      "t": "Outlook para Mac ofrece un comando de importación para archivos .pst de Windows. La aplicación de escritorio de MailCraft importa el archivo pero no puede guardar uno. La edición para navegador no puede importarlo."
     },
     "rev:mailcraft:note:m365": {
-      "h": "2498b3e33ec8",
-      "t": "La aplicación de escritorio de MailCraft puede conectarse, aunque quizá su empresa tenga que aprobarlo primero. La versión Agent-Native no puede."
+      "h": "3ced2d55aa3e",
+      "t": "La aplicación de escritorio de MailCraft puede conectarse a ella, aunque tu empresa puede necesitar aprobarlo primero. La edición para navegador no puede."
     },
     "rev:mailcraft:note:outlook-com": {
       "h": "aca136cb2fb1",
@@ -463,6 +447,18 @@
     "rev:mailcraft:note:linux": {
       "h": "2d77f7847038",
       "t": "En Linux, use Outlook en un navegador. La aplicación no oficial para Linux integra la versión web. MailCraft tiene su propia aplicación para Linux."
+    },
+    "rev:mailcraft:slides[0].caption": {
+      "h": "6af48e7875d6",
+      "t": "La bandeja de entrada de demostración integrada, no un buzón real."
+    },
+    "rev:mailcraft:slides[0].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "Se está desplazando la bandeja de entrada de demostración integrada de MailCraft 0.17.1. La grabación está acelerada y muestra un puntero."
+    },
+    "rev:mailcraft:slides[0].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "La bandeja de entrada de demostración integrada, no un buzón real."
     }
   }
 }

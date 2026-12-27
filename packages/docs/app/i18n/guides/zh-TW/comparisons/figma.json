@@ -265,12 +265,12 @@
       "t": "OpenPencil 畫布上並排顯示三個設計：展覽節目冊、海報和票券，三者都使用葛飾北齋的富士山版畫。右側有選用的 Export sets 模組，提供 PNG 1×、2×、3× 和 SVG 按鈕。"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "1618cde744e9",
-      "t": "OpenPencil 裡一張自製的週末渡輪卡。橘色的登船徽章變藍，又復原成橘色，然後徽章與標籤被拖到右邊再拖回來。"
+      "h": "621c5cce1b39",
+      "t": "OpenPencil 中一張虛構的 Weekend ferry 卡片。橘色的 Boarding 徽章及其標籤被拖到右邊，越過 Book seats 按鈕，再拖回起始位置。"
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "1618cde744e9",
-      "t": "OpenPencil 裡一張自製的週末渡輪卡。橘色的登船徽章變藍，又復原成橘色，然後徽章與標籤被拖到右邊再拖回來。"
+      "h": "621c5cce1b39",
+      "t": "OpenPencil 中一張虛構的 Weekend ferry 卡片。橘色的 Boarding 徽章及其標籤被拖到右邊，越過 Book seats 按鈕，再拖回起始位置。"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
       "h": "0bf34024dfb1",
@@ -541,20 +541,20 @@
       "t": "適合想使用開源設計伺服器和原型的團隊"
     },
     "orig:figma:perf.summary": {
-      "h": "366dd32ef431",
-      "t": "如果您整天都在切換大型檔案，**用 FigCraft 開啟檔案最省時間**。我們的設計在 FigCraft 中約 1.5 秒開啟，在 OpenPencil 中則需 12.6 秒。\n\nFigCraft 複製頁面的速度也較快，但匯出 PNG 的差距較小。這次測試沒有包含 Figma 和 Agent-Native Design。"
+      "h": "6799b1c35d63",
+      "t": "**FigCraft 在三項作業中都是最快的。** 在 FigCraft 中開啟設計花了 1.6 秒，Agent-Native Design 花了 8.6 秒，OpenPencil 花了 12.7 秒。\n\n複製 70 個物件在 FigCraft 中花了 0.6 秒，在 OpenPencil 中花了 4.5 秒，在我們製作的 Agent-Native Design 中花了 21.8 秒。匯出 PNG 的差距較小，介於 1.3 秒到 2 秒之間。\n\nDesign 在畫完副本時就已經儲存了全部 70 個副本。之後手動儲存還需要額外 7.5 秒（FigCraft）和 14.2 秒（OpenPencil），這裡包含我們在儲存視窗中的選擇。"
     },
     "orig:figma:perf.scope": {
-      "h": "4caf44f3fb55",
-      "t": "同一個設計執行三項工作的中位時間 · 2026 年 12 月 25 日"
+      "h": "a79e53c3fd9d",
+      "t": "一份設計的三項作業中位數時間 · 2026 年 12 月 26 日"
     },
     "orig:figma:perf.method": {
-      "h": "c44c71bc7fdc",
-      "t": "2026 年 12 月 25 日，我們在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上，離線測試 OpenPencil 0.18.0（Mac 應用程式）和 FigCraft 0.20.0（在 Chrome 159 中）。測試使用一個含有 9,704 個圖層和 36 張圖片的設計，因此小型檔案的速度可能較接近。FigCraft 從本機副本執行，所以計時不包含載入網頁應用程式的時間。每個應用程式各執行每項工作三次。OpenPencil 的開啟時間差距很大，因此兩個應用程式都多開啟了兩次設計。採用中間的那次時間。每個應用程式每項工作可獲得 0.1 秒，不扣分。"
+      "h": "e28a55358de8",
+      "t": "2026 年 12 月 26 日，我們在本機的 Chrome 159 中執行 FigCraft 0.20.0 和 Agent-Native Design（a1d352b14d74），並以 Mac 應用程式形式執行 OpenPencil 0.18.0。三者都在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上離線執行。我們另外加入了 Design 匯出 PNG 所需的瀏覽器元件。這些時間不包含載入網頁版應用程式的時間。\n\n這是一份含有 9,704 個圖層和 36 張圖片的設計。檔案較小時，感覺可能接近得多。我們在每項作業中採用三個時間的中間值，並給予每項作業十分之一秒的寬限。Figma 沒有參與這次測試。\n\n開啟時間從交出檔案開始計算，直到能看到全部 70 個可見物件為止。我們包含在 Design 中等待 Fit 的時間、在 FigCraft 中關閉匯入報告的時間，以及在 OpenPencil 中隱藏面板的時間。開啟過程中，FigCraft 的圖片出現時間相差最多達到 0.84 秒。以最早可能完成的時間計算，三個等級都不變。\n\n複製時，我們先移除五個隱藏物件，並解除其餘物件的鎖定。我們從執行 Cmd+D 開始計時，直到副本畫好並可使用為止，然後檢查儲存的檔案。Design 移動了視圖，導致部分副本不在畫面外。在以 2% 縮放重新開啟畫板時，部分物件看起來是空白的，直到我們選取全部 140 個物件為止。在兩次較早的本機測試中，Design 版本 7b3da0bac267 只儲存了 70 個副本中的 58 個和 57 個。新版本每次都儲存了全部 70 個副本。\n\n匯出時，我們加入等待匯出視窗的時間和等待完成的 PNG 的時間。OpenPencil 回報有五種字型樣式缺少或被取代。FigCraft 近似處理了部分線條樣式和濾鏡，並且沒有畫出匯出畫框外的兩個小型光暈。"
     },
     "orig:figma:perf.limits": {
-      "h": "3a7538203c91",
-      "t": "開啟時間從交付檔案（19.6 MB、36 張圖片）開始計算，直到頁面完整繪製完成。複製時間從按下 Cmd+D 開始，直到兩份副本都繪製完成且視窗內容不再變動。匯出時間是兩段等待時間的總和：從按下 Export 到應用程式的匯出視窗出現，以及從按下儲存到檔案寫入完成。OpenPencil 第一次開啟花了 15.8 秒，之後四次為 12.4 到 12.7 秒。OpenPencil 以其他字型取代了 Mac 上沒有的五種字型。FigCraft 近似呈現了部分向量線條樣式和圖片濾鏡。這份設計的 75 個物件中有五個是隱藏物件。OpenPencil 也會複製這些物件，FigCraft 則不會。FigCraft 也會略過 23 個鎖定物件，因此我們先在計時範圍外解除鎖定。一位獨立檢查者比較了兩個應用程式的整頁圖片和五個框架圖片，且不知道任何計時結果。從圖片來看，沒有內容遺失。我們根據視窗截圖計時。開啟檔案期間，FigCraft 的截圖出現時間相差最多 0.9 秒，因此實際完成時間可能比記錄時間稍早。即使按照最早可能的時間計算，兩個評等也不變。不論排除哪一輪單次測試，FigCraft 在三項工作中都較快，兩個評等也不變。我們確認操作前應用程式位於最前方，但沒有全程錄影，因此可能沒注意到短暫的干擾。"
+      "h": "eef2ac39e4b0",
+      "t": "我們在一台 Mac 上測試了一份設計。FigCraft 和 Agent-Native Design 在 Chrome 中本機執行，OpenPencil 則以 Mac 應用程式形式執行。我們沒有計時 Figma。"
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -705,12 +705,12 @@
       "t": "Open Source Design 論壇，2026"
     },
     "cmp:figma:trial.summary": {
-      "h": "366dd32ef431",
-      "t": "如果您整天都在切換大型檔案，**FigCraft 開啟檔案時最省時間**。我們的設計在 FigCraft 中約 1.5 秒開啟，在 OpenPencil 中則需 12.6 秒。\n\nFigCraft 複製頁面的速度也比較快，但匯出 PNG 時差距較小。這次測試沒有納入 Figma 和 Agent-Native Design。"
+      "h": "6799b1c35d63",
+      "t": "**FigCraft 在三項作業中都是最快的。** 在 FigCraft 中開啟設計花了 1.6 秒，Agent-Native Design 花了 8.6 秒，OpenPencil 花了 12.7 秒。\n\n複製 70 個物件在 FigCraft 中花了 0.6 秒，在 OpenPencil 中花了 4.5 秒，在我們製作的 Agent-Native Design 中花了 21.8 秒。匯出 PNG 的差距較小，介於 1.3 秒到 2 秒之間。\n\nDesign 在畫完副本時就已經儲存了全部 70 個副本。之後手動儲存還需要額外 7.5 秒（FigCraft）和 14.2 秒（OpenPencil），這裡包含我們在儲存視窗中的選擇。"
     },
     "cmp:figma:trial.method": {
-      "h": "b529d4143ca6",
-      "t": "我們在 Dec 25, 2026，使用同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2），並在未連接網際網路的情況下，為 OpenPencil 0.18.0（Mac 應用程式）和 FigCraft 0.20.0（Chrome 159）計時。測試使用一個包含 9,704 個圖層和 36 張圖片的設計，因此小型檔案的速度差距可能較小。FigCraft 使用本機副本執行，計時不包含載入網頁應用程式的時間。每個應用程式都執行每項工作三次。OpenPencil 的開啟時間差距很大，因此兩個應用程式都再開啟設計兩次；計算時採用中間值。每項工作都會扣除 0.1 秒以內的時間。開啟時間從交付檔案（19.6 MB、36 張圖片）開始計算，直到頁面完全繪製完成。複製時間從按下 Cmd+D 開始，直到兩份副本都繪製完成，且視窗畫面不再變動。匯出時間是兩段等待時間的總和：從按下 Export 到應用程式顯示匯出視窗，以及從按下儲存到檔案寫入完成。OpenPencil 首次開啟耗時 15.8 秒，之後四次為 12.4 到 12.7 秒。OpenPencil 替換了 Mac 上沒有的五種字型。FigCraft 以近似方式呈現部分向量線條樣式和圖片濾鏡。這份設計的 75 個物件中，有五個被隱藏。OpenPencil 也會複製這些物件，FigCraft 則會略過。FigCraft 也會略過 23 個鎖定物件，因此我們在計時前先於測試外將它們解除鎖定。另一位檢視者在不知道計時結果的情況下，比對兩個應用程式的整頁圖片和五個框架圖片。根據圖片顯示，沒有遺漏內容。我們根據視窗截圖計時。FigCraft 開啟檔案時，截圖出現時間最多相差 0.9 秒，因此實際完成時間可能比記錄的時間稍早。以最早可能的時間計算，兩項評級仍相同。無論排除哪一輪，FigCraft 在三項工作中都比較快，兩項評級也都不變。我們在操作前確認應用程式位於前景，但沒有全程錄影，因此短暫中斷可能沒有被察覺。"
+      "h": "e28a55358de8",
+      "t": "2026 年 12 月 26 日，我們在本機的 Chrome 159 中執行 FigCraft 0.20.0 和 Agent-Native Design（a1d352b14d74），並以 Mac 應用程式形式執行 OpenPencil 0.18.0。三者都在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上離線執行。我們另外加入了 Design 匯出 PNG 所需的瀏覽器元件。這些時間不包含載入網頁版應用程式的時間。\n\n這是一份含有 9,704 個圖層和 36 張圖片的設計。檔案較小時，感覺可能接近得多。我們在每項作業中採用三個時間的中間值，並給予每項作業十分之一秒的寬限。Figma 沒有參與這次測試。\n\n開啟時間從交出檔案開始計算，直到能看到全部 70 個可見物件為止。我們包含在 Design 中等待 Fit 的時間、在 FigCraft 中關閉匯入報告的時間，以及在 OpenPencil 中隱藏面板的時間。開啟過程中，FigCraft 的圖片出現時間相差最多達到 0.84 秒。以最早可能完成的時間計算，三個等級都不變。\n\n複製時，我們先移除五個隱藏物件，並解除其餘物件的鎖定。我們從執行 Cmd+D 開始計時，直到副本畫好並可使用為止，然後檢查儲存的檔案。Design 移動了視圖，導致部分副本不在畫面外。在以 2% 縮放重新開啟畫板時，部分物件看起來是空白的，直到我們選取全部 140 個物件為止。在兩次較早的本機測試中，Design 版本 7b3da0bac267 只儲存了 70 個副本中的 58 個和 57 個。新版本每次都儲存了全部 70 個副本。\n\n匯出時，我們加入等待匯出視窗的時間和等待完成的 PNG 的時間。OpenPencil 回報有五種字型樣式缺少或被取代。FigCraft 近似處理了部分線條樣式和濾鏡，並且沒有畫出匯出畫框外的兩個小型光暈。"
     },
     "cmp:figma:qa[0][0]": {
       "h": "a02f05531b88",
@@ -788,14 +788,6 @@
       "h": "feb3d9a7b8e6",
       "t": "OpenPencil 的本機 MCP 伺服器"
     },
-    "gr:alternatives/figma:Agent-Native Design:Performance.s": {
-      "h": "14c0a670aa49",
-      "t": "Agent-Native Design 成功匯出了我們的測試圖片，但在複製 70 個物件時，部分複本未能儲存（第一次嘗試儲存了 70 個中的 58 個，第二次為 57 個）。這導致只有兩項作業可供比較，而速度評等需要三項。"
-    },
-    "gr:alternatives/figma:Agent-Native Design:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評等"
-    },
     "gr:alternatives/figma:Agent-Native Design:User feedback.s": {
       "h": "6c055688d199",
       "t": "我們沒有找到近期由 Agent-Native 團隊以外的使用者分享的第一手體驗。"
@@ -805,20 +797,12 @@
       "t": "回報太少"
     },
     "gr:alternatives/figma:Figma:Performance.s": {
-      "h": "98bfb9f72a50",
-      "t": "我們在未連接網際網路的情況下為 FigCraft 和 OpenPencil 計時。Figma 會在線上儲存檔案，因此計時會包含其伺服器和您的網路連線所需時間。"
+      "h": "75492a9ac3b9",
+      "t": "我們在沒有網際網路連線的情況下計時測量了 FigCraft、OpenPencil 和 Agent-Native Design。Figma 將檔案儲存在線上，因此其時間會包含其伺服器和你的連線時間。"
     },
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "我們查證到的 OpenPencil 設計編輯器第一手使用者意見少於 10 則，因此沒有為使用者回饋評分。"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "回報太少"
     }
   }
 }

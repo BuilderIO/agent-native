@@ -369,20 +369,20 @@
       "t": "Alternativen zu tldraw im Vergleich"
     },
     "orig:tldraw:perf.summary": {
-      "h": "fa984f3323bc",
-      "t": "**Die Geschwindigkeit dürfte kaum ausschlaggebend dafür sein, welchen Editor Sie bevorzugen.** Excalidraw öffnete große Sitzpläne etwas schneller, während tldraw beim Verschieben der Plätze und Rückgängigmachen der Verschiebung schneller war. Beide erhielten die Note A."
+      "h": "919e9cc05505",
+      "t": "**tldraw und Excalidraw fühlten sich beide schnell an.** Keine der beiden Apps brauchte für irgendeine Aufgabe mehr als ein Drittel einer Sekunde. Das Wiederherstellen von 560 gelöschten Bildern dauerte in tldraw 0.31 Sekunden und in Excalidraw 0.08 Sekunden. Allein dieser Unterschied brachte tldraw um eine Note nach hinten. AFFiNE brauchte 3.5 Sekunden, um die Bilder wiederherzustellen, 7 Sekunden, um sie zu verschieben, und 12.1 Sekunden, um sie zu gruppieren."
     },
     "orig:tldraw:perf.scope": {
-      "h": "9f0bf58f3fda",
-      "t": "Median der Gesamtzeit für acht Sitzpläne in drei Durchläufen · 26. Dezember 2026"
+      "h": "d647cce2abdc",
+      "t": "Median aus drei Durchgängen · 26. Dezember 2026"
     },
     "orig:tldraw:perf.method": {
-      "h": "e60d07e3bf4a",
-      "t": "Wir haben tldraw 5.7.0 und Excalidraw 0.18.1 in separate lokale Testseiten eingebunden. Beide liefen offline in Chrome 159.0.8154.113 im Headless-Modus auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Jeder Durchlauf umfasste acht verschiedene Sitzpläne mit jeweils 3,240 Plätzen. Der größte Unterschied zeigte sich beim Verschieben der Plätze: im Durchschnitt etwa 72 Millisekunden pro Sitzplan. Vor dem Test hatten wir vereinbart, Abweichungen von bis zu 100 Millisekunden pro Aktion als gleichwertig zu werten, also bis zu 800 Millisekunden bei acht Aktionen. Für jeden Vorgang addierten wir die acht Wartezeiten und nahmen den mittleren Gesamtwert aus drei Durchläufen."
+      "h": "52fbec5c8f89",
+      "t": "Wir haben die öffentlichen Web-Apps in Chrome 159.0.8154.113 auf einem Mac geöffnet (Apple M4, 16 GB, macOS 27.2.1). Wir blieben abgemeldet und nahmen jeden Tab nach dem Laden offline. In jedem Editor haben wir dieselben 560 kleinen Bilder auf einer Tafel angeordnet, in AFFiNE mit Edgeless. Wir haben drei Runden gefahren und jeweils die mittlere Zeit genommen, wobei wir abwechselnd mit einer anderen App begannen."
     },
     "orig:tldraw:perf.limits": {
-      "h": "25733268b72f",
-      "t": "Wir starteten die Zeitmessung, sobald wir den Sitzplan öffneten, mit dem Ziehen der ausgewählten Plätze begannen oder Undo drückten. Wir stoppten, sobald der gesamte Sitzplan an seinem Platz war und die Seite wieder reagierte. Hänger von mehr als einer Sekunde, die innerhalb der folgenden zwei Sekunden begannen, wurden mitgezählt. Eine zweite KI-Prüfung bewertete alle 144 finalen Bilder, ohne App-Namen oder Zeiten zu sehen, und fand keine Fehler. Diese Ergebnisse zeigen nicht, wie schnell die Websites laden oder wie sich das Zeichnen von Hand oder die Zusammenarbeit anfühlt."
+      "h": "af0b41ea4009",
+      "t": "Wir haben jede Tastenkombination oder jeden Ziehvorgang gestoppt, bis die gesamte Tafel das Ergebnis zeigte und wieder reagierte. Wir haben jedes Bild anhand seines Farbmusters überprüft. Wer innerhalb von 0.10 Sekunden der schnellsten App bei jeder Aufgabe fertig war, erhielt die volle Punktzahl. Kleinere Tafeln können sich in allen drei Apps gleich schnell anfühlen. Das Laden der Seiten, das Zeichnen von Hand und die gemeinsame Arbeit haben wir nicht gestoppt."
     },
     "orig:tldraw:perf.evidence": {
       "h": "807d499e54d6",
@@ -589,24 +589,24 @@
       "t": "Hacker News, 2026"
     },
     "cmp:tldraw:trial.scope": {
-      "h": "9f0bf58f3fda",
-      "t": "Median der Gesamtzeit für acht Diagramme in drei Durchläufen · 26. Dezember 2026"
+      "h": "d647cce2abdc",
+      "t": "Median aus drei Durchgängen · 26. Dezember 2026"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "fa984f3323bc",
-      "t": "**Die Geschwindigkeit wird bei der Wahl Ihres bevorzugten Editors wahrscheinlich keine entscheidende Rolle spielen.** Excalidraw öffnete große Sitzpläne etwas schneller, während sich die Sitzplätze in tldraw schneller verschieben und die Verschiebung rückgängig machen ließ. Beide erhielten die Note A."
+      "h": "919e9cc05505",
+      "t": "**tldraw und Excalidraw fühlten sich beide schnell an.** Keine der beiden Apps brauchte für irgendeine Aufgabe mehr als ein Drittel einer Sekunde. Das Wiederherstellen von 560 gelöschten Bildern dauerte in tldraw 0.31 Sekunden und in Excalidraw 0.08 Sekunden. Allein dieser Unterschied brachte tldraw um eine Note nach hinten. AFFiNE brauchte 3.5 Sekunden, um die Bilder wiederherzustellen, 7 Sekunden, um sie zu verschieben, und 12.1 Sekunden, um sie zu gruppieren."
     },
     "cmp:tldraw:trial.method": {
-      "h": "31eaef9c5223",
-      "t": "Wir haben tldraw 5.7.0 und Excalidraw 0.18.1 in separate lokale Testseiten eingebunden. Beide liefen offline in Headless Chrome 159.0.8154.113 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Jede Testrunde umfasste acht verschiedene Sitzpläne mit jeweils 3,240 Sitzplätzen. Der größte Unterschied zeigte sich beim Verschieben der Sitzplätze und lag im Durchschnitt bei etwa 72 Millisekunden pro Plan. Vor dem Test vereinbarten wir, bis zu 100 Millisekunden pro Aktion oder 800 Millisekunden für acht Aktionen als gleichwertig zu werten. Für jeden Vorgang addierten wir die acht Wartezeiten und nahmen den mittleren Gesamtwert aus drei Testrunden. Die Zeitmessung begann, als wir den Sitzplan öffneten, die ausgewählten Sitzplätze zu verschieben begannen oder auf Rückgängig drückten. Sie endete, sobald der gesamte Plan an seinem Platz war und die Seite wieder reagierte. Jede Blockierung von mehr als einer Sekunde, die innerhalb der nächsten zwei Sekunden begann, wurde mitgezählt. Eine zweite KI-Prüfung bewertete alle 144 fertigen Bilder, ohne die App-Namen oder Zeiten zu kennen, und fand keine Fehler. Diese Ergebnisse sagen nichts darüber aus, wie schnell die Websites laden oder wie sich das Zeichnen von Hand und die gemeinsame Arbeit anfühlen."
+      "h": "3db64b5809f0",
+      "t": "Wir haben die öffentlichen Web-Apps in Chrome 159.0.8154.113 auf einem Mac geöffnet (Apple M4, 16 GB, macOS 27.2.1). Wir blieben abgemeldet und nahmen jeden Tab nach dem Laden offline. In jedem Editor haben wir dieselben 560 kleinen Bilder auf einer Tafel angeordnet, in AFFiNE mit Edgeless. Wir haben drei Runden gefahren und jeweils die mittlere Zeit genommen, wobei wir abwechselnd mit einer anderen App begannen. Wir haben jede Tastenkombination oder jeden Ziehvorgang gestoppt, bis die gesamte Tafel das Ergebnis zeigte und wieder reagierte. Wir haben jedes Bild anhand seines Farbmusters überprüft. Wer innerhalb von 0.10 Sekunden der schnellsten App bei jeder Aufgabe fertig war, erhielt die volle Punktzahl. Kleinere Tafeln können sich in allen drei Apps gleich schnell anfühlen. Das Laden der Seiten, das Zeichnen von Hand und die gemeinsame Arbeit haben wir nicht gestoppt."
     },
     "cmp:tldraw:trial.gn[tldraw]": {
-      "h": "0de84cabd37e",
-      "t": "Diese Bewertungen vergleichen nur die beiden Editoren in unseren eigenen Testseiten. AFFiNE war nicht Teil dieses Tests."
+      "h": "7ba1c703a94c",
+      "t": "Diese Note stammt von einer Tafel mit 560 Bildern in den Web-Apps, offline nach dem Laden."
     },
     "cmp:tldraw:trial.gn[Excalidraw]": {
-      "h": "0de84cabd37e",
-      "t": "Diese Bewertungen vergleichen nur die beiden Editoren in unseren eigenen Testseiten. AFFiNE war nicht Teil dieses Tests."
+      "h": "1fa614ade781",
+      "t": "Diese Note stammt von einer Tafel mit 560 Bildern in den Web-Apps, offline nach dem Laden. Die Rangfolge nutzt unseren Test mit dem Sitzplan."
     },
     "cmp:tldraw:qa[0][0]": {
       "h": "50ba8c8cc116",
@@ -680,14 +680,6 @@
       "h": "2a68f7d87267",
       "t": "So funktionieren AFFiNE-Workspaces"
     },
-    "gr:alternatives/tldraw:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "Die datierten Releases, die wir gefunden haben, decken die Zeichenbibliothek und den kostenpflichtigen Dienst von Excalidraw ab und lassen für die kostenlose Web-App keinen datierten Nachweis."
-    },
-    "gr:alternatives/tldraw:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "Keine datierten Releases"
-    },
     "gr:alternatives/tldraw:tldraw:Compatibility.s": {
       "h": "d5deac8cfaf7",
       "t": "Wir nutzten eigene Boards von tldraw, um Excalidraw zu testen, und haben tldraw selbst dafür nicht bewertet."
@@ -697,20 +689,12 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/tldraw:tldraw:Development.s": {
-      "h": "9d63f72d1652",
-      "t": "Die Release Notes, die wir gefunden haben, decken Werkzeuge für Entwickler ab, sodass sie uns nicht sagen können, wann sich die tldraw-Web-App änderte."
+      "h": "57d1decf663c",
+      "t": "Wir haben Aktualisierungen der Web-App von tldraw in acht Monaten bestätigt. Wir konnten nicht verifizieren, wann Änderungen in den anderen vier die Website erreichten."
     },
     "gr:alternatives/tldraw:tldraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "Keine datierten Releases"
-    },
-    "gr:alternatives/tldraw:AFFiNE:Performance.s": {
-      "h": "e12a24e15c53",
-      "t": "Wir haben zwei Zeichen-Editoren in unseren eigenen Webseiten getestet. Den AFFiNE-Workspace haben wir nicht in diesen Seiten ausgeführt."
-    },
-    "gr:alternatives/tldraw:AFFiNE:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "5f1009f86533",
+      "t": "Kein öffentlicher Eintrag"
     },
     "alt:tldraw:orig.slides[0].alt": {
       "h": "5a64374f2537",
@@ -731,6 +715,22 @@
     "cmp:tldraw:fb[1].q[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "orig:tldraw:perf.short[112758cfd72b]": {
+      "h": "d1abb4983b9a",
+      "t": "Bilder wiederherstellen"
+    },
+    "orig:tldraw:perf.short[e464dca2128f]": {
+      "h": "1b01e2df47cb",
+      "t": "Bilder verschieben"
+    },
+    "orig:tldraw:perf.short[d138e6af4b93]": {
+      "h": "b528e6d6f683",
+      "t": "Bilder gruppieren"
+    },
+    "cmp:tldraw:trial.gn[AFFiNE]": {
+      "h": "7ba1c703a94c",
+      "t": "Diese Note stammt von einer Tafel mit 560 Bildern in den Web-Apps, offline nach dem Laden."
     }
   }
 }

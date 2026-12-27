@@ -85,48 +85,20 @@
       "t": "Kdenlive에서 열린 여행 영상. 왼쪽 위에는 클립이 있고 미리보기에는 눈 덮인 피오르드가 보이며, 타임라인에는 제목, 영상, 음악이 있습니다"
     },
     "rev:kdenlive:slides[0].alt": {
-      "h": "e4c5037343b6",
-      "t": "Kdenlive에 열린 여행 영상 프로젝트. 왼쪽 상단에 클립이 있고, 미리보기에 눈 덮인 피오르드가 보이며, 타임라인에 제목, 영상, 음악이 배치되어 있습니다."
-    },
-    "rev:kdenlive:slides[0].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "가상의 페리 영상에 시간 지정 자막을 넣은 Kdenlive 타임라인."
-    },
-    "rev:kdenlive:slides[1].alt": {
-      "h": "f0029c11d44a",
-      "t": "가상의 페리 클립에 시간 맞춤 자막이 들어간 Kdenlive 타임라인."
-    },
-    "rev:kdenlive:slides[1].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "가상의 페리 클립에 시간 맞춤 자막이 들어간 Kdenlive 타임라인."
-    },
-    "rev:kdenlive:slides[2].alt": {
-      "h": "ec97d2b47e80",
-      "t": "Mac용 Kdenlive에서 두 개의 비디오 트랙에 일몰 클립과 등대 클립이 올라간 화면. 재생 헤드가 타임라인을 따라 움직이는 동안 미리보기에서 등대 불빛이 회전하다가 멈춘 뒤 처음 위치로 돌아갑니다."
-    },
-    "rev:kdenlive:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[3].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "오디오 믹서가 열린 Kdenlive 화면"
-    },
-    "rev:kdenlive:slides[3].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
-    },
-    "rev:kdenlive:slides[4].alt": {
       "h": "b1a9adefe3ee",
       "t": "오디오 믹서가 열린 Kdenlive"
     },
-    "rev:kdenlive:slides[4].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
+    "rev:kdenlive:slides[1].alt": {
+      "h": "e4c5037343b6",
+      "t": "Kdenlive에서 열린 여행 영상. 왼쪽 위에는 클립이 있고 미리보기에는 눈 덮인 피오르드가 보이며, 타임라인에는 제목, 영상, 음악이 있습니다"
     },
-    "rev:kdenlive:slides[4].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+    "rev:kdenlive:slides[2].alt": {
+      "h": "f0029c11d44a",
+      "t": "가상의 페리 클립에 시간 맞춤 자막이 들어간 Kdenlive 타임라인."
+    },
+    "rev:kdenlive:slides[3].alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac에서 Kdenlive로 작업하는 화면입니다. 두 비디오 트랙에 노을 클립과 등대 클립이 있습니다. 재생 헤드가 타임라인을 따라 움직이는 동안 미리보기에서 등대 불빛이 회전했다가 멈추고 시작 위치로 돌아갑니다."
     },
     "rev:kdenlive:method[0][0]": {
       "h": "f362275f2191",
@@ -344,14 +316,6 @@
       "h": "f7bcead39194",
       "t": "**자동 저장에만 의존하지 마세요.** 충돌 복구 기능은 테스트해 보지 않았습니다. 자주 저장하고, 하루 작업을 마칠 때는 프로젝트를 다른 드라이브에 복사해 두세요."
     },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[3].t[0]": {
-      "h": "14d1b67bee89",
-      "t": "**자동 저장만 믿지 마세요.** 충돌 후 복구는 시험하지 않았습니다."
-    },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[4].t[0]": {
-      "h": "d8f6e9b83a6f",
-      "t": "자주 저장하고, 하루 작업을 마칠 때 프로젝트를 다른 드라이브에도 복사하세요."
-    },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
       "h": "20cfaaf45ce3",
       "t": "Kdenlive로 전문적인 색상 보정을 할 수 있나요?"
@@ -431,10 +395,6 @@
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
       "t": "Premiere Pro에서는 한 프레임에서 인물의 윤곽을 잡을 수 있었지만, 샷 전체를 따라 추적하는 기능은 테스트해 보지 않았습니다."
-    },
-    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[4].t[0]": {
-      "h": "db464b947f86",
-      "t": "Premiere Pro에서는 한 프레임에서 사람의 윤곽을 표시할 수 있었지만, 샷 안에서 사람을 추적하는 기능은 시험하지 않았습니다."
     },
     "rev:kdenlive:qa[0][0]": {
       "h": "9b2f3f1b238b",
@@ -621,8 +581,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobe의 공개 개발자 노트에는 새 Premiere 버전이 출시일 없이 나와 있어 월별 업데이트를 집계할 수 없습니다."
+      "h": "dc3402f52085",
+      "t": "Premiere Pro 업데이트가 다섯 달 동안 있었다는 것을 확인했습니다. 2026년 1월, 4월, 6월, 9월, 11월입니다. 나머지 일곱 달의 릴리스 날짜는 찾지 못했습니다."
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.st": {
       "h": "5f1009f86533",
@@ -644,21 +604,9 @@
       "h": "f83d298e6751",
       "t": "등급 산정 안 함"
     },
-    "rev:kdenlive:slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:kdenlive:slides[2].clip.alt": {
-      "h": "ec97d2b47e80",
-      "t": "Mac용 Kdenlive에서 두 개의 비디오 트랙에 일몰 클립과 등대 클립이 올라간 화면. 재생 헤드가 타임라인을 따라 움직이는 동안 미리보기에서 등대 불빛이 회전하다가 멈춘 뒤 처음 위치로 돌아갑니다."
-    },
-    "rev:kdenlive:slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "f0029c11d44a",
+      "t": "가상의 페리 클립에 시간 맞춤 자막이 들어간 Kdenlive 타임라인."
     },
     "hl:kdenlive[0].text": {
       "h": "c94c2a300795",
@@ -683,6 +631,22 @@
     "hl:kdenlive[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:kdenlive:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:kdenlive:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac에서 Kdenlive로 작업하는 화면입니다. 두 비디오 트랙에 노을 클립과 등대 클립이 있습니다. 재생 헤드가 타임라인을 따라 움직이는 동안 미리보기에서 등대 불빛이 회전했다가 멈추고 시작 위치로 돌아갑니다."
     }
   }
 }

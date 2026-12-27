@@ -101,8 +101,8 @@
       "t": "Compositor com o sol movido para a esquerda, atrás do litoral da Riviera"
     },
     "rev:compositor:perf": {
-      "h": "d0aa3c5b962d",
-      "t": "**O Compositor foi mais rápido nas três tarefas no Mac**, com a maior diferença na exportação de um PNG em tamanho real (cerca de 1,6 segundo contra 3,3 no PhotoCraft). A abertura do PSD de 604 MB teve uma diferença menor (cerca de 2,6 segundos contra 3,1), e a gravação do PSD em camadas teve uma diferença ainda menor (cerca de 3,9 segundos contra 4,2).\n\nO PhotoCraft recebeu nota 74,66, um pouco abaixo de B (75), então não dê muita importância à diferença entre as letras. No Compositor, um leve vestígio da janela de abertura ainda estava desaparecendo quando o cronômetro marcou a imagem como pronta. O tempo de abertura pode ter sido até cerca de 53 ms menor do que deveria, e a nota do PhotoCraft poderia então ser B.\n\nOs dois editores mantiveram intactos todos os pixels do PNG, da prévia do PSD e das três camadas rasterizadas. Eram camadas de imagem simples, então o teste não diz nada sobre manter texto, máscaras ou efeitos editáveis.\n\nAinda não terminamos de cronometrar o Photoshop para esta comparação."
+      "h": "ab4735a165b3",
+      "t": "**O Compositor economizou mais tempo nas exportações PNG em tamanho real** no Mac. Um PNG levou cerca de 1.6 segundos no Compositor e 3.3 no PhotoCraft.\n\nAbrir o PSD em camadas e salvá-lo de novo foi mais equilibrado. O Compositor terminou cada tarefa menos de meio segundo à frente do PhotoCraft."
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
@@ -683,6 +683,22 @@
     "gr:reviews/compositor:Compositor:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Poucos relatos"
+    },
+    "hl:compositor[0].text": {
+      "h": "624937724c76",
+      "t": "Em um exemplo impressionante do poder do desenvolvimento open source moderno, pedi a adição de Filter Layers (como adjustment layers, mas para borrões e nitidez) e ela foi adicionada ao app em um dia."
+    },
+    "hl:compositor[0].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "hl:compositor[1].text": {
+      "h": "9671133bbd36",
+      "t": "Parece que o desenvolvedor decidiu especificamente não dar suporte ao Sequoia OS 15.x, então o Compositor não roda no meu iMac M1 no momento, apesar de ser um binário Universal."
+    },
+    "hl:compositor[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily, 2026"
     }
   }
 }

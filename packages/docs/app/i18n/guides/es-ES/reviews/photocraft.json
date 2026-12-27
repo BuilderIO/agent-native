@@ -129,8 +129,8 @@
       "t": "Bucles suaves sobre una onda tenue en Photoshop"
     },
     "rev:photocraft:perf": {
-      "h": "d0aa3c5b962d",
-      "t": "**Compositor fue más rápido en las tres tareas en un Mac**, con la mayor diferencia al exportar un PNG a tamaño completo (aprox. 1.6 segundos frente a 3.3 en PhotoCraft). La apertura del PSD de 604 MB estuvo más reñida (aprox. 2.6 segundos frente a 3.1), y guardar el PSD con capas lo estuvo aún más (aprox. 3.9 segundos frente a 4.2).\n\nPhotoCraft obtuvo 74.66, justo por debajo de una B (75), así que no dé demasiada importancia a la diferencia entre las letras. En Compositor, aún se estaba desvaneciendo un leve rastro del cuadro de diálogo de apertura cuando el temporizador indicó que la imagen estaba lista. El tiempo de apertura podría ser hasta unos 53 ms menor de lo real, y en ese caso PhotoCraft podría obtener una B.\n\nAmbos editores conservaron intactos todos los píxeles del PNG, la vista previa del PSD y las tres capas rasterizadas. Eran capas de imagen sencillas, así que la prueba no indica si el texto, las máscaras o los efectos se pueden seguir editando.\n\nAún no hemos terminado de medir Photoshop para esta comparación."
+      "h": "ab4735a165b3",
+      "t": "**Compositor ahorró más tiempo en las exportaciones PNG a tamaño completo** en el Mac. Un PNG tardó unos 1.6 segundos en Compositor y 3.3 en PhotoCraft.\n\nAbrir el PSD por capas y volver a guardarlo estuvo más reñido. Compositor terminó cada tarea menos de medio segundo antes que PhotoCraft."
     },
     "rev:photocraft:method[0][0]": {
       "h": "36e156d1f184",
@@ -771,6 +771,22 @@
     "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
+    },
+    "hl:photocraft[0].text": {
+      "h": "0e6a6dd56e5a",
+      "t": "…Descargué PhotoCraft… y no he mirado atrás. Es gratis, es familiar y hace todo lo que necesito."
+    },
+    "hl:photocraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:photocraft[1].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraft es muy inestable y se cierra inesperadamente mientras trabajo. Ocurre con más frecuencia cuando selecciono dos capas y las combino."
+    },
+    "hl:photocraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

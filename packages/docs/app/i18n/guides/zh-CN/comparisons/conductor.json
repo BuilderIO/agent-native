@@ -173,12 +173,12 @@
       "t": "Hacker News，2026"
     },
     "alt:conductor:app:t3.rev.q[1].text": {
-      "h": "f778c07dd576",
-      "t": "我用 T3 Code 有一阵子了，之前一直是 Conductor 的重度用户，不过 T3 很出色。"
+      "h": "fcbe264e277e",
+      "t": "我把它安装在我的笔记本电脑上，从手机上设置了 t3 connect 隧道，我可以在任何地方运行笔记本电脑上的多个智能体/线程。"
     },
     "alt:conductor:app:t3.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     },
     "alt:conductor:app:t3.rev.q[2].text": {
       "h": "a9564cbd662d",
@@ -189,12 +189,12 @@
       "t": "Hacker News，2026"
     },
     "alt:conductor:app:t3.rev.q[3].text": {
-      "h": "1a9a4e123864",
-      "t": "我开始用 T3Code 了，但确实很怀念 Conductor 开箱即用的一些功能。"
+      "h": "a33bbf0b2190",
+      "t": "我从 T3Code 迁移出来了，它在技术上非常先进、打磨得也很好，但整个基于线程/PR 的工作流不太适合我，我折腾它很久了"
     },
     "alt:conductor:app:t3.rev.q[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     },
     "alt:conductor:app:t3.rev.qa[0].q": {
       "h": "41a0c52bf37c",
@@ -243,10 +243,6 @@
     "alt:conductor:app:emdash.slides[1].alt": {
       "h": "9b17d6eb8992",
       "t": "Emdash 的任务列表包含一家虚构商店的六项任务，以及每项任务新增和删除的行数"
-    },
-    "alt:conductor:app:emdash.slides[1].caption": {
-      "h": "3320b9ecf858",
-      "t": "这些更改是我们手动完成的，没有使用 AI 智能体。"
     },
     "alt:conductor:app:emdash.rev.intro": {
       "h": "939e10ba2373",
@@ -413,8 +409,8 @@
       "t": "**如果您使用 Windows 或 Linux、携带 Android 手机，或需要在一项任务中处理多个代码仓库，请切换到 T3 Code。**\n\n**如果您希望延续在 Conductor 中的大部分工作方式，请切换到 Emdash。**每项任务都会获得一份独立的项目副本，修改内容和拉取请求都显示在同一个窗口中。它可在 Mac、Windows 和 Linux 上免费使用。\n\n**如果您希望智能体在云端运行，无需维护服务器，或者 Conductor 从任务到合并拉取请求的流程已经符合您的需求，请继续使用 Conductor。**\n\n我们开发的 Agent-Native Desktop 基于 T3 Code 构建。"
     },
     "cmp:conductor:method": {
-      "h": "ea3e6667c0e4",
-      "t": "Conductor 的云端任务得一半分，因为至少需要 Pro 计划。\n\n版本。Conductor 0.107.2、T3 Code 0.1.17 (Beta) 和 Emdash v1.2.24，2026 年 12 月。功能和价格信息取自各产品自己的页面，查阅日期为 2026 年 12 月 24 日。\n\n功能评分。对 13 项功能逐项评分：支持得 1 分，部分支持得半分，不支持得 0 分。Conductor 得 10 分，T3 Code 得 12 分，Emdash 得 9.5 分。Emdash 因没有手机应用和共享聊天、每个项目只能包含一个代码仓库，以及合上笔记本电脑后继续工作需要您自己的远程设备而失分。\n\n兼容性。我们尚未测试同一个项目在各应用中的修改是否能保留。\n\n用户反馈。关于 Conductor 和 T3 Code 的大多数报告来自 Hacker News。如果不计入 Hacker News，Conductor 的 55 条报告中只剩 5 条，不足以评分。对 Conductor 的好评和批评几乎各占一半。一条好评计 1 分，一条褒贬不一的评价计半分。T3 Code 的公开问题列表只收集问题，因此不计入评分。用户反馈评分至少需要 10 条亲身体验报告。\n\n开发情况。过去 12 个完整月份中有公开发布日期的月份数；如果首个版本发布至今不足 12 个月，则统计这期间的所有完整月份。Conductor 在 12 个月中的每个月都发布了版本。T3 Code 在 2026 年 4 月至 11 月这 8 个完整月份中，每个月都发布了一个版本。Emdash 在 2025 年 12 月至 2026 年 11 月这 12 个月中，每个月都发布了稳定版桌面应用。\n\n图片。Conductor 和 T3 Code 的图片均由各自开发者提供，其中一些展示的是虚构项目。两张 Emdash 图片都是我们自己在 Mac 上拍的。图片中的商店是虚构的，所有更改都是我们手动完成的，没有使用智能体。我们没有使用 Conductor 账户，因此有关 Conductor 的内容都不是来自我们的亲自测试。有关 T3 Code 的内容来自其文档和用户。有关 Emdash 的内容来自其文档和代码。\n\n本指南由 Claude 起草、GPT 编辑，Gemini 和 Muse 模型协助整理用户评价。Conductor 现已成为 Meta 的一部分；Meta 也开发 Muse。Anthropic、OpenAI 和 Google 也各自推出了运行编程智能体的应用。"
+      "h": "f51089e26f1f",
+      "t": "Conductor 在云端任务上获得一半分数，这类任务至少需要 Pro 套餐。\n\n功能比较的版本。Conductor 0.107.2、T3 Code 0.1.17 (Beta) 和 Emdash v1.2.24，2026 年 12 月。功能和价格来自各产品自己的页面，查阅于 2026 年 12 月 24 日。\n\n功能得分。在 13 行中，支持得一分，部分支持得半分，不支持得零分。Conductor 得 10 分，T3 Code 得 12 分，Emdash 得 9.5 分。Emdash 失分是因为它没有手机应用，也没有共享聊天，每个项目只持有一个仓库，并且需要你自己的一台远程机器，才能在笔记本电脑合上时继续工作。\n\n兼容性。T3 Code 0.1.18 和 Emdash 1.2.26 都在 10 个已发布的 npm 项目中的每一个项目里保存了我们的编辑。在每个应用的 Files 编辑器中，我们在 package.json 中每个描述的开头加上了“Example”一词和一个空格。我们逐字节比较了全部 74 个文件。只有这 10 个描述发生了变化。这一单独测试涵盖的是在没有 AI 智能体的情况下保存编辑。我们没有在 Conductor 中重新打开这些项目。\n\n用户反馈。关于 Conductor 和 T3 Code 的大多数报告来自 Hacker News。如果没有 Hacker News，Conductor 的 55 份报告中只剩下 5 份，不足以评级。对 Conductor 的赞扬和批评几乎各占一半。一份正面报告得一分，一份混合报告得半分。T3 Code 的公开问题列表只收集问题，所以不计入。反馈评级需要 10 份第一手报告。\n\n开发。过去 12 个完整月份中（如果从第一次发布以来的完整月份更少，则为那段时间的每个完整月份）有标注日期的公开发布的月份数。Conductor 在 12 个月中的每一个月都有发布。T3 Code 在 2026 年 4 月到 11 月的八个完整月份中每个月都发布了一个版本。Emdash 在 2025 年 12 月到 2026 年 11 月的 12 个月中每个月都有稳定的桌面发布。\n\n图片。Conductor 和 T3 Code 的所有图片都是其制作者自己的，其中一些展示的是虚构项目。两张 Emdash 图片都是我们在 Mac 上自己拍摄的。里面的商店是虚构的，我们的手工修改是在没有智能体的情况下完成的。我们没有使用 Conductor 账户，所以关于 Conductor 的内容都不来自我们自己的测试。在功能比较中，我们使用了 T3 Code 的文档和用户报告，以及 Emdash 的文档和代码。\n\nClaude 起草了这份指南，GPT 对其进行了编辑，Gemini 和 Muse 模型协助整理了用户评论。Conductor 现在是 Meta 的一部分，Meta 也开发了 Muse，而 Anthropic、OpenAI 和 Google 都有自己运行编码智能体的应用。"
     },
     "cmp:conductor:row:separate-copies.note": {
       "h": "121170ce0e3d",
@@ -429,8 +425,8 @@
       "t": "评论会作为指令发回给智能体。在 Emdash 中，评论会显示在差异对比中的修改行旁边。"
     },
     "cmp:conductor:row:agent-finished.note": {
-      "h": "b1e403985af5",
-      "t": "T3 Code 会将正在运行的对话线程归到 Working 栏目中，并在它们完成、失败或需要输入时移出该栏目。我们尚未确认 Conductor 是否也支持这一点。Emdash 会在侧边栏中任务旁显示每个智能体的状态。"
+      "h": "39bb02ee1ba2",
+      "t": "T3 Code 把正在积极运行的线程分组到 Working 区域，并在它们完成、失败或需要输入时把它们返回。Conductor 在智能体完成时发送完成通知，本地工作区也是如此。Emdash 在侧边栏中每个任务旁边显示该智能体的状态。"
     },
     "cmp:conductor:row:pull-requests.note": {
       "h": "2f85732b3429",
@@ -656,14 +652,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:alternatives/conductor:Emdash:Compatibility.s": {
-      "h": "d8f998bc6f14",
-      "t": "我们无法在 Emdash 中选择项目文件夹，因为 Mac 的文件选择器需要额外的控制权限。"
-    },
-    "gr:alternatives/conductor:Emdash:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:alternatives/conductor:Emdash:Performance.s": {
       "h": "26e3de8e843b",
       "t": "我们没能在 T3 Code 和 Emdash 中用同一套步骤完成测试，因此没有可比较的用时。"
@@ -679,6 +667,18 @@
     "gr:alternatives/conductor:Emdash:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "报告数量太少"
+    },
+    "cmp:conductor:fb[1].q[4].text": {
+      "h": "fcbe264e277e",
+      "t": "我把它安装在我的笔记本电脑上，从手机上设置了 t3 connect 隧道，我可以在任何地方运行笔记本电脑上的多个智能体/线程。"
+    },
+    "cmp:conductor:fb[1].q[4].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "cmp:conductor:link[0]": {
+      "h": "5ce0faed26bc",
+      "t": "Conductor 工作流"
     }
   }
 }

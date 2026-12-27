@@ -21,8 +21,8 @@
       "t": "用過 AutoCAD 之後，LibreCAD 用起來有多熟悉？"
     },
     "rev:librecad:body": {
-      "h": "9358543af2b6",
-      "t": "**圖層和對齊點用起來很熟悉，但快捷鍵不同。** 您仍可輸入相對於上一個點的位置，方式是加上 @。"
+      "h": "974e29901491",
+      "t": "**圖層和捕捉功能感覺很熟悉，但快捷鍵不同了。** 你仍可用 @ 輸入相對於前一個點的位置。若要查看一個細節，Window Zoom 會框住 2,410 mm 的廚房中島，Auto Zoom 則會回到完整平面圖。"
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -85,16 +85,12 @@
       "t": "LibreCAD 中標有房間名稱並附車棚的三房住宅平面圖，圖層樹中反白顯示玻璃窗"
     },
     "rev:librecad:slides[0].alt": {
-      "h": "96644ed64e72",
-      "t": "LibreCAD 中標有房間名稱並附車棚的三房住宅平面圖，圖層樹中反白顯示玻璃窗"
-    },
-    "rev:librecad:slides[0].credit.text": {
-      "h": "7b8bbbfa72ce",
-      "t": "floorplan-suite 貢獻者"
-    },
-    "rev:librecad:slides[1].alt": {
       "h": "bec412a1564f",
       "t": "LibreCAD 以綠色和青色顯示已配置家具的 River House 平面圖，旁邊是圖層樹"
+    },
+    "rev:librecad:slides[1].alt": {
+      "h": "96644ed64e72",
+      "t": "LibreCAD 中一棟三臥房住宅，房間有標籤，還有車棚，圖層樹中玻璃已標亮"
     },
     "rev:librecad:perf": {
       "h": "cc57d1195ccc",
@@ -575,6 +571,18 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "LibreCAD 中的區段現在顯示 47；原本方正的階梯處變成了斜肩"
+    },
+    "rev:librecad:slides[2].alt": {
+      "h": "308c89b95d4c",
+      "t": "LibreCAD 的虛構工作室平面圖。Window Zoom 框住廚房中島，顯示其 2410 標註，然後 Auto Zoom 回到完整平面圖。"
+    },
+    "rev:librecad:slides[2].clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "LibreCAD 的虛構工作室平面圖。Window Zoom 框住廚房中島，顯示其 2410 標註，然後 Auto Zoom 回到完整平面圖。"
+    },
+    "rev:librecad:slides[1].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "floorplan-suite contributors"
     }
   }
 }

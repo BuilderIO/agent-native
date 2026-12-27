@@ -140,10 +140,6 @@
       "h": "ec97d2b47e80",
       "t": "Kdenlive auf einem Mac mit einem Sonnenuntergangsclip und einem Leuchtturmclip auf zwei Videospuren. Der Abspielkopf bewegt sich entlang der Zeitleiste, während sich der Lichtstrahl des Leuchtturms in der Vorschau dreht, anhält und dann an seinen Ausgangspunkt zurückkehrt."
     },
-    "alt:premiere-pro:app:kdenlive.slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "alt:premiere-pro:app:kdenlive.slides[1].alt": {
       "h": "c66df5e9f252",
       "t": "Kdenlive mit geöffnetem Reisefilm über die Arktis in Norwegen"
@@ -163,14 +159,6 @@
     "alt:premiere-pro:app:kdenlive.slides[3].alt": {
       "h": "0cb422e6bed7",
       "t": "Kdenlive mit Untertiteln zu einer Szene aus Tears of Steel"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:kdenlive.rev.intro": {
       "h": "be3004a0acec",
@@ -901,8 +889,8 @@
       "t": "Spracherkennungseinstellungen von Shotcut"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobes öffentliche Entwicklerhinweise führen neue Premiere-Versionen ohne Veröffentlichungsdaten auf. Deshalb können wir die monatlichen Updates nicht zählen."
+      "h": "dc3402f52085",
+      "t": "Wir haben Premiere-Pro-Updates in fünf Monaten bestätigt: Januar, April, Juni, September und November 2026. Veröffentlichungsdaten für die anderen sieben konnten wir nicht finden."
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.st": {
       "h": "5f1009f86533",
@@ -947,6 +935,18 @@
     "cmp:premiere-pro:fb[2].miss": {
       "h": "90018ef24921",
       "t": "Ein anderer bleibt bei DaVinci Resolve Studio, weil FilmCraft **noch nicht so weit ist** wie seine Schwester-App PhotoCraft."
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "FilmCraft erhielt seine Geschwindigkeitsnote in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht dabei. Wir haben die Mac-App von FilmCraft gemessen, nicht die Webedition, die Get installiert. CapCut startet auf seinem Startbildschirm und muss seinen Editor erst aufbauen. FilmCraft, Shotcut und Kdenlive starten mit einem bereits geöffneten leeren Editor."
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "Kdenlive erhielt seine Geschwindigkeitsnote in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht dabei."
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "Shotcut erhielt seine Geschwindigkeitsnote in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht dabei. Die Öffnungszeit von Shotcut umfasst seine Meldung „Opening“, die mehrere Sekunden lang stehen bleibt, nachdem das Projekt erscheint. Ohne diese Meldung würde Shotcut 45,1 statt 23,9 erreichen, weiterhin ein D."
     }
   }
 }

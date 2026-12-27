@@ -169,8 +169,8 @@
       "t": "Qué necesitas"
     },
     "rev:mermaid:compat.table.takeaway": {
-      "h": "e55a69728eb0",
-      "t": "Guarda el texto de Mermaid junto con tu proyecto y envía un enlace nuevo después de cada cambio."
+      "h": "df1a50e1675f",
+      "t": "La nota solo cubre la apertura de archivos Mermaid. No hemos verificado qué sobrevive a un traslado desde Lucidchart."
     },
     "rev:mermaid:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,28 +181,28 @@
       "t": "Qué puedes esperar"
     },
     "rev:mermaid:compat.table.row[0].c[0]": {
+      "h": "55c3b16c903d",
+      "t": "10 de 10 mostrados"
+    },
+    "rev:mermaid:compat.table.row[0].c[1]": {
+      "h": "6c83190a8a64",
+      "t": "Los diez diagramas de flujo publicados se renderizaron en Mermaid Live Editor. Ninguno procedía de Lucidchart."
+    },
+    "rev:mermaid:compat.table.row[1].c[0]": {
       "h": "31eb0c2ec6ce",
       "t": "Documentado, no probado aquí"
     },
-    "rev:mermaid:compat.table.row[0].c[1]": {
-      "h": "ea9c1d37d93e",
-      "t": "Lucid dice que los usuarios de pago de Lucidchart pueden pegar texto compatible de Mermaid y editarlo como código. «Disconnect from code» convierte el diagrama en formas que se pueden mover. Los carriles no aparecen en la lista de elementos compatibles de Lucid. No lo hemos probado."
-    },
-    "rev:mermaid:compat.table.row[1].c[0]": {
-      "h": "4c3a2c0884d1",
-      "t": "A través de Lucid MCP, no probado"
-    },
     "rev:mermaid:compat.table.row[1].c[1]": {
-      "h": "90aee3934345",
-      "t": "El menú de exportación de Lucidchart no incluye Mermaid. El servidor MCP de Lucid puede exportar un diagrama existente como código Mermaid para guardarlo como .mmd, pero no usamos esa opción, así que **no hemos comprobado qué se conserva**. El primer paso sí funciona: los 10 diagramas de flujo .mmd publicados que abrimos con Open MMD file se mostraron en este editor."
+      "h": "ea9c1d37d93e",
+      "t": "Lucid dice que los usuarios de pago de Lucidchart pueden pegar texto Mermaid compatible y editarlo como código. \"Disconnect from code\" convierte el diagrama en formas que pueden mover. Los swimlanes no están en la lista de elementos compatibles de Lucid. No hemos probado esto."
     },
     "rev:mermaid:compat.table.row[2].c[0]": {
-      "h": "c72ec2682ba5",
-      "t": "Instantánea del momento en que se comparte"
+      "h": "4c3a2c0884d1",
+      "t": "Vía Lucid MCP, no probado"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "d68512ff1642",
-      "t": "Las notas para compartir del editor indican que **un enlace conserva el diagrama tal como estaba cuando lo compartió**."
+      "h": "aa72c7aece8e",
+      "t": "El menú de exportación de Lucidchart no incluye Mermaid. El servidor MCP de Lucid puede exportar un diagrama como código Mermaid para guardarlo como .mmd, pero no probamos esa vía."
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",
@@ -589,12 +589,12 @@
       "t": "Aún no se puede probar"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "No encontramos versiones fechadas de Mermaid Live Editor como tal, independientes del lenguaje de diagramas que utiliza."
+      "h": "4fd1573def43",
+      "t": "Confirmamos cambios en Mermaid Live Editor en siete meses. No pudimos verificar actualizaciones del propio editor en los otros cinco."
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "Sin versiones fechadas"
+      "h": "5f1009f86533",
+      "t": "Sin registro público"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.s": {
       "h": "9922ce507d89",
@@ -603,6 +603,14 @@
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
+    },
+    "rev:mermaid:compat.table.row[3].c[0]": {
+      "h": "c72ec2682ba5",
+      "t": "Instantánea en el momento de compartir"
+    },
+    "rev:mermaid:compat.table.row[3].c[1]": {
+      "h": "d68512ff1642",
+      "t": "Las notas para compartir del editor dicen que **un enlace guarda el diagrama tal como estaba cuando lo compartiste**."
     }
   }
 }

@@ -21,8 +21,8 @@
       "t": "À quoi ressemble Agent-Native Calendar ?"
     },
     "rev:calendar:body": {
-      "h": "b7761728b8b2",
-      "t": "La grille hebdomadaire utilise des blocs colorés, comme Google Calendar. **Les créneaux suggérés en dessous viennent de Focus Blocks**, un mod facultatif."
+      "h": "95b64ff10023",
+      "t": "La grille hebdomadaire utilise des blocs colorés presque comme Google Calendar. **Le panneau de chevauchement en dessous vient de Conflict Preview, et les heures suggérées en haut viennent de Focus Blocks**, deux mods optionnels."
     },
     "rev:calendar:result": {
       "h": "173ce84fffb8",
@@ -139,10 +139,6 @@
     "rev:calendar:story:focus-time.body": {
       "h": "1d88f3465839",
       "t": "**Il est plus facile de trouver une heure et demie de libre que de la garder libre.** Le mod facultatif Focus Blocks est conçu pour suggérer des créneaux de 90 minutes dans votre semaine.\n\nNous ne l’avons pas essayé et n’avons pas confirmé si Agent-Native Calendar peut refuser des invitations à votre place. La fonctionnalité de temps de concentration de Google peut le faire avec les comptes professionnels et scolaires compatibles."
-    },
-    "rev:calendar:story:focus-time.img[0].alt": {
-      "h": "f00538e19e98",
-      "t": "Une semaine de travail dans Agent-Native Calendar, avec trois plages de concentration suggérées en bas"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -277,16 +273,16 @@
       "t": "Non évalué"
     },
     "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "Nous n’avons pas encore chronométré ces applications. Google Calendar fonctionne avec les serveurs de Google. Pour obtenir un test équitable, la connexion Internet ne doit pas fausser le résultat."
+      "h": "ae8725e99c92",
+      "t": "Nous avons préparé un test avec 5,000 événements inventés pour les deux applications, mais il s’est arrêté dans Google Calendar avant que nous puissions chronométrer la première tâche. Nous n’avons donc pas encore de temps à comparer."
     },
     "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
-      "h": "7d54035ebbb5",
-      "t": "Nous n’avons pas vérifié les 10 avis de première main nécessaires pour évaluer les avis des utilisateurs sur Agent-Native Calendar."
+      "h": "0e5dbb37b3a8",
+      "t": "Nous n’avons trouvé aucun témoignage récent de première main sur Agent-Native Calendar de personnes extérieures à l’équipe Agent-Native. Une note en demande 10."
     },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.st": {
       "h": "a1854e1350e4",
@@ -309,8 +305,8 @@
       "t": "Aucune information publique"
     },
     "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "Nous n’avons pas encore chronométré ces applications. Google Calendar fonctionne avec les serveurs de Google ; pour que le test soit équitable, la connexion Internet ne doit pas fausser le résultat."
+      "h": "ae8725e99c92",
+      "t": "Nous avons préparé un test avec 5,000 événements inventés pour les deux applications, mais il s’est arrêté dans Google Calendar avant que nous puissions chronométrer la première tâche. Nous n’avons donc pas encore de temps à comparer."
     },
     "gr:reviews/calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
@@ -409,8 +405,8 @@
       "t": "Puis-je ajouter un outil manquant à Agent-Native Calendar ?"
     },
     "rev:calendar:qa[6][1]": {
-      "h": "712b6520eec6",
-      "t": "**Conflict Preview, Focus Blocks et Meeting Briefs sont disponibles sous forme de mods.** Ils signalent les événements qui se chevauchent en proposant d’autres horaires, suggèrent des plages de concentration libres de 60 à 120 minutes sous forme de brouillons et préparent des notes privées pour les réunions, mais nous ne les avons pas testés en conditions réelles."
+      "h": "ba2eb441959f",
+      "t": "**Conflict Preview, Focus Blocks et Pre-Meeting Briefs sont prêts à l’emploi comme mods.** Ils signalent les événements qui se chevauchent avec des alternatives horaires, suggèrent des créneaux de concentration libres de 60 à 120 minutes comme brouillons, et préparent des briefs de réunion privés, même si nous ne les avons pas testés en conditions réelles."
     },
     "rev:calendar:qa[6][2]": {
       "h": "545a1701f224",

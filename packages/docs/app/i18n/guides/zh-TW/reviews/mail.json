@@ -168,10 +168,6 @@
       "h": "a2ad77cb67de",
       "t": "**先找出您能明確指出的雜亂來源。** 如果是電子報或社群更新，可以試試 Gmail 的 Promotions 和 Social 分頁，或篩選特定寄件者。\n\n如果問題在於找出哪些郵件需要優先回覆，Agent-Native Mail 會顯示 Important 和 Other 等分頁。\n\n選用的 Priority Inbox 模組會新增 High、Medium 和 Low 分組。我們尚未測試它整理真實郵件的效果。"
     },
-    "rev:mail:story:less-noise.img[0].alt": {
-      "h": "da5e05e1bf92",
-      "t": "Agent-Native Mail 的收件匣，將虛構對話分為 High、Medium 和 Low 三組"
-    },
     "rev:mail:story:missed-questions.heading": {
       "h": "cb90bddd868c",
       "t": "它能找出我忘了回答的問題嗎？"

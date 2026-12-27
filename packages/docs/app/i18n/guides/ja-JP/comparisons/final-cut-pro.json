@@ -257,12 +257,12 @@
       "t": "FilmCraft は、Premiere Pro のようなレイアウトの無料トラックベース編集ソフトです。**一部の Final Cut Pro XML は読み込めますが、タイトルは読み込まれません**。開発元もまだアルファ版としています。"
     },
     "alt:final-cut-pro:app:filmcraft.slides[0].alt": {
-      "h": "338b69e00516",
-      "t": "FilmCraft 0.21.1 for Mac と、内蔵の Demo Project。再生ヘッドをドラッグすると、プレビューが海に沈む夕日からオーロラに移り、再び夕日に戻ります。"
+      "h": "56b74a853c7b",
+      "t": "タイムラインに組み込み Demo Project を開いた FilmCraft です。スムーズなワイプが Neon_Loop ショットが選択され右側にプロパティが開いて、ビデオトラック V1 とオーディオトラック A1 上で右端から短くトリミングされる様子を示します。"
     },
     "alt:final-cut-pro:app:filmcraft.slides[0].clip.alt": {
-      "h": "338b69e00516",
-      "t": "FilmCraft 0.21.1 for Mac と、内蔵の Demo Project。再生ヘッドをドラッグすると、プレビューが海に沈む夕日からオーロラに移り、再び夕日に戻ります。"
+      "h": "56b74a853c7b",
+      "t": "タイムラインに組み込み Demo Project を開いた FilmCraft です。スムーズなワイプが Neon_Loop ショットが選択され右側にプロパティが開いて、ビデオトラック V1 とオーディオトラック A1 上で右端から短くトリミングされる様子を示します。"
     },
     "alt:final-cut-pro:app:filmcraft.slides[1].alt": {
       "h": "3e57a138fa6b",
@@ -975,6 +975,14 @@
     "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
       "h": "0a462e9669c3",
       "t": "**再生しながらミックスを記録できます。** ミキサーでは、再生中のフェーダー操作を記録でき、後からタイムライン上で調整できます。ミックスの録音は試していません。"
+    },
+    "cmp:final-cut-pro:speed[FilmCraft]": {
+      "h": "2d4f13a445b5",
+      "t": "FilmCraft の速度評価は CapCut とのテストで得たものです。Final Cut Pro はそのテストには含まれていません。計測したのは FilmCraft の Mac アプリで、Get からインストールされる Web 版ではありません。その Web 版は、別のテストの準備中に 4K ファイルで 2 回動作が停止しました。CapCut はホーム画面から起動し、エディターを構築する必要があります。FilmCraft、Shotcut、Kdenlive は空のエディターがすでに開いた状態で起動します。"
+    },
+    "cmp:final-cut-pro:speed[Shotcut]": {
+      "h": "513c992f88fc",
+      "t": "Shotcut の速度評価は CapCut とのテストで得たものです。Final Cut Pro はそのテストには含まれていません。この評価はいくつかの作業をカバーし、このページのエクスポート時間は別の計測です。Shotcut の起動時間には “Opening” メッセージが含まれており、プロジェクトが表示されてから数秒間そのメッセージが表示され続けます。そのメッセージがなければ、Shotcut のスコアは 23.9 ではなく 45.1 となり、それでも D です。"
     }
   }
 }

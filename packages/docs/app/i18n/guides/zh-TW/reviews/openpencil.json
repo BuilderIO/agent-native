@@ -92,17 +92,13 @@
       "h": "8def77b8f98f",
       "t": "在 IT-Wallet 中選取標題下方的文字。OpenPencil 警告有五種字型無法使用或已被取代。"
     },
-    "rev:openpencil:slides[0].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "在 OpenPencil 中製作的虛構 Weekend 渡輪卡片。選取橘色 Boarding 徽章，並點擊 Fill 旁的加號，就會新增灰色填色蓋住橘色。使用 Edit 選單中的 Undo 可還原橘色。"
-    },
     "rev:openpencil:slides[1].alt": {
       "h": "0bf34024dfb1",
       "t": "OpenPencil 中自製的 Weekend ferry 卡片。選取橘色 Boarding 徽章並點擊「填滿」旁的加號，會新增一個覆蓋橘色的灰色填滿。點擊「編輯」選單中的「復原」即可恢復橘色。"
     },
     "rev:openpencil:perf": {
-      "h": "366dd32ef431",
-      "t": "如果您整天都在大型檔案之間切換，**FigCraft 開啟檔案時最省時間**。我們的設計在 FigCraft 中約 1.5 秒開啟，在 OpenPencil 中則要 12.6 秒。\n\nFigCraft 複製頁面的速度也較快，但匯出 PNG 時差距較小。這次測試沒有納入 Figma 和 Agent-Native Design。"
+      "h": "6799b1c35d63",
+      "t": "**FigCraft 在三項作業中都是最快的。** 在 FigCraft 中開啟設計花了 1.6 秒，Agent-Native Design 花了 8.6 秒，OpenPencil 花了 12.7 秒。\n\n複製 70 個物件在 FigCraft 中花了 0.6 秒，在 OpenPencil 中花了 4.5 秒，在我們製作的 Agent-Native Design 中花了 21.8 秒。匯出 PNG 的差距較小，介於 1.3 秒到 2 秒之間。\n\nDesign 在畫完副本時就已經儲存了全部 70 個副本。之後手動儲存還需要額外 7.5 秒（FigCraft）和 14.2 秒（OpenPencil），這裡包含我們在儲存視窗中的選擇。"
     },
     "rev:openpencil:method[0][0]": {
       "h": "30bef1721906",
@@ -313,8 +309,8 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:developer-handoff.heading": {
-      "h": "c6867ac37090",
-      "t": "可以交付給開發人員什麼？"
+      "h": "f1c9ff355b77",
+      "t": "開發人員可以讀取哪些文字設定？"
     },
     "rev:openpencil:story:developer-handoff.b[0].t[0]": {
       "h": "29587cba43a4",
@@ -324,25 +320,9 @@
       "h": "0c86bb622012",
       "t": "Figma 顯示 CSS，但這裡最後一行被截掉了。OpenPencil 顯示 Design JSX。"
     },
-    "rev:openpencil:story:developer-handoff.b[2].t[0]": {
+    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "953be25eb75b",
       "t": "若要查看版面配置中的尺寸，Figma 的檢視資訊較完整，而且完整 Dev Mode 需要 Dev 或 Full 方案席位。OpenPencil 可匯出 HTML、React 和 Vue，但我們沒有測試這些程式碼能否重複使用。"
-    },
-    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "08ffd4965008",
-      "t": "**OpenPencil 需要另外設定 MCP。**Figma 和 OpenPencil 都提供 MCP 伺服器，可將設計傳給 AI 程式碼助理。"
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[0].alt": {
-      "h": "4eeb5eebb8db",
-      "t": "Figma 的 Dev Mode 顯示標題的大小、行高和顏色，並露出部分 CSS 清單。"
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].alt": {
-      "h": "59dbf6d87062",
-      "t": "OpenPencil 中相同標題的 Design JSX 顯示大小為 40、行高為 48，顏色為 #1A1A1A。"
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].detail": {
-      "h": "4b5e57f6eb2f",
-      "t": "網頁版"
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",
@@ -573,28 +553,12 @@
       "t": "計時方式和每次測試結果"
     },
     "gr:reviews/openpencil:Figma:Performance.s": {
-      "h": "98bfb9f72a50",
-      "t": "我們在未連接網路的情況下測試 FigCraft 和 OpenPencil。Figma 會在線上儲存檔案，因此測得時間會包含伺服器和網路連線所需的時間。"
+      "h": "75492a9ac3b9",
+      "t": "我們在沒有網際網路連線的情況下計時測量了 FigCraft、OpenPencil 和 Agent-Native Design。Figma 將檔案儲存在線上，因此其時間會包含其伺服器和你的連線時間。"
     },
     "gr:reviews/openpencil:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "我們查證到少於 10 則關於 OpenPencil 設計編輯器的第一手意見，因此沒有為使用者回饋評分。"
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "回報太少"
-    },
-    "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
-      "h": "14c0a670aa49",
-      "t": "Agent-Native Design 成功匯出了我們的測試圖片，但在複製 70 個物件時，部分複本未能儲存（第一次嘗試儲存了 70 個中的 58 個，第二次為 57 個）。這導致只有兩項作業可供比較，而速度評等需要三項。"
-    },
-    "gr:reviews/openpencil:Agent-Native Design:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評等"
     },
     "rev:openpencil:slides[0].credit.text": {
       "h": "4d0b5206c28b",
@@ -623,6 +587,22 @@
     "hl:openpencil[1].source": {
       "h": "2cbd504c585d",
       "t": "Open Source Design 論壇, 2026"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[0].alt": {
+      "h": "4eeb5eebb8db",
+      "t": "Figma 的 Dev Mode 顯示標題的大小、行高和顏色，並露出部分 CSS 清單。"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].alt": {
+      "h": "59dbf6d87062",
+      "t": "OpenPencil 中相同標題的 Design JSX 顯示大小為 40、行高為 48，顏色為 #1A1A1A。"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].detail": {
+      "h": "4b5e57f6eb2f",
+      "t": "網頁版"
+    },
+    "rev:openpencil:story:developer-handoff.b[4].t[0]": {
+      "h": "08ffd4965008",
+      "t": "**OpenPencil 需要另外設定 MCP。**Figma 和 OpenPencil 都提供 MCP 伺服器，可將設計傳給 AI 程式碼助理。"
     }
   }
 }

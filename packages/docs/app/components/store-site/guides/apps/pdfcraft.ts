@@ -61,7 +61,7 @@ export const pdfcraft: AppGuide = {
     bad: [
       "**Don’t rely on PdfCraft for sensitive redactions.** A blacked-out name can remain in a picture description that a screen reader reads aloud. On Mac, one redaction erased the photo behind the word.",
       "**Changing one word can move a whole list.** Check bullets and indents after a text edit. PdfCraft also warns that Word export loses the layout.",
-      "**Try printing before you need a paper copy.** Print opened a dialog in Chrome but did nothing in Agent-Native Desktop.",
+      "**Printing takes an extra step in Agent-Native.** Print opens a PDF in your computer’s PDF viewer. Choose Print there, or use Chrome’s print dialog if you’re working in the browser.",
       "**Check paper size and color.** Users have reported A3 instead of A4 and color pages with grayscale selected.",
       "**Give the command-line tool a new filename.** It overwrites the original by default, as it did when we saved without a new name.",
     ],
@@ -122,7 +122,13 @@ export const pdfcraft: AppGuide = {
       "Our 23 PDFs included three originals and 20 made from published presentations. Separately, we split a book into ten files and filled in three forms from the command line on Mac. We checked the answers in MuPDF, not Acrobat.",
     ],
     [
-      "On December 23, 2026, we tried text editing, Word export and form filling in Acrobat Pro 26.003.22210, and all three worked. We couldn’t confirm signing. It counts as zero, and either answer leaves the Features letter the same.",
+      "On December 23, 2026, we tried text editing, Word export and form filling in Acrobat Pro 26.003.22210, and all three worked. We couldn’t verify certificate signing in Pro. Counting that row as zero leaves its Features letter unchanged.",
+    ],
+    [
+      "On December 26, 2026, we signed a test PDF in free Acrobat Reader 26.003.22210 for Mac without signing in. We used a certificate we created and saved to a file.",
+    ],
+    [
+      "Reader confirmed that the signed copy hadn’t changed since signing. The time came from the Mac’s clock, and we didn’t check whether a recipient would trust the signature.",
     ],
     [
       "We tried PdfCraft 0.23.2 for Mac and Acrobat Pro 26.003.22210 for Mac. We used PdfCraft’s command-line tool on a Mac for text edits, forms, signatures, comments and reading scans, as separate checks that are not part of the file count. We tested redaction in both Mac apps and with PdfCraft’s command-line tool. Other features come from the makers’ documentation. Problems on PdfCraft’s public issue list don’t affect a grade.",
@@ -312,7 +318,7 @@ export const pdfcraft: AppGuide = {
     "trusted-timestamps":
       "PdfCraft can’t ask a timestamp server to verify when you signed.",
     "sign-documents":
-      "PdfCraft supports typed and certificate signatures from the command line on Mac. Its makers also list drawn signatures. We couldn’t sign the PDF in Acrobat Pro because creating a digital ID required a password, which we didn’t enter.",
+      "PdfCraft supports typed and certificate signatures from the command line on Mac. Its makers also list drawn signatures. Free Acrobat Reader let us sign a PDF with a certificate while signed out. Reader showed the signature as valid when we reopened the copy on the same Mac. In Acrobat Pro, we stopped at the password step for a new digital ID.",
   },
   reports: [
     {

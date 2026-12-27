@@ -353,20 +353,20 @@
       "t": "GenOffice Sheets는 익숙한 Excel 레이아웃과 AI 어시스턴트를 짝지었어요. 나온 지 몇 달밖에 안 됐으니 백업을 보관하세요."
     },
     "alt:excel:app:genoffice.rev.good[0]": {
-      "h": "2d7d053d2b3d",
-      "t": "**명령줄 도구가 매크로를 유지했어요** 저장한 파일들에서요. GenOffice Sheets는 매크로를 실행할 수 없어요."
+      "h": "fd9db1234f11",
+      "t": "**저장해도 매크로는 그대로 유지됩니다.** GenOffice Sheets는 실행할 수 없지만요."
     },
     "alt:excel:app:genoffice.rev.good[1]": {
       "h": "4ea8b853e217",
       "t": "**CSV 파일의 코드를 조심해서 다뤄요.** 1-2는 그대로 남아 있었고 00123도 0을 유지했어요. 직접 입력하는 건 달라요. 1-2는 날짜가 되고 00123은 0을 잃어요."
     },
     "alt:excel:app:genoffice.rev.bad[0]": {
-      "h": "b7fb40c2a7fb",
-      "t": "**Excel에서 사본을 확인하세요.** GenOffice의 명령줄 도구로 저장한 사본 대부분은 Excel에서 올바르게 보였지만, GenOffice Sheets 자체에서 올바르게 보인 사본은 절반도 되지 않았습니다."
+      "h": "5714e362f128",
+      "t": "**Excel에서 사본을 확인하세요.** 저장된 사본 대부분이 Excel에서 제대로 보였지만, GenOffice Sheets 자체에서는 절반 미만만이 제대로 보였습니다."
     },
     "alt:excel:app:genoffice.rev.bad[1]": {
-      "h": "563316fb6afa",
-      "t": "**디자인한 워크북은 화면에서 읽기 어려울 수 있어요.** 일부 템플릿에서는 검은 영역이 GenOffice Sheets에서 텍스트를 가렸어요. 명령줄 도구로 저장한 사본에서는 색상이 유지됐어요."
+      "h": "84e51c22b020",
+      "t": "**디자인된 통합 문서는 화면에서 읽기 어려울 수 있습니다.** 일부 템플릿에서는 검은 영역이 GenOffice Sheets에서 텍스트를 가렸지만, 저장된 사본에는 색상이 남아 있었습니다."
     },
     "alt:excel:app:genoffice.rev.bad[2]": {
       "h": "8295a47a0e13",
@@ -437,8 +437,8 @@
       "t": "장소 8곳의 새 개수 표와 각 행을 합산하는 수식이 있는 Univer Sheets"
     },
     "alt:excel:app:univer.slides[0].caption": {
-      "h": "60be936c2a2a",
-      "t": "저희 테스트 페이지예요. Apps & Mods 버전은 조금 다르게 보여요."
+      "h": "69e01ea5424c",
+      "t": "Apps & Mods의 버전은 조금 다르게 보입니다."
     },
     "alt:excel:app:univer.rev.intro": {
       "h": "f2af53cecc6e",
@@ -505,8 +505,8 @@
       "t": "Excel 파일이 왕복해도 살아남나요?"
     },
     "alt:excel:compat.body": {
-      "h": "a41cf6698634",
-      "t": "**보내기 전에 Excel에서 저장된 사본을 확인하세요.** 셀 하나만 수정해도 통합 문서 전체를 저장해야 합니다.\n\nGridCraft 웹 버전, LibreOffice Calc의 스크립트, GenOffice Sheets의 명령줄 도구로 저장한 사본을 다시 열어 보았습니다. GenOffice Sheets 창에서 저장하는 기능은 테스트하지 않았습니다.\n\nUniver는 Excel 가져오기와 내보내기를 유료 기능으로 안내합니다."
+      "h": "cc232760a2bd",
+      "t": "Univer는 Excel 가져오기와 내보내기를 유료 기능으로 나열하므로 이 표에 포함되지 않습니다."
     },
     "alt:excel:compat.evidence": {
       "h": "ebd1e6845907",
@@ -545,10 +545,6 @@
       "t": "명령줄 도구"
     },
     "alt:excel:cred[0].text": {
-      "h": "cc5f9137f98e",
-      "t": "Univer Sheets 사진: 저희 테스트 페이지. Apps & Mods 버전은 조금 다르게 보여요."
-    },
-    "alt:excel:cred[1].text": {
       "h": "ca0584aff9a2",
       "t": "Excel 템플릿: Microsoft"
     },
@@ -657,8 +653,8 @@
       "t": "PivotTable을 계속 만들 수 있을까요?"
     },
     "orig:excel:st:pivottable-totals.body": {
-      "h": "7336d9f16cfa",
-      "t": "**Mac의 GridCraft는 Excel과 지역별, 월별 매출 합계가 같았습니다.** 그림은 Get으로 설치되는 웹 편집기입니다.\n\nExcel은 날짜를 자동으로 그룹화했습니다. GridCraft에서는 날짜를 Columns로 옮긴 다음 Group by Months를 선택하세요.\n\n**공유하기 전에 저장된 사본을 다시 열어 보세요.** Mac에서 만든 PivotTable은 숫자는 Excel에 유지됐지만 달러 기호는 사라졌습니다.\n\n속도 테스트에서는 Calc가 PivotTable을 새로 고쳤고, GenOffice Sheets에서는 사용해 보지 않았습니다. Univer의 무료 Quick pivot 모드는 한 번만 사용할 요약 표를 만듭니다."
+      "h": "3dcbe6ea5210",
+      "t": "**GridCraft는 Mac에서 지역별 및 월별 Excel 매출 합계와 일치했습니다.** 그림은 Get이 설치하는 웹 편집기를 보여 줍니다.\n\nExcel은 날짜를 자동으로 그룹화했습니다. GridCraft에서는 날짜를 열로 이동하고 Group by Months를 선택하세요.\n\n**공유하기 전에 복사본을 다시 여세요.** Mac PivotTable은 Excel에서 숫자는 유지했지만 달러 기호는 사라졌습니다.\n\nCalc는 PivotTable을 새로 고쳤습니다. 12월 22일 GenOffice Sheets는 120,000행 워크북이 너무 커서 전체를 불러올 수 없었기 때문에 새로 고침을 거부했습니다. Univer의 무료 Quick pivot 모드는 일회성 요약을 만듭니다."
     },
     "orig:excel:st:pivottable-totals.img[0].alt": {
       "h": "0503b3f38118",
@@ -673,12 +669,12 @@
       "t": "일상적인 작업에서는 다섯 제품 중 네 가지가 수식, 필터, Excel 파일, 일반 차트 같은 기본 기능을 제공합니다. **매크로, Power Query 또는 여러 사람이 함께 쓰는 통합 문서가 필요하면 Excel이 앞섭니다.**"
     },
     "cmp:excel:takeaway": {
-      "h": "f58394a024cc",
-      "t": "직접 관리하는 스프레드시트에는 LibreOffice Calc가 목록에 있는 Excel 기능을 가장 많이 지원합니다. 익숙한 조작 방식을 더 중요하게 생각한다면 GridCraft를 선택하세요.\n\n**공유 통합 문서, 매크로, Power Query를 사용한다면 Excel을 유지하세요.** 다른 편집기에서 제대로 보이는 사본도 동료가 Excel에서 열면 달라질 수 있습니다."
+      "h": "9da7564ec092",
+      "t": "**직접 관리하는 스프레드시트에는 LibreOffice Calc가 당사 목록에서 가장 많은 Excel 기능을 포함합니다.** 익숙한 컨트롤이 더 중요하다면 GridCraft를 선택하세요.\n\n**공유 통합 문서, 매크로, Power Query에는 Excel을 유지하세요.** 다른 편집기에서 제대로 보이는 사본도 동료가 Excel에서 열면 바뀔 수 있습니다."
     },
     "cmp:excel:method": {
-      "h": "232b5db9d11c",
-      "t": "앱마다 파일 20개를 확인했습니다. Calc에서는 7개, GridCraft에서는 6개, GenOffice Sheets에서는 8개가 편집 내용을 유지하고 두 앱 모두에서 올바르게 보였습니다. GenOffice Sheets 자체에서 올바르게 보인 파일은 9개였습니다.\n\nGridCraft의 명령줄 도구는 편집 가능한 .xlsm 파일 6개 모두에서 매크로를 유지했고, 일곱 번째 파일은 시트가 보호되어 있어 처리하지 못했습니다. 피벗 테이블 그림은 웹 편집기의 GridCraft 0.20.0 화면입니다.\n\nExcel은 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 점수에서는 만점으로 계산합니다.\n\nHomebrew에는 확인한 12개월 모두 Excel for Mac의 새 버전이 등록되어 있습니다.\n\n기능 정보는 각 프로젝트의 문서와 앱 사용을 바탕으로 정리했습니다. 브라우저에서 스크립트를 사용해 Univer Sheets 1.6.3의 수식, 정렬, 필터를 확인했습니다. 2026년 12월 24일에는 Excel 16.118과 Univer Sheets 1.6.3에서 날짜, 통화, 색상, 테두리를 적용했습니다. Excel과 GenOffice Sheets 0.15.259의 인쇄 설정도 살펴봤지만 실제로 인쇄하지는 않았습니다. GridCraft 0.20.0에서는 Chrome 인쇄 창으로 PDF를 저장하고 Agent-Native 버전에서 Print를 눌렀습니다. GridCraft 0.20.0, LibreOffice Calc 26.8.4, GenOffice Sheets, Univer Sheets에서는 표 아래에 새 행을 입력했습니다. GenOffice Sheets에서는 두 가지 조건을 사용해 조회와 합계를 시도했고, Univer Sheets에서는 CSV 파일을 열고 열을 분할하는 방법을 찾아봤습니다. 점수는 앱이 목록에서 지원하는 항목의 비율이며, 일부만 지원하면 절반으로 계산합니다. A는 90점 이상, B는 75점 이상, C는 50점 이상입니다. Univer Sheets의 기능 등급은 D에서 C로 올랐습니다. 이제 제작사가 유료 상용 버전에서 판매하는 기능에 절반 점수를 주기 때문입니다. 무료 버전은 달라지지 않았습니다.\n\n첫 번째 테스트 이후 기존 통합 문서 20개 중 2개를 교체했습니다. 결과를 보지 않은 사람이 새 파일을 골랐고, 모든 앱에서 같은 두 파일을 사용했습니다. 20개 중 2개는 소프트웨어 라이브러리가 자체 테스트용으로 보관하는 샘플 파일입니다. 10개는 제작사 웹사이트에서 가져왔습니다. 8개는 다른 사람이 공개한 모음의 템플릿이며, 제작자는 파일 자체에서만 확인할 수 있습니다. GridCraft, LibreOffice Calc, GenOffice Sheets의 파일 등급은 다른 사람이 공개한 통합 문서 20개를 바탕으로 산정했습니다. GridCraft의 개발 등급은 한 달 전체를, GenOffice Sheets의 개발 등급은 3개월을 다룹니다.\n\n제작사가 무료 패키지로 제공한 Univer Sheets 1.6.3을 직접 구성하고 모든 메뉴를 열어 봤습니다. Excel 파일을 열거나 저장하는 메뉴는 없었습니다. 처음 확인할 때 작은 화살표 네 개를 놓쳐 두 차례 확인했습니다. 키보드 단축키, 사이드 패널, 시트에 파일을 끌어다 놓는 기능은 시도하지 않았습니다. Get으로 설치하는 버전에는 무료 구성 요소가 네 개 더 있습니다. 해당 버전에서 Excel 파일을 시험하지는 않았지만, 제작사가 공개한 동일 버전의 코드를 검색해 Excel 파일을 열거나 저장하는 방법이 없는 것을 확인했습니다.\n\n각 통합 문서에서 셀 하나를 바꾸고 GridCraft 웹 버전, LibreOffice Calc의 스크립트, GenOffice Sheets의 명령줄 도구로 사본을 저장했습니다. 각 사본을 Excel for Mac에서 열었습니다. 복구 과정 없이 열리고 수정 내용이 유지된 사본, Excel에서 모양도 올바른 사본, 두 앱 모두에서 올바르게 보인 사본을 각각 셌습니다. 첫 화면의 값, 숫자 형식, 색상, 차트, 그림을 확인했습니다. 테스트를 통과한 통합 문서는 그림이 있는 각 시트도 앱과 Excel에 저장된 사본에서 모두 살펴봤습니다. 일부가 사라진 그림은 오류로 계산했습니다. GridCraft와 LibreOffice Calc에서 테스트를 통과한 통합 문서 하나에서는 그림의 아래쪽과 오른쪽이 앱 창 밖으로 나갔지만, 저장된 사본에서는 온전했습니다. 약간의 간격 차이, 다른 글꼴, 굵게 표시된 글자 누락은 허용했습니다. 각 그림은 최소 두 개의 AI 모델이 출처 앱을 모른 채 평가했습니다. 의견이 다르고 결과가 달라질 수 있으면, 다른 평가자가 이전 평가자의 답을 보지 않고 다시 확인했습니다. 이때 같은 모델을 사용하는 경우도 있었습니다. 재평가로 결론이 나지 않는 경우도 있었습니다. 몇몇 경우에는 직접 최종 판단을 내리거나 그림을 측정했습니다. 그림이 늘어나거나 눌린 것처럼 보이면 Excel 버전과 비교해 측정했습니다. 세 앱 모두 Excel과 비교해 높이 대비 너비가 20% 이상 달라진 그림은 실패로 처리했습니다. LibreOffice Calc로 저장한 통합 문서 두 개에서는 AI 평가자 네 명 중 세 명이 사본을 통과로 판정했습니다. 그림이 확실히 늘어난 것이 보여 두 파일 모두 실패로 계산했습니다. 이 결과를 결정하기 전에 늘어난 정도의 구체적인 기준을 정했고, 그때는 이미 두 파일 중 하나의 결과가 해당 기준에 따라 달라진다는 것을 알고 있었습니다. GridCraft 통합 문서 하나에서는 AI 평가자 다섯 명 중 세 명이 사본을 통과로 판정했습니다. 파란 화살표가 검은색으로 바뀌었고 모든 색상이 그대로 유지되어야 한다는 규칙에 따라 실패로 계산했습니다. 달러로 표시된 숫자를 발견한 뒤에는 통합 문서 전체의 숫자 형식을 확인하고 해당 변경도 실패로 계산했습니다.\n\n매크로를 확인할 때는 GridCraft와 GenOffice Sheets의 명령줄 도구를 사용해 공개 통합 문서의 셀 하나를 바꾼 다음, 내부 매크로 코드가 동일한지 확인했습니다. LibreOffice Calc도 이러한 통합 문서 하나를 저장했습니다. 매크로는 유지됐지만 매크로가 저장된 파일 부분을 다시 작성했습니다. 이후 매크로를 실행해 보지는 않았습니다. GridCraft Mac 앱에서는 피벗 테이블과 XLOOKUP을 확인하고 속도를 측정했습니다.\n\n속도 테스트에서는 Excel, GridCraft, LibreOffice Calc의 Mac 앱에서 120,000행이 있는 통합 문서 하나로 작업 여섯 가지를 측정했습니다. 이 중 다섯 가지가 등급에 반영됩니다. 스크립트로 모든 명령을 실행했고, 각 앱에 명령이 전달되는 데 걸리는 시간은 제외했습니다. 재계산, 필터, 정렬, 저장 작업을 네 차례 실행한 시점은 2026년 12월 22일 오후였고, 다섯 번째 실행은 그날 저녁이었습니다. 오후에는 Mac에서 다른 작업도 실행 중이었지만, 미리 정한 기준 안에 있었습니다. 앱에서 통합 문서를 열고 피벗 테이블을 새로 고치는 시간은 그날 저녁에 측정했습니다. 시작 시간을 측정하기 전에 앱을 모두 닫았습니다. 성능 섹션에서 각 작업의 종료 지점과 등급 산정 방식을 설명합니다. GenOffice Sheets와 Univer Sheets의 속도는 측정하지 않았습니다.\n\n날짜가 명시된 앱 릴리스가 있었던 완전한 달의 비율을 최근 12개월까지 계산합니다. 완전한 기록이 필요합니다. 출시 후 완전한 달이 6개월 미만인 앱은 출시 후 최소 2주 간격으로 공개 업데이트를 두 번 이상 제공해야 합니다. LibreOffice Calc와 Univer Sheets는 소속 프로젝트를 기준으로 계산합니다. 차트에는 코드 변경이 표시되지만 점수에는 영향을 주지 않습니다.\n\n각 앱의 사용자 피드백 출처는 해당 앱의 보고서에 표시되어 있습니다. 등급은 긍정적인 의견의 비율로 계산하며, 긍정적이면서 부정적인 의견은 절반으로 계산합니다. Excel의 iPhone 및 iPad 앱 리뷰는 포함하지 않습니다. GitHub는 문제를 보고하는 데 사용되므로 의견이 인용문에 실릴 수는 있지만 등급에는 반영하지 않습니다."
+      "h": "d8aa61cf9079",
+      "t": "앱마다 파일 20개 중 Calc에서는 일곱 개, GridCraft에서는 여섯 개, GenOffice Sheets에서는 여덟 개가 편집을 유지하고 두 앱 모두에서 제대로 보였습니다. GenOffice Sheets 자체에서는 아홉 개가 제대로 보였습니다. Univer Sheets 그림은 당사 테스트 페이지를 보여줍니다. Apps & Mods 버전은 조금 다르게 보입니다. Univer 무료 웹 버전 1.6.3에서 TEXTSPLIT을 확인했습니다.\n\nGridCraft 명령줄 도구는 편집 가능한 .xlsm 파일 여섯 개 모두에서 매크로를 유지했고 시트가 보호되어 일곱 번째를 거부했습니다. PivotTable 그림은 웹 편집기의 GridCraft 0.20.0을 보여줍니다. 이 파일 20개에서는 GenOffice Sheets 명령줄 도구로 사본을 저장했습니다.\n\nExcel은 자기 형식을 위한 기준이므로 별도로 테스트하지 않았습니다. Overall에서는 만점으로 계산합니다.\n\nHomebrew는 확인한 12개월마다 Mac용 Excel 새 버전을 나열합니다.\n\n기능은 각 프로젝트 문서와 앱 사용에서 가져왔습니다. 브라우저 스크립트로 Univer Sheets 1.6.3의 수식, 정렬, 필터링을 확인했습니다. 2026년 12월 24일 Excel 16.118과 Univer Sheets 1.6.3에서 날짜, 통화, 색상, 테두리를 서식했습니다. 인쇄하지 않고 Excel과 GenOffice Sheets 0.15.259의 인쇄 선택도 살펴봤습니다. Chrome에서는 GridCraft가 선택 영역 인쇄, 가로 방향 사용, 시트 한 페이지 맞추기를 할 수 있었습니다. Agent-Native에서는 PDF가 Preview에서 열렸지만 빈 열로 확장된 텍스트는 잘릴 수 있었습니다. GridCraft 0.20.0, LibreOffice Calc 26.8.4, GenOffice Sheets, Univer Sheets에서는 테이블 아래에 새 행을 입력했습니다. GenOffice Sheets에서는 조건 두 개로 조회와 합계를 시도했고, Univer Sheets에서는 CSV 파일 열기와 열 나누기 방법을 찾았습니다. 점수는 앱이 다루는 목록 비율이며 부분 지원은 절반으로 셉니다. A는 90 이상, B는 75 이상, C는 50 이상입니다. Univer Sheets 기능 등급은 D에서 C로 올랐는데, 제작자가 유료 상용판에서 판매하는 기능에 이제 0.5점을 주기 때문입니다. 무료 버전은 바뀌지 않았습니다.\n\n첫 라운드 후 원래 통합 문서 20개 중 두 개를 교체했습니다. 결과를 보지 못한 사람이 새 문서를 골랐고 모든 앱에 같은 두 개가 주어졌습니다. 20개 중 두 개는 소프트웨어 라이브러리가 자체 테스트에 보관하는 샘플 파일입니다. 열 개는 발행자 자체 웹사이트에서 왔습니다. 여덟 개는 다른 사람의 공개 컬렉션 템플릿이며 만든 사람은 파일 자체에서만 알 수 있습니다. GridCraft, LibreOffice Calc, GenOffice Sheets는 다른 사람들이 공개한 통합 문서 20개에서 파일 등급을 받았습니다. GridCraft Development 등급은 온전한 달 하나를, GenOffice Sheets는 세 달을 다룹니다.\n\n제작자 무료 패키지로 Univer Sheets 1.6.3을 조립해 모든 메뉴를 열었습니다. 거기서 Excel 파일을 열거나 저장하는 것은 없습니다. 작은 화살표 네 개를 첫 실행이 놓쳐 두 번 실행으로 확인했습니다. 키보드 단축키, 사이드 패널, 시트에 파일 떨어뜨리기는 시도하지 않았습니다. Get으로 설치하는 버전에는 무료 부품이 네 개 더 있습니다. 그 버전에서는 Excel 파일을 시도하지 않았지만, 제작자가 공개한 같은 버전 코드를 검색했고 Excel 파일을 열고 저장하는 방법이 거기 없음을 찾았습니다.\n\n각 통합 문서에서 셀 하나를 바꿔 GridCraft 웹 버전, LibreOffice Calc 스크립트, GenOffice Sheets 명령줄 도구로 사본을 저장했습니다. 각 사본을 Mac용 Excel에서 열었습니다. 복구 없이 열려 편집을 유지한 사본, Excel에서도 제대로 보인 사본, 두 앱 모두에서 제대로 보인 사본을 셈했습니다. 첫 화면에서 값, 숫자 서식, 색상, 차트, 그림을 확인했습니다. 통과한 모든 통합 문서에서는 그림이 있는 각 시트를 앱과 Excel의 저장 사본 모두에서 살펴봤습니다. 일부를 잃은 그림은 결함으로 셉니다. GridCraft와 LibreOffice Calc에서 통과한 통합 문서 하나에서는 그림의 아래와 오른쪽이 앱 창 밖에 있었습니다. 저장된 사본에서는 완성됐습니다. 작은 간격 변경, 다른 글꼴, 누락된 굵은 텍스트는 허용했습니다. AI 모델 최소 두 개가 어느 앱에서 왔는지 알리지 않고 각 그림을 판단했습니다. 의견이 갈려 결과가 바뀔 수 있는 경우 다른 판독자가 그 답을 보지 않고 살펴봤고, 최소 한 번은 이전 판독자와 같은 모델을 사용했습니다. 그 판독자 답이 항상 확정하지는 않았습니다. 몇 경우 당사가 최종 결정하거나 그림을 측정했습니다. 그림이 늘어난 것처럼 보이면 Excel 버전과 대조해 측정했습니다. 그림은 세로 대비 너비가 Excel보다 최소 20% 넓거나 좁으면 세 앱 모두에서 실패했습니다. LibreOffice Calc가 저장한 통합 문서 두 개에서는 AI 판독자 넷 중 셋이 사본을 수락했습니다. 그림이 분명히 늘어나 둘 다 실패로 셌습니다. 늘림에 대한 정확한 한도는 그 판독 후 이미 두 통합 문서 중 하나의 결과를 결정할 것임을 알고 있을 때 정했습니다. GridCraft 통합 문서 하나에서는 AI 판독자 다섯 중 셋이 사본을 수락했습니다. 파란 화살표가 검정으로 바뀌어 실패로 셌고, 당사 규칙은 모든 색상이 그대로 유지되어야 한다는 것입니다. 달러로 표시된 개수를 본 뒤 통합 문서 전체에서 숫자 서식을 확인했고 그 변경을 실패로 셌습니다.\n\n매크로에서는 GridCraft와 GenOffice Sheets 명령줄 도구로 공개 통합 문서에서 셀을 바꿨고, 내부 매크로 코드가 동일한지 확인했습니다. LibreOffice Calc는 그런 통합 문서 하나를 저장했습니다. 매크로는 유지했지만 매크로를 담은 파일 부분을 다시 썼습니다. 이후 매크로는 실행하지 않았습니다. PivotTable과 XLOOKUP을 확인했고 GridCraft Mac 앱에서 속도를 측정했습니다.\n\n속도에서는 행 120,000개 통합 문서 하나로 작업 여섯 가지를 측정했는데, Excel, GridCraft, LibreOffice Calc의 Mac 앱에서입니다. 다섯 가 등급에 반영됩니다. 스크립트가 모든 명령을 줬고 각 앱 명령이 도착하는 데 필요한 시간을 뺐습니다. 재계산, 필터링, 정렬, 저장 네 라운드는 2026년 12월 22일 오후에, 다섯 번째는 그날 저녁에 실행됐습니다. Mac은 오후에 다른 작업으로 바빴지만 미리 정한 한도 안에 있었습니다. 통합 문서를 열어 앱 시작과 PivotTable 새로고침은 그날 저녁에 측정했습니다. 모든 앱은 시작이 측정되기 전에 닫혔습니다. Performance 섹션은 각 작업이 어디서 끝나는지와 등급 작동 방식을 말합니다. GenOffice Sheets는 Linux에서 Calc와 별도로 측정했습니다. Univer Sheets는 측정하지 않았습니다.\n\n날짜가 있는 앱 릴리스가 있는 온전한 달 비율을 지난 12개월까지 셉니다. 완전한 기록이 필요합니다. 온전한 달 여섯 개 미만의 앱은 첫 릴리스 후 최소 두 주 간격 공개 업데이트 두 개도 필요합니다. LibreOffice Calc와 Univer Sheets는 속한 프로젝트를 통해 셉니다. 차트는 코드 변경을 보여 주며 점수에 영향을 주지 않습니다.\n\n각 앱의 사용자 피드백 출처는 보고와 함께 나열됩니다. 등급은 긍정적인 비율이며 혼합 보고는 절반으로 셉니다. Excel iPhone 및 iPad 앱 리뷰는 세지 않습니다. 사람들은 GitHub를 문제 보고에 사용하므로 거기 말이 인용에 나타날 수는 있지만 등급에는 절대 세지 않습니다."
     },
     "cmp:excel:row:cell-formulas.note": {
       "h": "10ae8a6f1789",
@@ -709,8 +705,8 @@
       "t": "일반 차트는 무료 Univer Sheets 버전을 제외한 모든 앱에서 작동해요. 만든 회사는 차트를 유료 상업 버전에 팔아요. 특수 유형은 더 어려워요. GridCraft 문서는 오차 막대 지원을 꼽지 않아요. 저희 테스트에서 Pareto 차트는 LibreOffice Calc와 GenOffice Sheets에서 비어 있었어요. GenOffice Sheets는 보조 축과 추세선 같은 세부 사항도 빼요."
     },
     "cmp:excel:row:print-sheet.note": {
-      "h": "1c0c5f000887",
-      "t": "Microsoft Excel, LibreOffice Calc, GenOffice Sheets는 인쇄 영역, 방향, 배율을 고를 수 있어요. Chrome에서 GridCraft는 선택한 영역을 인쇄하고 가로로 인쇄했으며 시트를 한 페이지에 맞췄어요. Agent-Native Desktop에서는 GridCraft에서 Print를 눌러도 아무 일도 일어나지 않았어요. Univer Sheets 인쇄는 유료 버전에만 있어요."
+      "h": "605ae7f326ba",
+      "t": "Microsoft Excel, LibreOffice Calc, GenOffice Sheets는 인쇄 영역, 방향, 배율을 선택할 수 있습니다. GridCraft는 빈 이웃 열로 흘러넘친 텍스트를 잘라낼 수 있습니다. 먼저 텍스트가 든 열을 넓히세요. Agent-Native에서는 Print가 PDF를 엽니다. PDF 뷰어에서 인쇄하세요. Univer Sheets는 유료판에서만 인쇄할 수 있습니다."
     },
     "cmp:excel:row:lookups.note": {
       "h": "53918515f0a1",
@@ -725,8 +721,8 @@
       "t": "Excel, LibreOffice Calc, GridCraft, GenOffice Sheets는 CSV 파일을 편집할 수 있는 열로 열어요. GridCraft와 GenOffice Sheets는 고를 수 없게 구분자와 텍스트 인코딩을 추정하므로 특이한 파일은 잘못 들어올 수 있어요. Univer Sheets에서는 Store 에디션에서 여는 메뉴 명령을 찾지 못했어요. 파일을 끌어다 넣기는 시도하지 않았어요."
     },
     "cmp:excel:row:pivottables.note": {
-      "h": "c0c6e55188c1",
-      "t": "피벗 테이블은 긴 목록을 그룹별로 요약해요. 저희는 GridCraft의 Mac 앱에서 간단한 것을 만들었고 합계가 Excel과 일치했어요. GridCraft에는 계산 항목이 없고 Distinct Count는 Excel에서 새로 고치면 일반 Count가 돼요. GenOffice Sheets는 피벗 테이블을 문서에 적었지만 거기에서는 테스트하지 않았어요. Univer Sheets는 Quick pivot 모드로 일회성 요약을 만들 수 있어요."
+      "h": "0d8c56dcb2d4",
+      "t": "PivotTable은 긴 목록을 그룹별로 합산합니다. GridCraft의 Mac 앱에서 간단한 PivotTable을 만들었더니 합계가 Excel의 합계와 일치했습니다. GridCraft에는 계산 항목이 없고, Distinct Count를 Excel에서 새로 고치면 일반 Count로 바뀝니다. 12월 22일에는 GenOffice Sheets가 120,000행 워크북의 PivotTable 새로 고침을 거부했습니다. 파일이 너무 커서 전체를 불러올 수 없었기 때문입니다. Univer Sheets는 Quick pivot 모드로 일회성 요약을 만들 수 있습니다."
     },
     "cmp:excel:row:opens-and-saves-excel-files.note": {
       "h": "0c0f26237537",
@@ -737,8 +733,8 @@
       "t": "Excel, GridCraft, GenOffice Sheets는 표에 합계 행을 더할 수 있어요. LibreOffice Calc는 표시할 수는 있지만 수식을 직접 써야 해요. 표 바로 아래에 입력한 새 행은 무료 앱 4개 중 어느 것에서도 표를 키우지 않았어요. Univer Sheets는 합계 행 없이 필터 버튼이 있는 표를 만들어요."
     },
     "cmp:excel:row:split-column.note": {
-      "h": "7b15b22fdbb1",
-      "t": "명령 하나가 전체 이름을 Univer Sheets를 제외한 모든 앱에서 두 열로 나눠요. Store 에디션 메뉴에서는 나누기 명령을 찾지 못했어요. 무료 Split rows 모드는 목록을 열이 아닌 행으로 나눠요. Univer의 무료 웹 버전 1.6.3에서는 TEXTSPLIT 수식이 이름을 두 셀로 나눴지만 Store 에디션에서는 확인하지 않았어요."
+      "h": "f8d299f3e202",
+      "t": "명령 하나가 Univer Sheets를 제외한 모든 앱에서 전체 이름을 두 열로 나눕니다. Store판 메뉴에서는 나누기 명령을 찾지 못했습니다. 무료 Split rows 모드는 열이 아닌 행으로 목록을 나눕니다. Univer 무료 웹 버전에서는 TEXTSPLIT 수식이 이름을 셀 두 개로 나눴지만, Store판에서는 확인하지 않았습니다."
     },
     "cmp:excel:row:dropdowns.note": {
       "h": "aab0326bcf10",
@@ -809,8 +805,8 @@
       "t": "Linux 앱 스토어 리뷰, 2026"
     },
     "cmp:excel:fb[3].love": {
-      "h": "1df9afb86861",
-      "t": "블로거 한 분이 자주 쓰며 차트와 피벗 테이블이 있는 걸 좋아해요."
+      "h": "b931b7b42315",
+      "t": "블로거 한 명이 자주 쓰고 **차트와 PivotTable**을 좋아합니다."
     },
     "cmp:excel:fb[3].miss": {
       "h": "d4ba7d23d99e",
@@ -853,28 +849,28 @@
       "t": "GridCraft for Mac의 시간을 측정했습니다. Get으로 설치되는 웹 버전은 측정하지 않았습니다."
     },
     "cmp:excel:add[0].scope": {
-      "h": "27393e853a84",
-      "t": "각 앱 시작과 워크북 열기를 측정했지만 이 시간은 등급에 들어가지 않아요."
+      "h": "ac2dd7ee5b18",
+      "t": "2026년 12월 26일, 한 대의 Linux 컴퓨터에서 세 차례 측정"
     },
     "cmp:excel:add[0].metric": {
-      "h": "a5adaaed7521",
-      "t": "앱 시작과 큰 워크북 열기"
+      "h": "1ec9fb1b5a56",
+      "t": "Linux에서 열기, 검색 및 저장"
     },
     "cmp:excel:add[0].summary": {
-      "h": "c998d82bae65",
-      "t": "앱을 닫아 둔 상태에서 시작했을 때 Excel은 GridCraft보다 약 1.5초 먼저 통합 문서를 열었습니다."
+      "h": "22f5e2a50801",
+      "t": "**Calc는 120개 일치 항목을 모두 0.597초에 찾았으며, GenOffice Sheets는 1.424초가 걸렸습니다.** GenOffice는 2.047초에 복사본을 저장해 Calc의 2.423초보다 빨랐습니다.\n\n120,000행을 열고 마지막 셀로 이동하는 데 GenOffice에서는 1.623초, Calc에서는 1.573초가 걸렸습니다. 12월 22일 GenOffice가 Excel 테스트 워크북을 다시 계산하지 않았고 정렬이나 PivotTable 새로 고침을 거부했기 때문에 수식과 PivotTable은 측정에서 제외했습니다.\n\nLinux에서 GenOffice Sheets 0.15.893은 B 등급을, Ubuntu의 이전 버전인 LibreOffice Calc 24.2.7은 A 등급을 받았습니다. 이 등급은 이 세 가지 작업에 대한 해당 버전만의 결과이며, 표의 Mac 등급과는 비교할 수 없습니다."
     },
     "cmp:excel:add[0].method": {
-      "h": "251d558a2375",
-      "t": "각 앱 시작과 워크북 열기도 측정했지만 이 시간은 등급에 들어가지 않아요. 앱마다 창 크기가 달랐기 때문이에요. 다른 다섯 작업에서는 모든 창 크기가 같았어요. 12월 23일까지는 열기 시간도 셈에 들어갔어요. 빼니 Excel 점수는 63.9에서 58.4로, GridCraft는 34.3에서 29.0으로, LibreOffice Calc는 75.7에서 77.0으로 바뀌었어요. 글자 등급은 바뀌지 않았어요."
+      "h": "0cf24f9e2ade",
+      "t": "두 앱을 같은 Ubuntu 컴퓨터에서 오프라인으로 실행했습니다. 실행 중인 앱에서 파일을 열고 Ctrl+End로 마지막 셀로 이동하는 시간, 120개 일치 항목을 모두 찾는 시간, 셀 하나를 바꾼 뒤 새 XLSX 파일로 저장하는 시간을 측정했습니다. 편집은 저장 시간 측정을 시작하기 전에 했습니다. 맨 위에서 Ctrl+Down을 눌렀더니 GenOffice의 세 번의 확인 모두 111행에서 멈췄습니다. 파일에는 120,000행이 모두 들어 있었는데도 그랬습니다. Ctrl+End로는 두 앱 모두 마지막 행에 도달했습니다. 저장된 모든 셀과 숫자 서식을 확인했습니다. 시간은 세 번 실행한 값의 중간값이며, 앱 순서는 번갈아 바꿨습니다."
     },
     "cmp:excel:qa[0][0]": {
       "h": "d2a2eb006c31",
       "t": "Excel의 가장 좋은 무료 대안은 무엇인가요?"
     },
     "cmp:excel:qa[0][1]": {
-      "h": "c1397196cc92",
-      "t": "기능으로는 LibreOffice Calc예요. 다른 무료 앱보다 Excel 기능을 더 많이 커버해요. GridCraft는 보기와 작동 방식이 Excel과 가장 비슷해요. 워크북을 오간다면 전환하기 전에 Excel에서 사본을 열어 서식을 확인하세요."
+      "h": "cb9d6a141f8a",
+      "t": "**LibreOffice Calc가 가장 많은 Excel 기능을 포함하고**, GridCraft는 모습과 작동 방식이 Excel과 가장 비슷합니다. 통합 문서를 오가며 보내면 먼저 Excel에서 저장된 사본을 확인하세요."
     },
     "cmp:excel:qa[0][2]": {
       "h": "27c882d05cdd",
@@ -885,8 +881,8 @@
       "t": "Excel 매크로를 유지할 수 있나요?"
     },
     "cmp:excel:qa[1][1]": {
-      "h": "9e668f58df7b",
-      "t": "매크로에 의존한다면 원본 워크북을 보관하세요. LibreOffice Calc은 일부 Excel 매크로를 실행해요. GenOffice Sheets와 GridCraft는 실행할 수 없지만 명령줄 도구는 저희가 편집한 파일에서 유지했어요."
+      "h": "7048489b0028",
+      "t": "**매크로에 의존한다면 원본 통합 문서를 보관하세요.** LibreOffice Calc는 일부 Excel 매크로를 실행하고, GenOffice Sheets와 GridCraft는 실행할 수 없습니다(다만 저장된 사본은 검사에서 매크로 코드를 유지했습니다)."
     },
     "cmp:excel:qa[1][2]": {
       "h": "48640bc5c6d2",
@@ -921,8 +917,8 @@
       "t": "Excel 쓰는 사람에게 파일을 돌려보낼 수 있나요?"
     },
     "cmp:excel:qa[4][1]": {
-      "h": "cc691252dc7c",
-      "t": "**보내기 전에 Excel에서 사본을 확인하세요.** 표는 사본 몇 개가 저희 편집을 유지하고 두 앱 모두에서 올바르게 보였는지 보여 줘요. 사본은 GridCraft 웹 버전, Calc 스크립트, GenOffice Sheets 명령줄 도구에서 왔어요. GenOffice Sheets 창에서 저장하는 방식은 테스트하지 않았어요. Univer는 Excel 내보내기를 유료 기능으로 꼽아요."
+      "h": "389a1ca98428",
+      "t": "**보내기 전에 Excel에서 복사본을 확인하세요.** 표는 편집 내용이 유지되고 두 앱 모두에서 제대로 보이는 복사본이 몇 개인지 보여 줍니다. 복사본은 GridCraft 웹 버전, Calc 스크립트, GenOffice Sheets 명령줄 도구를 이용해 만들었습니다. Linux 속도 테스트에서는 GenOffice Sheets 창을 이용해 다른 워크북을 저장했습니다. Univer는 Excel 내보내기를 유료 기능으로 안내합니다."
     },
     "cmp:excel:qa[4][2]": {
       "h": "b5c5a862d815",
@@ -933,8 +929,8 @@
       "t": "비밀번호로 보호된 워크북이 열릴까요?"
     },
     "cmp:excel:qa[5][1]": {
-      "h": "d1cfc005b6e4",
-      "t": "GridCraft 문서는 보호된 워크북을 열 수 있지만 저장한 사본에는 비밀번호가 없다고 해요. LibreOffice Calc는 저장할 때 비밀번호를 설정할 수 있어요. GenOffice 문서는 GenOffice Sheets가 저장할 때 같은 비밀번호를 유지한다고 해요."
+      "h": "d58732a755fd",
+      "t": "**GridCraft는 보호된 통합 문서를 열지만 저장 시 비밀번호를 제거합니다.** LibreOffice Calc는 저장 시 비밀번호를 설정할 수 있고, GenOffice는 GenOffice Sheets가 원래 비밀번호를 유지한다고 말합니다."
     },
     "cmp:excel:qa[5][2]": {
       "h": "e51a74eb9261",
@@ -945,8 +941,8 @@
       "t": "어떤 컴퓨터에서 실행되나요?"
     },
     "cmp:excel:qa[6][1]": {
-      "h": "28513deeca0e",
-      "t": "GridCraft, LibreOffice Calc, GenOffice Sheets는 모두 Windows, Mac, Linux용 데스크톱 앱이 있어요. GridCraft는 브라우저에서도 실행돼요. Univer Sheets는 브라우저용으로 만들어졌어요. Excel은 Windows와 Mac용 데스크톱 앱과 그 외 모든 것을 위한 웹 버전이 있어요. 휴대폰에서는 Excel 완전 앱이 있어요. LibreOffice 자체 Android 앱은 주로 뷰어지만, LibreOffice 기반 앱인 Collabora Office는 iPhone과 Android에서 편집할 수 있어요."
+      "h": "448be997a506",
+      "t": "**GridCraft, LibreOffice Calc, GenOffice Sheets 모두 Windows, Mac, Linux에서 실행되고**, GridCraft와 Univer Sheets는 브라우저에서도 실행됩니다. Excel에는 Windows, Mac, 웹, 전체 휴대폰 앱이 있습니다.\n\nLibreOffice Android 앱은 주로 뷰어이지만, Collabora Office(LibreOffice 기반)는 iPhone과 Android에서 편집합니다."
     },
     "cmp:excel:qa[6][2]": {
       "h": "a88643bac6ce",
@@ -957,24 +953,24 @@
       "t": "Google Sheets는 왜 이 목록에 없나요?"
     },
     "cmp:excel:qa[7][1]": {
-      "h": "a0adc2ecc671",
-      "t": "Google Sheets는 무료이고 함께 작업하기 좋지만 스프레드시트를 Google 클라우드에 보관해요. 이 가이드는 실행하고 바꿀 수 있는 무료 앱을 다뤄요. Google Sheets는 자체 가이드에서 비교해요."
+      "h": "5320f099fc1c",
+      "t": "**Google Sheets는 Google 클라우드에 있습니다.** 반면 이 가이드는 직접 실행할 수 있는 무료 앱을 다룹니다. Google Sheets는 자체 가이드에서 다룹니다."
     },
     "cmp:excel:qa[7][2]": {
       "h": "a396f0d83273",
       "t": "Google Sheets 가이드 읽기"
     },
     "gr:alternatives/excel:GenOffice Sheets:Performance.s": {
-      "h": "7f4b3d4cfccf",
-      "t": "GenOffice Sheets의 시간은 측정하지 않았습니다. 120,000행 통합 문서에서 2026년 12월 22일에 사용한 버전은 재계산을 하지 못했고 정렬과 피벗 테이블 새로 고침도 거부했습니다. 따라서 Excel과 같은 작업을 수행할 수 없었습니다."
+      "h": "03a05db8ee33",
+      "t": "GenOffice Sheets를 Excel과 비교해 측정할 수 없었습니다. 12월 22일 GenOffice Sheets는 워크북을 다시 계산하지 않았고 정렬이나 PivotTable 새로 고침을 거부했습니다. [별도의 Linux 테스트](#performance)에서 LibreOffice Calc를 상대로 더 가벼운 작업 3개에서 B 등급을 받았습니다."
     },
     "gr:alternatives/excel:GenOffice Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     },
     "gr:alternatives/excel:GenOffice Sheets:User feedback.s": {
-      "h": "b9dc1f01340f",
-      "t": "GenOffice Sheets의 사용자 피드백 등급에 필요한 직접 경험이 담긴 의견 10개를 확인하지 못했습니다."
+      "h": "9e384041d442",
+      "t": "GenOffice Sheets에 대한 직접 보고 9개를 찾았습니다. 등급에는 10개가 필요합니다."
     },
     "gr:alternatives/excel:GenOffice Sheets:User feedback.st": {
       "h": "a1854e1350e4",
@@ -995,6 +991,30 @@
     "gr:alternatives/excel:Univer Sheets:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "보고서 부족"
+    },
+    "cmp:excel:add[1].scope": {
+      "h": "27393e853a84",
+      "t": "각 앱 시작과 워크북 열기를 측정했지만 이 시간은 등급에 들어가지 않아요."
+    },
+    "cmp:excel:add[1].metric": {
+      "h": "a5adaaed7521",
+      "t": "앱 시작과 큰 워크북 열기"
+    },
+    "cmp:excel:add[1].summary": {
+      "h": "c998d82bae65",
+      "t": "앱을 닫아 둔 상태에서 시작했을 때 Excel은 GridCraft보다 약 1.5초 먼저 통합 문서를 열었습니다."
+    },
+    "cmp:excel:add[1].method": {
+      "h": "251d558a2375",
+      "t": "각 앱 시작과 워크북 열기도 측정했지만 이 시간은 등급에 들어가지 않아요. 앱마다 창 크기가 달랐기 때문이에요. 다른 다섯 작업에서는 모든 창 크기가 같았어요. 12월 23일까지는 열기 시간도 셈에 들어갔어요. 빼니 Excel 점수는 63.9에서 58.4로, GridCraft는 34.3에서 29.0으로, LibreOffice Calc는 75.7에서 77.0으로 바뀌었어요. 글자 등급은 바뀌지 않았어요."
+    },
+    "alt:excel:compat.table.takeaway": {
+      "h": "6103a1ac5e86",
+      "t": "**보내기 전에 Excel에서 저장된 사본을 확인하세요.** 셀 하나 편집만으로 통합 문서 전체가 다시 저장되기 때문입니다."
+    },
+    "orig:excel:slides[1].alt": {
+      "h": "2de4cbce5949",
+      "t": "XLOOKUP이 Excel에서 모니터 암의 $95 가격을 찾습니다."
     }
   }
 }

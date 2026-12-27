@@ -85,8 +85,8 @@
       "t": "**Prüfen Sie eingefügte und exportierte Inhalte.** Zwei Zeilen tabulatorgetrennter Text, die wir in eine Tabelle einfügten, landeten in einer einzigen Zelle. Bei einer unter Linux gespeicherten Webseite verwies ein Bildlink auf unseren eigenen Computer."
     },
     "rev:marktext:win.alt": {
-      "h": "163160b985a6",
-      "t": "MarkText mit geöffneter Ordnersuche. Neben der geöffneten Seite werden Treffer für das Wort light in vier Dateien angezeigt"
+      "h": "47c83d55badd",
+      "t": "MarkText in einem dunklen Theme mit drei in Tabs geöffneten Dateien und der Seite Passage report neben ihrem Inhaltsverzeichnis"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",
@@ -117,8 +117,8 @@
       "t": "KI-Modelle bewerteten unsere Screenshots. Nach der ersten Runde legten wir fest, wie diese Bilder, Einstellungen und Zeichen behandelt werden. Anschließend ließen wir andere KI-Modelle die betroffenen Dateien erneut in MarkText und Typora bewerten, ohne die früheren Ergebnisse zu sehen. Bei der von MarkText gespeicherten und anschließend in Typora geöffneten Kopie zählten wir nur die Änderungen."
     },
     "rev:marktext:method[5][0]": {
-      "h": "916c8784e192",
-      "t": "Wir haben keine eigenen Ergebnisse zu PDFs oder Word-Dokumenten und keine Tabellenzeilen gezogen. Unsere Angaben zu PDFs stammen aus der Anleitung von MarkText. Die Rechtschreibprüfung markierte keinen unserer beiden Rechtschreibfehler. Da wir nicht herausfinden konnten, warum, testen Sie die Funktion auf Ihrem eigenen Computer, bevor Sie sich darauf verlassen."
+      "h": "587976810b19",
+      "t": "Für Word-Dokumente haben wir keine eigenen Ergebnisse. In einem separaten MarkText-0.24.0-Linux-Lauf haben wir eine Tabellenzeile nach oben verschoben und zurückgezogen und das Ziehen von Spalten nicht getestet. Für PDF haben wir das Erstellen einer PDF aus unserem Testbuch zeitlich gemessen und geprüft, ob die erstellte Datei jeden Buchstaben bewahrt hat, aber wir haben nicht beurteilt, wie die PDF aussieht. Die Rechtschreibprüfung hat keine unserer beiden Falschschreibungen markiert, und wir konnten nicht herausfinden, warum. Probieren Sie es also auf Ihrem eigenen Computer aus, bevor Sie sich darauf verlassen."
     },
     "rev:marktext:method[6][0]": {
       "h": "bd7ed6060681",
@@ -181,8 +181,8 @@
       "t": "Kann MarkText Tabellen ohne die Zeichen bearbeiten?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
-      "h": "8595e2ddfafc",
-      "t": "**Ja, für selbst erstellte Tabellen, weniger für eingefügte.** Sie wählen die Größe der Tabelle und schreiben direkt in die Zellen, ohne sichtbare Markdown-Symbole. Außerdem können Sie Zeilen und Spalten per Ziehen neu anordnen.\n\nEingefügter Text mit Tabulatoren kann in einer einzigen Zelle landen. Prüfen Sie eingefügte Tabellen daher, bevor Sie sich darauf verlassen. Auch in Typora können Sie eine Größe wählen und in die Zellen schreiben. Tabellen sind also kein Grund für einen Wechsel."
+      "h": "43af9f52d113",
+      "t": "**Ja für Tabellen, die Sie selbst erstellen, weniger für eingefügte.** Sie legen Größe und Typ der Tabelle direkt in den Zellen fest, ohne dass Markdown-Symbole angezeigt werden, und Sie können Zeilen und Spalten per Ziehen in eine neue Reihenfolge bringen. Für eine Zeile fahren Sie knapp außerhalb der rechten Tabellenkante über den Bereich, halten den Griff dort kurz fest und ziehen dann. In unserem Linux-Test hat das die Zeile Menu cards über Poster run verschoben und wieder zurück.\n\nEingefügter tabulatorgetrennter Text kann in einer einzigen Zelle landen, prüfen Sie eine eingefügte Tabelle also, bevor Sie sich darauf verlassen. Auch Typora lässt Sie Größe und Typ in den Zellen festlegen, Tabellen sind also kein Grund zu wechseln."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
       "h": "4370243a0f26",
@@ -353,8 +353,8 @@
       "t": "Nutzer haben darum bei beiden Apps gebeten. Die Anfragen sind noch offen."
     },
     "rev:marktext:note:daily-count": {
-      "h": "26910e488abf",
-      "t": "Beide Apps zählen die Wörter in einem Dokument. Im Code von MarkText haben wir keine Tagesgesamtzahl gefunden. In der Anleitung von Typora wird sie nicht erwähnt, und da der Quellcode nicht öffentlich ist, können wir nicht ausschließen, dass es sie gibt."
+      "h": "a8cc39ca9e80",
+      "t": "Beide zählen die Wörter in einem Dokument. Wir fanden keine Tagessumme im Code von MarkText, und Typora hat auch keine eingebaute: seine Anleitung führt nur Dokumentenzahlen auf. Das Writing Stats-Add-on seiner Hersteller zählt die Wörter, die Sie jeden Tag schreiben, benötigt aber die Typora 2.0 Beta."
     },
     "rev:marktext:note:format-in-place": {
       "h": "7b0fef41cb4a",
@@ -487,6 +487,18 @@
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "Wie wir gemessen haben und jeder einzelne Durchgang"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "Originale Bildschirmaufnahme von MarkText 0.24.0 unter Linux mit einer Tabelle für einen fiktiven Druckladen."
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "In MarkText verschiebt der Griff am rechten Rand Menu cards über Poster run und wieder zurück, wobei Bluefin Cafe und 120 Drucke der Zeile folgen."
+    },
+    "rev:marktext:story:folders-in-marktext.img[0].alt": {
+      "h": "29263ef0b13e",
+      "t": "MarkText mit geöffneter Ordnersuche. Sie listet Treffer für das Wort light in vier Dateien neben der geöffneten Seite Beacon log"
     }
   }
 }

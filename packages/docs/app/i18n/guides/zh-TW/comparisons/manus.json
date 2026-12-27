@@ -233,12 +233,12 @@
       "t": "Hacker News，2026"
     },
     "alt:manus:app:openclaw.rev.q[2].text": {
-      "h": "e619becf9268",
-      "t": "嗯，我還是想用它，但我第一天試用 openclaw + opus，就花了約 $500……"
+      "h": "4566d9f1579d",
+      "t": "我用 OpenClaw 機器人大概一個月了，我相當滿意。"
     },
     "alt:manus:app:openclaw.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "e0d9042b83aa",
+      "t": "Bluesky，2026 年 3 月"
     },
     "alt:manus:app:openclaw.rev.qa[0].q": {
       "h": "27419b8e5105",
@@ -397,8 +397,8 @@
       "t": "**如果您想自行安裝，並從一開始就使用內含排程和聊天應用程式的版本、本機模型，或匯入現有 OpenClaw 設定的方式，請先改用 Hermes Agent。**\n\n**如果您熟悉軟體設定、想以低成本處理小型例行任務，或需要讓模型和檔案留在自己的電腦上，請改用 OpenClaw。**我們提供的 Agent-Native 版本較簡單，排程和聊天應用程式預設關閉。\n\n**如果您想不必設定就能製作精美的報告、簡報或網站，或希望關上筆電後工作仍能繼續，請繼續使用 Manus。**\n\n如果您主要是因為點數用完而困擾，取消前可以先用低成本或本機模型，在 Hermes Agent 或 OpenClaw 中試做相同任務。"
     },
     "cmp:manus:method": {
-      "h": "28aceda4f38c",
-      "t": "9to5Mac 報導 Manus 桌面版於 March 17, 2026 推出。Homebrew 記錄了 May 到 November 的更新。我們無法確認另外四個月的情況，因此「開發」項目未評分。\n\n我們查閱各開發者的官方頁面，確認功能和價格，並查看公開程式碼中的 Agent-Native 版本設定。Hermes Agent 的各項資料來自開發者公開的文件和程式碼，我們都已閱讀。我們在應用程式中執行了一項任務，但沒有測試表格中的功能。Manus 和 OpenClaw 的圖片來自其開發者。我們在 December 24, 2026 使用兩台 Mac 和版本 1.1.0 拍攝 Hermes Agent 的兩張圖片。摘要部分使用開發者提供的免費託管模型，無須帳戶。我們總共提出三次請求，因為前兩次忘了附上檔案資料夾。資料夾中有一個檔案描述了我們想要的摘要，因此這個範例無法呈現 Hermes Agent 在沒有這項協助時的表現。\n\n功能評分。Manus 在 12 分中得到 11 分，無法確認的項目不計分。Hermes Agent 得 11 分，OpenClaw 得 10 分。由於我們提供的 OpenClaw 版本關閉了排程和聊天應用程式，因此這兩項各給 OpenClaw 一半分數。Hermes Agent 在筆電闔上後持續工作，以及製作可編輯的簡報和網站這兩項各得一半分數，因為它需要一台持續開機的電腦，而且沒有視覺化簡報編輯器。\n\n使用者回饋。我們統計了 Manus 的 74 則、OpenClaw 的 50 則，以及 Hermes Agent 的 138 則回報。我們展示了 Manus 和 OpenClaw 的部分留言。\n\nOpenClaw 在最近 12 個完整月份中，每個月都發布了版本。Hermes Agent 在 March 到 November 2026 的每個月都發布了穩定版本。\n\n這份指南由 Claude 撰寫初稿、GPT 編修，Gemini 和 Muse 協助整理使用者回報。它們的開發者 Anthropic、OpenAI、Google 和 Meta 都提供與 Manus、OpenClaw 和 Hermes Agent 競爭的 AI 助理。"
+      "h": "b391a681b566",
+      "t": "Manus 的部落格和 Homebrew 顯示它在 12 個月中至少 11 個月都有更新。我們無法確認 1 月的更新是否每個人都收到了。\n\n我們在每家開發者的自家頁面檢查功能和價格，並在公開程式碼中檢查 Agent-Native 版本的設定。Hermes Agent 的各列來自我們閱讀過的開發者已發表文件和程式碼。我們在應用程式中跑了一個工作，但沒有測試表格中的功能。Manus 和 OpenClaw 的圖片來自它們的開發者。我們在 2026 年 12 月 24 日用 1.1.0 版在兩台 Mac 上拍了兩張 Hermes Agent 圖片。摘要部分，我們在沒有帳號的情況下用了開發者的免費代管模型。它花了三次請求，因為前兩次我們忘了附上檔案資料夾。那個資料夾中有一個檔案描述了我們想要的摘要，所以這個範例不能顯示 Hermes Agent 在沒有這種協助時的效果如何。\n\n功能分數。Manus 得 12 分中的 11 分，我們無法確認的那列得 0 分。Hermes Agent 得 11 分，OpenClaw 得 10 分。OpenClaw 的排程和聊天應用程式得到一半分數，因為我們提供的版本兩者都關閉了。Hermes Agent 因為需要一台保持開機的機器且沒有視覺化簡報編輯器，所以在筆電關閉時繼續工作以及可編輯的簡報和網站兩項得到一半分數。\n\n使用者意見回饋。我們數出 Manus 有 74 份回報，OpenClaw 有 50 份，Hermes Agent 有 138 份。我們展示 Manus 和 OpenClaw 的精選留言。\n\nOpenClaw 在過去 12 個完整月份的每個月都發行了一個版本。Hermes Agent 在 2026 年 3 月到 11 月的每個月都發行了穩定版。\n\nClaude 起草了這份指南，GPT 編輯了它，Gemini 和 Muse 協助分類使用者回報。它們的開發者 Anthropic、OpenAI、Google 和 Meta，都有與 Manus、OpenClaw 和 Hermes Agent 競爭的 AI 助理。"
     },
     "cmp:manus:row:research-many.note": {
       "h": "4fa58df26916",
@@ -445,8 +445,8 @@
       "t": "在 Manus 中，您可以新增自己的開發者金鑰，此功能目前為測試版。在 Hermes Agent 中，您可以用一個指令切換模型和服務商。"
     },
     "cmp:manus:row:local-model.note": {
-      "h": "82f779583e6f",
-      "t": "Manus 在雲端執行。我們無法確認它是否能使用您自己電腦上的模型。"
+      "h": "050bf3675b66",
+      "t": "Manus 是託管服務：它的開發者運行代理和工作環境，Manus Flex 則透過 API 金鑰連接供應商的模型。我們能讀到的 Manus 頁面沒有說你可以在自己的電腦上運行模型。"
     },
     "cmp:manus:fb[0].love": {
       "h": "6552cb359474",
@@ -604,14 +604,6 @@
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },
-    "gr:alternatives/manus:Manus:Development.s": {
-      "h": "76616b6aff40",
-      "t": "9to5Mac 報導了 3 月的桌面版推出消息，而 Homebrew 列出了 5 月至 11 月的更新。我們無法核實其餘四個月的情況。"
-    },
-    "gr:alternatives/manus:Manus:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
-    },
     "gr:alternatives/manus:Manus:Performance.s": {
       "h": "0c259b1045f5",
       "t": "Manus 在雲端執行，而 OpenClaw 則在您選擇的電腦上執行，並使用您提供的模型，因此測得的時間反映的是電腦和模型，而非應用程式本身。"
@@ -651,6 +643,30 @@
     "gr:alternatives/manus:Hermes Agent:Performance.st": {
       "h": "51e3a01219f2",
       "t": "尚未測試"
+    },
+    "alt:manus:app:openclaw.rev.q[3].text": {
+      "h": "8acc02fc683e",
+      "t": "有時候在 openclaw 裡跟模型搏鬥很累。你選擇的主要模型是智慧和成本之間的平衡。大部分時候平衡得很好，直到有一天不平衡了。"
+    },
+    "alt:manus:app:openclaw.rev.q[3].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky，2026 年 3 月"
+    },
+    "alt:manus:app:openclaw.rev.q[4].text": {
+      "h": "e619becf9268",
+      "t": "嗯，我還是想用它，但第一天我試 openclaw + opus，它花了我大約 500 美元..."
+    },
+    "alt:manus:app:openclaw.rev.q[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:manus:fb[1].q[4].text": {
+      "h": "8acc02fc683e",
+      "t": "有時候在 openclaw 裡跟模型搏鬥很累。你選擇的主要模型是智慧和成本之間的平衡。大部分時候平衡得很好，直到有一天不平衡了。"
+    },
+    "cmp:manus:fb[1].q[4].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky，2026 年 3 月"
     }
   }
 }

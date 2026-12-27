@@ -169,12 +169,8 @@
       "t": "按小時計費時，它好用嗎？"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "293e3eec09a2",
-      "t": "**是的，這正是它勝過 Todoist 的地方。** 計時器是內建功能，因此待辦事項和工時都集中在同一處。"
-    },
-    "rev:super-productivity:story:track-time.b[1].t[0]": {
-      "h": "db2d559b21cb",
-      "t": "在 Todoist 中，您需要安裝 Toggl Track 瀏覽器擴充功能並建立帳戶，而且只能在 Todoist 網頁版使用。"
+      "h": "f61bab4e4d68",
+      "t": "**是的，這正是它勝過 Todoist 的地方。** 計時器是內建功能，因此任務和工時都集中在同一處。在網頁版應用程式中，我們的測試任務顯示已花 1m，預估為 30m，而 Working today 也顯示 1m。"
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -295,14 +291,6 @@
     "orig:todoist:ifLink": {
       "h": "1f630e382176",
       "t": "前往 Todoist 官方網站"
-    },
-    "gr:reviews/super-productivity:Super Productivity:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "清單中有 300 項待辦事項時，三款應用程式通常都能在不到一秒內完成每項工作。速度太快，無法用我們的測試公平比較，因此不評分。"
-    },
-    "gr:reviews/super-productivity:Super Productivity:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "不評分"
     },
     "gr:reviews/super-productivity:Todoist:Compatibility.s": {
       "h": "206d362d470f",
@@ -503,6 +491,18 @@
     "hl:super-productivity[3].source": {
       "h": "f8d8d3ab1734",
       "t": "Linux app store, 2026"
+    },
+    "rev:super-productivity:story:track-time.b[2].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "在 Todoist 中，您需要安裝 Toggl Track 瀏覽器擴充功能並建立帳戶，而且只能在 Todoist 網頁版使用。"
+    },
+    "rev:super-productivity:story:track-time.b[1].img[0].alt": {
+      "h": "1363c0a1559b",
+      "t": "Super Productivity 網頁版中的 Today 畫面：計時器正在為「Sketch the garden layout」計時，顯示已花 1m，預估為 30m，而標題列中的 Working today 顯示為 1m"
+    },
+    "rev:super-productivity:story:track-time.credit[0]": {
+      "h": "702cd22f85b1",
+      "t": "Super Productivity 20.4.0WB 網頁版應用程式，在 Linux 上測試，日期為 2026 年 12 月 27 日。這是 Today 畫面上方的原生裁切畫面。離線開啟 Settings 時，裁切畫面下方出現 NG0750 錯誤，因此未顯示 Focus mode 和 Schedule。"
     }
   }
 }

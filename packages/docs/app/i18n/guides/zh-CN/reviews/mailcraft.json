@@ -13,24 +13,24 @@
       "t": "一款用于邮件和日历的免费 Microsoft Outlook 替代品"
     },
     "rev:mailcraft:reason": {
-      "h": "b4cb95f04064",
-      "t": "**在“应用和模组”中试用经典 Outlook 布局。**要打开 .pst 文件或连接 Microsoft 365 工作账户，请下载 MailCraft 桌面应用，并确认您可以登录和发送邮件。"
+      "h": "cd30eca1adc9",
+      "t": "**在 Apps & Mods 中试试经典的 Outlook 布局。** 在 Mac 上，Get 会构建 Mac 版，你选择时它就能复制你的浏览器邮箱。如需连接 Microsoft 365 工作账户，请下载 MailCraft 的桌面应用并自行核查登录和发送功能；我们尚未在 Mac 版中测试过真实账户。"
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
       "t": "MailCraft 用起来像 Outlook 吗？"
     },
     "rev:mailcraft:body": {
-      "h": "a7fd006a645a",
-      "t": "**MailCraft 的开发者展示了一个熟悉的界面，经典 Outlook 用户应该会觉得亲切。**Agent-Native 版本会以这种布局打开示例邮箱，方便您试用。\n\n它也能打开保存为 .eml 或 .mbox 格式的邮件。"
+      "h": "9364ac94bfb8",
+      "t": "**MailCraft 的开发商为用过经典 Outlook 的人呈现了一个熟悉的界面。** 浏览器版会以这种布局打开一个示例邮箱，方便你试用这种排版。\n\n以 .eml 或 .mbox 文件保存的邮件也能在浏览器版中打开。Mac 上的现有用户可以保留浏览器邮件，并在 Desktop 中选择 **Get MailCraft for Mac**。保存已打开的草稿并退出 Mac 版，再选择 **Bring my mail**，即可把一个邮箱复制过去（每个邮箱 32 MB）。"
     },
     "rev:mailcraft:result": {
       "h": "554ea232c79c",
       "t": "**MailCraft 免费使用，您的邮箱地址和服务商都不变。** MailCraft for Business 为组织提供付费部署和支持，您目前支付的邮箱费用也会照常收取。"
     },
     "rev:mailcraft:snag": {
-      "h": "5fc73cb9046b",
-      "t": "通过 Get 安装的版本只能打开示例邮件以及 .eml 或 .mbox 文件。要实时使用自己的账户，请下载桌面应用。"
+      "h": "576da1dbd71d",
+      "t": "在 Mac 上，Get 会构建 Mac 版；我们尚未在其中测试过真实账户。在其他地方，Get 安装的是浏览器版，它只能打开示例邮件和 .eml 或 .mbox 文件。"
     },
     "rev:mailcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,20 +41,20 @@
       "t": "**如果您在 Linux 上要管理多个收件箱，MailCraft 的桌面应用看起来很合适。** 开发者介绍了合并邮件列表、规则和 Outlook 归档导入功能。\n\n迁移工作账户前，请确认两件事：MailCraft 无法打开或保存加密邮件中的附件，也无法预订会议室。"
     },
     "rev:mailcraft:takeaway": {
-      "h": "baa8258b07c6",
-      "t": "**如果您怀念经典版 Outlook，或想在 Linux 上使用桌面邮件应用，可以试试 MailCraft。** 在 MailCraft 桌面应用中，先添加一个账户，然后给自己发一封邮件。\n\n如果您使用 Microsoft 365，也请回复一封会议邀请。确认账户能正常使用之前，请保留 Outlook。\n\n**如果您依赖 Quick Steps，或雇主不批准使用其他邮件应用，请继续使用 Outlook。**"
+      "h": "6bcb7557fd6b",
+      "t": "**如果你想念经典 Outlook，或者想要一款 Linux 桌面邮件应用，可以试试 MailCraft。** 在 Mac 上，Get 会构建 Mac 版；在把浏览器邮箱复制到其中之前，请先保存已打开的草稿。在 MailCraft 的桌面应用中，先从一个账户开始，并给自己发一封邮件。\n\n如果你使用 Microsoft 365，也请回复一个会议邀请。在确认你的账户可用期间，请保留 Outlook。\n\n**如果你依赖 Quick Steps，或者你的雇主不会批准另一款邮件应用，请继续使用 Outlook。**"
     },
     "rev:mailcraft:feedback": {
-      "h": "8e7de82b07d4",
-      "t": "我们参考了 MailCraft 的文档、发行说明、已知问题列表，以及使用者的报告。在 Agent-Native 版本 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 提示浏览器无法导入该文件。我们没有选择文件，也没有连接账户。\n\n除了我们在 Linux 上计时得出的速度数据外，关于桌面应用的信息都来自 MailCraft 的文档。关于 Outlook，我们参考了截至 2026 年 12 月 21 日记录的 Microsoft 页面。对于 Outlook for Mac 16.118，我们检查了应用文件中的英文菜单命令和账户选项。我们没有连接邮箱、发送邮件或预订会议室。MailCraft 自己的问题跟踪器中的报告不计入评分，因为用户通常会在遇到问题时前往那里反馈。MailCraft 的开发者与我们没有关联，但我们为它制作了这两个模组。此处显示的 GitHub 问题引用不计入用户报告数量。"
+      "h": "17f979e51df5",
+      "t": "我们参考了 MailCraft 的文档、发布说明和已知缺口列表，也看了使用者的报告。在浏览器版 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 表示浏览器无法导入该文件。我们没有选择文件，也没有连接账户。\n\n关于桌面应用的信息，除在 Linux 上计时的速度外，都来自 MailCraft 的文档。关于 Outlook，我们使用了截至 2026 年 12 月 21 日记录的 Microsoft 页面。对于 Outlook for Mac 16.118，我们核查了应用文件中英文菜单命令和账户选项。我们没有连接邮箱、发送邮件或预订会议室。MailCraft 自有问题跟踪器中的报告不计入评级，因为人们去那里通常是因为出了问题。MailCraft 的开发商与我们无关，但我们为它制作了两个模组。这里展示的 GitHub 问题引用不计入用户报告数量。"
     },
     "rev:mailcraft:desc": {
       "h": "0f149eabaa79",
       "t": "MailCraft 是一款免费的邮件和日历应用，外观类似经典版 Outlook。桌面应用可以导入 .pst 文件，但无法将其导出保存。"
     },
     "rev:mailcraft:v.intro": {
-      "h": "5e230f026091",
-      "t": "**它有两个版本，你选哪一个决定了能否打开真实的收件箱。** 通过 Get 安装的版本只能打开示例邮件和已保存的 .eml、.mbox 文件；桌面应用则可以连接你的邮箱账号。"
+      "h": "f456aca784b0",
+      "t": "**MailCraft 以免费形式带回了经典的 Outlook 布局。** 更关键的问题是，它能否处理你自己的邮件和工作账户。"
     },
     "rev:mailcraft:v.good[0]": {
       "h": "8e7b1da014df",
@@ -69,8 +69,8 @@
       "t": "**桌面应用可以帮您安排会议。**使用 Microsoft 365 工作帐户时，您可以查看同事的空闲时间、邀请他们、添加 Teams 链接、跟踪回复并建议其他时间，但不能预订会议室，所以请先测试发送一份邀请。"
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "e329d9657eb8",
-      "t": "**它有两个版本。**通过 Get 安装的版本可以打开示例邮件，以及保存在这台电脑上的 .eml 或 .mbox 文件，但无法连接到实时收件箱或发送邮件。桌面应用支持 Outlook 存档和 Microsoft 365 工作账户。"
+      "h": "68caf366adbf",
+      "t": "**在 Mac 上，Get 会构建 Mac 原生版，在其他地方则是浏览器版。** 浏览器版可以打开保存在这台电脑上的示例邮件以及 .eml 或 .mbox 文件，但无法连接实时收件箱或发送邮件。我们尚未在 Mac 版中测试过真实账户，卸载 Mac 版会删除它存放在你 Mac 上的邮件。"
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "1dfdcb75a09d",
@@ -89,24 +89,12 @@
       "t": "MailCraft 收件箱：功能区完全展开，文件夹在左侧，邮件在右侧"
     },
     "rev:mailcraft:slides[0].alt": {
-      "h": "574a3d03d394",
-      "t": "MailCraft 日历中一周的虚构会议安排"
+      "h": "fbf4ec8f5918",
+      "t": "正在滚动的 MailCraft 0.17.1 内置演示收件箱。录像已加速并显示指针。"
     },
     "rev:mailcraft:slides[1].alt": {
-      "h": "fbf4ec8f5918",
-      "t": "MailCraft 0.17.1 内置演示收件箱的滚动录屏。视频已加速，并显示了鼠标指针。"
-    },
-    "rev:mailcraft:slides[1].caption": {
-      "h": "6af48e7875d6",
-      "t": "内置演示收件箱，并非真实邮箱。"
-    },
-    "rev:mailcraft:slides[1].clip.alt": {
-      "h": "fbf4ec8f5918",
-      "t": "MailCraft 0.17.1 内置演示收件箱的滚动录屏。视频已加速，并显示了鼠标指针。"
-    },
-    "rev:mailcraft:slides[1].clip.caption": {
-      "h": "6af48e7875d6",
-      "t": "内置演示收件箱，并非真实邮箱。"
+      "h": "574a3d03d394",
+      "t": "MailCraft 日历中一周的虚构会议"
     },
     "rev:mailcraft:perf": {
       "h": "37bb48823a12",
@@ -145,8 +133,8 @@
       "t": "仅限本地文件"
     },
     "rev:mailcraft:compat.table.row[0].c[1]": {
-      "h": "bfb84d73dc97",
-      "t": "Agent-Native 版本可以打开保存在这台电脑上的 .eml 和 .mbox 邮件文件。它**无法连接到实时收件箱、发送或接收邮件**，也无法打开 .pst 文件；这些功能需要使用桌面应用。"
+      "h": "c39aa5f75bf8",
+      "t": "浏览器版可以打开保存在这台电脑上的 .eml 和 .mbox 邮件文件。它**无法连接实时收件箱、发送或接收邮件**，也无法打开 .pst 文件；这些功能需要桌面应用。"
     },
     "rev:mailcraft:compat.table.row[1].c[0]": {
       "h": "050c33dcf070",
@@ -199,10 +187,6 @@
     "rev:mailcraft:story:meetings.b[1].t[0]": {
       "h": "b91b3d2b786c",
       "t": "应用在发送更新或取消通知前会先询问您。我们尚未测试此功能，请先与一位同事测试发送一封邀请。"
-    },
-    "rev:mailcraft:story:meetings.b[2].t[0]": {
-      "h": "c67a989334b5",
-      "t": "如果您使用个人 Outlook.com 帐户，请继续使用 Outlook。您可能收不到邀请、回复和取消通知。"
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -445,12 +429,12 @@
       "t": "Outlook for Mac 支持使用证书进行 S/MIME 加密。MailCraft 桌面应用可以签名和加密邮件，但目前无法打开或保存加密邮件中的附件。"
     },
     "rev:mailcraft:note:pst": {
-      "h": "fd18eb3ce22f",
-      "t": "Outlook for Mac 提供导入 Windows .pst 归档的命令。MailCraft 桌面应用可以导入该文件，但无法保存为此格式。Agent-Native 版本无法导入该文件。"
+      "h": "8c32a0e6e498",
+      "t": "Outlook for Mac 为 Windows 的 .pst 存档提供了导入命令。MailCraft 的桌面应用可以导入该文件，但不能保存此类文件。浏览器版无法导入。"
     },
     "rev:mailcraft:note:m365": {
-      "h": "2498b3e33ec8",
-      "t": "MailCraft 桌面应用可以连接到它，不过您的公司可能需要先批准。Agent-Native 版本无法连接。"
+      "h": "3ced2d55aa3e",
+      "t": "MailCraft 的桌面应用可以连接该账户，不过你的公司可能需要先批准。浏览器版无法连接。"
     },
     "rev:mailcraft:note:outlook-com": {
       "h": "aca136cb2fb1",
@@ -463,6 +447,18 @@
     "rev:mailcraft:note:linux": {
       "h": "2d77f7847038",
       "t": "在 Linux 上，请通过浏览器使用 Outlook。非官方 Linux 应用封装了网页版。MailCraft 有自己的 Linux 应用。"
+    },
+    "rev:mailcraft:slides[0].caption": {
+      "h": "6af48e7875d6",
+      "t": "内置演示收件箱，不是真实邮箱。"
+    },
+    "rev:mailcraft:slides[0].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "正在滚动的 MailCraft 0.17.1 内置演示收件箱。录像已加速并显示指针。"
+    },
+    "rev:mailcraft:slides[0].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "内置演示收件箱，不是真实邮箱。"
     }
   }
 }

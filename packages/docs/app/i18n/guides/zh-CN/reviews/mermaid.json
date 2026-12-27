@@ -169,8 +169,8 @@
       "t": "您提供的内容"
     },
     "rev:mermaid:compat.table.takeaway": {
-      "h": "e55a69728eb0",
-      "t": "将 Mermaid 文本与项目一起保存，每次修改后都发送新链接。"
+      "h": "df1a50e1675f",
+      "t": "评分只涵盖打开 Mermaid 文件。我们尚未验证从 Lucidchart 迁移后哪些内容能保留。"
     },
     "rev:mermaid:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,28 +181,28 @@
       "t": "预期情况"
     },
     "rev:mermaid:compat.table.row[0].c[0]": {
-      "h": "31eb0c2ec6ce",
-      "t": "有文档说明，本次未测试"
+      "h": "55c3b16c903d",
+      "t": "10 项中显示了 10 项"
     },
     "rev:mermaid:compat.table.row[0].c[1]": {
-      "h": "ea9c1d37d93e",
-      "t": "Lucid 表示，付费版 Lucidchart 用户可以粘贴受支持的 Mermaid 文本并以代码形式编辑。“Disconnect from code”会将图表转换为可移动的形状。Lucid 支持的列表中没有泳道。我们没有测试此功能。"
+      "h": "6c83190a8a64",
+      "t": "十张已发布流程图全部在 Mermaid Live Editor 中渲染成功。其中没有一张来自 Lucidchart。"
     },
     "rev:mermaid:compat.table.row[1].c[0]": {
+      "h": "31eb0c2ec6ce",
+      "t": "有文档记录，未在此测试"
+    },
+    "rev:mermaid:compat.table.row[1].c[1]": {
+      "h": "ea9c1d37d93e",
+      "t": "Lucid 表示，付费 Lucidchart 用户可以粘贴受支持的 Mermaid 文本并以代码形式编辑。“断开与代码的连接”会将图表转换为可移动的形状。泳道不在 Lucid 的支持列表中。我们尚未测试这一点。"
+    },
+    "rev:mermaid:compat.table.row[2].c[0]": {
       "h": "4c3a2c0884d1",
       "t": "通过 Lucid MCP，未测试"
     },
-    "rev:mermaid:compat.table.row[1].c[1]": {
-      "h": "90aee3934345",
-      "t": "Lucidchart 的导出菜单中没有 Mermaid。Lucid 的 MCP 服务器可以将现有图表导出为 Mermaid 代码并保存为 .mmd，但我们没有使用这种方式，因此**尚未验证哪些内容能够保留**。打开文件这一步可正常使用：我们用 Open MMD file 打开了所有 10 个已发布的 .mmd 流程图，它们都能在此编辑器中显示。"
-    },
-    "rev:mermaid:compat.table.row[2].c[0]": {
-      "h": "c72ec2682ba5",
-      "t": "分享时的快照"
-    },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "d68512ff1642",
-      "t": "编辑器的共享说明指出，**链接保存的是您共享时的图表状态**。"
+      "h": "aa72c7aece8e",
+      "t": "Lucidchart 的导出菜单未列出 Mermaid。Lucid 的 MCP 服务器可以将图表导出为 Mermaid 代码并保存为 .mmd，但我们没有尝试该路径。"
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",
@@ -589,12 +589,12 @@
       "t": "暂时无法测试"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "我们找不到 Mermaid Live Editor 本身的带日期版本记录，只找到它所使用的图表语言的相关记录。"
+      "h": "4fd1573def43",
+      "t": "我们确认 Mermaid Live Editor 在七个月内有变更。我们无法验证其余五个月编辑器本身是否有更新。"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "没有带日期的版本记录"
+      "h": "5f1009f86533",
+      "t": "无公开记录"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.s": {
       "h": "9922ce507d89",
@@ -603,6 +603,14 @@
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
+    },
+    "rev:mermaid:compat.table.row[3].c[0]": {
+      "h": "c72ec2682ba5",
+      "t": "分享时的快照"
+    },
+    "rev:mermaid:compat.table.row[3].c[1]": {
+      "h": "d68512ff1642",
+      "t": "编辑器的分享说明指出，**链接保存的是你分享时的图表原样**。"
     }
   }
 }

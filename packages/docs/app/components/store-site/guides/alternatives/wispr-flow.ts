@@ -1,4 +1,5 @@
 // i18n-copy-ignore: i18n-raw-literal-disable-file for English source translated by the guide loader.
+import { hexDictation } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 export const wisprFlowAlternatives: AlternativesGuide = {
@@ -127,14 +128,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        clip: {
-          src: "/store-preview/guides/wispr-flow/hex-dictation-clip.mp4?v=3d05269104",
-          poster:
-            "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=cde852495f",
-          width: 1280,
-          height: 800,
-          alt: "Hex dictating the test passage into a blank document on Linux.",
-        },
+        clip: hexDictation,
         intro:
           "**Hex removed our filler words when dictating on Linux, but got the name wrong every time.** With synthetic speech through a virtual microphone, Hex pasted at the cursor in a blank document and an unsent message draft, transcribed the spoken correction word for word rather than applying it, and kept the $1,240 invoice, and brought a 26-second passage through complete. Its cleanup is on by default, and output can also run through steps you choose.",
         quotes: [
@@ -154,7 +148,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         bad: [
           '**It got the name wrong every time.** Our synthetic voice says Priya as pree-ya, and Hex wrote variants of "Prior" in every try. Adding Priya Nair to its vocabulary list did not change the retest. Some words also got odd capitals.',
           '**A spoken new paragraph stays words.** "New paragraph" was typed out instead of starting a new paragraph.',
-          "**The first run downloads 731 MB without asking.** Hex downloaded Parakeet Unified English on first start, 734 MB with its detection and cleanup files.",
+          "**On our Mac, Hex automatically downloaded about 733 MB of speech model files the first time we opened it.**",
           '**There is no phone app, and Linux calls itself beta.** Hex is for Mac, Windows and Linux desktop, and its command line calls the Linux version "Linux beta".',
         ],
         questions: [
@@ -321,6 +315,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           "**The default model cannot use its dictionary.** OpenWhispr's makers say Ribbon 1 can't use your dictionary for dictation, so added words did not change our result. The name Priya came out wrong every try.",
           '**Fillers stay unless you turn cleanup on.** In our test "um" and "you know" stayed, one sentence split in the wrong place, and the space before $1,240 was missing.',
           "**Cloud mode needs an account, and there is no phone app.** Cloud processing only happens with a provider you connect, and OpenWhispr's maker lists the personal cloud API and MCP features as paid. There are no phone apps; OpenWhispr is for Mac, Windows and Linux.",
+          "**Check subtitle timing against the audio.** When we imported a 10.7-second clip with Ribbon, OpenWhispr 1.12.8 exported a single SRT caption covering only the first three seconds.",
         ],
         questions: [
           {

@@ -85,8 +85,8 @@
       "t": "**Confira o que você cola e exporta.** Duas linhas de texto separado por tabulações que colamos em uma tabela foram parar em uma única célula. Uma página da web que salvamos no Linux tinha um link de imagem apontando para o nosso próprio computador."
     },
     "rev:marktext:win.alt": {
-      "h": "163160b985a6",
-      "t": "MarkText com uma busca de pasta aberta. A lista mostra resultados da palavra light em quatro arquivos, ao lado da página aberta"
+      "h": "47c83d55badd",
+      "t": "MarkText em um tema escuro, com três arquivos abertos em abas e a página Passage report ao lado de seu sumário"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",
@@ -117,8 +117,8 @@
       "t": "Modelos de IA avaliaram nossas capturas de tela. Depois da primeira rodada, definimos como tratar essas imagens, configurações e marcações. Em seguida, outros modelos de IA avaliaram novamente o arquivo afetado no MarkText e no Typora, sem ver os resultados anteriores. Para a cópia salva pelo MarkText e aberta novamente no Typora, contamos apenas o que havia mudado."
     },
     "rev:marktext:method[5][0]": {
-      "h": "916c8784e192",
-      "t": "Não temos resultados próprios para PDFs ou documentos do Word e não arrastamos linhas de tabela. O que dizemos sobre PDFs vem do guia do MarkText. A verificação ortográfica não marcou nenhum dos nossos dois erros de digitação e não conseguimos descobrir o motivo. Por isso, experimente no seu computador antes de confiar nela."
+      "h": "587976810b19",
+      "t": "Não temos resultados próprios para documentos do Word. Em uma execução separada do MarkText 0.24.0 no Linux, movemos uma linha da tabela para cima e a arrastamos de volta, e não testamos arrastar colunas. Para PDF, cronometramos a criação de um PDF a partir do nosso livro de teste e verificamos que o arquivo criado manteve todas as letras, mas não julgamos a aparência do PDF. A verificação ortográfica não marcou nenhum dos nossos dois erros de ortografia, e não conseguimos descobrir o motivo, então teste no seu próprio computador antes de confiar nele."
     },
     "rev:marktext:method[6][0]": {
       "h": "bd7ed6060681",
@@ -181,8 +181,8 @@
       "t": "O MarkText edita tabelas sem mostrar os símbolos?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
-      "h": "8595e2ddfafc",
-      "t": "**Sim para tabelas criadas por você, mas com limitações para as que você cola.** Você escolhe o tamanho da tabela e digita direto nas células, sem ver símbolos Markdown. Também pode arrastar linhas e colunas para mudar a ordem.\n\nTexto colado separado por tabulações pode parar em uma única célula, então confira a tabela colada antes de confiar nela. O Typora também permite escolher um tamanho e digitar nas células, então as tabelas não são um motivo para trocar."
+      "h": "43af9f52d113",
+      "t": "**Sim para tabelas que você cria, menos para as que você cola.** Você escolhe o tamanho e o tipo da tabela direto nas células, sem símbolos Markdown visíveis, e pode arrastar linhas e colunas para uma nova ordem. Para uma linha, passe o cursor logo fora da borda direita da tabela, segure a alça ali por um momento e então arraste. No nosso teste no Linux, isso moveu a linha Menu cards para cima de Poster run e de volta.\n\nTexto colado separado por tabulações pode cair em uma única célula, então verifique uma tabela colada antes de confiar nela. O Typora também permite escolher tamanho e tipo nas células, então tabelas não são motivo para trocar."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
       "h": "4370243a0f26",
@@ -353,8 +353,8 @@
       "t": "As pessoas pediram isso nos dois apps, e os pedidos ainda estão abertos."
     },
     "rev:marktext:note:daily-count": {
-      "h": "26910e488abf",
-      "t": "Os dois contam as palavras de um documento. Não encontramos um total diário no código do MarkText. O guia do Typora não menciona esse recurso, e o código dele não é público, então não podemos descartá-lo."
+      "h": "a8cc39ca9e80",
+      "t": "Os dois contam as palavras em um documento. Não encontramos nenhum total diário no código do MarkText, e o Typora também não tem nenhum embutido: seu guia lista apenas contagens de documentos. O complemento Writing Stats dos seus criadores conta as palavras que você escreve a cada dia, mas precisa do beta do Typora 2.0."
     },
     "rev:marktext:note:format-in-place": {
       "h": "7b0fef41cb4a",
@@ -487,6 +487,18 @@
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "Como cronometramos e cada execução"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "Gravação de tela original do MarkText 0.24.0 no Linux com uma tabela de uma gráfica fictícia."
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "No MarkText, a alça na borda direita move Menu cards para cima de Poster run e de volta, com Bluefin Cafe e 120 cópias seguindo a linha."
+    },
+    "rev:marktext:story:folders-in-marktext.img[0].alt": {
+      "h": "29263ef0b13e",
+      "t": "MarkText com uma busca de pasta aberta. A lista mostra resultados da palavra light em quatro arquivos, ao lado da página aberta Beacon log"
     }
   }
 }

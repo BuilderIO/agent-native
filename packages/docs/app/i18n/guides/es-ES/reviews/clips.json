@@ -21,24 +21,24 @@
       "t": "¿Agent-Native Clips se parece a Loom?"
     },
     "rev:clips:body": {
-      "h": "0ea870454c77",
-      "t": "Como en Loom, **graba la pantalla, detenga la grabación y envíe un enlace.**\n\n**Cada grabación tiene su propia página**, donde otras personas pueden reaccionar o dejar un comentario en un momento concreto del vídeo."
+      "h": "7f1acacee100",
+      "t": "**Grabas tu pantalla, te detienes y envías un enlace**, igual que en Loom. Cada grabación tiene su propia página donde la gente puede reaccionar o dejar un comentario en un momento concreto del video."
     },
     "rev:clips:result": {
       "h": "0244c9947af8",
       "t": "**Puedes recortar y dividir grabaciones en la línea de tiempo gratis.** El almacenamiento y las funciones de IA pueden tener un coste adicional."
     },
     "rev:clips:snag": {
-      "h": "23bc2ffa8258",
-      "t": "**Sigue usando Loom para las demostraciones desde el móvil.** No encontramos una aplicación de Clips para grabar la pantalla del móvil."
+      "h": "4fdc8a692cda",
+      "t": "**Tienes que activar primero el editor**, porque sigue siendo una vista previa."
     },
     "rev:clips:comparison": {
       "h": "5697d03daef4",
       "t": "Funciones"
     },
     "rev:clips:tradeoff": {
-      "h": "1902245bf634",
-      "t": "Loom almacena tus vídeos.\n\n**Clips te permite recortar grabaciones y añadir contraseñas gratis.** Su extensión gratuita para Chrome puede incluir registros del navegador en los informes de errores. Loom cobra por esas funciones.\n\nLoom genera transcripciones en todos sus planes. Clips intenta transcribir primero en tu dispositivo y puede usar créditos de IA como respaldo."
+      "h": "99172e9c352a",
+      "t": "**Clips te permite recortar grabaciones y añadir contraseñas gratis.** Su extensión gratuita para Chrome puede incluir registros del navegador en los informes de errores. Loom cobra por esas funciones.\n\n**Loom almacena tus videos por ti** y escribe transcripciones en todos los planes. Clips intenta transcribir primero en tu dispositivo y puede usar créditos de IA como respaldo."
     },
     "rev:clips:takeaway": {
       "h": "8c5bc09b5741",
@@ -180,14 +180,6 @@
       "h": "657f4b32ea5c",
       "t": "**Recortar solo cambia lo que se reproduce.** Las partes recortadas siguen en el archivo original, así que, si muestran algo privado, exporta el vídeo editado, revísalo y comparte una nueva copia subida."
     },
-    "rev:clips:story:fix-a-mistake.b[2].t[0]": {
-      "h": "375ad65be041",
-      "t": "El editor sigue siendo una versión preliminar que tienes que activar."
-    },
-    "rev:clips:story:fix-a-mistake.b[3].img[0].alt": {
-      "h": "1bfc7d95b343",
-      "t": "El editor de Agent-Native Clips con las partes inicial y final de una grabación atenuadas en la línea de tiempo"
-    },
     "rev:clips:story:hide-private-details.heading": {
       "h": "7300bf7f996b",
       "t": "¿Puedo ocultar una dirección de correo electrónico en una grabación?"
@@ -197,16 +189,8 @@
       "t": "**Puedes dibujar encima un recuadro borroso, pero eso por sí solo no basta.** Hasta que lo apliques de forma permanente, el vídeo sigue mostrando todo y Clips te avisa de ello."
     },
     "rev:clips:story:hide-private-details.b[1].t[0]": {
-      "h": "fd633a4ba625",
-      "t": "Aplicarlo de forma permanente crea un vídeo nuevo y elimina el original para siempre, así que comprueba primero que el recuadro cubra todas las direcciones. Mira el vídeo terminado antes de compartirlo."
-    },
-    "rev:clips:story:hide-private-details.b[2].t[0]": {
-      "h": "33443883e01e",
-      "t": "Si puedes, oculta los datos privados antes de grabar."
-    },
-    "rev:clips:story:hide-private-details.b[3].img[0].alt": {
-      "h": "498306d267c1",
-      "t": "El editor de Agent-Native Clips, con un recuadro borroso sobre tres direcciones de correo electrónico y un aviso de que el vídeo sigue mostrando todo hasta que se aplica el recuadro de forma permanente"
+      "h": "1502281b6c26",
+      "t": "Incrustarlo crea un nuevo video y elimina el original para siempre, así que comprueba primero que el cuadro cubre cada dirección. Mira el video terminado antes de compartirlo. Si puedes, oculta los detalles privados antes de grabar."
     },
     "rev:clips:story:who-can-watch.heading": {
       "h": "00a260dd1407",
@@ -443,6 +427,18 @@
     "rev:clips:note:phone": {
       "h": "817cc209eef2",
       "t": "Loom tiene apps para iPhone y Android. No encontramos ninguna app de Clips para instalar en el teléfono."
+    },
+    "rev:clips:story:fix-a-mistake.b[2].img[0].alt": {
+      "h": "1bfc7d95b343",
+      "t": "El editor de Agent-Native Clips con la primera y la última parte de una grabación en gris en la línea de tiempo"
+    },
+    "rev:clips:story:hide-private-details.b[2].img[0].alt": {
+      "h": "498306d267c1",
+      "t": "El editor de Agent-Native Clips con un cuadro difuminado sobre tres direcciones de correo electrónico y una advertencia de que el video sigue mostrándolo todo hasta que el cuadro se incrusta"
+    },
+    "rev:clips:rep:fb[0].miss": {
+      "h": "466c8bd293f1",
+      "t": "**La reproducción desde tu propio almacenamiento falló para una persona.** Este es un informe de errores en GitHub, ahora cerrado, y no contamos esos como reseñas."
     }
   }
 }

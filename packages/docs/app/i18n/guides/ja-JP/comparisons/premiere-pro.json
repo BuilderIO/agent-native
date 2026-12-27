@@ -140,10 +140,6 @@
       "h": "ec97d2b47e80",
       "t": "Mac 版 Kdenlive で、夕焼けのクリップと灯台のクリップを2つのビデオトラックに配置。再生ヘッドがタイムライン上を進むと、プレビュー内で灯台の光が回転して止まり、最初の位置に戻ります。"
     },
-    "alt:premiere-pro:app:kdenlive.slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "alt:premiere-pro:app:kdenlive.slides[1].alt": {
       "h": "c66df5e9f252",
       "t": "北極圏のノルウェーを旅する映像を開いた Kdenlive"
@@ -163,14 +159,6 @@
     "alt:premiere-pro:app:kdenlive.slides[3].alt": {
       "h": "0cb422e6bed7",
       "t": "『Tears of Steel』のシーンに字幕を付けた Kdenlive"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:kdenlive.rev.intro": {
       "h": "be3004a0acec",
@@ -901,8 +889,8 @@
       "t": "Shotcutの音声認識設定"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobeの公開開発者向け情報には新しいPremiereのバージョンが掲載されていますが、リリース日はありません。そのため、月ごとの更新回数は数えられません。"
+      "h": "dc3402f52085",
+      "t": "Premiere Pro の更新を5か月分確認しました。2026年1月、4月、6月、9月、11月です。他の7か月についてはリリース日を見つけられませんでした。"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.st": {
       "h": "5f1009f86533",
@@ -947,6 +935,18 @@
     "cmp:premiere-pro:fb[2].miss": {
       "h": "90018ef24921",
       "t": "別のユーザーは、FilmCraftが姉妹アプリのPhotoCraftほど**完成度が進んでいない**ため、DaVinci Resolve Studioを使い続けています。"
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "FilmCraft の速度評価は CapCut とのテストで得たものです。Premiere Pro はそのテストには含まれていません。計測したのは FilmCraft の Mac アプリで、Get からインストールされる Web 版ではありません。CapCut はホーム画面から起動し、エディターを構築する必要があります。FilmCraft、Shotcut、Kdenlive は空のエディターがすでに開いた状態で起動します。"
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "Kdenlive の速度評価は CapCut とのテストで得たものです。Premiere Pro はそのテストには含まれていません。"
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "Shotcut の速度評価は CapCut とのテストで得たものです。Premiere Pro はそのテストには含まれていません。Shotcut の起動時間には “Opening” メッセージが含まれており、プロジェクトが表示されてから数秒間そのメッセージが表示され続けます。そのメッセージがなければ、Shotcut のスコアは 23.9 ではなく 45.1 となり、それでも D です。"
     }
   }
 }

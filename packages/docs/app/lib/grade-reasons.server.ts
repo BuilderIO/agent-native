@@ -34,7 +34,7 @@ export const gradeReasons: Partial<
     "ONLYOFFICE Document Editor": {
       Performance: {
         sentence:
-          "We tried our three Acrobat jobs in ONLYOFFICE 10.0.0 on Linux, and only rearranging pages worked the same way. To add a PDF, we copied its pages across. To save some pages as a new file, we deleted all the others from a copy. We need at least three matching jobs for a speed grade.",
+          "We tried our three Acrobat jobs in ONLYOFFICE 10.0.0 on Linux, and only rearranging pages worked the same way. To add a PDF, we copied its pages across. To save some pages as a new file, we deleted all the others from a copy. We need at least three matching jobs for a speed grade. In a [separate test of three other PDF jobs](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/onlyoffice-pdfcraft/README.md), ONLYOFFICE got a C and PdfCraft an A.",
         status: "Not graded",
       },
     },
@@ -43,7 +43,7 @@ export const gradeReasons: Partial<
     "Adobe After Effects": {
       Development: {
         sentence:
-          "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year.",
+          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
     },
@@ -79,23 +79,11 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
-    PostHog: {
-      Performance: {
-        sentence:
-          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
-        status: "Not graded",
-      },
-    },
     Umami: {
       Compatibility: {
         sentence:
           "We haven’t tested how well past events, charts and settings move between these tools.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
-        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -195,11 +183,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We tested one project we made in CapCut. A grade needs 10 projects published by others with their original media.",
-        status: "Not graded",
-      },
-      Performance: {
-        sentence:
-          "In our first three rounds, Concat’s times for opening a project and importing clips varied too much. We’re running two more rounds before we grade its speed.",
         status: "Not graded",
       },
       "User feedback": {
@@ -448,8 +431,8 @@ export const gradeReasons: Partial<
     "GenOffice Sheets": {
       Performance: {
         sentence:
-          "We haven’t timed GenOffice Sheets. In our 120,000-row workbook, the version we used on December 22, 2026, didn’t recalculate and refused to sort or refresh the PivotTable, so it couldn’t do the same jobs as Excel.",
-        status: "Not tested",
+          "We couldn’t time GenOffice Sheets against Excel. On December 22, it didn’t recalculate our workbook and refused to sort or refresh its PivotTable. It earned a B against LibreOffice Calc on three lighter jobs in the [separate Linux test](#performance).",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -472,11 +455,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/figma": {
     "Agent-Native Design": {
-      Performance: {
-        sentence:
-          "Agent-Native Design exported our test picture, but when it duplicated 70 objects, some copies weren't saved (58 of 70 in our first try, 57 in our second). That left only two jobs to compare, and a speed grade needs three.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence: enUS.feedback.designSearch,
         status: "Too few reports",
@@ -485,7 +463,7 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
+          "We timed FigCraft, OpenPencil and Agent-Native Design without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
         status: "Not tested",
       },
     },
@@ -499,7 +477,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
+          "We confirmed Finder updates in three months and none in four others. We couldn’t tell whether Finder changed in the remaining five.",
         status: "No public record",
       },
     },
@@ -675,8 +653,8 @@ export const gradeReasons: Partial<
     "GenOffice Docs": {
       Performance: {
         sentence:
-          "We left GenOffice Docs out of the speed test because we couldn’t reliably time any of the three jobs in practice.",
-        status: "Not tested",
+          "Our timing tool didn’t support GenOffice Docs for the three jobs in the illustrated Word test. In a [separate test on a 2,400-page document](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), GenOffice Docs earned a D and LibreOffice Writer an A.",
+        status: "Not graded",
       },
     },
     "Google Docs": {
@@ -716,30 +694,6 @@ export const gradeReasons: Partial<
         sentence:
           "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
         status: "Not tested",
-      },
-    },
-    Immich: {
-      Compatibility: {
-        sentence:
-          "We couldn’t set up an isolated Immich library for the Google Photos import test.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "In a practice run with 300 photos, Immich and Ente both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
-        status: "Not graded",
-      },
-    },
-    "Ente Photos": {
-      Compatibility: {
-        sentence:
-          "We saw thumbnails in Ente Photos, but the test library was removed before we could check each full-size picture.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "A self-hosted Ente server with the default rate limit accepted only 400 of 520 photos in one batch, so we practiced with 300. At that size Ente and Immich both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
-        status: "Not graded",
       },
     },
   },
@@ -1111,11 +1065,6 @@ export const gradeReasons: Partial<
       },
     },
     NoteCraft: {
-      Performance: {
-        sentence:
-          "NoteCraft saved our whole 176,271-word note, but when we copied it as plain text, the 1,332 words in its tables were missing. That left only two jobs to compare, and a speed grade needs three.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence:
           "We found no recent firsthand reports about NoteCraft. A grade needs 10.",
@@ -1213,8 +1162,8 @@ export const gradeReasons: Partial<
     PhotoCraft: {
       Performance: {
         sentence:
-          "We timed PhotoCraft’s web edition against Compositor on one Mac. The Pixelmator Pro test used two separate Macs and didn’t include PhotoCraft, so we can’t compare those times directly.",
-        status: "Not tested",
+          "PhotoCraft’s web edition couldn’t open the large PSD in this comparison. We couldn’t time Pixelmator Pro with a smaller 604 MB PSD because it asked for a paid plan on our test Mac. In a [separate test with that file](/apps/reviews/photocraft/#performance), PhotoCraft earned a C and Compositor an A.",
+        status: "Not graded",
       },
     },
   },
@@ -1266,7 +1215,7 @@ export const gradeReasons: Partial<
     "Premiere Pro": {
       Development: {
         sentence:
-          "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates.",
+          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
       Performance: {
@@ -1471,13 +1420,6 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
     },
-    AFFiNE: {
-      Performance: {
-        sentence:
-          "We tested two drawing editors inside our own web pages. We didn’t run AFFiNE’s workspace in those pages.",
-        status: "Not tested",
-      },
-    },
   },
   "alternatives/todoist": {
     Todoist: {
@@ -1581,8 +1523,8 @@ export const gradeReasons: Partial<
     "GenOffice Docs": {
       Performance: {
         sentence:
-          "We left GenOffice Docs out of the speed test because we couldn’t reliably time any of the three jobs in practice.",
-        status: "Not tested",
+          "Our timing tool didn’t support GenOffice Docs for the three jobs in the illustrated Word test. In a [separate test on a 2,400-page document](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), GenOffice Docs earned a D and LibreOffice Writer an A.",
+        status: "Not graded",
       },
     },
     "LibreOffice Writer": {},
@@ -1791,11 +1733,6 @@ export const gradeReasons: Partial<
           "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "CapCut has a speed grade in our CapCut comparison. We’ll compare the two here after two more rounds with Concat, because its times varied too much in the first three.",
-        status: "Not compared",
-      },
     },
     Concat: {
       Compatibility: {
@@ -1805,7 +1742,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "In our first three rounds, Concat’s times for opening a project and importing clips varied too much. We’re running two more rounds before we grade its speed.",
+          "We graded Concat’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
         status: "Not graded",
       },
       "User feedback": {
@@ -1888,7 +1825,7 @@ export const gradeReasons: Partial<
     "Adobe After Effects": {
       Development: {
         sentence:
-          "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year.",
+          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
     },
@@ -1918,15 +1855,8 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
+          "We timed FigCraft, OpenPencil and Agent-Native Design without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
         status: "Not tested",
-      },
-    },
-    "Agent-Native Design": {
-      Performance: {
-        sentence:
-          "Agent-Native Design exported our test picture, but when it duplicated 70 objects, some copies weren't saved (58 of 70 in our first try, 57 in our second). That left only two jobs to compare, and a speed grade needs three.",
-        status: "Not graded",
       },
     },
   },
@@ -1941,7 +1871,7 @@ export const gradeReasons: Partial<
     "Premiere Pro": {
       Development: {
         sentence:
-          "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates.",
+          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
       Performance: {
@@ -2034,7 +1964,7 @@ export const gradeReasons: Partial<
     "Adobe After Effects": {
       Development: {
         sentence:
-          "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year.",
+          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
       Performance: {
@@ -2074,31 +2004,12 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    Immich: {
-      Compatibility: {
-        sentence:
-          "We couldn’t set up an isolated Immich library for the Google Photos import test.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "In a practice run with 300 photos, Immich and Ente both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
-        status: "Not graded",
-      },
-    },
-    "Ente Photos": {
-      Performance: {
-        sentence:
-          "A self-hosted Ente server with the default rate limit accepted only 400 of 520 photos in one batch, so we practiced with 300. At that size Ente and Immich both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
-        status: "Not graded",
-      },
-    },
   },
   "reviews/kdenlive": {
     "Premiere Pro": {
       Development: {
         sentence:
-          "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates.",
+          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
       Performance: {
@@ -2324,11 +2235,6 @@ export const gradeReasons: Partial<
       },
     },
     NoteCraft: {
-      Performance: {
-        sentence:
-          "NoteCraft saved our whole 176,271-word note, but when we copied it as plain text, the 1,332 words in its tables were missing. That left only two jobs to compare, and a speed grade needs three.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence:
           "We found no recent firsthand reports about NoteCraft. A grade needs 10.",
@@ -2443,15 +2349,8 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
+          "We timed FigCraft, OpenPencil and Agent-Native Design without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
         status: "Not tested",
-      },
-    },
-    "Agent-Native Design": {
-      Performance: {
-        sentence:
-          "Agent-Native Design exported our test picture, but when it duplicated 70 objects, some copies weren't saved (58 of 70 in our first try, 57 in our second). That left only two jobs to compare, and a speed grade needs three.",
-        status: "Not graded",
       },
     },
   },
@@ -2502,20 +2401,6 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
-    PostHog: {
-      Performance: {
-        sentence:
-          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
-        status: "Not graded",
-      },
-    },
-    Umami: {
-      Performance: {
-        sentence:
-          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
-        status: "Not graded",
-      },
-    },
   },
   "reviews/rustyfiles": {
     Finder: {
@@ -2526,7 +2411,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
+          "We confirmed Finder updates in three months and none in four others. We couldn’t tell whether Finder changed in the remaining five.",
         status: "No public record",
       },
     },
@@ -2547,7 +2432,7 @@ export const gradeReasons: Partial<
     "Premiere Pro": {
       Development: {
         sentence:
-          "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates.",
+          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
       Performance: {

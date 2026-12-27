@@ -25,8 +25,8 @@
       "t": "AppFlowy の使い心地は Notion と比べてどう？"
     },
     "rev:appflowy:body": {
-      "h": "92d073420cd7",
-      "t": "**プロジェクトはメモを書いたページから始められます。** Notion と同じように、作業ごとにページを入れ子にして、画像の横にチェックリストを置けます。"
+      "h": "d18468b4563c",
+      "t": "**どちらでもカレンダーでプロジェクトを計画できます。**ここでは AppFlowy が展覧会の日程を示し、Notion がマーケティングキャンペーンを示しています。\n\n詳細については、作業の各部分にページを入れ子にし、Notion と同様に画像の隣にチェックリストを置いてください。"
     },
     "rev:appflowy:result": {
       "h": "2d4e2d150aa4",
@@ -97,20 +97,16 @@
       "t": "AppFlowy の表に並んだ北斎の版画8点。部屋と状態を色付きタグで表示"
     },
     "rev:appflowy:slides[0].alt": {
-      "h": "7b7a1f54bc94",
-      "t": "AppFlowy の1ページに表示された、北斎の「大波」の一部、チェックリスト、版画の表"
+      "h": "e2e1d26dda4b",
+      "t": "AppFlowy のカレンダー上の日付別展覧会タスク。"
     },
     "rev:appflowy:slides[1].alt": {
-      "h": "6b7fd5c528f1",
-      "t": "AppFlowy のインポート画面。Text & Markdown と CSV の2つの選択肢"
+      "h": "7b7a1f54bc94",
+      "t": "Hokusai の Great Wave の一部、チェックリスト、版画の表を 1 ページに含む AppFlowy"
     },
     "rev:appflowy:slides[2].alt": {
-      "h": "6e6ad6bb7bc1",
-      "t": "AppFlowy で作成した架空の Harbor Crew チェックリスト。「MV Alder の自転車を点検する」にチェックを入れ、次に外しています。"
-    },
-    "rev:appflowy:slides[2].clip.alt": {
-      "h": "6e6ad6bb7bc1",
-      "t": "AppFlowy で作成した架空の Harbor Crew チェックリスト。「MV Alder の自転車を点検する」にチェックを入れ、次に外しています。"
+      "h": "6b7fd5c528f1",
+      "t": "Text & Markdown と CSV の 2 つの選択肢を示す AppFlowy のインポートウィンドウ"
     },
     "rev:appflowy:perf": {
       "h": "51f63282ac1b",
@@ -443,6 +439,30 @@
     "rev:appflowy:note:format-pages": {
       "h": "9972eb490b37",
       "t": "どちらも見出し、リスト、チェックボックス、画像に対応しています。使用したNotionページには4つすべてが含まれていました。"
+    },
+    "rev:appflowy:slides[3].alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "AppFlowy の作り話の Harbor Crew チェックリスト。「Check bikes on MV Alder」がチェックされ、次にチェックが外されます。"
+    },
+    "rev:appflowy:slides[3].clip.alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "AppFlowy の作り話の Harbor Crew チェックリスト。「Check bikes on MV Alder」がチェックされ、次にチェックが外されます。"
+    },
+    "hl:appflowy[0].text": {
+      "h": "51e35c7e288b",
+      "t": "計画作成、ToDo リスト、プロジェクト整理などに適しています。"
+    },
+    "hl:appflowy[0].source": {
+      "h": "9ba3cbbb17ad",
+      "t": "Linux app store, 2024"
+    },
+    "hl:appflowy[1].text": {
+      "h": "da065c900e6a",
+      "t": "以前はうまく機能していましたが、最新の更新後に私のシステムで完全に壊れ、パージと再インストールでも問題は解決しませんでした。"
+    },
+    "hl:appflowy[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
     }
   }
 }

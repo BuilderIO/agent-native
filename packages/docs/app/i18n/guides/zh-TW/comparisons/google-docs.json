@@ -193,8 +193,8 @@
       "t": "**它是早期發布。**WordCraft 的製作者稱它為 alpha。進行大編輯前存一份副本，尤其你有截稿日期時。"
     },
     "alt:google-docs:app:wordcraft.rev.bad[1]": {
-      "h": "ce1bb135ba43",
-      "t": "**列印前請檢查分頁。** 使用 WordCraft 命令列工具匯出的 PDF 中，聯合國預算文件因長表格多了九頁。"
+      "h": "ebd7bed4b066",
+      "t": "**列印前檢查分頁。** 在 WordCraft 的 PDF 中，長表格給一份聯合國預算增加了九頁。"
     },
     "alt:google-docs:app:wordcraft.rev.bad[2]": {
       "h": "c92c4202afb8",
@@ -493,24 +493,24 @@
       "t": "GenOffice Docs 的製作者說，你能叫它的助理重寫一節。它是桌面應用程式，所以你的文件是你電腦上的檔案，不是連結。"
     },
     "alt:google-docs:app:genoffice-docs.rev.good[0]": {
-      "h": "332c6d5328eb",
-      "t": "**AI 的編輯像同事的一樣到來。**製作者說，開啟修訂追蹤時，它們會以追蹤變化出現，很像 Docs 中的建議。你接受好的，丟掉其他。"
+      "h": "ccec8c311a4b",
+      "t": "**AI 的編輯像同事一樣抵達。** GenOffice 說，開啟 Track Changes 時，編輯會以追蹤變更的形式出現，很像 Docs 中的建議，所以你接受好的，拒絕其餘的。"
     },
     "alt:google-docs:app:genoffice-docs.rev.good[1]": {
-      "h": "41b6f1e1f1ab",
-      "t": "**由你挑 AI 是誰的。**製作者說，你能以 Genspark 登入、加你自己的 OpenAI、Claude 或 Gemini API 金鑰，或用在你自己電腦上執行的模型。在 Docs 中，它是 Gemini。"
+      "h": "4ac786e5ddf5",
+      "t": "**由你挑選這是誰的 AI。** GenOffice 說，你可以用 Genspark 登入，加上你自己的 OpenAI、Claude 或 Gemini API 金鑰，或用本機模型。在 Docs 中，它是 Gemini。"
     },
     "alt:google-docs:app:genoffice-docs.rev.good[2]": {
-      "h": "e1078e85fab4",
-      "t": "**你可以離線工作。**GenOffice 的製作者說，你能關閉助理，不用帳號編輯你電腦上的檔案。線上助理需要它處理文字的存取權。"
+      "h": "c68333c91811",
+      "t": "**你可以離線工作。** GenOffice 說，你可以關閉助理，不用帳號就編輯電腦上的檔案；只有線上助理會把文字送出去。"
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
-      "h": "168b9c0bc942",
-      "t": "**傳 PDF 前檢查抬頭。**幾份聯合國文件用 GenOffice 命令列工具轉換時，失去了抬頭或特殊首頁。"
+      "h": "d7ec15f3b64b",
+      "t": "**寄出 PDF 前檢查信頭。** 幾份聯合國文件在匯出成 PDF 時遺失了信頭或特殊的首頁。"
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
-      "h": "6fb046b9c8ea",
-      "t": "**審閱者可能漏掉你的變化。**GenOffice 命令列工具即使開啟追蹤，也把新編輯存成普通文字。"
+      "h": "e96f47712aed",
+      "t": "**審查者可能會漏掉指令碼做的編輯。** 用指令碼做編輯時，即使追蹤開啟，GenOffice Docs 也把它存成普通文字。我們還沒有檢查在視窗中打字。"
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -573,12 +573,12 @@
       "t": "Google 談下載文件"
     },
     "alt:google-docs:compat.table.takeaway": {
-      "h": "c7511d3594cc",
-      "t": "把文件下載為 Word 檔案，檢查副本後再刪 Google 原始檔。"
+      "h": "c60e78dfe0e5",
+      "t": "**把文件下載成 Word 檔案**，並在刪除 Google 原本之前檢查副本。"
     },
     "alt:google-docs:compat.table.caption": {
-      "h": "3decc57efda7",
-      "t": "計數來自用每款應用程式命令列工具轉換的 22 個已發布 Word 檔案：GenOffice Docs 完成了 21 個，其他完成了全部 22 個。Get 安裝的是 WordCraft 網頁版，它不在那次計數中。"
+      "h": "8d6a6970f6f2",
+      "t": "PDF 頁數來自 22 個已發表的 Word 檔案（GenOffice 完成了 21 個）。Get 安裝的是 WordCraft 的網頁版，它不在那個計數中。"
     },
     "alt:google-docs:compat.table.col[0]": {
       "h": "55b63de0d742",
@@ -637,8 +637,8 @@
       "t": "可能漏掉新編輯"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "2ca779749f7e",
-      "t": "你可以接受或拒絕追蹤修訂。即使開啟了追蹤修訂，命令列工具**仍將新的編輯內容儲存為一般文字**。"
+      "h": "eaa34b6ab422",
+      "t": "你可以接受或拒絕追蹤變更，但**用指令碼做的編輯即使追蹤開啟，也被存成了普通文字**。我們還沒有檢查在視窗中打字。"
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
@@ -717,8 +717,8 @@
       "t": "若要共編草稿，**ONLYOFFICE 需要連接服務才能即時編輯**。在 WordCraft 中，審閱者輪流編輯副本。"
     },
     "cmp:google-docs:takeaway": {
-      "h": "cc7e845f6c69",
-      "t": "**日常協作請繼續使用 Google Docs。**如果團隊能將 ONLYOFFICE 連接到共用服務，不妨試試看。\n\n如果你想更精確地掌控列印版面，長篇報告可以試試 LibreOffice Writer，想使用熟悉的 Word 工具則可以試試 WordCraft。GenOffice Docs 加入了 AI 助理，但請確認審閱者看得到你的編輯內容。"
+      "h": "6d5782bb1bbe",
+      "t": "**日常協作繼續用 Google Docs。** 若你的團隊能把它連到共用服務，就試試 ONLYOFFICE。\n\n**想要更控制列印的頁面**，長篇報告可試 LibreOffice Writer，熟悉的 Word 工具可試 WordCraft。GenOffice Docs 加了 AI 助理，但要檢查審查者能不能看到你的編輯。"
     },
     "cmp:google-docs:method": {
       "h": "d0c169b0dc33",
@@ -1037,12 +1037,12 @@
       "t": "Google Docs 包含什麼"
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "543232642982",
-      "t": "我們沒有將 GenOffice Docs 納入速度測試，因為實際操作時，無法可靠地計時這三項工作。"
+      "h": "a1726b606be0",
+      "t": "我們的計時工具不支援圖示 Word 測試中三項工作所使用的 GenOffice Docs。在[一項針對 2,400 頁文件的個別測試](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md)中，GenOffice Docs 得到 D，LibreOffice Writer 得到 A。"
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "f83d298e6751",
+      "t": "未評級"
     },
     "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
       "h": "81dca15370a6",
@@ -1068,13 +1068,17 @@
       "h": "6cd49c0652e4",
       "t": "尚無法測試"
     },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.s": {
-      "h": "086ba879a6c0",
-      "t": "我們尚未在 ONLYOFFICE 視窗中，使用相同的 12 份文件驗證原始版面。"
+    "cmp:google-docs:speed[LibreOffice Writer]": {
+      "h": "47d9630aac39",
+      "t": "LibreOffice Writer 的速度評級來自我們與 Microsoft Word 的測試。Google Docs 未包含在該測試中。"
     },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "未評級"
+    "cmp:google-docs:speed[WordCraft]": {
+      "h": "7961b418f9b0",
+      "t": "WordCraft 的速度評級來自我們與 Microsoft Word 的測試。Google Docs 未包含在該測試中。"
+    },
+    "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
+      "h": "44e6e0bb622e",
+      "t": "ONLYOFFICE Document Editor 的速度評級來自我們與 Microsoft Word 的測試。Google Docs 未包含在該測試中。"
     }
   }
 }

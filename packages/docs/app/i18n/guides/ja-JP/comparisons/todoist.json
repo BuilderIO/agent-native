@@ -580,14 +580,6 @@
       "h": "94fe81705a67",
       "t": "Vikunja による Todoist との比較"
     },
-    "gr:alternatives/todoist:Super Productivity:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "リストにタスクが300件ある状態でも、3つのアプリは通常、各ジョブを1秒未満で完了しました。テストで公平に比較するには速すぎるため、速度の評価はありません。"
-    },
-    "gr:alternatives/todoist:Super Productivity:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "評価なし"
-    },
     "gr:alternatives/todoist:Todoist:Compatibility.s": {
       "h": "206d362d470f",
       "t": "評価はしていません。Todoist でファイルを保存して開き直すテストはしていません。"
@@ -611,14 +603,6 @@
     "gr:alternatives/todoist:Vikunja:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
-    },
-    "gr:alternatives/todoist:Vikunja:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "リストにタスクが300件ある状態でも、3つのアプリは通常、各ジョブを1秒未満で完了しました。テストで公平に比較するには速すぎるため、速度の評価はありません。"
-    },
-    "gr:alternatives/todoist:Vikunja:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "評価なし"
     },
     "cmp:todoist:gridIntro": {
       "h": "abbb697e5b60",

@@ -100,10 +100,6 @@
       "h": "b7021eff9ee4",
       "t": "Eine Arbeitswoche im Thunderbird-Kalender mit Terminen aus drei Kalendern in drei Farben"
     },
-    "alt:google-calendar:app:thunderbird.slides[1].alt": {
-      "h": "1e0045b3a19c",
-      "t": "Thunderbird mit Ordnern links, einer Bestellliste in der Mitte und einer geöffneten Bestellung rechts"
-    },
     "alt:google-calendar:app:thunderbird.rev.intro": {
       "h": "21ce742ff5c0",
       "t": "Der Thunderbird-Kalender bietet Tages-, Wochen- und Monatsansichten sowie eine daneben angezeigte Aufgabenliste. In diesem Test geht es um den integrierten Kalender.\n\nDer Desktop-Kalender von Thunderbird und der separate Buchungsdienst Appointment der Entwickler bieten unterschiedliche Funktionen."
@@ -469,16 +465,16 @@
       "t": "Nicht bewertet"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "Wir haben diese Apps noch nicht zeitlich gemessen. Google Calendar nutzt die Server von Google. Für einen fairen Test darf die Internetverbindung das Ergebnis nicht bestimmen."
+      "h": "ae8725e99c92",
+      "t": "Wir haben einen Test mit 5,000 erfundenen Ereignissen für beide Apps vorbereitet, aber er stoppte in Google Calendar, bevor wir die erste Aufgabe stoppen konnten. Daher haben wir noch keine Zeiten zum Vergleichen."
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
-      "h": "7d54035ebbb5",
-      "t": "Wir haben die erforderlichen 10 Erfahrungsberichte noch nicht überprüft, um das Nutzer-Feedback zu Agent-Native Calendar zu bewerten."
+      "h": "0e5dbb37b3a8",
+      "t": "Wir haben keine aktuellen Berichte aus erster Hand über Agent-Native Calendar von Menschen außerhalb des Agent-Native-Teams gefunden. Eine Note braucht 10."
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.st": {
       "h": "a1854e1350e4",
@@ -501,8 +497,8 @@
       "t": "Kein öffentlicher Nachweis"
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "Wir haben diese Apps noch nicht zeitlich gemessen. Google Calendar nutzt die Server von Google. Für einen fairen Test darf die Internetverbindung das Ergebnis nicht bestimmen."
+      "h": "ae8725e99c92",
+      "t": "Wir haben einen Test mit 5,000 erfundenen Ereignissen für beide Apps vorbereitet, aber er stoppte in Google Calendar, bevor wir die erste Aufgabe stoppen konnten. Daher haben wir noch keine Zeiten zum Vergleichen."
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
@@ -523,6 +519,10 @@
     "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Erfahrungsberichte"
+    },
+    "alt:google-calendar:heroNote": {
+      "h": "a5817ea35b99",
+      "t": "Das Bild zeigt Agent-Native Calendar mit unserem optionalen Focus Blocks Mod, nicht als integrierte Funktion."
     }
   }
 }

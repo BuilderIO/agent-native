@@ -509,8 +509,8 @@
       "t": "Adobe는 Alembic 메시 가져오기를 문서화해요. Painter와 TextureCraft는 단일 프레임을 가져와요. TextureCraft는 오래된 HDF5 파일을 제외해요. Painter가 그 오래된 형식을 여는지는 몰라요. ArmorPaint는 Linux에서 Alembic 큐브를 거부했고 Material Maker 매뉴얼은 형식을 꼽지 않아요."
     },
     "cmp:substance-3d-painter:row:studio-color.note": {
-      "h": "4b57bcada033",
-      "t": "TextureCraft에는 OpenColorIO 설정이 표시되지만 사용할 수는 없습니다. ArmorPaint는 색상 룩업 테이블을 불러올 수 있지만 OpenColorIO 설정을 지원하는지는 확인하지 못했습니다. Mac의 Material Maker에서는 OpenColorIO 설정을 찾지 못했습니다."
+      "h": "eecee7a571fb",
+      "t": "TextureCraft는 OpenColorIO 설정을 표시하지만 쓰게 하지 않습니다. ArmorPaint는 미리 보기에 .cube 룩업 테이블을 적용할 수 있지만 스튜디오의 OpenColorIO 구성을 로드할 수는 없습니다. Mac의 Material Maker에서는 OpenColorIO 설정을 찾지 못했습니다."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
       "h": "22d8b4dc0e3a",

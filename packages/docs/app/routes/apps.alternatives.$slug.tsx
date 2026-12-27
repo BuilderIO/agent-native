@@ -15,7 +15,6 @@ import {
   alternativesGuide,
   originalGuide,
 } from "../components/store-site/guides";
-import { guideData } from "../components/store-site/guides/comparisons";
 import { searchTitles } from "../components/store-site/search-titles";
 import { StoreAlternatives } from "../components/store-site/store-alternatives";
 import {
@@ -27,6 +26,10 @@ import { questionsFor } from "../components/store-site/store-comparison-question
 import { separateTests } from "../components/store-site/store-fieldwork";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
+import {
+  comparisonBundleInput,
+  missingPairedNotes,
+} from "../lib/comparison-bundle.server";
 import { localizedFeatureRows } from "../lib/feature-rows.server";
 import { gradeReasons } from "../lib/grade-reasons.server";
 import {
@@ -69,28 +72,19 @@ export async function loader({
     links?: { label: string; href: string }[];
   } | null = null;
   let localizedFieldwork = report?.fieldwork;
+  let localizedRowNotes: Record<string, string> | undefined;
   if (guide && locale !== "en-US") {
     const bundle = loadGuideI18n(locale, "comparison", guide.slug);
     const alt = alternativesGuide(guide.slug);
     const orig = originalGuide(guide.slug);
-    const rawCmp = guideData(guide.slug);
-    const fallbackQs = !rawCmp?.questions.length
-      ? questionsFor(guide.slug)
-      : undefined;
-    const cmpInput:
-      | (Partial<NonNullable<typeof rawCmp>> & { slug: string })
-      | undefined = rawCmp
-      ? rawCmp
-      : fallbackQs?.length
-        ? { slug: guide.slug, questions: fallbackQs }
-        : undefined;
     const applied = applyComparisonBundle(bundle, guide.slug, {
       alt,
       orig,
-      cmp: cmpInput,
+      cmp: comparisonBundleInput(guide.slug, report),
       gr: gradeReasons["alternatives/" + guide.slug],
     });
     if (applied) {
+      localizedRowNotes = applied.cmp?.speedNotes;
       stage2 = {
         words: applied.alt,
         original: applied.orig,
@@ -131,9 +125,15 @@ export async function loader({
     }
   }
   const trial = report?.fieldwork?.trial;
+  const localTrial = localizedFieldwork?.trial;
   const hidePairedSpeed =
-    locale !== "en-US" && Boolean(trial?.pairedGradeNotice);
-  const translatedNotes = new Set<string>();
+    locale !== "en-US" && missingPairedNotes(trial, localTrial);
+  const translatedNotes = new Map<string, Set<string>>();
+  function addNote(app: string, note: string) {
+    const names = translatedNotes.get(note) ?? new Set<string>();
+    names.add(app);
+    translatedNotes.set(note, names);
+  }
   function visibleSpeed<
     T extends
       | NonNullable<typeof report>["rows"][number]
@@ -142,11 +142,16 @@ export async function loader({
     if (locale === "en-US") return row;
     const app = "app" in row ? row.app : row.name;
     const name = trial?.timedAs?.[app] ?? app;
+    const sharedNote = localizedRowNotes?.[app];
+    if (!hidePairedSpeed && sharedNote && sharedNote !== row.performanceNote) {
+      addNote(app, sharedNote);
+      return localizedSpeed(row, false, sharedNote);
+    }
     const source = trial?.gradeNotes?.[name];
     const note = localizedFieldwork?.trial?.gradeNotes?.[name];
     if (!hidePairedSpeed && source && row.performanceNote === source) {
       if (note && note !== source) {
-        translatedNotes.add(name + ": " + note);
+        if (!trial.pairedGradeNotice) addNote(name, note);
         return localizedSpeed(row, false, note);
       }
       if (trial.translatedNotes?.length) {
@@ -163,14 +168,22 @@ export async function loader({
       additionalTrials: [],
     };
   }
+  const scores = report?.rows.map(visibleSpeed);
+  const originalScores = report
+    ? visibleSpeed(report.originalScores)
+    : undefined;
   return {
     card: socialCard(guide?.path ?? alternativesPath),
     ...comparisonPage(locale, messages, guide, pageOrders()),
     stage2,
     fieldwork: localizedFieldwork,
-    scores: report?.rows.map(visibleSpeed),
-    originalScores: report ? visibleSpeed(report.originalScores) : undefined,
-    translatedSpeedNotes: [...translatedNotes],
+    scores,
+    originalScores,
+    translatedSpeedNotes: Array.from(
+      translatedNotes,
+      ([note, names]) =>
+        new Intl.ListFormat(locale).format(names) + ": " + note,
+    ),
     featureNames: localized.featureNames,
     appendixNames: localized.appendixNames,
     separateTests: report?.fieldwork?.trial

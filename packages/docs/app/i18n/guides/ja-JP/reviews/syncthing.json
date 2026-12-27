@@ -555,6 +555,46 @@
     "rev:syncthing:note:straight-across-your-home-or-office-network": {
       "h": "9e2ed45cedcc",
       "t": "Dropbox：Dropbox が推奨する Mac 版にはありません。Syncthing：パソコン同士が直接同期します。"
+    },
+    "hl:syncthing[0].text": {
+      "h": "891960efcdfa",
+      "t": "私の使い方では、Dropbox で使っていた方法と 1:1 で置き換えられます。異なるマシン間で継続的に同期されるファイルディレクトリで、定期的なスナップショットバックアップが得られる耐久性のある中央コピーがあります。"
+    },
+    "hl:syncthing[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:syncthing[1].text": {
+      "h": "e4ed1cfd4df6",
+      "t": "実際は Dropbox から Syncthing に移行しました。Syncthing の方が信頼性が高いと感じたためです。Dropbox はデスクトップ機同士でも時折不要な競合を作り出すためです。"
+    },
+    "hl:syncthing[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[2].text": {
+      "h": "8f229ad07d1b",
+      "t": "Syncthing が大好きです。1 年以上、すべての作業をサーバーにバックアップするのに使っていて、問題はありませんでした。もちろん、バカな iPad で実行しようとしたときを除いては"
+    },
+    "hl:syncthing[2].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:syncthing[3].text": {
+      "h": "b432264ff3c4",
+      "t": "SyncThing では iCloud Drive よりはるかに多くの同期競合が発生します。"
+    },
+    "hl:syncthing[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[4].text": {
+      "h": "a2bfc878b2e4",
+      "t": "Syncthing の設定ミスで、随分前に FFVI と Symphony of the Night のセーブを失ってしまい、本当に精神的に回復していません"
+    },
+    "hl:syncthing[4].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     }
   }
 }

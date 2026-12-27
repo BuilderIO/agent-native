@@ -85,28 +85,16 @@
       "t": "Un rapport sur Yosemite dans ONLYOFFICE, avec des onglets courts et de grands exemples de styles au-dessus de la page."
     },
     "rev:onlyoffice:slides[0].alt": {
-      "h": "230e5c0c14df",
-      "t": "Document ONLYOFFICE avec le volet de contenu ouvert sur un horaire de ferry fictif."
-    },
-    "rev:onlyoffice:slides[0].clip.alt": {
-      "h": "230e5c0c14df",
-      "t": "Document ONLYOFFICE avec le volet de contenu ouvert sur un horaire de ferry fictif."
+      "h": "9298dd1a8460",
+      "t": "Les commentaires de deux relecteurs à gauche d’un contrat photo dans ONLYOFFICE."
     },
     "rev:onlyoffice:slides[1].alt": {
-      "h": "dde878268b88",
-      "t": "Une lettre d’information avec une grande photo de nébuleuse dans ONLYOFFICE."
-    },
-    "rev:onlyoffice:slides[1].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA, ESA, CSA et STScI"
+      "h": "230e5c0c14df",
+      "t": "Un document ONLYOFFICE avec son panneau de contenu ouvert sur un horaire de ferry inventé."
     },
     "rev:onlyoffice:slides[2].alt": {
-      "h": "732869b4b85c",
-      "t": "Un horaire de ferry fictif dans le tableur d’ONLYOFFICE. En faisant passer le nombre de vélos restants de 6 à 10, le total passe de 23 à 27, puis l’annulation rétablit les deux valeurs."
-    },
-    "rev:onlyoffice:slides[2].clip.alt": {
-      "h": "732869b4b85c",
-      "t": "Un horaire de ferry fictif dans le tableur d’ONLYOFFICE. En faisant passer le nombre de vélos restants de 6 à 10, le total passe de 23 à 27, puis l’annulation rétablit les deux valeurs."
+      "h": "dde878268b88",
+      "t": "Un bulletin d’information avec une large photo de nébuleuse dans ONLYOFFICE."
     },
     "rev:onlyoffice:perf": {
       "h": "bdb5695d0c5e",
@@ -141,8 +129,8 @@
       "t": "Homebrew répertorie une nouvelle version de Word pour Mac pour chacun des 12 mois que nous avons vérifiés."
     },
     "rev:onlyoffice:method[7][0]": {
-      "h": "5b4e6fd5b1e5",
-      "t": "Nous avons testé Word 16.118 nous-mêmes le December 23, 2026 pour les citations, son panneau de rédaction IA, les colonnes de texte et la fonction Rechercher et remplacer. Le December 24, nous avons vérifié les options de pages dans les fenêtres d’impression de Word, ONLYOFFICE 10.0.0 et GenOffice Docs 0.15.259, sans imprimer. Le même jour, nous avons essayé d’imprimer depuis l’édition web de WordCraft 0.21.0 dans Agent-Native Desktop 0.2.2068 et dans Chrome. Nous n’avons pas pu confirmer si Word fonctionne sous Linux. Cela compte comme zéro, et les deux réponses laisseraient sa note de Fonctionnalités inchangée."
+      "h": "910ce01d0df0",
+      "t": "Nous avons testé Word 16.118 nous-mêmes le 23 décembre 2026 pour les citations, son panneau d’écriture IA, les colonnes de texte et le rechercher-remplacer. Le 24 décembre, nous avons cherché le choix des pages dans les fenêtres d’impression de Word, ONLYOFFICE 10.0.0 et GenOffice Docs 0.15.259, sans imprimer. Dans Chrome, WordCraft a imprimé les pages 2 et 3 en PDF. Une build signée d’Agent-Native a ouvert le PDF de WordCraft dans Preview, mais nous n’avons pas vérifié l’impression des pages sélectionnées depuis là. Word Desktop n’a pas de version Linux chez Microsoft, donc Runs on Linux compte comme zéro pour Word et laisse sa lettre Features inchangée."
     },
     "rev:onlyoffice:compat.heading": {
       "h": "c6fc9a768e38",
@@ -477,8 +465,8 @@
       "t": "Word intègre une commande de traduction de documents. Le plugin gratuit d’ONLYOFFICE traduit le texte que vous sélectionnez. Son aide indique qu’il peut aussi traduire un document entier une fois que vous avez connecté une IA."
     },
     "rev:onlyoffice:note:runs-on-linux": {
-      "h": "42829164375b",
-      "t": "ONLYOFFICE propose une application de bureau pour Linux."
+      "h": "668deb19cea5",
+      "t": "ONLYOFFICE propose une application de bureau Linux. Word Desktop fonctionne uniquement sur Windows et Mac, et il n’y a pas de version Linux chez Microsoft. Word sur le web est une édition séparée."
     },
     "rev:onlyoffice:note:live-coauthoring": {
       "h": "d4df2aaca663",
@@ -687,6 +675,22 @@
     "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:onlyoffice:slides[1].clip.alt": {
+      "h": "230e5c0c14df",
+      "t": "Un document ONLYOFFICE avec son panneau de contenu ouvert sur un horaire de ferry inventé."
+    },
+    "rev:onlyoffice:slides[2].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA et STScI"
+    },
+    "rev:onlyoffice:slides[3].alt": {
+      "h": "732869b4b85c",
+      "t": "Un horaire de ferry inventé dans l’éditeur tableur d’ONLYOFFICE. Changer les vélos restants de 6 à 10 met à jour le total de 23 à 27, puis annuler restaure les deux."
+    },
+    "rev:onlyoffice:slides[3].clip.alt": {
+      "h": "732869b4b85c",
+      "t": "Un horaire de ferry inventé dans l’éditeur tableur d’ONLYOFFICE. Changer les vélos restants de 6 à 10 met à jour le total de 23 à 27, puis annuler restaure les deux."
     }
   }
 }

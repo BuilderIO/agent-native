@@ -38,7 +38,7 @@ const jaJP = {
       "google-docs":
         "WordCraft でコピーを開き、変更履歴を使って校正します。共同編集が必要なら、移行前にリアルタイムで編集できるか確認してください。",
       outlook:
-        "MailCraft はオフラインでサンプルの受信トレイを開きます。実際のアカウントを使わずにメールの閲覧や整理を試せます。",
+        "MailCraftはメール、予定、連絡先、タスクを1つのウィンドウにまとめます。browser editionはオフラインのサンプル受信トレイを開くので、アカウントを接続せずにレイアウトを調べられます。Macでは、GetでMac editionが構築されます。",
       figma:
         "既存の Figma ファイルを OpenPencil で開きます。共有ライブラリを移す前に、FigCraft で 2 つの画面をつないで操作できるプロトタイプを作りましょう。",
       "google-photos":
@@ -686,6 +686,23 @@ const jaJP = {
       },
     },
     listing: {
+      meetily: {
+        overview: "Meetily Community には Apple silicon Mac が必要です。Get をクリックすると、Desktop は Zackriya Solutions からアプリ (48.1 MB) と Hugging Face から5つのモデルファイル (合計 3.41 GB) をダウンロードする前に確認します。Parakeet が録音を文字起こしし、Qwen が Mac 上で要約を作成します。\n\nDownloads または Desktop にある録音の場合は、まず Meetily を開いてください。Agent-Native で「Copy recording to Meetily」を選択し、次にそのコピーを Meetily にインポートしてください。\n\nメモを共有する前に、文字起こしと照らし合わせて名前や期限を確認してください。写真は Linux 版を示しています。",
+        features: {
+          "0": "録音した会議を文字起こしする",
+          "1": "文字起こしを検索する",
+          "2": "通話をローカルで要約する",
+        },
+      },
+      hex: {
+        overview:
+          "macOS 15 以降を実行する Apple silicon Mac で、メッセージや下書きを音声入力できます。\n\n私たちの Mac では、初めて開いたときに Hex が音声モデルファイル約 733 MB を自動的にダウンロードしました。49.8 MB のアプリ本体は別です。モデルの準備ができれば、オフラインで音声入力できます。\n\nデモでは Linux 上の Hex を示しています。",
+        features: {
+          "0": "音声入力したテキストをカーソル位置に貼り付け",
+          "1": "フィラー ワードを削除",
+          "2": "名前を語彙に追加",
+        },
+      },
       opendesign: {
         overview:
           "ローカル版の OpenDesign でプロトタイプを確認し、個々の要素に質問を残せます。",
@@ -915,7 +932,7 @@ const jaJP = {
       "notecraft-find-broken-links":
         "ノートブックの検索中の範囲で、存在しないページへのリンクを見つけられます。",
       "mailcraft-split-inbox":
-        "MailCraft のサンプル受信トレイで Direct と Lists タブを試せます。保存済みの .eml および .mbox ファイルはインポートできますが、ここでライブの受信トレイを接続することはできません。",
+        "MailCraftのサンプル受信トレイでDirectタブとListsタブを試してください。Macでは、このmodを追加する前にMailCraftを終了してください。アプリが再構築されます。browser editionでは保存済みの.emlファイルと.mboxファイルをインポートできますが、ここでライブの受信トレイへの接続はできません。",
       "mailcraft-check-audience":
         "全員に返信する際、前回の返信以降に追加された宛先を外部・類似アドレス確認と合わせて強調表示します。",
       "figcraft-explode-layers":
@@ -1321,6 +1338,8 @@ const jaJP = {
     scrollMod: "スクロールバーをつかみやすくします。",
     craftTagline: "{{product}} に代わるオープンソースアプリ",
     summaries: {
+      meetily: "会議の録音を文字起こしと要約に変換します。",
+      hex: "Hexで音声をオフラインでテキストに変換します。",
       opendesign: "プロトタイプの個々の部分にコメントを付けられます。",
       pireel: "クリップをトリミングし、字幕を付けて MP4 に書き出せます。",
       presenton: "スライドの下書きを、手作業または好きな AI モデルで作れます。",
@@ -1373,7 +1392,7 @@ const jaJP = {
       notecraft:
         "ノートを書いて、スケッチも描けます。ページはアプリ内に残ります。",
       mailcraft:
-        "サンプルメールを試すか、保存した .eml や .mbox ファイルを読み込み。",
+        "サンプルのメールを試すか、保存済みの.emlファイルと.mboxファイルをインポートしてください。Macでは、GetでMac editionが構築されます。",
       artcraft: "AIで画像と動画を生成。",
       anicraft: "2Dベクターをアニメーション化。",
       fontcraft: "フォントを比較、整理。",
@@ -4452,7 +4471,7 @@ const jaJP = {
     lightroomClassicGrade:
       "darktableはC、Lightroom Classic、RawTherapee、LightCraftはDでした。写真を明るくする処理はdarktableが、書き出しはLightroom Classicが最も速く終わりました。新しいフォルダーの表示はLightroom Classicが、写真を明るくする処理はRawTherapeeが最も長くかかり、書き出しはLightCraftがずば抜けて長くかかりました。",
     designAppsTimed:
-      "FigCraftとOpenPencilの速度のグレードは、9,704レイヤーの大きなデザイン1つを使い、この2つのアプリだけを比べたものです。小さなファイルでは、差がずっと小さく感じられるかもしれません。FigCraftはMacに置いたコピーをブラウザで動かしたため、計測時間にWebアプリの読み込みは含まれていません。FigmaとAgent-Native Designはこのテストに含まれていません。",
+      "9,704 レイヤーのデザインを使い、FigCraft、OpenPencil、自社製の Agent-Native Design で所要時間を測りました。小さなファイルでは差が縮まることがあります。両方のウェブアプリをローカルで実行し、アプリ自体の読み込み時間は除きました。Figma は計測していません。",
     taskAppsTimed:
       "同じMacのChromeで、3,000件のタスクを使ってSuper ProductivityとVikunjaの処理時間を測定しました。Todoistではプロジェクトごとに未完了のタスクは300件までです。",
     whiteboardAppsTimed:
@@ -4464,7 +4483,7 @@ const jaJP = {
     databaseAppsTimed:
       "drawDBとChartDBの速度のグレードは、2,000個のテーブルを持つ架空のデータベース1つを使い、この2つのアプリだけを比べたものです。どちらもMacに置いたコピーをブラウザで動かしました。dbdiagram.ioはこのテストに含まれていません。",
     mailAppsTimed:
-      "MailCraftとThunderbirdの速度評価は、Linux上で10万件の架空のメールを使い、この2つのアプリだけを比較したものです。測定したのはMailCraftのデスクトップアプリで、ここからインストールされるWeb版ではありません。Outlookはこのテストに含まれていません。",
+      "MailCraftとThunderbirdに対する速度評価は、Linuxで架空のメッセージ100,000件を用いて、その2つのアプリだけを比較したものです。MailCraftのデスクトップアプリはLinuxで測りました。Outlookはそのテストには含まれていません。",
     noteAppsTimed:
       "AppFlowyとAFFiNEの速度のグレードは、同じMacで架空の長い文書を使い、この2つのアプリだけを比べたものです。Notionはこのテストに含まれていません。",
   },

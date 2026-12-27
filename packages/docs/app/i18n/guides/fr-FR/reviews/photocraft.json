@@ -129,8 +129,8 @@
       "t": "Des boucles lisses au-dessus d’une vague douce dans Photoshop"
     },
     "rev:photocraft:perf": {
-      "h": "d0aa3c5b962d",
-      "t": "**Compositor a été plus rapide sur les trois tâches sur un Mac**, avec l’écart le plus net lors de l’exportation d’un PNG en pleine résolution (environ 1.6 seconde contre 3.3 dans PhotoCraft). L’ouverture du PSD de 604 MB était plus serrée (environ 2.6 secondes contre 3.1), et l’enregistrement du PSD avec ses calques l’était encore davantage (environ 3.9 secondes contre 4.2).\n\nPhotoCraft a obtenu 74.66, juste en dessous d’un B (75) : ne donnez donc pas trop d’importance à cet écart de note. Dans Compositor, une légère trace de la boîte de dialogue d’ouverture s’estompait encore lorsque notre chronomètre a indiqué que l’image était prête. Le temps d’ouverture pourrait être sous-estimé d’environ 53 ms au maximum ; PhotoCraft pourrait alors obtenir un B.\n\nLes deux éditeurs ont préservé chaque pixel du PNG, de l’aperçu PSD et des trois calques matriciels. Il s’agissait de simples calques d’image : ce test ne dit donc rien sur la possibilité de garder le texte, les masques ou les effets modifiables.\n\nNous n’avons pas encore terminé le chronométrage de Photoshop pour cette comparaison."
+      "h": "ab4735a165b3",
+      "t": "**Compositor a fait gagner le plus de temps sur les exports PNG pleine taille** sur Mac. Un PNG prenait environ 1.6 seconde dans Compositor et 3.3 dans PhotoCraft.\n\nOuvrir le PSD en couches et l’enregistrer à nouveau était plus serré. Compositor terminait chaque tâche avec moins d’une demi-seconde d’avance sur PhotoCraft."
     },
     "rev:photocraft:method[0][0]": {
       "h": "36e156d1f184",
@@ -771,6 +771,22 @@
     "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
+    },
+    "hl:photocraft[0].text": {
+      "h": "0e6a6dd56e5a",
+      "t": "…J’ai téléchargé PhotoCraft… et je ne suis pas revenu en arrière. C’est gratuit, c’est familier et cela fait tout ce dont j’ai besoin."
+    },
+    "hl:photocraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:photocraft[1].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraft est très instable et se ferme de façon inattendue pendant que je travaille. Cela arrive le plus souvent quand je sélectionne deux calques et que je les fusionne."
+    },
+    "hl:photocraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

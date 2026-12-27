@@ -37,8 +37,8 @@
       "t": "기능"
     },
     "rev:concat:tradeoff": {
-      "h": "1d6f2780f300",
-      "t": "**라벨은 저절로 사람을 따라다니지 않아요.** CapCut에서는 자동으로 할 수 있지만, Concat에서는 위치를 직접 키프레임으로 지정해야 해요. 그러지 않으면 피사체가 움직여도 라벨은 그대로 있어요.\n\nText 아래의 Tracking 설정은 글자 사이 간격만 바꿔요."
+      "h": "fd6a2ed9c6cf",
+      "t": "**레이블은 그 자체로 사람을 따라가지 않습니다.** CapCut은 자동으로 그럴 수 있지만 Concat에서는 위치를 직접 키프레임해야 하고, 그렇지 않으면 피사체가 멀어져도 레이블은 그대로 멈춰 있습니다. Text 아래의 Tracking 설정에 속지 마세요. 그건 글자 사이 간격만 바꿉니다."
     },
     "rev:concat:takeaway": {
       "h": "2394d551d11f",
@@ -353,8 +353,8 @@
       "t": "Concat에서 영상 위에 사진을 올릴 수 있나요?"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "059be5e541fa",
-      "t": "**네, 간단한 화면 속 화면에는 사용할 수 있습니다.** 마스크로 사진을 원형으로 자르고 영상 위에 올릴 수 있습니다.\n\n프로젝트를 다시 열었을 때도 마스크는 그대로 있었습니다. 웹캠 녹화 영상처럼 두 번째 영상을 넣어 사용해 보지는 않았습니다.\n\n**Concat으로 고르지 않은 배경을 바꿀 수 있다고 기대하지 마세요.** 파란 하늘 대부분은 지워졌지만 발사탑 주변에는 흔적이 남았습니다.\n\n실제 그린 스크린이나 사람을 자동으로 잘라내는 기능은 테스트하지 않았습니다."
+      "h": "a1f0e1d3d173",
+      "t": "**네, 간단한 인셋이라면요.** 마스크는 사진을 원으로 잘라 장면 위에 놓을 수 있습니다. 저희 것은 프로젝트를 다시 열어도 제자리에 있었습니다. 웹캠 녹화 같은 두 번째 비디오로는 시도하지 않았습니다.\n\n**Concat이 고르지 않은 배경을 교체해 주리라 기대하지 마세요.** 파란 하늘 대부분은 지웠지만 발사대 주위에 줄무늬가 남았습니다. 실제 그린스크린이나 사람에 대한 자동 누끼는 테스트하지 않았습니다."
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",
@@ -411,18 +411,6 @@
     "rev:concat:qa[3][2]": {
       "h": "284a6c61cab8",
       "t": "Concat의 시스템 요구 사항"
-    },
-    "rev:concat:qa[4][0]": {
-      "h": "4c6cdc53bbb9",
-      "t": "Concat은 휴대폰이나 컴퓨터에서 실행되나요?"
-    },
-    "rev:concat:qa[4][1]": {
-      "h": "370704e9fd24",
-      "t": "**네, iPhone만 제외하면 가능해요.** Concat은 Windows, Mac, Linux, Android 버전이 있지만 현재 iPhone 버전은 없어요."
-    },
-    "rev:concat:qa[4][2]": {
-      "h": "284a6c61cab8",
-      "t": "Concat 시스템 요구 사항"
     },
     "rev:concat:rep:fb[0].love": {
       "h": "ba885aa28d7b",
@@ -592,14 +580,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/concat:CapCut:Performance.s": {
-      "h": "5f0597073f3f",
-      "t": "CapCut은 CapCut 비교에서 속도 등급을 받았습니다. 처음 세 번의 라운드에서 Concat의 시간 편차가 너무 컸기 때문에, Concat으로 두 번 더 테스트한 뒤 여기에서 두 앱을 비교할 예정입니다."
-    },
-    "gr:reviews/concat:CapCut:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "비교하지 않음"
-    },
     "gr:reviews/concat:Concat:Compatibility.s": {
       "h": "29e951f6f47c",
       "t": "CapCut에서 만든 프로젝트 하나를 테스트했습니다. 등급을 매기려면 다른 사람이 공개한 프로젝트 10개와 원본 미디어가 필요합니다."
@@ -609,8 +589,8 @@
       "t": "등급 없음"
     },
     "gr:reviews/concat:Concat:Performance.s": {
-      "h": "01720f4893db",
-      "t": "처음 세 번의 라운드에서 프로젝트를 열고 클립을 가져오는 Concat의 시간 편차가 너무 컸습니다. 속도 등급을 매기기 전에 두 번의 라운드를 추가로 진행하고 있습니다."
+      "h": "50630e63673a",
+      "t": "저희는 [CapCut 비교](/apps/alternatives/capcut/#performance)에서 Concat의 속도에 등급을 매겼습니다."
     },
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",

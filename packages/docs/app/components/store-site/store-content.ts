@@ -51,6 +51,25 @@ export const apps: App[] = [
     icon: "presenton.png",
   },
   {
+    id: "hex",
+    name: "Hex",
+    category: "Audio",
+    aliases: ["dictation", "speech to text"],
+    source: "https://github.com/anomalyco/hex",
+    url: "",
+    version: "3.9.1",
+    icon: "hex.svg",
+  },
+  {
+    id: "meetily",
+    name: "Meetily Community",
+    category: "Audio",
+    source: "https://github.com/Zackriya-Solutions/meetily",
+    url: "",
+    version: "0.5.1",
+    icon: "meetily.png",
+  },
+  {
     id: "audacity",
     publisherDownload: "https://www.audacityteam.org/download/",
     name: "Audacity",
@@ -980,6 +999,30 @@ export type Screenshot = { src: string; width: number; height: number };
 // /store-preview/apps. A version sets apart one whose credit is filed for the
 // Store, because our guides credit the same file themselves.
 const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
+  hex: [
+    {
+      src: "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=cde852495f",
+      width: 1280,
+      height: 800,
+    },
+    {
+      src: "/store-preview/guides/wispr-flow/hex-settings.webp",
+      width: 1960,
+      height: 1472,
+    },
+  ],
+  meetily: [
+    {
+      src: "/store-preview/guides/granola/meetily-summary.webp",
+      width: 2000,
+      height: 1250,
+    },
+    {
+      src: "/store-preview/guides/granola/meetily-recording.webp",
+      width: 2000,
+      height: 1250,
+    },
+  ],
   audacity: [
     {
       src: "/store-preview/guides/audacity/main-audacity.webp?v=f310e5045c90",
@@ -1149,6 +1192,8 @@ export const appGroups = [
     ids: [
       "opendaw",
       "musescore",
+      "hex",
+      "meetily",
       "helio",
       "audacity",
       "hyperframes",

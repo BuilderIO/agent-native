@@ -17,7 +17,7 @@ export const wisprFlow: OriginalGuide = {
       name: "Hex",
       href: "https://github.com/anomalyco/hex",
       fit: "suits you if you want offline dictation that pastes at your cursor with filler words removed; check the names it writes, even ones you added to its vocabulary",
-      free: "Free and open source (MIT). The first run downloads a 731 MB speech model.",
+      free: "Free and open source (MIT). Hex downloads speech models automatically on first open.",
       source: ["Hex on GitHub", "https://github.com/anomalyco/hex"],
     },
     {

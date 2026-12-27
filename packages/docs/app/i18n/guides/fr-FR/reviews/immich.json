@@ -25,8 +25,8 @@
       "t": "De quoi avez-vous besoin pour faire fonctionner Immich ?"
     },
     "rev:immich:body": {
-      "h": "088f5ad3e5d0",
-      "t": "**La chronologie et les albums vous sembleront familiers, mais vous devrez gérer le serveur vous-même.** La version Agent-Native simplifie les choses en vous limitant aux copies stockées sur un seul ordinateur Linux."
+      "h": "514ece683d98",
+      "t": "**La chronologie et les albums semblent familiers, mais vous gérez vous-même le serveur.** Dans le clip, la première photo de notre album de test Landscapes s’ouvre en plein écran et passe aux deux photos suivantes avant de se fermer et de revenir à la grille. La version Agent-Native reste plus simple en vous limitant à des copies sur un seul ordinateur Linux."
     },
     "rev:immich:result": {
       "h": "5ac7aac23bbb",
@@ -177,16 +177,12 @@
       "t": "La sauvegarde du téléphone se fait-elle automatiquement ?"
     },
     "rev:immich:story:phone-backup.b[0].t[0]": {
-      "h": "0cd42807f024",
-      "t": "**Oui, mais vérifiez que les photos les plus récentes ont bien été transférées avant de vider votre téléphone.** L’application sauvegarde les albums sélectionnés lorsque vous l’ouvrez, puis régulièrement en arrière-plan, en Wi-Fi par défaut."
+      "h": "0eb8f479df67",
+      "t": "**La sauvegarde automatique du téléphone nécessite le serveur Immich complet.** Votre téléphone ne peut pas se connecter à la copie que vous obtenez ici."
     },
     "rev:immich:story:phone-backup.b[1].t[0]": {
-      "h": "906928c7e390",
-      "t": "Un iPhone décide quand les applications en arrière-plan peuvent s’exécuter, et certains téléphones Android les suspendent pour économiser la batterie. Après un voyage, ouvrez Immich et vérifiez le nombre de photos sauvegardées."
-    },
-    "rev:immich:story:phone-backup.b[2].img[0].alt": {
-      "h": "a05ffe85b937",
-      "t": "Trois écrans d’Immich sur téléphone : la chronologie des photos, une photo et la page de sauvegarde où toutes les photos sont sauvegardées"
+      "h": "c177a1a86002",
+      "t": "L’application téléphone sauvegarde les albums sélectionnés quand vous l’ouvrez et périodiquement en arrière-plan, via le Wi-Fi par défaut. Un iPhone décide quand les applications en arrière-plan peuvent fonctionner, et certains téléphones Android les suspendent pour économiser la batterie."
     },
     "rev:immich:story:share-an-album.heading": {
       "h": "43a8e9055d8e",
@@ -405,36 +401,12 @@
       "t": "Aucune trace publique"
     },
     "gr:reviews/immich:Google Photos:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "Nous n’avons pas chronométré ces deux applications, car nous n’avons pas configuré la même photothèque dans chacune."
+      "h": "7965026c5cf9",
+      "t": "Google Photos conserve votre bibliothèque sur les serveurs de Google, donc nos temps mesureraient en partie ces serveurs et votre connexion. Nous n’avions pas non plus de bibliothèque de photos correspondante dedans."
     },
     "gr:reviews/immich:Google Photos:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
-    },
-    "gr:reviews/immich:Immich:Compatibility.s": {
-      "h": "ceeb718f9fb5",
-      "t": "Nous n’avons pas pu configurer une photothèque Immich isolée pour tester l’importation depuis Google Photos."
-    },
-    "gr:reviews/immich:Immich:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
-    "gr:reviews/immich:Immich:Performance.s": {
-      "h": "d3cc1a521557",
-      "t": "Lors d’un essai avec 300 photos, Immich et Ente ont tous deux rechargé la photothèque en moins d’une seconde. C’est trop rapide pour comparer équitablement les résultats de notre test : nous n’avons donc pu réaliser que deux des trois tâches nécessaires pour attribuer une note de vitesse."
-    },
-    "gr:reviews/immich:Immich:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non évalué"
-    },
-    "gr:reviews/immich:Ente Photos:Performance.s": {
-      "h": "2e58365efe0c",
-      "t": "Avec les limites de débit par défaut, un serveur Ente auto-hébergé n’a accepté que 400 photos sur 520 en un seul envoi. Nous avons donc fait l’essai avec 300 photos. À cette taille, Ente et Immich ont tous deux rechargé la photothèque en moins d’une seconde. C’est trop rapide pour comparer équitablement les résultats de notre test : nous n’avons donc pu réaliser que deux des trois tâches nécessaires pour attribuer une note de vitesse."
-    },
-    "gr:reviews/immich:Ente Photos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non évalué"
     },
     "rev:immich:note:automatic-phone-backup": {
       "h": "6b1dcade3a9b",
@@ -499,6 +471,70 @@
     "rev:immich:note:works-without-looking-after-a-server": {
       "h": "4e29c42f5e03",
       "t": "Avec Immich, vous ou une personne de confiance installez les mises à jour et effectuez les sauvegardes."
+    },
+    "rev:immich:story:phone-backup.b[2].t[0]": {
+      "h": "a3cc9d421c69",
+      "t": "Après un voyage, ouvrez Immich et vérifiez que les dernières photos sont bien arrivées avant d’effacer votre téléphone."
+    },
+    "rev:immich:story:phone-backup.b[3].img[0].alt": {
+      "h": "a05ffe85b937",
+      "t": "Trois écrans du téléphone Immich : la chronologie des photos, une photo et la page de sauvegarde indiquant que chaque photo est sauvegardée"
+    },
+    "hl:immich[0].text": {
+      "h": "5032ee64c954",
+      "t": "La tranquillité d’esprit de sauvegarder sur mon NAS et de ne pas avoir à jongler avec mes 15GB d’espace de stockage gratuit (ou à payer Google pour en avoir plus) est incroyable."
+    },
+    "hl:immich[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[1].text": {
+      "h": "4d21181f5ade",
+      "t": "L’une des choses les plus cool que j’ai découvertes avec Immich, c’est que vous pouvez partager un lien d’album avec un groupe d’amis et ils peuvent tous téléverser et télécharger des photos vers et depuis cet album sans créer de compte."
+    },
+    "hl:immich[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[2].text": {
+      "h": "2ecad0b52cb8",
+      "t": "L’application native Immich synchronise mes photos sans aucun souci."
+    },
+    "hl:immich[2].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
+    },
+    "hl:immich[3].text": {
+      "h": "bf7dbceaf35f",
+      "t": "Ouais, le partage est l’un des gros problèmes d’Immich. Il faut soit exposer toute votre instance pour rendre les liens de partage accessibles publiquement (et il n’y a aucun moyen de sécuriser les comptes utilisateurs avec la 2FA), soit créer des comptes utilisateurs pour les personnes avec qui vous voulez partager…"
+    },
+    "hl:immich[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[4].text": {
+      "h": "90791c865f94",
+      "t": "Synology Photos a terminé la synchronisation initiale en quelques heures, alors qu’Immich a pris plusieurs jours."
+    },
+    "hl:immich[4].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:immich:perf": {
+      "h": "0cbd18b2c1ab",
+      "t": "Avec 3,900 photos déjà dans la bibliothèque, **Immich a pris 25 secondes pour ajouter 300 photos supplémentaires et afficher chaque aperçu**. Ente Photos a pris 1 minute et 53 secondes. Le téléchargement du même album a pris 0.95 seconde dans Immich et 13.75 secondes dans Ente.\n\nLa première connexion dans un nouveau navigateur a pris 0.55 seconde dans Immich et 5.73 secondes dans Ente. Dans la pratique, les deux applications rechargeaient une bibliothèque déjà ouverte en moins d'une seconde, nous avons donc remplacé cette tâche quotidienne par la première connexion."
+    },
+    "rev:immich:slides[3].alt": {
+      "h": "eff54c48bc1d",
+      "t": "L’album Landscapes d’Immich avec 13 photos en grille. La première photo, des maisons blanches au-dessus d’une côte verte, s’ouvre en plein écran, puis passe à une vallée au crépuscule et à une lande brumeuse avant de revenir à la grille."
+    },
+    "rev:immich:slides[3].clip.alt": {
+      "h": "eff54c48bc1d",
+      "t": "L’album Landscapes d’Immich avec 13 photos en grille. La première photo, des maisons blanches au-dessus d’une côte verte, s’ouvre en plein écran, puis passe à une vallée au crépuscule et à une lande brumeuse avant de revenir à la grille."
+    },
+    "rev:immich:win.alt": {
+      "h": "6824363fc8da",
+      "t": "Un album Travel highlights dans Immich avec des photos de phare et de désert regroupées par jour"
     }
   }
 }

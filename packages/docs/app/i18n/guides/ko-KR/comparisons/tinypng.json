@@ -545,8 +545,8 @@
       "t": "이 등급은 PNG 작업 결과로 결정됩니다. 이 작업을 제외하면 Squoosh는 C를 받습니다. Get에서 설치되는 약간 수정된 사본이 아니라 squoosh.app의 시간을 측정했습니다."
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
-      "h": "ce85ea6b5d5f",
-      "t": "이 등급은 PNG 작업 결과로 결정됩니다. 이 작업을 제외하면 MAZANOKE는 A를 받고, 종합 등급은 D가 아닌 C가 됩니다."
+      "h": "22f0789b797e",
+      "t": "PNG 작업이 이 등급을 결정합니다. 이 작업이 없으면 MAZANOKE는 A를 받았을 것입니다."
     },
     "cmp:tinypng:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -671,14 +671,6 @@
     "gr:alternatives/tinypng:MAZANOKE:Compatibility.st": {
       "h": "9346653a9693",
       "t": "해당 없음"
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.s": {
-      "h": "899123c1e5b4",
-      "t": "최근 실제 사용 후기를 다섯 건 찾았지만, 등급을 매기기에는 부족합니다."
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "후기 부족"
     }
   }
 }

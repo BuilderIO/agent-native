@@ -25,8 +25,8 @@
       "t": "**OpenClaw puede mostrar el resultado junto a la conversación.** En su ejemplo sobre facturas, puede comparar la lista de clientes y el gráfico con lo que pidió."
     },
     "rev:openclaw:result": {
-      "h": "cbd7d2fbab1b",
-      "t": "Manus muestra un vídeo terminado junto a los archivos que ha creado. Para diapositivas y sitios web, también ofrece un editor para que usted haga cambios."
+      "h": "b627a4f45cfa",
+      "t": "Manus también guarda los archivos terminados junto a la tarea y te ofrece un editor para cambiar las diapositivas y los sitios web tú mismo."
     },
     "rev:openclaw:snag": {
       "h": "e666a1007ce8",
@@ -45,8 +45,8 @@
       "t": "**Elige la versión completa de OpenClaw si quieres gestionar tú mismo las tareas recurrentes.** Prueba una rutina y revisa la factura antes de añadir otras.\n\n**Quédate con Manus si necesitas que el trabajo continúe mientras el portátil está en reposo** y no tienes otro ordenador encendido. Manus las ejecuta en la nube."
     },
     "rev:openclaw:feedback": {
-      "h": "c82eea3608d0",
-      "t": "La tabla de funciones se basa en la documentación de ambos fabricantes y en los ajustes públicos de la versión de OpenClaw para Agent-Native. Las conversaciones sobre facturas y viajes son ejemplos de OpenClaw. Las imágenes de Manus proceden de sus guías y su blog."
+      "h": "39d7f9a65e2e",
+      "t": "La tabla de funciones se basa tanto en la documentación de ambas empresas como en los ajustes públicos de la versión Agent-Native de OpenClaw. Los chats sobre la factura y el viaje son ejemplos de OpenClaw. Las imágenes de Manus provienen de sus guías."
     },
     "rev:openclaw:activity": {
       "h": "3f78e3363905",
@@ -92,17 +92,13 @@
       "h": "a14abee8aca8",
       "t": "OpenClaw con una conversación sobre facturas vencidas a la izquierda y un panel con un gráfico y una lista de clientes a la derecha"
     },
-    "rev:openclaw:slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw con una conversación sobre facturas vencidas a la izquierda y un panel con un gráfico y una lista de clientes a la derecha"
-    },
     "rev:openclaw:method[0][0]": {
       "h": "468ae623f73c",
       "t": "OpenClaw recibe la mitad de la puntuación en programaciones y apps de chat porque la edición que ofrecemos desactiva ambas funciones."
     },
     "rev:openclaw:method[1][0]": {
-      "h": "0aa2e3a8e15e",
-      "t": "9to5Mac informó del lanzamiento de Manus para escritorio el 17 de marzo de 2026. Homebrew registró actualizaciones de mayo a noviembre. No pudimos verificar los otros cuatro meses, así que dejamos Desarrollo sin puntuar."
+      "h": "dff7fb960afc",
+      "t": "El blog de Manus y Homebrew muestran actualizaciones en al menos 11 de los 12 meses. No pudimos confirmar que la actualización de enero llegara a todo el mundo."
     },
     "rev:openclaw:method[2][0]": {
       "h": "650742775936",
@@ -213,8 +209,8 @@
       "t": "La versión completa puede programar tareas periódicas y enviar los resultados al chat, mientras que **la versión de Agent-Native desactiva las programaciones.** El plan gratuito de Manus incluye dos programaciones."
     },
     "rev:openclaw:story:schedules.b[1].img[0].alt": {
-      "h": "1c81b2cfd8ba",
-      "t": "Pantalla de automatización de Manus con opciones para una programación, una tarea activada por un evento y una automatización avanzada"
+      "h": "52395d45a112",
+      "t": "Automatización de OpenClaw para noticias semanales sobre telescopios, activa con una programación los lunes por la mañana para enviarlas a un chat, sin actividad todavía"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
       "h": "2badb642bff2",
@@ -260,17 +256,13 @@
       "h": "54337547e17a",
       "t": "Con acceso completo, el asistente puede cambiar archivos y ejecutar comandos sin preguntar. **Elija «Read only» para limitar las herramientas de archivos a la lectura, sin permitir cambios.**"
     },
-    "rev:openclaw:story:permissions.b[1].t[0]": {
+    "rev:openclaw:story:permissions.b[2].t[0]": {
       "h": "015a8f7e7083",
       "t": "**«Pregúntame» sigue permitiendo algunos cambios.** Puede editar archivos de la carpeta de trabajo y ejecutar comandos que ya hayas permitido."
     },
-    "rev:openclaw:story:permissions.b[2].t[0]": {
+    "rev:openclaw:story:permissions.b[3].t[0]": {
       "h": "c3438ddd3881",
       "t": "Comprueba las tareas programadas por separado. Una persona propietaria contó que el asistente gastó un presupuesto de marketing en seguidores falsos en cuestión de minutos."
-    },
-    "rev:openclaw:story:permissions.b[3].t[0]": {
-      "h": "714ea77ed8f0",
-      "t": "No podemos decir qué permisos estaban activos."
     },
     "rev:openclaw:story:permissions.credit[0]": {
       "h": "949b2bad4e06",
@@ -313,8 +305,8 @@
       "t": "Un conjunto sencillo de instrucciones es un buen punto de partida. Si un paso utiliza una herramienta que solo tiene Manus, tendrás que reescribirlo."
     },
     "rev:openclaw:story:skills.b[2].img[0].alt": {
-      "h": "e620d33fb7e1",
-      "t": "Página de Skills de Manus con un menú que ofrece Build with Manus, Upload a skill, Add from official e Import from GitHub"
+      "h": "48fece188d19",
+      "t": "Página de Skills de OpenClaw con 58 skills instaladas y categorías para integraciones, automatización e investigación"
     },
     "rev:openclaw:story:skills.b[3].t[0]": {
       "h": "2958d85eec79",
@@ -451,14 +443,6 @@
     "gr:reviews/openclaw:Manus:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
-    },
-    "gr:reviews/openclaw:Manus:Development.s": {
-      "h": "76616b6aff40",
-      "t": "9to5Mac informó del lanzamiento para escritorio en marzo y Homebrew recoge actualizaciones de mayo a noviembre. No pudimos verificar los otros cuatro meses."
-    },
-    "gr:reviews/openclaw:Manus:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sin registro público"
     },
     "gr:reviews/openclaw:Manus:Performance.s": {
       "h": "0c259b1045f5",
@@ -663,6 +647,62 @@
     "rev:openclaw:note:other-models": {
       "h": "2425a6749981",
       "t": "En Manus, añades tu propia clave de desarrollador, una función que está en beta. En OpenClaw, eliges tú el modelo."
+    },
+    "hl:openclaw[0].text": {
+      "h": "925ec93ae9ad",
+      "t": "Publicó un itinerario diario para todo el mundo en nuestro grupo de WhatsApp y se encargó de todo el \"trabajo\" que odio hacer como la persona que reserva el viaje del \"grupo de amigos\"."
+    },
+    "hl:openclaw[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openclaw[1].text": {
+      "h": "4566d9f1579d",
+      "t": "Llevo usando el bot de OpenClaw alrededor de un mes y la verdad es que estoy bastante contento con él."
+    },
+    "hl:openclaw[1].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, marzo de 2026"
+    },
+    "hl:openclaw[2].text": {
+      "h": "2ea6dfc9f9f5",
+      "t": "Principalmente, es simplemente mi LLM principal del día a día al que accedo a través de WhatsApp, pero en lugar de que la memoria quede encerrada con un proveedor específico, se guarda en un control de versiones que puedo leer y editar."
+    },
+    "hl:openclaw[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openclaw[3].text": {
+      "h": "8acc02fc683e",
+      "t": "A veces la lucha contra el modelo es agotadora en openclaw. El modelo principal que eliges es un equilibrio entre inteligencia y coste. Es un buen equilibrio la mayoría del tiempo, hasta que deja de serlo."
+    },
+    "hl:openclaw[3].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, marzo de 2026"
+    },
+    "hl:openclaw[4].text": {
+      "h": "e619becf9268",
+      "t": "bueno, todavía quiero usarlo, pero el primer día que probé openclaw + opus, me costó ~$500..."
+    },
+    "hl:openclaw[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:openclaw:story:schedules.b[1].img[1].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Pantalla de automatización de Manus con opciones para una programación, una tarea activada por un evento y una automatización avanzada"
+    },
+    "rev:openclaw:story:permissions.b[4].t[0]": {
+      "h": "714ea77ed8f0",
+      "t": "No podemos decir qué permisos estaban activos."
+    },
+    "rev:openclaw:story:skills.b[2].img[1].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Página de Skills de Manus con un menú que ofrece Build with Manus, Upload a skill, Add from official e Import from GitHub"
+    },
+    "rev:openclaw:story:permissions.b[1].img[0].alt": {
+      "h": "e66b8c6dd726",
+      "t": "Menú de permisos de OpenClaw con las opciones Agent default, Read only, Ask me, Auto-review y Full access"
     }
   }
 }

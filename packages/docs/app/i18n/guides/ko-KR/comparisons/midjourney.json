@@ -537,8 +537,8 @@
       "t": "**빠르게 아이디어를 내고 싶다면 Midjourney를 선택하세요.** 책 표지나 슬라이드 삽화처럼 문장 하나를 입력하고 모델 설정은 건너뛰고 싶을 때 유용합니다.\n\n**프롬프트로 이미지를 만들고 한 부분씩 수정하려면 InvokeAI를 선택하세요.** Generate 패널은 입력 양식처럼 되어 있고, Model Manager에서 시작용 모델을 설치할 수 있습니다.\n\n**같은 방식으로 처리할 제품 사진을 모아야 한다면 ComfyUI를 선택하세요.** 작업 단계를 저장하고 한 부분을 바꾼 뒤 다시 실행할 수 있습니다.\n\n두 로컬 도구 모두 로컬 모델과 충분한 메모리를 사용하면 고객 이미지를 컴퓨터에 보관할 수 있습니다. Mac에서는 메모리 16 GB 이상을 권장합니다. 구독을 취소하기 전에 실제 이미지 하나를 다시 만들어 보세요."
     },
     "cmp:midjourney:method": {
-      "h": "6b91aaf2ad9f",
-      "t": "세 앱의 문서를 확인하고 실제 사용자들의 경험담을 읽었습니다. Midjourney가 어떤 컴퓨터를 지원하는지는 확인하지 못했습니다. InvokeAI 항목은 버전 7.0.1 문서를 바탕으로 했습니다. 앱으로 그림을 만들었지만 표에 나온 기능은 테스트하지 않았습니다. Midjourney 요금제를 구매하지 않았고, 앱이 프롬프트나 참고 이미지를 얼마나 충실히 따르는지도 테스트하지 않았습니다. Midjourney에서는 확인할 수 없어 그림의 변형 만들기는 기능 표에서 제외했습니다. Get은 테스트하지 않은 ComfyUI 0.49.0 수정 버전을 설치합니다. InvokeAI의 주전자 그림은 2026년 12월 24일, 메모리 16 GB인 Mac에서 같은 Mac에 저장된 모델을 사용해 만들었습니다. 완성된 Midjourney 그림은 Dennis Sylvester Hurd와 Chikorita가 공유한 예시입니다.\n\n마지막 업데이트: 2026년 12월"
+      "h": "1400b0d08d22",
+      "t": "세 앱 모두 문서와 직접 보고를 확인했습니다. ClickUp의 하드웨어 비교와 Zapier의 Midjourney 웹 앱 가이드는 2026년 12월 26일에 확인했습니다. 개별 브라우저나 운영 체제는 테스트하지 않았습니다. InvokeAI 행은 버전 7.0.1 문서에서 가져왔습니다. 앱으로 그림을 만들었지만 표의 기능은 테스트하지 않았습니다. Midjourney 요금제를 사거나 어떤 앱이 프롬프트나 참조 그림을 얼마나 가깝게 따르는지는 테스트하지 않았습니다. Midjourney에서 확인할 수 없어 그림 변형 만들기는 기능 표에서 제외했습니다. Get은 테스트하지 않은 ComfyUI 0.49.0 수정 사본을 설치합니다. 메모리 16 GB Mac에서 같은 Mac의 모델로 2026년 12월 24일 InvokeAI 주전자 그림을 만들었습니다. 완성된 Midjourney 그림은 Dennis Sylvester Hurd와 Chikorita가 공유한 예입니다.\n\n2026년 12월 마지막 업데이트."
     },
     "cmp:midjourney:row:pictures-from-a-description.note": {
       "h": "4d684e8dd2cf",
@@ -589,8 +589,8 @@
       "t": "ComfyUI는 스크립트로 제어할 수 있습니다. Midjourney 약관은 자동 입력을 허용하지 않으므로 스크립트로 작업을 대신할 수 없습니다. InvokeAI에서는 워크플로를 사용해 컬렉션의 각 항목에 같은 단계를 반복할 수 있습니다."
     },
     "cmp:midjourney:row:works-on-any-computer.note": {
-      "h": "41b4e2f5b290",
-      "t": "확인한 Midjourney 도움말 페이지에는 웹사이트가 어떤 컴퓨터나 브라우저를 지원하는지 나와 있지 않습니다. ComfyUI는 Mac 데스크톱 앱에 메모리 최소 16 GB를 권장합니다. 이 앱은 Apple 칩이 필요하며, 최소 메모리는 8 GB입니다. InvokeAI는 macOS 14 이상에서 실행됩니다. 모든 Apple Silicon Mac에서 작동하며, 메모리 16 GB 이상을 권장합니다."
+      "h": "8b4e5e9f31b6",
+      "t": "Midjourney는 서버에서 이미지를 만들어 강력한 그래픽 카드 없이 웹 브라우저를 사용할 수 있습니다. ComfyUI는 Mac 데스크톱 앱에 최소 메모리 16 GB를 권장하고, 그 앱은 Apple 칩과 최소 8 GB가 필요합니다. InvokeAI는 macOS 14 이상에서 실행되고, 메모리 16 GB 이상 권장 시 모든 Apple silicon Mac이 작동합니다."
     },
     "cmp:midjourney:row:work-offline.note": {
       "h": "67e812d30e05",
@@ -755,22 +755,6 @@
     "gr:alternatives/midjourney:ComfyUI:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
-    },
-    "gr:alternatives/midjourney:Midjourney:Features.s": {
-      "h": "6a993cac6cf6",
-      "t": "비교하는 Midjourney 기능 14개 중 5개를 확인하지 못해 기능 등급이 없어요."
-    },
-    "gr:alternatives/midjourney:Midjourney:Features.st": {
-      "h": "f83d298e6751",
-      "t": "채점하지 않음"
-    },
-    "gr:alternatives/midjourney:Midjourney:Overall.s": {
-      "h": "6a993cac6cf6",
-      "t": "비교하는 Midjourney 기능 14개 중 5개를 확인하지 못해 기능 등급이 없어요."
-    },
-    "gr:alternatives/midjourney:Midjourney:Overall.st": {
-      "h": "f83d298e6751",
-      "t": "채점하지 않음"
     },
     "gr:alternatives/midjourney:Midjourney:Compatibility.s": {
       "h": "ddde4f8d3b4a",

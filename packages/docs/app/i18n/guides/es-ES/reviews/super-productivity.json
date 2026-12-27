@@ -169,12 +169,8 @@
       "t": "¿Es útil si cobras por horas?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "293e3eec09a2",
-      "t": "**Sí, ahí es donde supera a Todoist.** El temporizador está integrado, así que las tareas y las horas están en el mismo sitio."
-    },
-    "rev:super-productivity:story:track-time.b[1].t[0]": {
-      "h": "db2d559b21cb",
-      "t": "En Todoist tendría que añadir la extensión de navegador Toggl Track y crear una cuenta para usarla. Solo funciona en la aplicación web de Todoist."
+      "h": "f61bab4e4d68",
+      "t": "**Sí, ahí es donde supera a Todoist.** El temporizador está integrado, así que la tarea y las horas permanecen en el mismo sitio. En la app web, nuestra tarea de prueba mostraba 1m empleado frente a una estimación de 30m, mientras que Working today también marcaba 1m."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -295,14 +291,6 @@
     "orig:todoist:ifLink": {
       "h": "1f630e382176",
       "t": "Ver Todoist en su sitio web"
-    },
-    "gr:reviews/super-productivity:Super Productivity:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "Con 300 tareas en la lista, las tres apps suelen completar cada una de nuestras tareas en menos de un segundo. Es demasiado rápido para que nuestra prueba las compare de forma justa, así que no hay nota de velocidad."
-    },
-    "gr:reviews/super-productivity:Super Productivity:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
     },
     "gr:reviews/super-productivity:Todoist:Compatibility.s": {
       "h": "206d362d470f",
@@ -503,6 +491,18 @@
     "hl:super-productivity[3].source": {
       "h": "f8d8d3ab1734",
       "t": "Tienda de aplicaciones de Linux, 2026"
+    },
+    "rev:super-productivity:story:track-time.b[2].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "En Todoist tendría que añadir la extensión de navegador Toggl Track y crear una cuenta para usarla. Solo funciona en la aplicación web de Todoist."
+    },
+    "rev:super-productivity:story:track-time.b[1].img[0].alt": {
+      "h": "1363c0a1559b",
+      "t": "Pantalla Hoy de Super Productivity en la app web: el temporizador está en marcha en la tarea Sketch the garden layout, mostrando 1m empleado frente a su estimación de 30m, y Working today marca 1m en el encabezado"
+    },
+    "rev:super-productivity:story:track-time.credit[0]": {
+      "h": "702cd22f85b1",
+      "t": "App web de Super Productivity 20.4.0WB en Linux, 27 de diciembre de 2026. Recorte nativo de la parte superior de la pantalla Hoy. Al abrir Settings sin conexión apareció un error NG0750 debajo del recorte, por lo que no se muestran Focus mode ni Schedule."
     }
   }
 }

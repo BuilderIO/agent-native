@@ -85,48 +85,20 @@
       "t": "Kdenliveで開いた旅行動画。左上にクリップ、プレビューには雪のフィヨルド、タイムラインにはタイトル、映像、音楽が表示されている"
     },
     "rev:kdenlive:slides[0].alt": {
-      "h": "e4c5037343b6",
-      "t": "Kdenliveで開いた旅行映像。左上にクリップ、プレビューに雪のフィヨルド、タイムラインにタイトル・映像・音楽が配置されています"
-    },
-    "rev:kdenlive:slides[0].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "架空のフェリー映像にタイミングを合わせた字幕が並ぶ Kdenlive のタイムライン。"
-    },
-    "rev:kdenlive:slides[1].alt": {
-      "h": "f0029c11d44a",
-      "t": "架空のフェリークリップにタイミングを合わせた字幕を配置したKdenliveのタイムライン。"
-    },
-    "rev:kdenlive:slides[1].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "架空のフェリークリップにタイミングを合わせた字幕を配置したKdenliveのタイムライン。"
-    },
-    "rev:kdenlive:slides[2].alt": {
-      "h": "ec97d2b47e80",
-      "t": "2つのビデオトラックに夕日のクリップと灯台のクリップを載せたMac上のKdenlive。プレビューで灯台の光が回転する間、再生ヘッドがタイムラインを進み、停止してから開始位置に戻ります。"
-    },
-    "rev:kdenlive:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[3].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "オーディオミキサーを開いた状態のKdenlive"
-    },
-    "rev:kdenlive:slides[3].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
-    },
-    "rev:kdenlive:slides[4].alt": {
       "h": "b1a9adefe3ee",
       "t": "オーディオミキサーを開いた Kdenlive"
     },
-    "rev:kdenlive:slides[4].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "別の視点"
+    "rev:kdenlive:slides[1].alt": {
+      "h": "e4c5037343b6",
+      "t": "Kdenliveで開いた旅行動画。左上にクリップ、プレビューには雪のフィヨルド、タイムラインにはタイトル、映像、音楽が表示されている"
     },
-    "rev:kdenlive:slides[4].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+    "rev:kdenlive:slides[2].alt": {
+      "h": "f0029c11d44a",
+      "t": "架空のフェリークリップにタイミングを合わせた字幕を配置したKdenliveのタイムライン。"
+    },
+    "rev:kdenlive:slides[3].alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac 版 Kdenlive で、夕焼けのクリップと灯台のクリップを2つのビデオトラックに配置。再生ヘッドがタイムライン上を進むと、プレビュー内で灯台の光が回転して止まり、最初の位置に戻ります。"
     },
     "rev:kdenlive:method[0][0]": {
       "h": "f362275f2191",
@@ -344,14 +316,6 @@
       "h": "f7bcead39194",
       "t": "**自動保存だけに頼らないでください。** クラッシュ復旧はテストしていません。こまめに保存し、1日の作業を終えたら別のドライブにプロジェクトをコピーしてください。"
     },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[3].t[0]": {
-      "h": "14d1b67bee89",
-      "t": "**自動保存だけに頼らないでください。** クラッシュ後の復元は試していません。"
-    },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[4].t[0]": {
-      "h": "d8f6e9b83a6f",
-      "t": "こまめに保存し、その日の作業を終えるときはプロジェクトを別のドライブにもコピーしましょう。"
-    },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
       "h": "20cfaaf45ce3",
       "t": "Kdenliveで本格的なカラー調整はできますか？"
@@ -431,10 +395,6 @@
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
       "t": "Premiere Proでは1フレーム上で人物の輪郭を取ることはできましたが、ショット全体を通してトラッキングする機能はまだ試していません。"
-    },
-    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[4].t[0]": {
-      "h": "db464b947f86",
-      "t": "Premiere Proでは1フレーム上の人物の輪郭を検出できましたが、ショット全体を通して追跡する機能は試していません。"
     },
     "rev:kdenlive:qa[0][0]": {
       "h": "9b2f3f1b238b",
@@ -621,8 +581,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobeの公開開発者向け情報には新しい Premiere のバージョンが記載されていますが、リリース日はありません。そのため、月ごとの更新回数は数えられません。"
+      "h": "dc3402f52085",
+      "t": "Premiere Pro の更新を 5 か月で確認しました: 2026 年 1 月、4 月、6 月、9 月、11 月。他の 7 か月のリリース日は見つけられませんでした。"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.st": {
       "h": "5f1009f86533",
@@ -644,21 +604,9 @@
       "h": "f83d298e6751",
       "t": "未評価"
     },
-    "rev:kdenlive:slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:kdenlive:slides[2].clip.alt": {
-      "h": "ec97d2b47e80",
-      "t": "2つのビデオトラックに夕日のクリップと灯台のクリップを載せたMac上のKdenlive。プレビューで灯台の光が回転する間、再生ヘッドがタイムラインを進み、停止してから開始位置に戻ります。"
-    },
-    "rev:kdenlive:slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "f0029c11d44a",
+      "t": "架空のフェリークリップにタイミングを合わせた字幕を配置したKdenliveのタイムライン。"
     },
     "hl:kdenlive[0].text": {
       "h": "c94c2a300795",
@@ -683,6 +631,22 @@
     "hl:kdenlive[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:kdenlive:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:kdenlive:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac 版 Kdenlive で、夕焼けのクリップと灯台のクリップを2つのビデオトラックに配置。再生ヘッドがタイムライン上を進むと、プレビュー内で灯台の光が回転して止まり、最初の位置に戻ります。"
     }
   }
 }

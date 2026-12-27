@@ -1,4 +1,5 @@
 import { linuxCadPerformance } from "../autocad-performance";
+import { clipSlide, librecadIsland } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -36,18 +37,19 @@ export const librecad: AppGuide = {
   },
   slides: [
     {
+      src: "/store-preview/guides/librecad-review/plan.webp",
+      alt: "LibreCAD shows the furnished River House floor plan in green and cyan beside the Layer Tree",
+    },
+    {
       src: "/store-preview/guides/librecad-review/house.webp",
       alt: "A three-bedroom home with labeled rooms and a carport in LibreCAD, with glazing highlighted in the Layer Tree",
       credit: works.floorplan,
     },
-    {
-      src: "/store-preview/guides/librecad-review/plan.webp",
-      alt: "LibreCAD shows the furnished River House floor plan in green and cyan beside the Layer Tree",
-    },
+    clipSlide(librecadIsland),
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
   headline: "How familiar is LibreCAD after AutoCAD?",
-  body: "**Layers and snaps feel familiar, but the shortcuts change.** You can still enter a point relative to the last one with @.",
+  body: "**Layers and snaps feel familiar, but the shortcuts change.** You can still enter a point relative to the last one with @. To inspect one detail, Window Zoom boxes around the 2,410 mm kitchen island, and Auto Zoom returns to the full plan.",
   result:
     "Type “tm” to trim a line. The familiar “tr” starts a circle instead.\n\nIn the Layer Tree, hide the furniture to see the floor plan or lock a section to select what’s underneath it.",
   snag: "Snap to both endpoints before adding a dimension. By eye, we got 111 for a section that measured 110 with the endpoints selected.",

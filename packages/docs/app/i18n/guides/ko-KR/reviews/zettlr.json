@@ -13,8 +13,8 @@
       "t": "Zettlr는 장문 작업을 위한 무료 Markdown 편집기로, **초안이 출처를 인용하는 장으로 발전하는** 작가에게 적합합니다. 인용, 연결된 노트, 문서 전체 내보내기 기능이 기본으로 제공됩니다. 짧은 글에는 이런 기능이 덜 필요합니다."
     },
     "rev:zettlr:speed": {
-      "h": "6172178bc2a4",
-      "t": "Linux에서 MarkText와 각각 세 차례 시간을 측정했습니다. Typora는 이번 테스트에 포함되지 않았습니다."
+      "h": "86cf6a5c6a88",
+      "t": "Mac에서 Typora와 대결해 측정했습니다. 각 6라운드씩입니다. Linux에서 MarkText와 대결했을 때 Zettlr는 D (34.4)를 받았는데, MarkText가 훨씬 빠르게 내보내기 때문입니다."
     },
     "rev:zettlr:choice": {
       "h": "644461021962",
@@ -93,12 +93,12 @@
       "t": "왼쪽에 파일이, 오른쪽에 제목 목록이 표시되고 호쿠사이에 관한 장이 열린 Zettlr"
     },
     "rev:zettlr:slides[0].alt": {
-      "h": "a24591b47481",
-      "t": "가상의 페리 노트를 검색하고 결과를 목록으로 표시한 Zettlr."
+      "h": "82f38e67c792",
+      "t": "가상의 Mountain Lakes 노트를 대상으로 mountain을 검색하는 Zettlr. 결과 목록에는 챕터 전반의 일치 항목이 표시되고, 하나를 선택하면 해당 챕터의 일치 위치가 열립니다."
     },
     "rev:zettlr:slides[0].clip.alt": {
-      "h": "a24591b47481",
-      "t": "가상의 페리 노트를 검색하고 결과를 목록으로 표시한 Zettlr."
+      "h": "82f38e67c792",
+      "t": "가상의 Mountain Lakes 노트를 대상으로 mountain을 검색하는 Zettlr. 결과 목록에는 챕터 전반의 일치 항목이 표시되고, 하나를 선택하면 해당 챕터의 일치 위치가 열립니다."
     },
     "rev:zettlr:slides[1].alt": {
       "h": "7aa92377f0e7",
@@ -113,8 +113,8 @@
       "t": "그림과 다이어그램, 작성한 단어 수 50개 중 46개를 보여 주는 원형 표시가 있는 Zettlr"
     },
     "rev:zettlr:perf": {
-      "h": "79745814533c",
-      "t": "**Zettlr는 책 전체를 잘라내고 저장하는 데 약 0.3초가 걸렸지만, HTML 및 PDF 내보내기에는 각각 약 4.6초와 5.7초가 걸렸습니다.** MarkText는 HTML을 0.5초 이내에, PDF를 약 1.8초에 내보냈고, 잘라내고 저장하는 데는 약 3.6초가 걸렸습니다. 두 앱 모두 Linux에서 시간을 측정했습니다. Typora는 이번 테스트에 포함되지 않았습니다."
+      "h": "55cfabb91cb0",
+      "t": "**Mac에서는 Zettlr이 약 3.7초 만에 책 전체를 PDF로 저장했고, Typora는 약 6.2초가 걸렸습니다.** 책의 거의 대부분을 잘라내고 저장하는 데는 Zettlr에서 약 0.24초, Typora에서 1.86초가 걸렸습니다. Typora는 책을 웹페이지(HTML)로 저장하는 데 더 빨랐는데, 약 1.9초 대 2.8초였습니다. Linux에서 MarkText와 대결한 별도 테스트에서 Zettlr는 D (34.4)를 받았는데, MarkText가 훨씬 빠르게 내보내기 때문입니다. 그 테스트는 MarkText 리뷰에 있습니다."
     },
     "rev:zettlr:method[0][0]": {
       "h": "e0f24061c343",
@@ -389,8 +389,8 @@
       "t": "Zettlr에서는 폴더 하나를 프로젝트로 만들 수 있습니다. Typora에도 이 기능을 추가해 달라는 요청이 있었지만, 아직 해결되지 않았습니다."
     },
     "rev:zettlr:note:daily-count": {
-      "h": "613e4b77bc05",
-      "t": "Typora는 문서의 단어 수를 셉니다. 가이드에는 하루 총 단어 수에 대한 설명이 없고 코드도 공개되어 있지 않아, 해당 기능이 없는지 확실히 알 수 없습니다."
+      "h": "3fe8896b317c",
+      "t": "Typora는 문서의 단어 수를 셉니다. Typora 자체에는 일일 총계가 없습니다. 제작자의 Writing Stats 애드온은 매일 쓰는 단어 수를 세지만 Typora 2.0 베타가 필요합니다."
     },
     "rev:zettlr:note:export-word": {
       "h": "05d8b24d0bef",
@@ -479,14 +479,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "Zettlr에서 프로젝트 설정하는 방법"
-    },
-    "gr:reviews/zettlr:Typora:Performance.s": {
-      "h": "540d487adeea",
-      "t": "Typora는 등급을 위해 시간을 측정하지 않았습니다. 1.8 MB 책으로 한 번씩 확인하면서 각 명령을 실행한 뒤 약 1.25초가 지났을 때 살펴봤습니다. 그때 두 편집기 모두 책 전체에 글을 입력하고 단어를 바꿔 둔 상태였습니다. Zettlr는 전체 텍스트도 잘라낸 상태였습니다. Typora는 그 작업을 계속 진행 중이었습니다. Typora에서는 3.7 MB 파일이 열리지 않았습니다."
-    },
-    "gr:reviews/zettlr:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
     },
     "gr:reviews/zettlr:Typora:Development.s": {
       "h": "e6d09f6b428f",

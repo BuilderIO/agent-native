@@ -21,12 +21,12 @@
       "t": "Sibelius를 사용해 봤다면 MuseScore Studio는 어떻게 느껴질까요?"
     },
     "rev:musescore:body": {
-      "h": "82fa1cc4e2fa",
-      "t": "**건반 단축키는 다시 익숙해지는 데 시간이 좀 걸려요.** Sibelius에서처럼 4를 눌러 4분음을 입력하면 MuseScore Studio에서는 8분음이 입력됩니다.\n\n4분음은 5에 있어요. 불편하다면 키를 다시 지정할 수 있습니다."
+      "h": "ee7e0969ff68",
+      "t": "**키보드 단축키는 다시 익히는 데 시간이 조금 걸립니다.** Sibelius에서처럼 4번을 누르면 4분음표가 아닌 8분음표를 MuseScore Studio가 줍니다. 4분음표는 5번에 있습니다. 지긋지긋하면 키를 다시 할당할 수 있습니다."
     },
     "rev:musescore:result": {
-      "h": "09a729d7ce49",
-      "t": "**연주자마다 전체 악보와 연결된 파트가 별도 탭에 표시됩니다.** 인쇄하기 전에 해당 탭에서 확인하세요.\n\n전체 악보에서 페이지 넘김이 적절해 보여도 첼로 파트의 페이지 넘김이 적절하다는 뜻은 아닙니다."
+      "h": "0d0be938f539",
+      "t": "**각 연주자는 자기만의 탭에 파트를 받으며**, 전체 악보와 연결되어 있습니다. 인쇄하기 전에 거기서 페이지 넘김을 확인하세요. 전체 악보에서 좋은 넘김이 첼로 파트에 대해서는 거의 알려 주지 않기 때문입니다."
     },
     "rev:musescore:snag": {
       "h": "289f3905353f",
@@ -37,8 +37,8 @@
       "t": "기능"
     },
     "rev:musescore:tradeoff": {
-      "h": "1c04b8872e48",
-      "t": "**전체 오케스트라 악보를 쓰고 연주자별 파트를 무료로 내보낼 수 있어요.** Sibelius 무료 버전은 오선이 8개까지만 지원돼요.\n\nSibelius Ultimate의 장점은 인쇄할 때 드러나요. 쉼표가 있는 곳에 페이지 나누기를 배치할 수 있어요.\n\nMuseScore Studio에서는 Check page turns 모드가 확인할 위치를 알려 주고, 페이지 나누기는 직접 옮겨야 해요."
+      "h": "8ec80ec6a91e",
+      "t": "**풀 오케스트라용으로 쓰고 연주자 파트를 무료로 내보낼 수 있습니다.** 무료 Sibelius는 8단에서 멈춥니다.\n\n**Sibelius Ultimate는 인쇄 때 작업을 절약해 줍니다.** 쉼표에 페이지 나누기를 배치할 수 있지만, MuseScore Studio에서는 직접 옮겨야 합니다."
     },
     "rev:musescore:takeaway": {
       "h": "d3c7aa3022ff",
@@ -85,8 +85,8 @@
       "t": "MuseScore Studio에서 열린 베토벤의 현악 4중주를 위한 Grosse Fuge 1페이지"
     },
     "rev:musescore:perf": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio는 편집 작업을 빠르게 따라와요.** 긴 악보를 약 1초 만에 열었고, 곡 전체의 조를 약 3분의 1초 만에 바꿨어요.\n\nLilyPond는 변경할 때마다 모든 페이지를 다시 계산해요. 같은 악보에서 새 조가 표시되기까지 10초 넘게 걸렸기 때문에, 수정 사항을 확인할 때마다 잠시 기다려야 해요.\n\n짧은 곡은 더 빠를 수 있지만, 시간을 재지는 않았어요. Sibelius도 시간을 재지 않았어요."
+      "h": "036e81867409",
+      "t": "**MuseScore Studio는 편집 중에도 당신을 따라갑니다.** 240마디 악보를 약 1초 만에 열었고 전체 곡의 키를 약 3분의 1초 만에 바꿨습니다.\n\n차트는 음악을 텍스트로 입력하는 무료 프로그램인 LilyPond 옆에 이를 보여 줍니다. LilyPond는 변경할 때마다 모든 페이지를 다시 계산하므로 새 키가 나타나는 데 10초 넘게 걸렸습니다.\n\n더 짧은 곡은 더 빠를 수 있지만 저희는 측정하지 않았습니다. Sibelius는 측정하지 않았습니다."
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -173,8 +173,8 @@
       "t": "MuseScore Studio에서 다른 앱의 악보를 열 수 있나요?"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "7d154e0b5503",
-      "t": "**네, MusicXML을 통해 가져올 수 있지만 결과를 꼼꼼히 확인하세요.** 가져온 베토벤 4중주 악보에서는 슬러와 셈여림표가 제대로 들어왔지만, “sempre”가 “pp” 위에 겹쳐 표시됐어요.\n\n이 악보는 이전 버전의 MuseScore에서 만들어졌기 때문에 Sibelius에서 내보낼 때는 다른 문제가 생길 수 있어요.\n\n**인쇄하기 전에 각 연주자 파트의 기호를 원래 크기로 확인하세요.**"
+      "h": "72c50a676997",
+      "t": "**네, MusicXML을 통해 가져올 수 있지만 결과를 꼼꼼히 확인하세요.** 가져온 베토벤 4중주 악보에서는 슬러와 셈여림표가 제대로 들어왔지만, “sempre”가 “pp” 위에 겹쳐 표시됐어요.\n\n이 악보는 이전 버전의 MuseScore에서 만들어졌기 때문에 Sibelius에서 내보낼 때는 다른 문제가 생길 수 있어요.\n\n각 연주자는 자신만의 파트 문서를 받습니다. 세 번째 그림은 가져온 Beethoven 4중주의 Violoncello 파트를 보여 주며, 연주자 네 명 각각에 대한 탭이 있습니다. **인쇄하기 전에 각 연주자 파트의 기호를 원래 크기로 확인하세요.**"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -201,8 +201,8 @@
       "t": "MuseScore Studio에서 병행 5도와 8도를 확인할 수 있나요?"
     },
     "rev:musescore:story:parallel-octaves.body": {
-      "h": "bb4e91b60896",
-      "t": "**네, Find parallels 모드로 확인할 수 있어요.** 한 번에 한 음씩 연주하는 두 파트를 선택하세요.\n\n모드는 일치하는 음정을 차례로 보여 주고 악보에 표시를 남기지 않은 채 해당 음표를 강조해요. 바꾸기 전에 해당 구간을 들어 보세요.\n\n병행 8도는 의도적으로 쓸 수도 있어요."
+      "h": "32e2e2edd552",
+      "t": "**네, Find parallels 모드를 쓰면 됩니다.** 한 번에 음표 하나씩 연주하는 파트 두 개를 선택하세요.\n\n모드는 일치하는 음정을 차례로 밟아 나가며 악보에 표시를 하지 않은 채 음표를 강조합니다. 바꾸기 전에 해당 구절을 들어 보세요. 평행 8도는 의도적인 선택일 수 있기 때문입니다."
     },
     "rev:musescore:story:parallel-octaves.img[0].alt": {
       "h": "6a3b03fe319e",
@@ -431,6 +431,26 @@
     "gr:reviews/musescore:Sibelius:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
+    },
+    "hl:musescore[0].text": {
+      "h": "435b7f99e9d3",
+      "t": "먼저 시도해 본 뒤 글쎄요, 상용 제품을 써 보자고 생각했습니다. 틀림없이 더 나을 거잖아요, 그렇죠? 하지만 제 필요에 대해서는 MuseScore가 실제로 더 마음에 들어 돌아왔습니다"
+    },
+    "hl:musescore[0].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "hl:musescore[1].text": {
+      "h": "daa4698185e5",
+      "t": "…muse score는 각 마디에 음표와 박자 수가 정확히 맞도록 만드는 데 믿을 수 없을 만큼 고집이 셉니다."
+    },
+    "hl:musescore[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+      "h": "c2c9d8d327e7",
+      "t": "연주자 네 명 각각 탭이 있는 MuseScore Studio의 Grosse Fuge 첼로 파트"
     }
   }
 }

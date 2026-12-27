@@ -92,17 +92,13 @@
       "h": "8def77b8f98f",
       "t": "Texto selecionado abaixo do título no IT-Wallet. O OpenPencil avisa que cinco estilos de fonte estão indisponíveis ou foram substituídos."
     },
-    "rev:openpencil:slides[0].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "Um cartão fictício de balsa de fim de semana no OpenPencil. Ao selecionar o selo Boarding laranja e clicar no sinal de mais ao lado de Fill, você adiciona um preenchimento cinza que cobre o laranja. Use Undo no menu Edit para trazer o laranja de volta."
-    },
     "rev:openpencil:slides[1].alt": {
       "h": "0bf34024dfb1",
       "t": "Um cartão fictício de balsa de fim de semana no OpenPencil. Selecionar o selo laranja Boarding e clicar no sinal de mais ao lado de Fill adiciona um preenchimento cinza que cobre o laranja. Desfazer no menu Edit traz o laranja de volta."
     },
     "rev:openpencil:perf": {
-      "h": "366dd32ef431",
-      "t": "Se você alterna entre arquivos grandes o dia todo, **o FigCraft economiza mais tempo ao abri-los**. Nosso design abriu em cerca de 1.5 segundo no FigCraft e em 12.6 no OpenPencil.\n\nO FigCraft também copiou a página mais rápido, mas a diferença foi menor na exportação de um PNG. O Figma e o Agent-Native Design não fizeram parte deste teste."
+      "h": "6799b1c35d63",
+      "t": "**O FigCraft foi o mais rápido nas três tarefas.** Abrir o design levou 1.6 segundos no FigCraft, 8.6 no Agent-Native Design e 12.7 no OpenPencil.\n\nCopiar 70 objetos levou 0.6 segundos no FigCraft, 4.5 no OpenPencil e 21.8 no Agent-Native Design, que nós fazemos. Exportar um PNG foi mais próximo, de 1.3 a 2 segundos.\n\nO Design já tinha salvado todas as 70 cópias quando terminou de desenhá-las. Salvar manualmente depois levou mais 7.5 segundos no FigCraft e 14.2 no OpenPencil, incluindo nossas escolhas na janela de salvar."
     },
     "rev:openpencil:method[0][0]": {
       "h": "30bef1721906",
@@ -313,8 +309,8 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:developer-handoff.heading": {
-      "h": "c6867ac37090",
-      "t": "O que você pode entregar a um desenvolvedor?"
+      "h": "f1c9ff355b77",
+      "t": "Quais configurações de texto um desenvolvedor consegue ler?"
     },
     "rev:openpencil:story:developer-handoff.b[0].t[0]": {
       "h": "29587cba43a4",
@@ -324,25 +320,9 @@
       "h": "0c86bb622012",
       "t": "O Figma mostra CSS, com a última linha cortada aqui. O OpenPencil mostra Design JSX."
     },
-    "rev:openpencil:story:developer-handoff.b[2].t[0]": {
+    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "953be25eb75b",
       "t": "Para medir elementos em um layout, o Figma oferece uma visualização de inspeção mais completa, e o Dev Mode completo exige uma licença Dev ou Full. O OpenPencil oferece exportação para HTML, React e Vue, mas não testamos a reutilização desse código."
-    },
-    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "08ffd4965008",
-      "t": "**O OpenPencil precisa de uma configuração separada para MCP.** Tanto o Figma quanto o OpenPencil oferecem servidores MCP que podem enviar um design para um assistente de programação com IA."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[0].alt": {
-      "h": "4eeb5eebb8db",
-      "t": "O Dev Mode do Figma mostra o tamanho, a altura da linha e a cor do título, além de uma listagem CSS parcialmente visível."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].alt": {
-      "h": "59dbf6d87062",
-      "t": "O Design JSX do OpenPencil para o mesmo título mostra tamanho 40, altura da linha 48 e cor #1A1A1A."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].detail": {
-      "h": "4b5e57f6eb2f",
-      "t": "web"
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",
@@ -573,28 +553,12 @@
       "t": "Como fizemos as medições e cada execução"
     },
     "gr:reviews/openpencil:Figma:Performance.s": {
-      "h": "98bfb9f72a50",
-      "t": "Medimos o FigCraft e o OpenPencil sem conexão com a internet. O Figma salva os arquivos online, então o tempo dele incluiria os servidores e sua conexão."
+      "h": "75492a9ac3b9",
+      "t": "Cronometramos o FigCraft, o OpenPencil e o Agent-Native Design sem conexão com a internet. O Figma salva seus arquivos online, então seu tempo incluiria seus servidores e sua conexão."
     },
     "gr:reviews/openpencil:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "Verificamos menos de 10 opiniões em primeira mão sobre o editor de design OpenPencil, então não avaliamos o feedback dos usuários."
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Poucos relatos"
-    },
-    "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
-      "h": "14c0a670aa49",
-      "t": "O Agent-Native Design exportou nossa imagem de teste, mas quando duplicou 70 objetos, algumas cópias não foram salvas (58 de 70 na primeira tentativa, 57 na segunda). Isso deixou apenas duas tarefas para comparar, e uma nota de velocidade precisa de três."
-    },
-    "gr:reviews/openpencil:Agent-Native Design:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sem nota"
     },
     "rev:openpencil:slides[0].credit.text": {
       "h": "4d0b5206c28b",
@@ -623,6 +587,22 @@
     "hl:openpencil[1].source": {
       "h": "2cbd504c585d",
       "t": "Fórum Open Source Design, 2026"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[0].alt": {
+      "h": "4eeb5eebb8db",
+      "t": "O Dev Mode do Figma mostra o tamanho, a altura da linha e a cor do título, além de uma listagem CSS parcialmente visível."
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].alt": {
+      "h": "59dbf6d87062",
+      "t": "O Design JSX do OpenPencil para o mesmo título mostra tamanho 40, altura da linha 48 e cor #1A1A1A."
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].detail": {
+      "h": "4b5e57f6eb2f",
+      "t": "web"
+    },
+    "rev:openpencil:story:developer-handoff.b[4].t[0]": {
+      "h": "08ffd4965008",
+      "t": "**O OpenPencil precisa de uma configuração separada para MCP.** Tanto o Figma quanto o OpenPencil oferecem servidores MCP que podem enviar um design para um assistente de programação com IA."
     }
   }
 }

@@ -85,48 +85,20 @@
       "t": "Un film de voyage ouvert dans Kdenlive, avec ses clips en haut à gauche, un fjord enneigé dans l’aperçu et les titres, les séquences et la musique sur la timeline"
     },
     "rev:kdenlive:slides[0].alt": {
-      "h": "e4c5037343b6",
-      "t": "Un film de voyage ouvert dans Kdenlive, avec ses clips en haut à gauche, un fjord enneigé dans l'aperçu, et les titres, séquences et musique sur la timeline"
-    },
-    "rev:kdenlive:slides[0].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "Timeline Kdenlive avec des sous-titres minutés sur un clip de ferry fictif."
-    },
-    "rev:kdenlive:slides[1].alt": {
-      "h": "f0029c11d44a",
-      "t": "Timeline de Kdenlive avec des sous-titres synchronisés sur un clip fictif de ferry."
-    },
-    "rev:kdenlive:slides[1].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "Timeline de Kdenlive avec des sous-titres synchronisés sur un clip fictif de ferry."
-    },
-    "rev:kdenlive:slides[2].alt": {
-      "h": "ec97d2b47e80",
-      "t": "Kdenlive sur Mac avec un clip de coucher de soleil et un clip de phare sur deux pistes vidéo. La tête de lecture parcourt la timeline pendant que le faisceau du phare tourne dans l'aperçu, s'arrête, puis revient à son point de départ."
-    },
-    "rev:kdenlive:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[3].alt": {
       "h": "b1a9adefe3ee",
       "t": "Kdenlive avec sa table de mixage audio ouverte"
     },
-    "rev:kdenlive:slides[3].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
+    "rev:kdenlive:slides[1].alt": {
+      "h": "e4c5037343b6",
+      "t": "Un film de voyage ouvert dans Kdenlive, avec ses clips en haut à gauche, un fjord enneigé dans l’aperçu et les titres, les séquences et la musique sur la timeline"
     },
-    "rev:kdenlive:slides[4].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "Kdenlive avec son mixeur audio ouvert"
+    "rev:kdenlive:slides[2].alt": {
+      "h": "f0029c11d44a",
+      "t": "Timeline de Kdenlive avec des sous-titres synchronisés sur un clip fictif de ferry."
     },
-    "rev:kdenlive:slides[4].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[4].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+    "rev:kdenlive:slides[3].alt": {
+      "h": "ec97d2b47e80",
+      "t": "Kdenlive sur Mac, avec un clip de coucher de soleil et un clip de phare sur deux pistes vidéo. La tête de lecture avance sur la timeline tandis que le faisceau du phare pivote dans l’aperçu, s’arrête, puis revient à son point de départ."
     },
     "rev:kdenlive:method[0][0]": {
       "h": "f362275f2191",
@@ -344,14 +316,6 @@
       "h": "f7bcead39194",
       "t": "**Ne comptez pas uniquement sur l'enregistrement automatique.** Nous n'avons pas testé la récupération après plantage. Enregistrez souvent et copiez le projet sur un autre disque lorsque vous terminez votre journée."
     },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[3].t[0]": {
-      "h": "14d1b67bee89",
-      "t": "**Ne comptez pas uniquement sur l’enregistrement automatique.** Nous n’avons pas testé la récupération après un plantage."
-    },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[4].t[0]": {
-      "h": "d8f6e9b83a6f",
-      "t": "Enregistrez souvent et copiez le projet sur un autre disque quand vous arrêtez pour la journée."
-    },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
       "h": "20cfaaf45ce3",
       "t": "Kdenlive permet-il un étalonnage des couleurs avancé ?"
@@ -431,10 +395,6 @@
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
       "t": "Premiere Pro pouvait détourer une personne sur une image, mais nous n'avons pas testé le suivi à travers un plan."
-    },
-    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[4].t[0]": {
-      "h": "db464b947f86",
-      "t": "Premiere Pro a pu détourer une personne sur une image, mais nous n’avons pas essayé de la suivre tout au long d’un plan."
     },
     "rev:kdenlive:qa[0][0]": {
       "h": "9b2f3f1b238b",
@@ -621,8 +581,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Les notes publiques destinées aux développeurs d’Adobe répertorient les nouvelles versions de Premiere sans dates de sortie. Nous ne pouvons donc pas compter ses mises à jour mensuelles."
+      "h": "dc3402f52085",
+      "t": "Nous avons confirmé des mises à jour de Premiere Pro dans cinq mois : janvier, avril, juin, septembre et novembre 2026. Nous n’avons pas trouvé de dates de sortie pour les sept autres."
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.st": {
       "h": "5f1009f86533",
@@ -644,21 +604,9 @@
       "h": "f83d298e6751",
       "t": "Non évalué"
     },
-    "rev:kdenlive:slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:kdenlive:slides[2].clip.alt": {
-      "h": "ec97d2b47e80",
-      "t": "Kdenlive sur Mac avec un clip de coucher de soleil et un clip de phare sur deux pistes vidéo. La tête de lecture parcourt la timeline pendant que le faisceau du phare tourne dans l'aperçu, s'arrête, puis revient à son point de départ."
-    },
-    "rev:kdenlive:slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "f0029c11d44a",
+      "t": "Timeline de Kdenlive avec des sous-titres synchronisés sur un clip fictif de ferry."
     },
     "hl:kdenlive[0].text": {
       "h": "c94c2a300795",
@@ -683,6 +631,22 @@
     "hl:kdenlive[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:kdenlive:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:kdenlive:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Kdenlive sur Mac, avec un clip de coucher de soleil et un clip de phare sur deux pistes vidéo. La tête de lecture avance sur la timeline tandis que le faisceau du phare pivote dans l’aperçu, s’arrête, puis revient à son point de départ."
     }
   }
 }

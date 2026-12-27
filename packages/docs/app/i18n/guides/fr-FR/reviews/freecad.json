@@ -69,16 +69,16 @@
       "t": "**Vérifiez une trajectoire d’outil avant la découpe.** La simulation de fraisage peut révéler la matière que la fraise laissera derrière elle."
     },
     "rev:freecad:v.bad[0]": {
-      "h": "4ea60fdf408c",
-      "t": "**Demandez un fichier STEP, puis vérifiez la forme.** FreeCAD a refusé deux fois notre valve SOLIDWORKS. Lors d’une vérification distincte par script, FreeCAD a indiqué que la forme d’un moteur était valide, mais lui a attribué un volume négatif quand nous avons rouvert la copie STEP."
+      "h": "6e6997d066fe",
+      "t": "**Demandez un STEP, puis vérifiez la forme.** FreeCAD n’a pas pu ouvrir notre vanne SOLIDWORKS, et un moteur qu’il disait valide avait un volume négatif quand nous avons rouvert le fichier STEP."
     },
     "rev:freecad:v.bad[1]": {
-      "h": "f567c2f1d4ce",
-      "t": "**Vérifiez la pièce autant que la valeur.** Quand nous avons rouvert un support moteur modifié, la nouvelle dimension était toujours là, mais le congé avait perdu sa référence. En ouvrant une ancienne pièce FreeCAD, la conversion a échoué avant que nous puissions la modifier."
+      "h": "e34c47d30f71",
+      "t": "**Un changement peut casser une autre partie du design.** Notre support moteur a gardé ses nouvelles dimensions mais perdu la référence pour un bord arrondi. Un ancien fichier n’a pas pu être converti du tout."
     },
     "rev:freecad:v.bad[2]": {
-      "h": "c5c0e6361e27",
-      "t": "**Prévoyez du temps pour configurer les outils de tôlerie.** Quand le gestionnaire d’extensions de FreeCAD n’a pas pu charger son catalogue, nous avons dû installer séparément l’extension gratuite SheetMetal et un paquet Python."
+      "h": "d8c32244adcc",
+      "t": "**La tôle demande une configuration supplémentaire.** Quand le catalogue de FreeCAD ne se chargeait pas, nous avons dû installer à la main l’extension SheetMetal et un paquet Python."
     },
     "rev:freecad:v.bad[3]": {
       "h": "9de0d3cc1c00",

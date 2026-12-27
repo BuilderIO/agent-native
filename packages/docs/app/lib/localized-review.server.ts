@@ -1,18 +1,26 @@
 import {
   DEFAULT_DOCS_LOCALE,
   docsLocaleFromSegment,
+  sitePathForLocale,
 } from "../components/docs-locale";
 import { reviewFor, reviewOriginal } from "../components/store-site/guides";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
+import type { Trial } from "../components/store-site/store-fieldwork";
+import {
+  comparisonBundleInput,
+  missingPairedNotes,
+} from "./comparison-bundle.server";
+import { walkGuideData } from "./guides-i18n-walk";
+import { loadGuideI18n, resolveUnit } from "./guides-i18n.server";
 import { localizedReviewCopy } from "./localized-review-copy.server";
 import { socialCard } from "./social-card.server";
 import { localizedSpeed } from "./store-report.server";
 import { reviewReport } from "./store-review.server";
 export async function loadLocalizedReview(
   localeSegment: string | undefined,
-  slug: string | undefined,
+  reviewId: string | undefined,
 ) {
-  const review = reviewFor(slug);
+  const review = reviewFor(reviewId);
   if (!review) return null;
   const locale = localeSegment
     ? docsLocaleFromSegment(localeSegment)
@@ -30,10 +38,77 @@ export async function loadLocalizedReview(
   const applied = localizedReviewCopy(locale, review);
   if (!applied) return null;
   const base = reviewReport(review);
+  const slug = review.original;
+  const bundle = loadGuideI18n(locale, "comparison", slug);
+  const { trial, additionalTrials, speedNotes } = comparisonBundleInput(slug);
+  const local = walkGuideData(
+    { slug, trial, additionalTrials, speedNotes },
+    (key, en) => resolveUnit(bundle, key, en) ?? en,
+  );
+  const paired = missingPairedNotes(trial, local.trial);
+  function visible<T extends typeof base.score | typeof base.originalScores>(
+    row: T,
+  ) {
+    if (!row.performanceNote) return localizedSpeed(row, paired);
+    const app = "app" in row ? row.app : row.name;
+    const name = trial?.timedAs?.[app] ?? app;
+    const key = [base.review.id + ":" + app, app].find(
+      (id) => speedNotes[id] === row.performanceNote,
+    );
+    const note = key
+      ? local.speedNotes[key]
+      : row.performanceNote === trial?.gradeNotes?.[name]
+        ? local.trial?.gradeNotes?.[name]
+        : undefined;
+    return localizedSpeed(row, paired, note);
+  }
+  function translateTrial(item: Trial) {
+    const matches = (source: Trial) =>
+      source.source === item.source &&
+      source.summary === item.summary &&
+      source.method === item.method;
+    const index = additionalTrials?.findIndex(matches) ?? -1;
+    const translated =
+      index >= 0
+        ? local.additionalTrials?.[index]
+        : trial && matches(trial)
+          ? local.trial
+          : undefined;
+    if (!translated) return item;
+    return {
+      ...item,
+      gradeNotes: translated.gradeNotes,
+      detailNotes: translated.detailNotes,
+      method: translated.method,
+      summary: translated.summary,
+    };
+  }
+  const score = visible(base.score);
+  const originalScores = visible(base.originalScores);
+  const reason = applied.gr?.[review.name]?.Performance?.sentence;
+  const originalOnly =
+    score.performance === null && originalScores.performance !== null;
   return {
     ...base,
-    score: localizedSpeed(base.score),
-    originalScores: localizedSpeed(base.originalScores),
+    score,
+    originalScores,
+    originalSpeedHref:
+      base.originalSpeedHref &&
+      sitePathForLocale("/apps/alternatives/" + slug + "/", locale) +
+        "#performance",
+    translatedSpeedNotes:
+      originalOnly &&
+      reason &&
+      reason !== base.score.reasons?.Performance?.sentence
+        ? [
+            review.name + ": " + reason,
+            ...(originalScores.performanceNote
+              ? [originalScores.performanceNote]
+              : []),
+          ]
+        : [],
+    trials: base.trials.map(translateTrial),
+    panelTrials: base.panelTrials.map(translateTrial),
     review: applied.rev,
     original: applied.orig ?? reviewOriginal(review),
     highlights: applied.hl ?? base.highlights,

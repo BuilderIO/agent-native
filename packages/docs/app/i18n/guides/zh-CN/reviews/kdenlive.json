@@ -85,48 +85,20 @@
       "t": "在 Kdenlive 中打开的旅行影片：片段位于左上方，预览区显示雪山峡湾，时间线上有标题、视频素材和音乐"
     },
     "rev:kdenlive:slides[0].alt": {
-      "h": "e4c5037343b6",
-      "t": "在 Kdenlive 中打开的旅行影片，左上角为素材片段，预览窗口中是雪山峡湾，时间线上包含字幕、画面和音乐"
-    },
-    "rev:kdenlive:slides[0].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "Kdenlive 时间线，带有一段虚构渡轮片段的定时字幕。"
+      "h": "b1a9adefe3ee",
+      "t": "Kdenlive 已打开音频混音器"
     },
     "rev:kdenlive:slides[1].alt": {
-      "h": "f0029c11d44a",
-      "t": "Kdenlive 时间线，上面是一段虚构渡轮片段的定时字幕。"
-    },
-    "rev:kdenlive:slides[1].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "Kdenlive 时间线，上面是一段虚构渡轮片段的定时字幕。"
+      "h": "e4c5037343b6",
+      "t": "在 Kdenlive 中打开的旅行影片：片段位于左上方，预览区显示雪山峡湾，时间线上有标题、视频素材和音乐"
     },
     "rev:kdenlive:slides[2].alt": {
-      "h": "ec97d2b47e80",
-      "t": "Mac 上的 Kdenlive，两条视频轨上分别放着日落片段和灯塔片段。播放头沿时间线移动时，预览窗口中的灯塔光束旋转、停止，随后回到起始位置。"
-    },
-    "rev:kdenlive:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "另一个视图"
+      "h": "f0029c11d44a",
+      "t": "Kdenlive 时间线，上面是一段虚构渡轮片段的定时字幕。"
     },
     "rev:kdenlive:slides[3].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "打开音频混音器的 Kdenlive 界面"
-    },
-    "rev:kdenlive:slides[3].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
-    },
-    "rev:kdenlive:slides[4].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "Kdenlive，音频混音器已打开"
-    },
-    "rev:kdenlive:slides[4].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[4].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "ec97d2b47e80",
+      "t": "Mac 上打开的 Kdenlive，两个视频轨道上分别放着日落片段和灯塔片段。播放头沿时间线移动时，预览中的灯塔光束转动、停下，然后回到起始位置。"
     },
     "rev:kdenlive:method[0][0]": {
       "h": "f362275f2191",
@@ -344,14 +316,6 @@
       "h": "f7bcead39194",
       "t": "**不要只依赖自动保存。**我们尚未测试崩溃恢复功能。请经常手动保存，并在每天结束工作时将项目复制到另一块硬盘上。"
     },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[3].t[0]": {
-      "h": "14d1b67bee89",
-      "t": "**不要只依赖自动保存。** 我们没有测试崩溃后的恢复功能。"
-    },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[4].t[0]": {
-      "h": "d8f6e9b83a6f",
-      "t": "请经常保存，并在当天结束时将项目复制到另一块硬盘。"
-    },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
       "h": "20cfaaf45ce3",
       "t": "Kdenlive 能做专业的调色吗？"
@@ -431,10 +395,6 @@
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
       "t": "Premiere Pro 可以在单帧上勾勒出人物轮廓，但我们尚未测试它在整个镜头中的跟踪效果。"
-    },
-    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[4].t[0]": {
-      "h": "db464b947f86",
-      "t": "Premiere Pro 能在单帧中勾勒出人物轮廓，但我们没有试用它在镜头中持续追踪人物的功能。"
     },
     "rev:kdenlive:qa[0][0]": {
       "h": "9b2f3f1b238b",
@@ -621,8 +581,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobe 的公开开发者说明列出了 Premiere 的新版本，但没有发布日期，因此我们无法统计它的月度更新。"
+      "h": "dc3402f52085",
+      "t": "我们确认 Premiere Pro 在五个月有更新：2026 年 1 月、4 月、6 月、9 月和 11 月。我们无法找到其余七个月的发布日期。"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.st": {
       "h": "5f1009f86533",
@@ -644,21 +604,9 @@
       "h": "f83d298e6751",
       "t": "未评分"
     },
-    "rev:kdenlive:slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:kdenlive:slides[2].clip.alt": {
-      "h": "ec97d2b47e80",
-      "t": "Mac 上的 Kdenlive，两条视频轨上分别放着日落片段和灯塔片段。播放头沿时间线移动时，预览窗口中的灯塔光束旋转、停止，随后回到起始位置。"
-    },
-    "rev:kdenlive:slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "f0029c11d44a",
+      "t": "Kdenlive 时间线，上面是一段虚构渡轮片段的定时字幕。"
     },
     "hl:kdenlive[0].text": {
       "h": "c94c2a300795",
@@ -683,6 +631,22 @@
     "hl:kdenlive[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026 年"
+    },
+    "rev:kdenlive:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:kdenlive:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac 上打开的 Kdenlive，两个视频轨道上分别放着日落片段和灯塔片段。播放头沿时间线移动时，预览中的灯塔光束转动、停下，然后回到起始位置。"
     }
   }
 }

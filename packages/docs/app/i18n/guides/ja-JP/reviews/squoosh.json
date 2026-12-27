@@ -177,8 +177,8 @@
       "t": "ロゴの透明な背景は保てますか？"
     },
     "rev:squoosh:story:transparent.b[0].t[0]": {
-      "h": "1e0c915610a8",
-      "t": "**透過背景を保つには OxiPNG または WebP を使いましょう。** JPEG は透過を保存できません。また、「Reduce palette」をオンにすると、なめらかな影やグラデーションに縞模様が出ることがあります。保存前に実寸で端を確認してください。"
+      "h": "fc0a6fe8a757",
+      "t": "**透過背景を保つには OxiPNG または WebP を使いましょう。** JPEG は透過を保存できません。「Reduce palette」をオンにすると、なめらかな影やグラデーションに縞模様が出ることがあるため、保存前に実寸で端を確認してください。私たちが作った透過ロゴは、OxiPNG では 46.8 kB から 21.3 kB に、ロスレス WebP では 18.1 kB になり、すべてのピクセルで元の透過度が保たれていました。"
     },
     "rev:squoosh:story:many-images.heading": {
       "h": "7d1b5f3479af",
@@ -440,13 +440,9 @@
       "h": "c19449e16f93",
       "t": "出力サイズの表示も確認しましょう。画質を100%にしたり、高画質の WebP を使ったりすると、元のファイルより大きくなることがあるとユーザーから報告されています。横幅の広い写真は、先にサイズを変更すると、ぼやけを抑えながら容量を大きく減らせることがよくあります。"
     },
-    "rev:squoosh:story:transparent.b[1].t[0]": {
+    "rev:squoosh:story:transparent.b[2].t[0]": {
       "h": "295464ae3dbe",
       "t": "非常に大きな写真では、OxiPNG が停止することがあります。テストでは Browser PNG に切り替えると約2秒で完了しました。ただし、すべての色を保持するため、ファイルサイズはかなり大きくなります。"
-    },
-    "rev:squoosh:story:transparent.b[2].t[0]": {
-      "h": "2f9cd12a12ce",
-      "t": "透過ロゴを JPEG で使う必要があるサイトでは、Agent-Native の任意の Choose background Mod を使うと、書き出し前に指定した16進カラーの背景にロゴを合成できます。Squoosh はピクセル画像として保存し、編集可能なベクターは保持しないため、SVG を取り込んだ場合は元のファイルを残しておきましょう。"
     },
     "rev:squoosh:story:formats-and-limits.heading": {
       "h": "240d49d460e9",
@@ -535,6 +531,70 @@
     "rev:squoosh:note:convert-to-jpeg-xl": {
       "h": "7f9a7d047200",
       "t": "どちらも JPEG XL に変換できます。Squoosh では JPEG XL が現在もベータ版と表示されているため、古いブラウザー向けに JPEG のコピーを残しておきましょう。"
+    },
+    "hl:squoosh[0].text": {
+      "h": "347604a87c15",
+      "t": "デフォルトのオプションである品質 75% の MozJPEG は、サイズを半分以上、2.24MB まで小さくし、高倍率でも目立った品質低下はありませんでした。"
+    },
+    "hl:squoosh[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "hl:squoosh[1].text": {
+      "h": "dfd90e783304",
+      "t": "squoosh は、最後まで絞り込みたい場合や異なる形式を比較したい場合にかなり役立ちます"
+    },
+    "hl:squoosh[1].source": {
+      "h": "851acb668940",
+      "t": "Blocs Forum, 2025"
+    },
+    "hl:squoosh[2].text": {
+      "h": "bd565eac4631",
+      "t": "Google を離れてからは CLI プロジェクトは放棄され、Web アプリもそう感じられます。"
+    },
+    "hl:squoosh[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:squoosh:story:transparent.credit[0]": {
+      "h": "081e68c08b65",
+      "t": "実寸で表示した画像: Linux 上の標準の Squoosh（2026年12月27日）で、私たちが作った透過ロゴを使っています。書き出した OxiPNG ファイルと WebP ファイルをデコードして確認したところ、すべてのピクセルで元の透過度と同じでした。下の画像は私たちの "
+    },
+    "rev:squoosh:story:transparent.credit[1]": {
+      "h": "01e466d1e5d4",
+      "t": "Choose background"
+    },
+    "rev:squoosh:story:transparent.credit[2]": {
+      "h": "c2fe88b8c93f",
+      "t": " Mod。青い背景は Mod によるプレビュー合成で、Squoosh の標準的な透過書き出しではありません。"
+    },
+    "rev:squoosh:story:transparent.b[3].t[0]": {
+      "h": "2f9cd12a12ce",
+      "t": "透過ロゴを JPEG で使う必要があるサイトでは、Agent-Native の任意の Choose background Mod を使うと、書き出し前に指定した16進カラーの背景にロゴを合成できます。Squoosh はピクセル画像として保存し、編集可能なベクターは保持しないため、SVG を取り込んだ場合は元のファイルを残しておきましょう。"
+    },
+    "rev:squoosh:story:transparent.b[4].img[0].alt": {
+      "h": "2b5004d340bf",
+      "t": "Squoosh で架空の港のロゴを Choose background Mod で表示しています。プレビューの右側には、JPEG で保存する前に、青い背景 (#88C8F9) の上にロゴを重ねた状態が表示されています。"
+    },
+    "rev:squoosh:story:transparent.b[4].img[0].detail": {
+      "h": "79e8129e3bdf",
+      "t": "Choose background Modを使う"
+    },
+    "rev:squoosh:story:transparent.b[1].img[0].alt": {
+      "h": "8dd06872ba56",
+      "t": "Squoosh で市松模様の上に表示した架空の透過夕景ロゴ。右側の OxiPNG は元の 46.8 kB ではなく 21.3 kB で、透過は保たれています"
+    },
+    "rev:squoosh:story:transparent.b[1].img[0].detail": {
+      "h": "b8e61e2d8af1",
+      "t": "OxiPNG、実寸"
+    },
+    "rev:squoosh:story:transparent.b[1].img[1].alt": {
+      "h": "d7f8c0c63771",
+      "t": "Squoosh で市松模様の上に表示した同じ架空の透過夕景ロゴ。右側のロスレス WebP は元の 46.8 kB ではなく 18.1 kB で、透過は保たれています"
+    },
+    "rev:squoosh:story:transparent.b[1].img[1].detail": {
+      "h": "f6c024d29c48",
+      "t": "WebP ロスレス、実寸"
     }
   }
 }

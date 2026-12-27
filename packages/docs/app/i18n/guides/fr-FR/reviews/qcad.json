@@ -85,24 +85,12 @@
       "t": "Plan de la maison Garden House ouvert dans QCAD Community, avec le calque du vitrage sélectionné dans la liste des calques"
     },
     "rev:qcad:slides[0].alt": {
-      "h": "f0f7287d8f08",
-      "t": "Plan de la maison Garden House ouvert dans QCAD Community, avec le calque du vitrage sélectionné dans la liste des calques"
-    },
-    "rev:qcad:slides[0].credit.text": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "ceee1c461c78",
+      "t": "Une plaque de clavier dans QCAD Community avec un bord orange au-dessus des ouvertures des interrupteurs"
     },
     "rev:qcad:slides[1].alt": {
-      "h": "ceee1c461c78",
-      "t": "Une plaque de clavier dans QCAD Community, avec un bord orange au-dessus des ouvertures pour les interrupteurs"
-    },
-    "rev:qcad:slides[1].credit[0]": {
-      "h": "9b8abd0b7fbf",
-      "t": "OLKB"
-    },
-    "rev:qcad:slides[1].credit[1]": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "f0f7287d8f08",
+      "t": "Plan Garden House ouvert dans QCAD Community avec le calque de vitrage sélectionné dans la liste des calques"
     },
     "rev:qcad:perf": {
       "h": "cc57d1195ccc",
@@ -253,8 +241,8 @@
       "t": "Puis-je dessiner avec précision à l’aide du clavier ?"
     },
     "rev:qcad:story:keyboard-drafting.body": {
-      "h": "88aedc3a0f69",
-      "t": "**Saisissez les coordonnées, les longueurs et les angles pour positionner chaque sommet.** Attendez le repère d’intersection avant d’ajouter une cote, sinon vous risquez de mesurer les mauvais points."
+      "h": "ef76b42c110d",
+      "t": "**Tapez les coordonnées, les longueurs et les angles pour placer chaque coin.** Attendez le repère d’intersection avant d’ajouter une cote, sinon vous risquez de mesurer les mauvais points. Déplacez 14 éléments sélectionnés en tapant @120,0, soit 120 unités vers la droite et zéro vers le haut ou le bas, confirmez le déplacement, puis Undo dans la barre d’outils les ramène à leur place."
     },
     "rev:qcad:story:keyboard-drafting.img[0].alt": {
       "h": "037f87deb4d7",
@@ -575,6 +563,22 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "La section dans LibreCAD affiche maintenant 47, avec des côtés inclinés là où la marche formait auparavant un angle droit"
+    },
+    "rev:qcad:story:keyboard-drafting.clip.alt": {
+      "h": "ffd2557f2428",
+      "t": "Dans QCAD, 14 parties sélectionnées d’un support se déplacent de 120 unités vers la droite avec @120,0. Undo les ramène à leur position de départ."
+    },
+    "rev:qcad:slides[0].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "t": "OLKB"
+    },
+    "rev:qcad:slides[0].credit[1]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:slides[1].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
     }
   }
 }

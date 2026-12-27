@@ -77,8 +77,8 @@
       "t": "Google 도움말 페이지"
     },
     "alt:gmail:app:thunderbird.intro": {
-      "h": "79443fcd5bd6",
-      "t": "Thunderbird는 Mozilla의 무료 데스크톱 메일 앱으로, 기존 계정에 연결하고 메일 사본을 컴퓨터에 보관합니다."
+      "h": "b23212dfb72f",
+      "t": "Thunderbird는 Mozilla의 무료 데스크톱 메일 앱으로, 기존 계정에 연결되고 메일 사본을 컴퓨터에 보관합니다. 클립에서는 Quick Filter에 Order가 이미 입력되어 가상 메시지 24개가 선택되어 있고, Tag 1 Important를 수동으로 적용하면 선택한 행이 빨간색으로 바뀝니다. 이후 Remove All Tags를 적용하면 선택 항목의 모든 태그가 제거됩니다. 이는 자동 규칙이 아닌 정렬 보조 기능입니다."
     },
     "alt:gmail:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -269,8 +269,8 @@
       "t": "**Gmail 계정을 위한 무료 데스크톱 앱을 원한다면 먼저 Thunderbird를 사용해 보세요.** 오프라인으로 사용할 수 있고 여러 계정을 한곳에서 관리할 수 있습니다.\n\n**같은 받은편지함을 웹에서 다른 방식으로 보고 싶다면 Agent-Native Mail을 사용해 보세요.** 휴대전화에서 Gmail 앱을 자주 사용한다면 Gmail을 계속 사용하세요."
     },
     "cmp:gmail:method": {
-      "h": "03d9d08dcf4e",
-      "t": "블로그 게시물, 모바일 업데이트, 제한적인 배포만으로는 웹 버전의 전체 출시 기록을 확인할 수 없어 Gmail의 개발 등급을 삭제했습니다.\n\nGmail에 관한 설명은 Google 도움말 페이지를 참고했습니다. 이 페이지에서는 최신 Agent-Native Mail 웹 앱을 다룹니다. Apps & Mods의 등록 정보와 게시된 모드 이미지를 사용했습니다. 확인하지 못한 내용은 미확인으로 표시했습니다. Agent-Native Mail은 저희가 제작합니다.\n\nThunderbird에 관한 설명은 공개 코드와 출시일을 참고했습니다. 이미지는 Linux에서 장기 지원 버전인 Thunderbird 153.9를 실행해 가상의 메일과 일정으로 확인했습니다. 계정을 연결하거나 기능을 테스트하지는 않았습니다.\n\n호환성은 해당되지 않습니다. 세 앱 모두 같은 메일함을 열며, 다른 앱에서 열 수 있는 자체 파일 형식은 없습니다.\n\n이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델의 도움을 받았습니다. Gemini를 만든 Google은 Gmail도 만듭니다.\n\nGmail은 Google LLC의 상표입니다. 이 가이드는 Google의 보증을 받지 않았으며 어떤 방식으로도 Google과 제휴하지 않습니다."
+      "h": "4dc4b2464539",
+      "t": "블로그 게시물, 모바일 업데이트, 제한적 롤아웃은 완전한 웹 릴리스 기록을 주지 않으므로 Gmail Development 등급을 제거했습니다.\n\nGmail 답변은 Google 도움말 페이지에서 가져왔습니다. 이 페이지는 새 Agent-Native Mail 웹 앱을 다룹니다. Apps & Mods 목록과 공개 모드 그림을 사용했습니다. 확인할 수 없는 내용은 알 수 없음으로 표시합니다. Agent-Native Mail은 당사가 만듭니다.\n\nThunderbird 답변은 공개 코드와 릴리스 날짜에서 가져왔습니다. 그림을 위해 가상의 메일과 이벤트로 Linux에서 Thunderbird 153.9 장기 릴리스를 열었습니다. 계정을 연결하거나 기능을 테스트하지 않았습니다.\n\n여기서 호환성은 저장된 메일 파일(.eml, .mbox)을 여는 것을 의미합니다. 세 앱 모두 Gmail 사서함과 작동하므로, 메일을 파일로 보관할 때만 중요합니다.\n\nGemini 모델이 이 페이지의 사용자 리뷰 정리를 도왔습니다. 그 제작자인 Google은 Gmail도 만듭니다.\n\nGmail은 Google LLC의 상표입니다. 이 가이드는 어떤 방식으로도 Google의 지지나 제휴가 아닙니다."
     },
     "cmp:gmail:row:accounts.note": {
       "h": "a4ba24ad75c3",
@@ -441,16 +441,16 @@
       "t": "아직 테스트 불가"
     },
     "gr:alternatives/gmail:Agent-Native Mail:Performance.s": {
-      "h": "7994323d4ef4",
-      "t": "공정한 비교에 쓸 만큼 메일이 충분한 테스트 사서함이 없어 이 둘은 시간을 재지 않았습니다."
+      "h": "495485d3b95b",
+      "t": "Agent-Native Mail은 Gmail 계정의 메일을 열므로 두 앱 모두 Google 서버에 의존합니다. 공평하게 측정할 만큼 메일이 충분히 많은 테스트 사서함도 없었습니다."
     },
     "gr:alternatives/gmail:Agent-Native Mail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
-      "h": "66cf4d9d547e",
-      "t": "Agent-Native Mail의 사용자 피드백 등급을 산정하는 데 필요한 실제 사용 의견 10건을 확인하지 못했습니다."
+      "h": "512665d5a966",
+      "t": "Agent-Native 팀 외의 사람들로부터 Agent-Native Mail에 대한 최근 직접 보고를 찾지 못했습니다. 등급에는 10개가 필요합니다."
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -473,8 +473,8 @@
       "t": "공개 기록 없음"
     },
     "gr:alternatives/gmail:Gmail:Performance.s": {
-      "h": "7994323d4ef4",
-      "t": "공정한 비교에 쓸 만큼 메일이 충분한 테스트 사서함이 없어 이 둘은 시간을 재지 않았습니다."
+      "h": "495485d3b95b",
+      "t": "Agent-Native Mail은 Gmail 계정의 메일을 열므로 두 앱 모두 Google 서버에 의존합니다. 공평하게 측정할 만큼 메일이 충분히 많은 테스트 사서함도 없었습니다."
     },
     "gr:alternatives/gmail:Gmail:Performance.st": {
       "h": "51e3a01219f2",
@@ -491,6 +491,18 @@
     "alt:gmail:app:mail.rev.bad[1]": {
       "h": "9ef6f9cfcc00",
       "t": "**휴대폰의 Gmail 앱을 완전히 대체하지 못할 수도 있어요.** 휴대폰 앱, 오프라인 메일 또는 여러 계정을 한 목록에서 볼 수 있는지 확인하지 않았어요."
+    },
+    "cmp:gmail:speed[Thunderbird]": {
+      "h": "f6add060af12",
+      "t": "Thunderbird는 MailCraft와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Gmail이 포함되지 않았습니다. Linux에서 로컬 폴더에 만든 메시지 100,000개로 MailCraft와 Thunderbird를 서로만 비교해 시간을 측정했습니다. 저희는 Get이 설치하는 웹 에디션이 아닌 MailCraft 데스크톱 앱의 시간을 측정했습니다. Thunderbird의 검색은 Quick Filter였습니다. 결과가 처음 나타날 때까지만 측정해도 Thunderbird는 여전히 D 등급을 받았을 것입니다."
+    },
+    "alt:gmail:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "가상의 Orders 폴더가 열린 Thunderbird. Quick Filter에 Order가 이미 입력되어 있고 메시지 24개가 선택되어 있습니다. Tag 1 Important를 적용하면 선택한 행이 빨간색으로 바뀌고, 이후 Remove All Tags가 선택 항목의 모든 태그를 제거해 파란 행을 복원합니다."
+    },
+    "alt:gmail:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Thunderbird 클립: 가상의 Orders 폴더를 녹화한 영상입니다. 실제 메시지는 없습니다."
     }
   }
 }

@@ -21,8 +21,8 @@
       "t": "AutoCADを使った後、LibreCADはどれくらい馴染みやすいですか？"
     },
     "rev:librecad:body": {
-      "h": "9358543af2b6",
-      "t": "**レイヤーやスナップの感覚はおなじみですが、ショートカットは異なります。** 前の点を基準にして @ で相対座標を入力できます。\n\n「tm」と入力すると線をトリムできます。おなじみの「tr」では円が始まります。\n\nレイヤーツリーで家具を非表示にすると間取り図が見やすくなり、セクションをロックすると下にあるものを選択できます。"
+      "h": "974e29901491",
+      "t": "**レイヤーとスナップは見覚えがありますが、ショートカットは異なります。**最後の点を基準にした相対座標は @ で引き続き入力できます。1 つの詳細を確認するには Window Zoom で 2,410 mm のキッチンアイランドを囲み、Auto Zoom を使うと全体図に戻ります。"
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -85,16 +85,12 @@
       "t": "LibreCADで表示した、部屋名とカーポート付きの3ベッドルーム住宅。Layer Treeでは窓ガラスのレイヤーを強調表示"
     },
     "rev:librecad:slides[0].alt": {
-      "h": "96644ed64e72",
-      "t": "LibreCADで表示した、部屋名とカーポート付きの3ベッドルーム住宅。Layer Treeでは窓ガラスのレイヤーを強調表示"
-    },
-    "rev:librecad:slides[0].credit.text": {
-      "h": "7b8bbbfa72ce",
-      "t": "floorplan-suiteのコントリビューター"
-    },
-    "rev:librecad:slides[1].alt": {
       "h": "bec412a1564f",
       "t": "LibreCADで、家具付きRiver Houseの平面図を緑とシアンで表示。横にLayer Treeを配置"
+    },
+    "rev:librecad:slides[1].alt": {
+      "h": "96644ed64e72",
+      "t": "ラベル付きの部屋とカーポートのある3ベッドルームの住宅。LibreCAD で、［レイヤーツリー］でガラスが強調されています"
     },
     "rev:librecad:perf": {
       "h": "cc57d1195ccc",
@@ -575,6 +571,18 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "LibreCADの部分は47に変わりましたが、段差が直角だった箇所の肩が斜めになっています"
+    },
+    "rev:librecad:slides[2].alt": {
+      "h": "308c89b95d4c",
+      "t": "架空のスタジオの LibreCAD 間取り図。Window Zoom でキッチンアイランドを囲み、2410 の寸法を表示した後、Auto Zoom で全体図に戻ります。"
+    },
+    "rev:librecad:slides[2].clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "架空のスタジオの LibreCAD 間取り図。Window Zoom でキッチンアイランドを囲み、2410 の寸法を表示した後、Auto Zoom で全体図に戻ります。"
+    },
+    "rev:librecad:slides[1].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "floorplan-suite contributors"
     }
   }
 }

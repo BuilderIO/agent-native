@@ -140,10 +140,6 @@
       "h": "ec97d2b47e80",
       "t": "Mac पर Kdenlive में दो वीडियो ट्रैक पर सूर्यास्त की क्लिप और लाइटहाउस की क्लिप हैं। प्लेहेड टाइमलाइन पर आगे बढ़ता है, जबकि प्रीव्यू में लाइटहाउस की रोशनी घूमती है, रुकती है और फिर अपनी शुरुआती जगह पर लौट जाती है।"
     },
-    "alt:premiere-pro:app:kdenlive.slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "alt:premiere-pro:app:kdenlive.slides[1].alt": {
       "h": "c66df5e9f252",
       "t": "आर्कटिक नॉर्वे की यात्रा वाली फ़िल्म के साथ Kdenlive खुला हुआ"
@@ -163,14 +159,6 @@
     "alt:premiere-pro:app:kdenlive.slides[3].alt": {
       "h": "0cb422e6bed7",
       "t": "Tears of Steel के एक दृश्य पर कैप्शन के साथ Kdenlive"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:kdenlive.rev.intro": {
       "h": "be3004a0acec",
@@ -901,8 +889,8 @@
       "t": "Shotcut की स्पीच रिकग्निशन सेटिंग"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobe के सार्वजनिक डेवलपर नोट्स में Premiere के नए वर्शन की जानकारी है, लेकिन रिलीज़ की तारीखें नहीं। इसलिए हम उसके मासिक अपडेट नहीं गिन सकते।"
+      "h": "dc3402f52085",
+      "t": "हमने पांच महीनों में Premiere Pro अपडेट्स की पुष्टि की: जनवरी, अप्रैल, जून, सितंबर और नवंबर 2026। अन्य सात के लिए रिलीज़ तिथियां हमें नहीं मिलीं।"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.st": {
       "h": "5f1009f86533",
@@ -947,6 +935,18 @@
     "cmp:premiere-pro:fb[2].miss": {
       "h": "90018ef24921",
       "t": "एक अन्य व्यक्ति DaVinci Resolve Studio के साथ ही बना हुआ है क्योंकि FilmCraft अपने सिस्टर ऐप PhotoCraft **जितना आगे नहीं बढ़ा है**।"
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "FilmCraft को CapCut के साथ हमारे परीक्षण में उसका गति अक्षर मिला। Premiere Pro उस परीक्षण में शामिल नहीं था। हमने FilmCraft के Mac ऐप का समय मापा, उस वेब संस्करण का नहीं जिसे Get इंस्टॉल करता है। CapCut अपनी होम स्क्रीन से शुरू होता है और उसे अपना संपादक बनाना पड़ता है। FilmCraft, Shotcut और Kdenlive पहले से खुले ख़ाली संपादक के साथ शुरू होते हैं।"
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "Kdenlive को CapCut के साथ हमारे परीक्षण में उसका गति अक्षर मिला। Premiere Pro उस परीक्षण में शामिल नहीं था।"
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "Shotcut को CapCut के साथ हमारे परीक्षण में उसका गति अक्षर मिला। Premiere Pro उस परीक्षण में शामिल नहीं था। Shotcut के खुलने के समय में उसका “Opening” संदेश शामिल है, जो प्रोजेक्ट आने के बाद कई सेकंड तक बना रहता है। उस संदेश के बिना, Shotcut को 23.9 के बजाय 45.1 अंक मिलते, और तब भी D ही मिलता।"
     }
   }
 }

@@ -21,8 +21,8 @@
       "t": "ما مدى سهولة استخدام LibreCAD بعد AutoCAD؟"
     },
     "rev:librecad:body": {
-      "h": "9358543af2b6",
-      "t": "**تبدو الطبقات والتقاط النقاط مألوفة، لكن الاختصارات تختلف.** لا يزال بإمكانك إدخال نقطة نسبةً إلى النقطة الأخيرة باستخدام @."
+      "h": "974e29901491",
+      "t": "**تبدو الطبقات ونقاط الالتقاط مألوفة، لكن الاختصارات تتغير.** لا يزال بإمكانك إدخال نقطة بالنسبة إلى الأخيرة باستخدام @. لفحص تفصيلة واحدة، يحيط Window Zoom بجزيرة المطبخ البالغ طولها 2,410 mm، ويعيد Auto Zoom العرض إلى المخطط الكامل."
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -85,16 +85,12 @@
       "t": "منزل بثلاث غرف نوم مع غرف مسمّاة ومظلة سيارات في LibreCAD، مع تمييز الزجاج في Layer Tree"
     },
     "rev:librecad:slides[0].alt": {
-      "h": "96644ed64e72",
-      "t": "منزل بثلاث غرف نوم مع غرف مسمّاة ومظلة سيارات في LibreCAD، مع تمييز الزجاج في Layer Tree"
-    },
-    "rev:librecad:slides[0].credit.text": {
-      "h": "7b8bbbfa72ce",
-      "t": "المساهمون في floorplan-suite"
-    },
-    "rev:librecad:slides[1].alt": {
       "h": "bec412a1564f",
       "t": "يعرض LibreCAD مخطط منزل River House المفروش باللونين الأخضر والسماوي إلى جانب Layer Tree"
+    },
+    "rev:librecad:slides[1].alt": {
+      "h": "96644ed64e72",
+      "t": "منزل بثلاث غرف نوم بغرف مُسماة ومظلة سيارة في LibreCAD، مع تمييز الزجاج في شجرة الطبقات"
     },
     "rev:librecad:perf": {
       "h": "cc57d1195ccc",
@@ -575,6 +571,18 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "أصبح الرقم في جزء LibreCAD الآن 47، مع كتفين مائلين في موضع النتوء الذي كان قائمًا"
+    },
+    "rev:librecad:slides[2].alt": {
+      "h": "308c89b95d4c",
+      "t": "مخطط LibreCAD لأرضية استوديو مختلق. يحيط Window Zoom بجزيرة المطبخ، ويظهر بُعدها 2410، ثم يعيد Auto Zoom العرض إلى المخطط الكامل."
+    },
+    "rev:librecad:slides[2].clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "مخطط LibreCAD لأرضية استوديو مختلق. يحيط Window Zoom بجزيرة المطبخ، ويظهر بُعدها 2410، ثم يعيد Auto Zoom العرض إلى المخطط الكامل."
+    },
+    "rev:librecad:slides[1].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "مساهمو floorplan-suite"
     }
   }
 }

@@ -369,20 +369,20 @@
       "t": "Compare alternativas ao tldraw"
     },
     "orig:tldraw:perf.summary": {
-      "h": "fa984f3323bc",
-      "t": "**É pouco provável que a velocidade decida de qual editor você vai gostar mais.** O Excalidraw abriu mapas de assentos grandes um pouco mais rápido, enquanto o tldraw foi mais rápido para mover os assentos e desfazer o movimento. Os dois receberam nota A."
+      "h": "919e9cc05505",
+      "t": "**tldraw e Excalidraw pareceram rápidos.** Nenhum dos dois levou mais de um terço de segundo em nenhuma tarefa. Restaurar 560 imagens excluídas levou 0.31 segundos no tldraw e 0.08 no Excalidraw. Essa diferença sozinha colocou o tldraw uma nota abaixo. O AFFiNE levou 3.5 segundos para restaurar as imagens, 7 segundos para movê-las e 12.1 segundos para agrupá-las."
     },
     "orig:tldraw:perf.scope": {
-      "h": "9f0bf58f3fda",
-      "t": "Mediana do total para oito mapas em três rodadas · 26 de dezembro de 2026"
+      "h": "d647cce2abdc",
+      "t": "Mediana de três rodadas · 26 de dezembro de 2026"
     },
     "orig:tldraw:perf.method": {
-      "h": "e60d07e3bf4a",
-      "t": "Criamos versões locais de teste separadas do tldraw 5.7.0 e do Excalidraw 0.18.1. Executamos os dois offline no Chrome headless 159.0.8154.113, no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Cada rodada incluiu oito mapas de assentos diferentes, com 3.240 assentos cada. A maior diferença foi ao mover os assentos, cerca de 72 milissegundos por mapa, em média. Antes do teste, combinamos considerar iguais as ações com diferença de até 100 milissegundos, ou 800 milissegundos ao longo de oito ações. Para cada tarefa, somamos as oito esperas e usamos o total mediano das três rodadas."
+      "h": "52fbec5c8f89",
+      "t": "Abrimos os apps web públicos no Chrome 159.0.8154.113 em um Mac (Apple M4, 16 GB, macOS 27.2.1). Ficamos desconectados e colocamos cada aba offline após o carregamento. Organizamos as mesmas 560 imagens pequenas em um quadro em cada editor, usando o Edgeless no AFFiNE. Pegamos o tempo do meio entre três rodadas, alternando qual app começava primeiro."
     },
     "orig:tldraw:perf.limits": {
-      "h": "25733268b72f",
-      "t": "Começamos a contar o tempo ao abrir o mapa, iniciar o arraste dos assentos selecionados ou pressionar Undo. Paramos quando o mapa inteiro estava no lugar e a página voltou a responder. Incluímos qualquer congelamento com mais de um segundo que começasse nos dois segundos seguintes. Uma segunda pessoa avaliando com IA conferiu as 144 imagens finais sem ver os nomes dos aplicativos nem os tempos e não encontrou erros. Esses resultados não mostram a velocidade de carregamento dos sites nem como é desenhar à mão ou trabalhar em conjunto."
+      "h": "af0b41ea4009",
+      "t": "Cronometramos cada atalho ou arrasto até o quadro inteiro mostrar o resultado e responder novamente. Conferimos cada imagem pelo seu padrão de cores. Demos crédito total para quem terminasse dentro de 0.10 segundos do app mais rápido em cada tarefa. Quadros menores podem parecer iguais nos três apps. Não cronometramos o carregamento dos sites, o desenho à mão nem o trabalho em conjunto."
     },
     "orig:tldraw:perf.evidence": {
       "h": "807d499e54d6",
@@ -589,24 +589,24 @@
       "t": "Hacker News, 2026"
     },
     "cmp:tldraw:trial.scope": {
-      "h": "9f0bf58f3fda",
-      "t": "Mediana do total de oito gráficos em três rodadas · 26 de dezembro de 2026"
+      "h": "d647cce2abdc",
+      "t": "Mediana de três rodadas · 26 de dezembro de 2026"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "fa984f3323bc",
-      "t": "**É pouco provável que a velocidade determine qual editor você vai preferir.** O Excalidraw abriu gráficos grandes de assentos um pouco antes, enquanto o tldraw foi mais rápido para mover os assentos e desfazer o movimento. Ambos receberam nota A."
+      "h": "919e9cc05505",
+      "t": "**tldraw e Excalidraw pareceram rápidos.** Nenhum dos dois levou mais de um terço de segundo em nenhuma tarefa. Restaurar 560 imagens excluídas levou 0.31 segundos no tldraw e 0.08 no Excalidraw. Essa diferença sozinha colocou o tldraw uma nota abaixo. O AFFiNE levou 3.5 segundos para restaurar as imagens, 7 segundos para movê-las e 12.1 segundos para agrupá-las."
     },
     "cmp:tldraw:trial.method": {
-      "h": "31eaef9c5223",
-      "t": "Criamos páginas de teste locais separadas com tldraw 5.7.0 e Excalidraw 0.18.1. Executamos ambos offline no Chrome headless 159.0.8154.113, no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Cada rodada incluiu oito gráficos de assentos diferentes, com 3,240 assentos cada. A maior diferença foi ao mover os assentos, cerca de 72 milissegundos por gráfico em média. Antes do teste, combinamos que até 100 milissegundos por ação, ou 800 milissegundos em oito ações, contariam como empate. Para cada tarefa, somamos os oito tempos de espera e usamos o total mediano de três rodadas. Iniciamos a contagem ao abrir o gráfico, começar a arrastar os assentos selecionados ou pressionar Undo. Paramos quando todo o gráfico estava no lugar e a página respondia novamente. Incluímos qualquer travamento com mais de um segundo que começasse nos dois segundos seguintes. Uma segunda IA analisou as 144 imagens finais sem ver os nomes dos aplicativos nem os tempos e não encontrou erros. Esses resultados não mostram a velocidade de carregamento dos sites nem como é desenhar à mão ou trabalhar em conjunto."
+      "h": "3db64b5809f0",
+      "t": "Abrimos os apps web públicos no Chrome 159.0.8154.113 em um Mac (Apple M4, 16 GB, macOS 27.2.1). Ficamos desconectados e colocamos cada aba offline após o carregamento. Organizamos as mesmas 560 imagens pequenas em um quadro em cada editor, usando o Edgeless no AFFiNE. Pegamos o tempo do meio entre três rodadas, alternando qual app começava primeiro. Cronometramos cada atalho ou arrasto até o quadro inteiro mostrar o resultado e responder novamente. Conferimos cada imagem pelo seu padrão de cores. Demos crédito total para quem terminasse dentro de 0.10 segundos do app mais rápido em cada tarefa. Quadros menores podem parecer iguais nos três apps. Não cronometramos o carregamento dos sites, o desenho à mão nem o trabalho em conjunto."
     },
     "cmp:tldraw:trial.gn[tldraw]": {
-      "h": "0de84cabd37e",
-      "t": "Estas notas comparam apenas os dois editores executados em nossas próprias páginas de teste. O AFFiNE não fez parte deste teste."
+      "h": "7ba1c703a94c",
+      "t": "Esta nota vem de um quadro com 560 imagens nos apps web, offline após o carregamento."
     },
     "cmp:tldraw:trial.gn[Excalidraw]": {
-      "h": "0de84cabd37e",
-      "t": "Estas notas comparam apenas os dois editores executados em nossas próprias páginas de teste. O AFFiNE não fez parte deste teste."
+      "h": "1fa614ade781",
+      "t": "Esta nota vem de um quadro com 560 imagens nos apps web, offline após o carregamento. O ranking usa nosso teste de mapa de assentos."
     },
     "cmp:tldraw:qa[0][0]": {
       "h": "50ba8c8cc116",
@@ -680,14 +680,6 @@
       "h": "2a68f7d87267",
       "t": "Como funcionam os espaços de trabalho do AFFiNE"
     },
-    "gr:alternatives/tldraw:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "Os lançamentos datados que encontramos cobrem a biblioteca de desenho e o serviço pago do Excalidraw, sem deixar registro datado para o app web gratuito."
-    },
-    "gr:alternatives/tldraw:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "Sem lançamentos datados"
-    },
     "gr:alternatives/tldraw:tldraw:Compatibility.s": {
       "h": "d5deac8cfaf7",
       "t": "Usamos os próprios quadros do tldraw para testar o Excalidraw e não avaliamos o próprio tldraw neles."
@@ -697,20 +689,12 @@
       "t": "Não testado"
     },
     "gr:alternatives/tldraw:tldraw:Development.s": {
-      "h": "9d63f72d1652",
-      "t": "As notas de lançamento que encontramos cobrem ferramentas para desenvolvedores, então não podem nos dizer quando o app web do tldraw mudou."
+      "h": "57d1decf663c",
+      "t": "Confirmamos atualizações do app web do tldraw em oito meses. Não conseguimos verificar quando as mudanças chegaram ao site nos outros quatro."
     },
     "gr:alternatives/tldraw:tldraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "Sem lançamentos datados"
-    },
-    "gr:alternatives/tldraw:AFFiNE:Performance.s": {
-      "h": "e12a24e15c53",
-      "t": "Testamos dois editores de desenho em nossas próprias páginas da web. Não executamos o espaço de trabalho do AFFiNE nessas páginas."
-    },
-    "gr:alternatives/tldraw:AFFiNE:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "5f1009f86533",
+      "t": "Nenhum registro público"
     },
     "alt:tldraw:orig.slides[0].alt": {
       "h": "5a64374f2537",
@@ -731,6 +715,22 @@
     "cmp:tldraw:fb[1].q[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "orig:tldraw:perf.short[112758cfd72b]": {
+      "h": "d1abb4983b9a",
+      "t": "Restaurar imagens"
+    },
+    "orig:tldraw:perf.short[e464dca2128f]": {
+      "h": "1b01e2df47cb",
+      "t": "Mover imagens"
+    },
+    "orig:tldraw:perf.short[d138e6af4b93]": {
+      "h": "b528e6d6f683",
+      "t": "Agrupar imagens"
+    },
+    "cmp:tldraw:trial.gn[AFFiNE]": {
+      "h": "7ba1c703a94c",
+      "t": "Esta nota vem de um quadro com 560 imagens nos apps web, offline após o carregamento."
     }
   }
 }

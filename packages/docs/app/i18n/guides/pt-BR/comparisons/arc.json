@@ -205,12 +205,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:arc:app:zen.rev.q[1].text": {
-      "h": "b80b16b55b99",
-      "t": "…mudei para o Zen e ele já tinha quase todos os recursos de que eu precisava. Não quis voltar."
+      "h": "88ff53101eea",
+      "t": "Funciona fenomenalmente na minha máquina mais antiga (surpreendentemente). No início eu torcia o nariz para todos os mods, mas agora que testei alguns, viciei."
     },
     "alt:arc:app:zen.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
     },
     "alt:arc:app:zen.rev.q[2].text": {
       "h": "9dec1045ba05",
@@ -221,12 +221,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:arc:app:zen.rev.q[3].text": {
-      "h": "c9f837c67544",
-      "t": "Estou testando o navegador Zen como alternativa, mas faltam muitos recursos."
+      "h": "fd93f86a5926",
+      "t": "O Zen tem uma UI realmente bonita e muitos recursos de qualidade de vida, mas infelizmente há alguns problemas por ele não usar decodificação por hardware e por faltar suporte a codecs no Fedora (onde o Firefox comum parece obtê-los bem). Isso faz com que ele trave demais em alguns sites."
     },
     "alt:arc:app:zen.rev.q[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
     },
     "alt:arc:app:zen.rev.qa[0].q": {
       "h": "0d09a4e5cdf6",
@@ -337,12 +337,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:arc:app:brave.rev.q[2].text": {
-      "h": "899461998427",
-      "t": "Muitos sites que antes não me mostravam esses captchas e camadas de proteção do Cloudflare começaram a exibi-los com frequência."
+      "h": "1c39317e3a7b",
+      "t": "Uso o Brave Browser para uso pessoal desde talvez 2019, e só esta semana finalmente fiquei irritado com o quão lento ele ficou e migrei para o Firefox."
     },
     "alt:arc:app:brave.rev.q[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
     },
     "alt:arc:app:brave.rev.q[3].text": {
       "h": "a6ac9c4c3623",
@@ -549,8 +549,8 @@
       "t": "Zen: também são chamados de Boosts. Brave: com uma extensão."
     },
     "cmp:arc:row:netflix-and-other-protected-video.note": {
-      "h": "248f8854efd6",
-      "t": "O Zen diz que sua versão de prévia mais recente reproduz vídeos protegidos, algo que não testamos. O Brave diz que pede autorização antes de instalar o Widevine, componente usado pela Netflix para vídeos protegidos. Não conseguimos confirmar isso para o Arc."
+      "h": "e776ca6b8d20",
+      "t": "O Zen diz que seu lançamento de pré-visualização mais novo reproduz vídeo protegido, o que não testamos. O Brave diz que pergunta antes de instalar o Widevine, o componente que a Netflix usa para vídeo protegido. Se o Arc reproduzia Netflix e outros vídeos protegidos não está dito nas páginas que conseguimos ler, e o Arc não está mais disponível para teste."
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
       "h": "d3ef42d8b295",
@@ -605,16 +605,16 @@
       "t": "Hacker News, 2026"
     },
     "cmp:arc:fb[1].q[1].text": {
-      "h": "c394c82bf621",
-      "t": "Gosto da experiência de uso, em muitos aspectos até mais do que a do Arc. Mas ele é lento demais no meu M1 Max"
+      "h": "88ff53101eea",
+      "t": "Funciona fenomenalmente na minha máquina mais antiga (surpreendentemente). No início eu torcia o nariz para todos os mods, mas agora que testei alguns, viciei."
     },
     "cmp:arc:fb[1].q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
     },
     "cmp:arc:fb[1].q[2].text": {
-      "h": "69bbcfce49bb",
-      "t": "quase todos os sites interativos ficam ruins no mecanismo do Firefox"
+      "h": "c394c82bf621",
+      "t": "Gosto da UX, até mais do que a do Arc em muitos lugares. Mas é simplesmente lento demais para mim em um M1 Max"
     },
     "cmp:arc:fb[1].q[2].source": {
       "h": "c129f189b2ed",
@@ -811,6 +811,22 @@
     "gr:alternatives/arc:Zen:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
+    },
+    "cmp:arc:fb[1].q[3].text": {
+      "h": "69bbcfce49bb",
+      "t": "quase todos os sites interativos parecem ruins no mecanismo do Firefox"
+    },
+    "cmp:arc:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:arc:fb[2].q[2].text": {
+      "h": "1c39317e3a7b",
+      "t": "Uso o Brave Browser para uso pessoal desde talvez 2019, e só esta semana finalmente fiquei irritado com o quão lento ele ficou e migrei para o Firefox."
+    },
+    "cmp:arc:fb[2].q[2].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
     }
   }
 }

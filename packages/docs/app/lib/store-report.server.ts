@@ -11,6 +11,7 @@ import {
 } from "../components/store-site/guides/capcut-performance";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
 import { standardFor } from "../components/store-site/guides/formats";
+import { seatingChartTrial } from "../components/store-site/guides/seating-chart-trial";
 import type { AppGuide } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import {
@@ -351,6 +352,15 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       note: `FilmCraft got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. ${filmcraftNote} That web edition stopped working twice with 4K files while we prepared another test. ${startScreens}`,
       replacesSourceNote: true,
     };
+  if (
+    slug === "capcut" &&
+    reviewId === "concat" &&
+    (name === "Concat" || name === "CapCut")
+  )
+    return {
+      source: "capcut",
+      note: "This letter comes from our CapCut comparison.",
+    };
   if (slug === "lucidchart" && name === "drawDB")
     return {
       source: "dbdiagram-io",
@@ -360,11 +370,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
     return {
       source: "pitch",
       note: "DeckCraft’s web edition got this speed letter in our test with Pitch and Open Slide. PowerPoint wasn’t in that test, and the letter doesn’t cover DeckCraft for Mac.",
-    };
-  if (slug === "onenote" && name === "AFFiNE")
-    return {
-      source: "notion",
-      note: "This grade comes from a separate test. No other app on this page was in that test. The times are in our Notion comparison.",
     };
   if ((slug === "gmail" || slug === "superhuman") && name === "Thunderbird")
     return {
@@ -392,21 +397,24 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       source: "datagrip",
       note: "DbGate got its speed letter in our test with DataGrip. TablePlus wasn’t in that test.",
     };
-  if (
-    name === "Excalidraw" &&
-    (slug === "miro" || slug === "lucidchart" || slug === "omnigraffle")
-  ) {
-    const original = {
-      miro: "Miro",
-      lucidchart: "Lucidchart",
-      omnigraffle: "OmniGraffle",
-    }[slug];
-    return {
-      source: "tldraw",
-      note: `Excalidraw got its speed grade in our test with tldraw on December 26, 2026. Both editors ran offline in our own test pages, not as the hosted services, with 3,240 seats per chart. ${original} wasn’t in that test.`,
-      replacesSourceNote: true,
-    };
-  }
+}
+
+function seatingChartSpeed(original?: string) {
+  const names = seatingChartTrial.runs.map((run) => run.app);
+  const result = speedScores(names, seatingChartTrial)[
+    names.indexOf("Excalidraw")
+  ];
+  if (!result) throw new Error("Missing Excalidraw seating-chart grade");
+  return {
+    performance: result.score,
+    ...(result.range && { performanceRange: result.range }),
+    performanceHref: seatingChartTrial.source,
+    performanceNote:
+      "Excalidraw’s speed grade comes from our seating-chart test with tldraw. Both editors ran offline in our own test pages with 3,240 seats per chart. " +
+      (original
+        ? `${original} wasn’t in that test.`
+        : "The tldraw comparison uses a board with 560 pictures."),
+  };
 }
 
 function sourceSpeed(slug: string, name: string) {
@@ -453,6 +461,11 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const speed = (index: number) => {
     const name = grid.apps[index] ?? "";
     const timed = trial?.timedAs?.[name] ?? name;
+    if (
+      name === "Excalidraw" &&
+      ["miro", "lucidchart", "omnigraffle"].includes(guide.slug)
+    )
+      return seatingChartSpeed(guide.name);
     const shared = sharedSpeed(guide.slug, name, review?.id);
     const from = shared && sourceSpeed(shared.source, name);
     const result = shared ? from?.result : speeds[participants.indexOf(timed)];
@@ -710,9 +723,11 @@ export function benchmarkRows() {
     const listed = storeApps.find((app) => app.id === row.id);
     if (listed && !listed.source) return [];
     if (ranking.notRanked.some(({ id }) => id === row.id)) return [];
+    if (row.slug === "tldraw" && row.id === "excalidraw")
+      return [{ ...withoutSpeed(row), ...seatingChartSpeed() }];
     // A paired test’s grades only make sense together, so a grade borrowed from
     // one stays off the overview, where its partner and its limit aren’t shown.
-    const source = sharedSpeed(row.slug, row.app)?.source;
+    const source = sharedSpeed(row.slug, row.app, row.id)?.source;
     if (source && storeFieldwork("en-US", source)?.trial?.pairedGradeNotice)
       return [withoutSpeed(row)];
     return [row];

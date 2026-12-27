@@ -253,8 +253,8 @@
       "t": "Google Takeout 메타데이터 관련 Ente Photos 안내"
     },
     "alt:google-photos:app:immich.intro": {
-      "h": "d60ed0ab77f1",
-      "t": "immich.app의 정식 버전은 **직접 운영하는 서버에서 휴대폰 백업, 얼굴 검색, 공유 앨범을 제공합니다.** Agent-Native 버전은 Docker를 사용하는 Intel 또는 AMD Linux 컴퓨터 한 대에서 작동하며 얼굴 그룹, 지도, 설명으로 검색하는 기능은 없습니다."
+      "h": "87104ae1922e",
+      "t": "immich.app의 정식 버전은 **휴대폰 백업, 얼굴 검색, 내 서버에서의 공유 앨범**을 제공합니다. Agent-Native 에디션은 Docker가 설치된 Intel 또는 AMD Linux 컴퓨터 한 대에서 작동하며 얼굴 그룹, 지도, 설명으로 검색하는 기능은 없습니다. 사진을 직접 찾으려면 둘러보는 수밖에 없습니다. Landscapes 앨범을 열고 사진을 연 다음 앨범을 넘겨 보고 그리드로 돌아옵니다."
     },
     "alt:google-photos:app:immich.slides[0].alt": {
       "h": "1a77d108cf62",
@@ -717,44 +717,12 @@
       "t": "공개 기록 없음"
     },
     "gr:alternatives/google-photos:Google Photos:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "둘 다 같은 사진 라이브러리를 설정하지 않아 시간을 재지 않았습니다."
+      "h": "7965026c5cf9",
+      "t": "Google Photos는 라이브러리를 Google 서버에 보관하므로, 측정 시간은 그 서버와 연결 상태도 일부 반영하게 됩니다. 또한 그 안에 대응하는 사진 라이브러리가 없었습니다."
     },
     "gr:alternatives/google-photos:Google Photos:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
-    },
-    "gr:alternatives/google-photos:Immich:Compatibility.s": {
-      "h": "ceeb718f9fb5",
-      "t": "Google Photos 가져오기 시험에 사용할 독립된 Immich 보관함을 설정하지 못했습니다."
-    },
-    "gr:alternatives/google-photos:Immich:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
-    "gr:alternatives/google-photos:Immich:Performance.s": {
-      "h": "d3cc1a521557",
-      "t": "사진 300장으로 시험했을 때 Immich와 Ente는 모두 1초도 안 되어 라이브러리를 다시 불러왔습니다. 테스트로 공정하게 비교하기에는 너무 빨라 속도 등급에 필요한 세 가지 작업 중 두 가지만 평가할 수 있었습니다."
-    },
-    "gr:alternatives/google-photos:Immich:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
-    },
-    "gr:alternatives/google-photos:Ente Photos:Compatibility.s": {
-      "h": "0ba97ad02c8c",
-      "t": "Ente Photos에서 썸네일을 확인했지만, 각 원본 크기 사진을 확인하기 전에 시험용 보관함이 삭제됐습니다."
-    },
-    "gr:alternatives/google-photos:Ente Photos:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
-    "gr:alternatives/google-photos:Ente Photos:Performance.s": {
-      "h": "2e58365efe0c",
-      "t": "기본 속도 제한이 설정된 자체 호스팅 Ente 서버는 한 번에 사진 520장 중 400장만 받아들여서 300장으로 시험했습니다. 이 규모에서 Ente와 Immich는 모두 1초도 안 되어 라이브러리를 다시 불러왔습니다. 테스트로 공정하게 비교하기에는 너무 빨라 속도 등급에 필요한 세 가지 작업 중 두 가지만 평가할 수 있었습니다."
-    },
-    "gr:alternatives/google-photos:Ente Photos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
     },
     "alt:google-photos:orig.rev.q[4].text": {
       "h": "b54d4819cb22",
@@ -763,6 +731,66 @@
     "alt:google-photos:orig.rev.q[4].source": {
       "h": "6c28bd25fb65",
       "t": "Hacker News, 2023"
+    },
+    "orig:google-photos:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방식과 모든 실행 결과"
+    },
+    "orig:google-photos:perf.summary": {
+      "h": "0cbd18b2c1ab",
+      "t": "보관함에 이미 사진 3,900장이 있는 상태에서, **Immich는 300장을 더 추가하고 모든 미리 보기를 표시하는 데 25초가 걸렸습니다**. Ente Photos는 1분 53초가 걸렸습니다. 같은 앨범을 다운로드하는 데는 Immich에서 0.95초, Ente에서 13.75초가 걸렸습니다.\n\n새 브라우저에서의 첫 로그인은 Immich에서 0.55초, Ente에서 5.73초가 걸렸습니다. 두 앱 모두 실제로는 열린 보관함을 1초 이내에 다시 불러왔으므로, 일상적인 작업 대신 첫 로그인으로 측정했습니다."
+    },
+    "orig:google-photos:perf.scope": {
+      "h": "1e8edd03bca7",
+      "t": "한 대의 Linux 컴퓨터에서 세 차례 측정한 중간값 · 2026년 12월 26–27일"
+    },
+    "orig:google-photos:perf.method": {
+      "h": "6671b4b127b0",
+      "t": "두 셀프호스팅 웹 앱을 같은 Linux 컴퓨터에서 Chromium으로 한 번에 하나씩 실행했습니다. 사진 13장에서 날짜와 이름을 바꿔 서로 다른 파일 4,200개를 만들었습니다. 각 업로드 후 300개 미리 보기를 모두 즉시 확인하고, 준비될 때까지 10초마다 확인했습니다. 로그인은 첫 화면이 선명해질 때까지 측정했습니다. 두 앱 모두 ZIP 파일 하나를 반환했습니다. 측정 후 모든 원본을 바이트 단위로 확인했습니다."
+    },
+    "orig:google-photos:perf.limits": {
+      "h": "40265e2ad216",
+      "t": "Ente의 측정 시간에는 암호화와 복호화가 포함됩니다. 선택 사항인 도시 목록은 오프라인 상태에서는 불러올 수 없었습니다. 이전 연습에서는 Ente의 기본 제한으로 한 배치에 520개 파일 중 400개까지만 허용되었습니다. 제한은 변경하지 않고 300개 단위 배치로 사용했습니다. 휴대폰 백업, 인터넷 연결, Google Photos는 테스트하지 않았습니다."
+    },
+    "orig:google-photos:perf.note": {
+      "h": "a6b2ff65d9d4",
+      "t": "1차 측정에서는 Immich가 먼저, 2차와 4차 측정에서는 Ente가 먼저 실행됐습니다. Ente에서 두 프레임이 순서가 바뀐 채 도착했고 재시도 한 번에서도 같은 문제가 발생해, 두 앱 모두 3차 측정을 제외했습니다. 4차 측정으로 대체했습니다. 프로세서 측정값에는 앱 자체의 사용량도 포함되므로 백그라운드 사용량을 따로 비교할 수 없었습니다."
+    },
+    "orig:google-photos:perf.short[c14af7083c40]": {
+      "h": "865e89de78d9",
+      "t": "업로드"
+    },
+    "orig:google-photos:perf.short[3c5cbd28599d]": {
+      "h": "636cfa13531d",
+      "t": "첫 로그인"
+    },
+    "orig:google-photos:perf.short[d29bf05af23b]": {
+      "h": "d6eafe823591",
+      "t": "다운로드"
+    },
+    "cmp:google-photos:trial.scope": {
+      "h": "1e8edd03bca7",
+      "t": "한 대의 Linux 컴퓨터에서 세 차례 측정한 중간값 · 2026년 12월 26–27일"
+    },
+    "cmp:google-photos:trial.summary": {
+      "h": "0cbd18b2c1ab",
+      "t": "보관함에 이미 사진 3,900장이 있는 상태에서, **Immich는 300장을 더 추가하고 모든 미리 보기를 표시하는 데 25초가 걸렸습니다**. Ente Photos는 1분 53초가 걸렸습니다. 같은 앨범을 다운로드하는 데는 Immich에서 0.95초, Ente에서 13.75초가 걸렸습니다.\n\n새 브라우저에서의 첫 로그인은 Immich에서 0.55초, Ente에서 5.73초가 걸렸습니다. 두 앱 모두 실제로는 열린 보관함을 1초 이내에 다시 불러왔으므로, 일상적인 작업 대신 첫 로그인으로 측정했습니다."
+    },
+    "cmp:google-photos:trial.method": {
+      "h": "67ba25901824",
+      "t": "두 셀프호스팅 웹 앱을 같은 Linux 컴퓨터에서 Chromium으로 한 번에 하나씩 실행했습니다. 사진 13장에서 날짜와 이름을 바꿔 서로 다른 파일 4,200개를 만들었습니다. 각 업로드 후 300개 미리 보기를 모두 즉시 확인하고, 준비될 때까지 10초마다 확인했습니다. 로그인은 첫 화면이 선명해질 때까지 측정했습니다. 두 앱 모두 ZIP 파일 하나를 반환했습니다. 측정 후 모든 원본을 바이트 단위로 확인했습니다. Ente의 측정 시간에는 암호화와 복호화가 포함됩니다. 선택 사항인 도시 목록은 오프라인 상태에서는 불러올 수 없었습니다. 이전 연습에서는 Ente의 기본 제한으로 한 배치에 520개 파일 중 400개까지만 허용되었습니다. 제한은 변경하지 않고 300개 단위 배치로 사용했습니다. 휴대폰 백업, 인터넷 연결, Google Photos는 테스트하지 않았습니다. 1차 측정에서는 Immich가 먼저, 2차와 4차 측정에서는 Ente가 먼저 실행됐습니다. Ente에서 두 프레임이 순서가 바뀐 채 도착했고 재시도 한 번에서도 같은 문제가 발생해, 두 앱 모두 3차 측정을 제외했습니다. 4차 측정으로 대체했습니다. 프로세서 측정값에는 앱 자체의 사용량도 포함되므로 백그라운드 사용량을 따로 비교할 수 없었습니다."
+    },
+    "cmp:google-photos:trial.gn[Immich]": {
+      "h": "f668a8c46b35",
+      "t": "셀프호스팅 웹 앱을 한 대의 Linux 컴퓨터에서 측정했습니다. 새 브라우저에서의 첫 로그인에는 선명한 미리 보기가 준비될 때까지 기다리는 시간이 포함됩니다. Ente는 브라우저에서 사진을 암호화하고 복호화합니다."
+    },
+    "cmp:google-photos:trial.gn[Ente Photos]": {
+      "h": "f668a8c46b35",
+      "t": "셀프호스팅 웹 앱을 한 대의 Linux 컴퓨터에서 측정했습니다. 새 브라우저에서의 첫 로그인에는 선명한 미리 보기가 준비될 때까지 기다리는 시간이 포함됩니다. Ente는 브라우저에서 사진을 암호화하고 복호화합니다."
+    },
+    "alt:google-photos:app:immich.rev.clip.alt": {
+      "h": "eff54c48bc1d",
+      "t": "사진 13장이 그리드로 표시된 Immich의 Landscapes 앨범. 첫 번째 사진인 녹색 해안 위의 흰 집들을 전체 화면으로 열고, 어스름한 계곡과 안개 낀 황야로 넘어간 뒤 그리드로 돌아옵니다."
     }
   }
 }

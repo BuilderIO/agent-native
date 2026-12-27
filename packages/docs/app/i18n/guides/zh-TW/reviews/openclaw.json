@@ -25,8 +25,8 @@
       "t": "**OpenClaw 可以將成果保存在對話旁邊。**在它的發票範例中，您可以對照自己的需求，檢查客戶清單和圖表。"
     },
     "rev:openclaw:result": {
-      "h": "cbd7d2fbab1b",
-      "t": "Manus 會在製作的檔案旁邊顯示完成的影片。製作投影片和網站時，它也提供編輯器，讓您自行修改。"
+      "h": "b627a4f45cfa",
+      "t": "Manus 也會把完成檔案放在任務旁邊，並提供編輯器讓你自行更改簡報和網站。"
     },
     "rev:openclaw:snag": {
       "h": "e666a1007ce8",
@@ -45,8 +45,8 @@
       "t": "**如果您想自行管理定期工作，請選擇完整版本的 OpenClaw。**先試用一項例行工作，確認費用後再新增其他工作。\n\n**如果您需要在筆電休眠時繼續執行工作，而且沒有其他電腦可以保持開機，請繼續使用 Manus。**Manus 會在雲端執行這些工作。"
     },
     "rev:openclaw:feedback": {
-      "h": "c82eea3608d0",
-      "t": "功能表參考了兩家廠商的文件，以及 Agent-Native 版 OpenClaw 公開的設定。發票和旅行對話範例來自 OpenClaw。Manus 的圖片則取自其指南和部落格。"
+      "h": "39d7f9a65e2e",
+      "t": "功能表參考了兩家廠商的文件，以及 Agent-Native 版 OpenClaw 的公開設定。發票和旅行的聊天內容是 OpenClaw 的範例。Manus 的圖片來自其指南。"
     },
     "rev:openclaw:activity": {
       "h": "3f78e3363905",
@@ -92,17 +92,13 @@
       "h": "a14abee8aca8",
       "t": "OpenClaw 畫面：左側是逾期發票的聊天內容，右側是包含圖表和客戶清單的儀表板"
     },
-    "rev:openclaw:slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw 畫面：左側是逾期發票的聊天內容，右側是包含圖表和客戶清單的儀表板"
-    },
     "rev:openclaw:method[0][0]": {
       "h": "468ae623f73c",
       "t": "OpenClaw 在排程和聊天應用程式兩項功能各得一半分數，因為我們提供的版本會停用這兩項功能。"
     },
     "rev:openclaw:method[1][0]": {
-      "h": "0aa2e3a8e15e",
-      "t": "9to5Mac 報導 Manus 桌面版於 2026 年 3 月 17 日推出。Homebrew 記錄了 5 月至 11 月的更新。我們無法確認另外四個月的資料，因此未評定「開發」分數。"
+      "h": "dff7fb960afc",
+      "t": "Manus 的部落格和 Homebrew 顯示，12 個月中有至少 11 個月都有更新。我們無法確認一月的更新是否送達所有人。"
     },
     "rev:openclaw:method[2][0]": {
       "h": "650742775936",
@@ -213,8 +209,8 @@
       "t": "完整版可以排程定期工作，並將結果傳送到聊天；**Agent-Native 版本則會停用排程。**Manus 免費方案包含兩個排程。"
     },
     "rev:openclaw:story:schedules.b[1].img[0].alt": {
-      "h": "1c81b2cfd8ba",
-      "t": "Manus 自動化畫面，提供排程、觸發式任務和進階自動化選項"
+      "h": "52395d45a112",
+      "t": "OpenClaw 每週望遠鏡新聞自動化，排程在週一早上執行並傳送到聊天，目前尚未有活動"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
       "h": "2badb642bff2",
@@ -260,17 +256,13 @@
       "h": "54337547e17a",
       "t": "使用 Full access 時，助理可以變更檔案並執行指令，不必先詢問。**選擇「Read only」，即可限制檔案工具只能讀取，不能編輯。**"
     },
-    "rev:openclaw:story:permissions.b[1].t[0]": {
+    "rev:openclaw:story:permissions.b[2].t[0]": {
       "h": "015a8f7e7083",
       "t": "**「詢問我」仍允許進行部分變更。**它可以編輯工作資料夾中的檔案，也可以執行您先前已允許的指令。"
     },
-    "rev:openclaw:story:permissions.b[2].t[0]": {
+    "rev:openclaw:story:permissions.b[3].t[0]": {
       "h": "c3438ddd3881",
       "t": "請另外檢查排程工作。有位使用者表示，助理在幾分鐘內就把行銷預算花在購買假追蹤者上。"
-    },
-    "rev:openclaw:story:permissions.b[3].t[0]": {
-      "h": "714ea77ed8f0",
-      "t": "我們無法確認當時啟用了哪些權限。"
     },
     "rev:openclaw:story:permissions.credit[0]": {
       "h": "949b2bad4e06",
@@ -313,8 +305,8 @@
       "t": "簡單的指示很適合做為起點。如果某個步驟會呼叫只有 Manus 才有的工具，您就需要改寫它。"
     },
     "rev:openclaw:story:skills.b[2].img[0].alt": {
-      "h": "e620d33fb7e1",
-      "t": "Manus 技能頁面，選單中提供「Build with Manus」、「Upload a skill」、「Add from official」和「Import from GitHub」"
+      "h": "48fece188d19",
+      "t": "OpenClaw Skills 頁面，顯示已安裝的 58 項技能，以及整合、自動化和研究等分類"
     },
     "rev:openclaw:story:skills.b[3].t[0]": {
       "h": "2958d85eec79",
@@ -451,14 +443,6 @@
     "gr:reviews/openclaw:Manus:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "尚未測試"
-    },
-    "gr:reviews/openclaw:Manus:Development.s": {
-      "h": "76616b6aff40",
-      "t": "9to5Mac 報導了 3 月的桌面版推出消息，Homebrew 則列出 5 月到 11 月的更新。我們無法查證另外四個月的情況。"
-    },
-    "gr:reviews/openclaw:Manus:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
     },
     "gr:reviews/openclaw:Manus:Performance.s": {
       "h": "0c259b1045f5",
@@ -663,6 +647,62 @@
     "rev:openclaw:note:other-models": {
       "h": "2425a6749981",
       "t": "在 Manus 中，您可以加入自己的開發者金鑰，目前仍處於 beta。在 OpenClaw 中，您可以自行選擇模型。"
+    },
+    "hl:openclaw[0].text": {
+      "h": "925ec93ae9ad",
+      "t": "它為我們 WhatsApp 群組中的每個人張貼了每日行程，並處理了我作為負責訂「朋友群」旅行的人最討厭的所有「雜事」。"
+    },
+    "hl:openclaw[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openclaw[1].text": {
+      "h": "4566d9f1579d",
+      "t": "我用 OpenClaw 機器人大約一個月了，一直相當滿意。"
+    },
+    "hl:openclaw[1].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, March 2026"
+    },
+    "hl:openclaw[2].text": {
+      "h": "2ea6dfc9f9f5",
+      "t": "主要來說，它就是我透過 WhatsApp 存取的主要日常 LLM，但記憶不是鎖在特定廠商那裡，而是存放在版本控制中，讓我可以讀取和編輯。"
+    },
+    "hl:openclaw[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openclaw[3].text": {
+      "h": "8acc02fc683e",
+      "t": "有時在 openclaw 裡跟模型搏鬥令人疲憊。你選的主要模型是智慧與成本之間的平衡。大部分時間平衡得不錯，直到失衡為止。"
+    },
+    "hl:openclaw[3].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, March 2026"
+    },
+    "hl:openclaw[4].text": {
+      "h": "e619becf9268",
+      "t": "嗯，我還是想用它，但我第一次試 openclaw + opus 的那天，花了我約 ~$500…"
+    },
+    "hl:openclaw[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:openclaw:story:schedules.b[1].img[1].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Manus 自動化畫面，提供排程、觸發式任務和進階自動化選項"
+    },
+    "rev:openclaw:story:permissions.b[4].t[0]": {
+      "h": "714ea77ed8f0",
+      "t": "我們無法確認當時啟用了哪些權限。"
+    },
+    "rev:openclaw:story:skills.b[2].img[1].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Manus 技能頁面，選單中有 Build with Manus、Upload a skill、Add from official 和 Import from GitHub"
+    },
+    "rev:openclaw:story:permissions.b[1].img[0].alt": {
+      "h": "e66b8c6dd726",
+      "t": "OpenClaw 權限選單，提供 Agent default、Read only、Ask me、Auto-review 和 Full access 選項"
     }
   }
 }

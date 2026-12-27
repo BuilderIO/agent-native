@@ -85,8 +85,8 @@
       "t": "**检查粘贴和导出的内容。** 我们粘贴到表格中的两行制表符分隔文本被放进了一个单元格。我们在 Linux 上保存的一个网页中，有个图片链接指向了自己的电脑。"
     },
     "rev:marktext:win.alt": {
-      "h": "163160b985a6",
-      "t": "MarkText 打开了文件夹搜索。它在侧边列出四个文件中包含单词 light 的匹配项，旁边是打开的页面"
+      "h": "47c83d55badd",
+      "t": "MarkText 使用深色主题，三个文件在标签页中打开，Passage report 页面旁边是它的目录"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",
@@ -117,8 +117,8 @@
       "t": "我们让 AI 模型评估了截图。第一轮结束后，我们确定了如何处理这些图片、设置和标记，然后让其他 AI 模型重新评估受影响文件在 MarkText 和 Typora 中的显示，且不提供此前的结果。对于 MarkText 保存后再用 Typora 打开的副本，我们只统计发生变化的内容。"
     },
     "rev:marktext:method[5][0]": {
-      "h": "916c8784e192",
-      "t": "我们没有亲自测试 PDF 或 Word 文档，也没有拖动表格行。关于 PDF 的说明来自 MarkText 指南。拼写检查没有标出我们写错的两个词，我们也没能弄清原因，因此请先在自己的电脑上试用，再决定是否依赖它。"
+      "h": "587976810b19",
+      "t": "我们没有自己测试 Word 文档的结果。在一次单独的 MarkText 0.24.0 Linux 测试中，我们把一个表格行向上移动并拖回原位，但没有测试拖动列。对于 PDF，我们对从测试书籍创建 PDF 的时间进行了计时，并检查了生成的文件是否保留了每一个字母，但没有评判 PDF 的外观。拼写检查没有标记出我们两处拼写错误中的任何一处，我们也无法找出原因，所以在依赖它之前，请先在你自己的电脑上试用。"
     },
     "rev:marktext:method[6][0]": {
       "h": "bd7ed6060681",
@@ -181,8 +181,8 @@
       "t": "MarkText 可以不显示符号来编辑表格吗？"
     },
     "rev:marktext:story:tables-in-marktext.body": {
-      "h": "8595e2ddfafc",
-      "t": "**自己创建的表格可以，粘贴进来的表格则不太行。** 您可以选择表格尺寸并直接在单元格中输入，无需显示 Markdown 符号，还可以拖动行和列调整顺序。\n\n粘贴的制表符分隔文本可能会落在一个单元格里，因此请先检查粘贴的表格再使用。Typora 也支持选择表格尺寸并在单元格中输入，所以表格并不是切换应用的理由。"
+      "h": "43af9f52d113",
+      "t": "**自己创建的表格可以，粘贴的表格则不那么行。** 你可以直接在单元格中选择表格的大小和类型，不会显示 Markdown 符号，还可以把行和列拖到新的顺序。对于行，请把鼠标悬停在表格右边缘外侧，短暂按住那里的手柄，然后拖动。在我们的 Linux 测试中，这样就把 Menu cards 行移到了 Poster run 上方，又移了回去。\n\n粘贴的制表符分隔文本可能落入单个单元格，所以在依赖粘贴的表格之前请先检查。Typora 也允许你在单元格中选择大小和类型，所以表格不是更换应用的理由。"
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
       "h": "4370243a0f26",
@@ -353,8 +353,8 @@
       "t": "有人在这两款应用中都提出过这个需求，目前请求仍未解决。"
     },
     "rev:marktext:note:daily-count": {
-      "h": "26910e488abf",
-      "t": "两款应用都会统计文档字数。我们在 MarkText 的代码中没有找到每日字数统计。Typora 的指南没有提到这一功能，而且它的代码不公开，因此我们无法排除它有此功能的可能。"
+      "h": "a8cc39ca9e80",
+      "t": "两者都统计文档中的字词。我们在 MarkText 代码中没有找到每日总计，Typora 本身也没有内置：其指南仅列出了文档计数。其厂商的 Writing Stats 插件可以统计你每天写下的字词，但需要 Typora 2.0 beta。"
     },
     "rev:marktext:note:format-in-place": {
       "h": "7b0fef41cb4a",
@@ -487,6 +487,18 @@
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "我们的计时方式及每轮运行记录"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "在Linux上运行的MarkText 0.24.0的原创屏幕录制，内容为一家虚构印刷店的表格。"
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "在MarkText中，右侧边缘的手柄将Menu cards移动到Poster run上方并再移回，Bluefin Cafe和120份打印件跟随该行。"
+    },
+    "rev:marktext:story:folders-in-marktext.img[0].alt": {
+      "h": "29263ef0b13e",
+      "t": "MarkText 打开了文件夹搜索。它在侧边列出四个文件中包含单词 light 的匹配项，旁边是打开的页面 Beacon log"
     }
   }
 }

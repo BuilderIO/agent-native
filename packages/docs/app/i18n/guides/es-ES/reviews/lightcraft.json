@@ -25,12 +25,12 @@
       "t": "¿Qué tal es LightCraft frente a Lightroom?"
     },
     "rev:lightcraft:body": {
-      "h": "3a1658eb720b",
-      "t": "**Los usuarios de Lightroom reconocerán el orden de los controles de luz, color, efectos y detalle.** La app para Mac todavía está en fase alfa, así que guarda una segunda copia de todo lo que no puedas volver a fotografiar."
+      "h": "38aff45384d6",
+      "t": "En ambas aplicaciones, **la tira de película está debajo de la foto y los controles deslizantes están a la derecha**. La aplicación para Mac sigue en alfa, así que guarda una segunda copia de todo lo que no puedas volver a fotografiar."
     },
     "rev:lightcraft:result": {
-      "h": "e055f7e011de",
-      "t": "En el Mac, las valoraciones con estrellas se conservaron tras reiniciar y se incluyeron en el JPEG exportado."
+      "h": "591a5a54cff0",
+      "t": "En el Mac, nuestras valoraciones con estrellas sobrevivieron a un reinicio y se mantuvieron en el JPEG exportado."
     },
     "rev:lightcraft:snag": {
       "h": "b69f3987a657",
@@ -93,32 +93,24 @@
       "t": "Un páramo púrpura y brumoso al amanecer en LightCraft para Mac, con miniaturas debajo y controles deslizantes de luz y color a la derecha"
     },
     "rev:lightcraft:slides[0].alt": {
-      "h": "2b9bfa61bf7e",
-      "t": "Un bodegón oscuro de fruta y vino en LightCraft. Un óvalo brillante se desplaza desde la copa y la manzana cortada hasta las uvas y luego vuelve."
-    },
-    "rev:lightcraft:slides[0].clip.alt": {
-      "h": "2b9bfa61bf7e",
-      "t": "Un bodegón oscuro de fruta y vino en LightCraft. Un óvalo brillante se desplaza desde la copa y la manzana cortada hasta las uvas y luego vuelve."
+      "h": "413757304d04",
+      "t": "Un brezal púrpura con niebla al amanecer en LightCraft para Mac, con miniaturas debajo y controles deslizantes de luz y color a la derecha"
     },
     "rev:lightcraft:slides[1].alt": {
-      "h": "74cc23636793",
-      "t": "Dos fotos de un páramo al amanecer, una al lado de la otra en LightCraft, con estrellas debajo de cada una"
+      "h": "2b9bfa61bf7e",
+      "t": "Una naturaleza muerta oscura de fruta y vino en LightCraft. Un óvalo brillante se mueve desde la copa y la manzana cortada hasta las uvas y luego vuelve."
     },
     "rev:lightcraft:slides[2].alt": {
-      "h": "bc8fb765869e",
-      "t": "Un faro blanco, una casa de madera y un árbol azotado por el viento junto al mar en LightCraft. Un degradado baja por la foto y la oscurece desde el cielo hasta la valla, y luego vuelve a subir."
-    },
-    "rev:lightcraft:slides[2].clip.alt": {
-      "h": "bc8fb765869e",
-      "t": "Un faro blanco, una casa de madera y un árbol azotado por el viento junto al mar en LightCraft. Un degradado baja por la foto y la oscurece desde el cielo hasta la valla, y luego vuelve a subir."
+      "h": "74cc23636793",
+      "t": "Dos fotos del amanecer de un brezal una junto a la otra en LightCraft con estrellas debajo de cada una"
     },
     "rev:lightcraft:slides[3].alt": {
-      "h": "e0cd53414bd6",
-      "t": "LightCraft con su paisaje de muestra LC01347 integrado abierto. Al arrastrar el control deslizante Exposure de 0.00 a +2.34, la imagen se aclara y el histograma se desplaza a la derecha. Después, al hacer doble clic en el control deslizante, Exposure vuelve a 0.00."
+      "h": "bc8fb765869e",
+      "t": "Un faro blanco, una casa de madera y un árbol azotado por el viento junto al mar en LightCraft. Un degradado se desplaza hacia abajo por la foto y la oscurece desde el cielo hasta la valla, y luego vuelve a subir."
     },
     "rev:lightcraft:slides[3].clip.alt": {
-      "h": "e0cd53414bd6",
-      "t": "LightCraft con su paisaje de muestra LC01347 integrado abierto. Al arrastrar el control deslizante Exposure de 0.00 a +2.34, la imagen se aclara y el histograma se desplaza a la derecha. Después, al hacer doble clic en el control deslizante, Exposure vuelve a 0.00."
+      "h": "bc8fb765869e",
+      "t": "Un faro blanco, una casa de madera y un árbol azotado por el viento junto al mar en LightCraft. Un degradado se desplaza hacia abajo por la foto y la oscurece desde el cielo hasta la valla, y luego vuelve a subir."
     },
     "rev:lightcraft:clip.alt": {
       "h": "4b54470b166b",
@@ -257,8 +249,8 @@
       "t": "¿Puedes corregir una parte de una foto en LightCraft?"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "16a6c6ea181d",
-      "t": "**Un degradado va bien para el cielo.** La superposición roja muestra dónde se desvanece el efecto antes de llegar al suelo.\n\n**Comprueba las máscaras automáticas antes de aplicarlas.** La app web de LightCraft incluyó parte de las montañas al seleccionar el cielo sobre un lago.\n\nLightroom puede seleccionar el pelo o la piel de una persona. En LightCraft tendrías que pintar esas zonas a mano, lo que lleva tiempo en una sesión completa."
+      "h": "6f40c79f151a",
+      "t": "**Puedes oscurecer el cielo sin oscurecer el suelo.** La superposición roja muestra dónde se desvanece el degradado.\n\nComprueba las máscaras automáticas antes de aplicarlas. La aplicación web de LightCraft incluyó parte de las montañas cuando seleccionamos el cielo sobre un lago.\n\nLightroom puede seleccionar el pelo o la piel de una persona. En LightCraft tendrías que pintar esas zonas a mano, lo que lleva tiempo en una sesión completa."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -707,6 +699,30 @@
     "rev:lightcraft:note:edit-on-a-phone": {
       "h": "1d0009be8ba5",
       "t": "Lightroom tiene aplicaciones para iPhone, iPad y Android. LightCraft es para ordenadores."
+    },
+    "rev:lightcraft:slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "Agencia Espacial Europea, NASA y J. Hester (Arizona State University)"
+    },
+    "rev:lightcraft:slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:slides[1].clip.alt": {
+      "h": "2b9bfa61bf7e",
+      "t": "Una naturaleza muerta oscura de fruta y vino en LightCraft. Un óvalo brillante se mueve desde la copa y la manzana cortada hasta las uvas y luego vuelve."
+    },
+    "rev:lightcraft:slides[4].alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft con su paisaje de muestra LC01347 incorporado abierto. Arrastrar el control deslizante Exposure de 0.00 a +2.34 aclara la imagen y desplaza el histograma a la derecha, y luego hacer doble clic en el control deslizante restablece Exposure a 0.00."
+    },
+    "rev:lightcraft:slides[4].clip.alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft con su paisaje de muestra LC01347 incorporado abierto. Arrastrar el control deslizante Exposure de 0.00 a +2.34 aclara la imagen y desplaza el histograma a la derecha, y luego hacer doble clic en el control deslizante restablece Exposure a 0.00."
     }
   }
 }

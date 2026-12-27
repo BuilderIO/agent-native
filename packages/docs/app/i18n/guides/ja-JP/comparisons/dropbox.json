@@ -601,8 +601,8 @@
       "t": "Syncthing：他の開発者が作っています。Nextcloud：Android アプリを開発していますが、マニュアルによると、Android での双方向同期はまだ完全には実装されていません。Google Drive：Android アプリを開発しています。"
     },
     "cmp:dropbox:row:straight-across-your-home-or-office-network.note": {
-      "h": "e0e6cd250639",
-      "t": "Dropbox：Dropbox が推奨する Mac 版にはありません。Nextcloud：パソコンはサーバーと同期し、パソコン同士で直接同期することはありません。自宅のサーバーを使えば、転送を自宅のネットワーク内にとどめられます。Google Drive がネットワーク内のパソコン間で直接同期するかどうかは確認できませんでした。"
+      "h": "99b8bba6c443",
+      "t": "Dropbox：Dropbox が推奨する Mac 版には含まれていません。Nextcloud：コンピューターはサーバーと同期し、互いに直接同期しません。自宅サーバーによりそれらの転送はネットワーク内に留まります。Google Drive は各コンピューターを Google のクラウドと同期するため、1つのネットワーク上の2台のコンピューターも Google のサーバーを経由します。"
     },
     "cmp:dropbox:row:no-storage-limit.note": {
       "h": "e64b4fe54bf9",

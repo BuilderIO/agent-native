@@ -145,8 +145,8 @@
       "t": "Thunderbird Microsoft 365 账户设置"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "c8276d2c6df9",
-      "t": "MailCraft 是一款免费开源的邮件和日历应用。您可以在“应用和模组”中体验它的经典 Outlook 布局。\n\n要连接自己的邮箱，请从 MailCraft 下载桌面应用。"
+      "h": "d6cc6cbf9cca",
+      "t": "MailCraft 是一款免费的开源邮件和日历应用。你可以在 Apps & Mods 中体验它经典的 Outlook 布局。在 Mac 上，Get 会构建 Mac 版。\n\n如需连接你自己的邮箱，请从 MailCraft 下载桌面应用并自行核查；我们尚未在 Mac 版中测试过真实账户。"
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
@@ -289,8 +289,8 @@
       "t": "请保留原始 .pst 文件，直到确认副本无误，并且**在依赖工作帐户前先测试邮件发送功能**。"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "3d56ce53e34a",
-      "t": "我们没试过 MailCraft 桌面应用的 .pst 导入。Agent-Native 版打开示例收件箱；导入你自己的 .pst 需要桌面应用。"
+      "h": "0522e5c60099",
+      "t": "我们还没有尝试 MailCraft 桌面版的 .pst 导入。浏览器版会打开一个示例收件箱；要导入你自己的 .pst 文件，需要桌面应用。"
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -377,8 +377,8 @@
       "t": "如果您想用一款免费应用管理多个帐户的邮件和日历，**可以先试试 Thunderbird**。\n\n如果您怀念经典 Outlook，或需要打开旧的 .pst 文件，**可以试试 MailCraft 桌面应用**，并在试用期间继续保留 Outlook。\n\n如果雇主不允许使用其他邮件应用，请继续使用 Outlook。"
     },
     "cmp:outlook:method": {
-      "h": "c08876f2f34e",
-      "t": "我们对照了 Microsoft 的帮助页面、MailCraft 的文档、发行说明和已知问题列表。对于 Outlook for Mac 16.118，我们在应用文件中核对了英文菜单命令和账户选项。我们没有连接邮箱、发送邮件或预订会议室。在 Agent-Native 版本 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 提示浏览器无法导入该文件。我们没有选择文件或连接账户。关于登录、发送邮件和安排会议的信息来自文档和用户反馈。Thunderbird 的信息来自其开发者在当前稳定版中的代码。为了查看界面截图，我们在 Linux 上打开了 Thunderbird 153.9 长期支持版，并使用虚构邮件和活动。我们没有连接账户，也没有在那里测试其功能。我们分别在 Linux 上测试了这两款免费应用。功能对比不包括邮件搜索或附件功能。"
+      "h": "b18ffec51245",
+      "t": "我们将 Microsoft 的帮助页面与 MailCraft 的文档、发行说明和已知缺口列表进行了比较。针对 Outlook for Mac 16.118，我们检查了应用文件中的英文菜单命令和帐户选项。我们未连接邮箱、发送消息或预订会议室。在浏览器版 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 表示浏览器无法导入该文件。我们未选择文件，也未连接帐户。对于登录、发送邮件和安排会议，我们依赖文档和用户报告。Thunderbird 的答复来自其制作者在当前稳定版本中的代码。为配图，我们在 Linux 上使用虚构的邮件和日程事件打开了 Thunderbird 153.9，即其长期版本。我们未在其中连接帐户或测试其功能。我们在 Linux 上分别对两个免费应用计时。功能对比不包括搜索邮件或附加文件。"
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -401,8 +401,8 @@
       "t": "在 Mac 上，Outlook 可以在您指定的时间将邮件移回收件箱。MailCraft 目前还没有稍后提醒按钮，不过您可以为邮件设置提醒。我们没有在 Thunderbird 中找到邮件稍后提醒功能。您可以将邮件归档，或将其保留为未读。"
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "85ea2e968b11",
-      "t": "Outlook for Mac 将此功能称为“安排发送”。MailCraft 会将邮件保存在您的电脑上，直到预定发送时间。如果到时应用已关闭，邮件会在您下次打开 MailCraft 时延迟发出。Thunderbird 的“稍后发送”会将邮件保存起来以便稍后发送，而不是立即发送。我们在内置应用中没有找到选择具体发送时间的选项。"
+      "h": "8b78d209106a",
+      "t": "Outlook for Mac 将此功能称为 Schedule Send。MailCraft 会把邮件留在你的电脑上，直到发送时间到。如果届时应用已关闭，邮件就会延迟发，到你下次打开 MailCraft 时才会发出。Thunderbird 的 Send Later 会把邮件保存起来稍后发送，而不是立即发送。我们在这里的浏览器版中没有找到可自选时间的选项。"
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",
@@ -425,12 +425,12 @@
       "t": "Outlook for Mac 支持使用证书进行 S/MIME 加密。MailCraft 桌面应用可以对邮件进行签名和加密，但目前无法打开或保存加密邮件中的附件。Thunderbird 可以对邮件进行签名和加密，但您需要先设置自己的密钥或证书。"
     },
     "cmp:outlook:row:pst.note": {
-      "h": "105adee04cda",
-      "t": "Outlook for Mac 提供了导入 Windows .pst 存档的命令。MailCraft 桌面应用可以导入文件，但无法保存为 .pst 文件。Agent-Native 版本无法导入该文件。Thunderbird 需要在同一台 Windows 电脑上通过 Outlook 导入。.pst 文件本身并不足够。"
+      "h": "dfa910bc614e",
+      "t": "Outlook for Mac 为 Windows 的 .pst 存档提供了导入命令。MailCraft 的桌面应用可以导入该文件，但不能保存此类文件。这里的浏览器版无法导入。Thunderbird 通过同一台 Windows 电脑上的 Outlook 本身导入。仅凭一个 .pst 文件是不够的。"
     },
     "cmp:outlook:row:m365.note": {
-      "h": "86cff8cd373b",
-      "t": "MailCraft 桌面应用能连它，不过你公司可能要先批准。Agent-Native 版连不了。你可以在 Thunderbird 里设置 Microsoft 365 账户。我们未确认发送是否行，所以靠它工作前先检查。"
+      "h": "0a52dcf350be",
+      "t": "MailCraft 的桌面应用可以连接该账户，不过你的公司可能需要先批准。浏览器版无法连接。你可以在 Thunderbird 中设置 Microsoft 365 账户。我们尚未确认发送功能是否正常，所以在把它用于工作之前，请先核查这一点。"
     },
     "cmp:outlook:row:outlook-com.note": {
       "h": "dbd2374a1458",
@@ -513,12 +513,12 @@
       "t": "2026 年 12 月 26 日，我们在同一台 Linux 虚拟电脑（8 个处理器核心、Ubuntu 24.04、无实体屏幕）上运行了 MailCraft 0.19.0 和 Thunderbird 162.0。两款应用都使用了相同的 100,000 封虚构邮件，没有连接账户或邮件服务器。我们测试的是 MailCraft 桌面应用，而不是通过 Get 安装的网页版。每款应用轮流完成每项任务三次，并取中间值。每项任务允许用时 0.1 秒，且不扣分。MailCraft 自行导入了邮件。对于 Thunderbird，我们将邮件文件放进一个空订阅源条目对应的本地文件夹。Thunderbird 的完整搜索不支持这类文件夹，因此我们使用了 Quick Filter，它会搜索当前打开的文件夹。每次计时从最后一次点击或粘贴开始，直到邮件列表停止变化。看到一次 Thunderbird 的用时后，我们增加了这条规则。只计算结果首次出现前的时间，字母等级也相同。我们根据间隔 0.05 秒拍摄的画面进行测量，因此 MailCraft 打开文件夹用时 0.05 秒，只表示它在下一张画面出现时已经准备就绪。我们没有在 Mac 或 Windows 上测试这两款应用，也没有连接实际账户或在下载邮件时进行测试。"
     },
     "cmp:outlook:trial.gn[MailCraft]": {
-      "h": "9dba5c1cde26",
-      "t": "我们在 Linux 上测试了 MailCraft 桌面应用，而不是通过 Get 安装的网页版。它的评分仅与 Thunderbird 在包含 100,000 封虚构邮件的文件夹中的表现进行比较。"
+      "h": "cac83bd421fe",
+      "t": "我们在 Linux 上只把 MailCraft 和 Thunderbird 彼此对比计时，用的是本地文件夹中 100,000 封虚构邮件。我们计时的是 MailCraft 的桌面应用，不是 Get 安装的网页版。Thunderbird 的搜索是它的 Quick Filter。如果只计到结果首次出现，Thunderbird 仍然会得到 D 级。"
     },
     "cmp:outlook:trial.gn[Thunderbird]": {
-      "h": "6f1bc2d04965",
-      "t": "我们在 Linux 上测试了 Thunderbird，并仅与 MailCraft 在包含 100,000 封虚构邮件的本地文件夹中的表现进行比较。搜索时使用了 Quick Filter。即使只计算结果首次出现前的时间，Thunderbird 的等级仍为 D。"
+      "h": "cac83bd421fe",
+      "t": "我们在 Linux 上只把 MailCraft 和 Thunderbird 彼此对比计时，用的是本地文件夹中 100,000 封虚构邮件。我们计时的是 MailCraft 的桌面应用，不是 Get 安装的网页版。Thunderbird 的搜索是它的 Quick Filter。如果只计到结果首次出现，Thunderbird 仍然会得到 D 级。"
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",
@@ -561,8 +561,8 @@
       "t": "Agent-Native 版 MailCraft 能与我的电子邮件配合使用吗？"
     },
     "cmp:outlook:qa[3][1]": {
-      "h": "2825e4b222b2",
-      "t": "**它可以打开示例邮件，也能读取您保存在这台电脑上的邮件。** 您可以导入本地 .eml 或 .mbox 文件，在这里阅读。它无法连接到实时收件箱、发送或接收邮件，也无法打开 .pst 文件；如需使用实时帐户，请下载免费的 MailCraft 桌面应用。"
+      "h": "4108cf6a0478",
+      "t": "**它会打开示例邮件，还能读取你保存在这台电脑上的邮件。** 你可以导入本地的 .eml 或 .mbox 文件在这里阅读。它无法连接实时收件箱、发送或接收邮件，也无法打开 .pst 文件。在 Mac 上，Get 会构建 Mac 版；我们尚未在其中测试过真实账户，所以如需使用实时账户，请自行下载免费的桌面应用核查。"
     },
     "cmp:outlook:qa[3][2]": {
       "h": "b41f2610de6c",

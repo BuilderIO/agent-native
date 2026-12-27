@@ -142,6 +142,30 @@ it("finds the four public Agent-Native apps in Store search", () => {
   ]);
 });
 
+it("opens the Hex dictation listing and keeps the publisher and guide links", () => {
+  const result = loadApp("hex");
+  if (!("app" in result)) throw new Error("Missing Hex listing");
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={result.app} />
+    </MemoryRouter>,
+  );
+  const links = Array.from(container.querySelectorAll("a"), (a) =>
+    a.getAttribute("href"),
+  );
+  expect(links).toEqual(
+    expect.arrayContaining([
+      "/download/#store=app/hex",
+      "https://github.com/anomalyco/hex",
+      "/apps/alternatives/wispr-flow/",
+    ]),
+  );
+  // oracle-change: The Mac first-open check measured the speech model files.
+  expect(container.textContent).toContain(
+    "On our Mac, Hex automatically downloaded about 733 MB of speech model files the first time we opened it.",
+  );
+});
+
 it.each([
   ["mail", "mail-priority-inbox"],
   ["calendar", "calendar-conflict-preview"],

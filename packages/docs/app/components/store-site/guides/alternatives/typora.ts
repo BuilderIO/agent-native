@@ -1,3 +1,4 @@
+import { zettlrSearchClip } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -154,7 +155,7 @@ export const typoraAlternatives: AlternativesGuide = {
     },
     zettlr: {
       intro:
-        "Zettlr is a free Markdown editor for **writing with sources, footnotes and deadlines**.",
+        "Zettlr is a free Markdown editor for **writing with sources, footnotes and deadlines**. Search across all files lists every match in your chapters, and picking a result opens that chapter at the match.",
       slides: [
         {
           src: "/store-preview/guides/typora/intro-zettlr.webp",
@@ -170,6 +171,7 @@ export const typoraAlternatives: AlternativesGuide = {
         },
       ],
       review: {
+        clip: zettlrSearchClip,
         intro:
           "Zettlr is **the stronger choice for theses, books and cited work**, though it takes more setup and leaves some Markdown symbols and tables looking like plain text.",
         good: [

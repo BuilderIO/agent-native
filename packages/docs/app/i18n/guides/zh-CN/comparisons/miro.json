@@ -173,8 +173,8 @@
       "t": "**每块白板存一个文件。** 免费版 Excalidraw 只在浏览器里保留一张图，清掉浏览器数据就可能把它删掉。Excalidraw 把在线文件夹放在 Plus 套餐里。"
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
-      "h": "abc72bf47e67",
-      "t": "**使用 Paste table 模组**，将电子表格单元格转换为 Agent-Native 中可编辑的表格。Excalidraw 仍将表格列在开发路线图上，因此不使用该模组的话，你需要在别处跟踪负责人和截止日期。"
+      "h": "312da7966dae",
+      "t": "**可编辑表格需要一个 mod。** 在 Agent-Native 里，用 Paste table 从电子表格导入负责人和截止日期。Excalidraw 在其路线图上列出了内置表格。"
     },
     "alt:miro:app:excalidraw.rev.q[0].text": {
       "h": "f9f1c28a823a",
@@ -361,36 +361,36 @@
       "t": "Excalidraw 关于迁移工具的套餐说明"
     },
     "alt:miro:compat.table.takeaway": {
-      "h": "e48288c3baa0",
-      "t": "只要还有东西需要移动，就把原件留在 Miro 里，并计划重建这块动态白板。"
+      "h": "5c1f59f0a80a",
+      "t": "只要你的团队还在编辑原稿，就把原稿留在 Miro 里。两种替代方案都没有列出导入整个 Miro 白板的方法。"
     },
     "alt:miro:compat.table.caption": {
-      "h": "952bad1e0ae2",
-      "t": "仅测试打开：我们在两款应用中测试了已发布的 .mmd 流程图，也就是 Miro 导出 Mermaid 图表时使用的格式。我们没有从 Miro 本身导出白板，也没有测试反向导入。普通 Miro 白板目前仍没有迁移工具。"
+      "h": "e180eaf4bf65",
+      "t": "两种评级都涵盖打开同一组 10 张已发布的流程图，这些流程图采用 Miro 为 Mermaid 图导出的 .mmd 格式。我们没有从 Miro 导出它们，也没有测试返回路径。"
     },
     "alt:miro:compat.table.col[0]": {
-      "h": "edbcf263ca62",
-      "t": "Miro 白板"
+      "h": "f1a1dbe53946",
+      "t": "Mermaid 流程图"
     },
     "alt:miro:compat.table.col[1]": {
       "h": "7ef84dcd839c",
       "t": "会遇到的情况"
     },
     "alt:miro:compat.table.row[0].c[0]": {
-      "h": "421cf21e99da",
-      "t": "可打开 Miro .mmd 流程图"
+      "h": "a9608e1a7e4c",
+      "t": "10 个中有 10 个可编辑"
     },
     "alt:miro:compat.table.row[0].c[1]": {
-      "h": "b1ab20914682",
-      "t": "Miro 会将 Mermaid 图表导出为 .mmd 文件。将其中的文本粘贴到 Excalidraw 的 Mermaid 工具中，再选择 Insert，即可生成可编辑的方框和箭头。我们测试的 10 个已发布 .mmd 流程图都能这样打开。"
+      "h": "57dcaa19628a",
+      "t": "把 .mmd 文件中的文本粘贴到 Excalidraw 的 Mermaid 工具里，即可得到可编辑的方框和箭头。"
     },
     "alt:miro:compat.table.row[1].c[0]": {
-      "h": "9ba6793284e7",
-      "t": "可打开 .mmd 文件"
+      "h": "55c3b16c903d",
+      "t": "10 个中有 10 个已显示"
     },
     "alt:miro:compat.table.row[1].c[1]": {
-      "h": "32691f8566e4",
-      "t": "使用 Open MMD file 打开 Miro 导出的 .mmd 文件，图表便会以可编辑文本的形式呈现。我们尝试的 10 个已发布 .mmd 流程图都能这样打开。通过链接打开后，每个人仍会得到**一份独立副本，只能自行修改**。"
+      "h": "ff18ed59c883",
+      "t": "打开 .mmd 文件并编辑文本来修改图。共享链接会让每个人都得到**一份单独的副本**。"
     },
     "orig:miro:plans": {
       "h": "c16180f45e9a",
@@ -417,8 +417,8 @@
       "t": "**Miro 提供最丰富的工作坊工具。**Excalidraw 适合一起涂画，Mermaid 则能让图表以文本形式保持可编辑。"
     },
     "cmp:miro:takeaway": {
-      "h": "71494d9b8f5b",
-      "t": "如果您主要是在小组中绘图、讲解和头脑风暴，可以切换到 Excalidraw。访客可以免费一起绘图。\n\n如果您的图表与代码或文档放在一起，而且经常变化，可以切换到 Mermaid Live Editor。\n\n如果您习惯先边想边说，再把内容写下来，可以两款都用。Excalidraw 可以打开 Mermaid 文本。\n\n**如果您会组织工作坊**、邀请很多访客，或维护整个团队都依赖的长期白板，请继续使用 Miro。Starter 及更高套餐包含计时器和投票功能。\n\n这里介绍的免费替代品无法同时提供 Miro 的工作坊工具、模板和其他应用连接功能。"
+      "h": "914570298978",
+      "t": "如果你主要在小组中涂鸦、讲解和头脑风暴，可以换到 Excalidraw。访客可以免费一起涂鸦。\n\n如果你的图应该放在代码或文档旁边并且经常变化，可以换到 Mermaid Live Editor。\n\n如果你已经有一张 Mermaid 流程图，把它的文本粘贴到 Excalidraw 里，这样小组就能一起重新排列方框。保留原文文本，因为对图稿的修改不会更新它。\n\n**如果你主持研讨会**、会邀请许多访客，或者保留整个团队都依赖的长期白板，就继续用 Miro。Starter 及更高套餐包含计时器和投票功能。\n\n这里的免费替代方案加起来也比不上 Miro 的工作坊工具、模板以及与其他应用的连接组合。"
     },
     "cmp:miro:method": {
       "h": "4b9827e0baf2",
@@ -664,21 +664,13 @@
       "h": "6731602c2a75",
       "t": "Miro 各套餐的全部内容"
     },
-    "gr:alternatives/miro:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "我们找到的带日期发布覆盖的是 Excalidraw 的绘图库和付费服务，免费网页应用没有带日期的记录。"
-    },
-    "gr:alternatives/miro:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "无带日期发布"
-    },
     "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "我们找不到与它所用的图表语言分开的、Mermaid Live Editor 本身的带日期发布。"
+      "h": "4fd1573def43",
+      "t": "我们确认了 Mermaid Live Editor 在七个月内有变化。我们无法确认编辑器本身在其他五个月内有更新。"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "无带日期发布"
+      "h": "5f1009f86533",
+      "t": "没有公开记录"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
       "h": "d40c2b15478e",
@@ -703,6 +695,10 @@
     "gr:alternatives/miro:Miro:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
+    },
+    "cmp:miro:speed[Excalidraw]": {
+      "h": "d6b324697c9f",
+      "t": "Excalidraw 的速度评级来自我们与 tldraw 进行的座位图测试。两款编辑器均在我们自有的测试页面中离线运行，每张图有 3,240 个座位。Miro 没有参与该测试。"
     }
   }
 }

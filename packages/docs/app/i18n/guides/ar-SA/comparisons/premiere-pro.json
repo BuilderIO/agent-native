@@ -140,10 +140,6 @@
       "h": "ec97d2b47e80",
       "t": "يظهر Kdenlive على Mac مع مقطع لغروب الشمس ومقطع لمنارة على مساري فيديو. يتحرك رأس التشغيل على امتداد الخط الزمني بينما يدور شعاع المنارة في المعاينة، ويتوقف، ثم يعود إلى موضعه الأول."
     },
-    "alt:premiere-pro:app:kdenlive.slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "alt:premiere-pro:app:kdenlive.slides[1].alt": {
       "h": "c66df5e9f252",
       "t": "Kdenlive مفتوح مع فيلم السفر في شمال النرويج"
@@ -163,14 +159,6 @@
     "alt:premiere-pro:app:kdenlive.slides[3].alt": {
       "h": "0cb422e6bed7",
       "t": "Kdenlive مع تسميات توضيحية على مشهد من Tears of Steel"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:kdenlive.rev.intro": {
       "h": "be3004a0acec",
@@ -901,8 +889,8 @@
       "t": "إعدادات التعرّف على الكلام في Shotcut"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "تسرد ملاحظات المطوّرين العامة من Adobe إصدارات Premiere الجديدة دون تواريخ إصدار، لذلك لا يمكننا احتساب تحديثاته الشهرية."
+      "h": "dc3402f52085",
+      "t": "أكدنا تحديثات Premiere Pro في خمسة أشهر: يناير وأبريل ويونيو وسبتمبر ونوفمبر 2026. ولم نجد تواريخ إصدار للشهور السبعة الأخرى."
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.st": {
       "h": "5f1009f86533",
@@ -947,6 +935,18 @@
     "cmp:premiere-pro:fb[2].miss": {
       "h": "90018ef24921",
       "t": "يبقى آخر مع DaVinci Resolve Studio لأن FilmCraft **ليس متقدماً بالقدر نفسه** مثل تطبيقه الشقيق PhotoCraft."
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "حصل FilmCraft على درجة السرعة الخاصة به في اختبارنا مع CapCut. لم يكن Premiere Pro مشاركاً في ذلك الاختبار. قمنا بقياس تطبيق Mac الخاص بـ FilmCraft، وليس نسخة الويب التي يثبتها Get. يبدأ CapCut على شاشته الرئيسية ويتعين عليه بناء محرره. يبدأ FilmCraft و Shotcut و Kdenlive بمحرر فارغ مفتوح بالفعل."
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "حصل Kdenlive على درجة السرعة الخاصة به في اختبارنا مع CapCut. لم يكن Premiere Pro مشاركاً في ذلك الاختبار."
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "حصل Shotcut على درجة السرعة الخاصة به في اختبارنا مع CapCut. لم يكن Premiere Pro مشاركاً في ذلك الاختبار. يشمل وقت فتح Shotcut رسالة \"Opening\" الخاصة به، والتي تبقى ظاهرة لعدة ثوانٍ بعد ظهور المشروع. وبدون تلك الرسالة، كان Shotcut سيحصل على 45.1 بدلاً من 23.9، ولا يزال D."
     }
   }
 }

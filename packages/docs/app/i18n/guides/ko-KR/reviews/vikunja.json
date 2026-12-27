@@ -5,8 +5,8 @@
       "t": "Vikunja 리뷰: 2027년에 Todoist 대안으로 괜찮을까요?"
     },
     "rev:vikunja:edition": {
-      "h": "26f0f3043e2c",
-      "t": "2026년 12월, Mac에서 브라우저로 테스트했습니다"
+      "h": "795bee6bb713",
+      "t": "2026년 12월 Mac 브라우저에서 테스트했습니다. Linux에서 직접 운영하는 Vikunja 2.9.1 인스턴스에서 가상의 로컬 계정으로 공유 패널만 살펴보았고, 프로젝트를 공유하지는 않았습니다."
     },
     "rev:vikunja:intro": {
       "h": "5c7458b4abde",
@@ -145,20 +145,20 @@
       "t": "Vikunja에서 프로젝트를 공유할 수 있나요?"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "0e7e35a10708",
-      "t": "**네, 하지만 Todoist의 무료 공유 기능만으로 충분할 수도 있어요.** Todoist에서는 개인 프로젝트 5개에 각각 최대 5명까지 초대할 수 있고, 팀 프로젝트 5개도 추가로 사용할 수 있어요.\n\n이 한도를 넘어섰거나, 작업을 직접 운영하는 서버에 두고 싶다면 Vikunja가 적합해요. 직접 운영하면 인원 제한 없이 무료로 공유할 수 있어요. 저희가 직접 프로젝트를 공유해 보지는 않았어요.\n\n특정 사용자나 팀과 공유하거나, 계정 없이도 이용할 수 있는 링크로 공유할 수 있어요. 각 사용자가 보기만 할 수 있는지, 작업도 추가할 수 있는지 정할 수 있고, 링크에 비밀번호를 설정하거나 삭제해 접근을 차단할 수도 있어요.\n\n**유료 호스팅을 이용할 계획이라면 요금제를 확인하세요.** €4 요금제는 링크로만 공유할 수 있어요.\n\n계정 간 공유는 최대 5명 기준 월 €10부터 시작해요."
+      "h": "06d3cfeaffa7",
+      "t": "**네, 하지만 Todoist의 무료 공유 기능만으로 충분할 수도 있어요.** Todoist에서는 개인 프로젝트 5개에 각각 최대 5명까지 초대할 수 있고, 팀 프로젝트 5개도 추가로 사용할 수 있어요.\n\n이 한도를 넘어섰거나, 작업을 직접 운영하는 서버에 두고 싶다면 Vikunja가 적합해요. 직접 운영하면 인원 제한 없이 무료로 공유할 수 있어요. 저희가 직접 프로젝트를 공유해 보지는 않았어요.\n\n특정 사용자나 팀과 공유하거나, 계정 없이도 이용할 수 있는 링크로 공유할 수 있어요. 각 사용자가 보기만 할 수 있는지, 작업도 추가할 수 있는지 정할 수 있고, 링크에 비밀번호를 설정하거나 삭제해 접근을 차단할 수도 있어요. Linux에서 직접 운영하는 저희 인스턴스에서는 패널에 사용자 목록과 팀 목록이 비어 있었고 링크 공유 버튼이 하나 있었어요. 링크를 만들지 않았고 아무것도 공유하지 않았어요.\n\n**유료 호스팅을 이용할 계획이라면 요금제를 확인하세요.** €4 요금제는 링크로만 공유할 수 있어요.\n\n계정 간 공유는 최대 5명 기준 월 €10부터 시작해요."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
+      "h": "a2d53a534aab",
+      "t": "Linux에서 직접 운영하는 Vikunja 2.9.1입니다. 패널만 표시했습니다. 저희가 만든 가상의 Seed swap 프로젝트이며, 프로젝트를 공유하지는 않았습니다."
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
       "h": "90f93832aaad",
       "t": "공유 방식"
     },
-    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
+    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
       "h": "9e5ff86cd85c",
       "t": "Todoist의 제한"
-    },
-    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
-      "h": "30564db99b42",
-      "t": "Vikunja 요금"
     },
     "rev:vikunja:story:timeline-in-vikunja.heading": {
       "h": "19774c0b6c25",
@@ -404,14 +404,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/vikunja:Vikunja:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "목록에 작업 300개가 있을 때 세 앱 모두 각 작업을 대체로 1초 안에 처리했습니다. 테스트 결과를 공정하게 비교하기에는 너무 빨라서 속도 등급은 없습니다."
-    },
-    "gr:reviews/vikunja:Vikunja:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 미산정"
-    },
     "rev:vikunja:perf": {
       "h": "d2a9df8ac372",
       "t": "**Super Productivity는 프로젝트를 1.2초 만에 열었고, Vikunja는 2.8초가 걸렸습니다.** 다시 불러오기는 Super Productivity에서 약 2초, Vikunja에서 2.8초가 걸렸습니다. 프로젝트가 열린 뒤 여덟 번의 검색은 두 앱 모두 총 약 1.8초가 걸렸습니다. Todoist는 프로젝트당 미완료 작업을 300개로 제한하므로 포함할 수 없었습니다."
@@ -435,6 +427,18 @@
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
       "t": "작업 시간 측정 방식 및 모든 실행 기록"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[3]": {
+      "h": "30564db99b42",
+      "t": "Vikunja 요금"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
+      "h": "85b25bb9b9ea",
+      "t": "저희가 만든 가상의 Seed swap 프로젝트에 대한 Vikunja의 Share this project 패널입니다. 사용자 목록과 팀 목록은 비어 있고 Create a link share 버튼이 있습니다"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.img[1].alt": {
+      "h": "eb537961d095",
+      "t": "Permission 메뉴가 Read only로 열린 상태의 Vikunja 링크 공유 폼입니다. Read & write와 Admin도 선택지로 제공되고, 선택 사항인 비밀번호 입력란은 비어 있습니다"
     }
   }
 }

@@ -93,36 +93,32 @@
       "t": "Liste d’itinéraires aériens à gauche et les mêmes itinéraires représentés par un cercle de villes à droite dans Graphviz Online"
     },
     "rev:graphviz:slides[0].alt": {
-      "h": "3d344c28721d",
-      "t": "Liste fictive d’itinéraires de ferry dans Graphviz Online. Le choix de circo dans le menu Engine redessine le réseau avec Harbor au centre et les autres arrêts autour. Le réseau est déplacé puis remis en place, et dot rétablit la première mise en page."
-    },
-    "rev:graphviz:slides[0].clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Liste fictive d’itinéraires de ferry dans Graphviz Online. Le choix de circo dans le menu Engine redessine le réseau avec Harbor au centre et les autres arrêts autour. Le réseau est déplacé puis remis en place, et dot rétablit la première mise en page."
+      "h": "50cb75c3d48a",
+      "t": "Un plan de vol tardif dans Graphviz Online, avec des groupes pour les opérations, l’équipage et les passagers"
     },
     "rev:graphviz:slides[1].alt": {
-      "h": "a8b942d410af",
-      "t": "Graphviz Online avec son diagramme d’exemple montrant deux processus liés. Le diagramme glisse vers le bas et la droite, puis revient. Ensuite, l’étiquette du premier groupe passe de process #1 à process #1 revised, dans le texte et le dessin, puis reprend sa forme initiale."
+      "h": "3d344c28721d",
+      "t": "Une liste inventée de lignes de ferry dans Graphviz Online. Choisir circo dans le menu Engine redessine la carte avec Harbor au centre et les autres arrêts autour. La carte est déplacée puis remise en place, puis dot ramène la première disposition."
     },
     "rev:graphviz:slides[1].clip.alt": {
-      "h": "a8b942d410af",
-      "t": "Graphviz Online avec son diagramme d’exemple montrant deux processus liés. Le diagramme glisse vers le bas et la droite, puis revient. Ensuite, l’étiquette du premier groupe passe de process #1 à process #1 revised, dans le texte et le dessin, puis reprend sa forme initiale."
+      "h": "3d344c28721d",
+      "t": "Une liste inventée de lignes de ferry dans Graphviz Online. Choisir circo dans le menu Engine redessine la carte avec Harbor au centre et les autres arrêts autour. La carte est déplacée puis remise en place, puis dot ramène la première disposition."
     },
     "rev:graphviz:slides[2].alt": {
-      "h": "193ca7001e06",
-      "t": "Itinéraires aériens représentés en réseau avec le moteur fdp dans Graphviz Online, le texte DOT à gauche et le graphe à droite. Le glissement déplace tout le réseau dans le cadre, puis le ramène à son point de départ."
+      "h": "a8b942d410af",
+      "t": "Graphviz Online avec son diagramme d’exemple de deux processus liés. Le diagramme glisse vers le bas et à droite, puis revient. Ensuite, l’étiquette du premier groupe passe de process #1 à process #1 revised, dans le texte et le dessin, et revient en arrière."
     },
     "rev:graphviz:slides[2].clip.alt": {
-      "h": "193ca7001e06",
-      "t": "Itinéraires aériens représentés en réseau avec le moteur fdp dans Graphviz Online, le texte DOT à gauche et le graphe à droite. Le glissement déplace tout le réseau dans le cadre, puis le ramène à son point de départ."
+      "h": "a8b942d410af",
+      "t": "Graphviz Online avec son diagramme d’exemple de deux processus liés. Le diagramme glisse vers le bas et à droite, puis revient. Ensuite, l’étiquette du premier groupe passe de process #1 à process #1 revised, dans le texte et le dessin, et revient en arrière."
     },
     "rev:graphviz:slides[3].alt": {
-      "h": "df8afd79ba96",
-      "t": "Les mêmes villes dans Graphviz Online, espacées de sorte qu’aucun cercle ne touche un autre"
+      "h": "193ca7001e06",
+      "t": "Des lignes aériennes disposées en réseau avec le moteur fdp dans Graphviz Online, avec le texte DOT à gauche et le graphe à droite. Faire glisser déplace tout le réseau dans le cadre, puis le ramène à son point de départ."
     },
     "rev:graphviz:slides[4].alt": {
-      "h": "50cb75c3d48a",
-      "t": "Plan de vol tardif dans Graphviz Online, avec des groupes pour les opérations, l’équipage et les passagers"
+      "h": "df8afd79ba96",
+      "t": "Les mêmes villes dans Graphviz Online, espacées de sorte qu’aucun cercle ne se touche"
     },
     "rev:graphviz:slides[5].alt": {
       "h": "58300d39f7bf",
@@ -157,12 +153,12 @@
       "t": "Nous avons comparé huit dispositions avec les mêmes 18 lieux et 51 itinéraires. Patchwork a affiché les 18 lieux, mais aucun itinéraire. Les sept autres ont affiché tous les itinéraires."
     },
     "rev:graphviz:compat.heading": {
-      "h": "bd90bcb10f29",
-      "t": "Puis-je transférer un diagramme dans OmniGraffle ?"
+      "h": "75fa7d4c15cf",
+      "t": "Puis-je déplacer des diagrammes entre Graphviz Online et OmniGraffle ?"
     },
     "rev:graphviz:compat.body": {
-      "h": "45eed1dbe4cf",
-      "t": "**Graphviz Online ne peut pas ouvrir les dessins OmniGraffle.** Les deux fichiers essayés ont renvoyé une erreur de syntaxe. OmniGraffle ne propose pas DOT dans ses formats d’exportation."
+      "h": "9b94c9586fea",
+      "t": "OmniGraffle ne liste pas DOT comme format d’export. Dans l’autre sens, **essayez un petit fichier DOT dans OmniGraffle** avant de déplacer toute la carte."
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -173,8 +169,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:graphviz:compat.table.takeaway": {
-      "h": "4dd50ca13bfc",
-      "t": "Gardez le fichier DOT et essayez un petit diagramme dans OmniGraffle avant de transférer tout le réseau."
+      "h": "e8cc01e65eec",
+      "t": "Graphviz Online n’a pu ouvrir aucun des deux dessins OmniGraffle que nous avons essayés. Les deux ont donné une erreur de syntaxe parce que l’éditeur attend du texte DOT."
     },
     "rev:graphviz:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -473,12 +469,12 @@
       "t": "Hacker News, 2020"
     },
     "rev:graphviz:rep:fb[1].q[1].text": {
-      "h": "069c4716172f",
-      "t": "J’utilise aussi cet outil pour esquisser rapidement des graphes"
+      "h": "f070eafb0155",
+      "t": "Merci pour votre travail sur cet outil, je l’utilise tout le temps pour des diagrammes rapides."
     },
     "rev:graphviz:rep:fb[1].q[1].source": {
-      "h": "a19bd6d1c9ee",
-      "t": "Hacker News, 2022"
+      "h": "12d20acc6218",
+      "t": "GitHub, 2024"
     },
     "rev:graphviz:note:from-text": {
       "h": "eb133029ad0e",
@@ -553,12 +549,12 @@
       "t": "pour les maquettes filaires et la conception d’applications"
     },
     "gr:reviews/graphviz:Graphviz Online:Development.s": {
-      "h": "b57379e3c5fa",
-      "t": "Nous n’avons trouvé aucune version datée pour Graphviz Online lui-même, l’éditeur Web utilisé ici."
+      "h": "2ca086dbfb2c",
+      "t": "Nous avons confirmé une mise à jour de Graphviz Online en mars. Nous n’avons pas pu vérifier de mises à jour de l’éditeur web dans les onze autres mois."
     },
     "gr:reviews/graphviz:Graphviz Online:Development.st": {
-      "h": "987258b91c64",
-      "t": "Aucune version datée"
+      "h": "5f1009f86533",
+      "t": "Aucun enregistrement public"
     },
     "gr:reviews/graphviz:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
@@ -569,8 +565,8 @@
       "t": "Pas encore testable"
     },
     "gr:reviews/graphviz:Graphviz Online:User feedback.s": {
-      "h": "6faf9950de38",
-      "t": "Nous avons trouvé des avis sur Graphviz, mais aucun publié récemment par des utilisateurs décrivant leur expérience avec cet éditeur web."
+      "h": "e78565bbc1b0",
+      "t": "Nous avons trouvé 3 témoignages de première main sur Graphviz Online. Une note en demande 10."
     },
     "gr:reviews/graphviz:Graphviz Online:User feedback.st": {
       "h": "a1854e1350e4",
@@ -591,6 +587,10 @@
     "rev:graphviz:note:arrange": {
       "h": "de1774bb12ad",
       "t": "Les deux utilisent le même moteur de mise en page. OmniGraffle vous permet aussi d’ajuster le résultat à la main."
+    },
+    "rev:graphviz:slides[3].clip.alt": {
+      "h": "193ca7001e06",
+      "t": "Des lignes aériennes disposées en réseau avec le moteur fdp dans Graphviz Online, avec le texte DOT à gauche et le graphe à droite. Faire glisser déplace tout le réseau dans le cadre, puis le ramène à son point de départ."
     }
   }
 }

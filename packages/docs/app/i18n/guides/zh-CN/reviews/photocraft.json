@@ -129,8 +129,8 @@
       "t": "Photoshop 中柔和波浪上方的平滑环形线条"
     },
     "rev:photocraft:perf": {
-      "h": "d0aa3c5b962d",
-      "t": "**在 Mac 上，Compositor 完成这三项任务都更快**，导出全尺寸 PNG 时差距最明显（约 1.6 秒，PhotoCraft 约 3.3 秒）。打开 604 MB 的 PSD 时差距较小（约 2.6 秒，PhotoCraft 约 3.1 秒），保存分层 PSD 时差距更小（约 3.9 秒，PhotoCraft 约 4.2 秒）。\n\nPhotoCraft 得分为 74.66，略低于 B（75），所以不必过分解读评级上的差距。在 Compositor 中，计时器将图像判定为已就绪时，打开对话框的淡淡残影还在消退。因此，它的打开时间可能最多短了约 53 ms，PhotoCraft 的评级也可能达到 B。\n\n两款编辑器都完整保留了 PNG、PSD 预览图和全部三层栅格图层中的每个像素。这些都是简单的图像图层，因此这项测试无法说明文字、蒙版或效果是否仍可编辑。\n\n我们还没有完成 Photoshop 的计时，暂时无法纳入这次比较。"
+      "h": "ab4735a165b3",
+      "t": "**在 Mac 上导出全尺寸 PNG 时，Compositor 最省时间。** 在 Compositor 中导出一张 PNG 约需 1.6 秒，在 PhotoCraft 中约需 3.3 秒。\n\n打开分层 PSD 文件并再次保存时，两者的差距更小。Compositor 每完成一项任务，都比 PhotoCraft 快不到半秒。"
     },
     "rev:photocraft:method[0][0]": {
       "h": "36e156d1f184",
@@ -771,6 +771,22 @@
     "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
+    },
+    "hl:photocraft[0].text": {
+      "h": "0e6a6dd56e5a",
+      "t": "……我下载了 PhotoCraft……然后就再也没有回头。它免费、很熟悉，而且能做我需要的一切。"
+    },
+    "hl:photocraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:photocraft[1].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraft 非常不稳定，我工作时经常意外关闭。我选中两个图层并合并时最容易出现这种情况。"
+    },
+    "hl:photocraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     }
   }
 }

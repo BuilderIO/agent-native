@@ -21,8 +21,8 @@
       "t": "WordCraft는 Microsoft Word와 비슷한가요?"
     },
     "rev:wordcraft:body": {
-      "h": "213443fa3344",
-      "t": "**제목 목록과 여백 댓글은 Word를 쓰셨다면 익숙하게 느껴질 거예요.** Google Docs에서 오셨다면 버튼이 더 많고 초안마다 파일을 따로 써야 한다고 생각하시면 돼요."
+      "h": "64f09e4ceb44",
+      "t": "**두 앱 모두 초안 옆에 주석을 둡니다.** 여기 주석은 WordCraft의 계약과 Word의 기고문에 있습니다.\n\nWordCraft의 제목 목록도 Word와 매우 비슷하게 작동합니다. Google Docs에서 왔다면 더 많은 버튼과 초안마다 별도 파일이 있으리라 예상하세요."
     },
     "rev:wordcraft:result": {
       "h": "40a6c34832da",
@@ -85,60 +85,48 @@
       "t": "WordCraft에서 Design 탭을 연 요세미티 보고서. 제목 위에 계곡 사진이 있습니다."
     },
     "rev:wordcraft:slides[0].alt": {
-      "h": "53d14a76a0cf",
-      "t": "WordCraft의 Open Studio Handbook 템플릿. 제목의 “share a studio?”를 드래그해 선택하고 Italic을 클릭하면 기울임꼴이 됩니다. Italic을 다시 클릭하면 반듯한 글자로 돌아옵니다."
-    },
-    "rev:wordcraft:slides[0].clip.alt": {
-      "h": "53d14a76a0cf",
-      "t": "WordCraft의 Open Studio Handbook 템플릿. 제목의 “share a studio?”를 드래그해 선택하고 Italic을 클릭하면 기울임꼴이 됩니다. Italic을 다시 클릭하면 반듯한 글자로 돌아옵니다."
+      "h": "25801b1b2fb8",
+      "t": "WordCraft의 사진 계약 옆에 있는 리뷰어 두 명의 댓글."
     },
     "rev:wordcraft:slides[1].alt": {
-      "h": "7699e2e2189d",
-      "t": "WordCraft 0.21.0의 Open Studio Handbook 템플릿. Why share a studio? 제목을 클릭하고 Center align을 선택하면 제목이 페이지 가운데에 놓입니다. Left align을 클릭하면 왼쪽 여백으로 돌아옵니다. 마지막으로 한 번 클릭하면 커서가 제목으로 돌아갑니다."
+      "h": "53d14a76a0cf",
+      "t": "WordCraft의 Open Studio Handbook 템플릿. 제목에서 \"share a studio?\"를 드래그해 선택하고 Italic을 클릭하면 선택 부분이 기울어지고, Italic을 다시 클릭하면 똑바로 선 텍스트로 돌아갑니다."
     },
     "rev:wordcraft:slides[1].clip.alt": {
-      "h": "7699e2e2189d",
-      "t": "WordCraft 0.21.0의 Open Studio Handbook 템플릿. Why share a studio? 제목을 클릭하고 Center align을 선택하면 제목이 페이지 가운데에 놓입니다. Left align을 클릭하면 왼쪽 여백으로 돌아옵니다. 마지막으로 한 번 클릭하면 커서가 제목으로 돌아갑니다."
+      "h": "53d14a76a0cf",
+      "t": "WordCraft의 Open Studio Handbook 템플릿. 제목에서 \"share a studio?\"를 드래그해 선택하고 Italic을 클릭하면 선택 부분이 기울어지고, Italic을 다시 클릭하면 똑바로 선 텍스트로 돌아갑니다."
     },
     "rev:wordcraft:slides[2].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0에서 만든 가상의 Harbor 체크리스트 메모입니다. 체크리스트 세 줄을 선택하고 Bullets를 클릭하면 들여쓰기된 글머리 기호 목록이 됩니다. Bullets를 다시 클릭하면 일반 문장으로 돌아옵니다."
+      "h": "7699e2e2189d",
+      "t": "WordCraft 0.21.0의 Open Studio Handbook 템플릿. Why share a studio? 제목을 클릭하고 Center align을 선택하면 제목이 페이지 가운데에 배치되고, Left align을 클릭하면 왼쪽 여백으로 돌아갑니다. 마지막 클릭으로 커서가 제목으로 돌아갑니다."
     },
     "rev:wordcraft:slides[2].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0에서 만든 가상의 Harbor 체크리스트 메모입니다. 체크리스트 세 줄을 선택하고 Bullets를 클릭하면 들여쓰기된 글머리 기호 목록이 됩니다. Bullets를 다시 클릭하면 일반 문장으로 돌아옵니다."
+      "h": "7699e2e2189d",
+      "t": "WordCraft 0.21.0의 Open Studio Handbook 템플릿. Why share a studio? 제목을 클릭하고 Center align을 선택하면 제목이 페이지 가운데에 배치되고, Left align을 클릭하면 왼쪽 여백으로 돌아갑니다. 마지막 클릭으로 커서가 제목으로 돌아갑니다."
     },
     "rev:wordcraft:slides[3].alt": {
-      "h": "b026a4edce8d",
-      "t": "넓은 사진과 두 단의 글이 있는 WordCraft 뉴스레터"
-    },
-    "rev:wordcraft:slides[3].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA, ESA, CSA 및 STScI"
+      "h": "557798b1e2b6",
+      "t": "WordCraft 0.21.0의 만들어낸 Harbor 체크리스트 메모 4줄짜리. 체크리스트 줄 세 개를 선택하고 Bullets를 클릭하면 들여쓴 글머리표 목록이 되고, Bullets를 다시 클릭하면 일반 줄로 복원됩니다."
     },
     "rev:wordcraft:slides[4].alt": {
-      "h": "bc31215f4be5",
-      "t": "WordCraft에서 가상의 보고서에 제목 스타일 적용하기"
-    },
-    "rev:wordcraft:slides[4].clip.alt": {
-      "h": "bc31215f4be5",
-      "t": "WordCraft에서 가상의 보고서에 제목 스타일 적용하기"
+      "h": "b026a4edce8d",
+      "t": "넓은 사진과 텍스트 두 열이 있는 WordCraft 뉴스레터."
     },
     "rev:wordcraft:slides[5].alt": {
-      "h": "24acbbe3d2bc",
-      "t": "WordCraft에서 가상의 일정표 표 열 너비 늘리기"
+      "h": "bc31215f4be5",
+      "t": "WordCraft의 가상의 보고서에 제목 스타일을 적용하는 모습."
     },
     "rev:wordcraft:slides[5].clip.alt": {
-      "h": "24acbbe3d2bc",
-      "t": "WordCraft에서 가상의 일정표 표 열 너비 늘리기"
+      "h": "bc31215f4be5",
+      "t": "WordCraft의 가상의 보고서에 제목 스타일을 적용하는 모습."
     },
     "rev:wordcraft:slides[6].alt": {
-      "h": "199c9fffb533",
-      "t": "WordCraft에서 가상의 세 줄짜리 편지 날짜를 굵게 표시하기"
+      "h": "24acbbe3d2bc",
+      "t": "WordCraft의 가상의 일정표에서 표 열 너비를 넓히는 모습."
     },
     "rev:wordcraft:slides[6].clip.alt": {
-      "h": "199c9fffb533",
-      "t": "WordCraft에서 가상의 세 줄짜리 편지 날짜를 굵게 표시하기"
+      "h": "24acbbe3d2bc",
+      "t": "WordCraft의 가상의 일정표에서 표 열 너비를 넓히는 모습."
     },
     "rev:wordcraft:perf": {
       "h": "bdb5695d0c5e",
@@ -157,8 +145,8 @@
       "t": "Homebrew에는 확인한 12개월 모두 Mac용 Word의 새 버전이 등록되어 있습니다."
     },
     "rev:wordcraft:method[3][0]": {
-      "h": "5b4e6fd5b1e5",
-      "t": "2026년 12월 23일에 Word 16.118을 직접 테스트해 인용, AI 글쓰기 패널, 텍스트 단, 찾기 및 바꾸기를 확인했습니다. 12월 24일에는 인쇄하지 않고 Word, ONLYOFFICE 10.0.0, GenOffice Docs 0.15.259의 인쇄 창에서 페이지를 선택할 수 있는지 확인했습니다. 같은 날 Agent-Native Desktop 0.2.2068과 Chrome에서 WordCraft 0.21.0 웹 버전으로 인쇄를 시도했습니다. Word가 Linux에서 작동하는지는 확인하지 못했습니다. 이 항목은 0점으로 처리되며, 어느 쪽이든 기능 등급은 같습니다."
+      "h": "910ce01d0df0",
+      "t": "저희는 2026년 12월 23일 Word 16.118을 직접 테스트해 인용, AI 글쓰기 패널, 텍스트 열, 찾기 및 바꾸기를 확인했습니다. 12월 24일에는 인쇄하지 않고 Word, ONLYOFFICE 10.0.0, GenOffice Docs 0.15.259의 인쇄 창에서 페이지 선택 옵션을 찾았습니다. Chrome에서 WordCraft는 2페이지와 3페이지를 PDF로 인쇄했습니다. 서명된 Agent-Native 빌드는 WordCraft의 PDF를 Preview에서 열었지만, 거기서 선택한 페이지를 인쇄하는 것은 확인하지 않았습니다. Desktop Word는 Microsoft의 Linux 버전이 없으므로 Runs on Linux는 Word에 대해 0으로 셉니다. 그리고 Features 등급 문자는 바뀌지 않습니다."
     },
     "rev:wordcraft:method[4][0]": {
       "h": "cdf54c1fec08",
@@ -173,12 +161,12 @@
       "t": "WordCraft 자체에서 원본 12개 중 5개가 Word에서처럼 보였습니다. 그중 4개는 저장 후 다시 열었을 때도 제대로 보였습니다. 이 검사는 Mac에 설치된 글꼴을 사용하는 WordCraft 명령을 이용했습니다. 이 명령은 도구 모음에 직접 추가해야 합니다."
     },
     "rev:wordcraft:method[7][0]": {
-      "h": "16fac4e09317",
-      "t": "이전 검사에서는 Mac에서 WordCraft 0.21.0 명령줄 도구로 게시된 Word 파일을 수정하고 저장했습니다. 저장된 파일의 내용을 확인했지만 Word에서는 열지 않았습니다. 웹 버전의 Export 메뉴는 별도로 테스트했습니다. Mac 앱 0.21.0에서는 짧은 문서도 PDF로 내보냈습니다."
+      "h": "54e3a1ff0f98",
+      "t": "이전 확인에서는 Mac에서 WordCraft 0.21.0 명령줄 도구로 게시된 Word 파일을 변경하고 저장했습니다. 저장된 파일 안에서 텍스트, 주석, 각주, 표, 추적 변경 사항을 찾았습니다. 그 복사본을 Word에서 열지는 않았습니다. 웹 에디션의 Export 메뉴는 별도로 테스트했습니다. Mac 앱 버전 0.21.0에서도 짧은 문서를 PDF로 내보냈습니다."
     },
     "rev:wordcraft:method[8][0]": {
-      "h": "85393775c653",
-      "t": "페이지 나눔을 별도로 확인하기 위해 명령줄 도구의 PDF를 작성자가 Word에서 만든 PDF와 비교했습니다. 문서 22개 중 18개에서 페이지 수가 유지됐습니다. 아랍어 파일 하나와 중국어 파일 하나, 추가로 두 파일의 글꼴은 맞추지 못했습니다. 각각 한 페이지씩 늘었습니다. "
+      "h": "a76bbb790e2e",
+      "t": "페이지 나누기를 별도로 확인하기 위해, Mac에서 WordCraft 명령줄 도구로 만든 PDF와 저자들이 Word에서 만든 PDF를 비교했습니다. 22개 문서 중 18개가 페이지 수를 유지했습니다. 긴 표 때문에 유엔 예산 44페이지는 WordCraft PDF에서 53페이지로 늘어났습니다. ONLYOFFICE는 44페이지를 유지했습니다. 아랍어 파일 하나와 중국어 파일 하나를 포함해 추가 파일 두 개는 서체를 맞출 수 없었습니다. 각각 한 페이지가 늘어났습니다. 그리고 "
     },
     "rev:wordcraft:method[8][1]": {
       "h": "85c45dc10e8e",
@@ -193,8 +181,8 @@
       "t": "WordCraft는 Word 파일을 저장할 때 무엇을 보존하나요?"
     },
     "rev:wordcraft:compat.body": {
-      "h": "2c3448ce03ac",
-      "t": "**테마를 바꾼 뒤 글꼴을 확인하세요.** WordCraft가 테마 글꼴을 고정 글꼴로 바꿔서 이전 서체가 그대로 남아 있을 수 있어요.\n\n별도로 확인했을 때 명령줄에서 저장한 파일에는 텍스트, 댓글, 각주, 표와 변경 내용 추적이 그대로 들어 있었어요. 해당 파일은 Word에서 열어 보지 않았어요."
+      "h": "213130b983c7",
+      "t": "**테마를 바꾼 뒤에는 서체를 확인하세요.** WordCraft는 테마 서체를 고정 서체로 교체했으므로 예전 서체가 그대로 남아 있을 수 있습니다."
     },
     "rev:wordcraft:compat.evidence": {
       "h": "dcc34b85bee8",
@@ -221,8 +209,8 @@
       "t": "12개 중 9개가 제대로 열림"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "a3b14dd26f85",
-      "t": "다르게 보인 세 문서 중 하나에서는 표의 검은색 음영이 사라졌어요. 흰색 제목은 흰 배경 위의 검은색 텍스트로 바뀌었어요."
+      "h": "2cd7bf08ac98",
+      "t": "**12개 중 4개만 두 앱 모두에서 제대로 보였습니다.** 등급이 측정하는 것은 그것입니다. Word에서 잘못 돌아온 세 개 중 하나에서는 표가 검은 음영을 잃었고 흰 제목이 흰 바탕에 검은색이 됐습니다."
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -237,8 +225,8 @@
       "t": "44페이지에서 53페이지로 늘어남"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "2d7125b265a0",
-      "t": "Mac에서 명령줄로 만든 PDF에서는 44페이지 분량의 유엔 예산안이 **53페이지가 됐어요**. 긴 표의 페이지 참조를 확인하세요."
+      "h": "29a72bba7883",
+      "t": "44페이지 유엔 예산은 WordCraft PDF에서 **53페이지가 됐습니다.** 긴 표가 여러 페이지에 걸쳐 있는 곳에서는 페이지 참조를 확인하세요."
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
@@ -253,16 +241,8 @@
       "t": "검토자 두 명의 수정 내용이 서로 다른 색으로 표시되고 여백에 댓글이 달린 WordCraft 계약서."
     },
     "rev:wordcraft:story:reviewing.credit[0]": {
-      "h": "3913f28852e8",
-      "t": "댓글 문제는 "
-    },
-    "rev:wordcraft:story:reviewing.credit[1]": {
-      "h": "3e61fa94d2e0",
-      "t": "공개된 보고서"
-    },
-    "rev:wordcraft:story:reviewing.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "입니다."
+      "h": "17ac877b3647",
+      "t": "텍스트를 덮은 주석에 관한 리뷰어의 보고서"
     },
     "rev:wordcraft:story:word-files.heading": {
       "h": "c7d01bf7aa3d",
@@ -273,8 +253,8 @@
       "t": "**동료가 페이지를 알려 줬다면 표 제목으로 찾아보세요.** 페이지 수가 같아도 표가 다음 페이지로 넘어갈 수 있어요."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
-      "h": "f09a3c8c7885",
-      "t": "여기서 편집한 문서 대부분은 Word에서 다시 열었을 때 제대로 보였지만, 두 앱 모두에서 제대로 보인 문서는 일부에 그쳤어요. 별도로 명령줄에서 PDF를 비교했을 때 WordCraft에서는 긴 표 때문에 예산안이 44페이지에서 53페이지로 늘었고, ONLYOFFICE에서는 44페이지 그대로였어요."
+      "h": "8a3e20665a64",
+      "t": "보고서는 WordCraft에서 페이지가 다르게 나뉘어도 Word로 돌아가면 제대로 보일 수 있습니다. PDF를 보내려는 경우 긴 표가 어디서 시작하고 끝나는지 확인하세요."
     },
     "rev:wordcraft:story:pictures-and-tables.heading": {
       "h": "a1e4868c95a7",
@@ -529,8 +509,8 @@
       "t": "Word에서는 문서를 번역할 수 있습니다. WordCraft에서는 할 수 없습니다."
     },
     "rev:wordcraft:note:runs-on-linux": {
-      "h": "8ab88f305408",
-      "t": "WordCraft는 Linux 데스크톱 앱을 제공합니다. Microsoft가 현재 Linux용 Word 버전을 제공하는지는 확인하지 못했습니다."
+      "h": "3d4c5b72fab5",
+      "t": "WordCraft는 Linux 데스크톱 앱을 제공합니다. Desktop Word는 Windows와 Mac에서만 실행되고 Microsoft의 Linux 버전은 없습니다. 웹용 Word는 별도 에디션입니다."
     },
     "rev:wordcraft:note:citations": {
       "h": "1994bb62b69f",
@@ -741,8 +721,48 @@
       "t": "두 앱 모두 .docx 파일을 열고, 편집하고, 저장할 수 있습니다."
     },
     "rev:wordcraft:note:print": {
-      "h": "ee7f8a78391a",
-      "t": "Chrome에서 WordCraft는 2페이지와 3페이지를 PDF로 인쇄했습니다. Agent-Native Desktop에서는 Print를 눌러도 아무 반응이 없었습니다. Word에는 페이지 범위 선택 기능이 있었지만, 여기서 인쇄하지는 않았습니다."
+      "h": "a0e77757db06",
+      "t": "Word에서는 페이지 범위를 선택할 수 있습니다. Agent-Native에서는 WordCraft에서 Print를 선택한 뒤 PDF 뷰어에서 인쇄하세요. 선택한 페이지에는 Chrome 인쇄 대화상자를 사용하세요. Agent-Native를 통한 페이지 범위는 아직 검증하지 않았습니다."
+    },
+    "rev:wordcraft:slides[3].clip.alt": {
+      "h": "557798b1e2b6",
+      "t": "WordCraft 0.21.0의 만들어낸 Harbor 체크리스트 메모 4줄짜리. 체크리스트 줄 세 개를 선택하고 Bullets를 클릭하면 들여쓴 글머리표 목록이 되고, Bullets를 다시 클릭하면 일반 줄로 복원됩니다."
+    },
+    "rev:wordcraft:slides[4].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA 및 STScI"
+    },
+    "rev:wordcraft:slides[7].alt": {
+      "h": "199c9fffb533",
+      "t": "WordCraft의 가상의 세 줄 편지에서 날짜 줄을 굵게 만드는 모습."
+    },
+    "rev:wordcraft:slides[7].clip.alt": {
+      "h": "199c9fffb533",
+      "t": "WordCraft의 가상의 세 줄 편지에서 날짜 줄을 굵게 만드는 모습."
+    },
+    "hl:wordcraft[0].text": {
+      "h": "3c068a6a74db",
+      "t": "제게 충돌한 적이 없고 이미 기능의 90%가 갖춰져 있습니다."
+    },
+    "hl:wordcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:wordcraft[1].text": {
+      "h": "3d9ddc5c7ead",
+      "t": "…텍스트를 제목으로 바꾸면 제 M4 MacBook에서 바로 충돌했는데, 그 전에 3분 동안 매우 느려지고 응답하지 않게 됐습니다."
+    },
+    "hl:wordcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:wordcraft[2].text": {
+      "h": "2664d17eb383",
+      "t": "ibus-unikey와 m17n으로는 베트남어를 입력할 수 없습니다"
+    },
+    "hl:wordcraft[2].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linux app store reviews, 2026"
     }
   }
 }

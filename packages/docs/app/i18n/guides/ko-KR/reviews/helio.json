@@ -161,8 +161,8 @@
       "t": "잘 모르는 음계로 곡을 쓰는 데 Helio가 도움이 되나요?"
     },
     "rev:helio:story:scales.body": {
-      "h": "65f440d2aefe",
-      "t": "**네. Helio에서는 음계에 속하는 행이 밝게 표시되어**, 음계에 맞지 않는 음표를 더 쉽게 찾을 수 있습니다.\n\n곡 중간에 음계가 바뀌면 밝게 표시되는 행도 함께 바뀝니다. Custom scale 모드를 사용하면 직접 편집할 수 있는 음계인 Studio Blues가 추가됩니다.\n\n음계를 바꾼 뒤에는 해당 구간을 다시 들어 보세요. 일부 음표가 이동할 수 있습니다."
+      "h": "00b0c4965da2",
+      "t": "**네. Helio에서는 음계에 속하는 행이 밝게 표시되어**, 음계에 맞지 않는 음표를 더 쉽게 찾을 수 있습니다.\n\n곡 중간에 음계가 바뀌면 밝게 표시되는 행도 함께 바뀝니다. Custom scale 모드를 사용하면 직접 편집할 수 있는 음계인 Studio Blues가 추가됩니다. 클립에서는 C Phrygian을 선택하고 Apply를 누르면 Morning Tune이 C Ionian에서 C Phrygian으로 바뀌어 다른 행 집합이 밝게 표시됩니다. 그런 다음 Undo를 하면 C Ionian으로 돌아옵니다. 이 내장 변경 사항은 옆에 그대로 남아 있는 Studio Blues와는 별개입니다.\n\n음계를 바꾼 뒤에는 해당 구간을 다시 들어 보세요. 일부 음표가 이동할 수 있습니다."
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -189,12 +189,12 @@
       "t": "이전 버전으로 돌아갈 수 있나요?"
     },
     "rev:helio:story:saving.body": {
-      "h": "868998ba471f",
-      "t": "**네. 프로젝트 안에 버전을 저장할 수 있어요.** 새 아이디어를 시도해도 이전 버전을 잃거나 복사본이 가득한 폴더를 만들 필요가 없어요.\n\n현재 작업 내용도 유지돼요. Helio에서 멜로디를 수정하고 앱을 종료한 뒤 다시 열었을 때도 편집 내용이 남아 있었어요.\n\n프로젝트는 다른 곳에도 백업해 두세요."
+      "h": "36948f3968ab",
+      "t": "**예. 프로젝트 안에 버전을 저장할 수 있습니다.**새 아이디어를 시도해도 이전 아이디어를 잃거나 사본이 가득한 폴더를 보관할 필요가 없습니다. Versions 페이지에는 왼쪽에 Project changes가 트랙별로 나열되고, 오른쪽에는 Project start에서 시작하는 Revision tree가 있습니다.\n\n현재 작업도 그대로 유지됩니다. 멜로디를 바꾸고 Helio를 종료했을 때도 돌아오면 편집 내용이 그대로 남아 있었습니다.\n\n프로젝트 백업은 다른 곳에도 따로 보관하세요."
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "787e7380f3fc",
-      "t": "Helio에서 가장 높은 음을 올려 선택한 16개 음으로 된 멜로디"
+      "h": "c291c2dbc26a",
+      "t": "왼쪽에 Project changes 목록이 있고 오른쪽에 Project start를 보여 주는 Revision tree가 있는 Helio의 Versions 페이지"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",
@@ -431,6 +431,46 @@
     "rev:helio:note:cut-clips": {
       "h": "17d64408c1fe",
       "t": "Ableton Live에서는 타임라인에서 오디오를 나누고, 자르고, 옮길 수 있습니다. Helio에서는 녹음된 오디오가 아니라 음표를 다룹니다."
+    },
+    "hl:helio[0].text": {
+      "h": "285936d831de",
+      "t": "솔직히 지금까지 제가 가장 좋아하는 기능은 코드 제안 휠입니다 (이 인터페이스에 이름이 있는지 모르겠습니다)."
+    },
+    "hl:helio[0].source": {
+      "h": "449545b8d69d",
+      "t": "Hacker News, 2017"
+    },
+    "hl:helio[1].text": {
+      "h": "40fb4d6ae3b2",
+      "t": "이 앱의 UI를 정말 좋아했습니다. 매우 부드럽게 느껴지고 놀라울 정도로 멋집니다."
+    },
+    "hl:helio[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "hl:helio[2].text": {
+      "h": "cebc42bc5828",
+      "t": "이런 난해한 기능이 모두 있는데도 Eb 같은 것은 없습니다. D#만 있습니다."
+    },
+    "hl:helio[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:helio[3].text": {
+      "h": "79e8ac2974ea",
+      "t": "앱에서 플러그인의 VST 버전을 실행하려고 하면 애플리케이션이 충돌하는 것 같아 Helio에서 Vital을 작동시키려고 하고 있습니다"
+    },
+    "hl:helio[3].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
+    },
+    "rev:helio:cred[1].text": {
+      "h": "0022098b395c",
+      "t": "Ubuntu 24.04에서 Helio 3.18을 실행해 만든 원본 화면 녹화본으로, 가상의 3트랙 MIDI 프로젝트 Morning Tune이 포함되어 있습니다."
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "f27ea9599673",
+      "t": "Morning Tune에서는 C Phrygian을 선택하면 Helio 피아노 롤에서 강조 표시되는 행이 바뀝니다. Apply를 누르면 대화 상자가 닫히고, Undo를 누르면 C Ionian으로 복원됩니다."
     }
   }
 }

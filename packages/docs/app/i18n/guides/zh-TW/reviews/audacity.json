@@ -37,12 +37,12 @@
       "t": "功能"
     },
     "rev:audacity:tradeoff": {
-      "h": "5722535e67d2",
-      "t": "**Audacity 能處理大多數人聲工作的降噪和剪輯需求。**\n\n**如果要處理大量檔案或複雜混音，Audition 仍是更好的選擇。**它可以對資料夾中的一批檔案套用相同的效果，而 Audacity 4 目前還沒有巨集功能。\n\nAudacity 也沒有混音器視窗，因此您必須在時間軸旁逐一調整音軌。"
+      "h": "5c1cbc4aa77f",
+      "t": "**Audacity 涵蓋了大多數語音工作所需的清理和剪輯。**Audition 仍然是處理大型批次或複雜混音的更好去處。它可以對一資料夾檔案執行同一組特效，而 Audacity 4 尚無巨集。"
     },
     "rev:audacity:takeaway": {
-      "h": "e63e6449e77a",
-      "t": "**如果您會錄製談話內容，並想停止支付 Audition 的費用，可以選 Audacity。**取消訂閱前，先用它清理並剪輯一集實際節目。\n\n**如果您會按資料夾批次處理檔案**、在完整混音器中用多條音軌製作長節目，或需要和其他 Audition 使用者交換工作階段，請繼續使用 Audition。您已經很習慣 Audacity 3 了嗎？\n\n不必急著換。4.1 版即將推出，並會帶回巨集功能，不過您需要重新建立自己的巨集。"
+      "h": "b353ab98aaf4",
+      "t": "**如果你錄人說話，又想省下 Audition 的費用，請選 Audacity。**取消訂閱前，先在其中清理和剪輯一集真的節目。\n\n**如果你按資料夾處理檔案、在完整混音器中用許多音軌組長節目，或與使用它的人交換工作階段，請留在 Audition。**\n\n**已經在 Audacity 3 中用得開心？不急。**4.1 版即將推出，巨集也會回歸，不過你得重建自己的巨集。"
     },
     "rev:audacity:desc": {
       "h": "b4d2ab3e24c3",
@@ -81,20 +81,8 @@
       "t": "在 Audacity 4 製作的旁白節目，每條音軌都以不同顏色呈現，分別用於旁白、主題音樂、襯底音樂和結尾音樂"
     },
     "rev:audacity:slides[0].alt": {
-      "h": "a83f4a770119",
-      "t": "在 Audacity 4.0.2 中對合成測試音訊執行降噪，並選取僅含噪音的片段作為特徵。"
-    },
-    "rev:audacity:slides[0].caption": {
-      "h": "85bbe9e64092",
-      "t": "合成測試音訊。已剪去停頓；播放速度快於即時。"
-    },
-    "rev:audacity:slides[0].clip.alt": {
-      "h": "a83f4a770119",
-      "t": "在 Audacity 4.0.2 中對合成測試音訊執行降噪，並選取僅含噪音的片段作為特徵。"
-    },
-    "rev:audacity:slides[0].clip.caption": {
-      "h": "85bbe9e64092",
-      "t": "合成測試音訊。已剪去停頓；播放速度快於即時。"
+      "h": "8b090cb3aba5",
+      "t": "Audacity 4 中一集旁白節目，旁白、主題、鋪底和結尾音樂各有一條彩色音軌"
     },
     "rev:audacity:perf": {
       "h": "66a9a48f2774",
@@ -121,8 +109,8 @@
       "t": "AI 模型判讀的是波形圖片，不是聲音，也沒有人聆聽這些檔案。其中一個檔案獲得三票中的兩票，判定為通過。Audacity 加上的微弱噪音，在用 SoundCraft 以相同方式編輯的副本中沒有出現。"
     },
     "rev:audacity:method[5][0]": {
-      "h": "73a7fab832d6",
-      "t": "降噪和嗶聲圖片顯示的是 Mac 版 Audacity 4.0.2。"
+      "h": "2bd18b8e6589",
+      "t": "降噪、消音和嗶聲圖片顯示的是 Mac 版 Audacity 4.0.2。我們消音的那句話由電腦語音朗讀。"
     },
     "rev:audacity:cred[0].text": {
       "h": "cba01306d651",
@@ -225,20 +213,16 @@
       "t": "可以在 Audacity 中混合人聲和音樂嗎？"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "15c3688e3036",
-      "t": "**可以，為人聲和每段音樂各建立一條音軌即可。**在本頁面上方附近的節目範例中，旁白、主題音樂、背景音樂和結尾音樂各自有不同顏色。"
+      "h": "fcea55285095",
+      "t": "**可以，一條音軌放人聲，其他音樂各一條。**圖示節目中，旁白、主題、背景和結尾音樂各有一個顏色。"
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
       "h": "0cd1f8e9545e",
       "t": "**您可以直接在片段上調低人聲下方的音樂音量**，並在人聲停止時再把音量調高。"
     },
     "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "9de35ab54b76",
-      "t": "**沒有混音器視窗**，所以您必須逐一調整各音軌的音量和效果。處理訪談時，這樣就足夠了。"
-    },
-    "rev:audacity:story:voice-and-music.b[3].t[0]": {
-      "h": "1454dac2b045",
-      "t": "如果節目有二十條音軌，Audition 會比較容易管理。"
+      "h": "c28cbebe6481",
+      "t": "**沒有混音器視窗**，所以你一次設定一條音軌的音量和特效。訪談這樣就夠了。二十條音軌的節目，Audition 更容易管理。"
     },
     "rev:audacity:story:beep.heading": {
       "h": "a9b88a627273",
@@ -261,12 +245,8 @@
       "t": "頻譜刪除工具"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "91eade7e5311",
-      "t": "可以移除聲音。我們還沒試過這個步驟。"
-    },
-    "rev:audacity:story:beep.b[3].t[0]": {
-      "h": "45c688c702ed",
-      "t": "如果嗶聲和某個字的音高相同，並蓋住了部分字音，您也可能會失去部分語音。"
+      "h": "d73e29d3f32e",
+      "t": " 會移除聲音。我們尚未嘗試這一步。若嗶聲在相同音高下蓋住部分單字，你也可能會失去那個單字的一部分。"
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -483,6 +463,70 @@
     "rev:audacity:note:loudness": {
       "h": "4ead3e5f8da2",
       "t": "Audition 可一次調整多段片段的音量，使其一致。Audacity 則會將您選取的音訊調整到一個音量目標，因此必須逐段匹配。"
+    },
+    "rev:audacity:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:audacity:slides[1].alt": {
+      "h": "a83f4a770119",
+      "t": "在 Audacity 4.0.2 中對合成測試音訊執行 Noise Reduction，選取的是只有雜訊的設定檔。"
+    },
+    "rev:audacity:slides[1].caption": {
+      "h": "85bbe9e64092",
+      "t": "合成測試音訊。已剪掉停頓；播放速度比即時快。"
+    },
+    "rev:audacity:slides[1].clip.alt": {
+      "h": "a83f4a770119",
+      "t": "在 Audacity 4.0.2 中對合成測試音訊執行 Noise Reduction，選取的是只有雜訊的設定檔。"
+    },
+    "rev:audacity:slides[1].clip.caption": {
+      "h": "85bbe9e64092",
+      "t": "合成測試音訊。已剪掉停頓；播放速度比即時快。"
+    },
+    "rev:audacity:story:bleep-word.heading": {
+      "h": "1bbc2b968903",
+      "t": "你可以在 Audacity 中把一個字消音嗎？"
+    },
+    "rev:audacity:story:bleep-word.b[0].t[0]": {
+      "h": "868e38403740",
+      "t": "**可以。選取該字，然後選 Generate > Tone。**音調會剛好填滿你選取的部分，句子其餘部分保持原來位置。"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[0].alt": {
+      "h": "c85c0c86a36e",
+      "t": "Audacity 4 中一句朗讀句子的波形，其中 Tuesday 一字已被選取"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[0].detail": {
+      "h": "cf21dbcf13fc",
+      "t": "Audacity"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[1].alt": {
+      "h": "0de747a306ca",
+      "t": "同一句話，單字原先的位置變成實心音調區塊，兩側的語音不變"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[1].detail": {
+      "h": "cf21dbcf13fc",
+      "t": "Audacity"
+    },
+    "rev:audacity:story:bleep-word.b[2].t[0]": {
+      "h": "db54e7cf0ff2",
+      "t": "在我們使用的音量（0.8）下，音調比周圍的語音高，所以**發布前請選較低的振幅並重聽**。復原會把該字帶回來。"
+    },
+    "hl:audacity[0].text": {
+      "h": "fabc83c8c527",
+      "t": "我用 REAPER 做大多數事情，但 audacity 在錄製語音片段方面找到了一個不錯的小利基，因為它做起來更省事。"
+    },
+    "hl:audacity[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:audacity[1].text": {
+      "h": "8dd1f6ff3722",
+      "t": "我對 Audacity 4.0 非常失望，已決定不再使用這一版，因為它眾多問題讓連基本音訊編輯都變得不必要地困難。"
+    },
+    "hl:audacity[1].source": {
+      "h": "0a1dccdc95a6",
+      "t": "Audacity Forum, 2026"
     }
   }
 }

@@ -525,12 +525,12 @@
       "t": "我们只为 AppFlowy 和 AFFiNE 计了时。该测试没有包含 Notion，因此 Notion 没有速度评级。"
     },
     "cmp:notion:trial.gn[AppFlowy]": {
-      "h": "f6d272bcfc78",
-      "t": "此评级只比较 AppFlowy 和 AFFiNE 在打开约 90,000 字页面时的表现。该测试没有包含 Notion。"
+      "h": "9d895e7d6762",
+      "t": "这一评级只比较 AppFlowy 和 AFFiNE，用的页面约 90,000 字。短页面给人的差距可能会小得多。Notion 没有参加这次测试。"
     },
     "cmp:notion:trial.gn[AFFiNE]": {
-      "h": "28440454f972",
-      "t": "此评级只比较 AFFiNE 和 AppFlowy 在打开约 90,000 字页面时的表现。短页面的体验可能接近得多。该测试没有包含 Notion。"
+      "h": "9d895e7d6762",
+      "t": "这一评级只比较 AppFlowy 和 AFFiNE，用的页面约 90,000 字。短页面给人的差距可能会小得多。Notion 没有参加这次测试。"
     },
     "cmp:notion:qa[0][0]": {
       "h": "210a60751104",

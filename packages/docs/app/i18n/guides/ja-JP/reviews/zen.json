@@ -445,8 +445,8 @@
       "t": "Hacker News、2023年"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "58dbb925b9b4",
-      "t": "Zen にはインポート機能の説明があります。実際には試していません。"
+      "h": "7dba15ca39bf",
+      "t": "Zen はインポートを文書化しています。試していません。Arc: これは Arc を離れることについてなので、Arc 自体には当てはまりません。"
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -477,8 +477,8 @@
       "t": "Zen ではこれを Boosts とも呼びます。"
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "57e2160928bf",
-      "t": "確認したリリースでは、保護された動画を再生できませんでした。Zen によると 1.28b で修正されていますが、こちらでは確認していません。Arc での動作は未確認です。"
+      "h": "c3004e830f1c",
+      "t": "私たちがレビューしたリリースでは保護された動画が再生されませんでした。Zen によれば 1.28b で修正されるとのことですが、テストはしていません。Arc が保護された動画を再生したかどうかは読めたページには示されておらず、Arc はもはや試すために利用できません。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",
@@ -583,6 +583,46 @@
     "gr:reviews/zen:Zen:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
+    },
+    "hl:zen[0].text": {
+      "h": "8d4bd6b2db00",
+      "t": "Firefox ベースですが、Arc のほぼドロップイン置き換えとして強く推奨できます。"
+    },
+    "hl:zen[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[1].text": {
+      "h": "88ff53101eea",
+      "t": "古いマシンでも驚くほど素晴らしく動作します。最初はすべての Mod に鼻をつまんでいましたが、いくつか試したらハマりました。"
+    },
+    "hl:zen[1].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
+    },
+    "hl:zen[2].text": {
+      "h": "b80b16b55b99",
+      "t": "…Zen に切り替えたところ、必要なことに対してほぼ機能が揃っていて、振り返っていません。"
+    },
+    "hl:zen[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[3].text": {
+      "h": "9dec1045ba05",
+      "t": "Zen が本当に好きになりたいのですが、時々 RAM をすべて食いつぶします。"
+    },
+    "hl:zen[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[4].text": {
+      "h": "fd93f86a5926",
+      "t": "Zen は UI がとても素敵で、多くの QOL 機能がありますが、残念ながらハードウェアデコーディングを使わない問題や、Fedora でコーデックのサポートが不足している問題 (通常の Firefox では問題なく取得できる) があります。これにより一部の Web サイトでひどくラグします。"
+    },
+    "hl:zen[4].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
     }
   }
 }

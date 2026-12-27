@@ -859,6 +859,14 @@
     "gr:alternatives/cursor:VS Code (OSS):Overall.st": {
       "h": "6cd49c0652e4",
       "t": "Impossible à tester pour l'instant"
+    },
+    "cmp:cursor:speed[Zed]": {
+      "h": "9b7b145d06a4",
+      "t": "VS Code (OSS) et Zed ont obtenu leurs notes de vitesse dans notre test avec VS Code. Cursor ne faisait pas partie de ce test."
+    },
+    "cmp:cursor:speed[VS Code (OSS)]": {
+      "h": "9b7b145d06a4",
+      "t": "VS Code (OSS) et Zed ont obtenu leurs notes de vitesse dans notre test avec VS Code. Cursor ne faisait pas partie de ce test."
     }
   }
 }

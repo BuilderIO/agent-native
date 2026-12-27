@@ -38,7 +38,7 @@ const deDE = {
       "google-docs":
         "Prüfe eine Kopie in WordCraft mit aktivierter Änderungsverfolgung. Wenn ihr gleichzeitig am Dokument arbeitet, teste diese Funktion vor dem Wechsel.",
       outlook:
-        "MailCraft öffnet ein lokales Beispielpostfach. Probiere das Lesen und Sortieren ohne echtes Konto aus.",
+        'MailCraft bringt E-Mails, Termine, Kontakte und Aufgaben in ein Fenster. Die Browser-Edition öffnet ein Offline-Beispielpostfach, damit Sie das Layout erkunden können, ohne Ihr Konto zu verbinden. Auf einem Mac baut "Get" die Mac-Edition.',
       figma:
         "Öffne eine Figma-Datei in OpenPencil. Verbinde in FigCraft zwei Ansichten zu einem klickbaren Prototyp, bevor du eine gemeinsame Bibliothek überträgst.",
       "google-photos":
@@ -696,6 +696,23 @@ const deDE = {
       },
     },
     listing: {
+      meetily: {
+        overview: "Meetily Community erfordert einen Apple silicon Mac. Wenn Sie auf Get klicken, fragt Desktop vor dem Download der App (48.1 MB) von Zackriya Solutions und fünf Modelldateien (3.41 GB insgesamt) von Hugging Face. Parakeet transkribiert Aufnahmen und Qwen erstellt Zusammenfassungen auf Ihrem Mac.\n\nFür eine Aufnahme in Downloads oder auf dem Desktop öffne zuerst Meetily. Wähle in Agent-Native “Copy recording to Meetily” aus und importiere dann die Kopie in Meetily.\n\nPrüfen Sie Namen und Fristen anhand des Transkripts, bevor Sie Ihre Notizen teilen. Die Bilder zeigen die Linux-Edition.",
+        features: {
+          "0": "Besprechungsaufnahmen transkribieren",
+          "1": "Im Transkript suchen",
+          "2": "Einen Anruf lokal zusammenfassen",
+        },
+      },
+      hex: {
+        overview:
+          "Diktiere eine Nachricht oder einen Entwurf auf einem Apple silicon Mac mit macOS 15 oder neuer.\n\nAuf unserem Mac hat Hex beim ersten Öffnen automatisch etwa 733 MB Sprachmodelldateien heruntergeladen. Die 49.8 MB große App ist separat. Sobald die Modelle bereit sind, kannst du offline diktieren.\n\nDie Demo zeigt Hex unter Linux.",
+        features: {
+          "0": "Diktierten Text an der Cursorposition einfügen",
+          "1": "Füllwörter entfernen",
+          "2": "Namen zu deinem Wortschatz hinzufügen",
+        },
+      },
       opendesign: {
         overview:
           "Prüfe einen Prototyp in einer lokalen Version von OpenDesign und stelle Fragen zu einzelnen Elementen.",
@@ -927,7 +944,7 @@ const deDE = {
       "notecraft-find-broken-links":
         "Finde Links zu fehlenden Seiten in dem Teil deines Notizbuchs, den du gerade durchsuchst.",
       "mailcraft-split-inbox":
-        "Probiere die Tabs Direct und Lists im Beispiel-Posteingang von MailCraft aus. Du kannst gespeicherte .eml- und .mbox-Dateien importieren, hier aber kein Live-Postfach verbinden.",
+        'Probieren Sie die Tabs "Direct" und "Lists" im Beispielpostfach von MailCraft aus. Auf einem Mac beenden Sie MailCraft, bevor Sie diesen Mod hinzufügen; er baut die App neu. Sie können in der Browser-Edition gespeicherte .eml- und .mbox-Dateien importieren, aber Sie können hier kein Live-Postfach verbinden.',
       "mailcraft-check-audience":
         "Hebe bei Allen antworten seit der letzten Antwort hinzugefügte Empfänger samt Prüfungen auf externe und ähnliche Adressen hervor.",
       "figcraft-explode-layers":
@@ -1345,6 +1362,8 @@ const deDE = {
     scrollMod: "Scrollleisten leichter greifen.",
     craftTagline: "Open-Source-Alternative zu {{product}}",
     summaries: {
+      meetily: "Verwandeln Sie eine Besprechungsaufnahme in ein Transkript und eine Zusammenfassung.",
+      hex: "Sprache offline mit Hex in Text umwandeln.",
       opendesign: "Hefte Feedback an einzelne Teile eines Prototyps.",
       pireel:
         "Schneide Clips zu, füge Untertitel hinzu und exportiere ein MP4.",
@@ -1403,7 +1422,7 @@ const deDE = {
       notecraft:
         "Schreibe und skizziere Notizen. Deine Seiten bleiben in der App.",
       mailcraft:
-        "Probiere Beispiel-Mails aus oder importiere gespeicherte .eml- und .mbox-Dateien.",
+        'Probieren Sie Beispiel-E-Mails oder importieren Sie gespeicherte .eml- und .mbox-Dateien. Auf einem Mac baut "Get" die Mac-Edition.',
       artcraft: "Erstelle Bilder und Videos mit KI.",
       anicraft: "Animiere 2D-Vektorgrafiken.",
       fontcraft: "Vergleiche und ordne Schriften.",
@@ -4524,7 +4543,7 @@ const deDE = {
     lightroomClassicGrade:
       "darktable hat ein C erhalten, Lightroom Classic, RawTherapee und LightCraft ein D. Beim Aufhellen der Fotos war darktable am schnellsten, beim Exportieren Lightroom Classic. Lightroom Classic brauchte am längsten, um einen neuen Ordner anzuzeigen, RawTherapee am längsten zum Aufhellen der Fotos und LightCraft mit großem Abstand am längsten zum Exportieren.",
     designAppsTimed:
-      "Unsere Bewertungen für die Geschwindigkeit von FigCraft und OpenPencil vergleichen nur diese beiden Apps, mit einem großen Design aus 9.704 Ebenen. Bei einer kleinen Datei kann der Unterschied viel geringer wirken. FigCraft lief im Browser von einer Kopie auf einem Mac, deshalb enthalten die Zeiten nicht das Laden der Web-App. Figma und Agent-Native Design waren nicht Teil dieses Tests.",
+      "Wir haben FigCraft, OpenPencil und unser eigenes Agent-Native Design mit einem Entwurf mit 9.704 Ebenen getestet. Bei kleineren Dateien können die Unterschiede geringer ausfallen. Beide Web-Apps liefen lokal. Ihre Ladezeit zählt nicht mit. Figma haben wir nicht gemessen.",
     taskAppsTimed:
       "Wir haben Super Productivity und Vikunja in Chrome auf demselben Mac mit 3.000 Aufgaben getestet. Todoist erlaubt pro Projekt höchstens 300 offene Aufgaben.",
     whiteboardAppsTimed:
@@ -4536,7 +4555,7 @@ const deDE = {
     databaseAppsTimed:
       "Unsere Bewertungen für die Geschwindigkeit von drawDB und ChartDB vergleichen nur diese beiden Apps, mit einer erfundenen Datenbank aus 2.000 Tabellen. Beide liefen im Browser von Kopien auf einem Mac. dbdiagram.io war nicht Teil dieses Tests.",
     mailAppsTimed:
-      "Unsere Bewertungen für die Geschwindigkeit von MailCraft und Thunderbird vergleichen nur diese beiden Apps, unter Linux und mit 100.000 erfundenen Nachrichten. Wir haben die Desktop-App von MailCraft gemessen, nicht die Web-Version, die Sie hier installieren. Outlook war nicht Teil dieses Tests.",
+      "Unsere Geschwindigkeitsnoten für MailCraft und Thunderbird vergleichen nur diese beiden Apps, unter Linux, mit 100,000 erfundenen Nachrichten. Wir haben die Desktop-App von MailCraft unter Linux gestoppt. Outlook war bei diesem Test nicht dabei.",
     noteAppsTimed:
       "Unsere Bewertungen für die Geschwindigkeit von AppFlowy und AFFiNE vergleichen nur diese beiden Apps, mit langen erfundenen Dokumenten auf demselben Mac. Notion war nicht Teil dieses Tests.",
   },
