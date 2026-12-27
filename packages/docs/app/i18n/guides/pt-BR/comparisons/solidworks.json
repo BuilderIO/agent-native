@@ -133,8 +133,8 @@
       "t": "**Use seu próprio fatiador.** O SolidCraft oferece suporte à exportação em STL e 3MF, mas não testamos essas exportações."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
-      "h": "14738d7cc72d",
-      "t": "**Mantenha uma cópia no Mac.** Quando reabrimos o projeto que tínhamos baixado, o corpo sólido estava intacto."
+      "h": "e959a73bed36",
+      "t": "**Designs no navegador baixam como arquivos .sc locais.** Reabrir nosso arquivo baixado manteve o corpo sólido intacto."
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
       "h": "603c4bd2ce39",
@@ -249,12 +249,12 @@
       "t": "**Montagens, roscas e desenhos estão incluídos.** O app lidou com vistas explodidas de pinos, roscas modeladas e folhas de desenho, mas nosso desenho ainda precisava de indicações dos furos e da profundidade do rebaixo."
     },
     "alt:solidworks:app:freecad.rev.bad[0]": {
-      "h": "e3772c07f24a",
-      "t": "**Peça uma cópia STEP antes de perder o acesso ao SOLIDWORKS.** Os dois apps gratuitos abriram nosso arquivo STEP, mas nenhum abriu nossas peças nativas."
+      "h": "52bd435d8d22",
+      "t": "**Peças nativas SOLIDWORKS não abriram.** Os dois aplicativos gratuitos abriram nosso arquivo STEP, enquanto nenhum abriu qualquer uma de nossas 10 peças nativas .sldprt."
     },
     "alt:solidworks:app:freecad.rev.bad[1]": {
-      "h": "dc6df0a9916e",
-      "t": "**Confira as bordas arredondadas depois de redimensionar.** O suporte do motor manteve o novo tamanho, mas uma borda arredondada perdeu a referência."
+      "h": "ac29eade3311",
+      "t": "**Redimensionar uma peça pode quebrar bordas arredondadas.** Nosso suporte de motor manteve o novo tamanho, mas uma borda arredondada perdeu sua referência."
     },
     "alt:solidworks:app:freecad.rev.bad[2]": {
       "h": "6bf8862cc3ce",
@@ -421,8 +421,8 @@
       "t": "Requer o plano Premium."
     },
     "orig:solidworks:perf.summary": {
-      "h": "c5a1f6fb5075",
-      "t": "**O SolidCraft parece bem mais ágil que o FreeCAD** ao abrir e exportar um conjunto STEP pesado. O FreeCAD pode parecer um pouco mais rápido ao escalar o modelo inteiro, mas salve primeiro porque o nosso travou uma vez ao redimensionar.\n\nO SOLIDWORKS não é cronometrado aqui porque só roda no Windows, e as velocidades podem diferir em outros modelos."
+      "h": "0b4ca7e3b9b6",
+      "t": "**O SolidCraft parece muito mais ágil do que o FreeCAD** ao abrir e exportar um conjunto STEP pesado. O FreeCAD foi um pouco mais rápido ao escalonar o modelo inteiro, embora tenha travado uma vez durante essa tarefa.\n\nO SOLIDWORKS não é cronometrado aqui porque só funciona no Windows, e as velocidades podem diferir em outros modelos."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -493,8 +493,8 @@
       "t": "**O SolidCraft oferece o básico para projetar uma peça para impressão 3D.** O FreeCAD também permite planejar cortes para uma fresadora.\n\nMantenha os arquivos SOLIDWORKS originais se precisar editar esboços ou vínculos da montagem. Uma cópia STEP não preserva nenhum dos dois."
     },
     "cmp:solidworks:takeaway": {
-      "h": "fa26dd8e6037",
-      "t": "**Continue com o SOLIDWORKS se os clientes precisarem receber de volta uma montagem editável.** Você também pode alterar um esboço e aplicar essa alteração aos projetos existentes.\n\n**Experimente o SolidCraft para criar peças novas para impressão 3D.** Comece com uma peça conhecida e confira as dimensões no seu fatiador.\n\n**Experimente o FreeCAD se quiser modelar uma peça e planejar a usinagem em um único aplicativo gratuito para desktop.** Teste a configuração de chapa metálica antes de prometer um padrão planificado."
+      "h": "8206f02247d9",
+      "t": "**Fique com o SOLIDWORKS se clientes precisam de um conjunto editável de volta.** Você também pode mudar um esboço e levar essa mudança para seus designs existentes.\n\n**Experimente o SolidCraft para peças novas que você vai imprimir em 3D.** Ele exporta STL e 3MF para seu fatiador, embora não tenhamos testado nenhuma das exportações.\n\n**Experimente o FreeCAD se você quer modelar uma peça e planejar a usinagem em um aplicativo gratuito para desktop.** Chapa metálica precisa do complemento separado SheetMetal e de uma dependência do Python."
     },
     "cmp:solidworks:method": {
       "h": "1a9449157107",
@@ -681,8 +681,8 @@
       "t": "Hacker News, 2025, sobre a versão 1.0"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "c5a1f6fb5075",
-      "t": "**O SolidCraft parece bem mais ágil que o FreeCAD** ao abrir e exportar um conjunto STEP pesado. O FreeCAD pode parecer um pouco mais rápido ao escalar o modelo inteiro, mas salve primeiro porque o nosso travou uma vez ao redimensionar.\n\nO SOLIDWORKS não é cronometrado aqui porque só roda no Windows, e as velocidades podem diferir em outros modelos."
+      "h": "0b4ca7e3b9b6",
+      "t": "**O SolidCraft parece muito mais ágil do que o FreeCAD** ao abrir e exportar um conjunto STEP pesado. O FreeCAD foi um pouco mais rápido ao escalonar o modelo inteiro, embora tenha travado uma vez durante essa tarefa.\n\nO SOLIDWORKS não é cronometrado aqui porque só funciona no Windows, e as velocidades podem diferir em outros modelos."
     },
     "cmp:solidworks:trial.method": {
       "h": "94da5623872d",
@@ -729,8 +729,8 @@
       "t": "O SolidCraft consegue manter editáveis meus esboços do FreeCAD?"
     },
     "cmp:solidworks:qa[2][1]": {
-      "h": "5c2524619980",
-      "t": "O guia de arquivos do SolidCraft lista esboços, ressaltos, cavidades e outros recursos que ele consegue ler de arquivos FCStd. Algumas peças são importadas como sólidos e esboços. Confira se ainda consegue alterar uma dimensão que usa antes de migrar o projeto."
+      "h": "979b559651ba",
+      "t": "O guia de arquivos do SolidCraft lista esboços, pads, bolsões e outros recursos que ele pode ler de arquivos FCStd. Algumas peças vêm como sólidos e esboços apenas, sem histórico completo de recursos."
     },
     "cmp:solidworks:qa[2][2]": {
       "h": "9fbf51d0bbe3",
@@ -753,8 +753,8 @@
       "t": "Uma verificação de interferência detecta todas as sobreposições em uma montagem STEP?"
     },
     "cmp:solidworks:qa[4][1]": {
-      "h": "a529f89bab25",
-      "t": "O guia STEP do SolidCraft informa que as verificações de interferência ignoram superfícies abertas. Confira se as peças que você precisa comparar foram importadas como sólidos antes de confiar no resultado."
+      "h": "ddb83f16b9f7",
+      "t": "**Não.** O guia STEP do SolidCraft diz que verificações de interferência ignoram superfícies abertas, então apenas sólidos fechados são comparados."
     },
     "cmp:solidworks:qa[4][2]": {
       "h": "a5657fb25820",

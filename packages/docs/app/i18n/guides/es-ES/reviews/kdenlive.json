@@ -580,14 +580,6 @@
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
     },
-    "gr:reviews/kdenlive:Premiere Pro:Development.s": {
-      "h": "dc3402f52085",
-      "t": "Confirmamos actualizaciones de Premiere Pro en cinco meses: enero, abril, junio, septiembre y noviembre de 2026. No encontramos fechas de lanzamiento para los otros siete."
-    },
-    "gr:reviews/kdenlive:Premiere Pro:Development.st": {
-      "h": "5f1009f86533",
-      "t": "No hay información pública"
-    },
     "gr:reviews/kdenlive:Premiere Pro:Performance.s": {
       "h": "83a8b7a185cb",
       "t": "Premiere Pro 27.0.1 no se inició después de que le denegáramos el acceso a las carpetas Documents, Desktop y Downloads. En una prueba anterior cronometramos solo dos pasos pequeños, y una calificación necesita tres tareas compartidas."

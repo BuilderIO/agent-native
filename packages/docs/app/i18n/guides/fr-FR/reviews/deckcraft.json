@@ -29,8 +29,8 @@
       "t": "Si vous avez dix minutes au lieu de vingt, masquez les diapositives que vous pouvez sauter. Elles resteront dans le deck pour l’exposé plus long."
     },
     "rev:deckcraft:snag": {
-      "h": "994278ce693d",
-      "t": "Vérifiez la mise en page sur l’ordinateur que vous utiliserez pour votre présentation. Certaines diapositives s’affichaient différemment ici, même si les modifications ont bien été reportées dans PowerPoint."
+      "h": "89cf60aa50c8",
+      "t": "**Certaines diapositives semblaient différentes sur l’ordinateur de présentation, même si les modifications sont bien revenues dans PowerPoint.**"
     },
     "rev:deckcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**Répétez les diapositives qui se construisent étape par étape.** DeckCraft ne prend en charge que certaines animations PowerPoint.\n\nDeckCraft propose un serveur MCP qui permet à un agent de programmation de modifier des diapositives. Pour les macros PowerPoint, vous aurez toujours besoin de PowerPoint, car DeckCraft ne peut pas ouvrir les fichiers .pptm."
     },
     "rev:deckcraft:takeaway": {
-      "h": "36beaf61a365",
-      "t": "DeckCraft convient aux exposés que vous écrivez vous-même si vous pouvez répéter sur l’ordinateur de présentation. Pour une police d’entreprise, utilisez l’application Mac avec la police installée.\n\n**Gardez PowerPoint pour la vidéo, les animations complexes ou les graphiques qu’un collègue doit mettre à jour.** Une répétition peut révéler une vidéo cassée, mais un graphique peut sembler correct après avoir perdu ses données."
+      "h": "ecb440232039",
+      "t": "DeckCraft convient aux présentations que vous écrivez vous-même. Pour une police d’entreprise, utilisez l’application Mac avec la police installée.\n\n**Gardez PowerPoint pour la vidéo, les animations complexes ou les graphiques qu’un collègue doit mettre à jour.** Un graphique peut sembler correct après avoir perdu ses données."
     },
     "rev:deckcraft:feedback": {
       "h": "615e661943df",
@@ -153,8 +153,8 @@
       "t": "12 sur 19 semblaient corrects dans les deux applications"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "21dafe30a82f",
-      "t": "Chaque fichier a conservé votre modification, et 18 sur 19 semblaient corrects une fois rouverts dans PowerPoint. Certaines diapositives peuvent sembler différentes dans DeckCraft lui-même, alors vérifiez les deux avant d'envoyer."
+      "h": "8f0ffaa2ecb7",
+      "t": "Les 19 présentations ont toutes conservé notre modification, et 18 semblaient correctes de retour dans PowerPoint. Sept sur 19 semblaient différentes dans l’éditeur web de DeckCraft lui-même."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",
@@ -177,8 +177,8 @@
       "t": "Puis-je compter sur DeckCraft pour une présentation en direct ?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "1cbb2267113c",
-      "t": "**Répétez les changements de diapositives sur l’ordinateur depuis lequel vous présenterez.** Les deux applications placent les effets entre les diapositives sur l’onglet Transitions, mais certains effets sont différents dans DeckCraft.\n\nDeckCraft ouvre les notes du présentateur dans une fenêtre séparée. Gardez-la sur votre propre écran et vérifiez l’écran du public, car un présentateur a vu les notes là aussi.\n\nDeckCraft liste 64 effets d’animation et ne prend pas en charge la vidéo WMV. Des utilisateurs ont signalé un plantage sur un MacBook Pro avec Touch Bar et une vidéo qui ne démarrait pas sur Linux."
+      "h": "a956153d9d23",
+      "t": "**Les effets peuvent sembler différents dans DeckCraft, et les notes de l’orateur peuvent atteindre l’écran du public.** Les deux applications placent les effets entre diapositives sur l’onglet Transitions, mais certains effets semblent différents dans DeckCraft.\n\nDeckCraft ouvre les notes de l’orateur dans une fenêtre séparée. Gardez-la sur votre propre écran, car un présentateur a vu les notes aussi sur l’écran du public.\n\nDeckCraft indique 64 effets d’animation et ne prend pas en charge la vidéo WMV. Des utilisateurs ont signalé un plantage sur un MacBook Pro avec Touch Bar et une vidéo qui ne démarrait pas sous Linux."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -417,12 +417,12 @@
       "t": "Laissez un commentaire sur une diapositive dans DeckCraft."
     },
     "rev:deckcraft:note:slide-transitions": {
-      "h": "e0c18ba317c2",
-      "t": "Certains effets s’affichent différemment dans DeckCraft. Répétez ceux qui comptent."
+      "h": "44859928df1a",
+      "t": "**Certains effets semblent différents dans DeckCraft.**"
     },
     "rev:deckcraft:note:font-replacement": {
-      "h": "27370831538c",
-      "t": "DeckCraft modifie une police à la fois. Vérifiez les petites légendes après chaque changement."
+      "h": "f419f559bfe9",
+      "t": "DeckCraft change une police à la fois, si bien que les petites étiquettes nécessitent un changement séparé."
     },
     "orig:powerpoint:plans": {
       "h": "5a9830b3be3d",

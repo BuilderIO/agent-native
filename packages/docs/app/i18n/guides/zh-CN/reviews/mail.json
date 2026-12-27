@@ -13,8 +13,8 @@
       "t": "一款免费的 Gmail 邮件客户端"
     },
     "rev:mail:reason": {
-      "h": "a6de646c2b64",
-      "t": "Agent-Native Mail 是一款免费的早期版收件箱，连接你现有的 Gmail 账号。它适合觉得 Gmail 页面太繁杂、想用键盘浏览邮件对话的人。建议同时保留 Gmail：我们尚未确认它是否有手机应用、能否离线收邮件，或能否在一个列表中管理多个账号，而且这是我们自己的应用。"
+      "h": "c1e2446faa55",
+      "t": "我们开发了 Agent-Native Mail，这是一个免费收件箱，可以把多个 Gmail 账户汇总在一起。你可以用键盘在对话间移动，但需要联网。"
     },
     "rev:mail:headline": {
       "h": "aaec1702d1d7",
@@ -37,16 +37,16 @@
       "t": "功能"
     },
     "rev:mail:tradeoff": {
-      "h": "a0c25773b01f",
-      "t": "**Gmail 有过滤器、阅读窗格、自己的手机应用，还能在 Chrome 中离线收邮件。**其中有些功能需要手动开启；Gmail 还会在部分语言中免费总结较长的邮件对话。\n\nAgent-Native Mail 旁边的问号表示我们尚未确认该功能。关于 Gmail 的说明来自 Google 帮助页面。我们尚未确认 Agent-Native Mail 是否有手机应用、是否支持离线收邮件，或能否在一个列表中显示多个账号。"
+      "h": "49e41d051cf2",
+      "t": "**Agent-Native Mail 把多个 Gmail 账户汇总到你电脑上的一个收件箱中。** 搜索一次即可跨所有账户查找。在电脑上使用 Gmail 时，你需要切换账户。它的手机应用提供 All inboxes 视图。"
     },
     "rev:mail:takeaway": {
-      "h": "9164607ee1f8",
-      "t": "**如果你只有一个 Gmail 账号、觉得 Gmail 页面太繁杂，又喜欢尝试新工具，可以试试 Agent-Native Mail。** 如果有备用 Gmail 账号，可以先用它试试；在决定之前，也可以让 Gmail 同时保持打开。\n\n**如果你需要在手机上集中管理多个账号、离线收邮件，或需要手机应用，请继续使用 Gmail。** 我们尚未确认这里是否支持这些功能。如果你不希望其他公司访问你的邮件，继续使用 Gmail 也很合适。\n\n如果让你困扰的是 Gmail 中的 AI，可以先在 Gmail 设置中将其关闭，再决定是否切换。"
+      "h": "70c8d1ed38d4",
+      "t": "**如果你想一次搜索多个 Gmail 账户**，并在不离开对话列表的情况下回复，可以试试 Agent-Native Mail。\n\n**如果你需要 Gmail 的手机应用或在 Chrome 中离线使用，请继续用 Gmail。** 如果你只是想要一个更清静的收件箱，可以先试着关闭 Gmail 的额外标签页。"
     },
     "rev:mail:feedback": {
-      "h": "708754e8693e",
-      "t": "Builder.io 开发了 Agent-Native Mail，也运营这个网站。表格中仍有太多功能尚未确认，因此暂不对其功能评分。\n\n图片展示了 Split Reading Pane 和 Priority Inbox 模组如何改变收件箱。我们尚未试用这些模组。我们按照与其他应用相同的规则为自家应用评分。Gmail 的功能说明来自 Google 帮助页面。Unanswered questions 模组的特写图是从我们自己的图片中裁剪出来的，显示的是虚构邮件。"
+      "h": "8c1d7f61a975",
+      "t": "Builder.io 开发了 Agent-Native Mail 并运营本网站。\n\n图片展示了 Split Reading Pane 和 Priority Inbox 这两个 mod 如何改变收件箱。我们还没有试用这些 mod。我们用与评判其他应用相同的规则评判自己的应用。Gmail 的功能说明来自 Google 的帮助页面。Unanswered questions mod 的特写截取自我们自己的图片，展示的是虚构的邮件。"
     },
     "rev:mail:desc": {
       "h": "e387b69b7230",
@@ -65,8 +65,8 @@
       "t": "**你可以全程用键盘操作。** 用 j 和 k 键或方向键在对话间移动，回复时也能同时看到上下文。"
     },
     "rev:mail:v.bad[0]": {
-      "h": "9ef6f9cfcc00",
-      "t": "**它可能无法取代手机上的 Gmail 应用。**我们尚未确认是否有手机应用、离线邮件功能，或在同一个列表中查看多个账号的功能。"
+      "h": "c7ae89c45b55",
+      "t": "**你需要联网。** Agent-Native Mail 没有离线模式，也没有自己的手机应用。"
     },
     "rev:mail:v.bad[1]": {
       "h": "3002039e8972",
@@ -89,8 +89,8 @@
       "t": "使用我们的 Unanswered questions 模组展示。"
     },
     "rev:mail:method[0][0]": {
-      "h": "758d614867c4",
-      "t": "我们移除了 Gmail 的开发评分，因为博客文章、移动端更新和有限范围的推出，无法完整反映网页版的发布情况。"
+      "h": "312d8727c8da",
+      "t": "我们确认 Gmail 网页版在 5 个月里有更新。Google 的公告没有说明每次推送具体何时全部完成。"
     },
     "rev:mail:method[1][0]": {
       "h": "eb8d6e4784bf",
@@ -125,8 +125,8 @@
       "t": "你需要准备"
     },
     "rev:mail:compat.table.takeaway": {
-      "h": "bf915d2384a4",
-      "t": "决定之前，继续同时使用 Gmail，尤其是处理手机、离线和多账号邮件时。"
+      "h": "48008e33da97",
+      "t": "Gmail 账户请使用 Agent-Native Mail。如果你的收件箱还需要包括 Outlook 或 Yahoo，可以试试 Thunderbird。"
     },
     "rev:mail:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,12 +153,12 @@
       "t": "只能连接 Gmail，不能连接 Outlook、iCloud 或 Yahoo。"
     },
     "rev:mail:compat.table.row[2].c[0]": {
-      "h": "bc1c29a467ae",
-      "t": "尚未确认"
+      "h": "f6751cc436bd",
+      "t": "有文档说明"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "0f52c647813f",
-      "t": "**我们尚未确认它能否同时显示多个账号**。"
+      "h": "39e268f4ab7b",
+      "t": "**在一个地方查看多个 Gmail 账户的邮件。** Mail 项目的文档记录了这个功能。我们还没有用真实账户测试过它。"
     },
     "rev:mail:story:less-noise.heading": {
       "h": "63aa672585a3",
@@ -357,8 +357,8 @@
       "t": "尚未测试"
     },
     "gr:reviews/mail:Gmail:Development.s": {
-      "h": "2cb908aa5fc8",
-      "t": "移动端更新和逐步推出的公告无法为 Gmail 网页版提供完整的发布记录。"
+      "h": "312d8727c8da",
+      "t": "我们确认 Gmail 网页版在 5 个月里有更新。Google 的公告没有说明每次推送具体何时全部完成。"
     },
     "gr:reviews/mail:Gmail:Development.st": {
       "h": "5f1009f86533",

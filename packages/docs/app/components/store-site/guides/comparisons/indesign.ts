@@ -13,7 +13,7 @@ export const indesign: GuideData = {
         id: "open-indd-files",
         name: "Open .indd files",
         values: ["verified", "partial", "missing"],
-        note: "DesignCraft converts the file as it opens it. All four files we opened lost text. Three were missing their fonts. Endnotes are dropped without a warning. Scribus cannot open .indd files. Export IDML from InDesign first, and check every page. 19 of 20 layouts arrived with mistakes or empty.",
+        note: "DesignCraft converts .indd files on open; all four we opened lost text (three were missing fonts) and endnotes are dropped without warning. Scribus cannot open .indd files, and 19 of 20 IDML layouts arrived with mistakes or empty.",
         sources: [
           "https://helpx.adobe.com/indesign/desktop/get-started/system-and-product-info/supported-file-formats.html",
           "https://github.com/storytold/designcraft/issues/3941",
@@ -82,7 +82,7 @@ export const indesign: GuideData = {
         id: "pdf-x-files-for-printers",
         name: "PDF/X files for printers",
         values: ["verified", "partial", "verified"],
-        note: "Ordinary photos pass in DesignCraft’s PDF/X-4. RGB (screen) colors you pick in the layout, or RGB inside a placed PDF, can fail its check. The older PDF/X-1a converts RGB for you, but an open report describes gray or brown bands in pictures with blue gradients. Ask your printer which one they take, and check a proof. Scribus exports PDF/X-1a, PDF/X-3 and PDF/X-4.",
+        note: "Ordinary photos pass in DesignCraft’s PDF/X-4, while RGB colors in the layout or a placed PDF can fail its check. The older PDF/X-1a converts RGB automatically, though an open report describes gray or brown bands in blue gradients. Scribus exports PDF/X-1a, PDF/X-3 and PDF/X-4.",
         sources: [
           "https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html",
           "https://github.com/storytold/designcraft/issues/4194",
@@ -138,7 +138,7 @@ export const indesign: GuideData = {
         id: "epub-books",
         name: "EPUB books",
         values: ["verified", "verified", "missing"],
-        note: "InDesign and DesignCraft can both make an ebook. In DesignCraft’s web edition, both chapters appeared in the ebook’s contents once we set the heading style to export as h1, turned on Split Document in that style and split the book by export tags. If you need fixed pages, DesignCraft saves each one as a picture. Check the reading order separately from the print version. Scribus exports PDF, PostScript and XPS. Its export list has no EPUB.",
+        note: "InDesign and DesignCraft can both make an ebook. In DesignCraft’s web edition, both chapters appeared in the ebook’s contents once we set the heading style to export as h1, turned on Split Document in that style and split the book by export tags. If you need fixed pages, DesignCraft saves each one as a picture rather than live text. Scribus exports PDF, PostScript and XPS, with no EPUB export.",
         sources: [
           "https://helpx.adobe.com/indesign/desktop/save-export-and-publish/export-to-epub/export-to-epub.html",
           "https://github.com/storytold/designcraft#readme",
@@ -233,7 +233,7 @@ export const indesign: GuideData = {
     ],
     [
       "Can I send my work back to someone with InDesign?",
-      "Only as IDML, and expect problems: just 5 of 16 layouts came back right in InDesign. DesignCraft can’t save .indd, so keep the original.",
+      "Only as IDML, because DesignCraft can’t save .indd, and only 5 of 16 returned layouts came back intact in InDesign.",
       "Moving files between the two",
       "https://github.com/storytold/designcraft/blob/main/docs/file-format-parity.md",
     ],
@@ -257,7 +257,7 @@ export const indesign: GuideData = {
     ],
   ],
   takeaway:
-    "**Keep InDesign if a client needs an editable .indd file back.** Its tools for long books, catalogs and team reviews also make it the safer choice for daily production.\n\nChoose Scribus for new print work. It supports three common PDF/X standards for printers.\n\nTry DesignCraft for a familiar way to lay out articles, make a simple ebook or rescue an old .indd file. It’s still pre-alpha and imported text can go missing, so keep the original.",
+    "**Keep InDesign if a client needs an editable .indd file back.** Its tools for long books, catalogs and team reviews also make it the safer choice for daily production.\n\nChoose Scribus for new print work. It supports three common PDF/X standards for printers.\n\nTry DesignCraft for a familiar way to lay out articles, make a simple ebook or recover an old .indd file, though it’s still pre-alpha and imported text can go missing.",
   method:
     "InDesign is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nWe checked .indd import and PDF/X in DesignCraft 0.23.0 at the command line. Get installs the 0.22.0 web edition, where we tried linked frames, styles, data merge and EPUB. If only the maker’s desktop app has a feature, it counts as partly.\n\nWe opened four InDesign documents, from one page to 28, with DesignCraft 0.23.0’s command-line tool. All four opened. For the 28-page booklet we had the original fonts and pictures, and compared all of them with the PDF that InDesign made. The biggest difference was 6.8% of the pixels on one page. On a typical page it was between 2% and 3%. The other three files were opened without their original fonts, and all four lost some text. The converter DesignCraft uses was developed with files from the same public collection, so your own files may do worse. We exported EPUBs with DesignCraft’s command-line tool and in the web edition. We haven’t tried exporting PowerPoint slides.\n\nWe count months with a dated release over the last year. An app with fewer than six full months of release history also needs two public updates after its first release, at least two weeks apart.\n\nFor features, a full yes counts as one, partly as half and no as nothing.\n\nEach app’s user feedback sources are listed with its reports. A product only gets a grade when we have at least 10 of them in total. We don't turn public bug lists into scores, because people go there to report problems.\n\nFor the layout count, we opened InDesign’s IDML exchange files in DesignCraft’s 0.22.0 web edition, made one planned text change in each and saved IDML again. InDesign opened the files by script; we didn’t open them by hand. We compared with InDesign’s own reopened copy, so changes InDesign made itself are not counted against DesignCraft. 5 of 16 layouts passed. We chose 20, but four have no result. For three, InDesign’s own reopened copy hid over half a page or cut off over half the text, so we had nothing fair to compare with. For the fourth, we weren’t allowed to take pictures. We left out each of the four before it had a result. Its grade covers 16 layouts. Scribus’s score counts its 20 layouts. One of the eleven that failed did so because InDesign crashed both times we opened the file DesignCraft saved.\n\nFor Scribus, the answers come from its makers’ manual and feature list for version 1.6.7. We made the newsletter in the pictures with version 1.6.3 on Linux, using a script.\n\nWe also opened InDesign’s IDML files in Scribus 1.6.3 on Linux, Debian’s package, not the newest version. We count 20 layouts, all made by other people and all with the fonts their visible text uses. We first chose 20 and tried them, but left out six because they need fonts our Linux system doesn’t have. We replaced those with six others, picked before Scribus opened any of those six. We compared pages, text, fonts, frames, pictures and colors with the IDML file itself, because we had no PDF from InDesign. Unlike the DesignCraft test, this one only opened the files, because Scribus can’t save IDML. One of the 20 came in without mistakes, 18 had mistakes and one was empty. Fifteen showed text in the wrong font although the right one was installed. Even without that font fault, too few layouts would pass for a better letter than D. Some lost text or had it cut off, and some of that may happen in InDesign too. Four had shapes turned red. In three, text from the parent pages was printed over the page or missing. The D is for opening InDesign’s layouts, not for the quality of what you make in Scribus.\n\nScribus 1.6 can only search and replace in one linked text at a time, so it couldn’t replace the 52 separate labels in our 112-page Mac book. We timed Scribus 1.6.1 against DesignCraft 0.22.0 in a separate Linux test using a 240-page IDML book whose text flows through one linked story.",
 };

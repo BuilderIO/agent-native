@@ -21,6 +21,18 @@ export const googleChromeAlternatives: AlternativesGuide = {
     bad: "**The original uBlock Origin no longer runs in it.** Chrome removes only the most intrusive ads by itself, so for the rest you need a newer, more limited kind of blocker.",
     slides: [
       {
+        src: "/store-preview/guides/google-chrome/chrome-split.webp",
+        alt: "Google Chrome with two NASA pages side by side, the Zambezi River Delta next to an aerial view of the Lena Delta",
+        width: 2560,
+        height: 1600,
+      },
+      {
+        src: "/store-preview/guides/google-chrome/chrome-vertical.webp",
+        alt: "Google Chrome with tabs down the left sidebar, showing the NASA Earth Observatory page",
+        width: 2560,
+        height: 1600,
+      },
+      {
         src: "/store-preview/guides/google-chrome/chrome-tabs.webp",
         alt: "Google Chrome with five tabs across the top, three of them in a blue Winter trip tab group, showing an invented Larkhollow Journal article with a coastal lighthouse photo",
         width: 1440,
@@ -117,18 +129,18 @@ export const googleChromeAlternatives: AlternativesGuide = {
       bad: "**Brave has its own sync.** If you want your tabs on your phone, you’ll need Brave there too. One person also reports seeing more checks that they’re human.",
       slides: [
         {
+          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=6cf9374530",
+          alt: "Brave with the Shields panel open over a local schedule page, showing Shields up, 5 trackers, ads, and more blocked, and the expanded advanced options",
+          width: 1280,
+          height: 800,
+        },
+        {
           src: "/store-preview/guides/google-chrome/brave-tabs.webp",
           alt: "Brave with five tabs down the left sidebar, showing an invented magazine called Larkhollow Journal with photos of a lake, a mountain peak and a coastal lighthouse",
           width: 1440,
           height: 900,
         },
         clipSlide(braveScroll),
-        {
-          src: "/store-preview/guides/google-chrome/brave-shields.webp",
-          alt: "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked",
-          width: 1440,
-          height: 900,
-        },
         {
           src: "/store-preview/guides/google-chrome/brave-shields-options.webp",
           alt: "Brave with Shields advanced options open over the local Larkhollow Journal page, showing controls for trackers and ads, HTTPS upgrades, scripts, fingerprinting and third-party cookies",
@@ -147,7 +159,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
         bad: [
           "**You may still see ads in the browser itself.** One person left Brave over ads on the start page.",
           "**Some sites ask for extra checks.** One person says sites they used to visit without trouble started asking them to prove they were human.",
-          "**Check your saved passwords before you switch.** Keep Chrome available until you can sign in to the sites you need from Brave.",
+          "**Saved passwords don’t move from Chrome to Brave.** Keep Chrome available until you can sign in to the sites you need from Brave.",
         ],
         quotes: [
           {
@@ -221,7 +233,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       intro:
         "**Zen organizes tabs by project in a sidebar**, but you’ll need Firefox versions of your Chrome extensions.",
       good: "**Each project gets its own set of tabs.** You can put up to four pages in one window or peek at a link without losing your place.",
-      bad: "**Check your extensions and streaming sites first.** Zen needs Firefox add-ons and has no phone app. Streaming had trouble in the release we reviewed. Zen says version 1.28b fixes protected video.",
+      bad: "**Zen needs Firefox add-ons instead of Chrome extensions, and has no phone app.** Streaming had trouble in the release we reviewed. Zen says a later release fixes protected video.",
       slides: [
         {
           src: "/store-preview/apps/zen.webp",
@@ -241,7 +253,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           "**You can check a link without losing your place.** Glance opens it over the page you’re on. Close it, or keep it as a tab. Up to four pages can also sit side by side.",
         ],
         bad: [
-          "**Check your streaming sites after updating.** Zen says version 1.28b fixed protected video and music that wouldn’t play. We reviewed 1.27.1b and haven’t tested the fix.",
+          "**Protected video and music wouldn’t play in the release we reviewed.** Zen says a later release fixes it, though we haven’t tested the fix.",
           "**There’s no Zen phone app.** You can use Firefox on your phone with the same Mozilla account.",
           "**Try your everyday sites first.** One person says interactive sites looked wrong in Zen. Another says it sometimes uses up their memory.",
         ],
@@ -334,7 +346,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
     heading: "Can you take your bookmarks and passwords with you?",
     table: {
       takeaway:
-        "**Brave, Zen and Firefox import Chrome bookmarks,** so check your extensions and passwords first.",
+        "**Brave, Zen and Firefox import Chrome bookmarks.** Extensions and passwords don’t move with them.",
       columns: [
         "Bookmarks from Chrome",
         "Tabs and passwords sync",

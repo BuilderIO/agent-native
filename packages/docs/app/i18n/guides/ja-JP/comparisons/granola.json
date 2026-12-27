@@ -78,16 +78,16 @@
       "t": "Linuxでの3回のライブ通話のうち1回目からです。次のステップはすべて正しく記載されています。"
     },
     "alt:granola:app:yogurt.slides[1].alt": {
-      "h": "a84d7c760ce6",
-      "t": "作ったコールに対する Yogurt のトランスクリプトで、1人の話者の行は右に、もう1人の行は左の Them の下にあります"
+      "h": "f0f3a25f1ea7",
+      "t": "Yogurt の要約の拡大表示。次のステップ：John は1月15日金曜日までに予約フォームをテストし、Sam は1月12日火曜日までに写真のライセンスを送り、Priya は1月14日木曜日までにローンチメールを書く"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "fa51e181af47",
-      "t": "自分の行は右にあります。もう1人は Them です。"
+      "h": "a94b817e4ef8",
+      "t": "Yogurt は、Linux での初回の通話後、各タスクに担当者と期日を付けた。その後の2つの要約には間違いがあった。"
     },
     "alt:granola:app:yogurt.slides[2].alt": {
-      "h": "4494dbf9daac",
-      "t": "My notes の下に「ask Priya about the old logo」とタイプしたメモがあり、録音中の Yogurt 会議です"
+      "h": "a84d7c760ce6",
+      "t": "作ったコールに対する Yogurt のトランスクリプトで、1人の話者の行は右に、もう1人の行は左の Them の下にあります"
     },
     "alt:granola:app:yogurt.rev.intro": {
       "h": "626de31c07af",
@@ -676,6 +676,14 @@
     "gr:alternatives/granola:Yogurt:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "報告が少なすぎます"
+    },
+    "alt:granola:app:yogurt.slides[2].caption": {
+      "h": "fa51e181af47",
+      "t": "自分の行は右にあります。もう1人は Them です。"
+    },
+    "alt:granola:app:yogurt.slides[3].alt": {
+      "h": "4494dbf9daac",
+      "t": "My notes の下に「ask Priya about the old logo」とタイプしたメモがあり、録音中の Yogurt 会議です"
     }
   }
 }

@@ -78,16 +78,16 @@
       "t": "取自 Linux 上三通即時通話中的第一通。它的後續步驟全部正確。"
     },
     "alt:granola:app:yogurt.slides[1].alt": {
-      "h": "a84d7c760ce6",
-      "t": "Yogurt 對自編通話的逐字稿，一位說者的內容在右邊，另一位在左邊 Them 之下"
+      "h": "f0f3a25f1ea7",
+      "t": "Yogurt 摘要的特寫。下一步：John 會在 1 月 15 日星期五前測試預訂表單，Sam 會在 1 月 12 日星期二前寄出照片授權，Priya 會在 1 月 14 日星期四前寫好上市郵件"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "fa51e181af47",
-      "t": "你自己的內容在右邊。另一個人是 Them。"
+      "h": "a94b817e4ef8",
+      "t": "我們第一次在 Linux 上通話後，Yogurt 為每項工作都指派了負責人和日期。它接下來兩份摘要都出現錯誤。"
     },
     "alt:granola:app:yogurt.slides[2].alt": {
-      "h": "4494dbf9daac",
-      "t": "錄音中的 Yogurt 會議，我的筆記下打了「ask Priya about the old logo」這條筆記"
+      "h": "a84d7c760ce6",
+      "t": "Yogurt 對自編通話的逐字稿，一位說者的內容在右邊，另一位在左邊 Them 之下"
     },
     "alt:granola:app:yogurt.rev.intro": {
       "h": "626de31c07af",
@@ -676,6 +676,14 @@
     "gr:alternatives/granola:Yogurt:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "報告太少"
+    },
+    "alt:granola:app:yogurt.slides[2].caption": {
+      "h": "fa51e181af47",
+      "t": "你自己的內容在右邊。另一個人是 Them。"
+    },
+    "alt:granola:app:yogurt.slides[3].alt": {
+      "h": "4494dbf9daac",
+      "t": "錄音中的 Yogurt 會議，我的筆記下打了「ask Priya about the old logo」這條筆記"
     }
   }
 }

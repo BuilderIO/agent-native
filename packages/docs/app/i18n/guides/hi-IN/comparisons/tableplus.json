@@ -57,8 +57,8 @@
       "t": "**क्वेरी योजना पढ़ने में ज़्यादा काम लगता है।** दृश्य योजना TablePlus में अभी भी अनुरोध है। PostgreSQL पर आप स्वयं EXPLAIN चला सकते हैं और लौटाया टेक्स्ट पढ़ सकते हैं।"
     },
     "alt:tableplus:orig.rev.bad[2]": {
-      "h": "3e368d571c9d",
-      "t": "**पहले अपना डेटाबेस जाँचें।** TablePlus अपने समर्थित डेटाबेसों में Firebird या Teradata सूचीबद्ध नहीं करता। DBeaver Community दोनों सूचीबद्ध करता है।"
+      "h": "d07b644a05f8",
+      "t": "**TablePlus Firebird या Teradata सूचीबद्ध नहीं करता।** DBeaver Community दोनों सूचीबद्ध करता है।"
     },
     "alt:tableplus:orig.rev.q[0].text": {
       "h": "b1c36d994d3c",

@@ -29,8 +29,8 @@
       "t": "Pour un mur simple ou une surface peinte, MaterialCraft couvre tout le processus. Vous pouvez créer le motif, le voir sur un modèle, le régler avec des curseurs et enregistrer les images nécessaires à un jeu ou à une application 3D."
     },
     "rev:materialcraft:snag": {
-      "h": "fe17f93aa054",
-      "t": "Essayez un motif détaillé à la taille dont vous avez besoin avant de créer le reste du matériau. Certains blocs de la bibliothèque n’ont pas réussi à s’afficher."
+      "h": "fbbce48c1f08",
+      "t": "**Certains blocs de bibliothèque échouent à des résolutions plus élevées.** 17 éléments de bibliothèque sur 180 n'ont pas pu être rendus à 1024 pixels."
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**Choisissez Designer si vous devez ajuster un matériau dans une autre application.** Ses fichiers SBSAR conservent vos réglages de curseurs.\n\nMaterialCraft couvre les besoins de base avec une grande bibliothèque d’éléments prêts à l’emploi. Designer vous offre plus de liberté avec les polices."
     },
     "rev:materialcraft:takeaway": {
-      "h": "65e2ce228af0",
-      "t": "**Choisissez MaterialCraft si votre jeu ou votre scène a besoin d’images finalisées.** Si vous utilisez déjà Designer, essayez d’abord d’ouvrir puis de réimporter des copies de vos projets les plus importants.\n\n**Restez sur Designer si vos clients ont besoin de fichiers SBSAR modifiables.** C’est aussi plus sûr quand le délai est serré, car simplifier un motif ou réduire sa taille ne suffit pas toujours à corriger un échec du rendu."
+      "h": "481a4ffc9244",
+      "t": "**Choisissez MaterialCraft si votre jeu ou votre scène a besoin d'images finies.** Seuls 4 projets Designer sur 12 sont revenus avec le bon aspect, donc ce n'est pas un éditeur d'aller-retour sûr pour les bibliothèques SBS existantes.\n\n**Restez avec Designer si les clients ont besoin de fichiers SBSAR ajustables.** C'est aussi plus sûr en cas de délai serré, car simplifier un motif ou réduire sa taille ne corrigera pas toujours un rendu échoué."
     },
     "rev:materialcraft:feedback": {
       "h": "5a622464285f",
@@ -73,8 +73,8 @@
       "t": "**Les matériaux détaillés peuvent s’interrompre avec une erreur.** Certains blocs échouent quand un motif devient trop fin, et une personne qui a examiné le code n’a trouvé aucun réglage permettant d’augmenter la limite."
     },
     "rev:materialcraft:v.bad[1]": {
-      "h": "718440b45aa4",
-      "t": "**Gardez l’original dans Designer.** Certains projets ont perdu nos modifications au retour, et d’autres avaient un aspect différent même si la modification avait été conservée."
+      "h": "9888d12aba72",
+      "t": "**Les allers-retours avec Designer ne sont pas fiables.** Cinq projets sur 12 ont perdu des modifications et des connexions de blocs au retour, et trois autres avaient un aspect différent même lorsque les modifications ont survécu."
     },
     "rev:materialcraft:win.alt": {
       "h": "2217bb9b3095",
@@ -153,8 +153,8 @@
       "t": "Puis-je ouvrir mes projets Designer ?"
     },
     "rev:materialcraft:compat.body": {
-      "h": "c7336cc582ce",
-      "t": "**Comparez la copie modifiée à l’original dans Designer.** Les créateurs de MaterialCraft ne garantissent pas que toutes les modifications seront transférées, et certaines copies montraient plus de détails que les originaux."
+      "h": "e4f9006f668b",
+      "t": "**MaterialCraft peut changer la résolution d'un projet lors de l'enregistrement.** Ses créateurs ne promettent pas que chaque modification sera transférée en retour, et deux de nos copies sont revenues avec des détails plus fins parce que MaterialCraft a enregistré 1024 pixels là où les originaux n'en définissaient aucun."
     },
     "rev:materialcraft:compat.evidence": {
       "h": "f34447b469e4",
@@ -165,8 +165,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:materialcraft:compat.table.takeaway": {
-      "h": "6c93ad5d4228",
-      "t": "Gardez le projet .sbs d’origine avec son dossier de ressources, et vérifiez une copie dans Designer."
+      "h": "e0741c9ec256",
+      "t": "**Les 12 projets Designer se sont tous ouverts, mais seuls 4 sont revenus avec le bon aspect.** Cinq ont perdu des modifications et des connexions de blocs, et un fichier .sbs a toujours besoin de son dossier de ressources séparé."
     },
     "rev:materialcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "Dois-je dessiner chaque carreau à la main ?"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "4281623192c5",
-      "t": "**Créez un carreau et répétez le motif.** Dans ce motif émaillé, un bloc modifie la couleur de chaque carreau et un autre adoucit les bords.\n\nPour commencer plus vite, essayez un motif de la bibliothèque. Faites un rendu à la taille prévue avant de vous engager."
+      "h": "861e940c7a4a",
+      "t": "**Construisez une tuile et laissez le motif se répéter.** Dans ce motif émaillé, un bloc change la couleur de chaque tuile et un autre adoucit les bords.\n\nVous pouvez aussi partir d'un motif de bibliothèque prêt à l'emploi, même si 17 éléments sur 180 n'ont pas pu être rendus à 1024 pixels."
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -217,8 +217,8 @@
       "t": "**L’aperçu 3D permet de juger facilement la brillance le long d’un bord.** Observez la lumière accrocher les coins pendant que le cube tourne, puis comparez le fini avec la vue à plat."
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
-      "h": "8fe7c1f1d65e",
-      "t": "La vue à plat est plus pratique pour vérifier le motif. Pour prendre une décision définitive, essayez la finition sur votre propre modèle, avec l’éclairage de votre scène."
+      "h": "c22e2bbeeb19",
+      "t": "La vue plate permet de repérer plus facilement les répétitions de tuiles, tandis que l'aperçu 3D utilise son propre éclairage plutôt que celui de votre scène finale."
     },
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "73148ce02f05",
@@ -333,16 +333,16 @@
       "t": "MaterialCraft utilise une police enregistrée avec le projet, mais ne propose aucune commande pour en ajouter une. Si la police est introuvable, elle est généralement remplacée par Liberation Mono, sans avertissement."
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "4f118f5c28d6",
-      "t": "Travaillez sur une copie. Les 12 projets se sont ouverts, 7 sont revenus vers Designer avec leurs modifications intactes, et 4 correspondaient à l'apparence d'origine."
+      "h": "9877ebca1a56",
+      "t": "Les 12 projets se sont tous ouverts, 7 sont revenus dans Designer avec leurs modifications intactes, et 4 correspondaient à l'aspect d'origine (cinq ont perdu des modifications et des connexions de blocs)."
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",
       "t": "Les curseurs de Designer fonctionnent dans Substance 3D Painter. Ceux de MaterialCraft fonctionnent dans l’application de bureau TextureCraft si les deux applications sont installées. La version web les affiche uniquement."
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "d3f33da80b84",
-      "t": "À 1024 pixels, 163 des 180 éléments de la bibliothèque se sont affichés sur Mac. Vérifiez ceux dont vous avez besoin avant de créer un matériau autour d’eux."
+      "h": "bd5d1a5ede35",
+      "t": "163 éléments de bibliothèque sur 180 ont été rendus proprement à 1024 pixels, et 17 ont échoué."
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",

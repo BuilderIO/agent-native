@@ -13,8 +13,8 @@
       "t": "Une alternative gratuite à Adobe Acrobat pour modifier les PDF"
     },
     "rev:pdfcraft:reason": {
-      "h": "7013e9bf3a5f",
-      "t": "PdfCraft vous permet de combiner des PDF et de réorganiser des pages gratuitement. Vérifiez bien le résultat si vous modifiez du texte ou supprimez des informations privées."
+      "h": "f662863ba3e9",
+      "t": "PdfCraft vous permet de combiner des PDF et de réorganiser les pages gratuitement. Les modifications de texte peuvent décaler la mise en page, et un mot censuré peut toujours se trouver dans le fichier."
     },
     "rev:pdfcraft:headline": {
       "h": "70954e1bd173",
@@ -41,8 +41,8 @@
       "t": "**Gardez Acrobat pour les horodatages de signature fiables.** PdfCraft permet de lire des documents, d’ajouter des commentaires et de réorganiser les pages, mais vous aurez besoin d’une autre application pour numériser des documents papier."
     },
     "rev:pdfcraft:takeaway": {
-      "h": "d467a0732346",
-      "t": "**Choisissez PdfCraft pour lire des documents, remplir des formulaires courants et organiser des pages.** Vous pouvez combiner des fichiers, réorganiser des pages et ajouter des commentaires.\n\nModifier un mot peut décaler la mise en page. Vérifiez la copie enregistrée et faites un essai d’impression avant d’avoir besoin de copies papier.\n\n**Gardez Acrobat pour les horodatages fiables.** Adobe explique comment en ajouter un, mais vérifiez les conditions d’annulation avant de vous abonner.\n\n**Utilisez un autre outil pour masquer des informations sensibles.** Un rectangle noir sur la page peut cacher un mot qui figure toujours dans le fichier."
+      "h": "5cb7685161c4",
+      "t": "**Choisissez PdfCraft pour lire, remplir des formulaires ordinaires et organiser les pages.** Vous pouvez combiner des fichiers, réorganiser les pages et ajouter des commentaires.\n\nChanger un mot peut décaler la mise en page, et l’impression passe par le lecteur PDF de votre ordinateur.\n\n**Gardez Acrobat pour les horodatages de confiance.** Adobe explique comment en ajouter un.\n\n**Utilisez un autre outil pour les censures sensibles.** Un rectangle noir sur la page peut masquer un mot qui se trouve toujours dans le fichier."
     },
     "rev:pdfcraft:activity": {
       "h": "d394e115e481",
@@ -61,8 +61,8 @@
       "t": "**Repérez une page grâce à sa miniature.** Dans un long document, vous pouvez repérer une page numérisée à l’envers ou un doublon sans ouvrir chaque page."
     },
     "rev:pdfcraft:v.good[1]": {
-      "h": "4083dad738aa",
-      "t": "**Remplissez les formulaires courants.** Dans un autre lecteur, les réponses de trois formulaires ont été conservées après un enregistrement en ligne de commande. Vérifiez-les dans Acrobat si c’est le lecteur utilisé par le destinataire."
+      "h": "3fc36f8da025",
+      "t": "**Remplissez des formulaires ordinaires.** Trois formulaires ont conservé leurs réponses dans un autre lecteur après un enregistrement en ligne de commande, même si nous ne les avons pas vérifiés dans Acrobat."
     },
     "rev:pdfcraft:v.good[2]": {
       "h": "6bdfd55e31c7",
@@ -73,24 +73,24 @@
       "t": "**L'éditeur web enregistre une copie.** Regardez dans Téléchargements pour trouver le PDF modifié. Votre original reste là où vous l'avez laissé."
     },
     "rev:pdfcraft:v.bad[0]": {
-      "h": "d469ddca5b66",
-      "t": "**Ne comptez pas sur PdfCraft pour masquer des informations sensibles.** Un nom masqué en noir peut rester dans la description d’une image, que le lecteur d’écran lira à voix haute. Sur Mac, un masquage a effacé la photo derrière le mot."
+      "h": "6c7563f57f47",
+      "t": "**Ne comptez pas sur PdfCraft pour les censures sensibles.** Un nom censuré peut rester dans une description d’image lue à voix haute par un lecteur d’écran, et censurer un mot peut effacer la photo derrière (la nôtre l’a fait sur Mac)."
     },
     "rev:pdfcraft:v.bad[1]": {
-      "h": "f5b73cbcffa6",
-      "t": "**Modifier un seul mot peut déplacer toute une liste.** Vérifiez les puces et les retraits après une modification du texte. PdfCraft avertit aussi que l’exportation vers Word fait perdre la mise en page."
+      "h": "4dd455d724a2",
+      "t": "**Changer un mot peut déplacer toute une liste.** Les puces et les retraits ont bougé sur une page après une modification d’un seul mot. PdfCraft avertit aussi que l’exportation Word perd la mise en page."
     },
     "rev:pdfcraft:v.bad[2]": {
       "h": "b13e80e2f59d",
       "t": "**L’impression nécessite une étape supplémentaire dans Agent-Native.** Print ouvre un PDF dans le lecteur PDF de votre ordinateur. Choisissez Print là, ou utilisez la boîte de dialogue d’impression de Chrome si vous travaillez dans le navigateur."
     },
     "rev:pdfcraft:v.bad[3]": {
-      "h": "8f9be9c16ea0",
-      "t": "**Vérifiez le format et la couleur du papier.** Des utilisateurs ont signalé un format A3 au lieu d’A4 et des pages en couleur alors que le mode niveaux de gris était sélectionné."
+      "h": "e13702d686f7",
+      "t": "**La taille de papier et la couleur peuvent sortir fausses.** Des utilisateurs ont signalé du A3 au lieu du A4 et des pages couleur avec les niveaux de gris sélectionnés."
     },
     "rev:pdfcraft:v.bad[4]": {
-      "h": "c68db2299255",
-      "t": "**Donnez un nouveau nom de fichier à l’outil en ligne de commande.** Par défaut, il remplace l’original, comme cela s’est produit lors de notre enregistrement sans nouveau nom."
+      "h": "b0fa578969d2",
+      "t": "**L’outil en ligne de commande écrase votre original par défaut.** Passez un nouveau nom de fichier si vous voulez laisser le PDF source intact."
     },
     "rev:pdfcraft:win.alt": {
       "h": "9d671fbf382f",
@@ -157,8 +157,8 @@
       "t": "Nos 23 PDF comprenaient trois originaux et 20 fichiers créés à partir de présentations publiées. À part, nous avons divisé un livre en dix fichiers et rempli trois formulaires en ligne de commande sur Mac. Nous avons vérifié les réponses dans MuPDF, et non dans Acrobat."
     },
     "rev:pdfcraft:method[2][0]": {
-      "h": "f3f711156689",
-      "t": "Le 23 décembre 2026, nous avons essayé l’édition de texte, l’export Word et le remplissage de formulaires dans Acrobat Pro 26.003.22210, et les trois ont fonctionné. Nous n’avons pas pu vérifier la signature par certificat dans Pro. Compter cette ligne comme zéro laisse sa lettre Features inchangée."
+      "h": "f1144cf98f8a",
+      "t": "Le 23 décembre 2026, nous avons essayé l’édition de texte, l’exportation Word et le remplissage de formulaires dans Acrobat Pro 26.003.22210, et les trois ont fonctionné. Nous nous sommes arrêtés à l’étape du mot de passe lors de la création d’un identifiant numérique dans Pro, si bien que nous nous sommes appuyés sur la documentation d’Adobe pour la signature."
     },
     "rev:pdfcraft:method[3][0]": {
       "h": "4f0d6062e04b",
@@ -181,8 +181,8 @@
       "t": "Que se passe-t-il quand vous enregistrez un PDF dans PdfCraft ?"
     },
     "rev:pdfcraft:compat.body": {
-      "h": "664c34cb15a0",
-      "t": "**Vérifiez la copie enregistrée dans votre lecteur habituel.** La note du fichier porte uniquement sur la rotation et la suppression de pages. Elle ne vous indique pas si les réponses d’un formulaire ont été conservées ni si un nom a disparu partout."
+      "h": "8dbb488a667b",
+      "t": "**Cette note ne concerne que la rotation et la suppression de pages.** Elle ne vous dit pas si un formulaire a conservé ses réponses ni si un nom a disparu partout où nous avons vérifié."
     },
     "rev:pdfcraft:compat.evidence": {
       "h": "9fdb26421f37",
@@ -193,8 +193,8 @@
       "t": "Ce que vous devez faire"
     },
     "rev:pdfcraft:compat.table.takeaway": {
-      "h": "134607ffe3d2",
-      "t": "Conservez les originaux signés. Vérifiez séparément les formulaires, les modifications de texte et les masquages avant de partager une copie."
+      "h": "205d437f4fc6",
+      "t": "La note ne concerne que la rotation et la suppression de pages. Elle ne dit rien sur les formulaires, les modifications de texte ou les censures."
     },
     "rev:pdfcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -209,16 +209,16 @@
       "t": "10 sur 23 semblaient corrects"
     },
     "rev:pdfcraft:compat.table.row[0].c[1]": {
-      "h": "1d9043e04954",
-      "t": "Tous les 23 PDF ont conservé la première page pivotée et la deuxième supprimée. Six fichiers présentaient des différences et sept étaient trop proches pour trancher."
+      "h": "17e097a88746",
+      "t": "Les 23 PDF ont conservé les deux modifications de pages. Six fichiers présentaient des différences visuelles et sept étaient trop proches pour trancher."
     },
     "rev:pdfcraft:compat.table.row[1].c[0]": {
       "h": "d9c19d970804",
       "t": "Certification invalidée"
     },
     "rev:pdfcraft:compat.table.row[1].c[1]": {
-      "h": "326753c2f593",
-      "t": "**Modifier un PDF signé brise sa certification.** Acrobat a déclaré invalide un document certifié après modification de ses pages, alors apportez vos changements avant toute signature et conservez l'original signé."
+      "h": "a05f7ed14550",
+      "t": "**Modifier un PDF signé brise sa certification.** Acrobat a marqué un document certifié comme invalide après la modification de ses pages."
     },
     "rev:pdfcraft:compat.table.row[2].c[0]": {
       "h": "c195ff7084a2",
@@ -233,8 +233,8 @@
       "t": "PdfCraft peut-il combiner, diviser et réorganiser des pages ?"
     },
     "rev:pdfcraft:story:pages.body": {
-      "h": "a8a62fe986f3",
-      "t": "**La vue des vignettes permet de repérer facilement une page hors d'ordre.** La rotation et la suppression de pages ont conservé les deux changements dans chaque fichier, même si certaines pages semblaient différentes.\n\nLa fusion de fichiers donne à chacun son propre signet, avec ses signets d'origine en dessous. **Le fractionnement peut modifier discrètement le texte sous-jacent.** Les pages semblent identiques, mais un titre peut disparaître du texte interrogeable et un trait d'union peut changer. Recherchez un titre et copiez un passage avant de distribuer les chapitres."
+      "h": "6c15fcacd225",
+      "t": "**La vue en vignettes permet de repérer facilement une page hors d’ordre.** La rotation et la suppression de pages ont conservé les deux modifications dans les 23 fichiers testés, même si certaines pages semblaient différentes.\n\nCombiner des fichiers donne à chacun son propre signet, avec ses signets d’origine en dessous. **La division peut discrètement changer le texte en dessous :** les pages semblent identiques, mais dans notre livre divisé, un titre avait disparu du texte consultable et un trait d’union avait changé."
     },
     "rev:pdfcraft:story:pages.img[0].alt": {
       "h": "7b65abc66796",
@@ -261,8 +261,8 @@
       "t": "PdfCraft peut-il remplir et signer un formulaire ?"
     },
     "rev:pdfcraft:story:forms.body": {
-      "h": "da50ebd37254",
-      "t": "**Vérifiez le formulaire enregistré dans le lecteur utilisé par votre destinataire.** Les réponses sont restées visibles dans un autre lecteur, mais nous ne les avons pas vérifiées dans Acrobat, alors rouvrez-y un formulaire rempli avant de l'envoyer. PdfCraft prévient que certains anciens formulaires gouvernementaux bénéficient d'un support limité.\n\nVous pouvez saisir une signature et une date, comme illustré ici. Vous ne pouvez pas ajouter un horodatage de confiance pour prouver quand vous avez signé."
+      "h": "f85ea609ad0e",
+      "t": "**Les réponses aux formulaires ordinaires sont restées visibles dans un autre lecteur, même si nous ne les avons pas vérifiées dans Acrobat.** PdfCraft avertit que certains anciens formulaires gouvernementaux bénéficient d’une prise en charge limitée.\n\nVous pouvez taper une signature et une date, comme montré ici. Vous ne pouvez pas ajouter un horodatage de confiance pour prouver quand vous avez signé."
     },
     "rev:pdfcraft:story:forms.img[0].alt": {
       "h": "5724f9b03b61",
@@ -369,8 +369,8 @@
       "t": "PdfCraft peut-il lire un document numérisé ?"
     },
     "rev:pdfcraft:qa[2][1]": {
-      "h": "f2dfab9836dd",
-      "t": "**Un document imprimé propre en anglais peut être reconnu et indexé.** PdfCraft a reconnu environ 95 mots sur 100 dans des numérisations simulées traitées en ligne de commande.\n\nVérifiez les noms et les nombres avant de les copier. Les accents peuvent être remplacés par des points d’interrogation."
+      "h": "22783156ada7",
+      "t": "**Une impression anglaise nette peut devenir consultable.** PdfCraft reconnaissait environ 95 mots sur 100 dans des numérisations simulées traitées en ligne de commande. Les accents peuvent sortir sous forme de points d’interrogation, si bien que les noms et les nombres copiés peuvent être faux."
     },
     "rev:pdfcraft:qa[2][2]": {
       "h": "ac87d36371cc",
@@ -553,8 +553,8 @@
       "t": "Une note et un surlignage ajoutés avec l'outil en ligne de commande de PdfCraft sont apparus dans un autre lecteur PDF."
     },
     "rev:pdfcraft:note:organize-pages": {
-      "h": "72b7252bc4f2",
-      "t": "L'enregistrement applique immédiatement les changements de pages. L'éditeur web télécharge une copie, mais l'outil en ligne de commande écrase votre original sauf si vous lui donnez un nouveau nom de fichier, gardez donc une sauvegarde."
+      "h": "6c429b566f55",
+      "t": "L’enregistrement applique immédiatement les modifications de pages. L’éditeur web télécharge une copie, tandis que l’outil en ligne de commande écrase votre original sauf si vous passez un nouveau nom de fichier."
     },
     "rev:pdfcraft:note:combine-pdfs": {
       "h": "97c840dbaa9b",

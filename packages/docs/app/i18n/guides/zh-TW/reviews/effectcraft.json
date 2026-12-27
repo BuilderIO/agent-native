@@ -29,8 +29,8 @@
       "t": "**它相當適合製作動態標題與多圖層圖形**，並可透過關鍵影格控制每個圖層的時間。"
     },
     "rev:effectcraft:snag": {
-      "h": "5fbf8daaef78",
-      "t": "**長時間算圖時，請預留足夠的記憶體。**沒有顯示卡時，一分鐘的影片在記憶體用量最高時約占 8 GB，8 GB 筆電就幾乎沒有空間留給其他應用程式。"
+      "h": "282c7fa5e1cd",
+      "t": "**長時間渲染需要大量記憶體。** 沒有顯示卡時，一分鐘的影片在尖峰時使用了約 8 GB，在 8 GB 筆記型電腦上幾乎沒有空間留給其他應用程式。"
     },
     "rev:effectcraft:comparison": {
       "h": "5697d03daef4",
@@ -69,8 +69,8 @@
       "t": "**標題可以保留透明背景。** 從命令列匯出的 ProRes 4444 能在其他片段上方保持透明，不過我們還沒有在 Get 安裝的版本中試過。"
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "099b87de96bd",
-      "t": "**MP4 匯出失敗。** 在 Get 安裝的版本中，我們每次嘗試匯出 H.264 都失敗；ProRes 可以運作，請依此規劃。"
+      "h": "fc09fcd6b6dc",
+      "t": "**MP4 匯出失敗。** 在 Get 安裝的版本中，每次嘗試 H.264 匯出都失敗；ProRes 可以運作，不過檔案大得多。"
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",
@@ -153,8 +153,8 @@
       "t": "EffectCraft 能和 After Effects 交換專案嗎？"
     },
     "rev:effectcraft:compat.body": {
-      "h": "82739a9fa65f",
-      "t": "**如果 After Effects 顯示彩條，試著把片段放到和專案相同的資料夾。**我們在測試的一個專案中這麼做後，影片就恢復了。\n\nArial 標題在 EffectCraft 中看起來可能比在 After Effects 稍寬，但儲存的檔案仍保留 Arial。"
+      "h": "6a8df2a0d3f7",
+      "t": "**如果 After Effects 出現色條，將片段放進與專案相同的資料夾可能有幫助。** 在我們嘗試的那一個專案中，這樣就恢復了影片。\n\nArial 標題在 EffectCraft 中看起來可能略寬於 After Effects，但儲存的檔案仍保留 Arial。"
     },
     "rev:effectcraft:compat.evidence": {
       "h": "115f27adba93",
@@ -165,8 +165,8 @@
       "t": "您帶入的內容"
     },
     "rev:effectcraft:compat.table.takeaway": {
-      "h": "be7056e78d0f",
-      "t": "如果只要編輯標題，請保留缺失的影片不動，並先在 After Effects 中檢查儲存的副本。"
+      "h": "672ba400674e",
+      "t": "重新連結遺失片段並儲存，會讓我們 20 個專案中的每一個影片都損壞；只編輯標題時不去動遺失片段，就能保持影片完整。"
     },
     "rev:effectcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -221,8 +221,8 @@
       "t": "**微幅修改標題會比較安全。**當我們只編輯一個標題與一個關鍵影格，且不動遺失的片段時，After Effects 依然能顯示每一段影片。"
     },
     "rev:effectcraft:story:back-to-after-effects.b[2].t[0]": {
-      "h": "2c0b9eb9252f",
-      "t": "**EffectCraft 會列出複本將省略或變更的項目**，因此匯出前請務必詳閱。以這部影片為例，清單列出了 2 個特效與 12 個文字圖層。"
+      "h": "e957ecb57ac7",
+      "t": "**匯出前，EffectCraft 會列出副本將遺漏或改變的內容。** 對這部影片，它列出了兩個效果和 12 層文字圖層。"
     },
     "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
       "h": "9f419f3f1b5a",
@@ -289,8 +289,8 @@
       "t": "**可以，而且有一個範例場景可供起手。**標題立於平面圖板之間，燈光會讓它們全部投射陰影。攝影機、燈光與每塊圖板在時間軸上都有各自的一列。"
     },
     "rev:effectcraft:story:three-d.b[1].t[0]": {
-      "h": "fa2930d92692",
-      "t": "在規劃自己的場景前，請先開啟範例並移動攝影機試試。我們尚未從零開始建立過場景。"
+      "h": "7beaadba0fb6",
+      "t": "我們只探索了範例場景，還沒有從零開始建立 3D 場景。"
     },
     "rev:effectcraft:story:three-d.credit[0]": {
       "h": "c707ee4ecc24",
@@ -345,8 +345,8 @@
       "t": "EffectCraft 真的免費嗎？"
     },
     "rev:effectcraft:qa[0][1]": {
-      "h": "796fecd67bb1",
-      "t": "**可以。**EffectCraft 是開源軟體。\n\n開發者稱它目前是 alpha 版，因此請先用個人專案試用，再用於有期限的工作。"
+      "h": "a93a2694ef80",
+      "t": "**可以。** EffectCraft 是開放原始碼軟體。\n\n製作者稱它是 alpha 版本，目前還不建議用於客戶工作或趕截止日期的工作。"
     },
     "rev:effectcraft:qa[0][2]": {
       "h": "c908845869b0",
@@ -357,8 +357,8 @@
       "t": "EffectCraft 能在瀏覽器中使用嗎？"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "d4fa376dd798",
-      "t": "**可以。Get 安裝的就是瀏覽器版。**開始較大型的專案前，請先確認你需要的格式是否支援。"
+      "h": "7123e8b8105d",
+      "t": "**可以。Get 安裝的是瀏覽器版本。** 我們在那裡每次嘗試 H.264 MP4 匯出都失敗，而 ProRes 可以運作。"
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -369,8 +369,8 @@
       "t": "After Effects 的運算式還能用嗎？"
     },
     "rev:effectcraft:qa[2][1]": {
-      "h": "d39abd21ec4a",
-      "t": "**很多運算式應該都能用，但請逐一確認。**EffectCraft 可執行 wiggle 和 loopOut 這類 JavaScript 運算式。\n\n有位評論者第一次使用 wiggle 時，仍然讓圖層出錯。EffectCraft 指出了問題，他們只好重寫運算式。"
+      "h": "0ef1af72ed22",
+      "t": "**大多數應該可以，不過有些可能弄壞圖層。** EffectCraft 可執行 wiggle 和 loopOut 等 JavaScript 表達式。\n\n一位評測者的第一個 wiggle 就弄壞了一個圖層；EffectCraft 標記了它，他們只能重寫。"
     },
     "rev:effectcraft:qa[2][2]": {
       "h": "ba94591c8442",
@@ -405,8 +405,8 @@
       "t": "EffectCraft 提供 Easy Ease 和 Graph Editor，可調整動作速度。"
     },
     "rev:effectcraft:note:expressions": {
-      "h": "1bf4bef5af69",
-      "t": "EffectCraft 支援 wiggle 和 loopOut 等 JavaScript 運算式。請檢查每個圖層的結果。"
+      "h": "16aa64fab317",
+      "t": "EffectCraft 支援 wiggle 和 loopOut 等 JavaScript 表達式，不過一位評測者的第一個 wiggle 弄壞了一個圖層，必須重寫。"
     },
     "rev:effectcraft:note:cameras": {
       "h": "8bc8aa9156c8",
@@ -459,14 +459,6 @@
     "orig:after-effects:slides[1].alt": {
       "h": "8e04af012eb0",
       "t": "After Effects 中的日照時數圖表，下方開啟了 Graph Editor"
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
-      "h": "18116431e81a",
-      "t": "我們確認 After Effects 在五個月有更新：2026 年 1 月、4 月、6 月、9 月和 11 月。其他七個月的發行日期我們找不到。"
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
     },
     "rev:effectcraft:note:keyframes": {
       "h": "061fa94db4cd",

@@ -42,7 +42,7 @@ export const svgedit: AppGuide = {
     bad: [
       "**New artwork is harder.** You can’t cut shapes from one another, trace a photo automatically or keep several artboards in one file.",
       "**Export an SVG copy from Illustrator first.** SVG-Edit can’t open .ai files, and colors and shading can change when you return the SVG.",
-      "**Long-term support is uncertain.** The maintainer announced in December 2026 that they’re looking for someone to take over, so think twice before building it into your business.",
+      "**Long-term support is uncertain.** The maintainer announced in December 2026 that they’re looking for someone to take over.",
     ],
   },
   headline: "How does SVG-Edit feel next to Illustrator?",
@@ -89,7 +89,7 @@ export const svgedit: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Ask for an SVG copy first, and keep the original with its live text.",
+        "**SVG-Edit cannot open or save .ai files**, and 13 of 20 exported SVGs came back right in Illustrator.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -110,7 +110,7 @@ export const svgedit: AppGuide = {
           app: "SVG with text in it",
           cells: [
             { status: "partial", text: "Depends on the font" },
-            "If the font is missing, another one shows. For a logo, turn letters into outlines in Illustrator before exporting, and **keep a copy with live text**.",
+            "If a font is missing, another one substitutes. Outlining logo letters in Illustrator preserves their shapes, though **outlined text can’t be retyped**.",
           ],
         },
         {
@@ -165,7 +165,7 @@ export const svgedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, you can ungroup shapes to edit a label or curve, but check the file afterward.** In SVG-Edit, the pen is called the Path tool, and right-clicking a group lets you ungroup elements to edit one piece.",
+            "**Yes, you can ungroup shapes to edit a label or curve, though complex artwork can break.** In SVG-Edit, the pen is called the Path tool, and right-clicking a group lets you ungroup elements to edit one piece.",
           ],
         },
         {
@@ -175,7 +175,7 @@ export const svgedit: AppGuide = {
         },
         {
           text: [
-            "On SVG-Edit’s bug tracker, users also report imported artwork breaking or control points drifting after ungrouping, and curve handles shifting while zooming on Linux. Keep a backup of the original SVG before ungrouping complex art.",
+            "On SVG-Edit’s bug tracker, users also report imported artwork breaking or control points drifting after ungrouping, and curve handles shifting while zooming on Linux.",
           ],
         },
       ],
@@ -222,13 +222,13 @@ export const svgedit: AppGuide = {
     ],
     [
       "Will my text look the same in SVG-Edit?",
-      "**A missing font changes how the text looks.** Outlining logo lettering in Illustrator preserves the shapes, but keep a copy with live text so you can still edit it.",
+      "**A missing font changes how the text looks.** Outlining logo lettering in Illustrator preserves the shapes, though outlined text can no longer be edited as live type.",
       "Adobe on outlining text",
       "https://helpx.adobe.com/illustrator/desktop/design-with-text/edit-format-text/convert-type-to-outlines-and-set-anti-aliasing.html",
     ],
     [
       "Can SVG-Edit make a PDF for a printer?",
-      "SVG-Edit puts **a flat picture of your drawing** inside the PDF, so edges can go soft when it’s enlarged. Ask your printer whether that works, or make the PDF in VectorCraft or Illustrator.",
+      "SVG-Edit puts **a flat picture of your drawing** inside the PDF, so edges can go soft when enlarged. VectorCraft and Illustrator export vector PDFs instead.",
       "SVG-Edit’s PDF code",
       "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/packages/svgcanvas/core/svg-exec.js",
     ],

@@ -33,8 +33,8 @@
       "t": "**Exportar puede requerir cuenta.** Un usuario contó que tuvo que iniciar sesión para exportar un diagrama."
     },
     "alt:dbdiagram-io:orig.rev.bad[1]": {
-      "h": "3a7789497259",
-      "t": "**Revisa la distribución antes de presentar.** Un usuario contó que dbdiagram.io a veces movía sus tablas."
+      "h": "2923c9ce3938",
+      "t": "**Un usuario reportó que dbdiagram.io movió sus tablas durante una presentación.**"
     },
     "alt:dbdiagram-io:orig.rev.bad[2]": {
       "h": "644da45445e1",
@@ -321,16 +321,16 @@
       "t": "¿Puedes editar un diagrama en drawDB o ChartDB y llevártelo de vuelta a dbdiagram.io?"
     },
     "alt:dbdiagram-io:compat.body": {
-      "h": "d32cc3ba4c7f",
-      "t": "**Revisa los valores predeterminados de las columnas y los índices después de mover un archivo DBML.** En drawDB, un valor predeterminado de cadena vacía puede desaparecer mientras que uno de texto sobrevive. Su exportación DBML incluye notas de tablas y columnas pero deja fuera áreas y notas adhesivas."
+      "h": "abfadd5e4f0b",
+      "t": "**Los valores predeterminados de columnas y los índices pueden romperse al mover un archivo DBML.** En drawDB, un valor predeterminado de cadena vacía puede desaparecer mientras un valor predeterminado de texto sobrevive, y renombrar una columna dejó un índice apuntando al nombre antiguo de la columna en dos de nuestras exportaciones. Su exportación a DBML incluye notas de tablas y columnas pero omite áreas y notas adhesivas."
     },
     "alt:dbdiagram-io:compat.evidence": {
       "h": "18d162c64365",
       "t": "Cómo comprobamos la compatibilidad de archivos"
     },
     "alt:dbdiagram-io:compat.table.takeaway": {
-      "h": "86153e871dae",
-      "t": "Conserva tu DBML original. Calificamos drawDB por el viaje completo y ChartDB solo por abrir archivos, así que las notas miden cosas distintas."
+      "h": "2282060a6ef7",
+      "t": "Las notas miden cosas distintas: drawDB en el viaje de ida y vuelta, ChartDB solo al abrir archivos. Conserva tu DBML original junto a cualquier copia que muevas."
     },
     "alt:dbdiagram-io:compat.table.col[0]": {
       "h": "8c11916bc824",
@@ -377,8 +377,8 @@
       "t": "1 de 20 completo"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[2]": {
-      "h": "9f3854113b19",
-      "t": "Muchos diseños pueden no abrirse, y los valores predeterminados de texto vacío pueden perderse. Los enlaces entre tablas no se comprobaron, porque ninguna de las copias abiertas tenía ninguno."
+      "h": "bbec8a849ab8",
+      "t": "Muchos diseños pueden no abrirse, y los valores predeterminados de texto vacío pueden perderse. Las relaciones entre tablas quedaron sin comprobar porque ninguna de las copias abiertas tenía ninguna, y solo volvimos a abrir copias en ChartDB, no en dbdiagram.io."
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",
@@ -425,8 +425,8 @@
       "t": "**Los dos editores gratuitos te permiten agrupar tablas.** dbdiagram.io incluye los grupos en un plan de pago, pero puede salir más barato para un equipo pequeño que edita en conjunto."
     },
     "cmp:dbdiagram-io:takeaway": {
-      "h": "c5b9de5bc027",
-      "t": "Cámbiate a drawDB si diseñas bases de datos por tu cuenta escribiendo DBML, quieres SQL sin registrarte o prefieres combinar la escritura con los clics. Redibuja el diagrama mientras escribes. **Conserva tu DBML original hasta que hayas comprobado las claves y relaciones en tu copia.** En la mayoría de nuestros diagramas se perdió algo tras cambiar un nombre en drawDB.\n\nCámbiate a ChartDB si empiezas con archivos SQL o una base de datos activa y quieres recuperar el SQL al final. Importa archivos SQL, DBML y el resultado de una consulta en tu base de datos, y vuelve a generar SQL sin una cuenta. Algunos de nuestros diseños DBML no se abrieron. Puedes añadir tablas, áreas y notas con el ratón.\n\nQuédate con dbdiagram.io si trabajas en diagramas con algunos colegas, guardas archivos DBML en VS Code o publicas documentación a partir del mismo texto. Para un grupo pequeño, una cuenta de pago allí puede costar menos que una licencia de drawDB para cada persona.\n\n¿No lo tienes claro? Importa un diagrama real en drawDB o ChartDB. No necesitas una cuenta para probar ninguna de las dos."
+      "h": "a19a2eaa4c5a",
+      "t": "Pásate a drawDB si diseñas bases de datos por tu cuenta escribiendo DBML, quieres SQL sin registrarte, o te gusta mezclar la escritura con los clics. Redibuja mientras escribes. **La mayoría de nuestros diagramas perdió algo tras un cambio de nombre, así que conserva tu DBML original junto a la copia.**\n\nPásate a ChartDB si partes de archivos SQL o de una base de datos activa y quieres SQL de vuelta al final. Importa archivos SQL, DBML y el resultado de una consulta en tu base de datos, y escribe SQL de vuelta sin cuenta. Algunos de nuestros diseños DBML no se abrieron en absoluto. Puedes añadir tablas, áreas y notas con el ratón.\n\nQuédate con dbdiagram.io si trabajas en diagramas con unos pocos colegas, conservas archivos DBML en VS Code, o publicas documentación desde el mismo texto. Para un grupo pequeño, una cuenta de pago allí puede costar menos que un puesto de drawDB para todo el mundo.\n\n¿No estás seguro? Lleva un diagrama real a drawDB o ChartDB. No necesitas cuenta en ninguno de los dos para averiguarlo."
     },
     "cmp:dbdiagram-io:method": {
       "h": "335cd2831984",
@@ -617,8 +617,8 @@
       "t": "¿Puede drawDB abrir mi diagrama de dbdiagram.io?"
     },
     "cmp:dbdiagram-io:qa[1][1]": {
-      "h": "e807b8a221d1",
-      "t": "**Conserva el DBML original.** Tras cambiar un nombre en drawDB, algunas copias no se podían volver a abrir y otra perdió definiciones de claves. Revisa las claves y los valores predeterminados de las columnas antes de cambiarte."
+      "h": "6410b5ce3a04",
+      "t": "**Un cambio de nombre en drawDB puede impedir volver a abrir y perder claves.** Algunas copias no se volvían a abrir y otra perdió definiciones de claves; conserva tu DBML original junto a la copia que muevas."
     },
     "cmp:dbdiagram-io:qa[1][2]": {
       "h": "28617e55a868",

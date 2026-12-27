@@ -481,8 +481,8 @@
       "t": "لم يُقيّم"
     },
     "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "لا توضح إعلانات Google التحديثات التي وصلت إلى Calendar على الويب في كل شهر تحققنا منه."
+      "h": "293c25568143",
+      "t": "أكدنا تحديثات Google Calendar على الويب في سبعة أشهر. لا تخبرنا إعلانات Google بموعد انتهاء كل طرح."
     },
     "gr:alternatives/google-calendar:Google Calendar:Development.st": {
       "h": "5f1009f86533",
@@ -515,6 +515,14 @@
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "صورة Agent-Native Calendar معروضة مع التعديل الاختياري Focus Blocks الذي أنشأناه، وليست ميزة مدمجة."
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "b1905f1a3ccb",
+      "t": "يبرز تعديل Conflict Preview الساعة 1 PM كأول خيار لنقل Design Critique بعيدًا عن اجتماع الميزانية. والخيار الثاني هو الساعة 2 PM."
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "83af58472a77",
+      "t": "معروض باستخدام تعديل Conflict Preview الخاص بنا."
     }
   }
 }

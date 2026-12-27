@@ -165,8 +165,8 @@
       "t": "**手寫可能落在錯誤位置。** 底線與螢光筆標示可能高出文字約兩行。"
     },
     "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "3c988faba7d1",
-      "t": "**不要只靠匯出當唯一備份。** 我們嘗試時匯出失敗，「檔案」選單也凍結，所以請另存一份副本。"
+      "h": "1ec16dfb73eb",
+      "t": "**在 Agent-Native 中匯出筆記本失敗。** File 選單凍結，我們試了無法匯出筆記本。"
     },
     "alt:onenote:app:notecraft.rev.bad[2]": {
       "h": "477933db0414",

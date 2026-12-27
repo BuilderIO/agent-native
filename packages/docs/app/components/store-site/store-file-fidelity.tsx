@@ -512,10 +512,10 @@ const article = {
     psdNote +
     " One Hue/Saturation adjustment turned pink and green areas gray, even though most exports looked identical or nearly so.",
   soloHandoff:
-    "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. Our only change was an empty layer, so check any edits to masks, text or filters separately.",
+    "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. Adding an empty layer tells us nothing about whether edits to masks, text or filters survive.",
   handoff: "How the two Mac apps compare",
   existing:
-    "All 26 files saved in PhotoCraft reopened in Photoshop, but our only edit was an empty layer. Check brand colors against the original, especially on patterns and Hue/Saturation layers.",
+    "All 26 files saved in PhotoCraft reopened in Photoshop after we added an empty layer. Patterns and Hue/Saturation adjustments could change color visibly.",
   breakdown: "How closely did PhotoCraft match Photoshop?",
   // i18n-ignore: English editorial edition only.
   uncounted: "These results don’t cover 32-bit images or artboards.",
@@ -533,11 +533,11 @@ const article = {
   comparison:
     "A PSD can look right and still be harder to edit. For a pass, the picture had to look right in both editors and keep an added layer when it returned to Photoshop.",
   compositor:
-    "Compositor couldn’t open the three 32-bit files. It warned about most changes, but check color adjustments carefully, especially Curves.",
+    "Compositor couldn’t open the three 32-bit files. It warned about most changes, skipped Brightness/Contrast, Exposure, Invert and Threshold layers and showed no visible effect for Curves.",
   posterScope:
     "In separate examples, Compositor 2.1.1 changed the nebula’s colors and clipped the city name, while 1.9.5 turned a poster headline into pixels on export. We used PhotoCraft’s Mac app for the city name, mask, cutout and brush comparisons.",
   sampleScope:
-    "Each of the 26 open-source samples isolates one feature. The only edit was an empty layer in PhotoCraft 0.24.6 or Compositor 2.1.1 for Mac, so this doesn’t test changes to masks, text or filters.",
+    "Each of the 26 open-source samples isolates one feature, so these results don’t tell us how large projects open. Our only edit in PhotoCraft 0.24.6 or Compositor 2.1.1 for Mac was an empty layer, so we didn’t test changes to masks, text or filters.",
   exclusions:
     "Three 32-bit files needed a different color comparison, and one artboard exported at different sizes. We excluded those four.",
   photoshopMisses:

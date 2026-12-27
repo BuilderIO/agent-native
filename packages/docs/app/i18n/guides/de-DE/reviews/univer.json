@@ -113,8 +113,8 @@
       "t": "Kann Univer Sheets eine Excel-Arbeitsmappe öffnen?"
     },
     "rev:univer:compat.body": {
-      "h": "58f5f6e08d16",
-      "t": "**Wenn du ohne Bezahlung an einer ganzen Arbeitsmappe arbeiten möchtest, kommt LibreOffice Calc infrage**. Prüfe die Kopie in Excel, bevor du sie verschickst."
+      "h": "070a786391f3",
+      "t": "**LibreOffice Calc öffnet komplette Excel-Arbeitsmappen kostenlos.**"
     },
     "rev:univer:compat.evidence": {
       "h": "540a951cf8e7",
@@ -149,8 +149,8 @@
       "t": "Zellen einfügen, ohne sie zu prüfen"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "9ac7839cbac3",
-      "t": "**Vergleichen Sie eingefügte Zellen mit dem Original.** Wir haben das Verschieben einer Liste auf diesem Weg nicht ausprobiert."
+      "h": "c089192987fa",
+      "t": "Wir haben das Verschieben einer Liste auf diesem Weg nicht ausprobiert."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
@@ -241,8 +241,8 @@
       "t": "Vogelzählungen nach Ort und Jahreszeit auf unserer Univer-Sheets-Testseite, mit =SUM(B2:E2) in der Spalte Annual"
     },
     "rev:univer:story:formulas.b[2].t[0]": {
-      "h": "ad5bd88ab542",
-      "t": "Sie können einen Preis mit XLOOKUP nachschlagen oder eine Liste mit FILTER eingrenzen. Prüfen Sie Univers Liste, bevor Sie sich auf eine bestimmte Excel-Funktion verlassen."
+      "h": "e6794e19877b",
+      "t": "Du kannst einen Preis mit XLOOKUP nachschlagen oder eine Liste mit FILTER eingrenzen. Univer führt die unterstützten Excel-Funktionen auf."
     },
     "rev:univer:story:formulas.credit[0]": {
       "h": "c707ee4ecc24",
@@ -321,8 +321,8 @@
       "t": "Funktioniert Univer Sheets auf dem Smartphone?"
     },
     "rev:univer:qa[3][1]": {
-      "h": "0f026392e192",
-      "t": "**Probieren Sie die Smartphone-Steuerung aus, bevor Sie sich darauf verlassen.** Wir haben sie nicht getestet. Ein Nutzer meldete, dass in einem Smartphone-Browser das Menü Copy, Cut and Paste fehlte."
+      "h": "dab6022186fb",
+      "t": "**Das Bearbeitungsmenü kann auf einem kleinen Bildschirm verschwinden.** Ein Nutzer berichtete von einem fehlenden Menü mit Copy, Cut und Paste in einem Browser in Telefonbreite, was wir selbst nicht getestet haben."
     },
     "rev:univer:qa[3][2]": {
       "h": "23d5d98d4bac",
@@ -385,8 +385,8 @@
       "t": "Beide Apps bieten Sortierfunktionen und Filter. Beim Sortieren einer Liste mit 24 Verkäufen in Univer Sheets blieben alle Zeilen zusammen. Beim Löschen gefilterter Zeilen blieben die ausgeblendeten Zeilen erhalten."
     },
     "rev:univer:note:cell-formulas": {
-      "h": "1c5c9b303ab9",
-      "t": "Neun in Univer Sheets getestete Formeln lieferten die richtigen Ergebnisse. Prüfen Sie die Liste der unterstützten Funktionen, bevor Sie eine Arbeitsmappe übertragen."
+      "h": "b0b022182eb6",
+      "t": "Neun Formeln lieferten in Univer Sheets die richtigen Antworten."
     },
     "orig:excel:plans": {
       "h": "20a08142575a",

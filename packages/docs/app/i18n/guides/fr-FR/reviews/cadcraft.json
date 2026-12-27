@@ -25,12 +25,12 @@
       "t": "**Vous pouvez toujours saisir des commandes et dessiner en taille réelle.** Vous pouvez aussi organiser un plan en calques, mais l’application proposée ici nécessite des fichiers DXF plutôt que des DWG."
     },
     "rev:cadcraft:result": {
-      "h": "29d06b0780eb",
-      "t": "CADCraft propose les versions DXF 2000 à 2018 comme options d’enregistrement. Vous aurez donc besoin d’un autre outil si l’atelier exige le format R12. Demandez un PDF de chaque feuille pour vérifier l’échelle et le placement des annotations."
+      "h": "1c8b5f410622",
+      "t": "CADCraft répertorie DXF 2000 à 2018 comme options d'enregistrement, donc vous aurez besoin d'un autre outil si l'atelier exige R12."
     },
     "rev:cadcraft:snag": {
-      "h": "ca84d16e43f8",
-      "t": "**Vérifiez les notes qui renvoient à plusieurs endroits.** Les flèches distinctes menant à la même note peuvent fusionner."
+      "h": "180349daff8a",
+      "t": "**Les flèches qui pointent vers la même note peuvent fusionner.**"
     },
     "rev:cadcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**Gardez AutoCAD si vous gérez des feuilles réparties sur plusieurs dessins.** CADCraft prend en charge les vues à l’échelle sur des feuilles individuelles, mais ne dispose pas du Gestionnaire de jeux de feuilles d’AutoCAD ni d’eTransmit pour regrouper les fichiers liés.\n\nLes scores pour les DWG, les tableaux liés et les dessins liés incluent l’application de bureau CADCraft. L’application proposée ici ne peut pas joindre de dessins liés."
     },
     "rev:cadcraft:takeaway": {
-      "h": "9ef531d704e2",
-      "t": "**Envisagez CADCraft pour vos plans 2D personnels qui n’ont pas besoin d’être renvoyés dans AutoCAD.** Demandez un DXF à modifier et envoyez un PDF si le destinataire a seulement besoin d’un tirage.\n\nLa première version installée par Agent-Native ne peut pas ouvrir les DWG ni joindre des dessins liés. L’enregistrement automatique n’existe pas, alors enregistrez souvent et gardez une copie de sauvegarde.\n\n**Gardez AutoCAD pour les DWG de vos clients, la modélisation 3D ou les jeux de feuilles répartis sur plusieurs dessins.** La prise en charge de Visual LISP par CADCraft est limitée, et l’application ne peut pas importer les styles de tracé binaires d’AutoCAD."
+      "h": "4ffe39f6dc97",
+      "t": "**Envisagez CADCraft pour des plans 2D personnels qui n'ont pas besoin de revenir dans AutoCAD.** Vous pouvez modifier un DXF et envoyer un PDF à imprimer.\n\nLa version précoce qu'Agent-Native installe ne peut pas ouvrir les DWG ni joindre des dessins liés. Il n'y a aucune sauvegarde automatique, donc fermer un onglet peut perdre des modifications non enregistrées.\n\n**Gardez AutoCAD pour des DWG clients, la modélisation 3D ou des jeux de feuilles multi-dessins.** CADCraft présente des lacunes dans la prise en charge de Visual LISP et ne peut pas importer les styles de tracé binaires d'AutoCAD."
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -69,8 +69,8 @@
       "t": "**Vous pouvez mettre un dessin à l’échelle.** Mettez la vue sur la feuille à l’échelle tout en conservant le modèle à sa taille réelle."
     },
     "rev:cadcraft:v.bad[0]": {
-      "h": "aa2c6b72ebc7",
-      "t": "**Demandez un seul DXF avec le fond inclus.** L’application de bureau distincte prend en charge les DWG et les dessins liés, mais l’enregistrement d’un DWG peut supprimer des objets."
+      "h": "4b9fda81ae1a",
+      "t": "**Les dessins liés n'apparaîtront pas dans le plan ici.** L'application de bureau séparée prend en charge les DWG et les dessins liés, mais enregistrer un DWG peut faire perdre des objets."
     },
     "rev:cadcraft:v.bad[1]": {
       "h": "931218d46c92",
@@ -157,8 +157,8 @@
       "t": "Un collègue peut-il continuer dans AutoCAD ?"
     },
     "rev:cadcraft:compat.body": {
-      "h": "96a71ce65411",
-      "t": "**Vérifiez aussi les mises en page sur ordinateur.** Un utilisateur a signalé qu’un fichier DWG enregistré par l’application de bureau de CADCraft s’ouvrait dans AutoCAD, mais qu’il ne pouvait changer de mise en page qu’une seule fois."
+      "h": "86dcf11c1e73",
+      "t": "**Une personne n'a pu changer de mise en page qu'une seule fois** dans AutoCAD après avoir ouvert un DWG enregistré par l'application de bureau de CADCraft."
     },
     "rev:cadcraft:compat.evidence": {
       "h": "a64636727e44",
@@ -169,8 +169,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:cadcraft:compat.table.takeaway": {
-      "h": "dca5324ea2ab",
-      "t": "Gardez le DWG d’origine et demandez à vos collègues de vérifier un DXF d’exemple, une modification et chaque onglet de mise en page dans AutoCAD avant de vous y fier."
+      "h": "f75de0432d4c",
+      "t": "**Même un DXF peut revenir modifié.** Deux lignes sous les notes de forage sont revenues plus courtes dans un dessin."
     },
     "rev:cadcraft:compat.table.caption": {
       "h": "d4dfcd7e0820",
@@ -197,8 +197,8 @@
       "t": "0 sur 20 réussis"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "ad6c44ad7425",
-      "t": "**AutoCAD n'a pas pu ouvrir une copie enregistrée.** Vérifiez aussi les lignes autour des notes de perçage, car deux sont revenues plus courtes dans un dessin."
+      "h": "40cf319e53b2",
+      "t": "**AutoCAD n'a pas pu ouvrir une copie enregistrée.** CADCraft a raccourci deux lignes sous les notes de forage dans un dessin et a ajouté un calque vide à 17 copies sur 18."
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
@@ -213,8 +213,8 @@
       "t": "Aucun dessin lié ici"
     },
     "rev:cadcraft:compat.table.row[3].c[1]": {
-      "h": "6a5d846b330d",
-      "t": "Demandez un plan autonome, car le DXF lié s'est ouvert dans un onglet séparé. L'application de bureau prend en charge les liens mais oublie ceux que vous avez déchargés à la fermeture du fichier."
+      "h": "43096be7f52a",
+      "t": "**Le DXF lié s'est ouvert dans un onglet séparé** au lieu d'apparaître dans le plan. L'application de bureau prend en charge les liens, mais oublie lesquels vous avez déchargés lorsque vous fermez le fichier."
     },
     "rev:cadcraft:story:draft-a-panel.heading": {
       "h": "1488a5368bdf",
@@ -225,12 +225,12 @@
       "t": "**Vous pouvez placer des trous répétés, modifier leur espacement et indiquer le matériau autour.** CADCraft permet l’accrochage aux centres et aux intersections. Vous pouvez modifier l’espacement ou le nombre d’éléments dans un motif en grille ou circulaire."
     },
     "rev:cadcraft:story:draft-a-panel.b[1].t[0]": {
-      "h": "962c297b6642",
-      "t": "Notre hachure a laissé les trous dégagés et est restée modifiable après la réouverture du DXF. Le motif s’est imprimé en noir dans le PDF. Si l’atelier utilise les styles de tracé AutoCAD, vérifiez vous-même les épaisseurs de ligne."
+      "h": "7c9d73e397b0",
+      "t": "Notre hachure a laissé les trous libres et est restée modifiable après réouverture du DXF. Le motif s'est imprimé en noir sur le PDF, mais CADCraft ne peut pas importer les styles de tracé binaires d'AutoCAD pour les épaisseurs de ligne."
     },
     "rev:cadcraft:story:draft-a-panel.b[2].t[0]": {
-      "h": "90ca7c1fc607",
-      "t": "Pour un détail à une autre échelle, placez une vue mise à l’échelle sur la feuille et conservez la pièce à sa taille réelle. Vérifiez le PDF à l’aide d’une dimension connue avant de découper le matériau."
+      "h": "7340baa51d6b",
+      "t": "Pour un détail à une autre échelle, placez une vue mise à l'échelle sur la feuille et laissez la pièce en taille réelle."
     },
     "rev:cadcraft:story:check-a-hole.heading": {
       "h": "e1caf5850297",
@@ -281,8 +281,8 @@
       "t": "CADCraft fonctionne-t-il sous Linux ?"
     },
     "rev:cadcraft:qa[1][1]": {
-      "h": "c07668b808d2",
-      "t": "**Vous pouvez télécharger CADCraft pour Linux.** Si vous travaillez plutôt dans un navigateur, demandez une copie DXF de chaque DWG que vous recevez."
+      "h": "9f5f3c28bbd2",
+      "t": "**CADCraft est disponible sous Linux.** La version navigateur a besoin d'une copie DXF d'un DWG."
     },
     "rev:cadcraft:qa[1][2]": {
       "h": "723b7163f2c8",
@@ -293,8 +293,8 @@
       "t": "Puis-je utiliser mes polices AutoCAD dans CADCraft ?"
     },
     "rev:cadcraft:qa[2][1]": {
-      "h": "f86845fbec54",
-      "t": "**Vérifiez si des polices manquent.** Selon CADCraft, son application de bureau peut charger les polices SHX stockées à côté du dessin. Comparez les libellés avec un PDF de référence avant l’impression."
+      "h": "d093b778223d",
+      "t": "**Selon CADCraft, l'application de bureau peut charger des polices SHX** stockées à côté du dessin."
     },
     "rev:cadcraft:qa[2][2]": {
       "h": "f38a4769ca25",
@@ -465,8 +465,8 @@
       "t": "Les deux outils permettent de modifier le nombre et l’espacement des copies en réseau et circulaires."
     },
     "rev:cadcraft:note:drawing-comparison": {
-      "h": "4b29bef0e661",
-      "t": "AutoCAD compare l’espace objet ; CADCraft compare l’onglet actif. Vérifiez donc chaque présentation séparément."
+      "h": "e1cdd8d6536b",
+      "t": "AutoCAD compare l'espace modèle. CADCraft compare uniquement l'onglet actuel."
     },
     "orig:autocad:plans": {
       "h": "c61dafb50eab",

@@ -5,8 +5,8 @@
       "t": "将照片从 Lightroom 移出后，**多年积累的评分和编辑记录**会怎样？"
     },
     "alt:lightroom:overview": {
-      "h": "e47e2a8f1ea3",
-      "t": "这三款应用都能让您把照片保存在电脑上。如果您依赖手机修图或在线共享相册，建议继续使用 Lightroom；迁移图库前，请检查评分、相册和颜色。"
+      "h": "95f5093eb22b",
+      "t": "三款应用都可以让你把照片保存在电脑上。如果你依赖手机修图或在线共享相册，或者需要让现有的评级、相册和 RAW 色彩保持一致，就继续用 Lightroom。"
     },
     "alt:lightroom:orig.intro": {
       "h": "fb862f49392f",
@@ -129,8 +129,8 @@
       "t": "App Store 中的 Lightroom"
     },
     "alt:lightroom:app:darktable.intro": {
-      "h": "7c472b271d91",
-      "t": "darktable 是一款免费的开源照片整理和 RAW 编辑工具，适合想要**精细控制整组拍摄照片**的摄影师。请预留时间熟悉它。"
+      "h": "1a86d27c086e",
+      "t": "darktable 是一款免费开源的照片整理和 RAW 编辑器，面向希望**全面精细地控制整个拍摄系列**的摄影师。它的模块和界面布局比 Lightroom 更难上手。"
     },
     "alt:lightroom:app:darktable.slides[0].alt": {
       "h": "bd303dda5a1e",
@@ -189,12 +189,12 @@
       "t": "**日常工作都能应付。** 您可以给照片加星级评分、创建自动填充的相册、并排比较照片、将编辑应用到整组照片，还可以处理 HDR 和打印。"
     },
     "alt:lightroom:app:darktable.rev.bad[0]": {
-      "h": "367a3c27adb0",
-      "t": "**我们检查的 Mac 版本下载文件没有开发者签名。**请仅从开发者网站获取；如果 macOS 阻止安装，请查看他们的安装说明。"
+      "h": "cad5b5cfea72",
+      "t": "**我们检查过的 Mac 下载包没有开发者签名。** macOS 会在首次启动时阻止它，直到你在 Privacy and Security 中允许它。"
     },
     "alt:lightroom:app:darktable.rev.bad[1]": {
-      "h": "ee7166702b97",
-      "t": "**先尝试处理一组已完成的拍摄照片。**功能众多，名称也不熟悉，第一周可能会让您进度变慢。"
+      "h": "37d000960382",
+      "t": "**它工具众多、名称陌生，上手门槛很高。** 第一周里，找常用的调整项都会拖慢你的速度。"
     },
     "alt:lightroom:app:darktable.rev.bad[2]": {
       "h": "9e843d19dd08",
@@ -221,8 +221,8 @@
       "t": "我的 RAW 照片在 darktable 中看起来会一样吗？"
     },
     "alt:lightroom:app:darktable.rev.qa[1].a": {
-      "h": "000342ac0886",
-      "t": "**请先调整亮度。**大多数照片看起来都比相机预览暗，所以在将编辑效果复制到整组照片前，请先检查一张。"
+      "h": "a5b8ef1d1a7f",
+      "t": "**大多数 RAW 照片看起来比相机预览更暗。** 你很可能需要在与 Lightroom 导出匹配之前提高曝光。"
     },
     "alt:lightroom:app:darktable.rev.qa[1].sources[0]": {
       "h": "fe1cea5e56c3",
@@ -313,8 +313,8 @@
       "t": "LightCraft 打开内置的 LC01347 风景示例。将 Exposure 滑块从 0.00 拖到 +2.34，图像变亮，直方图向右移动；双击滑块后，Exposure 重置为 0.00。"
     },
     "alt:lightroom:app:lightcraft.rev.intro": {
-      "h": "758ad6c649b3",
-      "t": "在 Mac 版 LightCraft 中，您可以直接在应用内从并排比较两张照片切换到调整光线。迁移整个图库之前，请仔细检查颜色。"
+      "h": "2cf43cc437eb",
+      "t": "在 Mac 版 LightCraft 中，你不用离开应用，就能从对比两张照片直接进入调整光线。即使滑杆参数相同，它的 RAW 色彩渲染也与 Lightroom 不同。"
     },
     "alt:lightroom:app:lightcraft.rev.good[0]": {
       "h": "113ae0518017",
@@ -329,20 +329,20 @@
       "t": "**并排比较照片。**在 Mac 版 LightCraft 中，我们可以给两张照片评级，并标记收藏照片。"
     },
     "alt:lightroom:app:lightcraft.rev.bad[0]": {
-      "h": "f3f3363676c3",
-      "t": "**迁移一组照片前，先检查目录和预设。** 网页应用无法导入目录，也无法让我们选择预设文件。"
+      "h": "badde0509d3c",
+      "t": "**网页版无法导入 Lightroom 目录，也打不开它的预设选择器。** 目录和预设导入需要使用独立桌面应用。"
     },
     "alt:lightroom:app:lightcraft.rev.bad[1]": {
-      "h": "320c41e37549",
-      "t": "**迁移前先比较 RAW 照片的色彩。**PHLEARN 和 Manuel Rossi 都发现，较早版本的成片效果比 Lightroom 更平淡。"
+      "h": "f13265445817",
+      "t": "**RAW 色彩可能看起来比 Lightroom 更平。** PHLEARN 和 Manuel Rossi 都发现，较早版本用同一批文件生成的色彩更平淡。"
     },
     "alt:lightroom:app:lightcraft.rev.bad[2]": {
-      "h": "bdac523f4258",
-      "t": "**检查自动蒙版。**在我们的湖景照片中，Sky 蒙版包含了部分山脉；想要更精细地控制，可以手动画渐变。"
+      "h": "95570e93b8f3",
+      "t": "**自动蒙版可能会溢出到背景中。** 我们那张湖泊照片中，天空蒙版包含了部分山峦，所以手动绘制渐变能获得更精确的控制。"
     },
     "alt:lightroom:app:lightcraft.rev.bad[3]": {
-      "h": "d70ad85c9cfa",
-      "t": "**留好备份。**开发者称它仍是 alpha 软件，而且不会在网上保存第二份副本。"
+      "h": "a9578ed66013",
+      "t": "**它仍是 alpha 软件，也没有云备份。** 所有内容都保存在一台电脑上，没有在线副本可兜底。"
     },
     "alt:lightroom:app:lightcraft.rev.q[0].text": {
       "h": "3e3277e3245e",
@@ -361,8 +361,8 @@
       "t": "LightCraft 支持我的相机吗？"
     },
     "alt:lightroom:app:lightcraft.rev.qa[0].a": {
-      "h": "5f6a6e675a72",
-      "t": "**用您的相机照片试着导出一张全尺寸图片。**Mac 应用能打开我们的 Canon 文件，但网页版处理某些高分辨率照片时会崩溃。\n\nLightCraft 仅列出对 Nikon High Efficiency 文件、某些 Nikon 机型的未压缩文件，以及 Olympus 和 OM System 压缩文件的预览支持。"
+      "h": "06090a2a9dc4",
+      "t": "**大多数 Canon、Nikon、Sony、Fujifilm 和 Panasonic 的 RAW 文件都受支持，不过网页版大批量导出时崩溃了。** Mac 应用打开了我们的 Canon 文件，而网页版在导出 45 到 60 兆像素的文件以及大多数 42 兆像素的批量任务时崩溃了。\n\nLightCraft 仅列出对 Nikon High Efficiency 文件、某些 Nikon 机型的未压缩文件，以及压缩的 Olympus 和 OM System 文件提供预览支持。"
     },
     "alt:lightroom:app:lightcraft.rev.qa[0].sources[0]": {
       "h": "5b00265a51e3",
@@ -385,8 +385,8 @@
       "t": "我的 Lightroom 预设在 LightCraft 中效果会一样吗？"
     },
     "alt:lightroom:app:lightcraft.rev.qa[2].a": {
-      "h": "1e9f3f394d4a",
-      "t": "**找一张熟悉的照片检查效果。**LightCraft 桌面应用可以导入预设文件，但摄影师 Manuel Rossi 发现，即使滑块数值一致，暗部照片仍会显得灰蒙蒙的。"
+      "h": "ff17073d5709",
+      "t": "**即使滑杆值相同，色彩也可能不同。** LightCraft 桌面应用可以导入预设文件，但摄影师 Manuel Rossi 发现，相同设置会让暗照片呈现灰蒙蒙的样子。"
     },
     "alt:lightroom:app:lightcraft.rev.qa[2].sources[0]": {
       "h": "9cb1796e50a6",
@@ -433,8 +433,8 @@
       "t": "**它不提供打印和上传功能。**您需要先导出处理完成的照片，再用其他应用打印或分享。"
     },
     "alt:lightroom:app:rawtherapee.rev.bad[2]": {
-      "h": "efbd7bb66775",
-      "t": "**做好熟悉它的准备。**开发者面向的是乐于学习、愿意阅读文档的用户，因此在重要拍摄依赖它之前，预计需要花时间熟悉它的用法。"
+      "h": "2c5eb0ef0c9c",
+      "t": "**它比 Lightroom 更难上手。** 其开发者面向愿意学习它的控制方式并阅读文档的摄影师。"
     },
     "alt:lightroom:app:rawtherapee.rev.q[0].text": {
       "h": "f859e2c46213",
@@ -477,8 +477,8 @@
       "t": "RawTherapee 支持我的相机吗？"
     },
     "alt:lightroom:app:rawtherapee.rev.qa[2].a": {
-      "h": "3b182d068da7",
-      "t": "**先试试几张相机拍摄的 RAW 文件。** RawTherapee 支持许多相机，但有些文件需要额外步骤才能打开。"
+      "h": "5b02e1acda58",
+      "t": "**RawTherapee 支持许多相机，不过有些文件需要额外步骤才能打开。** 我们试过的 20 个 Canon、Nikon、Sony 和 Fujifilm RAW 文件全部成功打开并导出。"
     },
     "alt:lightroom:app:rawtherapee.rev.qa[2].sources[0]": {
       "h": "317aa2896496",
@@ -497,16 +497,16 @@
       "t": "你的 Lightroom 图库能打开吗？"
     },
     "alt:lightroom:compat.body": {
-      "h": "254d6b3dc2b6",
-      "t": "迁移其余照片前，先导出一张完整尺寸的照片。将肤色和明亮的天空与你完成编辑后的版本进行比较，因为即使 Lightroom 预设数值相同，在 LightCraft 中也可能呈现不同的颜色。"
+      "h": "3e1a7760cb73",
+      "t": "即使采用与 Lightroom 相同的预设值，在 LightCraft 中，肤色和天空也可能不同，而且大批量 RAW 导出会让它的网页版崩溃。"
     },
     "alt:lightroom:compat.evidence": {
       "h": "0c2a1dda8e8d",
       "t": "darktable 关于从其他应用导入附属文件的手册"
     },
     "alt:lightroom:compat.table.takeaway": {
-      "h": "33c8ff8a24aa",
-      "t": "**先迁移一组已完成编辑的照片**，并保留 Lightroom 图库，直到副本确认无误。"
+      "h": "edc669a55564",
+      "t": "**三款应用没有一款能原封不动地迁入完整的 Lightroom 资料库。** RAW 文件能广泛打开，但目录、Smart Collections 和色彩渲染都会有所不同。"
     },
     "alt:lightroom:compat.table.caption": {
       "h": "12287c6962b9",
@@ -705,16 +705,16 @@
       "t": "**用手机编辑、在线分享相册，或想选中人物的头发或皮肤时，Lightroom 更胜一筹。** Lightroom、LightCraft 和 darktable 都能为照片评分、整理相册、比较照片、绘制蒙版，并将编辑应用到整组照片。\n\nLightCraft 和 darktable 都能在 Linux 上运行，无需账户，不过 darktable 学起来更费劲。RawTherapee 可以直接处理文件夹中的照片。"
     },
     "cmp:lightroom:takeaway": {
-      "h": "9bad76d2f552",
-      "t": "**试试 darktable，在一台电脑上整理和编辑整组拍摄。** 想直接从文件夹冲洗照片，可以试 RawTherapee。LightCraft 最像 Lightroom，但它还在 alpha 阶段。\n\n请对一组修好的照片的副本操作，留好备份，迁移图库前先比对颜色。即使设置相同，成片也可能不同。\n\n先试一次全尺寸导出。LightCraft 的网页应用在包含一张 42 兆像素 RAW 照片的批次上，以及每张 45 兆像素或以上的单张 RAW 照片上，都反复崩溃。\n\n手机修图、托管相册或一键选人，请继续用 Lightroom。如果你有好多年的成片需要保持一致的观感，也请保留它。"
+      "h": "182ab2d3a1d2",
+      "t": "**想在一台电脑上整理和编辑整个拍摄系列，可试试 darktable，或者直接从文件夹中显影照片可用 RawTherapee。** LightCraft 用起来最接近 Lightroom，但仍处于 alpha 阶段。\n\n即使滑杆设置相同，生成的色彩也可能与 Lightroom 不同。\n\nLightCraft 网页版在包含 42 兆像素 RAW 照片的批量任务中，以及我们导出的每张 45 兆像素或更大的单张 RAW 照片上，都反复崩溃。\n\n需要手机修图、在线托管相册，或一键选中人像时，就继续用 Lightroom。如果你多年来积累的成品修图需要保持一致，也应保留它。"
     },
     "cmp:lightroom:method": {
       "h": "b3ead75aefea",
       "t": "LightCraft 的“功能”等级针对其桌面应用。我们只在网页版检查了部分功能，那里大 RAW 导出会崩溃。\n\n功能列表大多来自制作方公布的资料：LightCraft 自己的文档，以及 Adobe 关于 Lightroom 的帮助页面、产品页面和 Mac App Store 上架信息。我们检查了 RawTherapee 5.13 的源码和控件，并用它的 Mac 应用打开、提亮和导出了 20 张 RAW 照片。其余大部分行我们还没有测试过。我们在 Lightroom 和 LightCraft 中亲自试了四行：调整光线和颜色；用渐变调整一处区域；星级评定和标记；以及并排比较两张照片。白平衡和导出方面，Lightroom 的答案来自我们自己的设置截图，拍摄于 2026年12月22日。分数是一个应用覆盖清单的比例，部分支持按一半计。A 是 90 或以上，B 是 75 或以上，C 是 50 或以上，再低就是 D。\n\n2026年12月，我们使用 Mac 版 Lightroom 10.1 和 LightCraft 0.23.0。两款中我们都打开了相同的 Canon RAW 照片，并排比较了两张，设置了相同的光线和颜色滑块，并用渐变把一片天空压暗。这些就是本页的图片。另两张 Lightroom 图片来自 Adobe。我们单独检查了评级和标记，用的是 Mac 版 LightCraft 0.22.0。两个渐变覆盖的区域略有不同，所以不要用它们判断颜色。我们也试了网页版 LightCraft。我们用 0.22.0 版和它自带的两张示例照片试了。在一张湖面照片上，我们用直线渐变提亮了天空，并使用了“天空”和“主体”按钮。在一张北极光照片上，我们移动了噪点滑块。2026年12月24日，我们还在 Chrome 中用 RAW 照片运行了九次：五次每次 20 张，一次 12 张，三次单张。文件由脚本加载。应用每次都崩溃，要么在导入时，要么在我们改曝光时。还有一次运行中，我们导入、提亮并导出了五张 JPEG。我们还在 Agent-Native Desktop 0.2.2068 里一次试一张 RAW 照片：一张 Nikon 的试了两次，一张 Sony 和一张 Canon 各试了一次。LightCraft 四次都崩溃了，一移动“曝光”滑块就崩。同一天稍晚，我们在 Agent-Native Desktop 0.2.2099 里试了 0.23.0 版的网页版，一次一张 RAW 照片，来自九台相机。我们把曝光提高一档，并以全尺寸导出。24 到 42 兆像素的五张照片成功导出。45 到 60 兆像素的四张在导出时让 LightCraft 崩溃了。在我们的测试中，LightCraft 0.23.0 导出了一批批 12 张和 20 张 30 兆像素以下的 RAW 照片。包含 42 兆像素照片的批次在 8 次尝试中有 6 次崩溃，单张 45 兆像素或以上的照片每次都崩溃。\n\n我们提到的颜色测试来自两位摄影师 PHLEARN 和 Manuel Rossi。他们用的是 LightCraft 的早期版本，我们没有重复做。\n\n我们统计最近一年中有带日期发布版本的月份。一个应用如果完整发布历史不足六个月，还需要在首个发布之后有两次公开更新，且至少相隔两周。\n\n关于 darktable 功能的说法来自制作方的手册，阅读于 2026年12月24日。我们在 Linux 上打开了 5.8.0 版来为它配图，用的是相同照片。我们还在那个版本测试了 20 张 RAW 照片，分别来自 Canon、Nikon、Sony 和 Fujifilm 相机，各五张。我们把曝光设置为 +0.5，导出全尺寸 JPEG，并重启后确认设置还在。我们手动做了四张，其余用脚本。20 张全部打开，保留了设置并成功导出。我们把 JPEG 和相机存在文件里的预览做了比较。20 例中有 19 例更暗（其中一张明显更暗），两例看起来更冷；部分原因是我们选了 +0.5 曝光，而 darktable 默认是 +0.7。20 张全是风景照片，所以横构图以外的竖构图照片我们没有检查。它的其他功能我们还没有测试。我们也检查了它的 Mac 下载包 5.8.0 版，检查日期是 2026年12月24日，发现没有开发者签名。\n\n每个应用的用户反馈来源列在各自的报告里。等级是正面反馈的占比，混合评价按一半计，一个应用至少要有 10 份报告才能得到等级。我们不计 Lightroom 的 iPhone 和 iPad 应用的评论、缺陷跟踪器，以及 LightCraft 项目自己运营的社区。"
     },
     "cmp:lightroom:row:open-raw-photos.note": {
-      "h": "99829b54a184",
-      "t": "LightCraft 能处理大多数 Canon、Nikon、Sony、Fujifilm 和 Panasonic 的 RAW 文件，不过压缩的 Olympus 和 OM System 文件、Nikon 高效格式文件以及某些未压缩的 Nikon 文件只能以嵌入的 JPEG 预览打开。在它的网页应用里，单张 42 兆像素以下的 RAW 导出可以成功，而 45 兆像素以上的单张文件和包含 42 兆像素照片的批次会崩溃（修改在重新打开后保留）。darktable 和 RawTherapee 都打开了我们试过的全部 20 张 RAW 照片；迁移整组拍摄前，请在制作方的清单上确认你的相机。"
+      "h": "96f48998207a",
+      "t": "LightCraft 可以处理大多数 Canon、Nikon、Sony、Fujifilm 和 Panasonic 的 RAW 文件，不过压缩的 Olympus 和 OM System 文件、Nikon High Efficiency 文件，以及某些未压缩的 Nikon 文件只能以嵌入的 JPEG 预览形式打开。在其网页版中，最高 42 兆像素的单张 RAW 导出可以正常工作，而我们试过的 45 到 60 兆像素单张文件，以及包含 42 兆像素照片的批量任务都崩溃了（重新打开后编辑内容还在）。darktable 和 RawTherapee 都成功打开了我们试过的全部 20 张 RAW 照片（来自 Canon、Nikon、Sony 和 Fujifilm 相机）。"
     },
     "cmp:lightroom:row:import-photos.note": {
       "h": "901249e02965",
@@ -737,12 +737,12 @@
       "t": "Adobe Lightroom 和 LightCraft 都有裁剪工具和用于校正倾斜墙面的滑块。LightCraft 的自动校正功能在真实建筑照片上可能不准确，因此您可能需要使用滑块。darktable 可以自动识别并校正汇聚的垂直线和水平线，也可以由您手动绘制参考线并调整滑块。RawTherapee 提供裁剪控件和带参考线的透视校正功能。"
     },
     "cmp:lightroom:row:bring-lightroom-presets.note": {
-      "h": "af5cd26b75c5",
-      "t": "LightCraft 桌面应用可以导入这些文件，但无法读取 Adobe 自家的色彩配置文件。依赖这些配置文件前，请先检查几张照片。darktable 不会将 Lightroom 预设文件作为预设导入。它可以读取 Lightroom 保存在照片旁的小型设置文件（XMP）中的部分编辑设置，例如曝光和裁剪。开发者提醒，最终效果不会完全一致。RawTherapee 可以加载自家的 PP3 配置文件。我们没有找到加载 Lightroom 预设的方法。"
+      "h": "c98405d9ca3a",
+      "t": "LightCraft 桌面应用可以导入它们，但无法读取 Adobe 自己的色彩配置文件，所以依赖此类文件的预设看起来可能不同，甚至完全不起作用。darktable 不会把 Lightroom 预设文件按预设导入。它可以从 Lightroom 在照片旁保存的小型设置文件（XMP）中读取某些编辑，如曝光和裁剪，不过其开发者警告说，结果不会完全一致。RawTherapee 加载自己的 PP3 配置文件；我们没有找到加载 Lightroom 预设的方法。"
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "3632909c1a59",
-      "t": "在 Lightroom 和 LightCraft 里，你可以把编辑好的照片另存为 JPEG，并选择尺寸和质量。LightCraft 的网页应用以全尺寸导出了 42 兆像素以下的单张 RAW 照片，但在 45 兆像素以上的单张导出上崩溃，包含 42 兆像素照片的批次也反复崩溃。darktable 和 RawTherapee 也能以你选的尺寸和质量导出全尺寸 JPEG。"
+      "h": "bcfe4837f116",
+      "t": "在 Lightroom 和 LightCraft 中，你都可以把修好的照片保存为 JPEG，并选择尺寸和质量。LightCraft 网页版以全尺寸导出了最高 42 兆像素的单张 RAW 照片，但我们试过的 45 到 60 兆像素单张导出都崩溃了，包含 42 兆像素照片的批量任务也反复崩溃。darktable 和 RawTherapee 也能按你选择的尺寸和质量导出全尺寸 JPEG。"
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
       "h": "db9e923e187e",
@@ -905,8 +905,8 @@
       "t": "我能把 Lightroom 图库迁移到 LightCraft 吗？"
     },
     "cmp:lightroom:qa[0][1]": {
-      "h": "cc05c1334549",
-      "t": "**可以，但前提是使用 Lightroom Classic 目录。** 请使用开发者提供的 LightCraft 桌面应用，他们的指南介绍了迁移方法。网页版不支持导入目录。我们选择预设导入时，没有出现文件选择器。原始文件会保留在原位置。LightCraft 无法导入 Adobe 云端图库。你可以下载这些照片，但需要重新建立相册并检查编辑效果。"
+      "h": "daf78f733121",
+      "t": "**可以，但前提是 Lightroom Classic 目录。** 请使用开发者提供的 LightCraft 桌面应用，其指南涵盖了迁移步骤。网页版没有目录导入功能，预设选择器也打不开。你的原始文件会留在原处。LightCraft 无法迁入 Adobe 云端资料库，所以相册无法转移，编辑后的外观也可能不同。"
     },
     "cmp:lightroom:qa[0][2]": {
       "h": "2de86659fad2",
@@ -917,8 +917,8 @@
       "t": "取消 Lightroom 后，我的照片会怎样？"
     },
     "cmp:lightroom:qa[1][1]": {
-      "h": "86ecdc653405",
-      "t": "**Adobe 表示，原始照片会在线保留约一年。** 这段时间内，你仍可以打开 Lightroom 并下载照片。请在取消前下载，并确认下载完整。"
+      "h": "c0aa5c128604",
+      "t": "**Adobe 表示，它会在网上为你保留原始文件大约一年。** 在这段时间内，你仍可以打开 Lightroom 并下载它们。"
     },
     "cmp:lightroom:qa[1][2]": {
       "h": "f6735e83d8ab",
@@ -929,8 +929,8 @@
       "t": "我的照片在 LightCraft 中看起来会一样吗？"
     },
     "cmp:lightroom:qa[2][1]": {
-      "h": "ba4d35dc8ec4",
-      "t": "**一开始可能不一样。** 两款应用读取 RAW 文件的方式不同，因此相同设置可能会呈现不同的色彩和对比度。可以从 Lightroom 导出一张处理完成的照片，放在 LightCraft 中对照调整。"
+      "h": "bed946b5a311",
+      "t": "**刚开始时可能不行。** 两款应用读取 RAW 文件的方式不同，所以相同设置可能带来不同的色彩和对比度。"
     },
     "cmp:lightroom:qa[2][2]": {
       "h": "9887cb390e9b",
@@ -941,8 +941,8 @@
       "t": "我能用 LightCraft 处理客户项目吗？"
     },
     "cmp:lightroom:qa[3][1]": {
-      "h": "36be4441bb0f",
-      "t": "**它的许可允许这样做，但暂时别把它当作唯一工具。** 开发者称它仍是 alpha 软件。请先用它完成一个过去的项目，并备份照片和图库。"
+      "h": "272fc8a14f9e",
+      "t": "**其许可证允许这样做，不过开发者仍称它是 alpha 软件。** 大批量 RAW 导出会让它的网页版崩溃，而且它不会为你的资料库保留云副本。"
     },
     "cmp:lightroom:qa[3][2]": {
       "h": "13fc5ad5f9fd",

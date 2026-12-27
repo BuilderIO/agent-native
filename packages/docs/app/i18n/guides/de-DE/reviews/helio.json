@@ -29,8 +29,8 @@
       "t": "**Sie können die Melodie hier schreiben und in einer anderen App fertigstellen.** Exportierte MIDI-Noten können ihre Tonhöhen und ihr Timing behalten, obwohl unsere etwas leiser herauskamen.\n\nWir haben eine Helio-MIDI-Datei noch nicht in einer anderen App geöffnet."
     },
     "rev:helio:snag": {
-      "h": "19984d24c4f7",
-      "t": "**Dieselbe Note kann in zwei Editoren unterschiedliche Namen haben.** Helio nennt MIDI-Note 72 C5. Vergleichen Sie daher die MIDI-Nummern, bevor Sie etwas transponieren."
+      "h": "db3985b9a21e",
+      "t": "**Dieselbe Note kann in zwei Editoren unterschiedliche Namen haben.** Helio bezeichnet die MIDI-Note 72 als C5, was gegenüber der Oktavnummerierung eines anderen Editors um eine Oktave versetzt sein kann."
     },
     "rev:helio:comparison": {
       "h": "5697d03daef4",
@@ -73,8 +73,8 @@
       "t": "**Es gibt keine voreingestellten Arpeggios.** Das Menü „Arpeggiate“ in Helio ist zunächst leer. Sie können aus einer Auswahl ein Muster erstellen oder mit dem Mod aus „Apps & Mods“ fünf hinzufügen."
     },
     "rev:helio:v.bad[2]": {
-      "h": "3e16f0cbfdec",
-      "t": "**Prüfen Sie Ihre Instrumente, bevor Sie sich festlegen.** Ein Musiker berichtete, dass die VST-Version des Synthesizers Vital Helio zum Absturz brachte."
+      "h": "2ebc6874b939",
+      "t": "**Manche VST-Instrumente können Helio zum Absturz bringen.** Ein Musiker berichtete von Abstürzen beim Laden der VST-Version des Vital-Synths."
     },
     "rev:helio:win.alt": {
       "h": "4581436f383a",
@@ -189,8 +189,8 @@
       "t": "Können Sie zu einer früheren Version zurückkehren?"
     },
     "rev:helio:story:saving.body": {
-      "h": "a1b62ab8ed5e",
-      "t": "**Ja. Sie können Versionen innerhalb eines Projekts speichern**, sodass das Ausprobieren einer neuen Idee nicht bedeutet, die alte zu verlieren oder einen Ordner voller Kopien zu behalten. Die Seite „Versionen“ führt die Projektänderungen links auf, Spur für Spur, mit einem Revisionsbaum rechts, der bei „Projektstart“ beginnt.\n\nIhre aktuelle Arbeit blieb gespeichert, als wir Helio beendeten und erneut öffneten, aber Sie sollten dennoch ein separates Backup des Projekts behalten."
+      "h": "d6359b2ca846",
+      "t": "**Ja. Du kannst Versionen innerhalb eines Projekts speichern**, sodass du mit einer neuen Idee nicht die alte verlierst oder einen Ordner voller Kopien pflegen musst. Die Seite Versions page listet die Projektänderungen links auf, Spur für Spur, mit einem Revisionsbaum rechts, der bei Project start beginnt.\n\nEine bearbeitete Melodie blieb nach dem Beenden und erneuten Öffnen gespeichert."
     },
     "rev:helio:story:saving.img[0].alt": {
       "h": "c291c2dbc26a",
@@ -213,8 +213,8 @@
       "t": "Kann Helio meine VST-Plug-ins verwenden?"
     },
     "rev:helio:qa[1][1]": {
-      "h": "8a41666c52bf",
-      "t": "**Am Computer ja.** Probieren Sie die Instrumente aus, auf die Sie angewiesen sind, bevor Sie ein ganzes Stück übertragen.\n\nEin Musiker berichtete, dass die VST-Version von Vital Helio zum Absturz brachte."
+      "h": "7a9a396fd549",
+      "t": "**Auf einem Computer ja, wobei die Stabilität von Plug-ins variiert.** Ein Musiker berichtete, dass die VST-Version von Vital Helio zum Absturz gebracht hat."
     },
     "rev:helio:qa[1][2]": {
       "h": "1c97ac5be326",
@@ -225,8 +225,8 @@
       "t": "Kann Helio einen fertigen Song exportieren?"
     },
     "rev:helio:qa[2][1]": {
-      "h": "8a03f7ce19c3",
-      "t": "**Ja, als WAV, FLAC oder OGG**, und als MIDI, wenn Sie die Arbeit anderswo fertigstellen möchten. Wir haben selbst keinen Sound aus Helio exportiert. Hören Sie sich daher die ganze Datei an, bevor Sie sie teilen."
+      "h": "355315515248",
+      "t": "**Ja, als WAV, FLAC oder OGG**, und als MIDI, wenn du es woanders fertigstellen willst. Wir haben den Audioexport aus Helio selbst nicht getestet."
     },
     "rev:helio:qa[2][2]": {
       "h": "1bd41fef4564",

@@ -37,12 +37,12 @@
       "t": "Funciones"
     },
     "rev:librecad:tradeoff": {
-      "h": "4279a3e47888",
-      "t": "**LibreCAD ha funcionado mejor cuando podíamos terminar el trabajo en una sola hoja.** Editamos bloques, ajustamos las cotas a los puntos finales y rellenamos anillos sin tapar los huecos.\n\nLas copias guardadas perdieron las composiciones de página, y LibreCAD no tiene ninguna herramienta para colocar varias vistas a escala en una hoja. Muchas de las filas que faltan corresponden a herramientas de AutoCAD para trabajar en 3D, archivos vinculados y proyectos con muchas hojas.\n\nPara un plano de planta o una pieza plana, fíjese primero en las capas, los bloques, las referencias a objetos y DXF."
+      "h": "34bb1ef1a2e7",
+      "t": "**LibreCAD funcionó mejor cuando pudimos terminar el trabajo en una sola lámina.** Editamos bloques, ajustamos cotas a extremos y rellenamos anillos sin tapar sus huecos.\n\nNuestras copias guardadas perdieron los diseños de papel, y LibreCAD no tiene herramienta para colocar varias vistas escaladas en una lámina. Muchas de las filas que faltan son las herramientas de AutoCAD para trabajo 3D, archivos vinculados y proyectos con muchas láminas."
     },
     "rev:librecad:takeaway": {
-      "h": "64580ea712e4",
-      "t": "**Usaríamos LibreCAD para anotar un plano en DXF o dibujar una pieza en una sola lámina.** Puede trabajar con coordenadas, mantener los símbolos uniformes y comprobar una medida conocida en el PDF exportado.\n\nSu nota en Funciones es baja porque lo comparamos con las herramientas profesionales de AutoCAD, incluido el modelado 3D y los conjuntos de planos. Si solo necesita dibujos 2D sencillos, puede prescindir de muchas de ellas.\n\n**Conservaríamos AutoCAD si el contrato exige DWG o un conjunto de diseños editables.** Puede que las láminas aparezcan vacías al volver a abrirlas.\n\nPruebe primero con una copia y conserve los originales hasta que el destinatario haya comprobado la copia."
+      "h": "c1e5a02a2e58",
+      "t": "**Usaríamos LibreCAD para marcar un plano DXF o dibujar una pieza para una sola lámina.** Puedes trabajar por coordenadas, mantener los símbolos coherentes y exportar un PDF a escala.\n\nSu nota de Funciones es baja porque lo comparamos con las herramientas profesionales de AutoCAD, incluido el modelado 3D y los conjuntos de láminas. Si solo necesitas dibujos 2D sencillos, puedes prescindir de muchas de ellas.\n\n**Conservaríamos AutoCAD si el contrato exige DWG o un conjunto de diseños editables.** Láminas enteras pueden volver vacías."
     },
     "rev:librecad:feedback": {
       "h": "2df6a12d2e1d",
@@ -69,12 +69,12 @@
       "t": "**Exporta un plano a escala.** Nuestro PDF a 1:50 conservó el tramo medido con precisión al milímetro más cercano."
     },
     "rev:librecad:v.bad[0]": {
-      "h": "cb9b1607c06c",
-      "t": "**Pida un DXF y compruebe qué se devuelve.** No se abrió ningún DWG, y hasta los DXF que se veían bien en AutoCAD volvieron con cambios."
+      "h": "e01d8837a937",
+      "t": "**Ninguno de nuestros DWG se abrió.** Incluso DXF que se veían bien en AutoCAD volvieron con cambios."
     },
     "rev:librecad:v.bad[1]": {
-      "h": "c8c512087f33",
-      "t": "**Conserva las hojas originales.** El plano se mantuvo al guardarlo en LibreCAD, pero un diseño vacío sustituyó a las dos hojas con nombre."
+      "h": "8a0643c4b74c",
+      "t": "**Ambas láminas con nombre desaparecieron.** LibreCAD conservó el plano pero sustituyó las láminas por un solo diseño vacío."
     },
     "rev:librecad:v.bad[2]": {
       "h": "983603229ee1",
@@ -197,8 +197,8 @@
       "t": "Abrir dibujos de AutoCAD y devolverlos"
     },
     "rev:librecad:compat.body": {
-      "h": "5ca1b66e7257",
-      "t": "**Compara las cotas y el texto con el PDF.** LibreCAD nos advirtió de la compatibilidad incompleta con DWG."
+      "h": "828c9d87f6c9",
+      "t": "**LibreCAD nos avisó de que el soporte DWG es incompleto.** Nuestras copias DXF también podían perder pestañas de lámina o cambiar unidades."
     },
     "rev:librecad:compat.evidence": {
       "h": "51d83cbdef06",
@@ -209,8 +209,8 @@
       "t": "Prueba"
     },
     "rev:librecad:compat.table.takeaway": {
-      "h": "11c43ae1f8a1",
-      "t": "Pide un DXF, envía un PDF de referencia con tus cambios y pide a la otra persona que compruebe una copia devuelta antes de comprometerte con el proyecto."
+      "h": "376aaf14cb8e",
+      "t": "**Un DXF puede volver con unidades distintas** aunque el dibujo se vea bien en AutoCAD."
     },
     "rev:librecad:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -225,24 +225,24 @@
       "t": "0 de 5 abiertos"
     },
     "rev:librecad:compat.table.row[0].c[1]": {
-      "h": "ddbc988d1e81",
-      "t": "**Pide DXF incluso para dibujos antiguos.** Ninguno de nuestros archivos R14 se abrió."
+      "h": "3c5779aa4e98",
+      "t": "**Ninguno de nuestros cinco DWG se abrió** en el importador básico de LibreCAD, incluidos ambos dibujos R14 antiguos."
     },
     "rev:librecad:compat.table.row[1].c[0]": {
       "h": "734233f14d7d",
       "t": "0 de 20 copias exactas"
     },
     "rev:librecad:compat.table.row[1].c[1]": {
-      "h": "1fea730c1c1b",
-      "t": "**Comprueba las unidades y las pestañas de página antes de enviar un DXF.** Tres dibujos que se veían bien cambiaron de unidades, cuatro copias perdieron pestañas y AutoCAD no pudo abrir una copia."
+      "h": "e7aa02d1fc73",
+      "t": "**Tres dibujos que se veían bien cambiaron de unidades**, y cuatro copias perdieron pestañas de página. Las 18 copias ganaron tipos de línea sin uso, y AutoCAD no pudo abrir una."
     },
     "rev:librecad:compat.table.row[2].c[0]": {
       "h": "1a838798cc2c",
       "t": "Se pueden perder hojas"
     },
     "rev:librecad:compat.table.row[2].c[1]": {
-      "h": "7007bafa5a97",
-      "t": "**Guarda un PDF de cada hoja.** Nuestro plano sobrevivió, pero un diseño vacío sustituyó a ambas hojas con nombre."
+      "h": "8a0643c4b74c",
+      "t": "**Ambas láminas con nombre desaparecieron.** LibreCAD conservó el plano pero sustituyó las láminas por un solo diseño vacío."
     },
     "rev:librecad:story:repeated-symbols.heading": {
       "h": "0c0c68b21a88",
@@ -265,8 +265,8 @@
       "t": "¿Una pieza conserva su forma al estirarla?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "6e8a8e66305a",
-      "t": "**Comprueba la forma aunque la cota se vea bien.** Incluye los puntos de cota al estirar una pieza.\n\nLos hombros cuadrados de nuestra pieza se convirtieron en pendientes aunque la cota se actualizó. No pudimos confirmar que las cotas sigan las ediciones automáticamente."
+      "h": "0678d51837ea",
+      "t": "**Estirar deformó nuestra pieza aunque la cota se actualizó.** Con los puntos de cota incluidos, la medida cambió de 37 a 47, pero los hombros rectos se convirtieron en pendientes.\n\nNo pudimos confirmar si las cotas siguen las ediciones automáticamente."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -281,8 +281,8 @@
       "t": "¿Puedo exportar un plano a escala?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "e2f8c9a82e62",
-      "t": "**Sí, para una sola hoja.** Comprueba primero las unidades del dibujo, porque una confusión entre metros y milímetros puede parecer convincente en la vista previa.\n\nSolo comprobamos la escala en el PDF. Para una copia en papel, imprime a tamaño real y comprueba una longitud conocida con una regla."
+      "h": "87a44735e33c",
+      "t": "**Sí, para una sola lámina.** Con las unidades de dibujo correctas, nuestro PDF 1:50 coincidió con la longitud esperada al milímetro más cercano.\n\nUna confusión entre metros y milímetros puede seguir pareciendo convincente en la vista previa. Medimos solo el PDF, no una impresión en papel."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -297,8 +297,8 @@
       "t": "¿Las etiquetas de un plano de corte se verán bien?"
     },
     "rev:librecad:story:part-labels.body": {
-      "h": "0ff0202eac18",
-      "t": "**Pida un PDF de referencia** para distinguir un problema de visualización de un número de pieza incorrecto. Vimos indicaciones de fuentes en las etiquetas de un plano de corte y rombos en lugar de algunas letras cirílicas."
+      "h": "3b57690084eb",
+      "t": "**Una etiqueta puede verse mal aunque el texto esté intacto.** Vimos instrucciones de fuente en las etiquetas de un plano de corte y rombos en lugar de algunas letras cirílicas."
     },
     "rev:librecad:story:part-labels.img[0].alt": {
       "h": "d47b4c71d6a2",
@@ -321,8 +321,8 @@
       "t": "¿Qué versiones de DWG dieron problemas a LibreCAD?"
     },
     "rev:librecad:qa[0][1]": {
-      "h": "442217c902df",
-      "t": "**R14, 2007, 2013 y 2018.** LibreCAD describe la compatibilidad con DWG como básica, así que pida una copia DXF."
+      "h": "365228ef12ec",
+      "t": "**R14, 2007, 2013 y 2018.** LibreCAD describe el soporte DWG como básico."
     },
     "rev:librecad:qa[0][2]": {
       "h": "ef32298e7428",
@@ -369,8 +369,8 @@
       "t": "¿Qué hago si el texto correcto está en el archivo, pero veo rombos?"
     },
     "rev:librecad:qa[4][1]": {
-      "h": "fd15dfe6be57",
-      "t": "**Compruebe las fuentes antes de volver a escribir las etiquetas.** En nuestro esquema eléctrico aparecían rombos en lugar de letras cirílicas, pero el texto original seguía intacto. No pudimos determinar la causa."
+      "h": "c5722af5915b",
+      "t": "**Nuestro diagrama eléctrico conservó su texto** aunque algunas letras cirílicas aparecieron como rombos. No pudimos establecer la causa."
     },
     "rev:librecad:qa[4][2]": {
       "h": "35207cdba655",
@@ -441,8 +441,8 @@
       "t": "Hacker News, 2021"
     },
     "rev:librecad:note:dwg-files": {
-      "h": "1231b7212de5",
-      "t": "El importador básico de DWG de LibreCAD no pudo abrir ninguno de nuestros cinco archivos. Pide DXF en su lugar."
+      "h": "44f2872441a7",
+      "t": "El importador DWG básico de LibreCAD no pudo abrir ninguno de nuestros cinco archivos DWG."
     },
     "rev:librecad:note:hatches": {
       "h": "075bc4a0f37e",

@@ -333,7 +333,7 @@ export const solidworks: GuideData = {
     ],
     [
       "Can SolidCraft keep my FreeCAD sketches editable?",
-      "SolidCraft’s file guide lists sketches, pads, pockets and other features it can read from FCStd files. Some parts come through as solids and sketches instead. Check that you can still change a dimension you use before moving the project.",
+      "SolidCraft’s file guide lists sketches, pads, pockets and other features it can read from FCStd files. Some parts come through as solids and sketches only, without full feature history.",
       "SolidCraft’s file guide",
       "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
     ],
@@ -345,13 +345,13 @@ export const solidworks: GuideData = {
     ],
     [
       "Will an interference check catch every overlap in a STEP assembly?",
-      "SolidCraft’s STEP guide says interference checks skip open surfaces. Check that the parts you need to compare came in as solids before you rely on the result.",
+      "**No.** SolidCraft’s STEP guide says interference checks skip open surfaces, so only closed solids are compared.",
       "SolidCraft’s STEP import guide",
       "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/step-import.md",
     ],
   ],
   takeaway:
-    "**Stay with SOLIDWORKS if customers need an editable assembly back.** You can also change one sketch and carry that change through your existing designs.\n\n**Try SolidCraft for new parts you’ll 3D print.** Start with a familiar part and check its dimensions in your slicer.\n\n**Try FreeCAD if you want to model a part and plan the machining in one free desktop app.** Test your sheet metal setup before promising a flat pattern.",
+    "**Stay with SOLIDWORKS if customers need an editable assembly back.** You can also change one sketch and carry that change through your existing designs.\n\n**Try SolidCraft for new parts you’ll 3D print.** It exports STL and 3MF for your slicer, though we haven’t tested either export.\n\n**Try FreeCAD if you want to model a part and plan the machining in one free desktop app.** Sheet metal needs the separate SheetMetal add-on and a Python dependency.",
   method:
     "We compared 19 features. Each counts for one point, or half for partial support. Source access counts under Customization. We used the maker’s documentation for SOLIDWORKS Design Standard and didn’t run it. We left turning sketches into solids out of the feature table, because we couldn’t try it in SOLIDWORKS.\n\nFor SolidCraft, we used the 0.69.1 documentation for features, supported file formats and the differences between the browser and desktop versions.\n\nIn our repeat check on Linux, neither FreeCAD 26.3.0 nor SolidCraft 0.73.0 opened any of the 10 verified SLDPRT parts. Both opened the STEP control file. We tested opening only, with built-in importers and no plugins.\n\nFreeCAD showed the robotic hand’s part names on Mac. The two STEP parts that lost colors were edited on Linux.\n\nAn AI agent worked in FreeCAD 26.3.0’s own window on Linux (Debian 13), and nine checks worked. It built and resized a carrier, modeled a thread, moved and separated pins, checked an overlap, made a drawing, switched thicknesses, simulated cuts and ran a stress analysis. Mesh warnings limit what the analysis tells us. SheetMetal earned partial credit because the add-on and a dependency required manual installation. Opening a SOLIDWORKS part failed.\n\nA script inside FreeCAD on Linux edited files, saved FCStd copies and reopened them in FreeCAD. It also read back exported STEP files. **17 of 20 files passed the geometry checks.** The agent repeated a subset in the app’s own window, reopening the FCStd copies in FreeCAD. **11 of 12 passed.** An imported motor had an invalid component, and two native FreeCAD files failed to rebuild after scripted edits. The motor mount also failed when the agent repeated it in the window. The other file also failed during migration, before an edit. The set included STEP, FCStd, IGES, STL, 3MF and DXF. IGES checks covered surfaces only. For STL and 3MF the agent moved meshes in the window and checked their geometry with a script. Together the checks in the window and the file checks cover 14 FreeCAD feature rows. We relied on documentation for OBJ import, AI, rendering, GLB export, lofts and sweeps, and thickening surfaces.\n\nSOLIDWORKS is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall. We checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits.\n\nMost of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative. Last updated December 2026.",
 };

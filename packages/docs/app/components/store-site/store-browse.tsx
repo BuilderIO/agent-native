@@ -32,7 +32,7 @@ export function StoreFilters({
           to={item.to}
           preventScrollReset
           aria-current={item.current ? "page" : undefined}
-          className="inline-flex shrink-0 items-center rounded-full border border-solid border-[var(--b-border-default)] px-3 py-1.5 text-sm text-[var(--b-text-secondary)] no-underline max-sm:px-4 hover:text-[var(--b-text-primary)] hover:no-underline aria-[current]:border-[var(--b-text-primary)] aria-[current]:text-[var(--b-text-primary)] max-sm:min-h-11"
+          className="inline-flex shrink-0 items-center rounded-[var(--b-radius)] border border-solid border-[var(--b-border-default)] px-3 py-1.5 text-sm text-[var(--b-text-secondary)] no-underline max-sm:px-4 hover:text-[var(--b-text-primary)] hover:no-underline aria-[current]:border-[var(--b-text-primary)] aria-[current]:text-[var(--b-text-primary)] max-sm:min-h-11"
         >
           {item.label}
         </Link>

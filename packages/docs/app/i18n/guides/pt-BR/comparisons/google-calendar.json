@@ -481,8 +481,8 @@
       "t": "Não avaliado"
     },
     "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "Os anúncios do Google não informam quais atualizações chegaram ao Calendar na web em cada mês que verificamos."
+      "h": "293c25568143",
+      "t": "Confirmamos atualizações do Google Calendar na web em sete meses. Os anúncios do Google não nos dizem quando cada implantação terminou."
     },
     "gr:alternatives/google-calendar:Google Calendar:Development.st": {
       "h": "5f1009f86533",
@@ -515,6 +515,14 @@
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "A imagem do Agent-Native Calendar é exibida com nosso mod opcional Focus Blocks, e não como um recurso integrado."
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "b1905f1a3ccb",
+      "t": "O mod Conflict Preview destaca 1 PM como a primeira opção para mudar o Design Critique e evitar que coincida com uma reunião de orçamento. A segunda opção é 2 PM."
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "83af58472a77",
+      "t": "Exibido com nosso mod Conflict Preview."
     }
   }
 }

@@ -55,7 +55,7 @@ export const tinypngAlternatives: AlternativesGuide = {
         },
         {
           q: "Will TinyPNG make my pictures look worse?",
-          a: "**Keep the original and check sharp edges and strong contrast.** TinyPNG calls the change nearly invisible, though lost detail doesn’t come back.",
+          a: "**Compression is lossy, so lost detail doesn’t come back.** TinyPNG calls the change nearly invisible, though sharp edges and strong contrast can soften.",
           sources: [["TinyPNG", "https://tinypng.com/"]],
         },
         {
@@ -96,7 +96,7 @@ export const tinypngAlternatives: AlternativesGuide = {
         good: [
           "**Whole batches finish in one run.** Choose or drop several pictures at once, apply one quality number, max file size or pixel limit for the longer side, and download them individually or as a single zip.",
           "**Photos never leave your device.** Everything runs locally in the browser with no account, works offline once loaded, and opens iPhone HEIC files directly.",
-          "**Photos got smaller, but some icons grew.** Compare the sizes in the list before downloading.",
+          "**Photos got smaller, though small indexed PNG icons grew.** MAZANOKE shows the old and new size beside every file in the list.",
         ],
         bad: [
           "**There’s no live preview as you adjust quality.** You see the new file sizes only after the batch runs, so dialing in a tricky photo takes repeat runs.",
@@ -107,7 +107,7 @@ export const tinypngAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "How much smaller do pictures get in MAZANOKE?",
-            a: "**Photos shrank at 80% quality, while small PNG icons grew.** Check icons individually before replacing the originals.",
+            a: "**Our photos shrank at 80% quality, while small indexed PNG icons came out larger than the originals.** MAZANOKE displays each file’s new size and percentage change next to its download button.",
             sources: [
               [
                 "The MAZANOKE version we tried",
@@ -256,7 +256,8 @@ export const tinypngAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "What happens to iPhone photos and logos?",
     table: {
-      takeaway: "**Keep the original SVG** for logos either way.",
+      takeaway:
+        "**Neither app saves an SVG back as a scalable vector.** Both turn SVG logos into pixel images.",
       columns: ["HEIC photo", "SVG logo", "What to expect"],
       rows: [
         {
@@ -277,7 +278,7 @@ export const tinypngAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "HEIC support in Squoosh depends on your browser. At MAZANOKE’s default settings, photos shrank while small indexed PNG icons grew, so check file sizes before replacing originals.",
+        "HEIC support in Squoosh depends on your browser. At MAZANOKE’s default settings, our photos shrank while small indexed PNG icons came out larger than the originals.",
     },
     body: "**Export a JPEG copy first if an iPhone photo won’t open in Squoosh.** Neither app saves an SVG logo back as a drawing.",
     evidence: {

@@ -9,7 +9,6 @@ import { Mark } from "./store-photo-report";
 import { labels } from "./store-photo-report-data";
 import {
   allFeaturesPath,
-  releasesByMonth,
   sampleNotes,
   reviewSampleCopy as copy,
   type ReviewSample,
@@ -148,48 +147,6 @@ function Chart({ chart }: { chart: NonNullable<ReviewSample["chart"]> }) {
   );
 }
 
-function Releases({
-  releases,
-}: {
-  releases: NonNullable<ReviewSample["releases"]>;
-}) {
-  return (
-    <div className="grid content-start gap-3">
-      <h3 className={heading}>{copy.development}</h3>
-      <p className="m-0 text-[15px] leading-snug">{copy.count(releases)}</p>
-      <MonthlyReleases months={releasesByMonth(releases)} />
-    </div>
-  );
-}
-function MonthlyReleases({
-  months,
-}: {
-  months: ReturnType<typeof releasesByMonth>;
-}) {
-  const most = Math.max(...months.map(({ count }) => count));
-  return (
-    <div
-      role="img"
-      aria-label={months
-        .map(({ month, count }) => `${month} ${count}`)
-        .join(", ")}
-      className={"flex items-end gap-2 text-xs leading-none " + muted}
-    >
-      {months.at(0)?.month}
-      <span className="flex h-7 items-end gap-1">
-        {months.map(({ month, count }) => (
-          <span
-            key={month}
-            className="w-2.5 rounded-t-xs bg-[var(--b-text-primary)]"
-            style={{ height: `${(100 * count) / most}%` }}
-          />
-        ))}
-      </span>
-      {months.at(-1)?.month}
-    </div>
-  );
-}
-
 /** One row from the review, between About and the app's mods. */
 export function InsideReview({
   sample,
@@ -212,7 +169,7 @@ export function InsideReview({
         className={
           "grid gap-8 lg:gap-0 lg:*:px-8 lg:*:first:ps-0 lg:*:last:pe-0 " +
           "lg:*:not-first:border-s lg:*:not-first:border-[var(--b-border-subtle)] " +
-          (sample.userNote || (sample.chart && (sample.releases || sample.note))
+          (sample.userNote || (sample.chart && sample.note)
             ? "lg:grid-cols-[1.5fr_1.1fr_.8fr]"
             : "lg:grid-cols-[1.5fr_1.1fr]")
         }
@@ -236,7 +193,6 @@ export function InsideReview({
             </div>
           ),
         )}
-        {sample.releases && <Releases releases={sample.releases} />}
       </div>
       <Link
         to={to}

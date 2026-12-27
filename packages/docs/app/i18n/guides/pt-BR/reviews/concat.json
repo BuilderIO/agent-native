@@ -29,8 +29,8 @@
       "t": "**Você pode tratar cada metade de um clipe de forma diferente.** Depois de dividir o clipe, os ajustes de cor ficam só no lado que você editou."
     },
     "rev:concat:snag": {
-      "h": "2c58da8aa368",
-      "t": "**Confira qual bloco está selecionado antes de pressionar Delete.** É fácil apagar um título quando você queria remover uma transição. O desfazer recupera o título, se você perceber antes de exportar."
+      "h": "e32dc48fea95",
+      "t": "**Pressionar Delete pode remover o item errado da linha do tempo.** É fácil excluir um título quando você queria remover uma transição, embora Desfazer o traga de volta."
     },
     "rev:concat:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**Um rótulo não segue alguém sozinho.** O CapCut pode fazer isso automaticamente, mas no Concat você faz keyframe da posição você mesmo ou o rótulo fica parado enquanto o assunto se afasta. Não se deixe enganar pela configuração Tracking em Text, que só muda o espaço entre as letras."
     },
     "rev:concat:takeaway": {
-      "h": "2394d551d11f",
-      "t": "**Trocaríamos para criar um novo vídeo curto com narração.** O Concat permite corrigir as legendas, exibir as palavras na tela e guardar um arquivo de legendas separado para a próxima versão.\n\nExperimente primeiro uma gravação da sua própria voz, porque não ouvimos uma mixagem final, não avaliamos a redução de ruído pelo som nem conferimos a sincronização labial.\n\n**Continue com o CapCut se você edita em um iPhone, depende dos modelos para celular, precisa de rastreamento automático de movimento ou compartilha projetos editáveis com outras pessoas que usam o CapCut.** Se você está no meio de uma série, experimente o Concat em um episódio novo antes de migrar os demais."
+      "h": "d6ef21512275",
+      "t": "**Mudaríamos para um novo vídeo curto construído em torno de uma narração.** O Concat permite corrigir as legendas, colocar as palavras na tela e manter um arquivo de legendas separado para a próxima versão.\n\n**A qualidade de áudio e a sincronização ainda não foram verificadas.** Não ouvimos uma mixagem finalizada, julgamos a redução de ruído de ouvido nem verificamos a sincronização labial.\n\n**Continue com o CapCut se você edita em um iPhone, depende dos modelos para celular dele, precisa de rastreamento automático de movimento ou compartilha projetos editáveis com outros usuários do CapCut.**"
     },
     "rev:concat:activity": {
       "h": "bc5306fae533",
@@ -69,16 +69,16 @@
       "t": "**Mover um arquivo não significa refazer a edição.** O Concat sinaliza os clipes que usam um vídeo que você moveu, e localizar o arquivo uma vez reconecta todos eles. Eles continuaram conectados depois que salvamos e abrimos de novo."
     },
     "rev:concat:v.bad[0]": {
-      "h": "e98ac0558df3",
-      "t": "**As legendas podem passar do último trecho.** Se um arquivo de legendas importado for mais longo que a edição, a exportação continua com a tela preta. Remova as linhas que ficam depois do último trecho antes de exportar."
+      "h": "6d98d602d7e6",
+      "t": "**As legendas podem continuar além da última cena.** Se um arquivo de legendas importado for mais longo que sua edição, a exportação continua sobre uma tela preta, a menos que você exclua as linhas finais."
     },
     "rev:concat:v.bad[1]": {
-      "h": "351fb325acfc",
-      "t": "**As legendas automáticas precisam de revisão.** Mesmo com uma voz clara de computador, o Concat errou algumas palavras. Leia a lista toda antes de publicar."
+      "h": "c505aa04dd26",
+      "t": "**As legendas automáticas entendem palavras errado.** Mesmo com uma voz de computador clara, o Concat errou duas palavras (“university” por “universe” e “weights” por “waits”)."
     },
     "rev:concat:v.bad[2]": {
-      "h": "228907dfbf31",
-      "t": "**Planeje criar seu primeiro layout por conta própria.** A galeria de modelos do Concat começa vazia, mas você pode salvar seus próprios projetos como modelos (não testamos reutilizar um). A galeria completa do CapCut fica nos celulares, enquanto o Concat tem uma versão para Android e não tem uma versão atual para iPhone."
+      "h": "01821626291c",
+      "t": "**Não há modelos prontos nem app atual para iPhone.** A galeria de modelos do Concat começa vazia (você pode salvar seus próprios projetos como modelos, embora não tenhamos testado reutilizar um), e suas versões para celular cobrem apenas Android."
     },
     "rev:concat:win.alt": {
       "h": "29ac68a539f3",
@@ -237,8 +237,8 @@
       "t": "Posso continuar trabalhando em um projeto do CapCut no Concat?"
     },
     "rev:concat:compat.body": {
-      "h": "3ae7a25f7e5b",
-      "t": "**Mantenha o projeto original do CapCut.** É provável que só o corte básico seja transferido. Efeitos, filtros, transições, figurinhas, keyframes e máscaras não são transferidos.\n\n**Selecione a pasta do projeto individual.** Escolher a pasta que contém essa pasta gera um erro."
+      "h": "f8f78335444b",
+      "t": "**Apenas o corte básico é transferido.** Efeitos, filtros, transições, stickers, keyframes e máscaras ficam para trás, e não encontramos uma forma de enviar uma linha do tempo editável de volta ao CapCut.\n\n**Selecione a pasta individual do projeto.** Escolher a pasta pai gera um erro."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",
@@ -277,8 +277,8 @@
       "t": "20 de 20"
     },
     "rev:concat:compat.table.row[1].c[1]": {
-      "h": "cd98950e23d3",
-      "t": "Edições nos 20 arquivos de vídeo, foto, áudio e legenda sobreviveram à reabertura e à exportação MP4. Os clipes de teste não tinham áudio utilizável, então **confira a sincronia com sua própria filmagem**."
+      "h": "8ad68f23776f",
+      "t": "Edições em todos os 20 arquivos de vídeo, foto, áudio e legenda sobreviveram à reabertura e à exportação para MP4. **A sincronização de áudio não foi verificada** porque os clipes de vídeo não tinham áudio utilizável."
     },
     "rev:concat:compat.table.row[2].c[0]": {
       "h": "bffc39ae5c8b",
@@ -333,8 +333,8 @@
       "t": "Você consegue criar um vídeo para o TikTok e o YouTube?"
     },
     "rev:concat:story:vertical-video.body": {
-      "h": "544d16d580ce",
-      "t": "**Sim, mas espere enquadrar tomada por tomada.** Clipes horizontais e verticais precisam de ampliação ou zoom e panorâmica por quadros-chave para evitar barras pretas e manter o assunto em vista.\n\nNão tentamos exportar filmagem real de celular nem uma versão horizontal, então teste uma gravação do seu próprio celular antes de migrar."
+      "h": "2ac12d1f85df",
+      "t": "**Sim, mas espere enquadrar cena por cena.** Clipes horizontais e verticais precisam de ampliação ou zoom e panorâmica com keyframes para evitar barras pretas e manter o assunto em vista.\n\nNão tentamos exportar gravações reais de celular nem uma versão horizontal; nossa exportação vertical usou fotos animadas."
     },
     "rev:concat:story:vertical-video.img[0].alt": {
       "h": "f5648d129376",
@@ -369,8 +369,8 @@
       "t": "Posso importar minhas legendas do CapCut para o Concat?"
     },
     "rev:concat:qa[0][1]": {
-      "h": "4156077ec881",
-      "t": "**Exporte as legendas do CapCut como um arquivo SRT** (quando disponível na versão para desktop) e importe esse arquivo SRT no painel Captions do Concat. Guarde também os arquivos de legenda originais, pois o CapCut pode deixar de fora sobreposições de texto e algumas faixas importadas."
+      "h": "ac61d3dd8ac8",
+      "t": "**Exporte suas legendas do CapCut como um arquivo SRT** (quando disponível no desktop) e importe esse SRT no painel Captions do Concat. O CapCut pode omitir sobreposições de texto e algumas trilhas de legendas importadas ao exportar."
     },
     "rev:concat:qa[0][2]": {
       "h": "e4b69b94dc6b",
@@ -381,8 +381,8 @@
       "t": "O Concat consegue legendar um vídeo sem internet?"
     },
     "rev:concat:qa[1][1]": {
-      "h": "19678f86050d",
-      "t": "**Sim, depois de baixar um modelo de fala.** A partir daí, o áudio permanece no seu dispositivo. Revise nomes e palavras com sons parecidos antes de publicar."
+      "h": "db4dc832d995",
+      "t": "**Sim, depois que você baixar um modelo de fala.** O áudio permanece no seu dispositivo, embora o Concat tenha entendido duas palavras errado mesmo em uma voz sintética clara."
     },
     "rev:concat:qa[1][2]": {
       "h": "bc672dce0bfd",
@@ -393,8 +393,8 @@
       "t": "Como encaixo uma cena horizontal em um vídeo vertical curto?"
     },
     "rev:concat:qa[2][1]": {
-      "h": "5bc9ed8e6405",
-      "t": "Use **Fill** se puder cortar as bordas, ou encaixe a cena inteira no quadro vertical com um fundo desfocado. Confira se alguém sai do enquadramento."
+      "h": "511364eba5af",
+      "t": "Use **Fill** se você pode cortar as bordas, ou encaixe a cena inteira dentro do quadro vertical com um fundo desfocado. Assuntos em movimento podem sair do quadro cortado, a menos que você crie keyframes para Position X."
     },
     "rev:concat:qa[2][2]": {
       "h": "07c5a689e2d7",
@@ -509,8 +509,8 @@
       "t": "O CapCut documenta a importação de SRT no desktop e na web. O Concat importa e exporta arquivos SRT editados; remova as linhas que passam do fim da última cena ou a exportação continua sobre uma tela preta."
     },
     "rev:concat:note:vertical": {
-      "h": "027ce7bac7f3",
-      "t": "O Concat alterna entre formatos vertical, quadrado e horizontal e exporta vídeos verticais; confira o enquadramento cena por cena."
+      "h": "15168b34bcd4",
+      "t": "O Concat alterna entre layouts vertical, quadrado e horizontal e exporta vídeo vertical, embora clipes horizontais precisem de ampliação ou panorâmica com keyframes para preencher um quadro vertical."
     },
     "rev:concat:note:dissolves": {
       "h": "87c2899f18ec",

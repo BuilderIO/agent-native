@@ -42,7 +42,7 @@ export const photoshopAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Is there a fee to cancel Photoshop early?",
-          a: "On a US annual plan paid monthly, Adobe says cancelling after 14 days may cost half the remaining balance. With three months left at $22.99, that’s about $34.\n\nCheck the fee before confirming because terms vary in California and outside the US.",
+          a: "On a US annual plan paid monthly, Adobe says cancelling after 14 days may cost half the remaining balance. With three months left at $22.99, that’s about $34.\n\nTerms vary in California and outside the US.",
           sources: [
             [
               "Adobe’s Acrobat FAQ on cancellation fees",
@@ -109,8 +109,8 @@ export const photoshopAlternatives: AlternativesGuide = {
           "**You can refine a cutout later.** The mask in our saved project was still editable when we reopened it.",
         ],
         bad: [
-          "**Save often and keep the original.** People report crashes, and one person waited seconds for menus to open.",
-          "**Try your brushes before switching.** A fast mouse stroke with a small hard brush broke into short straight lines.",
+          "**Users report crashes and slow menus.** One person waited seconds for menus to open.",
+          "**Fast brush strokes can look angular.** A quick mouse stroke with a small hard brush broke into short straight lines.",
           "**Expect to finish fine edges by hand.** PhotoCraft left much of the background around our owl’s feathers, where Photoshop made a clean cutout.",
         ],
         clip: {
@@ -154,7 +154,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I bring my Photoshop brushes to PhotoCraft?",
-            a: "You can load an ABR file with Import Brushes in the Brushes panel. We haven’t compared the strokes, so try your favorites first.",
+            a: "You can load an ABR file with Import Brushes in the Brushes panel. We haven’t compared the strokes with Photoshop’s.",
             sources: [
               [
                 "PhotoCraft’s file format notes",
@@ -168,7 +168,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Does PhotoCraft work with a drawing tablet?",
-            a: "We haven’t tried a tablet, but PhotoCraft lists pressure support on Mac, Windows and Linux. On Windows, tilt requires a compatible tablet and enabling WinTab.\n\nOne Windows user reported sudden jumps in pressure, and another report describes tablet buttons failing in 0.24.6. Try your own tablet first.",
+            a: "We haven’t tried a tablet, but PhotoCraft lists pressure support on Mac, Windows and Linux. On Windows, tilt requires a compatible tablet and enabling WinTab.\n\nOne Windows user reported sudden jumps in pressure, and another report describes tablet buttons failing in 0.24.6.",
             sources: [
               [
                 "PhotoCraft’s tablet support",
@@ -223,8 +223,8 @@ export const photoshopAlternatives: AlternativesGuide = {
           "**Requests do get built.** Trim and layered PSD export were both asked for on GitHub, and both are now in the app.",
         ],
         bad: [
-          "**Check colors and lettering before you print.** Green shadows turned yellow in our Hubble photo, and a city name lost its last letter.",
-          "**Keep the original project for revisions.** An exported PSD can lose adjustments and turn shapes or text into pixels, leaving you to retype a headline.",
+          "**Colors can shift and letters can disappear.** Green shadows turned yellow in our Hubble photo, and a city name lost its last letter both on screen and in the exported picture.",
+          "**A PSD export can leave you retyping a headline.** Compositor can drop adjustments and turn shapes or text into pixels.",
           "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
         quotes: [
@@ -309,8 +309,8 @@ export const photoshopAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Expect to relearn some familiar edits.** One Photoshop user still found basic tasks difficult in GIMP after years of use.",
-          "**Check your Photoshop automations first.** We couldn’t test Photoshop actions or panels in GIMP.",
-          "**Keep your original PSD.** Our layers and mask survived, but the Curves layer was empty and text became pixels on both import and export.",
+          "**Photoshop automation is an open question.** We couldn’t test Photoshop actions or panels in GIMP.",
+          "**Our PSD lost editable text and its Curves adjustment.** The layers and mask survived, but the Curves layer was empty and text became pixels on both import and export.",
         ],
         quotes: [
           {
@@ -334,7 +334,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Is GIMP still being released, or is it old software?",
-            a: "**GIMP still gets updates.** The 3.2 series in 2026 included fixes for Mac and Windows, so check the project’s downloads for your system.",
+            a: "**GIMP still gets updates.** The 3.2 series in 2026 included fixes for Mac and Windows.",
             sources: [
               [
                 "GIMP’s release list",

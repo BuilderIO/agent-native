@@ -25,7 +25,7 @@ export const capcut: OriginalGuide = {
     },
   ],
   plans:
-    "CapCut has a free plan, and Pro pricing varies by account ($17.99 to $19.99 a month or $149.99 to $179.99 a year on December 22, 2026). Sign in to check your price.",
+    "CapCut has a free plan, and Pro pricing can vary ($17.99 or $19.99 a month, or $149.99 or $179.99 a year, across visits on December 22, 2026).",
   choices: [
     {
       name: "LosslessCut",

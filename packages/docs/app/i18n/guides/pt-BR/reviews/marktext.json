@@ -49,8 +49,8 @@
       "t": "O MarkText é gratuito, oferece o jeito de escrever do Typora e **pode abrir várias pastas em uma janela**, mas a verificação do Mac rejeitou o download dele e aceitou o do Typora.\n\nO MarkText também às vezes altera texto ou espaçamento fora do trecho editado."
     },
     "rev:marktext:takeaway": {
-      "h": "018f54fbd7bb",
-      "t": "**Experimente o MarkText para anotações simples se quiser escrever como no Typora de graça.** Se você já usa o Typora em um Mac, recomendamos continuar com ele.\n\nA verificação de um Mac aceitou o Typora e rejeitou o download do MarkText, que testamos no Linux.\n\n**Mantenha cópias das tabelas nos dois apps.** Em um Mac, o Typora também perdeu células extras em linhas mais largas que os títulos quando editamos e salvamos a tabela.\n\nEditar um parágrafo abaixo dela não alterou as células."
+      "h": "9b871b5028e1",
+      "t": "**Experimente o MarkText para notas simples se você quer o jeito de escrever do Typora de graça.** Se você já usa o Typora em um Mac, continuaríamos com ele.\n\nA verificação de um Mac aceitou o Typora e rejeitou o download do MarkText, e testamos o MarkText no Linux.\n\n**Tabelas largas podem perder texto ao salvar em qualquer um dos apps.** Em um Mac, o Typora também perdeu células extras em linhas mais largas que seus títulos quando editamos a tabela e salvamos.\n\nEditar um parágrafo abaixo dela deixou as células em paz."
     },
     "rev:marktext:desc": {
       "h": "f1130ff09f98",
@@ -73,16 +73,16 @@
       "t": "**Ele é gratuito e voltou a receber atualizações.** Depois de mais de quatro anos sem lançamentos, novas versões vêm sendo disponibilizadas desde maio de 2026. O Typora custa $14.99 uma única vez, antes dos impostos."
     },
     "rev:marktext:v.bad[0]": {
-      "h": "79a83cf41490",
-      "t": "**Salve uma cópia antes de editar tabelas.** Salvar depois de uma mudança de título pode cortar texto em linhas mais largas que seus cabeçalhos, então faça sua edição na visualização de código-fonte (Ctrl+E) e guarde uma cópia primeiro."
+      "h": "a7aef433d5f4",
+      "t": "**Linhas de tabela largas podem perder texto ao salvar.** Salvar após alterar um título cortou texto em linhas mais largas que seus títulos, enquanto editar primeiro na visualização de código-fonte (Ctrl+E) manteve o texto."
     },
     "rev:marktext:v.bad[1]": {
       "h": "01e297bcdee4",
       "t": "**Seu Mac pode bloquear na primeira vez.** O download para Mac não é assinado, então o macOS pode recusar abri-lo até você permitir."
     },
     "rev:marktext:v.bad[2]": {
-      "h": "bf93bacd9ddf",
-      "t": "**Confira o que você cola e exporta.** Texto separado por tabulação colado em uma tabela pode colapsar linhas em uma única célula, e uma página web exportada pode linkar para uma imagem que existe só no seu próprio computador."
+      "h": "d3a4e210dac0",
+      "t": "**Linhas de tabela coladas e imagens exportadas podem quebrar.** Texto separado por tabulação colado em uma tabela colapsou linhas em uma única célula, e uma página web exportada apontou para uma imagem no nosso próprio computador."
     },
     "rev:marktext:win.alt": {
       "h": "47c83d55badd",
@@ -233,8 +233,8 @@
       "t": "Meus arquivos estarão seguros no MarkText?"
     },
     "rev:marktext:story:files-in-marktext.body": {
-      "h": "e33b9d28df65",
-      "t": "**Salve tudo antes de atualizar a partir da 0.23.** Versões até a 0.23 podiam fechar sem pedir para você salvar, então texto não salvo da versão antiga não voltará sozinho na nova.\n\nPessoas relataram perder edições inteiras desse jeito, uma pessoa duas vezes, mesmo que o texto geralmente voltasse na próxima abertura do MarkText. Os desenvolvedores dizem que a versão 0.24 agora pergunta antes de fechar.\n\nNosso título não salvo voltou uma vez depois de um encerramento forçado, mas o salvamento automático fica desligado até você ligá-lo, e texto da versão antiga ainda pode estar em um arquivo que ele deixou no seu computador.\n\nMudar uma linha pode alterar linhas em branco e espaçamento em outros lugares. Isso é um incômodo se você compartilha arquivos pelo Git, onde toda mudança é registrada, então guarde cópias.\n\n**Tabelas carregam um risco maior.** Um arquivo com um | dentro de uma célula pode perder os fins de suas linhas ao salvar: um perdeu cerca de 8.000 palavras em 212 linhas, outro perdeu duas linhas.\n\nO texto já tinha sumido quando o arquivo abriu, e salvar o removeu de vez. Editar primeiro na visualização de código-fonte (Ctrl+E) manteve o texto."
+      "h": "673f14d59a15",
+      "t": "**Salve tudo antes de atualizar a partir da 0.23.** Versões até a 0.23 podiam fechar sem pedir para você salvar, então texto não salvo da versão antiga não voltará sozinho na nova.\n\nPessoas relataram perder edições inteiras dessa forma, uma pessoa duas vezes, embora o texto geralmente voltasse na próxima abertura do MarkText. Os desenvolvedores dizem que a versão 0.24 agora pergunta antes de fechar.\n\nNosso título não salvo voltou uma vez após um encerramento forçado, mas o salvamento automático fica desligado até você ligá-lo, e texto da versão antiga ainda pode estar em um arquivo que ele deixou no seu computador.\n\nAlterar uma linha pode mudar linhas em branco e espaçamento em outros lugares. Isso é um incômodo se você compartilha arquivos pelo Git, onde toda mudança é registrada.\n\n**Tabelas carregam um risco maior.** Um arquivo com um | dentro de uma célula pode perder os fins de suas linhas ao salvar: um perdeu cerca de 8.000 palavras em 212 linhas, outro perdeu duas linhas.\n\nO texto já tinha sumido quando o arquivo abriu, e salvar o removeu de vez. Editar primeiro na visualização de código-fonte (Ctrl+E) manteve o texto."
     },
     "rev:marktext:story:files-in-marktext.img[0].alt": {
       "h": "65f53d617b08",

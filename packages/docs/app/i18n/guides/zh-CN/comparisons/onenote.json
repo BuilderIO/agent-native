@@ -165,8 +165,8 @@
       "t": "**手写可能落错位置。** 下划线和高亮可能比它们的词高出大约两行。"
     },
     "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "3c988faba7d1",
-      "t": "**不要只靠导出做备份。** 我们尝试导出时失败了，“文件”菜单也冻结了，所以请保留另一份副本。"
+      "h": "1ec16dfb73eb",
+      "t": "**Notebook 导出在 Agent-Native 中失败了。** 我们尝试时 File 菜单卡住了，无法导出 notebook。"
     },
     "alt:onenote:app:notecraft.rev.bad[2]": {
       "h": "477933db0414",

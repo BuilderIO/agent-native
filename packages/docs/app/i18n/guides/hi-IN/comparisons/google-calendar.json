@@ -481,8 +481,8 @@
       "t": "ग्रेड नहीं दिया"
     },
     "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "Google की घोषणाओं से यह पता नहीं चलता कि हमने जिन महीनों की जाँच की, उनमें से हर महीने वेब पर Calendar तक कौन से अपडेट पहुँचे।"
+      "h": "293c25568143",
+      "t": "हमने सात महीनों में वेब पर Google Calendar अपडेट की पुष्टि की। Google की घोषणाएँ हमें नहीं बतातीं कि प्रत्येक रोलआउट कब पूरा हुआ।"
     },
     "gr:alternatives/google-calendar:Google Calendar:Development.st": {
       "h": "5f1009f86533",
@@ -515,6 +515,14 @@
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "Agent-Native Calendar का चित्र हमारे वैकल्पिक Focus Blocks मॉड के साथ दिखाया गया है, किसी अंतर्निहित सुविधा के रूप में नहीं।"
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "b1905f1a3ccb",
+      "t": "Conflict Preview मॉड बजट मीटिंग से Design Critique को हटाने के लिए पहला विकल्प दोपहर 1 बजे दिखाता है। दूसरा विकल्प दोपहर 2 बजे है।"
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "83af58472a77",
+      "t": "हमारे Conflict Preview मॉड के साथ दिखाया गया है।"
     }
   }
 }

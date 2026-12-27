@@ -29,8 +29,8 @@
       "t": "Google アカウントを接続すると、アプリがカレンダーにアクセスできるようになります。勤務先や学校のアカウントの場合は、事前に確認してください。外部アプリをブロックできるほか、会議を誰が見られるかについてルールがある場合があります。"
     },
     "rev:calendar:snag": {
-      "h": "a066593aaf8e",
-      "t": "週に定期的な会議が入っている場合はGoogleカレンダーを手元に置いてください。Agent-Native Calendarは**繰り返しイベントを含むカレンダーファイルを拒否し**、代わりにGoogleカレンダーへのインポートを案内します。"
+      "h": "2afbed936cda",
+      "t": "週の予定に繰り返しの会議がある場合は、Google Calendarを手元に用意しておいてください。Agent-Native Calendarは**私たちが試した繰り返しイベントのファイル4件すべてを拒否し**、代わりにGoogle Calendarを使うよう促しました。"
     },
     "rev:calendar:comparison": {
       "h": "5697d03daef4",
@@ -69,8 +69,8 @@
       "t": "**Google のアプリも引き続き使えます。** 通知をオンにしてスマートフォンに入れておけば、アラートを受け取れます。"
     },
     "rev:calendar:v.bad[0]": {
-      "h": "09ff9c869025",
-      "t": "**無料のアルファ版です。**失っても構わない予定でお試しください。"
+      "h": "9cf2a613430c",
+      "t": "**これは無料のアルファ版です。** 双方向のGoogle同期と予約ページは、ここでは実際にテストしていません。"
     },
     "rev:calendar:v.bad[1]": {
       "h": "fff168e57b37",
@@ -297,8 +297,8 @@
       "t": "評価なし"
     },
     "gr:reviews/calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "Googleの発表だけでは、確認した各月にウェブ版Calendarへどの更新が反映されたか分かりません。"
+      "h": "293c25568143",
+      "t": "Web版Google Calendarのアップデートを7か月で確認しました。Googleの発表からは、すべての展開がいつ完了したかは分かりません。"
     },
     "gr:reviews/calendar:Google Calendar:Development.st": {
       "h": "5f1009f86533",
@@ -357,8 +357,8 @@
       "t": "サンプルファイル4件中0件"
     },
     "rev:calendar:compat.table.row[3].c[1]": {
-      "h": "962b3f9e3e5d",
-      "t": "Agent-Native Calendarは**繰り返しイベントを含むファイルを拒否し**、代わりにGoogleカレンダーへのインポートを案内します。"
+      "h": "4a2746f4154e",
+      "t": "Agent-Native Calendarは**私たちが試した繰り返しイベントのファイル4件すべてを拒否し**、代わりにGoogle Calendarでインポートするよう促しました。"
     },
     "rev:calendar:story:shortcuts-and-booking-links.heading": {
       "h": "f68ee15ec914",

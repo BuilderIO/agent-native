@@ -57,8 +57,8 @@
       "t": "**Ler um plano de consulta dá mais trabalho.** Um plano visual ainda é uma solicitação no TablePlus. No PostgreSQL, você pode executar o EXPLAIN por conta própria e ler o texto que ele retorna."
     },
     "alt:tableplus:orig.rev.bad[2]": {
-      "h": "3e368d571c9d",
-      "t": "**Verifique seu banco de dados primeiro.** O TablePlus não lista Firebird nem Teradata entre seus bancos de dados compatíveis. O DBeaver Community lista os dois."
+      "h": "d07b644a05f8",
+      "t": "**O TablePlus não lista Firebird nem Teradata.** O DBeaver Community lista os dois."
     },
     "alt:tableplus:orig.rev.q[0].text": {
       "h": "b1c36d994d3c",

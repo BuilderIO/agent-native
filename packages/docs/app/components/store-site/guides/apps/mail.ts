@@ -195,7 +195,7 @@ export const mail: AppGuide = {
   ],
   method: [
     [
-      "We removed Gmail’s Development grade because blog posts, mobile updates and a limited rollout don’t give a complete web release record.",
+      "We confirmed Gmail updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.",
     ],
     [
       "We used its listing in Apps & Mods and our published pictures of the mods. We haven’t tried those mods.",

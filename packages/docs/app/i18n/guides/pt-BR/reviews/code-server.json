@@ -41,8 +41,8 @@
       "t": "**Comece pelas extensões que você usa todos os dias.** Se você trabalha em um contêiner, precisará configurá-lo por conta própria e executar o code-server dentro dele.\n\nO Open VSX não listava a extensão Dev Containers da Microsoft. Se você só quer editar pelo navegador de vez em quando, o editor web gratuito da Microsoft dá conta disso. Faltam algumas extensões populares da Microsoft no Open VSX, incluindo Pylance e Live Share, então confira primeiro as que você usa."
     },
     "rev:code-server:takeaway": {
-      "h": "58f7551f94c4",
-      "t": "**Experimente o VS Code (OSS) se quiser personalizar o editor dentro do Agent-Native.** Confira primeiro suas cinco extensões mais usadas no Open VSX.\n\n**Continue com o VS Code se você depende do Pylance ou das ferramentas de C# ou C++ da Microsoft.** Para usar o mesmo projeto em um laptop e um tablet, você pode hospedar o code-server por conta própria."
+      "h": "abbc278da70d",
+      "t": "**Experimente o VS Code (OSS) se quiser personalizar o editor dentro do Agent-Native.**\n\n**Mantenha o VS Code se você depende do Pylance ou das ferramentas C# ou C++ da Microsoft.** Para usar um projeto de um laptop e de um tablet, você pode hospedar o code-server por conta própria."
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -165,8 +165,8 @@
       "t": "36 de 50 listadas"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "a8aaef35b207",
-      "t": "**Só 36 das 50 extensões mais instaladas do VS Code são listadas no Open VSX.** Pylance, Live Share, Remote SSH, Dev Containers e Microsoft C#/C++ estão faltando, então confira suas próprias extensões ali antes de migrar."
+      "h": "3c743a9b032a",
+      "t": "O Open VSX listou 36 das 50 extensões do VS Code mais instaladas que verificamos (incluindo GitLens, Prettier e ESLint); **Pylance, Live Share, Remote SSH, Dev Containers e Microsoft C#/C++ estavam ausentes.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",

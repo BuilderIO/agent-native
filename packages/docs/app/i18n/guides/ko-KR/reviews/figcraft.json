@@ -33,8 +33,8 @@
       "t": "작업물을 공유하려면 Figma보다 더 계획이 필요합니다. 파일을 주고받을 때 최신 사본을 누가 가지고 있는지 미리 정하세요."
     },
     "rev:figcraft:snag": {
-      "h": "33b1d4071c95",
-      "t": "FigCraft는 아직 알파 버전입니다. 고객이 기다리는 작업물은 백업해 두세요."
+      "h": "2b10404cfe2b",
+      "t": "FigCraft는 아직 alpha이며, 복잡한 Figma 파일은 가져오기 과정에서 충돌을 일으킬 수 있습니다."
     },
     "rev:figcraft:comparison": {
       "h": "5697d03daef4",
@@ -81,8 +81,8 @@
       "t": "**번갈아 작업할 계획을 세우세요.** 여기서는 공유 캔버스에서 실시간으로 편집할 수 없으니 누가 최신 사본을 갖고 있는지 정해 두세요."
     },
     "rev:figcraft:v.bad[2]": {
-      "h": "e0aa99369b10",
-      "t": "**Figma 플러그인은 실행되지 않습니다.** 전환하기 전에 플러그인으로 하던 작업을 어떻게 처리할지 확인하세요."
+      "h": "ec6d063601b2",
+      "t": "**Figma 플러그인은 실행되지 않습니다.** FigCraft에는 자체 소규모 플러그인 시스템만 있습니다."
     },
     "rev:figcraft:slides[0].alt": {
       "h": "02ce8ded400f",
@@ -189,8 +189,8 @@
       "t": "가져오는 항목"
     },
     "rev:figcraft:compat.table.takeaway": {
-      "h": "82b5efc5237b",
-      "t": "Figma 사본을 보낼 때는 원본 .figcraft 파일도 함께 보관하세요."
+      "h": "76ba4cc3df2c",
+      "t": "**.fig로 내보내면 메모, 측정값, 패턴 채우기가 사라지며**, 돌아간 레이아웃 대부분은 시각적으로 이동했습니다(Figma에서 일치한 것은 19개 중 5개뿐이었습니다)."
     },
     "rev:figcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -457,8 +457,8 @@
       "t": "Figma는 파일을 서버에 저장하며, 사본을 저장할 수 있습니다. FigCraft는 일반 파일을 컴퓨터에 저장합니다."
     },
     "rev:figcraft:note:open-figma": {
-      "h": "57fbdd2b6499",
-      "t": "FigCraft는 로컬 Figma 파일을 가져올 수 있습니다. 디자인을 나란히 확인할 수 있도록 원본을 보관하세요."
+      "h": "1decec300af7",
+      "t": "FigCraft는 로컬 Figma 파일을 가져올 수 있지만, 레이아웃은 열 때 다르게 보일 수 있습니다."
     },
     "rev:figcraft:note:save-figma": {
       "h": "4961cf27bbcc",
@@ -557,8 +557,8 @@
       "t": "FigCraft"
     },
     "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
-      "h": "90f0c2a7295d",
-      "t": "Figma에서 가져온 레이아웃에서 줄바꿈은 시험하지 않았으니, 사용할 각 너비에서 가져온 페이지를 확인하세요."
+      "h": "7c0966b93ac3",
+      "t": "Figma에서 가져온 레이아웃에서 줄바꿈은 테스트하지 않았습니다."
     },
     "hl:figcraft[0].text": {
       "h": "1b2cfd173f24",

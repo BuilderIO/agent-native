@@ -23,7 +23,7 @@ export const tinypng: GuideData = {
         id: "shrink-pngs-and-keep-the-transparent-background",
         name: "Shrink PNGs and keep the transparent background",
         values: ["verified", "verified", "verified"],
-        note: "TinyPNG reduces the number of colors for you. In Squoosh, turn on Reduce palette to do the same, or leave it off to keep every color. MAZANOKE’s PNG choice keeps transparency but reduces the number of colors. Check soft edges at full size.",
+        note: "TinyPNG reduces the number of colors for you. In Squoosh, turn on Reduce palette to do the same, or leave it off to keep every color. MAZANOKE’s PNG choice keeps transparency while reducing the number of colors, which can affect soft edges.",
         sources: [
           "https://tinypng.com/compress/png",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/client/lazy-app/Compress/Options/index.tsx",

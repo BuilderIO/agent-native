@@ -38,7 +38,7 @@ export const soundcraft: AppGuide = {
   body: "**It will if you’ve used Pro Tools.** SoundCraft is laid out the same way, with a timeline for arranging and a separate mixer for balancing.\n\nComing from Audacity, expect a learning curve. It looks intimidating until you notice that every voice and every piece of music has the same strip with the same few controls.",
   result:
     "**Plan one more step if you publish an MP3.** SoundCraft saves WAV, AIFF or FLAC, so you’ll need another app for the final file.",
-  snag: "**Match the session to your recording’s sample rate**, or the end of a long recording can go missing. Check the length before you start editing.",
+  snag: "**Long recordings can lose their ending silently.** Setting the session to your recording’s sample rate kept our full recording intact.",
   comparison: "Features",
   tradeoff:
     "**SoundCraft mixes better than it repairs.** It has a de-esser and a noise gate, but nothing that learns a fan or a hum and takes it out.\n\nThe Agent-Native version can’t record from a microphone either, so do your recording and cleanup somewhere else.",
@@ -48,14 +48,14 @@ export const soundcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep the Audition session and originals; check timing and length after every move.",
+        "**Audition sessions don’t open directly in SoundCraft.** Simple WAV edits came back intact in Audition, while mismatched sample rates cut a long recording short.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Audition session into SoundCraft",
           cells: [
             { status: "unknown", text: "Transfer untested" },
-            "Keep the Audition session for editable cuts, fades and effects. Export each track as WAV from the same starting point and check timing in SoundCraft. We haven’t tried that transfer.",
+            "SoundCraft doesn’t open Audition sessions, so editable cuts, fades and effects stay in Audition. Moving tracks takes exporting each one as WAV from the same starting point, which we haven’t tried.",
           ],
         },
         {
@@ -88,7 +88,7 @@ export const soundcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Choose SoundCraft if your voices are already clean and you want real control over the mix without paying every month.** Keep the original recordings, because its makers still call it pre-alpha.\n\nStay with Audition if you rescue noisy recordings or hand sessions to a team that uses Adobe’s apps.",
+    "**Choose SoundCraft if your voices are already clean and you want real control over the mix without paying every month.** Its makers still call it pre-alpha.\n\nStay with Audition if you rescue noisy recordings or hand sessions to a team that uses Adobe’s apps.",
   method: [
     [
       "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in its web edition opened in Audition with the edits intact.",
@@ -141,7 +141,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "podcast-loudness",
       heading: "Can SoundCraft get a podcast to the right loudness?",
-      body: "**Yes, but you’ll have to check it yourself.** Put the maximizer on the master track and lower its threshold to make the episode louder.\n\nSoundCraft shows the loudness after export, so check the finished mix and adjust again if needed.",
+      body: "**Yes, though loudness appears only after export.** Put the maximizer on the master track and lower its threshold to raise the level.\n\nBecause there is no live loudness readout while mixing, hitting a target takes exporting once and adjusting if needed.",
       images: [
         {
           label: "SoundCraft",
@@ -155,7 +155,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "long-recording",
       heading: "Can SoundCraft handle a long recording?",
-      body: "**Yes, if the session matches the recording’s sample rate.** When the rates don’t match, the ending can vanish without warning, as in the 48 kHz session below.\n\nSet the session to your recording’s rate before importing a long interview, and check the length afterwards.",
+      body: "**Yes, if the session matches the recording’s sample rate.** When the rates don’t match, the ending can vanish without warning: our nearly two-hour recording lost its last 22 minutes in the 48 kHz session below.\n\nSetting the session to the recording’s 44.1 kHz rate before importing brought the full recording in.",
       images: [
         {
           label: "48 kHz session",
@@ -179,11 +179,11 @@ export const soundcraft: AppGuide = {
       "**You can hand the tedious parts to an AI agent.** SoundCraft can be controlled by the agent you already use. One audio engineer says this runs remarkably smoothly in real work.",
     ],
     bad: [
-      "**Check that long recordings are all there.** If the session’s sample rate doesn’t match the recording’s, SoundCraft can cut off the end without warning (ours lost 22 minutes). Set the session to the recording’s rate, often 44.1 kHz, before importing.",
+      "**Long recordings can lose their ending silently.** Ours lost its last 22 minutes when the session’s sample rate didn’t match, while setting the session to the recording’s rate before importing kept the full file.",
       "**Start a fresh session before a long export.** One of our long exports ran out of memory in a session we’d already used for other work. It went through in a fresh one.",
-      "**Check the level of a mono voice.** Bounce Mix turned our mono recordings into stereo and made each side quieter. If you want the clips without mixer effects, use Export Clips as Files instead.",
+      "**Bounce Mix makes mono voices stereo and quieter.** Each side came out 3 dB lower in our mono clips; Export Clips as Files avoids that when you don’t need mixer effects.",
       "**You’ll need a second app for rescue work.** A noise gate can hush the gaps between words, but nothing here learns a fan or a hum and takes it out. Clean the voice in Audacity, then bring it over as WAV.",
-      "**You’re left to work it out yourself.** A newcomer who knew Audacity couldn’t find any help files and found the menus confusing. Its makers call it pre-alpha, so keep your original recordings.",
+      "**You’re left to work it out yourself.** A newcomer who knew Audacity couldn’t find help files and found the menus confusing, and its makers still call it pre-alpha.",
     ],
   },
   notes: {
@@ -224,7 +224,7 @@ export const soundcraft: AppGuide = {
     ],
     [
       "Can SoundCraft run my plug-ins?",
-      "**The desktop app from its own site should run VST3, CLAP and Audio Units.** We haven’t tried any plug-ins there or in the Agent-Native version.\n\nCheck both playback and a short export before you count on a plug-in.",
+      "**The desktop app from its own site lists VST3, CLAP and Audio Units support.** We haven’t tried any plug-ins there or in the Agent-Native version.",
       "What SoundCraft doesn’t do yet",
       "https://github.com/storytold/soundcraft/blob/main/docs/gaps.md",
     ],

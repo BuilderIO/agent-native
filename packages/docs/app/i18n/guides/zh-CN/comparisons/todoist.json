@@ -5,8 +5,8 @@
       "t": "输入“每隔一个星期二给装修师傅打电话”，Todoist 就会把它变成一个重复任务。Super Productivity 能帮您**把这个电话安排进忙碌的一天**吗？或者您更愿意在 Vikunja 中与别人共享项目？"
     },
     "alt:todoist:overview": {
-      "h": "02b29441f725",
-      "t": "Super Productivity 为每天安排计划和计时器，并将任务保存在您自己的设备上。Vikunja 支持与其他人共享项目。\n\n两款应用都支持导入 Todoist 任务，不过我们没有迁移过真实账户。导入后请检查日期、重复设置和标签。"
+      "h": "97bf149e0019",
+      "t": "Super Productivity 为每一天加了计时器和计划，而且把你的任务保存在你自己的设备上。Vikunja 支持与其他人共享项目。\n\n两者都提供 Todoist 导入器，不过我们没有迁移真实账户，而且 Vikunja 小型 CSV 检查时在没有警告的情况下丢掉了一个重复日期。"
     },
     "alt:todoist:orig.intro": {
       "h": "4f0866e2d21c",
@@ -317,16 +317,16 @@
       "t": "能带走 Todoist 项目和任务吗？"
     },
     "alt:todoist:compat.body": {
-      "h": "8eceeada0311",
-      "t": "**先迁移一个项目，并与原件比较。** 两款应用都没有用真实的 Todoist 账户测试过。\n\nVikunja 的 CSV 导入可能会在没有警告的情况下，把一个截止日期为“every Friday”的任务的日期和重复规则都丢掉。"
+      "h": "726027aa0bb1",
+      "t": "**两款应用都没有用真实 Todoist 账户测试过。**\n\n在我们的两行 CSV 检查中，Vikunja 把“every Friday”到期任务的日期和重复设置都无声地丢掉了。"
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
       "t": "Vikunja 导入导出指南"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "a04759c91e44",
-      "t": "导入后，**在依赖这份清单之前，请检查日期、重复设置和标签**。"
+      "h": "dc0dde452321",
+      "t": "**两个导入器都没有用真实 Todoist 账户测试过**，Vikunja 的 CSV 导入可能会在没有警告的情况下丢掉重复日期。"
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",

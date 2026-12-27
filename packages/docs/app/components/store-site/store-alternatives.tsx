@@ -689,8 +689,8 @@ function heroWindows({
       const copy = Object.hasOwn(words.apps, app.id)
         ? words.apps[app.id]
         : undefined;
-      const slides =
-        opening || withoutPictures(app.id) ? undefined : copy?.slides;
+      // The guide's own pictures are cleared: its gallery shows them below.
+      const slides = opening ? undefined : copy?.slides;
       const first = slides?.[0];
       if (!opening && !first) continue;
       const clip = loop(app) ?? first?.clip;
@@ -700,8 +700,7 @@ function heroWindows({
         !clip &&
         !copy?.review?.clip &&
         !words.heroNote &&
-        !copy?.keepsWindow &&
-        words.outside?.some(({ id }) => id === app.id)
+        !copy?.keepsWindow
           ? slides.find(
               (slide) =>
                 !slide.clip &&
@@ -1806,7 +1805,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                     type="button"
                     aria-pressed={app === activeHost}
                     onClick={() => setModHost(app.id)}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--b-border-default)] px-3 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:border-[var(--b-text-primary)] aria-pressed:text-[var(--b-text-primary)]"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-[var(--b-radius)] border border-[var(--b-border-default)] px-3 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:border-[var(--b-text-primary)] aria-pressed:text-[var(--b-text-primary)]"
                   >
                     <EvenIcon src={appIcon(app)} size={22} />
                     {app.name}

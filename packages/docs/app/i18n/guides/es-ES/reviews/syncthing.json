@@ -349,8 +349,8 @@
       "t": "¿Funciona en un teléfono?"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "6d46e850fdad",
-      "t": "**Syncthing incluye aplicaciones comunitarias para Android y iPhone.** No las hemos probado, así que pruebe a sincronizar una carpeta en su teléfono antes de cambiarse."
+      "h": "279cde65ed54",
+      "t": "**Syncthing enumera apps comunitarias para Android e iPhone, sin probar aquí.** No se probó la sincronización en el teléfono, así que esas apps pueden comportarse de forma distinta a las de escritorio."
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",

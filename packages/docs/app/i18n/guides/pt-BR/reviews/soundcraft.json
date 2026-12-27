@@ -29,8 +29,8 @@
       "t": "**Planeje uma etapa a mais se você publicar um MP3.** O SoundCraft salva WAV, AIFF ou FLAC, então você precisará de outro app para o arquivo final."
     },
     "rev:soundcraft:snag": {
-      "h": "ba1a336365e5",
-      "t": "**Configure a sessão com a mesma taxa de amostragem da gravação** ou o final de uma gravação longa pode desaparecer. Confira a duração antes de começar a editar."
+      "h": "128004bef9bd",
+      "t": "**Gravações longas podem perder o final silenciosamente.** Definir a sessão para a taxa de amostragem da sua gravação manteve nossa gravação completa intacta."
     },
     "rev:soundcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**O SoundCraft é melhor para mixar do que para corrigir problemas.** Ele tem um de-esser e um gate de ruído, mas nenhum recurso que detecte o ruído de um ventilador ou zumbido e o remova.\n\nA versão do Agent-Native também não grava pelo microfone, então faça a gravação e a limpeza em outro lugar."
     },
     "rev:soundcraft:takeaway": {
-      "h": "2934548b9793",
-      "t": "**Escolha o SoundCraft se as vozes já estiverem limpas e você quiser controlar a mixagem de verdade sem pagar todo mês.** Guarde as gravações originais, porque os criadores ainda o classificam como pre-alpha.\n\nContinue com o Audition se você recupera gravações com ruído ou entrega sessões a uma equipe que usa os apps da Adobe."
+      "h": "b680a7cceebc",
+      "t": "**Escolha o SoundCraft se suas vozes já estão limpas e você quer controle real sobre a mixagem sem pagar todo mês.** Os desenvolvedores ainda o chamam de pré-alfa.\n\nContinue com o Audition se você resgata gravações ruidosas ou entrega sessões a uma equipe que usa os apps da Adobe."
     },
     "rev:soundcraft:desc": {
       "h": "028c6a363336",
@@ -65,24 +65,24 @@
       "t": "**Você pode deixar as partes mais tediosas por conta de um agente de IA.** O SoundCraft pode ser controlado pelo agente que você já usa. Um engenheiro de áudio diz que isso funciona muito bem no trabalho real."
     },
     "rev:soundcraft:v.bad[0]": {
-      "h": "fdfd66a01ecd",
-      "t": "**Confira se gravações longas estão completas.** Se a taxa de amostragem da sessão não coincidir com a da gravação, o SoundCraft pode cortar o final sem aviso (o nosso perdeu 22 minutos). Defina a sessão para a taxa da gravação, geralmente 44.1 kHz, antes de importar."
+      "h": "f938533697b1",
+      "t": "**Gravações longas podem perder o final silenciosamente.** A nossa perdeu os últimos 22 minutos quando a taxa de amostragem da sessão não correspondia, enquanto definir a sessão para a taxa da gravação antes de importar manteve o arquivo completo."
     },
     "rev:soundcraft:v.bad[1]": {
       "h": "121be2b124fc",
       "t": "**Comece uma sessão nova antes de uma exportação longa.** Uma das nossas exportações longas ficou sem memória em uma sessão que já tínhamos usado para outros trabalhos. Em uma sessão nova, deu certo."
     },
     "rev:soundcraft:v.bad[2]": {
-      "h": "0889f3629b2b",
-      "t": "**Confira o nível de uma voz mono.** O Bounce Mix transformou nossas gravações mono em estéreo e deixou cada lado mais baixo. Se quiser os clipes sem os efeitos do mixer, use Export Clips as Files."
+      "h": "b25f815de5d2",
+      "t": "**O Bounce Mix torna vozes mono estéreo e mais baixas.** Cada lado saiu 3 dB mais baixo nos nossos clipes mono; Export Clips as Files evita isso quando você não precisa de efeitos do mixer."
     },
     "rev:soundcraft:v.bad[3]": {
       "h": "08ed4c6b2cc2",
       "t": "**Você vai precisar de outro aplicativo para recuperar gravações.** Um noise gate pode silenciar os intervalos entre as palavras, mas não há nada aqui que aprenda o som de um ventilador ou zumbido e o remova. Limpe a voz no Audacity e depois importe-a como WAV."
     },
     "rev:soundcraft:v.bad[4]": {
-      "h": "4d2a1517e5b4",
-      "t": "**Você vai ter que descobrir como usar por conta própria.** Uma pessoa iniciante que conhecia o Audacity não encontrou arquivos de ajuda e achou os menus confusos. Os criadores o classificam como pre-alpha, então guarde as gravações originais."
+      "h": "93676a672bf5",
+      "t": "**Você fica por conta própria para resolver.** Um iniciante que conhecia o Audacity não encontrou arquivos de ajuda e achou os menus confusos, e os desenvolvedores ainda o chamam de pré-alfa."
     },
     "rev:soundcraft:win.alt": {
       "h": "0b3415852dd3",
@@ -97,8 +97,8 @@
       "t": "SoundCraft com a sessão Midnight Groove e uma faixa inventada de arpejo de porto. Ampliar a linha do tempo mostra o som da nova faixa como uma onda suave, depois voltar ao zoom mostra a visão mais ampla."
     },
     "rev:soundcraft:perf": {
-      "h": "c162f16bf8b6",
-      "t": "**O Audition e o Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Limitar e salvar uma gravação de meia hora leva apenas alguns segundos em qualquer um deles, contra quase um minuto no SoundCraft, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas é rápido o suficiente nos três para não decidir a escolha. Outras tarefas de edição e efeitos não foram cronometrados."
+      "h": "cdf73527ec31",
+      "t": "**O Audition e o Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Limitar e salvar uma gravação de meia hora levou apenas alguns segundos em qualquer um dos dois, contra quase um minuto no SoundCraft, uma pausa que você sentirá toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foi rápido o suficiente nos três para não decidirem a escolha. Outras tarefas de edição e efeitos não foram cronometrados."
     },
     "rev:soundcraft:method[0][0]": {
       "h": "e4a17394e0c9",
@@ -165,8 +165,8 @@
       "t": "O que você traz"
     },
     "rev:soundcraft:compat.table.takeaway": {
-      "h": "36f51a835910",
-      "t": "Guarde a sessão e os arquivos originais do Audition; confira o tempo e a duração depois de cada transferência."
+      "h": "79687a66a445",
+      "t": "**Sessões do Audition não abrem diretamente no SoundCraft.** Edições simples em WAV voltaram intactas ao Audition, enquanto taxas de amostragem incompatíveis cortaram uma gravação longa."
     },
     "rev:soundcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "Transferência não testada"
     },
     "rev:soundcraft:compat.table.row[0].c[1]": {
-      "h": "062294a7a87e",
-      "t": "Mantenha a sessão do Audition para editar cortes, fades e efeitos. Exporte cada faixa como WAV a partir do mesmo ponto inicial e confira o tempo no SoundCraft. Não testamos essa transferência."
+      "h": "fe26fdbd9ac5",
+      "t": "O SoundCraft não abre sessões do Audition, então cortes, fades e efeitos editáveis permanecem no Audition. Mover faixas exige exportar cada uma como WAV a partir do mesmo ponto inicial, o que não tentamos."
     },
     "rev:soundcraft:compat.table.row[1].c[0]": {
       "h": "61391fa3ea30",
@@ -237,8 +237,8 @@
       "t": "O SoundCraft consegue ajustar o volume de um podcast?"
     },
     "rev:soundcraft:story:podcast-loudness.body": {
-      "h": "5fcdfbb6bd67",
-      "t": "**Sim, mas você terá que conferir por conta própria.** Adicione o maximizador à faixa principal e abaixe o limite para deixar o episódio mais alto.\n\nO SoundCraft mostra o volume depois da exportação. Confira a mixagem final e ajuste de novo se necessário."
+      "h": "b199902997de",
+      "t": "**Sim, embora a loudness só apareça após a exportação.** Coloque o maximizador na faixa master e reduza seu limiar para aumentar o nível.\n\nComo não há medição de loudness ao vivo durante a mixagem, acertar um alvo exige exportar uma vez e ajustar se necessário."
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
       "h": "2618d6e9b2c5",
@@ -261,8 +261,8 @@
       "t": "O SoundCraft consegue lidar com uma gravação longa?"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "5dd2600d7cdc",
-      "t": "**Sim, se a sessão coincidir com a taxa de amostragem da gravação.** Quando as taxas não coincidem, o final pode sumir sem aviso, como na sessão de 48 kHz abaixo.\n\nDefina a sessão para a taxa da sua gravação antes de importar uma entrevista longa e confira a duração depois."
+      "h": "3b50e85c973b",
+      "t": "**Sim, se a sessão corresponder à taxa de amostragem da gravação.** Quando as taxas não correspondem, o final pode desaparecer sem aviso: nossa gravação de quase duas horas perdeu os últimos 22 minutos na sessão de 48 kHz abaixo.\n\nDefinir a sessão para a taxa de 44.1 kHz da gravação antes de importar trouxe a gravação completa."
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",
@@ -301,8 +301,8 @@
       "t": "O SoundCraft pode executar meus plug-ins?"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "60e36dde275a",
-      "t": "**O aplicativo para desktop disponível no próprio site deve aceitar VST3, CLAP e Audio Units.** Não testamos nenhum plug-in nele nem na versão do Agent-Native.\n\nConfira a reprodução e faça uma exportação curta antes de contar com um plug-in."
+      "h": "a5809452470c",
+      "t": "**O app de desktop do próprio site lista suporte a VST3, CLAP e Audio Units.** Não testamos nenhum plug-in lá nem na versão Agent-Native."
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
@@ -435,14 +435,6 @@
     "orig:audition:st:soundcraft-music-under-voice.credit[2]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
-    },
-    "gr:reviews/soundcraft:Adobe Audition:Development.s": {
-      "h": "34df1488d852",
-      "t": "Não conseguimos abrir as notas de lançamento da Adobe e não encontramos outra lista com as datas de todas as atualizações do Adobe Audition."
-    },
-    "gr:reviews/soundcraft:Adobe Audition:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Nenhum registro público"
     },
     "rev:soundcraft:note:cut-clips": {
       "h": "578a71944aa8",

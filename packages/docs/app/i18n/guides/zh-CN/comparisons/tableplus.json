@@ -57,8 +57,8 @@
       "t": "**读查询计划要多费工夫。** 可视化计划在 TablePlus 还是一个请求。在 PostgreSQL 上你可以自己运行 EXPLAIN，读它返回的文本。"
     },
     "alt:tableplus:orig.rev.bad[2]": {
-      "h": "3e368d571c9d",
-      "t": "**先确认你的数据库。** TablePlus 支持的数据库中没有列出 Firebird 或 Teradata。DBeaver Community 列出了两者。"
+      "h": "d07b644a05f8",
+      "t": "**TablePlus 没有列出 Firebird 或 Teradata。** DBeaver Community 两者都有。"
     },
     "alt:tableplus:orig.rev.q[0].text": {
       "h": "b1c36d994d3c",

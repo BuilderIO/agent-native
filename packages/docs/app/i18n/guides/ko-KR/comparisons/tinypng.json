@@ -69,8 +69,8 @@
       "t": "TinyPNG를 사용하면 사진이 나빠 보이나요?"
     },
     "alt:tinypng:orig.rev.qa[1].a": {
-      "h": "95bdbe5395d5",
-      "t": "**원본은 보관하고 가장자리가 선명한 부분과 대비가 강한 부분을 확인하세요.** TinyPNG는 변경 사항이 거의 보이지 않는다고 설명하지만, 사라진 세부 정보는 되살아나지 않습니다."
+      "h": "b70415a58dc1",
+      "t": "**압축은 손실 압축이므로 잃은 디테일은 돌아오지 않습니다.** TinyPNG는 변화가 거의 보이지 않는다고 부르지만, 날카로운 가장자리와 강한 대비는 부드러워질 수 있습니다."
     },
     "alt:tinypng:orig.rev.qa[1].sources[0]": {
       "h": "fa012ca06731",
@@ -117,8 +117,8 @@
       "t": "**사진이 기기 밖으로 나가지 않습니다.** 계정 없이 브라우저에서 로컬로 처리되며, 한 번 불러온 뒤에는 오프라인에서도 작동하고 iPhone HEIC 파일을 바로 열 수 있습니다."
     },
     "alt:tinypng:app:mazanoke.rev.good[2]": {
-      "h": "9f505f3965e4",
-      "t": "**사진 파일은 작아졌지만 아이콘 일부는 커졌습니다.** 다운로드하기 전에 목록에서 크기를 비교하세요."
+      "h": "b5d439735b13",
+      "t": "**사진은 작아졌지만 작은 인덱스 PNG 아이콘은 커졌습니다.** MAZANOKE는 목록의 모든 파일 옆에 이전 크기와 새 크기를 표시합니다."
     },
     "alt:tinypng:app:mazanoke.rev.bad[0]": {
       "h": "606c401c0844",
@@ -141,8 +141,8 @@
       "t": "MAZANOKE에서 사진 크기는 얼마나 줄어드나요?"
     },
     "alt:tinypng:app:mazanoke.rev.qa[0].a": {
-      "h": "a4b6bca7a63c",
-      "t": "**품질 80%에서는 사진이 작아졌지만 작은 PNG 아이콘은 커졌습니다.** 원본을 바꾸기 전에 아이콘을 하나씩 확인하세요."
+      "h": "f82ef2294c0b",
+      "t": "**저희 사진은 80% 품질에서 작아졌고, 작은 인덱스 PNG 아이콘은 원본보다 크게 나왔습니다.** MAZANOKE는 각 파일의 새 크기와 비율 변화를 다운로드 버튼 옆에 표시합니다."
     },
     "alt:tinypng:app:mazanoke.rev.qa[0].sources[0]": {
       "h": "d91bb6d2b3f5",
@@ -329,12 +329,12 @@
       "t": "HEIC 지원 여부가 브라우저에 따라 달라지는 이유"
     },
     "alt:tinypng:compat.table.takeaway": {
-      "h": "8030106c3da8",
-      "t": "어느 쪽을 사용하든 로고의 **원본 SVG를 보관하세요**."
+      "h": "671976e17cc9",
+      "t": "**두 앱 모두 SVG를 확장 가능한 벡터로 되돌려 저장하지 않습니다.** 둘 모두 SVG 로고를 픽셀 이미지로 바꿉니다."
     },
     "alt:tinypng:compat.table.caption": {
-      "h": "692e27c6129e",
-      "t": "Squoosh의 HEIC 지원은 브라우저에 따라 달라집니다. MAZANOKE의 기본 설정에서는 사진은 줄었지만 작은 인덱스 PNG 아이콘은 커졌으므로, 원본을 교체하기 전에 파일 크기를 확인하세요."
+      "h": "6dfe6947a26d",
+      "t": "Squoosh의 HEIC 지원은 브라우저에 따라 다릅니다. MAZANOKE의 기본 설정에서는 저희 사진이 작아졌고 작은 인덱스 PNG 아이콘은 원본보다 크게 나왔습니다."
     },
     "alt:tinypng:compat.table.col[0]": {
       "h": "bb9738102ce4",
@@ -421,8 +421,8 @@
       "t": "TinyPNG와 Squoosh는 별도 설정 없이 이렇게 처리해요. MAZANOKE도 JPG 파일을 줄일 수 있고, 다른 이미지를 JPG로 변환할 수도 있어요."
     },
     "cmp:tinypng:row:shrink-pngs-and-keep-the-transparent-background.note": {
-      "h": "33e188978a72",
-      "t": "TinyPNG는 자동으로 색상 수를 줄여요. Squoosh에서는 Reduce palette를 켜면 같은 작업을 하고, 끄면 모든 색상을 유지해요. MAZANOKE에서 PNG를 선택하면 투명도는 유지하면서 색상 수를 줄여요. 부드러운 가장자리는 원래 크기로 확인하세요."
+      "h": "0e61a431d134",
+      "t": "TinyPNG는 색상 수를 대신 줄여 줍니다. Squoosh에서는 같은 일을 하려면 Reduce palette를 켜고, 모든 색상을 유지하려면 끄세요. MAZANOKE의 PNG 선택은 투명도를 유지하면서 색상 수를 줄이며, 이는 부드러운 가장자리에 영향을 줄 수 있습니다."
     },
     "cmp:tinypng:row:choose-the-quality-and-watch-it-change.note": {
       "h": "b093cf1f81ec",

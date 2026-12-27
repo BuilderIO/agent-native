@@ -113,8 +113,8 @@
       "t": "Univer Sheets peut-il ouvrir un classeur Excel ?"
     },
     "rev:univer:compat.body": {
-      "h": "58f5f6e08d16",
-      "t": "**Pour travailler sur un classeur entier sans payer, pensez à LibreOffice Calc**, puis vérifiez le résultat dans Excel avant de l’envoyer."
+      "h": "070a786391f3",
+      "t": "**LibreOffice Calc ouvre gratuitement des classeurs Excel entiers.**"
     },
     "rev:univer:compat.evidence": {
       "h": "540a951cf8e7",
@@ -149,8 +149,8 @@
       "t": "Coller des cellules sans vérification"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "9ac7839cbac3",
-      "t": "**Vérifiez les cellules collées par rapport à l’original.** Nous n’avons pas essayé de déplacer une liste de cette façon."
+      "h": "c089192987fa",
+      "t": "Nous n'avons pas essayé de déplacer une liste de cette façon."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
@@ -241,8 +241,8 @@
       "t": "Nombre d’oiseaux par lieu et par saison sur notre page de test Univer Sheets, avec =SUM(B2:E2) dans la colonne Annual"
     },
     "rev:univer:story:formulas.b[2].t[0]": {
-      "h": "ad5bd88ab542",
-      "t": "Vous pouvez rechercher un prix avec XLOOKUP ou restreindre une liste avec FILTER. Consultez la liste d'Univer avant de compter sur une fonction Excel particulière."
+      "h": "e6794e19877b",
+      "t": "Vous pouvez rechercher un prix avec XLOOKUP ou réduire une liste avec FILTER. Univer répertorie les fonctions Excel qu'il prend en charge."
     },
     "rev:univer:story:formulas.credit[0]": {
       "h": "c707ee4ecc24",
@@ -321,8 +321,8 @@
       "t": "Univer Sheets fonctionne-t-il sur un téléphone ?"
     },
     "rev:univer:qa[3][1]": {
-      "h": "0f026392e192",
-      "t": "**Essayez les commandes sur téléphone avant de compter dessus.** Nous ne les avons pas testées, et un utilisateur a signalé l’absence du menu Copy, Cut and Paste dans un navigateur au format téléphone."
+      "h": "dab6022186fb",
+      "t": "**Le menu de modification peut disparaître sur un petit écran.** Une personne a signalé un menu Copier, Couper et Coller manquant dans un navigateur format téléphone, ce que nous n'avons pas testé nous-mêmes."
     },
     "rev:univer:qa[3][2]": {
       "h": "23d5d98d4bac",
@@ -385,8 +385,8 @@
       "t": "Les deux applications proposent le tri et les filtres. Dans Univer Sheets, le tri d’une liste de 24 ventes a gardé chaque ligne intacte, et la suppression des lignes filtrées a laissé les lignes masquées intactes."
     },
     "rev:univer:note:cell-formulas": {
-      "h": "1c5c9b303ab9",
-      "t": "Neuf formules testées dans Univer Sheets ont donné les bons résultats. Consultez la liste des fonctions prises en charge avant de transférer un classeur."
+      "h": "b0b022182eb6",
+      "t": "Neuf formules ont donné les bonnes réponses dans Univer Sheets."
     },
     "orig:excel:plans": {
       "h": "20a08142575a",

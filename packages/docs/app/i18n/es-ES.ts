@@ -1577,11 +1577,11 @@ const esES = {
     barMixed: "mixtos",
     barNegative: "negativos",
     countedOne:
-      "La publicación de una persona. Una nota necesita {{reportsNeeded}} publicaciones.",
+      "Una persona compartió su experiencia. Para dar una nota hacen falta {{reportsNeeded}} testimonios.",
     countedMany:
-      "{{count}} publicaciones de primera mano. Una nota necesita {{reportsNeeded}} publicaciones.",
-    reportsCount: "{{total}} publicaciones",
-    reportsCountOne: "{{total}} publicación",
+      "{{count}} testimonios de primera mano. Para dar una nota hacen falta {{reportsNeeded}}.",
+    reportsCount: "{{total}} testimonios",
+    reportsCountOne: "{{total}} testimonio",
     twoRecent:
       "Encontramos dos testimonios recientes de primera mano, insuficientes para dar una nota.",
     mobileReports:

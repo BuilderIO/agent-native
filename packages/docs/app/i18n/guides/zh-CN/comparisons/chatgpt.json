@@ -277,8 +277,8 @@
       "t": "Jan 能帮我搜网页吗？"
     },
     "alt:chatgpt:app:jan.rev.qa[1].a": {
-      "h": "e9cf50cbafa9",
-      "t": "**用入门模型不太靠谱。** Jan 的指南说内置网页搜索默认打开，用一个免费服务，不需要密钥，需要能用工具的模型。在 16 GB Mac 上，入门模型还没回答就装不下了。如果发生这种情况，从聊天工具栏关掉搜索，自己核查事实。"
+      "h": "f2175d3828cb",
+      "t": "**用入门模型并不可靠。** Jan 的指南称，内置网页搜索默认开启，使用无需密钥的免费服务，并配有能调用工具的模型。在一台 16 GB 的 Mac 上，入门模型是没了空间而不是给出回答；从聊天工具栏关闭搜索即可避免这一点。"
     },
     "alt:chatgpt:app:jan.rev.qa[1].sources[0]": {
       "h": "ac32132d9752",
@@ -469,8 +469,8 @@
       "t": "**转到 Open WebUI**，如果你想在自己运行的服务器上得到 ChatGPT 大部分日常工具，包括语音、跨聊天记忆、定时提示词，或者给家庭或团队的聊天。\n\n**转到 Jan**，如果你想下载一个应用，在自己电脑上用模型聊天，不用搭服务器。用它自家模型的聊天留在你电脑上，但那个模型很小，所以核查它给的事实。\n\n**留在 ChatGPT**，如果你想要一个现成可用的模型，或者你依赖做图、实时视频或手机应用。\n\n你也可以用 ChatGPT 的内置工具，同时跑 Open WebUI 或 Jan 用本地模型处理你想留在电脑上的聊天。"
     },
     "cmp:chatgpt:method": {
-      "h": "d87cb461c72f",
-      "t": "我们查阅了 OpenAI、Open WebUI、Jan 和 Google 的文档，核对了功能和限制。功能表涵盖 Open WebUI 完整版和 Jan 稳定版桌面应用。我们还在一台配有 16 GB 内存的 Mac mini 上，试用了搭载自有模型的 Jan 0.8.8。\n\n用户反馈。各应用的资料来源列在对应的反馈部分。正面反馈计 1 分，褒贬不一的反馈计半分。\n\n开发情况按应用有日期记录的版本发布月份统计。我们无法确认 Google 在哪些月份向所有人发布了 Gemini 更新。\n\n图片。ChatGPT 的图片来自 OpenAI 的 App Store 页面。Jan 的两张图片均由我们拍摄。\n\nOpenAI 开发了 ChatGPT 和用于编辑本指南的 GPT 模型。本指南由 Anthropic 的 Claude 起草，另外两个竞争对手 Google 的 Gemini 和 Meta 的 Muse 协助整理了用户反馈。"
+      "h": "4259e516f203",
+      "t": "我们查阅了 OpenAI、Open WebUI、Jan 和 Google 的文档，核对了功能和限制。功能表涵盖 Open WebUI 完整版和 Jan 稳定的桌面应用。我们还在一台配有 16 GB 内存的 Mac mini 上，用 Jan 0.8.8 和它自带的模型进行了测试。\n\n用户反馈。每款应用的来源都列在其报告旁边。正向报告得一分，混合报告得半分。\n\n开发情况按应用有标注发布日期的月份计数。Google 的发布说明和 Workspace 公告显示，Gemini 网页应用在全部 12 个月里都有更新。\n\n图片。ChatGPT 的图片来自 OpenAI 的 App Store 页面，是其官方图片。Jan 的两张图片都是我们拍的。\n\nOpenAI 开发了 ChatGPT 和编辑了本指南的 GPT 模型。Anthropic 的 Claude 起草了本指南，另外两款竞品助手 Google 的 Gemini 和 Meta 的 Muse 帮助整理了用户报告。"
     },
     "cmp:chatgpt:row:web-search.note": {
       "h": "e8807c43fc7b",
@@ -715,14 +715,6 @@
     "gr:alternatives/chatgpt:Gemini:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
-    },
-    "gr:alternatives/chatgpt:Gemini:Development.s": {
-      "h": "81694126b5e3",
-      "t": "我们无法确认 Google 在哪些月份向所有人发布了 Gemini 更新。"
-    },
-    "gr:alternatives/chatgpt:Gemini:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
     },
     "gr:alternatives/chatgpt:Gemini:Performance.s": {
       "h": "c8f8fea7ec23",
