@@ -102,6 +102,12 @@ export const todoistAlternatives: AlternativesGuide = {
           width: 2880,
           height: 1800,
         },
+        {
+          src: "/store-preview/guides/super-productivity/bakery.webp",
+          alt: "Super Productivity estimates 3 hours and 45 minutes for six tasks to open a bakery, including baking cardamom buns and setting up the coffee station",
+          width: 1920,
+          height: 1550,
+        },
       ],
       review: {
         intro:
