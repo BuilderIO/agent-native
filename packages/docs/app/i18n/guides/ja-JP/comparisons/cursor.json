@@ -837,12 +837,12 @@
       "t": "公開記録なし"
     },
     "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "Cursor が Grok Build になってからは、計測していません。"
+      "h": "2e9bdaaf987f",
+      "t": "Cursor と VS Code は、3 つの大きなファイルの処理でほぼ同じ時間でした。Zed が同じテストをまだ終えていないため、グレードはまだありません。"
     },
     "gr:alternatives/cursor:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "f83d298e6751",
+      "t": "評価なし"
     },
     "gr:alternatives/cursor:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",
@@ -861,12 +861,24 @@
       "t": "まだテストできません"
     },
     "cmp:cursor:speed[Zed]": {
-      "h": "97b21173b8e6",
-      "t": "VS Code (OSS)とZedの速度評価は、VS Codeとの大きなファイルのテストに基づいています。Cursorはそこで計測していません。"
+      "h": "5afa3dcd0586",
+      "t": "VS Code (OSS) と Zed の速度グレードは、私たちが 12 月 24 日に VS Code と行ったテストに基づいています。Cursor はそのテストには含まれていませんでした。"
     },
     "cmp:cursor:speed[VS Code (OSS)]": {
-      "h": "97b21173b8e6",
-      "t": "VS Code (OSS)とZedの速度評価は、VS Codeとの大きなファイルのテストに基づいています。Cursorはそこで計測していません。"
+      "h": "5afa3dcd0586",
+      "t": "VS Code (OSS) と Zed の速度グレードは、私たちが 12 月 24 日に VS Code と行ったテストに基づいています。Cursor はそのテストには含まれていませんでした。"
+    },
+    "cmp:cursor:trial.scope": {
+      "h": "d2a466439f03",
+      "t": "各処理を 5 ラウンド · Mac · 2026年12月27日"
+    },
+    "cmp:cursor:trial.summary": {
+      "h": "5092fe16e37c",
+      "t": "3 つの大きなファイルでは、Cursor と VS Code の差はわずかでした。並べ替えは Cursor がわずかに速く、テキストの大文字化と余分なスペースの削除では VS Code がわずかに速かったです。"
+    },
+    "cmp:cursor:trial.method": {
+      "h": "1b243ea371a0",
+      "t": "16 GB メモリと macOS 26.6.2 を搭載した M4 Mac mini で、Microsoft の VS Code 1.151.1 と、現在は Grok Build 3.36.4 と呼ばれている Cursor を、新規プロファイルでサインアウトした状態で使用しました。27 MB、49 MB、42 MB の架空のテキストファイルを使用しました。各エディターで同じ拡張機能が各コマンドを直接実行し、保存までを計測しました。保存された 30 ファイルすべてを確認しました。このテストでは、起動、ファイルを開く操作、入力、AI、および多数のファイルを含むプロジェクトは除外しています。どちらのアプリを先に実行するかを交互に変えました。3 ラウンドで計画していましたが、Cursor の大文字化の時間が 15% を超えてばらついたため、2 ラウンド追加しました。Zed は 12 月 24 日に VS Code よりもはるかに速く並べ替えを行い、これらの処理はまだ完了していないため、このテストではグレードは付けていません。その以前のテストでは異なるファイルとタスクを使用したため、時間は直接比較できません。"
     }
   }
 }

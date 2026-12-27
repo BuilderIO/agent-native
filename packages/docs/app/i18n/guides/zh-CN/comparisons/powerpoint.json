@@ -765,20 +765,12 @@
       "t": "未评分"
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
-      "h": "4f4bec59348b",
-      "t": "我们没有在 Google Slides 中打开这些 PowerPoint 文件，因为它需要 Google 账号。"
+      "h": "59e9078f4689",
+      "t": "我们只对一份演示文稿进行了计时。我们尚未检查一组 PowerPoint 文件在 Google Slides 中编辑和保存后保留得如何。"
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.s": {
-      "h": "7c40b94ad1b9",
-      "t": "我们没能找到公平比较 Google Slides 与此处其他应用速度的方法。它需要连接 Google 的服务器，因此我们的耗时也会受到网络连接影响。"
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
+      "h": "51e3a01219f2",
+      "t": "未测试"
     },
     "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
       "h": "1f2aaa9cc3aa",
@@ -795,6 +787,22 @@
     "cmp:powerpoint:speed[Open Slide]": {
       "h": "ee0be74a2a30",
       "t": "这个速度评级来自 Open Slide 与 Pitch 和 DeckCraft 的计时对比，不是 PowerPoint。在更严格的计数下接近 C。"
+    },
+    "cmp:powerpoint:trial.scope": {
+      "h": "f3a525350424",
+      "t": "打开操作三轮，每次导出五轮 · Mac · 2026年12月27日"
+    },
+    "cmp:powerpoint:trial.summary": {
+      "h": "9e1c262ba2cb",
+      "t": "Google Slides 用 19 秒生成了 PDF。DeckCraft 用了三分多钟，但在保存 PowerPoint 文件时只用了 0.18 秒，而 Google 用了 6.11 秒。"
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "f4e7b6fa4283",
+      "t": "我们在同一台 Mac 上的 Chrome 159 中打开了同一份有 465 张幻灯片的 PowerPoint 演示文稿的新副本。Google Slides 在线运行，DeckCraft web 0.20.0 在本地运行。Google 在计时前转换了文件，丢失了 310 个幻灯片编号。DeckCraft 替换了字体。当最后一张幻灯片及其徽标出现且其缩略图被选中时，我们停止计时。对于导出，我们计时到下载完成为止。我们在第一轮重试了 Google 生成的占位 PDF。全部 20 次已完成的导出都有 465 页或 465 张幻灯片，并且与每个应用导入的文本一致。我们轮换了哪个应用先运行，从 Google 开始。我们进行了三轮，并因为时间变化超过 15%，为两种导出各增加了两轮。Google 的 PowerPoint 下载包括了网络等待时间，范围为 5.1 秒至 9.1 秒。该下载的范围除以中位数的比例为 65.4%，Google 的 PDF 为 23.3%，DeckCraft 的 PowerPoint 文件为 15.2%。"
+    },
+    "cmp:powerpoint:trial.gn[Google Slides]": {
+      "h": "2ba6c04f4a8d",
+      "t": "我们在同一台 Mac 上，将打开和导出一份有 465 张幻灯片的演示文稿与 DeckCraft 进行了计时对比。Google Slides 在线运行，DeckCraft 在本地运行。PowerPoint 不在此次测试范围内。"
     }
   }
 }

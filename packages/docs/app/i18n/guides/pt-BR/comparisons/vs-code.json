@@ -1001,12 +1001,12 @@
       "t": "Sem registro público"
     },
     "gr:alternatives/vs-code:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "Não cronometramos o Cursor desde que ele se tornou o Grok Build."
+      "h": "2e9bdaaf987f",
+      "t": "O Cursor e o VS Code levaram cerca do mesmo tempo em três tarefas com arquivos grandes. Ainda não há nenhuma letra porque o Zed ainda não terminou o mesmo teste."
     },
     "gr:alternatives/vs-code:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "f83d298e6751",
+      "t": "Não avaliado"
     },
     "gr:alternatives/vs-code:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",
