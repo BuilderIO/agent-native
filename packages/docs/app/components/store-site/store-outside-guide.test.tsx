@@ -68,7 +68,8 @@ it.each([
 ])("shows the translated %s window controls and gallery", async (slug, id) => {
   const { html, page } = await comparisonPage(slug, "de-de");
   const slides = page.stage2?.words?.apps[id]?.slides;
-  const [first, second] = slides ?? [];
+  const first = slides?.at(0);
+  const second = slides?.at(1);
   assert(first && second);
   expect(html.split("<table")[0]).toContain('aria-pressed="false"');
   const section = html
