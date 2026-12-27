@@ -12,6 +12,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, describe, it } from "node:test";
 
+import { parse } from "yaml";
+
 import {
   isTrackedRepositoryTest,
   needsNoFixProof,
@@ -71,7 +73,11 @@ git("checkout", "-q", "main");
 const proven = (command: string) =>
   `  \`fix-proof: proven, red at 000000000 (exit 1), green at ${fix}: ${command}\``;
 const gate = (body: string, baseSha = base) => {
-  const env = { ...process.env, PR_BODY: body, BASE_SHA: baseSha };
+  const env: NodeJS.ProcessEnv = {
+    ...process.env,
+    PR_BODY: body,
+    BASE_SHA: baseSha,
+  };
   delete env.NODE_TEST_CONTEXT;
   return spawnSync(process.execPath, [SCRIPT], {
     cwd: repo,
@@ -416,10 +422,22 @@ describe("feedback-fix-proof", () => {
       workflow,
       /pull_request:\s*\n\s+types:\s*\[[^\]]*synchronize[^\]]*\]/,
     );
-    assert.equal(
-      [...workflow.matchAll(/uses: actions\/checkout@[^\n]+/g)].length,
-      [...workflow.matchAll(/persist-credentials: false/g)].length,
-    );
+    // oracle-change: check each expanded checkout, including retries, instead of counting unrelated YAML lines.
+    type Step = {
+      name?: string;
+      uses?: string;
+      env?: Record<string, string>;
+      with?: Record<string, unknown>;
+      run?: string;
+    };
+    const jobs: Record<string, { steps?: Step[] }> = parse(workflow).jobs;
+    for (const [name, job] of Object.entries(jobs)) {
+      for (const step of job.steps ?? []) {
+        if (step.uses?.startsWith("actions/checkout@")) {
+          assert.equal(step.with?.["persist-credentials"], false, name);
+        }
+      }
+    }
     assert.match(
       workflow,
       /has_reports: \$\{\{ steps\.feedback\.outputs\.has_reports \}\}/,
@@ -439,9 +457,13 @@ describe("feedback-fix-proof", () => {
       lintJob,
       /if: \$\{\{ !cancelled\(\) && \(needs\.change-scope\.result != 'success' \|\| needs\.change-scope\.outputs\.lint == 'true' \|\| needs\.change-scope\.outputs\.has_reports == 'true'\) \}\}/,
     );
-    assert.match(
-      lintJob,
-      /steps:\s*\n\s+- name: Require a successful change scope[\s\S]*?CHANGE_SCOPE_RESULT: \$\{\{ needs\.change-scope\.result \}\}[\s\S]*?exit 1[\s\S]*?- uses: actions\/checkout/,
+    const steps = jobs.lint.steps;
+    assert.equal(steps?.[0]?.name, "Require a successful change scope");
+    assert.match(steps?.[0]?.run ?? "", /exit 1/);
+    assert.match(steps?.[1]?.uses ?? "", /^actions\/checkout@/);
+    assert.equal(
+      steps?.[0]?.env?.CHANGE_SCOPE_RESULT,
+      "${{ needs.change-scope.result }}",
     );
     assert.match(
       workflow,
