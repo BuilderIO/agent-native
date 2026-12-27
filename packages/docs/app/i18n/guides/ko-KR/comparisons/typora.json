@@ -9,8 +9,8 @@
       "t": "MarkText는 Typora처럼 완성된 페이지를 보여 줍니다. Linux에서 MarkText의 제목을 바꾸자 건드리지 않은 표의 텍스트가 사라졌습니다.\n\nZettlr는 텍스트를 온전히 보존하고 인용과 장을 위한 도구도 제공합니다. Zettlr에서는 일부 표가 여전히 코드처럼 보였습니다."
     },
     "alt:typora:orig.intro": {
-      "h": "7ad6c9caae52",
-      "t": "Typora는 쓰는 대로 완성 형태를 갖는 유료 Markdown 에디터예요."
+      "h": "f52418527263",
+      "t": "Typora는 유료 Markdown 편집기로, **입력하는 대로 글이 완성된 모습으로 정리됩니다**."
     },
     "alt:typora:orig.slides[0].alt": {
       "h": "4a71db8827be",

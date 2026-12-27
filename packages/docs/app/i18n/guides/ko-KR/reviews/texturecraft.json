@@ -53,8 +53,8 @@
       "t": "TextureCraft는 3D 모델을 그릴 수 있는 무료 오픈 소스 앱으로, Painter와 비슷한 레이아웃을 사용합니다. 왼쪽에는 재질, 가운데에는 모델, 오른쪽에는 레이어가 있습니다. SPP 파일을 읽을 수 없으므로 공유된 Painter 프로젝트는 Painter에서 계속 작업해야 합니다."
     },
     "rev:texturecraft:v.intro": {
-      "h": "cd99e7d45d8a",
-      "t": "TextureCraft를 사용하면 3D 모델을 무료로 페인팅할 수 있습니다. Painter에서 프로젝트를 진행 중이라면 전환 여부는 **레이어와 마스크를 편집 가능한 상태로 유지하는 것**에 달려 있습니다."
+      "h": "8b9ecab6fb71",
+      "t": "Painter에서 모델에 텍스처를 입히는 중간에 TextureCraft로 옮길 때는 **레이어와 마스크를 계속 편집할 수 있는지**가 중요합니다."
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",

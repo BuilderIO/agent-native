@@ -53,8 +53,8 @@
       "t": "Open Slide는 Agent-Native에서 직접 만들거나 터미널에서 Claude Code 및 Codex를 사용해 새 와이드스크린 프레젠테이션을 만듭니다. 기존 PowerPoint(.pptx) 파일은 가져올 수 없습니다."
     },
     "rev:openslide:v.intro": {
-      "h": "c193c221e6c6",
-      "t": "Open Slide는 직접 또는 코딩 에이전트와 함께 프레젠테이션을 만들 수 있는 무료 편집기입니다. 슬라이드를 보내면 **동료가 PowerPoint에서 얼마나 편집할 수 있을까요**?"
+      "h": "8f10aa00870d",
+      "t": "슬라이드 작업을 마쳤는데 발표 전에 동료가 수정해야 합니다. PowerPoint에서 **얼마나 편집할 수 있을까요**?"
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",

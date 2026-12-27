@@ -9,8 +9,8 @@
       "t": "2026년 12월 리뷰 · GridCraft 0.20.0 · Mac용 Microsoft Excel과 비교"
     },
     "rev:gridcraft:intro": {
-      "h": "c4303861e0e4",
-      "t": "GridCraft는 익숙한 Excel 조작 방식을 갖춘 무료 스프레드시트 편집기입니다. 판매 보고서를 공유한다면 **다시 Excel로 가져왔을 때 합계와 서식이 그대로 유지되어야 합니다**."
+      "h": "8b133ce783fa",
+      "t": "동료가 Excel에서 영업 보고서를 열었을 때 **합계와 서식이 그대로 맞을까요**?"
     },
     "rev:gridcraft:launch": {
       "h": "f6562fb2c2d0",
@@ -65,8 +65,8 @@
       "t": "GridCraft는 Excel과 비슷한 화면 구성과 XLSX 파일을 지원하는 무료 오픈소스 스프레드시트입니다. 매크로, Power Query, 공유 통합 문서에서는 Excel과 차이가 납니다."
     },
     "rev:gridcraft:v.intro": {
-      "h": "c4303861e0e4",
-      "t": "GridCraft는 익숙한 Excel 조작 방식을 갖춘 무료 스프레드시트 편집기입니다. 판매 보고서를 공유한다면 **다시 Excel로 가져왔을 때 합계와 서식이 그대로 유지되어야 합니다**."
+      "h": "8b133ce783fa",
+      "t": "동료가 Excel에서 영업 보고서를 열었을 때 **합계와 서식이 그대로 맞을까요**?"
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",
