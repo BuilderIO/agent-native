@@ -19,7 +19,7 @@ export const codeServer: AppGuide = {
     intro:
       "VS Code (OSS) is the open-source editor behind VS Code, with the same editor, your projects and your Git repositories. **Will your extensions and setup feel at home there?**",
     good: [
-      "**Coder documents how to copy settings and shortcuts from VS Code.** We haven’t checked which ones work after the move.",
+      "**Coder says you can copy settings and shortcuts from VS Code.** We haven’t checked which ones work after the move.",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
       "**You can change the editor itself.** Coder publishes the source for code-server, so you can adapt it and host your own copy.",
     ],
@@ -44,7 +44,7 @@ export const codeServer: AppGuide = {
   snag: "An iPad takes some patience. Adding the editor to the home screen brought back Cmd+N for one person, but switching back from Safari left their keyboard unresponsive.",
   comparison: "Features: can VS Code (OSS) replace VS Code?",
   tradeoff:
-    "**Start with the extensions you use every day.** If you work in a container, you’ll need to set it up yourself and run code-server inside it.\n\nOpen VSX didn’t list Microsoft’s Dev Containers extension. If you just want to edit from a browser now and then, Microsoft offers a web version too. Open VSX is missing some popular Microsoft extensions, including Pylance and Live Share, so check yours first.",
+    "**Start with the extensions you use every day.** If you work in a container, you’ll need to set it up yourself and run code-server inside it.\n\nOpen VSX didn’t list Microsoft’s Dev Containers extension. If you just want to edit from a browser now and then, Microsoft’s free web editor does that. Open VSX is missing some popular Microsoft extensions, including Pylance and Live Share, so check yours first.",
   stories: [
     {
       kind: "story",
@@ -79,7 +79,12 @@ export const codeServer: AppGuide = {
         },
         {
           text: [
-            "You can hand work between agents in the Agents panel, and connect MCP servers for databases and ticket trackers. VS Code (OSS) reads MCP server settings itself, and agents reach them through an extension.",
+            "**Agents and MCP servers work through extensions.** You can hand work between agents in the Agents panel, and connect MCP servers for databases and ticket trackers.",
+          ],
+        },
+        {
+          text: [
+            "VS Code (OSS) reads MCP server settings itself, and agents reach them through an extension.",
           ],
         },
       ],
@@ -109,7 +114,7 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "Coder explains how to copy your shortcuts, but we haven’t checked which ones work. **If you host the editor yourself, your browser keeps some shortcuts**, such as the one that closes a tab.",
+            "**You can copy your VS Code shortcuts, Coder says, but check which ones work.** If you host the editor yourself, your browser keeps some shortcuts, such as the one that closes a tab.",
           ],
         },
         {
@@ -165,12 +170,12 @@ export const codeServer: AppGuide = {
         },
         {
           text: [
-            "For a quick edit, Microsoft’s web version of VS Code saves you that setup. For a terminal and debugger there, you’ll need a tunnel to a computer running VS Code.",
+            "For a quick edit, Microsoft’s free web editor saves you that setup. For a terminal and debugger there, you’ll need a tunnel to a computer running VS Code.",
           ],
         },
         {
           text: [
-            "Setup means installing code-server on a computer you look after and opening it in a browser. Several people keep it on a home server or a rented one, and some run it in a container.",
+            "To run it yourself, install code-server on a computer you look after and open it in a browser. Several people keep it on a home server or a rented one, and some run it in a container.",
           ],
         },
         {
@@ -215,7 +220,7 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "You can, but keep a laptop for longer sessions. **Safari can pause the editor when you switch away**, and one person gave up after months.",
+            "**You can code on an iPad, but keep a laptop for longer sessions.** Safari can pause the editor when you switch away, and one person gave up after months.",
           ],
         },
         {
@@ -302,7 +307,7 @@ export const codeServer: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Your project files work as they are, but some extensions may be missing.",
+        "**Your project files work as they are,** but some extensions may be missing.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -316,14 +321,14 @@ export const codeServer: AppGuide = {
           app: "Settings & shortcuts",
           cells: [
             { status: "unknown", text: "Documented, not tested" },
-            "Coder’s guide explains how to copy them from VS Code; self-hosted browser tabs can intercept some shortcuts.",
+            "**Coder says you can copy settings and shortcuts from VS Code.** Self-hosted browser tabs can intercept some shortcuts.",
           ],
         },
         {
           app: "VS Code extensions",
           cells: [
             { status: "partial", text: "36 of 50 listed" },
-            "Open VSX listed 36 of the 50 most installed VS Code extensions we checked (including GitLens, Prettier and ESLint); Pylance, Live Share, Remote SSH, Dev Containers and Microsoft C#/C++ were missing.",
+            "Open VSX listed 36 of the 50 most installed VS Code extensions we checked (including GitLens, Prettier and ESLint). **Pylance, Live Share, Remote SSH, Dev Containers and Microsoft C#/C++ were missing.**",
           ],
         },
       ],
@@ -337,7 +342,7 @@ export const codeServer: AppGuide = {
     },
   },
   takeaway:
-    "**Try VS Code (OSS) if you want to customize the editor inside Agent-Native.** Check your five most-used extensions in Open VSX first. **Keep VS Code if you rely on Pylance or Microsoft’s C# or C++ tools.** To use one project from a laptop and a tablet, you can host code-server yourself.",
+    "**Try VS Code (OSS) if you want to customize the editor inside Agent-Native.** Check your five most-used extensions in Open VSX first.\n\n**Keep VS Code if you rely on Pylance or Microsoft’s C# or C++ tools.** To use one project from a laptop and a tablet, you can host code-server yourself.",
   feedback:
     "We checked the projects’ documentation, public code and Open VSX listings. We didn’t sign in to any AI service.\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026.",
   method: [
@@ -446,16 +451,19 @@ export const codeServer: AppGuide = {
       quotes: [
         {
           text: "I use it a lot on my Boox tablet with a bluetooth keyboard and it works great.",
+          emphasis: "I use it a lot on my Boox tablet",
           source: "Hacker News, August 2023",
           href: "https://news.ycombinator.com/item?id=37278264",
         },
         {
           text: "If you offload the computer to the cloud, and don't need to do anything graphically intense, it makes daily driving an underpowered tablet very easy.",
+          emphasis: "makes daily driving an underpowered tablet very easy",
           source: "Hacker News, August 2024",
           href: "https://news.ycombinator.com/item?id=41366672",
         },
         {
           text: "iOS Safari aggressively suspends tabs in the background.",
+          emphasis: "iOS Safari aggressively suspends tabs",
           source: "Hacker News, June 2023",
           href: "https://news.ycombinator.com/item?id=36533442",
         },
@@ -468,16 +476,19 @@ export const codeServer: AppGuide = {
       quotes: [
         {
           text: "VSCode over SSH kinda rocks honestly. I use it with my server all the time.",
+          emphasis: "VSCode over SSH kinda rocks honestly",
           source: "Hacker News, December 2025",
           href: "https://news.ycombinator.com/item?id=46431829",
         },
         {
           text: "I could instantly get set up with most languages by installing an extension",
+          emphasis: "instantly get set up with most languages",
           source: "Hacker News, April 2024",
           href: "https://news.ycombinator.com/item?id=40034438",
         },
         {
           text: "… sometimes the way it bogs down my system drives me bananas.",
+          emphasis: "the way it bogs down my system drives me bananas",
           source: "Hacker News, April 2024",
           href: "https://news.ycombinator.com/item?id=40106312",
         },
