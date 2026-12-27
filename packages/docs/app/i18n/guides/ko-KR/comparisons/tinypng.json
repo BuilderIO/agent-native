@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tinypng:lead": {
-      "h": "7e23603c9bae",
-      "t": "쇼핑몰에는 작은 상품 사진 수백 장과 선명한 대표 이미지 한 장이 필요합니다. 상품을 돋보이게 하는 **세부 묘사를 살리면서** 페이지가 느려지지 않게 하는 것이 과제입니다."
+      "h": "3f3412caf021",
+      "t": "TinyPNG를 대체해도 **제품 사진을 한 번에 일괄 압축**할 수 있나요? 아니면 사진마다 품질을 조정해야 하나요?"
     },
     "alt:tinypng:overview": {
       "h": "a9387df443bc",
@@ -245,12 +245,12 @@
       "t": "**개발이 멈춘 듯합니다.** Squoosh의 주요 코드는 2024년 8월 이후로 변경되지 않았고, 한 사용자는 버려진 것처럼 느껴진다고 합니다."
     },
     "alt:tinypng:app:squoosh.rev.q[0].text": {
-      "h": "e8c69a5f97e5",
-      "t": "squoosh가 정말 좋아요! 제가 설치해 두고 꾸준히 실제로 사용하는 PWA는 손에 꼽을 정도예요."
+      "h": "dfd90e783304",
+      "t": "마지막 용량까지 줄이거나 여러 형식을 비교하고 싶다면 squoosh가 꽤 괜찮아요"
     },
     "alt:tinypng:app:squoosh.rev.q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "851acb668940",
+      "t": "Blocs Forum, 2025"
     },
     "alt:tinypng:app:squoosh.rev.q[1].text": {
       "h": "47b94da9e95a",

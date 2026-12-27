@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "b73153c11997",
-      "t": "다음 발표는 작년 PowerPoint 자료로 시작합니다. 편집기를 바꾸기 전에 **동영상과 애니메이션이 계속 재생되는지** 확인해야 합니다."
+      "h": "967c7b2b3ad6",
+      "t": "다른 앱으로 다음 발표를 할 때 기존 PowerPoint 슬라이드의 **동영상과 애니메이션은 어떻게 되나요?**"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -261,8 +261,8 @@
       "t": "Open Slide는 Claude Code나 Codex를 이미 써서 작업할 때 가장 말이 되고, AI 면은 Get 설치 버전이 아니라 터미널 버전이 필요해요."
     },
     "alt:powerpoint:app:openslide.rev.good[0]": {
-      "h": "654b6e26317c",
-      "t": "**편집 목록을 한 번에 넘길 수 있어요.** Open Slide 문서는 터미널 버전에서 슬라이드에 노트를 고정하면 에이전트가 함께 처리한다고 해요."
+      "h": "310e9975be2b",
+      "t": "**수정할 내용을 한 번에 목록으로 전달할 수 있습니다.** 터미널 버전에서는 변경하려는 슬라이드에 메모를 달아 두면 에이전트가 함께 수정할 수 있습니다."
     },
     "alt:powerpoint:app:openslide.rev.good[1]": {
       "h": "eceb66cd1ff8",

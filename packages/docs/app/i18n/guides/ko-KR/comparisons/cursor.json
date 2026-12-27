@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "914d43079785",
-      "t": "Cursor를 떠나도 **코딩 에이전트와 매일 쓰는 단축키를 계속 사용할 수 있을까요?** 이제 Grok Build라고 불리는 Cursor를 무료 오픈 소스 편집기인 VS Code (OSS), Zed와 비교했습니다."
+      "h": "3bb459f5c5c2",
+      "t": "Cursor를 떠나더라도 **코딩 에이전트와 매일 사용하는 단축키를 그대로 쓸 수 있을까요?** 여기서 무료 편집기는 VS Code (OSS)와 Zed이며, 확장 프로그램과 설정도 둘 중 하나에서 작동해야 합니다."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",
