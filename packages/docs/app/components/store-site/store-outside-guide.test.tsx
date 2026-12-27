@@ -44,6 +44,26 @@ async function comparisonPage(slug: string, locale?: string) {
 }
 
 it.each([
+  ["loom", "cap"],
+  ["todoist", "vikunja"],
+])("shows the translated %s window controls and gallery", async (slug, id) => {
+  const { html, page } = await comparisonPage(slug, "de-de");
+  const slides = page.stage2?.words?.apps[id]?.slides;
+  assert(slides && slides.length > 1);
+  expect(html.split("<table")[0]).toContain('aria-pressed="false"');
+  const section = html
+    .split('id="option-' + id + '"')[1]
+    ?.split("</section>")[0];
+  assert(section);
+  expect(section).toContain(slides[1].src);
+  expect(section).toContain('aria-pressed="false"');
+  expect(slides[0].alt).not.toBe(
+    alternativesGuide(slug)?.apps[id]?.slides?.[0]?.alt,
+  );
+  expect(section).toContain(slides[0].alt);
+});
+
+it.each([
   ["manus", "hermes-agent"],
   ["granola", "yogurt"],
   ["claude-code", "codex-cli"],

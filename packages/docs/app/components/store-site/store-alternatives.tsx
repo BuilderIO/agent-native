@@ -25,7 +25,7 @@ import { guideData, sharedEntry } from "./guides/comparisons";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import { studyPictures, withStudyPictures } from "./guides/study-pictures";
 import { switchingFor } from "./guides/switching";
-import type { GuideWindow } from "./guides/types";
+import type { AppGuide, GuideWindow } from "./guides/types";
 import {
   alternatives,
   alternativesPath,
@@ -139,6 +139,10 @@ import { useStorePath } from "./store-site-flag";
 import { FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
 import { comparisonTrial } from "./store-trial-data";
 import { StoreTrial } from "./store-trials";
+export type ComparisonMedia = Pick<
+  AppGuide,
+  "id" | "original" | "opensWithClip" | "window" | "slides" | "pairs"
+>;
 type Page = ReturnType<typeof comparisonPage> & {
   fieldwork?: Fieldwork | undefined;
   scores?: RankingRows | undefined;
@@ -153,6 +157,7 @@ type Page = ReturnType<typeof comparisonPage> & {
   speedNotes?: readonly string[];
   translatedSpeedNotes?: readonly string[];
   stage2?: {
+    media?: Record<string, ComparisonMedia>;
     words: ReturnType<typeof alternativesGuide>;
     original: ReturnType<typeof originalGuide>;
     questions?: ReturnType<
@@ -168,6 +173,8 @@ const isRich = (page: Page) => page.locale === "en-US" || Boolean(page.stage2);
 const pageWords = (page: Page, slug: string) =>
   page.stage2?.words ??
   (page.locale === "en-US" ? alternativesGuide(slug) : undefined);
+const reviewMedia = (page: Page, id: string) =>
+  page.stage2?.media?.[id] ?? reviewFor(id);
 const pageOriginal = (page: Page, slug: string) =>
   page.stage2?.original ?? originalGuide(slug);
 const panel =
@@ -673,7 +680,7 @@ function heroWindows({
   originalName: string;
 }): ComponentProps<typeof EditorWindows> {
   const { decision } = page;
-  const words = page.locale === "en-US" ? alternativesGuide(slug) : undefined;
+  const words = pageWords(page, slug);
   const loop = (app: { id: string }) =>
     words?.apps[app.id]?.keepsWindow ? undefined : appClip(app);
   // An app without a grade leaves the guide's own pictures as they are.
@@ -686,7 +693,7 @@ function heroWindows({
       [...apps, ...(words.outside ?? [])],
       page.orders,
     )) {
-      const review = reviewFor(app.id);
+      const review = reviewMedia(page, app.id);
       const appLoop = loop(app);
       // Keep both sides of a matched example together only for its original app.
       const pair =
@@ -748,7 +755,10 @@ function heroWindows({
                 caption: item.clip ? undefined : caption,
                 creditsClip: item.clip && needsCredit(item.clip.src),
                 shot: { width: 1600, height: 1000, ...slide },
-                alt: item.clip?.alt ?? slide.alt,
+                alt:
+                  page.locale === "en-US"
+                    ? (item.clip?.alt ?? slide.alt)
+                    : slide.alt,
               },
             ]
           : [],
@@ -869,7 +879,7 @@ export function guideScreens(
     slides.push({ src: shot.src, alt: shot.alt, caption: shot.caption });
     captures.set(name, slides);
   }
-  if (guide.slug === "figma" && page.locale === "en-US")
+  if (guide.slug === "figma" && isRich(page))
     captures.set("OpenPencil", [...openPencilSlides]);
   for (const app of apps) {
     if (decision && app === primary) continue;
@@ -955,11 +965,14 @@ function originalSection(
 ) {
   if (!isRich(page)) return [];
   const text = pageWords(page, guide.slug)?.original;
+  const pair = Object.values(page.stage2?.media ?? {}).find(
+    (review) => review.original === guide.slug && review.pairs,
+  )?.pairs;
   const slides =
     text?.slides ??
     captures.get(displayName(guide.name)) ??
     (decision && captures.get(decision.reference.name)) ??
-    [];
+    (pair ? [pair.slides[1], pair.windows[1]] : []);
   return text ||
     slides.length > 0 ||
     feedbackFor(page.fieldwork, guide.name, displayName(guide.name))
@@ -1036,9 +1049,9 @@ function AppSections({
       app,
       outside,
       text: words?.apps[id],
-      slides: english
+      slides: isRich(page)
         ? (words?.apps[id]?.slides ??
-          reviewFor(id)?.slides ??
+          reviewMedia(page, id)?.slides ??
           (app && !withoutPictures(id)
             ? captures.get(displayName(app.name))
             : undefined) ??
@@ -1047,8 +1060,8 @@ function AppSections({
     })),
     ...originalSection(guide, page, screens),
   ];
-  const pictures = english
-    ? studyPictures(guide.slug, sections).placed
+  const pictures = isRich(page)
+    ? studyPictures(guide.slug, sections, pageOriginal(page, guide.slug)).placed
     : undefined;
   const products = sections.map((section) => ({
     ...section,
@@ -1089,7 +1102,7 @@ function AppSections({
         const option = app && page.reading?.options[app.id];
         const graded = grades.find((entry) => entry.id === id);
         const shots =
-          app && !english && !withoutPictures(app.id)
+          app && !english && !slides.length && !withoutPictures(app.id)
             ? appScreenshots(app)
             : [];
         const shot = shots.at(1) ?? (apps.length > 1 ? shots.at(0) : undefined);
