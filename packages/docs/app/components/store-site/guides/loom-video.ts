@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const recordingNote =
-  "Clips is ours. We compared the two online services. Loom’s start time includes its countdown. Clips scored 76.0 for recording, close to the B/C cutoff. Cap’s grade covers editing, compared with Clips.";
+  "Clips is ours. We compared the two online services. Loom’s start time includes its countdown. Clips scored 76.0 for recording, close to the B/C cutoff. Cap’s grade covers recording, compared with Loom.";
 
 const localRecordingNote =
   "Clips is ours. Its server ran on the test Mac, so it had no internet wait. Loom used its online service, and its start time includes the countdown.";
