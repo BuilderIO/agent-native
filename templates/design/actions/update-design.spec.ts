@@ -61,6 +61,7 @@ const mocks = vi.hoisted(() => {
     gatedReadsRemaining: 0,
     gatedReadCount: 0,
     releaseGatedReads: null as (() => void) | null,
+    competingCommit: null as (() => void) | null,
     afterDesignRead: null as (() => void) | null,
     resultShape: "changes" as ResultShape,
     connections: [] as ConnectionRow[],
@@ -245,6 +246,7 @@ vi.mock("../server/db/index.js", () => {
   const select = () => ({
     from: (table: unknown) => ({
       where: (predicate: Predicate) => {
+        let locked = false;
         const result = (async () => {
           if (table === schema.designLocalhostConnections) {
             return mocks.state.connections.filter((connection) =>
@@ -261,8 +263,12 @@ vi.mock("../server/db/index.js", () => {
               matches(predicate, file),
             );
           }
-          const snapshot = { ...mocks.state.row };
           await mocks.waitAtReadGate();
+          // A waiting FOR UPDATE sees the preceding writer's committed row.
+          // An unlocked read can be stale by the time the update runs.
+          if (locked) mocks.state.competingCommit?.();
+          const snapshot = { ...mocks.state.row };
+          if (!locked) mocks.state.competingCommit?.();
           mocks.state.afterDesignRead?.();
           return matches(predicate, snapshot)
             ? [
@@ -276,6 +282,7 @@ vi.mock("../server/db/index.js", () => {
         })();
         return Object.assign(result, {
           for: (lock: "update") => {
+            locked = lock === "update" && table === schema.designs;
             if (lock === "update" && table === schema.designFiles) {
               mocks.state.selectForUpdateTables.push("designFiles");
             }
@@ -368,6 +375,7 @@ describe("update-design data concurrency", () => {
       updatedAt: "2026-07-09T00:00:00.000Z",
     };
     mocks.resetReadGate(0);
+    mocks.state.competingCommit = null;
     mocks.state.afterDesignRead = null;
     mocks.state.resultShape = "changes";
     mocks.assertAccess.mockResolvedValue(undefined);
@@ -1444,6 +1452,28 @@ describe("update-design data concurrency", () => {
       persisted.canvasFrames["frame-a"].x,
       persisted.canvasFrames["frame-b"].x,
     ]);
+  });
+
+  it("places a duplicate while other frames keep committing to the board", async () => {
+    let writes = 0;
+    mocks.state.competingCommit = () => {
+      const board = JSON.parse(mocks.state.row.data!);
+      board.canvasFrames["frame-b"].x = 600 + ++writes;
+      mocks.state.row.data = JSON.stringify(board);
+    };
+    const copy = { ...BASE_DATA.canvasFrames["frame-a"], x: 456 };
+    await action.run({
+      id: "design-1",
+      dataOperations: [
+        { op: "set", path: ["canvasFrames", "copy"], value: copy },
+      ],
+    } as never);
+
+    // oracle-change: placement must preserve the other frame's committed move.
+    expect(JSON.parse(mocks.state.row.data!).canvasFrames).toMatchObject({
+      "frame-b": { x: 601 },
+      copy,
+    });
   });
 
   it("CAS-retries explicit path operations so concurrent edits to different frame entries both persist", async () => {
