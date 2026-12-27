@@ -1071,7 +1071,9 @@ function AppSections({
       {products.map((product) => {
         const { id, name, app, outside, text, slides } = product;
         const shownAbove =
-          opening?.name === name ? (opening.clip ?? opening.shot) : undefined;
+          guide.slug !== "loom" && opening?.name === name
+            ? (opening.clip ?? opening.shot)
+            : undefined;
         const listed = app ?? outside;
         const item = app && storeItem(page, app.id);
         if (app && !item)

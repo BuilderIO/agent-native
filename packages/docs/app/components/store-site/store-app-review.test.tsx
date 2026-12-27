@@ -695,3 +695,18 @@ it.each(["lucidchart", "omnigraffle"])(
     );
   },
 );
+
+it("keeps the Clips recording first on Loom and shows a new view below the Darktable clip", async () => {
+  const loom = await servedPage("loom");
+  expect(
+    loom.querySelector("#option-clips figure img")?.getAttribute("src"),
+  ).toContain("clips-recording.png");
+  const lightroom = await servedPage("lightroom");
+  const gallery = lightroom.querySelector("#option-darktable figure");
+  expect(gallery?.querySelector("img")?.getAttribute("src")).toContain(
+    "mask-darktable.webp",
+  );
+  expect(gallery?.querySelector("button img")?.getAttribute("src")).toContain(
+    "darktable-compare-clip.webp",
+  );
+});
