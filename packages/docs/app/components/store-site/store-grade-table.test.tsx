@@ -609,7 +609,6 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["claude-code", "OpenCode", 10, 10, false],
     // oracle-change: Codex CLI saved one extra blank line in nine Linux projects and one Mac project.
     ["claude-code", "Codex CLI", 10, 10, false],
-    ["amplitude", "PostHog", 10, 10, true],
     ["chatgpt", "Open WebUI", 10, 10, true],
     ["chatgpt", "Gemini", 10, 10, true],
     ["sibelius", "MuseScore Studio", 8, 12, true],
@@ -653,9 +652,11 @@ it("shows separate file grades without changing Overall or file-only rankings", 
   const chats = fileGrade("chatgpt", "Open WebUI");
   assert(chats);
   expect(fileSample(chats)).toBe("10 of 10 chats, JSON import only");
-  const parser = fileGrade("amplitude", "PostHog");
-  assert(parser);
-  expect(fileSample(parser)).toBe("10 of 10 events, parser only");
+  // oracle-change: the parser-only sample was replaced by a real import, shown with no letter.
+  expect(fileGrade("amplitude", "PostHog")).toMatchObject({
+    passed: 0,
+    total: 0,
+  });
   expect(fileGrade("dbdiagram-io", "drawDB")).toMatchObject({
     passed: 2,
     total: 16,

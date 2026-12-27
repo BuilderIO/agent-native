@@ -78,7 +78,7 @@ export const posthog: AppGuide = {
         },
       ],
     },
-    body: "**Run both services side by side before you compare totals.** PostHog says it filters out bots by default while Amplitude doesn’t, so visitor counts can differ.",
+    body: "**Self-hosted PostHog took in our made-up Amplitude export.** All 10 events and all 5 users arrived, and all 248 property checks passed, dates included. Times were stored a few milliseconds late. Every event showed the importer’s own system version (12.0.0) as the visitor’s OS version, so OS version data is wrong after an import. We added the import worker by hand and used our own local file storage, so a standard install may behave differently. We didn’t test Amplitude’s direct API route, PostHog Cloud, groups or importing twice.\n\n**Run both services side by side before you compare totals.** PostHog says it filters out bots by default while Amplitude doesn’t, so visitor counts can differ.",
     evidence: {
       label: "PostHog’s guide to moving from Amplitude",
       href: "https://posthog.com/docs/migrate/migrate-from-amplitude",
@@ -87,7 +87,7 @@ export const posthog: AppGuide = {
   takeaway:
     "**Choose PostHog if engineers investigate problems in your signup flow.** They can check recordings, assign errors and try a fix with a feature flag.\n\nBefore switching, estimate the bill using the share of events tied to identified people.\n\n**Stay with Amplitude if the team already relies on its dashboards** and the free plan covers your needs. You can record more visits for free, and you won’t have to rebuild those charts.",
   feedback:
-    "We used the makers’ documentation for PostHog Cloud and Amplitude features, prices and migration limits. The replay and funnel pictures are captures from our own server running PostHog's demo project with sample data.\n\nUser feedback excludes bug trackers. Last updated December 2026.",
+    "We used the makers’ documentation for PostHog Cloud and Amplitude features, prices and migration limits. The Amplitude import result comes from a copy of PostHog we host ourselves. The replay and funnel pictures are captures from our own server running PostHog's demo project with sample data.\n\nUser feedback excludes bug trackers. Last updated December 2026.",
   original: "amplitude",
   studies: {},
   stories: [
