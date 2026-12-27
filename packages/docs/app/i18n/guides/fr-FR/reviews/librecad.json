@@ -53,8 +53,8 @@
       "t": "LibreCAD permet de dessiner des plans et des pièces en 2D, à échanger au format DXF et à imprimer en PDF à l’échelle. Découvrez comment les feuilles, les unités et le texte résistent à un aller-retour."
     },
     "rev:librecad:v.intro": {
-      "h": "a4598e0c4418",
-      "t": "LibreCAD vous permet de déplacer un mur, de mettre à jour ses dimensions et d’imprimer un plan à l’échelle. **Les feuilles auront-elles toujours le bon aspect** lorsque votre client rouvrira le dessin ?"
+      "h": "f4bbcf337f2c",
+      "t": "Vous déplacez un mur sur un plan et renvoyez le dessin à votre client. **Toutes les feuilles seront-elles encore là** quand il l’ouvrira dans AutoCAD ?"
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",

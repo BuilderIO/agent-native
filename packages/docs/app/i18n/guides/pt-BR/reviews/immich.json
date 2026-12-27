@@ -9,8 +9,8 @@
       "t": "Revisado em dezembro de 2026 · Immich hospedado por você"
     },
     "rev:immich:intro": {
-      "h": "cff2bc48af16",
-      "t": "O Immich permite guardar as fotos da sua família nos seus próprios discos. Quando toda a família usa o app, você também assume **a tarefa de manter os backups de todos funcionando**."
+      "h": "3c1cd0f25379",
+      "t": "Quando um computador faz backup dos celulares da família toda, **proteger os álbuns e os nomes** é tão importante quanto salvar as fotos."
     },
     "rev:immich:choice": {
       "h": "4d72c5faaeaa",
@@ -57,8 +57,8 @@
       "t": "A versão completa do Immich faz backup das fotos do celular em um servidor que você administra e permite encontrá-las por rosto ou descrição."
     },
     "rev:immich:v.intro": {
-      "h": "cff2bc48af16",
-      "t": "O Immich permite guardar as fotos da sua família nos seus próprios discos. Quando toda a família usa o app, você também assume **a tarefa de manter os backups de todos funcionando**."
+      "h": "3c1cd0f25379",
+      "t": "Quando um computador faz backup dos celulares da família toda, **proteger os álbuns e os nomes** é tão importante quanto salvar as fotos."
     },
     "rev:immich:v.good[0]": {
       "h": "75473c53afd9",

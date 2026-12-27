@@ -9,8 +9,8 @@
       "t": "**Onde suas fotos estarão quando seu laptop estiver desligado?** O Dropbox mantém uma cópia online depois que você as envia. O Nextcloud mantém uma no seu servidor, em casa ou com uma empresa de hospedagem. A documentação do Syncthing diz que seus dispositivos trocam arquivos entre si, então outro dispositivo precisa de uma cópia antes de você desligar."
     },
     "alt:dropbox:orig.intro": {
-      "h": "c91ae3e694de",
-      "t": "O Dropbox mantém uma cópia online para você alcançar seus arquivos mesmo quando seus computadores estão desligados."
+      "h": "d16cc973b72d",
+      "t": "**O Dropbox mantém uma cópia online** para você acessar seus arquivos mesmo quando seus computadores estão desligados."
     },
     "alt:dropbox:orig.good": {
       "h": "c72003860166",

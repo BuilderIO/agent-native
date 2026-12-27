@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar 是一款免费应用，可与您的 Google Calendar 配合使用。了解它适合哪些人、能查看和保留哪些数据，以及什么时候 Google Calendar 已经够用。"
     },
     "rev:calendar:v.intro": {
-      "h": "cbe9e0d73eac",
-      "t": "我们开发的 Agent-Native Calendar 可与您现有的 Google Calendar 搭配使用，并增加 Focus Blocks 等工具。Google 已为您提供免费的预约页面，那么**什么理由值得您打开第二款日历应用**？"
+      "h": "ecf142ba6cda",
+      "t": "Google 已经提供免费预约页面和手机应用，**什么理由值得你再打开一个日历**？我们将 Agent-Native Calendar 作为免费 alpha 版本提供，还加入了预约功能和 Focus Blocks 等可选模组。"
     },
     "rev:calendar:v.good[0]": {
       "h": "8a4d12d2d804",

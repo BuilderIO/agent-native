@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "8741affdf2f6",
-      "t": "Mehrere Coding-Agenten bedeuten mehrere Projektkopien, die Sie im Blick behalten müssen. **Kann eine kostenlose App jeder Aufgabe eine eigene Kopie geben, oder lohnt sich das reibungslose Mac-Setup den Preis?**"
+      "h": "863aa4df413e",
+      "t": "Conductor gibt jedem Coding-Agent eine eigene Kopie Ihres Projekts auf einem Mac. Wenn Sie zu einer kostenlosen Open-Source-Alternative wechseln, **können Sie den Ablauf mit einer Kopie pro Aufgabe beibehalten, ohne auf den Feinschliff zu verzichten?**"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",
       "t": "**T3 Code listet Unterhaltungen auf, Conductor und Emdash dagegen Aufgaben als Workspaces.** Conductor zeigt den Pull Request neben dem Chat an, damit Sie sehen, was vor dem Zusammenführen noch zu tun ist. In T3 Code rückt eine Unterhaltung wieder nach oben, wenn ein Agent eine Antwort braucht. Emdash gibt jeder Aufgabe eine eigene Projektkopie, mit den Änderungen und dem Pull Request im selben Fenster."
     },
     "alt:conductor:orig.intro": {
-      "h": "2b936133966d",
-      "t": "Conductor ist eine Mac-App, mit der Sie ein Team von Coding-Agenten einsetzen können, von der ersten Anfrage bis zum zusammengeführten Pull Request."
+      "h": "7f14c450eae9",
+      "t": "Conductor ist eine Mac-App, mit der Sie ein Team von Coding-Agents **von der ersten Anfrage bis zum zusammengeführten Pull Request** steuern können."
     },
     "alt:conductor:orig.slides[0].alt": {
       "h": "dcda10e11e49",

@@ -9,8 +9,8 @@
       "t": "评测于 2026 年 12 月 · GridCraft 0.20.0 · 与 Microsoft Excel for Mac 对比"
     },
     "rev:gridcraft:intro": {
-      "h": "c4303861e0e4",
-      "t": "GridCraft 是一款免费的电子表格编辑器，界面操作与 Excel 相似。如果您要分享销售报告，**总计数据和格式需要在返回 Excel 后保持不变**。"
+      "h": "8b133ce783fa",
+      "t": "同事用 Excel 打开你的销售报告时，**总计和格式还会保持一致吗**？"
     },
     "rev:gridcraft:launch": {
       "h": "f6562fb2c2d0",
@@ -65,8 +65,8 @@
       "t": "GridCraft 是一款免费的开源电子表格软件，界面布局和 XLSX 文件都与 Excel 相似。宏、Power Query 和共享工作簿是它与 Excel 的主要区别。"
     },
     "rev:gridcraft:v.intro": {
-      "h": "c4303861e0e4",
-      "t": "GridCraft 是一款免费的电子表格编辑器，界面操作与 Excel 相似。如果您要分享销售报告，**总计数据和格式需要在返回 Excel 后保持不变**。"
+      "h": "8b133ce783fa",
+      "t": "同事用 Excel 打开你的销售报告时，**总计和格式还会保持一致吗**？"
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",

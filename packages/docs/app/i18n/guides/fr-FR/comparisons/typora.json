@@ -9,8 +9,8 @@
       "t": "MarkText conserve l’affichage en page terminée de Typora. Sous Linux, la modification d’un titre dans MarkText a fait disparaître du texte dans un tableau qui n’avait pas été touché.\n\nZettlr a conservé le texte intact et propose des outils pour les citations et les chapitres. Dans Zettlr, certains tableaux ressemblaient encore à du code."
     },
     "alt:typora:orig.intro": {
-      "h": "7ad6c9caae52",
-      "t": "Typora est un éditeur Markdown payant où votre écriture prend sa forme finie pendant la saisie."
+      "h": "f52418527263",
+      "t": "Typora est un éditeur Markdown payant où **votre texte prend sa forme définitive au fil de la saisie**."
     },
     "alt:typora:orig.slides[0].alt": {
       "h": "4a71db8827be",

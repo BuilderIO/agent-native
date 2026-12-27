@@ -53,8 +53,8 @@
       "t": "PdfCraft ist ein kostenloser PDF-Editor zum Zusammenfügen von Dateien, Neuanordnen von Seiten und Ausfüllen von Formularen. Als wir ein Wort änderten, verschob sich das Layout. Außerdem blieb verborgener Text nach dem Schwärzen erhalten."
     },
     "rev:pdfcraft:v.intro": {
-      "h": "5977d1e925ac",
-      "t": "PdfCraft ist ein kostenloser Editor zum Zusammenstellen von PDFs und Ausfüllen von Formularen. Wenn Sie einen Namen schwärzen, **kann jemand ihn noch in der Datei finden**?"
+      "h": "e7024fa510b2",
+      "t": "Wenn Sie den Namen eines Kunden in einem PDF schwärzen, **kann ihn jemand trotzdem noch in der Datei finden**?"
     },
     "rev:pdfcraft:v.good[0]": {
       "h": "c331458b2852",

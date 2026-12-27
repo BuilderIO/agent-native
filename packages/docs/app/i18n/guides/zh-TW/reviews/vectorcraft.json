@@ -9,8 +9,8 @@
       "t": "2026 年 12 月評測 · Alpha"
     },
     "rev:vectorcraft:intro": {
-      "h": "9f1c120b98c4",
-      "t": "VectorCraft 是一款免費繪圖應用程式，適合製作標誌、圖示和字樣。客戶在 Illustrator 中開啟時，**有多少繪圖內容仍可編輯**？"
+      "h": "2a5e6e08b105",
+      "t": "在這裡製作標誌或海報後，客戶用 Illustrator 開啟時，**有多少圖稿仍可編輯**？alpha 版夠穩定，能用於付費工作嗎？"
     },
     "rev:vectorcraft:choice": {
       "h": "78f6cbfc41f2",
@@ -57,8 +57,8 @@
       "t": "VectorCraft 是一款免費的開源繪圖應用程式，介面配置、工具和快捷鍵都與 Illustrator 相似，適合製作標誌、圖示、海報和地圖。開發者表示它能開啟許多 .ai 檔案，但圖層和即時效果存回 .ai 時可能無法保留。"
     },
     "rev:vectorcraft:v.intro": {
-      "h": "9f1c120b98c4",
-      "t": "VectorCraft 是一款免費繪圖應用程式，適合製作標誌、圖示和字樣。客戶在 Illustrator 中開啟時，**有多少繪圖內容仍可編輯**？"
+      "h": "2a5e6e08b105",
+      "t": "在這裡製作標誌或海報後，客戶用 Illustrator 開啟時，**有多少圖稿仍可編輯**？alpha 版夠穩定，能用於付費工作嗎？"
     },
     "rev:vectorcraft:v.good[0]": {
       "h": "f6049793ac99",

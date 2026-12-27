@@ -53,8 +53,8 @@
       "t": "O Open Slide cria novas apresentações widescreen, manualmente no Agent-Native ou com Claude Code e Codex em um terminal, sem importar arquivos existentes do PowerPoint (.pptx)."
     },
     "rev:openslide:v.intro": {
-      "h": "c193c221e6c6",
-      "t": "O Open Slide é um editor de apresentações gratuito que permite criar uma apresentação manualmente ou com um agente de código. **Quanto um colega consegue editar no PowerPoint** quando você envia os slides?"
+      "h": "8f10aa00870d",
+      "t": "Você terminou seus slides, mas um colega precisa atualizá-los antes da apresentação. **Quanto ele consegue editar no PowerPoint**?"
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",

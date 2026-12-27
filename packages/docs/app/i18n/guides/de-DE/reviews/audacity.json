@@ -49,8 +49,8 @@
       "t": "Audacity eignet sich für alle, die Sprache aufnehmen und nachbearbeiten möchten, ohne weiter dafür zu bezahlen. Behalten Sie Audition, wenn Sie Dateien stapelweise verarbeiten oder Sessions austauschen."
     },
     "rev:audacity:v.intro": {
-      "h": "986e7e5eb714",
-      "t": "Audacity nimmt eine raue Sprachaufnahme, dämpft das Lüftergeräusch im Hintergrund und erstellt daraus eine MP3, alles kostenlos. Wenn Sie jeden Monat für Audition bezahlen, **kommt es mit Ihrer längsten Sendung und Ihrer lautesten Aufnahme zurecht?**"
+      "h": "1e6f2b06dabb",
+      "t": "Audacity nimmt eine rohe Sprachaufnahme, dämpft das Lüftergeräusch im Hintergrund und erstellt daraus eine MP3. Wenn Sie jeden Monat für Audition zahlen, **kommt es mit Ihrer längsten Sendung und Ihrer lautesten Aufnahme zurecht**?"
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",

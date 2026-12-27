@@ -9,8 +9,8 @@
       "t": "Évaluation en décembre 2026 · GridCraft 0.20.0 · Comparaison avec Microsoft Excel pour Mac"
     },
     "rev:gridcraft:intro": {
-      "h": "c4303861e0e4",
-      "t": "GridCraft est un éditeur de tableur gratuit avec des commandes familières d’Excel. Si vous partagez un rapport de ventes, **les totaux et la mise en forme doivent rester intacts lorsque le fichier est rouvert dans Excel**."
+      "h": "8b133ce783fa",
+      "t": "Quand un collègue ouvrira votre rapport de ventes dans Excel, **les totaux et la mise en forme seront-ils toujours identiques** ?"
     },
     "rev:gridcraft:launch": {
       "h": "f6562fb2c2d0",
@@ -65,8 +65,8 @@
       "t": "GridCraft est un tableur gratuit et open source qui reprend la présentation d’Excel et prend en charge les fichiers XLSX. Les macros, Power Query et les classeurs partagés sont des domaines où Excel se distingue."
     },
     "rev:gridcraft:v.intro": {
-      "h": "c4303861e0e4",
-      "t": "GridCraft est un éditeur de tableur gratuit avec des commandes familières d’Excel. Si vous partagez un rapport de ventes, **les totaux et la mise en forme doivent rester intacts lorsque le fichier est rouvert dans Excel**."
+      "h": "8b133ce783fa",
+      "t": "Quand un collègue ouvrira votre rapport de ventes dans Excel, **les totaux et la mise en forme seront-ils toujours identiques** ?"
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",

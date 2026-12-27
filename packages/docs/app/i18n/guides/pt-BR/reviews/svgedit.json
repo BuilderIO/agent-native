@@ -9,8 +9,8 @@
       "t": "Revisado em dezembro de 2026"
     },
     "rev:svgedit:intro": {
-      "h": "4048b5438a5b",
-      "t": "O SVG-Edit permite alterar um ícone no navegador ou editar o código diretamente. Até um pequeno ajuste pode exigir **preservar cada curva e sombra** ao redor da parte alterada."
+      "h": "aca4f6e826ce",
+      "t": "Ao corrigir uma cor ou um rótulo em um desenho, o restante vai **manter todas as curvas, fontes e sombras** quando voltar ao Illustrator ou for enviado a um desenvolvedor?"
     },
     "rev:svgedit:choice": {
       "h": "200eb27d1fd8",
@@ -57,8 +57,8 @@
       "t": "O SVG-Edit facilita ajustes rápidos em ícones e logotipos. Veja onde ele deixa a desejar para ilustrações originais, arquivos do Illustrator e impressão."
     },
     "rev:svgedit:v.intro": {
-      "h": "4048b5438a5b",
-      "t": "O SVG-Edit permite alterar um ícone no navegador ou editar o código diretamente. Até um pequeno ajuste pode exigir **preservar cada curva e sombra** ao redor da parte alterada."
+      "h": "aca4f6e826ce",
+      "t": "Ao corrigir uma cor ou um rótulo em um desenho, o restante vai **manter todas as curvas, fontes e sombras** quando voltar ao Illustrator ou for enviado a um desenvolvedor?"
     },
     "rev:svgedit:v.good[0]": {
       "h": "bacccf70c78d",

@@ -53,8 +53,8 @@
       "t": "drawDB ist ein kostenloser Open-Source-Datenbankdesigner, den Sie ohne Konto im Browser nutzen können. Kostenlose Diagramme bleiben in einem Browser, und die gemeinsame Bearbeitung in Echtzeit kostet extra."
     },
     "rev:drawdb:v.intro": {
-      "h": "321dc1af3336",
-      "t": "In drawDB können Sie eine Datenbank entwerfen, indem Sie Tabellen zeichnen oder DBML eingeben. **Was ändert sich, wenn ein Kollege das Diagramm mit Ihnen bearbeiten soll?**"
+      "h": "6d39d4f55021",
+      "t": "Sie haben eine Datenbank skizziert und ein Kollege möchte mit Ihnen daran arbeiten. **Was kostet es, dasselbe Diagramm gemeinsam zu bearbeiten?**"
     },
     "rev:drawdb:v.good[0]": {
       "h": "bd75aef4afa1",

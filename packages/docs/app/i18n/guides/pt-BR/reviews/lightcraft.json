@@ -9,8 +9,8 @@
       "t": "Analisado em dezembro de 2026 · Alpha"
     },
     "rev:lightcraft:intro": {
-      "h": "20267da31f2b",
-      "t": "O LightCraft é um editor gratuito para organizar e editar uma sessão de fotos em um computador. Migrar do Lightroom põe **a consistência das cores e as exportações em tamanho original** à prova."
+      "h": "c7115694f7b2",
+      "t": "Migrar um ensaio do Lightroom envolve mais do que abrir arquivos RAW. Você ainda precisa de **cores correspondentes e exportações em tamanho original** para o cliente."
     },
     "rev:lightcraft:choice": {
       "h": "47ad58cdca69",
@@ -57,8 +57,8 @@
       "t": "O LightCraft tem uma interface parecida com a do Lightroom. As exportações de arquivos RAW grandes travaram na versão web que testamos, então pausamos o Get por enquanto."
     },
     "rev:lightcraft:v.intro": {
-      "h": "20267da31f2b",
-      "t": "O LightCraft é um editor gratuito para organizar e editar uma sessão de fotos em um computador. Migrar do Lightroom põe **a consistência das cores e as exportações em tamanho original** à prova."
+      "h": "c7115694f7b2",
+      "t": "Migrar um ensaio do Lightroom envolve mais do que abrir arquivos RAW. Você ainda precisa de **cores correspondentes e exportações em tamanho original** para o cliente."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",

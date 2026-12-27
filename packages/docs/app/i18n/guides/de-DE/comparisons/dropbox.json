@@ -9,8 +9,8 @@
       "t": "**Wo werden Ihre Fotos sein, wenn Ihr Laptop aus ist?** Dropbox behält eine Online-Kopie, nachdem Sie sie hochgeladen haben. Nextcloud behält eine auf Ihrem Server, zu Hause oder bei einer Hosting-Firma. Syncthings Dokumentation sagt, Ihre Geräte tauschen Dateien miteinander aus, sodass ein anderes Gerät eine Kopie braucht, bevor Sie herunterfahren."
     },
     "alt:dropbox:orig.intro": {
-      "h": "c91ae3e694de",
-      "t": "Dropbox behält eine Kopie online, sodass Sie Ihre Dateien erreichen können, selbst wenn Ihre Computer aus sind."
+      "h": "d16cc973b72d",
+      "t": "**Dropbox speichert eine Kopie online**, damit Sie auch dann auf Ihre Dateien zugreifen können, wenn Ihre Computer ausgeschaltet sind."
     },
     "alt:dropbox:orig.good": {
       "h": "c72003860166",

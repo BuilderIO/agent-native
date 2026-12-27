@@ -9,8 +9,8 @@
       "t": "Évalué en décembre 2026"
     },
     "rev:openpencil:intro": {
-      "h": "8ff9cbc625f0",
-      "t": "OpenPencil vous permet de modifier un fichier Figma local sans compte. Si vous changez un titre, **qu’est-ce qui change d’autre quand le fichier retourne dans Figma ?**"
+      "h": "268ac90efe6d",
+      "t": "Vous devez seulement modifier un titre. **Qu’est-ce qui changera d’autre** quand le fichier retournera dans Figma ?"
     },
     "rev:openpencil:choice": {
       "h": "476a80ef216b",
@@ -57,8 +57,8 @@
       "t": "OpenPencil vous permet de modifier gratuitement des fichiers Figma locaux. Découvrez comment il gère les changements de design et ce qui vous manquera : les prototypes, les plugins et les bibliothèques d’équipe."
     },
     "rev:openpencil:v.intro": {
-      "h": "8ff9cbc625f0",
-      "t": "OpenPencil vous permet de modifier un fichier Figma local sans compte. Si vous changez un titre, **qu’est-ce qui change d’autre quand le fichier retourne dans Figma ?**"
+      "h": "268ac90efe6d",
+      "t": "Vous devez seulement modifier un titre. **Qu’est-ce qui changera d’autre** quand le fichier retournera dans Figma ?"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",

@@ -53,8 +53,8 @@
       "t": "DeckCraft 是免費的開源簡報編輯器，適合自己製作簡報。分頁、縮圖和講者備忘稿的位置都和 PowerPoint 一樣。簡報中的影片和複雜動畫需要事先排練，而網頁版無法使用安裝在電腦上的字型。"
     },
     "rev:deckcraft:v.intro": {
-      "h": "f884b7ce5010",
-      "t": "DeckCraft 在免費的簡報編輯器中提供您熟悉的 PowerPoint 工具。公司的簡報在您用來播放的電腦上，**能保留自訂字體和動畫嗎**？"
+      "h": "b9132366bdb7",
+      "t": "在 DeckCraft 中播放簡報時，您的 PowerPoint 簡報能否**保留自訂字型和動畫**？"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",

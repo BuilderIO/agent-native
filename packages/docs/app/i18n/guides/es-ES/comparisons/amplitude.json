@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "802b02c7ca9b",
-      "t": "**Cuando disminuyen los registros, ¿cuál le ayuda a averiguar si un error ha supuesto un obstáculo?** PostHog y Umami cuentan las visitas y cobran por ellas de formas distintas."
+      "h": "dce77cf374c8",
+      "t": "Cuando bajan los registros en Amplitude, puede ver en qué punto se fueron los usuarios, pero los gráficos guardados y los precios pueden encarecerse rápido. **¿Pueden PostHog o Umami ayudarle a detectar la caída y el error que la provoca por menos dinero?**"
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
       "t": "Amplitude y PostHog muestran cómo pasar de un gráfico de registros a una visita grabada. **Amplitude puede mostrarte en qué paso se perdió más gente,** y PostHog agrupa los errores en incidencias que tus ingenieros pueden recoger. Umami también tiene embudos, gráficos de retención y grabaciones, y puedes guardarlos todos en tu propio servidor."
     },
     "alt:amplitude:orig.intro": {
-      "h": "00317225f1c3",
-      "t": "Amplitude es un servicio de analítica de producto para equipos que quieren saber qué hace la gente antes de registrarse, quedarse o irse."
+      "h": "334c105cf495",
+      "t": "Amplitude es un servicio de analítica de producto para **seguir lo que hacen los usuarios antes de registrarse, quedarse o irse**."
     },
     "alt:amplitude:orig.rev.intro": {
       "h": "8836905e2cf1",

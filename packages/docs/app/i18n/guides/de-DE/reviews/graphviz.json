@@ -53,8 +53,8 @@
       "t": "Graphviz Online ist eine kostenlose Webseite, die aus einer eingegebenen Liste eine Verbindungenkarte erstellt. Bei Grundrissen, Wireframes und manuell platzierten Beschriftungen zeigt sich der Unterschied zu OmniGraffle."
     },
     "rev:graphviz:v.intro": {
-      "h": "69ffd56af7f8",
-      "t": "Geben Sie Graphviz Online eine Verbindungsliste, und das Netzwerk wird für Sie gezeichnet. Die Herausforderung ist, **alle Strecken gut lesbar zu halten**, wenn die Linien immer zahlreicher werden."
+      "h": "9a86a661e99f",
+      "t": "Eine Karte mit Flugrouten kann schnell zu einem Liniengewirr werden. Die Herausforderung besteht darin, **einer Route über die Karte zu folgen**, wenn Graphviz die Position jeder Stadt festlegt."
     },
     "rev:graphviz:v.good[0]": {
       "h": "6be4e98da184",

@@ -9,8 +9,8 @@
       "t": "Überprüft im Dezember 2026"
     },
     "rev:openpencil:intro": {
-      "h": "8ff9cbc625f0",
-      "t": "Mit OpenPencil können Sie eine lokale Figma-Datei ohne Konto bearbeiten. Wenn Sie eine Überschrift ändern, **was ändert sich sonst noch, wenn die Datei zurück zu Figma geht?**"
+      "h": "268ac90efe6d",
+      "t": "Sie müssen nur eine Überschrift ändern. **Was ändert sich sonst noch**, wenn die Datei wieder in Figma geöffnet wird?"
     },
     "rev:openpencil:choice": {
       "h": "476a80ef216b",
@@ -57,8 +57,8 @@
       "t": "Mit OpenPencil können Sie lokale Figma-Dateien kostenlos bearbeiten. Erfahren Sie, wie es mit Designänderungen umgeht und was Ihnen bei Prototypen, Plugins und Teambibliotheken fehlt."
     },
     "rev:openpencil:v.intro": {
-      "h": "8ff9cbc625f0",
-      "t": "Mit OpenPencil können Sie eine lokale Figma-Datei ohne Konto bearbeiten. Wenn Sie eine Überschrift ändern, **was ändert sich sonst noch, wenn die Datei zurück zu Figma geht?**"
+      "h": "268ac90efe6d",
+      "t": "Sie müssen nur eine Überschrift ändern. **Was ändert sich sonst noch**, wenn die Datei wieder in Figma geöffnet wird?"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
