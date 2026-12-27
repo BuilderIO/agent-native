@@ -423,7 +423,10 @@ export function AppDetail({ app }: { app: App }) {
   const editorial = locale === "en-US" ? appDescriptions[app.id] : undefined;
   const highlights =
     (editorial && appHighlights[app.id]) ?? listing?.features.slice(0, 3);
-  const alternative = (editorial || customIntro) && listing?.alternative;
+  const alternative =
+    (editorial || customIntro) && !notPlainlyOpenSource.has(app.id)
+      ? listing?.alternative
+      : undefined;
   const intro = alternative || comparison ? summary : undefined;
   const description =
     editorial ??
@@ -455,7 +458,7 @@ export function AppDetail({ app }: { app: App }) {
                     {app.name}
                   </h1>
                   <p className="m-0 mt-1 text-lg leading-snug text-[var(--b-text-secondary)]">
-                    {alternative && !notPlainlyOpenSource.has(app.id)
+                    {alternative
                       ? t("store.freeAlternative", {
                           defaultValue:
                             "Free, open-source alternative to {{product}}",
