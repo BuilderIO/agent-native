@@ -209,7 +209,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "Concat opens our ten-minute test edit and jumps to all eight points we check. We haven’t finished testing its import and export, so there’s no speed grade yet.",
+        sentence:
+          "Concat opens our ten-minute test edit and jumps to all eight points we check. We haven’t finished testing its import and export, so there’s no speed grade yet.",
         status: "Not compared",
       },
       "User feedback": {
@@ -1816,7 +1817,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "CapCut has a speed grade in our CapCut comparison. Concat wasn’t in that test, and we haven’t finished testing it, so we don’t compare their speed here yet.",
+        sentence:
+          "CapCut has a speed grade in our CapCut comparison. Concat wasn’t in that test, and we haven’t finished testing it, so we don’t compare their speed here yet.",
         status: "Not compared",
       },
     },
@@ -1827,7 +1829,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "Concat opens our ten-minute test edit and jumps to all eight points we check. We haven’t finished testing its import and export, so there’s no speed grade yet.",
+        sentence:
+          "Concat opens our ten-minute test edit and jumps to all eight points we check. We haven’t finished testing its import and export, so there’s no speed grade yet.",
         status: "Not compared",
       },
       "User feedback": {

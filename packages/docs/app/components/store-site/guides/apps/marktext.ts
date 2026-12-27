@@ -9,7 +9,7 @@ export const marktext: AppGuide = {
   description:
     "MarkText is a free, open-source Markdown editor that formats your writing in place, like Typora. It suits simple notes, but check tables before you save, and its Mac download is rejected by Mac checks.",
   intro:
-    "MarkText is a free Markdown editor that works much like Typora, for people who want that clean-page writing without paying. It is being updated again after a four-year gap.",
+    "MarkText is a free Markdown editor that works much like Typora, for people who want **that clean-page writing without paying**. It is being updated again after a four-year gap.",
   verdict: {
     intro:
       "MarkText is free and shows your Markdown as a finished page while you write, much like Typora. Before you open your own notes in it, **find out what it can do to a wide table**.",
