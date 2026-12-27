@@ -90,6 +90,10 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/substance-3d-designer/medieval-wall-material-maker.webp",
           alt: "A brick and timber wall in Material Maker, with connected blocks in the middle, the pattern as a flat image and the finished wall on a cube",
         },
+        {
+          src: "/store-preview/guides/substance-3d-designer/material-maker-wood.webp",
+          alt: "Material Maker 1.8 building a wood material, with Warp and Blend blocks connected in the middle, the block library on the left, and the wood grain on a rounded cube in the 3D preview at the bottom right",
+        },
       ],
       review: {
         intro:
