@@ -215,7 +215,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
     },
     chartdb: {
       intro:
-        "ChartDB is an open-source diagram editor for people who **start from SQL and want to export SQL again**. Check imported DBML carefully.",
+        "ChartDB is an open-source diagram editor for people who **start from SQL and want to export SQL again**.",
       slides: [
         {
           src: "/store-preview/guides/dbdiagram-io/diagram-chartdb.webp",

@@ -112,7 +112,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**The menus can get in the way.** One user had trouble finding the right tools and asked Claude to make changes through PostHog’s MCP connection.",
-          "**A limit can leave holes in your charts.** PostHog says it drops data over your spending limit after a short grace period. Check how much you collect before you set it.",
+          "**A limit can leave holes in your charts.** PostHog says it drops data over your spending limit after a short grace period.",
           "**Hosting it yourself takes work.** PostHog says it offers no paid support for the version you run yourself. One team switched to the cloud service after trying to run its own copy.",
         ],
         quotes: [
