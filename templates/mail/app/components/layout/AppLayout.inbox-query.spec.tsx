@@ -437,9 +437,11 @@ describe("AppLayout and InboxPage inbox query deduplication", () => {
         queryClient.getQueryData<ListInboxThreadsResult>(resolvedKey)?.items,
       ).toHaveLength(1),
     );
-    expect(
-      queryClient.getQueriesData({ queryKey: INBOX_THREADS_QUERY_KEY }),
-    ).toHaveLength(1);
+    await waitFor(() =>
+      expect(
+        queryClient.getQueriesData({ queryKey: INBOX_THREADS_QUERY_KEY }),
+      ).toHaveLength(1),
+    );
 
     const mutationId = removeInboxThreadsOptimistic(
       queryClient,
