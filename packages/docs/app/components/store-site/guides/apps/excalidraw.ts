@@ -20,7 +20,7 @@ export const excalidraw: AppGuide = {
     "**Choose Excalidraw for a quick sketch.** Miro has more tools for running a workshop and tracking the work afterward.",
   verdict: {
     intro:
-      "Excalidraw gives your guests a shared whiteboard to sketch on. When the meeting ends, **how do you keep the drawing editable** for next week?",
+      "When today’s whiteboard session ends, **how do you keep the sketch editable** so your team can pick up where it left off next week?",
     good: [
       "**Start from an outline.** Convert a short Mermaid flowchart into shapes you can edit.",
       "**Highlight one decision.** Change a single box’s color and outline without restyling the whole diagram.",
