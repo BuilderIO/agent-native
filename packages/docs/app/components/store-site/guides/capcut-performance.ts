@@ -26,7 +26,8 @@ const concatRounds = (leftOut: number[], ms: number[]) => ({
 
 export const capcutTrial: Trial = {
   fullGroup: true,
-  pairedGradeNotice: capcutNote + " " + shotcutNote + " " + concatNote,
+  pairedGradeNotice:
+    capcutNote + " " + shotcutNote + " " + concatNote + " " + filmcraftNote,
   gradeNotes: {
     CapCut: capcutNote,
     Shotcut: shotcutNote,
