@@ -240,14 +240,6 @@
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
     },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "Wir bereiteten einen Test mit 5,000 erfundenen Ereignissen für beide Apps vor, aber er stoppte in Google Calendar, bevor wir den ersten Vorgang timen konnten. Wir haben also noch keine Zeiten zum Vergleichen."
-    },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
       "h": "bbe21f821464",
       "t": "Noch keine öffentlichen Bewertungen."
@@ -265,8 +257,8 @@
       "t": "Nicht bewertet"
     },
     "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "Wir bereiteten einen Test mit 5,000 erfundenen Ereignissen für beide Apps vor, aber er stoppte in Google Calendar, bevor wir den ersten Vorgang timen konnten. Wir haben also noch keine Zeiten zum Vergleichen."
+      "h": "e88512fa32cb",
+      "t": "Wir haben Agent-Native Calendar und Thunderbird lokal zeitgemessen. Einen separaten Test mit Google Calendar haben wir noch nicht abgeschlossen."
     },
     "gr:reviews/calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
@@ -495,6 +487,10 @@
     "rev:calendar:slides[0].alt": {
       "h": "9756b198f78b",
       "t": "Die Wochenansicht von Agent-Native Calendar mit zwei Zeitzonen neben drei Terminen, Studio planning, Review new concepts und Design workshop"
+    },
+    "rev:calendar:perf": {
+      "h": "11bfc4a7edf4",
+      "t": "**Agent-Native Calendar importierte 5,000 Termine in 1.2 Sekunden. Thunderbird brauchte fast drei Minuten.** Das Blättern durch fünf Monate war in Agent-Native Calendar ebenfalls schneller. Thunderbird fand fünf Termine ein wenig schneller."
     }
   }
 }

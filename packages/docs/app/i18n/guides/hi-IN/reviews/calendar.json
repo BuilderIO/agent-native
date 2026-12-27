@@ -240,14 +240,6 @@
       "h": "f83d298e6751",
       "t": "ग्रेड नहीं दिया गया"
     },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "हमने दोनों ऐप्स के लिए 5,000 मनगढंत इवेंट्स के साथ एक परीक्षण तैयार किया, लेकिन यह Google Calendar में पहले काम का समय मापने से पहले रुक गया। इसलिए हमारे पास अभी तुलना करने के लिए समय नहीं हैं।"
-    },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "जाँच नहीं की गई"
-    },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
       "h": "bbe21f821464",
       "t": "अभी तक कोई सार्वजनिक समीक्षा नहीं है।"
@@ -265,8 +257,8 @@
       "t": "ग्रेड नहीं दिया गया"
     },
     "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "हमने दोनों ऐप्स के लिए 5,000 मनगढंत इवेंट्स के साथ एक परीक्षण तैयार किया, लेकिन यह Google Calendar में पहले काम का समय मापने से पहले रुक गया। इसलिए हमारे पास अभी तुलना करने के लिए समय नहीं हैं।"
+      "h": "e88512fa32cb",
+      "t": "हमने Agent-Native Calendar और Thunderbird का समय स्थानीय रूप से मापा। हमने Google Calendar के साथ अलग से कोई परीक्षण पूरा नहीं किया है।"
     },
     "gr:reviews/calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
@@ -495,6 +487,10 @@
     "rev:calendar:slides[0].alt": {
       "h": "9756b198f78b",
       "t": "Agent-Native Calendar का सप्ताह दृश्य, जिसमें दो समय क्षेत्र और बगल में तीन इवेंट हैं: Studio planning, Review new concepts और Design workshop"
+    },
+    "rev:calendar:perf": {
+      "h": "11bfc4a7edf4",
+      "t": "**Agent-Native Calendar ने 5,000 इवेंट 1.2 सेकंड में इम्पोर्ट किए। Thunderbird को लगभग तीन मिनट लगे।** पाँच महीनों में घूमना भी Agent-Native Calendar में ज़्यादा तेज़ था। Thunderbird ने पाँच इवेंट थोड़ा तेज़ी से खोजे।"
     }
   }
 }

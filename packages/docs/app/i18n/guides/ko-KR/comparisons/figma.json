@@ -261,12 +261,12 @@
       "t": "Lumen 뮤직 플레이어의 라이브러리 및 설정 화면 옆에 앨범 커버가 선택된 채로 있는 OpenPencil"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기를 클릭하면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 실행 취소하면 주황색이 다시 나타납니다."
+      "h": "48e74ea314de",
+      "t": "OpenPencil의 Summit Pass 카드입니다. 산호색 EARLY ACCESS 배지 채우기가 색상 선택기에서 로열 블루 #4AB7FF로 드래그된 뒤 다시 산호색으로 되돌려집니다."
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil의 가상의 Weekend 페리 카드입니다. 주황색 Boarding 배지와 레이블이 Book seats 버튼을 지나 오른쪽으로 끌려간 뒤 시작 위치로 돌아옵니다."
+      "h": "212912dea7d4",
+      "t": "OpenPencil의 Summit Pass 카드입니다. 산호색 EARLY ACCESS 배지가 오른쪽으로 드래그된 뒤 원래 자리로 돌아갑니다."
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -793,8 +793,8 @@
       "t": "FigCraft에서 가상의 페리 카드 시안의 자동 레이아웃 간격을 조정합니다."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기를 클릭하면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 실행 취소하면 주황색이 다시 나타납니다."
+      "h": "48e74ea314de",
+      "t": "OpenPencil의 Summit Pass 카드입니다. 산호색 EARLY ACCESS 배지 채우기가 색상 선택기에서 로열 블루 #4AB7FF로 드래그된 뒤 다시 산호색으로 되돌려집니다."
     },
     "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
@@ -805,8 +805,8 @@
       "t": "Designers Italia"
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil의 가상의 Weekend 페리 카드입니다. 주황색 Boarding 배지와 레이블이 Book seats 버튼을 지나 오른쪽으로 끌려간 뒤 시작 위치로 돌아옵니다."
+      "h": "212912dea7d4",
+      "t": "OpenPencil의 Summit Pass 카드입니다. 산호색 EARLY ACCESS 배지가 오른쪽으로 드래그된 뒤 원래 자리로 돌아갑니다."
     },
     "alt:figma:app:openpencil.slides[4].alt": {
       "h": "6072f982b94c",

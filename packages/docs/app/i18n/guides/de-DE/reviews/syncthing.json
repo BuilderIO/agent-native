@@ -89,12 +89,12 @@
       "t": "**Konfliktbehaftete Änderungen erfordern Nacharbeit.** Ändern Sie dieselbe Notiz auf zwei Geräten, bevor sie synchronisiert werden, haben Sie möglicherweise zwei Kopien, die Sie manuell abgleichen müssen."
     },
     "rev:syncthing:slides[0].alt": {
-      "h": "eab88e577b33",
-      "t": "In Syncthing 2.2.0 auf einem Mac wird ein Beispielordner namens Harbor notes angezeigt. Er wird geöffnet, um seine Details zu zeigen, und anschließend aus Syncthing entfernt."
+      "h": "fc11a7c35c5c",
+      "t": "Syncthing 2.2.0 auf Studio Mac. Die Karte für den Ordner Studio Archive erweitert sich und zeigt ihre Details, dann klappt sie wieder zusammen."
     },
     "rev:syncthing:slides[0].clip.alt": {
-      "h": "eab88e577b33",
-      "t": "In Syncthing 2.2.0 auf einem Mac wird ein Beispielordner namens Harbor notes angezeigt. Er wird geöffnet, um seine Details zu zeigen, und anschließend aus Syncthing entfernt."
+      "h": "fc11a7c35c5c",
+      "t": "Syncthing 2.2.0 auf Studio Mac. Die Karte für den Ordner Studio Archive erweitert sich und zeigt ihre Details, dann klappt sie wieder zusammen."
     },
     "rev:syncthing:slides[1].alt": {
       "h": "8551677208a8",

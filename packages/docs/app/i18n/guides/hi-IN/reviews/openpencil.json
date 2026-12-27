@@ -93,8 +93,8 @@
       "t": "IT-Wallet में हेडिंग के नीचे चुना गया टेक्स्ट। OpenPencil चेतावनी देता है कि पांच फ़ॉन्ट फ़ेस अनुपलब्ध हैं या बदल दिए गए हैं।"
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil में एक काल्पनिक Weekend फ़ेरी कार्ड। नारंगी Boarding बैज को चुनने और Fill के बगल में प्लस पर क्लिक करने से एक ग्रे फ़िल जुड़ जाता है जो नारंगी रंग को ढक देता है। Edit मेनू में Undo करने से नारंगी रंग वापस आ जाता है।"
+      "h": "48e74ea314de",
+      "t": "OpenPencil में Summit Pass कार्ड। कोरल EARLY ACCESS बैज फिल को रंग पिकर में रॉयल ब्लू #4AB7FF तक खींचा जाता है, फिर undo करके वापस कोरल किया जाता है।"
     },
     "rev:openpencil:perf": {
       "h": "1d3d3bcddf69",
@@ -521,8 +521,8 @@
       "t": "Designers Italia द्वारा IT-Wallet"
     },
     "rev:openpencil:slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil में एक काल्पनिक Weekend फ़ेरी कार्ड। नारंगी Boarding बैज को चुनने और Fill के बगल में प्लस पर क्लिक करने से एक ग्रे फ़िल जुड़ जाता है जो नारंगी रंग को ढक देता है। Edit मेनू में Undo करने से नारंगी रंग वापस आ जाता है।"
+      "h": "48e74ea314de",
+      "t": "OpenPencil में Summit Pass कार्ड। कोरल EARLY ACCESS बैज फिल को रंग पिकर में रॉयल ब्लू #4AB7FF तक खींचा जाता है, फिर undo करके वापस कोरल किया जाता है।"
     },
     "rev:openpencil:slides[2].alt": {
       "h": "128fbccdb97e",

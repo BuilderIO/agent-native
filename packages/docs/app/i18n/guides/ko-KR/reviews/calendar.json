@@ -240,14 +240,6 @@
       "h": "f83d298e6751",
       "t": "등급 미산정"
     },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "두 앱 모두를 위해 만들어낸 이벤트 5,000개로 테스트를 준비했지만, 첫 작업을 측정할 수 있기 전에 Google Calendar에서 중단됐습니다. 그래서 아직 비교할 시간이 없습니다."
-    },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
       "h": "bbe21f821464",
       "t": "아직 공개 리뷰가 없습니다."
@@ -265,8 +257,8 @@
       "t": "등급 미산정"
     },
     "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "두 앱 모두를 위해 만들어낸 이벤트 5,000개로 테스트를 준비했지만, 첫 작업을 측정할 수 있기 전에 Google Calendar에서 중단됐습니다. 그래서 아직 비교할 시간이 없습니다."
+      "h": "e88512fa32cb",
+      "t": "Agent-Native Calendar와 Thunderbird를 로컬로 테스트했습니다. Google Calendar와의 별도 테스트는 아직 마치지 못했습니다."
     },
     "gr:reviews/calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
@@ -495,6 +487,10 @@
     "rev:calendar:slides[0].alt": {
       "h": "9756b198f78b",
       "t": "시간대 두 개가 나란히 있고 Studio planning, Review new concepts, Design workshop 일정 세 개가 있는 Agent-Native Calendar의 주간 보기"
+    },
+    "rev:calendar:perf": {
+      "h": "11bfc4a7edf4",
+      "t": "**Agent-Native Calendar는 5,000개 일정을 1.2초에 가져왔습니다. Thunderbird는 거의 3분이 걸렸습니다.** 5개월을 이동하는 것도 Agent-Native Calendar가 더 빨랐습니다. Thunderbird가 일정 5개를 찾는 것은 조금 더 빨랐습니다."
     }
   }
 }

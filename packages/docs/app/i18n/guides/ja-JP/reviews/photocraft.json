@@ -89,12 +89,12 @@
       "t": "赤い調整レイヤーを非表示にしたPhotoCraftのBug Nebula"
     },
     "rev:photocraft:slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraftで開いた架空の港の風景と、明るさ・コントラスト調整レイヤー。明るさを0から64に動かすと画像が明るくなり、0に戻すと元の状態に戻ります。"
+      "h": "c9601c587c8c",
+      "t": "PhotoCraft の Heceta Head 灯台の写真です。Color & Tone の Brightness スライダーが 0% から +69% までドラッグされ、その後 0% に戻されます。"
     },
     "rev:photocraft:slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraftで開いた架空の港の風景と、明るさ・コントラスト調整レイヤー。明るさを0から64に動かすと画像が明るくなり、0に戻すと元の状態に戻ります。"
+      "h": "c9601c587c8c",
+      "t": "PhotoCraft の Heceta Head 灯台の写真です。Color & Tone の Brightness スライダーが 0% から +69% までドラッグされ、その後 0% に戻されます。"
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",

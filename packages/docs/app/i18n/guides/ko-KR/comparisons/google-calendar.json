@@ -456,14 +456,6 @@
       "h": "f83d298e6751",
       "t": "등급 미산정"
     },
-    "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "두 앱 모두 가상의 이벤트 5,000개 테스트를 준비했지만, 첫 작업을 측정하기 전에 Google Calendar에서 멈췄습니다. 그래서 비교할 시간이 아직 없습니다."
-    },
-    "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
       "h": "bbe21f821464",
       "t": "아직 공개 리뷰가 없습니다."
@@ -481,18 +473,10 @@
       "t": "등급 미산정"
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "두 앱 모두 가상의 이벤트 5,000개 테스트를 준비했지만, 첫 작업을 측정하기 전에 Google Calendar에서 멈췄습니다. 그래서 비교할 시간이 아직 없습니다."
+      "h": "e88512fa32cb",
+      "t": "Agent-Native Calendar와 Thunderbird를 로컬로 테스트했습니다. Google Calendar와의 별도 테스트는 아직 마치지 못했습니다."
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
-    "gr:alternatives/google-calendar:Thunderbird:Performance.s": {
-      "h": "61eeb63d42b2",
-      "t": "Thunderbird는 Linux에서만 사용해 봐서 Mac의 Google Calendar와 공정하게 비교할 수 없었습니다."
-    },
-    "gr:alternatives/google-calendar:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
@@ -511,6 +495,46 @@
     "orig:google-calendar:win.alt": {
       "h": "bb6cfa61100d",
       "t": "스튜디오 기획부터 금요일 마무리까지, 일주일 동안의 일정 다섯 개를 보여주는 Google Calendar"
+    },
+    "orig:google-calendar:perf.summary": {
+      "h": "11bfc4a7edf4",
+      "t": "**Agent-Native Calendar는 5,000개 일정을 1.2초에 가져왔습니다. Thunderbird는 거의 3분이 걸렸습니다.** 5개월을 이동하는 것도 Agent-Native Calendar가 더 빨랐습니다. Thunderbird가 일정 5개를 찾는 것은 조금 더 빨랐습니다."
+    },
+    "orig:google-calendar:perf.scope": {
+      "h": "6190e6b76186",
+      "t": "작업당 세 라운드 · Mac 한 대 · 2026년 12월 27일"
+    },
+    "orig:google-calendar:perf.method": {
+      "h": "a48a41fa4de1",
+      "t": "두 앱을 Mac 한 대에서 로컬로 실행하며 먼저 실행하는 앱을 번갈아 바꿨습니다. 동일한 가상의 일정 5,000개를 사용했습니다. Agent-Native Calendar는 파일당 최대 250개 일정까지 받으므로 파일 20개를 함께 넣었습니다. Thunderbird는 5,000개가 모두 들어간 파일 하나를 사용했습니다. 타이밍을 재기 전에 파일을 선택했고 가져오기를 확인하는 첫 화면이 나타나는 시점에서 멈췄습니다.\n\n두 앱 모두에서 월 변경이나 검색은 1초 미만이 걸렸습니다. 다섯 번의 월 변경과 따로 다섯 번의 알려진 일정 검색에 걸린 대기 시간을 합산했습니다. 작업 사이 간격은 제외했습니다. 각 대기는 결과를 읽을 수 있게 되는 시점에서 끝났습니다. Agent-Native Calendar는 약 16밀리초마다, Thunderbird는 약 200밀리초에서 470밀리초마다 캡처했으므로 작은 차이는 확실성이 덜합니다. Google Calendar는 이 비교에 포함되지 않았습니다."
+    },
+    "orig:google-calendar:perf.limits": {
+      "h": "57480eba1251",
+      "t": "이 결과는 Agent-Native Calendar의 로컬 에디션과 Thunderbird 캘린더를 대상으로 합니다. Google Calendar, 호스팅되는 Agent-Native Calendar, 이메일은 측정하지 않았습니다."
+    },
+    "orig:google-calendar:perf.evidence": {
+      "h": "3632e009b46c",
+      "t": "세 라운드 전체와 타이밍을 재는 방법을 보기"
+    },
+    "cmp:google-calendar:trial.scope": {
+      "h": "6190e6b76186",
+      "t": "작업당 세 라운드 · Mac 한 대 · 2026년 12월 27일"
+    },
+    "cmp:google-calendar:trial.summary": {
+      "h": "11bfc4a7edf4",
+      "t": "**Agent-Native Calendar는 5,000개 일정을 1.2초에 가져왔습니다. Thunderbird는 거의 3분이 걸렸습니다.** 5개월을 이동하는 것도 Agent-Native Calendar가 더 빨랐습니다. Thunderbird가 일정 5개를 찾는 것은 조금 더 빨랐습니다."
+    },
+    "cmp:google-calendar:trial.method": {
+      "h": "a48a41fa4de1",
+      "t": "두 앱을 Mac 한 대에서 로컬로 실행하며 먼저 실행하는 앱을 번갈아 바꿨습니다. 동일한 가상의 일정 5,000개를 사용했습니다. Agent-Native Calendar는 파일당 최대 250개 일정까지 받으므로 파일 20개를 함께 넣었습니다. Thunderbird는 5,000개가 모두 들어간 파일 하나를 사용했습니다. 타이밍을 재기 전에 파일을 선택했고 가져오기를 확인하는 첫 화면이 나타나는 시점에서 멈췄습니다.\n\n두 앱 모두에서 월 변경이나 검색은 1초 미만이 걸렸습니다. 다섯 번의 월 변경과 따로 다섯 번의 알려진 일정 검색에 걸린 대기 시간을 합산했습니다. 작업 사이 간격은 제외했습니다. 각 대기는 결과를 읽을 수 있게 되는 시점에서 끝났습니다. Agent-Native Calendar는 약 16밀리초마다, Thunderbird는 약 200밀리초에서 470밀리초마다 캡처했으므로 작은 차이는 확실성이 덜합니다. Google Calendar는 이 비교에 포함되지 않았습니다."
+    },
+    "cmp:google-calendar:trial.gn[Agent-Native Calendar]": {
+      "h": "fba5d7f0c18e",
+      "t": "Agent-Native Calendar를 Thunderbird와 같은 Mac에서 로컬로 실행했습니다. Google Calendar와 호스팅 버전은 이 테스트에 포함되지 않았습니다."
+    },
+    "cmp:google-calendar:trial.gn[Thunderbird]": {
+      "h": "36b8afe0db88",
+      "t": "Thunderbird 캘린더와 Agent-Native Calendar를 비교해 시간을 쟀습니다. Thunderbird 메일의 결과는 별도 테스트에서 가져온 것입니다."
     }
   }
 }
