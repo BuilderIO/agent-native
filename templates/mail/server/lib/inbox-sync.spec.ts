@@ -3605,4 +3605,68 @@ describe("syncInboxAccount — managed workspace grant", () => {
     expect(upserted).toHaveLength(1);
     expect(upserted[0].fromEmail).toBe("ext@example.com");
   });
+
+  it("starts gmailListThreads in parallel with gmailGetProfile on initial sync", async () => {
+    currentRow = baseRow({
+      historyId: null,
+      fullSyncHistoryId: null,
+      fullSyncPageToken: null,
+      labels: null,
+      labelsUpdatedAt: null,
+    });
+    let releaseProfile!: () => void;
+    mocks.gmailGetProfile.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          releaseProfile = () => resolve({ historyId: "9001" });
+        }),
+    );
+    mocks.gmailListThreads.mockResolvedValueOnce({
+      threads: [],
+      nextPageToken: undefined,
+    });
+
+    const pending = syncInboxAccount(OWNER, ACCOUNT, { budgetMs: 5_000 });
+    await vi.waitFor(() => {
+      expect(mocks.gmailGetProfile).toHaveBeenCalledTimes(1);
+      expect(mocks.gmailListThreads).toHaveBeenCalledTimes(1);
+    });
+
+    releaseProfile();
+    const result = await pending;
+    expect(result.state).toBe("ready");
+    expect(currentRow.historyId).toBe("9001");
+  });
+
+  it("starts gmailListHistory in parallel with stale gmailListLabels during steady-state sync", async () => {
+    currentRow = baseRow({
+      historyId: "1000",
+      labelsUpdatedAt: Date.now() - 10 * 60_000,
+    });
+    let releaseLabels!: () => void;
+    mocks.gmailListLabels.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          releaseLabels = () =>
+            resolve({
+              labels: [{ id: "INBOX", name: "INBOX", threadsTotal: 5 }],
+            });
+        }),
+    );
+    mocks.gmailListHistory.mockResolvedValue({
+      historyId: "1000",
+      history: [],
+    });
+
+    const pending = syncInboxAccount(OWNER, ACCOUNT, { budgetMs: 5_000 });
+    await vi.waitFor(() => {
+      expect(mocks.gmailListLabels).toHaveBeenCalledTimes(1);
+      expect(mocks.gmailListHistory).toHaveBeenCalledTimes(2);
+    });
+
+    releaseLabels();
+    const result = await pending;
+    expect(result.state).toBe("ready");
+    expect(result.changed).toBe(true);
+  });
 });

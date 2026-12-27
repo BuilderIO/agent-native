@@ -450,21 +450,6 @@ async function runFullSyncStep(
   let fullSyncHistoryId = row.fullSyncHistoryId;
   let fullSyncStartedAt = row.fullSyncStartedAt;
   let listed = row.fullSyncListedCount;
-  if (fullSyncHistoryId == null) {
-    const profile = await gmailGetProfile(
-      accessToken,
-      initialSync ? "interactive" : "incremental",
-    );
-    fullSyncHistoryId = String(profile.historyId);
-    fullSyncStartedAt = Date.now();
-    listed = 0;
-    await patchProgress(ownerEmail, accountEmail, claimId, {
-      fullSyncHistoryId,
-      fullSyncStartedAt,
-      fullSyncListedCount: 0,
-    });
-  }
-
   let pageToken: string | undefined = row.fullSyncPageToken ?? undefined;
   const connected = await connectedEmailsLower(
     ownerEmail,
@@ -478,15 +463,35 @@ async function runFullSyncStep(
       ? EAGER_COMPLETION_SIZE
       : EAGER_PAGE_SIZE
     : BACKFILL_PAGE_SIZE;
-  const page = await gmailListThreads(
-    accessToken,
-    {
-      q: "in:inbox",
-      maxResults: Math.min(pageSize, INBOX_THREAD_CAP - listed),
-      pageToken,
-    },
-    lane,
-  );
+  let page: Awaited<ReturnType<typeof gmailListThreads>>;
+  if (fullSyncHistoryId == null) {
+    fullSyncStartedAt = Date.now();
+    listed = 0;
+    const [profile, firstPage] = await Promise.all([
+      gmailGetProfile(accessToken, initialSync ? "interactive" : "incremental"),
+      gmailListThreads(
+        accessToken,
+        {
+          q: "in:inbox",
+          maxResults: Math.min(pageSize, INBOX_THREAD_CAP),
+          pageToken,
+        },
+        lane,
+      ),
+    ]);
+    fullSyncHistoryId = String(profile.historyId);
+    page = firstPage;
+  } else {
+    page = await gmailListThreads(
+      accessToken,
+      {
+        q: "in:inbox",
+        maxResults: Math.min(pageSize, INBOX_THREAD_CAP - listed),
+        pageToken,
+      },
+      lane,
+    );
+  }
   const ids: string[] = (page.threads ?? []).map((thread: any) => thread.id);
   if (ids.length > 0) {
     await hydrateAndApply(
@@ -511,6 +516,8 @@ async function runFullSyncStep(
   const syncedAt = Date.now();
   if (initialSync && !completingEagerSlice && nextPageToken) {
     await patchProgress(ownerEmail, accountEmail, claimId, {
+      fullSyncHistoryId,
+      fullSyncStartedAt,
       fullSyncPageToken: nextPageToken,
       fullSyncListedCount: listed,
       lastError: null,
@@ -852,6 +859,9 @@ async function runIncrementalSyncStep(
   claimId: string,
   connectedAccountEmails?: readonly string[],
   onChanged?: () => void,
+  extraPatchPromise?: Promise<
+    Pick<SyncAccountPatch, "labels" | "labelsUpdatedAt"> | undefined
+  >,
 ): Promise<SyncStepResult> {
   const readStartedAt = Date.now();
   let inboxHistory: any;
@@ -1064,20 +1074,29 @@ async function runIncrementalSyncStep(
 
   // Record the cursors and every unprocessed id before any thread read, so a
   // quota failure or crash mid-step retries the pending ids instead of
-  // replaying the same history page.
-  await patchProgress(ownerEmail, accountEmail, claimId, {
+  // replaying the same history page. When no thread reads are needed this step,
+  // fold the cursor update into the single final progress patch below.
+  const cursorPatch = {
     historyId,
     archiveHistoryId,
     archiveHistoryPending: !archiveCaughtUp,
     // Stays set until the inbox stream is drained, so the account is never
     // treated as steady mid catch-up.
     historyPending: !inboxCaughtUp,
-    hydratePendingIds: hydrateQueue.filter((id) => !priorFailedHydrate.has(id)),
-    archivePendingIds: [
-      ...verifyQueue.filter((id) => !priorFailedVerify.has(id)),
-      ...archiveOverlap,
-    ],
-  });
+  };
+  const hasThreadReads = verifyNow.length > 0 || hydrateNow.length > 0;
+  if (hasThreadReads) {
+    await patchProgress(ownerEmail, accountEmail, claimId, {
+      ...cursorPatch,
+      hydratePendingIds: hydrateQueue.filter(
+        (id) => !priorFailedHydrate.has(id),
+      ),
+      archivePendingIds: [
+        ...verifyQueue.filter((id) => !priorFailedVerify.has(id)),
+        ...archiveOverlap,
+      ],
+    });
+  }
 
   const archivedOnly: string[] = [];
   const stillInbox: string[] = [];
@@ -1277,8 +1296,11 @@ async function runIncrementalSyncStep(
   const degradedCount =
     degraded.hydrate.length + degraded.verify.length + corruptCount;
   const syncedAt = Date.now();
+  const extraPatch = extraPatchPromise ? await extraPatchPromise : undefined;
   if (hydrateError) {
     await patchProgress(ownerEmail, accountEmail, claimId, {
+      ...(!hasThreadReads ? cursorPatch : {}),
+      ...(extraPatch ?? {}),
       hydratePendingIds,
       archivePendingIds,
       degraded,
@@ -1287,6 +1309,8 @@ async function runIncrementalSyncStep(
     throw hydrateError;
   }
   await patchProgress(ownerEmail, accountEmail, claimId, {
+    ...(!hasThreadReads ? cursorPatch : {}),
+    ...(extraPatch ?? {}),
     hydratePendingIds,
     archivePendingIds,
     degraded,
@@ -1386,6 +1410,7 @@ export async function syncInboxAccount(
     force?: boolean;
     loadOlder?: boolean;
     connectedAccountEmails?: readonly string[];
+    existingRow?: SyncAccountRow;
     pushGeneration?: number;
     /** Internal: this attempt runs on a token refreshed after a 401. */
     afterTokenRefresh?: boolean;
@@ -1394,10 +1419,14 @@ export async function syncInboxAccount(
   const budgetMs = opts?.budgetMs ?? DEFAULT_BUDGET_MS;
   const deadline = Date.now() + budgetMs;
 
-  const existing = await ensureSyncAccountRow(ownerEmail, accountEmail);
-  const targetPushGeneration =
-    opts?.pushGeneration ??
-    (await readInboxPushGeneration(ownerEmail, accountEmail));
+  const [existing, targetPushGeneration] = await Promise.all([
+    opts?.existingRow
+      ? Promise.resolve(opts.existingRow)
+      : ensureSyncAccountRow(ownerEmail, accountEmail),
+    opts?.pushGeneration !== undefined
+      ? Promise.resolve(opts.pushGeneration)
+      : readInboxPushGeneration(ownerEmail, accountEmail),
+  ]);
   // Google rejected this credential: syncing it again only repeats the 401.
   // Reconnecting (or an explicit resync) clears the state.
   if (existing.status === "needs_reauth") {
@@ -1434,44 +1463,27 @@ export async function syncInboxAccount(
       opts?.force ||
       row.labelsUpdatedAt == null ||
       Date.now() - row.labelsUpdatedAt > LABELS_TTL_MS;
-    if (
+    const refreshLabelsInParallel =
       labelsStale &&
       row.historyId != null &&
       row.fullSyncPhase !== "reconcile" &&
-      Date.now() < deadline
-    ) {
-      const result = await gmailListLabels(accessToken, "incremental");
-      const labels: CachedGmailLabel[] = (result.labels ?? []).map(
-        (l: any) => ({
-          id: l.id,
-          name: l.name,
-          type: l.type,
-          color: l.color?.backgroundColor,
-          messagesTotal: l.messagesTotal,
-          messagesUnread: l.messagesUnread,
-          threadsTotal: l.threadsTotal,
-          threadsUnread: l.threadsUnread,
-        }),
-      );
-      const labelsUpdatedAt = Date.now();
-      await patchProgress(ownerEmail, accountEmail, claim.claimId, {
-        labels,
-        labelsUpdatedAt,
-      });
-      row = { ...row, labels, labelsUpdatedAt };
-      changed = true;
-    }
+      Date.now() < deadline;
 
     if (Date.now() >= deadline) {
       await releaseSyncAccount(ownerEmail, accountEmail, claim.claimId, "idle");
-      const latest = (await readSyncAccounts(ownerEmail)).find(
+      const [accountsAfterRelease, pushGenerationAfterRelease] =
+        await Promise.all([
+          readSyncAccounts(ownerEmail),
+          readInboxPushGeneration(ownerEmail, accountEmail),
+        ]);
+      const latest = accountsAfterRelease.find(
         (account) => account.accountEmail === accountEmail.toLowerCase(),
       );
       return progressFromStatus(
         latest
           ? statusFromRow(latest)
           : { accountEmail, state: "initial", lastSyncedAt: row.lastSyncedAt },
-        await readInboxPushGeneration(ownerEmail, accountEmail),
+        pushGenerationAfterRelease,
         latest?.lastPushGeneration ?? row.lastPushGeneration,
         changed,
       );
@@ -1530,17 +1542,71 @@ export async function syncInboxAccount(
         },
       );
     } else {
-      syncResult = await runIncrementalSyncStep(
-        ownerEmail,
-        accountEmail,
-        accessToken,
-        row,
-        claim.claimId,
-        opts?.connectedAccountEmails,
-        () => {
-          changed = true;
-        },
-      );
+      const labelsPatchPromise = refreshLabelsInParallel
+        ? gmailListLabels(accessToken, "incremental").then((result) => {
+            const rawLabels: Array<{
+              id: string;
+              name: string;
+              type?: string;
+              color?: { backgroundColor?: string };
+              messagesTotal?: number;
+              messagesUnread?: number;
+              threadsTotal?: number;
+              threadsUnread?: number;
+            }> = Array.isArray(result.labels) ? result.labels : [];
+            const labels: CachedGmailLabel[] = rawLabels.map((l) => ({
+              id: l.id,
+              name: l.name,
+              ...(l.type !== undefined ? { type: l.type } : {}),
+              ...(l.color?.backgroundColor !== undefined
+                ? { color: l.color.backgroundColor }
+                : {}),
+              ...(l.messagesTotal !== undefined
+                ? { messagesTotal: l.messagesTotal }
+                : {}),
+              ...(l.messagesUnread !== undefined
+                ? { messagesUnread: l.messagesUnread }
+                : {}),
+              ...(l.threadsTotal !== undefined
+                ? { threadsTotal: l.threadsTotal }
+                : {}),
+              ...(l.threadsUnread !== undefined
+                ? { threadsUnread: l.threadsUnread }
+                : {}),
+            }));
+            const labelsUpdatedAt = Date.now();
+            row = { ...row, labels, labelsUpdatedAt };
+            changed = true;
+            return { labels, labelsUpdatedAt };
+          })
+        : undefined;
+      try {
+        syncResult = await runIncrementalSyncStep(
+          ownerEmail,
+          accountEmail,
+          accessToken,
+          row,
+          claim.claimId,
+          opts?.connectedAccountEmails,
+          () => {
+            changed = true;
+          },
+          labelsPatchPromise,
+        );
+      } catch (err) {
+        // Ensure a parallel label fetch never surfaces as an unhandled rejection.
+        await labelsPatchPromise?.catch(() => {});
+        throw err;
+      }
+      if (syncResult.restartedFullSync && labelsPatchPromise) {
+        const freshLabels = await labelsPatchPromise;
+        await patchProgress(
+          ownerEmail,
+          accountEmail,
+          claim.claimId,
+          freshLabels,
+        );
+      }
       incrementalAlone = !syncResult.restartedFullSync;
       if (
         !syncResult.restartedFullSync &&
@@ -1637,12 +1703,17 @@ export async function syncInboxAccount(
       });
     }
     await releaseSyncAccount(ownerEmail, accountEmail, claim.claimId, dbStatus);
-    const latest = (await readSyncAccounts(ownerEmail)).find(
+    const [accountsAfterRelease, pushGenerationAfterRelease] =
+      await Promise.all([
+        readSyncAccounts(ownerEmail),
+        readInboxPushGeneration(ownerEmail, accountEmail),
+      ]);
+    const latest = accountsAfterRelease.find(
       (account) => account.accountEmail === accountEmail.toLowerCase(),
     );
     return progressFromStatus(
       accountStatus,
-      await readInboxPushGeneration(ownerEmail, accountEmail),
+      pushGenerationAfterRelease,
       latest?.lastPushGeneration ?? row.lastPushGeneration,
       changed,
     );
@@ -1701,6 +1772,7 @@ export async function syncInboxAccount(
         );
         const retried = await syncInboxAccount(ownerEmail, accountEmail, {
           ...opts,
+          existingRow: undefined,
           budgetMs: Math.max(0, deadline - Date.now()),
           afterTokenRefresh: true,
         });
@@ -1764,11 +1836,10 @@ export async function ensureInboxFresh(
   const now = Date.now();
   const statuses = await Promise.all(
     emails.map(async (accountEmail) => {
-      const row = await ensureSyncAccountRow(ownerEmail, accountEmail);
-      const pushGeneration = await readInboxPushGeneration(
-        ownerEmail,
-        accountEmail,
-      );
+      const [row, pushGeneration] = await Promise.all([
+        ensureSyncAccountRow(ownerEmail, accountEmail),
+        readInboxPushGeneration(ownerEmail, accountEmail),
+      ]);
       if (isFreshSteadyAccount(row, pushGeneration, now, maxAgeMs)) {
         return statusFromRow(row);
       }
@@ -1776,6 +1847,7 @@ export async function ensureInboxFresh(
         const result = await syncInboxAccount(ownerEmail, accountEmail, {
           budgetMs,
           connectedAccountEmails: accounts,
+          existingRow: row,
           pushGeneration,
         });
         return result;
@@ -1824,11 +1896,10 @@ export async function syncInbox(
 
   const progress = await Promise.all(
     emails.map(async (accountEmail) => {
-      const row = await ensureSyncAccountRow(ownerEmail, accountEmail);
-      const pushGeneration = await readInboxPushGeneration(
-        ownerEmail,
-        accountEmail,
-      );
+      const [row, pushGeneration] = await Promise.all([
+        ensureSyncAccountRow(ownerEmail, accountEmail),
+        readInboxPushGeneration(ownerEmail, accountEmail),
+      ]);
       const now = Date.now();
       // A manual refresh forces a sync; a pending push already fails the
       // steady check, so it is never held back by the poll window.
@@ -1851,6 +1922,8 @@ export async function syncInbox(
       const synced = await syncInboxAccount(ownerEmail, accountEmail, {
         budgetMs: opts?.budgetMs ?? 1_800,
         connectedAccountEmails: accounts,
+        existingRow: row,
+        pushGeneration,
         ...(opts?.force !== undefined ? { force: opts.force } : {}),
         ...(opts?.loadOlder !== undefined ? { loadOlder: opts.loadOlder } : {}),
       });

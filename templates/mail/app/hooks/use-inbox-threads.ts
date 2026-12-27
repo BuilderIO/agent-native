@@ -4,6 +4,7 @@ import {
   currentActionQueryCacheBinding,
   recordActionQueryBrowserPersist,
   useActionMutation,
+  useActionQueryCanFetch,
 } from "@agent-native/core/client/hooks";
 import { agentNativeApiDisabledReason } from "@agent-native/core/client/host";
 import {
@@ -391,6 +392,26 @@ function fetchInboxThreads(
       labels: incoming.labels,
       clientSnapshotId,
     });
+    if (input.tab === undefined && incoming.activeTabId) {
+      const resolvedKey = inboxThreadsQueryKey({
+        ...input,
+        tab: incoming.activeTabId,
+        offset,
+      });
+      const existingResolved = qc.getQueryData<InboxQueryResult>(resolvedKey);
+      if (
+        !existingResolved ||
+        existingResolved.clientSnapshotId < incoming.clientSnapshotId
+      ) {
+        qc.setQueryData<InboxQueryResult>(resolvedKey, incoming);
+      }
+      const resolvedQuery = qc
+        .getQueryCache()
+        .find({ queryKey: resolvedKey, exact: true });
+      if (resolvedQuery && !signal.aborted) {
+        recordActionQueryBrowserPersist(resolvedQuery, response, cacheBinding);
+      }
+    }
     seedInboxTabPreviews(qc, input, incoming);
     const current = qc.getQueryData<InboxQueryResult>(queryKey);
     return keepInboxProgressOrder(current, incoming);
@@ -437,11 +458,13 @@ export function useInboxThreads(
   opts?: { enabled?: boolean },
 ) {
   const qc = useQueryClient();
+  const queryKey = inboxThreadsQueryKey(input);
+  const canFetch = useActionQueryCanFetch(queryKey);
   return useQuery<InboxQueryResult>({
-    queryKey: inboxThreadsQueryKey(input),
-    queryFn: ({ signal, queryKey }) =>
-      fetchInboxThreads(input, signal, qc, queryKey),
-    enabled: (opts?.enabled ?? true) && !agentNativeApiDisabledReason(),
+    queryKey,
+    queryFn: ({ signal, queryKey: activeKey }) =>
+      fetchInboxThreads(input, signal, qc, activeKey),
+    enabled: (opts?.enabled ?? true) && canFetch,
     retry: false,
     refetchInterval: inboxThreadsRefetchInterval,
     staleTime: inboxThreadsStaleTime,
@@ -570,6 +593,7 @@ export function useInboxThreadsPages(
   opts?: { enabled?: boolean },
 ): UseQueryResult<ListInboxThreadsResult>[] {
   const qc = useQueryClient();
+  const canFetch = useActionQueryCanFetch();
   return useQueries({
     queries: offsets.map((offset) => {
       const params: ListInboxThreadsInput = { ...input, offset };
@@ -582,7 +606,7 @@ export function useInboxThreadsPages(
           signal: AbortSignal;
           queryKey: QueryKey;
         }) => fetchInboxThreads(params, signal, qc, queryKey),
-        enabled: (opts?.enabled ?? true) && !agentNativeApiDisabledReason(),
+        enabled: (opts?.enabled ?? true) && canFetch,
         retry: false,
         select: (data: ListInboxThreadsResult) =>
           applyInboxMutationOverlay(

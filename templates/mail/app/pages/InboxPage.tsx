@@ -618,6 +618,7 @@ export function InboxPage() {
       accountEmails: inboxAccountEmails,
       limit: INBOX_PAGE_SIZE,
       offset: 0,
+      includePreviews: false,
       ...(inboxFilter ? { inboxFilter } : {}),
     },
     { enabled: view === "inbox" },
@@ -695,6 +696,7 @@ export function InboxPage() {
       tab: resolvedInboxTab,
       accountEmails: inboxAccountEmails,
       limit: INBOX_PAGE_SIZE,
+      includePreviews: false,
       ...(inboxFilter ? { inboxFilter } : {}),
     },
     inboxExtraOffsets,
@@ -791,7 +793,8 @@ export function InboxPage() {
       activeFilterId ||
       listFilter ||
       searchQuery ||
-      combineInbox
+      combineInbox ||
+      (inboxThreads.isFetching && !inboxThreads.data)
     )
       return;
     const defaultHref = resolveDefaultMailHref({
@@ -809,6 +812,8 @@ export function InboxPage() {
     activeInboxTab,
     activeLabel,
     combineInbox,
+    inboxThreads.data,
+    inboxThreads.isFetching,
     listFilter,
     isOnboardingPreview,
     isGoogleConnected,
@@ -1010,11 +1015,14 @@ export function InboxPage() {
     undefined,
     { enabled: isDraftsView },
   );
-  const requestedDrafts = useQueuedDrafts({
-    scope: "review",
-    status: "active",
-    limit: 100,
-  });
+  const requestedDrafts = useQueuedDrafts(
+    {
+      scope: "review",
+      status: "active",
+      limit: 100,
+    },
+    { enabled: isDraftsView },
+  );
   const draftSections = useMemo<EmailListSection[] | undefined>(() => {
     if (!isDraftsView) return undefined;
     const scheduled = (scheduledEmails ?? EMPTY_EMAILS).filter(

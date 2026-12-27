@@ -459,6 +459,11 @@ export async function readInboxTabWindows(params: {
   const pageTab = params.tabs.find((tab) => tab.id === params.pageTabId);
   if (!pageTab) throw new Error(`unknown inbox tab "${params.pageTabId}"`);
 
+  const pageAccepts = params.pageAccepts;
+  const pageKeepsGroup = (group: number) =>
+    tabAcceptsGroup(pageTab.kind, group) &&
+    (!pageAccepts || pageAccepts(groupFlags(group)));
+
   const args: unknown[] = [];
   const bind = (value: unknown) => {
     args.push(value);
@@ -466,63 +471,148 @@ export async function readInboxTabWindows(params: {
   };
   const ownerParam = bind(params.ownerEmail.toLowerCase());
   const accountParams = accounts.map((account) => bind(account));
-  const rankLimit = Math.max(
-    params.previewLimit,
-    params.pageOffset + params.pageLimit,
-  );
-  const rankLimitParam = bind(rankLimit);
   const starredGroups =
     params.pageAccepts !== undefined &&
     inboxFilterReadsFlag(params.pageAccepts, "starred");
 
-  // raw-sql-ok: Account values and window limits use bound parameters; interpolated bits are constants.
-  const { rows } = await getDbExec().execute({
-    // guard:allow-unbounded-read — the owner/account scope bounds the keys CTE, and only the top rows of each group (at most 16 × rankLimit, 32 × when the page filter reads Starred) return to JS
-    sql: `
-      WITH keys AS (
-        SELECT t.id, t.latest_date, t.latest_message_id, t.is_automated, t.unread_count${starredGroups ? ", t.is_starred" : ""}
-        FROM mail_inbox_threads t
-        WHERE t.owner_email = ${ownerParam} AND t.in_inbox = 1
-          AND t.account_email IN (${accountParams.join(", ")})
-      ),
-      ordered AS (
-        SELECT k.id,
-          row_number() OVER (ORDER BY k.latest_date DESC, k.latest_message_id DESC, k.id DESC) AS r,
-          (CASE WHEN k.is_automated = 1 THEN ${AUTOMATED_GROUP_BIT} WHEN k.is_automated = 2 THEN 0 WHEN k.is_automated = 0 THEN ${UNCLASSIFIED_GROUP_BIT + LEGACY_GROUP_BIT} ELSE ${UNCLASSIFIED_GROUP_BIT} END
-            + CASE WHEN coalesce(k.unread_count, 0) > 0 THEN ${UNREAD_GROUP_BIT} ELSE 0 END${
-              starredGroups
-                ? `
-            + CASE WHEN coalesce(k.is_starred, 0) = 1 THEN ${STARRED_GROUP_BIT} ELSE 0 END`
-                : ""
-            }) AS grp
-        FROM keys k
-      ),
-      grouped AS (
-        SELECT o.id, o.r, o.grp,
-          row_number() OVER (PARTITION BY o.grp ORDER BY o.r) AS gr,
-          count(*) OVER (PARTITION BY o.grp) AS grp_total
-        FROM ordered o
-      )
-      SELECT t.*, g.grp, g.gr, g.grp_total
-      FROM grouped g
-      JOIN mail_inbox_threads t ON t.id = g.id
-      WHERE g.gr <= ${rankLimitParam}
-      ORDER BY g.r`,
-    args,
-  });
-
-  const windowRows = rows.map(windowRowFromSql);
   const groupTotal = new Map<number, number>();
-  for (const row of windowRows) {
-    if (row.groupRank === 1) groupTotal.set(row.group, row.groupTotal);
+  let pageRows: InboxThreadRow[];
+  const previews = new Map<string, InboxThreadRow[]>();
+
+  if (params.previewLimit <= 0) {
+    const pageGroups: number[] = [];
+    for (let group = 0; group < GROUP_COUNT; group += 1) {
+      if (pageKeepsGroup(group)) pageGroups.push(group);
+    }
+    const pageGroupFilter =
+      pageGroups.length > 0
+        ? `c.grp IN (${pageGroups.map((group) => bind(group)).join(", ")})`
+        : "FALSE";
+    const pageOffsetParam = bind(params.pageOffset);
+    const pageLimitParam = bind(params.pageLimit);
+    // raw-sql-ok: Account values, group ids, offset, and limit use bound parameters; interpolated bits are constants.
+    const { rows } = await getDbExec().execute({
+      // guard:allow-unbounded-read — counts aggregate by group (at most 32 integers) and page_ids returns only pageLimit rows
+      sql: `
+        WITH keys AS (
+          SELECT t.id, t.latest_date, t.latest_message_id, t.is_automated, t.unread_count${starredGroups ? ", t.is_starred" : ""}
+          FROM mail_inbox_threads t
+          WHERE t.owner_email = ${ownerParam} AND t.in_inbox = 1
+            AND t.account_email IN (${accountParams.join(", ")})
+        ),
+        classified AS (
+          SELECT k.id, k.latest_date, k.latest_message_id,
+            (CASE WHEN k.is_automated = 1 THEN ${AUTOMATED_GROUP_BIT} WHEN k.is_automated = 2 THEN 0 WHEN k.is_automated = 0 THEN ${UNCLASSIFIED_GROUP_BIT + LEGACY_GROUP_BIT} ELSE ${UNCLASSIFIED_GROUP_BIT} END
+              + CASE WHEN coalesce(k.unread_count, 0) > 0 THEN ${UNREAD_GROUP_BIT} ELSE 0 END${
+                starredGroups
+                  ? `
+              + CASE WHEN coalesce(k.is_starred, 0) = 1 THEN ${STARRED_GROUP_BIT} ELSE 0 END`
+                  : ""
+              }) AS grp
+          FROM keys k
+        ),
+        counts AS (
+          SELECT grp, count(*)::int AS grp_total
+          FROM classified
+          GROUP BY grp
+        ),
+        count_summary AS (
+          SELECT coalesce(
+            json_agg(json_build_object('grp', grp, 'grp_total', grp_total)),
+            '[]'::json
+          )::text AS group_counts_json
+          FROM counts
+        ),
+        page_ids AS (
+          SELECT c.id, c.grp,
+            row_number() OVER (ORDER BY c.latest_date DESC, c.latest_message_id DESC, c.id DESC) AS r
+          FROM classified c
+          WHERE ${pageGroupFilter}
+          ORDER BY c.latest_date DESC, c.latest_message_id DESC, c.id DESC
+          OFFSET ${pageOffsetParam}
+          LIMIT ${pageLimitParam}
+        )
+        SELECT t.*, p.grp, p.r, cs.group_counts_json
+        FROM count_summary cs
+        LEFT JOIN page_ids p ON true
+        LEFT JOIN mail_inbox_threads t ON t.id = p.id
+        ORDER BY p.r`,
+      args,
+    });
+    const rawCounts = rows[0]?.group_counts_json;
+    const parsedCounts =
+      typeof rawCounts === "string"
+        ? (JSON.parse(rawCounts) as Array<{ grp: number; grp_total: number }>)
+        : Array.isArray(rawCounts)
+          ? (rawCounts as Array<{ grp: number; grp_total: number }>)
+          : [];
+    for (const entry of parsedCounts) {
+      groupTotal.set(Number(entry.grp), Number(entry.grp_total));
+    }
+    pageRows = rows
+      .filter((raw) => raw.id != null)
+      .map((raw) => windowRowFromSql({ ...raw, gr: 1, grp_total: 0 }));
+  } else {
+    const rankLimit = Math.max(
+      params.previewLimit,
+      params.pageOffset + params.pageLimit,
+    );
+    const rankLimitParam = bind(rankLimit);
+
+    // raw-sql-ok: Account values and window limits use bound parameters; interpolated bits are constants.
+    const { rows } = await getDbExec().execute({
+      // guard:allow-unbounded-read — the owner/account scope bounds the keys CTE, and only the top rows of each group (at most 16 × rankLimit, 32 × when the page filter reads Starred) return to JS
+      sql: `
+        WITH keys AS (
+          SELECT t.id, t.latest_date, t.latest_message_id, t.is_automated, t.unread_count${starredGroups ? ", t.is_starred" : ""}
+          FROM mail_inbox_threads t
+          WHERE t.owner_email = ${ownerParam} AND t.in_inbox = 1
+            AND t.account_email IN (${accountParams.join(", ")})
+        ),
+        ordered AS (
+          SELECT k.id,
+            row_number() OVER (ORDER BY k.latest_date DESC, k.latest_message_id DESC, k.id DESC) AS r,
+            (CASE WHEN k.is_automated = 1 THEN ${AUTOMATED_GROUP_BIT} WHEN k.is_automated = 2 THEN 0 WHEN k.is_automated = 0 THEN ${UNCLASSIFIED_GROUP_BIT + LEGACY_GROUP_BIT} ELSE ${UNCLASSIFIED_GROUP_BIT} END
+              + CASE WHEN coalesce(k.unread_count, 0) > 0 THEN ${UNREAD_GROUP_BIT} ELSE 0 END${
+                starredGroups
+                  ? `
+              + CASE WHEN coalesce(k.is_starred, 0) = 1 THEN ${STARRED_GROUP_BIT} ELSE 0 END`
+                  : ""
+              }) AS grp
+          FROM keys k
+        ),
+        grouped AS (
+          SELECT o.id, o.r, o.grp,
+            row_number() OVER (PARTITION BY o.grp ORDER BY o.r) AS gr,
+            count(*) OVER (PARTITION BY o.grp) AS grp_total
+          FROM ordered o
+        )
+        SELECT t.*, g.grp, g.gr, g.grp_total
+        FROM grouped g
+        JOIN mail_inbox_threads t ON t.id = g.id
+        WHERE g.gr <= ${rankLimitParam}
+        ORDER BY g.r`,
+      args,
+    });
+
+    const windowRows = rows.map(windowRowFromSql);
+    for (const row of windowRows) {
+      if (row.groupRank === 1) groupTotal.set(row.group, row.groupTotal);
+    }
+    for (const tab of params.tabs) {
+      previews.set(
+        tab.id,
+        windowRows
+          .filter((row) => tabAcceptsGroup(tab.kind, row.group))
+          .slice(0, params.previewLimit),
+      );
+    }
+    pageRows = windowRows
+      .filter((row) => pageKeepsGroup(row.group))
+      .slice(params.pageOffset, params.pageOffset + params.pageLimit);
   }
-  const pageAccepts = params.pageAccepts;
-  const pageKeepsGroup = (group: number) =>
-    tabAcceptsGroup(pageTab.kind, group) &&
-    (!pageAccepts || pageAccepts(groupFlags(group)));
 
   const counts = new Map<string, { total: number; unread: number }>();
-  const previews = new Map<string, InboxThreadRow[]>();
   let pageTotal = 0;
   for (let group = 0; group < GROUP_COUNT; group += 1) {
     if (pageKeepsGroup(group)) pageTotal += groupTotal.get(group) ?? 0;
@@ -537,12 +627,6 @@ export async function readInboxTabWindows(params: {
       if ((group & UNREAD_GROUP_BIT) !== 0) unread += n;
     }
     counts.set(tab.id, { total, unread });
-    previews.set(
-      tab.id,
-      windowRows
-        .filter((row) => tabAcceptsGroup(tab.kind, row.group))
-        .slice(0, params.previewLimit),
-    );
   }
   return {
     counts,
@@ -552,9 +636,7 @@ export async function readInboxTabWindows(params: {
     hasLegacyClassification: [...groupTotal].some(
       ([group, total]) => (group & LEGACY_GROUP_BIT) !== 0 && total > 0,
     ),
-    page: windowRows
-      .filter((row) => pageKeepsGroup(row.group))
-      .slice(params.pageOffset, params.pageOffset + params.pageLimit),
+    page: pageRows,
     pageTotal,
     previews,
   };
@@ -678,11 +760,12 @@ const CATEGORY_NAMES: Record<string, string> = {
 export async function readCachedLabels(
   ownerEmail: string,
   accountEmails?: string[],
+  preloadedAccounts?: readonly SyncAccountRow[],
 ): Promise<{
   labels: Label[];
   labelMapByAccount: Map<string, Map<string, string>>;
 }> {
-  const accounts = await readSyncAccounts(ownerEmail);
+  const accounts = preloadedAccounts ?? (await readSyncAccounts(ownerEmail));
   const requested = accountEmails?.length
     ? new Set(accountEmails.map((e) => e.toLowerCase()))
     : null;

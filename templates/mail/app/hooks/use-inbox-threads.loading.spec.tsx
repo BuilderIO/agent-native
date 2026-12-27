@@ -12,6 +12,7 @@ vi.mock("@agent-native/core/client/hooks", () => ({
   callActionWithRetry: mocks.callActionWithRetry,
   currentActionQueryCacheBinding: () => undefined,
   recordActionQueryBrowserPersist: () => {},
+  useActionQueryCanFetch: () => true,
 }));
 
 vi.mock("@agent-native/core/client/host", () => ({

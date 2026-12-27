@@ -1213,4 +1213,91 @@ describe("list-inbox-threads action — managed workspace grant (no per-user OAu
     ).toBe(false);
     expect(schema.safeParse({ limit: 50, offset: 1e9 }).success).toBe(false);
   });
+
+  it("runs independent lookups in parallel waves and reuses preloaded sync accounts for labels", async () => {
+    let releaseOAuth!: () => void;
+    let releaseWindows!: () => void;
+    mocks.listOAuthAccountsByOwner.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          releaseOAuth = () =>
+            resolve([
+              {
+                accountId: OWNER,
+                tokens: {
+                  scope: "https://www.googleapis.com/auth/gmail.modify",
+                },
+              },
+            ]);
+        }),
+    );
+    mocks.readInboxTabWindows.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          releaseWindows = () =>
+            resolve({
+              counts: new Map([
+                ["__inbox_all__", { total: 1, unread: 1 }],
+                ["important", { total: 1, unread: 1 }],
+                ["other", { total: 0, unread: 0 }],
+              ]),
+              page: [row({ threadId: "t1" })],
+              pageTotal: 1,
+              previews: new Map(),
+              hasUnclassified: false,
+              hasLegacyClassification: false,
+            });
+        }),
+    );
+
+    const pending = action.run(
+      { limit: 50, offset: 0, includePreviews: false },
+      undefined as unknown as Parameters<typeof action.run>[1],
+    );
+    // Wave 1: settings and sync accounts start before OAuth lookup finishes.
+    await vi.waitFor(() => {
+      expect(mocks.readSettings).toHaveBeenCalledTimes(1);
+      expect(mocks.readSyncAccounts).toHaveBeenCalledTimes(1);
+      expect(mocks.resolveWorkspaceConnectionForApp).toHaveBeenCalledTimes(1);
+    });
+
+    releaseOAuth();
+    // Wave 2: push generation and cooldown start alongside readInboxTabWindows.
+    await vi.waitFor(() => {
+      expect(mocks.readInboxTabWindows).toHaveBeenCalledWith(
+        expect.objectContaining({ previewLimit: 0 }),
+      );
+      expect(mocks.readInboxPushGeneration).toHaveBeenCalledWith(OWNER, OWNER);
+      expect(mocks.readGmailQuotaCooldowns).toHaveBeenCalledTimes(1);
+    });
+    // Labels reuse the Wave 1 sync accounts instead of querying a second time.
+    expect(mocks.readCachedLabels).toHaveBeenCalledWith(
+      OWNER,
+      [OWNER],
+      expect.arrayContaining([
+        expect.objectContaining({ accountEmail: OWNER }),
+      ]),
+    );
+
+    releaseWindows();
+    const result = await pending;
+    expect(result.items).toHaveLength(1);
+    expect(result.tabPreviews).toEqual({});
+    expect(result.tabs.find((t) => t.id === "important")).toMatchObject({
+      total: 1,
+      unread: 1,
+    });
+  });
+
+  it("parses includePreviews='false' from GET query strings without coercing it to true", () => {
+    const schema = action.schema;
+    if (!schema) throw new Error("list-inbox-threads schema is required");
+    expect(schema.parse({ includePreviews: "false" }).includePreviews).toBe(
+      false,
+    );
+    expect(schema.parse({ includePreviews: "0" }).includePreviews).toBe(false);
+    expect(schema.parse({ includePreviews: "true" }).includePreviews).toBe(
+      true,
+    );
+  });
 });
