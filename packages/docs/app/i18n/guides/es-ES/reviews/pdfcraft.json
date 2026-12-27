@@ -53,8 +53,8 @@
       "t": "PdfCraft es un editor de PDF gratuito para combinar archivos, reorganizar páginas y rellenar formularios. En nuestra prueba, cambiar una palabra desplazó el diseño y, al ocultar texto, este siguió ahí."
     },
     "rev:pdfcraft:v.intro": {
-      "h": "5977d1e925ac",
-      "t": "PdfCraft es un editor gratuito para combinar PDF y rellenar formularios. Si oculta un nombre con un recuadro negro, **¿puede alguien seguir encontrándolo en el archivo**?"
+      "h": "e7024fa510b2",
+      "t": "Si oculta el nombre de un cliente en un PDF, **¿alguien podría encontrarlo todavía en el archivo**?"
     },
     "rev:pdfcraft:v.good[0]": {
       "h": "c331458b2852",

@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "c25f705af3c9",
-      "t": "**Welche App macht das Sortieren zwischen Ordnern einfacher, ohne dass Sie mit weiteren Fenstern jonglieren müssen?** Im Finder wechseln Sie zwischen Tabs oder richten zwei Fenster nebeneinander aus, um den anderen Ordner zu sehen. RustyFiles und muCommander zeigen dagegen zwei Ordner in einem Fenster."
+      "h": "b40ae3195ba9",
+      "t": "Um in Finder zwischen Ordnern hin und her zu wechseln, müssen Sie Tabs wechseln oder zwei Fenster nebeneinander anordnen. **Kann ein Dateimanager mit zwei Fenstern das beschleunigen, ohne die Mac-Integration von Finder aufzugeben?**"
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
       "t": "Finder, RustyFiles und muCommander arbeiten alle mit Ihren vorhandenen Ordnern. **RustyFiles und muCommander lassen Sie außerdem ein ZIP wie einen Ordner durchsuchen**, ohne es zuerst auszupacken."
     },
     "alt:finder:orig.intro": {
-      "h": "279da0fc6f0c",
-      "t": "**Finder ist weiterhin der am besten mit dem Mac verbundene Dateimanager**, aber zum Sortieren zwischen zwei Ordnern müssen Sie mit mehreren Fenstern arbeiten."
+      "h": "0ab7f89e321b",
+      "t": "Finder ist auf jedem Mac vorinstalliert und direkt in **iCloud, AirDrop, Quick Look und intelligente Ordner** integriert."
     },
     "alt:finder:orig.good": {
       "h": "cb4f175de6ed",

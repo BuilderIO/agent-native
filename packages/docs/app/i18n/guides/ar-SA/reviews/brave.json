@@ -377,8 +377,8 @@
       "t": "**كم هو سهل الاستخدام دون الحاجة إلى التفكير فيه.**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "b948cf04d165",
-      "t": "**إعلانات ومقاطعات أقل.** ترك أحد المستخدمين المتصفح بسبب الإعلانات على شاشة البداية. ولاحظ آخر تكرار اختبارات إثبات أنه إنسان."
+      "h": "dae81dbae291",
+      "t": "**إعلانات ومقاطعات أقل.** غادر أحد المستخدمين بسبب الإعلانات على شاشة البداية. وانتقل آخر إلى Firefox بعد أن أصبح بطيئًا."
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -435,6 +435,26 @@
     "rev:brave:rep:fb[1].q[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News، 2026"
+    },
+    "rev:brave:note:translate": {
+      "h": "dba28ca62172",
+      "t": "يترجم Chrome وBrave صفحة كاملة دون إضافة."
+    },
+    "rev:brave:note:profiles": {
+      "h": "ee3d1aa1ffdb",
+      "t": "يمنح Chrome كل ملف شخصي إشارات مرجعية وكلمات مرور وإضافات خاصة به. ويفعل Brave الشيء نفسه."
+    },
+    "rev:brave:note:tab-groups": {
+      "h": "f6a48833acc5",
+      "t": "يسمّي Chrome وBrave هذه المجموعات «مجموعات علامات التبويب»."
+    },
+    "rev:brave:note:reading-list": {
+      "h": "24dd67cf4e2a",
+      "t": "يحتوي Chrome وBrave على قائمة قراءة منفصلة للصفحات المحفوظة لقراءتها لاحقًا."
+    },
+    "rev:brave:note:private-windows": {
+      "h": "48a667389124",
+      "t": "Brave: مع نافذة Tor اختيارية."
     },
     "rev:brave:note:chrome-web-store-extensions": {
       "h": "5a26d8657cfa",

@@ -53,8 +53,8 @@
       "t": "CADCraft 的免费网页版适合不需要再交回 AutoCAD 的 DXF 图纸。如果客户需要可编辑的图纸、3D 模型或关联的图纸集，请继续使用 AutoCAD。"
     },
     "rev:cadcraft:v.intro": {
-      "h": "f6cd1bcccf80",
-      "t": "CADCraft 可以让您按比例绘制平面图并免费打印。如果客户发来一份 AutoCAD 图纸，**往返传递后还能保留什么？**"
+      "h": "0a5434ab3885",
+      "t": "客户发来一份 AutoCAD 图纸，让你做一处小改动。**你发回去后，他们还能继续编辑吗？**"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "111a755d0b57",

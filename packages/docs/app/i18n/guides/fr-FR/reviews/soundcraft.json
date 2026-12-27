@@ -49,8 +49,8 @@
       "t": "SoundCraft est un studio de mixage gratuit et open source pour finaliser une émission à partir de voix et de musique déjà propres. Audition se démarque pour nettoyer les enregistrements bruyants et gérer les sessions partagées en équipe."
     },
     "rev:soundcraft:v.intro": {
-      "h": "54da1befb48e",
-      "t": "SoundCraft met gratuitement à votre disposition une console de mixage complète, avec un fader, un égaliseur et un compresseur pour chaque voix. Audition peut aussi réparer un mauvais enregistrement. Renoncer à l’abonnement dépend donc **de la qualité de vos enregistrements avant le mixage**."
+      "h": "940de76235ec",
+      "t": "SoundCraft affiche une table de mixage complète, avec un fader, un égaliseur et un compresseur pour chaque voix. Audition peut aussi réparer un mauvais enregistrement. Renoncer à l’abonnement dépend donc de **la qualité de vos enregistrements avant le mixage**."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",

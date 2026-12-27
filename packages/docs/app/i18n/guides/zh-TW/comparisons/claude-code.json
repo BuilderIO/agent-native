@@ -9,8 +9,8 @@
       "t": "**這三款工具都能編輯專案、執行測試，並在對話中顯示變更內容。**Claude Code 可以在 VS Code 中與檔案並排使用，OpenCode 則可在桌面應用程式中使用。Codex CLI 可在終端機中使用，開發團隊也表示，您可以接著在桌面應用程式或 Codex Cloud 中繼續工作。"
     },
     "alt:claude-code:orig.intro": {
-      "h": "7ca9666a61e1",
-      "t": "Claude Code 是 Anthropic 為 Claude 模型推出的程式設計代理。您可以搭配從 Pro 起的付費 Claude 方案使用，也可以按 API 用量付費。"
+      "h": "bd837983a393",
+      "t": "**Claude Code 是 Anthropic 為 Claude 模型打造的編碼代理。**您可以搭配 Pro 起跳的付費 Claude 方案使用，也可以依 API 用量付費。"
     },
     "alt:claude-code:orig.slides[0].alt": {
       "h": "ee6e11ac2cda",

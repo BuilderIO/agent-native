@@ -9,8 +9,8 @@
       "t": "Évaluation en décembre 2026 · Comparaison avec Microsoft Excel"
     },
     "rev:univer:intro": {
-      "h": "53eec498a36d",
-      "t": "Univer Sheets vous permet d’intégrer un tableur à votre application. Pour un formulaire de devis, **la différence entre la version gratuite et la version payante** peut dépendre de ce que vos clients souhaitent télécharger."
+      "h": "fd2dbcee1031",
+      "t": "Vos clients peuvent modifier les quantités d’un devis sur votre site Web. Combien vous coûtera la possibilité de **télécharger le devis sous forme de fichier Excel** ?"
     },
     "rev:univer:choice": {
       "h": "c7f4a4910bd1",
@@ -57,8 +57,8 @@
       "t": "Univer Sheets intègre gratuitement un tableur à votre application web, avec des formules, le tri, des filtres, des commentaires et des règles de couleur. Les fichiers Excel, les graphiques et la modification en direct sont des fonctionnalités payantes, à partir de $99 par mois."
     },
     "rev:univer:v.intro": {
-      "h": "53eec498a36d",
-      "t": "Univer Sheets vous permet d’intégrer un tableur à votre application. Pour un formulaire de devis, **la différence entre la version gratuite et la version payante** peut dépendre de ce que vos clients souhaitent télécharger."
+      "h": "fd2dbcee1031",
+      "t": "Vos clients peuvent modifier les quantités d’un devis sur votre site Web. Combien vous coûtera la possibilité de **télécharger le devis sous forme de fichier Excel** ?"
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",

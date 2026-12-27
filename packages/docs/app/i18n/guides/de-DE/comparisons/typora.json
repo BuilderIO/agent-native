@@ -9,8 +9,8 @@
       "t": "MarkText bietet dieselbe Ansicht als fertige Seite wie Typora. Unter Linux ging beim Ändern einer Überschrift in MarkText Text in einer unberührten Tabelle verloren.\n\nZettlr bewahrte den Text unverändert und bietet Werkzeuge für Zitate und Kapitel. Manche Tabellen sahen in Zettlr weiterhin wie Code aus."
     },
     "alt:typora:orig.intro": {
-      "h": "7ad6c9caae52",
-      "t": "Typora ist ein kostenpflichtiger Markdown-Editor, in dem Ihr Schreiben beim Tippen seine fertige Form annimmt."
+      "h": "f52418527263",
+      "t": "Typora ist ein kostenpflichtiger Markdown-Editor, in dem **Ihr Text schon beim Schreiben seine fertige Form annimmt**."
     },
     "alt:typora:orig.slides[0].alt": {
       "h": "4a71db8827be",

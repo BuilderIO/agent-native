@@ -9,8 +9,8 @@
       "t": "Analisado em dezembro de 2026 · GridCraft 0.20.0 · Comparado com o Microsoft Excel para Mac"
     },
     "rev:gridcraft:intro": {
-      "h": "c4303861e0e4",
-      "t": "O GridCraft é um editor de planilhas gratuito com controles familiares do Excel. Se você compartilhar um relatório de vendas, **os totais e a formatação precisam ser preservados ao voltar para o Excel**."
+      "h": "8b133ce783fa",
+      "t": "Quando um colega abrir seu relatório de vendas no Excel, **os totais e a formatação ainda vão estar iguais**?"
     },
     "rev:gridcraft:launch": {
       "h": "f6562fb2c2d0",
@@ -65,8 +65,8 @@
       "t": "O GridCraft é uma planilha gratuita e de código aberto, com o layout do Excel e suporte a arquivos XLSX. Macros, Power Query e pastas de trabalho compartilhadas são alguns dos diferenciais do Excel."
     },
     "rev:gridcraft:v.intro": {
-      "h": "c4303861e0e4",
-      "t": "O GridCraft é um editor de planilhas gratuito com controles familiares do Excel. Se você compartilhar um relatório de vendas, **os totais e a formatação precisam ser preservados ao voltar para o Excel**."
+      "h": "8b133ce783fa",
+      "t": "Quando um colega abrir seu relatório de vendas no Excel, **os totais e a formatação ainda vão estar iguais**?"
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",

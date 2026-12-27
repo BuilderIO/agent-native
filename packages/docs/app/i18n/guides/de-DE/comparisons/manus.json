@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "bb6bb8e0609f",
-      "t": "**Überlegen Sie, Manus zu verlassen: Soll es weiterarbeiten, wenn Sie Ihren Laptop zuklappen, oder möchten Sie lieber selbst den Computer auswählen, auf dem es läuft?** Manus arbeitet in der Cloud weiter an einem Rechercheauftrag, während Ihr Laptop zugeklappt ist. Hermes Agent und OpenClaw laufen auf einem Computer Ihrer Wahl, der dafür eingeschaltet bleiben muss."
+      "h": "d4acbe92a6ed",
+      "t": "Manus erledigt Rechercheaufgaben in der Cloud, während Ihr Laptop geschlossen ist. Wenn Sie zu einem Open-Source-Assistenten wechseln, den Sie selbst betreiben, **kann er nach Zeitplan weiterarbeiten, ohne dass Manus-Guthaben anfällt?**"
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",
       "t": "Manus ist die gehostete Option: Es arbeitet in einem Cloud-Browser, Sie können zuschauen oder übernehmen und die Folien vor dem Herunterladen bearbeiten. Hermes Agent und OpenClaw laufen auf einem Computer Ihrer Wahl. Aufgaben nach Zeitplan werden daher nur ausgeführt, solange dieser Rechner eingeschaltet ist.\n\nIm Alltag kommt es darauf an, wer den Rechner am Laufen hält, wer für das Modell bezahlt und wie viel Einrichtung Sie selbst übernehmen."
     },
     "alt:manus:orig.intro": {
-      "h": "55e3d517734e",
-      "t": "Manus ist ein gehosteter Assistent. Die Anleitung zeigt, wie es einen Auftrag plant und auf einem Cloud-Computer bearbeitet."
+      "h": "d7ffc49db094",
+      "t": "Manus erledigt Rechercheaufgaben auf einem Cloud-Computer, sodass **Aufgaben weiterlaufen, nachdem Sie Ihren Laptop geschlossen haben**."
     },
     "alt:manus:orig.slides[0].alt": {
       "h": "76317f1cf4f5",

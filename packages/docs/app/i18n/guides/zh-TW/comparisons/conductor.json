@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "8741affdf2f6",
-      "t": "同時使用多個編碼代理，代表您得管理多份專案副本。**免費應用程式能為每項任務各自建立副本嗎？還是流暢的 Mac 設定值得付費？**"
+      "h": "863aa4df413e",
+      "t": "Conductor 會在 Mac 上為每個編碼代理建立一份專案副本。如果改用免費的開放原始碼替代方案，**您能保留按任務分開處理的工作流程，同時維持精緻的使用體驗嗎？**"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",
       "t": "**T3 Code 會列出對話，Conductor 和 Emdash 則會以工作區列出任務。** Conductor 把 pull request 放在聊天旁邊，讓您在合併前查看還有哪些事項尚未完成。當代理需要回覆時，T3 Code 會把對話移回最上方。Emdash 會為每個任務建立一份專案副本，並在同一個視窗中顯示變更和 pull request。"
     },
     "alt:conductor:orig.intro": {
-      "h": "2b936133966d",
-      "t": "Conductor 是一款 Mac 應用程式，可讓您管理一組程式設計代理，從提出需求到合併 pull request 都能完成。"
+      "h": "7f14c450eae9",
+      "t": "Conductor 是一款 Mac 應用程式，可管理一組編碼代理，**從第一個需求到合併提取要求**。"
     },
     "alt:conductor:orig.slides[0].alt": {
       "h": "dcda10e11e49",

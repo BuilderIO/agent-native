@@ -49,8 +49,8 @@
       "t": "openDAW ist ein kostenloses Musikstudio im Browser mit integrierten Instrumenten und Clip-Start. VST-Plug-ins und Vocal-Comping mit mehreren Takes werden nicht unterstützt."
     },
     "rev:opendaw:v.intro": {
-      "h": "477884fcd765",
-      "t": "Öffnen Sie openDAW in einem Browser, und Sie können Schlagzeug, Basslinie und Tasteninstrumente nutzen, ohne auch nur einen Sound zu kaufen. Das kostenlose Musikstudio kommt stärker an seine Grenzen, **wenn Sie Gesang aufnehmen oder einen Synthesizer verwenden möchten, den Sie bereits besitzen**."
+      "h": "ee3717f2f642",
+      "t": "Öffnen Sie openDAW im Browser, können Sie Schlagzeug, Bass und Tasten spielen lassen, ohne auch nur einen Sound zu kaufen. Die größere Herausforderung kommt, **wenn Sie eine Sängerin oder einen Sänger aufnehmen oder einen Synthesizer verwenden möchten, den Sie bereits besitzen**."
     },
     "rev:opendaw:v.good[0]": {
       "h": "93386c804ca7",

@@ -53,8 +53,8 @@
       "t": "TextureCraft ist eine kostenlose Open-Source-App zum Bemalen von 3D-Modellen und hat einen ähnlichen Aufbau wie Painter: Materialien links, das Modell in der Mitte und Ebenen rechts. Einen SPP-Reader gibt es nicht. Gemeinsame Painter-Projekte bleiben also in Painter."
     },
     "rev:texturecraft:v.intro": {
-      "h": "cd99e7d45d8a",
-      "t": "Mit TextureCraft können Sie 3D-Modelle kostenlos bemalen. Wenn Sie mitten in einem Projekt in Painter sind, hängt ein Wechsel davon ab, ob **Ihre Ebenen und Masken bearbeitbar bleiben**."
+      "h": "8b9ecab6fb71",
+      "t": "Wenn Sie mitten in der Bearbeitung eines Modells in Painter sind, hängt der Wechsel zu TextureCraft davon ab, **dass Ihre Ebenen und Masken bearbeitbar bleiben**."
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",

@@ -9,8 +9,8 @@
       "t": "2026年12月审核"
     },
     "rev:openpencil:intro": {
-      "h": "8ff9cbc625f0",
-      "t": "OpenPencil 无需账号即可编辑本地 Figma 文件。如果您修改了标题，**文件回到 Figma 后还有什么会发生变化？**"
+      "h": "268ac90efe6d",
+      "t": "你只想改一个标题。文件返回 Figma 后，**还会有哪些内容发生变化**？"
     },
     "rev:openpencil:choice": {
       "h": "476a80ef216b",
@@ -57,8 +57,8 @@
       "t": "OpenPencil 可免费编辑本地 Figma 文件。看看它如何处理设计改动，以及在原型、插件和团队库方面有哪些不足。"
     },
     "rev:openpencil:v.intro": {
-      "h": "8ff9cbc625f0",
-      "t": "OpenPencil 无需账号即可编辑本地 Figma 文件。如果您修改了标题，**文件回到 Figma 后还有什么会发生变化？**"
+      "h": "268ac90efe6d",
+      "t": "你只想改一个标题。文件返回 Figma 后，**还会有哪些内容发生变化**？"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",

@@ -53,8 +53,8 @@
       "t": "Open Slide 可讓您直接在 Agent-Native 手動製作新的寬螢幕簡報，也可以在終端機透過 Claude Code 和 Codex 製作，不支援匯入現有的 PowerPoint (.pptx) 檔案。"
     },
     "rev:openslide:v.intro": {
-      "h": "c193c221e6c6",
-      "t": "Open Slide 是免費的簡報編輯器，讓您手動製作簡報，或透過程式設計代理協助完成。**把投影片傳給同事後，他們能在 PowerPoint 中編輯多少內容？**"
+      "h": "8f10aa00870d",
+      "t": "您已完成投影片，但同事需要在演講前更新內容。**他們在 PowerPoint 中能編輯多少內容？**"
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",

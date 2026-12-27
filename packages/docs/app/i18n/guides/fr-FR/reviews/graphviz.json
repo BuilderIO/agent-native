@@ -53,8 +53,8 @@
       "t": "Graphviz Online est une page gratuite qui organise un réseau de connexions à partir d’une liste saisie. Pour les plans, les maquettes filaires et les étiquettes placées à la main, OmniGraffle se distingue."
     },
     "rev:graphviz:v.intro": {
-      "h": "69ffd56af7f8",
-      "t": "Fournissez à Graphviz Online une liste de connexions et il dessinera le réseau pour vous. Le plus difficile est de **garder chaque itinéraire lisible** à mesure que les lignes se multiplient."
+      "h": "9a86a661e99f",
+      "t": "Une carte des itinéraires aériens peut vite devenir un enchevêtrement de lignes. Le défi consiste à **suivre un itinéraire sur la carte** lorsque Graphviz choisit l’emplacement de chaque ville."
     },
     "rev:graphviz:v.good[0]": {
       "h": "6be4e98da184",

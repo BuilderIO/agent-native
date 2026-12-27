@@ -53,8 +53,8 @@
       "t": "CADCrafts kostenlose Web-App eignet sich für DXF-Pläne, die nicht zurück in AutoCAD müssen. Behalten Sie AutoCAD, wenn Kundinnen und Kunden bearbeitbare Zeichnungen zurückbrauchen, 3D-Modelle oder verknüpfte Plansätze benötigen."
     },
     "rev:cadcraft:v.intro": {
-      "h": "f6cd1bcccf80",
-      "t": "Mit CADCraft können Sie kostenlos einen maßstabsgetreuen Grundriss zeichnen und ausdrucken. Wenn Ihnen ein Kunde eine AutoCAD-Zeichnung schickt, **was bleibt nach dem Rückweg erhalten?**"
+      "h": "0a5434ab3885",
+      "t": "Ein Kunde schickt Ihnen eine AutoCAD-Zeichnung, die Sie geringfügig ändern sollen. **Kann der Kunde sie noch bearbeiten**, wenn Sie sie zurückschicken?"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "111a755d0b57",

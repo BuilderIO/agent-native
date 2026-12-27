@@ -49,8 +49,8 @@
       "t": "openDAW est un studio de musique gratuit dans le navigateur, avec des instruments intégrés et le lancement de clips, mais sans prise en charge des plug-ins VST ni assemblage de prises vocales multiples."
     },
     "rev:opendaw:v.intro": {
-      "h": "477884fcd765",
-      "t": "Ouvrez openDAW dans un navigateur et vous pouvez créer une batterie, une ligne de basse et une partie de clavier sans acheter le moindre son. Ce studio de musique gratuit est davantage mis à l’épreuve **quand vous voulez enregistrer un chanteur ou utiliser un synthé que vous possédez déjà**."
+      "h": "ee3717f2f642",
+      "t": "Ouvrez openDAW dans un navigateur et vous pouvez lancer une batterie, une ligne de basse et des claviers sans acheter le moindre son. Le vrai test arrive **quand vous voulez enregistrer une voix ou utiliser un synthétiseur que vous possédez déjà**."
     },
     "rev:opendaw:v.good[0]": {
       "h": "93386c804ca7",

@@ -9,8 +9,8 @@
       "t": "評測日期：2026 年 12 月 · GridCraft 0.20.0 · 與 Mac 版 Microsoft Excel 比較"
     },
     "rev:gridcraft:intro": {
-      "h": "c4303861e0e4",
-      "t": "GridCraft 是免費的試算表編輯器，操作方式和 Excel 很熟悉。如果您要分享銷售報表，**總計和格式必須在檔案回到 Excel 後保持不變**。"
+      "h": "8b133ce783fa",
+      "t": "同事在 Excel 中開啟您的銷售報告時，**總計和格式還會一致嗎？**"
     },
     "rev:gridcraft:launch": {
       "h": "f6562fb2c2d0",
@@ -65,8 +65,8 @@
       "t": "GridCraft 是免費的開源試算表，版面和 XLSX 檔案都與 Excel 相似。巨集、Power Query 和共用活頁簿則是 Excel 不同之處。"
     },
     "rev:gridcraft:v.intro": {
-      "h": "c4303861e0e4",
-      "t": "GridCraft 是免費的試算表編輯器，操作方式和 Excel 很熟悉。如果您要分享銷售報表，**總計和格式必須在檔案回到 Excel 後保持不變**。"
+      "h": "8b133ce783fa",
+      "t": "同事在 Excel 中開啟您的銷售報告時，**總計和格式還會一致嗎？**"
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",
