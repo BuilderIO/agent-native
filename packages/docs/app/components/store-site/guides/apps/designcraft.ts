@@ -59,7 +59,7 @@ export const designcraft: AppGuide = {
           app: "Layouts sent back as IDML",
           cells: [
             { status: "partial", text: "5 of 16 passed" },
-            "Colors shifted, text broke across different lines and **two layouts lost their first page**. One file crashed InDesign each time we opened it.",
+            "Colors shifted, line breaks moved, **two layouts lost their first page**, and one exported file crashed InDesign on opening.",
           ],
         },
         {
@@ -71,7 +71,7 @@ export const designcraft: AppGuide = {
         },
       ],
     },
-    body: "**You can send an editable copy, but you can’t save an InDesign .indd file.** DesignCraft exports IDML, which InDesign can open.\n\nIf the layout has to match exactly, keep editing in InDesign. Even with the same color values, three layouts came back in different colors.",
+    body: "**You can send an editable copy, but you can’t save an InDesign .indd file.** DesignCraft exports IDML, which InDesign can open.\n\nIf the layout has to match exactly, keep editing in InDesign. Colors can shift on return even when the color values stay the same.",
     evidence: {
       label: "What DesignCraft can open and save",
       href: "https://github.com/storytold/designcraft/blob/main/docs/file-format-parity.md",
@@ -81,7 +81,7 @@ export const designcraft: AppGuide = {
     "**Choose DesignCraft if you control the layout and deliver a PDF.** It’s especially handy for a recurring newsletter where you can reuse the typography and quickly proof each issue.\n\n**Keep InDesign for shared production.** You’ll avoid repairing layouts after a handoff, and your team can review the same document through a link.",
   method: [
     [
-      "We used DesignCraft 0.22.0 for the web, the version available here. We checked .indd import and PDF/X with the separate 0.23.0 command-line tool.",
+      "We used DesignCraft 0.22.0 for the web, the version available here. We checked .indd import and PDF/X with the separate 0.23.0 command-line tool. All four .indd files opened there, but each lost text: without the original fonts, text no longer fit in 24 places in one flyer, and even with the original fonts and pictures, three frames cut off text in a 28-page booklet.",
     ],
     [
       "InDesign is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
@@ -132,12 +132,12 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Expect to repair missing text.** All four .indd files opened in DesignCraft’s separate import tool, but each lost some text.",
+            "**Expect to repair missing text.** DesignCraft’s separate import tool can open .indd files, but every one we tried lost text.",
           ],
         },
         {
           text: [
-            "Without the original fonts, text no longer fit in 24 places in one flyer. Even with the right fonts and pictures, three frames cut off text in a 28-page booklet.",
+            "Missing fonts cause widespread text overflow, and frames can still cut off text even when the original fonts and pictures are installed.",
           ],
         },
         {
