@@ -675,7 +675,8 @@ const arSA = {
     },
     listing: {
       meetily: {
-        overview: "يتطلب Meetily Community جهاز Apple silicon Mac. عندما تنقر على Get، يطلب Desktop إذنًا قبل تنزيل التطبيق (48.1 MB) من Zackriya Solutions وخمسة ملفات نموذج (3.41 GB إجمالًا) من Hugging Face. يقوم Parakeet بنسخ التسجيلات إلى نص ويقوم Qwen بإنشاء ملخصات على جهاز Mac الخاص بك.\n\nلأي تسجيل موجود في Downloads أو على Desktop، افتح Meetily أولًا. في Agent-Native، اختر “Copy recording to Meetily”، ثم استورد النسخة في Meetily.\n\nتحقق من الأسماء والمواعيد النهائية مقابل النص المكتوب قبل مشاركة ملاحظاتك. تُظهر الصور إصدار Linux.",
+        overview:
+          "يتطلب Meetily Community جهاز Apple silicon Mac. عندما تنقر على Get، يطلب Desktop إذنًا قبل تنزيل التطبيق (48.1 MB) من Zackriya Solutions وخمسة ملفات نموذج (3.41 GB إجمالًا) من Hugging Face. يقوم Parakeet بنسخ التسجيلات إلى نص ويقوم Qwen بإنشاء ملخصات على جهاز Mac الخاص بك.\n\nلأي تسجيل موجود في Downloads أو على Desktop، افتح Meetily أولًا. في Agent-Native، اختر “Copy recording to Meetily”، ثم استورد النسخة في Meetily.\n\nتحقق من الأسماء والمواعيد النهائية مقابل النص المكتوب قبل مشاركة ملاحظاتك. تُظهر الصور إصدار Linux.",
         features: {
           "0": "نسخ الاجتماعات المسجلة إلى نص",
           "1": "البحث في النص المكتوب",

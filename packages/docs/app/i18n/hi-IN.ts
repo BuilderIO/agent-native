@@ -666,7 +666,8 @@ const hiIN = {
     },
     listing: {
       meetily: {
-        overview: "Meetily Community को Apple silicon Mac की आवश्यकता है। जब आप Get पर क्लिक करते हैं, तो Desktop ऐप (48.1 MB) को Zackriya Solutions से और पांच मॉडल फ़ाइलों (कुल 3.41 GB) को Hugging Face से डाउनलोड करने से पहले पूछता है। Parakeet रिकॉर्डिंग को ट्रांसक्राइब करता है और Qwen आपके Mac पर सारांश बनाता है।\n\nDownloads या Desktop में किसी रिकॉर्डिंग के लिए, पहले Meetily खोलें। Agent-Native में “Copy recording to Meetily” चुनें, और फिर कॉपी को Meetily में आयात करें।\n\nअपने नोट्स साझा करने से पहले ट्रांसक्रिप्ट से नामों और समय-सीमाओं की जांच करें। तस्वीरों में Linux संस्करण दिखाया गया है।",
+        overview:
+          "Meetily Community को Apple silicon Mac की आवश्यकता है। जब आप Get पर क्लिक करते हैं, तो Desktop ऐप (48.1 MB) को Zackriya Solutions से और पांच मॉडल फ़ाइलों (कुल 3.41 GB) को Hugging Face से डाउनलोड करने से पहले पूछता है। Parakeet रिकॉर्डिंग को ट्रांसक्राइब करता है और Qwen आपके Mac पर सारांश बनाता है।\n\nDownloads या Desktop में किसी रिकॉर्डिंग के लिए, पहले Meetily खोलें। Agent-Native में “Copy recording to Meetily” चुनें, और फिर कॉपी को Meetily में आयात करें।\n\nअपने नोट्स साझा करने से पहले ट्रांसक्रिप्ट से नामों और समय-सीमाओं की जांच करें। तस्वीरों में Linux संस्करण दिखाया गया है।",
         features: {
           "0": "रिकॉर्ड की गई बैठकों को ट्रांसक्राइब करें",
           "1": "ट्रांसक्रिप्ट में खोजें",
