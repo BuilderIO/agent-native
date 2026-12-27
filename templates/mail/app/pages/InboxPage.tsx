@@ -52,6 +52,7 @@ import { useGoogleAuthStatus } from "@/hooks/use-google-auth";
 import {
   INBOX_PAGE_SIZE,
   inboxFirstPageInput,
+  moveDefaultInboxTabQuery,
   invalidateInboxThreads,
   inboxThreadsHasNextPage,
   mergeInboxThreadPages,
@@ -803,6 +804,20 @@ export function InboxPage() {
       isGoogleConnected,
     });
     if (defaultHref !== "/inbox") {
+      const targetTab = resolveInboxTabId(
+        new URL(defaultHref, "http://local").searchParams,
+      );
+      if (targetTab) {
+        moveDefaultInboxTabQuery(
+          queryClient,
+          inboxFirstPageInput({
+            tab: undefined,
+            accountEmails: inboxAccountEmails,
+            inboxFilter,
+          }),
+          targetTab,
+        );
+      }
       void navigate(defaultHref, { replace: true });
     }
   }, [
@@ -810,9 +825,12 @@ export function InboxPage() {
     activeInboxTab,
     activeLabel,
     combineInbox,
+    inboxAccountEmails,
+    inboxFilter,
     inboxThreads.data,
     inboxThreads.isFetching,
     listFilter,
+    queryClient,
     isOnboardingPreview,
     isGoogleConnected,
     navigate,

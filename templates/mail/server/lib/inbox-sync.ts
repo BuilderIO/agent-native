@@ -842,10 +842,6 @@ function streamWatermark(
 // say whether an INBOX removal is still returned under that filter, so the
 // archive stream reads label removals unfiltered and only uses their thread ids
 // to delete rows. It never fetches a thread.
-type SettledLabelsPatch =
-  | { ok: true; patch: Pick<SyncAccountPatch, "labels" | "labelsUpdatedAt"> }
-  | { ok: false; error: unknown };
-
 async function runIncrementalSyncStep(
   ownerEmail: string,
   accountEmail: string,
@@ -854,7 +850,6 @@ async function runIncrementalSyncStep(
   claimId: string,
   connectedAccountEmails?: readonly string[],
   onChanged?: () => void,
-  extraPatchPromise?: Promise<SettledLabelsPatch>,
 ): Promise<SyncStepResult> {
   const readStartedAt = Date.now();
   let inboxHistory: any;
@@ -1289,14 +1284,9 @@ async function runIncrementalSyncStep(
   const degradedCount =
     degraded.hydrate.length + degraded.verify.length + corruptCount;
   const syncedAt = Date.now();
-  const extraPatchResult = extraPatchPromise
-    ? await extraPatchPromise
-    : undefined;
-  const extraPatch = extraPatchResult?.ok ? extraPatchResult.patch : undefined;
   if (hydrateError) {
     await patchProgress(ownerEmail, accountEmail, claimId, {
       ...(!hasThreadReads ? cursorPatch : {}),
-      ...(extraPatch ?? {}),
       hydratePendingIds,
       archivePendingIds,
       degraded,
@@ -1304,12 +1294,8 @@ async function runIncrementalSyncStep(
     });
     throw hydrateError;
   }
-  if (extraPatchResult && !extraPatchResult.ok) {
-    throw extraPatchResult.error;
-  }
   await patchProgress(ownerEmail, accountEmail, claimId, {
     ...(!hasThreadReads ? cursorPatch : {}),
-    ...(extraPatch ?? {}),
     hydratePendingIds,
     archivePendingIds,
     degraded,
@@ -1462,11 +1448,51 @@ export async function syncInboxAccount(
       opts?.force ||
       row.labelsUpdatedAt == null ||
       Date.now() - row.labelsUpdatedAt > LABELS_TTL_MS;
-    const refreshLabelsInParallel =
+    if (
       labelsStale &&
       row.historyId != null &&
       row.fullSyncPhase !== "reconcile" &&
-      Date.now() < deadline;
+      Date.now() < deadline
+    ) {
+      const result = await gmailListLabels(accessToken, "incremental");
+      const rawLabels: Array<{
+        id: string;
+        name: string;
+        type?: string;
+        color?: { backgroundColor?: string };
+        messagesTotal?: number;
+        messagesUnread?: number;
+        threadsTotal?: number;
+        threadsUnread?: number;
+      }> = Array.isArray(result.labels) ? result.labels : [];
+      const labels: CachedGmailLabel[] = rawLabels.map((l) => ({
+        id: l.id,
+        name: l.name,
+        ...(l.type !== undefined ? { type: l.type } : {}),
+        ...(l.color?.backgroundColor !== undefined
+          ? { color: l.color.backgroundColor }
+          : {}),
+        ...(l.messagesTotal !== undefined
+          ? { messagesTotal: l.messagesTotal }
+          : {}),
+        ...(l.messagesUnread !== undefined
+          ? { messagesUnread: l.messagesUnread }
+          : {}),
+        ...(l.threadsTotal !== undefined
+          ? { threadsTotal: l.threadsTotal }
+          : {}),
+        ...(l.threadsUnread !== undefined
+          ? { threadsUnread: l.threadsUnread }
+          : {}),
+      }));
+      const labelsUpdatedAt = Date.now();
+      await patchProgress(ownerEmail, accountEmail, claim.claimId, {
+        labels,
+        labelsUpdatedAt,
+      });
+      row = { ...row, labels, labelsUpdatedAt };
+      changed = true;
+    }
 
     if (Date.now() >= deadline) {
       await releaseSyncAccount(ownerEmail, accountEmail, claim.claimId, "idle");
@@ -1541,48 +1567,6 @@ export async function syncInboxAccount(
         },
       );
     } else {
-      const labelsPatchPromise: Promise<SettledLabelsPatch> | undefined =
-        refreshLabelsInParallel
-          ? gmailListLabels(accessToken, "incremental").then(
-              (result): SettledLabelsPatch => {
-                const rawLabels: Array<{
-                  id: string;
-                  name: string;
-                  type?: string;
-                  color?: { backgroundColor?: string };
-                  messagesTotal?: number;
-                  messagesUnread?: number;
-                  threadsTotal?: number;
-                  threadsUnread?: number;
-                }> = Array.isArray(result.labels) ? result.labels : [];
-                const labels: CachedGmailLabel[] = rawLabels.map((l) => ({
-                  id: l.id,
-                  name: l.name,
-                  ...(l.type !== undefined ? { type: l.type } : {}),
-                  ...(l.color?.backgroundColor !== undefined
-                    ? { color: l.color.backgroundColor }
-                    : {}),
-                  ...(l.messagesTotal !== undefined
-                    ? { messagesTotal: l.messagesTotal }
-                    : {}),
-                  ...(l.messagesUnread !== undefined
-                    ? { messagesUnread: l.messagesUnread }
-                    : {}),
-                  ...(l.threadsTotal !== undefined
-                    ? { threadsTotal: l.threadsTotal }
-                    : {}),
-                  ...(l.threadsUnread !== undefined
-                    ? { threadsUnread: l.threadsUnread }
-                    : {}),
-                }));
-                const labelsUpdatedAt = Date.now();
-                row = { ...row, labels, labelsUpdatedAt };
-                changed = true;
-                return { ok: true, patch: { labels, labelsUpdatedAt } };
-              },
-              (error: unknown): SettledLabelsPatch => ({ ok: false, error }),
-            )
-          : undefined;
       syncResult = await runIncrementalSyncStep(
         ownerEmail,
         accountEmail,
@@ -1593,18 +1577,7 @@ export async function syncInboxAccount(
         () => {
           changed = true;
         },
-        labelsPatchPromise,
       );
-      if (syncResult.restartedFullSync && labelsPatchPromise) {
-        const freshLabels = await labelsPatchPromise;
-        if (!freshLabels.ok) throw freshLabels.error;
-        await patchProgress(
-          ownerEmail,
-          accountEmail,
-          claim.claimId,
-          freshLabels.patch,
-        );
-      }
       incrementalAlone = !syncResult.restartedFullSync;
       if (
         !syncResult.restartedFullSync &&

@@ -44,6 +44,8 @@ import {
   invalidateInboxThreads,
   inboxSyncRefetchInterval,
   inboxSyncQueryKey,
+  INBOX_THREADS_QUERY_KEY,
+  moveDefaultInboxTabQuery,
   refreshInboxNow,
   useInboxSyncPoller,
   useInboxThreads,
@@ -840,10 +842,19 @@ describe("useInboxThreads first-load cache binding and non-blocking rows", () =>
       fakeResponse,
       binding,
     );
+    // Before redirect, only the single default key is cached.
+    expect(
+      queryClient.getQueriesData({ queryKey: INBOX_THREADS_QUERY_KEY }),
+    ).toHaveLength(1);
+
     const resolvedInput: ListInboxThreadsInput = {
       ...initialInput,
       tab: "important",
     };
+    act(() => {
+      moveDefaultInboxTabQuery(queryClient, initialInput, "important");
+      hook.rerender({ input: resolvedInput });
+    });
     expect(recordActionQueryBrowserPersist).toHaveBeenCalledWith(
       expect.objectContaining({
         queryKey: ["action", "list-inbox-threads", resolvedInput],
@@ -851,11 +862,11 @@ describe("useInboxThreads first-load cache binding and non-blocking rows", () =>
       fakeResponse,
       binding,
     );
-
-    // Switching from /inbox (tab: undefined) to /inbox?tab=important hits the seeded cache with zero extra fetches.
-    act(() => hook.rerender({ input: resolvedInput }));
     expect(hook.result.current.data?.items[0]?.id).toBe("important-message");
     expect(callActionWithRetry).toHaveBeenCalledTimes(1);
+    expect(
+      queryClient.getQueriesData({ queryKey: INBOX_THREADS_QUERY_KEY }),
+    ).toHaveLength(1);
 
     hook.unmount();
     queryClient.clear();

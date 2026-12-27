@@ -32,6 +32,7 @@ import {
   type QueryClient,
   type UseQueryResult,
 } from "@tanstack/react-query";
+import { useEffect } from "react";
 
 export const INBOX_THREADS_QUERY_KEY = ["action", "list-inbox-threads"];
 export const INBOX_SYNC_QUERY_KEY = ["mail-inbox-sync"];
@@ -350,6 +351,47 @@ function freshCompleteInboxScope(
   return covered >= total && pages.some(([, data]) => data?.complete === true);
 }
 
+const inboxPersistMeta = new WeakMap<
+  InboxQueryResult,
+  { response: Response | undefined; cacheBinding: object | undefined }
+>();
+
+export function moveDefaultInboxTabQuery(
+  qc: QueryClient,
+  defaultInput: ListInboxThreadsInput,
+  targetTab: string,
+) {
+  const defaultKey = inboxThreadsQueryKey(defaultInput);
+  const raw = qc.getQueryData<InboxQueryResult>(defaultKey);
+  if (!raw || raw.activeTabId !== targetTab) return;
+  const resolvedKey = inboxThreadsQueryKey({
+    ...defaultInput,
+    tab: targetTab,
+    offset: defaultInput.offset ?? 0,
+  });
+  const existingResolved = qc.getQueryData<InboxQueryResult>(resolvedKey);
+  if (
+    !existingResolved ||
+    existingResolved.clientSnapshotId < raw.clientSnapshotId
+  ) {
+    qc.setQueryData<InboxQueryResult>(resolvedKey, raw);
+  }
+  const persistMeta = inboxPersistMeta.get(raw);
+  if (persistMeta) {
+    const resolvedQuery = qc
+      .getQueryCache()
+      .find({ queryKey: resolvedKey, exact: true });
+    if (resolvedQuery) {
+      recordActionQueryBrowserPersist(
+        resolvedQuery,
+        persistMeta.response,
+        persistMeta.cacheBinding,
+      );
+    }
+  }
+  qc.removeQueries({ queryKey: defaultKey, exact: true, type: "inactive" });
+}
+
 function fetchInboxThreads(
   input: ListInboxThreadsInput,
   signal: AbortSignal,
@@ -407,25 +449,8 @@ function fetchInboxThreads(
       labels: incoming.labels,
       clientSnapshotId,
     });
-    if (input.tab === undefined && incoming.activeTabId) {
-      const resolvedKey = inboxThreadsQueryKey({
-        ...input,
-        tab: incoming.activeTabId,
-        offset,
-      });
-      const existingResolved = qc.getQueryData<InboxQueryResult>(resolvedKey);
-      if (
-        !existingResolved ||
-        existingResolved.clientSnapshotId < incoming.clientSnapshotId
-      ) {
-        qc.setQueryData<InboxQueryResult>(resolvedKey, incoming);
-      }
-      const resolvedQuery = qc
-        .getQueryCache()
-        .find({ queryKey: resolvedKey, exact: true });
-      if (resolvedQuery && !signal.aborted) {
-        recordActionQueryBrowserPersist(resolvedQuery, response, cacheBinding);
-      }
+    if (!signal.aborted) {
+      inboxPersistMeta.set(incoming, { response, cacheBinding });
     }
     seedInboxTabPreviews(qc, input, incoming);
     const current = qc.getQueryData<InboxQueryResult>(queryKey);
@@ -474,8 +499,9 @@ export function useInboxThreads(
 ) {
   const qc = useQueryClient();
   const queryKey = inboxThreadsQueryKey(input);
+  const queryHash = hashKey(queryKey);
   const canFetch = useActionQueryCanFetch(queryKey);
-  return useQuery<InboxQueryResult>({
+  const result = useQuery<InboxQueryResult>({
     queryKey,
     queryFn: ({ signal, queryKey: activeKey }) =>
       fetchInboxThreads(input, signal, qc, activeKey),
@@ -490,6 +516,15 @@ export function useInboxThreads(
         input.inboxFilter,
       ) as InboxQueryResult,
   });
+  useEffect(() => {
+    if (input.tab === undefined) return;
+    qc.removeQueries({
+      queryKey: inboxThreadsQueryKey({ ...input, tab: undefined }),
+      exact: true,
+      type: "inactive",
+    });
+  }, [qc, queryHash]);
+  return result;
 }
 
 export function useInboxSyncPoller(

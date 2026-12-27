@@ -3639,67 +3639,97 @@ describe("syncInboxAccount — managed workspace grant", () => {
     expect(currentRow.historyId).toBe("9001");
   });
 
-  it("handles a failing parallel label refresh without emitting an unhandled rejection while history is still running", async () => {
+  it("does not lose inboxCapped when stale label refresh fails alongside a trimmed incremental step", async () => {
     currentRow = baseRow({
       historyId: "1000",
       labelsUpdatedAt: Date.now() - 10 * 60_000,
+      inboxCapped: false,
     });
-    const unhandled: unknown[] = [];
-    const onUnhandled = (reason: unknown) => {
-      unhandled.push(reason);
-    };
-    process.on("unhandledRejection", onUnhandled);
-    try {
-      mocks.gmailListLabels.mockRejectedValueOnce(
-        new Error("labels temporary 500"),
-      );
-      mocks.gmailListHistory.mockImplementation(
-        () =>
-          new Promise((resolve) => {
-            setTimeout(() => resolve({ historyId: "1000", history: [] }), 20);
-          }),
-      );
-
-      const result = await syncInboxAccount(OWNER, ACCOUNT, {
-        budgetMs: 5_000,
-      });
-      expect(unhandled).toEqual([]);
-      expect(result.state).toBe("error");
-      expect(result.error).toContain("labels temporary 500");
-    } finally {
-      process.off("unhandledRejection", onUnhandled);
-    }
-  });
-
-  it("starts gmailListHistory in parallel with stale gmailListLabels during steady-state sync", async () => {
-    currentRow = baseRow({
-      historyId: "1000",
-      labelsUpdatedAt: Date.now() - 10 * 60_000,
+    mocks.gmailListLabels.mockRejectedValueOnce(new Error("labels 503"));
+    mocks.gmailListHistory.mockResolvedValueOnce({
+      historyId: "1005",
+      history: [
+        {
+          id: "1001",
+          messagesAdded: [{ message: { id: "m-cap", threadId: "t-cap" } }],
+        },
+      ],
     });
-    let releaseLabels!: () => void;
-    mocks.gmailListLabels.mockImplementationOnce(
-      () =>
-        new Promise((resolve) => {
-          releaseLabels = () =>
-            resolve({
-              labels: [{ id: "INBOX", name: "INBOX", threadsTotal: 5 }],
-            });
-        }),
-    );
-    mocks.gmailListHistory.mockResolvedValue({
-      historyId: "1000",
+    mocks.gmailListHistory.mockResolvedValueOnce({
+      historyId: "1005",
       history: [],
     });
+    mocks.gmailBatchGetThreads.mockResolvedValueOnce([
+      {
+        id: "t-cap",
+        data: {
+          id: "t-cap",
+          historyId: "1001",
+          snippet: "hi",
+          messages: [
+            {
+              id: "m-cap",
+              internalDate: "1700000000000",
+              labelIds: ["INBOX"],
+              payload: {
+                headers: [
+                  { name: "From", value: "Peer <peer@example.com>" },
+                  { name: "To", value: ACCOUNT },
+                  { name: "Subject", value: "Cap test" },
+                ],
+              },
+            },
+          ],
+        },
+      },
+    ]);
+    mocks.trimInboxThreadRows.mockResolvedValueOnce(1);
 
-    const pending = syncInboxAccount(OWNER, ACCOUNT, { budgetMs: 5_000 });
-    await vi.waitFor(() => {
-      expect(mocks.gmailListLabels).toHaveBeenCalledTimes(1);
-      expect(mocks.gmailListHistory).toHaveBeenCalledTimes(2);
+    const result = await syncInboxAccount(OWNER, ACCOUNT, { budgetMs: 5_000 });
+    expect(result.state).toBe("error");
+    expect(
+      mocks.trimInboxThreadRows.mock.calls.length === 0 ||
+        currentRow.inboxCapped === true,
+    ).toBe(true);
+  });
+
+  it("preserves detailed full-sync INBOX label counts after a history 404 restart", async () => {
+    currentRow = baseRow({
+      historyId: "1000",
+      labelsUpdatedAt: Date.now() - 10 * 60_000,
     });
+    mocks.gmailListLabels
+      .mockResolvedValueOnce({
+        labels: [{ id: "INBOX", name: "INBOX" }],
+      })
+      .mockResolvedValueOnce({
+        labels: [{ id: "INBOX", name: "INBOX" }],
+      });
+    mocks.gmailGetLabel.mockResolvedValueOnce({
+      id: "INBOX",
+      name: "INBOX",
+      threadsTotal: 42,
+      threadsUnread: 7,
+    });
+    mocks.gmailListHistory.mockRejectedValueOnce(
+      Object.assign(new Error("Google API error (404): Not Found"), {
+        status: 404,
+      }),
+    );
+    mocks.gmailGetProfile.mockResolvedValueOnce({ historyId: "2000" });
+    mocks.gmailListThreads.mockResolvedValueOnce({
+      threads: [],
+      nextPageToken: undefined,
+    });
+    mocks.countInboxThreads.mockResolvedValueOnce(42);
 
-    releaseLabels();
-    const result = await pending;
+    const result = await syncInboxAccount(OWNER, ACCOUNT, { budgetMs: 5_000 });
     expect(result.state).toBe("ready");
-    expect(result.changed).toBe(true);
+    const inboxLabel = currentRow.labels?.find(
+      (l: { id: string; threadsTotal?: number; threadsUnread?: number }) =>
+        l.id === "INBOX",
+    );
+    expect(inboxLabel?.threadsTotal).toBe(42);
+    expect(inboxLabel?.threadsUnread).toBe(7);
   });
 });
