@@ -61,6 +61,7 @@ import type {
 } from "@/pages/design-editor/history";
 import {
   applyDuplicateStackHistoryChanges,
+  limitFileCreationHistory,
   MAX_DESIGN_UNDO_STACK,
   filterFileDeletionHistoryEntry,
   applyGeometryHistoryDiff,
@@ -1441,12 +1442,10 @@ export function runUndo({
     fileHistoryMutationPendingRef.current = true;
     syncUndoRedoState();
     stack.splice(batchStart, entries.length);
-    fileCreationRedoStackRef.current = [
-      ...fileCreationRedoStackRef.current.slice(
-        -(MAX_DESIGN_UNDO_STACK - entries.length),
-      ),
+    fileCreationRedoStackRef.current = limitFileCreationHistory([
+      ...fileCreationRedoStackRef.current,
       ...entries,
-    ];
+    ]);
     const nextRedoOrder = [
       ...redoOrderRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
       "file-created" as const,
@@ -1599,11 +1598,11 @@ export function runUndo({
                   return separateEntry;
                 })
               : failedEntries;
-          const restoredUndoStack = [
+          const restoredUndoStack = limitFileCreationHistory([
             ...currentUndoStack.slice(0, insertionIndex),
             ...retryEntries,
             ...currentUndoStack.slice(insertionIndex),
-          ].slice(-MAX_DESIGN_UNDO_STACK);
+          ]);
           fileCreationUndoStackRef.current = restoredUndoStack;
           if (retryEntries.some((item) => restoredUndoStack.includes(item))) {
             historyOrderRef.current.splice(
