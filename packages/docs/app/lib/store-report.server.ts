@@ -335,8 +335,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       source: "capcut",
       note: `${name} got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. The letter covers several jobs, and the export times on this page are a separate measurement.`,
     };
-  // The Premiere Pro comparison takes all four letters from its own test. Its
-  // reviews keep each editor’s letter from the CapCut test.
   if (
     slug === "premiere-pro" &&
     reviewId &&
