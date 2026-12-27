@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { CLIPS_RECORDING_BOOTSTRAP_MARKER } from "../app/lib/recording-player-bootstrap.js";
 import {
+  assertImpersonalRecordingShellData,
   assertImpersonalRecordingShellHtml,
   emitNetlifyRecordingShell,
   STATIC_RECORDING_SHELL_DATA,
@@ -21,6 +22,8 @@ afterEach(async () => {
 
 const IMPERSONAL_SHELL_HTML = `<!doctype html><html><head><script ${CLIPS_RECORDING_BOOTSTRAP_MARKER}>()</script></head><body><script>window.__reactRouterContext={}</script></body></html>`;
 
+const ROOT_ONLY_DATA = '[{"_1":2},"root",{"_3":4},"data",{}]\n';
+
 describe("Netlify static /r/* recording shell emitter", () => {
   it("copies the prerendered shell outside /r/* while keeping the original client file intact", async () => {
     const publishDir = await mkdtemp(path.join(os.tmpdir(), "clips-r-shell-"));
@@ -28,30 +31,19 @@ describe("Netlify static /r/* recording shell emitter", () => {
     const sourceDir = path.join(publishDir, "r", "_shell");
     await mkdir(sourceDir, { recursive: true });
     await writeFile(path.join(sourceDir, "index.html"), IMPERSONAL_SHELL_HTML);
-    await writeFile(
-      path.join(publishDir, "r", "_shell.data"),
-      '[{"root":{"locale":"en-US"}}]\n',
-    );
+    await writeFile(path.join(publishDir, "r", "_shell.data"), ROOT_ONLY_DATA);
 
     const { htmlTarget, dataTarget } = emitNetlifyRecordingShell({
       publishDir,
     });
 
     expect(path.basename(htmlTarget)).toBe(STATIC_RECORDING_SHELL_HTML);
-    expect(dataTarget && path.basename(dataTarget)).toBe(
-      STATIC_RECORDING_SHELL_DATA,
-    );
+    expect(path.basename(dataTarget)).toBe(STATIC_RECORDING_SHELL_DATA);
     expect(await readFile(htmlTarget, "utf8")).toBe(IMPERSONAL_SHELL_HTML);
     expect(await readFile(path.join(sourceDir, "index.html"), "utf8")).toBe(
       IMPERSONAL_SHELL_HTML,
     );
-    expect(dataTarget).not.toBeNull();
-    if (!dataTarget) {
-      throw new Error("Expected emitted _r-shell.data path");
-    }
-    expect(await readFile(dataTarget, "utf8")).toBe(
-      '[{"root":{"locale":"en-US"}}]\n',
-    );
+    expect(await readFile(dataTarget, "utf8")).toBe(ROOT_ONLY_DATA);
   });
 
   it("refuses to emit HTML that leaks video URLs, thumbnails, discovery payloads, or sentinel paths", () => {
@@ -88,6 +80,17 @@ describe("Netlify static /r/* recording shell emitter", () => {
         "<html><head></head><body><script>window.__reactRouterContext={}</script></body></html>",
       ),
     ).toThrow(/data-clips-recording-bootstrap/);
+  });
+
+  it("refuses data that holds more than the root loader", () => {
+    expect(() =>
+      assertImpersonalRecordingShellData(ROOT_ONLY_DATA),
+    ).not.toThrow();
+    expect(() =>
+      assertImpersonalRecordingShellData(
+        '[{"_1":2,"_3":4},"root",{},"routes/_app.r.$recordingId",{}]\n',
+      ),
+    ).toThrow(/only hold the root loader/);
   });
 
   it("throws when the prerendered /r/_shell output is missing", async () => {
