@@ -4320,6 +4320,21 @@
         "label": "Samwize",
         "counts": [0, 1, 0],
         "href": "https://samwize.com/2026/12/19/trying-openpencil-as-a-free-design-mcp-tool/"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 0],
+        "href": "https://news.ycombinator.com/item?id=49926018"
+      },
+      {
+        "label": "XDA Developers",
+        "counts": [0, 1, 0],
+        "href": "https://www.xda-developers.com/after-years-on-figma-finally-found-free-alternative-id-actually-switch-to/"
+      },
+      {
+        "label": "Bluesky",
+        "counts": [0, 0, 1],
+        "href": "https://bsky.app/profile/t3m8ch.ru/post/3mtlqiikor22s"
       }
     ],
     "bugReports": {

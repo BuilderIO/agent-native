@@ -494,13 +494,6 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    OpenPencil: {
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
-    },
   },
   "alternatives/finder": {
     Finder: {
@@ -2470,13 +2463,6 @@ export const gradeReasons: Partial<
         sentence:
           "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
         status: "Not tested",
-      },
-    },
-    OpenPencil: {
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
     "Agent-Native Design": {
