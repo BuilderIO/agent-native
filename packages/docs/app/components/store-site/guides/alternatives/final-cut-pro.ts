@@ -47,7 +47,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
       good: [
         "**Find a shot by describing it.** On a Mac with Apple silicon, you can search for an action in the picture or a phrase in the dialogue. Visual Search works in U.S. English only.",
         "**Try another take in place.** Auditions let you compare several shots in the same spot on the timeline.",
-        "**Get finished videos out quickly.** A five-minute film took 43 seconds to export. The next fastest app, Kdenlive, took 99.",
+        "**Get finished videos out quickly.** Exports took less than half as long as in Kdenlive, the next fastest app we timed.",
         "**Buy the Mac app outright.** Apple still sells Final Cut Pro for Mac separately for $299.99 in the U.S.",
       ],
       bad: [
@@ -246,13 +246,13 @@ export const finalCutProAlternatives: AlternativesGuide = {
         intro:
           "Of these three, only FilmCraft lists **a way to exchange Final Cut Pro XML (FCPXML)**. The versions it lists are older than the ones Apple offers for export.",
         good: [
-          "**Drag along the timeline and the picture follows.** In the Mac app, jumping to another moment took under a tenth of a second. We haven’t timed the web edition Get installs.",
+          "**Drag along the timeline and the picture follows.** In the Mac app you barely wait for the next picture. We haven’t timed the web edition Get installs.",
           "**Switch angles within a scene.** FilmCraft has multicam controls, and a nested sequence lets you reuse the whole scene as one clip. We haven’t cut between cameras in it.",
           "**Record a mix as you watch.** The mixer can record your fader moves during playback, and you can adjust them on the timeline afterward. We haven’t recorded a mix.",
         ],
         bad: [
           "**Plan to rebuild part of the edit.** FilmCraft skips titles, separate audio clips, multicam clips and synced clips when it reads FCPXML.",
-          "**Check gradual slowdowns.** When we set a clip to slow down gradually, FilmCraft played it at normal speed, both in the preview and in the exported file.",
+          "**Check gradual slowdowns.** FilmCraft can play them at normal speed, even in the finished video. Ours did, so watch the export before you send it.",
           "**Bring your captions.** Speech recognition is switched off in FilmCraft. You can import an SRT file instead and save the captions to a new one.",
         ],
         quotes: [
@@ -350,7 +350,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Allow time for titles and effects.** Text and sizing controls are under Filters. One former Final Cut Pro user missed the ready-made effects.",
-          "**Leave time for exports.** Shotcut took 186 seconds to export our five-minute film, nearly twice as long as Kdenlive.",
+          "**Leave time for exports.** Shotcut took nearly twice as long as Kdenlive and over four times as long as Final Cut Pro.",
           "**Plan your camera cuts by hand.** Shotcut can line up clips by their sound, but we found no multicam switcher in the app or its feature list.",
         ],
         quotes: [
@@ -417,7 +417,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "We found no documented way" },
             { status: "missing", text: "Our test file didn’t open" },
-            "Kdenlive didn’t open our FCPXML test project. Start from the original footage or a finished movie.",
+            "Start from the original footage or a finished movie.",
           ],
         },
         {
@@ -433,7 +433,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "No importer in code" },
             { status: "missing", text: "Sample file didn’t open" },
-            "Shotcut didn’t open the one sample FCPXML file we tried. To change individual shots, plan to rebuild the edit.",
+            "To change individual shots, plan to rebuild the edit.",
           ],
         },
       ],
