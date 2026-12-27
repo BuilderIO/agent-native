@@ -9,7 +9,7 @@ export const granolaAlternatives: AlternativesGuide = {
   slug: "granola",
   lead: "Halfway through a call, Jon moves his deadline and Maya hands a job to Sam. **Which free app still gets everyone’s to-do list right?**",
   overview:
-    "Try Meetily first. **Its first summary had every job and final deadline right each time we gave it our made-up call**, though it also added details nobody said.\n\nYogurt has the highest grade because it offers more features. The grades don’t count how well each app followed our call. Stay with Granola if you take notes on your phone.",
+    "Try Meetily first. **Its first summary had every job and final deadline right each time we gave it our made-up call**, though it also added details nobody said. All three apps first heard our Jon as “John”, and we didn’t count that as a mistake.\n\nYogurt has the highest grade because it offers more features. The grades don’t count how well each app followed our call. Stay with Granola if you take notes on your phone.",
   original: {
     intro:
       "Granola turns a call and your own rough notes into a tidy summary, **without a bot joining the meeting**.",
@@ -83,7 +83,7 @@ export const granolaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Yogurt followed both changes of plan in all three live calls on Linux, but **only the first summary had every name and date right**. The second called Jon “Client” and lost the email’s deadline. The third put the launch on the wrong day of the week.",
+          "Yogurt followed both changes of plan in all three live calls on Linux, but **only the first summary’s Next steps gave everyone the right job and deadline**. The second called Jon “Client” and lost the email’s deadline. The third listed only Jon’s job there.",
         quotes: [
           {
             kind: "good",
@@ -106,7 +106,7 @@ export const granolaAlternatives: AlternativesGuide = {
           "**It finds your own notes too.** Searching for a word we had only typed brought up all three meetings.",
         ],
         bad: [
-          "**Two of its three live summaries got a name or date wrong.** Yogurt followed both changes of plan in every live call on Linux. But the second summary called Jon “Client” and lost the email’s deadline, and the third put the launch on the wrong day of the week.",
+          "**Two of its three live summaries got a person or date wrong.** The second didn’t name Jon as the tester or say when the email was due. The third put the launch on the wrong day of the week.",
           "**It’s very new.** The project went public in November 2026 and gets frequent updates.",
           "**It can give a job to the wrong person.** We uploaded one recording of the call on a Mac, and the transcript had Maya’s job going to Sam. In three summaries, Next steps gave it to Maya twice and to both of them once.",
           "**Your own notes may stay separate.** The reminder we typed was saved every time, but no first summary mentioned it. It appeared once we asked for a new one.",
@@ -137,12 +137,12 @@ export const granolaAlternatives: AlternativesGuide = {
         "Anarlog keeps your own notes, the summary and the transcript side by side. **It suits people who want to choose which AI reads their meetings.** It used to be called Hyprnote.",
       slides: [
         {
-          src: "/store-preview/guides/granola/anarlog-corrections.webp",
-          alt: "Close-up of Anarlog’s transcript. Speaker 1 moves the booking form to Friday, January 15, and You hand the photo licenses to Sam. Priya’s name is misheard as PREA",
+          src: "/store-preview/guides/granola/anarlog-typed-note.webp",
+          alt: "Close-up of an Anarlog note during recording, with the typed line “ask Priya about the old logo”",
           caption:
-            "Anarlog caught both changes in this call, but misheard Priya’s name.",
-          width: 1256,
-          height: 785,
+            "We typed this during the call, and Anarlog saved it word for word.",
+          width: 749,
+          height: 432,
         },
         {
           src: "/store-preview/guides/granola/anarlog-summary.webp",
@@ -155,7 +155,7 @@ export const granolaAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/granola/anarlog-transcript.webp",
           alt: "Anarlog’s transcript of the made-up call, with each line marked You or Speaker 1",
           caption:
-            "This transcript kept January 15. The next two wrote January 5.",
+            "It caught both changes here but heard Priya as “PREA”. The next two transcripts turned January 15 into January 5.",
           width: 2000,
           height: 1250,
         },
