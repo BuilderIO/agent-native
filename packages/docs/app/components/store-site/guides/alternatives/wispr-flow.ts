@@ -66,7 +66,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           },
           {
             q: "Does Hex work offline?",
-            a: "**Yes, after the first run.** Its maker says it downloads a speech model on first run and transcribes on your machine from then on. Separately, on a rented Mac on December 26, 2026, Hex 3.9.1's command-line tool transcribed a made-up recording offline and kept its dates, names and $500 ceiling, with numbers and dates reformatted. We haven't tested its window or live dictation.",
+            a: "**Yes, after the first run.** Its maker says it downloads a speech model on first run and transcribes on your machine from then on. Separately, on a rented Mac on December 26, 2026, Hex 3.9.1's command-line tool transcribed a made-up recording offline and kept Tuesday at 10, Maya's Friday budget, April 15 and the $500 total, with numbers and dates reformatted. We haven't tested its window or live dictation.",
             sources: [["Hex on GitHub", "https://github.com/anomalyco/hex"]],
           },
         ],
