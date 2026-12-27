@@ -7,7 +7,7 @@
     },
     "alt:granola:overview": {
       "h": "c84353044b5e",
-      "t": "Essayez d'abord Meetily. **Son premier résumé avait chaque tâche et chaque échéance finale juste à chaque fois que nous lui avons soumis notre appel inventé**, même s'il a aussi ajouté des détails que personne n'a dits.\n\nYogurt a la meilleure note parce qu'il offre plus de fonctions. Les notes ne comptent pas la façon dont chaque application a suivi notre appel, donc lisez aussi la section de chaque application. Restez avec Granola si vous prenez des notes sur votre téléphone."
+      "t": "Essayez d’abord Meetily. **Son premier résumé a restitué correctement chaque tâche et chaque échéance finale chaque fois que nous lui avons soumis notre appel fictif**, même s’il a aussi ajouté des détails que personne n’avait mentionnés.\n\nYogurt obtient la meilleure note parce qu’il offre davantage de fonctionnalités. Les notes ne tiennent pas compte de la précision avec laquelle chaque application a capté notre réunion ; lisez donc aussi la section de chaque application. Restez sur Granola si vous prenez des notes sur votre téléphone."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -127,7 +127,7 @@
     },
     "alt:granola:app:yogurt.rev.bad[5]": {
       "h": "b07568be962e",
-      "t": "**Le premier lancement est un gros téléchargement.** Sur notre Mac avec 16 GB de mémoire, Yogurt 0.3.126 a téléchargé 6.8 GB de modèles avant que nous répondions à la première question d’installation. Pour un Mac à puce Apple avec 48 GB et les réglages d’anglais par défaut, nous estimons environ 21 GB seulement à partir de son code d’installation, y compris une mise à niveau de modèle - ce chiffre de 21 GB est une estimation, pas une mesure. Sur notre ordinateur Linux avec 60 GB de mémoire, les modèles ont pris 19 GB d’espace de stockage au premier lancement, puis 14 GB."
+      "t": "**Le premier lancement entraîne un lourd téléchargement.** Sur notre Mac doté de 16 Go de mémoire, Yogurt 0.3.126 a téléchargé 6,8 Go de modèles avant que nous répondions à la première question de configuration. Pour un Mac à puce Apple doté de 48 Go de mémoire avec les réglages anglais par défaut, nous estimons environ 21 Go d’après son code de configuration, mise à niveau d’un modèle incluse. Sur notre ordinateur Linux doté de 60 Go de mémoire, les modèles ont occupé 19 Go d’espace disque au départ, puis 14 Go."
     },
     "alt:granola:app:yogurt.rev.q[0].text": {
       "h": "f06763b9ea18",

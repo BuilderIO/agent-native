@@ -12,9 +12,8 @@ import {
   InlineText,
   paragraphs,
 } from "./guides/studies";
-import { reviewPictures, reviewWindows } from "./guides/study-pictures";
+import { reviewMedia } from "./guides/study-pictures";
 import { switchingFor } from "./guides/switching";
-import { appClip } from "./store-app-clips";
 import { GoodAndBad } from "./store-app-review";
 import { hasFeedbackQuotes, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
@@ -144,8 +143,8 @@ export function StoreReview({
   const quoteColumn = reports.every(({ item, highlights }) =>
     hasFeedbackQuotes(item, highlights),
   );
-  const windows = reviewWindows(review);
-  const pictures = reviewPictures(review);
+  const pictures = reviewMedia(review);
+  const { windows } = pictures;
   const timings =
     trial && original.performance && review.performance
       ? {
@@ -181,7 +180,7 @@ export function StoreReview({
         : undefined;
     const own = [opening?.credit ?? []].flat().at(0);
     const galleryCreditHref = own?.license ? own.href : clipCreditHref;
-    const clip = (name === app.name ? appClip(app) : undefined) ?? shot.clip;
+    const clip = (name === app.name ? pictures.clip : undefined) ?? shot.clip;
     const creditsClip =
       clip &&
       !creditedBelow.has(app.id) &&

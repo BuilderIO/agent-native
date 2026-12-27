@@ -185,7 +185,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Is a bright pink block in MaterialCraft my mistake?",
-            a: "**No, it means the block failed.** Some noises hit a built-in limit. One user reported that Dirt 4 worked at 512 pixels and failed at 1024. Try a smaller size or a different noise.",
+            a: "**No, it means the block hit a built-in limit.** One user reported that Dirt 4 worked at 512 pixels and failed at 1024, so lowering the size or switching noises can avoid the error.",
             sources: [
               [
                 "MaterialCraft issue 409",

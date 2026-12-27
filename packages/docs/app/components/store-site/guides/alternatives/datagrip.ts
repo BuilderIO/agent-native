@@ -43,7 +43,7 @@ export const datagripAlternatives: AlternativesGuide = {
       bad: [
         "**It can feel heavy for a quick lookup.** One user compares starting DataGrip to cranking an old car. Another blames crashes on memory problems.",
         "**Paid work needs a subscription.** An individual pays $109 for the first year. DBeaver Community is free for the same work.",
-        "**Support varies by database.** JetBrains lists Firebird and Teradata under basic support. Check the SQL help you rely on before moving either one to DataGrip.",
+        "**Support varies by database.** JetBrains lists Firebird and Teradata under basic support, so work on those databases relies on basic SQL help only.",
       ],
       quotes: [
         {

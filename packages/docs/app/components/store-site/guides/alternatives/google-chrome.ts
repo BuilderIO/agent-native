@@ -1,4 +1,4 @@
-import { braveScroll, clipSlide, zenScroll } from "../clips";
+import { braveScroll, clipSlide } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { libraryOfCongress, works } from "../works";
 
@@ -230,6 +230,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       },
     },
     zen: {
+      keepsWindow: true,
       intro:
         "**Zen organizes tabs by project in a sidebar**, but you’ll need Firefox versions of your Chrome extensions.",
       good: "**Each project gets its own set of tabs.** You can put up to four pages in one window or peek at a link without losing your place.",
@@ -242,7 +243,6 @@ export const googleChromeAlternatives: AlternativesGuide = {
           height: 1360,
           credit: [works.blueMarble, works.earthrise],
         },
-        clipSlide(zenScroll),
       ],
       review: {
         intro:
@@ -255,7 +255,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
         bad: [
           "**Protected video and music wouldn’t play in the release we reviewed.** Zen says a later release fixes it, though we haven’t tested the fix.",
           "**There’s no Zen phone app.** You can use Firefox on your phone with the same Mozilla account.",
-          "**Try your everyday sites first.** One person says interactive sites looked wrong in Zen. Another says it sometimes uses up their memory.",
+          "**Interactive sites looked wrong in Zen for one person, and Zen sometimes uses up memory for another.**",
         ],
         quotes: [
           {

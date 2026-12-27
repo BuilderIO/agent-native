@@ -37,7 +37,7 @@ export const manus: OriginalGuide = {
       kind: "images",
       id: "openclaw-skills",
       heading: "Can you reuse instructions from a Manus skill?",
-      body: "Both makers document the SKILL.md format. **Plain instructions can carry over to OpenClaw.** Check for calls to tools only Manus provides, because those parts need rewriting.",
+      body: "Both makers document the SKILL.md format, so **plain instructions can carry over to OpenClaw.** Any step that calls a tool only Manus provides has to be rewritten.",
       images: [
         {
           label: "Manus",

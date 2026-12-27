@@ -62,7 +62,7 @@ export const zettlr: AppGuide = {
   body: "The page itself is familiar. **Zettlr shows headings, pictures and tables as you type, but some symbols stay visible and some tables appear as plain text.**\n\nWhat’s around the page is different. Zettlr can show your files on one side, an outline on the other and a row of buttons on top.\n\nIt has a distraction-free mode for when you want them gone. Typora leaves you nearly alone with your words from the start.",
   result:
     "The outline is useful when you need to jump between sections of a long chapter. For a single page, you may prefer Typora’s simpler view.",
-  snag: "Check a page with a complicated table before you move a whole folder. Zettlr can leave the file intact and still make it hard to read.",
+  snag: "Zettlr can leave a complicated table’s file intact and still make it hard to read.",
   comparison: "Features",
   tradeoff:
     "**Zettlr has a head start if your final draft goes to an editor in Word.** It includes Pandoc, the program Typora asks you to install separately for Word export.\n\nFor a typeset PDF, Zettlr’s guide recommends adding LaTeX.",
@@ -97,7 +97,7 @@ export const zettlr: AppGuide = {
         },
       ],
     },
-    body: "**Look over your pictures, tables, formulas and diagrams before you switch.** On Linux, Zettlr showed some tables as plain text, and in one file a diagram was also missing or drawn over its neighbor.\n\nNeither app syncs by itself, so keep your folder in Dropbox or iCloud if you use two computers.",
+    body: "On Linux, Zettlr showed some tables as plain text, and in one file a diagram was also missing or drawn over its neighbor.\n\nNeither app syncs by itself, so keep your folder in Dropbox or iCloud if you use two computers.",
     evidence: {
       label: "Zettlr’s guide to workspaces",
       href: "https://docs.zettlr.com/en/first-time-users/workspaces.html",
@@ -135,7 +135,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "notes-in-zettlr",
       heading: "Can I link and search my notes in Zettlr?",
-      body: "**Yes, and it suits notes that refer to each other.** One search covers a whole folder and shows the words around each match.\n\nTypora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]], with a map of how notes connect, and you can also open an Obsidian folder.\n\n**Check linked names when you export.** By default Zettlr removes them completely, so a sentence that uses a note’s name can end up with a gap.\n\n“Unlink internal links” removes only the brackets. We haven’t tried it.\n\n**Close a file before you change it anywhere else.** Changing a file in another program while it is open in Zettlr (Linux) leaves the old text on screen until it is reopened, and one person says Zettlr is “always crashing” when that happens.",
+      body: "**Yes, and it suits notes that refer to each other.** One search covers a whole folder and shows the words around each match.\n\nTypora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]], with a map of how notes connect, and you can also open an Obsidian folder.\n\n**Export removes linked note names by default.** A sentence that uses a note’s name can end up with a gap.\n\n“Unlink internal links” removes only the brackets. We haven’t tried it.\n\n**Close a file before you change it anywhere else.** Changing a file in another program while it is open in Zettlr (Linux) leaves the old text on screen until it is reopened, and one person says Zettlr is “always crashing” when that happens.",
       images: [
         {
           label: "Zettlr, one search across four chapters",
@@ -203,7 +203,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "learning-zettlr",
       heading: "What should I set up before I start a long draft?",
-      body: "**Turn on autosave first.** It starts off, and twice on Linux we lost a new sentence when we forced Zettlr to quit.\n\nIt didn’t crash on its own when we used it. One Mac user reported nine crashes in versions 4.7 and 4.8, some within 15 minutes of opening the app.\n\nThe last two, in October 2026, came while writing in a chapter with about 300 pictures. That report is still open.\n\n**Try one chapter in the format you’ll submit.** A web page, Word document or simple PDF needs no extra software.\n\nFor a PDF laid out like a printed paper, you’ll usually need a free program called LaTeX.",
+      body: "**Turn on autosave first.** It starts off, and twice on Linux we lost a new sentence when we forced Zettlr to quit.\n\nIt didn’t crash on its own when we used it. One Mac user reported nine crashes in versions 4.7 and 4.8, some within 15 minutes of opening the app.\n\nThe last two, in October 2026, came while writing in a chapter with about 300 pictures. That report is still open.\n\nA web page, Word document or simple PDF needs no extra software.\n\nFor a PDF laid out like a printed paper, you’ll usually need a free program called LaTeX.",
       images: [
         {
           label: "Zettlr, the export window among its panels",

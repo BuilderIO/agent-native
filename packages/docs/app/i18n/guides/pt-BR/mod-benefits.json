@@ -2,7 +2,7 @@
   "units": {
     "mod:simple-sidebar:intro": {
       "h": "0dd00b27a208",
-      "t": "Mantenha os chats fixados no lugar enquanto chegam novas mensagens, com Fixados primeiro e Recentes na ordem da última mensagem enviada, em todos os projetos. As linhas ficam simples: o logo do provedor, o título e um indicador de status ou horário curto."
+      "t": "**Mantenha os chats fixados no lugar enquanto chegam novas mensagens**, com Fixados primeiro e Recentes na ordem da última mensagem enviada, em todos os projetos. As linhas ficam simples: o logo do provedor, o título e um indicador de status ou horário curto."
     },
     "mod:simple-sidebar:points.0": {
       "h": "85011d3749f7",
@@ -22,7 +22,7 @@
     },
     "mod:mail-priority-inbox:intro": {
       "h": "719072f5d62e",
-      "t": "Veja primeiro as conversas que precisam da sua atenção, agrupadas em Alta, Média e Baixa, em vez de uma lista sem distinções."
+      "t": "**Veja primeiro as conversas que precisam da sua atenção, agrupadas em Alta, Média e Baixa**, em vez de uma lista sem distinções."
     },
     "mod:mail-priority-inbox:points.0": {
       "h": "a01db5d6f0bc",
@@ -38,7 +38,7 @@
     },
     "mod:figcraft-classic-tools:intro": {
       "h": "f4fc21a9168a",
-      "t": "Mova a barra de ferramentas para o topo da janela, com Layers à esquerda e Design à direita, como no layout anterior do Figma."
+      "t": "**Mova a barra de ferramentas para o topo da janela**, com Layers à esquerda e Design à direita, como no layout anterior do Figma."
     },
     "mod:figcraft-classic-tools:points.0": {
       "h": "ee9ada9cbba3",
@@ -62,7 +62,7 @@
     },
     "mod:calendar-conflict-preview:intro": {
       "h": "f2ca52f0bcfc",
-      "t": "Veja com quais eventos uma reunião proposta entraria em conflito antes de enviar os convites."
+      "t": "Veja **com quais eventos uma reunião proposta entraria em conflito** antes de enviar os convites."
     },
     "mod:calendar-conflict-preview:points.0": {
       "h": "1b7a4598b97d",
@@ -78,7 +78,7 @@
     },
     "mod:browser-element-picker:intro": {
       "h": "ddc7d7a0447a",
-      "t": "No navegador ao lado de um chat, selecione um elemento da página. Ele será adicionado à próxima mensagem como um chip removível acima do campo de composição. O chip identifica o elemento para que seu pedido aponte para a parte certa da página."
+      "t": "No navegador ao lado de um chat, **selecione um elemento da página. Ele será adicionado à próxima mensagem como um chip removível** acima do campo de composição. O chip identifica o elemento para que seu pedido aponte para a parte certa da página."
     },
     "mod:browser-element-picker:points.0": {
       "h": "74457f3a12a5",
@@ -98,7 +98,7 @@
     },
     "mod:mail-split-pane:intro": {
       "h": "33a6e74ad524",
-      "t": "Mantenha a lista da caixa de entrada à esquerda e leia a conversa selecionada à direita, sem abrir cada mensagem uma por vez."
+      "t": "**Mantenha a lista da caixa de entrada à esquerda e leia a conversa selecionada à direita**, sem abrir cada mensagem uma por vez."
     },
     "mod:mail-split-pane:points.0": {
       "h": "0c1e0e4ed202",
@@ -114,7 +114,7 @@
     },
     "mod:excalidraw-code-window:intro": {
       "h": "c007b9e955e1",
-      "t": "Coloque um trecho de código legível ao lado da parte do diagrama que ele explica."
+      "t": "Coloque um **trecho de código legível** ao lado da parte do diagrama que ele explica."
     },
     "mod:excalidraw-code-window:points.0": {
       "h": "8021e987c6af",
@@ -130,7 +130,7 @@
     },
     "mod:inbox:intro": {
       "h": "c3a459bc821e",
-      "t": "Inbox fica acima de Pinned e Recents e reúne perguntas, aprovações e análises de planos pendentes em todos os projetos. Cada chat pendente aparece uma vez. Ao responder nele, o chat volta ao lugar de sempre."
+      "t": "Inbox fica acima de Pinned e Recents e reúne **perguntas, aprovações e análises de planos pendentes em todos os projetos**. Cada chat pendente aparece uma vez. Ao responder nele, o chat volta ao lugar de sempre."
     },
     "mod:inbox:points.0": {
       "h": "affa97e71f47",
@@ -150,7 +150,7 @@
     },
     "mod:photocraft-history-wipe:intro": {
       "h": "4893b8e2754d",
-      "t": "Veja o que mudou com suas edições sem alternar entre versões. Uma versão anterior e a imagem atual ficam na mesma tela, separadas por uma divisória que você pode arrastar."
+      "t": "**Veja o que mudou com suas edições** sem alternar entre versões. Uma versão anterior e a imagem atual ficam na mesma tela, separadas por uma divisória que você pode arrastar."
     },
     "mod:photocraft-history-wipe:points.0": {
       "h": "39ce1357974e",
@@ -174,7 +174,7 @@
     },
     "mod:calendar-focus-blocks:intro": {
       "h": "2668ac614eb2",
-      "t": "Encontre uma ou duas horas livres em um calendário cheio sem precisar conferir cada intervalo."
+      "t": "**Encontre uma ou duas horas livres** em um calendário cheio sem precisar conferir cada intervalo."
     },
     "mod:calendar-focus-blocks:points.0": {
       "h": "cc4f784cf8c4",
@@ -190,7 +190,7 @@
     },
     "mod:mail-compose-dock:intro": {
       "h": "8f509904ea40",
-      "t": "Escreva um rascunho mantendo a caixa de entrada à vista, sem uma janela de composição cobrindo o email que você está respondendo."
+      "t": "Escreva um rascunho **mantendo a caixa de entrada à vista**, sem uma janela de composição cobrindo o email que você está respondendo."
     },
     "mod:mail-compose-dock:points.0": {
       "h": "36f54328ef76",
@@ -202,7 +202,7 @@
     },
     "mod:mail-unanswered-questions:intro": {
       "h": "14e4c5cfd350",
-      "t": "Encontre perguntas na mensagem de alguém que ainda não foram respondidas no seu rascunho antes de enviar a resposta."
+      "t": "**Encontre perguntas na mensagem de alguém que ainda não foram respondidas no seu rascunho** antes de enviar a resposta."
     },
     "mod:mail-unanswered-questions:points.0": {
       "h": "da88744304c1",
@@ -214,7 +214,7 @@
     },
     "mod:calendar-meeting-briefs:intro": {
       "h": "b8442ab818ea",
-      "t": "Prepare-se para uma reunião com um briefing privado que você pode ler direto no evento."
+      "t": "Prepare-se para uma reunião com **um briefing privado** que você pode ler direto no evento."
     },
     "mod:calendar-meeting-briefs:points.0": {
       "h": "49022043c4ad",
@@ -270,7 +270,7 @@
     },
     "mod:squoosh-batch-compression:intro": {
       "h": "5fae88364937",
-      "t": "Comprima várias fotos em JPEG com as configurações padrão de JPEG do Squoosh e compare o tamanho de cada original com o resultado. Salve os JPEGs prontos em um único ZIP ou individualmente."
+      "t": "**Comprima várias fotos em JPEG com as configurações padrão de JPEG do Squoosh** e compare o tamanho de cada original com o resultado. Salve os JPEGs prontos em um único ZIP ou individualmente."
     },
     "mod:squoosh-batch-compression:points.0": {
       "h": "ecc984443478",
@@ -290,7 +290,7 @@
     },
     "mod:super-productivity-freshstart:intro": {
       "h": "1acd9089bb28",
-      "t": "Mova de uma vez para hoje ou uma data posterior os planos de tarefas atrasados selecionados, sem alterar nenhum prazo. A barra de seleção mostra quantas tarefas selecionadas podem ser movidas."
+      "t": "**Mova de uma vez para hoje ou uma data posterior os planos de tarefas atrasados selecionados**, sem alterar nenhum prazo. A barra de seleção mostra quantas tarefas selecionadas podem ser movidas."
     },
     "mod:super-productivity-freshstart:points.0": {
       "h": "e5f12ddcb96e",
@@ -310,7 +310,7 @@
     },
     "mod:super-productivity-focus3:intro": {
       "h": "0a9145be90fe",
-      "t": "Marque com estrela até três tarefas em Today para mantê-las no topo enquanto o restante fica recolhido. Tarefas de alta prioridade e prazos para hoje ou antes continuam visíveis."
+      "t": "**Marque com estrela até três tarefas em Today para mantê-las no topo enquanto o restante fica recolhido**. Tarefas de alta prioridade e prazos para hoje ou antes continuam visíveis."
     },
     "mod:super-productivity-focus3:points.0": {
       "h": "e74f12e5d908",
@@ -326,7 +326,7 @@
     },
     "mod:dbeaver-assistant:intro": {
       "h": "71a41c502cd5",
-      "t": "Peça a um assistente que explique uma parte de uma consulta SQL longa."
+      "t": "Peça a um assistente que **explique uma parte de uma consulta SQL longa**."
     },
     "mod:dbeaver-assistant:points.0": {
       "h": "ee6efe7cbbfe",
@@ -342,7 +342,7 @@
     },
     "mod:excalidraw-slides:intro": {
       "h": "e2cb86832335",
-      "t": "Apresente um quadro branco, um quadro por vez, com as ferramentas de desenho ocultas."
+      "t": "Apresente um quadro branco, **um quadro por vez**, com as ferramentas de desenho ocultas."
     },
     "mod:excalidraw-slides:points.0": {
       "h": "0a15e4a3277a",
@@ -358,7 +358,7 @@
     },
     "mod:excalidraw-dark:intro": {
       "h": "a7e406da8af2",
-      "t": "Deixe o quadro do seu board preto quando o Desktop mudar para o modo escuro."
+      "t": "Deixe **o quadro do seu board preto** quando o Desktop mudar para o modo escuro."
     },
     "mod:excalidraw-dark:points.0": {
       "h": "897b433c79c3",
@@ -374,7 +374,7 @@
     },
     "mod:opencode-review:intro": {
       "h": "a4c75873b3a8",
-      "t": "Revise as alterações de um agente arquivo por arquivo, marcando cada um como revisado para saber sempre o que falta."
+      "t": "**Revise as alterações de um agente arquivo por arquivo**, marcando cada um como revisado para saber sempre o que falta."
     },
     "mod:opencode-review:points.0": {
       "h": "ecbf976f60ed",
@@ -394,7 +394,7 @@
     },
     "mod:photocraft-darkroom:intro": {
       "h": "36c632155c51",
-      "t": "Tenha mais espaço para uma foto ampla deixando os painéis de edição flutuarem sobre um quadro escuro."
+      "t": "**Tenha mais espaço para uma foto ampla** deixando os painéis de edição flutuarem sobre um quadro escuro."
     },
     "mod:photocraft-darkroom:points.0": {
       "h": "da142ab163c6",
@@ -422,7 +422,7 @@
     },
     "mod:appflowy-assistant:intro": {
       "h": "21b10f441b90",
-      "t": "Pergunte a um assistente sobre um texto selecionado em uma página sem copiá-lo para outro lugar antes."
+      "t": "**Pergunte a um assistente sobre um texto selecionado em uma página** sem copiá-lo para outro lugar antes."
     },
     "mod:appflowy-assistant:points.0": {
       "h": "684d8b16b88a",
@@ -446,7 +446,7 @@
     },
     "mod:photocraft-agent-mentions:intro": {
       "h": "c395890e1718",
-      "t": "Pergunte a um assistente sobre a camada em que você está trabalhando sem copiar as dimensões para um chat."
+      "t": "Pergunte a um assistente **sobre a camada em que você está trabalhando** sem copiar as dimensões para um chat."
     },
     "mod:photocraft-agent-mentions:points.0": {
       "h": "452d2c8b53ea",
@@ -462,7 +462,7 @@
     },
     "mod:appflowy-export-markdown:intro": {
       "h": "903f83193050",
-      "t": "Exporte uma página, um espaço ou todo o workspace do AppFlowy como arquivos Markdown comuns, que você pode guardar, pesquisar e editar em qualquer lugar."
+      "t": "Exporte uma página, um espaço ou todo o workspace do AppFlowy como **arquivos Markdown comuns, que você pode guardar, pesquisar e editar em qualquer lugar**."
     },
     "mod:appflowy-export-markdown:points.0": {
       "h": "95f955f20010",
@@ -482,7 +482,7 @@
     },
     "mod:chrome-devtools-responsive-bar:intro": {
       "h": "a6faadea2633",
-      "t": "Encontre páginas que precisam de rolagem horizontal antes de compartilhar uma versão local."
+      "t": "**Encontre páginas que precisam de rolagem horizontal** antes de compartilhar uma versão local."
     },
     "mod:chrome-devtools-responsive-bar:points.0": {
       "h": "41b89e63ef86",
@@ -534,7 +534,7 @@
     },
     "mod:excalidraw-agent-mentions:intro": {
       "h": "cc60997a39d6",
-      "t": "Fixe um pedido na parte exata do diagrama que você quer que um agente altere."
+      "t": "**Fixe um pedido** na parte exata do diagrama que você quer que um agente altere."
     },
     "mod:excalidraw-agent-mentions:points.0": {
       "h": "1047a1a599c1",
@@ -550,7 +550,7 @@
     },
     "mod:excalidraw-export-grid:intro": {
       "h": "6fd16b62ee97",
-      "t": "Mantenha a escala visível ao compartilhar uma planta desenhada em papel quadriculado."
+      "t": "**Mantenha a escala visível** ao compartilhar uma planta desenhada em papel quadriculado."
     },
     "mod:excalidraw-export-grid:points.0": {
       "h": "df1cb40ff096",
@@ -582,7 +582,7 @@
     },
     "mod:excalidraw-insert-equation:intro": {
       "h": "470f8944b213",
-      "t": "Coloque uma equação formatada no quadro e mantenha o LaTeX para poder alterá-la depois."
+      "t": "Coloque uma equação formatada no quadro e **mantenha o LaTeX** para poder alterá-la depois."
     },
     "mod:excalidraw-insert-equation:points.0": {
       "h": "b7c51b0d100a",
@@ -598,7 +598,7 @@
     },
     "mod:excalidraw-paste-table:intro": {
       "h": "04472939afb6",
-      "t": "Leve um intervalo de planilha para o quadro como uma tabela editável."
+      "t": "Leve um intervalo de planilha para o quadro como **uma tabela editável**."
     },
     "mod:excalidraw-paste-table:points.0": {
       "h": "ff258d1c9e3c",
@@ -614,7 +614,7 @@
     },
     "mod:figcraft-compare-gaps:intro": {
       "h": "e991f3b243b8",
-      "t": "Veja exatamente onde uma linha ou coluna de cartões deixa de ficar alinhada. O espaço entre cada par de camadas vizinhas é indicado em pixels diretamente na tela."
+      "t": "**Veja exatamente onde uma linha ou coluna de cartões deixa de ficar alinhada**. O espaço entre cada par de camadas vizinhas é indicado em pixels diretamente na tela."
     },
     "mod:figcraft-compare-gaps:points.0": {
       "h": "068ded7219c9",
@@ -634,7 +634,7 @@
     },
     "mod:figcraft-export-presets:intro": {
       "h": "78108d51d67c",
-      "t": "Exporte a mesma camada ou quadro em 1x, 2x e 3x de uma só vez, sem adicionar e nomear cada tamanho manualmente."
+      "t": "**Exporte a mesma camada ou quadro em 1x, 2x e 3x de uma só vez**, sem adicionar e nomear cada tamanho manualmente."
     },
     "mod:figcraft-export-presets:points.0": {
       "h": "926fc5bbfcc5",
@@ -674,7 +674,7 @@
     },
     "mod:figcraft-simulate-colorblindness:intro": {
       "h": "7e8a84d0362d",
-      "t": "Veja uma prévia da página como pessoas com diferenças na visão de cores podem enxergá-la e identifique elementos que só fazem sentido pela cor."
+      "t": "Veja uma prévia da página como pessoas com diferenças na visão de cores podem enxergá-la e **identifique elementos que só fazem sentido pela cor**."
     },
     "mod:figcraft-simulate-colorblindness:points.0": {
       "h": "d7b1916b65fc",
@@ -694,7 +694,7 @@
     },
     "mod:vscode-canvas:intro": {
       "h": "dce7550b61f5",
-      "t": "Distribua suas abas abertas em uma tela ampliável, onde cada cartão é um editor de verdade. Siga uma linha de importação até o arquivo carregado e edite-o ali."
+      "t": "**Distribua suas abas abertas em uma tela ampliável, onde cada cartão é um editor de verdade**. Siga uma linha de importação até o arquivo carregado e edite-o ali."
     },
     "mod:vscode-canvas:points.0": {
       "h": "6cd09af83f54",
@@ -714,7 +714,7 @@
     },
     "mod:vscode-live-component:intro": {
       "h": "a972775c5cd3",
-      "t": "Veja seu componente React renderizado logo abaixo da tag JSX. Mantenha Command pressionado e arraste um número para alterar o resultado na hora, sem salvar antes."
+      "t": "**Veja seu componente React renderizado logo abaixo da tag JSX**. Mantenha Command pressionado e arraste um número para alterar o resultado na hora, sem salvar antes."
     },
     "mod:vscode-live-component:points.0": {
       "h": "504df6bbf158",
@@ -734,7 +734,7 @@
     },
     "mod:vscode-agent-workbench:intro": {
       "h": "2ac5670971a9",
-      "t": "Mantenha o chat ao lado do código em um layout escuro compacto e navegue pelas sessões de agentes em uma janela Agents própria. Alterne entre os dois com um único atalho."
+      "t": "**Mantenha o chat ao lado do código em um layout escuro compacto** e navegue pelas sessões de agentes em uma janela Agents própria. Alterne entre os dois com um único atalho."
     },
     "mod:vscode-agent-workbench:points.0": {
       "h": "d54d74951840",
@@ -754,7 +754,7 @@
     },
     "mod:vscode-code-move:intro": {
       "h": "73498fa9cf31",
-      "t": "Normalmente, o código movido para outro arquivo aparece como uma grande exclusão seguida de uma grande adição. Veja o bloco se deslocar para o novo local e leia apenas o que restou."
+      "t": "**Normalmente, o código movido para outro arquivo aparece como uma grande exclusão seguida de uma grande adição**. Veja o bloco se deslocar para o novo local e leia apenas o que restou."
     },
     "mod:vscode-code-move:points.0": {
       "h": "f6aa98b3f2eb",
@@ -774,7 +774,7 @@
     },
     "mod:vscode-pr-map:intro": {
       "h": "e3473fe20fae",
-      "t": "Veja cada arquivo alterado em uma pull request como um bloco, agrupado por pasta, com blocos maiores para mudanças maiores. Clique em um bloco para abrir o diff."
+      "t": "**Veja cada arquivo alterado em uma pull request como um bloco**, agrupado por pasta, com blocos maiores para mudanças maiores. Clique em um bloco para abrir o diff."
     },
     "mod:vscode-pr-map:points.0": {
       "h": "b8c5a5b4455f",
@@ -798,7 +798,7 @@
     },
     "mod:vscode-peel-stack:intro": {
       "h": "81fa530650b4",
-      "t": "Veja uma pilha de pull requests como um único diff combinado e, depois, destaque qualquer camada para ver o que ela alterou por conta própria."
+      "t": "**Veja uma pilha de pull requests como um único diff combinado** e, depois, destaque qualquer camada para ver o que ela alterou por conta própria."
     },
     "mod:vscode-peel-stack:points.0": {
       "h": "1f8a9ba459cf",
@@ -818,7 +818,7 @@
     },
     "mod:figcraft-explode-layers:intro": {
       "h": "5c5668e760da",
-      "t": "Separe espacialmente as camadas de um frame para selecionar a que está escondida atrás das outras, sem alterar o documento."
+      "t": "Separe espacialmente as camadas de um frame **para selecionar a que está escondida atrás das outras**, sem alterar o documento."
     },
     "mod:figcraft-explode-layers:points.0": {
       "h": "0b749a68623a",
@@ -838,7 +838,7 @@
     },
     "mod:figcraft-stress-test-text:intro": {
       "h": "338c35422fac",
-      "t": "Veja se um botão ou rótulo ainda cabe quando a tradução o deixa cerca de um terço mais longo, antes de projetar um espaço apertado demais."
+      "t": "**Veja se um botão ou rótulo ainda cabe** quando a tradução o deixa cerca de um terço mais longo, antes de projetar um espaço apertado demais."
     },
     "mod:figcraft-stress-test-text:points.0": {
       "h": "aa6f385ce5e6",
@@ -878,7 +878,7 @@
     },
     "mod:ghostty-fix-this-error:intro": {
       "h": "1aa3dac76734",
-      "t": "Selecione um erro no terminal e pressione Shift-Command-I para receber um comando de correção sugerido em uma sobreposição flutuante sobre o Ghostty. O comando só é colado quando você escolhe Insert e nunca é executado sozinho."
+      "t": "**Selecione um erro no terminal e pressione Shift-Command-I para receber um comando de correção sugerido em uma sobreposição flutuante sobre o Ghostty**. O comando só é colado quando você escolhe Insert e nunca é executado sozinho."
     },
     "mod:ghostty-fix-this-error:points.0": {
       "h": "206727e4168f",
@@ -914,7 +914,7 @@
     },
     "mod:ghostty-tag-agent:intro": {
       "h": "a3135e5cd068",
-      "t": "Em um Mac com chip da Apple, em um prompt vazio do Ghostty Tag, marque seu agente conectado para explicar um erro do terminal e colocar um comando sugerido no prompt. Nada é executado até você pressionar Return."
+      "t": "Em um Mac com chip da Apple, em um prompt vazio do Ghostty Tag, **marque seu agente conectado para explicar um erro do terminal** e colocar um comando sugerido no prompt. Nada é executado até você pressionar Return."
     },
     "mod:ghostty-tag-agent:points.0": {
       "h": "502e9a394b8e",
@@ -958,7 +958,7 @@
     },
     "mod:helio-arpeggio-patterns:intro": {
       "h": "d88be3d8d10c",
-      "t": "Toque um acorde selecionado como um padrão, em vez de escrever as notas uma por uma."
+      "t": "Toque um acorde selecionado como um padrão, **em vez de escrever as notas uma por uma**."
     },
     "mod:helio-arpeggio-patterns:points.0": {
       "h": "3cb40611f8b7",
@@ -982,7 +982,7 @@
     },
     "mod:lapce-review-changes:intro": {
       "h": "df10e9f9c45f",
-      "t": "Percorra as alterações de um projeto Git pela barra de menus e marque as que você realmente conferiu."
+      "t": "Percorra as alterações de um projeto Git pela barra de menus e **marque as que você realmente conferiu**."
     },
     "mod:lapce-review-changes:points.0": {
       "h": "704256c6d7af",
@@ -998,7 +998,7 @@
     },
     "mod:openclaw-prompt-preflight:intro": {
       "h": "b3769c4534af",
-      "t": "Quando um comando corresponde a um padrão de risco, o envio é pausado e um aviso aparece. Você pode editar o comando ou enviá-lo mesmo assim."
+      "t": "Quando um comando corresponde a um padrão de risco, **o envio é pausado e um aviso aparece**. Você pode editar o comando ou enviá-lo mesmo assim."
     },
     "mod:openclaw-prompt-preflight:points.0": {
       "h": "8155f7e9e1f4",
@@ -1034,7 +1034,7 @@
     },
     "mod:opencode-diff-bookmarks:intro": {
       "h": "7b8f14f805bb",
-      "t": "Fixe os arquivos e trechos de diff que você consulta com frequência e veja rapidamente o progresso das revisões por espaço de trabalho."
+      "t": "**Fixe os arquivos e trechos de diff que você consulta com frequência** e veja rapidamente o progresso das revisões por espaço de trabalho."
     },
     "mod:opencode-diff-bookmarks:points.0": {
       "h": "807911bc3de6",
@@ -1054,7 +1054,7 @@
     },
     "mod:opendaw-select-alternates:intro": {
       "h": "a576d3e4dc98",
-      "t": "Reduza o volume de uma batida de chimbal a cada duas, sem precisar selecionar os contratempos um por um."
+      "t": "**Reduza o volume de uma batida de chimbal a cada duas**, sem precisar selecionar os contratempos um por um."
     },
     "mod:opendaw-select-alternates:points.0": {
       "h": "22531e3b2ecc",
@@ -1070,7 +1070,7 @@
     },
     "mod:opendaw-strip-silence:intro": {
       "h": "4fb1b909d38d",
-      "t": "Remova os intervalos silenciosos de uma gravação sem tirar cada frase do tempo das outras faixas."
+      "t": "**Remova os intervalos silenciosos** de uma gravação sem tirar cada frase do tempo das outras faixas."
     },
     "mod:opendaw-strip-silence:points.0": {
       "h": "a9ec844deb49",
@@ -1218,7 +1218,7 @@
     },
     "mod:openslide-agent-mentions:intro": {
       "h": "54d21482d13b",
-      "t": "Marque @Claude ou @ChatGPT em um comentário do slide para receber uma sugestão sobre o texto ou a área selecionada. A resposta fica na mesma conversa. Só os comentários ou respostas que você publicar com uma menção explícita serão enviados, e apenas para um assistente conectado. Comentários sem menção ficam locais."
+      "t": "Marque @Claude ou @ChatGPT em um comentário do slide para **receber uma sugestão sobre o texto ou a área selecionada**. A resposta fica na mesma conversa. Só os comentários ou respostas que você publicar com uma menção explícita serão enviados, e apenas para um assistente conectado. Comentários sem menção ficam locais."
     },
     "mod:openslide-agent-mentions:points.0": {
       "h": "0eda83efc8d8",
@@ -1254,7 +1254,7 @@
     },
     "mod:openslide-print-handouts:intro": {
       "h": "7b6d72384357",
-      "t": "Crie folhetos com três slides ao lado de espaço pautado para anotações em cada página A4, com oito linhas para escrever junto a cada slide. Salve primeiro como PDF para conferir os rótulos pequenos dos gráficos e depois imprima cópias para a sala."
+      "t": "Crie folhetos com **três slides ao lado de espaço pautado para anotações em cada página A4**, com oito linhas para escrever junto a cada slide. Salve primeiro como PDF para conferir os rótulos pequenos dos gráficos e depois imprima cópias para a sala."
     },
     "mod:openslide-print-handouts:points.0": {
       "h": "767e61a384a4",
@@ -1274,7 +1274,7 @@
     },
     "mod:openslide-speaker-notes:intro": {
       "h": "a8f29fbf7471",
-      "t": "Defina um tempo-alvo para cada slide no modo de apresentação e veja rapidamente quais slides passam do tempo durante o ensaio. Os alvos ficam salvos neste dispositivo, e o público não vê o cronômetro."
+      "t": "Defina um tempo-alvo para cada slide no modo de apresentação e **veja rapidamente quais slides passam do tempo durante o ensaio**. Os alvos ficam salvos neste dispositivo, e o público não vê o cronômetro."
     },
     "mod:openslide-speaker-notes:points.0": {
       "h": "67526a7d18f1",
@@ -1294,7 +1294,7 @@
     },
     "mod:pdfcraft-agent-mentions:intro": {
       "h": "25dc176f8b33",
-      "t": "Faça uma pergunta ao lado da cláusula a que ela se refere e mantenha a resposta na conversa dos comentários."
+      "t": "Faça uma pergunta ao lado da cláusula a que ela se refere e **mantenha a resposta na conversa dos comentários**."
     },
     "mod:pdfcraft-agent-mentions:points.0": {
       "h": "370bbd5e36d7",
@@ -1310,7 +1310,7 @@
     },
     "mod:pdfcraft-find-duplicates:intro": {
       "h": "334fef9ec58f",
-      "t": "O PdfCraft compara as páginas localmente e seleciona as cópias seguintes, sem marcar a primeira."
+      "t": "O PdfCraft compara as páginas localmente e **seleciona as cópias seguintes**, sem marcar a primeira."
     },
     "mod:pdfcraft-find-duplicates:points.0": {
       "h": "e74b2d202356",
@@ -1342,7 +1342,7 @@
     },
     "mod:openpencil-copy-all-text:intro": {
       "h": "d456f9a6eadd",
-      "t": "Cole o conteúdo do cartão como texto simples, do título ao botão."
+      "t": "Cole o conteúdo do cartão **como texto simples**, do título ao botão."
     },
     "mod:openpencil-copy-all-text:points.0": {
       "h": "59a98d97b856",
@@ -1374,7 +1374,7 @@
     },
     "mod:photocraft-separate-texture:intro": {
       "h": "245854d76534",
-      "t": "Retocar áreas amplas de cor sem suavizar os detalhes finos."
+      "t": "Retocar áreas amplas de cor **sem suavizar os detalhes finos**."
     },
     "mod:photocraft-separate-texture:points.0": {
       "h": "f27b06eabbac",
@@ -1390,7 +1390,7 @@
     },
     "mod:squoosh-choose-background:intro": {
       "h": "46119336d912",
-      "t": "Componha uma imagem transparente sobre uma cor hexadecimal exata antes de codificá-la, para que o arquivo exportado use o fundo escolhido."
+      "t": "**Componha uma imagem transparente sobre uma cor hexadecimal exata antes de codificá-la**, para que o arquivo exportado use o fundo escolhido."
     },
     "mod:squoosh-choose-background:points.0": {
       "h": "e5369927f745",
@@ -1410,7 +1410,7 @@
     },
     "mod:squoosh-crop-freely:intro": {
       "h": "34b9582cc191",
-      "t": "Recorte as duas saídas do Squoosh para a área desejada e compare os dois codificadores na mesma imagem. O recorte pode ser desfeito até você removê-lo."
+      "t": "**Recorte as duas saídas do Squoosh para a área desejada** e compare os dois codificadores na mesma imagem. O recorte pode ser desfeito até você removê-lo."
     },
     "mod:squoosh-crop-freely:points.0": {
       "h": "873123ae74d9",
@@ -1430,7 +1430,7 @@
     },
     "mod:squoosh-limit-size:intro": {
       "h": "341a294f946f",
-      "t": "Defina um limite de tamanho de arquivo e o Squoosh reduz a qualidade até a exportação caber nele."
+      "t": "**Defina um limite de tamanho de arquivo** e o Squoosh reduz a qualidade até a exportação caber nele."
     },
     "mod:squoosh-limit-size:points.0": {
       "h": "48b5f35663ac",
@@ -1450,7 +1450,7 @@
     },
     "mod:squoosh-presets:intro": {
       "h": "30b9d743136d",
-      "t": "Comece com uma configuração de compressão nomeada, em vez de definir o formato e a qualidade manualmente."
+      "t": "**Comece com uma configuração de compressão nomeada**, em vez de definir o formato e a qualidade manualmente."
     },
     "mod:squoosh-presets:points.0": {
       "h": "a6d85e13e22b",
@@ -1466,7 +1466,7 @@
     },
     "mod:rustyfiles-compare-folders:intro": {
       "h": "5c813d451454",
-      "t": "Veja quais arquivos estão faltando ou foram alterados entre duas pastas comparando o conteúdo delas. A comparação só lê os arquivos, então nada é copiado, movido ou excluído."
+      "t": "**Veja quais arquivos estão faltando ou foram alterados entre duas pastas comparando o conteúdo delas**. A comparação só lê os arquivos, então nada é copiado, movido ou excluído."
     },
     "mod:rustyfiles-compare-folders:points.0": {
       "h": "40b32d409050",
@@ -1482,7 +1482,7 @@
     },
     "mod:storybook-viewport-bar:intro": {
       "h": "f13330b80c41",
-      "t": "Encontre um componente que ultrapassa a borda de uma tela estreita antes que ele chegue ao seu app."
+      "t": "**Encontre um componente que ultrapassa a borda** de uma tela estreita antes que ele chegue ao seu app."
     },
     "mod:storybook-viewport-bar:points.0": {
       "h": "1e84c0152a6c",
@@ -1498,7 +1498,7 @@
     },
     "mod:univer-agent-mentions:intro": {
       "h": "4f228b6cf187",
-      "t": "Pergunte sobre uma célula diretamente na conversa dos comentários, usando @Claude ou @ChatGPT, e leia a resposta onde a pergunta já está."
+      "t": "**Pergunte sobre uma célula diretamente na conversa dos comentários**, usando @Claude ou @ChatGPT, e leia a resposta onde a pergunta já está."
     },
     "mod:univer-agent-mentions:points.0": {
       "h": "45b499dd9ad8",
@@ -1518,7 +1518,7 @@
     },
     "mod:univer-compare-sheets:intro": {
       "h": "b11126cc4371",
-      "t": "Veja todos os valores que mudaram entre duas versões de uma planilha, mantendo as linhas adicionadas e removidas separadas das simples mudanças de preço."
+      "t": "**Veja todos os valores que mudaram entre duas versões de uma planilha**, mantendo as linhas adicionadas e removidas separadas das simples mudanças de preço."
     },
     "mod:univer-compare-sheets:points.0": {
       "h": "73fda7ae5694",
@@ -1538,7 +1538,7 @@
     },
     "mod:univer-formula-auditor:intro": {
       "h": "acb3f3cc5d19",
-      "t": "Rastreie um total incorreto até a primeira entrada errada, em vez de tentar adivinhar qual célula da sequência deve ser alterada."
+      "t": "**Rastreie um total incorreto até a primeira entrada errada**, em vez de tentar adivinhar qual célula da sequência deve ser alterada."
     },
     "mod:univer-formula-auditor:points.0": {
       "h": "63ff2dceac7d",
@@ -1558,7 +1558,7 @@
     },
     "mod:univer-match-names:intro": {
       "h": "2e11f53f9f6b",
-      "t": "Associe a mesma empresa em duas listas mesmo quando os nomes estiverem escritos de formas diferentes e deixe os pares incertos separados para uma pessoa revisar."
+      "t": "**Associe a mesma empresa em duas listas mesmo quando os nomes estiverem escritos de formas diferentes** e deixe os pares incertos separados para uma pessoa revisar."
     },
     "mod:univer-match-names:points.0": {
       "h": "c23cf78b1419",
@@ -1578,7 +1578,7 @@
     },
     "mod:univer-split-rows:intro": {
       "h": "f658819c433c",
-      "t": "Transforme uma célula com uma lista inteira de nomes em uma linha por pessoa, repetindo o restante da linha ao lado de cada nome."
+      "t": "**Transforme uma célula com uma lista inteira de nomes em uma linha por pessoa**, repetindo o restante da linha ao lado de cada nome."
     },
     "mod:univer-split-rows:points.0": {
       "h": "1c6ea36a24ae",
@@ -1598,7 +1598,7 @@
     },
     "mod:univer-unpivot-columns:intro": {
       "h": "0feb6e4bed95",
-      "t": "Transforme doze colunas mensais em uma linha organizada por mês, mantendo os detalhes de cada cliente em todas as linhas."
+      "t": "**Transforme doze colunas mensais em uma linha organizada por mês**, mantendo os detalhes de cada cliente em todas as linhas."
     },
     "mod:univer-unpivot-columns:points.0": {
       "h": "056fa4607f47",
@@ -1618,7 +1618,7 @@
     },
     "mod:zed-test-screenshot:intro": {
       "h": "50ec0273df63",
-      "t": "Veja o que um teste de captura de tela com falha realmente encontrou, logo abaixo da linha que falhou, sem precisar abrir e comparar as imagens esperada e real lado a lado."
+      "t": "**Veja o que um teste de captura de tela com falha realmente encontrou, logo abaixo da linha que falhou**, sem precisar abrir e comparar as imagens esperada e real lado a lado."
     },
     "mod:zed-test-screenshot:points.0": {
       "h": "3663c5cd1689",
@@ -1650,7 +1650,7 @@
     },
     "mod:zed-compare-syntax:intro": {
       "h": "c5dea50a71eb",
-      "t": "Leia uma diferença de código sem o ruído da formatação, para que você possa se concentrar no cálculo que mudou."
+      "t": "**Leia uma diferença de código sem o ruído da formatação**, para que você possa se concentrar no cálculo que mudou."
     },
     "mod:zed-compare-syntax:points.0": {
       "h": "19edebecc44a",
@@ -1670,7 +1670,7 @@
     },
     "mod:zed-open-workspace:intro": {
       "h": "424458f76e03",
-      "t": "Abra um arquivo de espaço de trabalho do VS Code uma vez e reúna todas as pastas locais do projeto em uma única janela do Zed."
+      "t": "Abra um arquivo de espaço de trabalho do VS Code uma vez e **reúna todas as pastas locais do projeto em uma única janela do Zed**."
     },
     "mod:zed-open-workspace:points.0": {
       "h": "b6f476a09c87",
@@ -1706,7 +1706,7 @@
     },
     "mod:zen-ask-my-tabs:intro": {
       "h": "86bf1f3a29bb",
-      "t": "Pergunte ao seu assistente sobre as páginas que escolher e veja exatamente o que será compartilhado antes do envio."
+      "t": "Pergunte ao seu assistente sobre as páginas que escolher e **veja exatamente o que será compartilhado antes do envio**."
     },
     "mod:zen-ask-my-tabs:points.0": {
       "h": "abde2ba335db",
@@ -1722,7 +1722,7 @@
     },
     "mod:zen-link-scrolling:intro": {
       "h": "fef9cf3fc29e",
-      "t": "Role duas versões de um documento juntas na visualização dividida, para que os trechos correspondentes fiquem alinhados enquanto você lê."
+      "t": "**Role duas versões de um documento juntas na visualização dividida**, para que os trechos correspondentes fiquem alinhados enquanto você lê."
     },
     "mod:zen-link-scrolling:points.0": {
       "h": "1c7b8619b12a",
@@ -1750,7 +1750,7 @@
     },
     "mod:zen-snooze-tabs:intro": {
       "h": "bb50287dab62",
-      "t": "Adie uma aba de pesquisa até amanhã de manhã e faça com que ela volte ao espaço de trabalho quando você precisar."
+      "t": "Adie uma aba de pesquisa até amanhã de manhã e **faça com que ela volte ao espaço de trabalho quando você precisar**."
     },
     "mod:zen-snooze-tabs:points.0": {
       "h": "f97b67e2cc9e",
@@ -1770,7 +1770,7 @@
     },
     "mod:zen-tab-cleanup:intro": {
       "h": "cc88b6e34d69",
-      "t": "Feche abas duplicadas e inativas de uma só vez e restaure-as depois, quando realmente precisar."
+      "t": "Feche abas duplicadas e inativas de uma só vez e **restaure-as depois, quando realmente precisar**."
     },
     "mod:zen-tab-cleanup:points.0": {
       "h": "375e5694658f",
@@ -1786,7 +1786,7 @@
     },
     "mod:zen-website-redesign:intro": {
       "h": "d3e8345c1d9b",
-      "t": "Defina um estilo de leitura para um site, com tamanho de fonte e contraste salvos para ele."
+      "t": "**Defina um estilo de leitura para um site**, com tamanho de fonte e contraste salvos para ele."
     },
     "mod:zen-website-redesign:points.0": {
       "h": "32d8ca7943fa",
@@ -1798,7 +1798,7 @@
     },
     "mod:code-server-ask-selection:intro": {
       "h": "5a2b47711326",
-      "t": "Copie o código selecionado com o nome do arquivo em uma única etapa, pronto para colar em um chat."
+      "t": "**Copie o código selecionado com o nome do arquivo em uma única etapa**, pronto para colar em um chat."
     },
     "mod:code-server-ask-selection:points.0": {
       "h": "e427e2fa7431",
@@ -1814,7 +1814,7 @@
     },
     "mod:code-server-modern-workbench:intro": {
       "h": "7d8887a4eba5",
-      "t": "Pergunte a um agente sobre o código que está vendo sem sair dele e trabalhe em uma janela com a barra de ferramentas acima da barra lateral."
+      "t": "**Pergunte a um agente sobre o código que está vendo sem sair dele** e trabalhe em uma janela com a barra de ferramentas acima da barra lateral."
     },
     "mod:code-server-modern-workbench:points.0": {
       "h": "8bc905249e67",
@@ -1830,7 +1830,7 @@
     },
     "mod:code-server-vertical-tabs:intro": {
       "h": "d5c273787654",
-      "t": "Encontre o arquivo já aberto em uma lista vertical na barra lateral, organizada por painel do editor, sem precisar procurar entre as abas do editor."
+      "t": "**Encontre o arquivo já aberto em uma lista vertical na barra lateral**, organizada por painel do editor, sem precisar procurar entre as abas do editor."
     },
     "mod:code-server-vertical-tabs:points.0": {
       "h": "72bc2974dea7",
@@ -1846,7 +1846,7 @@
     },
     "mod:immich-library-shortcuts:intro": {
       "h": "80410dc457e3",
-      "t": "Alterne entre Photos, Albums e Favorites sem precisar acessar a barra lateral."
+      "t": "**Alterne entre Photos, Albums e Favorites** sem precisar acessar a barra lateral."
     },
     "mod:immich-library-shortcuts:points.0": {
       "h": "17a16d5966ed",
@@ -1862,7 +1862,7 @@
     },
     "mod:immich-selection-focus:intro": {
       "h": "1594d6a997bf",
-      "t": "Veja quais fotos você selecionou em uma grade cheia."
+      "t": "Veja **quais fotos você selecionou** em uma grade cheia."
     },
     "mod:immich-selection-focus:points.0": {
       "h": "92a4c10858e9",
@@ -1878,7 +1878,7 @@
     },
     "mod:immich-thumbnail-privacy:intro": {
       "h": "b7d1bbe8a8c1",
-      "t": "Desfoque as miniaturas ao compartilhar a tela para revelar uma foto de cada vez."
+      "t": "**Desfoque as miniaturas** ao compartilhar a tela para revelar uma foto de cada vez."
     },
     "mod:immich-thumbnail-privacy:points.0": {
       "h": "f86346cff11f",
@@ -1894,7 +1894,7 @@
     },
     "mod:dbeaver-query-studio:intro": {
       "h": "b028461432f9",
-      "t": "Ganhe mais espaço para SQL e seus resultados ocultando controles e ícones extras da barra de ferramentas."
+      "t": "Ganhe **mais espaço para SQL e seus resultados** ocultando controles e ícones extras da barra de ferramentas."
     },
     "mod:dbeaver-query-studio:points.0": {
       "h": "9878a64cee98",
@@ -1910,7 +1910,7 @@
     },
     "mod:syncthing-sync-help:intro": {
       "h": "2c8fc36e409b",
-      "t": "Copie um relatório de sincronização para compartilhar quando algo der errado, depois de conferir exatamente o que ele contém."
+      "t": "**Copie um relatório de sincronização para compartilhar quando algo der errado**, depois de conferir exatamente o que ele contém."
     },
     "mod:syncthing-sync-help:points.0": {
       "h": "dc88f2890cd9",
@@ -1922,7 +1922,7 @@
     },
     "mod:appflowy-agent-mentions:intro": {
       "h": "3a380799eab2",
-      "t": "Marque @Claude ou @ChatGPT no fim de um parágrafo ou em um trecho selecionado e receba a resposta ao lado da sua anotação."
+      "t": "Marque @Claude ou @ChatGPT no fim de um parágrafo ou em um trecho selecionado e **receba a resposta ao lado da sua anotação**."
     },
     "mod:appflowy-agent-mentions:points.0": {
       "h": "8c835777a6ab",
@@ -1942,7 +1942,7 @@
     },
     "mod:comfyui-compare-workflows:intro": {
       "h": "26e691d178fc",
-      "t": "Compare o fluxo de trabalho aberto com um arquivo JSON salvo e percorra as diferenças correspondentes. Seeds, steps, samplers e links de entrada são verificados nó por nó."
+      "t": "**Compare o fluxo de trabalho aberto com um arquivo JSON salvo e percorra as diferenças correspondentes**. Seeds, steps, samplers e links de entrada são verificados nó por nó."
     },
     "mod:comfyui-compare-workflows:points.0": {
       "h": "032447c86d1d",
@@ -1962,7 +1962,7 @@
     },
     "mod:excalidraw-run-diagram:intro": {
       "h": "c48dcfd3d43f",
-      "t": "Acompanhe um pulso pelo fluxograma para ver aonde cada decisão leva."
+      "t": "**Acompanhe um pulso pelo fluxograma** para ver aonde cada decisão leva."
     },
     "mod:excalidraw-run-diagram:points.0": {
       "h": "da17bf3164ba",
@@ -1978,7 +1978,7 @@
     },
     "mod:excalidraw-select-branch:intro": {
       "h": "2dae900378bf",
-      "t": "Mova um ramo do fluxograma sem arrastar o restante do diagrama."
+      "t": "**Mova um ramo do fluxograma** sem arrastar o restante do diagrama."
     },
     "mod:excalidraw-select-branch:points.0": {
       "h": "c05f2e86d766",
@@ -1994,7 +1994,7 @@
     },
     "mod:excalidraw-tidy-diagram:intro": {
       "h": "8f91e4c5c64e",
-      "t": "Organize um fluxograma confuso em linhas sem reconectar as setas manualmente."
+      "t": "**Organize um fluxograma confuso em linhas** sem reconectar as setas manualmente."
     },
     "mod:excalidraw-tidy-diagram:points.0": {
       "h": "fcde681c4454",
@@ -2042,7 +2042,7 @@
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",
-      "t": "Comece o próximo memorando apenas com as tarefas que você não terminou, vinculadas ao memorando de origem."
+      "t": "**Comece o próximo memorando apenas com as tarefas que você não terminou**, vinculadas ao memorando de origem."
     },
     "mod:memos-carry-unfinished:points.0": {
       "h": "d38c74108572",
@@ -2054,7 +2054,7 @@
     },
     "mod:memos-split-headings:intro": {
       "h": "8a6af29844e0",
-      "t": "Transforme um memorando longo em um memorando vinculado para cada título Markdown, depois de revisar o que será criado."
+      "t": "**Transforme um memorando longo em um memorando vinculado para cada título Markdown**, depois de revisar o que será criado."
     },
     "mod:memos-split-headings:points.0": {
       "h": "a42fc479380a",
@@ -2086,7 +2086,7 @@
     },
     "mod:super-productivity-quick-capture:intro": {
       "h": "2a8bb0d7853d",
-      "t": "Abra Quick capture pelo botão de mais ou pelo teclado e transforme uma linha digitada em uma tarefa com data, projeto e duração. Uma prévia mostra o resultado interpretado enquanto você digita."
+      "t": "Abra Quick capture pelo botão de mais ou pelo teclado e **transforme uma linha digitada em uma tarefa** com data, projeto e duração. Uma prévia mostra o resultado interpretado enquanto você digita."
     },
     "mod:super-productivity-quick-capture:points.0": {
       "h": "df56497941b8",
@@ -2106,7 +2106,7 @@
     },
     "mod:univer-highlight-duplicates:intro": {
       "h": "e57e875a95c1",
-      "t": "Identifique todos os valores ou linhas repetidos em uma seleção e copie os dados sem duplicatas para uma nova planilha, sem precisar separar as duplicatas manualmente."
+      "t": "**Identifique todos os valores ou linhas repetidos em uma seleção** e copie os dados sem duplicatas para uma nova planilha, sem precisar separar as duplicatas manualmente."
     },
     "mod:univer-highlight-duplicates:points.0": {
       "h": "933fec76974c",
@@ -2126,7 +2126,7 @@
     },
     "mod:univer-quick-pivot:intro": {
       "h": "0e27cd2935c2",
-      "t": "Some uma tabela por dois agrupamentos, como vendas por região e mês, em uma nova planilha com apenas algumas escolhas."
+      "t": "**Some uma tabela por dois agrupamentos, como vendas por região e mês**, em uma nova planilha com apenas algumas escolhas."
     },
     "mod:univer-quick-pivot:points.0": {
       "h": "ca620a1aee96",
@@ -2146,7 +2146,7 @@
     },
     "mod:zed-cursor-mode:intro": {
       "h": "bc93fec12498",
-      "t": "Deixe o Zed com a aparência e a experiência de uso do Cursor: temas Cursor Dark Midnight e Cursor Light com acabamento fosco, além dos atalhos de teclado que você já conhece."
+      "t": "**Deixe o Zed com a aparência e a experiência de uso do Cursor**: temas Cursor Dark Midnight e Cursor Light com acabamento fosco, além dos atalhos de teclado que você já conhece."
     },
     "mod:zed-cursor-mode:points.0": {
       "h": "52247a4af43f",
@@ -2166,7 +2166,7 @@
     },
     "mod:syncthing-test-ignores:intro": {
       "h": "e1309d92359d",
-      "t": "Veja qual regra de ignorar corresponde a um caminho antes de salvá-lo, em vez de descobrir depois que a próxima sincronização deu errado."
+      "t": "**Veja qual regra de ignorar corresponde a um caminho antes de salvá-lo**, em vez de descobrir depois que a próxima sincronização deu errado."
     },
     "mod:syncthing-test-ignores:points.0": {
       "h": "40d428a2da94",
@@ -2178,7 +2178,7 @@
     },
     "mod:code-server-route-comments:intro": {
       "h": "08242a8c0b27",
-      "t": "Peça a um agente para agir com base em uma nota de revisão que você já escreveu no código e confira a edição direcionada antes que ela altere seu arquivo."
+      "t": "**Peça a um agente para agir com base em uma nota de revisão que você já escreveu no código** e confira a edição direcionada antes que ela altere seu arquivo."
     },
     "mod:code-server-route-comments:points.0": {
       "h": "d7df66ebf03d",
@@ -2194,7 +2194,7 @@
     },
     "mod:immich-compare-details:intro": {
       "h": "8d09cc2c9844",
-      "t": "Compare o mesmo detalhe em duas fotos lado a lado, mesmo ao ampliar a imagem."
+      "t": "**Compare o mesmo detalhe em duas fotos** lado a lado, mesmo ao ampliar a imagem."
     },
     "mod:immich-compare-details:points.0": {
       "h": "0bd461a7054e",
@@ -2210,7 +2210,7 @@
     },
     "mod:immich-rank-sharpness:intro": {
       "h": "e6bd50a76183",
-      "t": "Encontre uma foto promissora em um grupo de imagens parecidas antes de decidir quais manter."
+      "t": "**Encontre uma foto promissora** em um grupo de imagens parecidas antes de decidir quais manter."
     },
     "mod:immich-rank-sharpness:points.0": {
       "h": "de051e368075",
@@ -2226,7 +2226,7 @@
     },
     "mod:posthog-pin-baseline:intro": {
       "h": "fcb8446fdaf1",
-      "t": "Fixe os valores atuais dos blocos numéricos carregados, atualize o painel e veja um indicador de variação com sinal em cada bloco. A referência fica apenas nesta visualização do painel e nunca é salva no painel compartilhado."
+      "t": "**Fixe os valores atuais dos blocos numéricos carregados**, atualize o painel e veja um indicador de variação com sinal em cada bloco. A referência fica apenas nesta visualização do painel e nunca é salva no painel compartilhado."
     },
     "mod:posthog-pin-baseline:points.0": {
       "h": "ec6e3389a3b8",
@@ -2246,7 +2246,7 @@
     },
     "mod:univer-keep-latest:intro": {
       "h": "51ad40fef400",
-      "t": "Mantenha apenas o registro mais recente de cada ID, guarde as linhas mais antigas à parte e envie os casos duvidosos para revisão, sem tentar adivinhar."
+      "t": "**Mantenha apenas o registro mais recente de cada ID**, guarde as linhas mais antigas à parte e envie os casos duvidosos para revisão, sem tentar adivinhar."
     },
     "mod:univer-keep-latest:points.0": {
       "h": "a702f5d42c60",
@@ -2266,7 +2266,7 @@
     },
     "mod:actual-budget-check-balances:intro": {
       "h": "08b6c09835b3",
-      "t": "Identifique um saldo de conta que não corresponde às transações antes de importar um orçamento do YNAB."
+      "t": "**Identifique um saldo de conta que não corresponde às transações** antes de importar um orçamento do YNAB."
     },
     "mod:actual-budget-check-balances:points.0": {
       "h": "d3c5a9ca5bb1",
@@ -2282,7 +2282,7 @@
     },
     "mod:actual-budget-find-repeats:intro": {
       "h": "98d3c28e174e",
-      "t": "Encontre pagamentos e depósitos que talvez tenham sido lançados duas vezes, sem excluir nada."
+      "t": "Encontre **pagamentos e depósitos que talvez tenham sido lançados duas vezes**, sem excluir nada."
     },
     "mod:actual-budget-find-repeats:points.0": {
       "h": "4a6cca0a3cf0",
@@ -2298,7 +2298,7 @@
     },
     "mod:clips-copy-chapters:intro": {
       "h": "b3510200bb77",
-      "t": "Copie uma lista de capítulos com marcações de tempo que correspondem ao vídeo editado."
+      "t": "Copie uma lista de capítulos com **marcações de tempo que correspondem ao vídeo editado**."
     },
     "mod:clips-copy-chapters:points.0": {
       "h": "ce5f71db4c16",
@@ -2314,7 +2314,7 @@
     },
     "mod:clips-loop-selection:intro": {
       "h": "aff9289bfdaf",
-      "t": "Repita um trecho de fala complicado sem arrastar o indicador de reprodução para trás a cada vez."
+      "t": "**Repita um trecho de fala complicado** sem arrastar o indicador de reprodução para trás a cada vez."
     },
     "mod:clips-loop-selection:points.0": {
       "h": "47b677e8003e",
@@ -2330,7 +2330,7 @@
     },
     "mod:design-check-tap-zones:intro": {
       "h": "6b5d80ec0f6a",
-      "t": "Destaque áreas de toque pequenas demais ou sobrepostas para que o problema não passe despercebido no layout de celular até a fase de testes."
+      "t": "**Destaque áreas de toque pequenas demais ou sobrepostas** para que o problema não passe despercebido no layout de celular até a fase de testes."
     },
     "mod:design-check-tap-zones:points.0": {
       "h": "dbe720cb0925",
@@ -2342,7 +2342,7 @@
     },
     "mod:design-stress-text:intro": {
       "h": "0ae56c530d63",
-      "t": "Veja se os rótulos ainda cabem quando aumentam cerca de 35%, como costuma acontecer com textos traduzidos, sem alterar seu design."
+      "t": "**Veja se os rótulos ainda cabem quando aumentam cerca de 35%**, como costuma acontecer com textos traduzidos, sem alterar seu design."
     },
     "mod:design-stress-text:points.0": {
       "h": "a82162c91ffe",
@@ -2354,7 +2354,7 @@
     },
     "mod:drawdb-copy-join:intro": {
       "h": "d548d6c6a8fc",
-      "t": "Encontre a junção SQL mais curta entre duas tabelas no diagrama, incluindo tabelas intermediárias quando necessário. Copie o resultado para usar na sua própria consulta."
+      "t": "**Encontre a junção SQL mais curta entre duas tabelas no diagrama**, incluindo tabelas intermediárias quando necessário. Copie o resultado para usar na sua própria consulta."
     },
     "mod:drawdb-copy-join:points.0": {
       "h": "00ce47c31958",
@@ -2378,7 +2378,7 @@
     },
     "mod:drawdb-find-unindexed-keys:intro": {
       "h": "18f955c30ae2",
-      "t": "Liste as chaves estrangeiras sem um índice correspondente, com as colunas filhas e a tabela pai referenciada por cada uma. Um índice só conta se começar pelas colunas da chave estrangeira, na mesma ordem."
+      "t": "**Liste as chaves estrangeiras sem um índice correspondente**, com as colunas filhas e a tabela pai referenciada por cada uma. Um índice só conta se começar pelas colunas da chave estrangeira, na mesma ordem."
     },
     "mod:drawdb-find-unindexed-keys:points.0": {
       "h": "3a30a1a035eb",
@@ -2398,7 +2398,7 @@
     },
     "mod:stackedit-paste-table:intro": {
       "h": "836914c86c50",
-      "t": "Cole células de uma planilha em um documento Markdown sem digitar os separadores da tabela."
+      "t": "**Cole células de uma planilha** em um documento Markdown sem digitar os separadores da tabela."
     },
     "mod:stackedit-paste-table:points.0": {
       "h": "269af4663313",
@@ -2414,7 +2414,7 @@
     },
     "mod:stackedit-check-anchors:intro": {
       "h": "f64218b51dcc",
-      "t": "Encontre links que deixaram de funcionar depois que você renomeou um título."
+      "t": "**Encontre links que deixaram de funcionar** depois que você renomeou um título."
     },
     "mod:stackedit-check-anchors:points.0": {
       "h": "7bc3cdb6f03f",
@@ -2430,7 +2430,7 @@
     },
     "mod:mermaid-rename-node:intro": {
       "h": "c3d1440e6d9b",
-      "t": "Renomeie um ID de nó do fluxograma somente depois de ver todas as linhas que serão alteradas."
+      "t": "Renomeie um ID de nó do fluxograma **somente depois de ver todas as linhas que serão alteradas**."
     },
     "mod:mermaid-rename-node:points.0": {
       "h": "fa169cd2b169",
@@ -2442,7 +2442,7 @@
     },
     "mod:mermaid-number-edges:intro": {
       "h": "38dff1a95c0d",
-      "t": "Clique no número ao lado de uma seta do fluxograma para ir direto à linha de código correspondente."
+      "t": "Clique no número ao lado de uma seta do fluxograma para **ir direto à linha de código correspondente**."
     },
     "mod:mermaid-number-edges:points.0": {
       "h": "b6ed9db7e1b2",
@@ -2454,7 +2454,7 @@
     },
     "mod:plannotator-check-overlaps:intro": {
       "h": "f54dcf4b3d61",
-      "t": "Encontre edições em rascunho que entram em conflito nas mesmas palavras antes de enviar feedback. Só os conflitos que envolvem uma exclusão são sinalizados, já que os comentários podem se sobrepor livremente."
+      "t": "**Encontre edições em rascunho que entram em conflito nas mesmas palavras antes de enviar feedback**. Só os conflitos que envolvem uma exclusão são sinalizados, já que os comentários podem se sobrepor livremente."
     },
     "mod:plannotator-check-overlaps:points.0": {
       "h": "836ecbf6f76d",
@@ -2478,7 +2478,7 @@
     },
     "mod:plannotator-check-anchors:intro": {
       "h": "0816e48652ba",
-      "t": "Encontre links no Markdown do plano que não levam a lugar algum e vá direto a cada um. Isso inclui âncoras de títulos quebradas e links relativos para arquivos inexistentes; links externos são ignorados."
+      "t": "**Encontre links no Markdown do plano que não levam a lugar algum e vá direto a cada um**. Isso inclui âncoras de títulos quebradas e links relativos para arquivos inexistentes; links externos são ignorados."
     },
     "mod:plannotator-check-anchors:points.0": {
       "h": "441881a05b72",
@@ -2502,7 +2502,7 @@
     },
     "mod:open-webui-compare-answers:intro": {
       "h": "42ea2bf7e8ab",
-      "t": "Veja exatamente o que mudou entre duas respostas ao mesmo prompt."
+      "t": "Veja exatamente **o que mudou entre duas respostas** ao mesmo prompt."
     },
     "mod:open-webui-compare-answers:points.0": {
       "h": "25830e80bae9",
@@ -2518,7 +2518,7 @@
     },
     "mod:open-webui-collect-code:intro": {
       "h": "21e5a34f02b7",
-      "t": "Salve todos os blocos de código de uma resposta em um único arquivo Markdown."
+      "t": "**Salve todos os blocos de código** de uma resposta em um único arquivo Markdown."
     },
     "mod:open-webui-collect-code:points.0": {
       "h": "8a1fcf5de7a7",
@@ -2554,7 +2554,7 @@
     },
     "mod:graphviz-trace-branch:intro": {
       "h": "ac7a72c49583",
-      "t": "Veja quais nós renderizados nunca podem ser alcançados a partir de um nó escolhido, sem reescrever o código-fonte DOT."
+      "t": "**Veja quais nós renderizados nunca podem ser alcançados a partir de um nó escolhido**, sem reescrever o código-fonte DOT."
     },
     "mod:graphviz-trace-branch:points.0": {
       "h": "7556ecbfa942",
@@ -2566,7 +2566,7 @@
     },
     "mod:graphviz-shortest-route:intro": {
       "h": "8852fddc1ab6",
-      "t": "Veja o caminho com menos arestas entre dois nós, destacado no grafo renderizado."
+      "t": "**Veja o caminho com menos arestas entre dois nós**, destacado no grafo renderizado."
     },
     "mod:graphviz-shortest-route:points.0": {
       "h": "15a5e044dc12",
@@ -2578,7 +2578,7 @@
     },
     "mod:jsoncrack-create-patch:intro": {
       "h": "d9aa0c45ab54",
-      "t": "Transforme um documento JSON atual e uma versão de destino colada em um JSON Patch padrão RFC 6902. O patch lista operações de add, remove e replace que você pode reutilizar em outras ferramentas."
+      "t": "**Transforme um documento JSON atual e uma versão de destino colada em um JSON Patch padrão RFC 6902**. O patch lista operações de add, remove e replace que você pode reutilizar em outras ferramentas."
     },
     "mod:jsoncrack-create-patch:points.0": {
       "h": "7e4a06c58820",
@@ -2598,7 +2598,7 @@
     },
     "mod:jsoncrack-find-outliers:intro": {
       "h": "5bdfe601a185",
-      "t": "Clique com o botão direito em um array de objetos para encontrar entradas que fogem do padrão das demais. Cada resultado indica as chaves ausentes, extras ou com tipo incorreto antes de você ir até ele."
+      "t": "**Clique com o botão direito em um array de objetos para encontrar entradas que fogem do padrão das demais**. Cada resultado indica as chaves ausentes, extras ou com tipo incorreto antes de você ir até ele."
     },
     "mod:jsoncrack-find-outliers:points.0": {
       "h": "7c2812ea49b3",
@@ -2618,7 +2618,7 @@
     },
     "mod:dbeaver-compare-results:intro": {
       "h": "e581b7a5ec48",
-      "t": "Encontre valores adicionados, removidos e alterados em dois resultados de consulta abertos, sem executar nenhuma das consultas novamente."
+      "t": "**Encontre valores adicionados, removidos e alterados** em dois resultados de consulta abertos, sem executar nenhuma das consultas novamente."
     },
     "mod:dbeaver-compare-results:points.0": {
       "h": "d8ff08ef711f",
@@ -2634,7 +2634,7 @@
     },
     "mod:figcraft-check-tap-zones:intro": {
       "h": "230fbf58e606",
-      "t": "Verifique as áreas de toque de um protótipo antes de alguém testá-lo e vá direto às que são pequenas demais ou se sobrepõem."
+      "t": "**Verifique as áreas de toque de um protótipo antes de alguém testá-lo** e vá direto às que são pequenas demais ou se sobrepõem."
     },
     "mod:figcraft-check-tap-zones:points.0": {
       "h": "6b62dc1f0432",
@@ -2674,7 +2674,7 @@
     },
     "mod:openslide-speaker-teleprompter:intro": {
       "h": "250d8e0b7977",
-      "t": "Leia as anotações do apresentador em uma visualização com rolagem, enquanto o slide atual, o próximo slide e o tempo decorrido continuam visíveis. Esta janela mostra suas anotações, então apresente para outras pessoas usando uma visualização separada para o público."
+      "t": "**Leia as anotações do apresentador em uma visualização com rolagem**, enquanto o slide atual, o próximo slide e o tempo decorrido continuam visíveis. Esta janela mostra suas anotações, então apresente para outras pessoas usando uma visualização separada para o público."
     },
     "mod:openslide-speaker-teleprompter:points.0": {
       "h": "8a8038cce836",
@@ -2718,7 +2718,7 @@
     },
     "mod:pdfcraft-interleave-scans:intro": {
       "h": "d8b4088b1206",
-      "t": "Transforme digitalizações separadas das frentes e dos versos em um único PDF na ordem de leitura."
+      "t": "Transforme digitalizações separadas das frentes e dos versos em **um único PDF na ordem de leitura**."
     },
     "mod:pdfcraft-interleave-scans:points.0": {
       "h": "32adba835257",
@@ -2734,7 +2734,7 @@
     },
     "mod:pdfcraft-split-spreads:intro": {
       "h": "2fd02bbfcc4c",
-      "t": "Transforme a digitalização de um livro aberto em um PDF que você pode ler uma página por vez."
+      "t": "Transforme a digitalização de um livro aberto em um PDF que você pode **ler uma página por vez**."
     },
     "mod:pdfcraft-split-spreads:points.0": {
       "h": "78619053dcad",
@@ -2750,7 +2750,7 @@
     },
     "mod:jspaint-mirror-brush:intro": {
       "h": "0f5893daa820",
-      "t": "Desenhe os dois lados de uma borboleta com uma pincelada."
+      "t": "Desenhe **os dois lados de uma borboleta** com uma pincelada."
     },
     "mod:jspaint-mirror-brush:points.0": {
       "h": "11a153269830",
@@ -2766,7 +2766,7 @@
     },
     "mod:jspaint-tile-preview:intro": {
       "h": "0db6d0c93450",
-      "t": "Veja onde as bordas de um padrão repetido não se alinham enquanto você pinta."
+      "t": "Veja **onde as bordas de um padrão repetido não se alinham** enquanto você pinta."
     },
     "mod:jspaint-tile-preview:points.0": {
       "h": "c26942a37338",
@@ -2834,7 +2834,7 @@
     },
     "mod:designcraft-size-cover:intro": {
       "h": "befd2cd5fc3e",
-      "t": "Calcule a largura da capa de um livro para que a frente, a lombada e o verso se encaixem."
+      "t": "Calcule **a largura da capa de um livro** para que a frente, a lombada e o verso se encaixem."
     },
     "mod:designcraft-size-cover:points.0": {
       "h": "91e12d3290fe",
@@ -2850,7 +2850,7 @@
     },
     "mod:designcraft-weigh-copies:intro": {
       "h": "fff6aaa8fbc6",
-      "t": "Estime quanto papel você vai carregar para um livreto ou uma tiragem inteira."
+      "t": "Estime **quanto papel você vai carregar** para um livreto ou uma tiragem inteira."
     },
     "mod:designcraft-weigh-copies:points.0": {
       "h": "e73c5c87be19",
@@ -2866,7 +2866,7 @@
     },
     "mod:cadcraft-total-paths:intro": {
       "h": "068866c5875f",
-      "t": "Some os comprimentos dos caminhos por camada e copie os totais para estimar o corte, sem medir os objetos um por um."
+      "t": "**Some os comprimentos dos caminhos por camada e copie os totais para estimar o corte**, sem medir os objetos um por um."
     },
     "mod:cadcraft-total-paths:points.0": {
       "h": "1748fa95cd1e",
@@ -2886,7 +2886,7 @@
     },
     "mod:cadcraft-group-circles:intro": {
       "h": "acc3e887a759",
-      "t": "Compare os diâmetros dos círculos e copie as coordenadas dos centros por camada, prontas para conferir quais círculos são furos antes da usinagem."
+      "t": "Compare os diâmetros dos círculos e copie as coordenadas dos centros por camada, **prontas para conferir quais círculos são furos antes da usinagem**."
     },
     "mod:cadcraft-group-circles:points.0": {
       "h": "e291f93a8975",
@@ -2942,7 +2942,7 @@
     },
     "mod:soundcraft-select-alternates:intro": {
       "h": "b73e1f390302",
-      "t": "Dê um contratempo mais suave a uma batida MIDI constante sem selecionar cada nota manualmente."
+      "t": "Dê **um contratempo mais suave** a uma batida MIDI constante sem selecionar cada nota manualmente."
     },
     "mod:soundcraft-select-alternates:points.0": {
       "h": "6462ac44c350",
@@ -2958,7 +2958,7 @@
     },
     "mod:soundcraft-strum-chords:intro": {
       "h": "544e4c996994",
-      "t": "Faça um acorde MIDI soar mais como um dedilhado, espaçando um pouco as notas."
+      "t": "**Faça um acorde MIDI soar mais como um dedilhado**, espaçando um pouco as notas."
     },
     "mod:soundcraft-strum-chords:points.0": {
       "h": "1cbde6c30fb3",
@@ -2974,7 +2974,7 @@
     },
     "mod:materialcraft-find-dead-ends:intro": {
       "h": "3441e3723630",
-      "t": "Vá até as ramificações de um gráfico de materiais que nunca chegam a uma saída, para que o trabalho sem uso não fique escondido no gráfico."
+      "t": "**Vá até as ramificações de um gráfico de materiais que nunca chegam a uma saída**, para que o trabalho sem uso não fique escondido no gráfico."
     },
     "mod:materialcraft-find-dead-ends:points.0": {
       "h": "c238d64264ca",
@@ -2990,7 +2990,7 @@
     },
     "mod:materialcraft-trace-impact:intro": {
       "h": "e0e9b7993a18",
-      "t": "Veja o caminho mais curto de um nó selecionado até cada saída afetada antes de alterar algo a montante."
+      "t": "**Veja o caminho mais curto de um nó selecionado até cada saída afetada** antes de alterar algo a montante."
     },
     "mod:materialcraft-trace-impact:points.0": {
       "h": "203df86454aa",
@@ -3090,7 +3090,7 @@
     },
     "mod:mailcraft-check-audience:intro": {
       "h": "99dae5351190",
-      "t": "Perceba antes de enviar quando uma resposta a todos incluir discretamente um destinatário novo, externo ou com endereço parecido."
+      "t": "Perceba antes de enviar **quando uma resposta a todos incluir discretamente um destinatário novo, externo ou com endereço parecido**."
     },
     "mod:mailcraft-check-audience:points.0": {
       "h": "2eb8b8b8748c",
@@ -3110,7 +3110,7 @@
     },
     "mod:vectorcraft-compare-gaps:intro": {
       "h": "41a7a9103518",
-      "t": "Compare gaps encontra o espaço irregular em uma linha ou coluna selecionada. Ele marca esse espaço na tela e mostra seu tamanho ao lado do tamanho típico."
+      "t": "**Compare gaps encontra o espaço irregular em uma linha ou coluna selecionada**. Ele marca esse espaço na tela e mostra seu tamanho ao lado do tamanho típico."
     },
     "mod:vectorcraft-compare-gaps:points.0": {
       "h": "0f704942407b",
@@ -3134,7 +3134,7 @@
     },
     "mod:vectorcraft-flag-fractional-edges:intro": {
       "h": "de5e24220c9f",
-      "t": "A opção Flag Fractional Edges verifica se as bordas das formas ficam alinhadas a pixels inteiros na escala de exportação salva. Ela contorna as formas que não ficam alinhadas, para você corrigi-las antes de exportar."
+      "t": "A opção **Flag Fractional Edges verifica se as bordas das formas ficam alinhadas a pixels inteiros na escala de exportação salva**. Ela contorna as formas que não ficam alinhadas, para você corrigi-las antes de exportar."
     },
     "mod:vectorcraft-flag-fractional-edges:points.0": {
       "h": "029564950ce2",
@@ -3158,7 +3158,7 @@
     },
     "mod:lightcraft-focus-peaking:intro": {
       "h": "adf8bbfb2996",
-      "t": "Veja onde ampliar para conferir o foco de uma foto."
+      "t": "Veja **onde ampliar** para conferir o foco de uma foto."
     },
     "mod:lightcraft-focus-peaking:points.0": {
       "h": "fc84701e92cf",
@@ -3174,7 +3174,7 @@
     },
     "mod:lightcraft-blink-compare:intro": {
       "h": "fd1a6ee1e21b",
-      "t": "Perceba pequenas diferenças de foco ou exposição alternando duas fotos no mesmo lugar."
+      "t": "**Perceba pequenas diferenças de foco ou exposição** alternando duas fotos no mesmo lugar."
     },
     "mod:lightcraft-blink-compare:points.0": {
       "h": "01e2288a33ee",
@@ -3190,7 +3190,7 @@
     },
     "mod:solidcraft-check-bed-fit:intro": {
       "h": "895cde14a14b",
-      "t": "Teste um sólido no volume da sua impressora em todas as seis orientações dos eixos e veja a melhor forma de imprimi-lo."
+      "t": "**Teste um sólido no volume da sua impressora em todas as seis orientações dos eixos** e veja a melhor forma de imprimi-lo."
     },
     "mod:solidcraft-check-bed-fit:points.0": {
       "h": "a1215390f1dd",
@@ -3210,7 +3210,7 @@
     },
     "mod:solidcraft-compare-blanks:intro": {
       "h": "838c3c98315b",
-      "t": "Compare tarugo retangular e barra redonda para um sólido antes de cortá-lo, incluindo a quantidade de material desperdiçada em cada opção."
+      "t": "**Compare tarugo retangular e barra redonda para um sólido antes de cortá-lo**, incluindo a quantidade de material desperdiçada em cada opção."
     },
     "mod:solidcraft-compare-blanks:points.0": {
       "h": "492d13ad51d3",
@@ -3270,7 +3270,7 @@
     },
     "mod:photocraft-check-fringes:intro": {
       "h": "691d241ffab6",
-      "t": "Identifique contornos claros ou escuros ao redor de um recorte antes de aceitar a máscara."
+      "t": "**Identifique contornos claros ou escuros** ao redor de um recorte antes de aceitar a máscara."
     },
     "mod:photocraft-check-fringes:points.0": {
       "h": "5a5a9748482c",
@@ -3286,7 +3286,7 @@
     },
     "mod:photocraft-keep-the-warp:intro": {
       "h": "0211a929b112",
-      "t": "Troque a arte de um rótulo curvo sem curvar o novo design manualmente."
+      "t": "Troque a arte de um rótulo curvo **sem curvar o novo design manualmente**."
     },
     "mod:photocraft-keep-the-warp:points.0": {
       "h": "0c86d9459c45",
@@ -3302,7 +3302,7 @@
     },
     "mod:photocraft-smooth-brush:intro": {
       "h": "b9387193a36a",
-      "t": "Arredonde os cantos que podem surgir ao desenhar uma curva rápida com um pincel pequeno."
+      "t": "**Arredonde os cantos** que podem surgir ao desenhar uma curva rápida com um pincel pequeno."
     },
     "mod:photocraft-smooth-brush:points.0": {
       "h": "43c05df37b98",
@@ -3318,7 +3318,7 @@
     },
     "mod:posthog-rotate-dashboards:intro": {
       "h": "0685391483c4",
-      "t": "Alterne entre vários painéis em tela cheia em uma tela compartilhada, exibindo cada um por 30 segundos, 60 segundos ou 2 minutos. Cada painel mantém os próprios filtros, e a alternância dura apenas nesta sessão."
+      "t": "**Alterne entre vários painéis em tela cheia em uma tela compartilhada**, exibindo cada um por 30 segundos, 60 segundos ou 2 minutos. Cada painel mantém os próprios filtros, e a alternância dura apenas nesta sessão."
     },
     "mod:posthog-rotate-dashboards:points.0": {
       "h": "56927bd9901c",
@@ -3338,7 +3338,7 @@
     },
     "mod:opendesign-comments:intro": {
       "h": "e7e4798b07b5",
-      "t": "Peça feedback sobre um comentário de design sem perder o contexto da conversa."
+      "t": "**Peça feedback sobre um comentário de design** sem perder o contexto da conversa."
     },
     "mod:opendesign-comments:points.0": {
       "h": "c313db2beaf7",
@@ -3354,7 +3354,7 @@
     },
     "mod:opendesign-check-tap-targets:intro": {
       "h": "b03aa698e850",
-      "t": "Encontre botões e links que podem ser difíceis de tocar em um layout estreito."
+      "t": "Encontre **botões e links que podem ser difíceis de tocar** em um layout estreito."
     },
     "mod:opendesign-check-tap-targets:points.0": {
       "h": "79bb0481048e",
@@ -3370,7 +3370,7 @@
     },
     "mod:presenton-comments:intro": {
       "h": "56d47d6c266f",
-      "t": "Peça ao @Claude para ajustar um slide ou esclarecer a ideia principal, direto na conversa de comentários desse slide."
+      "t": "Peça ao @Claude para **ajustar um slide ou esclarecer a ideia principal**, direto na conversa de comentários desse slide."
     },
     "mod:presenton-comments:points.0": {
       "h": "556ede5ebe09",
@@ -3386,7 +3386,7 @@
     },
     "mod:presenton-flag-overflow:intro": {
       "h": "d569a12ab590",
-      "t": "Percorra a apresentação para encontrar slides cujo texto ainda está cortado, em vez de descobrir isso na exportação."
+      "t": "Percorra a apresentação para **encontrar slides cujo texto ainda está cortado**, em vez de descobrir isso na exportação."
     },
     "mod:presenton-flag-overflow:points.0": {
       "h": "3300ceb15808",
@@ -3406,7 +3406,7 @@
     },
     "mod:pireel-import-captions:intro": {
       "h": "f4bf35071410",
-      "t": "Adicione um arquivo SRT local diretamente à linha do tempo como legendas temporizadas e editáveis, sem precisar transcrever. A importação pergunta antes de substituir as legendas atuais e mantém os tempos das falas na linha do tempo editada."
+      "t": "**Adicione um arquivo SRT local diretamente à linha do tempo como legendas temporizadas e editáveis**, sem precisar transcrever. A importação pergunta antes de substituir as legendas atuais e mantém os tempos das falas na linha do tempo editada."
     },
     "mod:pireel-import-captions:points.0": {
       "h": "3f0e386183ec",
@@ -3426,7 +3426,7 @@
     },
     "mod:pireel-correct-all:intro": {
       "h": "5c37c31b5cdf",
-      "t": "Corrija um nome ou uma frase com erro em todas as legendas em que aparece, sem alterar a temporização nem a gravação. Veja o número de ocorrências antes de aplicar e desfaça todas as alterações de uma vez."
+      "t": "**Corrija um nome ou uma frase com erro em todas as legendas em que aparece**, sem alterar a temporização nem a gravação. Veja o número de ocorrências antes de aplicar e desfaça todas as alterações de uma vez."
     },
     "mod:pireel-correct-all:points.0": {
       "h": "064173d5f797",
@@ -3446,7 +3446,7 @@
     },
     "mod:musescore-find-parallels:intro": {
       "h": "8200b5c34f68",
-      "t": "Encontre possíveis quintas e oitavas paralelas sem colorir as notas na partitura."
+      "t": "**Encontre possíveis quintas e oitavas paralelas** sem colorir as notas na partitura."
     },
     "mod:musescore-find-parallels:points.0": {
       "h": "3f3077a226ff",
@@ -3462,7 +3462,7 @@
     },
     "mod:musescore-check-page-turns:intro": {
       "h": "689e0a49d808",
-      "t": "Encontre viradas de página que deixam pouco tempo para o músico virar a folha."
+      "t": "Encontre **viradas de página que deixam pouco tempo para o músico** virar a folha."
     },
     "mod:musescore-check-page-turns:points.0": {
       "h": "540949e763a5",
@@ -3478,7 +3478,7 @@
     },
     "mod:audacity-detect-plosives:intro": {
       "h": "bf8f572603bb",
-      "t": "Marque os estalos e as batidas em uma gravação de voz para poder corrigir cada um no ponto em que acontece."
+      "t": "Marque os estalos e as batidas em uma gravação de voz **para poder corrigir cada um no ponto em que acontece**."
     },
     "mod:audacity-detect-plosives:points.0": {
       "h": "2986a534f17b",
@@ -3494,7 +3494,7 @@
     },
     "mod:audacity-tame-sibilance:intro": {
       "h": "c1891d8ec709",
-      "t": "Suavize os sons fortes de S e SH em uma gravação de voz sem baixar o volume da voz toda."
+      "t": "Suavize os sons fortes de S e SH em uma gravação de voz **sem baixar o volume da voz toda**."
     },
     "mod:audacity-tame-sibilance:points.0": {
       "h": "15b704e5df89",
