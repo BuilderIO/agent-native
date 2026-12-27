@@ -29,20 +29,20 @@
       "t": "TR inicia uma seleção retangular em vez de aparar uma linha. Use a ferramenta Trim para fazer o corte, C2 para criar um círculo e LP para desenhar uma linha paralela."
     },
     "rev:qcad:snag": {
-      "h": "3fc8b26d571c",
-      "t": "Clique de volta no desenho antes de pressionar Ctrl+Z. Com o cursor na caixa de comando, o atalho não desfazia nossa última mudança no desenho."
+      "h": "7c309b879015",
+      "t": "Com o cursor na caixa de comando, Ctrl+Z não desfez nossa última alteração de desenho."
     },
     "rev:qcad:comparison": {
       "h": "5697d03daef4",
       "t": "Recursos"
     },
     "rev:qcad:tradeoff": {
-      "h": "675223fa5c80",
-      "t": "**O QCAD Community funciona melhor para desenhos independentes.** Você pode aparar bordas, hachurar um anel e girar cópias em torno de um centro.\n\nVocê precisa do Professional para vincular outros desenhos, salvar estilos de cotas nomeados ou adicionar viewports a uma folha. Se o seu plano depender de arquivos vinculados, peça uma cópia independente.\n\nMuitos dos recursos ausentes são ferramentas do AutoCAD para trabalhos em 3D, tabelas vinculadas e projetos com muitas folhas. Para uma planta baixa ou uma peça plana, confira primeiro as camadas, os blocos, os snaps e o DXF."
+      "h": "bc39be66dd83",
+      "t": "**O QCAD Community funciona melhor para um desenho autônomo.** Você pode aparar bordas, hachurar um anel e rotacionar cópias em torno de um centro.\n\nVocê precisa do Professional para vincular outros desenhos, salvar estilos de cota nomeados ou adicionar viewports a uma folha.\n\nMuitas das linhas ausentes são ferramentas do AutoCAD para trabalho 3D, tabelas vinculadas e projetos com muitas folhas."
     },
     "rev:qcad:takeaway": {
-      "h": "6fa355f90b72",
-      "t": "**Use o QCAD Community para desenhos DXF independentes e PDFs de uma única folha.** Você pode digitar coordenadas, repetir detalhes e definir a escala por conta própria.\n\nO suporte a DWG e os links para outros desenhos deixam de funcionar quando o período de avaliação do Professional termina.\n\nA nota em Recursos reflete a comparação com o AutoCAD, incluindo modelagem 3D e conjuntos de folhas. Você pode dispensar esses recursos em uma planta 2D simples.\n\n**Mantenha o AutoCAD para trabalhos que precisam voltar como DWG.** Se os símbolos tiverem números de peça ou o desenho tiver vários layouts, confira os dois no aplicativo que vai receber o arquivo antes de decidir pela troca."
+      "h": "6ae9b304e50f",
+      "t": "**Use o QCAD Community para desenhos DXF autônomos e PDFs de uma única folha.** Você pode digitar coordenadas, repetir detalhes e definir a escala você mesmo.\n\nO suporte a DWG e links para outros desenhos desaparecem quando o teste do Professional termina.\n\nSua nota de Recursos reflete a comparação com o AutoCAD, incluindo modelagem 3D e conjuntos de folhas. Você pode viver sem isso para um plano 2D simples.\n\n**Mantenha o AutoCAD para trabalhos que precisam voltar como DWG.** Nossos DXFs salvos perderam links entre símbolos e seus valores, e as folhas perderam suas imagens de planta."
     },
     "rev:qcad:feedback": {
       "h": "0a4451d54522",
@@ -69,16 +69,16 @@
       "t": "**Compartilhe uma planta em escala fixa.** Você pode definir a escala de uma única folha PDF em vez de reduzir o desenho para caber."
     },
     "rev:qcad:v.bad[0]": {
-      "h": "f74de951c2ea",
-      "t": "**Peça um DXF antes de aceitar um trabalho.** O suporte a DWG faz parte do Professional e desaparece quando o período de avaliação termina."
+      "h": "715baa3885f4",
+      "t": "**A importação de DWG desaparece quando o teste do Professional termina.** Ela não está incluída no Community."
     },
     "rev:qcad:v.bad[1]": {
-      "h": "cf38ec59ca22",
-      "t": "**Confira os valores associados aos símbolos antes de criar uma lista de peças.** Nosso DXF manteve os valores, mas perdeu a ligação deles com o bloco."
+      "h": "fe69bfa7dc07",
+      "t": "**Os valores dos símbolos podem perder a conexão com o bloco.** Todos os cinco valores sobreviveram no nosso DXF, mas nenhum permaneceu vinculado."
     },
     "rev:qcad:v.bad[2]": {
-      "h": "49d3a1ba459f",
-      "t": "**Mantenha as folhas originais.** As duas folhas no nosso DXF salvo perderam suas imagens de planta."
+      "h": "8c0c57ef8f7d",
+      "t": "**Ambas as folhas perderam suas imagens de planta** quando salvamos e reabrimos nosso DXF."
     },
     "rev:qcad:win.alt": {
       "h": "f0f7287d8f08",
@@ -141,8 +141,8 @@
       "t": "Todos os cinco atributos da nossa placa de construção permaneceram no DXF salvo, mas perderam a ligação com o bloco."
     },
     "rev:qcad:method[3][0]": {
-      "h": "8977ea487304",
-      "t": "Na imagem da nossa planta baixa, deixamos o envidraçamento em ciano para destacá-lo das paredes. Testamos camadas, blocos, snaps, hachuras, cópias circulares, espaço do papel e troca de arquivos."
+      "h": "c3fe1a415ca2",
+      "t": "Na imagem da nossa planta baixa, deixamos o envidraçamento em ciano para ele se destacar das paredes. Testamos camadas, blocos, snaps, hachuras, cópias circulares, espaço de papel e troca de arquivos.\n\nDigitar @120,0 moveu 14 elementos selecionados 120 unidades para a direita. Desfazer na barra de ferramentas os retornou às posições iniciais."
     },
     "rev:qcad:method[4][0]": {
       "h": "116831437162",
@@ -189,8 +189,8 @@
       "t": "Posso enviar um desenho editado de volta para o AutoCAD?"
     },
     "rev:qcad:compat.body": {
-      "h": "10f1f2856bbd",
-      "t": "**Envie o DXF editado com um PDF de cada folha.** Antes de iniciar um projeto completo, peça ao destinatário que confira os layouts, inspecione os atributos de um bloco e edite um objeto no AutoCAD."
+      "h": "332c0a55066b",
+      "t": "**O desenho pode sobreviver enquanto os layouts das folhas mudam.** Ambas as folhas no nosso DXF salvo perderam suas imagens de planta."
     },
     "rev:qcad:compat.evidence": {
       "h": "b45e4afd314f",
@@ -201,8 +201,8 @@
       "t": "Ida e volta pelo AutoCAD (18 DXFs, 2 DWGs)"
     },
     "rev:qcad:compat.table.takeaway": {
-      "h": "4f0e12a2344e",
-      "t": "Combine com o destinatário o uso de DXF 2000 antes de enviar os desenhos de volta."
+      "h": "61d7c4886994",
+      "t": "**DXF 2000 foi o único formato que conseguimos salvar**, mesmo para desenhos mais novos."
     },
     "rev:qcad:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -217,32 +217,32 @@
       "t": "Sem importador na edição gratuita"
     },
     "rev:qcad:compat.table.row[0].c[1]": {
-      "h": "82f060a1affe",
-      "t": "Peça DXF mesmo para desenhos mais antigos. Nossos arquivos R14 não abriram no Community, e o QCAD lista o suporte a DWG na versão Professional."
+      "h": "e73e9fd4b5ba",
+      "t": "**Nenhum dos nossos três DWGs R14 abriu no Community.** O QCAD reserva o suporte a DWG ao Professional."
     },
     "rev:qcad:compat.table.row[1].c[0]": {
       "h": "f53197346051",
       "t": "Alguns abrem"
     },
     "rev:qcad:compat.table.row[1].c[1]": {
-      "h": "ecd9c70599dc",
-      "t": "Nossa versão gratuita abriu alguns desenhos salvos como DXF 2018. **A opção Save As ofereceu apenas DXF 2000 (R15)**, então confira se o destinatário consegue aceitar essa versão de volta."
+      "h": "7152b68c2ee9",
+      "t": "Nossa versão gratuita abriu alguns desenhos salvos como DXF 2018. **Salvar como ofereceu apenas DXF 2000 (R15)**."
     },
     "rev:qcad:compat.table.row[2].c[0]": {
       "h": "734233f14d7d",
       "t": "0 de 20 cópias exatas"
     },
     "rev:qcad:compat.table.row[2].c[1]": {
-      "h": "5344ee452a3d",
-      "t": "**Confira se o destinatário consegue abrir o arquivo.** O AutoCAD não conseguiu abrir uma cópia, e mesmo desenhos que ficaram corretos ganharam abas de página vazias e tipos de linha não usados."
+      "h": "e1cee30c9d05",
+      "t": "**O AutoCAD não conseguiu abrir uma cópia.** Todos os 12 desenhos que pareceram corretos nos dois apps ganharam uma aba de página vazia e tipos de linha não utilizados."
     },
     "rev:qcad:story:keyboard-drafting.heading": {
       "h": "ed2a327819aa",
       "t": "Posso desenhar com precisão usando o teclado?"
     },
     "rev:qcad:story:keyboard-drafting.body": {
-      "h": "ef76b42c110d",
-      "t": "**Digite coordenadas, comprimentos e ângulos para posicionar cada canto.** Aguarde o marcador de interseção antes de adicionar uma dimensão, ou você pode medir os pontos errados. Mova 14 elementos selecionados digitando @120,0, 120 unidades para a direita e zero para cima ou para baixo, confirme a movimentação e então Undo na barra de ferramentas os retorna."
+      "h": "7be05124ab3d",
+      "t": "**Você pode posicionar cantos digitando coordenadas, comprimentos e ângulos.** Uma cota pode pegar os pontos errados se você clicar antes que o marcador de interseção apareça."
     },
     "rev:qcad:story:keyboard-drafting.img[0].alt": {
       "h": "037f87deb4d7",
@@ -293,8 +293,8 @@
       "t": "É possível confiar em um PDF para um desenho em escala?"
     },
     "rev:qcad:story:scaled-sheets.body": {
-      "h": "98282b40d7b4",
-      "t": "**O QCAD manteve a escala precisa em um PDF de uma única folha**, mas uma escala fixa pode deixar o desenho maior que as margens imprimíveis. Confira a moldura antes de enviar para impressão."
+      "h": "45a4a0d57431",
+      "t": "**O QCAD manteve a escala precisa em um PDF de uma única folha**, mas uma escala fixa pode empurrar o desenho para além das margens imprimíveis."
     },
     "rev:qcad:story:scaled-sheets.img[0].alt": {
       "h": "7650d8ca33c2",
@@ -321,8 +321,8 @@
       "t": "O QCAD Community tem limite de tempo?"
     },
     "rev:qcad:qa[0][1]": {
-      "h": "55fdc4953803",
-      "t": "**O Community não tem limite de tempo.** O download habitual inclui uma avaliação temporária do Professional, então confira quais ferramentas você poderá continuar usando antes de iniciar um projeto."
+      "h": "bc70853f3875",
+      "t": "**O Community não tem limite de tempo.** O download habitual inclui um teste do Professional com prazo, então recursos como a importação de DWG desaparecem quando ele termina."
     },
     "rev:qcad:qa[0][2]": {
       "h": "354222fc98bc",
@@ -333,8 +333,8 @@
       "t": "Qual versão de DXF devo pedir a um cliente?"
     },
     "rev:qcad:qa[1][1]": {
-      "h": "4ac0066d7dbc",
-      "t": "**Peça DXF 2000, também chamado de R15.** Conseguimos ler alguns DXFs mais recentes, mas R15 foi o único formato em que conseguimos salvar. Confira se o cliente consegue receber esse formato."
+      "h": "da98f765660c",
+      "t": "**DXF 2000 (R15) funciona nos dois sentidos.** Conseguimos ler alguns DXFs mais novos, mas R15 foi o único formato que pudemos salvar."
     },
     "rev:qcad:qa[1][2]": {
       "h": "081d2009ca0c",
@@ -345,8 +345,8 @@
       "t": "As cotas acompanham uma peça esticada?"
     },
     "rev:qcad:qa[2][1]": {
-      "h": "d323b1b5e231",
-      "t": "**Inclua os pontos de cota ao esticar uma peça.** As duas medidas da nossa peça atualizaram dessa forma, mas não verificamos se elas seguiriam a edição sozinhas."
+      "h": "f008e4df9001",
+      "t": "**Ambas as medidas atualizaram quando esticamos a peça com os pontos da cota selecionados.** Não verificamos se elas seguiriam a edição sozinhas."
     },
     "rev:qcad:qa[2][2]": {
       "h": "2deb46f0973a",
@@ -433,8 +433,8 @@
       "t": "Fórum do QCAD, 2026, edição não especificada"
     },
     "rev:qcad:note:dwg-files": {
-      "h": "82f060a1affe",
-      "t": "Peça DXF mesmo para desenhos mais antigos. Nossos arquivos R14 não abriram no Community, e o QCAD lista o suporte a DWG na versão Professional."
+      "h": "eae084f1addc",
+      "t": "Nenhum dos nossos três DWGs R14 abriu no Community. O QCAD reserva o suporte a DWG ao Professional."
     },
     "rev:qcad:note:hatches": {
       "h": "601c8478576c",

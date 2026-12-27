@@ -30,7 +30,7 @@ export const memos: AppGuide = {
     bad: [
       "**Keep the family list in Apple Notes.** One Memos user reported that people they shared a checklist with couldn’t tick off items.",
       "**Choose a server you trust.** Its operator can read even notes marked private, and running your own means managing updates and backups.",
-      "**Keep your Apple Notes for now.** We found no way to bring them in on Memos’ import page. Try it with new notes before moving your archive.",
+      "**No way in for Apple Notes archives.** Memos’ import page expects its own ZIP backup and rejected our Apple Notes Markdown files.",
     ],
   },
   headline: "How does Memos feel next to Apple Notes?",
@@ -47,7 +47,7 @@ export const memos: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Start with new notes.** Keep your Apple Notes archive where it is.",
+        "**Apple Notes archives stay in Apple Notes.** Memos takes its own ZIP backup.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -185,12 +185,12 @@ export const memos: AppGuide = {
         },
         {
           text: [
-            "Read the upgrade guide before skipping a release. One user couldn’t open Memos after missing a required version.",
+            "One user couldn’t open Memos after missing a required version.",
           ],
         },
         {
           text: [
-            "The Agent-Native version avoids the setup, but your notes stay on one Mac. If you export them, check that the file actually arrived.",
+            "The Agent-Native version avoids the setup, but your notes stay on one Mac. An export can fail to arrive.",
           ],
         },
       ],
@@ -203,17 +203,6 @@ export const memos: AppGuide = {
         {
           text: [
             "**Keep a shared packing list in Apple Notes.** Memos is fine for your own errands, but a family needs to see what someone else has already packed.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "Apple Notes",
-              src: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
-              alt: "Apple Notes on a Mac showing a checklist with two items ticked above a lighthouse photo",
-              width: 2032,
-              height: 1072,
-            },
           ],
         },
         {
@@ -246,7 +235,7 @@ export const memos: AppGuide = {
     ],
     [
       "Do Memos updates go smoothly?",
-      "**Check the upgrade guide first.** One person couldn’t open Memos after skipping a required release.\n\nBack up the database and attachments before updating. The export alone leaves out accounts and settings.",
+      "**Skipping a required release left one person unable to open Memos.**\n\nBack up the database and attachments before updating. The export alone leaves out accounts and settings.",
       "Memos’s upgrade guide",
       "https://usememos.com/docs/operations/upgrade",
     ],

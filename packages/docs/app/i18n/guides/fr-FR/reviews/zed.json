@@ -117,8 +117,8 @@
       "t": "Ce que vous conservez"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "271cf4dc5b7e",
-      "t": "**Vos fichiers de projet restent utilisables dans Zed.** Une petite modification revient propre, à part un fichier qui a gagné un saut de ligne final."
+      "h": "036591c627bb",
+      "t": "**Vos fichiers de projet restent utilisables dans Zed.** Nos modifications correspondaient presque octet pour octet aux originaux ; un fichier a gagné un saut de ligne final."
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",

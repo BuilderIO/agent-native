@@ -249,8 +249,8 @@
       "t": "Zettlr peut-il réunir des chapitres dans un seul document ?"
     },
     "rev:zettlr:story:chapters-in-zettlr.body": {
-      "h": "5afecb1bb77f",
-      "t": "**Les chapitres dans des fichiers séparés deviennent un livre.** Choisissez les fichiers et leur ordre dans un projet.\n\nVous pouvez laisser de côté notes et brouillons antérieurs même s'ils sont dans le même dossier. Si vous renommez un chapitre ou en ajoutez un, mettez la liste à jour vous-même.\n\nNous n'en avons pas exporté de livre terminé, essayez donc un chapitre dans la fenêtre d'export avant de vous y fier. Les utilisateurs de Typora ont demandé un moyen de combiner des fichiers, et la demande est toujours ouverte."
+      "h": "b9343b28fcd9",
+      "t": "**Les chapitres dans des fichiers séparés deviennent un seul livre.** Choisissez les fichiers et leur ordre dans un projet.\n\nVous pouvez exclure des notes et des brouillons antérieurs même s’ils se trouvent dans le même dossier. Si vous renommez un chapitre ou en ajoutez un, mettez la liste à jour vous-même.\n\nNous n’avons pas exporté de livre terminé depuis. Les utilisateurs de Typora ont demandé un moyen de combiner des fichiers, et la demande est toujours ouverte."
     },
     "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
       "h": "6b5b7b1870dd",

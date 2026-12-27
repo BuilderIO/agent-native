@@ -113,8 +113,8 @@
       "t": "O Univer Sheets consegue abrir uma pasta de trabalho do Excel?"
     },
     "rev:univer:compat.body": {
-      "h": "58f5f6e08d16",
-      "t": "**Para trabalhar com uma pasta de trabalho inteira sem pagar, considere o LibreOffice Calc** e confira a cópia no Excel antes de enviá-la."
+      "h": "070a786391f3",
+      "t": "**O LibreOffice Calc abre pastas de trabalho inteiras do Excel de graça.**"
     },
     "rev:univer:compat.evidence": {
       "h": "540a951cf8e7",
@@ -149,8 +149,8 @@
       "t": "Colar células sem conferir"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "9ac7839cbac3",
-      "t": "**Confira as células coladas comparando-as com o original.** Não testamos a transferência de uma lista dessa forma."
+      "h": "c089192987fa",
+      "t": "Não tentamos mover uma lista dessa forma."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
@@ -241,8 +241,8 @@
       "t": "Contagem de aves por local e estação na nossa página de teste do Univer Sheets, com =SUM(B2:E2) na coluna Anual"
     },
     "rev:univer:story:formulas.b[2].t[0]": {
-      "h": "ad5bd88ab542",
-      "t": "Você pode pesquisar um preço com XLOOKUP ou reduzir uma lista com FILTER. Confira a lista do Univer antes de depender de uma função específica do Excel."
+      "h": "e6794e19877b",
+      "t": "Você pode buscar um preço com XLOOKUP ou filtrar uma lista com FILTER. O Univer lista as funções do Excel às quais oferece suporte."
     },
     "rev:univer:story:formulas.credit[0]": {
       "h": "c707ee4ecc24",
@@ -321,8 +321,8 @@
       "t": "O Univer Sheets funciona no celular?"
     },
     "rev:univer:qa[3][1]": {
-      "h": "0f026392e192",
-      "t": "**Teste os controles no celular antes de depender deles.** Não os testamos, e um usuário relatou que o menu Copy, Cut and Paste não aparecia em um navegador no tamanho de tela de celular."
+      "h": "dab6022186fb",
+      "t": "**O menu de edição pode desaparecer em uma tela pequena.** Um usuário relatou a ausência do menu Copiar, Recortar e Colar em um navegador no tamanho de celular, o que não testamos nós mesmos."
     },
     "rev:univer:qa[3][2]": {
       "h": "23d5d98d4bac",
@@ -385,8 +385,8 @@
       "t": "Os dois aplicativos incluem classificação e filtros. No Univer Sheets, classificar uma lista de 24 vendas manteve cada linha intacta, e excluir linhas filtradas não afetou as que estavam ocultas."
     },
     "rev:univer:note:cell-formulas": {
-      "h": "1c5c9b303ab9",
-      "t": "As nove fórmulas testadas no Univer Sheets deram as respostas certas. Confira a lista de funções compatíveis antes de migrar uma pasta de trabalho."
+      "h": "b0b022182eb6",
+      "t": "Nove fórmulas deram as respostas corretas no Univer Sheets."
     },
     "orig:excel:plans": {
       "h": "20a08142575a",

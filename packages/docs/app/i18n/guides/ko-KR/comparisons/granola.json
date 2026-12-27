@@ -78,16 +78,16 @@
       "t": "Linux에서 진행한 실시간 통화 세 번 중 첫 번째 통화입니다. 다음 단계는 모두 정확합니다."
     },
     "alt:granola:app:yogurt.slides[1].alt": {
-      "h": "a84d7c760ce6",
-      "t": "한 화자의 줄은 오른쪽에, 다른 화자의 줄은 왼쪽의 Them 아래에 있는 만든 통화의 Yogurt 녹취록입니다"
+      "h": "f0f3a25f1ea7",
+      "t": "Yogurt 요약의 클로즈업. 다음 단계: John은 1월 15일 금요일까지 예약 양식을 테스트하고, Sam은 1월 12일 화요일까지 사진 라이선스를 보내며, Priya는 1월 14일 목요일까지 출시 이메일을 작성합니다"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "fa51e181af47",
-      "t": "본인의 줄은 오른쪽에 있습니다. 상대는 Them입니다."
+      "h": "a94b817e4ef8",
+      "t": "Yogurt는 Linux에서 첫 통화를 마친 뒤 각 작업에 담당자와 날짜를 지정했습니다. 이후 두 번의 요약에는 오류가 있었습니다."
     },
     "alt:granola:app:yogurt.slides[2].alt": {
-      "h": "4494dbf9daac",
-      "t": "녹음 중 기록 중인 Yogurt 미팅으로 My notes 아래에 \"ask Priya about the old logo\"라고 입력한 메모가 있습니다"
+      "h": "a84d7c760ce6",
+      "t": "한 화자의 줄은 오른쪽에, 다른 화자의 줄은 왼쪽의 Them 아래에 있는 만든 통화의 Yogurt 녹취록입니다"
     },
     "alt:granola:app:yogurt.rev.intro": {
       "h": "626de31c07af",
@@ -676,6 +676,14 @@
     "gr:alternatives/granola:Yogurt:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "보고가 너무 적음"
+    },
+    "alt:granola:app:yogurt.slides[2].caption": {
+      "h": "fa51e181af47",
+      "t": "본인의 줄은 오른쪽에 있습니다. 상대는 Them입니다."
+    },
+    "alt:granola:app:yogurt.slides[3].alt": {
+      "h": "4494dbf9daac",
+      "t": "녹음 중 기록 중인 Yogurt 미팅으로 My notes 아래에 \"ask Priya about the old logo\"라고 입력한 메모가 있습니다"
     }
   }
 }

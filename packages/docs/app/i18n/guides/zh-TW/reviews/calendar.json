@@ -29,8 +29,8 @@
       "t": "連結 Google 帳戶後，這款應用程式就能存取您的行事曆。如果帳戶屬於雇主或學校，請先詢問對方，因為他們可能會封鎖外部應用程式，也可能對誰能查看您的會議有所規定。"
     },
     "rev:calendar:snag": {
-      "h": "a066593aaf8e",
-      "t": "如果你的一週包含重複會議，請備好 Google Calendar。Agent-Native Calendar **會拒絕包含重複活動的行事曆檔案**，並改為引導你使用 Google Calendar。"
+      "h": "2afbed936cda",
+      "t": "如果你的行程包含週期性會議，請隨手保留 Google Calendar。Agent-Native Calendar **拒絕了我們嘗試的全部四個週期性活動檔案**，並指示我們改用 Google Calendar。"
     },
     "rev:calendar:comparison": {
       "h": "5697d03daef4",
@@ -69,8 +69,8 @@
       "t": "**Google 的應用程式仍可搭配使用。**手機上保留 Google Calendar，並開啟通知來接收提醒。"
     },
     "rev:calendar:v.bad[0]": {
-      "h": "09ff9c869025",
-      "t": "**目前是免費 alpha 版。**請用您不介意遺失的活動來測試。"
+      "h": "9cf2a613430c",
+      "t": "**這是一個免費的 alpha 版本。** 雙向 Google 同步和預約頁面在這裡尚未經過實測。"
     },
     "rev:calendar:v.bad[1]": {
       "h": "fff168e57b37",
@@ -297,8 +297,8 @@
       "t": "未評分"
     },
     "gr:reviews/calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "Google 的公告無法讓我們確認在檢查的每個月份中，哪些更新已套用至網頁版 Calendar。"
+      "h": "293c25568143",
+      "t": "我們確認 Google Calendar 網頁版在七個月有更新。Google 的公告沒有告訴我們每次推送何時完成。"
     },
     "gr:reviews/calendar:Google Calendar:Development.st": {
       "h": "5f1009f86533",
@@ -357,8 +357,8 @@
       "t": "4 個範例檔案中有 0 個"
     },
     "rev:calendar:compat.table.row[3].c[1]": {
-      "h": "962b3f9e3e5d",
-      "t": "Agent-Native Calendar **會拒絕包含重複活動的檔案**，並改為引導你在 Google Calendar 中匯入。"
+      "h": "4a2746f4154e",
+      "t": "Agent-Native Calendar **拒絕了我們嘗試的全部四個週期性活動檔案**，並指示我們改在 Google Calendar 中匯入。"
     },
     "rev:calendar:story:shortcuts-and-booking-links.heading": {
       "h": "f68ee15ec914",

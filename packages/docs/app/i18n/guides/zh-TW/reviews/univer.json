@@ -113,8 +113,8 @@
       "t": "Univer Sheets 能開啟 Excel 活頁簿嗎？"
     },
     "rev:univer:compat.body": {
-      "h": "58f5f6e08d16",
-      "t": "**如果想免費處理完整的活頁簿，可以考慮 LibreOffice Calc**，寄出前再用 Excel 檢查副本。"
+      "h": "070a786391f3",
+      "t": "**LibreOffice Calc 可免費開啟完整的 Excel 試算表。**"
     },
     "rev:univer:compat.evidence": {
       "h": "540a951cf8e7",
@@ -149,8 +149,8 @@
       "t": "未檢查就貼上儲存格"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "9ac7839cbac3",
-      "t": "**請將貼上的儲存格與原始內容核對。**我們尚未試過用這種方式搬移清單。"
+      "h": "c089192987fa",
+      "t": "我們尚未嘗試以這種方式移轉清單。"
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
@@ -241,8 +241,8 @@
       "t": "我們在 Univer Sheets 測試網頁上整理的各地點、各季節鳥類數量，Annual 欄使用 =SUM(B2:E2)"
     },
     "rev:univer:story:formulas.b[2].t[0]": {
-      "h": "ad5bd88ab542",
-      "t": "你可以用 XLOOKUP 查價格，或用 FILTER 縮小清單範圍。在依賴某個 Excel 函數之前，請先檢查 Univer 的清單。"
+      "h": "e6794e19877b",
+      "t": "你可以用 XLOOKUP 查價格，或用 FILTER 縮小清單範圍。Univer 列出了它支援的 Excel 函數。"
     },
     "rev:univer:story:formulas.credit[0]": {
       "h": "c707ee4ecc24",
@@ -321,8 +321,8 @@
       "t": "Univer Sheets 能在手機上使用嗎？"
     },
     "rev:univer:qa[3][1]": {
-      "h": "0f026392e192",
-      "t": "**依賴手機版控制項前，請先測試。**我們尚未測試，而且有一位使用者回報，在手機大小的瀏覽器中找不到「Copy」、「Cut」和「Paste」選單。"
+      "h": "dab6022186fb",
+      "t": "**在小螢幕上，編輯選單可能會消失。** 一位使用者回報，在手機尺寸的瀏覽器中看不到「複製、剪下和貼上」選單，我們自己尚未測試。"
     },
     "rev:univer:qa[3][2]": {
       "h": "23d5d98d4bac",
@@ -385,8 +385,8 @@
       "t": "兩款應用程式都有排序和篩選功能。在 Univer Sheets 中，將一份 24 筆銷售資料清單排序後，每列資料仍保持在一起；刪除篩選後的資料列，也不會影響隱藏的資料列。"
     },
     "rev:univer:note:cell-formulas": {
-      "h": "1c5c9b303ab9",
-      "t": "我們在 Univer Sheets 試用的九個公式都得出正確結果。搬移活頁簿前，請先查看它支援的函數清單。"
+      "h": "b0b022182eb6",
+      "t": "九個公式在 Univer Sheets 中都得到了正確答案。"
     },
     "orig:excel:plans": {
       "h": "20a08142575a",

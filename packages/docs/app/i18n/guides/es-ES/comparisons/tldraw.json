@@ -29,8 +29,8 @@
       "t": "**Hay una opción sin conexión.** tldraw dice que su app de escritorio gratuita funciona con archivos de tu ordenador sin una cuenta."
     },
     "alt:tldraw:orig.rev.bad[0]": {
-      "h": "7542278f803d",
-      "t": "**Guarda tu dibujo antes de registrarte.** Un usuario contó que perdió los archivos del almacenamiento del navegador cuando se unió al servicio en la nube de tldraw."
+      "h": "3b79214ff58e",
+      "t": "**Los dibujos guardados en el navegador pueden desaparecer al registrarte.** Un usuario reportó perder los archivos del almacenamiento del navegador cuando se unió al servicio en la nube de tldraw."
     },
     "alt:tldraw:orig.rev.bad[1]": {
       "h": "e1fdcdef8923",
@@ -221,8 +221,8 @@
       "t": "¿Puedo seguir editando un PNG que envío desde Excalidraw?"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "b5ce5e600892",
-      "t": "El menú PNG ofrece «Incluir datos del dibujo». No comprobamos si el PNG se reabriría para editarlo. Guarda también tu archivo de dibujo."
+      "h": "655fda9cebb8",
+      "t": "El menú PNG ofrece “Include drawing data”. No comprobamos si el PNG exportado vuelve a abrirse para editarlo."
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
@@ -357,8 +357,8 @@
       "t": "No se pueden abrir archivos de tldraw"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "fa896e54f4c8",
-      "t": "El menú Importar de AFFiNE **no enumera tldraw**, e importar un archivo .tldr no crea ningún documento."
+      "h": "a90d9dc71baf",
+      "t": "El menú Import de AFFiNE **no enumera tldraw**, y alimentar su importador de Markdown con un archivo .tldr no creó ningún documento."
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",

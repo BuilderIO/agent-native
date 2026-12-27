@@ -97,8 +97,8 @@
       "t": "我的 PowerPoint 簡報能乾淨匯入 Pitch 嗎？"
     },
     "alt:pitch:orig.rev.qa[2].a": {
-      "h": "9909d77d1e4a",
-      "t": "**即使是寬銀幕簡報，也請檢查圖片。**Pitch 刪掉了我們 NASA 封面的望遠鏡照片，把背景從黑色改成奶油色。Pitch 也警告動畫和嵌入影片不會帶過去。"
+      "h": "8b6f5384ef20",
+      "t": "**即使是寬螢幕簡報，圖片也可能遺失。** Pitch 從我們的 NASA 封面刪掉望遠鏡照片，並把背景由黑色改為乳白色。Pitch 也警告動畫和嵌入影片不會轉過去。"
     },
     "alt:pitch:orig.rev.qa[2].sources[0]": {
       "h": "87704a6dc0f3",
@@ -137,8 +137,8 @@
       "t": "**隊友輪流用檔案。**DeckCraft 還沒有即時編輯，雖然製作者正在做。"
     },
     "alt:pitch:app:deckcraft.rev.bad[2]": {
-      "h": "d32ad48eba7c",
-      "t": "**它是 alpha 軟體，所以請先排練演出。**有人回報私人備註在共用畫面中可見。"
+      "h": "12ac8f978ae8",
+      "t": "**它是 alpha 軟體，且有回報指出私人備註在共用螢幕中可見。**"
     },
     "alt:pitch:app:deckcraft.rev.q[0].text": {
       "h": "a4e787752aaf",
@@ -373,8 +373,8 @@
       "t": "未試"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "94838db90aab",
-      "t": "**在 Pitch 中開啟前，請檢查轉移過來的簡報。** 19 份 PowerPoint 檔案中有 12 份在 DeckCraft 與回到 PowerPoint 後外觀都正確，且編輯完整保留。從 Pitch 匯出的簡報尚未試過。"
+      "h": "f935cc9fcaf5",
+      "t": "19 個 PowerPoint 檔案中，**12 個在 DeckCraft 和回到 PowerPoint 時外觀正確**且編輯保留。我們尚未試過 Pitch 匯出的簡報。"
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

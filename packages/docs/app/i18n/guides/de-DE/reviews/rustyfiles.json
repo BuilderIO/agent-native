@@ -161,8 +161,8 @@
       "t": "Vor dem ersten Test wurden mehrere Übungsstarts beendet, bevor ein Durchlauf zeitlich gemessen wurde. Einmal war macOS gerade mit Apple-Updateaktivitäten beschäftigt, die unsere Stabilitätsprüfung als Abbruchgrund behandelt. Diese Starts ergaben keine Zeiten."
     },
     "rev:rustyfiles:method[7][0]": {
-      "h": "5e2f34e528fe",
-      "t": "Wir ließen die Entwicklungsbewertung von Finder leer. Wir bestätigten Finder-Updates in drei der 12 Monate (Februar, September und Oktober 2026) und keine in vier anderen (Januar, April, Juni und November). Wir konnten nicht sagen, ob sich Finder in den verbleibenden fünf änderte."
+      "h": "9d96a6b39597",
+      "t": "Wir haben die Development-Bewertung für Finder leer gelassen. Wir haben Finder-Updates in drei der 12 Monate bestätigt (Februar, September und Oktober 2026) und in fünf weiteren keine (Januar, April, Juni, August und November). Ob sich Finder in den übrigen vier Monaten geändert hat, konnten wir nicht feststellen."
     },
     "rev:rustyfiles:method[8][0]": {
       "h": "a4c6b7062419",
@@ -237,8 +237,8 @@
       "t": "Verknüpfte Dateien fehlen"
     },
     "rev:rustyfiles:compat.table.row[1].c[1]": {
-      "h": "b9177fb0f2b4",
-      "t": "RustyFiles ließ eine verknüpfte Datei ohne Warnung aus, und ein Programm in derselben ZIP-Datei lief nach dem Entpacken nicht.\n\nDie Version, die Agent-Native installiert, macht dasselbe."
+      "h": "5f67b03c18ce",
+      "t": "RustyFiles hat eine verknüpfte Datei ohne Warnung ausgelassen, und ein Programm in derselben ZIP-Datei lief nach dem Entpacken nicht.\n\nDie von Agent-Native installierte Version enthält denselben Code zum Überspringen von Links."
     },
     "rev:rustyfiles:compat.table.row[2].c[0]": {
       "h": "5c62db0012fb",
@@ -289,8 +289,8 @@
       "t": "**Ja, so können Sie einen großen Download prüfen, bevor Sie ihn entpacken.** Doppelklicken Sie auf eine ZIP-Datei und durchsuchen Sie sie wie einen Ordner. Sie können auch einzelne Dateien herauskopieren."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
-      "h": "ff6bf156581a",
-      "t": "**Verwenden Sie ein anderes Werkzeug, um eine App oder ein Codeprojekt zu packen.** Eine in RustyFiles erstellte ZIP-Datei kann eine verknüpfte Datei ohne Warnung auslassen. Ein Programm im Archiv lief nach dem Entpacken nicht."
+      "h": "b05862846325",
+      "t": "**Verwende ein anderes Tool, um eine App oder ein Codeprojekt zu packen.** Eine in RustyFiles erstellte ZIP-Datei kann eine verknüpfte Datei ohne Warnung auslassen, und ein mitgeliefertes Programm kann nach dem Entpacken nicht laufen (unseres lief nicht)."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
       "h": "04ed03f7103f",
@@ -509,8 +509,8 @@
       "t": "Nicht getestet"
     },
     "gr:reviews/rustyfiles:Finder:Development.s": {
-      "h": "8fc0fbb827a3",
-      "t": "Wir bestätigten Finder-Updates in drei Monaten und keine in vier anderen. Wir konnten nicht sagen, ob sich Finder in den verbleibenden fünf änderte."
+      "h": "b9368a989ba8",
+      "t": "Wir haben Finder-Updates in drei Monaten bestätigt und in fünf weiteren keine. Ob sich Finder in den übrigen vier Monaten geändert hat, konnten wir nicht feststellen."
     },
     "gr:reviews/rustyfiles:Finder:Development.st": {
       "h": "5f1009f86533",

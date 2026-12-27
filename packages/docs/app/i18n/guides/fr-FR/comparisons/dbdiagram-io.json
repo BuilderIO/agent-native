@@ -33,8 +33,8 @@
       "t": "**L'exportation peut nécessiter un compte.** Un utilisateur a signalé devoir se connecter pour exporter un diagramme."
     },
     "alt:dbdiagram-io:orig.rev.bad[1]": {
-      "h": "3a7789497259",
-      "t": "**Vérifiez la mise en page avant de présenter.** Un utilisateur a signalé que dbdiagram.io déplaçait parfois ses tables."
+      "h": "2923c9ce3938",
+      "t": "**Un utilisateur a signalé que dbdiagram.io avait déplacé ses tables pendant une présentation.**"
     },
     "alt:dbdiagram-io:orig.rev.bad[2]": {
       "h": "644da45445e1",
@@ -321,16 +321,16 @@
       "t": "Pouvez-vous modifier un diagramme dans drawDB ou ChartDB et le ramener à dbdiagram.io ?"
     },
     "alt:dbdiagram-io:compat.body": {
-      "h": "d32cc3ba4c7f",
-      "t": "**Vérifiez les valeurs par défaut des colonnes et les index après le déplacement d’un fichier DBML.** Dans drawDB, une valeur par défaut de chaîne vide peut disparaître tandis qu’une valeur par défaut de texte survit. Son export DBML inclut les notes de tables et de colonnes mais laisse de côté les zones et les notes autocollantes."
+      "h": "abfadd5e4f0b",
+      "t": "**Les valeurs par défaut de colonnes et les index peuvent se dégrader lors du déplacement d'un fichier DBML.** Dans drawDB, une valeur par défaut de chaîne vide peut disparaître alors qu'une valeur par défaut de texte survit, et renommer une colonne a laissé un index pointant vers l'ancien nom de colonne dans deux de nos exports. Son export DBML inclut les notes de tables et de colonnes mais omet les zones et les notes autocollantes."
     },
     "alt:dbdiagram-io:compat.evidence": {
       "h": "18d162c64365",
       "t": "Comment nous vérifions la compatibilité des fichiers"
     },
     "alt:dbdiagram-io:compat.table.takeaway": {
-      "h": "86153e871dae",
-      "t": "Conservez votre DBML d’origine. Nous avons noté drawDB sur l’aller-retour et ChartDB seulement sur l’ouverture des fichiers, donc les notes mesurent des choses différentes."
+      "h": "2282060a6ef7",
+      "t": "Les notes mesurent des choses différentes : drawDB sur l'aller-retour, ChartDB uniquement sur l'ouverture de fichiers. Gardez votre DBML d'origine à côté de toute copie déplacée."
     },
     "alt:dbdiagram-io:compat.table.col[0]": {
       "h": "8c11916bc824",
@@ -377,8 +377,8 @@
       "t": "1 complet sur 20"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[2]": {
-      "h": "9f3854113b19",
-      "t": "De nombreux modèles ne s’ouvriront peut-être pas, et les valeurs par défaut de texte vide peuvent être perdues. Les liens entre tables n’ont pas été vérifiés, car aucune des copies ouvertes n’en avait."
+      "h": "bbec8a849ab8",
+      "t": "De nombreux modèles peuvent ne pas s'ouvrir, et des valeurs par défaut de texte vides peuvent être perdues. Les liens entre tables n'ont pas été vérifiés car aucune des copies ouvertes n'en avait, et nous n'avons rouvert les copies que dans ChartDB, pas dans dbdiagram.io."
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",
@@ -425,8 +425,8 @@
       "t": "**Les deux éditeurs gratuits vous permettent de regrouper les tables.** dbdiagram.io réserve les groupes à une formule payante, mais celle-ci peut coûter moins cher pour une petite équipe qui travaille ensemble."
     },
     "cmp:dbdiagram-io:takeaway": {
-      "h": "c5b9de5bc027",
-      "t": "Passez à drawDB si vous concevez des bases de données seul en saisissant du DBML, si vous voulez du SQL sans créer de compte ou si vous aimez mêler saisie et clics. Le diagramme se redessine pendant la saisie. **Gardez votre DBML d’origine jusqu’à ce que vous ayez vérifié les clés et les relations dans votre copie.** La plupart de nos diagrammes avaient perdu quelque chose après un changement de nom dans drawDB.\n\nPassez à ChartDB si vous partez de fichiers SQL ou d’une base de données en ligne et voulez récupérer du SQL à la fin. Il importe les fichiers SQL, le DBML et le résultat d’une requête dans votre base de données, puis réexporte le SQL sans compte. Certaines de nos conceptions DBML ne se sont pas ouvertes du tout. Vous pouvez ajouter des tables, des zones et des notes à la souris.\n\nRestez sur dbdiagram.io si vous travaillez sur des diagrammes avec quelques collègues, conservez vos fichiers DBML dans VS Code ou publiez de la documentation à partir du même texte. Pour un petit groupe, un compte payant peut coûter moins cher que des licences drawDB pour tout le monde.\n\nVous hésitez ? Importez un vrai diagramme dans drawDB ou ChartDB. Vous n’avez besoin d’un compte dans aucun des deux pour vous faire une idée."
+      "h": "a19a2eaa4c5a",
+      "t": "Passez à drawDB si vous concevez des bases de données seul en tapant du DBML, si vous voulez du SQL sans vous inscrire, ou si vous aimez mélanger saisie et clics. Il redessine au fur et à mesure de votre saisie. **La plupart de nos diagrammes ont perdu quelque chose après un renommage, donc gardez votre DBML d'origine à côté de la copie.**\n\nPassez à ChartDB si vous partez de fichiers SQL ou d'une base de données en ligne et voulez du SQL en sortie. Il importe des fichiers SQL, du DBML et le résultat d'une requête dans votre base de données, et il réécrit du SQL sans compte. Certains de nos modèles DBML ne se sont pas ouverts du tout. Vous pouvez ajouter des tables, des zones et des notes à la souris.\n\nRestez avec dbdiagram.io si vous travaillez sur des diagrammes avec quelques collègues, si vous gardez des fichiers DBML dans VS Code, ou si vous publiez de la documentation à partir du même texte. Pour un petit groupe, un compte payant là-bas peut coûter moins qu'un siège drawDB pour tout le monde.\n\nVous hésitez ? Importez un vrai diagramme dans drawDB ou ChartDB. Aucun des deux ne requiert de compte pour le découvrir."
     },
     "cmp:dbdiagram-io:method": {
       "h": "335cd2831984",
@@ -617,8 +617,8 @@
       "t": "drawDB peut-il ouvrir mon diagramme dbdiagram.io ?"
     },
     "cmp:dbdiagram-io:qa[1][1]": {
-      "h": "e807b8a221d1",
-      "t": "**Conservez votre DBML d’origine.** Après un renommage dans drawDB, certaines copies ne s’ouvraient plus et une autre avait perdu des définitions de clés. Vérifiez les clés et les valeurs par défaut des colonnes avant de changer d’outil."
+      "h": "6410b5ce3a04",
+      "t": "**Un renommage dans drawDB peut empêcher la réouverture et perdre des clés.** Certaines copies ne se rouvraient pas et une autre a perdu des définitions de clés ; gardez votre DBML d'origine à côté de la copie déplacée."
     },
     "cmp:dbdiagram-io:qa[1][2]": {
       "h": "28617e55a868",

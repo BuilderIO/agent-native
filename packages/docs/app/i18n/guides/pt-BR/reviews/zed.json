@@ -117,8 +117,8 @@
       "t": "O que você leva"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "271cf4dc5b7e",
-      "t": "**Seus arquivos de projeto continuam utilizáveis no Zed.** Uma pequena edição volta limpa, à parte de um arquivo que ganhou uma quebra de linha final."
+      "h": "036591c627bb",
+      "t": "**Os arquivos do seu projeto continuam utilizáveis no Zed.** Nossas edições corresponderam aos originais quase byte por byte; um arquivo ganhou uma quebra de linha final."
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",

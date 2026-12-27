@@ -29,8 +29,8 @@
       "t": "如果你只有十分钟而不是二十分钟，请隐藏可以跳过的幻灯片。它们仍会保留在演示文稿中，供更长的演讲使用。"
     },
     "rev:deckcraft:snag": {
-      "h": "994278ce693d",
-      "t": "请在演示时要用的电脑上检查版式。这里有些幻灯片看起来不一样，尽管编辑内容已成功同步回 PowerPoint。"
+      "h": "89cf60aa50c8",
+      "t": "**有些幻灯片在演示电脑上看起来不同，尽管编辑已经回到 PowerPoint。**"
     },
     "rev:deckcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**请排练那些逐步呈现内容的幻灯片。**DeckCraft 仅支持部分 PowerPoint 动画。\n\nDeckCraft 列出了一个 MCP 服务器，可让编程代理编辑幻灯片。若要使用 PowerPoint 宏，您仍需使用 PowerPoint，因为 DeckCraft 无法打开 .pptm 文件。"
     },
     "rev:deckcraft:takeaway": {
-      "h": "36beaf61a365",
-      "t": "如果你能在演示计算机上排练，DeckCraft 适合你自己撰写的演讲。对于公司字体，请使用已安装该字体的 Mac 应用。\n\n**视频、复杂动画或同事需要更新的图表请保留使用 PowerPoint。** 排练可以发现损坏的视频，但图表在丢失数据后可能看起来仍然正常。"
+      "h": "ecb440232039",
+      "t": "DeckCraft 适合你自己撰写的演讲。若要使用公司字体，请在已安装该字体的 Mac 上用 Mac 应用。\n\n**视频、复杂动画，或需要同事更新的图表，就保留 PowerPoint。** 图表即使丢了数据，看起来也可能没问题。"
     },
     "rev:deckcraft:feedback": {
       "h": "615e661943df",
@@ -153,8 +153,8 @@
       "t": "19 张中有 12 张在两款应用中看起来正确"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "21dafe30a82f",
-      "t": "每个文件都保留了你的修改，其中 18 份在 PowerPoint 中看起来也正确。有些幻灯片在 DeckCraft 里本身可能看起来不同，所以发送前请在两边都检查一遍。"
+      "h": "8f0ffaa2ecb7",
+      "t": "全部 19 份演示文稿都保留了我们的编辑，18 份回到 PowerPoint 后看起来正确。19 份中有 7 份在 DeckCraft 网页编辑器自身中看起来不同。"
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",
@@ -177,8 +177,8 @@
       "t": "我可以用 DeckCraft 进行现场演讲吗？"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "1cbb2267113c",
-      "t": "**在你将要演示的计算机上排练幻灯片切换。** 两款应用都将幻灯片间效果放在 Transitions 标签页中，但某些效果在 DeckCraft 中看起来不同。\n\nDeckCraft 在单独窗口中打开演讲者备注。请将其留在自己的屏幕上，并检查观众显示屏，因为一位演示者发现观众也看到了备注。\n\nDeckCraft 列出了 64 种动画效果，且不支持 WMV 视频。用户报告了带 Touch Bar 的 MacBook Pro 上发生崩溃，以及 Linux 上视频无法启动的问题。"
+      "h": "a956153d9d23",
+      "t": "**效果在 DeckCraft 中可能看起来不同，演讲者备注也可能出现在观众显示屏上。** 两个应用都把幻灯片之间的效果放在 Transitions 标签页，但有些效果在 DeckCraft 中看起来不同。\n\nDeckCraft 在单独窗口打开演讲者备注。请把它留在你自己的屏幕上，因为一位演讲者发现备注也出现在了观众显示屏上。\n\nDeckCraft 列出了 64 种动画效果，不支持 WMV 视频。用户反馈在带 Touch Bar 的 MacBook Pro 上崩溃过，在 Linux 上还有视频无法启动的情况。"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -417,12 +417,12 @@
       "t": "在 DeckCraft 的幻灯片上发表评论。"
     },
     "rev:deckcraft:note:slide-transitions": {
-      "h": "e0c18ba317c2",
-      "t": "有些效果在 DeckCraft 中看起来会不一样。请提前排练重要部分。"
+      "h": "44859928df1a",
+      "t": "**有些效果在 DeckCraft 中看起来不同。**"
     },
     "rev:deckcraft:note:font-replacement": {
-      "h": "27370831538c",
-      "t": "DeckCraft 每次只更改一种字体。每次更改后，请检查较小的标签。"
+      "h": "f419f559bfe9",
+      "t": "DeckCraft 一次只换一种字体，所以小标签需要单独更换。"
     },
     "orig:powerpoint:plans": {
       "h": "5a9830b3be3d",

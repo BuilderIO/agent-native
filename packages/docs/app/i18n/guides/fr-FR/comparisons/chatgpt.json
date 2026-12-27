@@ -277,8 +277,8 @@
       "t": "Jan peut-il chercher sur le web pour vous ?"
     },
     "alt:chatgpt:app:jan.rev.qa[1].a": {
-      "h": "e9cf50cbafa9",
-      "t": "**Pas de façon fiable avec le modèle de démarrage.** Le guide de Jan indique que la recherche web intégrée est activée par défaut et utilise un service gratuit qui n’a besoin d’aucune clé, avec un modèle capable d’utiliser des outils. Sur un Mac de 16 GB, le modèle de démarrage est tombé à court de place au lieu de répondre. Si cela arrive, désactivez la recherche depuis la barre d’outils de la discussion et vérifiez les faits vous-même."
+      "h": "f2175d3828cb",
+      "t": "**Pas de façon fiable avec le modèle de départ.** Le guide de Jan indique que la recherche web intégrée est activée par défaut et utilise un service gratuit sans clé, avec un modèle capable d'utiliser des outils. Sur un Mac de 16 Go, le modèle de départ est tombé à court d'espace au lieu de répondre ; désactiver la recherche depuis la barre d'outils du chat y met fin."
     },
     "alt:chatgpt:app:jan.rev.qa[1].sources[0]": {
       "h": "ac32132d9752",
@@ -469,8 +469,8 @@
       "t": "**Passez à Open WebUI** si vous voulez la plupart des outils quotidiens de ChatGPT sur un serveur que vous exécutez, dont la voix, la mémoire entre discussions et les invites programmées, ou une discussion pour une famille ou une équipe. \n\n**Passez à Jan** si vous voulez télécharger une application et discuter avec un modèle sur votre propre ordinateur, sans serveur à exécuter. Les discussions avec son propre modèle restent sur votre ordinateur, mais ce modèle est petit, vérifiez donc les faits qu’il donne.\n\n**Restez avec ChatGPT** si vous voulez un modèle prêt à l’emploi, ou comptez sur la création d’images, la vidéo en direct ou une application téléphone.\n\nVous pouvez aussi utiliser ChatGPT pour les outils intégrés et exécuter Open WebUI ou Jan avec un modèle local pour les discussions que vous voulez garder sur votre ordinateur."
     },
     "cmp:chatgpt:method": {
-      "h": "d87cb461c72f",
-      "t": "Nous avons vérifié les fonctionnalités et les limites dans la documentation d’OpenAI, d’Open WebUI, de Jan et de Google. Le tableau des fonctionnalités porte sur la version complète d’Open WebUI et l’application de bureau stable de Jan. Nous avons aussi essayé Jan 0.8.8 avec son propre modèle sur un Mac mini doté de 16 GB de mémoire.\n\nAvis des utilisateurs. Les sources de chaque application sont indiquées avec ses avis. Un avis positif vaut un point et un avis mitigé, un demi-point.\n\nDéveloppement : nous comptons les mois durant lesquels l’application a eu une version publiée et datée. Nous n’avons pas pu confirmer les mois où Google a diffusé des mises à jour de Gemini à tout le monde.\n\nImages. Les images de ChatGPT sont celles d’OpenAI, tirées de sa page App Store. Les deux images de Jan sont les nôtres.\n\nOpenAI crée ChatGPT et le modèle GPT qui a modifié ce guide. Claude, d’Anthropic, en a rédigé une première version. Deux autres assistants concurrents, Gemini de Google et Muse de Meta, ont aidé à trier les avis des utilisateurs."
+      "h": "4259e516f203",
+      "t": "Nous avons vérifié les fonctionnalités et les limites dans la documentation d'OpenAI, Open WebUI, Jan et Google. Le tableau des fonctionnalités couvre la version complète d'Open WebUI et l'application de bureau stable de Jan. Nous avons aussi essayé Jan 0.8.8 avec son propre modèle sur un Mac mini avec 16 Go de mémoire.\n\nRetours utilisateurs. Les sources de chaque application sont répertoriées avec ses rapports. Un rapport positif vaut un point et un rapport mitigé un demi-point.\n\nDéveloppement. Le score de développement compte les mois avec une version datée de l'application. Les notes de version de Google et les annonces Workspace montrent des mises à jour de l'application web Gemini dans les 12 mois.\n\nImages. Les images de ChatGPT sont celles d'OpenAI, tirées de sa page App Store. Les deux images de Jan sont les nôtres.\n\nOpenAI crée ChatGPT et le modèle GPT qui a révisé ce guide. Claude d'Anthropic en a rédigé le brouillon, et deux autres assistants concurrents, Gemini de Google et Muse de Meta, ont aidé à trier les rapports utilisateurs."
     },
     "cmp:chatgpt:row:web-search.note": {
       "h": "e8807c43fc7b",
@@ -715,14 +715,6 @@
     "gr:alternatives/chatgpt:Gemini:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
-    },
-    "gr:alternatives/chatgpt:Gemini:Development.s": {
-      "h": "81694126b5e3",
-      "t": "Nous n’avons pas pu confirmer les mois où Google a diffusé des mises à jour de Gemini à tout le monde."
-    },
-    "gr:alternatives/chatgpt:Gemini:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucune information publique"
     },
     "gr:alternatives/chatgpt:Gemini:Performance.s": {
       "h": "c8f8fea7ec23",

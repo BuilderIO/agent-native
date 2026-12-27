@@ -41,8 +41,8 @@
       "t": "**先從您每天使用的擴充功能開始。**如果您在容器中工作，就需要自行設定，並在容器內執行 code-server。\n\nOpen VSX 沒有列出 Microsoft 的 Dev Containers 擴充功能。如果您只是偶爾想用瀏覽器編輯，Microsoft 的免費網頁編輯器就能做到。Open VSX 缺少一些熱門的 Microsoft 擴充功能，包括 Pylance 和 Live Share，請先確認您需要的擴充功能是否都有。"
     },
     "rev:code-server:takeaway": {
-      "h": "58f7551f94c4",
-      "t": "**如果您想在 Agent-Native 中自訂編輯器，可以試試 VS Code (OSS)。**請先確認 Open VSX 是否有您最常用的五個擴充功能。\n\n**如果您仰賴 Pylance 或 Microsoft 的 C# 或 C++ 工具，請繼續使用 VS Code。**若想在筆電和平板上使用同一個專案，可以自行架設 code-server。"
+      "h": "abbc278da70d",
+      "t": "**如果你想在 Agent-Native 內自訂編輯器，可以試試 VS Code (OSS)。**\n\n**若你依賴 Pylance 或 Microsoft 的 C# 或 C++ 工具，就應該保留 VS Code。** 若想用一台筆記型電腦和平板共用同一個專案，你可以自行架設 code-server。"
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -165,8 +165,8 @@
       "t": "列出 50 款中的 36 款"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "a8aaef35b207",
-      "t": "**最常安裝的 50 個 VS Code 擴充功能中，只有 36 個列在 Open VSX 中。** Pylance、Live Share、Remote SSH、Dev Containers 和 Microsoft C#/C++ 都缺席，因此切換前請在那裡查核你自己的擴充功能。"
+      "h": "3c743a9b032a",
+      "t": "Open VSX 列出了我們檢查的 50 個最常安裝的 VS Code 擴充功能中的 36 個（包括 GitLens、Prettier 和 ESLint）；**Pylance、Live Share、Remote SSH、Dev Containers 和 Microsoft C#/C++ 都不在其中。**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",

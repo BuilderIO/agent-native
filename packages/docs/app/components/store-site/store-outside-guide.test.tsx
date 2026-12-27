@@ -45,7 +45,6 @@ async function comparisonPage(slug: string, locale?: string) {
 
 it.each([
   ["manus", "hermes-agent"],
-  ["chatgpt", "jan"],
   ["granola", "yogurt"],
   ["claude-code", "codex-cli"],
 ])(
@@ -69,6 +68,8 @@ it.each([
 
 it.each([
   ["openai-skydive", "freefall"],
+  // oracle-change: Open WebUI has a cleared picture, so the first app opens the guide.
+  ["chatgpt", "open-webui"],
   ["gmail", "thunderbird"],
 ])(
   "keeps the opening for %s with one slide or a gallery clip",

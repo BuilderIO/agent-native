@@ -481,8 +481,8 @@
       "t": "Nicht bewertet"
     },
     "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "Aus den Ankündigungen von Google geht nicht hervor, welche Updates Calendar im Web in jedem der von uns geprüften Monate erhalten hat."
+      "h": "293c25568143",
+      "t": "Wir haben Google-Calendar-Updates im Web in sieben Monaten bestätigt. Googles Ankündigungen sagen uns nicht, wann jede Einführung abgeschlossen war."
     },
     "gr:alternatives/google-calendar:Google Calendar:Development.st": {
       "h": "5f1009f86533",
@@ -515,6 +515,14 @@
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "Das Bild zeigt Agent-Native Calendar mit unserem optionalen Focus Blocks Mod, nicht als integrierte Funktion."
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "b1905f1a3ccb",
+      "t": "Der Conflict Preview-Mod markiert 1 PM als erste Möglichkeit, Design Critique von einer Budgetbesprechung wegzuverlegen. Die zweite Möglichkeit ist 2 PM."
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "83af58472a77",
+      "t": "Mit unserem Conflict Preview-Mod angezeigt."
     }
   }
 }

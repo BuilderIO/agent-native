@@ -357,7 +357,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
         "draw.io offers **free templates and shape libraries** for formal diagrams. Try a VSDX copy if you’re bringing work over from Lucidchart.",
       review: {
         intro:
-          "**Use VSDX rather than the older VDX format.** Check punctuation after importing.",
+          "**Use VSDX rather than the older VDX format.**",
         good: [
           "**Formal shapes that look finished.** draw.io is built around shape libraries and templates, so a flowchart or architecture diagram can look made for customers.",
           "**Free, with the source open.** The desktop app is free to use, and the editor source is open, so you can run draw.io on your own computer instead of keeping every diagram in Lucidchart’s cloud.",
@@ -365,7 +365,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Live teamwork depends on where you save.** draw.io’s makers say people can edit together in real time on some platforms. The open-source edition on GitHub can’t do that.",
-          "**draw.io can import Lucidchart JSON, but that file can be hard to get.** Its makers recommend copying and pasting the diagram with keyboard shortcuts. Check the connectors afterwards.",
+          "**draw.io can import Lucidchart JSON, but that file can be hard to get.** Its makers recommend copying and pasting the diagram with keyboard shortcuts.",
           "**SVG exports are for embedding, not for editing elsewhere.** draw.io’s makers warn that it is not an SVG editor and that SVG export is intended for embedding in web pages.",
         ],
         quotes: [
@@ -420,7 +420,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
     heading: "Will your Lucidchart diagrams open?",
     table: {
       takeaway:
-        "Keep the original and check anything you move. draw.io’s makers recommend copying and pasting the diagram.",
+        "draw.io’s makers recommend copying and pasting the diagram with keyboard shortcuts.",
       columns: [
         "Lucidchart diagram in",
         "Database / SQL transfer",

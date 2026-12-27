@@ -165,8 +165,8 @@
       "t": "**没有绘图比例或正式的精致效果。** 你无法使用标尺或真实单位绘制平面图；一位用户提醒，它的草图风格用于面向客户的图表时显得不够专业。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "1dfc25dec9ca",
-      "t": "**已有的 OmniGraffle 图纸过不来。** Excalidraw 打不开 OmniGraffle 文件，导出的 SVG 也会变成一张不可编辑的扁平图片。"
+      "h": "d55917223d36",
+      "t": "**现有的 OmniGraffle 图形无法迁移过来。** Excalidraw 无法打开 OmniGraffle 文件，导出的 SVG 可能变成一张扁平、不可编辑的图片（我们的就是这样）。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -305,8 +305,8 @@
       "t": "**你没法拖动一条线让开路。** 流程图可能会绕很长的弯，你只能控制 DOT 样式或更换布局。"
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
-      "h": "42f8c0ba161e",
-      "t": "**大型网络可能无法在浏览器中处理。**有用户反映大型图表在网页编辑器中加载失败，因此建议先测试一部分。"
+      "h": "0aeb1cf416fb",
+      "t": "**非常大的网络图可能会在浏览器中失败。** 一位用户报告，一个大型图形在网页编辑器中加载失败。"
     },
     "alt:omnigraffle:app:graphviz.rev.q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -397,8 +397,8 @@
       "t": "无法打开 OmniGraffle 文件"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "26dc4727d649",
-      "t": "SVG 打开后是一张扁平图片"
+      "h": "2055b6e8c2d9",
+      "t": "SVG 可能打开为一张扁平图片"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",

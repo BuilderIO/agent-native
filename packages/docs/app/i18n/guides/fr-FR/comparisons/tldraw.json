@@ -29,8 +29,8 @@
       "t": "**Il existe une option hors ligne.** tldraw indique que son application de bureau gratuite fonctionne avec les fichiers sur votre ordinateur sans compte."
     },
     "alt:tldraw:orig.rev.bad[0]": {
-      "h": "7542278f803d",
-      "t": "** Enregistrez votre dessin avant de vous inscrire. ** Un utilisateur a signalé avoir perdu les fichiers dans le stockage du navigateur lorsqu'il a rejoint le service cloud de tldraw."
+      "h": "3b79214ff58e",
+      "t": "**Les dessins enregistrés dans le navigateur peuvent disparaître à l'inscription.** Un utilisateur a signalé la perte des fichiers dans le stockage du navigateur lorsqu'il a rejoint le service cloud de tldraw."
     },
     "alt:tldraw:orig.rev.bad[1]": {
       "h": "e1fdcdef8923",
@@ -221,8 +221,8 @@
       "t": "Puis-je continuer à modifier un PNG que j’envoie depuis Excalidraw ?"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "b5ce5e600892",
-      "t": "Le menu PNG propose « Inclure les données de dessin ». Nous n’avons pas vérifié si le PNG serait rouvert pour édition. Conservez également votre fichier de dessin."
+      "h": "655fda9cebb8",
+      "t": "Le menu PNG propose « Include drawing data ». Nous n'avons pas vérifié si le PNG exporté se rouvre pour modification."
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
@@ -357,8 +357,8 @@
       "t": "Impossible d’ouvrir les fichiers tldraw"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "fa896e54f4c8",
-      "t": "Le menu Import d’AFFiNE **ne liste pas tldraw**, et importer un fichier .tldr ne crée aucun document."
+      "h": "a90d9dc71baf",
+      "t": "Le menu Import d'AFFiNE **n'annonce pas tldraw**, et lui fournir un fichier .tldr dans son importateur Markdown n'a créé aucun document."
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",

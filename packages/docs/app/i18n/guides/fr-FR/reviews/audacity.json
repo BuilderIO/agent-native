@@ -13,8 +13,8 @@
       "t": "Une alternative gratuite à Adobe Audition pour les enregistrements vocaux"
     },
     "rev:audacity:reason": {
-      "h": "640a19c01bab",
-      "t": "Audacity permet gratuitement d’enregistrer, de réduire les bruits de fond continus et d’exporter des MP3. Faites une copie de sauvegarde de tout projet Audacity 3 avant de l’ouvrir dans la version 4."
+      "h": "08e58e9932a6",
+      "t": "Audacity gère l'enregistrement, le nettoyage de bruit constant et l'exportation de fichiers MP3 gratuitement. Ouvrir un projet Audacity 3 dans la version 4 le convertit dans un format que la version 3 ne peut pas lire."
     },
     "rev:audacity:headline": {
       "h": "f39783fc2043",
@@ -41,8 +41,8 @@
       "t": "**Audacity couvre le nettoyage et les coupes dont la plupart du travail vocal a besoin.** Audition reste le meilleur endroit pour un gros lot ou un mix compliqué. Il peut exécuter le même ensemble d’effets sur un dossier de fichiers, et Audacity 4 n’a pas encore de macros."
     },
     "rev:audacity:takeaway": {
-      "h": "b353ab98aaf4",
-      "t": "**Choisissez Audacity si vous enregistrez des personnes qui parlent et que vous voulez arrêter de payer pour Audition.** Nettoyez et coupez un vrai épisode dedans avant d’annuler.\n\n**Restez avec Audition si vous traitez des fichiers par dossier**, que vous construisez de longues émissions à partir de nombreuses pistes dans une console complète, ou que vous échangez des sessions avec d’autres personnes qui l’utilisent.\n\n**Déjà satisfait dans Audacity 3 ? Pas de précipitation.** La version 4.1 arrive et ramène les macros, même s’il faudra reconstruire les vôtres."
+      "h": "838cc056b329",
+      "t": "**Choisissez Audacity si vous enregistrez des personnes qui parlent et voulez arrêter de payer pour Audition.**\n\n**Restez avec Audition si vous traitez des fichiers par dossier**, si vous construisez de longues émissions à partir de nombreuses pistes dans une table de mixage complète, ou si vous échangez des sessions avec d'autres personnes qui l'utilisent.\n\n**Déjà à l'aise dans Audacity 3 ? Aucune urgence.** La version 4.1 arrive et ramène les macros, même si vous devrez reconstruire les vôtres."
     },
     "rev:audacity:desc": {
       "h": "b4d2ab3e24c3",
@@ -73,8 +73,8 @@
       "t": "**Il n’y a pas de fenêtre de mixage.** Chaque piste a son propre volume et ses propres effets. Cela suffit pour une interview, mais Audition est préférable pour une émission avec vingt pistes."
     },
     "rev:audacity:v.bad[2]": {
-      "h": "f04caf53c482",
-      "t": "**Des utilisateurs signalent encore des plantages et des pertes de travail.** Audacity enregistre pendant que vous travaillez, mais ne peut pas encore récupérer seul un projet après un plantage. Exportez en WAV tout ce que vous ne pourriez pas refaire."
+      "h": "d741e5c33f6d",
+      "t": "**Des plantages et des pertes de travail sont toujours signalés.** Audacity enregistre pendant que vous enregistrez, mais la récupération automatique après un plantage n'existe pas encore dans la version 4.0."
     },
     "rev:audacity:win.alt": {
       "h": "8b090cb3aba5",
@@ -85,8 +85,8 @@
       "t": "Un épisode narré dans Audacity 4, avec une piste colorée chacune pour le narrateur, le thème, la musique de fond et la musique de clôture"
     },
     "rev:audacity:perf": {
-      "h": "c162f16bf8b6",
-      "t": "**Audition et Audacity vous font attendre moins longtemps quand un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d'une demi-heure ne prend que quelques secondes dans l'un comme dans l'autre, contre près d'une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de courtes pistes sont assez rapides dans les trois pour ne pas décider. D'autres tâches de montage et effets n'ont pas été chronométrés."
+      "h": "cdf73527ec31",
+      "t": "**Audition et Audacity vous font moins attendre lorsqu'un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d'une demi-heure n'a pris que quelques secondes dans l'un ou l'autre, contre près d'une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de pistes courtes ont été assez rapides dans les trois applications pour ne pas les départager. D'autres tâches de montage et effets n'ont pas été chronométrés."
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -137,8 +137,8 @@
       "t": "Ce que vous importez"
     },
     "rev:audacity:compat.table.takeaway": {
-      "h": "53dd0efa6501",
-      "t": "Conservez votre session Audition d’origine pour vos prochaines modifications, car les coupes et les effets ne resteront pas modifiables dans Audacity."
+      "h": "84e55644796e",
+      "t": "**Les coupes et les effets d'Audition ne restent pas modifiables dans Audacity.** Déplacer un projet demande d'exporter chaque piste en audio, tandis que les fichiers WAV modifiés sont revenus intacts dans Audition."
     },
     "rev:audacity:compat.table.caption": {
       "h": "49a374fbc8c6",
@@ -253,8 +253,8 @@
       "t": "Audacity peut-il adoucir les sifflantes ?"
     },
     "rev:audacity:story:sibilance.body": {
-      "h": "7df46f7e0b9b",
-      "t": "**Oui, avec le mod Tame sibilance dans Apps & Mods.** Certaines voix et certains microphones font siffler chaque S.\n\nLe mod réduit uniquement les hautes fréquences agressives quand elles atteignent un pic, tout en préservant le reste de la voix.\n\n**Il démarre à son intensité maximale, comme indiqué ici : réduisez donc Reduction avant de l’appliquer** et réécoutez le résultat. Le mod fonctionne dans la version Agent-Native d’Audacity, qui nécessite un Mac avec puce Apple et n’ouvre les fichiers que depuis son propre dossier.\n\nAudition inclut un déesseur d’origine."
+      "h": "4676454d2783",
+      "t": "**Oui, avec le mod Tame sibilance d'Apps & Mods.** Certaines voix et certains microphones font siffler chaque S.\n\nLe mod ne baisse que les hautes fréquences agressives lorsqu'elles culminent, en laissant le reste de la voix intact.\n\n**Il démarre à pleine intensité, comme montré ici, donc baissez Reduction avant de l'appliquer.** Le mod fonctionne dans la version Agent-Native d'Audacity, qui exige un Mac Apple silicon et n'ouvre que des fichiers situés dans son propre dossier.\n\nAudition inclut un anti-sibilance dès le départ."
     },
     "rev:audacity:story:sibilance.img[0].alt": {
       "h": "dcc78f07e86d",
@@ -277,8 +277,8 @@
       "t": "Audacity protège-t-il mes enregistrements ?"
     },
     "rev:audacity:qa[1][1]": {
-      "h": "ca5275160ba1",
-      "t": "**En grande partie, mais ne vous fiez pas uniquement à cette fonction.** Commencez par installer la mise à jour 4.0.2, qui a rétabli l’enregistrement automatique pendant l’enregistrement.\n\nLa récupération automatique après un plantage est pour l’instant disponible uniquement dans la version de test 4.1. Des personnes signalent encore des plantages et des pertes de travail. Enregistrez donc votre projet dès que vous vous arrêtez, puis exportez un fichier WAV pour tout ce que vous ne pouvez pas réenregistrer et écoutez-le."
+      "h": "82b3fdd3791a",
+      "t": "**La sauvegarde automatique est revenue, mais pas la récupération après plantage.** La version 4.0.2 a rétabli la sauvegarde automatique pendant l'enregistrement.\n\nLa récupération automatique après un plantage n'existe pour l'instant que dans la version de test de la 4.1, et les utilisateurs signalent toujours des plantages et des pertes de travail dans la 4.0."
     },
     "rev:audacity:qa[1][2]": {
       "h": "f0eed38ad345",
@@ -444,14 +444,6 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
-    "gr:reviews/audacity:Adobe Audition:Development.s": {
-      "h": "34df1488d852",
-      "t": "Nous n’avons pas pu ouvrir les notes de version d’Adobe et n’avons trouvé aucune autre liste indiquant la date de chaque mise à jour d’Adobe Audition."
-    },
-    "gr:reviews/audacity:Adobe Audition:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucune information publique"
-    },
     "rev:audacity:note:cut-clips": {
       "h": "578a71944aa8",
       "t": "Dans les deux, vous pouvez couper, raccourcir et déplacer des passages d’un enregistrement."
@@ -509,8 +501,8 @@
       "t": "Audacity"
     },
     "rev:audacity:story:bleep-word.b[2].t[0]": {
-      "h": "db54e7cf0ff2",
-      "t": "Au volume que nous avons utilisé (0.8), la tonalité était plus haute que la parole autour, alors **choisissez une amplitude plus faible et réécoutez** avant de publier. Undo ramène le mot."
+      "h": "354e9734b423",
+      "t": "**À une amplitude de 0.8, le bip est sorti plus haut que la parole autour de lui**, donc baisser l'amplitude le rapproche du niveau de la voix. Annuler ramène le mot."
     },
     "hl:audacity[0].text": {
       "h": "fabc83c8c527",

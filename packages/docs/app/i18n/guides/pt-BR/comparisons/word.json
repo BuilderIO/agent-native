@@ -5,8 +5,8 @@
       "t": "Um colega pede que você confira uma cláusula na página 12 de um contrato. Se você abrir o arquivo em uma alternativa gratuita ao Word, **a página 12 ainda vai significar a mesma coisa para vocês dois**?"
     },
     "alt:word:overview": {
-      "h": "c47e34e68b6f",
-      "t": "**Confira as alterações controladas, as notas de rodapé e as quebras de página no editor usado pelos seus leitores.** As quatro alternativas são gratuitas para Mac, Windows e Linux.\n\nO WordCraft tem abas familiares, enquanto o LibreOffice Writer permite gerenciar um relatório longo pelo painel lateral. O ONLYOFFICE permite que uma equipe edite uma única cópia online. O GenOffice diz que o assistente pode mostrar as edições como alterações controladas."
+      "h": "3c75a63f6897",
+      "t": "**Quebras de página, notas de rodapé e alterações registradas podem mudar** entre editores. Todas as quatro alternativas são gratuitas em Mac, Windows e Linux.\n\nO WordCraft tem abas familiares, enquanto o LibreOffice Writer permite gerenciar um relatório longo a partir da barra lateral.\n\nO ONLYOFFICE permite que uma equipe edite uma cópia online. O GenOffice diz que seu assistente pode mostrar edições como alterações registradas."
     },
     "alt:word:orig.intro": {
       "h": "d58a2825025c",
@@ -81,8 +81,8 @@
       "t": "Ainda posso abrir meus arquivos do Word se cancelar o Microsoft 365?"
     },
     "alt:word:orig.rev.qa[0].a": {
-      "h": "8ef7bbd05d21",
-      "t": "Sim. O Word para a Web é gratuito com uma conta Microsoft, e os quatro editores gratuitos desta página abrem arquivos do Word. Guarde uma cópia dos seus documentos no computador antes de cancelar."
+      "h": "26510942430d",
+      "t": "Sim. O Word para a web é gratuito com uma conta Microsoft, e todos os quatro editores gratuitos aqui podem abrir arquivos do Word."
     },
     "alt:word:orig.rev.qa[0].sources[0]": {
       "h": "217fa167f8dd",
@@ -185,16 +185,16 @@
       "t": "**Você pode montar uma bibliografia.** O WordCraft lista estilos de citação, incluindo APA e MLA, além de suporte à biblioteca do Zotero."
     },
     "alt:word:app:wordcraft.rev.bad[0]": {
-      "h": "ea06453819b3",
-      "t": "**Ainda está em fase inicial.** Os criadores do WordCraft o chamam de versão alfa. Guarde uma cópia antes de fazer uma edição grande, especialmente se você tiver um prazo."
+      "h": "5e4b581c8777",
+      "t": "**O WordCraft ainda está em alpha**, segundo seus criadores."
     },
     "alt:word:app:wordcraft.rev.bad[1]": {
-      "h": "bdea33e6a19c",
-      "t": "**Confira as quebras de página antes de imprimir.** No PDF do WordCraft, tabelas longas aumentaram em nove páginas um orçamento das Nações Unidas."
+      "h": "56b51786fda9",
+      "t": "**Tabelas longas podem mudar quebras de página.** Elas adicionaram nove páginas a um orçamento das Nações Unidas no PDF do WordCraft."
     },
     "alt:word:app:wordcraft.rev.bad[2]": {
-      "h": "d8ad5ccda205",
-      "t": "**Não dá para escrever em conjunto.** Uma pessoa edita por vez, e não há histórico de versões para voltar atrás. Salve cópias com a data."
+      "h": "b1f5d80b9940",
+      "t": "**Vocês não podem escrever nele juntos.** Uma pessoa edita por vez, e não há histórico de versões para voltar."
     },
     "alt:word:app:wordcraft.rev.q[0].text": {
       "h": "3c068a6a74db",
@@ -225,8 +225,8 @@
       "t": "O que acontece se o WordCraft travar enquanto estou escrevendo?"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "2138a13b8a34",
-      "t": "**Mantenha um backup separado dos rascunhos importantes.** O app de desktop do WordCraft salva cópias de recuperação, exceto para arquivos protegidos por senha. Não verificamos a recuperação na versão web."
+      "h": "866d0f38671b",
+      "t": "O WordCraft diz que seu aplicativo de desktop **salva cópias de recuperação, exceto para arquivos protegidos por senha**. Não verificamos a recuperação na edição web."
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -253,8 +253,8 @@
       "t": "Como posso compartilhar um documento quando o layout precisa ficar exatamente igual?"
     },
     "alt:word:app:wordcraft.rev.qa[2].a": {
-      "h": "8666e274eba1",
-      "t": "**Envie um PDF e confira no leitor usado por quem vai recebê-lo.** O app para Mac do WordCraft exportou nosso documento curto, enquanto o editor web salvou um .docx, mas não gerou nenhum PDF."
+      "h": "f4fa0e8618b6",
+      "t": "**O aplicativo para Mac do WordCraft exportou nosso documento curto como PDF.** O editor web salvou um .docx, mas não produziu nenhum PDF."
     },
     "alt:word:app:wordcraft.rev.qa[2].sources[0]": {
       "h": "b0b246d2efc7",
@@ -301,16 +301,16 @@
       "t": "**Você pode escrever sem entrar na sua conta.** Abra um arquivo no computador e comece a editar. Não precisa de uma conta na nuvem."
     },
     "alt:word:app:libreoffice-writer.rev.bad[0]": {
-      "h": "4c81de502ea0",
-      "t": "**Confira as notas de rodapé e as referências às páginas.** As quebras de página mudaram em alguns PDFs exportados e, em um documento aberto de novo no Word, as notas de rodapé começaram no número 8 em vez de 1."
+      "h": "ad001f30aa92",
+      "t": "**Notas de rodapé podem mudar de número.** Em um documento de volta no Word, elas começaram em 8 em vez de 1, e quebras de página se moveram em alguns PDFs exportados."
     },
     "alt:word:app:libreoffice-writer.rev.bad[1]": {
       "h": "db4a4dffbcc7",
       "t": "**Os botões são pequenos e há muitos deles.** Se você só conhece as guias do Word, espere ter que procurar um pouco no começo."
     },
     "alt:word:app:libreoffice-writer.rev.bad[2]": {
-      "h": "ac29d3194552",
-      "t": "**Você vai precisar conferir as configurações de revisão de texto.** O Writer encontrou erros de ortografia, mas deixou passar dois erros de gramática nos nossos documentos. A ajuda explica como ativar o LanguageTool para verificar a gramática."
+      "h": "cdb1d8db2421",
+      "t": "O Writer detectou erros de ortografia, mas **perdeu dois erros de gramática** nos nossos documentos. Sua ajuda explica como ativar o LanguageTool para verificações gramaticais."
     },
     "alt:word:app:libreoffice-writer.rev.q[0].text": {
       "h": "1a4af8dce540",
@@ -413,16 +413,16 @@
       "t": "**Depois de usar o Word, você vai achar o programa familiar.** As opções Home, Insert e Layout ficam na parte de cima, e a guia Home mostra um exemplo de cada estilo."
     },
     "alt:word:app:onlyoffice.rev.bad[0]": {
-      "h": "4f288a7c55bd",
-      "t": "**Confira as legendas e os comentários.** Em alguns documentos salvos pelo ONLYOFFICE, as palavras ficaram grudadas nas legendas das imagens, e alguns comentários ocultos perderam os links para as páginas."
+      "h": "b03d6cf130e1",
+      "t": "**Arquivos salvos podem perder espaços em legendas de imagens.** Em alguns arquivos, comentários ocultos também perderam seus links com o texto."
     },
     "alt:word:app:onlyoffice.rev.bad[1]": {
       "h": "e8311d8bd952",
       "t": "**A mala direta exige um documento online.** Não é possível combinar uma lista de nomes com uma carta armazenada no computador. As macros escritas para o Word também precisam ser reescritas."
     },
     "alt:word:app:onlyoffice.rev.bad[2]": {
-      "h": "9d813d3c008a",
-      "t": "**Uma equipe perdeu dias de trabalho.** Ela deixou de usar o programa depois de encontrar erros na forma como ele controlava as alterações em um arquivo. Mantenha um backup antes de combinar vários rascunhos."
+      "h": "6307b3710cc1",
+      "t": "**Uma equipe perdeu dias de trabalho.** Eles trocaram de editor depois de problemas com alterações registradas e versões de arquivos."
     },
     "alt:word:app:onlyoffice.rev.q[0].text": {
       "h": "5951a45a634f",
@@ -517,12 +517,12 @@
       "t": "**Você pode trabalhar offline.** O GenOffice diz que você pode fechar o assistente e editar arquivos no seu computador sem conta; apenas um assistente online envia texto para fora."
     },
     "alt:word:app:genoffice-docs.rev.bad[0]": {
-      "h": "276f28d8c9ba",
-      "t": "**Confira a primeira página.** Vários documentos das Nações Unidas perderam o papel timbrado ou a primeira página especial nos PDFs do GenOffice."
+      "h": "7648343f5203",
+      "t": "**Exportações automatizadas para PDF podem perder o layout da primeira página.** Vários documentos das Nações Unidas perderam seu papel timbrado ou página inicial personalizada."
     },
     "alt:word:app:genoffice-docs.rev.bad[1]": {
-      "h": "b1e19908aa2c",
-      "t": "**Verifique edições feitas por script antes de compartilhar.** Quando um script fez a edição, o GenOffice Docs a salvou como texto comum mesmo com o rastreamento ativado. Não verificamos a digitação na janela."
+      "h": "fffb0ead4e8d",
+      "t": "**O controle de alterações perdeu uma edição roteirizada.** O GenOffice Docs a salvou como texto comum mesmo com o controle ligado, e não verificamos a digitação na janela."
     },
     "alt:word:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -577,16 +577,16 @@
       "t": "Posso usar meus documentos do Word?"
     },
     "alt:word:compat.body": {
-      "h": "0ca50e458a61",
-      "t": "**Guarde uma cópia dos seus documentos no computador antes de cancelar o Microsoft 365.** O Word para a Web é gratuito com uma conta, e os quatro editores apresentados aqui podem abrir arquivos do Word."
+      "h": "428404b4e21a",
+      "t": "**Todos os quatro editores podem abrir arquivos do Word** sem uma assinatura do Microsoft 365. O Word para a web também é gratuito com uma conta."
     },
     "alt:word:compat.evidence": {
       "h": "67f04a20af3f",
       "t": "Como verificamos os arquivos do Word e os PDFs"
     },
     "alt:word:compat.table.takeaway": {
-      "h": "87196c518f52",
-      "t": "**Abra uma cópia editada no Word** e verifique quebras, notas de rodapé e primeiras páginas antes de confiar nela."
+      "h": "2fe186243f80",
+      "t": "**Quebras de página, notas de rodapé e primeiras páginas podem mudar** quando você troca de editor."
     },
     "alt:word:compat.table.caption": {
       "h": "10d2a6e428f5",
@@ -717,8 +717,8 @@
       "t": "Seus arquivos do Word vão ficar iguais?"
     },
     "orig:word:st:word-file-layout.body": {
-      "h": "48004e70d1fd",
-      "t": "**Confira onde as páginas terminam.** O WordCraft foi o que mais manteve as palavras perto das posições originais nos PDFs que comparamos com o Word.\n\nO LibreOffice Writer moveu a primeira linha para a página anterior em um documento. Alguns PDFs do GenOffice Docs perderam o papel timbrado, então confira também a primeira página.\n\n**Mantenha o original ao trocar edições.** Em um documento salvo pelo Writer, as notas de rodapé começaram no 8 em vez de no 1.\n\nEm alguns arquivos do ONLYOFFICE, os comentários ocultos perderam os links para a página e as palavras ficaram grudadas nas legendas das imagens."
+      "h": "d9ea626342d1",
+      "t": "**O WordCraft mais frequentemente manteve palavras perto de suas posições originais** nos PDFs que comparamos com o Word.\n\nO LibreOffice Writer moveu uma primeira linha para a página anterior em um documento. Alguns PDFs do GenOffice Docs perderam seu papel timbrado.\n\nEm um documento salvo pelo Writer, **as notas de rodapé começaram em 8 em vez de 1**.\n\nEm alguns arquivos do ONLYOFFICE, comentários ocultos perderam seus links com a página e palavras se juntaram em legendas de imagens."
     },
     "orig:word:st:word-file-layout.img[0].alt": {
       "h": "e36c846bb8da",
@@ -761,12 +761,12 @@
       "t": ", cujo autor também cria uma ferramenta concorrente"
     },
     "orig:word:st:wordcraft-pictures-and-tables.heading": {
-      "h": "b027754c7b4b",
-      "t": "O que você deve conferir em uma tabela do WordCraft?"
+      "h": "7ba4dd4c507a",
+      "t": "O WordCraft consegue manter o layout de uma tabela?"
     },
     "orig:word:st:wordcraft-pictures-and-tables.body": {
-      "h": "dc080beae671",
-      "t": "O WordCraft pode repetir um cabeçalho em cada página, mesclar células e ordenar linhas. **Confira a largura das colunas antes de enviar um relatório.** Usuários relataram mudanças nas larguras e dificuldade para alterar os estilos de tabela."
+      "h": "3b146272392c",
+      "t": "O WordCraft pode repetir um título em cada página, mesclar células e ordenar linhas. Pessoas relataram **larguras de coluna mudando** e problemas para mudar estilos de tabela."
     },
     "orig:word:st:wordcraft-pictures-and-tables.img[0].alt": {
       "h": "d429b1d7cb0b",
@@ -893,8 +893,8 @@
       "t": "O WordCraft, o LibreOffice Writer, o ONLYOFFICE e o GenOffice Docs podem organizar o texto em colunas, como em um boletim informativo. No Word para Mac, as duas colunas do documento inteiro continuaram iguais depois de salvar e abrir de novo. A tabela de largura fixa do nosso documento de teste passou da margem direita."
     },
     "cmp:word:row:equations.note": {
-      "h": "5752555f00b2",
-      "t": "Os cinco têm um editor de equações. O GenOffice Docs abre equações do Word, mas confira os símbolos. No nosso artigo de pesquisa, a barra sobre um y ficou fora do lugar."
+      "h": "7ac54eeb0a5e",
+      "t": "Todos os cinco têm um editor de equações. O GenOffice Docs abre equações do Word.\n\nNo nosso artigo de pesquisa, a barra sobre um y estava fora do lugar."
     },
     "cmp:word:row:ai-writing-help.note": {
       "h": "9d52b89386f9",
@@ -1065,8 +1065,8 @@
       "t": "Qual é a melhor alternativa gratuita ao Microsoft Word?"
     },
     "cmp:word:qa[0][1]": {
-      "h": "beca12a362ae",
-      "t": "**Comece pelo LibreOffice Writer para seus próprios documentos.** Ele inclui mais dos recursos do Word que verificamos do que os outros três.\n\nO WordCraft pareceu mais com o Word e preservou a posição do texto com mais frequência que o ONLYOFFICE nos nossos PDFs. Ainda está em fase alfa, então guarde os arquivos originais.\n\nO ONLYOFFICE é mais consolidado, e a versão para servidor teve uma pontuação maior em outra comparação. Experimente o GenOffice Docs se quiser um assistente de IA ao lado da página."
+      "h": "b12560be7279",
+      "t": "**Comece pelo LibreOffice Writer para seus próprios documentos.** Ele cobre mais dos recursos do Word que verificamos do que os outros três.\n\nO WordCraft pareceu o mais próximo do Word e manteve posições de texto com mais frequência do que o ONLYOFFICE nos nossos PDFs. Ele ainda está em alpha.\n\nO ONLYOFFICE é mais consolidado, e sua edição de servidor pontuou mais em uma comparação separada. Experimente o GenOffice Docs se você quer um assistente de IA ao lado da página."
     },
     "cmp:word:qa[0][2]": {
       "h": "1a409c1334c5",
@@ -1077,8 +1077,8 @@
       "t": "As alterações controladas serão preservadas?"
     },
     "cmp:word:qa[1][1]": {
-      "h": "fd4511f5d03a",
-      "t": "**Os quatro mantiveram as alterações controladas existentes nos arquivos que inspecionamos.** WordCraft, LibreOffice Writer e ONLYOFFICE registraram nossa nova edição.\n\nNo GenOffice Docs, uma edição roteirizada voltou como texto comum mesmo com o controle de alterações ligado. Não conferimos edições digitadas diretamente no documento.\n\nNão conferimos como as mudanças parecem no Word. Envie uma cópia editada ao seu colega antes de confiar nela."
+      "h": "03f67e25c1c9",
+      "t": "**Todos os quatro mantiveram as alterações rastreadas existentes nos arquivos que inspecionamos.** WordCraft, LibreOffice Writer e ONLYOFFICE registraram nossa nova edição.\n\nNo GenOffice Docs, uma edição feita por script voltou como texto comum mesmo com o rastreamento ativado. Não verificamos edições digitadas diretamente no GenOffice Docs nem como as alterações rastreadas aparecem no Word."
     },
     "cmp:word:qa[1][2]": {
       "h": "ec437d91e0e4",

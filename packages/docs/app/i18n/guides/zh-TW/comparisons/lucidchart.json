@@ -397,8 +397,8 @@
       "t": "**大型結構圖會變得擁擠。**使用者表示，瀏覽許多資料表很困難，左側邊欄也容易變得雜亂。"
     },
     "alt:lucidchart:app:drawdb.rev.bad[2]": {
-      "h": "2e58a4406f59",
-      "t": "**匯入後請檢查是否缺少檢視表。** drawDB 可能匯入資料表，卻不警告就漏掉檢視表。一名 SQLite 使用者回報相同情況。"
+      "h": "c84d2e4df000",
+      "t": "**匯入 SQL 時可能無警示地捨棄檢視表。** drawDB 可匯入表格但漏掉檢視表（我們的在 PostgreSQL 上如此，一名 SQLite 使用者也回報相同情況）。"
     },
     "alt:lucidchart:app:drawdb.rev.q[0].text": {
       "h": "e16782555c1c",
@@ -597,8 +597,8 @@
       "t": "可讀取 SQL 檔案"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "19f55dde8d98",
-      "t": "Lucidchart 的 **SQL 匯出會省略關係**，所以請保留圖表以便重新連結資料表。我們在此開啟了 10 份已發布的範例資料庫 SQL 檔案中的 5 份（只測試開啟）。其餘五份都以語法錯誤停下，常常出在 CREATE TABLE 以外的敘述。未測試任何 Lucidchart 製作的 SQL 匯出。也請檢查是否缺少檢視表。一份 PostgreSQL 檔案的檢視表在匯入後被漏掉。"
+      "h": "0d4c8899ae9e",
+      "t": "Lucidchart 的 **SQL 匯出會省略關聯**，因此表格到達時彼此未連接。我們在此開啟了 10 個已發布的範例資料庫 SQL 檔案中的 5 個（僅開啟）；其餘五個以語法錯誤停止，通常出在 CREATE TABLE 以外的敘述。未測試任何 Lucidchart 產生的 SQL 匯出，而且一個 PostgreSQL 檔案的檢視表在匯入後被遺漏。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -661,8 +661,8 @@
       "t": "復原移動"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "cc82b211b3bf",
-      "t": "**請確認您要如何將圖表傳回去。**Lucidchart 的 Visio 匯出功能需使用付費方案。在 draw.io 中，這項匯出功能需要 Atlassian 版本。"
+      "h": "5e78f5cda50c",
+      "t": "**Visio 匯出只在付費方案中提供。** Lucidchart 在付費方案提供此功能，在 draw.io 中則需要 Atlassian 版本。"
     },
     "cmp:lucidchart:takeaway": {
       "h": "9308646866c9",

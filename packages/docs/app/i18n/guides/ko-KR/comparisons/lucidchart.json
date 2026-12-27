@@ -397,8 +397,8 @@
       "t": "**큰 스키마는 복잡해집니다.** 사용자는 테이블이 많으면 탐색하기 어렵고 왼쪽 사이드바도 복잡해진다고 말합니다."
     },
     "alt:lucidchart:app:drawdb.rev.bad[2]": {
-      "h": "2e58a4406f59",
-      "t": "**가져온 뒤 누락된 뷰가 있는지 확인하세요.** drawDB는 테이블은 가져오고 경고 없이 뷰를 생략할 수 있습니다. SQLite 사용자도 같은 현상을 보고했습니다."
+      "h": "c84d2e4df000",
+      "t": "**SQL 가져오기는 경고 없이 뷰를 삭제할 수 있습니다.** drawDB는 테이블을 가져오고 뷰를 제외할 수 있습니다(저희 PostgreSQL에서는 그랬고, SQLite 사용자도 같은 일을 보고했습니다)."
     },
     "alt:lucidchart:app:drawdb.rev.q[0].text": {
       "h": "e16782555c1c",
@@ -597,8 +597,8 @@
       "t": "SQL 파일 읽기 가능"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "19f55dde8d98",
-      "t": "Lucidchart의 **SQL 내보내기는 관계를 생략하므로**, 테이블을 다시 연결하려면 다이어그램을 보관하세요. 여기서는 공개된 샘플 데이터베이스 SQL 파일 10개 중 5개를 열었습니다(여는 것만 테스트). 나머지 다섯 개는 구문 오류로 중단됐으며, 주로 CREATE TABLE 너머의 문장에서 발생했습니다. Lucidchart로 만든 SQL 내보내기는 테스트하지 않았습니다. 누락된 뷰도 확인하세요. PostgreSQL 파일의 뷰는 가져온 뒤 생략됐습니다."
+      "h": "0d4c8899ae9e",
+      "t": "Lucidchart의 **SQL 내보내기는 관계를 생략하므로** 테이블이 연결되지 않은 채 도착합니다. 여기서는 공개된 샘플 데이터베이스 SQL 파일 10개 중 5개를 열었습니다(열기만). 나머지 다섯 개는 구문 오류로 멈췄고, 대개 CREATE TABLE을 넘어선 문장에서 발생했습니다. Lucidchart가 만든 SQL 내보내기는 테스트하지 않았고, PostgreSQL 파일의 뷰는 가져온 뒤 제외됐습니다."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -661,8 +661,8 @@
       "t": "이동 실행 취소"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "cc82b211b3bf",
-      "t": "**다이어그램을 다시 보낼 방법을 확인하세요.** Lucidchart에서는 유료 요금제로 Visio 내보내기를 사용할 수 있습니다. draw.io에서는 Atlassian 에디션이 있어야 내보낼 수 있습니다."
+      "h": "5e78f5cda50c",
+      "t": "**Visio 내보내기는 유료 요금제에 있습니다.** Lucidchart는 유료 요금제에서 제공하며, draw.io에서는 Atlassian 에디션이 필요합니다."
     },
     "cmp:lucidchart:takeaway": {
       "h": "9308646866c9",

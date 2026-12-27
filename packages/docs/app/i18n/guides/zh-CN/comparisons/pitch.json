@@ -97,8 +97,8 @@
       "t": "我的 PowerPoint 演示文稿能干净利落地导入 Pitch 吗？"
     },
     "alt:pitch:orig.rev.qa[2].a": {
-      "h": "9909d77d1e4a",
-      "t": "**哪怕是宽屏演示文稿，也要看图片。** Pitch 从我们 NASA 封面里丢掉了望远镜照片，还把黑色背景改成了奶油色。Pitch 也提醒说动画和嵌入视频过不来。"
+      "h": "8b6f5384ef20",
+      "t": "**即使在宽屏演示文稿里图片也可能丢失。** Pitch 从我们的 NASA 封面里删掉了望远镜照片，还把背景从黑色改成了奶油色。Pitch 还警告，动画和嵌入视频不会带过去。"
     },
     "alt:pitch:orig.rev.qa[2].sources[0]": {
       "h": "87704a6dc0f3",
@@ -137,8 +137,8 @@
       "t": "**队友得轮流用那个文件。** DeckCraft 还没有实时编辑，不过制作者正在做。"
     },
     "alt:pitch:app:deckcraft.rev.bad[2]": {
-      "h": "d32ad48eba7c",
-      "t": "**它是 alpha 软件，所以放映前先排练。** 有人报告私人备注在共享屏幕上可见。"
+      "h": "12ac8f978ae8",
+      "t": "**它是 alpha 软件，有人报告共享屏幕时能看到私人笔记。**"
     },
     "alt:pitch:app:deckcraft.rev.q[0].text": {
       "h": "a4e787752aaf",
@@ -373,8 +373,8 @@
       "t": "没有试过"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "94838db90aab",
-      "t": "**在 Pitch 里打开前，请检查迁移过来的演示文稿。** 19 个 PowerPoint 文件中，有 12 个在 DeckCraft 里看起来正确，回到 PowerPoint 后修改也完整保留。从 Pitch 导出的演示文稿还没有试过。"
+      "h": "f935cc9fcaf5",
+      "t": "19 个 PowerPoint 文件中，**12 个在 DeckCraft 里看起来正确，在 PowerPoint 中也看起来正确**，而且我们的编辑完好。我们还没试过从 Pitch 导出的演示文稿。"
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

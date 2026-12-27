@@ -45,8 +45,8 @@
       "t": "Zen incluye espacios, carpetas, vista dividida y vistas previas de enlaces. **Necesitarás complementos de Firefox en lugar de extensiones de Chrome.** El vídeo protegido no se reproducía en la versión que revisamos, aunque Zen afirma que una versión posterior lo corrige. No hemos probado la corrección."
     },
     "rev:zen:takeaway": {
-      "h": "329a124f7b5e",
-      "t": "**Prueba Zen si quieres recuperar la barra lateral de Arc.** Empieza con un proyecto y comprueba los sitios y los inicios de sesión que necesitas para él.\n\nSi ves vídeo protegido, comprueba primero tus servicios después de actualizar. No hemos probado la corrección que Zen describe para ello. Conserva un segundo navegador si necesitas una extensión de Chrome sin equivalente en Firefox.\n\nSi quieres el mismo navegador en el teléfono y en el ordenador, prueba Brave en su lugar."
+      "h": "354aeb0e47d1",
+      "t": "**Prueba Zen si quieres recuperar tu barra lateral de Arc.**\n\nEl video protegido no se reprodujo en Mac ni en Windows en la versión que revisamos; Zen afirma que una versión posterior lo corrige, aunque no hemos probado la corrección. Conserva un segundo navegador si necesitas una extensión de Chrome sin equivalente en Firefox.\n\nSi quieres el mismo navegador en tu teléfono y tu ordenador, prueba Brave en su lugar."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -77,8 +77,8 @@
       "t": "**Puede empezar con un bloqueador de anuncios.** Zen ofrece instalar uBlock Origin completo durante la configuración. Viene preseleccionado cuando está disponible, pero puede rechazarlo."
     },
     "rev:zen:v.bad[0]": {
-      "h": "9735b057bcd1",
-      "t": "**Comprueba el streaming tras actualizar.** Netflix, Disney+, Prime Video y el reproductor web de Spotify no se reproducían en Mac ni en Windows en la versión que revisamos. Zen afirma que una versión posterior corrige el vídeo protegido. No hemos probado la corrección."
+      "h": "c499812f97bc",
+      "t": "**El video protegido no se reprodujo en la versión que revisamos.** Netflix, Disney+, Prime Video y el reproductor web de Spotify fallaron en Mac y Windows. Zen afirma que una versión posterior corrige el video protegido, aunque no hemos probado la corrección."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -261,8 +261,8 @@
       "t": "**Netflix no se reproducía en Mac ni en Windows en la versión que revisamos.** Zen afirma que una versión posterior corrige el vídeo protegido, y no hemos probado esa corrección."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "ba213f0a83e2",
-      "t": "Comprueba tus sitios de streaming después de actualizar."
+      "h": "808574d30b4a",
+      "t": "No se ha probado la corrección, así que el video protegido puede seguir fallando."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -325,8 +325,8 @@
       "t": "¿Cómo recupero las pestañas que no fijé en Arc?"
     },
     "rev:zen:qa[0][1]": {
-      "h": "4df55a0af800",
-      "t": "**Abre Arc y exporta la lista de enlaces desde la pantalla sin iniciar sesión.** Conserva la lista mientras compruebas tus nuevos espacios.\n\nNo incluye las contraseñas, así que comprueba también que puedes iniciar sesión en los sitios que necesitas."
+      "h": "8c24b924a532",
+      "t": "**Abre Arc y exporta la lista de enlaces desde la pantalla sin sesión iniciada.** Conserva la lista mientras revisas tus nuevos espacios.\n\nOmite las contraseñas, y los inicios de sesión no se trasladan con la lista."
     },
     "rev:zen:qa[0][2]": {
       "h": "cd8666522215",
@@ -361,8 +361,8 @@
       "t": "¿Puedo usar mis extensiones de Chrome?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "c2d450f4531e",
-      "t": "**No, Zen usa complementos de Firefox.** Antes de cambiarte, comprueba tu gestor de contraseñas y las extensiones que necesitas para trabajar."
+      "h": "0f5a8b10e3c5",
+      "t": "**No, Zen usa complementos de Firefox.** Las extensiones de Chrome no se trasladan, incluidos los gestores de contraseñas."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",

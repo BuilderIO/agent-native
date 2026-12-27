@@ -165,8 +165,8 @@
       "t": "**Es gibt keinen Zeichenmaßstab und keinen formellen Feinschliff.** Für Grundrisse stehen weder Lineale noch reale Maße zur Verfügung. Ein Nutzer warnt, der skizzenhafte Stil wirke bei Diagrammen für Kunden unprofessionell."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "1dfc25dec9ca",
-      "t": "**Bestehende OmniGraffle-Zeichnungen kommen nicht mit.** Excalidraw kann OmniGraffle-Dateien nicht öffnen, und ein exportiertes SVG kommt als ein flaches, nicht bearbeitbares Bild an."
+      "h": "d55917223d36",
+      "t": "**Vorhandene OmniGraffle-Zeichnungen kommen nicht mit.** Excalidraw kann keine OmniGraffle-Dateien öffnen, und ein exportiertes SVG kann als ein flaches, nicht bearbeitbares Bild ankommen (bei uns geschah das)."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -305,8 +305,8 @@
       "t": "**Sie können eine Linie nicht aus dem Weg ziehen.** Flussdiagramme können mit langen Umwegen enden, und Ihre einzigen Kontrollen sind DOT-Styling oder das Wechseln von Layouts."
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
-      "h": "42f8c0ba161e",
-      "t": "**Sehr große Netzwerke können im Browser scheitern.** Ein Nutzer berichtete, dass ein großes Diagramm im Webeditor nicht funktionierte. Testen Sie daher zuerst einen Ausschnitt."
+      "h": "0aeb1cf416fb",
+      "t": "**Sehr große Netzwerke können im Browser scheitern.** Ein Nutzer meldete, ein großes Diagramm sei im Web-Editor gescheitert."
     },
     "alt:omnigraffle:app:graphviz.rev.q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -397,8 +397,8 @@
       "t": "Kann OmniGraffle-Dateien nicht öffnen"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "26dc4727d649",
-      "t": "SVG öffnet sich als ein flaches Bild"
+      "h": "2055b6e8c2d9",
+      "t": "SVG kann sich als ein flaches Bild öffnen"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",

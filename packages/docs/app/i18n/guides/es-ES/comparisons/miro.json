@@ -29,16 +29,16 @@
       "t": "**La gente puede votar donde están las ideas.** Miro enumera la votación y un temporizador desde Starter. Puedes dar a todos unos minutos para elegir qué sugerencias debatir."
     },
     "alt:miro:orig.rev.bad[0]": {
-      "h": "7d7c2f03581b",
-      "t": "**Invitar a un compañero puede subir tu factura.** Miro cobra por los asientos de miembro en los planes de pago. Comprueba si un enlace de visitante basta antes de añadir un cliente a tu equipo."
+      "h": "b534d1b8f60d",
+      "t": "**Invitar a un miembro del equipo puede aumentar tu factura.** Miro cobra por los puestos de miembro en los planes de pago, incluso cuando un enlace para visitantes bastaría para un cliente."
     },
     "alt:miro:orig.rev.bad[1]": {
       "h": "593474d22db4",
       "t": "**Encontrar una idea vieja puede llevar más.** Un usuario de Miro dice que tarda más en encontrar el dibujo de un compañero en el tablero que en encontrar texto en un documento."
     },
     "alt:miro:orig.rev.bad[2]": {
-      "h": "ed901ea00f94",
-      "t": "**Los visitantes solo pueden mirar en Free.** Miro enumera la edición de visitantes desde Starter. Comprueba tu plan antes de invitar clientes a añadir ideas a un tablero."
+      "h": "2642a9f14a47",
+      "t": "**Los visitantes solo pueden mirar en Free.** Miro enumera la edición para visitantes desde Starter en adelante, por lo que los clientes no pueden añadir ideas a un tablero en el plan gratuito."
     },
     "alt:miro:orig.rev.q[0].text": {
       "h": "1453930b6b09",
@@ -169,8 +169,8 @@
       "t": "**Dirigirás el taller tú.** El plan gratuito de Excalidraw no enumera votación ni temporizador, así que cuentas las manos y vigilas el reloj."
     },
     "alt:miro:app:excalidraw.rev.bad[1]": {
-      "h": "d00946a3d2c7",
-      "t": "**Guarda un archivo por tablero.** Excalidraw gratuito guarda un dibujo en el navegador, y borrar sus datos puede borrarlo. Excalidraw enumera las carpetas en línea bajo Plus."
+      "h": "226fcad381ee",
+      "t": "**Excalidraw gratuito conserva solo un dibujo en el navegador.** Borrar los datos del navegador puede eliminarlo; Excalidraw enumera las carpetas en línea en Plus."
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
       "h": "312da7966dae",

@@ -397,8 +397,8 @@
       "t": "para trabalhar no terminal com os modelos do Google"
     },
     "orig:claude-code:perf.summary": {
-      "h": "c56e173c146f",
-      "t": "Claude Code e Codex CLI pareceram empatados ao ler projetos inteiros, e os dois foram mais rápidos que o OpenCode nisso. As buscas ficaram próximas nos três. Respostas roteirizadas deixam de fora o tempo de raciocínio de um modelo real."
+      "h": "d04d0e92fcee",
+      "t": "O Claude Code e o Codex CLI pareceram iguais na leitura e edição de muitos arquivos, e ambos foram mais rápidos do que o OpenCode nisso. As buscas ficaram próximas nos três. Respostas roteirizadas omitem o tempo de reflexão de um modelo real."
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -613,8 +613,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "751bf1269150",
-      "t": "**Claude Code e Codex CLI pareceram empatados ao ler projetos inteiros, e os dois foram mais rápidos que o OpenCode nisso.** As buscas ficaram próximas nos três. Respostas roteirizadas deixam de fora o tempo de raciocínio de um modelo real."
+      "h": "a81873676f01",
+      "t": "**O Claude Code e o Codex CLI pareceram iguais na leitura e edição de muitos arquivos, e ambos foram mais rápidos do que o OpenCode nisso.** As buscas ficaram próximas nos três. Respostas roteirizadas omitem o tempo de reflexão de um modelo real."
     },
     "cmp:claude-code:trial.method": {
       "h": "2f46078e5005",

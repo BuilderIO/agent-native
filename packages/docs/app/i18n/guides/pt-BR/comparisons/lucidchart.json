@@ -397,8 +397,8 @@
       "t": "**Esquemas grandes ficam cheios.** Usuários dizem que é difícil navegar por muitas tabelas e que a barra lateral esquerda fica desorganizada."
     },
     "alt:lucidchart:app:drawdb.rev.bad[2]": {
-      "h": "2e58a4406f59",
-      "t": "**Confira se há views faltando após a importação.** O drawDB pode importar as tabelas e deixar a view de fora sem aviso. Um usuário de SQLite relatou o mesmo."
+      "h": "c84d2e4df000",
+      "t": "**Importações SQL podem descartar views sem aviso.** O drawDB pode importar as tabelas e omitir a view (o nosso fez isso no PostgreSQL, e um usuário de SQLite relatou o mesmo)."
     },
     "alt:lucidchart:app:drawdb.rev.q[0].text": {
       "h": "e16782555c1c",
@@ -597,8 +597,8 @@
       "t": "Lê arquivos SQL"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "19f55dde8d98",
-      "t": "A **exportação SQL do Lucidchart omite relacionamentos**, então guarde o diagrama para religar as tabelas. Abrimos 5 de 10 arquivos SQL publicados de bancos de amostra aqui (apenas abertura). Os outros cinco pararam com um erro de sintaxe, frequentemente em instruções além de CREATE TABLE. Nenhuma exportação SQL feita pelo Lucidchart foi testada. Confira também se há views faltando. A view de um arquivo PostgreSQL foi deixada de fora após a importação."
+      "h": "0d4c8899ae9e",
+      "t": "A **exportação SQL do Lucidchart omite relacionamentos**, então as tabelas chegam desconectadas. Abrimos 5 de 10 arquivos SQL publicados de banco de dados de exemplo aqui (apenas abertura); os outros cinco pararam com um erro de sintaxe, muitas vezes em instruções além de CREATE TABLE. Nenhuma exportação SQL feita pelo Lucidchart foi testada, e a view de um arquivo PostgreSQL foi omitida depois da importação."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -661,8 +661,8 @@
       "t": "Desfazer movimentos"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "cc82b211b3bf",
-      "t": "**Confira como você vai enviar os diagramas de volta.** O Lucidchart oferece exportação para Visio nos planos pagos. No draw.io, essa exportação exige a edição Atlassian."
+      "h": "5e78f5cda50c",
+      "t": "**A exportação para Visio fica nos planos pagos.** O Lucidchart a oferece nos planos pagos, e no draw.io ela exige a edição Atlassian."
     },
     "cmp:lucidchart:takeaway": {
       "h": "9308646866c9",

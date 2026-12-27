@@ -95,13 +95,14 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       good: "EffectCraft covers much more than titles, with track mattes, motion blur, tracking, keying and 3D cameras. **Its command-line tool can export a title with a transparent background**, ready to lay over footage in your video editor.",
       bad: "**EffectCraft’s makers call it an alpha and don’t recommend it for paid client work yet.** It can’t run After Effects plug-ins or load .ffx presets, so a look built on a paid plug-in or a preset pack needs rebuilding. Long renders also need a lot of memory.",
       slides: [
-        clipSlide(effectcraftIntro),
         {
           src: "/store-preview/guides/after-effects/effectcraft-graph.webp?v=e81e04fa06",
           width: 1440,
           height: 900,
           alt: "EffectCraft showing the Signal Sweep animation with the Speed graph and velocity handles open below the timeline",
+          caption: "The Speed graph open below the timeline.",
         },
+        clipSlide(effectcraftIntro),
         clipSlide(effectcraftGraph),
       ],
       review: {

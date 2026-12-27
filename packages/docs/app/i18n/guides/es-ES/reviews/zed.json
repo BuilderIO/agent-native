@@ -117,8 +117,8 @@
       "t": "Qué puedes conservar"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "271cf4dc5b7e",
-      "t": "**Tus archivos de proyecto siguen siendo utilizables en Zed.** Una pequeña edición vuelve limpia, aparte de un archivo que ganó un salto de línea final."
+      "h": "036591c627bb",
+      "t": "**Tus archivos de proyecto siguen siendo utilizables en Zed.** Nuestras ediciones coincidieron con los originales casi byte a byte; un archivo ganó un salto de línea final."
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",

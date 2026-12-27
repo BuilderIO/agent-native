@@ -41,8 +41,8 @@
       "t": "**桌面应用要花钱。** Microsoft 365 Personal 每月 $9.99。你也可以免费使用网页版 Excel。"
     },
     "alt:excel:orig.rev.bad[2]": {
-      "h": "8e6a235714a2",
-      "t": "**在 Mac 上要留意 Windows 宏。** 一位 Excel 用户说，一个在 Windows 上能跑的工作簿，在 Mac 上打开后宏没有运行，也没有任何报错。"
+      "h": "1d5aadfa54e3",
+      "t": "**宏在 Mac 上可能无声失效。** 一位 Excel 用户称，一个在 Windows 上运行正常的工作簿在 Mac 上打开时没有运行宏，也没有显示错误。"
     },
     "alt:excel:orig.rev.q[0].text": {
       "h": "0d2c445c4069",
@@ -101,8 +101,8 @@
       "t": "**它不那么急着把内容变成日期。** 在我们的测试中，零件号 1-2 在 Calc 里仍是文本。Excel for Mac 和 GenOffice Sheets 则把它当成了日期。"
     },
     "alt:excel:app:libreoffice.rev.bad[0]": {
-      "h": "abd76588c6a2",
-      "t": "**保留原文件，并在 Excel 中检查副本。**大多数工作簿在两个应用之间往返后，编辑内容和版式无法同时保留。"
+      "h": "6e66719c94e0",
+      "t": "**20 份工作簿中只有七份**保留了我们的编辑，且在 Calc 和 Excel 中看起来都正确。"
     },
     "alt:excel:app:libreoffice.rev.bad[1]": {
       "h": "e3c19b2ce735",
@@ -145,8 +145,8 @@
       "t": "LibreOffice Calc 真的能运行 Excel 宏吗？"
     },
     "alt:excel:app:libreoffice.rev.qa[1].a": {
-      "h": "8ac0d7a6a5ea",
-      "t": "**有些可以。**LibreOffice 表示它支持部分 Excel 宏语言，哪些内容可以运行取决于您的安全设置。\n\n在一个由脚本修改并保存到 LibreOffice 的工作簿中，宏仍然存在，但 LibreOffice 重写了文件中存放宏的部分。请保留原文件，因为我们尚未检查这些宏能否在 Excel 中继续运行。"
+      "h": "a24300dd90d1",
+      "t": "**有些可以。** LibreOffice 表示它支持部分 Excel 宏语言，具体能运行什么取决于你的安全设置。\n\n在脚本于 LibreOffice 中修改并保存的那一份工作簿中，宏仍然存在，但 LibreOffice 重写了文件的该部分。我们尚未检查它们在 Excel 中是否仍能运行。"
     },
     "alt:excel:app:libreoffice.rev.qa[1].sources[0]": {
       "h": "b7a72b8b24d8",
@@ -233,8 +233,8 @@
       "t": "**缺什么就能补什么。** 选一个现成的模组，或者描述你想要的改动，让智能体帮你做出来。"
     },
     "alt:excel:app:gridcraft.rev.bad[0]": {
-      "h": "7fa84a2923b4",
-      "t": "**请在 Excel 中检查图片和数据透视表字段。**20 个工作簿都保留了我们的编辑内容，但只有 6 个在两个应用中的显示都正常。有位用户打开包含图片的工作簿时看到了修复提示。"
+      "h": "6d29e59d51da",
+      "t": "20 份工作簿都保留了我们的编辑，但**只有六份在两款应用中看起来都正确**。一位用户看到含图片的工作簿弹出了修复提示。"
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
       "h": "616b88f02b0c",
@@ -285,8 +285,8 @@
       "t": "我的字体会出现在 GridCraft 里吗？"
     },
     "alt:excel:app:gridcraft.rev.qa[0].a": {
-      "h": "61cc8953b766",
-      "t": "可能还不会。Windows 和 Linux 上的用户说，不管装了多少字体，字体列表里只有一小部分常用字体。如果你的工作簿用的是公司字体，先试一份副本。"
+      "h": "804f079841e1",
+      "t": "现在可能还不行。Windows 和 Linux 用户称字体列表只显示一小套常用字体，不管他们安装了多少字体。"
     },
     "alt:excel:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "43c4e94b4507",
@@ -305,8 +305,8 @@
       "t": "GridCraft 会保留我文件里的宏吗？"
     },
     "alt:excel:app:gridcraft.rev.qa[1].a": {
-      "h": "c150c94f1dfa",
-      "t": "**请保留原工作簿。**网页版编辑器将我们的计算器保存为 .xlsx 文件时，宏没有保留下来。\n\n命令行工具保留了可编辑文件中的宏，但无法处理受保护的工作表。我们没有检查桌面窗口，也没有在 Excel 中运行保存后的宏。"
+      "h": "ba89a22ceb7d",
+      "t": "网页编辑器将我们的计算器保存为 .xlsx 文件，**去除了其中的宏**。\n\n命令行工具在我们能编辑的文件中保留了宏，但拒绝处理受保护的工作表。我们没有检查桌面窗口，也没有在 Excel 中运行保存下来的宏。"
     },
     "alt:excel:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -317,8 +317,8 @@
       "t": "哪些 Excel 功能在 GridCraft 保存后保不住？"
     },
     "alt:excel:app:gridcraft.rev.qa[2].a": {
-      "h": "dc64e87bed46",
-      "t": "**如果使用切片器或时间线，请先复制一份再操作。**GridCraft 保存文件时会移除这两项。它还可能移除部分色阶、图标集、数据条设置和图表设置。\n\n有些文件会保留 Power Pivot 数据，但您无法在 GridCraft 中编辑或刷新这些数据。"
+      "h": "c2a4f4dc7ea8",
+      "t": "**GridCraft 保存时会丢弃切片器和时间线**。它还可能丢弃部分色标、图标集、数据条设置和图表设置。\n\n某些文件会保留其 Power Pivot 数据，但在 GridCraft 中无法编辑或刷新这些数据。"
     },
     "alt:excel:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "021f8f355112",
@@ -349,8 +349,8 @@
       "t": "在 GenOffice Sheets 中打开的销量仪表板，包含图表和数据条"
     },
     "alt:excel:app:genoffice.rev.intro": {
-      "h": "aec7bb76a941",
-      "t": "GenOffice Sheets 把熟悉的 Excel 布局和 AI 助手配在一起。它才出来几个月，所以请留好备份。"
+      "h": "0c3b56e8f2e0",
+      "t": "GenOffice Sheets 将熟悉的 Excel 布局与 AI 助手相结合。它发布至今只有几个月。"
     },
     "alt:excel:app:genoffice.rev.good[0]": {
       "h": "fd9db1234f11",
@@ -361,8 +361,8 @@
       "t": "**它对待 CSV 文件里的代码很谨慎。** 1-2 保持原样，00123 也保留了开头的零。但手动输入不一样：1-2 会变成日期，00123 会丢掉开头的零。"
     },
     "alt:excel:app:genoffice.rev.bad[0]": {
-      "h": "5714e362f128",
-      "t": "**在 Excel 中检查副本。** 大多数保存的副本在 Excel 中看起来正确，不过在 GenOffice Sheets 本身中看起来正确的还不到一半。"
+      "h": "1342fd87ad41",
+      "t": "大多数保存的副本回到 Excel 中看起来正确，但**在 GenOffice Sheets 自身中看起来正确的不到一半**。"
     },
     "alt:excel:app:genoffice.rev.bad[1]": {
       "h": "84e51c22b020",
@@ -565,8 +565,8 @@
       "t": "Microsoft Excel 中打开的 Microsoft Project Planner 模板"
     },
     "orig:excel:perf.summary": {
-      "h": "db43eeb5f8e6",
-      "t": "**GridCraft 和 Calc 把大排序的等待从 Excel 里将近十秒砍到了三秒以内。** Calc 重算和筛选也是最快的。\n\nExcel 保存工作簿和刷新数据透视表最快。"
+      "h": "df7001cf8c6e",
+      "t": "**GridCraft 和 Calc 对大型工作簿的排序远比 Excel 快。** Calc 的重算和筛选也是最快的。\n\n保存工作簿和刷新数据透视表最快的是 Excel。"
     },
     "orig:excel:perf.scope": {
       "h": "4f06e3783db3",
@@ -613,8 +613,8 @@
       "t": "Excel 工作簿显示效果会一样吗？"
     },
     "orig:excel:st:project-planner.body": {
-      "h": "698fd15d8c7e",
-      "t": "**检查最依赖格式的工作簿。**在 Microsoft 的 Project Planner 模板中，Calc 保留了进度条，但把带条纹的部分填满了。\n\nGenOffice Sheets 保留了数字，却丢失了所有进度条，时间段选择器也变成了黑色。用它的命令行工具保存的大多数副本在 Excel 中看起来都正常，因此在确认格式丢失前，请先在 Excel 中重新打开文件。"
+      "h": "089d2e505aad",
+      "t": "**进度条可能发生变化或消失。** 在微软的 Project Planner 中，Calc 保留了进度条，但把条纹样式都填成了实色。\n\nGenOffice Sheets 保留了数字，却丢失了所有条形图，期间选择器变黑。用其命令行工具保存的大多数副本在 Excel 中看起来正确。"
     },
     "orig:excel:st:project-planner.img[0].alt": {
       "h": "bd913c8b50ae",
@@ -653,8 +653,8 @@
       "t": "还能创建数据透视表吗？"
     },
     "orig:excel:st:pivottable-totals.body": {
-      "h": "3dcbe6ea5210",
-      "t": "**GridCraft 在 Mac 上与 Excel 按地区和月份汇总的销售额总计一致。** 图片显示的是 Get 安装的网页编辑器。\n\nExcel 自动对日期进行了分组。在 GridCraft 中，将日期移到 Columns 中，然后选择 Group by Months。\n\n**分享前请重新打开副本。** 我们在 Mac 上创建的 PivotTable 在 Excel 中保留了数字，但丢失了美元符号。\n\nCalc 刷新了我们的 PivotTable。12 月 22 日，GenOffice Sheets 拒绝刷新它，因为那个包含 120,000 行数据的工作簿太大，无法完整加载。Univer 的免费 Quick pivot 模组可以生成一次性汇总。"
+      "h": "19d19257727c",
+      "t": "**在 Mac 上，GridCraft 按地区和月份汇总的销售额与 Excel 一致。** 图片显示的是 Get 所安装的网页编辑器。\n\nExcel 会自动对日期分组。在 GridCraft 中，将日期移到 Columns，并选择 Group by Months。\n\n我们的 Mac 数据透视表在 Excel 中保留了数字，但**丢失了美元符号**。\n\nCalc 刷新了我们的数据透视表。12月22日，GenOffice Sheets 拒绝刷新它，因为这份有 120,000 行的工作簿太大，无法完整加载。\n\nUniver 的免费 Quick pivot 模组可以生成一次性汇总。"
     },
     "orig:excel:st:pivottable-totals.img[0].alt": {
       "h": "0503b3f38118",
@@ -869,8 +869,8 @@
       "t": "Excel 最好的免费替代应用是哪个？"
     },
     "cmp:excel:qa[0][1]": {
-      "h": "cb9d6a141f8a",
-      "t": "**LibreOffice Calc 涵盖的 Excel 功能最多**，而 GridCraft 看起来和用起来最像 Excel。如果你来回发送工作簿，先在 Excel 中检查一份保存的副本。"
+      "h": "dfb7247a0b7c",
+      "t": "**LibreOffice Calc 涵盖的 Excel 功能最多**，而 GridCraft 在外观和操作上与 Excel 最相似。我们试用的三款编辑器中，每一款都不到一半的工作簿同时保留了我们的编辑并在两款应用中看起来正确。"
     },
     "cmp:excel:qa[0][2]": {
       "h": "27c882d05cdd",
@@ -881,8 +881,8 @@
       "t": "我能保留我的 Excel 宏吗？"
     },
     "cmp:excel:qa[1][1]": {
-      "h": "7048489b0028",
-      "t": "**如果你依赖宏，就保留原工作簿。** LibreOffice Calc 能运行一些 Excel 宏，而 GenOffice Sheets 和 GridCraft 不能运行它们（不过我们的检查中保存的副本保留了宏代码）。"
+      "h": "a2c63a6ef9c8",
+      "t": "**Calc 可以运行部分 Excel 宏。** GenOffice Sheets 和 GridCraft 则不能。\n\n两款命令行工具都在其保存的 .xlsm 文件中保留了宏代码。GridCraft 的网页编辑器将我们的计算器保存为 .xlsx，并去除了其中的宏。"
     },
     "cmp:excel:qa[1][2]": {
       "h": "48640bc5c6d2",
@@ -917,8 +917,8 @@
       "t": "我能把文件发回给用 Excel 的人吗？"
     },
     "cmp:excel:qa[4][1]": {
-      "h": "389a1ca98428",
-      "t": "**发送前请在 Excel 中检查副本。** 表格显示了有多少副本既保留了我们的修改，又在两款应用中看起来正确。这些副本来自 GridCraft 的网页版、Calc 中的脚本以及 GenOffice Sheets 的命令行工具。在 Linux 速度测试中，我们使用 GenOffice Sheets 的窗口保存了另一个工作簿。Univer 将导出为 Excel 列为付费功能。"
+      "h": "fb39436f8e69",
+      "t": "**已保存的文件在 Excel 中打开时布局可能不同。** 表格统计的是保留了我们的编辑且在两款应用中看起来都正确的副本数。\n\n这些副本来自 GridCraft 的网页版、Calc 中的一个脚本以及 GenOffice Sheets 的命令行工具。我们在 Linux 速度测试中使用 GenOffice Sheets 的窗口保存了另一份工作簿。\n\nUniver 将 Excel 导出列为付费功能。"
     },
     "cmp:excel:qa[4][2]": {
       "h": "b5c5a862d815",
@@ -1009,8 +1009,8 @@
       "t": "我们还测了启动每个应用和打开工作簿，但这些时间不计入评分，因为每个应用按自己的窗口大小打开。其余五项所有窗口大小都一样。12 月 23 日之前，打开时间是计入评分的。去掉它们后，Excel 从 63.9 变为 58.4，GridCraft 从 34.3 变为 29.0，LibreOffice Calc 从 75.7 变为 77.0。没有任何等级改变。"
     },
     "alt:excel:compat.table.takeaway": {
-      "h": "6103a1ac5e86",
-      "t": "**发送前先在 Excel 中检查保存的副本**，因为即使改一格也会重新保存整个工作簿。"
+      "h": "7c470c257162",
+      "t": "**即使只修改一个单元格，也会重新保存整个工作簿。** 其他位置的布局可能随之改变。"
     },
     "orig:excel:slides[1].alt": {
       "h": "2de4cbce5949",

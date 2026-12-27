@@ -29,8 +29,8 @@
       "t": "连接 Google 账号后，应用即可访问您的日历。如果这是公司或学校账号，请先征求他们的同意，因为他们可以屏蔽外部应用，也可能对谁能查看您的会议作出规定。"
     },
     "rev:calendar:snag": {
-      "h": "a066593aaf8e",
-      "t": "如果你的日程中有重复会议，请手边留着 Google Calendar。Agent-Native Calendar **会拒绝包含重复事件的日历文件**，并转而让你使用 Google Calendar。"
+      "h": "2afbed936cda",
+      "t": "如果你每周有重复会议，请保留 Google Calendar。Agent-Native Calendar **拒绝了我们试过的全部 4 个重复日程文件**，并让我们改用 Google Calendar 导入。"
     },
     "rev:calendar:comparison": {
       "h": "5697d03daef4",
@@ -69,8 +69,8 @@
       "t": "**Google 的应用仍可与它同时使用。**您可以在手机上保留 Google Calendar，并开启通知接收提醒。"
     },
     "rev:calendar:v.bad[0]": {
-      "h": "09ff9c869025",
-      "t": "**目前是免费 Alpha 版。**请用您不介意丢失的活动进行测试。"
+      "h": "9cf2a613430c",
+      "t": "**它是一个免费的 alpha 版本。** 这里还没有实测双向 Google 同步和预订页面。"
     },
     "rev:calendar:v.bad[1]": {
       "h": "fff168e57b37",
@@ -297,8 +297,8 @@
       "t": "未评级"
     },
     "gr:reviews/calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "Google 发布的公告无法说明我们检查的每个月中，哪些更新已上线到网页版 Calendar。"
+      "h": "293c25568143",
+      "t": "我们确认 Google Calendar 网页版在 7 个月里有更新。Google 的公告没有说明每次推送具体何时全部完成。"
     },
     "gr:reviews/calendar:Google Calendar:Development.st": {
       "h": "5f1009f86533",
@@ -357,8 +357,8 @@
       "t": "4 个样例文件中有 0 个"
     },
     "rev:calendar:compat.table.row[3].c[1]": {
-      "h": "962b3f9e3e5d",
-      "t": "Agent-Native Calendar **会拒绝包含重复事件的文件**，并让你改去 Google Calendar 中导入。"
+      "h": "4a2746f4154e",
+      "t": "Agent-Native Calendar **拒绝了我们试过的全部 4 个重复日程文件**，并让我们改到 Google Calendar 里导入。"
     },
     "rev:calendar:story:shortcuts-and-booking-links.heading": {
       "h": "f68ee15ec914",

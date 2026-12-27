@@ -678,6 +678,29 @@
       }
     }
   },
+  "manus": {
+    "label": "Skill files that matched exactly",
+    "total": 10,
+    "passed": {},
+    "separate": {
+      "OpenClaw": {
+        "method": "open",
+        "sampleLabel": "skill files, opening only",
+        "passed": 8,
+        "total": 10,
+        "label": "Skill files that matched exactly",
+        "detail": "OpenClaw 2026.12.21 read all 10 of Anthropic’s SKILL.md files on a Mac. Eight matched exactly. In the descriptions for academy-guide and discernment-nudge, OpenClaw omitted the final line break. All instructions were intact. We didn’t run the skills or transfer chats from Manus."
+      },
+      "Hermes Agent": {
+        "method": "open",
+        "sampleLabel": "skill files, opening only",
+        "passed": 10,
+        "total": 10,
+        "label": "Skill files that matched exactly",
+        "detail": "Hermes Agent 0.23.5 read all 10 of Anthropic’s SKILL.md files on a Mac. Every name, description and full file matched exactly. We didn’t run the skills or transfer chats from Manus."
+      }
+    }
+  },
   "chatgpt": {
     "label": "ChatGPT conversations imported",
     "total": 10,
@@ -899,6 +922,13 @@
     "total": 10,
     "passed": {},
     "separate": {
+      "Cursor": {
+        "method": "save",
+        "passed": 10,
+        "total": 10,
+        "label": "Projects that kept the edit with no other byte changes",
+        "detail": "We opened each of the 10 npm project folders directly in Cursor (Grok Build 3.36.4) on a Mac without signing in. We added “Example” at the start of each package.json description and saved. All 10 edits matched exactly, and the other 64 files were unchanged."
+      },
       "Zed": {
         "method": "save",
         "passed": 9,

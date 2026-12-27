@@ -21,8 +21,8 @@
       "t": "**L'uBlock Origin d'origine ne fonctionne plus.** Chrome supprime uniquement les publicités les plus intrusives, donc pour le reste, vous avez besoin d'un type de bloqueur plus récent et plus limité."
     },
     "alt:google-chrome:orig.slides[0].alt": {
-      "h": "e9cbf3c155aa",
-      "t": "Google Chrome avec cinq onglets en haut, trois d'entre eux dans un groupe d'onglets bleu Voyage d'hiver, montrant un article inventé du Larkhollow Journal avec une photo d'un phare côtier"
+      "h": "2957cef5e71a",
+      "t": "Google Chrome avec deux pages NASA côte à côte, le delta du fleuve Zambèze à côté d’une vue aérienne du delta de la Lena"
     },
     "alt:google-chrome:orig.rev.intro": {
       "h": "8faca5ee22f0",
@@ -141,20 +141,16 @@
       "t": "**Brave a sa propre synchronisation.** Si vous voulez que vos onglets soient sur votre téléphone, vous aurez également besoin de Brave. Une personne déclare également avoir vu plus de contrôles indiquant qu’elle est humaine."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
+      "h": "24924880501c",
+      "t": "Brave avec le panneau Shields ouvert sur la page locale du Larkhollow Journal, affichant les Shields activés et les 0 trackers, les publicités et bien plus bloqués."
+    },
+    "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
       "t": "Brave avec cinq onglets dans la barre latérale gauche, montrant un magazine inventé appelé Larkhollow Journal avec des photos d'un lac, d'un sommet de montagne et d'un phare côtier."
     },
-    "alt:google-chrome:app:brave.slides[1].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Une page de notes de pique-nique Harbor composée dans Brave. La page défile au-delà des cartes colorées, fait une pause, puis revient vers le haut."
-    },
-    "alt:google-chrome:app:brave.slides[1].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Une page de notes de pique-nique Harbor composée dans Brave. La page défile au-delà des cartes colorées, fait une pause, puis revient vers le haut."
-    },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "24924880501c",
-      "t": "Brave avec le panneau Shields ouvert sur la page locale du Larkhollow Journal, affichant les Shields activés et les 0 trackers, les publicités et bien plus bloqués."
+      "h": "77c9ffa1c576",
+      "t": "Une page de notes de pique-nique Harbor composée dans Brave. La page défile au-delà des cartes colorées, fait une pause, puis revient vers le haut."
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -185,8 +181,8 @@
       "t": "**Certains sites demandent des contrôles supplémentaires.** Une personne affirme que les sites qu'elle visitait sans problème ont commencé à lui demander de prouver qu'elle était humaine."
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "988d5ed2e1a5",
-      "t": "**Vérifiez vos mots de passe enregistrés avant de changer.** Gardez Chrome disponible jusqu'à ce que vous puissiez vous connecter aux sites dont vous avez besoin depuis Brave."
+      "h": "9cac81773b86",
+      "t": "**Les mots de passe enregistrés ne passent pas de Chrome à Brave.** Gardez Chrome disponible jusqu’à ce que vous puissiez vous connecter aux sites dont vous avez besoin depuis Brave."
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",
@@ -273,8 +269,8 @@
       "t": "**Chaque projet possède son propre ensemble d'onglets.** Vous pouvez afficher jusqu'à quatre pages dans une seule fenêtre ou consulter un lien sans perdre votre place."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "098ab001d359",
-      "t": "**Vérifiez d’abord vos extensions et vos sites de streaming.** Zen nécessite des modules complémentaires Firefox et n’a pas d’application mobile. Le streaming posait problème dans la version que nous avons examinée. Zen indique que la version 1.28b corrige la lecture des vidéos protégées."
+      "h": "4f6b46a15eab",
+      "t": "**Zen requiert des modules Firefox plutôt que des extensions Chrome, et n’a pas d’application mobile.** La diffusion en continu rencontrait des problèmes dans la version que nous avons examinée. Zen indique qu’une version ultérieure corrige la vidéo protégée."
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -313,8 +309,8 @@
       "t": "**Vous pouvez consulter un lien sans perdre votre place.** Un coup d'œil l'ouvre sur la page sur laquelle vous vous trouvez. Fermez-le ou conservez-le sous forme d'onglet. Jusqu'à quatre pages peuvent également être placées côte à côte."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "33df6f3de8a5",
-      "t": "**Vérifiez vos sites de streaming après la mise à jour.** Zen indique que la version 1.28b a corrigé les vidéos et la musique protégées qui ne pouvaient pas être lues. Nous avons examiné 1.27.1b et n’avons pas testé le correctif."
+      "h": "ffc2afcea0cc",
+      "t": "**La vidéo et la musique protégées ne se lisaient pas dans la version que nous avons examinée.** Zen indique qu’une version ultérieure corrige le problème, même si nous n’avons pas testé le correctif."
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -449,8 +445,8 @@
       "t": "Les étapes de Google pour exporter les mots de passe"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "b0e74f03dda3",
-      "t": "**Brave, Zen et Firefox importent les favoris de Chrome.** Vérifiez donc d’abord vos extensions et vos mots de passe."
+      "h": "8452f4c8a55a",
+      "t": "**Brave, Zen et Firefox importent les favoris Chrome.** Les extensions et les mots de passe ne les accompagnent pas."
     },
     "alt:google-chrome:compat.table.caption": {
       "h": "08c088797943",
@@ -561,8 +557,8 @@
       "t": "Brave reprend la plupart des fonctions de Chrome et ajoute le blocage que Chrome ne propose pas. **Ce qu’il ne peut pas reprendre, c’est le compte Google.**\n\nZen est un navigateur d’un autre genre : il excelle dans l’organisation des onglets, mais n’a pas d’application mobile. Firefox propose les modules complémentaires et la synchronisation de Mozilla, avec une interface différente."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "dcce3998f39e",
-      "t": "**Restez sur Chrome** si vos mots de passe, votre téléphone et votre travail passent tous par un compte Google, ou si votre employeur gère votre navigateur.\n\nPassez à Brave si vous voulez surtout vous débarrasser des publicités. **Il installe des extensions depuis le Chrome Web Store**, et vous pouvez garder Chrome installé pendant que vous vérifiez les sites dont vous dépendez.\n\nPassez à Zen si votre principal problème est le trop grand nombre d’onglets et que vous travaillez principalement sur ordinateur. Si vous regardez des vidéos en streaming dans votre navigateur, vérifiez d’abord vos services avec la version 1.28b ou ultérieure."
+      "h": "71d55a84afb1",
+      "t": "**Restez avec Chrome** si vos mots de passe, votre téléphone et votre travail passent tous par un compte Google, ou si un employeur gère votre navigateur.\n\nPassez à Brave si vous voulez surtout supprimer les publicités. **Il installe des extensions depuis le Chrome Web Store**, et vous pouvez garder Chrome installé pendant que vous vérifiez les sites dont vous dépendez.\n\nPassez à Zen si votre vrai problème est le trop grand nombre d’onglets et si vous travaillez principalement sur un ordinateur. La vidéo et la musique protégées ne se lisaient pas dans la version que nous avons examinée, même si Zen indique qu’une version ultérieure corrige le problème."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -847,6 +843,22 @@
     "gr:alternatives/google-chrome:Zen:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
+    },
+    "alt:google-chrome:orig.slides[2].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome avec cinq onglets en haut, trois d'entre eux dans un groupe d'onglets bleu Voyage d'hiver, montrant un article inventé du Larkhollow Journal avec une photo d'un phare côtier"
+    },
+    "alt:google-chrome:app:brave.slides[2].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "Une page de notes de pique-nique Harbor composée dans Brave. La page défile au-delà des cartes colorées, fait une pause, puis revient vers le haut."
+    },
+    "orig:google-chrome:win.alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome avec cinq onglets en haut, trois d'entre eux dans un groupe d'onglets bleu Voyage d'hiver, montrant un article inventé du Larkhollow Journal avec une photo d'un phare côtier"
+    },
+    "alt:google-chrome:orig.slides[1].alt": {
+      "h": "3bd08af3bb3b",
+      "t": "Google Chrome avec des onglets le long de la barre latérale gauche, affichant la page NASA Earth Observatory"
     }
   }
 }

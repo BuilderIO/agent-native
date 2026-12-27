@@ -85,8 +85,8 @@
       "t": "**Se você conhece o Painter, as ideias se transferem.** Você trabalha com camadas e máscaras, e um gerador pode adicionar desgaste ao longo das bordas de um modelo."
     },
     "alt:substance-3d-painter:app:texturecraft.bad": {
-      "h": "d2d7dcdd66b3",
-      "t": "**É uma versão inicial.** Seus fabricantes o chamam de alfa e dizem que o formato do projeto pode mudar. Guarde uma cópia separada das suas texturas prontas."
+      "h": "c5d0bdc3f79a",
+      "t": "**É uma versão inicial.** Seus fabricantes o chamam de alfa e dizem que o formato do projeto pode mudar, então projetos salvos não têm garantia de continuar legíveis."
     },
     "alt:substance-3d-painter:app:texturecraft.slides[0].alt": {
       "h": "41cca8e36994",
@@ -117,8 +117,8 @@
       "t": "**Experimente File > New Project se um arquivo OBJ não abrir direto.** Isso funcionou quando abrir um modelo direto falhou."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
-      "h": "a9855e976d14",
-      "t": "**Reserve espaço para arquivos grandes.** Um usuário relatou que um projeto do TextureCraft com quatro ladrilhos de textura grandes e algumas camadas ocupou mais de 1 GB."
+      "h": "3f9400890478",
+      "t": "**Arquivos de projeto podem passar de 1 GB.** Um usuário relatou que um projeto do TextureCraft com quatro grandes blocos de textura e algumas camadas passou de 1 GB."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.q[0].text": {
       "h": "f413b47801d5",
@@ -317,8 +317,8 @@
       "t": "Posso continuar trabalhando nos meus projetos do Painter?"
     },
     "alt:substance-3d-painter:compat.body": {
-      "h": "1c92a9ebdb54",
-      "t": "**Continue exportando texturas conforme avança** com o TextureCraft, e guarde uma cópia separada do trabalho pronto enquanto seu formato ainda pode mudar. Guarde o SPP e uma cópia do Painter."
+      "h": "db862d159d3f",
+      "t": "**O formato próprio de projeto do TextureCraft ainda não é final.** Seus fabricantes o chamam de alfa, e nenhuma dessas alternativas consegue abrir um projeto SPP."
     },
     "alt:substance-3d-painter:compat.evidence": {
       "h": "4ff818425c5c",
@@ -441,8 +441,8 @@
       "t": "**O TextureCraft lista a maioria das ferramentas diárias de um pintor.** O ArmorPaint tem o básico, de máscaras a baking e exportações para jogos. O Material Maker permite construir um padrão repetido e pintar com ele no mesmo app."
     },
     "cmp:substance-3d-painter:takeaway": {
-      "h": "692fc5480a5d",
-      "t": "**Continue com o Substance 3D Painter se você compartilha projetos com uma equipe** ou tem projetos antigos para finalizar. Nenhuma dessas alternativas abriu nossos projetos SPP.\n\n**Experimente o TextureCraft para usar camadas e máscaras familiares** em novos objetos, se você aceita trabalhar com uma versão inicial. Guarde cópias do seu trabalho, porque o formato dos arquivos ainda pode mudar.\n\n**Considere o ArmorPaint se preferir pagar uma vez só** por um aplicativo que já passou da versão 1.0, ou **escolha o Material Maker** se você gosta de criar materiais e só pinta de vez em quando."
+      "h": "d368c6e7f45c",
+      "t": "**Fique com o Substance 3D Painter se você compartilha projetos com uma equipe** ou tem projetos antigos para concluir. Nenhuma dessas alternativas abriu nossos projetos SPP.\n\n**Experimente o TextureCraft para camadas e máscaras familiares** em adereços novos se você pode conviver com uma versão inicial. Seu formato de projeto ainda está em alfa e pode mudar.\n\n**Olhe para o ArmorPaint se você prefere pagar uma vez** por um aplicativo além da 1.0, ou **escolha o Material Maker** se você gosta de montar materiais e só às vezes pinta."
     },
     "cmp:substance-3d-painter:method": {
       "h": "a5c11e40902c",
@@ -533,8 +533,8 @@
       "t": "O TextureCraft suporta pressão da caneta?"
     },
     "cmp:substance-3d-painter:qa[0][1]": {
-      "h": "bb3bf5da295e",
-      "t": "**Nos aplicativos para desktop no Mac e no Linux, mas não em navegadores para desktop**, segundo as notas de lançamento e o guia do TextureCraft. Não testamos uma caneta, então experimente a sua primeiro se a pressão for importante."
+      "h": "d62009d8fb8c",
+      "t": "**Nos aplicativos para desktop no Mac e no Linux, não em navegadores para desktop**, segundo as notas de lançamento e o guia do TextureCraft. Não testamos uma mesa digitalizadora."
     },
     "cmp:substance-3d-painter:qa[0][2]": {
       "h": "24da7b2577c3",
@@ -569,8 +569,8 @@
       "t": "Como envio um modelo pintado para alguém sem o TextureCraft?"
     },
     "cmp:substance-3d-painter:qa[3][1]": {
-      "h": "b21a2e16e646",
-      "t": "**Exporte um arquivo GLB**, que reúne o modelo e suas texturas, e depois confira-o no visualizador que será usado."
+      "h": "7b778a201f10",
+      "t": "**Exporte um arquivo GLB**, que reúne o modelo e suas texturas juntos."
     },
     "cmp:substance-3d-painter:qa[3][2]": {
       "h": "51e4acb14b28",
@@ -593,8 +593,8 @@
       "t": "Vai parecer certo no meu jogo?"
     },
     "cmp:substance-3d-painter:qa[5][1]": {
-      "h": "9c6768149b9c",
-      "t": "**Confira as configurações de textura antes de culpar a pintura.** Os mecanismos de jogo armazenam brilho e metal em canais de cores diferentes, e uma escolha errada pode deixar um objeto inteiro cromado.\n\nO TextureCraft e o Material Maker listam exportações para Unreal, Unity e Godot, e o ArmorPaint para Unreal e Unity. Confira o resultado no seu mecanismo antes de texturizar o restante."
+      "h": "61c737b90ccf",
+      "t": "**Presets de exportação combinam com o empacotamento de canais de cada mecanismo.** Mecanismos empacotam brilho e metal em canais de cor diferentes, então o preset errado pode transformar um adereço em cromo.\n\nTextureCraft e Material Maker listam exportações para Unreal, Unity e Godot, e ArmorPaint para Unreal e Unity, embora não as tenhamos testado dentro de um mecanismo de jogo."
     },
     "cmp:substance-3d-painter:qa[5][2]": {
       "h": "65ef2dabf683",

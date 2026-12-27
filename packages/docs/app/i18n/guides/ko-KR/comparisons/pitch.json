@@ -97,8 +97,8 @@
       "t": "PowerPoint 덱이 Pitch에 깔끔하게 들어올까요?"
     },
     "alt:pitch:orig.rev.qa[2].a": {
-      "h": "9909d77d1e4a",
-      "t": "**와이드스크린 덱에서도 그림을 확인하세요.** Pitch는 저희 NASA 표지 망원경 사진을 버리고 배경을 검은색에서 크림색으로 바꿨어요. Pitch는 애니메이션과 내장 영상이 건너오지 않는다고도 경고해요."
+      "h": "8b6f5384ef20",
+      "t": "**사진은 와이드스크린 덱에서도 사라질 수 있습니다.** Pitch는 저희 NASA 표지에서 망원경 사진을 삭제하고 배경을 검정에서 크림색으로 바꿨습니다. Pitch는 애니메이션과 삽입된 동영상도 넘어오지 않는다고 경고합니다."
     },
     "alt:pitch:orig.rev.qa[2].sources[0]": {
       "h": "87704a6dc0f3",
@@ -137,8 +137,8 @@
       "t": "**팀원은 파일을 차례로 주고받아요.** DeckCraft에는 아직 실시간 편집이 없지만 제작자가 작업 중이에요."
     },
     "alt:pitch:app:deckcraft.rev.bad[2]": {
-      "h": "d32ad48eba7c",
-      "t": "**알파 소프트웨어라 발표를 리허설하세요.** 공유 화면에 개인정보가 보인다는 보고가 있어요."
+      "h": "12ac8f978ae8",
+      "t": "**알파 소프트웨어이며, 비공개 메모가 공유 화면에 보였다는 보고가 있습니다.**"
     },
     "alt:pitch:app:deckcraft.rev.q[0].text": {
       "h": "a4e787752aaf",
@@ -373,8 +373,8 @@
       "t": "시도하지 않음"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "94838db90aab",
-      "t": "**옮긴 덱은 Pitch에서 열기 전에 확인하세요.** PowerPoint 파일 19개 중 12개가 DeckCraft와 PowerPoint로 돌아와도 편집이 유지된 채 올바르게 보였습니다. Pitch에서 내보낸 덱은 시도하지 않았습니다."
+      "h": "f935cc9fcaf5",
+      "t": "PowerPoint 파일 19개 중 **12개가 DeckCraft와 PowerPoint로 돌아오는 과정에서 저희 편집을 유지한 채 제대로 보였습니다**. Pitch에서 내보낸 덱은 시도하지 않았습니다."
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

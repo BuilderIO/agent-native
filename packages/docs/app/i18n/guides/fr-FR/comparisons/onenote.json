@@ -165,8 +165,8 @@
       "t": "**L’écriture manuscrite peut arriver au mauvais endroit.** Les soulignements et les surlignages peuvent se trouver environ deux lignes au-dessus de leurs mots."
     },
     "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "3c988faba7d1",
-      "t": "**Ne comptez pas sur l’export comme seule sauvegarde.** L’export a échoué et le menu File s’est figé lors de notre essai, alors gardez une autre copie."
+      "h": "1ec16dfb73eb",
+      "t": "**L'export de bloc-notes a échoué dans Agent-Native.** Le menu File s'est figé et nous n'avons pas pu exporter un bloc-notes lors de notre essai."
     },
     "alt:onenote:app:notecraft.rev.bad[2]": {
       "h": "477933db0414",

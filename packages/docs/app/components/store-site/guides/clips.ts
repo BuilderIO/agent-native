@@ -19,11 +19,11 @@ export const hexDictation: StudyClip = {
 };
 
 export const excalidrawPlan: StudyClip = {
-  src: "/store-preview/apps/excalidraw-clip.mp4?v=9d0694b9b6",
-  poster: "/store-preview/apps/excalidraw-clip.webp?v=cdcca68efa",
+  src: "/store-preview/apps/excalidraw-clip.mp4?v=be68080967",
+  poster: "/store-preview/apps/excalidraw-clip.webp?v=e8ba8a33cb",
   width: 1280,
   height: 800,
-  alt: "A launch plan in Excalidraw. The Build box is dragged to the right and back, and its arrows stay attached.",
+  alt: "A shared-link access flowchart in Excalidraw. The Has access? diamond is dragged down with all three bound arrows following, then undone back to start.",
 };
 
 export const squooshColors: StudyClip = {

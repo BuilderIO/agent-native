@@ -245,16 +245,16 @@
       "t": "另一個應用程式能開啟我的 Sibelius 總譜嗎？"
     },
     "alt:sibelius:compat.body": {
-      "h": "4e7789f23d45",
-      "t": "**請將每份分譜與原始印刷版對照。**字型和間距不同，匯入後的換頁位置可能會改變，原本落在休止處的換頁可能變成樂句中間。\n\n請檢查每份分譜中標示的短休止處。"
+      "h": "227bf194d573",
+      "t": "**匯入的換頁可能在樂句中途移位。** 不同字型和間距會讓換頁偏離休止符，MuseScore Studio 的 Check page turns mod 會標記留下的短休止符。"
     },
     "alt:sibelius:compat.evidence": {
       "h": "d0656f67dd64",
       "t": "MuseScore Studio 的 MusicXML 指南"
     },
     "alt:sibelius:compat.table.takeaway": {
-      "h": "92ee93fa58a1",
-      "t": "**在付費 Sibelius 版本到期前，請先匯出 MusicXML 和 PDF 參考檔**，並先用一份實際樂譜測試。"
+      "h": "ed1c7c194da8",
+      "t": "**兩款免費應用程式都無法開啟 .sib 檔案。** 趁你還有付費版 Sibelius 時匯出 MusicXML，因為 Sibelius First 無法匯出。"
     },
     "alt:sibelius:compat.table.col[0]": {
       "h": "304cf500a52e",
@@ -289,8 +289,8 @@
       "t": "分譜以分頁連接"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "549deef1a834",
-      "t": "大多數匯入的 Sibelius 樂譜保留了聲部、音符與歌詞，不過有些遺失了文字，或**需要忽略樂譜警告**，導致音符長度改變。請對照印本檢查音符、文字與翻頁。"
+      "h": "344fb19c87c8",
+      "t": "匯入的 12 份 Sibelius 樂譜中，8 份保留了聲部、音符和歌詞；一份遺失兩句歌詞，**三份只有在忽略警告時才能開啟**，且部分音符長度被改變。"
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "1c0def104f41",
@@ -353,8 +353,8 @@
       "t": "列印分譜前要檢查哪些內容？"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.body": {
-      "h": "0dc4330a06d8",
-      "t": "**放大檢查歌詞和力度記號。**將 MusicXML 匯入 MuseScore Studio 後，圓滑線和力度記號都保留下來，但「sempre」疊在「pp」上。這份樂譜來自較舊版的 MuseScore。我們還沒有測試 Sibelius 匯出的樂譜。"
+      "h": "b0ccd1ed4bf3",
+      "t": "**匯入的文字和力度記號可能會重疊。** 在這次匯入 MuseScore Studio 的 MusicXML 中，圓滑線和力度記號保留了，但 “sempre” 疊在 “pp” 上面（檔案來自較早的 MuseScore 版本；我們在此未試過 Sibelius 匯出）。"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -397,8 +397,8 @@
       "t": "三者都能加反覆小節線、第一與第二結束式和排練標記。"
     },
     "cmp:sibelius:row:pdf-parts.note": {
-      "h": "8e0ef630b503",
-      "t": "MuseScore Studio 能一次把每個分譜匯出成各自檔案。免費版 Sibelius 無法匯出 PDF。Avid 自己的頁面對於 Sibelius Artist 是否能做到說法不一致，購買前先確認。LilyPond 檔案能把總譜與每個分譜當獨立書籍持有，每本書各自列印成 PDF。"
+      "h": "9710a581137d",
+      "t": "MuseScore Studio 可一次匯出每個聲部為獨立檔案。Sibelius First 無法匯出 PDF，而 Avid 自家頁面對 Artist 是否可以意見不一致。當每個聲部都設定為獨立書籍時，LilyPond 會分別印出 PDF。"
     },
     "cmp:sibelius:row:transpose.note": {
       "h": "4979d51b8052",
@@ -413,8 +413,8 @@
       "t": "在 Sibelius 這需要付費版本。在總譜裡加入 MIDI 輸出時，LilyPond 會產生 MIDI 檔案。"
     },
     "cmp:sibelius:row:musicxml.note": {
-      "h": "ba548d41d556",
-      "t": "匯入後請檢查音符、間距和換頁位置。在 Sibelius 中，您需要付費版才能匯出 MusicXML，免費版只能開啟。轉入 LilyPond 的多數樂譜都需要修正，而 Frescobaldi 的 MusicXML 匯出仍屬實驗性功能。"
+      "h": "2afd8a084a33",
+      "t": "只有付費版 Sibelius 可匯出 MusicXML；Sibelius First 只能開啟。匯入的音符、間距和換頁可能會移位，轉入 LilyPond 的大多數樂譜都需要修復，而且 Frescobaldi 的 MusicXML 匯出仍屬實驗性質。"
     },
     "cmp:sibelius:row:page-turns.note": {
       "h": "86e28937413e",
@@ -517,8 +517,8 @@
       "t": "為什麼搬完分譜後需要多一頁？"
     },
     "cmp:sibelius:qa[3][1]": {
-      "h": "35c897d0d9f8",
-      "t": "**先檢查間距。** 即使你從 MusicXML 匯入分頁符，不同字型與間距仍可能把一行推到新頁面。和舊印本比較，再調整譜表間距或加上你自己的分頁符。"
+      "h": "ef63cb0891ed",
+      "t": "**不同字型和間距會把樂行推到額外頁面**，即使 MusicXML 保留了你的換頁。調整譜表間距或放置手動換頁可把版面拉回來。"
     },
     "cmp:sibelius:qa[3][2]": {
       "h": "55da71e0a8a4",
@@ -565,8 +565,8 @@
       "t": "我的 Sibelius 總譜熬得過搬家嗎？"
     },
     "cmp:sibelius:qa[7][1]": {
-      "h": "caa533d1e479",
-      "t": "**排練前請檢查分譜。**從 Sibelius 付費版匯出 MusicXML，並在 MuseScore Studio 中開啟。請將音符和間距與原始樂譜對照，因為原本落在休止處的換頁，可能會變成樂句中間。\n\n不要在演出前一週轉換。已經進入排練的曲目，請保留 Sibelius 列印分譜。\n\n有位使用者表示，雙向轉換都不太成功，因此在決定前，請先用一份實際樂譜測試。"
+      "h": "a4f9d1917434",
+      "t": "**大多數音符可保留，但間距和部分歌詞或節奏可能會移位。** 我們的 12 份 Sibelius MusicXML 樂譜中，8 份在 MuseScore Studio 中一致，一份遺失兩句歌詞，三份在忽略警告後音符長度被改變。\n\n不同字型也可能讓換頁偏離休止符，一名嘗試在 Sibelius 和 MuseScore 之間來回轉換的音樂家幾乎沒有成功。"
     },
     "cmp:sibelius:qa[7][2]": {
       "h": "80cb2865f5d8",
