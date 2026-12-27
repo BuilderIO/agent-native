@@ -8,10 +8,10 @@ export const comfyui: AppGuide = {
   path: "/apps/reviews/comfyui/",
   title: "ComfyUI review: Is it worth leaving Midjourney for in 2027?",
   intro:
-    "ComfyUI lets you connect the steps that turn a prompt into a picture. The real test comes after the first product shot, when you need **the same edit across a catalog**.",
+    "ComfyUI lets you connect the steps that turn a prompt into a picture. Once the first product shot looks right, how much work goes into **repeating the edit across a catalog**?",
   description:
     "ComfyUI lets you save the steps behind a picture and reuse them for free. Is that worth the extra setup when you can start with a sentence in Midjourney?",
-  edition: "Checked December 2026 · ComfyUI 0.49.0 documentation",
+  edition: "Reviewed December 2026",
   choice: "A free, open-source picture maker that runs on your own computer",
   reason:
     "If your shop gets a new batch of product photos every week, it’s worth setting up the edit once and keeping the recipe.",
@@ -34,10 +34,10 @@ export const comfyui: AppGuide = {
   body: "**Start with a template if you’re used to typing a prompt in Midjourney.** In ComfyUI, each box handles part of the job and the lines show how the result moves from one step to the next.",
   result:
     "If a ComfyUI PNG already contains the recipe, you can pick up where you left off. Drag the picture onto the canvas and the steps come back, ready to edit.",
-  snag: "The Agent-Native edition’s starter example needs no model. To turn words into pictures, you’ll need to supply the model files.",
+  snag: "The starter example here needs no model. To turn words into pictures, you’ll need to supply the model files.",
   comparison: "Features",
   tradeoff:
-    "Midjourney lets you start with a few words and steer the style by ranking pictures. **In ComfyUI you choose the model** to suit the job, whether you’re drawing a comic, enlarging a photo or making a video.",
+    "**In ComfyUI you choose the model** for the job, whether you’re drawing a comic, enlarging a photo or making a video. In Midjourney you can start with a few words and steer the style by ranking pictures.",
   performance: midjourneyPerformance.summary,
   compatibility: {
     heading: "Can you use your Midjourney pictures in ComfyUI?",
@@ -70,7 +70,7 @@ export const comfyui: AppGuide = {
         },
       ],
       caption:
-        "These file options come from ComfyUI’s documentation. We didn’t test the modified copy Get installs or buy a Midjourney plan.",
+        "We haven’t tried these file options in the version offered here or bought a Midjourney plan.",
     },
     body: "**Keep your source photos and model files as well as the PNGs** if you might reopen a job later.",
     evidence: {
@@ -146,7 +146,7 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, with a script to queue the steps for each photo.** Check the results before posting them because a square crop that suits shoes might cut the handles off a handbag.",
+            "**You’ll need a script to queue each photo** for the same edits. Check the results before posting them because a square crop that suits shoes might cut the handles off a handbag.",
           ],
         },
       ],
@@ -167,32 +167,32 @@ export const comfyui: AppGuide = {
   questions: [
     [
       "Is ComfyUI really free?",
-      "Yes, on your own computer. If you’d rather use Comfy Cloud’s computers, you pay for that separately.",
+      "**It’s free on your own computer.** If you’d rather use Comfy Cloud’s computers, you pay for that separately.",
       "ComfyUI's prices",
       "https://www.comfy.org/pricing",
     ],
     [
       "Will it run on my Mac?",
-      "ComfyUI Desktop requires an Apple chip and at least 8 GB of memory. Its makers recommend 16 GB, and larger models may need more.",
+      "ComfyUI Desktop requires **an Apple chip and at least 8 GB of memory**. Its makers recommend 16 GB, and larger models may need more.",
       "ComfyUI Desktop requirements",
       "https://docs.comfy.org/installation/desktop/faq",
     ],
     [
       "Do I have to use the canvas of boxes?",
-      "Not for everything. App Mode can turn a ready-made workflow into a form. You can change the words without having to connect the boxes yourself.",
+      "**App Mode can turn a ready-made workflow into a form.** You can change the words without having to connect the boxes yourself.",
       "App Mode",
       "https://docs.comfy.org/interface/app-mode",
     ],
     [
       "Can I keep client pictures on my computer in ComfyUI?",
-      "You can work offline with a local model. If you choose a cloud model, your work goes to a server.",
+      "**You can work offline with a local model.** If you choose a cloud model, your work goes to a server.",
       "How ComfyUI works offline",
       "https://github.com/Comfy-Org/ComfyUI#readme",
     ],
   ],
   verdict: {
     intro:
-      "ComfyUI lets you connect the steps that turn a prompt into a picture. The real test comes after the first product shot, when you need **the same edit across a catalog**.",
+      "ComfyUI lets you connect the steps that turn a prompt into a picture. Once the first product shot looks right, how much work goes into **repeating the edit across a catalog**?",
     good: [
       "**You can bring your own style.** One user made a comic with a model trained on their own drawings.",
       "**Use one workflow for a whole catalog.** Set the size for a product photo and use a script to queue the rest.",
