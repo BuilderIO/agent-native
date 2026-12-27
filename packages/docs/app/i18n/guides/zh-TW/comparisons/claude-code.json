@@ -745,8 +745,8 @@
       "t": "未測試"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "472092ce1934",
-      "t": "OpenCode 桌面應用程式開啟了一個虛構的渡輪專案。在訊息框中輸入 @src 會開啟一個選取器，列出 src 資料夾和兩個虛構的 TypeScript 檔案。"
+      "h": "424dd7fdf5a2",
+      "t": "開啟虛構 Summit Studio 專案的 OpenCode 網頁版。在訊息框中輸入 @src/ 會開啟檔案提及選擇器並捲動瀏覽 TypeScript 與 CSS 檔案，隨後關閉選擇器並清空輸入框。"
     }
   }
 }

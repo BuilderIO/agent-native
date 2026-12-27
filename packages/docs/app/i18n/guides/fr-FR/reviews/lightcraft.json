@@ -361,8 +361,8 @@
       "t": "Quand ai-je besoin de LightCraft pour Mac ?"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "d34545dd4ed6",
-      "t": "**Utilisez l’application Mac pour récupérer un catalogue Lightroom.** L’application web n’a pas pu importer de catalogue ni sélectionner un fichier de préréglage, et les exportations RAW volumineuses ont fait planter l’application à plusieurs reprises.\n\nNos photos de la lande montrent l’application Mac."
+      "h": "ecbb3e7bbfdd",
+      "t": "**Utilisez l'app Mac pour importer un catalogue Lightroom.** L'app web ne pouvait pas importer un catalogue ni sélectionner un fichier de préréglage, et les gros exports RAW ont planté à plusieurs reprises.\n\nLa comparaison côte à côte du lever de soleil montre l'app Mac. Le message de sauvegarde de la bibliothèque provient de l'app web."
     },
     "rev:lightcraft:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -835,6 +835,22 @@
     "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
       "h": "b30a39a0b4c1",
       "t": "RAW Canon, mêmes curseurs"
+    },
+    "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "94403a23cc6e",
+      "t": "**La modification est restée même lorsque le JPEG n'est pas apparu.** Lors d'un test distinct avec un seul fichier RAW Canon dans LightCraft web 0.23.0, la fenêtre d'export est restée ouverte sans message d'erreur. Quand nous avons fermé et rouvert Chrome, l'exposition était toujours à +1."
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "bd09e723f729",
+      "t": "Fichier → Sauvegarder la bibliothèque a enregistré un ZIP avec la photo originale et son réglage d'exposition. Conservez une copie en dehors du navigateur au cas où vous videriez son stockage."
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].alt": {
+      "h": "02b1c366b7a9",
+      "t": "LightCraft confirme avoir sauvegardé une photo originale (27,7 Mo) et nous demande de conserver le fichier en lieu sûr"
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].detail": {
+      "h": "4ce2a4a515e5",
+      "t": "Sauvegarde de la bibliothèque"
     }
   }
 }

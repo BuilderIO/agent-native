@@ -460,14 +460,6 @@
       "h": "5f1009f86533",
       "t": "Aucun enregistrement public"
     },
-    "gr:alternatives/superhuman:Superhuman:Performance.s": {
-      "h": "6390bc643520",
-      "t": "Nous n’avons pas chronométré ces applications. Superhuman nécessite une offre payante."
-    },
-    "gr:alternatives/superhuman:Superhuman:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "alt:superhuman:orig.rev.bad[2]": {
       "h": "74ab3110e383",
       "t": "**Pas de boîte de réception unifiée pour tous les comptes.** Superhuman se connecte à plusieurs comptes Gmail et Microsoft 365, mais son responsable de la communauté a écrit qu’aucun projet ne prévoit de les regrouper dans une seule boîte de réception."
@@ -556,9 +548,45 @@
       "h": "661dff04b06f",
       "t": "Clip Thunderbird : notre enregistrement d’un dossier Orders fictif - aucun vrai message."
     },
-    "cmp:superhuman:speed[Agent-Native Mail]": {
-      "h": "8577b4ba11c3",
-      "t": "Nous avons chronométré la boîte de réception, la recherche et un fil de 44 messages contre Gmail dans Chrome sur un Mac M4 avec environ 200 conversations. Superhuman n’en faisait pas partie."
+    "orig:superhuman:perf.summary": {
+      "h": "39e9c7873cbb",
+      "t": "Superhuman a ouvert la boîte de réception en 0,65 seconde et un message en 0,71. Agent-Native Mail a pris 2,53 et 1,86 secondes. Mail a été bien plus rapide pour la recherche. Sept recherches ont pris 0,64 seconde au total, contre 2,14 dans Superhuman."
+    },
+    "orig:superhuman:perf.scope": {
+      "h": "67559622f850",
+      "t": "Cinq manches pour la boîte de réception et trois pour chaque autre tâche · Mac · 27 décembre 2026"
+    },
+    "orig:superhuman:perf.method": {
+      "h": "c733822262d3",
+      "t": "Nous avons ouvert la même boîte de réception dans Chrome 159 sur un Mac M4, avec l’extension officielle de Superhuman et la version hébergée d’Agent-Native Mail. Nous avons alterné l’ordre de passage des deux applications. Depuis un lien dans un nouvel onglet connecté, nous avons attendu de pouvoir lire dix lignes de la boîte de réception ou l’objet et la première ligne d’un message. Pour sept recherches d’objets différentes, nous avons additionné les délais entre l’appui sur Entrée et l’affichage de la ligne correspondante, sans compter la saisie ni les pauses."
+    },
+    "orig:superhuman:perf.limits": {
+      "h": "8c909c28e4e9",
+      "t": "Les durées incluent les délais réseau et serveur. Chrome a pu réutiliser des données en cache. Les durées de la boîte de réception de Mail ont varié de 22 %, alors nous avons ajouté deux manches pour les deux applications. Mail a obtenu 50,53, juste au-dessus des 50 requis pour un C. En retirant une manche à la fois, Mail passait de 50,6 à 50,9 et Superhuman de 85,3 à 86,0. Aucune note n’a changé."
+    },
+    "orig:superhuman:perf.evidence": {
+      "h": "376ee62811ea",
+      "t": "Comment nous avons chronométré les deux applications et chaque manche"
+    },
+    "cmp:superhuman:trial.scope": {
+      "h": "67559622f850",
+      "t": "Cinq manches pour la boîte de réception et trois pour chaque autre tâche · Mac · 27 décembre 2026"
+    },
+    "cmp:superhuman:trial.summary": {
+      "h": "39e9c7873cbb",
+      "t": "Superhuman a ouvert la boîte de réception en 0,65 seconde et un message en 0,71. Agent-Native Mail a pris 2,53 et 1,86 secondes. Mail a été bien plus rapide pour la recherche. Sept recherches ont pris 0,64 seconde au total, contre 2,14 dans Superhuman."
+    },
+    "cmp:superhuman:trial.method": {
+      "h": "f295aaed30b8",
+      "t": "Nous avons ouvert la même boîte de réception dans Chrome 159 sur un Mac M4, avec l’extension officielle de Superhuman et la version hébergée d’Agent-Native Mail. Nous avons alterné l’ordre de passage des deux applications. Depuis un lien dans un nouvel onglet connecté, nous avons attendu de pouvoir lire dix lignes de la boîte de réception ou l’objet et la première ligne d’un message. Pour sept recherches d’objets différentes, nous avons additionné les délais entre l’appui sur Entrée et l’affichage de la ligne correspondante, sans compter la saisie ni les pauses. Les durées incluent les délais réseau et serveur. Chrome a pu réutiliser des données en cache. Les durées de la boîte de réception de Mail ont varié de 22 %, alors nous avons ajouté deux manches pour les deux applications. Mail a obtenu 50,53, juste au-dessus des 50 requis pour un C. En retirant une manche à la fois, Mail passait de 50,6 à 50,9 et Superhuman de 85,3 à 86,0. Aucune note n’a changé."
+    },
+    "cmp:superhuman:trial.gn[Superhuman]": {
+      "h": "0ccc21129731",
+      "t": "Superhuman a ouvert la boîte de réception et un message plus vite qu’Agent-Native Mail."
+    },
+    "cmp:superhuman:trial.gn[Agent-Native Mail]": {
+      "h": "7470024c0515",
+      "t": "Mail a terminé sept recherches en 0,64 seconde. Superhuman en a pris 2,14. Le C de Mail était proche d’un D, mais retirer n’importe quelle manche le maintenait à C."
     }
   }
 }

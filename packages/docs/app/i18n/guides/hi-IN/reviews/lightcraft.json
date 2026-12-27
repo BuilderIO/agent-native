@@ -361,8 +361,8 @@
       "t": "मुझे LightCraft for Mac कब चाहिए?"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "d34545dd4ed6",
-      "t": "**Lightroom कैटलॉग लाने के लिए Mac ऐप इस्तेमाल करें।** वेब ऐप कैटलॉग इंपोर्ट नहीं कर पाया, प्रीसेट फ़ाइल चुनने का विकल्प नहीं था और बड़ी RAW फ़ाइलें बार-बार एक्सपोर्ट करते समय क्रैश हुईं।\n\nहीथ की हमारी फ़ोटो Mac ऐप दिखाती हैं।"
+      "h": "ecbb3e7bbfdd",
+      "t": "**Lightroom catalog लाने के लिए Mac app का उपयोग करें।** Web app catalog import नहीं कर सका और न ही कोई preset file चुन सका, और बड़े RAW exports बार-बार crash हुए।\n\nसाइड-बाय-साइड सूर्योदय तुलना में Mac app दिखाई देता है। Library backup वाला संदेश web app से आया है।"
     },
     "rev:lightcraft:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -835,6 +835,22 @@
     "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
       "h": "b30a39a0b4c1",
       "t": "Canon RAW, समान स्लाइडर्स"
+    },
+    "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "94403a23cc6e",
+      "t": "**जब JPEG दिखाई नहीं दिया, तब भी एडिट बनी रही।** LightCraft web 0.23.0 में एक Canon RAW फ़ाइल के साथ की गई एक अलग जांच में, Export विंडो बिना किसी त्रुटि संदेश के खुली रही और कोई JPEG नहीं बना। जब हमने Chrome बंद करके फिर से खोला, तो Exposure अभी भी +1 पर था।"
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "bd09e723f729",
+      "t": "File → Back Up Library ने मूल फ़ोटो और उसकी exposure setting के साथ एक ZIP सहेजा। अगर आप browser का storage साफ़ कर दें, तो इसकी एक प्रति browser के बाहर सुरक्षित रख लें।"
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].alt": {
+      "h": "02b1c366b7a9",
+      "t": "LightCraft पुष्टि करता है कि उसने एक मूल फ़ोटो (27.7 MB) का backup लिया है और हमसे कहता है कि हम file को किसी सुरक्षित जगह पर रखें"
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].detail": {
+      "h": "4ce2a4a515e5",
+      "t": "Library backup"
     }
   }
 }

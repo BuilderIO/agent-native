@@ -321,24 +321,31 @@ it("keeps composer scores separate from opening saved chats", () => {
   );
 });
 
-// oracle-change: All launch and resume rounds were repeated after the backup stopped.
+// oracle-change: Manus and OpenClaw now use the desktop trial. Hermes keeps its separate terminal trial.
 it("grades local commands separately from Manus and AI answers", () => {
   const data = storeFieldwork("en-US", "manus");
   assert(data?.trial);
-  const scores = speedScores(["Manus", "OpenClaw", "Hermes Agent"], data.trial);
-  expect(scores[0]?.score ?? null).toBeNull();
-  expect(scores[1]?.score).toBeCloseTo(67.483982, 3);
+  for (const run of data.trial.runs)
+    expect(run.tasks.map((t) => t.actions)).toEqual([1, 1, 7]);
+  const names = ["Manus", "OpenClaw", "Hermes Agent"];
+  const scores = speedScores(names, data.trial, data.additionalTrials);
+  expect(scores[0]?.score).toBeCloseTo(88.7086, 4);
+  expect(scores[1]?.score).toBeCloseTo(85.5597, 4);
   expect(scores[2]?.score).toBeCloseTo(82.501517, 3);
   const guide = alternatives.find(({ slug }) => slug === "manus");
   const review = reviewFor("openclaw");
   assert(guide && review);
   const comparison = guideScores(guide);
-  expect(comparison.originalScores.performance).toBeNull();
+  expect(comparison.originalScores.performance).toBeCloseTo(88.7086, 4);
+  const terminal = speedScores(names, data.additionalTrials?.[0]);
+  expect(terminal[0]).toBeNull();
+  expect(terminal[1]?.score).toBeCloseTo(67.483982, 3);
+  expect(terminal[2]?.score).toBeCloseTo(82.501517, 3);
   expect(
     comparison.rows.find((row) => row.app === "OpenClaw")?.performance,
-  ).toBeCloseTo(67.483982, 3);
+  ).toBeCloseTo(85.5597, 4);
   expect(
     comparison.rows.find((row) => row.app === "Hermes Agent")?.performance,
   ).toBeCloseTo(82.501517, 3);
-  expect(reviewReport(review).score.performance).toBeCloseTo(67.483982, 3);
+  expect(reviewReport(review).score.performance).toBeCloseTo(85.5597, 4);
 });

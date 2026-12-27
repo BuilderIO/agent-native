@@ -181,8 +181,8 @@
       "t": "**Utilisez un compte professionnel Microsoft 365 pour les invitations et les liens Teams.** MailCraft indique que son application de bureau peut vérifier quand vos collègues sont disponibles et suivre leurs réponses."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "4a10c9aca173",
-      "t": "MailCraft indique qu’elle demande confirmation avant d’envoyer des mises à jour ou des annulations. Nous n’avons pas encore envoyé d’invitations nous-mêmes."
+      "h": "3ab64d87151d",
+      "t": "Nous pouvions remplir les détails de la réunion et ajouter des participants sans nous connecter. Nous avons fermé le brouillon sans l'envoyer. MailCraft indique qu'il demande confirmation avant d'envoyer des mises à jour ou des annulations."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -357,8 +357,8 @@
       "t": "Non testé"
     },
     "rev:mailcraft:story:meetings.b[2].img[0].alt": {
-      "h": "574a3d03d394",
-      "t": "Une semaine de réunions fictives dans le calendrier de MailCraft"
+      "h": "fd16b6a5104e",
+      "t": "La fenêtre Nouvelle réunion de MailCraft, avec deux participants requis et une revue de l'affiche d'une demi-heure au Studio B"
     },
     "rev:mailcraft:note:all-inboxes": {
       "h": "5c43be41027f",
@@ -459,6 +459,10 @@
     "rev:mailcraft:compat.table.row[4].c[1]": {
       "h": "b89df61c4ee6",
       "t": "Outlook.com importe les courriels et le calendrier, mais de nombreux comptes récents ne peuvent pas envoyer de messages et les invitations peuvent ne jamais arriver. Gmail importe les courriels, mais pas les contacts, et ne peut pas envoyer d’invitations par courriel. Son calendrier est consultable via un lien web, mais ne peut pas être modifié. Les brouillons restent sur cet ordinateur."
+    },
+    "rev:mailcraft:story:meetings.b[2].img[0].detail": {
+      "h": "0b20c69fc7ee",
+      "t": "Calendrier local"
     }
   }
 }

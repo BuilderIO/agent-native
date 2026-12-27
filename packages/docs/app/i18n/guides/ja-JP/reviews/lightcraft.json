@@ -361,8 +361,8 @@
       "t": "LightCraftのMac版が必要なのはどんなときですか？"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "d34545dd4ed6",
-      "t": "**Lightroomのカタログを引き継ぐにはMacアプリを使ってください。** ウェブアプリではカタログを読み込めず、プリセットファイルも選択できませんでした。大きなRAWの書き出しも繰り返しクラッシュしました。\n\nヒースの写真はMacアプリで撮影しました。"
+      "h": "ecbb3e7bbfdd",
+      "t": "**Lightroom カタログを取り込むには Mac アプリを使いましょう。** Web アプリではカタログをインポートできず、プリセット ファイルの選択もできませんでした。また、RAW ファイルの大きなエクスポートでは繰り返しクラッシュが発生しました。\n\n並べて比較した日の出の画像は Mac アプリのものです。ライブラリ バックアップのメッセージは Web アプリから表示されています。"
     },
     "rev:lightcraft:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -835,6 +835,22 @@
     "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
       "h": "b30a39a0b4c1",
       "t": "Canon RAW、同じスライダー"
+    },
+    "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "94403a23cc6e",
+      "t": "**JPEG が表示されなくても、編集内容は保持されました。** LightCraft web 0.23.0 で Canon の RAW ファイル 1 件だけを使った別の確認では、エクスポート ウィンドウが開いたままになり、エラー メッセージは表示されませんでした。Chrome を終了して再度開き直しても、露出は +1 のまま保持されていました。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "bd09e723f729",
+      "t": "「ファイル → ライブラリをバックアップ」で、オリジナル写真とその露出設定を含む ZIP を保存しました。ブラウザのストレージをクリアする場合に備えて、コピーをブラウザの外に保管しておきましょう。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].alt": {
+      "h": "02b1c366b7a9",
+      "t": "LightCraft はオリジナル写真 1 件（27.7 MB）をバックアップしたことを確認し、そのファイルを安全な場所に保管するよう促しています。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].detail": {
+      "h": "4ce2a4a515e5",
+      "t": "ライブラリのバックアップ"
     }
   }
 }

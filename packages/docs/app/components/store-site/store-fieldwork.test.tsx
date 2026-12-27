@@ -1788,8 +1788,6 @@ it("links the Linux flowchart grades to their own test across guides, reviews an
 
 it.each([
   ["typora", "MarkText", 48.42, "Zettlr"],
-  // oracle-change: Superhuman shares the five-round Gmail retest after the fix.
-  ["superhuman", "Agent-Native Mail", 90.84, "Gmail"],
   ["google-docs", "GenOffice Docs", 8.91, "LibreOffice Writer"],
   ["pixelmator", "PhotoCraft", 74.66, "Compositor"],
 ] as const)(
@@ -1821,6 +1819,28 @@ it("grades only the three apps that completed the dictation test", () => {
   expect(scores[1]?.score).toBeCloseTo(46.64, 2);
   expect(scores[2]?.score).toBeCloseTo(24.56, 2);
   expect(scores[3]).toBeNull();
+});
+
+// oracle-change: Superhuman now has its own paired trial. Gmail and Mail retain the Gmail retest.
+it("keeps the seven-search Superhuman comparison separate from Gmail", () => {
+  const page = alternatives.find((item) => item.slug === "superhuman");
+  const gmail = alternatives.find((item) => item.slug === "gmail");
+  const mail = reviews.find((item) => item.id === "mail");
+  assert(page && gmail && mail);
+  const trial = storeFieldwork("en-US", "superhuman")?.trial;
+  assert(trial);
+  for (const run of trial.runs)
+    expect(run.tasks.map((t) => t.actions ?? 1)).toEqual([1, 1, 7]);
+  const report = guideScores(page);
+  expect(report.originalScores.performance).toBeCloseTo(85.5987, 4);
+  expect(report.rows.find((row) => row.id === "mail")?.performance).toBeCloseTo(
+    50.5271,
+    4,
+  );
+  expect(reviewReport(mail).score.performance).toBeCloseTo(90.84, 2);
+  expect(
+    guideScores(gmail).rows.find((row) => row.id === "mail")?.performance,
+  ).toBeCloseTo(90.84, 2);
 });
 
 it("grades local calendars separately from Google Calendar and Thunderbird mail", () => {

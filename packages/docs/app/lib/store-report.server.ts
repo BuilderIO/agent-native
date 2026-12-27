@@ -285,12 +285,6 @@ function feedbackSource(
 
 // Recompute from the complete source test, including its other participants.
 function sharedSpeed(slug: string, name: string, reviewId?: string) {
-  if (slug === "superhuman" && name === "Agent-Native Mail")
-    return {
-      source: "gmail",
-      replacesSourceNote: true,
-      note: "We timed the inbox, search and a 44-message thread against Gmail in Chrome on an M4 Mac with about 200 conversations. Superhuman wasn’t in this test.",
-    };
   if (slug === "pixelmator" && name === "PhotoCraft")
     return {
       source: "photoshop",

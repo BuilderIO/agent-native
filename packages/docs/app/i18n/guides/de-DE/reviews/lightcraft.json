@@ -361,8 +361,8 @@
       "t": "Wann brauche ich LightCraft für Mac?"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "d34545dd4ed6",
-      "t": "**Verwenden Sie die Mac-App, um einen Lightroom-Katalog zu übernehmen.** In der Web-App ließ sich weder ein Katalog importieren noch eine Preset-Datei auswählen, und große RAW-Exporte ließen die App wiederholt abstürzen.\n\nUnsere Fotos der Heide zeigen die Mac-App."
+      "h": "ecbb3e7bbfdd",
+      "t": "**Nutze die Mac-App, um einen Lightroom-Katalog zu übernehmen.** Die Web-App konnte keinen Katalog importieren und keine Preset-Datei auswählen, und große RAW-Exporte stürzten wiederholt ab.\n\nDer Vergleich der Sonnenaufgänge nebeneinander zeigt die Mac-App. Die Meldung zur Bibliothekssicherung stammt aus der Web-App."
     },
     "rev:lightcraft:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -835,6 +835,22 @@
     "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
       "h": "b30a39a0b4c1",
       "t": "Canon RAW, dieselben Regler"
+    },
+    "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "94403a23cc6e",
+      "t": "**Die Bearbeitung blieb erhalten, auch wenn das JPEG nicht erschien.** In einer separaten Prüfung mit einer einzigen Canon RAW-Datei in LightCraft web 0.23.0 blieb das Exportfenster ohne Fehlermeldung geöffnet. Als wir Chrome beendeten und wieder öffneten, stand die Belichtung immer noch auf +1."
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "bd09e723f729",
+      "t": "Mit „Datei → Bibliothek sichern“ wurde ein ZIP mit dem Originalfoto und seiner Belichtungseinstellung gespeichert. Bewahre eine Kopie außerhalb des Browsers auf, falls du dessen Speicher leerst."
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].alt": {
+      "h": "02b1c366b7a9",
+      "t": "LightCraft bestätigt, dass ein Originalfoto (27,7 MB) gesichert wurde, und bittet uns, die Datei an einem sicheren Ort aufzubewahren"
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].detail": {
+      "h": "4ce2a4a515e5",
+      "t": "Bibliothekssicherung"
     }
   }
 }

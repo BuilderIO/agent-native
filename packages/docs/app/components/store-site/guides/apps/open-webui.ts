@@ -83,6 +83,24 @@ export const openWebui: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              label: "The /model command",
+              src: "/store-preview/guides/open-webui/model-command.webp",
+              alt: "Typing /model in the chat shows the Model command",
+              width: 342,
+              height: 156,
+            },
+            {
+              label: "The model picker",
+              src: "/store-preview/guides/open-webui/model-picker.webp",
+              alt: "Open WebUI’s model picker with Qwen 2.5 7B selected",
+              width: 320,
+              height: 146,
+            },
+          ],
+        },
+        {
           text: [
             "You can ",
             {
@@ -236,7 +254,18 @@ export const openWebui: AppGuide = {
         },
         {
           text: [
-            "Inline citations take you back to the passage behind an answer. We haven’t verified how accurately it finds passages in documents.",
+            "Opening a citation shows the source beside the answer. In our gallery brief, the answer and line 13 both put the bench two metres from the south wall. We haven’t measured how reliably it finds passages across documents.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Full version of Open WebUI",
+              src: "/store-preview/guides/open-webui/gallery-citation.webp",
+              alt: "The answer places the bench two metres from the south wall. The highlighted gallery brief beside it gives the same distance on line 13.",
+              width: 1554,
+              height: 709,
+            },
           ],
         },
         {

@@ -88,7 +88,7 @@ export const lightroom: GuideData = {
         id: "bring-lightroom-presets",
         name: "Use your Lightroom presets",
         values: ["verified", "partial", "partial", "missing"],
-        note: "LightCraft’s desktop app imports them, but can't read Adobe's own color profile files, so presets that depend on one can look different or have no visible effect. darktable does not import Lightroom preset files as presets. It can read some edits, such as exposure and crop, from the small settings file (XMP) Lightroom saves beside a photo, though its makers warn that the result won't match exactly. RawTherapee loads its own PP3 profiles; we found no way to load Lightroom presets.",
+        note: "On a Mac, LightCraft applied the exposure and contrast from an XMP preset. Presets that need a separate Adobe color profile can look different or have no visible effect. darktable does not import Lightroom preset files as presets. It can read some edits, such as exposure and crop, from the small settings file (XMP) Lightroom saves beside a photo, though its makers warn that the result won't match exactly. RawTherapee loads its own PP3 profiles; we found no way to load Lightroom presets.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/kb/faq-install-presets-profiles.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L86",

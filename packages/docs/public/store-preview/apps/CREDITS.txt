@@ -3301,3 +3301,22 @@ guides/indesign/open-o-meter.png
 guides/loom-alternatives/cap-harbor-export.webp
   Cap 0.7.1 on macOS (https://cap.so/), Export window only.
   Our recording of a fictional Harbor Market page recreated locally in Safari.
+
+guides/open-webui/model-command.webp
+guides/open-webui/model-picker.webp
+guides/open-webui/gallery-citation.webp
+  Crops of our screenshots of self-hosted Open WebUI 0.14.3 on macOS with Ollama 0.40.26 and Qwen 2.5 7B. We wrote the fictional Harbor Light Gallery installation brief.
+  https://github.com/open-webui/open-webui/releases/tag/v0.14.3
+
+guides/lightcraft/web-library-backup.webp
+  Detail of our LightCraft web 0.23.0 screenshot in Chrome on macOS after backing up one edited RAW photo.
+  Heath at sunrise (IMG_8994) by Kees, CC0.
+  https://discuss.pixls.us/t/13804
+
+guides/mailcraft/new-meeting-local.webp
+  Our screenshot of MailCraft 0.19.0 on macOS, cropped to the New Meeting controls. Local calendar with fictional attendees. No account connected and no invitation sent.
+
+guides/calendar/studio-week.webp
+guides/calendar/studio-booking.webp
+  Our screenshots of Agent-Native Calendar running locally in Chrome on macOS, source 7a64c42d6757. Cropped to the seven-day grid and guest details form.
+  We imported a studio schedule we wrote for the week of January 7–13, 2029. The guest form shows a separate selection before submission.

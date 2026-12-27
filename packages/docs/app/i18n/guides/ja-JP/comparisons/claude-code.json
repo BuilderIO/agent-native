@@ -745,8 +745,8 @@
       "t": "未テスト"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "472092ce1934",
-      "t": "架空のフェリー プロジェクトを開いた OpenCode デスクトップアプリ。メッセージ欄に @src と入力すると、src フォルダと架空の TypeScript ファイル 2 件を一覧表示する選択画面が開きます。"
+      "h": "424dd7fdf5a2",
+      "t": "架空の Summit Studio プロジェクトを開いた OpenCode Web 版。メッセージ欄に @src/ と入力するとファイルメンションピッカーが開き、TypeScript ファイルと CSS ファイルをスクロールした後、ピッカーを閉じて入力欄をクリアします。"
     }
   }
 }

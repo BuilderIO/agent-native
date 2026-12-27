@@ -745,8 +745,8 @@
       "t": "Nicht getestet"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "472092ce1934",
-      "t": "OpenCode-Desktop-App mit einem erfundenen Fährprojekt. Wenn Sie @src in das Nachrichtenfeld eingeben, öffnet sich eine Auswahl, die den src-Ordner und zwei erfundene TypeScript-Dateien auflistet."
+      "h": "424dd7fdf5a2",
+      "t": "OpenCode-Webversion mit einem geöffneten fiktiven Summit-Studio-Projekt. Durch die Eingabe von @src/ im Nachrichtenfeld öffnet sich die Dateierwähnungs-Auswahl und scrollt durch TypeScript- und CSS-Dateien; anschließend wird sie geschlossen und das Eingabefeld geleert."
     }
   }
 }
