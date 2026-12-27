@@ -161,8 +161,8 @@
       "t": "가져오는 항목"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "74c04abcc480",
-      "t": "같은 폴더에 AGENTS.md가 없으면 OpenCode는 일반적으로 CLAUDE.md를 읽습니다. Claude Agent 모드로 로그인하면 CLAUDE.md를 전혀 읽지 않습니다."
+      "h": "ae5795b1409d",
+      "t": "**OpenCode는 같은 폴더에 AGENTS.md가 없으면 보통 CLAUDE.md를 읽는다고 합니다.** Claude Agent 모드로 로그인하면 CLAUDE.md를 아예 건너뜁니다."
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,24 +177,24 @@
       "t": "문서에 설명되어 있으나 테스트하지 않음"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
-      "h": "583f821d09b4",
-      "t": "OpenCode 안내서에 따르면 AGENTS.md가 같은 폴더에 없는 경우 CLAUDE.md를 읽고, .claude 폴더에서 스킬을 찾을 수 있습니다."
+      "h": "62c8889c6c84",
+      "t": "**OpenCode는 같은 폴더에 AGENTS.md가 있지 않는 한 CLAUDE.md를 읽는다고 합니다.** .claude 폴더에서 스킬을 찾을 수도 있습니다."
     },
     "rev:opencode:compat.table.row[1].c[0]": {
       "h": "efc368feb67f",
       "t": "Claude Code 설정은 건너뜀"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "7726091eec09",
-      "t": "OpenCode 안내서에 따르면 Claude Agent는 로그인 후 Claude Code를 실행하지만, Claude Code 설정, CLAUDE.md, 훅, 스킬, 메모리, MCP 서버는 건너뜁니다."
+      "h": "0cffe0fb7b8a",
+      "t": "**OpenCode는 로그인하면 Claude Agent가 Claude Code를 실행한다고 합니다.** 하지만 설정, CLAUDE.md, 훅, 스킬, 메모리, MCP 서버는 건너뜁니다."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
       "t": "컴퓨터를 켜 둬야 함"
     },
     "rev:opencode:compat.table.row[2].c[1]": {
-      "h": "fbce9a23b626",
-      "t": "OpenCode 안내서에는 계속 켜져 있는 컴퓨터에서 서버를 실행하는 방법이 설명되어 있습니다. Anthropic은 Claude Code의 클라우드 작업을 대신 실행합니다."
+      "h": "0d82f8a41c5a",
+      "t": "**OpenCode는 밤새 작업을 실행하려면 계속 켜져 있는 컴퓨터에서 서버를 실행하라고 합니다.** Anthropic은 Claude Code의 클라우드 작업을 대신 실행해 줍니다."
     },
     "rev:opencode:story:models.heading": {
       "h": "5ccd3fe20124",
@@ -341,8 +341,8 @@
       "t": "변경 사항을 확인한 뒤 적용할 수 있나요?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "873a628b153c",
-      "t": "네, 이 점에서는 두 데스크톱 앱이 비슷합니다. 두 개발사 모두 앱에서 변경된 파일을 채팅 옆에 표시하고, 에이전트가 수정할 수 있도록 특정 줄에 댓글을 달 수 있으며, 브라우저도 포함한다고 설명합니다."
+      "h": "f97fa2e6d93a",
+      "t": "**네, 이 점에서는 두 데스크톱 앱이 비슷합니다.** 두 앱 모두 채팅 옆에 변경된 파일을 표시하고, 에이전트가 수정하도록 특정 줄에 댓글을 달 수 있으며, 브라우저가 포함되어 있다고 개발사에서 안내합니다."
     },
     "rev:opencode:story:review.b[1].t[0]": {
       "h": "29c7e58ef013",
@@ -457,8 +457,8 @@
       "t": "OpenCode를 VS Code에서 사용할 수 있나요?"
     },
     "rev:opencode:qa[3][1]": {
-      "h": "01e443030c72",
-      "t": "OpenCode 확장 프로그램 설명에 따르면 VS Code용 채팅 패널을 제공합니다. 베타 버전이므로 전환하기 전에 작업 방식에 맞게 지원되는지 확인하세요."
+      "h": "650e702f234d",
+      "t": "**OpenCode는 VS Code용 채팅 패널을 안내하며, 현재 베타 버전입니다.** 전환하기 전에 평소 작업 방식에 맞는지 확인하세요."
     },
     "rev:opencode:qa[3][2]": {
       "h": "bb37199e4982",

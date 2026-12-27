@@ -9,8 +9,8 @@
       "t": "2026년 12월 Linux에서 테스트했습니다. Mac에서는 실행하지 않았습니다"
     },
     "rev:marktext:intro": {
-      "h": "9ba4c1a8ea64",
-      "t": "MarkText는 Typora와 비슷한 무료 Markdown 편집기로, 비용을 들이지 않고 깔끔한 화면에서 글을 쓰고 싶은 분에게 잘 맞습니다. 4년간의 공백 이후 다시 업데이트되고 있습니다."
+      "h": "c802f1f3b73d",
+      "t": "MarkText는 Typora와 비슷하게 작동하는 무료 Markdown 편집기로, **깔끔한 페이지에서 글을 쓰면서 비용을 내고 싶지 않은** 분들을 위한 앱입니다. 4년간 업데이트가 없다가 다시 업데이트되고 있습니다."
     },
     "rev:marktext:speed": {
       "h": "ee97513ca36b",
@@ -337,8 +337,8 @@
       "t": "Hacker News, 2021년"
     },
     "rev:marktext:note:mac-check": {
-      "h": "a84b0ebeae12",
-      "t": "Mac의 자체 명령줄 검사에서 Typora는 승인되고 MarkText는 거부되었습니다. MarkText 릴리스 노트에는 Mac 빌드가 서명되지 않았다고 나와 있습니다."
+      "h": "f0f32b8beb83",
+      "t": "Mac 자체 명령줄 검사에서 Typora는 승인되고 MarkText는 거부되었습니다. MarkText의 Mac 빌드에는 서명이 없습니다."
     },
     "rev:marktext:note:slides": {
       "h": "e8d25286cf6f",
@@ -381,8 +381,8 @@
       "t": "MarkText는 PlantUML 한 종류를 웹 서버로 보내 그림으로 변환합니다. 서버를 선택할 수 있습니다."
     },
     "rev:marktext:note:themes": {
-      "h": "2d6f9869e158",
-      "t": "MarkText 안내서에는 테마 33개가 나와 있습니다."
+      "h": "e77593449800",
+      "t": "MarkText에는 테마 33개가 등록되어 있습니다."
     },
     "rev:marktext:note:phone": {
       "h": "948c037d1eb0",
