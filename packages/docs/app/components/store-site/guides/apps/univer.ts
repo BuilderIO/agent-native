@@ -255,6 +255,14 @@ export const univer: AppGuide = {
   original: "excel",
   studies: {},
   notes: {
+    "print-sheet":
+      "Excel lets you choose the area, orientation and scale. Printing in Univer Sheets requires a paid plan.",
+    csv:
+      "Excel opens CSV files in editable columns. We found no menu command to open a CSV in the Store version of Univer Sheets. We didn’t try dragging one in.",
+    tables:
+      "Excel can add a total row. Univer Sheets adds filter buttons but no total row, and typing just below the table didn’t extend it.",
+    "split-column":
+      "Excel can split a column of names in one step. In Univer’s free web version, TEXTSPLIT split a name into two cells. We couldn’t confirm that in the Store version or find a menu command there. The free Split rows mod puts items in separate rows.",
     "format-cells":
       "Both let you format numbers, dates and currencies and set cell colors and borders.",
     "freeze-panes":
