@@ -28,7 +28,7 @@ export const openslide: AppGuide = {
     bad: [
       "**You’ll need to rebuild old talks.** We found no PowerPoint importer in the source code, and Open Slide makes widescreen slides only.",
       "**In the terminal edition, your agent adds new slides, text boxes and shapes.** You can duplicate and edit existing slides by hand.",
-      "**Check animations and tables in PowerPoint.** Two users reported losing animations on export and another found the tables hard to edit.",
+      "**Animations and tables can break in PowerPoint.** Two users reported losing animations on export and another found the tables hard to edit.",
       "**Keep a terminal open while you work with an agent.** You’ll need Node.js for that setup. Agent-Native lets you edit locally without the agent panel.",
     ],
   },
@@ -59,7 +59,7 @@ export const openslide: AppGuide = {
           app: "Editable PowerPoint export",
           cells: [
             { status: "unknown", text: "Text only checked" },
-            "**Text boxes stay editable, but complex slides are untested.** Nine text boxes stayed editable across three slides in PowerPoint. That tells us little about complex layouts, tables or animations.",
+            "**Simple text boxes stayed editable, but complex slides are untested.** All nine text boxes across three slides stayed editable in PowerPoint, which tells us little about complex layouts, tables or animations.",
           ],
         },
       ],
@@ -95,7 +95,7 @@ export const openslide: AppGuide = {
       kind: "images",
       id: "agent",
       heading: "How much of the design can I leave to AI?",
-      body: "**An agent can draft slides and revise the design from a plain-language request.** With Claude Code or Codex signed in through the terminal, you can ask for a warmer cover, as shown here.\n\nWe haven’t tried generating slides this way. Check that the text fits, especially if your agent can’t open a browser to inspect the layout.",
+      body: "**An agent can draft slides and revise the design from a plain-language request.** With Claude Code or Codex signed in through the terminal, you can ask for a warmer cover, as shown here.\n\nWe haven’t tried generating slides this way. An agent that can’t open a browser can’t inspect the layout to check the fit.",
       images: [
         {
           label: "Open Slide · earlier version",
@@ -171,7 +171,7 @@ export const openslide: AppGuide = {
         },
         {
           text: [
-            "**For editing in PowerPoint, check the file before handing it over.** Text slides opened with editable text, but tables and animations were not checked.",
+            "**Simple text slides exported with editable text for PowerPoint, but tables and animations were not checked.**",
           ],
         },
         {
@@ -186,7 +186,7 @@ export const openslide: AppGuide = {
   questions: [
     [
       "Can I export editable PowerPoint slides?",
-      "**Yes, for text.** We could edit every exported text box in PowerPoint.\n\nCheck tables and animations before you send the deck. Users have reported lost animations and tables that were hard to edit.",
+      "**Yes, for text.** The text boxes we exported stayed editable in PowerPoint. Tables and animations were not checked in PowerPoint; users have reported lost animations and tables that were hard to edit.",
       "Open Slide’s PowerPoint export",
       "https://github.com/open-slide/open-slide/releases/tag/%40open-slide/core%402.0.0",
     ],
