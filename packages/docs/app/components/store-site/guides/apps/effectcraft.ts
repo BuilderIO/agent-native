@@ -51,7 +51,7 @@ export const effectcraft: AppGuide = {
           app: "Published After Effects projects (.aep)",
           cells: [
             { status: "partial", text: "13 of 16 matched on opening" },
-            "All 16 opened. Three differed in nested composition settings, preview resolution or composition size and duration. These small files had no external footage.",
+            "All 16 projects opened, but none used external footage. Three had different settings for nested compositions, preview resolution or the size and duration of the composition.",
           ],
         },
         {

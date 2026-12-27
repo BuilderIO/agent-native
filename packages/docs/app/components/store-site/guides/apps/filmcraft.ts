@@ -124,7 +124,7 @@ export const filmcraft: AppGuide = {
         },
         {
           text: [
-            "You get the cuts without the pictures, and showing FilmCraft where to find the footage didn’t bring ours back. In this one, the clip plays on the left, but the edit can’t use it.",
+            "The cuts came across without the pictures. Relinking the footage didn’t bring the pictures back to the timeline.",
           ],
         },
         {

@@ -1,3 +1,4 @@
+import { verticalTabs, workflowImage } from "../../workflow-clips";
 import { clipSlide, codeServerEdit, codeServerFold } from "../clips";
 import type { AppGuide } from "../types";
 import { vsCodePerformance } from "../vs-code-performance";
@@ -284,17 +285,14 @@ export const codeServer: AppGuide = {
         },
         {
           text: [
-            "If you split the window, the list is grouped by side, so you can tell which file is where. You can search it too.",
+            "If you split the window, the list is grouped by side, so you can tell which file is where. Type .test to narrow the list to files like cart.test.ts and tax.test.ts.",
           ],
         },
         {
           images: [
             {
               label: "VS Code (OSS) with the Vertical Tabs mod",
-              src: "/store-preview/mods/code-server-vertical-tabs-detail.webp",
-              alt: "VS Code (OSS) with the Vertical Tabs mod listing six open files in two groups beside the code",
-              width: 2880,
-              height: 1800,
+              ...workflowImage(verticalTabs),
             },
           ],
         },

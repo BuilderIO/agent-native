@@ -130,11 +130,6 @@ export const stackedit: AppGuide = {
             },
           ],
         },
-        {
-          text: [
-            "The preview can still have gaps if the file links to pictures on your computer.",
-          ],
-        },
       ],
       credit: [
         "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional rooftop garden notes; no account linked.",
@@ -147,7 +142,7 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "StackEdit imports one Markdown file at a time. **Pictures stored beside the file stay behind.**",
+            "**Pictures stored beside your Markdown file stay behind.** StackEdit imports one file at a time.",
           ],
         },
         {
@@ -163,12 +158,12 @@ export const stackedit: AppGuide = {
         },
         {
           text: [
-            "When we typed a small Mermaid graph in the hosted editor, a branching diagram appeared beside the code.",
+            "A Mermaid diagram we typed into StackEdit appeared beside the code.",
           ],
         },
         {
           text: [
-            "When we imported a file containing four Mermaid diagrams, all four appeared as code. Typora is a better fit if you keep pictures alongside your writing.",
+            "In an imported file, all four Mermaid diagrams stayed as code. Typora is a better fit if you keep pictures alongside your writing.",
           ],
         },
       ],
@@ -183,7 +178,7 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**StackEdit previews LaTeX as you type.** Its math extension shows the formula beside the commands that produce it.",
+            "**StackEdit previews LaTeX as you type**, both within a sentence and on a line of its own.",
           ],
         },
         {
@@ -195,11 +190,6 @@ export const stackedit: AppGuide = {
               width: 2560,
               height: 1600,
             },
-          ],
-        },
-        {
-          text: [
-            "Our garden measurements appeared both within sentences and as equations on their own lines.",
           ],
         },
         {

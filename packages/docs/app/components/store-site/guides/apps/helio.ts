@@ -116,7 +116,7 @@ export const helio: AppGuide = {
       kind: "images",
       id: "scales",
       heading: "Can Helio help me write in a scale I don’t know?",
-      body: "**Helio lights up the rows in your scale.** A note on a darker row stands out immediately.\n\nThe highlighted rows follow scale changes within a tune. Switching Morning Tune from C Ionian to C Phrygian lights up a different set of rows, and Undo switches back.\n\nHelio handles those scales on its own. The Custom scale mod adds Studio Blues, the editable scale shown here.\n\nChanging the scale can also move notes, so the same passage may sound different.",
+      body: "**Helio lights up the rows in your scale.** A note on a darker row stands out immediately.\n\nThe highlighted rows follow scale changes within a tune. Switch from C Ionian to C Phrygian and the highlighted rows change with you.\n\nHelio handles those scales on its own. The Custom scale mod adds Studio Blues, the editable scale shown here.\n\nChanging the scale can also move notes, so the same passage may sound different.",
       images: [
         {
           label: "Helio, its example tune",

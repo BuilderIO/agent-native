@@ -203,14 +203,6 @@ export const photocraft: AppGuide = {
           ],
         },
       ],
-      clip: {
-        src: "/store-preview/guides/photocraft/photocraft-owl-bg-remove.mp4?v=30d409de38",
-        poster:
-          "/store-preview/guides/photocraft/photocraft-owl-bg-remove.webp?v=8e0cae2746",
-        width: 1280,
-        height: 800,
-        alt: "In PhotoCraft’s web edition, Object Selection kept the owl’s eye and beak but missed both ear tufts and the body. A layer mask hides the rest, then Undo restores the photo.",
-      },
       credit: [...creditParts([works.owl])],
     },
     {

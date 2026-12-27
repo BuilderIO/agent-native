@@ -75,12 +75,11 @@ export const openWebui: AppGuide = {
     {
       kind: "story",
       id: "models-and-tools",
-      heading:
-        "Can one Open WebUI setup serve several models, tools and people?",
+      heading: "Can I switch models in the middle of a chat?",
       blocks: [
         {
           text: [
-            "**Yes, you can switch models mid-chat, save reusable assistants and share one server across a household or team.** Type /model to change which model answers next without starting a new thread.",
+            "**Type /model to choose which model answers next.** You can keep the conversation in the same thread.",
           ],
         },
         {
@@ -100,7 +99,7 @@ export const openWebui: AppGuide = {
               text: "scheduled automations",
               href: "https://docs.openwebui.com/features/automations/",
             },
-            ". Users also report sharing a home server with family accounts and connecting MCP tools for a team.",
+            ". Some people share a server with family or connect MCP tools for their team.",
           ],
         },
         {
@@ -237,7 +236,7 @@ export const openWebui: AppGuide = {
         },
         {
           text: [
-            "Inline citations take you back to the passage behind an answer. We tested an image attachment, so we can’t judge the accuracy of document search.",
+            "Inline citations take you back to the passage behind an answer. We haven’t verified how accurately it finds passages in documents.",
           ],
         },
         {

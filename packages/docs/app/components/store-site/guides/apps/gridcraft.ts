@@ -58,7 +58,12 @@ export const gridcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**XLOOKUP found the same price in both apps** on a short price list.",
+            "GridCraft lists ",
+            {
+              text: "505 of Excel’s 523 functions",
+              href: "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/function-parity.md",
+            },
+            " as working, including SUM, IF, COUNTIF, FILTER, UNIQUE and LET. **XLOOKUP returned the same price for a monitor arm in both apps.**",
           ],
         },
         {
@@ -78,16 +83,6 @@ export const gridcraft: AppGuide = {
               width: 2000,
               height: 780,
             },
-          ],
-        },
-        {
-          text: [
-            "GridCraft lists ",
-            {
-              text: "505 of Excel’s 523 functions",
-              href: "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/function-parity.md",
-            },
-            " as working, including SUM, IF, COUNTIF, FILTER, UNIQUE and LET.",
           ],
         },
         {

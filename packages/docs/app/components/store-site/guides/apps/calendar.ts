@@ -141,7 +141,7 @@ export const calendar: AppGuide = {
       kind: "images",
       id: "week-planning",
       heading: "How do I find a time that works for everyone?",
-      body: "**You can see your teammates’ calendars alongside all your connected accounts.** Press W for the week and P to see who’s busy. D and M switch to day and month views, and ⌘K searches events.\n\nTo reschedule a meeting, Find a new time looks for openings across your calendars. In this made-up week, the overlap panel suggesting 1 PM and 2 PM comes from the optional Conflict Preview mod, which we haven’t tested live.",
+      body: "**You can see your teammates’ calendars alongside all your connected accounts.** Press W for the week and P to see who’s busy. D and M switch to day and month views, and ⌘K searches events.\n\nTo reschedule a meeting, Find a new time looks for openings across your calendars. The optional Conflict Preview mod adds the overlap panel shown here. Its suggestions of 1 PM and 2 PM are for a sample week.",
       images: [
         {
           label: "Agent-Native Calendar with the Conflict Preview mod",
@@ -160,12 +160,12 @@ export const calendar: AppGuide = {
       blocks: [
         {
           text: [
-            "**A personal Google Calendar account includes one free booking page.** Eligible paid plans also check several calendars at once, send guest reminders and take Stripe payments.",
+            "**Both calendars offer free booking links.** A personal Google Calendar account includes one booking page. Eligible paid plans also check several calendars at once, send guest reminders and take Stripe payments.",
           ],
         },
         {
           text: [
-            "In Agent-Native Calendar’s open-source template code, booking links support ",
+            "Agent-Native Calendar’s code includes ",
             {
               text: "multiple duration choices, custom questions, required co-hosts and guest reminder emails",
               href: "https://github.com/BuilderIO/agent-native/blob/main/templates/calendar/actions/create-booking-link.ts",

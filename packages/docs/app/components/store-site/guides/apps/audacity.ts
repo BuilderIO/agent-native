@@ -1,5 +1,4 @@
 import { auditionPerformance } from "../audition-performance";
-import { audacityNoiseReduction, clipSlide } from "../clips";
 import { auditionQuote } from "../review-quotes";
 import type { AppGuide } from "../types";
 import { works } from "../works";
@@ -30,12 +29,6 @@ export const audacity: AppGuide = {
       credit: works.macleod,
       width: 2200,
       height: 1380,
-    },
-    {
-      src: "/store-preview/guides/audacity/audacity-noise-reduction.webp",
-      alt: "Audacity’s Noise Reduction controls for learning a noise profile and adjusting the strength of the effect",
-      width: 1440,
-      height: 900,
     },
   ],
   verdict: {
@@ -144,10 +137,10 @@ export const audacity: AppGuide = {
           images: [
             {
               label: "Audacity",
-              ...clipSlide(audacityNoiseReduction),
-              alt: "Selecting a short sample of background noise and opening Noise Reduction in Audacity",
-              width: audacityNoiseReduction.width,
-              height: audacityNoiseReduction.height,
+              src: "/store-preview/guides/audacity/audacity-noise-reduction.webp",
+              alt: "The Noise reduction window in Audacity, with a button to learn the noise and sliders for how much to take out",
+              width: 1440,
+              height: 900,
             },
           ],
         },

@@ -1,4 +1,3 @@
-import { clipSlide, shotcutTracking, shotcutVertical } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -34,13 +33,6 @@ export const shotcut: AppGuide = {
       credit: [works.fjords, works.macleod],
       width: 3200,
       height: 2000,
-    },
-    {
-      src: "/store-preview/guides/shotcut/tracking-shotcut.webp",
-      alt: "Shotcut’s Motion Tracker, with a green box over a red cabin beside a snowy stream",
-      width: 3200,
-      height: 2000,
-      credit: [works.fjords, works.macleod],
     },
   ],
   verdict: {
@@ -247,11 +239,11 @@ export const shotcut: AppGuide = {
           images: [
             {
               label: "Shotcut",
-              detail: "tracking a moving shape in a second clip",
-              ...clipSlide(shotcutTracking),
-              alt: "A green tracking box follows a red shape across an illustrated mountain landscape in Shotcut",
-              width: shotcutTracking.width,
-              height: shotcutTracking.height,
+              detail: "the green box is following the cabin",
+              src: "/store-preview/guides/shotcut/tracking-shotcut.webp",
+              alt: "Shotcut’s Motion Tracker, with a green box over a red cabin beside a snowy stream",
+              width: 3200,
+              height: 2000,
             },
           ],
         },
@@ -325,11 +317,12 @@ export const shotcut: AppGuide = {
           images: [
             {
               label: "Shotcut",
-              detail: "a vertical project with a title over the footage",
-              ...clipSlide(shotcutVertical),
-              alt: "Shotcut plays a vertical video of the northern lights with a title over the sky",
-              width: shotcutVertical.width,
-              height: shotcutVertical.height,
+              detail:
+                "a vertical project, with a wide clip enlarged to fill it",
+              src: "/store-preview/guides/shotcut/vertical-shotcut.webp",
+              alt: "A tall video of an aurora in Shotcut, with the words This is what aurora looks like from above",
+              width: 3200,
+              height: 2000,
             },
           ],
         },

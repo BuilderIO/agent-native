@@ -1,7 +1,12 @@
+import {
+  squooshBatch,
+  squooshLimit,
+  workflowImage,
+} from "../../workflow-clips";
 import { clipSlide, squooshQuality, squooshResize } from "../clips";
 import { compressionPerformance } from "../tinypng-compression";
 import type { AppGuide } from "../types";
-import { creditParts, works } from "../works";
+import { creditParts, works, libraryOfCongress } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const squoosh: AppGuide = {
@@ -243,10 +248,7 @@ export const squoosh: AppGuide = {
             {
               label: "Squoosh",
               detail: "with the mod",
-              src: "/store-preview/mods/squoosh-batch-compression-wide.webp",
-              alt: "Two mountain photos in Squoosh with the Compress multiple images mod, each with its new size, and a button that saves all the JPEGs",
-              width: 2484,
-              height: 1035,
+              ...workflowImage(squooshBatch),
             },
           ],
         },
@@ -258,30 +260,50 @@ export const squoosh: AppGuide = {
           href: "https://www.agent-native.com/apps/mods/squoosh-batch-compression/",
         },
         " mod. ",
-        ...creditParts([works.mountainLake, works.snowyMountain]),
+        ...creditParts([
+          libraryOfCongress("https://www.loc.gov/item/2011634320/"),
+          {
+            text: "Tingwei Zhang",
+            href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+          },
+          {
+            text: "Wilfredo Rodríguez",
+            href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
+          },
+        ]),
       ],
     },
     {
       kind: "story",
       id: "formats-and-limits",
-      heading: "Can you compare formats or hit an exact file size?",
+      heading: "Can I keep a photo under an upload limit?",
       blocks: [
         {
           text: [
-            "**Load the same photo on both sides to compare MozJPEG, WebP, AVIF or beta JPEG XL.** You see the byte savings and fine detail side by side before downloading.",
+            "**The optional Limit size mod adjusts quality to fit a file under the limit you set.** With a 200 KB limit, the desert photo came out at 193 KB. The mod works with MozJPEG, lossy WebP and AVIF.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Squoosh",
+              detail: "with the Limit size mod",
+              ...workflowImage(squooshLimit),
+            },
           ],
         },
         {
           text: [
-            "On a very large photo, wait until Squoosh finishes loading before switching to WebP, or you can get no file and no warning. Keep a JPEG copy if you use JPEG XL, and keep originals if a phone hits a memory error on AVIF.",
+            "Without the mod, put the same photo on both sides and adjust quality by hand. Compare the file sizes and zoom in to see which format keeps more detail. Squoosh also offers JPEG XL in beta.",
           ],
         },
         {
           text: [
-            "Because Squoosh resets its settings on every file, Agent-Native offers optional mods for repeatable exports: Limit size fits MozJPEG, lossy WebP or AVIF under a KB ceiling, Compression recipes starts from presets like Web hero or Social JPG, and Crop freely lets you crop before comparing encoders.",
+            "On a large photo, switching to WebP before it finishes loading can leave you with no file and no warning. Some phones run out of memory when encoding AVIF.",
           ],
         },
       ],
+      credit: creditParts([works.desertBus]),
     },
   ],
   questions: [

@@ -203,7 +203,7 @@ export const deckcraft: AppGuide = {
     {
       kind: "images",
       id: "copy-and-paste-in-deckcraft",
-      heading: "Can I reuse slides, pictures and text in DeckCraft?",
+      heading: "How much of an existing deck can I reuse?",
       body: "**You can’t copy slides or shapes between two DeckCraft windows.** If a pasted picture doesn’t appear, use the Picture button. People reported this problem on several systems.\n\nFor text from another app, try the keyboard shortcut. Users say the Paste button and right-click Paste can erase selected text without inserting the replacement.\n\nPress Undo if that happens. We haven’t tried pasting from other apps ourselves.",
       images: [
         {

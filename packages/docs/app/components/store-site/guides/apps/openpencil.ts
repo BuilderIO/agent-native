@@ -209,12 +209,12 @@ export const openpencil: AppGuide = {
       blocks: [
         {
           text: [
-            "Figma reopened all 20 copies with editable headings. **In 19 copies, the design matched the original apart from our edit.**",
+            "**A design can look wrong in OpenPencil and still come back intact in Figma.** Figma reopened all 20 copies with editable headings. In 19, only our edit changed the design.",
           ],
         },
         {
           text: [
-            "OpenPencil’s own view is the weak spot. All 11 designs we could judge looked different on opening, with problems such as gray boxes, a missing logo and cyclists turned into black silhouettes.",
+            "All 11 designs we could check in OpenPencil looked different there. A logo disappeared from one, and five cyclists turned into black silhouettes in another.",
           ],
         },
         {
