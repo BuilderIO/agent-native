@@ -26,7 +26,10 @@ import { questionsFor } from "../components/store-site/store-comparison-question
 import { separateTests } from "../components/store-site/store-fieldwork";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
-import { comparisonBundleInput } from "../lib/comparison-bundle.server";
+import {
+  comparisonBundleInput,
+  missingPairedNotes,
+} from "../lib/comparison-bundle.server";
 import { localizedFeatureRows } from "../lib/feature-rows.server";
 import { gradeReasons } from "../lib/grade-reasons.server";
 import {
@@ -124,14 +127,7 @@ export async function loader({
   const trial = report?.fieldwork?.trial;
   const localTrial = localizedFieldwork?.trial;
   const hidePairedSpeed =
-    locale !== "en-US" &&
-    Boolean(trial?.pairedGradeNotice) &&
-    (!localTrial?.pairedGradeNotice ||
-      localTrial.pairedGradeNotice === trial?.pairedGradeNotice ||
-      Object.entries(trial?.gradeNotes ?? {}).some(([name, source]) => {
-        const note = localTrial.gradeNotes?.[name];
-        return source && (!note || note === source);
-      }));
+    locale !== "en-US" && missingPairedNotes(trial, localTrial);
   const translatedNotes = new Map<string, Set<string>>();
   function addNote(app: string, note: string) {
     const names = translatedNotes.get(note) ?? new Set<string>();

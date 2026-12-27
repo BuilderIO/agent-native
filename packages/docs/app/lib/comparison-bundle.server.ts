@@ -2,6 +2,7 @@ import { reviews } from "../components/store-site/guides";
 import { guideData } from "../components/store-site/guides/comparisons";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
+import type { Trial } from "../components/store-site/store-fieldwork";
 import { guideScores } from "./store-report.server";
 
 export function comparisonBundleInput(
@@ -41,4 +42,16 @@ export function comparisonBundleInput(
     additionalTrials,
     speedNotes,
   };
+}
+
+export function missingPairedNotes(trial?: Trial, local?: Trial) {
+  return (
+    Boolean(trial?.pairedGradeNotice) &&
+    (!local?.pairedGradeNotice ||
+      local.pairedGradeNotice === trial?.pairedGradeNotice ||
+      Object.entries(trial?.gradeNotes ?? {}).some(([name, source]) => {
+        const note = local.gradeNotes?.[name];
+        return source && (!note || note === source);
+      }))
+  );
 }
