@@ -481,7 +481,11 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         : index === original && review && !participants.includes(review.name)
           ? (trial?.untimedReviewNote ?? trial?.gradeNotes?.[timed])
           : index === original && review && trial?.originalReviewNote
-            ? [trial.originalReviewNote, trial.gradeNotes?.[timed]]
+            ? [
+                trial.originalReviewNote,
+                trial.originalReviewExtra?.[review.id],
+                trial.gradeNotes?.[timed],
+              ]
                 .filter(Boolean)
                 .join(" ")
             : trial?.gradeNotes?.[timed]);
