@@ -364,7 +364,7 @@ export const pixelmator: GuideData = {
     ],
     [
       "What if I mostly edit RAW photos?",
-      "**Look at LightCraft’s Mac app instead.** It's a free app for sorting and editing photos, while the editors here are built for single pictures.\n\nIn LightCraft’s web edition, 6 of 8 batches with a 42-megapixel RAW photo crashed, along with every export at 45 megapixels or more.",
+      "**LightCraft’s free Mac app can sort and edit a whole photo collection.** The editors here focus on one picture at a time.\n\nIn LightCraft’s web app, 6 of 8 batches with a 42-megapixel RAW photo crashed. All four individual exports from 45 to 60 megapixels also crashed.",
       "Compare free Lightroom alternatives",
       "https://www.agent-native.com/apps/alternatives/lightroom/",
     ],
