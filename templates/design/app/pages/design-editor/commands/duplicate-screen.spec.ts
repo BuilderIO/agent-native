@@ -920,6 +920,36 @@ describe("runDuplicateScreen", () => {
     expect(args.duplicateInFlightRef.current.size).toBe(0);
   });
 
+  it("focuses only the first successful copy of a Cmd+D group", async () => {
+    const args = duplicateArgsWithOccupiedFrame({
+      x: 700,
+      y: 0,
+      width: 640,
+      height: 480,
+    });
+    const request = {
+      mode: "cmd-d" as const,
+      historyBatchId: "group",
+      duplicateStackSourceIds: ["source", "occupied"],
+    };
+    args.createFileAsync = vi
+      .fn()
+      .mockResolvedValueOnce({ id: "first" })
+      .mockResolvedValueOnce({ id: "second" });
+
+    const first = await runDuplicateScreen(args, "source", request);
+    const second = await runDuplicateScreen(args, "occupied", request);
+
+    // oracle-change: both IDs reach group selection without a second focus.
+    expect([first, second]).toEqual(["first", "second"]);
+    expect(args.focusCreatedScreen).toHaveBeenCalledTimes(1);
+    expect(args.focusCreatedScreen).toHaveBeenCalledWith(
+      first,
+      expect.any(Object),
+      expect.any(Object),
+    );
+  });
+
   it("keeps a placed copy if the editor fails to display it", async () => {
     const args = duplicateArgsWithOccupiedFrame({
       x: 700,

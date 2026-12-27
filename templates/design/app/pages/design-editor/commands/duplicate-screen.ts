@@ -1039,10 +1039,17 @@ export async function runDuplicateScreen(
         content,
         result,
       });
-      focusCreatedScreen(nextId, createdGeometry, {
-        preserveCamera: request?.preserveCamera,
-        suppressLineupRecenter: request?.preserveCamera,
-      });
+      // The canvas selects the completed group. Switching the active editor
+      // for every intermediate save loads each copy and moves the camera.
+      if (
+        request?.mode !== "cmd-d" ||
+        !duplicateBatch?.succeededSourceIds.size
+      ) {
+        focusCreatedScreen(nextId, createdGeometry, {
+          preserveCamera: Boolean(request?.preserveCamera),
+          suppressLineupRecenter: Boolean(request?.preserveCamera),
+        });
+      }
       recordFileCreationHistoryEntry({
         filename: savedFilename,
         content,
