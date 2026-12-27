@@ -145,24 +145,24 @@
       "t": "Una tabla dinámica en la edición web de GridCraft con ventas ficticias de cuatro regiones. Al mover Month de Rows a Columns, la lista larga se convierte en una tabla pequeña con una columna por mes. Después, Month vuelve a su sitio."
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "b98c614d3fcc",
-      "t": "Una lista de ventas o un presupuesto pueden funcionar bien como archivo independiente. Comprueba los totales que dependan de las fórmulas de Google antes de usarlos."
+      "h": "24baa51ef261",
+      "t": "**Comprueba los totales que dependen de las fórmulas de Google.** Los resultados de las fórmulas que aparecen abajo corresponden a la herramienta de línea de comandos de GridCraft con un libro de trabajo basado en una descarga de Google Sheets."
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
       "t": "**Tus archivos siguen siendo tuyos.** Son archivos de Excel normales en tu propio ordenador, así que puedes copiarlos, hacer copias de seguridad o abrirlos en Excel sin depender de una cuenta."
     },
     "alt:google-sheets:app:gridcraft.rev.good[1]": {
-      "h": "0a300a07e9bd",
-      "t": "**Las fórmulas sencillas pueden seguir funcionando.** En un libro que recreamos a partir de una descarga de Google Sheets, la herramienta de línea de comandos de GridCraft recalculó correctamente SUM y un FILTER con una condición."
+      "h": "252b7c8c8083",
+      "t": "**Los totales sencillos pueden seguir actualizándose.** SUM y un FILTER con una condición se recalcularon correctamente."
     },
     "alt:google-sheets:app:gridcraft.rev.good[2]": {
       "h": "21cc5baf8390",
       "t": "**Puedes resumir las ventas por región o por mes.** La aplicación independiente de GridCraft para Mac dio los mismos totales de tabla dinámica que Excel."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[0]": {
-      "h": "b76951fc07dc",
-      "t": "**Un total puede parecer correcto y aun así estar mal.** La herramienta de línea de comandos de GridCraft conservó un resultado antiguo de QUERY sin avisar y calculó mal el total de un FILTER con dos condiciones."
+      "h": "97d2c6da0916",
+      "t": "**Un total puede parecer correcto y aun así estar mal.** QUERY conservó un resultado antiguo sin avisar, y un FILTER con dos condiciones devolvió un total incorrecto."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[1]": {
       "h": "12fe87781ebc",
@@ -193,8 +193,8 @@
       "t": "¿Seguirán actualizándose las fórmulas de Google?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "58cb0ad10281",
-      "t": "**Reescribe las fórmulas que deban mantenerse actualizadas.** La herramienta de línea de comandos de GridCraft conservó el resultado anterior de QUERY después de que cambiara un valor, y GridCraft indica que cabe esperar lo mismo con IMPORTRANGE.\n\n**Comprueba también FILTER y SORT.** Al filtrar con dos condiciones, el total fue incorrecto, y al ordenar de mayor a menor se produjo un error."
+      "h": "a112ae112214",
+      "t": "**Reescriba las fórmulas que deben mantenerse actualizadas.** La herramienta de línea de comandos de GridCraft conservó el resultado anterior de QUERY después de cambiar un valor. GridCraft advierte que IMPORTRANGE puede hacer lo mismo.\n\nCompruebe también FILTER y SORT. Filtrar con dos condiciones dio un total incorrecto, y ordenar de mayor a menor devolvió un error."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",

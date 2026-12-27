@@ -53,8 +53,8 @@
       "t": "FreeCAD est une application de CAO gratuite et open source pour concevoir des pièces, des assemblages et des opérations de fraisage. Ouvrir une pièce SOLIDWORKS fournie par un client est plus compliqué : demandez d’abord un fichier STEP."
     },
     "rev:freecad:v.intro": {
-      "h": "c0b05999cb5d",
-      "t": "FreeCAD réunit la conception 3D et des outils de fraisage dans une application gratuite. Quand un fournisseur vous demande de déplacer un trou, **la possibilité de modifier l’esquisse d’origine** est importante."
+      "h": "86d5b6f1b139",
+      "t": "Un fournisseur vous demande de déplacer un trou de fixation de quelques millimètres. Pouvez-vous **modifier l'esquisse d'origine**, ou devez-vous reconstruire la pièce ?"
     },
     "rev:freecad:v.good[0]": {
       "h": "f0267045b825",

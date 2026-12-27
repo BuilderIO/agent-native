@@ -13,8 +13,8 @@
       "t": "Todoist macht aus einem einfachen eingegebenen Satz **eine wiederkehrende Aufgabe mit bereits festgelegtem Datum**."
     },
     "alt:todoist:orig.rev.intro": {
-      "h": "104fa3facfb1",
-      "t": "Todoist ist eine einfache Liste, in die du ganze Sätze eingibst. Schreib „Pflanzen jeden Freitag gießen“ und du erhältst eine wiederkehrende Aufgabe mit bereits eingestelltem Datum.\n\nIn der Ansicht „Heute“ werden dann die fälligen Aufgaben aus all deinen Projekten gesammelt. So kannst du bis morgen alles andere ignorieren."
+      "h": "a1c9946f5cbf",
+      "t": "Todoist ist eine einfache Liste, in die Sie Sätze eintippen. Schreiben Sie „die Pflanzen jeden Freitag gießen“ und Sie erhalten **eine wiederkehrende Aufgabe mit bereits eingestelltem Datum**.\n\nIn der Ansicht Heute sehen Sie dann, was in all Ihren Projekten fällig ist. Alles andere können Sie bis morgen ausblenden."
     },
     "alt:todoist:orig.rev.good[0]": {
       "h": "4cfd12212ec5",
@@ -97,8 +97,8 @@
       "t": "Hilfeseite von Todoist"
     },
     "alt:todoist:app:super-productivity.intro": {
-      "h": "03d430a22aa9",
-      "t": "Super Productivity ist eine kostenlose Aufgabenliste mit einem Timer für jede Aufgabe und einem Plan für jeden Tag."
+      "h": "0a5794efbc1f",
+      "t": "Super Productivity ist eine kostenlose Aufgabenliste mit **einem Timer für jede Aufgabe und einem Plan für jeden Tag**."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
       "h": "2e33db863653",
@@ -129,16 +129,16 @@
       "t": "Super Productivity ist eine To-do-Liste mit integrierter Stoppuhr. Sie schätzen, wie lange jede Aufgabe dauert, starten den Timer, wenn Sie anfangen, und er zählt während der Arbeit mit.\n\nAm Ende des Tages haben Sie **einen Überblick darüber, wofür Ihre Stunden draufgingen**, und sehen zugleich, was erledigt ist."
     },
     "alt:todoist:app:super-productivity.rev.good[0]": {
-      "h": "cecb5f8d49d8",
-      "t": "**Sie können sehen, ob die Arbeit des Tages passt.** Die Anleitung von Super Productivity sagt, der Planer addiere Ihre Schätzungen für jeden Tag."
+      "h": "c14c27033d24",
+      "t": "**Sie sehen, ob die Arbeit des Tages in den Zeitplan passt.** Laut Super Productivity addiert der Planer Ihre Zeitschätzungen für jeden Tag."
     },
     "alt:todoist:app:super-productivity.rev.good[1]": {
       "h": "f21dd871653a",
       "t": "**Sie erhalten alles kostenlos und ohne Konto.** Wiederkehrende Aufgaben, Erinnerungen, der Timer und Fokus-Sitzungen werden nicht für einen kostenpflichtigen Plan zurückgehalten. Den gibt es nicht."
     },
     "alt:todoist:app:super-productivity.rev.good[2]": {
-      "h": "c950e49d1d7c",
-      "t": "**Ihre Todoist-Projekte können Sie mitnehmen.** Laut Anleitung importiert das Import-Tool offene Aufgaben, Unteraufgaben, Labels und Fälligkeitstermine. Sie wählen aus, welche Projekte Sie übernehmen möchten. Bereits vorhandene Inhalte werden nicht verändert. Dafür benötigen Sie einen Schlüssel aus den Todoist-Einstellungen. CSV-Dateien lassen sich nicht einlesen."
+      "h": "9c971819333d",
+      "t": "**Ihre Todoist-Projekte können Sie mitnehmen.** Laut Super Productivity importiert das Importwerkzeug offene Aufgaben, Unteraufgaben, Labels und Fälligkeitstermine, ohne Ihre Liste zu verändern. Dafür ist ein Schlüssel aus den Todoist-Einstellungen erforderlich. CSV-Dateien kann es nicht lesen."
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
       "h": "e96bd9d19344",
@@ -209,8 +209,8 @@
       "t": "Anleitung von Super Productivity"
     },
     "alt:todoist:app:vikunja.intro": {
-      "h": "3f2589de2e1b",
-      "t": "Vikunja ist eine kostenlose Aufgaben-App für eine Person oder ein ganzes Team, die Sie auf Ihrem eigenen Server betreiben können."
+      "h": "b309e8485760",
+      "t": "Vikunja ist eine kostenlose Aufgaben-App für **gemeinsame Projekte, die Sie auf Ihrem eigenen Server betreiben können**."
     },
     "alt:todoist:app:vikunja.slides[0].alt": {
       "h": "588e66a7e159",
@@ -277,8 +277,8 @@
       "t": "Kann Vikunja mein Todoist-Konto importieren?"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "c737310d9153",
-      "t": "Ja, aber auf Ihrem eigenen Server ist die Todoist-Option zunächst ausgeschaltet. Die Person, die den Server betreibt, muss sie mit einem Schlüssel von der Todoist-Entwicklerwebsite aktivieren. CSV-Importe sind ebenfalls in der Vikunja-Anleitung aufgeführt. Legen Sie zuerst die Spalten für Titel und Fälligkeitstermin fest, sonst werden Aufgaben ohne Titel und Datum importiert."
+      "h": "88e93c2b241a",
+      "t": "Ja, aber auf dem eigenen Server ist die Todoist-Option zunächst deaktiviert. Die Person, die den Server betreibt, muss sie mit einem Schlüssel von der Entwicklerseite von Todoist aktivieren. Vikunja importiert auch CSV-Dateien. Legen Sie zuerst die Spalten für Titel und Fälligkeitstermin fest, sonst werden Aufgaben ohne Titel und Datum importiert."
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -321,8 +321,8 @@
       "t": "Kann ich meine Todoist-Projekte und Aufgaben mitbringen?"
     },
     "alt:todoist:compat.body": {
-      "h": "7f7b7b9732ee",
-      "t": "**Übertrage zuerst ein Projekt und vergleiche es mit dem Original.** Keine der beiden Apps wurde mit einem echten Todoist-Konto getestet.\n\nBeim Test mit einer zweizeiligen CSV-Datei im Todoist-Format ließ Vikunjas Import das Datum und die Wiederholung einer Aufgabe mit der Fälligkeit „jeden Freitag“ weg, ohne darauf hinzuweisen."
+      "h": "13b492114729",
+      "t": "**Verschieben Sie zuerst ein Projekt und vergleichen Sie es mit dem Original.** Keine der beiden Apps wurde mit einem echten Todoist-Konto getestet.\n\nBei unserem kleinen CSV-Test hat Vikunja bei einer Aufgabe mit Fälligkeit „jeden Freitag“ Datum und Wiederholung ohne Warnung entfernt."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -353,8 +353,8 @@
       "t": "Kann keine CSV-Dateien lesen"
     },
     "alt:todoist:compat.table.row[0].c[2]": {
-      "h": "1af57c583b50",
-      "t": "Laut Anleitung werden offene Aufgaben, Labels und Fälligkeitsdaten übernommen. **Abschnitte, Erinnerungen und angehängte Dateien bleiben zurück**."
+      "h": "e4ddd9e548e1",
+      "t": "Laut Super Productivity werden offene Aufgaben, Labels und Fälligkeitstermine übernommen. **Abschnitte, Erinnerungen und angehängte Dateien bleiben zurück**."
     },
     "alt:todoist:compat.table.row[1].c[0]": {
       "h": "2159f538bbfd",
@@ -525,8 +525,8 @@
       "t": "Ist Todoist kostenlos?"
     },
     "cmp:todoist:qa[0][1]": {
-      "h": "9c8276b0583d",
-      "t": "Ja, mit Einschränkungen. Der kostenlose Tarif umfasst fünf persönliche Projekte und fünf Teamprojekte. Jedes kann 300 offene Aufgaben enthalten. Das gilt für alle Todoist-Tarife. Pro kostet bei jährlicher Zahlung $5 pro Monat."
+      "h": "17fc304af23e",
+      "t": "**Ja, mit Einschränkungen.** Der kostenlose Tarif umfasst fünf persönliche Projekte und fünf Teamprojekte, jeweils mit maximal 300 offenen Aufgaben in allen Tarifen. Pro kostet bei jährlicher Zahlung $5 pro Monat."
     },
     "cmp:todoist:qa[0][2]": {
       "h": "b768f0d84f7c",
@@ -537,8 +537,8 @@
       "t": "Was ist die beste kostenlose Todoist-Alternative?"
     },
     "cmp:todoist:qa[1][1]": {
-      "h": "ba8e42445ff0",
-      "t": "Für dich allein eignet sich Super Productivity. Vikunja ist eine gute Wahl, wenn du Projekte teilst und einen Server betreiben kannst."
+      "h": "27d13945ecee",
+      "t": "**Super Productivity für die persönliche Planung oder Vikunja für gemeinsame Projekte**, wenn Sie einen Server betreiben können."
     },
     "cmp:todoist:qa[1][2]": {
       "h": "5fc713926fcf",
@@ -549,8 +549,8 @@
       "t": "Kann ich meine Aufgaben aus Todoist übertragen?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "91983f260b9f",
-      "t": "Ja. Sowohl Super Productivity als auch Vikunja können sie direkt importieren. Für Super Productivity brauchst du einen Schlüssel aus den Todoist-Einstellungen. Der Importer kann keine CSV-Dateien einlesen. Du kannst aber jedes Projekt als CSV-Datei speichern, um es zu archivieren."
+      "h": "584ea12d486b",
+      "t": "**Ja, beide Apps bieten Todoist-Importfunktionen.** Super Productivity benötigt einen Schlüssel aus den Todoist-Einstellungen und kann keine CSV-Dateien lesen. Sie können aber weiterhin jedes Projekt als CSV für Ihre Unterlagen speichern."
     },
     "cmp:todoist:qa[2][2]": {
       "h": "f34268e42a88",
@@ -561,8 +561,8 @@
       "t": "Funktioniert Super Productivity auf dem iPhone?"
     },
     "cmp:todoist:qa[3][1]": {
-      "h": "54f67d3ba97c",
-      "t": "Ja, auch auf Android. Damit überall dieselben Aufgaben angezeigt werden, musst du die Synchronisierung auf jedem Gerät einrichten. Die Agent-Native-Version speichert Aufgaben auf dem Computer, auf dem du sie installierst, und synchronisiert sie nicht."
+      "h": "313325ce6530",
+      "t": "**Ja, auch auf Android**, sobald Sie die Synchronisierung auf jedem Gerät eingerichtet haben. Die Agent-Native-Version speichert Aufgaben auf einem Computer und synchronisiert sie nicht."
     },
     "cmp:todoist:qa[3][2]": {
       "h": "2e500c4d8cdf",
@@ -573,8 +573,8 @@
       "t": "Ist Todoist Open Source?"
     },
     "cmp:todoist:qa[4][1]": {
-      "h": "3df826f30aaa",
-      "t": "Nein. Super Productivity und Vikunja sind Open Source."
+      "h": "c8afef89b0dc",
+      "t": "**Nein.** Super Productivity und Vikunja sind kostenlos."
     },
     "cmp:todoist:qa[4][2]": {
       "h": "94fe81705a67",
@@ -619,6 +619,34 @@
     "gr:alternatives/todoist:Vikunja:Performance.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
+    },
+    "cmp:todoist:gridIntro": {
+      "h": "abbb697e5b60",
+      "t": "Alle drei ordnen Aufgaben in Projekte, Unteraufgaben und Boards ein. Todoist punktet mit **wiederkehrenden Terminen in einfacher Sprache und Smartphone-Apps**, während Super Productivity integrierte Zeiterfassung und einen Tagesplaner bietet.\n\nVikunja unterstützt gemeinsame Projekte und Self-Hosting, bietet aber weder einen integrierten Kalender noch eine iPhone-App."
+    },
+    "cmp:todoist:fb[2].love": {
+      "h": "5014a4a6a90d",
+      "t": "**Zu Hause für gemeinsame Listen betreiben.** Eine Person berichtet, dass sie nach dem Wechsel zum selbst gehosteten Vikunja nicht mehr zurückgeblickt hat."
+    },
+    "cmp:todoist:fb[2].miss": {
+      "h": "e35f9666b721",
+      "t": "**Tastatursteuerung.** Eine Person, die Vikunja lokal betreibt, hätte sich eine stärker auf die Tastatur ausgerichtete Oberfläche gewünscht."
+    },
+    "cmp:todoist:fb[2].q[0].text": {
+      "h": "c358c90413c3",
+      "t": "Vor ein paar Jahren bin ich zum „Self-Hosting“ von Vikunja gewechselt und habe es seitdem nicht bereut."
+    },
+    "cmp:todoist:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:todoist:fb[2].q[1].text": {
+      "h": "6ee2a50ca77c",
+      "t": "Ich nutze Vikunja auch lokal für mich selbst, aber die Bedienung ist wirklich nicht besonders gut und die App lässt sich nicht gut per Tastatur steuern, was schade ist."
+    },
+    "cmp:todoist:fb[2].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     }
   }
 }

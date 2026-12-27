@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) 會在 Agent-Native 中開啟您現有的專案，但它的擴充功能目錄缺少 Microsoft 幾款最受歡迎的工具。"
     },
     "rev:code-server:v.intro": {
-      "h": "f600cf9e2f69",
-      "t": "VS Code (OSS) 是 VS Code 背後的開源編輯器，提供相同的編輯器、專案和 Git 存放庫。**您的擴充功能和設定在這裡也會用得順手嗎？**"
+      "h": "3480c402e61e",
+      "t": "**您的擴充功能與設定在 VS Code (OSS) 中能無縫銜接嗎？**"
     },
     "rev:code-server:v.good[0]": {
       "h": "3a845283157c",

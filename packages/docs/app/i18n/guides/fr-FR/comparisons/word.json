@@ -5,8 +5,8 @@
       "t": "Un collègue vous demande de vérifier une clause à la page 12 d’un contrat. Si vous l’ouvrez dans une alternative gratuite à Word, **la page 12 aura-t-elle le même sens pour vous deux** ?"
     },
     "alt:word:overview": {
-      "h": "c34e8b659a8e",
-      "t": "LibreOffice Writer vous permet de gérer un long rapport depuis sa barre latérale, tandis que WordCraft met à portée de main les onglets et styles familiers. ONLYOFFICE permet à une équipe de travailler en ligne sur un même document partagé. GenOffice Docs peut afficher les modifications de son assistant IA sous forme de révisions suivies, selon ses créateurs. Les quatre sont gratuits sur Mac, Windows et Linux. **Vérifiez les révisions suivies, les notes de bas de page et les sauts de page dans l’éditeur utilisé par vos lecteurs.**"
+      "h": "c47e34e68b6f",
+      "t": "**Vérifiez les modifications suivies, les notes de bas de page et les sauts de page dans l’éditeur utilisé par vos lecteurs.** Les quatre alternatives sont gratuites sur Mac, Windows et Linux.\n\nWordCraft propose des onglets familiers, tandis que LibreOffice Writer vous permet de gérer un long rapport depuis sa barre latérale. ONLYOFFICE permet à une équipe de modifier une même copie en ligne. GenOffice indique que son assistant peut afficher les modifications suivies."
     },
     "alt:word:orig.intro": {
       "h": "d58a2825025c",
@@ -177,8 +177,8 @@
       "t": "**La mise en page reste souvent proche de l’original.** Parmi les quatre éditeurs, WordCraft a le plus souvent conservé la position des mots dans les PDF exportés."
     },
     "alt:word:app:wordcraft.rev.good[1]": {
-      "h": "88d6c2484629",
-      "t": "**Les marques de révision restent visibles.** WordCraft affiche les modifications de chaque personne dans une couleur différente, avec les commentaires à côté du texte. Nous avons également trouvé les modifications suivies dans les fichiers enregistrés par son outil en ligne de commande."
+      "h": "7808abed8b18",
+      "t": "**Les modifications de chaque personne qui relit le document ont leur propre couleur.** Les commentaires apparaissent à côté du texte. Les fichiers enregistrés avec l’outil en ligne de commande de WordCraft contenaient toujours les modifications suivies, même si nous n’avons pas ouvert ces copies dans Word."
     },
     "alt:word:app:wordcraft.rev.good[2]": {
       "h": "ee40d36bf1ba",
@@ -293,8 +293,8 @@
       "t": "**Il tient la route sur des centaines de pages.** Une personne y a rédigé toute sa thèse, et une autre dit qu’écrire un roman avec ce logiciel est un plaisir. Modifiez le style d’un titre et tous les chapitres suivent."
     },
     "alt:word:app:libreoffice-writer.rev.good[1]": {
-      "h": "6d29ae98f457",
-      "t": "**Certaines macros Word peuvent fonctionner.** L’aide de LibreOffice indique qu’il faudra peut-être les modifier au préalable. WordCraft et ONLYOFFICE ne peuvent pas exécuter les macros Word."
+      "h": "fddd1d611ad8",
+      "t": "**Certaines macros Word peuvent s’exécuter dans Writer.** Vous devrez peut-être d’abord les modifier. WordCraft et ONLYOFFICE ne peuvent pas exécuter les macros Word."
     },
     "alt:word:app:libreoffice-writer.rev.good[2]": {
       "h": "03db54a40c49",
@@ -417,8 +417,8 @@
       "t": "**Vérifiez les légendes et les commentaires.** Dans certains documents enregistrés depuis ONLYOFFICE, les mots se collaient dans les légendes des images et certains commentaires masqués perdaient leur lien avec la page."
     },
     "alt:word:app:onlyoffice.rev.bad[1]": {
-      "h": "e21c92621afd",
-      "t": "**La fusion de courriers nécessite un document en ligne.** L’aide d’ONLYOFFICE indique que vous ne pouvez pas fusionner une liste de noms dans une lettre enregistrée sur votre ordinateur. Les macros écrites pour Word doivent aussi être réécrites."
+      "h": "e8311d8bd952",
+      "t": "**Le publipostage nécessite un document en ligne.** Vous ne pouvez pas fusionner une liste de noms dans une lettre enregistrée sur votre ordinateur. Les macros écrites pour Word doivent aussi être réécrites."
     },
     "alt:word:app:onlyoffice.rev.bad[2]": {
       "h": "9d813d3c008a",
@@ -505,8 +505,8 @@
       "t": "GenOffice Docs est un traitement de texte avec un assistant à côté de la page. Ses créateurs indiquent que vous pouvez lui demander de réécrire une section, ou fermer le panneau et taper comme dans Word."
     },
     "alt:word:app:genoffice-docs.rev.good[0]": {
-      "h": "494ef3b1ac4f",
-      "t": "**Vous gardez le contrôle de l’IA.** Ses créateurs indiquent que lorsque le suivi des modifications est activé, les modifications de l’IA apparaissent comme des modifications suivies. Vous pouvez ainsi accepter celles qui vous conviennent et rejeter les autres."
+      "h": "380b75689162",
+      "t": "**Vous pouvez relire une réécriture par l’IA avant de l’accepter.** GenOffice indique que lorsque le suivi des modifications est activé, l’assistant marque ses modifications pour que vous puissiez accepter ou refuser chacune d’elles."
     },
     "alt:word:app:genoffice-docs.rev.good[1]": {
       "h": "e4894206e61a",

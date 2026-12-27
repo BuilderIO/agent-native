@@ -583,6 +583,14 @@
     "gr:reviews/graphviz:OmniGraffle:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
+    },
+    "rev:graphviz:note:connectors": {
+      "h": "533623bf3985",
+      "t": "OmniGraffle では、図形を動かしても線がつながったままです。Graphviz Online では接続を入力するため、図形をドラッグできません。"
+    },
+    "rev:graphviz:note:arrange": {
+      "h": "de1774bb12ad",
+      "t": "どちらも同じレイアウトエンジンを使っています。OmniGraffle では、結果を手動で調整することもできます。"
     }
   }
 }

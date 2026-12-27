@@ -529,8 +529,8 @@
       "t": "Word 可以翻譯文件，WordCraft 則不行。"
     },
     "rev:wordcraft:note:runs-on-linux": {
-      "h": "2f560599a733",
-      "t": "WordCraft 提供 Linux 桌面應用程式。"
+      "h": "8ab88f305408",
+      "t": "WordCraft 提供 Linux 桌面應用程式。我們無法確認 Microsoft 是否提供目前版本的 Linux 版 Word。"
     },
     "rev:wordcraft:note:citations": {
       "h": "1994bb62b69f",
@@ -735,6 +735,14 @@
     "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "。"
+    },
+    "rev:wordcraft:note:word-files": {
+      "h": "99224435edcc",
+      "t": "兩者都能開啟、編輯並儲存 .docx 檔案。"
+    },
+    "rev:wordcraft:note:print": {
+      "h": "ee7f8a78391a",
+      "t": "在 Chrome 中，WordCraft 將第 2 和第 3 頁列印成 PDF。在 Agent-Native Desktop 中，按下 Print 沒有反應。Word 提供頁碼範圍選項，但我們沒有用它列印。"
     }
   }
 }

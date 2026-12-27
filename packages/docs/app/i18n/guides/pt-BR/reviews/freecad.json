@@ -53,8 +53,8 @@
       "t": "O FreeCAD é um aplicativo CAD gratuito e de código aberto para criar peças, montagens e trabalhos de fresagem. Abrir uma peça do SOLIDWORKS de um cliente é mais complicado, então peça primeiro um arquivo STEP."
     },
     "rev:freecad:v.intro": {
-      "h": "c0b05999cb5d",
-      "t": "O FreeCAD combina ferramentas de design 3D e usinagem em um aplicativo gratuito. Quando um fornecedor pede que você mova um furo, importa **quanto do esboço original você consegue editar**."
+      "h": "86d5b6f1b139",
+      "t": "Um fornecedor pede para você mover um furo de montagem alguns milímetros. Você consegue **editar o esboço original**, ou precisa reconstruir a peça?"
     },
     "rev:freecad:v.good[0]": {
       "h": "f0267045b825",

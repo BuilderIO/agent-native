@@ -57,8 +57,8 @@
       "t": "O Zettlr é um aplicativo de escrita gratuito e de código aberto para artigos, teses e livros, com citações, capítulos e notas vinculadas em um só lugar. Antes de exportar para Word ou PDF, confira o que acontece com os nomes das notas vinculadas."
     },
     "rev:zettlr:v.intro": {
-      "h": "330afd439325",
-      "t": "O Zettlr mantém um rascunho longo em arquivos separados por capítulo, com notas e bibliografia ao lado do texto. Quando esses capítulos viram um documento final, **tudo o que você escreveu aparece**?"
+      "h": "426e8e1a7827",
+      "t": "Quando esses capítulos se tornam um único documento finalizado, **tudo o que você escreveu aparece completo?** O Zettlr mantém um rascunho longo em arquivos de capítulo separados, com notas e uma bibliografia ao lado da página."
     },
     "rev:zettlr:v.good[0]": {
       "h": "d7294135eea2",

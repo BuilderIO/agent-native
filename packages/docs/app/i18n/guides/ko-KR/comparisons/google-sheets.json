@@ -145,24 +145,24 @@
       "t": "GridCraft 웹 버전의 피벗 테이블입니다. 지역 네 곳의 판매량을 임의로 넣었습니다. Month를 Rows에서 Columns로 옮기면 긴 목록이 월별 열 하나씩 있는 작은 표로 바뀌고, 이어서 Month를 다시 옮깁니다."
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "b98c614d3fcc",
-      "t": "판매 목록이나 예산은 별도 파일로 관리해도 좋습니다. 사용하기 전에 Google 수식에 의존하는 합계를 확인하세요."
+      "h": "24baa51ef261",
+      "t": "**Google의 계산식에 따라 달라지는 결과는 확인하세요.** 아래 계산 결과는 Google Sheets 다운로드 파일을 바탕으로 만든 통합 문서에서 GridCraft 명령줄 도구를 사용한 경우에 해당합니다."
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
       "t": "**파일은 직접 보관할 수 있습니다.** 내 컴퓨터에 저장되는 일반 Excel 파일이므로 계정에 얽매이지 않고 복사하거나 백업하고 Excel에서 열 수 있습니다."
     },
     "alt:google-sheets:app:gridcraft.rev.good[1]": {
-      "h": "0a300a07e9bd",
-      "t": "**간단한 수식은 계속 작동할 수 있습니다.** Google Sheets에서 다운로드한 파일을 바탕으로 만든 통합 문서에서 GridCraft 명령줄 도구는 SUM과 조건 하나를 적용한 FILTER를 올바르게 다시 계산했습니다."
+      "h": "252b7c8c8083",
+      "t": "**간단한 합계는 계속 업데이트될 수 있습니다.** SUM과 조건 하나를 사용하는 FILTER는 올바르게 다시 계산됐습니다."
     },
     "alt:google-sheets:app:gridcraft.rev.good[2]": {
       "h": "21cc5baf8390",
       "t": "**지역별 또는 월별로 판매를 요약할 수 있습니다.** 별도의 GridCraft Mac 앱에서 Excel과 같은 피벗 테이블 합계가 나왔습니다."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[0]": {
-      "h": "b76951fc07dc",
-      "t": "**합계가 맞아 보여도 실제로는 틀릴 수 있습니다.** GridCraft 명령줄 도구는 경고 없이 이전 QUERY 결과를 유지했고, 조건 두 개를 적용한 FILTER에서 잘못된 합계를 반환했습니다."
+      "h": "97d2c6da0916",
+      "t": "**합계가 맞아 보여도 실제로는 틀릴 수 있습니다.** QUERY는 알림 없이 이전 결과를 그대로 표시했고, 조건 두 개를 사용하는 FILTER는 잘못된 합계를 반환했습니다."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[1]": {
       "h": "12fe87781ebc",
@@ -193,8 +193,8 @@
       "t": "Google 수식은 계속 업데이트되나요?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "58cb0ad10281",
-      "t": "**계속 최신 상태여야 하는 수식은 다시 작성하세요.** GridCraft 명령줄 도구는 값이 바뀐 뒤에도 이전 QUERY 결과를 유지했고, GridCraft는 IMPORTRANGE도 같은 방식으로 작동한다고 안내합니다.\n\n**FILTER와 SORT도 확인하세요.** 조건 두 개로 필터링했을 때 합계가 틀렸고, 내림차순 정렬에서는 오류가 발생했습니다."
+      "h": "a112ae112214",
+      "t": "**최신 상태를 유지해야 하는 수식을 다시 작성하세요.** GridCraft의 명령줄 도구는 값이 바뀐 뒤에도 이전 QUERY 결과를 표시했습니다. GridCraft는 IMPORTRANGE도 같은 문제가 생길 수 있다고 안내합니다.\n\nFILTER와 SORT도 확인해 보세요. 조건 두 개로 필터링했더니 합계가 틀렸고, 높은 값부터 낮은 값 순으로 정렬하면 오류가 났습니다."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",

@@ -471,6 +471,18 @@
     "gr:reviews/audacity:Adobe Audition:Development.st": {
       "h": "5f1009f86533",
       "t": "공개 기록 없음"
+    },
+    "rev:audacity:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "두 앱 모두 녹음의 일부를 잘라내고 다듬거나 옮길 수 있습니다."
+    },
+    "rev:audacity:note:fades": {
+      "h": "c51bcfdc5946",
+      "t": "두 앱 모두 클립의 시작과 끝을 페이드 처리하고, 클립이 만나는 지점에서 두 클립을 크로스페이드할 수 있습니다."
+    },
+    "rev:audacity:note:loudness": {
+      "h": "4ead3e5f8da2",
+      "t": "Audition은 여러 클립의 음량을 한 번에 맞춥니다. Audacity는 선택한 오디오를 하나의 음량 기준에 맞추므로 클립을 하나씩 조정해야 합니다."
     }
   }
 }

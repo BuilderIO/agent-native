@@ -29,8 +29,8 @@
       "t": "**Finder sigue siendo el gestor de archivos mejor integrado en un Mac**, pero para organizar archivos entre dos carpetas hay que manejar varias ventanas."
     },
     "alt:finder:orig.rev.good[0]": {
-      "h": "abdfa940c093",
-      "t": "**Puedes mirar sin abrir.** Su guía de Vista rápida dice que selecciones el archivo y pulses Espacio para una vista previa."
+      "h": "a511f86027b5",
+      "t": "**Puedes echar un vistazo sin abrir el archivo.** Selecciona cualquier archivo y pulsa Espacio para previsualizarlo con Quick Look."
     },
     "alt:finder:orig.rev.good[1]": {
       "h": "21db38a7cc16",
@@ -101,8 +101,8 @@
       "t": "Apple sobre abrir archivos ZIP"
     },
     "alt:finder:app:rustyfiles.intro": {
-      "h": "1a9e86bac3f8",
-      "t": "**RustyFiles es la mejor opción para organizar y cambiar el nombre de muchos archivos**, pero su app para Mac aún está en fase beta, así que compruebe qué copia."
+      "h": "5784d4e77d06",
+      "t": "RustyFiles es un gestor de archivos gratuito y de código abierto con **dos carpetas en una ventana, navegación por ZIP y cambio de nombre por lotes**."
     },
     "alt:finder:app:rustyfiles.good": {
       "h": "6c65d5ff935a",
@@ -205,8 +205,8 @@
       "t": "¿RustyFiles se actualiza solo?"
     },
     "alt:finder:app:rustyfiles.rev.qa[1].a": {
-      "h": "74b336f73aa4",
-      "t": "**La versión de Agent-Native no.** Su guía dice que la descarga para Mac busca actualizaciones, pero la versión de Agent-Native desactiva las comprobaciones automáticas, así que busca una versión más nueva en Apps & Mods (llamada Store en versiones viejas)."
+      "h": "2b4e9e6b1856",
+      "t": "**No la versión de Agent-Native.** RustyFiles dice que su descarga para Mac busca actualizaciones, pero la versión de Agent-Native desactiva las comprobaciones automáticas, así que busca una versión más reciente en Apps & Mods."
     },
     "alt:finder:app:rustyfiles.rev.qa[1].sources[0]": {
       "h": "fab8f7a1b718",
@@ -229,8 +229,8 @@
       "t": "El código de renombrado"
     },
     "alt:finder:app:mucommander.intro": {
-      "h": "cd24e34157a9",
-      "t": "**muCommander es ideal para quienes mueven archivos entre carpetas y servidores a diario**, siempre que puedan acostumbrarse a algunos cambios respecto a Finder."
+      "h": "ebb1b3bbb108",
+      "t": "muCommander es un gestor de archivos gratuito y de código abierto con dos paneles, **comparación de carpetas integrada y conexiones a servidores**."
     },
     "alt:finder:app:mucommander.slides[0].alt": {
       "h": "ca92e5d8fdbb",
@@ -365,12 +365,12 @@
       "t": "Ver todos los tiempos"
     },
     "cmp:finder:gridIntro": {
-      "h": "fb968685acaa",
-      "t": "Las tres apps sirven para las tareas cotidianas.\n\n**RustyFiles es mejor para manejar muchos archivos a la vez.** muCommander es **mejor para mover archivos entre dos carpetas y conectarse a un servidor**. Finder está **mejor integrado con iCloud y el resto del Mac**."
+      "h": "24ab6d28976e",
+      "t": "Los tres permiten copiar, mover y cambiar el nombre de archivos en las tareas cotidianas. **RustyFiles y muCommander muestran dos carpetas una junto a la otra y abren archivos ZIP sin descomprimirlos**, mientras que Finder sigue siendo la mejor opción para iCloud, AirDrop y el resto de tu Mac."
     },
     "cmp:finder:takeaway": {
-      "h": "5b01223a60a1",
-      "t": "Cuál es mejor depende de lo que hagas con tus archivos.\n\nQuédate en Finder si hace lo que necesitas, vives en iCloud, o tu Mac ejecuta algo anterior a macOS 26.\n\nAñade RustyFiles si ordenas fotos, entregas proyectos o trabajas a menudo entre dos carpetas. **Añádelo, no te cambies a él.**\n\nAñade muCommander si mueves archivos entre carpetas todo el día o te conectas a servidores. **Comparar dos carpetas está integrado.** No está en Apps & Mods.\n\nMira ForkLift si quieres dos paneles desde una app de Mac con más trayectoria y no te importa pagar. No está en Apps & Mods y no la hemos puntuado."
+      "h": "fb590f7beef9",
+      "t": "**Quédate con Finder** si te da lo que necesitas, usas mucho iCloud o tu Mac tiene una versión anterior a macOS 26.\n\n**Añade RustyFiles junto a Finder** si organizas fotos, entregas proyectos o trabajas a menudo entre dos carpetas. Guarda una copia de seguridad y comprueba las copias mientras la app para Mac esté en fase beta.\n\n**Añade muCommander** si pasas archivos entre carpetas todo el día, comparas carpetas o te conectas a servidores. No está en Apps & Mods.\n\nMira ForkLift si quieres dos paneles de una app para Mac con más trayectoria y no te importa pagar. No está en Apps & Mods y no lo hemos evaluado."
     },
     "cmp:finder:method": {
       "h": "e3e3c7282269",
@@ -525,8 +525,8 @@
       "t": "¿Es seguro RustyFiles?"
     },
     "cmp:finder:qa[1][1]": {
-      "h": "a69cddf7b4cd",
-      "t": "Su código es público y no necesita cuenta. Descárgalo solo desde Apps & Mods, rustyfiles.com, su página de GitHub u otra fuente que enumere su página de GitHub. Su creador advierte de que rustyfiles.org reparte una copia con un minero de criptomonedas oculto."
+      "h": "7b9184c51b62",
+      "t": "**Sí, si la descargas de una fuente oficial.** Su código fuente es público y no necesita una cuenta. Descárgala solo desde Apps & Mods, rustyfiles.com o su página de GitHub, porque sus creadores advierten que rustyfiles.org distribuye una copia con un minero de criptomonedas oculto."
     },
     "cmp:finder:qa[1][2]": {
       "h": "5b3be13b29bd",
@@ -537,8 +537,8 @@
       "t": "¿RustyFiles sustituirá a Finder?"
     },
     "cmp:finder:qa[2][1]": {
-      "h": "a6e34445a1db",
-      "t": "No por completo. RustyFiles se abre en su propia ventana junto a Finder, y su versión del escritorio solo está en Windows por ahora."
+      "h": "9df822b3f80e",
+      "t": "**No del todo.** RustyFiles se abre en su propia ventana junto a Finder, y por ahora su versión para ordenador solo está disponible en Windows."
     },
     "cmp:finder:qa[2][2]": {
       "h": "c91df2b7c053",
@@ -549,8 +549,8 @@
       "t": "¿Seguirán igual mis etiquetas y carpetas?"
     },
     "cmp:finder:qa[3][1]": {
-      "h": "a982898d2404",
-      "t": "Sí. Finder y RustyFiles muestran los mismos archivos y las mismas etiquetas. No se importa ni se mueve nada. El código de muCommander muestra que puede copiar etiquetas de color de Mac existentes. Las fijas en Finder."
+      "h": "3a4c78611b9a",
+      "t": "**Sí.** Finder y RustyFiles muestran los mismos archivos y las mismas etiquetas, sin importar ni mover nada. El código de muCommander muestra que puede copiar las etiquetas de color existentes de Mac, aunque aún tienes que asignarlas en Finder."
     },
     "cmp:finder:qa[3][2]": {
       "h": "c91df2b7c053",
@@ -561,8 +561,8 @@
       "t": "¿Puedo mirar dentro de un ZIP antes de descomprimirlo?"
     },
     "cmp:finder:qa[4][1]": {
-      "h": "74c5fc60a4c9",
-      "t": "Sí, en RustyFiles y muCommander. Haz doble clic en el ZIP para navegarlo como una carpeta."
+      "h": "68653ea66404",
+      "t": "**Sí, en RustyFiles y muCommander.** Haz doble clic en el ZIP para explorarlo como una carpeta."
     },
     "cmp:finder:qa[4][2]": {
       "h": "c91df2b7c053",
@@ -573,8 +573,8 @@
       "t": "¿Puedo usar AirDrop desde RustyFiles?"
     },
     "cmp:finder:qa[5][1]": {
-      "h": "a4d5557191dd",
-      "t": "No desde la copia en Apps & Mods, que tiene desactivado el uso compartido cercano. En la descarga propia para Mac del creador, AirDrop aparece bajo Enviar con Ferry cuando haces clic derecho en un archivo. No enviamos ningún archivo con él."
+      "h": "afd51bda621a",
+      "t": "**No desde la copia de Apps & Mods**, que tiene desactivada la función para compartir con dispositivos cercanos. En la descarga para Mac de los propios creadores, AirDrop aparece en Enviar con Ferry al hacer clic con el botón derecho en un archivo. No hemos enviado ningún archivo con ella."
     },
     "cmp:finder:qa[5][2]": {
       "h": "6e36aea99143",
@@ -585,8 +585,8 @@
       "t": "¿RustyFiles funciona en Mac viejos?"
     },
     "cmp:finder:qa[6][1]": {
-      "h": "51ce5bae9bc4",
-      "t": "Necesita macOS 26 o posterior."
+      "h": "8039b1feca0c",
+      "t": "**No, necesita macOS 26 o posterior.**"
     },
     "cmp:finder:qa[6][2]": {
       "h": "c91df2b7c053",
@@ -639,6 +639,14 @@
     "gr:alternatives/finder:muCommander:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Pocos informes"
+    },
+    "cmp:finder:fb[1].love": {
+      "h": "e26e9db5a299",
+      "t": "**Miniaturas de fotos rápidas.** Un reseñador de Windows dijo que las miniaturas aparecían casi al instante al desplazarse por una carpeta con muchas fotos."
+    },
+    "cmp:finder:fb[1].miss": {
+      "h": "0c0724995826",
+      "t": "**Arrastrar y soltar fiable.** Un usuario de Windows 11 dijo que a veces falla al empezar a arrastrar archivos o carpetas."
     }
   }
 }

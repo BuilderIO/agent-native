@@ -229,8 +229,8 @@
       "t": "Wie gut kommt drawDB mit großen Diagrammen zurecht?"
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].a": {
-      "h": "82cda1148069",
-      "t": "**Große Tabellenlisten können unübersichtlich werden, auch wenn Layout-Optionen helfen.** Versuchen Sie ein geschichtetes Layout und blenden Sie die Verbindungsnamen im Menü View aus. Um sich auf einen Teil einer Datenbank zu konzentrieren, fassen Sie verwandte Tabellen in einem Themenbereich zusammen und blenden Sie den Bereich als Ganzes aus. In unserem Test mit 2,000 Tabellen reagierte die Seite nach einem Neuladen etwa 24 Sekunden lang nicht."
+      "h": "b1bb9db00d2b",
+      "t": "**Bei großen Diagrammen kann die Reaktion dauern.** In unserem Test mit 2,000 Tabellen reagierte die Seite nach dem Neuladen etwa 24 Sekunden lang nicht.\n\nProbieren Sie ein Layout mit Ebenen aus und blenden Sie die Linknamen aus, um weniger Unordnung zu haben. Gruppieren Sie zusammengehörige Tabellen in einem Themenbereich, damit Sie sie alle auf einmal ausblenden können."
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].sources[0]": {
       "h": "f481d52918b3",
@@ -321,8 +321,8 @@
       "t": "Können Sie ein Diagramm in drawDB oder ChartDB bearbeiten und es zurück zu dbdiagram.io mitnehmen?"
     },
     "alt:dbdiagram-io:compat.body": {
-      "h": "496b4fb39b24",
-      "t": "**Prüfen Sie Spaltenstandards und Indizes nach dem Übertragen einer DBML-Datei.** Die drawDB-Edition, die Get installiert, behielt in unserem Beispiel einen Standard, der Text enthielt, ließ aber eine leere Zeichenkette als Standard fallen. Nach einer Umbenennung verwendeten zwei drawDB-Exporte in einem Index weiterhin den alten Spaltennamen. Der DBML-Exportcode von drawDB enthält Tabellen- und Spaltennotizen, lässt aber Bereiche und Haftnotizen aus."
+      "h": "87a25144fbe6",
+      "t": "**Prüfen Sie Spalten-Standardwerte und Indizes, nachdem Sie eine DBML-Datei übertragen haben.** In der drawDB-App, die Sie hier erhalten, blieb ein Text-Standardwert erhalten, ein leerer String als Standardwert ging jedoch verloren.\n\nNach einer Umbenennung verwendeten zwei drawDB-Exporte in einem Index noch den alten Spaltennamen. Der DBML-Exportcode von drawDB enthält Tabellen- und Spaltennotizen, lässt Bereiche und Haftnotizen aber aus."
     },
     "alt:dbdiagram-io:compat.evidence": {
       "h": "18d162c64365",

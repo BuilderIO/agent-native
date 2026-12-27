@@ -431,6 +431,58 @@
     "gr:reviews/designcraft:DesignCraft:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Sem nota"
+    },
+    "rev:designcraft:note:open-indd-files": {
+      "h": "7525bfb6deb9",
+      "t": "O DesignCraft converte arquivos do InDesign ao abri-los e descarta notas de fim sem avisar. Os quatro arquivos que abrimos perderam texto, e três ficaram sem algumas fontes."
+    },
+    "rev:designcraft:note:paragraph-and-character-styles": {
+      "h": "177a87bb8e9f",
+      "t": "No DesignCraft, alterar um estilo atualiza o texto que o usa. Os dois aplicativos informam que oferecem suporte à formatação de textos que correspondem a um padrão, como todos os preços."
+    },
+    "rev:designcraft:note:parent-pages": {
+      "h": "b1519ff20cb7",
+      "t": "Coloque os números de página e a arte repetida em uma página-pai para atualizar todas as páginas que a usam."
+    },
+    "rev:designcraft:note:tables": {
+      "h": "15204838629a",
+      "t": "O DesignCraft lida com cabeçalhos, células mescladas e tabelas que continuam por várias páginas. Algumas opções de tabela do InDesign não estão disponíveis."
+    },
+    "rev:designcraft:note:warnings-before-you-print-and-packaging": {
+      "h": "5c7571b74a89",
+      "t": "O InDesign e o DesignCraft mostram fontes e imagens ausentes e textos que não cabem, além de reunir tudo em uma pasta."
+    },
+    "rev:designcraft:note:spelling-and-hyphenation-in-many-languages": {
+      "h": "9597bfdcee49",
+      "t": "O DesignCraft tem um dicionário de ortografia em inglês. Para outros idiomas, é preciso instalar um dicionário; a hifenização está disponível em cerca de duas dezenas de idiomas."
+    },
+    "rev:designcraft:note:save-indd-files": {
+      "h": "e6f4e02bf599",
+      "t": "O DesignCraft não salva arquivos .indd. Exporte em IDML para levar o layout de volta ao InDesign."
+    },
+    "rev:designcraft:note:share-a-link-for-comments": {
+      "h": "8c728da17c1f",
+      "t": "O InDesign permite reunir comentários em um link da web. No DesignCraft, envie um PDF."
+    },
+    "rev:designcraft:note:see-each-ink-before-printing": {
+      "h": "04fca9f73b20",
+      "t": "Nos dois apps, você pode visualizar uma tinta por vez, incluindo cores especiais."
+    },
+    "rev:designcraft:note:epub-books": {
+      "h": "8c3ae2c1a4f1",
+      "t": "Os dois apps exportam EPUB. No DesignCraft, os dois capítulos apareceram no sumário quando marcamos os títulos como h1, ativamos Split Document e dividimos pelas tags de exportação. No DesignCraft, páginas fixas viram imagens, então confira a ordem de leitura separadamente."
+    },
+    "rev:designcraft:note:contents-indexes-and-multi-file-books": {
+      "h": "047787fbad0d",
+      "t": "O DesignCraft pode juntar capítulos em um livro e criar um único sumário. Não é possível criar um índice único para o livro inteiro."
+    },
+    "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
+      "h": "a2c6ce0a77f2",
+      "t": "Os dois chamam esse recurso de Data Merge. Não dá para escolher uma planilha aqui, então use o InDesign ou o app de desktop separado do DesignCraft para fazer correspondências."
+    },
+    "rev:designcraft:note:indesign-plug-ins-and-scripts": {
+      "h": "2b589968304b",
+      "t": "O DesignCraft aceita os próprios scripts e assistentes de IA. Plug-ins e scripts do InDesign não funcionam nele."
     }
   }
 }

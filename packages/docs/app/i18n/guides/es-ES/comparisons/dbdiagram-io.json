@@ -229,8 +229,8 @@
       "t": "¿Qué tal maneja drawDB los diagramas grandes?"
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].a": {
-      "h": "82cda1148069",
-      "t": "**Las listas grandes de tablas pueden desordenarse, aunque las opciones de distribución ayudan.** Prueba una distribución en capas y oculta los nombres de los enlaces en el menú View. Para centrarte en una parte de una base de datos, reúne las tablas relacionadas en un área temática y oculta el área por completo. En nuestra prueba con 2,000 tablas, su página dejó de responder durante unos 24 segundos tras una recarga."
+      "h": "b1bb9db00d2b",
+      "t": "**Los diagramas grandes pueden tardar en responder.** En nuestra prueba con 2,000 tablas, la página dejó de responder durante unos 24 segundos después de recargar.\n\nPrueba una disposición por capas y oculta los nombres de los enlaces para reducir el desorden. Agrupa las tablas relacionadas en un área temática para poder ocultarlas todas a la vez."
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].sources[0]": {
       "h": "f481d52918b3",
@@ -321,8 +321,8 @@
       "t": "¿Puedes editar un diagrama en drawDB o ChartDB y llevártelo de vuelta a dbdiagram.io?"
     },
     "alt:dbdiagram-io:compat.body": {
-      "h": "496b4fb39b24",
-      "t": "**Revisa los valores por defecto de columnas y los índices después de mover un archivo DBML.** La edición de drawDB que instala Get conservó un valor por defecto que contenía texto en nuestra muestra pero perdió una cadena vacía usada como valor por defecto. Después de un cambio de nombre, dos exportaciones de drawDB seguían usando el nombre antiguo de la columna en un índice. El código de exportación DBML de drawDB incluye notas de tablas y columnas pero deja fuera áreas y notas adhesivas."
+      "h": "87a25144fbe6",
+      "t": "**Comprueba los valores predeterminados de las columnas y los índices después de mover un archivo DBML.** En la app drawDB que se abre, se conservó un valor predeterminado de texto, pero desapareció una cadena vacía usada como valor predeterminado.\n\nDespués de cambiar un nombre, dos exportaciones de drawDB seguían usando el nombre anterior de la columna en un índice. El código de exportación DBML de drawDB incluye notas de tablas y columnas, pero omite las áreas y las notas adhesivas."
     },
     "alt:dbdiagram-io:compat.evidence": {
       "h": "18d162c64365",

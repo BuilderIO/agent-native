@@ -583,6 +583,14 @@
     "gr:reviews/graphviz:OmniGraffle:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Ainda não é possível testar"
+    },
+    "rev:graphviz:note:connectors": {
+      "h": "533623bf3985",
+      "t": "No OmniGraffle, a linha continua conectada quando você move uma forma. No Graphviz Online, você digita as conexões e não pode arrastar as formas."
+    },
+    "rev:graphviz:note:arrange": {
+      "h": "de1774bb12ad",
+      "t": "Os dois usam o mesmo mecanismo de layout. O OmniGraffle também permite ajustar o resultado manualmente."
     }
   }
 }

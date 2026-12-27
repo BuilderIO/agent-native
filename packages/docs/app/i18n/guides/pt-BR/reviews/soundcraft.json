@@ -451,6 +451,22 @@
     "gr:reviews/soundcraft:Adobe Audition:Development.st": {
       "h": "5f1009f86533",
       "t": "Nenhum registro público"
+    },
+    "rev:soundcraft:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "Você pode cortar, aparar e mover partes de uma gravação em ambos."
+    },
+    "rev:soundcraft:note:fades": {
+      "h": "0327f07d2270",
+      "t": "Ambos fazem um clipe entrar e sair gradualmente e criam uma transição cruzada entre dois clipes no ponto de junção. O SoundCraft desenha transições a partir dos cantos do clipe em cinco formatos."
+    },
+    "rev:soundcraft:note:loudness": {
+      "h": "2c96cf0996d6",
+      "t": "O Audition ajusta o volume de vários clipes ao mesmo tempo. No SoundCraft, uma aplicação de Normalize levou dois clipes ao mesmo pico visível."
+    },
+    "rev:soundcraft:note:recording": {
+      "h": "7d6b6cfc5304",
+      "t": "A edição do SoundCraft instalada com Get não consegue usar um microfone. A versão para desktop no site oficial pode gravar."
     }
   }
 }

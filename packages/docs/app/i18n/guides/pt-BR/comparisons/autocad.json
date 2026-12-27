@@ -429,8 +429,8 @@
       "t": "Os arquivos do teste do QCAD abrem no Community?"
     },
     "alt:autocad:app:qcad.rev.qa[0].a": {
-      "h": "b973a35cd444",
-      "t": "**Não.** O teste inclui o importador de DWG do Professional. Community abriu alguns arquivos DXF 2018, mas só conseguiu salvar em DXF 2000 (R15). Guarde o original se precisar de um formato mais recente."
+      "h": "ede60b2cbebe",
+      "t": "**A versão de avaliação inclui o importador DWG do Professional.** O QCAD Community não oferece esse recurso. O Community abriu alguns arquivos DXF 2018, mas só conseguiu salvar como DXF 2000 (R15). Mantenha o original se precisar de um formato mais recente."
     },
     "alt:autocad:app:qcad.rev.qa[0].sources[0]": {
       "h": "5d671adf56c4",
@@ -481,8 +481,8 @@
       "t": "Posso enviar o desenho de volta para alguém usando AutoCAD?"
     },
     "alt:autocad:compat.body": {
-      "h": "a12492aa45c0",
-      "t": "**Guarde o DWG original.** Se DXF for aceitável, envie uma cópia com uma edição e peça ao destinatário para abri-la no AutoCAD, tentar mudar sua edição, alternar layouts e conferir desenhos vinculados. A versão Agent-Native do CADCraft precisa de DXF, e seus fabricantes avisam que o app separado para desktop pode perder objetos ao salvar DWG. Um usuário relatou que um DWG salvo pelo CADCraft abriu no AutoCAD, mas só permitiu alternar layouts uma vez."
+      "h": "0a61915b7c73",
+      "t": "**Mantenha o DWG original.** Se seu cliente aceitar DXF, envie uma cópia com uma alteração. Peça para editar o arquivo no AutoCAD, alternar entre layouts e conferir os desenhos vinculados.\n\nO app CADCraft disponível aqui precisa de DXF. Os fabricantes avisam que o app separado para desktop pode perder objetos ao salvar em DWG. Um usuário relatou que um DWG salvo pelo CADCraft abriu no AutoCAD, mas só permitiu alternar entre layouts uma vez."
     },
     "alt:autocad:compat.evidence": {
       "h": "5c86c40bcca3",

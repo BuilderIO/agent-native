@@ -85,8 +85,8 @@
       "t": "VS Code 不是已经开源了吗？"
     },
     "alt:vs-code:orig.rev.qa[0].a": {
-      "h": "fa7d9353fe83",
-      "t": "大体上是。核心部分是开源的，但从 Microsoft 下载的应用还添加了专有部分。一些知名扩展（例如 Pylance）也不是开源的。"
+      "h": "13c486c32187",
+      "t": "**大部分开源。** 核心代码是开源的，但从 Microsoft 下载的应用还加入了专有部分。一些知名扩展，例如 Pylance，也不是开源的。"
     },
     "alt:vs-code:orig.rev.qa[0].sources[0]": {
       "h": "be5caa1c91fa",
@@ -121,8 +121,8 @@
       "t": "VS Code 关于关闭 AI 功能的说明"
     },
     "alt:vs-code:app:code-server.intro": {
-      "h": "be6d2394010e",
-      "t": "VS Code (OSS) 保留了熟悉的编辑器布局，但使用 Open VSX 提供扩展，我们在那里没有找到 Pylance。"
+      "h": "d66495d76f61",
+      "t": "**VS Code (OSS) 保留了熟悉的编辑器布局**，但使用 Open VSX 提供扩展，我们在那里没有找到 Pylance。"
     },
     "alt:vs-code:app:code-server.rev.intro": {
       "h": "ea194d37962a",
@@ -137,8 +137,8 @@
       "t": "**你可以修改应用本身。**模组能做到扩展无法实现的更多事情。例如，有一个模组会把打开的文件移到可搜索的侧边栏中。"
     },
     "alt:vs-code:app:code-server.rev.good[2]": {
-      "h": "9f186b7bfeb2",
-      "t": "**你可以沿用自己的快捷键。**Coder 的指南介绍了如何复制 VS Code 设置和键盘快捷键。"
+      "h": "0c62b62fdcee",
+      "t": "**您可以沿用自己的快捷键。** Coder 表示，您可以复制 VS Code 的设置和键盘快捷键。"
     },
     "alt:vs-code:app:code-server.rev.bad[0]": {
       "h": "c0bf775158c0",
@@ -181,8 +181,8 @@
       "t": "我真的可以用它在 iPad 上写代码吗？"
     },
     "alt:vs-code:app:code-server.rev.qa[0].a": {
-      "h": "6c463bc1e95e",
-      "t": "可以，只要在另一台电脑上托管 code-server，然后用 iPad 浏览器连接。一位 iPad 用户将它添加到主屏幕后，恢复了 Cmd+N，但从 Safari 切换到其他应用再切回来后，键盘就无法响应了。"
+      "h": "918146553caa",
+      "t": "**可以，前提是您在另一台电脑上托管 code-server**，并通过 iPad 的浏览器连接。一位 iPad 用户将它添加到主屏幕后恢复了 Cmd+N，但从 Safari 切换到其他应用再切回来后，键盘就停止响应。"
     },
     "alt:vs-code:app:code-server.rev.qa[0].sources[0]": {
       "h": "c9dc80d337b4",
@@ -197,8 +197,8 @@
       "t": "如何保护我自行托管的服务器？"
     },
     "alt:vs-code:app:code-server.rev.qa[1].a": {
-      "h": "9c180315297b",
-      "t": "登录的任何人都可以在主机上运行命令。设置指南建议将服务器设为私有并通过 SSH 连接，或者使用带密码的 HTTPS。"
+      "h": "fc074854025f",
+      "t": "**请将服务器设为私有，并通过 SSH 连接，或使用带密码的 HTTPS。** 登录用户都能在主机上运行命令，因此请将访问权限视为对这台电脑的控制权。"
     },
     "alt:vs-code:app:code-server.rev.qa[1].sources[0]": {
       "h": "0ddaa0a6a17b",
@@ -209,8 +209,8 @@
       "t": "如果扩展不在目录中怎么办？"
     },
     "alt:vs-code:app:code-server.rev.qa[2].a": {
-      "h": "569612fc6ec6",
-      "t": "查看扩展发布者是否为其他编辑器提供 .vsix 文件。code-server 常见问题解答介绍了如何手动安装。对于 Pylance，你需要改用其他 Python 工具。"
+      "h": "ea3366b6cb92",
+      "t": "**查看发布者是否为其他编辑器提供 .vsix 文件。** 您可以手动安装。使用 Pylance 时，则需要换用其他 Python 工具。"
     },
     "alt:vs-code:app:code-server.rev.qa[2].sources[0]": {
       "h": "9b1e9a7645af",
@@ -221,8 +221,8 @@
       "t": "这和 VSCodium 有什么区别？"
     },
     "alt:vs-code:app:code-server.rev.qa[3].a": {
-      "h": "53059bfc8fa9",
-      "t": "Apps & Mods 中的 VS Code (OSS) 版本会在 Agent-Native 内打开。VSCodium 则会在独立窗口中打开。两者都基于 VS Code 的开源核心构建。"
+      "h": "0e487ca45e27",
+      "t": "**“应用和模组”中的 VS Code (OSS) 版本会在 Agent-Native 内打开；VSCodium 则会在自己的窗口中打开。** 两者都基于 VS Code 的开源核心构建。"
     },
     "alt:vs-code:app:code-server.rev.qa[3].sources[0]": {
       "h": "56d02bcd0129",
@@ -233,8 +233,8 @@
       "t": "GitHub 上的 code-server"
     },
     "alt:vs-code:app:zed.intro": {
-      "h": "3fa826c6a5c1",
-      "t": "Zed 会在一个可滚动视图中显示多个文件的更改，方便你一起查看。"
+      "h": "a1cbe7637bf2",
+      "t": "**Zed 会在一个可滚动视图中显示多个文件的改动**，方便您一起检查。"
     },
     "alt:vs-code:app:zed.slides[0].alt": {
       "h": "62042fd90867",
@@ -265,12 +265,12 @@
       "t": "**大家都称赞它用起来很快。**一位转用 Zed 的用户说，它不卡顿，也不会占满内存。"
     },
     "alt:vs-code:app:zed.rev.good[1]": {
-      "h": "f65777570084",
-      "t": "**您可以直接在搜索结果中编辑。**Zed 的 multibuffer 指南介绍了如何搜索项目，并在一个可滚动视图中修复匹配项，无需逐个打开文件。"
+      "h": "f32b153cd9ac",
+      "t": "**您可以直接在搜索结果中编辑。** Zed 展示了如何搜索项目，并在一个可滚动的视图中修复匹配项，无需逐个打开文件。"
     },
     "alt:vs-code:app:zed.rev.good[2]": {
-      "h": "fb018416040a",
-      "t": "**协作不需要扩展。**Zed 的协作指南介绍了如何共享项目、一起编辑相同文件，并在工作时与队友交谈。"
+      "h": "d27a28e6e157",
+      "t": "**结对协作不需要扩展。** Zed 介绍了如何共享项目、共同编辑同一批文件，并在工作时与队友交流。"
     },
     "alt:vs-code:app:zed.rev.bad[0]": {
       "h": "6e72c4ae33dc",
@@ -281,8 +281,8 @@
       "t": "**切换前先试试自己的项目。**一位 Python 开发者后来又回到了 PyCharm。另一位发现 VS Code 处理大型 TypeScript 项目更好。"
     },
     "alt:vs-code:app:zed.rev.bad[2]": {
-      "h": "44e0981501c8",
-      "t": "**运行代码单元和编辑笔记本并不一样。**Zed 的文档介绍了如何运行普通文件中的代码段。Microsoft 的 Jupyter 扩展则为 VS Code 提供了专用的笔记本编辑器。"
+      "h": "661f39694cfc",
+      "t": "**运行单元格和编辑笔记本不是一回事。** Zed 展示了如何运行普通文件中的各个部分。Microsoft 的 Jupyter 扩展则为 VS Code 提供专用的笔记本编辑器。"
     },
     "alt:vs-code:app:zed.rev.q[0].text": {
       "h": "043c1b6fb147",
@@ -313,8 +313,8 @@
       "t": "Zed 会迁移我的 VS Code 设置吗？"
     },
     "alt:vs-code:app:zed.rev.qa[0].a": {
-      "h": "2231270aec0b",
-      "t": "很多设置可以迁移。设置 Zed 时，它会询问您是否导入字体、制表符大小和格式选项等内容。扩展和自定义快捷键不会迁移。"
+      "h": "bd46b9fada8b",
+      "t": "**能带过来不少设置。** 设置时，它会询问您是否要导入字体、制表符大小和格式偏好。扩展和您自定义的快捷键不会一并导入。"
     },
     "alt:vs-code:app:zed.rev.qa[0].sources[0]": {
       "h": "832db87c9575",
@@ -325,8 +325,8 @@
       "t": "Zed 适合用来写 Python 吗？"
     },
     "alt:vs-code:app:zed.rev.qa[1].a": {
-      "h": "48f777d16d0b",
-      "t": "Zed 的 Python 指南涵盖错误检查、格式化和调试。切换前，请试试项目的虚拟环境并运行测试。"
+      "h": "ea854557a46a",
+      "t": "**Zed 支持 Python 错误检查、格式化和调试。** 切换前，请用项目的虚拟环境试用，并运行测试。"
     },
     "alt:vs-code:app:zed.rev.qa[1].sources[0]": {
       "h": "37e25a587ac7",
@@ -349,8 +349,8 @@
       "t": "Zed 关于登录的说明"
     },
     "alt:vs-code:app:cursor.intro": {
-      "h": "2390cdd1e893",
-      "t": "**Cursor 让您可以在编写代码和管理智能体之间切换。**它的编辑器基于 VS Code 构建，因此布局会让您感到熟悉。我们没有登录试用 Cursor，因此本节内容依据其开发者文档和用户反馈。"
+      "h": "9823a0df7153",
+      "t": "**Cursor 让您可以在编写代码和管理代理之间切换。** 它的编辑器基于 VS Code，因此布局会让您感到熟悉。我们尚未尝试登录后的 Cursor。"
     },
     "alt:vs-code:app:cursor.slides[0].alt": {
       "h": "22c6bc7eccec",
@@ -373,8 +373,8 @@
       "t": "**Tab 会猜测您接下来要写什么。**一位用户说，它能补全多个文件中的名称，还能按一下 Tab 就添加 Python 导入语句。有些试过离开的用户会想念这个功能。"
     },
     "alt:vs-code:app:cursor.rev.good[1]": {
-      "h": "522c9fdaad1f",
-      "t": "**您可以撤回不理想的 AI 编辑。**Cursor 的文档称，每次重大更改前都会保存一个检查点，您可以回到该检查点并再次提出要求。"
+      "h": "b1221594b1a7",
+      "t": "**您可以撤销不理想的 AI 编辑。** Cursor 表示，每次重大更改前都会保存一个检查点，您可以恢复到该检查点并重新提出要求。"
     },
     "alt:vs-code:app:cursor.rev.good[2]": {
       "h": "21729826cdef",
@@ -421,8 +421,8 @@
       "t": "Cursor 变成 Grok Build 后有什么变化？"
     },
     "alt:vs-code:app:cursor.rev.qa[0].a": {
-      "h": "196aee62c1d8",
-      "t": "**据其开发者称，变化不大。**SpaceX 于 August 2026 收购 Cursor，随后它于 November 30 更名为 Grok Build。开发者表示，核心应用的运行方式保持不变。这里仍称它为 Cursor，因为大多数人更熟悉这个名字。"
+      "h": "a1214801fae9",
+      "t": "**变化不大，Cursor 的开发者表示。** SpaceX 于 August 2026 收购了 Cursor，它于 November 30 更名为 Grok Build。开发者称核心应用仍和以前一样。这里称它为 Cursor，因为大多数人更熟悉这个名字。"
     },
     "alt:vs-code:app:cursor.rev.qa[0].sources[0]": {
       "h": "9b74160c4e98",
@@ -481,8 +481,8 @@
       "t": "code-server 指南"
     },
     "alt:vs-code:compat.table.takeaway": {
-      "h": "48d36841c7eb",
-      "t": "把现有配置迁移过来，然后在新的扩展市场里检查所需扩展。"
+      "h": "f5bc09324b90",
+      "t": "**先复制设置，**再检查新市场中的扩展。"
     },
     "alt:vs-code:compat.table.caption": {
       "h": "1fa9fb3cf5fc",
@@ -509,8 +509,8 @@
       "t": "来自 Open VSX"
     },
     "alt:vs-code:compat.table.row[0].c[2]": {
-      "h": "b67de603aea3",
-      "t": "Coder 的指南介绍了如何复制 VS Code 的设置和键盘快捷键。Open VSX 上有 Python 和 Jupyter。"
+      "h": "bd8342529330",
+      "t": "**Coder 表示，您可以复制 VS Code 设置和键盘快捷键。** Open VSX 中有 Python 和 Jupyter。"
     },
     "alt:vs-code:compat.table.row[1].c[0]": {
       "h": "9d1eca48679d",
@@ -1039,6 +1039,10 @@
     "gr:alternatives/vs-code:Visual Studio Code:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "未评分"
+    },
+    "alt:vs-code:app:zed.rev.intro": {
+      "h": "06380d5327a5",
+      "t": "**Zed 以代码为中心，并允许您选择 AI 代理，也可以不选。**"
     }
   }
 }

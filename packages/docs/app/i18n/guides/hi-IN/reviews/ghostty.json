@@ -57,8 +57,8 @@
       "t": "Ghostty एक मुफ़्त टर्मिनल है जिसमें टैब, स्प्लिट पेन और खोज की सुविधा है। देखें कि रोज़मर्रा की कमांड और टीम के काम के लिए इसकी तुलना Warp से कैसी है।"
     },
     "rev:ghostty:v.intro": {
-      "h": "1c9d5f94148f",
-      "t": "Ghostty उन **लोगों के लिए सही है जो अपना शेल पहले से जानते हैं** और ऐसा टर्मिनल चाहते हैं जिसे तुरंत इस्तेमाल कर सकें। Warp कमांड लिखने और टीम के साथ नतीजे साझा करने में ज़्यादा मदद देता है।"
+      "h": "082c5656ceaf",
+      "t": "**जब किसी लंबे लॉग में कोई कमांड फेल हो जाए, तो आप उसे कैसे ढूंढते हैं और आगे कैसे भेजते हैं?** Warp कमांड लिखने और साथियों के साथ नतीजे साझा करने में ज़्यादा मदद देता है।"
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -547,6 +547,58 @@
     "gr:reviews/ghostty:Warp:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "ग्रेड नहीं दिया गया"
+    },
+    "rev:ghostty:note:edit-commands": {
+      "h": "8e0e6dd5da67",
+      "t": "Ghostty में Fish 4.1 या उसके बाद के वर्शन, और Nushell 0.111 या उसके बाद के वर्शन में, सिर्फ़ क्लिक करने से कर्सर अपने आप उस जगह चला जाता है। दूसरे शेल में यह Ghostty के shell integration पर निर्भर करता है।"
+    },
+    "rev:ghostty:note:suggestions": {
+      "h": "ec60338f9841",
+      "t": "Warp टाइप करते समय कमांड सुझाता है और उन्हें पूरा करता है। Ghostty खुद ऐसा नहीं करता। Fish जैसा शेल दोनों टर्मिनल में कमांड सुझा सकता है।"
+    },
+    "rev:ghostty:note:command-blocks": {
+      "h": "d0d8cc767242",
+      "t": "Warp हर कमांड और उसके आउटपुट को एक ब्लॉक मानता है, जिसे आप फ़िल्टर या शेयर कर सकते हैं। Ghostty में किसी एक कमांड का आउटपुट चुना जा सकता है। इसमें फ़िल्टर या शेयर करने के लिए ब्लॉक नहीं हैं।"
+    },
+    "rev:ghostty:note:search-output": {
+      "h": "78ab4ae0d6b5",
+      "t": "Warp में एक ब्लॉक के अंदर भी खोज की जा सकती है। Ghostty में आउटपुट खोजने की सुविधा पहले से है।"
+    },
+    "rev:ghostty:note:split-panes": {
+      "h": "b7dbcffcf069",
+      "t": "Warp और Ghostty विंडो को दोनों दिशाओं में बाँट सकते हैं।"
+    },
+    "rev:ghostty:note:plain-english": {
+      "h": "fea5cce6cad1",
+      "t": "Warp का एजेंट आसान अंग्रेज़ी में दिए गए अनुरोध को कमांड में बदल सकता है। Ghostty में यह सुविधा सिर्फ़ Mac पर Suggest commands मॉड से मिलती है।"
+    },
+    "rev:ghostty:note:command-palette": {
+      "h": "3ad1b03ddf23",
+      "t": "Warp और Ghostty दोनों में कमांड पैलेट है।"
+    },
+    "rev:ghostty:note:finish-alerts": {
+      "h": "5eeb23e31e62",
+      "t": "Ghostty में इसे सेटिंग फ़ाइल में चालू किया जाता है।"
+    },
+    "rev:ghostty:note:any-shell": {
+      "h": "7f573da14509",
+      "t": "Warp bash, zsh, fish और PowerShell चलाता है, और अगर आप कुछ और इस्तेमाल करते हैं तो इनमें से किसी एक पर चला जाता है। Ghostty सीधे आपके शेल में खुलता है।"
+    },
+    "rev:ghostty:note:share-output": {
+      "h": "02c3b4d7b5c5",
+      "t": "इसके बजाय Ghostty आउटपुट को फ़ाइल में सेव कर सकता है।"
+    },
+    "rev:ghostty:note:hotkey-window": {
+      "h": "408b6d3888cc",
+      "t": "Ghostty इसे quick terminal कहता है। आप शॉर्टकट चुनते हैं। यह GNOME या X11 वाले Linux पर काम नहीं करता। Warp के quick terminal पर कुछ Linux डेस्कटॉप में सीमाएँ हैं।"
+    },
+    "rev:ghostty:note:windows": {
+      "h": "7ba61c4b8c8a",
+      "t": "Ghostty बनाने वालों ने Windows संस्करण की अपनी योजना छोड़ दी है।"
+    },
+    "rev:ghostty:note:mac-linux": {
+      "h": "55a7ede4e62e",
+      "t": "Warp और Ghostty, दोनों के Mac और Linux संस्करण उपलब्ध हैं।"
     }
   }
 }

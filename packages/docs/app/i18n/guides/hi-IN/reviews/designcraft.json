@@ -431,6 +431,58 @@
     "gr:reviews/designcraft:DesignCraft:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "ग्रेड नहीं दिया गया"
+    },
+    "rev:designcraft:note:open-indd-files": {
+      "h": "7525bfb6deb9",
+      "t": "DesignCraft InDesign फ़ाइलें खोलते समय उन्हें कन्वर्ट करता है और बिना बताए एंडनोट हटा देता है। हमने जो चारों फ़ाइलें खोलीं, उनमें टेक्स्ट गायब था और तीन में फ़ॉन्ट नहीं थे।"
+    },
+    "rev:designcraft:note:paragraph-and-character-styles": {
+      "h": "177a87bb8e9f",
+      "t": "DesignCraft में कोई स्टाइल बदलने पर उस स्टाइल वाला टेक्स्ट अपडेट हो जाता है। दोनों ऐप पैटर्न से मेल खाने वाले टेक्स्ट, जैसे हर कीमत, को स्टाइल करने का सपोर्ट बताते हैं।"
+    },
+    "rev:designcraft:note:parent-pages": {
+      "h": "b1519ff20cb7",
+      "t": "पेज नंबर और बार-बार दिखने वाली कलाकृति पैरेंट पेज पर रखें, ताकि उन सभी पेजों में अपडेट हो जाए जो उसका इस्तेमाल करते हैं।"
+    },
+    "rev:designcraft:note:tables": {
+      "h": "15204838629a",
+      "t": "DesignCraft हेडर, मर्ज किए गए सेल और कई पेजों में फैली टेबल संभालता है। InDesign के टेबल विकल्पों में से कुछ इसमें नहीं हैं।"
+    },
+    "rev:designcraft:note:warnings-before-you-print-and-packaging": {
+      "h": "5c7571b74a89",
+      "t": "InDesign और DesignCraft गायब फ़ॉन्ट, गायब तस्वीरों और जगह में न समाने वाले टेक्स्ट की सूची दिखाते हैं। दोनों सब कुछ एक फ़ोल्डर में इकट्ठा भी कर सकते हैं।"
+    },
+    "rev:designcraft:note:spelling-and-hyphenation-in-many-languages": {
+      "h": "9597bfdcee49",
+      "t": "DesignCraft में अंग्रेज़ी के लिए स्पेलिंग डिक्शनरी है। दूसरी भाषाओं के लिए आपको डिक्शनरी इंस्टॉल करनी होगी। हाइफ़नेशन लगभग दो दर्जन भाषाओं में काम करता है।"
+    },
+    "rev:designcraft:note:save-indd-files": {
+      "h": "e6f4e02bf599",
+      "t": "DesignCraft .indd फ़ाइल सेव नहीं कर सकता। लेआउट को InDesign में वापस भेजने के लिए IDML एक्सपोर्ट करें।"
+    },
+    "rev:designcraft:note:share-a-link-for-comments": {
+      "h": "8c728da17c1f",
+      "t": "InDesign में वेब लिंक पर टिप्पणियाँ ली जा सकती हैं। DesignCraft में PDF भेजें।"
+    },
+    "rev:designcraft:note:see-each-ink-before-printing": {
+      "h": "04fca9f73b20",
+      "t": "दोनों ऐप्स में स्पॉट कलर समेत एक बार में एक इंक का प्रीव्यू देखा जा सकता है।"
+    },
+    "rev:designcraft:note:epub-books": {
+      "h": "8c3ae2c1a4f1",
+      "t": "दोनों ऐप्स EPUB एक्सपोर्ट करते हैं। DesignCraft में, हेडिंग को h1 के रूप में चिह्नित करने, Split Document चालू करने और एक्सपोर्ट टैग के आधार पर बाँटने के बाद, सामग्री सूची में दोनों अध्याय दिखे। DesignCraft में फिक्स्ड पेज तस्वीरें बन जाते हैं, इसलिए पढ़ने का क्रम अलग से जाँचें।"
+    },
+    "rev:designcraft:note:contents-indexes-and-multi-file-books": {
+      "h": "047787fbad0d",
+      "t": "DesignCraft अध्यायों को एक किताब में जोड़ सकता है और सामग्री की एक सूची बना सकता है। यह पूरी किताब के लिए एक साझा इंडेक्स नहीं बना सकता।"
+    },
+    "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
+      "h": "a2c6ce0a77f2",
+      "t": "दोनों ऐप्स इसे Data Merge कहते हैं। यहाँ आप स्प्रेडशीट नहीं चुन सकते, इसलिए मेलिंग के लिए InDesign या DesignCraft का अलग डेस्कटॉप ऐप इस्तेमाल करें।"
+    },
+    "rev:designcraft:note:indesign-plug-ins-and-scripts": {
+      "h": "2b589968304b",
+      "t": "DesignCraft अपने स्क्रिप्ट और AI असिस्टेंट सपोर्ट करता है। InDesign के प्लग-इन और स्क्रिप्ट इसमें नहीं चलेंगे।"
     }
   }
 }

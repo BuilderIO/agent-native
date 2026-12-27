@@ -451,6 +451,22 @@
     "gr:reviews/soundcraft:Adobe Audition:Development.st": {
       "h": "5f1009f86533",
       "t": "没有公开记录"
+    },
+    "rev:soundcraft:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "两者都可以剪切、修剪和移动录音片段。"
+    },
+    "rev:soundcraft:note:fades": {
+      "h": "0327f07d2270",
+      "t": "两者都可以淡入、淡出片段，也可以在两个片段的接合处进行交叉淡化。SoundCraft 可以从片段角落绘制五种形状的淡化效果。"
+    },
+    "rev:soundcraft:note:loudness": {
+      "h": "2c96cf0996d6",
+      "t": "Audition 可以同时统一多个片段的响度。在 SoundCraft 中，使用一次 Normalize 就让两个片段的可见峰值相同。"
+    },
+    "rev:soundcraft:note:recording": {
+      "h": "7d6b6cfc5304",
+      "t": "通过 Get 安装的 SoundCraft 版本无法使用麦克风。从其官网获取的桌面版可以录音。"
     }
   }
 }

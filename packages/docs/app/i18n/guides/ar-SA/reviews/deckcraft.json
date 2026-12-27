@@ -491,6 +491,22 @@
     "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",
       "t": "لم يُقيَّم"
+    },
+    "rev:deckcraft:note:pictures-and-charts": {
+      "h": "0cacb717c7c9",
+      "t": "يتيح كلاهما إضافة الصور والمخططات. في PowerPoint for Mac، أدى تغيير الأرقام إلى تحديث المخطط. أما DesignCraft فيدعم تعديل البيانات الأساسية جزئيًا فقط."
+    },
+    "rev:deckcraft:note:themes": {
+      "h": "9a98cd4c6b9c",
+      "t": "يتيح كلاهما تطبيق الألوان والخطوط والتخطيطات على العرض التقديمي كله باستخدام نسق أو شريحة رئيسية."
+    },
+    "rev:deckcraft:note:shapes": {
+      "h": "41fab018db41",
+      "t": "يتيح كلاهما الكتابة داخل الأشكال ومحاذاتها واختيار الشكل الذي يظهر في المقدمة."
+    },
+    "rev:deckcraft:note:tables": {
+      "h": "20f5fdd98d9f",
+      "t": "يتيح كلاهما إدراج جدول وتعديل خلاياه مباشرة على الشريحة."
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "T3 Code reúne tus agentes de programación en una sola bandeja de entrada. Puedes seguir su trabajo desde el móvil, pero el ordenador tiene que permanecer encendido."
     },
     "rev:t3:v.intro": {
-      "h": "b1ccfc51af1e",
-      "t": "**T3 Code te viene bien si gestionas varias tareas de programación y quieres saber cuál necesita una respuesta.** Una conversación activa desaparece de la vista y vuelve cuando el agente termina o tiene una pregunta. Si vienes de Conductor, comprueba dónde editará los archivos cada agente.\n\nT3 Code empieza en tu proyecto actual, salvo que elijas una copia aparte."
+      "h": "da4f8a69ed6b",
+      "t": "**Cuando varios agentes de programación se ejecutan a la vez, ¿cómo sabes cuál necesita una respuesta?** Una conversación ocupada se aparta del medio y vuelve cuando el agente termina o tiene una pregunta. Si vienes de Conductor, comprueba dónde editará los archivos cada agente.\n\nT3 Code arranca en tu proyecto actual a menos que elijas una copia separada."
     },
     "rev:t3:v.good[0]": {
       "h": "724062b9a155",
@@ -453,12 +453,56 @@
       "t": "No probado"
     },
     "gr:reviews/t3:T3 Code:Performance.s": {
-      "h": "8980e52f8422",
-      "t": "Todavía no hemos cronometrado T3 Code y Emdash para compararlos. Las pruebas se interrumpieron por errores en las instrucciones de prueba, no por problemas en ninguna de las dos apps."
+      "h": "26e3de8e843b",
+      "t": "No conseguimos que un mismo conjunto de pasos funcionara igual en T3 Code y Emdash, así que no tenemos tiempos que podamos comparar."
     },
     "gr:reviews/t3:T3 Code:Performance.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
+    },
+    "rev:t3:note:several-agents": {
+      "h": "cd5186cb4278",
+      "t": "Conductor incluye los agentes. T3 Code puede instalar Claude Code y Codex por usted. OpenCode debe añadirlo usted mismo."
+    },
+    "rev:t3:note:comment-lines": {
+      "h": "631d91d4caa9",
+      "t": "Los comentarios vuelven al agente como instrucciones."
+    },
+    "rev:t3:note:agent-finished": {
+      "h": "3ab5a1e130ab",
+      "t": "T3 Code agrupa los hilos que siguen en marcha en una sección Working y los mueve de allí cuando terminan, fallan o necesitan que intervenga. No hemos confirmado que Conductor haga lo mismo."
+    },
+    "rev:t3:note:pull-requests": {
+      "h": "c238091bfb46",
+      "t": "Conductor añade una página de Comprobaciones que muestra qué sigue bloqueando una fusión. En T3 Code, puedes comentar las líneas modificadas, enviar los comentarios al agente y después abrir y fusionar la solicitud de cambios sin salir de T3 Code."
+    },
+    "rev:t3:note:setup-scripts": {
+      "h": "425230d405b4",
+      "t": "Cada una puede ejecutar un script de configuración cuando se crea una copia nueva. T3 Code lo omite cuando un agente crea la copia, salvo que ese agente tenga acceso completo."
+    },
+    "rev:t3:note:several-repositories": {
+      "h": "d298e8e23c21",
+      "t": "Conductor activó esta opción para todo el mundo en diciembre de 2026, para trabajar en tu Mac. T3 Code permite trabajar con varios repositorios en una sola tarea."
+    },
+    "rev:t3:note:shared-chat": {
+      "h": "b7b383e374b0",
+      "t": "Conductor permite que los usuarios Pro compartan un espacio de trabajo. Para trabajar juntos en tiempo real hace falta un plan Team, disponible solo por invitación. En T3 Code, un invitado puede proponer mensajes y tú los apruebas."
+    },
+    "rev:t3:note:laptop-closed": {
+      "h": "71cfffa3cb6f",
+      "t": "Conductor Cloud requiere un plan Pro, Team o Enterprise de pago. T3 Code necesita otro equipo que permanezca encendido."
+    },
+    "rev:t3:note:windows-linux": {
+      "h": "a35cff461e9b",
+      "t": "Conductor es una app para Mac. T3 Code funciona en Mac, Windows y Linux."
+    },
+    "rev:t3:note:phone": {
+      "h": "734b7e2be44a",
+      "t": "Conductor tiene una app para iPhone. T3 Code tiene apps para iPhone y Android."
+    },
+    "rev:t3:note:separate-copies": {
+      "h": "7b75ac71a83c",
+      "t": "En T3 Code, eliges una copia distinta para cada hilo o la estableces como predeterminada. Conductor crea automáticamente una copia para cada tarea."
     }
   }
 }

@@ -177,16 +177,16 @@
       "t": "O WordCraft é ideal para um relatório que precisa de figuras numeradas, notas de rodapé e bibliografia. Get instala o editor da web, no qual conseguimos salvar um arquivo do Word, mas não exportar um PDF."
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
-      "h": "cd1e2a6a2817",
-      "t": "**Você ganha as ferramentas de página do Word sem pagar.** Sua documentação lista legendas numeradas, uma lista de figuras e cláusulas que você pode reiniciar em qualquer número. É o tipo de acabamento pelo qual as pessoas saem do Docs."
+      "h": "1658fbc91e03",
+      "t": "**Você pode numerar figuras e cláusulas automaticamente.** O WordCraft pode criar uma lista de figuras a partir de legendas numeradas e reiniciar a numeração de cláusulas a partir de um número escolhido por você."
     },
     "alt:google-docs:app:wordcraft.rev.good[1]": {
       "h": "385760a20dd7",
       "t": "**Você pode revisar um rascunho por conta própria.** O WordCraft mostra edições controladas em cores diferentes e põe comentários na margem. Salve uma cópia separada para cada rodada de edições."
     },
     "alt:google-docs:app:wordcraft.rev.good[2]": {
-      "h": "ee40d36bf1ba",
-      "t": "**Você pode construir uma bibliografia.** A documentação do WordCraft lista estilos de citação, incluindo APA e MLA. Também descreve como usar uma biblioteca do Zotero."
+      "h": "f583e7567ff5",
+      "t": "**Você pode criar uma bibliografia a partir de uma biblioteca do Zotero.** O WordCraft oferece estilos de citação como APA e MLA."
     },
     "alt:google-docs:app:wordcraft.rev.bad[0]": {
       "h": "ea06453819b3",
@@ -601,8 +601,8 @@
       "t": "Aceite ou rejeite cada uma"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "c702ae7f19ae",
-      "t": "A versão web salvou um documento curto como .docx, mas **não fez nada quando tentamos exportar o mesmo documento para PDF**."
+      "h": "d24b92a753da",
+      "t": "Um documento curto foi salvo como .docx no editor web, mas **a exportação para PDF não gerou nenhum arquivo**."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",

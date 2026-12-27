@@ -509,8 +509,8 @@
       "t": "**Traslada primero una sesión terminada** y conserva la biblioteca de Lightroom hasta comprobar que las copias coinciden."
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "2a1d37db23f6",
-      "t": "La lectura de catálogo y XMP viene de la documentación de los creadores y no se probó. Los resultados RAW son prácticos. Algunos archivos Nikon, Olympus y OM System se abren solo como vistas previas en LightCraft."
+      "h": "12287c6962b9",
+      "t": "Abrimos archivos RAW, pero no probamos la importación de catálogos ni de XMP. LightCraft solo abre algunos archivos de Nikon, Olympus y OM System como vistas previas."
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -541,24 +541,24 @@
       "t": "El escritorio importa catálogos Classic"
     },
     "alt:lightroom:compat.table.row[1].c[1]": {
-      "h": "03503d5da6ad",
-      "t": "Los archivos grandes hacen fallar la edición web"
+      "h": "ff2a53a068aa",
+      "t": "Las exportaciones RAW grandes bloquearon la aplicación web"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
       "h": "2231e90d98dc",
       "t": "Las colecciones inteligentes se convierten en álbumes normales. Las cinco fotos individuales de hasta 42 MP se exportaron a tamaño completo. **Las cuatro de 45 a 60 MP bloquearon** la aplicación web, al igual que 6 de 8 lotes que contenían una foto de 42 MP."
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "e5326f9e8e28",
-      "t": "Transferencia de catálogo desconocida"
+      "h": "fadeeb627d97",
+      "t": "No se ha confirmado la importación de catálogos"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",
       "t": "20 de 20 abiertas"
     },
     "alt:lightroom:compat.table.row[2].c[2]": {
-      "h": "29f9de769d99",
-      "t": "RawTherapee abrió 20 fotos RAW desde una carpeta, aplicó el cambio de exposición y exportó las 20 como JPEG a tamaño completo. La transferencia del catálogo y de los cambios sigue sin probarse."
+      "h": "540614a1f0cd",
+      "t": "RawTherapee abrió 20 fotos RAW de una carpeta y **exportó las 20 como JPEG a tamaño completo** tras cambiar la exposición. No hemos probado a transferir un catálogo ni las ediciones."
     },
     "alt:lightroom:cred[0].text": {
       "h": "a27a4e22587f",

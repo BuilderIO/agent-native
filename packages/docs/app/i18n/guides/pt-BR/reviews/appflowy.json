@@ -439,6 +439,10 @@
     "gr:reviews/appflowy:Notion:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
+    },
+    "rev:appflowy:note:format-pages": {
+      "h": "9972eb490b37",
+      "t": "Os dois oferecem suporte a títulos, listas, caixas de seleção e imagens. As páginas do Notion que usamos incluíam os quatro itens."
     }
   }
 }

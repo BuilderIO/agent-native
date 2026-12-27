@@ -37,12 +37,12 @@
       "t": "**手早い編集やライブチャートの表示には、TablePlusが最もすっきり使えます**。ただし、無料版ではタブ、ウィンドウ、高度なフィルターをそれぞれ2つまでしか使えません。"
     },
     "alt:tableplus:orig.rev.good[0]": {
-      "h": "06305fb34570",
-      "t": "**小さな修正には SQL は不要です。** テーブルのセルを変更すると、TablePlus はコミットするまでハイライトします。そのガイドには、まず SQL を確認する方法も示されています。"
+      "h": "6b97054346f7",
+      "t": "**ちょっとした修正なら SQL は不要です。** テーブルのセルを変更すると、コミットするまで TablePlus でハイライト表示されます。保存前に SQL を確認することもできます。"
     },
     "alt:tableplus:orig.rev.good[1]": {
-      "h": "e1540e223360",
-      "t": "**結果をグラフに変えられます。** Mac では、TablePlus はクエリ結果をアプリ内でグラフ化でき、そのガイドではグラフと表をライブダッシュボードにまとめる方法も説明しています。"
+      "h": "a52b3a4f7260",
+      "t": "**クエリ結果をグラフにできます。** Mac 版の TablePlus では、アプリ内でクエリ結果をグラフにできます。また、ライブダッシュボードでグラフとテーブルを組み合わせられます。"
     },
     "alt:tableplus:orig.rev.good[2]": {
       "h": "57bf3b329b58",
@@ -153,24 +153,24 @@
       "t": "DBeaver Communityは、関連するクエリやテーブルを**まとめて開いておきたい方に向く**、無料のオープンソースアプリです。テーブル一覧が見づらいと感じたら、DBeaverでは Simple view をおすすめしています。"
     },
     "alt:tableplus:app:dbeaver.slides[0].alt": {
-      "h": "2f3552a6d774",
-      "t": "DBeaver での同じ航空収益クエリとその結果です。"
+      "h": "303db7330aa7",
+      "t": "DBeaver で作成したフェリーのサンプルテーブル。bikes_left 列が 3 以上の行だけを表示するクエリと、すべてのフェリーを表示する2つ目のクエリ。"
     },
     "alt:tableplus:app:dbeaver.slides[1].alt": {
-      "h": "9fcdf009850a",
-      "t": "DBeaver で図として描かれた航空会社データベースです。"
+      "h": "2f3552a6d774",
+      "t": "同じ航空会社の収益クエリと、その結果を DBeaver で表示した画面。"
     },
     "alt:tableplus:app:dbeaver.slides[2].alt": {
-      "h": "7fef52dee7ce",
-      "t": "DBeaver のテーブルエディターでハイライトされた変更済みフライトステータスです。"
+      "h": "9fcdf009850a",
+      "t": "DBeaver で図にした航空会社のデータベース。"
     },
     "alt:tableplus:app:dbeaver.slides[3].alt": {
-      "h": "b2f6be2e463d",
-      "t": "保留中の変更の SQL を表示する DBeaver のウィンドウです。"
+      "h": "7fef52dee7ce",
+      "t": "DBeaver のテーブルエディターで、変更したフライト状況がハイライト表示されています。"
     },
     "alt:tableplus:app:dbeaver.slides[4].alt": {
-      "h": "92b9c0aebd29",
-      "t": "コスト付きツリーとして表示されたクエリプランがある DBeaver のウィンドウです。"
+      "h": "b2f6be2e463d",
+      "t": "保存前の変更に関する SQL を表示する DBeaver のウィンドウ。"
     },
     "alt:tableplus:app:dbeaver.rev.intro": {
       "h": "efed7f401978",
@@ -181,16 +181,16 @@
       "t": "**関連する作業を開いたままにできます。** 結合のどちら側のテーブルも独自のタブに残し、3つ目で結果を確認してください。"
     },
     "alt:tableplus:app:dbeaver.rev.good[1]": {
-      "h": "2d786002a3f5",
-      "t": "**PostgreSQL クエリをステップごとに追跡できます。** DBeaver はプランをツリーとして表示し、各ステップのそばに見積もりコストを表示します。そのガイドには SQL Server プランは有料機能と挙げられています。"
+      "h": "ef851d607954",
+      "t": "**PostgreSQL のクエリを手順ごとに確認できます。** DBeaver では、推定コストとともにプランがツリー表示されます。ただし、SQL Server のプランには有料版が必要です。"
     },
     "alt:tableplus:app:dbeaver.rev.good[2]": {
-      "h": "2860d69acf15",
-      "t": "**編集を依然としてレビューできます。** TablePlus と同様、変更されたセルはハイライトされたままです。DBeaver では保存前に SQL を読めます。"
+      "h": "a37dce83d11d",
+      "t": "**編集内容を保存前に確認できます。** TablePlus と同じく、変更したセルはハイライト表示されます。DBeaver では保存前に SQL を読むこともできます。"
     },
     "alt:tableplus:app:dbeaver.rev.bad[0]": {
-      "h": "04be33289753",
-      "t": "**ナビゲートするものが増えます。** テーブルに届くまでにツリーの複数の分岐を開く必要がある場合があります。DBeaver のガイドでは、より短い一覧向けに Simple ビューを勧めています。"
+      "h": "bc4817c7ba7b",
+      "t": "**たどる項目が多くなります。** テーブルにたどり着くまでに、ツリーの複数の枝を開く場合があります。DBeaver では、項目数を減らすために Simple view をおすすめしています。"
     },
     "alt:tableplus:app:dbeaver.rev.bad[1]": {
       "h": "ec0f9ec68fd9",
@@ -253,8 +253,8 @@
       "t": "DBeaver をすっきりさせられますか？"
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].a": {
-      "h": "2e7fc03b82f9",
-      "t": "**はい。ただし、TablePlusほどシンプルにはなりません。** DBeaverのガイドでは、接続ごとのデータベースツリーを短くするためにSimple viewを推奨しています。ツールバーのボタンを個別に非表示にすることもできます。"
+      "h": "86cf8bb35d2d",
+      "t": "**はい。ただし、TablePlus ほどすっきりはしません。** DBeaver では Simple view でデータベースツリーを短くできます。また、ツールバーのボタンを個別に非表示にできます。"
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].sources[0]": {
       "h": "4bb9047b0474",
@@ -297,8 +297,8 @@
       "t": "**職場でMongoDBやRedisを無料で使いたいなら、DbGate Communityがおすすめです**。ただし、結果のチャートやデータベースの比較は有料で、ライブダッシュボードもありません。"
     },
     "alt:tableplus:app:dbgate.rev.good[0]": {
-      "h": "4533683e4d91",
-      "t": "**MongoDB と Redis は無料です。** DbGate は対応データベースの中に MongoDB、Redis、Firebird、DuckDB を Premium マークなしで挙げているため、MongoDB と Redis はここでは無料で、DBeaver がそれらを有料版に留めている点と異なります。"
+      "h": "637bbfcb9987",
+      "t": "**MongoDB と Redis は無料で使えます。** DbGate の無料版には MongoDB、Redis、Firebird、DuckDB が含まれます。DBeaver では MongoDB と Redis は有料プランで利用できます。"
     },
     "alt:tableplus:app:dbgate.rev.good[1]": {
       "h": "2d0791877216",
@@ -325,8 +325,8 @@
       "t": "無料の DbGate は何を省いていますか？"
     },
     "alt:tableplus:app:dbgate.rev.qa[0].a": {
-      "h": "a9a31c626367",
-      "t": "**グラフ、ライブダッシュボード、データベース比較です。** DbGate Community は GPL-3.0 で、開発者によればあらゆる目的で無料ですが、結果グラフ、データベース比較、AI アシスタントには Premium が必要で、DbGate にはライブダッシュボードがありません。TablePlus はグラフでリードを保持しています。"
+      "h": "fe1ef235f9c4",
+      "t": "**グラフ、ライブダッシュボード、データベース比較に対応しています。** DbGate Community は GPL-3.0 で、あらゆる用途に無料で使えます。一方、クエリ結果のグラフ、データベース比較、AI アシスタントには Premium が必要で、ライブダッシュボードはありません。"
     },
     "alt:tableplus:app:dbgate.rev.qa[0].sources[0]": {
       "h": "449f726d13cd",
@@ -385,8 +385,8 @@
       "t": "接続のインポートに関する DBeaver の情報"
     },
     "alt:tableplus:compat.table.takeaway": {
-      "h": "ccbe76fe5840",
-      "t": "接続を再設定する計画を立ててください。データはデータベースに残ります。"
+      "h": "262579d43320",
+      "t": "**接続設定はやり直す必要があります。** データはデータベースに残ります。"
     },
     "alt:tableplus:compat.table.caption": {
       "h": "1b622a545e60",
@@ -661,12 +661,12 @@
       "t": "**ライブダッシュボードを使うならTablePlusを続けましょう。** 無料の代替アプリはどちらも編集内容をプレビューできますが、グラフ機能は有料です。"
     },
     "cmp:tableplus:takeaway": {
-      "h": "b2de72038036",
-      "t": "無料版の TablePlus ではタブが2つでは足りなくなった場合、DBeaver Community と DbGate Community なら、テーブル2つとクエリ1つを無料で開いておけます。より詳しい機能が必要なら DBeaver に乗り換えましょう。\n\n**MongoDB、Redis、無料の図表を1つのアプリで使いたい場合は DbGate に乗り換えましょう**。iPhone アプリやリアルタイムのダッシュボードが不要な場合におすすめです。\n\nすでに購入済みで使い勝手に満足している場合や、iPhone アプリを使っている場合、またはダッシュボードを活用している場合は、TablePlus を使い続けましょう。"
+      "h": "bfae99b378ea",
+      "t": "**TablePlus の無料版で使える2つのタブでは足りなくなり、PostgreSQL のクエリプラン表示など、より多くの機能が必要なら DBeaver に乗り換えましょう。**\n\n**MongoDB、Redis、図表示を1つのアプリで無料で使いたくて、iPhone アプリやライブダッシュボードが不要なら DbGate に乗り換えましょう。**\n\n**すでに TablePlus を購入していて使い勝手に満足している場合や、iPhone アプリを使う場合、ライブダッシュボードを利用している場合は、そのまま使い続けましょう。**"
     },
     "cmp:tableplus:method": {
-      "h": "4a2958369d36",
-      "t": "DBeaver の有料版でのみ利用できる各機能は、DBeaver Community で半点を得ます。"
+      "h": "89f6bc1702d4",
+      "t": "DBeaver の有料版でのみ使える機能は、それぞれ DBeaver Community に0.5点を加算しています。未検証の機能、料金、ライセンス、対応データベースの情報は、各アプリのドキュメント、料金ページ、公開ソースコード（DbGate 7.4.0 を含む）を参照しています。"
     },
     "cmp:tableplus:row:browse-tables.note": {
       "h": "8d953380e58f",
@@ -921,8 +921,8 @@
       "t": "TablePlusを使い続けるとよいのはどんな人ですか？"
     },
     "cmp:tableplus:qa[5][1]": {
-      "h": "d3bd15e67032",
-      "t": "**すでに購入済みで使い心地に満足しているなら、使い続けましょう。** 買い切りのデスクトップライセンスに期限はありません。ライブボードを活用している場合も、そのまま使い続けるのがおすすめです。iPhoneアプリを手放したくない場合は、TableProに無料版があります。タブが2つあれば十分なら、無料版を必要なだけ使えます。"
+      "h": "e089f085acef",
+      "t": "**すでに購入していて使い勝手に満足している場合や、ライブダッシュボードを利用している場合は、そのまま使い続けましょう。** デスクトップ版の買い切りライセンスに期限はなく、2つのタブはずっと無料で使えます。\n\niPhone アプリがなくなると困る場合は、TablePro にも無料版があります。"
     },
     "cmp:tableplus:qa[5][2]": {
       "h": "c8fb24b166c3",
@@ -943,6 +943,14 @@
     "gr:alternatives/tableplus:DbGate:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "レポート数が不足しています"
+    },
+    "alt:tableplus:app:dbeaver.slides[0].clip.alt": {
+      "h": "303db7330aa7",
+      "t": "DBeaver で作成したフェリーのサンプルテーブル。bikes_left 列が 3 以上の行だけを表示するクエリと、すべてのフェリーを表示する2つ目のクエリ。"
+    },
+    "alt:tableplus:app:dbeaver.slides[5].alt": {
+      "h": "92b9c0aebd29",
+      "t": "DBeaver でコストとともにツリー表示したクエリプラン。"
     }
   }
 }

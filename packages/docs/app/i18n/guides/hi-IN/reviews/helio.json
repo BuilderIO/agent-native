@@ -427,6 +427,10 @@
     "gr:reviews/helio:Helio:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "अभी परीक्षण नहीं कर सकते"
+    },
+    "rev:helio:note:cut-clips": {
+      "h": "17d64408c1fe",
+      "t": "Ableton Live में टाइमलाइन पर ऑडियो को बाँट, छोटा और खिसका सकते हैं। Helio रिकॉर्डिंग के बजाय नोट्स के साथ काम करता है।"
     }
   }
 }

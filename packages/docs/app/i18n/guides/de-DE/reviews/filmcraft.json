@@ -21,12 +21,12 @@
       "t": "Was kommt Ihnen aus Premiere Pro bekannt vor?"
     },
     "rev:filmcraft:body": {
-      "h": "b678ac2e781e",
-      "t": "**Ihre grundlegenden Schnittgewohnheiten können Sie beibehalten.** Der Quellclip und Ihr Schnitt liegen wie in Premiere nebeneinander über der Timeline. Auch die Tasten zum Trimmen, etwa Q und W, sind dieselben."
+      "h": "6b7903f64d6c",
+      "t": "**Deine grundlegenden Schnittgewohnheiten kannst du beibehalten.** Der Quellclip und dein Schnitt liegen nebeneinander oberhalb der Zeitleiste, wie in Premiere. Auch die Tasten zum Trimmen, etwa Q und W, sind dieselben. Die Effekteinstellungen eines Clips öffnest du in einem Tab neben der Quelle, wie hier abgebildet.\n\n**Du findest schnell die passende Stelle.** In der Mac-App dauerte der Sprung zu einem anderen Moment in einem HD-Schnitt weniger als eine Zehntelsekunde. Die Installationen der Webversion haben wir nicht gemessen."
     },
     "rev:filmcraft:result": {
-      "h": "777f5e57e55e",
-      "t": "**Planen Sie Zeit für einen erneuten 4K-Export ein.** FilmCraft ist bei der Arbeit mit 4K-Clips zweimal abgestürzt: einmal, als wir in der Timeline vor und zurück gesprungen sind, und einmal am Ende eines Exports. Dabei wurde keine Datei erstellt.\n\nBeim nächsten Versuch hat es jeweils geklappt. Starten Sie Ihren einzigen Export trotzdem nicht kurz vor einer Abgabefrist."
+      "h": "81ee074ff09e",
+      "t": "**Plane Zeit ein, falls du einen 4K-Export wiederholen musst.** Bei der Arbeit mit 4K-Clips wurde FilmCraft zweimal unterbrochen: einmal beim Springen durch die Zeitleiste und einmal am Ende eines Exports, sodass keine Datei gespeichert wurde. Beim nächsten Versuch funktionierte beides. Starte deinen einzigen Export also nicht kurz vor einer Deadline."
     },
     "rev:filmcraft:snag": {
       "h": "b08cdd5f8b4e",
@@ -81,28 +81,28 @@
       "t": "Der Schnittbereich von FilmCraft mit dem Reisefilm aus der Arktis auf der Timeline"
     },
     "rev:filmcraft:slides[0].alt": {
-      "h": "07e19a6aa281",
-      "t": "Die Farbregler von FilmCraft beim Grading eines erfundenen Fährclips."
+      "h": "5177af3cbfb4",
+      "t": "FilmCraft mit den Bewegungseinstellungen eines Clips neben dem Reisefilm über die Arktis in Norwegen, oberhalb des Filmmaterials und der Zeitleiste"
     },
     "rev:filmcraft:slides[0].clip.alt": {
       "h": "07e19a6aa281",
       "t": "Die Farbregler von FilmCraft beim Grading eines erfundenen Fährclips."
     },
     "rev:filmcraft:slides[1].alt": {
-      "h": "3e57a138fa6b",
-      "t": "FilmCraft mit den Farbwerkzeugen neben einem gefrorenen Wasserfall"
+      "h": "fcaa9982435d",
+      "t": "Der Color-Grading-Arbeitsbereich von FilmCraft passt die Temperatur unter Basic Correction (-55.2) im Landschaftsclip Dawn.mp4 an. Daneben sind die Live-RGB-Parade-Scope-Anzeigen zu sehen."
     },
     "rev:filmcraft:slides[1].credit.text": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
     },
     "rev:filmcraft:slides[2].alt": {
-      "h": "85349a30a4f4",
-      "t": "FilmCraft mit Untertiteln in einer Szene aus Tears of Steel"
+      "h": "3e57a138fa6b",
+      "t": "FilmCraft mit den Farbwerkzeugen neben einem gefrorenen Wasserfall"
     },
     "rev:filmcraft:slides[2].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
     },
     "rev:filmcraft:method[0][0]": {
       "h": "9fa0c8e11e5c",
@@ -181,8 +181,8 @@
       "t": "Kann ich meine Premiere-Pro-Projekte übernehmen?"
     },
     "rev:filmcraft:compat.body": {
-      "h": "b31e474d7b62",
-      "t": "**Prüfen Sie, an welcher Stelle jede Ersatzaufnahme beginnt.** FilmCrafts Befehl From Bin kann einen Clip am Anfang statt an Ihrem Schnitt starten. Mit Match Frame stimmt die Position, sobald Sie sie festgelegt haben.\n\n**Speichern Sie einen Referenzfilm zusammen mit dem Originalmaterial.** Ein Titel verschwand, als FilmCraft einen Schnitt als Final Cut Pro 7 XML oder AAF speicherte und wieder öffnete.\n\nXML behielt die Schnitte, Überblendungen, Geschwindigkeitsänderung, den Zoom, die Musiklautstärke und die grundlegenden Farbanpassungen bei. Bei AAF gingen außerdem die Geschwindigkeitsänderung, der Zoom und die Farbanpassungen verloren.\n\n**Prüfen Sie Titel, Übergänge und Farben, wenn Sie von Kdenlive wechseln.** Bei dem einen Film, den wir ausprobiert haben, wurden Bildmaterial und Musik übernommen. Die Titel fehlten jedoch, und drei Übergänge wurden zu Überblendungen.\n\nKdenlive hatte die Farbanpassungen bereits ausgelassen."
+      "h": "7cf3ca97cf05",
+      "t": "**Prüfe, an welcher Stelle jeder Ersatzclip beginnt.** Mit dem Befehl From Bin kann FilmCraft einen Clip am Anfang statt am Schnitt starten. Mit Match Frame stimmt die Position, sobald du sie festgelegt hast.\n\n**Speichere zusätzlich zum Originalmaterial einen Referenzfilm.** Ein Titel verschwand, als FilmCraft einen Schnitt als Final Cut Pro 7 XML oder AAF speicherte und wieder öffnete. XML behielt die Schnitte, Überblendungen, Geschwindigkeitsänderung, den Zoom, die Musiklautstärke und grundlegende Farbanpassungen bei. Bei AAF gingen außerdem die Geschwindigkeitsänderung, der Zoom und die Farbanpassungen verloren.\n\n**Prüfe Titel, Übergänge und Farben, wenn du von Kdenlive wechselst.** Bei dem einzigen Film, den wir ausprobiert haben, wurden Bildmaterial und Musik übernommen. Die Titel fehlten jedoch, und drei Übergänge wurden zu Überblendungen. Die Farbanpassungen hatte Kdenlive bereits ausgelassen."
     },
     "rev:filmcraft:compat.evidence": {
       "h": "f45c18b9eaf6",
@@ -281,8 +281,8 @@
       "t": "Kann FilmCraft ein Interview untertiteln?"
     },
     "rev:filmcraft:story:captions.body": {
-      "h": "5224c3f5b3a8",
-      "t": "**Ja, aber Sie müssen den Text selbst eingeben.** Tippen Sie ihn ein oder importieren Sie eine SRT-Datei.\n\nPremiere Pro kann das Interview transkribieren. Bei einem langen Interview spart das viel Tipparbeit. Einige Wörter mussten wir trotzdem korrigieren.\n\nIhre Korrekturen und deren Timing werden in eine separate SRT-Datei übernommen.\n\n**Prüfen Sie nach einem Formatwechsel die Untertiteleinstellung.** Sie kann auf None zurückgesetzt werden, während der Text in der Vorschau weiterhin angezeigt wird."
+      "h": "2fe205651f49",
+      "t": "**Ja, aber den Text musst du selbst eingeben.** Tippe ihn ein oder importiere eine SRT-Datei. Deine Korrekturen und ihre Zeitangaben kannst du dann in einer neuen Datei speichern.\n\nPremiere Pro kann das Interview transkribieren. Bei langen Interviews spart das viel Tipparbeit. Einige Wörter mussten wir trotzdem korrigieren.\n\n**Prüfe nach einem Formatwechsel die Untertiteleinstellung.** Sie kann sich auf None zurücksetzen, obwohl in der Vorschau weiterhin Text angezeigt wird."
     },
     "rev:filmcraft:story:captions.img[0].alt": {
       "h": "c206ff8cb947",
@@ -607,6 +607,22 @@
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
+    },
+    "rev:filmcraft:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:slides[1].clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "Der Color-Grading-Arbeitsbereich von FilmCraft passt die Temperatur unter Basic Correction (-55.2) im Landschaftsclip Dawn.mp4 an. Daneben sind die Live-RGB-Parade-Scope-Anzeigen zu sehen."
+    },
+    "rev:filmcraft:slides[3].alt": {
+      "h": "85349a30a4f4",
+      "t": "FilmCraft mit Untertiteln in einer Szene aus Tears of Steel"
+    },
+    "rev:filmcraft:slides[3].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
     }
   }
 }

@@ -173,8 +173,8 @@
       "t": "**Enregistrez un fichier par tableau.** Excalidraw gratuit garde un seul dessin dans le navigateur, et effacer ses données peut l'effacer. Excalidraw liste les dossiers en ligne sous Plus."
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
-      "h": "9658df54ea8a",
-      "t": "**Les tableaux exigent un mod.** Excalidraw lui-même les liste sur sa feuille de route. Dans la version Agent-Native, le mod Paste table transforme des cellules de tableur copiées en tableau modifiable. Sans lui, gardez votre liste de responsables et d'échéances ailleurs."
+      "h": "abc72bf47e67",
+      "t": "**Utilisez le mod Paste table** pour convertir des cellules de tableur en tableau modifiable dans Agent-Native. Excalidraw indique toujours que les tableaux sont sur sa feuille de route. Sans le mod, vous devrez donc utiliser un autre outil pour suivre les responsables et les échéances."
     },
     "alt:miro:app:excalidraw.rev.q[0].text": {
       "h": "f9f1c28a823a",
