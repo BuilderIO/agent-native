@@ -10,7 +10,7 @@ export const mail: AppGuide = {
   edition: "Reviewed December 2026",
   choice: "A free email client for Gmail",
   reason:
-    "Agent-Native Mail is a free, early inbox for the Gmail account you already have, for people who find Gmail’s page too busy and want to move through conversations from the keyboard. Keep Gmail beside it: we haven’t confirmed a phone app, offline mail or several accounts in one list yet, and it is our own app.",
+    "We make Agent-Native Mail, a free inbox that brings several Gmail accounts together. You can move through conversations with the keyboard, but you need an internet connection.",
   verdict: {
     intro:
       "**Can a quieter list handle your mail, or do you still need Gmail beside it?** We make this early inbox for the Gmail account you already have.",
@@ -19,7 +19,7 @@ export const mail: AppGuide = {
       "**You can work from the keyboard.** Move through conversations with j and k or the arrow keys, and see the thread as you reply.",
     ],
     bad: [
-      "**It may not replace the Gmail app on your phone.** We haven’t confirmed a phone app, offline mail or several accounts in one list.",
+      "**You need a connection.** Agent-Native Mail has no offline mode or phone app of its own.",
       "**Disconnecting doesn’t delete what it stored.** Removing its access in your Google Account stops it reading your mail.",
       "**Stored mail stays until you ask.** The privacy policy says you have to ask to have anything already stored deleted.",
     ],
@@ -45,13 +45,13 @@ export const mail: AppGuide = {
   snag: "Agent-Native Mail is still in alpha. Keep Gmail on your phone and check there first if a message seems to be missing.",
   comparison: "Features",
   tradeoff:
-    "**Gmail has filters, a reading pane, its own phone apps and offline mail in Chrome.** Some of those need switching on, and Gmail also summarizes long conversations for free in some languages.\n\nA question mark for Agent-Native Mail means we haven’t confirmed that feature. Gmail’s answers come from Google’s help pages. We haven’t confirmed a phone app, offline mail or several accounts in one list for Agent-Native Mail yet.",
+    "**Agent-Native Mail brings several Gmail accounts into one inbox on your computer.** Search once across all of them. In Gmail on a computer, you switch accounts. Its phone app has an All inboxes view.",
   compatibility: {
     heading: "Does Agent-Native Mail work with Outlook or several accounts?",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep Gmail beside it while you decide, especially for phone, offline and multi-account mail.",
+        "Use Agent-Native Mail for Gmail accounts. For an inbox that also includes Outlook or Yahoo, try Thunderbird.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -71,8 +71,8 @@ export const mail: AppGuide = {
         {
           app: "Several accounts in one list",
           cells: [
-            { status: "unknown", text: "Not confirmed" },
-            "**We haven’t confirmed that it can show more than one account together**.",
+            { status: "verified", text: "Documented" },
+            "**See messages from several Gmail accounts together.** The Mail project documents this feature. We haven’t tested it with live accounts.",
           ],
         },
       ],
@@ -84,9 +84,9 @@ export const mail: AppGuide = {
     },
   },
   takeaway:
-    "**Try Agent-Native Mail if you have one Gmail account, find Gmail’s page too busy and enjoy testing new tools.** Start with a spare Gmail account if you have one, and keep Gmail open beside it while you decide.\n\n**Stay with Gmail if you need several accounts together on your phone, offline mail or a phone app.** We haven’t confirmed any of those here, and staying suits you too if you have mail you wouldn’t want another company to have access to.\n\nIf AI in Gmail is what bothers you, try turning it off in Gmail’s settings before you switch anything.",
+    "**Try Agent-Native Mail if you want to search several Gmail accounts at once** and reply without leaving the conversation list.\n\n**Stay with Gmail if you need its phone app or offline access in Chrome.** If you just want a quieter inbox, try switching off Gmail’s extra tabs first.",
   feedback:
-    "Builder.io makes Agent-Native Mail and runs this site. Too many features in the table are still unknown, so its features aren’t graded yet.\n\nThe pictures show how the Split Reading Pane and Priority Inbox mods change the inbox. We haven’t tried those mods. We grade our own apps by the same rules as the others. Gmail’s feature descriptions come from Google’s help pages. The close-up of the Unanswered questions mod is cropped from our own picture and shows invented mail.",
+    "Builder.io makes Agent-Native Mail and runs this site.\n\nThe pictures show how the Split Reading Pane and Priority Inbox mods change the inbox. We haven’t tried those mods. We grade our own apps by the same rules as the others. Gmail’s feature descriptions come from Google’s help pages. The close-up of the Unanswered questions mod is cropped from our own picture and shows invented mail.",
   original: "gmail",
   notes: {
     accounts:

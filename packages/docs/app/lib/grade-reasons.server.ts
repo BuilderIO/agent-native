@@ -13,17 +13,10 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    Helio: {
-      Compatibility: {
-        sentence:
-          "We didn’t have a verified empty Live Set or MIDI exports from Live to test in Helio.",
-        status: "Can't test yet",
-      },
-    },
     openDAW: {
       Development: {
         sentence:
-          "We confirmed openDAW updates in seven months. We couldn’t verify public updates in the other five.",
+          "We confirmed openDAW updates in nine months. We couldn’t tell whether the December, January and February changes reached users.",
         status: "No public record",
       },
     },
@@ -182,7 +175,7 @@ export const gradeReasons: Partial<
     Concat: {
       Compatibility: {
         sentence:
-          "We tested one project we made in CapCut. A grade needs 10 projects published by others with their original media.",
+          "Concat opened all four simple projects we made in CapCut. A grade needs 10 projects published by others with their original media.",
         status: "Not graded",
       },
       "User feedback": {
@@ -231,8 +224,8 @@ export const gradeReasons: Partial<
     Jan: {
       Compatibility: {
         sentence:
-          "Jan’s makers offer no way to import past chats, so we couldn’t test moving recipe chats into Jan.",
-        status: "Not tested",
+          "Jan 0.8.8 indexed the text of all 10 files in each of three new projects on a Mac. We wrote the files ourselves, so there’s no grade. We didn’t test answers about the files or import past chats from ChatGPT.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -896,7 +889,7 @@ export const gradeReasons: Partial<
     "Mermaid Live Editor": {
       Development: {
         sentence:
-          "We confirmed changes to Mermaid Live Editor in seven months. We couldn’t verify updates to the editor itself in the other five.",
+          "We confirmed updates to Mermaid Live Editor in seven months. We couldn’t tell whether the changes from January through March reached users.",
         status: "No public record",
       },
       Performance: {
@@ -988,7 +981,7 @@ export const gradeReasons: Partial<
     "Mermaid Live Editor": {
       Development: {
         sentence:
-          "We confirmed changes to Mermaid Live Editor in seven months. We couldn’t verify updates to the editor itself in the other five.",
+          "We confirmed updates to Mermaid Live Editor in seven months. We couldn’t tell whether the changes from January through March reached users.",
         status: "No public record",
       },
       Performance: {
@@ -1027,11 +1020,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/omnigraffle": {
     "Graphviz Online": {
-      Development: {
-        sentence:
-          "We confirmed a March update to Graphviz Online. We couldn’t verify updates to the web editor in the other eleven months.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
@@ -1737,7 +1725,7 @@ export const gradeReasons: Partial<
     Concat: {
       Compatibility: {
         sentence:
-          "We tested one project we made in CapCut. A grade needs 10 projects published by others with their original media.",
+          "Concat opened all four simple projects we made in CapCut. A grade needs 10 projects published by others with their original media.",
         status: "Not graded",
       },
       Performance: {
@@ -1920,11 +1908,6 @@ export const gradeReasons: Partial<
   },
   "reviews/graphviz": {
     "Graphviz Online": {
-      Development: {
-        sentence:
-          "We confirmed a March update to Graphviz Online. We couldn’t verify updates to the web editor in the other eleven months.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
@@ -1949,13 +1932,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We didn’t time Ableton Live because we don’t have a signed-in copy.",
-        status: "Can't test yet",
-      },
-    },
-    Helio: {
-      Compatibility: {
-        sentence:
-          "We didn’t have a verified empty Live Set or MIDI exports from Live to test in Helio.",
         status: "Can't test yet",
       },
     },
@@ -2197,7 +2173,7 @@ export const gradeReasons: Partial<
     "Mermaid Live Editor": {
       Development: {
         sentence:
-          "We confirmed changes to Mermaid Live Editor in seven months. We couldn’t verify updates to the editor itself in the other five.",
+          "We confirmed updates to Mermaid Live Editor in seven months. We couldn’t tell whether the changes from January through March reached users.",
         status: "No public record",
       },
       Performance: {
@@ -2340,7 +2316,7 @@ export const gradeReasons: Partial<
     openDAW: {
       Development: {
         sentence:
-          "We confirmed openDAW updates in seven months. We couldn’t verify public updates in the other five.",
+          "We confirmed openDAW updates in nine months. We couldn’t tell whether the December, January and February changes reached users.",
         status: "No public record",
       },
     },

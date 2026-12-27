@@ -7,7 +7,7 @@ export const posthogHighlights: ReviewQuote[] = [
   {
     kind: "good",
     text: "I can ask it a product question, ask it to slice and dice data, etc and it does a really good job of sifting through my events, doing analysis, building dashboards, etc.",
-    emphasis: "it does a really good job",
+    emphasis: "sifting through my events, doing analysis, building dashboards",
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=48848707",
   },

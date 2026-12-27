@@ -35,6 +35,7 @@ export const excalidrawHighlights: ReviewQuote[] = [
   {
     kind: "bad",
     text: "It would have been great if Excalidraw made it easier to do manage multiple scenes.",
+    emphasis: "manage multiple scenes",
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=47576890",
   },

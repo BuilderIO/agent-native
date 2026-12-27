@@ -60,6 +60,14 @@ export const granolaAlternatives: AlternativesGuide = {
           height: 1250,
         },
         {
+          src: "/store-preview/guides/granola/yogurt-next-steps.webp",
+          alt: "Close-up of Yogurt’s summary. Next steps: John tests the booking form by Friday, January 15, Sam sends the photo licenses by Tuesday, January 12, and Priya writes the launch email by Thursday, January 14",
+          caption:
+            "Yogurt gave each task an owner and a date after our first call on Linux. Its next two summaries had mistakes.",
+          width: 1040,
+          height: 602,
+        },
+        {
           src: "/store-preview/guides/granola/yogurt-transcript.webp",
           alt: "Yogurt’s transcript of the made-up call, with one speaker’s lines on the right and the other’s on the left under Them",
           caption: "Your own lines sit on the right. The other person is Them.",
@@ -93,7 +101,7 @@ export const granolaAlternatives: AlternativesGuide = {
           },
         ],
         good: [
-          "**You can bring your Granola history.** Yogurt takes the file Granola emails you, on any Granola plan. We haven’t tried it.",
+          "**You can bring your Granola history.** Yogurt takes the file Granola emails you, on any Granola plan. It kept every title, date, note, summary and speaker from our made-up file, but we haven’t tried a real export.",
           "**You can upload an old recording.** We gave it an 80-second sound file on a Mac without turning on the microphone, and it put the right speaker on every line.",
           "**It finds your own notes too.** Searching for a word we had only typed brought up all three meetings.",
         ],
@@ -243,23 +251,23 @@ export const granolaAlternatives: AlternativesGuide = {
     heading: "Can you bring your Granola notes?",
     table: {
       takeaway:
-        "Ask Granola for the export **before you delete your account**.",
+        "**Yogurt kept the titles and dates of our made-up meetings, and Anarlog didn’t.** Ask Granola for the export before you delete your account.",
       columns: ["Bring Granola notes in", "How", "What to expect"],
       rows: [
         {
           app: "Yogurt",
           cells: [
-            { status: "unknown", text: "Not tested" },
+            { status: "verified", text: "Kept everything in our CSV" },
             "Granola’s CSV file or a direct connection",
-            "The CSV works with any Granola plan. Yogurt fixed a bug in December 2026 that made direct imports miss older meetings, so update it first and count your meetings afterward.",
+            "Expect titles, dates, notes, summaries and speakers from the CSV. For a direct import, update Yogurt first and count your meetings afterward, because a bug fixed in December 2026 made it miss older ones.",
           ],
         },
         {
           app: "Anarlog",
           cells: [
-            { status: "unknown", text: "Not tested" },
-            "Granola’s export file",
-            "Anarlog says it keeps titles, dates, notes, summaries, transcripts and speakers when the file includes them.",
+            { status: "partial", text: "Titles and dates lost" },
+            "Granola’s CSV file. The option only appeared once the Granola app was installed.",
+            "Notes, summaries and transcripts came across, but **every meeting was named after the file and had no date**. Keep the CSV so you can tell them apart.",
           ],
         },
         {
@@ -272,7 +280,7 @@ export const granolaAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We haven’t tried moving a Granola library, because that needs a Granola account with real meetings in it.",
+        "We made up the meetings in our CSV. We haven’t tried moving a real Granola library, because that needs a Granola account with real meetings in it.",
     },
     body: "**Granola’s export includes notes older than 30 days**, even on the free plan. It leaves out deleted notes and any meeting without a summary.",
     evidence: {
