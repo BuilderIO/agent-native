@@ -12,7 +12,7 @@ export const notecraft: AppGuide = {
   intro:
     "NoteCraft lets you arrange text, pictures and sketches anywhere on a notebook page. Can you **keep a copy you can read outside the app**?",
   edition:
-    "Tested December 2026 · NoteCraft 0.0.42 on a Mac (also runs on Windows and Linux, with an Android test version)",
+    "Reviewed December 2026 · Mac (also available on Windows and Linux, with an Android test version)",
   choice: "A free, open-source notebook much like OneNote",
   reason:
     "**NoteCraft’s own desktop app turns OneNote notebooks into ordinary files.** Keep the originals, especially if you write by hand.",
@@ -50,7 +50,7 @@ export const notecraft: AppGuide = {
   body: "**OneNote users will recognize the sections, pages and movable text boxes.** You can label a picture, move the label later and work without an account.",
   result:
     "On a Mac, colored sections separate the pages. Search results stay beside the open page so you can follow a topic across notebooks.",
-  snag: "Keep a second copy if you use NoteCraft in Agent-Native. The File menu froze, notebook export failed and deleting a page or section gave us a recycle bin error.",
+  snag: "Keep a backup outside Agent-Native. We couldn’t export a notebook, the File menu froze and deleting a page or section brought up a recycle bin error. The File menu worked in the newer web version.",
   comparison: "Features",
   tradeoff:
     "**A shared folder works if you take turns.** NoteCraft’s desktop app can’t combine simultaneous edits.\n\n**Stay with OneNote if you share a notebook through OneDrive or write on an iPad.** NoteCraft has no iPhone or iPad app.",
@@ -59,7 +59,7 @@ export const notecraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Check the pages that matter to you, especially pictures and handwriting, before you rely on an imported notebook.",
+        "**Check pictures and handwriting** on the pages you rely on before you put the originals away.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -102,7 +102,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "typing-anywhere-in-notecraft",
       heading: "Can I sketch and label a plan?",
-      body: "**You can move labels and pictures independently as a plan changes.** Typed notes stayed in place when we restarted NoteCraft in Agent-Native.",
+      body: "**You can move a label without moving the picture underneath.** In Agent-Native, our typed notes stayed where we put them even after a restart.",
       images: [
         {
           label: "NoteCraft, a new note in an empty spot",
@@ -139,7 +139,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "searching-in-notecraft",
       heading: "Can NoteCraft find my notes again?",
-      body: "**Search found every page containing the word we looked for.** Results stay beside the open page so you can check several matches without starting over.\n\nNoteCraft says it can also read printed words in Latin letters inside pictures after setup. We haven’t tried that.",
+      body: "**Search keeps your matches beside the open page.** You can check several pages without starting over. Every page with our search word appeared in the results.\n\nAfter setup, NoteCraft also offers search for printed words in Latin letters inside pictures. We haven’t tried that.",
       images: [
         {
           label: "NoteCraft search",

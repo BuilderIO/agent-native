@@ -89,7 +89,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I send an edit to someone without Premiere?",
-          a: "Adobe lists Final Cut Pro XML, AAF and OpenTimelineIO exports. Ask which format the other editor accepts and send the media and a reference movie too.",
+          a: "**Yes, as Final Cut Pro XML, AAF or OpenTimelineIO.** Ask which format the other editor accepts and send the media and a reference movie too.",
           sources: [
             [
               "Adobe’s export formats",
@@ -99,7 +99,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         },
         {
           q: "Does $22.99 buy just one month of Premiere?",
-          a: "No. That price is for a yearly plan billed monthly.",
+          a: "**No.** That price is for a yearly plan billed monthly.",
           sources: [
             [
               "Adobe’s plans",
@@ -169,18 +169,18 @@ export const premiereProAlternatives: AlternativesGuide = {
           "Kdenlive is built for long projects you’ll finish yourself, with nested sequences and scopes that Premiere editors will recognize.",
         good: [
           "**Its manual covers multi-camera editing and proxies.** It describes switching cameras during playback and editing with lighter copies of large clips. We haven’t tried either.",
-          "**Recurring pieces live in one place.** The manual shows how to place one sequence inside another, so an intro you reuse is edited once.",
+          "**Recurring pieces live in one place.** You can place one sequence inside another, so an intro you reuse is edited once.",
           "**Grading is well supported.** Color wheels sit beside the scopes, so you can see where bright areas risk losing detail.",
         ],
         bad: [
           "**Moving a Premiere edit means repairs.** Kdenlive wouldn’t open our Premiere projects, and exported timelines arrived with missing titles or resized pictures, so it’s best for new work.",
-          "**Speech-to-text takes setup, especially on a Mac.** Kdenlive’s manual calls for Python and a speech model. It gives Python instructions for Windows and Linux, with none for Mac.",
+          "**Speech-to-text takes setup, especially on a Mac.** Kdenlive needs Python and a speech model. There are Python instructions for Windows and Linux, but none for Mac.",
         ],
         quotes: kdenliveHighlights,
         questions: [
           {
             q: "Can I keep my titles when I send a Kdenlive edit to FilmCraft?",
-            a: "Plan to rebuild them. FilmCraft kept the cuts and music from a Kdenlive OpenTimelineIO export, but the titles were missing.",
+            a: "**Plan to rebuild them.** FilmCraft kept the cuts and music from a Kdenlive OpenTimelineIO export, but the titles were missing.",
             sources: [
               [
                 "Kdenlive’s OpenTimelineIO export",
@@ -194,7 +194,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I isolate a person in Kdenlive?",
-            a: "Kdenlive’s manual describes selecting a subject with Object Mask. It needs Python and a separate download.\n\nWe haven’t tried it.",
+            a: "**Yes, with Object Mask.** You select the subject and Kdenlive makes the mask. It needs Python and a separate download.\n\nWe haven’t tried it.",
             sources: [
               [
                 "Object Mask",
@@ -241,20 +241,20 @@ export const premiereProAlternatives: AlternativesGuide = {
         intro:
           "FilmCraft feels the most like Premiere of the three, though its makers still call it an alpha.",
         good: [
-          "**Trim from the keyboard.** FilmCraft’s manual lists Q and W for ripple trims and a monitor that shows both sides of the cut.",
-          "**Music can sit under a voice.** The makers describe a mixer that records fader moves during playback so you can adjust them later.",
+          "**Trim from the keyboard.** Q and W do ripple trims, and a monitor shows both sides of the cut.",
+          "**Music can sit under a voice.** The mixer records fader moves during playback, so you can adjust them later. We haven’t recorded a mix.",
           "**You can burn captions into the picture.** FilmCraft’s MP4 and MOV exports kept both the words and the sound.",
         ],
         bad: [
           "**Check the clips before taking over an edit.** FilmCraft opened the timelines we exported from Premiere, but it couldn’t find the footage for any of them.",
-          "**There are no automatic captions yet.** FilmCraft can’t turn speech into text. Its makers describe automatic transcription in later test builds.",
-          "**Effects that rely on plug-ins stay behind.** The makers say it can’t load VST3, Audio Units or OpenFX plug-ins, so keep a finished copy of any shot that depends on one.",
+          "**There are no automatic captions yet.** FilmCraft can’t turn speech into text. Automatic transcription is only in later test builds.",
+          "**Effects that rely on plug-ins stay behind.** FilmCraft can’t load VST3, Audio Units or OpenFX plug-ins, so keep a finished copy of any shot that depends on one.",
         ],
         quotes: filmcraftHighlights,
         questions: [
           {
             q: "Can FilmCraft import just part of a Premiere project?",
-            a: "**Not yet.** The makers describe partial import in a later test build, with captions and some effects left out.\n\nWe haven’t tried it.",
+            a: "**Not yet.** A later test build has partial import, with captions and some effects left out.\n\nWe haven’t tried it.",
             sources: [
               [
                 "FilmCraft 0.21.1",
@@ -268,7 +268,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           },
           {
             q: "Why did FilmCraft export a video without my captions?",
-            a: "Changing formats can reset Captions to None, even though the preview still shows the text. Choose Burn Captions Into Video or Create Sidecar File after you pick the format.",
+            a: "**Changing formats can reset Captions to None**, even though the preview still shows the text. Choose Burn Captions Into Video or Create Sidecar File after you pick the format.",
             sources: [
               [
                 "Mac export results",
@@ -316,18 +316,18 @@ export const premiereProAlternatives: AlternativesGuide = {
         intro:
           "Shotcut is for new projects rather than old ones, since it couldn’t bring in our Premiere projects or an editable timeline.",
         good: [
-          "**It takes mixed footage with no import step.** Shotcut’s makers say it supports a wide range of audio and video formats, and that you can mix sizes and frame rates on one timeline.",
-          "**Captions need no extra software.** Shotcut’s documentation describes a speech model you download inside the app, which is simpler than Kdenlive’s Python setup.",
+          "**It takes mixed footage with no import step.** Shotcut supports a wide range of audio and video formats, and you can mix sizes and frame rates on one timeline.",
+          "**Captions need no extra software.** You download a speech model inside Shotcut, which is simpler than Kdenlive’s Python setup. We haven’t tried it.",
         ],
         bad: [
           "**Simple jobs take some learning.** Text, size and position are all filters, and one reviewer says the filters take some learning. They suggest a quick YouTube search for tasks like blurring a face.",
-          "**Its edit list is too thin to hand off.** Shotcut’s guide says its edit decision list (EDL) holds a single video track and generally omits titles, effects and color adjustments.",
+          "**Its edit list is too thin to hand off.** Shotcut’s edit decision list (EDL) holds a single video track and generally omits titles, effects and color adjustments.",
         ],
         quotes: shotcutHighlights,
         questions: [
           {
             q: "Can I move my Premiere sequence into Shotcut?",
-            a: "No. Shotcut has no importer for Premiere projects, and the ones we tried didn’t open.\n\nYou can trim an exported movie, but you won’t have separate tracks.",
+            a: "**No.** Shotcut has no importer for Premiere projects, and the ones we tried didn’t open.\n\nYou can trim an exported movie, but you won’t have separate tracks.",
             sources: [
               [
                 "Shotcut’s supported formats",
@@ -341,7 +341,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           },
           {
             q: "How do I lower the music under dialogue in Shotcut?",
-            a: "Shotcut’s guide says to put the voice track above the music, then turn on Automatic Audio Ducking in the music track’s Properties. You can also set volume changes point by point.",
+            a: "**Put the voice track above the music**, then turn on Automatic Audio Ducking in the music track’s Properties. You can also set volume changes point by point.",
             sources: [
               [
                 "Shotcut’s guide to automatic ducking",

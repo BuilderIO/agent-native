@@ -183,7 +183,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I share the sliders without MaterialCraft?",
-            a: "**No.** TextureCraft’s guide says you can adjust a linked material in its desktop app, but only if MaterialCraft is installed too. Painter can’t read the file, so send finished images to anyone who doesn’t have both apps.",
+            a: "**Your teammate needs both desktop apps** to adjust a linked material in TextureCraft. MaterialCraft has to be installed on the same computer. Painter can’t read the file, so send finished images to anyone who doesn’t have both apps.",
             sources: [
               [
                 "MaterialCraft’s documentation",

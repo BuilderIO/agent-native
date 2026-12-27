@@ -10,8 +10,6 @@ export const shotcut: AppGuide = {
   title: "Shotcut review: Is it a good free Premiere Pro alternative in 2027?",
   description:
     "Shotcut suits people who make their own tutorials, talking heads and family films. Keep Premiere Pro if people send you its projects or you use several cameras.",
-  intro:
-    "Not every video needs Premiere Pro. If yours are mostly one person talking, a screen recording or a family trip, Shotcut might be all the editor you need.",
   edition: "December 2026 · Shotcut 26.11.15 for Mac, Windows and Linux",
   choice: "A free, open-source Premiere Pro alternative for simple videos",
   reason:
@@ -35,11 +33,11 @@ export const shotcut: AppGuide = {
   ],
   verdict: {
     intro:
-      "Shotcut is a free video editor that leaves out some of what you pay for in Premiere Pro. **Would you miss any of it?** A long project, a second camera or a title that follows someone is where you’d find out.",
+      "In Shotcut you open a clip and start cutting, with no import step and nothing to pay. It leaves out some of what Premiere Pro does, so **would you miss any of it** on a long project or a two-camera interview?",
     good: [
-      "**You can open a clip and start cutting.** Shotcut’s feature list describes editing without an import step and mixing sizes and frame rates on one timeline.",
-      "**Captions are included.** Its makers say Shotcut can listen to your video and write them on your own computer, once you’ve downloaded a speech file. You can fix the words, then burn them into the picture or save them as a separate file.",
-      "**It helps you balance the sound.** Shotcut’s makers describe two tools that do some of the work. One lowers the music when the tracks above it get loud, and the other suggests a level for each track, which you can accept or ignore.",
+      "**You can open a clip and start cutting.** There’s no import step, and you can mix sizes and frame rates on one timeline.",
+      "**Captions are included.** Shotcut can listen to your video and write them on your own computer, once you’ve downloaded a speech file. We haven’t tried that part.",
+      "**It helps you balance the sound.** One tool lowers the music when the tracks above it get loud, and another suggests a level for each track. We haven’t tried either one.",
     ],
     bad: [
       "**Your Premiere Pro projects won’t open.** We found no way to import an editable timeline from Premiere either. Finish the work you’ve started in Premiere before you move.",
@@ -50,27 +48,27 @@ export const shotcut: AppGuide = {
   headline: "What does Shotcut feel like after Premiere Pro?",
   body: "**You’ll know the timeline, but you’ll miss some of the tools around it.** Shotcut has stacked tracks, trimming, markers and many of the usual keys, including J, K and L to play and I and O to mark a clip.\n\n**Shotcut uses filters for everything from zooming in to correcting color and cleaning up a voice.** A title can be a filter on a clip or a text clip of its own, and there’s a small library with some animated text.",
   result:
-    "Premiere Pro can show the original clip and the finished edit side by side. In Shotcut you have to switch between them.\n\nYou can save your own workspace layout.",
-  snag: "Slip and slide tools are still on the makers’ to-do list, so changing which part of a shot plays without moving it takes extra steps. You can still drag a cut between two clips, and close the gap as you trim.",
+    "**You see one picture at a time.** Premiere Pro can show the original clip and the finished edit side by side, but in Shotcut you switch between them.\n\nYou can save your own workspace layout.",
+  snag: "**There are no slip and slide tools yet**, so changing which part of a shot plays without moving it takes extra steps. You can still drag a cut between two clips, and close the gap as you trim.",
   comparison: "Features",
   tradeoff:
-    "**On paper, Shotcut covers most of a simple edit:** captions, color wheels, steadying shaky shots, animated zooms and loudness meters.\n\n**Its gaps show up on bigger jobs.** It has no multicam editing and can’t cut a person out without a green screen.\n\nEach track has a volume slider, but we found no way to record the moves you make on it. For color, there are wheels and scopes, but curves are still on the makers’ to-do list.",
+    "**On paper, Shotcut covers most of a simple edit:** captions, color wheels, steadying shaky shots, animated zooms and loudness meters.\n\n**Its gaps show up on bigger jobs.** It has no multicam editing and can’t cut a person out without a green screen.\n\nEach track has a volume slider, but we found no way to record the moves you make on it. For color, there are wheels and scopes, but no curves yet.",
   notes: {
     prproj:
-      "None of the three Premiere Pro projects we tried on Linux opened in Shotcut. Its code has no importer for them.",
+      "None of the three Premiere Pro projects we tried on Linux opened in Shotcut, which has no way to import them.",
     exchange:
       "Shotcut can export a basic list of cuts as an EDL. The EDL, OpenTimelineIO and two XML files we tried on Linux didn’t open as edits.",
     captions:
-      "Premiere Pro transcribed speech, with some corrections needed. Shotcut’s release notes describe downloading a speech model in the app. We didn’t try transcription in Shotcut.",
+      "Premiere Pro transcribed speech, with some corrections needed. Shotcut can too, after you download a speech model in the app. We haven’t tried that.",
     steady:
-      "Shotcut lists a stabilization filter. We didn’t test it on shaky footage.",
+      "Shotcut has a stabilization filter. We haven’t tested it on shaky footage.",
     cutout:
       "Premiere Pro outlined a person on one frame. We didn’t test tracking. We found no automatic cutout filter in Shotcut.",
     mixer:
-      "Shotcut has a volume slider for each track. Its guide describes setting volume changes point by point. We found no way to record fader moves.",
+      "Shotcut has a volume slider for each track, and you can set volume changes point by point. We found no way to record fader moves.",
     loudness:
-      "Shotcut lists an audio loudness scope. We found the loudness controls in Premiere Pro but didn’t measure a mix.",
-    srt: "We imported and exported SRT files in Premiere Pro. Shotcut lists SRT support in its documentation.",
+      "Both have loudness meters. We haven’t measured a mix in either app.",
+    srt: "We imported and exported SRT files in Premiere Pro. Shotcut supports them too, but we haven’t tried one there.",
   },
   compatibility: {
     heading: "Can I bring my Premiere Pro projects with me?",
@@ -84,21 +82,21 @@ export const shotcut: AppGuide = {
           app: "Premiere Pro project",
           cells: [
             { status: "missing", text: "Not supported on Linux" },
-            "Shotcut’s code has no importer for them, and the public sample projects we tried didn’t open.",
+            "Shotcut has no way to import them, and none of the public sample projects we tried opened.",
           ],
         },
         {
           app: "Final Cut Pro 7 XML, FCPXML, OpenTimelineIO or EDL",
           cells: [
             { status: "missing", text: "None opened as an edit" },
-            "Shotcut didn’t open any of them as an edit when we tried one of each. Shotcut’s maker lists EDL and OpenTimelineIO import as future work. For now, **plan on bringing only your footage and finished videos**.",
+            "Shotcut didn’t open any of them as an edit when we tried one of each. EDL and OpenTimelineIO import are planned. For now, **plan on bringing only your footage and finished videos**.",
           ],
         },
         {
           app: "Shotcut EDL into Premiere",
           cells: [
             { status: "unknown", text: "Limits reported by its makers" },
-            "Shotcut’s makers say Premiere can read it, with limits. It covers one video track and **usually leaves out titles, effects, color and speed changes**. We haven’t tried one in Premiere, so check it against a reference movie.",
+            "Premiere should be able to read it, with limits. It covers one video track and **usually leaves out titles, effects, color and speed changes**. We haven’t tried one in Premiere, so check it against a reference movie.",
           ],
         },
       ],
@@ -110,7 +108,7 @@ export const shotcut: AppGuide = {
     },
   },
   takeaway:
-    "**Choose Shotcut if you make your own videos from start to finish.** It’s a good fit for tutorials, talking heads, school projects and family films.\n\nMake one short video in it, watch the whole export, and only then cancel anything.\n\n**Stay with Premiere Pro if other people send you projects**, if you film with several cameras, or if your titles and graphics come from After Effects. Shotcut can’t open Premiere projects.\n\n**Stay with Final Cut Pro if you rely on its magnetic timeline**, its multicam or its footage search. If you want a free editor with multicam, Kdenlive’s manual describes switching angles during playback, but we haven’t tried it.",
+    "**Choose Shotcut if you make your own videos from start to finish.** It’s a good fit for tutorials, talking heads, school projects and family films.\n\nMake one short video in it, watch the whole export, and only then cancel anything.\n\n**Stay with Premiere Pro if other people send you projects**, if you film with several cameras, or if your titles and graphics come from After Effects. Shotcut can’t open Premiere projects.\n\n**Stay with Final Cut Pro if you rely on its magnetic timeline**, its multicam or its footage search. If you want a free editor with multicam, look at Kdenlive, though we haven’t tried switching cameras in it.",
   feedback:
     "Most of Shotcut’s user feedback comes from Linux app store reviews and Hacker News.",
   method: [
@@ -172,7 +170,7 @@ export const shotcut: AppGuide = {
       blocks: [
         {
           text: [
-            "Its makers say yes. Put the voice on a track above the music, then switch on automatic ducking for the music track.",
+            "**Yes, with automatic ducking.** Put the voice on a track above the music, then switch it on for the music track.",
           ],
         },
         {
@@ -208,12 +206,12 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "**You stay in charge of the mix.** Uncheck any suggestion you don’t like before Shotcut changes anything.",
+            "**You stay in charge of the mix.** Shotcut lists its changes first, so you can uncheck any you don’t like.",
           ],
         },
         {
           text: [
-            "**Premiere Pro still gives you more control.** Adobe describes recording fader moves during playback, and we found no way to do that in Shotcut.",
+            "**Premiere Pro still gives you more control.** You can record fader moves during playback there, and we found no way to do that in Shotcut.",
           ],
         },
         {
@@ -241,12 +239,12 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "Shotcut’s public code shows it keeps a recovery copy as you work and offers it when you reopen a project after a crash. It also keeps an older copy about once a day, **but only when you save.**",
+            "**Save often, and change Backup to Hourly in the settings.** Shotcut only keeps an older copy about once a day, and only when you save.",
           ],
         },
         {
           text: [
-            "Change Backup to Hourly in the settings and save often, so you have something recent to go back to.",
+            "It also keeps a recovery copy as you work and offers it when you reopen a project after a crash. We didn’t test whether it could recover a long edit.",
           ],
         },
         {
@@ -260,9 +258,7 @@ export const shotcut: AppGuide = {
           ],
         },
         {
-          text: [
-            "Keep a separate copy of your project and its footage. We didn’t test whether Shotcut could recover a long edit after a crash.",
-          ],
+          text: ["Keep a separate copy of your project and its footage too."],
         },
       ],
     },
@@ -273,12 +269,17 @@ export const shotcut: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, according to ",
+            "**Yes, by sliding one tall frame over the wide video.** ",
             {
-              text: "its documentation",
+              text: "Choose Reframe when you export",
               href: "https://forum.shotcut.org/t/reframe-output-video-filter/45832",
             },
-            ", with one tall frame over the whole video. Choose Reframe when you export, pick the 9:16 shape and slide the frame over the part you want to keep. You can also move it as the film plays.",
+            ", pick the 9:16 shape and place it over the part you want to keep.",
+          ],
+        },
+        {
+          text: [
+            "You can also move the frame as the film plays. We haven’t tried Reframe ourselves.",
           ],
         },
         {
@@ -293,7 +294,7 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "The frame stays one size for the whole video. Shotcut’s guide says Reframe is unavailable in Linear 10-bit GPU/CPU mode.",
+            "The frame stays one size for the whole video. Reframe isn’t available in Linear 10-bit GPU/CPU mode.",
           ],
         },
         {
@@ -324,17 +325,17 @@ export const shotcut: AppGuide = {
       blocks: [
         {
           text: [
-            "Not the way Premiere Pro does. Shotcut’s feature list describes aligning clips by sound.",
+            "**Yes, but you do the switching by hand.** Shotcut can line up the two clips by their sound.",
           ],
         },
         {
           text: [
-            "We found no multicam switcher, so **you cut between angles by hand** on separate tracks. That’s fine for a short interview.",
+            "We found no multicam switcher, so you cut between angles on separate tracks. That’s fine for a short interview.",
           ],
         },
         {
           text: [
-            "If you film with several cameras every week, stay with Premiere Pro. Kdenlive’s manual describes switching between angles during playback, but we haven’t tried it.",
+            "**If you film with several cameras every week, stay with Premiere Pro.** Kdenlive is a free editor that can switch angles during playback, but we haven’t tried that.",
           ],
         },
       ],
@@ -346,12 +347,12 @@ export const shotcut: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, according to ",
+            "**Yes, once you’ve tracked the thing it should follow.** ",
             {
-              text: "its documentation",
+              text: "Draw a box around it",
               href: "https://forum.shotcut.org/t/motion-tracker-video-filter/40784",
             },
-            ". Draw a box around the thing you want to follow, let Shotcut study the clip, then load that movement into a text filter.",
+            ", let Shotcut study the clip, then load that movement into a text filter.",
           ],
         },
         {
@@ -388,37 +389,37 @@ export const shotcut: AppGuide = {
   questions: [
     [
       "Can Shotcut add captions automatically?",
-      "Its documentation says yes. Open Subtitles on the timeline and choose Speech to Text.\n\nThe speech model is a separate download, which you can get from the same window.\n\nCheck the words and timing before you export. You can also bring in a caption file you already have.",
+      "**Yes.** Open Subtitles on the timeline and choose Speech to Text, where you can also get the speech model it needs. We haven’t tried it.\n\nCheck the words and timing before you export. You can also bring in a caption file you already have.",
       "Shotcut’s speech model download",
       "https://www.shotcut.org/blog/new-release-250726/",
     ],
     [
       "Is Shotcut really free, even for paid work?",
-      "Yes. Shotcut is open source, and its makers say you can use it for any purpose, including commercial work.\n\nIt doesn’t need to go online to activate or check a subscription. Premiere Pro costs $22.99 a month in the US on a yearly plan.",
+      "**Yes.** Shotcut is open source, and you can use it for any purpose, including commercial work.\n\nIt doesn’t need to go online to activate or check a subscription. Premiere Pro costs $22.99 a month in the US on a yearly plan.",
       "Shotcut’s answers on cost and privacy",
       "https://www.shotcut.org/FAQ/",
     ],
     [
       "What kind of computer does Shotcut need?",
-      "Shotcut runs on Windows 10 or 11, macOS 12 or later, and most recent versions of Linux. Its makers list 8 GB of memory and four processor cores as the minimum for HD video, or 16 GB and eight cores for 4K.\n\nIf your Mac is stuck on macOS 11, get version 24.11.17 instead.",
+      "**For HD video, at least 8 GB of memory and four processor cores.** For 4K it’s 16 GB and eight cores.\n\nShotcut runs on Windows 10 or 11, macOS 12 or later, and most recent versions of Linux. If your Mac is stuck on macOS 11, get version 24.11.17 instead.",
       "Shotcut’s system requirements",
       "https://www.shotcut.org/FAQ/",
     ],
     [
       "Should I choose Shotcut or Kdenlive?",
-      "Start with Shotcut if your videos are short and simple. If you film with several cameras, Kdenlive’s manual describes switching angles during playback, but we haven’t tried it.\n\nKdenlive can also exchange timelines with other editors, but none of ours came back intact. One person who has used both finds Shotcut simpler and Kdenlive better equipped, and suggests trying each.",
+      "**Start with Shotcut if your videos are short and simple.** If you film with several cameras, look at Kdenlive, though we haven’t tried switching angles in it.\n\nKdenlive can also exchange timelines with other editors, but none of ours came back intact. One person who has used both finds Shotcut simpler and Kdenlive better equipped, and suggests trying each.",
       "Someone who has used Premiere Pro, Kdenlive and Shotcut",
       "https://news.ycombinator.com/item?id=47816252",
     ],
     [
       "Is Shotcut a good replacement for Final Cut Pro?",
-      "For simple videos, yes, and it runs on Windows and Linux too. You’d lose the magnetic timeline, multicam, searching your footage by what’s in it, and cutting out a person without a green screen.\n\nFinal Cut Pro can also reframe a wide shot for a phone by itself. Exports took about four times as long in Shotcut on our Mac.\n\nThe one Final Cut Pro XML file we tried didn’t open as an edit, so keep the original project.",
+      "**For simple videos, yes**, and it runs on Windows and Linux too. You’d lose the magnetic timeline, multicam, searching your footage by what’s in it, and cutting out a person without a green screen.\n\nFinal Cut Pro can also reframe a wide shot for a phone by itself. Exports took about four times as long in Shotcut on our Mac.\n\nThe one Final Cut Pro XML file we tried didn’t open as an edit, so keep the original project.",
       "What Shotcut includes",
       "https://www.shotcut.org/features/",
     ],
     [
       "Is Shotcut safe to install?",
-      "Get it from shotcut.org and stay up to date. Version 26.9 fixed security problems in the way Shotcut downloads files, and its makers want everyone to upgrade.\n\nThey also say Shotcut doesn’t collect any personal information or track how you use it. The Microsoft Store version follows Microsoft’s privacy terms.",
+      "**Get it from shotcut.org and stay up to date.** Version 26.9 fixed security problems in the way Shotcut downloads files, and its makers want everyone to upgrade.\n\nThey also say Shotcut doesn’t collect any personal information or track how you use it. The Microsoft Store version follows Microsoft’s privacy terms.",
       "The security notice for version 26.9",
       "https://www.shotcut.org/blog/new-release-26.9.27/",
     ],

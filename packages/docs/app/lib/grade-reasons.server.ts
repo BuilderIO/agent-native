@@ -1488,7 +1488,7 @@ export const gradeReasons: Partial<
     "Super Productivity": {
       Performance: {
         sentence:
-          "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results.",
+          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
         status: "Not graded",
       },
     },
@@ -1500,7 +1500,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results.",
+          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
         status: "Not graded",
       },
     },
@@ -1512,7 +1512,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results.",
+          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
         status: "Not graded",
       },
     },
@@ -2699,7 +2699,7 @@ export const gradeReasons: Partial<
     "Super Productivity": {
       Performance: {
         sentence:
-          "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results.",
+          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
         status: "Not graded",
       },
     },
@@ -2711,7 +2711,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results.",
+          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
         status: "Not graded",
       },
     },
@@ -2819,7 +2819,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results.",
+          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
         status: "Not graded",
       },
     },
@@ -2831,7 +2831,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results.",
+          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
         status: "Not graded",
       },
     },

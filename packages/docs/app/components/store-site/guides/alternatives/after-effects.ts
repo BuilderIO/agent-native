@@ -113,7 +113,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           "**It runs where After Effects won’t.** One person uses it because their macOS is too old for newer versions of After Effects.",
         ],
         bad: [
-          "**MP4 export may fail.** In the edition Get installs, every H.264 MP4 we tried failed. ProRes worked, but you’d need to convert that large file before posting it online.",
+          "**MP4 export may fail.** In the edition you install with Get, every H.264 MP4 we tried failed. ProRes worked, but you’d need to convert that large file before posting it online.",
           "**Long renders need plenty of memory.** A one-minute film used about 8 GB with the command-line tool, so on a computer with little memory, export in short sections.",
           "**Plug-in looks don’t come along.** EffectCraft can’t run After Effects plug-ins, so a shot that depends on one has to be rendered in After Effects first.",
         ],
@@ -183,7 +183,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         intro:
           "HyperFrames is less an After Effects replacement than a way to automate videos you make again and again.",
         good: [
-          "**A weekly chart becomes one template.** HyperFrames’ documentation shows how to give a template new values, so the numbers change while the layout and motion stay.",
+          "**A weekly chart becomes one template.** You give a template new values, so the numbers change while the layout and motion stay.",
           "**An AI agent can do the editing.** The animation lives in a web page, so a coding agent can change a title or adjust its timing.",
         ],
         bad: [

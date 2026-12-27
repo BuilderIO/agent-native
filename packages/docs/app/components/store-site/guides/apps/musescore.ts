@@ -28,7 +28,7 @@ export const musescore: AppGuide = {
   ],
   verdict: {
     intro:
-      "MuseScore Studio is a free app for writing sheet music, from a single song to a full orchestral score. Before you leave Sibelius, find out **what would happen to your old scores and to the page turns your players rely on**.",
+      "With MuseScore Studio you can type in a tune, hear it back and print a part for every player, for free. Before you leave Sibelius for it, find out **what would happen to your old scores and to the page turns your players rely on**.",
     good: [
       "**Nothing is held back for a paid edition.** Orchestra-sized scores, linked parts, PDFs, audio and MusicXML are all in the one free app. The free Sibelius stops at eight staves and can’t export a PDF.",
       "**You can hear the score as you write.** One musician especially liked hearing notes as they entered them. That’s useful for catching a wrong pitch before rehearsal.",
@@ -41,10 +41,10 @@ export const musescore: AppGuide = {
     ],
   },
   headline: "What is MuseScore Studio like if you know Sibelius?",
-  body: "**The keyboard shortcuts take some relearning.**\n\n**Press 4 for a quarter note, as you do in Sibelius, and MuseScore Studio gives you an eighth.** The quarter note is on 5.\n\nYou can reassign the keys if that drives you mad.",
+  body: "**The keyboard shortcuts take some relearning.** Press 4 for a quarter note, as you do in Sibelius, and MuseScore Studio gives you an eighth.\n\nThe quarter note is on 5. You can reassign the keys if that drives you mad.",
   result:
-    "Each player gets a part in a tab of its own, linked to the full score. Check it there before you print.\n\nA good page turn in the full score tells you little about the turns in the cello part.",
-  snag: "Zoom in on expression marks before you print an imported score. Words and dynamics can land on top of each other, and that’s easy to miss when the whole page is in view.",
+    "**Each player gets a part in a tab of its own**, linked to the full score. Check it there before you print.\n\nA good page turn in the full score tells you little about the turns in the cello part.",
+  snag: "**Zoom in on expression marks before you print an imported score.** Words and dynamics can land on top of each other, and that’s easy to miss when the whole page is in view.",
   comparison: "Features",
   tradeoff:
     "**You can write for a full orchestra and export the players’ parts for free.** The free Sibelius stops at eight staves.\n\nThe advantage of Sibelius Ultimate comes at print time. It can place page breaks at rests.\n\nIn MuseScore Studio the Check page turns mod shows you where to look, and you move the breaks yourself.",
@@ -60,7 +60,7 @@ export const musescore: AppGuide = {
           app: ".sib scores",
           cells: [
             { status: "missing", text: "No direct open" },
-            "Export MusicXML from Sibelius Artist or Ultimate first. Avid says the free edition, Sibelius First, can’t export it.",
+            "Export MusicXML from Sibelius Artist or Ultimate first. The free edition, Sibelius First, can’t export it.",
           ],
         },
         {
@@ -138,7 +138,7 @@ export const musescore: AppGuide = {
       kind: "images",
       id: "page-turns",
       heading: "Can MuseScore Studio fix bad page turns?",
-      body: "**A mod can find them, but you move the breaks.** Run Check page turns on each player’s own part, not just the full score.\n\nJump to a flagged turn and move the break to a longer rest. Avid says Sibelius Ultimate can look for rests and place the breaks for you.",
+      body: "**A mod can find them, but you move the breaks.** Run Check page turns on each player’s own part, not just the full score.\n\nJump to a flagged turn and move the break to a longer rest. Sibelius Ultimate can look for rests and place the breaks for you.",
       images: [
         {
           label: "MuseScore Studio",

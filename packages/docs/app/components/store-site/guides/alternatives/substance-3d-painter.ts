@@ -86,8 +86,8 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         intro: "",
         good: [
           "**Wear can follow the edges.** On a camera model, TextureCraft’s command-line tool exposed metal around the lens rims.",
-          "**Strokes don’t stop at the seams.** TextureCraft’s guide says a stroke carries on across the places where the flat texture is cut, and won’t mark the far side of your model.",
-          "**An AI agent can help too.** TextureCraft’s guide says an agent can bake maps, add layers, paint and export, which helps if you have thirty crates to finish the same way.",
+          "**Paint across a seam in one stroke.** TextureCraft says the brush follows the surface across cuts in the flat texture without marking the far side of the model.",
+          "**An agent can repeat a finish across several props.** TextureCraft lists baking maps, adding layers, painting and exporting as jobs for an agent. We finished the camera without one.",
         ],
         bad: [
           "**Try File > New Project if your model won’t open.** That worked for an OBJ file that failed to open directly in TextureCraft on a Mac.",

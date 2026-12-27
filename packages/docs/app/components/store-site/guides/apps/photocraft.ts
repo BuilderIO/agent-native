@@ -19,7 +19,7 @@ export const photocraft: AppGuide = {
       "PhotoCraft is a free editor for layered photos and graphics. **Can you hand a PSD back to a client** with the text, cutouts and effects ready for another revision?",
     good: [
       "**A teammate can still edit simple text in Photoshop.** The city name we changed on a poster stayed editable when we sent the PSD back.",
-      "**PhotoCraft is free and open source, with no account required.** Its makers offer Mac, Windows and Linux versions and say you can work offline.",
+      "**PhotoCraft is free and open source, with no account required.** You can work offline on Mac, Windows and Linux.",
     ],
     bad: [
       "**Save often and keep the original.** People report crashes while editing, including when merging layers, and slowdowns in menus and adjustments.",
@@ -27,8 +27,7 @@ export const photocraft: AppGuide = {
       "**Quick curves can look jagged.** A small hard brush left corners where Photoshop drew a smooth line, though big soft brushes were fine.",
     ],
   },
-  edition:
-    "Tested December 2026 · PhotoCraft 0.24.6 (web and Mac) · Early alpha",
+  edition: "Reviewed December 2026 · Early alpha",
   performance: photocraftCompositorPerformance.summary,
   choice: "A free, open-source alternative to Photoshop",
   reason:
@@ -93,12 +92,12 @@ export const photocraft: AppGuide = {
   headline: "How much Photoshop muscle memory carries over?",
   body: "**The brush and move shortcuts are the same as Photoshop’s, and each layer sits beside its mask.** You can start editing without relearning the basics.",
   result:
-    "Get installs the web app, where we checked Photoshop templates. We used the Mac app for the poster, brushes, masks and cutouts.",
-  snag: "We could reopen a project and paint on the same mask again. A mask we turned off still looked active until we reopened the project, though the export was right.",
+    "You can close a project, come back to it and keep painting on the same mask.",
+  snag: "On the Mac, a mask we turned off still looked active until we reopened the project. The exported picture was right.",
   proof: "painting-on-a-saved-photocraft-mask",
   comparison: "Features",
   tradeoff:
-    "Curves, masks and blend modes cover everyday color work. **Batch retouching is harder to move** because Photoshop plug-ins won’t load and actions can stop at an unsupported command.",
+    "**Check your retouching actions before switching.** Curves, masks and blend modes cover everyday color work, but Photoshop plug-ins won’t load and an unsupported command can stop an action.",
   takeaway:
     "**Try PhotoCraft for personal projects or as a second PSD editor.** It’s in early alpha, so save often, keep your originals and check the results before sharing.\n\n**Keep Photoshop for plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** When we swapped a picture in a warped Smart Object, the new picture came out flat.",
   method: [
@@ -165,7 +164,7 @@ export const photocraft: AppGuide = {
     ],
   ],
   credits: [
-    { text: "The hue and brightness clips show PhotoCraft’s web edition." },
+    { text: "The hue and brightness clips show the version available here." },
   ],
   activity:
     "The activity chart includes automated code changes. **It doesn’t tell you how many new features shipped.**",
@@ -332,12 +331,16 @@ export const photocraft: AppGuide = {
         },
         {
           text: [
-            "PhotoCraft has no Generative Fill of its own, so you can’t type a prompt to add an object or extend a scene. The ",
+            "**PhotoCraft has no Generative Fill of its own**, so you can’t type a prompt to add an object or extend a scene. The ",
             {
               text: "request for it",
               href: "https://github.com/storytold/photocraft/issues/41",
             },
-            " was still open in December 2026. ",
+            " was still open in December 2026.",
+          ],
+        },
+        {
+          text: [
             {
               text: "OpenFill",
               href: "https://github.com/beckettharriman/openfill",

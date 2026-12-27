@@ -53,17 +53,17 @@ export const pdfcraft: AppGuide = {
     intro:
       "PdfCraft is a free editor for assembling PDFs and filling in forms. If you black out a name, **can someone still find it in the file**?",
     good: [
-      "**Page thumbnails make long PDFs easy to navigate.** When you combine files with the command-line tool, each gets a bookmark with its original bookmarks underneath.",
-      "**You can fill in ordinary forms.** Answers saved with the command-line tool appeared in another reader, but check them in Acrobat if that’s what the recipient uses.",
-      "**The desktop app works offline.** You don’t need an account, and the makers say they collect no usage data. There are versions for Mac, Windows and Linux.",
-      "**The version Get installs leaves your original alone.** Save puts a copy in Downloads.",
+      "**Find a page by its thumbnail.** You can spot an upside-down scan or a duplicate in a long document without opening each page.",
+      "**Fill in ordinary forms.** Three forms kept their answers in another reader after a command-line save. Check them in Acrobat if that’s what the recipient uses.",
+      "**Work offline without an account.** The desktop app runs on Mac, Windows and Linux, and its makers say it collects no usage data.",
+      "**Save leaves your original alone here.** Look in Downloads for the edited copy.",
     ],
     bad: [
-      "**Don’t trust it with sensitive redactions.** Blacking out a label in the Mac app erased the photo behind it, while the command-line tool left the word in hidden descriptions that screen readers can read.",
-      "**A small edit can shift the layout.** Replacing one word with the command-line tool moved bullets and indents on the page. The makers also warn that Word export loses the layout.",
+      "**Don’t rely on PdfCraft for sensitive redactions.** A blacked-out name can remain in a picture description that a screen reader reads aloud. On Mac, one redaction erased the photo behind the word.",
+      "**Changing one word can move a whole list.** Check bullets and indents after a text edit. PdfCraft also warns that Word export loses the layout.",
       "**Try printing before you need a paper copy.** Print opened a dialog in Chrome but did nothing in Agent-Native Desktop.",
       "**Check paper size and color.** Users have reported A3 instead of A4 and color pages with grayscale selected.",
-      "**Give the command-line tool a new filename.** By default it overwrites the original, as it did when we saved without one.",
+      "**Give the command-line tool a new filename.** It overwrites the original by default, as it did when we saved without a new name.",
     ],
   },
   headline: "How does PdfCraft feel next to Acrobat?",
@@ -71,16 +71,16 @@ export const pdfcraft: AppGuide = {
   result:
     "You can see two pages side by side in either app, handy when a map or photo crosses the fold.",
   snag: "Some tools are marked “Ready” while others are grayed out. A familiar button doesn’t always mean the feature is available.",
-  comparison: "Features: can PdfCraft replace Acrobat?",
+  comparison: "Which Acrobat tools would I lose?",
   tradeoff:
-    "PdfCraft covers reading, commenting and rearranging pages, **but can’t add a trusted signing timestamp** like Acrobat or scan directly from a paper scanner without a separate app.",
+    "**Keep Acrobat for trusted signing timestamps.** PdfCraft covers reading, commenting and rearranging pages, but you’ll need a separate app to scan paper.",
   performance: acrobatPerformance.summary,
   compatibility: {
     heading: "What changes when you save a PDF in PdfCraft?",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Check saved pages visually after editing, keep signed originals intact, and verify text edits, forms and redactions separately.",
+        "Keep signed originals. Check forms, text edits and redactions separately before sharing a copy.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -94,7 +94,7 @@ export const pdfcraft: AppGuide = {
           app: "Signed or certified PDFs",
           cells: [
             { status: "missing", text: "Certification broken" },
-            "Make page changes before anyone signs. When we changed pages in one certified PDF with the command-line tool, **Acrobat marked the certification invalid**.",
+            "Make changes before anyone signs. After a page edit from the command line in one certified PDF, **Acrobat marked the certification invalid**.",
           ],
         },
         {
@@ -106,7 +106,7 @@ export const pdfcraft: AppGuide = {
         },
       ],
     },
-    body: "**Check the saved copy in your usual reader.** The file grade covers rotating and deleting pages only.",
+    body: "**Check the saved copy in your usual reader.** The file grade covers rotating and deleting pages only. It doesn’t tell you whether a form kept its answers or a name disappeared everywhere.",
     evidence: {
       label: "How the Government Publishing Office signs its PDFs",
       href: "https://www.govinfo.gov/about/authentication",
@@ -119,7 +119,7 @@ export const pdfcraft: AppGuide = {
       "Get installs the web edition. We checked Save with PdfCraft 0.23.2 in Agent-Native Desktop 0.2.2099 and compared the interface in the Mac apps.",
     ],
     [
-      "Our 23 PDFs included three originals and 20 made from published presentations. Separately, we split a book into ten files and checked answers on three forms in MuPDF, not Acrobat.",
+      "Our 23 PDFs included three originals and 20 made from published presentations. Separately, we split a book into ten files and filled in three forms from the command line on Mac. We checked the answers in MuPDF, not Acrobat.",
     ],
     [
       "On December 23, 2026, we tried text editing, Word export and form filling in Acrobat Pro 26.003.22210, and all three worked. We couldn’t confirm signing. It counts as zero, and either answer leaves the Features letter the same.",
@@ -147,7 +147,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "pages",
       heading: "Can PdfCraft combine, split and rearrange pages?",
-      body: "**Thumbnails make it easy to spot a page that’s out of order.** When you combine PDFs with the command-line tool, bookmarks keep each document easy to find.\n\nXDA’s reviewer calls Organize pages “probably one of the tools I rely on most”. Our web copies kept both page edits, but some looked different and others were too close to call.\n\n**Check the text if people will search or copy it.** When we split a book with the command-line tool, the pages looked the same but a title went missing from the underlying text and a hyphen changed.",
+      body: "**You can spot pages that need moving in the thumbnail view.** All the copies we saved here kept the rotation and deletion, but some looked different and others were too close to call.\n\nXDA’s reviewer calls Organize pages “probably one of the tools I rely on most”.\n\nFor batch work from the command line, combining files gives each document a bookmark with its original bookmarks underneath. After splitting a book, the pages looked the same, but a title disappeared from the searchable text and a hyphen changed.\n\nTry searching for a heading and copying a passage before you distribute the chapters.",
       images: [
         {
           label: "PdfCraft",
@@ -178,7 +178,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "forms",
       heading: "Can PdfCraft fill in and sign a form?",
-      body: "**For ordinary forms, yes.** MuPDF showed the answers we saved with the command-line tool, but we didn’t check them in Acrobat.\n\nPdfCraft’s makers warn that some older government forms have limited support. You can type a signature and date, but PdfCraft can’t add a trusted timestamp to confirm when you signed.",
+      body: "**Ordinary forms worked, but check the copy in the recipient’s reader.** MuPDF showed the answers in all three forms filled from the command line. We didn’t check them in Acrobat.\n\nPdfCraft warns that some older government forms have limited support. You can type a signature and date, but you can’t add a trusted timestamp to confirm when you signed.",
       images: [
         {
           label: "PdfCraft",
@@ -202,7 +202,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "edit-text",
       heading: "Can PdfCraft edit the text in a PDF?",
-      body: "**If you have the original document, edit it there and make a fresh PDF.** Replacing just one word with PdfCraft’s command-line tool shifted bullets and indents on one page, even though the font stayed the same.\n\nIn PdfCraft for Mac, boxes show which text you can edit. The app uses only openly licensed fonts installed on your computer, so your new text may look different.",
+      body: "**If you have the original document, edit it there and make a fresh PDF.** A one-word change from the command line shifted bullets and indents on one page, even though the font stayed the same.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
       images: [
         {
           label: "PdfCraft",
@@ -233,7 +233,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "redaction",
       heading: "Can PdfCraft black out private information?",
-      body: "**Don’t rely on PdfCraft to remove sensitive information.** Blacking out one word in a NASA book with PdfCraft for Mac erased the entire photo behind it.\n\nAcrobat Pro kept the photo but removed nearby words on other pages.\n\n**The word can also survive where you can’t see it.** The Mac app warned us that it was still in bookmarks.\n\nIt stayed in hidden picture descriptions even after we used the command-line tool to remove hidden information.\n\nAcrobat Pro’s default cleanup cleared it everywhere we checked, but most pages lost selectable text.",
+      body: "**Use another tool for sensitive redactions.** On Mac, blacking out one word in a NASA book erased the entire photo behind it. Acrobat Pro kept the photo but removed nearby words on other pages.\n\nThe word also survived outside the page. PdfCraft warned that it was still in bookmarks, and even the command-line cleanup left it in hidden picture descriptions.\n\nAcrobat Pro’s default cleanup cleared the word everywhere we checked, but most pages lost selectable text.",
       images: [
         {
           label: "PdfCraft",
@@ -266,13 +266,13 @@ export const pdfcraft: AppGuide = {
     ],
     [
       "Is PdfCraft safe for private documents?",
-      "**The desktop app works locally, and its makers say it collects no usage data.** However, redaction left hidden text intact in our tests, so it shouldn’t be relied on to scrub sensitive information before sharing.",
+      "**Working offline doesn’t make a redaction permanent.** PdfCraft’s makers say the desktop app collects no usage data. Hidden text survived redaction, so don’t rely on it to remove private details before sharing.",
       "PdfCraft on privacy",
       "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
     ],
     [
       "Can PdfCraft read a scanned document?",
-      "**It can make clean English print searchable.** The command-line tool recognized about 95 in every 100 words in our simulated scans.\n\nCheck names and numbers before copying them. Accents can come out as question marks.",
+      "**Clean English print can become searchable.** PdfCraft recognized about 95 in every 100 words in simulated scans processed from the command line.\n\nCheck names and numbers before copying them. Accents can come out as question marks.",
       "PdfCraft on reading scans",
       "https://github.com/storytold/pdfcraft/blob/v0.23.2/crates/ocr/README.md",
     ],
@@ -284,14 +284,14 @@ export const pdfcraft: AppGuide = {
     ],
     [
       "Does PdfCraft work on Windows and Linux?",
-      "**Yes, as well as Mac.** We tested it on a Mac. Several of the printing complaints come from Windows.",
+      "**Yes, and there’s a Mac app too.** Our results are from a Mac. Several printing complaints came from Windows users.",
       "PdfCraft downloads",
       "https://github.com/storytold/pdfcraft/releases/latest",
     ],
   ],
   notes: {
     "sign-documents":
-      "We used PdfCraft’s command-line tool on a Mac for typed and certificate signatures. Its documentation lists drawn ones too.",
+      "PdfCraft supports typed and certificate signatures from the command line on Mac. Its makers also list drawn signatures.",
   },
   reports: [
     {

@@ -24,15 +24,15 @@ export const graphviz: AppGuide = {
     intro:
       "Give Graphviz Online a list of connections and it draws the network for you. The tricky part is **keeping every route readable** as the lines multiply.",
     good: [
-      "**One list gives you several pictures.** Type in some airline routes, and one menu turns them into a circle of cities, then a loose network. The circle makes each city’s routes easier to follow, and the network pulls neighbors together.",
+      "**Try several layouts without retyping a route.** A circle makes each city’s routes easier to trace, while a network groups neighboring cities.",
       "**Your list can come from somewhere else.** If the names are already in a spreadsheet, you add arrows, quotation marks and a line above and below the list. One researcher has a statistics program write the text.",
-      "**A link carries an editable copy.** Anyone with the page address can open the diagram and change their copy without an account. Keep that address private if the diagram is sensitive, because Share sends the diagram through two outside services. For sensitive work, keep it in a local file.",
-      "**Automatic layout is free.** OmniGraffle’s maker says it uses Graphviz for automatic layout too. The Mac app adds tools for finishing the drawing by hand.",
+      "**Anyone with the link can edit a copy without an account.** Keep sensitive diagrams in a local file and the address private, because Share sends the diagram through two outside services.",
+      "**Automatic layout is free.** OmniGraffle also uses Graphviz for layout and adds tools for finishing a drawing by hand.",
     ],
     bad: [
       "**You can’t drag a label out of the way.** Graphviz documents a way to pin shapes in some layouts, but you have to type their coordinates.",
       "**Flowcharts can be hard to follow.** Lines can cross a heading or take a long detour, and you can’t drag them clear.",
-      "**Save a picture before you go offline.** The editor wouldn’t reload without a connection. It offers PNG and SVG, with no PDF option. Keep the DOT text for later edits.",
+      "**Save a PNG or SVG before you go offline**, because the editor wouldn’t reload without a connection. There’s no PDF option, and you’ll need the DOT text for later edits.",
       "**Try part of a large map first.** One person reported in 2022 that a large diagram failed in the web editor.",
     ],
   },
@@ -198,7 +198,7 @@ export const graphviz: AppGuide = {
       blocks: [
         {
           text: [
-            "It can, but **check every path before you share it.** Lines may cross a heading or take the long way round. If readers need to follow a decision from one team to the next, a hand-drawn layout can be clearer.",
+            "**Check every path before sharing a flowchart.** Lines can cross a heading or take a long detour, so placing boxes by hand can make a handoff between teams clearer.",
           ],
         },
         {
