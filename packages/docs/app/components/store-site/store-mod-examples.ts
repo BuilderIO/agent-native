@@ -161,7 +161,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Cut quiet gaps out of a recording while keeping each remaining clip at its original position on the timeline.",
     heading: "Keep the start of a vocal phrase", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Listen to the vocal and drum tracks together. If the first consonant sounds clipped, lower the threshold to keep more of the quiet sound at the start of each phrase.",
+      "Play the cleaned vocal against your drums right after applying. If a soft consonant got clipped or an edit clicks, Undo restores the original region in one step so you can retry with a gentler cut without re-recording.",
   },
   "photocraft-smooth-brush": {
     intro:
@@ -258,21 +258,21 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Merge shades cleans up small color differences across solid fills and outlines in one edit.",
     heading: "Keep a disabled icon faint", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Most of your toolbar icons use #404040, but a few use #414141. Merge the two shades to make the toolbar consistent. A disabled icon at 50% opacity keeps its lighter appearance.",
+      "If eight icons use #404040 and two use #414141, all at full opacity, the whole set becomes #404040. A disabled icon with a 50% opaque fill stays in a separate group.",
   },
   "openpencil-preview-breakpoints": {
     intro:
       "See one auto-layout frame at phone, tablet and desktop widths side by side, without making a copy for each size.",
     heading: "What if the phone cuts off a row?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Four cards that are each 300 pixels wide need at least 1,200 pixels, so a row that can’t wrap won’t fit in 390. Press Escape, turn on wrapping in that row’s auto layout settings and preview again. If Preview breakpoints is grayed out, check that you’ve selected a single frame and that it uses auto layout.",
+      "Four 300-pixel cards need at least 1,200 pixels in a single row. Turn on wrapping in the row’s auto layout settings, then check that the cards stack in the 390-pixel preview.",
   },
   "openpencil-remap-fonts": {
     intro:
       "Remap fonts lets you choose a replacement for each weight when you switch typefaces.",
-    heading: "Try a typeface on one receipt", // i18n-ignore: English exercise, gated by modExample.
+    heading: "Will the headline still fit?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Duplicate a receipt and change the typeface on just the copy. Keep the original beside it. Compare the total, the longest item name and the alignment of the prices. Even when the new family has all the same weights, its wider letters can push a price onto another line.",
+      "On the Mountain Weather poster, the title takes up two lines. Select just the title and try the new font there first to see whether wider letters push a word onto a third line.",
   },
   "openpencil-simulate-colorblindness": {
     intro:
@@ -313,7 +313,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Canvas spreads your open tabs across a zoomable workspace. Each card is an editor.",
     heading: "Change a shared style", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Open a component and the stylesheet it imports. Follow the line to the stylesheet and edit a rule. Return to tabs with the same unsaved edits and undo history.",
+      "Open a component and the stylesheet it imports, then toggle Canvas. Drag the stylesheet card beside the component, change a rule, and save when both files match.",
   },
   "vscode-peel-stack": {
     heading: "Go through a branch one commit at a time", // i18n-ignore: English exercise, gated by modExample.
@@ -325,21 +325,21 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Crop freely lets you frame the part of a photo you want to keep, then compare two compression settings on exactly that area.",
     heading: "Loosen a crop you already applied", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "If the crop turns out too tight, click Crop again. The full photo returns with your frame on it, so you can pull an edge outward to bring back more of the sky. Click Apply once more, then compare both sides. To start over with the whole photo, click Reset and then Apply.",
+      "If the crop turns out too tight, click Crop again. The full photo returns with your frame on it, so you can pull an edge outward to bring back more of the sky. Click Apply once more, then compare both sides.",
   },
   "squoosh-presets": {
     intro:
       "A menu beside Compress sets the format, quality and palette for a common job, so you don’t have to know which encoder suits a banner.",
     heading: "Why is the avatar still so large?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Recipes leave the picture’s dimensions alone, so a wide photo stays just as wide with Avatar. Turn on Resize and enter a width of 400, then choose Avatar. Your resize settings stay in place when you switch recipes. For a flat logo, try Tiny PNG, which reduces the image to 256 colors.",
+      "A wide photo stays just as wide after you pick Avatar. Turn on Resize and enter a width of 400 first, then switch between recipes without losing that width. For a flat logo, try Tiny PNG to shrink the color palette.",
   },
   "openslide-print-handouts": {
     intro:
       "Turn a slide deck into A4 handouts with lined space for notes beside each slide.",
     heading: "Plan the print run for a workshop", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "A ten-slide deck produces four handout pages. The first nine slides fill three pages, and slide ten gets the same eight lines for notes on the last page. For twelve attendees, plan on 48 single-sided sheets or 24 if you print on both sides.",
+      "A ten-slide deck produces four handout pages. For twelve attendees, plan on 48 single-sided sheets or 24 if you print on both sides.",
   },
 };
 

@@ -154,13 +154,21 @@ export function EditorPerformance({
             >
               {graded.map((row) => {
                 const fastest = Math.min(...row.values);
+                const [task, ...context] = (
+                  text.shortLabels?.[row.task] ?? row.task
+                ).split("\n");
                 return (
                   <span
                     key={row.task}
                     className="grid min-w-0 flex-1 grid-rows-[1fr] gap-1.5"
                   >
-                    <span className="mb-0.5 text-xs font-medium whitespace-pre-line">
-                      {text.shortLabels?.[row.task] ?? row.task}
+                    <span className="mb-0.5 text-xs font-medium">
+                      {task}
+                      {context.length > 0 && (
+                        <span className="block font-normal whitespace-pre-line text-[var(--b-text-secondary)]">
+                          {context.join("\n")}
+                        </span>
+                      )}
                     </span>
                     {row.values.map((value, i) => (
                       <span
@@ -209,6 +217,7 @@ export function EditorPerformance({
         />
         <div className="mt-5 max-w-[68ch] space-y-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
           <p>{text.scope}</p>
+          {text.note && <p>{text.note}</p>}
           {detailNotes.map((note) => (
             <p key={note}>{note}</p>
           ))}
@@ -251,11 +260,6 @@ export function EditorPerformance({
           <DataDate section="performance" />
         </div>
       </details>
-      {text.note && (
-        <p className="mt-3 mb-0 max-w-[68ch] text-sm text-[var(--b-text-secondary)]">
-          {text.note}
-        </p>
-      )}
     </section>
   );
 }
