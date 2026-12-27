@@ -98,4 +98,4 @@ faqs:
     - q: What do I get when I export the landing page?
       a: "**Download HTML** gives one file that opens in any browser and loads its styles over the internet. **Download ZIP** has all the page's files, and **Download for Figma (SVG)** gives layers you can edit in Figma. The docs list [every export option](https://www.agent-native.com/docs/template-design-features/#export)."
     - q: How is Design different from asking a chatbot for a landing page?
-      a: "A chatbot gives you code to paste somewhere before you can see the page. In Design, the agent builds the page in an editor you can see and click, in several versions. You change it by hand or by asking, on the same page. That's an [agentic app](https://www.agent-native.com/docs/what-is-agent-native/): the brains of an agent, the intuitiveness of an app."
+      a: "A chatbot gives you code to paste somewhere before you can see the page. Design is an [agentic app](https://www.agent-native.com/docs/what-is-agent-native/), so the agent builds the page in an editor you can see and click, in several versions. You change it by hand or by asking, on the same page."
