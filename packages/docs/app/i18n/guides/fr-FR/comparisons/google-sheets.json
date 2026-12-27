@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "1bfdeca4eef2",
-      "t": "**GridCraft et LibreOffice Calc conviennent aux tableurs que vous gardez sur votre ordinateur.** Gardez Google Sheets pour les budgets partagés, les mises à jour en direct depuis d’autres fichiers ou une équipe qui doit pouvoir annuler des modifications."
+      "h": "bf543fae3f5d",
+      "t": "Votre équipe partage un budget qui récupère les prix depuis une autre feuille de calcul. Si vous quittez Google Sheets, **les chiffres continueront-ils à se mettre à jour pour tout le monde** ?"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -173,12 +173,12 @@
       "t": "**Vous ne pouvez pas revenir à une version antérieure.** Enregistrez une copie avant d’apporter des changements importants pour pouvoir revenir en arrière."
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "J’ai utilisé gridcraft et ça a très bien répondu à mes besoins."
+      "h": "783e323325be",
+      "t": "Application très rapide, bien meilleure que LibreOffice"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Avis sur les applications Linux, 2026"
     },
     "alt:google-sheets:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -461,8 +461,8 @@
       "t": "Pas de modification en direct"
     },
     "alt:google-sheets:compat.table.row[0].c[2]": {
-      "h": "918faa1453a9",
-      "t": "Réécrivez les formules qui doivent se mettre à jour. QUERY, ARRAYFORMULA et SPLIT ont conservé leurs anciens résultats après la modification d’une valeur. FILTER avec deux conditions a donné un total incorrect sans avertissement. SORT a renvoyé une erreur lors d’un tri décroissant."
+      "h": "f6b2ad3fe9ac",
+      "t": "Réécrivez les formules qui doivent se mettre à jour. QUERY, ARRAYFORMULA et SPLIT ont conservé leurs anciens résultats après la modification d’une valeur. FILTER avec deux conditions **a donné un total erroné sans avertissement**. SORT a renvoyé une erreur lors du tri du plus grand au plus petit."
     },
     "alt:google-sheets:compat.table.row[1].c[0]": {
       "h": "f743ef6fa94d",
@@ -485,8 +485,8 @@
       "t": "Fichier partagé, modifications enregistrées"
     },
     "alt:google-sheets:compat.table.row[2].c[2]": {
-      "h": "d65294150c3f",
-      "t": "Dans Google Sheets, téléchargez votre feuille de calcul au format Microsoft Excel, puis ouvrez le fichier .xlsx dans Calc. Le partage, l’historique des versions et Apps Script restent liés à l’original dans Google. Vérifiez donc les totaux et une copie enregistrée."
+      "h": "843c443beda2",
+      "t": "Dans Google Sheets, téléchargez votre feuille de calcul au format Microsoft Excel, puis ouvrez le fichier .xlsx dans Calc. **Le partage, l’historique des versions et Apps Script restent associés au fichier Google d’origine** : vérifiez donc les totaux et une copie enregistrée."
     },
     "alt:google-sheets:cred[0].text": {
       "h": "cc5f9137f98e",
@@ -496,13 +496,49 @@
       "h": "ca0584aff9a2",
       "t": "Modèle Excel : Microsoft"
     },
+    "orig:google-sheets:plans": {
+      "h": "23ff96ea8310",
+      "t": "Vous **ne payez pas pour Google Sheets à la maison**."
+    },
+    "orig:google-sheets:guideLink": {
+      "h": "d828e1b292c5",
+      "t": "Comparer les alternatives à Google Sheets"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.heading": {
+      "h": "80d3ab605b17",
+      "t": "Puis-je me fier à une recherche de prix ?"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.body": {
+      "h": "2bd1d5bb057b",
+      "t": "**GridCraft et Excel ont renvoyé le même prix avec XLOOKUP sur une petite liste.** Nous avons comparé les applications Mac. Vérifiez donc quelques prix dans votre propre téléchargement avant de l’utiliser pour vos commandes."
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[0].alt": {
+      "h": "c5526e476491",
+      "t": "Une formule XLOOKUP dans GridCraft qui trouve le prix d’un bras pour écran dans une courte liste"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[1].alt": {
+      "h": "6f2d0662ca73",
+      "t": "La même formule XLOOKUP dans Microsoft Excel, avec le même résultat"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "Source : "
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[1]": {
+      "h": "1172f0e1e957",
+      "t": "Liste des fonctions de GridCraft"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "cmp:google-sheets:gridIntro": {
       "h": "2cca75cea4c7",
       "t": "Les quatre outils gèrent les formules, le tri et le filtrage. Si vous travaillez à plusieurs, **Google Sheets affiche les modifications au fur et à mesure de la saisie.** LibreOffice Calc regroupe les modifications lorsque vous enregistrez un fichier partagé."
     },
     "cmp:google-sheets:takeaway": {
-      "h": "2cbbe36a334f",
-      "t": "Essayez GridCraft ou Calc si vous gérez le fichier seul. **Gardez Sheets pour les liens partagés, les autorisations et l’historique des versions.**"
+      "h": "0d5c5f7fccd2",
+      "t": "Essayez GridCraft ou LibreOffice Calc pour une feuille de calcul que vous gérez sur votre ordinateur. **Gardez Google Sheets pour les liens partagés, les autorisations et l’historique des versions.**\n\nConservez un budget partagé dans Sheets s’il utilise IMPORTRANGE pour mettre à jour les prix ou les totaux depuis un autre fichier."
     },
     "cmp:google-sheets:method": {
       "h": "31dbfa37df12",
@@ -597,12 +633,12 @@
       "t": "**Des fonctionnalités Excel encore absentes** et des polices qui n’apparaissent pas dans la liste. Certaines personnes disent que les gros fichiers ralentissent ou figent la fenêtre. Une personne a perdu son travail."
     },
     "cmp:google-sheets:fb[1].q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "J’ai utilisé gridcraft et il a très bien répondu à mes besoins."
+      "h": "783e323325be",
+      "t": "Application très rapide, bien meilleure que LibreOffice"
     },
     "cmp:google-sheets:fb[1].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Avis sur les applications Linux, 2026"
     },
     "cmp:google-sheets:fb[2].love": {
       "h": "885598f6cf7b",

@@ -353,8 +353,8 @@
       "t": "Impossible de lire les fichiers CSV"
     },
     "alt:todoist:compat.table.row[0].c[2]": {
-      "h": "d9de4bc2b8d3",
-      "t": "Son guide indique que les tâches ouvertes, les étiquettes et les dates d'échéance apparaissent. Les sections, rappels et fichiers joints restent en arrière-plan."
+      "h": "1af57c583b50",
+      "t": "Son guide indique que les tâches ouvertes, les étiquettes et les dates d’échéance sont transférées. **Les sections, les rappels et les fichiers joints ne sont pas transférés**."
     },
     "alt:todoist:compat.table.row[1].c[0]": {
       "h": "2159f538bbfd",
@@ -365,8 +365,20 @@
       "t": "Les colonnes décident du résultat"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "f52fd1353624",
-      "t": "Sur votre propre serveur, l'option Todoist est désactivée. Avec les propres choix de colonnes CSV de Vikunja, les tâches arriveraient sans titre et sans date."
+      "h": "81b7699cbc76",
+      "t": "Sur votre propre serveur, l’option Todoist est désactivée par défaut. Avec les choix de colonnes CSV propres à Vikunja, **les tâches seraient importées sans titre ni date**."
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist est gratuit avec cinq projets personnels et cinq projets d’équipe. Pro coûte $5 par mois avec paiement annuel, ou $7 par mois sans engagement annuel. Business coûte $8 par personne et par mois avec paiement annuel, ou $10 par mois sans engagement annuel. Les taxes sont en supplément. Chaque formule permet jusqu’à 300 tâches ouvertes par projet. Vérifié en décembre 2026."
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "Voir les alternatives à Todoist"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "Voir le site de Todoist"
     },
     "cmp:todoist:takeaway": {
       "h": "cf619938b66d",
@@ -569,12 +581,12 @@
       "t": "Comparaison entre Vikunja et Todoist"
     },
     "gr:alternatives/todoist:Super Productivity:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "Nous n’avons chronométré aucune de ces applications."
+      "h": "e4929c87f898",
+      "t": "Nous n’avons pas terminé de chronométrer ces applications. Nous exécutons les mêmes tâches dans les trois avec une liste de 300 tâches, et devons encore vérifier les résultats."
     },
     "gr:alternatives/todoist:Super Productivity:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non évalué"
     },
     "gr:alternatives/todoist:Todoist:Compatibility.s": {
       "h": "206d362d470f",
@@ -585,12 +597,12 @@
       "t": "Non testé"
     },
     "gr:alternatives/todoist:Todoist:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "Nous n’avons chronométré aucune de ces applications."
+      "h": "e4929c87f898",
+      "t": "Nous n’avons pas terminé de chronométrer ces applications. Nous exécutons les mêmes tâches dans les trois avec une liste de 300 tâches, et devons encore vérifier les résultats."
     },
     "gr:alternatives/todoist:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non évalué"
     },
     "gr:alternatives/todoist:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -601,12 +613,12 @@
       "t": "Non testé"
     },
     "gr:alternatives/todoist:Vikunja:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "Nous n’avons chronométré aucune de ces applications."
+      "h": "e4929c87f898",
+      "t": "Nous n’avons pas terminé de chronométrer ces applications. Nous exécutons les mêmes tâches dans les trois avec une liste de 300 tâches, et devons encore vérifier les résultats."
     },
     "gr:alternatives/todoist:Vikunja:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non évalué"
     }
   }
 }

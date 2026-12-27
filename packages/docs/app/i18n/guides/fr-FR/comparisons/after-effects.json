@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "8b3084162872",
-      "t": "**After Effects reste l’application à garder si vos clients vous envoient des fichiers de projet ou si votre style repose sur des plug-ins.** Pour les titres et les graphismes que vous créez pour vous-même, EffectCraft propose gratuitement une timeline familière, et HyperFrames crée des vidéos à partir de pages web qu’un agent IA peut écrire."
+      "h": "fe81662a6e6b",
+      "t": "After Effects continue de vous facturer entre deux projets. EffectCraft et HyperFrames sont gratuits et fonctionnent de façons complètement différentes. **Vos anciens projets, vos plug-ins et des années d’habitudes** ne vous suivront peut-être pas tous."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -169,32 +169,32 @@
       "t": "J’aime vraiment beaucoup EffectCraft ! Il fonctionne très bien pour moi."
     },
     "alt:after-effects:app:effectcraft.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (non inclus dans le décompte)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[1].text": {
       "h": "c4a16d672246",
       "t": "EffectCraft a changé la donne pour ceux d’entre nous qui travaillent sur d’anciennes versions de macOS et ne peuvent pas exécuter les versions récentes d’After Effects."
     },
     "alt:after-effects:app:effectcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (non inclus dans le décompte)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].text": {
       "h": "f97aabf4c088",
       "t": "Lors du rendu avec le GPU, l’utilisation de la VRAM augmente à chaque image rendue et la mémoire n’est pas libérée."
     },
     "alt:after-effects:app:effectcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (non inclus dans le décompte)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].text": {
       "h": "db80d89b60fb",
       "t": "Sous Windows, il fonctionne aussi bien qu’AE, voire mieux. Il est rapide et réactif. Mais sous Linux, mon Dieu, il y a toujours un délai quand on fait glisser les éléments…"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].source": {
-      "h": "f53241f0adad",
-      "t": "GitHub, 2026, de la part d’une personne qui le trouve réactif sous Windows (non inclus dans le décompte)"
+      "h": "cc2d865c3f9d",
+      "t": "GitHub, 2026, selon une personne qui le trouve réactif sous Windows"
     },
     "alt:after-effects:app:effectcraft.rev.qa[0].q": {
       "h": "921e073a8253",
@@ -281,8 +281,8 @@
       "t": "…le montage sur la timeline est terriblement lent, mais reste utile pour de petites retouches, comme vous le savez."
     },
     "alt:after-effects:app:hyperframes.rev.q[1].source": {
-      "h": "f2e71b1d0615",
-      "t": "GitHub, 2026, à propos de Linux (non inclus dans le décompte)"
+      "h": "c96148755742",
+      "t": "GitHub, 2026, sous Linux"
     },
     "alt:after-effects:app:hyperframes.rev.qa[0].q": {
       "h": "e50d79c6e75a",
@@ -345,8 +345,8 @@
       "t": "13 sur 16 correspondaient à l’ouverture"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "da7ca6dc7b7b",
-      "t": "Les projets s’ouvrent, mais certains diffèrent de l’original. Dans les projets contenant des vidéos, nous avons dû sélectionner à nouveau les clips manquants. Après l’enregistrement, certains avaient perdu leurs calques vidéo et les autres affichaient des barres de couleur dans After Effects. Si cela se produit, essayez de placer les clips dans le même dossier que le projet."
+      "h": "a691c7de3339",
+      "t": "Les projets s’ouvrent, mais certains éléments diffèrent de l’original. Dans les projets contenant des vidéos, nous avons dû sélectionner à nouveau les clips manquants. Après l’enregistrement, **certains avaient perdu leurs calques vidéo** et les autres affichaient des barres de couleur dans After Effects. Si cela se produit, essayez de placer les clips dans le même dossier que le projet."
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -356,9 +356,29 @@
       "h": "138701221b80",
       "t": "HyperFrames accepte les vidéos, les images, les fichiers audio et les polices. Exportez d’abord les plans terminés dans After Effects ou recréez l’animation. Nous n’avons pas essayé d’animation exportée avec Bodymovin."
     },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "After Effects est inclus dans un abonnement Adobe, seul ou avec les autres applications Adobe. Vous ne pouvez pas l’acheter définitivement. La page des forfaits d’Adobe indique le prix actuel."
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "Voir toutes les alternatives à After Effects"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "Un film sur le nord de la Norvège ouvert dans After Effects, avec les commandes d’effet à gauche, le titre au-dessus d’une rivière enneigée et les calques en bas"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "Un graphique des heures de clarté dans After Effects, avec l’Éditeur de graphiques ouvert en dessous"
+    },
     "cmp:after-effects:takeaway": {
-      "h": "9672002e3dc2",
-      "t": "Choisissez EffectCraft si vous créez des titres, des bandeaux inférieurs et des graphismes en calques pour votre chaîne ou votre entreprise, et que vous en avez assez de payer un abonnement mensuel. Commencez par un nouveau projet et laissez de côté les projets soumis à une échéance.\n\nChoisissez HyperFrames si vous recréez souvent la même vidéo avec de nouveaux mots ou chiffres, ou si vous travaillez déjà avec un agent de codage.\n\n**Restez sur After Effects si vos clients vous envoient des fichiers .aep, si votre style dépend de plug-ins payants**, ou si un retard de livraison coûte plus cher que l’abonnement."
+      "h": "d3324abb628c",
+      "t": "Choisissez EffectCraft si vous créez des titres, des bandeaux et des compositions graphiques en calques pour votre chaîne ou votre entreprise, et que vous en avez assez de payer chaque mois. Commencez un nouveau projet et laissez de côté celui dont l’échéance approche.\n\nChoisissez HyperFrames si vous refaites souvent la même vidéo avec de nouveaux mots ou chiffres, ou si vous travaillez déjà avec un agent de codage.\n\n**Gardez After Effects si vos clients vous envoient des fichiers .aep, si votre style dépend de plug-ins payants**, ou si un retard de livraison coûte plus cher que l’abonnement. Aucune des deux applications gratuites ne prend en charge les plug-ins After Effects ni ne peut être utilisée en toute confiance pour terminer le projet d’un client."
     },
     "cmp:after-effects:method": {
       "h": "deb5dfa95cbe",
@@ -557,16 +577,16 @@
       "t": "Aucun historique public"
     },
     "gr:alternatives/after-effects:Adobe After Effects:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects et EffectCraft ont rendu différemment le même projet de 209 calques dans les huit images que nous avons vérifiées. Une comparaison de leur vitesse ne serait donc pas équitable."
+      "h": "2653c63cc1bc",
+      "t": "After Effects et EffectCraft ont affiché notre projet de test de 69 calques de la même façon dans chacune des huit images vérifiées. Nous n’avons pas terminé de mesurer leur durée de traitement, donc il n’y a pas encore de note de vitesse."
     },
     "gr:alternatives/after-effects:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "t": "Non comparé"
     },
     "gr:alternatives/after-effects:EffectCraft:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects et EffectCraft ont rendu différemment le même projet de 209 calques dans les huit images que nous avons vérifiées. Une comparaison de leur vitesse ne serait donc pas équitable."
+      "h": "2653c63cc1bc",
+      "t": "After Effects et EffectCraft ont affiché notre projet de test de 69 calques de la même façon dans chacune des huit images vérifiées. Nous n’avons pas terminé de mesurer leur durée de traitement, donc il n’y a pas encore de note de vitesse."
     },
     "gr:alternatives/after-effects:EffectCraft:Performance.st": {
       "h": "18e7c18acb71",

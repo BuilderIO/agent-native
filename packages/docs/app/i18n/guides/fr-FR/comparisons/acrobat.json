@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:acrobat:lead": {
-      "h": "39c938c2c55c",
-      "t": "PdfCraft et ONLYOFFICE sont des éditeurs PDF gratuits pour fusionner des fichiers, remplir des formulaires et réorganiser des pages. Gardez Acrobat pour les horodatages de signature fiables et vérifiez soigneusement les caviardages, car **un nom masqué peut rester dans le fichier**."
+      "h": "fbdac9c9e8b8",
+      "t": "Vous devez retirer le nom d’un client d’un PDF avant de l’envoyer pour signature. Avec un éditeur gratuit, **pouvez-vous être sûr que le nom a bien disparu** ?"
     },
     "alt:acrobat:overview": {
       "h": "c7ea2925d30b",
@@ -201,12 +201,12 @@
       "t": "**De petites retouches de texte peuvent décaler la mise en page.** Remplacer un mot avec l’outil en ligne de commande de PdfCraft peut décaler les puces et les retraits sur la page."
     },
     "alt:acrobat:app:pdfcraft.rev.q[0].text": {
-      "h": "2b1e6b921ea8",
-      "t": "…PdfCraft me convient suffisamment pour que j’aie résilié mon abonnement"
+      "h": "f4542893f0fa",
+      "t": "c’est comme adobe acrobat, mais c’est gratuit, open source et compatible avec linux"
     },
     "alt:acrobat:app:pdfcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Avis sur les applications Linux, 2026"
     },
     "alt:acrobat:app:pdfcraft.rev.q[1].text": {
       "h": "370ada0f7eed",
@@ -400,13 +400,101 @@
       "h": "1a24c6a6758b",
       "t": "Les séquences montrent la version Web de PdfCraft ; les images, son application Mac."
     },
+    "orig:acrobat:plans": {
+      "h": "f099735d2c81",
+      "t": "Acrobat Pro coûte **$19.99 par mois avec un abonnement annuel facturé au mois**."
+    },
+    "orig:acrobat:guideLink": {
+      "h": "5a8d91f27bf7",
+      "t": "Comparer les alternatives à Acrobat"
+    },
+    "orig:acrobat:win.alt": {
+      "h": "5729ff6059c8",
+      "t": "Deux pages de Earth at Night de la NASA ouvertes dans Acrobat Pro pour Mac, avec les signets à droite"
+    },
+    "orig:acrobat:slides[0].alt": {
+      "h": "d30a60ef3d49",
+      "t": "Deux pages sur Naples la nuit, tirées de Earth at Night de la NASA dans Acrobat Pro pour Mac, avec les signets à droite."
+    },
+    "orig:acrobat:slides[1].alt": {
+      "h": "02f43366b834",
+      "t": "La couverture de Earth at Night dans Acrobat Pro pour Mac."
+    },
+    "orig:acrobat:slides[2].alt": {
+      "h": "9b193550c53f",
+      "t": "Acrobat Pro en mode édition, avec des cadres autour du texte et des légendes sur une page consacrée au mont Etna."
+    },
+    "orig:acrobat:slides[3].alt": {
+      "h": "480e82375573",
+      "t": "Miniatures des pages de Earth at Night dans la vue Organize pages d’Acrobat Pro."
+    },
+    "orig:acrobat:ch[0].fit": {
+      "h": "a3f3e2cfbf5c",
+      "t": "pour signer, annoter et combiner des PDF sur un Mac que vous possédez déjà"
+    },
+    "orig:acrobat:ch[1].fit": {
+      "h": "f35bb9e91396",
+      "t": "pour exécuter des outils PDF sur votre propre serveur"
+    },
+    "orig:acrobat:perf.summary": {
+      "h": "de6b6e9e35f9",
+      "t": "**PdfCraft a enregistré des extraits séparés et combiné des fichiers plus rapidement qu’Acrobat.** L’ajout d’un document prenait environ trois secondes dans PdfCraft et sept dans Acrobat, une différence que vous remarquerez en assemblant plusieurs dossiers."
+    },
+    "orig:acrobat:perf.scope": {
+      "h": "badbb3513825",
+      "t": "La rotation, le déplacement et la suppression de pages prenaient à peu près autant de temps dans les deux applications. Les notes de vitesse sont très proches."
+    },
+    "orig:acrobat:perf.method": {
+      "h": "94021aeb46a3",
+      "t": "Les temps médians d’extraction de pages étaient de 1.7 seconde dans PdfCraft et de 4.8 dans Acrobat. L’ajout de pages prenait respectivement 2.6 et 7.0 secondes, et leur réorganisation environ sept secondes dans les deux applications. Nous avons chronométré trois tâches dans un PDF de 600 pages le 26 décembre 2026 : enregistrer 56 pages dans un nouveau fichier, ajouter un PDF de 31 pages à la fin, puis tourner, supprimer et déplacer des pages. Les deux applications tournaient sur le même Mac mini doté de 10 cœurs, de 16 GB de mémoire et de macOS 26.6.2. Adobe Acrobat 26.003.22210 était utilisé comme application Mac, avec ses fonctionnalités d’IA générative désactivées. PdfCraft 0.23.2 était utilisé dans Google Chrome 159, sans session ouverte, depuis une copie enregistrée sur ce Mac. Chaque application a effectué chaque tâche trois fois, en alternant celle qui commençait, et nous avons retenu le temps médian. Chaque application reçoit un dixième de seconde par tâche sans pénalité, et une tâche n’est prise en compte que si au moins une application a mis une seconde ou plus. Le chronomètre démarre au clic et s’arrête quand le résultat est affiché et ne change plus. Les petits changements tardifs sont comptés dans les deux applications. Un enregistrement est terminé quand le fichier enregistré ne change plus et est complet. Nous n’avons pas compté les opérations que l’application effectuait encore à l’écran après cela. Nous ne comptons pas nos propres saisies ni nos mouvements de souris. Acrobat demande où placer les nouvelles pages. Après chaque démarrage, avant de lancer le chronomètre, nous avons choisi “Last”. PdfCraft ne le demande pas. Il ajoute les nouvelles pages après celles que vous avez sélectionnées. Nous avons donc d’abord choisi “All pages”, et le temps de réponse à ces deux clics est compté. Pour déplacer 20 pages, PdfCraft a nécessité deux clics pour réduire les miniatures et une pression sur Tab. Le temps de réponse à ces actions est compté. Un lecteur IA distinct a vérifié les captures enregistrées sans voir les temps. Nous n’avons pas chronométré l’ouverture d’un fichier, le défilement, la recherche, la modification de texte, les formulaires ni les signatures. Les PDF sont “Earth at Night” et “Expanding Our View” de la NASA. La NASA ne cautionne pas ce test."
+    },
+    "orig:acrobat:perf.limits": {
+      "h": "a469640d1e6d",
+      "t": "Il s’agit de notre deuxième test de ces deux applications. Le premier n’a donné aucune note, car le résultat variait selon la façon dont nous comptions deux éléments : le travail effectué par les applications entre les étapes et les petits changements tardifs à l’écran. Nous avons ensuite modifié notre règle de comptage. À ce moment-là, nous connaissions déjà les temps du premier test. Nous avons consigné la nouvelle règle avant le deuxième test, puis repris les deux applications depuis le début. Aucun temps du premier test n’est utilisé. Les deux applications ont aussi effectué du travail de leur côté entre nos étapes, sans que nous attendions. Nous ne l’avons pas ajouté aux temps : environ 3.3 secondes dans Acrobat pour enregistrer les pages et jusqu’à 1.7 seconde pour les organiser, et environ 3.3 secondes dans PdfCraft pour les organiser. En ajoutant ce temps, Acrobat obtiendrait un D et PdfCraft conserverait son A. Notre chronomètre surveille l’écran en comparant des images. Avant les séquences chronométrées, nous voulions que chaque comparaison dans PdfCraft dure 11 millièmes de seconde ou moins. Deux ont été plus lentes, à 11.4 et 13. Une comparaison lors d’un premier entraînement sur Acrobat a pris 24.6. Avant la première séquence chronométrée, nous avons modifié cette règle, sans avoir vu aucun temps : au lieu d’arrêter le test, nous calculons combien les comparaisons lentes pourraient ajouter à chaque étape, puis recalculons les notes sans ce temps. Le maximum est de 0.06 seconde par étape dans Acrobat et de 0.08 dans PdfCraft. Une fois ce temps retiré, Acrobat obtient un C ou un D et PdfCraft conserve son A. PdfCraft serait alors légèrement plus rapide ou plus lent qu’Acrobat pour tourner, supprimer et déplacer des pages. Le résultat est donc trop serré pour désigner l’application la plus rapide pour cette tâche. La fenêtre de fichiers d’Acrobat s’est ouverte dans le dossier où notre test enregistre ses propres fichiers. Sa liste est ainsi passée de 9 éléments lors de la séquence 1 à 15, puis 21. À partir de la séquence 2, la liste ne tenait plus dans la fenêtre. Celle de PdfCraft en comptait toujours 5. Une liste plus longue ne peut que faire perdre du temps à Acrobat. Nous l’avons remarqué après la séquence 1 et avons décidé, toujours sans voir les temps, de refaire le calcul sans cette étape. Les deux notes restent identiques. Certaines images ont été prises avec un compte connecté. Nous avons donc masqué les informations privées avec des rectangles gris avant de les montrer à la personne chargée de l’évaluation. Pour 9 des 105 étapes d’Acrobat et 3 des 96 étapes de PdfCraft, un rectangle masquait le résultat. Pour ces étapes, un script a comparé les images non masquées et confirmé où notre chronomètre s’était arrêté. Nous savions qu’il y avait neuf étapes concernées pour Acrobat avant l’évaluation. Les trois étapes de PdfCraft n’ont été repérées que pendant celle-ci, et nous avons décidé comment les traiter alors que les temps étaient encore cachés. Pour 14 autres étapes, un rectangle masquait une partie du changement. Le script a donc déterminé à quel moment l’image avait cessé de changer. Six étapes que la première personne chargée de l’évaluation ne pouvait pas juger ont été soumises une fois à une deuxième personne, sans lui expliquer pourquoi. Nous avons aussi recalculé les notes en prenant la première image qui semblait déjà terminée à la personne chargée de l’évaluation, même si un petit élément changeait encore ensuite. Pour les 12 étapes masquées, nous avons essayé les deux points d’arrêt : celui de notre chronomètre et la toute première image. Dans les huit calculs, PdfCraft obtient un B, et Acrobat un B ou un C. En accordant 0.1 seconde par clic ou pression sur une touche, comme nous l’avions prévu au départ, les deux notes restent identiques. Elles restent aussi identiques si l’une des trois séquences est retirée. Nous n’avons vu aucune autre fenêtre recouvrir l’une ou l’autre application pendant le chronométrage. macOS n’a pas vérifié la présence de mises à jour pendant les séquences et aucune séquence n’a été écartée. Ces notes comparent uniquement ces deux applications. Nous n’avons pas chronométré ONLYOFFICE."
+    },
+    "orig:acrobat:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Comment nous avons chronométré, avec tous les passages"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.heading": {
+      "h": "9a4f4124dd5d",
+      "t": "Que reste-t-il après le caviardage d’une page ?"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.body": {
+      "h": "7d22d5cd4036",
+      "t": "**Vérifiez ce qui reste après avoir masqué un nom en noir.** Lorsque nous avons supprimé “Etna” dans l’application Mac de PdfCraft, toute la photo derrière la légende a disparu. Acrobat Pro a conservé la photo, mais a supprimé quelques mots voisins ailleurs dans le livre.\n\n**Le mot est resté dans des descriptions d’image masquées** dans une copie créée avec l’outil en ligne de commande de PdfCraft, même après le nettoyage. Acrobat Pro l’a laissé là lorsque le nettoyage était désactivé. Avec le nettoyage activé par défaut, Acrobat a supprimé le mot partout où nous avons vérifié, mais 155 des 200 pages du livre ont perdu leur texte sélectionnable."
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[0].alt": {
+      "h": "9fca459605cb",
+      "t": "Une page consacrée au mont Etna, avec une photo nocturne de lave et des lumières de la ville"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[1].alt": {
+      "h": "8f743e45c4ca",
+      "t": "La même page après caviardage dans PdfCraft pour Mac. Le nom est masqué en noir et la photo a disparu"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[2].alt": {
+      "h": "81c79600ee31",
+      "t": "La même page après caviardage dans Acrobat Pro. Le nom est masqué en noir et la photo est toujours là"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[2]": {
+      "h": "f624ec9eb981",
+      "t": "Problème ouvert de PdfCraft concernant les images"
+    },
     "cmp:acrobat:gridIntro": {
       "h": "f98214fe5c95",
       "t": "Les deux éditeurs gratuits permettent de réorganiser des pages et de remplir des formulaires. **Seul Acrobat peut ajouter un horodatage fiable** indiquant quand vous avez signé."
     },
     "cmp:acrobat:takeaway": {
-      "h": "cf5f67318cfb",
-      "t": "Choisissez PdfCraft pour lire, commenter, fusionner des fichiers et remplir des formulaires courants. Il est encore en version alpha : essayez donc d’imprimer et d’enregistrer vos propres documents avant de changer d’outil.\n\nChoisissez ONLYOFFICE pour modifier du texte, remplir des formulaires et réorganiser des pages dans une seule application gratuite. Son lecteur de documents numérisés fonctionne dans Document Editor et ne rend pas un PDF numérisé consultable par recherche.\n\n**Gardez Acrobat pour les horodatages de signature fiables.** N’utilisez pas PdfCraft pour des caviardages sensibles, surtout sur des documents numérisés ou des pages contenant des photos."
+      "h": "e67fe8b263d2",
+      "t": "Choisissez PdfCraft pour lire, commenter, combiner des fichiers et remplir des formulaires courants. L’application est encore en version alpha : essayez d’imprimer et d’enregistrer vos propres documents avant de changer d’outil.\n\nChoisissez ONLYOFFICE pour modifier du texte, remplir des formulaires et réorganiser des pages dans une seule application gratuite. Son lecteur de numérisations fonctionne dans Document Editor et ne rendra pas un PDF numérisé interrogeable.\n\n**Gardez Acrobat pour les horodatages de signature fiables.** N’utilisez pas PdfCraft pour le caviardage de données sensibles, surtout sur des numérisations ou des pages avec des photos. Dans Acrobat, vérifiez aussi le texte masqué, car un nom peut rester dans la description d’une image."
     },
     "cmp:acrobat:method": {
       "h": "cc9e3b6ff34f",

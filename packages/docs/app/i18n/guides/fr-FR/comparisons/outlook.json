@@ -17,8 +17,8 @@
       "t": "Paramètres de la liste des messages de Microsoft Outlook avec Focused et Other sélectionnés"
     },
     "alt:outlook:orig.rev.intro": {
-      "h": "6feaccfa6343",
-      "t": "**Outlook est difficile à battre si votre journée se déroule sur des invitations à des réunions, mais sa recherche et sa synchronisation suscitent des plaintes.**"
+      "h": "fad958f13a8d",
+      "t": "**Outlook est difficile à battre si vos journées sont rythmées par les invitations à des réunions**, mais sa recherche et sa synchronisation suscitent des critiques."
     },
     "alt:outlook:orig.rev.good[0]": {
       "h": "3f45788e8955",
@@ -93,8 +93,8 @@
       "t": "La fenêtre Règles de filtrage de Thunderbird, configurée pour déplacer les messages concernant les commandes vers un dossier et les étiqueter"
     },
     "alt:outlook:app:thunderbird.rev.intro": {
-      "h": "fc801845b100",
-      "t": "**Thunderbird convient à tous ceux qui jonglent avec plusieurs comptes et un agenda Google, mais il ne triera pas votre courrier à votre place.**"
+      "h": "9d8860d6fcd4",
+      "t": "**Thunderbird convient à celles et ceux qui jonglent avec plusieurs comptes et un agenda Google**, mais il ne triera pas vos courriels à votre place."
     },
     "alt:outlook:app:thunderbird.rev.good[0]": {
       "h": "4591fcb5ae5c",
@@ -181,8 +181,8 @@
       "t": "La boîte de démonstration intégrée, et non une vraie boîte mail."
     },
     "alt:outlook:app:mailcraft.rev.intro": {
-      "h": "a3dabaa9a1cf",
-      "t": "**MailCraft est destiné aux personnes qui manquent la version classique d'Outlook, et le véritable test est de savoir si votre lieu de travail l'autorise à se connecter.**"
+      "h": "4f03bf836402",
+      "t": "**MailCraft s’adresse aux personnes nostalgiques de l’ancien Outlook**, et le vrai test consiste à savoir si votre entreprise vous autorise à vous connecter."
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
       "h": "bd0ccdf84c57",
@@ -213,32 +213,32 @@
       "t": "Ce matin, Outlook était bloqué sur « Essayer de se connecter », tandis que MailCraft se connectait et fonctionnait sans aucun problème."
     },
     "alt:outlook:app:mailcraft.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (non inclus dans le décompte)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:outlook:app:mailcraft.rev.q[1].text": {
       "h": "89e4395288e0",
       "t": "Le client Microsoft 365 de mon organisation n'autorise pas les applications personnalisées (tierces). Je ne peux donc pas me connecter à MailCraft avec mon compte professionnel."
     },
     "alt:outlook:app:mailcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (non inclus dans le décompte)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:outlook:app:mailcraft.rev.q[2].text": {
       "h": "240a868c25a5",
       "t": "Je l'utilise depuis un certain temps en tant qu'utilisateur sur plusieurs comptes de messagerie différents et je suis véritablement impressionné par les performances, l'interface utilisateur claire et l'approche globale."
     },
     "alt:outlook:app:mailcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (non inclus dans le décompte)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:outlook:app:mailcraft.rev.q[3].text": {
       "h": "5664ff7ef715",
       "t": "Je voulais configurer tous mes comptes pop3 (je n'ai que pop3) dans mailcraft, mais cela semble impossible."
     },
     "alt:outlook:app:mailcraft.rev.q[3].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (non inclus dans le décompte)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].q": {
       "h": "cc6fd15eb4b5",
@@ -313,8 +313,8 @@
       "t": "Plusieurs comptes dans une seule liste"
     },
     "alt:outlook:compat.table.row[0].c[2]": {
-      "h": "82c10e9aef56",
-      "t": "Votre employeur devra peut-être toujours autoriser une autre application de messagerie, et un compte professionnel doit pouvoir envoyer, pas seulement recevoir."
+      "h": "3f3cfca446d9",
+      "t": "Votre entreprise devra peut-être autoriser une autre application de messagerie, et **un compte professionnel doit pouvoir envoyer des messages, pas seulement en recevoir**."
     },
     "alt:outlook:compat.table.row[1].c[0]": {
       "h": "2a97b62fa263",
@@ -325,20 +325,60 @@
       "t": "L'application de bureau peut afficher le même courrier du serveur (documentation)"
     },
     "alt:outlook:compat.table.row[1].c[2]": {
-      "h": "216ec6e05ae4",
-      "t": "Un fichier .pst importé est une copie distincte, donc les modifications ultérieures ne seront pas conservées. Les Quick Steps n’ont pas d’équivalent."
+      "h": "5b14ef28e912",
+      "t": "Un fichier .pst importé est une copie distincte, donc **les modifications ultérieures ne seront pas répercutées**. Il n’existe pas d’équivalent aux étapes rapides."
     },
     "alt:outlook:cred[0].text": {
       "h": "4b34b9f76eec",
       "t": "Illustration de MailCraft : l’importation de fichiers .pst nécessite l’application de bureau."
+    },
+    "orig:outlook:plans": {
+      "h": "82727664e8c6",
+      "t": "Outlook pour Mac est gratuit pour un usage personnel. Microsoft propose une messagerie sans publicité payante. Microsoft 365 Personnel comprend Word et Excel et coûte $9.99 par mois ou $99.99 par an aux États-Unis. Prix vérifiés en décembre 2026."
+    },
+    "orig:outlook:guideLink": {
+      "h": "e4093939fba2",
+      "t": "Voir des alternatives gratuites à Outlook"
+    },
+    "orig:outlook:slides[0].alt": {
+      "h": "430be78d7f48",
+      "t": "Paramètres de la liste des messages de Microsoft Outlook, avec « Prioritaire » et « Autres » sélectionnés"
+    },
+    "orig:outlook:ch[0].fit": {
+      "h": "943d52a602bf",
+      "t": "pour la messagerie et l’agenda, avec ses propres applications mobiles"
+    },
+    "orig:outlook:ch[1].fit": {
+      "h": "1c1c61bbc167",
+      "t": "pour transférer la messagerie d’une petite entreprise depuis Microsoft"
+    },
+    "orig:outlook:perf.summary": {
+      "h": "37bb48823a12",
+      "t": "**L’application de bureau MailCraft a été plus rapide pour les trois tâches dans un dossier de 100,000 messages.** Le tri par expéditeur a pris une demi-seconde, contre environ 2.6 secondes dans Thunderbird. Trouver les courriels d’un expéditeur a pris 0.3 seconde, contre environ 2.7.\n\nThunderbird a affiché ses premiers résultats après un peu plus d’une seconde, mais la liste a continué à changer. Nous mesurons le temps jusqu’à ce qu’elle se stabilise.\n\nL’écart est peut-être moins important dans une boîte de réception classique. Nous n’avons pas chronométré Outlook."
+    },
+    "orig:outlook:perf.scope": {
+      "h": "6c442352092a",
+      "t": "Temps médian jusqu’à stabilisation de la liste des messages, trois essais chacun · 26 décembre 2026"
+    },
+    "orig:outlook:perf.method": {
+      "h": "6e45700557e9",
+      "t": "Le 26 décembre 2026, nous avons lancé MailCraft 0.19.0 et Thunderbird 162.0 sur le même ordinateur virtuel Linux (8 cœurs de processeur, Ubuntu 24.04, sans écran physique). Les deux contenaient les mêmes 100,000 messages fictifs, sans compte ni serveur de messagerie. Nous avons chronométré l’application de bureau MailCraft, et non l’édition web installée par Get. Chaque application a effectué chaque tâche trois fois, à tour de rôle, et nous avons retenu le temps médian. Chaque application bénéficie d’un dixième de seconde par tâche sans perdre de points."
+    },
+    "orig:outlook:perf.limits": {
+      "h": "05f6cf6861a4",
+      "t": "MailCraft a importé les messages lui-même. Pour Thunderbird, nous avons placé le fichier de messagerie dans un dossier local associé à une entrée de flux vide. Sa recherche complète ne couvre pas ce type de dossier ; nous avons donc utilisé Quick Filter, qui recherche dans le dossier ouvert. Chaque mesure commence au dernier clic ou au dernier collage et s’arrête quand la liste des messages cesse de changer. Nous avons ajouté cette règle après avoir relevé un temps pour Thunderbird. Si l’on mesure seulement jusqu’à l’apparition du premier résultat, les notes restent les mêmes. Nous avons mesuré à partir d’images prises à 0.05 seconde d’intervalle ; les 0.05 secondes relevées pour l’ouverture du dossier dans MailCraft signifient donc simplement que l’application était prête à l’image suivante. Nous n’avons testé aucune des deux applications sur Mac ou Windows, avec un compte actif ni pendant le téléchargement des messages."
+    },
+    "orig:outlook:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Comment nous avons chronométré les tâches, avec tous les essais"
     },
     "cmp:outlook:takeaway": {
       "h": "5d5b1b66ebed",
       "t": "**Essayez d’abord Thunderbird** si vous voulez une application de messagerie et de calendrier gratuite pour plusieurs comptes.\n\n**Essayez l’application de bureau de MailCraft** si l’interface classique d’Outlook vous manque ou si vous devez ouvrir un ancien fichier .pst, et gardez Outlook pendant que vous faites l’essai.\n\nRestez sur Outlook si votre employeur n’autorise pas l’utilisation d’une autre application de messagerie."
     },
     "cmp:outlook:method": {
-      "h": "72fa60aad3ba",
-      "t": "Nous avons comparé les pages d’aide de Microsoft avec la documentation, les notes de version et la liste des lacunes connues de MailCraft. Pour Outlook pour Mac 16.118, nous avons vérifié les commandes de menu en anglais et les choix de compte dans les fichiers de l’application. Nous n’avons connecté aucune boîte mail, envoyé aucun message ni réservé de salle. Dans la version Agent-Native, 0.17.1, nous avons choisi la commande d’importation .pst. MailCraft a indiqué que le navigateur ne pouvait pas importer le fichier. Nous n’avons sélectionné aucun fichier ni connecté aucun compte. Pour la connexion, l’envoi de messages et l’organisation de réunions, nous nous sommes appuyés sur la documentation et les témoignages d’utilisateurs. Les informations sur Thunderbird proviennent du code de ses créateurs dans la version stable actuelle. Pour les captures, nous avons ouvert Thunderbird 153.9, sa version à support prolongé, sous Linux avec des messages et des événements fictifs. Nous n’avons connecté aucun compte ni testé ses fonctionnalités. La comparaison ne couvre pas la recherche de messages ni les pièces jointes."
+      "h": "c08876f2f34e",
+      "t": "Nous avons comparé les pages d’aide de Microsoft avec la documentation, les notes de version et la liste des lacunes connues de MailCraft. Pour Outlook pour Mac 16.118, nous avons vérifié les commandes des menus en anglais et les choix de compte dans les fichiers de l’application. Nous n’avons connecté aucune boîte aux lettres, envoyé aucun message ni réservé de salle. Dans la version Agent-Native, 0.17.1, nous avons choisi la commande d’importation .pst. MailCraft indiquait que le navigateur ne pouvait pas importer le fichier. Nous n’avons sélectionné aucun fichier ni connecté aucun compte. Pour la connexion, l’envoi de messages et l’organisation de réunions, nous nous sommes appuyés sur la documentation et les témoignages d’utilisateurs. Les réponses sur Thunderbird proviennent du code de ses développeurs dans la version stable actuelle. Pour les captures d’écran, nous avons ouvert Thunderbird 153.9, sa version à support prolongé, sous Linux avec des courriels et des événements fictifs. Nous n’avons connecté aucun compte ni testé ses fonctionnalités dans cet environnement. Nous avons chronométré séparément les deux applications gratuites sous Linux. La comparaison des fonctionnalités ne couvre pas la recherche de courriels ni les pièces jointes."
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -449,16 +489,36 @@
       "t": "Ce matin, Outlook était bloqué sur « Essayer de se connecter », tandis que MailCraft se connectait et fonctionnait sans aucun problème. Une fonctionnalité qui nous empêche de changer est le manque de prise en charge du bouton d’alerte phish (PAB) KnowBe4."
     },
     "cmp:outlook:fb[1].q[0].source": {
-      "h": "bac57ac38f0c",
-      "t": "GitHub, décembre 2026 (non inclus dans le décompte)"
+      "h": "ffeace8ab3c9",
+      "t": "GitHub, décembre 2026"
     },
     "cmp:outlook:fb[1].q[1].text": {
       "h": "89e4395288e0",
       "t": "Le client Microsoft 365 de mon organisation n'autorise pas les applications personnalisées (tierces). Je ne peux donc pas me connecter à MailCraft avec mon compte professionnel."
     },
     "cmp:outlook:fb[1].q[1].source": {
-      "h": "bac57ac38f0c",
-      "t": "GitHub, décembre 2026 (non inclus dans le décompte)"
+      "h": "ffeace8ab3c9",
+      "t": "GitHub, décembre 2026"
+    },
+    "cmp:outlook:trial.scope": {
+      "h": "6c442352092a",
+      "t": "Temps médian jusqu’à stabilisation de la liste des messages, trois essais chacun · 26 décembre 2026"
+    },
+    "cmp:outlook:trial.summary": {
+      "h": "37bb48823a12",
+      "t": "**L’application de bureau MailCraft a été plus rapide pour les trois tâches dans un dossier de 100,000 messages.** Le tri par expéditeur a pris une demi-seconde, contre environ 2.6 secondes dans Thunderbird. Trouver les courriels d’un expéditeur a pris 0.3 seconde, contre environ 2.7.\n\nThunderbird a affiché ses premiers résultats après un peu plus d’une seconde, mais la liste a continué à changer. Nous mesurons le temps jusqu’à ce qu’elle se stabilise.\n\nL’écart est peut-être moins important dans une boîte de réception classique. Nous n’avons pas chronométré Outlook."
+    },
+    "cmp:outlook:trial.method": {
+      "h": "2e9e989acb0e",
+      "t": "Le 26 décembre 2026, nous avons lancé MailCraft 0.19.0 et Thunderbird 162.0 sur le même ordinateur virtuel Linux (8 cœurs de processeur, Ubuntu 24.04, sans écran physique). Les deux contenaient les mêmes 100,000 messages fictifs, sans compte ni serveur de messagerie. Nous avons chronométré l’application de bureau MailCraft, et non l’édition web installée par Get. Chaque application a effectué chaque tâche trois fois, à tour de rôle, et nous avons retenu le temps médian. Chaque application bénéficie d’un dixième de seconde par tâche sans perdre de points. MailCraft a importé les messages lui-même. Pour Thunderbird, nous avons placé le fichier de messagerie dans un dossier local associé à une entrée de flux vide. Sa recherche complète ne couvre pas ce type de dossier ; nous avons donc utilisé Quick Filter, qui recherche dans le dossier ouvert. Chaque mesure commence au dernier clic ou au dernier collage et s’arrête quand la liste des messages cesse de changer. Nous avons ajouté cette règle après avoir relevé un temps pour Thunderbird. Si l’on mesure seulement jusqu’à l’apparition du premier résultat, les notes restent les mêmes. Nous avons mesuré à partir d’images prises à 0.05 seconde d’intervalle ; les 0.05 secondes relevées pour l’ouverture du dossier dans MailCraft signifient donc simplement que l’application était prête à l’image suivante. Nous n’avons testé aucune des deux applications sur Mac ou Windows, avec un compte actif ni pendant le téléchargement des messages."
+    },
+    "cmp:outlook:trial.gn[MailCraft]": {
+      "h": "9dba5c1cde26",
+      "t": "Nous avons chronométré l’application de bureau MailCraft sous Linux, et non l’édition web installée par Get. Sa note la compare uniquement à Thunderbird, dans un dossier de 100,000 messages fictifs."
+    },
+    "cmp:outlook:trial.gn[Thunderbird]": {
+      "h": "6f1bc2d04965",
+      "t": "Nous avons chronométré Thunderbird sous Linux et l’avons comparé uniquement à MailCraft, dans un dossier local de 100,000 messages fictifs. La recherche utilisait son Quick Filter. Même en mesurant seulement jusqu’à l’apparition des premiers résultats, Thunderbird obtiendrait toujours un D."
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",
@@ -540,14 +600,6 @@
       "h": "6cd49c0652e4",
       "t": "Impossible à tester pour l'instant"
     },
-    "gr:alternatives/outlook:MailCraft:Performance.s": {
-      "h": "deeb0c1836c4",
-      "t": "Nous n'avons pas chronométré ces applications. Le créateur de MailCraft affirme que son application Mac n’est pas encore signée avec un certificat Apple, nous ne l’avons donc pas installée pour un test de vitesse."
-    },
-    "gr:alternatives/outlook:MailCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "gr:alternatives/outlook:MailCraft:User feedback.s": {
       "h": "35611fa40088",
       "t": "Nous avons vérifié moins de 10 avis de première main sur l’application de messagerie MailCraft. Nous n’avons donc pas noté les avis des utilisateurs."
@@ -565,18 +617,10 @@
       "t": "Impossible à tester pour l'instant"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.s": {
-      "h": "deeb0c1836c4",
-      "t": "Nous n'avons pas chronométré ces applications. Le créateur de MailCraft affirme que son application Mac n’est pas encore signée avec un certificat Apple, nous ne l’avons donc pas installée pour un test de vitesse."
+      "h": "ada522ea7df9",
+      "t": "Nous n’avons pas chronométré Outlook. Notre test de messagerie utilisait des messages fictifs sans compte."
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
-    "gr:alternatives/outlook:Thunderbird:Performance.s": {
-      "h": "89c75bc0a9a2",
-      "t": "Nous n’avons pas chronométré Thunderbird par rapport à Outlook, car nous n’avons pas de boîte mail de test contenant les mêmes messages dans les deux applications."
-    },
-    "gr:alternatives/outlook:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
