@@ -164,6 +164,11 @@
     "note": "Free open-source page layout editor under the MIT or Apache 2.0 license.",
     "url": "https://github.com/storytold/designcraft"
   },
+  "DeskDive": {
+    "label": "Free",
+    "note": "Free and open source. Cloud model calls are yours to configure and can be blocked entirely.",
+    "url": "https://github.com/lymvista/DeskDive"
+  },
   "draw.io": {
     "label": "Free",
     "note": "The desktop app and the editor source are free to use. Its makers sell a paid version to organizations that run draw.io as their own production service.",
@@ -218,6 +223,11 @@
     "label": "Included with Mac",
     "note": "The file manager comes with macOS.",
     "url": "https://support.apple.com/guide/mac-help/mchlp2605/mac"
+  },
+  "Freefall": {
+    "label": "Free",
+    "note": "Free apart from your model usage. The maker's Demo mode is scripted and never acts.",
+    "url": "https://github.com/walidboulanouar/freefall"
   },
   "FreeCAD": {
     "label": "Free",
@@ -289,6 +299,11 @@
     "note": "Open-source spreadsheet editor. No subscription required for local use.",
     "url": "https://github.com/storytold/gridcraft"
   },
+  "Handy": {
+    "label": "Free",
+    "note": "The MIT-licensed dictation app is free and works completely offline. Checked December 2026.",
+    "url": "https://github.com/cjpais/Handy"
+  },
   "Helio": {
     "label": "Free",
     "note": "The GPL-licensed desktop music sequencer is free.",
@@ -298,6 +313,11 @@
     "label": "Free",
     "note": "Hermes Agent itself is free and open source. A hosted model or the optional Nous Portal subscription may cost extra.",
     "url": "https://hermesagent.com/"
+  },
+  "Hex": {
+    "label": "Free",
+    "note": "The MIT-licensed dictation app is free. Its first run downloads a speech model. Checked December 2026.",
+    "url": "https://github.com/anomalyco/hex"
   },
   "HyperFrames": {
     "label": "Free",
@@ -353,6 +373,11 @@
     "label": "Free",
     "note": "LilyPond and Frescobaldi are both free and open source.",
     "url": "https://github.com/lilypond/lilypond/blob/v2.26.0/LICENSE"
+  },
+  "LocalDive": {
+    "label": "Free",
+    "note": "Free and open source. Setup downloads a model profile sized to your computer.",
+    "url": "https://github.com/EschatiaLabs/localdive"
   },
   "Loom": {
     "label": "Free tier",
@@ -489,6 +514,11 @@
     "note": "Free open-source editor. Optional AI uses your own provider, which may charge for model usage.",
     "url": "https://github.com/open-pencil/open-pencil"
   },
+  "Opensky": {
+    "label": "Free",
+    "note": "Free. The built-in local model is Mac and Windows only; Linux uses a local server you set up.",
+    "url": "https://github.com/saadkamal/opensky"
+  },
   "PdfCraft": {
     "label": "Free",
     "note": "Open source. The code is available under MIT or Apache 2.0.",
@@ -538,6 +568,11 @@
     "label": "Free",
     "note": "The MIT-licensed desktop file manager is free.",
     "url": "https://github.com/gelenmedya/rustyfiles"
+  },
+  "Skydive": {
+    "label": "$100/mo",
+    "note": "ChatGPT Pro 100 tier, from $100 a month. Skydive draws on ChatGPT and Codex usage limits (about 5 hours a week on Pro 100, 25 on Pro 500 at Default speed). Checked Dec 26, 2026.",
+    "url": "https://chatgpt.com/pricing"
   },
   "Scribus": {
     "label": "Free",
@@ -739,6 +774,11 @@
     "note": "Free and open source, with the full LibreOffice suite included.",
     "url": "https://www.libreoffice.org/download/download-libreoffice/"
   },
+  "OpenWhispr": {
+    "label": "Free",
+    "note": "The MIT-licensed app is free for local models. Cloud providers charge for their own minutes. Checked December 2026.",
+    "url": "https://github.com/OpenWhispr/openwhispr"
+  },
   "ONLYOFFICE Document Editor": {
     "label": "Free",
     "note": "The desktop editors are free and open source. Hosting live editing on your own server may cost extra.",
@@ -783,5 +823,30 @@
     "label": "Free",
     "note": "The Thunderbird app is free and open source. Your mail provider may charge for the account itself.",
     "url": "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/README.md"
+  },
+  "Granola": {
+    "label": "Free tier",
+    "note": "Basic is free and shows the last 30 days of meetings. Business is $14 per user a month, and Enterprise starts at $35. US prices, checked December 26, 2026.",
+    "url": "https://www.granola.ai/pricing"
+  },
+  "Meetily": {
+    "label": "Free",
+    "note": "The Community Edition is free and open source under the MIT license. Meetily Pro, a separate product, is $10 per user a month, billed yearly.",
+    "url": "https://github.com/Zackriya-Solutions/meetily/blob/v0.5.1/README.md"
+  },
+  "Anarlog": {
+    "label": "Free tier",
+    "note": "The app is free with AI you set up yourself. Pro is $14 a month or $140 a year.",
+    "url": "https://docs.anarlog.so/help"
+  },
+  "Yogurt": {
+    "label": "Free",
+    "note": "Yogurt is free and open source under the MIT license.",
+    "url": "https://github.com/FrigadeHQ/yogurt"
+  },
+  "Wispr Flow": {
+    "label": "$15/mo",
+    "note": "Free includes a weekly dictation allowance. Pro is $15 a month, or $12 a month billed yearly. Checked December 26, 2026.",
+    "url": "https://wisprflow.ai/pricing"
   }
 }

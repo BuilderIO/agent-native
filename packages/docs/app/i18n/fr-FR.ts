@@ -27,6 +27,12 @@ const frFR = {
       download: "Télécharger {{file}}",
     },
     trials: {
+      granola:
+        "Meetily, Anarlog et Yogurt peuvent résumer vos appels sur votre propre ordinateur. Enregistrez d’abord un court appel d’essai, puis vérifiez les noms et les dates.",
+      "wispr-flow":
+        "Hex a collé au curseur et supprimé les mots de remplissage dans notre test Linux, et a continué hors ligne. Handy est une dictée hors ligne simple et OpenWhispr ajoute le nettoyage et la traduction. Quel que soit ton choix, dis le même nom et la même phrase dans chaque app et vérifie les noms écrits, même ceux que tu as ajoutés au vocabulaire.",
+      "openai-skydive":
+        "Freefall, Opensky, DeskDive et LocalDive fonctionnent en local avec les modèles de votre choix. Lors de nos tests sous Linux, aucun n’a modifié notre cellule de test : lancez donc une petite tâche vous-même avant de vous y fier.",
       tldraw:
         "Pour esquisser une idée à plusieurs, Excalidraw propose une session en temps réel chiffrée de bout en bout. Si vous préférez répartir vos schémas sur plusieurs pages d’un même fichier, choisissez tldraw.",
       "google-docs":

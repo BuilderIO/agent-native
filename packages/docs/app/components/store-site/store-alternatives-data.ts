@@ -1,5 +1,7 @@
 import { alternativesGuide, inPageOrder, type PageOrders } from "./guides";
 import { guideData } from "./guides/comparisons";
+import { groups } from "./guides/groups";
+import type { OutsideApp } from "./guides/types";
 import {
   appScreenshots,
   storeApps,
@@ -43,8 +45,7 @@ export type Comparison = {
   path: string;
   /** Store apps on the page. Empty when every alternative is outside the Store. */
   apps: App[];
-  /** The app whose Store listing points to this guide. */
-  cover: App;
+  cover: App | OutsideApp;
   shot: Screenshot;
 };
 
@@ -121,6 +122,25 @@ function buildComparisons() {
       apps: apps.length ? [cover, ...apps.filter((app) => app !== cover)] : [],
     };
   });
+  for (const group of groups) {
+    for (const { slug, name } of group.originals) {
+      if (byProduct.has(slug)) continue;
+      const page = alternativesGuide(slug);
+      const cover = page?.outside?.[0];
+      if (!cover || !guideData(slug)) continue;
+      const slide = page.apps[cover.id]?.slides?.[0];
+      if (!slide?.width || !slide.height)
+        throw new Error("Missing comparison artwork for " + name);
+      guides.push({
+        slug,
+        name,
+        path: alternativesPath + slug + "/",
+        cover,
+        apps: [],
+        shot: { src: slide.src, width: slide.width, height: slide.height },
+      });
+    }
+  }
   const featured = ["figma", "photoshop"];
   const rank = ({ slug }: Comparison) => {
     const index = featured.indexOf(slug);
@@ -131,10 +151,10 @@ function buildComparisons() {
 
 export const alternatives = buildComparisons();
 
-// Only English has the guides whose alternatives are all outside the Store.
-// Other languages compare the original with the listed app.
 export function guideApps(guide: Comparison, locale: string) {
-  return guide.apps.length || locale === "en-US" ? guide.apps : [guide.cover];
+  return guide.apps.length || locale === "en-US" || "href" in guide.cover
+    ? guide.apps
+    : [guide.cover];
 }
 
 /** A page’s Store apps, in the page’s order. */
@@ -152,9 +172,10 @@ export function guideAppNames(
   locale: string,
   orders: PageOrders,
 ) {
-  // Only the English guides cover apps from outside the Store.
   const outside =
-    locale === "en-US" ? (alternativesGuide(guide.slug)?.outside ?? []) : [];
+    locale === "en-US" || "href" in guide.cover
+      ? (alternativesGuide(guide.slug)?.outside ?? [])
+      : [];
   return inPageOrder(
     guide.slug,
     [...guideApps(guide, locale), ...outside],

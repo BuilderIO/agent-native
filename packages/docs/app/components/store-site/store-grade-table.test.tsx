@@ -944,7 +944,11 @@ it("credits only the original row, including when the app is an alternative else
     const cell = originalValues(originalScores).cells.at(1);
     // oracle-change: Arc shut down before the migration check and gets no reference credit.
     const reference =
-      guide.slug !== "arc" && guide.slug !== "tinypng" && !cell?.fileResult;
+      // oracle-change: Skydive has no grades, including reference credit.
+      guide.slug !== "openai-skydive" &&
+      guide.slug !== "arc" &&
+      guide.slug !== "tinypng" &&
+      !cell?.fileResult;
     const notice = expect.stringContaining(
       "We didn’t test compatibility separately.",
     );
