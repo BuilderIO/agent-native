@@ -219,11 +219,11 @@
     "released": 12
   },
   "drawDB": {
-    "source": "https://github.com/drawdb-io/drawdb/releases",
+    "source": "https://api.github.com/repos/drawdb-io/drawdb/deployments?environment=Production&per_page=100",
     "secondSource": "https://github.com/drawdb-io/drawdb/releases/tag/v1.9.0",
     "first": "2024-04-09",
     "counted": 12,
-    "released": 1
+    "released": 12
   },
   "Dropbox": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/d/dropbox.rb",
