@@ -3,7 +3,11 @@ import { createServer, type RequestListener, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, beforeEach, describe, it } from "node:test";
 
-import {
+import "tsx";
+
+// Dynamic so that tsx is registered before the helper loads: plain `node --test`
+// cannot otherwise resolve an extensionless import inside it.
+const {
   baseEnv,
   fetchWithTimeout,
   NETLIFY_CLI_PACKAGE,
@@ -12,7 +16,7 @@ import {
   VERCEL_CLI_PACKAGE,
   vercelCliArgs,
   vercelEnv,
-} from "./qa-deploy-paths-cloud.ts";
+} = await import("./qa-deploy-paths-cloud.ts");
 
 // What a developer's shell or a CI job can hold that a child process must not
 // see: the check's own credentials, other credentials, anything that redirects
