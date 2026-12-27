@@ -335,6 +335,12 @@ export const miro: GuideData = {
       "https://miro.com/blog/miro-bending-spoons/",
     ],
     [
+      "What about tldraw as a Miro alternative?",
+      "**tldraw is another free whiteboard**, with multiple pages in one drawing and a desktop app, though we haven’t tested it against Miro here.",
+      "Our tldraw alternatives guide",
+      "/apps/alternatives/tldraw/",
+    ],
+    [
       "Who should switch, and who should stay with Miro?",
       "**Switch to Excalidraw if you mostly sketch and explain things in small groups**, and to Mermaid Live Editor if your diagrams live next to documents or code. You can use both, because Excalidraw opens Mermaid text. **Stay with Miro if you run workshops** or keep boards a whole team lives in. Its votes, templates and connections to other apps have no free match here.",
       "Everything in Miro’s plans",
