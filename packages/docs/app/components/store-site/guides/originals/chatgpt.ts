@@ -1,7 +1,9 @@
+import { chatPerformance } from "../chatgpt-chat";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const chatgpt: OriginalGuide = {
+  performance: chatPerformance,
   slug: "chatgpt",
   name: "ChatGPT",
   icon: "/store-preview/brands/chatgpt.png",

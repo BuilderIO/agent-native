@@ -1,8 +1,11 @@
+import { renderPerformance } from "../after-effects-render";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const hyperframes: AppGuide = {
+  performance: renderPerformance.summary,
+  performanceText: renderPerformance,
   id: "hyperframes",
   name: "HyperFrames",
   path: "/apps/reviews/hyperframes/",

@@ -150,6 +150,44 @@ export const lightcraft: AppGuide = {
   stories: [
     {
       kind: "story",
+      id: "develop-and-export",
+      heading: "How do RAW edits and exports turn out in LightCraft?",
+      blocks: [
+        {
+          text: [
+            "**Matching Lightroom’s sliders on the same RAW photo can still give you a different look.** With identical Exposure, Highlights, Shadows and Vibrance settings on a Canon RAW shot of the heath, LightCraft for Mac produced a cooler, flatter sunrise than Lightroom.",
+          ],
+        },
+        {
+          text: [
+            "**Large RAW exports crashed the web edition.** Single photos up to 42 megapixels and batches up to 30 megapixels came out at full size, but all four files from 45 to 60 megapixels and six of eight batches with a 42-megapixel photo crashed.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "LightCraft for Mac",
+              detail: "Canon RAW, same sliders",
+              src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
+              alt: "A misty purple heath at sunrise in LightCraft for Mac with Exposure at 0.5, Highlights at -60, Shadows at 40 and Vibrance at 20",
+              width: 2160,
+              height: 1350,
+            },
+            {
+              label: "Adobe Lightroom",
+              detail: "Canon RAW, same sliders",
+              src: "/store-preview/guides/lightroom/edit-lightroom.webp",
+              alt: "The same misty purple heath in Adobe Lightroom with Exposure at +0.50, Highlights at -60, Shadows at +40 and Vibrance at +20",
+              width: 2160,
+              height: 1350,
+            },
+          ],
+        },
+      ],
+      credit: [...creditParts([works.owl, works.omegaNebula, works.bugNebula])],
+    },
+    {
+      kind: "story",
       id: "compare-shots",
       heading: "Is LightCraft good for picking the best shots?",
       blocks: [
@@ -170,7 +208,12 @@ export const lightcraft: AppGuide = {
         },
         {
           text: [
-            "Flagging one photo can leave both selected, so select just your favorite before exporting. The optional Blink Compare mod in Agent-Native switches between two shots at the same zoom.",
+            "Flagging one photo can leave both selected, so select just your favorite before exporting. The optional ",
+            {
+              text: "Blink Compare",
+              href: "https://www.agent-native.com/apps/mods/lightcraft-blink-compare/",
+            },
+            " mod in Agent-Native switches between two shots at the same zoom.",
           ],
         },
         {
@@ -182,31 +225,16 @@ export const lightcraft: AppGuide = {
               width: 2160,
               height: 1350,
             },
-            {
-              label: "LightCraft",
-              src: "/store-preview/guides/lightroom/blink-compare-lightcraft.webp",
-              alt: "A flower picture filling LightCraft's window while the Blink Compare mod shows the second of two versions",
-              detail: "Blink Compare mod",
-              width: 1280,
-              height: 800,
-            },
           ],
         },
       ],
-      credit: [
-        "Shown with our ",
-        {
-          text: "Blink Compare",
-          href: "https://www.agent-native.com/apps/mods/lightcraft-blink-compare/",
-        },
-        " mod.",
-      ],
+      credit: [...creditParts([works.owl, works.omegaNebula, works.bugNebula])],
     },
     {
       kind: "images",
       id: "darken-the-sky",
       heading: "Can you fix one part of a photo in LightCraft?",
-      body: "**You can darken the sky without darkening the ground.** The red overlay shows where the gradient fades.\n\nSky and Subject follow simple rules without an AI model, so a sky mask can spill into nearby hills or buildings (ours took in part of the mountains).\n\nLightroom can select one person’s hair or skin. In LightCraft you’d brush over those areas by hand, which takes time across a whole shoot.",
+      body: "**You can darken the sky without darkening the ground.** The red overlay shows where the gradient fades, and the clip below shows a linear gradient darkening a coastal sky.\n\nSky and Subject follow simple rules without an AI model, so a sky mask can spill into nearby hills or buildings (ours took in part of the mountains).\n\nLightroom can select one person’s hair or skin. In LightCraft you’d brush over those areas by hand, which takes time across a whole shoot.",
       images: [
         {
           label: "LightCraft for Mac",
@@ -224,6 +252,7 @@ export const lightcraft: AppGuide = {
         },
       ],
       credit: [...creditParts([works.owl, works.omegaNebula, works.bugNebula])],
+      clip: lightcraftNightfall,
     },
   ],
   notes: {

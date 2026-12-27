@@ -1,8 +1,10 @@
+import { chatTrial } from "../chatgpt-chat";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const chatgpt: GuideData = {
   slug: "chatgpt",
+  trial: chatTrial,
   grid: {
     apps: ["ChatGPT", "Open WebUI", "Jan", "Gemini"],
     rows: [

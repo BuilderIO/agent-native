@@ -1,4 +1,3 @@
-import { clipSlide } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { libraryOfCongress, works } from "../works";
 
@@ -8,7 +7,7 @@ export const arcAlternatives: AlternativesGuide = {
   credits: [
     libraryOfCongress("https://www.loc.gov/item/2011630340/"),
     {
-      text: "Brave’s Shields panel shows 0 blocked because this is our own test page.",
+      text: "On our two sample pages, Brave’s Shields panel shows 5 items blocked on Harbor Ferries and 0 on Larkhollow Journal.",
     },
   ],
   lead: "Arc no longer opens websites on a Mac or Windows PC, but you may have years of tabs on your computer. **Can Zen or Brave bring back the way you worked?**",

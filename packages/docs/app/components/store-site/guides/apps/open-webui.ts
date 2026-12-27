@@ -1,7 +1,9 @@
+import { chatPerformance } from "../chatgpt-chat";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const openWebui: AppGuide = {
+  performance: chatPerformance.summary,
   id: "open-webui",
   name: "Open WebUI",
   path: "/apps/reviews/open-webui/",
@@ -149,18 +151,18 @@ export const openWebui: AppGuide = {
             {
               label: "Asking again",
               detail: "the Suggest a change menu",
-              src: "/store-preview/guides/open-webui/open-webui-retry-menu.webp",
-              alt: "Open WebUI’s ‘Suggest a change’ menu, listing Try Again, Add Details and More Concise",
-              width: 465,
-              height: 310,
+              src: "/store-preview/guides/open-webui/open-webui-retry.webp",
+              alt: "An Open WebUI answer with the Suggest a change menu open showing Try Again, Add Details and More Concise",
+              width: 1860,
+              height: 830,
             },
             {
               label: "Both versions kept",
-              detail: "the 2/2 counter",
-              src: "/store-preview/guides/open-webui/open-webui-versions-counter.webp",
-              alt: "A 2/2 counter between two arrows under the second answer in Open WebUI; the first answer is not visible",
-              width: 730,
-              height: 100,
+              detail: "rewritten reply with the 2/2 counter",
+              src: "/store-preview/guides/open-webui/open-webui-versions.webp",
+              alt: "The rewritten second answer to the same prompt in Open WebUI with a 2/2 counter between two arrows below it",
+              width: 1860,
+              height: 830,
             },
           ],
         },

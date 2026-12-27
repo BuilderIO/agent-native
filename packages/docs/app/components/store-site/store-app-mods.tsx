@@ -10,7 +10,7 @@ import { modDetail } from "./store-mod-details";
 import { hostApp, needsTerminal } from "./store-mod-hosts";
 import { listingModIntro, modIntro } from "./store-mod-ideas";
 import { AppBadge, AppModList, leadMods, ModCards } from "./store-mod-rows";
-import { type Mod, modsForApp, offersMods } from "./store-mods-data";
+import { type Mod, modPoster, modsForApp, offersMods } from "./store-mods-data";
 import { MakeModAction } from "./store-open";
 import { modsHub } from "./store-pages";
 import { useStorePath } from "./store-site-flag";
@@ -69,9 +69,20 @@ const reviewMods = {
   what: "What are mods?",
 };
 
-export function ReviewMods({ appId, name }: { appId: string; name: string }) {
+export function ReviewMods({
+  appId,
+  name,
+  used,
+}: {
+  appId: string;
+  name: string;
+  used?: ReadonlySet<string>;
+}) {
   const path = useStorePath();
   const list = modsForApp(appId);
+  const repeated = list.filter((mod) =>
+    used?.has(modPoster(mod)?.split("?")[0] ?? ""),
+  );
   if (!list.length) return null;
   const link = "underline! underline-offset-4";
   return (
@@ -98,7 +109,7 @@ export function ReviewMods({ appId, name }: { appId: string; name: string }) {
         </Link>
       </p>
       <div className="mt-6">
-        <AppModList list={list} />
+        <AppModList list={list} compact={repeated} />
       </div>
       {offersMods(appId) && (
         <div className="mt-6">
