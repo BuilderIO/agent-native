@@ -9,14 +9,14 @@ export const mailcraft: AppGuide = {
   path: "/apps/reviews/mailcraft/",
   title: "MailCraft review 2027: Can it replace Outlook?",
   description:
-    "On a Mac, Get builds the Mac edition; elsewhere you get the browser edition with sample mail. The desktop app can import .pst files, but it can’t save them back out.",
+    "MailCraft is a free mail and calendar app that looks like classic Outlook. The desktop app can import .pst files, but it can’t save them back out.",
   edition: "Reviewed December 2026",
   choice: "A free Microsoft Outlook alternative for email and calendars",
   reason:
     "**Try the classic Outlook layout in Apps & Mods.** On a Mac, Get builds the Mac edition, which can copy your browser mailbox when you choose. To connect a Microsoft 365 work account, download MailCraft’s desktop app and check sign-in and sending yourself; we haven’t tested a real account in the Mac edition.",
   verdict: {
     intro:
-      "**On a Mac, Get now builds the Mac edition; elsewhere it installs the browser edition.** The browser edition opens sample mail and saved .eml and .mbox files, and we haven’t tested a real account in the Mac edition.",
+      "**MailCraft brings back the classic Outlook layout, free.** The bigger question is whether it can handle your own mail and work account.",
     good: [
       "**The layout is familiar if you use classic Outlook.** You can shrink the ribbon to one row to leave more room for your mail.",
       "**The desktop app can bring your old mail with you.** It imports mail, contacts, calendar entries, tasks and notes from an Outlook .pst file and keeps them on your computer, though notes have no screen to read yet and it can’t save a .pst back out.",
@@ -45,10 +45,10 @@ export const mailcraft: AppGuide = {
   ],
   hideOriginalGallery: true,
   headline: "Does MailCraft feel like Outlook?",
-  body: "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** The browser edition opens a sample mailbox in that layout, so you can try the arrangement.\n\nMail saved as .eml or .mbox files opens in it too. On a Mac, existing users keep their browser mail and choose **Get MailCraft for Mac** in Desktop. Save open drafts and quit the Mac edition before you choose **Bring my mail** to copy a mailbox across (32 MB per mailbox; single .eml and .mbox imports have no such limit).",
+  body: "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** The browser edition opens a sample mailbox in that layout, so you can try the arrangement.\n\nMail saved as .eml or .mbox files opens in it too. On a Mac, existing users keep their browser mail and choose **Get MailCraft for Mac** in Desktop. Save open drafts and quit the Mac edition before you choose **Bring my mail** to copy a mailbox across (32 MB per mailbox).",
   result:
     "**MailCraft is free, and you keep your address and provider.** MailCraft for Business adds paid deployment and support for organizations, and any mailbox charges you already pay continue.",
-  snag: "Elsewhere, Get installs the browser edition, which opens sample mail and .eml or .mbox files only. On a Mac, Get builds the Mac edition; we haven’t tested real accounts in it.",
+  snag: "On a Mac, Get builds the Mac edition; we haven’t tested real accounts in it. Elsewhere, Get installs the browser edition, which opens sample mail and .eml or .mbox files only.",
   comparison: "Features",
   tradeoff:
     "**MailCraft’s desktop app looks strongest for handling several inboxes on Linux.** Its makers describe a combined list, rules and Outlook archive imports.\n\nCheck two things before you move a work account. MailCraft can’t open or save attachments from encrypted messages, and it can’t book a meeting room.",
