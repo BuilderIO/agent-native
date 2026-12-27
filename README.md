@@ -16,15 +16,20 @@ Preview the new button. Want a different size? Ask for 2× exports, then keep th
 
 Source editing is in preview on Apple silicon Macs. [Get started with desktop apps](https://www.agent-native.com/docs/desktop/?utm_source=github&utm_medium=referral&utm_content=readme).
 
-## Make an app your own with mods
+## Install mods from others
 
-In T3 Code, [Simple Sidebar](https://www.agent-native.com/apps/mods/simple-sidebar/?utm_source=github&utm_medium=referral&utm_content=readme) keeps each chat on one line. Add [Inbox](https://www.agent-native.com/apps/mods/inbox/?utm_source=github&utm_medium=referral&utm_content=readme) to bring chats that need an answer to the top.
+A mod adds a feature to your copy of an app. You can combine mods, remove them independently, or share a change you made without sharing your whole app.
 
-[<img src="mods/t3/simple-sidebar/assets/preview-1.webp" alt="Simple Sidebar shows one chat per row with a pin and completion status" width="48%">](https://www.agent-native.com/apps/mods/simple-sidebar/?utm_source=github&utm_medium=referral&utm_content=readme) [<img src="mods/t3/agent-inbox/assets/preview-2.webp" alt="Inbox groups chats waiting for a review or an answer" width="48%">](https://www.agent-native.com/apps/mods/inbox/?utm_source=github&utm_medium=referral&utm_content=readme)
+| App | Mod | What changes |
+| --- | --- | --- |
+| FigCraft | [Classic Layout](https://www.agent-native.com/apps/mods/figcraft-classic-tools/?utm_source=github&utm_medium=referral&utm_content=readme) | Move labeled tools above the canvas. |
+| Excalidraw | [Code Window](https://www.agent-native.com/apps/mods/excalidraw-code-window/?utm_source=github&utm_medium=referral&utm_content=readme) | Put editable code right beside your diagram. |
+| T3 Code | [Simple Sidebar](https://www.agent-native.com/apps/mods/simple-sidebar/?utm_source=github&utm_medium=referral&utm_content=readme) | Keep each chat on one line and pin favorites. |
+| T3 Code | [Inbox](https://www.agent-native.com/apps/mods/inbox/?utm_source=github&utm_medium=referral&utm_content=readme) | See which chats need an answer or approval. |
 
-Connect your agent to install either mod. Try both, then remove one and keep the other.
+Made a change worth sharing? Ask your agent to package it. Check the files, then send a ZIP or publish the mod on GitHub.
 
-[See all mods](https://www.agent-native.com/apps/mods/?utm_source=github&utm_medium=referral&utm_content=readme) · [How to install and undo mods](https://www.agent-native.com/docs/mods/?utm_source=github&utm_medium=referral&utm_content=readme#install-a-mod) · [Share your own change](packages/mods/README.md#share-your-changes)
+[See all mods](https://www.agent-native.com/apps/mods/?utm_source=github&utm_medium=referral&utm_content=readme) · [How to install and undo mods](https://www.agent-native.com/docs/mods/?utm_source=github&utm_medium=referral&utm_content=readme#install-a-mod) · [Share a change](packages/mods/README.md#share-your-changes)
 
 ## One agent across your apps
 

@@ -1280,7 +1280,6 @@ const koKR = {
         "OCR Verify에서 포함된 텍스트를 새 스캔 결과와 비교하세요. 청구서 번호는 유지하고 올바른 합계를 선택한 후 변경 사항을 적용하세요.",
       hyperframes:
         "Narration에서 자막을 선택하고 문구를 수정한 다음 녹음본을 선택하세요. 두 녹음본을 모두 들어 보고 새 녹음이 다음 큐 전에 끝나는지 확인하세요. 변경 사항을 적용하면 텍스트와 오디오가 함께 업데이트됩니다.",
-      toolbarDiscussion: "Figma 사용자가 상단 도구 모음을 요청한 이유",
       host: "{{app}}용 모드",
     },
     community: {
@@ -1291,24 +1290,22 @@ const koKR = {
       shelf: "커뮤니티 모드",
       byCreator: "{{creator}} 님",
       revision: "리비전 {{revision}}",
-      basicChecks: "Agent-Native · 기본 검사",
       basicPassedDetail: "기본 검사 통과",
       basicFailed: "기본 검사 실패",
       basicPending: "기본 검사 보류 중",
       basicNotRun: "기본 검사가 실행되지 않음",
-      aiCheck: "Agent-Native · AI 스캔",
       aiPassed: "Agent-Native AI 스캔 통과",
       aiFailed: "Agent-Native AI 스캔에서 문제가 발견됨",
       aiPending: "Agent-Native AI 스캔 보류 중",
-      aiNotRun: "Agent-Native AI 스캔 없음",
-      aiPassedShort: "AI 스캔 통과",
-      aiNotRunShort: "Agent-Native AI 스캔 없음",
+      aiNotRun: "AI 검토를 실행하지 않았습니다.",
       howChecksWork: "검사 작동 방식",
       howChecksBody:
         "검사에서 유해한 코드를 놓칠 수 있습니다. 모드는 앱과 동일한 파일, 계정 및 도구를 사용할 수 있습니다. 삭제해도 이미 수행한 작업은 취소되지 않습니다.",
-      hostWarning: "{{creator}} 님을 신뢰할 때만 설치하세요.",
+      t3Access:
+        "이 모드는 T3 Code의 채팅, 파일 및 에이전트 도구에 접근할 수 있습니다.",
+      hostWarning: "이 모드는 {{app}}과 같은 권한으로 실행됩니다.",
       hostWarningAccess:
-        "{{creator}} 님을 신뢰할 때만 설치하세요. 이 변경은 {{app}}에서 {{access}}를 사용할 수 있습니다.",
+        "이 모드는 {{app}}에서 {{access}}을(를) 사용할 수 있습니다.",
       loading: "커뮤니티 모드를 불러오는 중…",
       loadError:
         "지금은 커뮤니티 모드를 불러올 수 없습니다. 공식 모드는 계속 작동합니다.",
@@ -1318,12 +1315,9 @@ const koKR = {
       share: "링크 복사",
       copied: "링크가 복사되었습니다",
       copyFailed: "주소 표시줄에서 링크를 복사하세요.",
-      get: "Agent-Native에서 가져오기",
-      notInstallable: "아직 설치할 수 없습니다.",
+      inspect: "터미널에서 확인",
       homepage: "제작자 홈페이지",
       source: "소스 보기",
-      creatorProfile: "{{creator}}",
-      instructions: "제작자 설명",
     },
     report: {
       button: "신고",
@@ -1373,7 +1367,7 @@ const koKR = {
     modsShelf: "무료 모드",
     title: "한 사람 한 사람에게 맞춰지는 앱.",
     tagline:
-      "무료 앱(자유롭게 커스터마이즈할 수 있는 오픈소스 앱 포함). AI 에이전트에게 변경을 요청하거나 모드를 설치하세요. Claude 또는 ChatGPT 플랜과 함께 작동합니다.",
+      "내 것으로 만들 수 있는 오픈 소스 앱을 포함한 무료 앱. AI 에이전트에게 바꿀 내용을 말하거나 커뮤니티 모드를 설치하세요. 사용 중인 Claude 또는 ChatGPT 요금제로 작동합니다.",
     demo: "FigCraft에 모드 두 개를 설치하고 Claude에게 텍스트만 편집하는 도구를 요청합니다.",
     appsPageTitle: "대부분 오픈 소스인 무료 앱",
     browseAll: "모든 앱 보기",
@@ -4455,7 +4449,7 @@ const koKR = {
     title: "한 사람 한 사람에게 {{word}} 앱.",
     word: "맞춰지는",
     intro:
-      "무료 오픈소스 앱으로 시작하세요. 에이전트에게 변경을 요청하거나, 모드를 설치하거나, 만든 모드를 공유하세요.",
+      "무료 오픈 소스 앱을 설치하고, 나만의 AI 에이전트나 커뮤니티 모드로 바꿔 보세요.",
     explore: "앱 둘러보기",
     heroVideo: "앱 및 모드와 에이전트 채팅을 나란히 연 Agent-Native Desktop",
     frictionTitle: "내 스타일로 바꾸고 최신 상태로 유지하세요.",
@@ -4488,8 +4482,9 @@ const koKR = {
     changeBody:
       "원하는 내용을 일상적인 말로 설명하세요. 에이전트가 앱에서 바로 변경합니다.",
     changeVideo: "채팅 요청에 따라 에이전트가 {{app}}을 바꾸는 모습",
-    modsTitle: "모드로 기능 추가",
-    modsBody: "다른 사람이 공유한 기능을 써 보고 언제든 제거하세요.",
+    modsTitle: "커뮤니티 모드를 설치하세요",
+    modsBody:
+      "모드는 누군가 만들어 공유한 변경 사항입니다. 클릭 한 번으로 받거나 직접 만든 모드를 공유하세요.",
     browseMods: "모든 모드 보기",
     modVideo: "{{app}}에 커뮤니티 모드를 설치하는 모습",
     agentTitle: "모든 앱에서 하나의 에이전트",

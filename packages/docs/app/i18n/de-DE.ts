@@ -1306,8 +1306,6 @@ const deDE = {
         "Vergleiche in OCR Verify den eingebetteten Text mit einem neuen Scan. Behalte die Rechnungsnummer, wähle den korrigierten Gesamtbetrag und übernimm die Änderungen.",
       hyperframes:
         "Wähle in „Narration“ einen Untertitel aus, bearbeite die Zeile und wähle eine Aufnahme. Hör dir beide Aufnahmen an und prüfe, ob die neue vor dem nächsten Einsatz endet. Übernimm die Änderung, um Text und Ton zusammen zu aktualisieren.",
-      toolbarDiscussion:
-        "Warum sich Figma-Nutzer eine Werkzeugleiste am oberen Rand wünschen",
       host: "Eine Mod für {{app}}",
     },
     community: {
@@ -1318,24 +1316,21 @@ const deDE = {
       shelf: "Community-Mods",
       byCreator: "Von {{creator}}",
       revision: "Revision {{revision}}",
-      basicChecks: "Agent-Native · Grundprüfungen",
       basicPassedDetail: "Grundprüfung bestanden",
       basicFailed: "Grundprüfungen fehlgeschlagen",
       basicPending: "Grundprüfungen ausstehend",
       basicNotRun: "Grundprüfungen nicht ausgeführt",
-      aiCheck: "Agent-Native · KI-Scan",
       aiPassed: "KI-Scan von Agent-Native bestanden",
       aiFailed: "KI-Scan von Agent-Native fand Probleme",
       aiPending: "KI-Scan von Agent-Native ausstehend",
-      aiNotRun: "Kein KI-Scan von Agent-Native",
-      aiPassedShort: "KI-Scan bestanden",
-      aiNotRunShort: "Kein KI-Scan von Agent-Native",
+      aiNotRun: "Keine KI-Prüfung durchgeführt.",
       howChecksWork: "So funktionieren die Prüfungen",
       howChecksBody:
         "Prüfungen können schädlichen Code übersehen. Ein Mod kann dieselben Dateien, Konten und Werkzeuge wie die App nutzen. Entfernen macht frühere Aktionen nicht rückgängig.",
-      hostWarning: "Installiere nur, wenn du {{creator}} vertraust.",
-      hostWarningAccess:
-        "Installiere nur, wenn du {{creator}} vertraust. Diese Änderung kann {{access}} in {{app}} nutzen.",
+      t3Access:
+        "Dieser Mod kann in T3 Code auf deine Chats, Dateien und Agentenwerkzeuge zugreifen.",
+      hostWarning: "Dieser Mod hat die gleichen Zugriffsrechte wie {{app}}.",
+      hostWarningAccess: "Dieser Mod kann in {{app}} auf {{access}} zugreifen.",
       loading: "Community-Mods werden geladen…",
       loadError:
         "Community-Mods werden gerade nicht geladen. Offizielle Mods funktionieren weiterhin.",
@@ -1345,12 +1340,9 @@ const deDE = {
       share: "Link kopieren",
       copied: "Link kopiert",
       copyFailed: "Kopiere den Link aus deiner Adressleiste.",
-      get: "In Agent-Native holen",
-      notInstallable: "Noch nicht installierbar.",
+      inspect: "Im Terminal prüfen",
       homepage: "Homepage des Erstellers",
       source: "Quellcode ansehen",
-      creatorProfile: "{{creator}}",
-      instructions: "Anweisungen des Autors",
     },
     report: {
       button: "Melden",
@@ -1400,7 +1392,7 @@ const deDE = {
     modsShelf: "Kostenlose Mods",
     title: "Apps, die sich jedem Menschen anpassen.",
     tagline:
-      "Kostenlose Apps, darunter Open-Source-Apps, die du dir zu eigen machen kannst. Sag deinem KI-Agenten, was er ändern soll, oder installiere einen Mod. Funktioniert mit deinem Claude- oder ChatGPT-Plan.",
+      "Kostenlose Apps, darunter Open-Source-Apps, die du dir zu eigen machen kannst. Sag deinem KI-Agenten, was er ändern soll, oder installiere Community-Mods. Funktioniert mit deinem Claude- oder ChatGPT-Abo.",
     demo: "Installiere zwei FigCraft-Mods und bitte Claude um ein Werkzeug nur für Text.",
     appsPageTitle: "Kostenlose Apps, die meisten davon Open Source",
     browseAll: "Alle Apps ansehen",
@@ -4566,7 +4558,7 @@ const deDE = {
     title: "Apps, die sich jedem Menschen {{word}}.",
     word: "anpassen",
     intro:
-      "Beginne mit einer kostenlosen Open-Source-App. Bitte deinen Agenten, sie zu ändern, installiere einen Mod oder teile einen, den du gemacht hast.",
+      "Installiere kostenlose Open-Source-Apps und ändere sie mit deinem eigenen KI-Agent oder mit Mods aus der Community.",
     explore: "Apps entdecken",
     heroVideo: "Agent-Native Desktop mit Apps & Mods neben einem Agent-Chat",
     frictionTitle: "Mach die App zu deiner. Halte sie aktuell.",
@@ -4599,8 +4591,9 @@ const deDE = {
     changeBody:
       "Beschreibe einfach, was du möchtest. Dein Agent setzt die Änderung direkt in der App um.",
     changeVideo: "Ein Agent ändert {{app}} auf eine Chat-Anfrage hin",
-    modsTitle: "Füge mit einem Mod eine Funktion hinzu",
-    modsBody: "Probiere eine geteilte Änderung aus. Entferne sie jederzeit.",
+    modsTitle: "Installiere Mods aus der Community",
+    modsBody:
+      "Ein Mod ist eine Änderung, die jemand gemacht und geteilt hat. Hol dir einen mit einem Klick oder teile deinen eigenen.",
     browseMods: "Alle Mods ansehen",
     modVideo: "Ein Community-Mod wird in {{app}} installiert",
     agentTitle: "Ein Agent für alle deine Apps",

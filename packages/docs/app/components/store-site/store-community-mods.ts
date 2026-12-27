@@ -202,10 +202,9 @@ function normalizeItem(raw: unknown): CommunityMod | undefined {
     slugFrom(id);
   if (!slug) return undefined;
   const revision = text(item.revision, 120) ?? "";
-  const sourceUrl =
-    revision && /^[A-Za-z0-9._-]+$/.test(revision)
-      ? `https://github.com/${repo}/tree/${revision}${validPath ? "/" + validPath : ""}`
-      : undefined;
+  const sourceUrl = /^[a-f0-9]{40}$/i.test(revision)
+    ? `https://github.com/${repo}/tree/${revision}${validPath ? "/" + validPath : ""}`
+    : undefined;
   return {
     id,
     slug,
@@ -237,7 +236,14 @@ function normalizeItem(raw: unknown): CommunityMod | undefined {
           })
           .slice(0, 2)
       : [],
-    iconName: iconValue && !assetUrl(iconValue) ? iconValue : undefined,
+    iconName:
+      iconValue &&
+      iconValue.length <= 16 &&
+      /^\p{Extended_Pictographic}[\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u200D]*$/u.test(
+        iconValue,
+      )
+        ? iconValue
+        : undefined,
     icon: assetUrl(iconValue),
     access: stringList(compatibility?.capabilities, 8, 60),
   };

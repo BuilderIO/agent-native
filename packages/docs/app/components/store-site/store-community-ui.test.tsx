@@ -88,7 +88,7 @@ function fixtureMod(
           tags: ["sidebar"],
           screenshots: [png, png + "AAA"],
           extras: {
-            icon: "layout",
+            icon: "📥",
             ...(overrides.featured ? { featured: overrides.featured } : {}),
           },
         },
@@ -128,7 +128,7 @@ function stubFeed(mods: CommunityMod[]) {
         tags: mod.tags,
         screenshots: mod.screenshots,
         extras: {
-          icon: "layout",
+          icon: "📥",
           ...(mod.featured ? { featured: "true" } : {}),
         },
       },
@@ -204,11 +204,25 @@ describe("community mod detail in the shared template", () => {
       "Approval Inbox",
     );
     expect(
-      screen.getByText(/Only install this if you trust Maya/),
+      screen.getByText(
+        /This mod can access your chats, files and agent tools in T3 Code/,
+      ),
     ).toBeTruthy();
     expect(screen.getByText(/Basic checks passed/)).toBeTruthy();
-    expect(screen.getByText(/No Agent-Native AI scan/)).toBeTruthy();
-    expect(screen.getByText(/Not available to install yet/)).toBeTruthy();
+    expect(screen.getByText(/No AI review was run/)).toBeTruthy();
+    expect(
+      screen.getByText(/No AI review was run/).closest("details")?.open,
+    ).toBe(false);
+    const creator = screen.getByRole("link", { name: /By .Maya/ });
+    expect(creator.getAttribute("href")?.toLowerCase()).toBe(
+      "https://github.com/maya",
+    );
+    expect(creator.getAttribute("target")).toBe("_blank");
+    expect(
+      screen
+        .getByRole("link", { name: /Open in Agent-Native/ })
+        .getAttribute("href"),
+    ).toBe("agentnative-app://store/?tab=mods&q=Approval+Inbox");
     const source = screen.getByRole("link", { name: /View source/ });
     expect(source.getAttribute("href")).toBe(
       `https://github.com/maya/agent-native-mods/tree/${"c".repeat(40)}/mods/approval-inbox`,
@@ -247,7 +261,7 @@ describe("community mod detail in the shared template", () => {
       screen.getAllByText(/isn’t available to install right now/).length,
     ).toBeGreaterThan(0);
     expect(screen.queryByRole("button", { name: "Report" })).toBeNull();
-    expect(screen.queryByText(/Only install this if you trust/)).toBeNull();
+    expect(screen.queryByText(/This mod can access/)).toBeNull();
   });
 });
 

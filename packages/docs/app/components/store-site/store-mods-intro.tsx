@@ -112,41 +112,23 @@ export function ModsIntro({
   const path = useStorePath();
   return (
     <div className="grid items-center gap-x-12 gap-y-7 lg:grid-cols-2">
-      <div
-        className={searching ? "contents" : "flex flex-col items-start gap-5"}
-      >
+      <div className="flex flex-col items-start gap-5">
         <h1
           id={modsIntroId}
-          className={
-            searching
-              ? "m-0 text-balance text-[clamp(32px,4vw,56px)] font-medium leading-[1.05] tracking-[-0.04em]"
-              : "m-0 scroll-mt-36 text-balance text-[clamp(42px,5.4vw,76px)] font-medium leading-[1.05] tracking-[-0.04em]"
-          }
+          className="m-0 scroll-mt-36 text-balance text-[clamp(42px,5.4vw,76px)] font-medium leading-[1.05] tracking-[-0.04em]"
         >
-          {searching ? t("store.modsShelf") : t("store.modsWhat.heading")}
+          {t("store.modsWhat.heading")}
         </h1>
-        {!searching && (
-          <p className="m-0 max-w-[44ch] text-pretty text-lg leading-snug text-[var(--b-text-secondary)]">
-            {t("store.modsWhat.intro")}
-          </p>
-        )}
-        <div
-          className={
-            searching
-              ? "w-full max-w-sm lg:justify-self-end"
-              : "w-full max-w-md"
-          }
+        <p className="m-0 max-w-[44ch] text-pretty text-lg leading-snug text-[var(--b-text-secondary)]">
+          {t("store.modsWhat.intro")}
+        </p>
+        <div className="w-full max-w-md">{search}</div>
+        <Link
+          to={path("/docs/mods")}
+          className="text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline"
         >
-          {search}
-        </div>
-        {!searching && (
-          <Link
-            to={path("/docs/mods")}
-            className="text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline"
-          >
-            {t("store.modsWhat.guide")}
-          </Link>
-        )}
+          {t("store.modsWhat.guide")}
+        </Link>
       </div>
       {!searching && <ModExample />}
     </div>

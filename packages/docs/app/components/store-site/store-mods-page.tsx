@@ -60,10 +60,7 @@ export function StoreModsPage() {
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges">
         <GridInner className={storePanel + " gap-10!"}>
-          <ModsIntro
-            search={search}
-            searching={!!term || params.has("origin") || !!category || !!appId}
-          />
+          <ModsIntro search={search} searching={!!term} />
           <div id={browseId} className="scroll-mt-20">
             <ModsBrowser
               term={term}

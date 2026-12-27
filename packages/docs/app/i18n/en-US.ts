@@ -1286,7 +1286,6 @@ const enUS = {
         "In OCR Verify, compare the embedded text with a fresh scan. Keep the original invoice number, select the corrected total and apply the changes together.",
       hyperframes:
         "Select a caption in Narration, edit the line and choose a recording. Listen to both takes and check that the new one fits before the next cue. Apply the change to update the text and audio together.",
-      toolbarDiscussion: "Why Figma users asked for a top toolbar",
       host: "A mod for {{app}}",
     },
     community: {
@@ -1297,24 +1296,21 @@ const enUS = {
       shelf: "Community mods",
       byCreator: "By {{creator}}",
       revision: "Revision {{revision}}",
-      basicChecks: "Agent-Native · Basic checks",
       basicPassedDetail: "Basic checks passed",
       basicFailed: "Basic checks failed",
       basicPending: "Basic checks pending",
       basicNotRun: "Basic checks not run",
-      aiCheck: "Agent-Native · AI scan",
       aiPassed: "Agent-Native AI scan passed",
       aiFailed: "Agent-Native AI scan found problems",
       aiPending: "Agent-Native AI scan pending",
-      aiNotRun: "No Agent-Native AI scan",
-      aiPassedShort: "AI scan passed",
-      aiNotRunShort: "No Agent-Native AI scan",
+      aiNotRun: "No AI review was run.",
       howChecksWork: "How checks work",
       howChecksBody:
         "Checks can miss harmful code. A mod can use the same files, accounts and tools as its app. Removing it cannot undo actions it already took.",
-      hostWarning: "Only install this if you trust {{creator}}.",
-      hostWarningAccess:
-        "Only install this if you trust {{creator}}. This change can use {{access}} in {{app}}.",
+      t3Access:
+        "This mod can access your chats, files and agent tools in T3 Code.",
+      hostWarning: "This mod runs with the same access as {{app}}.",
+      hostWarningAccess: "This mod can use {{access}} in {{app}}.",
       loading: "Loading community mods…",
       loadError:
         "Community mods aren’t loading right now. Official mods still work.",
@@ -1324,12 +1320,9 @@ const enUS = {
       share: "Copy link",
       copied: "Link copied",
       copyFailed: "Copy the link from your address bar.",
-      get: "Get it in Agent-Native",
-      notInstallable: "Not available to install yet.",
+      inspect: "Inspect in the terminal",
       homepage: "Creator homepage",
       source: "View source",
-      creatorProfile: "{{creator}}",
-      instructions: "Author instructions",
     },
     report: {
       button: "Report",
@@ -1379,7 +1372,7 @@ const enUS = {
     modsShelf: "Free mods",
     title: "Apps that adapt to every person.",
     tagline:
-      "Free apps, including open-source apps you can make your own. Tell your AI agent what to change, or install a mod. Works with your Claude or ChatGPT plan.",
+      "Free apps, including open-source apps you can make your own. Tell your AI agent what to change, or install mods from the community. Works with your Claude or ChatGPT plan.",
     demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
     appsPageTitle: "Free Apps, Most of Them Open Source",
     browseAll: "Browse all apps",
@@ -4474,7 +4467,7 @@ const enUS = {
     title: "Apps that {{word}} to every person.",
     word: "adapt",
     intro:
-      "Start with a free, open-source app. Ask your agent to change it, install a mod, or share one you made.",
+      "Install free, open-source apps and change them with your own AI agent, or with mods from the community.",
     explore: "Explore apps",
     heroVideo:
       "Agent-Native Desktop with Apps & Mods open beside an agent chat",
@@ -4507,8 +4500,9 @@ const enUS = {
     changeBody:
       "Describe what you want in plain language. Your agent makes the change right in the app.",
     changeVideo: "An agent changes {{app}} from a chat request",
-    modsTitle: "Add a feature with a mod",
-    modsBody: "Try a change someone shared. Remove it anytime.",
+    modsTitle: "Install mods from the community",
+    modsBody:
+      "A mod is a change someone made and shared. Get one in a click, or share your own.",
     browseMods: "Browse all mods",
     modVideo: "A community mod is installed in {{app}}",
     agentTitle: "One agent across all your apps",

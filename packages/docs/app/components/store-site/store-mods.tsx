@@ -417,19 +417,22 @@ export function ModsBrowser({
   return (
     <section className={"flex flex-col " + (term ? "gap-4" : "gap-10")}>
       <div className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-solid border-[var(--b-border-default)]">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]">
+            {t("store.modsShelf")}
+          </h2>
           <nav
             aria-label={t("store.community.originLabel", {
               defaultValue: "Origin",
             })}
-            className="flex flex-wrap gap-x-6"
+            className="order-last flex w-full flex-wrap gap-x-5 sm:order-none sm:ms-auto sm:w-auto"
           >
             {(["all", "official", "community"] as const).map((value) => (
               <Link
                 key={value}
                 to={originHref(value)}
                 aria-current={origin === value ? "page" : undefined}
-                className="-mb-px border-b-2 border-solid border-transparent py-4 text-base font-medium text-[var(--b-text-secondary)] no-underline hover:text-[var(--b-text-primary)] aria-[current=page]:border-[var(--b-text-primary)] aria-[current=page]:text-[var(--b-text-primary)]"
+                className="border-b-2 border-solid border-transparent py-2 text-sm font-medium text-[var(--b-text-secondary)] no-underline hover:text-[var(--b-text-primary)] aria-[current=page]:border-[var(--b-text-primary)] aria-[current=page]:text-[var(--b-text-primary)]"
               >
                 {value === "all"
                   ? t("store.community.all", { defaultValue: "All" })
@@ -443,9 +446,7 @@ export function ModsBrowser({
               </Link>
             ))}
           </nav>
-          <div className="pb-2 sm:pb-0">
-            <ModAppFilter appId={appId} onSelect={setAppId} />
-          </div>
+          <ModAppFilter appId={appId} onSelect={setAppId} />
         </div>
         {filters && (origin !== "community" || category) && (
           <div className="w-full min-w-0">{filters}</div>

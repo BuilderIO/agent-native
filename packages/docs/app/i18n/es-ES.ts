@@ -1303,8 +1303,6 @@ const esES = {
         "En OCR Verify, compara el texto incrustado con un nuevo escaneo. Conserva el número de factura, selecciona el total corregido y aplica los cambios.",
       hyperframes:
         "En «Narration», selecciona un subtítulo, edita la línea y elige una grabación. Escucha ambas tomas y comprueba que la nueva termine antes de la siguiente entrada. Aplica el cambio para actualizar el texto y el audio a la vez.",
-      toolbarDiscussion:
-        "Por qué los usuarios de Figma piden una barra de herramientas en la parte superior",
       host: "Un mod para {{app}}",
     },
     community: {
@@ -1315,24 +1313,21 @@ const esES = {
       shelf: "Mods de la comunidad",
       byCreator: "Por {{creator}}",
       revision: "Revisión {{revision}}",
-      basicChecks: "Agent-Native · Comprobaciones básicas",
       basicPassedDetail: "Comprobaciones básicas superadas",
       basicFailed: "Las comprobaciones básicas fallaron",
       basicPending: "Comprobaciones básicas pendientes",
       basicNotRun: "Comprobaciones básicas no ejecutadas",
-      aiCheck: "Agent-Native · Escaneo con IA",
       aiPassed: "El escaneo con IA de Agent-Native se superó",
       aiFailed: "El escaneo con IA de Agent-Native encontró problemas",
       aiPending: "Escaneo con IA de Agent-Native pendiente",
-      aiNotRun: "Sin escaneo con IA de Agent-Native",
-      aiPassedShort: "Escaneo con IA superado",
-      aiNotRunShort: "Sin escaneo con IA de Agent-Native",
+      aiNotRun: "No se ha revisado con IA.",
       howChecksWork: "Cómo funcionan las comprobaciones",
       howChecksBody:
         "Los controles pueden pasar por alto código malicioso. Un mod puede usar los mismos archivos, cuentas y herramientas que la aplicación. Eliminarlo no deshace las acciones que ya realizó.",
-      hostWarning: "Instálalo solo si confías en {{creator}}.",
-      hostWarningAccess:
-        "Instálalo solo si confías en {{creator}}. Este cambio puede usar {{access}} en {{app}}.",
+      t3Access:
+        "Este mod puede acceder a tus chats, archivos y herramientas de agente en T3 Code.",
+      hostWarning: "Este mod tiene los mismos permisos que {{app}}.",
+      hostWarningAccess: "Este mod puede usar {{access}} en {{app}}.",
       loading: "Cargando mods de la comunidad…",
       loadError:
         "Los mods de la comunidad no se están cargando ahora. Los mods oficiales siguen funcionando.",
@@ -1342,12 +1337,9 @@ const esES = {
       share: "Copiar enlace",
       copied: "Enlace copiado",
       copyFailed: "Copia el enlace desde la barra de direcciones.",
-      get: "Obtenerlo en Agent-Native",
-      notInstallable: "Aún no se puede instalar.",
+      inspect: "Revisar en la terminal",
       homepage: "Página del creador",
       source: "Ver código fuente",
-      creatorProfile: "{{creator}}",
-      instructions: "Instrucciones del autor",
     },
     report: {
       button: "Informar",
@@ -1397,7 +1389,7 @@ const esES = {
     modsShelf: "Mods gratis",
     title: "Apps que se adaptan a cada persona.",
     tagline:
-      "Apps gratuitas, incluidas apps de código abierto que puedes hacer tuyas. Dile a tu agente de IA qué cambiar, o instala un mod. Funciona con tu plan de Claude o ChatGPT.",
+      "Apps gratuitas, incluidas apps de código abierto que puedes hacer tuyas. Dile a tu agente de IA qué cambiar o instala mods de la comunidad. Funciona con tu plan de Claude o ChatGPT.",
     demo: "Instala dos mods en FigCraft y pide a Claude una herramienta para editar solo el texto.",
     appsPageTitle: "Apps gratuitas, la mayoría de código abierto",
     browseAll: "Ver todas las aplicaciones",
@@ -4550,7 +4542,7 @@ const esES = {
     title: "Apps que se {{word}} a cada persona.",
     word: "adaptan",
     intro:
-      "Empieza con una app gratuita y de código abierto. Pide a tu agente que la cambie, instala un mod o comparte uno que hayas creado.",
+      "Instala apps gratuitas y de código abierto, y cámbialas con tu propio agente de IA o con mods de la comunidad.",
     explore: "Explorar apps",
     heroVideo:
       "Agent-Native Desktop con Apps y mods abierto junto a un chat con el agente",
@@ -4584,8 +4576,9 @@ const esES = {
     changeBody:
       "Describe lo que quieres con tus propias palabras. Tu agente hace el cambio en la propia app.",
     changeVideo: "Un agente cambia {{app}} a partir de una petición en el chat",
-    modsTitle: "Añade una función con un mod",
-    modsBody: "Prueba un cambio compartido y quítalo cuando quieras.",
+    modsTitle: "Instala mods de la comunidad",
+    modsBody:
+      "Un mod es un cambio que alguien hizo y compartió. Consíguelo con un clic o comparte el tuyo.",
     browseMods: "Ver todos los mods",
     modVideo: "Se instala un mod de la comunidad en {{app}}",
     agentTitle: "Un agente para todas tus apps",

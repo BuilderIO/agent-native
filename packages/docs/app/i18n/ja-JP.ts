@@ -1283,7 +1283,6 @@ const jaJP = {
         "OCR Verify で埋め込みテキストと新しいスキャン結果を比較します。請求書番号はそのままにし、修正した合計金額を選んで変更を適用します。",
       hyperframes:
         "「Narration」で字幕を選び、その行を編集してから録音を選びます。両方のテイクを聴き、新しいテイクが次のキューまでに収まるか確認します。変更を適用すると、テキストと音声が同時に更新されます。",
-      toolbarDiscussion: "Figma ユーザーが上部ツールバーを望む理由",
       host: "{{app}} 用の Mod",
     },
     community: {
@@ -1294,25 +1293,21 @@ const jaJP = {
       shelf: "コミュニティ Mod",
       byCreator: "{{creator}} さん",
       revision: "リビジョン {{revision}}",
-      basicChecks: "Agent-Native · 基本チェック",
       basicPassedDetail: "基本チェックに合格",
       basicFailed: "基本チェックに失敗しました",
       basicPending: "基本チェック保留中",
       basicNotRun: "基本チェック未実行",
-      aiCheck: "Agent-Native · AI スキャン",
       aiPassed: "Agent-Native AI スキャンに合格",
       aiFailed: "Agent-Native AI スキャンで問題が見つかりました",
       aiPending: "Agent-Native AI スキャン保留中",
-      aiNotRun: "Agent-Native AI スキャンなし",
-      aiPassedShort: "AI スキャン合格",
-      aiNotRunShort: "Agent-Native AI スキャンなし",
+      aiNotRun: "AI による確認は行われていません。",
       howChecksWork: "チェックの仕組み",
       howChecksBody:
         "チェックで有害なコードを見落とす場合があります。Mod はアプリと同じファイル、アカウント、ツールを使用できます。削除しても実行済みの操作は元に戻りません。",
-      hostWarning:
-        "{{creator}} さんを信頼できる場合のみインストールしてください。",
-      hostWarningAccess:
-        "{{creator}} さんを信頼できる場合のみインストールしてください。この変更は {{app}} で {{access}} を使用できます。",
+      t3Access:
+        "この Mod は T3 Code のチャット、ファイル、エージェントツールにアクセスできます。",
+      hostWarning: "この Mod は {{app}} と同じアクセス権で動作します。",
+      hostWarningAccess: "この Mod は {{app}} で {{access}} を使用できます。",
       loading: "コミュニティ Mod を読み込み中…",
       loadError:
         "現在コミュニティ Mod を読み込めません。公式 Mod は引き続き利用できます。",
@@ -1322,12 +1317,9 @@ const jaJP = {
       share: "リンクをコピー",
       copied: "リンクをコピーしました",
       copyFailed: "アドレスバーからリンクをコピーしてください。",
-      get: "Agent-Native で入手",
-      notInstallable: "まだインストールできません。",
+      inspect: "ターミナルで確認",
       homepage: "作成者のホームページ",
       source: "ソースを表示",
-      creatorProfile: "{{creator}}",
-      instructions: "作者の手順",
     },
     report: {
       button: "報告",
@@ -1377,7 +1369,7 @@ const jaJP = {
     modsShelf: "無料のMod",
     title: "一人ひとりに合わせて変わるアプリ。",
     tagline:
-      "無料アプリ（自分らしくカスタマイズできるオープンソースアプリを含みます）。AI エージェントに変更したいことを伝えたり、Mod をインストールしたりできます。お使いの Claude または ChatGPT プランで動作します。",
+      "無料アプリをそろえました。自分仕様にできるオープンソースアプリもあります。AI エージェントに変更を頼むか、コミュニティの Mod を入れるだけ。お使いの Claude または ChatGPT のプランで使えます。",
     demo: "FigCraft に Mod を2つ入れ、Claude に文字だけを編集するツールを頼みます。",
     appsPageTitle: "無料アプリ（大半がオープンソース）",
     browseAll: "すべてのアプリを見る",
@@ -4493,7 +4485,7 @@ const jaJP = {
     title: "一人ひとりに{{word}}アプリ。",
     word: "合わせて変わる",
     intro:
-      "無料のオープンソースアプリから始めましょう。エージェントに変更を依頼したり、Mod をインストールしたり、自分が作った Mod を共有したりできます。",
+      "無料のオープンソースアプリをインストールして、自分の AI エージェントやコミュニティの Mod で変えられます。",
     explore: "アプリを見る",
     heroVideo:
       "「アプリと Mod」とエージェントのチャットを並べて開いた Agent-Native Desktop",
@@ -4526,8 +4518,9 @@ const jaJP = {
     changeBody:
       "やりたいことを自分の言葉で伝えると、エージェントがアプリを直接変更します。",
     changeVideo: "チャットの依頼を受けてエージェントが {{app}} を変更する様子",
-    modsTitle: "Mod で機能を追加",
-    modsBody: "誰かが共有した変更を試して、いつでも取り外せます。",
+    modsTitle: "コミュニティの Mod をインストール",
+    modsBody:
+      "Mod は、誰かが作って共有した変更です。ワンクリックで入手でき、自分の Mod を共有することもできます。",
     browseMods: "すべての Mod を見る",
     modVideo: "{{app}} にコミュニティの Mod をインストールする様子",
     agentTitle: "ひとつのエージェントで、すべてのアプリを",

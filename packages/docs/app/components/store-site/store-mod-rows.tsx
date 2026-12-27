@@ -45,7 +45,7 @@ export function useAppName() {
     id === "t3" ? (t3?.name ?? "T3 Code") : copy.appName(id);
 }
 
-export function AppBadge({ app, size }: { app: ModAppId; size: number }) {
+export function AppBadge({ app, size }: { app: string; size: number }) {
   if (app === "hyperframes")
     return (
       <img
@@ -109,7 +109,7 @@ export interface ModListing {
   href: string;
   icon: ReactNode;
   image?: string | undefined;
-  framed?: boolean;
+
   video?: StoreClip | undefined;
   dimensions?: { width: number; height: number } | undefined;
 }
@@ -128,9 +128,21 @@ export function CommunityModIcon({
       data-host-badge=""
       className="absolute -end-1 -bottom-1 rounded-[26%] bg-[var(--b-bg-page)] p-0.5"
     >
-      <AppBadge app={mod.app as ModAppId} size={Math.round(size * 0.42)} />
+      <AppBadge app={mod.app} size={Math.round(size * 0.42)} />
     </span>
   );
+  if (mod.iconName) {
+    return (
+      <span
+        className="relative grid shrink-0 place-items-center rounded-[22%] bg-[var(--b-bg-raised)] ring-1 ring-[var(--b-border-subtle)]"
+        style={{ width: size, height: size, fontSize: Math.round(size * 0.6) }}
+        aria-hidden="true"
+      >
+        {mod.iconName}
+        {showHost && badge}
+      </span>
+    );
+  }
   if (mod.icon) {
     return (
       <span className="relative shrink-0" style={{ width: size, height: size }}>
@@ -147,7 +159,7 @@ export function CommunityModIcon({
       </span>
     );
   }
-  return <AppBadge app={mod.app as ModAppId} size={size} />;
+  return <AppBadge app={mod.app} size={size} />;
 }
 
 type Translate = ReturnType<typeof useT>;
@@ -176,7 +188,6 @@ export function communityModListing(
     href: path(communityModPath(mod)),
     icon: <CommunityModIcon mod={mod} />,
     image: mod.screenshots[0],
-    framed: true,
   };
 }
 
@@ -189,9 +200,8 @@ function ListingCard({ listing }: { listing: ModListing }) {
       summary={listing.summary}
       note={listing.suffix ? { text: listing.suffix } : undefined}
       action={t("store.viewDetails")}
-      icon={listing.framed ? undefined : listing.icon}
+      icon={listing.icon}
       image={listing.image}
-      framed={listing.framed ?? false}
       video={listing.video}
       {...(listing.dimensions ? { dimensions: listing.dimensions } : {})}
     />
@@ -207,7 +217,7 @@ function ModTile({ mod, summary }: { mod: Mod; summary?: string | undefined }) {
     key: mod.id,
     app: mod.app,
     name,
-    summary: summary ?? copy.summary(mod.id),
+    summary: stripHighlights(summary ?? copy.summary(mod.id)),
     suffix: withdrawnMods.has(mod.id)
       ? t("store.modDetail.unavailable", { name })
       : isLinuxOnly(mod.app)

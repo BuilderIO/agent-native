@@ -8,6 +8,7 @@ import { copyText } from "../website-redesign/ds/clipboard";
 import { DesktopLinkDialog } from "./desktop-link";
 import { pictureCredit } from "./guides/picture-credits";
 import { fullModCredits } from "./guides/works";
+import { TerminalInstall } from "./store-command";
 import {
   isInstallableCommunityMod,
   isListableCommunityMod,
@@ -147,38 +148,40 @@ const isSupportedCommunityHost = (appId: string) =>
 function CommunityGet({ mod }: { mod: CommunityMod }) {
   const t = useT();
   const mobile = useMobileDevice();
-  if (!isInstallableCommunityMod(mod, isSupportedCommunityHost)) {
-    return (
-      <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-        {t("store.community.notInstallable", {
-          defaultValue: "Not available to install yet.",
-        })}
-      </p>
-    );
-  }
-  const label = t("store.community.get", {
-    defaultValue: "Get it in Agent-Native",
-  });
-  if (mobile) {
-    return <DesktopLinkDialog hash={"#store=mod/" + mod.slug} label={label} />;
-  }
+  const available = isInstallableCommunityMod(mod, isSupportedCommunityHost);
+  const label = available
+    ? t("store.modDetail.get")
+    : t("store.openInAgentNative");
+  // Community listings aren't in Desktop's built-in slug map. Open search only.
+  const query = new URLSearchParams({ tab: "mods", q: mod.name });
+  const desktop = "agentnative-app://store/?" + query;
   return (
-    <a
-      href={"agentnative-app://store/mod/" + mod.slug}
-      className={buttonClassName({
-        variant: "cta",
-        className: "max-w-full whitespace-normal! text-center",
-      })}
-    >
-      {label}
-    </a>
+    <div className="flex max-w-full items-center gap-1">
+      {mod.path && mod.sourceUrl && (
+        <TerminalInstall
+          beside
+          command={
+            "npx an-mod@latest add " +
+            mod.sourceUrl +
+            (available ? "" : " --plan")
+          }
+          label={available ? undefined : t("store.community.inspect")}
+        />
+      )}
+      {mobile ? (
+        <DesktopLinkDialog hash={"#store=app/" + mod.app} label={label} />
+      ) : (
+        <a href={desktop} className={buttonClassName({ variant: "cta" })}>
+          {label}
+        </a>
+      )}
+    </div>
   );
 }
 
 function CommunityModDetailBody({ mod }: { mod: CommunityMod }) {
   const t = useT();
   const listed = isListableCommunityMod(mod, isSupportedCommunityHost);
-  const available = isInstallableCommunityMod(mod, isSupportedCommunityHost);
   const frames = mod.screenshots.map((src) => ({
     src,
     alt: mod.name,
@@ -186,49 +189,46 @@ function CommunityModDetailBody({ mod }: { mod: CommunityMod }) {
   const first = frames.at(0);
   const second = frames.at(1);
   const detailsSection = (
-    <section className="flex w-full min-w-0 max-w-[68ch] flex-col gap-4">
+    <section className="flex min-w-0 max-w-[68ch] flex-col items-start gap-3">
+      <p className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)] wrap-anywhere">
+        {mod.summary}
+      </p>
+      {mod.instructions && mod.instructions !== mod.summary && (
+        <p className="m-0 whitespace-pre-line text-base leading-relaxed text-[var(--b-text-secondary)] wrap-anywhere">
+          {mod.instructions}
+        </p>
+      )}
       {listed && (
-        <>
-          <div className="flex flex-wrap items-center gap-2">
-            {available && <CommunityGet mod={mod} />}
+        <div className="mt-2 flex w-full flex-col gap-2 border-t border-solid border-[var(--b-border-subtle)] pt-4 text-sm text-[var(--b-text-secondary)]">
+          <CommunityHostWarning mod={mod} />
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <CommunityChecks mod={mod} />
+            <ReportCommunityMod mod={mod} />
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
             {mod.sourceUrl && (
               <a
                 href={mod.sourceUrl}
                 target="_blank"
                 rel="noreferrer"
-                className={buttonClassName({
-                  variant: available ? "secondary" : "cta",
-                })}
+                className="inline-flex items-center gap-1 hover:underline"
               >
-                {t("store.community.source", { defaultValue: "View source" })}
-                <IconArrowUpRight size={16} aria-hidden />
+                {t("store.community.source")}
+                <IconArrowUpRight size={14} aria-hidden />
+              </a>
+            )}
+            {mod.homepage && (
+              <a
+                href={mod.homepage}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:underline"
+              >
+                {t("store.community.homepage")}
               </a>
             )}
             <ShareCommunityMod slug={mod.slug} />
           </div>
-          {!available && <CommunityGet mod={mod} />}
-          <div className="border-t border-solid border-[var(--b-border-default)] pt-5">
-            <CommunityHostWarning mod={mod} />
-          </div>
-        </>
-      )}
-      <CommunityChecks mod={mod} />
-      {listed && (
-        <div className="flex flex-wrap items-center gap-5 border-t border-solid border-[var(--b-border-default)] pt-4 text-sm text-[var(--b-text-secondary)]">
-          {mod.homepage && (
-            <a
-              className="inline-flex items-center gap-1 text-inherit hover:underline"
-              href={mod.homepage}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t("store.community.homepage", {
-                defaultValue: "Creator homepage",
-              })}
-              <IconArrowUpRight size={14} aria-hidden />
-            </a>
-          )}
-          {mod.revision && <ReportCommunityMod mod={mod} />}
         </div>
       )}
     </section>
@@ -245,14 +245,14 @@ function CommunityModDetailBody({ mod }: { mod: CommunityMod }) {
         return (
           <a
             href={frame.src}
-            className="store-image-stage aspect-[8/5] cursor-zoom-in rounded-xl"
+            className="relative block min-w-0 cursor-zoom-in rounded-xl"
           >
             <img
               src={frame.src}
               alt={frame.alt}
               loading="lazy"
               decoding="async"
-              className="store-framed-image"
+              className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
             />
           </a>
         );
@@ -266,16 +266,11 @@ function CommunityModDetailBody({ mod }: { mod: CommunityMod }) {
         name={mod.name}
         host={<CommunityHostLink mod={mod} />}
         originLine={<CommunityOrigin mod={mod} />}
-        actions={null}
+        actions={listed && <CommunityGet mod={mod} />}
       />
       {!listed && (
         <p className="m-0 max-w-[68ch] text-lg leading-relaxed">
           {t("store.modDetail.unavailable", { name: mod.name })}
-        </p>
-      )}
-      {mod.summary && (
-        <p className="m-0 max-w-[68ch] text-lg leading-relaxed text-[var(--b-text-secondary)]">
-          <Highlights text={mod.summary} />
         </p>
       )}
       {media ? (
@@ -507,6 +502,8 @@ function OfficialModDetail({
               {detail.discussion && (
                 <a
                   href={detail.discussion.url}
+                  target="_blank"
+                  rel="noreferrer"
                   className="text-sm underline underline-offset-4"
                 >
                   {t(`store.modGuides.${detail.id}.link`, {
@@ -842,14 +839,6 @@ function ModComparison({
             defaultValue: detail.workflow,
           })}
         />
-      )}
-      {detail.discussion && (
-        <a
-          href={detail.discussion.url}
-          className="mt-3 block text-sm text-[var(--b-text-primary)] underline underline-offset-4"
-        >
-          {t(`store.modDetail.${detail.discussion.key}`)}
-        </a>
       )}
     </div>
   );

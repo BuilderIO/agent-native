@@ -61,21 +61,28 @@
   }
 }
 
-/* User screenshots can be a single control or a whole window. Keep their
-   aspect ratio and frame them at a readable size in both views. */
-.store-image-stage {
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--b-text-primary) 6%, var(--b-bg-page));
+.store-review-list .store-hero {
+  margin-bottom: 8px;
 }
-.store-framed-image {
-  width: 78%;
-  height: auto;
-  max-height: 80%;
-  object-fit: contain;
-  border-radius: 10px;
-  box-shadow:
-    0 8px 24px rgb(0 0 0 / 9%),
-    0 1px 4px rgb(0 0 0 / 6%);
+@container (width >= 480px) {
+  .store-review-list .store-hero-picture {
+    width: 44%;
+  }
+}
+.store-review-list .group:has(.store-review-row) + .group {
+  border-top: 1px solid var(--b-border-subtle);
+  border-radius: 0;
+}
+@container (width < 600px) {
+  .store-review-row > div:first-child {
+    align-items: start;
+    gap: 12px;
+  }
+  .store-review-row > div:first-child > img {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .store-review-row [data-card-action] {
+    display: none;
+  }
 }
