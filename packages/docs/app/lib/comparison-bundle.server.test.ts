@@ -107,13 +107,15 @@ it("keeps every English speed grade on each translated review with current notes
       assert(result);
       for (const key of ["score", "originalScores"] as const) {
         const label = locale + "/" + review.id + "/" + key;
-        expect(result[key].performance, label).toBe(english[key].performance);
+        expect({ [label]: result[key].performance }).toEqual({
+          [label]: english[key].performance,
+        });
         const source = english[key];
         if (!("performanceNote" in source) || !source.performanceNote) continue;
         const row = result[key];
         const note = "performanceNote" in row ? row.performanceNote : undefined;
-        expect(note, label).toBeTruthy();
-        expect(note, label).not.toBe(source.performanceNote);
+        expect(note).toBeTruthy();
+        expect(note).not.toBe(source.performanceNote);
       }
     }
   }
