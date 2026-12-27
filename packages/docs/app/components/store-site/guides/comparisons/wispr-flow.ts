@@ -1,8 +1,10 @@
+import { dictationTrial } from "../dictation-performance";
 import type { GuideData } from "./types";
 
 // i18n-copy-ignore: i18n-raw-literal-disable-file for English source translated by the guide loader.
 export const wisprFlow: GuideData = {
   slug: "wispr-flow",
+  trial: dictationTrial,
   grid: {
     apps: ["Wispr Flow", "Hex", "Handy", "OpenWhispr"],
     rows: [
