@@ -161,7 +161,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Cut quiet gaps out of a recording while keeping each remaining clip at its original position on the timeline.",
     heading: "Keep the start of a vocal phrase", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Play the result with the rest of your mix right after applying. If a soft consonant got clipped or an edit clicks, Undo restores the original region in one step so you can retry with a gentler cut without re-recording.",
+      "A lower Threshold keeps quiet sounds at the start of a word. Fade softens the cut between sound and silence.",
   },
   "photocraft-smooth-brush": {
     intro:
@@ -175,7 +175,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Check fringes previews a cutout on dark and light mattes and outlines edge halos, so you can inspect them before clicking OK.",
     heading: "Trim a halo you want gone", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Use Next to find a light halo and trim the edge with the − brush. If you remove too much, switch to + and paint it back.",
+      "Next jumps to a halo. The − brush trims the edge and the + brush paints it back.",
   },
   "svgedit-merge-shades": {
     intro:
@@ -318,7 +318,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   "vscode-peel-stack": {
     heading: "Go through a branch one commit at a time", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "In your project folder, run Git: Peel the Stack on main..HEAD to turn each commit along first-parent history into a layer, then click any commit to inspect it on its own.",
+      "With main..HEAD, each commit along the first-parent history becomes a layer. Click a commit to see just its changes.",
   },
   "squoosh-crop-freely": {
     intro:
