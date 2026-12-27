@@ -378,8 +378,7 @@ export const gridcraft: AppGuide = {
   notes: {
     "print-sheet":
       "Excel lets you choose the area, orientation and scale. In Chrome, GridCraft printed a selected area in landscape and fit a sheet on one page. In Agent-Native Desktop, pressing Print did nothing.",
-    csv:
-      "Both open CSV files in editable columns. GridCraft guesses the separator and text encoding, so check that the columns and characters look right.",
+    csv: "Both open CSV files in editable columns. GridCraft guesses the separator and text encoding, so check that the columns and characters look right.",
     tables:
       "Both can add a total row. In GridCraft, typing directly below a table didn’t extend it to include the new row.",
     "split-column":
