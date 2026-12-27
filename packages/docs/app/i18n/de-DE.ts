@@ -697,7 +697,8 @@ const deDE = {
     },
     listing: {
       meetily: {
-        overview: "Meetily Community erfordert einen Apple silicon Mac. Wenn Sie auf Get klicken, fragt Desktop vor dem Download der App (48.1 MB) von Zackriya Solutions und fünf Modelldateien (3.41 GB insgesamt) von Hugging Face. Parakeet transkribiert Aufnahmen und Qwen erstellt Zusammenfassungen auf Ihrem Mac.\n\nFür eine Aufnahme in Downloads oder auf dem Desktop öffne zuerst Meetily. Wähle in Agent-Native “Copy recording to Meetily” aus und importiere dann die Kopie in Meetily.\n\nPrüfen Sie Namen und Fristen anhand des Transkripts, bevor Sie Ihre Notizen teilen. Die Bilder zeigen die Linux-Edition.",
+        overview:
+          "Meetily Community erfordert einen Apple silicon Mac. Wenn Sie auf Get klicken, fragt Desktop vor dem Download der App (48.1 MB) von Zackriya Solutions und fünf Modelldateien (3.41 GB insgesamt) von Hugging Face. Parakeet transkribiert Aufnahmen und Qwen erstellt Zusammenfassungen auf Ihrem Mac.\n\nFür eine Aufnahme in Downloads oder auf dem Desktop öffne zuerst Meetily. Wähle in Agent-Native “Copy recording to Meetily” aus und importiere dann die Kopie in Meetily.\n\nPrüfen Sie Namen und Fristen anhand des Transkripts, bevor Sie Ihre Notizen teilen. Die Bilder zeigen die Linux-Edition.",
         features: {
           "0": "Besprechungsaufnahmen transkribieren",
           "1": "Im Transkript suchen",
@@ -1362,7 +1363,8 @@ const deDE = {
     scrollMod: "Scrollleisten leichter greifen.",
     craftTagline: "Open-Source-Alternative zu {{product}}",
     summaries: {
-      meetily: "Verwandeln Sie eine Besprechungsaufnahme in ein Transkript und eine Zusammenfassung.",
+      meetily:
+        "Verwandeln Sie eine Besprechungsaufnahme in ein Transkript und eine Zusammenfassung.",
       hex: "Sprache offline mit Hex in Text umwandeln.",
       opendesign: "Hefte Feedback an einzelne Teile eines Prototyps.",
       pireel:
