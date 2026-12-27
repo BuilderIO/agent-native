@@ -34,7 +34,12 @@ export const materialcraft: AppGuide = {
     height: 1350,
     alt: "Connected blocks and a glazed green tile on a rounded cube in MaterialCraft on Mac",
   },
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/materialcraft/stone-wall-materialcraft.webp",
+      alt: "Stone wall on a cylinder and in a flat preview beside the graph, with Stones across set to 11, Surface grain to 0.55 and Gap width to 2.50",
+    },
+  ],
   headline: "Will MaterialCraft feel familiar after Designer?",
   body: "**You still connect blocks to build a material and see the result on a model.** You can turn a setting into a slider, but you can’t send those controls to Painter as an SBSAR file.",
   result:

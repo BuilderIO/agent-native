@@ -34,6 +34,7 @@ export const texturecraft: AppGuide = {
     height: 1000,
     alt: "A cream 1970s portable TV with a crayon flower on its side in TextureCraft, with materials on the left, the flat texture beside the model, and layers on the right",
   },
+  hideOriginalGallery: true,
   slides: [
     {
       src: "/store-preview/guides/substance-3d-painter/camera-texturecraft.webp",
