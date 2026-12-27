@@ -213,8 +213,8 @@ export const granolaAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "bad",
-            text: "Easily fix misheard technical terms or names directly in the app.",
-            emphasis: "fix misheard technical terms or names",
+            text: "The lack of direct editing here is holding me back",
+            emphasis: "holding me back",
             source: "Feature request on GitHub, March 2026",
             url: "https://github.com/Zackriya-Solutions/meetily/issues/377",
           },
