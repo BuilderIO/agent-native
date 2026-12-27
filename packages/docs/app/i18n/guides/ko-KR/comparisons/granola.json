@@ -458,8 +458,8 @@
       "t": "Meetily와 Yogurt는 여러분을 위해 써 주는 모델을 다운로드합니다. Anarlog에서는 Ollama나 LM Studio 같은 별도 프로그램을 설정하거나 지원되는 Mac에서 Apple Intelligence를 사용하세요. Granola 요약은 온라인으로 써집니다."
     },
     "cmp:granola:row:fix-transcript.note": {
-      "h": "f5d630d2e94f",
-      "t": "Anarlog에서는 녹음을 중지하고 녹취록 위의 연필을 선택하세요. 저희 교정과 Jon의 이름이 재시작 후에도 남아 있었습니다. Yogurt나 Meetily에서는 이를 할 방법을 찾지 못했는데, Meetily 사용자는 March 2026부터 이를 요청해 왔습니다. Granola 도움말 페이지는 녹취록 일부를 복사하거나 삭제할 수 있다고 하지만 단어 하나를 바꾸는 것에 대해서는 언급하지 않습니다."
+      "h": "6946361e504a",
+      "t": "Anarlog에서는 녹음을 중지하고 녹취록 위의 연필을 선택하세요. 저희 교정과 Jon의 이름이 재시작 후에도 남아 있었습니다. Yogurt나 Meetily에서는 이를 할 방법을 찾지 못했는데, Meetily 사용자는 March 2026부터 이를 요청해 왔습니다. Mac용 Granola 7.971.5에서는 선택한 단어 위에 입력해도 바뀌지 않았고, 녹취록을 편집하는 기능도 찾지 못했습니다."
     },
     "cmp:granola:row:edit-summary.note": {
       "h": "2e070d07d584",

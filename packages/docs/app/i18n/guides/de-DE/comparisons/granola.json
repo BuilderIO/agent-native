@@ -458,8 +458,8 @@
       "t": "Meetily und Yogurt laden ein Modell herunter, das sie für Sie schreibt. Für Anarlog richten Sie ein separates Programm wie Ollama oder LM Studio ein oder nutzen Apple Intelligence auf einem unterstützten Mac. Granolas Zusammenfassungen werden online geschrieben."
     },
     "cmp:granola:row:fix-transcript.note": {
-      "h": "f5d630d2e94f",
-      "t": "Halten Sie in Anarlog die Aufnahme an und wählen Sie den Bleistift über dem Transkript. Unsere Korrektur und Jons Name waren nach einem Neustart noch da. Wir fanden keinen Weg, dies in Yogurt oder Meetily zu tun, deren Nutzer seit March 2026 danach gefragt haben. Die Hilfe-Seite von Granola sagt, Sie können Teile eines Transkripts kopieren oder löschen, erwähnt aber nicht, ein Wort zu ändern."
+      "h": "6946361e504a",
+      "t": "Halten Sie in Anarlog die Aufnahme an und wählen Sie den Bleistift über dem Transkript. Unsere Korrektur und Jons Name waren nach einem Neustart noch da. Wir fanden keinen Weg, dies in Yogurt oder Meetily zu tun, deren Nutzer seit March 2026 danach gefragt haben. In Granola für Mac 7.971.5 blieb ein markiertes Wort beim Überschreiben unverändert, und wir fanden keine Funktion zum Bearbeiten des Transkripts."
     },
     "cmp:granola:row:edit-summary.note": {
       "h": "2e070d07d584",
