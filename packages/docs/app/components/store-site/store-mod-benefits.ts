@@ -642,13 +642,14 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Choose Event → Strum chords in the MIDI editor. Choose Apply strum to commit the change or press Escape to cancel.",
   },
   "notecraft-show-backlinks": {
-    intro: "**See where you’ve mentioned a page** elsewhere in your notebooks.",
+    intro:
+      "See **which notes link to the current page** across your open notebooks.",
     points: [
-      "Read the referring paragraph to see why you linked to the page, then jump back to that paragraph.",
-      "The list covers local links across open notebooks and leaves out web links.",
+      "Read a preview of each paragraph in the side panel. Select one to open the source page at that paragraph.",
+      "NoteCraft lists local links only. It skips web links and plain mentions of a page title.",
     ],
     howTo:
-      "Right-click a page in the notebook tree or a paragraph on the canvas and choose Show backlinks.",
+      "Right-click a page in the notebook tree or a paragraph on the page and choose Show backlinks.",
   },
   "notecraft-find-broken-links": {
     intro:
