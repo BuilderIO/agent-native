@@ -1,3 +1,4 @@
+import { clipsTimedComment } from "../clips";
 import { videoPerformance } from "../loom-video";
 import type { AppGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -152,7 +153,7 @@ export const clips: AppGuide = {
     record:
       "Clips can show your webcam picture over the screen you’re recording.",
     comments:
-      "In both apps you can leave a comment at a particular moment in the video. We didn’t try commenting.",
+      "In both apps you can leave a comment at a particular moment in the video. Clicking a comment’s timestamp in Clips jumps straight to that frame.",
     viewers: "Clips counts views by AI apps separately from views by people.",
     linux:
       "Loom has a Chrome extension but no Linux app. On Linux, Clips records your microphone but can’t capture the computer’s own sound.",
@@ -254,10 +255,11 @@ export const clips: AppGuide = {
         },
         {
           text: [
-            "Markers on the timeline show where the comments are, and you can mark each one as resolved. We haven’t tried adding comments ourselves.",
+            "Markers on the timeline show where the comments are, and you can mark each one as resolved.",
           ],
         },
       ],
+      clip: clipsTimedComment,
     },
   ],
   studies: {},

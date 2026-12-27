@@ -815,6 +815,8 @@ note(
   "/store-preview/mods/openpencil-remap-fonts-result.webp",
   "/store-preview/apps/chrome-devtools-clip.mp4",
   "/store-preview/apps/chrome-devtools-clip.webp",
+  "/store-preview/guides/clips/clips-timed-comment-clip.mp4",
+  "/store-preview/guides/clips/clips-timed-comment-clip.webp",
 );
 note(
   "store.exampleAnswer",

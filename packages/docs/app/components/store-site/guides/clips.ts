@@ -1058,3 +1058,12 @@ export const librecadIsland: StudyClip = {
   height: 800,
   alt: "LibreCAD floor plan of a made-up studio. Window Zoom boxes the kitchen island, showing its 2410 dimension, then Auto Zoom returns to the full plan.",
 };
+
+export const clipsTimedComment: StudyClip = {
+  src: "/store-preview/guides/clips/clips-timed-comment-clip.mp4?v=2440dace2a",
+  poster:
+    "/store-preview/guides/clips/clips-timed-comment-clip.webp?v=75b2f8cc4d",
+  width: 1280,
+  height: 800,
+  alt: "Agent-Native Clips showing an invented Juniper Supply walkthrough paused at the start. Clicking the 0:08 comment timestamp jumps the player straight to Delivery and settings with the comment highlighted on the timeline, then scrubbing back returns to the start.",
+};
