@@ -248,14 +248,6 @@
       "h": "3d8feb6f02ef",
       "t": ", un éditeur gratuit qui a supprimé presque tout l’arrière-plan de la même chouette."
     },
-    "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "69afae2c877d",
-      "t": "La chouette dans PhotoCraft après avoir tracé un rectangle autour d’elle : l’arrière-plan reste autour de la tête et entre les aigrettes"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "498b3f19aa47",
-      "t": "avec un rectangle"
-    },
     "rev:photocraft:story:cutouts.credit[0]": {
       "h": "a27a4e22587f",
       "t": "indygnome"
@@ -747,6 +739,22 @@
     "rev:photocraft:ps[1].credit.text": {
       "h": "a27a4e22587f",
       "t": "indygnome"
+    },
+    "rev:photocraft:story:cutouts.b[2].t[0]": {
+      "h": "779495a60e61",
+      "t": "Dans l'édition web de PhotoCraft, faire glisser Object Selection autour du même hibou a conservé l'œil et le bec, mais a manqué les deux touffes auriculaires et le corps ; l'ajout d'un masque de calque masque le reste."
+    },
+    "rev:photocraft:story:cutouts.clip.alt": {
+      "h": "c01e4c62f430",
+      "t": "Dans l'édition web de PhotoCraft, Object Selection a conservé l'œil et le bec du hibou, mais a manqué les deux touffes auriculaires et le corps. Un masque de calque masque le reste, puis Undo restaure la photo."
+    },
+    "rev:photocraft:story:cutouts.b[3].img[0].alt": {
+      "h": "69afae2c877d",
+      "t": "La chouette dans PhotoCraft après avoir tracé un rectangle autour d’elle : l’arrière-plan reste autour de la tête et entre les aigrettes"
+    },
+    "rev:photocraft:story:cutouts.b[3].img[0].detail": {
+      "h": "498b3f19aa47",
+      "t": "avec un rectangle"
     }
   }
 }

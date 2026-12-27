@@ -851,6 +851,10 @@
     "alt:google-chrome:orig.slides[1].alt": {
       "h": "3bd08af3bb3b",
       "t": "Google Chrome 的左側邊欄有分頁，畫面中顯示 NASA Earth Observatory 頁面"
+    },
+    "alt:google-chrome:app:firefox.slides[0].alt": {
+      "h": "9e0136c0c178",
+      "t": "macOS 版 Firefox 開啟 NASA 的 Earth 頁面，Earth 分頁與 science.nasa.gov 位址列可見，頁面上有太空拍攝的地球照片，旁邊寫著 Earth, Your home. Our mission."
     }
   }
 }

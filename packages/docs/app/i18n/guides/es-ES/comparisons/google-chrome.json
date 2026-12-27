@@ -851,6 +851,10 @@
     "alt:google-chrome:orig.slides[1].alt": {
       "h": "3bd08af3bb3b",
       "t": "Google Chrome con pestañas en la barra lateral izquierda, mostrando la página NASA Earth Observatory"
+    },
+    "alt:google-chrome:app:firefox.slides[0].alt": {
+      "h": "9e0136c0c178",
+      "t": "Firefox en macOS abierto en la página Earth de la NASA, con la pestaña Earth y la barra de direcciones science.nasa.gov visibles sobre una foto de la Tierra desde el espacio junto a las palabras Earth, Your home. Our mission."
     }
   }
 }

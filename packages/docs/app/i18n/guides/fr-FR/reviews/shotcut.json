@@ -687,6 +687,14 @@
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "un projet vertical, avec un plan large agrandi pour le remplir"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
+      "h": "d09c46d31616",
+      "t": "Shotcut 26.11.15 sur macOS montrant une carte-titre étalonnée de bord de mer sur la timeline et un export terminé vérifié dans le panneau Jobs"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
+      "h": "62ea870beeee",
+      "t": "export terminé dans le panneau Jobs"
     }
   }
 }

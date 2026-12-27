@@ -851,6 +851,10 @@
     "alt:google-chrome:orig.slides[1].alt": {
       "h": "3bd08af3bb3b",
       "t": "Google Chrome com guias na barra lateral esquerda, mostrando a página do NASA Earth Observatory"
+    },
+    "alt:google-chrome:app:firefox.slides[0].alt": {
+      "h": "9e0136c0c178",
+      "t": "Firefox no macOS aberto na página Earth da NASA, com a aba Earth e a barra de endereços science.nasa.gov visíveis acima de uma foto da Terra vista do espaço, ao lado das palavras Earth, Your home. Our mission."
     }
   }
 }
