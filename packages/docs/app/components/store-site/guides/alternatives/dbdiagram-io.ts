@@ -39,13 +39,13 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           app: "ChartDB",
           cells: [
             { status: "partial", text: "4 of 10 opened with every table" },
-            { status: "partial", text: "1 of 20 complete in a separate test" },
-            "In our separate test with 20 designs from our own apps, 7 didn’t open and 12 **lost an empty text default**. None of the 13 that opened had links between tables, so we couldn’t check those. We reopened the copies only in ChartDB.",
+            { status: "partial", text: "1 of 20 complete" },
+            "Many designs may not open, and empty text defaults can be lost. Links between tables went unchecked, because none of the opened copies had any.",
           ],
         },
       ],
     },
-    body: "**Check column defaults and indexes after moving a DBML file.** In the drawDB app you get here, a text default survived, but an empty string used as a default disappeared.\n\nAfter a rename, two drawDB exports still used the old column name in an index. drawDB’s DBML export code includes table and column notes but leaves out areas and sticky notes.",
+    body: "**Check column defaults and indexes after moving a DBML file.** In drawDB, an empty-string default can disappear while a text default survives. Its DBML export includes table and column notes but leaves out areas and sticky notes.",
     evidence: {
       label: "How we check file compatibility",
       href: "/oss-benchmarks/methodology/#scoring",
