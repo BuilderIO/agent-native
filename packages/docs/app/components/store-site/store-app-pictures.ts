@@ -337,6 +337,134 @@ const pictures: Record<string, AppPicture[]> = {
       alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. The optional Export sets mod adds the PNG 1×, 2×, 3× and SVG button on the right.",
     },
   ],
+  "chrome-devtools": [
+    {
+      src: "/store-preview/apps/chrome-devtools.webp",
+      width: 1280,
+      height: 800,
+      alt: "Chrome DevTools Elements panel beside a dark Pulse Analytics dashboard with API latency, checkout conversion and error rate cards and an active feature flags list",
+    },
+    {
+      src: "/store-preview/apps/chrome-devtools-2.webp",
+      width: 1440,
+      height: 900,
+      alt: "A wider Chrome DevTools view of the same Pulse Analytics dashboard, with the Elements panel and a longer Styles list for the body element including the user agent stylesheet",
+    },
+  ],
+  comfyui: [
+    {
+      src: "/store-preview/apps/comfyui-butterfly.webp",
+      width: 2880,
+      height: 1800,
+      alt: "A ComfyUI workflow with Load Image, Upscale Image set to lanczos at 960 by 640 with center crop, and Preview Image nodes showing an orange and black butterfly on a leaf, with a Job completed message",
+    },
+    {
+      src: "/store-preview/apps/comfyui-butterfly-2.webp",
+      width: 2880,
+      height: 1800,
+      alt: "A zoomed ComfyUI view of the Upscale Image node beside a large preview of an orange and black butterfly on a leaf",
+    },
+  ],
+  design: [
+    {
+      src: "/store-preview/apps/design.webp",
+      width: 1200,
+      height: 750,
+      alt: "A design editor in light mode showing a fitness homepage headed Train like it's personal, with a layers panel on the left and the selected Start free trial button settings on the right",
+    },
+    {
+      src: "/store-preview/apps/design-2.webp",
+      width: 1200,
+      height: 750,
+      alt: "The same design editor fitness homepage in dark mode, with the layers panel on the left and the selected button settings on the right",
+    },
+  ],
+  helio: [
+    {
+      src: "/store-preview/apps/helio.webp",
+      width: 1600,
+      height: 1000,
+      alt: "Helio with a dropdown list of musical modes open over the piano roll, naming scales from Phrygian Dominant to Studio Blues, with colored note blocks behind",
+    },
+    {
+      src: "/store-preview/apps/helio-2.webp",
+      width: 1600,
+      height: 1000,
+      alt: "The Helio editor with colored note blocks across rows A1 to A4 and section labels A Studio Blues and A Ionian",
+    },
+  ],
+  jspaint: [
+    {
+      src: "/store-preview/apps/jspaint.webp?v=f687df342a9e",
+      width: 2880,
+      height: 1800,
+      alt: "JS Paint in its classic window with toolbox and color palette, showing a woodblock print of Mount Fuji under a blue sky with horizontal clouds",
+    },
+    {
+      src: "/store-preview/apps/jspaint-2.webp",
+      width: 888,
+      height: 555,
+      alt: "JS Paint showing a graffiti style yellow JS logo next to a cup holding brushes and a pencil",
+    },
+  ],
+  presenton: [
+    {
+      src: "/store-preview/apps/presenton.webp",
+      width: 1600,
+      height: 772,
+      alt: "Presenton editing a slide titled Data Analytics vs Data Science with the two fields in numbered columns, slide thumbnails on the left and an AI Assistant panel on the right",
+    },
+    {
+      src: "/store-preview/apps/presenton-2.webp",
+      width: 1133,
+      height: 686,
+      alt: "Presenton's Generate start screen with a prompt box, Standard and Auto slides options, and an attachments drop area for documents",
+    },
+    {
+      src: "/store-preview/apps/presenton-3.webp",
+      width: 1450,
+      height: 900,
+      alt: "Presenton's Outline and Content view with three editable slide outlines about global warming and climate change",
+    },
+  ],
+  mail: [
+    {
+      src: "/store-preview/apps/mail.webp?v=priority",
+      width: 992,
+      height: 620,
+      alt: "A mail list grouped by priority High, Medium and Low under All, Important, Other and Studio tabs, showing senders and subject lines",
+    },
+    {
+      src: "/store-preview/apps/mail-2.webp?v=questions",
+      width: 1440,
+      height: 900,
+      alt: "An open mail thread titled Notes from the studio visit Update 2 with a reply, an Unanswered questions panel showing one question still open, and a draft reply below",
+    },
+  ],
+  calendar: [
+    {
+      src: "/store-preview/apps/calendar.webp?v=ceffec48c080",
+      width: 1860,
+      height: 1215,
+      alt: "A week calendar for March 2027 with colored event blocks such as Studio standup, Design review and Gallery walkthrough, and an Offline badge",
+    },
+  ],
+  openclaw: [
+    {
+      src: "/store-preview/apps/openclaw.webp?v=8bd6b863db1b",
+      width: 2176,
+      height: 1360,
+      alt: "A dark chat interface with a Sessions list on the left and a Trail guide launch conversation where the assistant lists photos and access as the two things left",
+    },
+  ],
+  posthog: [
+    {
+      src: "/store-preview/apps/posthog.webp",
+      width: 1644,
+      height: 1164,
+      alt: "A PostHog dashboard named HogFlix with an Active Viewers count of 39,727, trend and hours watched charts, and a free trial conversion funnel by device",
+    },
+  ],
   t3: [
     {
       src: "/store-preview/guides/conductor/t3-thread.webp",

@@ -39,7 +39,14 @@ export const tldrawAlternatives: AlternativesGuide = {
   original: {
     intro:
       "tldraw is a free whiteboard that lets you **keep several pages in one drawing**.",
-    slides: [],
+    slides: [
+      {
+        src: "/store-preview/guides/tldraw/board-tldraw.webp",
+        width: 2880,
+        height: 1800,
+        alt: "A tldraw whiteboard titled When a flight runs late with Operations, Crew, and Passengers swimlanes, connected flowchart boxes, style palette on the right, and drawing tools along the bottom",
+      },
+    ],
     review: {
       intro: "You can **start drawing before you sign in**.",
       good: [
