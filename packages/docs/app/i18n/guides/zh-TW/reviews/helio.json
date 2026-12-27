@@ -137,8 +137,8 @@
       "t": "8 個音符全部匯入"
     },
     "rev:helio:compat.table.row[0].c[1]": {
-      "h": "cddcf1849ba5",
-      "t": "把片段從 Live 匯出為 MIDI。我們在 Live 12 匯出一段 8 個音符的旋律，Helio 3.18 開啟後 8 個音符都在。"
+      "h": "1c83fe5b1282",
+      "t": "把片段從 Live 匯出為 MIDI。我們在 Live 12 匯出一段 8 個音符的短旋律，Helio 3.18 依相同音高與順序顯示全部 8 個音符。我們只檢查了音符。"
     },
     "rev:helio:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
