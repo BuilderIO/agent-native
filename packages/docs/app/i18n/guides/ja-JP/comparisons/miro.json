@@ -695,6 +695,10 @@
     "gr:alternatives/miro:Miro:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
+    },
+    "cmp:miro:speed[Excalidraw]": {
+      "h": "d6b324697c9f",
+      "t": "Excalidraw の速度評価は、tldraw との座席表テストで得たものです。どちらのエディターも、チャートごとに 3,240 席を含む自社テストページ上でオフラインで実行されました。Miro はそのテストには含まれていません。"
     }
   }
 }

@@ -811,6 +811,14 @@
     "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "レポートが不足"
+    },
+    "cmp:powerpoint:speed[DeckCraft]": {
+      "h": "c46adb987371",
+      "t": "DeckCraft の Web 版は、Pitch および Open Slide とのテストでこの速度評価を得ました。PowerPoint はそのテストには含まれていません。また、この評価は Mac 版 DeckCraft には対応していません。DeckCraft の D は C に近い評価です。タイマーが Open Slide の起動時とすべての画像切り替え時に 57 ms 早く停止していた場合（DeckCraft ではそうでない場合）、DeckCraft は C になっていました。"
+    },
+    "cmp:powerpoint:speed[Open Slide]": {
+      "h": "0cb16adf0536",
+      "t": "Open Slide の速度評価は Pitch および DeckCraft とのテストで得たものです。PowerPoint はそのテストには含まれていません。事前に計画していたチェックを行っていれば、Open Slide は C になっていました。一部の待機時間よりもチェックに時間がかかるため、そのチェックは除外しました。"
     }
   }
 }

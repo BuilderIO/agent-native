@@ -815,6 +815,14 @@
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets: comando para congelar la selección"
+    },
+    "cmp:google-sheets:speed[LibreOffice Calc]": {
+      "h": "e29dee6f9cab",
+      "t": "La calificación de velocidad de LibreOffice Calc procede de nuestra prueba frente a Excel. Google Sheets no participó en esa prueba."
+    },
+    "cmp:google-sheets:speed[GridCraft]": {
+      "h": "dd7876a92631",
+      "t": "La calificación de velocidad de GridCraft procede de nuestra prueba frente a Excel. Google Sheets no participó en esa prueba. Cronometramos GridCraft para Mac. Get instala la edición web, que no hemos cronometrado."
     }
   }
 }

@@ -935,6 +935,18 @@
     "cmp:premiere-pro:fb[2].miss": {
       "h": "90018ef24921",
       "t": "또 다른 사용자는 FilmCraft가 자매 앱인 PhotoCraft만큼 **완성도가 높지 않아** DaVinci Resolve Studio에 남기로 했습니다."
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "FilmCraft는 CapCut과의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Premiere Pro가 포함되지 않았습니다. 저희는 Get이 설치하는 웹 에디션이 아닌 FilmCraft의 Mac 앱의 시간을 측정했습니다. CapCut은 홈 화면에서 시작해 편집기를 만들어야 합니다. FilmCraft, Shotcut, Kdenlive는 이미 열린 빈 편집기로 시작합니다."
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "Kdenlive는 CapCut과의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Premiere Pro가 포함되지 않았습니다."
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "Shotcut은 CapCut과의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Premiere Pro가 포함되지 않았습니다. Shotcut의 열기 시간에는 프로젝트가 나타난 뒤 몇 초 동안 계속 표시되는 “Opening” 메시지가 포함됩니다. 그 메시지가 없었다면 Shotcut은 23.9점이 아닌 45.1점을 받았을 것이고, 여전히 D 등급이었을 것입니다."
     }
   }
 }

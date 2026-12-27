@@ -951,6 +951,10 @@
     "alt:tableplus:app:dbeaver.slides[5].alt": {
       "h": "92b9c0aebd29",
       "t": "Ein Abfrageplan in DBeaver, als Baum mit Kosten dargestellt."
+    },
+    "cmp:tableplus:speed[DbGate]": {
+      "h": "32da4ce4c3ab",
+      "t": "DbGate erhielt seine Geschwindigkeitsnote in unserem Test mit DataGrip. TablePlus war in diesem Test nicht dabei."
     }
   }
 }

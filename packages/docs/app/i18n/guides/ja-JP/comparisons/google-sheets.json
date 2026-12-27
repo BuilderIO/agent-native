@@ -815,6 +815,14 @@
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets：選択固定コマンド"
+    },
+    "cmp:google-sheets:speed[LibreOffice Calc]": {
+      "h": "e29dee6f9cab",
+      "t": "LibreOffice Calc の速度評価は Excel とのテストで得たものです。Google Sheets はそのテストには含まれていません。"
+    },
+    "cmp:google-sheets:speed[GridCraft]": {
+      "h": "dd7876a92631",
+      "t": "GridCraft の速度評価は Excel とのテストで得たものです。Google Sheets はそのテストには含まれていません。計測対象は Mac 版 GridCraft です。Get からインストールされるのは Web 版で、こちらは計測していません。"
     }
   }
 }

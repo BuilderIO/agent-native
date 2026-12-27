@@ -815,6 +815,14 @@
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets: चयन जमाने का कमांड"
+    },
+    "cmp:google-sheets:speed[LibreOffice Calc]": {
+      "h": "e29dee6f9cab",
+      "t": "LibreOffice Calc का गति ग्रेड Excel के विरुद्ध हमारे परीक्षण से आता है। Google Sheets उस परीक्षण में शामिल नहीं था।"
+    },
+    "cmp:google-sheets:speed[GridCraft]": {
+      "h": "dd7876a92631",
+      "t": "GridCraft का गति ग्रेड Excel के विरुद्ध हमारे परीक्षण से आता है। Google Sheets उस परीक्षण में शामिल नहीं था। हमने Mac के लिए GridCraft का समय मापा। Get वेब संस्करण इंस्टॉल करता है, जिसका हमने समय नहीं मापा।"
     }
   }
 }

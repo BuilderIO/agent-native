@@ -491,6 +491,10 @@
     "alt:gmail:app:mail.rev.bad[1]": {
       "h": "9ef6f9cfcc00",
       "t": "**휴대폰의 Gmail 앱을 완전히 대체하지 못할 수도 있어요.** 휴대폰 앱, 오프라인 메일 또는 여러 계정을 한 목록에서 볼 수 있는지 확인하지 않았어요."
+    },
+    "cmp:gmail:speed[Thunderbird]": {
+      "h": "f6add060af12",
+      "t": "Thunderbird는 MailCraft와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Gmail이 포함되지 않았습니다. Linux에서 로컬 폴더에 만든 메시지 100,000개로 MailCraft와 Thunderbird를 서로만 비교해 시간을 측정했습니다. 저희는 Get이 설치하는 웹 에디션이 아닌 MailCraft 데스크톱 앱의 시간을 측정했습니다. Thunderbird의 검색은 Quick Filter였습니다. 결과가 처음 나타날 때까지만 측정해도 Thunderbird는 여전히 D 등급을 받았을 것입니다."
     }
   }
 }

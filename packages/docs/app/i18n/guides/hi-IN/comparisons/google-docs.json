@@ -1067,6 +1067,18 @@
     "gr:alternatives/google-docs:Google Docs:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "अभी जाँच नहीं कर सकते"
+    },
+    "cmp:google-docs:speed[LibreOffice Writer]": {
+      "h": "47d9630aac39",
+      "t": "LibreOffice Writer को Microsoft Word के साथ हमारे परीक्षण में उसका गति अक्षर मिला। Google Docs उस परीक्षण में शामिल नहीं था।"
+    },
+    "cmp:google-docs:speed[WordCraft]": {
+      "h": "7961b418f9b0",
+      "t": "WordCraft को Microsoft Word के साथ हमारे परीक्षण में उसका गति अक्षर मिला। Google Docs उस परीक्षण में शामिल नहीं था।"
+    },
+    "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
+      "h": "44e6e0bb622e",
+      "t": "ONLYOFFICE Document Editor को Microsoft Word के साथ हमारे परीक्षण में उसका गति अक्षर मिला। Google Docs उस परीक्षण में शामिल नहीं था।"
     }
   }
 }

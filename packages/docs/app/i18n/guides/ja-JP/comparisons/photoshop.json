@@ -651,6 +651,102 @@
     "gr:alternatives/photoshop:Compositor:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "報告が少なすぎます"
+    },
+    "cmp:photoshop:trial.summary": {
+      "h": "ab4735a165b3",
+      "t": "MacでのフルサイズPNG書き出しでは、**Compositorが最も時間を短縮しました**。PNG1枚あたりCompositorでは約1.6秒、PhotoCraftでは約3.3秒かかりました。\n\nレイヤー付きPSDの読み込みと再保存はさらに僅差で、CompositorがPhotoCraftより0.5秒未満の差で先に各作業を終えました。"
+    },
+    "cmp:photoshop:trial.method": {
+      "h": "6d8f76062226",
+      "t": "2026年12月26日、同じMac mini(M4、10コア、16 GBメモリ、macOS 26.6.2、1920 × 1080ディスプレイ)で、Macアプリ版のCompositor 1.9.5 (build 91)とGoogle Chrome 159.0.8154.113上のWeb版PhotoCraft 0.24.6を実行しました。両アプリは同じMac上で交互ではなく別々のセッションとしてオフラインで実行しました。このページの一部の機能チェックで使用したCompositor 2.1.1はまだ計測していません。練習後、各アプリで3つの不透明な8ビットラスターレイヤーを持つ合成非圧縮8192 × 6144 RGB PSD (604 MB)を3回ずつ計測し、各作業の中央値を採用しました。PhotoCraftの各回の前にはFolderウィンドウを同じ開始状態に設定しました。読み込みの計測は、ピッカーでファイルを確定してから最後の可視キャンバス再描画と、エディタが応答することを確認するための中央レイヤーへのクリック(PhotoCraftのメモリ確認プロンプトを含む)までを対象としました。PhotoCraftのスコアは74.66で、B基準の75をわずかに下回りました。Compositorでは、タイマーが画像を準備完了と判定した時点で開くダイアログのわずかな残像がまだ消えかけていたため、読み込み時間は最大約53 ms短く計測されている可能性があり、その場合PhotoCraftの評価はBになる可能性があります。PNG書き出しとレイヤー付きPSD保存は、パス入力と5秒間の安定性確認を除き、コマンド実行から最後のファイル変更までを計測しました。時間データを開く前に完成したすべての画像を自分たちで検査し、PNG、PSDプレビュー、および3つのレイヤーすべてのピクセルを確認しました。これらは単純な画像レイヤーであるため、テキスト、マスク、エフェクトを編集可能なまま保持できるかについてはこのテストではわかりません。この比較におけるPhotoshopの計測はまだ完了していません。"
+    },
+    "cmp:photoshop:trial.metric": {
+      "h": "684529e354f6",
+      "t": "Mac での Compositor と PhotoCraft"
+    },
+    "cmp:photoshop:trial.gn[Compositor]": {
+      "h": "f912486ba18a",
+      "t": "Mac で Compositor と PhotoCraft の Web 版を計測しました。Photoshop はこのテストには含まれていません。"
+    },
+    "cmp:photoshop:trial.gn[PhotoCraft]": {
+      "h": "f912486ba18a",
+      "t": "Mac で Compositor と PhotoCraft の Web 版を計測しました。Photoshop はこのテストには含まれていません。"
+    },
+    "cmp:photoshop:add[0].metric": {
+      "h": "c97e9d7f75cd",
+      "t": "Linux での GIMP と PhotoCraft"
+    },
+    "cmp:photoshop:add[0].summary": {
+      "h": "269ff2de5918",
+      "t": "**Linux では 3 つの作業すべてで GIMP の方が速かったです。** レイヤー付きファイルを頻繁に保存する場合は、PSD の書き込みで最大の差が見られ、GIMP では約 9 秒、PhotoCraft では 19 秒でした。\n\nどちらも PNG と PSD で画像をそのまま保持しました。対象は単純な画像レイヤーだったため、この結果から後でテキストやエフェクトを編集できるかどうかは分かりません。"
+    },
+    "cmp:photoshop:add[0].method": {
+      "h": "e227e061788d",
+      "t": "2026年12月26日に、NVIDIA L4 を搭載した Linux コンピューター 1 台で、Chromium 156.0.8078.159 上の GIMP 3.2.2 と Web 版 PhotoCraft 0.24.6 を実行しました。PNG、PSD プレビュー、3 つのラスターレイヤーすべてでピクセルが完全に一致しました。各アプリで練習を 2 回行った後、3 ラウンドで先行するアプリを交互に入れ替え、各作業について中央値を採用しました。開く操作は「開く」ボタンから最後の再描画までを計測し、PhotoCraft のメモリに関するプロンプトも含めました。エクスポートはコマンド実行から最後のファイル変更までを計測し、ダイアログの時間も含めました。GIMP はエクスポート中に Glycin イメージローダーが独自のサンドボックスなしで実行されたと報告しました。これにより GIMP の時間が短くなった可能性があります。どちらのアプリもオフラインで実行されました。"
+    },
+    "cmp:photoshop:add[0].gn[GIMP]": {
+      "h": "dabc93224daa",
+      "t": "Linux で GIMP と PhotoCraft の Web 版を計測しました。Photoshop はこのテストには含まれていません。"
+    },
+    "cmp:photoshop:qa[0][0]": {
+      "h": "3000c23fa363",
+      "t": "PhotoCraft で作成した PSD を Photoshop を使う人に送り返すことはできますか？"
+    },
+    "cmp:photoshop:qa[0][1]": {
+      "h": "3e98d5f3e3e2",
+      "t": "**はい、私たちが試したリビジョンについては可能です。** PhotoCraft の Mac アプリでポスターの都市名を変更し、PSD として保存しました。Photoshop でもテキストを編集できました。クライアントが Smart Object 内の写真を差し替える必要がある場合は、切り替えを決める前に別途試してみてください。"
+    },
+    "cmp:photoshop:qa[0][2]": {
+      "h": "c4a99c2c2b9e",
+      "t": "PhotoCraft のレビューを読む"
+    },
+    "cmp:photoshop:qa[1][0]": {
+      "h": "e24fd204a32f",
+      "t": "Photoshop と同じことができる無料のエディターはありますか？"
+    },
+    "cmp:photoshop:qa[1][1]": {
+      "h": "8c99ad23a86c",
+      "t": "**PhotoCraft も Compositor も、Photoshop のすべてのワークフローをカバーしていません。** たとえば、PhotoCraft では Photoshop の UXP パネルを実行できず、Compositor ではインポートした Smart Object がピクセルに変換されます。特定のプラグインや再利用可能なモックアップに依存している場合は、まずそれを確認してください。"
+    },
+    "cmp:photoshop:qa[1][2]": {
+      "h": "4ed20bc1fbf3",
+      "t": "編集機能を比較する"
+    },
+    "cmp:photoshop:qa[2][0]": {
+      "h": "7319fab13192",
+      "t": "Compositor で作成した見出しを Photoshop で編集し続けることはできますか？"
+    },
+    "cmp:photoshop:qa[2][1]": {
+      "h": "4e6d406cc7bd",
+      "t": "**今後の修正のために .comp プロジェクトを保存してください。** Compositor は PSD にエクスポートする際、文字をピクセルとして出力します。チームの誰かが Photoshop で見出しを書き直す必要がある場合は、編集可能なテキストレイヤーを含む Photoshop 版を保持してください。"
+    },
+    "cmp:photoshop:qa[2][2]": {
+      "h": "6e400aba60d1",
+      "t": "Compositor のレビューを読む"
+    },
+    "cmp:photoshop:qa[3][0]": {
+      "h": "4bb262245762",
+      "t": "すべてのレイヤーが残っているのに、なぜ PSD の見た目が変わるのですか？"
+    },
+    "cmp:photoshop:qa[3][1]": {
+      "h": "4c79f5279d5d",
+      "t": "エディターはレイヤーを保持しながら、**エフェクトの描画方法だけを変えることがあります**。パターンや色調整でこの現象が見られました。ファイルを統合したり印刷に送ったりする前に、エクスポートした PNG と元のファイルを見比べてください。"
+    },
+    "cmp:photoshop:qa[3][2]": {
+      "h": "3d0b3e78297c",
+      "t": "ピクセルの差分を確認する"
+    },
+    "cmp:photoshop:qa[4][0]": {
+      "h": "65dfaedfe3ba",
+      "t": "Photoshop のアクションを PhotoCraft で再利用できますか？"
+    },
+    "cmp:photoshop:qa[4][1]": {
+      "h": "ad973a4f6d36",
+      "t": "**一部のアクションには変更が必要です。** PhotoCraft は実行できないステップで停止し、そのステップ名を表示します。撮影全体に適用する前に、写真 1 枚のコピーでアクションを試してみてください。"
+    },
+    "cmp:photoshop:qa[4][2]": {
+      "h": "5e500dbb9da0",
+      "t": "アクションのサポート状況を確認する"
     }
   }
 }

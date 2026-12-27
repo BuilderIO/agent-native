@@ -643,6 +643,26 @@
     "gr:alternatives/typora:MarkText:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
+    },
+    "cmp:typora:trial.summary": {
+      "h": "cec9c8690a37",
+      "t": "Auf einem Mac war **Zettlr beim Schneiden von fast einem ganzen Buch und beim Speichern als PDF schneller, und Typora war beim Speichern als Webseite schneller.** Das Schneiden dauerte in Typora etwa 1.86 Sekunden und in Zettlr 0.24. Die PDF brauchte in Typora etwa 6.2 Sekunden und in Zettlr 3.7, und die Webseite (HTML) etwa 1.9 in Typora und 2.8 in Zettlr. Beide Apps behielten in beiden Exporten jeden Buchstaben des Buchs."
+    },
+    "cmp:typora:trial.method": {
+      "h": "15c2a61813ae",
+      "t": "Am 26. Dezember 2026 haben wir Typora 1.14.18 und Zettlr 4.11.1 auf einem Mac mini mit Apple-M4-Chip und 16 GB Arbeitsspeicher unter macOS 26.6.2 gestoppt. Wir haben in beiden Apps dasselbe Markdown-Buch verwendet, den Text von Moby-Dick mit zwei hinzugefügten Zeilen, 1,828,228 Bytes, und eine abschließende End-Zeile für die Schneideaufgabe, mit sechs Runden jede und jede App lief in drei davon zuerst. Die mittlere Zeit zählt für jede Aufgabe, mit einer zehntel Sekunde pro Aufgabe ohne Abzug, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder mehr brauchte, auch mit jeder einzelnen ausgelassenen Runde. Schneiden wählt alles außer einer abschließenden End-Zeile aus, schneidet dann aus und speichert, mit derselben festen 230-ms-Pause zwischen den Tasten Ausschneiden und Speichern in beiden Apps; diese Pause ist Teil beider Schneidezeiten, und ohne sie würde Typora 34.7 erzielen, weiterhin ein D. Der HTML-Export verwendet den eigenen HTML-Export jeder App, und die PDF verwendet den PDF-Export von Typora und das Simple-PDF-Profil von Zettlr. Jede Exportuhr startet beim letzten Klick und stoppt, wenn die fertige Datei vollständig und korrekt ist. Wir haben den Inhalt jeder exportierten Datei mit dem Buch geprüft: jeder Buchstabe der Reihe nach, einschließlich der Kapitelziffer, die Zettlrs HTML als Listennummerierung schreibt. In den ersten drei Runden war der Benachrichtigungsdienst von macOS im Hintergrund aktiv; wir sahen keine Mitteilung über den Apps, aber wir schauten vor und nach jeder Aufgabe, nicht währenddessen. Wir haben auch dieselben kleinen Aufgaben immer wieder gestoppt, um zu sehen, wie stabil dieser Mac war. Die Zeiten variierten in der ersten Prüfung um 5.1%, knapp über unserer Grenze von 5%, und in einer zweiten um 4.5%. Eine Änderung von 5.1% in den Zeiten einer App könnte Zettlr zu einem B machen. Wenn sich die Zeiten beider Apps um so viel in entgegengesetzte Richtungen änderten, könnte Typora ein C erhalten."
+    },
+    "cmp:typora:trial.metric": {
+      "h": "f788a0471c3a",
+      "t": "Typora und Zettlr auf einem Mac"
+    },
+    "cmp:typora:trial.gn[Typora]": {
+      "h": "db212d36fb42",
+      "t": "Wir haben Typora auf einem Mac mit Zettlr gemessen, jeweils in sechs Runden. Die Zeiten auf diesem Mac variierten um bis zu 5,1 %. Wenn sich die Zeiten beider Apps um diesen Betrag in entgegengesetzte Richtungen änderten, könnte Typora ein C erhalten."
+    },
+    "cmp:typora:trial.gn[Zettlr]": {
+      "h": "8d41433fa5ed",
+      "t": "Knappe Entscheidung: Die Zeiten auf diesem Mac variierten um bis zu 5,1 %, und eine Änderung dieser Größenordnung könnte Zettlr ein B geben. Wir haben Zettlr auf einem Mac mit Typora gemessen, jeweils in sechs Runden."
     }
   }
 }

@@ -559,6 +559,10 @@
     "cmp:superhuman:qa[5][2]": {
       "h": "d2c7840ab219",
       "t": "Superhuman 社区讨论帖"
+    },
+    "cmp:superhuman:speed[Thunderbird]": {
+      "h": "a5953d12c308",
+      "t": "Thunderbird 的速度评级来自我们与 MailCraft 的测试。Superhuman 没有参与该测试。我们仅在 Linux 上对 MailCraft 和 Thunderbird 进行了对比计时，本地文件夹中有 100,000 封虚构的邮件。我们计时的是 MailCraft 的桌面应用，而不是通过 Get 安装的网页版。Thunderbird 的搜索使用其 Quick Filter。如果只计时到结果首次出现为止，Thunderbird 仍会得到 D。"
     }
   }
 }

@@ -559,6 +559,10 @@
     "cmp:superhuman:qa[5][2]": {
       "h": "d2c7840ab219",
       "t": "Superhuman のコミュニティスレッド"
+    },
+    "cmp:superhuman:speed[Thunderbird]": {
+      "h": "a5953d12c308",
+      "t": "Thunderbird の速度評価は MailCraft とのテストで得たものです。Superhuman はそのテストには含まれていません。MailCraft と Thunderbird を Linux で、ローカルフォルダー内の架空のメッセージ 100,000 件を用いて相互にのみ計測しました。計測したのは MailCraft のデスクトップアプリで、Get からインストールされる Web 版ではありません。Thunderbird の検索は Quick Filter を使用しました。結果が初めて表示される時点までで計測しても、Thunderbird は D のままです。"
     }
   }
 }

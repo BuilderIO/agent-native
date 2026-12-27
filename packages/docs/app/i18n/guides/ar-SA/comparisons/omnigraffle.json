@@ -767,6 +767,10 @@
     "cmp:omnigraffle:fb[1].q[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News، 2026"
+    },
+    "cmp:omnigraffle:speed[Excalidraw]": {
+      "h": "9b19e8f36645",
+      "t": "درجة سرعة Excalidraw تأتي من اختبار مخطط المقاعد الخاص بنا مع tldraw. عمل كلا المحررين دون اتصال في صفحات الاختبار الخاصة بنا مع 3,240 مقعداً لكل مخطط. لم يكن OmniGraffle مشاركاً في ذلك الاختبار."
     }
   }
 }

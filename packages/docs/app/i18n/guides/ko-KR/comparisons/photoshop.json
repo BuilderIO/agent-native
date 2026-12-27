@@ -651,6 +651,102 @@
     "gr:alternatives/photoshop:Compositor:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "보고가 너무 적음"
+    },
+    "cmp:photoshop:trial.summary": {
+      "h": "ab4735a165b3",
+      "t": "Mac에서 **전체 크기 PNG 내보내기 시간을 가장 많이 줄여준 것은 Compositor였습니다.** PNG 한 장에 Compositor는 약 1.6초, PhotoCraft는 3.3초가 걸렸습니다.\n\n레이어가 있는 PSD를 열고 다시 저장하는 작업은 차이가 더 작았습니다. Compositor가 각 작업에서 PhotoCraft보다 0.5초 미만으로 앞섰습니다."
+    },
+    "cmp:photoshop:trial.method": {
+      "h": "6d8f76062226",
+      "t": "2026년 12월 26일, 동일한 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2, 1920 × 1080 디스플레이)에서 Mac 앱인 Compositor 1.9.5(빌드 91)와 Google Chrome 159.0.8154.113의 웹용 PhotoCraft 0.24.6을 실행했습니다. 두 앱은 번갈아 실행하지 않고 같은 Mac에서 별도 세션으로 오프라인 실행했습니다. 이 페이지의 일부 기능 확인에 사용한 Compositor 2.1.1 버전은 시간을 측정하지 않았습니다. 연습 후 각 앱은 불투명한 8비트 래스터 레이어 3개가 있는 합성 비압축 8192 × 6144 RGB PSD(604 MB)로 3라운드씩 측정했으며, 각 작업의 중간값을 기준으로 삼았습니다. 각 PhotoCraft 라운드 전에는 폴더 창을 동일한 시작 상태로 맞췄습니다. 열기 작업은 파일 선택기에서 파일을 확인한 시점부터 마지막으로 보이는 캔버스 다시 그리기가 끝나고 편집기가 응답하는지 확인하기 위해 중간 레이어를 클릭할 때까지 측정했으며, PhotoCraft의 메모리 확인 프롬프트도 포함했습니다. PhotoCraft는 74.66점을 받아 B 기준인 75점에 아주 근소하게 못 미쳤습니다. Compositor에서는 타이머가 이미지를 준비 완료로 판정한 시점에 열기 대화 상자의 희미한 잔상이 아직 사라지는 중이었습니다. 따라서 열기 시간이 최대 약 53 ms 짧게 측정되었을 수 있으며, 그렇다면 PhotoCraft의 등급이 B가 될 수도 있습니다. PNG 내보내기와 레이어드 PSD 저장은 명령 실행부터 마지막 파일 변경까지 측정했으며, 경로 입력과 5초 안정성 확인 시간은 제외했습니다. 시간을 확인하기 전에 완성된 모든 이미지를 직접 검사했고, PNG와 PSD 미리보기, 세 레이어 모두의 모든 픽셀을 검증했습니다. 이는 단순 이미지 레이어였으므로 텍스트, 마스크, 효과를 편집 가능한 상태로 유지하는지는 이 테스트로 알 수 없습니다. 이번 비교에서는 아직 Photoshop 시간 측정을 마치지 못했습니다."
+    },
+    "cmp:photoshop:trial.metric": {
+      "h": "684529e354f6",
+      "t": "Mac에서 Compositor와 PhotoCraft"
+    },
+    "cmp:photoshop:trial.gn[Compositor]": {
+      "h": "f912486ba18a",
+      "t": "Mac에서 Compositor와 PhotoCraft 웹 버전을 비교해 시간을 측정했습니다. 이 테스트에는 Photoshop이 포함되지 않았습니다."
+    },
+    "cmp:photoshop:trial.gn[PhotoCraft]": {
+      "h": "f912486ba18a",
+      "t": "Mac에서 Compositor와 PhotoCraft 웹 버전을 비교해 시간을 측정했습니다. 이 테스트에는 Photoshop이 포함되지 않았습니다."
+    },
+    "cmp:photoshop:add[0].metric": {
+      "h": "c97e9d7f75cd",
+      "t": "Linux에서 GIMP와 PhotoCraft"
+    },
+    "cmp:photoshop:add[0].summary": {
+      "h": "269ff2de5918",
+      "t": "**GIMP가 Linux에서 세 가지 작업 모두 더 빨랐습니다.** 레이어가 있는 파일을 자주 저장한다면 가장 큰 차이는 PSD를 쓰는 데서 나타났습니다. GIMP는 약 9초, PhotoCraft는 19초가 걸렸습니다.\n\n두 앱 모두 PNG와 PSD에서 이미지를 그대로 유지했습니다. 이는 단순한 이미지 레이어였으므로 이후 텍스트나 효과를 편집하는 것에 대해서는 아무것도 말해주지 않습니다."
+    },
+    "cmp:photoshop:add[0].method": {
+      "h": "e227e061788d",
+      "t": "2026년 12월 26일에 NVIDIA L4를 탑재한 Linux 컴퓨터 한 대에서 Chromium 156.0.8078.159로 웹용 GIMP 3.2.2와 PhotoCraft 0.24.6을 실행했습니다. PNG, PSD 미리보기, 세 개의 래스터 레이어 모두 모든 픽셀이 일치했습니다. 각 앱으로 연습 실행을 두 차례씩 한 뒤 세 라운드 동안 어느 앱이 먼저 시작할지 번갈아 가며 각 작업의 중간 시간을 취했습니다. 열기는 PhotoCraft의 메모리 안내를 포함해 열기 버튼부터 마지막 다시 그리기까지 시간을 측정했습니다. 내보내기는 대화 상자를 포함해 명령부터 마지막 파일 변경까지 시간을 측정했습니다. GIMP는 내보내기 중에 Glycin 이미지 로더가 자체 샌드박스 없이 실행됐다고 보고했습니다. 이로 인해 GIMP의 시간이 다소 단축됐을 수 있습니다. 두 앱 모두 오프라인으로 실행됐습니다."
+    },
+    "cmp:photoshop:add[0].gn[GIMP]": {
+      "h": "dabc93224daa",
+      "t": "Linux에서 GIMP와 PhotoCraft 웹 버전을 비교해 시간을 측정했습니다. 이 테스트에는 Photoshop이 포함되지 않았습니다."
+    },
+    "cmp:photoshop:qa[0][0]": {
+      "h": "3000c23fa363",
+      "t": "PhotoCraft PSD를 Photoshop을 사용하는 사람에게 다시 보낼 수 있나요?"
+    },
+    "cmp:photoshop:qa[0][1]": {
+      "h": "3e98d5f3e3e2",
+      "t": "**네, 저희가 시도한 수정본에 한해서는 그렇습니다.** PhotoCraft의 Mac 앱에서 포스터의 도시 이름을 변경하고 PSD로 저장했습니다. Photoshop에서도 여전히 텍스트를 편집할 수 있었습니다. 클라이언트가 Smart Object 안의 사진을 교체해야 한다면 전환을 결정하기 전에 별도로 테스트해 보세요."
+    },
+    "cmp:photoshop:qa[0][2]": {
+      "h": "c4a99c2c2b9e",
+      "t": "PhotoCraft 리뷰 읽기"
+    },
+    "cmp:photoshop:qa[1][0]": {
+      "h": "e24fd204a32f",
+      "t": "Photoshop이 하는 모든 기능을 갖춘 무료 편집기가 있나요?"
+    },
+    "cmp:photoshop:qa[1][1]": {
+      "h": "8c99ad23a86c",
+      "t": "**PhotoCraft도 Compositor도 모든 Photoshop 워크플로를 지원하지 않습니다.** 예를 들어 PhotoCraft는 Photoshop의 UXP 패널을 실행할 수 없고, Compositor는 가져온 Smart Object를 픽셀로 변환합니다. 특정 플러그인이나 재사용 가능한 목업에 의존한다면 가장 먼저 확인해야 할 것은 그것입니다."
+    },
+    "cmp:photoshop:qa[1][2]": {
+      "h": "4ed20bc1fbf3",
+      "t": "편집 기능 비교하기"
+    },
+    "cmp:photoshop:qa[2][0]": {
+      "h": "7319fab13192",
+      "t": "Compositor에서 만든 헤드라인을 Photoshop에서 계속 편집할 수 있나요?"
+    },
+    "cmp:photoshop:qa[2][1]": {
+      "h": "4e6d406cc7bd",
+      "t": "**.comp 프로젝트를 향후 수정을 위해 저장하세요.** Compositor는 PSD에서 텍스트를 픽셀로 내보냅니다. 팀원 중 누군가 Photoshop에서 헤드라인을 다시 써야 한다면 편집 가능한 텍스트 레이어가 있는 Photoshop 버전을 보관하세요."
+    },
+    "cmp:photoshop:qa[2][2]": {
+      "h": "6e400aba60d1",
+      "t": "Compositor 리뷰 읽기"
+    },
+    "cmp:photoshop:qa[3][0]": {
+      "h": "4bb262245762",
+      "t": "모든 레이어가 그대로 있는데도 PSD가 다르게 보이는 이유는 무엇인가요?"
+    },
+    "cmp:photoshop:qa[3][1]": {
+      "h": "4c79f5279d5d",
+      "t": "편집기는 레이어를 보존하면서도 **효과를 다르게 그릴 수 있습니다**. 패턴과 색상 조정에서 이런 현상을 확인했습니다. 파일을 평탄화하거나 인쇄로 보내기 전에 내보낸 PNG와 원본을 비교해 보세요."
+    },
+    "cmp:photoshop:qa[3][2]": {
+      "h": "3d0b3e78297c",
+      "t": "픽셀 차이 검사하기"
+    },
+    "cmp:photoshop:qa[4][0]": {
+      "h": "65dfaedfe3ba",
+      "t": "Photoshop 액션을 PhotoCraft에서 다시 사용할 수 있나요?"
+    },
+    "cmp:photoshop:qa[4][1]": {
+      "h": "ad973a4f6d36",
+      "t": "**일부 액션은 수정이 필요합니다.** PhotoCraft는 실행할 수 없는 단계에서 멈추고 해당 단계를 알려줍니다. 전체 촬영본에 적용하기 전에 사진 한 장의 복사본으로 액션을 먼저 테스트해 보세요."
+    },
+    "cmp:photoshop:qa[4][2]": {
+      "h": "5e500dbb9da0",
+      "t": "액션 지원 여부 확인하기"
     }
   }
 }

@@ -935,6 +935,18 @@
     "cmp:premiere-pro:fb[2].miss": {
       "h": "90018ef24921",
       "t": "別のユーザーは、FilmCraftが姉妹アプリのPhotoCraftほど**完成度が進んでいない**ため、DaVinci Resolve Studioを使い続けています。"
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "FilmCraft の速度評価は CapCut とのテストで得たものです。Premiere Pro はそのテストには含まれていません。計測したのは FilmCraft の Mac アプリで、Get からインストールされる Web 版ではありません。CapCut はホーム画面から起動し、エディターを構築する必要があります。FilmCraft、Shotcut、Kdenlive は空のエディターがすでに開いた状態で起動します。"
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "Kdenlive の速度評価は CapCut とのテストで得たものです。Premiere Pro はそのテストには含まれていません。"
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "Shotcut の速度評価は CapCut とのテストで得たものです。Premiere Pro はそのテストには含まれていません。Shotcut の起動時間には “Opening” メッセージが含まれており、プロジェクトが表示されてから数秒間そのメッセージが表示され続けます。そのメッセージがなければ、Shotcut のスコアは 23.9 ではなく 45.1 となり、それでも D です。"
     }
   }
 }

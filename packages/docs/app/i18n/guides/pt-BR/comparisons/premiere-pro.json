@@ -935,6 +935,18 @@
     "cmp:premiere-pro:fb[2].miss": {
       "h": "90018ef24921",
       "t": "Outro está permanecendo com o DaVinci Resolve Studio porque o FilmCraft **não está tão avançado** quanto seu app irmão PhotoCraft."
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "O FilmCraft recebeu sua nota de velocidade em nosso teste com o CapCut. O Premiere Pro não participou desse teste. Cronometramos o aplicativo para Mac do FilmCraft, não a edição web que o Get instala. O CapCut começa em sua tela inicial e precisa montar seu editor. O FilmCraft, o Shotcut e o Kdenlive começam com um editor vazio já aberto."
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "O Kdenlive recebeu sua nota de velocidade em nosso teste com o CapCut. O Premiere Pro não participou desse teste."
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "O Shotcut recebeu sua nota de velocidade em nosso teste com o CapCut. O Premiere Pro não participou desse teste. O tempo de abertura do Shotcut inclui sua mensagem “Opening”, que permanece por vários segundos depois que o projeto aparece. Sem essa mensagem, o Shotcut marcaria 45.1 em vez de 23.9, ainda um D."
     }
   }
 }

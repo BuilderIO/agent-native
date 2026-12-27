@@ -951,6 +951,10 @@
     "alt:tableplus:app:dbeaver.slides[5].alt": {
       "h": "92b9c0aebd29",
       "t": "DBeaver 中以树状结构显示并标注成本的查询计划。"
+    },
+    "cmp:tableplus:speed[DbGate]": {
+      "h": "32da4ce4c3ab",
+      "t": "DbGate 的速度评级来自我们与 DataGrip 的测试。TablePlus 没有参与该测试。"
     }
   }
 }
