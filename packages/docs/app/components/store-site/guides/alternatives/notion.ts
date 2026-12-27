@@ -121,7 +121,7 @@ export const notionAlternatives: AlternativesGuide = {
           "**You can link tables and write formulas.** AppFlowy’s release notes list both, though you’ll need to rebuild formulas after importing a CSV.",
         ],
         bad: [
-          "**Check each page if you move back to Notion.** Our edits returned, but headings, quotes and tables turned into plain text with visible formatting marks.",
+          "**Check each page if you move back to Notion.** Your edits return, but headings, quotes and tables turn into plain text with visible formatting marks.",
           "**Check your deadlines.** Every date in our sample CSV files appeared a day early on US Pacific time, so compare a few against your original table before moving the rest.",
           "**A whole workspace takes a cloud account.** AppFlowy uses its cloud to import a full Notion workspace; without an account, you import individual Markdown and CSV files.",
           "**Adding teammates can cost more.** AppFlowy’s free cloud plan is for one person, and Pro costs $12 per person a month billed yearly, versus $10 for Notion Plus.",
