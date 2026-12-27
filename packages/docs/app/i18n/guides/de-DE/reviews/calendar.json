@@ -81,8 +81,8 @@
       "t": "Eine synthetische Arbeitswoche in Agent-Native Calendar mit farbigen Terminblöcken und drei vorgeschlagenen Fokusblöcken am unteren Rand vom optionalen Focus Blocks-Mod"
     },
     "rev:calendar:method[0][0]": {
-      "h": "a9ed44e2e856",
-      "t": "Unsere Beschreibungen von Agent-Native Calendar stammen aus dem Eintrag der App, veröffentlichten Bildern synthetischer Zeitpläne und dem Open-Source-Vorlagencode, abgesehen vom Testen von sechs Kalenderdateien (vier mit abgelehnten wiederkehrenden Terminen, zwei ohne wiederkehrende Termine akzeptiert) und 12 verschiedenen ICS-Dateien über den Import-Reader (vier von Mozilla, acht aus der icalendar-Bibliothek; drei exakte Duplikate einmal gezählt; 21 Termine behielten ihre Titel; das Speichern in ein Konto wurde nicht getestet). Wir haben die Buchungsseite, die Rücksynchronisation, externe Feeds und Mods der App nicht live getestet."
+      "h": "63aedd8bfc99",
+      "t": "Unsere Beschreibungen von Agent-Native Calendar stammen aus seinem Eintrag, veröffentlichten Bildern synthetischer Zeitpläne und dem Open-Source-Template-Code, abgesehen von Tests mit sechs Kalenderdateien (vier mit sich wiederholenden Terminen wurden abgelehnt, zwei ohne sich wiederholende Termine wurden angenommen) und 12 verschiedenen ICS-Dateien über den Import-Reader (vier von Mozilla, acht aus der Bibliothek icalendar; drei exakte Duplikate wurden einmal gezählt; 21 Termine behielten ihre Titel; das Speichern in einem Konto wurde nicht getestet). Wir haben einen Link für wiederkehrende Buchungen in einer lokalen Entwicklungskopie mit einem synthetischen Kalender und ohne ausgehende E-Mails verwendet. Ein nicht angemeldeter Gast sah 14 von 16 Zeitfenstern an einem Tag mit zwei Konflikten. Zwei Versuche an diesem Tag wurden als belegt abgelehnt. Eine Buchung an einem anderen Tag war erfolgreich. Gehostete Buchungsseiten, Sync-back, externe Feeds oder Mods live haben wir nicht geprüft."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -377,8 +377,8 @@
       "t": "In Google Calendar können Sie Aufgaben neben Ihren Ereignissen verwalten. In Agent-Native Calendar haben wir keine Aufgabenliste gefunden."
     },
     "rev:calendar:note:booking": {
-      "h": "5bfa93b36a71",
-      "t": "Ein kostenloses privates Google-Konto erhält eine Buchungsseite. In Workspace Frontline und Essentials ist keine enthalten. Laut unserem Eintrag können Gäste in Agent-Native Calendar aus Ihren verfügbaren Buchungszeiten wählen. Wir haben die Buchungsseite nicht getestet."
+      "h": "b23addb00ca9",
+      "t": "Ein kostenloses persönliches Google-Konto erhält eine Buchungsseite, aber Workspace Frontline und Essentials enthalten keine. In einer lokalen Kopie von Agent-Native Calendar ließ die Buchungsseite belegte Zeiten aus und entfernte ein Zeitfenster, sobald ein Gast es gebucht hatte."
     },
     "rev:calendar:note:conflicts": {
       "h": "6c7af021a0a2",
@@ -416,14 +416,6 @@
       "h": "7393b60bec6a",
       "t": "Wie finde ich eine Zeit, die für alle passt?"
     },
-    "rev:calendar:story:week-planning.body": {
-      "h": "a4de7ed5c398",
-      "t": "**Sie können die Kalender Ihrer Teamkollegen neben all Ihren verbundenen Konten sehen.** Drücken Sie W für die Woche und P, um zu sehen, wer beschäftigt ist. D und M wechseln zur Tages- und Monatsansicht, und ⌘K durchsucht Termine.\n\nUm ein Meeting zu verschieben, sucht Find a new time in Ihren Kalendern nach freien Zeiten. Die optionale Mod Conflict Preview fügt das hier gezeigte Überlappungsfeld hinzu. Ihre Vorschläge um 1 PM und 2 PM gelten für eine Beispielwoche."
-    },
-    "rev:calendar:story:week-planning.img[0].alt": {
-      "h": "25c1d8a13c42",
-      "t": "Eine synthetische Woche in Agent-Native Calendar mit der Seitenleiste mit Scheduling, Meet with und My calendars, mit Find a new time im Terminpanel und dem optionalen Conflict Preview-Mod, das 1 PM und 2 PM für ein sich überschneidendes Meeting vorschlägt"
-    },
     "rev:calendar:story:bookings.b[0].t[0]": {
       "h": "8b704ea27938",
       "t": "**Beide Kalender bieten kostenlose Buchungslinks.** Ein persönliches Google Calendar-Konto umfasst eine Buchungsseite. Berechtigte kostenpflichtige Tarife prüfen außerdem mehrere Kalender gleichzeitig, senden Gästen Erinnerungen und nehmen Stripe-Zahlungen entgegen."
@@ -437,8 +429,8 @@
       "t": " , die nach einer Buchung ablaufen, und "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "5bc84dc445c5",
-      "t": "Wir haben die Buchungsseiten, Erinnerungs-E-Mails und den Live-Abgleich von Agent-Native Calendar nicht getestet, und es gibt keine Möglichkeit, eine Zahlung einzuziehen."
+      "h": "28689bb3e33a",
+      "t": "**Die lokale Buchungsseite blendete zwei Kalenderkonflikte aus.** Ein Gast buchte 10 Uhr und das Meeting erschien im Kalender. Der nächste Besucher sah dieses Zeitfenster nicht mehr. Zwei andere Zeiten wurden als verfügbar angezeigt, kamen aber als belegt zurück, als der Gast versuchte zu buchen.\n\nAgent-Native Calendar nimmt keine Zahlungen entgegen. Gehostete Buchungen, Erinnerungs-E-Mails oder den Live-Sync mit Google haben wir nicht geprüft."
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",
@@ -447,10 +439,6 @@
     "rev:calendar:story:planning-limits.body": {
       "h": "3e6a50df0944",
       "t": "**Aufgabenlisten, Handy-Benachrichtigungen und .ics-Dateien mit wiederkehrenden Terminen bleiben alle in Google Calendar.** Die zwei Dateien ohne wiederkehrende Termine, die wir ausprobiert haben, wurden akzeptiert.\n\nGoogles Fokuszeit kann Einladungen für dich auf berechtigten Arbeits- und Schultarifen auch ablehnen. Das optionale Focus Blocks-Mod von Agent-Native Calendar schlägt nur Lücken von 60 bis 120 Minuten vor, und wir haben es nicht getestet."
-    },
-    "rev:calendar:story:week-planning.credit[0]": {
-      "h": "83af58472a77",
-      "t": "Mit unserem Conflict Preview-Mod angezeigt."
     },
     "rev:calendar:story:bookings.b[1].t[1]": {
       "h": "62cc7cecabca",
@@ -483,6 +471,34 @@
     "rev:calendar:perf": {
       "h": "11bfc4a7edf4",
       "t": "**Agent-Native Calendar importierte 5,000 Termine in 1.2 Sekunden. Thunderbird brauchte fast drei Minuten.** Das Blättern durch fünf Monate war in Agent-Native Calendar ebenfalls schneller. Thunderbird fand fünf Termine ein wenig schneller."
+    },
+    "rev:calendar:story:week-planning.b[0].t[0]": {
+      "h": "6ea373b478fc",
+      "t": "**Du siehst die Kalender deiner Teamkollegen neben all deinen verbundenen Konten.** Drücke W für die Woche und P, um zu sehen, wer beschäftigt ist. D und M wechseln zur Tages- und Monatsansicht, und ⌘K sucht nach Terminen."
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].alt": {
+      "h": "292e98765941",
+      "t": "Sieben Tage Studio-Termine, vom Galerie-Rundgang am Sonntag bis zum offenen Studio am Samstag, mit dem Design-Workshop am Mittwochvormittag"
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].detail": {
+      "h": "0a22a898199a",
+      "t": "19 Termine von Sonntag, 7. Januar bis Samstag, 13. Januar"
+    },
+    "rev:calendar:story:week-planning.b[2].t[0]": {
+      "h": "2879c1efe980",
+      "t": "Um ein Meeting zu verschieben, sucht Neue Zeit finden nach freien Fenstern in deinen Kalendern. Die optionale Mod Konfliktvorschau fügt das hier gezeigte Panel mit Überschneidungen hinzu. Seine Vorschläge um 13 Uhr und 14 Uhr gelten für eine Beispielwoche."
+    },
+    "rev:calendar:story:bookings.b[4].img[0].alt": {
+      "h": "008afcdc19e8",
+      "t": "Das Gastformular fragt nach Name und E-Mail-Adresse, bevor ein Meeting für Montag, 28. Dezember um 10:30 Uhr Pacific Time geplant wird"
+    },
+    "rev:calendar:story:bookings.b[4].img[0].detail": {
+      "h": "f767f93ec5b1",
+      "t": "10:30 Uhr ausgewählt, vor der Buchung"
+    },
+    "rev:calendar:story:week-planning.b[3].img[0].alt": {
+      "h": "25c1d8a13c42",
+      "t": "Eine synthetische Woche in Agent-Native Calendar mit der Seitenleiste mit Scheduling, Meet with und My calendars, mit Find a new time im Terminpanel und dem optionalen Conflict Preview-Mod, das 1 PM und 2 PM für ein sich überschneidendes Meeting vorschlägt"
     }
   }
 }

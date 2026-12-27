@@ -469,8 +469,8 @@
       "t": "选中要替换的单词，选择 Generate > Tone。**哔声会替换这个单词，而不会让句子的其余部分移位。**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
-      "h": "c85c0c86a36e",
-      "t": "Audacity 4 中一句话的波形，其中 Tuesday 一词被选定"
+      "h": "72d1c16e4be1",
+      "t": "Audacity 4 中一句口语句子的波形，其中单词 audio 已被选中"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].detail": {
       "h": "cf21dbcf13fc",

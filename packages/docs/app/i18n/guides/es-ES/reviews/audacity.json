@@ -469,8 +469,8 @@
       "t": "Selecciona la palabra y elige Generate > Tone. **El pitido reemplaza la palabra sin desplazar el resto de la frase.**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
-      "h": "c85c0c86a36e",
-      "t": "La forma de onda de una frase hablada en Audacity 4, con la palabra Tuesday seleccionada"
+      "h": "72d1c16e4be1",
+      "t": "La forma de onda de una frase hablada en Audacity 4, con la palabra audio seleccionada"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].detail": {
       "h": "cf21dbcf13fc",

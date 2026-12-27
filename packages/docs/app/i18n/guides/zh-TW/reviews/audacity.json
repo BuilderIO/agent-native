@@ -469,8 +469,8 @@
       "t": "選取那個字，再選擇「Generate > Tone」。**蜂鳴聲會取代那個字，又不會移動句子其餘部分。**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
-      "h": "c85c0c86a36e",
-      "t": "Audacity 4 中一句朗讀句子的波形，其中 Tuesday 一字已被選取"
+      "h": "72d1c16e4be1",
+      "t": "Audacity 4 中朗讀句子的波形，其中已選取「audio」一詞"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].detail": {
       "h": "cf21dbcf13fc",

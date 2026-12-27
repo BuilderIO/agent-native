@@ -509,8 +509,8 @@
       "t": "**3つのうちいずれも、Lightroomライブラリ全体をそのまま持ち込めません。** RAWファイル自体は広く開けますが、カタログ、Smart Collections、色の再現は異なります。"
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "12287c6962b9",
-      "t": "RAW ファイルは開きましたが、カタログや XMP の読み込みは試していません。LightCraft では、一部の Nikon、Olympus、OM System のファイルがプレビューとしてのみ開きます。"
+      "h": "0a9360aa4fa4",
+      "t": "LightCraft は Mac 上で XMP プリセットを適用しました。カタログをインポートしたり、RAW 写真の隣にある XMP ファイルから編集内容を読み取ったりすることは試していません。LightCraft は Nikon、Olympus、OM System の一部のファイルを開きますが、プレビューとしてのみです。"
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -737,8 +737,8 @@
       "t": "Adobe Lightroom と LightCraft はどちらも、傾いた壁を補正するトリミング機能とスライダーを備えています。LightCraft の自動水平補正は実際の建物ではうまくいかないことがあり、スライダーでの調整が必要な場合があります。darktable は収束する縦線や横線を自動で見つけて補正できます。または、自分で線を引いてスライダーを調整することもできます。RawTherapee にはトリミング機能と、ガイド線を使った遠近補正があります。"
     },
     "cmp:lightroom:row:bring-lightroom-presets.note": {
-      "h": "c98405d9ca3a",
-      "t": "LightCraftのデスクトップアプリはそれらをインポートできますが、Adobe独自のカラープロファイルファイルは読み取れないため、それに依存するプリセットは見た目が異なったり、目に見える効果がなかったりすることがあります。darktableはLightroomプリセットファイルをプリセットとしてインポートしません。Lightroomが写真の横に保存する小さな設定ファイル（XMP）から、露出やトリミングなどの一部の編集は読み取れますが、開発元は結果がまったく同じにはならないと警告しています。RawTherapeeは独自のPP3プロファイルを読み込みます。私たちはLightroomプリセットを読み込む方法を見つけませんでした。"
+      "h": "a607b5058386",
+      "t": "Mac 上では、LightCraft は XMP プリセットの露光とコントラストを適用しました。別途用意された Adobe のカラープロファイルが必要なプリセットは、見た目が異なって見えたり、目に見える効果がなかったりすることがあります。darktable は Lightroom のプリセットファイルをプリセットとしてインポートしません。Lightroom が写真の隣に保存する小さな設定ファイル (XMP) から、露光やトリミングなど一部の編集内容を読み取ることはできますが、開発者によれば結果が完全に一致することは保証されません。RawTherapee は独自の PP3 プロファイルを読み込みます。Lightroom のプリセットを読み込む方法は見つかりませんでした。"
     },
     "cmp:lightroom:row:export-photo.note": {
       "h": "bcfe4837f116",

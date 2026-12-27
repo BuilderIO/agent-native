@@ -1,7 +1,9 @@
 import type { Trial } from "../store-fieldwork";
+const manusSummary =
+  "Manus was faster at typing, and OpenClaw switched screens faster. We tested the message box and menus in both desktop apps. We didn’t measure how fast either assistant answers.";
+
 export const manusPerformance = {
-  summary:
-    "Manus was faster at typing, and OpenClaw switched screens faster. We tested the message box and menus in both desktop apps. We didn’t measure how fast either assistant answers.",
+  summary: manusSummary,
   scope:
     "Middle time per job on one Mac · Five rounds of typing and deleting, three of switching · December 27, 2026",
   method:
@@ -13,7 +15,7 @@ export const manusPerformance = {
 export const manusTrial: Trial = {
   fullGroup: true,
   platform: "mac",
-  summary: manusPerformance.summary,
+  summary: manusSummary,
   scope: manusPerformance.scope,
   method: manusPerformance.method + " " + manusPerformance.limits,
   gradeNotes: {

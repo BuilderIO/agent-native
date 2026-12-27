@@ -121,8 +121,8 @@
       "t": "**Lightroom Classic es el más rápido para exportar una sesión terminada, con darktable justo detrás.** RawTherapee tarda notablemente más, y LightCraft puede tardar varios minutos, incluso con una corrección de un cierre que el propio lanzamiento de sus fabricantes no tiene.\n\nPara abrir una carpeta nueva, darktable y RawTherapee se sienten casi instantáneos, y darktable aclara un lote más rápido."
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "7efc2aa46403",
-      "t": "Usamos las aplicaciones web y para Mac, versiones 0.22.0 y 0.23.0. La nota de Funciones corresponde a la aplicación de escritorio, porque en la web solo comprobamos algunas funciones. La compatibilidad con catálogos y ajustes preestablecidos en la aplicación de escritorio se basa en la documentación. La limitación de perfil para los ajustes preestablecidos se aplica a 0.23.0."
+      "h": "dab94760f424",
+      "t": "Usamos las aplicaciones web y para Mac, versiones 0.22.0 y 0.23.0. La nota de Funciones cubre la aplicación de escritorio porque en la web solo comprobamos algunas funciones. El soporte de catálogos de escritorio procede de la documentación. En un Mac, LightCraft 0.23.0 aplicó un preset XMP sintético a un PNG. La exposición subió a +0.50 y el contraste a +25. Restablecer restauró los ajustes originales. No probamos archivos .lrtemplate. La limitación del perfil del preset se aplica a la 0.23.0."
     },
     "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",
@@ -193,12 +193,12 @@
       "t": "Los lotes RAW más pequeños (de hasta 30 megapíxeles) se exportaron sin problemas. **Los lotes con una foto de 42 megapíxeles o mayor se bloqueaban repetidamente y no producían ningún archivo.**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "fbd040238f7d",
-      "t": "Lee ajustes XMP, según su documentación"
+      "h": "27df9d5775f1",
+      "t": "Aplicó un preset XMP en Mac"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "bb4f930c9cd7",
-      "t": "La importación de ajustes preestablecidos está documentada para la app de escritorio (no la hemos probado allí), mientras que el selector de ajustes preestablecidos no se abría en la versión ofrecida aquí. LightCraft no puede leer los archivos de perfil de color independientes de Adobe, así que los ajustes preestablecidos que dependen de uno pueden verse diferentes o no tener ningún efecto visible."
+      "h": "1bb58279868e",
+      "t": "La aplicación para Mac aclaró la foto y aumentó el contraste para que coincidiera con el preset. El selector de presets de la aplicación web no se abrió. LightCraft no puede leer los archivos de perfil de color separados de Adobe, así que los presets que dependen de uno pueden verse diferentes o no tener un efecto visible."
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "70a720a71b30",
@@ -597,8 +597,8 @@
       "t": "Adobe Lightroom y LightCraft incluyen herramientas de recorte y controles deslizantes para corregir paredes inclinadas. La corrección automática de la perspectiva de LightCraft puede fallar con edificios reales, así que quizá tenga que usar los controles deslizantes."
     },
     "rev:lightcraft:note:bring-lightroom-presets": {
-      "h": "48ba1790c4df",
-      "t": "La app de escritorio de LightCraft los importa, pero no puede leer los archivos de perfil de color propios de Adobe, así que los ajustes preestablecidos que dependen de uno pueden verse diferentes o no tener ningún efecto visible."
+      "h": "3ab4c94a4e9a",
+      "t": "En un Mac, LightCraft aplicó la exposición y el contraste de un preset XMP. Los presets que necesitan un perfil de color separado de Adobe pueden verse diferentes o no tener un efecto visible."
     },
     "rev:lightcraft:note:export-photo": {
       "h": "7d77e010c5a8",

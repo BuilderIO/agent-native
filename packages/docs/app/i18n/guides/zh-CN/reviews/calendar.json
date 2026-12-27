@@ -81,8 +81,8 @@
       "t": "Agent-Native Calendar 中一个合成工作周，带有彩色事件块，下方有三个建议的专注时块，来自可选的 Focus Blocks mod"
     },
     "rev:calendar:method[0][0]": {
-      "h": "a9ed44e2e856",
-      "t": "关于 Agent-Native Calendar 的描述来自其列表、合成日程的发布图片和开源模板代码，但我们也测试了六个日历文件（四个带重复事件的被拒绝，两个不带重复事件的被接受）和 12 个不同的 ICS 文件（通过 Import 阅读器读取；四个来自 Mozilla，八个来自 icalendar 库；三个完全重复的只计一次；21 个事件保留了标题；保存到账户未测试）。我们还没有实际测试它的预订页面、同步回写、外部信息源或 mod。"
+      "h": "63aedd8bfc99",
+      "t": "关于 Agent-Native Calendar 的说明来自其上架信息、合成日程的已发布图片以及开源模板代码，另有我们通过导入读取器测试的六个日历文件（四个含有重复事件的文件被拒绝，两个不含重复事件的文件被接受）和 12 个不同的 ICS 文件（四个来自 Mozilla，八个来自 icalendar 库；三个完全重复的文件只计一次；21 个事件保留了标题；未测试保存到账户）。我们使用了一个本地开发副本上的重复预订链接，该副本采用合成日历，并且不发送外发邮件。一位未登录的访客在有两处冲突的一天看到了 16 个时段中的 14 个。那天有两次尝试因时段已被占用而被拒绝。另一天的预订成功了。我们尚未实测托管预订页面、同步回写、外部信息源或在线运行的 mods。"
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -377,8 +377,8 @@
       "t": "Google Calendar 支持在活动旁管理任务。我们在 Agent-Native Calendar 中没有找到任务列表。"
     },
     "rev:calendar:note:booking": {
-      "h": "5bfa93b36a71",
-      "t": "免费的 Google 个人账号可使用一个预约页面，但 Workspace Frontline 和 Essentials 不包含预约页面。我们的产品页面称，访客可以在 Agent-Native Calendar 中从您的可预约时段里选择时间；我们没有测试它的预约页面。"
+      "h": "b23addb00ca9",
+      "t": "免费的个人 Google 账户可以获得一个预订页面，但 Workspace Frontline 和 Essentials 则不包含任何预订页面。在 Agent-Native Calendar 的本地副本中，预订页面会排除忙碌时间，并在访客预订后移除该时段。"
     },
     "rev:calendar:note:conflicts": {
       "h": "6c7af021a0a2",
@@ -416,14 +416,6 @@
       "h": "7393b60bec6a",
       "t": "我怎么找到对每个人都合适的时间？"
     },
-    "rev:calendar:story:week-planning.body": {
-      "h": "a4de7ed5c398",
-      "t": "**您可以并排查看队友的日历和您连接的全部账户。** 按 W 查看周视图，按 P 查看谁比较忙。按 D 和 M 可切换到日视图和月视图，按 ⌘K 搜索活动。\n\n如需重新安排会议，“查找新时间”会跨您的日历寻找空档。这里显示的可选 Conflict Preview 模组添加了重叠面板。其建议的下午 1 点和 2 点是针对一周的样例日程。"
-    },
-    "rev:calendar:story:week-planning.img[0].alt": {
-      "h": "25c1d8a13c42",
-      "t": "Agent-Native Calendar 中的一个合成一周，侧边栏显示 Scheduling、Meet with 和 My calendars，事件面板中有 Find a new time，可选的 Conflict Preview mod 为重叠会议建议了 1 PM 和 2 PM"
-    },
     "rev:calendar:story:bookings.b[0].t[0]": {
       "h": "8b704ea27938",
       "t": "**两个日历都提供免费的预订链接。** 个人 Google Calendar 账户包含一个预订页面。符合条件的付费计划还可同时核查多个日历、向访客发送提醒并通过 Stripe 收款。"
@@ -437,8 +429,8 @@
       "t": " 预订一次后过期的链接，以及 "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "5bc84dc445c5",
-      "t": "我们还没有测试 Agent-Native Calendar 的预订页面、提醒邮件或实际同步回写，也没有方式收款。"
+      "h": "28689bb3e33a",
+      "t": "**本地预订页面隐藏了两处日历冲突。** 一位访客预订了上午 10 点，会议随即出现在日历上。下一位访客便看不到该时段了。还有两个时间显示为空闲，但访客尝试预订时却返回已被占用。\n\nAgent-Native Calendar 不收取付款。我们尚未检查托管预订、提醒邮件或 Google 的实时同步。"
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",
@@ -447,10 +439,6 @@
     "rev:calendar:story:planning-limits.body": {
       "h": "3e6a50df0944",
       "t": "**任务列表、手机提醒和带重复事件的 .ics 文件全都留在 Google Calendar。**我们试的两个不带重复事件的文件被接受了。\n\n在符合条件的工作和学校方案上，Google 的 Focus time 还可以替你拒绝邀请。Agent-Native Calendar 的可选 Focus Blocks mod 只会建议 60 到 120 分钟的空档，我们还没有测试过。"
-    },
-    "rev:calendar:story:week-planning.credit[0]": {
-      "h": "83af58472a77",
-      "t": "此处展示了我们的 Conflict Preview 模组。"
     },
     "rev:calendar:story:bookings.b[1].t[1]": {
       "h": "62cc7cecabca",
@@ -483,6 +471,34 @@
     "rev:calendar:perf": {
       "h": "11bfc4a7edf4",
       "t": "**Agent-Native Calendar 用 1.2 秒导入了 5,000 个事件。Thunderbird 花了近三分钟。**在 Agent-Native Calendar 里翻看五个月也更快。Thunderbird 查找五个事件稍快一些。"
+    },
+    "rev:calendar:story:week-planning.b[0].t[0]": {
+      "h": "6ea373b478fc",
+      "t": "**你可以同时查看队友的日历和你所有已连接账户的日历。** 按 W 查看周视图，按 P 查看谁在忙碌。D 和 M 分别切换到日视图和月视图，⌘K 则搜索事件。"
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].alt": {
+      "h": "292e98765941",
+      "t": "七天的工作室活动，从星期日的画廊漫步到星期六的开放工作室，周三上午是设计工作坊"
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].detail": {
+      "h": "0a22a898199a",
+      "t": "1 月 7 日星期日至 1 月 13 日星期六，共 19 个事件"
+    },
+    "rev:calendar:story:week-planning.b[2].t[0]": {
+      "h": "2879c1efe980",
+      "t": "要重新安排会议时间，Find a new time 会在你的日历中查找空档。可选的 Conflict Preview mod 添加了此处所示的重叠面板。它建议的下午 1 点和 2 点针对的是一个示例周。"
+    },
+    "rev:calendar:story:bookings.b[4].img[0].alt": {
+      "h": "008afcdc19e8",
+      "t": "访客表单要求填写姓名和电子邮件地址，然后才能在太平洋时间 12 月 28 日星期一上午 10:30 预约会议"
+    },
+    "rev:calendar:story:bookings.b[4].img[0].detail": {
+      "h": "f767f93ec5b1",
+      "t": "已选中上午 10:30，此时尚未提交预订"
+    },
+    "rev:calendar:story:week-planning.b[3].img[0].alt": {
+      "h": "25c1d8a13c42",
+      "t": "Agent-Native Calendar 中的一个合成一周，侧边栏显示 Scheduling、Meet with 和 My calendars，事件面板中有 Find a new time，可选的 Conflict Preview mod 为重叠会议建议了 1 PM 和 2 PM"
     }
   }
 }
