@@ -1167,15 +1167,7 @@ export const gradeReasons: Partial<
       },
     },
   },
-  "alternatives/premiere-pro": {
-    "Premiere Pro": {
-      Performance: {
-        sentence:
-          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
-      },
-    },
-  },
+  "alternatives/premiere-pro": {},
   "alternatives/sibelius": {
     Sibelius: {
       Development: {
@@ -1802,13 +1794,6 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    "Premiere Pro": {
-      Performance: {
-        sentence:
-          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
-      },
-    },
   },
   "reviews/freecad": {
     FreeCAD: {
@@ -1918,13 +1903,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/kdenlive": {
-    "Premiere Pro": {
-      Performance: {
-        sentence:
-          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
-      },
-    },
     Kdenlive: {
       Performance: {
         sentence:
@@ -2331,13 +2309,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/shotcut": {
-    "Premiere Pro": {
-      Performance: {
-        sentence:
-          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not graded",
-      },
-    },
     Shotcut: {
       Performance: {
         sentence:

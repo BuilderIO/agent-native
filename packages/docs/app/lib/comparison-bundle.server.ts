@@ -26,7 +26,11 @@ export function comparisonBundleInput(
         row.performanceNote === speedNotes[app]
       )
         continue;
-      speedNotes[reviewId ? reviewId + ":" + app : app] = row.performanceNote;
+      // The Premiere Pro reviews kept the notes their comparison used to show,
+      // so those notes keep their translation keys.
+      speedNotes[
+        reviewId && slug !== "premiere-pro" ? reviewId + ":" + app : app
+      ] = row.performanceNote;
     }
   }
   collect(report);
