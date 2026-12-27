@@ -19,12 +19,12 @@ export const texturecraft: AppGuide = {
       "TextureCraft lets you paint 3D models for free. Halfway through a project in Painter, switching hinges on **keeping your layers and masks editable**.",
     good: [
       "**You can check your painting as you go.** On Mac, a stroke on the flat texture shows up on the 3D model, so you can catch a misplaced mark early.",
-      "**You can build a finish without a brush.** TextureCraft’s command-line tool combined materials, fills and masks to give a camera a leather strap, glass lens and worn metal rims.",
+      "**You can build a finish without a brush.** Layers and masks gave our camera a leather strap, a glass lens and worn metal rims. We made that finish from the command line.",
       "**Try it in a browser first.** That’s the edition Get installs, and the separate desktop apps are free too.",
     ],
     bad: [
       "**Check that it starts on your PC.** A Windows user reported crashes at startup in earlier releases, before the makers disabled a memory check they suspected.",
-      "**Keep Painter for your material library.** TextureCraft’s file guide doesn’t list an importer for Adobe’s adjustable SBSAR materials.",
+      "**Keep Painter for your material library.** We found no documented way to import Adobe’s adjustable SBSAR materials.",
       "**Its own project files may change.** TextureCraft's makers call it an alpha and haven't settled the format. Export your finished textures as well as saving the project.",
     ],
   },
@@ -112,7 +112,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "wear-and-scratches",
       heading: "Can I give painted edges a worn finish?",
-      body: "**The edge wear generator can expose metal under paint without you tracing each edge.** On the camera model, TextureCraft’s command-line tool exposed nickel along the lens rims.\n\nBake the model first and check the bake again if the model changes. TextureCraft’s guide says a clock marks maps that need updating.\n\nAdobe’s Metal Edge Wear tool also uses baked maps to locate edges.",
+      body: "**The edge wear generator can expose metal under paint without you tracing each edge.** On our camera, the mask exposed nickel along the lens rims.\n\nBake the model first and check the bake again if the model changes. Look for a clock beside maps that need updating.\n\nAdobe’s Metal Edge Wear tool also uses baked maps to locate edges.",
       images: [
         {
           label: "TextureCraft, command-line render",
@@ -132,7 +132,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "painting-by-hand",
       heading: "Can I paint on the model by hand?",
-      body: "**Good for placing marks, but try your own pen before you rely on it.** You can paint on the flat texture and see where the stroke lands on the model.\n\nOn Mac, a checkmark we painted on the flat texture appeared in both the exported color and roughness maps. Its guide says you can paint directly on the model too, and that strokes cross seams and stay off the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes describe pressure support on Mac and Linux, but its guide rules it out in desktop browsers.\n\nOne person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter.\n\nWe haven’t tested a tablet in either app.",
+      body: "**Good for placing marks, but try your own pen before you rely on it.** You can paint on the flat texture and see where the stroke lands on the model.\n\nOn Mac, a checkmark we painted on the flat texture appeared in both the exported color and roughness maps. TextureCraft also describes painting across seams directly on the model without marking the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes describe pressure support on Mac and Linux, but its guide rules it out in desktop browsers.\n\nOne person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter.\n\nWe haven’t tested a tablet in either app.",
       images: [
         {
           label: "TextureCraft, the makers’ example from an early version",
@@ -244,15 +244,15 @@ export const texturecraft: AppGuide = {
     "studio-color":
       "TextureCraft shows the OpenColorIO setting but doesn’t let you use it.",
     "pen-pressure":
-      "Adobe documents pressure for brush size and flow. In TextureCraft, desktop browsers lack pen pressure. The Mac and Linux apps added it in 0.7.3. We haven’t tried a pen.",
+      "Adobe documents pressure for brush size and flow. In TextureCraft, desktop browsers lack pen pressure. The Mac and Linux apps support it. We haven’t tried a pen.",
     "alembic-models":
       "Adobe documents Alembic mesh import. Painter and TextureCraft bring in a single frame. TextureCraft rules out older HDF5 files. Whether Painter opens that older format is unknown.",
     "layer-masks":
-      "Use a mask to limit a layer to part of the model. In TextureCraft’s command-line tool, a mask kept the leather below the camera’s metal top.",
+      "Use a mask to limit a layer to part of the model. On our camera, a mask kept the leather below the metal top.",
     "smart-materials":
-      "Adobe documents a Metal Edge Wear generator. TextureCraft’s command-line tool used an edge wear mask to expose nickel around the lens.",
+      "Painter offers Metal Edge Wear. In TextureCraft, an edge wear mask exposed nickel around the lens.",
     "mesh-map-baking":
-      "Baking records details such as the curvature of a surface so a mask can follow its edges. The camera model was baked with TextureCraft’s command-line tool.",
+      "Baking records details such as the curvature of a surface so a mask can follow its edges. We baked the camera before adding wear to the rims.",
     "export-presets":
       "Adobe and TextureCraft list presets for Unreal, Unity and Roblox. TextureCraft also lists Godot 4.",
     "udim-tiles":
@@ -292,7 +292,7 @@ export const texturecraft: AppGuide = {
     ],
     [
       "Can Claude or another AI agent do the texturing?",
-      "**An agent can bake maps, add layers, paint and export.** We used TextureCraft’s command-line tool to texture the camera without an agent. Adobe documents Python scripting for Painter.",
+      "**An agent can bake maps, add layers, paint and export.** We textured the camera without an agent, so we haven’t checked how well one handles that job. Adobe documents Python scripting for Painter.",
       "How agents control TextureCraft",
       "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/control-protocol.md",
     ],
