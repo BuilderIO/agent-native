@@ -936,14 +936,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:alternatives/tableplus:DbGate:User feedback.s": {
-      "h": "832c29386b4a",
-      "t": "Wir haben die 10 Erfahrungsberichte aus erster Hand, die für eine Bewertung des Nutzer-Feedbacks zu DbGate erforderlich sind, nicht verifiziert."
-    },
-    "gr:alternatives/tableplus:DbGate:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Berichte"
-    },
     "alt:tableplus:app:dbeaver.slides[0].clip.alt": {
       "h": "303db7330aa7",
       "t": "Eine erfundene Fährentabelle in DBeaver. Eine Abfrage zeigt nur die Zeilen an, in denen bikes_left den Wert 3 oder höher hat. Eine zweite Abfrage zeigt wieder alle Fähren."

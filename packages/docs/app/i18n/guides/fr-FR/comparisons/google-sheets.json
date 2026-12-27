@@ -796,14 +796,6 @@
       "h": "6cd49c0652e4",
       "t": "Pas encore testable"
     },
-    "gr:alternatives/google-sheets:Univer Sheets:User feedback.s": {
-      "h": "ced0289ac6a9",
-      "t": "Nous avons vérifié moins de 10 avis de première main sur l’éditeur de feuilles de calcul Univer. Nous n’avons donc pas évalué les avis des utilisateurs."
-    },
-    "gr:alternatives/google-sheets:Univer Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Trop peu d’avis"
-    },
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets : commande de gel de la sélection"

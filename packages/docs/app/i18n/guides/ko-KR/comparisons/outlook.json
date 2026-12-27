@@ -600,14 +600,6 @@
       "h": "6cd49c0652e4",
       "t": "아직 시험할 수 없음"
     },
-    "gr:alternatives/outlook:MailCraft:User feedback.s": {
-      "h": "35611fa40088",
-      "t": "MailCraft 메일 앱에 관한 직접 작성된 의견을 10개 미만으로 확인했으므로 사용자 피드백 등급을 매기지 않았습니다."
-    },
-    "gr:alternatives/outlook:MailCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고서가 너무 적음"
-    },
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.s": {
       "h": "fe143b860de8",
       "t": "다른 사람이 작성한 Outlook 초안 중 사용 권한이 있는 10개가 없어서 시험해 보지 않았습니다."
@@ -623,14 +615,6 @@
     "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",
       "t": "시험하지 않음"
-    },
-    "gr:alternatives/outlook:Thunderbird:User feedback.s": {
-      "h": "91f8ff25b070",
-      "t": "Thunderbird 사용자 피드백 등급을 산정하는 데 필요한 직접 작성된 의견 10개를 확인하지 못했습니다."
-    },
-    "gr:alternatives/outlook:Thunderbird:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고서가 너무 적음"
     }
   }
 }

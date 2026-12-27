@@ -569,8 +569,8 @@
       "t": "Seul Concat ouvre les projets CapCut, et seulement comme un montage de base à sens unique, sans effets ni transitions."
     },
     "alt:capcut:compat.table.caption": {
-      "h": "81294a39da46",
-      "t": "Concat a conservé les deux coupes dans chacun de nos quatre projets CapCut simples. Il a averti de l'absence d'audio dans les trois que nous avions créés sans pistes audio. Nous n'avons trouvé aucun des 10 projets publiés avec leurs médias d'origine, donc cet import n'a pas de note. Nous n'avons pas testé les projets chiffrés."
+      "h": "89173d93a6b9",
+      "t": "Concat a conservé les deux coupes dans chacun de nos quatre projets CapCut simples. Il a signalé l’absence de piste audio dans les trois que nous avons créés sans pistes audio. Nous n’avons pas trouvé 10 projets publiés avec leurs médias originaux. Quatre projets sont trop peu pour une note. Nous n’avons pas testé de projets chiffrés."
     },
     "alt:capcut:compat.table.col[0]": {
       "h": "51c727f293eb",
@@ -1001,20 +1001,12 @@
       "t": "Non testé"
     },
     "gr:alternatives/capcut:Concat:Compatibility.s": {
-      "h": "775ed42eb7dd",
-      "t": "Concat a ouvert les quatre projets simples que nous avons créés dans CapCut. Une note nécessite 10 projets publiés par d'autres personnes avec leurs médias d'origine."
+      "h": "a1e58a13cb01",
+      "t": "Concat a ouvert les quatre projets simples que nous avons créés dans CapCut. Nous n’avons pas trouvé dix projets publiés avec leurs médias. Quatre projets sont trop peu pour une note."
     },
     "gr:alternatives/capcut:Concat:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Non noté"
-    },
-    "gr:alternatives/capcut:Concat:User feedback.s": {
-      "h": "efd76d68fb17",
-      "t": "Nous avons trouvé deux témoignages récents de première main, ce qui est insuffisant pour attribuer une note."
-    },
-    "gr:alternatives/capcut:Concat:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Trop peu d'avis"
     },
     "alt:capcut:orig.rev.good[2]": {
       "h": "995e15cb3c4d",

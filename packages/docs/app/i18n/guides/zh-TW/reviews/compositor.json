@@ -672,14 +672,6 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:reviews/compositor:Compositor:User feedback.s": {
-      "h": "6d03d5571f93",
-      "t": "我們找到三則近期的第一手回報，數量不足以評分。"
-    },
-    "gr:reviews/compositor:Compositor:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "回報數量不足"
-    },
     "hl:compositor[0].text": {
       "h": "624937724c76",
       "t": "現代開放原始碼開發力量的絕佳實例就是：我要求新增 Filter Layers（類似調整圖層，但用於模糊與銳化），不到一天就加入應用程式了。"

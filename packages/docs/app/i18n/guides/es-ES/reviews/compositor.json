@@ -672,14 +672,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:reviews/compositor:Compositor:User feedback.s": {
-      "h": "6d03d5571f93",
-      "t": "También encontramos tres opiniones recientes de primera mano, muy pocas para poner una nota."
-    },
-    "gr:reviews/compositor:Compositor:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Muy pocas opiniones"
-    },
     "hl:compositor[0].text": {
       "h": "624937724c76",
       "t": "En un ejemplo asombroso del poder del desarrollo moderno de código abierto, pedí que se añadieran las capas de filtro (como las capas de ajuste, pero para desenfoques y enfoque) y se añadieron a la aplicación en un día."

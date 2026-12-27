@@ -241,8 +241,8 @@
       "t": "**Experimente primeiro o Thunderbird** se você quer um app gratuito para desktop que funcione offline, reúna várias contas em uma caixa de entrada ou precise se conectar ao Microsoft 365.\n\n**Experimente o Agent-Native Mail junto com seu app atual** se você usa Gmail e quer organizar e-mails pelo teclado, usar abas divididas, adiar mensagens e receber resumos de IA no navegador, sem pagar mensalidade.\n\n**Continue com o Superhuman** se você depende da velocidade, dos lembretes de acompanhamento, das confirmações de leitura ou do suporte para iPhone e uso offline em um só lugar."
     },
     "cmp:superhuman:method": {
-      "h": "ff3c01b412b3",
-      "t": "As respostas do Superhuman vêm dos seus planos e páginas de ajuda e do seu fórum da comunidade, e não o usamos. Esta página cobre o app web mais novo Agent-Native Mail. Verificamos seu código público em templates/mail, sua listagem em Apps & Mods e imagens publicadas de mods. Qualquer coisa que não conseguimos confirmar está marcada como desconhecida. Não avaliamos os recursos de um app enquanto os desconhecidos puderem mudar sua nota. Nós criamos o Agent-Native Mail. As respostas do Thunderbird vêm do seu código público e datas de lançamento. Para as imagens, abrimos o Thunderbird 153.9, seu lançamento de longo prazo, no Linux com e-mails e eventos inventados. Não conectamos uma conta nem testamos seus recursos. As fontes de feedback dos usuários de cada app estão listadas com seus relatos. Uma nota de feedback dos usuários precisa de 10 relatos. Compatibilidade aqui significa abrir arquivos de e-mail salvos (.eml e .mbox). Todos os três apps podem funcionar com a mesma caixa de entrada do Gmail, então só importa se você mantém e-mails como arquivos. Deixamos buscar e-mails e anexar arquivos fora da tabela de recursos, porque não conseguimos verificá-los no Superhuman."
+      "h": "f25d25f33cbf",
+      "t": "As respostas do Superhuman vêm de seus planos e páginas de ajuda e de seu fórum da comunidade, e não o usamos. Esta página abrange o app web mais novo Agent-Native Mail. Verificamos seu código público em templates/mail, sua página em Apps & Mods e imagens de mods publicadas. Qualquer coisa que não conseguimos confirmar está marcada como desconhecida. Não avaliamos os recursos de um app enquanto os desconhecidos puderem mudar sua nota. Produzimos o Agent-Native Mail. As respostas do Thunderbird vêm de seu código público e datas de lançamento. Para as imagens, abrimos o Thunderbird 153.9, seu lançamento de longa duração, no Linux com e-mails e eventos inventados. Não conectamos uma conta nem testamos seus recursos. As fontes de feedback do usuário de cada app estão listadas junto com seus relatórios. Uma nota de feedback do usuário precisa de 3 relatórios. Compatibilidade aqui significa abrir arquivos de e-mail salvos (.eml e .mbox). Todos os três apps podem trabalhar com a mesma caixa de correio do Gmail, então isso só importa se você mantém e-mails como arquivos. Deixamos a busca de e-mails e o anexo de arquivos fora da tabela de recursos, porque não conseguimos verificá-los no Superhuman."
     },
     "cmp:superhuman:row:accounts.note": {
       "h": "0e247720e8b3",
@@ -445,8 +445,8 @@
       "t": "Não testado"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
-      "h": "512665d5a966",
-      "t": "Não encontramos relatos recentes em primeira mão sobre o Agent-Native Mail de pessoas fora da equipe Agent-Native. Uma nota precisa de 10."
+      "h": "bbe21f821464",
+      "t": "Nenhuma avaliação pública ainda."
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -475,14 +475,6 @@
     "gr:alternatives/superhuman:Superhuman:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
-    },
-    "gr:alternatives/superhuman:Thunderbird:User feedback.s": {
-      "h": "91f8ff25b070",
-      "t": "Não verificamos as 10 opiniões em primeira mão necessárias para avaliar o feedback dos usuários do Thunderbird."
-    },
-    "gr:alternatives/superhuman:Thunderbird:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Relatórios insuficientes"
     },
     "alt:superhuman:orig.rev.bad[2]": {
       "h": "74ab3110e383",

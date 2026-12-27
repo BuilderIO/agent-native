@@ -672,14 +672,6 @@
       "h": "51e3a01219f2",
       "t": "테스트되지 않음"
     },
-    "gr:reviews/compositor:Compositor:User feedback.s": {
-      "h": "6d03d5571f93",
-      "t": "최근 직접 사용 후기를 3건 찾았지만, 등급을 매기기에는 너무 적습니다."
-    },
-    "gr:reviews/compositor:Compositor:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "후기가 너무 적음"
-    },
     "hl:compositor[0].text": {
       "h": "624937724c76",
       "t": "현대 오픈소스 개발의 힘을 보여주는 놀라운 사례로, 저는 Filter Layers(흐림과 선명도 조정용 레이어로, 조정 레이어와 비슷합니다)를 추가해 달라고 요청했고, 하루 안에 앱에 추가되었습니다."

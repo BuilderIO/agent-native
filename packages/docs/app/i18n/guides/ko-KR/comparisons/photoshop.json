@@ -644,14 +644,6 @@
       "h": "51e3a01219f2",
       "t": "테스트되지 않음"
     },
-    "gr:alternatives/photoshop:Compositor:User feedback.s": {
-      "h": "6d03d5571f93",
-      "t": "최근 실제 사용자가 작성한 보고를 세 건 찾았지만, 등급을 매기기에는 너무 적습니다."
-    },
-    "gr:alternatives/photoshop:Compositor:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고가 너무 적음"
-    },
     "cmp:photoshop:trial.summary": {
       "h": "562314cf48bf",
       "t": "**Compositor는 같은 Mac에서 PhotoCraft가 걸린 시간의 약 절반 만에 전체 크기 PNG를 내보냈습니다.** Compositor는 레이어 PSD를 여는 것도 저장하는 것도 더 빨랐고, 작업당 절반 초 미만이었습니다."

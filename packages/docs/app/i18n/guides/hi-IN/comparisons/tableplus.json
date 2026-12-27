@@ -936,14 +936,6 @@
       "h": "51e3a01219f2",
       "t": "परीक्षण नहीं किया गया"
     },
-    "gr:alternatives/tableplus:DbGate:User feedback.s": {
-      "h": "832c29386b4a",
-      "t": "हमने DbGate की उपयोगकर्ता प्रतिक्रिया को ग्रेड देने के लिए ज़रूरी 10 प्रत्यक्ष राय की पुष्टि नहीं की है।"
-    },
-    "gr:alternatives/tableplus:DbGate:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्टें"
-    },
     "alt:tableplus:app:dbeaver.slides[0].clip.alt": {
       "h": "303db7330aa7",
       "t": "DBeaver में एक काल्पनिक फ़ेरी टेबल। एक क्वेरी में सिर्फ़ वे पंक्तियाँ रहती हैं जिनके bikes_left कॉलम में 3 या उससे ज़्यादा है। दूसरी क्वेरी सभी फ़ेरी वापस दिखाती है।"

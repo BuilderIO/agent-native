@@ -620,14 +620,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:alternatives/amplitude:Amplitude:User feedback.s": {
-      "h": "addbaad9f29b",
-      "t": "ユーザーからの評価を付けるには、Amplitudeについての実体験に基づく意見が10件必要ですが、確認できませんでした。"
-    },
-    "gr:alternatives/amplitude:Amplitude:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "意見が少なすぎます"
-    },
     "gr:alternatives/amplitude:Umami:Compatibility.s": {
       "h": "88915e9462cc",
       "t": "過去のイベント、チャート、設定がこれらのツール間でどの程度移行できるかは、まだテストしていません。"
@@ -635,14 +627,6 @@
     "gr:alternatives/amplitude:Umami:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
-    },
-    "gr:alternatives/amplitude:Umami:User feedback.s": {
-      "h": "956fa1a94073",
-      "t": "Umamiのユーザーからの評価を付けるために必要な、実体験に基づく意見10件を確認できませんでした。"
-    },
-    "gr:alternatives/amplitude:Umami:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "意見が少なすぎます"
     },
     "alt:amplitude:cred[1].text": {
       "h": "049375c0aee4",

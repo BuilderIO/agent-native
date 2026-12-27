@@ -936,14 +936,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:alternatives/tableplus:DbGate:User feedback.s": {
-      "h": "832c29386b4a",
-      "t": "我们尚未核实 DbGate 用户反馈评分所需的 10 条第一手意见。"
-    },
-    "gr:alternatives/tableplus:DbGate:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
-    },
     "alt:tableplus:app:dbeaver.slides[0].clip.alt": {
       "h": "303db7330aa7",
       "t": "DBeaver 中的一张虚构渡轮表。一个查询会筛选出 bikes_left 列中数值为 3 或更大的行。另一个查询会返回所有渡轮。"

@@ -796,14 +796,6 @@
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
     },
-    "gr:alternatives/google-sheets:Univer Sheets:User feedback.s": {
-      "h": "ced0289ac6a9",
-      "t": "我们核实的 Univer 电子表格编辑器一手评价不足 10 条，因此尚未对用户反馈评分。"
-    },
-    "gr:alternatives/google-sheets:Univer Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "评价太少"
-    },
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets：冻结选区命令"

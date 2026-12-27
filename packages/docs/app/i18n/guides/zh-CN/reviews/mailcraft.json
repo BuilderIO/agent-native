@@ -344,14 +344,6 @@
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
     },
-    "gr:reviews/mailcraft:MailCraft:User feedback.s": {
-      "h": "35611fa40088",
-      "t": "我们核实的 MailCraft 邮件应用第一手评价不到 10 条，因此尚未对用户反馈评分。"
-    },
-    "gr:reviews/mailcraft:MailCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
-    },
     "gr:reviews/mailcraft:Microsoft Outlook:Compatibility.s": {
       "h": "fe143b860de8",
       "t": "我们还没有测试，因为没有 10 封由他人撰写且获准使用的 Outlook 草稿。"

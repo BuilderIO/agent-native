@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "لم نختبر"
     },
-    "gr:reviews/posthog:Amplitude:User feedback.s": {
-      "h": "addbaad9f29b",
-      "t": "لم نتمكن من التحقق من 10 آراء مباشرة عن Amplitude، وهو العدد المطلوب لتقييم آراء المستخدمين."
-    },
-    "gr:reviews/posthog:Amplitude:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "عدد الآراء قليل جدًا"
-    },
     "rev:posthog:note:event-charts": {
       "h": "367b8654bfad",
       "t": "يعرض Amplitude وPostHog مدى تكرار الحدث بمرور الوقت، ويقسّمان النتائج حسب إحدى الخصائص. تتيح الخطة المجانية في Amplitude حفظ ما يصل إلى عشرة مخططات."

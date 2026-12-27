@@ -704,22 +704,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:alternatives/chatgpt:Gemini:Performance.s": {
-      "h": "c8f8fea7ec23",
-      "t": "Gemini 的回答来自 Google 服务器上的 AI 模型，因此测得的时间反映的是服务器速度，而不是应用速度。"
-    },
-    "gr:alternatives/chatgpt:Gemini:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前无法测试"
-    },
-    "gr:alternatives/chatgpt:Jan:User feedback.s": {
-      "h": "cbe8195fa1c4",
-      "t": "我们尚未核实 Jan 用户反馈评分所需的 10 条第一手意见。"
-    },
-    "gr:alternatives/chatgpt:Jan:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
-    },
     "orig:chatgpt:perf.summary": {
       "h": "8e3ccacf37b7",
       "t": "速度衡量你能多快开始使用这款应用。它不衡量 AI 回答到达的速度。我们对以下操作计时：打开应用准备输入、打开一段很长的已保存聊天，以及切换到另一段很长的聊天。我们在同一台 Mac 上使用相同的合成对话，并取三轮中的中间值。我们打开 Chrome 时，Open WebUI 的本地服务器已经在运行。把启动服务器也算进去后，其中位数打开时间达到 5.51 秒。"
@@ -779,6 +763,26 @@
     "cmp:chatgpt:add[0].gn[Open WebUI]": {
       "h": "e3790be7770a",
       "t": "Open WebUI 在主表中的评分来自与 Jan 进行的已保存聊天测试。"
+    },
+    "cmp:chatgpt:add[1].scope": {
+      "h": "5c96f4389fa9",
+      "t": "草稿编辑 · 在同一台 Mac 上进行七轮测试 · 2026 年 12 月 27 日"
+    },
+    "cmp:chatgpt:add[1].summary": {
+      "h": "b48a5e27194b",
+      "t": "Gemini 打开稍快，清除草稿也更快。Open WebUI 的替换用时 0.46 秒，Gemini 为 7.05 秒。我们测量的是编辑器，而不是 AI 的回答。"
+    },
+    "cmp:chatgpt:add[1].method": {
+      "h": "c048eb1b1221",
+      "t": "我们通过互联网使用未登录的 Gemini，同时在同一台搭载 M4 的 Mac 上运行 Open WebUI 0.14.3，且其服务器已在运行。我们使用 Chrome 159。未登录的 Gemini 会在 32,000 个字符处截断草稿，因此我们在两个应用中都使用同一份 28,900 字符的日志。我们没有发送任何内容。在两个应用中，粘贴的中位数时间都不足一秒，因此我们用清除草稿代替粘贴作为计时项目。Gemini 的粘贴时间在 0.30 秒到 1.41 秒之间波动。由于时间波动较大，我们在第四轮之前决定改为运行七轮，并保留了全部七轮结果。Gemini 的打开时间波动为 59.7%，替换波动为 105.7%，清除波动为 23.6%。一次替换用了 0.35 秒，其余六次为 6.9 秒到 7.8 秒。Google 显示了三种布局。我们不知道时间为何存在差异。"
+    },
+    "cmp:chatgpt:add[1].gn[Gemini]": {
+      "h": "58675313b28d",
+      "t": "我们将未登录状态下的网站与运行在同一台 Mac 上的 Open WebUI 进行了对比。此项测量的是草稿编辑速度，而不是回答到达的速度。"
+    },
+    "cmp:chatgpt:add[1].gn[Open WebUI]": {
+      "h": "f8d7268e8d24",
+      "t": "主表使用 Open WebUI 与 Jan 的单独测试结果。"
     }
   }
 }

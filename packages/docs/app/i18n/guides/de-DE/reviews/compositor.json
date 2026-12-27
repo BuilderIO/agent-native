@@ -672,14 +672,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:reviews/compositor:Compositor:User feedback.s": {
-      "h": "6d03d5571f93",
-      "t": "Wir haben außerdem drei aktuelle Erfahrungsberichte gefunden, zu wenige für eine Bewertung."
-    },
-    "gr:reviews/compositor:Compositor:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Berichte"
-    },
     "hl:compositor[0].text": {
       "h": "624937724c76",
       "t": "Ein erstaunliches Beispiel für die Kraft moderner Open-Source-Entwicklung: Ich bat um die Ergänzung von Filterebenen (wie Anpassungsebenen, aber für Unschärfe und Schärfe), und sie wurde innerhalb eines Tages zur App hinzugefügt."

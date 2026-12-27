@@ -672,14 +672,6 @@
       "h": "e0ca338739e9",
       "t": "Experimente o drawDB sem uma conta"
     },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.s": {
-      "h": "e9d0108681fc",
-      "t": "Não conseguimos verificar as 10 opiniões de primeira mão necessárias para avaliar o feedback dos usuários do dbdiagram.io."
-    },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Relatos insuficientes"
-    },
     "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",
       "t": "Não podemos dar uma letra porque um script gerou o SQL a partir dos desenhos dos nossos próprios apps."
@@ -687,22 +679,6 @@
     "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Não avaliado"
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "Não conseguimos verificar as 10 opiniões de primeira mão necessárias para avaliar o feedback dos usuários do drawDB."
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Relatos insuficientes"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
-      "h": "fea25d852e59",
-      "t": "Não conseguimos verificar as 10 opiniões de primeira mão necessárias para avaliar o feedback dos usuários do ChartDB."
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Relatos insuficientes"
     },
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",

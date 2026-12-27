@@ -672,14 +672,6 @@
       "h": "e0ca338739e9",
       "t": "बिना अकाउंट के drawDB आज़माएँ"
     },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.s": {
-      "h": "e9d0108681fc",
-      "t": "हमने dbdiagram.io की उपयोगकर्ता प्रतिक्रिया को ग्रेड देने के लिए ज़रूरी 10 प्रत्यक्ष राय की पुष्टि नहीं की है।"
-    },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्टें"
-    },
     "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",
       "t": "हम अक्षर नहीं दे सकते क्योंकि स्क्रिप्ट ने हमारे स्वयं के ऐपों के डिज़ाइनों से SQL बनाया।"
@@ -687,22 +679,6 @@
     "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "ग्रेड नहीं दिया गया"
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "हमने drawDB की उपयोगकर्ता प्रतिक्रिया को ग्रेड देने के लिए ज़रूरी 10 प्रत्यक्ष राय की पुष्टि नहीं की है।"
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्टें"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
-      "h": "fea25d852e59",
-      "t": "हमने ChartDB की उपयोगकर्ता प्रतिक्रिया को ग्रेड देने के लिए ज़रूरी 10 प्रत्यक्ष राय की पुष्टि नहीं की है।"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्टें"
     },
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",

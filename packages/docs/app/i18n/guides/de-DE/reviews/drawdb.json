@@ -468,14 +468,6 @@
       "h": "df51fd741ffd",
       "t": "Unsere kleine erfundene Tabelle „books“ in der drawDB-Version, die Get installiert. Die Einstellungen für die Spalte „note“ sind geöffnet, das Feld Default ist leer."
     },
-    "gr:reviews/drawdb:dbdiagram.io:User feedback.s": {
-      "h": "e9d0108681fc",
-      "t": "Wir haben nicht die 10 Erfahrungsberichte aus erster Hand verifiziert, die für eine Bewertung des Nutzer-Feedbacks zu dbdiagram.io nötig sind."
-    },
-    "gr:reviews/drawdb:dbdiagram.io:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Berichte"
-    },
     "gr:reviews/drawdb:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",
       "t": "Wir können keine Note vergeben, weil ein Skript das SQL aus den Designs unserer eigenen Apps generiert hat."
@@ -483,14 +475,6 @@
     "gr:reviews/drawdb:drawDB:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
-    },
-    "gr:reviews/drawdb:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "Wir haben nicht die 10 Erfahrungsberichte aus erster Hand verifiziert, die für eine Bewertung des Nutzer-Feedbacks zu drawDB nötig sind."
-    },
-    "gr:reviews/drawdb:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Berichte"
     },
     "rev:drawdb:note:type-to-draw": {
       "h": "60fba2f191f4",

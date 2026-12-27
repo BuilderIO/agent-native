@@ -943,14 +943,6 @@
     "gr:alternatives/datagrip:DataGrip:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
-    },
-    "gr:alternatives/datagrip:DbGate:User feedback.s": {
-      "h": "832c29386b4a",
-      "t": "DbGate のユーザー評価を採点するために必要な、実際の利用者による10件の意見は、まだ確認できていません。"
-    },
-    "gr:alternatives/datagrip:DbGate:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポート数が不足しています"
     }
   }
 }

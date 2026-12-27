@@ -720,22 +720,6 @@
       "h": "f83d298e6751",
       "t": "Não avaliada"
     },
-    "gr:alternatives/pitch:DeckCraft:User feedback.s": {
-      "h": "2a72e78bc7cd",
-      "t": "Verificamos menos de 10 opiniões em primeira mão sobre a criação de apresentações no DeckCraft, então não avaliamos o feedback dos usuários."
-    },
-    "gr:alternatives/pitch:DeckCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Relatos insuficientes"
-    },
-    "gr:alternatives/pitch:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "Verificamos menos de 10 opiniões em primeira mão sobre o editor de apresentações Open Slide, então não avaliamos o feedback dos usuários."
-    },
-    "gr:alternatives/pitch:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Relatos insuficientes"
-    },
     "gr:alternatives/pitch:Pitch:Compatibility.s": {
       "h": "356de4bff5ad",
       "t": "Não testamos isso, porque a exportação para PowerPoint de que precisaríamos faz parte de um plano pago do Pitch."
@@ -743,14 +727,6 @@
     "gr:alternatives/pitch:Pitch:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Ainda não testável"
-    },
-    "gr:alternatives/pitch:Pitch:User feedback.s": {
-      "h": "6574cb8737c4",
-      "t": "Verificamos menos de 10 opiniões em primeira mão sobre o aplicativo de apresentações Pitch, então não avaliamos o feedback dos usuários."
-    },
-    "gr:alternatives/pitch:Pitch:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Relatos insuficientes"
     },
     "alt:pitch:app:deckcraft.rev.q[2].text": {
       "h": "3bcb447be743",

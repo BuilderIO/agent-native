@@ -241,8 +241,8 @@
       "t": "**如果您想要一款支持离线使用、能将多个账户放进一个收件箱的免费桌面应用，或需要连接 Microsoft 365，请先试试 Thunderbird。**\n\n**如果您使用 Gmail，想在浏览器中使用键盘整理、分栏标签页、稍后提醒和 AI 摘要，且不想支付月费，可以在当前应用之外试试 Agent-Native Mail。**\n\n**如果您离不开 Superhuman 的速度、跟进提醒、已读回执，或希望在一个地方同时获得 iPhone 支持和离线功能，请继续使用 Superhuman。**"
     },
     "cmp:superhuman:method": {
-      "h": "ff3c01b412b3",
-      "t": "Superhuman 的答案来自它的套餐和帮助页面及其社区论坛，我们还没有用过它。本页涵盖的是较新的 Agent-Native Mail 网页应用。我们查看了它在 templates/mail 中的公开代码、它在 Apps & Mods 中的介绍和已发布的 mod 图片。任何我们无法确认的内容都标记为未知。只要未知项可能改变一款应用的评级，我们就不会给它的功能评级。我们制作了 Agent-Native Mail。Thunderbird 的答案来自其公开代码和发布日期。图片方面，我们在 Linux 上用虚构邮件和事件打开了 Thunderbird 153.9，即其长期发布版。我们没有连接账户，也没有测试它的功能。每个应用的用户反馈来源都随其报告一起列出。用户反馈评级需要 10 份报告。这里兼容性指的是打开已保存的邮件文件 (.eml 和 .mbox)。三款应用都能处理同一个 Gmail 邮箱，所以只有当你把邮件存成文件时它才重要。我们把搜索邮件和附加文件排除在功能表之外，因为我们无法在 Superhuman 中检查它们。"
+      "h": "f25d25f33cbf",
+      "t": "Superhuman 的结论来自其套餐和帮助页面以及社区论坛，我们没有使用过它。本页涵盖较新的 Agent-Native Mail 网页应用。我们核查了 templates/mail 中的公开代码、Apps & Mods 中的上架信息和已发布模组图片。无法确认的内容均标记为未知。未知项可能改变评级时，我们不对应用功能评级。Agent-Native Mail 由我们制作。Thunderbird 的结论来自其公开代码和发布日期。图片方面，我们在 Linux 上打开了 Thunderbird 153.9（其长期发布版），其中邮件和日程均为虚构。我们没有连接账户，也没有测试其功能。每款应用的用户反馈来源都列在其报告旁边。用户反馈评级需要 3 份报告。这里的兼容性指打开已保存的邮件文件（.eml 和 .mbox）。三款应用都能操作同一个 Gmail 邮箱，因此仅当你以文件形式保存邮件时才重要。我们将搜索邮件和附加文件排除在功能表之外，因为无法在 Superhuman 中核实。"
     },
     "cmp:superhuman:row:accounts.note": {
       "h": "0e247720e8b3",
@@ -445,8 +445,8 @@
       "t": "未测试"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
-      "h": "512665d5a966",
-      "t": "我们没有找到来自 Agent-Native 团队之外的人关于 Agent-Native Mail 的近期第一手报告。评级需要 10 份。"
+      "h": "bbe21f821464",
+      "t": "尚无公开评论。"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -475,14 +475,6 @@
     "gr:alternatives/superhuman:Superhuman:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
-    },
-    "gr:alternatives/superhuman:Thunderbird:User feedback.s": {
-      "h": "91f8ff25b070",
-      "t": "我们尚未核实 Thunderbird 所需的 10 份亲身体验评价，因此无法评定其用户反馈。"
-    },
-    "gr:alternatives/superhuman:Thunderbird:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
     },
     "alt:superhuman:orig.rev.bad[2]": {
       "h": "74ab3110e383",

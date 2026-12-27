@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "Tout ce qui est inclus dans OmniGraffle Standard et Pro"
     },
-    "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
-      "h": "e78565bbc1b0",
-      "t": "Nous avons trouvé 3 rapports de première main sur Graphviz Online. Une note en requiert 10."
-    },
-    "gr:alternatives/omnigraffle:Graphviz Online:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Trop peu d’avis"
-    },
     "gr:alternatives/omnigraffle:OmniGraffle:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "Graphviz Online organise les diagrammes à partir de texte, tandis que les éditeurs visuels permettent de placer des formes. Modifier un libellé demande donc un travail différent."

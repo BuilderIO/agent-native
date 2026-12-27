@@ -672,14 +672,6 @@
       "h": "e0ca338739e9",
       "t": "drawDB ohne Konto ausprobieren"
     },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.s": {
-      "h": "e9d0108681fc",
-      "t": "Wir haben nicht die 10 Erfahrungsberichte aus erster Hand überprüft, die für eine Bewertung des Nutzer-Feedbacks zu dbdiagram.io erforderlich sind."
-    },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Berichte"
-    },
     "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",
       "t": "Wir können keinen Buchstaben vergeben, weil ein Skript das SQL aus den Designs unserer eigenen Apps erzeugt hat."
@@ -687,22 +679,6 @@
     "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "Wir haben nicht die 10 Erfahrungsberichte aus erster Hand überprüft, die für eine Bewertung des Nutzer-Feedbacks zu drawDB erforderlich sind."
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Berichte"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
-      "h": "fea25d852e59",
-      "t": "Wir haben nicht die 10 Erfahrungsberichte aus erster Hand überprüft, die für eine Bewertung des Nutzer-Feedbacks zu ChartDB erforderlich sind."
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Berichte"
     },
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",

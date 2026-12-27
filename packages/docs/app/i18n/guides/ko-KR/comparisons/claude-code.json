@@ -744,14 +744,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.s": {
-      "h": "bb7ca856d981",
-      "t": "Codex CLI의 사용자 피드백 등급을 산정하는 데 필요한 실제 사용자 의견 10건을 확인하지 못했습니다."
-    },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "의견이 너무 적음"
-    },
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "472092ce1934",
       "t": "가상의 페리 프로젝트가 열린 OpenCode 데스크톱 앱. 메시지 상자에 @src를 입력하면 src 폴더와 가상의 TypeScript 파일 두 개가 선택 목록으로 표시됩니다."

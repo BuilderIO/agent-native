@@ -173,8 +173,8 @@
       "t": "**T3 Code は既存のコピーで作業を始めるため**、2つのエージェントが同じファイルを変更することがあります。2つ目のエージェントに依頼を送る前に、メッセージボックスの下で「New worktree」を選ぶか、プロジェクトの既定に設定してください。"
     },
     "rev:t3:story:copies.b[2].img[0].alt": {
-      "h": "bae63eefa147",
-      "t": "T3 Code のメッセージボックス。下の左側に Current checkout、右側にブランチと Full access が表示されています"
+      "h": "78e54a997079",
+      "t": "メッセージボックスの下で開いているT3 Codeのチェックアウトセレクターで、Current checkoutとNew worktreeを表示しています。"
     },
     "rev:t3:story:copies.b[3].t[0]": {
       "h": "609e667eaa69",

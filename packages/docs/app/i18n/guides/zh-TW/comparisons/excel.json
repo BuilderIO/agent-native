@@ -968,14 +968,6 @@
       "h": "f83d298e6751",
       "t": "未評級"
     },
-    "gr:alternatives/excel:GenOffice Sheets:User feedback.s": {
-      "h": "9e384041d442",
-      "t": "我們找到 9 份關於 GenOffice Sheets 的第一手回報。評級需要 10 份。"
-    },
-    "gr:alternatives/excel:GenOffice Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "回報過少"
-    },
     "gr:alternatives/excel:Univer Sheets:Performance.s": {
       "h": "0b55850977f4",
       "t": "Univer Sheets 免費版無法開啟或保存 Excel 檔案，所以無法做與 Excel 相同的工作。"
@@ -983,14 +975,6 @@
     "gr:alternatives/excel:Univer Sheets:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
-    },
-    "gr:alternatives/excel:Univer Sheets:User feedback.s": {
-      "h": "ced0289ac6a9",
-      "t": "我們確認的 Univer 試算表編輯器第一手意見不到 10 則，因此尚未評定使用者回饋。"
-    },
-    "gr:alternatives/excel:Univer Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "回報過少"
     },
     "cmp:excel:add[1].scope": {
       "h": "ac2dd7ee5b18",

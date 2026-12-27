@@ -441,8 +441,8 @@
       "t": "Aún no se puede probar"
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
-      "h": "512665d5a966",
-      "t": "No encontramos ningún informe reciente de primera mano sobre Agent-Native Mail de personas ajenas al equipo de Agent-Native. Una nota necesita 10."
+      "h": "bbe21f821464",
+      "t": "Todavía no hay reseñas públicas."
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -455,14 +455,6 @@
     "gr:alternatives/gmail:Gmail:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
-    },
-    "gr:alternatives/gmail:Thunderbird:User feedback.s": {
-      "h": "91f8ff25b070",
-      "t": "No hemos verificado las 10 opiniones de primera mano necesarias para calificar las opiniones de los usuarios sobre Thunderbird."
-    },
-    "gr:alternatives/gmail:Thunderbird:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Pocos informes"
     },
     "alt:gmail:app:mail.rev.bad[1]": {
       "h": "c7ae89c45b55",

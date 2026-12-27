@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard と Pro の全機能"
     },
-    "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
-      "h": "e78565bbc1b0",
-      "t": "Graphviz Online に関する現場からの報告を3件見つけました。評価には10件が必要です。"
-    },
-    "gr:alternatives/omnigraffle:Graphviz Online:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポートが少なすぎます"
-    },
     "gr:alternatives/omnigraffle:OmniGraffle:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "Graphviz Online はテキストから図を配置しますが、ビジュアルエディターでは図形を配置するため、ラベルを変更する作業も異なります。"

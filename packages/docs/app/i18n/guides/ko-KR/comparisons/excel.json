@@ -968,14 +968,6 @@
       "h": "f83d298e6751",
       "t": "등급 없음"
     },
-    "gr:alternatives/excel:GenOffice Sheets:User feedback.s": {
-      "h": "9e384041d442",
-      "t": "GenOffice Sheets에 대한 직접 보고 9개를 찾았습니다. 등급에는 10개가 필요합니다."
-    },
-    "gr:alternatives/excel:GenOffice Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고서 부족"
-    },
     "gr:alternatives/excel:Univer Sheets:Performance.s": {
       "h": "0b55850977f4",
       "t": "Univer Sheets 무료 버전은 Excel 파일을 열거나 저장할 수 없어 Excel과 같은 작업을 할 수 없어요."
@@ -983,14 +975,6 @@
     "gr:alternatives/excel:Univer Sheets:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
-    },
-    "gr:alternatives/excel:Univer Sheets:User feedback.s": {
-      "h": "ced0289ac6a9",
-      "t": "Univer 스프레드시트 편집기에 대한 직접 경험이 담긴 의견을 10개 미만으로 확인했으므로 사용자 피드백 등급을 산정하지 않았습니다."
-    },
-    "gr:alternatives/excel:Univer Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고서 부족"
     },
     "cmp:excel:add[1].scope": {
       "h": "ac2dd7ee5b18",

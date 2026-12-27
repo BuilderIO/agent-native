@@ -737,12 +737,12 @@
       "t": "Zen のリリースノート"
     },
     "gr:alternatives/arc:Arc:Compatibility.s": {
-      "h": "f20d76e81929",
-      "t": "Arc は2026年12月22日に終了しました。ブックマークや設定の移行を試すためのインストール済みコピーはありませんでした。"
+      "h": "582bf6cab058",
+      "t": "Arcの起動画面には「Arc is no longer available」と表示されます。ブックマークをインポートしてテストすることはできませんでした。"
     },
     "gr:alternatives/arc:Arc:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "4bc7f76d36ad",
+      "t": "利用できなくなりました"
     },
     "gr:alternatives/arc:Arc:Features.s": {
       "h": "2f877c021dc4",
@@ -769,20 +769,20 @@
       "t": "利用できなくなりました"
     },
     "gr:alternatives/arc:Brave:Compatibility.s": {
-      "h": "f20d76e81929",
-      "t": "Arc は 2026年12月22日にサービスを終了しました。ブックマークや設定の移行を試せるインストール済みのコピーはありませんでした。"
+      "h": "582bf6cab058",
+      "t": "Arcの起動画面には「Arc is no longer available」と表示されます。ブックマークをインポートしてテストすることはできませんでした。"
     },
     "gr:alternatives/arc:Brave:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "4bc7f76d36ad",
+      "t": "利用できなくなりました"
     },
     "gr:alternatives/arc:Zen:Compatibility.s": {
-      "h": "f20d76e81929",
-      "t": "Arc は 2026年12月22日にサービスを終了しました。ブックマークや設定の移行を試せるインストール済みのコピーはありませんでした。"
+      "h": "582bf6cab058",
+      "t": "Arcの起動画面には「Arc is no longer available」と表示されます。ブックマークをインポートしてテストすることはできませんでした。"
     },
     "gr:alternatives/arc:Zen:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "4bc7f76d36ad",
+      "t": "利用できなくなりました"
     },
     "cmp:arc:fb[1].q[3].text": {
       "h": "69bbcfce49bb",

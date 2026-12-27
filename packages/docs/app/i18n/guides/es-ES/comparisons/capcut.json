@@ -569,8 +569,8 @@
       "t": "Solo Concat abre proyectos de CapCut, y solo como un montaje básico en un solo sentido, sin efectos ni transiciones."
     },
     "alt:capcut:compat.table.caption": {
-      "h": "81294a39da46",
-      "t": "Concat conservó ambos cortes en cada uno de nuestros cuatro proyectos sencillos de CapCut. Avisó de la falta de audio en los tres que creamos sin pistas de audio. No pudimos encontrar 10 proyectos publicados con sus medios originales, así que esta importación no tiene nota. No probamos proyectos cifrados."
+      "h": "89173d93a6b9",
+      "t": "Concat conservó ambos cortes en cada uno de nuestros cuatro proyectos sencillos de CapCut. Avisó de la falta de audio en los tres que hicimos sin pistas de audio. No pudimos encontrar 10 proyectos publicados con sus medios originales. Cuatro proyectos son demasiado pocos para una nota. No probamos proyectos cifrados."
     },
     "alt:capcut:compat.table.col[0]": {
       "h": "51c727f293eb",
@@ -1001,20 +1001,12 @@
       "t": "No probado"
     },
     "gr:alternatives/capcut:Concat:Compatibility.s": {
-      "h": "775ed42eb7dd",
-      "t": "Concat abrió los cuatro proyectos sencillos que creamos en CapCut. Una nota necesita 10 proyectos publicados por otras personas con sus medios originales."
+      "h": "a1e58a13cb01",
+      "t": "Concat abrió los cuatro proyectos sencillos que hicimos en CapCut. No pudimos encontrar diez proyectos publicados con sus medios. Cuatro proyectos son demasiado pocos para una nota."
     },
     "gr:alternatives/capcut:Concat:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Sin nota"
-    },
-    "gr:alternatives/capcut:Concat:User feedback.s": {
-      "h": "efd76d68fb17",
-      "t": "Encontramos dos opiniones recientes de primera mano, muy pocas para poner una nota."
-    },
-    "gr:alternatives/capcut:Concat:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Demasiados pocos informes"
     },
     "alt:capcut:orig.rev.good[2]": {
       "h": "995e15cb3c4d",

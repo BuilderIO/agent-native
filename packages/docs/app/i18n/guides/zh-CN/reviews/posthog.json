@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "Amplitude 只能通过已登录的在线账号使用，因此我们还没有将它与 PostHog 进行计时比较。"
     },
-    "gr:reviews/posthog:Amplitude:User feedback.s": {
-      "h": "addbaad9f29b",
-      "t": "我们未能核实足够的 Amplitude 第一手评价（10 条），因此无法评定用户反馈等级。"
-    },
-    "gr:reviews/posthog:Amplitude:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "我们还没有测试这些工具之间迁移历史事件、图表和设置的效果。"
-    },
     "rev:posthog:note:event-charts": {
       "h": "367b8654bfad",
       "t": "Amplitude 和 PostHog 都可以按时间绘制事件发生频率，并按某个属性拆分数据。Amplitude 的免费方案最多可保存十个图表。"

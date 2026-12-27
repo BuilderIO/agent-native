@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard 및 Pro의 모든 기능"
     },
-    "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
-      "h": "e78565bbc1b0",
-      "t": "Graphviz Online에 대한 직접 보고 3개를 찾았습니다. 등급에는 10개가 필요합니다."
-    },
-    "gr:alternatives/omnigraffle:Graphviz Online:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "리포트가 너무 적습니다"
-    },
     "gr:alternatives/omnigraffle:OmniGraffle:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "Graphviz Online은 텍스트를 바탕으로 다이어그램을 배치하고, 시각 편집기는 도형을 배치하므로 레이블을 바꾸는 작업도 다릅니다."

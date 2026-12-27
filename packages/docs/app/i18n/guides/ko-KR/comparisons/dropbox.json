@@ -856,14 +856,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/dropbox:Nextcloud:User feedback.s": {
-      "h": "6a3005237c0c",
-      "t": "Nextcloud의 사용자 피드백 등급을 산정하는 데 필요한 실제 사용자 의견 10개를 아직 확인하지 못했습니다."
-    },
-    "gr:alternatives/dropbox:Nextcloud:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고서 부족"
-    },
     "cmp:dropbox:trial.gn[Dropbox]": {
       "h": "3d07138535ac",
       "t": "Dropbox는 자체 서버를 통해 동기화했습니다. 시간에는 네트워크를 거치는 과정도 포함됩니다."

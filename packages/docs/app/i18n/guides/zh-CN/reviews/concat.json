@@ -253,8 +253,8 @@
       "t": "成片可以在两个应用之间传递，但我们没有找到将可编辑时间线传回 CapCut 的方法。"
     },
     "rev:concat:compat.table.caption": {
-      "h": "297be37047b5",
-      "t": "这次导入没有评分，因为我们找不到 10 个带有原始媒体的已发布 CapCut 项目。Concat 打开了我们 18 秒的编辑成果，3 个 6 秒项目也全部打开，两个剪切点都在。它对每个无声项目都显示了音频警告。这些片段没有音轨。我们还没有试过加密或复杂项目、竖屏手机素材、4K 相机素材或 HDR。"
+      "h": "325199fd8787",
+      "t": "我们没有找到 10 个附带原始媒体的已发布 CapCut 项目。我们的四个项目不足以评级。Concat 打开了我们的 18 秒编辑和全部三个六秒项目，两处剪辑都在位。它对每个无声项目都显示了音频警告。这些片段没有音轨。我们尚未试用加密或复杂项目、竖屏手机视频、4K 相机视频或 HDR。"
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -581,8 +581,8 @@
       "t": "未测试"
     },
     "gr:reviews/concat:Concat:Compatibility.s": {
-      "h": "775ed42eb7dd",
-      "t": "Concat 打开了我们在 CapCut 中制作的全部 4 个简单项目。评分要求有 10 个由他人发布且带有原始媒体的项目。"
+      "h": "a1e58a13cb01",
+      "t": "Concat 打开了我们在 CapCut 中制作的全部四个简单项目。我们没有找到十个附带媒体的已发布项目。四个项目不足以评级。"
     },
     "gr:reviews/concat:Concat:Compatibility.st": {
       "h": "f83d298e6751",
@@ -595,14 +595,6 @@
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",
       "t": "未评级"
-    },
-    "gr:reviews/concat:Concat:User feedback.s": {
-      "h": "efd76d68fb17",
-      "t": "我们找到两条近期的亲身使用报告，数量太少，无法评分。"
-    },
-    "gr:reviews/concat:Concat:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
     }
   }
 }

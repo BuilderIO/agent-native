@@ -672,14 +672,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/compositor:Compositor:User feedback.s": {
-      "h": "6d03d5571f93",
-      "t": "Nous avons aussi trouvé trois témoignages récents de première main, un nombre insuffisant pour attribuer une note."
-    },
-    "gr:reviews/compositor:Compositor:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Trop peu d’avis"
-    },
     "hl:compositor[0].text": {
       "h": "624937724c76",
       "t": "Dans un exemple étonnant de la puissance du développement open source moderne, j’ai demandé l’ajout des Filter Layers (comme des calques de réglage, mais pour le flou et l’accentuation) et ils ont été ajoutés à l’application en une journée."

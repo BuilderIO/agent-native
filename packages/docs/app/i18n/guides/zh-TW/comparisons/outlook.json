@@ -600,14 +600,6 @@
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
     },
-    "gr:alternatives/outlook:MailCraft:User feedback.s": {
-      "h": "35611fa40088",
-      "t": "我們驗證的 MailCraft 郵件應用程式第一手使用意見少於 10 則，因此尚未評估使用者回饋。"
-    },
-    "gr:alternatives/outlook:MailCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告數量太少"
-    },
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.s": {
       "h": "fe143b860de8",
       "t": "我們尚未測試這項功能，因為我們沒有 10 封其他人撰寫、且獲准使用的 Outlook 草稿。"
@@ -623,14 +615,6 @@
     "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",
       "t": "尚未測試"
-    },
-    "gr:alternatives/outlook:Thunderbird:User feedback.s": {
-      "h": "91f8ff25b070",
-      "t": "我們尚未驗證 Thunderbird 使用者回饋評分所需的 10 則第一手使用意見。"
-    },
-    "gr:alternatives/outlook:Thunderbird:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告數量太少"
     }
   }
 }
