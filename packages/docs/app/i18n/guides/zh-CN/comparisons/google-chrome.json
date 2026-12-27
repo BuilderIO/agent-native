@@ -851,6 +851,10 @@
     "alt:google-chrome:orig.slides[1].alt": {
       "h": "3bd08af3bb3b",
       "t": "Google Chrome 左侧边栏竖排显示标签页，页面内容为 NASA Earth Observatory"
+    },
+    "alt:google-chrome:app:firefox.slides[0].alt": {
+      "h": "9e0136c0c178",
+      "t": "macOS 上打开的 Firefox 显示 NASA 的 Earth 页面，Earth 标签页和 science.nasa.gov 地址栏位于上方，下方是地球从太空拍摄的照片，旁边写着 Earth, Your home. Our mission。"
     }
   }
 }

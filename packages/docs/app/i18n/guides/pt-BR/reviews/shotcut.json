@@ -687,6 +687,14 @@
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "um projeto vertical, com um clipe horizontal ampliado para preenchê-lo"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
+      "h": "d09c46d31616",
+      "t": "Shotcut 26.11.15 no macOS mostrando um cartão de título com graduação de cor da costa na linha do tempo e uma exportação concluída verificada no painel Jobs"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
+      "h": "62ea870beeee",
+      "t": "exportação concluída no painel Jobs"
     }
   }
 }

@@ -248,14 +248,6 @@
       "h": "3d8feb6f02ef",
       "t": "，它是一款免費編輯器，幾乎能完全移除同一隻貓頭鷹後方的背景。"
     },
-    "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "69afae2c877d",
-      "t": "在 PhotoCraft 中，貓頭鷹周圍畫好選取框後的樣子；頭部後方和兩耳之間仍留有背景"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "498b3f19aa47",
-      "t": "框選"
-    },
     "rev:photocraft:story:cutouts.credit[0]": {
       "h": "a27a4e22587f",
       "t": "indygnome"
@@ -747,6 +739,22 @@
     "rev:photocraft:ps[1].credit.text": {
       "h": "a27a4e22587f",
       "t": "indygnome"
+    },
+    "rev:photocraft:story:cutouts.b[2].t[0]": {
+      "h": "779495a60e61",
+      "t": "在 PhotoCraft 網頁版中，沿著同一隻貓頭鷹拖曳 Object Selection，保留了眼睛與鳥喙，但漏掉兩側耳羽與身體；加上圖層遮罩後，其餘部分便會隱藏。"
+    },
+    "rev:photocraft:story:cutouts.clip.alt": {
+      "h": "c01e4c62f430",
+      "t": "在 PhotoCraft 網頁版中，Object Selection 保留了貓頭鷹的眼睛與鳥喙，但漏掉兩側耳羽與身體。圖層遮罩會隱藏其餘部分，然後 Undo 可還原照片。"
+    },
+    "rev:photocraft:story:cutouts.b[3].img[0].alt": {
+      "h": "69afae2c877d",
+      "t": "在 PhotoCraft 中，貓頭鷹周圍畫好選取框後的樣子；頭部後方和兩耳之間仍留有背景"
+    },
+    "rev:photocraft:story:cutouts.b[3].img[0].detail": {
+      "h": "498b3f19aa47",
+      "t": "框選"
     }
   }
 }

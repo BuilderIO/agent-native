@@ -248,14 +248,6 @@
       "h": "3d8feb6f02ef",
       "t": " ausprobieren, einen kostenlosen Editor, der fast den gesamten Hintergrund hinter derselben Eule entfernte."
     },
-    "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "69afae2c877d",
-      "t": "Die Eule in PhotoCraft, nachdem ein Rahmen um sie gezogen wurde. Hintergrund ist noch hinter dem Kopf und zwischen den Ohren zu sehen."
-    },
-    "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "498b3f19aa47",
-      "t": "mit einem Rahmen"
-    },
     "rev:photocraft:story:cutouts.credit[0]": {
       "h": "a27a4e22587f",
       "t": "indygnome"
@@ -747,6 +739,22 @@
     "rev:photocraft:ps[1].credit.text": {
       "h": "a27a4e22587f",
       "t": "indygnome"
+    },
+    "rev:photocraft:story:cutouts.b[2].t[0]": {
+      "h": "779495a60e61",
+      "t": "In der Webedition von PhotoCraft behielt Object Selection beim Ziehen um dieselbe Eule Auge und Schnabel bei, verpasste aber beide Ohrbüschel und den Körper; eine hinzugefügte Ebenenmaske verbirgt den Rest."
+    },
+    "rev:photocraft:story:cutouts.clip.alt": {
+      "h": "c01e4c62f430",
+      "t": "In der Webedition von PhotoCraft behielt Object Selection Auge und Schnabel der Eule bei, verpasste aber beide Ohrbüschel und den Körper. Eine Ebenenmaske verbirgt den Rest, dann stellt Undo das Foto wieder her."
+    },
+    "rev:photocraft:story:cutouts.b[3].img[0].alt": {
+      "h": "69afae2c877d",
+      "t": "Die Eule in PhotoCraft, nachdem ein Rahmen um sie gezogen wurde. Hintergrund ist noch hinter dem Kopf und zwischen den Ohren zu sehen."
+    },
+    "rev:photocraft:story:cutouts.b[3].img[0].detail": {
+      "h": "498b3f19aa47",
+      "t": "mit einem Rahmen"
     }
   }
 }

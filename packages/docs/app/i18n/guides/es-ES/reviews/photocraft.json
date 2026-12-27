@@ -248,14 +248,6 @@
       "h": "3d8feb6f02ef",
       "t": ", un editor gratuito que quitó casi todo el fondo del mismo búho."
     },
-    "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "69afae2c877d",
-      "t": "El búho en PhotoCraft después de dibujar un recuadro a su alrededor, con parte del fondo aún visible detrás de la cabeza y entre las orejas"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "498b3f19aa47",
-      "t": "con un recuadro"
-    },
     "rev:photocraft:story:cutouts.credit[0]": {
       "h": "a27a4e22587f",
       "t": "indygnome"
@@ -747,6 +739,22 @@
     "rev:photocraft:ps[1].credit.text": {
       "h": "a27a4e22587f",
       "t": "indygnome"
+    },
+    "rev:photocraft:story:cutouts.b[2].t[0]": {
+      "h": "779495a60e61",
+      "t": "En la edición web de PhotoCraft, al arrastrar Object Selection alrededor del mismo búho se conservaban el ojo y el pico, pero se perdían ambos mechones de las orejas y el cuerpo; añadir una máscara de capa oculta el resto."
+    },
+    "rev:photocraft:story:cutouts.clip.alt": {
+      "h": "c01e4c62f430",
+      "t": "En la edición web de PhotoCraft, Object Selection conservó el ojo y el pico del búho, pero perdió ambos mechones de las orejas y el cuerpo. Una máscara de capa oculta el resto y, después, Undo restaura la foto."
+    },
+    "rev:photocraft:story:cutouts.b[3].img[0].alt": {
+      "h": "69afae2c877d",
+      "t": "El búho en PhotoCraft después de dibujar un recuadro a su alrededor, con parte del fondo aún visible detrás de la cabeza y entre las orejas"
+    },
+    "rev:photocraft:story:cutouts.b[3].img[0].detail": {
+      "h": "498b3f19aa47",
+      "t": "con un recuadro"
     }
   }
 }

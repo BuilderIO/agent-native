@@ -849,20 +849,20 @@
       "t": "Wir haben GridCraft für Mac gemessen. Get installiert die Webversion, deren Geschwindigkeit wir nicht gemessen haben."
     },
     "cmp:excel:add[0].scope": {
-      "h": "ac2dd7ee5b18",
-      "t": "Drei Durchgänge auf einem Linux-Computer, 26. Dezember 2026"
+      "h": "da91f3222bcc",
+      "t": "Drei Durchgänge auf einem Mac · 27. Dezember 2026"
     },
     "cmp:excel:add[0].metric": {
-      "h": "1ec9fb1b5a56",
-      "t": "Öffnen, Suchen und Speichern unter Linux"
+      "h": "757953630159",
+      "t": "Öffnen, Einfügen und Speichern auf einem Mac"
     },
     "cmp:excel:add[0].summary": {
-      "h": "ad6dfbdfac1f",
-      "t": "**Unter Linux fand Calc jeden Treffer in weniger als der Hälfte der Zeit, die GenOffice Sheets brauchte.** GenOffice speicherte eine Kopie etwas schneller, und das Öffnen der Arbeitsmappe dauerte in beiden ungefähr gleich lange.\n\nDie Linux-Noten umfassen nur diese drei Aufgaben und sind mit den Mac-Noten nicht vergleichbar. In der Excel-Testarbeitsmappe gelang es GenOffice nicht, neu zu berechnen, zu sortieren oder eine PivotTable zu aktualisieren."
+      "h": "96dcf4a49d45",
+      "t": "**GenOffice Sheets hat die Excel-Arbeitsmappe schneller geöffnet. GridCraft hat die CSV geöffnet, 20.001 Zeilen eingefügt und eine Kopie schneller gespeichert.** Diese Bewertungen vergleichen nur diese beiden Mac-Apps. Die Bewertung von GridCraft in der Haupttabelle stammt aus dem Excel-Test."
     },
     "cmp:excel:add[0].method": {
-      "h": "0cf24f9e2ade",
-      "t": "Wir haben beide Apps offline auf demselben Ubuntu-Computer ausgeführt. Gemessen haben wir das Öffnen der Datei in einer bereits laufenden App und das Springen zur letzten Zelle mit Ctrl+End, das Finden aller 120 Treffer und das Speichern einer neuen XLSX-Datei nach dem Ändern einer Zelle. Die Änderung haben wir vorgenommen, bevor die Zeitmessung für das Speichern begann. Ctrl+Down von oben blieb in allen drei GenOffice-Prüfungen bei Zeile 111 stehen, obwohl die Datei alle 120,000 Zeilen enthielt. Mit Ctrl+End wurde in beiden Apps die letzte Zeile erreicht. Wir haben jede gespeicherte Zelle und jedes Zahlenformat geprüft. Die Zeiten sind der Median aus drei Durchgängen, wobei sich abwechselte, welche App zuerst lief."
+      "h": "8a01036fb79d",
+      "t": "Wir haben uns abgewechselt, welche App zuerst startet, und dabei frische Kopien in GenOffice Sheets 0.15.893 und GridCraft 0.20.0 verwendet. Wir haben jeden Start gemessen, bis die letzte Zeile lesbar war. Beim Einfügen haben wir die letzte Zelle der eingefügten Daten geprüft. Wir haben den Dialog „Speichern unter“ in GenOffice und den Speicherbefehl in GridCraft verwendet und dann beide Kopien geprüft und Stichproben ihrer Zellen genommen. Wir haben die ersten drei Messungen aus einem unterbrochenen Durchgang behalten und nur das fehlende Speichern für diese App wiederholt. Für jede Aufgabe haben wir die mittlere Zeit verwendet."
     },
     "cmp:excel:qa[0][0]": {
       "h": "d2a2eb006c31",
@@ -993,20 +993,20 @@
       "t": "Zu wenige Berichte"
     },
     "cmp:excel:add[1].scope": {
-      "h": "27393e853a84",
-      "t": "Wir haben das Starten jeder App und das Öffnen der Arbeitsmappe zeitlich gemessen, aber diese Zeiten zählen nicht für die Note."
+      "h": "ac2dd7ee5b18",
+      "t": "Drei Durchgänge auf einem Linux-Computer, 26. Dezember 2026"
     },
     "cmp:excel:add[1].metric": {
-      "h": "a5adaaed7521",
-      "t": "Starten der App und Öffnen einer großen Arbeitsmappe"
+      "h": "1ec9fb1b5a56",
+      "t": "Öffnen, Suchen und Speichern unter Linux"
     },
     "cmp:excel:add[1].summary": {
-      "h": "c998d82bae65",
-      "t": "Beim Start aus einer geschlossenen App heraus öffnete Excel die Arbeitsmappe etwa anderthalb Sekunden schneller als GridCraft."
+      "h": "ad6dfbdfac1f",
+      "t": "**Unter Linux fand Calc jeden Treffer in weniger als der Hälfte der Zeit, die GenOffice Sheets brauchte.** GenOffice speicherte eine Kopie etwas schneller, und das Öffnen der Arbeitsmappe dauerte in beiden ungefähr gleich lange.\n\nDie Linux-Noten umfassen nur diese drei Aufgaben und sind mit den Mac-Noten nicht vergleichbar. In der Excel-Testarbeitsmappe gelang es GenOffice nicht, neu zu berechnen, zu sortieren oder eine PivotTable zu aktualisieren."
     },
     "cmp:excel:add[1].method": {
-      "h": "251d558a2375",
-      "t": "Wir haben auch das Starten jeder App und das Öffnen der Arbeitsmappe zeitlich gemessen, aber diese Zeiten zählen nicht für die Note, weil jede App in ihrer eigenen Fenstergröße geöffnet wurde. Bei den anderen fünf Aufgaben hatten alle Fenster dieselbe Größe. Bis zum 23. Dezember zählten die Öffnungszeiten. Ihr Weglassen änderte Excels Punktzahl von 63.9 auf 58.4, die von GridCraft von 34.3 auf 29.0 und die von LibreOffice Calc von 75.7 auf 77.0. Kein Buchstabe änderte sich."
+      "h": "0cf24f9e2ade",
+      "t": "Wir haben beide Apps offline auf demselben Ubuntu-Computer ausgeführt. Gemessen haben wir das Öffnen der Datei in einer bereits laufenden App und das Springen zur letzten Zelle mit Ctrl+End, das Finden aller 120 Treffer und das Speichern einer neuen XLSX-Datei nach dem Ändern einer Zelle. Die Änderung haben wir vorgenommen, bevor die Zeitmessung für das Speichern begann. Ctrl+Down von oben blieb in allen drei GenOffice-Prüfungen bei Zeile 111 stehen, obwohl die Datei alle 120,000 Zeilen enthielt. Mit Ctrl+End wurde in beiden Apps die letzte Zeile erreicht. Wir haben jede gespeicherte Zelle und jedes Zahlenformat geprüft. Die Zeiten sind der Median aus drei Durchgängen, wobei sich abwechselte, welche App zuerst lief."
     },
     "alt:excel:compat.table.takeaway": {
       "h": "7c470c257162",
@@ -1015,10 +1015,6 @@
     "orig:excel:slides[1].alt": {
       "h": "2de4cbce5949",
       "t": "XLOOKUP findet den Preis von $95 für einen Monitorarm in Excel."
-    },
-    "cmp:excel:add[0].dn[GenOffice Sheets]": {
-      "h": "3434eb1c4f3f",
-      "t": "GenOffice Sheets 0.15.893 erhielt ein B und LibreOffice Calc 24.2.7 von Ubuntu ein A. Wir ließen Formeln und PivotTables aus, weil GenOffice am 22. Dezember die Excel-Arbeitsmappe nicht neu berechnete und sich weigerte, sie zu sortieren oder ihre PivotTable zu aktualisieren."
     },
     "alt:excel:app:libreoffice.slides[1].alt": {
       "h": "c6d2d6db6c48",
@@ -1031,6 +1027,30 @@
     "alt:excel:cred[1].text": {
       "h": "705aa41cbe8e",
       "t": "Bild der Neuberechnung in LibreOffice Calc: unsere Test-Arbeitsmappe in Calc, Dezember 2026, zugeschnitten auf das Calc-Fenster aus einem größeren Screenshot."
+    },
+    "cmp:excel:add[0].gn[GenOffice Sheets]": {
+      "h": "565411e74f82",
+      "t": "In einer separaten Prüfung der importierten Excel-Arbeitsmappe mit 120.000 Zeilen blieb H5 bei 2.471,6 stehen, statt 2.718,76 zu betragen, nachdem B2 von 1 auf 1,1 geändert worden war, selbst nach Neuberechnung und Speichern. GenOffice meldete außerdem, dass diese Datei zu groß zum Sortieren sei. Eine einfache Formel in einer neuen GenOffice-Arbeitsmappe wurde korrekt aktualisiert."
+    },
+    "cmp:excel:add[1].dn[GenOffice Sheets]": {
+      "h": "3434eb1c4f3f",
+      "t": "GenOffice Sheets 0.15.893 erhielt ein B und LibreOffice Calc 24.2.7 von Ubuntu ein A. Wir ließen Formeln und PivotTables aus, weil GenOffice am 22. Dezember die Excel-Arbeitsmappe nicht neu berechnete und sich weigerte, sie zu sortieren oder ihre PivotTable zu aktualisieren."
+    },
+    "cmp:excel:add[2].scope": {
+      "h": "27393e853a84",
+      "t": "Wir haben das Starten jeder App und das Öffnen der Arbeitsmappe zeitlich gemessen, aber diese Zeiten zählen nicht für die Note."
+    },
+    "cmp:excel:add[2].metric": {
+      "h": "a5adaaed7521",
+      "t": "Starten der App und Öffnen einer großen Arbeitsmappe"
+    },
+    "cmp:excel:add[2].summary": {
+      "h": "c998d82bae65",
+      "t": "Beim Start aus einer geschlossenen App heraus öffnete Excel die Arbeitsmappe etwa anderthalb Sekunden schneller als GridCraft."
+    },
+    "cmp:excel:add[2].method": {
+      "h": "251d558a2375",
+      "t": "Wir haben auch das Starten jeder App und das Öffnen der Arbeitsmappe zeitlich gemessen, aber diese Zeiten zählen nicht für die Note, weil jede App in ihrer eigenen Fenstergröße geöffnet wurde. Bei den anderen fünf Aufgaben hatten alle Fenster dieselbe Größe. Bis zum 23. Dezember zählten die Öffnungszeiten. Ihr Weglassen änderte Excels Punktzahl von 63.9 auf 58.4, die von GridCraft von 34.3 auf 29.0 und die von LibreOffice Calc von 75.7 auf 77.0. Kein Buchstabe änderte sich."
     }
   }
 }

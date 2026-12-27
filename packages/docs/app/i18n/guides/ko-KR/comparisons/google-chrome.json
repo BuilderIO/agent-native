@@ -851,6 +851,10 @@
     "alt:google-chrome:orig.slides[1].alt": {
       "h": "3bd08af3bb3b",
       "t": "NASA Earth Observatory 페이지를 보여 주며 왼쪽 사이드바에 탭이 내려가는 Google Chrome 화면"
+    },
+    "alt:google-chrome:app:firefox.slides[0].alt": {
+      "h": "9e0136c0c178",
+      "t": "macOS에서 Firefox가 NASA의 Earth 페이지를 열고 있으며, 우주에서 본 지구 사진 위에 Earth 탭과 science.nasa.gov 주소창이 보이고, 옆에는 Earth, Your home. Our mission.이라는 문구가 표시되어 있다."
     }
   }
 }
