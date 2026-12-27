@@ -35,7 +35,7 @@ export const squoosh: AppGuide = {
   headline: "How much control do you want over file size?",
   body: "**You can drop a photo into either app, but TinyPNG chooses the settings.** Squoosh lets you compare the compressed picture with the original as you adjust the quality.",
   result:
-    "If a photo is wider than your page needs, resize it before lowering the quality. Check fine details at the size people will see, and watch the output size because pushing quality to 100% can make a file larger than the original.",
+    "Resizing a wide photo before lowering quality often cuts more bytes with less blur. Pushing quality to 100% can make a file larger than the original.",
   snag: "Squoosh opens one picture at a time and resets its settings for each new file, so a folder of fifty means repeating the same choices fifty times.",
   comparison: "Features",
   notes: {
@@ -68,7 +68,7 @@ export const squoosh: AppGuide = {
     "pictures-over-5-mb-for-free":
       "TinyPNG’s free website stops at 5 MB, while its developer tools take up to 500 MB (500 free pictures a month). Squoosh sets no cap, though large AVIF exports can hit memory limits on phones.",
     "convert-to-jpeg-xl":
-      "Both convert to JPEG XL. Squoosh still labels JPEG XL as beta, so keep a JPEG copy for older browsers.",
+      "Both convert to JPEG XL. Squoosh still labels JPEG XL as beta, and older browsers may not open it.",
   },
   tradeoff:
     "**Squoosh lets you choose the trade-off between size and detail.** You can change the quality, dimensions and format while you compare both pictures.\n\nTinyPNG can also remove backgrounds and compress pictures as you add them to WordPress.",
@@ -78,7 +78,7 @@ export const squoosh: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep the original, and export a JPEG copy first when a photo won’t open.",
+        "**HEIC support depends on your browser, and SVGs save as flat pixels.** Exporting a JPEG copy first works around Chrome’s HEIC gap.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -99,7 +99,7 @@ export const squoosh: AppGuide = {
           app: "Transparent picture out",
           cells: [
             { status: "verified", text: "OxiPNG/WebP keep transparency" },
-            "**JPEG cannot keep a transparent background**. If Reduce palette is on, check edges and colors before saving.",
+            "**JPEG cannot keep a transparent background.** Turning on Reduce palette cuts colors and can band soft edges.",
           ],
         },
         {
@@ -111,7 +111,7 @@ export const squoosh: AppGuide = {
         },
       ],
     },
-    body: "**Keep a copy before converting to AVIF or JPEG XL.** Squoosh still labels JPEG XL as beta, and one Android user reported a memory error switching to AVIF.",
+    body: "**AVIF and JPEG XL have rough edges in Squoosh.** Squoosh still labels JPEG XL as beta, and one Android user reported a memory error switching to AVIF.",
     evidence: {
       label: "Why HEIC depends on your browser",
       href: "https://github.com/GoogleChromeLabs/squoosh/issues/1466",
@@ -168,7 +168,7 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "**Use OxiPNG or WebP to keep a transparent background.** JPEG can’t store transparency, and turning on Reduce palette can band soft shadows or gradients, so check the edges at full size before saving. Our made-up transparent logo went from 46.8 kB to 21.3 kB as OxiPNG and 18.1 kB as lossless WebP, with the same transparency at every pixel.",
+            "**OxiPNG and lossless WebP kept the same transparency at every pixel** (shrinking our 46.8 kB logo to 21.3 kB and 18.1 kB). JPEG drops transparency, and turning on Reduce palette can band soft shadows or gradients.",
           ],
         },
         {
@@ -198,7 +198,7 @@ export const squoosh: AppGuide = {
         },
         {
           text: [
-            "If a site requires JPEG for a transparent logo, the optional Choose background mod in Agent-Native composites the logo onto an exact hex color before export. Keep the original SVG if you brought one in, because Squoosh saves pixels rather than editable vectors.",
+            "If a site requires JPEG for a transparent logo, the optional Choose background mod in Agent-Native composites the logo onto an exact hex color before export. Squoosh saves imported SVGs as flat pixel images rather than editable vectors.",
           ],
         },
         {

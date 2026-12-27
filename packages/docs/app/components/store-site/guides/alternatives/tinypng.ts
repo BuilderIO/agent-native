@@ -273,7 +273,7 @@ export const tinypngAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Browser dependent" },
             { status: "partial", text: "Saved back as pixels" },
-            "Compare the original with the smaller copy in your browser before downloading. **HEIC opens in Safari, not Chrome.**",
+            "The split preview shows the original beside the smaller copy before you download. **HEIC opens in Safari, not Chrome.**",
           ],
         },
       ],
