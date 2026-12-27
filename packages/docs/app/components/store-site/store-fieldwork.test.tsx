@@ -550,8 +550,7 @@ it("separates the CSV save from database query speed", () => {
 
 // oracle-change: The checked Google Sheets guide leaves out the old cell-selection timings.
 // oracle-change: Google Docs and WordCraft completed three jobs on the same Word file.
-// oracle-change: WordCraft’s grade on the Google Docs page comes from the test with Google Docs.
-it("grades Google Docs and WordCraft from the test with both", () => {
+it("grades Google Docs against WordCraft and keeps WordCraft’s Word test grade", () => {
   const guide = alternatives.find((page) => page.slug === "google-docs");
   assert(guide);
   const { rows, originalScores, fieldwork } = guideScores(guide);
@@ -559,7 +558,10 @@ it("grades Google Docs and WordCraft from the test with both", () => {
   expect(scores[0]?.score).toBeCloseTo(8.65, 2);
   expect(scores[1]?.score).toBe(100);
   expect(originalScores.performance).toBe(scores[0]?.score);
-  expect(rows.find((row) => row.app === "WordCraft")?.performance).toBe(100);
+  expect(rows.find((row) => row.app === "WordCraft")?.performance).toBeCloseTo(
+    82.63,
+    2,
+  );
 });
 
 // oracle-change: The long document has separate grades and leaves all four illustrated Word scores intact.
@@ -626,8 +628,7 @@ it("grades the Linux CAD apps apart and keeps the Mac grades", () => {
   }
 });
 
-// oracle-change: GridCraft’s grade on the Google Sheets page comes from the web test with Google Sheets.
-it("grades Univer Sheets on Linux against GridCraft and GridCraft against Google Sheets", () => {
+it("grades Univer Sheets on Linux against GridCraft and keeps GridCraft's Excel grade", () => {
   const guide = alternatives.find((page) => page.slug === "google-sheets");
   assert(guide);
   const { rows, originalScores, fieldwork } = guideScores(guide);
@@ -639,7 +640,12 @@ it("grades Univer Sheets on Linux against GridCraft and GridCraft against Google
   expect(scores[0]?.score).toBeCloseTo(71.12, 2);
   expect(scores[1]?.score).toBeCloseTo(67.58, 2);
   expect(originalScores.performance).toBe(scores[0]?.score);
-  expect(speed("GridCraft")).toBe(scores[1]?.score);
+  const excelGuide = alternatives.find((page) => page.slug === "excel");
+  assert(excelGuide);
+  expect(speed("GridCraft")).toBe(
+    guideScores(excelGuide).rows.find((row) => row.app === "GridCraft")
+      ?.performance,
+  );
   const linux = fieldwork?.additionalTrials?.at(0);
   assert(linux);
   expect(linux.apart).toBe(true);

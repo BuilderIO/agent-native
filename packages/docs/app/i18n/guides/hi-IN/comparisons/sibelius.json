@@ -641,8 +641,8 @@
       "t": "Mac पर 1,920-bar score को edit करना"
     },
     "cmp:sibelius:add[0].summary": {
-      "h": "61b748941340",
-      "t": "MuseScore Studio ने score को 1.94 seconds में खोला, जबकि Sibelius First ने 10.01 seconds लिए। Sibelius First ने इसे 2.52 seconds में transpose किया, जबकि MuseScore Studio को 25.92 seconds लगे। इस test में Sibelius First को C और MuseScore Studio को D मिला।"
+      "h": "7db1ff5aca62",
+      "t": "MuseScore Studio ने score को 1.94 seconds में खोला, जबकि Sibelius First ने 10.01 seconds लिए। Sibelius First ने इसे 2.52 seconds में transpose किया, जबकि MuseScore Studio को 25.92 seconds लगे।"
     },
     "cmp:sibelius:add[0].method": {
       "h": "21a437174394",

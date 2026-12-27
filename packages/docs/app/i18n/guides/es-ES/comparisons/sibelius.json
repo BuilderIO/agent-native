@@ -641,8 +641,8 @@
       "t": "Editar una partitura de 1.920 compases en un Mac"
     },
     "cmp:sibelius:add[0].summary": {
-      "h": "61b748941340",
-      "t": "MuseScore Studio abrió la partitura en 1,94 segundos, frente a 10,01 de Sibelius First. Sibelius First la transpuso en 2,52 segundos, frente a 25,92 de MuseScore Studio. En esta prueba, Sibelius First obtuvo una C y MuseScore Studio una D."
+      "h": "7db1ff5aca62",
+      "t": "MuseScore Studio abrió la partitura en 1,94 segundos, frente a 10,01 de Sibelius First. Sibelius First la transpuso en 2,52 segundos, frente a 25,92 de MuseScore Studio."
     },
     "cmp:sibelius:add[0].method": {
       "h": "21a437174394",

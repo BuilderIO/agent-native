@@ -1048,6 +1048,10 @@
       "h": "47d9630aac39",
       "t": "LibreOffice Writer 的速度評級來自我們與 Microsoft Word 的測試。Google Docs 未包含在該測試中。"
     },
+    "cmp:google-docs:speed[WordCraft]": {
+      "h": "dd6baf3570e0",
+      "t": "這個速度等級來自我們與 Microsoft Word 的測試，當時一同受測的還有 LibreOffice Writer 和 ONLYOFFICE。在我們另外一項對戰 Google Docs 的測試中，WordCraft 拿下 A。"
+    },
     "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
       "h": "44e6e0bb622e",
       "t": "ONLYOFFICE Document Editor 的速度評級來自我們與 Microsoft Word 的測試。Google Docs 未包含在該測試中。"
@@ -1073,8 +1077,12 @@
       "t": "2026 年 12 月 27 日 · 我們在兩款應用程式中都使用同一份 Word 檔案，內含 3,600 個短段落、約 116,000 字，沒有圖片。Google Docs 直接以 Word 檔案開啟，沒有轉成它自己的格式。我們沒有測試 Google 格式的文件。兩款應用程式都在同一台 Mac 的 Google Chrome 159.0.8154.113 中執行，這台 Mac 搭載 M4 晶片、16 GB 記憶體，執行 macOS 27.2。Google Docs 在線上運作。WordCraft web 0.21.0 則從這台 Mac 上的副本執行。\n\n我們把「glacier」換成「icefield」，並從點選「全部取代」到文件最後一處變更完成為止計時。復原的部分則從按下鍵盤快速鍵開始計時。接著，我們在每次執行後，數算匯出檔案中的字數。\n\n兩項下載工作的內容並不相同。Google 回傳的是原封不動的 Word 檔案。WordCraft 則必須在一份剛復原編輯的文件之後寫入新檔案，它的時間包含這部分。我們用指令而不是點按來啟動 WordCraft 的儲存。我們先在一次未計時的儲存之後測量 WordCraft 的下載時間，結果在 0.09 秒以下，但沒有採用那些時間。我們在 Google 最後一次下載約 20 分鐘後，又重新測量了一次。\n\n每項工作我們都採用中間值那次的時間。Google Docs 在第 1、3、4 輪先測量，WordCraft 在第 2、5 輪先測量。我們為復原多加了兩輪，因為 Google 前三次的時間落在 20.7 到 29.9 秒之間。五次的時間則落在 14.4 到 29.9 秒之間。Google 的時間包含它的伺服器和我們的網路連線，測試前測得約 750 Mbps。\n\n我們省略了跳到文件末尾和放大全部文字的測試，因為兩款應用程式都在不到一秒內完成。我們也試過一份長一倍的檔案，但 Google Docs 無法開啟。"
     },
     "cmp:google-docs:trial.gn[Google Docs]": {
-      "h": "7b4b3e275ea2",
-      "t": "我們在 Chrome 中測量 Google Docs 與 WordCraft 取代一個詞 3,599 次、復原它，以及下載一份 Word 檔案的速度。Google Docs 在線上運作，WordCraft 則在 Mac 上執行。LibreOffice Writer、ONLYOFFICE Document Editor 和 GenOffice Docs 的評分來自我們的 Word 測試，因此無法與此處的評分直接比較。"
+      "h": "5dcdc3083a38",
+      "t": "我們在 Chrome 中測量 Google Docs 與 WordCraft 取代一個詞 3,599 次、復原它，以及下載一份 Word 檔案的速度。Google Docs 在線上運作，WordCraft 則在 Mac 上執行。這裡的其他等級來自我們的 Word 測試，因此無法與這一項直接比較。"
+    },
+    "cmp:google-docs:trial.gn[WordCraft]": {
+      "h": "5bdae82e0883",
+      "t": "WordCraft 在這次對戰 Google Docs 的測試中拿下 A。表內顯示的是它在我們與 Microsoft Word 測試中的等級。"
     }
   }
 }

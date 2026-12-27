@@ -641,8 +641,8 @@
       "t": "تحرير مقطوعة تضم 1,920 مقياسًا على جهاز Mac"
     },
     "cmp:sibelius:add[0].summary": {
-      "h": "61b748941340",
-      "t": "فتح MuseScore Studio المقطوعة في 1.94 ثانية مقابل 10.01 لـ Sibelius First. وقام Sibelius First بتحويلها في 2.52 ثانية مقابل 25.92 لـ MuseScore Studio. في هذا الاختبار حصل Sibelius First على درجة C وحصل MuseScore Studio على درجة D."
+      "h": "7db1ff5aca62",
+      "t": "فتح MuseScore Studio المقطوعة في 1.94 ثانية مقابل 10.01 لـ Sibelius First. وقام Sibelius First بتحويلها في 2.52 ثانية مقابل 25.92 لـ MuseScore Studio."
     },
     "cmp:sibelius:add[0].method": {
       "h": "21a437174394",

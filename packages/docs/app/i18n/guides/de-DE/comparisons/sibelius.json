@@ -641,8 +641,8 @@
       "t": "Bearbeiten einer Partitur mit 1,920 Takten auf einem Mac"
     },
     "cmp:sibelius:add[0].summary": {
-      "h": "61b748941340",
-      "t": "MuseScore Studio öffnete die Partitur in 1.94 Sekunden gegenüber 10.01 bei Sibelius First. Sibelius First transponierte sie in 2.52 Sekunden gegenüber 25.92 bei MuseScore Studio. In diesem Test erhielt Sibelius First eine C und MuseScore Studio eine D."
+      "h": "7db1ff5aca62",
+      "t": "MuseScore Studio öffnete die Partitur in 1.94 Sekunden gegenüber 10.01 bei Sibelius First. Sibelius First transponierte sie in 2.52 Sekunden gegenüber 25.92 bei MuseScore Studio."
     },
     "cmp:sibelius:add[0].method": {
       "h": "21a437174394",

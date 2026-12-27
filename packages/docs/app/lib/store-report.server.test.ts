@@ -368,8 +368,10 @@ it("shows the Mac grades for Typora and Zettlr, and the Linux grades on the Mark
   const gmailGuide = alternatives.find(({ slug }) => slug === "gmail");
   assert.isDefined(docsGuide);
   assert.isDefined(gmailGuide);
-  // oracle-change: WordCraft’s grade on the Google Docs page comes from the test with Google Docs.
-  expect(performance(guideScores(docsGuide).rows, "WordCraft")).toBe(100);
+  expect(performance(guideScores(docsGuide).rows, "WordCraft")).toBeCloseTo(
+    82.63,
+    1,
+  );
   expect(performance(guideScores(gmailGuide).rows, "Thunderbird")).toBeCloseTo(
     12.87,
     1,

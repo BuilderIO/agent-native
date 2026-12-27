@@ -1048,6 +1048,10 @@
       "h": "47d9630aac39",
       "t": "LibreOffice Writer 的速度评级来自我们与 Microsoft Word 的测试。Google Docs 没有参与该测试。"
     },
+    "cmp:google-docs:speed[WordCraft]": {
+      "h": "dd6baf3570e0",
+      "t": "这个速度等级来自我们与 Microsoft Word、LibreOffice Writer 和 ONLYOFFICE 的测试。在我们单独与 Google Docs 进行的测试中，WordCraft 获得 A 级。"
+    },
     "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
       "h": "44e6e0bb622e",
       "t": "ONLYOFFICE Document Editor 的速度评级来自我们与 Microsoft Word 的测试。Google Docs 没有参与该测试。"
@@ -1073,8 +1077,12 @@
       "t": "2026年12月27日 · 我们在两个应用中使用了同一份 Word 文件，其中有 3,600 个短段落，约 116,000 字，没有图片。Google Docs 将其打开为 Word 文件，没有转换为 Google 自己的格式。我们没有测试 Google 格式的文档。两个应用都在一台配备 M4 芯片、16 GB 内存并运行 macOS 27.2 的 Mac 上，通过 Chrome 159.0.8154.113 运行。Google Docs 在线运行。WordCraft web 0.21.0 从该 Mac 上的副本运行。\n\n我们将 “glacier” 替换为 “icefield”，计时范围从点击全部替换到文档中最后一处更改完成。对于撤销，我们从按下键盘快捷键开始计时。随后我们统计了每次运行后导出的文件中的字数。\n\n下载任务的工作内容并不相同。Google 返回的是未作更改的原始 Word 文件。WordCraft 则必须在我们已经撤销的一次编辑之后写入一份新文件，其耗时包括这部分时间。我们用命令而非点击来启动 WordCraft 的保存。我们先在一次未计时的保存之后测得 WordCraft 下载耗时为 0.09 秒或更短，但没有采用这些时间。我们在 Google 最后一次下载约 20 分钟之后重新测了一次。\n\n每项任务我们都采用中间值。第 1、3 和 4 轮由 Google Docs 先行，第 2 和 5 轮由 WordCraft 先行。我们为撤销多加了两轮，因为 Google 前三次的时间在 20.7 秒到 29.9 秒之间。五次时间都在 14.4 秒到 29.9 秒之间。Google 的耗时包括其服务器以及我们的网络连接，测试前测得网络速度约为 750 Mbps。\n\n我们没有测试跳转到文末和放大全部文字，因为两个应用都在一秒以内完成。我们还试了一份长度两倍的文件，但 Google Docs 打不开。"
     },
     "cmp:google-docs:trial.gn[Google Docs]": {
-      "h": "7b4b3e275ea2",
-      "t": "我们在 Chrome 中将 Google Docs 与 WordCraft 进行了计时对比，测试内容包括替换一个单词 3,599 次、撤销该操作以及下载一份 Word 文件。Google Docs 在线运行，WordCraft 则在 Mac 上运行。LibreOffice Writer、ONLYOFFICE Document Editor 和 GenOffice Docs 的评分来自我们的 Word 测试，因此不能与这里的评分直接比较。"
+      "h": "5dcdc3083a38",
+      "t": "我们在 Chrome 中将 Google Docs 与 WordCraft 进行了计时对比，测试内容包括替换一个单词 3,599 次、撤销该操作以及下载一份 Word 文件。Google Docs 在线运行，WordCraft 则在 Mac 上运行。此处其他评分来自我们的 Word 测试，因此无法与本次测试直接比较。"
+    },
+    "cmp:google-docs:trial.gn[WordCraft]": {
+      "h": "5bdae82e0883",
+      "t": "WordCraft 在本次与 Google Docs 的对比测试中获得 A 级。表格中显示的是它在我们与 Microsoft Word 测试中的评分。"
     }
   }
 }

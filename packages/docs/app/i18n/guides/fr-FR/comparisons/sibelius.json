@@ -641,8 +641,8 @@
       "t": "Édition d'une partition de 1,920 mesures sur un Mac"
     },
     "cmp:sibelius:add[0].summary": {
-      "h": "61b748941340",
-      "t": "MuseScore Studio a ouvert la partition en 1.94 secondes, contre 10.01 pour Sibelius First. Sibelius First l'a transposée en 2.52 secondes, contre 25.92 pour MuseScore Studio. Dans ce test, Sibelius First a obtenu un C et MuseScore Studio un D."
+      "h": "7db1ff5aca62",
+      "t": "MuseScore Studio a ouvert la partition en 1.94 secondes, contre 10.01 pour Sibelius First. Sibelius First l'a transposée en 2.52 secondes, contre 25.92 pour MuseScore Studio."
     },
     "cmp:sibelius:add[0].method": {
       "h": "21a437174394",

@@ -166,6 +166,6 @@ it("says beside GridCraft’s speed grade which edition we timed", async () => {
     expect(page).toContain(note);
     expect(page?.split(note)).toHaveLength(3);
   }
-  // oracle-change: Google Sheets now grades GridCraft’s web edition, so the Mac edition note is gone there.
-  expect(await guideHtml("google-sheets")).not.toContain(note);
+  // oracle-change: Google Sheets now shows GridCraft’s Excel speed grade and its edition note.
+  expect(await guideHtml("google-sheets")).toContain(note);
 });

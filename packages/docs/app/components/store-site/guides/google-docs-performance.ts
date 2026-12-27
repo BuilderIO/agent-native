@@ -11,7 +11,9 @@ export const googleDocsTrial: Trial = {
     "Three rounds for replacing and downloading and five for undoing · Mac · December 27, 2026",
   gradeNotes: {
     "Google Docs":
-      "We timed Google Docs against WordCraft in Chrome on replacing a word 3,599 times, undoing it and downloading a Word file. Google Docs worked online and WordCraft ran on the Mac. LibreOffice Writer, ONLYOFFICE Document Editor and GenOffice Docs got their grades in our Word tests, so theirs can’t be compared directly with these.",
+      "We timed Google Docs against WordCraft in Chrome on replacing a word 3,599 times, undoing it and downloading a Word file. Google Docs worked online and WordCraft ran on the Mac. The other grades here come from our Word tests, so they can’t be compared directly with this one.",
+    WordCraft:
+      "WordCraft earned an A in this test against Google Docs. The table shows its grade from our test with Microsoft Word.",
   },
   summary,
   method:

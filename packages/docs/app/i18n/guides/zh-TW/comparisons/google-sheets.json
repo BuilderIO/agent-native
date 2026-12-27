@@ -693,8 +693,8 @@
       "t": "這個評等剛好在門檻附近。計時器最多可能晚約 0.35 秒停止。視受影響的時間而定，Univer Sheets 可能會得到 D；也可能因重新計算太快而無法計入，導致沒有速度評等。"
     },
     "cmp:google-sheets:add[0].gn[GridCraft]": {
-      "h": "a9a42f790b69",
-      "t": "本頁中 GridCraft 的評分是在 Mac 上與 Google Sheets 比較得出。在這項 Linux 測試中，它三項工作都比較快。它自身的貼上與向下填滿時間變動超過 20%。"
+      "h": "b66b925c982c",
+      "t": "GridCraft 保留了本頁中與 Excel 比較後取得的速度評等。在這項 Linux 測試中，它三項工作都比較快。不過，它貼上和向下填滿的時間本身相差超過 20%。"
     },
     "cmp:google-sheets:qa[0][0]": {
       "h": "675c8ccc8491",
@@ -835,6 +835,10 @@
     "cmp:google-sheets:trial.gn[Google Sheets]": {
       "h": "008596290559",
       "t": "我們在 Chrome 中針對重新計算、貼上與排序一份 120,000 列的 Excel 工作簿，對 Google Sheets 與 GridCraft 網頁版進行計時。Google Sheets 在線上運作，GridCraft 則在 Mac 上執行。"
+    },
+    "cmp:google-sheets:trial.gn[GridCraft]": {
+      "h": "fa0fed175886",
+      "t": "在這次與 Google Sheets 的測試中，GridCraft 網頁版得到 C 級。表中顯示的是其 Mac 應用程式在我們的 Excel 測試中得到的評級。"
     }
   }
 }
