@@ -207,7 +207,8 @@ export const loomAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Will your Loom videos open in Cap or Clips?",
     table: {
-      takeaway: "**Clips can only embed a Loom video when Loom offers no MP4.**",
+      takeaway:
+        "**Clips can only embed a Loom video when Loom offers no MP4.**",
       columns: [
         "Bring Loom videos in",
         "Where videos are kept",

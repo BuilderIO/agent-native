@@ -1,5 +1,6 @@
 import type { Trial } from "../store-fieldwork";
 
+// i18n-raw-literal-disable-file: The comparison bundle translates these timing notes through walkGuideData.
 export const jpegPerformance = {
   summary:
     "MAZANOKE saved each JPEG in about 1.1 to 1.2 seconds. Squoosh took 2.7 to 3.3 seconds and TinyPNG took 25 to 30 seconds, including the upload, server work and download. TinyPNG made the smallest files and MAZANOKE made the largest.",

@@ -153,9 +153,7 @@ export const openclaw: AppGuide = {
           ],
         },
         {
-          text: [
-            "Research quality and speed depend on the model you connect.",
-          ],
+          text: ["Research quality and speed depend on the model you connect."],
         },
       ],
       credit: [

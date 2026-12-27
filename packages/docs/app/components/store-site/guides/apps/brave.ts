@@ -23,8 +23,7 @@ export const brave: AppGuide = {
   hideOriginalGallery: true,
   headline: "What can I keep from Chrome?",
   body: "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side.",
-  result:
-    "Brave says you can install extensions from the Chrome Web Store.",
+  result: "Brave says you can install extensions from the Chrome Web Store.",
   snag: "Brave won’t sync your passwords or tabs through your Google Account. It uses its own sync service.",
   notes: {
     translate: "Chrome and Brave translate a whole page without an add-on.",

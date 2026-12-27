@@ -203,7 +203,9 @@ export const zen: AppGuide = {
           ],
         },
         {
-          text: ["The fix hasn’t been tested, so protected video may still fail."],
+          text: [
+            "The fix hasn’t been tested, so protected video may still fail.",
+          ],
         },
       ],
     },

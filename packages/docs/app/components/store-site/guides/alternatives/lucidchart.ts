@@ -356,8 +356,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
       intro:
         "draw.io offers **free templates and shape libraries** for formal diagrams. Try a VSDX copy if you’re bringing work over from Lucidchart.",
       review: {
-        intro:
-          "**Use VSDX rather than the older VDX format.**",
+        intro: "**Use VSDX rather than the older VDX format.**",
         good: [
           "**Formal shapes that look finished.** draw.io is built around shape libraries and templates, so a flowchart or architecture diagram can look made for customers.",
           "**Free, with the source open.** The desktop app is free to use, and the editor source is open, so you can run draw.io on your own computer instead of keeping every diagram in Lucidchart’s cloud.",

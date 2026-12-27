@@ -1,5 +1,6 @@
 import type { Trial } from "../store-fieldwork";
 
+// i18n-raw-literal-disable-file: The comparison bundle translates these timing notes through walkGuideData.
 export const renderPerformance = {
   summary:
     "In a separate rendering test on Linux with an NVIDIA L4, EffectCraft finished each video in 4.6 to 6.8 seconds. HyperFrames took 8 to 9.6 seconds. Each app used its own default quality, so file sizes differed greatly. The video with pictures was 9.2 MB in EffectCraft and 3.4 MB in HyperFrames.",

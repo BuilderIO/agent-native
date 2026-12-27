@@ -57,7 +57,8 @@ export const rustyfiles: AppGuide = {
     heading: "Using it beside Finder",
     table: {
       rowLabel: "What you bring",
-      takeaway: "**Your folders carry over unchanged, but its ZIPs can lose linked files.**",
+      takeaway:
+        "**Your folders carry over unchanged, but its ZIPs can lose linked files.**",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -197,9 +198,7 @@ export const rustyfiles: AppGuide = {
           ],
         },
         {
-          text: [
-            "**An unpacked copy can be missing linked files.**",
-          ],
+          text: ["**An unpacked copy can be missing linked files.**"],
         },
       ],
     },
