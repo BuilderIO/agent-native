@@ -1185,18 +1185,12 @@ const zhCN = {
       aiNotRun: "无 Agent-Native AI 扫描",
       aiPassedShort: "AI 扫描已通过",
       aiNotRunShort: "无 Agent-Native AI 扫描",
-      checksExplainPassed:
-        "已通过上架的基本检查。你的连接代理会在安装前检查最终更改。",
-      checksExplainNoAi:
-        "已通过上架的基本检查。Agent-Native 未运行 AI 扫描。你的连接代理会在安装前检查最终更改。",
       howChecksWork: "检查如何工作",
       howChecksBody:
-        "这些检查可能漏过有害行为。你的 AI 提供商会按照你的帐户条款接收相关代码。此检查不使用工具，可能计入你的用量。软件包或最终更改如果发生变化，会重新检查。",
+        "检查可能会漏掉有害代码。模组可以使用与应用相同的文件、账户和工具。移除模组无法撤销它已执行的操作。",
       hostWarning: "仅当你信任 {{creator}} 时才安装。",
       hostWarningAccess:
         "仅当你信任 {{creator}} 时才安装。此更改可在 {{app}} 中使用 {{access}}。",
-      hostWarningBody:
-        "Desktop 会在运行前重新检查最终代码，你随时可以移除该模组。",
       loading: "正在加载社区模组…",
       loadError: "社区模组暂时无法加载。官方模组仍可正常使用。",
       loadErrorTitle: "社区模组无法加载",

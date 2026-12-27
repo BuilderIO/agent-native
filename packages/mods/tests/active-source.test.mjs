@@ -374,3 +374,24 @@ test("launcher branding alone does not block a source sync", (t) => {
 });
 
 process.env.HOME = savedEnv.HOME;
+
+test("T3 uses one explicit home without seeding personal data when the mod changes", async (t) => {
+  const { home, root, app, publish } = setup(t, { id: "t3" });
+  const runner = join(home, "runner.mjs");
+  writeFileSync(
+    runner,
+    'import {writeFileSync} from "node:fs"; writeFileSync(process.env.HOME+"/args.json", JSON.stringify(process.argv.slice(2)));',
+  );
+  const expected = join(rootOf(root).common, "agent-native", "t3-home");
+  for (const change of ["first", "second"]) {
+    publish(change);
+    await openApp(
+      { ...app, launch: [process.execPath, runner, "dev"], setup: [] },
+      true,
+    );
+    assert.deepEqual(
+      JSON.parse(readFileSync(join(home, "args.json"), "utf8")),
+      ["dev", "--browser", "--home-dir", expected, "--no-seed"],
+    );
+  }
+});

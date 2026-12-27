@@ -1309,18 +1309,12 @@ const enUS = {
       aiNotRun: "No Agent-Native AI scan",
       aiPassedShort: "AI scan passed",
       aiNotRunShort: "No Agent-Native AI scan",
-      checksExplainPassed:
-        "Basic checks passed for listing. Your connected agent checks the final changes before installation.",
-      checksExplainNoAi:
-        "Basic checks passed for listing. Agent-Native hasn’t run an AI scan. Your connected agent checks the final changes before installation.",
       howChecksWork: "How checks work",
       howChecksBody:
-        "These checks can miss harmful behavior. Your AI provider receives relevant code under your account’s terms. This check uses no tools and may count toward usage. The package and the final changes are checked again if either changes.",
+        "Checks can miss harmful code. A mod can use the same files, accounts and tools as its app. Removing it cannot undo actions it already took.",
       hostWarning: "Only install this if you trust {{creator}}.",
       hostWarningAccess:
         "Only install this if you trust {{creator}}. This change can use {{access}} in {{app}}.",
-      hostWarningBody:
-        "Desktop rechecks the final code before it runs, and you can remove the mod at any time.",
       loading: "Loading community mods…",
       loadError:
         "Community mods aren’t loading right now. Official mods still work.",

@@ -208,7 +208,7 @@ describe("community mod detail in the shared template", () => {
     expect(
       screen.getByText(/Only install this if you trust Maya/),
     ).toBeTruthy();
-    expect(screen.getByText(/Basic checks passed for listing/)).toBeTruthy();
+    expect(screen.getByText(/Passed for listing/)).toBeTruthy();
     expect(screen.getByText(/No Agent-Native AI scan/)).toBeTruthy();
     expect(
       screen.getByText(/Installation isn’t available for this revision yet/),

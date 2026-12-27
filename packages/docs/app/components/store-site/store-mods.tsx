@@ -308,7 +308,7 @@ function CommunitySection({
       modAppIds.indexOf(a as ModAppId) - modAppIds.indexOf(b as ModAppId),
   );
   const body = (
-    <div className="grid gap-x-4 gap-y-8 md:grid-cols-2 xl:grid-cols-3">
+    <div className="flex min-w-0 flex-col gap-8">
       {hostIds.map((hostId) => {
         const items = listings.filter((listing) => listing.app === hostId);
         const listedHost = apps.some((app) => app.id === hostId);

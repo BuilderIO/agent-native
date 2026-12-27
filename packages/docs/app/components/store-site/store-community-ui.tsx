@@ -77,16 +77,6 @@ export function CommunityChecks({ mod }: { mod: CommunityMod }) {
           : t("store.community.aiNotRun", {
               defaultValue: "No Agent-Native AI scan",
             });
-  const explain =
-    mod.checks.aiScan === "passed"
-      ? t("store.community.checksExplainPassed", {
-          defaultValue:
-            "Basic checks passed for listing. Your connected agent checks the final changes before installation.",
-        })
-      : t("store.community.checksExplainNoAi", {
-          defaultValue:
-            "Basic checks passed for listing. Agent-Native hasn’t run an AI scan. Your connected agent checks the final changes before installation.",
-        });
   return (
     <div className="flex max-w-[68ch] flex-col gap-3">
       <div className="grid gap-2.5 rounded-xl bg-[var(--b-bg-raised)] p-4 text-sm leading-relaxed text-[var(--b-text-secondary)]">
@@ -104,7 +94,6 @@ export function CommunityChecks({ mod }: { mod: CommunityMod }) {
           }),
           aiDetail,
         )}
-        <p className="m-0">{explain}</p>
       </div>
       <details className="text-sm text-[var(--b-text-secondary)]">
         <summary className="cursor-pointer">
@@ -115,7 +104,7 @@ export function CommunityChecks({ mod }: { mod: CommunityMod }) {
         <p className="m-0 mt-2 max-w-[68ch] leading-relaxed">
           {t("store.community.howChecksBody", {
             defaultValue:
-              "These checks can miss harmful behavior. Your AI provider receives relevant code under your account’s terms. This check uses no tools and may count toward usage. The package and the final changes are checked again if either changes.",
+              "Checks can miss harmful code. A mod can use the same files, accounts and tools as its app. Removing it cannot undo actions it already took.",
           })}
         </p>
       </details>
@@ -140,11 +129,7 @@ export function CommunityHostWarning({ mod }: { mod: CommunityMod }) {
       });
   return (
     <p className="m-0 max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
-      <b className="font-medium text-[var(--b-text-primary)]">{text}</b>{" "}
-      {t("store.community.hostWarningBody", {
-        defaultValue:
-          "Desktop rechecks the final code before it runs, and you can remove the mod at any time.",
-      })}
+      <b className="font-medium text-[var(--b-text-primary)]">{text}</b>
     </p>
   );
 }
@@ -162,7 +147,7 @@ export function CommunityOrigin({ mod }: { mod: CommunityMod }) {
       {" · "}
       {t("store.community.revision", {
         defaultValue: "Revision {{revision}}",
-        revision: mod.revision,
+        revision: mod.revision.slice(0, 8),
       })}
     </span>
   );

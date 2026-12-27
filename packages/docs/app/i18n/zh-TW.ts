@@ -1198,18 +1198,12 @@ const messages = {
       aiNotRun: "無 Agent-Native AI 掃描",
       aiPassedShort: "AI 掃描已通過",
       aiNotRunShort: "無 Agent-Native AI 掃描",
-      checksExplainPassed:
-        "已通過上架的基本檢查。你的連線代理會在安裝前檢查最終更改。",
-      checksExplainNoAi:
-        "已通過上架的基本檢查。Agent-Native 未執行 AI 掃描。你的連線代理會在安裝前檢查最終更改。",
       howChecksWork: "檢查如何運作",
       howChecksBody:
-        "這些檢查可能漏過有害行為。你的 AI 提供者會依你的帳戶條款接收相關程式碼。此檢查不使用工具，可能計入你的用量。套件或最終更改若有變化，會重新檢查。",
+        "檢查可能會漏掉有害程式碼。模組可使用與應用程式相同的檔案、帳號和工具。移除模組無法復原已執行的操作。",
       hostWarning: "僅當你信任 {{creator}} 時才安裝。",
       hostWarningAccess:
         "僅當你信任 {{creator}} 時才安裝。此更改可在 {{app}} 中使用 {{access}}。",
-      hostWarningBody:
-        "Desktop 會在執行前重新檢查最終程式碼，你隨時可以移除該模組。",
       loading: "正在載入社群模組…",
       loadError: "社群模組目前無法載入。官方模組仍可正常使用。",
       loadErrorTitle: "社群模組無法載入",

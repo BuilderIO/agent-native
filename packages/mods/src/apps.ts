@@ -606,7 +606,13 @@ export async function openApp(
       : app.launch[0] === "cargo"
         ? [cargo()]
         : app.id === "t3" && app.launch[2] === "dev"
-          ? [...app.launch, "--browser"]
+          ? [
+              ...app.launch,
+              "--browser",
+              "--home-dir",
+              env.T3CODE_HOME!,
+              "--no-seed",
+            ]
           : app.launch;
   const [executable, ...args] = launch;
   check(executable, "No known launch command");

@@ -1323,18 +1323,12 @@ const ptBR = {
       aiNotRun: "Sem verificação com IA do Agent-Native",
       aiPassedShort: "Verificação com IA aprovada",
       aiNotRunShort: "Sem verificação com IA do Agent-Native",
-      checksExplainPassed:
-        "Verificações básicas aprovadas para listagem. Seu agente conectado verifica as alterações finais antes da instalação.",
-      checksExplainNoAi:
-        "Verificações básicas aprovadas para listagem. O Agent-Native não executou uma verificação com IA. Seu agente conectado verifica as alterações finais antes da instalação.",
       howChecksWork: "Como funcionam as verificações",
       howChecksBody:
-        "Essas verificações podem deixar passar comportamentos prejudiciais. Seu provedor de IA recebe o código relevante nos termos da sua conta. Esta verificação não usa ferramentas e pode contar para o seu uso. O pacote e as alterações finais são verificados novamente se qualquer um mudar.",
+        "As verificações podem não detectar código malicioso. Um mod pode usar os mesmos arquivos, contas e ferramentas do aplicativo. Removê-lo não desfaz ações anteriores.",
       hostWarning: "Instale somente se você confia em {{creator}}.",
       hostWarningAccess:
         "Instale somente se você confia em {{creator}}. Esta alteração pode usar {{access}} em {{app}}.",
-      hostWarningBody:
-        "O Desktop verifica o código final novamente antes de executá-lo, e você pode remover o mod quando quiser.",
       loading: "Carregando mods da comunidade…",
       loadError:
         "Os mods da comunidade não estão carregando agora. Os mods oficiais continuam funcionando.",

@@ -1330,18 +1330,12 @@ const deDE = {
       aiNotRun: "Kein KI-Scan von Agent-Native",
       aiPassedShort: "KI-Scan bestanden",
       aiNotRunShort: "Kein KI-Scan von Agent-Native",
-      checksExplainPassed:
-        "Grundprüfungen für die Listung bestanden. Dein verbundener Agent prüft die endgültigen Änderungen vor der Installation.",
-      checksExplainNoAi:
-        "Grundprüfungen für die Listung bestanden. Agent-Native hat keinen KI-Scan ausgeführt. Dein verbundener Agent prüft die endgültigen Änderungen vor der Installation.",
       howChecksWork: "So funktionieren die Prüfungen",
       howChecksBody:
-        "Diese Prüfungen können schädliches Verhalten übersehen. Dein KI-Anbieter erhält relevanten Code zu deinen Kontobedingungen. Diese Prüfung nutzt keine Tools und kann auf dein Kontingent angerechnet werden. Paket und endgültige Änderungen werden erneut geprüft, wenn sich eines davon ändert.",
+        "Prüfungen können schädlichen Code übersehen. Ein Mod kann dieselben Dateien, Konten und Werkzeuge wie die App nutzen. Entfernen macht frühere Aktionen nicht rückgängig.",
       hostWarning: "Installiere nur, wenn du {{creator}} vertraust.",
       hostWarningAccess:
         "Installiere nur, wenn du {{creator}} vertraust. Diese Änderung kann {{access}} in {{app}} nutzen.",
-      hostWarningBody:
-        "Desktop prüft den endgültigen Code erneut, bevor er ausgeführt wird, und du kannst den Mod jederzeit entfernen.",
       loading: "Community-Mods werden geladen…",
       loadError:
         "Community-Mods werden gerade nicht geladen. Offizielle Mods funktionieren weiterhin.",

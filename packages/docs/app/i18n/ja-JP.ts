@@ -1306,19 +1306,13 @@ const jaJP = {
       aiNotRun: "Agent-Native AI スキャンなし",
       aiPassedShort: "AI スキャン合格",
       aiNotRunShort: "Agent-Native AI スキャンなし",
-      checksExplainPassed:
-        "掲載のための基本チェックに合格しました。接続中のエージェントがインストール前に最終的な変更を確認します。",
-      checksExplainNoAi:
-        "掲載のための基本チェックに合格しました。Agent-Native は AI スキャンを実行していません。接続中のエージェントがインストール前に最終的な変更を確認します。",
       howChecksWork: "チェックの仕組み",
       howChecksBody:
-        "これらのチェックでは有害な動作を見逃すことがあります。AI プロバイダーはアカウントの条件に従って関連コードを受け取ります。このチェックはツールを使用せず、利用量にカウントされる場合があります。パッケージまたは最終的な変更が変わった場合は再チェックされます。",
+        "チェックで有害なコードを見落とす場合があります。Mod はアプリと同じファイル、アカウント、ツールを使用できます。削除しても実行済みの操作は元に戻りません。",
       hostWarning:
         "{{creator}} さんを信頼できる場合のみインストールしてください。",
       hostWarningAccess:
         "{{creator}} さんを信頼できる場合のみインストールしてください。この変更は {{app}} で {{access}} を使用できます。",
-      hostWarningBody:
-        "Desktop は実行前に最終コードを再確認します。Mod はいつでも削除できます。",
       loading: "コミュニティ Mod を読み込み中…",
       loadError:
         "現在コミュニティ Mod を読み込めません。公式 Mod は引き続き利用できます。",

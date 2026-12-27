@@ -1335,19 +1335,13 @@ const frFR = {
       aiNotRun: "Aucune analyse IA Agent-Native",
       aiPassedShort: "Analyse IA réussie",
       aiNotRunShort: "Aucune analyse IA Agent-Native",
-      checksExplainPassed:
-        "Vérifications de base réussies pour la publication. Votre agent connecté vérifie les modifications finales avant l’installation.",
-      checksExplainNoAi:
-        "Vérifications de base réussies pour la publication. Agent-Native n’a pas lancé d’analyse IA. Votre agent connecté vérifie les modifications finales avant l’installation.",
       howChecksWork: "Comment fonctionnent les vérifications",
       howChecksBody:
-        "Ces vérifications peuvent laisser passer un comportement nuisible. Votre fournisseur IA reçoit le code pertinent selon les conditions de votre compte. Cette vérification n’utilise aucun outil et peut compter dans votre usage. Le paquet et les modifications finales sont revérifiés si l’un ou l’autre change.",
+        "Les contrôles peuvent manquer du code malveillant. Un mod peut utiliser les mêmes fichiers, comptes et outils que son application. Le supprimer n’annule pas ses actions passées.",
       hostWarning:
         "N’installez cela que si vous faites confiance à {{creator}}.",
       hostWarningAccess:
         "N’installez cela que si vous faites confiance à {{creator}}. Ce changement peut utiliser {{access}} dans {{app}}.",
-      hostWarningBody:
-        "Desktop revérifie le code final avant de l’exécuter, et vous pouvez retirer le mod à tout moment.",
       loading: "Chargement des mods de la communauté…",
       loadError:
         "Les mods de la communauté ne se chargent pas pour le moment. Les mods officiels fonctionnent toujours.",

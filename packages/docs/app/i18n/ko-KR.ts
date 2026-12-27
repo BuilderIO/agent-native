@@ -1303,18 +1303,12 @@ const koKR = {
       aiNotRun: "Agent-Native AI 스캔 없음",
       aiPassedShort: "AI 스캔 통과",
       aiNotRunShort: "Agent-Native AI 스캔 없음",
-      checksExplainPassed:
-        "게재를 위한 기본 검사를 통과했습니다. 연결된 에이전트가 설치 전에 최종 변경 사항을 확인합니다.",
-      checksExplainNoAi:
-        "게재를 위한 기본 검사를 통과했습니다. Agent-Native는 AI 스캔을 실행하지 않았습니다. 연결된 에이전트가 설치 전에 최종 변경 사항을 확인합니다.",
       howChecksWork: "검사 작동 방식",
       howChecksBody:
-        "이러한 검사로는 유해한 동작을 놓칠 수 있습니다. AI 제공업체는 계정 약관에 따라 관련 코드를 받습니다. 이 검사는 도구를 사용하지 않으며 사용량에 포함될 수 있습니다. 패키지나 최종 변경 사항이 바뀌면 다시 검사합니다.",
+        "검사에서 유해한 코드를 놓칠 수 있습니다. 모드는 앱과 동일한 파일, 계정 및 도구를 사용할 수 있습니다. 삭제해도 이미 수행한 작업은 취소되지 않습니다.",
       hostWarning: "{{creator}} 님을 신뢰할 때만 설치하세요.",
       hostWarningAccess:
         "{{creator}} 님을 신뢰할 때만 설치하세요. 이 변경은 {{app}}에서 {{access}}를 사용할 수 있습니다.",
-      hostWarningBody:
-        "Desktop은 실행 전에 최종 코드를 다시 확인하며, 언제든지 모드를 제거할 수 있습니다.",
       loading: "커뮤니티 모드를 불러오는 중…",
       loadError:
         "지금은 커뮤니티 모드를 불러올 수 없습니다. 공식 모드는 계속 작동합니다.",

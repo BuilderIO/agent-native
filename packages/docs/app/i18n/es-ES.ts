@@ -1327,18 +1327,12 @@ const esES = {
       aiNotRun: "Sin escaneo con IA de Agent-Native",
       aiPassedShort: "Escaneo con IA superado",
       aiNotRunShort: "Sin escaneo con IA de Agent-Native",
-      checksExplainPassed:
-        "Comprobaciones básicas superadas para la publicación. Tu agente conectado comprueba los cambios finales antes de la instalación.",
-      checksExplainNoAi:
-        "Comprobaciones básicas superadas para la publicación. Agent-Native no ha ejecutado un escaneo con IA. Tu agente conectado comprueba los cambios finales antes de la instalación.",
       howChecksWork: "Cómo funcionan las comprobaciones",
       howChecksBody:
-        "Estas comprobaciones pueden pasar por alto comportamientos dañinos. Tu proveedor de IA recibe el código relevante según los términos de tu cuenta. Esta comprobación no usa herramientas y puede contar para tu uso. El paquete y los cambios finales se vuelven a comprobar si alguno cambia.",
+        "Los controles pueden pasar por alto código malicioso. Un mod puede usar los mismos archivos, cuentas y herramientas que la aplicación. Eliminarlo no deshace las acciones que ya realizó.",
       hostWarning: "Instálalo solo si confías en {{creator}}.",
       hostWarningAccess:
         "Instálalo solo si confías en {{creator}}. Este cambio puede usar {{access}} en {{app}}.",
-      hostWarningBody:
-        "Desktop vuelve a comprobar el código final antes de ejecutarlo, y puedes eliminar el mod en cualquier momento.",
       loading: "Cargando mods de la comunidad…",
       loadError:
         "Los mods de la comunidad no se están cargando ahora. Los mods oficiales siguen funcionando.",
