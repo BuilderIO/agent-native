@@ -6,13 +6,6 @@ export const gradeReasons: Partial<
   Record<string, Record<string, GradeReasons>>
 > = {
   "alternatives/ableton-live": {
-    "Ableton Live": {
-      Performance: {
-        sentence:
-          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
-        status: "Can't test yet",
-      },
-    },
     openDAW: {},
   },
   "alternatives/acrobat": {
@@ -1276,15 +1269,7 @@ export const gradeReasons: Partial<
       },
     },
   },
-  "reviews/helio": {
-    "Ableton Live": {
-      Performance: {
-        sentence:
-          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
-        status: "Can't test yet",
-      },
-    },
-  },
+  "reviews/helio": {},
   "reviews/hyperframes": {
     "Adobe After Effects": {},
     HyperFrames: {
@@ -1529,13 +1514,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/opendaw": {
-    "Ableton Live": {
-      Performance: {
-        sentence:
-          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
-        status: "Can't test yet",
-      },
-    },
     openDAW: {},
   },
   "reviews/openpencil": {},
