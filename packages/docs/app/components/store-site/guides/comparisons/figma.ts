@@ -140,7 +140,7 @@ export const figma: GuideData = {
         id: "save-figma",
         name: "Save Figma files",
         values: ["verified", "partial", "partial", "missing"],
-        note: "FigCraft’s Figma export leaves out comments, developer notes, measurements and pattern fills. Complex designs can change in OpenPencil, so check the copy in Figma. Agent-Native Design exports pictures Figma can edit, not Figma files.",
+        note: "FigCraft’s Figma export leaves out comments, developer notes, measurements and pattern fills. Complex designs can change in OpenPencil, so check the copy in Figma. Agent-Native Design can export editable shapes to Figma via SVG, but it can’t save a .fig file.",
         sources: [
           help + "8403626871063-Save-a-local-copy-of-files",
           figcraft + "docs/file-format-parity.md",
@@ -222,14 +222,14 @@ export const figma: GuideData = {
     },
     {
       name: "FigCraft",
-      love: "**A layout they already know.** One reviewer kept finding tools where Figma keeps them.",
+      love: "**Less need for Figma.** One user said FigCraft had taken over most of their design work after a couple of months.",
       miss: "**Editable layers when pasting into Figma.** One user says that pasting a design from FigCraft into Figma turns text and components into flat shapes.",
       quotes: [
         {
-          text: "Most of my time so far spent in this tool was reaching for my regular tools and finding them where Figma keeps them.",
-          emphasis: "finding them where Figma keeps them",
-          source: "XDA Developers, 2026",
-          href: "https://www.xda-developers.com/ditched-figma-for-free-open-source-clone/",
+          text: "Ive been using Figcraft for a couple months now and its largely replaced Figma.",
+          emphasis: "largely replaced Figma",
+          source: "Bluesky, 2026",
+          href: "https://bsky.app/profile/realtechtalk.bsky.social/post/3n54pjqdaz22w",
         },
         {
           text: "…the paste arrives as flattened vector shapes with clip paths. Text, frames, auto layout, styles and components are lost.",
