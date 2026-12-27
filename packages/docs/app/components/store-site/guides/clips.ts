@@ -465,14 +465,6 @@ export const zedEdit: StudyClip = {
   alt: "A TypeScript file about a harbor open in Zed, with the project files on the right. A short phrase is typed at the end of line two, then undone.",
 };
 
-export const t3Compose: StudyClip = {
-  src: "/store-preview/apps/t3-clip.mp4?v=45d6976b57",
-  poster: "/store-preview/apps/t3-clip.webp?v=14faa11535",
-  width: 1280,
-  height: 800,
-  alt: "T3 Code’s New chat screen, with app cards below the message box. One line about sailing on Saturday is typed, then cleared without being sent.",
-};
-
 export const audacityPlay: StudyClip = {
   src: "/store-preview/apps/audacity-clip.mp4?v=4f5295cda0",
   poster: "/store-preview/apps/audacity-clip.webp?v=d3126ebffd",
