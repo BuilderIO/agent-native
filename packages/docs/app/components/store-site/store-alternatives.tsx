@@ -1569,7 +1569,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             english
               ? {
                   interface: true,
-                  matrix: true,
+                  scoring: scores.length > 0,
+                  matrix: page.locale === "en-US" || Boolean(page.featureNames),
+                  recommendation: Boolean(verdict),
                   "file-compatibility": files,
                   performance: desktopEditors || hasPrimary || Boolean(extra),
                   prices: true,
@@ -1579,6 +1581,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 }
               : {
                   interface: true,
+                  scoring: scores.length > 0,
                   matrix: Boolean(page.featureNames),
                   "file-compatibility": files,
                   performance: false,

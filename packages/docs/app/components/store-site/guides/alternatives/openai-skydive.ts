@@ -1,12 +1,25 @@
+// i18n-copy-ignore: i18n-raw-literal-disable-file for English source translated by the guide loader.
 import type { AlternativesGuide } from "../types";
 
 export const openaiSkydiveAlternatives: AlternativesGuide = {
   slug: "openai-skydive",
   credits: [
-    { text: "Freefall picture: our Linux test with made-up data, Dec 2026.", href: "https://github.com/walidboulanouar/freefall" },
-    { text: "Opensky picture: our Linux test with made-up data, Dec 2026.", href: "https://github.com/saadkamal/opensky" },
-    { text: "DeskDive picture: our Linux test with made-up data, Dec 2026.", href: "https://github.com/lymvista/DeskDive" },
-    { text: "LocalDive picture: our Linux test with made-up data, Dec 2026.", href: "https://github.com/EschatiaLabs/localdive" },
+    {
+      text: "Freefall picture: our Linux test with made-up data, Dec 2026.",
+      href: "https://github.com/walidboulanouar/freefall",
+    },
+    {
+      text: "Opensky picture: our Linux test with made-up data, Dec 2026.",
+      href: "https://github.com/saadkamal/opensky",
+    },
+    {
+      text: "DeskDive picture: our Linux test with made-up data, Dec 2026.",
+      href: "https://github.com/lymvista/DeskDive",
+    },
+    {
+      text: "LocalDive picture: our Linux test with made-up data, Dec 2026.",
+      href: "https://github.com/EschatiaLabs/localdive",
+    },
   ],
   lead: "**Thinking of leaving Skydive because the weekly hours run out, or your plan does not include it?** Skydive works by voice inside ChatGPT on Mac and Windows. The free options here mostly ask you to bring your own model, or run one on your own computer.",
   overview:
@@ -67,16 +80,17 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
   },
   apps: {
     freefall: {
-    slides: [
-      {
-        src: "/store-preview/guides/openai-skydive/freefall-sheet.webp",
-        alt: "LibreOffice Calc showing the Harbor Bakery orders sheet with Friday Croissants at 24, after Freefall's first edit attempt on Linux",
-        caption: "Freefall ran headless for this test, so its window is not shown. The value stayed 24.",
-        source: "https://github.com/walidboulanouar/freefall",
-        width: 1600,
-        height: 1000,
-      },
-    ],
+      slides: [
+        {
+          src: "/store-preview/guides/openai-skydive/freefall-sheet.webp",
+          alt: "LibreOffice Calc showing the Harbor Bakery orders sheet with Friday Croissants at 24, after Freefall's first edit attempt on Linux",
+          caption:
+            "Freefall ran headless for this test, so its window is not shown. The value stayed 24.",
+          source: "https://github.com/walidboulanouar/freefall",
+          width: 1600,
+          height: 1000,
+        },
+      ],
       intro:
         "Freefall is a free, open-source screen agent for Mac, Windows and Linux, with voice control that the maker describes for Mac. Our Linux build had no voice input. You bring the model: OpenAI, Anthropic, Gemini, OpenRouter, a local model, or your ChatGPT plan through the Codex app you already signed in with.",
       review: {
@@ -138,16 +152,17 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
       },
     },
     opensky: {
-    slides: [
-      {
-        src: "/store-preview/guides/openai-skydive/opensky-sheet.webp",
-        alt: "LibreOffice Calc with Opensky's Thinking bar at the top and the orders sheet unchanged, Friday Croissants still 24",
-        caption: "Taken while Opensky was still working. No cell changed in the end.",
-        source: "https://github.com/saadkamal/opensky",
-        width: 1600,
-        height: 1000,
-      },
-    ],
+      slides: [
+        {
+          src: "/store-preview/guides/openai-skydive/opensky-sheet.webp",
+          alt: "LibreOffice Calc with Opensky's Thinking bar at the top and the orders sheet unchanged, Friday Croissants still 24",
+          caption:
+            "Taken while Opensky was still working. No cell changed in the end.",
+          source: "https://github.com/saadkamal/opensky",
+          width: 1600,
+          height: 1000,
+        },
+      ],
       intro:
         "Opensky is a free, open-source desktop agent for Mac, Windows and Linux. You can sign in with ChatGPT, use your own API key, or keep everything on your computer, with its built-in model on Mac and Windows or a local server you set up.",
       review: {
@@ -205,16 +220,17 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
       },
     },
     deskdive: {
-    slides: [
-      {
-        src: "/store-preview/guides/openai-skydive/deskdive-sheet.webp",
-        alt: "LibreOffice Calc with DeskDive's Ready and Stop bar and a label reading Friday croissants 24 over the sheet",
-        caption: "Highlight only: DeskDive labelled the cell without clicking or changing it.",
-        source: "https://github.com/lymvista/DeskDive",
-        width: 1600,
-        height: 1000,
-      },
-    ],
+      slides: [
+        {
+          src: "/store-preview/guides/openai-skydive/deskdive-sheet.webp",
+          alt: "LibreOffice Calc with DeskDive's Ready and Stop bar and a label reading Friday croissants 24 over the sheet",
+          caption:
+            "Highlight only: DeskDive labelled the cell without clicking or changing it.",
+          source: "https://github.com/lymvista/DeskDive",
+          width: 1600,
+          height: 1000,
+        },
+      ],
       intro:
         "DeskDive is a free, open-source desktop-control tool for Linux, Mac and Windows. It gives a coding agent you already use, or a local Ollama model, eyes and hands on your desktop over MCP. Its own voice path needs a cloud key, so the local route is text only.",
       review: {
@@ -265,16 +281,17 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
       },
     },
     localdive: {
-    slides: [
-      {
-        src: "/store-preview/guides/openai-skydive/localdive-sheet.webp",
-        alt: "LibreOffice Calc with the unit price cell for Friday Croissants selected, while the quantity stays 24",
-        caption: "LocalDive ran from a terminal here, so its window is not shown. It selected the price cell, not the quantity.",
-        source: "https://github.com/EschatiaLabs/localdive",
-        width: 1600,
-        height: 1000,
-      },
-    ],
+      slides: [
+        {
+          src: "/store-preview/guides/openai-skydive/localdive-sheet.webp",
+          alt: "LibreOffice Calc with the unit price cell for Friday Croissants selected, while the quantity stays 24",
+          caption:
+            "LocalDive ran from a terminal here, so its window is not shown. It selected the price cell, not the quantity.",
+          source: "https://github.com/EschatiaLabs/localdive",
+          width: 1600,
+          height: 1000,
+        },
+      ],
       intro:
         "LocalDive is a free, open-source voice assistant for Mac, Windows and Linux that listens, answers, points and clicks with models that run on your own machine through Ollama.",
       review: {

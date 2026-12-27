@@ -32,7 +32,10 @@ export const wisprFlow: OriginalGuide = {
       href: "https://github.com/OpenWhispr/openwhispr",
       fit: "suits you if you want cleanup, translation and an assistant, locally or through a provider you connect",
       free: "Free and open source (MIT) for local models. Cloud providers charge for their own minutes.",
-      source: ["OpenWhispr on GitHub", "https://github.com/OpenWhispr/openwhispr"],
+      source: [
+        "OpenWhispr on GitHub",
+        "https://github.com/OpenWhispr/openwhispr",
+      ],
     },
   ],
   guideLink: "See Wispr Flow alternatives",

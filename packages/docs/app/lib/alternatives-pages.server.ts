@@ -988,19 +988,35 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : []),
-                "## " + developmentTitle,
-                "",
-                ...developmentMarkdown(names, developmentReasons(products)),
-                "",
-                "## Customization",
-                "",
-                ...listed.flatMap((name) => {
-                  const custom = options[name];
-                  return custom
-                    ? ["- " + name + " · " + link(custom.note, custom.url)]
-                    : [];
-                }),
-                "",
+                ...(results.length
+                  ? [
+                      "## " + developmentTitle,
+                      "",
+                      ...developmentMarkdown(
+                        names,
+                        developmentReasons(products),
+                      ),
+                      "",
+                    ]
+                  : []),
+                ...(listed.some((name) => options[name])
+                  ? [
+                      "## Customization",
+                      "",
+                      ...listed.flatMap((name) => {
+                        const custom = options[name];
+                        return custom
+                          ? [
+                              "- " +
+                                name +
+                                " · " +
+                                link(custom.note, custom.url),
+                            ]
+                          : [];
+                      }),
+                      "",
+                    ]
+                  : []),
               ]
             : []),
           ...hosts.flatMap((host) => [

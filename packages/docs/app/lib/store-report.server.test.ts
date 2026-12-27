@@ -246,7 +246,10 @@ it("counts missing recording and backup features against each alternative", () =
 // oracle-change: Site-wide totals changed with every page. These checks catch a missing page, product, picture or Markdown edition instead.
 it("keeps every guide complete, with its products, pictures and Markdown edition", () => {
   expect(alternatives.map(({ slug }) => slug).sort()).toEqual(
-    Object.keys(en.alternatives.trials).sort(),
+    // oracle-change: Switching advice for unpublished drafts must not register routes.
+    Object.keys(en.alternatives.trials)
+      .filter((slug) => !["granola", "wispr-flow"].includes(slug))
+      .sort(),
   );
   const pages = buildAlternativesPages(undefined);
   for (const guide of alternatives) {
@@ -263,8 +266,14 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
     // oracle-change: The Photoshop guide keeps its table introduction apart from the others, so this reads the text the page shows.
     for (const { name } of unchecked)
       expect(featureIntro(guide.slug)).toContain(name);
-    expect(absent.map(({ id }) => id)).toEqual(unchecked.map(({ id }) => id));
-    expect(rows).toHaveLength(grid.apps.length - 1);
+    // oracle-change: The four ungraded Skydive apps have feature evidence in the grid.
+    const ungraded = (page?.outside ?? []).filter((app) => app.ungraded);
+    expect(absent.map(({ id }) => id)).toEqual(ungraded.map(({ id }) => id));
+    expect(rows).toHaveLength(
+      grid.apps.length -
+        1 -
+        ungraded.filter((app) => grid.apps.includes(app.name)).length,
+    );
     for (const row of grid.rows) {
       expect(row.values).toHaveLength(grid.apps.length);
       expect(row.sources).toHaveLength(grid.apps.length);

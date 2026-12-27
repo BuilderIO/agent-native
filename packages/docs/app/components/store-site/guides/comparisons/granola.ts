@@ -1,5 +1,5 @@
 import type { GuideData } from "./types";
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
+// i18n-copy-ignore: i18n-raw-literal-disable-file for English source translated by the guide loader.
 const meetily =
   "https://github.com/Zackriya-Solutions/meetily/blob/v0.5.1/README.md";
 const anarlog = "https://docs.anarlog.so";

@@ -73,13 +73,11 @@ it("groups public listings by product and keeps their canonical paths", () => {
     expect.objectContaining({ path: "/apps/alternatives/capcut/" }),
   );
   for (const guide of alternatives) {
-    if ("href" in guide.cover) {
-      expect(guide.shot.src).toBe(
-        alternativesGuide(guide.slug)?.apps[guide.cover.id]?.slides?.[0]?.src,
-      );
-      continue;
-    }
-    expect(appScreenshots(guide.cover).length).toBeGreaterThan(0);
+    const artwork =
+      "href" in guide.cover
+        ? alternativesGuide(guide.slug)?.apps[guide.cover.id]?.slides?.[0]?.src
+        : appScreenshots(guide.cover)[0]?.src;
+    expect(artwork).toBe(guide.shot.src);
   }
 });
 
@@ -926,8 +924,15 @@ it("gives every English comparison a table and sourced questions that start clos
     const table =
       html.split('aria-label="Grades for each app"')[1]?.split("</table>")[0] ??
       "";
-    expect(table.match(/scope="row"/g)).toHaveLength(
-      1 + page.items.length + (alternativesGuide(slug)?.outside?.length ?? 0),
+    // oracle-change: Skydive presents its evidence in the feature grid without a grades table.
+    const hasGrades = slug !== "openai-skydive";
+    expect(Boolean(table)).toBe(hasGrades);
+    expect(table.match(/scope="row"/g) ?? []).toHaveLength(
+      !hasGrades
+        ? 0
+        : 1 +
+            page.items.length +
+            (alternativesGuide(slug)?.outside?.length ?? 0),
     );
     // oracle-change: A column is left out until one of the alternatives has a grade in it. Features and Development always stay.
     const grades = (page.scores ?? []).map((row) => appValues(guideScore(row)));
@@ -962,9 +967,9 @@ it("gives every English comparison a table and sourced questions that start clos
         column,
         table.includes(">" + column + "</th>"),
       ]),
-    ).toEqual(graded);
+    ).toEqual(graded.map(([name, show]) => [name, hasGrades && show]));
     const columns = graded.flatMap(([column, shown]) =>
-      shown ? [] : [column],
+      hasGrades && shown ? [] : [column],
     );
     for (const column of columns)
       expect(html).not.toMatch(new RegExp(" · " + column + " · [A-D] · "));
@@ -1023,8 +1028,7 @@ it("gives every English comparison a table and sourced questions that start clos
         ? ["file-compatibility"]
         : []),
       // oracle-change: Every guide has public activity again, since Thunderbird joined the mail and calendar pages.
-      "development",
-      "customization",
+      ...(hasGrades ? ["development", "customization"] : []),
       ...(html.includes('id="editor-mods"') ? ["editor-mods"] : []),
       "recommendation",
       "questions",
@@ -1035,7 +1039,7 @@ it("gives every English comparison a table and sourced questions that start clos
       hasGuideTimings(page.fieldwork?.trial) ||
       // oracle-change: The checked VS Code guide leaves out the old timings, like any other guide without a trial.
       page.fieldwork?.additionalTrials?.some(hasGuideTimings) === true;
-    expect(page.scores?.length).toBeGreaterThan(0);
+    expect(Boolean(page.scores?.length)).toBe(hasGrades);
     for (const row of page.scores ?? []) {
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
     }
@@ -1475,11 +1479,11 @@ it.each(["en-US", "de-DE"] as const)(
       </AgentNativeI18nProvider>,
     );
     expect(html).toContain("/store-preview/brands/openai-skydive.png");
-    if (locale === "en-US") {
-      for (const issue of [3443, 902, 365, 444])
-        expect(html).toContain("/issues/" + issue);
-      expect(html).not.toContain('id="customization"');
-    }
+    for (const issue of [3443, 902, 365, 444])
+      expect(html).toContain("/issues/" + issue);
+    expect(html).not.toContain('id="customization"');
+    for (const match of html.matchAll(/href="#([^"]+)"/g))
+      expect(html).toContain('id="' + match[1] + '"');
     for (const name of ["Freefall", "Opensky", "DeskDive", "LocalDive"]) {
       expect(html).toContain('id="option-' + name.toLowerCase() + '"');
       expect(html).not.toContain("/apps/store/" + name.toLowerCase() + "/");

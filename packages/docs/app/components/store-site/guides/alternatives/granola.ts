@@ -1,5 +1,5 @@
 import type { AlternativesGuide } from "../types";
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
+// i18n-copy-ignore: i18n-raw-literal-disable-file for English source translated by the guide loader.
 const granolaDocs = "https://docs.granola.ai/help-center";
 const yogurt = "https://github.com/FrigadeHQ/yogurt/blob/v0.3.126/README.md";
 const meetily =
