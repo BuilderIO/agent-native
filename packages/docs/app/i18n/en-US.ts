@@ -704,6 +704,15 @@ const enUS = {
           "2": "Add names to your vocabulary",
         },
       },
+      openwhispr: {
+        overview:
+          "Dictate into the app you’re writing in or turn a recording into text. Choose a local speech model to keep the audio on your computer, or connect a cloud provider.\n\nGet installs OpenWhispr on Macs with Apple silicon. The video shows the Linux app.\n\nWhen we transcribed a 10.7-second recording with Ribbon, the exported SRT caption covered only the first three seconds.",
+        features: {
+          "0": "Dictate into a note",
+          "1": "Import audio files",
+          "2": "Export text and SRT captions",
+        },
+      },
       meetily: {
         overview:
           "Meetily Community requires an Apple silicon Mac. When you click Get, Desktop asks before downloading the app (48.1 MB) from Zackriya Solutions and five model files (3.41 GB total) from Hugging Face. Parakeet transcribes recordings and Qwen creates summaries on your Mac.\n\nFor a recording in Downloads or on your Desktop, open Meetily first. In Agent-Native, choose “Copy recording to Meetily”, then import the copy in Meetily.\n\nCheck names and deadlines against the transcript before sharing your notes. The pictures show the Linux edition.",
@@ -1347,6 +1356,7 @@ const enUS = {
     summaries: {
       hex: "Turn speech into text offline with Hex.",
       meetily: "Turn a meeting recording into a transcript and summary.",
+      openwhispr: "Dictate text or transcribe a recording locally.",
       opendesign: "Pin feedback to individual parts of a prototype.",
       pireel: "Trim clips, add captions and export an MP4.",
       presenton: "Draft slides by hand or with an AI model you choose.",

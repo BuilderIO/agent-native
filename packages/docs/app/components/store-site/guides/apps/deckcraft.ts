@@ -56,8 +56,7 @@ export const deckcraft: AppGuide = {
     heading: "What should I check before sending a deck back?",
     table: {
       rowLabel: "What you bring",
-      takeaway:
-        "**Editing a chart can remove its linked Excel workbook.**",
+      takeaway: "**Editing a chart can remove its linked Excel workbook.**",
       columns: ["Result", "What to expect"],
       rows: [
         {

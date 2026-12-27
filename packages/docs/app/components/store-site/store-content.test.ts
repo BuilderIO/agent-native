@@ -71,6 +71,7 @@ describe("Store categories", () => {
       "musescore",
       "hex",
       "meetily",
+      "openwhispr",
       "helio",
       "audacity",
       "filmcraft",

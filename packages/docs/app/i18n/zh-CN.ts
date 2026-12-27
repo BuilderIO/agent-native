@@ -642,6 +642,15 @@ const zhCN = {
       },
     },
     listing: {
+      openwhispr: {
+        overview:
+          "在写作时直接向当前应用听写，也可以把录音转成文字。选择本地语音识别模型，音频就不会离开电脑。你也可以连接云服务。\n\n在搭载 Apple 芯片的 Mac 上，点击“Get”即可安装 OpenWhispr。视频展示的是 Linux 版。\n\n我们用 Ribbon 转写了一段 10.7 秒的录音，导出的 SRT 字幕只覆盖了前 3 秒。",
+        features: {
+          "0": "听写笔记",
+          "1": "导入音频文件",
+          "2": "导出文本和 SRT 字幕",
+        },
+      },
       meetily: {
         overview:
           "Meetily Community 需要 Apple silicon Mac。当你点击 Get 时，Desktop 会在从 Zackriya Solutions 下载应用 (48.1 MB) 以及从 Hugging Face 下载五个模型文件 (总计 3.41 GB) 之前先征求确认。Parakeet 转录录音，Qwen 在你的 Mac 上生成摘要。\n\n对于保存在 Downloads 或 Desktop 中的录音，请先打开 Meetily。在 Agent-Native 中选择“Copy recording to Meetily”，然后将副本导入 Meetily。\n\n分享笔记前，请对照文字记录核对姓名和截止日期。图片展示的是 Linux 版本。",
@@ -1221,6 +1230,7 @@ const zhCN = {
     scrollMod: "让滚动条更容易拖动。",
     craftTagline: "{{product}} 的开源替代品",
     summaries: {
+      openwhispr: "在本机听写或将录音转成文字。",
       meetily: "将会议录音转换为文字记录和摘要。",
       hex: "使用 Hex 将语音离线转换为文本。",
       opendesign: "在原型的具体部分标注反馈。",

@@ -50,6 +50,7 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/store/plannotator/":
     "Plannotator - Comment on plans and review changes",
   "/apps/store/posthog/": "PostHog - Explore your project dashboards",
+  "/apps/store/openwhispr/": "OpenWhispr - Dictate text and export captions",
   "/apps/store/presenton/": "Presenton - Build and edit slide decks",
   "/apps/store/rustyfiles/": "RustyFiles - File manager written in Rust",
   "/apps/store/squoosh/": "Squoosh - Compress images and compare quality",
