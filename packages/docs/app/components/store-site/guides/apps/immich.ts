@@ -1,3 +1,4 @@
+import { googlePhotosPerformance } from "../google-photos-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -57,6 +58,7 @@ export const immich: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Google Photos gives you more editing tools**, including object removal, and lets you ask questions about pictures on supported phones. With your own Immich server, you get phone backups, search by description, face groups and shared albums.",
+  performance: googlePhotosPerformance.summary,
   compatibility: {
     heading: "Can you move your Google Photos library to Immich?",
     table: {
