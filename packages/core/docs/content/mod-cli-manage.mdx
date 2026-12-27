@@ -1,0 +1,81 @@
+---
+title: "Manage apps and mods"
+description: "Use a copy you already have, add several mods, open apps again and undo changes."
+---
+
+# Manage apps and mods
+
+## Use a copy you already have {#target}
+
+Point the command at your folder. The mod goes on a new branch, so your own work stays as it was.
+
+```bash
+npx an-mod@latest excalidraw excalidraw-paste-table --repo ~/Projects/excalidraw
+```
+
+A fork works too, as long as its `origin` or `upstream` is the app's repository on GitHub.
+
+## Add several mods at once {#stack}
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
+```
+
+Add `--plan` to see which files change first. `--repo` takes an app name or a folder.
+
+## Open an app again {#launch}
+
+```bash
+npx an-mod@latest open excalidraw
+```
+
+Add `--foreground` to see the app's output and stop it with **Ctrl+C**.
+
+## Keep an icon in the Dock {#dock}
+
+On a Mac, create a launcher, then drag **Excalidraw Custom.app** from `~/Applications` to the Dock.
+
+```bash
+npx an-mod@latest shortcut add excalidraw
+```
+
+`shortcut remove excalidraw` takes it away and keeps your copy.
+
+## Get an app without a mod {#source}
+
+```bash
+npx an-mod@latest install excalidraw
+```
+
+The copy goes in `~/.agent-native/apps`. Use `--dir` to choose another folder, or give a GitHub `owner/repo` instead of an app name.
+
+## Install a mod from a GitHub link {#github}
+
+A mod doesn't need to be listed. Run this in your copy of the app with the link to the mod's folder.
+
+```bash
+npx an-mod@latest add https://github.com/owner/repo/tree/main/mods/my-mod --repo .
+```
+
+Mods in Apps & Mods are reviewed. For a link from someone else, look at the code first.
+
+## When a mod doesn't fit {#conflicts}
+
+Sometimes the app has changed since the mod was made. Your copy stays as it was. The CLI prints a line to paste into your coding agent, and your agent finishes the job.
+
+## Undo a change {#undo}
+
+Remove one mod, or undo the whole last change with `rollback`.
+
+```bash
+npx an-mod@latest remove excalidraw-export-grid --repo excalidraw
+npx an-mod@latest rollback --repo excalidraw
+```
+
+## Commit your own changes {#commits}
+
+In a copy made by `install`, run `git switch -c my-changes` before you commit. If your mods stop showing after a commit, `status` prints the command that brings them back.
+
+```bash
+npx an-mod@latest status --repo excalidraw
+```

@@ -1,69 +1,67 @@
 ---
-title: "코딩 에이전트로 오픈 소스 앱 수정하기"
-description: "Agent-Native 스킬을 설치해 내 오픈 소스 앱 사본에서 모드를 찾고, 추가하고, 제거하세요."
+title: "코딩 에이전트로 오픈 소스 앱에 Mod 적용하기"
+description: "Agent-Native Skills를 설치해 내 오픈 소스 앱 사본에서 Mod를 찾고 추가하고 제거하세요."
+search: "skills, an-mod"
 ---
 
-# 코딩 에이전트로 오픈 소스 앱 수정하기 {#skills-for-your-coding-agent}
+# 코딩 에이전트로 오픈 소스 앱에 Mod 적용하기 {#skills-for-your-coding-agent}
 
-Agent-Native 스킬은 코딩 에이전트가 [모드](/apps/mods/)를 찾아 내 앱 사본에 추가하고 앱을 열 수 있게 합니다.
+Agent-Native Skills를 사용하면 코딩 에이전트가 [Mod](/apps/mods/)를 찾아 내 앱 사본에 추가하고 열어 줍니다. Claude Code, Codex, OpenCode, Antigravity와 [다른 에이전트](https://github.com/vercel-labs/skills#supported-agents)에서 작동합니다.
 
-## 스킬 설치하기 {#skills}
+<Video
+  src="/store-preview/mods/excalidraw-paste-table.mp4"
+  alt="스프레드시트 셀을 오리건 해안 여행에 관한 Excalidraw 보드에 표로 붙여넣는 모습."
+  autoplay
+  loop
+/>
 
-[Node.js](https://nodejs.org/) 22.18 이상과 이름 및 이메일을 설정한 [Git](https://git-scm.com/)을 준비하고, 에이전트를 사용하는 폴더에서 실행하세요.
+## 1. Skills 설치 {#skills}
+
+에이전트를 사용하는 폴더에서 실행하세요:
 
 ```bash
-npx an-mod@latest skills install
+npx an-mod skills install
 ```
 
-**Space**로 [에이전트](https://github.com/vercel-labs/skills#supported-agents)를 선택하고 **Enter**로 확인한 뒤 **Project**를 선택하면 다섯 가지 스킬이 이 폴더에 설치됩니다. **find-skills**는 건너뛰어도 됩니다.
+**Space**로 에이전트를 고르고 **Enter**를 누른 뒤 **Project**를 선택합니다. [Node.js](https://nodejs.org/) 22.18 이상과 이름·이메일을 설정한 [Git](https://git-scm.com/)이 필요합니다.
 
-## Paste table 사용해 보기 {#try-paste-table}
+## 2. Mod 요청 {#ask-for-a-mod}
 
-같은 폴더의 새 채팅에서 요청하세요.
+같은 폴더에서 새 채팅을 열고 입력하세요:
 
 ```text
-Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
-Tell me where my copy is and how to stop it.
+/an-mod excalidraw excalidraw-paste-table
 ```
 
-어디에서 실행할지 물으면 새 사본을 선택하세요. 그런 다음 아래 줄을 복사해 캔버스에 붙여넣고 **Table**을 선택하세요.
+에이전트가 슬래시 명령을 지원하지 않으면 "an-mod 스킬로 excalidraw-paste-table을 적용한 Excalidraw를 실행해 줘"라고 말하세요.
+
+## 3. 사용해 보기 {#try-it}
+
+스프레드시트 셀이나 아래 줄을 복사합니다. 캔버스에 붙여넣고 **Table**을 선택하세요.
 
 ```text
-Name,Team
-Lee,Blue
+Day,Stop,Plan
+Sat,Cannon Beach,Sunset walk
+Sun,Newport,Crab lunch
 ```
 
-![오리건 해안 여행에 관한 Excalidraw 보드에 붙여넣은 표.](/store-preview/mods/excalidraw-paste-table-result.webp)
+## 더 요청할 수 있는 것 {#other-skills}
 
-## 사본 다시 열기 또는 되돌리기 {#open-or-undo-your-copy}
+| 에이전트에게 요청         | Skill            |
+| ------------------------- | ---------------- |
+| 앱에 맞는 Mod 찾기        | `an-mod-search`  |
+| Mod 추가 또는 제거        | `an-mod-add`     |
+| 앱 사본 준비              | `an-install`     |
+| 내 변경 사항을 Mod로 공유 | `an-mod-publish` |
 
-나중에 다시 열려면 요청하세요.
+Skills를 제거하려면 같은 폴더에서 실행하세요:
 
-```text
-Open my copy of Excalidraw with npx an-mod@latest open excalidraw.
+```bash
+npx skills remove an-mod an-install an-mod-search an-mod-add an-mod-publish
 ```
 
-앱은 남기고 모드만 제거하려면 요청하세요.
+## 문제가 있을 때 {#if-something-goes-wrong}
 
-```text
-Stop my copy of Excalidraw. Use an-mod-add to remove only
-excalidraw-paste-table from it. Reopen it and check it's gone.
-```
-
-모두 제거하려면 코드 변경 사항을 포함한 사본을 삭제해 달라고 하세요. 그런 다음 프로젝트의 스킬 폴더(예: `.claude/skills/`)에서 `an-mod`, `an-install`, `an-mod-search`, `an-mod-add`, `an-mod-publish` 폴더를 삭제하세요.
-
-Mac에서는 [Dock 아이콘](/docs/mod-cli-install/#dock)도 요청할 수 있습니다.
-
-## 기타 스킬 {#other-skills}
-
-- [`an-install`](/docs/mod-cli-install/) 편집 가능한 앱 사본을 준비합니다.
-- [`an-mod-search`](/docs/mod-cli-stack/#target) 앱에 맞는 모드를 찾습니다.
-- [`an-mod-add`](/docs/mod-cli-stack/#stack) 모드를 추가하거나 제거합니다.
-- [`an-mod-publish`](/docs/mod-cli-publish/) 변경 사항을 모드로 묶고, 업로드하기 전에 확인합니다.
-
-## 문제가 생기면 {#if-something-goes-wrong}
-
-- `command not found: npx`: [Node.js](https://nodejs.org/)를 설치하고 터미널을 다시 여세요.
-- `Multiple installs of excalidraw`: 사본 목록을 요청한 뒤 하나를 고르세요.
+- `command not found: npx`: [Node.js](https://nodejs.org/)를 설치한 뒤 터미널을 다시 여세요.
 - 스킬을 인식하지 못함: 설치한 폴더에서 새 채팅을 시작하세요.
-- 모드를 추가할 수 없음: 무엇이 실패했고 사본이 바뀌었는지 묻거나 [명령을 직접 실행](/docs/mod-cli/)하세요.
+- Mod를 추가할 수 없음: 무엇이 실패했는지 묻거나 [명령을 직접 실행](/docs/mod-cli/)하세요.

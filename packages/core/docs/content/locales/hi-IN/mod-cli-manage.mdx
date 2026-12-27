@@ -1,0 +1,81 @@
+---
+title: "ऐप और Mods प्रबंधित करें"
+description: "पहले से मौजूद कॉपी इस्तेमाल करें, कई Mods जोड़ें, ऐप दोबारा खोलें और बदलाव वापस लें।"
+---
+
+# ऐप और Mods प्रबंधित करें {#manage-apps-and-mods}
+
+## पहले से मौजूद कॉपी इस्तेमाल करें {#target}
+
+कमांड को अपना फ़ोल्डर दें। Mod नई ब्रांच पर जाता है, इसलिए आपका काम वैसा ही रहता है।
+
+```bash
+npx an-mod@latest excalidraw excalidraw-paste-table --repo ~/Projects/excalidraw
+```
+
+Fork भी चलता है, बशर्ते उसका `origin` या `upstream` GitHub पर ऐप की रिपॉज़िटरी हो।
+
+## एक साथ कई Mods जोड़ें {#stack}
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
+```
+
+पहले बदलने वाली फ़ाइलें देखने के लिए `--plan` जोड़ें। `--repo` ऐप का नाम या फ़ोल्डर लेता है।
+
+## ऐप दोबारा खोलें {#launch}
+
+```bash
+npx an-mod@latest open excalidraw
+```
+
+ऐप का आउटपुट देखने और **Ctrl+C** से रोकने के लिए `--foreground` जोड़ें।
+
+## Dock में आइकन रखें {#dock}
+
+Mac पर लॉन्चर बनाएँ, फिर `~/Applications` से **Excalidraw Custom.app** को Dock में खींचें।
+
+```bash
+npx an-mod@latest shortcut add excalidraw
+```
+
+`shortcut remove excalidraw` लॉन्चर हटाता है और आपकी कॉपी रखता है।
+
+## बिना Mod के ऐप पाएँ {#source}
+
+```bash
+npx an-mod@latest install excalidraw
+```
+
+कॉपी `~/.agent-native/apps` में जाती है। दूसरा फ़ोल्डर चुनने के लिए `--dir` दें, या ऐप के नाम की जगह GitHub का `owner/repo` दें।
+
+## GitHub लिंक से Mod इंस्टॉल करें {#github}
+
+Mod का सूची में होना ज़रूरी नहीं। ऐप की अपनी कॉपी में Mod के फ़ोल्डर के लिंक के साथ यह चलाएँ।
+
+```bash
+npx an-mod@latest add https://github.com/owner/repo/tree/main/mods/my-mod --repo .
+```
+
+Apps & Mods के Mods की समीक्षा होती है। किसी और के लिंक के लिए पहले कोड देख लें।
+
+## जब Mod फिट न हो {#conflicts}
+
+कभी-कभी Mod बनने के बाद ऐप बदल चुका होता है। आपकी कॉपी वैसी ही रहती है। CLI एक पंक्ति दिखाता है जिसे आप अपने कोडिंग एजेंट में पेस्ट करते हैं, और एजेंट काम पूरा करता है।
+
+## बदलाव वापस लें {#undo}
+
+एक Mod हटाएँ, या `rollback` से पिछला पूरा बदलाव वापस लें।
+
+```bash
+npx an-mod@latest remove excalidraw-export-grid --repo excalidraw
+npx an-mod@latest rollback --repo excalidraw
+```
+
+## अपने बदलाव commit करें {#commits}
+
+`install` से बनी कॉपी में commit से पहले `git switch -c my-changes` चलाएँ। अगर commit के बाद Mods न दिखें, तो `status` उन्हें वापस लाने वाली कमांड दिखाता है।
+
+```bash
+npx an-mod@latest status --repo excalidraw
+```

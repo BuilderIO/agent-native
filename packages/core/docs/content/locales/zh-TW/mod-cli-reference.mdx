@@ -12,25 +12,17 @@ npx an-mod@latest --help
 npx an-mod@latest find "paste table" --json
 ```
 
-## 下載、套用並執行 {#download-apply-and-run}
+## 應用程式和 Mod {#download-apply-and-run}
 
-`<app> <mod>` 使用內建目錄中的 ID。`--plan` 會顯示儲存庫、提交和檔案，不會執行安裝。
+`<app> <mod>` 就是[快速入門指令](/docs/mod-cli/#paste-table)。它支援這些旗標。
 
-```bash
-npx an-mod@latest t3-code simple-sidebar --plan
-npx an-mod@latest opencode opencode-diff-bookmarks --plan
-```
+- `--plan` 顯示儲存庫、提交和檔案，不安裝也不儲存選擇。
+- `--repo <clone>` 選擇一個複本，並在套用 Mod 後儲存其路徑。
+- `--dir <folder>` 只在本次執行選擇 CLI 副本。`--dir` 和 `--repo` 只能用一個。
+- `--yes` 略過詢問。CLI 使用已儲存的複本或預設副本；沒有就安裝並執行。`--json`、`--dir`、CI 和沒有終端機的執行也會略過詢問。
+- `--foreground` 等待應用程式結束。
 
-[提交 `38bf07b` 對應的 T3 Code](https://github.com/pingdotgg/t3code/blob/38bf07b48706076ac2138b0cb508312acc2feb15/package.json) 指定使用 Node.js 26.14.0 和 pnpm 12.26.0。[提交 `d98c6c1` 對應的 OpenCode](https://github.com/anomalyco/opencode/blob/d98c6c183c72d0f9aa66108721b2a27c04936df2/package.json) 指定使用 Bun 1.4.4。如果提交有變，請檢查計畫中 `mod.base` 對應的 `package.json`。
-
-省略 `--plan` 時，指令會套用模組並執行應用程式的指令碼。如果出現提示，按 **Enter** 安裝，或輸入 **2** 選擇 **Use an existing clone and remember it**。
-
-- `--repo <clone>` 用於選擇 Git 副本，套用模組後會儲存其路徑。使用 `--plan` 時不會儲存選擇。
-- `--dir <folder>` 只為本次執行選擇 CLI 副本。`<app> <mod>` 接受 `--dir` 或 `--repo`，兩者不能同時使用。
-- `--yes` 會跳過提示。CLI 會使用已儲存的 Git 副本或預設副本。如果都沒有，就會安裝並執行一個副本。使用 `--json`、`--dir`、CI 或在沒有終端機的環境中執行時也會跳過提示。
-- `--foreground` 會等待應用程式結束。
-
-T3 Code 會在瀏覽器中開啟，使用獨立的資料，因此你看不到已有的聊天記錄。CLI 不會隔離其他應用程式的資料，這些應用程式可能與已安裝的版本共用資料。
+T3 Code 使用獨立資料在瀏覽器中開啟，因此看不到現有對話。CLI 不會替其他應用程式分開資料，它們可能和你現有版本使用同一份資料。
 
 ## 通用旗標 {#flags}
 
@@ -42,39 +34,48 @@ T3 Code 會在瀏覽器中開啟，使用獨立的資料，因此你看不到已
 
 ## 應用程式與搜尋 {#apps}
 
-| 指令                             | 作用                                                                                                                                              |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `list --apps`                    | 列出 CLI 和 Desktop 安裝的副本。加上 `--dir` 可列出指定資料夾中的 CLI 副本。                                                                      |
-| `install <app>`                  | 依目錄 ID 或 `owner/repo[@ref]` 複製應用程式。[安裝選項](/docs/mod-cli-install/#source)包括 `--dir`、`--no-setup`、`--desktop-base` 和 `--dock`。 |
-| `open <app>`                     | 在背景啟動已註冊的應用程式。使用 `--foreground` 可在終端機檢視輸出並按 **Ctrl+C** 停止應用程式。使用 `--dir` 選擇副本。                           |
-| `shortcut add <app>`             | 在 `~/Applications` 中建立 macOS 啟動器。支援 `--dir`。                                                                                           |
-| `shortcut remove <app>`          | 移除啟動器，保留工作目錄。支援 `--dir`。                                                                                                          |
-| `search [query]`, `find [query]` | 搜尋 ID、標題、摘要和應用程式名稱。省略搜尋詞即可瀏覽。用 `--repo` 篩選。                                                                         |
-| `info <ref>`                     | 檢視「應用程式與模組」中的 ID、原始碼 ID、本機套件或 GitHub 模組的詳情。                                                                          |
-| `skills install`                 | 安裝[五項技能](/docs/skills/#skills)。使用 `--agent <name>` 選擇代理。`--yes` 會跳過提示，預設安裝到專案中，除非你加上 `--global`。               |
+| 指令                             | 作用                                                                                                                                             |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `list --apps`                    | 列出 CLI 和 Desktop 安裝的副本。加上 `--dir` 可列出指定資料夾中的 CLI 副本。                                                                     |
+| `install <app>`                  | 依目錄 ID 或 `owner/repo[@ref]` 複製應用程式。[安裝選項](/docs/mod-cli-manage/#source)包括 `--dir`、`--no-setup`、`--desktop-base` 和 `--dock`。 |
+| `open <app>`                     | 在背景啟動已註冊的應用程式。使用 `--foreground` 可在終端機檢視輸出並按 **Ctrl+C** 停止應用程式。使用 `--dir` 選擇副本。                          |
+| `shortcut add <app>`             | 在 `~/Applications` 中建立 macOS 啟動器。支援 `--dir`。                                                                                          |
+| `shortcut remove <app>`          | 移除啟動器，保留工作目錄。支援 `--dir`。                                                                                                         |
+| `search [query]`, `find [query]` | 搜尋 ID、標題、摘要和應用程式名稱。省略搜尋詞即可瀏覽。用 `--repo` 篩選。                                                                        |
+| `info <ref>`                     | 檢視「應用程式與模組」中的 ID、原始碼 ID、本機套件或 GitHub 模組的詳情。                                                                         |
+| `skills install`                 | 安裝[五項技能](/docs/skills/#skills)。使用 `--agent <name>` 選擇代理。`--yes` 會跳過提示，預設安裝到專案中，除非你加上 `--global`。              |
 
 ## 堆疊指令 {#stack}
 
-對於 `~/Projects/apps/excalidraw` 中的[模組堆疊](/docs/mod-cli-stack/)，請使用 `--repo excalidraw --dir ~/Projects/apps`。在 Git 副本中只需使用 `--repo .`。
+對於 `~/Projects/apps/excalidraw` 中的[模組堆疊](/docs/mod-cli-manage/#stack)，請使用 `--repo excalidraw --dir ~/Projects/apps`。在 Git 副本中只需使用 `--repo .`。
 
 | 指令                  | 作用                                                                                                               |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `add <ref>...`        | 依次為一個應用程式新增 1 到 100 個模組。使用 `--plan` 可先檢視步驟。                                               |
 | `list`, `status`      | 顯示選定或目前的工作目錄的分支、提交和模組。在 Git 儲存庫外未指定目標時，或只指定 `--dir` 時，會列出已安裝的副本。 |
-| `resolve <operation>` | 使用 `--verify` [修復衝突](/docs/mod-cli-stack/#conflicts)，然後加上 `--commit` 再執行一次。                       |
+| `resolve <operation>` | 使用 `--verify` [修復衝突](/docs/mod-cli-manage/#conflicts)，然後加上 `--commit` 再執行一次。                      |
 | `remove <id>...`      | 按 ID 移除 1 到 100 個已安裝的模組。                                                                               |
 | `rollback`            | 透過一次新提交復原上次對堆疊的變更。                                                                               |
 
-`add` 接受「應用程式與模組」中的 ID、本機套件資料夾、`owner/repo/path@ref` 和 [GitHub 連結](/docs/mod-cli-stack/#github)。省略 `--repo` 時，會先尋找相符的已安裝副本，再嘗試目前的工作目錄。
+`add` 接受「應用程式與模組」中的 ID、本機套件資料夾、`owner/repo/path@ref` 和 [GitHub 連結](/docs/mod-cli-manage/#github)。省略 `--repo` 時，會先尋找相符的已安裝副本，再嘗試目前的工作目錄。
 
 ## 製作模組 {#authoring}
 
-| 指令                                 | 作用                                                                                                                  |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `diff`                               | 輸出已追蹤檔案相對於 `--base <ref>`（預設為 `HEAD`）的變更。                                                          |
-| `init <id>`                          | 把上述差異儲存到 `.agent-native/mods/<id>`。支援相同的 `--base` 選項。                                                |
-| `validate [dir]`                     | 檢查套件並顯示清單和摘要值。預設使用目前的資料夾。                                                                    |
-| `publish [dir] --to owner/repo/path` | 將指定資料夾或目前的資料夾中的套件推送到一個分支，無需確認。請用 `--dry-run` [先預覽](/docs/mod-cli-publish/#share)。 |
+| 指令                                 | 作用                                                                                                                    |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `diff`                               | 輸出已追蹤檔案相對於 `--base <ref>`（預設為 `HEAD`）的變更。                                                            |
+| `init <id>`                          | 把上述差異儲存到 `.agent-native/mods/<id>`。支援相同的 `--base` 選項。                                                  |
+| `validate [dir]`                     | 檢查套件並顯示清單和摘要值。預設使用目前的資料夾。                                                                      |
+| `publish [dir] --to owner/repo/path` | 顯示將要分享的內容，詢問後推送帶有套件的分支。用 `--dry-run` [預覽](/docs/mod-cli-publish/#share)。指令稿需要 `--yes`。 |
+
+## 詳細資訊 {#details}
+
+- 堆疊是同一 Git 分支上依序排列的 Mod 清單。CLI 不會更動你目前的分支和未提交的編輯，也不會推送任何內容到 GitHub。
+- 計畫中的 `drift: true` 表示該 Mod 是針對另一個應用程式提交撰寫的。該提交即 `info --json` 中的 `mod.source.base`。
+- `prepared: false` 表示相依套件尚未安裝。在 `root` 中執行所列的 `setup` 指令，或使用 `open`。
+- 可以固定到某個提交： `npx an-mod@latest install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84`.
+- Excalidraw 使用 Node.js 22.x 和 Yarn Classic 1.22.22。在 macOS 和 Linux 上 CLI 會透過 npm 取得兩者；在 Windows 上需自行安裝。
+- 要手動解決衝突，請加 `--json` 執行指令。只編輯 `candidate` 資料夾中 `files` 列出的檔案，然後執行 `resolve <operation> --repo . --verify` 和 `--commit`。
 
 ## 檢查更新 {#updates}
 
@@ -107,7 +108,7 @@ npx an-mod@latest updates status
 | `1`  | `error`            | 檢視報告的錯誤，例如 Git 拉取失敗。                                    |
 | `2`  | `invalid`          | 更正輸入或檢視提示中的限制。                                           |
 | `3`  | `busy_or_stale`    | 閱讀錯誤訊息。可能有其他指令正在執行，存在多個副本，或工作目錄已變更。 |
-| `4`  | `needs_resolution` | [修復已儲存的檔案](/docs/mod-cli-stack/#conflicts)，驗證後提交。       |
+| `4`  | `needs_resolution` | [修復已儲存的檔案](/docs/mod-cli-manage/#conflicts)，驗證後提交。      |
 
 ## 遇到問題時 {#if-something-goes-wrong}
 

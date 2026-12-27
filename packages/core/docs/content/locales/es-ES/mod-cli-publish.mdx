@@ -5,17 +5,17 @@ description: "La CLI puede convertir un diff de Git en un mod, comprobarlo en lo
 
 # Crea y publica mods {#create-and-publish-mods}
 
-Un mod de código fuente empaqueta un cambio de código para que otros puedan instalarlo. Puedes usar la [habilidad `an-mod-publish`](/docs/skills/) o probar este ejemplo en local.
+Un mod empaqueta un cambio de código para que otras personas lo instalen. Lo más fácil es pedírselo a tu agente, con la [skill `an-mod-publish`](/docs/skills/):
 
-<Callout tone="warning">
-  `an-mod publish` sube una rama nueva a GitHub de inmediato, sin pedir
-  confirmación. En un repositorio público, cualquiera puede ver la rama y el
-  nombre y correo de Git del commit. Ejecútalo primero con `--dry-run`.
-</Callout>
+```text
+Usa an-mod para guardar este cambio como mod y publicarlo.
+```
+
+`publish` muestra lo que va a compartir y pregunta antes de subirlo. Para hacer cada paso tú mismo, sigue el resto de la página.
 
 ## Captura un solo cambio {#capture}
 
-Empieza con una copia de trabajo limpia de [Excalidraw del catálogo](/docs/mod-cli-install/#source). Abre `packages/excalidraw/locales/en.json`. Cambia el valor de `exportImage` de `Export image...` a `Export drawing as image...` y guarda el archivo. No hagas commit del cambio.
+Empieza con una copia de trabajo limpia de [Excalidraw del catálogo](/docs/mod-cli-manage/#source). Abre `packages/excalidraw/locales/en.json`. Cambia el valor de `exportImage` de `Export image...` a `Export drawing as image...` y guarda el archivo. No hagas commit del cambio.
 
 ```bash
 npx an-mod@latest diff --base HEAD
@@ -92,9 +92,9 @@ npx an-mod@latest publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
-Busca `planned` y comprueba que `digest` (la huella de los archivos) coincida con el valor de `validate`. Esta vista previa no se conecta a GitHub. Comprueba allí la visibilidad del repositorio y tus permisos de escritura para hacer push. Revisa los tres archivos por si contienen datos privados.
+Busca `planned` y el mismo `digest` (huella de los archivos) que en `validate`. Esta vista previa no contacta con GitHub. Comprueba que puedes hacer push al repositorio.
 
-Cuando quieras compartirlo, repite el comando sin `--dry-run`. Se subirá una rama nueva de inmediato, sin pedir confirmación. En un repositorio público, cualquiera puede ver la rama y el nombre y correo de Git del commit. Comparte el valor de `url` que devuelve el comando para que tu equipo pueda [revisar e instalar ese commit exacto](/docs/mod-cli-stack/#github). Publicar en GitHub no envía el mod a Apps y mods.
+Cuando quieras compartirlo, repite el comando sin `--dry-run`. `publish` muestra lo que va a compartir y pregunta `Publish this mod? [y/N]` antes de subir una rama nueva. En un script, añade `--yes`. Comparte la `url` devuelta para que tu equipo pueda [instalar ese commit exacto](/docs/mod-cli-manage/#github). Publicar en GitHub no envía el mod a Apps & Mods.
 
 Para actualizarlo, fusiona primero la rama con la rama predeterminada del repositorio de destino. Conserva `id` y `app` e incrementa el entero `version`.
 

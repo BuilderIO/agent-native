@@ -1,0 +1,81 @@
+---
+title: "アプリと Mod の管理"
+description: "手元のコピーを使い、複数の Mod を追加し、アプリを再び開き、変更を元に戻します。"
+---
+
+# アプリと Mod の管理 {#manage-apps-and-mods}
+
+## 手元のコピーを使う {#target}
+
+コマンドにフォルダーを指定します。Mod は新しいブランチに入るので、自分の作業はそのままです。
+
+```bash
+npx an-mod@latest excalidraw excalidraw-paste-table --repo ~/Projects/excalidraw
+```
+
+`origin` か `upstream` が GitHub 上のアプリのリポジトリであれば、フォークも使えます。
+
+## 複数の Mod をまとめて追加 {#stack}
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
+```
+
+先に変更されるファイルを確認するには `--plan` を付けます。`--repo` にはアプリ名かフォルダーを指定します。
+
+## アプリを再び開く {#launch}
+
+```bash
+npx an-mod@latest open excalidraw
+```
+
+`--foreground` を付けると、アプリの出力を表示し、**Ctrl+C** で止められます。
+
+## Dock にアイコンを置く {#dock}
+
+Mac ではランチャーを作成し、`~/Applications` の **Excalidraw Custom.app** を Dock にドラッグします。
+
+```bash
+npx an-mod@latest shortcut add excalidraw
+```
+
+`shortcut remove excalidraw` でランチャーを削除します。コピーは残ります。
+
+## Mod なしでアプリを入手 {#source}
+
+```bash
+npx an-mod@latest install excalidraw
+```
+
+コピーは `~/.agent-native/apps` に入ります。別のフォルダーは `--dir` で指定します。アプリ名の代わりに GitHub の `owner/repo` も使えます。
+
+## GitHub のリンクから Mod をインストール {#github}
+
+一覧にない Mod も使えます。アプリのコピー内で、Mod のフォルダーへのリンクを指定して実行します。
+
+```bash
+npx an-mod@latest add https://github.com/owner/repo/tree/main/mods/my-mod --repo .
+```
+
+Apps & Mods の Mod はレビュー済みです。ほかの人のリンクは、先にコードを確認してください。
+
+## Mod が合わないとき {#conflicts}
+
+Mod の作成後にアプリが変わっていることがあります。コピーはそのままです。CLI がコーディングエージェントに貼り付ける 1 行を表示し、エージェントが仕上げます。
+
+## 変更を元に戻す {#undo}
+
+Mod を 1 つ削除するか、`rollback` で直前の変更全体を元に戻します。
+
+```bash
+npx an-mod@latest remove excalidraw-export-grid --repo excalidraw
+npx an-mod@latest rollback --repo excalidraw
+```
+
+## 自分の変更をコミットする {#commits}
+
+`install` で作ったコピーでは、コミットの前に `git switch -c my-changes` を実行します。コミット後に Mod が表示されなくなった場合は、`status` が元に戻すコマンドを表示します。
+
+```bash
+npx an-mod@latest status --repo excalidraw
+```

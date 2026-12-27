@@ -12,25 +12,17 @@ npx an-mod@latest --help
 npx an-mod@latest find "paste table" --json
 ```
 
-## Herunterladen, anwenden und starten {#download-apply-and-run}
+## App und Mod {#download-apply-and-run}
 
-`<app> <mod>` verwendet IDs aus dem mitgelieferten Katalog. `--plan` zeigt Repository, Commit und Dateien ohne Installation an.
+`<app> <mod>` ist der [Befehl aus dem Schnellstart](/docs/mod-cli/#paste-table). Er kennt diese Optionen.
 
-```bash
-npx an-mod@latest t3-code simple-sidebar --plan
-npx an-mod@latest opencode opencode-diff-bookmarks --plan
-```
-
-[T3 Code im Stand `38bf07b`](https://github.com/pingdotgg/t3code/blob/38bf07b48706076ac2138b0cb508312acc2feb15/package.json) gibt Node.js 26.14.0 und pnpm 12.26.0 vor. [OpenCode im Stand `d98c6c1`](https://github.com/anomalyco/opencode/blob/d98c6c183c72d0f9aa66108721b2a27c04936df2/package.json) gibt Bun 1.4.4 vor. Prüfen Sie bei einem anderen Commit die Datei `package.json` im Stand von `mod.base` aus dem Plan.
-
-Ohne `--plan` wendet der Befehl den Mod an und führt die Skripte der App aus. Drücken Sie auf Nachfrage **Enter** zur Installation oder wählen Sie **2** für **Use an existing clone and remember it**.
-
-- `--repo <clone>` wählt einen Klon und speichert nach dem Anwenden des Mods dessen Pfad. `--plan` speichert keine Auswahl.
-- `--dir <folder>` wählt eine CLI-Kopie nur für diesen Aufruf. `<app> <mod>` akzeptiert entweder `--dir` oder `--repo`.
-- `--yes` überspringt die Rückfrage. Die CLI verwendet den gespeicherten Klon oder die Standardkopie. Fehlen beide, installiert und startet sie eine Kopie. Auch mit `--json`, `--dir`, in CI und ohne Terminal entfällt die Rückfrage.
+- `--plan` zeigt Repository, Commit und Dateien, ohne zu installieren oder eine Wahl zu speichern.
+- `--repo <clone>` wählt einen Klon und speichert den Pfad, nachdem der Mod angewendet wurde.
+- `--dir <folder>` wählt nur für diesen Lauf eine CLI-Kopie. Verwenden Sie `--dir` oder `--repo`, nicht beides.
+- `--yes` überspringt die Rückfrage. Die CLI nutzt den gespeicherten Klon oder die Standardkopie. Gibt es keine, installiert und startet sie eine. Auch `--json`, `--dir`, CI und Läufe ohne Terminal überspringen die Rückfrage.
 - `--foreground` wartet, bis die App beendet wird.
 
-T3 Code öffnet sich im Browser mit eigenen Daten. Ihre bisherigen Chats erscheinen dort daher nicht. Bei anderen Apps trennt die CLI die Daten nicht. Diese Apps verwenden möglicherweise dieselben Daten wie Ihre vorhandene Version.
+T3 Code öffnet sich im Browser mit eigenen Daten, Ihre bisherigen Chats sind dort nicht. Bei anderen Apps trennt die CLI die Daten nicht, sie können dieselben Daten wie Ihre vorhandene Version verwenden.
 
 ## Gemeinsame Optionen {#flags}
 
@@ -45,7 +37,7 @@ T3 Code öffnet sich im Browser mit eigenen Daten. Ihre bisherigen Chats erschei
 | Befehl                           | Funktion                                                                                                                                                                                               |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `list --apps`                    | Listet CLI- und Desktop-Installationen auf. Mit `--dir` sehen Sie die CLI-Kopien in einem Ordner.                                                                                                      |
-| `install <app>`                  | Klont das Projekt zu einer Katalog-ID oder `owner/repo[@ref]`. Zu den [Installationsoptionen](/docs/mod-cli-install/#source) gehören `--dir`, `--no-setup`, `--desktop-base` und `--dock`.             |
+| `install <app>`                  | Klont das Projekt zu einer Katalog-ID oder `owner/repo[@ref]`. Zu den [Installationsoptionen](/docs/mod-cli-manage/#source) gehören `--dir`, `--no-setup`, `--desktop-base` und `--dock`.              |
 | `open <app>`                     | Startet eine registrierte App im Hintergrund. Mit `--foreground` sehen Sie die Terminalausgabe und können die App mit **Ctrl+C** beenden. Mit `--dir` wählen Sie eine Kopie.                           |
 | `shortcut add <app>`             | Erstellt ein macOS-Startprogramm in `~/Applications`. Akzeptiert `--dir`.                                                                                                                              |
 | `shortcut remove <app>`          | Entfernt das Startprogramm und behält den Checkout bei. Akzeptiert `--dir`.                                                                                                                            |
@@ -55,26 +47,35 @@ T3 Code öffnet sich im Browser mit eigenen Daten. Ihre bisherigen Chats erschei
 
 ## Stapelbefehle {#stack}
 
-Für einen [Stapel](/docs/mod-cli-stack/) in `~/Projects/apps/excalidraw` verwenden Sie `--repo excalidraw --dir ~/Projects/apps`. Innerhalb eines Klons genügt `--repo .`.
+Für einen [Stapel](/docs/mod-cli-manage/#stack) in `~/Projects/apps/excalidraw` verwenden Sie `--repo excalidraw --dir ~/Projects/apps`. Innerhalb eines Klons genügt `--repo .`.
 
 | Befehl                | Funktion                                                                                                                                                  |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `add <ref>...`        | Wendet 1 bis 100 Mods für eine App der Reihe nach an. Prüfen Sie die Schritte vorab mit `--plan`.                                                         |
 | `list`, `status`      | Zeigt Branch, Commit und Mods des gewählten oder aktuellen Checkouts. Außerhalb von Git ohne Ziel oder nur mit `--dir` werden Installationen aufgelistet. |
-| `resolve <operation>` | [Lösen Sie einen Konflikt](/docs/mod-cli-stack/#conflicts) mit `--verify` und wiederholen Sie den Befehl mit `--commit`.                                  |
+| `resolve <operation>` | [Lösen Sie einen Konflikt](/docs/mod-cli-manage/#conflicts) mit `--verify` und wiederholen Sie den Befehl mit `--commit`.                                 |
 | `remove <id>...`      | Entfernt 1 bis 100 installierte Mods anhand ihrer IDs.                                                                                                    |
 | `rollback`            | Macht die letzte Änderung am Stapel in einem neuen Commit rückgängig.                                                                                     |
 
-`add` akzeptiert IDs aus Apps & Mods, lokale Paketordner, `owner/repo/path@ref` und [GitHub-Links](/docs/mod-cli-stack/#github). Ohne `--repo` sucht der Befehl vor dem aktuellen Checkout nach einer passenden Installation.
+`add` akzeptiert IDs aus Apps & Mods, lokale Paketordner, `owner/repo/path@ref` und [GitHub-Links](/docs/mod-cli-manage/#github). Ohne `--repo` sucht der Befehl vor dem aktuellen Checkout nach einer passenden Installation.
 
 ## Mods erstellen {#authoring}
 
-| Befehl                               | Funktion                                                                                                                                                                  |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `diff`                               | Zeigt Änderungen an versionierten Dateien gegenüber `--base <ref>` (Standardwert `HEAD`).                                                                                 |
-| `init <id>`                          | Speichert diesen Diff in `.agent-native/mods/<id>`. Akzeptiert dieselbe Option `--base`.                                                                                  |
-| `validate [dir]`                     | Prüft das Paket und zeigt Manifest und Prüfsumme an. Standardmäßig gilt der aktuelle Ordner.                                                                              |
-| `publish [dir] --to owner/repo/path` | Pusht ohne Nachfrage einen Branch mit dem Paket aus dem angegebenen oder aktuellen Ordner. [Prüfen Sie vorab die Vorschau](/docs/mod-cli-publish/#share) mit `--dry-run`. |
+| Befehl                               | Funktion                                                                                                                                                           |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `diff`                               | Zeigt Änderungen an versionierten Dateien gegenüber `--base <ref>` (Standardwert `HEAD`).                                                                          |
+| `init <id>`                          | Speichert diesen Diff in `.agent-native/mods/<id>`. Akzeptiert dieselbe Option `--base`.                                                                           |
+| `validate [dir]`                     | Prüft das Paket und zeigt Manifest und Prüfsumme an. Standardmäßig gilt der aktuelle Ordner.                                                                       |
+| `publish [dir] --to owner/repo/path` | Zeigt, was geteilt wird, fragt nach und pusht dann einen Branch mit dem Paket. [Vorschau](/docs/mod-cli-publish/#share) mit `--dry-run`. Skripte brauchen `--yes`. |
+
+## Details {#details}
+
+- Ein Stapel ist eine geordnete Liste von Mods auf einem Git-Branch. Die CLI lässt Ihren aktuellen Branch und nicht committete Änderungen unberührt und pusht nichts zu GitHub.
+- Im Plan bedeutet `drift: true`, dass der Mod für einen anderen App-Commit geschrieben wurde. `mod.source.base` in `info --json` ist dieser Commit.
+- `prepared: false` bedeutet, dass Abhängigkeiten fehlen. Führen Sie den gemeldeten `setup`-Befehl in `root` aus oder nutzen Sie `open`.
+- Sie können einen Commit festlegen: `npx an-mod@latest install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84`.
+- Excalidraw verwendet Node.js 22.x und Yarn Classic 1.22.22. Unter macOS und Linux holt die CLI beides über npm. Unter Windows installieren Sie beides selbst.
+- Um einen Konflikt von Hand zu lösen, führen Sie den Befehl mit `--json` aus. Bearbeiten Sie nur die gelisteten `files` im Ordner `candidate` und führen Sie dann `resolve <operation> --repo . --verify` und `--commit` aus.
 
 ## Auf Updates prüfen {#updates}
 
@@ -107,7 +108,7 @@ Prüfen Sie auch `state` in der JSON-Ausgabe. Pläne, Startanfragen und Desktop-
 | `1`  | `error`            | Prüfen Sie den gemeldeten Fehler, etwa beim Abrufen von Git-Daten.                                                                  |
 | `2`  | `invalid`          | Korrigieren Sie die Eingabe oder prüfen Sie die genannte Einschränkung.                                                             |
 | `3`  | `busy_or_stale`    | Lesen Sie die Fehlermeldung. Möglicherweise läuft ein anderer Befehl, Sie haben mehrere Kopien oder der Checkout hat sich geändert. |
-| `4`  | `needs_resolution` | [Korrigieren Sie die gespeicherten Dateien](/docs/mod-cli-stack/#conflicts), prüfen Sie sie und erstellen Sie einen Commit.         |
+| `4`  | `needs_resolution` | [Korrigieren Sie die gespeicherten Dateien](/docs/mod-cli-manage/#conflicts), prüfen Sie sie und erstellen Sie einen Commit.        |
 
 ## Bei Problemen {#if-something-goes-wrong}
 

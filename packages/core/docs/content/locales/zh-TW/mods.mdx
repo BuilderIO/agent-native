@@ -17,7 +17,12 @@ description: "尋找能改變應用程式外觀或功能的模組，之後可以
 
 當 **Get** 變成 **Manage** 時，從 **My Apps** 開啟應用程式。例如，**Code window** 會在 Excalidraw 畫布上繪製語法上色的程式碼。
 
-![Excalidraw 畫板上的程式碼視窗，旁邊是打包清單和一張照片。](/store-preview/mods/excalidraw-code-window-result.webp)
+<Video
+  src="/store-preview/mods/excalidraw-code-window.mp4"
+  alt="在一塊關於奧勒岡海岸之旅的 Excalidraw 畫板上加入程式碼視窗。"
+  autoplay
+  loop
+/>
 
 若要暫停或移除模組，請選擇 **Manage installed mods**，再選模組旁的 **Manage**。
 
@@ -37,12 +42,12 @@ description: "尋找能改變應用程式外觀或功能的模組，之後可以
 Use an-mod to save that change as a mod called count-words.
 ```
 
-之後可以請它把模組加到另一份副本，或將它移除。指令請見[建立與發布模組](/docs/mod-cli-publish/)和[尋找與疊加模組](/docs/mod-cli-stack/)。
+之後可以請它把模組加到另一份副本，或將它移除。指令請見[建立與發布模組](/docs/mod-cli-publish/)和[管理應用程式和 Mod](/docs/mod-cli-manage/)。
 
 ## 使用自訂前端 {#custom-frontend}
 
-你可以載入自己建置的桌面應用程式介面。連線、設定和執行中的代理都會保留。內建前端的程式碼未公開，因此主要適用於拿到建置版本的人。
+你可以載入自己建置的桌面應用程式介面。連線、設定和執行中的代理都會保留。
 
 選擇 **View → Use Custom Frontend…**（在 Windows 和 Linux 上按 **Alt** 顯示選單），再選擇資料夾或伺服器位址。若要切回，請選擇 **View → Restore Bundled Frontend**。
 
-只使用你信任的程式碼。自訂前端能讀取你的對話、存取已連接的電腦並執行指令，之後對它的任何變更也一樣。
+使用你信任的人提供的建置。你在應用程式裡能做的事，它也能做。

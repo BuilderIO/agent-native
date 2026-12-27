@@ -50,11 +50,10 @@ const SKILLS_ITEMS: NavItemConfig[] = [
     children: [
       { id: "mod-cli", labelKey: "modStart", slug: "mod-cli" },
       {
-        id: "mod-cli-install",
-        labelKey: "modInstall",
-        slug: "mod-cli-install",
+        id: "mod-cli-manage",
+        labelKey: "modManage",
+        slug: "mod-cli-manage",
       },
-      { id: "mod-cli-stack", labelKey: "modStack", slug: "mod-cli-stack" },
       {
         id: "mod-cli-publish",
         labelKey: "modPublish",
@@ -659,7 +658,7 @@ const FRAMEWORK_GROUPS: NavGroupConfig[] = [
         labelKey: "writingAgentInstructions",
         slug: "writing-agent-instructions",
       },
-      { id: "skills-guide", labelKey: "skills", slug: "skills-guide" },
+      { id: "skills-guide", labelKey: "appSkills", slug: "skills-guide" },
       {
         id: "turn-into-app",
         labelKey: "turnIntoApp",

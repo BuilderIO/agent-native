@@ -17,7 +17,12 @@ Mod はアプリの見た目や動きを変えます。[Mod を探す](/apps/mod
 
 **Get** が **Manage** に変わったら、**My Apps** からアプリを開きます。たとえば **Code window** は、色分けされたコードを Excalidraw のキャンバスに描きます。
 
-![持ち物リストと写真の横にコードウィンドウがある Excalidraw のボード。](/store-preview/mods/excalidraw-code-window-result.webp)
+<Video
+  src="/store-preview/mods/excalidraw-code-window.mp4"
+  alt="オレゴン海岸の旅の Excalidraw ボードにコードウィンドウを追加する様子。"
+  autoplay
+  loop
+/>
 
 Mod を一時停止または削除するには、**Manage installed mods** を選び、その Mod の横の **Manage** を選びます。
 
@@ -37,12 +42,12 @@ Mod を一時停止または削除するには、**Manage installed mods** を�
 Use an-mod to save that change as a mod called count-words.
 ```
 
-その後、別のコピーへの追加や削除も頼めます。コマンドは [Mod の作成と公開](/docs/mod-cli-publish/) と [Mod の検索と組み合わせ](/docs/mod-cli-stack/) を参照してください。
+その後、別のコピーへの追加や削除も頼めます。コマンドは [Mod の作成と公開](/docs/mod-cli-publish/) と [アプリと Mod の管理](/docs/mod-cli-manage/) を参照してください。
 
 ## カスタムフロントエンドを使う {#custom-frontend}
 
-デスクトップアプリの画面を、自分のビルドに差し替えて読み込めます。接続、設定、実行中のエージェントはそのまま残ります。組み込みフロントエンドのコードは公開されていないため、主にビルドを受け取った人向けです。
+デスクトップアプリの画面を自分のビルドに差し替えられます。接続、設定、実行中のエージェントはそのまま残ります。
 
 **View → Use Custom Frontend…** を選び（Windows と Linux では **Alt** を押すとメニューが表示されます）、フォルダーまたはサーバーのアドレスを指定します。元に戻すには **View → Restore Bundled Frontend** を選びます。
 
-信頼できるコードだけを使ってください。カスタムフロントエンドは会話を読み、接続したコンピューターにアクセスし、コマンドを実行できます。後から加えた変更も同じです。
+信頼できる人のビルドを使ってください。アプリ内であなたができることは、そのビルドにもできます。

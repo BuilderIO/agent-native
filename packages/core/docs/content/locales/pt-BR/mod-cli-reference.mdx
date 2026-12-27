@@ -12,25 +12,17 @@ npx an-mod@latest --help
 npx an-mod@latest find "paste table" --json
 ```
 
-## Baixe, aplique e execute {#download-apply-and-run}
+## App e mod {#download-apply-and-run}
 
-`<app> <mod>` usa IDs do catálogo incluído na CLI. A opção `--plan` mostra o repositório, o commit e os arquivos sem instalar nada.
+`<app> <mod>` é o [comando do início rápido](/docs/mod-cli/#paste-table). Ele aceita estas opções.
 
-```bash
-npx an-mod@latest t3-code simple-sidebar --plan
-npx an-mod@latest opencode opencode-diff-bookmarks --plan
-```
+- `--plan` mostra o repositório, o commit e os arquivos sem instalar nem salvar uma escolha.
+- `--repo <clone>` escolhe um clone e salva o caminho depois que o mod é aplicado.
+- `--dir <folder>` escolhe uma cópia da CLI só nesta execução. Use `--dir` ou `--repo`, não os dois.
+- `--yes` pula a pergunta. A CLI usa o clone salvo ou a cópia padrão. Se não houver, instala uma e executa. `--json`, `--dir`, CI e execução sem terminal também pulam.
+- `--foreground` espera o app fechar.
 
-O [T3 Code no commit `38bf07b`](https://github.com/pingdotgg/t3code/blob/38bf07b48706076ac2138b0cb508312acc2feb15/package.json) especifica Node.js 26.14.0 e pnpm 12.26.0. O [OpenCode no commit `d98c6c1`](https://github.com/anomalyco/opencode/blob/d98c6c183c72d0f9aa66108721b2a27c04936df2/package.json) especifica Bun 1.4.4. Se o commit mudar, confira o `package.json` em `mod.base` no plano.
-
-Sem `--plan`, o comando aplica o mod e executa os scripts do aplicativo. Se aparecer uma pergunta, pressione **Enter** para instalar ou escolha **2** para usar a opção **Use an existing clone and remember it**.
-
-- `--repo <clone>` seleciona um clone e salva o caminho depois que o mod é aplicado. Com `--plan`, a escolha não é salva.
-- `--dir <folder>` seleciona uma cópia da CLI apenas para esta execução. O comando `<app> <mod>` aceita `--dir` ou `--repo`, mas não os dois juntos.
-- `--yes` pula a pergunta. A CLI usa o clone salvo ou a cópia padrão. Se nenhum estiver disponível, instala uma cópia e a executa. A pergunta também é omitida com `--json`, `--dir`, em CI ou na execução sem terminal.
-- `--foreground` aguarda o encerramento do aplicativo.
-
-O T3 Code abre no navegador com dados próprios, por isso suas conversas existentes não aparecem. A CLI não separa os dados dos outros aplicativos, que podem usar os mesmos dados da versão que você já tem.
+O T3 Code abre no navegador com dados próprios, então seus chats atuais não aparecem. A CLI não separa os dados de outros apps, que podem usar os mesmos dados da versão que você já tem.
 
 ## Flags compartilhadas {#flags}
 
@@ -45,7 +37,7 @@ O T3 Code abre no navegador com dados próprios, por isso suas conversas existen
 | Comando                          | O que faz                                                                                                                                                                                      |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `list --apps`                    | Lista as instalações da CLI e do Desktop. Acrescente `--dir` para listar as cópias da CLI em uma pasta.                                                                                        |
-| `install <app>`                  | Clona o aplicativo pelo ID do catálogo ou por `owner/repo[@ref]`. As [opções de instalação](/docs/mod-cli-install/#source) incluem `--dir`, `--no-setup`, `--desktop-base` e `--dock`.         |
+| `install <app>`                  | Clona o aplicativo pelo ID do catálogo ou por `owner/repo[@ref]`. As [opções de instalação](/docs/mod-cli-manage/#source) incluem `--dir`, `--no-setup`, `--desktop-base` e `--dock`.          |
 | `open <app>`                     | Inicia um aplicativo registrado em segundo plano. Use `--foreground` para ver a saída no terminal e parar o aplicativo com **Ctrl+C**. Use `--dir` para selecionar uma cópia.                  |
 | `shortcut add <app>`             | Cria um lançador do macOS em `~/Applications`. Aceita `--dir`.                                                                                                                                 |
 | `shortcut remove <app>`          | Remove o lançador e mantém o checkout. Aceita `--dir`.                                                                                                                                         |
@@ -55,26 +47,35 @@ O T3 Code abre no navegador com dados próprios, por isso suas conversas existen
 
 ## Comandos de pilha {#stack}
 
-Para uma [pilha](/docs/mod-cli-stack/) em `~/Projects/apps/excalidraw`, use `--repo excalidraw --dir ~/Projects/apps`. Dentro de um clone, use apenas `--repo .`.
+Para uma [pilha](/docs/mod-cli-manage/#stack) em `~/Projects/apps/excalidraw`, use `--repo excalidraw --dir ~/Projects/apps`. Dentro de um clone, use apenas `--repo .`.
 
 | Comando               | O que faz                                                                                                                                                    |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `add <ref>...`        | Aplica de 1 a 100 mods em sequência a um único aplicativo. Use `--plan` para conferir as etapas antes.                                                       |
 | `list`, `status`      | Mostra a branch, o commit e os mods do checkout selecionado ou atual. Fora de um repositório Git sem alvo definido, ou só com `--dir`, lista as instalações. |
-| `resolve <operation>` | [Resolva o conflito](/docs/mod-cli-stack/#conflicts) com `--verify` e execute novamente com `--commit`.                                                      |
+| `resolve <operation>` | [Resolva o conflito](/docs/mod-cli-manage/#conflicts) com `--verify` e execute novamente com `--commit`.                                                     |
 | `remove <id>...`      | Remove de 1 a 100 mods instalados pelos respectivos IDs.                                                                                                     |
 | `rollback`            | Desfaz a última alteração da pilha em um novo commit.                                                                                                        |
 
-O comando `add` aceita IDs de Apps e mods, pastas de pacotes locais, `owner/repo/path@ref` e [links do GitHub](/docs/mod-cli-stack/#github). Sem `--repo`, procura uma instalação compatível antes de tentar o checkout atual.
+O comando `add` aceita IDs de Apps e mods, pastas de pacotes locais, `owner/repo/path@ref` e [links do GitHub](/docs/mod-cli-manage/#github). Sem `--repo`, procura uma instalação compatível antes de tentar o checkout atual.
 
 ## Criação de mods {#authoring}
 
-| Comando                              | O que faz                                                                                                                                                   |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `diff`                               | Exibe as alterações em arquivos rastreados em relação a `--base <ref>` (padrão `HEAD`).                                                                     |
-| `init <id>`                          | Salva esse diff em `.agent-native/mods/<id>`. Aceita a mesma opção `--base`.                                                                                |
-| `validate [dir]`                     | Verifica o pacote e mostra o manifesto e o resumo criptográfico. Usa a pasta atual por padrão.                                                              |
-| `publish [dir] --to owner/repo/path` | Envia uma branch com o pacote da pasta indicada ou da pasta atual, sem pedir confirmação. [Confira a prévia](/docs/mod-cli-publish/#share) com `--dry-run`. |
+| Comando                              | O que faz                                                                                                                                                          |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `diff`                               | Exibe as alterações em arquivos rastreados em relação a `--base <ref>` (padrão `HEAD`).                                                                            |
+| `init <id>`                          | Salva esse diff em `.agent-native/mods/<id>`. Aceita a mesma opção `--base`.                                                                                       |
+| `validate [dir]`                     | Verifica o pacote e mostra o manifesto e o resumo criptográfico. Usa a pasta atual por padrão.                                                                     |
+| `publish [dir] --to owner/repo/path` | Mostra o que você vai compartilhar, pergunta e envia uma branch com o pacote. [Prévia](/docs/mod-cli-publish/#share) com `--dry-run`. Scripts precisam de `--yes`. |
+
+## Detalhes {#details}
+
+- Uma pilha é uma lista ordenada de mods em uma branch do Git. A CLI não mexe na sua branch atual nem nas mudanças sem commit, e não envia nada ao GitHub.
+- Em um plano, `drift: true` significa que o mod foi escrito para outro commit do app. `mod.source.base` em `info --json` é esse commit.
+- `prepared: false` significa que as dependências não estão instaladas. Execute o comando `setup` informado em `root`, ou use `open`.
+- Você pode fixar um commit: `npx an-mod@latest install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84`.
+- O Excalidraw usa Node.js 22.x e Yarn Classic 1.22.22. No macOS e no Linux a CLI obtém os dois pelo npm. No Windows, instale você mesmo.
+- Para resolver um conflito manualmente, execute o comando com `--json`. Edite só os `files` listados na pasta `candidate` e depois execute `resolve <operation> --repo . --verify` e `--commit`.
 
 ## Verificações de atualização {#updates}
 
@@ -107,7 +108,7 @@ Confira também o campo `state` do JSON. Planos, solicitações de abertura e li
 | `1`    | `error`            | Confira a falha indicada, como um erro ao buscar dados no Git.                                 |
 | `2`    | `invalid`          | Corrija a entrada ou confira a restrição indicada.                                             |
 | `3`    | `busy_or_stale`    | Leia o erro. Pode haver outro comando em execução, várias cópias ou uma alteração no checkout. |
-| `4`    | `needs_resolution` | [Repare os arquivos salvos](/docs/mod-cli-stack/#conflicts), verifique e faça o commit.        |
+| `4`    | `needs_resolution` | [Repare os arquivos salvos](/docs/mod-cli-manage/#conflicts), verifique e faça o commit.       |
 
 ## Se algo der errado {#if-something-goes-wrong}
 
