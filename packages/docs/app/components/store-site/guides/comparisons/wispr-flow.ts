@@ -80,7 +80,7 @@ export const wisprFlow: GuideData = {
           "https://github.com/cjpais/Handy",
           "https://github.com/OpenWhispr/openwhispr",
         ],
-        note: "Hex lists a shortcut that pastes the last dictation again, and Ctrl+Alt+V did so in our Linux test, one copy per press. We found no shortcut to paste the last dictation again in Handy 0.10.3 or on OpenWhispr 1.12.8's Shortcuts page in our Linux test. Handy's history keeps the last five dictations with copy buttons, and OpenWhispr lists past dictations on its Home page.",
+        note: "Wispr Flow\u2019s pages we read don\u2019t say whether it can paste the last dictation again, and we tested no account with it, so we couldn\u2019t check. Hex lists a shortcut that pastes the last dictation again, and Ctrl+Alt+V did so in our Linux test, one copy per press. We found no shortcut to paste the last dictation again in Handy 0.10.3 or on OpenWhispr 1.12.8's Shortcuts page in our Linux test. Handy's history keeps the last five dictations with copy buttons, and OpenWhispr lists past dictations on its Home page.",
         tested: [1, 2, 3],
       },
       {
