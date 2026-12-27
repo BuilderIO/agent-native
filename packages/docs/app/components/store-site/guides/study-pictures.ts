@@ -118,7 +118,7 @@ export function reviewPictures(review: AppGuide) {
     more.set(id, [...(more.get(id) ?? []), slide]);
   for (const study of reviewSections(review)) {
     const credits = study.kind === "edit" ? undefined : study.credit;
-    const images: (GuideImage & { detail?: string })[] =
+    const images: GuideImage[] =
       study.kind === "story"
         ? study.blocks.flatMap((block) =>
             "images" in block ? block.images : [],
