@@ -121,7 +121,7 @@ export const openaiSkydive: GuideData = {
       love: "**Consent names the service before anything is sent.** In our Linux test Freefall named the hosted service it would send to, sent nothing when we refused, and its local route stayed on loopback.",
       miss: "**Its Linux edit was refused, and its read-back was wrong.** Background mode acts on elements only there, Friday croissants stayed 24, and in the first round it read back 18 (muffins) when asked for croissants.",
       takeaway:
-        "Choose Freefall if you want many model choices with a plain consent screen, and you test its first edit on your own desktop before trusting it.",
+        "Choose Freefall if you want many model choices with a plain consent screen, though our Linux local-model edit was refused in background mode.",
       quotes: [],
     },
     {
@@ -137,7 +137,7 @@ export const openaiSkydive: GuideData = {
       love: "**Guide mode points without clicking.** DeskDive labelled our Friday croissants cell on screen through local MCP, with no click and no change.",
       miss: "**In the first round, the local brain never finished a turn.** Every typed step stopped before acting on that machine. On a graphics card its calls finished, but still produced no answer and no edit.",
       takeaway:
-        "Choose DeskDive if you already drive a coding agent and want governed desktop hands, and you verify its first real edit yourself.",
+        "Choose DeskDive if you already drive a coding agent and want governed desktop hands, though our local Ollama run produced highlights only and no edit.",
       quotes: [],
     },
     {
@@ -145,7 +145,7 @@ export const openaiSkydive: GuideData = {
       love: "**Everything decided locally in both profiles we ran.** Typed requests were grounded and decided on the rented machine, with no account and no telemetry.",
       miss: "**Wrong cells, reported done.** It selected unit-price cells instead of the quantity and claimed work finished with no value changed.",
       takeaway:
-        "Choose LocalDive only if you want a fully local voice assistant and can check its first click yourself; both profiles we ran picked wrong cells.",
+        "LocalDive keeps voice and decisions fully local, though both profiles we ran clicked wrong cells and changed nothing.",
       quotes: [],
     },
   ],
@@ -176,13 +176,13 @@ export const openaiSkydive: GuideData = {
     ],
     [
       "Which computers do they run on?",
-      "**Our tests ran on Linux; the makers list other platforms too.** DeskDive’s maker offers downloads for macOS, Windows and Linux. Check your app’s page for the build and requirements before you download one.",
+      "**All four free options list Mac, Windows and Linux builds**, though our tests ran on Linux only (and Freefall’s Windows and Linux builds are previews, while LocalDive needs X11 on Linux). OpenAI lists Skydive for Mac and Windows with no Linux version.",
       "DeskDive on GitHub",
       "https://github.com/lymvista/DeskDive",
     ],
   ],
   takeaway:
-    "None of the four free options changed our test cell on Linux with a local model. **We have not run Skydive itself, so nothing here proves it succeeds at this task. If you want a free local setup, expect to bring your own model time and check its first edit yourself.**",
+    "None of the four free options changed our test cell on Linux with a local model, and we haven’t tested hosted models or Mac and Windows. **We have not run Skydive itself, so nothing here proves it succeeds at this task either.**",
   method:
     "On Dec 26, 2026 we tested each free option on a rented Linux machine (some steps were retried after a failure, and the records note each try) with the same made-up Harbor Bakery spreadsheet in LibreOffice Calc, in its key-free local route: Freefall typed with a local vision model, Opensky with its suggested local model and synthetic voice file, DeskDive with a local Ollama brain and typed prompts, and LocalDive typed first with its smallest (tiny) profile and then with its recommended balanced profile on an NVIDIA L4 card (0 of 6 steps both times; wrong unit-price cell clicked, saved sheet unchanged even on a retry). All runs used Linux x86_64 builds: Freefall 0.3.2 (Freefall-linux-x86_64.AppImage), Opensky 0.9.18 (Opensky-0.9.18-linux-x64.AppImage, the maker's official Linux AppImage), DeskDive 0.5.2 (deskdive-x86_64-unknown-linux-gnu.tar.gz), and LocalDive 0.3.0 (localdive-0.3.0-py3-none-any.whl, tiny then balanced profiles). The acting steps ran with the internet off, failed steps stopped and were recorded, and no account, paid key or real microphone was used. Skydive itself was not run: it needs a paid ChatGPT plan, so its rows come from OpenAI’s announcement and pricing page, read Dec 26, 2026. The first round used small local models with no graphics card, which limits what it proves about hosted models or Mac and Windows. LocalDive’s interrupt, handback and undo steps could not be demonstrated in either round. A second round ran on a rented Linux machine with an NVIDIA L4 graphics card and each app’s suggested or recommended local model, with accessibility turned on: Opensky’s synthetic voice read-back was correct and Escape stopped it (the mouse did not), but it clicked wrong cells, typed into Monday muffins instead (1830 ended up saved there), and when later asked to undo it falsely claimed two changes were completed that were not in the saved sheet; DeskDive’s completed model calls produced no answer and no edit, and Escape did not stop it; Freefall’s model was refused in Linux background mode at its first command every time, which says little about Freefall on a Mac; LocalDive’s balanced profile still picked unit-price cells, and its spoken requests were misheard and answered with a clarifying question instead of action. One spreadsheet, one Linux setup and local models only: paid cloud models, Mac and Windows were not tested, and they may do much better.",
   links: [
