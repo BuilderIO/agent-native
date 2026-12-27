@@ -4,17 +4,21 @@ import { MemoryRouter } from "react-router";
 import { assert, describe, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
+import enUS from "../../i18n/en-US";
 import { reviewSections } from "./guides";
 import { figcraft } from "./guides/apps/figcraft";
 import { solidcraft } from "./guides/apps/solidcraft";
 import { GuideStudies } from "./guides/studies";
+import { AppDetail } from "./store-apps";
+import { storeApps } from "./store-content";
 import { Prices } from "./store-guide-parts";
 import { Highlights, stripHighlights } from "./store-highlights";
+import { listingText } from "./store-listing-copy";
 import { pageMeta, storeModMeta } from "./store-meta";
 import { StoreModDetail } from "./store-mod-detail";
 import { ModRows } from "./store-mods";
-import { mods } from "./store-mods-data";
-import { storeAppPage, storeModPage } from "./store-pages";
+import { mods, modsForApp } from "./store-mods-data";
+import { buildStorePages, storeAppPage, storeModPage } from "./store-pages";
 import { matchesSearch } from "./store-search";
 
 describe("store Highlights and plain-text stripping", () => {
@@ -165,5 +169,72 @@ describe("store Highlights and plain-text stripping", () => {
     expect(section).toMatch(
       /<div class="grid min-w-0 content-start gap-3\.5"><h3[^>]*>Can I revise a part without redrawing it\?<\/h3><p/,
     );
+  });
+
+  it("prints the overview summary only once for posthog, calendar, mail, and open-webui", () => {
+    for (const id of ["posthog", "calendar", "mail", "open-webui"]) {
+      const app = storeApps.find((entry) => entry.id === id);
+      assert.isDefined(app);
+      const html = renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale="en-US"
+        >
+          <MemoryRouter>
+            <AppDetail app={app} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      );
+      const overview = html
+        .split('id="overview"')
+        .at(1)
+        ?.split("</section>")
+        .at(0)
+        ?.split('id="mods"')
+        .at(0);
+      assert.isDefined(overview);
+      const plainSummary = stripHighlights(listingText(id, enUS.store).summary);
+      const plainOverview = overview
+        .replace(/<[^>]+>/g, " ")
+        .replace(/\s+/g, " ");
+      expect(plainOverview.split(plainSummary)).toHaveLength(2);
+    }
+  });
+
+  it("includes the Desktop + AI account note above Mods in listing Markdown and on notecraft/lightcraft web pages", () => {
+    const pages = new Map(
+      buildStorePages("true").map((page) => [page.path, page.markdown]),
+    );
+    for (const app of storeApps) {
+      if (!modsForApp(app.id).length) continue;
+      const md = pages.get(storeAppPage(app).path);
+      assert.isDefined(md);
+      const modsSection = md.split("## Mods\n\n").at(1) ?? "";
+      const beforeBullets = modsSection.split("\n- ").at(0) ?? "";
+      expect(beforeBullets).toContain("Agent-Native desktop app");
+      expect(beforeBullets).toContain("AI account");
+    }
+
+    for (const id of ["notecraft", "lightcraft"]) {
+      const app = storeApps.find((entry) => entry.id === id);
+      assert.isDefined(app);
+      const html = renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale="en-US"
+        >
+          <MemoryRouter>
+            <AppDetail app={app} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      );
+      const modsSection =
+        html.split('id="mods"').at(1)?.split("</section>").at(0) ?? "";
+      expect(modsSection).toContain("Agent-Native desktop app");
+      expect(modsSection).toContain("AI account");
+      if (id === "lightcraft") {
+        expect(modsSection).toContain(enUS.store.getPaused);
+      }
+    }
   });
 });
