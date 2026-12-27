@@ -1433,10 +1433,6 @@ export const gradeReasons: Partial<
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
         status: "Doesn't apply",
       },
-      "User feedback": {
-        sentence: enUS.feedback.fiveRecent,
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/tldraw": {

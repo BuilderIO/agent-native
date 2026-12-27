@@ -362,7 +362,6 @@ it("shows the search findings without opening report sources", async () => {
     ["Concat", "twoRecent"],
     ["TextureCraft", "twoRecent"],
     ["Compositor", "threeRecent"],
-    ["MAZANOKE", "fiveRecent"],
     ["MaterialCraft", "noneFound"],
     ["Agent-Native Clips", "designSearch"],
   ] as const) {
