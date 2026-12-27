@@ -280,9 +280,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Syncthing does not give you a link to send to other people. If you need to share files with clients or colleagues, you still need a service built for that.",
   ],
   zed: [
-    "Edit and debug large projects without waiting on the editor. Built-in debuggers for languages including Python and TypeScript mean **you can start debugging without an extension**, and you pick the AI agent or none at all.",
-    "If you often fix several files at once, that is where Zed feels strongest. Expect to rebuild part of a VS Code or Cursor setup, and try your project’s language tools first.",
-    "Zed uses its own extension catalog, and documented options do not include custom panels such as a database browser. There is no full notebook editor: you run code cells in an ordinary file, and merge-conflict tools are basic.",
+    "Zed lets you **edit several files right in the search results**. When a function changes, you can check the surrounding code and update each call without opening a row of tabs.",
+    "You can edit without an account and hide the AI tools or connect an agent of your choice. Zed includes debuggers for Python and TypeScript.",
+    "Check your language tools before switching from VS Code or Cursor. Zed has its own extension catalog, and its documented options don’t include custom panels such as a database browser.",
+    "You can run code cells in a regular file, but there’s no full notebook editor. The tools for resolving merge conflicts are basic.",
   ],
   codeedit: [
     "Edit projects in a native macOS app with completion, project-wide find and replace, a terminal, debugging, Git tools and extensions in one window.",
@@ -350,6 +351,11 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
 };
 
 export const appHighlights: Partial<Record<string, readonly string[]>> = {
+  zed: [
+    "Review Git changes alongside your code",
+    "Run commands in the built-in terminal",
+    "Keep your personal Zed settings separate",
+  ],
   zen: [
     "Group pinned tabs into sidebar folders",
     "Preview a link in Glance without leaving the page",
