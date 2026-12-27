@@ -175,7 +175,6 @@ const deadOnTranslatedPages = new Set([
 ]);
 const unlinked = "flex min-h-14 items-center px-3 py-2 ";
 const cell = unlinked + "no-underline! hover:bg-[var(--b-bg-raised)]";
-// Keep the label clear of the scroll fade, but allow room for its longest word.
 const besideEdge =
   " min-[360px]:max-[460px]:min-w-min min-[360px]:max-[460px]:max-w-12 min-[360px]:max-[460px]:wrap-normal";
 const plain =
