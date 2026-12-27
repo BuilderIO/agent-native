@@ -9,8 +9,8 @@
       "t": "2026年12月审核 · Apple 芯片，macOS 26 或更高版本"
     },
     "rev:compositor:intro": {
-      "h": "bf8609b03ee3",
-      "t": "Compositor 可在 Mac 上合成照片、文字和特效。今天已经可以打印的海报，下个月可能仍需要**在 Photoshop 中再修改一轮**。"
+      "h": "e0c9a210c64f",
+      "t": "今天就能打印的海报，下个月也可能还需要**再用 Photoshop 编辑一轮**。来回处理后，颜色、文字和图层还能保持原样吗？"
     },
     "rev:compositor:choice": {
       "h": "8b24839d118a",
@@ -49,16 +49,16 @@
       "t": "**修改时请保留原始项目。** Compositor 支持编辑文字、图层、蒙版和颜色调整，但 Photoshop 副本会将文字栅格化，并丢弃曲线等调整图层。"
     },
     "rev:compositor:takeaway": {
-      "h": "8a48fb5243e0",
-      "t": "**选择 Compositor 来制作自己的 Mac 图形。**每张播客封面或巡演海报都复用同一个项目，再导出新的图片。\n\n**发送回去之前，请检查每个客户 PSD。**文字会变成像素，颜色或字样也可能改变。"
+      "h": "1ccac4b0730f",
+      "t": "如果您使用搭载 Apple 芯片且运行 macOS 26 或更高版本的 Mac，可以**选择 Compositor 来制作自己的 Mac 图形**。每次制作播客封面或巡演海报时，都可以重复使用同一个 .comp 项目，并导出新的 PNG。\n\n**发回前请检查每个客户的 PSD 文件。** Compositor 导出 PSD 时会将文字转为像素、丢弃调整图层并扁平化智能对象；导入时颜色或文字也可能发生变化。\n\n**如果您需要交换分层 PSD 文件**，或依赖动作、UXP 面板，或使用较旧的 Mac，请继续使用 Photoshop。如果您需要 Windows、Linux 或浏览器版编辑器，可以试试 PhotoCraft。"
     },
     "rev:compositor:desc": {
       "h": "4d008dba801d",
       "t": "如果您使用较新的 Mac，想要一款简单的照片编辑器，而且主要是分享成品图片，Compositor 很适合您。如果您需要交换分层 PSD 文件，建议继续使用 Photoshop。"
     },
     "rev:compositor:v.intro": {
-      "h": "bf8609b03ee3",
-      "t": "Compositor 可在 Mac 上合成照片、文字和特效。今天已经可以打印的海报，下个月可能仍需要**在 Photoshop 中再修改一轮**。"
+      "h": "e0c9a210c64f",
+      "t": "今天就能打印的海报，下个月也可能还需要**再用 Photoshop 编辑一轮**。来回处理后，颜色、文字和图层还能保持原样吗？"
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -101,16 +101,16 @@
       "t": "Compositor 中太阳已移到左侧、位于 Riviera 海岸线后方的画面"
     },
     "rev:compositor:perf": {
-      "h": "82bfc4e4e2fe",
-      "t": "**在 Mac 上，Compositor 三项任务的速度都更快**，导出全尺寸 PNG 时差距最明显（约 1.6 秒，而 PhotoCraft 为 3.3 秒）。打开 604 MB PSD 时差距较小（约 2.6 秒，而 PhotoCraft 为 3.1 秒），保存分层 PSD 时差距更小（约 3.9 秒，而 PhotoCraft 为 4.2 秒）。\n\nPhotoCraft 得分为 74.66，略低于 B（75），所以不必过分解读这点分数差距。在 Compositor 中，计时器将图片判定为就绪时，打开对话框的淡淡痕迹还在消退。它的打开时间可能少算了约 53 ms，PhotoCraft 的评级因此可能达到 B。两款编辑器都完整保留了 PNG、PSD 预览和全部三个栅格图层中的每个像素。这些都是简单的图像图层，因此测试无法说明文字、蒙版或效果是否仍可编辑。我们还没有为 Photoshop 计时；彩排时无法确认它的窗口是否位于最前，因此正式计时尚未开始。"
+      "h": "d0aa3c5b962d",
+      "t": "**在 Mac 上，Compositor 的三项任务都更快**；导出全尺寸 PNG 时差距最明显（约 1.6 秒，PhotoCraft 为 3.3 秒）。打开 604 MB 的 PSD 时差距较小（约 2.6 秒，PhotoCraft 为 3.1 秒），保存分层 PSD 时更接近（约 3.9 秒，PhotoCraft 为 4.2 秒）。\n\nPhotoCraft 得分为 74.66，略低于 B（75），所以不必太在意字母评级的差距。Compositor 中，打开对话框的淡淡残影在计时器认定图像已准备好时还未完全消失。它的打开时间可能最多少算了约 53 ms，这样一来，PhotoCraft 的评级也可能是 B。\n\n两款编辑器都完整保留了 PNG、PSD 预览和全部三个栅格图层中的每个像素。这些都是简单的图像图层，因此这项测试无法说明文字、蒙版或效果是否仍可编辑。\n\n我们还没有完成 Photoshop 的这组对比计时。"
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
       "t": "Photoshop 是其自身格式的参考标准，因此我们没有单独测试它。在“总体”评分中，它按满分计算。"
     },
     "rev:compositor:method[1][0]": {
-      "h": "4f8ae66179af",
-      "t": "我们使用 Compositor 2.1.1 测试样例 PSD 及其保存副本、抠图、对象移除、太空照片和城市名称。测试时，软件处于离线状态，并关闭了更新检查以及 ChatGPT 和 Claude 设置的访问权限。我们还使用了没有这些限制的 1.9.5 版本来移动太阳、把海报发回 Photoshop，以及重新打开已保存的项目。"
+      "h": "946026c6b0b6",
+      "t": "我们使用 Compositor 2.1.1 处理示例 PSD 及其保存副本、抠图、移除对象、空间照片和城市名称。我们的副本在离线状态下运行，并关闭了更新检查以及对 ChatGPT 和 Claude 设置的访问。我们还在搭载 Apple 芯片的 Mac 上，尝试用 Compositor 2.1.1 打开 10 个已发布的 Pixelmator Pro (.pxd) 文件；没有一个能打开。我们使用了不受这些限制的 1.9.5 版本来移动太阳、将海报发回 Photoshop，并重新打开保存的项目。"
     },
     "rev:compositor:method[2][0]": {
       "h": "50bcea770e22",
@@ -196,6 +196,30 @@
       "h": "e137d6ce385d",
       "t": "重新打开项目后，我们仍然可以编辑标题和图层。"
     },
+    "rev:compositor:compat.table.row[4].c[0]": {
+      "h": "2f749ee83f42",
+      "t": "尝试的 10 个文件全部无法打开"
+    },
+    "rev:compositor:compat.table.row[4].c[1]": {
+      "h": "e272a76f2fd2",
+      "t": "Compositor 未将 PXD 列为支持的格式，也无法读取我们尝试的 10 个文件。请先从 Pixelmator Pro **导出 PNG 或 PSD**。"
+    },
+    "rev:compositor:story:daily-editing.heading": {
+      "h": "28dffc89b9c5",
+      "t": "制作海报时哪些地方表现出色，哪些地方还有不足？"
+    },
+    "rev:compositor:story:daily-editing.b[0].t[0]": {
+      "h": "3805c4fa8f4f",
+      "t": "**Compositor 适合将分层 Mac 图形保存在自己的 .comp 格式中。** 重新打开项目时，标题、图层和蒙版仍可编辑；在我们的 Mac 计时测试中，它打开和导出大型分层文件的速度也比 PhotoCraft 快。"
+    },
+    "rev:compositor:story:daily-editing.b[1].t[0]": {
+      "h": "06bcceb9ddcc",
+      "t": "在其错误追踪页面上，用户报告了一些日常使用中的问题：更改字号或字距会影响整个文字图层，而不只是选中的文字；非英文键盘上的快捷键无法使用；清除选区或切换当前图层时也会遇到麻烦。"
+    },
+    "rev:compositor:story:daily-editing.b[2].t[0]": {
+      "h": "875abf46660e",
+      "t": "Compositor 也无法运行 Photoshop 动作或加载 UXP 插件，还会将导入的智能对象转成普通像素。在 Agent-Native 中，可选的 Compare edits 模组会为已保存的图像或 .comp Quick Look 预览添加前后对比滑块。"
+    },
     "rev:compositor:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
       "t": "抠图效果怎么样？"
@@ -265,8 +289,8 @@
       "t": "。"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
-      "h": "230a09b8fed7",
-      "t": "无需连接这两个服务，您也可以完成本评测中的其他所有操作。"
+      "h": "fe2fda284dbe",
+      "t": "本次评测中的其他操作都可以在不连接这两款应用的情况下完成。Agent-Native Store 版本会关闭 MCP 自动化并使用独立的设置文件夹，不过 macOS 仍可能与其他 Compositor 副本共享最近使用的文件。"
     },
     "rev:compositor:story:removing-objects.heading": {
       "h": "b83528ebdc88",
@@ -291,6 +315,18 @@
     "rev:compositor:story:removing-objects.b[2].img[2].alt": {
       "h": "a534ea626cee",
       "t": "在 Compositor 中用沙漠地面替换巴士，山坡被生硬截断，天空留下一块浅色污痕"
+    },
+    "rev:compositor:story:removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:compositor:story:removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:compositor:story:removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
     },
     "rev:compositor:qa[0][0]": {
       "h": "78393e6132a2",
@@ -364,6 +400,42 @@
       "h": "b7e4ca5a40d2",
       "t": "Hacker News，2024年7月8日"
     },
+    "rev:compositor:note:open-psd": {
+      "h": "ab7a780f43a3",
+      "t": "Compositor 打开了我们 26 个示例 PSD 中的 23 个，另外 3 个 32 位文件无法打开。它会跳过部分颜色调整，也会将另一些调整渲染得与 Photoshop 不同。"
+    },
+    "rev:compositor:note:masks": {
+      "h": "a0236c4642f3",
+      "t": "两款应用都支持图层蒙版。Compositor 可以导入 Photoshop 图层蒙版，并保留其链接设置。"
+    },
+    "rev:compositor:note:curves": {
+      "h": "8dd0547367bf",
+      "t": "Compositor 的代码可以读取曲线调整，但在我们的示例文件中没有带来可见变化。它也不会将调整图层包含在导出的 PSD 中。"
+    },
+    "rev:compositor:note:smart-filters": {
+      "h": "9055b0177b27",
+      "t": "Photoshop 会保留智能对象和滤镜的可编辑性。Compositor 会将导入的智能对象转成普通像素图层。"
+    },
+    "rev:compositor:note:history": {
+      "h": "ef4a7290d06a",
+      "t": "Photoshop 可让您在历史记录面板中查看快照。Compositor 会保留当前会话中的撤销历史记录。"
+    },
+    "rev:compositor:note:divider": {
+      "h": "303d40134bf2",
+      "t": "Photoshop 内置 View > Quick Compare。在 Agent-Native 中，可选的 Compare edits 模组会在两张已保存的图像或项目预览之间添加可拖动的分隔线。"
+    },
+    "rev:compositor:note:psd-handoff": {
+      "h": "ddeb52ad164b",
+      "t": "Compositor 导出 PSD 时会保留蒙版，但会将文字转成像素，因此 Photoshop 无法重新编辑文字内容。"
+    },
+    "rev:compositor:note:actions": {
+      "h": "8b2107aa06f2",
+      "t": "Photoshop 可运行 .atn 动作集来批量处理。Compositor 无法运行 Photoshop 动作。"
+    },
+    "rev:compositor:note:plugins": {
+      "h": "9239f3f2dfe8",
+      "t": "Photoshop 支持 UXP 插件面板。Compositor 无法运行 Photoshop UXP 面板。"
+    },
     "rev:compositor:st:color-adjustments.heading": {
       "h": "a45eb3791b87",
       "t": "Photoshop 中的颜色导入后还会保留吗？"
@@ -417,16 +489,16 @@
       "t": "适合绘图和数字绘画"
     },
     "orig:photoshop:perf.summary": {
-      "h": "82bfc4e4e2fe",
-      "t": "**在 Mac 上，Compositor 三项任务的速度都更快**，导出全尺寸 PNG 时差距最明显（约 1.6 秒，而 PhotoCraft 为 3.3 秒）。打开 604 MB PSD 时差距较小（约 2.6 秒，而 PhotoCraft 为 3.1 秒），保存分层 PSD 时差距更小（约 3.9 秒，而 PhotoCraft 为 4.2 秒）。\n\nPhotoCraft 得分为 74.66，略低于 B（75），所以不必过分解读这点分数差距。在 Compositor 中，计时器将图片判定为就绪时，打开对话框的淡淡痕迹还在消退。它的打开时间可能少算了约 53 ms，PhotoCraft 的评级因此可能达到 B。两款编辑器都完整保留了 PNG、PSD 预览和全部三个栅格图层中的每个像素。这些都是简单的图像图层，因此测试无法说明文字、蒙版或效果是否仍可编辑。我们还没有为 Photoshop 计时；彩排时无法确认它的窗口是否位于最前，因此正式计时尚未开始。"
+      "h": "d0aa3c5b962d",
+      "t": "**在 Mac 上，Compositor 的三项任务都更快**；导出全尺寸 PNG 时差距最明显（约 1.6 秒，PhotoCraft 为 3.3 秒）。打开 604 MB 的 PSD 时差距较小（约 2.6 秒，PhotoCraft 为 3.1 秒），保存分层 PSD 时更接近（约 3.9 秒，PhotoCraft 为 4.2 秒）。\n\nPhotoCraft 得分为 74.66，略低于 B（75），所以不必太在意字母评级的差距。Compositor 中，打开对话框的淡淡残影在计时器认定图像已准备好时还未完全消失。它的打开时间可能最多少算了约 53 ms，这样一来，PhotoCraft 的评级也可能是 B。\n\n两款编辑器都完整保留了 PNG、PSD 预览和全部三个栅格图层中的每个像素。这些都是简单的图像图层，因此这项测试无法说明文字、蒙版或效果是否仍可编辑。\n\n我们还没有完成 Photoshop 的这组对比计时。"
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
       "t": "同一个 604 MB 三图层 PSD 完成三项任务的中位时间，每项三轮 · 2026年12月26日"
     },
     "orig:photoshop:perf.method": {
-      "h": "2ce38c780ded",
-      "t": "2026年12月26日，我们在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2，1920 × 1080 显示屏）上，将 Compositor 1.9.5（build 91）作为 Mac 应用运行，并在 Google Chrome 159.0.8154.113 中运行网页版 PhotoCraft 0.24.6。两款应用在同一台 Mac 上分别离线运行，没有交替使用。我们尚未计时 Compositor 2.1.1；本页的部分功能检查使用了这个版本。练习后，每款应用都对一个合成的未压缩 8192 × 6144 RGB PSD（604 MB）进行了 3 轮计时，其中包含 3 个不透明的 8 位栅格图层；每项任务取中间用时。每轮 PhotoCraft 测试前，我们都将 Folder 窗口恢复到相同的起始状态。打开文件的计时从在选择器中确认文件开始，到画布最后一次可见重绘结束，并点击中间图层确认编辑器有响应；计时也包含 PhotoCraft 的内存确认提示。在 Compositor 中，计时器判定图片已就绪时，打开对话框的淡淡残影仍在消退。它的打开用时可能短了约 53 ms，因此 PhotoCraft 的评分可能会是 B。PNG 导出和分层 PSD 保存的计时从执行命令开始，到文件最后一次更改结束，不包括输入路径和 5 秒稳定性检查。我们在查看用时前亲自检查了每张完成的图片，并核对了 PNG 中的每个像素、PSD 预览图和全部 3 个图层。我们尚未对 Photoshop 计时。预演时，我们无法确认其窗口是否位于最前，因此尚未开始正式计时。"
+      "h": "633b1551962e",
+      "t": "2026 年 12 月 26 日，我们在同一台 Mac mini（M4、10 核、16 GB 内存、macOS 26.6.2、1920 × 1080 显示器）上，将 Compositor 1.9.5（build 91）作为 Mac 应用运行，并在 Google Chrome 159.0.8154.113 中运行网页版 PhotoCraft 0.24.6。两款应用在同一台 Mac 上分别离线运行，并非交替测试。我们还没有为 Compositor 2.1.1 计时；本页面的部分功能检查使用了这个版本。经过练习后，每款应用都对一个合成的未压缩 8192 × 6144 RGB PSD（604 MB）进行了三轮计时测试。该文件有三个不透明的 8 位栅格图层，每项任务取中间一次的用时。每轮 PhotoCraft 测试前，我们都将 Folder 窗口设置为相同的初始状态。打开文件的计时从在选择器中确认文件开始，到画布最后一次可见重绘结束，并点击中间图层以确认编辑器有响应；其中包括 PhotoCraft 的内存确认提示。在 Compositor 中，打开对话框的淡淡残影在计时器认定图像已准备好时还未完全消失。它的打开时间可能最多少算了约 53 ms，这样一来，PhotoCraft 的评级也可能是 B。导出 PNG 和保存分层 PSD 的计时从发出命令开始，到文件最后一次变化结束；不包括输入路径和五秒稳定性检查。我们在查看计时结果前亲自检查了每张成图，并验证了 PNG、PSD 预览和全部三个图层中的每个像素。我们还没有完成 Photoshop 的这组对比计时。"
     },
     "orig:photoshop:perf.limits": {
       "h": "98038099b289",
@@ -584,9 +656,21 @@
       "h": "005e74d618b4",
       "t": "公交车在 PhotoCraft 中被粗糙、重复的岩石纹理覆盖"
     },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
     "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
-      "h": "d0cc62867682",
-      "t": "我们还没有测试 Photoshop 的用时。预演时，我们无法确认 Photoshop 窗口是否位于最前面，因此还没有开始计时测试。"
+      "h": "aed4a2a5c83d",
+      "t": "我们还没有完成 Photoshop 的这组对比计时。"
     },
     "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",

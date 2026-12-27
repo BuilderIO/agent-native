@@ -489,8 +489,8 @@
       "t": "大家喜欢**在平板或浏览器上编程**，并让另一台电脑运行实际工作。也有不少人选择自行托管。"
     },
     "rev:code-server:rep:fb[0].miss": {
-      "h": "6cf6a5636809",
-      "t": "**VS Code 的完整扩展集。** 使用 iPad 的人还提到，切换标签页时会丢失键盘快捷键或断开连接。"
+      "h": "830c6d87f0d1",
+      "t": "**VS Code 的完整扩展集。**手机和 iPad 用户还提到，切换标签页时会遇到键盘问题或断开连接。"
     },
     "rev:code-server:rep:fb[0].q[0].text": {
       "h": "8bcdfe04abc5",
@@ -547,6 +547,10 @@
     "rev:code-server:rep:fb[1].q[2].source": {
       "h": "9fcfda51ebac",
       "t": "Hacker News，2024年4月"
+    },
+    "rev:code-server:note:open-source": {
+      "h": "f559a2c9264f",
+      "t": "VS Code (OSS) 基于 VS Code 的开源核心。你从 Microsoft 下载的应用会在此核心上添加专有部分。"
     },
     "rev:code-server:note:vscode-extensions": {
       "h": "b34a0b72c039",
