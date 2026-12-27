@@ -1062,7 +1062,9 @@ it("gives the 3-app phone feature column room so words like Suggestions stay int
   const featureHeader = view.container.querySelector("thead th");
   ok(featureHeader);
   expect(featureHeader.className).toContain("w-[clamp(34%,100%_-_222px,38%)]");
-  const appHeaders = Array.from(view.container.querySelectorAll("thead th")).slice(1);
+  const appHeaders = Array.from(
+    view.container.querySelectorAll("thead th"),
+  ).slice(1);
   expect(appHeaders).toHaveLength(3);
   for (const th of appHeaders) {
     expect(th.className).toContain("max-[420px]:text-[10px]");

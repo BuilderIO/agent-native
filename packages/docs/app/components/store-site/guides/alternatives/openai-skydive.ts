@@ -1,8 +1,6 @@
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
-// Draft: not registered yet, so the page isn't published.
-// Tested parts are empty. No grades, no quotes, no clips.
 export const openaiSkydiveAlternatives: AlternativesGuide = {
   slug: "openai-skydive",
   lead: "**Thinking of leaving Skydive because the weekly hours run out, or your plan does not include it?** Skydive works by voice inside ChatGPT on Mac and Windows. The free options here mostly ask you to bring your own model, or run one on your own computer.",
@@ -55,7 +53,9 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
         {
           q: "How do I stop it or take back control?",
           a: "OpenAI says you can stop with the on-screen stop button, the Escape key twice, or the same shortcut that starts it. Moving your mouse takes control at any time, because Skydive prioritizes your input over its own.",
-          sources: [["OpenAI, Meet Skydive", "https://openai.com/index/meet-skydive/"]],
+          sources: [
+            ["OpenAI, Meet Skydive", "https://openai.com/index/meet-skydive/"],
+          ],
         },
       ],
     },
@@ -82,21 +82,30 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
             q: "Do I need an API key for Freefall?",
             a: "Not to try it. The maker’s Demo model is scripted and offline, and a local model through Ollama needs no key. For real work you paste a key for the provider you pick, saved in your login Keychain, or use the ChatGPT-plan route through the Codex app you signed in with.",
             sources: [
-              ["Freefall README", "https://github.com/walidboulanouar/freefall"],
+              [
+                "Freefall README",
+                "https://github.com/walidboulanouar/freefall",
+              ],
             ],
           },
           {
             q: "What leaves my computer in Freefall?",
             a: "The maker says your whole screen while it runs, or one app’s windows in Private mode, your voice while you hold the talk shortcut or while Live is on, and the text of the app you are using, sent to the providers you picked. The maker says there is no telemetry and timing logs stay on your machine.",
             sources: [
-              ["Freefall README", "https://github.com/walidboulanouar/freefall"],
+              [
+                "Freefall README",
+                "https://github.com/walidboulanouar/freefall",
+              ],
             ],
           },
           {
             q: "Which computers does Freefall run on?",
             a: "The maker ships Mac (macOS 14 or later, Apple silicon only), and preview builds for Windows and Linux. Only download from the GitHub releases page, freefall.run or the maker’s installer in the README; the maker warns against look-alike sites using the Freefall name.",
             sources: [
-              ["Freefall README", "https://github.com/walidboulanouar/freefall"],
+              [
+                "Freefall README",
+                "https://github.com/walidboulanouar/freefall",
+              ],
             ],
           },
         ],
@@ -123,14 +132,20 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
             q: "Can Opensky run fully offline?",
             a: "Yes, in the maker’s private mode. On Mac or Windows you choose Keep it on this Mac or this PC in setup. Opensky downloads a 1.9 GB vision model once from Hugging Face and runs it with the included speech recognition, with no account, no API key and no charge after that.",
             sources: [
-              ["Opensky local mode docs", "https://github.com/saadkamal/opensky/blob/main/docs/local.md"],
+              [
+                "Opensky local mode docs",
+                "https://github.com/saadkamal/opensky/blob/main/docs/local.md",
+              ],
             ],
           },
           {
             q: "Who receives my screenshots and voice in Opensky?",
             a: "It depends on the route you pick, and the maker tables it in SECURITY.md. Built-in commands stay local. With ChatGPT through Codex, prompts and selected screenshots go to ChatGPT, and microphone audio stays on your computer while on-device transcription is on. With an API key, the provider you chose receives your text and current screenshot. With the private local model, nothing leaves.",
             sources: [
-              ["Opensky security and privacy", "https://github.com/saadkamal/opensky/blob/main/SECURITY.md"],
+              [
+                "Opensky security and privacy",
+                "https://github.com/saadkamal/opensky/blob/main/SECURITY.md",
+              ],
             ],
           },
           {
