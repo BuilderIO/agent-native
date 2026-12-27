@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "c75f5ea2709b",
-      "t": "Midjourneyなら、いくつかの言葉から新しいイラストを作れます。自分のコンピューターでシリーズ全体を作るには、すべての画像で**見た目を揃える方法**を考える必要があります。"
+      "h": "85cbabe54dd0",
+      "t": "Midjourneyを使わず、自分のパソコンで画像を生成する場合、**一連のイラストの見た目に統一感を持たせる**にはどうすればよいですか？"
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",
@@ -341,12 +341,12 @@
       "t": "Hacker News、2025年"
     },
     "alt:midjourney:app:comfyui.rev.q[4].text": {
-      "h": "947b8a139375",
-      "t": "嫌な面としては、ComfyUI は普通サイズの画面とトラックパッドでは本当に、本当に使いづらいです。"
+      "h": "a647514b3392",
+      "t": "9070（XT ではありません）を搭載したAMDのみのシステムを使っています。Comfy UI と何週間も格闘しています…"
     },
     "alt:midjourney:app:comfyui.rev.q[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
+      "h": "7067f92c033f",
+      "t": "Level1Techs、2025"
     },
     "alt:midjourney:app:comfyui.rev.qa[0].q": {
       "h": "e939cc15fe75",

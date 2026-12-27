@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "26f3d15255c4",
-      "t": "Google Calendar なら、すでに予定を共有できます。Thunderbird は、Google の予定をパソコンで表示できる無料のカレンダーアプリです。\n\n私たちは、同じカレンダーに対応する Agent-Native Calendar を作っています。**2つ目のアプリを開くと何ができるのか、Google Calendar だけで十分なのはどんなときでしょうか？**"
+      "h": "a80a46659d0d",
+      "t": "**2つ目のカレンダーアプリを使うと、Google カレンダーにはないどんなメリットがありますか？** Google カレンダーでは、他の人があなたとの予定を入れられます。Thunderbird は、Google の予定をパソコンで表示できる無料のカレンダーアプリです。私たちが開発する Agent-Native Calendar も、同じカレンダーに対応しています。"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",

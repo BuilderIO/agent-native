@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "ce9e6520a445",
-      "t": "Thunderbird は、複数のアカウントをまとめて使える無料のメール・カレンダーアプリです。MailCraft は、昔ながらの Outlook のフォルダー、閲覧ウィンドウ、リボンを再現します。\n\n**Thunderbird や MailCraft で、仕事用メールや古い Outlook のアーカイブを扱えますか？**"
+      "h": "53a5b4d4851f",
+      "t": "**Outlook からの乗り換えを検討していますか？Thunderbird や MailCraft で、仕事のメールや以前の Outlook のアーカイブを扱えるでしょうか？** Thunderbird は、複数のアカウントを同時に使える無料のメール・カレンダーアプリです。MailCraft は、従来の Outlook のフォルダー、閲覧ウィンドウ、リボンを再現しています。"
     },
     "alt:outlook:overview": {
       "h": "2dbf0662e33c",
@@ -617,8 +617,8 @@
       "t": "まだテストできません"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.s": {
-      "h": "ada522ea7df9",
-      "t": "Outlookの時間は計測していません。メールのテストでは、アカウントを使わず架空のメッセージを使用しました。"
+      "h": "a2a1a628d6db",
+      "t": "Outlook の計測は行っていません。メールのテストは Linux で実施しました。Microsoft のデスクトップ版 Outlook アプリは Windows と Mac 向けに提供されています。"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",
