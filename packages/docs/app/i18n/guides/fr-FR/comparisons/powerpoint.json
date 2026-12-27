@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "b73153c11997",
-      "t": "Votre prochaine présentation commence avec le fichier PowerPoint de l’an dernier. Avant de changer d’éditeur, vous devez savoir **quelles vidéos et animations continueront de fonctionner**."
+      "h": "967c7b2b3ad6",
+      "t": "Que deviennent **les vidéos et les animations de vos anciennes diapositives PowerPoint** lorsque vous faites votre prochaine présentation dans une autre application ?"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -261,8 +261,8 @@
       "t": "Open Slide a le plus de sens si vous travaillez déjà avec Claude Code ou Codex, et son côté IA a besoin de la version terminal, pas de celle que Get installe."
     },
     "alt:powerpoint:app:openslide.rev.good[0]": {
-      "h": "654b6e26317c",
-      "t": "**Vous pouvez remettre une liste de modifications à la fois.** La documentation d’Open Slide indique que dans la version terminal, vous épinglez des notes aux diapositives et votre agent les traite ensemble."
+      "h": "310e9975be2b",
+      "t": "**Vous pouvez transmettre une liste de modifications en une seule fois.** Dans la version en terminal, ajoutez des notes aux diapositives à modifier et votre agent pourra les traiter ensemble."
     },
     "alt:powerpoint:app:openslide.rev.good[1]": {
       "h": "eceb66cd1ff8",

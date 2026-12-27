@@ -5,8 +5,8 @@
       "t": "PhotoCraft im Test 2027: Kann es Photoshop ersetzen?"
     },
     "rev:photocraft:edition": {
-      "h": "cb4708307641",
-      "t": "Getestet im Dezember 2026 · PhotoCraft 0.24.6 (Web und Mac) · Frühe Alpha-Phase"
+      "h": "d32ce03a076a",
+      "t": "Geprüft im Dezember 2026 · Frühe Alpha-Version"
     },
     "rev:photocraft:intro": {
       "h": "35dab5d9de52",
@@ -29,12 +29,12 @@
       "t": "**Die Tastenkürzel für Pinsel und Verschieben sind dieselben wie in Photoshop, und jede Ebene liegt neben ihrer Maske.** Sie können mit der Bearbeitung beginnen, ohne die Grundlagen neu lernen zu müssen."
     },
     "rev:photocraft:result": {
-      "h": "12e0f4f0ae9c",
-      "t": "Über Get wird die Web-App installiert. Dort haben wir Photoshop-Vorlagen geprüft. Für das Poster, die Pinsel, Masken und Freisteller haben wir die Mac-App verwendet."
+      "h": "b33a2072188d",
+      "t": "Sie können ein Projekt schließen, später zurückkehren und auf derselben Maske weiter malen."
     },
     "rev:photocraft:snag": {
-      "h": "2833b129968a",
-      "t": "Wir konnten ein Projekt erneut öffnen und wieder auf derselben Maske malen. Eine deaktivierte Maske sah allerdings weiterhin aktiv aus, bis wir das Projekt erneut öffneten. Der Export war trotzdem korrekt."
+      "h": "b2a5e8c5de52",
+      "t": "Auf dem Mac sah eine deaktivierte Maske weiterhin aktiv aus, bis wir das Projekt erneut geöffnet haben. Das exportierte Bild war korrekt."
     },
     "rev:photocraft:proof": {
       "h": "e2f90bee2916",
@@ -45,8 +45,8 @@
       "t": "Funktionen"
     },
     "rev:photocraft:tradeoff": {
-      "h": "d63f18993049",
-      "t": "Kurven, Masken und Füllmethoden decken die alltägliche Farbbearbeitung ab. **Aufwendige Retuschen in Serie sind schwieriger umzusetzen**, weil Photoshop-Plug-ins nicht geladen werden und Aktionen bei einem nicht unterstützten Befehl abbrechen können."
+      "h": "46b07b247503",
+      "t": "**Prüfen Sie Ihre Retusche-Aktionen, bevor Sie wechseln.** Kurven, Masken und Mischmodi decken die alltägliche Farbbearbeitung ab. Photoshop-Plug-ins lassen sich jedoch nicht laden, und ein nicht unterstützter Befehl kann eine Aktion stoppen."
     },
     "rev:photocraft:takeaway": {
       "h": "786c1d2d26c5",
@@ -69,8 +69,8 @@
       "t": "**Ein Teammitglied kann einfachen Text weiterhin in Photoshop bearbeiten.** Der Name der Stadt, den wir auf einem Poster geändert hatten, ließ sich weiter bearbeiten, als wir die PSD-Datei zurückschickten."
     },
     "rev:photocraft:v.good[1]": {
-      "h": "0578f57ea4c4",
-      "t": "**PhotoCraft ist kostenlos und quelloffen. Sie brauchen kein Konto.** Die Entwickler bieten Versionen für Mac, Windows und Linux an und geben an, dass Sie offline arbeiten können."
+      "h": "6dadcd6877bc",
+      "t": "**PhotoCraft ist kostenlos und Open Source, ein Konto ist nicht erforderlich.** Sie können offline auf Mac, Windows und Linux arbeiten."
     },
     "rev:photocraft:v.bad[0]": {
       "h": "0a15607b97bf",
@@ -217,8 +217,8 @@
       "t": "Photoshop-Bild: Der Titel ist in dieser Datei ein Bild. Um den Wortlaut zu ändern, müssen Sie also die Schrift ersetzen."
     },
     "rev:photocraft:cred[0].text": {
-      "h": "27fc02f7fe23",
-      "t": "Die Clips zu Farbton und Helligkeit zeigen die Webversion von PhotoCraft."
+      "h": "f75cd37437c4",
+      "t": "Die Farbton- und Helligkeitsclips zeigen die hier verfügbare Version."
     },
     "rev:photocraft:compat.heading": {
       "h": "5142c9bd3efd",
@@ -353,8 +353,8 @@
       "t": "Der in PhotoCraft entfernte Stern"
     },
     "rev:photocraft:story:removing-objects.b[4].t[0]": {
-      "h": "54ff74c97711",
-      "t": "PhotoCraft hat kein eigenes Generative Fill. Sie können also keinen Prompt eingeben, um ein Objekt hinzuzufügen oder eine Szene zu erweitern. Die "
+      "h": "c69c1b3a9b02",
+      "t": "**PhotoCraft hat keine eigene Generative Fill-Funktion**, daher können Sie keinen Prompt eingeben, um ein Objekt hinzuzufügen oder eine Szene zu erweitern. "
     },
     "rev:photocraft:story:removing-objects.b[4].t[1]": {
       "h": "06471c99e112",
@@ -364,13 +364,13 @@
       "h": "ebc0c9edfa30",
       "t": " war im Dezember 2026 noch offen. "
     },
-    "rev:photocraft:story:removing-objects.b[4].t[3]": {
+    "rev:photocraft:story:removing-objects.b[5].t[0]": {
       "h": "cbccc3ad7aa2",
       "t": "OpenFill"
     },
-    "rev:photocraft:story:removing-objects.b[4].t[4]": {
+    "rev:photocraft:story:removing-objects.b[5].t[1]": {
       "h": "ea35374a3718",
-      "t": ", ein kostenloses Add-on in der Beta, soll beides auf einer neueren Grafikkarte oder einem Mac mit Apple-Chip können. Wir haben es nicht ausprobiert. In der Anleitung sind nur PhotoCraft-Versionen bis 0.23 aufgeführt."
+      "t": ", ein kostenloses Add-on in der Betaphase, gibt an, beides auf einer aktuellen Grafikkarte oder einem Mac mit Apple-Chip zu können. Wir haben es nicht ausprobiert, und in der Anleitung sind nur PhotoCraft-Versionen bis 0.23 aufgeführt."
     },
     "rev:photocraft:story:removing-objects.credit[0]": {
       "h": "94d6a11f3fd4",
@@ -541,8 +541,8 @@
       "t": "Typografievergleich ansehen"
     },
     "orig:photoshop:plans": {
-      "h": "873860921376",
-      "t": "Ein Wechsel des Programms **spart Ihnen nichts**, wenn Sie für Lightroom weiterhin den Adobe-Fotografie-Plan nutzen. Der US-Plan umfasst Photoshop und Lightroom für $19.99 im Monat, monatlich abgerechnet bei einer jährlichen Vertragsbindung.\n\nPreise geprüft im Dezember 2026."
+      "h": "203c94b75c74",
+      "t": "Adobes Photography-Abo umfasst Photoshop und Lightroom und kostet in den USA **$19.99 pro Monat**, monatlich abgerechnet bei einer jährlichen Vertragsbindung.\n\nWenn Sie das Abo wegen Lightroom behalten, sparen Sie durch den Wechsel des Bildbearbeitungsprogramms nichts. Preise geprüft im Dezember 2026."
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",

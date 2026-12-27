@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "779d648501ac",
-      "t": "Votre équipe peut passer des jours à peaufiner une présentation avant qu’un client ne la voie. Une fois le lien envoyé, vous voudrez peut-être savoir **quelles diapositives le client a réellement consultées**."
+      "h": "56b930cfa80d",
+      "t": "Si vous quittez Pitch, pouvez-vous quand même **envoyer un lien à un client et voir qui a ouvert la présentation** ?"
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -249,8 +249,8 @@
       "t": "**Votre jeu est à vous comme des fichiers.** La version terminal l’enregistre comme dossier, vous pouvez donc garder des brouillons antérieurs et publier celui que vous aimez sur votre propre site."
     },
     "alt:pitch:app:openslide.rev.good[1]": {
-      "h": "654b6e26317c",
-      "t": "**Vous pouvez remettre une liste de modifications à la fois.** La documentation d’Open Slide indique que dans la version terminal, vous épinglez des notes aux diapositives et votre agent les traite ensemble."
+      "h": "310e9975be2b",
+      "t": "**Vous pouvez transmettre plusieurs modifications à la fois.** Dans la version terminal, ajoutez des notes aux diapositives à modifier et votre agent pourra s’en occuper ensemble."
     },
     "alt:pitch:app:openslide.rev.good[2]": {
       "h": "e484e4972566",
@@ -309,8 +309,8 @@
       "t": "Puis-je garder l’aspect de ma marque dans Open Slide ?"
     },
     "alt:pitch:app:openslide.rev.qa[1].a": {
-      "h": "1ca0da03b250",
-      "t": "**Oui.** La documentation d’Open Slide indique que dans la version terminal, vous pouvez ajouter votre logo, choisir polices et couleurs pour tout le jeu, et enregistrer un thème que votre agent suivra la prochaine fois."
+      "h": "96174aef94ed",
+      "t": "**Enregistrez un thème pour votre prochaine présentation.** Dans la version terminal, vous pouvez ajouter votre logo et choisir les polices et les couleurs de toute la présentation. Votre agent pourra réutiliser ces choix la prochaine fois."
     },
     "alt:pitch:app:openslide.rev.qa[1].sources[0]": {
       "h": "2ac7aabe8add",

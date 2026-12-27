@@ -228,6 +228,42 @@
       "h": "25c23df5bcad",
       "t": "Imagens do Agent-Native Mail: mostradas com nossos mods Priority Inbox e Unanswered questions."
     },
+    "orig:gmail:plans": {
+      "h": "d1ad841e7c71",
+      "t": "O Gmail é grátis e oferece 15 GB de armazenamento, compartilhados com o Google Drive e o Google Fotos. 100 GB custam $1.99 por mês. Para trabalho, o Google Workspace começa em $7 por pessoa por mês, com cobrança anual. Preços dos EUA, verificados em dezembro de 2026."
+    },
+    "orig:gmail:guideLink": {
+      "h": "88db2fcfc664",
+      "t": "Veja alternativas gratuitas ao Gmail"
+    },
+    "orig:gmail:slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "Ilustração do Google mostrando a janela de composição do Gmail com uma mensagem sendo escrita"
+    },
+    "orig:gmail:ch[0].fit": {
+      "h": "edc5b7b278c2",
+      "t": "para uma nova caixa de entrada em um novo endereço"
+    },
+    "orig:gmail:ch[0].cmp": {
+      "h": "5fb15128907e",
+      "t": "Se quiser continuar usando seu endereço do Gmail, o Thunderbird e o Agent-Native Mail abrem sua caixa de entrada atual."
+    },
+    "orig:gmail:ch[0].free": {
+      "h": "16bea21c0e71",
+      "t": "O plano gratuito inclui um endereço e permite enviar até 150 mensagens por dia. O armazenamento começa em 500 MB e pode chegar a 1 GB se você concluir as etapas de configuração do Mail."
+    },
+    "orig:gmail:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezembro de 2026"
+    },
+    "orig:gmail:ch[0].src": {
+      "h": "37961931c4a7",
+      "t": "Detalhes dos planos do Proton"
+    },
+    "orig:gmail:ch[1].fit": {
+      "h": "66d8e1089bea",
+      "t": "para usar um serviço de e-mail pago sem anúncios"
+    },
     "cmp:gmail:takeaway": {
       "h": "929eba3e34fa",
       "t": "**Experimente o Thunderbird primeiro se você quer um aplicativo gratuito para desktop para sua conta do Gmail.** Ele funciona offline e reúne contas.\n\n**Experimente o Agent-Native Mail se você quer uma visualização web diferente da mesma caixa de entrada.** Continue no Gmail se você depende dos aplicativos dele no celular."
@@ -441,14 +477,6 @@
       "t": "Não cronometramos esses dois, porque não temos uma caixa de entrada de teste com e-mails suficientes para uma comparação justa."
     },
     "gr:alternatives/gmail:Gmail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
-    "gr:alternatives/gmail:Thunderbird:Performance.s": {
-      "h": "5e22f8c4f504",
-      "t": "Não cronometramos o Thunderbird, porque não temos uma caixa de entrada de teste com os mesmos e-mails em todos os apps."
-    },
-    "gr:alternatives/gmail:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
     },

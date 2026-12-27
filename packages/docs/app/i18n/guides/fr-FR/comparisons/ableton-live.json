@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:ableton-live:lead": {
-      "h": "d8969c578195",
-      "t": "Ableton Live vous permet d’essayer vos idées dans l’ordre que vous voulez, de les enregistrer et de les jouer sur scène. openDAW et Helio sont gratuits, mais chacun ne couvre qu’une partie de ces usages. **Quelles parties de votre musique pourriez-vous transférer, et lesquelles devraient rester ?**"
+      "h": "52e276982599",
+      "t": "Si vous quittez Ableton Live, **pourrez-vous garder vos plug-ins, vos prises de voix et votre façon de créer des morceaux à partir de clips ?** openDAW et Helio sont gratuits, et chacun a sa propre façon de composer de la musique."
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",
@@ -41,8 +41,8 @@
       "t": "**L’arrangement peut attendre que les parties cliquent.** Dans Session View, vous pouvez lancer une nouvelle ligne de basse pendant que les batteries continuent, et un groupe dit laisser l’ordre de la chanson jusqu’au mixage final."
     },
     "alt:ableton-live:orig.rev.good[1]": {
-      "h": "855da9163ea7",
-      "t": "**Le comping de prises est intégré.** Le guide d’éditions d’Ableton liste des outils pour assembler une voix ou une performance à partir de plusieurs enregistrements."
+      "h": "829312f92dd1",
+      "t": "**Le comping des prises est intégré.** Live propose des outils pour assembler une voix ou une performance à partir de plusieurs enregistrements."
     },
     "alt:ableton-live:orig.rev.good[2]": {
       "h": "2132bec2a810",
@@ -121,8 +121,8 @@
       "t": "openDAW est un studio de musique gratuit avec une timeline, une table de mixage, un lanceur de boucles et ses propres instruments. **Il convient aux personnes qui créent des rythmes et possèdent peu de plug-ins.**"
     },
     "alt:ableton-live:app:opendaw.unique": {
-      "h": "d934d0fe6a5c",
-      "t": "**Deux personnes peuvent travailler sur le même morceau.** Le manuel d’openDAW décrit des salles en direct où vous partagez un projet pendant que vous travaillez. Elles sont disponibles uniquement sur son site web, pas dans la version installée avec Get."
+      "h": "d4b831352e25",
+      "t": "**Deux personnes peuvent travailler sur le même morceau.** Dans une salle en direct, vous partagez un projet pendant que vous travaillez. Les salles en direct sont disponibles uniquement sur le site d’openDAW, et nous n’en avons pas essayé."
     },
     "alt:ableton-live:app:opendaw.good": {
       "h": "df5047cb6140",
@@ -141,8 +141,8 @@
       "t": "Un motif fictif de charley à huit notes dans openDAW Studio. Appuyer sur play déplace la tête de lecture sur la timeline et le piano roll pendant que le vu-mètre monte, puis la lecture s’arrête et revient à la mesure un."
     },
     "alt:ableton-live:app:opendaw.rev.intro": {
-      "h": "f470e7eea9f1",
-      "t": "openDAW est l’alternative gratuite la plus proche si vous lancez des clips dans Live et mixez sur une timeline. Utilisez son site web pour enregistrer ou travailler avec quelqu’un d’autre, car la version installée avec Get nécessite des outils de développement et ne propose ni l’un ni l’autre."
+      "h": "d1a8fba844c5",
+      "t": "openDAW est l’alternative gratuite la plus proche si vous lancez des clips dans Live et mixez sur une timeline. Utilisez son site si vous voulez enregistrer ou travailler avec quelqu’un, car l’édition que vous installez avec Get nécessite des outils de développement et ne propose ni l’un ni l’autre."
     },
     "alt:ableton-live:app:opendaw.rev.good[0]": {
       "h": "0939a5dad0d1",
@@ -157,8 +157,8 @@
       "t": "**Le tempo n’est pas verrouillé.** Son manuel couvre l’automation du tempo pour accélérer un refrain ou ralentir une fin."
     },
     "alt:ableton-live:app:opendaw.rev.bad[0]": {
-      "h": "3251019bff95",
-      "t": "**Vos morceaux ne vous suivent pas d’une version à l’autre.** Le site web et la version installée avec Get conservent des copies distinctes. Vous pouvez enregistrer un morceau dans un fichier .odb, mais nous n’avons pas vérifié s’il s’ouvre avec ses sons sur un autre Mac."
+      "h": "8f9400b39f7d",
+      "t": "**Vos morceaux ne vous suivent pas d’une édition à l’autre.** Le site et l’édition que vous installez avec Get conservent des copies séparées. Vous pouvez enregistrer un morceau sous forme de bundle .odb, mais nous n’avons pas vérifié s’il s’ouvre avec ses sons sur un autre Mac."
     },
     "alt:ableton-live:app:opendaw.rev.bad[1]": {
       "h": "6ca4a262b68d",
@@ -209,8 +209,8 @@
       "t": "openDAW fonctionne-t-il sur un téléphone ?"
     },
     "alt:ableton-live:app:opendaw.rev.qa[1].a": {
-      "h": "56d9dac558a3",
-      "t": "**Non, il vous faudra un ordinateur.** L’avertissement téléphone dans le code d’openDAW indique que le studio a besoin d’un plus grand écran."
+      "h": "9ebefa08559e",
+      "t": "**Non, il vous faut un ordinateur.** openDAW nécessite un écran plus grand que celui d’un téléphone."
     },
     "alt:ableton-live:app:opendaw.rev.qa[1].sources[0]": {
       "h": "353c182273c2",
@@ -245,8 +245,8 @@
       "t": "Helio est un sketchpad MIDI concentré pour écrire mélodies et accords, pas un studio d’enregistrement complet."
     },
     "alt:ableton-live:app:helio.rev.good[0]": {
-      "h": "89d1f24757a2",
-      "t": "**Essayer un refrain risqué est indolore.** Sa documentation décrit un historique de versions intégré, vous pouvez donc enregistrer une section, essayer une autre fin et revenir si la première était meilleure."
+      "h": "f8a27874a276",
+      "t": "**Essayer un refrain risqué se fait sans difficulté.** Helio conserve l’historique des versions dans le projet. Vous pouvez donc enregistrer une section, essayer une autre fin et revenir en arrière si la première était meilleure."
     },
     "alt:ableton-live:app:helio.rev.good[1]": {
       "h": "48b74a6998f9",
@@ -329,8 +329,8 @@
       "t": "Mes chansons se synchroniseront-elles entre Helio sur mon téléphone et mon ordinateur ?"
     },
     "alt:ableton-live:app:helio.rev.qa[1].a": {
-      "h": "a09739ca940f",
-      "t": "**Transférez le fichier vous-même.** Le guide de Helio explique comment travailler hors ligne.\n\nSi vous voulez seulement retrouver les notes sur l’autre appareil, vous pouvez les exporter au format MIDI."
+      "h": "80413f2905b9",
+      "t": "**Transférez le fichier vous-même.** Helio fonctionne hors ligne.\n\nSi vous voulez seulement retrouver les notes sur l’autre appareil, vous pouvez les exporter au format MIDI."
     },
     "alt:ableton-live:app:helio.rev.qa[1].sources[0]": {
       "h": "6e44f5946d6f",
@@ -661,8 +661,8 @@
       "t": "Puis-je enregistrer des voix dans openDAW ou Helio ?"
     },
     "cmp:ableton-live:qa[4][1]": {
-      "h": "9f33b225242f",
-      "t": "**Sur le site web d’openDAW, oui. Dans Helio, non.**\n\nLe site web d’openDAW conserve chaque prise sur sa propre piste, mais la version installée avec Get ne peut pas enregistrer.\n\nHelio fonctionne avec des notes, pas avec des enregistrements."
+      "h": "8bbdbb77cb58",
+      "t": "**Sur le site d’openDAW, oui. Dans Helio, non.**\n\nLe site d’openDAW conserve chaque prise sur sa propre piste, mais l’édition que vous installez avec Get ne peut pas enregistrer.\n\nHelio fonctionne avec des notes, pas avec des enregistrements."
     },
     "cmp:ableton-live:qa[4][2]": {
       "h": "e6e02cb6eae6",

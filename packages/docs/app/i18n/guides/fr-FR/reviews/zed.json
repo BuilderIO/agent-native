@@ -37,8 +37,8 @@
       "t": "Fonctionnalités : Zed peut-il remplacer VS Code ?"
     },
     "rev:zed:tradeoff": {
-      "h": "afa9629a789c",
-      "t": "**Zed couvre les besoins courants en édition, Git et débogage, mais VS Code va plus loin pour certains projets.** VS Code peut ouvrir un projet dans un conteneur, par exemple, tandis que la prise en charge de cette fonctionnalité par Zed est encore en cours de développement. Le guide de Zed explique comment exécuter des agents sur votre ordinateur ou sur un ordinateur auquel vous vous connectez. Zed dispose de son propre catalogue d’extensions : prévoyez donc de recréer une partie de votre configuration VS Code ou Cursor."
+      "h": "d995ec0bef7a",
+      "t": "**Zed couvre les besoins courants en édition, Git et débogage, mais VS Code va plus loin pour certains projets.** VS Code peut ouvrir un projet dans un conteneur, tandis que la prise en charge de cette fonction par Zed est encore en développement. Zed indique que vous pouvez exécuter des agents sur votre ordinateur ou sur un ordinateur auquel vous vous connectez."
     },
     "rev:zed:takeaway": {
       "h": "93970d015969",
@@ -61,8 +61,8 @@
       "t": "**Vous pouvez commencer à déboguer sans extension.** Zed répertorie des débogueurs intégrés pour huit langages, dont Python et TypeScript."
     },
     "rev:zed:v.good[1]": {
-      "h": "427e4bb0602a",
-      "t": "**Vous choisissez l’IA, ou n’en utilisez aucune.** Le guide de Zed cite Claude, Codex, Copilot et OpenCode comme agents externes. Un réglage permet de masquer les outils d’IA."
+      "h": "f56ba069ec30",
+      "t": "**Vous choisissez l’IA, ou vous n’en utilisez aucune.** Zed cite Claude, Codex, Copilot et OpenCode comme agents externes auxquels vous pouvez vous connecter. Un réglage permet de masquer les outils d’IA."
     },
     "rev:zed:v.good[2]": {
       "h": "01af526deaf7",
@@ -73,8 +73,8 @@
       "t": "**Vérifiez vos extensions avant de changer.** Les options d’extension documentées par Zed ne comprennent pas de panneaux personnalisés, comme un explorateur de base de données."
     },
     "rev:zed:v.bad[1]": {
-      "h": "bfcda215f33c",
-      "t": "**Il n’y a pas d’éditeur complet de notebooks.** Le guide de Zed explique comment exécuter des cellules de code dans un fichier ordinaire. VS Code ouvre les notebooks Jupyter avec une extension gratuite."
+      "h": "b8be6abd29b5",
+      "t": "**Il n’y a pas d’éditeur complet pour les notebooks.** Zed indique qu’il peut exécuter des cellules de code dans un fichier ordinaire et afficher les résultats. VS Code ouvre les notebooks Jupyter avec une extension gratuite."
     },
     "rev:zed:v.bad[2]": {
       "h": "2566590df3db",
@@ -105,8 +105,8 @@
       "t": "Votre configuration VS Code fonctionne-t-elle dans Zed ?"
     },
     "rev:zed:compat.body": {
-      "h": "447e90db0f35",
-      "t": "Avec le réglage par défaut, Zed laisse exactement un saut de ligne final lors de l’enregistrement. Un fichier gagne donc au maximum un seul saut de ligne à la fin. Cette vérification n’entre pas dans la note.\n\n**Recherchez dans le catalogue de Zed les extensions dont vous dépendez avant de changer d’éditeur.** Essayez aussi votre formateur de code et votre débogueur sur un vrai projet."
+      "h": "073aeac9bcbd",
+      "t": "**Avant de changer d’outil, cherchez dans le catalogue de Zed les extensions dont vous dépendez.** Testez aussi votre formateur de code et votre débogueur sur un vrai projet."
     },
     "rev:zed:compat.evidence": {
       "h": "033267ecf12b",
@@ -117,8 +117,8 @@
       "t": "Ce que vous conservez"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "e728ae4e67ec",
-      "t": "Vos fichiers de projet restent utilisables dans Zed. Les modifications faites dans Zed correspondaient presque exactement aux originaux ; un fichier a gagné un saut de ligne final."
+      "h": "2d1f2baff257",
+      "t": "**Vos fichiers de projet restent utilisables dans Zed.** Les modifications correspondaient presque exactement aux originaux ; un fichier a gagné un retour à la ligne final."
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,8 +133,8 @@
       "t": "Importation documentée"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "5d1d230abd33",
-      "t": "Le guide de Zed indique que vous pouvez importer ces réglages et utiliser les raccourcis standard de VS Code. Zed lit aussi les configurations de débogage enregistrées dans votre projet."
+      "h": "4f432f970eb6",
+      "t": "**Zed indique que vous pouvez importer ces réglages et utiliser les raccourcis standard de VS Code.** Zed lit aussi les configurations de débogage enregistrées dans votre projet."
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",
@@ -157,8 +157,8 @@
       "t": "Zed peut-il utiliser l’IA pour laquelle vous payez déjà ?"
     },
     "rev:zed:story:agents.b[0].t[0]": {
-      "h": "75759b04644d",
-      "t": "Le guide de Zed indique que Claude, Codex, Copilot et OpenCode peuvent être connectés sans frais de connexion supplémentaires facturés par Zed. La connexion et la facturation sont gérées par votre fournisseur."
+      "h": "d6c31b22b1e6",
+      "t": "**Selon Zed, vous pouvez vous connecter à Claude, Codex, Copilot ou OpenCode.** Votre fournisseur gère la connexion et la facturation, et Zed ne facture pas de frais supplémentaires pour la connexion."
     },
     "rev:zed:story:agents.b[1].t[0]": {
       "h": "b953e8721acf",
@@ -421,8 +421,8 @@
       "t": "Zed prend-il en charge mon langage de programmation ?"
     },
     "rev:zed:qa[3][1]": {
-      "h": "e5d71d47881d",
-      "t": "**Consultez le guide du langage correspondant à votre projet.** Zed cite Python, JavaScript, Go, Rust et C++ parmi les langages pris en charge d’emblée. Les autres langages nécessitent une extension."
+      "h": "d8a3c9b5f330",
+      "t": "**Vérifiez d’abord les langages pris en charge par Zed.** Zed cite Python, JavaScript, Go, Rust et C++ parmi les langages pris en charge d’emblée. Les autres langages nécessitent une extension."
     },
     "rev:zed:qa[3][2]": {
       "h": "d1ade182444f",
@@ -629,8 +629,8 @@
       "t": "Dans les deux éditeurs, vous pouvez conserver une modification d’un agent et supprimer les autres."
     },
     "rev:zed:note:agents": {
-      "h": "9b5be81a6ef1",
-      "t": "Claude Code et Codex fonctionnent dans les deux éditeurs."
+      "h": "2c843abd4143",
+      "t": "Les deux éditeurs citent Claude Code et Codex."
     },
     "rev:zed:note:parallel": {
       "h": "c33376d0d134",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "9f9aad7be804",
-      "t": "**Escolha o Ente Photos para fazer backups criptografados das fotos da família** sem gerenciar um servidor, ou o Immich se quiser armazenar os originais nos seus próprios discos. Os dois aplicativos completos oferecem cronologias, álbuns e grupos de rostos familiares."
+      "h": "cc8c3d87aee8",
+      "t": "Tirar anos de fotos de família do Google Photos é só o primeiro passo. **Quem vai manter os backups em dia**, e todo mundo ainda vai conseguir encontrar aquela foto favorita?"
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -173,8 +173,8 @@
       "t": "O Ente Photos chega mais perto da sensação sem esforço do Google Photos, porque **o Ente pode hospedar sua biblioteca para você e mantê-la criptografada.**"
     },
     "alt:google-photos:app:ente.rev.good[0]": {
-      "h": "e9116f34eea3",
-      "t": "**Escolha quais álbuns incluir no backup.** O Ente diz que envia os originais em segundo plano, mas os envios podem ser inconsistentes em iPhones e alguns celulares Android."
+      "h": "d9b904f76735",
+      "t": "**Escolha quais álbuns quer salvar em backup.** O Ente envia os originais em segundo plano, mas os envios podem ser inconsistentes em iPhones e alguns celulares Android."
     },
     "alt:google-photos:app:ente.rev.good[1]": {
       "h": "9494b78185d1",
@@ -273,16 +273,16 @@
       "t": "O Immich dá a você as comodidades do Google Photos em um disco que você controla, mas **você vira a pessoa que mantém o servidor rodando.**"
     },
     "alt:google-photos:app:immich.rev.good[0]": {
-      "h": "45d0f1a26158",
-      "t": "**Encontrar fotos parece familiar.** Os guias do Immich descrevem buscas por rosto ou assunto e a navegação pelo mapa, embora uma pessoa continue usando o Google Fotos para editar."
+      "h": "42b9948fe314",
+      "t": "**No seu próprio servidor, você pode pesquisar por rosto ou assunto.** Também pode explorar um mapa das suas fotos. Um usuário ainda mantém o Google Photos para editar."
     },
     "alt:google-photos:app:immich.rev.good[1]": {
       "h": "15bd0c845828",
       "t": "**Você não paga uma mensalidade de armazenamento pelos seus próprios discos.** Reserve dinheiro para um computador, eletricidade e uma segunda cópia da biblioteca."
     },
     "alt:google-photos:app:immich.rev.good[2]": {
-      "h": "c17ed9a3cecc",
-      "t": "**Amigos podem adicionar fotos sem participar.** O guia de compartilhamento do Immich diz que você pode ativar uploads de convidados para um link de álbum."
+      "h": "8fbf279a9b75",
+      "t": "**Amigos podem adicionar fotos ao seu servidor sem entrar nele.** Ative os envios de convidados para um link de álbum."
     },
     "alt:google-photos:app:immich.rev.bad[0]": {
       "h": "ea3fd8ec3867",
@@ -313,12 +313,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:google-photos:app:immich.rev.q[2].text": {
-      "h": "4ec8e24315bc",
-      "t": "Quando mudei para o Immich pela primeira vez os apps para celular eram meio travados, mas recentemente eles os melhoraram e agora estão ótimos."
+      "h": "2ecad0b52cb8",
+      "t": "O app nativo do Immich está sincronizando minhas fotos sem nenhum problema."
     },
     "alt:google-photos:app:immich.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
     },
     "alt:google-photos:app:immich.rev.q[3].text": {
       "h": "8f77a922b5d1",
@@ -421,8 +421,8 @@
       "t": "Álbuns vivem em seu banco de dados"
     },
     "alt:google-photos:compat.table.row[0].c[2]": {
-      "h": "8e35fa871013",
-      "t": "O immich-go é uma ferramenta separada da comunidade que lê os arquivos de detalhes ao lado das suas fotos. Faça backup do banco de dados junto com as fotos."
+      "h": "afa6fc8f0819",
+      "t": "immich-go é uma ferramenta comunitária separada que lê os arquivos de detalhes ao lado das suas fotos. **Faça backup do banco de dados junto com as fotos**."
     },
     "alt:google-photos:compat.table.row[1].c[0]": {
       "h": "e73e62123f59",
@@ -440,13 +440,49 @@
       "h": "351cb7e54b99",
       "t": "Fotos do Immich: Library of Congress"
     },
+    "orig:google-photos:plans": {
+      "h": "611a4c5f65d0",
+      "t": "O Google oferece **15 GB grátis**, compartilhados com o Gmail e o Drive.\n\nNos EUA, 100 GB custam $1.99 por mês e 5 TB custam $19.99. Verificado em dezembro de 2026."
+    },
+    "orig:google-photos:guideLink": {
+      "h": "28c8b507fe05",
+      "t": "Compare a alternativa gratuita ao Google Photos"
+    },
+    "orig:google-photos:win.alt": {
+      "h": "edff80f58fc6",
+      "t": "Tela inicial do Google Photos em um celular, com as lembranças acima das fotos recentes"
+    },
+    "orig:google-photos:slides[0].alt": {
+      "h": "edff80f58fc6",
+      "t": "Tela inicial do Google Photos em um celular, com as lembranças acima das fotos recentes"
+    },
+    "orig:google-photos:slides[1].alt": {
+      "h": "326060a33b96",
+      "t": "Página Documentos no Google Photos, com grupos para recibos, notas e receitas"
+    },
+    "orig:google-photos:st:immich-share-an-album.heading": {
+      "h": "10c01521622e",
+      "t": "Parentes podem adicionar fotos sem uma conta?"
+    },
+    "orig:google-photos:st:immich-share-an-album.body": {
+      "h": "2a656ff65d1a",
+      "t": "O guia do Immich diz que você pode permitir que convidados enviem fotos por um link compartilhado. **Os envios de convidados vêm desativados, e todos precisam ter uma forma de acessar seu servidor.** Você pode proteger o link com uma senha e definir uma data de validade. A edição Agent-Native não está configurada para permitir conexões de outros dispositivos, então os parentes não podem usar o serviço dessa forma."
+    },
+    "orig:google-photos:st:immich-share-an-album.img[0].alt": {
+      "h": "0f4e12f4f790",
+      "t": "Álbum compartilhado do Immich com uma seta apontando para o botão Compartilhar na parte superior"
+    },
+    "orig:google-photos:st:immich-share-an-album.credit[0]": {
+      "h": "9412e72e0be9",
+      "t": "Immich"
+    },
     "cmp:google-photos:gridIntro": {
-      "h": "2acb5cd3d2b1",
-      "t": "**Pesquisar um rosto ou uma frase como “carro vermelho” depende da edição.** Os dois recursos ficam desligados na versão do Agent-Native do Immich. O Ente Photos oferece os dois em seus apps para celular e desktop depois que o reconhecimento é ativado, e o Google Photos não oferece agrupamento de rostos em todas as regiões."
+      "h": "6d42e593c7bb",
+      "t": "**A pesquisa por rosto ou assunto depende do aplicativo que você instalar.** A versão do Immich usada aqui desativa a pesquisa por rosto e permite pesquisas como “carro vermelho”.\n\nO Ente Photos oferece os dois recursos nos aplicativos para celular e desktop depois que você ativa o reconhecimento. O Google Photos não oferece agrupamento por rosto em todas as regiões."
     },
     "cmp:google-photos:takeaway": {
-      "h": "91e34835e1e3",
-      "t": "Continue com o Google Fotos se quiser backups automáticos sem manter um servidor. Se sua família depende de você e você não quer ser a pessoa que resolve problemas à noite, alguns dólares por mês são um preço justo.\n\nEscolha o Ente Photos se quiser fazer backup do celular sem executar um servidor desde o primeiro dia. O plano hospedado começa com 10 GB grátis, e você pode migrar para seu próprio servidor depois. Escolha o Immich se tiver muitas fotos e se sentir à vontade com computadores. Bibliotecas grandes, muitos vídeos ou o desejo de manter suas lembranças sob seu controle são motivos para escolher essa opção. Planeje ter uma segunda cópia em outro lugar desde o primeiro dia.\n\n**Use o Google Fotos junto com um deles por um tempo.** Deixe que o aplicativo que você mais abre ajude a decidir."
+      "h": "cbf76ece46f2",
+      "t": "**Continue usando o Google Photos para fazer backups automáticos das fotos da família** se você não se importar em pagar pelo armazenamento e quiser que outra pessoa cuide do serviço.\n\nEscolha o Ente Photos para ter backups criptografados sem administrar um servidor. O plano hospedado começa com 10 GB grátis, e você pode migrar para seu próprio servidor depois.\n\nEscolha o Immich para guardar uma grande biblioteca de fotos e vídeos nos seus próprios discos. Planeje manter uma segunda cópia em outro lugar desde o primeiro dia.\n\nOs dois aplicativos completos oferecem cronologias, álbuns e grupos de rostos conhecidos. Use sua opção junto com o Google Photos por alguns meses antes de decidir."
     },
     "cmp:google-photos:method": {
       "h": "d6f027bd6f41",
@@ -533,12 +569,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:google-photos:fb[0].q[1].text": {
-      "h": "649b447d7238",
-      "t": "no google photos eu consigo rolar de volta até 2007, quando minha coleção de fotos digitais começou"
+      "h": "1277ecd302b4",
+      "t": "Sincronizo minhas fotos com o Apple Photos e o Google Photos há anos. O Google tem uma busca melhor, mas cada um tem seus pontos fortes."
     },
     "cmp:google-photos:fb[0].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "d0e8975662cc",
+      "t": "Mac Power Users, 2023"
     },
     "cmp:google-photos:fb[0].q[2].text": {
       "h": "1c4974099ff5",
@@ -565,12 +601,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-photos:fb[1].q[1].text": {
-      "h": "4ec8e24315bc",
-      "t": "Quando mudei para o Immich pela primeira vez os apps para celular eram meio travados, mas recentemente eles os melhoraram e agora estão ótimos."
+      "h": "2ecad0b52cb8",
+      "t": "O app nativo do Immich está sincronizando minhas fotos sem nenhum problema."
     },
     "cmp:google-photos:fb[1].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
     },
     "cmp:google-photos:fb[1].q[2].text": {
       "h": "f6584e73ecb6",
@@ -697,8 +733,8 @@
       "t": "Não testado"
     },
     "gr:alternatives/google-photos:Immich:Performance.s": {
-      "h": "32ffbabfc537",
-      "t": "Em nosso teste, o Immich enviou todas as 520 fotos, mas o álbum exibiu erros até recarregarmos a página depois que o Immich terminou de criar as miniaturas. Não conseguimos comparar as velocidades de envio porque o servidor auto-hospedado do Ente não aceitou o lote inteiro."
+      "h": "d3cc1a521557",
+      "t": "Em um teste com 300 fotos, o Immich e o Ente recarregaram a biblioteca em menos de um segundo. Foi rápido demais para uma comparação justa, então tivemos apenas dois dos três resultados necessários para dar uma nota de velocidade."
     },
     "gr:alternatives/google-photos:Immich:Performance.st": {
       "h": "f83d298e6751",
@@ -713,8 +749,8 @@
       "t": "Não testado"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.s": {
-      "h": "932f2fd1ce72",
-      "t": "Em um teste sem limite de tempo, um servidor auto-hospedado do Ente com o limite de requisições padrão aceitou 400 das 520 fotos em um lote. Recusou as outras 120 por excesso de solicitações. O código do aplicativo web marca esses envios como falhos e só tenta enviá-los de novo quando solicitado. Não conseguimos comparar as velocidades de envio com o Immich."
+      "h": "2e58365efe0c",
+      "t": "Um servidor Ente auto-hospedado com o limite de solicitações padrão aceitou apenas 400 das 520 fotos em um lote, então fizemos o teste com 300. Nesse tamanho, o Ente e o Immich recarregaram a biblioteca em menos de um segundo. Foi rápido demais para uma comparação justa, então tivemos apenas dois dos três resultados necessários para dar uma nota de velocidade."
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.st": {
       "h": "f83d298e6751",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "914d43079785",
-      "t": "Wenn Sie Cursor verlassen, **können Sie Ihren Coding-Agenten und die Tastenkürzel behalten, die Sie täglich verwenden?** Wir haben Cursor, jetzt Grok Build genannt, mit zwei kostenlosen Open-Source-Editoren verglichen: VS Code (OSS) und Zed."
+      "h": "3bb459f5c5c2",
+      "t": "Wenn Sie Cursor verlassen, **können Sie Ihren Coding-Agenten und die Shortcuts, die Sie täglich verwenden, behalten?** VS Code (OSS) und Zed sind hier die kostenlosen Editoren. Ihre Erweiterungen und Einstellungen müssten in einem davon funktionieren."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",
@@ -401,8 +401,8 @@
       "t": "VS Code-Erweiterungen laufen nicht"
     },
     "alt:cursor:compat.table.row[1].c[2]": {
-      "h": "361ae7465fb0",
-      "t": "Zeds Katalog ist sein eigener, und Erweiterungen können keine eigenen Panels hinzufügen. Manche VS Code-Erweiterungen lassen sich dafür also gar nicht nachbauen."
+      "h": "73285fd54fb9",
+      "t": "Zed hat einen eigenen Katalog, und Erweiterungen können keine benutzerdefinierten Panels hinzufügen. Daher **lassen sich manche VS-Code-Erweiterungen überhaupt nicht für Zed nachbilden**."
     },
     "orig:cursor:plans": {
       "h": "40f902672f8b",

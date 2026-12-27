@@ -25,8 +25,8 @@
       "t": "Wie teile ich einen Ordner?"
     },
     "rev:syncthing:body": {
-      "h": "9765a41cdcfb",
-      "t": "**Beginnen Sie mit den beiden Computern, die Sie verbinden möchten.** Laut der Einrichtungsanleitung von Syncthing fügen Sie die Geräte-ID des Laptops auf dem Desktop und die ID des Desktops auf dem Laptop hinzu.\n\nGeben Sie einen Ordner auf einem Computer frei, nehmen Sie ihn dann auf dem anderen an und wählen Sie aus, wo Sie ihn speichern möchten.\n\nDropbox ist einfacher, wenn eine Datei einen Kunden erreichen soll. Auf einem Mac können Sie im Finder einen Link kopieren, den der Kunde dann im Browser öffnen kann."
+      "h": "d82b4fb1afb4",
+      "t": "**Beginnen Sie mit den beiden Computern, die Sie verbinden möchten.** Fügen Sie auf jedem Computer die Geräte-ID des anderen hinzu, geben Sie einen Ordner auf einem Computer frei und nehmen Sie ihn auf dem anderen an. Wählen Sie dann aus, wo Sie ihn speichern möchten.\n\nDropbox ist einfacher, wenn eine Datei einen Kunden erreichen soll. Auf einem Mac können Sie im Finder einen Link kopieren, den der Kunde im Browser öffnen kann."
     },
     "rev:syncthing:result": {
       "h": "a1cc10315503",
@@ -41,8 +41,8 @@
       "t": "Funktionen"
     },
     "rev:syncthing:tradeoff": {
-      "h": "9fd5f3621de7",
-      "t": "Dropbox sagt, dass eine Online-Kopie bereitsteht, auf die Sie von einem anderen Computer aus zugreifen können. **Bei Syncthing entscheiden Sie, welche Geräte welchen Ordner speichern** und Änderungen zurücksenden können. Sie erhalten keinen Link, den Sie an andere senden können. Wenn alle Computer ausgeschaltet sind, wartet keine Online-Kopie auf Sie."
+      "h": "ea5133fb198f",
+      "t": "**Mit Syncthing legen Sie fest, auf welchen Geräten jeder Ordner gespeichert wird** und welche Geräte Änderungen zurücksenden dürfen. Wenn alle Computer ausgeschaltet sind, gibt es keine Online-Kopie, und Sie können auch keinen Link an andere senden."
     },
     "rev:syncthing:takeaway": {
       "h": "fe1b3b04cb18",
@@ -57,8 +57,8 @@
       "t": "**Syncthing eignet sich gut, wenn Sie Dropbox hauptsächlich nutzen, um Dateien zwischen Ihren eigenen Computern zu übertragen.** Behalten Sie Dropbox, wenn Kunden einen Link im Browser öffnen sollen oder Sie auf Ihre Dateien zugreifen möchten, wenn Ihre Computer ausgeschaltet sind."
     },
     "rev:syncthing:v.good[0]": {
-      "h": "217c43ec85bf",
-      "t": "**Ihre Dateien bleiben lokal.** In den FAQ von Syncthing wird erklärt, wie jedes Gerät eine eigene Kopie behält. Sie können Dateien offline bearbeiten und später synchronisieren."
+      "h": "c803e199c7c8",
+      "t": "**Ihre Dateien bleiben lokal.** Jedes Gerät speichert eine eigene Kopie. Sie können Dateien offline bearbeiten und später synchronisieren."
     },
     "rev:syncthing:v.good[1]": {
       "h": "177d6f42a3b1",
@@ -69,8 +69,8 @@
       "t": "**Ein Heimserver kann die aktuelle Kopie bereithalten.** Ein Nutzer beschrieb die Synchronisierung über einen zentralen Computer, der die Dateien auch sichert."
     },
     "rev:syncthing:v.good[3]": {
-      "h": "ddb8c3f3d514",
-      "t": "**Sie bestimmen, welche Änderungen übertragen werden.** Laut Syncthing können Sie einen Ordner so einstellen, dass er Änderungen empfängt, aber keine zurücksendet."
+      "h": "d75968137976",
+      "t": "**Sie entscheiden, welche Änderungen übertragen werden.** Sie können einen Ordner so einstellen, dass er Änderungen empfängt, aber keine zurücksendet."
     },
     "rev:syncthing:v.bad[0]": {
       "h": "ed917a53064d",
@@ -193,8 +193,8 @@
       "t": "Was Sie mitnehmen"
     },
     "rev:syncthing:compat.table.takeaway": {
-      "h": "f43bbae59362",
-      "t": "Kopieren Sie einen Ordner aus Dropbox und testen Sie Syncthing eine Woche lang, bevor Sie etwas kündigen."
+      "h": "f718778a9e38",
+      "t": "**Kopieren Sie einen Ordner aus Dropbox heraus und probieren Sie Syncthing eine Woche lang aus,** bevor Sie etwas kündigen."
     },
     "rev:syncthing:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -225,24 +225,24 @@
       "t": "Blieb auf der anderen Kopie aus"
     },
     "rev:syncthing:compat.table.row[2].c[1]": {
-      "h": "97fbc36aea9b",
-      "t": "Ein Ordner mit Nur-Empfang kann Änderungen aufnehmen, ohne lokale Änderungen zurückzusenden. In unserem Test auf einem Mac war ein neuer Entwurf auch nach elf Sekunden noch nicht auf der anderen Kopie vorhanden."
+      "h": "5e3739c164ff",
+      "t": "Ein Ordner mit Nur-Empfangen kann Änderungen übernehmen, ohne lokale Bearbeitungen zurückzusenden. **Ein neuer Entwurf, der auf einem Mac hinzugefügt wurde, fehlte elf Sekunden später auf demselben Mac noch in der anderen Kopie.**"
     },
     "rev:syncthing:compat.table.row[3].c[0]": {
       "h": "8f39e7d7882e",
       "t": "Die Versionierung muss vorher aktiviert sein"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "ad777f28eb21",
-      "t": "Aktivieren Sie die Versionierung für jeden Ordner auf dem empfangenden Gerät. Die eigenen Löschungen werden dadurch nicht gespeichert.\n\nSyncthing führte eine ältere Kopie der von uns gelöschten JPEG-Datei auf, aber wir haben nicht versucht, sie wiederherzustellen."
+      "h": "7a55a8a0e794",
+      "t": "Aktivieren Sie die Versionsverwaltung für jeden Ordner auf dem empfangenden Gerät. Eigene Löschungen werden dadurch nicht gesichert.\n\nSyncthing zeigte eine ältere Kopie der gelöschten JPEG-Datei an. **Wir haben nicht versucht, sie wiederherzustellen.**"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",
       "t": "Kann es mithalten, wenn mein Laptop im Ruhezustand ist?"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[0].t[0]": {
-      "h": "261b775492d2",
-      "t": "Bei zwei Computern **müssen beide gleichzeitig online sein**. Wenn Sie ein Foto auf Ihrem Desktop bearbeiten, während Ihr Laptop im Ruhezustand ist, lassen Sie den Desktop eingeschaltet, bis der Laptop das Foto empfangen kann."
+      "h": "d96663e0f3c7",
+      "t": "**Beide Computer müssen gleichzeitig online sein.** Wenn Sie ein Foto auf Ihrem Desktop bearbeiten, während Ihr Laptop im Ruhezustand ist, lassen Sie den Desktop eingeschaltet, bis der Laptop das Foto empfangen kann."
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].alt": {
       "h": "23cef250380d",
@@ -269,20 +269,20 @@
       "t": "**Syncthing eignet sich kaum dazu, gemeinsam an einem Dokument zu arbeiten.** Sie können beide eine Datei bearbeiten, müssen die Änderungen aber möglicherweise selbst zusammenführen."
     },
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[1].t[0]": {
-      "h": "3e4e4afcb1e6",
-      "t": "Laut der Syncthing-Dokumentation bleiben beide Kopien erhalten, wenn sie vor der Synchronisierung geändert werden. **Suchen Sie in einem der Dateinamen nach „sync-conflict“** und vergleichen Sie die Datei mit der anderen Kopie."
+      "h": "15c863350f72",
+      "t": "**Wenn sich beide Kopien vor der Synchronisierung ändern, bleiben beide erhalten.** Suchen Sie in einem der Dateinamen nach „sync-conflict“ und vergleichen Sie die Datei mit der anderen Kopie."
     },
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[2].t[0]": {
-      "h": "c3e423ac87dd",
-      "t": "Ein Obsidian-Nutzer berichtet, dass er widersprüchliche Notizen von Hand sortiert. Auch in den Dropbox-Hilfeseiten wird beschrieben, wie beim Bearbeiten im Offline-Modus eine Konfliktkopie entstehen kann."
+      "h": "49256621b149",
+      "t": "Ein Obsidian-Nutzer beschreibt, wie er widersprüchliche Notizen von Hand sortiert hat. Dropbox beschreibt dasselbe Problem, wenn zwei Personen offline Änderungen vornehmen: Es entsteht eine Konfliktkopie, die sortiert werden muss."
     },
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.heading": {
       "h": "391dee7211d4",
       "t": "Kann ich eine gelöschte Datei wiederherstellen?"
     },
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[0].t[0]": {
-      "h": "9a8b6851998b",
-      "t": "**Nur, wenn Sie die Versionierung vorher aktiviert haben.** Laut der Anleitung zur Syncthing-Versionierung kann ein Gerät eine ältere Kopie speichern, wenn es eine Änderung von einem anderen Gerät empfängt. Die Funktion ist standardmäßig ausgeschaltet und muss für jeden Ordner auf jedem Gerät einzeln aktiviert werden."
+      "h": "c97792800b34",
+      "t": "**Nur wenn Sie die Versionsverwaltung vorher aktiviert haben.** Dann kann ein Gerät beim Empfang einer Änderung eine ältere Kopie speichern. Sie ist standardmäßig deaktiviert und muss für jeden Ordner auf jedem Gerät eingeschaltet werden."
     },
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[0].alt": {
       "h": "2fbe9c9337c7",
@@ -317,8 +317,8 @@
       "t": "Kann ich verhindern, dass eine Kopie Änderungen zurücksendet?"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
-      "h": "0d985daf26b5",
-      "t": "**Ja. In einem Ordner im Nur-Empfangen-Modus werden lokale Änderungen nicht weitergegeben, während Aktualisierungen von Ihren anderen Computern weiterhin ankommen.** In unserem Test war ein auf Laptop hinzugefügter Entwurf elf Sekunden später auf Studio nicht zu sehen."
+      "h": "f884dd0e376e",
+      "t": "**Ja. Ein Ordner mit Nur-Empfangen verhindert, dass sich Ihre lokalen Änderungen verbreiten, und übernimmt trotzdem Aktualisierungen von Ihren anderen Computern.** Ein Entwurf, der auf einer Kopie hinzugefügt wurde, fehlte elf Sekunden später noch auf der anderen."
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
       "h": "7c3dbcdda673",
@@ -337,8 +337,8 @@
       "t": "Ist Syncthing sicher?"
     },
     "rev:syncthing:qa[0][1]": {
-      "h": "436036858e24",
-      "t": "Syncthing gibt an, Übertragungen zwischen gekoppelten Geräten zu verschlüsseln. Die Dateien liegen weiterhin auf jedem Computer. Wer dort den Ordner öffnen kann, kann die Dateien lesen."
+      "h": "aaa1dc215a3c",
+      "t": "**Syncthing gibt an, Übertragungen zwischen gekoppelten Geräten zu verschlüsseln.** Die Dateien liegen weiterhin auf den jeweiligen Computern. Wer dort den Ordner öffnen kann, kann die Dateien lesen."
     },
     "rev:syncthing:qa[0][2]": {
       "h": "9744de5953a8",
@@ -349,8 +349,8 @@
       "t": "Funktioniert es auf einem Smartphone?"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "ef57bde983a2",
-      "t": "Syncthing führt Community-Apps für Android und iPhone auf. Wir haben sie hier nicht getestet. Probieren Sie daher die Synchronisierung eines Ordners auf Ihrem Smartphone aus, bevor Sie wechseln."
+      "h": "6d46e850fdad",
+      "t": "**Syncthing listet Community-Apps für Android und iPhone.** Wir haben sie hier nicht getestet. Probieren Sie daher die Synchronisierung eines Ordners auf Ihrem Smartphone aus, bevor Sie wechseln."
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",
@@ -361,8 +361,8 @@
       "t": "Kann ich bestimmte Ordner von meinem Laptop fernhalten?"
     },
     "rev:syncthing:qa[2][1]": {
-      "h": "ed511445adad",
-      "t": "Ja. Geben Sie sie nicht für den Laptop frei oder fügen Sie Regeln für die Dateien hinzu, die übersprungen werden sollen."
+      "h": "86df826f4ddc",
+      "t": "**Ja. Geben Sie diese Ordner nicht dafür frei.** Oder fügen Sie Regeln für die Dateien hinzu, die übersprungen werden sollen."
     },
     "rev:syncthing:qa[2][2]": {
       "h": "05d6dd4e5d1f",
@@ -373,8 +373,8 @@
       "t": "Funktioniert es auch unterwegs?"
     },
     "rev:syncthing:qa[3][1]": {
-      "h": "234c10fee337",
-      "t": "Laut Syncthing kann ein Relay die verschlüsselten Dateien weiterleiten, wenn Ihre Geräte keine direkte Verbindung herstellen können. Beide Geräte müssen weiterhin online sein."
+      "h": "05372d7da917",
+      "t": "**Ja, über ein Relay.** Syncthing gibt an, dass ein Relay verschlüsselte Dateien übertragen kann, wenn Geräte keine direkte Verbindung herstellen können. Beide Geräte müssen trotzdem online sein."
     },
     "rev:syncthing:qa[3][2]": {
       "h": "41f695662a61",
@@ -385,8 +385,8 @@
       "t": "Kann Syncthing mein Backup ersetzen?"
     },
     "rev:syncthing:qa[4][1]": {
-      "h": "0d43c8a3299b",
-      "t": "Nein. Beim Löschen einer Datei kann sie auch von den anderen Geräten entfernt werden. Bewahren Sie ein separates Backup auf, selbst wenn Sie die Dateiversionierung aktivieren."
+      "h": "4ebae3ea625e",
+      "t": "**Nein.** Wenn Sie eine Datei löschen, kann sie auch von den anderen Geräten entfernt werden. Bewahren Sie eine separate Sicherung auf, selbst wenn Sie die Dateiversionsverwaltung aktivieren."
     },
     "rev:syncthing:qa[4][2]": {
       "h": "84063d79ca79",

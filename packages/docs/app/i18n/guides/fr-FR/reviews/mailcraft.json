@@ -57,16 +57,16 @@
       "t": "MailCraft reprend gratuitement les dossiers, le volet de lecture et le ruban de l’ancien Outlook. Il existe deux versions, et **celle que vous choisissez détermine si vous pouvez ouvrir votre vraie boîte de réception**."
     },
     "rev:mailcraft:v.good[0]": {
-      "h": "a6a3aae34b46",
-      "t": "**La présentation vous sera familière si vous utilisez Outlook classique.** Le guide de MailCraft explique que vous pouvez réduire le ruban à une seule ligne pour faire plus de place à vos e-mails."
+      "h": "8e7b1da014df",
+      "t": "**La mise en page vous sera familière si vous utilisez Outlook classique.** Vous pouvez réduire le ruban à une seule ligne pour laisser plus de place à vos e-mails."
     },
     "rev:mailcraft:v.good[1]": {
       "h": "59b6a0169acf",
       "t": "**L’application de bureau peut récupérer vos anciens courriels.** Elle importe les courriels, contacts, événements de calendrier, tâches et notes depuis un fichier Outlook .pst et les conserve sur votre ordinateur. Les notes ne disposent toutefois pas encore d’écran de lecture, et le fichier .pst ne peut pas être réexporté."
     },
     "rev:mailcraft:v.good[2]": {
-      "h": "36f3832a18d5",
-      "t": "**L’application de bureau vous aide à organiser vos réunions.** Avec un compte professionnel Microsoft 365, MailCraft indique que vous pouvez vérifier les disponibilités de vos collègues, les inviter, ajouter un lien Teams, suivre les réponses et proposer un autre horaire. Vous ne pouvez toutefois pas réserver de salle : essayez d’abord avec une invitation."
+      "h": "74e9508a8a38",
+      "t": "**L’application de bureau vous aide à organiser des réunions.** Avec un compte professionnel Microsoft 365, vous pouvez vérifier les disponibilités de vos collègues, les inviter, ajouter un lien Teams, suivre les réponses et proposer un autre horaire. Vous ne pouvez toutefois pas réserver de salle, alors testez d’abord une invitation."
     },
     "rev:mailcraft:v.bad[0]": {
       "h": "e329d9657eb8",
@@ -117,8 +117,8 @@
       "t": "MailCraft fonctionne-t-il avec Gmail et Outlook.com ?"
     },
     "rev:mailcraft:compat.body": {
-      "h": "a6fa6373e3e9",
-      "t": "**Avec Microsoft 365, testez une invitation avant de vous y fier.** Pour tout autre service, gardez vos réunions dans l’application que vous utilisez actuellement.\n\nMailCraft indique que les calendriers iCloud, Fastmail et Nextcloud peuvent être affichés, mais pas modifiés."
+      "h": "ec818f3e68b6",
+      "t": "**Avec Microsoft 365, testez une invitation avant de vous y fier.** Avec un autre service, continuez à organiser vos réunions dans l’application que vous utilisez actuellement.\n\nLes calendriers iCloud, Fastmail et Nextcloud peuvent être affichés, mais pas modifiés."
     },
     "rev:mailcraft:compat.evidence": {
       "h": "49af6c2c05ef",
@@ -161,8 +161,8 @@
       "t": "Décrit par ses créateurs"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
-      "h": "91458aba38a9",
-      "t": "MailCraft indique que l’application comprend la messagerie, un calendrier et les invitations, avec vérification des disponibilités, liens Teams et suivi des réponses. Votre employeur peut devoir autoriser les applications externes au préalable. Essayez donc d’envoyer une invitation à un collègue."
+      "h": "a223d1edf053",
+      "t": "Vous disposez de la messagerie, d’un calendrier et des invitations, avec la vérification des disponibilités, les liens Teams et le suivi des réponses. Votre employeur devra peut-être d’abord autoriser les applications externes. Essayez donc une invitation avec un collègue."
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
       "h": "9712d240a3df",
@@ -177,8 +177,8 @@
       "t": "Puis-je récupérer des années d’anciens e-mails ?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "c76dcd26a518",
-      "t": "**L’application de bureau MailCraft peut importer une ancienne archive Outlook, mais le résultat reste une copie séparée.** Commencez par vérifier où se trouvent les anciens e-mails.\n\nS’ils sont encore sur le serveur, connectez le compte dans l’application de bureau MailCraft. Si vous n’avez qu’un fichier Outlook .pst, MailCraft indique que l’application de bureau peut l’importer et afficher les éléments récupérés.\n\nElle ne peut pas ouvrir de fichier .ost.\n\n**Conservez l’archive d’origine.** Les e-mails importés sont une copie séparée.\n\nLes modifications ne seront pas répercutées dans Outlook, et MailCraft ne peut pas enregistrer de nouveau fichier .pst. Nous n’avons pas essayé l’importation dans l’application de bureau.\n\nLa commande d’importation de la version Agent-Native indique que le navigateur ne peut pas effectuer cette opération."
+      "h": "1d214748c7c6",
+      "t": "**L’application de bureau MailCraft peut importer une ancienne archive Outlook, mais le résultat reste une copie distincte.** Vérifiez d’abord où se trouve l’ancien courrier.\n\nS’il est encore sur le serveur, connectez le compte dans l’application de bureau MailCraft. Si la seule copie est un fichier Outlook .pst, l’application de bureau peut l’importer et afficher les éléments transférés.\n\nElle ne peut pas ouvrir un fichier .ost.\n\n**Conservez l’archive d’origine.** Les e-mails importés constituent une copie distincte.\n\nLes modifications ne seront pas répercutées dans Outlook, et MailCraft ne peut pas enregistrer de nouveau fichier .pst. Nous n’avons pas essayé l’importation dans l’application de bureau.\n\nLa commande d’importation de la version Agent-Native indique que le navigateur ne peut pas effectuer cette opération."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "9d55ac04bb58",
@@ -193,16 +193,16 @@
       "t": "Puis-je gérer mes réunions avec cette application ?"
     },
     "rev:mailcraft:story:meetings.b[0].t[0]": {
-      "h": "2a4b3b6128ed",
-      "t": "**Cela dépend de l’adresse utilisée pour envoyer les invitations.** Avec un compte professionnel Microsoft 365, le guide de MailCraft pour l’application de bureau décrit comment vérifier les disponibilités des collègues, les inviter, ajouter un lien Teams et suivre les réponses."
+      "h": "dbd4297d0e65",
+      "t": "**Cela dépend de l’adresse depuis laquelle vous envoyez les invitations.** Avec un compte professionnel Microsoft 365, l’application de bureau vérifie les disponibilités de vos collègues, les invite, ajoute un lien Teams et suit les réponses."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
       "h": "b91b3d2b786c",
       "t": "L’application demande confirmation avant d’envoyer des mises à jour ou des annulations. Nous n’avons pas essayé cette fonction : testez d’abord avec une invitation à un collègue."
     },
     "rev:mailcraft:story:meetings.b[2].t[0]": {
-      "h": "ee90329a22b6",
-      "t": "Pour un compte Outlook.com personnel, continuez à utiliser Outlook. Les créateurs de MailCraft préviennent que les invitations, réponses et annulations peuvent ne jamais arriver."
+      "h": "c67a989334b5",
+      "t": "Pour un compte Outlook.com personnel, continuez à utiliser Outlook. Les invitations, les réponses et les annulations risquent de ne jamais arriver."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "b3f1efadee81",
@@ -213,8 +213,8 @@
       "t": "Peut-elle empêcher les newsletters d’encombrer les e-mails importants ?"
     },
     "rev:mailcraft:story:newsletters.body": {
-      "h": "c1d5562f1f97",
-      "t": "**Les utilisateurs de Gmail ont une longueur d’avance.** Le guide de MailCraft indique que l’application de bureau affiche les catégories propres à Gmail, dont Promotions et Réseaux sociaux.\n\nPour les autres comptes, les notes de version expliquent comment créer une règle en faisant un clic droit sur une newsletter.\n\nVous devrez tout de même configurer des règles pour vos propres e-mails dans l’application de bureau."
+      "h": "491a31f74c83",
+      "t": "**Les utilisateurs de Gmail ont une longueur d’avance.** L’application de bureau affiche les catégories de Gmail, notamment Promotions et Réseaux sociaux.\n\nPour les autres comptes, vous pouvez créer une règle en faisant un clic droit sur une newsletter.\n\nVous devrez tout de même configurer des règles pour vos propres e-mails dans l’application de bureau."
     },
     "rev:mailcraft:qa[0][0]": {
       "h": "29ea1fa382f6",
@@ -385,8 +385,8 @@
       "t": "Test impossible pour le moment"
     },
     "gr:reviews/mailcraft:Microsoft Outlook:Performance.s": {
-      "h": "ada522ea7df9",
-      "t": "Nous n’avons pas chronométré Outlook. Notre test de messagerie utilisait des messages fictifs, sans compte."
+      "h": "a2a1a628d6db",
+      "t": "Nous n’avons pas chronométré Outlook. Notre test de messagerie a été effectué sous Linux, et Microsoft propose son application de bureau Outlook pour Windows et Mac."
     },
     "gr:reviews/mailcraft:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",

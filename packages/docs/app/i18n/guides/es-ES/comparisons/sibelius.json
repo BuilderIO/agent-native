@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "7ba73b941a7f",
-      "t": "Sibelius es gratis hasta que la partitura necesita más de ocho pentagramas. MuseScore Studio y LilyPond no tienen ese límite, pero **si cambia, se arriesga a perder sus partituras antiguas, las particellas de sus músicos y los cambios de página**."
+      "h": "497d629c3612",
+      "t": "Sibelius es gratis hasta que su partitura necesita más de ocho pentagramas. Si se pasa a MuseScore Studio o LilyPond, **¿podrá abrir sus partituras antiguas y seguirán teniendo los músicos cambios de página que puedan manejar?**"
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",
@@ -289,8 +289,8 @@
       "t": "Partes enlazadas en pestañas"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "156ffadce363",
-      "t": "La mayoría de las partituras exportadas desde Sibelius conservaron sus partes, notas y letras. Una perdió algunas palabras y tres solo se abrieron al ignorar los avisos, con algunas duraciones de nota cambiadas. Compruebe las notas, las palabras y los cambios de página comparándolos con una copia impresa."
+      "h": "ca9a554536df",
+      "t": "La mayoría de las partituras exportadas desde Sibelius conservaron sus partes, notas y letras. Una perdió algunas palabras y **tres solo se abrieron cuando ignoramos las advertencias**, con algunas duraciones de notas cambiadas. Compruebe las notas, las palabras y los cambios de página con una copia impresa."
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "1c0def104f41",
@@ -301,8 +301,8 @@
       "t": "Un archivo alimenta todas las partes"
     },
     "alt:sibelius:compat.table.row[2].c[2]": {
-      "h": "05f31aa276b6",
-      "t": "De 20 partituras MusicXML, 1 salió bien, 15 tenían errores y 4 no dieron ninguna página."
+      "h": "39a31b1a0cc6",
+      "t": "De 20 partituras MusicXML, 1 quedó bien, **15 tenían errores y 4 no mostraron ninguna página**."
     },
     "alt:sibelius:cred[0].text": {
       "h": "a2cb0c4b69b5",

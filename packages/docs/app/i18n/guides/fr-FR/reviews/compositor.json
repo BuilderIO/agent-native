@@ -5,8 +5,8 @@
       "t": "Compositor : avis 2027. Peut-il remplacer Photoshop ?"
     },
     "rev:compositor:edition": {
-      "h": "9aadc6b94d87",
-      "t": "Testé en décembre 2026 · Compositor 2.1.1, avec quelques vérifications sur la version 1.9.5 · Apple silicon, macOS 26 ou version ultérieure"
+      "h": "eb94f945afd4",
+      "t": "Évalué en décembre 2026 · Apple silicon, macOS 26 ou version ultérieure"
     },
     "rev:compositor:intro": {
       "h": "bf8609b03ee3",
@@ -45,8 +45,8 @@
       "t": "Fonctionnalités"
     },
     "rev:compositor:tradeoff": {
-      "h": "6b2676564169",
-      "t": "Compositor prend en charge le texte, les calques, les masques et les réglages des couleurs. **Conservez le projet d’origine**, car une copie Photoshop transforme le texte en pixels et supprime les calques de réglage comme Courbes."
+      "h": "27d77016764d",
+      "t": "**Conservez le projet d’origine pour les modifications.** Compositor vous permet de modifier le texte, les calques, les masques et les réglages colorimétriques, mais une copie Photoshop transforme le texte en pixels et supprime les calques de réglage comme Courbes."
     },
     "rev:compositor:takeaway": {
       "h": "8a48fb5243e0",
@@ -153,8 +153,8 @@
       "t": "Gardez un projet Compositor natif pour les retouches, envoyez des PNG pour les visuels terminés et vérifiez chaque PSD que vous importez ou renvoyez dans Photoshop."
     },
     "rev:compositor:compat.table.caption": {
-      "h": "787d5987eda5",
-      "t": "Le test des modèles (19 fichiers) a utilisé Compositor 1.9.5 ; les vérifications sur les petits PSD d’exemple (22 sur 26) ont utilisé la version 2.1.1. Les petits exemples montrent si des fonctionnalités Photoshop isolées ont le bon rendu, pas comment de grands projets s’ouvrent."
+      "h": "0a0bf2aa3b9c",
+      "t": "Chacun des 22 petits fichiers PSD isole une seule fonctionnalité de Photoshop. Nous avons exclu trois fichiers 32 bits et un plan de travail parmi les 26 d’origine."
     },
     "rev:compositor:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,32 +169,32 @@
       "t": "10 sur 19 réussis"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "c39c9b59f32e",
-      "t": "Dix modèles sur 19 semblaient corrects dans Compositor 1.9.5 et dans Photoshop après réouverture, notre modification étant intacte. **Sept ont perdu leur texture ou leurs ombres** et deux ont changé de couleur."
+      "h": "ff3413f9a6fd",
+      "t": "Dix des 19 modèles avaient le même rendu dans Compositor et après leur réouverture dans Photoshop, avec nos modifications intactes. **Sept ont perdu en texture ou en ombrage** et deux ont changé de couleur."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
       "t": "10 sur 22 avaient le bon rendu"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
-      "h": "ce4371d64f9d",
-      "t": "Vérifiez d’abord les réglages de couleur. Compositor 2.1.1 ignorait les calques Luminosité/Contraste, Exposition, Inversion et Seuil. Les courbes ne produisaient aucune différence visible. Nous avons exclu trois fichiers 32 bits et un plan de travail."
+      "h": "734af7edea46",
+      "t": "**Vérifiez d’abord les réglages colorimétriques.** Compositor a ignoré les calques Luminosité/Contraste, Exposition, Inverser et Seuil, et Courbes n’a eu aucun effet visible."
     },
     "rev:compositor:compat.table.row[2].c[0]": {
       "h": "d3405af2f065",
       "t": "9 sur 10 avaient le bon rendu"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "cf83db56caa8",
-      "t": "Après avoir ajouté un calque vide dans 2.1.1, neuf copies sur dix semblaient toujours correctes dans Photoshop. Cinq de ces neuf copies étaient plus difficiles à modifier. Sur une autre affiche, la version 1.9.5 **a converti le texte en pixels**."
+      "h": "db41207192a8",
+      "t": "Neuf copies sur dix avaient toujours le bon rendu dans Photoshop après l’ajout d’un calque vide, mais cinq d’entre elles étaient plus difficiles à modifier. Sur une autre affiche, Compositor **a transformé le texte en pixels**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
       "t": "Reste modifiable"
     },
     "rev:compositor:compat.table.row[3].c[1]": {
-      "h": "37126210040a",
-      "t": "Les titres et les calques restaient modifiables après avoir fermé puis rouvert les fichiers dans la version 1.9.5."
+      "h": "e137d6ce385d",
+      "t": "Nous avons pu modifier les titres et les calques après avoir rouvert le projet."
     },
     "rev:compositor:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
@@ -381,8 +381,8 @@
       "t": "**Vérifiez la dernière lettre de chaque ligne avant la publication.** Compositor affichait NICE sous la forme NIC et LYON sous la forme LYO, à l’écran comme dans l’export, même avec la police installée.\n\nPhotoshop et PhotoCraft affichaient les deux mots en entier. Pour les affiches contenant beaucoup de texte, essayez d’abord PhotoCraft."
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "111b73c8d6d5",
-      "t": "Si une lettre manque, élargissez la zone de texte en la faisant glisser. Cela a fait réapparaître la nôtre, mais il a ensuite fallu recentrer le mot. C’est une solution rapide pour une affiche, mais longue à appliquer à toute une série."
+      "h": "6e1fa292a121",
+      "t": "En élargissant la zone de texte, la lettre manquante est réapparue, mais nous avons dû recentrer le mot. C’est une correction rapide sur une affiche, mais longue à faire sur toute une série."
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",

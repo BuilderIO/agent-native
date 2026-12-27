@@ -5,8 +5,8 @@
       "t": "Reseña de Compositor 2027: ¿Puede sustituir a Photoshop?"
     },
     "rev:compositor:edition": {
-      "h": "9aadc6b94d87",
-      "t": "Probado en diciembre de 2026 · Compositor 2.1.1, con algunas comprobaciones de la versión 1.9.5 · Apple silicon, macOS 26 o posterior"
+      "h": "eb94f945afd4",
+      "t": "Revisado en diciembre de 2026 · Apple silicon, macOS 26 o posterior"
     },
     "rev:compositor:intro": {
       "h": "bf8609b03ee3",
@@ -45,8 +45,8 @@
       "t": "Funciones"
     },
     "rev:compositor:tradeoff": {
-      "h": "6b2676564169",
-      "t": "Compositor incluye herramientas para texto, capas, máscaras y ajustes de color. **Conserve el proyecto original**, porque una copia de Photoshop convierte el texto en píxeles y elimina capas de ajuste como Curvas."
+      "h": "27d77016764d",
+      "t": "**Conserva el proyecto original para hacer cambios.** Compositor te permite editar texto, capas, máscaras y ajustes de color, pero una copia de Photoshop convierte el texto en píxeles y elimina capas de ajuste como Curves."
     },
     "rev:compositor:takeaway": {
       "h": "8a48fb5243e0",
@@ -153,8 +153,8 @@
       "t": "Conserve un proyecto nativo de Compositor para hacer cambios, envíe PNG para los gráficos terminados y revise todos los PSD que importe o devuelva a Photoshop."
     },
     "rev:compositor:compat.table.caption": {
-      "h": "787d5987eda5",
-      "t": "La comprobación de plantillas (19 archivos) se hizo con Compositor 1.9.5; las comprobaciones de PSD de muestra pequeños (22 de 26) se hicieron con 2.1.1. Las muestras pequeñas indican si algunas funciones de Photoshop se ven bien, no cómo se abren los proyectos grandes."
+      "h": "0a0bf2aa3b9c",
+      "t": "Cada uno de los 22 PSD pequeños aísla una función de Photoshop. Excluimos tres archivos de 32 bits y una mesa de trabajo de los 26 originales."
     },
     "rev:compositor:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,32 +169,32 @@
       "t": "10 de 19 aprobadas"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "041b72942535",
-      "t": "Diez de las 19 plantillas se veían bien en Compositor 1.9.5 y al volver a Photoshop con nuestra edición intacta. Siete perdieron textura o sombreado y dos cambiaron de color."
+      "h": "ff3413f9a6fd",
+      "t": "Diez de las 19 plantillas se veían bien tanto en Compositor como al volver a abrirlas en Photoshop, con nuestra edición intacta. **Siete perdieron textura o sombreado** y dos cambiaron de color."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
       "t": "10 de 22 se veían bien"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
-      "h": "ce4371d64f9d",
-      "t": "Revise primero los ajustes de color. Compositor 2.1.1 omitió las capas Brightness/Contrast, Exposure, Invert y Threshold. Curves no produjo ningún cambio visible. Excluimos tres archivos de 32 bits y una mesa de trabajo."
+      "h": "734af7edea46",
+      "t": "**Comprueba primero los ajustes de color.** Compositor omitió las capas Brightness/Contrast, Exposure, Invert y Threshold, y Curves no produjo ningún cambio visible."
     },
     "rev:compositor:compat.table.row[2].c[0]": {
       "h": "d3405af2f065",
       "t": "9 de 10 se veían bien"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "f7b45dae8268",
-      "t": "Después de añadir una capa vacía en 2.1.1, nueve de las diez copias seguían viéndose bien en Photoshop. Cinco de esas nueve eran más difíciles de editar. En otro cartel, la versión 1.9.5 convirtió el texto en píxeles."
+      "h": "db41207192a8",
+      "t": "Nueve de las diez copias seguían viéndose bien en Photoshop después de añadir una capa vacía, pero cinco de esas nueve eran más difíciles de editar. En otro póster, Compositor **convirtió el texto en píxeles**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
       "t": "Sigue siendo editable"
     },
     "rev:compositor:compat.table.row[3].c[1]": {
-      "h": "37126210040a",
-      "t": "Los titulares y las capas siguieron siendo editables después de cerrar y volver a abrir el proyecto en 1.9.5."
+      "h": "e137d6ce385d",
+      "t": "Pudimos seguir editando los titulares y las capas después de volver a abrir el proyecto."
     },
     "rev:compositor:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
@@ -381,16 +381,16 @@
       "t": "**Revise la última letra de cada línea antes de publicar.** Compositor mostró NICE como NIC y LYON como LYO, tanto en pantalla como en la exportación, incluso con la fuente instalada.\n\nPhotoshop y PhotoCraft mostraron las dos palabras completas. Pruebe primero PhotoCraft para carteles con mucho texto."
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "111b73c8d6d5",
-      "t": "Si falta una letra, ensanche el cuadro de texto. Así volvió a aparecer la nuestra, aunque después hubo que volver a centrar la palabra. Es una solución rápida para un cartel y lenta para toda una serie."
+      "h": "6e1fa292a121",
+      "t": "Al ampliar el cuadro de texto apareció la letra que faltaba, pero tuvimos que volver a centrar la palabra. Es una solución rápida para un póster y lenta para una serie."
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",
       "t": "Compare las capas de texto y las exportaciones"
     },
     "orig:photoshop:plans": {
-      "h": "873860921376",
-      "t": "Cambiar de editor **no te ahorra nada** si mantienes el plan Fotografía de Adobe para Lightroom. El plan de EE. UU. incluye Photoshop y Lightroom por $19.99 al mes, con facturación mensual y un compromiso anual.\n\nPrecios consultados en diciembre de 2026."
+      "h": "203c94b75c74",
+      "t": "El plan Fotografía de Adobe incluye Photoshop y Lightroom por **$19.99 al mes** en EE. UU., con facturación mensual y compromiso anual.\n\nSi mantienes ese plan para usar Lightroom, cambiar de editor de fotos no te ahorra nada. Precios consultados en diciembre de 2026."
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",

@@ -225,8 +225,8 @@
       "t": "GridCraft peut-il exécuter mes macros Google Sheets ?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
-      "h": "f09520e53663",
-      "t": "Non. Les macros Google Sheets sont écrites en Apps Script, qui s’exécute sur les serveurs de Google. Selon sa documentation, GridCraft peut enregistrer et rejouer ses propres macros. Vous devrez donc les enregistrer à nouveau."
+      "h": "342781ff02dd",
+      "t": "**Vous devrez enregistrer les macros à nouveau.** Google Sheets utilise Apps Script, qui s’exécute sur les serveurs de Google. GridCraft peut enregistrer et rejouer ses propres macros."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "abd1ee685fdb",

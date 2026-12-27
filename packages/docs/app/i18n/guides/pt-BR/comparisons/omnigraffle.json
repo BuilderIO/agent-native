@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "e0bc194462e5",
-      "t": "**Mantenha o OmniGraffle para desenhos em escala que precisam de posicionamento preciso e camadas.** O Excalidraw é ideal para esboços compartilhados, enquanto o Graphviz Online organiza uma rede a partir de uma lista de conexões em texto."
+      "h": "daa525b6adaa",
+      "t": "Quais alternativas gratuitas ao OmniGraffle permitem **posicionar cada linha manualmente**, e quais podem montar uma rede para você?"
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",
       "t": "O Excalidraw permite que convidados desenhem sem uma conta, mas não abre arquivos do OmniGraffle. O Graphviz Online aceita texto DOT, e não encontramos uma opção para exportar em DOT no OmniGraffle."
     },
     "alt:omnigraffle:orig.intro": {
-      "h": "873d4e65b098",
-      "t": "O OmniGraffle é um aplicativo de desenho preciso para diagramas, wireframes e plantas no Mac, iPhone e iPad."
+      "h": "c8408187efcf",
+      "t": "O OmniGraffle é ideal para **diagramas e plantas que exigem posicionamento preciso**. Ele funciona apenas em dispositivos Apple."
     },
     "alt:omnigraffle:orig.slides[0].alt": {
       "h": "0e1eff41ca3c",
@@ -25,8 +25,8 @@
       "t": "O painel lateral do OmniGraffle, com configurações de unidades, escala, grade e layout automático ao lado de um logotipo"
     },
     "alt:omnigraffle:orig.rev.intro": {
-      "h": "c74c00d05186",
-      "t": "O OmniGraffle é a escolha para quem usa Mac e valoriza precisão, escala e acabamento, embora os recursos descritos aqui venham das páginas da Omni e de usuários, além da nossa verificação de importação DOT."
+      "h": "6eeacff3c37f",
+      "t": "O OmniGraffle é a escolha para usuários de Mac que valorizam **precisão, escala e acabamento**, embora os recursos apresentados aqui venham das páginas da Omni e de usuários, além da nossa verificação de importação de DOT."
     },
     "alt:omnigraffle:orig.rev.good[0]": {
       "h": "b79fe07790ec",
@@ -133,8 +133,8 @@
       "t": "Política de reembolso da Omni"
     },
     "alt:omnigraffle:app:excalidraw.intro": {
-      "h": "24ce551b48f8",
-      "t": "O Excalidraw é um quadro branco gratuito para fazer esboços com colegas. Eles podem participar pelo navegador sem criar uma conta."
+      "h": "d24b6ffe02d2",
+      "t": "O Excalidraw é um quadro branco gratuito para desenhar com colegas. Eles podem **participar pelo navegador sem criar uma conta**."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -181,12 +181,12 @@
       "t": "Hacker News, 2024"
     },
     "alt:omnigraffle:app:excalidraw.rev.q[1].text": {
-      "h": "ff4f76df0892",
-      "t": "Para mim, está bem perto da perfeição."
+      "h": "17507e468d6e",
+      "t": "Costumo alternar entre diferentes quadros digitais e muitas vezes vejo que o Excalidraw é minha opção rápida para começar."
     },
     "alt:omnigraffle:app:excalidraw.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk, 2025"
     },
     "alt:omnigraffle:app:excalidraw.rev.q[2].text": {
       "h": "9e1a29021a2f",
@@ -249,8 +249,8 @@
       "t": "Planos do Excalidraw"
     },
     "alt:omnigraffle:app:graphviz.intro": {
-      "h": "4f5e425064a2",
-      "t": "O Graphviz Online organiza uma rede gratuitamente a partir de uma lista de conexões. É ideal para diagramas que você consegue descrever em texto, principalmente se já tiver uma planilha."
+      "h": "9496652514fc",
+      "t": "O Graphviz Online **organiza uma rede gratuitamente a partir de uma lista de conexões**. É ideal para diagramas que você pode descrever em texto, especialmente se já tiver uma planilha."
     },
     "alt:omnigraffle:app:graphviz.slides[0].alt": {
       "h": "a8b942d410af",
@@ -401,8 +401,8 @@
       "t": "Nosso SVG abriu como uma única imagem"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
-      "h": "3443119ecade",
-      "t": "Você precisará redesenhar as formas que quiser editar separadamente."
+      "h": "3eebd3a6af4f",
+      "t": "Você precisará **redesenhar as formas que quiser editar separadamente**."
     },
     "alt:omnigraffle:compat.table.row[1].c[0]": {
       "h": "d9b725c7982c",
@@ -416,13 +416,49 @@
       "h": "6de4e544c153",
       "t": "Não dá para arrastar caixas no Graphviz Online. Altere o texto DOT ou experimente outro layout. O OmniGraffle lista suporte parcial a DOT, mas o único arquivo que testamos sem uma conta não abriu."
     },
+    "orig:omnigraffle:plans": {
+      "h": "ba3c0e34b721",
+      "t": "**Você pode comprar o OmniGraffle para Mac em uma licença permanente** por $149.99 na versão Standard ou $249.99 na versão Pro. Os upgrades têm desconto.\n\nO app para iPhone e iPad é vendido separadamente, por $59.99 ou $119.99 em pagamento único. A assinatura custa $129.99 por ano e inclui o Pro no Mac, iPhone e iPad.\n\nHá um período de teste gratuito de 14 dias. Verificado em dezembro de 2026."
+    },
+    "orig:omnigraffle:guideLink": {
+      "h": "094f20970b23",
+      "t": "Veja alternativas ao OmniGraffle"
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "1c7a8f8c8453",
+      "t": "Imagem do OmniGraffle feita pela própria empresa, com um grande diagrama de processos codificado por cores"
+    },
+    "orig:omnigraffle:slides[0].alt": {
+      "h": "0e1eff41ca3c",
+      "t": "Um grande diagrama de processos codificado por cores no OmniGraffle, com réguas nas bordas"
+    },
+    "orig:omnigraffle:slides[1].alt": {
+      "h": "38f74afdc9c7",
+      "t": "Três telas de celular desenhadas no OmniGraffle, com uma lista de telas e camadas à esquerda"
+    },
+    "orig:omnigraffle:slides[2].alt": {
+      "h": "45d744b69ca9",
+      "t": "Painel lateral do OmniGraffle com configurações de unidades, escala, grade e layout automático ao lado de um logotipo"
+    },
+    "orig:omnigraffle:ch[0].fit": {
+      "h": "22cdd368ddb1",
+      "t": "para um app gratuito com formas padronizadas que funciona em qualquer computador"
+    },
+    "orig:omnigraffle:ch[1].fit": {
+      "h": "e9268445620c",
+      "t": "para diagramas padronizados editados por uma equipe inteira"
+    },
+    "orig:omnigraffle:ch[2].fit": {
+      "h": "6f24b2e49e8a",
+      "t": "para wireframes e designs de apps"
+    },
     "cmp:omnigraffle:gridIntro": {
       "h": "4c1aca148f1b",
       "t": "**Mantenha o OmniGraffle para desenhos em escala.** O Excalidraw permite reorganizar um esboço à mão. O Graphviz Online cuida do layout para você."
     },
     "cmp:omnigraffle:takeaway": {
-      "h": "a6ef466e60ae",
-      "t": "Mude para o Excalidraw se você usa o OmniGraffle para fluxogramas rápidos e wireframes simples, ou se nem todos os seus colegas usam Mac.\n\nMude para o Graphviz Online se você costuma mapear conexões, como sistemas, rotas ou árvores genealógicas, e não se importa de digitar.\n\n**Continue com o OmniGraffle se você desenha em escala** ou se importa com o ponto exato em que cada linha se conecta. Nenhuma opção desta página se compara a ele nisso."
+      "h": "530efaaf6cf2",
+      "t": "Troque para o Excalidraw se você usa o OmniGraffle para fluxogramas rápidos e wireframes preliminares, ou se seus colegas não usam todos um Mac.\n\nTroque para o Graphviz Online se você mapeia principalmente conexões, como sistemas, rotas ou árvores genealógicas, e não se importa em digitar.\n\n**Continue com o OmniGraffle se você desenha em escala** ou precisa de posicionamento preciso entre camadas. Nada nesta página se compara a ele nisso."
     },
     "cmp:omnigraffle:method": {
       "h": "d7df39fd7b30",

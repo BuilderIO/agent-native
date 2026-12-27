@@ -369,8 +369,8 @@
       "t": "Benötigt einen entfernten Rechner"
     },
     "alt:conductor:compat.table.row[1].c[2]": {
-      "h": "2a27535ae084",
-      "t": "Jedes Emdash-Projekt umfasst ein Repository. Einrichtungsbefehle gehören in die eigene Einstellungsdatei von Emdash. .env-Dateien werden nicht mehr automatisch in jede Aufgabe kopiert, daher müssen Sie sie dort auflisten."
+      "h": "c1e17550698e",
+      "t": "Jedes Emdash-Projekt enthält ein Repository. Einrichtungskommandos gehören in die Einstellungsdatei von Emdash, und **.env-Dateien werden nicht mehr automatisch in jede Aufgabe kopiert**, also führen Sie sie dort auf."
     },
     "alt:conductor:cred[0].text": {
       "h": "23147733862c",

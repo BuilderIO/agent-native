@@ -5,8 +5,8 @@
       "t": "Compositor im Test 2027: Kann es Photoshop ersetzen?"
     },
     "rev:compositor:edition": {
-      "h": "9aadc6b94d87",
-      "t": "Getestet im Dezember 2026 · Compositor 2.1.1, einige Prüfungen mit 1.9.5 · Apple-Chip, macOS 26 oder neuer"
+      "h": "eb94f945afd4",
+      "t": "Überprüft im Dezember 2026 · Apple Silicon, macOS 26 oder neuer"
     },
     "rev:compositor:intro": {
       "h": "bf8609b03ee3",
@@ -45,8 +45,8 @@
       "t": "Funktionen"
     },
     "rev:compositor:tradeoff": {
-      "h": "6b2676564169",
-      "t": "Compositor bietet Text, Ebenen, Masken und Farbanpassungen. **Behalten Sie das Originalprojekt**, denn eine Photoshop-Kopie wandelt Text in Pixel um und entfernt Anpassungsebenen wie Gradationskurven."
+      "h": "27d77016764d",
+      "t": "**Behalten Sie das Originalprojekt für spätere Änderungen.** In Compositor können Sie Text, Ebenen, Masken und Farbanpassungen bearbeiten. Eine Photoshop-Kopie wandelt Text jedoch in Pixel um und übernimmt keine Einstellungsebenen wie „Kurven“."
     },
     "rev:compositor:takeaway": {
       "h": "8a48fb5243e0",
@@ -153,8 +153,8 @@
       "t": "Behalten Sie für Änderungen ein Compositor-Projekt im Originalformat, schicken Sie fertige Grafiken als PNG und prüfen Sie jede PSD, die Sie importieren oder zurück an Photoshop schicken."
     },
     "rev:compositor:compat.table.caption": {
-      "h": "787d5987eda5",
-      "t": "Für den Vorlagentest (19 Dateien) verwendeten wir Compositor 1.9.5. Die Prüfungen der kleinen Beispiel-PSDs (22 von 26) erfolgten mit Version 2.1.1. Die kleinen Beispiele zeigen, ob einzelne Photoshop-Funktionen richtig dargestellt werden, nicht, wie große Projekte geöffnet werden."
+      "h": "0a0bf2aa3b9c",
+      "t": "Jede der 22 kleinen PSD-Dateien zeigt eine einzelne Photoshop-Funktion. Drei 32-Bit-Dateien und eine Zeichenfläche aus den ursprünglich 26 Dateien haben wir ausgeschlossen."
     },
     "rev:compositor:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,32 +169,32 @@
       "t": "10 von 19 bestanden"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "041b72942535",
-      "t": "Zehn von 19 Vorlagen sahen in Compositor 1.9.5 und anschließend in Photoshop mit unserer Änderung richtig aus. Bei sieben fehlten Texturen oder Schattierungen, bei zwei änderten sich die Farben."
+      "h": "ff3413f9a6fd",
+      "t": "Zehn von 19 Vorlagen sahen sowohl in Compositor als auch nach der Rückkehr zu Photoshop mit unseren Änderungen korrekt aus. **Bei sieben gingen Textur oder Schattierung verloren**, bei zwei änderte sich die Farbe."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
       "t": "10 von 22 sahen richtig aus"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
-      "h": "ce4371d64f9d",
-      "t": "Prüfen Sie zuerst die Farbanpassungen. Compositor 2.1.1 ließ die Ebenen „Brightness/Contrast“, „Exposure“, „Invert“ und „Threshold“ aus. „Curves“ zeigte keine sichtbare Wirkung. Drei 32-Bit-Dateien und eine Zeichenfläche schlossen wir aus."
+      "h": "734af7edea46",
+      "t": "**Prüfen Sie zuerst die Farbanpassungen.** Compositor übersprang die Ebenen „Helligkeit/Kontrast“, „Belichtung“, „Umkehren“ und „Schwellenwert“. Bei „Kurven“ war kein sichtbarer Unterschied zu erkennen."
     },
     "rev:compositor:compat.table.row[2].c[0]": {
       "h": "d3405af2f065",
       "t": "9 von 10 sahen richtig aus"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "f7b45dae8268",
-      "t": "Nachdem wir in Version 2.1.1 eine leere Ebene hinzugefügt hatten, sahen neun von zehn Kopien in Photoshop weiterhin richtig aus. Fünf dieser neun ließen sich schlechter bearbeiten. Bei einem separaten Poster wandelte Version 1.9.5 den Text in Pixel um."
+      "h": "db41207192a8",
+      "t": "Neun von zehn Kopien sahen in Photoshop nach dem Hinzufügen einer leeren Ebene weiterhin korrekt aus, aber fünf dieser neun waren schwieriger zu bearbeiten. Bei einem separaten Poster **wandelte Compositor Text in Pixel um**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
       "t": "Bleibt bearbeitbar"
     },
     "rev:compositor:compat.table.row[3].c[1]": {
-      "h": "37126210040a",
-      "t": "Überschriften und Ebenen blieben bearbeitbar, nachdem wir das Projekt in Version 1.9.5 geschlossen und erneut geöffnet hatten."
+      "h": "e137d6ce385d",
+      "t": "Nach dem erneuten Öffnen des Projekts konnten wir Überschriften und Ebenen weiterhin bearbeiten."
     },
     "rev:compositor:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
@@ -381,16 +381,16 @@
       "t": "**Prüfen Sie vor der Veröffentlichung den letzten Buchstaben jeder Zeile.** Compositor zeigte NICE als NIC und LYON als LYO an, sowohl auf dem Bildschirm als auch im Export, obwohl die Schrift installiert war.\n\nPhotoshop und PhotoCraft zeigten beide Wörter vollständig an. Probieren Sie bei Postern mit viel Text zuerst PhotoCraft aus."
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "111b73c8d6d5",
-      "t": "Wenn ein Buchstabe fehlt, ziehen Sie das Textfeld breiter. Dadurch wurde er bei uns wieder angezeigt, allerdings musste das Wort anschließend erneut zentriert werden. Bei einem einzelnen Poster ist das schnell behoben, bei einer ganzen Reihe dauert es länger."
+      "h": "6e1fa292a121",
+      "t": "Als wir das Textfeld verbreiterten, erschien der fehlende Buchstabe wieder. Das Wort mussten wir anschließend erneut zentrieren. Bei einem Poster ist das schnell erledigt, bei mehreren dauert es länger."
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",
       "t": "Text- und Exporteinstellungen vergleichen"
     },
     "orig:photoshop:plans": {
-      "h": "873860921376",
-      "t": "Ein Wechsel des Editors **spart Ihnen nichts**, wenn Sie Adobes Photography-Abo für Lightroom behalten. Das US-Abo umfasst Photoshop und Lightroom für $19.99 pro Monat, monatlich abgerechnet bei jährlicher Vertragsbindung.\n\nPreise im Dezember 2026 geprüft."
+      "h": "203c94b75c74",
+      "t": "Adobes Photography-Abo umfasst Photoshop und Lightroom und kostet in den USA **$19.99 pro Monat**. Die Abrechnung erfolgt monatlich bei einer jährlichen Vertragslaufzeit.\n\nWenn Sie das Abo für Lightroom behalten, sparen Sie durch den Wechsel des Bildbearbeitungsprogramms nichts. Preise geprüft im Dezember 2026."
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",

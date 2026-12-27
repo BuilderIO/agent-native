@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "19f568c2516f",
-      "t": "Enregistrez une photo dans Dropbox et vous pourrez l’ouvrir où que vous soyez ou envoyer un lien à un client. Les applications gratuites peuvent aussi synchroniser vos fichiers, **mais il faut que quelqu’un maintienne la copie en ligne.**"
+      "h": "cd1703bacba7",
+      "t": "**Une application gratuite peut-elle remplacer Dropbox sans perdre vos liens de partage ni votre copie en ligne ?** Avec Syncthing, vos ordinateurs s’échangent les fichiers directement et doivent être connectés en même temps."
     },
     "alt:dropbox:overview": {
       "h": "7cff3a0b7a54",

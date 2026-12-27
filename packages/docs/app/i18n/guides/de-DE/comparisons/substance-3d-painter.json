@@ -105,12 +105,12 @@
       "t": "**Abnutzung kann den Kanten folgen.** An einem Kameramodell legte das Befehlszeilen-Tool von TextureCraft Metall um die Linsenränder frei."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[1]": {
-      "h": "025ff1ae4677",
-      "t": "**Striche enden nicht an den Nähten.** Der Guide von TextureCraft sagt, ein Strich setze sich über die Stellen fort, an denen die flache Textur geschnitten ist, und hinterlasse keine Markierung auf der fernen Seite Ihres Modells."
+      "h": "19bea17948c5",
+      "t": "**Malen Sie mit einem Strich über eine Naht hinweg.** TextureCraft zufolge folgt der Pinsel der Oberfläche über Schnitte in der flachen Textur hinweg, ohne die Rückseite des Modells zu markieren."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[2]": {
-      "h": "5ddd2bc9c252",
-      "t": "**Ein KI-Agent kann auch helfen.** Der Guide von TextureCraft sagt, ein Agent könne Maps backen, Layers hinzufügen, malen und exportieren, was hilft, wenn Sie dreißig Kisten auf dieselbe Weise fertigstellen müssen."
+      "h": "cb3a07ad6fd7",
+      "t": "**Ein Agent kann ein Finish auf mehreren Objekten wiederholen.** TextureCraft führt das Backen von Maps, das Hinzufügen von Ebenen, das Malen und den Export als Aufgaben für einen Agenten auf. Wir haben die Kamera ohne Agent fertiggestellt."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
       "h": "c49b1e427a11",
@@ -361,8 +361,8 @@
       "t": "Füll-Layer-Import unversucht"
     },
     "alt:substance-3d-painter:compat.table.row[1].c[2]": {
-      "h": "57fbfb6e2c04",
-      "t": "Seine Hersteller sagen, ein Ordner mit Textur-Maps importiere als ein Füll-Layer und lasse die ursprünglichen Layers und Masken zurück. Wir haben dies nicht mit einem Painter-Export ausprobiert."
+      "h": "7c1d32e98486",
+      "t": "Laut den Entwicklern wird ein Ordner mit Textur-Maps als eine Füllebene importiert, **wobei die ursprünglichen Ebenen und Masken erhalten bleiben**. Wir haben das noch nicht mit einem Painter-Export ausprobiert."
     },
     "alt:substance-3d-painter:compat.table.row[2].c[0]": {
       "h": "4562eafefbaf",

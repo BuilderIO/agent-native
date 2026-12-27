@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "3ecb7a746ac7",
-      "t": "VS Code ist bereits kostenlos. Ein neuer Editor muss Ihnen also einen anderen Grund für den Wechsel bieten. **Sie würden ein Layout aufgeben, das Ihre Hände bereits kennen.**"
+      "h": "edd26617af46",
+      "t": "**Kann ein kostenloser Editor VS Code ersetzen, ohne dass Sie Ihre gewohnten Handgriffe neu lernen müssen?** Ihre Erweiterungen, Tastenkürzel und Einstellungen müssten alle mitkommen."
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -521,8 +521,8 @@
       "t": "Wird nicht übernommen"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "997bacfcba82",
-      "t": "Zed übernimmt bei der Einrichtung Schriftart, Tabulatorgröße und Formatierungseinstellungen. Erweiterungen und angepasste Tastenkürzel werden nicht übernommen."
+      "h": "9bef0fa1485d",
+      "t": "Zed übernimmt beim Einrichten Schriftart, Tabulatorbreite und Formatierungseinstellungen. **Erweiterungen und angepasste Tastenkürzel werden nicht übernommen**."
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",

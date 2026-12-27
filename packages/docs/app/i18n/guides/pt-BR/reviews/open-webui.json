@@ -9,8 +9,8 @@
       "t": "Documentação consultada em dezembro de 2026"
     },
     "rev:open-webui:intro": {
-      "h": "fb4ab2ec9f86",
-      "t": "Open WebUI é um app de chat gratuito que você executa por conta própria, para quem quer escolher seu próprio modelo em vez de usar o de um único provedor. Execute um modelo no seu computador e mantenha as conversas offline ou conecte-se a um modelo hospedado."
+      "h": "1d3723450c65",
+      "t": "O Open WebUI é um app de chat gratuito que você executa por conta própria, para quem prefere escolher o próprio modelo em vez de usar o de um único provedor. **Execute um modelo no seu próprio computador e mantenha as conversas offline** ou conecte um modelo hospedado."
     },
     "rev:open-webui:choice": {
       "h": "2b86dea2d16d",
@@ -57,8 +57,8 @@
       "t": "O Open WebUI executa modelos de IA locais ou hospedados em uma interface de chat gratuita que você controla. Em troca da busca integrada, das ferramentas de imagem e da hospedagem do ChatGPT, oferece opções de modelos e uso offline."
     },
     "rev:open-webui:v.intro": {
-      "h": "6cd35f7be30b",
-      "t": "O Open WebUI deixa você escolher o modelo por trás das suas conversas. **O app é gratuito, mas você fornece os modelos e cuida da configuração** em vez de depender da OpenAI para executar tudo."
+      "h": "4eaa6123e8ff",
+      "t": "O Open WebUI é um app de chat gratuito em que você escolhe o modelo usado nas respostas, em vez de depender da OpenAI para executar tudo. Assim, você fica no controle de **qual computador executa o app, qual modelo escolhe e qualquer custo associado**."
     },
     "rev:open-webui:v.good[0]": {
       "h": "103eeb2ef811",
@@ -121,8 +121,8 @@
       "t": "É possível levar seu histórico do ChatGPT para o Open WebUI?"
     },
     "rev:open-webui:compat.body": {
-      "h": "3acb5702a539",
-      "t": "Salve imagens e arquivos anexados separadamente em qualquer direção. Outra instalação do Open WebUI consegue ler uma exportação do Open WebUI."
+      "h": "63b3ad24c3fe",
+      "t": "**Salve imagens e arquivos anexados separadamente** em qualquer direção; outra cópia do Open WebUI pode ler uma exportação do Open WebUI."
     },
     "rev:open-webui:compat.evidence": {
       "h": "18a753992f16",
@@ -157,8 +157,8 @@
       "t": "Não é possível exportar"
     },
     "rev:open-webui:compat.table.row[1].c[1]": {
-      "h": "da7271c27ced",
-      "t": "Contas do ChatGPT Business e Enterprise não podem exportar as próprias conversas."
+      "h": "7ed0d7aa906d",
+      "t": "As contas ChatGPT Business e Enterprise **não podem exportar as próprias conversas**."
     },
     "rev:open-webui:compat.table.row[2].c[0]": {
       "h": "b7d31ce7540c",
@@ -335,38 +335,6 @@
     "orig:chatgpt:ch[0].fit": {
       "h": "a416696adc3d",
       "t": "para hospedar um app de conversa para um grupo, com várias empresas de modelos em um só lugar"
-    },
-    "hl:open-webui[0].text": {
-      "h": "331ddcf0de52",
-      "t": "Tenho usado o Open WebUI e fiquei impressionado. É uma interface para o ChatGPT melhor do que o próprio ChatGPT!"
-    },
-    "hl:open-webui[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:open-webui[1].text": {
-      "h": "355a5a8b7469",
-      "t": "Tem um ótimo conjunto de recursos, bom suporte a MCPs e é fácil de instalar e manter."
-    },
-    "hl:open-webui[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:open-webui[2].text": {
-      "h": "2f84ae791bb7",
-      "t": "Meu adolescente não tem muito interesse em IA, mas, quando fica curioso, tem a própria conta para usar na nossa rede doméstica."
-    },
-    "hl:open-webui[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:open-webui[3].text": {
-      "h": "5e23505469ea",
-      "t": "Uso bastante o Open WebUI, mas faltam algumas coisas (interface, imagens Docker enormes), e o foco na comercialização não me incentiva a contribuir."
-    },
-    "hl:open-webui[3].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
     },
     "gr:reviews/open-webui:ChatGPT:Compatibility.s": {
       "h": "a3121b18696f",

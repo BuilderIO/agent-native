@@ -53,8 +53,8 @@
       "t": "Super Productivity añade un temporizador y un plan diario a cada tarea, para que pueda comparar el tiempo previsto con el tiempo dedicado. **¿Le compensa dedicar más esfuerzo a analizar su día a cambio de una simple lista de fechas límite?**"
     },
     "rev:super-productivity:v.good[0]": {
-      "h": "18e793df6b64",
-      "t": "**Puede comparar la estimación con el tiempo que ha dedicado.** Su guía explica cómo registrar el tiempo de cada tarea, algo útil si cobra por horas."
+      "h": "8fd6c051f0d3",
+      "t": "**Puede comparar su estimación con el tiempo que ha dedicado.** Un temporizador en cada tarea muestra en qué se han ido las horas, algo útil si cobra por horas."
     },
     "rev:super-productivity:v.good[1]": {
       "h": "9d859462feda",
@@ -65,16 +65,16 @@
       "t": "**No hay ningún coste adicional.** No hay versión de pago, anuncios ni cuenta, y puede elegir la hora del recordatorio de cada tarea; el plan gratuito de Todoist usa una misma configuración de recordatorios para todas las tareas con hora, y para establecer un recordatorio distinto en cada tarea hace falta Pro."
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "ce7e77fa5ec8",
-      "t": "**Tiene un importador diseñado para Todoist.** Según su guía, se importan proyectos, tareas, etiquetas y fechas de vencimiento, y la mayoría de las tareas recurrentes en inglés siguen siendo recurrentes. Las secciones, los recordatorios y las tareas completadas no se importan, así que revise uno o dos proyectos antes de cancelar Todoist."
+      "h": "41337af41426",
+      "t": "**Tiene un importador diseñado para Todoist.** Se transfieren los proyectos, las tareas, las etiquetas y las fechas de vencimiento, y la mayoría de las tareas repetitivas en inglés siguen repitiéndose. Las secciones, los recordatorios y las tareas terminadas no se transfieren, así que revise uno o dos proyectos antes de cancelar Todoist."
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
       "t": "**La versión de Agent-Native guarda las tareas en un solo ordenador.** Para ver la misma lista en el móvil, descarga Super Productivity de su creador y configura la sincronización en cada dispositivo."
     },
     "rev:super-productivity:v.bad[1]": {
-      "h": "76377e3ac66b",
-      "t": "**Un recordatorio en el iPhone puede llegar tarde.** La guía de Super Productivity indica que debes abrir la app en el móvil para que reciba un recordatorio configurado en otro dispositivo."
+      "h": "b374ead7b67c",
+      "t": "**Un recordatorio puede llegar tarde al iPhone.** Abra primero la app en el teléfono; de lo contrario, no recogerá un recordatorio configurado en otro dispositivo."
     },
     "rev:super-productivity:v.bad[2]": {
       "h": "b5b7413b8326",
@@ -125,16 +125,16 @@
       "t": "Se importa casi todo"
     },
     "rev:super-productivity:compat.table.row[0].c[1]": {
-      "h": "ef310aafa89e",
-      "t": "Según su guía, las secciones, los recordatorios, los archivos adjuntos, las tareas completadas y las etiquetas de las subtareas no se importan. Las prioridades solo se importan si elige cómo hacerlo, y no se pueden leer archivos CSV."
+      "h": "ad6063110273",
+      "t": "Las secciones, los recordatorios, **los archivos adjuntos, las tareas terminadas y las etiquetas de las subtareas no se transfieren**. Las prioridades solo se transfieren si elige cómo hacerlo, y no se pueden leer archivos CSV."
     },
     "rev:super-productivity:compat.table.row[1].c[0]": {
       "h": "ce6cddc89cb0",
       "t": "La mayoría sigue repitiéndose"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "aea2ea2307b1",
-      "t": "La guía de Super Productivity lo explica para repeticiones en inglés. No lo hemos comprobado con una cuenta de Todoist."
+      "h": "577bca90454b",
+      "t": "Esto cubre las repeticiones en inglés. No lo hemos verificado con una cuenta de Todoist."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
       "h": "3376bd93b5d9",
@@ -169,8 +169,8 @@
       "t": "¿Es útil si cobras por horas?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "9615e17bdc78",
-      "t": "**Sí, ahí es donde supera a Todoist.** Según su guía, el temporizador viene integrado, así que las tareas y las horas están en el mismo sitio."
+      "h": "293e3eec09a2",
+      "t": "**Sí, ahí es donde supera a Todoist.** El temporizador está integrado, así que las tareas y las horas están en el mismo sitio."
     },
     "rev:super-productivity:story:track-time.b[1].t[0]": {
       "h": "db2d559b21cb",
@@ -185,8 +185,8 @@
       "t": "**Elija Todoist si añade la mayoría de sus tareas desde el móvil.** Super Productivity tiene apps para móvil, pero tendrá que configurar la sincronización en cada dispositivo por su cuenta."
     },
     "rev:super-productivity:story:use-on-a-phone.b[1].t[0]": {
-      "h": "7b7f1c0077f0",
-      "t": "Según su guía, un iPhone solo recibe un recordatorio configurado en otro dispositivo después de abrir la app, así que puede llegar demasiado tarde."
+      "h": "026121158fa5",
+      "t": "El iPhone solo recoge un recordatorio configurado en otro dispositivo después de abrir la app, así que puede llegar tarde."
     },
     "rev:super-productivity:story:use-on-a-phone.b[2].t[0]": {
       "h": "a51021b084cc",
@@ -281,8 +281,8 @@
       "t": "El widget de Super Productivity para iPhone llegó en diciembre de 2026."
     },
     "rev:super-productivity:note:import": {
-      "h": "2af2637db8cd",
-      "t": "Todoist abre archivos CSV y listas de Microsoft To Do. La guía de Super Productivity explica cómo importar desde Todoist."
+      "h": "e4c62805c0cc",
+      "t": "Todoist abre archivos CSV y listas de Microsoft To Do. Super Productivity también importa desde Todoist."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -297,12 +297,12 @@
       "t": "Ver Todoist en su sitio web"
     },
     "gr:reviews/super-productivity:Super Productivity:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "No hemos cronometrado estas aplicaciones."
+      "h": "1c18172652ba",
+      "t": "Con 300 tareas en la lista, las tres apps suelen completar cada una de nuestras tareas en menos de un segundo. Es demasiado rápido para que nuestra prueba las compare de forma justa, así que no hay nota de velocidad."
     },
     "gr:reviews/super-productivity:Super Productivity:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "f83d298e6751",
+      "t": "Sin nota"
     },
     "gr:reviews/super-productivity:Todoist:Compatibility.s": {
       "h": "206d362d470f",
@@ -313,12 +313,12 @@
       "t": "No probado"
     },
     "gr:reviews/super-productivity:Todoist:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "No hemos cronometrado estas aplicaciones."
+      "h": "1c18172652ba",
+      "t": "Con 300 tareas en la lista, las tres apps suelen completar cada una de nuestras tareas en menos de un segundo. Es demasiado rápido para que nuestra prueba las compare de forma justa, así que no hay nota de velocidad."
     },
     "gr:reviews/super-productivity:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "f83d298e6751",
+      "t": "Sin nota"
     }
   }
 }

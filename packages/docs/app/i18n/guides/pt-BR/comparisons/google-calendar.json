@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "26f3d15255c4",
-      "t": "O Google Calendar já permite que as pessoas agendem horários com você. O Thunderbird é um aplicativo de calendário gratuito que pode mostrar seus eventos do Google no computador.\n\nNós criamos o Agent-Native Calendar, que funciona com esses mesmos calendários. **O que você ganha ao abrir um segundo aplicativo e quando o Google Calendar é suficiente?**"
+      "h": "a80a46659d0d",
+      "t": "**Pensando em abrir um segundo app de calendário: o que você ganharia que o Google Calendar já não oferece?** O Google Calendar permite que as pessoas reservem horários com você. O Thunderbird é um app de calendário gratuito que mostra seus eventos do Google no computador, e o Agent-Native Calendar, que desenvolvemos, funciona com esses mesmos calendários."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -239,6 +239,34 @@
     "alt:google-calendar:cred[1].text": {
       "h": "851a3db30e64",
       "t": "Imagem do Agent-Native Calendar: exibida com nosso mod Focus Blocks."
+    },
+    "orig:google-calendar:plans": {
+      "h": "15b4aa275724",
+      "t": "O Google Calendar é gratuito com uma conta do Google e inclui uma página de agendamento vinculada a um calendário. O Google Workspace Business Starter tem o mesmo limite, e os planos Frontline e Essentials não incluem páginas de agendamento. A consulta a vários calendários, o envio de lembretes e o recebimento de pagamentos estão disponíveis no Business Standard, por $14 por pessoa por mês na cobrança anual ou $16.80 na cobrança mensal. O Google One Premium e o Google AI Pro incluem os dois primeiros recursos, mas não os pagamentos. Preços dos EUA, verificados em dezembro de 2026."
+    },
+    "orig:google-calendar:guideLink": {
+      "h": "d640bd05ac45",
+      "t": "Veja alternativas gratuitas ao Google Calendar"
+    },
+    "orig:google-calendar:slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "Ilustração do Google mostrando como definir horários disponíveis para agendamento no Google Calendar"
+    },
+    "orig:google-calendar:slides[1].alt": {
+      "h": "a8932c400b60",
+      "t": "Ilustração do Google mostrando como compartilhar uma página de agendamento do Google Calendar"
+    },
+    "orig:google-calendar:ch[0].fit": {
+      "h": "d411e8f5b507",
+      "t": "para um calendário criptografado"
+    },
+    "orig:google-calendar:ch[1].fit": {
+      "h": "81ab162b772b",
+      "t": "para páginas de agendamento que recebem pagamentos"
+    },
+    "orig:google-calendar:ch[2].fit": {
+      "h": "951e121b603f",
+      "t": "para reunir calendários do Google, Outlook e iCloud"
     },
     "cmp:google-calendar:takeaway": {
       "h": "cf761b92ade0",

@@ -321,8 +321,8 @@
       "t": "0 von 12 Seiten sahen richtig aus"
     },
     "alt:notion:compat.table.row[0].c[2]": {
-      "h": "e50cc209e9d5",
-      "t": "Alle Datumsangaben in unseren Beispiel-CSV-Dateien erschienen in AppFlowy einen Tag zu früh (US-Pazifik). Bilder neben Beispiel-Markdown-Dateien wurden nicht angezeigt."
+      "h": "3126d579e82f",
+      "t": "Jedes Datum in unseren Beispiel-CSV-Dateien **wurde in AppFlowy (US Pacific) einen Tag zu früh angezeigt**. Bilder neben den Beispiel-Markdown-Dateien wurden nicht angezeigt."
     },
     "alt:notion:compat.table.row[1].c[0]": {
       "h": "90f3407d3f62",

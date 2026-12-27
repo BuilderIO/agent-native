@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "2c9b525d1943",
-      "t": "Zwei Tabellen und die Abfrage, die sie verbindet, belegen drei Tabs. Wer TablePlus gewohnt ist, muss **alle drei kostenlos geöffnet halten**, ohne den Bildschirm zu überladen."
+      "h": "bd42328a2737",
+      "t": "Zwei Tabellen und die Abfrage, die sie verknüpft, belegen drei Tabs. **Kann eine kostenlose TablePlus-Alternative alle drei geöffnet lassen**, ohne den Bildschirm zu überladen?"
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",
@@ -425,8 +425,8 @@
       "t": "Hier nicht geprüft"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "6273ff1091a2",
-      "t": "Wir haben nicht geprüft, ob DbGate beides übernehmen kann, planen Sie also Zeit ein, sie erneut einzurichten."
+      "h": "19baeeb0e36e",
+      "t": "Wir haben nicht geprüft, ob DbGate beide übernehmen kann. **Planen Sie daher Zeit ein, um sie erneut einzurichten**."
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",

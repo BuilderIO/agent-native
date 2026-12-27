@@ -213,20 +213,20 @@
       "t": "Hacker News, 2026"
     },
     "alt:word:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "t": "Wordcraft no detectó el espaciado después de los párrafos y no pude usar \"Remove spacing after paragraph\", aunque en Word sí funcionó."
+      "h": "2664d17eb383",
+      "t": "No puedo escribir en vietnamita con ibus-unikey, m17n"
     },
     "alt:word:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Opiniones de usuarios de la tienda de aplicaciones de Linux, 2026"
     },
     "alt:word:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
       "t": "¿Qué pasa si WordCraft se bloquea mientras escribo?"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "4a726e96c492",
-      "t": "La documentación de WordCraft indica que la aplicación de escritorio guarda copias de recuperación, salvo en los archivos protegidos con contraseña. No hemos comprobado la recuperación en la versión web. Guarde una copia de seguridad aparte de los borradores importantes."
+      "h": "2138a13b8a34",
+      "t": "**Guarda una copia de seguridad aparte de los borradores importantes.** La aplicación de escritorio de WordCraft guarda copias de recuperación, salvo en los archivos protegidos con contraseña. No hemos comprobado la recuperación en la versión web."
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -625,8 +625,8 @@
       "t": "15 de 22"
     },
     "alt:word:compat.table.row[1].c[2]": {
-      "h": "2fd1b761e033",
-      "t": "La mayoría de los documentos se veían distintos en Word. En uno, las notas al pie empezaban por 8 en vez de 1."
+      "h": "bb58e7ff8ec3",
+      "t": "La mayoría de los documentos se veían diferentes en Word. En uno, las **notas al pie empezaban por el 8 en vez de por el 1**."
     },
     "alt:word:compat.table.row[2].c[0]": {
       "h": "1b2b26bb5426",
@@ -637,8 +637,8 @@
       "t": "18 de 22"
     },
     "alt:word:compat.table.row[2].c[2]": {
-      "h": "ef533f7b084f",
-      "t": "En otros archivos guardados desde su ventana de escritorio, algunos comentarios ocultos perdieron el vínculo con la página y las palabras quedaron pegadas en los pies de foto."
+      "h": "13b3bf1ad76c",
+      "t": "En algunos otros archivos guardados desde su ventana de escritorio, **los comentarios ocultos perdieron los enlaces a la página** y las palabras aparecían juntas en los pies de foto."
     },
     "alt:word:compat.table.row[3].c[0]": {
       "h": "884529cd532b",
@@ -649,8 +649,8 @@
       "t": "18 de 21"
     },
     "alt:word:compat.table.row[3].c[2]": {
-      "h": "e24e55c803fb",
-      "t": "En otro documento con el control de cambios activado, una nueva edición se guardó como texto normal. Varios PDF de las Naciones Unidas perdieron el membrete."
+      "h": "091505c2096d",
+      "t": "En otro documento con el control de cambios activado, **una nueva edición se guardó como texto normal**. Varios PDF de las Naciones Unidas perdieron su membrete."
     },
     "orig:word:plans": {
       "h": "5a5d338cf0bc",

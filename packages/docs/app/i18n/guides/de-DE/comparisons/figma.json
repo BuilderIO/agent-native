@@ -2,11 +2,11 @@
   "units": {
     "alt:figma:lead": {
       "h": "8f04c37cc49b",
-      "t": "Die Buttons, Layouts und Prototypen Ihres Teams liegen alle in Figma. Wenn Sie zu einem kostenlosen Design-Tool wechseln: **Wie viel von dieser Arbeit kommt wirklich mit?**"
+      "t": "Die Buttons, Layouts und Prototypen Ihres Teams sind alle in Figma. Wenn Sie zu einem kostenlosen Design-Tool wechseln, **wie viel von dieser Arbeit können Sie mitnehmen?**"
     },
     "alt:figma:overview": {
       "h": "3b33c0812f29",
-      "t": "Mit FigCraft und OpenPencil können Sie direkt mit einer Figma-Datei starten. Agent-Native Design beginnt stattdessen mit einer Beschreibung der Seite, die Sie bauen möchten."
+      "t": "Mit FigCraft und OpenPencil können Sie mit einer Figma-Datei beginnen. Agent-Native Design startet mit einer Beschreibung der Seite, die Sie erstellen möchten."
     },
     "alt:figma:orig.intro": {
       "h": "7e776e904cc3",
@@ -207,6 +207,14 @@
     "alt:figma:app:figcraft.rev.q[0].source": {
       "h": "aa65f4bebea4",
       "t": "XDA Developers, 2026"
+    },
+    "alt:figma:app:figcraft.rev.q[1].text": {
+      "h": "e7a1273d7cf8",
+      "t": "…wird das Eingefügte als abgeflachte Vektorformen mit Beschneidungspfaden eingefügt. Text, Frames, automatisches Layout, Stile und Komponenten gehen verloren."
+    },
+    "alt:figma:app:figcraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:figma:app:figcraft.rev.qa[0].q": {
       "h": "eeb584f5c920",
@@ -461,8 +469,8 @@
       "t": "Abspielbar, einfacher"
     },
     "alt:figma:compat.table.row[0].c[2]": {
-      "h": "bb5341f2c9c3",
-      "t": "Sein Figma-Export lässt Musterfüllungen, Kommentare und Entwickler-Hinweise aus. Die exportierte Webseite lässt Scrollen und Überlagerungen aus."
+      "h": "2ebd74dd14f3",
+      "t": "Beim Figma-Export **fehlen Musterfüllungen, Kommentare und Entwicklernotizen**. Beim exportierten Webauftritt fehlen Scrollen und Overlays."
     },
     "alt:figma:compat.table.row[1].c[0]": {
       "h": "433a21e503da",
@@ -473,8 +481,8 @@
       "t": "Bildschirme können noch nicht verknüpft werden"
     },
     "alt:figma:compat.table.row[1].c[2]": {
-      "h": "cee051241902",
-      "t": "Speichern als erstellt eine separate Figma-Datei ohne Umwandlung. Farben, Text und Teile von Komponenten können sich in komplexen Designs ändern."
+      "h": "0f6207364d99",
+      "t": "Mit „Save As“ wird eine separate Figma-Datei ohne Konvertierung erstellt. **Farben, Text und Teile von Komponenten können sich** in komplexen Designs ändern."
     },
     "alt:figma:compat.table.row[2].c[0]": {
       "h": "9edbe9696899",
@@ -557,8 +565,8 @@
       "t": "Figma liegt vorn, wenn ein Team **eine Bibliothek gemeinsam nutzt oder auf Plugins angewiesen ist**. Alle vier Apps unterstützen Formen, Kommentare und Auto-Layout, das ein Design anpasst, wenn sich dessen Inhalt ändert.\n\nFür Prototypen können Sie in FigCraft Bildschirme verknüpfen und ein Design durchspielen. OpenPencil kann Bildschirme noch nicht verknüpfen."
     },
     "cmp:figma:takeaway": {
-      "h": "da32fb47d013",
-      "t": "**Probieren Sie FigCraft für Offline-Prototypen aus**, wenn Sie allein gestalten. Verwenden Sie OpenPencil, um eine lokale Figma-Datei zu bearbeiten, und prüfen Sie die Kopie in Figma, bevor Sie sie zurückschicken.\n\nBleiben Sie bei Figma, wenn Ihr Team gemeinsam bearbeitet, eine Komponentenbibliothek teilt, auf Plugins angewiesen ist oder täglich bearbeitbare Dateien austauscht."
+      "h": "fcc587316a89",
+      "t": "**Probieren Sie FigCraft für Offline-Prototypen aus**, wenn Sie allein gestalten. Verwenden Sie OpenPencil für Änderungen an einer lokalen Figma-Datei und prüfen Sie die Kopie in Figma, bevor Sie sie zurücksenden.\n\n**Wählen Sie Agent-Native Design für eine interaktive Webseite**, wenn Sie mit einer Beschreibung beginnen möchten und keine Figma-Datei zurücksenden müssen.\n\n**Bleiben Sie bei Figma, wenn Ihr Team gemeinsam Änderungen vornimmt**, eine Komponentenbibliothek teilt, auf Plugins angewiesen ist oder täglich bearbeitbare Dateien austauscht."
     },
     "cmp:figma:method": {
       "h": "7fe2e4acf5ff",
@@ -652,6 +660,10 @@
       "h": "9b8928f4f045",
       "t": "**Ein Layout, das sie bereits kennen.** Ein Rezensent fand Werkzeuge immer wieder dort, wo Figma sie hält."
     },
+    "cmp:figma:fb[1].miss": {
+      "h": "baaf99e12ccd",
+      "t": "**Bearbeitbare Ebenen beim Einfügen in Figma.** Ein Nutzer berichtet, dass beim Einfügen eines Designs aus FigCraft in Figma Text und Komponenten in flache Formen umgewandelt werden."
+    },
     "cmp:figma:fb[1].q[0].text": {
       "h": "66e65187e192",
       "t": "Die meiste meiner bisher in diesem Werkzeug verbrachten Zeit ging darauf, nach meinen regelmäßigen Werkzeugen zu greifen und sie dort zu finden, wo Figma sie hält."
@@ -659,6 +671,14 @@
     "cmp:figma:fb[1].q[0].source": {
       "h": "aa65f4bebea4",
       "t": "XDA Developers, 2026"
+    },
+    "cmp:figma:fb[1].q[1].text": {
+      "h": "e7a1273d7cf8",
+      "t": "…wird das Eingefügte als abgeflachte Vektorformen mit Beschneidungspfaden eingefügt. Text, Frames, automatisches Layout, Stile und Komponenten gehen verloren."
+    },
+    "cmp:figma:fb[1].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:figma:fb[2].love": {
       "h": "ac4e0e12413c",

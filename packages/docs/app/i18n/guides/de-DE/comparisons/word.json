@@ -213,20 +213,20 @@
       "t": "Hacker News, 2026"
     },
     "alt:word:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "t": "Wordcraft hat den Abstand nach Absätzen nicht erkannt, und ich konnte „Remove spacing after paragraph“ nicht verwenden. In Word hat es funktioniert."
+      "h": "2664d17eb383",
+      "t": "Ich kann über ibus-unikey, m17n kein Vietnamesisch eingeben"
     },
     "alt:word:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Bewertungen im Linux-App-Store, 2026"
     },
     "alt:word:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
       "t": "Was passiert, wenn WordCraft während des Schreibens abstürzt?"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "4a726e96c492",
-      "t": "Laut der Dokumentation von WordCraft speichert die Desktop-App Wiederherstellungskopien, außer bei passwortgeschützten Dateien. Wir haben die Wiederherstellung in der Web-Version nicht geprüft. Erstellen Sie für wichtige Entwürfe ein separates Backup."
+      "h": "2138a13b8a34",
+      "t": "**Bewahren Sie wichtige Entwürfe zusätzlich als separate Sicherung auf.** Die Desktop-App von WordCraft speichert Wiederherstellungskopien, außer bei passwortgeschützten Dateien. Wir haben die Wiederherstellung in der Webversion nicht geprüft."
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -625,8 +625,8 @@
       "t": "15 von 22"
     },
     "alt:word:compat.table.row[1].c[2]": {
-      "h": "2fd1b761e033",
-      "t": "Die meisten Dokumente sahen in Word anders aus. In einem begannen die Fußnoten bei 8 statt bei 1."
+      "h": "bb58e7ff8ec3",
+      "t": "Die meisten Dokumente sahen in Word anders aus. In einem begannen die **Fußnoten bei 8 statt bei 1**."
     },
     "alt:word:compat.table.row[2].c[0]": {
       "h": "1b2b26bb5426",
@@ -637,8 +637,8 @@
       "t": "18 von 22"
     },
     "alt:word:compat.table.row[2].c[2]": {
-      "h": "ef533f7b084f",
-      "t": "In einigen anderen Dateien, die über das Desktop-Fenster gespeichert wurden, verloren ausgeblendete Kommentare ihre Verknüpfung mit der Seite, und Wörter liefen in Bildunterschriften zusammen."
+      "h": "13b3bf1ad76c",
+      "t": "In einigen anderen Dateien, die im Desktop-Fenster gespeichert wurden, verloren **ausgeblendete Kommentare ihre Verknüpfung mit der Seite** und Wörter liefen in Bildunterschriften zusammen."
     },
     "alt:word:compat.table.row[3].c[0]": {
       "h": "884529cd532b",
@@ -649,8 +649,8 @@
       "t": "18 von 21"
     },
     "alt:word:compat.table.row[3].c[2]": {
-      "h": "e24e55c803fb",
-      "t": "In einem separaten Dokument mit aktivierter Änderungsverfolgung wurde eine neue Änderung als gewöhnlicher Text gespeichert. Bei mehreren PDFs der Vereinten Nationen fehlte der Briefkopf."
+      "h": "091505c2096d",
+      "t": "In einem separaten Dokument mit aktivierter Änderungsverfolgung wurde **eine neue Änderung als gewöhnlicher Text gespeichert**. In mehreren PDFs der Vereinten Nationen fehlte der Briefkopf."
     },
     "orig:word:plans": {
       "h": "5a5d338cf0bc",

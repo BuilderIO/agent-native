@@ -2,11 +2,11 @@
   "units": {
     "alt:figma:lead": {
       "h": "8f04c37cc49b",
-      "t": "Los botones, diseños y prototipos de tu equipo están todos en Figma. Si cambias a una herramienta de diseño gratuita, **¿cuánto de ese trabajo viene contigo?**"
+      "t": "Los botones, diseños y prototipos de su equipo están en Figma. Si se cambia a una herramienta de diseño gratuita, **¿cuánto de ese trabajo se lleva consigo?**"
     },
     "alt:figma:overview": {
       "h": "3b33c0812f29",
-      "t": "FigCraft y OpenPencil te permiten empezar con un archivo de Figma. Agent-Native Design empieza con una descripción de la página que quieres construir."
+      "t": "FigCraft y OpenPencil le permiten empezar con un archivo de Figma. Agent-Native Design empieza con una descripción de la página que quiere crear."
     },
     "alt:figma:orig.intro": {
       "h": "7e776e904cc3",
@@ -207,6 +207,14 @@
     "alt:figma:app:figcraft.rev.q[0].source": {
       "h": "aa65f4bebea4",
       "t": "XDA Developers, 2026"
+    },
+    "alt:figma:app:figcraft.rev.q[1].text": {
+      "h": "e7a1273d7cf8",
+      "t": "…el contenido pegado llega como formas vectoriales aplanadas con trazados de recorte. Se pierden el texto, los marcos, el diseño automático, los estilos y los componentes."
+    },
+    "alt:figma:app:figcraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:figma:app:figcraft.rev.qa[0].q": {
       "h": "eeb584f5c920",
@@ -461,8 +469,8 @@
       "t": "Reproducible, más sencillo"
     },
     "alt:figma:compat.table.row[0].c[2]": {
-      "h": "bb5341f2c9c3",
-      "t": "Su exportación a Figma deja fuera rellenos de patrón, comentarios y notas para desarrolladores. La página web exportada deja fuera el desplazamiento y las superposiciones."
+      "h": "2ebd74dd14f3",
+      "t": "Su exportación de Figma **omite los rellenos de patrón, los comentarios y las notas para desarrolladores**. La página web exportada omite el desplazamiento y las superposiciones."
     },
     "alt:figma:compat.table.row[1].c[0]": {
       "h": "433a21e503da",
@@ -473,8 +481,8 @@
       "t": "Las pantallas aún no pueden enlazarse"
     },
     "alt:figma:compat.table.row[1].c[2]": {
-      "h": "cee051241902",
-      "t": "Guardar como hace un archivo de Figma separado sin conversión. Los colores, el texto y partes de los componentes pueden cambiar en diseños complejos."
+      "h": "0f6207364d99",
+      "t": "Guardar como crea un archivo de Figma independiente sin conversión. **Los colores, el texto y partes de los componentes pueden cambiar** en diseños complejos."
     },
     "alt:figma:compat.table.row[2].c[0]": {
       "h": "9edbe9696899",
@@ -557,8 +565,8 @@
       "t": "Figma lleva ventaja cuando un equipo **comparte una biblioteca o depende de plugins**. Las cuatro aplicaciones admiten formas, comentarios y diseño automático, que cambia el tamaño del diseño a medida que cambia su contenido.\n\nPara los prototipos, FigCraft permite enlazar pantallas y recorrer un diseño. OpenPencil todavía no puede enlazarlas."
     },
     "cmp:figma:takeaway": {
-      "h": "da32fb47d013",
-      "t": "**Prueba FigCraft para crear prototipos sin conexión** si diseñas por tu cuenta. Usa OpenPencil para editar un archivo local de Figma y comprueba la copia en Figma antes de devolverla.\n\nSigue con Figma si tu equipo edita en conjunto, comparte una biblioteca de componentes, depende de plugins o intercambia archivos editables a diario."
+      "h": "fcc587316a89",
+      "t": "**Pruebe FigCraft para crear prototipos sin conexión** si diseña por su cuenta. Use OpenPencil para editar un archivo de Figma local y compruebe la copia en Figma antes de enviarla de vuelta.\n\n**Elija Agent-Native Design para crear una página web interactiva** si quiere empezar con una descripción y no necesita enviar un archivo de Figma de vuelta.\n\n**Siga usando Figma si su equipo edita en conjunto**, comparte una biblioteca de componentes, depende de los plugins o intercambia archivos editables a diario."
     },
     "cmp:figma:method": {
       "h": "7fe2e4acf5ff",
@@ -652,6 +660,10 @@
       "h": "9b8928f4f045",
       "t": "**Un diseño que ya conocen.** Un reseñador seguía encontrando las herramientas donde Figma las guarda."
     },
+    "cmp:figma:fb[1].miss": {
+      "h": "baaf99e12ccd",
+      "t": "**Capas editables al pegar en Figma.** Un usuario comenta que, al pegar un diseño de FigCraft en Figma, el texto y los componentes se convierten en formas planas."
+    },
     "cmp:figma:fb[1].q[0].text": {
       "h": "66e65187e192",
       "t": "La mayor parte de mi tiempo en esta herramienta hasta ahora ha sido buscar mis herramientas habituales y encontrarlas donde Figma las guarda."
@@ -659,6 +671,14 @@
     "cmp:figma:fb[1].q[0].source": {
       "h": "aa65f4bebea4",
       "t": "XDA Developers, 2026"
+    },
+    "cmp:figma:fb[1].q[1].text": {
+      "h": "e7a1273d7cf8",
+      "t": "…el contenido pegado llega como formas vectoriales aplanadas con trazados de recorte. Se pierden el texto, los marcos, el diseño automático, los estilos y los componentes."
+    },
+    "cmp:figma:fb[1].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:figma:fb[2].love": {
       "h": "ac4e0e12413c",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "c75f5ea2709b",
-      "t": "Midjourney macht aus wenigen Wörtern eine neue Illustration. Eine ganze Serie auf dem eigenen Computer zu erstellen, bedeutet, herauszufinden, **wie sich der Look** in jedem Bild wiederholen lässt."
+      "h": "85cbabe54dd0",
+      "t": "Wie sorgen Sie dafür, dass **eine Illustrationsreihe einheitlich aussieht**, wenn Sie Midjourney verlassen und die Bilder auf Ihrem eigenen Computer erstellen?"
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",
@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "alt:midjourney:app:comfyui.rev.q[4].text": {
-      "h": "947b8a139375",
-      "t": "Auf der Hasseite ist ComfyUI auf einem Bildschirm normaler Größe mit einem Trackpad einfach so, so schwer zu benutzen."
+      "h": "a647514b3392",
+      "t": "Ich habe ein reines AMD-System mit einer 9070 (nicht XT) und kämpfe mich seit Wochen mit Comfy UI herum …"
     },
     "alt:midjourney:app:comfyui.rev.q[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
     },
     "alt:midjourney:app:comfyui.rev.qa[0].q": {
       "h": "e939cc15fe75",
@@ -437,8 +437,8 @@
       "t": "In der Datei gespeicherte Einstellungen (Dokumentation)"
     },
     "alt:midjourney:compat.table.row[0].c[2]": {
-      "h": "23500d6c6d29",
-      "t": "Alle zurückrufen funktioniert bei in InvokeAI erstellten Bildern, nicht bei Midjourney-Downloads. Ein anderes Modell kann mit denselben Worten einen anderen Look geben."
+      "h": "efae03beac7d",
+      "t": "Recall funktioniert nur mit Bildern aus InvokeAI, **nicht mit Midjourney-Downloads**. Ein anderes Modell kann mit denselben Worten einen anderen Look erzeugen."
     },
     "alt:midjourney:compat.table.row[1].c[0]": {
       "h": "fc8d83c63b9e",

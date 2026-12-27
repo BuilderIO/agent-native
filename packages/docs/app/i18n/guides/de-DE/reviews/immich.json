@@ -5,8 +5,8 @@
       "t": "Immich im Test: Kann es Google Fotos 2027 ersetzen?"
     },
     "rev:immich:edition": {
-      "h": "64afc787af5a",
-      "t": "Dezember 2026 · Immich 4.0.1 · Vollversion, laut den Anleitungen"
+      "h": "7f0732c3d57c",
+      "t": "Stand: Dezember 2026 · Selbst gehostetes Immich"
     },
     "rev:immich:intro": {
       "h": "cff2bc48af16",
@@ -41,8 +41,8 @@
       "t": "Funktionen"
     },
     "rev:immich:tradeoff": {
-      "h": "188adc0bf485",
-      "t": "Die Anleitungen von Immich behandeln die Telefonsicherung, die Suche nach Beschreibungen, Gesichtsgruppen und geteilte Alben. **Mit Google Photos können Sie außerdem Objekte entfernen und auf unterstützten Smartphones Fragen zu Bildern stellen.**"
+      "h": "0cfab4d24c78",
+      "t": "**Google Photos bietet mehr Bearbeitungswerkzeuge**, darunter das Entfernen von Objekten. Auf unterstützten Smartphones können Sie außerdem Fragen zu Bildern stellen. Mit Ihrem eigenen Immich-Server erhalten Sie Smartphone-Backups, eine Suche nach Beschreibungen, Gesichtsgruppen und geteilte Alben."
     },
     "rev:immich:takeaway": {
       "h": "a91f5dbcf15d",
@@ -61,8 +61,8 @@
       "t": "Mit Immich können Sie die Fotos Ihrer Familie auf Ihren eigenen Laufwerken speichern. Wenn die ganze Familie die App nutzt, übernehmen Sie auch **die Aufgabe, die Backups für alle am Laufen zu halten**."
     },
     "rev:immich:v.good[0]": {
-      "h": "0047c644a081",
-      "t": "**Sie finden ein Foto auch ohne das Aufnahmedatum zu wissen.** In den Anleitungen von Immich wird erklärt, wie Sie ein Gesicht benennen oder auf Ihrem eigenen Server nach einer Szene suchen."
+      "h": "75473c53afd9",
+      "t": "**Sie können ein Foto finden, ohne sich an das Datum zu erinnern.** Auf Ihrem eigenen Server können Sie ein Gesicht benennen oder nach einer Szene suchen."
     },
     "rev:immich:v.good[1]": {
       "h": "d69bec1c420c",
@@ -97,12 +97,16 @@
       "t": "Ein Leuchtturm auf einer bewaldeten Landzunge im Fotobetrachter von Immich"
     },
     "rev:immich:method[0][0]": {
-      "h": "2563d97d3ad6",
-      "t": "Ein Gemini-Modell hat dabei geholfen, die Nutzerbewertungen auf dieser Seite zu sortieren. Google, der Hersteller des Modells, entwickelt auch Google Fotos."
+      "h": "3331a04c6315",
+      "t": "Wir haben die Anleitungen für die vollständige Version von Immich 4.0.1 verwendet. Wir haben nicht ausprobiert, eine Google-Photos-Bibliothek mit immich-go zu übertragen, dem separaten Befehlszeilenwerkzeug, das Immich empfiehlt."
     },
     "rev:immich:method[1][0]": {
+      "h": "2563d97d3ad6",
+      "t": "Ein Gemini-Modell hat dabei geholfen, die Nutzerbewertungen auf dieser Seite zu sortieren. Google, das Unternehmen hinter dem Modell, entwickelt auch Google Photos."
+    },
+    "rev:immich:method[2][0]": {
       "h": "63cff3f95dfd",
-      "t": "Google Fotos ist eine Marke von Google LLC. Dieser Test wird weder von Google unterstützt noch besteht eine Verbindung zu Google."
+      "t": "Google Photos ist eine Marke von Google LLC. Diese Bewertung wird weder von Google unterstützt noch besteht eine Verbindung zu Google."
     },
     "rev:immich:cred[0].text": {
       "h": "351cb7e54b99",
@@ -141,28 +145,28 @@
       "t": "Umzug nicht getestet"
     },
     "rev:immich:compat.table.row[0].c[1]": {
-      "h": "143981289a65",
-      "t": "Bewahren Sie die zusätzlichen Dateien bei Ihren Fotos auf. Google Takeout kann dort Kommentare ablegen. Immich empfiehlt immich-go, ein separates Befehlszeilen-Tool, das den Export einliest."
+      "h": "913198bb56a6",
+      "t": "Bewahren Sie die zusätzlichen Dateien neben Ihren Fotos auf, da Google Takeout dort Kommentare ablegen kann. Das separate Importwerkzeug immich-go liest diese Dateien ein."
     },
     "rev:immich:compat.table.row[1].c[0]": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
     "rev:immich:compat.table.row[1].c[1]": {
-      "h": "bc0f6b1f0f80",
-      "t": "Wir haben nicht geprüft, ob diese Inhalte übertragen werden. In Immich erstellte Alben und Namen stehen in der Datenbank. Sichern Sie diese zusammen mit den Fotos."
+      "h": "6df1d6c43449",
+      "t": "Wir haben nicht geprüft, ob diese Inhalte übernommen werden. Alben und Namen, die Sie in Immich anlegen, werden in der Datenbank gespeichert. **Sichern Sie diese zusammen mit den Fotos.**"
     },
     "rev:immich:story:find-a-photo.heading": {
       "h": "0fd71ae2f0e7",
       "t": "Können Sie nach Personen oder Szenen suchen?"
     },
     "rev:immich:story:find-a-photo.b[0].t[0]": {
-      "h": "7b7703c31334",
-      "t": "**Die Vollversion kann Personen und Szenen finden.** Laut den Anleitungen von Immich können Sie ein Gesicht benennen oder nach einer Szene suchen, zum Beispiel „Sonnenaufgang am Strand“."
+      "h": "20470c195475",
+      "t": "**Die vollständige Version kann Personen und Szenen finden.** Sie können ein Gesicht benennen oder nach einer Szene suchen, etwa „Sonnenaufgang am Strand“."
     },
     "rev:immich:story:find-a-photo.b[1].t[0]": {
-      "h": "275e7ec10d4b",
-      "t": "In der Agent-Native-Version sind beide Funktionen deaktiviert. Auf unterstützten Smartphones kann Googles Ask Photos auch Fragen beantworten, etwa „Wo haben wir in Lissabon gegessen?“"
+      "h": "fb683bdffe85",
+      "t": "Beide Suchfunktionen sind in der hier verfügbaren Version deaktiviert. Auf unterstützten Smartphones kann Google Photos mit Ask Photos auch Fragen beantworten, etwa „Wo haben wir in Lissabon gegessen?“"
     },
     "rev:immich:story:find-a-photo.b[2].img[0].alt": {
       "h": "b3dc0d448a93",
@@ -173,8 +177,8 @@
       "t": "Läuft die Telefonsicherung automatisch?"
     },
     "rev:immich:story:phone-backup.b[0].t[0]": {
-      "h": "bddda964785f",
-      "t": "**Ja, aber prüfen Sie, ob die neuesten Fotos angekommen sind, bevor Sie Ihr Smartphone leeren.** Laut der Anleitung von Immich sichert die App ausgewählte Alben, wenn Sie sie öffnen, und regelmäßig im Hintergrund. Standardmäßig geschieht das über WLAN."
+      "h": "0cd42807f024",
+      "t": "**Ja, aber prüfen Sie, ob die neuesten Fotos angekommen sind, bevor Sie Ihr Smartphone leeren.** Die App sichert ausgewählte Alben, wenn Sie sie öffnen, und regelmäßig im Hintergrund, standardmäßig über WLAN."
     },
     "rev:immich:story:phone-backup.b[1].t[0]": {
       "h": "906928c7e390",
@@ -189,8 +193,8 @@
       "t": "Wie einfach lassen sich Alben teilen?"
     },
     "rev:immich:story:share-an-album.b[0].t[0]": {
-      "h": "f2ca30f6bdae",
-      "t": "**Mit Personen auf Ihrem Server einfach, mit allen anderen schwieriger.** Laut dem Freigabeleitfaden von Immich können Personen mit einem Konto eigene Fotos zu einem Album hinzufügen. "
+      "h": "c3068162edb5",
+      "t": "**Mit Personen auf Ihrem Server einfach, mit allen anderen schwieriger.** Personen mit einem Konto können eigene Fotos zu einem Album hinzufügen. "
     },
     "rev:immich:story:share-an-album.b[1].t[0]": {
       "h": "b94572d9d66c",
@@ -209,8 +213,8 @@
       "t": "Ist Immich wirklich kostenlos?"
     },
     "rev:immich:qa[0][1]": {
-      "h": "6cf8899d851a",
-      "t": "Laut den Entwicklern von Immich ist die Software kostenlos und Beiträge sind freiwillig. Computer, Laufwerke und Strom stellen Sie selbst bereit."
+      "h": "4ff3b0904a41",
+      "t": "**Die Software ist kostenlos**, und Beiträge sind freiwillig. Computer, Laufwerke und Strom stellen Sie selbst bereit."
     },
     "rev:immich:qa[0][2]": {
       "h": "d21407f28600",
@@ -221,8 +225,8 @@
       "t": "Welchen Computer braucht Immich?"
     },
     "rev:immich:qa[1][1]": {
-      "h": "5a28c53268f9",
-      "t": "Immich empfiehlt Linux mit 8 GB Arbeitsspeicher und verlangt mindestens 6 GB. Mit 4 GB kann es funktionieren, wenn Funktionen wie die Gesichtserkennung deaktiviert sind. Docker auf Mac oder Windows ist möglich, wird von den Entwicklern aber nicht empfohlen und nur eingeschränkt unterstützt."
+      "h": "23d31e428ce2",
+      "t": "Immich empfiehlt **Linux mit 8 GB Arbeitsspeicher** und verlangt mindestens 6 GB. Mit 4 GB kann es funktionieren, wenn Funktionen wie Gesichtserkennung nicht genutzt werden. Docker auf Mac oder Windows ist möglich, wird von den Entwicklern jedoch nicht empfohlen und nur eingeschränkt unterstützt."
     },
     "rev:immich:qa[1][2]": {
       "h": "ec0739761dd6",
@@ -257,8 +261,8 @@
       "t": "Kann ich Immich nutzen, wenn ich nicht zu Hause bin?"
     },
     "rev:immich:qa[4][1]": {
-      "h": "ade1c1ee0eae",
-      "t": "Immich beschreibt, wie Sie den Fernzugriff über ein privates Netzwerk wie Tailscale einrichten. **Auch Freunde brauchen eine Möglichkeit, Ihren Server zu erreichen**, um ein geteiltes Album zu öffnen."
+      "h": "35dcf5714d67",
+      "t": "Sie können den Fernzugriff über ein privates Netzwerk wie Tailscale einrichten. **Auch Ihre Freunde brauchen eine Möglichkeit, Ihren Server zu erreichen**, um ein geteiltes Album zu öffnen."
     },
     "rev:immich:qa[4][2]": {
       "h": "0be77e0d3a5c",
@@ -293,12 +297,12 @@
       "t": "Hacker News, 2024"
     },
     "rev:immich:rep:fb[0].q[1].text": {
-      "h": "649b447d7238",
-      "t": "In Google Fotos kann ich bis zum Jahr 2007 zurückscrollen, als meine digitale Fotosammlung begann."
+      "h": "1277ecd302b4",
+      "t": "Seit Jahren synchronisiere ich meine Fotos sowohl mit Apple Photos als auch mit Google Photos. Die Suche von Google ist besser, aber beide haben ihre Stärken."
     },
     "rev:immich:rep:fb[0].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "d0e8975662cc",
+      "t": "Mac Power Users, 2023"
     },
     "rev:immich:rep:fb[0].q[2].text": {
       "h": "1c4974099ff5",

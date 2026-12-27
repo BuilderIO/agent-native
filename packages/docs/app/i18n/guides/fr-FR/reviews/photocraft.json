@@ -5,8 +5,8 @@
       "t": "Avis sur PhotoCraft 2027 : peut-il remplacer Photoshop ?"
     },
     "rev:photocraft:edition": {
-      "h": "cb4708307641",
-      "t": "Testé en décembre 2026 · PhotoCraft 0.24.6 (Web et Mac) · Alpha précoce"
+      "h": "d32ce03a076a",
+      "t": "Évalué en décembre 2026 · Alpha précoce"
     },
     "rev:photocraft:intro": {
       "h": "35dab5d9de52",
@@ -29,12 +29,12 @@
       "t": "**Les raccourcis du pinceau et de l’outil Déplacement sont les mêmes que dans Photoshop, et chaque calque se trouve à côté de son masque.** Vous pouvez commencer à retoucher sans réapprendre les bases."
     },
     "rev:photocraft:result": {
-      "h": "12e0f4f0ae9c",
-      "t": "Get installe l’application web, dans laquelle nous avons vérifié les modèles Photoshop. Nous avons utilisé l’application Mac pour l’affiche, les pinceaux, les masques et les détourages."
+      "h": "b33a2072188d",
+      "t": "Vous pouvez fermer un projet, le rouvrir et continuer à peindre sur le même masque."
     },
     "rev:photocraft:snag": {
-      "h": "2833b129968a",
-      "t": "Nous avons pu rouvrir un projet et peindre de nouveau sur le même masque. Un masque que nous avions désactivé semblait toujours actif jusqu’à la réouverture du projet, même si l’export était correct."
+      "h": "b2a5e8c5de52",
+      "t": "Sur Mac, un masque que nous avions désactivé semblait toujours actif jusqu’à ce que nous rouvrions le projet. L’image exportée était correcte."
     },
     "rev:photocraft:proof": {
       "h": "e2f90bee2916",
@@ -45,8 +45,8 @@
       "t": "Fonctionnalités"
     },
     "rev:photocraft:tradeoff": {
-      "h": "d63f18993049",
-      "t": "Les courbes, les masques et les modes de fusion couvrent les besoins courants en retouche des couleurs. **Les retouches par lots sont plus difficiles à transférer**, car les plug-ins Photoshop ne se chargent pas et les actions peuvent s’arrêter sur une commande non prise en charge."
+      "h": "46b07b247503",
+      "t": "**Vérifiez vos retouches avant de changer d’outil.** Les courbes, les masques et les modes de fusion couvrent les retouches couleur courantes, mais les plug-ins Photoshop ne se chargent pas et une commande non prise en charge peut interrompre une action."
     },
     "rev:photocraft:takeaway": {
       "h": "786c1d2d26c5",
@@ -69,8 +69,8 @@
       "t": "**Un collègue peut toujours modifier du texte simple dans Photoshop.** Le nom de la ville que nous avons changé sur une affiche est resté modifiable lorsque nous avons renvoyé le PSD."
     },
     "rev:photocraft:v.good[1]": {
-      "h": "0578f57ea4c4",
-      "t": "**PhotoCraft est gratuit et open source, sans compte requis.** Ses créateurs proposent des versions pour Mac, Windows et Linux et indiquent que vous pouvez travailler hors ligne."
+      "h": "6dadcd6877bc",
+      "t": "**PhotoCraft est gratuit et open source, sans compte requis.** Vous pouvez l’utiliser hors ligne sur Mac, Windows et Linux."
     },
     "rev:photocraft:v.bad[0]": {
       "h": "0a15607b97bf",
@@ -217,8 +217,8 @@
       "t": "Image Photoshop : le titre est une image dans ce fichier. Pour en changer le texte, il faut donc remplacer le lettrage."
     },
     "rev:photocraft:cred[0].text": {
-      "h": "27fc02f7fe23",
-      "t": "Les séquences sur la teinte et la luminosité montrent l’édition Web de PhotoCraft."
+      "h": "f75cd37437c4",
+      "t": "Les extraits sur la teinte et la luminosité montrent la version disponible ici."
     },
     "rev:photocraft:compat.heading": {
       "h": "5142c9bd3efd",
@@ -353,8 +353,8 @@
       "t": "L’étoile supprimée dans PhotoCraft"
     },
     "rev:photocraft:story:removing-objects.b[4].t[0]": {
-      "h": "54ff74c97711",
-      "t": "PhotoCraft n’a pas de fonction Generative Fill intégrée. Vous ne pouvez donc pas saisir une invite pour ajouter un objet ou prolonger une scène. La "
+      "h": "c69c1b3a9b02",
+      "t": "**PhotoCraft ne dispose pas de sa propre fonction Generative Fill**, vous ne pouvez donc pas saisir une invite pour ajouter un objet ou prolonger une scène. Le "
     },
     "rev:photocraft:story:removing-objects.b[4].t[1]": {
       "h": "06471c99e112",
@@ -364,13 +364,13 @@
       "h": "ebc0c9edfa30",
       "t": "était toujours en attente en décembre 2026. "
     },
-    "rev:photocraft:story:removing-objects.b[4].t[3]": {
+    "rev:photocraft:story:removing-objects.b[5].t[0]": {
       "h": "cbccc3ad7aa2",
       "t": "OpenFill"
     },
-    "rev:photocraft:story:removing-objects.b[4].t[4]": {
+    "rev:photocraft:story:removing-objects.b[5].t[1]": {
       "h": "ea35374a3718",
-      "t": ", un module complémentaire gratuit en version bêta, indique qu’il peut faire les deux sur une carte graphique récente ou un Mac avec puce Apple. Nous ne l’avons pas essayé et son guide ne mentionne que les versions de PhotoCraft jusqu’à 0.23."
+      "t": ", un module complémentaire gratuit en version bêta, indique qu’il peut faire les deux sur une carte graphique récente ou un Mac avec puce Apple. Nous ne l’avons pas essayé, et son guide ne répertorie que les versions de PhotoCraft jusqu’à la 0.23."
     },
     "rev:photocraft:story:removing-objects.credit[0]": {
       "h": "94d6a11f3fd4",

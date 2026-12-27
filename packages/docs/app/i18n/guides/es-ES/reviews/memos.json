@@ -5,8 +5,8 @@
       "t": "Reseña de Memos: ¿puede un feed privado sustituir a Apple Notes en 2027?"
     },
     "rev:memos:edition": {
-      "h": "016b677d48d2",
-      "t": "Diciembre de 2026 · Memos 26.11.3 · Cualquier navegador, desde un ordenador o servidor que gestionas tú"
+      "h": "036707e39ca5",
+      "t": "Revisado en diciembre de 2026 · Funciona en un navegador de un ordenador o servidor que usted gestione"
     },
     "rev:memos:choice": {
       "h": "5cba897d77a6",
@@ -37,8 +37,8 @@
       "t": "Funciones"
     },
     "rev:memos:tradeoff": {
-      "h": "cf22fecad911",
-      "t": "**Puede guardar una foto de una página en Memos.** No encontramos ningún escáner en su guía.\n\nLa guía explica cómo dibujar en un boceto aparte o sobre una imagen, algo que no hemos probado.\n\nApple Notes permite escanear papel y escribir directamente en una nota."
+      "h": "02f753e703dc",
+      "t": "**Apple Notes es mejor para tomar notas a mano y en papel.** Le permite escanear una página y escribir directamente en una nota. No encontramos ningún escáner integrado en la documentación de Memos.\n\nMemos le permite adjuntar una foto y dibujar sobre ella, o hacer un boceto aparte. No hemos probado las herramientas de dibujo."
     },
     "rev:memos:takeaway": {
       "h": "6f88293b0e63",
@@ -97,8 +97,8 @@
       "t": "Quitamos la nota de Desarrollo de Apple Notes porque las actualizaciones de seguridad de Apple indican la fecha de las versiones de macOS, pero no cuándo cambió Notes."
     },
     "rev:memos:method[2][0]": {
-      "h": "8e939fdd8600",
-      "t": "Para Memos, usamos su documentación, el código publicado y opiniones de usuarios. Probamos a importar archivos en Apple Notes y creamos una lista de comprobación de ejemplo en un Mac. También usamos "
+      "h": "4ffd84393340",
+      "t": "Para Memos 26.11.3 consultamos su documentación, el código publicado y las opiniones de los usuarios. Probamos a importar archivos en Apple Notes y creamos una lista de comprobación de ejemplo en un Mac. También usamos "
     },
     "rev:memos:method[2][1]": {
       "h": "6446d3df08f0",
@@ -125,8 +125,8 @@
       "t": "Qué puedes importar"
     },
     "rev:memos:compat.table.takeaway": {
-      "h": "66a60ae4dc0a",
-      "t": "Empieza con notas breves nuevas y deja tu archivo de Apple Notes donde está."
+      "h": "75633ba39c0a",
+      "t": "**Empiece con notas nuevas.** Deje su archivo de Apple Notes donde está."
     },
     "rev:memos:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -141,16 +141,16 @@
       "t": "No las abre"
     },
     "rev:memos:compat.table.row[0].c[1]": {
-      "h": "63b5134f401b",
-      "t": "La página de importación de Memos solo acepta un archivo ZIP exportado por Memos. Probamos 10 notas Markdown publicadas de Apple Notes en Linux y rechazó todas porque no eran archivos ZIP. También puedes pegar las notas de una en una en el editor, y el texto se guarda."
+      "h": "a60323480796",
+      "t": "**Pegue el texto nota por nota.** El importador espera un archivo ZIP de Memos, así que rechazó los diez archivos Markdown de Apple Notes en Linux."
     },
     "rev:memos:compat.table.row[1].c[0]": {
       "h": "ead77453ad19",
       "t": "Markdown y archivos adjuntos"
     },
     "rev:memos:compat.table.row[1].c[1]": {
-      "h": "086f3379b824",
-      "t": "El formato de exportación guarda las notas como archivos Markdown y los archivos adjuntos por separado. No incluye las cuentas ni la configuración, así que haz una copia de seguridad de la base de datos y los archivos adjuntos antes de cada actualización."
+      "h": "ef9e29657aed",
+      "t": "El formato de exportación guarda las notas como archivos Markdown y los adjuntos por separado. No incluye las cuentas ni la configuración, así que **haga una copia de seguridad de la base de datos y los adjuntos** antes de cada actualización."
     },
     "rev:memos:story:find-a-note.heading": {
       "h": "a85ed7dfc746",
@@ -277,8 +277,8 @@
       "t": "¿Memos puede escanear papel o tomar notas a mano?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "9e2fc8e239f8",
-      "t": "Puede dibujar un boceto, anotar una imagen o adjuntar una foto de una página. No hemos probado las herramientas de dibujo y no hemos encontrado ningún escáner en la guía de Memos. Apple Notes permite hacer ambas cosas."
+      "h": "81d0f7d68cce",
+      "t": "Puede adjuntar una foto, anotarla o hacer un boceto aparte. No hemos probado el dibujo en Memos. Para escanear y escribir a mano directamente en una nota, use Apple Notes."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -301,12 +301,12 @@
       "t": "En Memos, puede dibujar en un boceto aparte o sobre una imagen, pero no en la propia nota. No lo hemos probado."
     },
     "rev:memos:note:import-folder": {
-      "h": "c23212c94798",
-      "t": "La guía de Apple indica que Notes puede importar una carpeta entera de archivos Markdown. Memos explica cómo restaurar sus propias copias de seguridad."
+      "h": "5756fdf9e208",
+      "t": "Apple Notes puede importar una carpeta de archivos Markdown. El importador de Memos espera su propio formato de copia de seguridad."
     },
     "rev:memos:note:save-all": {
-      "h": "18ca42448518",
-      "t": "La guía de Apple explica cómo exportar una nota cada vez. El formato de exportación de Memos usa archivos Markdown para las notas y archivos aparte para los adjuntos."
+      "h": "dbdc06133ed5",
+      "t": "Apple explica cómo exportar una nota cada vez. Una exportación de Memos guarda las notas como archivos Markdown y los adjuntos en archivos separados."
     },
     "rev:memos:note:record-audio": {
       "h": "c3970f9a0c51",

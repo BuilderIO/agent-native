@@ -9,8 +9,8 @@
       "t": "Probado en diciembre de 2026 en Linux. No se abrió en un Mac"
     },
     "rev:marktext:intro": {
-      "h": "9ba4c1a8ea64",
-      "t": "MarkText es un editor de Markdown gratuito que funciona de forma muy parecida a Typora, para quienes quieren escribir con esa página limpia sin pagar. Vuelve a recibir actualizaciones tras cuatro años de pausa."
+      "h": "c802f1f3b73d",
+      "t": "MarkText es un editor de Markdown gratuito que funciona de forma muy parecida a Typora, pensado para quienes quieren **esa escritura en una página limpia sin pagar**. Se vuelve a actualizar tras cuatro años sin cambios."
     },
     "rev:marktext:speed": {
       "h": "ee97513ca36b",
@@ -165,8 +165,8 @@
       "t": "Se pierden celdas adicionales al guardar"
     },
     "rev:marktext:compat.table.row[1].c[1]": {
-      "h": "221858d7d932",
-      "t": "Al guardar después de cambiar un título, se borraron definitivamente las celdas adicionales de las filas más anchas que sus encabezados. Deshacer no las recuperó."
+      "h": "0d3d5b505b5c",
+      "t": "Al guardar después de cambiar un título, **se borraron para siempre las celdas adicionales de las filas más anchas que sus encabezados**; Deshacer no las recuperó."
     },
     "rev:marktext:compat.table.row[2].c[0]": {
       "h": "d4affdb95e51",
@@ -337,8 +337,8 @@
       "t": "Hacker News, 2021"
     },
     "rev:marktext:note:mac-check": {
-      "h": "a84b0ebeae12",
-      "t": "La comprobación de línea de comandos del propio Mac aceptó Typora y rechazó MarkText. En las notas de lanzamiento de MarkText se indica que la versión para Mac no está firmada."
+      "h": "f0f32b8beb83",
+      "t": "La comprobación de línea de comandos integrada en un Mac aceptó Typora y rechazó MarkText. Su versión para Mac no está firmada."
     },
     "rev:marktext:note:slides": {
       "h": "e8d25286cf6f",
@@ -381,8 +381,8 @@
       "t": "MarkText envía un tipo, PlantUML, a un servidor web para generar el dibujo. Puedes elegir el servidor."
     },
     "rev:marktext:note:themes": {
-      "h": "2d6f9869e158",
-      "t": "La guía de MarkText enumera 33 temas."
+      "h": "e77593449800",
+      "t": "MarkText incluye 33 temas."
     },
     "rev:marktext:note:phone": {
       "h": "948c037d1eb0",

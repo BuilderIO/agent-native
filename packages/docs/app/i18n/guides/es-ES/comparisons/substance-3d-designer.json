@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "bf119828b137",
-      "t": "Ha creado un material en Designer y un compañero quiere cambiar el acabado en Painter. Un sustituto tiene que **conservar los controles deslizantes**, además de la textura."
+      "h": "08de06e3a946",
+      "t": "Si sustituyes Substance 3D Designer, **¿podrá un compañero seguir ajustando tu material en Painter** con los controles deslizantes que has creado?"
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",
@@ -233,8 +233,8 @@
       "t": "¿Puedo compartir los controles deslizantes sin MaterialCraft?"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[1].a": {
-      "h": "c3192dc24aea",
-      "t": "**No.** La guía de TextureCraft dice que puedes ajustar un material vinculado en su app de escritorio, pero solo si MaterialCraft también está instalado. Painter no puede leer el archivo, así que envía imágenes acabadas a quien no tenga ambas apps."
+      "h": "139543427961",
+      "t": "**Tu compañero necesita las dos aplicaciones de escritorio** para ajustar un material vinculado en TextureCraft. MaterialCraft debe estar instalado en el mismo ordenador. Painter no puede leer el archivo, así que envía imágenes terminadas a quien no tenga las dos aplicaciones."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[1].sources[0]": {
       "h": "6128f93f5904",
@@ -285,8 +285,8 @@
       "t": "Nada que convertir"
     },
     "alt:substance-3d-designer:compat.table.row[0].c[2]": {
-      "h": "9627774c54d7",
-      "t": "Los archivos SBSAR llevan controles deslizantes a otras apps, no los pasos de creación. Pide el proyecto SBS cuando la creación misma deba cambiar."
+      "h": "34b00d7a975e",
+      "t": "Los archivos SBSAR llevan los controles deslizantes a otras aplicaciones, pero no los pasos de creación. **Pide el proyecto SBS** si es necesario cambiar la propia creación."
     },
     "alt:substance-3d-designer:compat.table.row[1].c[0]": {
       "h": "286245e9e117",
@@ -297,8 +297,8 @@
       "t": "7 de 12 conservaron nuestro cambio"
     },
     "alt:substance-3d-designer:compat.table.row[1].c[2]": {
-      "h": "2e18d0d30d6e",
-      "t": "La edición web de MaterialCraft abrió los 12 proyectos. Siete copias se reabrieron en Designer sin reparación y conservaron nuestro cambio. Ambos lectores de IA estuvieron de acuerdo en que cuatro de esas siete se veían bien. Los otros cinco proyectos, todos metales construidos desde los mismos bloques, perdieron nuestro cambio y las conexiones entre bloques. Los creadores de MaterialCraft no prometen que cada cambio se transfiera."
+      "h": "74272f81b8c1",
+      "t": "La edición web de MaterialCraft abrió los 12 proyectos. Siete copias volvieron a abrirse en Designer sin necesidad de repararlas y conservaron nuestro cambio. Los dos lectores de IA coincidieron en que cuatro de esas siete tenían buen aspecto. Los otros cinco proyectos, todos ellos metales creados con los mismos bloques, **perdieron nuestro cambio** y las conexiones entre bloques. Los creadores de MaterialCraft no garantizan que se transfieran todos los cambios."
     },
     "alt:substance-3d-designer:compat.table.row[2].c[0]": {
       "h": "6a3d19ed8004",

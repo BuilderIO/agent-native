@@ -61,8 +61,8 @@
       "t": "**T3 Code vous convient si vous jonglez avec plusieurs tâches de codage et voulez savoir laquelle attend une réponse.** Une conversation active s’efface de la vue et revient quand l’agent a terminé ou a une question. Si vous passez de Conductor, vérifiez où chaque agent modifiera les fichiers.\n\nT3 Code démarre dans votre projet existant, sauf si vous choisissez une copie séparée."
     },
     "rev:t3:v.good[0]": {
-      "h": "669900c62486",
-      "t": "**Vous pouvez changer d’agent en cours de tâche.** La documentation de T3 Code indique que vous pouvez commencer avec Claude Code, puis confier la conversation à Codex. Les longues conversations sont raccourcies et les pièces jointes ne sont pas transférées. Envoyez donc à nouveau les fichiers dont le prochain agent a besoin."
+      "h": "724062b9a155",
+      "t": "**Vous pouvez changer d’agent en cours de tâche.** T3 Code indique que vous pouvez commencer avec Claude Code, puis transmettre la conversation à Codex. Les longues conversations sont raccourcies et les pièces jointes ne sont pas conservées. Envoyez donc à l’agent suivant les fichiers dont il a besoin."
     },
     "rev:t3:v.good[1]": {
       "h": "834059bf8d71",
@@ -125,8 +125,8 @@
       "t": "Ce que vous transférez"
     },
     "rev:t3:compat.table.takeaway": {
-      "h": "6d91af516fa9",
-      "t": "Enregistrez vos modifications sur une branche, puis ouvrez le même projet dans T3 Code."
+      "h": "d564853d1c9f",
+      "t": "**Enregistrez vos modifications sur une branche, puis ouvrez le même projet dans T3 Code.**"
     },
     "rev:t3:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -149,8 +149,8 @@
       "t": "Importé, pièces jointes ignorées"
     },
     "rev:t3:compat.table.row[1].c[1]": {
-      "h": "9132a14e74fa",
-      "t": "Le guide de T3 Code indique que l’application peut les importer depuis votre ordinateur."
+      "h": "53ff9d8df9f6",
+      "t": "**T3 Code indique qu’il peut les importer depuis votre ordinateur.**"
     },
     "rev:t3:compat.table.row[2].c[0]": {
       "h": "d16948e73a68",
@@ -165,8 +165,8 @@
       "t": "T3 Code peut-il donner à chaque tâche sa propre copie du projet ?"
     },
     "rev:t3:story:copies.b[0].t[0]": {
-      "h": "f492cad74386",
-      "t": "Oui, mais vous devez le demander. Conductor crée automatiquement une copie pour chaque tâche."
+      "h": "22988d4b343c",
+      "t": "**Oui, mais vous devez le demander.** Conductor crée automatiquement une copie pour chaque tâche."
     },
     "rev:t3:story:copies.b[1].t[0]": {
       "h": "a14b874a6dee",
@@ -237,8 +237,8 @@
       "t": "Pouvez-vous continuer depuis votre téléphone avec T3 Code ?"
     },
     "rev:t3:story:phone.b[0].t[0]": {
-      "h": "28eabcf4b28e",
-      "t": "Oui, tant que votre ordinateur reste allumé. **Votre téléphone sert de télécommande.** Vous pouvez lancer une tâche, lire les modifications et approuver l’étape suivante de l’agent où que vous soyez, mais le travail s’effectue sur votre ordinateur."
+      "h": "d77ca33808fb",
+      "t": "**Votre téléphone sert de télécommande, tant que votre ordinateur reste allumé.** Vous pouvez lancer une tâche, consulter les modifications et approuver l’étape suivante de l’agent lorsque vous êtes en déplacement, mais le travail s’effectue sur votre ordinateur."
     },
     "rev:t3:story:phone.b[1].t[0]": {
       "h": "a50cbb23cf82",
@@ -253,8 +253,8 @@
       "t": "T3 Connect relie votre téléphone à votre ordinateur lorsque vous vous connectez au même compte sur les deux appareils. Vous pouvez accéder gratuitement à trois ordinateurs au maximum, et votre téléphone ne compte pas dans cette limite."
     },
     "rev:t3:story:phone.b[4].t[0]": {
-      "h": "1d6787a68b54",
-      "t": "Laissez l’ordinateur éveillé. Le guide de T3 Code indique que fermer la dernière fenêtre de l’application de bureau met aussi fin à la connexion, sauf si vous avez configuré le service d’arrière-plan."
+      "h": "42fdee5514fb",
+      "t": "**La fermeture de la dernière fenêtre du bureau met fin à la connexion**, sauf si vous avez configuré le service d’arrière-plan. Laissez l’ordinateur allumé."
     },
     "rev:t3:story:phone.credit[0]": {
       "h": "949b2bad4e06",
@@ -289,8 +289,8 @@
       "t": "T3 Code peut-il mener une tâche jusqu’à la fusion d’une demande de fusion ?"
     },
     "rev:t3:story:finish.b[0].t[0]": {
-      "h": "955b13288932",
-      "t": "Oui. Vous pouvez commenter les lignes modifiées, renvoyer vos commentaires à l’agent, puis ouvrir et fusionner la pull request sans quitter T3 Code."
+      "h": "e815aca22616",
+      "t": "**Oui. Vous pouvez commenter les lignes modifiées, envoyer vos commentaires à l’agent, puis ouvrir et fusionner la pull request sans quitter T3 Code.**"
     },
     "rev:t3:story:finish.b[1].t[0]": {
       "h": "f917098b8b31",
@@ -305,8 +305,8 @@
       "t": "Conductor avec les espaces de travail à gauche, une discussion au centre et les fichiers modifiés sous un bouton Merge vert à droite"
     },
     "rev:t3:story:finish.b[4].t[0]": {
-      "h": "7d870f13adfe",
-      "t": "Si votre équipe n’utilise pas GitHub, la documentation de T3 Code mentionne aussi GitLab, Bitbucket et Azure DevOps. Conductor prend en charge d’autres hébergeurs Git sur votre Mac, mais Conductor Cloud nécessite GitHub."
+      "h": "7618080cc480",
+      "t": "Si votre équipe n’utilise pas GitHub, T3 Code propose aussi GitLab, Bitbucket et Azure DevOps. Conductor prend en charge d’autres hébergeurs Git sur votre Mac, mais Conductor Cloud nécessite GitHub."
     },
     "rev:t3:story:finish.credit[0]": {
       "h": "949b2bad4e06",

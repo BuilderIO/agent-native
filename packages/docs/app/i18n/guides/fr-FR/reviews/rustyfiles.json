@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:rustyfiles:tradeoff": {
-      "h": "9f4fd96a2d03",
-      "t": "**RustyFiles vous fait gagner une étape quand vous cherchez un fichier dans un ZIP.** Finder décompresse toute l’archive à l’ouverture. RustyFiles vous permet d’abord d’en parcourir le contenu.\n\nSon code public montre aussi qu’il peut ouvrir des dossiers intelligents existants. Sa version pour Mac est encore en bêta, et un ZIP qu’il crée peut omettre des fichiers liés. Vérifiez donc ce qu’il contient avant de supprimer les originaux."
+      "h": "6c3931900d1e",
+      "t": "**RustyFiles vous fait gagner une étape quand vous cherchez un fichier dans un ZIP.** Finder décompresse toute l’archive lorsque vous l’ouvrez. Avec RustyFiles, vous pouvez d’abord parcourir son contenu.\n\nIl peut aussi ouvrir les dossiers intelligents existants. Sa version pour Mac est encore en bêta, et un ZIP qu’il crée peut omettre des fichiers liés. Vérifiez donc le contenu avant de supprimer les originaux."
     },
     "rev:rustyfiles:takeaway": {
       "h": "abd9fffba4cd",
@@ -73,8 +73,8 @@
       "t": "**Rien à déplacer et rien à payer.** RustyFiles affiche les mêmes dossiers et étiquettes de couleur que Finder ; vous pouvez donc revenir à Finder à tout moment. L’application est gratuite et ne nécessite pas de compte."
     },
     "rev:rustyfiles:v.bad[0]": {
-      "h": "12340fd33273",
-      "t": "**RustyFiles a omis un fichier lié de notre ZIP, sans afficher de message.** Ces liens renvoient à d’autres fichiers ou dossiers. Sans eux, une application ou un projet de code peut cesser de fonctionner.\n\nUn rapport ouvert répertorie d’autres actions qui omettent un fichier ou s’interrompent en cours de route. Après une grosse copie, vérifiez les fichiers à destination avant de supprimer les originaux."
+      "h": "d319d2557b77",
+      "t": "**Un ZIP créé avec RustyFiles a omis un fichier lié, sans avertissement.** Ces liens pointent vers d’autres fichiers ou dossiers. Sans eux, une application ou un projet de code peut cesser de fonctionner.\n\nUn rapport ouvert répertorie d’autres actions qui omettent un fichier ou s’interrompent en cours de route. Après une copie volumineuse, vérifiez les fichiers à l’emplacement de destination avant de supprimer les originaux."
     },
     "rev:rustyfiles:v.bad[1]": {
       "h": "bdc47343946f",
@@ -213,8 +213,8 @@
       "t": "Ce qu’il vous faut"
     },
     "rev:rustyfiles:compat.table.takeaway": {
-      "h": "97d09cffd62c",
-      "t": "Vérifiez ce qui a été copié avant de supprimer les originaux."
+      "h": "d4d2cdc55023",
+      "t": "**Vérifiez le contenu avant de supprimer les originaux.**"
     },
     "rev:rustyfiles:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -285,8 +285,8 @@
       "t": "consulter le contenu d’un ZIP sans le décompresser"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[1].t[0]": {
-      "h": "a2f922dd5e03",
-      "t": "**Oui, vous pouvez vérifier un gros téléchargement avant de le décompresser.** Double-cliquez sur un ZIP et parcourez son contenu comme s’il s’agissait d’un dossier. Le code public de RustyFiles montre qu’il peut aussi extraire un seul fichier."
+      "h": "f5c5e6115a1b",
+      "t": "**Oui, pour vérifier le contenu d’un téléchargement volumineux avant de le décompresser.** Double-cliquez sur un ZIP et parcourez son contenu comme s’il s’agissait d’un dossier. Vous pouvez aussi en extraire un seul fichier."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
       "h": "cdccebc9f35a",
@@ -333,16 +333,16 @@
       "t": "**Oui, pour repérer rapidement un gros dossier.** RustyFiles représente le contenu d’un dossier par des blocs. Le plus gros bloc correspond à l’élément qui occupe le plus d’espace."
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
-      "h": "769d7ed127a6",
-      "t": "**Ne vous fiez pas tout de suite au total.** Le code public de RustyFiles montre qu’il ignore les dossiers qu’il ne peut pas ouvrir. Vérifiez donc le nombre de dossiers ignorés avant de décider quoi supprimer."
+      "h": "038c29714fba",
+      "t": "**Ne vous fiez pas tout de suite au total.** Les dossiers qu’il ne peut pas ouvrir ne sont pas comptés. Vérifiez donc le nombre de dossiers ignorés avant de décider quoi supprimer."
     },
     "rev:rustyfiles:qa[0][0]": {
       "h": "a997689714e0",
       "t": "RustyFiles est-il sûr ?"
     },
     "rev:rustyfiles:qa[0][1]": {
-      "h": "c9e1a2a9a898",
-      "t": "Son code source est public et aucun compte n’est nécessaire. La version Mac est en bêta, alors gardez une sauvegarde.\n\nTéléchargez-le uniquement depuis Apps & Mods, rustyfiles.com, sa page GitHub ou une autre source indiquée sur sa page GitHub. Son créateur avertit que rustyfiles.org distribue une copie contenant un mineur de cryptomonnaie caché."
+      "h": "2bcc14b6de4e",
+      "t": "**Son code source est public et il ne nécessite pas de compte.** La version pour Mac est en bêta, gardez donc une sauvegarde.\n\nTéléchargez-le uniquement depuis Apps & Mods, rustyfiles.com, sa page GitHub ou une autre source répertoriée sur sa page GitHub. Son créateur avertit que rustyfiles.org distribue une copie contenant un mineur de cryptomonnaie dissimulé."
     },
     "rev:rustyfiles:qa[0][2]": {
       "h": "5b3be13b29bd",
@@ -353,8 +353,8 @@
       "t": "Comment l’installer ?"
     },
     "rev:rustyfiles:qa[1][1]": {
-      "h": "c6900942ba0d",
-      "t": "Téléchargez-le depuis Apps & Mods (appelé Store dans les anciennes versions), ou ouvrez le téléchargement et faites-le glisser dans Applications, comme pour toute autre application Mac. Le guide de RustyFiles indique que son téléchargement Mac recherche les mises à jour.\n\nLa version Agent-Native désactive ces recherches."
+      "h": "163fe2cc4838",
+      "t": "**Téléchargez-le depuis Apps & Mods (appelé Store dans les anciennes versions) ou faites-le glisser dans Applications comme n’importe quelle autre application Mac.** RustyFiles indique que son téléchargement pour Mac vérifie la disponibilité des mises à jour.\n\nLa version Agent-Native désactive ces vérifications."
     },
     "rev:rustyfiles:qa[1][2]": {
       "h": "75f061af1310",
@@ -365,8 +365,8 @@
       "t": "Puis-je continuer à utiliser le Finder ?"
     },
     "rev:rustyfiles:qa[2][1]": {
-      "h": "cf65a42e02e6",
-      "t": "Oui. Les deux applications affichent les mêmes dossiers et étiquettes de couleur. Vous n’avez rien à importer."
+      "h": "c87f1d329102",
+      "t": "**Oui. Les deux applications affichent les mêmes dossiers et étiquettes de couleur.** Vous n’avez rien à importer."
     },
     "rev:rustyfiles:qa[2][2]": {
       "h": "c91df2b7c053",
@@ -377,8 +377,8 @@
       "t": "Puis-je utiliser RustyFiles sur un ancien Mac ?"
     },
     "rev:rustyfiles:qa[3][1]": {
-      "h": "3daf3069543c",
-      "t": "Vous avez besoin de macOS 26 ou version ultérieure. Agent-Native propose RustyFiles sur les Mac équipés d’une puce Apple."
+      "h": "9958f2386578",
+      "t": "**Vous avez besoin de macOS 26 ou d’une version ultérieure.** Agent-Native propose RustyFiles sur les Mac dotés d’une puce Apple."
     },
     "rev:rustyfiles:qa[3][2]": {
       "h": "5ea563a13662",
@@ -389,8 +389,8 @@
       "t": "Est-ce compatible avec Windows ?"
     },
     "rev:rustyfiles:qa[4][1]": {
-      "h": "c6e325e4932c",
-      "t": "Oui. Il existe aussi une version Windows. Cette page porte sur la version Mac."
+      "h": "9bbab9aaec63",
+      "t": "**Oui, il existe aussi une version pour Windows.** Cette page porte sur la version pour Mac."
     },
     "rev:rustyfiles:qa[4][2]": {
       "h": "c91df2b7c053",

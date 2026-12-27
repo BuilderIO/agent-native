@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "8e7336e4a8bd",
-      "t": "Un informe puede empezar como un borrador compartido y terminar como un PDF maquetado con cuidado. ¿Qué editores gratuitos permiten **escribir en equipo y seguir controlando la página impresa**?"
+      "h": "ba8a96b3d400",
+      "t": "Si tu equipo deja de usar Google Docs, ¿qué editores gratuitos permiten **escribir en equipo y controlar el aspecto del informe al imprimirlo**?"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -217,20 +217,20 @@
       "t": "Hacker News, 2026"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "t": "WordCraft no detectó el espaciado después de los párrafos y no pude usar «Quitar espaciado después del párrafo», mientras que en Word sí funcionaba."
+      "h": "2664d17eb383",
+      "t": "No puedo escribir en vietnamita con ibus-unikey, m17n"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Reseñas de tiendas de aplicaciones para Linux, 2026"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
       "t": "¿Qué pasa si WordCraft se cierra mientras escribo?"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "4a726e96c492",
-      "t": "La documentación de WordCraft dice que la app de escritorio guarda copias de recuperación excepto en archivos protegidos con contraseña. No hemos comprobado la recuperación en la edición web. Conserva una copia de seguridad separada de los borradores importantes."
+      "h": "2138a13b8a34",
+      "t": "**Guarda una copia de seguridad aparte de los borradores importantes.** La aplicación de escritorio de WordCraft guarda copias de recuperación, excepto de los archivos protegidos con contraseña. No hemos comprobado la recuperación en la edición web."
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -601,8 +601,8 @@
       "t": "Acepta o rechaza cada uno"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "398178f3c167",
-      "t": "La edición web guardó un documento corto como .docx pero no hizo nada cuando intentamos exportar el mismo documento a PDF."
+      "h": "c702ae7f19ae",
+      "t": "La edición web guardó un documento breve como .docx, pero **no hizo nada cuando intentamos exportar el mismo documento a PDF**."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -637,8 +637,8 @@
       "t": "Puede perder ediciones nuevas"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "3cba3ea36612",
-      "t": "Puedes aceptar o rechazar cambios registrados. La herramienta de línea de comandos guardó una edición nueva como texto normal incluso con el control activado."
+      "h": "2ca779749f7e",
+      "t": "Puedes aceptar o rechazar los cambios registrados. La herramienta de línea de comandos **guardó una edición nueva como texto normal aunque el seguimiento de cambios estaba activado**."
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
