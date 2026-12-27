@@ -458,7 +458,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions about GenOffice Sheets needed to grade user feedback.",
+          "We found 8 firsthand reports about GenOffice Sheets. A grade needs 10.",
         status: "Too few reports",
       },
     },
