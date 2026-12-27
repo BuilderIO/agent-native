@@ -482,14 +482,8 @@ const platformPhrase: Record<
 };
 
 export function separateTests(trial: Trial, extras: Trial[]) {
-  // A test apart that shares no app with the main one puts no grade in the
-  // table. Its grades and their note sit under its own results.
-  const graded = separateTestExtras(trial, extras).filter(
-    (extra) =>
-      !extra.apart ||
-      extra.runs.some(({ app }) => trial.runs.some((run) => run.app === app)),
-  );
-  if (!graded.length) return null;
+  const separate = separateTestExtras(trial, extras);
+  if (!separate.length) return null;
   if (trial.separateGradeSources) {
     const { shared, other, extra, sentence } = trial.separateGradeSources;
     return {
@@ -501,6 +495,14 @@ export function separateTests(trial: Trial, extras: Trial[]) {
         `We graded ${extra} for speed against ${shared}. ${shared} keeps its grade from the ${other} test. The two grades can’t be compared directly.`,
     };
   }
+  // A test apart that shares no app with the main one puts no grade in the
+  // table. Its grades and their note sit under its own results.
+  const graded = separate.filter(
+    (extra) =>
+      !extra.apart ||
+      extra.runs.some(({ app }) => trial.runs.some((run) => run.app === app)),
+  );
+  if (!graded.length) return null;
   const mainApps = trial.runs
     .map((r) => r.app)
     .filter((app) => !trial.timesOnly?.includes(app));
