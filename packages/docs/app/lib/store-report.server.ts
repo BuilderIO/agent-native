@@ -351,7 +351,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       note: `FilmCraft got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. ${filmcraftNote} That web edition stopped working twice with 4K files while we prepared another test. ${startScreens}`,
       replacesSourceNote: true,
     };
-  // The Concat review shows two apps from the CapCut test, so it borrows both.
   if (
     slug === "capcut" &&
     reviewId === "concat" &&
