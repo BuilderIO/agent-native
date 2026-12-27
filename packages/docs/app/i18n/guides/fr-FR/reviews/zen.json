@@ -9,8 +9,8 @@
       "t": "Décembre 2026 · Zen 1.27.1b pour Mac · D’après la documentation et notre test de vitesse"
     },
     "rev:zen:intro": {
-      "h": "b1d6b7387938",
-      "t": "Zen est un navigateur gratuit et open source pour les anciens utilisateurs d’Arc qui organisaient leur travail en espaces. Chaque projet dispose de son propre espace dans la barre latérale, avec ses onglets, ses épingles et ses dossiers. Les liens peuvent s’ouvrir dans un panneau d’aperçu. La migration demande une étape supplémentaire pour les onglets non épinglés et les mots de passe, et il faut trouver des équivalents Firefox aux extensions Chrome."
+      "h": "10df0c6a7c38",
+      "t": "Zen est un navigateur gratuit basé sur Firefox qui organise les onglets en espaces par projet. **Pouvez-vous retrouver votre configuration Arc, avec vos onglets, épingles et identifiants ?**"
     },
     "rev:zen:choice": {
       "h": "dcfd15cb73ba",
@@ -41,8 +41,8 @@
       "t": "Fonctionnalités"
     },
     "rev:zen:tradeoff": {
-      "h": "e59f22f33f32",
-      "t": "Zen couvre les espaces, les dossiers, l’affichage côte à côte et les aperçus de liens. **Vous aurez besoin d’extensions Firefox à la place des extensions Chrome**, et Zen indique que les vidéos protégées ne sont pas lisibles dans la version Mac et Windows que nous avons testée."
+      "h": "492619095e7d",
+      "t": "Zen propose des espaces, des dossiers, une vue partagée et des aperçus de liens. **Vous devrez utiliser des modules complémentaires Firefox à la place des extensions Chrome**, et Zen indique que les vidéos protégées ne sont pas lisibles dans la version Mac et Windows que nous avons testée. Le transfert demande une étape supplémentaire pour les onglets non épinglés et les mots de passe."
     },
     "rev:zen:takeaway": {
       "h": "a60bfe6e17f6",
@@ -535,46 +535,6 @@
     "orig:arc:perf.short[0ef479e0d8e9]": {
       "h": "cfcfb09e5a4e",
       "t": "Dessiner des vignettes"
-    },
-    "hl:zen[0].text": {
-      "h": "8d4bd6b2db00",
-      "t": "Je le recommande vivement comme remplacement presque identique à Arc, même s’il est basé sur Firefox."
-    },
-    "hl:zen[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[1].text": {
-      "h": "ebf48108fc57",
-      "t": "Zen est de loin mon expérience de navigation préférée, et j’utilise le web depuis Netscape en 1994."
-    },
-    "hl:zen[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[2].text": {
-      "h": "b80b16b55b99",
-      "t": "…je suis passé à Zen, qui avait presque toutes les fonctionnalités dont j’avais besoin, et je ne suis jamais revenu en arrière."
-    },
-    "hl:zen[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[3].text": {
-      "h": "9dec1045ba05",
-      "t": "J’ai vraiment envie d’aimer Zen, mais de temps en temps, il engloutit toute ma RAM."
-    },
-    "hl:zen[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[4].text": {
-      "h": "c9f837c67544",
-      "t": "J’essaie le navigateur Zen comme alternative, mais il lui manque beaucoup de fonctionnalités."
-    },
-    "hl:zen[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/zen:Arc:Compatibility.s": {
       "h": "f20d76e81929",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "c90db42ad74f",
-      "t": "ChatGPT est fourni avec un modèle prêt à répondre à votre première question. Open WebUI couvre presque tout dans notre tableau, avec **un serveur à configurer et un modèle à connecter**.\n\nJan est une application de bureau classique que vous téléchargez et ouvrez, avec un modèle qui s’exécute sur votre propre ordinateur."
+      "h": "1969fc855654",
+      "t": "ChatGPT est prêt à répondre à votre première question grâce à un modèle intégré. Avec Jan ou Open WebUI, vous choisissez vous-même le modèle, et **votre ordinateur peut devoir faire le travail**."
     },
     "alt:chatgpt:overview": {
-      "h": "86dbb8a12792",
-      "t": "OpenAI indique que la recherche sur le Web et la génération d’images font partie des outils intégrés à ChatGPT. Open WebUI peut faire les deux une fois que vous les avez configurés, et comparer côte à côte les réponses de deux modèles.\n\nDans Jan, les projets permettent à chaque conversation de poser des questions sur les mêmes fichiers."
+      "h": "e7de0c28406c",
+      "t": "OpenAI cite la recherche sur le Web et la génération d’images parmi les outils intégrés de ChatGPT. Open WebUI peut faire les deux une fois que vous les avez configurés, et comparer côte à côte les réponses de deux modèles. Il faut d’abord un serveur sur lequel l’exécuter et un modèle connecté.\n\nDans Jan, chaque discussion d’un projet peut poser des questions sur les mêmes fichiers."
     },
     "alt:chatgpt:orig.intro": {
       "h": "233c135c4c90",
@@ -21,8 +21,8 @@
       "t": "Une conversation ChatGPT avec un paysage extraterrestre généré et, en dessous, une plage tropicale créée à partir d’une seconde demande"
     },
     "alt:chatgpt:orig.rev.intro": {
-      "h": "a74bf7f272f3",
-      "t": "Avec ChatGPT, vous pouvez traduire une photo ou créer une image sans configurer de modèle ni de serveur."
+      "h": "3f6ad29bfb67",
+      "t": "Avec ChatGPT, vous pouvez traduire une photo ou créer une image **sans configurer de modèle ni de serveur**."
     },
     "alt:chatgpt:orig.rev.good[0]": {
       "h": "347d5d5b344d",
@@ -133,8 +133,8 @@
       "t": "Un exemple de réponse que nous avons écrite."
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
-      "h": "61d3e766f4bf",
-      "t": "**Open WebUI convient à un foyer ou une petite équipe qui veut une application de discussion partagée et a quelqu’un prêt à s’en occuper.**"
+      "h": "a84c6d3eecf5",
+      "t": "**Open WebUI convient à un foyer ou à une petite équipe qui souhaite partager une seule application de chat**, à condition qu’une personne accepte de s’en occuper."
     },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
       "h": "9de5e4ffd368",
@@ -233,8 +233,8 @@
       "t": "« Fits » est la propre marque de Jan pour notre Mac avec 16 GB de mémoire."
     },
     "alt:chatgpt:app:jan.rev.intro": {
-      "h": "c2cb77c94621",
-      "t": "**Jan est le moyen le plus facile de garder vos discussions sur votre propre ordinateur, tant que vous pouvez vivre avec un petit modèle qui se trompe parfois sur les faits.**"
+      "h": "f54e56a16629",
+      "t": "Jan est **la solution la plus simple pour garder vos discussions sur votre ordinateur**, si vous pouvez vous contenter d’un petit modèle qui se trompe parfois sur les faits."
     },
     "alt:chatgpt:app:jan.rev.good[0]": {
       "h": "ab8dd2a8d6a2",
@@ -305,8 +305,8 @@
       "t": "Gemini est l’assistant de Google dans un navigateur ou une application, avec les modèles de Google derrière. Nous n’avons pas encore essayé Gemini."
     },
     "alt:chatgpt:app:gemini.rev.intro": {
-      "h": "77dee5cfd28b",
-      "t": "**Gemini vous convient si vous utilisez déjà les applications de Google et voulez un assistant sans rien à configurer.**"
+      "h": "9d6dbb250743",
+      "t": "Gemini vous conviendra si vous utilisez déjà les applications Google et souhaitez **un assistant qui ne nécessite aucune configuration**."
     },
     "alt:chatgpt:app:gemini.rev.good[0]": {
       "h": "358f0c5485fd",
@@ -409,8 +409,8 @@
       "t": "Importer conversations.json"
     },
     "alt:chatgpt:compat.table.row[0].c[2]": {
-      "h": "972639a28fa6",
-      "t": "Dézippez votre export ChatGPT et importez-en conversations.json. Enregistrez images et pièces jointes séparément. La version Agent-Native omet la recherche de documents."
+      "h": "13621b6514bd",
+      "t": "Décompressez votre export ChatGPT et importez le fichier conversations.json qu’il contient. **Enregistrez les images et les pièces jointes séparément**. La version Agent-Native ne comprend pas la recherche dans les documents."
     },
     "alt:chatgpt:compat.table.row[1].c[0]": {
       "h": "a8a50594e06f",
@@ -433,12 +433,32 @@
       "t": "Importer des discussions depuis d’autres plateformes"
     },
     "alt:chatgpt:compat.table.row[2].c[2]": {
-      "h": "19f4d6143381",
-      "t": "Pour importer des conversations ChatGPT dans Gemini, vous avez besoin d’un compte Google personnel et devez avoir au moins 18 ans. L’import n’est actuellement pas disponible dans l’EEE, la Suisse ni le Royaume-Uni. Joignez les fichiers séparément pour de nouvelles discussions."
+      "h": "8b380b37b255",
+      "t": "Pour importer des conversations ChatGPT dans Gemini, vous devez avoir un compte Google personnel et avoir au moins 18 ans. **L’importation n’est actuellement pas disponible dans l’EEE, en Suisse ni au Royaume-Uni**. Pour les nouvelles discussions, joignez les fichiers séparément."
     },
     "alt:chatgpt:cred[0].text": {
       "h": "0efdc7dfa3d5",
       "t": "Image Open WebUI : un exemple de réponse que nous avons écrite."
+    },
+    "orig:chatgpt:plans": {
+      "h": "91a4a5147187",
+      "t": "ChatGPT est gratuit avec des limites. Aux États-Unis, Go coûte $8 par mois et peut afficher des publicités. Plus coûte $20 et Pro commence à $100 par mois. Informations vérifiées en décembre 2026."
+    },
+    "orig:chatgpt:guideLink": {
+      "h": "6f087ec9dafd",
+      "t": "Voir les alternatives à ChatGPT"
+    },
+    "orig:chatgpt:slides[0].alt": {
+      "h": "373852c23402",
+      "t": "Une discussion ChatGPT avec la photo d’un menu espagnol, une demande de traduction et les premiers plats traduits en anglais"
+    },
+    "orig:chatgpt:slides[1].alt": {
+      "h": "5b3f0204f55f",
+      "t": "Une discussion ChatGPT montrant un paysage extraterrestre généré, puis, en dessous, une plage tropicale créée à partir d’une deuxième demande"
+    },
+    "orig:chatgpt:ch[0].fit": {
+      "h": "a416696adc3d",
+      "t": "pour héberger une application de chat destinée à un groupe, avec de nombreux fournisseurs de modèles réunis au même endroit"
     },
     "cmp:chatgpt:gridIntro": {
       "h": "664b871b91df",

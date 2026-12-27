@@ -41,16 +41,16 @@
       "t": "Super Productivity ajoute **un minuteur, un programme quotidien et des rappels gratuits**. Todoist se synchronise lorsque vous vous connectez et vous permet d’attribuer des tâches à d’autres personnes."
     },
     "rev:super-productivity:takeaway": {
-      "h": "fc74cd7588a9",
-      "t": "**Passez à Super Productivity si vous facturez à l’heure, surchargez vos journées ou travaillez principalement sur un seul ordinateur.** Gardez Todoist si vous ajoutez des tâches sur votre téléphone tout au long de la journée ou partagez des projets avec d’autres personnes."
+      "h": "39d0ea306699",
+      "t": "**Passez à Super Productivity si vous facturez à l’heure, surchargez vos journées ou travaillez principalement sur un seul ordinateur.** Gardez Todoist si vous ajoutez des tâches depuis votre téléphone toute la journée ou partagez des projets avec d’autres personnes.\n\nTodoist demande moins d’efforts si vous avez seulement besoin de dates limites."
     },
     "rev:super-productivity:desc": {
       "h": "dd4c39d76f1d",
       "t": "Super Productivity est une liste de tâches gratuite avec un minuteur et un planificateur quotidien qui additionne les durées estimées, pour les personnes qui organisent leur travail heure par heure. Elle convient à une personne sur un seul ordinateur ; Todoist est plus adapté si vous ajoutez des tâches depuis votre téléphone tout au long de la journée ou si vous partagez des projets."
     },
     "rev:super-productivity:v.intro": {
-      "h": "4b6c46faf3dd",
-      "t": "**Super Productivity convient à ceux qui terminent la journée en se demandant où sont passées les heures.** Son guide décrit un minuteur pour chaque tâche, ce qui permet de comparer le temps prévu au temps passé.\n\nTodoist demande moins d’efforts si vous avez seulement besoin de dates limites."
+      "h": "35ccdd34c4cd",
+      "t": "Super Productivity ajoute un minuteur et un plan quotidien à chaque tâche, afin que vous puissiez comparer le temps prévu au temps passé. **Cette vision plus précise de votre journée vaut-elle l’effort supplémentaire par rapport à une simple liste de dates limites ?**"
     },
     "rev:super-productivity:v.good[0]": {
       "h": "18e793df6b64",
@@ -125,8 +125,8 @@
       "t": "La plupart des éléments sont transférés"
     },
     "rev:super-productivity:compat.table.row[0].c[1]": {
-      "h": "ef310aafa89e",
-      "t": "Son guide indique que les sections, rappels, fichiers joints, tâches terminées et étiquettes des sous-tâches ne sont pas transférés. Les priorités sont transférées uniquement si vous choisissez comment faire, et les fichiers CSV ne peuvent pas être lus."
+      "h": "194210d4e48d",
+      "t": "Son guide indique que les sections, les rappels, les **fichiers joints, les tâches terminées et les libellés des sous-tâches ne sont pas transférés**, que les priorités ne sont transférées que si vous choisissez comment faire, et que les fichiers CSV ne peuvent pas être lus."
     },
     "rev:super-productivity:compat.table.row[1].c[0]": {
       "h": "ce6cddc89cb0",
@@ -296,37 +296,13 @@
       "h": "1f630e382176",
       "t": "Voir Todoist sur son site"
     },
-    "hl:super-productivity[0].text": {
-      "h": "c16c57cdf797",
-      "t": "Cela facilite tellement le suivi de mon temps et la planification de ma journée."
-    },
-    "hl:super-productivity[0].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Boutique d’applications Linux, 2026"
-    },
-    "hl:super-productivity[1].text": {
-      "h": "8eb8abd96e88",
-      "t": "Je l’utilise comme outil léger de gestion de projet pour m’aider à planifier mon travail et à rester concentré sur différents clients et projets."
-    },
-    "hl:super-productivity[1].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Boutique d’applications Linux, 2026"
-    },
-    "hl:super-productivity[2].text": {
-      "h": "5334d4ef9eea",
-      "t": "En mode Focus, réduire l’application la fait planter et disparaître."
-    },
-    "hl:super-productivity[2].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Boutique d’applications Linux, 2026"
-    },
     "gr:reviews/super-productivity:Super Productivity:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "Nous n’avons pas chronométré ces applications."
+      "h": "e4929c87f898",
+      "t": "Nous n’avons pas terminé de mesurer le temps nécessaire avec ces applications. Nous exécutons les mêmes tâches dans les trois, avec une liste de 300 tâches, et devons encore vérifier les résultats."
     },
     "gr:reviews/super-productivity:Super Productivity:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non évalué"
     },
     "gr:reviews/super-productivity:Todoist:Compatibility.s": {
       "h": "206d362d470f",
@@ -337,12 +313,12 @@
       "t": "Non testé"
     },
     "gr:reviews/super-productivity:Todoist:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "Nous n’avons pas chronométré ces applications."
+      "h": "e4929c87f898",
+      "t": "Nous n’avons pas terminé de mesurer le temps nécessaire avec ces applications. Nous exécutons les mêmes tâches dans les trois, avec une liste de 300 tâches, et devons encore vérifier les résultats."
     },
     "gr:reviews/super-productivity:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non évalué"
     }
   }
 }

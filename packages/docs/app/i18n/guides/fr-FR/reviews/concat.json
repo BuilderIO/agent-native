@@ -57,8 +57,8 @@
       "t": "Concat convient aux personnes qui montent et sous-titrent leurs propres vidéos gratuitement. Gardez CapCut si vous montez sur un iPhone ou si vous partez de modèles prêts à l’emploi."
     },
     "rev:concat:v.intro": {
-      "h": "c533ee70f537",
-      "t": "Concat est un éditeur gratuit pour ordinateur, conçu pour couper et sous-titrer de courtes vidéos. **Choisissez-le si vous créez des vidéos courtes autour d’une voix off** et souhaitez pouvoir corriger et conserver les sous-titres. Gardez CapCut si vous montez sur iPhone ou partez de modèles prêts à l’emploi."
+      "h": "8a89a1446635",
+      "t": "CapCut rédige vos sous-titres et vous propose un modèle pour commencer. Concat est un éditeur gratuit qui écoute votre vidéo sur votre ordinateur. **Pouvez-vous faire confiance aux paroles et vous passer des modèles ?**"
     },
     "rev:concat:v.good[0]": {
       "h": "b45d0b8a2937",
@@ -273,8 +273,8 @@
       "t": "20 sur 20"
     },
     "rev:concat:compat.table.row[1].c[1]": {
-      "h": "5ee6e52ca20d",
-      "t": "Les modifications apportées à 12 vidéos, trois photos, quatre fichiers audio et un fichier de sous-titres étaient toujours présentes après la réouverture et dans les MP4 exportés. Les vidéos n’avaient pas d’audio exploitable : vérifiez donc la synchronisation avec vos propres images."
+      "h": "b51cb26431dc",
+      "t": "Les modifications apportées à 12 vidéos, trois photos, quatre fichiers audio et un fichier de sous-titres étaient toujours là après la réouverture et dans les MP4 exportés. Les vidéos n’avaient pas de piste audio exploitable, donc **vérifiez la synchronisation avec vos propres images**."
     },
     "rev:concat:compat.table.row[2].c[0]": {
       "h": "bffc39ae5c8b",
@@ -589,12 +589,12 @@
       "t": "Non testé"
     },
     "gr:reviews/concat:CapCut:Performance.s": {
-      "h": "154d7688d836",
-      "t": "Nous n’avons pas chronométré Concat par rapport à CapCut."
+      "h": "d9452e31d950",
+      "t": "CapCut a une note de vitesse dans notre comparaison de CapCut. Concat ne faisait pas partie de ce test et nous n’avons pas terminé de le tester, donc nous ne comparons pas encore leur vitesse."
     },
     "gr:reviews/concat:CapCut:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "18e7c18acb71",
+      "t": "Non comparé"
     },
     "gr:reviews/concat:Concat:Compatibility.s": {
       "h": "29e951f6f47c",
@@ -605,12 +605,12 @@
       "t": "Non noté"
     },
     "gr:reviews/concat:Concat:Performance.s": {
-      "h": "154d7688d836",
-      "t": "Nous n’avons pas chronométré Concat par rapport à CapCut."
+      "h": "54867acb4295",
+      "t": "Concat ouvre notre montage test de dix minutes et passe aux huit points que nous vérifions. Nous n’avons pas terminé de tester l’importation et l’exportation, donc il n’a pas encore de note de vitesse."
     },
     "gr:reviews/concat:Concat:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "18e7c18acb71",
+      "t": "Non comparé"
     },
     "gr:reviews/concat:Concat:User feedback.s": {
       "h": "efd76d68fb17",

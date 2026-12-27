@@ -25,8 +25,8 @@
       "t": "Écran d’automatisation de Manus, avec des choix pour une programmation, une tâche déclenchée et une automatisation avancée"
     },
     "alt:manus:orig.rev.intro": {
-      "h": "288955338cdf",
-      "t": "**Manus est le plus facile à utiliser des trois pour les recherches qui aboutissent à des diapositives ou à un site web, mais ses crédits peuvent s’épuiser plus vite que prévu.**"
+      "h": "8fabcf1ecb6d",
+      "t": "**Manus est le plus simple des trois pour les recherches qui aboutissent à une présentation ou à un site web**, mais vos crédits peuvent s’épuiser plus vite que prévu."
     },
     "alt:manus:orig.rev.good[0]": {
       "h": "690c2364c484",
@@ -113,8 +113,8 @@
       "t": "Exemple de routine, jamais exécutée."
     },
     "alt:manus:app:hermes-agent.rev.intro": {
-      "h": "05386e37d470",
-      "t": "**Hermes Agent couvre davantage de tâches de Manus qu’OpenClaw, avec notamment les programmations et les applications de messagerie, mais vous devez fournir l’ordinateur et le modèle.**"
+      "h": "7f75ad87d206",
+      "t": "**Hermes Agent couvre davantage de tâches que Manus qu’OpenClaw, avec notamment les planifications et les applications de chat**, mais vous devez fournir la machine et le modèle."
     },
     "alt:manus:app:hermes-agent.rev.good[0]": {
       "h": "5b6c6acd820b",
@@ -321,8 +321,8 @@
       "t": "Uniquement sur une machine qui reste allumée"
     },
     "alt:manus:compat.table.row[0].c[2]": {
-      "h": "2bb3a991f559",
-      "t": "Les clés et les jetons de bot ne sont transférés que si vous le choisissez. Les tâches programmées et les tâches de chat s’arrêtent quand la machine hôte se met en veille."
+      "h": "3b3c9fbcc80f",
+      "t": "Les clés et les jetons de bot ne sont transférés que si vous le choisissez. **Les tâches planifiées et celles liées au chat s’arrêtent lorsque l’hôte se met en veille**."
     },
     "alt:manus:compat.table.row[1].c[0]": {
       "h": "1f3665534e93",
@@ -333,8 +333,60 @@
       "t": "Uniquement sur une machine qui reste allumée"
     },
     "alt:manus:compat.table.row[1].c[2]": {
-      "h": "eed0b118d041",
-      "t": "La version complète se connecte aux applications de chat et permet de programmer des tâches. La version Agent-Native ne les inclut pas."
+      "h": "686f0defd823",
+      "t": "La version complète se connecte aux applications de chat et permet les planifications ; **la version Agent-Native n’inclut pas ces fonctionnalités**."
+    },
+    "orig:manus:plans": {
+      "h": "7c7afcb99033",
+      "t": "Manus est gratuit avec 300 crédits par jour, jusqu’à 1,500 par mois, pour le modèle le plus léger. L’offre Pro commence à $20 par mois pour 4,000 crédits, avec 17% de réduction en cas de paiement annuel. Vérifié en décembre 2026."
+    },
+    "orig:manus:guideLink": {
+      "h": "39ab42db4b3b",
+      "t": "Voir les alternatives à Manus"
+    },
+    "orig:manus:slides[0].alt": {
+      "h": "76317f1cf4f5",
+      "t": "Manus avec une liste de fichiers terminés à gauche et une vidéo de deux personnes dans un jardin à droite"
+    },
+    "orig:manus:slides[1].alt": {
+      "h": "9bf5f8541b48",
+      "t": "Le menu des modèles de Manus avec quatre choix, à côté d’une liste de fournisseurs de modèles externes auxquels vous pouvez vous connecter"
+    },
+    "orig:manus:slides[2].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Écran d’automatisation de Manus avec des options pour une planification, une tâche déclenchée et une automatisation avancée"
+    },
+    "orig:manus:st:openclaw-skills.heading": {
+      "h": "2190ddad290e",
+      "t": "Pouvez-vous réutiliser les instructions d’une compétence Manus ?"
+    },
+    "orig:manus:st:openclaw-skills.body": {
+      "h": "61475e42c96b",
+      "t": "Les deux créateurs documentent le format SKILL.md. **Les instructions simples peuvent être reprises dans OpenClaw.** Vérifiez si elles font appel à des outils propres à Manus, car ces parties doivent être réécrites."
+    },
+    "orig:manus:st:openclaw-skills.img[0].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Page Skills de Manus avec un menu proposant Build with Manus, Upload a skill, Add from official et Import from GitHub"
+    },
+    "orig:manus:st:openclaw-skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Sources : "
+    },
+    "orig:manus:st:openclaw-skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "t": "Fonctionnement des compétences OpenClaw"
+    },
+    "orig:manus:st:openclaw-skills.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:manus:st:openclaw-skills.credit[3]": {
+      "h": "3412a3eee184",
+      "t": "Manus vous permet de créer une compétence en la décrivant ou d’en importer une"
+    },
+    "orig:manus:st:openclaw-skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "cmp:manus:gridIntro": {
       "h": "14d91b7a0155",

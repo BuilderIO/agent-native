@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "48373d21c35f",
-      "t": "**NoteCraft convient aux personnes qui veulent retrouver les blocs-notes et les sections de OneNote dans des dossiers qu’elles peuvent sauvegarder.** Essayez AFFiNE pour démarrer un nouveau projet mêlant croquis et texte, ou gardez OneNote si vous partagez des blocs-notes ou si vous comptez sur la précision du stylet."
+      "h": "c022baf2d02f",
+      "t": "Un trait de soulignement sur une diapositive de cours peut désigner un seul mot. Si vous transférez vos blocs-notes OneNote vers une autre application, **vos annotations au stylet resteront-elles en place** ?"
     },
     "alt:onenote:overview": {
       "h": "a3b47bcdb58d",
@@ -353,8 +353,8 @@
       "t": "Aucun retour modifiable trouvé"
     },
     "alt:onenote:compat.table.row[0].c[2]": {
-      "h": "74b0704d62f1",
-      "t": "L'importation a signalé des images ou fichiers manquants dans deux bloc-notes. Dans celui que nous avons ouvert, les soulignements et surlignages se trouvaient environ deux lignes au-dessus de leurs mots sur les deux pages vérifiées."
+      "h": "753d1b492eb5",
+      "t": "L’importation a signalé des images ou des fichiers manquants dans deux blocs-notes. Dans celui que nous avons ouvert, **les traits de soulignement et les surlignages étaient environ deux lignes au-dessus des mots correspondants** sur les deux pages vérifiées."
     },
     "alt:onenote:compat.table.row[1].c[0]": {
       "h": "f6ef148414de",
@@ -368,13 +368,25 @@
       "h": "24896010701e",
       "t": "AFFiNE n'a pas de bloc-notes divisés en sections. Essayez-le avec une copie, et attendez-vous à reconstruire l'ordre avec des dossiers, tags et liens."
     },
+    "orig:onenote:plans": {
+      "h": "3dc97d3c9e97",
+      "t": "**OneNote pour le web est gratuit avec un compte Microsoft.** Vérifié en décembre 2026."
+    },
+    "orig:onenote:guideLink": {
+      "h": "43ceb6c6eaf9",
+      "t": "Voir des alternatives à Microsoft OneNote"
+    },
+    "orig:onenote:slides[0].alt": {
+      "h": "5a8ee2771aa1",
+      "t": "OneNote pour Mac avec des notes manuscrites autour d’un schéma de colibri"
+    },
     "cmp:onenote:gridIntro": {
       "h": "a4db40791f55",
       "t": "NoteCraft peut importer des blocs-notes OneNote, mais **les images et les tracés au stylet peuvent changer lors du transfert**. AFFiNE indique que l’importation depuis OneNote est expérimentale."
     },
     "cmp:onenote:takeaway": {
-      "h": "45269439bac0",
-      "t": "Choisissez l’application de bureau NoteCraft pour ouvrir d’anciens blocs-notes et stocker les pages sous forme de fichiers. **Gardez les originaux jusqu’à ce que vous ayez confiance dans la copie.**\n\nChoisissez AFFiNE pour un nouveau projet mêlant écriture et croquis. Gardez OneNote pour l’écriture manuscrite ou les blocs-notes partagés.\n\nVérifiez auprès de votre établissement scolaire ou de votre employeur avant de copier un bloc-notes qui leur appartient."
+      "h": "4a6ee144c929",
+      "t": "Choisissez l’application de bureau NoteCraft pour ouvrir vos anciens blocs-notes et stocker les pages dans des dossiers que vous pouvez sauvegarder. **Conservez les originaux jusqu’à ce que vous ayez confiance dans la copie.**\n\nChoisissez AFFiNE pour un nouveau projet mêlant écriture et croquis. Gardez OneNote pour les blocs-notes partagés ou si les annotations au stylet doivent rester exactement là où vous les avez placées.\n\nVérifiez auprès de votre établissement scolaire ou de votre employeur avant de copier un bloc-notes qui leur appartient."
     },
     "cmp:onenote:method": {
       "h": "720cbf47a36e",

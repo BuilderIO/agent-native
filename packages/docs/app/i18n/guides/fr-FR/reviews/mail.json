@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:mail:tradeoff": {
-      "h": "b6b741fb02ad",
-      "t": "**Gmail propose des filtres, un volet de lecture, ses propres applications mobiles et la consultation hors connexion dans Chrome.** Certaines de ces options doivent être activées. Gmail résume aussi gratuitement les longues conversations dans certaines langues.\n\nUn point d’interrogation pour Agent-Native Mail signifie que nous n’avons pas confirmé cette fonctionnalité. Les informations sur Gmail proviennent des pages d’aide de Google."
+      "h": "a0c25773b01f",
+      "t": "**Gmail propose des filtres, un volet de lecture, ses propres applications mobiles et l’accès hors connexion dans Chrome.** Certaines de ces options doivent être activées. Gmail résume aussi gratuitement les longues conversations dans certaines langues.\n\nUn point d’interrogation pour Agent-Native Mail signifie que nous n’avons pas confirmé la présence de cette fonctionnalité. Les réponses concernant Gmail proviennent des pages d’aide de Google. Nous n’avons pas encore confirmé la présence d’une application mobile, de l’accès hors connexion ni de plusieurs comptes dans une même liste pour Agent-Native Mail."
     },
     "rev:mail:takeaway": {
       "h": "9164607ee1f8",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Mail offre une boîte de réception plus épurée pour le compte Gmail que vous utilisez déjà, et vous pouvez parcourir les conversations au clavier. Découvrez ce qu’il peut faire ou non par rapport à Gmail."
     },
     "rev:mail:v.intro": {
-      "h": "d4a91b5999cb",
-      "t": "**Essayez Agent-Native Mail si vous souhaitez une vue plus simple d’un seul compte Gmail.** Vous pouvez garder votre adresse, mais connecter une autre application signifie lui donner accès à vos e-mails.\n\nNous créons Agent-Native Mail.\n\nCet avis porte sur la nouvelle application web, distincte de l’ancienne version open source."
+      "h": "f499dac5a148",
+      "t": "Agent-Native Mail est une boîte de réception en développement pour le compte Gmail que vous utilisez déjà. Nous la créons. **Une liste plus épurée peut-elle gérer vos e-mails, ou avez-vous encore besoin de Gmail à côté ?**"
     },
     "rev:mail:v.good[0]": {
       "h": "b9e5fbe29f28",
@@ -141,8 +141,8 @@
       "t": "Indiqué, pas testé"
     },
     "rev:mail:compat.table.row[0].c[1]": {
-      "h": "e24b46481189",
-      "t": "Notre fiche indique que vous pouvez utiliser le compte Gmail que vous avez déjà. Vous pouvez continuer à utiliser Gmail à ses côtés."
+      "h": "b48e6cc7cf40",
+      "t": "Notre fiche indique que vous pouvez utiliser votre compte Gmail actuel. **Vous pouvez continuer à utiliser Gmail à côté**."
     },
     "rev:mail:compat.table.row[1].c[0]": {
       "h": "045a99a97d29",
@@ -157,8 +157,8 @@
       "t": "Non confirmé"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "e7c56b317946",
-      "t": "Nous n’avons pas confirmé qu’il pouvait afficher plusieurs comptes ensemble."
+      "h": "0f52c647813f",
+      "t": "**Nous n’avons pas confirmé qu’il peut afficher plusieurs comptes en même temps**."
     },
     "rev:mail:story:less-noise.heading": {
       "h": "63aa672585a3",

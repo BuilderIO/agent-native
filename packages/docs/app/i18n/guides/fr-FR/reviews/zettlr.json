@@ -12,6 +12,10 @@
       "h": "3f4e8fe0dee4",
       "t": "Zettlr est un éditeur Markdown gratuit pour les travaux longs, destiné aux auteurs dont les brouillons deviennent des chapitres avec des sources à citer. Les citations, les notes liées et l’exportation de documents complets sont intégrés ; les textes courts demandent moins d’outils."
     },
+    "rev:zettlr:speed": {
+      "h": "6172178bc2a4",
+      "t": "Chronométré sous Linux avec MarkText, trois essais chacun. Typora ne faisait pas partie de ce test."
+    },
     "rev:zettlr:choice": {
       "h": "644461021962",
       "t": "Une alternative gratuite à Typora pour les articles, les thèses et les livres"
@@ -53,8 +57,8 @@
       "t": "Zettlr est une application d’écriture gratuite et open source pour les articles, les thèses et les livres. Elle regroupe citations, chapitres et notes liées. Avant d’exporter vers Word ou PDF, vérifiez ce qu’elle fait aux noms des notes liées."
     },
     "rev:zettlr:v.intro": {
-      "h": "93947f36be79",
-      "t": "**Zettlr trouve sa place quand un brouillon devient un ensemble de chapitres et une bibliographie.** Vous pouvez garder chaque chapitre dans son propre fichier et consulter une source sans quitter la page.\n\nPour un texte court, Typora vous laisse moins de paramètres à régler."
+      "h": "330afd439325",
+      "t": "Zettlr conserve un long brouillon dans des fichiers de chapitre séparés, avec les notes et la bibliographie à côté. Lorsque ces chapitres deviennent un seul document final, **tout ce que vous avez écrit est-il bien repris** ?"
     },
     "rev:zettlr:v.good[0]": {
       "h": "d7294135eea2",
@@ -80,6 +84,10 @@
       "h": "09f19f01898c",
       "t": "**La mise en page pour l’impression demande quelques réglages supplémentaires.** Le guide de Zettlr recommande un programme séparé, appelé LaTeX, pour obtenir un PDF mis en page comme un article imprimé."
     },
+    "rev:zettlr:v.bad[3]": {
+      "h": "351c469f6d36",
+      "t": "**Pour un texte court, Typora vous évite d’avoir à réfléchir à trop de réglages.**"
+    },
     "rev:zettlr:win.alt": {
       "h": "9b075bec38c7",
       "t": "Zettlr avec un chapitre sur Hokusai ouvert, ses fichiers à gauche et ses titres à droite"
@@ -103,6 +111,10 @@
     "rev:zettlr:slides[3].alt": {
       "h": "e6ffe88f1eeb",
       "t": "Zettlr avec un dessin, un diagramme et un anneau indiquant 46 mots écrits sur 50"
+    },
+    "rev:zettlr:perf": {
+      "h": "79745814533c",
+      "t": "**Zettlr a coupé le livre entier et l’a enregistré en environ 0.3 seconde, mais ses exports HTML et PDF ont pris environ 4.6 et 5.7 secondes.** MarkText a exporté le HTML en moins d’une demi-seconde et le PDF en environ 1.8 seconde, et a mis environ 3.6 secondes pour couper et enregistrer. Nous avons chronométré les deux sous Linux ; Typora ne faisait pas partie de ce test."
     },
     "rev:zettlr:method[0][0]": {
       "h": "e0f24061c343",
@@ -157,8 +169,8 @@
       "t": "Affiché comme du code sous Linux"
     },
     "rev:zettlr:compat.table.row[1].c[1]": {
-      "h": "b50ae67b5d47",
-      "t": "Le guide de Zettlr indique que ce type de code ne fonctionne pas dans un document Word ou un PDF. Réécrivez-le sous forme d’image Markdown classique et gardez toutes les images à côté de votre texte."
+      "h": "e48565942078",
+      "t": "Le guide de Zettlr indique que ce code ne fonctionne pas dans un document Word ni dans un PDF. **Réécrivez-le sous forme d’image Markdown ordinaire** et gardez toutes les images à leur place, à côté de votre texte."
     },
     "rev:zettlr:compat.table.row[2].c[0]": {
       "h": "d60c40f461cf",
@@ -432,6 +444,26 @@
       "h": "0334991a353c",
       "t": "pour les notes liées, si le fait que le logiciel soit open source ne vous importe pas"
     },
+    "orig:typora:perf.summary": {
+      "h": "a2fe9e31d281",
+      "t": "Sous Linux, **Zettlr a coupé le livre et l’a enregistré le plus vite, tandis que MarkText a exporté le HTML et le PDF le plus vite.** Zettlr a coupé et enregistré en environ 0.3 seconde, contre environ 3.6 secondes pour MarkText. MarkText a exporté le HTML en moins d’une demi-seconde, contre environ 4.6 secondes pour Zettlr, et le PDF en environ 1.8 seconde, contre environ 5.7 secondes pour Zettlr. Pour les deux exports, chaque application a conservé toutes les lettres du livre ; après la coupe, seule la dernière ligne du livre restait, comme prévu."
+    },
+    "orig:typora:perf.scope": {
+      "h": "8d71b070db9f",
+      "t": "MarkText et Zettlr sous Linux, trois essais chacun. Typora ne faisait pas partie de ce test."
+    },
+    "orig:typora:perf.method": {
+      "h": "d70f8a9354c1",
+      "t": "Le 26 décembre 2026, nous avons chronométré MarkText 0.24.0 et Zettlr 4.11.1 sur un ordinateur Linux (Ubuntu 24.04, 8 processeurs virtuels, 16 GB de mémoire). Les deux applications utilisaient leurs versions Linux officielles, sans compte ni connexion. Zettlr utilisait Pandoc, inclus avec l’application, et MarkText avait besoin d’une bibliothèque système supplémentaire pour démarrer. Nous avons utilisé le même livre Markdown dans les deux applications : le texte de Moby-Dick avec deux lignes ajoutées, soit 1,828,228 octets, avec trois essais chacun et l’application de départ alternée à chaque essai. Nous retenons le temps médian de chaque opération, au dixième de seconde près, sans déduction ; une opération n’est comptabilisée que si au moins une application a mis une seconde ou plus. Pour la coupe, nous sélectionnons tout sauf une dernière ligne End, puis coupons et enregistrons, avec la même pause fixe de 230 ms entre les raccourcis clavier de coupe et d’enregistrement dans les deux applications ; une fois cette pause retirée, le nombre de lettres est le même. L’export HTML utilise la fonction d’export HTML de chaque application, et l’export PDF utilise le profil Simple PDF de Zettlr et la fonction d’export PDF de MarkText. Le chronomètre de chaque export démarre au dernier clic. Il attend ensuite une seconde supplémentaire pour confirmer que le fichier terminé ne change plus, et cette seconde est déduite de chaque temps d’export. Notre chronomètre a d’abord recherché le fichier 0.3 seconde après le clic ; un export plus court afficherait donc quand même cette durée minimale. Le temps HTML de MarkText peut donc être inférieur à celui indiqué. Nous avons comparé le contenu de chaque fichier exporté au livre : toutes les lettres dans le bon ordre, y compris le numéro de chapitre que Pandoc écrit sous forme de numérotation de liste."
+    },
+    "orig:typora:perf.limits": {
+      "h": "eec15df004dc",
+      "t": "Seuls MarkText et Zettlr ont été chronométrés, sous Linux. Typora ne faisait pas partie de ce test et n’a donc pas de note de vitesse."
+    },
+    "orig:typora:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Comment nous avons chronométré les opérations et chaque essai"
+    },
     "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
       "h": "76e6ee85709f",
       "t": "Pouvez-vous exporter plusieurs chapitres dans un seul document ?"
@@ -449,8 +481,8 @@
       "t": "Comment configurer un projet dans Zettlr"
     },
     "gr:reviews/zettlr:Typora:Performance.s": {
-      "h": "2ee38b374d64",
-      "t": "Nous n’avons pas chronométré Typora et Zettlr pour leur attribuer une note. Lors d’un essai ponctuel avec un livre de 1.8 MB, nous avons vérifié environ 1.25 secondes après chaque commande. À ce moment-là, les deux éditeurs avaient inséré le texte et remplacé un mot dans tout le livre. Zettlr avait aussi coupé l’ensemble du texte. Typora était encore en train de réaliser cette opération. Typora n’a pas ouvert notre fichier de 3.7 MB."
+      "h": "540d487adeea",
+      "t": "Nous n’avons pas chronométré Typora pour lui attribuer une note. Lors d’un essai ponctuel avec un livre de 1.8 MB, nous avons vérifié environ 1.25 seconde après chaque commande. Les deux éditeurs avaient alors inséré le texte et remplacé un mot dans tout le livre. Zettlr avait aussi coupé tout le texte. Typora était encore en train d’effectuer cette opération. Typora n’a pas ouvert notre fichier de 3.7 MB."
     },
     "gr:reviews/zettlr:Typora:Performance.st": {
       "h": "51e3a01219f2",
@@ -463,14 +495,6 @@
     "gr:reviews/zettlr:Typora:Development.st": {
       "h": "5f1009f86533",
       "t": "Aucune trace publique"
-    },
-    "gr:reviews/zettlr:Zettlr:Performance.s": {
-      "h": "2ee38b374d64",
-      "t": "Nous n’avons pas chronométré Typora et Zettlr pour leur attribuer une note. Lors d’un essai ponctuel avec un livre de 1.8 MB, nous avons vérifié environ 1.25 secondes après chaque commande. À ce moment-là, les deux éditeurs avaient inséré le texte et remplacé un mot dans tout le livre. Zettlr avait aussi coupé l’ensemble du texte. Typora était encore en train de réaliser cette opération. Typora n’a pas ouvert notre fichier de 3.7 MB."
-    },
-    "gr:reviews/zettlr:Zettlr:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
     }
   }
 }

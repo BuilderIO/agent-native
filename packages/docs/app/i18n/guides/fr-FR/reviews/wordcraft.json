@@ -53,8 +53,8 @@
       "t": "WordCraft est un traitement de texte gratuit avec les onglets, les styles et les outils de révision de Word, pour les documents que vous rédigez et modifiez vous-même. Il ne peut pas exécuter les macros Word ni vous permettre de modifier un document en direct avec des collègues."
     },
     "rev:wordcraft:v.intro": {
-      "h": "118133187155",
-      "t": "**WordCraft est un traitement de texte gratuit pour les personnes qui rédigent seules des lettres et des rapports.** Ses outils sont familiers si vous venez de Word, mais vous devrez vérifier la mise en page avant de partager un document terminé."
+      "h": "c7243f003f00",
+      "t": "WordCraft est un traitement de texte gratuit avec les onglets Word habituels. Si un rapport contient des tableaux et des images, **la pagination sera-t-elle toujours la même** lorsqu’un collègue l’ouvrira dans Word ?"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "793ff3470a98",
@@ -229,16 +229,16 @@
       "t": "Avec une copie Word téléchargée"
     },
     "rev:wordcraft:compat.table.row[1].c[1]": {
-      "h": "31b216275cd0",
-      "t": "Téléchargez d’abord une copie Word. Les liens de partage et l’historique des versions restent associés au document original dans Google Docs."
+      "h": "08034964daf3",
+      "t": "Téléchargez d’abord une copie Word. **Les liens de partage et l’historique des versions restent associés à l’original** dans Google Docs."
     },
     "rev:wordcraft:compat.table.row[2].c[0]": {
       "h": "d2237c849cdb",
       "t": "44 pages sont devenues 53"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "43c3ebaaa627",
-      "t": "Un budget des Nations Unies de 44 pages est passé à 53 pages lorsque l’outil en ligne de commande de WordCraft sur Mac a créé le PDF. Vérifiez les références aux numéros de page."
+      "h": "e8f646412afb",
+      "t": "Un budget des Nations Unies de 44 pages **est passé à 53 pages** lorsque l’outil en ligne de commande de WordCraft pour Mac a créé le PDF. Vérifiez les références aux numéros de page."
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
@@ -735,30 +735,6 @@
     "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "hl:wordcraft[0].text": {
-      "h": "3c068a6a74db",
-      "t": "n’a pas planté chez moi et propose déjà 90 % des fonctionnalités."
-    },
-    "hl:wordcraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:wordcraft[1].text": {
-      "h": "3d9ddc5c7ead",
-      "t": "…passer un texte en titre l’a fait planter sur mon MacBook M4, après l’avoir rendu TRÈS lent et ne répondant plus pendant 3 minutes."
-    },
-    "hl:wordcraft[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:wordcraft[2].text": {
-      "h": "50aedac4521f",
-      "t": "Wordcraft n’a pas détecté l’espacement après les paragraphes et je n’ai pas pu utiliser « Remove spacing after paragraph », alors que cela fonctionnait dans Word."
-    },
-    "hl:wordcraft[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     }
   }
 }

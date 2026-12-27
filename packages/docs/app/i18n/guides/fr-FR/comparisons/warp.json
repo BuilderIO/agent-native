@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "a15f1cf8115f",
-      "t": "Dans **Warp**, vous pouvez envoyer à un coéquipier un lien vers une commande échouée et sa sortie. **Ghostty** couvre plus dans notre tableau et fonctionne sur Mac et Linux, et **iTerm2** est pour les utilisateurs Mac qui veulent des paramètres à cliquer. Ni Ghostty ni iTerm2 n'envoie un lien consultable vers votre sortie."
+      "h": "da21c7b3edef",
+      "t": "Une commande qui échoue, enfouie dans un journal de terminal, est difficile à transmettre. Warp associe chaque commande à son résultat, alors **que feriez-vous sans ça quand un problème survient ?**"
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",
@@ -21,8 +21,8 @@
       "t": "Une commande find se replie sur une deuxième ligne dans la zone de texte de Warp sous les notes de boulangerie"
     },
     "alt:warp:orig.rev.intro": {
-      "h": "34b9258bff55",
-      "t": "**Warp en fait le plus des trois pour modifier de longues commandes et partager des résultats, mais il devient autant un espace de travail IA qu'un terminal.**"
+      "h": "266997a00d1a",
+      "t": "**Warp offre le plus d’options des trois pour modifier de longues commandes et partager les résultats**, mais il devient autant un espace de travail IA qu’un terminal."
     },
     "alt:warp:orig.rev.good[0]": {
       "h": "7b3c0417653c",
@@ -149,8 +149,8 @@
       "t": "Une fenêtre Ghostty avec un journal Git à gauche, une liste de fichiers modifiés en haut à droite et git status en dessous"
     },
     "alt:warp:app:ghostty.rev.intro": {
-      "h": "9d7dd4230024",
-      "t": "**Ghostty est le meilleur choix si vous voulez que votre terminal reste discret, tant que vous êtes heureux de modifier un fichier texte pour les paramètres.**"
+      "h": "5c0c3578998d",
+      "t": "**Ghostty est le meilleur choix si vous voulez que votre terminal reste discret**, à condition d’être à l’aise avec la modification d’un fichier texte pour les réglages."
     },
     "alt:warp:app:ghostty.rev.good[0]": {
       "h": "5954c6082a4c",
@@ -253,8 +253,8 @@
       "t": "Une fenêtre iTerm2 avec deux panneaux, un journal Git et un test à gauche et les détails d'un commit à droite"
     },
     "alt:warp:app:iterm2.rev.intro": {
-      "h": "05a94ea53787",
-      "t": "**Sur le papier, iTerm2 se rapproche le plus des blocs de Warp, mais uniquement sur Mac et uniquement après l'installation de son intégration shell.**"
+      "h": "b072de766030",
+      "t": "**En théorie, iTerm2 se rapproche le plus des blocs de Warp**, mais uniquement sur Mac et après l’installation de son intégration au shell."
     },
     "alt:warp:app:iterm2.rev.good[0]": {
       "h": "adf28a927e70",
@@ -321,8 +321,8 @@
       "t": "Puis-je toujours partager la sortie et retrouver d'anciennes commandes ?"
     },
     "alt:warp:compat.body": {
-      "h": "95b8d182ca49",
-      "t": "**Dans les deux applications, l’ancienne sortie reste accessible.** Les notes de version de Ghostty indiquent que la limite d’historique par défaut est de 50 MB par terminal, et iTerm2 peut rechercher la sortie d’une commande à lui seul."
+      "h": "f5d0cb5275e1",
+      "t": "**Les anciens résultats restent accessibles dans les deux.** Les notes de version de Ghostty indiquent que la limite d’historique par défaut est de 50 MB par terminal, et iTerm2 peut rechercher séparément le résultat d’une commande. Aucun des deux ne donne un bloc à chaque commande."
     },
     "alt:warp:compat.evidence": {
       "h": "a4422632d5b4",
@@ -372,9 +372,105 @@
       "h": "c4f6f318ecd8",
       "t": "Image iTerm2 : exige l'intégration shell."
     },
+    "orig:warp:plans": {
+      "h": "3780f1b84c94",
+      "t": "Le terminal de Warp est gratuit. L’offre Build, qui inclut l’utilisation de l’IA, coûte $20 par mois ou $18 par mois avec un paiement annuel. Vérifié en décembre 2026."
+    },
+    "orig:warp:guideLink": {
+      "h": "6cf963135322",
+      "t": "Voir les alternatives à Warp"
+    },
+    "orig:warp:slides[0].alt": {
+      "h": "d71ec782ea31",
+      "t": "Warp met en évidence la commande cat bakery-notes.txt et son résultat, à côté du menu de blocs ouvert"
+    },
+    "orig:warp:slides[1].alt": {
+      "h": "b90a070ba56b",
+      "t": "Une commande find passe sur une deuxième ligne dans la zone de texte de Warp, sous les notes de boulangerie"
+    },
+    "orig:warp:ch[0].fit": {
+      "h": "aedd196adac1",
+      "t": "pour les personnes qui utilisent le terminal au quotidien sur Mac ou Linux"
+    },
+    "orig:warp:ch[1].fit": {
+      "h": "c4117b38f8ed",
+      "t": "pour un même terminal sur Mac, Linux et Windows"
+    },
+    "orig:warp:perf.summary": {
+      "h": "828dcdaa0b0b",
+      "t": "**Ghostty a parcouru un énorme journal de serveur en environ une minute.** Warp a mis plus de six minutes. Ghostty a aussi affiché plus vite les résultats en couleur et le texte japonais, le tout en plein écran, sans historique à faire défiler."
+    },
+    "orig:warp:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "Trois tâches, trois séries de mesures chacune, sur un même Mac mini."
+    },
+    "orig:warp:perf.method": {
+      "h": "66fcfe249c60",
+      "t": "23 décembre 2026 · Nous avons chronométré le temps mis par chaque terminal pour traiter trois énormes flux de texte : un journal de serveur d’environ 403 millions de lignes (31.8 GB), des résultats de tests en couleur (6.8 GB) et une liste de produits en japonais (12.9 GB). Les deux terminaux étaient en plein écran, sans conserver les lignes précédentes pour les faire défiler. Warp affiche normalement les résultats dans des blocs, et nous ne les avons pas chronométrés. Nous n’avons pas mesuré les résultats courts, la saisie, le défilement ni le démarrage. Tests réalisés sur un Mac mini avec M4, 16 GB et macOS 26.6.2. Warp 0.2026.12.16.08.18.00 et Ghostty 1.4.0, sans session ouverte. Trois séries, en alternant l’ordre de passage. Chaque mesure commence à l’envoi du premier texte au terminal et s’arrête à sa réponse après la dernière ligne ; cela ne garantit pas que l’affichage à l’écran soit terminé. Les deux applications avaient la même zone de texte, de 128 colonnes sur 47 lignes. Pour cela, nous avons masqué la barre latérale des onglets de Warp et réglé la taille de sa fenêtre, qui était 63 pixels plus haute. Une série a été écartée pour les deux applications puis répétée, car macOS a enregistré une activité dans ses notifications pendant la mesure. Les essais ont été répétés après une erreur dans notre méthode."
+    },
+    "orig:warp:perf.limits": {
+      "h": "bb2f3b0a872b",
+      "t": "macOS a enregistré une activité de mise à jour pendant la troisième série retenue. Nos relevés n’indiquent pas pendant quelle tâche. Warp s’est ouvert par défaut avec un deuxième onglet inactif. Nous n’avons pas mesuré séparément l’utilisation du processeur par cet onglet. Une première série de trois mesures a été écartée avant que quiconque consulte les résultats, car deux notifications macOS recouvraient un coin de la zone de texte de Warp."
+    },
+    "orig:warp:perf.evidence": {
+      "h": "951bf020461f",
+      "t": "Voir tous les temps de mesure des terminaux"
+    },
+    "orig:warp:perf.short[d13fe89e6130]": {
+      "h": "5d6f6973ac58",
+      "t": "Journal de serveur"
+    },
+    "orig:warp:perf.short[5fa9be506336]": {
+      "h": "36554d621d22",
+      "t": "Résultats de tests en couleur"
+    },
+    "orig:warp:perf.short[332169e4a632]": {
+      "h": "a11eea1593a6",
+      "t": "Texte japonais"
+    },
+    "orig:warp:st:ghostty-output.heading": {
+      "h": "d3a151668403",
+      "t": "Un collègue peut-il lire le résultat sans exécuter la commande ?"
+    },
+    "orig:warp:st:ghostty-output.body": {
+      "h": "ab456702eb7a",
+      "t": "**Warp peut afficher une commande et son résultat sur une page que toute personne disposant du lien peut consulter.** Vérifiez d’abord que le résultat ne contient pas d’informations privées. Dans Ghostty, l’intégration au shell permet de sélectionner et copier le résultat d’une commande pour vous l’envoyer."
+    },
+    "orig:warp:st:ghostty-output.img[0].alt": {
+      "h": "55c06dc392eb",
+      "t": "Résultat d’un journal Git dans Ghostty, avec des marques vertes et rouges à côté de chaque fichier modifié et l’invite de commande en bas"
+    },
+    "orig:warp:st:ghostty-output.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Sources : "
+    },
+    "orig:warp:st:ghostty-output.credit[1]": {
+      "h": "243c86238fe1",
+      "t": "Sélectionner un résultat dans Ghostty"
+    },
+    "orig:warp:st:ghostty-output.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:warp:st:ghostty-output.credit[3]": {
+      "h": "e97b7d3d6d64",
+      "t": "Copier avec les couleurs dans Ghostty"
+    },
+    "orig:warp:st:ghostty-output.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:warp:st:ghostty-output.credit[5]": {
+      "h": "de18a6c007bd",
+      "t": "Partager un bloc depuis Warp"
+    },
+    "orig:warp:st:ghostty-output.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "cmp:warp:gridIntro": {
-      "h": "0113090845d9",
-      "t": "**Un lien consultable vers votre sortie est la perte qu'aucune alternative ne couvre.** Ghostty peut enregistrer la sortie dans un fichier. iTerm2 vous laisse sélectionner la sortie d'une commande ou envoyer un lien qui invite quelqu'un d'autre à exécuter la commande. Ghostty et iTerm2 ne donnent pas à chaque commande le bloc et la zone de texte de Warp. Si vous exécutez surtout de courtes commandes, vous ne le remarquerez peut-être pas. Si vous passez votre journée à transmettre des résultats à d'autres personnes, vous le remarquerez."
+      "h": "401f9edbda9b",
+      "t": "**Aucune des deux alternatives ne propose un lien consultable vers vos résultats.** Ghostty peut enregistrer les résultats dans un fichier.\n\niTerm2 permet de sélectionner le résultat d’une commande ou d’envoyer un lien qui invite quelqu’un d’autre à exécuter la commande. Ghostty et iTerm2 ne donnent pas à chaque commande le bloc et la zone de texte de Warp.\n\nSi vous exécutez surtout des commandes courtes, vous ne le remarquerez peut-être pas. Si vous passez vos journées à transmettre des résultats à d’autres personnes, vous le remarquerez."
     },
     "cmp:warp:takeaway": {
       "h": "160dfd15f188",

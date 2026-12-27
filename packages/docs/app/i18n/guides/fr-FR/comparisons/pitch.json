@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "ac8e5f012e9e",
-      "t": "Choisissez DeckCraft pour modifier des fichiers PowerPoint, ou **Open Slide pour publier une nouvelle présentation sur votre propre site**. Gardez Pitch si plusieurs personnes doivent modifier le même fichier en même temps ou si vous voulez savoir quelles diapositives un client a consultées."
+      "h": "779d648501ac",
+      "t": "Votre équipe peut passer des jours à peaufiner une présentation avant qu’un client ne la voie. Une fois le lien envoyé, vous voudrez peut-être savoir **quelles diapositives le client a réellement consultées**."
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -53,12 +53,12 @@
       "t": "Hacker News, 2020"
     },
     "alt:pitch:orig.rev.q[1].text": {
-      "h": "b633f6f4e638",
-      "t": "Par défaut, Pitch signifie de belles diapositives, agréables à travailler parce qu’il rend facile de les rendre belles."
+      "h": "9557551a2ff2",
+      "t": "Dans Pitch, un seul bouton permettait de créer un lien à partager avec n’importe quel interlocuteur externe."
     },
     "alt:pitch:orig.rev.q[1].source": {
-      "h": "33361c4b5831",
-      "t": "Hacker News, 2020"
+      "h": "1eab1b91b07f",
+      "t": "Figma Forum, 2025"
     },
     "alt:pitch:orig.rev.link": {
       "h": "87fbe1620b49",
@@ -153,8 +153,8 @@
       "t": "Les transitions paraissent saccadées, lentes, et moins fluides que prévu."
     },
     "alt:pitch:app:deckcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (non inclus dans le décompte)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:deckcraft.rev.qa[0].q": {
       "h": "e5bf055aff2a",
@@ -277,16 +277,16 @@
       "t": "Lorsque plusieurs personnes relisent un jeu sur la même instance auto-hébergée d’Open Slide, il est difficile de dire qui a laissé chaque commentaire."
     },
     "alt:pitch:app:openslide.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (non inclus dans le décompte)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.q[1].text": {
       "h": "7351ae623c03",
       "t": "L’export actuel est visuellement correct, il rend juste les tableaux difficiles à modifier après la génération .pptx…"
     },
     "alt:pitch:app:openslide.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (non inclus dans le décompte)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.qa[0].q": {
       "h": "b656a6c0e930",
@@ -385,8 +385,8 @@
       "t": "Aucun importateur trouvé"
     },
     "alt:pitch:compat.table.row[1].c[2]": {
-      "h": "243b3c3796b5",
-      "t": "Nous n’avons trouvé aucun importateur PowerPoint dans Open Slide, prévoyez donc de recommencer ces jeux."
+      "h": "2f8491919779",
+      "t": "Nous n’avons trouvé **aucun importateur PowerPoint** dans Open Slide. Prévoyez donc de recréer ces présentations."
     },
     "alt:pitch:cred[0].text": {
       "h": "5d7631a1b57c",
@@ -396,13 +396,77 @@
       "h": "d2cff8144ba1",
       "t": "Image d’Open Slide : notre version Agent-Native."
     },
+    "orig:pitch:plans": {
+      "h": "63b1b6346615",
+      "t": "Pitch est **gratuit jusqu’à cinq personnes**, avec un nombre illimité de présentations. Plus coûte $13 par mois pour une personne. Team coûte $19 et Business $25 par mois et par personne. Tous les forfaits sont facturés à l’année. Le suivi détaillé des consultations est disponible à partir de Team. Les prix varient selon les pays et ont été vérifiés en décembre 2026."
+    },
+    "orig:pitch:guideLink": {
+      "h": "826448302e6b",
+      "t": "Comparer les alternatives à Pitch"
+    },
+    "orig:pitch:win.alt": {
+      "h": "5c09954e6c08",
+      "t": "Une diapositive sur une galaxie de la NASA ouverte dans Pitch pour Mac, avec des miniatures à gauche"
+    },
+    "orig:pitch:slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "Une diapositive sur une galaxie de la NASA dans Pitch pour Mac, avec des miniatures à gauche et quelques outils autour de la diapositive."
+    },
+    "orig:pitch:slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "Le titre de la diapositive sur la galaxie est sélectionné dans Pitch, avec une petite barre d’outils de texte au-dessus."
+    },
+    "orig:pitch:ch[0].fit": {
+      "h": "0ffcd621d33d",
+      "t": "pour modifier en direct gratuitement avec n’importe qui"
+    },
+    "orig:pitch:ch[1].fit": {
+      "h": "fed1d41c6886",
+      "t": "pour les développeurs qui préfèrent rédiger leurs diapositives en Markdown"
+    },
+    "orig:pitch:ch[2].fit": {
+      "h": "42f8dbcb7451",
+      "t": "pour des présentations soignées sur Mac, iPhone ou iPad"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.heading": {
+      "h": "060957a9c78b",
+      "t": "Mes titres tiendront-ils toujours ?"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.body": {
+      "h": "a6299492bed5",
+      "t": "**Vérifiez les titres serrés en taille réelle.** DeckCraft pour Mac utilise les polices installées, même si un utilisateur a signalé un problème avec une police arabe.\n\nDeckCraft indique que l’éditeur web peut afficher des carrés à la place des lettres arabes ou hébraïques."
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.img[0].alt": {
+      "h": "225bb2a7c88c",
+      "t": "La présentation de la NASA sous forme de grille de miniatures dans DeckCraft"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA et STScI"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "Une police non reconnue"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "Les polices web et la prise en charge des langues de DeckCraft"
+    },
     "cmp:pitch:gridIntro": {
       "h": "8e929c999fb0",
       "t": "**Pitch permet à plusieurs personnes de modifier une présentation en même temps.** DeckCraft peut ouvrir un fichier PowerPoint existant, tandis qu’Open Slide vous permet d’héberger une nouvelle présentation sur votre propre site."
     },
     "cmp:pitch:takeaway": {
-      "h": "037c91c081d8",
-      "t": "**Gardez Pitch pour la modification en direct ou le suivi client.** DeckCraft ne suit pas les visites, et nous n’avons pas pu confirmer qu’Open Slide le fait.\n\nChoisissez DeckCraft si vous devez modifier et envoyer gratuitement des fichiers PowerPoint. Open Slide convient aux nouvelles présentations que vous voulez préparer avec un agent de codage et publier sur votre propre site.\n\nSi le coût est votre principale préoccupation, essayez d’abord le forfait gratuit de Pitch."
+      "h": "4fefabfe0963",
+      "t": "**Restez sur Pitch pour modifier en direct ou voir quelles diapositives un client a consultées.** Le suivi détaillé nécessite le forfait Team ou supérieur.\n\nDeckCraft ne suit pas les visites, et nous n’avons pas pu confirmer qu’Open Slide le fait.\n\nChoisissez DeckCraft si vous devez modifier et envoyer gratuitement des fichiers PowerPoint. Open Slide convient aux nouvelles présentations que vous souhaitez préparer avec un agent de codage et publier sur votre propre site.\n\nSi le coût est votre principale préoccupation, essayez d’abord le forfait gratuit de Pitch."
     },
     "cmp:pitch:method": {
       "h": "45f27e0a6ae7",
@@ -517,24 +581,24 @@
       "t": "Bonjour, merci pour ce excellent framework de diapositives."
     },
     "cmp:pitch:fb[1].q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (non inclus dans le décompte)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[1].q[1].text": {
       "h": "7bfdbb41628c",
       "t": "l’exportateur PDF d’open-slide est vraiment bon pour cela"
     },
     "cmp:pitch:fb[1].q[1].source": {
-      "h": "3ecb82319c77",
-      "t": "GitHub, 2026, sur les polices et les ombres (non inclus dans le comptage)"
+      "h": "33fb81a7a720",
+      "t": "GitHub, 2026, sur les polices et les ombres"
     },
     "cmp:pitch:fb[1].q[2].text": {
       "h": "e21e7cbe98aa",
       "t": "L’export actuel est visuellement correct, il rend juste les tableaux difficiles à modifier après la génération .pptx"
     },
     "cmp:pitch:fb[1].q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (non inclus dans le décompte)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].love": {
       "h": "78335dcdc0c0",
@@ -557,16 +621,16 @@
       "t": "Merci pour DeckCraft, et d’avoir rendu le CLI si facile à scripter."
     },
     "cmp:pitch:fb[2].q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (non inclus dans le décompte)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].q[2].text": {
       "h": "e1524ecf4c3e",
       "t": "Lorsque je présente en mode présentateur et partage seulement l’écran dédié à mes diapositives, il affiche aussi sur l’écran partagé la fenêtre des notes du présentateur…"
     },
     "cmp:pitch:fb[2].q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (non inclus dans le décompte)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:trial.summary": {
       "h": "cbbf1a0e7df5",
