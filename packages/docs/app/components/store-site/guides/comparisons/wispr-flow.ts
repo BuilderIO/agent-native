@@ -42,8 +42,7 @@ export const wisprFlow: GuideData = {
           "https://github.com/cjpais/Handy",
           "https://github.com/OpenWhispr/openwhispr",
         ],
-        note:
-          'Wispr Flow formats with the app and textbox around your words. Hex removed "um" and "you know" when dictating on Linux and turned "one thousand two hundred forty dollars" into $1,240, but a spoken new-paragraph instruction stayed as words; in a Mac file test the same fillers stayed. Handy removed "um" but kept "you know" in our Linux test; its punctuation varied between tries of the same recording and final full stops were missing. OpenWhispr\'s cleanup is off by default, so "um" and "you know" stayed in our Linux test; its punctuation was present but one sentence split in the wrong place.',
+        note: 'Wispr Flow formats with the app and textbox around your words. Hex removed "um" and "you know" when dictating on Linux and turned "one thousand two hundred forty dollars" into $1,240, but a spoken new-paragraph instruction stayed as words; in a Mac file test the same fillers stayed. Handy removed "um" but kept "you know" in our Linux test; its punctuation varied between tries of the same recording and final full stops were missing. OpenWhispr\'s cleanup is off by default, so "um" and "you know" stayed in our Linux test; its punctuation was present but one sentence split in the wrong place.',
         tested: [1, 2, 3],
       },
       {
@@ -131,8 +130,8 @@ export const wisprFlow: GuideData = {
     },
     {
       name: "Handy",
-      love: "**It pasted at the cursor and worked completely offline.** In our Linux test Handy delivered text in a blank document and an unsent draft, removed \"um\", and kept working the same offline.",
-      miss: "**Its punctuation wavered and names came out wrong.** The same recording got different punctuation between tries, final full stops were missing, \"you know\" stayed, and adding Priya Nair to its custom words changed nothing.",
+      love: '**It pasted at the cursor and worked completely offline.** In our Linux test Handy delivered text in a blank document and an unsent draft, removed "um", and kept working the same offline.',
+      miss: '**Its punctuation wavered and names came out wrong.** The same recording got different punctuation between tries, final full stops were missing, "you know" stayed, and adding Priya Nair to its custom words changed nothing.',
       takeaway:
         "Choose Handy if you want free, completely offline dictation and do not need cleanup steps. Check its punctuation and names.",
       quotes: [],
