@@ -667,6 +667,22 @@
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",
       "t": "Zettlr effectue une recherche du terme « mountain » dans des notes fictives Mountain Lakes. La liste de résultats montre les correspondances dans les différents chapitres, et en choisir une ouvre ce chapitre à l’endroit de la correspondance."
+    },
+    "cmp:typora:add[0].metric": {
+      "h": "48b62f6a425a",
+      "t": "Typora et Zettlr avec le même livre Markdown"
+    },
+    "cmp:typora:add[0].summary": {
+      "h": "4dafdb78355a",
+      "t": "Dans un test séparé en trois manches, Zettlr a coupé et enregistré le livre plus vite. Typora a terminé l’export HTML plus tôt. Lorsque nous avons collé tout à la fin, Typora a perdu un saut de ligne et le “# ” qui marquait un titre. Nous avons remplacé cette tâche dans les deux applications par un collage sur une sélection. Les notes principales reposent toujours sur le test en six manches."
+    },
+    "cmp:typora:add[0].method": {
+      "h": "78c428afbf61",
+      "t": "Nous avons utilisé Typora 1.14.18 et Zettlr 4.11.1 sur un Mac avec le même livre de 1,828,228 bytes. La copie de Zettlr comportait aussi une ligne marqueur. Typora a commencé en premier dans les manches un et trois. Nous avons conservé les résultats de coupe et remplacé la courte tâche d’ouverture par l’export HTML. Les deux applications avaient la même pause avant l’enregistrement, de 250 ms après la coupe et de 300 ms après le collage. Pour le HTML, nous avons chronométré à partir de la confirmation finale et vérifié la fin du fichier. Chaque mesure incluait une attente fixe d’une seconde pour vérifier que l’application avait terminé. Nous l’avons soustraite pour les deux applications. Les vérifications des fichiers étaient espacées d’environ 12 ms."
+    },
+    "cmp:typora:add[0].scope": {
+      "h": "da91f3222bcc",
+      "t": "Trois séries sur un seul Mac · 27 décembre 2026"
     }
   }
 }
