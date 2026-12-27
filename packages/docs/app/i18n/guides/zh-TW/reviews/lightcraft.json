@@ -121,8 +121,8 @@
       "t": "**Lightroom Classic 匯出完成拍攝的速度最快，darktable 緊隨其後。** RawTherapee 明顯更慢，即使 LightCraft 有其製造商自身發行版缺少的當機修復，它仍可能需要數分鐘。\n\n開啟新資料夾時，darktable 和 RawTherapee 感覺幾乎立即完成，darktable 使一批照片變亮最快。"
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "3e71bd4ec966",
-      "t": "我們使用了網頁版和 Mac 應用程式，版本分別為 0.22.0 和 0.23.0。功能評分只針對桌面應用程式，因為我們只檢查了網頁版的部分功能。桌面版的目錄支援資訊來自說明文件；我們在 Mac 應用程式 0.23.0 版匯入了一個 XMP 預設集。預設集描述檔的限制適用於 0.23.0。"
+      "h": "dab94760f424",
+      "t": "我們使用了網頁版與 Mac 版應用程式，版本為 0.22.0 與 0.23.0。功能評分涵蓋桌面版應用程式，因為我們只在網頁版檢查了部分功能。桌面版目錄支援的資訊來自文件。在 Mac 上，LightCraft 0.23.0 將一個合成的 XMP 預設集套用到 PNG 檔案，曝光提升至 +0.50，對比度提升至 +25。重設可還原原始設定。我們沒有嘗試 .lrtemplate 檔案。預設集設定檔的限制適用於 0.23.0。"
     },
     "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",
@@ -193,12 +193,12 @@
       "t": "較小的 RAW 批次（最高 30 百萬像素）匯出正常。**含有 42 百萬像素或更大照片的批次會反覆當機，而且不會產生任何檔案。**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "46b78f2e7532",
-      "t": "已匯入我們的 XMP 預設集"
+      "h": "27df9d5775f1",
+      "t": "在 Mac 上套用了 XMP 預設集"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "b90cbc421409",
-      "t": "Mac 應用程式匯入了我們自製的 XMP 預設集，並套用其曝光、對比和白平衡；此處提供的版本中預設集選擇器沒有開啟。LightCraft 無法讀取 Adobe 另外的色彩描述檔，因此依賴它們的預設集可能看起來不同或沒有可見效果。"
+      "h": "1bb58279868e",
+      "t": "Mac 版應用程式讓照片變亮，並提高對比度以符合預設集。網頁版的預設集選擇器沒有開啟。LightCraft 無法讀取 Adobe 的獨立色彩設定檔檔案，因此依賴這類檔案的預設集，效果可能不同，或看起來沒有任何變化。"
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "70a720a71b30",
@@ -361,8 +361,8 @@
       "t": "什麼時候需要使用 LightCraft for Mac？"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "d34545dd4ed6",
-      "t": "**請使用 Mac 應用程式移轉 Lightroom 目錄。** 網頁版無法匯入目錄或選取預設集檔案，而且大型 RAW 匯出會一再當機。\n\n我們拍攝石楠花的照片使用的是 Mac 應用程式。"
+      "h": "ecbb3e7bbfdd",
+      "t": "**使用 Mac 應用程式匯入 Lightroom 目錄。** 網頁版無法匯入目錄或選取預設檔案，而且大型 RAW 檔案的匯出屢次導致程式當機。\n\n並排的日出比較畫面顯示的是 Mac 應用程式，圖庫備份訊息則來自網頁版。"
     },
     "rev:lightcraft:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -597,8 +597,8 @@
       "t": "Adobe Lightroom 和 LightCraft 都有裁切工具和用於校正傾斜牆面的滑桿。LightCraft 的自動校正有時無法正確處理真實建築，您可能需要使用滑桿調整。"
     },
     "rev:lightcraft:note:bring-lightroom-presets": {
-      "h": "48ba1790c4df",
-      "t": "LightCraft 的桌面應用程式可以匯入這些預設值，但無法讀取 Adobe 自家的色彩設定檔，因此依賴這類設定檔的預設值可能看起來不一樣，或完全沒有可見效果。"
+      "h": "3ab4c94a4e9a",
+      "t": "在 Mac 上，LightCraft 套用了 XMP 預設集中的曝光與對比度。需要 Adobe 獨立色彩設定檔的預設集，效果可能不同，或看起來沒有任何變化。"
     },
     "rev:lightcraft:note:export-photo": {
       "h": "7d77e010c5a8",
@@ -835,6 +835,22 @@
     "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
       "h": "b30a39a0b4c1",
       "t": "Canon RAW，相同的滑桿"
+    },
+    "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "94403a23cc6e",
+      "t": "**編輯在沒有出現 JPEG 的情況下依然保留。** 在 LightCraft web 0.23.0 以單一 Canon RAW 檔案進行的另一次獨立測試中，匯出視窗保持開啟，沒有出現錯誤訊息。當我們結束並重新開啟 Chrome 時，曝光仍然維持在 +1。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "bd09e723f729",
+      "t": "「檔案 → 備份圖庫」已儲存一個 ZIP 檔案，其中包含原始照片及其曝光設定。請在瀏覽器之外保留一份備份，以防你清除瀏覽器儲存空間。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].alt": {
+      "h": "02b1c366b7a9",
+      "t": "LightCraft 確認已備份一張原始照片（27.7 MB），並請我們將檔案妥善保存"
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].detail": {
+      "h": "4ce2a4a515e5",
+      "t": "圖庫備份"
     }
   }
 }

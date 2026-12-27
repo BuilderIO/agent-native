@@ -469,8 +469,8 @@
       "t": "Wähle das Wort aus und wähle Generate > Tone. **Der Piepton ersetzt das Wort, ohne den Rest des Satzes zu verschieben.**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
-      "h": "c85c0c86a36e",
-      "t": "Die Wellenform eines gesprochenen Satzes in Audacity 4, mit dem ausgewählten Wort Tuesday"
+      "h": "72d1c16e4be1",
+      "t": "Die Wellenform eines gesprochenen Satzes in Audacity 4, mit dem Wort audio ausgewählt"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].detail": {
       "h": "cf21dbcf13fc",

@@ -81,8 +81,8 @@
       "t": "Une semaine de travail synthétique dans Agent-Native Calendar avec des blocs d'événements colorés et trois blocs de concentration suggérés en bas, provenant du mod optionnel Focus Blocks"
     },
     "rev:calendar:method[0][0]": {
-      "h": "a9ed44e2e856",
-      "t": "Nos descriptions d'Agent-Native Calendar proviennent de sa fiche, de photos publiées de programmes synthétiques et du code du modèle open source, hormis le test de six fichiers de calendrier (quatre avec des événements récurrents rejetés, deux sans événements récurrents acceptés) et de 12 fichiers ICS distincts via le lecteur d'importation (quatre de Mozilla, huit de la bibliothèque icalendar ; trois doublons exacts comptés une fois ; 21 événements ont gardé leurs titres ; l'enregistrement vers un compte n'a pas été testé). Nous n'avons pas testé en réel sa page de réservation, sa resynchronisation, ses flux externes ni ses mods."
+      "h": "63aedd8bfc99",
+      "t": "Nos descriptions d’Agent-Native Calendar proviennent de sa fiche, de photos publiées d’emplois du temps synthétiques et du code source ouvert du modèle, outre les tests de six fichiers de calendrier (quatre avec des événements récurrents rejetés, deux sans événements récurrents acceptés) et de 12 fichiers ICS distincts via le lecteur d’importation (quatre de Mozilla, huit de la bibliothèque icalendar ; trois doublons exacts comptés une seule fois ; 21 événements ont conservé leurs titres ; l’enregistrement dans un compte n’a pas été testé). Nous avons utilisé un lien de réservation récurrente sur une copie de développement locale avec un calendrier synthétique et sans e-mail sortant. Un invité non connecté a vu 14 des 16 créneaux d’une journée avec deux conflits. Deux tentatives ce jour-là ont été rejetées comme déjà pris. Une réservation un autre jour a réussi. Nous n’avons pas vérifié les pages de réservation hébergées, la resynchronisation, les flux externes ni les mods en conditions réelles."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -377,8 +377,8 @@
       "t": "Google Calendar permet de gérer des tâches à côté des événements. Nous n’avons trouvé aucune liste de tâches dans Agent-Native Calendar."
     },
     "rev:calendar:note:booking": {
-      "h": "5bfa93b36a71",
-      "t": "Un compte Google personnel gratuit donne droit à une page de réservation, mais les forfaits Workspace Frontline et Essentials n’en comprennent aucune. Notre fiche indique que les invités peuvent choisir parmi vos créneaux disponibles dans Agent-Native Calendar. Nous n’avons pas testé sa page de réservation."
+      "h": "b23addb00ca9",
+      "t": "Un compte Google personnel gratuit donne droit à une page de réservation, mais Workspace Frontline et Essentials n’en incluent aucune. Dans une copie locale d’Agent-Native Calendar, la page de réservation omettait les heures occupées et supprimait un créneau dès qu’un invité l’avait réservé."
     },
     "rev:calendar:note:conflicts": {
       "h": "6c7af021a0a2",
@@ -416,14 +416,6 @@
       "h": "7393b60bec6a",
       "t": "Comment trouver un horaire qui convient à tout le monde ?"
     },
-    "rev:calendar:story:week-planning.body": {
-      "h": "a4de7ed5c398",
-      "t": "**Vous pouvez voir les calendriers de vos collègues à côté de tous vos comptes connectés.** Appuyez sur W pour la semaine et sur P pour voir qui est occupé. D et M passent aux vues jour et mois, et ⌘K permet de rechercher des événements.\n\nPour reprogrammer une réunion, Find a new time cherche des créneaux libres dans vos calendriers. Le mod optionnel Conflict Preview ajoute le panneau de chevauchement montré ici. Ses suggestions de 13 h et de 14 h concernent une semaine d’exemple."
-    },
-    "rev:calendar:story:week-planning.img[0].alt": {
-      "h": "25c1d8a13c42",
-      "t": "Une semaine synthétique dans Agent-Native Calendar affichant la barre latérale avec Scheduling, Meet with et My calendars, Find a new time dans le panneau d'événement, et le mod optionnel Conflict Preview suggérant 13 h et 14 h pour une réunion qui se chevauche"
-    },
     "rev:calendar:story:bookings.b[0].t[0]": {
       "h": "8b704ea27938",
       "t": "**Les deux calendriers proposent des liens de réservation gratuits.** Un compte Google Calendar personnel inclut une page de réservation. Les offres payantes éligibles vérifient aussi plusieurs calendriers à la fois, envoient des rappels aux invités et acceptent les paiements Stripe."
@@ -437,8 +429,8 @@
       "t": " qui expirent après une réservation et "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "5bc84dc445c5",
-      "t": "Nous n'avons pas testé les pages de réservation d'Agent-Native Calendar, ses courriels de rappel ni sa resynchronisation en réel, et il n'y a aucun moyen d'encaisser un paiement."
+      "h": "28689bb3e33a",
+      "t": "**La page de réservation locale a masqué deux conflits de calendrier.** Un invité a réservé à 10 h et la réunion est apparue dans le calendrier. Le visiteur suivant ne voyait plus ce créneau. Deux autres horaires semblaient disponibles, mais ont été refusés comme déjà pris lorsque l’invité a essayé de réserver.\n\nAgent-Native Calendar ne collecte pas de paiements. Nous n’avons pas vérifié les réservations hébergées, les e-mails de rappel ni la synchronisation Google en conditions réelles."
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",
@@ -447,10 +439,6 @@
     "rev:calendar:story:planning-limits.body": {
       "h": "3e6a50df0944",
       "t": "**Les listes de tâches, les alertes sur téléphone et les fichiers .ics avec des événements récurrents restent tous dans Google Calendar.** Les deux fichiers sans événements récurrents que nous avons essayés ont été acceptés.\n\nLe Focus time de Google peut aussi refuser les invitations pour vous sur les offres éligibles pour le travail et l'école. Le mod optionnel Focus Blocks d'Agent-Native Calendar suggère uniquement des plages de 60 à 120 minutes, et nous ne l'avons pas testé."
-    },
-    "rev:calendar:story:week-planning.credit[0]": {
-      "h": "83af58472a77",
-      "t": "Présenté avec notre mod Conflict Preview."
     },
     "rev:calendar:story:bookings.b[1].t[1]": {
       "h": "62cc7cecabca",
@@ -483,6 +471,34 @@
     "rev:calendar:perf": {
       "h": "11bfc4a7edf4",
       "t": "**Agent-Native Calendar a importé 5,000 événements en 1.2 secondes. Thunderbird a pris près de trois minutes.** Passer d’un mois à l’autre sur cinq mois était aussi plus rapide dans Agent-Native Calendar. Thunderbird a trouvé cinq événements un peu plus vite."
+    },
+    "rev:calendar:story:week-planning.b[0].t[0]": {
+      "h": "6ea373b478fc",
+      "t": "**Vous pouvez voir les calendriers de vos coéquipiers aux côtés de tous vos comptes connectés.** Appuyez sur W pour la semaine et sur P pour voir qui est occupé. D et M permettent de basculer vers les vues jour et mois, et ⌘K recherche parmi les événements."
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].alt": {
+      "h": "292e98765941",
+      "t": "Sept jours d’événements studio, de la visite de galerie du dimanche à l’atelier ouvert du samedi, avec l’atelier de design le mercredi matin"
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].detail": {
+      "h": "0a22a898199a",
+      "t": "19 événements du dimanche 7 janvier au samedi 13 janvier"
+    },
+    "rev:calendar:story:week-planning.b[2].t[0]": {
+      "h": "2879c1efe980",
+      "t": "Pour replanifier une réunion, Trouver un nouveau créneau cherche des disponibilités dans vos calendriers. Le mod facultatif Aperçu des conflits ajoute le panneau de chevauchement présenté ici. Ses suggestions de 13 h et 14 h concernent une semaine fictive."
+    },
+    "rev:calendar:story:bookings.b[4].img[0].alt": {
+      "h": "008afcdc19e8",
+      "t": "Le formulaire invité demande un nom et une adresse e-mail avant de programmer une réunion pour le lundi 28 décembre à 10 h 30, heure du Pacifique"
+    },
+    "rev:calendar:story:bookings.b[4].img[0].detail": {
+      "h": "f767f93ec5b1",
+      "t": "10 h 30 sélectionné, avant la réservation"
+    },
+    "rev:calendar:story:week-planning.b[3].img[0].alt": {
+      "h": "25c1d8a13c42",
+      "t": "Une semaine synthétique dans Agent-Native Calendar affichant la barre latérale avec Scheduling, Meet with et My calendars, Find a new time dans le panneau d'événement, et le mod optionnel Conflict Preview suggérant 13 h et 14 h pour une réunion qui se chevauche"
     }
   }
 }

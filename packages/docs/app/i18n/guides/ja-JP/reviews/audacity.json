@@ -469,8 +469,8 @@
       "t": "単語を選択して Generate > Tone を選びます。**ピー音が単語を置き換えますが、文の残りの部分はずれません。**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
-      "h": "c85c0c86a36e",
-      "t": "Audacity 4 で話された文の波形。Tuesday という単語が選択されています"
+      "h": "72d1c16e4be1",
+      "t": "Audacity 4 における、話し言葉の文の波形です。「audio」という言葉が選択されています"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].detail": {
       "h": "cf21dbcf13fc",

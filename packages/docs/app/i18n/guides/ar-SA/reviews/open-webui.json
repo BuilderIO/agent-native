@@ -236,10 +236,6 @@
       "h": "f4064fa85ffd",
       "t": "في النسخة الكاملة، أرفق ملفا لتسأل عنه مرة واحدة، أو اجمع المستندات التي تستخدمها كثيرا في مجموعة تبحث عبرها في الدردشات."
     },
-    "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "b60c13011543",
-      "t": "**قد يفوّت البحث مقاطع في ملفات طويلة.** إرسال المستند كاملا يتطلب تفعيل Preload files، وما زال النص كله بحاجة إلى الاتساع في ذاكرة النموذج."
-    },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
       "t": "المصادر: "
@@ -356,41 +352,13 @@
       "h": "a691e28f81a6",
       "t": "**اكتب /model لاختيار النموذج الذي يجيب بعد ذلك.** يمكنك إبقاء المحادثة في الخيط نفسه."
     },
-    "rev:open-webui:story:models-and-tools.b[1].t[0]": {
+    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
       "h": "bd5c4d03f407",
       "t": "يمكنك "
     },
-    "rev:open-webui:story:models-and-tools.b[1].t[1]": {
-      "h": "e7a669cee7b3",
-      "t": "حفظ نموذج بموجّه وملفات وأدوات خاصة به"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[2]": {
-      "h": "e2001e110bb4",
-      "t": "، وتشغيل "
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[3]": {
-      "h": "ab37d12b6a9e",
-      "t": "Python في المتصفح"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[4]": {
-      "h": "72896fa84ae8",
-      "t": " مع مجموعة ثابتة من الحزم، وإعداد "
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[5]": {
-      "h": "a193def6141b",
-      "t": "عمليات آلية مجدولة"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[6]": {
-      "h": "469da76ba68c",
-      "t": ". يشارك بعض الأشخاص خادمًا مع العائلة أو يصلون أدوات MCP لفريقهم."
-    },
-    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
+    "rev:open-webui:story:models-and-tools.b[3].t[0]": {
       "h": "d34d5b4d0dd2",
       "t": "**قد يتمكن مسؤول خادم مشترك من قراءة دردشات مستخدمين آخرين.** استضافته تستهلك موارد أيضا. أبلغ مستخدمون عن التخلي عن تنزيلات Docker كبيرة ورؤية ما يقارب غيغابايت من استخدام الذاكرة حتى مع استضافة كل النماذج في مكان آخر."
-    },
-    "rev:open-webui:story:models-and-tools.b[3].t[0]": {
-      "h": "f1f0d1078920",
-      "t": "يبدأ إصدار Agent-Native دون اتصال، مع إيقاف التحقق من التحديثات والقياس عن بُعد، لذلك لا يتصل بأي مزوّد نماذج حتى تضيف اتصالًا من الإعدادات."
     },
     "rev:open-webui:story:models-and-tools.credit[0]": {
       "h": "949b2bad4e06",
@@ -661,8 +629,8 @@
       "t": "Hacker News، 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "3c502669db47",
-      "t": "تأخذك الاستشهادات المضمّنة عودة إلى المقطع الذي تقوم خلفه الإجابة. لم نتحقق من مدى دقة العثور على المقاطع في المستندات."
+      "h": "788726ec0b8d",
+      "t": "فتح مرجع يعرض المصدر بجانب الإجابة. في موجز المعرض الخاص بنا، تضع الإجابة والسطر 13 كلاهما المقعد على بعد مترين من الجدار الجنوبي. لم نقم بقياس مدى موثوقية عثوره على المقاطع عبر المستندات."
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
@@ -691,6 +659,50 @@
     "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
       "h": "9c390b68ea2c",
       "t": "استيراد منفصل لثلاث دردشات"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[0].alt": {
+      "h": "3f394ed4f161",
+      "t": "كتابة /model في المحادثة تعرض أمر Model"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[1].alt": {
+      "h": "253790555873",
+      "t": "منتقي النموذج في Open WebUI مع اختيار Qwen 2.5 7B"
+    },
+    "rev:open-webui:story:documents.b[3].img[0].alt": {
+      "h": "628221a3db43",
+      "t": "تضع الإجابة المقعد على بعد مترين من الجدار الجنوبي. ويعطي موجز المعرض المظلل بجانبها المسافة نفسها في السطر 13."
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[1]": {
+      "h": "e7a669cee7b3",
+      "t": "حفظ نموذج بموجّه وملفات وأدوات خاصة به"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[2]": {
+      "h": "e2001e110bb4",
+      "t": "، وتشغيل "
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[3]": {
+      "h": "ab37d12b6a9e",
+      "t": "Python في المتصفح"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[4]": {
+      "h": "72896fa84ae8",
+      "t": " مع مجموعة ثابتة من الحزم، وإعداد "
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[5]": {
+      "h": "a193def6141b",
+      "t": "عمليات آلية مجدولة"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[6]": {
+      "h": "469da76ba68c",
+      "t": ". يشارك بعض الأشخاص خادمًا مع العائلة أو يصلون أدوات MCP لفريقهم."
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "f1f0d1078920",
+      "t": "يبدأ إصدار Agent-Native دون اتصال، مع إيقاف التحقق من التحديثات والقياس عن بُعد، لذلك لا يتصل بأي مزوّد نماذج حتى تضيف اتصالًا من الإعدادات."
+    },
+    "rev:open-webui:story:documents.b[4].t[0]": {
+      "h": "b60c13011543",
+      "t": "**قد يفوّت البحث مقاطع في ملفات طويلة.** إرسال المستند كاملا يتطلب تفعيل Preload files، وما زال النص كله بحاجة إلى الاتساع في ذاكرة النموذج."
     }
   }
 }

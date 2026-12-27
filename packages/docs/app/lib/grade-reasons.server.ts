@@ -529,11 +529,6 @@ export const gradeReasons: Partial<
           "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Manus required sign-in, so we couldn’t include it in the local command test.",
-        status: "Can't test yet",
-      },
     },
     OpenClaw: {},
     "Hermes Agent": {},
@@ -777,10 +772,6 @@ export const gradeReasons: Partial<
         sentence:
           "We found dated Mail updates in April and July 2026, but couldn’t verify a full year of desktop releases.",
         status: "No public record",
-      },
-      Performance: {
-        sentence: "We haven’t timed these apps. Superhuman needs a paid plan.",
-        status: "Not tested",
       },
     },
     Thunderbird: {},
@@ -1348,11 +1339,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Manus required sign-in, so we couldn’t include it in the local command test.",
-        status: "Can't test yet",
       },
     },
     OpenClaw: {},

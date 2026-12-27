@@ -236,10 +236,6 @@
       "h": "f4064fa85ffd",
       "t": "完整版里，附上一个文件可以就它问一次问题，也可以把常用文档归到一个集合里，跨多个聊天搜索。"
     },
-    "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "b60c13011543",
-      "t": "**搜索可能会漏掉长文件里的段落。**发送整篇文档需要启用“预加载文件”，而且全文仍须装进模型的内存才行。"
-    },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
       "t": "来源："
@@ -356,41 +352,13 @@
       "h": "a691e28f81a6",
       "t": "**输入 /model 选择下一个回答的模型。** 您可以在同一对话串中继续交谈。"
     },
-    "rev:open-webui:story:models-and-tools.b[1].t[0]": {
+    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
       "h": "bd5c4d03f407",
       "t": "您可以"
     },
-    "rev:open-webui:story:models-and-tools.b[1].t[1]": {
-      "h": "e7a669cee7b3",
-      "t": "保存包含专属提示词、文件和工具的模型"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[2]": {
-      "h": "e2001e110bb4",
-      "t": "，在浏览器中运行"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[3]": {
-      "h": "ab37d12b6a9e",
-      "t": "Python"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[4]": {
-      "h": "72896fa84ae8",
-      "t": "，使用固定的一组软件包，并设置"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[5]": {
-      "h": "a193def6141b",
-      "t": "定时自动化任务"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[6]": {
-      "h": "469da76ba68c",
-      "t": "。有些人会与家人共用服务器，或为团队连接 MCP 工具。"
-    },
-    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
+    "rev:open-webui:story:models-and-tools.b[3].t[0]": {
       "h": "d34d5b4d0dd2",
       "t": "**共享服务器的管理员可能能读到其他用户的聊天。**托管它本身也要耗费资源。用户反映放弃了大型 Docker 下载；即便所有模型都托管在别处，内存占用也接近一吉字节。"
-    },
-    "rev:open-webui:story:models-and-tools.b[3].t[0]": {
-      "h": "f1f0d1078920",
-      "t": "Agent-Native 版本离线启动，默认关闭更新检查和遥测功能，因此在设置中添加连接之前，不会联系任何模型服务商。"
     },
     "rev:open-webui:story:models-and-tools.credit[0]": {
       "h": "949b2bad4e06",
@@ -661,8 +629,8 @@
       "t": "Hacker News，2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "3c502669db47",
-      "t": "内联引用会把您带回答案背后的原文段落。我们尚未验证它在文档中找到相关段落的准确程度。"
+      "h": "788726ec0b8d",
+      "t": "点击引用即可在答案旁边查看来源。在我们的画廊简报中，答案和第 13 行都指出长椅距离南墙两米。我们尚未测试它在多份文档中查找段落的可靠性。"
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
@@ -691,6 +659,50 @@
     "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
       "h": "9c390b68ea2c",
       "t": "另行导入的三份聊天"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[0].alt": {
+      "h": "3f394ed4f161",
+      "t": "在聊天框中输入 /model，即可看到 Model 命令。"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[1].alt": {
+      "h": "253790555873",
+      "t": "Open WebUI 的模型选择器，已选中 Qwen 2.5 7B。"
+    },
+    "rev:open-webui:story:documents.b[3].img[0].alt": {
+      "h": "628221a3db43",
+      "t": "答案指出长椅距离南墙两米。旁边高亮显示的画廊简报在第 13 行给出了同样的距离。"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[1]": {
+      "h": "e7a669cee7b3",
+      "t": "保存包含专属提示词、文件和工具的模型"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[2]": {
+      "h": "e2001e110bb4",
+      "t": "，在浏览器中运行"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[3]": {
+      "h": "ab37d12b6a9e",
+      "t": "Python"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[4]": {
+      "h": "72896fa84ae8",
+      "t": "，使用固定的一组软件包，并设置"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[5]": {
+      "h": "a193def6141b",
+      "t": "定时自动化任务"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[6]": {
+      "h": "469da76ba68c",
+      "t": "。有些人会与家人共用服务器，或为团队连接 MCP 工具。"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "f1f0d1078920",
+      "t": "Agent-Native 版本离线启动，默认关闭更新检查和遥测功能，因此在设置中添加连接之前，不会联系任何模型服务商。"
+    },
+    "rev:open-webui:story:documents.b[4].t[0]": {
+      "h": "b60c13011543",
+      "t": "**搜索可能会漏掉长文件里的段落。**发送整篇文档需要启用“预加载文件”，而且全文仍须装进模型的内存才行。"
     }
   }
 }

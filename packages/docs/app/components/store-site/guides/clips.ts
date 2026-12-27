@@ -645,11 +645,11 @@ export const svgeditCampground: StudyClip = {
 };
 
 export const opencodeMention: StudyClip = {
-  src: "/store-preview/apps/opencode-clip.mp4?v=490c6cecb3",
-  poster: "/store-preview/apps/opencode-clip.webp?v=5776948e92",
+  src: "/store-preview/apps/opencode-clip.mp4?v=9904c87007",
+  poster: "/store-preview/apps/opencode-clip.webp?v=4b7d8391cb",
   width: 1280,
   height: 800,
-  alt: "OpenCode desktop app with a made-up ferry project open. Typing @src in the message box opens a picker listing the src folder and two made-up TypeScript files.",
+  alt: "OpenCode web edition with an invented Summit Studio project open. Typing @src/ in the message box opens the file-mention picker and scrolls through TypeScript and CSS files, then closes and clears the composer.",
 };
 
 export const thunderbirdOrders: StudyClip = {

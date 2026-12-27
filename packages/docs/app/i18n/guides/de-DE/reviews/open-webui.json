@@ -236,10 +236,6 @@
       "h": "f4064fa85ffd",
       "t": "In der vollständigen Version hängen Sie eine Datei an, um einmalig etwas dazu zu fragen, oder gruppieren häufig verwendete Dokumente in einer Sammlung, die Sie chatübergreifend durchsuchen können."
     },
-    "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "b60c13011543",
-      "t": "**Die Suche kann in langen Dateien Textstellen verpassen.** Das Senden des gesamten Dokuments erfordert das Aktivieren von Dateien vorladen, und der gesamte Text muss weiterhin in den Speicher des Modells passen."
-    },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
       "t": "Quellen: "
@@ -356,41 +352,13 @@
       "h": "a691e28f81a6",
       "t": "**Geben Sie /model ein, um zu wählen, welches Modell als Nächstes antwortet.** Sie können das Gespräch im selben Thread fortführen."
     },
-    "rev:open-webui:story:models-and-tools.b[1].t[0]": {
+    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
       "h": "bd5c4d03f407",
       "t": "Sie können "
     },
-    "rev:open-webui:story:models-and-tools.b[1].t[1]": {
-      "h": "e7a669cee7b3",
-      "t": "ein Modell mit eigenem Prompt, eigenen Dateien und Tools speichern"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[2]": {
-      "h": "e2001e110bb4",
-      "t": ", "
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[3]": {
-      "h": "ab37d12b6a9e",
-      "t": "Python im Browser ausführen"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[4]": {
-      "h": "72896fa84ae8",
-      "t": " und "
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[5]": {
-      "h": "a193def6141b",
-      "t": "geplante Automatisierungen einrichten"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[6]": {
-      "h": "469da76ba68c",
-      "t": ". Manche teilen sich einen Server mit der Familie oder verbinden MCP-Tools für ihr Team."
-    },
-    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
+    "rev:open-webui:story:models-and-tools.b[3].t[0]": {
       "h": "d34d5b4d0dd2",
       "t": "**Der Administrator eines gemeinsam genutzten Servers kann möglicherweise die Chats anderer Nutzer lesen.** Auch das Hosten selbst kostet Ressourcen. Nutzer berichteten, dass sie große Docker-Downloads abgebrochen hätten und fast ein Gigabyte Speichernutzung sahen, selbst wenn alle Modelle anderswo gehostet waren."
-    },
-    "rev:open-webui:story:models-and-tools.b[3].t[0]": {
-      "h": "f1f0d1078920",
-      "t": "Die Agent-Native-Edition startet offline. Update-Prüfungen und Telemetrie sind deaktiviert, sodass keine Verbindung zu einem Modellanbieter hergestellt wird, bis Sie in den Einstellungen eine Verbindung hinzufügen."
     },
     "rev:open-webui:story:models-and-tools.credit[0]": {
       "h": "949b2bad4e06",
@@ -661,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "3c502669db47",
-      "t": "Inline-Zitate führen Sie zurück zu der Passage hinter einer Antwort. Wir haben noch nicht geprüft, wie genau das Programm Passagen in Dokumenten findet."
+      "h": "788726ec0b8d",
+      "t": "Wenn man eine Zitierung öffnet, erscheint die Quelle neben der Antwort. In unserem Gallery-Briefing geben sowohl die Antwort als auch Zeile 13 an, dass die Bank zwei Meter von der Südwand entfernt steht. Wie zuverlässig Textstellen in Dokumenten gefunden werden, haben wir noch nicht gemessen."
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
@@ -691,6 +659,50 @@
     "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
       "h": "9c390b68ea2c",
       "t": "ein separater Import von drei Chats"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[0].alt": {
+      "h": "3f394ed4f161",
+      "t": "Die Eingabe von /model im Chat zeigt den Befehl \"Modell\""
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[1].alt": {
+      "h": "253790555873",
+      "t": "Die Modellauswahl in Open WebUI mit ausgewähltem Qwen 2.5 7B"
+    },
+    "rev:open-webui:story:documents.b[3].img[0].alt": {
+      "h": "628221a3db43",
+      "t": "Die Antwort platziert die Bank zwei Meter von der Südwand entfernt. Das daneben hervorgehobene Gallery-Briefing nennt dieselbe Entfernung in Zeile 13."
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[1]": {
+      "h": "e7a669cee7b3",
+      "t": "ein Modell mit eigenem Prompt, eigenen Dateien und Tools speichern"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[2]": {
+      "h": "e2001e110bb4",
+      "t": ", "
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[3]": {
+      "h": "ab37d12b6a9e",
+      "t": "Python im Browser ausführen"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[4]": {
+      "h": "72896fa84ae8",
+      "t": " und "
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[5]": {
+      "h": "a193def6141b",
+      "t": "geplante Automatisierungen einrichten"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[6]": {
+      "h": "469da76ba68c",
+      "t": ". Manche teilen sich einen Server mit der Familie oder verbinden MCP-Tools für ihr Team."
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "f1f0d1078920",
+      "t": "Die Agent-Native-Edition startet offline. Update-Prüfungen und Telemetrie sind deaktiviert, sodass keine Verbindung zu einem Modellanbieter hergestellt wird, bis Sie in den Einstellungen eine Verbindung hinzufügen."
+    },
+    "rev:open-webui:story:documents.b[4].t[0]": {
+      "h": "b60c13011543",
+      "t": "**Die Suche kann in langen Dateien Textstellen verpassen.** Das Senden des gesamten Dokuments erfordert das Aktivieren von Dateien vorladen, und der gesamte Text muss weiterhin in den Speicher des Modells passen."
     }
   }
 }

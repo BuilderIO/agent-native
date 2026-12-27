@@ -418,7 +418,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We opened RAW files but didn’t test catalog or XMP import. LightCraft opens some Nikon, Olympus and OM System files only as previews.",
+        "LightCraft applied an XMP preset on a Mac. We didn’t try importing a catalog or reading edits from an XMP file beside a RAW photo. LightCraft opens some Nikon, Olympus and OM System files only as previews.",
     },
     body: "Even matching Lightroom preset values can produce different skin tones and skies in LightCraft, and large RAW exports crashed its web app.",
     evidence: {

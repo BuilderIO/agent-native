@@ -444,14 +444,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:reviews/openclaw:Manus:Performance.s": {
-      "h": "d278293de18f",
-      "t": "Manus erforderte eine Anmeldung, sodass wir es nicht in den Test der lokalen Befehle aufnehmen konnten."
-    },
-    "gr:reviews/openclaw:Manus:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "rev:openclaw:story:browser-and-models.heading": {
       "h": "f4b023e651ba",
       "t": "Kann OpenClaw die Anmeldedaten Ihres Browsers oder ein lokales Modell verwenden?"
@@ -681,8 +673,8 @@
       "t": "OpenClaw-Berechtigungsmenü mit den Optionen Agent default, Read only, Ask me, Auto-review und Full access"
     },
     "rev:openclaw:perf": {
-      "h": "9183e173fa67",
-      "t": "Hermes Agent listete Skills schneller auf und öffnete die Hilfe schneller. OpenClaw kehrte schneller zur letzten Nachricht in einem langen Gespräch zurück. Wir haben lokale Befehle gemessen, ohne ein KI-Modell um eine Antwort zu bitten."
+      "h": "3c9b53a9dfff",
+      "t": "Manus war beim Tippen schneller, und OpenClaw wechselte schneller zwischen den Bildschirmen. Wir haben das Nachrichtenfeld und die Menüs in beiden Desktop-Apps getestet. Wir haben nicht gemessen, wie schnell einer der beiden Assistenten antwortet."
     }
   }
 }

@@ -1,6 +1,8 @@
+import { superhumanTrial } from "../superhuman-mail";
 import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const superhuman: GuideData = {
+  trial: superhumanTrial,
   slug: "superhuman",
   grid: {
     apps: ["Superhuman", "Agent-Native Mail", "Thunderbird"],

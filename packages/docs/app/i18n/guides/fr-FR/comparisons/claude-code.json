@@ -745,8 +745,8 @@
       "t": "Non testé"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "472092ce1934",
-      "t": "Application bureau OpenCode avec un projet de ferry fictif ouvert. En tapant @src dans la zone de message, un sélecteur s’ouvre et affiche le dossier src et deux fichiers TypeScript fictifs."
+      "h": "424dd7fdf5a2",
+      "t": "Édition web d’OpenCode avec un projet fictif Summit Studio ouvert. La saisie de @src/ dans la zone de message ouvre le sélecteur de mention de fichiers et fait défiler des fichiers TypeScript et CSS, puis le ferme et vide le champ de saisie."
     }
   }
 }

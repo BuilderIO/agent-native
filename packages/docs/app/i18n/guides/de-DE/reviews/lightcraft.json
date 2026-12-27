@@ -121,8 +121,8 @@
       "t": "**Lightroom Classic ist am schnellsten beim Exportieren eines fertigen Shootings, mit darktable dicht dahinter.** RawTherapee dauert spürbar länger, und LightCraft kann selbst mit einer Fehlerbehebung, die die eigene Version der Anbieter nicht hat, mehrere Minuten brauchen.\n\nZum Öffnen eines neuen Ordners wirken darktable und RawTherapee fast augenblicklich, und darktable hellt eine Stapelverarbeitung am schnellsten auf."
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "3e71bd4ec966",
-      "t": "Wir haben die Web- und Mac-Apps in den Versionen 0.22.0 und 0.23.0 verwendet. Die Bewertung für Funktionen bezieht sich auf die Desktop-App, da wir im Web nur einige Funktionen geprüft haben. Die Unterstützung für Desktop-Kataloge geht aus der Dokumentation hervor; ein XMP-Preset haben wir in die Mac-App 0.23.0 importiert. Die Einschränkung bei Preset-Profilen gilt für 0.23.0."
+      "h": "dab94760f424",
+      "t": "Wir haben die Web- und die Mac-App verwendet, Versionen 0.22.0 und 0.23.0. Die Bewertung der Funktionen bezieht sich auf die Desktop-App, weil wir im Web nur manche Funktionen geprüft haben. Die Unterstützung von Desktop-Katalogen stammt aus der Dokumentation. Auf einem Mac hat LightCraft 0.23.0 ein synthetisches XMP-Preset auf ein PNG angewendet. Die Belichtung stieg auf +0.50 und der Kontrast auf +25. Mit Zurücksetzen wurden die ursprünglichen Einstellungen wiederhergestellt. Wir haben keine .lrtemplate-Dateien ausprobiert. Die Einschränkung zum Preset-Profil gilt für 0.23.0."
     },
     "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",
@@ -193,12 +193,12 @@
       "t": "Kleinere RAW-Stapel (bis zu 30 Megapixel) wurden sauber exportiert. **Stapel mit einem Foto mit 42 Megapixeln oder mehr stürzten wiederholt ab und erzeugten keine Dateien.**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "46b78f2e7532",
-      "t": "Unser XMP-Preset wurde importiert"
+      "h": "27df9d5775f1",
+      "t": "XMP-Preset auf dem Mac angewendet"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "b90cbc421409",
-      "t": "Die Mac-App importierte unser selbst erstelltes XMP-Preset und übernahm Belichtung, Kontrast und Weißabgleich; in der hier angebotenen Version öffnete sich die Preset-Auswahl nicht. LightCraft kann Adobes separate Farbprofildateien nicht lesen, sodass davon abhängige Presets anders aussehen oder ohne sichtbare Wirkung bleiben können."
+      "h": "1bb58279868e",
+      "t": "Die Mac-App hat das Foto aufgehellt und den Kontrast an das Preset angepasst. Die Preset-Auswahl der Web-App ließ sich nicht öffnen. LightCraft kann Adobes separate Farbprofil-Dateien nicht lesen, sodass Presets, die davon abhängen, anders aussehen oder keine sichtbare Wirkung haben können."
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "70a720a71b30",
@@ -361,8 +361,8 @@
       "t": "Wann brauche ich LightCraft für Mac?"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "d34545dd4ed6",
-      "t": "**Verwenden Sie die Mac-App, um einen Lightroom-Katalog zu übernehmen.** In der Web-App ließ sich weder ein Katalog importieren noch eine Preset-Datei auswählen, und große RAW-Exporte ließen die App wiederholt abstürzen.\n\nUnsere Fotos der Heide zeigen die Mac-App."
+      "h": "ecbb3e7bbfdd",
+      "t": "**Nutze die Mac-App, um einen Lightroom-Katalog zu übernehmen.** Die Web-App konnte keinen Katalog importieren und keine Preset-Datei auswählen, und große RAW-Exporte stürzten wiederholt ab.\n\nDer Vergleich der Sonnenaufgänge nebeneinander zeigt die Mac-App. Die Meldung zur Bibliothekssicherung stammt aus der Web-App."
     },
     "rev:lightcraft:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -597,8 +597,8 @@
       "t": "Adobe Lightroom und LightCraft bieten beide Beschnitt und Regler zum Begradigen schiefer Wände. LightCraft richtet Fotos von echten Gebäuden nicht immer automatisch korrekt aus. Dann müssen Sie eventuell die Regler verwenden."
     },
     "rev:lightcraft:note:bring-lightroom-presets": {
-      "h": "48ba1790c4df",
-      "t": "Die Desktop-App von LightCraft importiert sie, kann aber Adobes eigene Farbprofildateien nicht lesen, sodass Presets, die von einem solchen Profil abhängen, anders aussehen oder keine sichtbare Wirkung haben können."
+      "h": "3ab4c94a4e9a",
+      "t": "Auf einem Mac hat LightCraft Belichtung und Kontrast aus einem XMP-Preset angewendet. Presets, die ein separates Adobe-Farbprofil benötigen, können anders aussehen oder keine sichtbare Wirkung haben."
     },
     "rev:lightcraft:note:export-photo": {
       "h": "7d77e010c5a8",
@@ -835,6 +835,22 @@
     "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
       "h": "b30a39a0b4c1",
       "t": "Canon RAW, dieselben Regler"
+    },
+    "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "94403a23cc6e",
+      "t": "**Die Bearbeitung blieb erhalten, auch wenn das JPEG nicht erschien.** In einer separaten Prüfung mit einer einzigen Canon RAW-Datei in LightCraft web 0.23.0 blieb das Exportfenster ohne Fehlermeldung geöffnet. Als wir Chrome beendeten und wieder öffneten, stand die Belichtung immer noch auf +1."
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "bd09e723f729",
+      "t": "Mit „Datei → Bibliothek sichern“ wurde ein ZIP mit dem Originalfoto und seiner Belichtungseinstellung gespeichert. Bewahre eine Kopie außerhalb des Browsers auf, falls du dessen Speicher leerst."
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].alt": {
+      "h": "02b1c366b7a9",
+      "t": "LightCraft bestätigt, dass ein Originalfoto (27,7 MB) gesichert wurde, und bittet uns, die Datei an einem sicheren Ort aufzubewahren"
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].detail": {
+      "h": "4ce2a4a515e5",
+      "t": "Bibliothekssicherung"
     }
   }
 }
