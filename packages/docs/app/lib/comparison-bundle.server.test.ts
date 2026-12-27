@@ -1,10 +1,13 @@
 import { assert, expect, it, vi } from "vitest";
 
+import { DOCS_LOCALES } from "../components/docs-locale";
+import { reviews } from "../components/store-site/guides";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import { loader } from "../routes/apps.alternatives.$slug";
 import { comparisonBundleInput } from "./comparison-bundle.server";
 import { walkGuideData } from "./guides-i18n-walk";
 import * as bundles from "./guides-i18n.server";
+import { loadLocalizedReview } from "./localized-review.server";
 import { guideScores } from "./store-report.server";
 
 it("extracts the trials and speed explanations that each comparison uses", () => {
@@ -92,4 +95,49 @@ it("shares one translated explanation between the apps it covers", async () => {
   expect(lines).toHaveLength(1);
   expect(lines[0]).toContain("PhotoCraft");
   expect(lines[0]).toContain("Compositor");
+});
+
+it("keeps every English speed grade on each translated review with current notes", async () => {
+  for (const review of reviews) {
+    const english = await loadLocalizedReview("en-us", review.id);
+    assert(english);
+    for (const locale of DOCS_LOCALES) {
+      if (locale === "en-US") continue;
+      const result = await loadLocalizedReview(locale.toLowerCase(), review.id);
+      assert(result);
+      for (const key of ["score", "originalScores"] as const) {
+        const label = locale + "/" + review.id + "/" + key;
+        expect({ [label]: result[key].performance }).toEqual({
+          [label]: english[key].performance,
+        });
+        const source = english[key];
+        if (!("performanceNote" in source) || !source.performanceNote) continue;
+        const row = result[key];
+        const note = "performanceNote" in row ? row.performanceNote : undefined;
+        expect(note).toBeTruthy();
+        expect(note).not.toBe(source.performanceNote);
+      }
+    }
+  }
+}, 60000);
+
+it("hides a review speed grade when its comparison note is stale", async () => {
+  const load = bundles.loadGuideI18n;
+  const key = "cmp:google-photos:trial.gn[Immich]";
+  const spy = vi
+    .spyOn(bundles, "loadGuideI18n")
+    .mockImplementation((locale, kind, slug) => {
+      const bundle = load(locale, kind, slug);
+      return kind === "comparison" && slug === "google-photos"
+        ? { ...bundle, [key]: { h: "stale", t: "Veraltet" } }
+        : bundle;
+    });
+  try {
+    const page = await loadLocalizedReview("de-de", "immich");
+    assert(page);
+    expect(page.score.performance).toBeNull();
+    expect(page.score).toMatchObject({ overallPerformance: 100 });
+  } finally {
+    spy.mockRestore();
+  }
 });

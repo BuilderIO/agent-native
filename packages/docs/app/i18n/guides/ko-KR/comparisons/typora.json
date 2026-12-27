@@ -663,6 +663,14 @@
     "cmp:typora:trial.gn[Zettlr]": {
       "h": "8d41433fa5ed",
       "t": "근소한 차이입니다: 이 Mac에서의 시간은 최대 5.1%까지 변동했고, 그 정도의 변동만으로도 Zettlr이 B 등급이 될 수 있었습니다. Mac에서 Typora와 비교해 각 여섯 라운드씩 시간을 측정했습니다."
+    },
+    "cmp:typora:speed[stackedit:StackEdit]": {
+      "h": "1919390e6960",
+      "t": "Mac에서 StackEdit와 Zettlr의 속도를 비교 측정했습니다. Typora는 이 테스트에 포함되지 않았습니다."
+    },
+    "cmp:typora:speed[marktext:MarkText]": {
+      "h": "e614adea2cf2",
+      "t": "Linux에서 MarkText와 Zettlr을 각각 세 라운드씩 측정했습니다. Typora는 이 테스트에 포함되지 않았습니다."
     }
   }
 }

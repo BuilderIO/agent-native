@@ -663,6 +663,14 @@
     "cmp:typora:trial.gn[Zettlr]": {
       "h": "8d41433fa5ed",
       "t": "結果很接近：這台 Mac 上的時間變動最多達 5.1%，這麼大的變動可能讓 Zettlr 得到 B。我們在 Mac 上對它與 Typora 進行了計時測試，每款各 6 輪。"
+    },
+    "cmp:typora:speed[stackedit:StackEdit]": {
+      "h": "1919390e6960",
+      "t": "我們在 Mac 上測試了 StackEdit 與 Zettlr 的速度。Typora 未參與此項測試。"
+    },
+    "cmp:typora:speed[marktext:MarkText]": {
+      "h": "e614adea2cf2",
+      "t": "我們在 Linux 上針對 MarkText 與 Zettlr 各計時三輪。Typora 沒有參與此次測試。"
     }
   }
 }

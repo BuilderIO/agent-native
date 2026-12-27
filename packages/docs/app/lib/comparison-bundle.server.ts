@@ -1,27 +1,38 @@
+import { reviews } from "../components/store-site/guides";
 import { guideData } from "../components/store-site/guides/comparisons";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
+import type { Trial } from "../components/store-site/store-fieldwork";
 import { guideScores } from "./store-report.server";
 
 export function comparisonBundleInput(
   slug: string,
   report?: ReturnType<typeof guideScores>,
 ) {
-  if (!report) {
-    const guide = alternatives.find((item) => item.slug === slug);
-    if (!guide) throw new Error("Missing comparison: " + slug);
-    report = guideScores(guide);
-  }
+  const guide = alternatives.find((item) => item.slug === slug);
+  if (!guide) throw new Error("Missing comparison: " + slug);
+  report ??= guideScores(guide);
   const data = guideData(slug);
   const { trial, additionalTrials } = report.fieldwork ?? {};
   const speedNotes: Record<string, string> = {};
-  for (const row of [report.originalScores, ...report.rows]) {
-    if (!row.performanceNote) continue;
-    const app = "app" in row ? row.app : row.name;
-    const name = trial?.timedAs?.[app] ?? app;
-    if (row.performanceNote !== trial?.gradeNotes?.[name]) {
-      speedNotes[app] = row.performanceNote;
+  function collect(scores: ReturnType<typeof guideScores>, reviewId?: string) {
+    for (const row of [scores.originalScores, ...scores.rows]) {
+      if (reviewId && "app" in row && row.id !== reviewId) continue;
+      if (!row.performanceNote) continue;
+      const app = "app" in row ? row.app : row.name;
+      const name = trial?.timedAs?.[app] ?? app;
+      if (
+        row.performanceNote === trial?.gradeNotes?.[name] ||
+        row.performanceNote === speedNotes[app]
+      )
+        continue;
+      speedNotes[reviewId ? reviewId + ":" + app : app] = row.performanceNote;
     }
+  }
+  collect(report);
+  for (const review of reviews) {
+    if (review.original === slug)
+      collect(guideScores(guide, review), review.id);
   }
   return {
     ...data,
@@ -31,4 +42,16 @@ export function comparisonBundleInput(
     additionalTrials,
     speedNotes,
   };
+}
+
+export function missingPairedNotes(trial?: Trial, local?: Trial) {
+  return (
+    Boolean(trial?.pairedGradeNotice) &&
+    (!local?.pairedGradeNotice ||
+      local.pairedGradeNotice === trial?.pairedGradeNotice ||
+      Object.entries(trial?.gradeNotes ?? {}).some(([name, source]) => {
+        const note = local.gradeNotes?.[name];
+        return source && (!note || note === source);
+      }))
+  );
 }
