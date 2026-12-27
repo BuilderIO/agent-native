@@ -1,15 +1,12 @@
+import { posterWindows } from "./guides/photocraft-poster";
+
 // English editorial content, like the listing features. Localized guides retain
 // their own recommendation and trial until a matching edition is available.
 const guides = {
   photoshop: {
     app: "photocraft",
-    alt: "The Bug Nebula in PhotoCraft with the red adjustment hidden",
-    editor: {
-      src: "/store-preview/guides/photocraft/photoshop-color-off.webp",
-      width: 2000,
-      height: 1250,
-      alt: "The same Bug Nebula edit in Photoshop",
-    },
+    alt: posterWindows[0].alt,
+    editor: posterWindows[1],
     detail: {
       src: "/store-preview/guides/photocraft/photocraft-cutout.webp",
       alt: "An owl with much of its background still visible in PhotoCraft",

@@ -158,20 +158,21 @@ it("keeps app links and visible switching advice in the generated guides", async
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
-  // oracle-change: Both Mac apps show the same Bug Nebula edit.
-  const hero = html
+  // oracle-change: The opening switch compares the same layered poster in both editors.
+  const opening = html.split('id="interface"')[0] ?? "";
+  const hero = opening
     .split(">")
     .find((image) =>
       image.includes(
-        'src="/store-preview/guides/photocraft/photocraft-color-off.webp"',
+        'src="/store-preview/guides/photocraft/window-photocraft.webp"',
       ),
     );
   expect(hero).toContain('loading="eager"');
   // The note under the pictures says they come from the Mac app.
   expect(html.split('id="interface"')[0]).not.toContain("<video");
   expect(html).toContain("lake-compositor.webp");
-  // oracle-change: The four-editor guide pairs the lake in Compositor with the Photoshop window.
-  expect(html).toContain("lake-photoshop-window.webp");
+  expect(opening).toContain("window-photoshop.webp");
+  expect(opening).not.toContain("photocraft-color-off.webp");
   // oracle-change: A three-way comparison offers both reviews without a single-app hero.
   expect(html).toContain('href="/apps/reviews/photocraft/"');
   expect(html).toContain('href="/apps/reviews/compositor/"');
