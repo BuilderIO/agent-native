@@ -996,3 +996,12 @@ export const effectcraftTilt3d: StudyClip = {
   height: 800,
   alt: "EffectCraft’s 3D Showcase sample with its camera, lights and cards listed in the timeline. The title, reading Classic 3D, tips fifteen degrees on its X axis and back.",
 };
+
+export const immichLandscapes: StudyClip = {
+  src: "/store-preview/guides/immich/immich-landscapes-clip.mp4?v=2e01c9779c",
+  poster:
+    "/store-preview/guides/immich/immich-landscapes-clip.webp?v=0be8033941",
+  width: 1280,
+  height: 800,
+  alt: "Immich's Landscapes album with 13 photos in a grid. The first photo, white houses above a green coast, opens full-screen, then steps to a dusky valley and a misty heath before returning to the grid.",
+};
