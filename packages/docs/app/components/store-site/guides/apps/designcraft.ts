@@ -17,10 +17,10 @@ export const designcraft: AppGuide = {
   reason:
     "DesignCraft lets you lay out articles, reuse styles and publish a PDF without an Adobe subscription.",
   window: {
-    src: "/store-preview/guides/designcraft/designcraft-text-wrap-clip.webp",
-    width: 1280,
-    height: 800,
-    alt: "A magazine page called Ripe at last in DesignCraft, with a still life painting and columns of text wrapped around it",
+    src: "/store-preview/apps/designcraft.webp",
+    width: 1600,
+    height: 1000,
+    alt: "A two-page magazine spread called Notes on the Grid in DesignCraft, with linked text columns, a pull quote and Text Frame settings on the right",
   },
   verdict: {
     intro:
@@ -41,7 +41,7 @@ export const designcraft: AppGuide = {
   headline: "How does DesignCraft feel next to InDesign?",
   body: "If you use InDesign, **the text frames and paragraph styles will feel familiar**. Draw a frame for each column and apply a style to keep the type consistent across the spread.",
   result:
-    "Link the frames and a late edit can flow into the next column. You can also move a picture across the page and watch the text wrap around it.",
+    "Link the frames and a late edit flows straight into the next column across the spread.",
   snag: "For a book with a fixed page count, link the frames by hand. Pages that DesignCraft adds automatically can be hard to remove.",
   comparison: "Features",
   tradeoff:
