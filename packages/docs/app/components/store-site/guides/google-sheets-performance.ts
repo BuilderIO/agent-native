@@ -4,8 +4,8 @@ import type { Trial } from "../store-fieldwork";
 const paste = "Paste 25,000 rows of text into a blank sheet";
 const fill = "Fill one formula down 25,000 rows";
 const recalc = "Recalculate 25,000 rows after one changed value";
-const sortRows = "Sort 25,000 rows by quantity, ascending"; // i18n-ignore: English research article.
-const filterRows = "Filter 25,000 rows to West only"; // i18n-ignore: English research article.
+const sortRows = "Sort 25,000 rows by quantity, ascending";
+const filterRows = "Filter 25,000 rows to West only";
 
 const summary =
   "**GridCraft was faster on Linux for pasting large tables, filling a column and recalculating.** The biggest wait was pasting 25,000 rows into Univer Sheets, about two seconds compared with under a second in GridCraft.";
@@ -65,8 +65,8 @@ export const univerCalcLinuxTrial: Trial = {
     "LibreOffice Calc":
       "LibreOffice Calc keeps the speed grade it earned on the Mac test on this page. In this Linux test it finished every job first.",
   },
-  summary: calcSummary, // i18n-ignore: English research article.
-  method: calcMethod, // i18n-ignore: English research article.
+  summary: calcSummary,
+  method: calcMethod,
   scope:
     "Three timed rounds of five jobs on 25,000 rows · Linux · December 27, 2026",
   source:
