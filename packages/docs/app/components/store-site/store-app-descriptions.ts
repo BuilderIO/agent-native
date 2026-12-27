@@ -391,9 +391,8 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "Set how each layer blends with the ones below.",
   ],
   filmcraft: [
-    "Compare the source clip with your edit side by side.",
     "Combine footage, music and titles on a multitrack timeline.",
-    "Import SRT captions and save them as a separate file.",
+    "Save your captions as a separate SRT file.",
     "Check the scopes beside the shot while you adjust color.",
   ],
   helio: [
