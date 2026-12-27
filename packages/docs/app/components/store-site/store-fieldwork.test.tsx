@@ -1136,7 +1136,7 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
   expect(score.performanceHref).toBeUndefined();
   // oracle-change: Version number moves out of visible gradeNotes; method and timedVersions retain 1.9.5 / 2.1.1.
   expect(score.performanceNote).toContain(
-    "We timed Compositor against the web version of PhotoCraft on a Mac.",
+    "These Mac results compare Compositor with PhotoCraft in a browser.",
   );
   expect(score.performanceNote).not.toContain("1.9.5");
 });
