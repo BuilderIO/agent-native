@@ -872,11 +872,6 @@ export const gradeReasons: Partial<
           "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
-        status: "Not tested",
-      },
     },
     Vikunja: {
       Compatibility: {
@@ -1546,11 +1541,6 @@ export const gradeReasons: Partial<
           "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
-        status: "Not tested",
-      },
     },
   },
   "reviews/svgedit": {
@@ -1618,11 +1608,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
         status: "Not tested",
       },
     },
