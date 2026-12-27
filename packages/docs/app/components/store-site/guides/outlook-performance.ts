@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**MailCraft’s desktop app was quicker at all three jobs in a folder of 100,000 messages.** Sorting by sender took half a second, compared with about 2.6 seconds in Thunderbird. Finding one sender’s mail took 0.3 seconds, compared with about 2.7.\n\nThunderbird showed its first results after a little over a second, but its list kept changing. Our times run until it stops.\n\nThe gap may be smaller in an ordinary mailbox. We didn’t time Outlook.";
+  "**MailCraft’s desktop app was quicker at all three jobs in a folder of 100,000 messages.** Sorting and finding mail took under a second there, against several seconds in Thunderbird.\n\nThunderbird’s list can keep changing for over a second after results first appear. The gap may be smaller in an ordinary mailbox. We didn’t time Outlook.";
 const method =
   "On December 26, 2026, we ran MailCraft 0.19.0 and Thunderbird 162.0 on the same Linux virtual computer (8 processor cores, Ubuntu 24.04, no physical screen). Both had the same 100,000 made-up messages, with no account or mail server. We timed MailCraft’s desktop app, not the web edition that Get installs. Each app did every job three times, taking turns, and the middle time counts. Each app gets a tenth of a second per job without losing points.";
 const limits =
@@ -10,7 +10,7 @@ const scope =
   "Median time until the message list stops changing, three rounds each · December 26, 2026";
 
 const gradeNote =
-  "We timed MailCraft and Thunderbird on Linux, only against each other, with 100,000 made-up messages in a local folder. We timed MailCraft’s desktop app, not the web edition that Get installs. Thunderbird’s search was its Quick Filter. Counting only until results first appear, Thunderbird would still get a D.";
+  "Timed on Linux in a local folder of 100,000 made-up messages; Outlook wasn’t timed. MailCraft’s desktop app was timed, not the edition Get installs. Thunderbird’s search was its Quick Filter. Thunderbird would still get a D counted to first results.";
 
 export const outlookTrial: Trial = {
   fullGroup: true,

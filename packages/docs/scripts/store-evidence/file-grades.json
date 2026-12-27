@@ -554,8 +554,8 @@
     },
     "note": "We checked the page content in nine .one sections and one .onepkg notebook package from published test collections. We used NoteCraft 0.0.44 and AFFiNE 0.27.4 on Linux. We didn’t send copies back to OneNote.",
     "notes": {
-      "AFFiNE": "AFFiNE rejected one section as malformed and found no documents in the notebook package. A handwritten page came through empty. Two other files kept the text but lost ink, and some text appeared clipped in another.",
-      "NoteCraft": "We used NoteCraft’s command-line importer and checked the text it extracted from each file."
+      "AFFiNE": "AFFiNE can reject a OneNote section as malformed and find no documents in a notebook package; a handwritten page can come through empty. Text can survive while ink is lost, and some text can appear clipped.",
+      "NoteCraft": "The file grade comes from its command-line importer’s extracted text, not from opening files in the app."
     }
   },
   "word": {
