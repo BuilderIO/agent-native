@@ -172,9 +172,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Keep a copy of your DOT text. Fix any error before reloading or you can lose your latest changes without warning.",
   ],
   materialcraft: [
-    "**Build repeating textures for 3D models** by connecting pattern blocks and adjusting them with sliders.",
-    "For a stone wall, try smaller stones and watch the pattern update across the model. Once the scale looks right, render the images or share the project so someone else can adjust it.",
-    "Anyone can open the project in a browser without an account. The version here can’t export an SBSAR file for use in other apps.",
+    "You can **change every tile at once** without repainting the whole wall. In a glazed tile pattern, one block sets the color and another softens the edges.",
+    "Send the MaterialCraft project if a teammate needs to adjust the pattern. They can open it in a browser without an account.",
+    "For Substance 3D Painter, send the finished texture images. MaterialCraft can’t export an SBSAR file with editable sliders.",
   ],
   mermaid: [
     "With Mermaid Live Editor, you can **revise a flowchart without moving boxes by hand**. Add a path for urgent tickets to a support workflow and the editor makes room for it.",
@@ -349,6 +349,11 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
 };
 
 export const appHighlights: Partial<Record<string, readonly string[]>> = {
+  materialcraft: [
+    "Start with a pattern from the library",
+    "Rotate the 3D model beside the flat texture",
+    "Label groups of blocks with frames and comments",
+  ],
   dbeaver: [
     "Follow links between tables to see which columns to join",
     "Get table and column suggestions as you type",

@@ -1516,13 +1516,12 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Keep chat beside your code in a compact dark layout**, and browse agent sessions in their own Agents window. Switch between the two with one shortcut.",
     points: [
-      "Selected code attaches to chat without leaving the editor.",
       "Turning the look off in Settings restores the standard look and settings without a rebuild.",
       "Before Start Over or an edit to an earlier message sends files back, you see which files would change and which also hold changes the agent did not make, and unsaved text in another window cannot be checked, so save it first.",
       "The compact look applies in dark themes, and in light themes you get the standard look and shortcuts instead.",
     ],
     howTo:
-      "Press Command-I to open chat and Command-L to attach selected code. Press Command-E to switch to the Agents window, and use Agents Window in the title bar to go back.",
+      "Press Command-I to open chat, Command-L to attach selected code, and Command-E (or Agents Window in the title bar) to switch between the editor and Agents windows.",
   },
   "vscode-code-move": {
     intro:
