@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE vous permet de modifier gratuitement des fichiers Word hors ligne. Nous avons vérifié ce qu’il advenait des sauts de page, des commentaires et du suivi des modifications lorsque nous enregistrions une copie pour quelqu’un qui utilise Word."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "3d3fe077377b",
-      "t": "ONLYOFFICE est une suite bureautique gratuite qui ouvre les fichiers Word hors ligne. Lorsque deux relecteurs annotent un brouillon, **chaque commentaire doit rester associé au bon passage**."
+      "h": "c662472a7cbf",
+      "t": "Quand deux personnes relisent un brouillon, **chaque commentaire doit rester associé au bon passage**. Que se passe-t-il quand vous renvoyez le document dans Word ?"
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",
@@ -417,8 +417,8 @@
       "t": "**Les utilisateurs apprécient sa gestion des fichiers Word.** Une personne modifie un CV dans les deux applications sans constater de différence de mise en forme."
     },
     "rev:onlyoffice:rep:fb[1].miss": {
-      "h": "d5c649c24b75",
-      "t": "**Un suivi fiable des modifications compte.** Une personne raconte que son équipe est partie après avoir perdu plusieurs jours de travail il y a quelques années."
+      "h": "46d084d6680a",
+      "t": "**Le suivi des modifications doit être fiable.** Une personne raconte que son équipe est partie après avoir perdu plusieurs jours de travail il y a quelques années. Une autre a remarqué un ralentissement pendant la saisie."
     },
     "rev:onlyoffice:rep:fb[1].q[0].text": {
       "h": "6f61e63a9cee",
@@ -435,6 +435,22 @@
     "rev:onlyoffice:rep:fb[1].q[1].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:onlyoffice:rep:fb[1].q[2].text": {
+      "h": "f153abc16674",
+      "t": "La saisie est ralentie. Ce n’est pas un très gros ralentissement, mais après avoir utilisé MS Word, c’est vraiment perceptible et ça me dissuade d’utiliser ONLYOFFICE."
+    },
+    "rev:onlyoffice:rep:fb[1].q[2].source": {
+      "h": "82debee20cbd",
+      "t": "Forum ONLYOFFICE, 2026"
+    },
+    "rev:onlyoffice:note:word-files": {
+      "h": "99224435edcc",
+      "t": "Les deux peuvent ouvrir, modifier et enregistrer des fichiers .docx."
+    },
+    "rev:onlyoffice:note:print": {
+      "h": "f83e328188d0",
+      "t": "Les fenêtres d’impression des deux applications permettent de choisir une plage de pages. Nous n’avons imprimé depuis aucune des deux applications."
     },
     "rev:onlyoffice:note:mail-merge": {
       "h": "cb7f72d7ba38",
