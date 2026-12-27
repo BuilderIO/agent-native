@@ -50,7 +50,8 @@ it("groups public listings by product and keeps their canonical paths", () => {
     expect(products.length > 0).toBe(!!product);
   }
   // oracle-change: One guide covers both directions of the diagram comparison.
-  expect(alternatives).toHaveLength(56);
+  // oracle-change: Include comparisons whose apps are all outside the Store.
+  expect(alternatives).toHaveLength(57);
   expect(
     alternatives.find((g) => g.slug === "google-docs")?.apps.map((a) => a.id),
   ).toEqual(["wordcraft"]);
@@ -72,6 +73,12 @@ it("groups public listings by product and keeps their canonical paths", () => {
     expect.objectContaining({ path: "/apps/alternatives/capcut/" }),
   );
   for (const guide of alternatives) {
+    if ("href" in guide.cover) {
+      expect(guide.shot.src).toBe(
+        alternativesGuide(guide.slug)?.apps[guide.cover.id]?.slides?.[0]?.src,
+      );
+      continue;
+    }
     expect(appScreenshots(guide.cover).length).toBeGreaterThan(0);
   }
 });
@@ -1448,3 +1455,35 @@ it("keeps every Photoshop app and overall score when localized speed notes are u
     expect(html).toContain('id="score-' + row.id + '"');
   }
 });
+
+it.each(["en-US", "de-DE"] as const)(
+  "shows an ungraded Skydive grid without Store listings in %s",
+  async (locale) => {
+    const slug = "openai-skydive";
+    const path = "/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      params: { slug, locale: locale.toLowerCase() },
+      request: new Request(siteUrl + path),
+    });
+    assert("title" in page);
+    expect(page.items).toEqual([]);
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale={locale}>
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    expect(html).toContain("/store-preview/brands/openai-skydive.png");
+    if (locale === "en-US") {
+      for (const issue of [3443, 902, 365, 444])
+        expect(html).toContain("/issues/" + issue);
+      expect(html).not.toContain('id="customization"');
+    }
+    for (const name of ["Freefall", "Opensky", "DeskDive", "LocalDive"]) {
+      expect(html).toContain('id="option-' + name.toLowerCase() + '"');
+      expect(html).not.toContain("/apps/store/" + name.toLowerCase() + "/");
+      expect(html).not.toContain('id="score-' + name.toLowerCase() + '"');
+    }
+  },
+);

@@ -215,7 +215,9 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
           : guide
             ? appIcon(guide.cover)
             : undefined,
-      pictures: [picture(cover.id)],
+      pictures: [
+        guide && "href" in guide.cover ? guide.shot.src : picture(cover.id),
+      ],
     };
   }
   for (const page of [benchmarkIndex, benchmarkMethodology]) {

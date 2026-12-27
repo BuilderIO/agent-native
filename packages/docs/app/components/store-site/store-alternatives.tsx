@@ -44,7 +44,11 @@ import {
 import { feedbackFor } from "./store-community-data";
 import { modGuide, guideTitle, type comparisonPage } from "./store-comparison";
 import { ComparisonQuestions } from "./store-comparison-questions";
-import { desktopSuites, prices } from "./store-comparison-sources";
+import {
+  desktopSuites,
+  options as customizationOptions,
+  prices,
+} from "./store-comparison-sources";
 import {
   appScreenshots,
   listingCopies,
@@ -297,6 +301,8 @@ function GuideCards({
 }
 
 // A card shows its first Store app, so a guide without one stays in the rows.
+const guideGroup = ({ cover }: Comparison) =>
+  "href" in cover ? "productivity" : groupForApp(cover);
 const canFeature = ({ apps, cover }: Comparison) =>
   apps.length > 0 && isListed(cover.id) && canPromote(cover.id);
 
@@ -320,7 +326,7 @@ function Hub({ page }: { page: Page }) {
       {appGroups.map((group) => {
         const list = alternatives.filter(
           (guide) =>
-            !featured.includes(guide) && groupForApp(guide.cover) === group.id,
+            !featured.includes(guide) && guideGroup(guide) === group.id,
         );
         // Keep short shelves compact and avoid featuring the same editor twice.
         const cards: Comparison[] = [];
@@ -1473,6 +1479,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     ),
   ];
   // A release history leads to a grade, so an app we don’t grade has none here.
+  const hasCustomization = named.some((name) => customizationOptions[name]);
   const released = named.filter(
     (name) => !ungradedApps(guide.slug).some((app) => app.name === name),
   );
@@ -1490,7 +1497,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         entry !== guide &&
         (neighbors
           ? neighbors.includes(entry.slug)
-          : groupForApp(entry.cover) === groupForApp(guide.cover)) &&
+          : guideGroup(entry) === guideGroup(guide)) &&
         entry.apps.every((app) => canPromote(app.id)),
     )
     .slice(0, 3);
@@ -1567,7 +1574,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   performance: desktopEditors || hasPrimary || Boolean(extra),
                   prices: true,
                   development: Boolean(scoreGrid) && released.some(development),
-                  customization: true,
+                  customization: hasCustomization,
                   "editor-mods": modApps.length > 0,
                 }
               : {
@@ -1590,7 +1597,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         apps={apps}
         page={page}
         screens={screens}
-        grades={products}
+        grades={scores.length ? products : []}
         grid={scoreGrid}
       />
       {page.locale === "en-US" ? (
@@ -1781,10 +1788,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </section>
       )}
-      {english && scoreGrid && (
+      {english && scoreGrid && released.some(development) && (
         <Development names={released} reasons={developmentReasons(products)} />
       )}
-      {english && scoreGrid && (
+      {english && scoreGrid && hasCustomization && (
         <Customization
           names={named}
           modLinks={
