@@ -63,7 +63,6 @@ export function ModHost({ mod }: { mod: Mod }) {
   );
 }
 
-// i18n-ignore: English reviews only.
 const reviewMods = {
   title: "Mods",
   all: "See all mods",
