@@ -921,7 +921,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "figcraft-original-tabs": {
     intro: "**Open each design file in its own tab**.",
     points: [
-      "Files you were just working in stay open while you move between them, ready to return to.",
+      "You can move between open files without reopening any of them.",
     ],
     howTo: "Open a design file; it gets a tab of its own.",
   },
