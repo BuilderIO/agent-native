@@ -288,7 +288,7 @@ export const opencode: AppGuide = {
     },
   ],
   performance:
-    "**OpenCode felt slower at reading and editing many files, taking about nine seconds longer than Claude Code or Codex CLI, while searches were close across all three.** Those timings used scripted replies, so a real model’s thinking time would come on top.",
+    "**OpenCode felt slower than Claude Code and Codex CLI at reading and editing many files. Searches were close across all three.** These times leave out a real model’s thinking time.",
   compatibility: {
     heading: "Does your Claude Code setup work in OpenCode?",
     table: {

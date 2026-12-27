@@ -71,7 +71,7 @@ export const graphviz: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Graphviz Online couldn’t open either OmniGraffle drawing we tried. Both gave a syntax error because the editor expects DOT text.",
+        "Graphviz Online expects DOT text, so it can’t open OmniGraffle (.graffle) files directly.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -85,7 +85,7 @@ export const graphviz: AppGuide = {
           app: "DOT file into OmniGraffle",
           cells: [
             { status: "unknown", text: "Our file didn’t open" },
-            "OmniGraffle lists support for only part of the DOT language. We tried one file without an Omni account and couldn’t tell why it didn’t open.",
+            "OmniGraffle lists support for only part of the DOT language. Our DOT file wouldn’t open there, so test a small sample before moving a whole map.",
           ],
         },
         {
@@ -115,7 +115,7 @@ export const graphviz: AppGuide = {
       "OmniGraffle is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We ran Graphviz Online’s web editor (ecaf161a) locally in Chrome 159 on a Mac. Its code sends the text you enter to the DOT parser. We entered the full text of two public .graffle files. Both gave a syntax error on the first line. A DOT diagram worked before and after each try.",
+      "We ran Graphviz Online’s web editor (ecaf161a) locally in Chrome 159 on a Mac. Its code sends the text you enter to the DOT parser. We entered the full text of two public .graffle files. Both gave a syntax error on the first line. A DOT diagram worked before and after each try. In that same offline browser copy, reloading while a syntax error was showing erased unsaved edits with no warning; we didn’t test other browsers or the Agent-Native Mac edition.",
     ],
     [
       "We compared eight layouts using the same 18 locations and 51 routes. Patchwork showed all 18 locations but none of the routes. The other seven showed every route.",
@@ -305,7 +305,7 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "In a copy we ran offline in Chrome 159, reloading erased changes made while an error was showing, with no warning. We didn’t test this in other browsers or the Agent-Native Mac edition.",
+            "Reloading while a syntax error is showing can erase your latest edits with no warning.",
           ],
         },
       ],

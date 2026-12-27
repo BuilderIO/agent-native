@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "**For a large WebP, MAZANOKE finished first.** For PNG, Squoosh’s Browser PNG took about two seconds against a minute and 45 seconds in MAZANOKE.\n\nSquoosh keeps every pixel, while MAZANOKE reduces the colors and saves a file a third the size. Try Browser PNG if OxiPNG stalls, as it did for us.\n\nThe slow PNG export is what pulled down MAZANOKE’s grade. We didn’t time TinyPNG’s online service.";
+  "**MAZANOKE is faster for WebP, while Squoosh’s Browser PNG is far faster for large PNGs.** Squoosh keeps every pixel, while MAZANOKE reduces the colors and saves a file a third the size.\n\nTry Browser PNG if OxiPNG stalls on a large image (it stalled for us). The slow PNG export pulled down MAZANOKE’s grade, and TinyPNG wasn’t timed because it runs on its own servers.";
 const method =
   "We timed Squoosh (squoosh.app) and MAZANOKE 1.1.7 on Dec 25, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2) in Chrome 159. Both got the same photo, a 51-megapixel JPEG of 10 MB, and worked without a network connection once loaded. OxiPNG produced no file within three minutes in either of two tries, so we used Browser PNG. The resulting PNGs were 75.1 MB in Squoosh and 25.1 MB in MAZANOKE. Without PNG, MAZANOKE would get an A and Squoosh a C. Each app did every job three times, and the middle time counts. No job varied by more than 3% between rounds. Each app gets a tenth of a second per job without a deduction.";
 const limits =
@@ -14,7 +14,7 @@ export const tinypngTrial: Trial = {
     TinyPNG:
       "TinyPNG shrinks pictures on its own servers, so we only timed apps that work on your own computer.",
     Squoosh:
-      "The PNG job decides this grade. Without it, Squoosh would get a C. We timed squoosh.app, not the slightly changed copy that Get installs.",
+      "The PNG job decides this grade. Without it, Squoosh would get a C. This grade is for squoosh.app, not the modified copy that Get installs.",
     MAZANOKE:
       "The PNG job decides this grade. Without it, MAZANOKE would get an A.",
   },

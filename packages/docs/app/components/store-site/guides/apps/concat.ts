@@ -19,7 +19,7 @@ export const concat: AppGuide = {
       "Record a voiceover, and Concat turns it into captions on your own computer. CapCut gives you ready-made templates to put them in, so **could you manage without those?**",
     good: [
       "**You can take your captions with you.** Fix mistakes in the caption list beside the video and export the corrected words and timings as an SRT file you can reuse outside Concat.",
-      "**You can finish a video without paying.** You don’t need an account, and our export had no watermark (we didn’t check 4K). In CapCut, some caption options can trigger a Pro prompt at export.",
+      "**You can finish a video without paying.** You don’t need an account and standard exports had no watermark (we haven’t checked 4K), while some CapCut caption options can trigger a Pro prompt at export.",
       "**Moving a file doesn’t mean rebuilding the edit.** Concat flags the clips that use a video you’ve moved, and locating it once reconnects them all. They stayed connected after we saved and reopened.",
     ],
     bad: [
@@ -94,7 +94,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "speed-curves",
       heading: "What happens to your edit when you change a clip’s speed?",
-      body: "**Captions keep up with the voice, but you may have to close gaps yourself.** When we sped up and slowed down a narration, its captions shifted to match. We haven’t checked the timing by ear.\n\nThe next clip doesn’t move over when one gets shorter. One of our clips left an empty gap after it, so you’d have to drag the next one into place.",
+      body: "**Captions keep up with speed changes, though we haven’t checked the timing by ear.** Changing a voiceover’s speed shifts its captions along with the audio.\n\n**Expect to close gaps yourself.** Shortening a clip doesn’t pull the next one over, so you have to drag it into place.",
       images: [
         {
           label: "Concat, voiceover",
@@ -113,7 +113,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "vertical-video",
       heading: "Can you make one video for both TikTok and YouTube?",
-      body: "**Yes, but expect to reframe it shot by shot.** In a wide video, vertical clips get black bars at the sides unless you enlarge them. You can also zoom and pan within a shot to keep the subject in view.\n\nWe’ve only exported a vertical version, and it was made from animated photos, so try a recording from your own phone before you switch.",
+      body: "**Yes, but expect to reframe it shot by shot.** Wide and vertical clips need enlarging or keyframed zooming and panning to avoid black bars and keep the subject in view.\n\nWe haven’t tried exporting real phone footage or a wide version, so test a recording from your own phone before you switch.",
       images: [
         {
           label: "Concat, vertical crop",
@@ -132,7 +132,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "background-removal",
       heading: "Can you place a picture over your video in Concat?",
-      body: "**Yes, for a simple inset.** A mask can cut a photo to a circle and set it over the shot. Ours was still in place after we reopened the project. We haven’t tried it with a second video, such as a webcam recording.\n\n**Don’t count on Concat to replace an uneven background.** It cleared most of a blue sky, but streaks remained around the launch towers. We didn’t test an actual green screen or its automatic cutout for people.",
+      body: "**Yes, for a simple photo inset.** A circular mask stayed in place after reopening, though we haven’t tried overlaying a second video such as a webcam.\n\n**Don’t count on Concat to clean up an uneven background.** Color keying left streaks along edges on an uneven sky, and we haven’t tried an actual green screen or automatic person cutout.",
       images: [
         {
           label: "Concat, circular mask",
@@ -155,21 +155,21 @@ export const concat: AppGuide = {
           app: "CapCut project",
           cells: [
             { status: "partial", text: "One-way import" },
-            "Our simple project opened with all three clips in order, though deleting the middle one left a gap. In a larger one, which we’d never opened in CapCut, the five shots, two sound clips and six text blocks came in.",
+            "A simple CapCut cut can open with its clips in order, though deleting a middle clip leaves a gap on the timeline. We haven’t tested complex or encrypted CapCut projects.",
           ],
         },
         {
           app: "Source files",
           cells: [
             { status: "verified", text: "20 of 20" },
-            "Edits to 12 videos, three photos, four audio files and one subtitle file were still there after reopening and in the exported MP4s. The videos had no usable audio, so **check sync with your own footage**.",
+            "Edits across all 20 video, photo, audio and subtitle files survived reopening and MP4 export. The test clips had no usable audio, so **check sync with your own footage**.",
           ],
         },
         {
           app: "Finished MP4",
           cells: [
             { status: "verified", text: "Worked once" },
-            "A short Concat video opened in CapCut, and Concat opened it again after a trim and a volume change there. Concat’s video export window has no option for a separate caption file, so we brought our own into CapCut.",
+            "Rendered MP4s can pass back and forth between Concat and CapCut. Video export doesn’t include a separate caption file, so export your SRT separately.",
           ],
         },
       ],
@@ -197,7 +197,7 @@ export const concat: AppGuide = {
       "On Linux, a tool sent mouse clicks and keystrokes to Concat. We moved one source file in a separate sample project and reconnected both uses with Locate.",
     ],
     [
-      "For the 20 public files, we reopened both edits and inspected the exports in the app. Scripts checked individual frames, the duration of each export and the waveforms of the four sound effects.",
+      "For the 20 public files (12 videos, three photos, four audio files and one subtitle file), we reopened both edits and inspected the exports in the app. Scripts checked individual frames, the duration of each export and the waveforms of the four sound effects.",
     ],
     [
       "Six video excerpts had no audio track and six had silent tracks. The Linux machine had no audio output.",
@@ -209,7 +209,7 @@ export const concat: AppGuide = {
       "On Linux, we checked the controls for titles, stickers and masks against Concat’s published source. Concat confirmed a template save.",
     ],
     [
-      "We also imported one unencrypted CapCut-format project made by a script with pycapcut on Linux. We never opened it in CapCut. An edited title in it survived reopening in Concat, and we didn’t grade the MP4 exchange.",
+      "We also imported one unencrypted CapCut-format project made by a script with pycapcut on Linux (five shots, two sound clips and six text blocks). We never opened it in CapCut. An edited title in it survived reopening in Concat, and we didn’t grade the MP4 exchange.",
     ],
     [
       "On a Mac, we opened a three-clip project from CapCut 10.0.0. The Concat video we sent to CapCut was 22 seconds long.",
@@ -282,9 +282,9 @@ export const concat: AppGuide = {
     phone:
       "CapCut offers iPhone and Android versions. Concat has an Android version, but its iPhone builds have stopped.",
     watermark:
-      "CapCut says a free 4K web export may carry a watermark. We saw none at the start, middle or end of a film exported from Concat on a Mac with the default settings. We didn’t check a 4K export for one.",
+      "CapCut says a free 4K web export may carry a watermark. Concat’s standard export had no watermark, though we haven’t checked 4K.",
     exchange:
-      "Concat opened our simple CapCut project with all three clips in order. We found no way to send an editable timeline back to CapCut.",
+      "Concat can open a simple CapCut cut with its clips in order, but we found no way to send an editable timeline back to CapCut.",
     srt: "CapCut documents SRT import on desktop and web. Concat imports and exports edited SRT files; remove lines past the last shot or export continues over black.",
     vertical:
       "Concat switches between vertical, square and wide layouts and exports vertical video; check framing shot by shot.",

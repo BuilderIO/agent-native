@@ -136,7 +136,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Type a table once in DBML and it appears in the diagram.** In the web editor, we typed a crew table and linked it to the flights table.",
+            "**Type a table once in DBML and it appears in the diagram.** Links between tables update as you type.",
           ],
         },
         {
@@ -159,7 +159,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Check for missing views after import.** Both tables came through from our PostgreSQL file, but the view, a saved query, was missing. A SQLite user reported the same problem.",
+            "**Check for missing views after import.** The tables can come through while the view, a saved query, is missing. A SQLite user reported the same problem.",
           ],
         },
         {
@@ -187,7 +187,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Even an import that opens can lose a column’s default value.** In our books table, the note column lost its empty string, while a default containing text survived.",
+            "**Even an import that opens can lose a column’s default value.** An empty-string default can be lost while a text default survives.",
           ],
         },
         {
