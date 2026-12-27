@@ -37,8 +37,8 @@
       "t": "機能：VS Code (OSS) は VS Code の代わりになる？"
     },
     "rev:code-server:tradeoff": {
-      "h": "41059ce24e43",
-      "t": "**まず、毎日使う拡張機能を確認しましょう。** コンテナーで作業する場合は、自分で設定し、その中で code-server を実行する必要があります。\n\nOpen VSX には Microsoft の Dev Containers 拡張機能がありませんでした。ときどきブラウザーから編集したいだけなら、Microsoft にも Web 版があります。"
+      "h": "2e21fb1e0069",
+      "t": "**毎日使う拡張機能から始めましょう。** コンテナーで作業する場合は、自分で設定して、その中で code-server を実行する必要があります。\n\nOpen VSX には Microsoft の Dev Containers 拡張機能がありませんでした。ときどきブラウザーで編集したいだけなら、Microsoft の Web 版も利用できます。Open VSX には Pylance や Live Share など、人気のある Microsoft 製拡張機能がいくつかないため、まず使いたいものがあるか確認してください。"
     },
     "rev:code-server:takeaway": {
       "h": "6637d5c39cb8",
@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) は、既存のプロジェクトを Agent-Native で開けますが、拡張機能カタログには Microsoft の人気ツールがいくつかありません。"
     },
     "rev:code-server:v.intro": {
-      "h": "63644eccec01",
-      "t": "**コードは簡単に移せます。ツールの置き換えには手間がかかることがあります。** どちらのエディターでも同じフォルダーと Git リポジトリを開けます。\n\nVS Code (OSS) では Mod でレイアウトを変更できますが、拡張機能は Microsoft の Marketplace ではなく Open VSX から入手します。"
+      "h": "f600cf9e2f69",
+      "t": "VS Code (OSS) は、VS Code をベースにしたオープンソースのエディターです。同じエディターで、プロジェクトや Git リポジトリもそのまま使えます。**拡張機能や設定も、違和感なく使えそうですか？**"
     },
     "rev:code-server:v.good[0]": {
       "h": "826225407806",
