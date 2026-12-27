@@ -141,20 +141,20 @@
       "t": "À quoi vous attendre"
     },
     "rev:immich:compat.table.row[0].c[0]": {
-      "h": "ec7b429bab74",
-      "t": "Transfert non testé"
+      "h": "22253ef820dc",
+      "t": "immich-go importe Takeout"
     },
     "rev:immich:compat.table.row[0].c[1]": {
       "h": "913198bb56a6",
       "t": "Conservez les fichiers supplémentaires à côté de vos photos, car Google Takeout peut y placer des commentaires. L’outil d’importation distinct immich-go lit ces fichiers."
     },
     "rev:immich:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "8ad0ab937151",
+      "t": "immich-go indique les deux"
     },
     "rev:immich:compat.table.row[1].c[1]": {
-      "h": "6df1d6c43449",
-      "t": "Nous n’avons pas vérifié si ces éléments sont conservés. Les albums et les noms que vous créez dans Immich sont stockés dans sa base de données. **Sauvegardez-la avec les photos**."
+      "h": "1afff0df43ab",
+      "t": "Nous ne l’avons pas essayé ; le guide d’immich-go indique les deux. Les albums et les noms créés dans Immich sont dans sa base de données : **sauvegardez-la avec les photos**."
     },
     "rev:immich:story:find-a-photo.heading": {
       "h": "0fd71ae2f0e7",
@@ -185,16 +185,16 @@
       "t": "L’application téléphone sauvegarde les albums sélectionnés quand vous l’ouvrez et périodiquement en arrière-plan, via le Wi-Fi par défaut. Un iPhone décide quand les applications en arrière-plan peuvent fonctionner, et certains téléphones Android les suspendent pour économiser la batterie."
     },
     "rev:immich:story:share-an-album.heading": {
-      "h": "43a8e9055d8e",
-      "t": "Le partage d’albums est-il simple ?"
+      "h": "f743e750ab48",
+      "t": "Puis-je partager un album avec de la famille qui n’utilise pas Immich ?"
     },
     "rev:immich:story:share-an-album.b[0].t[0]": {
-      "h": "c3068162edb5",
-      "t": "**C’est facile avec les personnes qui ont un compte sur votre serveur, plus compliqué avec les autres.** Les personnes qui ont un compte peuvent ajouter leurs propres photos à un album. "
+      "h": "419ae7964031",
+      "t": "**Les invités peuvent utiliser un lien s’ils peuvent joindre votre serveur.** Les personnes ayant un compte sur le serveur peuvent y ajouter leurs propres photos à un album. "
     },
     "rev:immich:story:share-an-album.b[1].t[0]": {
-      "h": "b94572d9d66c",
-      "t": "Pour les autres, vous pouvez créer un lien avec un mot de passe, une date d’expiration et la possibilité d’ajouter des photos. Les invités ont tout de même besoin d’un moyen sécurisé d’accéder à votre serveur. Google Photos est donc plus simple si vous partagez souvent des albums avec vos proches."
+      "h": "7d3f10a90cbf",
+      "t": "Pour les invités, vous pouvez définir un mot de passe et une date d’expiration sur le lien et décider d’autoriser ou non les téléversements. Les invités ont toujours besoin d’un moyen sûr pour joindre votre serveur, donc Google Photos est plus simple si vous envoyez souvent des albums à des proches."
     },
     "rev:immich:story:share-an-album.b[2].img[0].alt": {
       "h": "0f4e12f4f790",

@@ -261,12 +261,12 @@
       "t": "CC BY 3.0"
     },
     "rev:qcad:story:repeated-holes.heading": {
-      "h": "fdff40643337",
-      "t": "¿Puede cambiar una pieza repetida en todas partes a la vez?"
+      "h": "4190ace9c974",
+      "t": "¿Puedo redimensionar ocho agujeros para tornillos en una sola edición?"
     },
     "rev:qcad:story:repeated-holes.body": {
-      "h": "8beaaf8c1aeb",
-      "t": "**Edita el bloque una vez y todas las copias incorporarán el cambio.** Si también cambia el espaciado, tendrás que volver a crear el patrón circular porque cada copia tiene su propia posición."
+      "h": "3cedaa1b4530",
+      "t": "**Si los agujeros son copias de un solo bloque, cambiar su diámetro actualiza los ocho.** Sus posiciones se quedan en su sitio. Cambiar la separación significa volver a trazar el patrón circular."
     },
     "rev:qcad:story:repeated-holes.img[0].alt": {
       "h": "15e753a95607",
@@ -293,8 +293,8 @@
       "t": "¿Se puede confiar en un PDF para un dibujo a escala?"
     },
     "rev:qcad:story:scaled-sheets.body": {
-      "h": "45a4a0d57431",
-      "t": "**QCAD mantuvo precisa la escala en un PDF de una sola lámina**, pero una escala fija puede empujar el dibujo más allá de los márgenes imprimibles."
+      "h": "acb766c25e15",
+      "t": "**Nuestro PDF A3 de una sola hoja se acercó a 0.1 mm del tamaño esperado.** A 1:50, una luz de 13.6 m medía 272.1 mm en el archivo en lugar de 272 mm. No lo imprimimos en papel. A una escala fija, un plano más grande puede extenderse más allá de los márgenes imprimibles."
     },
     "rev:qcad:story:scaled-sheets.img[0].alt": {
       "h": "7650d8ca33c2",

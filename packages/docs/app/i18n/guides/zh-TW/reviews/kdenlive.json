@@ -225,8 +225,8 @@
       "t": "我們的打不開。搬移編輯需要匯出的時間軸，而我們的 12 條沒有一條完整回來。"
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "沒有文件說明如何匯入"
+      "h": "d6dfb15a5464",
+      "t": "未列出資源庫匯入"
     },
     "rev:kdenlive:compat.table.row[1].c[1]": {
       "h": "c2c10c467367",
@@ -301,44 +301,44 @@
       "t": "CC BY 3.0"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.heading": {
-      "h": "35e0bdbd1abf",
-      "t": "重要專案可以放心交給 Kdenlive 嗎？"
+      "h": "09ce4ac5e51f",
+      "t": "剪輯出錯時，我能復原什麼？"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "4bbf3b27973b",
-      "t": "**這取決於你問誰。**一位剪輯師在 Kdenlive 做了七年紀錄片，另一位回報丟失工作的次數比 Premiere Pro 少。第三位則回報舊版本會當機。"
+      "h": "eef5cc9bb56e",
+      "t": "**Kdenlive 每次儲存時都會建立備份。** 使用「File > Open Backup File」，可存取過去一小時、一天和一週內的較早版本。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
-      "h": "03042d27fcb6",
-      "t": "**您可以回到較早的存檔。**Kdenlive 每次存檔時都會建立備份，並保留過去一小時、一天與一週的舊版本。在「檔案」選單中選擇「開啟備份檔案」即可開啟。"
+      "h": "421f209ff600",
+      "t": "一位剪輯師已在 Kdenlive 製作紀錄片七年，另一位表示遺失進度的頻率低於 Premiere Pro。第三位則回報舊版本會當機。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
-      "h": "37e520525b62",
-      "t": "**我們尚未測試當機復原**，所以無法說你能找回多少編輯成果。"
+      "h": "2025d389af2c",
+      "t": "我們尚未測試當機復原，因此無法說明最後一次儲存之後能找回多少進度。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
-      "h": "20cfaaf45ce3",
-      "t": "Kdenlive 能做專業的調色嗎？"
+      "h": "dab75bc0baf8",
+      "t": "我能在不損失色彩深度的情況下調整 10 位元素材的等級嗎？"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[0].img[0].alt": {
       "h": "7c1fc24982ce",
       "t": "Kdenlive 的 Color 版面配置，旁邊有紅、綠、藍示波器和向量示波器，畫面是定格的瀑布，右側有三個色輪"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[1].t[0]": {
-      "h": "55844aa1427c",
-      "t": "**是的，對大多數影片而言，但 10-bit 片段可能會遺失額外的深度。**獨立的色輪會改變陰影、中間調和高光，示波器則顯示每次調整對畫面的影響。"
+      "h": "a9e2b8b5ec79",
+      "t": "**加上效果或轉場時，10 位元素材的額外色彩深度可能流失。** 獨立的色輪可調整陰影、中間調和高光，示波器會顯示每項調整對畫面的影響。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[2].t[0]": {
       "h": "633ceedbdb38",
       "t": "如果最亮的部分已經到達上限，你就知道整個鏡頭再提亮可能會讓淺色天空失去層次。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[3].t[0]": {
-      "h": "c43f40d7a20f",
-      "t": "**您可以查看示波器來比對兩個鏡頭，不必靠猜。**您也可以載入現成的色彩風格，稱為 LUT。"
+      "h": "e0a7236201f4",
+      "t": "示波器也能幫你比對兩個鏡頭的色彩。你還可以載入預設外觀，稱為 LUT。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[0]": {
-      "h": "a159adb09cb8",
-      "t": "**用 10-bit 拍攝以便稍後強化顏色，可能不值得。**完成影片 "
+      "h": "4e047e041711",
+      "t": "Kdenlive 的匯出指南表示，完成的影片 "
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[1]": {
       "h": "b96dc6c96435",

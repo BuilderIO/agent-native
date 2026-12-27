@@ -161,8 +161,8 @@
       "t": "使用須知"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "文件有說明，本文未實測"
+      "h": "ccb81b2fd66c",
+      "t": "Zen 程式碼支援匯入"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -177,16 +177,16 @@
       "t": "也請從 Arc 已登出的畫面儲存連結清單，並確認你能登入需要使用的網站。"
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "文件有說明，本文未實測"
+      "h": "47645f0e523f",
+      "t": "Zen 列出了此匯入功能"
     },
     "rev:zen:compat.table.row[2].c[1]": {
       "h": "26b8889c4913",
       "t": "Zen 表示可以從 Chrome 匯入書籤和瀏覽記錄。Chrome 擴充功能不會一併匯入，請尋找對應的 Firefox 版本。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
-      "h": "7088b6df6c07",
-      "t": "可以把工作和個人資料分開嗎？"
+      "h": "d64623df827e",
+      "t": "我能在同一個網站登入兩個帳戶嗎？"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
       "h": "409cde3e4dd2",
@@ -253,20 +253,20 @@
       "t": "可以播放 Netflix 嗎？"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "189561de4351",
-      "t": "**在我們評測的版本中，Netflix 在 Mac 或 Windows 上無法播放。** Zen 表示較後的版本已修正受保護的影片問題，而我們尚未測試該修正。"
+      "h": "f0df19cfb462",
+      "t": "**在我們審閱的版本中，Netflix 在 Mac 或 Windows 上都無法播放。**"
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "808574d30b4a",
-      "t": "這項修復尚未經過測試，所以受保護的影片可能還是會播放失敗。"
+      "h": "f7b2de51033c",
+      "t": "Zen 表示後來的版本已修正受保護的影片。我們尚未測試該修正。"
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "連結可以在正確的空間中開啟嗎？"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "84365b04bab5",
-      "t": "**工作連結可以和工作分頁一起開啟。**Zen 說明了如何將指定網址傳送到指定空間，方式和 Arc 的 Air Traffic Control 類似。"
+      "h": "4d3623191d61",
+      "t": "**Zen 可以把相符的連結傳送到指定的空間。** 例如，連到公司網站的連結可以和你的工作分頁一起開啟，很像 Arc 的 Air Traffic Control。"
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
@@ -277,8 +277,8 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "b06dad3d38d0",
-      "t": "你可以選擇網址的一部分，以及符合條件的連結應在哪個空間開啟。範例使用 Zen 1.28b。"
+      "h": "c97310078cc2",
+      "t": "您能選取網址的一部分，並選擇相符的連結要在哪些空間開啟。"
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
       "h": "7786a5e5d8e9",

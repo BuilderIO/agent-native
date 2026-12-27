@@ -191,11 +191,11 @@ export const vectorcraft: AppGuide = {
     {
       kind: "story",
       id: "pen-tablet",
-      heading: "Will your pen tablet work?",
+      heading: "How reliable is pen pressure in VectorCraft?",
       blocks: [
         {
           text: [
-            "**Drawing tablets have open bug reports.** People on VectorCraft’s bug tracker report missed clicks and lines that ignore pressure, though one Linux user says an update fixed theirs.",
+            "**Some tablet users report that pressing harder makes no difference to the line.** VectorCraft’s bug tracker also has reports of missed clicks. One Linux user says an update fixed their problem.",
           ],
         },
         {
@@ -208,8 +208,8 @@ export const vectorcraft: AppGuide = {
     {
       kind: "images",
       id: "trace-a-photo",
-      heading: "Is image tracing good enough to use?",
-      body: "**Tracing works better for stylized artwork than a faithful copy.** Colors can shift and fine details can look speckled, as on this butterfly where orange turned brown.\n\nExpand lets you recolor individual shapes, but that’s slow on a busy photo. VectorCraft recommends starting with an image no wider than 1,500 pixels.",
+      heading: "How closely does a traced image match the original?",
+      body: "**The butterfly’s orange turned brown after tracing.** Fine details can look speckled too. That makes tracing a better starting point for a stylized illustration than for a faithful copy.\n\nExpand lets you recolor individual shapes, but that’s slow on a busy photo. VectorCraft recommends starting with an image no wider than 1,500 pixels.",
       images: [
         {
           label: "After Image Trace",
@@ -223,7 +223,7 @@ export const vectorcraft: AppGuide = {
     {
       kind: "story",
       id: "print-and-type",
-      heading: "How does it handle typography, print files and automation?",
+      heading: "Can I prepare a design for print?",
       blocks: [
         {
           text: [

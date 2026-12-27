@@ -249,8 +249,8 @@
       "t": "Posso alterar todas as cópias de um símbolo de uma vez?"
     },
     "rev:librecad:story:repeated-symbols.body": {
-      "h": "57bd3bc49b20",
-      "t": "**Altere um símbolo uma vez e todas as cópias serão atualizadas**, desde que compartilhem um bloco.\n\nCada inserção pelo Library Browser cria um bloco independente. Insira as cópias seguintes pela Block List para mantê-las vinculadas."
+      "h": "dff4548e7b5d",
+      "t": "**Só as cópias que compartilham um bloco se atualizam juntas.**\n\nCada inserção pelo Library Browser cria um bloco independente. Coloque cópias seguintes a partir do Block List para mantê-las vinculadas."
     },
     "rev:librecad:story:repeated-symbols.img[0].alt": {
       "h": "c798c622822f",
@@ -281,8 +281,8 @@
       "t": "Posso exportar uma planta em escala?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "87a44735e33c",
-      "t": "**Sim, para uma única folha.** Com as unidades de desenho corretas, nosso PDF 1:50 correspondeu ao comprimento esperado com precisão de milímetro.\n\nUma confusão entre metros e milímetros ainda pode parecer convincente na prévia. Medimos apenas o PDF, não uma impressão em papel."
+      "h": "370e67b88d57",
+      "t": "Para uma folha única, sim. Com as unidades de desenho certas, **nosso PDF em 1:50 coincidiu com o comprimento esperado ao milímetro mais próximo.**\n\nUma confusão entre metros e milímetros ainda pode parecer convincente na pré-visualização. Medimos apenas o PDF, não uma impressão em papel."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",

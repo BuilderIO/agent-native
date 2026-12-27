@@ -130,11 +130,6 @@ export const stackedit: AppGuide = {
             },
           ],
         },
-        {
-          text: [
-            "**Pictures stored beside a Markdown file don’t come along**, so check a page with pictures before you share it.",
-          ],
-        },
       ],
       credit: [
         "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional rooftop garden notes; no account linked.",
@@ -143,11 +138,11 @@ export const stackedit: AppGuide = {
     {
       kind: "story",
       id: "preview-in-stackedit",
-      heading: "Is StackEdit good for pages with pictures and diagrams?",
+      heading: "Will pictures and diagrams survive an import?",
       blocks: [
         {
           text: [
-            "**Not if they matter to the finished page.** StackEdit imports one Markdown file at a time, without the pictures stored beside it.",
+            "**Pictures stored beside your Markdown file stay behind.** StackEdit imports one file at a time.",
           ],
         },
         {
@@ -163,12 +158,12 @@ export const stackedit: AppGuide = {
         },
         {
           text: [
-            "In a simple example we typed in the hosted editor, a small Mermaid graph rendered as a branching diagram beside its source. That does not establish support for every diagram in an earlier imported file.",
+            "A Mermaid diagram we typed into StackEdit appeared beside the code.",
           ],
         },
         {
           text: [
-            "Mermaid diagrams can show up as code, as all four did in one of our files. If pictures next to your writing matter, Typora suits you better.",
+            "In an imported file, all four Mermaid diagrams stayed as code. Typora is a better fit if you keep pictures alongside your writing.",
           ],
         },
       ],
@@ -183,7 +178,7 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, but check the result before sharing a page of math.** StackEdit’s math extension turns LaTeX commands into formulas beside your text.",
+            "**StackEdit previews LaTeX as you type**, both within a sentence and on a line of its own.",
           ],
         },
         {
@@ -195,11 +190,6 @@ export const stackedit: AppGuide = {
               width: 2560,
               height: 1600,
             },
-          ],
-        },
-        {
-          text: [
-            "Our simple garden measurements rendered inline and display formulas beside the source.",
           ],
         },
         {
@@ -219,12 +209,12 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**StackEdit lists Google Drive and Dropbox sync, but we didn’t connect an account or test a transfer.**",
+            "**The sync menu offers Google Drive and Dropbox**, along with GitHub and GitLab. We didn’t connect an account or test a transfer.",
           ],
         },
         {
           text: [
-            "The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported Google blocking their Drive access.",
+            "Some users reported that Google blocked StackEdit’s access to their Drive.",
           ],
         },
       ],
@@ -235,11 +225,11 @@ export const stackedit: AppGuide = {
     {
       kind: "story",
       id: "keeping-notes-safe-in-stackedit",
-      heading: "Will my notes be safe in StackEdit?",
+      heading: "What should I save before switching computers?",
       blocks: [
         {
           text: [
-            "**A backup helps only if it contains the whole document.** StackEdit’s public code sets a limit of 250,000 characters, so check the last paragraph against the original before replacing it.",
+            "StackEdit’s public code sets **a limit of 250,000 characters per document.** For long drafts, compare the last paragraph with the original before replacing it.",
           ],
         },
         {

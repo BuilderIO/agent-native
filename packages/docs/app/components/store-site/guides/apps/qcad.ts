@@ -114,8 +114,8 @@ export const qcad: AppGuide = {
     {
       kind: "images",
       id: "repeated-holes",
-      heading: "Can you change a repeated part everywhere at once?",
-      body: "**Edit the block once and every copy picks up the change.** If the spacing changes too, you’ll have to lay out the circular pattern again because each copy has its own position.",
+      heading: "Can I resize eight bolt holes in one edit?",
+      body: "**If the holes are copies of one block, changing its diameter updates all eight.** Their positions stay put. Changing the spacing means laying out the circular pattern again.",
       images: [
         {
           label: "QCAD, repeated holes",
@@ -134,7 +134,7 @@ export const qcad: AppGuide = {
       kind: "images",
       id: "scaled-sheets",
       heading: "Can you rely on a PDF for a scale drawing?",
-      body: "**QCAD kept the scale accurate on a single-sheet PDF**, but a fixed scale can push the drawing beyond the printable margins.",
+      body: "**Our single-sheet A3 PDF was within 0.1 mm of the expected size.** At 1:50, a 13.6 m span measured 272.1 mm in the file instead of 272 mm. We didn’t print it on paper. At a fixed scale, a larger plan can extend beyond the printable margins.",
       images: [
         {
           label: "QCAD, A3 print preview",

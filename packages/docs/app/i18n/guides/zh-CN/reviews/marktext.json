@@ -177,8 +177,8 @@
       "t": "您的 Typora 主题不会带过来。请改选 MarkText 主题。"
     },
     "rev:marktext:story:tables-in-marktext.heading": {
-      "h": "6899ec95c730",
-      "t": "MarkText 可以不显示符号来编辑表格吗？"
+      "h": "436d7c29a170",
+      "t": "我能不输入 Markdown 就编辑表格吗？"
     },
     "rev:marktext:story:tables-in-marktext.body": {
       "h": "43af9f52d113",
@@ -229,8 +229,8 @@
       "t": "关于页码的功能请求"
     },
     "rev:marktext:story:files-in-marktext.heading": {
-      "h": "135712e382e9",
-      "t": "我的文件在 MarkText 中安全吗？"
+      "h": "a9fde1774948",
+      "t": "关闭 MarkText 时，我会丢掉没保存的编辑吗？"
     },
     "rev:marktext:story:files-in-marktext.body": {
       "h": "673f14d59a15",

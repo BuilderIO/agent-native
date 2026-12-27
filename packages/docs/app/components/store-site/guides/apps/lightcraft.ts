@@ -151,16 +151,11 @@ export const lightcraft: AppGuide = {
     {
       kind: "story",
       id: "develop-and-export",
-      heading: "How do RAW edits and exports turn out in LightCraft?",
+      heading: "Will my RAW photos look the same as in Lightroom?",
       blocks: [
         {
           text: [
-            "**Matching Lightroom’s sliders on the same RAW photo can still give you a different look.** With identical Exposure, Highlights, Shadows and Vibrance settings on a Canon RAW shot of the heath, LightCraft for Mac produced a cooler, flatter sunrise than Lightroom.",
-          ],
-        },
-        {
-          text: [
-            "**Large RAW exports crashed the web edition.** Single photos up to 42 megapixels and batches up to 30 megapixels came out at full size, but all four files from 45 to 60 megapixels and six of eight batches with a 42-megapixel photo crashed.",
+            "**LightCraft for Mac gave the sunrise cooler colors and less contrast than Lightroom.** Both apps started with the same Canon RAW photo and the same settings for Exposure, Highlights, Shadows and Vibrance.",
           ],
         },
         {
@@ -183,17 +178,27 @@ export const lightcraft: AppGuide = {
             },
           ],
         },
+        {
+          text: [
+            "**In the web edition, large RAW files can crash the app during export.** All five individual photos up to 42 megapixels exported at full size. All four from 45 to 60 megapixels crashed the app, but the edits were still there when we reopened it.",
+          ],
+        },
+        {
+          text: [
+            "Batches of photos up to 30 megapixels worked. With a 42-megapixel photo in the batch, six of eight exports crashed.",
+          ],
+        },
       ],
       credit: [...creditParts([works.owl, works.omegaNebula, works.bugNebula])],
     },
     {
       kind: "story",
       id: "compare-shots",
-      heading: "Is LightCraft good for picking the best shots?",
+      heading: "Can I compare focus across similar shots?",
       blocks: [
         {
           text: [
-            "**Yes, especially for comparing focus.** In LightCraft for Mac, two photos zoom together just as they do in Lightroom, making a soft shot easier to spot.",
+            "**Two photos zoom together in LightCraft for Mac**, just as they do in Lightroom. You can compare the same detail side by side to see which frame is sharper.",
           ],
         },
         {
@@ -203,7 +208,7 @@ export const lightcraft: AppGuide = {
         },
         {
           text: [
-            "Use stars if you want a rating to travel with a JPEG. A Pick flag can be dropped on export (ours was, while stars stayed).",
+            "**Stars travel better than flags.** With Metadata set to All, the exported JPEG kept all five stars but lost the Pick flag.",
           ],
         },
         {
@@ -234,7 +239,7 @@ export const lightcraft: AppGuide = {
       kind: "images",
       id: "darken-the-sky",
       heading: "Can you fix one part of a photo in LightCraft?",
-      body: "**You can darken the sky without darkening the ground.** The red overlay shows where the gradient fades, and the clip below shows a linear gradient darkening a coastal sky.\n\nSky and Subject follow simple rules without an AI model, so a sky mask can spill into nearby hills or buildings (ours took in part of the mountains).\n\nLightroom can select one person’s hair or skin. In LightCraft you’d brush over those areas by hand, which takes time across a whole shoot.",
+      body: "**You can darken the sky without darkening the ground.** The red overlay shows where the gradient fades, and the clip shows a linear gradient darkening a coastal sky.\n\nSky and Subject follow simple rules without an AI model, so a sky mask can spill into nearby hills or buildings (ours took in part of the mountains).\n\nLightroom can select one person’s hair or skin. In LightCraft you’d brush over those areas by hand, which takes time across a whole shoot.",
       images: [
         {
           label: "LightCraft for Mac",

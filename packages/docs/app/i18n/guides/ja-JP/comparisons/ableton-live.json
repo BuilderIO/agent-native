@@ -157,8 +157,8 @@
       "t": "**テンポは固定されません。** openDAW ではテンポのオートメーションが使え、サビを速くしたり、曲の終わりを遅くしたりできます。"
     },
     "alt:ableton-live:app:opendaw.rev.bad[0]": {
-      "h": "9084d9868368",
-      "t": "**エディション間で曲は引き継がれません。** ウェブサイト版と「Get」からインストールする版では、それぞれ別のコピーが保存されます。曲を .odb バンドルとして保存することはできますが、別の Mac で音源も含めて開けるかは確認していません。"
+      "h": "7cefab597573",
+      "t": "**ウェブサイトと Get でインストールするエディションでは、ライブラリが別々に保持されます。** Mac 間でプロジェクトを移すには、.odb バンドルを保存してください。ウェブサイトでは、2 台目の Mac で 16 本すべてのオーディオトラックが再生されました。エディション間でバンドルを移すことはまだ試していません。"
     },
     "alt:ableton-live:app:opendaw.rev.bad[1]": {
       "h": "6ca4a262b68d",
@@ -237,8 +237,8 @@
       "t": "Helio のノートエディタで異なる色の4パート。上部に A Dorian と A Ionian の名前があります"
     },
     "alt:ableton-live:app:helio.slides[1].alt": {
-      "h": "4f7715c9f204",
-      "t": "Helio の Versions ページ。左に変更されたトラックの一覧、右にプロジェクトの開始があります"
+      "h": "af176c75635a",
+      "t": "Helio の Versions ページで、Revision ツリーでは Base arrangement が Alternate ending に分岐し、Strings variation が Project start の上にあります"
     },
     "alt:ableton-live:app:helio.rev.intro": {
       "h": "560103aace4e",

@@ -161,20 +161,20 @@
       "t": "Las cuentas de ChatGPT Business y Enterprise **no pueden exportar sus propios chats**."
     },
     "rev:open-webui:compat.table.row[2].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "No hay importación documentada"
+      "h": "127a99958175",
+      "t": "No se indica importación en ChatGPT"
     },
     "rev:open-webui:compat.table.row[2].c[1]": {
       "h": "3e9a552b4ecd",
       "t": "Open WebUI exporta todos los mensajes a un archivo, pero ChatGPT no tiene una forma documentada de importarlo."
     },
     "rev:open-webui:story:another-try.heading": {
-      "h": "5d917b27bc56",
-      "t": "¿Puede Open WebUI darme una respuesta mejor?"
+      "h": "c7f1cd26414a",
+      "t": "¿Puedo probar una respuesta distinta sin perder la primera?"
     },
     "rev:open-webui:story:another-try.b[0].t[0]": {
-      "h": "13240700eeed",
-      "t": "**Sí, puedes comparar una respuesta nueva con la primera sin perderla.** Vuelve a generar cualquier respuesta y cambia entre sus versiones con las flechas junto al contador."
+      "h": "acecd216d190",
+      "t": "**Open WebUI conserva ambas respuestas.** Elige Reintentar para una respuesta nueva o Más conciso para una más corta. Las flechas junto al contador 2/2 te devuelven a la primera versión y te llevan a la reescritura."
     },
     "rev:open-webui:story:another-try.b[1].t[0]": {
       "h": "e95999223ca3",
@@ -197,12 +197,12 @@
       "t": "respuesta reescrita con el contador 2/2"
     },
     "rev:open-webui:story:another-try.b[3].t[0]": {
-      "h": "ecae76fc5fae",
-      "t": "**Ventaja:** Puedes probar otra dirección y volver a la respuesta anterior exacta. Un usuario habitual dice que las bifurcaciones “me han quitado las ganas de usar la mayoría de las otras interfaces”."
+      "h": "55414ea82710",
+      "t": "Un usuario habitual dice que ramificar «me ha malcriado y ya no quiero usar casi ninguna otra interfaz»."
     },
     "rev:open-webui:story:another-try.b[4].t[0]": {
-      "h": "ab3fe13ca791",
-      "t": "**El inconveniente:** El mismo usuario comenta que los saltos del mapa no siempre encajan bien. Volver a intentarlo puede repetir el mismo error, y que dos modelos coincidan no verifica los datos, así que comprueba las afirmaciones importantes en una fuente."
+      "h": "079094d2983f",
+      "t": "El mismo usuario descubrió que el mapa a veces aterrizaba en el lugar equivocado. **Una segunda respuesta puede repetir el mismo error**, incluso cuando viene de un modelo distinto."
     },
     "rev:open-webui:story:another-try.credit[0]": {
       "h": "949b2bad4e06",
@@ -229,16 +229,16 @@
       "t": "¿Puede Open WebUI leer mis documentos?"
     },
     "rev:open-webui:story:documents.b[0].t[0]": {
-      "h": "d5e8066fd89f",
-      "t": "**Solo la versión completa puede buscar en tus archivos.** La versión que instala Agent-Native Get no incluye la búsqueda en documentos."
+      "h": "34b0b055f29b",
+      "t": "**La versión que obtienes mediante Agent-Native omite la búsqueda en documentos.** La versión completa sí la admite."
     },
     "rev:open-webui:story:documents.b[1].t[0]": {
-      "h": "0a4550e64bc4",
-      "t": "En la versión completa puedes adjuntar un archivo y hacerle preguntas, o reunir los documentos que usas a menudo en una colección reutilizable y buscar entre ellos. En nuestra prueba, una imagen de un telescopio adjunta encima del prompt recibió una etiqueta de galería y una tabla. Settings también muestra Import Chats y un gestor de archivos para los archivos subidos."
+      "h": "f4064fa85ffd",
+      "t": "En la versión completa, adjunta un archivo para preguntar por él una vez, o agrupa los documentos que usas a menudo en una colección que puedes buscar en todos los chats."
     },
     "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "33b78a977ef8",
-      "t": "**El inconveniente:** La recuperación puede pasar por alto pasajes en archivos largos. Para enviar el documento entero, tienes que activar Preload files, y el texto completo debe caber en la memoria del modelo."
+      "h": "b60c13011543",
+      "t": "**La búsqueda puede pasar por alto pasajes en archivos largos.** Enviar el documento entero requiere activar Precargar archivos, y todo el texto aún tiene que caber en la memoria del modelo."
     },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
@@ -349,12 +349,12 @@
       "t": "Aún no se puede probar"
     },
     "rev:open-webui:story:models-and-tools.heading": {
-      "h": "b75eb49e2ada",
-      "t": "¿Puede una instalación de Open WebUI servir a varios modelos, herramientas y personas?"
+      "h": "eb1cd0d72366",
+      "t": "¿Puedo cambiar de modelo en mitad de un chat?"
     },
     "rev:open-webui:story:models-and-tools.b[0].t[0]": {
-      "h": "9d3e6cca2e61",
-      "t": "**Sí, puede cambiar de modelo a mitad de una conversación, guardar asistentes reutilizables y compartir un servidor con su familia o equipo.** Escriba /model para cambiar el modelo que responderá a continuación sin iniciar una conversación nueva."
+      "h": "a691e28f81a6",
+      "t": "**Escribe /model para elegir qué modelo responde a continuación.** Puedes mantener la conversación en el mismo hilo."
     },
     "rev:open-webui:story:models-and-tools.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -381,12 +381,12 @@
       "t": "automatizaciones programadas"
     },
     "rev:open-webui:story:models-and-tools.b[1].t[6]": {
-      "h": "e3fe38a0b43e",
-      "t": ". Los usuarios también cuentan que comparten un servidor doméstico con cuentas familiares y conectan herramientas MCP para un equipo."
+      "h": "469da76ba68c",
+      "t": ". Hay quien comparte un servidor con la familia o conecta herramientas MCP para su equipo."
     },
     "rev:open-webui:story:models-and-tools.b[2].t[0]": {
-      "h": "7d993993bb6a",
-      "t": "**El inconveniente:** alojarlo usted mismo requiere más recursos que una simple ventana de chat. Algunos usuarios cuentan que abandonaron descargas grandes de Docker y que el uso de memoria se acercaba a un gigabyte incluso con todos los modelos alojados en otro lugar. Además, el administrador de un servidor compartido podría leer los chats de otros usuarios."
+      "h": "d34d5b4d0dd2",
+      "t": "**El administrador de un servidor compartido puede leer los chats de otros usuarios.** Alojarlo también consume recursos. Los usuarios dijeron que abandonaban descargas grandes de Docker y veían casi un gigabyte de uso de memoria incluso con todos los modelos alojados en otro sitio."
     },
     "rev:open-webui:story:models-and-tools.b[3].t[0]": {
       "h": "f1f0d1078920",
@@ -661,8 +661,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "3c03a36d2380",
-      "t": "**Ventaja:** Las citas integradas enlazan al pasaje de origen para que puedas verificar las respuestas."
+      "h": "3c502669db47",
+      "t": "Las citas en línea te llevan de vuelta al pasaje que respalda una respuesta. No hemos verificado con qué precisión encuentra pasajes en los documentos."
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
@@ -671,6 +671,26 @@
     "rev:open-webui:perf": {
       "h": "8e3ccacf37b7",
       "t": "La velocidad mide lo rápido que puedes usar la app. No mide lo rápido que llegan las respuestas de la IA. Cronometramos abrir la app para escribir, abrir un chat largo guardado y cambiar a otro chat largo. Usamos las mismas conversaciones sintéticas en un Mac y tomamos la mediana de tres ejecuciones. El servidor local de Open WebUI ya estaba en funcionamiento cuando abrimos Chrome. Iniciar también el servidor llevó su tiempo mediano de apertura a 5.51 segundos."
+    },
+    "rev:open-webui:story:bring-chats.heading": {
+      "h": "052ac4b4189f",
+      "t": "¿Qué se transfiere desde ChatGPT?"
+    },
+    "rev:open-webui:story:bring-chats.b[0].t[0]": {
+      "h": "609e7a39a5ce",
+      "t": "**Los diez chats de ejemplo conservaron sus títulos, ambos mensajes y quién decía qué.** Los mensajes se mantuvieron en orden. Creamos los ejemplos en el formato de archivo de ChatGPT y los importamos en Linux."
+    },
+    "rev:open-webui:story:bring-chats.b[1].t[0]": {
+      "h": "d1c2dcf4077c",
+      "t": "Descomprime la exportación de ChatGPT y elige conversations.json en Ajustes → Controles de datos → Importar chats. No probamos los archivos adjuntos ni importar el ZIP directamente."
+    },
+    "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
+      "h": "7619bb439e0f",
+      "t": "La pantalla de Controles de datos de Open WebUI confirma que se importaron tres chats"
+    },
+    "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
+      "h": "9c390b68ea2c",
+      "t": "una importación independiente de tres chats"
     }
   }
 }

@@ -365,8 +365,8 @@
       "t": "**Aucune des deux alternatives n’importe un tableau Miro entier.** Seuls les organigrammes Mermaid (.mmd) passent comme diagrammes modifiables."
     },
     "alt:miro:compat.table.caption": {
-      "h": "e180eaf4bf65",
-      "t": "Les deux notes couvrent l’ouverture des mêmes 10 organigrammes publiés au format .mmd que Miro exporte pour les diagrammes Mermaid. Nous ne les avons ni exportés depuis Miro ni testé l’aller-retour."
+      "h": "4addfa55ad75",
+      "t": "Nous avons ouvert les 10 mêmes organigrammes Mermaid publiés dans les deux applications. Ils utilisent le format .mmd que Miro exporte. Nous ne les avons ni exportés depuis Miro ni testés dans un aller-retour."
     },
     "alt:miro:compat.table.col[0]": {
       "h": "f1a1dbe53946",

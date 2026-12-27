@@ -157,8 +157,8 @@
       "t": "**템포를 고정할 필요가 없습니다.** openDAW에서는 템포 자동화를 설정해 후렴을 빠르게 하거나 엔딩을 느리게 할 수 있습니다."
     },
     "alt:ableton-live:app:opendaw.rev.bad[0]": {
-      "h": "9084d9868368",
-      "t": "**두 버전 사이에서 곡이 이어지지 않습니다.** 웹사이트와 Get에서 설치하는 버전은 서로 다른 복사본을 사용합니다. 곡을 .odb 번들로 저장할 수는 있지만, 다른 Mac에서 해당 번들을 열었을 때 사운드도 함께 열리는지는 확인하지 않았습니다."
+      "h": "7cefab597573",
+      "t": "**웹사이트와 Get으로 설치하는 버전은 라이브러리가 각각 따로 유지됩니다.** 프로젝트를 Mac 사이에서 옮기려면 .odb 번들을 저장하세요. 웹사이트에서는 두 번째 Mac에서 오디오 트랙 16개 전부가 재생됐습니다. 버전 사이에서 번들을 옮기는 시도는 아직 하지 않았습니다."
     },
     "alt:ableton-live:app:opendaw.rev.bad[1]": {
       "h": "6ca4a262b68d",
@@ -237,8 +237,8 @@
       "t": "Helio 노트 에디터 다른 색 부품 4개와 위에 이름 붙은 A Dorian과 A Ionian"
     },
     "alt:ableton-live:app:helio.slides[1].alt": {
-      "h": "4f7715c9f204",
-      "t": "왼쪽 바뀐 트랙 목록과 오른쪽 프로젝트 시작이 있는 Helio Versions 페이지"
+      "h": "af176c75635a",
+      "t": "Helio의 Versions 페이지로, Base arrangement에서 Alternate ending으로 분기하고 Project start 위에 Strings variation이 있는 Revision tree가 보입니다."
     },
     "alt:ableton-live:app:helio.rev.intro": {
       "h": "560103aace4e",

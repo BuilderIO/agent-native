@@ -100,7 +100,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "repeated-symbols",
       heading: "Can I change every copy of a symbol at once?",
-      body: "**Change a symbol once and every copy updates**, provided the copies share a block.\n\nEach insert from the Library Browser creates an independent block. Place subsequent copies from the Block List to keep them linked.",
+      body: "**Only copies that share a block update together.**\n\nEach insert from the Library Browser creates an independent block. Place subsequent copies from the Block List to keep them linked.",
       images: [
         {
           label: "LibreCAD, a shared planting symbol",
@@ -137,7 +137,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "print-a-plan",
       heading: "Can I export a floor plan to scale?",
-      body: "**Yes, for a single sheet.** With the right drawing units, our 1:50 PDF matched the expected length to the nearest millimeter.\n\nA mix-up between meters and millimeters can still look convincing in the preview. We measured the PDF only, not a paper print.",
+      body: "For a single sheet, yes. With the right drawing units, **our 1:50 PDF matched the expected length to the nearest millimeter.**\n\nA mix-up between meters and millimeters can still look convincing in the preview. We measured the PDF only, not a paper print.",
       images: [
         {
           label: "LibreCAD, A3 print preview",

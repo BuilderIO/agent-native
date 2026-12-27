@@ -329,8 +329,8 @@
       "t": "有料版のUltimateです。SibeliusはAvidの商標です。このガイドはAvidとは関係ありません。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "ad6a59f307b5",
-      "t": "**MuseScore Studioは編集に追随します。** 長い楽譜の読み込みも移調も、ほぼ瞬時に感じられます。\n\nLilyPondは変更のたびに全ページを再計算するため、長い楽譜で編集を確認するたびに目立った待ち時間が生じるでしょう。短い曲ではより速く感じられるかもしれませんが、計測はしていません。同様にSibeliusも計測していません。"
+      "h": "d5e2dc977e14",
+      "t": "MuseScore Studio は Linux で 240 小節を 0.33 秒で移調しました。Frescobaldi では 13.47 秒でした。Sibelius First は、はるかに長い楽譜を使って Mac で別に計測しました。"
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -465,8 +465,8 @@
       "t": "**音符をもっとスムーズに入力したいという声があります。**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "ad6a59f307b5",
-      "t": "**MuseScore Studioは編集に追随します。** 長い楽譜の読み込みも移調も、ほぼ瞬時に感じられます。\n\nLilyPondは変更のたびに全ページを再計算するため、長い楽譜で編集を確認するたびに目立った待ち時間が生じるでしょう。短い曲ではより速く感じられるかもしれませんが、計測はしていません。同様にSibeliusも計測していません。"
+      "h": "d5e2dc977e14",
+      "t": "MuseScore Studio は Linux で 240 小節を 0.33 秒で移調しました。Frescobaldi では 13.47 秒でした。Sibelius First は、はるかに長い楽譜を使って Mac で別に計測しました。"
     },
     "cmp:sibelius:trial.method": {
       "h": "ea528d36eca6",
@@ -588,14 +588,6 @@
       "h": "1a721b262acd",
       "t": "Sibelius：スラーガイド"
     },
-    "gr:alternatives/sibelius:Sibelius:Performance.s": {
-      "h": "b0114d0f7eee",
-      "t": "こちらの環境では試用版を有効化できず、Sibeliusの所要時間を計測できませんでした。"
-    },
-    "gr:alternatives/sibelius:Sibelius:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "cmp:sibelius:gridIntro": {
       "h": "1a41b1d10985",
       "t": "**3つとも基本的な記譜、パートの連携、PDF 書き出しに対応しています**が、Sibelius で PDF、オーディオ、MIDI、MusicXML を書き出すには有料版が必要です。\n\nMuseScore Studio と LilyPond は無料で8段の制限がなく、どちらも Sibelius の専用ファイルを直接開くことはできません。"
@@ -633,8 +625,28 @@
       "t": "Hacker News, 2022"
     },
     "alt:sibelius:app:musescore.rev.clip.alt": {
-      "h": "4b482646aba2",
-      "t": "MuseScore Studio で「Harbor Prelude Study」というピアノ楽譜。再生に合わせて青い線が最初の小節を進み、その後再生位置が開始位置に戻ります。"
+      "h": "f5674e63a97a",
+      "t": "MuseScore Studio で開いた、ト調の String Quartet の 4 段譜スコアです。青いプレイヘッドが小節を横切って進み、その後開始位置に戻ります。"
+    },
+    "cmp:sibelius:trial.gn[Sibelius First]": {
+      "h": "864defdae758",
+      "t": "無料版の Sibelius First を Mac で計測しました。MuseScore Studio は、Linux で別に行ったテストでの評価をそのまま保持しています。"
+    },
+    "cmp:sibelius:add[0].scope": {
+      "h": "2d40577dd474",
+      "t": "2026年12月27日 · Mac"
+    },
+    "cmp:sibelius:add[0].metric": {
+      "h": "7782b1eb3386",
+      "t": "Mac で 1,920 小節の楽譜を編集する"
+    },
+    "cmp:sibelius:add[0].summary": {
+      "h": "61b748941340",
+      "t": "MuseScore Studio は楽譜を 1.94 秒で開きましたが、Sibelius First は 10.01 秒でした。Sibelius First はこれを 2.52 秒で移調しましたが、MuseScore Studio は 25.92 秒でした。このテストでは Sibelius First が C、MuseScore Studio が D でした。"
+    },
+    "cmp:sibelius:add[0].method": {
+      "h": "21a437174394",
+      "t": "1台の M4 Mac で、無料版の Sibelius First 26.11 と MuseScore Studio 4.7.8 をテストしました。順番を入れ替えて計測しました。各作業は最後の目に見える変化まで計測し、完成した楽譜も確認しました。4段譜の当社の MusicXML 楽譜には 1,920 小節と 61,440 音があり、ほとんどの楽譜よりはるかに長いものでした。より短い曲では、差は通常小さくなります。Sibelius のフルエディションは計測していません。実際には MuseScore は 2.2 秒で音符を貼り付けました。Sibelius First は 5.5 分後も処理中だったため、そこで停止しました。貼り付けの代わりに、すべての音符にスタッカートを付けました。貼り付けはどちらの評価にも含まれておらず、その分 Sibelius First が有利になっています。"
     }
   }
 }

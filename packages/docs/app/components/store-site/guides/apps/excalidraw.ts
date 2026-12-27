@@ -99,17 +99,17 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Excalidraw is easier for a quick sketch with guests.** They can join by link and draw without an account.",
+            "**Guests can join by link and draw without an account.** Excalidraw says it encrypts shared sessions end to end.",
           ],
         },
         {
           text: [
-            "We haven’t checked whether guests can return later to edit the same drawing. Miro lists visitor editing from Starter up, and its paid workshop tools save you from keeping time and counting votes by hand.",
+            "Miro offers visitor editing from Starter up. Its paid workshop tools let you run a timer and collect votes.",
           ],
         },
         {
           text: [
-            "Excalidraw says shared sessions are encrypted end to end. We haven’t tried a shared session ourselves.",
+            "We haven’t tried a live session or checked whether guests can return later to keep editing.",
           ],
         },
         {
@@ -126,17 +126,17 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, for a simple Mermaid flowchart.** In this event plan, you can move and rename the step for booking the hall without redrawing the arrows.",
+            "**Excalidraw turns a simple Mermaid flowchart into editable shapes.** When we move the “Request access” box, the “No” arrow follows it.",
           ],
         },
         {
           text: [
-            "For a presentation, you can finish the diagram on the canvas. For a diagram that lives in a document, keep the Mermaid text as your master copy.",
+            "For a presentation, you can finish the diagram on the canvas. If your team keeps the diagram in a document, edit the Mermaid text there first.",
           ],
         },
         {
           text: [
-            "If you change the plan, update that text and convert it again, because canvas edits don’t flow back to the Mermaid source (changing a label in Excalidraw’s conversion library left ours unchanged).",
+            "Canvas edits don’t update the Mermaid source. When we changed a label in Excalidraw’s conversion library, the original text stayed the same.",
           ],
         },
       ],
@@ -162,7 +162,19 @@ export const excalidraw: AppGuide = {
         },
         {
           text: [
-            "For a final handoff, you can straighten the lines and choose a plain font. You can’t make one word bold inside a label, so give a deadline its own box if it needs to stand out.",
+            "Here the first question for a client is who should handle an outage. For a final handoff, you can straighten the lines and choose a plain font. You can’t make one word bold inside a label, so give a deadline its own box if it needs to stand out.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Excalidraw",
+              detail: "who answers a support ticket during an outage",
+              src: "/store-preview/samples/ticket-excalidraw.webp",
+              alt: "A support ticket goes to the on-call engineer during an outage and to the support queue otherwise. Both paths end with a reply to the customer.",
+              width: 1100,
+              height: 1100,
+            },
           ],
         },
       ],
@@ -178,11 +190,11 @@ export const excalidraw: AppGuide = {
     {
       kind: "story",
       id: "arrows-stay-attached",
-      heading: "How easy is it to rearrange a flowchart?",
+      heading: "Do arrows stay connected when you move a step?",
       blocks: [
         {
           text: [
-            "**Move a step in a flowchart without reconnecting the arrows.** Miro is a better fit if the team also needs to track the resulting tasks on the board.",
+            "Move the Triage box up and **both arrows follow it.** The links to File report and Ship fix stay intact. Miro is a better fit if the team also needs to track the resulting tasks on the board.",
           ],
         },
         {

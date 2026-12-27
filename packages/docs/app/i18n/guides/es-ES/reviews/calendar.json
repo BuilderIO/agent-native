@@ -105,8 +105,8 @@
       "t": "Cómo funcionan las aplicaciones de Google Calendar para el teléfono con los calendarios de Outlook y Apple"
     },
     "rev:calendar:story:bookings.heading": {
-      "h": "1618369f1183",
-      "t": "¿Puede sustituir los enlaces de reserva de pago sin salir de Google Calendar?"
+      "h": "16b2ce8d6e75",
+      "t": "¿Necesito un plan de pago para recibir reservas?"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -240,14 +240,6 @@
       "h": "f83d298e6751",
       "t": "Sin puntuación"
     },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "Preparamos una prueba con 5,000 eventos inventados para ambas aplicaciones, pero se detuvo en Google Calendar antes de que pudiéramos cronometrar el primer trabajo. Así que aún no tenemos tiempos para comparar."
-    },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
       "h": "bbe21f821464",
       "t": "Todavía no hay reseñas públicas."
@@ -265,8 +257,8 @@
       "t": "Sin puntuación"
     },
     "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "Preparamos una prueba con 5,000 eventos inventados para ambas aplicaciones, pero se detuvo en Google Calendar antes de que pudiéramos cronometrar el primer trabajo. Así que aún no tenemos tiempos para comparar."
+      "h": "e88512fa32cb",
+      "t": "Cronometramos Agent-Native Calendar y Thunderbird localmente. Todavía no hemos terminado una prueba independiente con Google Calendar."
     },
     "gr:reviews/calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
@@ -429,24 +421,24 @@
       "t": "**Los eventos periódicos no se importan desde archivos.** Rechazó los cuatro archivos .ics con eventos periódicos que probamos. Los calendarios de Outlook e iCloud se conectan solo como enlaces de uso compartido de solo lectura."
     },
     "rev:calendar:story:week-planning.heading": {
-      "h": "ee005b41733c",
-      "t": "¿Cómo gestiona la planificación semanal entre cuentas y compañeros?"
+      "h": "7393b60bec6a",
+      "t": "¿Cómo encuentro un horario que le venga bien a todo el mundo?"
     },
     "rev:calendar:story:week-planning.body": {
-      "h": "16a8d0f3367e",
-      "t": "**Combina superposiciones de varias cuentas, horarios de compañeros y búsqueda de huecos en una sola cuadrícula guiada por el teclado.** D, W y M cambian entre día, semana y mes, P muestra los calendarios de compañeros y ⌘K busca eventos.\n\nBuscar un nuevo horario examina los calendarios conectados cuando una reunión debe moverse. En esta semana inventada, el panel de solapamiento que sugiere 1 PM y 2 PM procede del mod opcional Conflict Preview, que no hemos probado en vivo."
+      "h": "a4de7ed5c398",
+      "t": "**Puedes ver los calendarios de tu equipo junto a todas tus cuentas conectadas.** Pulsa W para ver la semana y P para ver quién está ocupado. D y M cambian a las vistas de día y mes, y ⌘K busca eventos.\n\nPara reprogramar una reunión, Find a new time busca huecos en tus calendarios. El mod opcional Conflict Preview añade el panel de solapamientos que se muestra aquí. Sus sugerencias de 1 PM y 2 PM corresponden a una semana de ejemplo."
     },
     "rev:calendar:story:week-planning.img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Una semana sintética en Agent-Native Calendar que muestra la barra lateral con Scheduling, Meet with y My calendars, Find a new time en el panel del evento y el mod opcional Conflict Preview sugiriendo 1 PM y 2 PM para una reunión con solapamiento"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "a445b9346be5",
-      "t": "**Si basta una página de reserva básica, Google Calendar ya ofrece una gratuita a cada cuenta personal.** Pagas a Google por los extras: los planes de pago elegibles comprueban varios calendarios a la vez, envían recordatorios a invitados y aceptan pagos con Stripe."
+      "h": "8b704ea27938",
+      "t": "**Ambos calendarios ofrecen enlaces de reserva gratuitos.** Una cuenta personal de Google Calendar incluye una página de reservas. Los planes de pago elegibles también consultan varios calendarios a la vez, envían recordatorios a los invitados y aceptan pagos con Stripe."
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "57ff6859078b",
-      "t": "En el código de plantilla de código abierto de Agent-Native Calendar, los enlaces de reserva admiten "
+      "h": "f1db87b95ed8",
+      "t": "El código de Agent-Native Calendar incluye "
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
       "h": "e312089a6f07",
@@ -495,6 +487,10 @@
     "rev:calendar:slides[0].alt": {
       "h": "9756b198f78b",
       "t": "Vista semanal de Agent-Native Calendar con dos zonas horarias junto a tres eventos: Studio planning, Review new concepts y Design workshop"
+    },
+    "rev:calendar:perf": {
+      "h": "11bfc4a7edf4",
+      "t": "**Agent-Native Calendar importó 5,000 eventos en 1.2 segundos. Thunderbird tardó casi tres minutos.** Pasar por cinco meses también fue más rápido en Agent-Native Calendar. Thunderbird encontró cinco eventos un poco más rápido."
     }
   }
 }

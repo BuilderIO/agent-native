@@ -193,20 +193,20 @@
       "t": "**Importierte STEP-Baugruppen starten verriegelt miteinander.** Sie kommen ohne Skizzen oder Verknüpfungen an, verwende also Unlock Contents und füge Gelenke hinzu, wo Teile gleiten oder sich drehen sollen."
     },
     "rev:solidcraft:story:inspect-a-section.heading": {
-      "h": "ea11a31f849f",
-      "t": "Kann ich vor dem Drucken in ein Teil hineinschauen?"
+      "h": "0b2edb30ff4f",
+      "t": "Wie erkenne ich, ob ein Loch ganz hindurchgeht?"
     },
     "rev:solidcraft:story:inspect-a-section.b[0].t[0]": {
-      "h": "6f1abf922503",
-      "t": "**Ja, mit einer Schnittansicht können Sie einen Querschnitt des Teils prüfen.** Die Schraffuren auf dieser Lagerplatte zeigen, wo der Schnitt durch das feste Material verläuft."
+      "h": "dc3052de5789",
+      "t": "**Eine Schnittansicht schneidet durch das Teil.** Auf dieser Lagerplatte markieren die Streifen festes Material. Ein Loch, das nicht ganz durchgeht, hinterlässt am Boden einen Materialstreifen."
     },
     "rev:solidcraft:story:inspect-a-section.b[1].img[0].alt": {
       "h": "8606555ed4a1",
       "t": "Ein Schnitt durch eine Lagerplatte in SolidCraft mit diagonalen Linien über den Schnittflächen"
     },
     "rev:solidcraft:story:inspect-a-section.b[2].t[0]": {
-      "h": "66b9ce273cf1",
-      "t": "Prüfen Sie mit dem Schnitt, wie weit ein Loch reicht. Um festzustellen, ob eine Schraube passt, prüfen Sie auch den Durchmesser."
+      "h": "48fa75266948",
+      "t": "Die Tiefe ist für einen Bolzen nur die halbe Frage. Sein Durchmesser muss auch ins Loch passen."
     },
     "rev:solidcraft:story:build-with-ai.heading": {
       "h": "a11990b422ad",

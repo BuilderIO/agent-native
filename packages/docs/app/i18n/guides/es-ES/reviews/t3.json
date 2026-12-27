@@ -165,12 +165,12 @@
       "t": "¿Puede T3 Code dar a cada tarea su propia copia del proyecto?"
     },
     "rev:t3:story:copies.b[0].t[0]": {
-      "h": "22988d4b343c",
-      "t": "**Sí, pero tiene que pedirlo.** Conductor crea automáticamente una copia para cada tarea."
+      "h": "9f859d440d0a",
+      "t": "**Elige Nuevo árbol de trabajo para dar a una tarea su propia copia.** Conductor lo hace automáticamente."
     },
     "rev:t3:story:copies.b[1].t[0]": {
-      "h": "a14b874a6dee",
-      "t": "**T3 Code empieza en la copia que ya tienes**, así que dos agentes podrían modificar los mismos archivos. Antes de enviar la segunda tarea, elige New worktree debajo del cuadro de mensaje o configúralo como opción predeterminada para el proyecto."
+      "h": "22e858933566",
+      "t": "**La copia de trabajo actual comparte los archivos que ya estás editando.** Es la opción predeterminada, así que dos agentes pueden cambiar los mismos archivos. Cambia el ajuste bajo el cuadro de mensaje antes de empezar la segunda tarea, o pon Nuevo árbol de trabajo como predeterminado del proyecto."
     },
     "rev:t3:story:copies.b[2].img[0].alt": {
       "h": "78e54a997079",
@@ -213,8 +213,8 @@
       "t": "¿Puedes enviar una solicitud a varios modelos?"
     },
     "rev:t3:story:several-models.b[0].t[0]": {
-      "h": "5f410d0f28cf",
-      "t": "**Sí. En un proyecto Git, selecciona varios modelos con Mayús y clic en el selector de modelos de un hilo nuevo.** Cada modelo trabaja con la misma indicación en su propio hilo y su propia copia del proyecto, y tú comparas los resultados."
+      "h": "8dc809536d65",
+      "t": "**Cada modelo recibe el mismo prompt y una copia independiente del proyecto.** En un proyecto Git, crea un hilo y haz clic con Mayúsculas en varios modelos del selector. Sus respuestas llegan en hilos separados para que puedas compararlas."
     },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",

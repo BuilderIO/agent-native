@@ -169,16 +169,16 @@
       "t": "무료 버전으로 팀 회의를 진행할 수 있나요?"
     },
     "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
-      "h": "83b9128f09bd",
-      "t": "**게스트와 빠르게 스케치하기에는 Excalidraw가 더 편리합니다.** 계정 없이 링크로 참여해 그림을 그릴 수 있습니다."
+      "h": "981a4fd6258e",
+      "t": "**게스트는 링크로 참여해 계정 없이 그릴 수 있습니다.** Excalidraw는 공유 세션을 종단 간에 암호화한다고 말합니다."
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "04731179376e",
-      "t": "게스트가 나중에 돌아와 같은 그림을 편집할 수 있는지는 확인하지 못했습니다. Miro는 Starter 이상에서 방문자 편집을 제공하며, 유료 워크숍 도구를 사용하면 시간을 관리하고 투표수를 일일이 세지 않아도 됩니다."
+      "h": "f626bba9dd3f",
+      "t": "Miro는 Starter 요금제부터 방문자 편집을 제공합니다. 유료 워크숍 도구를 사용하면 타이머를 실행하고 투표를 수집할 수 있습니다."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "c18b1a3c581f",
-      "t": "Excalidraw는 공유 세션이 종단 간 암호화된다고 안내합니다. 공유 세션을 직접 사용해 보지는 않았습니다."
+      "h": "a281768e64d7",
+      "t": "라이브 세션을 시도해 보거나, 게스트가 나중에 돌아와 계속 편집할 수 있는지 확인하지는 않았습니다."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",
@@ -189,16 +189,16 @@
       "t": "작성한 계획을 편집 가능한 다이어그램으로 바꿀 수 있나요?"
     },
     "rev:excalidraw:story:typed-flowchart.b[0].t[0]": {
-      "h": "8cbdb6319cd6",
-      "t": "**네, 간단한 Mermaid 순서도라면 가능합니다.** 이 행사 계획에서는 화살표를 다시 그리지 않고도 장소 예약 단계를 옮기고 이름을 바꿀 수 있습니다."
+      "h": "9a26943baec5",
+      "t": "**Excalidraw는 간단한 Mermaid 순서도를 편집 가능한 도형으로 바꿉니다.** \"Request access\" 상자를 옮기면 \"No\" 화살표가 따라옵니다."
     },
     "rev:excalidraw:story:typed-flowchart.b[1].t[0]": {
-      "h": "483941231a8e",
-      "t": "발표용이라면 캔버스에서 다이어그램을 완성하세요. 문서에 넣을 다이어그램이라면 Mermaid 텍스트를 원본으로 보관하세요."
+      "h": "9f55d946fd0e",
+      "t": "발표용이라면 캔버스에서 다이어그램을 완성할 수 있습니다. 팀이 다이어그램을 문서에 보관한다면 먼저 거기서 Mermaid 텍스트를 편집하세요."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "a5328cdc6c9a",
-      "t": "계획을 바꾸면 해당 텍스트를 업데이트하고 다시 변환하세요. 캔버스 편집 내용이 Mermaid 소스로 되돌아가지 않기 때문입니다(Excalidraw 변환 라이브러리에서 레이블을 바꿔도 저희 소스는 그대로였습니다)."
+      "h": "3121853408aa",
+      "t": "캔버스에서 편집한 내용은 Mermaid 원본을 업데이트하지 않습니다. Excalidraw 변환 라이브러리에서 라벨을 바꿨을 때 원본 텍스트는 그대로였습니다."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -225,8 +225,8 @@
       "t": "**스케치를 공유하면 미완성 디자인에도 의견을 받을 수 있습니다.** Excalidraw 사용자 한 명은 이 모양이 “디자인이 설계도가 아니라 아직 거친 초안임을 분명하게 보여준다”고 말합니다."
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "610cc4a49669",
-      "t": "최종 전달용으로 선을 곧게 정리하고 기본 글꼴을 선택할 수 있습니다. 레이블 안의 단어 하나만 굵게 표시할 수는 없으므로, 마감일을 강조해야 한다면 별도의 상자에 넣으세요."
+      "h": "a63f1aed9e9d",
+      "t": "여기에서 고객을 위한 첫 질문은 장애를 누가 처리해야 하는가입니다. 최종 인계용으로는 선을 곧게 펴고 평범한 글꼴을 선택할 수 있습니다. 라벨 안에서 한 단어만 굵게 만들 수는 없으므로, 눈에 띄어야 하는 마감일은 전용 상자에 넣으세요."
     },
     "rev:excalidraw:story:customer-ready.credit[0]": {
       "h": "949b2bad4e06",
@@ -241,12 +241,12 @@
       "t": "."
     },
     "rev:excalidraw:story:arrows-stay-attached.heading": {
-      "h": "f9ed45c5650c",
-      "t": "순서도를 얼마나 쉽게 재배치할 수 있나요?"
+      "h": "d1d0ead5cbb1",
+      "t": "단계를 옮기면 화살표가 연결된 상태로 유지되나요?"
     },
     "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "aa62c1d75920",
-      "t": "**화살표를 다시 연결하지 않고 흐름도의 단계를 옮기세요.** 팀에서 보드에 관련 작업도 함께 관리해야 한다면 Miro가 더 적합합니다."
+      "h": "2ce3f5429059",
+      "t": "Triage 상자를 위로 옮기면 **화살표 두 개가 따라옵니다.** File report와 Ship fix로 가는 링크는 그대로입니다. 팀이 결과 작업을 보드에서 추적해야 한다면 Miro가 더 잘 맞습니다."
     },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
@@ -551,6 +551,14 @@
     "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
       "h": "b3c6bdc555c6",
       "t": "Triage 상자를 위로 끌고 온 뒤의 Excalidraw 3단계 버그 분류 플로차트, File report에서 Ship fix로 향하는 화살표가 여전히 연결되어 있습니다"
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].alt": {
+      "h": "f20b63e625cc",
+      "t": "지원 티켓은 장애 중에는 온콜 엔지니어에게, 그렇지 않을 때는 지원 큐로 갑니다. 두 경로 모두 고객에게 보내는 답변으로 끝납니다."
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].detail": {
+      "h": "16d0ce21dc24",
+      "t": "장애 중 지원 티켓에 누가 답하는가"
     }
   }
 }

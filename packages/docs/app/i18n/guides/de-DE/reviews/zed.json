@@ -173,12 +173,12 @@
       "t": "Cursor mit einer Agent-Liste links, einer Zusammenfassung der erledigten Arbeit und den geänderten Dateien rechts"
     },
     "rev:zed:story:agents.b[3].t[0]": {
-      "h": "817a2b793105",
-      "t": "Kündigen Sie noch nichts. **Ein Agent verhält sich in Zed möglicherweise anders als in seiner eigenen App.** Eine Person nutzte Codex in Zed, bevorzugte Claude aber in dessen eigener App."
+      "h": "317e50d62564",
+      "t": "**Ein Agent kann sich in Zed anders verhalten.** Eine Person nutzte Codex in Zed, zog aber Claude in dessen eigener App vor."
     },
     "rev:zed:story:agents.b[4].t[0]": {
-      "h": "98eac967a745",
-      "t": "Wir haben diese Agents nicht selbst verbunden. Probieren Sie daher zuerst Ihre üblichen Aufgaben aus."
+      "h": "d395d781d3ae",
+      "t": "Wir haben diese Agenten selbst nicht verbunden."
     },
     "rev:zed:story:agents.credit[0]": {
       "h": "949b2bad4e06",
@@ -217,8 +217,8 @@
       "t": "."
     },
     "rev:zed:story:changes.heading": {
-      "h": "2a222a935d60",
-      "t": "Eignet sich Zed zum Prüfen von Änderungen?"
+      "h": "86fff1f19199",
+      "t": "Wie einfach lassen sich Änderungen über mehrere Dateien hinweg prüfen?"
     },
     "rev:zed:story:changes.b[0].t[0]": {
       "h": "8763bd1442ca",
@@ -237,8 +237,8 @@
       "t": "Diese eine Seite kann anstrengend werden, wenn ein Agent viele Dateien ändert. Ein Entwickler fand die Arbeit damit mühsam, und ein anderer, der Zed mag, prüft Änderungen durch KI weiterhin lieber in VS Code."
     },
     "rev:zed:story:changes.b[3].t[0]": {
-      "h": "55180eaca210",
-      "t": "**Wenn das den größten Teil Ihres Arbeitstags ausmacht, probieren Sie eine umfangreiche Änderung in beiden aus, bevor Sie wechseln.**"
+      "h": "5d46661e18a4",
+      "t": "**Zed hält die gesamte Prüfung zusammen.** Bei VS Code konzentrieren Sie sich jeweils auf eine Datei."
     },
     "rev:zed:story:changes.credit[0]": {
       "h": "949b2bad4e06",
@@ -305,8 +305,8 @@
       "t": "CC BY 3.0 US"
     },
     "rev:zed:story:conflicts.heading": {
-      "h": "5822980c6c8b",
-      "t": "Reicht Zed für Merge-Konflikte?"
+      "h": "4c43a47351c2",
+      "t": "Kann ich zwei Versionen einer widersprüchlichen Zeile kombinieren?"
     },
     "rev:zed:story:conflicts.b[0].t[0]": {
       "h": "4dd1d2cc0641",

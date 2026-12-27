@@ -153,8 +153,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:audacity:compat.table.row[0].c[0]": {
-      "h": "795a3c694927",
-      "t": "Exporter les pistes en fichiers audio"
+      "h": "1229dbd0e5c8",
+      "t": "Aucun import de session indiqué"
     },
     "rev:audacity:compat.table.row[0].c[1]": {
       "h": "c1a19f335808",
@@ -190,7 +190,7 @@
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
       "h": "7394e107a6a3",
-      "t": "La fenêtre de réduction du bruit dans Audacity, avec un bouton pour reconnaître le bruit et des curseurs pour régler la quantité à supprimer"
+      "t": "La fenêtre Réduction du bruit dans Audacity, avec un bouton pour apprendre le bruit et des curseurs pour régler la quantité à retirer"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -213,20 +213,20 @@
       "t": "Peut-on mixer une voix et de la musique dans Audacity ?"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "fcea55285095",
-      "t": "**Oui, avec une piste pour la voix et une pour chaque morceau de musique.** Dans l’épisode illustré sous « How does Audacity feel next to Adobe Audition? », le narrateur, le thème, la musique de fond et la musique de clôture ont chacun une couleur."
+      "h": "4fb50cf8d305",
+      "t": "Notre podcast compte quatre pistes codées par couleur. Le narrateur, le thème d’ouverture, la musique de fond et la musique de clôture ont chacun leur propre contrôle de volume."
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
       "h": "0cd1f8e9545e",
       "t": "**Vous pouvez baisser la musique directement sur le clip pendant la voix**, puis remonter le volume quand la personne cesse de parler."
     },
     "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "c28cbebe6481",
-      "t": "**Il n’y a pas de fenêtre de console**, donc vous réglez le volume et les effets une piste à la fois. C’est très bien pour une interview. Pour une émission avec vingt pistes, Audition est plus facile à gérer."
+      "h": "a0836f6477b9",
+      "t": "Il n’y a pas de fenêtre de mixage : vous réglez le volume et les effets piste par piste. C’est acceptable pour une interview. Pour une émission de vingt pistes, Audition est plus facile à gérer."
     },
     "rev:audacity:story:beep.heading": {
-      "h": "a9b88a627273",
-      "t": "Pouvez-vous supprimer un bip sans couper les mots autour ?"
+      "h": "006c1ef7bb7c",
+      "t": "Pouvez-vous retirer un bip qui chevauche la voix ?"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
       "h": "09823281cf50",
@@ -460,29 +460,13 @@
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
-    "rev:audacity:slides[1].alt": {
-      "h": "a83f4a770119",
-      "t": "Noise Reduction en cours dans Audacity 4.0.2 sur un audio de banc synthétique avec une sélection de profil uniquement du bruit."
-    },
-    "rev:audacity:slides[1].caption": {
-      "h": "85bbe9e64092",
-      "t": "Audio de banc synthétique. Pauses rognées ; lecture plus rapide que le temps réel."
-    },
-    "rev:audacity:slides[1].clip.alt": {
-      "h": "a83f4a770119",
-      "t": "Noise Reduction en cours dans Audacity 4.0.2 sur un audio de banc synthétique avec une sélection de profil uniquement du bruit."
-    },
-    "rev:audacity:slides[1].clip.caption": {
-      "h": "85bbe9e64092",
-      "t": "Audio de banc synthétique. Pauses rognées ; lecture plus rapide que le temps réel."
-    },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",
       "t": "Pouvez-vous bipper un mot dans Audacity ?"
     },
     "rev:audacity:story:bleep-word.b[0].t[0]": {
-      "h": "868e38403740",
-      "t": "**Oui. Sélectionnez le mot, puis choisissez Generate > Tone.** La tonalité remplit exactement la partie que vous avez sélectionnée, donc le reste de la phrase reste à sa place."
+      "h": "451a5079b4af",
+      "t": "Sélectionnez le mot et choisissez Generate > Tone. **Le bip remplace le mot sans décaler le reste de la phrase.**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
       "h": "c85c0c86a36e",

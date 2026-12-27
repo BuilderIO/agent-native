@@ -132,7 +132,7 @@ export const drawdb: AppGuide = {
     {
       kind: "story",
       id: "type-or-click",
-      heading: "Is drawDB easier to use with a mouse or with code?",
+      heading: "Can I build a diagram by typing the table definitions?",
       blocks: [
         {
           text: [
@@ -159,7 +159,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**SQL imports can drop views with no warning.** The tables can come through while the view, a saved query, is missing (as happened with our PostgreSQL file; a SQLite user reported the same problem).",
+            "**SQL imports can drop views with no warning.** Our PostgreSQL file brought in the tables but lost a view, a saved query that uses them. A SQLite user reported the same problem.",
           ],
         },
         {
@@ -187,12 +187,12 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Even an import that opens can lose a column’s default value.** An empty-string default can be lost while a text default survives.",
+            "**drawDB can drop an empty-string default on import.** In our sample books table, the Default field for the note column came back blank. A default containing text survived.",
           ],
         },
         {
           text: [
-            "Keep the original DBML beside the imported diagram. Compare the defaults before generating SQL.",
+            "A blank field looks harmless, but the distinction matters. An empty string gives new rows a value for that column even when you omit it.",
           ],
         },
         {

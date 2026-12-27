@@ -177,12 +177,12 @@ export const cadcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Select the circle to read its diameter.** Properties shows both the radius and the diameter.",
+            "Select the circle and open Properties to see its radius and diameter.",
           ],
         },
         {
           text: [
-            "On a separate two-vent plate, the left hole measured 98 drawing units. That means 98 mm only if the drawing uses millimeters.",
+            "The left hole on our two-vent plate measured 98 units across. **That’s 98 mm only if the drawing uses millimeters.**",
           ],
         },
       ],

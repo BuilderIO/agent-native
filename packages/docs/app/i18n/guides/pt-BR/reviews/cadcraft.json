@@ -233,12 +233,12 @@
       "t": "Como verifico o tamanho de um furo sem indicação?"
     },
     "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
-      "h": "e6f268ec7c28",
-      "t": "**Selecione o círculo para ler seu diâmetro.** Propriedades mostra o raio e o diâmetro."
+      "h": "dd74acb0f387",
+      "t": "Selecione o círculo e abra Properties para ver seu raio e diâmetro."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a6c2228c0abf",
-      "t": "Em uma placa separada com duas aberturas de ventilação, o furo esquerdo mediu 98 unidades de desenho. Isso significa 98 mm apenas se o desenho usar milímetros."
+      "h": "da2184807814",
+      "t": "O furo esquerdo da nossa placa de duas aberturas mediu 98 unidades de largura. **Isso só é 98 mm se o desenho usar milímetros.**"
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",

@@ -253,12 +253,12 @@
       "t": "."
     },
     "rev:onlyoffice:story:writing-together.heading": {
-      "h": "32bb8d84b770",
-      "t": "Uma equipe pode escrever em conjunto?"
+      "h": "de581f67176e",
+      "t": "Podemos editar o mesmo rascunho ao mesmo tempo?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "322852574aa8",
-      "t": "**Sim, se sua equipe tem um lugar compartilhado para documentos.** O ONLYOFFICE descreve edição ao vivo ou troca de mudanças ao salvar por meio de sua nuvem, Nextcloud, Dropbox ou seu próprio servidor.\n\nUm usuário elogiou um ano de edição em equipe, enquanto uma atualização de 2023 quebrou a conexão com o servidor de arquivos de outra equipe. Não experimentamos coautoria por conta própria."
+      "h": "e380d3ed9fe6",
+      "t": "Segundo a ONLYOFFICE, **você pode editar junto ao vivo ou compartilhar as alterações toda vez que salvar.** As duas opções precisam de armazenamento compartilhado pelo cloud dela, Nextcloud, Dropbox ou seu próprio servidor.\n\nUm usuário elogiou um ano de edição em equipe, enquanto uma atualização de 2023 quebrou a conexão de outro time com o servidor de arquivos. Não testamos a coautoria por conta própria."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "Ele dá conta de uma tese ou de um relatório longo?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "ef7443a5c294",
-      "t": "**Uma substituição em todo o livro e uma lista de conteúdo atualizada saíram certas.** Em um PDF de orçamento, algum texto se moveu dentro das páginas.\n\nO ONLYOFFICE lista notas de rodapé, equações, um painel de Títulos e plugins para Zotero e Mendeley. Uma pessoa teve dificuldade para estilizar palavras individuais.\n\nSe você prefere uma bibliografia integrada, o LibreOffice Writer inclui uma. Uma pessoa escreveu uma dissertação nele."
+      "h": "85a8bf1cc585",
+      "t": "**Conseguimos substituir texto em um livro inteiro e atualizar o sumário corretamente.** Em um PDF de orçamento, parte do texto se deslocou dentro das páginas.\n\nA ONLYOFFICE lista notas de rodapé, equações, um painel de Títulos e plugins para Zotero e Mendeley. Uma pessoa teve dificuldade para estilizar palavras individuais.\n\nSe você prefere uma bibliografia integrada, o LibreOffice Writer tem uma. Uma pessoa escreveu uma dissertação nele."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",

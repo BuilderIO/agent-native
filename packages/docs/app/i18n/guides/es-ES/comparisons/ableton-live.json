@@ -157,8 +157,8 @@
       "t": "**El tempo no está fijado.** La documentación de openDAW explica cómo automatizar el tempo para acelerar un estribillo o ralentizar un final."
     },
     "alt:ableton-live:app:opendaw.rev.bad[0]": {
-      "h": "9084d9868368",
-      "t": "**Tus canciones no pasan de una edición a otra.** El sitio web y la edición que instalas con Get guardan copias separadas. Puedes guardar una canción como paquete .odb, aunque no hemos comprobado si se abre con sus sonidos en otro Mac."
+      "h": "7cefab597573",
+      "t": "**El sitio web y la edición que instalas con Get mantienen bibliotecas separadas.** Para mover un proyecto entre Mac, guarda un paquete .odb. En el sitio web, las 16 pistas de audio se reprodujeron en un segundo Mac. No hemos probado mover un paquete entre ediciones."
     },
     "alt:ableton-live:app:opendaw.rev.bad[1]": {
       "h": "6ca4a262b68d",
@@ -237,8 +237,8 @@
       "t": "Cuatro partes en colores distintos en el editor de notas de Helio, con A Dorian y A Ionian nombradas arriba"
     },
     "alt:ableton-live:app:helio.slides[1].alt": {
-      "h": "4f7715c9f204",
-      "t": "La página de Versiones de Helio, con una lista de pistas cambiadas a la izquierda y el inicio del proyecto a la derecha"
+      "h": "af176c75635a",
+      "t": "Página de Versiones de Helio, con un árbol de Revisiones donde Base arrangement se ramifica en Alternate ending y Strings variation se sitúa por encima de Project start"
     },
     "alt:ableton-live:app:helio.rev.intro": {
       "h": "560103aace4e",

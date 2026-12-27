@@ -177,8 +177,8 @@
       "t": "Ihr Typora-Design bleibt zurück. Wählen Sie stattdessen ein MarkText-Design."
     },
     "rev:marktext:story:tables-in-marktext.heading": {
-      "h": "6899ec95c730",
-      "t": "Kann MarkText Tabellen ohne die Zeichen bearbeiten?"
+      "h": "436d7c29a170",
+      "t": "Kann ich eine Tabelle bearbeiten, ohne Markdown zu tippen?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
       "h": "43af9f52d113",
@@ -229,8 +229,8 @@
       "t": "Der Wunsch nach Seitenzahlen"
     },
     "rev:marktext:story:files-in-marktext.heading": {
-      "h": "135712e382e9",
-      "t": "Sind meine Dateien in MarkText sicher?"
+      "h": "a9fde1774948",
+      "t": "Kann ich nicht gespeicherte Bearbeitungen verlieren, wenn ich MarkText schließe?"
     },
     "rev:marktext:story:files-in-marktext.body": {
       "h": "673f14d59a15",

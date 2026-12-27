@@ -51,7 +51,7 @@ export const effectcraft: AppGuide = {
           app: "Published After Effects projects (.aep)",
           cells: [
             { status: "partial", text: "13 of 16 matched on opening" },
-            "All 16 opened. Three differed in nested composition settings, preview resolution or composition size and duration. These small files had no external footage.",
+            "All 16 projects opened, but none used external footage. Three had different settings for nested compositions, preview resolution or the size and duration of the composition.",
           ],
         },
         {
@@ -176,11 +176,11 @@ export const effectcraft: AppGuide = {
     {
       kind: "story",
       id: "easing",
-      heading: "How much control do you get over movement?",
+      heading: "Can I control how a title speeds up and slows down?",
       blocks: [
         {
           text: [
-            "**You get much of what you’d reach for in After Effects.** You time each layer with keyframes, then shape its speed in a Graph Editor below the picture.",
+            "As in After Effects, keyframes set the timing for each layer. **The Graph Editor lets you shape the speed between keyframes.**",
           ],
         },
         {
@@ -190,7 +190,7 @@ export const effectcraft: AppGuide = {
         },
         {
           text: [
-            "**If you don’t want to touch a graph, Easy Ease softens the start and end for you.** There’s also ",
+            "Easy Ease softens the start and end without making you edit the curve. There’s also ",
             {
               text: "motion blur and expressions such as wiggle",
               href: "https://github.com/storytold/effectcraft/blob/main/README.md",
@@ -252,7 +252,7 @@ export const effectcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes.** Put the title above your clip in the timeline, and it shows on top of the video.",
+            "**A title on a layer above your clip appears over the video.**",
           ],
         },
         {

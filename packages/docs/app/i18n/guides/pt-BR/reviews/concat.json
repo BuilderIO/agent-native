@@ -293,8 +293,8 @@
       "t": "Dá muito trabalho corrigir as legendas automáticas?"
     },
     "rev:concat:story:correct-captions.body": {
-      "h": "2f7d61dc17ad",
-      "t": "**Não muito, se o Concat errar a mesma palavra em todos os casos.** Substituir tudo corrige cada ocorrência de uma vez.\n\nVocê também pode aumentar o tamanho ou colocar uma faixa escura atrás das legendas. Aplique o estilo no painel Text, porque criar um novo estilo no painel de geração de legendas não altera as legendas que você já tem."
+      "h": "9dd2d9158167",
+      "t": "**Replace all corrige um erro repetido em uma única passada.** Se o Concat errar a grafia de um nome ao longo do vídeo, você só precisa corrigi-lo uma vez.\n\nVocê também pode aumentá-las ou colocar uma faixa escura atrás delas. Estilize-as no painel Text, porque um novo estilo no painel de geração de legendas não muda legendas que você já tem."
     },
     "rev:concat:story:correct-captions.img[0].alt": {
       "h": "25ab5a0ec1f0",
@@ -313,8 +313,8 @@
       "t": "O que acontece com a edição quando você altera a velocidade de um clipe?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "85805b9b6d5c",
-      "t": "**As legendas podem acompanhar mudanças de velocidade, embora não tenhamos conferido o ritmo de ouvido.** Mudar a velocidade de uma narração deslocou suas legendas junto com o áudio na nossa edição.\n\n**Espere fechar lacunas por conta própria.** Encurtar um clipe pode deixar uma lacuna vazia antes do próximo, então você pode precisar arrastá-lo até o lugar."
+      "h": "ba1d90d53939",
+      "t": "Quando mudamos a velocidade de uma narração, suas legendas se moveram com o áudio na linha do tempo. Não conferimos a duração de ouvido.\n\n**Acelerar um clipe pode deixar um espaço antes do próximo.** Talvez você precise arrastar o clipe seguinte de volta ao seu lugar."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",

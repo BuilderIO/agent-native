@@ -293,8 +293,8 @@
       "t": "Combien de travail faut-il pour corriger les sous-titres automatiques ?"
     },
     "rev:concat:story:correct-captions.body": {
-      "h": "2f7d61dc17ad",
-      "t": "**Pas grand-chose si Concat se trompe sur le même mot partout.** Remplacer tout corrige toutes les occurrences d’un coup.\n\nVous pouvez aussi agrandir le texte ou ajouter une bande sombre derrière. Modifiez son style dans le panneau Text, car un nouveau style dans le panneau de génération des sous-titres ne change pas ceux que vous avez déjà."
+      "h": "9dd2d9158167",
+      "t": "**Replace all corrige une erreur répétée en un seul passage.** Si Concat orthographie mal un nom dans toute la vidéo, vous n’avez à le corriger qu’une fois.\n\nVous pouvez aussi les agrandir ou placer une bande sombre derrière. Mettez-les en forme dans le panneau Text, car un nouveau style dans le panneau de génération de sous-titres ne modifie pas les sous-titres existants."
     },
     "rev:concat:story:correct-captions.img[0].alt": {
       "h": "25ab5a0ec1f0",
@@ -313,8 +313,8 @@
       "t": "Que devient votre montage quand vous modifiez la vitesse d’un clip ?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "85805b9b6d5c",
-      "t": "**Les légendes peuvent suivre les changements de vitesse, même si nous n'avons pas vérifié le timing à l'oreille.** Changer la vitesse d'une voix off a décalé ses légendes avec l'audio dans notre montage.\n\n**Attendez-vous à fermer les trous vous-même.** Raccourcir un clip peut laisser un trou vide avant le suivant, vous devrez donc peut-être le glisser en place."
+      "h": "ba1d90d53939",
+      "t": "Lorsque nous avons changé la vitesse d’une voix off, ses sous-titres se sont déplacés avec l’audio sur la timeline. Nous n’avons pas vérifié le timing à l’oreille.\n\n**Accélérer un clip peut laisser un vide avant le suivant.** Vous devrez peut-être ramener le clip suivant à sa place en le glissant."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",

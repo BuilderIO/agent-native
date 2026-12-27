@@ -173,16 +173,16 @@
       "t": "에이전트가 슬라이드를 확인하는 방법"
     },
     "rev:openslide:story:speaker-notes.heading": {
-      "h": "4d5f3afd5ace",
-      "t": "발표할 때는 얼마나 잘 작동하나요?"
+      "h": "0a84b1c43d1e",
+      "t": "말씀 포인트는 슬라이드에 올리지 않고 그대로 둘 수 있나요?"
     },
     "rev:openslide:story:speaker-notes.b[0].t[0]": {
-      "h": "80da4d823559",
-      "t": "**발표자 노트를 사용하면 슬라이드를 복잡하게 만들지 않고도 내용을 설명할 수 있습니다.** 나중에 프레젠테이션을 공유할 예정이라면 날짜 같은 주요 정보는 슬라이드에 적어 두세요. 그래야 다른 사람이 발표자 없이도 확인할 수 있습니다."
+      "h": "6c2fef0cdd41",
+      "t": "**발표자 뷰에서는 말씀 메모를 슬라이드에 올리지 않고 읽을 수 있습니다.** 나중에 덱을 공유할 경우, 날짜 같은 핵심 정보는 슬라이드에 두어 청중이 발표자 없이도 찾을 수 있게 하세요."
     },
     "rev:openslide:story:speaker-notes.b[1].t[0]": {
-      "h": "a709fcc298b7",
-      "t": "화상 통화 전에 리허설하세요. 한 발표자는 전체 화면을 나가면 발표가 끝났다고 했으며, 창 모드에서 발표자 모드를 사용하라고 제안했습니다."
+      "h": "df7de34b7461",
+      "t": "한 발표자는 전체 화면을 종료하면 발표가 끝난다고 보고했습니다. 영상 통화용으로는 발표자 모드를 창에서 여는 방안을 제안했습니다."
     },
     "rev:openslide:story:speaker-notes.credit[0]": {
       "h": "9dcdafe8fa18",
@@ -209,8 +209,8 @@
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "rev:openslide:story:share-the-deck.heading": {
-      "h": "76e6e0579cc3",
-      "t": "고객에게 어떤 파일을 보낼 수 있나요?"
+      "h": "ad0d45fdb6ed",
+      "t": "내보낸 뒤에는 고객이 무엇을 보고 편집할 수 있나요?"
     },
     "rev:openslide:story:share-the-deck.b[0].t[0]": {
       "h": "9590f466e7f8",

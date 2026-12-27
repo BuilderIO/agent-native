@@ -229,8 +229,8 @@
       "t": "**Pas un projet sur lequel vous devez continuer à travailler.** FilmCraft ne peut pas ouvrir un projet Premiere, et aucune des timelines exportées depuis Premiere ne s’est ouverte correctement."
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
-      "h": "e383a0cdefd4",
-      "t": "Vous obtenez les coupes sans les images, et indiquer à FilmCraft où trouver les rushes ne les a pas ramenées chez nous. Dans celui-ci, le clip se lit à gauche, mais le montage ne peut pas l'utiliser."
+      "h": "7904b2d3b615",
+      "t": "Les coupes sont arrivées sans les images. Relier les séquences n’a pas ramené les images à la timeline."
     },
     "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
       "h": "91628e684a9d",
@@ -301,8 +301,8 @@
       "t": "FilmCraft peut-il étalonner un plan sans plug-ins ?"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "b30fa71568b1",
-      "t": "**Oui, pour une correction de base.** Les oscilloscopes sont à côté du plan, comme dans Premiere, ce qui vous permet de surveiller les hautes lumières pendant que vous réglez l’image.\n\nDes roues distinctes permettent de régler les ombres, les tons moyens et les hautes lumières, mais nous n’avons examiné que les oscilloscopes.\n\n**Un rendu qui dépend d’un plug-in OpenFX doit être recréé**, car FilmCraft ne peut pas en charger."
+      "h": "d71dac8fdcc0",
+      "t": "Comme dans Premiere, les scopes sont placés à côté du plan pour surveiller les hautes lumières pendant que vous réglez l’image.\n\nIl existe des roues distinctes pour les ombres, les demi-teintes et les hautes lumières, mais nous n’avons regardé que les scopes.\n\n**Un rendu qui dépend d’un plugin OpenFX doit être reconstruit**, car FilmCraft ne peut pas en charger."
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -349,12 +349,12 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "rev:filmcraft:story:audio.heading": {
-      "h": "6c18a3bb4008",
-      "t": "FilmCraft a-t-il une vraie table de mixage audio ?"
+      "h": "75675e029b4b",
+      "t": "Puis-je baisser la musique dès que quelqu’un commence à parler ?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "837467ffa830",
-      "t": "**Oui, et cela vous semblera familier depuis Premiere.** Vous pouvez baisser la musique sous une voix pendant la lecture, puis corriger les mouvements du fader sur la timeline. Nous n’avons pas enregistré de mixage nous-mêmes.\n\n**Les plug-ins audio restent en arrière.** FilmCraft ne peut pas charger de VST3 ni d’Audio Units, si bien qu’un mixage qui en dépend doit être reconstruit."
+      "h": "6750526c4ff5",
+      "t": "Comme dans Premiere, **vous pouvez baisser la musique pendant la lecture et modifier les mouvements du fader sur la timeline.** Nous n’avons pas enregistré de mix nous-mêmes.\n\n**Les plugins audio restent de côté.** FilmCraft ne peut pas charger de VST3 ni d’Audio Units : un mix qui en dépend doit donc être reconstruit."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",

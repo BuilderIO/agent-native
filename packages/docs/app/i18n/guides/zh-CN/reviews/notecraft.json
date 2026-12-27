@@ -169,8 +169,8 @@
       "t": "导入时不会保留受密码保护的分区或原始页面日期。"
     },
     "rev:notecraft:compat.table.row[2].c[0]": {
-      "h": "66d2c65a4ede",
-      "t": "未找到"
+      "h": "3397774f9fef",
+      "t": "未找到导回方法"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
       "h": "d408b98b1a86",
@@ -213,8 +213,8 @@
       "t": "关于手掌和笔按钮问题的报告"
     },
     "rev:notecraft:story:searching-in-notecraft.heading": {
-      "h": "cb2d07518861",
-      "t": "NoteCraft 能帮我再次找到笔记吗？"
+      "h": "43fed2711ea2",
+      "t": "我能跨页面搜索，又不丢掉当前所在位置吗？"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
       "h": "ea046034c364",

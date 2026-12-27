@@ -173,16 +173,16 @@
       "t": "Cómo comprueban los agentes sus diapositivas"
     },
     "rev:openslide:story:speaker-notes.heading": {
-      "h": "4d5f3afd5ace",
-      "t": "¿Qué tal funciona para hacer presentaciones?"
+      "h": "0a84b1c43d1e",
+      "t": "¿Puedo mantener mis notas fuera de las diapositivas?"
     },
     "rev:openslide:story:speaker-notes.b[0].t[0]": {
-      "h": "80da4d823559",
-      "t": "**Las notas del presentador le permiten explicar una diapositiva sin recargarla.** Si más adelante va a compartir la presentación, incluya en la diapositiva los datos clave, como las fechas, para que los lectores puedan consultarlos sin usted."
+      "h": "6c2fef0cdd41",
+      "t": "**La vista del presentador te permite leer las notas del orador sin ponerlas en la diapositiva.** Si luego compartes la presentación, deja en la diapositiva datos esenciales como las fechas para que los lectores puedan encontrarlos sin ti."
     },
     "rev:openslide:story:speaker-notes.b[1].t[0]": {
-      "h": "a709fcc298b7",
-      "t": "Ensaye antes de una videollamada. Una persona que hizo una presentación indicó que salir del modo de pantalla completa terminó la charla y recomendó usar el modo de presentación en una ventana."
+      "h": "df7de34b7461",
+      "t": "Un presentador contó que salir de la pantalla completa puso fin a la charla. Sugerió abrir el modo del presentador en una ventana para las videollamadas."
     },
     "rev:openslide:story:speaker-notes.credit[0]": {
       "h": "9dcdafe8fa18",
@@ -209,8 +209,8 @@
       "t": "Archivo Carol M. Highsmith, Biblioteca del Congreso"
     },
     "rev:openslide:story:share-the-deck.heading": {
-      "h": "76e6e0579cc3",
-      "t": "¿Qué puedo enviar a un cliente?"
+      "h": "ad0d45fdb6ed",
+      "t": "¿Qué puede ver o editar un cliente después de la exportación?"
     },
     "rev:openslide:story:share-the-deck.b[0].t[0]": {
       "h": "9590f466e7f8",

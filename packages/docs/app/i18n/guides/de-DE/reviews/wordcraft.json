@@ -245,12 +245,12 @@
       "t": "Ein Bericht eines Reviewers mit Kommentaren, die den Text abdecken"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "Kann ich mich auf die Seitenzahlen verlassen?"
+      "h": "ec85b025df44",
+      "t": "Bleibt eine Tabelle auf derselben Seite wie in Word?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**Suchen Sie eine Tabelle über ihren Titel, wenn eine Kollegin oder ein Kollege Sie auf eine Seite verweist.** Auch wenn die Seitenzahl stimmt, kann eine Tabelle auf die nächste Seite rutschen."
+      "h": "4fed5c9ee31d",
+      "t": "**Eine Tabelle kann auf die nächste Seite wandern, selbst wenn die Seitenzahl stimmt.** Wenn dich ein Kollege in Word auf eine Seite verweist, ist der Tabellentitel ein besserer Anhaltspunkt."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
@@ -265,8 +265,8 @@
       "t": "Du kannst Zellen zusammenführen, Zeilen sortieren und Überschriften wiederholen. Nutzer meldeten **verschobene Spaltenbreiten und Schwierigkeiten beim Ändern von Tabellenstilen**.\n\nEin breites Foto kann über zwei Textspalten sitzen. WordCraft führt Textumbruch um Bilder auf, kann ein Word-Diagramm aber nur anzeigen, nicht bearbeiten."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "d429b1d7cb0b",
-      "t": "Eine Tabelle mit Reisedaten in WordCraft, darüber die geöffneten Tabellenwerkzeuge."
+      "h": "2fe90dec664f",
+      "t": "Erweitern der Zielspalte in einem Zugfahrplan in WordCraft"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
       "h": "3d804dca5c21",

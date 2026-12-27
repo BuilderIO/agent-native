@@ -157,12 +157,12 @@
       "t": "**重新连接账户并再次设置定时任务**；Agent-Native 版本会关闭定时任务和聊天应用。"
     },
     "rev:openclaw:story:research.heading": {
-      "h": "6ff2876045f4",
-      "t": "OpenClaw 能帮你研究问题吗？"
+      "h": "587f38c777dc",
+      "t": "OpenClaw 能比较旅行费用并跟踪票价吗？"
     },
     "rev:openclaw:story:research.b[0].t[0]": {
-      "h": "7e50f3d6be22",
-      "t": "**它可以收集信息，但 Manus 更适合展示这些信息。**OpenClaw 的文档中有一个示例：比较去两个城市旅行的费用，然后跟踪票价。"
+      "h": "fe42f41bdb92",
+      "t": "**OpenClaw 比较完两趟行程后，还能继续盯着票价。**它的文档展示了 Victoria 与 Vancouver 的费用比较，紧接着是降价提醒。"
     },
     "rev:openclaw:story:research.b[1].t[0]": {
       "h": "56a8fd8ab9f3",
@@ -293,8 +293,8 @@
       "t": "。"
     },
     "rev:openclaw:story:skills.heading": {
-      "h": "1c3e36c16894",
-      "t": "可以教 OpenClaw 新东西吗？"
+      "h": "76910e9367d4",
+      "t": "我能在 OpenClaw 里复用 Manus 技能吗？"
     },
     "rev:openclaw:story:skills.b[0].t[0]": {
       "h": "3963bc248715",

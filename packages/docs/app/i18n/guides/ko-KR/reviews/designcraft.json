@@ -157,12 +157,12 @@
       "t": "이미지 폴더를 선택하자 사라졌던 이미지가 복구됐지만, DesignCraft가 이미지 파일을 문서에 포함했습니다. EPS 이미지는 여전히 표시되지 않았습니다."
     },
     "rev:designcraft:story:missing-text.heading": {
-      "h": "aba7af3fdb4b",
-      "t": "DesignCraft는 긴 기사를 얼마나 잘 다루나요?"
+      "h": "3a30a1b7efc0",
+      "t": "그림을 옮기면 텍스트가 줄 바꿈되나요?"
     },
     "rev:designcraft:story:missing-text.b[0].t[0]": {
-      "h": "4d2c90fefd4a",
-      "t": "**기사 레이아웃을 완성한 뒤에도 사진을 옮길 수 있습니다.** 그림 한쪽의 열이 좁아지고 사진이 있던 자리를 채우는 모습을 확인해 보세요."
+      "h": "4ef76f12a95b",
+      "t": "**그림을 옮기면 열이 다시 흐릅니다.** 선이 그쪽으로 이동한 쪽에서는 짧아지고, 비워진 자리에서는 빈 공간을 채웁니다."
     },
     "rev:designcraft:story:missing-text.b[1].t[0]": {
       "h": "84f6295b13d9",
@@ -181,8 +181,8 @@
       "t": "오래된 InDesign 레이아웃을 다시 사용할 수 있나요?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "e6396b78187c",
-      "t": "**가져온 .indd 파일은 텍스트를 잃었습니다.** DesignCraft의 별도 가져오기 도구는 시도한 네 개를 모두 열었지만, 모든 파일에서 텍스트가 누락됐습니다."
+      "h": "deb83454920a",
+      "t": "DesignCraft의 별도 가져오기 도구는 시도한 .indd 파일 네 개를 모두 열었습니다. **모든 파일에서 텍스트가 사라졌습니다.**"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -193,8 +193,8 @@
       "t": "DesignCraft는 경고 없이 미주를 제거하기도 하며, .indd로 다시 저장할 수 없습니다."
     },
     "rev:designcraft:story:styles.heading": {
-      "h": "b92c736705f9",
-      "t": "레이아웃 스타일을 바꾸기는 얼마나 쉬운가요?"
+      "h": "aba0aba645bb",
+      "t": "뉴스레터의 제목을 한 번에 모두 바꿀 수 있나요?"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
       "h": "9d5b1fd76de7",

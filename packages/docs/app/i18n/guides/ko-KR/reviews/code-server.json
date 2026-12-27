@@ -153,8 +153,8 @@
       "t": "두 편집기 모두 프로젝트 파일을 변환하지 않고 같은 로컬 폴더와 Git 저장소를 엽니다."
     },
     "rev:code-server:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "안내는 있지만 테스트하지 않음"
+      "h": "5cbea556ec71",
+      "t": "복사한 설정이 작동함"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
       "h": "97f79bbef548",
@@ -173,12 +173,12 @@
       "t": "VS Code 확장 프로그램은 VS Code (OSS)에서 작동하나요?"
     },
     "rev:code-server:story:extensions.b[0].t[0]": {
-      "h": "83cfc721428b",
-      "t": "**이 점이 VS Code를 계속 사용할 가능성이 가장 큰 이유입니다.** VS Code (OSS)는 Microsoft Marketplace와 별도의 카탈로그인 Open VSX에서 확장 프로그램을 가져옵니다. GitLens, Prettier, ESLint를 비롯해 인기 확장 프로그램이 많이 등록되어 있습니다."
+      "h": "0193ce8d5f95",
+      "t": "**가장 많이 설치된 VS Code 확장 50개 중 36개를 Open VSX에서 찾았습니다.** VS Code (OSS)가 사용하는 카탈로그입니다. GitLens, Prettier, ESLint가 포함됐습니다."
     },
     "rev:code-server:story:extensions.b[1].t[0]": {
-      "h": "041d33fdda86",
-      "t": "Pylance, Microsoft의 C# 및 C++ 도구, Live Share, Remote SSH는 없었습니다. 작업에 이 중 하나가 꼭 필요하다면 선택이 쉬워질 수 있습니다."
+      "h": "62d6655f2266",
+      "t": "Pylance, Microsoft의 C# 및 C++ 도구, Live Share, Remote SSH는 거기에 없었습니다. 이들 중 하나에 의존한다면 전환하려면 대체재를 찾아야 합니다."
     },
     "rev:code-server:story:extensions.b[2].img[0].alt": {
       "h": "bb689ad47a87",
@@ -229,8 +229,8 @@
       "t": "VS Code 단축키를 계속 사용할 수 있나요?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "01b053bf834e",
-      "t": "**Coder에 따르면 VS Code 단축키를 복사할 수 있지만, 어떤 단축키가 작동하는지 확인하세요.** 편집기를 직접 호스팅하면 브라우저가 탭을 닫는 단축키 같은 일부 단축키를 계속 사용합니다."
+      "h": "ca438a3e30dc",
+      "t": "**Coder에 따르면 VS Code 단축키를 복사해 올 수 있습니다.** 셀프 호스팅 세션에서는 브라우저가 단축키를 가로채 파일을 닫으려 했는데 브라우저 탭이 닫힐 수도 있습니다."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -405,12 +405,12 @@
       "t": "열어 둔 파일이 몇 개뿐이라면 일반 탭으로도 충분합니다."
     },
     "rev:code-server:story:open-files.b[2].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "창을 분할하면 파일 목록이 각 영역별로 묶여 어느 파일이 어디에 있는지 알 수 있습니다. 목록에서 검색할 수도 있습니다."
+      "h": "26871aab060a",
+      "t": "창을 분할하면 목록이 쪽별로 묶여 표시되므로 각 파일이 어디에 있는지 알 수 있습니다. .test를 입력하면 cart.test.ts와 tax.test.ts 같은 파일로 목록이 좁혀집니다."
     },
     "rev:code-server:story:open-files.b[3].img[0].alt": {
-      "h": "6a6b22c55235",
-      "t": "코드 옆에 열린 파일 여섯 개를 두 그룹으로 표시하는 Vertical Tabs 모드가 적용된 VS Code (OSS)"
+      "h": "90f65f2740f3",
+      "t": "VS Code (OSS)에서 가상의 TypeScript 파일 다섯 개가 열려 있습니다. Tabs 사이드바에 .test를 입력하면 목록이 cart.test.ts와 tax.test.ts로 좁혀집니다. 필터를 지우면 cart.test.ts를 클릭해 그 파일을 열 수 있고, 파일 탐색기가 다시 나타납니다."
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",

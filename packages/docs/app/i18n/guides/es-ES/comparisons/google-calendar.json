@@ -456,14 +456,6 @@
       "h": "f83d298e6751",
       "t": "Sin nota"
     },
-    "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "Preparamos una prueba con 5,000 eventos inventados para ambas apps, pero se detuvo en Google Calendar antes de que pudiéramos cronometrar la primera tarea. Así que aún no tenemos tiempos que comparar."
-    },
-    "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Sin probar"
-    },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
       "h": "bbe21f821464",
       "t": "Todavía no hay reseñas públicas."
@@ -481,20 +473,12 @@
       "t": "Sin nota"
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "Preparamos una prueba con 5,000 eventos inventados para ambas apps, pero se detuvo en Google Calendar antes de que pudiéramos cronometrar la primera tarea. Así que aún no tenemos tiempos que comparar."
+      "h": "e88512fa32cb",
+      "t": "Cronometramos Agent-Native Calendar y Thunderbird localmente. Todavía no hemos terminado una prueba independiente con Google Calendar."
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Sin probar"
-    },
-    "gr:alternatives/google-calendar:Thunderbird:Performance.s": {
-      "h": "61eeb63d42b2",
-      "t": "Solo hemos probado Thunderbird en Linux, así que no hemos podido compararlo en igualdad de condiciones con Google Calendar en un Mac."
-    },
-    "gr:alternatives/google-calendar:Thunderbird:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
     },
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
@@ -511,6 +495,46 @@
     "orig:google-calendar:win.alt": {
       "h": "bb6cfa61100d",
       "t": "Google Calendar mostrando cinco eventos en una semana, desde la planificación del estudio hasta el cierre del viernes"
+    },
+    "orig:google-calendar:perf.summary": {
+      "h": "11bfc4a7edf4",
+      "t": "**Agent-Native Calendar importó 5,000 eventos en 1.2 segundos. Thunderbird tardó casi tres minutos.** Pasar por cinco meses también fue más rápido en Agent-Native Calendar. Thunderbird encontró cinco eventos un poco más rápido."
+    },
+    "orig:google-calendar:perf.scope": {
+      "h": "6190e6b76186",
+      "t": "Tres rondas por trabajo · Un Mac · 27 de diciembre de 2026"
+    },
+    "orig:google-calendar:perf.method": {
+      "h": "a48a41fa4de1",
+      "t": "Ejecutamos ambas aplicaciones localmente en un Mac y alternamos cuál iba primero. Usamos los mismos 5,000 eventos inventados. Agent-Native Calendar acepta hasta 250 eventos por archivo, así que soltamos 20 archivos juntos. Thunderbird aceptó un solo archivo con los 5,000. Seleccionamos los archivos antes de cronometrar y nos detuvimos en la primera pantalla que confirmaba la importación.\n\nCambiar de mes o hacer una búsqueda tardó menos de un segundo en ambas aplicaciones. Sumamos los tiempos de espera de cinco cambios de mes y, por separado, cinco búsquedas de eventos conocidos. Dejamos fuera los intervalos entre acciones. Cada espera terminaba cuando el resultado se podía leer. Capturamos Agent-Native Calendar aproximadamente cada 16 milisegundos y Thunderbird aproximadamente cada 200 a 470 milisegundos, así que las diferencias pequeñas son menos seguras. Google Calendar no formó parte de esta comparación."
+    },
+    "orig:google-calendar:perf.limits": {
+      "h": "57480eba1251",
+      "t": "Estos resultados corresponden a la edición local de Agent-Native Calendar y al calendario de Thunderbird. No miden Google Calendar, ni Agent-Native Calendar alojado, ni el correo electrónico."
+    },
+    "orig:google-calendar:perf.evidence": {
+      "h": "3632e009b46c",
+      "t": "Consulta las tres rondas y cómo las cronometramos"
+    },
+    "cmp:google-calendar:trial.scope": {
+      "h": "6190e6b76186",
+      "t": "Tres rondas por trabajo · Un Mac · 27 de diciembre de 2026"
+    },
+    "cmp:google-calendar:trial.summary": {
+      "h": "11bfc4a7edf4",
+      "t": "**Agent-Native Calendar importó 5,000 eventos en 1.2 segundos. Thunderbird tardó casi tres minutos.** Pasar por cinco meses también fue más rápido en Agent-Native Calendar. Thunderbird encontró cinco eventos un poco más rápido."
+    },
+    "cmp:google-calendar:trial.method": {
+      "h": "a48a41fa4de1",
+      "t": "Ejecutamos ambas aplicaciones localmente en un Mac y alternamos cuál iba primero. Usamos los mismos 5,000 eventos inventados. Agent-Native Calendar acepta hasta 250 eventos por archivo, así que soltamos 20 archivos juntos. Thunderbird aceptó un solo archivo con los 5,000. Seleccionamos los archivos antes de cronometrar y nos detuvimos en la primera pantalla que confirmaba la importación.\n\nCambiar de mes o hacer una búsqueda tardó menos de un segundo en ambas aplicaciones. Sumamos los tiempos de espera de cinco cambios de mes y, por separado, cinco búsquedas de eventos conocidos. Dejamos fuera los intervalos entre acciones. Cada espera terminaba cuando el resultado se podía leer. Capturamos Agent-Native Calendar aproximadamente cada 16 milisegundos y Thunderbird aproximadamente cada 200 a 470 milisegundos, así que las diferencias pequeñas son menos seguras. Google Calendar no formó parte de esta comparación."
+    },
+    "cmp:google-calendar:trial.gn[Agent-Native Calendar]": {
+      "h": "fba5d7f0c18e",
+      "t": "Ejecutamos Agent-Native Calendar localmente en el mismo Mac que Thunderbird. Google Calendar y la edición alojada no formaron parte de esta prueba."
+    },
+    "cmp:google-calendar:trial.gn[Thunderbird]": {
+      "h": "36b8afe0db88",
+      "t": "Cronometramos el calendario de Thunderbird frente a Agent-Native Calendar. Sus resultados de correo proceden de una prueba diferente."
     }
   }
 }

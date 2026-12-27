@@ -145,48 +145,44 @@
       "t": "Les utilisateurs actuels du navigateur conservent leur boîte aux lettres navigateur et ses mods tels quels. Après avoir enregistré les brouillons ouverts et quitté l'édition Mac, **Bring my mail** copie votre boîte aux lettres navigateur enregistrée (y compris les brouillons enregistrés) dans l'édition Mac, jusqu'à 32 Mo par boîte aux lettres ; les copies natives précédentes restent commutables."
     },
     "rev:mailcraft:compat.table.row[2].c[0]": {
-      "h": "050c33dcf070",
-      "t": "Importation décrite par ses créateurs"
+      "h": "7b6532014ad5",
+      "t": "Selon ses créateurs"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
       "h": "199a7e5a01cf",
       "t": "MailCraft indique que l’application de bureau importe les e-mails, les contacts, les entrées de calendrier et les tâches d’un fichier .pst Outlook, puis les conserve sur votre ordinateur. Les notes et les entrées du journal sont conservées, mais il n’existe pas encore d’écran pour les consulter. MailCraft ne peut pas réexporter de fichier .pst."
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
-      "h": "4a90aa5a8831",
-      "t": "Décrit par ses créateurs"
+      "h": "7b6532014ad5",
+      "t": "Selon ses créateurs"
     },
     "rev:mailcraft:compat.table.row[3].c[1]": {
       "h": "7b0306e2f263",
       "t": "Vous obtenez courrier, calendrier et invitations, avec vérifications de disponibilité, liens Teams et suivi des réponses. Votre employeur peut devoir d'abord autoriser les applications externes."
     },
     "rev:mailcraft:story:old-mail.heading": {
-      "h": "08728ce34acc",
-      "t": "Puis-je apporter d'anciennes archives Outlook ou une boîte aux lettres navigateur ?"
+      "h": "89a79287683f",
+      "t": "Puis-je ouvrir une ancienne archive Outlook dans MailCraft ?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "96a947de480d",
-      "t": "**Dans l'application de bureau, une archive .pst Outlook s'importe comme une copie locale distincte.** MailCraft ne peut pas ouvrir les fichiers .ost ni enregistrer un nouveau .pst, et nous n'avons pas testé l'importation, conservez donc l'archive d'origine.\n\n**Sur un Mac, passer de l'édition navigateur laisse votre boîte aux lettres navigateur et ses mods intacts.** Enregistrez les brouillons ouverts et quittez l'édition Mac, puis choisissez **Bring my mail** pour copier jusqu'à 32 Mo par boîte aux lettres."
+      "h": "5efec1a050ea",
+      "t": "**Vous avez besoin de l’application de bureau pour importer une archive Outlook .pst.** L’édition navigateur nous a arrêtés avant même que nous puissions choisir un fichier.\n\nMailCraft indique que l’application de bureau crée une copie locale séparée. Elle ne peut pas ouvrir les fichiers .ost ni enregistrer un nouveau .pst. Nous n’avons pas testé l’importation depuis l’application de bureau."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "7e23141b292b",
       "t": "La fenêtre d'importation de MailCraft sur des données synthétiques, avec des choix sur la destination du courrier et du calendrier d'un ancien fichier .pst Outlook"
     },
-    "rev:mailcraft:story:old-mail.credit[0]": {
-      "h": "e9aa90f48fef",
-      "t": "Utilisez l’application de bureau pour importer vos propres données."
-    },
     "rev:mailcraft:story:meetings.heading": {
-      "h": "c7c3a416ccfd",
-      "t": "Puis-je gérer mes réunions avec cette application ?"
+      "h": "999f21557c00",
+      "t": "Quels comptes peuvent envoyer des invitations à une réunion ?"
     },
     "rev:mailcraft:story:meetings.b[0].t[0]": {
-      "h": "dbd4297d0e65",
-      "t": "**Cela dépend de l’adresse depuis laquelle vous envoyez les invitations.** Avec un compte professionnel Microsoft 365, l’application de bureau vérifie les disponibilités de vos collègues, les invite, ajoute un lien Teams et suit les réponses."
+      "h": "671f2678bed5",
+      "t": "**Utilisez un compte professionnel Microsoft 365 pour les invitations et les liens Teams.** MailCraft indique que son application de bureau peut vérifier quand vos collègues sont disponibles et suivre leurs réponses."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "a133d3556227",
-      "t": "L'application demande avant d'envoyer des mises à jour ou des annulations. Nous n'avons pas essayé ceci."
+      "h": "4a10c9aca173",
+      "t": "MailCraft indique qu’elle demande confirmation avant d’envoyer des mises à jour ou des annulations. Nous n’avons pas encore envoyé d’invitations nous-mêmes."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -441,12 +437,12 @@
       "t": "La boîte de réception de démo intégrée, pas une vraie boîte aux lettres."
     },
     "rev:mailcraft:story:daily-triage.heading": {
-      "h": "a6dfb8bfd4f0",
-      "t": "Comment fonctionne le tri quotidien par rapport à Outlook ?"
+      "h": "13afc82c03df",
+      "t": "Quelle part de ma boîte Outlook me paraîtra familière ?"
     },
     "rev:mailcraft:story:daily-triage.body": {
-      "h": "43fcc7b5feeb",
-      "t": "**Le tri classique en trois volets se transpose proprement, avec un ruban sur une ligne quand vous voulez plus de place.** Vous pouvez épingler, signaler ou coder par couleur les messages et combiner les comptes sous All Inboxes.\n\n**Le classement automatique demande plus de configuration manuelle qu'Outlook.** Les comptes Gmail conservent les groupes Promotions et Social de Gmail, tandis que pour les autres comptes vous créez des règles en cliquant avec le bouton droit sur un expéditeur."
+      "h": "46640f3440e4",
+      "t": "MailCraft conserve la disposition en trois volets d’Outlook et propose un ruban sur une seule ligne pour laisser plus de place aux messages. Vous pouvez épingler, marquer ou coder par couleur les messages et regrouper vos comptes sous All Inboxes.\n\n**Gmail conserve ses groupes Promotions et Social.** Pour les autres comptes, cliquez avec le bouton droit sur un expéditeur pour créer vos propres règles de tri."
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
       "h": "525e898521b1",

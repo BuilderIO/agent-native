@@ -89,12 +89,12 @@
       "t": "赤い調整レイヤーを非表示にしたPhotoCraftのBug Nebula"
     },
     "rev:photocraft:slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraftで開いた架空の港の風景と、明るさ・コントラスト調整レイヤー。明るさを0から64に動かすと画像が明るくなり、0に戻すと元の状態に戻ります。"
+      "h": "c9601c587c8c",
+      "t": "PhotoCraft の Heceta Head 灯台の写真です。Color & Tone の Brightness スライダーが 0% から +69% までドラッグされ、その後 0% に戻されます。"
     },
     "rev:photocraft:slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraftで開いた架空の港の風景と、明るさ・コントラスト調整レイヤー。明るさを0から64に動かすと画像が明るくなり、0に戻すと元の状態に戻ります。"
+      "h": "c9601c587c8c",
+      "t": "PhotoCraft の Heceta Head 灯台の写真です。Color & Tone の Brightness スライダーが 0% から +69% までドラッグされ、その後 0% に戻されます。"
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -217,12 +217,12 @@
       "t": "26件すべての結果を見る"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "ba9aacabe0b5",
-      "t": "ブラシのストロークは滑らか？"
+      "h": "1f60b98faff2",
+      "t": "マウスで描いた曲線は、どれくらい滑らかになりますか？"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "9f86671ec5e0",
-      "t": "**大きな柔らかいブラシでは滑らかな線が描けましたが、小さな硬いブラシでの素早いカーブは角張りました。** 使ったのはマウスのみです。"
+      "h": "318bf1b437c8",
+      "t": "大きな柔らかいブラシを使うと、なめらかなストロークになりました。**小さな硬いブラシで素早く描いた曲線は、角ばってしまいました。** マウスだけで試しました。"
     },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
@@ -261,8 +261,8 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "b83528ebdc88",
-      "t": "写真から物体を消せますか？"
+      "h": "99914add5936",
+      "t": "PhotoCraft でオブジェクトを取り除いた後の空白は、どれくらいきれいに埋められますか？"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
       "h": "81108904207a",
@@ -733,12 +733,8 @@
       "t": "indygnome"
     },
     "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "779495a60e61",
-      "t": "PhotoCraft の Web 版で、同じフクロウの周りで Object Selection をドラッグすると、目とくちばしは残りますが、両方の耳羽と体は見逃されてしまいます。レイヤーマスクを追加すると残りが隠れます。"
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "PhotoCraft の Web 版では、Object Selection によりフクロウの目とくちばしは残りましたが、両方の耳羽と体は見逃されました。レイヤーマスクで残りを隠し、Undo で写真が元に戻ります。"
+      "h": "e896984049a5",
+      "t": "PhotoCraft の Web 版では、オブジェクト選択ツールでフクロウの目とくちばしは保持されましたが、両方の耳の房と体は見逃されました。レイヤーマスクを適用すると、その選択範囲以外のすべてが隠れます。"
     },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",

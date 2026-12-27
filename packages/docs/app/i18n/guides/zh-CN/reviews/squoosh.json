@@ -157,12 +157,12 @@
       "t": "**JPEG 无法保留透明背景。** 开启 Reduce palette 会减少颜色，并可能让柔和边缘出现色带。"
     },
     "rev:squoosh:story:quality.heading": {
-      "h": "1e5ec8d296b9",
-      "t": "能保留多少细节？"
+      "h": "ab6784cb875c",
+      "t": "JPEG 能压到多小，才会开始显得块状发糊？"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "e7f9ae2a0302",
-      "t": "**细节边缘开始变模糊时就该停下。** 在灯塔照片中，将 JPEG 画质从 75 降到 11，文件从 374 kB 缩小到 48.8 kB，但图像变得块状失真。"
+      "h": "78e74bcb1411",
+      "t": "**质量设为 11 时，灯塔照片已经低于 50 kB，边缘也碎掉了。**把 JPEG 滑杆从 75 拉到 11，文件从 374 kB 降到了 48.8 kB。"
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
@@ -193,8 +193,8 @@
       "t": "Agent-Native 的可选 Compress multiple images 模组可将一组 JPEG 一起保存为一个 ZIP，也可以分别保存，且不会改动原文件。透明徽标请逐个导出；如果要免费在本地批量处理 WebP 和 PNG 文件，也可以试试 MAZANOKE。"
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "5fc056b23685",
-      "t": "Squoosh 中的两张山景照片，搭配 Compress multiple images 模组；每张照片都显示新尺寸，并有一个可保存所有 JPEG 的按钮"
+      "h": "784f2a2678d5",
+      "t": "Squoosh 主页，放入三张照片，批量表格正在将它们从 2.06 MB 压缩到 558 kB 并停留在结果页，然后关闭返回主页。"
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -213,32 +213,24 @@
       "t": " 模组。"
     },
     "rev:squoosh:story:many-images.credit[3]": {
-      "h": "1d1fae1f5af4",
-      "t": "James Wheeler"
+      "h": "3d804dca5c21",
+      "t": "卡罗尔·M·海史密斯档案馆，美国国会图书馆"
     },
     "rev:squoosh:story:many-images.credit[4]": {
-      "h": "d03502c43d74",
-      "t": "，"
+      "h": "a137f17a19a0",
+      "t": " · "
     },
     "rev:squoosh:story:many-images.credit[5]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3ae0812ca73b",
+      "t": "Tingwei Zhang"
     },
     "rev:squoosh:story:many-images.credit[6]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
     "rev:squoosh:story:many-images.credit[7]": {
-      "h": "1876294a05c0",
-      "t": "Eberhard Grossgasteiger"
-    },
-    "rev:squoosh:story:many-images.credit[8]": {
-      "h": "d03502c43d74",
-      "t": "，"
-    },
-    "rev:squoosh:story:many-images.credit[9]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3d2793eca9e5",
+      "t": "Wilfredo Rodríguez"
     },
     "rev:squoosh:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -429,20 +421,16 @@
       "t": "处理超大照片时，OxiPNG 可能会卡住。我们的测试中，切换到 Browser PNG 后约两秒就完成了，不过它会保留所有颜色，生成的文件也大得多。"
     },
     "rev:squoosh:story:formats-and-limits.heading": {
-      "h": "240d49d460e9",
-      "t": "可以比较不同格式，或将文件控制在指定大小吗？"
+      "h": "49939036c9bf",
+      "t": "照片能保持在上传上限以下吗？"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "80c99ff16459",
-      "t": "**在两侧加载同一张照片，比较 MozJPEG、WebP、AVIF 或测试版 JPEG XL。**下载前，您可以并排查看节省的字节数和细节变化。"
-    },
-    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
-      "h": "b6855ce409e4",
-      "t": "处理超大照片时，请等 Squoosh 加载完成后再切换到 WebP，否则可能不会生成文件，也没有警告。使用 JPEG XL 时请保留一份 JPEG 副本；如果手机在处理 AVIF 时出现内存错误，请保留原文件。"
+      "h": "c0ce31c5c16d",
+      "t": "**可选的 Limit size 模组会调整画质，让文件符合您设定的上限。** 在 200 KB 上限下，沙漠照片输出为 193 KB。该模组适用于 MozJPEG、有损 WebP 和 AVIF。"
     },
     "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
-      "h": "d930f7b0cff5",
-      "t": "由于 Squoosh 每打开一个文件都会重置设置，Agent-Native 提供可选模组，方便您重复使用导出设置：Limit size 可让 MozJPEG、有损 WebP 或 AVIF 不超过指定 KB 上限；Compression recipes 可从 Web hero 或 Social JPG 等预设开始；Crop freely 可让您先裁剪，再比较编码器。"
+      "h": "b5bf8a40700d",
+      "t": "不用该模组时，把同一张照片放在两侧，手动调整画质。比较文件大小并放大查看哪种格式保留了更多细节。Squoosh 还以 Beta 形式提供 JPEG XL。"
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -579,6 +567,30 @@
     "rev:squoosh:story:transparent.b[1].img[1].detail": {
       "h": "f6c024d29c48",
       "t": "无损 WebP，原生"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "在 Squoosh 中，设定 200 KB 上限后，一张沙漠中旧巴士的照片画质降到 10，大小为 193 kB，然后恢复到之前的设置。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "使用 Limit size 模组"
+    },
+    "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
+      "h": "678ced02ae86",
+      "t": "对大照片，在加载完成前切换到 WebP，可能会导致文件消失且无任何警告。有些手机在编码 AVIF 时会内存不足。"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
     }
   }
 }

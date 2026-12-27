@@ -89,12 +89,12 @@
       "t": "La nébuleuse Bug dans PhotoCraft avec le réglage rouge masqué"
     },
     "rev:photocraft:slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "Une scène de port fictive ouverte dans PhotoCraft avec un calque de réglage Luminosité et contraste. Faire passer Luminosité de 0 à 64 éclaircit l’image, puis la ramener à 0 rétablit l’image de départ."
+      "h": "c9601c587c8c",
+      "t": "La photo du phare de Heceta Head dans PhotoCraft. Le curseur Luminosité de Couleur et ton est glissé de 0 % à +69 %, puis ramené à 0 %."
     },
     "rev:photocraft:slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "Une scène de port fictive ouverte dans PhotoCraft avec un calque de réglage Luminosité et contraste. Faire passer Luminosité de 0 à 64 éclaircit l’image, puis la ramener à 0 rétablit l’image de départ."
+      "h": "c9601c587c8c",
+      "t": "La photo du phare de Heceta Head dans PhotoCraft. Le curseur Luminosité de Couleur et ton est glissé de 0 % à +69 %, puis ramené à 0 %."
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -217,12 +217,12 @@
       "t": "Voir les 26 résultats"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "ba9aacabe0b5",
-      "t": "Les traits de pinceau sont-ils lisses ?"
+      "h": "1f60b98faff2",
+      "t": "À quel point les courbes dessinées à la souris sont-elles fluides ?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "9f86671ec5e0",
-      "t": "**Les gros pinceaux doux donnaient des traits lisses, mais les courbes rapides avec un petit pinceau dur sortaient anguleuses.** Nous avons utilisé uniquement une souris."
+      "h": "318bf1b437c8",
+      "t": "Les gros pinceaux doux nous ont donné des traits fluides. **Les courbes rapides au petit pinceau dur sont sorties anguleuses.** Nous n’avons utilisé que la souris."
     },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
@@ -261,8 +261,8 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "b83528ebdc88",
-      "t": "Peut-il supprimer un objet d’une photo ?"
+      "h": "99914add5936",
+      "t": "PhotoCraft comble-t-il bien le vide après la suppression d’un objet ?"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
       "h": "81108904207a",
@@ -733,12 +733,8 @@
       "t": "indygnome"
     },
     "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "779495a60e61",
-      "t": "Dans l'édition web de PhotoCraft, faire glisser Object Selection autour du même hibou a conservé l'œil et le bec, mais a manqué les deux touffes auriculaires et le corps ; l'ajout d'un masque de calque masque le reste."
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "Dans l'édition web de PhotoCraft, Object Selection a conservé l'œil et le bec du hibou, mais a manqué les deux touffes auriculaires et le corps. Un masque de calque masque le reste, puis Undo restaure la photo."
+      "h": "e896984049a5",
+      "t": "Dans l’édition web de PhotoCraft, la sélection d’objet a conservé l’œil et le bec du hibou, mais a manqué les deux touffes d’oreilles et le corps. L’application d’un masque de calque masque tout ce qui se trouve en dehors de cette sélection."
     },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",

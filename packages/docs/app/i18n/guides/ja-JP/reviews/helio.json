@@ -161,8 +161,8 @@
       "t": "知らないスケールで作曲するのに Helio は役立ちますか？"
     },
     "rev:helio:story:scales.body": {
-      "h": "00b0c4965da2",
-      "t": "**はい。Helio では、選んだ音階に含まれる行が明るく表示される**ので、音階に合わないノートを見つけやすくなります。\n\n曲の途中で音階を変えると、明るく表示される行も切り替わります。Custom scale mod を使うと、自分で編集できる音階 Studio Blues が追加されます。クリップでは、C Phrygian を選んで Apply を押すと Morning Tune が C Ionian から C Phrygian に変わり、別の行の組み合わせが明るく表示されます。Undo を使うと C Ionian に戻ります。この内蔵の変更は、隣にまだある Studio Blues とは別です。\n\n音階を変えたあとは、そのフレーズをもう一度聴いてみましょう。ノートの位置が変わることがあります。"
+      "h": "b46c27359b80",
+      "t": "**Helio はスケール内の行を明るく表示します。** 濃い行にある音符はすぐに目立ちます。\n\nハイライトされる行は、曲の中でのスケールの変化に追随します。C Ionian から C Phrygian に切り替えると、ハイライトされる行も合わせて変わります。\n\nHelio はそれらのスケールを単独で扱えます。Custom scale mod により、ここに示す編集可能なスケール Studio Blues が追加されます。\n\nスケールを変更すると音符が移動することもあるため、同じ一節でも異なる響きになることがあります。"
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -177,8 +177,8 @@
       "t": "Helio でコードをアルペジオにできますか？"
     },
     "rev:helio:story:arpeggios.body": {
-      "h": "d0bb536c2c58",
-      "t": "**はい。ただし、Ableton Live のほうが手軽に始められます。** Live にはアルペジエーターが付属しています。\n\nHelio では、まずパターンを用意します。自分のノートから作るか、ここでは5種類から選べる Arpeggio patterns mod を使います。コードには最低3つのノートが必要で、取り消すと元に戻せます。"
+      "h": "c9c63aed6a9a",
+      "t": "**Helio はコードを個々の音符に分解する前にパターンを必要とします。** Ableton Live には、すぐに使えるアルペジエーターが付属しています。\n\n自分の音符からパターンを作るか、Arpeggio patterns モッドにある5つのパターンのいずれかを選びます。コードには少なくとも3つの音符が必要で、元に戻すには undo を使います。"
     },
     "rev:helio:story:arpeggios.img[0].alt": {
       "h": "976852e40adb",
@@ -189,12 +189,12 @@
       "t": "以前のバージョンに戻せますか？"
     },
     "rev:helio:story:saving.body": {
-      "h": "d6359b2ca846",
-      "t": "**はい。プロジェクトの中にバージョンを保存できます**。そのため、新しいアイデアを試しても古いものを失ったり、コピーが入ったフォルダを抱えたりする必要はありません。Versionsページでは、左側にプロジェクトの変更がトラックごとに一覧表示され、右側にはProject startから始まるリビジョン・ツリーが表示されます。\n\n編集したメロディは、終了して開き直しても保存されたまま保持されていました。"
+      "h": "1c0f74da0798",
+      "t": "**Helio はプロジェクト内にバージョンを保存し、どの時点からでも分岐できます。** 新しいアイデアを試しても、古いものを失ったり、コピーのフォルダーを抱えたりする必要はありません。\n\n右側の Revision ツリーでは、Base arrangement が Alternate ending と Strings variation に分かれます。編集したメロディは、終了して開き直しても保存されたまま残りました。"
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "c291c2dbc26a",
-      "t": "Helio の Versions ページ。左側に Project changes リスト、右側に Project start を示す Revision tree が表示されています"
+      "h": "b7e2eec9ac38",
+      "t": "Helio の Versions ページで、左側には空の Project changes ペインがあり、右側には Revision ツリーがあります。その Revision ツリーでは Base arrangement が Alternate ending に分岐し、Strings variation が Project start の上にあります"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",

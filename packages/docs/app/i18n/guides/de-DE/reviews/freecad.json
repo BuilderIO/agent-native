@@ -225,12 +225,12 @@
       "t": "Das Auffalten eines gebogenen Teils kann eine flache DXF mit intakten Loch-Ausschnitten exportieren (unsere behielt alle fünf), wobei wir kein reales Teil gebogen haben, um die Biegezugabe zu überprüfen."
     },
     "rev:freecad:story:resize-a-part.heading": {
-      "h": "2f179b8c53ff",
-      "t": "Wie einfach lässt sich ein Bauteil überarbeiten?"
+      "h": "425e8ddafd5c",
+      "t": "Kann ich ein Teil skalieren, ohne die Löcher neu zu zeichnen?"
     },
     "rev:freecad:story:resize-a-part.body": {
-      "h": "93ae98a03722",
-      "t": "**FreeCAD eignet sich gut für Teilefamilien, die aus derselben Skizze gebaut sind.** Verknüpfen Sie ein Maß mit einer Tabelle, und Sie können Größen ändern, ohne die Löcher neu zu zeichnen.\n\nDas Ändern der Tabellenzelle, die die Dicke eines Teils steuert, kann den Körper skalieren und gleichzeitig Vertiefungen und Durchgangslöcher ausgerichtet halten.\n\nWenn die nächste Revision von einer SOLIDWORKS-Skizze abhängt, behalten Sie das Original. Wir konnten die nativen Teile, die wir ausprobierten, nicht öffnen, und wir haben nicht verifiziert, ob Skizzen oder Baugruppenverknüpfungen übertragen werden."
+      "h": "ba988eecc42c",
+      "t": "**Eine Skizze kann eine ganze Familie von Teilen steuern.** Verknüpfe ihre Maße mit Tabellenzellen und ändere die Werte dort.\n\nWenn du änderst, welche Tabellenzelle die Dicke eines Teils steuert, kannst du den Körper skalieren und Vertiefungen und Durchgangslöcher dabei ausgerichtet lassen.\n\nWenn die nächste Revision von einer SOLIDWORKS-Skizze abhängt, behalte das Original. Die nativen Teile, die wir ausprobiert haben, konnten wir nicht öffnen, und wir haben nicht überprüft, ob Skizzen oder Verknüpfungen in Baugruppen übertragen werden."
     },
     "rev:freecad:story:resize-a-part.img[0].alt": {
       "h": "6467d3256200",

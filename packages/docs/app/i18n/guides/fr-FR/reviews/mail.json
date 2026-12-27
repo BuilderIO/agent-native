@@ -381,28 +381,28 @@
       "t": "Puis-je rechercher dans plusieurs comptes Gmail à la fois ?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "7b41b1546712",
-      "t": "**Oui. La recherche multi-comptes est le principal flux de travail que l'application web de Gmail ne vous offre pas.** Connectez plus d'un compte Gmail et une seule boîte de réception affichera leurs conversations ensemble, au lieu de vous obliger à changer d'onglet.\n\nUne seule recherche couvre tous les comptes connectés avec les termes que vous connaissez de Gmail, tels que from: et is:unread. Le projet Mail le documente, et nous avons testé la recherche avec un seul compte."
+      "h": "a7b729e791a7",
+      "t": "**La documentation de Mail indique qu’une seule recherche couvre tous les comptes Gmail connectés.** Vous pouvez restreindre les résultats avec les filtres Gmail comme from: et is:unread.\n\nUne recherche par objet a trouvé la bonne conversation dans la seule boîte aux lettres que nous avons connectée. Nous n’avons pas encore testé une recherche sur deux comptes."
     },
     "rev:mail:story:keyboard-triage.heading": {
-      "h": "302182cab6d9",
-      "t": "Comment fonctionne la lecture, la réponse et le classement des fils ?"
+      "h": "fc40a42d19cd",
+      "t": "Puis-je vider ma boîte de réception sans utiliser la souris ?"
     },
     "rev:mail:story:keyboard-triage.body": {
-      "h": "579fd02ee538",
-      "t": "**Vous pouvez lire, répondre, reporter et archiver sans toucher la souris.** Votre réponse se trouve juste sous l'historique du message, E marque un fil comme terminé et H définit un rappel.\n\nLa liste de contrôle qui signale une question manquée dans ce fil inventé provient du mod optionnel Unanswered questions. Nous ne l'avons pas testé sur du courrier réel."
+      "h": "61d177212764",
+      "t": "**Appuyez sur E pour marquer un fil comme terminé ou sur H pour définir un rappel.** Vous pouvez lire, répondre, remettre à plus tard et archiver depuis le clavier, avec votre brouillon juste sous la conversation.\n\nLa liste de contrôle à côté du brouillon vient du mod facultatif Unanswered questions. Il signale une question restée sans réponse dans ce fil d’exemple."
     },
     "rev:mail:story:keyboard-triage.img[0].alt": {
       "h": "53c5a711be7d",
       "t": "Un fil synthétique ouvert dans Agent-Native Mail avec un brouillon de réponse, les commandes Send later et Remind me, des indications au clavier en bas, et le mod optionnel Unanswered questions qui signale une question manquée"
     },
     "rev:mail:story:splits-and-rules.heading": {
-      "h": "84c61d355432",
-      "t": "Puis-je diviser ma boîte de réception, automatiser le classement ou lire à côté de la liste ?"
+      "h": "3a2a46e82433",
+      "t": "Comment trier les courriers entrants dans des onglets ?"
     },
     "rev:mail:story:splits-and-rules.body": {
-      "h": "23a4fb4471a5",
-      "t": "**Vous pouvez créer vos propres onglets de boîte de réception et décrire des règles de classement en mots simples.** Add Split crée un onglet pour un sujet ou une personne, et les règles peuvent étiqueter, archiver, marquer d'une étoile ou supprimer les courriers entrants.\n\nGmail dispose déjà d'un volet de lecture dans ses réglages de boîte de réception. Agent-Native Mail en ajoute un via le mod optionnel Split Reading Pane illustré ici, que nous n'avons pas essayé."
+      "h": "0bf6eee7f6c0",
+      "t": "**Choisissez Add Split pour donner à une personne ou à un sujet son propre onglet de boîte de réception.** Vous pouvez aussi décrire une règle en toutes lettres pour étiqueter, archiver, marquer d’une étoile ou mettre à la corbeille les messages entrants.\n\nLe volet de lecture à droite est distinct. Il vient du mod facultatif Split Reading Pane. Gmail inclut un volet de lecture dans les réglages de sa boîte de réception."
     },
     "rev:mail:story:splits-and-rules.img[0].alt": {
       "h": "2e090d63323f",

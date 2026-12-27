@@ -165,36 +165,36 @@
       "t": "**네, 두 창은 함께 스크롤됩니다.** 왼쪽에 Markdown을 입력하면 오른쪽의 완성된 페이지가 업데이트됩니다."
     },
     "rev:stackedit:story:preview-in-stackedit.heading": {
-      "h": "d9d47916fa32",
-      "t": "StackEdit은 이미지와 다이어그램이 있는 페이지에 적합한가요?"
+      "h": "39f7958433c2",
+      "t": "사진과 다이어그램이 가져오기 후에도 유지되나요?"
     },
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
-      "h": "bad9ea488712",
-      "t": "**완성된 페이지에 그림이 중요하다면 추천하지 않습니다.** StackEdit은 Markdown 파일을 한 번에 하나씩 가져오며, 옆에 저장된 그림은 가져오지 않습니다."
+      "h": "4672a1306015",
+      "t": "**Markdown 파일 옆에 저장한 그림은 가져오지 않습니다.** StackEdit은 파일을 한 번에 하나씩 가져옵니다."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
       "t": "StackEdit에서 수학 수식을 표시할 수 있나요?"
     },
     "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
-      "h": "7c4f331bdc81",
-      "t": "**네, 하지만 수식이 있는 페이지를 공유하기 전에 결과를 확인하세요.** StackEdit의 수식 확장 기능은 LaTeX 명령을 텍스트 옆의 수식으로 바꿉니다."
+      "h": "8d7283e9dd2b",
+      "t": "**StackEdit은 입력하는 즉시 LaTeX를 미리 봅니다.** 문장 안에서도, 한 줄을 차지할 때도 마찬가지입니다."
     },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
       "t": "StackEdit은 Google Drive나 Dropbox와 동기화되나요?"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "4e6ee797eefc",
-      "t": "**StackEdit는 Google Drive 및 Dropbox 동기화를 나열하지만, 계정을 연결하거나 전송을 테스트하지는 않았습니다.**"
+      "h": "5b7eb4cce2d8",
+      "t": "**동기화 메뉴는 Google Drive와 Dropbox를 제공하며**, GitHub와 GitLab도 함께 제공합니다. 계정을 연결하거나 전송을 테스트하지는 않았습니다."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
-      "h": "73d6ee88c451",
-      "t": "StackEdit에서 메모를 안전하게 보관할 수 있나요?"
+      "h": "f8e735afc0d8",
+      "t": "컴퓨터를 바꾸기 전에 무엇을 저장해야 하나요?"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
-      "h": "6810bdf2f94e",
-      "t": "**백업에 문서 전체가 들어 있어야 도움이 됩니다.** StackEdit의 공개 코드에는 250,000자 제한이 있으므로, 내용을 바꾸기 전에 마지막 문단을 원본과 대조하세요."
+      "h": "99f184b744ee",
+      "t": "StackEdit의 공개 코드는 **문서당 250,000자 제한을 둡니다.** 긴 초안이라면 교체 전에 마지막 단락을 원본과 비교하세요."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
       "h": "e66f7b94a461",
@@ -432,17 +432,9 @@
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
     },
-    "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
-      "h": "2f527b69d946",
-      "t": "**Markdown 파일 옆에 저장한 그림은 함께 가져오지 않습니다.** 그림이 있는 페이지를 공유하기 전에 확인하세요."
-    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "4b5028654a38",
-      "t": "Mermaid 다이어그램은 코드로 표시될 수 있으며, 저희 파일 중 하나에서는 네 개 모두 그렇게 표시되었습니다. 글 옆 사진이 중요하다면 Typora가 더 적합합니다."
-    },
-    "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
-      "h": "580754cc258e",
-      "t": "수식은 오류 메시지로 교체될 수 있습니다. 사용자 한 명은 한 식에 정의한 단축키가 다음 식에서는 작동하지 않았다고 보고했습니다."
+      "h": "bdd4fba06f0a",
+      "t": "가져온 파일에서는 Mermaid 다이어그램 네 개 모두 코드로 남았습니다. 글을 쓰면서 그림을 옆에 두는 환경이라면 Typora가 더 잘 맞습니다."
     },
     "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
       "h": "b5ec70e6da8d",
@@ -457,8 +449,8 @@
       "t": "Markdown 소스 옆 미리보기에서 가지형 다이어그램으로 렌더링된 간단한 Mermaid 그래프와 함께 가상의 묘목 관리 노트를 보여 주는 StackEdit"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "15de4518bac5",
-      "t": "호스팅 편집기에 직접 입력한 간단한 예제에서는 작은 Mermaid 그래프가 소스 옆에 가지형 다이어그램으로 렌더링되었습니다. 그렇다고 이전에 가져온 파일의 모든 다이어그램을 지원하는 것은 아닙니다."
+      "h": "074a5d90f085",
+      "t": "StackEdit에 입력한 Mermaid 다이어그램이 코드 옆에 나타났습니다."
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -469,8 +461,8 @@
       "t": "Markdown 소스 옆 미리보기에서 인라인 및 표시 LaTeX 수식으로 렌더링된 가상의 정원 측정값을 보여 주는 StackEdit"
     },
     "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
-      "h": "8987f8bf028d",
-      "t": "간단한 정원 측정값이 소스 옆에 인라인 및 표시 수식으로 렌더링되었습니다."
+      "h": "580754cc258e",
+      "t": "수식은 오류 메시지로 교체될 수 있습니다. 사용자 한 명은 한 식에 정의한 단축키가 다음 식에서는 작동하지 않았다고 보고했습니다."
     },
     "rev:stackedit:story:math-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -481,8 +473,8 @@
       "t": "Linux의 StackEdit 호스팅 웹 편집기, 로그아웃한 상태, 2026년 12월 27일. 가상의 노트입니다. 연결된 계정은 없습니다."
     },
     "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "e700307df32d",
-      "t": "메뉴에는 Google Drive, Dropbox, GitHub, GitLab이 나열되어 있습니다. 일부 사용자는 Google이 Drive 접근을 차단했다고 보고했습니다."
+      "h": "774eb8a9c9c5",
+      "t": "일부 사용자는 Google이 StackEdit의 Drive 접근을 막았다고 보고했습니다."
     }
   }
 }

@@ -261,12 +261,12 @@
       "t": "OpenPencil mit ausgewähltem Albumcover neben den Bibliotheks- und Einstellungsbildschirmen des Lumen-Musikplayers"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "Eine erfundene Weekend-Ferry-Karte in OpenPencil. Das Auswählen des orange Boarding-Abzeichens und das Klicken auf das Plus neben Füllung fügt eine graue Füllung hinzu, die das Orange bedeckt. Rückgängig im Bearbeiten-Menü bringt das Orange zurück."
+      "h": "48e74ea314de",
+      "t": "Die Summit Pass Karte in OpenPencil. Die korallenrote Füllung des EARLY ACCESS Abzeichens wird in der Farbauswahl zu Königsblau #4AB7FF gezogen und dann zu Korallenrot zurückgesetzt."
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "621c5cce1b39",
-      "t": "Eine erfundene Wochenend-Fährkarte in OpenPencil. Das orange „Boarding“-Abzeichen und seine Beschriftung werden nach rechts an der Schaltfläche „Plätze buchen“ vorbeigezogen, dann zurück an ihren Ausgangsort."
+      "h": "212912dea7d4",
+      "t": "Die Summit Pass Karte in OpenPencil. Das korallenrote EARLY ACCESS Abzeichen wird nach rechts gezogen und dann an seine Ausgangsposition zurückgebracht."
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -793,8 +793,8 @@
       "t": "Abstände im automatischen Layout von FigCraft auf einer erfundenen Fährkarten-Mockup angepasst."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "Eine erfundene Weekend-Ferry-Karte in OpenPencil. Das Auswählen des orange Boarding-Abzeichens und das Klicken auf das Plus neben Füllung fügt eine graue Füllung hinzu, die das Orange bedeckt. Rückgängig im Bearbeiten-Menü bringt das Orange zurück."
+      "h": "48e74ea314de",
+      "t": "Die Summit Pass Karte in OpenPencil. Die korallenrote Füllung des EARLY ACCESS Abzeichens wird in der Farbauswahl zu Königsblau #4AB7FF gezogen und dann zu Korallenrot zurückgesetzt."
     },
     "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
@@ -805,8 +805,8 @@
       "t": "Designers Italia"
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "Eine erfundene Wochenend-Fährkarte in OpenPencil. Das orange „Boarding“-Abzeichen und seine Beschriftung werden nach rechts an der Schaltfläche „Plätze buchen“ vorbeigezogen, dann zurück an ihren Ausgangsort."
+      "h": "212912dea7d4",
+      "t": "Die Summit Pass Karte in OpenPencil. Das korallenrote EARLY ACCESS Abzeichen wird nach rechts gezogen und dann an seine Ausgangsposition zurückgebracht."
     },
     "alt:figma:app:openpencil.slides[4].alt": {
       "h": "6072f982b94c",

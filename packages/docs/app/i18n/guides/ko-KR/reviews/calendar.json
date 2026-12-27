@@ -105,8 +105,8 @@
       "t": "Google Calendar 휴대전화 앱에서 Outlook 및 Apple 캘린더를 사용하는 방법"
     },
     "rev:calendar:story:bookings.heading": {
-      "h": "1618369f1183",
-      "t": "Google Calendar를 떠나지 않고 유료 예약 링크를 대체할 수 있습니까?"
+      "h": "16b2ce8d6e75",
+      "t": "예약을 받으려면 유료 요금제가 필요한가요?"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -240,14 +240,6 @@
       "h": "f83d298e6751",
       "t": "등급 미산정"
     },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "두 앱 모두를 위해 만들어낸 이벤트 5,000개로 테스트를 준비했지만, 첫 작업을 측정할 수 있기 전에 Google Calendar에서 중단됐습니다. 그래서 아직 비교할 시간이 없습니다."
-    },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
       "h": "bbe21f821464",
       "t": "아직 공개 리뷰가 없습니다."
@@ -265,8 +257,8 @@
       "t": "등급 미산정"
     },
     "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "두 앱 모두를 위해 만들어낸 이벤트 5,000개로 테스트를 준비했지만, 첫 작업을 측정할 수 있기 전에 Google Calendar에서 중단됐습니다. 그래서 아직 비교할 시간이 없습니다."
+      "h": "e88512fa32cb",
+      "t": "Agent-Native Calendar와 Thunderbird를 로컬로 테스트했습니다. Google Calendar와의 별도 테스트는 아직 마치지 못했습니다."
     },
     "gr:reviews/calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
@@ -429,24 +421,24 @@
       "t": "**반복 이벤트는 파일에서 가져오지 않습니다.** 시도한 반복 이벤트가 있는 .ics 파일 네 개 모두를 거부했습니다. Outlook과 iCloud 캘린더는 읽기 전용 공유 링크로만 연결됩니다."
     },
     "rev:calendar:story:week-planning.heading": {
-      "h": "ee005b41733c",
-      "t": "계정과 동료를 가로지르는 주간 계획을 어떻게 처리합니까?"
+      "h": "7393b60bec6a",
+      "t": "모두에게 맞는 시간을 어떻게 찾나요?"
     },
     "rev:calendar:story:week-planning.body": {
-      "h": "16a8d0f3367e",
-      "t": "**다중 계정 오버레이, 동료 일정, 시간 슬롯 찾기를 키보드 주도 그리드 하나에 결합합니다.** D, W, M은 일, 주, 월을 전환하고 P는 동료 캘린더를 표시하며 ⌘K는 이벤트를 검색합니다.\n\n회의를 옮겨야 할 때 새 시간을 찾기는 연결된 캘린더들을 살핍니다. 이 가상의 주에서는 1 PM과 2 PM을 제안하는 겹침 패널이 선택 사항인 Conflict Preview 모드에서 오며, 실시간으로는 테스트하지 않았습니다."
+      "h": "a4de7ed5c398",
+      "t": "**모든 연결된 계정과 함께 팀원들의 캘린더도 볼 수 있습니다.** W 키를 눌러 주별 보기를 보고, P 키를 눌러 누가 바쁜지 확인하세요. D와 M은 일별 및 월별 보기로 전환하고, ⌘K는 이벤트를 검색합니다.\n\n회의 일정을 다시 잡으려면 Find a new time이 캘린더 전반에서 가능한 시간을 찾습니다. 여기에 표시된 겹침 패널은 선택형 Conflict Preview mod가 추가합니다. 제안된 오후 1시와 오후 2시는 샘플 주간 기준입니다."
     },
     "rev:calendar:story:week-planning.img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "사이드바에 Scheduling, Meet with, My calendars가 있고, 이벤트 패널에 Find a new time이 있으며, 겹치는 회의에 1 PM과 2 PM을 제안하는 선택 사항인 Conflict Preview 모드가 있는 Agent-Native Calendar의 합성 주"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "a445b9346be5",
-      "t": "**기본 예약 페이지 하나로 충분하다면 Google Calendar는 이미 모든 개인 계정에 무료로 하나를 제공합니다.** 추가 기능은 Google에 결제합니다. 적격한 유료 플랜은 여러 캘린더를 한 번에 확인하고, 게스트 알림을 보내고, Stripe 결제를 받습니다."
+      "h": "8b704ea27938",
+      "t": "**두 캘린더 모두 무료 예약 링크를 제공합니다.** 개인 Google Calendar 계정에는 예약 페이지가 하나 포함됩니다. 조건에 맞는 유료 요금제는 여러 캘린더를 한 번에 확인하고, 게스트에게 리마인더를 보내며, Stripe 결제를 받을 수도 있습니다."
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "57ff6859078b",
-      "t": "Agent-Native Calendar의 오픈소스 템플릿 코드에서 예약 링크는 다음을 지원합니다 "
+      "h": "f1db87b95ed8",
+      "t": "Agent-Native Calendar의 코드는 "
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
       "h": "e312089a6f07",
@@ -495,6 +487,10 @@
     "rev:calendar:slides[0].alt": {
       "h": "9756b198f78b",
       "t": "시간대 두 개가 나란히 있고 Studio planning, Review new concepts, Design workshop 일정 세 개가 있는 Agent-Native Calendar의 주간 보기"
+    },
+    "rev:calendar:perf": {
+      "h": "11bfc4a7edf4",
+      "t": "**Agent-Native Calendar는 5,000개 일정을 1.2초에 가져왔습니다. Thunderbird는 거의 3분이 걸렸습니다.** 5개월을 이동하는 것도 Agent-Native Calendar가 더 빨랐습니다. Thunderbird가 일정 5개를 찾는 것은 조금 더 빨랐습니다."
     }
   }
 }

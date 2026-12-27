@@ -153,8 +153,8 @@
       "t": "예상되는 점"
     },
     "rev:audacity:compat.table.row[0].c[0]": {
-      "h": "795a3c694927",
-      "t": "트랙을 오디오로 내보내기"
+      "h": "1229dbd0e5c8",
+      "t": "세션 가져오기 안내 없음"
     },
     "rev:audacity:compat.table.row[0].c[1]": {
       "h": "c1a19f335808",
@@ -190,7 +190,7 @@
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
       "h": "7394e107a6a3",
-      "t": "잡음을 학습하는 버튼과 제거량을 조절하는 슬라이더가 있는 Audacity의 Noise reduction 창"
+      "t": "Audacity의 Noise reduction 창입니다. 노이즈를 학습하는 버튼과 제거량을 조정하는 슬라이더가 있습니다."
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -213,20 +213,20 @@
       "t": "Audacity에서 음성과 음악을 믹싱할 수 있나요?"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "fcea55285095",
-      "t": "**네, 음성용 트랙 하나와 음악 조각마다 하나씩 있으면 됩니다.** “How does Audacity feel next to Adobe Audition?” 아래 그림의 에피소드에서는 내레이터, 테마, 배경, 마무리 음악에 각각 색상이 있습니다."
+      "h": "4fb50cf8d305",
+      "t": "저희 팟캐스트에는 색상 코드가 적용된 트랙이 네 개 있습니다. 내레이터, 오프닝 테마, 배경 음악, 클로징 음악마다 볼륨 컨트롤이 따로 있습니다."
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
       "h": "0cd1f8e9545e",
       "t": "**클립에서 바로 음성 아래에 깔리는 음악의 볼륨을 낮출 수 있습니다.** 말이 멈추면 다시 높이면 됩니다."
     },
     "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "c28cbebe6481",
-      "t": "**믹서 창이 없습니다.** 그래서 음량과 효과를 트랙 하나씩 설정합니다. 인터뷰에는 충분합니다. 트랙이 스무 개인 쇼라면 Audition이 관리하기 더 쉽습니다."
+      "h": "a0836f6477b9",
+      "t": "믹서 창이 없으므로 볼륨과 효과는 트랙 하나씩 설정합니다. 인터뷰에는 그 정도면 충분합니다. 트랙이 스무 개인 쇼에서는 Audition이 관리하기 더 쉽습니다."
     },
     "rev:audacity:story:beep.heading": {
-      "h": "a9b88a627273",
-      "t": "주변 단어를 자르지 않고 삐 소리만 제거할 수 있나요?"
+      "h": "006c1ef7bb7c",
+      "t": "말 위에 겹친 비프음을 제거할 수 있나요?"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
       "h": "09823281cf50",
@@ -460,29 +460,13 @@
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
-    "rev:audacity:slides[1].alt": {
-      "h": "a83f4a770119",
-      "t": "Audacity 4.0.2에서 소음 전용 프로필 선택으로 합성 벤치 오디오에서 실행 중인 Noise Reduction."
-    },
-    "rev:audacity:slides[1].caption": {
-      "h": "85bbe9e64092",
-      "t": "합성 벤치 오디오. 멈춤은 잘라 냈고 실제 시간보다 빠르게 재생됩니다."
-    },
-    "rev:audacity:slides[1].clip.alt": {
-      "h": "a83f4a770119",
-      "t": "Audacity 4.0.2에서 소음 전용 프로필 선택으로 합성 벤치 오디오에서 실행 중인 Noise Reduction."
-    },
-    "rev:audacity:slides[1].clip.caption": {
-      "h": "85bbe9e64092",
-      "t": "합성 벤치 오디오. 멈춤은 잘라 냈고 실제 시간보다 빠르게 재생됩니다."
-    },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",
       "t": "Audacity에서 단어에 비프 소리를 넣을 수 있나요?"
     },
     "rev:audacity:story:bleep-word.b[0].t[0]": {
-      "h": "868e38403740",
-      "t": "**네. 단어를 선택한 뒤 Generate > Tone을 선택하세요.** 톤이 선택한 부분만 정확히 채우므로 문장의 나머지는 있던 자리에 그대로 남습니다."
+      "h": "451a5079b4af",
+      "t": "단어를 선택하고 Generate > Tone을 선택하세요. **비프음이 문장의 나머지를 밀지 않고 그 단어를 대신합니다.**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
       "h": "c85c0c86a36e",

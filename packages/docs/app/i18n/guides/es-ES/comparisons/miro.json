@@ -365,8 +365,8 @@
       "t": "**Ninguna de las alternativas importa un tablero entero de Miro.** Solo los diagramas de flujo de Mermaid (.mmd) llegan como diagramas editables."
     },
     "alt:miro:compat.table.caption": {
-      "h": "e180eaf4bf65",
-      "t": "Ambas notas cubren abrir los mismos 10 diagramas de flujo publicados en el formato .mmd que Miro exporta para diagramas Mermaid. No los exportamos desde Miro ni probamos la vuelta."
+      "h": "4addfa55ad75",
+      "t": "Abrimos los mismos 10 diagramas de flujo de Mermaid publicados en ambas aplicaciones. Usan el formato .mmd que exporta Miro. No los exportamos desde Miro ni probamos el viaje de vuelta."
     },
     "alt:miro:compat.table.col[0]": {
       "h": "f1a1dbe53946",

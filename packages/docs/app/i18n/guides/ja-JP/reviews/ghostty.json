@@ -89,12 +89,12 @@
       "t": "Ghostty で Git のログを表示した画面。変更された各ファイルの横に緑と赤の印があり、下部にプロンプトが表示されている"
     },
     "rev:ghostty:slides[0].alt": {
-      "h": "813dfe30f57d",
-      "t": "架空のフェリー運航ログを検索している Ghostty 端末。"
+      "h": "bfd7aa7fccf9",
+      "t": "Ghostty はターミナルの出力の中で検索結果を順にたどります。"
     },
     "rev:ghostty:slides[0].clip.alt": {
-      "h": "813dfe30f57d",
-      "t": "架空のフェリー運航ログを検索している Ghostty 端末。"
+      "h": "bfd7aa7fccf9",
+      "t": "Ghostty はターミナルの出力の中で検索結果を順にたどります。"
     },
     "rev:ghostty:slides[1].alt": {
       "h": "b0efaa928374",
@@ -149,16 +149,16 @@
       "t": "予想される動作"
     },
     "rev:ghostty:compat.table.row[0].c[0]": {
-      "h": "71992f5dca5d",
-      "t": "個別のテストは未実施"
+      "h": "ce807032eba2",
+      "t": "zsh の設定は動作しました"
     },
     "rev:ghostty:compat.table.row[0].c[1]": {
       "h": "67643b4d08f4",
       "t": "同じシェルを使い続ければ、いつものエイリアス、スクリプト、プロンプトも違和感なく使えるはずです。"
     },
     "rev:ghostty:compat.table.row[1].c[0]": {
-      "h": "277263803927",
-      "t": "移行は未テスト"
+      "h": "abf5a7b26a02",
+      "t": "手作業でスクリプトに移します"
     },
     "rev:ghostty:compat.table.row[1].c[1]": {
       "h": "05df82f7d09d",
@@ -221,16 +221,16 @@
       "t": "。"
     },
     "rev:ghostty:story:search.heading": {
-      "h": "08c0b9abf40c",
-      "t": "以前の出力から必要な情報を見つけられる？"
+      "h": "290b6a71ccc6",
+      "t": "画面からスクロールして消えたエラーを探せますか？"
     },
     "rev:ghostty:story:search.b[0].t[0]": {
-      "h": "8afe18b1378f",
-      "t": "**はい。スクロールして見逃したエラーを見つけるのにも十分です。**MacではCommand-F、LinuxではCtrl-Shift-Fを押すと、ペイン内全体を検索できます。この機能がないとする古いレビューの情報は更新されていません。"
+      "h": "fb4eb70f2200",
+      "t": "**検索はペイン全体を対象にします。** Mac では Command-F、Linux では Ctrl-Shift-F を押して、スクロールバックの中のエラーを探せます。"
     },
     "rev:ghostty:story:search.b[1].img[0].alt": {
-      "h": "3bcf96409152",
-      "t": "reftable を検索するボックスが表示された Ghostty。4件の一致のうち1件がオレンジ色、残りは黄色で強調表示されている"
+      "h": "34ab7b454b17",
+      "t": "Ghostty はターミナル内の一致行間を移動し、現在の一致をオレンジ色でハイライトします"
     },
     "rev:ghostty:story:search.b[2].t[0]": {
       "h": "24d320a9690f",
@@ -365,8 +365,8 @@
       "t": "**変更は通常1行で済みます。**たとえば、フォントサイズを変更できます。初めて設定するときは、項目名を探すのに時間がかかります。"
     },
     "rev:ghostty:story:settings.b[2].t[0]": {
-      "h": "03bf5e55a7f2",
-      "t": "Ghosttyでは、各設定項目の説明を表示できます。"
+      "h": "77af8a277a99",
+      "t": "Ghostty は各設定の説明を表示できます。ここでは、クイックターミナルが画面のどの端からスライドして入るかを示しています。"
     },
     "rev:ghostty:story:settings.b[3].img[0].alt": {
       "h": "94ed09a4a371",
@@ -377,8 +377,8 @@
       "t": "Macの場合"
     },
     "rev:ghostty:story:settings.b[4].t[0]": {
-      "h": "bfbc19b6f6b0",
-      "t": "何も変更する必要がないかもしれません。Ghosttyは設定なしですぐ使えるように作られているので、調整を始める前に数日使ってみてください。"
+      "h": "4f66794528d3",
+      "t": "既定設定で問題なければ、設定ファイルなしで Ghostty を実行できます。"
     },
     "rev:ghostty:story:settings.credit[0]": {
       "h": "949b2bad4e06",

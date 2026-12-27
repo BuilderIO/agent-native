@@ -161,8 +161,8 @@
       "t": "在开发者添加存储功能之前，Univer Sheets 不会保存任何内容。请在客户使用前**确定更改保存的位置**。"
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "c0e0e8356268",
-      "t": "我可以开发报价工具吗？"
+      "h": "b91e1d95022a",
+      "t": "客户能在我的网站上为订单报价吗？"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
       "h": "159c65805c8f",
@@ -257,8 +257,8 @@
       "t": "。"
     },
     "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "t": "Univer 适合做销售报告吗？"
+      "h": "ab324347d7dd",
+      "t": "我能看到某个地区的销售额由哪些订单构成吗？"
     },
     "rev:univer:story:filters.b[0].t[0]": {
       "h": "989de3c53b9b",

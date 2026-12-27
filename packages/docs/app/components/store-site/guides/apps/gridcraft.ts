@@ -54,11 +54,16 @@ export const gridcraft: AppGuide = {
     {
       kind: "story",
       id: "formulas",
-      heading: "Do your formulas work in GridCraft?",
+      heading: "Which Excel formulas can I use in GridCraft?",
       blocks: [
         {
           text: [
-            "**XLOOKUP found the same price in both apps** on a short price list.",
+            "GridCraft lists ",
+            {
+              text: "505 of Excel’s 523 functions",
+              href: "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/function-parity.md",
+            },
+            " as working, including SUM, IF, COUNTIF, FILTER, UNIQUE and LET. **XLOOKUP returned the same price for a monitor arm in both apps.**",
           ],
         },
         {
@@ -78,16 +83,6 @@ export const gridcraft: AppGuide = {
               width: 2000,
               height: 780,
             },
-          ],
-        },
-        {
-          text: [
-            "GridCraft lists ",
-            {
-              text: "505 of Excel’s 523 functions",
-              href: "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/function-parity.md",
-            },
-            " as working, including SUM, IF, COUNTIF, FILTER, UNIQUE and LET.",
           ],
         },
         {
@@ -147,16 +142,16 @@ export const gridcraft: AppGuide = {
     {
       kind: "story",
       id: "pivottables",
-      heading: "Can GridCraft make PivotTables?",
+      heading: "Can I group sales by month in a PivotTable?",
       blocks: [
         {
           text: [
-            "**Yes, but dates can end up in the totals.** GridCraft initially added our dates as amounts instead of grouping sales by month.",
+            "**GridCraft initially added our dates together as if they were sales figures.** We had to move the dates into monthly groups.",
           ],
         },
         {
           text: [
-            "Excel grouped the dates automatically. Grouping them by month in GridCraft gave us the same totals on Mac.",
+            "Excel grouped the dates automatically. Both Mac apps then gave us the same totals.",
           ],
         },
         {
@@ -177,7 +172,7 @@ export const gridcraft: AppGuide = {
               text: "couldn’t drag the date field",
               href: "https://github.com/storytold/gridcraft/issues/4903",
             },
-            " into place. Allow time to set up the grouping before a deadline.",
+            " into place.",
           ],
         },
         {
@@ -238,7 +233,7 @@ export const gridcraft: AppGuide = {
     {
       kind: "story",
       id: "charts",
-      heading: "Are the charts ready for clients?",
+      heading: "Can I give two charts the same scale?",
       blocks: [
         {
           text: [

@@ -189,12 +189,12 @@
       "t": "목록을 입력하거나 붙여 넣고 메뉴에서 배치 방식을 선택하세요."
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "파일이 열리지 않았습니다"
+      "h": "a1e073465097",
+      "t": "DOT 파일을 가져옴"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "OmniGraffle은 DOT 언어의 일부만 지원한다고 안내합니다. Omni 계정 없이 시도한 DOT 파일 하나는 열리지 않았고, 이유를 알 수 없었습니다."
+      "h": "8c44db4a2b06",
+      "t": "OmniGraffle은 DOT 언어의 일부만 지원한다고 안내합니다. OmniGraffle 7.26.1은 테스트 DOT 파일을 레이블까지 가져왔지만, Omni 계정 없이 했던 이전 시도에서는 파일이 열리지 않았습니다."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -217,8 +217,8 @@
       "t": "왼쪽에는 항공 노선 목록이 있고, 오른쪽에는 같은 노선을 도시 원형 배치로 그린 Graphviz Online 화면"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "같은 도시들을 느슨한 연결망으로 배치한 Graphviz Online 화면. 연결된 도시끼리 가까이 있습니다."
+      "h": "06f42e70904f",
+      "t": "위쪽에 경로 목록이 보이는 동안 Graphviz Online에서 항공사 노선 네트워크를 가로질러 이동하기"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "DOT 목록을 편집하지 않고 Engine 메뉴에서 레이아웃을 전환할 수 있습니다."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**연결 관계를 확인해야 한다면 Patchwork는 피하세요.** 도시만 표시하고 경로는 모두 빠뜨렸습니다."
+      "h": "5882e73761d2",
+      "t": "**Patchwork는 도시 18개는 모두 유지했지만 노선 51개를 모두 버렸습니다.** 시도한 나머지 일곱 개 레이아웃은 모든 연결을 보여 줬습니다."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "."
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "Graphviz Online으로 괜찮은 순서도를 그릴 수 있나요?"
+      "h": "b11317fa6a98",
+      "t": "순서도 화살표가 라벨을 가로지르면 어떻게 하나요?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**선이 제목을 가로지르거나 길게 우회할 수 있습니다.** 수동 편집기에서 상자를 손으로 배치하면 팀 간 플로차트 인수인계가 더 명확해질 수 있습니다."
+      "h": "9cd9450e4f4b",
+      "t": "**화살표를 드래그해 치울 수는 없습니다.** Graphviz Online은 선을 자동으로 그어 주며, 때로는 제목을 가로지르거나 팀 사이를 길게 우회하기도 합니다."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",

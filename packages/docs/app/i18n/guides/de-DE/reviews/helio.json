@@ -161,8 +161,8 @@
       "t": "Kann Helio mir helfen, in einer Tonleiter zu schreiben, die ich nicht kenne?"
     },
     "rev:helio:story:scales.body": {
-      "h": "00b0c4965da2",
-      "t": "**Ja. Helio hebt die Zeilen hervor, die zu Ihrer Tonleiter gehören**, damit Sie leichter erkennen, wenn eine Note nicht passt.\n\nEine Melodie kann zwischendurch die Tonleiter wechseln. Dann ändern sich auch die helleren Zeilen. Der Custom scale-Mod fügt Studio Blues hinzu, eine Tonleiter, die Sie selbst bearbeiten können. Im Clip wechselt Morning Tune von C Ionian zu C Phrygian, wenn C Phrygian gewählt und Apply gedrückt wird, sodass ein anderer Satz von Zeilen aufleuchtet. Mit Undo kommt C Ionian dann zurück. Diese eingebaute Änderung ist getrennt von Studio Blues, der weiterhin daneben steht.\n\nHören Sie sich die Passage nach dem Ändern der Tonleiter noch einmal an, denn einige Noten können sich verschieben."
+      "h": "b46c27359b80",
+      "t": "**Helio hebt die Zeilen Ihrer Skala hervor.** Eine Note in einer dunkleren Zeile fällt sofort auf.\n\nDie hervorgehobenen Zeilen folgen Skalenwechseln innerhalb einer Tonart. Wechseln Sie von C Ionian zu C Phrygian, ändern sich die hervorgehobenen Zeilen mit Ihnen.\n\nHelio behandelt diese Skalen selbst. Die Custom scale-Mod fügt Studio Blues hinzu, die hier gezeigte bearbeitbare Skala.\n\nEin Skalenwechsel kann auch Noten verschieben, sodass dieselbe Passage anders klingen kann."
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -177,8 +177,8 @@
       "t": "Kann Helio Akkorde in Arpeggios umwandeln?"
     },
     "rev:helio:story:arpeggios.body": {
-      "h": "d0bb536c2c58",
-      "t": "**Ja, aber der Einstieg ist mit Ableton Live einfacher.** Der Arpeggiator ist in Live bereits enthalten.\n\nIn Helio brauchen Sie zuerst ein Muster. Sie können es aus eigenen Noten erstellen oder über unseren Arpeggio patterns-Mod laden. Hier werden fünf Muster zur Auswahl angezeigt. Ihr Akkord braucht mindestens drei Noten. Mit Rückgängig können Sie ihn wiederherstellen."
+      "h": "c9c63aed6a9a",
+      "t": "**Helio braucht ein Muster, bevor es einen Akkord in einzelne Noten zerlegen kann.** Ableton Live kommt mit einem sofort einsatzbereiten Arpeggiator.\n\nErstelle ein Muster aus deinen eigenen Noten oder wähle eines der fünf in der Mod Arpeggio patterns. Dein Akkord braucht mindestens drei Noten, und Rückgängig bringt ihn zurück."
     },
     "rev:helio:story:arpeggios.img[0].alt": {
       "h": "976852e40adb",
@@ -189,12 +189,12 @@
       "t": "Können Sie zu einer früheren Version zurückkehren?"
     },
     "rev:helio:story:saving.body": {
-      "h": "d6359b2ca846",
-      "t": "**Ja. Du kannst Versionen innerhalb eines Projekts speichern**, sodass du mit einer neuen Idee nicht die alte verlierst oder einen Ordner voller Kopien pflegen musst. Die Seite Versions page listet die Projektänderungen links auf, Spur für Spur, mit einem Revisionsbaum rechts, der bei Project start beginnt.\n\nEine bearbeitete Melodie blieb nach dem Beenden und erneuten Öffnen gespeichert."
+      "h": "1c0f74da0798",
+      "t": "**Helio speichert Versionen innerhalb des Projekts und verzweigt von jedem früheren Punkt aus.** Eine neue Idee auszuprobieren bedeutet nicht, die alte zu verlieren oder einen Ordner voller Kopien zu behalten.\n\nIm Revisionsbaum rechts verzweigt sich Base arrangement in Alternate ending und Strings variation. Eine bearbeitete Melodie blieb nach dem Beenden und erneuten Öffnen gespeichert."
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "c291c2dbc26a",
-      "t": "Die Seite Versions von Helio mit einer Liste Project changes links und einem Revision tree rechts, der Project start zeigt"
+      "h": "b7e2eec9ac38",
+      "t": "Helios Seite „Versions“ mit einem leeren Bereich „Project changes“ links und einem Revisionsbaum rechts, in dem sich Base arrangement in Alternate ending verzweigt und Strings variation über Project start liegt"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",

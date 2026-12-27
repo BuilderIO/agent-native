@@ -109,22 +109,14 @@
       "t": "RustyFiles：以大型圖片顯示 NASA 照片資料夾"
     },
     "rev:rustyfiles:slides[3].alt": {
-      "h": "0bc6cb1a9fe3",
-      "t": "RustyFiles：不解壓縮，直接瀏覽 ZIP 內容"
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3 在一個虛構的 FieldKit.zip 壓縮檔中瀏覽，沒有解壓縮。影片經過加速。"
     },
     "rev:rustyfiles:slides[4].alt": {
-      "h": "7a7fb652d280",
-      "t": "RustyFiles 1.3.3 直接瀏覽虛構的 FieldKit.zip 封存檔內容，未進行解壓縮。錄影已加速。"
-    },
-    "rev:rustyfiles:slides[4].clip.alt": {
-      "h": "7a7fb652d280",
-      "t": "RustyFiles 1.3.3 直接瀏覽虛構的 FieldKit.zip 封存檔內容，未進行解壓縮。錄影已加速。"
-    },
-    "rev:rustyfiles:slides[5].alt": {
       "h": "0b226081f238",
       "t": "RustyFiles：變更前先預覽所有新檔名"
     },
-    "rev:rustyfiles:slides[6].alt": {
+    "rev:rustyfiles:slides[5].alt": {
       "h": "45391d986eab",
       "t": "RustyFiles：查看哪些項目最佔空間"
     },
@@ -233,8 +225,8 @@
       "t": "並排顯示兩個資料夾"
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[1].t[0]": {
-      "h": "bc01512ba884",
-      "t": "**可以，而且這是讓 Mac 多裝一個應用程式的最佳理由。** 開啟第二個窗格後，移動檔案前就能看到它要移去哪裡，不必把兩個 Finder 視窗並排。您可以拖曳檔案過去，或從選單將它傳送到另一側。"
+      "h": "4a11b0d53038",
+      "t": "**兩個窗格並排顯示來源和目的地。** 你不用對齊兩個 Finder 視窗，就能看清檔案要去哪裡。直接拖過去，或從選單傳送到另一側。"
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[2].t[0]": {
       "h": "a359e77d4989",
@@ -249,8 +241,8 @@
       "t": "我可以不解壓縮 ZIP 就查看裡面的內容嗎？"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].alt": {
-      "h": "0bc6cb1a9fe3",
-      "t": "RustyFiles，不解壓縮就查看 ZIP 內容"
+      "h": "7f710a36dd42",
+      "t": "在 RustyFiles 中開啟 ZIP，不解壓檔案即可瀏覽其中的資料夾"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].detail": {
       "h": "4fb503593528",
@@ -301,12 +293,12 @@
       "t": "查看最佔空間的內容"
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[1].t[0]": {
-      "h": "07ced353f5f4",
-      "t": "**可以，適合快速找出一個大型資料夾。**RustyFiles 會把資料夾內容畫成方塊，方塊越大代表佔用空間越多。"
+      "h": "01a975cc4110",
+      "t": "RustyFiles 會把資料夾內容畫成方塊。最大的方塊佔用最多空間。"
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
-      "h": "038c29714fba",
-      "t": "**請先別直接相信總數。**它會略過無法開啟的檔案夾，因此決定要刪除哪些內容前，請先確認略過的檔案夾數量。"
+      "h": "68d76b8930f7",
+      "t": "**總計不包含 RustyFiles 無法開啟的資料夾。** 跳過的資料夾數量會告訴你這個檢視缺少多少資料夾。"
     },
     "rev:rustyfiles:qa[0][0]": {
       "h": "a997689714e0",
@@ -559,6 +551,10 @@
     "rev:rustyfiles:method[7][6]": {
       "h": "97bc95966510",
       "t": "。回報也涵蓋較舊版本。"
+    },
+    "rev:rustyfiles:slides[3].clip.alt": {
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3 在一個虛構的 FieldKit.zip 壓縮檔中瀏覽，沒有解壓縮。影片經過加速。"
     }
   }
 }

@@ -365,8 +365,8 @@
       "t": "**两种替代方案都无法导入完整的 Miro 画板。** 只有 Mermaid 流程图 (.mmd) 可以作为可编辑图表迁移过来。"
     },
     "alt:miro:compat.table.caption": {
-      "h": "e180eaf4bf65",
-      "t": "两种评级都涵盖打开同一组 10 张已发布的流程图，这些流程图采用 Miro 为 Mermaid 图导出的 .mmd 格式。我们没有从 Miro 导出它们，也没有测试返回路径。"
+      "h": "4addfa55ad75",
+      "t": "我们在两个应用中打开了同样 10 张已发布的 Mermaid 流程图。它们使用 Miro 导出的 .mmd 格式。我们没有从 Miro 导出这些文件，也没有测试返回往返。"
     },
     "alt:miro:compat.table.col[0]": {
       "h": "f1a1dbe53946",

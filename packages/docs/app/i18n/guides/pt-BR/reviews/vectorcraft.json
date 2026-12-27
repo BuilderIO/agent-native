@@ -189,24 +189,24 @@
       "t": "Envie um PDF se o cliente só precisar visualizar ou imprimir o logo. Se ele espera receber um arquivo .ai editável, faça o trabalho no Illustrator."
     },
     "rev:vectorcraft:story:pen-tablet.heading": {
-      "h": "16240e9f2126",
-      "t": "Sua mesa digitalizadora vai funcionar?"
+      "h": "d63cdb6b2e3e",
+      "t": "Quão confiável é a pressão da caneta no VectorCraft?"
     },
     "rev:vectorcraft:story:pen-tablet.b[0].t[0]": {
-      "h": "69ec2f3b77bc",
-      "t": "**Mesas digitalizadoras têm relatórios de bugs abertos.** Pessoas no rastreador de bugs do VectorCraft relatam cliques perdidos e linhas que ignoram a pressão, embora um usuário do Linux diga que uma atualização resolveu o problema dele."
+      "h": "03eb9ca5801b",
+      "t": "**Alguns usuários de mesa digitalizadora relatam que pressionar com mais força não muda a linha.** O rastreador de bugs do VectorCraft também tem relatos de cliques perdidos. Um usuário de Linux diz que uma atualização resolveu o problema dele."
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
       "h": "61b67bb4bca0",
       "t": "Não testamos uma mesa digitalizadora por conta própria. Usuários também relatam remapear atalhos de empilhamento de camadas no Mac e pontos de controle travando após distorção de envelope."
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
-      "h": "3012de4c1e01",
-      "t": "A vetorização de imagens é boa o suficiente para usar?"
+      "h": "1ad1cccb0056",
+      "t": "Quão fiel é uma imagem traçada em relação à original?"
     },
     "rev:vectorcraft:story:trace-a-photo.body": {
-      "h": "2bd6de1c8f2e",
-      "t": "**Traçar funciona melhor para arte estilizada do que para uma cópia fiel.** As cores podem mudar e detalhes finos podem parecer pontilhados, como nesta borboleta em que o laranja virou marrom.\n\nO Expand permite recolorir formas individuais, mas isso é lento em uma foto cheia. O VectorCraft recomenda começar com uma imagem de no máximo 1.500 pixels de largura."
+      "h": "bda581d18317",
+      "t": "**O laranja da borboleta virou marrom depois do traçado.** Detalhes finos também podem ficar manchados. Isso faz do traçado um ponto de partida melhor para uma ilustração estilizada do que para uma cópia fiel.\n\nExpand permite recolorir formas individuais, mas isso é lento em uma foto cheia de detalhes. O VectorCraft recomenda começar com uma imagem de no máximo 1.500 pixels de largura."
     },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -385,8 +385,8 @@
       "t": "No Agent-Native, dois mods somente leitura ajudam a refinar ícones antes da exportação: Compare gaps marca o espaço irregular em uma fileira ou coluna de formas, e Flag fractional edges contorna formas cujas bordas ficam entre pixels inteiros na escala de exportação."
     },
     "rev:vectorcraft:story:print-and-type.heading": {
-      "h": "e8c0b2e5ca0b",
-      "t": "Como o aplicativo lida com tipografia, arquivos para impressão e automação?"
+      "h": "6441423ad246",
+      "t": "Posso preparar um design para impressão?"
     },
     "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
       "h": "1e75e3e6c465",

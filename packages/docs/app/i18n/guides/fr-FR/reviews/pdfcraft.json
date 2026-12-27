@@ -229,8 +229,8 @@
       "t": "Les créateurs de PdfCraft préviennent que **l’exportation vers Word fait perdre la mise en page**. Prévoyez donc de remettre le résultat en forme."
     },
     "rev:pdfcraft:story:pages.heading": {
-      "h": "92a3b3c9533b",
-      "t": "PdfCraft peut-il combiner, diviser et réorganiser des pages ?"
+      "h": "b7d1d6e82bf8",
+      "t": "Puis-je placer les pages de plusieurs PDF dans l’ordre que je veux ?"
     },
     "rev:pdfcraft:story:pages.body": {
       "h": "6c15fcacd225",
@@ -277,12 +277,12 @@
       "t": "La liste des lacunes de PdfCraft concernant les formulaires et les signatures"
     },
     "rev:pdfcraft:story:edit-text.heading": {
-      "h": "0ffea60ca8d0",
-      "t": "PdfCraft peut-il modifier le texte d’un PDF ?"
+      "h": "84f609931eab",
+      "t": "Puis-je corriger une coquille sans perturber la mise en page ?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "d59245e556ee",
-      "t": "**Si vous avez le document d'origine, modifiez-le là et générez un nouveau PDF.** Une petite modification de texte peut perturber la page autour : remplacer un mot a décalé les puces et les retraits sur une page, même si la police est restée la même.\n\nSur Mac, des cadres délimitent le texte modifiable. PdfCraft n'utilise que des polices sous licence libre installées sur votre ordinateur, le remplacement peut donc sembler différent."
+      "h": "1ced940e4bf7",
+      "t": "**Le remplacement d’un mot a décalé les puces et les retraits sur notre page**, même si la police est restée la même. Si vous disposez du document d’origine, modifiez-le là-bas et générez un nouveau PDF.\n\nSur Mac, des cadres indiquent le texte modifiable. PdfCraft n’utilise que des polices sous licence ouverte installées sur votre ordinateur, le texte de remplacement peut donc avoir un aspect différent."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",

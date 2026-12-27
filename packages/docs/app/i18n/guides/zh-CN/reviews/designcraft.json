@@ -157,12 +157,12 @@
       "t": "选择图片文件夹后，丢失的图片恢复了，但 DesignCraft 将它们嵌入了文件。EPS 图片仍然缺失。"
     },
     "rev:designcraft:story:missing-text.heading": {
-      "h": "aba7af3fdb4b",
-      "t": "DesignCraft 处理长篇文章的效果如何？"
+      "h": "3a30a1b7efc0",
+      "t": "移动图片时，文字会跟着环绕吗？"
     },
     "rev:designcraft:story:missing-text.b[0].t[0]": {
-      "h": "4d2c90fefd4a",
-      "t": "**文章排好版后，您仍然可以移动图片。**观察文字栏如何在画作一侧变窄，并填满图片移开后留下的空间。"
+      "h": "4ef76f12a95b",
+      "t": "**移动这幅画时，各栏会重新排版。**画作移入的一侧行会变短，移出的一侧则会填满空出的空间。"
     },
     "rev:designcraft:story:missing-text.b[1].t[0]": {
       "h": "84f6295b13d9",
@@ -181,8 +181,8 @@
       "t": "我可以重复使用旧的 InDesign 版面吗？"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "e6396b78187c",
-      "t": "**导入的 .indd 文件丢失了文字。** DesignCraft 单独的导入工具打开了我们试过的全部 4 个文件，而每个文件都丢了文字。"
+      "h": "deb83454920a",
+      "t": "DesignCraft 单独的导入工具打开了我们试的全部四个 .indd 文件。**每个文件都丢了文字。**"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -193,8 +193,8 @@
       "t": "DesignCraft 还会在无警告的情况下丢弃尾注，而且无法保存回 .indd。"
     },
     "rev:designcraft:story:styles.heading": {
-      "h": "b92c736705f9",
-      "t": "重新设置版面样式有多容易？"
+      "h": "aba0aba645bb",
+      "t": "我能一次改掉简报里的所有标题吗？"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
       "h": "9d5b1fd76de7",

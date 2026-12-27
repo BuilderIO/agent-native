@@ -156,7 +156,7 @@ export const syncthing: AppGuide = {
       blocks: [
         {
           text: [
-            "**Both computers need to be online at the same time.** If you edit a photo on your desktop while your laptop is asleep, keep the desktop on until the laptop can get the photo.",
+            "**For a direct transfer, both computers need to be online at the same time.** If you edit a photo on your desktop while your laptop is asleep, keep the desktop on until the laptop can get the photo.",
           ],
         },
         {
@@ -257,7 +257,7 @@ export const syncthing: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. A receive-only folder keeps your local edits from spreading while it still takes updates from your other computers.** A draft added on one copy was still missing from the other eleven seconds later.",
+            "A receive-only folder accepts updates from your other computers but keeps your edits local. We added a draft to one of two copies running on the same Mac. Eleven seconds later, the other copy still didn’t have it.",
           ],
         },
         {
@@ -272,9 +272,7 @@ export const syncthing: AppGuide = {
           ],
         },
         {
-          text: [
-            "You can still add a file to that copy. Syncthing marks it as a local addition instead of sending it to your other devices.",
-          ],
+          text: ["Syncthing marked the draft as a local addition."],
         },
         {
           text: [

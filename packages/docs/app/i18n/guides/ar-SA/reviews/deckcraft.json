@@ -177,8 +177,8 @@
       "t": "هل يمكنني الاعتماد على DeckCraft في عرض تقديمي مباشر؟"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "a956153d9d23",
-      "t": "**قد تبدو التأثيرات مختلفة في DeckCraft، وقد تصل ملاحظات المتحدث إلى شاشة الجمهور.** يضع كلا التطبيقين التأثيرات بين الشرائح في علامة Transitions، لكن بعض التأثيرات يبدو مختلفًا في DeckCraft.\n\nيفتح DeckCraft ملاحظات المتحدث في نافذة منفصلة. أبقِها على شاشتك نفسها، لأن أحد مقدمي العروض رأى الملاحظات على شاشة الجمهور أيضًا.\n\nيذكر DeckCraft وجود 64 تأثير حركة ولا يدعم فيديو WMV. أبلغ المستخدمون عن عطل على MacBook Pro مع Touch Bar وفيديو لم يبدأ على Linux."
+      "h": "e28bdbc07153",
+      "t": "**رأى مقدم عرض واحد ملاحظات المتحدث على شاشة الجمهور.** يفتح DeckCraft الملاحظات في نافذة منفصلة، لذا موضعها مهم عندما تشارك شاشة.\n\nستجد انتقالات الشرائح في التبويب نفسه كما في PowerPoint، لكن بعضها يبدو مختلفا في DeckCraft.\n\nيُدرج DeckCraft 64 تأثير حركة ولا يدعم فيديو WMV. أبلغ مستخدمون عن عطل على MacBook Pro مع Touch Bar وفيديو لن يبدأ على Linux."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -233,8 +233,8 @@
       "t": "مقاطع الفيديو وطريقة عرض مقدّم العرض"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.heading": {
-      "h": "70886989e0a2",
-      "t": "هل ستبدو شرائح PowerPoint كما هي في DeckCraft؟"
+      "h": "7c18f7133c10",
+      "t": "هل ستتسع عناوين PowerPoint الخاصة بي ما زالت؟"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
       "h": "ea908dbaf678",
@@ -269,8 +269,8 @@
       "t": "خطوط DeckCraft على الويب ودعم اللغات"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
-      "h": "2006ecaa3c84",
-      "t": "هل يمكنني إعادة استخدام الشرائح والصور والنصوص في DeckCraft؟"
+      "h": "37bd714e1f36",
+      "t": "ما مقدار العرض الموجود الذي يمكنني إعادة استخدامه؟"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
       "h": "b15edb8486be",

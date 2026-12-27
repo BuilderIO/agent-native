@@ -189,12 +189,12 @@
       "t": "輸入或貼上清單，再從選單選擇排版方式。"
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "我們的檔案無法開啟"
+      "h": "a1e073465097",
+      "t": "我們的 DOT 檔案匯入成功"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "OmniGraffle 表示只支援 DOT 語言的一部分。我們在沒有 Omni 帳戶的情況下試用的那一個 DOT 檔案無法開啟，而且我們無法判斷原因。"
+      "h": "8c44db4a2b06",
+      "t": "OmniGraffle 表示僅支援 DOT 語言的一部分。OmniGraffle 7.26.1 匯入了我們的 DOT 檔案及其標籤；先前在沒有 Omni 帳號的情況下嘗試時，有一個檔案無法開啟。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -217,8 +217,8 @@
       "t": "左側是航空路線清單，右側是 Graphviz Online 根據相同路線畫出的城市圓環圖"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "Graphviz Online 中相同的城市改排成較鬆散的網絡圖，相連的城市彼此靠近"
+      "h": "06f42e70904f",
+      "t": "在 Graphviz Online 中平移瀏覽航空路線網絡時，路線清單仍保持在畫面中"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "你可以從 Engine 選單切換版面配置，不必編輯 DOT 清單。"
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**如果您需要查看連線，請避免使用 Patchwork。** 它顯示了城市，卻省略了所有路線。"
+      "h": "5882e73761d2",
+      "t": "**Patchwork 保留了全部 18 個城市，卻捨棄了全部 51 條路線。**我們試過的其他七種版面配置都顯示了所有連接。"
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "."
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "Graphviz Online 能畫出好用的流程圖嗎？"
+      "h": "b11317fa6a98",
+      "t": "如果流程圖箭頭穿過標籤，該怎麼辦？"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**線條可能會穿過標題，或繞很遠的路。** 在手動編輯器中手動擺放方塊，可以讓團隊之間的流程圖交付更清楚。"
+      "h": "9cd9450e4f4b",
+      "t": "**您無法把箭頭拖開。**Graphviz Online 會代您安排線路，有時會穿過標題，或在團隊之間走長遠的繞路。"
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",

@@ -63,21 +63,36 @@ export const brave: AppGuide = {
         {
           app: "Chrome bookmarks",
           cells: [
-            { status: "unknown", text: "Import documented" },
+            {
+              status: "verified",
+              text: "Brave’s code imports them",
+              source:
+                "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L134-L266",
+            },
             "**Brave says it imports Chrome bookmarks.** We didn’t test importing them.",
           ],
         },
         {
           app: "Chrome extensions",
           cells: [
-            { status: "unknown", text: "Documented, not tested" },
+            {
+              status: "partial",
+              text: "Web Store extensions only",
+              source:
+                "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L134-L266",
+            },
             "Brave says you can install extensions from the Chrome Web Store. It also offers its own copy of uBlock Origin.",
           ],
         },
         {
           app: "Saved passwords",
           cells: [
-            { status: "unknown", text: "Export from Chrome" },
+            {
+              status: "partial",
+              text: "By file, not direct import",
+              source:
+                "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L134-L266",
+            },
             "Google explains how to export passwords from Chrome. **Anyone who opens the file can read them, so delete it when you’re done.**",
           ],
         },
@@ -130,11 +145,11 @@ export const brave: AppGuide = {
     {
       kind: "story",
       id: "can-i-bring-everything-from-chrome",
-      heading: "Can I bring everything from Chrome?",
+      heading: "What carries over from Chrome?",
       blocks: [
         {
           text: [
-            "**You can move your bookmarks and extensions.** Brave says it imports Chrome bookmarks and lets you install extensions from the Chrome Web Store.",
+            "**Brave says it can import your Chrome bookmarks.** You can install extensions from the Chrome Web Store.",
           ],
         },
         {
@@ -144,7 +159,7 @@ export const brave: AppGuide = {
         },
         {
           text: [
-            "You can keep Chrome while you try it. Start with a few sites you use every day, and check that you can sign in and that your password manager works.",
+            "You can keep Chrome installed alongside Brave while you switch.",
           ],
         },
       ],
@@ -156,7 +171,7 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. Click the lion in the address bar to see what it blocked on the page you’re reading.",
+            "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. On our two sample pages, the lion in the address bar reported five items blocked on Harbor Ferries and none on Larkhollow Journal.",
           ],
         },
         {

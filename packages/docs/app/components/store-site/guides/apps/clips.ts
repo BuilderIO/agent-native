@@ -54,7 +54,12 @@ export const clips: AppGuide = {
         {
           app: "Public Loom video (MP4 available)",
           cells: [
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "verified",
+              text: "Copies the public MP4",
+              source:
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/actions/import-loom-recording.ts",
+            },
             "Pasting a public Loom URL copies a downloadable MP4 into your connected storage.",
           ],
         },
@@ -68,7 +73,12 @@ export const clips: AppGuide = {
         {
           app: "Public Loom transcript",
           cells: [
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "verified",
+              text: "Imports public transcripts",
+              source:
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/actions/import-loom-recording.ts",
+            },
             "Imports a public transcript alongside the video.",
           ],
         },
@@ -155,12 +165,12 @@ export const clips: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and unlike in Loom, trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back.",
+            "Trimming is free in Clips, unlike in Loom. The parts you cut stay on the timeline in gray, so you can bring them back.",
           ],
         },
         {
           text: [
-            "**A trim only changes what plays.** The cut parts are still in the original file, so if they show something private, export the edited video, check it and share a new upload of that.",
+            "**Trimming leaves the original footage in the file.** If you cut something private, export the edited video, check it and share only the new upload.",
           ],
         },
         {
@@ -235,11 +245,11 @@ export const clips: AppGuide = {
     {
       kind: "story",
       id: "comments",
-      heading: "Can people comment on one moment in your video?",
+      heading: "Can a reviewer point to a moment in the recording?",
       blocks: [
         {
           text: [
-            "**Yes. Each comment keeps its place in the recording**, so nobody has to describe which moment they mean.",
+            "**Each comment is tied to a point on the timeline.** A reviewer can flag a mistake without writing down the time.",
           ],
         },
         {

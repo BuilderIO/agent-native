@@ -173,8 +173,8 @@
       "t": "O que esperar"
     },
     "rev:opencode:compat.table.row[0].c[0]": {
-      "h": "3f083d0a0463",
-      "t": "Documentado, não testado"
+      "h": "39187566135a",
+      "t": "Lido quando não há AGENTS.md"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
       "h": "62c8889c6c84",
@@ -261,12 +261,12 @@
       "t": "."
     },
     "rev:opencode:story:several.heading": {
-      "h": "317c808f777a",
-      "t": "O OpenCode consegue trabalhar em várias tarefas ao mesmo tempo?"
+      "h": "7e0cbf4bb8f3",
+      "t": "Como acompanho vários trabalhos de programação ao mesmo tempo?"
     },
     "rev:opencode:story:several.b[0].t[0]": {
-      "h": "0595da1aadf0",
-      "t": "**Sim, mas o Claude Code também consegue, então isso não é motivo para trocar.** O app de desktop do OpenCode lista as tarefas na lateral ou dá uma aba para cada uma. A visualização do terminal do Claude Code agrupa as tarefas por aquelas que precisam de uma resposta, as que estão em andamento e as concluídas. Isso ajuda quando várias terminam ao mesmo tempo."
+      "h": "38cb61c5167c",
+      "t": "**O app para desktop do OpenCode dá a cada trabalho uma entrada na barra lateral ou a própria aba.** A visão de terminal do Claude Code os agrupa pelos que precisam de uma resposta, o que ajuda quando vários terminam ao mesmo tempo."
     },
     "rev:opencode:story:several.b[1].img[0].alt": {
       "h": "a2009b18eb84",
@@ -333,8 +333,8 @@
       "t": "Você pode revisar as alterações antes de mantê-las?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "f97fa2e6d93a",
-      "t": "**Sim, e os dois aplicativos de desktop são parecidos nesse aspecto.** Os desenvolvedores dizem que seus aplicativos mostram os arquivos alterados ao lado do chat, permitem comentar em uma linha para o agente corrigi-la e incluem um navegador."
+      "h": "dcaf3955fd25",
+      "t": "**Você pode comentar exatamente na linha que quer que o agente corrija.** Os dois fabricantes dizem que seus apps para desktop mostram os arquivos alterados ao lado da conversa e incluem um navegador."
     },
     "rev:opencode:story:review.b[1].t[0]": {
       "h": "29c7e58ef013",

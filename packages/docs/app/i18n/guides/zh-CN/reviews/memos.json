@@ -365,12 +365,12 @@
       "t": "暂时无法测试"
     },
     "rev:memos:story:capture-and-platforms.heading": {
-      "h": "f95a3c545648",
-      "t": "Memos 在 Windows、Linux 和手机上都能顺畅使用吗？"
+      "h": "9c9c592614d2",
+      "t": "我能在手机和电脑上打开同一份笔记吗？"
     },
     "rev:memos:story:capture-and-platforms.b[0].t[0]": {
-      "h": "93a6a5c43c84",
-      "t": "**可以，只要设备能访问你的服务器，就能在 Windows、Linux、Mac 或手机上的任何浏览器中使用。** Apple Notes 没有 Windows 或 Linux 应用，只能通过浏览器访问 iCloud.com。"
+      "h": "c6f4f593ba35",
+      "t": "**Agent-Native 版把你的笔记留在一台 Mac 上。**如果你运行自己的 Memos 服务器，就能在能访问它的任意手机或电脑浏览器里打开笔记。"
     },
     "rev:memos:story:capture-and-platforms.b[1].t[0]": {
       "h": "40fb8e7902c5",
@@ -385,8 +385,8 @@
       "t": " 搭配使用，以便在手机上离线访问；也可以通过 Tailscale 或 WireGuard 等专用 VPN 访问服务器。"
     },
     "rev:memos:story:capture-and-platforms.b[2].t[0]": {
-      "h": "1d006102654f",
-      "t": "**需要注意：** Memos 不会自动保存编辑内容，忘记保存可能会丢失更改；在一个信息流中翻阅多年的笔记也可能感觉很慢。Agent-Native 版本会将所有笔记保存在一台 Mac 上的一个本地 SQLite 文件中，无需联网服务器。"
+      "h": "74fcc1b36800",
+      "t": "Memos 不会自动保存编辑，忘了保存就会丢改动。把多年笔记放在一条信息流里滚动查看，也可能感觉很慢。"
     },
     "rev:memos:qa[5][0]": {
       "h": "19bcc82cb1ad",

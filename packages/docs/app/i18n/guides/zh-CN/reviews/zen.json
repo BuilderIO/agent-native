@@ -161,8 +161,8 @@
       "t": "预期情况"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "有文档说明，未在此处试用"
+      "h": "ccb81b2fd66c",
+      "t": "Zen 代码支持导入"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -177,16 +177,16 @@
       "t": "也请从 Arc 的已退出登录页面保存链接列表，并确认您能登录所需的网站。"
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "有文档说明，未在此处试用"
+      "h": "47645f0e523f",
+      "t": "Zen 列出了此导入功能"
     },
     "rev:zen:compat.table.row[2].c[1]": {
       "h": "26b8889c4913",
       "t": "Zen 表示可以从 Chrome 导入书签和历史记录。Chrome 扩展不会随之迁移，请查找对应的 Firefox 版本。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
-      "h": "7088b6df6c07",
-      "t": "能把工作和个人用途分开吗？"
+      "h": "d64623df827e",
+      "t": "我能在同一个网站上同时登录两个账号吗？"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
       "h": "409cde3e4dd2",
@@ -253,20 +253,20 @@
       "t": "它能播放 Netflix 吗？"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "189561de4351",
-      "t": "**在我们评测的版本中，Netflix 在 Mac 和 Windows 上无法播放。**Zen 表示后续版本已修复受保护视频问题，我们尚未测试该修复。"
+      "h": "f0df19cfb462",
+      "t": "**在我们评测的版本中，Netflix 在 Mac 或 Windows 上都无法播放。**"
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "808574d30b4a",
-      "t": "这个修复还没有经过测试，所以受保护视频仍可能无法播放。"
+      "h": "f7b2de51033c",
+      "t": "Zen 表示后续版本已修复受保护视频的问题。我们尚未测试这一修复。"
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "链接能在对应的空间中打开吗？"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "84365b04bab5",
-      "t": "**工作链接可以随工作标签页一起打开。**Zen 介绍了将指定网址发送到指定空间的功能，类似于 Arc 中的 Air Traffic Control。"
+      "h": "4d3623191d61",
+      "t": "**Zen 可以把匹配的链接发送到指定的空间。**例如，指向您公司网站的链接可以与您的工作标签页一起打开，就像 Arc 中的 Air Traffic Control 一样。"
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
@@ -277,8 +277,8 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "b06dad3d38d0",
-      "t": "您可以选择网址的一部分，并指定匹配链接应在哪个空间打开。示例展示的是 Zen 1.28b。"
+      "h": "c97310078cc2",
+      "t": "您选择网址的一部分，以及匹配的链接应在哪个空间打开。"
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
       "h": "7786a5e5d8e9",

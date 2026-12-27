@@ -109,22 +109,14 @@
       "t": "RustyFiles에서 NASA 사진 폴더를 큰 그림으로 표시한 모습"
     },
     "rev:rustyfiles:slides[3].alt": {
-      "h": "0bc6cb1a9fe3",
-      "t": "RustyFiles에서 압축을 풀지 않고 ZIP 파일 안을 보는 모습"
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3에서 압축을 풀지 않고 가상의 FieldKit.zip 아카이브를 살펴봅니다. 녹화 영상은 빠르게 재생됩니다."
     },
     "rev:rustyfiles:slides[4].alt": {
-      "h": "7a7fb652d280",
-      "t": "예시용 FieldKit.zip 파일을 압축 해제하지 않고 살펴보는 RustyFiles 1.3.3. 녹화 영상은 빠르게 재생됩니다."
-    },
-    "rev:rustyfiles:slides[4].clip.alt": {
-      "h": "7a7fb652d280",
-      "t": "예시용 FieldKit.zip 파일을 압축 해제하지 않고 살펴보는 RustyFiles 1.3.3. 녹화 영상은 빠르게 재생됩니다."
-    },
-    "rev:rustyfiles:slides[5].alt": {
       "h": "0b226081f238",
       "t": "RustyFiles에서 변경하기 전에 새 이름을 모두 확인하는 모습"
     },
-    "rev:rustyfiles:slides[6].alt": {
+    "rev:rustyfiles:slides[5].alt": {
       "h": "45391d986eab",
       "t": "RustyFiles에서 저장 공간을 가장 많이 차지하는 항목을 확인하는 모습"
     },
@@ -233,8 +225,8 @@
       "t": "나란히 표시된 두 폴더"
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[1].t[0]": {
-      "h": "bc01512ba884",
-      "t": "**네. Mac에 이 앱을 추가할 가장 좋은 이유입니다.** 두 번째 패널을 켜면 Finder 창 두 개를 나란히 놓지 않아도 파일을 옮기기 전에 어디로 갈지 확인할 수 있습니다. 파일을 반대편으로 드래그하거나 메뉴에서 보낼 수 있습니다."
+      "h": "4a11b0d53038",
+      "t": "**원본과 대상이 두 창에 나란히 표시됩니다.** Finder 창 두 개를 나란히 맞추지 않아도 파일이 어디로 가는지 볼 수 있습니다. 드래그해 옮기거나, 메뉴에서 반대쪽으로 보내세요."
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[2].t[0]": {
       "h": "a359e77d4989",
@@ -249,8 +241,8 @@
       "t": "압축을 풀지 않고 ZIP 안을 볼 수 있나요?"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].alt": {
-      "h": "0bc6cb1a9fe3",
-      "t": "RustyFiles, 압축을 풀지 않고 ZIP 내부 보기"
+      "h": "7f710a36dd42",
+      "t": "RustyFiles에서 ZIP을 열고 파일을 압축 해제하지 않고 안의 폴더를 둘러보기"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].detail": {
       "h": "4fb503593528",
@@ -301,12 +293,12 @@
       "t": "가장 많은 공간을 차지하는 항목"
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[1].t[0]": {
-      "h": "07ced353f5f4",
-      "t": "**큰 폴더 하나를 빠르게 찾는 데 유용합니다.** RustyFiles는 폴더 안의 내용을 사각형 블록으로 보여 주며, 가장 큰 블록이 공간을 가장 많이 차지합니다."
+      "h": "01a975cc4110",
+      "t": "RustyFiles는 폴더 내용을 블록으로 그립니다. 가장 큰 블록이 가장 많은 공간을 차지합니다."
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
-      "h": "038c29714fba",
-      "t": "**합계가 정확하다고 바로 믿지 마세요.** 열 수 없는 폴더는 합계에서 빠지므로, 삭제할 항목을 정하기 전에 건너뛴 폴더 수를 확인하세요."
+      "h": "68d76b8930f7",
+      "t": "**합계에서는 RustyFiles가 열 수 없는 폴더가 빠집니다.** 건너뛴 폴더 수가 해당 보기에서 누락된 폴더가 몇 개인지 알려줍니다."
     },
     "rev:rustyfiles:qa[0][0]": {
       "h": "a997689714e0",
@@ -559,6 +551,10 @@
     "rev:rustyfiles:method[7][6]": {
       "h": "97bc95966510",
       "t": "입니다. 버그 보고에는 이전 버전 내용도 포함돼 있습니다."
+    },
+    "rev:rustyfiles:slides[3].clip.alt": {
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3에서 압축을 풀지 않고 가상의 FieldKit.zip 아카이브를 살펴봅니다. 녹화 영상은 빠르게 재생됩니다."
     }
   }
 }

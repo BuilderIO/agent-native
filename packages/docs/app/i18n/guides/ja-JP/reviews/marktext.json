@@ -177,8 +177,8 @@
       "t": "Typoraのテーマは引き継がれません。MarkTextのテーマを選んでください。"
     },
     "rev:marktext:story:tables-in-marktext.heading": {
-      "h": "6899ec95c730",
-      "t": "MarkTextでは記号を表示せずに表を編集できますか？"
+      "h": "436d7c29a170",
+      "t": "Markdown を入力せずに表を編集できますか？"
     },
     "rev:marktext:story:tables-in-marktext.body": {
       "h": "43af9f52d113",
@@ -229,8 +229,8 @@
       "t": "ページ番号の要望"
     },
     "rev:marktext:story:files-in-marktext.heading": {
-      "h": "135712e382e9",
-      "t": "MarkTextでファイルを安全に扱えますか？"
+      "h": "a9fde1774948",
+      "t": "MarkText を閉じるとき、保存されていない編集を失うことがありますか？"
     },
     "rev:marktext:story:files-in-marktext.body": {
       "h": "673f14d59a15",

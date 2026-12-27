@@ -137,20 +137,20 @@
       "t": "영어 반복 작업에 관한 내용입니다. Todoist 계정으로는 확인하지 않았습니다."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "3376bd93b5d9",
-      "t": "확인하지 않음"
+      "h": "80259beac1fb",
+      "t": "가져오기 안내서에 있음"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
       "h": "866dda2052a8",
       "t": "실제 계정을 이전해 보지는 않았습니다. 이전되는 항목 목록은 Super Productivity 가이드를 바탕으로 작성했습니다."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
-      "h": "c23b110939bd",
-      "t": "계획을 너무 많이 세우지 않도록 도와주나요?"
+      "h": "400d67bba585",
+      "t": "하루 일정이 너무 많다는 것을 알 수 있나요?"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "fc20de7f42e4",
-      "t": "**업무 시간을 예상하면 가능합니다.** 8시간 근무일에 작업이 9시간 분량이라면 일부를 내일로 미루는 것이 좋습니다."
+      "h": "44dcf287fb60",
+      "t": "**시간 추정치가 있는 작업만 하루 총합에 셉니다.** 목록 합계가 아홉 시간인데 여덟 시간만 있다면, 내일로 옮길 양을 볼 수 있습니다."
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
       "h": "3fc3fec062bd",
@@ -169,8 +169,8 @@
       "t": "시간 단위로 비용을 청구한다면 유용한가요?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "f61bab4e4d68",
-      "t": "**네, Todoist보다 유리한 점이 바로 여기 있습니다.** 타이머가 내장되어 있어 작업과 소요 시간이 한곳에 머물러 있습니다. 웹 앱에서 테스트 작업은 예상 시간 30분 중 1분을 사용한 것으로 표시되었고, Working today에도 1분이 표시되었습니다."
+      "h": "5839c15cd9cb",
+      "t": "**내장 타이머는 각 작업에 쓴 시간을 보여 줍니다.** 웹 앱에서 테스트 작업은 추정 30분에 대해 쓴 시간이 1분으로 표시됐고, Working today도 1분으로 읽혔습니다."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -301,12 +301,12 @@
       "t": "테스트하지 않음"
     },
     "rev:super-productivity:story:integrations-and-focus.heading": {
-      "h": "ca8b469df39f",
-      "t": "집중 세션, 단축키, 이슈 추적기를 얼마나 잘 지원하나요?"
+      "h": "75113b9a3418",
+      "t": "Jira나 GitHub의 이슈를 중심으로 하루 일정을 짤 수 있나요?"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "3c09b361a61e",
-      "t": "**Super Productivity에는 집중 세션과 이슈 추적기 링크가 기본으로 제공되지만, 날짜를 빠르게 입력하는 기능은 Todoist보다 까다롭습니다.** 설정에서 "
+      "h": "c97f5441741d",
+      "t": "**이슈를 작업 목록으로 가져와 시간 제한 세션으로 처리할 수 있습니다.** 켜세요 "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -337,8 +337,8 @@
       "t": "의 이슈를 가져올 수 있습니다. 사용자는 기록한 시간을 컴퓨터에 보관하면서 Jira에 바로 기록할 수 있다고 합니다."
     },
     "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
-      "h": "e9d25a96bf54",
-      "t": "**아쉬운 점:** 기기 간 동기화는 Dropbox, WebDAV 또는 로컬 서버를 통해 직접 설정해야 합니다. 한 사용자는 Nextcloud로 파일을 동기화한 뒤 작업을 수정할 수 없게 됐다고 합니다. 또 다른 사용자는 집중 모드 중 앱을 최소화할 때 앱이 충돌한다고 했습니다."
+      "h": "7be3d8b9b020",
+      "t": "장치 간 동기화는 Dropbox, WebDAV 또는 로컬 서버를 통한 수동 설정이 필요합니다. 사용자 한 명은 Nextcloud를 통해 파일을 동기화한 뒤 작업 편집 기능을 잃었습니다. 다른 사용자는 포커스 모드 중 앱을 최소화할 때 충돌이 났다고 보고했습니다."
     },
     "rev:super-productivity:qa[5][0]": {
       "h": "75ae0d1d16cf",

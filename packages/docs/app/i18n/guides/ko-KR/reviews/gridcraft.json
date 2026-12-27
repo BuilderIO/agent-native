@@ -201,12 +201,12 @@
       "t": "GridCraft에 따르면 차트, 그림, 메모는 가져오지 못해요."
     },
     "rev:gridcraft:story:formulas.heading": {
-      "h": "62eff5abe43b",
-      "t": "GridCraft에서 수식이 제대로 작동하나요?"
+      "h": "fbd5e27fbaaf",
+      "t": "GridCraft에서 Excel 수식 중 무엇을 사용할 수 있나요?"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
-      "h": "8814168e7976",
-      "t": "**짧은 가격 목록에서 XLOOKUP이 두 앱 모두에서 같은 가격을 찾았습니다.**"
+      "h": "9c93b21abfe3",
+      "t": "GridCraft에는 "
     },
     "rev:gridcraft:story:formulas.b[1].img[0].alt": {
       "h": "c5526e476491",
@@ -221,34 +221,14 @@
       "t": "Microsoft Excel에서 같은 결과를 내는 동일한 XLOOKUP 수식"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "9c93b21abfe3",
-      "t": "GridCraft에는 "
-    },
-    "rev:gridcraft:story:formulas.b[2].t[1]": {
-      "h": "8e62457b93b8",
-      "t": "Excel 함수 523개 중 505개"
-    },
-    "rev:gridcraft:story:formulas.b[2].t[2]": {
-      "h": "17425e257739",
-      "t": "가 작동한다고 나와 있어요. SUM, IF, COUNTIF, FILTER, UNIQUE, LET도 포함돼요."
-    },
-    "rev:gridcraft:story:formulas.b[3].t[0]": {
       "h": "e3ec406e823c",
       "t": "GridCraft에는 열의 나머지 항목을 채우는 Flash Fill과 결과에서 역으로 계산하는 Goal Seek도 있다고 나와 있어요. 대부분의 미지원 기능은 STOCKHISTORY와 WEBSERVICE 같은 외부 데이터 관련 기능이에요. Excel의 Python도 실행되지 않아요."
     },
-    "rev:gridcraft:story:formulas.b[4].t[0]": {
+    "rev:gridcraft:story:formulas.b[3].t[0]": {
       "h": "f59a0189a8f5",
       "t": "**날짜와 소수점 쉼표를 잘못 읽을 수 있습니다.** 한 사용자는 GridCraft가 "
     },
-    "rev:gridcraft:story:formulas.b[4].t[1]": {
-      "h": "5219da002398",
-      "t": "지역 설정을 무시했다고"
-    },
-    "rev:gridcraft:story:formulas.b[4].t[2]": {
-      "h": "7149fefb2520",
-      "t": "보고했어요."
-    },
-    "rev:gridcraft:story:formulas.b[5].t[0]": {
+    "rev:gridcraft:story:formulas.b[4].t[0]": {
       "h": "5234c2877741",
       "t": "해당 보고에서 GridCraft는 독일식 숫자 107,689를 실제보다 1,000배 큰 값으로 읽었고, 1/4를 4월 1일이 아니라 1월 4일로 처리했어요. 수식 이름은 영어로 입력해야 하므로 SUMME를 주로 사용하더라도 SUM이라고 입력하세요."
     },
@@ -285,16 +265,16 @@
       "t": "GridCraft의 명령줄 도구는 편집 가능한 .xlsm 파일 6개에 매크로 코드를 유지했습니다. 매크로가 Excel에서 여전히 실행되는지, 데스크톱 앱이 매크로를 보존하는지는 확인하지 않았습니다."
     },
     "rev:gridcraft:story:pivottables.heading": {
-      "h": "759894ffa10d",
-      "t": "GridCraft에서 피벗 테이블을 만들 수 있나요?"
+      "h": "8d883765936d",
+      "t": "PivotTable에서 매출을 월별로 그룹화할 수 있나요?"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "0d7ba3841548",
-      "t": "**네, 하지만 날짜가 합계에 들어갈 수 있습니다.** GridCraft는 처음에 날짜를 월별 매출로 묶는 대신 금액으로 더했습니다."
+      "h": "dad7ca0a8471",
+      "t": "**GridCraft는 처음에 날짜를 매출 수치인 것처럼 모두 합산했습니다.** 날짜를 월별 그룹으로 옮겨야 했습니다."
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "6275b74c7a81",
-      "t": "Excel은 날짜를 자동으로 그룹화했습니다. Mac에서 GridCraft로 월별로 그룹화했더니 합계가 같았습니다."
+      "h": "8cb8756e42ea",
+      "t": "Excel은 날짜를 자동으로 그룹화했습니다. 두 Mac 앱 모두 이후에는 같은 합계를 냈습니다."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "84fff51e4b12",
@@ -313,8 +293,8 @@
       "t": "날짜 필드를 제자리에 끌어다 놓지 못했어요"
     },
     "rev:gridcraft:story:pivottables.b[3].t[2]": {
-      "h": "e41ecd45dcdb",
-      "t": ". 마감 전에 날짜 그룹을 설정할 시간을 따로 두세요."
+      "h": "e335dd95e026",
+      "t": " 맞는 위치에 둡니다."
     },
     "rev:gridcraft:story:pivottables.b[4].img[0].alt": {
       "h": "dac857c879f6",
@@ -365,8 +345,8 @@
       "t": "**매달 반복하는 가져오기 작업에는 Excel을 계속 사용하세요.** GridCraft에는 Power Query가 없습니다. 한 번만 할 작업이라면 선택 사항인 Agent-Native 모드로 시트 두 개를 비교하거나 월별 열을 피벗 테이블용 행으로 바꿀 수 있습니다."
     },
     "rev:gridcraft:story:charts.heading": {
-      "h": "b5ad34a9a347",
-      "t": "차트를 고객에게 보여줘도 괜찮을까요?"
+      "h": "3418d27bf91c",
+      "t": "차트 두 개에 같은 눈금을 적용할 수 있나요?"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
       "h": "64101fdbc845",
@@ -811,6 +791,22 @@
     "hl:gridcraft[2].source": {
       "h": "2c40a23d08c2",
       "t": "MakeUseOf, 2026"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[2]": {
+      "h": "ede1fb72d7ed",
+      "t": " 로 작동하며, SUM, IF, COUNTIF, FILTER, UNIQUE, LET이 포함됩니다. **XLOOKUP은 두 앱 모두에서 모니터 암의 가격이 같았습니다.**"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[1]": {
+      "h": "8e62457b93b8",
+      "t": "Excel 함수 523개 중 505개"
+    },
+    "rev:gridcraft:story:formulas.b[3].t[1]": {
+      "h": "5219da002398",
+      "t": "지역 설정을 무시했다고"
+    },
+    "rev:gridcraft:story:formulas.b[3].t[2]": {
+      "h": "7149fefb2520",
+      "t": "보고했어요."
     }
   }
 }

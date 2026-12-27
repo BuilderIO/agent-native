@@ -253,12 +253,12 @@
       "t": "。"
     },
     "rev:onlyoffice:story:writing-together.heading": {
-      "h": "32bb8d84b770",
-      "t": "团队可以一起写文档吗？"
+      "h": "de581f67176e",
+      "t": "两个人能同时编辑同一份草稿吗？"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "322852574aa8",
-      "t": "**可以，前提是你的团队有共享文档的地方。** ONLYOFFICE 介绍说可通过其云服务、Nextcloud、Dropbox 或你自己的服务器实时编辑，或在保存时交换变化。\n\n一位用户夸了一年的团队编辑体验，而 2023 年的一次更新弄坏了另一个团队的文件服务器连接。我们自己还没有试过协同编辑。"
+      "h": "e380d3ed9fe6",
+      "t": "据 ONLYOFFICE 介绍，**您可以实时共同编辑，或在每次保存时分享更改。**两种方式都需要通过其云服务、Nextcloud、Dropbox 或您自己的服务器进行共享存储。\n\n一位用户称赞了一年的团队编辑体验，但另一支团队在 2023 年的一次更新后，其文件服务器连接被中断。我们尚未亲自试用共同编辑功能。"
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "它能处理论文或长篇报告吗？"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "ef7443a5c294",
-      "t": "**全书替换和刷新的目录列表都正确生成了。** 一份预算 PDF 中，有些文字在页内移位了。\n\nONLYOFFICE 列出了脚注、公式、Headings 面板，以及 Zotero 和 Mendeley 插件。有人反馈给单个词设置样式有困难。\n\n如果你想要内置参考文献表，LibreOffice Writer 自带一项。有人在里面写过学位论文。"
+      "h": "85a8bf1cc585",
+      "t": "**我们可以在全书范围内替换文本，并正确更新目录。**在一份预算 PDF 中，有些文字在页面内发生了移动。\n\nONLYOFFICE 列出了脚注、方程式、标题面板，以及适用于 Zotero 和 Mendeley 的插件。有一位用户反映，单独设置某个单词的样式很麻烦。\n\n如果您偏好内置的参考文献功能，LibreOffice Writer 就包含这一功能。有人曾用它写过一篇学位论文。"
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",

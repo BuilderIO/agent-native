@@ -159,6 +159,27 @@ credit(
   "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
 );
 credit(
+  works.desertBus,
+  "/store-preview/guides/comfyui/comfyui-masked-before.webp",
+);
+credit(
+  [
+    works.desertBus,
+    {
+      text: "Bus repainted with local ComfyUI SD 1.5 inpainting on an M4 Mac",
+      href: "https://www.comfy.org/",
+    },
+  ],
+  "/store-preview/guides/comfyui/comfyui-masked-after.webp",
+);
+credit(
+  {
+    text: "ComfyUI inpainting workflow run locally on an M4 Mac",
+    href: "https://www.comfy.org/",
+  },
+  "/store-preview/guides/comfyui/comfyui-ui-workflow.webp",
+);
+credit(
   { text: "Conductor", href: "https://www.conductor.build/" },
   "/store-preview/guides/conductor/conductor-workspace.webp",
 );
@@ -359,6 +380,8 @@ credit(
   "/store-preview/guides/squoosh/squoosh-quality-clip.webp",
   "/store-preview/apps/notecraft-clip.mp4",
   "/store-preview/apps/notecraft-clip.webp",
+  "/store-preview/guides/photocraft/photocraft-brightness-clip.mp4",
+  "/store-preview/guides/photocraft/photocraft-brightness-clip.webp",
 );
 credit(
   {
@@ -740,6 +763,8 @@ note(
   "/store-preview/mods/super-productivity-quick-capture-result.webp",
   "/store-preview/apps/materialcraft-clip.mp4",
   "/store-preview/apps/materialcraft-clip.webp",
+  "/store-preview/guides/materialcraft/materialcraft-textured-3d.mp4",
+  "/store-preview/guides/materialcraft/materialcraft-textured-3d.webp",
   "/store-preview/mods/super-productivity-freshstart.mp4",
   "/store-preview/mods/super-productivity-freshstart-result.webp",
   "/store-preview/apps/storybook-clip.mp4",

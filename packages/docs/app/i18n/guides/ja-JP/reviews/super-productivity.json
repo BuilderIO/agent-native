@@ -137,20 +137,20 @@
       "t": "英語の繰り返し設定についての説明です。Todoist アカウントでは検証していません。"
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "3376bd93b5d9",
-      "t": "未確認"
+      "h": "80259beac1fb",
+      "t": "読み込みガイドに記載"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
       "h": "866dda2052a8",
       "t": "実際のアカウントは移行していません。移行される内容の一覧は、Super Productivity のガイドに基づいています。"
     },
     "rev:super-productivity:story:plan-a-day.heading": {
-      "h": "c23b110939bd",
-      "t": "予定の詰め込みを防げますか？"
+      "h": "400d67bba585",
+      "t": "1 日に詰め込みすぎたことが、いつ分かるか確認できますか？"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "fc20de7f42e4",
-      "t": "**作業時間を見積もれば、できます。**8時間の勤務日に9時間分のタスクがあるなら、何かを明日に回すとよいでしょう。"
+      "h": "44dcf287fb60",
+      "t": "**時間の見積もりがあるタスクだけが、その日の合計に数えられます。** リストが合計 9 時間になり、持ち時間が 8 時間であれば、明日へ移す量が分かります。"
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
       "h": "3fc3fec062bd",
@@ -169,8 +169,8 @@
       "t": "時間単位で請求する人にも便利ですか？"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "f61bab4e4d68",
-      "t": "**はい、そこが Todoist よりも優れている点です。** タイマーが標準搭載されているため、タスクと作業時間はひとつの場所にまとまります。ウェブアプリでは、テストしたタスクで、30mの見積もりに対して1m使ったことが表示され、Working today も 1m になっていました。"
+      "h": "5839c15cd9cb",
+      "t": "**組み込みタイマーで、各タスクに使った時間が分かります。** Web アプリでは、テストタスクで見積もり 30m に対して使用時間が 1m と表示され、「今日の作業中」も 1m と表示されました。"
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -301,12 +301,12 @@
       "t": "未テスト"
     },
     "rev:super-productivity:story:integrations-and-focus.heading": {
-      "h": "ca8b469df39f",
-      "t": "集中セッション、ショートカット、課題管理ツールとの連携にはどのくらい対応していますか？"
+      "h": "75113b9a3418",
+      "t": "Jira や GitHub の課題をもとに 1 日を計画できますか？"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "3c09b361a61e",
-      "t": "**Super Productivity には集中セッションと課題管理ツールとの連携機能が標準搭載されていますが、日付の簡単入力は Todoist より少し手間がかかります。** 設定で"
+      "h": "c97f5441741d",
+      "t": "**課題をタスクリストに取り込み、時間を設定したセッションで取り組めます。** 有効にしてください "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -337,8 +337,8 @@
       "t": "から課題を取り込めます。記録した時間をそのまま Jira に戻し、データは自分のパソコンに保存しているというユーザーの声もあります。"
     },
     "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
-      "h": "e9d25a96bf54",
-      "t": "**注意点：** デバイス間の同期には、Dropbox、WebDAV、ローカルサーバーを使った手動設定が必要です。Nextcloud 経由でファイルを同期した後、タスクを編集できなくなったというユーザーもいます。また、集中モード中にアプリを最小化するとクラッシュするという報告もあります。"
+      "h": "7be3d8b9b020",
+      "t": "デバイス間同期には Dropbox、WebDAV、ローカルサーバーを通じた手動設定が必要です。Nextcloud でファイルを同期した後にタスクを編集できなくなったユーザーもいます。集中モード中にアプリを最小化したときにクラッシュしたという報告もあります。"
     },
     "rev:super-productivity:qa[5][0]": {
       "h": "75ae0d1d16cf",

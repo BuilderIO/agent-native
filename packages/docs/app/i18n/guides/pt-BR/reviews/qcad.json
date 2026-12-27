@@ -261,12 +261,12 @@
       "t": "CC BY 3.0"
     },
     "rev:qcad:story:repeated-holes.heading": {
-      "h": "fdff40643337",
-      "t": "É possível alterar uma peça repetida em todos os lugares de uma vez?"
+      "h": "4190ace9c974",
+      "t": "Consigo redimensionar oito furos de parafuso em uma única edição?"
     },
     "rev:qcad:story:repeated-holes.body": {
-      "h": "8beaaf8c1aeb",
-      "t": "**Edite o bloco uma vez e todas as cópias recebem a alteração.** Se o espaçamento também mudar, você terá que refazer a disposição do padrão circular, pois cada cópia tem sua própria posição."
+      "h": "3cedaa1b4530",
+      "t": "**Se os furos são cópias de um mesmo bloco, mudar seu diâmetro atualiza todos os oito.** As posições ficam no lugar. Mudar o espaçamento significa refazer o padrão circular."
     },
     "rev:qcad:story:repeated-holes.img[0].alt": {
       "h": "15e753a95607",
@@ -293,8 +293,8 @@
       "t": "É possível confiar em um PDF para um desenho em escala?"
     },
     "rev:qcad:story:scaled-sheets.body": {
-      "h": "45a4a0d57431",
-      "t": "**O QCAD manteve a escala precisa em um PDF de uma única folha**, mas uma escala fixa pode empurrar o desenho para além das margens imprimíveis."
+      "h": "acb766c25e15",
+      "t": "**Nosso PDF de folha única A3 ficou a 0.1 mm do tamanho esperado.** Em 1:50, uma extensão de 13.6 m mediu 272.1 mm no arquivo em vez de 272 mm. Não imprimimos em papel. Em escala fixa, um plano maior pode ultrapassar as margens imprimíveis."
     },
     "rev:qcad:story:scaled-sheets.img[0].alt": {
       "h": "7650d8ca33c2",

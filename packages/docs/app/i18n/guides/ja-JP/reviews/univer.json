@@ -161,8 +161,8 @@
       "t": "開発者が設定を追加するまで、Univer Sheets は何も保存しません。お客様が使い始める前に、**変更をどこに保存するか**を決めましょう。"
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "c0e0e8356268",
-      "t": "見積もりツールを作れますか？"
+      "h": "b91e1d95022a",
+      "t": "顧客は私のウェブサイトで注文の料金を計算できますか？"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
       "h": "159c65805c8f",
@@ -257,8 +257,8 @@
       "t": "。"
     },
     "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "t": "Univer は売上レポートに役立ちますか？"
+      "h": "ab324347d7dd",
+      "t": "ある地域の売上を構成する注文はどれか確認できますか？"
     },
     "rev:univer:story:filters.b[0].t[0]": {
       "h": "989de3c53b9b",
