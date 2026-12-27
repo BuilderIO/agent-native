@@ -133,12 +133,12 @@
       "t": "예상되는 동작"
     },
     "rev:helio:compat.table.row[0].c[0]": {
-      "h": "ffeb54aa6d7e",
-      "t": "코드상 MIDI 가져오기 지원"
+      "h": "ae96c7b35c10",
+      "t": "음표 8개가 모두 옮겨짐"
     },
     "rev:helio:compat.table.row[0].c[1]": {
-      "h": "56afd6cf1d66",
-      "t": "Helio는 MIDI 파일을 여므로 Live에서 클립을 MIDI로 내보내세요."
+      "h": "cddcf1849ba5",
+      "t": "Live에서 클립을 MIDI로 내보내세요. Live 12에서 음표 8개짜리 멜로디로 해 보니 Helio 3.18이 8개를 모두 열었습니다."
     },
     "rev:helio:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
