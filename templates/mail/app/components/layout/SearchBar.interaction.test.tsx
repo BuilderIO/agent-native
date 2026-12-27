@@ -515,7 +515,7 @@ describe("SearchBar suggestion selection", () => {
 
     // The 400 ms automatic search runs and the results load: the panel
     // closes by itself while focus and text stay put.
-    act(() => vi.advanceTimersByTime(400));
+    void act(() => vi.advanceTimersByTime(400));
     expect(mocks.navigate).toHaveBeenCalledWith("/all?q=ada");
     expect(screen.queryByRole("listbox")).toBeNull();
     expect(screen.queryAllByRole("option")).toHaveLength(0);
@@ -557,7 +557,7 @@ describe("SearchBar suggestion selection", () => {
     );
 
     // Results for "ada" load while a suggestion is selected: no auto-close.
-    act(() => vi.advanceTimersByTime(400));
+    void act(() => vi.advanceTimersByTime(400));
     expect(mocks.navigate).toHaveBeenCalledWith("/all?q=ada");
     expect(screen.getByRole("listbox")).toBeTruthy();
 
@@ -566,7 +566,7 @@ describe("SearchBar suggestion selection", () => {
     expect(screen.getByRole("listbox")).toBeTruthy();
 
     fireEvent.change(input, { target: { value: "ada " } });
-    act(() => vi.advanceTimersByTime(400));
+    void act(() => vi.advanceTimersByTime(400));
     expect(screen.queryByRole("listbox")).toBeNull();
     expect(input.value).toBe("ada ");
     expect(onClose).not.toHaveBeenCalled();
