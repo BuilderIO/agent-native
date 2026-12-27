@@ -644,14 +644,6 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:alternatives/photoshop:Compositor:User feedback.s": {
-      "h": "6d03d5571f93",
-      "t": "我們找到三則近期的第一手回報，數量不足以評分。"
-    },
-    "gr:alternatives/photoshop:Compositor:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "回報數量不足"
-    },
     "cmp:photoshop:trial.summary": {
       "h": "562314cf48bf",
       "t": "**Compositor 匯出全尺寸 PNG 的用時約只有 PhotoCraft 的一半**（在同一台 Mac 上）。Compositor 開啟和儲存圖層 PSD 也更快，每項工作少於半秒。"

@@ -704,22 +704,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:alternatives/chatgpt:Gemini:Performance.s": {
-      "h": "c8f8fea7ec23",
-      "t": "Las respuestas de Gemini proceden de modelos de IA en los servidores de Google, así que medir el tiempo serviría para evaluar esos servidores, no la aplicación."
-    },
-    "gr:alternatives/chatgpt:Gemini:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
-    },
-    "gr:alternatives/chatgpt:Jan:User feedback.s": {
-      "h": "cbe8195fa1c4",
-      "t": "No hemos verificado las 10 opiniones de primera mano necesarias para calificar las opiniones de los usuarios de Jan."
-    },
-    "gr:alternatives/chatgpt:Jan:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Demasiados pocos informes"
-    },
     "orig:chatgpt:perf.summary": {
       "h": "8e3ccacf37b7",
       "t": "La velocidad mide lo rápido que puedes usar la app. No mide lo rápido que llegan las respuestas de la IA. Cronometramos abrir la app para escribir, abrir un chat largo guardado y cambiar a otro chat largo. Usamos las mismas conversaciones sintéticas en un Mac y tomamos la mediana de tres ejecuciones. El servidor local de Open WebUI ya estaba en funcionamiento cuando abrimos Chrome. Iniciar también el servidor llevó su tiempo mediano de apertura a 5.51 segundos."
@@ -779,6 +763,26 @@
     "cmp:chatgpt:add[0].gn[Open WebUI]": {
       "h": "e3790be7770a",
       "t": "La nota de Open WebUI en la tabla principal procede de la prueba de chats guardados con Jan."
+    },
+    "cmp:chatgpt:add[1].scope": {
+      "h": "5c96f4389fa9",
+      "t": "Edición de borradores · Siete rondas en un Mac · 27 de diciembre de 2026"
+    },
+    "cmp:chatgpt:add[1].summary": {
+      "h": "b48a5e27194b",
+      "t": "Gemini se abrió ligeramente antes y borró el borrador más rápido. Open WebUI lo sustituyó en 0.46 segundos frente a 7.05 segundos en Gemini. Medimos los tiempos de los editores, no las respuestas de la IA."
+    },
+    "cmp:chatgpt:add[1].method": {
+      "h": "c048eb1b1221",
+      "t": "Usamos Gemini sin sesión iniciada a través de internet y Open WebUI 0.14.3 en el mismo Mac M4, con su servidor ya en ejecución. Usamos Chrome 159. Gemini sin sesión iniciada cortaba los borradores a los 32,000 caracteres, así que usamos el mismo registro de 28,900 caracteres en ambas aplicaciones. No enviamos nada. Pegar tardó menos de un segundo en ambas aplicaciones según el tiempo intermedio, así que lo sustituimos por borrar el borrador. Los tiempos de pegado en Gemini variaron entre 0.30 y 1.41 segundos. Como los tiempos variaban, decidimos antes de la cuarta ronda ejecutar siete rondas y las conservamos todas. Los tiempos de apertura de Gemini variaron un 59.7%, la sustitución un 105.7% y el borrado un 23.6%. Una sustitución tardó 0.35 segundos y las otras seis entre 6.9 y 7.8 segundos. Google mostró tres diseños. No sabemos por qué diferían los tiempos."
+    },
+    "cmp:chatgpt:add[1].gn[Gemini]": {
+      "h": "58675313b28d",
+      "t": "Probamos el sitio web sin sesión iniciada frente a Open WebUI en ejecución en el mismo Mac. Esto mide la edición de un borrador, no la rapidez con la que llegan las respuestas."
+    },
+    "cmp:chatgpt:add[1].gn[Open WebUI]": {
+      "h": "f8d7268e8d24",
+      "t": "La tabla principal usa la prueba independiente de Open WebUI frente a Jan."
     }
   }
 }

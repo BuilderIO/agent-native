@@ -253,8 +253,8 @@
       "t": "完成的影片可以在兩個應用程式間移動，但我們找不到將可編輯時間軸送回 CapCut 的方法。"
     },
     "rev:concat:compat.table.caption": {
-      "h": "297be37047b5",
-      "t": "這項匯入沒有評分，因為我們找不到 10 個附有原始媒體的已發布 CapCut 專案。Concat 開啟了我們的 18 秒編輯，以及全部三個六秒專案，兩處剪輯都在原位。它在每個無聲專案上都顯示音訊警告。這些剪輯沒有音訊音軌。我們尚未嘗試加密或複雜專案、直式手機影片、4K 相機影片或 HDR。"
+      "h": "325199fd8787",
+      "t": "Concat 沒有找到任何附帶原始媒體的已公開 CapCut 專案，共 10 個。我們製作的四個專案不足以評級。Concat 成功開啟了我們 18 秒的剪輯，以及三個各 6 秒的專案，兩段剪接都完整保留。它對每個無聲專案都顯示了音訊警告。這些剪輯沒有音訊音軌。我們尚未試用加密或複雜專案、直式手機影片、4K 相機影片或 HDR。"
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -581,8 +581,8 @@
       "t": "未測試"
     },
     "gr:reviews/concat:Concat:Compatibility.s": {
-      "h": "775ed42eb7dd",
-      "t": "Concat 開啟了我們在 CapCut 中製作的全部四個簡單專案。評分需要 10 個由他人發布並附有原始媒體的專案。"
+      "h": "a1e58a13cb01",
+      "t": "Concat 成功開啟了我們在 CapCut 中製作的全部四個簡單專案。我們找不到十個附帶其媒體檔案的已公開專案。四個專案不足以評級。"
     },
     "gr:reviews/concat:Concat:Compatibility.st": {
       "h": "f83d298e6751",
@@ -595,14 +595,6 @@
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",
       "t": "未評級"
-    },
-    "gr:reviews/concat:Concat:User feedback.s": {
-      "h": "efd76d68fb17",
-      "t": "我們找到兩篇近期的第一手回報，數量不足以評分。"
-    },
-    "gr:reviews/concat:Concat:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "回報太少"
     }
   }
 }

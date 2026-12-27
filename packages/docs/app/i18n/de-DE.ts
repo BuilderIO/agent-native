@@ -1586,6 +1586,14 @@ const deDE = {
     terms: "Bedingungen",
   },
   feedback: {
+    gradeRule:
+      "Für eine Note brauchen wir 3 Erfahrungsberichte aus erster Hand. 3 bis 9 gelten als kleine Stichprobe. Bei weniger als 3 zählt das Nutzerfeedback nicht zur Gesamtnote.",
+    fileRule:
+      "Wir nutzen Dateien, die andere veröffentlicht haben. Gibt es für ein Format keine veröffentlichten Projekte, erstellen wir selbst zehn in der Original-App und weisen darauf hin.",
+    smallSample: "kleine Stichprobe",
+    noPublic: "Noch keine öffentlichen Bewertungen",
+    onlyOne: "Bisher nur 1 öffentliche Bewertung",
+    onlyTwo: "Bisher nur 2 öffentliche Bewertungen",
     label: "Rückmeldung",
     placeholder: "Sag uns, wie diese Dokumentation besser werden kann.",
     title: "Was Nutzer über {{name}} sagen",
@@ -1609,8 +1617,6 @@ const deDE = {
       "{{mobile}} von {{total}} Berichten beziehen sich auf die App für iPhone und iPad.",
     noneFound:
       "Wir fanden keine Erfahrungsberichte aus erster Hand für eine Bewertung.",
-    threeRecent:
-      "Wir haben drei aktuelle Erfahrungsberichte gefunden, zu wenige für eine Note.",
     designSearch:
       "Wir fanden keine aktuellen Erfahrungsberichte von Personen außerhalb des Agent-Native-Teams.",
     noReports: "In dieser Stichprobe wurden keine Nutzerberichte gezählt.",

@@ -1408,6 +1408,14 @@ const zhCN = {
     terms: "条款",
   },
   feedback: {
+    gradeRule:
+      "至少有 3 条亲身使用体验才评分。3 至 9 条属于小样本。少于 3 条时，用户反馈不计入总分。",
+    fileRule:
+      "我们使用他人发布的文件。如果找不到该格式的公开项目，我们会在原应用中自行创建十个项目并注明。",
+    smallSample: "小样本",
+    noPublic: "暂无公开评价",
+    onlyOne: "目前仅有 1 条公开评价",
+    onlyTwo: "目前仅有 2 条公开评价",
     label: "反馈",
     placeholder: "告诉我们怎样能让这些文档更好。",
     love: "用户喜欢",
@@ -1428,7 +1436,6 @@ const zhCN = {
     mobileReports:
       "这 {{total}} 条反馈中有 {{mobile}} 条来自 iPhone 和 iPad 版用户。",
     noneFound: "我们没有找到可用于评分的亲身使用反馈。",
-    threeRecent: "我们只找到三条近期的亲身使用体验，不足以评分。",
     designSearch:
       "我们没有找到 Agent-Native 团队以外的用户近期分享的亲身使用体验。",
     noReports: "此样本中没有计入任何反馈。",

@@ -1577,6 +1577,14 @@ const esES = {
     terms: "Términos",
   },
   feedback: {
+    gradeRule:
+      "Se necesitan 3 opiniones de primera mano para dar una nota. De 3 a 9 es una muestra pequeña. Con menos de 3, las opiniones no cuentan para la nota global.",
+    fileRule:
+      "Usamos archivos publicados por otras personas. Si no hay proyectos publicados en un formato, creamos diez en la aplicación original y lo indicamos.",
+    smallSample: "muestra pequeña",
+    noPublic: "Aún no hay reseñas públicas",
+    onlyOne: "Solo hay 1 reseña pública",
+    onlyTwo: "Solo hay 2 reseñas públicas",
     label: "Comentarios",
     placeholder: "Cuéntanos qué mejoraría esta documentación.",
     title: "Lo que dicen los usuarios sobre {{name}}",
@@ -1599,8 +1607,6 @@ const esES = {
     mobileReports:
       "De los {{total}} testimonios, {{mobile}} son sobre la aplicación para iPhone y iPad.",
     noneFound: "No encontramos testimonios de primera mano para dar una nota.",
-    threeRecent:
-      "Encontramos tres testimonios recientes de primera mano, insuficientes para dar una nota.",
     designSearch:
       "No encontramos testimonios recientes de primera mano de personas ajenas al equipo de Agent-Native.",
     noReports: "No se contó ninguna publicación en esta muestra.",

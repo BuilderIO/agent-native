@@ -20,6 +20,7 @@ import {
   columnTextKeys,
   gradeTextCopy,
   gradeSampleLabel,
+  feedbackSample,
 } from "./store-grade-labels";
 import { GradeLink, type gradePanels } from "./store-grade-preview";
 import { validSeries } from "./store-performance-reading";
@@ -481,11 +482,14 @@ function Row({
             item.gone &&
             column === "Development" &&
             development(name)?.releases?.historicalPeriod;
-          const caption = period
-            ? `${period} · ${textCopy.discontinued}`
-            : undefined;
+          const caption =
+            column === "User feedback" && item.count != null
+              ? feedbackSample(item.count, t)
+              : period
+                ? `${period} · ${textCopy.discontinued}`
+                : undefined;
           const grade =
-            caption && !dash && value != null ? (
+            caption && !dash ? (
               <span className="flex flex-col items-start gap-1">
                 {mark}
                 <span className="max-w-24 sm:max-w-36 whitespace-normal text-xs leading-4 text-[var(--b-text-secondary)]">

@@ -737,12 +737,12 @@
       "t": "Versionshinweise von Zen"
     },
     "gr:alternatives/arc:Arc:Compatibility.s": {
-      "h": "f20d76e81929",
-      "t": "Arc wurde am 22. Dezember 2026 eingestellt. Wir hatten keine installierte Version, um die Übernahme von Lesezeichen und Einstellungen zu testen."
+      "h": "582bf6cab058",
+      "t": "Arcs Startbildschirm sagt „Arc is no longer available“. Wir konnten keine Lesezeichen importieren, um sie zu testen."
     },
     "gr:alternatives/arc:Arc:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "4bc7f76d36ad",
+      "t": "Nicht mehr verfügbar"
     },
     "gr:alternatives/arc:Arc:Features.s": {
       "h": "2f877c021dc4",
@@ -769,20 +769,20 @@
       "t": "Nicht mehr verfügbar"
     },
     "gr:alternatives/arc:Brave:Compatibility.s": {
-      "h": "f20d76e81929",
-      "t": "Arc wurde am 22. Dezember 2026 eingestellt. Wir hatten keine installierte Version, um den Umzug von Lesezeichen und Einstellungen zu testen."
+      "h": "582bf6cab058",
+      "t": "Arcs Startbildschirm sagt „Arc is no longer available“. Wir konnten keine Lesezeichen importieren, um sie zu testen."
     },
     "gr:alternatives/arc:Brave:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "4bc7f76d36ad",
+      "t": "Nicht mehr verfügbar"
     },
     "gr:alternatives/arc:Zen:Compatibility.s": {
-      "h": "f20d76e81929",
-      "t": "Arc wurde am 22. Dezember 2026 eingestellt. Wir hatten keine installierte Version, um den Umzug von Lesezeichen und Einstellungen zu testen."
+      "h": "582bf6cab058",
+      "t": "Arcs Startbildschirm sagt „Arc is no longer available“. Wir konnten keine Lesezeichen importieren, um sie zu testen."
     },
     "gr:alternatives/arc:Zen:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "4bc7f76d36ad",
+      "t": "Nicht mehr verfügbar"
     },
     "cmp:arc:fb[1].q[3].text": {
       "h": "69bbcfce49bb",

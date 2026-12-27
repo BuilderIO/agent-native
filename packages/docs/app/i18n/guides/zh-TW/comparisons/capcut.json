@@ -569,8 +569,8 @@
       "t": "只有 Concat 能開啟 CapCut 專案，而且僅能以不含特效或轉場的單向基本剪輯方式開啟。"
     },
     "alt:capcut:compat.table.caption": {
-      "h": "81294a39da46",
-      "t": "Concat 在我們四個簡單的 CapCut 專案中，都保留了兩個剪輯。它警告其中三個無音訊音軌專案缺少音訊。我們找不到 10 個附有原始媒體的已發布專案，因此這項匯入不評分。我們未測試加密專案。"
+      "h": "89173d93a6b9",
+      "t": "Concat 在我們製作的四個簡單 CapCut 專案中，每個都保留了兩段剪接。它對其中三個沒有音訊音軌的專案提出了缺少音訊的警告。我們找不到 10 個附帶原始媒體的已公開專案。四個專案不足以評級。我們未測試加密專案。"
     },
     "alt:capcut:compat.table.col[0]": {
       "h": "51c727f293eb",
@@ -1001,20 +1001,12 @@
       "t": "尚未測試"
     },
     "gr:alternatives/capcut:Concat:Compatibility.s": {
-      "h": "775ed42eb7dd",
-      "t": "Concat 開啟了我們在 CapCut 中製作的全部四個簡單專案。評分需要 10 個由他人發布並附有原始媒體的專案。"
+      "h": "a1e58a13cb01",
+      "t": "Concat 成功開啟了我們在 CapCut 中製作的全部四個簡單專案。我們找不到十個附帶其媒體檔案的已公開專案。四個專案不足以評級。"
     },
     "gr:alternatives/capcut:Concat:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "未評級"
-    },
-    "gr:alternatives/capcut:Concat:User feedback.s": {
-      "h": "efd76d68fb17",
-      "t": "我們也找到 2 則近期的第一手回饋，但數量不足以評級。"
-    },
-    "gr:alternatives/capcut:Concat:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告數量太少"
     },
     "alt:capcut:orig.rev.good[2]": {
       "h": "995e15cb3c4d",

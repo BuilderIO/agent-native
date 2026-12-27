@@ -30,6 +30,18 @@ import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
 import { decodeHtml } from "./store-test-pages";
 
+it("counts all three reports in Compositor’s feedback grade", () => {
+  const report = loader({
+    params: { slug: "compositor" },
+    request: new Request(
+      "https://www.agent-native.com/apps/reviews/compositor/",
+    ),
+  });
+  assert("score" in report);
+  expect(report.score.feedbackCount).toBe(3);
+  expect(guideScore(report.score).values[4]).toBeCloseTo((100 * 2.5) / 3);
+});
+
 it.each(reviews)(
   "keeps $name scores, edition and evidence together",
   (review) => {
@@ -321,18 +333,18 @@ it.each(reviews)(
     );
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
-    // oracle-change: Both template results and short Development records count. Only PhotoCraft has a feedback grade.
+    // oracle-change: Both template results and short Development records count. Compositor’s three reports now count toward Overall.
     // oracle-change: Both PhotoCraft and Compositor now include their Mac speed grades from the Photoshop test.
     const [features = null, , performance = null, , feedback = null] = values;
     assert(features !== null);
-    expect(feedback !== null).toBe(photo);
+    expect(feedback).not.toBeNull();
     expect(overall).toBeCloseTo(
       (features * 40 +
         ((photo ? 16 : 10) / 19) * 2000 +
         1000 +
         (performance ?? 0) * 20 +
         (feedback ?? 0) * 10) /
-        (photo ? 100 : 90),
+        100,
     );
     expect(performance).not.toBeNull();
     expect(md).toContain("- Performance · ");

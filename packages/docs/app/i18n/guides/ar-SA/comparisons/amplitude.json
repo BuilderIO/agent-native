@@ -620,14 +620,6 @@
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
     },
-    "gr:alternatives/amplitude:Amplitude:User feedback.s": {
-      "h": "addbaad9f29b",
-      "t": "لم نتمكن من التحقق من 10 آراء مباشرة عن Amplitude، وهي مطلوبة لمنح درجة لآراء المستخدمين."
-    },
-    "gr:alternatives/amplitude:Amplitude:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
-    },
     "gr:alternatives/amplitude:Umami:Compatibility.s": {
       "h": "88915e9462cc",
       "t": "لم نختبر مدى انتقال الأحداث الماضية والمخططات والإعدادات بين هذه الأدوات."
@@ -635,14 +627,6 @@
     "gr:alternatives/amplitude:Umami:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
-    },
-    "gr:alternatives/amplitude:Umami:User feedback.s": {
-      "h": "956fa1a94073",
-      "t": "لم نتحقق من 10 آراء مباشرة مطلوبة لمنح Umami درجة لآراء المستخدمين."
-    },
-    "gr:alternatives/amplitude:Umami:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
     },
     "alt:amplitude:cred[1].text": {
       "h": "049375c0aee4",

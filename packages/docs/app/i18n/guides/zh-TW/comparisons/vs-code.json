@@ -709,8 +709,8 @@
       "t": "如果 VS Code 開始讓您覺得慢或太擁擠，**可以先試試 Zed**。使用者稱讚它的速度和 Vim 模式，而且它仍具備重要功能。如果您喜歡 VS Code，也希望使用可檢視和修改原始碼的版本，**可以選擇 VS Code (OSS)**。處理非常大的檔案時，它花的時間約為 VS Code 的 1.8 到 4.3 倍。\n\n前幾週先保留 VS Code 的安裝。有些試用過 Zed 的人仍會**為了擴充功能回到 VS Code**。\n\n如果您仰賴 Pylance 或 Microsoft 的遠端工具，建議繼續使用目前的版本。如果您仰賴 Jupyter 筆記本，請保留 VS Code。"
     },
     "cmp:vs-code:method": {
-      "h": "2ac6a5dfebe8",
-      "t": "針對 VS Code (OSS)，我們比較的是 Agent-Native 版本，該版本執行 code-server 4.150.0。由於無法在 Get 安裝的版本中確認足夠多的功能，我們撤下了 VS Code (OSS) 的功能和整體評分。標示為未知的功能仍有可能可以使用。\n\n功能資訊來自各專案的說明文件、原始碼和擴充功能頁面。四款編輯器都依照相同的 28 項功能檢查，其中也包括使用者在留言中提出的需求。編輯器每具備一項功能就得 1 分，部分支援則得 0.5 分。免費擴充功能提供的功能也計入完整分數。我們沒有登入 Cursor 進行測試，因此 Cursor 欄位是根據說明文件、服務條款和擴充功能頁面整理而成。\n\nVS Code 和 Zed 的圖片由我們拍攝。VS Code (OSS) 的圖片取自 Vertical Tabs 模組的頁面。針對 VS Code (OSS)，我們查看了 Open VSX 上的擴充功能列表。\n\n開發情況以 2025 年 12 月至 2026 年 11 月間，按月份追蹤有日期的公開版本。圖表呈現程式碼的變化，不納入評分。\n\n使用者回饋來自公開貼文和留言中描述自身使用經驗的內容。正面回饋計 1 則，褒貶不一的回饋計 0.5 則。編輯器至少需要 10 則回饋才能評分。\n\n本指南由 Claude 撰寫初稿、GPT 編輯，Gemini 和 Muse 協助整理使用者回饋。它們的開發者 Anthropic、OpenAI、Google 和 Meta 都有推出與 GitHub Copilot 競爭的程式設計代理，而 GitHub Copilot 是 VS Code 中的程式設計代理之一。"
+      "h": "d0cd4e63d017",
+      "t": "就 VS Code (OSS) 而言，我們比較的是 Agent-Native 版本，該版本執行 code-server 4.150.0。由於無法在 Get 安裝的版本中確認足夠的功能，我們撤回了 VS Code (OSS) 的「功能」與「整體」評級。標示為 unknown 的功能仍有可能可用。\n\n功能資訊來自各專案的文件、原始碼與擴充功能頁面。四款產品都使用相同的 28 項功能進行核對，其中包括使用者在留言中要求的功能。編輯器若具備某項功能即可得 1 分，部分支援則得 0.5 分。由免費擴充功能加入的功能計全分。我們尚未以登入狀態試用 Cursor，因此其欄位資訊依賴文件、條款與擴充功能頁面。\n\nVS Code 與 Zed 的畫面由我們拍攝。VS Code (OSS) 的畫面來自 Vertical Tabs mod 的上架頁面。就 VS Code (OSS) 而言，我們檢查了其在 Open VSX 的擴充功能上架資訊。\n\n開發追蹤 2025年12月至2026年11月中有正式公開發布日期的月份。圖表顯示程式碼的變更情況，這些圖表不納入評級。\n\n使用者回饋來自在公開貼文與留言中描述自身使用經驗的人。正面回饋計全分，混合評價計一半。編輯器總計至少需要 3 份報告才能獲得評級。\n\nClaude 起草了本指南，GPT 編輯了它，Gemini 與 Muse 協助整理了使用者報告。Anthropic、OpenAI、Google 與 Meta 是其廠商，他們都開發與 GitHub Copilot 競爭的程式設計代理，GitHub Copilot 是 VS Code 中的程式設計代理之一。"
     },
     "cmp:vs-code:row:git.note": {
       "h": "51b9ee65652c",

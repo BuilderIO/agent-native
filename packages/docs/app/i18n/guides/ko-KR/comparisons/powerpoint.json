@@ -764,14 +764,6 @@
       "h": "f83d298e6751",
       "t": "채점하지 않음"
     },
-    "gr:alternatives/powerpoint:DeckCraft:User feedback.s": {
-      "h": "2a72e78bc7cd",
-      "t": "DeckCraft에서 프레젠테이션을 만든 경험에 관한 직접적인 의견을 10개 미만으로 확인해 사용자 피드백 등급은 산정하지 않았습니다."
-    },
-    "gr:alternatives/powerpoint:DeckCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고서 부족"
-    },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
       "h": "4f4bec59348b",
       "t": "Google 계정이 필요한 Google Slides에서는 PowerPoint 파일을 열어 보지 않았습니다."
@@ -795,14 +787,6 @@
     "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",
       "t": "채점하지 않음"
-    },
-    "gr:alternatives/powerpoint:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "Open Slide 프레젠테이션 편집기에 관한 직접적인 의견을 10개 미만으로 확인해 사용자 피드백 등급은 산정하지 않았습니다."
-    },
-    "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고서 부족"
     },
     "cmp:powerpoint:speed[DeckCraft]": {
       "h": "284ae50d4fd7",

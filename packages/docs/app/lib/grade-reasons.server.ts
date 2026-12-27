@@ -44,22 +44,12 @@ export const gradeReasons: Partial<
           "We haven’t tested how well past events, charts and settings move between these tools.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We couldn’t verify the 10 firsthand opinions about Amplitude needed for a user feedback grade.",
-        status: "Too few reports",
-      },
     },
     Umami: {
       Compatibility: {
         sentence:
           "We haven’t tested how well past events, charts and settings move between these tools.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Umami.",
-        status: "Too few reports",
       },
     },
   },
@@ -86,8 +76,8 @@ export const gradeReasons: Partial<
     Arc: {
       Compatibility: {
         sentence:
-          "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
-        status: "Not tested",
+          "Arc’s launch screen says “Arc is no longer available”. We couldn’t import bookmarks to test them.",
+        status: "No longer available",
       },
       Features: {
         sentence:
@@ -108,15 +98,15 @@ export const gradeReasons: Partial<
     Brave: {
       Compatibility: {
         sentence:
-          "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
-        status: "Not tested",
+          "Arc’s launch screen says “Arc is no longer available”. We couldn’t import bookmarks to test them.",
+        status: "No longer available",
       },
     },
     Zen: {
       Compatibility: {
         sentence:
-          "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
-        status: "Not tested",
+          "Arc’s launch screen says “Arc is no longer available”. We couldn’t import bookmarks to test them.",
+        status: "No longer available",
       },
     },
   },
@@ -137,12 +127,8 @@ export const gradeReasons: Partial<
     Concat: {
       Compatibility: {
         sentence:
-          "Concat opened all four simple projects we made in CapCut. A grade needs 10 projects published by others with their original media.",
+          "Concat opened all four simple projects we made in CapCut. We couldn’t find ten published projects with their media. Four projects are too few for a grade.",
         status: "Not graded",
-      },
-      "User feedback": {
-        sentence: enUS.feedback.twoRecent,
-        status: "Too few reports",
       },
     },
   },
@@ -166,19 +152,8 @@ export const gradeReasons: Partial<
           "We didn’t check whether past chats carry over. Gemini needs a Google account.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Gemini’s answers come from AI models on Google’s servers, so a time would measure those servers, not the app.",
-        status: "Can't test yet",
-      },
     },
-    Jan: {
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Jan.",
-        status: "Too few reports",
-      },
-    },
+    Jan: {},
   },
   "alternatives/claude-code": {
     "Claude Code": {
@@ -195,13 +170,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    "Codex CLI": {
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Codex CLI.",
-        status: "Too few reports",
-      },
-    },
+    "Codex CLI": {},
   },
   "alternatives/conductor": {
     Conductor: {
@@ -228,11 +197,6 @@ export const gradeReasons: Partial<
         sentence:
           "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Emdash.",
-        status: "Too few reports",
       },
     },
   },
@@ -274,41 +238,18 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    DbGate: {
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for DbGate.",
-        status: "Too few reports",
-      },
-    },
+    DbGate: {},
   },
   "alternatives/dbdiagram-io": {
-    "dbdiagram.io": {
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for dbdiagram.io.",
-        status: "Too few reports",
-      },
-    },
+    "dbdiagram.io": {},
     drawDB: {
       Compatibility: {
         sentence:
           "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for drawDB.",
-        status: "Too few reports",
-      },
     },
-    ChartDB: {
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for ChartDB.",
-        status: "Too few reports",
-      },
-    },
+    ChartDB: {},
   },
   "alternatives/dropbox": {
     Dropbox: {
@@ -336,11 +277,6 @@ export const gradeReasons: Partial<
           "All three sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Nextcloud.",
-        status: "Too few reports",
-      },
     },
     "Google Drive": {},
   },
@@ -351,11 +287,6 @@ export const gradeReasons: Partial<
           "We couldn’t time GenOffice Sheets against Excel. On December 22, it didn’t recalculate our workbook and refused to sort or refresh its PivotTable. It earned a B against LibreOffice Calc on three lighter jobs in the [separate Linux test](#performance).",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We found 9 firsthand reports about GenOffice Sheets. A grade needs 10.",
-        status: "Too few reports",
-      },
     },
     "Univer Sheets": {
       Performance: {
@@ -363,17 +294,12 @@ export const gradeReasons: Partial<
           "The free version of Univer Sheets can’t open or save an Excel file, so it can’t do the same jobs as Excel.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Univer spreadsheet editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/figma": {
     "Agent-Native Design": {
       "User feedback": {
-        sentence: enUS.feedback.designSearch,
+        sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
       },
     },
@@ -405,12 +331,7 @@ export const gradeReasons: Partial<
         status: "New",
       },
     },
-    muCommander: {
-      "User feedback": {
-        sentence: enUS.feedback.twoRecent,
-        status: "Too few reports",
-      },
-    },
+    muCommander: {},
   },
   "alternatives/gmail": {
     "Agent-Native Mail": {
@@ -435,8 +356,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       "User feedback": {
-        sentence:
-          "We found no recent firsthand reports about Agent-Native Mail from people outside the Agent-Native team. A grade needs 10.",
+        sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
       },
     },
@@ -447,13 +367,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    Thunderbird: {
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Thunderbird.",
-        status: "Too few reports",
-      },
-    },
+    Thunderbird: {},
   },
   "alternatives/google-calendar": {
     "Agent-Native Calendar": {
@@ -483,8 +397,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We found no recent firsthand reports about Agent-Native Calendar from people outside the Agent-Native team. A grade needs 10.",
+        sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
       },
     },
@@ -505,11 +418,6 @@ export const gradeReasons: Partial<
         sentence:
           "We only tried Thunderbird on Linux, so we couldn’t compare it fairly with Google Calendar on a Mac.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Thunderbird.",
-        status: "Too few reports",
       },
     },
   },
@@ -582,13 +490,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    "Univer Sheets": {
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Univer spreadsheet editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
-    },
+    "Univer Sheets": {},
   },
   "alternatives/granola": {
     Granola: {
@@ -615,7 +517,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We found fewer than 10 firsthand opinions about Meetily, too few for a grade.",
+          "We found fewer than 3 firsthand opinions about Meetily, too few for a grade.",
         status: "Too few reports",
       },
     },
@@ -632,7 +534,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We found fewer than 10 firsthand opinions about Anarlog, too few for a grade.",
+          "We found fewer than 3 firsthand opinions about Anarlog, too few for a grade.",
         status: "Too few reports",
       },
     },
@@ -649,18 +551,13 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We found fewer than 10 firsthand opinions about Yogurt, too few for a grade.",
+          "We found fewer than 3 firsthand opinions about Yogurt, too few for a grade.",
         status: "Too few reports",
       },
     },
   },
   "alternatives/illustrator": {
-    "SVG-Edit": {
-      "User feedback": {
-        sentence: enUS.feedback.twoRecent,
-        status: "Too few reports",
-      },
-    },
+    "SVG-Edit": {},
     VectorCraft: {},
   },
   "alternatives/indesign": {
@@ -670,13 +567,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    Scribus: {
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Scribus.",
-        status: "Too few reports",
-      },
-    },
+    Scribus: {},
   },
   "alternatives/lightroom": {
     "Adobe Lightroom": {
@@ -699,17 +590,12 @@ export const gradeReasons: Partial<
           "We haven’t checked whether darktable keeps adjustments editable when photos are reopened in another app.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for darktable.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/loom": {
     "Agent-Native Clips": {
       "User feedback": {
-        sentence: enUS.feedback.designSearch,
+        sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
       },
     },
@@ -734,13 +620,7 @@ export const gradeReasons: Partial<
       },
     },
     "Mermaid Live Editor": {},
-    drawDB: {
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for drawDB.",
-        status: "Too few reports",
-      },
-    },
+    drawDB: {},
   },
   "alternatives/manus": {
     Manus: {
@@ -829,13 +709,7 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/omnigraffle": {
-    "Graphviz Online": {
-      "User feedback": {
-        sentence:
-          "We found 3 firsthand reports about Graphviz Online. A grade needs 10.",
-        status: "Too few reports",
-      },
-    },
+    "Graphviz Online": {},
     OmniGraffle: {
       Performance: {
         sentence:
@@ -859,8 +733,7 @@ export const gradeReasons: Partial<
     },
     NoteCraft: {
       "User feedback": {
-        sentence:
-          "We found no recent firsthand reports about NoteCraft. A grade needs 10.",
+        sentence: enUS.feedback.onlyOne + ".",
         status: "Too few reports",
       },
     },
@@ -871,11 +744,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the MailCraft email app, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
     "Microsoft Outlook": {
@@ -890,13 +758,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    Thunderbird: {
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Thunderbird.",
-        status: "Too few reports",
-      },
-    },
+    Thunderbird: {},
   },
   "alternatives/photoshop": {
     "Adobe Photoshop": {
@@ -906,12 +768,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    Compositor: {
-      "User feedback": {
-        sentence: enUS.feedback.threeRecent,
-        status: "Too few reports",
-      },
-    },
+    Compositor: {},
   },
   "alternatives/pitch": {
     DeckCraft: {
@@ -919,39 +776,18 @@ export const gradeReasons: Partial<
         sentence: "19 files had clear results.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
-    "Open Slide": {
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
-    },
+    "Open Slide": {},
     Pitch: {
       Compatibility: {
         sentence:
           "We haven’t tested this, because the PowerPoint export we’d need is part of a paid Pitch plan.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Pitch presentation app, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/pixelmator": {
-    Compositor: {
-      "User feedback": {
-        sentence: enUS.feedback.threeRecent,
-        status: "Too few reports",
-      },
-    },
+    Compositor: {},
     PhotoCraft: {
       Performance: {
         sentence:
@@ -965,11 +801,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence: "19 files had clear results.",
         status: "Not graded",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
     "Google Slides": {
@@ -991,13 +822,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    "Open Slide": {
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
-    },
+    "Open Slide": {},
   },
   "alternatives/premiere-pro": {},
   "alternatives/sibelius": {
@@ -1040,7 +865,7 @@ export const gradeReasons: Partial<
         status: "New",
       },
       "User feedback": {
-        sentence: enUS.feedback.noneFound,
+        sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
       },
     },
@@ -1062,7 +887,7 @@ export const gradeReasons: Partial<
     },
     TextureCraft: {
       "User feedback": {
-        sentence: enUS.feedback.twoRecent,
+        sentence: enUS.feedback.onlyTwo + ".",
         status: "Too few reports",
       },
     },
@@ -1094,8 +919,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We found no recent firsthand reports about Agent-Native Mail from people outside the Agent-Native team. A grade needs 10.",
+        sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
       },
     },
@@ -1115,13 +939,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    Thunderbird: {
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Thunderbird.",
-        status: "Too few reports",
-      },
-    },
+    Thunderbird: {},
   },
   "alternatives/tableplus": {
     TablePlus: {
@@ -1131,13 +949,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    DbGate: {
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for DbGate.",
-        status: "Too few reports",
-      },
-    },
+    DbGate: {},
   },
   "alternatives/tinypng": {
     Squoosh: {
@@ -1248,13 +1060,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    iTerm2: {
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for iTerm2.",
-        status: "Too few reports",
-      },
-    },
+    iTerm2: {},
   },
   "alternatives/word": {
     "GenOffice Docs": {
@@ -1333,8 +1139,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       "User feedback": {
-        sentence:
-          "We found no recent firsthand reports about Agent-Native Calendar from people outside the Agent-Native team. A grade needs 10.",
+        sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
       },
     },
@@ -1354,7 +1159,7 @@ export const gradeReasons: Partial<
   "reviews/clips": {
     "Agent-Native Clips": {
       "User feedback": {
-        sentence: enUS.feedback.designSearch,
+        sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
       },
     },
@@ -1422,12 +1227,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    Compositor: {
-      "User feedback": {
-        sentence: enUS.feedback.threeRecent,
-        status: "Too few reports",
-      },
-    },
+    Compositor: {},
   },
   "reviews/concat": {
     CapCut: {
@@ -1440,17 +1240,13 @@ export const gradeReasons: Partial<
     Concat: {
       Compatibility: {
         sentence:
-          "Concat opened all four simple projects we made in CapCut. A grade needs 10 projects published by others with their original media.",
+          "Concat opened all four simple projects we made in CapCut. We couldn’t find ten published projects with their media. Four projects are too few for a grade.",
         status: "Not graded",
       },
       Performance: {
         sentence:
           "We graded Concat’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
         status: "Not graded",
-      },
-      "User feedback": {
-        sentence: enUS.feedback.twoRecent,
-        status: "Too few reports",
       },
     },
   },
@@ -1476,11 +1272,6 @@ export const gradeReasons: Partial<
         sentence: "19 files had clear results.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     "Microsoft PowerPoint": {
       Performance: {
@@ -1499,23 +1290,12 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/drawdb": {
-    "dbdiagram.io": {
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for dbdiagram.io.",
-        status: "Too few reports",
-      },
-    },
+    "dbdiagram.io": {},
     drawDB: {
       Compatibility: {
         sentence:
           "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
         status: "Not graded",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for drawDB.",
-        status: "Too few reports",
       },
     },
   },
@@ -1588,13 +1368,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/graphviz": {
-    "Graphviz Online": {
-      "User feedback": {
-        sentence:
-          "We found 3 firsthand reports about Graphviz Online. A grade needs 10.",
-        status: "Too few reports",
-      },
-    },
+    "Graphviz Online": {},
     OmniGraffle: {
       Performance: {
         sentence:
@@ -1679,8 +1453,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       "User feedback": {
-        sentence:
-          "We found no recent firsthand reports about Agent-Native Mail from people outside the Agent-Native team. A grade needs 10.",
+        sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
       },
     },
@@ -1698,11 +1471,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the MailCraft email app, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
     "Microsoft Outlook": {
@@ -1735,7 +1503,7 @@ export const gradeReasons: Partial<
         status: "New",
       },
       "User feedback": {
-        sentence: enUS.feedback.noneFound,
+        sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
       },
     },
@@ -1804,8 +1572,7 @@ export const gradeReasons: Partial<
     },
     NoteCraft: {
       "User feedback": {
-        sentence:
-          "We found no recent firsthand reports about NoteCraft. A grade needs 10.",
+        sentence: enUS.feedback.onlyOne + ".",
         status: "Too few reports",
       },
     },
@@ -1828,13 +1595,7 @@ export const gradeReasons: Partial<
     },
     "Open WebUI": {},
     Jan: {},
-    Gemini: {
-      Performance: {
-        sentence:
-          "Gemini’s answers come from AI models on Google’s servers, so a time would measure those servers, not the app.",
-        status: "Can't test yet",
-      },
-    },
+    Gemini: {},
   },
   "reviews/openclaw": {
     Manus: {
@@ -1907,13 +1668,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    "Open Slide": {
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
-    },
+    "Open Slide": {},
   },
   "reviews/pdfcraft": {
     "Adobe Acrobat": {},
@@ -1934,11 +1689,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested how well past events, charts and settings move between these tools.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We couldn’t verify the 10 firsthand opinions about Amplitude needed for a user feedback grade.",
-        status: "Too few reports",
       },
     },
   },
@@ -2023,12 +1773,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/svgedit": {
-    "SVG-Edit": {
-      "User feedback": {
-        sentence: enUS.feedback.twoRecent,
-        status: "Too few reports",
-      },
-    },
+    "SVG-Edit": {},
   },
   "reviews/syncthing": {
     Dropbox: {
@@ -2083,7 +1828,7 @@ export const gradeReasons: Partial<
     },
     TextureCraft: {
       "User feedback": {
-        sentence: enUS.feedback.twoRecent,
+        sentence: enUS.feedback.onlyTwo + ".",
         status: "Too few reports",
       },
     },
@@ -2094,11 +1839,6 @@ export const gradeReasons: Partial<
         sentence:
           "The free version of Univer Sheets can’t open or save an Excel file, so it can’t do the same jobs as Excel.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the Univer spreadsheet editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -2148,8 +1888,8 @@ export const gradeReasons: Partial<
     Arc: {
       Compatibility: {
         sentence:
-          "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
-        status: "Not tested",
+          "Arc’s launch screen says “Arc is no longer available”. We couldn’t import bookmarks to test them.",
+        status: "No longer available",
       },
       Features: {
         sentence:
@@ -2170,8 +1910,8 @@ export const gradeReasons: Partial<
     Zen: {
       Compatibility: {
         sentence:
-          "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
-        status: "Not tested",
+          "Arc’s launch screen says “Arc is no longer available”. We couldn’t import bookmarks to test them.",
+        status: "No longer available",
       },
     },
   },

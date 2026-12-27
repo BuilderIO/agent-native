@@ -936,14 +936,6 @@
       "h": "51e3a01219f2",
       "t": "시험하지 않음"
     },
-    "gr:alternatives/tableplus:DbGate:User feedback.s": {
-      "h": "832c29386b4a",
-      "t": "DbGate의 사용자 피드백 등급을 산정하는 데 필요한 실제 사용자 의견 10건을 확인하지 못했습니다."
-    },
-    "gr:alternatives/tableplus:DbGate:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고서가 너무 적음"
-    },
     "alt:tableplus:app:dbeaver.slides[0].clip.alt": {
       "h": "303db7330aa7",
       "t": "DBeaver에서 만든 가상의 페리 표입니다. 쿼리는 bikes_left 열의 값이 3 이상인 행만 남깁니다. 두 번째 쿼리는 모든 페리를 다시 표시합니다."

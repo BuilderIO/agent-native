@@ -856,14 +856,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:alternatives/dropbox:Nextcloud:User feedback.s": {
-      "h": "6a3005237c0c",
-      "t": "我们尚未核实 Nextcloud 用户反馈评分所需的 10 条第一手意见。"
-    },
-    "gr:alternatives/dropbox:Nextcloud:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
-    },
     "cmp:dropbox:trial.gn[Dropbox]": {
       "h": "3d07138535ac",
       "t": "Dropbox 通过其服务器同步。时间包括网络传输。"

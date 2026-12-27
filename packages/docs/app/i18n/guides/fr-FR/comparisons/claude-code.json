@@ -744,14 +744,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.s": {
-      "h": "bb7ca856d981",
-      "t": "Nous n’avons pas vérifié les 10 avis de première main nécessaires pour noter les retours des utilisateurs sur Codex CLI."
-    },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Pas assez d’avis"
-    },
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "472092ce1934",
       "t": "Application bureau OpenCode avec un projet de ferry fictif ouvert. En tapant @src dans la zone de message, un sélecteur s’ouvre et affiche le dossier src et deux fichiers TypeScript fictifs."

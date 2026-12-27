@@ -416,14 +416,6 @@
       "h": "f83d298e6751",
       "t": "未評分"
     },
-    "gr:reviews/openslide:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "我們確認到的 Open Slide 簡報編輯器第一手使用者意見少於 10 則，因此尚未評分使用者回饋。"
-    },
-    "gr:reviews/openslide:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "回報數量太少"
-    },
     "rev:openslide:note:pictures-and-charts": {
       "h": "01968992bd0f",
       "t": "在 Mac 版 PowerPoint 中，我們加入了一張圖片和一個數字變更時會更新的圖表。Open Slide 的終端機版本可以加入圖片，但 Agent-Native 版本已關閉圖片插入功能。圖表需要撰寫程式碼。"

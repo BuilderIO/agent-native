@@ -672,14 +672,6 @@
       "h": "e0ca338739e9",
       "t": "جرّب drawDB دون حساب"
     },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.s": {
-      "h": "e9d0108681fc",
-      "t": "لم نتحقق من آراء 10 مستخدمين مباشرة اللازمة لتقييم آراء المستخدمين عن dbdiagram.io."
-    },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
-    },
     "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",
       "t": "لا نستطيع إعطاء حرف لأن برنامجًا أنشأ SQL من تصاميم تطبيقاتنا الخاصة."
@@ -687,22 +679,6 @@
     "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "لم يتم التقييم"
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "لم نتحقق من آراء 10 مستخدمين مباشرة اللازمة لتقييم آراء المستخدمين عن drawDB."
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
-      "h": "fea25d852e59",
-      "t": "لم نتحقق من آراء 10 مستخدمين مباشرة اللازمة لتقييم آراء المستخدمين عن ChartDB."
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
     },
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",

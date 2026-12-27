@@ -174,7 +174,7 @@ export const concat: AppGuide = {
         },
       ],
       caption:
-        "There’s no grade for this import, because we couldn’t find 10 published CapCut projects with their original media. Concat opened our 18-second edit and all three six-second projects with both cuts in place. It showed an audio warning for each silent project. The clips had no audio tracks. We haven’t tried encrypted or complex projects, vertical phone footage, 4K camera footage or HDR.",
+        "We couldn’t find 10 published CapCut projects with their original media. Our four projects are too few for a grade. Concat opened our 18-second edit and all three six-second projects with both cuts in place. It showed an audio warning for each silent project. The clips had no audio tracks. We haven’t tried encrypted or complex projects, vertical phone footage, 4K camera footage or HDR.",
     },
     body: "**Only the basic cut comes across.** Effects, filters, transitions, stickers, keyframes and masks stay behind, and we found no way to send an editable timeline back to CapCut.\n\n**Select the individual project folder.** Choosing its parent folder gives an error.",
     evidence: {

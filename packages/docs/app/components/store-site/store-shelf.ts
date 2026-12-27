@@ -1,12 +1,15 @@
 import { useMemo } from "react";
 
+import {
+  appTier,
+  featuredOrder,
+} from "../../../../mods/desktop/store/storeTiers";
 import { seededDraw, useStoreSeed } from "../../store-seed";
 import {
   appGroups,
   appsInGroup,
   eligibleApp,
   featuredApps,
-  groupForApp,
   homeCatalog,
   type App,
 } from "./store-content";
@@ -15,20 +18,12 @@ function categoryLead(app: App) {
   return app.id === "zen" || app.id === "zed";
 }
 
-// Weighted sampling without replacement. Only Featured gets the boost.
-// Category rows and mod rankings keep their order.
-function featuredRank(seed: number, app: App) {
-  const group = groupForApp(app);
-  const weight = group === "creative" || group === "develop" ? 1.4 : 1;
-  return seededDraw(seed, app.id) ** (1 / weight);
-}
-
-// All illustrated homepage apps (Tier 1 + Tier 2) can rotate into Featured,
-// with the remaining apps filling the compact rows and category leads staying in place when not featured.
 export function featuredPicks(seed: number) {
-  return [...homeCatalog]
-    .sort((a, b) => featuredRank(seed, b) - featuredRank(seed, a))
-    .slice(0, featuredApps.length);
+  return featuredOrder(
+    [...homeCatalog].sort(
+      (a, b) => seededDraw(seed, a.id) - seededDraw(seed, b.id),
+    ),
+  ).slice(0, featuredApps.length);
 }
 
 export function useFeaturedShelf() {
@@ -50,7 +45,8 @@ function shelfItems(
   preferred?: App,
 ) {
   function score(item: App) {
-    return item === preferred ? -1 : seededDraw(seed, item.id);
+    if (item === preferred) return -1;
+    return Number(appTier(item.id) === 3) + seededDraw(seed, item.id);
   }
   function order(list: readonly App[]) {
     return [...list].sort((a, b) => score(a) - score(b));
@@ -65,18 +61,21 @@ function shelfItems(
   return { picks, rows };
 }
 
-export function useAppShelves(discover: boolean) {
+export function useAppShelves(discover: boolean, categoryOnly = false) {
   const seed = useStoreSeed();
   const featured = useFeaturedShelf();
   return appGroups.map(({ id }) => {
     const group = appsInGroup(id);
+    const eligible = group.filter(eligibleApp);
+    // Keep the same pair on See all. Standalone categories can fall back to
+    // the featured apps if the rest of the category cannot fill a pair.
+    const remaining = eligible.filter((app) => !featured.picks.includes(app));
     const { picks, rows } = shelfItems(
       seed,
       group,
-      group.filter(
-        (app) =>
-          eligibleApp(app) && (!discover || !featured.picks.includes(app)),
-      ),
+      discover || (categoryOnly && remaining.length >= 2)
+        ? remaining
+        : eligible,
       discover,
       group.find(categoryLead),
     );

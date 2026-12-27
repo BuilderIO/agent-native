@@ -672,14 +672,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:reviews/compositor:Compositor:User feedback.s": {
-      "h": "6d03d5571f93",
-      "t": "最近の実体験に基づくレビューが3件見つかりましたが、評価を付けるには不十分です。"
-    },
-    "gr:reviews/compositor:Compositor:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レビューが少なすぎます"
-    },
     "hl:compositor[0].text": {
       "h": "624937724c76",
       "t": "現代のオープンソース開発の力を示す驚くべき例ですが、Filter Layers (調整レイヤーのようなものですが、ぼかしやシャープネス用) の追加をリクエストしたら、1 日以内にアプリに追加されました。"

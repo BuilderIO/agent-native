@@ -620,14 +620,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:alternatives/amplitude:Amplitude:User feedback.s": {
-      "h": "addbaad9f29b",
-      "t": "我们无法核实 Amplitude 的 10 条一手评价，因此无法为其评定用户反馈分数。"
-    },
-    "gr:alternatives/amplitude:Amplitude:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
-    },
     "gr:alternatives/amplitude:Umami:Compatibility.s": {
       "h": "88915e9462cc",
       "t": "我们还没有测试历史事件、图表和设置在这些工具之间迁移的效果如何。"
@@ -635,14 +627,6 @@
     "gr:alternatives/amplitude:Umami:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
-    },
-    "gr:alternatives/amplitude:Umami:User feedback.s": {
-      "h": "956fa1a94073",
-      "t": "我们尚未核实 Umami 所需的 10 条一手评价，因此无法为其评定用户反馈分数。"
-    },
-    "gr:alternatives/amplitude:Umami:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
     },
     "alt:amplitude:cred[1].text": {
       "h": "049375c0aee4",

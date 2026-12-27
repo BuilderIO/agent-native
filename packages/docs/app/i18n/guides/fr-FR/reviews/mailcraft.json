@@ -344,14 +344,6 @@
       "h": "6cd49c0652e4",
       "t": "Test impossible pour le moment"
     },
-    "gr:reviews/mailcraft:MailCraft:User feedback.s": {
-      "h": "35611fa40088",
-      "t": "Nous avons vérifié moins de 10 avis de première main sur l’application de messagerie MailCraft, nous n’avons donc pas évalué les avis des utilisateurs."
-    },
-    "gr:reviews/mailcraft:MailCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Trop peu de témoignages"
-    },
     "gr:reviews/mailcraft:Microsoft Outlook:Compatibility.s": {
       "h": "fe143b860de8",
       "t": "Nous n’avons pas testé cela, car nous n’avons pas 10 brouillons Outlook rédigés par d’autres personnes que nous sommes autorisés à utiliser."

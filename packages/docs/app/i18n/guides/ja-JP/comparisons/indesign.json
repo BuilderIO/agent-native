@@ -623,14 +623,6 @@
     "gr:alternatives/indesign:DesignCraft:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "未評価"
-    },
-    "gr:alternatives/indesign:Scribus:User feedback.s": {
-      "h": "1bfffe8c13ce",
-      "t": "Scribusのユーザーからの評価を採点するのに必要な、実際に確認できる意見10件を検証できていません。"
-    },
-    "gr:alternatives/indesign:Scribus:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポート不足"
     }
   }
 }

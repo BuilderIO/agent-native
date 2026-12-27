@@ -441,8 +441,8 @@
       "t": "还无法测试"
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
-      "h": "512665d5a966",
-      "t": "我们没有找到来自 Agent-Native 团队之外的人关于 Agent-Native Mail 的近期第一手报告。评级需要 10 份。"
+      "h": "bbe21f821464",
+      "t": "尚无公开评论。"
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -455,14 +455,6 @@
     "gr:alternatives/gmail:Gmail:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
-    },
-    "gr:alternatives/gmail:Thunderbird:User feedback.s": {
-      "h": "91f8ff25b070",
-      "t": "我们尚未核实足以为 Thunderbird 用户反馈评分所需的 10 条亲身体验评价。"
-    },
-    "gr:alternatives/gmail:Thunderbird:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
     },
     "alt:gmail:app:mail.rev.bad[1]": {
       "h": "c7ae89c45b55",

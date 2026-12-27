@@ -644,14 +644,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:alternatives/photoshop:Compositor:User feedback.s": {
-      "h": "6d03d5571f93",
-      "t": "Wir haben drei aktuelle Erfahrungsberichte aus erster Hand gefunden. Das reicht nicht für eine Bewertung."
-    },
-    "gr:alternatives/photoshop:Compositor:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Berichte"
-    },
     "cmp:photoshop:trial.summary": {
       "h": "562314cf48bf",
       "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit**, die PhotoCraft auf demselben Mac brauchte. Compositor öffnete und speicherte auch ein PSD mit Ebenen schneller, um weniger als eine halbe Sekunde pro Aufgabe."

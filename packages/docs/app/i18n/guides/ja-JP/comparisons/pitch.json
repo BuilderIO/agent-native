@@ -720,22 +720,6 @@
       "h": "f83d298e6751",
       "t": "評価対象外"
     },
-    "gr:alternatives/pitch:DeckCraft:User feedback.s": {
-      "h": "2a72e78bc7cd",
-      "t": "DeckCraftでプレゼンを作成した本人の体験談は10件未満しか確認できなかったため、ユーザーからの評価は採点していません。"
-    },
-    "gr:alternatives/pitch:DeckCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポートが不足"
-    },
-    "gr:alternatives/pitch:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "Open Slideのプレゼンエディターを使った本人の体験談は10件未満しか確認できなかったため、ユーザーからの評価は採点していません。"
-    },
-    "gr:alternatives/pitch:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポートが不足"
-    },
     "gr:alternatives/pitch:Pitch:Compatibility.s": {
       "h": "356de4bff5ad",
       "t": "必要な PowerPoint エクスポートは有料の Pitch プランの一部であるため、これはテストしていません。"
@@ -743,14 +727,6 @@
     "gr:alternatives/pitch:Pitch:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
-    },
-    "gr:alternatives/pitch:Pitch:User feedback.s": {
-      "h": "6574cb8737c4",
-      "t": "Pitchのプレゼンアプリを使った本人の体験談は10件未満しか確認できなかったため、ユーザーからの評価は採点していません。"
-    },
-    "gr:alternatives/pitch:Pitch:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポートが不足"
     },
     "alt:pitch:app:deckcraft.rev.q[2].text": {
       "h": "3bcb447be743",

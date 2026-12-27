@@ -13,9 +13,9 @@ export const univerHighlights: ReviewQuote[] = [
   },
   {
     kind: "bad",
-    text: "I tried the Sheets Big Data example, and it crashed on the first run",
+    text: "try to type chars in the date field, this is crashing the whole page",
     source: "Hacker News, 2024",
-    url: "https://news.ycombinator.com/item?id=40176475",
-    emphasis: "it crashed on the first run",
+    url: "https://news.ycombinator.com/item?id=40177724",
+    emphasis: "crashing the whole page",
   },
 ];

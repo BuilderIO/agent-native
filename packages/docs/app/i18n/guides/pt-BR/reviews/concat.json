@@ -253,8 +253,8 @@
       "t": "Um vídeo finalizado pode passar de um aplicativo para o outro, mas não encontramos uma forma de enviar uma linha do tempo editável de volta ao CapCut."
     },
     "rev:concat:compat.table.caption": {
-      "h": "297be37047b5",
-      "t": "Não há nota para esta importação, porque não conseguimos encontrar 10 projetos publicados do CapCut com a mídia original deles. O Concat abriu nossa edição de 18 segundos e todos os três projetos de seis segundos com os dois cortes no lugar. Ele exibiu um aviso de áudio para cada projeto silencioso. Os clipes não tinham faixas de áudio. Não tentamos projetos criptografados ou complexos, imagens verticais de telefone, imagens de câmera em 4K nem HDR."
+      "h": "325199fd8787",
+      "t": "Não conseguimos encontrar 10 projetos publicados do CapCut com sua mídia original. Nossos quatro projetos são poucos demais para uma nota. O Concat abriu nossa edição de 18 segundos e todos os três projetos de seis segundos com os dois cortes no lugar. Ele mostrou um aviso de áudio para cada projeto silencioso. Os clipes não tinham trilhas de áudio. Não experimentamos projetos criptografados ou complexos, filmagens verticais de celular, filmagens de câmera em 4K ou HDR."
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -581,8 +581,8 @@
       "t": "Não testado"
     },
     "gr:reviews/concat:Concat:Compatibility.s": {
-      "h": "775ed42eb7dd",
-      "t": "O Concat abriu todos os quatro projetos simples que criamos no CapCut. Uma nota precisa de 10 projetos publicados por outras pessoas com a mídia original deles."
+      "h": "a1e58a13cb01",
+      "t": "O Concat abriu todos os quatro projetos simples que fizemos no CapCut. Não conseguimos encontrar dez projetos publicados com sua mídia. Quatro projetos são poucos demais para uma nota."
     },
     "gr:reviews/concat:Concat:Compatibility.st": {
       "h": "f83d298e6751",
@@ -595,14 +595,6 @@
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",
       "t": "Não avaliado"
-    },
-    "gr:reviews/concat:Concat:User feedback.s": {
-      "h": "efd76d68fb17",
-      "t": "Encontramos dois relatos recentes de experiência própria, poucos demais para dar uma nota."
-    },
-    "gr:reviews/concat:Concat:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Poucos relatos"
     }
   }
 }

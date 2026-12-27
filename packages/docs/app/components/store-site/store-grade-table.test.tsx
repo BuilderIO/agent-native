@@ -1230,7 +1230,7 @@ it("grades feedback without a feature column and keeps the sample size", () => {
   expect(product.cells[0]?.value).toBeUndefined();
 });
 
-it("keeps ungraded report counts out of an app’s grade row", () => {
+it("shows the available report count in an app’s grade row", () => {
   const product = appGrades(
     app,
     "PhotoCraft",
@@ -1255,12 +1255,12 @@ it("keeps ungraded report counts out of an app’s grade row", () => {
     );
     return view.container;
   };
-  // oracle-change: Counts stay in feedback details, including for small samples.
+  // oracle-change: Feedback counts now appear alongside the grade.
   for (const n of [9, 10]) {
     const row = feedback(n);
     expect(row.textContent).toContain("User feedback isn’t graded.");
     expect(row.querySelector("button[aria-controls]")).toBeNull();
-    expect(row.textContent).not.toContain(n + 10 + " reports");
+    expect(row.textContent).toContain(n + 10 + " reports");
   }
 });
 
@@ -1553,7 +1553,7 @@ it("names the sole source under the table and beside the grade in Markdown", () 
   const product = appGrades(
     app,
     "PhotoCraft",
-    { ...full, feedbackSource },
+    { ...full, feedbackSource, feedbackCount: 64 },
     undefined,
     "reports",
   );
@@ -1563,7 +1563,7 @@ it("names the sole source under the table and beside the grade in Markdown", () 
   );
   expect(view.getByText(feedbackSource).closest("details")).toBeTruthy();
   expect(gradesMarkdown(product, Array(6).fill(true))).toContain(
-    "- User feedback · C · 51/100. " + feedbackSource,
+    "- User feedback · C · 51/100 · 64 reports. " + feedbackSource,
   );
   expect(
     gradesMarkdown(appValues(guideScore(full)), Array(6).fill(true)).join(" "),
@@ -1955,9 +1955,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     dropbox:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Nextcloud was tested on Linux, Syncthing, Dropbox and Google Drive on a Mac. Syncthing ran in both, and its grade comes from the Mac.",
 
-    // oracle-change: Open WebUI keeps the Jan result when ChatGPT gets a separate composer test.
+    // oracle-change: Open WebUI keeps the Jan result across both separate composer tests.
     chatgpt:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Open WebUI appears in both tests; its grade comes from the one with Jan.",
+      "Speed grades here come from three separate tests, so they can’t all be compared with each other. Open WebUI appears in more than one test; its grade comes from the one with Jan.",
     // oracle-change: The two new Mac tests keep the Linux photo and Cap editing grades separate.
     "google-photos":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Ente Photos was tested on Linux, Google Photos and Immich on a Mac. Immich ran in both, and its grade comes from the Mac.",

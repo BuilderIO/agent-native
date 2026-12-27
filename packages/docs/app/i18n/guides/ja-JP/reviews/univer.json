@@ -512,14 +512,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:reviews/univer:Univer Sheets:User feedback.s": {
-      "h": "ced0289ac6a9",
-      "t": "Univer のスプレッドシートエディターについて、実際に確認できた意見が10件未満のため、ユーザーからの評価は採点していません。"
-    },
-    "gr:reviews/univer:Univer Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告件数が少なすぎます"
-    },
     "rev:univer:note:print-sheet": {
       "h": "e0fdd4f4ba2d",
       "t": "Excel では印刷範囲、向き、倍率を選べます。Univer Sheets で印刷するには有料プランが必要です。"

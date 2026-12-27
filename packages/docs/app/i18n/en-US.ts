@@ -1538,6 +1538,14 @@ const enUS = {
     terms: "Terms",
   },
   feedback: {
+    gradeRule:
+      "A grade needs 3 firsthand reports. We mark 3 to 9 as a small sample. With fewer than 3, we leave User feedback out of Overall.",
+    fileRule:
+      "We use files other people have published. When a format’s projects aren’t published anywhere, we make ten in the original app ourselves and say so.",
+    smallSample: "small sample",
+    noPublic: "No public reviews yet",
+    onlyOne: "Only 1 public review so far",
+    onlyTwo: "Only 2 public reviews so far",
     label: "Feedback",
     placeholder: "Tell us what would make these docs better.",
     evidence: "Read the reports",
@@ -1558,8 +1566,6 @@ const enUS = {
     mobileReports:
       "{{mobile}} of these {{total}} reports are about the iPhone and iPad app.",
     noneFound: "We found no firsthand reports to grade.",
-    threeRecent:
-      "We found three recent firsthand reports, too few for a grade.",
     designSearch:
       "We found no recent firsthand reports from people outside the Agent-Native team.",
     noReports: "No reports counted in this sample.",

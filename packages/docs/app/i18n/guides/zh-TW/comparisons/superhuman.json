@@ -241,8 +241,8 @@
       "t": "**想找免費且可離線使用的桌面應用程式、將多個帳號整合到同一個收件匣，或需要連結 Microsoft 365，請先試試 Thunderbird。**\n\n**如果您使用 Gmail，想在瀏覽器中使用鍵盤整理、分割分頁、稍後提醒和 AI 摘要，且不想支付月費，可以搭配目前使用的應用程式試試 Agent-Native Mail。**\n\n**如果您仰賴 Superhuman 的速度、後續提醒、已讀回條，或想在同一處取得 iPhone 和離線支援，請繼續使用 Superhuman。**"
     },
     "cmp:superhuman:method": {
-      "h": "ff3c01b412b3",
-      "t": "Superhuman 的回答來自它的方案和說明頁面以及社群論壇，我們還沒有使用過它。本頁面涵蓋的是較新的 Agent-Native Mail 網頁應用程式。我們檢查了 templates/mail 中的公開程式碼、它在 Apps & Mods 中的資訊和已發表的 mod 圖片。任何無法確認的都標為 unknown。在 unknown 項目可能改變一個應用程式的等級時，我們不評定它的功能。Agent-Native Mail 是我們做的。Thunderbird 的回答來自它的公開程式碼和發行日期。圖片方面，我們在 Linux 上用虛構的郵件和事件開啟了 Thunderbird 153.9，它的長期發行版。我們沒有連接帳號，也沒有測試它的功能。每個應用程式的使用者意見回饋來源都列在它的回報旁。使用者意見回饋等級需要 10 份回報。這裡的相容性指的是開啟已儲存的郵件檔案（.eml 和 .mbox）。三個應用程式都可以使用同一個 Gmail 信箱，所以只在你把郵件存成檔案時才重要。搜尋郵件和附加檔案我們留在了功能表格之外，因為我們無法在 Superhuman 中檢查它們。"
+      "h": "f25d25f33cbf",
+      "t": "Superhuman 的資訊來自其方案與說明頁面，以及社群論壇，我們尚未使用過它。本頁涵蓋較新的 Agent-Native Mail 網頁應用程式。我們檢查了 templates/mail 中的公開程式碼、Apps & Mods 中的上架資訊，以及已公開的 mod 畫面。任何我們無法確認的內容都標示為 unknown。在 unknown 項目可能改變評級的情況下，我們不會為應用程式的功能評級。Agent-Native Mail 由我們製作。Thunderbird 的資訊來自其公開程式碼與發布日期。就畫面而言，我們在 Linux 上以虛構的郵件與活動開啟了 Thunderbird 153.9，即其長期支援版本。我們未連結任何帳戶，也未測試其功能。每款應用程式的使用者回饋來源都列在其報告旁。使用者回饋評級需要 3 份報告。此處的相容性是指開啟已儲存的郵件檔案（.eml 與 .mbox）。三款應用程式都能處理同一個 Gmail 信箱，因此這項只在你以檔案保存郵件時才重要。我們將搜尋郵件與附加檔案排除在功能表之外，因為我們無法在 Superhuman 中核對它們。"
     },
     "cmp:superhuman:row:accounts.note": {
       "h": "0e247720e8b3",
@@ -445,8 +445,8 @@
       "t": "尚未測試"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
-      "h": "512665d5a966",
-      "t": "我們沒有找到 Agent-Native 團隊以外的人，最近關於 Agent-Native Mail 的第一手回報。評級需要 10 份。"
+      "h": "bbe21f821464",
+      "t": "尚無公開評論。"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -475,14 +475,6 @@
     "gr:alternatives/superhuman:Superhuman:Performance.st": {
       "h": "51e3a01219f2",
       "t": "尚未測試"
-    },
-    "gr:alternatives/superhuman:Thunderbird:User feedback.s": {
-      "h": "91f8ff25b070",
-      "t": "我們尚未確認足以評估 Thunderbird 使用者回饋的 10 則第一手意見。"
-    },
-    "gr:alternatives/superhuman:Thunderbird:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告數量太少"
     },
     "alt:superhuman:orig.rev.bad[2]": {
       "h": "74ab3110e383",

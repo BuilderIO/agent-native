@@ -47,7 +47,7 @@ const reports = (finalCheck: boolean, ...counts: Counts[]): Reports => ({
   })),
 });
 const scores = (item: Reports): OriginalScores => {
-  const { score, gap, count } = benchmarkFeedback(item.sources);
+  const { score, gap, total } = benchmarkFeedback(item.sources);
   return {
     name: item.name,
     features: null,
@@ -56,28 +56,31 @@ const scores = (item: Reports): OriginalScores => {
     compares: false,
     feedback: score,
     feedbackGap: gap,
-    feedbackCount: count,
+    feedbackCount: total,
   };
 };
 const product = (item: Reports) =>
   originalGrades(item.name, item.name, "", scores(item), "reports");
 // oracle-change: The page lead reworded this text.
-const counted = (n: number) => `${n} firsthand reports. A grade needs 10.`;
+const counted = (n: number) => `${n} firsthand reports. A grade needs 3.`;
 
-// oracle-change: The cell says only that there are too few reports. The details give the number, from the first report on.
-// oracle-change: Fewer than 10 reports no longer bring the column. The counts are in the details further down.
+// oracle-change: Three firsthand reports earn a letter. Smaller samples still show the count.
 it.each([
   {
     counts: [[1, 0, 0]],
     cell: "Too few reports",
-    reason: "One person’s report. A grade needs 10.",
+    reason: "One person’s report. A grade needs 3.",
+    column: true,
   },
-  { counts: [[4, 2, 2]], cell: "Too few reports", reason: counted(8) },
   {
-    counts: [[4, 2, 3]],
+    counts: [[1, 1, 0]],
     cell: "Too few reports",
-    reason: counted(9),
+    reason: counted(2),
+    column: true,
   },
+  { counts: [[2, 1, 0]], cell: "B · 83.3/100", column: true },
+  { counts: [[4, 2, 2]], cell: "C · 62.5/100", column: true },
+  { counts: [[4, 2, 3]], cell: "C · 55.6/100", column: true },
   {
     counts: [[5, 2, 3]],
     cell: "C · 60/100",
@@ -97,64 +100,54 @@ it.each([
   counts: Counts[];
   cell: string;
   reason?: string;
-  column?: boolean;
-}[])("shows $cell for $counts", ({ counts, cell, reason, column = false }) => {
+  column: boolean;
+}[])("shows $cell for $counts", ({ counts, cell, reason, column }) => {
   const item = reports(true, ...counts);
   const values = originalValues(scores(item));
   expect(gradeText(values.cells.at(3) ?? { value: null })).toBe(cell);
   expect(values.cells.at(3)?.reason?.sentence).toBe(reason);
   const { shown } = gradeCoverage([values]);
   expect(shown[4]).toBe(column);
+  const n = counts.flat().reduce((a, b) => a + b, 0);
+  const sample =
+    n < 3 ? "" : " · " + n + " reports" + (n < 10 ? " · small sample" : "");
   expect(gradesMarkdown(values, Array(6).fill(true))).toContain(
-    "- User feedback · " + cell,
+    "- User feedback · " + cell + sample,
   );
 });
 
-it("shows the counts and the reason on a page where no app has a letter", () => {
-  const item = reports(true, [4, 2, 3]);
-  const { container } = render(<GradeTable products={[product(item)]} />);
-  // oracle-change: The count is under the table, and the cell says only that there’s no grade.
-  expect(container.querySelector("details")?.textContent).toContain(
-    "User feedback: " + counted(9),
+it.each([
+  [0, "No public reviews yet"],
+  [1, "Only 1 public review so far"],
+  [2, "Only 2 public reviews so far"],
+  [3, "3 reports · small sample"],
+  [9, "9 reports · small sample"],
+  [10, "10 reports"],
+] as const)("shows the sample beside the grade for %i reports", (n, label) => {
+  const item = reports(true, [n, 0, 0]);
+  const entry = product(item);
+  const { container } = render(
+    <>
+      <GradeTable products={[entry]} />
+      <PreviewGrades product={entry} products={[entry]} reports={item} />
+    </>,
   );
-  // oracle-change: The grade table leaves User feedback out until an app has a letter.
-  expect(container.querySelector("table")?.textContent).not.toMatch(
-    /9|User feedback|Too few reports/,
-  );
-  cleanup();
-  const row = render(
-    <PreviewGrades
-      product={product(item)}
-      products={[product(item)]}
-      reports={item}
-    />,
-  );
-  // oracle-change: Report counts belong with the feedback bar, never in grade rows.
-  expect(row.container.querySelector("button")).toBeNull();
-  expect(row.container.textContent).not.toContain("9 reports");
-  cleanup();
-  const card = render(
-    <UserFeedback id="reports" name="Example" reports={item} />,
-  );
-  expect(card.container.textContent).toContain(counted(9));
-  expect(feedbackMarkdown(item)).toContain(
-    "Not yet graded · 9 reports · 4 positive, 2 mixed, 3 negative · Sources: Source 0\n\n" +
-      counted(9),
-  );
+  expect(container.querySelector("table")?.textContent).toContain(label);
+  expect(container.textContent.split(label).length).toBeGreaterThanOrEqual(3);
+  expect(
+    container.querySelector("table")?.textContent.includes("small sample"),
+  ).toBe(n >= 3 && n < 10);
 });
-
 it("keeps a count back until the reports pass the last check", () => {
-  expect(benchmarkFeedback(reports(false, [4, 2, 3]).sources)).toEqual({
-    total: 9,
+  expect(benchmarkFeedback(reports(false, [1, 0, 1]).sources)).toEqual({
+    total: 2,
     score: null,
     gap: "few",
   });
-  // oracle-change: Only an app with too few reports can still wait for the check.
-  expect(feedbackMarkdown(reports(false, [4, 2, 3]))).toContain(
-    "Not yet graded · 9 reports",
+  expect(feedbackMarkdown(reports(false, [1, 0, 1]))).toContain(
+    "Not yet graded · 2 reports",
   );
 });
-
 it("ignores a source with no reports when it looks for disagreement", () => {
   expect(
     benchmarkFeedback(reports(true, [40, 0, 0], [0, 0, 0]).sources),
@@ -170,8 +163,8 @@ it("ignores a source with no reports when it looks for disagreement", () => {
 it("leaves the overall grade alone while there are too few reports", () => {
   const values = (item: Reports) =>
     originalValues({ ...scores(item), features: 90, development: 100 });
-  const { overall, pending, measured } = values(reports(true, [4, 2, 3]));
-  expect(overall).toBe(values(reports(true, [4, 2, 2])).overall);
+  const { overall, pending, measured } = values(reports(true, [1, 0, 1]));
+  expect(overall).toBe(values(reports(true, [1, 0, 0])).overall);
   expect(pending?.waiting).toContain("User feedback");
   const graded = values(reports(true, [40, 0, 0]));
   expect(graded.overall).not.toBe(overall);
@@ -207,9 +200,8 @@ it("says when a grade leans on one source", () => {
   expect(note("word", "WordCraft")).toBe(
     "Without the 44 reports from X, WordCraft would score 54.9 (C) from 41 reports.",
   );
-  expect(note("audition", "SoundCraft")).toBe(
-    "37 of the 42 reports come from YouTube. Without them, there wouldn’t be enough for a grade.",
-  );
+  // Five reports remain after excluding YouTube.
+  expect(note("audition", "SoundCraft")).toBeUndefined();
   expect(note("gmail", "Thunderbird")).toBe(
     "Without the 17 reports from Talk Photography, Thunderbird would score 47.1 (D) from 68 reports.",
   );
@@ -285,8 +277,8 @@ it.each([
   expect(
     [...container.querySelectorAll("li")].map((li) => li.textContent),
   ).toEqual(total ? kinds.split(", ") : []);
-  expect(container.querySelectorAll("strong")).toHaveLength(total < 10 ? 0 : 1);
-  expect(page.includes("A grade needs 10.")).toBe(total > 0 && total < 10);
+  expect(container.querySelectorAll("strong")).toHaveLength(total < 3 ? 0 : 1);
+  expect(page.includes("A grade needs 3.")).toBe(total > 0 && total < 3);
   // Only a source with an address is a link.
   expect(
     [...container.querySelectorAll("a")].map((a) => a.textContent),
@@ -356,11 +348,7 @@ it("shows the search findings without opening report sources", async () => {
   assert(messages);
   for (const [name, key] of [
     ["Agent-Native Design", "designSearch"],
-    ["muCommander", "twoRecent"],
-    ["SVG-Edit", "twoRecent"],
-    ["Concat", "twoRecent"],
     ["TextureCraft", "twoRecent"],
-    ["Compositor", "threeRecent"],
     ["MaterialCraft", "noneFound"],
     ["Agent-Native Clips", "designSearch"],
   ] as const) {

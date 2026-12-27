@@ -672,14 +672,6 @@
       "h": "e0ca338739e9",
       "t": "无需账号即可试用 drawDB"
     },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.s": {
-      "h": "e9d0108681fc",
-      "t": "我们尚未核实 dbdiagram.io 获得用户反馈评分所需的 10 条第一手意见。"
-    },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
-    },
     "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",
       "t": "我们无法给字母评级，因为 SQL 是脚本从我们自己应用的设计生成的。"
@@ -687,22 +679,6 @@
     "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "未评分"
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "我们尚未核实 drawDB 获得用户反馈评分所需的 10 条第一手意见。"
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
-      "h": "fea25d852e59",
-      "t": "我们尚未核实 ChartDB 获得用户反馈评分所需的 10 条第一手意见。"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
     },
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",

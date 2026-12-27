@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },
-    "gr:reviews/posthog:Amplitude:User feedback.s": {
-      "h": "addbaad9f29b",
-      "t": "我們找不到 Amplitude 所需的 10 則第一手意見，因此無法評定使用者回饋等級。"
-    },
-    "gr:reviews/posthog:Amplitude:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告數量不足"
-    },
     "rev:posthog:note:event-charts": {
       "h": "367b8654bfad",
       "t": "Amplitude 和 PostHog 都能繪製事件發生頻率的時間趨勢圖，並依屬性分類。Amplitude 免費方案最多可儲存十張圖表。"

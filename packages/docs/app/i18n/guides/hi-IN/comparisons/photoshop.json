@@ -644,14 +644,6 @@
       "h": "51e3a01219f2",
       "t": "परीक्षण नहीं किया गया"
     },
-    "gr:alternatives/photoshop:Compositor:User feedback.s": {
-      "h": "6d03d5571f93",
-      "t": "हमें हाल की तीन प्रत्यक्ष रिपोर्ट मिलीं, जो ग्रेड देने के लिए काफ़ी नहीं हैं।"
-    },
-    "gr:alternatives/photoshop:Compositor:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "रिपोर्ट बहुत कम हैं"
-    },
     "cmp:photoshop:trial.summary": {
       "h": "562314cf48bf",
       "t": "**Compositor ने उसी Mac पर PhotoCraft के आधे समय में पूरे आकार का PNG एक्सपोर्ट किया।** Compositor ने लेयर्ड PSD भी तेज़ी से खोला और सेव किया, हर काम में आधे सेकंड से कम का फ़र्क़।"

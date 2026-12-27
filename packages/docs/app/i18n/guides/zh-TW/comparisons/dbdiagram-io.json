@@ -672,14 +672,6 @@
       "h": "e0ca338739e9",
       "t": "不用帳戶試用 drawDB"
     },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.s": {
-      "h": "e9d0108681fc",
-      "t": "我們尚未查證評估 dbdiagram.io 使用者回饋所需的 10 則第一手意見。"
-    },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告數量太少"
-    },
     "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",
       "t": "因為 SQL 是由腳本從我們自己應用程式的設計產生的，我們無法給出字母評級。"
@@ -687,22 +679,6 @@
     "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "未評級"
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "我們尚未查證評估 drawDB 使用者回饋所需的 10 則第一手意見。"
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告數量太少"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
-      "h": "fea25d852e59",
-      "t": "我們尚未查證評估 ChartDB 使用者回饋所需的 10 則第一手意見。"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告數量太少"
     },
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",

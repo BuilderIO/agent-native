@@ -737,12 +737,12 @@
       "t": "Zen 版本说明"
     },
     "gr:alternatives/arc:Arc:Compatibility.s": {
-      "h": "f20d76e81929",
-      "t": "Arc 于 2026年12月22日 停止服务，我们没有已安装的副本来测试迁移书签和设置。"
+      "h": "582bf6cab058",
+      "t": "Arc 的启动画面显示 “Arc is no longer available”。我们无法导入书签来测试它们。"
     },
     "gr:alternatives/arc:Arc:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "4bc7f76d36ad",
+      "t": "已无法使用"
     },
     "gr:alternatives/arc:Arc:Features.s": {
       "h": "2f877c021dc4",
@@ -769,20 +769,20 @@
       "t": "已无法使用"
     },
     "gr:alternatives/arc:Brave:Compatibility.s": {
-      "h": "f20d76e81929",
-      "t": "Arc 于 2026年12月22日关闭，我们没有安装版本可用于测试书签和设置迁移。"
+      "h": "582bf6cab058",
+      "t": "Arc 的启动画面显示 “Arc is no longer available”。我们无法导入书签来测试它们。"
     },
     "gr:alternatives/arc:Brave:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "4bc7f76d36ad",
+      "t": "已无法使用"
     },
     "gr:alternatives/arc:Zen:Compatibility.s": {
-      "h": "f20d76e81929",
-      "t": "Arc 于 2026年12月22日关闭，我们没有安装版本可用于测试书签和设置迁移。"
+      "h": "582bf6cab058",
+      "t": "Arc 的启动画面显示 “Arc is no longer available”。我们无法导入书签来测试它们。"
     },
     "gr:alternatives/arc:Zen:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "4bc7f76d36ad",
+      "t": "已无法使用"
     },
     "cmp:arc:fb[1].q[3].text": {
       "h": "69bbcfce49bb",

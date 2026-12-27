@@ -205,8 +205,8 @@
       "t": "**当遇到套餐限额时，你可以切换模型。** 一位开发者这样做是为了继续工作，或者挑选适合这项工作的模型。"
     },
     "rev:opencode:story:models.b[1].img[0].alt": {
-      "h": "a2ed153d654a",
-      "t": "OpenCode 消息框，显示当前模型为 Claude Opus 5.5"
+      "h": "1f64134fbde6",
+      "t": "OpenCode 的模型选择器打开，并排显示本地 Ollama 模型和托管的 OpenCode Free 模型"
     },
     "rev:opencode:story:models.b[2].t[0]": {
       "h": "ff9461c7ba5d",

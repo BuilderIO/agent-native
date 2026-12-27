@@ -512,14 +512,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/univer:Univer Sheets:User feedback.s": {
-      "h": "ced0289ac6a9",
-      "t": "Univer 스프레드시트 편집기에 대한 직접 확인한 의견이 10개 미만이어서 사용자 피드백 등급을 산정하지 않았습니다."
-    },
-    "gr:reviews/univer:Univer Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고가 너무 적음"
-    },
     "rev:univer:note:print-sheet": {
       "h": "e0fdd4f4ba2d",
       "t": "Excel에서는 인쇄 영역, 방향, 배율을 선택할 수 있습니다. Univer Sheets에서 인쇄하려면 유료 요금제가 필요합니다."

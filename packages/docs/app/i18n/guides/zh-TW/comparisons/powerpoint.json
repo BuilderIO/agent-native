@@ -764,14 +764,6 @@
       "h": "f83d298e6751",
       "t": "未評級"
     },
-    "gr:alternatives/powerpoint:DeckCraft:User feedback.s": {
-      "h": "2a72e78bc7cd",
-      "t": "我們確認的 DeckCraft 簡報製作第一手意見少於 10 則，因此尚未評定使用者回饋。"
-    },
-    "gr:alternatives/powerpoint:DeckCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "回報過少"
-    },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
       "h": "4f4bec59348b",
       "t": "我們沒有在 Google Slides 中開啟 PowerPoint 檔案，而 Google Slides 需要 Google 帳戶。"
@@ -795,14 +787,6 @@
     "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",
       "t": "未評級"
-    },
-    "gr:alternatives/powerpoint:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "我們確認的 Open Slide 簡報編輯器第一手意見少於 10 則，因此尚未評定使用者回饋。"
-    },
-    "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "回報過少"
     },
     "cmp:powerpoint:speed[DeckCraft]": {
       "h": "284ae50d4fd7",

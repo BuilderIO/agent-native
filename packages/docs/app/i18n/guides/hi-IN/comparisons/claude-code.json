@@ -744,14 +744,6 @@
       "h": "51e3a01219f2",
       "t": "जाँच नहीं की गई"
     },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.s": {
-      "h": "bb7ca856d981",
-      "t": "Codex CLI के उपयोगकर्ता प्रतिक्रिया ग्रेड का आकलन करने के लिए ज़रूरी 10 प्रत्यक्ष राय हमें नहीं मिलीं।"
-    },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "रिपोर्टें बहुत कम हैं"
-    },
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "472092ce1934",
       "t": "OpenCode डेस्कटॉप ऐप, जिसमें एक बनावटी फेरी प्रोजेक्ट खुला है। संदेश बॉक्स में @src टाइप करने से src फोल्डर और दो बनावटी TypeScript फाइलों को सूचीबद्ध करने वाला एक पिकर खुलता है।"
