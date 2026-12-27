@@ -1,8 +1,11 @@
+import { terminalPerformance } from "../conductor-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const t3: AppGuide = {
   id: "t3",
+  performance: terminalPerformance.summary,
+  performanceText: terminalPerformance,
   name: "T3 Code",
   path: "/apps/reviews/t3/",
   title: "T3 Code review 2027: Can it replace Conductor?",
