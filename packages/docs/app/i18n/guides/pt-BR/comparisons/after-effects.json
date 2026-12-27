@@ -117,16 +117,12 @@
       "t": "**Os criadores do EffectCraft o chamam de versão alfa e ainda não o recomendam para trabalhos pagos de clientes.** Ele não executa plug-ins do After Effects nem carrega predefinições .ffx, então será preciso recriar qualquer visual que dependa de um plug-in pago ou de um pacote de predefinições. As renderizações longas também exigem bastante memória."
     },
     "alt:after-effects:app:effectcraft.slides[0].alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft com seu próprio título de abertura. Ao arrastar o indicador de reprodução para a frente, surgem as letras, os círculos e o slogan; ao arrastá-lo de volta, dá para ver que eles ainda estão aparecendo."
-    },
-    "alt:after-effects:app:effectcraft.slides[0].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft com seu próprio título de abertura. Ao arrastar o indicador de reprodução para a frente, surgem as letras, os círculos e o slogan; ao arrastá-lo de volta, dá para ver que eles ainda estão aparecendo."
-    },
-    "alt:after-effects:app:effectcraft.slides[1].alt": {
       "h": "93de3a771f7d",
       "t": "EffectCraft exibindo a animação Signal Sweep, com o gráfico de velocidade e as alças de velocidade abertos abaixo da linha do tempo"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft com seu próprio título de abertura. Ao arrastar o indicador de reprodução para a frente, surgem as letras, os círculos e o slogan; ao arrastá-lo de volta, dá para ver que eles ainda estão aparecendo."
     },
     "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "95daf58e058b",
@@ -643,6 +639,14 @@
     "cmp:after-effects:trial.gn[EffectCraft]": {
       "h": "cbd5adbac5c6",
       "t": "Esta nota de velocidade compara apenas After Effects e EffectCraft. O HyperFrames não estava neste teste."
+    },
+    "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft com seu próprio título de abertura. Ao arrastar o indicador de reprodução para a frente, surgem as letras, os círculos e o slogan; ao arrastá-lo de volta, dá para ver que eles ainda estão aparecendo."
+    },
+    "alt:after-effects:app:effectcraft.slides[0].caption": {
+      "h": "af17052bd769",
+      "t": "O gráfico Speed aberto abaixo da linha do tempo."
     }
   }
 }

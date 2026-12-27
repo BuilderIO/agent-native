@@ -117,8 +117,8 @@
       "t": "**الإرسال لاحقًا ليس ساعة.** يحفظ زر Send Later رسالة لإرسالها لاحقًا بدلًا من إرسالها الآن. لم نجد خيارًا لاختيار وقت محدد في التطبيق المدمج."
     },
     "alt:superhuman:app:thunderbird.rev.bad[2]": {
-      "h": "89e475ee70af",
-      "t": "**تحقق من حساب العمل قبل الاعتماد عليه.** يمكن للإعداد العثور على خوادم Microsoft Exchange وOffice 365، وقد يحتاج صاحب عملك إلى السماح بتطبيق بريد آخر."
+      "h": "f84c8cf8c056",
+      "t": "**يجد الإعداد خوادم Exchange وOffice 365.** قد تحتاج جهة عملك مع ذلك إلى السماح لتطبيق بريد آخر."
     },
     "alt:superhuman:app:thunderbird.rev.qa[0].q": {
       "h": "a9591a1709d5",
@@ -177,8 +177,8 @@
       "t": "**يمكنك فرز البريد باستخدام لوحة المفاتيح.** يربط الكود فيه J وK أو مفاتيح الأسهم للتنقل بين المحادثات، وE للأرشفة، وR للرد."
     },
     "alt:superhuman:app:mail.rev.bad[0]": {
-      "h": "f678ec09a031",
-      "t": "**تحقّق من مكان بريد العمل.** يتصل Agent-Native Mail بـ Gmail فقط. إذا كنت تستخدم Microsoft 365، فاختر Thunderbird أو احتفظ بـ Superhuman."
+      "h": "430aa631c26a",
+      "t": "**يتصل Agent-Native Mail فقط بـ Gmail.** يحتاج بريد Microsoft 365 إلى Thunderbird أو Superhuman."
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
       "h": "d885432ae24e",

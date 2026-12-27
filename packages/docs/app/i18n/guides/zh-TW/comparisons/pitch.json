@@ -109,12 +109,12 @@
       "t": "DeckCraft 是一款免費編輯器，可用來編輯現有的 PowerPoint 簡報。Get 安裝的版本**無法使用您電腦上的字型**，因此請仔細檢查公司範本。"
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
-      "h": "c0a95797c71f",
-      "t": "DeckCraft 開著旅遊簡報，左側縮圖，中間是標題投影片。"
-    },
-    "alt:pitch:app:deckcraft.slides[1].alt": {
       "h": "781b4750a7c8",
       "t": "DeckCraft 中 NASA 投影片上選定的文字方塊。"
+    },
+    "alt:pitch:app:deckcraft.slides[1].alt": {
+      "h": "c0a95797c71f",
+      "t": "DeckCraft 開著旅遊簡報，左側縮圖，中間是標題投影片。"
     },
     "alt:pitch:app:deckcraft.rev.good[0]": {
       "h": "22c692b399f9",
@@ -337,8 +337,8 @@
       "t": "你的 Pitch 簡報能開啟嗎？"
     },
     "alt:pitch:compat.body": {
-      "h": "0b712c523289",
-      "t": "**請保留 Pitch 中的原始檔。** 付費 Pitch 方案可以匯出 PowerPoint 檔案供 DeckCraft 使用，但我們尚未測試這項轉換。\n\n動畫需要重新製作，上傳的影片也要替換，因為它們會變成靜態圖片。Open Slide 無法匯入匯出的簡報。"
+      "h": "d5d592e5bc46",
+      "t": "**匯出的 PowerPoint 副本尚未測試。** 付費 Pitch 方案可以匯出 PowerPoint 檔案給 DeckCraft，但我們尚未測試這次轉移。\n\n**動畫與上傳的影片無法在匯出後保留。** 影片會變成靜態圖片，且 Open Slide 無法匯入匯出的簡報。"
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",

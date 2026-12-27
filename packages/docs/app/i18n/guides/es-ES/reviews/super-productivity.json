@@ -109,8 +109,8 @@
       "t": "Qué se importa"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "1c228903bfd7",
-      "t": "Prueba primero con un proyecto. Comprueba las fechas de repetición y vuelve a configurar los recordatorios antes de dejar de usar Todoist."
+      "h": "ea7077a3312d",
+      "t": "Las secciones, los recordatorios, los archivos adjuntos, las tareas terminadas y las etiquetas de subtareas se quedan atrás al importar, y los archivos CSV de Todoist no se pueden leer."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

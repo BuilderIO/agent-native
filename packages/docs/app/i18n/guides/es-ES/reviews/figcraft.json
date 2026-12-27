@@ -449,8 +449,8 @@
       "t": "La IA de Figma tiene un límite de créditos. Solo la app de escritorio de FigCraft tiene la pestaña Agent para usar su propia cuenta de IA, que no hemos probado."
     },
     "rev:figcraft:note:own-ai": {
-      "h": "149a59b321fc",
-      "t": "Figma enumera modelos de IA y límites de créditos, pero las páginas que revisamos no dicen si puedes conectar tu propia cuenta de IA. Solo la aplicación de escritorio de FigCraft te permite conectar la tuya, y no lo hemos probado."
+      "h": "8c0781e9bc04",
+      "t": "Puedes conectar un agente de IA externo para editar diseños de Figma. No pudimos confirmar que puedas usar tu propia cuenta con la IA integrada de Figma. En FigCraft, solo la aplicación de escritorio te permite conectar tu propia cuenta. No hemos probado esa conexión."
     },
     "rev:figcraft:note:own-files": {
       "h": "2292cab23512",

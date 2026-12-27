@@ -117,8 +117,8 @@
       "t": "**L'envoi plus tard n'est pas une horloge.** Son bouton Envoyer plus tard enregistre un message à envoyer plus tard au lieu de l'envoyer maintenant. Nous n'avons trouvé aucune option de sélection d'heure dans l'application intégrée."
     },
     "alt:superhuman:app:thunderbird.rev.bad[2]": {
-      "h": "89e475ee70af",
-      "t": "**Vérifiez un compte professionnel avant de vous y fier.** Le programme d'installation peut trouver les serveurs Microsoft Exchange et Office 365, et votre employeur devra peut-être toujours autoriser une autre application de messagerie."
+      "h": "f84c8cf8c056",
+      "t": "**La configuration retrouve les serveurs Exchange et Office 365.** Votre employeur peut encore devoir autoriser une autre app de messagerie."
     },
     "alt:superhuman:app:thunderbird.rev.qa[0].q": {
       "h": "a9591a1709d5",
@@ -177,8 +177,8 @@
       "t": "**Vous pouvez trier vos e-mails au clavier.** Son code associe J et K ou les touches fléchées au passage d’une conversation à l’autre, E à l’archivage et R à la réponse."
     },
     "alt:superhuman:app:mail.rev.bad[0]": {
-      "h": "f678ec09a031",
-      "t": "**Vérifiez où se trouve votre messagerie professionnelle.** Agent-Native Mail se connecte uniquement à Gmail. Si vous utilisez Microsoft 365, choisissez Thunderbird ou gardez Superhuman."
+      "h": "430aa631c26a",
+      "t": "**Agent-Native Mail se connecte uniquement à Gmail.** La messagerie Microsoft 365 requiert Thunderbird ou Superhuman."
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
       "h": "d885432ae24e",

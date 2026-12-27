@@ -65,8 +65,8 @@
       "t": "Puis-je essayer une autre application et revenir quand même ?"
     },
     "alt:apple-notes:orig.rev.qa[0].a": {
-      "h": "4cc563b83bad",
-      "t": "**Gardez les originaux pendant que vous essayez une autre application.** Sur Mac, Apple Notes peut importer un dossier de fichiers Markdown avec ses sous-dossiers. Vérifiez que tout est bien arrivé avant de supprimer les copies."
+      "h": "ccba376d2f5e",
+      "t": "**Oui : l’importation d’un dossier ramène aussi ses sous-dossiers.** Apple Notes sur Mac importe un dossier de fichiers Markdown avec ses sous-dossiers, donc vos originaux restent en place pendant que vous essayez une autre app."
     },
     "alt:apple-notes:orig.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -109,8 +109,8 @@
       "t": "Puis-je importer mes Apple Notes dans AFFiNE ?"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "828a8eabd8cb",
-      "t": "**Gardez les originaux dans Apple Notes.** Sur Mac, vous pouvez enregistrer les notes une par une au format Markdown, mais aucune de nos notes n’a été transférée intacte dans les deux sens.\n\nDans un cas, AFFiNE n’a créé aucun document. Essayez avec quelques notes avant d’en déplacer davantage."
+      "h": "f5189992bf28",
+      "t": "**Aucune de nos notes n’est passée intacte dans les deux sens.** Vous pouvez enregistrer les notes une par une en Markdown sur Mac.\n\nDans un cas, AFFiNE n’a créé aucun document."
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -265,8 +265,8 @@
       "t": "Pouvez-vous apporter vos Apple Notes avec vous ?"
     },
     "alt:apple-notes:compat.body": {
-      "h": "fe2038677666",
-      "t": "**Conservez vos originaux dans Apple Notes.** Comparez le texte, les listes et les images en une ou deux copies avant de déplacer le reste."
+      "h": "da89ac314d3c",
+      "t": "**Nos copies déplacées ont perdu du texte, des listes ou des images.** Les originaux dans Apple Notes restent tels quels."
     },
     "alt:apple-notes:compat.evidence": {
       "h": "5153565476aa",

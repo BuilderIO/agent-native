@@ -141,8 +141,8 @@
       "t": "**Puede perder texto de tabla sin avisar.** Guardar después de cambiar un título puede borrar para siempre celdas extra en filas más anchas que sus títulos, y Deshacer no las trae de vuelta; editar primero en vista de fuente (Ctrl+E) conservó el texto."
     },
     "alt:typora:app:marktext.rev.bad[1]": {
-      "h": "0039b8d44777",
-      "t": "**Comprueba la página web antes de publicarla.** Una página exportada puede enlazar a una imagen que solo existe en tu ordenador, así que quien la abra en otro lugar no podrá verla."
+      "h": "3b99167ace28",
+      "t": "**Una página web exportada puede enlazar a una imagen de tu propio ordenador.** Cualquiera que la abra en otro lugar se perdería la imagen."
     },
     "alt:typora:app:marktext.rev.bad[2]": {
       "h": "18c25f219acd",
@@ -317,8 +317,8 @@
       "t": "¿Puedo abrir mi carpeta de Typora en MarkText o Zettlr?"
     },
     "alt:typora:compat.body": {
-      "h": "b8e5630ab6b4",
-      "t": "Para guardar un archivo de Word desde MarkText hace falta una configuración adicional: instalar Pandoc y activar su menú en la configuración. **Haga primero copias cuando las tablas sean anchas.**"
+      "h": "7c87c37a5fb3",
+      "t": "Guardar un archivo de Word desde MarkText requiere configuración adicional: instalar Pandoc y activar su menú en los ajustes. **Las tablas anchas pueden perder celdas extra al guardar.**"
     },
     "alt:typora:compat.evidence": {
       "h": "1c601622487f",
@@ -365,8 +365,8 @@
       "t": "Algunas tablas se ven como código"
     },
     "alt:typora:compat.table.row[1].c[2]": {
-      "h": "b18d7fec5123",
-      "t": "En Linux, cambiar un encabezado no afectó al resto del archivo. **Pruebe con un capítulo que incluya imágenes y tablas antes de cambiarse**."
+      "h": "ccfef4c86375",
+      "t": "En Linux, cambiar un encabezado dejó intacto el resto del archivo, pero algunas tablas se mostraban como texto plano."
     },
     "orig:typora:plans": {
       "h": "fd15f2ce8c29",

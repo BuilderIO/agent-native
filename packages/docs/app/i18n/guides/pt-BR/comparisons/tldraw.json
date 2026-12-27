@@ -121,12 +121,12 @@
       "t": "O Excalidraw é um quadro branco gratuito para **fazer esboços em grupo sem contas**. Mantenha os quadros existentes no tldraw, porque o Excalidraw não consegue abrir os arquivos dele."
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Um plano de lançamento no Excalidraw. A caixa Build é arrastada para a direita e de volta, e suas setas permanecem ligadas."
+      "h": "b73d1aee06a2",
+      "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Um plano de lançamento no Excalidraw. A caixa Build é arrastada para a direita e de volta, e suas setas permanecem ligadas."
+      "h": "b73d1aee06a2",
+      "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "alt:tldraw:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -731,6 +731,10 @@
     "cmp:tldraw:trial.gn[AFFiNE]": {
       "h": "7ba1c703a94c",
       "t": "Esta nota vem de um quadro com 560 imagens nos apps web, offline após o carregamento."
+    },
+    "alt:tldraw:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "Uma página chamada Plano do catálogo da primavera no AFFiNE, com uma lista de tarefas, uma pequena tabela de preços e uma foto de um ônibus antigo"
     }
   }
 }

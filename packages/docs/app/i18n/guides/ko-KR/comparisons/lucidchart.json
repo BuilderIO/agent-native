@@ -117,12 +117,12 @@
       "t": "Excalidraw는 함께 **프로세스를 스케치할 수 있는** 무료 브라우저 화이트보드입니다."
     },
     "alt:lucidchart:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw의 출시 계획. Build 상자를 오른쪽으로 옮겼다가 되돌려도 화살표가 계속 연결되어 있습니다."
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw에서 공유 링크 액세스 흐름도를 보여준다. Has access? 마름모를 아래로 끌면 연결된 화살표 세 개가 모두 따라오고, 이후 실행 취소로 처음 위치로 돌아온다."
     },
     "alt:lucidchart:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw의 출시 계획. Build 상자를 오른쪽으로 옮겼다가 되돌려도 화살표가 계속 연결되어 있습니다."
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw에서 공유 링크 액세스 흐름도를 보여준다. Has access? 마름모를 아래로 끌면 연결된 화살표 세 개가 모두 따라오고, 이후 실행 취소로 처음 위치로 돌아온다."
     },
     "alt:lucidchart:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -461,8 +461,8 @@
       "t": "draw.io는 정식 다이어그램에 쓸 수 있는 **무료 템플릿과 도형 라이브러리**를 제공합니다. Lucidchart에서 작업물을 가져온다면 VSDX 사본으로 시도해 보세요."
     },
     "alt:lucidchart:app:drawio.rev.intro": {
-      "h": "7a4f955f77ac",
-      "t": "**이전 VDX 형식 대신 VSDX를 사용하세요.** 가져온 뒤 문장 부호를 확인하세요."
+      "h": "b6f6f521de3c",
+      "t": "**구식 VDX 형식 대신 VSDX를 사용해야 한다.**"
     },
     "alt:lucidchart:app:drawio.rev.good[0]": {
       "h": "97040ce879ae",
@@ -481,8 +481,8 @@
       "t": "**실시간 공동 작업은 저장 위치에 따라 달라집니다.** draw.io 제작자에 따르면 일부 플랫폼에서는 여러 사람이 실시간으로 함께 편집할 수 있습니다. GitHub의 오픈 소스 버전에서는 지원되지 않습니다."
     },
     "alt:lucidchart:app:drawio.rev.bad[1]": {
-      "h": "4b2db64da29a",
-      "t": "**draw.io는 Lucidchart JSON을 가져올 수 있지만, 해당 파일을 얻기 어려울 수 있습니다.** 제작자는 키보드 단축키로 다이어그램을 복사해 붙여넣는 방법을 권장합니다. 작업 후 연결선을 확인하세요."
+      "h": "4de34f24d8ee",
+      "t": "**draw.io는 Lucidchart JSON을 가져올 수 있지만, 그 파일을 구하기 어려울 수 있다.** 개발팀은 키보드 단축키로 다이어그램을 복사해 붙여 넣기를 권장한다."
     },
     "alt:lucidchart:app:drawio.rev.bad[2]": {
       "h": "dc9f2646aae4",
@@ -545,8 +545,8 @@
       "t": "Lucidchart의 Mermaid 지원"
     },
     "alt:lucidchart:compat.table.takeaway": {
-      "h": "86ff03c54a5b",
-      "t": "원본을 보관하고 옮긴 항목을 확인하세요. draw.io 제작자는 다이어그램을 복사해 붙여넣는 방법을 권장합니다."
+      "h": "1851b0a1cd85",
+      "t": "draw.io 개발팀은 키보드 단축키로 다이어그램을 복사해 붙여 넣기를 권장한다."
     },
     "alt:lucidchart:compat.table.caption": {
       "h": "4de16aa5f4dc",
@@ -665,8 +665,8 @@
       "t": "**Visio 내보내기는 유료 요금제에 있습니다.** Lucidchart는 유료 요금제에서 제공하며, draw.io에서는 Atlassian 에디션이 필요합니다."
     },
     "cmp:lucidchart:takeaway": {
-      "h": "9308646866c9",
-      "t": "다이어그램을 대화에서 시작하고 세련된 표현보다 속도가 중요하다면 Excalidraw로 전환하세요.\n\n다이어그램을 문서나 코드에 넣고 자주 바꾼다면 Mermaid Live Editor로 전환하세요.\n\n주로 데이터베이스를 설계한다면 drawDB로 전환하세요.\n\n템플릿을 사용해 정식 다이어그램을 만든다면 draw.io를 선택하세요. 공유하기 전에 가져온 레이블을 확인하세요.\n\n**팀에서 정식 다이어그램 라이브러리를 공유하거나**, 클라우드 및 비즈니스 아이콘이 필요하거나, Visio 파일을 주고받는다면 Lucidchart를 계속 사용하세요. Visio로 내보내려면 유료 요금제가 필요합니다.\n\n다시 만들 여력이 없다면 원본을 보관하세요."
+      "h": "9eb377f3a9cf",
+      "t": "다이어그램이 대화에서 시작되고 완성도보다 속도가 중요하다면 Excalidraw로 전환하라.\n\n다이어그램이 문서나 코드에 속하고 자주 바뀐다면 Mermaid Live Editor로 전환하라.\n\n주로 데이터베이스를 설계한다면 drawDB로 전환하라.\n\n템플릿으로 만드는 정식 다이어그램에는 draw.io를 선택하라.\n\n**팀이 정식 다이어그램 라이브러리를 공유한다면 Lucidchart를 계속 사용하라**. 클라우드 및 비즈니스 아이콘이 필요하거나 Visio 파일을 교환하는 경우도 마찬가지이다. Visio 내보내기에는 유료 플랜이 필요하다.\n\n다시 만들 여유가 없다면 원본을 그대로 보관하라."
     },
     "cmp:lucidchart:method": {
       "h": "d1eb98808e65",
@@ -913,8 +913,8 @@
       "t": "Lucidchart 파일을 무료 앱에서 열 수 있나요?"
     },
     "cmp:lucidchart:qa[2][1]": {
-      "h": "ffb3574235d9",
-      "t": "**draw.io에서 Lucidchart JSON을 가져올 수 있지만, 해당 파일을 구하기 어려울 수 있습니다.** 제작사는 키보드 단축키로 다이어그램을 복사해 붙여넣는 방법을 권장합니다. 그런 다음 연결선을 확인하세요. Lucid에 따르면 Lucidchart와 연결된 AI 어시스턴트로 다이어그램을 Mermaid 텍스트로 변환할 수 있으며, 이를 Mermaid Live Editor나 Excalidraw에 붙여넣을 수 있습니다. draw.io에 복사해 붙여넣거나 다이어그램을 Mermaid로 변환하는 방법은 테스트하지 않았습니다. 다른 방법으로는 완성된 다이어그램을 PDF나 SVG로 저장하고, 계속 수정할 다이어그램은 다시 그리세요. Lucidchart에서는 SQL을 관계 정보 없이 내보낼 수 있고 drawDB는 SQL을 읽을 수 있지만, 데이터가 제대로 전달되는지는 확인하지 않았습니다."
+      "h": "6b64e05a4eb9",
+      "t": "**draw.io는 Lucidchart JSON을 가져올 수 있지만, 그 파일을 구하기 어려울 수 있다.** 개발팀은 키보드 단축키로 다이어그램을 복사해 붙여 넣기를 권장한다. Lucid는 Lucidchart에 연결된 AI 어시스턴트가 다이어그램을 Mermaid 텍스트로 바꿀 수 있으며, 이를 Mermaid Live Editor나 Excalidraw에 붙여 넣을 수 있다고 말한다. 저희는 draw.io로의 복사나 Mermaid로의 변환은 테스트하지 않았다. 그 외의 경우에는 완성된 다이어그램을 PDF나 SVG로 저장하고, 계속 수정하는 다이어그램은 다시 그리면 된다. Lucidchart는 관계 없이 SQL을 내보내고 drawDB는 SQL을 읽지만, 저희가 이 전송 과정을 검증한 것은 아니다."
     },
     "cmp:lucidchart:qa[2][2]": {
       "h": "22a19c726843",

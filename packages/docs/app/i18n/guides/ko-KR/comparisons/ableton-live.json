@@ -21,8 +21,8 @@
       "t": "Ableton Live는 비트가 계속되는 동안 클립 새 조합을 시도하게 해요. 녹음, 악기, 이펙트, 자동화가 모두 여기 있고 **대여 대신 한 번 사서 쓸 수 있어요**. VST 플러그인도 쓸 수 있어요."
     },
     "alt:ableton-live:orig.bad": {
-      "h": "b0e4991f0b62",
-      "t": "**Live Intro는 트랙 16개에서 멈춰요.** 사기 전에 따로 믹스할 드럼, 백킹 보컬, 다른 부품을 세세요."
+      "h": "af7a4df4f0c5",
+      "t": "**Live Intro는 16트랙에서 멈춘다.** 드럼, 백킹 보컬, 신스를 위한 별도 트랙이 그 한도를 빠르게 채운다."
     },
     "alt:ableton-live:orig.slides[0].alt": {
       "h": "67ecce9ea9c8",
@@ -53,8 +53,8 @@
       "t": "**입문 에디션 트랙 한도가 낮아요.** Live Intro는 트랙 16개에서 멈춰 드럼과 목소리를 따로 믹스하면 빨리 차요."
     },
     "alt:ableton-live:orig.rev.bad[1]": {
-      "h": "3241edb95590",
-      "t": "**Live 레이턴시가 연주자를 붙잡을 수 있어요.** 기타리스트 한 분은 Live를 통해 충분한 지연을 듣고 페달로 돌아갔으니 쇼 전에 인터페이스를 테스트하세요."
+      "h": "e3d2f691265d",
+      "t": "**Live 지연 시간은 연주자를 방심하게 만들 수 있다.** 한 기타리스트는 Live를 거친 딜레이가 커서 페달로 돌아갔다."
     },
     "alt:ableton-live:orig.rev.q[0].text": {
       "h": "45ab05e0eb0a",
@@ -81,8 +81,8 @@
       "t": "Ableton Live가 많이 충돌하나요?"
     },
     "alt:ableton-live:orig.rev.qa[0].a": {
-      "h": "51a2511d7b9d",
-      "t": "**보고서 하나만으로 Live가 얼마나 자주 충돌하는지 알 수는 없습니다.** 한 뮤지션은 거의 모든 세션에서 충돌이 난다고 전했습니다.\n\n무대에서 Live를 믿고 사용하기 전에 직접 쓰는 플러그인을 넣어 까다로운 세트를 시험해 보세요."
+      "h": "4db75e754c16",
+      "t": "**보고서 하나로 Live가 얼마나 자주 충돌하는지 알 수는 없다.** 한 음악가는 거의 매 세션마다 충돌한다고 보고했지만, 저희는 Live 안정성 테스트를 실행하지 않았다."
     },
     "alt:ableton-live:orig.rev.qa[0].sources[0]": {
       "h": "26a2664722ef",
@@ -197,8 +197,8 @@
       "t": "openDAW에서 곡을 시작해 Ableton Live에서 마칠 수 있나요?"
     },
     "alt:ableton-live:app:opendaw.rev.qa[0].a": {
-      "h": "c1a400a4aa2d",
-      "t": "**믹스를 오디오로 Live에 가져오세요.** 그 위에 Live에서 보컬을 녹음할 수 있습니다.\n\n음표를 바꾸거나 악기 음량의 균형을 다시 맞추려면 openDAW 프로젝트도 보관하세요."
+      "h": "e9b925a574d7",
+      "t": "**믹스를 오디오로 Live에 가져오라.** Live에서 그 위에 보컬을 녹음할 수 있다.\n\n오디오로 내보내면 믹스가 고정되므로, 노트 편집과 밸런스 조정은 openDAW 프로젝트에 남는다."
     },
     "alt:ableton-live:app:opendaw.rev.qa[0].sources[0]": {
       "h": "4980b1d0e033",
@@ -349,8 +349,8 @@
       "t": "Ableton Live에서 내보내기"
     },
     "alt:ableton-live:compat.table.takeaway": {
-      "h": "34178b4b28fb",
-      "t": "**내보낸 오디오와 MIDI가 마디 단위로 정확히 맞을 때까지** Live Set을 유지하세요."
+      "h": "a02c765af7df",
+      "t": "**두 무료 앱 모두 Live Sets(.als)를 열지 못한다.** 완성된 사운드는 오디오로, 다시 쓰고 싶은 파트는 MIDI로 내보내라."
     },
     "alt:ableton-live:compat.table.caption": {
       "h": "d9ea629efe59",
@@ -437,8 +437,8 @@
       "t": "길게 누른 코드를 단음 패턴으로 만들 수 있나요?"
     },
     "orig:ableton-live:st:helio-arpeggios.body": {
-      "h": "fd961ce53eb8",
-      "t": "Live에는 아르페지에이터가 포함되어 있습니다. **Helio에서는 먼저 패턴을 만들어야 합니다.** 선택한 음표로 패턴을 만들거나 Arpeggio patterns 모드로 다섯 가지 패턴을 추가할 수 있습니다. 음표가 세 개 이상인 코드에 적용해 보세요. 실행 취소를 누르면 코드가 복원됩니다."
+      "h": "03f447d56503",
+      "t": "Live에는 아르페지에이터가 포함되어 있지만 **Helio는 먼저 패턴이 필요하다.** 선택한 노트에서 패턴을 만들거나 Arpeggio patterns 모드로 다섯 개를 추가할 수 있다.\n\n각 패턴은 최소 세 개 노트의 코드에 적용되며 Undo는 원래 코드를 복원한다."
     },
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",

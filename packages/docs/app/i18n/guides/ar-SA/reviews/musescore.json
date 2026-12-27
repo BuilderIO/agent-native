@@ -173,8 +173,8 @@
       "t": "هل يستطيع MuseScore Studio فتح نوتات من تطبيقات أخرى؟"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "19766866504b",
-      "t": "**نعم، عبر MusicXML، رغم أن العلامات المتداخلة قد تظهر.** في رباعية Beethoven أدناه، انتقلت الأقواس وعلامات الديناميكية، بينما هبطت “sempre” فوق “pp”.\n\nجاءت تلك الدرجات من إصدار أقدم من MuseScore، لذا قد يتصرف تصدير Sibelius بشكل مختلف. ما يزال كل عازف يحصل على علامة تبويب جزء مرتبط خاص به، كما في جزء التشيلو أدناه."
+      "h": "be9be8bf17f1",
+      "t": "**نعم، عبر MusicXML، رغم أن علامات متداخلة قد تظهر.** في رباعية Beethoven أدناه، انتقلت الروابط والديناميكيات، بينما وقع “sempre” فوق “pp”.\n\nجاءت تلك النوتة من إصدار أقدم من MuseScore، لذا قد يتصرف تصدير Sibelius بشكل مختلف."
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -448,9 +448,21 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News، 2022"
     },
-    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+    "rev:musescore:story:notation-and-parts.img[0].alt": {
       "h": "c2c9d8d327e7",
       "t": "جزء التشيللو من Grosse Fuge في MuseScore Studio، مع علامة تبويب لكل عازف من الأربعة"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "4b482646aba2",
+      "t": "نوتة بيانو باسم Harbor Prelude Study في MuseScore Studio. يتحرك خط أزرق عبر المازورات الأولى أثناء التشغيل، ثم يعود التشغيل إلى البداية."
+    },
+    "rev:musescore:story:notation-and-parts.heading": {
+      "h": "1296fa99565c",
+      "t": "هل يمكن لـ MuseScore Studio الكتابة والتشغيل وتقسيم الأجزاء لمجموعة موسيقية؟"
+    },
+    "rev:musescore:story:notation-and-parts.body": {
+      "h": "6db3af79c34b",
+      "t": "**نعم، مع أجزاء مرتبطة وتشغيل مباشر لأي حجم مجموعة.** تجلس قيم النوتات على طول شريط الأدوات العلوي بجانب لوحات الديناميكيات والنطق، ويتبع التشغيل النوتة مقياسًا بمقياس في دراسة البيانو أدناه.\n\nيحصل كل عازف أيضًا على علامة تبويب جزء مرتبط، كما في جزء Violoncello من Grosse Fuge لـ Beethoven أدناه، جاهزًا للتصدير كملفات PDF منفصلة أو صوت أو MusicXML دون إصدار مدفوع."
     }
   }
 }

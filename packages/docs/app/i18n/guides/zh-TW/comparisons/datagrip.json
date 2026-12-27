@@ -57,8 +57,8 @@
       "t": "**付費工作需要訂閱。**個人使用者第一年要 $109。DBeaver Community 從事相同工作是免費的。"
     },
     "alt:datagrip:orig.rev.bad[2]": {
-      "h": "b9d70d6409f5",
-      "t": "**支援依資料庫而異。**JetBrains 把 Firebird 和 Teradata 列在基本支援下。把任何一款搬到 DataGrip 之前，請檢查你仰賴的 SQL 協助功能。"
+      "h": "b0ad5c89f35c",
+      "t": "**支援程度依資料庫而異。** JetBrains 將 Firebird 與 Teradata 列為基本支援，因此處理這些資料庫時只能仰賴基本的 SQL 協助。"
     },
     "alt:datagrip:orig.rev.q[0].text": {
       "h": "29c2c6b51325",

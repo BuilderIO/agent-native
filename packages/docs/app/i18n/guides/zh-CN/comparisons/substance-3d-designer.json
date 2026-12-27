@@ -217,8 +217,8 @@
       "t": "MaterialCraft 里亮粉色块是我弄错了吗？"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].a": {
-      "h": "13cd5daccb81",
-      "t": "**不是，它表示那个块失败了。** 有些噪声碰到了内置限制。一位用户报告 Dirt 4 在 512 像素能用，在 1024 像素失败。试小一点的尺寸或换一个噪声。"
+      "h": "a60def8ce0fe",
+      "t": "**不可以，这表示该块命中了内置上限。** 一位用户报告，Dirt 4 在 512 像素时能工作，在 1024 像素时失败，因此降低尺寸或更换噪声可以避开这个错误。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].sources[0]": {
       "h": "d788b854fea3",

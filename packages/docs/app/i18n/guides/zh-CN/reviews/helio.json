@@ -459,10 +459,6 @@
     "rev:helio:cred[1].text": {
       "h": "0022098b395c",
       "t": "在 Ubuntu 24.04 上录制的 Helio 3.18 原始屏幕录像，包含一个虚构的三音轨 MIDI 项目 Morning Tune。"
-    },
-    "rev:helio:story:scales.clip.alt": {
-      "h": "f27ea9599673",
-      "t": "在 Morning Tune 中，选择 C Phrygian 会改变 Helio 钢琴卷轴编辑器中高亮的行。Apply 会关闭对话框，Undo 则会恢复 C Ionian。"
     }
   }
 }

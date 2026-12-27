@@ -121,12 +121,12 @@
       "t": "Excalidraw est un tableau blanc gratuit pour **dessiner ensemble sans compte**. Gardez vos tableaux existants dans tldraw, car Excalidraw ne peut pas ouvrir ses fichiers."
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lancement dans Excalidraw. La zone de construction est déplacée vers la droite et vers l'arrière, et ses flèches restent attachées."
+      "h": "b73d1aee06a2",
+      "t": "Un organigramme d’accès par lien partagé dans Excalidraw. Le losange Has access? est tiré vers le bas avec ses trois flèches liées qui suivent, puis l’action est annulée pour revenir au point de départ."
     },
     "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lancement dans Excalidraw. La zone de construction est déplacée vers la droite et vers l'arrière, et ses flèches restent attachées."
+      "h": "b73d1aee06a2",
+      "t": "Un organigramme d’accès par lien partagé dans Excalidraw. Le losange Has access? est tiré vers le bas avec ses trois flèches liées qui suivent, puis l’action est annulée pour revenir au point de départ."
     },
     "alt:tldraw:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -731,6 +731,10 @@
     "cmp:tldraw:trial.gn[AFFiNE]": {
       "h": "7ba1c703a94c",
       "t": "Cette note provient d'un tableau de 560 images dans les applications web, hors ligne après le chargement."
+    },
+    "alt:tldraw:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "Une page appelée Spring catalogue plan dans AFFiNE, avec une liste de contrôle, un petit tableau de prix et une photo d'un vieux bus"
     }
   }
 }

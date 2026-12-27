@@ -169,8 +169,8 @@
       "t": "**Der Notizbuch-Export schlug in Agent-Native fehl.** Das File-Menü fror ein und wir konnten kein Notizbuch exportieren, als wir es versuchten."
     },
     "alt:onenote:app:notecraft.rev.bad[2]": {
-      "h": "477933db0414",
-      "t": "**Behalten Sie eine Sicherung.** Die Hersteller von NoteCraft nennen es eine frühe Version. Wenn Sie ein Notizbuch teilen, bearbeiten Sie abwechselnd, weil NoteCraft Änderungen nicht zusammenführen kann."
+      "h": "f2b5bf714a48",
+      "t": "**Die Hersteller von NoteCraft nennen es eine frühe Version.** Zwei Personen, die sich ein Notizbuch teilen, müssen sich beim Bearbeiten abwechseln, weil NoteCraft Änderungen nicht zusammenführen kann."
     },
     "alt:onenote:app:notecraft.rev.bad[3]": {
       "h": "bafbc73bf336",
@@ -277,8 +277,8 @@
       "t": "**Behalten Sie Details zusammen.** Sie können eine Checkliste und eine Tabelle auf dieselbe Seite setzen."
     },
     "alt:onenote:app:affine.rev.bad[0]": {
-      "h": "a1f0d30bc849",
-      "t": "**Behalten Sie das ursprüngliche Notizbuch.** Die Desktop-App von AFFiNE führt den OneNote-Import als experimentell. Probieren Sie ihn mit einer Kopie aus."
+      "h": "fe81dd983a8a",
+      "t": "**Der OneNote-Import ist in AFFiNE experimentell.** Unserer hat einen Abschnitt als fehlerhaft abgelehnt und Handschrift verloren."
     },
     "alt:onenote:app:affine.rev.bad[1]": {
       "h": "6755872dd075",
@@ -385,8 +385,8 @@
       "t": "NoteCraft kann OneNote-Notizbücher importieren, aber **Bilder und Stiftstriche können sich beim Umzug verändern**. AFFiNE bezeichnet den OneNote-Import als experimentell."
     },
     "cmp:onenote:takeaway": {
-      "h": "941c3adefbae",
-      "t": "**Wählen Sie die Desktop-App von NoteCraft, um alte Notizbücher zu öffnen** und Seiten in Ordnern zu speichern, die Sie sichern können. Behalten Sie die Originale, bis Sie der Kopie vertrauen.\n\n**Wählen Sie AFFiNE für einen Neuanfang** mit Texten und Skizzen. Behalten Sie OneNote für gemeinsam genutzte Notizbücher oder wenn Stiftstriche genau an ihrer Position bleiben müssen.\n\nFragen Sie Ihre Schule oder Ihren Arbeitgeber, bevor Sie eine Kopie eines Notizbuchs mitnehmen, das ihnen gehört."
+      "h": "e5317e3a5eb6",
+      "t": "**Wähle die Desktop-App von NoteCraft, um alte Notizbücher zu öffnen** und Seiten in Ordnern zu speichern, die du sichern kannst. **Wähle AFFiNE für einen Neuanfang**, der Schreiben und Skizzen mischt. Behalte OneNote für gemeinsame Notizbücher oder wenn Stiftmarkierungen genau dort bleiben müssen, wo du sie gesetzt hast.\n\nFrag bei deiner Schule oder deinem Arbeitgeber nach, bevor du eine Kopie eines Notizbuchs nimmst, das ihnen gehört."
     },
     "cmp:onenote:method": {
       "h": "a3db23eff878",
@@ -569,8 +569,8 @@
       "t": "Ist NoteCraft sicher für wichtige Notizen?"
     },
     "cmp:onenote:qa[4][1]": {
-      "h": "cf24f21a08c5",
-      "t": "**Erstellen Sie eine Sicherung, wie es die Entwickler von NoteCraft empfehlen.** Die eigene Desktop-App speichert Dateien, die Sie kopieren können, aber wir konnten in Agent-Native kein Notizbuch exportieren."
+      "h": "70a3cf10ebc6",
+      "t": "**Die Hersteller von NoteCraft empfehlen ein Backup.** Ihre eigene Desktop-App speichert Seiten in Ordner, die du selbst kopieren kannst; der Export aus Agent-Native ist bei uns fehlgeschlagen."
     },
     "cmp:onenote:qa[4][2]": {
       "h": "6108bf063147",

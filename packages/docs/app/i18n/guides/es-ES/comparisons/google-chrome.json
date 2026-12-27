@@ -141,8 +141,8 @@
       "t": "**Brave tiene su propia sincronización.** Si quieres tus pestañas en el teléfono, necesitarás Brave también allí. Una persona también cuenta que ve más comprobaciones de que es humano."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "24924880501c",
-      "t": "Brave con el panel Shields abierto sobre la página local de Larkhollow Journal, que muestra Shields activado y 0 rastreadores, anuncios y más bloqueados"
+      "h": "8d8b2c6a7a82",
+      "t": "Brave con el panel Shields abierto sobre una página de programación local, mostrando Shields activado, 5 rastreadores, anuncios y más bloqueados, y las opciones avanzadas expandidas"
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -284,14 +284,6 @@
       "h": "23a3bd8b5611",
       "t": "Bill Anders, NASA"
     },
-    "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Una página inventada de Harbor Home en Zen, con las pestañas en una barra lateral a la izquierda. La página se desplaza hacia abajo por notas numeradas, se detiene y luego vuelve arriba."
-    },
-    "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Una página inventada de Harbor Home en Zen, con las pestañas en una barra lateral a la izquierda. La página se desplaza hacia abajo por notas numeradas, se detiene y luego vuelve arriba."
-    },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
       "t": "**Zen coloca las pestañas en una barra lateral y ofrece a cada proyecto su propio espacio de trabajo.** Puedes pasar del trabajo a casa sin rebuscar entre una fila de pestañas diminutas, pero necesitarás las versiones para Firefox de las extensiones que usas."
@@ -317,8 +309,8 @@
       "t": "**No hay aplicación de Zen para teléfono.** Puedes usar Firefox en tu teléfono con la misma cuenta de Mozilla."
     },
     "alt:google-chrome:app:zen.rev.bad[2]": {
-      "h": "89bee1b7cd6e",
-      "t": "**Prueba primero tus sitios de todos los días.** Una persona dice que los sitios interactivos se veían mal en Zen. Otra dice que a veces consume toda su memoria."
+      "h": "fe236be93f16",
+      "t": "**Los sitios interactivos se veían mal en Zen para una persona, y Zen a veces consume mucha memoria para otra.**"
     },
     "alt:google-chrome:app:zen.rev.q[0].text": {
       "h": "ebf48108fc57",

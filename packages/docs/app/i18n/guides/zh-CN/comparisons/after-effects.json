@@ -117,16 +117,12 @@
       "t": "**EffectCraft 的开发者称它仍处于 alpha 阶段，目前不建议用于付费客户项目。**它无法运行 After Effects 插件或载入 .ffx 预设，因此依赖付费插件或预设包制作的效果需要重新搭建。长时间渲染也需要大量内存。"
     },
     "alt:after-effects:app:effectcraft.slides[0].alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft 显示自带的片头标题。将播放头向前拖动，字母、圆环和标语逐渐出现；再向后拖动，可以看到它们仍在出现。"
-    },
-    "alt:after-effects:app:effectcraft.slides[0].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft 显示自带的片头标题。将播放头向前拖动，字母、圆环和标语逐渐出现；再向后拖动，可以看到它们仍在出现。"
-    },
-    "alt:after-effects:app:effectcraft.slides[1].alt": {
       "h": "93de3a771f7d",
       "t": "EffectCraft 显示 Signal Sweep 动画，时间轴下方打开着 Speed graph 和速度控制柄"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft 显示自带的片头标题。将播放头向前拖动，字母、圆环和标语逐渐出现；再向后拖动，可以看到它们仍在出现。"
     },
     "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "95daf58e058b",
@@ -643,6 +639,14 @@
     "cmp:after-effects:trial.gn[EffectCraft]": {
       "h": "cbd5adbac5c6",
       "t": "这个速度评级只比较 After Effects 和 EffectCraft。HyperFrames 未参加这项测试。"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft 显示自带的片头标题。将播放头向前拖动，字母、圆环和标语逐渐出现；再向后拖动，可以看到它们仍在出现。"
+    },
+    "alt:after-effects:app:effectcraft.slides[0].caption": {
+      "h": "af17052bd769",
+      "t": "时间线下方打开着 Speed 图表。"
     }
   }
 }

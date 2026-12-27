@@ -97,16 +97,16 @@
       "t": "**O DeckCraft abre e salva arquivos do PowerPoint**, com as guias, miniaturas e anotações do apresentador nos lugares esperados por quem usa o PowerPoint."
     },
     "alt:powerpoint:app:deckcraft.slides[0].alt": {
+      "h": "781b4750a7c8",
+      "t": "Uma caixa de texto selecionada em um slide da NASA no DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[1].alt": {
       "h": "c0a95797c71f",
       "t": "DeckCraft aberto em uma apresentação de viagem, com miniaturas à esquerda e o slide de título no meio."
     },
-    "alt:powerpoint:app:deckcraft.slides[1].alt": {
+    "alt:powerpoint:app:deckcraft.slides[2].alt": {
       "h": "4ffa4094d973",
       "t": "O slide de capa da NASA no DeckCraft."
-    },
-    "alt:powerpoint:app:deckcraft.slides[2].alt": {
-      "h": "781b4750a7c8",
-      "t": "Uma caixa de texto selecionada em um slide da NASA no DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.slides[3].alt": {
       "h": "f443db4604c4",

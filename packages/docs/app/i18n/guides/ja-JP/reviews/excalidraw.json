@@ -248,10 +248,6 @@
       "h": "aa62c1d75920",
       "t": "**矢印をつなぎ直さずに、フローチャートのステップを移動できます。** チームで関連するタスクもボード上で管理するなら、Miroのほうが適しています。"
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw のローンチ計画。Build ボックスを右に動かして元に戻しても、矢印はつながったままです。"
-    },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
       "t": "描画をまとめて管理するなら、どちらがよいですか？"
@@ -559,6 +555,10 @@
     "hl:excalidraw[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
+      "h": "b3c6bdc555c6",
+      "t": "Excalidraw で Triage ボックスを上にドラッグした後の3ステップのバグトリアージフローチャート。File report から Ship fix への矢印は依然として接続されている"
     }
   }
 }

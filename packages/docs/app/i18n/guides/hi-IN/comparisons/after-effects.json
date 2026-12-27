@@ -117,16 +117,12 @@
       "t": "**EffectCraft के निर्माता इसे alpha कहते हैं और अभी इसे पैसे लेकर किए जाने वाले client work के लिए इस्तेमाल करने की सलाह नहीं देते।** यह After Effects plug-ins नहीं चला सकता और .ffx presets लोड नहीं कर सकता, इसलिए paid plug-in या preset pack से बनाया गया लुक फिर से बनाना होगा। लंबे renders के लिए भी काफ़ी memory चाहिए।"
     },
     "alt:after-effects:app:effectcraft.slides[0].alt": {
-      "h": "1a49896fd5d2",
-      "t": "अपने इंट्रो टाइटल के साथ EffectCraft। प्लेहेड को आगे खींचने पर अक्षर, रिंग और टैगलाइन आते हैं। पीछे खींचने पर दिखता है कि वे अभी भी आ रहे हैं।"
-    },
-    "alt:after-effects:app:effectcraft.slides[0].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "अपने इंट्रो टाइटल के साथ EffectCraft। प्लेहेड को आगे खींचने पर अक्षर, रिंग और टैगलाइन आते हैं। पीछे खींचने पर दिखता है कि वे अभी भी आ रहे हैं।"
-    },
-    "alt:after-effects:app:effectcraft.slides[1].alt": {
       "h": "93de3a771f7d",
       "t": "EffectCraft में Signal Sweep animation दिख रही है। Timeline के नीचे Speed graph और velocity handles खुले हैं"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "1a49896fd5d2",
+      "t": "अपने इंट्रो टाइटल के साथ EffectCraft। प्लेहेड को आगे खींचने पर अक्षर, रिंग और टैगलाइन आते हैं। पीछे खींचने पर दिखता है कि वे अभी भी आ रहे हैं।"
     },
     "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "95daf58e058b",
@@ -643,6 +639,14 @@
     "cmp:after-effects:trial.gn[EffectCraft]": {
       "h": "cbd5adbac5c6",
       "t": "यह गति ग्रेड केवल After Effects और EffectCraft की तुलना करता है। HyperFrames इस परीक्षण में नहीं था।"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
+      "h": "1a49896fd5d2",
+      "t": "अपने इंट्रो टाइटल के साथ EffectCraft। प्लेहेड को आगे खींचने पर अक्षर, रिंग और टैगलाइन आते हैं। पीछे खींचने पर दिखता है कि वे अभी भी आ रहे हैं।"
+    },
+    "alt:after-effects:app:effectcraft.slides[0].caption": {
+      "h": "af17052bd769",
+      "t": "टाइमलाइन के नीचे खुला Speed ग्राफ़।"
     }
   }
 }

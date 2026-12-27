@@ -449,8 +449,8 @@
       "t": "Figma AI hat ein Guthabenlimit. Nur die FigCraft-Desktop-App hat den Tab Agent für Ihr eigenes KI-Konto. Wir haben ihn nicht ausprobiert."
     },
     "rev:figcraft:note:own-ai": {
-      "h": "149a59b321fc",
-      "t": "Figma nennt KI-Modelle und Credit-Limits, aber auf den von uns geprüften Seiten steht nicht, ob du dein eigenes KI-Konto verbinden kannst. Nur die Desktop-App von FigCraft lässt dich dein eigenes verbinden, und wir haben das nicht ausprobiert."
+      "h": "8c0781e9bc04",
+      "t": "Sie können einen externen AI-Agent verbinden, um Figma-Designs zu bearbeiten. Wir konnten nicht bestätigen, dass Sie Ihr eigenes Konto mit der integrierten AI von Figma nutzen können. In FigCraft erlaubt nur die Desktop-App, Ihr eigenes Konto zu verbinden. Wir haben diese Verbindung nicht getestet."
     },
     "rev:figcraft:note:own-files": {
       "h": "2292cab23512",

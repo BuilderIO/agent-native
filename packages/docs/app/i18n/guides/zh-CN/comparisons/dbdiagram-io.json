@@ -241,8 +241,8 @@
       "t": "drawDB 发行说明"
     },
     "alt:dbdiagram-io:app:chartdb.intro": {
-      "h": "8ce06d361c81",
-      "t": "ChartDB 是一款开源图表编辑器，适合**从 SQL 开始，并希望最后再次导出 SQL**的用户。请仔细检查导入的 DBML。"
+      "h": "e190adc49974",
+      "t": "ChartDB 是一款开源图表编辑器，专为**从 SQL 出发，又想再次导出为 SQL** 的人设计。"
     },
     "alt:dbdiagram-io:app:chartdb.slides[0].alt": {
       "h": "10d5b3df212c",
@@ -413,8 +413,8 @@
       "t": "图表能打开时，哪些内容仍可能丢失？"
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.body": {
-      "h": "be1eb07cf7ff",
-      "t": "**空字符串和没有默认值是两种不同的设置。**在我们的 DBML 示例文件中，通过 Agent-Native 安装的 drawDB 版本丢弃了文本列上的空默认值，但保留了第二份副本中的非空值。使用图表前，请检查列设置。"
+      "h": "66be53fd99de",
+      "t": "**空字符串和没有默认值是两个不同的设置。** 在我们的示例 DBML 文件中，Agent-Native 安装的 drawDB 版本丢弃了文本列的空默认值，却保留了第二个副本中的非空值。"
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
       "h": "df51fd741ffd",
@@ -605,8 +605,8 @@
       "t": "ChartDB 能打开我的 dbdiagram.io 图表吗？"
     },
     "cmp:dbdiagram-io:qa[0][1]": {
-      "h": "6ea3070d609b",
-      "t": "**不太可靠。** ChartDB 有时会接受 DBML 文本，但选择 Import 后没有任何反应。即使图表能打开，也请检查文本字段的默认值。"
+      "h": "9daa8b58df15",
+      "t": "**ChartDB 可以接受 DBML，却在点击 Import 时毫无反应。** 即使图表能打开，文本字段的默认值也可能出错。"
     },
     "cmp:dbdiagram-io:qa[0][2]": {
       "h": "cd112c165a26",

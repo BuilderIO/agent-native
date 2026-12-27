@@ -157,20 +157,20 @@
       "t": "Nos 23 PDF comprenaient trois originaux et 20 fichiers créés à partir de présentations publiées. À part, nous avons divisé un livre en dix fichiers et rempli trois formulaires en ligne de commande sur Mac. Nous avons vérifié les réponses dans MuPDF, et non dans Acrobat."
     },
     "rev:pdfcraft:method[2][0]": {
-      "h": "f1144cf98f8a",
-      "t": "Le 23 décembre 2026, nous avons essayé l’édition de texte, l’exportation Word et le remplissage de formulaires dans Acrobat Pro 26.003.22210, et les trois ont fonctionné. Nous nous sommes arrêtés à l’étape du mot de passe lors de la création d’un identifiant numérique dans Pro, si bien que nous nous sommes appuyés sur la documentation d’Adobe pour la signature."
+      "h": "0ac8a82ba2cc",
+      "t": "Le 23 décembre 2026, nous avons essayé la modification de texte, l’export Word et le remplissage de formulaires dans Acrobat Pro 26.003.22210, et les trois ont fonctionné. Notre première tentative de créer un ID numérique s’est arrêtée à l’étape du mot de passe."
     },
     "rev:pdfcraft:method[3][0]": {
       "h": "4f0d6062e04b",
       "t": "Le 26 décembre 2026, nous avons signé un PDF de test dans la version gratuite d’Acrobat Reader 26.003.22210 pour Mac sans nous connecter. Nous avons utilisé un certificat que nous avons créé et enregistré dans un fichier."
     },
     "rev:pdfcraft:method[4][0]": {
-      "h": "099e6a84e4e3",
-      "t": "Reader a confirmé que la copie signée n’avait pas changé depuis la signature. L’heure venait de l’horloge du Mac, et nous n’avons pas vérifié si un destinataire ferait confiance à la signature."
+      "h": "dea8d0c41fbd",
+      "t": "Le 27 décembre, nous avons signé un autre PDF dans Acrobat Pro pour Mac tout en étant connecté, avec un nouveau certificat enregistré dans un fichier. Pro et Reader ont tous deux marqué nos propres signatures comme valides à la réouverture et ont confirmé que les documents n’avaient pas changé."
     },
     "rev:pdfcraft:method[5][0]": {
-      "h": "3fa7b4612c15",
-      "t": "Nous avons essayé PdfCraft 0.23.2 pour Mac et Acrobat Pro 26.003.22210 pour Mac. Nous avons utilisé l’outil en ligne de commande de PdfCraft sur un Mac pour les modifications de texte, les formulaires, les signatures, les commentaires et la lecture de scans, comme des vérifications séparées qui ne font pas partie du décompte de fichiers. Nous avons testé le caviardage dans les deux applications Mac et avec l’outil en ligne de commande de PdfCraft. Les autres fonctionnalités proviennent de la documentation des créateurs. Les problèmes sur la liste publique de problèmes de PdfCraft n’affectent pas une note."
+      "h": "d1b61c53f664",
+      "t": "Chaque heure de signature provenait de l’horloge du Mac. Nous n’avons pas vérifié si le logiciel d’un destinataire ferait confiance à l’un ou l’autre certificat."
     },
     "rev:pdfcraft:cred[0].text": {
       "h": "1a24c6a6758b",
@@ -449,8 +449,8 @@
       "t": "GitHub, 2026"
     },
     "rev:pdfcraft:note:sign-documents": {
-      "h": "83a15ff5fa6c",
-      "t": "PdfCraft prend en charge les signatures tapées et par certificat depuis la ligne de commande sur Mac. Ses créateurs listent aussi les signatures dessinées. Le Reader gratuit d’Acrobat nous a permis de signer un PDF avec un certificat en étant déconnecté. Reader a montré la signature comme valide quand nous avons rouvert la copie sur le même Mac. Dans Acrobat Pro, nous nous sommes arrêtés à l’étape du mot de passe pour un nouvel ID numérique."
+      "h": "c06b7b8b3c09",
+      "t": "Nous avons signé des PDF avec des certificats dans Acrobat Pro en étant connecté et dans Acrobat Reader gratuit en étant déconnecté. Chaque application a marqué notre propre signature comme valide lorsque nous avons rouvert la copie sur le même Mac.\n\nLe lecteur PDF d’un destinataire peut ne pas faire confiance à un certificat que vous créez vous-même.\n\nL’outil en ligne de commande Mac de PdfCraft prend en charge les signatures tapées et par certificat. Ses créateurs répertorient aussi les signatures dessinées."
     },
     "orig:acrobat:plans": {
       "h": "f099735d2c81",
@@ -609,10 +609,14 @@
       "t": "La page est fictive."
     },
     "rev:pdfcraft:method[6][0]": {
+      "h": "3fa7b4612c15",
+      "t": "Nous avons essayé PdfCraft 0.23.2 pour Mac et Acrobat Pro 26.003.22210 pour Mac. Nous avons utilisé l’outil en ligne de commande de PdfCraft sur un Mac pour les modifications de texte, les formulaires, les signatures, les commentaires et la lecture de scans, comme des vérifications séparées qui ne font pas partie du décompte de fichiers. Nous avons testé le caviardage dans les deux applications Mac et avec l’outil en ligne de commande de PdfCraft. Les autres fonctionnalités proviennent de la documentation des créateurs. Les problèmes sur la liste publique de problèmes de PdfCraft n’affectent pas une note."
+    },
+    "rev:pdfcraft:method[7][0]": {
       "h": "24d4e56f60da",
       "t": "Pour la compatibilité, nous avons pivoté la première page et supprimé la deuxième dans l’édition web de PdfCraft. Les 23 ont tous conservé les deux modifications. Dans 10, les pages semblaient correctes, six ont échoué, et pour sept nos lecteurs IA n’ont pas pu dire si les pages correspondaient. Ces sept ne comptent pas comme réussis. 16 fichiers avaient des résultats clairs. Un A antérieur a été retiré parce qu’il concernait l’outil en ligne de commande de PdfCraft, et nous testons maintenant l’édition web. Nous avons comparé 91 des 886 pages aux originaux. PdfCraft affichait une fine ligne blanche allant jusqu’à deux pixels de large au bord de certaines pages, et Acrobat non. Nous avions décidé avant le décompte que cette ligne seule ne fait pas échouer une page. Aucun fichier n’a réussi grâce à cela, mais trois se sont terminés en « impossible à dire » plutôt qu’en échec. Nous avons choisi la première, la troisième, la page du milieu et la dernière page de chaque document, et trois pages de la plus courte. Les lecteurs IA ont comparé les originaux dans PdfCraft et Acrobat, et les originaux avec les copies modifiées. Adobe a créé le PDF, donc nous comptons la Compatibility d’Acrobat comme 100. Nous n’avons pas testé la compatibilité séparément."
     },
-    "rev:pdfcraft:method[7][0]": {
+    "rev:pdfcraft:method[8][0]": {
       "h": "7cc5f653725f",
       "t": "Pour le contrôle de scan, l’outil en ligne de commande de PdfCraft sur un Mac a lu dix pages anglaises converties en images. Nous avons compté les mots correspondants indépendamment de l’ordre. Nous n’avons pas testé l’écriture manuscrite ni un scanner."
     }

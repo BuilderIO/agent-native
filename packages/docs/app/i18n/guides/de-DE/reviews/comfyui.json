@@ -369,8 +369,8 @@
       "t": "Dieses kleine Beispiel ändert nur die Größe eines Fotos und benötigt daher kein KI-Modell. Ein Bild aus Text zu erstellen, erfordert mehr Kästchen und eine mehrere Gigabyte große Modelldatei."
     },
     "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
-      "h": "b8f4283aff36",
-      "t": "Bewahre das Originalfoto, die Modelle und Erweiterungen zusammen mit der PNG-Datei auf, denn der Workflow gibt ComfyUI nur an, welche Dateien verwendet werden sollen. Entferne die Metadaten aus geteilten Kopien, wenn deine Prompts und Einstellungen privat bleiben sollen."
+      "h": "8361b08206f8",
+      "t": "Das gespeicherte PNG speichert nur den Workflow-Graphen, nicht das Quellfoto, die Modelle oder Add-ons, auf die er verweist. Entfernen Sie die Metadaten aus geteilten Kopien, wenn Ihre Prompts und Einstellungen privat bleiben sollen."
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
       "h": "6960686d4291",

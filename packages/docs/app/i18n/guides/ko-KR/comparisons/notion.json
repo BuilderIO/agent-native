@@ -381,8 +381,8 @@
       "t": "날짜와 그림은 어떻게 되나요?"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.body": {
-      "h": "bc6021549218",
-      "t": "**캘린더를 옮기기 전에 마감일을 확인하세요.** 미국 태평양 시간 기준으로 AppFlowy는 3월 4일 대출 상환일을 3월 3일로 표시했고, 내보낸 파일에도 그 날짜가 그대로 남았습니다.\n\n**그림 파일도 함께 보관하세요.** Markdown 페이지 옆에 저장한 이미지는 전체 경로를 지정하기 전까지 “Loading image…” 상태로 표시됐습니다."
+      "h": "c30cb46c5e57",
+      "t": "**AppFlowy는 3월 4일 대출을 미국 태평양 시간 기준 3월 3일로 읽었고, 내보낼 때도 그 날짜를 유지했다.**\n\n**Markdown 페이지 옆 사진은 전체 파일 경로가 제공되기 전까지 “Loading image…” 상태에 머물렀다.**"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",

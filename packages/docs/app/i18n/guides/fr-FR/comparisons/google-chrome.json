@@ -141,8 +141,8 @@
       "t": "**Brave a sa propre synchronisation.** Si vous voulez que vos onglets soient sur votre téléphone, vous aurez également besoin de Brave. Une personne déclare également avoir vu plus de contrôles indiquant qu’elle est humaine."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "24924880501c",
-      "t": "Brave avec le panneau Shields ouvert sur la page locale du Larkhollow Journal, affichant les Shields activés et les 0 trackers, les publicités et bien plus bloqués."
+      "h": "8d8b2c6a7a82",
+      "t": "Brave avec le panneau Shields ouvert sur une page d’horaire locale, montrant Shields activé, 5 traceurs, des publicités et plus encore bloqués, et les options avancées déployées"
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -284,14 +284,6 @@
       "h": "23a3bd8b5611",
       "t": "NASA/Bill Anders"
     },
-    "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Une page d'accueil Harbor créée dans Zen, avec les onglets dans une barre latérale à gauche. La page défile à travers les notes numérotées, fait une pause, puis revient en haut."
-    },
-    "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Une page d'accueil Harbor créée dans Zen, avec les onglets dans une barre latérale à gauche. La page défile à travers les notes numérotées, fait une pause, puis revient en haut."
-    },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
       "t": "**Zen place vos onglets dans une barre latérale et donne à chaque projet son propre espace de travail.** Vous pouvez passer du travail à la maison sans chercher parmi une rangée de petits onglets, mais vous aurez besoin des versions Firefox des extensions que vous utilisez."
@@ -317,8 +309,8 @@
       "t": "**Il n'y a pas d'application pour téléphone Zen.** Vous pouvez utiliser Firefox sur votre téléphone avec le même compte Mozilla."
     },
     "alt:google-chrome:app:zen.rev.bad[2]": {
-      "h": "89bee1b7cd6e",
-      "t": "**Essayez d'abord vos sites quotidiens.** Une personne dit que les sites interactifs ne semblaient pas corrects dans Zen. Un autre dit que cela utilise parfois sa mémoire."
+      "h": "fe236be93f16",
+      "t": "**Une personne trouvait les sites interactifs incorrects dans Zen, et une autre trouvait que Zen consommait parfois beaucoup de mémoire.**"
     },
     "alt:google-chrome:app:zen.rev.q[0].text": {
       "h": "ebf48108fc57",

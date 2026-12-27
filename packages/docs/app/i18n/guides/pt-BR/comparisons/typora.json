@@ -141,8 +141,8 @@
       "t": "**Ele pode perder texto de tabela sem aviso.** Salvar depois de mudar um título pode apagar células extras em linhas mais largas que seus títulos para sempre, e Undo não as traz de volta; editar primeiro na visualização de fonte (Ctrl+E) manteve o texto."
     },
     "alt:typora:app:marktext.rev.bad[1]": {
-      "h": "0039b8d44777",
-      "t": "**Confira uma página da web antes de publicá-la.** Uma página exportada pode ter um link para uma imagem que só existe no seu computador, então quem abrir a página em outro lugar não verá a imagem."
+      "h": "3b99167ace28",
+      "t": "**Uma página web exportada pode linkar para uma imagem no seu próprio computador.** Qualquer pessoa que a abra em outro lugar perderia a imagem."
     },
     "alt:typora:app:marktext.rev.bad[2]": {
       "h": "18c25f219acd",
@@ -317,8 +317,8 @@
       "t": "Posso abrir minha pasta do Typora no MarkText ou no Zettlr?"
     },
     "alt:typora:compat.body": {
-      "h": "b8e5630ab6b4",
-      "t": "Salvar um arquivo do Word no MarkText exige configuração extra: instale o Pandoc e ative o menu dele nas configurações. **Antes, trabalhe com cópias quando as tabelas forem largas.**"
+      "h": "7c87c37a5fb3",
+      "t": "Salvar um arquivo Word a partir do MarkText exige configuração extra: instale o Pandoc e ative seu menu nas configurações. **Tabelas largas podem perder células extras ao salvar.**"
     },
     "alt:typora:compat.evidence": {
       "h": "1c601622487f",
@@ -365,8 +365,8 @@
       "t": "Algumas tabelas parecem código"
     },
     "alt:typora:compat.table.row[1].c[2]": {
-      "h": "b18d7fec5123",
-      "t": "No Linux, ao alterar um título, o restante do arquivo permaneceu intacto. **Experimente um capítulo com imagens e tabelas antes de trocar**."
+      "h": "ccfef4c86375",
+      "t": "No Linux, alterar um título deixou o resto do arquivo intacto, mas algumas tabelas apareceram como texto simples."
     },
     "orig:typora:plans": {
       "h": "fd15f2ce8c29",

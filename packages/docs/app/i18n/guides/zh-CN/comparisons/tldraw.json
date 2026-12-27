@@ -121,12 +121,12 @@
       "t": "Excalidraw 是一款免费的白板工具，方便您**无需账号就能一起画草图**。请将已有白板留在 tldraw 中，因为 Excalidraw 无法打开它的文件。"
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 里的发布计划。Build 方框往右拖再拖回，箭头一直连着。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中一个共享链接访问流程图。“Has access?” 菱形被向下拖动，与之绑定的三条箭头随之移动，随后撤销回到起点。"
     },
     "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 里的发布计划。Build 方框往右拖再拖回，箭头一直连着。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中一个共享链接访问流程图。“Has access?” 菱形被向下拖动，与之绑定的三条箭头随之移动，随后撤销回到起点。"
     },
     "alt:tldraw:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -731,6 +731,10 @@
     "cmp:tldraw:trial.gn[AFFiNE]": {
       "h": "7ba1c703a94c",
       "t": "这个评级来自网页应用中一张有 560 张图片的画板，页面加载后处于离线状态。"
+    },
+    "alt:tldraw:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "AFFiNE 里一页叫“春季画册计划”，有清单、一张小价格表和一张老巴士照片"
     }
   }
 }

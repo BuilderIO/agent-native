@@ -357,8 +357,8 @@
       "t": "**Nenhum dos dois editores abriu nossos projetos do Pixelmator.** Uma cópia em PSD pode preservar o visual de um design perdendo camadas editáveis."
     },
     "alt:pixelmator:compat.table.caption": {
-      "h": "044cec100012",
-      "t": "As contagens de PSD cobrem modelos do Photoshop. Não testamos editar um PSD no Pixelmator Pro nem enviar um de volta ao Photoshop."
+      "h": "cae51daaf30f",
+      "t": "As contagens de PSD cobrem modelos do Photoshop. O Pixelmator Pro manteve texto, máscara e o ajuste Curves separados quando abrimos um pôster. Não o editamos nem o enviamos de volta ao Photoshop."
     },
     "alt:pixelmator:compat.table.col[0]": {
       "h": "9648839c01d7",
@@ -721,8 +721,8 @@
       "t": "E se eu editar principalmente fotos RAW?"
     },
     "cmp:pixelmator:qa[4][1]": {
-      "h": "1ed390308f75",
-      "t": "**Veja o app do LightCraft para Mac.** É um app gratuito para organizar e editar fotos, enquanto os editores desta página são feitos para imagens individuais.\n\nNa versão web do LightCraft, 6 de 8 lotes com uma foto RAW de 42 megapixels travaram, assim como todas as exportações de 45 megapixels ou mais."
+      "h": "ba8aaacb1c5c",
+      "t": "**O app gratuito para Mac do LightCraft pode organizar e editar uma coleção inteira de fotos.** Os editores aqui se concentram em uma imagem por vez.\n\nNo app web do LightCraft, 6 de 8 lotes com uma foto RAW de 42 megapixels travaram. Todas as quatro exportações individuais de 45 a 60 megapixels também travaram."
     },
     "cmp:pixelmator:qa[4][2]": {
       "h": "ee8612879576",

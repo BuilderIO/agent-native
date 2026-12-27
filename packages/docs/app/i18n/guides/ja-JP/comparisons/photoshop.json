@@ -605,8 +605,8 @@
       "t": "大きなオブジェクトを消した後、どれくらい修正が必要ですか？"
     },
     "orig:photoshop:st:compositor-removing-objects.body": {
-      "h": "8b5ce7ca9384",
-      "t": "**バスの後ろの丘を見てください。**Photoshopでは砂漠がほぼ自然に見えます。Compositorでは丘がくっきり途切れ、空がにじみました。PhotoCraftでは岩の模様が繰り返され、輪郭の修正が必要でした。柔らかな背景にある小さな明るい星は、Macアプリ3つすべてできれいに消せました。"
+      "h": "6b345e7be323",
+      "t": "**バスの背後の丘の斜面が、両方の無料アプリで編集の痕跡を明らかにしました。** Compositor は丘を鋭く切り取り、空をぼかしました。一方 PhotoCraft は岩の模様を繰り返し、輪郭を残しました。\n\nPhotoshop の砂漠はおおむね自然に見えました。3 つの Mac アプリはいずれも、柔らかな背景に対して小さな明るい星をきれいに除去しました。"
     },
     "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
       "h": "04a1b65e6e11",

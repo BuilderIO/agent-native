@@ -29,8 +29,8 @@
       "t": "如果你使用 InDesign，**文本框和段落样式会让你感觉很熟悉**。为每一栏绘制一个框架，并应用样式，以保持跨版面排版的一致性。"
     },
     "rev:designcraft:result": {
-      "h": "db74585c6fb1",
-      "t": "将文本框链接起来后，晚期编辑的内容可以流到下一栏。你还可以将图片跨越页面移动，并查看文字如何环绕它。"
+      "h": "1e8e2ea27b8c",
+      "t": "将文本框链接起来，后期的修改就会直接流到跨页的下一栏。"
     },
     "rev:designcraft:snag": {
       "h": "7bf8a991be11",
@@ -85,8 +85,8 @@
       "t": "**蓝色渐变在 PDF/X-1a 中可能出现条带。** 一位用户反馈，导出为 PDF/X-1a 的蓝色渐变出现了灰色或棕色条带。"
     },
     "rev:designcraft:win.alt": {
-      "h": "5438e662bd48",
-      "t": "DesignCraft 中一页名为 Ripe at last 的杂志版面，包含一幅静物画和环绕画作排列的文字栏"
+      "h": "628393c9275c",
+      "t": "DesignCraft 中名为 Notes on the Grid 的双页杂志跨页，带有链接的文本栏、引文和右侧的 Text Frame 设置"
     },
     "rev:designcraft:slides[0].alt": {
       "h": "7107a9ec2b5b",

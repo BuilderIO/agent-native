@@ -461,8 +461,8 @@
       "t": "Figma 的 AI 有點數上限。OpenPencil 的文件提到 AI 聊天功能，但我們尚未測試過。"
     },
     "rev:openpencil:note:own-ai": {
-      "h": "eba281177578",
-      "t": "OpenPencil 可搭配您自己的付費 AI 帳號，或在桌面版應用程式中使用您的 ChatGPT 方案。Figma 列出了 AI 模型與額度限制，但我們查閱的頁面並未說明是否能連結自己的 AI 帳號。"
+      "h": "7ac86d30afe1",
+      "t": "OpenPencil 可搭配你自己付費的 AI 帳戶，或桌面應用程式中的 ChatGPT 方案運作。你可以連接外部 AI 代理來編輯 Figma 設計。我們無法確認你是否能以自己的帳戶使用 Figma 內建的 AI。"
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",

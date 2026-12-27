@@ -369,8 +369,8 @@
       "t": "Salva de volta como pixels"
     },
     "alt:tinypng:compat.table.row[1].c[2]": {
-      "h": "fd89d34390b7",
-      "t": "Compare o original com a cópia menor no navegador antes de baixar. **HEIC abre no Safari, não no Chrome.**"
+      "h": "81778e77835c",
+      "t": "A prévia dividida mostra o original ao lado da cópia menor antes do download. **O HEIC abre no Safari, não no Chrome.**"
     },
     "alt:tinypng:cred[0].text": {
       "h": "0eabe156eddc",

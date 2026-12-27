@@ -65,8 +65,8 @@
       "t": "**Muestra cómo se monta.** Guarda una vista con las piezas separadas y podrás recuperarla después de cerrar el ensamblaje."
     },
     "rev:freecad:v.good[2]": {
-      "h": "b79bb6fa755b",
-      "t": "**Comprueba la trayectoria de la herramienta antes de cortar.** La simulación de fresado puede mostrar el material que dejará la herramienta."
+      "h": "fb3764425b9e",
+      "t": "**Detecta el material sin cortar antes de fresar.** La simulación de fresado puede revelar el material que la herramienta dejará atrás."
     },
     "rev:freecad:v.bad[0]": {
       "h": "5c278df83099",
@@ -309,8 +309,8 @@
       "t": "¿Por qué vuelve a cambiar una cota cuando la edito?"
     },
     "rev:freecad:qa[1][1]": {
-      "h": "1ba1ed181258",
-      "t": "**Comprueba si una fórmula define la longitud.** En una comprobación con script de un soporte de eje, dos cambios directos a la longitud de la extrusión se revirtieron, pero cambiar la celda de la hoja de cálculo funcionó incluso después de volver a abrir el archivo."
+      "h": "8171b867a972",
+      "t": "**Una fórmula o una celda de hoja de cálculo puede anular el valor directo.** Cuando en nuestra comprobación dos ediciones directas de la longitud de un pad se revirtieron, editar la celda vinculada de la hoja de cálculo se mantuvo tras volver a abrirlo."
     },
     "rev:freecad:qa[1][2]": {
       "h": "5973af43b466",

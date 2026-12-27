@@ -357,8 +357,8 @@
       "t": "**Keiner der beiden Editoren öffnete unsere Pixelmator-Projekte.** Eine PSD-Kopie kann das Aussehen eines Designs bewahren und dabei bearbeitbare Ebenen verlieren."
     },
     "alt:pixelmator:compat.table.caption": {
-      "h": "044cec100012",
-      "t": "Die PSD-Zahlen decken Photoshop-Vorlagen ab. Wir haben das Bearbeiten einer PSD in Pixelmator Pro oder das Zurücksenden an Photoshop noch nicht getestet."
+      "h": "cae51daaf30f",
+      "t": "Die PSD-Zahlen umfassen Photoshop-Vorlagen. Pixelmator Pro hielt Text, Maske und Curves-Anpassung getrennt, als wir ein Poster öffneten. Wir haben es nicht bearbeitet oder an Photoshop zurückgeschickt."
     },
     "alt:pixelmator:compat.table.col[0]": {
       "h": "9648839c01d7",
@@ -721,8 +721,8 @@
       "t": "Was, wenn ich hauptsächlich RAW-Fotos bearbeite?"
     },
     "cmp:pixelmator:qa[4][1]": {
-      "h": "1ed390308f75",
-      "t": "**Schauen Sie sich stattdessen die Mac-App LightCraft an.** Sie ist kostenlos und dient zum Sortieren und Bearbeiten von Fotos, während die hier vorgestellten Editoren für einzelne Bilder gedacht sind.\n\nIn der Webversion von LightCraft stürzten 6 von 8 Stapelverarbeitungen mit einem 42-Megapixel-RAW-Foto ab. Außerdem schlugen alle Exporte mit 45 Megapixeln oder mehr fehl."
+      "h": "ba8aaacb1c5c",
+      "t": "**Die kostenlose Mac-App von LightCraft kann eine ganze Fotosammlung sortieren und bearbeiten.** Die Editoren hier konzentrieren sich auf ein Bild nach dem anderen.\n\nIn der Web-App von LightCraft sind 6 von 8 Stapel mit einem 42-Megapixel-RAW-Foto abgestürzt. Alle vier Einzelexporte von 45 bis 60 Megapixeln sind ebenfalls abgestürzt."
     },
     "cmp:pixelmator:qa[4][2]": {
       "h": "ee8612879576",

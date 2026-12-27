@@ -96,22 +96,6 @@
       "h": "0d9b4467aa8f",
       "t": "PhotoCraft에서 Brightness and Contrast 조정 레이어를 적용해 연 항구 장면입니다. Brightness를 0에서 64로 드래그하면 이미지가 밝아지고, 다시 0으로 되돌리면 처음 상태로 돌아옵니다."
     },
-    "rev:photocraft:slides[1].alt": {
-      "h": "71c70eb396e8",
-      "t": "PhotoCraft에서 매끄러운 물결 위에 모서리가 보이는 고리들"
-    },
-    "rev:photocraft:slides[2].alt": {
-      "h": "06dad348b9e9",
-      "t": "배경이 대부분 그대로 남아 있는 PhotoCraft의 올빼미"
-    },
-    "rev:photocraft:slides[3].alt": {
-      "h": "315eff785501",
-      "t": "PhotoCraft에서 가상의 잉크 드로잉에 있는 나뭇잎 모양을 채우는 모습."
-    },
-    "rev:photocraft:slides[3].clip.alt": {
-      "h": "315eff785501",
-      "t": "PhotoCraft에서 가상의 잉크 드로잉에 있는 나뭇잎 모양을 채우는 모습."
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "레이어 패널을 표시한 채 PhotoCraft에서 연 우주 포스터"
@@ -121,12 +105,12 @@
       "t": "같은 레이어 구성의 우주 포스터를 Photoshop에서 연 모습"
     },
     "rev:photocraft:ps[0].alt": {
-      "h": "71c70eb396e8",
-      "t": "PhotoCraft에서 매끄러운 물결 위에 모서리가 보이는 고리들"
+      "h": "cde75b703f3f",
+      "t": "PhotoCraft는 클릭 한 번으로 부엉이 주변 배경을 상당 부분 그대로 유지했습니다"
     },
     "rev:photocraft:ps[1].alt": {
-      "h": "f06e94cf71f2",
-      "t": "Photoshop에서 부드러운 물결 위에 매끄럽게 그린 고리들"
+      "h": "41b5f4c2f84b",
+      "t": "Photoshop은 클릭 한 번으로 부엉이 주변 배경을 제거했습니다"
     },
     "rev:photocraft:perf": {
       "h": "562314cf48bf",
@@ -240,22 +224,6 @@
       "h": "9f86671ec5e0",
       "t": "**큰 부드러운 브러시는 부드러운 획을 만들었지만, 작고 딱딱한 브러시로 빠르게 그린 곡선은 각지게 나왔습니다.** 마우스로만 작업했습니다."
     },
-    "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
-      "h": "a3deba6c417a",
-      "t": "Photoshop에서 부드러운 물결 위에 세 개의 고리를 그린 매끄러운 선"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[1].alt": {
-      "h": "893b52e96699",
-      "t": "PhotoCraft에서 똑같은 고리를 그린 모습. 부드러운 물결 위에 모서리가 보입니다."
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].alt": {
-      "h": "d41af8499c65",
-      "t": "짧은 직선으로 이루어진 PhotoCraft 루프를 가까이에서 본 모습"
-    },
-    "rev:photocraft:story:brush-strokes.b[1].img[2].detail": {
-      "h": "949eb4bfafb9",
-      "t": "가까이에서"
-    },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
       "t": "더 많은 위치 정보를 보내는 마우스나 펜을 사용하면 곡선을 더 부드럽게 그릴 수 있습니다."
@@ -281,26 +249,10 @@
       "t": "를 사용해 보세요."
     },
     "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "16c3c03b2ac5",
-      "t": "Photoshop에서 깔끔하게 오려낸 올빼미. Properties 패널에 레이어 마스크가 표시되어 있습니다"
+      "h": "69afae2c877d",
+      "t": "PhotoCraftでフクロウの周りに枠を描いた後の画像。頭の後ろと耳の間に背景が残っています"
     },
     "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "26613805c34c",
-      "t": "한 번 클릭"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].alt": {
-      "h": "1f98bc2940c9",
-      "t": "PhotoCraft에서 한 번 클릭한 뒤의 같은 올빼미. 배경 대부분이 그대로 붙어 있습니다"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[1].detail": {
-      "h": "26613805c34c",
-      "t": "한 번 클릭"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].alt": {
-      "h": "69afae2c877d",
-      "t": "주변에 상자를 그린 뒤의 PhotoCraft 속 올빼미. 머리 뒤와 귀 사이에 배경이 남아 있습니다"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[2].detail": {
       "h": "498b3f19aa47",
       "t": "상자 사용"
     },
@@ -787,6 +739,14 @@
     "hl:photocraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:photocraft:ps[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:photocraft:ps[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     }
   }
 }

@@ -381,8 +381,8 @@
       "t": "ماذا يحدث للتواريخ والصور؟"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.body": {
-      "h": "bc6021549218",
-      "t": "**تحقّق من موعد نهائي قبل نقل تقويمك.** بتوقيت المحيط الهادئ الأمريكي، عرض AppFlowy موعد القرض في 4 مارس على أنه 3 مارس، وأبقى هذا التاريخ عند تصدير الملف.\n\n**احتفظ بملفات الصور.** ظلت الصور المخزنة بجانب صفحات Markdown تعرض “Loading image…” حتى زوّدنا التطبيق بمساراتها الكاملة."
+      "h": "c30cb46c5e57",
+      "t": "**قرأ AppFlowy قرض 4 مارس على أنه 3 مارس بتوقيت US Pacific، واحتفظ بذلك التاريخ عند التصدير.**\n\n**بقيت الصور بجانب صفحات Markdown على “Loading image…” حتى قُدمت مسارات ملفات كاملة.**"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",

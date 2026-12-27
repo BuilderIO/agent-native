@@ -217,8 +217,8 @@
       "t": "MaterialCraft 中出現亮粉紅色區塊是我的錯嗎？"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].a": {
-      "h": "13cd5daccb81",
-      "t": "**不是，它表示該區塊失敗了。**有些噪聲碰到了內建上限。一位使用者回報 Dirt 4 在 512 像素時可用，在 1024 時失敗。請試較小尺寸或不同的噪聲。"
+      "h": "a60def8ce0fe",
+      "t": "**不，它表示該區塊撞到了內建限制。** 一位使用者回報 Dirt 4 在 512 像素時可運作，在 1024 時失敗，因此降低大小或切換噪聲可以避開錯誤。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].sources[0]": {
       "h": "d788b854fea3",

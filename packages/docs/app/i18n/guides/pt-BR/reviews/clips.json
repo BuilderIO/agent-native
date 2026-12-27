@@ -117,8 +117,8 @@
       "t": "Posso transferir meus vídeos do Loom para o Agent-Native Clips?"
     },
     "rev:clips:compat.body": {
-      "h": "d77a8b4b1544",
-      "t": "**Mantenha o vídeo original no Loom** sempre que o Clips só puder incorporá-lo, sem copiar o arquivo MP4 para seu armazenamento."
+      "h": "600e86d2c324",
+      "t": "**O Clips pode incorporar um vídeo do Loom sem copiar seu MP4 para o seu armazenamento.**"
     },
     "rev:clips:compat.evidence": {
       "h": "f7f318181c2e",
@@ -129,8 +129,8 @@
       "t": "O que você importa"
     },
     "rev:clips:compat.table.takeaway": {
-      "h": "8156762732b0",
-      "t": "Antes de remover qualquer coisa do Loom, confira se o link importado copiou o arquivo MP4 para seu armazenamento ou apenas incorporou um player."
+      "h": "862c3c7cd180",
+      "t": "**Um link importado do Loom pode incorporar apenas um player, sem copiar o MP4 para o seu armazenamento.**"
     },
     "rev:clips:compat.table.caption": {
       "h": "78a3cd0193e2",
@@ -219,10 +219,6 @@
     "rev:clips:story:comments.b[1].t[0]": {
       "h": "9eddce7efb28",
       "t": "Marcadores na linha do tempo mostram onde estão os comentários, e você pode marcar cada um como resolvido. Não testamos a adição de comentários."
-    },
-    "rev:clips:story:comments.b[2].img[0].alt": {
-      "h": "45fe5ce1736e",
-      "t": "Um passo a passo de checkout reproduzido no Agent-Native Clips, com uma lista de capítulos abaixo do vídeo e dois comentários ao lado"
     },
     "rev:clips:qa[0][0]": {
       "h": "8e912913775e",

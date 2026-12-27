@@ -21,8 +21,8 @@
       "t": "Ableton Live te deja probar nuevas combinaciones de clips mientras el ritmo continúa. Grabación, instrumentos, efectos y automatización están todos aquí, y **puedes comprarlo una vez en vez de alquilarlo**. También puedes usar plug-ins VST."
     },
     "alt:ableton-live:orig.bad": {
-      "h": "b0e4991f0b62",
-      "t": "**Live Intro se detiene en 16 pistas.** Cuenta la batería, los coros y las demás partes que quieres mezclar por separado antes de comprarlo."
+      "h": "af7a4df4f0c5",
+      "t": "**Live Intro se detiene en 16 pistas.** Las pistas separadas para batería, coros y sintetizadores llenan ese límite rápidamente."
     },
     "alt:ableton-live:orig.slides[0].alt": {
       "h": "67ecce9ea9c8",
@@ -53,8 +53,8 @@
       "t": "**La edición de entrada tiene un límite bajo de pistas.** Live Intro se detiene en 16 pistas, que se llenan rápido si mezclas batería y voces por separado."
     },
     "alt:ableton-live:orig.rev.bad[1]": {
-      "h": "3241edb95590",
-      "t": "**La latencia de Live puede pillar a las intérpretes.** Un guitarrista oyó suficiente retraso a través de Live como para volver a los pedales, así que prueba tu interfaz antes de un concierto."
+      "h": "e3d2f691265d",
+      "t": "**La latencia de Live puede pillar por sorpresa a los intérpretes.** Un guitarrista escuchó tanta latencia a través de Live que volvió a los pedales."
     },
     "alt:ableton-live:orig.rev.q[0].text": {
       "h": "45ab05e0eb0a",
@@ -81,8 +81,8 @@
       "t": "¿Ableton Live se cierra mucho?"
     },
     "alt:ableton-live:orig.rev.qa[0].a": {
-      "h": "51a2511d7b9d",
-      "t": "**Un solo informe no permite saber con qué frecuencia se bloquea Live.** Un músico cuenta que se bloquea en casi todas las sesiones.\n\nPrueba un set exigente con tus propios plugins antes de confiar en Live sobre el escenario."
+      "h": "4db75e754c16",
+      "t": "**Un solo informe no puede decirte con qué frecuencia se bloquea Live.** Un músico informa de bloqueos en casi todas las sesiones, aunque no hemos hecho una prueba de estabilidad en Live."
     },
     "alt:ableton-live:orig.rev.qa[0].sources[0]": {
       "h": "26a2664722ef",
@@ -197,8 +197,8 @@
       "t": "¿Puedo empezar una canción en openDAW y terminarla en Ableton Live?"
     },
     "alt:ableton-live:app:opendaw.rev.qa[0].a": {
-      "h": "c1a400a4aa2d",
-      "t": "**Importa una mezcla en Live como audio.** Puedes grabar una voz encima en Live.\n\nConserva el proyecto de openDAW si quieres cambiar las notas o ajustar el volumen de los instrumentos."
+      "h": "e9b925a574d7",
+      "t": "**Trae una mezcla a Live como audio.** Puedes grabar una voz sobre ella en Live.\n\nLas exportaciones de audio fijan la mezcla, así que los cambios de notas y el reequilibrio se quedan en el proyecto de openDAW."
     },
     "alt:ableton-live:app:opendaw.rev.qa[0].sources[0]": {
       "h": "4980b1d0e033",
@@ -349,8 +349,8 @@
       "t": "Exportar desde Ableton Live"
     },
     "alt:ableton-live:compat.table.takeaway": {
-      "h": "34178b4b28fb",
-      "t": "Conserva el Live Set **hasta que el audio y el MIDI exportados coincidan compás por compás**."
+      "h": "a02c765af7df",
+      "t": "**Ninguna de las aplicaciones gratuitas abre Live Sets (.als).** Exporta audio para sonidos terminados y MIDI para las partes que quieras reescribir."
     },
     "alt:ableton-live:compat.table.caption": {
       "h": "d9ea629efe59",
@@ -437,8 +437,8 @@
       "t": "¿Se puede convertir un acorde sostenido en un patrón de notas sueltas?"
     },
     "orig:ableton-live:st:helio-arpeggios.body": {
-      "h": "fd961ce53eb8",
-      "t": "Live incluye un arpegiador. **Helio necesita un patrón primero.** Puedes crear uno a partir de las notas seleccionadas o añadir cinco con el mod Arpeggio patterns. Pruébalo con un acorde de al menos tres notas. Al deshacer, recuperas el acorde."
+      "h": "03f447d56503",
+      "t": "Live incluye un arpegiador, mientras que **Helio necesita primero un patrón.** Puedes crear uno desde notas seleccionadas o añadir cinco con el mod Arpeggio patterns.\n\nCada patrón se aplica a un acorde de al menos tres notas, y Undo restaura el acorde original."
     },
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",

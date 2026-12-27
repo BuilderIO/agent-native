@@ -5,8 +5,8 @@
       "t": "O Final Cut Pro mantém um clipe, seu título e sua música juntos enquanto você reorganiza um filme. Kdenlive, FilmCraft e Shotcut são gratuitos, mas **o que acontece com os projetos que você criou desse jeito se sair do aplicativo?**"
     },
     "alt:final-cut-pro:overview": {
-      "h": "dfed82d3d9bc",
-      "t": "O Kdenlive é adequado para projetos mais longos e tem uma ferramenta multicâmera. O Shotcut é indicado para edições simples com uma câmera, e o FilmCraft para quem gosta do layout do Premiere Pro. Os três usam trilhas separadas, então **confira se a música e os títulos se movem junto com a cena antes de decidir**."
+      "h": "1cf378ff4f20",
+      "t": "O Kdenlive atende projetos mais longos e tem uma ferramenta multicâmera. O Shotcut atende edições simples com uma câmera, e o FilmCraft atende quem gosta do layout do Premiere Pro. Todos os três usam faixas separadas, e **não encontramos equivalente à forma como o Final Cut Pro mantém títulos e música com uma tomada**."
     },
     "alt:final-cut-pro:orig.intro": {
       "h": "91840665ea41",
@@ -61,8 +61,8 @@
       "t": "**Experimente outra tomada no mesmo lugar.** As audições permitem comparar várias tomadas no mesmo ponto da linha do tempo."
     },
     "alt:final-cut-pro:orig.rev.good[2]": {
-      "h": "8fb2a63e74e8",
-      "t": "**Coloque vídeos prontos para fora rapidamente.** As exportações levaram menos da metade do tempo que no Kdenlive, o próximo app mais rápido que cronometramos."
+      "h": "d3805de07af4",
+      "t": "**Exporte vídeos prontos rapidamente.** Exportar um filme de cinco minutos levou menos da metade do tempo em comparação com o Kdenlive, o próximo app mais rápido que cronometramos."
     },
     "alt:final-cut-pro:orig.rev.good[3]": {
       "h": "8b26b2d81aaf",
@@ -121,8 +121,8 @@
       "t": "O Final Cut Pro pode criar legendas em outros idiomas além do inglês?"
     },
     "alt:final-cut-pro:orig.rev.qa[1].a": {
-      "h": "6db076e58180",
-      "t": "**Sim.** O Final Cut Pro 13 adicionou 23 idiomas para legendas e busca na transcrição.\n\nConfira o idioma da entrevista antes de começar."
+      "h": "32a4a9e9816b",
+      "t": "**Sim.** O Final Cut Pro 13 adicionou 23 idiomas para legendas e busca em transcrições."
     },
     "alt:final-cut-pro:orig.rev.qa[1].sources[0]": {
       "h": "8e7a5bba96c3",
@@ -181,8 +181,8 @@
       "t": "**Agrupe os clipes antes de mover uma cena.** Coloque uma tomada em um grupo com seus títulos e sua música para que tudo continue alinhado quando você mover a cena. Se esquecer, eles ficam para trás."
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[1]": {
-      "h": "5de220e935b1",
-      "t": "**Reserve um tempo para a configuração.** O Kdenlive precisa do Python e de downloads adicionais para transformar fala em legendas ou recortar uma pessoa."
+      "h": "0fef17b75c98",
+      "t": "**Legendas e recortes exigem configuração extra.** O Kdenlive precisa de Python e downloads extras para transformar fala em legendas ou recortar uma pessoa."
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[0].text": {
       "h": "3743298fb2d2",
@@ -301,16 +301,16 @@
       "t": "**Alterne os ângulos dentro de uma cena.** O FilmCraft tem controles multicâmera, e uma sequência aninhada permite reutilizar a cena inteira como um clipe. Não editamos cortes entre câmeras nele."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[0]": {
-      "h": "1049bb84c8e4",
-      "t": "**Planeje reconstruir parte da edição.** O FilmCraft ignora títulos, clipes de áudio separados, clipes multicâmera e clipes sincronizados ao ler FCPXML."
+      "h": "aefe0e0ac2d7",
+      "t": "**Parte da sua edição não chegará.** O FilmCraft ignora títulos, clipes de áudio separados, clipes multicâmera e clipes sincronizados ao ler FCPXML."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[1]": {
-      "h": "774d38ed08ef",
-      "t": "**Confira as desacelerações graduais.** O FilmCraft pode tocá-las em velocidade normal, até no vídeo final. O nosso tocou, então assista à exportação antes de enviar."
+      "h": "f22b2e2ab415",
+      "t": "**Desacelerações graduais podem exportar em velocidade normal.** Quando definimos um clipe para desacelerar gradualmente, o FilmCraft o reproduziu em velocidade normal tanto na prévia quanto no vídeo exportado."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[2]": {
-      "h": "8a086efa49c8",
-      "t": "**Traga suas legendas.** O reconhecimento de fala está desativado no FilmCraft. Você pode importar um arquivo SRT e salvar as legendas em um novo arquivo."
+      "h": "90da3986ffeb",
+      "t": "**Ele não escreverá suas legendas.** O reconhecimento de fala está desativado no FilmCraft. Você pode importar um arquivo SRT e salvar as legendas em um novo."
     },
     "alt:final-cut-pro:app:filmcraft.rev.q[0].text": {
       "h": "21b0c0b6b232",
@@ -341,8 +341,8 @@
       "t": "O FilmCraft vai preservar um título que criei no Final Cut Pro?"
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[0].a": {
-      "h": "b34f79992c05",
-      "t": "**Prepare-se para recriá-lo.** O importador FCPXML do FilmCraft ignora títulos.\n\nO título desapareceu quando o FilmCraft exportou uma edição como FCPXML e a reabriu. Guarde um filme finalizado como referência."
+      "h": "3ca39bc273ff",
+      "t": "**Não.** O importador FCPXML do FilmCraft ignora títulos.\n\nO título havia sumido quando o FilmCraft exportou uma edição como FCPXML e a reabriu."
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[0].sources[0]": {
       "h": "e086ada2f134",
@@ -353,8 +353,8 @@
       "t": "Posso usar os arquivos originais da minha câmera no FilmCraft?"
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[1].a": {
-      "h": "f9f5fc6659f3",
-      "t": "**Confira primeiro o formato da gravação.** O FilmCraft oferece suporte a ProRes, mas não a ProRes RAW, BRAW nem a outros formatos RAW de câmera.\n\nGuarde os originais e tente converter um clipe curto antes de transferir uma gravação."
+      "h": "ebd1d38c3e20",
+      "t": "**Não se forem RAW de câmera.** O FilmCraft suporta ProRes, mas não ProRes RAW, BRAW nem outros formatos RAW de câmera."
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[1].sources[0]": {
       "h": "8027ecd92ae7",
@@ -369,8 +369,8 @@
       "t": "Posso usar meus Audio Units no FilmCraft?"
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[2].a": {
-      "h": "f2827c9ab48c",
-      "t": "**Não, e também não VST3.** Salve uma mixagem com esses efeitos aplicados se precisar manter o mesmo som."
+      "h": "ed4e33093132",
+      "t": "**Não, e VST3 também não.** Uma mixagem que depende deles precisa ser reconstruída."
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[2].sources[0]": {
       "h": "899463c9453b",
@@ -425,16 +425,16 @@
       "t": "**Edite com cópias menores.** Se percorrer as gravações originais for lento, o Shotcut pode usar cópias de baixa resolução chamadas proxies. Não testamos esse recurso."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[0]": {
-      "h": "2e2b5bbc21a0",
-      "t": "**Reserve tempo para títulos e efeitos.** Os controles de texto e tamanho ficam em Filtros. Um ex-usuário do Final Cut Pro sentiu falta dos efeitos prontos."
+      "h": "72b7644bf158",
+      "t": "**Títulos e efeitos funcionam de forma diferente.** Controles de texto e tamanho ficam em Filtros. Um ex-usuário do Final Cut Pro sentia falta dos efeitos prontos."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[1]": {
-      "h": "deda7b02db3f",
-      "t": "**Reserve tempo para as exportações.** O Shotcut levou quase o dobro do Kdenlive e mais de quatro vezes o Final Cut Pro."
+      "h": "9faa431cf0de",
+      "t": "**Exportações longas são muito mais lentas do que no Final Cut Pro.** No nosso filme de cinco minutos, o Shotcut levou quase o dobro do tempo do Kdenlive e mais de quatro vezes o tempo do Final Cut Pro."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[2]": {
-      "h": "23c079159660",
-      "t": "**Planeje os cortes de câmera manualmente.** O Shotcut pode alinhar clipes pelo som, mas não encontramos um seletor multicâmera no app nem na lista de recursos."
+      "h": "deeb3a92e742",
+      "t": "**Você corta entre câmeras manualmente.** O Shotcut pode alinhar clipes pelo som deles, mas não encontramos um seletor multicâmera no app nem em sua lista de recursos."
     },
     "alt:final-cut-pro:app:shotcut.rev.q[0].text": {
       "h": "934da52ea031",
@@ -477,8 +477,8 @@
       "t": "O Shotcut pode recortar uma entrevista em formato paisagem para um vídeo curto vertical?"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[1].a": {
-      "h": "cac8afa78d9c",
-      "t": "**Sim, com o filtro Reframe**, que recorta toda a saída. Você pode mover o recorte com quadros-chave ou rastreamento, mas o tamanho permanece fixo.\n\nConfira o enquadramento depois de cada corte. O Reframe não está disponível no modo de processamento Linear 10-bit GPU/CPU."
+      "h": "133802edbd07",
+      "t": "**Sim, com o filtro Reframe**, que corta toda a saída. Você pode mover o corte com keyframes ou rastreamento, mas o tamanho dele permanece fixo.\n\nO Reframe está indisponível no modo de processamento GPU/CPU Linear 10-bit."
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[1].sources[0]": {
       "h": "a955f76c37cf",
@@ -489,8 +489,8 @@
       "t": "O Shotcut funciona no meu Mac mais antigo?"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[2].a": {
-      "h": "a144cf8d17cd",
-      "t": "**Sim, se tiver macOS 12 ou posterior.** Há versões mais antigas para sistemas anteriores, então confira sua versão do macOS antes de escolher um download."
+      "h": "91cb27e7bc6a",
+      "t": "**Sim, se tiver macOS 12 ou posterior.** Existem versões mais antigas para sistemas anteriores."
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[2].sources[0]": {
       "h": "1b5091353396",
@@ -509,16 +509,16 @@
       "t": "Seus projetos do Final Cut Pro vão abrir?"
     },
     "alt:final-cut-pro:compat.body": {
-      "h": "46aefc66563a",
-      "t": "Antes de trocar, salve as legendas como SRT e faça backup dos vídeos. Um filme finalizado ajuda a conferir a edição, mas **não recupera os planos, títulos e faixas de áudio separados**."
+      "h": "5a279e11c48c",
+      "t": "**Um filme pronto não lhe devolverá as tomadas, títulos e faixas de áudio separados.** Legendas são mais fáceis de mover, porque todos os três editores listam importação SRT."
     },
     "alt:final-cut-pro:compat.evidence": {
       "h": "9aac31ef3873",
       "t": "Versões XML compatíveis com o FilmCraft"
     },
     "alt:final-cut-pro:compat.table.takeaway": {
-      "h": "65ca2b9f8f55",
-      "t": "Exporte um arquivo mestre de alta qualidade e mantenha a mídia original antes de trocar."
+      "h": "3d6fe44a0882",
+      "t": "**Nenhum dos arquivos FCPXML que tentamos chegou completo.** Também não encontramos uma forma documentada de abrir uma biblioteca do Final Cut Pro nesses editores."
     },
     "alt:final-cut-pro:compat.table.caption": {
       "h": "1822ec8a90ce",
@@ -545,8 +545,8 @@
       "t": "Nosso arquivo de teste não abriu"
     },
     "alt:final-cut-pro:compat.table.row[0].c[2]": {
-      "h": "08cd40d87c1e",
-      "t": "Comece pela filmagem original ou por um filme pronto."
+      "h": "3801e5fcac08",
+      "t": "Nosso projeto FCPXML não abriu. O que você pode trazer são as imagens originais ou um filme pronto."
     },
     "alt:final-cut-pro:compat.table.row[1].c[0]": {
       "h": "8707cb6b5755",
@@ -569,8 +569,8 @@
       "t": "O arquivo de exemplo não abriu"
     },
     "alt:final-cut-pro:compat.table.row[2].c[2]": {
-      "h": "0d8ebef01dcc",
-      "t": "Para mudar cenas individuais, planeje reconstruir a edição."
+      "h": "6f63bd5c6790",
+      "t": "O Shotcut não tem importador FCPXML, então alterar tomadas individuais significa reconstruir a edição."
     },
     "alt:final-cut-pro:cred[0].text": {
       "h": "4af16dbcf78f",
@@ -665,12 +665,12 @@
       "t": "Como fizemos a cronometragem e cada rodada"
     },
     "cmp:final-cut-pro:gridIntro": {
-      "h": "9a05aabf265e",
-      "t": "Por padrão, a Linha do Tempo Magnética da Apple mantém os clipes conectados junto com um plano. Nos três editores baseados em faixas, **confira o que se move junto com o plano** antes de reorganizar uma cena. Os quatro documentam legendas SRT, então você pode importar um arquivo de legenda mesmo que mude a forma de editar."
+      "h": "ad573ad73ac2",
+      "t": "A Magnetic Timeline da Apple mantém clipes conectados com uma tomada por padrão. **Não encontramos equivalente nos três editores baseados em faixas.** Todos os quatro documentam legendas SRT, então você pode trazer um arquivo de legendas mesmo se mudar seu jeito de editar."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "6fc5c09868be",
-      "t": "**Continue com o Final Cut Pro se precisar editar bibliotecas existentes** ou depender de como os clipes conectados se movem com uma cena. Nenhum dos editores gratuitos abriu uma edição do Final Cut Pro intacta, então mantenha acesso a um Mac até conferir um projeto inteiro no novo editor.\n\n**Considere o Kdenlive se você filma com várias câmeras no Windows ou Linux.** Ele pode alternar entre ângulos durante a reprodução, mas não testamos esse recurso.\n\n**Escolha o Shotcut para uma edição com uma câmera e legendas.** Você pode importar um arquivo SRT ou baixar um modelo de fala no app, recursos que não testamos.\n\n**Experimente o FilmCraft em uma cópia de uma edição curta** se você conhece o layout do Premiere Pro. Os desenvolvedores o chamam de versão alpha, e não abrimos os arquivos dele no Final Cut Pro."
+      "h": "f47df1273dbd",
+      "t": "**Fique com o Final Cut Pro se você precisa revisar bibliotecas existentes** ou depende da forma como clipes conectados se movem com uma cena. Nenhum dos editores gratuitos abriu um arquivo XML do Final Cut Pro intacto nos nossos testes.\n\n**Considere o Kdenlive se você filma com várias câmeras no Windows ou Linux.** Ele pode cortar entre ângulos durante a reprodução, mas não o testamos.\n\n**Escolha o Shotcut para uma edição com uma câmera e legendas.** Você pode importar um arquivo SRT ou baixar um modelo de fala no app, o que não testamos.\n\n**Experimente o FilmCraft em uma cópia de uma edição curta** se você conhece o layout do Premiere Pro. Seus criadores o chamam de alpha, e não abrimos os arquivos dele no Final Cut Pro."
     },
     "cmp:final-cut-pro:method": {
       "h": "75add6519a11",
@@ -901,8 +901,8 @@
       "t": "O Kdenlive consegue abrir um projeto do Final Cut Pro?"
     },
     "cmp:final-cut-pro:qa[1][1]": {
-      "h": "7e9328ad4f4c",
-      "t": "**Não.** O Kdenlive não abriu nosso projeto de teste em XML do Final Cut Pro de nenhuma das formas que tentamos. Comece pelas gravações originais ou por um filme pronto."
+      "h": "d2b85c8bdb3e",
+      "t": "**Não.** O Kdenlive não abriu nosso projeto de teste XML do Final Cut Pro de nenhuma forma que tentamos. O que você pode trazer são as imagens originais ou um filme pronto."
     },
     "cmp:final-cut-pro:qa[1][2]": {
       "h": "9780e0a22bc9",
@@ -913,8 +913,8 @@
       "t": "O Shotcut consegue abrir um projeto do Final Cut Pro?"
     },
     "cmp:final-cut-pro:qa[2][1]": {
-      "h": "d42ab1386c41",
-      "t": "**Não.** O arquivo XML do Final Cut Pro que testamos não abriu, e o código do Shotcut não tem um importador para projetos do Final Cut Pro. Primeiro, termine os projetos abertos no Final Cut Pro."
+      "h": "311a40c3fe36",
+      "t": "**Não.** O arquivo XML do Final Cut Pro que tentamos não abriu, e o código do Shotcut não tem importador para projetos do Final Cut Pro."
     },
     "cmp:final-cut-pro:qa[2][2]": {
       "h": "4c5aaa3915f7",
@@ -949,8 +949,8 @@
       "t": "Qual editor devo usar para uma entrevista no YouTube?"
     },
     "cmp:final-cut-pro:qa[5][1]": {
-      "h": "b84c03f8e22e",
-      "t": "**Kdenlive para várias câmeras, Shotcut para legendas rápidas.** O Kdenlive pode alternar entre ângulos durante a reprodução, e o Shotcut pode baixar o reconhecimento de fala pelo próprio aplicativo.\n\nNão testamos nenhum dos dois, então experimente uma entrevista sua em um clipe curto antes de escolher."
+      "h": "b1035b524cb9",
+      "t": "**Kdenlive para várias câmeras, Shotcut para legendas rápidas.** O Kdenlive pode trocar de ângulo durante a reprodução, e o Shotcut pode baixar reconhecimento de fala dentro do app.\n\nNão testamos nenhum dos dois."
     },
     "cmp:final-cut-pro:qa[5][2]": {
       "h": "14e080ff588a",
@@ -961,8 +961,8 @@
       "t": "Posso enviar uma edição que dê para alterar de volta a um editor do Final Cut Pro?"
     },
     "cmp:final-cut-pro:qa[6][1]": {
-      "h": "80a968abff41",
-      "t": "**Experimente primeiro juntos em uma cena curta.** O FilmCraft pode exportar FCPXML, mas não abrimos os arquivos dele no Final Cut Pro. Peça ao outro editor para alterar um corte e confira os títulos, o som e a duração em relação ao filme finalizado antes de transferir o projeto inteiro."
+      "h": "bd78fd6290d9",
+      "t": "**Não podemos confirmar.** O FilmCraft pode exportar FCPXML, mas um título havia sumido quando ele reabriu seu próprio arquivo, e não abrimos um deles no Final Cut Pro."
     },
     "cmp:final-cut-pro:qa[6][2]": {
       "h": "acde47d10de8",

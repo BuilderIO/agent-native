@@ -117,8 +117,8 @@
       "t": "Kann ich meine Loom-Videos zu Agent-Native Clips übertragen?"
     },
     "rev:clips:compat.body": {
-      "h": "d77a8b4b1544",
-      "t": "**Bewahren Sie das Originalvideo in Loom auf**, wenn Clips es nur einbetten kann, statt eine MP4-Datei in Ihren Speicher zu kopieren."
+      "h": "600e86d2c324",
+      "t": "**Clips kann ein Loom-Video einbetten, ohne seine MP4-Datei in Ihren Speicher zu kopieren.**"
     },
     "rev:clips:compat.evidence": {
       "h": "f7f318181c2e",
@@ -129,8 +129,8 @@
       "t": "Was Sie übernehmen"
     },
     "rev:clips:compat.table.takeaway": {
-      "h": "8156762732b0",
-      "t": "Prüfen Sie vor dem Löschen in Loom, ob beim Import eines Loom-Links die MP4-Datei in Ihren Speicher kopiert oder nur ein Player eingebettet wurde."
+      "h": "862c3c7cd180",
+      "t": "**Ein importierter Loom-Link bettet möglicherweise nur einen Player ein, ohne die MP4-Datei in Ihren Speicher zu kopieren.**"
     },
     "rev:clips:compat.table.caption": {
       "h": "78a3cd0193e2",
@@ -219,10 +219,6 @@
     "rev:clips:story:comments.b[1].t[0]": {
       "h": "9eddce7efb28",
       "t": "Markierungen auf der Zeitleiste zeigen, wo die Kommentare stehen. Sie können jeden Kommentar als erledigt markieren. Das Hinzufügen von Kommentaren haben wir nicht selbst ausprobiert."
-    },
-    "rev:clips:story:comments.b[2].img[0].alt": {
-      "h": "45fe5ce1736e",
-      "t": "Ein Checkout-Tutorial läuft in Agent-Native Clips. Unter dem Video steht eine Liste mit Kapiteln, daneben sind zwei Kommentare zu sehen."
     },
     "rev:clips:qa[0][0]": {
       "h": "8e912913775e",

@@ -449,8 +449,8 @@
       "t": "A IA do Figma tem um limite de créditos. Só o app para desktop do FigCraft tem a aba Agent para usar sua própria conta de IA, recurso que não testamos."
     },
     "rev:figcraft:note:own-ai": {
-      "h": "149a59b321fc",
-      "t": "O Figma lista modelos de IA e limites de créditos, mas as páginas que verificamos não dizem se você pode conectar sua própria conta de IA. Apenas o app desktop do FigCraft permite conectar a sua, e nós não testamos isso."
+      "h": "8c0781e9bc04",
+      "t": "Você pode conectar um agente externo de IA para editar designs do Figma. Não conseguimos confirmar que você pode usar sua própria conta com a IA integrada do Figma. No FigCraft, apenas o app de desktop permite conectar sua própria conta. Não testamos essa conexão."
     },
     "rev:figcraft:note:own-files": {
       "h": "2292cab23512",

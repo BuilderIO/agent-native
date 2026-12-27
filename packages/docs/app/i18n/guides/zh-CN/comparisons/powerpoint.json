@@ -97,16 +97,16 @@
       "t": "**DeckCraft 可以打开和保存 PowerPoint 文件**，标签页、缩略图和演讲者备注的位置也符合 PowerPoint 用户的习惯。"
     },
     "alt:powerpoint:app:deckcraft.slides[0].alt": {
+      "h": "781b4750a7c8",
+      "t": "DeckCraft 里一张 NASA 幻灯片上选中了一个文本框。"
+    },
+    "alt:powerpoint:app:deckcraft.slides[1].alt": {
       "h": "c0a95797c71f",
       "t": "DeckCraft 打开了一份旅行幻灯片，左侧有缩略图，中间是标题页。"
     },
-    "alt:powerpoint:app:deckcraft.slides[1].alt": {
+    "alt:powerpoint:app:deckcraft.slides[2].alt": {
       "h": "4ffa4094d973",
       "t": "DeckCraft 里的 NASA 封面幻灯片。"
-    },
-    "alt:powerpoint:app:deckcraft.slides[2].alt": {
-      "h": "781b4750a7c8",
-      "t": "DeckCraft 里一张 NASA 幻灯片上选中了一个文本框。"
     },
     "alt:powerpoint:app:deckcraft.slides[3].alt": {
       "h": "f443db4604c4",

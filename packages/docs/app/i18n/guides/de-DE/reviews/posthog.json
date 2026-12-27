@@ -129,8 +129,8 @@
       "t": "Kann PostHog zeigen, an welcher Stelle Besucher abspringen?"
     },
     "rev:posthog:story:funnels.body": {
-      "h": "98998e3d4b8a",
-      "t": "**Ja, und Sie können vom Abbruch direkt zu einer Aufzeichnung des Geschehens wechseln.** PostHog verknüpft einen Trichter, zum Beispiel Produktansicht, Warenkorb und Checkout, mit Sitzungsaufzeichnungen der Personen, die abgebrochen haben. In PostHogs eigenem Diagramm von der Homepage zur Registrierung (Beispieldaten) sahen 403 Personen die Homepage, 42 erreichten die Registrierungsseite und 21 meldeten sich an, sodass der größte Abbruch sichtbar ist, bevor jemand eine Aufzeichnung öffnet.\n\nSo muss ein Entwickler nicht raten, welche Seite er sich ansehen sollte.\n\n**Rechnen Sie anfangs nicht damit, dass Ihre Zahlen mit denen von Amplitude übereinstimmen.** PostHog berücksichtigt keine Schritte, die nach dem Enddatum des Diagramms abgeschlossen wurden, sodass eine Registrierung am Freitag, die am Samstag zum Abschluss führt, aus einem Diagramm mit Ende am Freitag herausfällt. Prüfen Sie den Zeitraum, bevor jemand einen Rückgang bei den Registrierungen meldet."
+      "h": "207b03d407a3",
+      "t": "**Ja, und Sie können vom Absprung zu einer Aufzeichnung des Geschehenen gelangen.** PostHog verknüpft einen Funnel, etwa Produktansicht zu Warenkorb zu Checkout, mit Sitzungsaufzeichnungen der Personen, die gegangen sind. In PostHogs eigenem Diagramm von der Homepage zur Registrierung (Beispieldaten) sahen 403 Personen die Homepage, 42 erreichten die Registrierungsseite und 21 registrierten sich, sodass der größte Absprung sichtbar ist, bevor jemand eine Aufzeichnung öffnet.\n\nDas erspart einem Engineer das Raten, auf welcher Seite er schauen muss.\n\n**Erwarten Sie anfangs nicht, dass Ihre Zahlen mit denen von Amplitude übereinstimmen.** PostHog ignoriert Schritte, die nach dem Enddatum des Diagramms abgeschlossen wurden, sodass eine Registrierung am Freitag, die am Samstag konvertiert, aus einem Diagramm herausfällt, das am Freitag endet."
     },
     "rev:posthog:story:funnels.img[0].alt": {
       "h": "560c111a679d",
@@ -161,8 +161,8 @@
       "t": "Preisseite"
     },
     "rev:posthog:story:experiments.b[1].t[2]": {
-      "h": "e0dc1e4a840e",
-      "t": " bietet das Ergebnisdiagramm nur in Growth und Enterprise. Prüfen Sie vor dem Wechsel eines Tests, welche Ergebnisse Sie sehen können."
+      "h": "707683ce82d8",
+      "t": " bietet das Ergebnisdiagramm nur in Growth und Enterprise an."
     },
     "rev:posthog:story:experiments.b[2].t[0]": {
       "h": "a42be145a714",
@@ -205,8 +205,8 @@
       "t": "Ist PostHog günstiger als Amplitude?"
     },
     "rev:posthog:qa[1][1]": {
-      "h": "fa064d28e0b4",
-      "t": "**Prüfen Sie, wie viele Ereignisse einer Person zugeordnet sind.** Bei 5 Millionen Ereignissen pro Monat ergeben sich nach den veröffentlichten Preisen von PostHog etwa $153, wenn alle anonym sind, oder $560, wenn alle identifiziert sind. Serverereignisse gelten standardmäßig als identifiziert.\n\nAmplitude nennt für dasselbe Volumen $281 pro Monat oder bei jährlicher Abrechnung $225 pro Monat."
+      "h": "2468dd240d10",
+      "t": "**Identifizierte Ereignisse kosten mehr als anonyme.** Bei 5 Millionen Ereignissen pro Monat ergeben die veröffentlichten Tarife von PostHog etwa $153, wenn alle anonym sind, oder $560, wenn alle identifiziert sind. Serverereignisse zählen standardmäßig als identifiziert.\n\nAmplitude führt $281 pro Monat für dasselbe Volumen auf, oder $225 pro Monat bei jährlicher Abrechnung."
     },
     "rev:posthog:qa[1][2]": {
       "h": "3c4c5396b77a",
@@ -461,8 +461,8 @@
       "t": "Amplitude und PostHog bieten Feature-Flags auch in ihren kostenlosen Tarifen."
     },
     "rev:posthog:note:replay-masking": {
-      "h": "7f5511f36779",
-      "t": "Prüfen Sie Text und Formularfelder getrennt, bevor Sie ein Formular aufzeichnen. PostHog und Amplitude maskieren standardmäßig, was Personen in Formulare eingeben. Anderer Text auf der Seite kann weiterhin sichtbar sein."
+      "h": "c2eb4e240fc5",
+      "t": "**Formularfelder werden standardmäßig maskiert; anderer Seitentext kann sichtbar sein.** Sowohl PostHog als auch Amplitude maskieren standardmäßig, was Personen in Formulare eingeben, während anderer Text auf der Seite weiterhin erscheinen kann."
     },
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",
@@ -515,6 +515,14 @@
     "rev:posthog:slides[0].caption": {
       "h": "3507fcad4a93",
       "t": "Dashboard mit Kennzahlen (Beispieldaten)."
+    },
+    "rev:posthog:win.alt": {
+      "h": "6f508b5e3d25",
+      "t": "Das HogFlix-Dokumentations-Dashboard von PostHog mit aktiven Zuschauern, Zuschauentrends und einem Funnel für die kostenlose Testversion (Beispieldaten)"
+    },
+    "rev:posthog:win.caption": {
+      "h": "144ef691967f",
+      "t": "Das Dokumentations-Dashboard von PostHog (Beispieldaten)."
     }
   }
 }

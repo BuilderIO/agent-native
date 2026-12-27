@@ -248,10 +248,6 @@
       "h": "aa62c1d75920",
       "t": "**移动流程图中的步骤时，无需重新连接箭头。** 如果团队还需要在白板上跟进由此产生的任务，Miro 会更合适。"
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 中的发布计划。将“构建”方框拖到右侧再拖回来，箭头始终与方框相连。"
-    },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
       "t": "应该在哪里保存一组图？"
@@ -559,6 +555,10 @@
     "hl:excalidraw[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
+      "h": "b3c6bdc555c6",
+      "t": "将 Triage 方框向上拖动后，Excalidraw 中的三步缺陷分诊流程图，从 File report 和到 Ship fix 的箭头仍保持连接"
     }
   }
 }

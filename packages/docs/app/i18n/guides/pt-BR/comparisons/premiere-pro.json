@@ -69,8 +69,8 @@
       "t": "**Você continua pagando entre trabalhos.** O plano individual da Adobe nos EUA custa $22.99 por mês, com compromisso anual e cobrança mensal."
     },
     "alt:premiere-pro:orig.rev.bad[1]": {
-      "h": "32dac2cfb9a6",
-      "t": "**Até as exportações do próprio Premiere perdem trabalho.** Ajustes de cor podem sumir dos seus arquivos OpenTimelineIO e AAF, então guarde o projeto original."
+      "h": "38f88cf327a3",
+      "t": "**Até as exportações do próprio Premiere perdem trabalho.** Ajustes de cor desapareceram quando o Premiere reabriu seus próprios arquivos OpenTimelineIO e AAF."
     },
     "alt:premiere-pro:orig.rev.q[0].text": {
       "h": "7e895d32b4ab",
@@ -113,8 +113,8 @@
       "t": "Posso enviar uma edição para alguém que não tem o Premiere?"
     },
     "alt:premiere-pro:orig.rev.qa[0].a": {
-      "h": "8c3d461caab5",
-      "t": "**Sim, como Final Cut Pro XML, AAF ou OpenTimelineIO.** Pergunte qual formato o outro editor aceita e envie também a mídia e um vídeo de referência."
+      "h": "2b1349fa238c",
+      "t": "**Sim, como Final Cut Pro XML, AAF ou OpenTimelineIO.** Ajustes de cor desapareceram quando o Premiere reabriu seus próprios arquivos AAF e OpenTimelineIO."
     },
     "alt:premiere-pro:orig.rev.qa[0].sources[0]": {
       "h": "b141594ec515",
@@ -213,8 +213,8 @@
       "t": "Posso manter meus títulos ao enviar uma edição do Kdenlive para o FilmCraft?"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[0].a": {
-      "h": "1aaad0a88c89",
-      "t": "**Planeje reconstruí-las.** Os cortes e a música podem chegar sem os títulos, então envie também um filme pronto."
+      "h": "4b32c3da76c8",
+      "t": "**Não no filme que tentamos.** O FilmCraft manteve os cortes e a música da nossa exportação do Kdenlive, mas os títulos estavam faltando."
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[0].sources[0]": {
       "h": "81deb1a70197",
@@ -305,8 +305,8 @@
       "t": "**Ainda não há legendas automáticas.** O FilmCraft não consegue converter fala em texto. A transcrição automática só está disponível em versões de teste posteriores."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[2]": {
-      "h": "04a52f875d88",
-      "t": "**Efeitos que dependem de plug-ins não são preservados.** O FilmCraft não carrega plug-ins VST3, Audio Units ou OpenFX, então salve uma cópia pronta de cada cena que dependa de um deles."
+      "h": "3f6424d4aa97",
+      "t": "**Efeitos que dependem de plug-ins ficam para trás.** O FilmCraft não consegue carregar plug-ins VST3, Audio Units ou OpenFX."
     },
     "alt:premiere-pro:app:filmcraft.rev.q[0].text": {
       "h": "59e0fe01512f",
@@ -489,16 +489,16 @@
       "t": "Seus projetos do Premiere vão abrir?"
     },
     "alt:premiere-pro:compat.body": {
-      "h": "2ec94d1b7dc5",
-      "t": "**Nenhum dos editores gratuitos aqui pode assumir uma edição do Premiere em andamento.** O Kdenlive e o FilmCraft levam você parte do caminho com uma linha do tempo exportada, e o Shotcut começa de um filme pronto.\n\nGuarde também um filme pronto de tudo que sair do FilmCraft. Títulos podem sumir dos seus arquivos XML e AAF, e o AAF também pode descartar mudanças de velocidade, zooms e cor."
+      "h": "0122f440604d",
+      "t": "**Nenhum dos editores gratuitos aqui pode assumir uma edição do Premiere em andamento.** O Kdenlive e o FilmCraft levam você parte do caminho com uma linha do tempo exportada, e o Shotcut parte de um filme pronto.\n\n**As próprias exportações do FilmCraft também podem perder trabalho.** Um título sumiu quando ele salvou uma edição como XML ou AAF e a reabriu, e o AAF também perdeu a alteração de velocidade, zoom e ajustes de cor."
     },
     "alt:premiere-pro:compat.evidence": {
       "h": "9dea34fb3229",
       "t": "Formatos que o FilmCraft consegue abrir"
     },
     "alt:premiere-pro:compat.table.takeaway": {
-      "h": "c05099ccf46d",
-      "t": "Salve a mídia original e um vídeo de referência antes de transferir uma edição inacabada."
+      "h": "941acb230314",
+      "t": "**Nenhum dos três abriu nossos projetos do Premiere.** Nenhuma linha do tempo exportada chegou intacta também."
     },
     "alt:premiere-pro:compat.table.col[0]": {
       "h": "3b102762240a",
@@ -521,8 +521,8 @@
       "t": "0 de 12 intactas"
     },
     "alt:premiere-pro:compat.table.row[0].c[2]": {
-      "h": "318a6f52b3ca",
-      "t": "Espere reparos. **Um título ou fade pode sumir**, e as cenas podem acabar no tamanho errado, às vezes só quando a edição volta ao Premiere."
+      "h": "0925a49a8f56",
+      "t": "Nove dos nossos abriram com **um título faltando, um fade faltando** ou uma imagem no tamanho ou lugar errado. Os outros três voltaram ao Premiere com tomadas menores."
     },
     "alt:premiere-pro:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
@@ -533,8 +533,8 @@
       "t": "0 de 12 intactas"
     },
     "alt:premiere-pro:compat.table.row[1].c[2]": {
-      "h": "fada77b0a733",
-      "t": "Os cortes chegam, mas **todas as cenas faltavam** no nosso caso. Planeje substituí-las à mão."
+      "h": "37eccdabcb4a",
+      "t": "Os cortes chegaram, mas **todas as tomadas estavam faltando** em todas as 12 linhas do tempo que exportamos do Premiere."
     },
     "alt:premiere-pro:compat.table.row[2].c[0]": {
       "h": "4beec00edd4a",
@@ -545,8 +545,8 @@
       "t": "Não abriu como edição no Linux"
     },
     "alt:premiere-pro:compat.table.row[2].c[2]": {
-      "h": "e41c9104a5cb",
-      "t": "Você pode cortar um vídeo finalizado. Para alterar cenas individuais, planeje refazer a edição."
+      "h": "8120f48c42e0",
+      "t": "Você pode cortar um filme pronto, mas alterar tomadas individuais significa reconstruir a edição."
     },
     "alt:premiere-pro:cred[0].text": {
       "h": "4af16dbcf78f",
@@ -617,8 +617,8 @@
       "t": "O título e o tema cabem juntos na tela do celular?"
     },
     "orig:premiere-pro:st:filmcraft-vertical.body": {
-      "h": "91355b06c92b",
-      "t": "**Preencher um quadro vertical com uma cena ampla corta cerca de dois terços da largura.** No FilmCraft, o espaço de trabalho Vertical mostra se o título ainda cabe. Os criadores dizem que o reenquadramento automático é aproximado, então confira se o tema permanece visível do início ao fim."
+      "h": "07fa547fb770",
+      "t": "**Preencher um quadro vertical com uma tomada panorâmica corta cerca de dois terços da largura dela.** No FilmCraft, o espaço de trabalho Vertical mostra se o título ainda cabe. Os criadores chamam o reenquadramento automático de aproximado."
     },
     "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
       "h": "f67b3716fdb5",
@@ -637,8 +637,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "cmp:premiere-pro:takeaway": {
-      "h": "a21d223f496a",
-      "t": "**Mantenha o Premiere Pro se um cliente espera receber de volta um projeto editável** ou se você ainda revisa elementos gráficos no After Effects. Se decidir sair, faça a mudança entre projetos, não no meio das revisões de um cliente.\n\n**Escolha o Kdenlive para uma entrevista ou um documentário novo que você vai concluir por conta própria.** Você pode ajustar as cores com as rodas e os instrumentos de medição lado a lado, mas reserve um tempo para configurar o reconhecimento de fala.\n\n**Experimente o FilmCraft se você conhece o layout do Premiere e faz vídeos curtos.** Confira uma exportação completa com seus próprios vídeos antes de confiar nele com um prazo.\n\n**Escolha o Shotcut para fazer uma edição simples com vídeos variados.** Planeje entregar um vídeo finalizado, porque a lista de edições dele é simples demais para passar o trabalho adiante."
+      "h": "73b5f1245e2e",
+      "t": "**Mantenha o Premiere Pro se um cliente espera receber um projeto editável de volta**, ou se você ainda revisa gráficos no After Effects. Uma edição em andamento não passará intacta.\n\n**Escolha o Kdenlive para uma nova entrevista ou documentário que você finalizará por conta própria.** Você pode ajustar cor com as rodas de cor e os escopos lado a lado, mas o reconhecimento de fala exige configuração extra.\n\n**Experimente o FilmCraft se você conhece o layout do Premiere e faz vídeos curtos.** Seus criadores ainda o chamam de alpha, e uma das nossas exportações 4K parou sem deixar arquivo.\n\n**Escolha o Shotcut para um corte direto a partir de imagens misturadas.** Sua lista de edição é fina demais para entregar a outra pessoa, então outras pessoas recebem de você um vídeo pronto."
     },
     "cmp:premiere-pro:method": {
       "h": "072b8425b53b",
@@ -657,8 +657,8 @@
       "t": "A Object Mask do Premiere contornou uma pessoa em um quadro. Não testamos o rastreamento ao longo da cena. A ferramenta do Kdenlive precisa do Python e de um download separado. O FilmCraft não tem essa ferramenta. Não encontramos no Shotcut um filtro para recorte automático."
     },
     "cmp:premiere-pro:row:steady.note": {
-      "h": "9d2cf8b90f22",
-      "t": "O estabilizador do FilmCraft só corrige em duas dimensões. Teste-o com suas próprias filmagens feitas à mão antes de confiar nele."
+      "h": "2002347433a4",
+      "t": "O estabilizador do FilmCraft só corrige em duas dimensões. Não o testamos com imagens de câmera na mão."
     },
     "cmp:premiere-pro:row:loudness.note": {
       "h": "59b573b2c034",
@@ -841,8 +841,8 @@
       "t": "O que devo salvar antes de cancelar o Premiere?"
     },
     "cmp:premiere-pro:qa[1][1]": {
-      "h": "af1baf4c10a8",
-      "t": "**Guarde o projeto, a mídia original e os arquivos de legenda.** Exporte cada sequência que talvez precise revisar e renderize um vídeo final para usar como referência. Abra a sequência exportada no novo editor enquanto ainda puder voltar ao Premiere."
+      "h": "74ce4217d5aa",
+      "t": "**Mantenha o projeto, a mídia original e os arquivos de legendas.** Exporte cada sequência que você pode revisar, depois renderize um vídeo pronto como referência."
     },
     "cmp:premiere-pro:qa[1][2]": {
       "h": "fc3f5d54e2ba",
@@ -853,8 +853,8 @@
       "t": "Como posso saber se minha edição foi preservada na migração?"
     },
     "cmp:premiere-pro:qa[2][1]": {
-      "h": "4e7e9d90673c",
-      "t": "**Compare a nova linha do tempo com o vídeo de referência em cada corte.** Confira os títulos, as transições, as cores, as mudanças de velocidade e os níveis da música. Se um cliente precisar editar o projeto, peça que abra uma cópia antes de você trocar de editor."
+      "h": "e7c5560e6302",
+      "t": "**Títulos, fades e tamanho de imagem foram o que quebrou nos nossos.** Nove de 12 linhas do tempo pareceram erradas assim que o Kdenlive as abriu, e o FilmCraft não encontrou os clipes em nenhuma delas."
     },
     "cmp:premiere-pro:qa[2][2]": {
       "h": "f45c18b9eaf6",
@@ -883,14 +883,6 @@
     "cmp:premiere-pro:qa[4][2]": {
       "h": "7c261a6d3ed5",
       "t": "Configurações de reconhecimento de fala do Shotcut"
-    },
-    "gr:alternatives/premiere-pro:Premiere Pro:Performance.s": {
-      "h": "83a8b7a185cb",
-      "t": "O Premiere Pro 27.0.1 não iniciava depois que negamos acesso às pastas Documents, Desktop e Downloads. Em um teste anterior, cronometramos apenas duas etapas pequenas, e uma nota exige três tarefas compartilhadas."
-    },
-    "gr:alternatives/premiere-pro:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sem nota"
     },
     "alt:premiere-pro:app:kdenlive.slides[0].clip.alt": {
       "h": "ec97d2b47e80",

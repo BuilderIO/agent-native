@@ -65,8 +65,8 @@
       "t": "Kann ich eine andere App testen und trotzdem zurückkehren?"
     },
     "alt:apple-notes:orig.rev.qa[0].a": {
-      "h": "4cc563b83bad",
-      "t": "**Behalten Sie die Originale, während Sie eine andere App ausprobieren.** Apple Notes auf dem Mac kann einen Ordner mit Markdown-Dateien samt Unterordnern importieren. Prüfen Sie daher, ob alles angekommen ist, bevor Sie Kopien löschen."
+      "h": "ccba376d2f5e",
+      "t": "**Ja: Ein Ordnerimport bringt seine Unterordner mit zurück.** Apple Notes auf einem Mac importiert einen Ordner mit Markdown-Dateien samt Unterordnern, sodass deine Originale bleiben, während du eine andere App ausprobierst."
     },
     "alt:apple-notes:orig.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -109,8 +109,8 @@
       "t": "Kann ich meine Apple Notes nach AFFiNE bringen?"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "828a8eabd8cb",
-      "t": "**Lassen Sie die Originale in Apple Notes.** Auf einem Mac können Sie Notizen einzeln als Markdown speichern, aber bei keiner unserer Notizen funktionierte der Austausch in beide Richtungen ohne Verluste.\n\nIn einem Fall erstellte AFFiNE überhaupt kein Dokument. Probieren Sie es erst mit ein paar Notizen aus, bevor Sie weitere übertragen."
+      "h": "f5189992bf28",
+      "t": "**Keine unserer Notizen kam in beide Richtungen intakt an.** Du kannst Notizen auf einem Mac einzeln als Markdown speichern.\n\nIn einem Fall hat AFFiNE gar kein Dokument erstellt."
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -265,8 +265,8 @@
       "t": "Können Sie Ihre Apple Notes mitnehmen?"
     },
     "alt:apple-notes:compat.body": {
-      "h": "fe2038677666",
-      "t": "**Behalten Sie Ihre Originale in Apple Notes.** Vergleichen Sie Text, Listen und Bilder in einer oder zwei Kopien, bevor Sie den Rest verschieben."
+      "h": "da89ac314d3c",
+      "t": "**Unsere verschobenen Kopien verloren Text, Listen oder Bilder.** Die Originale in Apple Notes bleiben, wie sie sind."
     },
     "alt:apple-notes:compat.evidence": {
       "h": "5153565476aa",

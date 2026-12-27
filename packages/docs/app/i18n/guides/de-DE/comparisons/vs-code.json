@@ -992,14 +992,6 @@
       "h": "c243f4e31c79",
       "t": "Zusammenarbeit in Zed"
     },
-    "gr:alternatives/vs-code:Cursor:Compatibility.s": {
-      "h": "96f33e0ca916",
-      "t": "Als wir Cursor ohne Konto öffneten, sahen wir nur den Anmeldebildschirm. Wir konnten nicht prüfen, ob unsere Änderung in den 10 Projekten gespeichert wurde."
-    },
-    "gr:alternatives/vs-code:Cursor:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "gr:alternatives/vs-code:Cursor:Development.s": {
       "h": "baf003860a22",
       "t": "Wir haben Desktop-Versionen in sieben Monaten bestätigt, darunter das Januar-Update mit Subagents. Die anderen fünf Monate konnten wir nicht bestätigen."

@@ -357,8 +357,8 @@
       "t": "**Ningún editor abrió nuestros proyectos de Pixelmator.** Una copia en PSD puede conservar el aspecto de un diseño y perder a la vez las capas editables."
     },
     "alt:pixelmator:compat.table.caption": {
-      "h": "044cec100012",
-      "t": "Las cifras de PSD abarcan plantillas de Photoshop. No hemos probado a editar un PSD en Pixelmator Pro ni a devolver uno a Photoshop."
+      "h": "cae51daaf30f",
+      "t": "Los recuentos de PSD cubren plantillas de Photoshop. Pixelmator Pro conservó el texto, la máscara y el ajuste Curves por separado cuando abrimos un póster. No lo editamos ni lo devolvimos a Photoshop."
     },
     "alt:pixelmator:compat.table.col[0]": {
       "h": "9648839c01d7",
@@ -721,8 +721,8 @@
       "t": "¿Y si edito sobre todo fotos RAW?"
     },
     "cmp:pixelmator:qa[4][1]": {
-      "h": "1ed390308f75",
-      "t": "**Prueba la app para Mac de LightCraft.** Es una app gratuita para organizar y editar fotos, mientras que los editores de aquí están pensados para imágenes individuales.\n\nEn la edición web de LightCraft, se bloquearon 6 de 8 lotes con una foto RAW de 42 megapíxeles, además de todas las exportaciones de 45 megapíxeles o más."
+      "h": "ba8aaacb1c5c",
+      "t": "**La aplicación gratuita para Mac de LightCraft puede ordenar y editar toda una colección de fotos.** Los editores de aquí se centran en una imagen cada vez.\n\nEn la aplicación web de LightCraft, 6 de 8 lotes con una foto RAW de 42 megapíxeles se bloquearon. Las cuatro exportaciones individuales de 45 a 60 megapíxeles también se bloquearon."
     },
     "cmp:pixelmator:qa[4][2]": {
       "h": "ee8612879576",

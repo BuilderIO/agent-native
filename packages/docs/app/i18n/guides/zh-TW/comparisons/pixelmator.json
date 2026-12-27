@@ -357,8 +357,8 @@
       "t": "**兩款編輯器都無法開啟我們的 Pixelmator 專案。** PSD 複本可以保留設計的外觀，卻會遺失可編輯圖層。"
     },
     "alt:pixelmator:compat.table.caption": {
-      "h": "044cec100012",
-      "t": "PSD 計數涵蓋 Photoshop 範本。我們尚未測試在 Pixelmator Pro 中編輯 PSD，或將 PSD 寄回 Photoshop。"
+      "h": "cae51daaf30f",
+      "t": "PSD 計數涵蓋 Photoshop 範本。我們開啟一張海報時，Pixelmator Pro 保留了文字、遮罩與 Curves 調整的獨立性。我們沒有編輯它，也沒有將它送回 Photoshop。"
     },
     "alt:pixelmator:compat.table.col[0]": {
       "h": "9648839c01d7",
@@ -721,8 +721,8 @@
       "t": "如果我主要編輯 RAW 照片呢？"
     },
     "cmp:pixelmator:qa[4][1]": {
-      "h": "1ed390308f75",
-      "t": "**不妨改用 LightCraft 的 Mac 應用程式。**它是免費的整理與編輯照片應用程式，而這裡介紹的編輯器都是為單張圖片設計的。\n\n在 LightCraft 的網頁版中，我們用 42 百萬像素 RAW 照片測試了 8 批次，其中 6 批次當機；所有 45 百萬像素以上的匯出也都失敗。"
+      "h": "ba8aaacb1c5c",
+      "t": "**LightCraft 的免費 Mac 應用程式可以整理並編輯整個照片集合。** 這裡的編輯器一次專注於一張圖片。\n\n在 LightCraft 網頁應用程式中，8 批含 42 百萬像素 RAW 照片的批次中有 6 批當機。45 至 60 百萬像素的四次個別匯出也全都當機了。"
     },
     "cmp:pixelmator:qa[4][2]": {
       "h": "ee8612879576",

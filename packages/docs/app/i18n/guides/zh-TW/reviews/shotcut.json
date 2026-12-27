@@ -41,8 +41,8 @@
       "t": "**就功能來看，Shotcut 已涵蓋簡單剪輯所需的大部分項目：**字幕、色輪、穩定晃動的畫面、動畫縮放和響度計。\n\n**進行較大型的專案時，就會發現它的不足。**它沒有多機剪輯功能，沒有綠幕就無法去除人物背景，目前也沒有色彩曲線。"
     },
     "rev:shotcut:takeaway": {
-      "h": "6f628593acd4",
-      "t": "**如果您會從頭到尾自行製作影片，Shotcut 很適合您。**它適合製作教學影片、對著鏡頭說話的影片、學校專案和家庭影片。\n\n先用它完成一部短片，檢查整個匯出檔，再取消其他服務。\n\n**如果其他人會傳專案給您、您會用多台攝影機拍攝，或標題和圖形是用 After Effects 製作的，請繼續使用 Premiere Pro。**\n\n**如果您仰賴 Final Cut Pro 的磁性時間軸、多機剪輯功能或素材搜尋功能，請繼續使用它。**"
+      "h": "ba9e5ec25420",
+      "t": "**如果你從頭到尾自己做影片，就選 Shotcut。**它很適合教程、對鏡頭說話的影片、學校專案和家庭影片。\n\n**如果其他人寄給你專案，就留在 Premiere Pro**，如果你用多台攝影機拍攝，或標題和圖形來自 After Effects。\n\n**如果你仰賴它的磁性時間軸，就留在 Final Cut Pro**，還有它的多機位剪輯或片段搜尋。"
     },
     "rev:shotcut:feedback": {
       "h": "ea11937c59c3",
@@ -69,12 +69,12 @@
       "t": "**它可以在有人聲時降低音樂音量。**另一個工具會為每條音軌建議音量。我們都還沒試過。"
     },
     "rev:shotcut:v.bad[0]": {
-      "h": "c10ac176a6be",
-      "t": "**您的 Premiere Pro 專案無法開啟。**我們也找不到匯入 Premiere 可編輯時間軸的方法。轉換前，請先完成在 Premiere 中已經開始的工作。"
+      "h": "7570191ac221",
+      "t": "**你的 Premiere Pro 專案打不開。**我們也找不到從 Premiere 匯入可編輯時間軸的方法。"
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "b05f193de06f",
-      "t": "**結束前請先關閉專案。** 我們每次在專案開啟時結束，Shotcut 都會當機，不過已儲存的作品完整無缺。其他人回報的問題從頻繁凍結到完全沒有問題都有，所以請勤加儲存。"
+      "h": "d04e4ebbcf7e",
+      "t": "**結束前先關閉專案。**我們在專案開著時結束，Shotcut 14 次全都當機，雖然已儲存的工作完好無損；先關閉專案再結束的 11 次嘗試則從未當機。其他人回報的情況從頻繁凍結到完全沒問題都有。"
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -169,8 +169,8 @@
       "t": "我可以把 Premiere Pro 專案帶過來嗎？"
     },
     "rev:shotcut:compat.body": {
-      "h": "8786a2198457",
-      "t": "**請把所有檔案放在同一個資料夾中。**Shotcut 專案只會指向您的片段，不會包含片段本身，因此單獨移動專案會把影片素材留在原處。"
+      "h": "e28078bf4b1c",
+      "t": "**Shotcut 專案不包含你的片段。**它只指向你的片段，所以只搬專案會把它們留在原地。"
     },
     "rev:shotcut:compat.evidence": {
       "h": "4c5aaa3915f7",
@@ -181,8 +181,8 @@
       "t": "您帶過來的內容"
     },
     "rev:shotcut:compat.table.takeaway": {
-      "h": "78c62b0a1408",
-      "t": "離開 Premiere 前，請為每個專案匯出高畫質影片，並將原始素材留在旁邊。"
+      "h": "4d0fe2c2592b",
+      "t": "**你的片段和完成影片能跟你走，但編輯成果不行。**我們試過的專案和時間軸，沒有一個能以編輯形式開啟。"
     },
     "rev:shotcut:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,24 +197,24 @@
       "t": "Linux 不支援"
     },
     "rev:shotcut:compat.table.row[0].c[1]": {
-      "h": "e10366f1afff",
-      "t": "Shotcut 無法匯入它們。搬移之前，請先完成已開始的專案。"
+      "h": "e833d8d96bd6",
+      "t": "Shotcut 無法匯入它們，我們試過的三個範例專案沒有一個能開啟。"
     },
     "rev:shotcut:compat.table.row[1].c[0]": {
       "h": "e348a0880736",
       "t": "沒有一個能以可編輯專案的形式開啟"
     },
     "rev:shotcut:compat.table.row[1].c[1]": {
-      "h": "6775c13f553c",
-      "t": "你的剪輯無法帶過去。EDL 和 OpenTimelineIO 匯入功能正在規劃中。目前**請預期只能帶走影片素材和完成品影片**。"
+      "h": "3f3d49b030de",
+      "t": "我們每一種各試了一個，沒有一個能以編輯形式開啟。EDL 和 OpenTimelineIO 匯入還在計畫中，所以目前**只有片段和完成影片能帶過去**。"
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
       "h": "9f47a18ae11e",
       "t": "開發者提到的限制"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
-      "h": "fbfdcbd49623",
-      "t": "Premiere 應該可以讀取，但有一些限制。它只涵蓋一條影片軌道，而且**通常不會保留標題、效果、色彩和速度變更**。我們還沒在 Premiere 中試過，因此請對照參考影片確認。"
+      "h": "dc7132f6f40c",
+      "t": "Premiere 應該能讀取它，但有限制。它涵蓋一條影片軌道，而且**通常會漏掉標題、特效、顏色和速度變化**。我們尚未在 Premiere 中試過。"
     },
     "rev:shotcut:story:sound.heading": {
       "h": "b1e3c282c9d2",
@@ -289,20 +289,20 @@
       "t": "Shotcut 能放心用來剪輯長片嗎？"
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[0].t[0]": {
-      "h": "eefa69b45b37",
-      "t": "**先試做一個短專案。**我們沒有在 Shotcut 中手動剪輯完整影片，有位評測者回報，播放加了文字或效果的片段時會卡頓。"
+      "h": "2e5af58b088d",
+      "t": "**我們無法為長專案背書。**我們尚未在 Shotcut 中手動剪完一整部影片，一位評論者回報，播放帶有文字或特效的片段時會卡頓。"
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[1].t[0]": {
-      "h": "d3b959f279da",
-      "t": "**請常常儲存，並在設定中將 Backup 改為 Hourly。**Shotcut 大約一天才會保留一次舊版本，而且只有在您儲存時才會保留。"
+      "h": "c46b45152b08",
+      "t": "**在設定中將 Backup 改為 Hourly。**Shotcut 預設只在儲存時約每天保留一份舊副本。"
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[2].t[0]": {
       "h": "8d5bfe49bc94",
       "t": "它也會在您工作時保留復原檔，並在當機後重新開啟專案時提供該檔案。我們沒有測試它能否復原長篇剪輯。"
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[3].t[0]": {
-      "h": "986ec0077916",
-      "t": "**結束前請先關閉專案**，因為我們每次在專案開啟時結束 Shotcut 都會遇到當機。已儲存的工作內容都完好無缺，但也請另外保留一份專案和素材的副本。"
+      "h": "9c5693267867",
+      "t": "**結束前先關閉專案**，因為我們每次在專案開著時結束，Shotcut 都會當機。我們已儲存的工作完好無損。"
     },
     "rev:shotcut:story:vertical.heading": {
       "h": "bcf23f08bd5a",
@@ -329,8 +329,8 @@
       "t": "**您的橫向版本會保持原樣。**關閉 Reframe 後，也可以匯出橫向版本。"
     },
     "rev:shotcut:story:vertical.b[3].t[0]": {
-      "h": "dbe196bdf771",
-      "t": "**Shotcut 不會自動幫您找出主體。**請自行檢查每個鏡頭，或讓畫面跟著您追蹤的物件移動。整部影片的畫面大小都會維持一致。"
+      "h": "9d26bcea6e15",
+      "t": "**Shotcut 不會幫你找到主體。**你要自己放置畫框，或讓它跟隨你已追蹤的物件。整個影片中畫框大小保持不變。"
     },
     "rev:shotcut:story:vertical.b[4].t[0]": {
       "h": "6a4d987dd21e",
@@ -445,8 +445,8 @@
       "t": "Shotcut 能自動新增字幕嗎？"
     },
     "rev:shotcut:qa[0][1]": {
-      "h": "4489dde43000",
-      "t": "**可以。**在時間軸上開啟 Subtitles，然後選擇 Speech to Text；您也可以在那裡取得所需的語音模型。我們還沒試過這項功能。\n\n匯出前請檢查文字和時間設定。您也可以匯入已有的字幕檔。"
+      "h": "6f27aee8beec",
+      "t": "**是的。**在時間軸上開啟 Subtitles，並選擇 Speech to Text，在那裡你也能取得所需的語音模型。我們尚未試過。\n\n你也可以匯入你已有的字幕檔案。"
     },
     "rev:shotcut:qa[0][2]": {
       "h": "c119e77abbfc",
@@ -493,8 +493,8 @@
       "t": "Shotcut 適合取代 Final Cut Pro 嗎？"
     },
     "rev:shotcut:qa[4][1]": {
-      "h": "d16583e7a6cb",
-      "t": "**如果是簡單影片，可以**，而且它也能在 Windows 和 Linux 上執行。您會失去磁性時間軸、多機剪輯、依影片內容搜尋素材，以及在沒有綠幕的情況下去除人物背景等功能。\n\nFinal Cut Pro 也能自動將橫向鏡頭重新調整為適合手機的畫面。在我們的 Mac 上，Shotcut 的匯出時間約為 Final Cut Pro 的四倍。\n\n我們試過的一個 Final Cut Pro XML 檔案無法以剪輯形式開啟，因此請保留原始專案。"
+      "h": "73a9dd1fd3b0",
+      "t": "**簡單影片可以**，而且它也能在 Windows 和 Linux 上執行。你會失去磁性時間軸、多機位剪輯、依內容搜尋片段，以及不用綠幕就能切出人物。\n\nFinal Cut Pro 也能自行將寬鏡頭重新構圖給手機用。一部五分鐘的影片在我們的 Mac 上用 Shotcut 匯出約花了四倍時間。\n\n我們試過的那一個 Final Cut Pro XML 檔案沒有以編輯形式開啟。"
     },
     "rev:shotcut:qa[4][2]": {
       "h": "c22c6c95fb7f",
@@ -619,14 +619,6 @@
     "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
-    },
-    "gr:reviews/shotcut:Premiere Pro:Performance.s": {
-      "h": "83a8b7a185cb",
-      "t": "在我們拒絕 Premiere Pro 27.0.1 存取「文件」、「桌面」與「下載」資料夾後，它便無法啟動。在較早的測試中我們只計時了兩個小步驟，而評等需要三項共同作業。"
-    },
-    "gr:reviews/shotcut:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評等"
     },
     "gr:reviews/shotcut:Shotcut:Performance.s": {
       "h": "cb8df975949b",

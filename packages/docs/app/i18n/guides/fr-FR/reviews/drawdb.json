@@ -229,8 +229,8 @@
       "t": "**Les importations SQL peuvent supprimer des vues sans avertissement.** Les tables peuvent arriver alors que la vue, une requête enregistrée, est manquante (comme avec notre fichier PostgreSQL ; un utilisateur SQLite a signalé le même problème)."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
-      "h": "71411677e724",
-      "t": "Une personne a signalé des erreurs MySQL après avoir commencé avec un fichier DBML. Essayez le SQL sur une base de données vide et vérifiez les types de colonnes, les valeurs par défaut et les index avant de l’utiliser sur des données réelles."
+      "h": "dec27a92c91f",
+      "t": "Une personne a signalé des erreurs MySQL après avoir commencé avec un fichier DBML. Essayer d’abord le SQL sur une base de données vide permet de les faire apparaître sans toucher aux données en production."
     },
     "rev:drawdb:story:sql.credit[0]": {
       "h": "ff360e203514",

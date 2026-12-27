@@ -461,8 +461,8 @@
       "t": "A IA do Figma tem um limite de créditos. O OpenPencil documenta um chat com IA, que não testamos."
     },
     "rev:openpencil:note:own-ai": {
-      "h": "eba281177578",
-      "t": "O OpenPencil funciona com uma conta de IA paga sua, ou com seu plano do ChatGPT no app desktop. O Figma lista modelos de IA e limites de créditos, mas as páginas que verificamos não dizem se você pode conectar sua própria conta de IA."
+      "h": "7ac86d30afe1",
+      "t": "O OpenPencil funciona com uma conta paga de IA sua, ou com seu plano do ChatGPT no app de desktop. Você pode conectar um agente externo de IA para editar designs do Figma. Não conseguimos confirmar que você pode usar sua própria conta com a IA integrada do Figma."
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",

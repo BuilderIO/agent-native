@@ -217,8 +217,8 @@
       "t": "MaterialCraft 밝은 분홍 블록은 제 실수인가요?"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].a": {
-      "h": "13cd5daccb81",
-      "t": "**아니요, 블록이 실패했다는 뜻이에요.** 일부 노이즈는 내장 한계에 닿아요. 한 사용자는 Dirt 4가 512 픽셀에서 작동하고 1024에서 실패했다고 보고했어요. 더 작은 크기나 다른 노이즈를 시도해 보세요."
+      "h": "a60def8ce0fe",
+      "t": "**아니다. 블록이 내장 한도에 닿았다는 뜻이다.** 한 사용자는 Dirt 4가 512픽셀에서는 작동하고 1024에서는 실패했다고 보고했으므로, 크기를 낮추거나 노이즈를 바꾸면 오류를 피할 수 있다."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].sources[0]": {
       "h": "d788b854fea3",

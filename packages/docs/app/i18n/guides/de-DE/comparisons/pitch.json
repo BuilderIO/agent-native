@@ -109,12 +109,12 @@
       "t": "DeckCraft ist ein kostenloser Editor für bestehende PowerPoint-Präsentationen. Die Version, die Get installiert, **kann die Schriftarten Ihres Computers nicht verwenden**. Prüfen Sie daher Unternehmensvorlagen sorgfältig."
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
-      "h": "c0a95797c71f",
-      "t": "DeckCraft, geöffnet auf einer Reiseslideshow, mit Miniaturen links und der Titelfolie in der Mitte."
-    },
-    "alt:pitch:app:deckcraft.slides[1].alt": {
       "h": "781b4750a7c8",
       "t": "Ein ausgewähltes Textfeld auf einer NASA-Folie in DeckCraft."
+    },
+    "alt:pitch:app:deckcraft.slides[1].alt": {
+      "h": "c0a95797c71f",
+      "t": "DeckCraft, geöffnet auf einer Reiseslideshow, mit Miniaturen links und der Titelfolie in der Mitte."
     },
     "alt:pitch:app:deckcraft.rev.good[0]": {
       "h": "22c692b399f9",
@@ -337,8 +337,8 @@
       "t": "Werden Ihre Pitch-Decks sich öffnen?"
     },
     "alt:pitch:compat.body": {
-      "h": "0b712c523289",
-      "t": "**Behalten Sie das Original in Pitch.** Ein kostenpflichtiger Pitch-Tarif kann eine PowerPoint-Datei für DeckCraft exportieren, aber wir haben diese Übertragung nicht getestet.\n\nRechnen Sie damit, Animationen neu zu erstellen und hochgeladene Videos zu ersetzen, die zu Standbildern werden. Open Slide kann die exportierte Präsentation nicht importieren."
+      "h": "d5d592e5bc46",
+      "t": "**Eine exportierte PowerPoint-Kopie ist ungetestet.** Ein kostenpflichtiger Pitch-Plan kann eine PowerPoint-Datei für DeckCraft exportieren, aber wir haben diese Übertragung nicht getestet.\n\n**Animationen und hochgeladene Videos überstehen den Export nicht.** Videos werden zu Standbildern, und Open Slide kann das exportierte Deck nicht importieren."
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",

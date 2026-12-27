@@ -189,8 +189,8 @@
       "t": "**邀請對象可以自行選擇時間。**他們可以從 Agent-Native Calendar 中選擇你開放預約的時段。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "66238042b524",
-      "t": "**收取預約費用前請先確認。**我們無法確認 Agent-Native Calendar 是否能讓你收款或向訪客詢問自訂問題。"
+      "h": "32ac46b937d4",
+      "t": "**收款與自訂問題尚未確認。** 我們無法確認 Agent-Native Calendar 是否讓你收款或向賓客提出你自己的問題。"
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",

@@ -81,8 +81,8 @@
       "t": "**Devolver un dibujo a una oficina que usa AutoCAD entraña riesgos.** Incluso algunos dibujos que parecían correctos volvieron con cambios."
     },
     "rev:cadcraft:win.alt": {
-      "h": "0f927c5b575b",
-      "t": "Nuestra placa de muestra en CADCraft, con el círculo de la izquierda seleccionado y Propiedades mostrando un radio de 49 y un diámetro de 98"
+      "h": "08b01e2a4e94",
+      "t": "Líneas diagonales cian llenan el panel trasero Jubilee en CADCraft, dejando libres los agujeros y las ranuras"
     },
     "rev:cadcraft:slides[0].alt": {
       "h": "76be905536fe",
@@ -225,12 +225,8 @@
       "t": "**Puedes distribuir agujeros repetidos, cambiar la distancia entre ellos y marcar el material que los rodea.** CADCraft permite ajustar a centros e intersecciones, y puedes cambiar la distancia o la cantidad en una matriz rectangular o circular."
     },
     "rev:cadcraft:story:draft-a-panel.b[1].t[0]": {
-      "h": "7c9d73e397b0",
-      "t": "Nuestro tramado dejó los huecos libres y siguió siendo editable tras reabrir el DXF. El patrón se imprimió en negro en el PDF, pero CADCraft no puede importar los estilos de ploteo binarios de AutoCAD para los grosores de línea."
-    },
-    "rev:cadcraft:story:draft-a-panel.b[2].t[0]": {
-      "h": "7340baa51d6b",
-      "t": "Para un detalle a otra escala, coloca una vista escalada en la lámina y deja la pieza a tamaño completo."
+      "h": "7b30debfcf44",
+      "t": "El tramado cian dejó los agujeros libres y siguió siendo editable cuando volvimos a abrir el DXF. Se imprimió en negro en el PDF monocromo, aunque CADCraft no puede importar los estilos de trazado binarios de AutoCAD para los grosores de línea."
     },
     "rev:cadcraft:story:check-a-hole.heading": {
       "h": "e1caf5850297",
@@ -241,12 +237,8 @@
       "t": "**Selecciona el círculo para leer su diámetro.** Properties muestra tanto el radio como el diámetro."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a277d78ee4d2",
-      "t": "El agujero de la izquierda mide 98 unidades de dibujo. Eso solo significa 98 mm si el dibujo usa milímetros."
-    },
-    "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
-      "h": "7b3962586c36",
-      "t": "El círculo izquierdo de una placa con dos orificios de ventilación, seleccionado en CADCraft, con Diámetro 98.0000 y Radio 49 en Propiedades"
+      "h": "a6c2228c0abf",
+      "t": "En una placa aparte con dos ventilaciones, el agujero izquierdo midió 98 unidades de dibujo. Eso significa 98 mm solo si el dibujo usa milímetros."
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
@@ -519,6 +511,30 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "La sección en LibreCAD ahora indica 47, con los lados inclinados donde antes el escalón formaba un ángulo recto"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[3].t[0]": {
+      "h": "7340baa51d6b",
+      "t": "Para un detalle a otra escala, coloca una vista escalada en la lámina y deja la pieza a tamaño completo."
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[1]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[2].img[0].alt": {
+      "h": "08b01e2a4e94",
+      "t": "Líneas diagonales cian llenan el panel trasero Jubilee en CADCraft, dejando libres los agujeros y las ranuras"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[0]": {
+      "h": "bf6a4e981522",
+      "t": "Panel trasero Jubilee de Joshua Vasquez"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[3]": {
+      "h": "75d0c45c6c13",
+      "t": "). Añadimos el tramado."
     }
   }
 }

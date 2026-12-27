@@ -69,8 +69,8 @@
       "t": "**작업이 없는 기간에도 계속 비용을 내야 합니다.** Adobe의 미국 개인 요금제는 1년 약정에 월별 결제 방식으로 월 $22.99입니다."
     },
     "alt:premiere-pro:orig.rev.bad[1]": {
-      "h": "32dac2cfb9a6",
-      "t": "**Premiere 자체 내보내기조차 작업을 잃습니다.** 색상 조정은 OpenTimelineIO와 AAF 파일에서 사라질 수 있으므로 원본 프로젝트를 보관하세요."
+      "h": "38f88cf327a3",
+      "t": "**Premiere 자체 내보내기조차 작업을 잃는다.** Premiere가 자체 OpenTimelineIO와 AAF 파일을 다시 열었을 때 색상 조정이 사라졌다."
     },
     "alt:premiere-pro:orig.rev.q[0].text": {
       "h": "7e895d32b4ab",
@@ -113,8 +113,8 @@
       "t": "Premiere가 없는 사람에게 편집본을 보낼 수 있나요?"
     },
     "alt:premiere-pro:orig.rev.qa[0].a": {
-      "h": "8c3d461caab5",
-      "t": "**Final Cut Pro XML, AAF 또는 OpenTimelineIO 형식이라면 가능합니다.** 상대 편집자가 어떤 형식을 받을 수 있는지 확인하고 미디어 파일과 참고용 영상도 함께 보내세요."
+      "h": "2b1349fa238c",
+      "t": "**그렇다. Final Cut Pro XML, AAF, OpenTimelineIO로 가능하다.** Premiere가 자체 AAF와 OpenTimelineIO 파일을 다시 열었을 때 색상 조정이 사라졌다."
     },
     "alt:premiere-pro:orig.rev.qa[0].sources[0]": {
       "h": "b141594ec515",
@@ -213,8 +213,8 @@
       "t": "Kdenlive 편집본을 FilmCraft로 보낼 때 제목을 유지할 수 있나요?"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[0].a": {
-      "h": "1aaad0a88c89",
-      "t": "**다시 만들 계획을 세우세요.** 컷과 음악은 제목 없이 도착할 수 있으므로 완성된 영화도 함께 보내세요."
+      "h": "4b32c3da76c8",
+      "t": "**저희가 시도한 영화에서는 아니다.** FilmCraft는 저희 Kdenlive 내보내기의 컷과 음악을 유지했지만 타이틀은 없었다."
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[0].sources[0]": {
       "h": "81deb1a70197",
@@ -305,8 +305,8 @@
       "t": "**아직 자동 자막은 없습니다.** FilmCraft는 음성을 텍스트로 변환할 수 없습니다. 자동 전사는 이후 테스트 빌드에서만 제공됩니다."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[2]": {
-      "h": "04a52f875d88",
-      "t": "**플러그인이 필요한 효과는 가져올 수 없습니다.** FilmCraft는 VST3, Audio Units, OpenFX 플러그인을 불러올 수 없으므로, 플러그인에 의존하는 장면은 완성본을 따로 보관하세요."
+      "h": "3f6424d4aa97",
+      "t": "**플러그인에 의존하는 효과는 남는다.** FilmCraft는 VST3, Audio Units, OpenFX 플러그인을 불러올 수 없다."
     },
     "alt:premiere-pro:app:filmcraft.rev.q[0].text": {
       "h": "59e0fe01512f",
@@ -489,16 +489,16 @@
       "t": "Premiere 프로젝트를 열 수 있나요?"
     },
     "alt:premiere-pro:compat.body": {
-      "h": "2ec94d1b7dc5",
-      "t": "**여기의 무료 에디터 중 어느 것도 진행 중인 Premiere 편집본을 이어받을 수 없습니다.** Kdenlive와 FilmCraft는 내보낸 타임라인으로 일부를 도와주고, Shotcut은 완성된 영화에서 시작합니다.\n\nFilmCraft에서 내보내는 무엇이든 완성된 영화 사본도 보관하세요. 제목이 XML과 AAF 파일에서 사라질 수 있고, AAF는 속도 변경, 줌, 색상도 떨어뜨릴 수 있습니다."
+      "h": "0122f440604d",
+      "t": "**여기 무료 편집기 중 어느 것도 진행 중인 Premiere 편집을 이어받을 수 없다.** Kdenlive와 FilmCraft는 내보낸 타임라인으로 일부까지만 가고, Shotcut은 완성된 영화에서 시작한다.\n\n**FilmCraft 자체 내보내기도 작업을 잃을 수 있다.** 편집을 XML이나 AAF로 저장하고 다시 열었을 때 타이틀이 사라졌고, AAF는 속도 변경, 줌, 색상 조정도 잃었다."
     },
     "alt:premiere-pro:compat.evidence": {
       "h": "9dea34fb3229",
       "t": "FilmCraft에서 열 수 있는 형식"
     },
     "alt:premiere-pro:compat.table.takeaway": {
-      "h": "c05099ccf46d",
-      "t": "편집이 끝나지 않은 작업을 옮기기 전에 원본 미디어와 참고용 영상을 저장하세요."
+      "h": "941acb230314",
+      "t": "**세 앱 중 어느 것도 저희 Premiere 프로젝트를 열지 못했다.** 내보낸 타임라인도 온전히 넘어오지 않았다."
     },
     "alt:premiere-pro:compat.table.col[0]": {
       "h": "3b102762240a",
@@ -521,8 +521,8 @@
       "t": "12개 중 온전히 열린 파일 0개"
     },
     "alt:premiere-pro:compat.table.row[0].c[2]": {
-      "h": "318a6f52b3ca",
-      "t": "수리가 필요할 것으로 예상하세요. **제목이나 페이드가 사라질 수 있고**, 샷 크기가 잘못될 수 있는데, 편집본이 Premiere로 돌아온 뒤에야 드러나기도 합니다."
+      "h": "0925a49a8f56",
+      "t": "저희 것 중 아홉 개는 **타이틀 누락, 페이드 누락**이나 잘못된 크기나 위치의 그림으로 열렸다. 나머지 세 개는 샷이 작아진 채로 Premiere로 돌아왔다."
     },
     "alt:premiere-pro:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
@@ -533,8 +533,8 @@
       "t": "12개 중 온전히 열린 파일 0개"
     },
     "alt:premiere-pro:compat.table.row[1].c[2]": {
-      "h": "fada77b0a733",
-      "t": "컷은 도착하지만 **저희 것에서는 모든 샷이 누락됐습니다**. 수동으로 교체할 계획을 세우세요."
+      "h": "37eccdabcb4a",
+      "t": "컷은 도착했지만, Premiere에서 내보낸 타임라인 12개 모두에서 **모든 샷이 누락됐다**."
     },
     "alt:premiere-pro:compat.table.row[2].c[0]": {
       "h": "4beec00edd4a",
@@ -545,8 +545,8 @@
       "t": "Linux에서 편집 작업으로 열리지 않음"
     },
     "alt:premiere-pro:compat.table.row[2].c[2]": {
-      "h": "e41c9104a5cb",
-      "t": "완성된 영상은 자를 수 있습니다. 개별 장면을 바꾸려면 편집을 다시 구성해야 합니다."
+      "h": "8120f48c42e0",
+      "t": "완성된 영화를 트리밍할 수는 있지만 개별 샷을 바꾸려면 편집을 다시 만들어야 한다."
     },
     "alt:premiere-pro:cred[0].text": {
       "h": "4af16dbcf78f",
@@ -617,8 +617,8 @@
       "t": "타이틀과 피사체가 휴대폰 화면에 모두 들어갈까요?"
     },
     "orig:premiere-pro:st:filmcraft-vertical.body": {
-      "h": "91355b06c92b",
-      "t": "**가로로 찍은 장면을 세로 화면에 맞추면 너비의 약 3분의 2가 잘립니다.** FilmCraft의 세로 작업 공간에서 타이틀이 계속 화면에 들어오는지 확인할 수 있습니다. 제작사는 자동 리프레이밍이 대략적인 기능이라고 하므로, 영상 전체에서 피사체가 계속 보이는지 확인하세요."
+      "h": "07fa547fb770",
+      "t": "**넓은 샷으로 세로 프레임을 채우면 너비의 약 3분의 2가 잘려 나간다.** FilmCraft의 Vertical 워크스페이스에서는 타이틀이 여전히 들어가는지 보여준다. 개발사는 자동 리프레이밍을 대략적이라고 부른다."
     },
     "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
       "h": "f67b3716fdb5",
@@ -637,8 +637,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "cmp:premiere-pro:takeaway": {
-      "h": "a21d223f496a",
-      "t": "**고객이 편집 가능한 프로젝트를 돌려받길 기대하거나 After Effects에서 그래픽을 계속 수정한다면 Premiere Pro를 유지하세요.** 옮기기로 했다면 고객 수정 작업 도중이 아니라 프로젝트를 새로 시작할 때 전환하세요.\n\n**직접 마무리할 새 인터뷰나 다큐멘터리에는 Kdenlive를 선택하세요.** 색상 휠과 스코프를 나란히 두고 색보정할 수 있지만, 음성 인식 설정에 시간을 들여야 합니다.\n\n**Premiere 레이아웃이 익숙하고 짧은 영상을 만든다면 FilmCraft를 사용해 보세요.** 마감이 걸린 작업에 맡기기 전에 직접 촬영한 영상으로 완성본 전체를 확인하세요.\n\n**다양한 영상을 간단히 편집하려면 Shotcut을 선택하세요.** 편집 목록이 넘기기에 충분하지 않으므로 완성된 영상으로 전달할 계획을 세우세요."
+      "h": "73b5f1245e2e",
+      "t": "**고객이 편집 가능한 프로젝트 반환을 기대하거나 After Effects에서 그래픽을 계속 수정한다면 Premiere Pro를 유지하라**. 진행 중인 편집은 온전히 넘어가지 않는다.\n\n**본인이 마무리할 새 인터뷰나 다큐멘터리에는 Kdenlive를 선택하라.** 컬러 휠과 스코프를 나란히 놓고 그레이딩할 수 있지만 음성 인식에는 추가 설정이 필요하다.\n\n**Premiere 레이아웃을 알고 짧은 비디오를 만든다면 FilmCraft를 시도해 보라**. 개발사는 여전히 이를 알파라고 부르며, 저희 4K 내보내기 중 하나는 파일도 남기지 않고 멈췄다.\n\n**여러 푸티지로 만드는 간단한 컷에는 Shotcut을 선택하라.** 편집 목록이 인계하기에는 너무 얇으므로 다른 사람은 완성된 비디오를 받게 된다."
     },
     "cmp:premiere-pro:method": {
       "h": "072b8425b53b",
@@ -657,8 +657,8 @@
       "t": "Premiere의 Object Mask는 한 프레임에서 사람의 윤곽을 잡았습니다. 장면 전체에서 추적되는지는 테스트하지 않았습니다. Kdenlive의 기능은 Python과 별도 다운로드가 필요합니다. FilmCraft에는 이와 같은 도구가 없습니다. Shotcut에서는 자동 오려내기 필터를 찾지 못했습니다."
     },
     "cmp:premiere-pro:row:steady.note": {
-      "h": "9d2cf8b90f22",
-      "t": "FilmCraft의 흔들림 보정 기능은 2차원 보정만 지원합니다. 이 기능에 의존하기 전에 직접 촬영한 핸드헬드 영상으로 테스트해 보세요."
+      "h": "2002347433a4",
+      "t": "FilmCraft 스태빌라이저는 두 차원에서만 보정한다. 저희는 핸드헬드 푸티지에서 시도하지 않았다."
     },
     "cmp:premiere-pro:row:loudness.note": {
       "h": "59b573b2c034",
@@ -841,8 +841,8 @@
       "t": "Premiere를 취소하기 전에 무엇을 저장해야 하나요?"
     },
     "cmp:premiere-pro:qa[1][1]": {
-      "h": "af1baf4c10a8",
-      "t": "**프로젝트, 원본 미디어, 자막 파일을 보관하세요.** 나중에 수정할 수 있는 각 시퀀스를 내보내고, 참고용으로 완성 영상을 렌더링하세요. Premiere로 돌아갈 수 있을 때 새 편집기에서 내보낸 시퀀스를 열어 보세요."
+      "h": "74ce4217d5aa",
+      "t": "**프로젝트, 원본 미디어, 자막 파일을 보관하라.** 수정할 수 있는 시퀀스마다 내보내고, 참고용으로 완성된 비디오를 렌더링하라."
     },
     "cmp:premiere-pro:qa[1][2]": {
       "h": "fc3f5d54e2ba",
@@ -853,8 +853,8 @@
       "t": "편집 내용을 옮긴 뒤에도 제대로 유지됐는지 어떻게 확인할 수 있나요?"
     },
     "cmp:premiere-pro:qa[2][1]": {
-      "h": "4e7e9d90673c",
-      "t": "**각 컷마다 새 타임라인을 참고 영상과 비교하세요.** 타이틀, 전환, 색상, 속도 변화, 음악 음량을 확인하세요. 클라이언트가 편집해야 한다면 전환하기 전에 클라이언트가 사본을 다시 열어 보게 하세요."
+      "h": "e7c5560e6302",
+      "t": "**저희 것에서 깨진 것은 타이틀, 페이드, 그림 크기였다.** 타임라인 12개 중 아홉 개는 Kdenlive가 열자마자 잘못돼 보였고, FilmCraft는 어느 것에서도 클립을 찾지 못했다."
     },
     "cmp:premiere-pro:qa[2][2]": {
       "h": "f45c18b9eaf6",
@@ -883,14 +883,6 @@
     "cmp:premiere-pro:qa[4][2]": {
       "h": "7c261a6d3ed5",
       "t": "Shotcut의 음성 인식 설정"
-    },
-    "gr:alternatives/premiere-pro:Premiere Pro:Performance.s": {
-      "h": "83a8b7a185cb",
-      "t": "Premiere Pro 27.0.1은 Documents, Desktop, Downloads 폴더 접근 권한을 거부한 후 실행되지 않았습니다. 이전 테스트에서는 작은 단계 두 가지만 측정했고, 등급을 매기려면 공통 작업 세 가지가 필요합니다."
-    },
-    "gr:alternatives/premiere-pro:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
     },
     "alt:premiere-pro:app:kdenlive.slides[0].clip.alt": {
       "h": "ec97d2b47e80",

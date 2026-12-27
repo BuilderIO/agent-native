@@ -461,8 +461,8 @@
       "t": "Figma의 AI에는 크레딧 한도가 있습니다. OpenPencil은 AI 채팅을 제공한다고 안내하지만, 직접 사용해 보지는 않았습니다."
     },
     "rev:openpencil:note:own-ai": {
-      "h": "eba281177578",
-      "t": "OpenPencil은 본인의 유료 AI 계정이나 데스크톱 앱의 ChatGPT 요금제와 함께 사용할 수 있습니다. Figma는 AI 모델과 크레딧 한도를 안내하지만, 우리가 확인한 페이지에는 본인 AI 계정을 연결할 수 있는지 나와 있지 않습니다."
+      "h": "7ac86d30afe1",
+      "t": "OpenPencil은 본인의 유료 AI 계정이나 데스크톱 앱의 ChatGPT 플랜으로 작동합니다. 외부 AI 에이전트를 연결해 Figma 디자인을 편집할 수 있습니다. Figma 내장 AI에 본인 계정을 사용할 수 있는지는 확인하지 못했습니다."
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",

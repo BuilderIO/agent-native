@@ -459,10 +459,6 @@
     "rev:helio:cred[1].text": {
       "h": "0022098b395c",
       "t": "تسجيل شاشة أصلي لبرنامج Helio 3.18 على نظام Ubuntu 24.04، يضم مشروع MIDI مخترعًا من ثلاث مسارات اسمه Morning Tune."
-    },
-    "rev:helio:story:scales.clip.alt": {
-      "h": "f27ea9599673",
-      "t": "في Morning Tune، يؤدي اختيار C Phrygian إلى تغيير الصفوف المبرزة في شبكة البيانو رول في Helio. يغلق Apply مربع الحوار، ويعيد Undo سلم C Ionian."
     }
   }
 }

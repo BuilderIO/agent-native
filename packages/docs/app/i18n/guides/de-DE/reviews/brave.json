@@ -29,8 +29,8 @@
       "t": "**Ihre Tab-Gruppen können in Brave ähnlich aussehen.** Wie in Chrome können Sie eine Gruppe benennen, Ihre Tabs in eine Seitenleiste verschieben oder zwei Seiten nebeneinander anzeigen."
     },
     "rev:brave:result": {
-      "h": "d9b705a72b16",
-      "t": "Laut Brave können Sie Erweiterungen aus dem Chrome Web Store installieren. Testen Sie die Erweiterungen, auf die Sie angewiesen sind, bevor Sie Ihre gesamte Einrichtung übertragen."
+      "h": "5a26d8657cfa",
+      "t": "Brave gibt an, dass Sie Erweiterungen aus dem Chrome Web Store installieren können."
     },
     "rev:brave:snag": {
       "h": "2297df2ec097",
@@ -85,8 +85,8 @@
       "t": "**Manche Websites verlangen zusätzliche Prüfungen.** Ein Nutzer berichtet, dass Websites, die früher sofort geöffnet wurden, nun einen Nachweis verlangen, dass er ein Mensch ist."
     },
     "rev:brave:v.bad[2]": {
-      "h": "0e63101752b2",
-      "t": "**Ihr Google-Konto synchronisiert die beiden Browser nicht.** Prüfen Sie, ob Sie sich bei Ihren Arbeitswebsites anmelden können, bevor Sie Brave zum Hauptbrowser machen."
+      "h": "2f36037dbd38",
+      "t": "**Ihr Google Account hält die beiden Browser nicht synchron.** Passwörter und Tabs werden darüber nicht übertragen."
     },
     "rev:brave:v.bad[3]": {
       "h": "c0305b399838",
@@ -225,8 +225,8 @@
       "t": "Auf der Brave-Startseite kann trotzdem Werbung erscheinen."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "24924880501c",
-      "t": "Brave mit geöffnetem Shields-Bereich über der lokalen Seite Larkhollow Journal. Shields ist aktiviert und zeigt 0 blockierte Tracker, Werbung und mehr."
+      "h": "8d8b2c6a7a82",
+      "t": "Brave mit geöffnetem Shields-Panel über einer lokalen Terminseite, mit Shields up, 5 blockierten Trackern, Anzeigen und mehr sowie den ausgeklappten erweiterten Optionen"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",

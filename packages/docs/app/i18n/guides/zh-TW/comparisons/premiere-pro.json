@@ -69,8 +69,8 @@
       "t": "**沒接案時仍得繼續付費。** Adobe 美國個人方案每月 $22.99，需承諾訂閱一年，並按月付款。"
     },
     "alt:premiere-pro:orig.rev.bad[1]": {
-      "h": "32dac2cfb9a6",
-      "t": "**連 Premiere 自己的匯出都會遺失作品。** 顏色調整可能會從它的 OpenTimelineIO 和 AAF 檔案中消失，因此請保留原始專案。"
+      "h": "38f88cf327a3",
+      "t": "**即使是 Premiere 自己的匯出也會遺失成果。** Premiere 重新開啟自己的 OpenTimelineIO 與 AAF 檔案時，色彩調整消失了。"
     },
     "alt:premiere-pro:orig.rev.q[0].text": {
       "h": "7e895d32b4ab",
@@ -113,8 +113,8 @@
       "t": "沒有 Premiere 的人也能收到我的剪輯專案嗎？"
     },
     "alt:premiere-pro:orig.rev.qa[0].a": {
-      "h": "8c3d461caab5",
-      "t": "**可以，格式可以是 Final Cut Pro XML、AAF 或 OpenTimelineIO。** 先問對方編輯軟體支援哪種格式，也一併傳送媒體檔和參考影片。"
+      "h": "2b1349fa238c",
+      "t": "**是的，可匯出為 Final Cut Pro XML、AAF 或 OpenTimelineIO。** Premiere 重新開啟自己的 AAF 與 OpenTimelineIO 檔案時，色彩調整消失了。"
     },
     "alt:premiere-pro:orig.rev.qa[0].sources[0]": {
       "h": "b141594ec515",
@@ -213,8 +213,8 @@
       "t": "把 Kdenlive 剪輯專案傳給 FilmCraft 時，標題可以保留嗎？"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[0].a": {
-      "h": "1aaad0a88c89",
-      "t": "**請打算重新組裝它們。** 剪接和音樂到達時可能沒有標題，所以也要附上一支成品影片。"
+      "h": "4b32c3da76c8",
+      "t": "**在我們試過的影片中不行。** FilmCraft 保留了我們 Kdenlive 匯出中的剪接與音樂，但標題缺失了。"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[0].sources[0]": {
       "h": "81deb1a70197",
@@ -305,8 +305,8 @@
       "t": "**目前還沒有自動字幕。** FilmCraft 無法將語音轉成文字。自動轉錄功能只在較新的測試版本中提供。"
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[2]": {
-      "h": "04a52f875d88",
-      "t": "**依賴外掛程式的效果無法使用。** FilmCraft 無法載入 VST3、Audio Units 或 OpenFX 外掛程式，因此請保留任何依賴這些外掛的鏡頭成品。"
+      "h": "3f6424d4aa97",
+      "t": "**依賴外掛的效果會被留在原地。** FilmCraft 無法載入 VST3、Audio Units 或 OpenFX 外掛。"
     },
     "alt:premiere-pro:app:filmcraft.rev.q[0].text": {
       "h": "59e0fe01512f",
@@ -489,16 +489,16 @@
       "t": "你的 Premiere 專案能開啟嗎？"
     },
     "alt:premiere-pro:compat.body": {
-      "h": "2ec94d1b7dc5",
-      "t": "**這裡的免費編輯器沒有一款能直接接手進行中的 Premiere 編輯作品。** Kdenlive 和 FilmCraft 能透過匯出的時間軸帶你走一部分的路，Shotcut 則從一支成品影片開始。\n\n凡是從 FilmCraft 寄出的東西，也請保留一支成品影片。它的 XML 和 AAF 檔案可能會遺失標題，AAF 還可能遺失速度變更、縮放和顏色。\n\n如果版面必須完全相符，請繼續在 InDesign 中編輯。即使顏色值相同，傳回來時顏色也可能偏掉。"
+      "h": "0122f440604d",
+      "t": "**這裡的免費編輯器沒有一款能接手進行中的 Premiere 剪輯。** Kdenlive 與 FilmCraft 可以藉由匯出的時間軸讓你走一部分，Shotcut 則從完成的電影開始。\n\n**FilmCraft 自己的匯出也可能遺失成果。** 它將剪輯存為 XML 或 AAF 並重新開啟時，標題消失了，而且 AAF 還遺失了速度變化、縮放與色彩調整。"
     },
     "alt:premiere-pro:compat.evidence": {
       "h": "9dea34fb3229",
       "t": "FilmCraft 可開啟的格式"
     },
     "alt:premiere-pro:compat.table.takeaway": {
-      "h": "c05099ccf46d",
-      "t": "移轉尚未完成的剪輯前，請先保存原始媒體和參考影片。"
+      "h": "941acb230314",
+      "t": "**三者都沒有開啟我們的 Premiere 專案。** 也沒有任何匯出的時間軸完整無缺地過來。"
     },
     "alt:premiere-pro:compat.table.col[0]": {
       "h": "3b102762240a",
@@ -521,8 +521,8 @@
       "t": "0 / 12 項保留完整"
     },
     "alt:premiere-pro:compat.table.row[0].c[2]": {
-      "h": "318a6f52b3ca",
-      "t": "請預期需要修復。**一個標題或淡化可能會遺失**，畫面也可能會變成錯誤的大小，有時候要等到編輯作品傳回 Premiere 才看得出來。"
+      "h": "0925a49a8f56",
+      "t": "我們的九個專案開啟後都 **缺了一個標題、缺了一次淡入淡出**，或畫面大小或位置錯誤。其餘三個回到 Premiere 時鏡頭變小了。"
     },
     "alt:premiere-pro:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
@@ -533,8 +533,8 @@
       "t": "0 / 12 項保留完整"
     },
     "alt:premiere-pro:compat.table.row[1].c[2]": {
-      "h": "fada77b0a733",
-      "t": "剪接點會到達，但**我們的每一格畫面都遺失了**。請打算手動更換它們。"
+      "h": "37eccdabcb4a",
+      "t": "剪接內容到了，但 **每個鏡頭都遺失了**，在我們從 Premiere 匯出的全部 12 條時間軸中都是如此。"
     },
     "alt:premiere-pro:compat.table.row[2].c[0]": {
       "h": "4beec00edd4a",
@@ -545,8 +545,8 @@
       "t": "在 Linux 上無法作為剪輯專案開啟"
     },
     "alt:premiere-pro:compat.table.row[2].c[2]": {
-      "h": "e41c9104a5cb",
-      "t": "你可以修剪已完成的影片。若要修改個別鏡頭，請預留時間重新剪輯。"
+      "h": "8120f48c42e0",
+      "t": "你可以修剪完成的電影，但更改個別鏡頭就代表要重建剪輯。"
     },
     "alt:premiere-pro:cred[0].text": {
       "h": "4af16dbcf78f",
@@ -617,8 +617,8 @@
       "t": "標題和主體都能放進手機畫面嗎？"
     },
     "orig:premiere-pro:st:filmcraft-vertical.body": {
-      "h": "91355b06c92b",
-      "t": "**將寬幅鏡頭填滿直向畫面時，約有三分之二的畫面寬度會被裁掉。** 在 FilmCraft 中，Vertical 工作區可以確認標題是否仍放得下。開發者表示自動重新取景只是大致調整，因此請確認主體全程都在畫面中。"
+      "h": "07fa547fb770",
+      "t": "**以垂直畫面填滿橫向寬鏡頭，會切掉約三分之二的寬度。** 在 FilmCraft 中，Vertical 工作區會顯示標題是否仍放得下。開發商稱自動重新取景只是近似結果。"
     },
     "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
       "h": "f67b3716fdb5",
@@ -637,8 +637,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "cmp:premiere-pro:takeaway": {
-      "h": "a21d223f496a",
-      "t": "**如果客戶需要可編輯的專案檔，或您仍會在 After Effects 修改圖像，請保留 Premiere Pro。**如果要換用其他應用程式，請在不同專案之間轉換，別在客戶修改到一半時更換。\n\n**如果要製作新的訪談或紀錄片，並由您親自完成，請選 Kdenlive。**您可以並排使用色輪和示波器調色，但請預留時間設定語音辨識。\n\n**如果您熟悉 Premiere 的版面配置，並製作短片，可以試試 FilmCraft。**在交付期限前，請先用自己的素材完成一次完整匯出並檢查結果。\n\n**如果要用混合素材剪輯簡單影片，請選 Shotcut。**請預計交付完成的影片，因為它的剪輯清單內容太少，不適合交接。"
+      "h": "73b5f1245e2e",
+      "t": "**若客戶預期拿回可編輯的專案，請保留 Premiere Pro**，或你仍在 After Effects 中修訂圖形時亦同。進行中的剪輯無法完整移轉。\n\n**若要製作你將自行完成的新訪談或紀錄片，請選擇 Kdenlive。** 你可以用色彩輪與波形圖並排進行調色，但語音辨識需要額外設定。\n\n**若你熟悉 Premiere 版面並製作短影片，請試用 FilmCraft。** 其開發商仍稱其為 alpha 版本，而且我們有一次 4K 匯出在沒有留下檔案的情況下停止了。\n\n**若要從混合素材進行直接了當的剪輯，請選擇 Shotcut。** 其編輯清單太單薄，無法交接，因此其他人從你這裡拿到的是完成的影片。"
     },
     "cmp:premiere-pro:method": {
       "h": "072b8425b53b",
@@ -657,8 +657,8 @@
       "t": "Premiere 的 Object Mask 能在單一影格中框出人物。我們沒有測試它是否能追蹤整個鏡頭。Kdenlive 的遮罩需要 Python 和另外下載的檔案。FilmCraft 沒有這類工具。我們在 Shotcut 中找不到自動去背濾鏡。"
     },
     "cmp:premiere-pro:row:steady.note": {
-      "h": "9d2cf8b90f22",
-      "t": "FilmCraft 的穩定器只會進行二維校正。依賴它之前，請先用自己的手持素材測試。"
+      "h": "2002347433a4",
+      "t": "FilmCraft 的穩定器僅能校正兩個維度。我們尚未在手持拍攝素材上嘗試過。"
     },
     "cmp:premiere-pro:row:loudness.note": {
       "h": "59b573b2c034",
@@ -841,8 +841,8 @@
       "t": "取消 Premiere 前，我應該先儲存什麼？"
     },
     "cmp:premiere-pro:qa[1][1]": {
-      "h": "af1baf4c10a8",
-      "t": "**請保留專案、原始素材和字幕檔案。** 匯出所有可能需要修改的序列，再輸出一份成品影片供參考。趁還能回到 Premiere 時，先在新剪輯軟體中開啟匯出的序列。"
+      "h": "74ce4217d5aa",
+      "t": "**保留專案、原始媒體與字幕檔案。** 將每個你可能修訂的序列匯出，然後渲染一份完成的影片作為參考。"
     },
     "cmp:premiere-pro:qa[1][2]": {
       "h": "fc3f5d54e2ba",
@@ -853,8 +853,8 @@
       "t": "怎麼確認我的剪輯在轉換後都保留下來了？"
     },
     "cmp:premiere-pro:qa[2][1]": {
-      "h": "4e7e9d90673c",
-      "t": "**在每個剪接點將新時間軸和參考影片比較。** 檢查標題、轉場、色彩、速度變化和音樂音量。如果客戶需要編輯，請先讓他們開啟一份副本，再切換軟體。"
+      "h": "e7c5560e6302",
+      "t": "**在我們的專案中出問題的是標題、淡入淡出與畫面大小。** 12 條時間軸中有九條在 Kdenlive 一開啟就看起來錯誤，FilmCraft 在其中任何一條都找不到片段。"
     },
     "cmp:premiere-pro:qa[2][2]": {
       "h": "f45c18b9eaf6",
@@ -883,14 +883,6 @@
     "cmp:premiere-pro:qa[4][2]": {
       "h": "7c261a6d3ed5",
       "t": "Shotcut 的語音辨識設定"
-    },
-    "gr:alternatives/premiere-pro:Premiere Pro:Performance.s": {
-      "h": "83a8b7a185cb",
-      "t": "在我們拒絕 Premiere Pro 27.0.1 存取「文件」、「桌面」與「下載」資料夾後，它便無法啟動。在較早的測試中我們只計時了兩個小步驟，而評等需要三項共同作業。"
-    },
-    "gr:alternatives/premiere-pro:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評分"
     },
     "alt:premiere-pro:app:kdenlive.slides[0].clip.alt": {
       "h": "ec97d2b47e80",

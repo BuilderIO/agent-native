@@ -29,8 +29,8 @@
       "t": "Si usas InDesign, **los marcos de texto y los estilos de párrafo te resultarán familiares**. Dibuja un marco para cada columna y aplica un estilo para mantener el texto uniforme en toda la doble página."
     },
     "rev:designcraft:result": {
-      "h": "db74585c6fb1",
-      "t": "Enlaza los marcos y una edición tardía puede fluir a la columna siguiente. También puedes mover una imagen por la página y ver cómo el texto se adapta a su alrededor."
+      "h": "1e8e2ea27b8c",
+      "t": "Vincula los marcos y un ajuste tardío fluye directamente a la siguiente columna a través de la doble página."
     },
     "rev:designcraft:snag": {
       "h": "7bf8a991be11",
@@ -85,8 +85,8 @@
       "t": "**Los degradados azules pueden presentar bandas en PDF/X-1a.** Un usuario informó de bandas grises o marrones en degradados azules exportados a PDF/X-1a."
     },
     "rev:designcraft:win.alt": {
-      "h": "5438e662bd48",
-      "t": "Una página de revista titulada Ripe at last en DesignCraft, con una pintura de naturaleza muerta y columnas de texto alrededor"
+      "h": "628393c9275c",
+      "t": "Una doble página de revista de dos páginas llamada Notes on the Grid en DesignCraft, con columnas de texto vinculadas, una cita destacada y los ajustes de Text Frame a la derecha"
     },
     "rev:designcraft:slides[0].alt": {
       "h": "7107a9ec2b5b",

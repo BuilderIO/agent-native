@@ -173,8 +173,8 @@
       "t": "MuseScore Studio 可以開啟其他應用程式的樂譜嗎？"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "19766866504b",
-      "t": "**可以，透過 MusicXML，不過可能會出現重疊記號。** 在下方的貝多芬四重奏中，連音線和力度記號成功傳入，但「sempre」落在「pp」上方。\n\n那份樂譜來自較早版本的 MuseScore，所以 Sibelius 的匯出結果可能不同。每位演奏者依然會在自己的連結樂譜分頁中取得樂譜，就像下方的提琴聲部一樣。"
+      "h": "be9be8bf17f1",
+      "t": "**可以，透過 MusicXML，不過重疊符號可能會出現。**在下方 Beethoven 弦樂四重奏中，連音符和力度都完整過來，只有「sempre」落在「pp」上方。\n\n那份樂譜來自較早版本的 MuseScore，所以 Sibelius 匯出的表現可能不同。"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -448,9 +448,21 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
     },
-    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+    "rev:musescore:story:notation-and-parts.img[0].alt": {
       "h": "c2c9d8d327e7",
       "t": "MuseScore Studio 裡的《Grosse Fuge》大提琴分譜，四位演奏者各有一個分頁"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "4b482646aba2",
+      "t": "MuseScore Studio 中一首名為 Harbor Prelude Study 的鋼琴樂譜。播放時，藍線會穿過前幾小節，然後播放回到開頭。"
+    },
+    "rev:musescore:story:notation-and-parts.heading": {
+      "h": "1296fa99565c",
+      "t": "MuseScore Studio 能為樂團寫譜、播放和拆分分譜嗎？"
+    },
+    "rev:musescore:story:notation-and-parts.body": {
+      "h": "6db3af79c34b",
+      "t": "**可以，任何樂團規模都能使用連結分譜和即時播放。**音符時值沿著頂部工具列排列，旁邊是力度和演奏法面板，播放則在下方鋼琴練習曲中逐小節跟隨樂譜。\n\n每位演奏者也都有連結分譜標籤，如下方 Beethoven 的 Grosse Fuge 中 Violoncello 分譜所示，可匯出為獨立的 PDF、音訊或 MusicXML，不需要付費版。"
     }
   }
 }
