@@ -837,12 +837,12 @@
       "t": "Kein öffentlicher Nachweis"
     },
     "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "Wir haben Cursor nicht gestoppt, seit er zu Grok Build wurde."
+      "h": "2e9bdaaf987f",
+      "t": "Cursor und VS Code brauchten für drei Aufgaben mit großen Dateien etwa gleich lange. Es gibt noch keine Buchstabennote, weil Zed denselben Test noch nicht abgeschlossen hat."
     },
     "gr:alternatives/cursor:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:alternatives/cursor:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",
@@ -861,12 +861,24 @@
       "t": "Noch nicht testbar"
     },
     "cmp:cursor:speed[Zed]": {
-      "h": "97b21173b8e6",
-      "t": "Die Geschwindigkeitsnoten für VS Code (OSS) und Zed stammen aus unserem Test mit großen Dateien gegen VS Code. Cursor wurde dort nicht zeitlich gemessen."
+      "h": "5afa3dcd0586",
+      "t": "Die Geschwindigkeitsnoten für VS Code (OSS) und Zed stammen aus unserem Test vom 24. Dezember gegen VS Code. Cursor war an diesem Test nicht beteiligt."
     },
     "cmp:cursor:speed[VS Code (OSS)]": {
-      "h": "97b21173b8e6",
-      "t": "Die Geschwindigkeitsnoten für VS Code (OSS) und Zed stammen aus unserem Test mit großen Dateien gegen VS Code. Cursor wurde dort nicht zeitlich gemessen."
+      "h": "5afa3dcd0586",
+      "t": "Die Geschwindigkeitsnoten für VS Code (OSS) und Zed stammen aus unserem Test vom 24. Dezember gegen VS Code. Cursor war an diesem Test nicht beteiligt."
+    },
+    "cmp:cursor:trial.scope": {
+      "h": "d2a466439f03",
+      "t": "Fünf Runden pro Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "cmp:cursor:trial.summary": {
+      "h": "5092fe16e37c",
+      "t": "Cursor und VS Code lagen bei drei großen Dateien eng beieinander. Cursor hat etwas schneller sortiert. VS Code war beim Umwandeln von Text in Großbuchstaben und beim Entfernen zusätzlicher Leerzeichen etwas schneller."
+    },
+    "cmp:cursor:trial.method": {
+      "h": "1b243ea371a0",
+      "t": "Wir haben Microsofts VS Code 1.151.1 und Cursor, jetzt Grok Build 3.36.4 genannt, abgemeldet mit frischen Profilen auf einem M4 Mac mini mit 16 GB Speicher und macOS 26.6.2 verwendet. Wir haben erfundene Textdateien mit 27, 49 und 42 MB verwendet. Dieselbe Erweiterung in jedem Editor hat jeden Befehl direkt ausgeführt und die Zeit bis zum Speichern gemessen. Wir haben alle 30 gespeicherten Dateien überprüft. Dieser Test lässt Start, Öffnen von Dateien, Tippen, KI und Projekte mit vielen Dateien aus. Wir haben abgewechselt, welche App zuerst an der Reihe war. Wir hatten drei Runden geplant und zwei hinzugefügt, nachdem Cursors Zeiten für Großbuchstaben um mehr als 15% schwankten. Wir vergeben für diesen Test keine Buchstaben, weil Zed am 24. Dezember viel schneller als VS Code sortiert hat und diese Aufgaben noch nicht abgeschlossen hat. Der frühere Test verwendete andere Dateien und Aufgaben, daher sind die Zeiten nicht direkt vergleichbar."
     }
   }
 }

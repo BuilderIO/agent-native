@@ -454,7 +454,9 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).toContain(
     "Performance isn’t graded. This score is a weighted average of its other grades.",
   );
-  expect(code).toContain("We haven’t timed Cursor since it became Grok Build.");
+  expect(code).toContain(
+    "Cursor and VS Code took about the same time on three large-file jobs. There’s no letter yet because Zed hasn’t finished the same test.",
+  );
   expect(code).toContain('aria-label="Cursor · Compatibility · A · 100/100"');
   expect(code).toContain("10 of 10 projects, save fidelity only");
   // oracle-change: The OpenCode study is gone, so related guides link to the Conductor guide itself.

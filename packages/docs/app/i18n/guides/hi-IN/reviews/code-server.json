@@ -853,12 +853,12 @@
       "t": "ग्रेड नहीं दिया"
     },
     "gr:reviews/code-server:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "Cursor के Grok Build बनने के बाद से हमने उसका समय नहीं मापा है।"
+      "h": "2e9bdaaf987f",
+      "t": "तीन बड़ी-फ़ाइल जॉब पर Cursor और VS Code को लगभग एक ही समय लगा। अभी तक कोई ग्रेड अक्षर नहीं दिया गया है, क्योंकि Zed ने वही परीक्षण अभी पूरा नहीं किया है।"
     },
     "gr:reviews/code-server:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "जाँच नहीं की"
+      "h": "f83d298e6751",
+      "t": "ग्रेड नहीं दिया गया"
     },
     "hl:code-server[0].text": {
       "h": "74e1e14ee97f",

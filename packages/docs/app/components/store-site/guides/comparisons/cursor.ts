@@ -1,8 +1,10 @@
+import { cursorTrial } from "../cursor-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const cursor: GuideData = {
   slug: "cursor",
+  trial: cursorTrial,
   grid: {
     apps: ["Cursor", "VS Code (OSS)", "Zed"],
     rows: [

@@ -77,8 +77,8 @@
       "t": "**大型歌曲可能會變慢。**在網站上修改或匯出非常密集的歌曲，等待時間長到會打斷工作。"
     },
     "rev:opendaw:perf": {
-      "h": "29a9d368a242",
-      "t": "**歌曲一變大就會有停頓，請預期這一點。**在 openDAW 網站上一首非常密集的歌曲中，把每個音符移到新調性花了好幾秒，儲存音訊花了近半分鐘。\n\n圖表將它與 Helio（免費音符編輯器）並排，Helio 每項工作都在一秒內完成。較小的歌曲感覺可能更快，但我們沒有計時。\n\n我們沒有為 Ableton Live 或以 Get 安裝的版本計時。"
+      "h": "347ff8350ff0",
+      "t": "**歌曲一大就會出現停頓，請預期這一點。**在 openDAW 網站上一首非常密集的歌曲中，把每個音符移到新調性花了好幾秒，儲存音訊花了將近半分鐘。\n\n圖表將它與 Helio（一款免費的音符編輯器）並排比較，Helio 每項工作都在一秒內完成。較小的歌曲可能會感覺更快，但我們沒有計時。\n\n我們另外在配備 16 條音軌的 Mac 上，將網站版與 Ableton Live 分別計時。這裡的評級來自 Linux 上與 Helio 的測試。"
     },
     "rev:opendaw:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -435,14 +435,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Helio 選單中的五種琶音模式，從 Alberti 到 Up and down，旁邊是其中一種模式產生的音符"
-    },
-    "gr:reviews/opendaw:Ableton Live:Performance.s": {
-      "h": "b89f13cf6a1a",
-      "t": "我們沒有測量 Ableton Live，因為沒有已登入的版本。"
-    },
-    "gr:reviews/opendaw:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
     },
     "rev:opendaw:note:cut-clips": {
       "h": "e45244cdc445",

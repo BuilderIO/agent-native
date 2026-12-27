@@ -837,12 +837,12 @@
       "t": "공개 기록 없음"
     },
     "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "Cursor가 Grok Build가 된 이후로는 속도를 측정해 보지 않았습니다."
+      "h": "2e9bdaaf987f",
+      "t": "Cursor와 VS Code는 대용량 파일 작업 세 가지에서 비슷한 시간이 걸렸습니다. Zed가 같은 테스트를 아직 끝내지 않았기 때문에 아직 등급 문자는 없습니다."
     },
     "gr:alternatives/cursor:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "시험하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     },
     "gr:alternatives/cursor:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",
@@ -861,12 +861,24 @@
       "t": "아직 시험할 수 없음"
     },
     "cmp:cursor:speed[Zed]": {
-      "h": "97b21173b8e6",
-      "t": "VS Code (OSS)와 Zed의 속도 등급은 VS Code를 기준으로 한 대용량 파일 테스트에서 가져왔습니다. Cursor는 그 테스트에서 시간을 측정하지 않았습니다."
+      "h": "5afa3dcd0586",
+      "t": "VS Code (OSS)와 Zed의 속도 등급은 저희가 12월 24일에 VS Code를 상대로 한 테스트에서 가져왔습니다. Cursor는 그 테스트에 포함되지 않았습니다."
     },
     "cmp:cursor:speed[VS Code (OSS)]": {
-      "h": "97b21173b8e6",
-      "t": "VS Code (OSS)와 Zed의 속도 등급은 VS Code를 기준으로 한 대용량 파일 테스트에서 가져왔습니다. Cursor는 그 테스트에서 시간을 측정하지 않았습니다."
+      "h": "5afa3dcd0586",
+      "t": "VS Code (OSS)와 Zed의 속도 등급은 저희가 12월 24일에 VS Code를 상대로 한 테스트에서 가져왔습니다. Cursor는 그 테스트에 포함되지 않았습니다."
+    },
+    "cmp:cursor:trial.scope": {
+      "h": "d2a466439f03",
+      "t": "작업당 다섯 번의 라운드 · Mac · 2026년 12월 27일"
+    },
+    "cmp:cursor:trial.summary": {
+      "h": "5092fe16e37c",
+      "t": "Cursor와 VS Code는 대용량 파일 세 개에서 비슷한 결과를 냈습니다. Cursor가 정렬을 약간 더 빨리 했습니다. VS Code는 텍스트를 대문자로 바꾸고 불필요한 공백을 제거하는 작업에서 약간 더 빨랐습니다."
+    },
+    "cmp:cursor:trial.method": {
+      "h": "1b243ea371a0",
+      "t": "메모리 16 GB와 macOS 26.6.2를 갖춘 M4 Mac mini에서 로그아웃 상태와 새 프로필로 Microsoft의 VS Code 1.151.1과 현재 Grok Build 3.36.4라고 불리는 Cursor를 사용했습니다. 크기가 27 MB, 49 MB, 42 MB인 가상 텍스트 파일을 사용했습니다. 각 편집기에서 같은 확장 프로그램을 사용해 각 명령을 직접 실행하고 저장까지의 시간을 측정했습니다. 저장된 파일 30개를 모두 확인했습니다. 이 테스트에서는 시작, 파일 열기, 입력, AI, 파일이 많은 프로젝트는 제외했습니다. 먼저 실행할 앱을 번갈아 정했습니다. 세 번의 라운드를 계획했다가 Cursor의 대문자 변환 시간이 15%를 초과해 변동하자 두 번을 추가했습니다. Zed는 12월 24일에 VS Code보다 정렬을 훨씬 빨리 마쳤고 아직 이 작업들을 끝내지 않았기 때문에 이 테스트에는 등급 문자를 매기지 않았습니다. 이전 테스트에서는 파일과 작업이 달랐으므로 시간을 직접 비교할 수 없습니다."
     }
   }
 }

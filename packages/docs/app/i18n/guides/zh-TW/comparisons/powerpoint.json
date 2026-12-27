@@ -765,20 +765,12 @@
       "t": "未評級"
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
-      "h": "4f4bec59348b",
-      "t": "我們沒有在 Google Slides 中開啟 PowerPoint 檔案，而 Google Slides 需要 Google 帳戶。"
+      "h": "59e9078f4689",
+      "t": "我們只計時了一份簡報。我們尚未檢查一組 PowerPoint 檔案在 Google Slides 中編輯和儲存後能保留多少內容。"
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.s": {
-      "h": "7c40b94ad1b9",
-      "t": "我們找不到公平比較 Google Slides 與這裡其他應用程式速度的方法。它需要連線至 Google 伺服器，因此測得的時間有一部分會反映網路連線速度。"
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
+      "h": "51e3a01219f2",
+      "t": "未測試"
     },
     "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
       "h": "1f2aaa9cc3aa",
@@ -795,6 +787,22 @@
     "cmp:powerpoint:speed[Open Slide]": {
       "h": "ee0be74a2a30",
       "t": "此速度等第來自 Open Slide 對 Pitch 和 DeckCraft 的計時，不是 PowerPoint。依更嚴格計算，接近 C。"
+    },
+    "cmp:powerpoint:trial.scope": {
+      "h": "f3a525350424",
+      "t": "開啟三輪，每項匯出五輪 · Mac · 2026 年 12 月 27 日"
+    },
+    "cmp:powerpoint:trial.summary": {
+      "h": "9e1c262ba2cb",
+      "t": "Google Slides 在 19 秒內製作了 PDF。DeckCraft 花了超過三分鐘，但在儲存 PowerPoint 檔案時只花了 0.18 秒，Google 則花了 6.11 秒。"
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "f4e7b6fa4283",
+      "t": "我們在一台 Mac 的 Chrome 159 中開啟了同一份 465 張投影片的 PowerPoint 簡報的全新副本。Google Slides 在線上執行，DeckCraft web 0.20.0 則在本機執行。Google 在計時前轉換了檔案，並遺失了 310 個投影片編號。DeckCraft 則以替代字型取代。我們在最後一張投影片及其標誌出現，且其縮圖已選取時停止計時。匯出方面，我們計時到下載完成為止。第一輪中，我們重新嘗試了 Google 產生的一份佔位 PDF。全部 20 次已完成的匯出都有 465 頁或 465 張投影片，且文字與每款應用程式匯入的內容一致。我們交替安排先使用哪款應用程式，從 Google 開始。我們進行了三輪測試，並因時間變化超過 15%，為兩項匯出各增加了兩輪。Google 的 PowerPoint 下載包含等待網路的時間，介於 5.1 到 9.1 秒之間。該下載的範圍除以中位數為 65.4%，Google 的 PDF 為 23.3%，DeckCraft 的 PowerPoint 檔案則為 15.2%。"
+    },
+    "cmp:powerpoint:trial.gn[Google Slides]": {
+      "h": "2ba6c04f4a8d",
+      "t": "我們在一台 Mac 上，針對 DeckCraft 計時開啟和匯出這份 465 張投影片的簡報。Google Slides 在線上執行，DeckCraft 則在本機執行。PowerPoint 不在此次測試範圍內。"
     }
   }
 }

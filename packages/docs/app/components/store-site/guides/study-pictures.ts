@@ -41,8 +41,11 @@ const creditsFor = (
  * studies goes to the section of the app it shows. `unplaced` holds the ones
  * that belong to none of the page’s apps.
  */
-export function studyPictures(slug: string, apps: readonly Product[]) {
-  const original = originalGuide(slug);
+export function studyPictures(
+  slug: string,
+  apps: readonly Product[],
+  original = originalGuide(slug),
+) {
   const products = [
     ...apps,
     ...(original ? [{ id: "original", name: original.name }] : []),

@@ -1001,12 +1001,12 @@
       "t": "Kein öffentlicher Nachweis"
     },
     "gr:alternatives/vs-code:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "Wir haben Cursor nicht gestoppt, seit er zu Grok Build wurde."
+      "h": "2e9bdaaf987f",
+      "t": "Cursor und VS Code brauchten für drei Aufgaben mit großen Dateien etwa gleich lange. Es gibt noch keine Buchstabennote, weil Zed denselben Test noch nicht abgeschlossen hat."
     },
     "gr:alternatives/vs-code:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:alternatives/vs-code:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",

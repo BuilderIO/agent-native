@@ -77,8 +77,8 @@
       "t": "**Músicas grandes podem ficar lentas.** Alterar ou exportar uma música muito densa no site demorou o bastante para interromper o trabalho."
     },
     "rev:opendaw:perf": {
-      "h": "29a9d368a242",
-      "t": "**Espere pausas quando uma música ficar grande.** Em uma música muito densa no site do openDAW, mover todas as notas para uma nova tonalidade levou vários segundos e salvar o áudio levou quase meio minuto.\n\nO gráfico mostra isso ao lado do Helio, um editor de notas gratuito que fez cada uma dessas tarefas em menos de um segundo. Músicas menores podem parecer mais rápidas, mas não cronometramos uma.\n\nNão cronometramos o Ableton Live nem a edição que você instala com Get."
+      "h": "347ff8350ff0",
+      "t": "**Espere pausas quando uma música ficar grande.** Em uma música muito densa no site do openDAW, mover todas as notas para uma nova tonalidade levou vários segundos e salvar o áudio levou quase meio minuto.\n\nO gráfico mostra isso ao lado do Helio, um editor de notas gratuito que fez cada uma dessas tarefas em menos de um segundo. Músicas menores podem parecer mais rápidas, mas não cronometramos nenhuma.\n\nCronometramos o site contra o Ableton Live separadamente em um Mac com 16 faixas de áudio. A nota aqui vem do teste no Linux contra o Helio."
     },
     "rev:opendaw:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -435,14 +435,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Cinco padrões de arpejo em um menu do Helio, de Alberti a Up and down, ao lado das notas criadas por um deles"
-    },
-    "gr:reviews/opendaw:Ableton Live:Performance.s": {
-      "h": "b89f13cf6a1a",
-      "t": "Não cronometramos o Ableton Live porque não temos uma cópia com sessão iniciada."
-    },
-    "gr:reviews/opendaw:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não é possível testar"
     },
     "rev:opendaw:note:cut-clips": {
       "h": "e45244cdc445",

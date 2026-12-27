@@ -448,14 +448,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/t3:T3 Code:Performance.s": {
-      "h": "26e3de8e843b",
-      "t": "Nous n’avons pas réussi à faire fonctionner une même série d’étapes de la même façon dans T3 Code et Emdash. Nous n’avons donc pas de durées comparables."
-    },
-    "gr:reviews/t3:T3 Code:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "rev:t3:note:several-agents": {
       "h": "cd5186cb4278",
       "t": "Conductor inclut les agents. T3 Code peut installer Claude Code et Codex pour vous. Vous devez ajouter OpenCode vous-même."
@@ -531,6 +523,30 @@
     "hl:t3[3].source": {
       "h": "642d35380ece",
       "t": "Bluesky, 2026"
+    },
+    "rev:t3:perf": {
+      "h": "a616ff16229d",
+      "t": "T3 Code a affiché quatre millions de lignes en 1.20 secondes et Emdash a pris 2.29 secondes. T3 Code a aussi rouvert le projet plus tôt."
+    },
+    "rev:t3:perfText.summary": {
+      "h": "a616ff16229d",
+      "t": "T3 Code a affiché quatre millions de lignes en 1.20 secondes et Emdash a pris 2.29 secondes. T3 Code a aussi rouvert le projet plus tôt."
+    },
+    "rev:t3:perfText.scope": {
+      "h": "d2a466439f03",
+      "t": "Cinq manches par tâche · Mac · 27 décembre 2026"
+    },
+    "rev:t3:perfText.method": {
+      "h": "f71dbc963d25",
+      "t": "Nous avons utilisé T3 Code Beta 0.1.17 et Emdash 1.2.24 avec un projet Git local d’exemple sur un Mac M4 doté de 16 GB de mémoire et de macOS 26.6.2. Nous avons laissé le réseau activé, mais nous n’avons fait aucun appel à un modèle ni aucun push. Nous avons additionné 12 cycles, du clic pour ouvrir un terminal jusqu’à ce que la nouvelle invite ait le focus, et de la fermeture jusqu’à ce que l’invite d’origine retrouve le focus, y compris la confirmation de T3 Code. Nous avons chronométré l’affichage d’un fichier de 88 MB, du moment où nous appuyions sur Entrée jusqu’à la dernière ligne et à une nouvelle invite. Après avoir fermé l’application, nous avons chronométré chaque lancement jusqu’à ce que le nom du projet apparaisse et que le contrôle du terminal soit utilisable. Emdash restaure le terminal automatiquement. Dans T3 Code, vous cliquez pour l’ouvrir. Nous avons vérifié l’invite après le chronométrage. T3 Code passait en premier lors des manches impaires. Nous avons ajouté les manches quatre et cinq parce qu’un terminal avait pris 1.05 secondes à s’ouvrir lors de la manche deux, ce qui portait le total de cette manche à 2.15 secondes. Nous avons conservé les cinq manches, y compris l’écart de 91.7 % pour cette tâche."
+    },
+    "rev:t3:perfText.limits": {
+      "h": "25154db89870",
+      "t": "Nous avons testé le travail dans le terminal local face à Emdash. Conductor ne faisait pas partie du test et nous n’avons pas chronométré les réponses de l’IA."
+    },
+    "rev:t3:perfText.evidence": {
+      "h": "b766b5aaa688",
+      "t": "Comment nous avons chronométré les terminaux et chaque exécution"
     }
   }
 }

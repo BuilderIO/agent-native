@@ -644,22 +644,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/conductor:T3 Code:Performance.s": {
-      "h": "26e3de8e843b",
-      "t": "T3 Code와 Emdash에서 같은 방식으로 실행되는 절차를 찾지 못해 비교할 만한 시간이 없어요."
-    },
-    "gr:alternatives/conductor:T3 Code:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
-    "gr:alternatives/conductor:Emdash:Performance.s": {
-      "h": "26e3de8e843b",
-      "t": "T3 Code와 Emdash에서 같은 방식으로 실행되는 절차를 찾지 못해 비교할 만한 시간이 없어요."
-    },
-    "gr:alternatives/conductor:Emdash:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "cmp:conductor:fb[1].q[4].text": {
       "h": "fcbe264e277e",
       "t": "노트북에 설치하고 휴대폰에서 t3 connect 터널을 설정했습니다. 이제 어디서든 노트북에서 여러 에이전트와 스레드를 실행할 수 있습니다."
@@ -671,6 +655,46 @@
     "cmp:conductor:link[0]": {
       "h": "5ce0faed26bc",
       "t": "Conductor 워크플로"
+    },
+    "orig:conductor:perf.summary": {
+      "h": "a616ff16229d",
+      "t": "T3 Code는 400만 줄을 1.20초 만에 출력했고 Emdash는 2.29초가 걸렸습니다. T3 Code는 프로젝트를 다시 여는 데도 더 빨랐습니다."
+    },
+    "orig:conductor:perf.scope": {
+      "h": "d2a466439f03",
+      "t": "작업당 다섯 번의 라운드 · Mac · 2026년 12월 27일"
+    },
+    "orig:conductor:perf.method": {
+      "h": "f71dbc963d25",
+      "t": "메모리 16 GB와 macOS 26.6.2를 갖춘 M4 Mac에서 샘플 로컬 Git 프로젝트로 T3 Code Beta 0.1.17과 Emdash 1.2.24를 사용했습니다. 네트워크는 켜 두었지만 모델 호출이나 푸시는 하지 않았습니다. 터미널 열기를 클릭해 새 프롬프트에 포커스가 잡힐 때까지의 시간과 터미널을 닫아 원래 프롬프트에 포커스가 돌아올 때까지의 시간을 합산해 12사이클을 구했고 T3 Code의 확인 시간도 포함했습니다. Enter를 누른 시점부터 마지막 줄과 새 프롬프트가 나타날 때까지 88 MB 파일을 출력하는 시간을 측정했습니다. 앱을 종료한 후에는 각 실행마다 프로젝트 이름이 나타나고 터미널 컨트롤을 사용할 수 있게 될 때까지의 시간을 측정했습니다. Emdash는 터미널을 자동으로 복원합니다. T3 Code에서는 클릭해 열어야 합니다. 측정 후 프롬프트를 확인했습니다. 홀수 라운드에서는 T3 Code를 먼저 실행했습니다. 두 번째 라운드에서 터미널 하나를 여는 데 1.05초가 걸려 그 라운드의 총합이 2.15초가 되었기 때문에 네 번째와 다섯 번째 라운드를 추가했습니다. 해당 작업의 91.7% 스프레드를 포함해 다섯 라운드를 모두 유지했습니다."
+    },
+    "orig:conductor:perf.limits": {
+      "h": "25154db89870",
+      "t": "Emdash를 상대로 로컬 터미널 작업을 테스트했습니다. Conductor는 테스트에 포함되지 않았고 AI 응답 시간은 측정하지 않았습니다."
+    },
+    "orig:conductor:perf.evidence": {
+      "h": "b766b5aaa688",
+      "t": "터미널과 모든 실행을 어떻게 측정했는지"
+    },
+    "cmp:conductor:trial.scope": {
+      "h": "d2a466439f03",
+      "t": "작업당 다섯 번의 라운드 · Mac · 2026년 12월 27일"
+    },
+    "cmp:conductor:trial.summary": {
+      "h": "a616ff16229d",
+      "t": "T3 Code는 400만 줄을 1.20초 만에 출력했고 Emdash는 2.29초가 걸렸습니다. T3 Code는 프로젝트를 다시 여는 데도 더 빨랐습니다."
+    },
+    "cmp:conductor:trial.method": {
+      "h": "f71dbc963d25",
+      "t": "메모리 16 GB와 macOS 26.6.2를 갖춘 M4 Mac에서 샘플 로컬 Git 프로젝트로 T3 Code Beta 0.1.17과 Emdash 1.2.24를 사용했습니다. 네트워크는 켜 두었지만 모델 호출이나 푸시는 하지 않았습니다. 터미널 열기를 클릭해 새 프롬프트에 포커스가 잡힐 때까지의 시간과 터미널을 닫아 원래 프롬프트에 포커스가 돌아올 때까지의 시간을 합산해 12사이클을 구했고 T3 Code의 확인 시간도 포함했습니다. Enter를 누른 시점부터 마지막 줄과 새 프롬프트가 나타날 때까지 88 MB 파일을 출력하는 시간을 측정했습니다. 앱을 종료한 후에는 각 실행마다 프로젝트 이름이 나타나고 터미널 컨트롤을 사용할 수 있게 될 때까지의 시간을 측정했습니다. Emdash는 터미널을 자동으로 복원합니다. T3 Code에서는 클릭해 열어야 합니다. 측정 후 프롬프트를 확인했습니다. 홀수 라운드에서는 T3 Code를 먼저 실행했습니다. 두 번째 라운드에서 터미널 하나를 여는 데 1.05초가 걸려 그 라운드의 총합이 2.15초가 되었기 때문에 네 번째와 다섯 번째 라운드를 추가했습니다. 해당 작업의 91.7% 스프레드를 포함해 다섯 라운드를 모두 유지했습니다."
+    },
+    "cmp:conductor:trial.gn[T3 Code]": {
+      "h": "3d7daa783cf5",
+      "t": "로컬 터미널 명령과 프로젝트 재시작을 사용해 M4 Mac 한 대에서 T3 Code와 Emdash를 비교했습니다. Conductor는 이 테스트에 포함되지 않았습니다."
+    },
+    "cmp:conductor:trial.gn[Emdash]": {
+      "h": "3d7daa783cf5",
+      "t": "로컬 터미널 명령과 프로젝트 재시작을 사용해 M4 Mac 한 대에서 T3 Code와 Emdash를 비교했습니다. Conductor는 이 테스트에 포함되지 않았습니다."
     }
   }
 }

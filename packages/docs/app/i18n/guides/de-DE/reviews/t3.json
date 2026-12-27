@@ -448,14 +448,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:reviews/t3:T3 Code:Performance.s": {
-      "h": "26e3de8e843b",
-      "t": "Wir konnten keine einheitliche Schrittfolge finden, die in T3 Code und Emdash gleich funktioniert. Deshalb haben wir keine vergleichbaren Zeiten."
-    },
-    "gr:reviews/t3:T3 Code:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "rev:t3:note:several-agents": {
       "h": "cd5186cb4278",
       "t": "Conductor enthält die Agents. T3 Code kann Claude Code und Codex für Sie installieren. OpenCode fügen Sie selbst hinzu."
@@ -531,6 +523,30 @@
     "hl:t3[3].source": {
       "h": "642d35380ece",
       "t": "Bluesky, 2026"
+    },
+    "rev:t3:perf": {
+      "h": "a616ff16229d",
+      "t": "T3 Code hat vier Millionen Zeilen in 1.20 Sekunden ausgegeben, und Emdash brauchte 2.29 Sekunden. T3 Code hat das Projekt außerdem schneller wieder geöffnet."
+    },
+    "rev:t3:perfText.summary": {
+      "h": "a616ff16229d",
+      "t": "T3 Code hat vier Millionen Zeilen in 1.20 Sekunden ausgegeben, und Emdash brauchte 2.29 Sekunden. T3 Code hat das Projekt außerdem schneller wieder geöffnet."
+    },
+    "rev:t3:perfText.scope": {
+      "h": "d2a466439f03",
+      "t": "Fünf Runden pro Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "rev:t3:perfText.method": {
+      "h": "f71dbc963d25",
+      "t": "Wir haben T3 Code Beta 0.1.17 und Emdash 1.2.24 mit einem lokalen Beispiel-Git-Projekt auf einem M4 Mac mit 16 GB Speicher und macOS 26.6.2 verwendet. Wir haben das Netzwerk eingeschaltet gelassen, aber keine Modellaufrufe gemacht und nichts gepusht. Wir haben 12 Zyklen zusammengezählt, vom Klick zum Öffnen eines Terminals, bis der neue Prompt den Fokus hatte, und vom Schließen, bis der ursprüngliche Prompt den Fokus zurückerhielt, einschließlich T3 Codes Bestätigung. Wir haben gemessen, wie lange das Ausgeben einer 88 MB großen Datei vom Drücken der Eingabetaste über die letzte Zeile bis zu einem neuen Prompt dauerte. Nach dem Beenden haben wir jeden Start gemessen, bis der Projektname erschien und das Terminal-Steuerelement verwendbar war. Emdash stellt das Terminal automatisch wieder her. In T3 Code klicken Sie, um es zu öffnen. Wir haben den Prompt nach der Zeitmessung überprüft. T3 Code war in ungeraden Runden zuerst an der Reihe. Wir haben die Runden vier und fünf hinzugefügt, weil ein Terminal in Runde zwei 1.05 Sekunden zum Öffnen brauchte und die Gesamtzeit dieser Runde damit auf 2.15 Sekunden stieg. Wir haben alle fünf Runden behalten, einschließlich der 91.7% Spanne für diese Aufgabe."
+    },
+    "rev:t3:perfText.limits": {
+      "h": "25154db89870",
+      "t": "Wir haben lokale Terminalarbeit gegen Emdash getestet. Conductor war nicht im Test, und wir haben keine KI-Antworten gemessen."
+    },
+    "rev:t3:perfText.evidence": {
+      "h": "b766b5aaa688",
+      "t": "Wie wir die Terminals und jeden Durchlauf gemessen haben"
     }
   }
 }

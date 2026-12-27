@@ -837,12 +837,12 @@
       "t": "没有公开记录"
     },
     "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "自从 Cursor 成为 Grok Build 以来，我们还没有对它进行计时。"
+      "h": "2e9bdaaf987f",
+      "t": "Cursor 和 VS Code 在三项大文件工作上用时大致相同。目前还没有字母等级，因为 Zed 尚未完成同一项测试。"
     },
     "gr:alternatives/cursor:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "f83d298e6751",
+      "t": "未评分"
     },
     "gr:alternatives/cursor:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",
@@ -861,12 +861,24 @@
       "t": "暂时无法测试"
     },
     "cmp:cursor:speed[Zed]": {
-      "h": "97b21173b8e6",
-      "t": "VS Code (OSS) 和 Zed 的速度等级来自我们拿 VS Code 做大文件测试的结果。Cursor 没有在那里计时。"
+      "h": "5afa3dcd0586",
+      "t": "VS Code (OSS) 和 Zed 的速度等级来自我们 12 月 24 日对 VS Code 的测试。Cursor 不在此次测试中。"
     },
     "cmp:cursor:speed[VS Code (OSS)]": {
-      "h": "97b21173b8e6",
-      "t": "VS Code (OSS) 和 Zed 的速度等级来自我们拿 VS Code 做大文件测试的结果。Cursor 没有在那里计时。"
+      "h": "5afa3dcd0586",
+      "t": "VS Code (OSS) 和 Zed 的速度等级来自我们 12 月 24 日对 VS Code 的测试。Cursor 不在此次测试中。"
+    },
+    "cmp:cursor:trial.scope": {
+      "h": "d2a466439f03",
+      "t": "每项工作五轮 · Mac · 2026年12月27日"
+    },
+    "cmp:cursor:trial.summary": {
+      "h": "5092fe16e37c",
+      "t": "Cursor 和 VS Code 在三个大文件上的表现接近。Cursor 排序稍快。VS Code 在将文本转为大写和去除多余空格方面稍快。"
+    },
+    "cmp:cursor:trial.method": {
+      "h": "1b243ea371a0",
+      "t": "我们在一台配有 16 GB 内存并运行 macOS 26.6.2 的 M4 Mac mini 上，使用全新配置文件且未登录的方式测试了 Microsoft 的 VS Code 1.151.1 和 Cursor（现称 Grok Build 3.36.4）。我们使用了 27 MB、49 MB 和 42 MB 的虚构文本文件。每个编辑器中相同的扩展直接运行每条命令，并计时到保存完成为止。我们核查了全部 30 个已保存的文件。此次测试不包括启动、打开文件、打字、AI 以及包含大量文件的项目。我们轮换了哪个应用先运行。我们原计划进行三轮，但在 Cursor 的大写转换时间变化超过 15% 后，又增加了两轮。我们没有为此次测试给出字母等级，因为 Zed 在 12 月 24 日的测试中排序比 VS Code 快得多，而且尚未完成这些工作。那次较早的测试使用的是不同的文件和任务，因此时间无法直接比较。"
     }
   }
 }

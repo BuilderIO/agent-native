@@ -853,12 +853,12 @@
       "t": "未评分"
     },
     "gr:reviews/code-server:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "自从 Cursor 成为 Grok Build 以来，我们还没有对它进行计时。"
+      "h": "2e9bdaaf987f",
+      "t": "Cursor 和 VS Code 在三项大文件工作上用时大致相同。目前还没有字母等级，因为 Zed 尚未完成同一项测试。"
     },
     "gr:reviews/code-server:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "f83d298e6751",
+      "t": "未评分"
     },
     "hl:code-server[0].text": {
       "h": "74e1e14ee97f",
